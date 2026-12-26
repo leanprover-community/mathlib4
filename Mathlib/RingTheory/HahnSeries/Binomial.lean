@@ -14,11 +14,12 @@ public import Mathlib.RingTheory.PowerSeries.Binomial
 We introduce binomial expansions using `embDomain`.
 
 ## Main Definitions
-  * `HahnSeries.binomialFamily`
+
+* `HahnSeries.binomialFamily`
 
 ## Main results
-  * coefficients of powers of binomials
 
+* coefficients of powers of binomials
 -/
 
 @[expose] public section
@@ -60,7 +61,6 @@ theorem binomialFamily_orderTop_pos {x : A⟦Γ⟧} (hx : 0 < (x - 1).orderTop) 
     0 < (binomialFamily x r n).orderTop := by
   simp only [binomialFamily, smulFamily_toFun, PowerSeries.binomialSeries_coeff, powers_toFun, hx,
     ↓reduceIte, smul_assoc, one_smul]
-  have : n ≠ 0 := by exact Nat.ne_zero_of_lt hn
   calc
     0 < n • (x - 1).orderTop := (nsmul_pos_iff (Nat.ne_zero_of_lt hn)).mpr hx
     _ ≤ ((x - 1) ^ n).orderTop := orderTop_nsmul_le_orderTop_pow
@@ -97,11 +97,11 @@ end SummableFamily
 open SummableFamily
 
 instance : Pow (orderTopSubOnePos Γ R) R where
-  pow x r := toOrderTopSubOnePos (orderTop_hsum_binomialFamily_pos x.2 r)
+  pow x r := toOrderTopSubOnePos (orderTop_hsum_binomialFamily_pos x.property r)
 
 @[simp]
 theorem binomial_power {x : orderTopSubOnePos Γ R} {r : R} :
-    x ^ r = toOrderTopSubOnePos (orderTop_hsum_binomialFamily_pos x.2 r) :=
+    x ^ r = toOrderTopSubOnePos (orderTop_hsum_binomialFamily_pos x.property r) :=
   rfl
 
 theorem pow_add {x : orderTopSubOnePos Γ R} {r s : R} : x ^ (r + s) = x ^ r * x ^ s := by

@@ -19,14 +19,12 @@ This file defines the `comap` function on `MvPolynomial`.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
-
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 -/
 
 @[expose] public section
-
 
 namespace MvPolynomial
 
@@ -47,7 +45,7 @@ theorem comap_apply (f : MvPolynomial σ R →ₐ[R] MvPolynomial τ R) (x : τ 
 @[simp]
 theorem comap_id_apply (x : σ → R) : comap (AlgHom.id R (MvPolynomial σ R)) x = x := by
   funext i
-  simp only [comap, AlgHom.id_apply, aeval_X]
+  simp [comap, AlgHom.id_apply]
 
 variable (σ R)
 
@@ -97,13 +95,13 @@ noncomputable def comapEquiv (f : MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R)
     rw [← comap_comp_apply]
     apply comap_eq_id_of_eq_id
     intro
-    simp only [AlgHom.id_apply, AlgEquiv.comp_symm]
+    simp [AlgHom.id_apply]
   right_inv := by
     intro x
     rw [← comap_comp_apply]
     apply comap_eq_id_of_eq_id
     intro
-    simp only [AlgHom.id_apply, AlgEquiv.symm_comp]
+    simp [AlgHom.id_apply]
 
 @[simp]
 theorem comapEquiv_coe (f : MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R) :

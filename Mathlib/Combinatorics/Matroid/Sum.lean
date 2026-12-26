@@ -10,7 +10,7 @@ public import Mathlib.Combinatorics.Matroid.Map
 /-!
 # Sums of matroids
 
-The *sum* `M` of a collection `M₁, M₂, ..` of matroids is a matroid on the disjoint union of
+The _sum_ `M` of a collection `M₁, M₂, ..` of matroids is a matroid on the disjoint union of
 the ground sets of the summands, in which the independent sets are precisely the unions of
 independent sets of the summands.
 
@@ -22,20 +22,16 @@ To this end, we define five separate versions of the sum construction.
 
 * For an indexed collection `M : (i : ι) → Matroid (α i)` of matroids on different types,
   `Matroid.sigma M` is the sum of the `M i`, as a matroid on the sigma type `(Σ i, α i)`.
-
 * For an indexed collection `M : ι → Matroid α` of matroids on the same type,
   `Matroid.sum' M` is the sum of the `M i`, as a matroid on the product type `ι × α`.
-
 * For an indexed collection `M : ι → Matroid α` of matroids on the same type, and a
   proof `h : Pairwise (Disjoint on fun i ↦ (M i).E)` that they have disjoint ground sets,
   `Matroid.disjointSigma M h` is the sum of the `M` as a `Matroid α` with ground set `⋃ i, (M i).E`.
-
 * `Matroid.sum (M : Matroid α) (N : Matroid β)` is the sum of `M` and `N` as a matroid on `α ⊕ β`.
-
 * If `M N : Matroid α` and `h : Disjoint M.E N.E`, then `Matroid.disjointSum M N h` is the sum
   of `M` and `N` as a `Matroid α` with ground set `M.E ∪ N.E`.
 
-## Implementation details
+## Implementation notes
 
 We only directly define a matroid for `Matroid.sigma`. All other versions of sum are
 defined indirectly, using `Matroid.sigma` and the API in `Matroid.map`.
@@ -65,7 +61,7 @@ protected def sigma (M : (i : ι) → Matroid (α i)) : Matroid ((i : ι) × α 
     choose Bs hBs using fun i ↦ (h i).exists_isBase_superset
     refine ⟨univ.sigma Bs, fun i ↦ by simpa using (hBs i).1, ?_⟩
     rw [← univ_sigma_preimage_mk I]
-    refine sigma_mono rfl.subset fun i ↦ (hBs i).2
+    exact sigma_mono subset_rfl fun i ↦ (hBs i).2
 
   exists_isBase := by
     choose B hB using fun i ↦ (M i).exists_isBase
@@ -128,7 +124,7 @@ protected def sigma (M : (i : ι) → Matroid (α i)) : Matroid ((i : ι) × α 
     intro j
     obtain (rfl | hij) := eq_or_ne i j
     · rwa [sigma_mk_preimage_image_eq_self, union_eq_self_of_subset_left hII₀]
-    rw [sigma_mk_preimage_image' hij, union_empty]
+    rw [sigma_mk_preimage_image hij, union_empty]
     apply hI
   · exact fun i ↦ by simpa using preimage_mono (f := Sigma.mk i) h'
   · exact fun ⟨i, x⟩ hx ↦ by simpa using hIX i hx

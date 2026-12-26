@@ -8,19 +8,16 @@ module
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Algebra.Order.Ring.Basic
 public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Algebra.Ring.Divisibility.Basic
 public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.Nat.Cast.Order.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Ring.Divisibility.Basic
 
 /-!
 # Absolute values in linear ordered rings.
 -/
 
 @[expose] public section
-
 
 variable {α : Type*}
 
@@ -191,7 +188,7 @@ private theorem pow_sub_pow_eq_sub_mul_geomSum :
 
 theorem abs_pow_sub_pow_le [IsOrderedRing α] :
     |a ^ n - b ^ n| ≤ |a - b| * n * max |a| |b| ^ (n - 1) := by
-  obtain _ | n := n; · simp
+  obtain - | n := n; · simp
   rw [Nat.add_sub_cancel, pow_sub_pow_eq_sub_mul_geomSum, abs_mul, mul_assoc, Nat.cast_succ]
   gcongr
   · exact abs_nonneg _

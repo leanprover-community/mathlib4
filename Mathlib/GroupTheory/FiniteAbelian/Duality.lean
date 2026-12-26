@@ -15,6 +15,7 @@ Let `G` be a finite abelian group.
 
 For `M` a commutative monoid that has enough `n`th roots of unity, where `n` is the exponent of `G`,
 the main results in this file are:
+
 * `CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity`: Homomorphisms `G →* Mˣ` separate
   elements of `G`.
 * `CommGroup.monoidHom_mulEquiv_self_of_hasEnoughRootsOfUnity`: `G` is isomorphic to `G →* Mˣ`.
@@ -46,7 +47,7 @@ lemma exists_apply_ne_one_aux
       ∃ φ : Multiplicative (ZMod n) →* M, φ (.ofAdd a) ≠ 1)
     {a : G} (ha : a ≠ 1) :
     ∃ φ : G →* M, φ a ≠ 1 := by
-  obtain ⟨ι, _, n, _, h⟩ := CommGroup.equiv_prod_multiplicative_zmod_of_finite G
+  obtain ⟨ι, -, n, -, h⟩ := CommGroup.equiv_prod_multiplicative_zmod_of_finite G
   let e := h.some
   obtain ⟨i, hi⟩ : ∃ i : ι, e a i ≠ 1 := by
     contrapose! ha
@@ -153,7 +154,7 @@ noncomputable def monoidHomMonoidHomEquiv :
   have : HasEnoughRootsOfUnity M (Monoid.exponent (G →* Mˣ)) := by
     rwa [Monoid.exponent_eq_of_mulEquiv (monoidHom_mulEquiv_of_hasEnoughRootsOfUnity G M).some]
   (MulEquiv.mk' (Equiv.ofBijective
-    (fun g ↦ MonoidHom.mk ⟨fun φ ↦ φ g, MonoidHom.one_apply _⟩ (by simp))
+    (fun g ↦ MonoidHom.mk ⟨fun φ ↦ φ g, one_apply _⟩ (by simp))
     (by
       refine (Nat.bijective_iff_injective_and_card _).mpr ⟨fun _ _ h ↦ ?_, ?_⟩
       · rwa [mk.injEq, OneHom.mk.injEq, funext_iff, forall_apply_eq_apply_iff] at h
@@ -178,7 +179,7 @@ noncomputable def subgroupOrderIsoSubgroupMonoidHom : Subgroup G ≃o (Subgroup 
   invFun Φ := (monoidHomMonoidHomEquiv G M).mapSubgroup (domRestrictHom Φ.ofDual Mˣ).ker
   map_rel_iff' {H₁} {H₂} := by
     simp_rw [Equiv.coe_fn_mk, OrderDual.toDual_le_toDual,
-      IsConcreteLE.le_iff, mem_ker, domRestrictHom_apply, domRestrict_eq_one_iff]
+      le_iff_mem_imp_mem, mem_ker, domRestrictHom_apply, domRestrict_eq_one_iff]
     grind [forall_monoidHom_apply_eq_one_iff M H₂]
   left_inv H := by
     ext x

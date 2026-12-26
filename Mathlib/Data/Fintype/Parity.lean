@@ -14,7 +14,6 @@ public import Mathlib.Data.Fintype.Card
 
 public section
 
-
 variable {α : Type*}
 
 namespace Fintype

@@ -47,7 +47,6 @@ instance forgetToTop_faithful : (forget₂ AlexDisc TopCat).Faithful where
     ext x
     congrm $h x
 
-
 /-- Construct a bundled `AlexDisc` from the underlying topological space. -/
 abbrev of (X : Type*) [TopologicalSpace X] [AlexandrovDiscrete X] : AlexDisc where
   toTopCat := ↧X
@@ -57,18 +56,18 @@ open Lean.PrettyPrinter.Delaborator in
 @[app_delab AlexDisc.of]
 meta def delabOf : Delab := CategoryTheory.delabOf
 
-lemma coe_of (α : Type*) [TopologicalSpace α] [AlexandrovDiscrete α] : ↥(of α) = α := rfl
+lemma coe_of (X : Type*) [TopologicalSpace X] [AlexandrovDiscrete X] : ↥(of X) = X := rfl
 
-@[simp] lemma forgetToTop_of (α : Type*) [TopologicalSpace α] [AlexandrovDiscrete α] :
-    (forget₂ AlexDisc TopCat).obj (of α) = ↧α := rfl
+@[simp] lemma forgetToTop_of (X : Type*) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    (forget₂ AlexDisc TopCat).obj (of X) = ↧X := rfl
 
 @[simp] lemma coe_forgetToTop (X : AlexDisc) : ↥((forget₂ _ TopCat).obj X) = X := rfl
 
 /-- Constructs an equivalence between preorders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : AlexDisc} (e : α ≃ₜ β) : α ≅ β where
-  hom := ConcreteCategory.ofHom (e : ContinuousMap α β)
-  inv := ConcreteCategory.ofHom (e.symm : ContinuousMap β α)
+  hom := ConcreteCategory.ofHom e.toContinuousMap
+  inv := ConcreteCategory.ofHom e.symm.toContinuousMap
   hom_inv_id := by ext; apply e.symm_apply_apply
   inv_hom_id := by ext; apply e.apply_symm_apply
 

@@ -34,7 +34,6 @@ hydras, and prove their well-foundedness.
 
 @[expose] public section
 
-
 namespace Relation
 
 open Multiset Prod
@@ -191,7 +190,7 @@ alias cutExpand_double_left := cutExpand_triple_pair_left
 private theorem acc_of_singleton {s : Multiset α} (hs : ∀ a ∈ s, Acc (CutExpand r) {a}) :
     Acc (CutExpand r) s := by
   induction s using Multiset.induction with
-  | empty => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
+  | zero => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
   | cons a s ihs =>
     rw [← s.singleton_add a]
     rw [forall_mem_cons] at hs

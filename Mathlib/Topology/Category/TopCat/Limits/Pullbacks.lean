@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pullbacks and pushouts in the category of topological spaces
 -/
@@ -36,13 +33,13 @@ variable {X Y Z : TopCat.{u}}
 abbrev pullbackFst (f : X ⟶ Z) (g : Y ⟶ Z) : ↧{ p : X × Y // f p.1 = g p.2 } ⟶ X :=
   ofHom ⟨Prod.fst ∘ Subtype.val, by fun_prop⟩
 
-lemma pullbackFst_apply (f : X ⟶ Z) (g : Y ⟶ Z) (x) : pullbackFst f g x = x.1.1 := rfl
+lemma pullbackFst_apply (f : X ⟶ Z) (g : Y ⟶ Z) (x) : pullbackFst f g x = x.val.1 := rfl
 
 /-- The second projection from the pullback. -/
 abbrev pullbackSnd (f : X ⟶ Z) (g : Y ⟶ Z) : ↧{ p : X × Y // f p.1 = g p.2 } ⟶ Y :=
   ofHom ⟨Prod.snd ∘ Subtype.val, by fun_prop⟩
 
-lemma pullbackSnd_apply (f : X ⟶ Z) (g : Y ⟶ Z) (x) : pullbackSnd f g x = x.1.2 := rfl
+lemma pullbackSnd_apply (f : X ⟶ Z) (g : Y ⟶ Z) (x) : pullbackSnd f g x = x.val.2 := rfl
 
 /-- The explicit pullback cone of `X, Y` given by `{ p : X × Y // f p.1 = g p.2 }`. -/
 def pullbackCone (f : X ⟶ Z) (g : Y ⟶ Z) : PullbackCone f g :=
@@ -150,8 +147,8 @@ def pullbackHomeoPreimage
     {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     (f : X → Z) (hf : Continuous f) (g : Y → Z) (hg : IsEmbedding g) :
     { p : X × Y // f p.1 = g p.2 } ≃ₜ f ⁻¹' Set.range g where
-  toFun := fun x ↦ ⟨x.1.1, _, x.2.symm⟩
-  invFun := fun x ↦ ⟨⟨x.1, Exists.choose x.2⟩, (Exists.choose_spec x.2).symm⟩
+  toFun := fun x ↦ ⟨x.val.1, _, x.property.symm⟩
+  invFun := fun x ↦ ⟨⟨x.val, Exists.choose x.property⟩, (Exists.choose_spec x.property).symm⟩
   left_inv := by
     intro x
     ext <;> dsimp
@@ -161,10 +158,10 @@ def pullbackHomeoPreimage
   continuous_toFun := by fun_prop
   continuous_invFun := by
     apply Continuous.subtype_mk
-    refine continuous_subtype_val.prodMk <| hg.isInducing.continuous_iff.mpr ?_
-    convert hf.comp continuous_subtype_val
+    refine continuous_subtypeVal.prodMk <| hg.isInducing.continuous_iff.mpr ?_
+    convert hf.comp continuous_subtypeVal
     ext x
-    exact Exists.choose_spec x.2
+    exact Exists.choose_spec x.property
 
 theorem isInducing_pullback_to_prod {X Y Z : TopCat.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) :
     IsInducing <| ⇑(prod.lift (pullback.fst f g) (pullback.snd f g)) :=
@@ -195,7 +192,7 @@ theorem range_pullback_map {W X Y Z S T : TopCat.{u}} (f₁ : W ⟶ S) (f₂ : X
       ← ConcreteCategory.comp_apply, pullback.condition, ConcreteCategory.comp_apply]
   use (pullbackIsoProdSubtype f₁ f₂).inv ⟨⟨x₁, x₂⟩, this⟩
   apply Concrete.limit_ext
-  rintro (_ | _ | _) <;>
+  rintro (- | - | -) <;>
   rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply]
   · simp [hx₁, ← limit.w _ WalkingCospan.Hom.inl]
   · simp [hx₁]
@@ -273,7 +270,6 @@ theorem pullback_map_isOpenEmbedding {W X Y Z S T : TopCat.{u}} (f₁ : W ⟶ S)
     · apply ContinuousMap.continuous_toFun
     · exact H₂.isOpen_range
 
-
 lemma snd_isEmbedding_of_left {X Y S : TopCat.{u}} {f : X ⟶ S} (H : IsEmbedding f) (g : Y ⟶ S) :
     IsEmbedding <| ⇑(pullback.snd f g) := by
   convert
@@ -330,7 +326,7 @@ theorem fst_iso_of_right_embedding_range_subset {X Y S : TopCat.{u}} (f : X ⟶ 
           ⟨x, by
             rw [pullback_fst_range]
             exact ⟨_, (H (Set.mem_range_self x)).choose_spec.symm⟩⟩ }
-  convert! (isoOfHomeo esto).isIso_hom
+  exact (isoOfHomeo esto).isIso_hom
 
 theorem snd_iso_of_left_embedding_range_subset {X Y S : TopCat.{u}} {f : X ⟶ S} (hf : IsEmbedding f)
     (g : Y ⟶ S) (H : Set.range g ⊆ Set.range f) : IsIso (pullback.snd f g) := by
@@ -341,7 +337,7 @@ theorem snd_iso_of_left_embedding_range_subset {X Y S : TopCat.{u}} {f : X ⟶ S
           ⟨x, by
             rw [pullback_snd_range]
             exact ⟨_, (H (Set.mem_range_self x)).choose_spec⟩⟩ }
-  convert! (isoOfHomeo esto).isIso_hom
+  exact (isoOfHomeo esto).isIso_hom
 
 theorem pullback_snd_image_fst_preimage (f : X ⟶ Z) (g : Y ⟶ Z) (U : Set X) :
     (pullback.snd f g) '' (pullback.fst f g) ⁻¹' U =
@@ -391,7 +387,7 @@ lemma isOpen_iff_of_isColimit_cofork (c : Cofork f g) (hc : IsColimit c) (U : Se
   constructor
   · intro h
     exact h .one
-  · rintro h (_ | _)
+  · rintro h (- | -)
     · rw [← c.w .left]
       exact Continuous.isOpen_preimage f.hom.continuous (c.π ⁻¹' U) h
     · exact h

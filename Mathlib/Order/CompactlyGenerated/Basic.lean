@@ -9,12 +9,12 @@ public import Mathlib.Basic.Finite.Set
 public import Mathlib.Data.Finset.Order
 public import Mathlib.Data.Set.Lattice.Order
 public import Mathlib.Order.Atoms
-public import Mathlib.Order.Interval.Set.OrderIso
 public import Mathlib.Order.SupClosed
 public import Mathlib.Order.SupIndep
 public import Mathlib.Order.Zorn
 public import Mathlib.Tactic.TFAE
 
+import Mathlib.Order.Interval.Set.OrderIso
 import Mathlib.Order.OrderIsoNat
 
 /-!
@@ -25,19 +25,23 @@ is well-founded. In this file we define three especially-useful characterisation
 proofs that they are indeed equivalent to well-foundedness.
 
 ## Main definitions
+
 * `CompleteLattice.IsSupClosedCompact`
 * `CompleteLattice.IsSupFiniteCompact`
 * `IsCompactElement`
 * `IsCompactlyGenerated`
 
 ## Main results
+
 The main result is that the following four conditions are equivalent for a complete lattice:
+
 * `well_founded (>)`
 * `CompleteLattice.IsSupClosedCompact`
 * `CompleteLattice.IsSupFiniteCompact`
 * `∀ k, IsCompactElement k`
 
 This is demonstrated by means of the following four lemmas:
+
 * `CompleteLattice.WellFounded.isSupFiniteCompact`
 * `CompleteLattice.IsSupFiniteCompact.isSupClosedCompact`
 * `CompleteLattice.IsSupClosedCompact.wellFounded`
@@ -47,7 +51,8 @@ We also show well-founded lattices are compactly generated
 (`CompleteLattice.isCompactlyGenerated_of_wellFounded`).
 
 ## References
-- [G. Călugăreanu, *Lattice Concepts of Module Theory*][calugareanu]
+
+* {cite "calugareanu"}[G. Călugăreanu, _Lattice Concepts of Module Theory_]
 
 ## Tags
 
@@ -138,13 +143,13 @@ lemma IsCompactElement.exists_le_finsetSup_of_le_isLUB {α : Type*} [Semilattice
     ∃ t : Finset α, ↑t ⊆ s ∧ k ≤ t.sup id := by
   classical
   have hdir : DirectedOn (· ≤ ·) {x | ∃ t : Finset α, ↑t ⊆ s ∧ x = t.sup id} := by
-    rintro _ ⟨t, ht, rfl⟩ _ ⟨t', ht', rfl⟩
+    rintro - ⟨t, ht, rfl⟩ - ⟨t', ht', rfl⟩
     use (t ∪ t').sup id
     grind
   specialize hk {x | ∃ t : Finset α, ↑t ⊆ s ∧ x = t.sup id} u ⟨⊥, ∅, by simp⟩ hdir
   simp only [Set.mem_ofPred_eq, ↓existsAndEq, and_true] at hk
   refine hk ⟨?_, ?_⟩ hle
-  · rintro _ ⟨t, ht, rfl⟩
+  · rintro - ⟨t, ht, rfl⟩
     exact Finset.sup_le fun x hx => hu.1 (ht hx)
   · intro u' hu'
     refine hu.2 (upperBounds_mono_set ?_ hu')
@@ -252,7 +257,7 @@ protected lemma IsCompactElement.biSup {ι : Type*} {s : Set ι} (hs : s.Finite)
 
 protected lemma IsCompactElement.sSup (hs : s.Finite) (h : ∀ a ∈ s, IsCompactElement a) :
     IsCompactElement (sSup s) := by
-  have := hs.to_subtype; rw [sSup_eq_iSup']; exact .iSup fun a ↦ h _ a.2
+  have := hs.to_subtype; rw [sSup_eq_iSup']; exact .iSup fun a ↦ h _ a.property
 
 lemma IsCompactElement.exists_finsetSup_eq_of_isLUB {α : Type*} [SemilatticeSup α] [OrderBot α]
     {a : α} (ha : IsCompactElement a) {s : Set α} (hs : IsLUB s a) :
@@ -362,13 +367,15 @@ theorem WellFoundedLT.finite_of_sSupIndep [WellFoundedLT α] {s : Set α}
     (hs : sSupIndep s) : s.Finite := by
   by_contra inf
   let e := (Infinite.sdiff inf <| finite_singleton ⊥).to_subtype.natEmbedding
-  let a n := ⨆ i ≥ n, (e i).1
-  have sup_le n : (e n).1 ⊔ a (n + 1) ≤ a n := sup_le_iff.mpr ⟨le_iSup₂_of_le n le_rfl le_rfl,
+  let a n := ⨆ i ≥ n, (e i).val
+  have sup_le n : (e n).val ⊔ a (n + 1) ≤ a n := sup_le_iff.mpr ⟨le_iSup₂_of_le n le_rfl le_rfl,
     iSup₂_le fun i hi ↦ le_iSup₂_of_le i (n.le_succ.trans hi) le_rfl⟩
   have lt n : a (n + 1) < a n := (Disjoint.right_lt_sup_of_left_ne_bot
-    ((hs (e n).2.1).mono_right <| iSup₂_le fun i hi ↦ le_sSup ?_) (e n).2.2).trans_le (sup_le n)
+    ((hs (e n).property.1).mono_right <| iSup₂_le fun i hi ↦ le_sSup ?_)
+    (e n).property.2).trans_le (sup_le n)
   · exact (RelEmbedding.natGT a lt).not_wellFounded wellFounded_lt
-  exact ⟨(e i).2.1, fun h ↦ n.lt_succ_self.not_ge <| hi.trans_eq <| e.2 <| Subtype.val_injective h⟩
+  exact ⟨(e i).property.1, fun h ↦
+    n.lt_succ_self.not_ge <| hi.trans_eq <| e.inj' <| Subtype.val_injective h⟩
 
 theorem WellFoundedLT.finite_ne_bot_of_iSupIndep [WellFoundedLT α]
     {ι : Type*} {t : ι → α} (ht : iSupIndep t) : Set.Finite {i | t i ≠ ⊥} := by
@@ -503,7 +510,7 @@ theorem sSupIndep_iff_finite {s : Set α} :
     classical
       have h' := (h (insert a t) ?_ (t.mem_insert_self a)).eq_bot
       · rwa [Finset.coe_insert, Set.insert_sdiff_self_of_notMem] at h'
-        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (Set.mem_singleton a)
+        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (mem_singleton_self a)
       · rw [Finset.coe_insert, Set.insert_subset_iff]
         exact ⟨ha, Set.Subset.trans ht sdiff_subset⟩⟩
 
@@ -546,7 +553,7 @@ theorem sSupIndep_iUnion_of_directed {η : Type*} {s : η → Set α}
     obtain ⟨i, hi⟩ := hs.finset_le fi.toFinset
     exact (h i).mono
         (Set.Subset.trans hI <| Set.iUnion₂_subset fun j hj => hi j (fi.mem_toFinset.2 hj))
-  · rintro a ⟨_, ⟨i, _⟩, _⟩
+  · rintro a ⟨-, ⟨i, -⟩, -⟩
     exfalso
     exact hη ⟨i⟩
 
@@ -573,6 +580,14 @@ lemma iSupIndep.disjoint_biSup_biSup {ι : Type*} [IsModularLattice α]
     Disjoint (⨆ i ∈ s, f i) (⨆ i ∈ t, f i) :=
   disjoint_biSup_of_finite_disjoint_biSup fun _ h₁ h₂ ↦
     disjoint_biSup_biSup' hf (Set.disjoint_of_subset_left h₁ hst) h₂
+
+theorem sSupIndep.disjoint_sSup_sSup [IsModularLattice α] {s t u : Set α} (hs : sSupIndep s)
+    (hts : t ⊆ s) (hus : u ⊆ s) (hdisj : Disjoint t u) :
+    Disjoint (sSup t) (sSup u) := by
+  have hsub {v : Set α} (hvs : v ⊆ s) : v ⊆ Set.range (Subtype.val (p := (· ∈ s))) :=
+    fun x hx => ⟨⟨x, hvs hx⟩, rfl⟩
+  rw [← biSup_preimage (hsub hts), ← biSup_preimage (hsub hus)]
+  exact (sSupIndep_iff s |>.mp hs).disjoint_biSup_biSup (hdisj.preimage _)
 
 lemma IsAtom.isCompactElement (ha : IsAtom a) : IsCompactElement a := by
   by_contra h
@@ -613,7 +628,7 @@ theorem Iic_coatomic_of_compact_element {k : α} (h : IsCompactElement k) :
   right
   have ⟨a, ba, h⟩ := zorn_le_nonempty₀ (Set.Iio k) ?_ b (lt_of_le_of_ne hbk H)
   · refine ⟨⟨a, le_of_lt h.prop⟩, ⟨ne_of_lt h.prop, fun c hck => by_contradiction fun c₀ => ?_⟩, ba⟩
-    cases h.eq_of_le (y := c.1) (lt_of_le_of_ne c.2 fun con ↦ c₀ (Subtype.ext con)) hck.le
+    cases h.eq_of_le (y := c.val) (lt_of_le_of_ne c.property fun con ↦ c₀ (Subtype.ext con)) hck.le
     exact lt_irrefl _ hck
   · intro S SC cC I _
     by_cases hS : S.Nonempty
@@ -652,7 +667,7 @@ theorem iSupIndep.iInf {ι : Type*} {κ : ι → Type*} (f : (i : ι) → κ i �
       refine Finset.SupIndep.biUnion ?_ (by grind)
       apply ((h_indep i).supIndep' _).mono
       simp_rw [Finset.sup_le_iff, Finset.mem_filter, and_imp]
-      rintro _ _ _ _ rfl
+      rintro - - - - rfl
       exact iInf_le _ _
 
 instance (priority := 100) isAtomic_of_complementedLattice [ComplementedLattice α] : IsAtomic α :=
@@ -673,7 +688,7 @@ instance (priority := 100) isAtomic_of_complementedLattice [ComplementedLattice 
       rw [← Subtype.coe_le_coe, Subtype.coe_mk] at hac
       exact ⟨a, ha.of_isAtom_coe_Iic, hac.trans hcb⟩⟩
 
-/-- See [Lemma 5.1][calugareanu]. -/
+/-- See {cite "calugareanu"}[Lemma 5.1]. -/
 instance (priority := 100) isAtomistic_of_complementedLattice [ComplementedLattice α] :
     IsAtomistic α :=
   CompleteLattice.isAtomistic_iff.2 fun b =>
@@ -689,7 +704,7 @@ instance (priority := 100) isAtomistic_of_complementedLattice [ComplementedLatti
         rw [eq_bot_iff]
         apply le_trans (le_inf _ hac) hc.disjoint.le_bot
         rw [← Subtype.coe_le_coe, Subtype.coe_mk]
-        exact le_sSup ⟨ha.of_isAtom_coe_Iic, a.2⟩, fun _ => And.left⟩
+        exact le_sSup ⟨ha.of_isAtom_coe_Iic, a.property⟩, fun _ => And.left⟩
 
 /-!
 Now we will prove that a compactly generated modular atomistic lattice is a complemented lattice.
@@ -713,7 +728,7 @@ theorem exists_sSupIndep_disjoint_sSup_atoms (b c : α) (hbc : b ≤ c)
         fun _ => Set.subset_sUnion_of_mem⟩
   swap
   · rw [sSup_sUnion, ← sSup_image, DirectedOn.disjoint_sSup_right]
-    · rintro _ ⟨s, hs, rfl⟩
+    · rintro - ⟨s, hs, rfl⟩
       exact (hc1 hs).2.1
     · rw [directedOn_image]
       exact hc2.directedOn.mono @fun s t => sSup_le_sSup
@@ -730,12 +745,12 @@ theorem exists_sSupIndep_disjoint_sSup_atoms (b c : α) (hbc : b ≤ c)
   rw [← disjoint_iff] at con
   have a_dis_Sup_s : Disjoint a (sSup s) := con.mono_right le_sup_right
   rw [s_max ⟨fun x hx => ?_, ?_, fun x hx => ?_⟩ Set.subset_union_left]
-  · exact Set.mem_union_right _ (Set.mem_singleton _)
+  · exact Set.mem_union_right _ (mem_singleton_self _)
   · rw [sSup_union, sSup_singleton]
     exact b_inf_Sup_s.disjoint_sup_right_of_disjoint_sup_left con.symm
   · rw [Set.mem_union, Set.mem_singleton_iff] at hx
     obtain rfl | xa := eq_or_ne x a
-    · simp only [Set.mem_singleton, Set.insert_sdiff_of_mem, Set.union_singleton]
+    · simp only [mem_singleton_self, Set.insert_sdiff_of_mem, Set.union_singleton]
       exact con.mono_right ((sSup_le_sSup Set.sdiff_subset).trans le_sup_right)
     · have h : (s ∪ {a}) \ {x} = s \ {x} ∪ {a} := by
         simp only [Set.union_singleton]
@@ -768,14 +783,14 @@ theorem exists_sSupIndep_of_sSup_atoms_eq_top (h : sSup {a : α | IsAtom a} = �
     ∃ s : Set α, sSupIndep s ∧ sSup s = ⊤ ∧ ∀ ⦃a⦄, a ∈ s → IsAtom a :=
   exists_sSupIndep_of_sSup_atoms ⊤ (by simpa)
 
-/-- See [Theorem 6.6][calugareanu]. -/
+/-- See {cite "calugareanu"}[Theorem 6.6]. -/
 theorem complementedLattice_of_sSup_atoms_eq_top (h : sSup { a : α | IsAtom a } = ⊤) :
     ComplementedLattice α where
   exists_isCompl b :=
     let ⟨s, _, hcompl, _⟩ := exists_sSupIndep_isCompl_sSup_atoms (by simpa) b
     ⟨sSup s, hcompl⟩
 
-/-- See [Theorem 6.6][calugareanu]. -/
+/-- See {cite "calugareanu"}[Theorem 6.6]. -/
 theorem complementedLattice_of_isAtomistic [IsAtomistic α] : ComplementedLattice α :=
   complementedLattice_of_sSup_atoms_eq_top sSup_atoms_eq_top
 

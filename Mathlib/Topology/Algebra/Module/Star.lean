@@ -15,8 +15,6 @@ public import Mathlib.Topology.Algebra.Star
 
 @[expose] public section
 
-
-
 @[inherit_doc]
 notation:25 M " →L⋆[" R "] " M₂ => ContinuousLinearMap (starRingEnd R) M M₂
 
@@ -97,7 +95,7 @@ theorem continuous_decomposeProdAdjoint [IsTopologicalAddGroup A] [ContinuousSta
 @[fun_prop]
 theorem continuous_decomposeProdAdjoint_symm [ContinuousAdd A] :
     Continuous (StarModule.decomposeProdAdjoint R A).symm :=
-  (continuous_subtype_val.comp continuous_fst).add (continuous_subtype_val.comp continuous_snd)
+  (continuous_subtypeVal.comp continuous_fst).add (continuous_subtypeVal.comp continuous_snd)
 
 /-- The self-adjoint part of an element of a star module, as a continuous linear map. -/
 @[simps! -isSimp]

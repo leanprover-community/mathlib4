@@ -5,6 +5,8 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
@@ -18,12 +20,11 @@ We also show that outer measures on a type `α` form a complete lattice.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Outer_measure>
+* {url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 
 outer measure
-
 -/
 
 @[expose] public section
@@ -187,9 +188,11 @@ theorem smul_iSup {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ �
 end Supremum
 
 @[mono, gcongr]
-theorem mono'' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
+theorem mono' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
     m₁ s₁ ≤ m₂ s₂ :=
   (hm s₁).trans (m₂.mono hs)
+
+@[deprecated (since := "2026-11-23")] alias mono'' := MeasureTheory.OuterMeasure.mono'
 
 /-- The pushforward of `m` along `f`. The outer measure on `s` is defined to be `m (f ⁻¹' s)`. -/
 def map {β} (f : α → β) : OuterMeasure α →ₗ[ℝ≥0∞] OuterMeasure β where

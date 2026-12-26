@@ -15,7 +15,6 @@ the diagonal is an entourage of itself.
 It induces the discrete topology.
 
 It is complete.
-
 -/
 
 public section
@@ -74,6 +73,6 @@ variable {x} in
 /-- On a space with a discrete uniformity, any function is uniformly continuous. -/
 theorem uniformContinuous {Y : Type*} [UniformSpace Y] (f : X → Y) :
     UniformContinuous f := by
-  simp only [uniformContinuous_iff_le_comap, DiscreteUniformity.eq_bot, bot_le]
+  simp [uniformContinuous_iff_le_comap, DiscreteUniformity.eq_bot]
 
 end DiscreteUniformity

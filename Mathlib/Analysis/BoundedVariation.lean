@@ -30,7 +30,6 @@ are also differentiable almost everywhere.
 * `LipschitzOnWith.ae_differentiableWithinAt` is the same result for Lipschitz functions.
 
 We also give several variations around these results.
-
 -/
 
 public section
@@ -63,7 +62,7 @@ lemma eVariationOn_bilinear_comp_le (hf : ∀ x ∈ s, ‖f x‖ₑ ≤ C) (hg :
     gcongr with i hi
     apply edist_triangle
   _ = ∑ i ∈ range n, ‖B (f (u (i + 1)) - f (u i)) (g (u (i + 1)))‖ₑ +
-      ∑ i ∈ range n, ‖B (f (u i)) (g (u (i + 1)) - g (u i))‖ₑ := by simp [edist_eq_enorm_sub]
+      ∑ i ∈ range n, ‖B (f (u i)) (g (u (i + 1)) - g (u i))‖ₑ := by simp [eDist_eq_eNorm_sub]
   _ ≤ ∑ i ∈ range n, ‖B‖ₑ * ‖f (u (i + 1)) - f (u i)‖ₑ * ‖g (u (i + 1))‖ₑ +
       ∑ i ∈ range n, ‖B‖ₑ * ‖f (u i)‖ₑ * ‖g (u (i + 1)) - g (u i)‖ₑ := by
     gcongr with i hi i hi
@@ -79,7 +78,7 @@ lemma eVariationOn_bilinear_comp_le (hf : ∀ x ∈ s, ‖f x‖ₑ ≤ C) (hg :
     simp only [← sum_mul, ← mul_sum]
     ring
   _ ≤ ‖B‖ₑ * D * eVariationOn f s + ‖B‖ₑ * C * eVariationOn g s := by
-    simp only [← edist_eq_enorm_sub]
+    simp only [← eDist_eq_eNorm_sub]
     gcongr
     · exact eVariationOn.sum_le_of_monotoneOn_Iic (u_mono.monotoneOn _) (fun i hi ↦ u_mem i)
     · exact eVariationOn.sum_le_of_monotoneOn_Iic (u_mono.monotoneOn _) (fun i hi ↦ u_mem i)
@@ -107,13 +106,13 @@ lemma BoundedVariationOn.bilinear_comp
   · simp
   suffices eVariationOn (fun x ↦ (B (f x)) (g x)) s < ∞ from ne_of_lt this
   have A (y) (hy : y ∈ s) : ‖f y‖ₑ ≤ ‖f x‖ₑ + eVariationOn f s := by
-    grw [show f y = f x + (f y - f x) by abel, enorm_add_le, ← edist_eq_enorm_sub,
+    grw [show f y = f x + (f y - f x) by abel, eNorm_add_le, ← eDist_eq_eNorm_sub,
       eVariationOn.edist_le _ hy hx]
   have A' (y) (hy : y ∈ s) : ‖g y‖ₑ ≤ ‖g x‖ₑ + eVariationOn g s := by
-    grw [show g y = g x + (g y - g x) by abel, enorm_add_le, ← edist_eq_enorm_sub,
+    grw [show g y = g x + (g y - g x) by abel, eNorm_add_le, ← eDist_eq_eNorm_sub,
       eVariationOn.edist_le _ hy hx]
   grw [eVariationOn_bilinear_comp_le A A']
-  simp [mul_add, ENNReal.mul_lt_top_iff, hf.lt_top, hg.lt_top]
+  finiteness
 
 @[to_fun]
 lemma BoundedVariationOn.smul {𝕜 : Type*} {f : α → 𝕜} {g : α → F}
@@ -152,23 +151,29 @@ end
 
 namespace BoundedVariationOn
 
-variable {α E M : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable {X E M : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
   [PseudoEMetricSpace M]
-  [SecondCountableTopologyEither α M] [MeasurableSpace α] [BorelSpace α]
-  [NormedAddCommGroup E] [SecondCountableTopologyEither α E]
+  [SecondCountableTopologyEither X M] [MeasurableSpace X]
+  [NormedAddCommGroup E] [SecondCountableTopologyEither X E]
 
-theorem stronglyMeasurable {f : α → M} (hf : BoundedVariationOn f univ) :
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace X]
+
+theorem stronglyMeasurable {f : X → M} (hf : BoundedVariationOn f univ) :
     StronglyMeasurable f :=
   StronglyMeasurable.of_countable_not_continuousAt hf.countable_not_continuousAt
 
-theorem measurable [MeasurableSpace M] [BorelSpace M] {f : α → M} (hf : BoundedVariationOn f univ) :
+theorem measurable [MeasurableSpace M] [BorelSpace M] {f : X → M} (hf : BoundedVariationOn f univ) :
     Measurable f :=
   hf.stronglyMeasurable.measurable
 
-variable {μ : Measure α} {f : α → E}
+end OpensMeasurableSpace
+
+variable [BorelSpace X] {μ : Measure X} {f : X → E}
 
 theorem memLp_top (hf : BoundedVariationOn f univ) : MemLp f ∞ μ := by
-  rcases isEmpty_or_nonempty α with hα | ⟨⟨x⟩⟩
+  rcases isEmpty_or_nonempty X with hα | ⟨⟨x⟩⟩
   · simp only [MemLp.of_discrete]
   apply memLp_top_of_bound hf.stronglyMeasurable.aestronglyMeasurable
     (‖f x‖ + (eVariationOn f univ).toReal)

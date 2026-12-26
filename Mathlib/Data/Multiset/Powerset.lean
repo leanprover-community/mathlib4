@@ -22,7 +22,7 @@ open List
 
 variable {α : Type*}
 
-/-! ### powerset -/
+/-! ## powerset -/
 
 -- TODO: Write a more efficient version (this is slightly slower due to the `map (↑)`).
 /-- A helper function for the powerset of a multiset. Given a list `l`, returns a list
@@ -183,8 +183,7 @@ lemma powerset_strictMono : StrictMono (@Multiset.powerset α) :=
 lemma powerset_mono : Monotone (@Multiset.powerset α) :=
   powerset_strictMono.monotone
 
-/-! ### powersetCard -/
-
+/-! ## powersetCard -/
 
 /-- Helper function for `powersetCard`. Given a list `l`, `powersetCardAux n l` is the list
 of sublists of length `n`, as multisets. -/
@@ -297,14 +296,14 @@ theorem powersetCard_card_add (s : Multiset α) {i : ℕ} (hi : 0 < i) :
 @[simp]
 theorem powersetCard_self (s : Multiset α) : powersetCard s.card s = {s} := by
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem powersetCard_map {β : Type*} (f : α → β) (n : ℕ) (s : Multiset α) :
     powersetCard n (s.map f) = (powersetCard n s).map (map f) := by
   induction s using Multiset.induction generalizing n with
-  | empty => cases n <;> simp [powersetCard_zero_left]
+  | zero => cases n <;> simp [powersetCard_zero_left]
   | cons t s ih => cases n <;> simp [ih]
 
 lemma _root_.Disjoint.powersetCard_powersetCard_multiset {s t : Multiset α}

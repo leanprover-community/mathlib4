@@ -20,13 +20,11 @@ living in `Prod` and `Sigma` types respectively. Their definitions can be found 
 
 public section
 
-
 variable {α β : Type*}
 
 namespace List
 
-/-! ### product -/
-
+/-! ## product -/
 
 @[simp]
 theorem nil_product (l : List β) : (@nil α) ×ˢ l = [] :=
@@ -45,7 +43,7 @@ theorem product_nil : ∀ l : List α, l ×ˢ (@nil β) = []
 @[simp]
 theorem mem_product {l₁ : List α} {l₂ : List β} {a : α} {b : β} :
     (a, b) ∈ l₁ ×ˢ l₂ ↔ a ∈ l₁ ∧ b ∈ l₂ := by
-  simp_all [SProd.sprod, product, mem_flatMap, mem_map, Prod.ext_iff, and_left_comm]
+  simp [SProd.sprod, product, mem_flatMap, mem_map, Prod.ext_iff, and_left_comm]
 
 theorem length_product (l₁ : List α) (l₂ : List β) :
     length (l₁ ×ˢ l₂) = length l₁ * length l₂ := by
@@ -55,8 +53,7 @@ theorem length_product (l₁ : List α) (l₂ : List β) :
     simp only [length, product_cons, length_append, IH, Nat.add_mul, Nat.one_mul, length_map,
       Nat.add_comm]
 
-/-! ### sigma -/
-
+/-! ## sigma -/
 
 variable {σ : α → Type*}
 
@@ -80,7 +77,7 @@ theorem mem_sigma {l₁ : List α} {l₂ : ∀ a, List (σ a)} {a : α} {b : σ 
   simp [List.sigma, mem_flatMap, mem_map, exists_and_left, and_left_comm,
     exists_eq_left, exists_eq_right]
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 @[simp 1100]
 theorem mem_map_swap (x : α) (y : β) (xs : List (α × β)) :

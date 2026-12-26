@@ -12,9 +12,6 @@ public import Mathlib.Probability.Kernel.Composition.MeasureComp
 import Mathlib.MeasureTheory.Constructions.Cylinders
 import Mathlib.MeasureTheory.MeasurableSpace.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of random variables with respect to a kernel and a measure
 
@@ -143,7 +140,7 @@ theorem indepFun_iff_measure_inter_preimage_eq_mul {mβ : MeasurableSpace β}
         → ∀ᵐ a ∂μ, κ a (f ⁻¹' s ∩ g ⁻¹' t) = κ a (f ⁻¹' s) * κ a (g ⁻¹' t) := by
   constructor <;> intro h
   · refine fun s t hs ht => h (f ⁻¹' s) (g ⁻¹' t) ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩
-  · rintro _ _ ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩; exact h s t hs ht
+  · rintro - - ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩; exact h s t hs ht
 
 alias ⟨IndepFun.measure_inter_preimage_eq_mul, _⟩ := indepFun_iff_measure_inter_preimage_eq_mul
 
@@ -181,12 +178,10 @@ theorem iIndepFun.congr' {β : ι → Type*} {mβ : ∀ i, MeasurableSpace (β i
   have A i (hi : i ∈ S) : (κ a) (g i ⁻¹' sets i) = (κ a) (f i ⁻¹' sets i) := by
     apply measure_congr
     filter_upwards [ha i hi] with ω hω
-    change (g i ω ∈ sets i) = (f i ω ∈ sets i)
     simp [hω]
   have B : (κ a) (⋂ i ∈ S, g i ⁻¹' sets i) = (κ a) (⋂ i ∈ S, f i ⁻¹' sets i) := by
     apply measure_congr
     filter_upwards [(ae_ball_iff (Finset.countable_toSet S)).2 ha] with ω hω
-    change (ω ∈ ⋂ i ∈ S, g i ⁻¹' sets i) = (ω ∈ ⋂ i ∈ S, f i ⁻¹' sets i)
     simp +contextual [hω]
   convert! h'a using 2 with i hi
   exact A i hi
@@ -237,17 +232,17 @@ theorem IndepFun.congr' {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'}
     {f' : Ω → β} {g' : Ω → β'} (hfg : IndepFun f g κ μ)
     (hf : ∀ᵐ a ∂μ, f =ᵐ[κ a] f') (hg : ∀ᵐ a ∂μ, g =ᵐ[κ a] g') :
     IndepFun f' g' κ μ := by
-  rintro _ _ ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
+  rintro - - ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
   filter_upwards [hf, hg, hfg _ _ ⟨_, hA, rfl⟩ ⟨_, hB, rfl⟩] with a hf' hg' hfg'
-  have h1 : f ⁻¹' A =ᵐ[κ a] f' ⁻¹' A := hf'.fun_comp (· ∈ A)
-  have h2 : g ⁻¹' B =ᵐ[κ a] g' ⁻¹' B := hg'.fun_comp (· ∈ B)
+  have h1 : f ⁻¹' A =ᵐ[κ a] f' ⁻¹' A := hf'.preimage A
+  have h2 : g ⁻¹' B =ᵐ[κ a] g' ⁻¹' B := hg'.preimage B
   rwa [← measure_congr h1, ← measure_congr h2, ← measure_congr (h1.inter h2)]
 
 theorem IndepFun.comp {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'}
     {mγ : MeasurableSpace γ} {mγ' : MeasurableSpace γ'} {φ : β → γ} {ψ : β' → γ'}
     (hfg : IndepFun f g κ μ) (hφ : Measurable φ) (hψ : Measurable ψ) :
     IndepFun (φ ∘ f) (ψ ∘ g) κ μ := by
-  rintro _ _ ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
+  rintro - - ⟨A, hA, rfl⟩ ⟨B, hB, rfl⟩
   apply hfg
   · exact ⟨φ ⁻¹' A, hφ hA, Set.preimage_comp.symm⟩
   · exact ⟨ψ ⁻¹' B, hψ hB, Set.preimage_comp.symm⟩
@@ -258,8 +253,8 @@ theorem IndepFun.comp₀ {mβ : MeasurableSpace β} {mβ' : MeasurableSpace β'}
     (hf : AEMeasurable f (κ ∘ₘ μ)) (hg : AEMeasurable g (κ ∘ₘ μ))
     (hφ : AEMeasurable φ ((κ ∘ₘ μ).map f)) (hψ : AEMeasurable ψ ((κ ∘ₘ μ).map g)) :
     IndepFun (φ ∘ f) (ψ ∘ g) κ μ := by
-  have h : IndepFun ((hφ.mk φ) ∘ f) ((hψ.mk ψ) ∘ g) κ μ := by
-    refine IndepFun.comp hfg hφ.measurable_mk hψ.measurable_mk
+  have h : IndepFun ((hφ.mk φ) ∘ f) ((hψ.mk ψ) ∘ g) κ μ :=
+    IndepFun.comp hfg hφ.measurable_mk hψ.measurable_mk
   have hφ_ae := ae_of_ae_map hf hφ.ae_eq_mk
   have hψ_ae := ae_of_ae_map hg hψ.ae_eq_mk
   refine IndepFun.congr' h ?_ ?_
@@ -329,7 +324,6 @@ theorem indepFun_iff_compProd_map_prod_eq_compProd_prod_map_map
 section iIndepFun
 variable {β : ι → Type*} {m : ∀ i, MeasurableSpace (β i)} {f : ∀ i, Ω → β i}
 
-
 /-- If `f` is a family of mutually independent random variables (`iIndepFun m f μ`) and `S, T` are
 two disjoint index sets, then the tuple formed by `f i` for `i ∈ S` is independent of the
 tuple `(f i)_i` for `i ∈ T`. -/
@@ -360,7 +354,7 @@ theorem iIndepFun.indepFun_set (S T : Set ι) (hST : Disjoint S T)
   refine IndepSets.indep (Measurable.comap_le (measurable_pi_iff.mpr fun i => hf_meas i))
     (Measurable.comap_le (measurable_pi_iff.mpr fun i => hf_meas i)) hπS_pi hπT_pi hπS_gen hπT_gen
     ?_
-  rintro _ _ ⟨s, ⟨s', sets_s, hs1, hs2⟩, rfl⟩ ⟨t, ⟨t', sets_t, ht1, ht2⟩, rfl⟩
+  rintro - - ⟨s, ⟨s', sets_s, hs1, hs2⟩, rfl⟩ ⟨t, ⟨t', sets_t, ht1, ht2⟩, rfl⟩
   simp only [mem_pi, mem_univ, mem_ofPred_eq, forall_const, Subtype.forall] at hs1 ht1
   rw [hs2, ht2]
   classical
@@ -415,9 +409,9 @@ theorem iIndepFun.indepFun_set (S T : Set ι) (hST : Disjoint S T)
     Finset.prod_union, Finset.prod_image (by simp), Finset.prod_image (by simp)]
   · congr 1
     · refine Finset.prod_congr rfl fun i hi => ?_
-      rw [h_sets_t'_univ i.2, Set.inter_univ]
+      rw [h_sets_t'_univ i.property, Set.inter_univ]
     · refine Finset.prod_congr rfl fun i hi => ?_
-      rw [h_sets_s'_univ i.2, Set.univ_inter]
+      rw [h_sets_s'_univ i.property, Set.univ_inter]
   · rw [Finset.disjoint_iff_inter_eq_empty]
     grind
 
@@ -689,7 +683,7 @@ theorem iIndepSet.iIndepFun_indicator [Zero β] [One β] {m : MeasurableSpace β
   simp_rw [Set.indicator_const_preimage_eq_union]
   apply hs _ fun i _hi ↦ ?_
   have hsi : MeasurableSet[generateFrom {s i}] (s i) :=
-    measurableSet_generateFrom (Set.mem_singleton _)
+    measurableSet_generateFrom (mem_singleton_self _)
   refine
     MeasurableSet.union (MeasurableSet.ite' (fun _ => hsi) fun _ => ?_)
       (MeasurableSet.ite' (fun _ => hsi.compl) fun _ => ?_)

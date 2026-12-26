@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Endofunctors as a monoidal category.
 
@@ -23,7 +20,6 @@ I suspect this is harder than is usually made out.
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -150,7 +146,7 @@ theorem ε_naturality {X Y : C} (f : X ⟶ Y) [F.LaxMonoidal] :
     (ε F).app X ≫ (F.obj (𝟙_ M)).map f = f ≫ (ε F).app Y :=
   ((ε F).naturality f).symm
 
-@[reassoc (attr := simp)]
+@[reassoc]
 theorem η_naturality {X Y : C} (f : X ⟶ Y) [F.OplaxMonoidal] :
     (η F).app X ≫ (𝟙_ (C ⥤ C)).map f = (η F).app X ≫ f := by
   simp
@@ -238,7 +234,7 @@ theorem η_app_obj (n : M) (X : C) [F.Monoidal] :
     (η F).app ((F.obj n).obj X) = (μ F n (𝟙_ M)).app X ≫ (F.map (ρ_ n).hom).app X := by
   rw [map_rightUnitor]
   dsimp
-  simp only [Category.comp_id, μ_δ_app_assoc]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in -- Needed below
 @[reassoc]

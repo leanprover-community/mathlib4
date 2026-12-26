@@ -24,11 +24,9 @@ This file defines notions of two points being on the same or opposite sides of a
   subspace `s`.
 * `s.SOppSide x y`: The points `x` and `y` are strictly on opposite sides of the affine
   subspace `s`.
-
 -/
 
 @[expose] public section
-
 
 variable {R V V' P P' : Type*}
 
@@ -481,7 +479,7 @@ theorem sOppSide_iff_exists_right {s : AffineSubspace R P} {x y p₂ : P} (h : p
     s.SOppSide x y ↔ x ∉ s ∧ y ∉ s ∧ ∃ p₁ ∈ s, SameRay R (x -ᵥ p₁) (p₂ -ᵥ y) := by
   rw [SOppSide, and_comm, wOppSide_iff_exists_right h, and_assoc, and_congr_right_iff,
     and_congr_right_iff]
-  rintro _ hy
+  rintro - hy
   rw [or_iff_right hy]
 
 theorem WSameSide.trans {s : AffineSubspace R P} {x y z : P} (hxy : s.WSameSide x y)
@@ -801,7 +799,7 @@ theorem isConnected_setOfPred_wSameSide {s : AffineSubspace ℝ P} (x : P)
   · rw [setOfPred_wSameSide_eq_image2 hx hp, ← Set.image_prod]
     refine (isConnected_Ici.prod (isConnected_iff_connectedSpace.2 ?_)).image _
       ((continuous_fst.smul continuous_const).vadd continuous_snd).continuousOn
-    convert AddTorsor.connectedSpace s.direction s
+    exact AddTorsor.connectedSpace s.direction s
 
 @[deprecated (since := "2026-07-09")]
 alias isConnected_setOf_wSameSide := isConnected_setOfPred_wSameSide
@@ -824,7 +822,7 @@ theorem isConnected_setOfPred_sSameSide {s : AffineSubspace ℝ P} {x : P} (hx :
   rw [setOfPred_sSameSide_eq_image2 hx hp, ← Set.image_prod]
   refine (isConnected_Ioi.prod (isConnected_iff_connectedSpace.2 ?_)).image _
     ((continuous_fst.smul continuous_const).vadd continuous_snd).continuousOn
-  convert AddTorsor.connectedSpace s.direction s
+  exact AddTorsor.connectedSpace s.direction s
 
 @[deprecated (since := "2026-07-09")]
 alias isConnected_setOf_sSameSide := isConnected_setOfPred_sSameSide
@@ -854,7 +852,7 @@ theorem isConnected_setOfPred_wOppSide {s : AffineSubspace ℝ P} (x : P) (h : (
   · rw [setOfPred_wOppSide_eq_image2 hx hp, ← Set.image_prod]
     refine (isConnected_Iic.prod (isConnected_iff_connectedSpace.2 ?_)).image _
       ((continuous_fst.smul continuous_const).vadd continuous_snd).continuousOn
-    convert AddTorsor.connectedSpace s.direction s
+    exact AddTorsor.connectedSpace s.direction s
 
 @[deprecated (since := "2026-07-09")]
 alias isConnected_setOf_wOppSide := isConnected_setOfPred_wOppSide
@@ -877,7 +875,7 @@ theorem isConnected_setOfPred_sOppSide {s : AffineSubspace ℝ P} {x : P} (hx : 
   rw [setOfPred_sOppSide_eq_image2 hx hp, ← Set.image_prod]
   refine (isConnected_Iio.prod (isConnected_iff_connectedSpace.2 ?_)).image _
     ((continuous_fst.smul continuous_const).vadd continuous_snd).continuousOn
-  convert AddTorsor.connectedSpace s.direction s
+  exact AddTorsor.connectedSpace s.direction s
 
 @[deprecated (since := "2026-07-09")]
 alias isConnected_setOf_sOppSide := isConnected_setOfPred_sOppSide
@@ -933,7 +931,7 @@ lemma sSameSide_affineSpan_faceOpposite_of_sign_eq {w₁ w₂ : Fin (n + 1) → 
   left
   rcases h0.lt_or_gt with h | h
   · rw [sign_neg h, eq_comm, sign_eq_neg_one_iff] at hs
-    exact (mul_pos_of_neg_of_neg hs (inv_neg''.2 h)).le
+    exact (mul_pos_of_neg_of_neg hs (by simpa)).le
   · rw [sign_pos h, eq_comm, sign_eq_one_iff] at hs
     positivity
 

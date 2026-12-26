@@ -15,13 +15,13 @@ representations.
 
 ## Main definitions
 
-  * `Representation`
-  * `Representation.directSum`
-  * `Representation.prod`
-  * `Representation.tprod`
-  * `Representation.linHom`
-  * `Representation.dual`
-  * `Representation.free`
+* `Representation`
+* `Representation.directSum`
+* `Representation.prod`
+* `Representation.tprod`
+* `Representation.linHom`
+* `Representation.dual`
+* `Representation.free`
 
 ## Implementation notes
 
@@ -133,7 +133,8 @@ theorem asAlgebraHom_of (g : G) : asAlgebraHom ρ (of k G g) = ρ g := by
 section
 
 variable {k G V : Type*} [Semiring k] [Monoid G] [AddCommMonoid V] [Module k V]
-/-- If `ρ : Representation k G V`, then `ρ.asModule` is a type synonym for `V`,
+/--
+If `ρ : Representation k G V`, then `ρ.asModule` is a type synonym for `V`,
 which we equip with an instance `Module k[G] ρ.asModule`.
 
 You should use `asModuleEquiv : ρ.asModule ≃+ V` to translate terms.
@@ -145,7 +146,8 @@ deriving AddCommMonoid, Module k
 instance (ρ : Representation k G V) : Inhabited ρ.asModule where
   default := 0
 
-/-- The additive equivalence from the `Module k[G]` to the original vector space
+/--
+The additive equivalence from the `Module k[G]` to the original vector space
 of the representative.
 
 This is just the identity, but it is helpful for typechecking and keeping track of instances.
@@ -179,7 +181,8 @@ theorem asModuleEquiv_symm_map_rho (g : G) (x : V) :
   rw [LinearEquiv.symm_apply_eq]
   simp
 
-/-- Build a `Representation k G M` from a `[Module k[G] M]`.
+/--
+Build a `Representation k G M` from a `[Module k[G] M]`.
 
 This version is not always what we want, as it relies on an existing `[Module k M]` instance,
 along with a `[IsScalarTower k k[G] M]` instance.
@@ -196,7 +199,8 @@ section
 
 variable (M : Type*) [AddCommMonoid M] [Module k[G] M]
 
-/-- Build a `Representation` from a `[Module k[G] M]`.
+/--
+Build a `Representation` from a `[Module k[G] M]`.
 
 Note that the representation is built on `restrictScalars k k[G] M`,
 rather than on `M` itself.
@@ -220,7 +224,6 @@ Similarly, starting with `Module k[G] M`,
 after we convert to a representation and back to a module,
 we have `Module k[G] (restrictScalars k k[G] M)`.
 -/
-
 
 @[simp]
 theorem ofModule_asAlgebraHom_apply_apply (r : k[G])
@@ -629,17 +632,14 @@ theorem tprod_apply (g : G) : (ρV ⊗ ρW) g = TensorProduct.map (ρV g) (ρW g
 theorem smul_tprod_one_asModule (r : k[G]) (x : V) (y : W) :
     r • (show (ρV.tprod 1).asModule from x ⊗ₜ y) = (r • show ρV.asModule from x) ⊗ₜ y := by
   change asAlgebraHom (ρV ⊗ 1) _ _ = asAlgebraHom ρV _ _ ⊗ₜ _
-  simp only [asAlgebraHom_def, MonoidAlgebra.lift_apply, tprod_apply, MonoidHom.one_apply,
-    LinearMap.finsupp_sum_apply, LinearMap.smul_apply, TensorProduct.map_tmul, one_apply_eq_self]
-  simp only [Finsupp.sum, TensorProduct.sum_tmul]
+  simp only [asAlgebraHom_def, lift_apply, Finsupp.sum, tprod_apply, one_apply, coe_sum, coe_smul,
+    Finset.sum_apply, Pi.smul_apply, map_tmul, one_apply_eq_self, sum_tmul]
   rfl
 
 theorem smul_one_tprod_asModule (r : k[G]) (x : V) (y : W) :
     r • (show (1 ⊗ ρW).asModule from x ⊗ₜ y) = x ⊗ₜ (r • show ρW.asModule from y) := by
   change asAlgebraHom (1 ⊗ ρW) _ _ = _ ⊗ₜ asAlgebraHom ρW _ _
-  simp only [asAlgebraHom_def, MonoidAlgebra.lift_apply, tprod_apply, MonoidHom.one_apply,
-    LinearMap.finsupp_sum_apply, LinearMap.smul_apply, TensorProduct.map_tmul, one_apply_eq_self]
-  simp only [Finsupp.sum, TensorProduct.tmul_sum, TensorProduct.tmul_smul]
+  simp [asAlgebraHom_def, MonoidAlgebra.lift_apply, Finsupp.sum, TensorProduct.tmul_sum]
 
 end TensorProduct
 
@@ -679,11 +679,11 @@ def dual : Representation k G (Module.Dual k V) where
 theorem dual_apply (g : G) : (dual ρV) g = Module.Dual.transpose (R := k) (ρV g⁻¹) :=
   rfl
 
-/-- Given $k$-modules $V, W$, there is a homomorphism $φ : V^* ⊗ W → Hom_k(V, W)$
+/-- Given `k`-modules `V, W`, there is a homomorphism $`φ : V^* ⊗ W → Hom_k(V, W)`
 (implemented by `dualTensorHom` in `Mathlib/LinearAlgebra/Contraction.lean`).
-Given representations of $G$ on $V$ and $W$,there are representations of $G$ on $V^* ⊗ W$ and on
-$Hom_k(V, W)$.
-This lemma says that $φ$ is $G$-linear.
+Given representations of `G` on `V` and `W`,there are representations of `G` on $`V^* ⊗ W` and on
+$`Hom_k(V, W)`.
+This lemma says that `φ` is `G`-linear.
 -/
 theorem dualTensorHom_comm (g : G) :
     dualTensorHom k V W ∘ₗ TensorProduct.map (ρV.dual g) (ρW g) =
@@ -731,7 +731,7 @@ variable (k G) (α : Type*)
 noncomputable def finsuppLEquivFreeAsModule : (α →₀ k[G]) ≃ₗ[k[G]] (free k G α).asModule where
   toAddEquiv := (asModuleEquiv _).symm.toAddEquiv
   map_smul' x y := by
-    simp only [AddHom.toFun_eq_coe, coe_toAddHom, LinearEquiv.coe_coe, RingHom.id_apply,
+    simp only [AddHom.toFun_eq_coe, coe_toAddHom, LinearEquiv.coe_toLinearMap, RingHom.id_apply,
       (free k G α).asModuleEquiv.symm_apply_eq, asModuleEquiv_map_smul,
       LinearEquiv.apply_symm_apply]
     induction x using MonoidAlgebra.induction_linear with

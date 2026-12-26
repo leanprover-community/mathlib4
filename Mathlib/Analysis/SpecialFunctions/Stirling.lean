@@ -13,29 +13,29 @@ import Mathlib.Tactic.AdaptationNote
 # Stirling's formula
 
 This file proves Stirling's formula for the factorial.
-It states that $n!$ grows asymptotically like $\sqrt{2\pi n}(\frac{n}{e})^n$.
+It states that `n!` grows asymptotically like $`\sqrt{2\pi n}(\frac{n}{e})^n`.
 
 Also some _global_ bounds on the factorial function and the Stirling sequence are proved.
 
 ## Proof outline
 
-The proof follows: <https://proofwiki.org/wiki/Stirling%27s_Formula>.
+The proof follows: {url}`https://proofwiki.org/wiki/Stirling%27s_Formula`.
 
 We proceed in two parts.
 
-**Part 1**: We consider the sequence $a_n$ of fractions $\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}$
-and prove that this sequence converges to a real, positive number $a$. For this the two main
+*Part 1*: We consider the sequence $`a_n` of fractions $`\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}`
+and prove that this sequence converges to a real, positive number `a`. For this the two main
 ingredients are
-- taking the logarithm of the sequence and
-- using the series expansion of $\log(1 + x)$.
 
-**Part 2**: We use the fact that the series defined in part 1 converges against a real number $a$
-and prove that $a = \sqrt{\pi}$. Here the main ingredient is the convergence of Wallis' product
+* taking the logarithm of the sequence and
+* using the series expansion of $`\log(1 + x)`.
+
+*Part 2*: We use the fact that the series defined in part 1 converges against a real number `a`
+and prove that $`a = \sqrt{\pi}`. Here the main ingredient is the convergence of Wallis' product
 formula for `π`.
 -/
 
 @[expose] public section
-
 
 open scoped Topology Real Nat Asymptotics
 
@@ -45,13 +45,12 @@ open Finset Filter Real
 namespace Stirling
 
 /-!
-### Part 1
-https://proofwiki.org/wiki/Stirling%27s_Formula#Part_1
+## Part 1
+{url}`https://proofwiki.org/wiki/Stirling%27s_Formula#Part_1`
 -/
 
-
-/-- Define `stirlingSeq n` as $\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}$.
-Stirling's formula states that this sequence has limit $\sqrt(π)$.
+/-- Define `stirlingSeq n` as $`\frac{n!}{\sqrt{2n}(\frac{n}{e})^n}`.
+Stirling's formula states that this sequence has limit $`\sqrt(π)`.
 -/
 noncomputable def stirlingSeq (n : ℕ) : ℝ :=
   n ! / (√(2 * n : ℝ) * (n / exp 1) ^ n)
@@ -98,11 +97,11 @@ theorem log_stirlingSeq'_antitone : Antitone (Real.log ∘ stirlingSeq ∘ succ)
   antitone_nat_of_succ_le fun n =>
     sub_nonneg.mp <| (log_stirlingSeq_sdiff_hasSum n).nonneg fun m => by positivity
 
-/-- **Robbins' sharp stepwise bound** for the Stirling sequence:
+/-- *Robbins' sharp stepwise bound* for the Stirling sequence:
 `log (stirlingSeq n) - log (stirlingSeq (n+1)) ≤ 1 / (12 n (n + 1))`. -/
 theorem log_stirlingSeq_sdiff_le (n : ℕ) :
     log (stirlingSeq n) - log (stirlingSeq (n + 1)) ≤ 1 / (12 * n * (n + 1)) := by
-  rcases n with (_ | n)
+  rcases n with (- | n)
   · suffices 0 ≤ Real.log (Real.exp 1 / Real.sqrt 2) by simpa
     apply Real.log_nonneg
     grw [one_le_div (by positivity), Real.sqrt_le_left (by positivity), ← Real.add_one_le_exp]
@@ -112,6 +111,16 @@ theorem log_stirlingSeq_sdiff_le (n : ℕ) :
   suffices HasSum (fun j ↦ r ^ (j + 1) / 3) ((1 : ℝ) / (12 * (n + 1 : ℕ) * ((n + 1 : ℕ) + 1))) by
     refine hasSum_le (fun j ↦ ?_) (log_stirlingSeq_sdiff_hasSum n) this
     simpa [hr, field] using show (3 : ℝ) ≤ 2 * (j + 1) + 1 by grind
+  #adaptation_note /-- Since nightly-2026-11-18 (lean4#16525 changed which basis equation the
+  `grind` commutative-ring solver uses to simplify a monomial), `grind` no longer closes the sum
+  value on its own, so the identity is supplied explicitly. -/
+  have key : (1 - r)⁻¹ * r / 3 = (1 : ℝ) / (12 * (n + 1 : ℕ) * ((n + 1 : ℕ) + 1)) := by
+    have h0 : (2 * ((n : ℝ) + 1) + 1) ≠ 0 := by positivity
+    have h1 : ((n : ℝ) + 1) ≠ 0 := by positivity
+    have h2 : ((n : ℝ) + 2) ≠ 0 := by positivity
+    have hsub : 1 - r = 4 * ((n : ℝ) + 1) * ((n : ℝ) + 2) / (2 * ((n : ℝ) + 1) + 1) ^ 2 := by
+      rw [hr]; field_simp; ring
+    rw [hsub, hr]; push_cast; field_simp; ring
   grind [((hasSum_geometric_of_lt_one (by positivity) hr1).mul_right r).div_const 3]
 
 @[deprecated (since := "2026-06-03")] alias log_stirlingSeq_diff_le := log_stirlingSeq_sdiff_le
@@ -163,18 +172,15 @@ theorem stirlingSeq_has_pos_limit_a : ∃ a : ℝ, 0 < a ∧ Tendsto stirlingSeq
   exact tendsto_atTop_ciInf stirlingSeq'_antitone ⟨x, hx'⟩
 
 /-!
-### Part 2
-https://proofwiki.org/wiki/Stirling%27s_Formula#Part_2
+## Part 2
+{url}`https://proofwiki.org/wiki/Stirling%27s_Formula#Part_2`
 -/
-
 
 /-- The sequence `n / (2 * n + 1)` tends to `1/2` -/
 theorem tendsto_self_div_two_mul_self_add_one :
     Tendsto (fun n : ℕ => (n : ℝ) / (2 * n + 1)) atTop (𝓝 (1 / 2)) := by
   conv =>
-    congr
-    · skip
-    · skip
+    enter [3]
     rw [one_div, ← add_zero (2 : ℝ)]
   refine (((tendsto_const_div_atTop_nhds_zero_nat 1).const_add (2 : ℝ)).inv₀
     ((add_zero (2 : ℝ)).symm ▸ two_ne_zero)).congr' (eventually_atTop.mpr ⟨1, fun n hn => ?_⟩)
@@ -207,14 +213,14 @@ theorem second_wallis_limit (a : ℝ) (hane : a ≠ 0) (ha : Tendsto stirlingSeq
   exact ((ha.pow 4).div ((ha.comp (tendsto_id.const_mul_atTop' two_pos)).pow 2)
     (pow_ne_zero 2 hane)).mul tendsto_self_div_two_mul_self_add_one
 
-/-- **Stirling's Formula** -/
+/-- *Stirling's Formula* -/
 theorem tendsto_stirlingSeq_sqrt_pi : Tendsto stirlingSeq atTop (𝓝 (√π)) := by
   obtain ⟨a, hapos, halimit⟩ := stirlingSeq_has_pos_limit_a
   have hπ : π / 2 = a ^ 2 / 2 :=
     tendsto_nhds_unique Wallis.tendsto_W_nhds_pi_div_two (second_wallis_limit a hapos.ne' halimit)
-  rwa [(div_left_inj' (two_ne_zero' ℝ)).mp hπ, sqrt_sq hapos.le]
+  rwa [(div_left_inj₀ (two_ne_zero' ℝ)).mp hπ, sqrt_sq hapos.le]
 
-/-- **Stirling's Formula**, formulated in terms of `Asymptotics.IsEquivalent`. -/
+/-- *Stirling's Formula*, formulated in terms of `Asymptotics.IsEquivalent`. -/
 lemma factorial_isEquivalent_stirling :
     (fun n ↦ n ! : ℕ → ℝ) ~[atTop] fun n ↦ Real.sqrt (2 * n * π) * (n / exp 1) ^ n := by
   apply Asymptotics.isEquivalent_of_tendsto_one
@@ -224,7 +230,7 @@ lemma factorial_isEquivalent_stirling :
   ext n
   simp [field, stirlingSeq, mul_right_comm]
 
-/-! ### Global bounds -/
+/-! ## Global bounds -/
 
 /--
 The Stirling sequence is bounded below by `√π`, for all positive naturals. Note that this bound

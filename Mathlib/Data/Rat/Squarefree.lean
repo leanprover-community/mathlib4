@@ -5,8 +5,6 @@ Authors: Xavier Roblot
 -/
 module
 
-public import Mathlib.Algebra.Squarefree.Basic
-public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.RingTheory.Int.Basic
 
 /-!

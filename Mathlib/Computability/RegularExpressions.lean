@@ -91,7 +91,8 @@ theorem plus_def (P Q : RegularExpression α) : plus P Q = P + Q :=
 theorem comp_def (P Q : RegularExpression α) : comp P Q = P * Q :=
   rfl
 
-/-- `matches' P` provides a language which contains all strings that `P` matches.
+/--
+`matches' P` provides a language which contains all strings that `P` matches.
 
 Not named `matches` since that is a reserved word.
 -/
@@ -188,7 +189,7 @@ theorem one_rmatch_iff (x : List α) : rmatch 1 x ↔ x = [] := by
   induction x <;> simp [rmatch, matchEpsilon, *]
 
 theorem char_rmatch_iff (a : α) (x : List α) : rmatch (char a) x ↔ x = [a] := by
-  rcases x with - | ⟨_, x⟩
+  rcases x with - | ⟨-, x⟩
   · exact of_decide_eq_true rfl
   · rcases x with - | ⟨head, tail⟩
     · rw [rmatch, deriv, List.singleton_inj]

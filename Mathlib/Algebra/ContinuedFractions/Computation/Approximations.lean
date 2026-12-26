@@ -28,23 +28,23 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## Main Theorems
 
-- `GenContFract.of_partNum_eq_one`: shows that all partial numerators `aᵢ` are
+* `GenContFract.of_partNum_eq_one`: shows that all partial numerators `aᵢ` are
   equal to one.
-- `GenContFract.exists_int_eq_of_partDen`: shows that all partial denominators
+* `GenContFract.exists_int_eq_of_partDen`: shows that all partial denominators
   `bᵢ` correspond to an integer.
-- `GenContFract.of_one_le_get?_partDen`: shows that `1 ≤ bᵢ`.
-- `ContFract.of` returns the regular continued fraction of a value.
-- `GenContFract.succ_nth_fib_le_of_nthDen`: shows that the `n`th denominator
+* `GenContFract.of_one_le_get?_partDen`: shows that `1 ≤ bᵢ`.
+* `ContFract.of` returns the regular continued fraction of a value.
+* `GenContFract.succ_nth_fib_le_of_nthDen`: shows that the `n`th denominator
   `Bₙ` is greater than or equal to the `n + 1`th fibonacci number `Nat.fib (n + 1)`.
-- `GenContFract.le_of_succ_get?_den`: shows that `bₙ * Bₙ ≤ Bₙ₊₁`, where `bₙ` is
+* `GenContFract.le_of_succ_get?_den`: shows that `bₙ * Bₙ ≤ Bₙ₊₁`, where `bₙ` is
   the `n`th partial denominator of the continued fraction.
-- `GenContFract.abs_sub_convs_le`: shows that
+* `GenContFract.abs_sub_convs_le`: shows that
   `|v - Aₙ / Bₙ| ≤ 1 / (Bₙ * Bₙ₊₁)`, where `Aₙ` is the `n`th partial numerator.
 
 ## References
 
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
-
+* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
+  _An Introduction to the Theory of Numbers_]
 -/
 
 @[expose] public section
@@ -66,7 +66,6 @@ We begin with some lemmas about the stream of `IntFractPair`s, which presumably 
 of great interest for the end user.
 -/
 
-
 /-- Shows that the fractional parts of the stream are in `[0,1)`. -/
 theorem nth_stream_fr_nonneg_lt_one {ifp_n : IntFractPair K}
     (nth_stream_eq : IntFractPair.stream v n = some ifp_n) : 0 ≤ ifp_n.fr ∧ ifp_n.fr < 1 := by
@@ -75,7 +74,7 @@ theorem nth_stream_fr_nonneg_lt_one {ifp_n : IntFractPair K}
     obtain rfl : IntFractPair.of v = ifp_n := by injection nth_stream_eq
     exact ⟨fract_nonneg _, fract_lt_one _⟩
   | succ =>
-    rcases succ_nth_stream_eq_some_iff.1 nth_stream_eq with ⟨_, _, _, rfl⟩
+    rcases succ_nth_stream_eq_some_iff.1 nth_stream_eq with ⟨-, -, -, rfl⟩
     exact ⟨fract_nonneg _, fract_lt_one _⟩
 
 /-- Shows that the fractional parts of the stream are nonnegative. -/
@@ -125,7 +124,6 @@ end IntFractPair
 Next we translate above results about the stream of `IntFractPair`s to the computed continued
 fraction `GenContFract.of`.
 -/
-
 
 /-- Shows that the integer parts of the continued fraction are at least one. -/
 theorem of_one_le_get?_partDen {b : K}
@@ -202,7 +200,6 @@ denominators `Bₙ` are bounded from below by the fibonacci sequence `Nat.fib`. 
 `0 ≤ Bₙ` and hence `Bₙ₊₂ = bₙ₊₁ * Bₙ₊₁ + Bₙ ≥ bₙ₊₁ * Bₙ₊₁ + 0 = bₙ₊₁ * Bₙ₊₁`.
 -/
 
-
 -- open `Nat` as we will make use of fibonacci numbers.
 open Nat
 
@@ -211,7 +208,7 @@ theorem fib_le_of_contsAux_b :
   Nat.strong_induction_on n
     (by
       intro n IH hyp
-      rcases n with (_ | _ | n)
+      rcases n with (- | - | n)
       · simp [contsAux] -- case n = 0
       · simp -- case n = 1
       · let g := of v -- case 2 ≤ n
@@ -257,7 +254,6 @@ theorem succ_nth_fib_le_of_nth_den (hyp : n = 0 ∨ ¬(of v).TerminatedAt (n - 1
 
 /-! As a simple consequence, we can now derive that all denominators are nonnegative. -/
 
-
 theorem zero_le_of_contsAux_b : 0 ≤ ((of v).contsAux n).b := by
   let g := of v
   induction n with
@@ -269,7 +265,7 @@ theorem zero_le_of_contsAux_b : 0 ≤ ((of v).contsAux n).b := by
       · simp
       · have : g.contsAux (n + 2) = g.contsAux (n + 1) :=
           contsAux_stable_step_of_terminated terminated
-        simp only [g, this, IH]
+        simp [g, this, IH]
     · -- non-terminating case
       calc
         (0 : K) ≤ fib (n + 1) := mod_cast (n + 1).fib.zero_le
@@ -320,7 +316,6 @@ section ErrorTerm
 Next we derive some approximations for the error term when computing a continued fraction up a given
 position, i.e. bounds for the term `|v - (GenContFract.of v).convs n|`.
 -/
-
 
 /-- This lemma follows from the finite correctness proof, the determinant equality, and
 by simplifying the difference. -/
@@ -477,7 +472,7 @@ theorem abs_sub_convergents_le' {b : K}
   -- to consider the case `(GenContFract.of v).dens n = 0`.
   rcases (zero_le_of_den (K := K)).eq_or_lt' with
     ((hB : (GenContFract.of v).dens n = 0) | hB)
-  · simp only [hB, mul_zero, zero_mul, div_zero, le_refl]
+  · simp [hB]
   · apply one_div_le_one_div_of_le
     · have : 0 < b := zero_lt_one.trans_le (of_one_le_get?_partDen nth_partDen_eq)
       apply_rules [mul_pos]

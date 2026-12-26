@@ -13,7 +13,8 @@ public import Mathlib.AlgebraicGeometry.Properties
 We define the function field of an irreducible scheme as the stalk of the generic point.
 This is a field when the scheme is integral.
 
-## Main definition
+## Main definitions
+
 * `AlgebraicGeometry.Scheme.functionField`: The function field of an integral scheme.
 * `AlgebraicGeometry.Scheme.germToFunctionField`: The canonical map from a component into the
   function field. This map is injective.
@@ -22,7 +23,6 @@ This is a field when the scheme is integral.
 public section
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
-
 
 universe u v
 
@@ -63,7 +63,7 @@ theorem germ_injective_of_isIntegral [IsIntegral X] {U : X.Opens} (x : X) (hx : 
   exact map_injective_of_isIntegral X iU e
 
 instance [IsIntegral X] {U : X.Opens} (x : U) : FaithfulSMul Γ(X, U) (X.presheaf.stalk x) :=
-  (faithfulSMul_iff_algebraMap_injective _ _).mpr (germ_injective_of_isIntegral X x x.2)
+  (faithfulSMul_iff_algebraMap_injective _ _).mpr (germ_injective_of_isIntegral X x x.property)
 
 theorem Scheme.germToFunctionField_injective [IsIntegral X] (U : X.Opens) [Nonempty U] :
     Function.Injective (X.germToFunctionField U) :=
@@ -82,7 +82,7 @@ theorem genericPoint_eq_of_isOpenImmersion {X Y : Scheme} (f : X ⟶ Y) [IsOpenI
   convert subset_closure_inter_of_isPreirreducible_of_isOpen _ f.isOpenEmbedding.isOpen_range _
   · rw [Set.univ_inter, Set.image_univ]
   · apply PreirreducibleSpace.isPreirreducible_univ (X := Y)
-  · exact ⟨_, trivial, Set.mem_range_self hX.2.some⟩
+  · exact ⟨_, trivial, Set.mem_range_self hX.toNonempty.some⟩
 
 noncomputable instance stalkFunctionFieldAlgebra [IrreducibleSpace X] (x : X) :
     Algebra (X.presheaf.stalk x) X.functionField := by
@@ -94,7 +94,7 @@ instance functionField_isScalarTower [IrreducibleSpace X] (U : X.Opens) (x : U)
     [Nonempty U] : IsScalarTower Γ(X, U) (X.presheaf.stalk x) X.functionField := by
   apply IsScalarTower.of_algebraMap_eq'
   simp_rw [RingHom.algebraMap_toAlgebra]
-  change _ = (X.presheaf.germ U x x.2 ≫ _).hom
+  change _ = (X.presheaf.germ U x x.property ≫ _).hom
   rw [X.presheaf.germ_stalkSpecializes]
 
 @[simp]
@@ -192,9 +192,8 @@ lemma exists_isUnit_germ_eq [IsIntegral X] (f : X.functionField) (hf : f ≠ 0) 
     ∃ U ∈ X.affineOpens, ∃ f' : Γ(X, U), ∃ _ : Nonempty U,
       X.germToFunctionField U f' = f ∧ IsUnit f' := by
   obtain ⟨U, hU, g, hg⟩ := X.presheaf.exists_germ_eq f
-  obtain ⟨_, ⟨A, hA, rfl⟩, hxA, hAU⟩ :=
+  obtain ⟨-, ⟨A, hA, rfl⟩, hxA, hAU⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hU U.isOpen
-  have : Nonempty A := ⟨_, hxA⟩
   let gA : Γ(X, A) := X.presheaf.map (homOfLE hAU).op g
   have h_germ_gA : X.presheaf.germ A (genericPoint X) hxA gA = f := by
     simp only [← hg, ← X.presheaf.germ_res_apply (homOfLE hAU) (genericPoint X) hxA g, gA]

@@ -29,7 +29,6 @@ on `Set.PairwiseDisjoint`, even though the latter unfolds to something nicer.
 
 @[expose] public section
 
-
 open Function Set
 
 variable {α β γ ι ι' : Type*} {r p : α → α → Prop}
@@ -110,7 +109,7 @@ theorem Nonempty.pairwise_iff_exists_forall [IsEquiv α r] {s : Set ι} (hs : s.
     rcases eq_or_ne x y with (rfl | hne)
     · apply Std.Refl.refl
     · exact H hx hy hne
-  · rintro ⟨z, hz⟩ x hx y hy _
+  · rintro ⟨z, hz⟩ x hx y hy -
     exact @IsTrans.trans α r _ (f x) z (f y) (hz _ hx) (symm <| hz _ hy)
 
 /-- For a nonempty set `s`, a function `f` takes pairwise equal values on `s` if and only if
@@ -165,9 +164,10 @@ protected theorem Pairwise.insert (hs : s.Pairwise r) (h : ∀ b ∈ s, a ≠ b 
     (insert a s).Pairwise r :=
   pairwise_insert.2 ⟨hs, h⟩
 
-theorem Pairwise.insert_of_notMem (ha : a ∉ s) (hs : s.Pairwise r) (h : ∀ b ∈ s, r a b ∧ r b a) :
+@[deprecated Pairwise.insert +typeChanged (since := "2026-11-04")]
+theorem Pairwise.insert_of_notMem (hs : s.Pairwise r) (h : ∀ b ∈ s, r a b ∧ r b a) :
     (insert a s).Pairwise r :=
-  (pairwise_insert_of_notMem ha).2 ⟨hs, h⟩
+  hs.insert fun b hb _ => h b hb
 
 theorem pairwise_insert_of_symm [Std.Symm r] :
     (insert a s).Pairwise r ↔ s.Pairwise r ∧ ∀ b ∈ s, a ≠ b → r a b := by
@@ -250,12 +250,14 @@ section PartialOrderBot
 
 variable [PartialOrder α] [OrderBot α] {s t : Set ι} {f g : ι → α}
 
-/-- A set is `PairwiseDisjoint` under `f`, if the images of any distinct two elements under `f`
+/--
+A set is `PairwiseDisjoint` under `f`, if the images of any distinct two elements under `f`
 are disjoint.
 
 `s.Pairwise Disjoint` is (definitionally) the same as `s.PairwiseDisjoint id`. We prefer the latter
 in order to allow dot notation on `Set.PairwiseDisjoint`, even though the former unfolds more
-nicely. -/
+nicely.
+-/
 def PairwiseDisjoint (s : Set ι) (f : ι → α) : Prop :=
   s.Pairwise (Disjoint on f)
 
@@ -298,13 +300,14 @@ protected theorem PairwiseDisjoint.insert (hs : s.PairwiseDisjoint f) {i : ι}
     (h : ∀ j ∈ s, i ≠ j → Disjoint (f i) (f j)) : (insert i s).PairwiseDisjoint f :=
   pairwiseDisjoint_insert.2 ⟨hs, h⟩
 
-theorem PairwiseDisjoint.insert_of_notMem (hs : s.PairwiseDisjoint f) {i : ι} (hi : i ∉ s)
+@[deprecated PairwiseDisjoint.insert +typeChanged (since := "2026-11-04")]
+theorem PairwiseDisjoint.insert_of_notMem (hs : s.PairwiseDisjoint f) {i : ι}
     (h : ∀ j ∈ s, Disjoint (f i) (f j)) : (insert i s).PairwiseDisjoint f :=
-  (pairwiseDisjoint_insert_of_notMem hi).2 ⟨hs, h⟩
+  hs.insert fun j hj _ => h j hj
 
 theorem PairwiseDisjoint.image_of_le (hs : s.PairwiseDisjoint f) {g : ι → ι} (hg : f ∘ g ≤ f) :
     (g '' s).PairwiseDisjoint f := by
-  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ h
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ h
   exact (hs ha hb <| ne_of_apply_ne _ h).mono (hg a) (hg b)
 
 theorem InjOn.pairwiseDisjoint_image {g : ι' → ι} {s : Set ι'} (h : s.InjOn g) :
@@ -313,8 +316,8 @@ theorem InjOn.pairwiseDisjoint_image {g : ι' → ι} {s : Set ι'} (h : s.InjOn
 
 theorem PairwiseDisjoint.range (g : s → ι) (hg : ∀ i : s, f (g i) ≤ f i)
     (ht : s.PairwiseDisjoint f) : (range g).PairwiseDisjoint f := by
-  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hxy
-  exact ((ht x.2 y.2) fun h => hxy <| congr_arg g <| Subtype.ext h).mono (hg x) (hg y)
+  rintro - ⟨x, rfl⟩ - ⟨y, rfl⟩ hxy
+  exact ((ht x.property y.property) fun h => hxy <| congr_arg g <| Subtype.ext h).mono (hg x) (hg y)
 
 theorem pairwiseDisjoint_union :
     (s ∪ t).PairwiseDisjoint f ↔
@@ -405,7 +408,7 @@ theorem pairwiseDisjoint_image_right_iff {f : α → β → γ} {s : Set α} {t 
     rw [h]
     exact mem_image_of_mem _ hy.2
   · refine disjoint_iff_inf_le.mpr ?_
-    rintro _ ⟨⟨a, ha, hab⟩, b, hb, rfl⟩
+    rintro - ⟨⟨a, ha, hab⟩, b, hb, rfl⟩
     exact h (congr_arg Prod.fst <| hs (mk_mem_prod hx ha) (mk_mem_prod hy hb) hab)
 
 /-- The partial images of a binary function `f` whose partial evaluations are injective are pairwise
@@ -419,7 +422,7 @@ theorem pairwiseDisjoint_image_left_iff {f : α → β → γ} {s : Set α} {t :
     rw [h]
     exact mem_image_of_mem _ hy.1
   · refine disjoint_iff_inf_le.mpr ?_
-    rintro _ ⟨⟨a, ha, hab⟩, b, hb, rfl⟩
+    rintro - ⟨⟨a, ha, hab⟩, b, hb, rfl⟩
     exact h (congr_arg Prod.snd <| ht (mk_mem_prod ha hx) (mk_mem_prod hb hy) hab)
 
 lemma exists_ne_mem_inter_of_not_pairwiseDisjoint
@@ -429,7 +432,7 @@ lemma exists_ne_mem_inter_of_not_pairwiseDisjoint
   simp only [not_forall] at h
   obtain ⟨i, hi, j, hj, h_ne, t, hfi, hfj, ht⟩ := h
   replace ht : t.Nonempty := by
-    rwa [le_bot_iff, bot_eq_empty, ← Ne, ← nonempty_iff_ne_empty] at ht
+    rwa [le_bot_iff, bot_eq_empty, ← Ne, ne_empty_iff_nonempty] at ht
   obtain ⟨x, hx⟩ := ht
   exact ⟨i, hi, j, hj, h_ne, x, hfi hx, hfj hx⟩
 

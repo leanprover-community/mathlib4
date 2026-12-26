@@ -25,16 +25,16 @@ Using this, we prove Mahler's theorem, showing that for any continuous function 
 converges (uniformly) to `f`, and this construction defines a Banach-space isomorphism between
 `C(ℤ_[p], E)` and the space of sequences `ℕ → E` tending to 0.
 
-For this, we follow the argument of Bojanić [bojanic74].
+For this, we follow the argument of {cite "bojanic74"}[Bojanić 1974].
 
 The formalisation of Mahler's theorem presented here is based on code written by Giulio Caflisch
 for his bachelor's thesis at ETH Zürich.
 
 ## References
 
-* [R. Bojanić, *A simple proof of Mahler's theorem on approximation of continuous functions of a
-  p-adic variable by polynomials*][bojanic74]
-* [P. Colmez, *Fonctions d'une variable p-adique*][colmez2010]
+* {cite "bojanic74"}[R. Bojanić, _A simple proof of Mahler's theorem on approximation of continuous
+  functions of a p-adic variable by polynomials_]
+* {cite "colmez2010"}[P. Colmez, _Fonctions d'une variable p-adique_]
 
 ## Tags
 
@@ -94,7 +94,7 @@ end PadicInt
 
 /--
 The `k`-th Mahler basis function, i.e. the unique continuous function `ℤ_[p] → ℤ_[p]`
-agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See [colmez2010], §1.2.1.
+agreeing with `n ↦ n.choose k` for `n ∈ ℕ`. See {cite "colmez2010"}[Colmez 2010], §1.2.1.
 -/
 noncomputable def mahler (k : ℕ) : C(ℤ_[p], ℤ_[p]) where
   toFun x := Ring.choose x k
@@ -122,8 +122,9 @@ lemma IsUltrametricDist.norm_fwdDiff_iter_apply_le [TopologicalSpace M] [Compact
   refine norm_sum_le_of_forall_le_of_nonneg (norm_nonneg f) fun i _ ↦ ?_
   exact (norm_zsmul_le _ _).trans (f.norm_coe_le_norm _)
 
-/-- First step in Bojanić's proof of Mahler's theorem (equation (10) of [bojanic74]): rewrite
-`Δ^[n + R] f 0` in a shape that makes it easy to bound `p`-adically. -/
+/-- First step in Bojanić's proof of Mahler's theorem (equation (10) of
+{cite "bojanic74"}[Bojanić 1974]): rewrite `Δ^[n + R] f 0` in a shape that
+makes it easy to bound `p`-adically. -/
 private lemma bojanic_mahler_step1 [AddCommMonoidWithOne M] [AddCommGroup G] (f : M → G)
     (n : ℕ) {R : ℕ} (hR : 1 ≤ R) :
     Δ_[1]^[n + R] f 0 = -∑ j ∈ range (R - 1), R.choose (j + 1) • Δ_[1]^[n + (j + 1)] f 0 +
@@ -150,11 +151,12 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type*}
   [NormedAddCommGroup E] [Module ℤ_[p] E] [IsBoundedSMul ℤ_[p] E] [IsUltrametricDist E]
 
 /--
-Second step in Bojanić's proof of Mahler's theorem (equation (11) of [bojanic74]): show that values
-`Δ_[1]^[n + p ^ t] f 0` for large enough `n` are bounded by the max of `(‖f‖ / p ^ s)` and `1 / p`
-times a sup over values for smaller `n`.
+Second step in Bojanić's proof of Mahler's theorem (equation (11) of
+{cite "bojanic74"}[Bojanić 1974]): show that values `Δ_[1]^[n + p ^ t] f 0`
+for large enough `n` are bounded by the max of `(‖f‖ / p ^ s)` and `1 / p` times a sup over values
+for smaller `n`.
 
-We use `nnnorm`s on the RHS since `Finset.sup` requires an order with a bottom element.
+We use `nnNorm`s on the RHS since `Finset.sup` requires an order with a bottom element.
 -/
 private lemma bojanic_mahler_step2 {f : C(ℤ_[p], E)} {s t : ℕ}
     (hst : ∀ x y : ℤ_[p], ‖x - y‖ ≤ p ^ (-t : ℤ) → ‖f x - f y‖ ≤ ‖f‖ / p ^ s) (n : ℕ) :
@@ -166,14 +168,14 @@ private lemma bojanic_mahler_step2 {f : C(ℤ_[p], E)} {s t : ℕ}
   refine (norm_add_le_max _ _).trans (max_le_max ?_ ?_)
   · -- Bounding the sum over `range (p ^ t - 1)`: every term involves a value `Δ_[1]^[·] f 0` and
     -- a binomial coefficient which is divisible by `p`
-    rw [norm_neg, ← coe_nnnorm, coe_le_coe]
-    refine nnnorm_sum_le_of_forall_le (fun i hi ↦ Finset.le_sup_of_le hi ?_)
+    rw [norm_neg, ← coe_nnNorm, coe_le_coe]
+    refine nnNorm_sum_le_of_forall_le (fun i hi ↦ Finset.le_sup_of_le hi ?_)
     rw [← Nat.cast_smul_eq_nsmul ℤ_[p], div_eq_inv_mul]
-    refine (nnnorm_smul_le _ _).trans <| mul_le_mul_of_nonneg_right ?_ (by simp only [zero_le])
+    refine (nnNorm_smul_le _ _).trans <| mul_le_mul_of_nonneg_right ?_ (by simp only [zero_le])
     -- remains to show norm of binomial coeff is `≤ p⁻¹`
     rw [mem_range] at hi
     have : 0 < (p ^ t).choose (i + 1) := Nat.choose_pos (by omega)
-    rw [← zpow_neg_one, ← coe_le_coe, coe_nnnorm, PadicInt.norm_eq_zpow_neg_valuation
+    rw [← zpow_neg_one, ← coe_le_coe, coe_nnNorm, PadicInt.norm_eq_zpow_neg_valuation
       (mod_cast this.ne'), coe_zpow, NNReal.coe_natCast,
       zpow_le_zpow_iff_right₀ (mod_cast hp.out.one_lt), neg_le_neg_iff,
       ← PadicInt.valuation_coe, PadicInt.coe_natCast, Padic.valuation_natCast, Nat.one_le_cast]
@@ -207,7 +209,7 @@ lemma fwdDiff_iter_le_of_forall_le {f : C(ℤ_[p], E)} {s t : ℕ}
   | succ k IH => -- induction is the "step 2" lemma above
     rw [add_mul, one_mul, ← add_assoc]
     refine (bojanic_mahler_step2 hst (n + k * p ^ t)).trans (max_le ?_ ?_)
-    · rw [← coe_nnnorm, ← NNReal.coe_natCast, ← NNReal.coe_pow, ← NNReal.coe_div, NNReal.coe_le_coe]
+    · rw [← coe_nnNorm, ← NNReal.coe_natCast, ← NNReal.coe_pow, ← NNReal.coe_div, NNReal.coe_le_coe]
       refine Finset.sup_le fun j _ ↦ ?_
       rw [pow_succ, ← div_div, div_le_div_iff_of_pos_right (mod_cast hp.out.pos), add_right_comm]
       exact mod_cast IH (n + (j + 1)) (by lia)
@@ -257,7 +259,7 @@ lemma norm_mahlerTerm : ‖(mahlerTerm a n : C(ℤ_[p], E))‖ = ‖a‖ := by
   apply le_antisymm
   · -- Show all values have norm ≤ 1
     rw [ContinuousMap.norm_le_of_nonempty]
-    refine fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
+    exact fun _ ↦ (norm_smul_le _ _).trans <| mul_le_of_le_one_left (norm_nonneg _) (norm_le_one _)
   · -- Show norm 1 is attained at `x = k`
     refine le_trans ?_ <| (mahlerTerm a n).norm_coe_le_norm n
     simp [mahlerTerm_apply, mahler_natCast_eq]
@@ -287,8 +289,7 @@ lemma hasSum_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) :
 /-- Evaluation of a Mahler series is just the pointwise sum. -/
 lemma mahlerSeries_apply (ha : Tendsto a atTop (𝓝 0)) (x : ℤ_[p]) :
     mahlerSeries a x = ∑' n, mahler n x • a n := by
-  simp only [mahlerSeries, ← ContinuousMap.tsum_apply (hasSum_mahlerSeries ha).summable,
-    mahlerTerm_apply]
+  simp only [mahlerSeries, tsum_apply (hasSum_mahlerSeries ha).summable, mahlerTerm_apply]
 
 /--
 The value of a Mahler series at a natural number `n` is given by the finite sum of the first `m`
@@ -329,7 +330,7 @@ lemma fwdDiff_mahlerSeries (ha : Tendsto a atTop (𝓝 0)) (n) :
       Finset.mem_range, lt_add_iff_pos_right, zero_lt_one, ↓reduceIte]
 
 /--
-**Mahler's theorem**: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
+*Mahler's theorem*: for any continuous function `f` from `ℤ_[p]` to a `p`-adic Banach space, the
 Mahler series with coefficients `n ↦ Δ_[1]^[n] f 0` converges to the original function `f`.
 -/
 lemma hasSum_mahler (f : C(ℤ_[p], E)) : HasSum (fun n ↦ mahlerTerm (Δ_[1]^[n] f 0) n) f := by
@@ -403,10 +404,9 @@ theorem dense_span_mahler : Dense (span R
 lemma ext_mahler {μ : C(ℤ_[p], R) →L[R] R}
     (hμ : ∀ n, μ ((mahler n : C(ℤ_[p], ℤ_[p])) • 1) = 0) : μ = 0 := by
   apply ContinuousLinearMap.ext_on dense_span_mahler
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   simpa using hμ n
 
 end DenseSpan
-
 
 end PadicInt

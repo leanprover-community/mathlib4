@@ -5,10 +5,8 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.Group.Action.Prod
-public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.Order.Group.Action
 public import Mathlib.Basic.Finite.Sigma
@@ -30,7 +28,6 @@ of `•` belong elsewhere.
 * `MulAction.fixedPoints`
 * `MulAction.fixedBy`
 * `MulAction.stabilizer`
-
 -/
 
 @[expose] public section
@@ -82,8 +79,8 @@ theorem subsingleton_orbit_iff_mem_fixedPoints {a : α} :
   rw [mem_fixedPoints]
   constructor
   · exact fun h m ↦ h (mem_orbit a m) (mem_orbit_self a)
-  · rintro h _ ⟨m, rfl⟩ y ⟨p, rfl⟩
-    simp only [h]
+  · rintro h - ⟨m, rfl⟩ y ⟨p, rfl⟩
+    simp [h]
 
 @[to_additive mem_fixedPoints_iff_card_orbit_eq_one]
 theorem mem_fixedPoints_iff_card_orbit_eq_one {a : α} [Fintype (orbit M a)] :
@@ -200,7 +197,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
 instance (x : orbitRel.Quotient G α) : IsPretransitive G x.orbit where
   exists_smul_eq := by
-    induction x using Quotient.inductionOn'
+    induction x using Quotient.inductionOn
     rintro ⟨y, yh⟩ ⟨z, zh⟩
     rw [orbitRel.Quotient.mem_orbit, Quotient.eq''] at yh zh
     rcases yh with ⟨g, rfl⟩
@@ -218,7 +215,7 @@ lemma _root_.Finite.of_finite_mulAction_orbitRel_quotient [Finite G] [Finite Ω]
   rw [(selfEquivSigmaOrbits' G _).finite_iff]
   have : ∀ g : Ω, Finite g.orbit := by
     intro g
-    induction g using Quotient.inductionOn'
+    induction g using Quotient.inductionOn
     simpa [Set.finite_coe_iff] using Finite.finite_mulAction_orbit _
   exact Finite.instSigma
 
@@ -320,13 +317,6 @@ end Stabilizer
 
 end MulAction
 
-namespace AddAction
-
-@[deprecated (since := "2026-05-26")] alias stabilizer_vadd_eq_stabilizer_map_conj :=
-  stabilizer_vadd_eq_stabilizer_map_addConj
-
-end AddAction
-
 theorem Equiv.swap_mem_stabilizer {α : Type*} [DecidableEq α] {S : Set α} {a b : α} :
     Equiv.swap a b ∈ MulAction.stabilizer (Equiv.Perm α) S ↔ (a ∈ S ↔ b ∈ S) := by
   rw [MulAction.mem_stabilizer_iff, Set.ext_iff, ← swap_inv]
@@ -337,9 +327,9 @@ namespace MulAction
 
 variable {G : Type*} [Group G] {α : Type*} [MulAction G α]
 
-/-- To prove inclusion of a *subgroup* in a stabilizer, it is enough to prove inclusions. -/
+/-- To prove inclusion of a _subgroup_ in a stabilizer, it is enough to prove inclusions. -/
 @[to_additive
-  /-- To prove inclusion of a *subgroup* in a stabilizer, it is enough to prove inclusions. -/]
+  /-- To prove inclusion of a _subgroup_ in a stabilizer, it is enough to prove inclusions. -/]
 theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     H ≤ stabilizer G s ↔ ∀ g ∈ H, g • s ⊆ s := by
   constructor
@@ -354,8 +344,8 @@ theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     use g⁻¹ • x
     constructor
     · apply hyp g⁻¹ (inv_mem hg)
-      simp only [Set.smul_mem_smul_set_iff, hx]
-    · simp only [smul_inv_smul]
+      simp [hx]
+    · simp
 
 @[to_additive (attr := simp)]
 theorem stabilizer_subgroupOf (H : Subgroup G) (a : α) :
@@ -365,7 +355,8 @@ theorem stabilizer_subgroupOf (H : Subgroup G) (a : α) :
 @[to_additive (attr := simp)]
 theorem stabilizer_comap_conj_eq_centralizer_singleton (g : G) :
     (stabilizer (MulAut G) g).comap MulAut.conj = Subgroup.centralizer {g} := by
-  simp [Subgroup.ext_iff, Subgroup.mem_centralizer_singleton_iff, mul_inv_eq_iff_eq_mul]
+  simp [Subgroup.ext_iff, Subgroup.mem_centralizer_singleton_iff, mul_inv_eq_iff_eq_mul,
+    commute_iff_eq]
 
 @[to_additive]
 theorem orbit_range_conj_eq_conjugatesOf (g : G) :

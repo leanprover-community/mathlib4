@@ -20,7 +20,6 @@ have localization functors `L₁ : C₁ ⥤ D₁` and `L₂ : C₂ ⥤ D₂` wit
 to morphism properties `W₁` and `W₂` respectively, and 2-commutative diagrams
 `[CatCommSq G L₁ L₂ G']` and `[CatCommSq F L₂ L₁ F']`, then we have an
 induced adjunction `Adjunction.localization L₁ W₁ L₂ W₂ G' F' : G' ⊣ F'`.
-
 -/
 
 @[expose] public section
@@ -40,7 +39,6 @@ variable (L₁ : C₁ ⥤ D₁) (W₁ : MorphismProperty C₁) [L₁.IsLocalizat
   (L₂ : C₂ ⥤ D₂) (W₂ : MorphismProperty C₂) [L₂.IsLocalization W₂]
   (G' : D₁ ⥤ D₂) (F' : D₂ ⥤ D₁)
   [CatCommSq G L₁ L₂ G'] [CatCommSq F L₂ L₁ F']
-
 
 namespace Localization
 

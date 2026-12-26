@@ -44,6 +44,7 @@ and develop about them a basic API inspired by the one for the Fréchet derivati
 
 We depart from the Fréchet derivative in two places, as the dependence of the following predicates
 on the direction would make them barely usable:
+
 * We do not define an analogue of the predicate `UniqueDiffOn`;
 * We do not define `LineDifferentiableOn` nor `LineDifferentiable`.
 -/
@@ -92,7 +93,8 @@ exists `f'` such that `f (x + t v) = f x + t • f' + o (t)` when `t` tends to `
 def LineDifferentiableAt (f : E → F) (x : E) (v : E) : Prop :=
   DifferentiableAt 𝕜 (fun t ↦ f (x + t • v)) (0 : 𝕜)
 
-/-- Line derivative of `f` at the point `x` in the direction `v` within the set `s`, if it exists.
+/--
+Line derivative of `f` at the point `x` in the direction `v` within the set `s`, if it exists.
 Zero otherwise.
 
 If the line derivative exists (i.e., `∃ f', HasLineDerivWithinAt 𝕜 f f' s x v`), then
@@ -101,7 +103,8 @@ If the line derivative exists (i.e., `∃ f', HasLineDerivWithinAt 𝕜 f f' s x
 def lineDerivWithin (f : E → F) (s : Set E) (x : E) (v : E) : F :=
   derivWithin (fun t ↦ f (x + t • v)) ((fun t ↦ x + t • v) ⁻¹' s) (0 : 𝕜)
 
-/-- Line derivative of `f` at the point `x` in the direction `v`, if it exists.  Zero otherwise.
+/--
+Line derivative of `f` at the point `x` in the direction `v`, if it exists.  Zero otherwise.
 
 If the line derivative exists (i.e., `∃ f', HasLineDerivAt 𝕜 f f' x v`), then
 `f (x + t v) = f x + t lineDeriv 𝕜 f x v + o (t)` when `t` tends to `0`.
@@ -277,7 +280,8 @@ lemma HasFDerivAt.hasLineDerivAt (hf : HasFDerivAt f L x) (v : E) :
   rw [← hasLineDerivWithinAt_univ]
   exact hf.hasFDerivWithinAt.hasLineDerivWithinAt v
 
-/-- A local, vector-valued version of Euler's theorem on homogeneous functions.
+/--
+A local, vector-valued version of Euler's theorem on homogeneous functions.
 
 If `f (t • x) = w t • f x` for `t` in a neighborhood of `1`, then the derivative of `f` at
 `x`, applied to `x`, is `w' • f x`, where `w'` is the derivative of `w` at `1`.
@@ -291,7 +295,8 @@ theorem HasFDerivAt.apply_self_eq_smul_of_eventuallyEq {w : 𝕜 → 𝕜} {w' :
     simpa
   exact (hfx.congr_of_eventuallyEq hhom.symm).unique (hw.smul_const (f x))
 
-/-- A vector-valued version of Euler's theorem for a homogeneous function.
+/--
+A vector-valued version of Euler's theorem for a homogeneous function.
 
 If `f (t • y) = w t • f y` for all scalars `t` and points `y`, then the derivative of `f` at
 `x`, applied to `x`, is `w' • f x`, where `w'` is the derivative of `w` at `1`.
@@ -301,7 +306,8 @@ theorem HasFDerivAt.apply_self_eq_smul_of_homogeneous {w : 𝕜 → 𝕜} {w' : 
     (hhom : ∀ t y, f (t • y) = w t • f y) : L x = w' • f x :=
   hf.apply_self_eq_smul_of_eventuallyEq hw <| .of_forall fun t ↦ hhom t x
 
-/-- A vector-valued version of Euler's theorem for a homogeneous function of natural degree.
+/--
+A vector-valued version of Euler's theorem for a homogeneous function of natural degree.
 
 If `f (t • y) = t ^ k • f y` for all scalars `t` and points `y`, then the derivative of `f` at
 `x`, applied to `x`, is `k • f x`.
@@ -427,16 +433,18 @@ theorem Filter.EventuallyEq.lineDeriv_eq (h : f₁ =ᶠ[𝓝 x] f) :
 on a neighborhood of `x₀` then its line derivative at `x₀` in the direction `v` has norm
 bounded by `C * ‖v‖`. This version only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a
 neighborhood of `x`. -/
-theorem HasLineDerivAt.le_of_lip' {f : E → F} {f' : F} {x₀ : E} (hf : HasLineDerivAt 𝕜 f f' x₀ v)
+theorem HasLineDerivAt.le_of_lip {f : E → F} {f' : F} {x₀ : E} (hf : HasLineDerivAt 𝕜 f f' x₀ v)
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖f'‖ ≤ C * ‖v‖ := by
-  apply HasDerivAt.le_of_lip' hf (by positivity)
+  apply HasDerivAt.le_of_lip hf (by positivity)
   have A : Continuous (fun (t : 𝕜) ↦ x₀ + t • v) := by fun_prop
   have : ∀ᶠ x in 𝓝 (x₀ + (0 : 𝕜) • v), ‖f x - f x₀‖ ≤ C * ‖x - x₀‖ := by simpa using hlip
   filter_upwards [(A.continuousAt (x := 0)).preimage_mem_nhds this] with t ht
   simp only [preimage_ofPred_eq, add_sub_cancel_left, norm_smul, mem_ofPred_eq,
     mul_comm (‖t‖)] at ht
   simpa [mul_assoc] using ht
+
+@[deprecated (since := "2026-11-23")] alias HasLineDerivAt.le_of_lip' := HasLineDerivAt.le_of_lip
 
 /-- Converse to the mean value inequality: if `f` is line differentiable at `x₀` and `C`-lipschitz
 on a neighborhood of `x₀` then its line derivative at `x₀` in the direction `v` has norm
@@ -446,7 +454,7 @@ theorem HasLineDerivAt.le_of_lipschitzOn
     {f : E → F} {f' : F} {x₀ : E} (hf : HasLineDerivAt 𝕜 f f' x₀ v)
     {s : Set E} (hs : s ∈ 𝓝 x₀) {C : ℝ≥0} (hlip : LipschitzOnWith C f s) :
     ‖f'‖ ≤ C * ‖v‖ := by
-  refine hf.le_of_lip' C.coe_nonneg ?_
+  refine hf.le_of_lip C.coe_nonneg ?_
   filter_upwards [hs] with x hx using hlip.norm_sub_le hx (mem_of_mem_nhds hs)
 
 /-- Converse to the mean value inequality: if `f` is line differentiable at `x₀` and `C`-lipschitz
@@ -463,10 +471,10 @@ on a neighborhood of `x₀` then its line derivative at `x₀` in the direction 
 bounded by `C * ‖v‖`. This version only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a
 neighborhood of `x`.
 Version using `lineDeriv`. -/
-theorem norm_lineDeriv_le_of_lip' {f : E → F} {x₀ : E}
+theorem norm_lineDeriv_le_of_lip {f : E → F} {x₀ : E}
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖lineDeriv 𝕜 f x₀ v‖ ≤ C * ‖v‖ := by
-  apply norm_deriv_le_of_lip' (by positivity)
+  apply norm_deriv_le_of_lip (by positivity)
   have A : Continuous (fun (t : 𝕜) ↦ x₀ + t • v) := by fun_prop
   have : ∀ᶠ x in 𝓝 (x₀ + (0 : 𝕜) • v), ‖f x - f x₀‖ ≤ C * ‖x - x₀‖ := by simpa using hlip
   filter_upwards [(A.continuousAt (x := 0)).preimage_mem_nhds this] with t ht
@@ -474,12 +482,14 @@ theorem norm_lineDeriv_le_of_lip' {f : E → F} {x₀ : E}
     mul_comm (‖t‖)] at ht
   simpa [mul_assoc] using ht
 
+@[deprecated (since := "2026-11-23")] alias norm_lineDeriv_le_of_lip' := norm_lineDeriv_le_of_lip
+
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz on a neighborhood of `x₀`
 then its line derivative at `x₀` in the direction `v` has norm bounded by `C * ‖v‖`.
 Version using `lineDeriv`. -/
 theorem norm_lineDeriv_le_of_lipschitzOn {f : E → F} {x₀ : E} {s : Set E} (hs : s ∈ 𝓝 x₀)
     {C : ℝ≥0} (hlip : LipschitzOnWith C f s) : ‖lineDeriv 𝕜 f x₀ v‖ ≤ C * ‖v‖ := by
-  refine norm_lineDeriv_le_of_lip' 𝕜 C.coe_nonneg ?_
+  refine norm_lineDeriv_le_of_lip 𝕜 C.coe_nonneg ?_
   filter_upwards [hs] with x hx using hlip.norm_sub_le hx (mem_of_mem_nhds hs)
 
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz then

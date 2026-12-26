@@ -86,7 +86,7 @@ namespace VectorField
 
 section Pullback
 
-/-! ### Pullback of vector fields in manifolds -/
+/-! ## Pullback of vector fields in manifolds -/
 
 open ContinuousLinearMap
 
@@ -211,7 +211,7 @@ lemma mpullbackWithin_eq_pullbackWithin {f : E → E'} {V : E' → E'} {s : Set 
 set_option backward.isDefEq.respectTransparency false in
 lemma mpullback_eq_pullback {f : E → E'} {V : E' → E'} :
     mpullback 𝓘(𝕜, E) 𝓘(𝕜, E') f V = pullback 𝕜 f V := by
-  simp only [← mpullbackWithin_univ, ← pullbackWithin_univ, mpullbackWithin_eq_pullbackWithin]
+  simp [← mpullbackWithin_univ, ← pullbackWithin_univ, mpullbackWithin_eq_pullbackWithin]
 
 @[simp] lemma mpullback_id {V : Π (x : M), TangentSpace I x} : mpullback I I id V = V := by
   ext x
@@ -241,8 +241,7 @@ lemma mpullbackWithin_comp_of_right
   rw [mfderivWithin_comp _ hg hf h hu, IsInvertible.inverse_comp_apply_of_right hf',
     Function.comp_apply]
 
-
-/-! ### Regularity of pullback of vector fields
+/-! ## Regularity of pullback of vector fields
 
 In this paragraph, we assume that the model space is complete, to ensure that the set of invertible
 linear maps is open and that inversion is a smooth map there. Otherwise, the pullback of vector
@@ -380,7 +379,6 @@ protected lemma _root_.MDifferentiable.mpullback_vectorField
   fun x ↦ MDifferentiableAt.mpullback_vectorField (hV (f x)) (hf x) (hf' x) hmn
 
 end MDifferentiability
-
 
 section ContMDiff
 
@@ -649,7 +647,7 @@ lemma eventuallyEq_mpullback_mpullbackWithin_extChartAt (V : Π (x : M), Tangent
   rw [mpullback_apply, mpullbackWithin_apply,
     ← (isInvertible_mfderiv_extChartAt hy).inverse_comp_apply_of_right,
     mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' hy, A]
-  simp only [ContinuousLinearMap.inverse_id, ContinuousLinearMap.coe_id', id_eq]
+  simp
 
 end ContMDiff
 

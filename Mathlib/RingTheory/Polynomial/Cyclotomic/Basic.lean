@@ -30,7 +30,7 @@ with coefficients in any ring `R`.
 * `Polynomial.cyclotomic_eq_prod_X_pow_sub_one_pow_moebius` : The Möbius inversion formula for
   `cyclotomic n R` over an abstract fraction field for `R[X]`.
 
-## Implementation details
+## Implementation notes
 
 Our definition of `cyclotomic' n R` makes sense in any integral domain `R`, but the interesting
 results hold if there is a primitive `n`-th root of unity in `R`. In particular, our definition is
@@ -42,7 +42,6 @@ to get a polynomial with integer coefficients and then we map it to `R[X]`, for 
 -/
 
 @[expose] public section
-
 
 open scoped Polynomial
 
@@ -179,7 +178,7 @@ theorem int_coeff_of_cyclotomic' {K : Type*} [CommRing K] [IsDomain K] {ζ : K} 
     (h : IsPrimitiveRoot ζ n) : ∃ P : ℤ[X], map (Int.castRingHom K) P =
       cyclotomic' n K ∧ P.degree = (cyclotomic' n K).degree ∧ P.Monic := by
   refine lifts_and_degree_eq_and_monic ?_ (cyclotomic'.monic n K)
-  induction n using Nat.strong_induction_on generalizing ζ with | _ k ihk
+  induction n using Nat.strong_induction_on generalizing ζ with | ind k ihk
   rcases k.eq_zero_or_pos with (rfl | hpos)
   · use 1
     simp only [cyclotomic'_zero, coe_mapRingHom, Polynomial.map_one]
@@ -196,7 +195,7 @@ theorem int_coeff_of_cyclotomic' {K : Type*} [CommRing K] [IsDomain K] {ζ : K} 
     rw [mul_comm] at hd
     exact ihk x xsmall (h.pow hpos hd)
   replace Bint := lifts_and_degree_eq_and_monic Bint Bmo
-  obtain ⟨B₁, hB₁, _, hB₁mo⟩ := Bint
+  obtain ⟨B₁, hB₁, -, hB₁mo⟩ := Bint
   let Q₁ : ℤ[X] := (X ^ k - 1) /ₘ B₁
   have huniq : 0 + B * cyclotomic' k K = X ^ k - 1 ∧ (0 : K[X]).degree < B.degree := by
     constructor
@@ -315,10 +314,12 @@ theorem natDegree_cyclotomic (n : ℕ) (R : Type*) [Ring R] [Nontrivial R] :
     (cyclotomic n R).natDegree = Nat.totient n := by
   rw [natDegree, degree_cyclotomic]; norm_cast
 
-/-- The natural degree of `cyclotomic n` is at most `totient n`.
+/--
+The natural degree of `cyclotomic n` is at most `totient n`.
 
 If the base ring is nontrivial, then the degree is exactly `φ n`,
-otherwise it's zero. -/
+otherwise it's zero.
+-/
 lemma natDegree_cyclotomic_le {R : Type*} [Ring R] {n : ℕ} :
     natDegree (cyclotomic n R) ≤ n.totient := by
   nontriviality R
@@ -473,7 +474,7 @@ theorem X_pow_sub_one_dvd_prod_cyclotomic (R : Type*) [CommRing R] {n m : ℕ} (
 theorem cyclotomic_eq_prod_X_sub_primitiveRoots {K : Type*} [CommRing K] [IsDomain K] {ζ : K}
     {n : ℕ} (hz : IsPrimitiveRoot ζ n) : cyclotomic n K = ∏ μ ∈ primitiveRoots n K, (X - C μ) := by
   rw [← cyclotomic']
-  induction n using Nat.strong_induction_on generalizing ζ with | _ k hk
+  induction n using Nat.strong_induction_on generalizing ζ with | ind k hk
   obtain hzero | hpos := k.eq_zero_or_pos
   · simp only [hzero, cyclotomic'_zero, cyclotomic_zero]
   have h : ∀ i ∈ k.properDivisors, cyclotomic i K = cyclotomic' i K := by
@@ -530,7 +531,7 @@ theorem cyclotomic_prime_pow_mul_X_pow_sub_one (R : Type*) [CommRing R] (p k : �
 /-- The constant term of `cyclotomic n R` is `1` if `2 ≤ n`. -/
 theorem cyclotomic_coeff_zero (R : Type*) [CommRing R] {n : ℕ} (hn : 1 < n) :
     (cyclotomic n R).coeff 0 = 1 := by
-  induction n using Nat.strong_induction_on with | _ n hi
+  induction n using Nat.strong_induction_on with | ind n hi
   have hprod : (∏ i ∈ Nat.properDivisors n, (Polynomial.cyclotomic i R).coeff 0) = -1 := by
     rw [← Finset.insert_erase (Nat.one_mem_properDivisors_iff_one_lt.2
       (lt_of_lt_of_le one_lt_two hn)), Finset.prod_insert (Finset.notMem_erase 1 _),
@@ -559,10 +560,12 @@ theorem cyclotomic_coeff_zero (R : Type*) [CommRing R] {n : ℕ} (hn : 1 < n) :
 
 /-- If `(a : ℕ)` is a root of `cyclotomic n (ZMod p)`, where `p` is a prime, then `a` and `p` are
 coprime. -/
-theorem coprime_of_root_cyclotomic {n : ℕ} (hpos : 0 < n) {p : ℕ} [hprime : Fact p.Prime] {a : ℕ}
+theorem coprime_of_root_cyclotomic {n : ℕ} {p : ℕ} [hprime : Fact p.Prime] {a : ℕ}
     (hroot : IsRoot (cyclotomic n (ZMod p)) (Nat.castRingHom (ZMod p) a)) : a.Coprime p := by
+  rcases n.eq_zero_or_pos with rfl | hpos
+  · simp at hroot
   apply Nat.Coprime.symm
-  rw [hprime.1.coprime_iff_not_dvd]
+  rw [hprime.out.coprime_iff_not_dvd]
   intro h
   replace h := (ZMod.natCast_eq_zero_iff a p).2 h
   rw [IsRoot.def, eq_natCast, h, ← coeff_zero_eq_eval_zero] at hroot
@@ -579,9 +582,11 @@ section Order
 
 /-- If `(a : ℕ)` is a root of `cyclotomic n (ZMod p)`, then the multiplicative order of `a` modulo
 `p` divides `n`. -/
-theorem orderOf_root_cyclotomic_dvd {n : ℕ} (hpos : 0 < n) {p : ℕ} [Fact p.Prime] {a : ℕ}
+theorem orderOf_root_cyclotomic_dvd {n : ℕ} {p : ℕ} [Fact p.Prime] {a : ℕ}
     (hroot : IsRoot (cyclotomic n (ZMod p)) (Nat.castRingHom (ZMod p) a)) :
-    orderOf (ZMod.unitOfCoprime a (coprime_of_root_cyclotomic hpos hroot)) ∣ n := by
+    orderOf (ZMod.unitOfCoprime a (coprime_of_root_cyclotomic hroot)) ∣ n := by
+  rcases n.eq_zero_or_pos with rfl | hpos
+  · simp
   apply orderOf_dvd_of_pow_eq_one
   suffices hpow : eval (Nat.castRingHom (ZMod p) a) (X ^ n - 1 : (ZMod p)[X]) = 0 by
     simp only [eval_X, eval_one, eval_pow, eval_sub, eq_natCast] at hpow

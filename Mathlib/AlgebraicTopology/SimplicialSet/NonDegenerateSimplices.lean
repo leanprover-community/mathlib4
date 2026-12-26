@@ -18,7 +18,6 @@ a non degenerate simplex to the subcomplex of `X` it generates.
 
 Given an arbitrary simplex `x : X.S`, we show that there is a unique
 non degenerate `x.toN : X.N` such that `x.toN.subcomplex = x.subcomplex`.
-
 -/
 
 @[expose] public section
@@ -65,7 +64,8 @@ def induction {motive : X.N → Sort*}
 
 @[simp]
 lemma induction_mk {motive : X.N → Sort*}
-    (mk : ∀ (n : ℕ) (x : X.nonDegenerate n), motive (mk x.1 x.2)) {n : ℕ} (s : X.nonDegenerate n) :
+    (mk : ∀ (n : ℕ) (x : X.nonDegenerate n), motive (mk x.val x.property)) {n : ℕ}
+    (s : X.nonDegenerate n) :
   induction (motive := motive) mk (N.mk s.val s.property) = mk n s := rfl
 
 lemma ext_iff (x y : X.N) :
@@ -88,7 +88,7 @@ lemma le_iff_exists_mono {x y : X.N} :
 
 lemma dim_le_of_le {x y : X.N} (h : x ≤ y) : x.dim ≤ y.dim := by
   rw [le_iff_exists_mono] at h
-  obtain ⟨f, hf, _⟩ := h
+  obtain ⟨f, hf, -⟩ := h
   exact SimplexCategory.len_le_of_mono f
 
 set_option backward.defeqAttrib.useBackward true in
@@ -120,7 +120,7 @@ lemma subcomplex_injective {x y : X.N} (h : x.subcomplex = y.subcomplex) :
     x = y := by
   apply le_antisymm
   all_goals
-  · rw [le_iff, h]
+    rw [le_iff, h]
 
 lemma subcomplex_injective_iff {x y : X.N} :
     x.subcomplex = y.subcomplex ↔ x = y :=
@@ -279,11 +279,11 @@ lemma existsUnique_toNπ {x : X.S} {y : X.N} (hy : x.toN = y) :
     ∃! (f : ⦋x.dim⦌ ⟶ ⦋y.dim⦌), Epi f ∧ X.map f.op y.simplex = x.simplex := by
   obtain ⟨n, x, hx, rfl⟩ := x.mk_surjective
   obtain ⟨m, f, _, z, rfl⟩ := X.exists_nonDegenerate x
-  obtain rfl : y = N.mk _ z.2 := by
+  obtain rfl : y = N.mk _ z.property := by
     rw [toN_eq_iff] at hy
     rw [← N.subcomplex_injective_iff, hy]
     exact subcomplex_eq_of_epi _ _ f rfl
-  refine existsUnique_of_exists_of_unique ⟨f, inferInstance, rfl⟩
+  exact existsUnique_of_exists_of_unique ⟨f, inferInstance, rfl⟩
     (fun f₁ f₂ ⟨_, hf₁⟩ ⟨_, hf₂⟩ ↦ unique_nonDegenerate_map _ _ _ _ hf₁.symm _ _ hf₂.symm)
 
 /-- Given a simplex `x : X.S` of a simplicial set `X`, this is the unique

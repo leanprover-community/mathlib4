@@ -6,16 +6,13 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
-public import Mathlib.Control.Applicative
 public import Mathlib.Control.Traversable.Basic
 public import Mathlib.Data.Fin.SuccPred
 public import Mathlib.Data.Vector.Defs
 
 import Batteries.Data.Fin.Lemmas
+import Mathlib.Control.Applicative
 import Mathlib.Data.List.Nodup
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Additional theorems and definitions about the `Vector` type
@@ -74,8 +71,7 @@ theorem toList_ofFn : ∀ {n} (f : Fin n → α), toList (ofFn f) = List.ofFn f
 theorem mk_toList : ∀ (v : Vector α n) (h), (⟨toList v, h⟩ : Vector α n) = v
   | ⟨_, _⟩, _ => rfl
 
-
-@[simp] theorem length_val (v : Vector α n) : v.val.length = n := v.2
+@[simp] theorem length_val (v : Vector α n) : v.val.length = n := v.property
 
 @[simp]
 theorem pmap_cons {p : α → Prop} (f : (a : α) → p a → β) (a : α) (v : Vector α n)
@@ -110,7 +106,7 @@ theorem tail_map {β : Type*} (v : Vector α (n + 1)) (f : α → β) :
 @[simp]
 theorem getElem_map {β : Type*} (v : Vector α n) (f : α → β) {i : ℕ} (hi : i < n) :
     (v.map f)[i] = f v[i] := by
-  simp only [getElem_def, toList_map, List.getElem_map]
+  simp [getElem_def]
 
 @[simp]
 theorem toList_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector α n)
@@ -121,7 +117,7 @@ theorem toList_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector 
 theorem getElem_pmap {p : α → Prop} (f : (a : α) → p a → β) (v : Vector α n)
     (hp : ∀ x ∈ v.toList, p x) {i : ℕ} (hi : i < n) :
     (v.pmap f hp)[i] = f v[i] (hp _ (by simp [getElem_def, List.getElem_mem])) := by
-  simp only [getElem_def, toList_pmap, List.getElem_pmap]
+  simp [getElem_def]
 
 theorem get_eq_get_toList (v : Vector α n) (i : Fin n) :
     v.get i = v.toList.get (Fin.cast v.toList_length.symm i) :=
@@ -159,9 +155,9 @@ theorem ofFn_get (v : Vector α n) : ofFn (get v) = v := by
 def _root_.Equiv.vectorEquivFin (α : Type*) (n : ℕ) : Vector α n ≃ (Fin n → α) :=
   ⟨Vector.get, Vector.ofFn, Vector.ofFn_get, fun f => funext <| Vector.get_ofFn f⟩
 
-theorem get_tail (x : Vector α n) (i) : x.tail.get i = x.get ⟨i.1 + 1, by lia⟩ := by
+theorem get_tail (x : Vector α n) (i) : x.tail.get i = x.get ⟨i.val + 1, by lia⟩ := by
   obtain ⟨i, ih⟩ := i; dsimp
-  rcases x with ⟨_ | _, h⟩ <;> try rfl
+  rcases x with ⟨- | -, h⟩ <;> try rfl
   rw [List.length] at h
   rw [← h] at ih
   contradiction
@@ -198,14 +194,14 @@ theorem toList_tail : ∀ (v : Vector α n), v.tail.toList = v.toList.tail
 
 @[simp]
 theorem toList_empty (v : Vector α 0) : v.toList = [] :=
-  List.length_eq_zero_iff.mp v.2
+  List.length_eq_zero_iff.mp v.property
 
 /-- The list that makes up a `Vector` made up of a single element,
 retrieved via `toList`, is equal to the list of that single element. -/
 @[simp]
 theorem toList_singleton (v : Vector α 1) : v.toList = [v.head] := by
   rw [← v.cons_head_tail]
-  simp only [toList_cons, toList_nil, head_cons, singleton_tail]
+  simp
 
 @[simp]
 theorem empty_toList_eq_ff (v : Vector α (n + 1)) : v.toList.isEmpty = false :=
@@ -218,7 +214,7 @@ theorem not_empty_toList (v : Vector α (n + 1)) : ¬v.toList.isEmpty := by
 /-- Mapping under `id` does not change a vector. -/
 @[simp]
 theorem map_id {n : ℕ} (v : Vector α n) : Vector.map id v = v :=
-  Vector.eq _ _ (by simp only [List.map_id, Vector.toList_map])
+  Vector.eq _ _ (by simp [List.map_id])
 
 theorem nodup_iff_injective_get {v : Vector α n} : v.toList.Nodup ↔ Function.Injective v.get := by
   obtain ⟨l, rfl⟩ := v
@@ -326,7 +322,7 @@ and the mapped `f b x : β` as the last value.
 @[simp]
 theorem scanl_singleton (v : Vector α 1) : scanl f b v = b ::ᵥ f b v.head ::ᵥ nil := by
   rw [← cons_head_tail v]
-  simp only [scanl_cons, scanl_nil, head_cons, singleton_tail]
+  simp
 
 /-- The first element of `scanl` of a vector `v : Vector α n`,
 retrieved via `head`, is the starting value `b : β`.
@@ -334,8 +330,8 @@ retrieved via `head`, is the starting value `b : β`.
 @[simp]
 theorem scanl_head : (scanl f b v).head = b := by
   cases n
-  · have : v = nil := by simp only [eq_iff_true_of_subsingleton]
-    simp only [this, scanl_nil, head_cons]
+  · have : v = nil := by simp [eq_iff_true_of_subsingleton]
+    simp [this]
   · rw [← cons_head_tail v]
     simp [← get_zero, get_eq_get_toList]
 
@@ -361,7 +357,7 @@ theorem scanl_get (i : Fin n) :
     refine Fin.cases ?_ ?_ i
     · simp
     · intro i'
-      simp only [hn, Fin.castSucc_succ, get_cons_succ]
+      simp [hn]
 
 end Scan
 
@@ -420,8 +416,8 @@ def inductionOn {C : ∀ {n : ℕ}, Vector α n → Sort*} {n : ℕ} (v : Vector
     exact nil
   | succ n ih =>
     rcases v with ⟨_ | ⟨a, v⟩, v_property⟩
-    cases v_property
-    exact cons (ih ⟨v, (add_left_inj 1).mp v_property⟩)
+    · cases v_property
+    · exact cons (ih ⟨v, (add_left_inj 1).mp v_property⟩)
 
 @[simp]
 theorem inductionOn_nil {C : ∀ {n : ℕ}, Vector α n → Sort*}
@@ -450,9 +446,9 @@ def inductionOn₂ {C : ∀ {n}, Vector α n → Vector β n → Sort*}
     exact nil
   | succ n ih =>
     rcases v with ⟨_ | ⟨a, v⟩, v_property⟩
-    cases v_property
-    rcases w with ⟨_ | ⟨b, w⟩, w_property⟩
-    cases w_property
+    · cases v_property
+    rcases w with ⟨- | ⟨b, w⟩, w_property⟩
+    · cases w_property
     apply @cons n _ _ ⟨v, (add_left_inj 1).mp v_property⟩ ⟨w, (add_left_inj 1).mp w_property⟩
     apply ih
 
@@ -471,11 +467,11 @@ def inductionOn₃ {C : ∀ {n}, Vector α n → Vector β n → Vector γ n →
     exact nil
   | succ n ih =>
     rcases u with ⟨_ | ⟨a, u⟩, u_property⟩
-    cases u_property
-    rcases v with ⟨_ | ⟨b, v⟩, v_property⟩
-    cases v_property
-    rcases w with ⟨_ | ⟨c, w⟩, w_property⟩
-    cases w_property
+    · cases u_property
+    rcases v with ⟨- | ⟨b, v⟩, v_property⟩
+    · cases v_property
+    rcases w with ⟨- | ⟨c, w⟩, w_property⟩
+    · cases w_property
     apply
       @cons n _ _ _ ⟨u, (add_left_inj 1).mp u_property⟩ ⟨v, (add_left_inj 1).mp v_property⟩
         ⟨w, (add_left_inj 1).mp w_property⟩
@@ -516,12 +512,12 @@ variable {a : α}
 /-- `v.insertIdx a i` inserts `a` into the vector `v` at position `i`
 (and shifting later components to the right). -/
 def insertIdx (a : α) (i : Fin (n + 1)) (v : Vector α n) : Vector α (n + 1) :=
-  ⟨v.1.insertIdx i a, by
-    rw [List.length_insertIdx, v.2]
+  ⟨v.val.insertIdx i a, by
+    rw [List.length_insertIdx, v.property]
     split <;> lia⟩
 
 theorem insertIdx_val {i : Fin (n + 1)} {v : Vector α n} :
-    (v.insertIdx a i).val = v.val.insertIdx i.1 a :=
+    (v.insertIdx a i).val = v.val.insertIdx i.val a :=
   rfl
 
 @[simp]
@@ -533,7 +529,7 @@ theorem eraseIdx_insertIdx_self {v : Vector α n} {i : Fin (n + 1)} :
   Subtype.ext (List.eraseIdx_insertIdx_self ..)
 
 /-- Erasing an element after inserting an element, at different indices. -/
-theorem eraseIdx_insertIdx' {v : Vector α (n + 1)} :
+theorem eraseIdx_insertIdx {v : Vector α (n + 1)} :
     ∀ {i : Fin (n + 1)} {j : Fin (n + 2)},
       eraseIdx (j.succAbove i) (insertIdx a j v) = insertIdx a (i.predAbove j) (eraseIdx i v)
   | ⟨i, hi⟩, ⟨j, hj⟩ => by
@@ -552,6 +548,8 @@ theorem eraseIdx_insertIdx' {v : Vector α (n + 1)} :
       · simpa
       · simpa [not_lt] using hij
 
+@[deprecated (since := "2026-11-23")] alias eraseIdx_insertIdx' := List.Vector.eraseIdx_insertIdx
+
 theorem insertIdx_comm (a b : α) (i j : Fin (n + 1)) (h : i ≤ j) :
     ∀ v : Vector α n,
       (v.insertIdx a i).insertIdx b j.succ = (v.insertIdx b j).insertIdx a (Fin.castSucc i)
@@ -561,7 +559,7 @@ theorem insertIdx_comm (a b : α) (i j : Fin (n + 1)) (h : i ≤ j) :
     apply List.insertIdx_comm
     · assumption
     · rw [hl]
-      exact Nat.le_of_succ_le_succ j.2
+      exact Nat.le_of_succ_le_succ j.isLt
 
 end InsertIdx
 
@@ -569,7 +567,7 @@ section Set
 
 /-- `set v n a` replaces the `n`th element of `v` with `a`. -/
 def set (v : Vector α n) (i : Fin n) (a : α) : Vector α n :=
-  ⟨v.1.set i.1 a, by simp⟩
+  ⟨v.val.set i.val a, by simp⟩
 
 @[simp]
 theorem toList_set (v : Vector α n) (i : Fin n) (a : α) :
@@ -597,7 +595,7 @@ theorem get_set_eq_if {v : Vector α n} {i j : Fin n} (a : α) :
 theorem prod_set [Monoid α] (v : Vector α n) (i : Fin n) (a : α) :
     (v.set i a).toList.prod = (v.take i).toList.prod * a * (v.drop (i + 1)).toList.prod := by
   refine (List.prod_set v.toList i a).trans ?_
-  simp_all
+  simp
 
 /-- Variant of `List.Vector.prod_set` that multiplies by the inverse of the replaced element -/
 @[to_additive
@@ -737,8 +735,8 @@ theorem get_map₂ (v₁ : Vector α n) (v₂ : Vector β n) (f : α → β → 
   | cons ih =>
     rw [map₂_cons]
     cases i using Fin.cases
-    · simp only [get_zero, head_cons]
-    · simp only [get_cons_succ, ih]
+    · simp
+    · simp [ih]
 
 @[simp]
 theorem mapAccumr_cons {f : α → σ → σ × β} :

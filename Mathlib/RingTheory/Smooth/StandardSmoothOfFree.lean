@@ -6,8 +6,9 @@ Authors: Christian Merten
 module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basis
-public import Mathlib.RingTheory.Extension.Cotangent.Free
 public import Mathlib.RingTheory.Smooth.Locus
+
+import Mathlib.RingTheory.Extension.Cotangent.Free
 
 /-!
 # Standard smooth of free Kaehler differentials
@@ -20,12 +21,12 @@ From this we deduce relations of standard smooth with other local properties.
 
 ## Main results
 
-- `IsStandardSmooth.iff_exists_basis_kaehlerDifferential`: An `R`-algebra `S` of finite
+* `IsStandardSmooth.iff_exists_basis_kaehlerDifferential`: An `R`-algebra `S` of finite
   presentation is standard smooth if and only if `H¹(S/R) = 0` and `Ω[S⁄R]` is free on
   `{d sᵢ}ᵢ` for some `sᵢ : S`.
-- `Etale.iff_isStandardSmoothOfRelativeDimension_zero`: An `R`-algebra `S` is
+* `Etale.iff_isStandardSmoothOfRelativeDimension_zero`: An `R`-algebra `S` is
   étale if and only if it is standard smooth of relative dimension zero.
-- `IsSmoothAt.exists_notMem_isStandardSmooth`: If `S` is `R`-smooth at a prime `p`,
+* `IsSmoothAt.exists_notMem_isStandardSmooth`: If `S` is `R`-smooth at a prime `p`,
   it is standard smooth on a standard open containing `p`.
 
 ## Notes
@@ -72,7 +73,7 @@ theorem IsStandardSmooth.of_basis_kaehlerDifferential [FinitePresentation R S]
   have hbij : Function.Bijective (P'.cotangentRestrict P'.map_inj) := by
     apply P'.cotangentRestrict_bijective_of_basis_kaehlerDifferential P'.map_inj hcompl b
     intro k
-    simp only [hb, ← hcomp, P', Function.comp_def]
+    simp [hb, ← hcomp, P']
   let P'' : SubmersivePresentation R S _ _ :=
     ⟨P', P'.isUnit_jacobian_of_cotangentRestrict_bijective bcot hbcot hbij⟩
   exact P''.isStandardSmooth
@@ -83,7 +84,7 @@ theorem IsStandardSmooth.iff_exists_basis_kaehlerDifferential [FinitePresentatio
     IsStandardSmooth R S ↔ Subsingleton (H1Cotangent R S) ∧
       ∃ (I : Type) (b : Module.Basis I S (Ω[S⁄R])), Set.range b ⊆ Set.range (D R S) := by
   refine ⟨fun h ↦ ⟨inferInstance, ?_⟩, fun ⟨h, ⟨_, b, hb⟩⟩ ↦ .of_basis_kaehlerDifferential b hb⟩
-  obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := Algebra.IsStandardSmooth.out (R := R) (S := S)
+  obtain ⟨ι, σ, _, -, ⟨P⟩⟩ := Algebra.IsStandardSmooth.out (R := R) (S := S)
   exact ⟨_, P.basisKaehler, by simp [Set.range_subset_iff]⟩
 
 /-- `S` is an étale `R`-algebra if and only if it is standard smooth of relative dimension `0`. -/

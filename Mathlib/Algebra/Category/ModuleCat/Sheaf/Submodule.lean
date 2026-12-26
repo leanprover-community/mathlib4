@@ -16,9 +16,9 @@ presheaf of modules whose membership condition is local.
 
 ## Main definitions
 
-- `SheafOfModules.Submodule`: a submodule of (the underlying presheaf of modules of) a sheaf of
+* `SheafOfModules.Submodule`: a submodule of (the underlying presheaf of modules of) a sheaf of
   modules whose membership is local.
-- `SheafOfModules.Submodule.toSheafOfModules`: the associated sheaf of modules.
+* `SheafOfModules.Submodule.toSheafOfModules`: the associated sheaf of modules.
 -/
 
 @[expose] public section

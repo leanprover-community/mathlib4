@@ -12,9 +12,6 @@ public import Mathlib.Order.Interval.Finset.DenselyOrdered
 
 import Mathlib.Data.Int.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Archimedean groups are either discrete or densely ordered
 
@@ -93,7 +90,7 @@ instance : Unique (ℤ ≃+o ℤᵒᵈ) where
   default := ⟨AddEquiv.neg ℤ |>.trans ⟨toDual, toDual_add⟩, by simp⟩
   uniq e := OrderAddMonoidIso.toAddEquiv_injective <| by
     simp only [OrderAddMonoidIso.toAddEquiv_eq_coe]
-    refine Int.addEquiv_eq_refl_or_neg ((e : ℤ ≃+ ℤᵒᵈ).trans ⟨toDual, toDual_add⟩)
+    exact Int.addEquiv_eq_refl_or_neg ((e : ℤ ≃+ ℤᵒᵈ).trans ⟨toDual, toDual_add⟩)
         |>.resolve_left fun H => by
       replace H : e 1 = 1 := congr($H 1)
       have h1 : 0 < e 1 := by
@@ -186,7 +183,7 @@ lemma Subgroup.isLeast_of_closure_iff_eq_mabs {a b : G} :
     · convert! @this (a⁻¹) ?_ (by simpa using le_of_not_ge ha) using 4
       · simp
       · rwa [mabs_inv]
-    rw [mabs, sup_eq_left.mpr ((inv_le_one'.mpr ha).trans ha)] at h
+    rw [mabs_of_one_le ha] at h
     rcases h with ⟨rfl, h⟩
     refine ⟨?_, ?_⟩
     · simp [h]
@@ -201,7 +198,7 @@ lemma Subgroup.isLeast_of_closure_iff_eq_mabs {a b : G} :
 
 /-- If an element of a linearly ordered archimedean additive group is the least positive element,
 then the whole group is isomorphic (and order-isomorphic) to the integers. -/
-noncomputable def LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos {G : Type*}
+noncomputable def LinearOrderedAddCommGroup.intOrderAddMonoidIsoOfIsLeastPos {G : Type*}
     [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Archimedean G] {x : G}
     (h : IsLeast {y : G | 0 < y} x) : G ≃+o ℤ := by
   have : IsLeast {y : G | y ∈ (⊤ : AddSubgroup G) ∧ 0 < y} x := by simpa using h
@@ -218,13 +215,21 @@ noncomputable def LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos
   let f := zmultiplesOrderAddMonoidIso x (1 : ℤ) (by simp [h.left.ne'])
   exact ((((e.trans e').trans f).trans g').trans g : G ≃+o ℤ)
 
+@[deprecated (since := "2026-12-21")]
+alias LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos :=
+  LinearOrderedAddCommGroup.intOrderAddMonoidIsoOfIsLeastPos
+
 /-- If an element of a linearly ordered mul-archimedean group is the least element greater than 1,
 then the whole group is isomorphic (and order-isomorphic) to the multiplicative integers. -/
-noncomputable def LinearOrderedCommGroup.multiplicative_int_orderMonoidIso_of_isLeast_one_lt
+noncomputable def LinearOrderedCommGroup.multiplicativeIntOrderMonoidIsoOfIsLeastOneLT
     {x : G} (h : IsLeast {y : G | 1 < y} x) : G ≃*o Multiplicative ℤ := by
   have : IsLeast {y : Additive G | 0 < y} (.ofMul x) := h
-  let f' := LinearOrderedAddCommGroup.int_orderAddMonoidIso_of_isLeast_pos (G := Additive G) this
+  let f' := LinearOrderedAddCommGroup.intOrderAddMonoidIsoOfIsLeastPos (G := Additive G) this
   exact f'.toMultiplicativeRight
+
+@[deprecated (since := "2026-12-21")]
+alias LinearOrderedCommGroup.multiplicative_int_orderMonoidIso_of_isLeast_one_lt :=
+  LinearOrderedCommGroup.multiplicativeIntOrderMonoidIsoOfIsLeastOneLT
 
 /-- Any locally finite linear additive group is archimedean. -/
 lemma Archimedean.of_locallyFiniteOrder {G : Type*} [AddCommGroup G] [LinearOrder G]
@@ -247,7 +252,7 @@ lemma LinearOrderedAddCommGroup.discrete_or_denselyOrdered (G : Type*)
     Nonempty (G ≃+o ℤ) ∨ DenselyOrdered G := by
   by_cases! H : ∃ x, IsLeast {y : G | 0 < y} x
   · obtain ⟨x, hx⟩ := H
-    exact Or.inl ⟨(int_orderAddMonoidIso_of_isLeast_pos hx)⟩
+    exact Or.inl ⟨(intOrderAddMonoidIsoOfIsLeastPos hx)⟩
   · refine Or.inr ⟨?_⟩
     intro x y hxy
     specialize H (y - x)
@@ -351,8 +356,9 @@ lemma LinearOrderedAddCommGroup.wellFoundedOn_setOfPred_le_lt_iff_nonempty_discr
     Set.WellFoundedOn {x : G | g ≤ x} (· < ·) ↔ Nonempty (G ≃+o ℤ) := by
   suffices Set.WellFoundedOn {x : G | 0 ≤ x} (· < ·) ↔ Nonempty (G ≃+o ℤ) by
     rw [← this]
-    refine ⟨fun h ↦ (h.mapsTo (· + g) ?_).mono' ?_, fun h ↦ (h.mapsTo (· - g) ?_).mono' ?_⟩ <;>
-    · intro
+    refine ⟨fun h ↦ (h.mapsTo (· + g) ?_).mono' ?_, fun h ↦ (h.mapsTo (· - g) ?_).mono' ?_⟩
+    all_goals
+      intro
       simp [Function.onFun]
   constructor
   · intro h
@@ -372,7 +378,7 @@ lemma LinearOrderedAddCommGroup.wellFoundedOn_setOfPred_le_lt_iff_nonempty_discr
       exact hz'' ⟨w, hw.le⟩ hw hw'
     · exfalso
       obtain ⟨x, y, hy0, H⟩ := H
-      obtain ⟨_, ⟨n, rfl⟩, hz⟩ :=
+      obtain ⟨-, ⟨n, rfl⟩, hz⟩ :=
         h (Set.range (fun n : ℕ ↦ ⟨x - n • y, sub_nonneg.mpr (H _).le⟩)) (range_nonempty _)
       refine hz ⟨x - (n + 1) • y, sub_nonneg.mpr (H _).le⟩ ⟨_, rfl⟩ ?_
       simp [add_smul, hy0]
@@ -388,8 +394,9 @@ lemma LinearOrderedAddCommGroup.wellFoundedOn_setOfPred_ge_gt_iff_nonempty_discr
     {G : Type*} [AddCommGroup G] [LinearOrder G] [IsOrderedAddMonoid G] [Nontrivial G] (g : G) :
     Set.WellFoundedOn {x : G | x ≤ g} (· > ·) ↔ Nonempty (G ≃+o ℤ) := by
   rw [← wellFoundedOn_setOfPred_le_lt_iff_nonempty_discrete (g := -g)]
-  refine ⟨fun h ↦ (h.mapsTo (- ·) ?_).mono' ?_, fun h ↦ (h.mapsTo (- ·) ?_).mono' ?_⟩ <;>
-  · intro
+  refine ⟨fun h ↦ (h.mapsTo (- ·) ?_).mono' ?_, fun h ↦ (h.mapsTo (- ·) ?_).mono' ?_⟩
+  all_goals
+    intro
     simp [Function.onFun, neg_le]
 
 @[deprecated (since := "2026-07-09")]
@@ -415,9 +422,10 @@ lemma LinearOrderedCommGroup.wellFoundedOn_setOfPred_ge_gt_iff_nonempty_discrete
     {G : Type*} [CommGroup G] [LinearOrder G] [IsOrderedMonoid G] [Nontrivial G] (g : G) :
     Set.WellFoundedOn {x : G | x ≤ g} (· > ·) ↔ Nonempty (G ≃*o Multiplicative ℤ) := by
   rw [← wellFoundedOn_setOfPred_le_lt_iff_nonempty_discrete (g := g⁻¹)]
-  refine ⟨fun h ↦ (h.mapsTo (·⁻¹) ?_).mono' ?_, fun h ↦ (h.mapsTo (·⁻¹) ?_).mono' ?_⟩ <;>
-  · intro
-    simp [Function.onFun, inv_le']
+  refine ⟨fun h ↦ (h.mapsTo (·⁻¹) ?_).mono' ?_, fun h ↦ (h.mapsTo (·⁻¹) ?_).mono' ?_⟩
+  all_goals
+    intro
+    simp [Function.onFun, inv_le]
 
 @[deprecated (since := "2026-07-09")]
 alias LinearOrderedCommGroup.wellFoundedOn_setOf_ge_gt_iff_nonempty_discrete :=
@@ -470,22 +478,21 @@ lemma LinearOrderedCommGroupWithZero.wellFoundedOn_setOfPred_ge_gt_iff_nonempty_
     simp only [mem_ofPred_eq, mem_sdiff, mem_singleton_iff, inv_eq_zero, hx, not_false_eq_true,
       and_true]
     refine (inv_le_comm₀ ?_ ?_).mp <;>
-    simp [zero_lt_iff, hg, hx]
+    simp [pos_iff_ne_zero, hg, hx]
   · simp only [mem_ofPred_eq, Function.onFun, gt_iff_lt]
     intro a ha b _
     refine inv_strictAnti₀ ?_
     contrapose! ha
-    simp only [le_zero_iff] at ha
-    simp [zero_lt_iff, ha, hg]
+    simp [pos_iff_ne_zero, ha.eq_zero, hg]
   · intro x
     simp only [mem_sdiff, mem_ofPred_eq, mem_singleton_iff, and_imp]
     intro hxg hx
     refine inv_anti₀ ?_ hxg
-    simp [zero_lt_iff, hx]
+    simp [pos_iff_ne_zero, hx]
   · simp only [mem_sdiff, mem_ofPred_eq, mem_singleton_iff, gt_iff_lt, Function.onFun, and_imp]
     intro a _ _ b _ hb0
     refine inv_strictAnti₀ ?_
-    simp [zero_lt_iff, hb0]
+    simp [pos_iff_ne_zero, hb0]
 
 @[deprecated (since := "2026-07-09")]
 alias LinearOrderedCommGroupWithZero.wellFoundedOn_setOf_ge_gt_iff_nonempty_discrete_of_ne_zero :=
@@ -534,7 +541,7 @@ instance [Monoid X] : LocallyFiniteOrder (Units X) :=
   OrderEmbedding.locallyFiniteOrder (⟨⟨Units.val, Units.val_injective⟩, by simp⟩ : Units X ↪o X)
 
 instance [Group X] : LocallyFiniteOrder (WithZero X)ˣ :=
-  OrderIso.locallyFiniteOrder (OrderMonoidIso.unitsWithZero (α := X) : (WithZero X)ˣ ≃o X)
+  OrderIso.locallyFiniteOrder (OrderMonoidIso.unitsWithZero (α := X)).toOrderIso
 
 end LocallyFiniteOrder
 

@@ -10,13 +10,12 @@ public import Mathlib.FieldTheory.Differential.Basic
 import Mathlib.Algebra.Algebra.Field
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Liouville's theorem
 
 A proof of Liouville's theorem. Follows
-[Rosenlicht, M. Integration in finite terms][Rosenlicht_1972].
+{cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite terms].
 
 ## Liouville field extension
 
@@ -25,10 +24,10 @@ a slight generalization of Liouville's theorem. Note that this definition doesn'
 literature, and we introduce it as part of the formalization of Liouville's theorem.
 
 ## Main declarations
-- `IsLiouville`: A field extension being Liouville
-- `isLiouville_of_finiteDimensional`: all finite-dimensional field extensions
-  (of a field with characteristic 0) are Liouville.
 
+* `IsLiouville`: A field extension being Liouville
+* `isLiouville_of_finiteDimensional`: all finite-dimensional field extensions
+  (of a field with characteristic 0) are Liouville.
 -/
 
 public section
@@ -61,7 +60,7 @@ lemma IsLiouville.trans {A : Type*} [Field A] [Algebra K A] [Algebra F A]
       (u : ι → A) (v : A) (h : a = ∑ x, c x * logDeriv (u x) + v′) := by
     obtain ⟨ι₀, _, c₀, hc₀, u₀, v₀, h₀⟩ := inst2.isLiouville (a : K) ι
         ((↑) ∘ c)
-        (fun _ ↦ by simp only [Function.comp_apply, ← coe_deriv, coe_eq_zero_iff, hc])
+        (fun _ ↦ by simp [← coe_deriv, hc])
         ((↑) ∘ u) v (by simpa only [Function.comp_apply, ← IsScalarTower.algebraMap_apply])
     have hc (x : ι₀) := mem_range_of_deriv_eq_zero F (hc₀ x)
     choose c₀ hc using hc
@@ -95,14 +94,11 @@ instance (B : IntermediateField F K)
     conv =>
       rhs
       congr
-      · rhs
-        intro x
-        rhs
+      · enter [2, x, 2]
         apply logDeriv_algebraMap (u x)
-      · apply (deriv_algebraMap v)
+      · apply deriv_algebraMap v
     simp_rw [IsScalarTower.algebraMap_apply F B K]
     norm_cast
-
 
 /--
 Transfer an `IsLiouville` instance using an equivalence `K ≃ₐ[F] K'`.

@@ -15,7 +15,8 @@ import Mathlib.Tactic.Qify
 /-!
 # Sets with very small doubling
 
-For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file characterises sets with
+For a finset `A` in a group, its _doubling_ is `#(A * A) / #A`. This file characterises sets with
+
 * no doubling as the sets which are either empty or translates of a subgroup.
   For the converse, use the existing facts from the pointwise API: `∅ ^ 2 = ∅` (`Finset.empty_pow`),
   `(a • H) ^ 2 = a ^ 2 • H ^ 2 = a ^ 2 • H` (`smul_pow`, `coe_set_pow`).
@@ -28,12 +29,12 @@ For a finset `A` in a group, its *doubling* is `#(A * A) / #A`. This file charac
 
 * Do we need versions stated using the doubling constant (`Finset.mulConst`)?
 * Add characterisation of sets with doubling ≤ 2 - ε. See
-  https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups.
+  {url}`https://terrytao.wordpress.com/2011/03/12/hamidounes-freiman-kneser-theorem-for-nonabelian-groups`.
 
 ## References
 
-* [*An elementary non-commutative Freiman theorem*, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
-* [*Introduction to approximate groups*, Matthew Tointon][tointon2020]
+* [_An elementary non-commutative Freiman theorem_, Terence Tao](https://terrytao.wordpress.com/2009/11/10/an-elementary-non-commutative-freiman-theorem)
+* {cite "tointon2020"}[M. C. H. Tointon, _Introduction to approximate groups_]
 -/
 
 @[expose] public section
@@ -149,9 +150,11 @@ private lemma nonempty_of_doubling (h : #(A * A) < (3 / 2 : ℚ) * #A) : A.Nonem
   by_contra! rfl
   simp at h
 
-/-- If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
+/--
+If `A` has doubling strictly less than `3 / 2`, then `A⁻¹ * A` is a subgroup.
 
-Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup. -/
+Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and `A⁻¹ * A` isn't a subgroup.
+-/
 def invMulSubgroup (A : Finset G) (h : #(A * A) < (3 / 2 : ℚ) * #A) : Subgroup G where
   carrier := A⁻¹ * A
   one_mem' := by
@@ -320,7 +323,7 @@ normaliser of `A` of size strictly less than `3 / 2 * #A` such that `A` is a sub
 Note that this is sharp: `A = {0, 1}` in `ℤ` has doubling `3 / 2` and can't be covered by a subgroup
 of size at most `2`.
 
-This is Theorem 2.2.1 in [tointon2020]. -/
+This is Theorem 2.2.1 in {cite "tointon2020"}[Tointon 2020]. -/
 theorem doubling_lt_three_halves (h : #(A * A) < (3 / 2 : ℚ) * #A) :
     ∃ (H : Subgroup G) (_ : Fintype H), Fintype.card H < (3 / 2 : ℚ) * #A ∧ ∀ a ∈ A,
       (A : Set G) ⊆ a • H ∧ a •> (H : Set G) = H <• a := by
@@ -454,7 +457,6 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
         _ = ((2 - K) * l + (K - 1) * #S) * #A := by ring
     -- By cancelling `|A|` on both sides, we get `|A| ≤ (2 - K)l + (K - 1)|S|`.
     -- By composing with `|S| ≤ K|A|`, we get `|S| ≤ (2 - K)Kl + (K - 1)K|S|`.
-    have : 0 < #A := by positivity
     replace ineq := calc
           (#S : ℝ)
       _ ≤ K * #A := ‹_›
@@ -466,8 +468,6 @@ theorem doubling_lt_golden_ratio (hK₁ : 1 < K) (hKφ : K < φ)
           (φ - K) * (K - ψ) / ((2 - K) * K) * #S
       _ = (φ - K) * (K - ψ) * #S / ((2 - K) * K) := div_mul_eq_mul_div ..
       _ ≤ (2 - K) * K * l / ((2 - K) * K) := by
-        have := Real.goldenRatio_mul_goldenConj
-        have := Real.goldenRatio_add_goldenConj
         rw [show (φ - K) * (K - ψ) = 1 - (K - 1) * K by grind]
         gcongr ?_ / _
         linarith [ineq]

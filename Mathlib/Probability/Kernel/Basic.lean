@@ -35,7 +35,6 @@ kernels.
   on the measurable set `s` and to `η` on its complement.
 
 ## Main statements
-
 -/
 
 @[expose] public section
@@ -220,11 +219,11 @@ lemma isSFiniteKernel_const [Nonempty α] {μβ : Measure β} :
 instance [Nonempty β] : Nonempty {κ : Kernel α β // IsMarkovKernel κ} :=
   nonempty_subtype.2 ⟨Kernel.const _ (Measure.dirac Classical.ofNonempty), inferInstance⟩
 
-@[simp]
+@[deprecated const_apply +typeChanged (since := "2026-10-06")]
 theorem lintegral_const {f : β → ℝ≥0∞} {μ : Measure β} {a : α} :
     ∫⁻ x, f x ∂const α μ a = ∫⁻ x, f x ∂μ := by rw [const_apply]
 
-@[simp]
+@[deprecated const_apply +typeChanged (since := "2026-10-06")]
 theorem setLIntegral_const {f : β → ℝ≥0∞} {μ : Measure β} {a : α} {s : Set β} :
     ∫⁻ x in s, f x ∂const α μ a = ∫⁻ x in s, f x ∂μ := by rw [const_apply]
 
@@ -279,7 +278,6 @@ theorem lintegral_restrict (κ : Kernel α β) (hs : MeasurableSet s) (a : α) (
 theorem setLIntegral_restrict (κ : Kernel α β) (hs : MeasurableSet s) (a : α) (f : β → ℝ≥0∞)
     (t : Set β) : ∫⁻ b in t, f b ∂κ.restrict hs a = ∫⁻ b in t ∩ s, f b ∂κ a := by
   rw [restrict_apply, Measure.restrict_restrict' hs]
-
 
 instance IsFiniteKernel.restrict (κ : Kernel α β) [IsFiniteKernel κ] (hs : MeasurableSet s) :
     IsFiniteKernel (κ.restrict hs) := by

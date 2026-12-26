@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
-import Mathlib.Tactic.DeriveFintype
-
 /-!
 # Circumcenter and circumradius
 
@@ -25,8 +23,7 @@ the circumcenter.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Circumscribed_circle
-
+* {url}`https://en.wikipedia.org/wiki/Circumscribed_circle`
 -/
 
 @[expose] public section
@@ -74,7 +71,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
       rw [direction_affineSpan]
       exact
         Submodule.smul_mem _ _
-          (vsub_mem_vectorSpan ℝ (Set.mem_insert _ _)
+          (vsub_mem_vectorSpan ℝ (Set.mem_insert_self _ _)
             (Set.mem_insert_of_mem _ (orthogonalProjection_mem _)))
     · intro p₁ hp₁
       rw [Sphere.mem_coe, mem_sphere, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
@@ -117,7 +114,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
         dist_eq_norm_vsub V p, Real.norm_eq_abs, ← mul_assoc, mul_comm _ |t₃|, ← mul_assoc,
         abs_mul_abs_self]
       ring
-    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert _ _) hcr₃
+    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert_self _ _) hcr₃
     rw [hpo, hcc₃'', hcr₃val, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
       dist_sq_smul_orthogonal_vadd_smul_orthogonal_vadd (orthogonalProjection_mem p) hcc₃' _ _
         (vsub_orthogonalProjection_mem_direction_orthogonal s p),
@@ -147,7 +144,7 @@ theorem _root_.AffineIndependent.existsUnique_dist_eq {ι : Type*} [hne : Nonemp
       simp only [Set.range_unique, AffineSubspace.mem_affineSpan_singleton]
       constructor
       · simp_rw [hi default, Set.singleton_subset_iff]
-        exact ⟨⟨⟩, by simp only [Metric.sphere_zero, Set.mem_singleton_iff]⟩
+        exact ⟨⟨⟩, by simp⟩
       · rintro ⟨cc, cr⟩
         rintro ⟨rfl, hdist⟩
         replace hdist : 0 = cr := by simpa using hdist
@@ -282,11 +279,11 @@ theorem circumradius_pos {n : ℕ} (s : Simplex ℝ P (n + 1)) : 0 < s.circumrad
 /-- The circumcenter of a 0-simplex equals its unique point. -/
 theorem circumcenter_eq_point (s : Simplex ℝ P 0) (i : Fin 1) : s.circumcenter = s.points i := by
   have h := s.circumcenter_mem_affineSpan
-  have : Unique (Fin 1) := ⟨⟨0, by decide⟩, fun a => by simp only [Fin.eq_zero]⟩
+  have : Unique (Fin 1) := ⟨⟨0, by decide⟩, fun a => by simp [Fin.eq_zero]⟩
   simp only [Set.range_unique, AffineSubspace.mem_affineSpan_singleton] at h
   rw [h]
   congr
-  simp only [eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 lemma circumcenter_ne_point {n : ℕ} (s : Simplex ℝ P (n + 1)) (i : Fin (n + 2)) :
     s.circumcenter ≠ s.points i := by
@@ -370,7 +367,7 @@ theorem dist_circumcenter_sq_eq_sq_sub_circumradius {n : ℕ} {r : ℝ} (s : Sim
     dist p₁ s.circumcenter * dist p₁ s.circumcenter = r * r - s.circumradius * s.circumradius := by
   rw [dist_comm, ← h₁ 0, s.dist_sq_eq_dist_orthogonalProjection_sq_add_dist_orthogonalProjection_sq
     p₁ (mem_affineSpan_range ..)]
-  simp only [h₁', dist_comm p₁, add_sub_cancel_left, Simplex.dist_circumcenter_eq_circumradius]
+  simp [h₁', dist_comm p₁]
 
 /-- If there exists a distance that a point has from all vertices of a
 simplex, the orthogonal projection of that point onto the subspace
@@ -453,7 +450,7 @@ theorem sum_pointsWithCircumcenter {α : Type*} [AddCommMonoid α] {n : ℕ}
   change _ = (∑ i, f (pointIndexEmbedding n i)) + _
   rw [add_comm, h, ← sum_map, sum_insert]
   simp_rw [Finset.mem_map, not_exists]
-  rintro x ⟨_, h⟩
+  rintro x ⟨-, h⟩
   injection h
 
 /-- The vertices of a simplex plus its circumcenter. -/
@@ -559,7 +556,7 @@ theorem circumcenter_eq_affineCombination_of_pointsWithCircumcenter {n : ℕ} (s
   rw [← pointsWithCircumcenter_eq_circumcenter]
   symm
   refine affineCombination_of_eq_one_of_eq_zero _ _ _ (mem_univ _) rfl ?_
-  rintro ⟨i⟩ _ hn <;> tauto
+  rintro ⟨i⟩ - hn <;> tauto
 
 /-- The weights for the reflection of the circumcenter in an edge of a
 simplex.  This definition is only valid with `i₁ ≠ i₂`. -/
@@ -872,7 +869,7 @@ theorem eq_or_eq_reflection_of_dist_eq {n : ℕ} {s : Simplex ℝ P n} {p p₁ p
   by_cases hp : p = s.orthogonalProjectionSpan p
   · rw [Simplex.orthogonalProjectionSpan] at hp
     rw [hp₁, hp₂, ← hp]
-    simp only [true_or, smul_zero, vsub_self]
+    simp
   · have hz : ⟪p -ᵥ orthogonalProjection span_s p, p -ᵥ orthogonalProjection span_s p⟫ ≠ 0 := by
       simpa only [Ne, vsub_eq_zero_iff_eq, inner_self_eq_zero] using! hp
     rw [mul_left_inj' hz, mul_self_eq_mul_self_iff] at hd₁

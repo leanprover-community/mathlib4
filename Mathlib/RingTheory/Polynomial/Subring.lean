@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Ring.Subring.Defs
 
 import Mathlib.Algebra.Polynomial.Eval.Coeff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomials over subrings
 
@@ -50,13 +47,14 @@ variable (hp : (↑p.coeffs : Set R) ⊆ T)
 theorem coeff_toSubring {n : ℕ} : ↑(coeff (toSubring p T hp) n) = coeff p n := by
   classical
   simp only [toSubring, coeff_monomial, Finsupp.single_apply, finsetSum_coeff,
-    mem_support_iff, Finset.sum_ite_eq', Ne, ite_not]
+    mem_support_iff, Finset.sum_ite_eq, Ne, ite_not]
   split_ifs with h
   · rw [h]
     rfl
   · rfl
 
-theorem coeff_toSubring' {n : ℕ} : (coeff (toSubring p T hp) n).1 = coeff p n := by
+@[deprecated coeff_toSubring (since := "2026-11-16")]
+theorem coeff_toSubring' {n : ℕ} : (coeff (toSubring p T hp) n).val = coeff p n := by
   simp
 
 @[simp]
@@ -88,7 +86,7 @@ theorem toSubring_one :
         (Set.Subset.trans coeffs_one <| Finset.singleton_subset_set_iff.2 T.one_mem) =
       1 := by
   ext i
-  rw [coeff_toSubring', coeff_one, coeff_one, apply_ite Subtype.val, ZeroMemClass.coe_zero,
+  rw [coeff_toSubring, coeff_one, coeff_one, apply_ite Subtype.val, ZeroMemClass.coe_zero,
     OneMemClass.coe_one]
 
 @[simp]
@@ -105,7 +103,7 @@ noncomputable def ofSubring (p : T[X]) : R[X] :=
 
 theorem coeff_ofSubring (p : T[X]) (n : ℕ) : coeff (ofSubring T p) n = (coeff p n : T) := by
   simp only [ofSubring, coeff_monomial, Finsupp.single_apply, finsetSum_coeff,
-    mem_support_iff, Finset.sum_ite_eq', Ne, Classical.not_not, ite_eq_left_iff]
+    mem_support_iff, Finset.sum_ite_eq, Ne, Classical.not_not, ite_eq_left_iff]
   intro h
   rw [h, ZeroMemClass.coe_zero]
 
@@ -114,7 +112,7 @@ theorem coeffs_ofSubring {p : T[X]} : (↑(p.ofSubring T).coeffs : Set R) ⊆ T 
   intro i hi
   simp only [coeffs, Set.mem_image, mem_support_iff, Ne, Finset.mem_coe,
     (Finset.coe_image)] at hi
-  rcases hi with ⟨n, _, h'n⟩
+  rcases hi with ⟨n, -, h'n⟩
   rw [← h'n, coeff_ofSubring]
   exact Subtype.mem (coeff p n : T)
 

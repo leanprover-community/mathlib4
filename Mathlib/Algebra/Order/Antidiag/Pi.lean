@@ -6,7 +6,6 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández, Eric Wieser, 
 -/
 module
 
-public import Mathlib.Algebra.Group.Pi.Torsion
 public import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import Mathlib.Data.Finset.Sym
@@ -71,7 +70,7 @@ def finAntidiagonal.aux (d : ℕ) (n : μ) : {s : Finset (Fin d → μ) // ∀ f
       ⟨∅, by simp [Ne.symm h]⟩
   | d + 1 =>
     { val := (antidiagonal n).disjiUnion
-        (fun ab => (aux d ab.2).1.map {
+        (fun ab => (aux d ab.2).val.map {
             toFun := Fin.cons (ab.1)
             inj' := Fin.cons_right_injective _ }) <| by
         intro i _ j _ hij
@@ -163,7 +162,7 @@ lemma pairwiseDisjoint_piAntidiag_map_addRightEmbedding (hi : i ∉ s) (n : μ) 
   rintro ⟨a, b⟩ hab ⟨c, d⟩ hcd
   simp only [ne_eq, HasAntidiagonal.antidiagonal_congr' hab hcd, disjoint_left, mem_map,
     mem_piAntidiag, addRightEmbedding_apply, not_exists, not_and, and_imp, forall_exists_index]
-  rintro hfg _ f rfl - rfl g rfl - hgf
+  rintro hfg - f rfl - rfl g rfl - hgf
   exact hfg <| by simpa [sum_add_distrib, hi] using congr(∑ j ∈ s, $hgf.symm j)
 
 lemma piAntidiag_cons (hi : i ∉ s) (n : μ) :
@@ -177,7 +176,7 @@ lemma piAntidiag_cons (hi : i ∉ s) (n : μ) :
   · rintro ⟨hn, hf⟩
     refine ⟨_, _, hn, update f i 0, ⟨sum_update_of_notMem hi _ _, fun j ↦ ?_⟩, by aesop⟩
     grind
-  · rintro ⟨a, _, hn, g, ⟨rfl, hg⟩, rfl⟩
+  · rintro ⟨a, -, hn, g, ⟨rfl, hg⟩, rfl⟩
     have := hg i
     aesop (add simp [sum_add_distrib])
 
@@ -241,7 +240,7 @@ lemma map_nsmul_piAntidiag_univ [Fintype ι] (m : ℕ) {n : ℕ} (hn : n ≠ 0) 
 end Nat
 
 lemma map_sym_eq_piAntidiag [DecidableEq ι] (s : Finset ι) (n : ℕ) :
-    (s.sym n).map ⟨fun m a ↦ m.1.count a, Multiset.count_injective.comp Sym.coe_injective⟩ =
+    (s.sym n).map ⟨fun m a ↦ m.val.count a, Multiset.count_injective.comp Sym.coe_injective⟩ =
       piAntidiag s n := by
   ext f
   simp only [Sym.val_eq_coe, mem_map, mem_sym_iff, Embedding.coeFn_mk, funext_iff, Sym.exists,

@@ -26,7 +26,7 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
   torsion hypotheses in the intermediate lemmas.
 * `p` is an irreducible element of `R` or a tuple of these.
 
-## Implementation details
+## Implementation notes
 
 We first prove (`Submodule.isInternal_prime_power_torsion_of_pid`) that a finitely generated
 torsion module is the internal direct sum of its `p i ^ e i`-torsion submodules for some
@@ -66,7 +66,7 @@ theorem Submodule.isSemisimple_torsionBy_of_irreducible {a : R} (h : Irreducible
     IsSemisimpleModule R (torsionBy R M a) :=
   haveI := PrincipalIdealRing.isMaximal_of_irreducible h
   letI := Ideal.Quotient.field (R ∙ a)
-  (isSemisimpleModule_iff ..).mpr (submodule_torsionBy_orderIso a).complementedLattice
+  (isSemisimpleModule_iff ..).mpr (submoduleTorsionByOrderIso a).complementedLattice
 
 variable [IsDomain R]
 
@@ -234,8 +234,8 @@ theorem equiv_directSum_of_isTorsion [h' : Module.Finite R M] (hM : Module.IsTor
   have :
     ∀ i,
       ∃ (d : ℕ) (k : Fin d → ℕ),
-        Nonempty <| torsionBy R M (p i ^ e i) ≃ₗ[R] ⨁ j, R ⧸ R ∙ p i ^ k j := by
-    exact fun i =>
+        Nonempty <| torsionBy R M (p i ^ e i) ≃ₗ[R] ⨁ j, R ⧸ R ∙ p i ^ k j :=
+    fun i =>
       torsion_by_prime_power_decomposition.{u, v} (hp i)
         ((isTorsion'_powers_iff <| p i).mpr fun x => ⟨e i, smul_torsionBy _ _⟩)
   refine
@@ -273,7 +273,7 @@ theorem exists_ker_toSpanSingleton_eq_annihilator [Module.Finite R M] :
     fun _ ↦ mkQ _ 1), le_antisymm (fun x h ↦ ?_) fun x h ↦ mem_annihilator.mp h _⟩
   rw [mem_ker, toSpanSingleton_apply, ← map_smul,
     e.symm.map_eq_zero_iff, Prod.ext_iff, Finsupp.ext_iff, DFinsupp.ext_iff] at h
-  obtain _ | m := m
+  obtain - | m := m
   · rw [← mul_one x, ← smul_eq_mul, e.annihilator_eq, annihilator_prod]
     simp_rw [annihilator_eq_top_iff.mpr inferInstance, DirectSum, annihilator_dfinsupp,
       top_inf_eq, mem_iInf, Ideal.annihilator_quotient, ← Quotient.mk_eq_zero]

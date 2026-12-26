@@ -25,7 +25,7 @@ This file defines intersecting families and proves their basic properties.
 
 ## References
 
-* [D. J. Kleitman, *Families of non-disjoint subsets*][kleitman1966]
+* {cite "kleitman1966"}[D. J. Kleitman, _Families of non-disjoint subsets_]
 -/
 
 @[expose] public section
@@ -71,8 +71,8 @@ protected theorem Intersecting.insert (hs : s.Intersecting) (ha : a ≠ ⊥)
 theorem intersecting_insert :
     (insert a s).Intersecting ↔ s.Intersecting ∧ a ≠ ⊥ ∧ ∀ b ∈ s, ¬Disjoint a b :=
   ⟨fun h =>
-    ⟨h.mono <| subset_insert _ _, h.ne_bot <| mem_insert _ _, fun _b hb =>
-      h (mem_insert _ _) <| mem_insert_of_mem _ hb⟩,
+    ⟨h.mono <| subset_insert _ _, h.ne_bot <| mem_insert_self _ _, fun _b hb =>
+      h (mem_insert_self _ _) <| mem_insert_of_mem _ hb⟩,
     fun h => h.1.insert h.2.1 h.2.2⟩
 
 theorem intersecting_iff_pairwise_not_disjoint :
@@ -96,7 +96,7 @@ theorem intersecting_iff_eq_empty_of_subsingleton [Subsingleton α] (s : Set α)
   refine
     subsingleton_of_subsingleton.intersecting.trans
       ⟨not_imp_comm.2 fun h => subsingleton_of_subsingleton.eq_singleton_of_mem ?_, ?_⟩
-  · obtain ⟨a, ha⟩ := nonempty_iff_ne_empty.2 h
+  · obtain ⟨a, ha⟩ := ne_empty_iff_nonempty.1 h
     rwa [Subsingleton.elim ⊥ a]
   · rintro rfl
     exact (Set.singleton_nonempty _).ne_empty.symm
@@ -106,7 +106,7 @@ protected theorem Intersecting.isUpperSet (hs : s.Intersecting)
     (h : ∀ t : Set α, t.Intersecting → s ⊆ t → s = t) : IsUpperSet s := by
   rintro a b hab ha
   rw [h (Insert.insert b s) _ (subset_insert _ _)]
-  · exact mem_insert _ _
+  · exact mem_insert_self _ _
   exact
     hs.insert (mt (eq_bot_mono hab) <| hs.ne_bot ha) fun c hc hbc => hs ha hc <| hbc.mono_left hab
 
@@ -116,7 +116,7 @@ theorem Intersecting.isUpperSet' {s : Finset α} (hs : (s : Set α).Intersecting
   classical
     rintro a b hab ha
     rw [h (Insert.insert b s) _ (Finset.subset_insert _ _)]
-    · exact mem_insert_self _ _
+    · exact Finset.mem_insert_self _ _
     rw [coe_insert]
     exact
       hs.insert (mt (eq_bot_mono hab) <| hs.ne_bot ha) fun c hc hbc => hs ha hc <| hbc.mono_left hab
@@ -177,7 +177,7 @@ theorem Intersecting.is_max_iff_card_eq (hs : (s : Set α).Intersecting) :
     have := h {⊤} (by rw [coe_singleton]; exact intersecting_singleton.2 top_ne_bot)
     rw [compl_bot] at ha
     rw [coe_eq_empty.1 ((hs.isUpperSet' h).top_notMem.1 ha.2)] at this
-    exact Finset.singleton_ne_empty _ (this <| Finset.empty_subset _).symm
+    exact (Finset.singleton_nonempty _).ne_empty (this <| Finset.empty_subset _).symm
 
 theorem Intersecting.exists_card_eq (hs : (s : Set α).Intersecting) :
     ∃ t, s ⊆ t ∧ 2 * #t = Fintype.card α ∧ (t : Set α).Intersecting := by

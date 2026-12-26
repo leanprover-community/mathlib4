@@ -15,9 +15,6 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import Mathlib.Tactic.ApplyFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Action V G`, the category of actions of a monoid `G` inside some category `V`.
 
@@ -30,7 +27,6 @@ and construct the restriction functors
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -115,7 +111,7 @@ def comp {M N K : Action V G} (p : Action.Hom M N) (q : Action.Hom N K) : Action
   hom := p.hom ≫ q.hom
   comm := by
     intro g
-    simp_all only [comm_assoc, comm, Category.assoc]
+    simp
 
 end Hom
 
@@ -275,16 +271,16 @@ abbrev HomSubtype {FV : V → V → Type*} {CV : V → Type*} [∀ X Y, FunLike 
 instance {FV : V → V → Type*} {CV : V → Type*} [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)]
     [ConcreteCategory V FV] (M N : Action V G) :
     FunLike (HomSubtype V G M N) (CV M.V) (CV N.V) where
-  coe f := f.1
+  coe f := f.val
   coe_injective _ _ h := Subtype.ext (DFunLike.coe_injective h)
 
 instance {FV : V → V → Type*} {CV : V → Type*} [∀ X Y, FunLike (FV X Y) (CV X) (CV Y)]
     [ConcreteCategory V FV] : ConcreteCategory (Action V G) (HomSubtype V G) where
-  hom f := ⟨ConcreteCategory.hom (C := V) f.1, fun g => by
+  hom f := ⟨ConcreteCategory.hom (C := V) f.hom, fun g => by
     ext
-    simpa using congr($(f.2 g) _)⟩
+    simpa using congr($(f.comm g) _)⟩
   ofHom f := ⟨ConcreteCategory.ofHom (C := V) f, fun g => ConcreteCategory.ext_apply fun x => by
-    simpa [ConcreteCategory.hom_ofHom] using congr($(f.2 g) x)⟩
+    simpa [ConcreteCategory.hom_ofHom] using congr($(f.property g) x)⟩
   hom_ofHom _ := by dsimp; ext; simp [ConcreteCategory.hom_ofHom]
   ofHom_hom _ := by ext; simp [ConcreteCategory.ofHom_hom]
   id_apply := ConcreteCategory.id_apply (C := V)
@@ -323,8 +319,8 @@ def actionPUnitEquivalence : Action V PUnit ≌ V where
       map := fun f => ⟨f, fun ⟨⟩ => by simp⟩ }
   unitIso :=
     NatIso.ofComponents fun X => mkIso (Iso.refl _) fun ⟨⟩ => by
-      simp only [Functor.id_obj, MonoidHom.one_apply, End.one_asHom, Functor.comp_obj,
-        forget_obj, Iso.refl_hom, Category.comp_id]
+      simp only [Functor.id_obj, Functor.comp_obj, forget_obj, Iso.refl_hom, Category.comp_id,
+        one_apply, End.one_asHom]
       exact congr($(ρ_one X).asHom)
   counitIso := NatIso.ofComponents fun _ => Iso.refl _
 
@@ -427,8 +423,8 @@ def mapAction (F : V ⥤ W) (G : Type*) [Monoid G] : Action V G ⥤ Action W G w
   map f :=
     { hom := F.map f.hom
       comm := fun g => by dsimp; rw [← F.map_comp, f.comm, F.map_comp] }
-  map_id M := by ext; simp only [Action.id_hom, F.map_id]
-  map_comp f g := by ext; simp only [Action.comp_hom, F.map_comp]
+  map_id M := by ext; simp [F.map_id]
+  map_comp f g := by ext; simp [F.map_comp]
 
 instance (F : V ⥤ W) (G : Type*) [Monoid G] [F.Faithful] : (F.mapAction G).Faithful where
   map_injective eq := by

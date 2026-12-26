@@ -8,9 +8,6 @@ module
 public import Batteries.Data.List.Lemmas
 public import Mathlib.Algebra.Group.Monoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums and products from lists
 
@@ -105,7 +102,7 @@ alias prod_eq_pow_card := prod_eq_pow_length
 @[to_additive]
 theorem prod_hom_rel (l : List ι) {r : M → N → Prop} {f : ι → M} {g : ι → N} (h₁ : r 1 1)
     (h₂ : ∀ ⦃i a b⦄, r a b → r (f i * a) (g i * b)) : r (l.map f).prod (l.map g).prod :=
-  List.recOn l h₁ fun a l hl => by simp only [map_cons, prod_cons, h₂ hl]
+  List.recOn l h₁ fun a l hl => by simp [h₂ hl]
 
 end Monoid
 

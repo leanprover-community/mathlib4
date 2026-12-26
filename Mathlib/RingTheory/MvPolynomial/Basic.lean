@@ -37,7 +37,6 @@ Generalise to noncommutative (semi)rings
 
 @[expose] public section
 
-
 noncomputable section
 
 open Set LinearMap Module Submodule
@@ -131,7 +130,7 @@ open scoped Pointwise in
     simp only [monomial, AddMonoidAlgebra.lsingle_apply, zero_subset, mem_preimage,
       ← AddMonoidAlgebra.one_def, SetLike.mem_coe, Submodule.mem_one, algebraMap_eq]
     exact ⟨1, by simp⟩
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     simp [mem_restrictSupport_iff, subset_def, AddMonoidAlgebra.one_def, Finsupp.single_apply]
 
 @[simp]
@@ -151,7 +150,7 @@ def restrictSupportIdeal (s : Set (σ →₀ ℕ)) (hs : IsUpperSet s) :
     classical
     simp only [mem_support_iff, coeff_mul, ne_eq] at hm
     obtain ⟨⟨i, j⟩, hij, e⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
-    refine hs (by simp_all [eq_comm]) (hy (show j ∈ y.support by aesop))
+    exact hs (by simp_all [eq_comm]) (hy (show j ∈ y.support by aesop))
 
 @[simp]
 lemma restrictScalars_restrictSupportIdeal (s : Set (σ →₀ ℕ)) (hs) :

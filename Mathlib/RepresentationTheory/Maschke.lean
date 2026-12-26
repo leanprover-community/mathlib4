@@ -12,7 +12,7 @@ import Mathlib.Algebra.Group.TypeTags.Finite
 /-!
 # Maschke's theorem
 
-We prove **Maschke's theorem** for finite groups,
+We prove *Maschke's theorem* for finite groups,
 in the formulation that every submodule of a `k[G]` module has a complement,
 when `k` is a field with `Fintype.card G` invertible in `k`.
 
@@ -22,12 +22,13 @@ and a `k[G]`-linear map `i : V → W` which admits a `k`-linear retraction `π`,
 we produce a `k[G]`-linear retraction by
 taking the average over `G` of the conjugates of `π`.
 
-## Implementation Notes
+## Implementation notes
 
 * These results assume `IsUnit (Fintype.card G : k)` which is equivalent to the more
   familiar `¬(ringChar k ∣ Fintype.card G)`.
 
-## Future work
+## TODO
+
 It's not so far to give the usual statement, that every finite-dimensional representation
 of a finite group is semisimple (i.e. a direct sum of irreducibles).
 -/
@@ -49,11 +50,10 @@ just as a `k`-linear map.
 
 We now construct a retraction of the inclusion as a `k[G]`-linear map,
 by the formula
-$$ \frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -). $$
+$$`\frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -).`
 -/
 
 namespace LinearMap
-
 
 -- At first we work with any `[CommRing k]`, and add the assumption that
 -- `IsUnit (Fintype.card G : k)` when it is required.
@@ -83,7 +83,8 @@ end
 
 variable (G) [Fintype G]
 
-/-- The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
+/--
+The sum of the conjugates of `π` by each element `g : G`, as a `k`-linear map.
 
 (We postpone dividing by the size of the group as long as possible.)
 -/
@@ -108,7 +109,7 @@ theorem sumOfConjugatesEquivariant_apply (v : W) :
 section
 
 /-- We construct our `k[G]`-linear retraction of `i` as
-$$ \frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -). $$
+$$`\frac{1}{|G|} \sum_{g \in G} g⁻¹ • π(g • -).`
 -/
 def equivariantProjection : W →ₗ[k[G]] V :=
   (Fintype.card G : k)⁻¹ʳ • π.sumOfConjugatesEquivariant G
@@ -139,6 +140,7 @@ variable [Group G]
 variable {V : Type*} [AddCommGroup V] [Module k[G] V]
 variable {W : Type*} [AddCommGroup W] [Module k[G] W]
 
+omit [Finite G] in
 theorem exists_leftInverse_of_injective (f : V →ₗ[k[G]] W) (hf : LinearMap.ker f = ⊥) :
     ∃ g : W →ₗ[k[G]] V, g.comp f = .id := by
   let A := k[G]
@@ -150,12 +152,14 @@ theorem exists_leftInverse_of_injective (f : V →ₗ[k[G]] W) (hf : LinearMap.k
   have hφ : ∀ (x : V), φ (f x) = x := by
     apply LinearMap.leftInverse_apply_of_inj
     simp [hf]
+  have : Finite G := Nat.finite_of_card_ne_zero fun h ↦ NeZero.ne (Nat.card G : k) (by simp [h])
   have _ : Fintype G := Fintype.ofFinite G
   refine ⟨φ.equivariantProjection G, LinearMap.ext ?_⟩
   exact φ.equivariantProjection_condition G _ (.mk0 _ <| NeZero.ne _) hφ
 
 namespace Submodule
 
+omit [Finite G] in
 theorem exists_isCompl (p : Submodule k[G] V) : ∃ q : Submodule k[G] V, IsCompl p q := by
   rcases MonoidAlgebra.exists_leftInverse_of_injective p.subtype p.ker_subtype with ⟨f, hf⟩
   exact ⟨LinearMap.ker f, LinearMap.isCompl_of_proj <| DFunLike.congr_fun hf⟩

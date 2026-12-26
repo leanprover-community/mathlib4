@@ -75,7 +75,7 @@ theorem coeNat_ofPrime (p : Nat.Primes) : (ofPrime p : Multiset ℕ) = {(p : ℕ
   rfl
 
 theorem coeNat_prime (v : PrimeMultiset) (p : ℕ) (h : p ∈ (v : Multiset ℕ)) : p.Prime := by
-  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨_, h_eq⟩⟩
+  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨-, h_eq⟩⟩
   exact h_eq ▸ hp'
 
 /-- Converts a `PrimeMultiset` to a `Multiset ℕ+`. -/
@@ -100,7 +100,7 @@ theorem coePNat_ofPrime (p : Nat.Primes) : (ofPrime p : Multiset ℕ+) = {(p : �
   rfl
 
 theorem coePNat_prime (v : PrimeMultiset) (p : ℕ+) (h : p ∈ (v : Multiset ℕ+)) : p.Prime := by
-  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨_, h_eq⟩⟩
+  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨-, h_eq⟩⟩
   exact h_eq ▸ hp'
 
 instance coeMultisetPNatNat : Coe (Multiset ℕ+) (Multiset ℕ) :=
@@ -202,8 +202,8 @@ theorem prod_ofPNatList (l : List ℕ+) (h) : (ofPNatList l h).prod = l.prod := 
 /-- The product map gives a homomorphism from the additive monoid
 of multisets to the multiplicative monoid ℕ+. -/
 @[simp]
-theorem prod_zero : (0 : PrimeMultiset).prod = 1 := by
-  exact Multiset.prod_zero
+theorem prod_zero : (0 : PrimeMultiset).prod = 1 :=
+  Multiset.prod_zero
 
 @[simp]
 theorem prod_add (u v : PrimeMultiset) : (u + v).prod = u.prod * v.prod := by

@@ -9,7 +9,6 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.LinearAlgebra.Dimension.Basic
 
 /-!
@@ -24,18 +23,18 @@ which are linear sets with linearly independent submonoid generators (periods).
 
 ## Main Definitions
 
-- `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
-- `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
-- `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
+* `IsLinearSet`: a set is linear if it is a coset of a finitely generated additive submonoid.
+* `IsSemilinearSet`: a set is semilinear if it is a finite union of linear sets.
+* `IsProperLinearSet`: a linear set is proper if its submonoid generators (periods) are linearly
   independent.
-- `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
+* `IsProperSemilinearSet`: a semilinear set is proper if it is a finite union of proper linear sets.
 
 ## Main Results
 
-- `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
-- `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
+* `IsSemilinearSet` is closed under union, projection, set addition and additive closure.
+* `IsSemilinearSet.isProperSemilinearSet`: every semilinear set is a finite union of proper linear
   sets.
-- `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
+* `Nat.isSemilinearSet_iff_ultimately_periodic`: A set of `ℕ` is semilinear if and only if it is
   ultimately periodic, i.e. periodic after some number `k`.
 
 ## Naming convention
@@ -46,8 +45,8 @@ of sets in form `{ x | ∃ y, p x y }`.
 
 ## References
 
-* [Seymour Ginsburg and Edwin H. Spanier, *Bounded ALGOL-Like Languages*][ginsburg1964]
-* [Samuel Eilenberg and M. P. Schützenberger, *Rational Sets in Commutative Monoids*][eilenberg1969]
+* {cite "ginsburg1964"}[S. Ginsburg, E. H. Spanier, _Bounded ALGOL-Like Languages_]
+* {cite "eilenberg1969"}[S. Eilenberg, M.-P. Schützenberger, _Rational Sets in Commutative Monoids_]
 -/
 
 open scoped Finset
@@ -80,16 +79,16 @@ theorem IsLinearSet.closure_of_finite (hs : s.Finite) :
   ⟨0, s, hs, by simp⟩
 
 theorem isLinearSet_iff_exists_fg_eq_vadd :
-    IsLinearSet s ↔ ∃ (a : M) (P : AddSubmonoid M), P.FG ∧ s = a +ᵥ (P : Set M) := by
+    IsLinearSet s ↔ ∃ (a : M) (P : AddSubmonoid M), IsAddFG P ∧ s = a +ᵥ (P : Set M) := by
   simp [isLinearSet_iff, AddSubmonoid.isAddFG_iff]
 
-theorem IsLinearSet.of_fg {P : AddSubmonoid M} (hP : P.FG) : IsLinearSet (P : Set M) := by
+theorem IsLinearSet.of_fg {P : AddSubmonoid M} (hP : IsAddFG P) : IsLinearSet (P : Set M) := by
   rw [isLinearSet_iff_exists_fg_eq_vadd]
   exact ⟨0, P, hP, by simp⟩
 
 @[simp]
-protected theorem IsLinearSet.univ [AddMonoid.FG M] : IsLinearSet (univ : Set M) :=
-  of_fg AddMonoid.FG.fg_top
+protected theorem IsLinearSet.univ [IsAddFG M] : IsLinearSet (univ : Set M) :=
+  of_fg (inferInstance : IsAddFG (⊤ : AddSubmonoid M))
 
 theorem IsLinearSet.vadd (a : M) (hs : IsLinearSet s) : IsLinearSet (a +ᵥ s) := by
   rcases hs with ⟨b, t, ht, rfl⟩
@@ -133,12 +132,12 @@ theorem IsSemilinearSet.closure_of_finite (hs : s.Finite) :
     IsSemilinearSet (closure s : Set M) :=
   (IsLinearSet.closure_of_finite hs).isSemilinearSet
 
-theorem IsSemilinearSet.of_fg {P : AddSubmonoid M} (hP : P.FG) :
+theorem IsSemilinearSet.of_fg {P : AddSubmonoid M} (hP : IsAddFG P) :
     IsSemilinearSet (P : Set M) :=
   (IsLinearSet.of_fg hP).isSemilinearSet
 
 @[simp]
-protected theorem IsSemilinearSet.univ [AddMonoid.FG M] : IsSemilinearSet (univ : Set M) :=
+protected theorem IsSemilinearSet.univ [IsAddFG M] : IsSemilinearSet (univ : Set M) :=
   IsLinearSet.univ.isSemilinearSet
 
 /-- Semilinear sets are closed under union. -/
@@ -241,12 +240,12 @@ protected lemma IsLinearSet.closure (hs : IsLinearSet s) : IsSemilinearSet (clos
       · simpa
       · rcases ih₂ with rfl | ⟨y, hy, rfl⟩
         · exact Or.inr ⟨x, hx, by simp⟩
-        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert _ _)) (add_mem hx hy), ?_⟩
+        · refine Or.inr ⟨_, add_mem (mem_closure_of_mem (mem_insert_self _ _)) (add_mem hx hy), ?_⟩
           simp_rw [← add_assoc, add_right_comm a a x]
   · rintro (rfl | ⟨x, hx, rfl⟩)
     · simp
     · simp_rw [insert_eq, closure_union, mem_sup, mem_closure_singleton] at hx
-      rcases hx with ⟨_, ⟨n, rfl⟩, ⟨x, hx, rfl⟩⟩
+      rcases hx with ⟨-, ⟨n, rfl⟩, ⟨x, hx, rfl⟩⟩
       rw [add_left_comm]
       refine add_mem (nsmul_mem (mem_closure_of_mem ?_) _)
         (mem_closure_of_mem (vadd_mem_vadd_set hx))
@@ -275,7 +274,7 @@ theorem isProperLinearSet_iff :
     ⟨fun ⟨t, ht, hs⟩ => ⟨ht.toFinset, by simpa⟩, fun ⟨t, hs⟩ => ⟨t, t.finite_toSet, hs⟩⟩
 
 theorem IsProperLinearSet.isLinearSet (hs : IsProperLinearSet s) : IsLinearSet s := by
-  rcases hs with ⟨a, t, ht, _, rfl⟩
+  rcases hs with ⟨a, t, ht, -, rfl⟩
   exact ⟨a, t, ht, rfl⟩
 
 @[simp]
@@ -337,7 +336,7 @@ lemma IsLinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsLinearSet s) :
   classical
   rw [isLinearSet_iff] at hs
   rcases hs with ⟨a, t, rfl⟩
-  induction hn : #t using Nat.strong_induction_on generalizing a t with | _ n ih
+  induction hn : #t using Nat.strong_induction_on generalizing a t with | ind n ih
   subst hn
   by_cases hindep : LinearIndepOn ℕ id (t : Set M)
   · exact IsProperLinearSet.isProperSemilinearSet ⟨a, t, by simpa⟩
@@ -352,7 +351,7 @@ lemma IsLinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsLinearSet s) :
     · rintro ⟨y, hy, rfl⟩
       rw [mem_closure_finset] at hy
       rcases hy with ⟨g, -, rfl⟩
-      induction hn : g i using Nat.strong_induction_on generalizing g with | _ n ih'
+      induction hn : g i using Nat.strong_induction_on generalizing g with | ind n ih'
       subst hn
       by_cases! hfg : ∀ j ∈ t', f j ≤ g j
       · convert
@@ -379,15 +378,13 @@ lemma IsLinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsLinearSet s) :
   · exact .biUnion_finset fun j hj => .biUnion_finset fun k hk =>
       ih _ (Finset.card_lt_card (Finset.erase_ssubset (ht' hj))) _ _ rfl
 
-/-- The **proper decomposition** of semilinear sets: every semilinear set is a finite union of
+/-- The *proper decomposition* of semilinear sets: every semilinear set is a finite union of
 proper linear sets. -/
 theorem IsSemilinearSet.isProperSemilinearSet [IsCancelAdd M] (hs : IsSemilinearSet s) :
     IsProperSemilinearSet s := by
   rcases hs with ⟨S, hS, hS', rfl⟩
   simp_rw [sUnion_eq_biUnion]
   exact IsProperSemilinearSet.biUnion hS fun s hs => (hS' s hs).isProperSemilinearSet
-
-
 
 /-- A set of `ℕ` is semilinear if and only if it is ultimately periodic, i.e. periodic after some
 number `k`. -/
@@ -451,6 +448,6 @@ theorem Nat.isSemilinearSet_iff_ultimately_periodic {s : Set ℕ} :
         · grind
         · exact Nat.add_lt_add_left (Nat.mod_lt _ hp) _
         · rw [add_assoc, Nat.mod_add_div', add_tsub_cancel_of_le hx']
-    · rintro (⟨hx, hx'⟩ | ⟨x, ⟨⟨hx, hx'⟩, _⟩, m, rfl⟩)
+    · rintro (⟨hx, hx'⟩ | ⟨x, ⟨⟨hx, hx'⟩, -⟩, m, rfl⟩)
       · exact hx
       · induction m with grind

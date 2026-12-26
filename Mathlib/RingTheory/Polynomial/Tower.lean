@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra towers for polynomial
 
@@ -22,7 +19,6 @@ When you update this file, you can also try to make a corresponding update in
 -/
 
 public section
-
 
 open Module
 

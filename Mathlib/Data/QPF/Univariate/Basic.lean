@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.PFunctor.Univariate.M
 
 /-!
-
 # Quotients of Polynomial Functors
 
 We assume the following:
@@ -34,17 +33,16 @@ The present theory focuses on the univariate case for qpfs
 
 ## References
 
-* [Jeremy Avigad, Mario M. Carneiro and Simon Hudon, *Data Types as Quotients of Polynomial
-  Functors*][avigad-carneiro-hudon2019]
-
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
 
-
 universe u u' v
 
-/-- Quotients of polynomial functors.
+/--
+Quotients of polynomial functors.
 
 Roughly speaking, saying that `F` is a quotient of a polynomial functor means that for each `α`,
 elements of `F α` are represented by pairs `⟨a, f⟩`, where `a` is the shape of the object and
@@ -123,7 +121,7 @@ theorem liftr_iff {α : Type u} (r : α → α → Prop) (x y : F α) :
   constructor
   · rintro ⟨u, rfl, rfl⟩
     cases h : repr u with | mk a f
-    refine ⟨a, fun i => (f i).1.1, fun i => (f i).1.2, ?_, ?_, fun i => (f i).2⟩
+    refine ⟨a, fun i => (f i).val.1, fun i => (f i).val.2, ?_, ?_, fun i => (f i).property⟩
     · rw [← abs_repr u, h, ← abs_map]
       rfl
     · rw [← abs_repr u, h, ← abs_map]
@@ -300,7 +298,7 @@ theorem Fix.ind (p : Fix F → Prop) (h : ∀ x : F (Fix F), Liftp p x → p (Fi
   apply h
   rw [liftp_iff]
   refine ⟨_, _, rfl, ?_⟩
-  convert! ih
+  exact ih
 
 end QPF
 
@@ -322,7 +320,7 @@ theorem corecF_eq {α : Type _} (g : α → F α) (x : α) :
   rw [corecF, PFunctor.M.dest_corec]
 
 -- Equivalence
-/-- A pre-congruence on `q.P.M` *viewed as an F-coalgebra*. Not necessarily symmetric. -/
+/-- A pre-congruence on `q.P.M` _viewed as an F-coalgebra_. Not necessarily symmetric. -/
 def IsPrecongr (r : q.P.M → q.P.M → Prop) : Prop :=
   ∀ ⦃x y⦄, r x y →
     abs (q.P.map (Quot.mk r) (PFunctor.M.dest x)) = abs (q.P.map (Quot.mk r) (PFunctor.M.dest y))
@@ -509,7 +507,7 @@ theorem mem_supp {α : Type u} (x : F α) (u : α) :
     exact h this
   intro h p; rw [liftp_iff]
   rintro ⟨a, f, xeq, h'⟩
-  rcases h a f xeq.symm with ⟨i, _, hi⟩
+  rcases h a f xeq.symm with ⟨i, -, hi⟩
   rw [← hi]; apply h'
 
 theorem supp_eq {α : Type u} (x : F α) :
@@ -527,12 +525,12 @@ theorem has_good_supp_iff {α : Type u} (x : F α) :
     rcases this with ⟨a, f, xeq, h'⟩
     refine ⟨a, f, xeq.symm, ?_⟩
     intro a' f' h''
-    rintro u ⟨i, _, hfi⟩
+    rintro u ⟨i, -, hfi⟩
     have : u ∈ supp x := by rw [← hfi]; apply h'
     exact (mem_supp x u).mp this _ _ h''
   rintro ⟨a, f, xeq, h⟩ p; rw [liftp_iff]; constructor
   · rintro ⟨a', f', xeq', h'⟩ u usuppx
-    rcases (mem_supp x u).mp usuppx a' f' xeq'.symm with ⟨i, _, f'ieq⟩
+    rcases (mem_supp x u).mp usuppx a' f' xeq'.symm with ⟨i, -, f'ieq⟩
     rw [← f'ieq]
     apply h'
   intro h'
@@ -571,7 +569,7 @@ theorem liftp_iff_of_isUniform (h : q.IsUniform) {α : Type u} (x : F α) (p : �
   constructor
   · rintro ⟨a', f', abseq, hf⟩ u
     rw [supp_eq_of_isUniform h, h _ _ _ _ abseq]
-    rintro ⟨i, _, hi⟩
+    rintro ⟨i, -, hi⟩
     rw [← hi]
     apply hf
   · intro h'

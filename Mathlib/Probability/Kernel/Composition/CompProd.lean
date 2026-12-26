@@ -16,7 +16,7 @@ We define the composition-product `κ ⊗ₖ η` of two s-finite kernels `κ : K
 
 A note on names:
 The composition-product `Kernel α β → Kernel (α × β) γ → Kernel α (β × γ)` is named composition in
-[kallenberg2021] and product on the wikipedia article on transition kernels.
+{cite "kallenberg2021"}[Kallenberg 2021] and product on the wikipedia article on transition kernels.
 Most papers studying categories of kernels call composition the map we call composition. We adopt
 that convention because it fits better with the use of the name `comp` elsewhere in mathlib.
 
@@ -36,10 +36,12 @@ that convention because it fits better with the use of the name `comp` elsewhere
 
 * `κ ⊗ₖ η = ProbabilityTheory.Kernel.compProd κ η`
 
+## References
+
+* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
 -/
 
 public section
-
 
 open MeasureTheory
 
@@ -218,7 +220,6 @@ section Ae
 
 /-! ### `ae` filter of the composition-product -/
 
-
 variable {κ : Kernel α β} [IsSFiniteKernel κ] {η : Kernel (α × β) γ} [IsSFiniteKernel η] {a : α}
 
 theorem ae_kernel_lt_top (a : α) (h2s : (κ ⊗ₖ η) a s ≠ ∞) :
@@ -287,8 +288,8 @@ theorem compProd_restrict {s : Set β} {t : Set γ} (hs : MeasurableSet s) (ht :
     classical
     rw [Set.indicator_apply]
     split_ifs with h
-    · simp only [h, true_and, Set.inter_def, Set.mem_ofPred]
-    · simp only [h, false_and, and_false, Set.ofPred_false, measure_empty]
+    · simp [h, Set.inter_def]
+    · simp [h]
   simp_rw [this]
   rw [lintegral_indicator hs]
 
@@ -307,7 +308,6 @@ end Restrict
 section Lintegral
 
 /-! ### Lebesgue integral -/
-
 
 /-- Lebesgue integral against the composition-product of two kernels. -/
 theorem lintegral_compProd' (κ : Kernel α β) [IsSFiniteKernel κ] (η : Kernel (α × β) γ)

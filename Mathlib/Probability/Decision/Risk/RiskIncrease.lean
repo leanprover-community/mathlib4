@@ -15,11 +15,11 @@ import Mathlib.Probability.Decision.Risk.Basic
 
 A way to quantify the information obtained by an experiment is to look at the increase in risk that
 results from discarding the observation of that experiment.
-We call that quantity the **risk increase**. It was called **information** by DeGroot
-in [degroot1962uncertainty], but we opt for a more descriptive name to avoid confusion with other
-notions of information in statistics and information theory.
-See also [duchi2018multiclass] for properties of the risk increase and relations to statistical
-divergences.
+We call that quantity the *risk increase*. It was called *information* by DeGroot
+in {cite "degroot1962uncertainty"}[DeGroot 1962],
+but we opt for a more descriptive name to avoid confusion with other notions of information in
+statistics and information theory. See also {cite "duchi2018multiclass"}[Duchi–Khosravi–Ruan 2018]
+for properties of the risk increase and relations to statistical divergences.
 
 ## Main definitions
 
@@ -34,6 +34,12 @@ divergences.
 * `riskIncrease_map_le`: version of the data-processing inequality for a measurable function instead
   of a Markov kernel. `riskIncrease ℓ (P.map f) π ≤ riskIncrease ℓ P π`.
 
+## References
+
+* {cite "degroot1962uncertainty"}[M. H. DeGroot,
+  _Uncertainty, information, and sequential experiments_]
+* {cite "duchi2018multiclass"}[J. Duchi, K. Khosravi, F. Ruan,
+  _Multiclass classification, information, divergence and surrogate risk_]
 -/
 
 @[expose] public section
@@ -80,32 +86,34 @@ lemma riskIncrease_eq_iInf_sub (hℓ : Measurable (uncurry ℓ)) (P : Kernel Θ 
     [SFinite π] {μ : Measure 𝓧} [IsProbabilityMeasure μ] :
     riskIncrease ℓ (Kernel.const Θ μ) π = 0 := by simp [riskIncrease, bayesRisk_const hℓ]
 
-lemma riskIncrease_le_iInf' [Nonempty 𝓨] (hℓ : Measurable (uncurry ℓ)) [SFinite π] :
-    riskIncrease ℓ P π ≤ ⨅ z : 𝓨, ∫⁻ θ, P θ univ * ℓ θ z ∂π :=
-  riskIncrease_eq_iInf_sub' hℓ P π ▸ tsub_le_self
+lemma riskIncrease_le_iInf' (hℓ : Measurable (uncurry ℓ)) [SFinite π] :
+    riskIncrease ℓ P π ≤ ⨅ z : 𝓨, ∫⁻ θ, P θ univ * ℓ θ z ∂π := by
+  rcases isEmpty_or_nonempty 𝓨 with h | h
+  · simp
+  exact riskIncrease_eq_iInf_sub' hℓ P π ▸ tsub_le_self
 
 lemma riskIncrease_le_iInf (hℓ : Measurable (uncurry ℓ)) [IsMarkovKernel P] [SFinite π] :
     riskIncrease ℓ P π ≤ ⨅ z : 𝓨, ∫⁻ θ, ℓ θ z ∂π :=
   riskIncrease_eq_iInf_sub hℓ P π ▸ tsub_le_self
 
-lemma riskIncrease_lt_top' [Nonempty 𝓨] (hℓ : Measurable (uncurry ℓ))
-    [IsFiniteMeasure π] {y : 𝓨} (h_finite : ∫⁻ θ, P θ univ * ℓ θ y ∂π ≠ ∞) :
+lemma riskIncrease_lt_top' (hℓ : Measurable (uncurry ℓ))
+    [SFinite π] {y : 𝓨} (h_finite : ∫⁻ θ, P θ univ * ℓ θ y ∂π ≠ ∞) :
     riskIncrease ℓ P π < ∞ :=
   (riskIncrease_le_iInf' hℓ).trans_lt (iInf_lt_top.mpr ⟨y, h_finite.lt_top⟩)
 
-lemma riskIncrease_lt_top (hℓ : Measurable (uncurry ℓ)) [IsMarkovKernel P] [IsFiniteMeasure π]
+lemma riskIncrease_lt_top (hℓ : Measurable (uncurry ℓ)) [IsMarkovKernel P] [SFinite π]
     {y : 𝓨} (h_finite : ∫⁻ θ, ℓ θ y ∂π ≠ ∞) :
     riskIncrease ℓ P π < ∞ :=
   (riskIncrease_le_iInf hℓ).trans_lt (iInf_lt_top.mpr ⟨y, h_finite.lt_top⟩)
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_comp_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     (η : Kernel 𝓧 𝓧') [IsMarkovKernel η] :
     riskIncrease ℓ (η ∘ₖ P) π ≤ riskIncrease ℓ P π := by
   refine tsub_le_tsub ?_ (bayesRisk_le_bayesRisk_comp _ _ _ _)
   simp [← Kernel.comp_assoc]
 
-/-- **Data processing inequality** for the risk increase. -/
+/-- *Data processing inequality* for the risk increase. -/
 lemma riskIncrease_map_le (ℓ : Θ → 𝓨 → ℝ≥0∞) (P : Kernel Θ 𝓧) (π : Measure Θ)
     {f : 𝓧 → 𝓧'} (hf : Measurable f) :
     riskIncrease ℓ (P.map f) π ≤ riskIncrease ℓ P π := by

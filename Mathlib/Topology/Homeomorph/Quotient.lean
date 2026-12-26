@@ -35,7 +35,7 @@ protected def congrRight {r r' : X → X → Prop} (eq : ∀ x₁ x₂, r x₁ x
 by a relation `rX` and the quotient space of `Y` by the image of this relation under `e`. -/
 protected def congrLeft {r : X → X → Prop} (e : X ≃ₜ Y) :
     Quot r ≃ₜ Quot fun y₁ y₂ ↦ r (e.symm y₁) (e.symm y₂) :=
-  Quot.congr e fun _ _ ↦ by simp only [e.symm_apply_apply]
+  Quot.congr e fun _ _ ↦ by simp [e.symm_apply_apply]
 
 end Quot
 
@@ -54,11 +54,17 @@ protected def congrRight {r r' : Setoid X}
 
 end Quotient
 
-/-- The quotient by the trivial relation is homeomorphic to the original space. -/
-def quotientBot :
-    Quotient (⊥ : Setoid X) ≃ₜ X where
-  toEquiv := Setoid.quotientBotEquiv
+/-- The quotient by a trivial relation is homeomorphic to the original space. -/
+@[simps! apply symm_apply toEquiv]
+def quotientTrivial (s : Setoid X) (h : ∀ ⦃x y⦄, s x y → x = y) : Quotient s ≃ₜ X where
+  toEquiv := Setoid.quotientTrivialEquiv s h
   continuous_toFun := continuous_quot_lift _ continuous_id
   continuous_invFun := continuous_quot_mk
+
+/-- The quotient by the trivial relation is homeomorphic to the original space. -/
+@[simps! apply symm_apply]
+def quotientBot : Quotient (⊥ : Setoid X) ≃ₜ X := quotientTrivial _ (by simp)
+
+@[simp] lemma toEquiv_quotientBot : quotientBot.toEquiv = Setoid.quotientBotEquiv (α := X) := rfl
 
 end Homeomorph

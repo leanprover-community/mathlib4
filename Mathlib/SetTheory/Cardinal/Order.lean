@@ -51,7 +51,7 @@ That is reflected in this file containing both the order and algebra structure.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Cardinal_number>
+* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
 
 ## Tags
 
@@ -164,11 +164,11 @@ theorem lift_injective : Injective lift.{u, v} :=
 theorem lift_inj {a b : Cardinal.{u}} : lift.{v, u} a = lift.{v, u} b ↔ a = b :=
   lift_injective.eq_iff
 
-@[simp]
+@[simp, gcongr]
 theorem lift_le {a b : Cardinal.{v}} : lift.{u} a ≤ lift.{u} b ↔ a ≤ b :=
   liftInitialSeg.le_iff_le
 
-@[simp]
+@[simp, gcongr]
 theorem lift_lt {a b : Cardinal.{u}} : lift.{v, u} a < lift.{v, u} b ↔ a < b :=
   liftInitialSeg.lt_iff_lt
 
@@ -199,10 +199,6 @@ theorem lt_lift_iff {a : Cardinal.{u}} {b : Cardinal.{max u v}} :
   liftInitialSeg.lt_apply_iff
 
 /-! ### Basic cardinals -/
-
-@[simp]
-theorem lift_eq_zero {a : Cardinal.{v}} : lift.{u} a = 0 ↔ a = 0 :=
-  lift_injective.eq_iff' lift_zero
 
 @[simp]
 theorem mk_fintype (α : Type u) [h : Fintype α] : #α = Fintype.card α :=
@@ -245,10 +241,6 @@ theorem power_mul {a b c : Cardinal} : a ^ (b * c) = (a ^ b) ^ c := by
 @[simp, norm_cast]
 theorem power_natCast (a : Cardinal.{u}) (n : ℕ) : a ^ (↑n : Cardinal.{u}) = a ^ n :=
   rfl
-
-@[simp]
-theorem lift_eq_one {a : Cardinal.{v}} : lift.{u} a = 1 ↔ a = 1 :=
-  lift_injective.eq_iff' lift_one
 
 @[simp]
 theorem lift_mul (a b : Cardinal.{u}) : lift.{v} (a * b) = lift.{v} a * lift.{v} b :=
@@ -294,9 +286,6 @@ instance canonicallyOrderedAdd : CanonicallyOrderedAdd Cardinal.{u} where
       ⟨#(↥(range f)ᶜ), mk_congr this.symm⟩
   le_self_add a b := (add_zero a).ge.trans <| add_right_mono bot_le
   le_add_self a b := (zero_add a).ge.trans <| add_left_mono bot_le
-
-@[deprecated zero_le +typeChanged (since := "2026-04-17")]
-protected theorem zero_le (a : Cardinal) : 0 ≤ a := zero_le
 
 instance isOrderedRing : IsOrderedRing Cardinal.{u} :=
   CanonicallyOrderedAdd.toIsOrderedRing
@@ -375,7 +364,7 @@ instance : ConditionallyCompleteLinearOrderBot Cardinal :=
 
 @[simp]
 theorem sInf_empty : sInf (∅ : Set Cardinal.{u}) = 0 :=
-  dite_eq_right Set.not_nonempty_empty
+  dite_eq_right fun ⟨_, h⟩ ↦ not_isTop _ (isGLB_empty_iff.mp h)
 
 /-- Note that the successor of `c` is not the same as `c + 1` except in the case of finite `c`. -/
 @[no_expose] instance : SuccOrder Cardinal := .ofLinearWellFoundedLT _
@@ -418,16 +407,20 @@ protected theorem isSuccLimit_iff {c : Cardinal} : IsSuccLimit c ↔ c ≠ 0 ∧
 protected theorem not_isSuccLimit_zero : ¬ IsSuccLimit (0 : Cardinal) :=
   not_isSuccLimit_bot
 
-/-- A cardinal is a strong pre-limit if it's closed under powersets.
+/--
+A cardinal is a strong pre-limit if it's closed under powersets.
 
-See `IsStrongLimit` for a version excluding `0`. -/
+See `IsStrongLimit` for a version excluding `0`.
+-/
 def IsStrongPrelimit (c : Cardinal) : Prop :=
   ∀ ⦃x⦄, x < c → 2 ^ x < c
 
-/-- A cardinal is a strong limit if it is not zero and it is closed under powersets.
+/--
+A cardinal is a strong limit if it is not zero and it is closed under powersets.
 Note that `ℵ₀` is a strong limit by this definition.
 
-See `IsStrongPrelimit` for a version including `0`. -/
+See `IsStrongPrelimit` for a version including `0`.
+-/
 @[mk_iff]
 structure IsStrongLimit (c : Cardinal) : Prop where
   ne_zero : c ≠ 0
@@ -491,7 +484,7 @@ theorem mk_le_mk_mul_of_mk_preimage_le {c : Cardinal} (f : α → β) (hf : ∀ 
 
 theorem lift_mk_le_lift_mk_mul_of_lift_mk_preimage_le {α : Type u} {β : Type v} {c : Cardinal}
     (f : α → β) (hf : ∀ b : β, lift.{v} #(f ⁻¹' {b}) ≤ c) : lift.{v} #α ≤ lift.{u} #β * c :=
-  (mk_le_mk_mul_of_mk_preimage_le fun x : ULift.{v} α => ULift.up.{u} (f x.1)) <|
+  (mk_le_mk_mul_of_mk_preimage_le fun x : ULift.{v} α => ULift.up.{u} (f x.down)) <|
     ULift.forall.2 fun b =>
       (mk_congr <|
             (Equiv.ulift.image _).trans
@@ -555,7 +548,7 @@ theorem sum_lt_prod {ι} (f g : ι → Cardinal) (H : ∀ i, f i < g i) : sum f 
       rw [mk_out]
       exact (H i).ne_bot
     let G := invFun F
-    have sG : Surjective G := invFun_surjective F.2
+    have sG : Surjective G := invFun_surjective F.inj'
     choose C hc using
       show ∀ i, ∃ b, ∀ a, G ⟨i, a⟩ i ≠ b by
         intro i
@@ -608,93 +601,113 @@ theorem lift_natCast (n : ℕ) : lift.{u} (n : Cardinal.{v}) = n := by induction
 
 @[simp]
 theorem lift_ofNat (n : ℕ) [n.AtLeastTwo] :
-    lift.{u} (ofNat(n) : Cardinal.{v}) = OfNat.ofNat n :=
+    lift.{u} (ofNat(n) : Cardinal.{v}) = ofNat(n) :=
   lift_natCast n
 
 @[simp]
-theorem lift_eq_nat_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a = n ↔ a = n :=
+theorem lift_eq_natCast_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a = n ↔ a = n :=
   lift_injective.eq_iff' (lift_natCast n)
+
+@[deprecated (since := "2026-10-20")] alias lift_eq_nat_iff := lift_eq_natCast_iff
+
+@[simp]
+theorem lift_eq_zero {a : Cardinal.{v}} : lift.{u} a = 0 ↔ a = 0 := by
+  simpa using lift_eq_natCast_iff (n := 0)
+
+@[simp]
+theorem lift_eq_one {a : Cardinal.{v}} : lift.{u} a = 1 ↔ a = 1 := by
+  simpa using lift_eq_natCast_iff (n := 1)
 
 @[simp]
 theorem lift_eq_ofNat_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    lift.{v} a = ofNat(n) ↔ a = OfNat.ofNat n :=
-  lift_eq_nat_iff
+    lift.{v} a = ofNat(n) ↔ a = ofNat(n) :=
+  lift_eq_natCast_iff
 
 @[simp]
-theorem nat_eq_lift_iff {n : ℕ} {a : Cardinal.{u}} :
+theorem natCast_eq_lift_iff {n : ℕ} {a : Cardinal.{u}} :
     (n : Cardinal) = lift.{v} a ↔ (n : Cardinal) = a := by
   rw [← lift_natCast.{v, u} n, lift_inj]
 
+@[deprecated (since := "2026-10-20")] alias nat_eq_lift_iff := natCast_eq_lift_iff
+
 @[simp]
 theorem zero_eq_lift_iff {a : Cardinal.{u}} :
-    (0 : Cardinal) = lift.{v} a ↔ 0 = a := by
+    0 = lift.{v} a ↔ 0 = a := by
   simp [eqComm]
 
 @[simp]
 theorem one_eq_lift_iff {a : Cardinal.{u}} :
-    (1 : Cardinal) = lift.{v} a ↔ 1 = a := by
+    1 = lift.{v} a ↔ 1 = a := by
   simp [eqComm]
 
 @[simp]
 theorem ofNat_eq_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    (ofNat(n) : Cardinal) = lift.{v} a ↔ (OfNat.ofNat n : Cardinal) = a :=
-  nat_eq_lift_iff
+    ofNat(n) = lift.{v} a ↔ ofNat(n) = a :=
+  natCast_eq_lift_iff
 
 @[simp]
-theorem lift_le_nat_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a ≤ n ↔ a ≤ n := by
+theorem lift_le_natCast_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a ≤ n ↔ a ≤ n := by
   rw [← lift_natCast.{v, u}, lift_le]
+
+@[deprecated (since := "2026-10-20")] alias lift_le_nat_iff := lift_le_natCast_iff
+
+@[simp]
+theorem lift_le_ofNat_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
+    lift.{v} a ≤ ofNat(n) ↔ a ≤ ofNat(n) :=
+  lift_le_natCast_iff
 
 @[simp]
 theorem lift_le_one_iff {a : Cardinal.{u}} :
     lift.{v} a ≤ 1 ↔ a ≤ 1 := by
-  simpa using lift_le_nat_iff (n := 1)
+  simpa using lift_le_natCast_iff (n := 1)
 
 @[simp]
-theorem lift_le_ofNat_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    lift.{v} a ≤ ofNat(n) ↔ a ≤ OfNat.ofNat n :=
-  lift_le_nat_iff
-
-@[simp]
-theorem nat_le_lift_iff {n : ℕ} {a : Cardinal.{u}} : n ≤ lift.{v} a ↔ n ≤ a := by
+theorem natCast_le_lift_iff {n : ℕ} {a : Cardinal.{u}} : n ≤ lift.{v} a ↔ n ≤ a := by
   rw [← lift_natCast.{v, u}, lift_le]
+
+@[deprecated (since := "2026-10-20")] alias nat_le_lift_iff := natCast_le_lift_iff
 
 @[simp]
 theorem one_le_lift_iff {a : Cardinal.{u}} :
-    (1 : Cardinal) ≤ lift.{v} a ↔ 1 ≤ a := by
-  simpa using nat_le_lift_iff (n := 1)
+    1 ≤ lift.{v} a ↔ 1 ≤ a := by
+  simpa using natCast_le_lift_iff (n := 1)
 
 @[simp]
 theorem ofNat_le_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    (ofNat(n) : Cardinal) ≤ lift.{v} a ↔ (OfNat.ofNat n : Cardinal) ≤ a :=
-  nat_le_lift_iff
+    ofNat(n) ≤ lift.{v} a ↔ ofNat(n) ≤ a :=
+  natCast_le_lift_iff
 
 @[simp]
-theorem lift_lt_nat_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a < n ↔ a < n := by
+theorem lift_lt_natCast_iff {a : Cardinal.{u}} {n : ℕ} : lift.{v} a < n ↔ a < n := by
   rw [← lift_natCast.{v, u}, lift_lt]
+
+@[deprecated (since := "2026-10-20")] alias lift_lt_nat_iff := lift_lt_natCast_iff
 
 @[simp]
 theorem lift_lt_ofNat_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    lift.{v} a < ofNat(n) ↔ a < OfNat.ofNat n :=
-  lift_lt_nat_iff
+    lift.{v} a < ofNat(n) ↔ a < ofNat(n) :=
+  lift_lt_natCast_iff
 
 @[simp]
-theorem nat_lt_lift_iff {n : ℕ} {a : Cardinal.{u}} : n < lift.{v} a ↔ n < a := by
+theorem natCast_lt_lift_iff {n : ℕ} {a : Cardinal.{u}} : n < lift.{v} a ↔ n < a := by
   rw [← lift_natCast.{v, u}, lift_lt]
+
+@[deprecated (since := "2026-10-20")] alias nat_lt_lift_iff := natCast_lt_lift_iff
 
 @[simp]
 theorem zero_lt_lift_iff {a : Cardinal.{u}} :
-    (0 : Cardinal) < lift.{v} a ↔ 0 < a := by
-  simpa using nat_lt_lift_iff (n := 0)
+    0 < lift.{v} a ↔ 0 < a := by
+  simpa using natCast_lt_lift_iff (n := 0)
 
 @[simp]
 theorem one_lt_lift_iff {a : Cardinal.{u}} :
-    (1 : Cardinal) < lift.{v} a ↔ 1 < a := by
-  simpa using nat_lt_lift_iff (n := 1)
+    1 < lift.{v} a ↔ 1 < a := by
+  simpa using natCast_lt_lift_iff (n := 1)
 
 @[simp]
 theorem ofNat_lt_lift_iff {a : Cardinal.{u}} {n : ℕ} [n.AtLeastTwo] :
-    (ofNat(n) : Cardinal) < lift.{v} a ↔ (OfNat.ofNat n : Cardinal) < a :=
-  nat_lt_lift_iff
+    ofNat(n) < lift.{v} a ↔ ofNat(n) < a :=
+  natCast_lt_lift_iff
 
 theorem mk_coe_finset {α : Type u} {s : Finset α} : #s = ↑(Finset.card s) := by simp
 

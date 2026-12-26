@@ -15,6 +15,7 @@ import Mathlib.Tactic.Bound
 
 This file defines the `p`-adic integers `ℤ_[p]` as the subtype of `ℚ_[p]` with norm `≤ 1`.
 We show that `ℤ_[p]`
+
 * is complete,
 * is nonarchimedean,
 * is a normed ring,
@@ -40,9 +41,9 @@ Coercions into `ℤ_[p]` are set up to work with the `norm_cast` tactic.
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 
@@ -50,7 +51,6 @@ p-adic, p adic, padic, p-adic integer
 -/
 
 @[expose] public section
-
 
 open Padic Metric IsLocalRing
 
@@ -150,7 +150,7 @@ lemma Coe.ringHom_apply (x : ℤ_[p]) : ringHom x = x := rfl
 @[simp, norm_cast]
 theorem coe_pow (x : ℤ_[p]) (n : ℕ) : (↑(x ^ n) : ℚ_[p]) = (↑x : ℚ_[p]) ^ n := rfl
 
-theorem mk_coe (k : ℤ_[p]) : (⟨k, k.2⟩ : ℤ_[p]) = k := rfl
+theorem mk_coe (k : ℤ_[p]) : (⟨k, k.property⟩ : ℤ_[p]) = k := rfl
 
 @[simp]
 lemma coe_sum {α : Type*} (s : Finset α) (f : α → ℤ_[p]) :
@@ -187,6 +187,7 @@ def ofIntSeq (seq : ℕ → ℤ) (h : IsCauSeq (padicNorm p) fun n => seq n) : �
 /-! ### Instances
 
 We now show that `ℤ_[p]` is a
+
 * complete metric space
 * normed ring
 * integral domain
@@ -225,7 +226,7 @@ variable {p}
 /-! ### Norm -/
 
 @[bound]
-theorem norm_le_one (z : ℤ_[p]) : ‖z‖ ≤ 1 := z.2
+theorem norm_le_one (z : ℤ_[p]) : ‖z‖ ≤ 1 := z.property
 
 theorem nonarchimedean (q r : ℤ_[p]) : ‖q + r‖ ≤ max ‖q‖ ‖r‖ := Padic.nonarchimedean _ _
 
@@ -288,8 +289,8 @@ theorem exists_pow_neg_lt {ε : ℝ} (hε : 0 < ε) : ∃ k : ℕ, (p : ℝ) ^ (
     norm_cast
     apply le_of_lt
     convert Nat.lt_pow_self _ using 1
-    exact hp.1.one_lt
-  · exact mod_cast hp.1.pos
+    exact hp.out.one_lt
+  · exact mod_cast hp.out.pos
 
 theorem exists_pow_neg_lt_rat {ε : ℚ} (hε : 0 < ε) : ∃ k : ℕ, (p : ℚ) ^ (-(k : ℤ)) < ε := by
   obtain ⟨k, hk⟩ := @exists_pow_neg_lt p _ ε (mod_cast hε)
@@ -440,7 +441,7 @@ theorem unitCoeff_spec {x : ℤ_[p]} (hx : x ≠ 0) :
 theorem isUnit_den {p : ℕ} [hp_prime : Fact p.Prime] (r : ℚ) (h : ‖(r : ℚ_[p])‖ ≤ 1) :
     IsUnit (r.den : ℤ_[p]) := by
   rw [isUnit_iff]
-  apply le_antisymm (r.den : ℤ_[p]).2
+  apply le_antisymm (r.den : ℤ_[p]).property
   rw [← not_lt]
   intro norm_denom_lt
   have hr : ‖(r * r.den : ℚ_[p])‖ = ‖(r.num : ℚ_[p])‖ := by
@@ -455,7 +456,7 @@ theorem isUnit_den {p : ℕ} [hp_prime : Fact p.Prime] (r : ℚ) (h : ‖(r : �
   have : ↑p ∣ r.num ∧ (p : ℤ) ∣ r.den := by
     simp only [← norm_int_lt_one_iff_dvd, ← norm_coe]
     exact ⟨key, norm_denom_lt⟩
-  apply hp_prime.1.not_dvd_one
+  apply hp_prime.out.not_dvd_one
   rwa [← r.reduced.gcd_eq_one, Nat.dvd_gcd_iff, ← Int.natCast_dvd, ← Int.natCast_dvd_natCast]
 
 end Units
@@ -502,7 +503,7 @@ theorem norm_lt_one_iff_dvd (x : ℤ_[p]) : ‖x‖ < 1 ↔ ↑p ∣ x := by
   have := norm_le_pow_iff_mem_span_pow x 1
   rw [Ideal.mem_span_singleton, pow_one] at this
   rw [← this, norm_le_pow_iff_norm_lt_pow_add_one]
-  simp only [zpow_zero, Int.ofNat_zero, Int.natCast_succ, neg_add_cancel, zero_add]
+  simp
 
 @[simp]
 theorem pow_p_dvd_int_iff (n : ℕ) (a : ℤ) : (p : ℤ_[p]) ^ n ∣ a ↔ (p ^ n : ℤ) ∣ a := by
@@ -607,7 +608,7 @@ instance isFractionRing : IsFractionRing ℤ_[p] ℚ_[p] where
       use
         (⟨a, le_of_eq ha_norm⟩,
           ⟨(p ^ n : ℤ_[p]), mem_nonZeroDivisors_iff_ne_zero.mpr (NeZero.ne _)⟩)
-      simp only [a, map_pow, map_natCast, algebraMap_apply]
+      simp [a]
   exists_of_eq := by
     simp_rw [algebraMap_apply, Subtype.coe_inj]
     exact fun h => ⟨1, by rw [h]⟩

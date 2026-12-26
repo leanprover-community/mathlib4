@@ -10,7 +10,6 @@ public import Mathlib.Topology.Category.TopCat.Basic
 import Mathlib.CategoryTheory.Functor.EpiMono
 
 /-!
-
 # Categories of Compact Hausdorff Spaces
 
 We construct the category of compact Hausdorff spaces satisfying an additional property `P`.
@@ -22,8 +21,9 @@ spaces. It consists of the data of a topological space, satisfying the additiona
 being compact and Hausdorff, and satisfying `P`. We give a category structure to `CompHausLike P`
 induced by the forgetful functor to topological spaces.
 
-It used to be the case (before https://github.com/leanprover-community/mathlib4/pull/12930 was merged) that several different categories of compact
-Hausdorff spaces, possibly satisfying some extra property, were defined from scratch in this way.
+It used to be the case (before {url}`https://github.com/leanprover-community/mathlib4/pull/12930`
+was merged) that several different categories of compact Hausdorff spaces, possibly satisfying
+some extra property, were defined from scratch in this way.
 For example, one would define a structure `CompHaus` as follows:
 
 ```lean
@@ -36,7 +36,7 @@ structure CompHaus where
 and give it the category structure induced from topological spaces. Then the category of profinite
 spaces was defined as follows:
 
-```lean
+```code lean
 structure Profinite where
   toCompHaus : CompHaus
   [isTotallyDisconnected : TotallyDisconnectedSpace toCompHaus]
@@ -105,7 +105,7 @@ variable (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X]
 class HasProp : Prop where
   hasProp : P ↧X
 
-instance (X : CompHausLike P) : HasProp P X := ⟨X.4⟩
+instance (X : CompHausLike P) : HasProp P X := ⟨X.prop⟩
 
 variable [HasProp P X]
 

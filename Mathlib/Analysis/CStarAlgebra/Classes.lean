@@ -15,11 +15,10 @@ This file defines classes for complex C⋆-algebras. These are (unital or non-un
 noncommutative) Banach algebra over `ℂ` with an antimultiplicative conjugate-linear involution
 (`star`) satisfying the C⋆-identity `∥star x * x∥ = ∥x∥ ^ 2`.
 
-## Notes
+## Implementation notes
 
 These classes are not defined in `Mathlib/Analysis/CStarAlgebra/Basic.lean` because they require
 heavier imports.
-
 -/
 
 public section
@@ -84,7 +83,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [NonUnitalCStarAlgebra A] [IsMulCommutative A] :
     NonUnitalCommCStarAlgebra A where
 
@@ -95,7 +94,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [CStarAlgebra A] [IsMulCommutative A] :
     CommCStarAlgebra A where
 
@@ -171,10 +170,12 @@ noncomputable instance [CommCStarAlgebra A] : CommCStarAlgebra Aᵐᵒᵖ where
 end MulOpposite
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital C⋆-algebra is a C⋆-algebra.
+/--
+A unital non-unital C⋆-algebra is a C⋆-algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toCStarAlgebra {A : Type*} [NonUnitalCStarAlgebra A] [IsUnital A] :
     CStarAlgebra A where
   __ := ‹NonUnitalCStarAlgebra A›
@@ -182,9 +183,11 @@ noncomputable abbrev IsUnital.toCStarAlgebra {A : Type*} [NonUnitalCStarAlgebra 
   __ := toAlgebra
 
 attribute [local instance] IsUnital.toCStarAlgebra in
-/-- A unital non-unital commutative C⋆-algebra is a commutative C⋆-algebra.
+/--
+A unital non-unital commutative C⋆-algebra is a commutative C⋆-algebra.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toCommCStarAlgebra {A : Type*} [NonUnitalCommCStarAlgebra A]
     [IsUnital A] : CommCStarAlgebra A where

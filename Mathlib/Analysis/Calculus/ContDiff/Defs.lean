@@ -32,6 +32,7 @@ existence of a nice sequence of derivatives, expressed with a predicate
 We prove basic properties of these notions.
 
 ## Main definitions and results
+
 Let `f : E → F` be a map between normed vector spaces over a nontrivially normed field `𝕜`.
 
 * `ContDiff 𝕜 n f`: expresses that `f` is `C^n`, i.e., it admits a Taylor series up to
@@ -116,7 +117,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to order `n` within a set `s` at a point `x` if
 it admits continuous derivatives up to order `n` in a neighborhood of `x` in `s ∪ {x}`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
 For `n = ω`, we require the function to be analytic within `s` at `x`. The precise definition we
@@ -235,7 +237,7 @@ theorem Filter.EventuallyEq.congr_contDiffWithinAt (h₁ : f₁ =ᶠ[𝓝[s] x] 
 theorem ContDiffWithinAt.congr_of_eventuallyEq_insert (h : ContDiffWithinAt 𝕜 n f s x)
     (h₁ : f₁ =ᶠ[𝓝[insert x s] x] f) : ContDiffWithinAt 𝕜 n f₁ s x :=
   h.congr_of_eventuallyEq (nhdsWithin_mono x (subset_insert x s) h₁)
-    (mem_of_mem_nhdsWithin (mem_insert x s) h₁ :)
+    (mem_of_mem_nhdsWithin (mem_insert_self x s) h₁ :)
 
 theorem Filter.EventuallyEq.congr_contDiffWithinAt_of_insert (h₁ : f₁ =ᶠ[𝓝[insert x s] x] f) :
     ContDiffWithinAt 𝕜 n f₁ s x ↔ ContDiffWithinAt 𝕜 n f s x :=
@@ -274,11 +276,11 @@ theorem contDiffWithinAt_congr_of_mem (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : x
 
 theorem ContDiffWithinAt.congr_of_insert (h : ContDiffWithinAt 𝕜 n f s x)
     (h₁ : ∀ y ∈ insert x s, f₁ y = f y) : ContDiffWithinAt 𝕜 n f₁ s x :=
-  h.congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert _ _))
+  h.congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert_self _ _))
 
 theorem contDiffWithinAt_congr_of_insert (h₁ : ∀ y ∈ insert x s, f₁ y = f y) :
     ContDiffWithinAt 𝕜 n f₁ s x ↔ ContDiffWithinAt 𝕜 n f s x :=
-  contDiffWithinAt_congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert _ _))
+  contDiffWithinAt_congr (fun y hy ↦ h₁ y (mem_insert_of_mem _ hy)) (h₁ x (mem_insert_self _ _))
 
 theorem ContDiffWithinAt.mono_of_mem_nhdsWithin (h : ContDiffWithinAt 𝕜 n f s x) {t : Set E}
     (hst : s ∈ 𝓝[t] x) : ContDiffWithinAt 𝕜 n f t x := by
@@ -353,7 +355,7 @@ theorem ContDiffWithinAt.differentiableWithinAt' (h : ContDiffWithinAt 𝕜 n f 
   rcases mem_nhdsWithin.1 hu with ⟨t, t_open, xt, tu⟩
   rw [inter_comm] at tu
   exact (differentiableWithinAt_inter (IsOpen.mem_nhds t_open xt)).1 <|
-    ((H.mono tu).differentiableOn one_ne_zero) x ⟨mem_insert x s, xt⟩
+    ((H.mono tu).differentiableOn one_ne_zero) x ⟨mem_insert_self x s, xt⟩
 
 theorem ContDiffWithinAt.differentiableWithinAt (h : ContDiffWithinAt 𝕜 n f s x) (hn : n ≠ 0) :
     DifferentiableWithinAt 𝕜 f s x :=
@@ -448,10 +450,9 @@ theorem contDiffWithinAt_succ_iff_hasFDerivWithinAt' (hn : n ≠ ∞) :
       exact inter_mem_nhdsWithin _ (hw.mem_nhds hy.2)
     · exact hf'.mono_of_mem_nhdsWithin (nhdsWithin_mono _ (subset_insert _ _) hu)
   · rw [← contDiffWithinAt_insert, contDiffWithinAt_succ_iff_hasFDerivWithinAt hn,
-      insert_eq_of_mem (mem_insert _ _)]
+      insert_eq_of_mem (mem_insert_self _ _)]
     rintro ⟨u, hu, hus, f_an, f', huf', hf'⟩
     exact ⟨u, hu, f_an, f', fun y hy => (huf' y hy).insert'.mono hus, hf'.insert.mono hus⟩
-
 
 /-! ### Smooth functions within a set -/
 
@@ -459,7 +460,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to `n` on `s` if, for any point `x` in `s`, it
 admits continuous derivatives up to order `n` on a neighborhood of `x` in `s`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
@@ -524,12 +526,12 @@ theorem contDiffWithinAt_iff_contDiffOn_nhds (hn : n ≠ ∞) :
   · rcases h.contDiffOn le_rfl (by simp [hn]) with ⟨u, hu, h'u⟩
     exact ⟨u, hu, h'u.2⟩
   · rcases h with ⟨u, u_mem, hu⟩
-    have : x ∈ u := mem_of_mem_nhdsWithin (mem_insert x s) u_mem
+    have : x ∈ u := mem_of_mem_nhdsWithin (mem_insert_self x s) u_mem
     exact (hu x this).mono_of_mem_nhdsWithin (nhdsWithin_mono _ (subset_insert x s) u_mem)
 
 protected theorem ContDiffWithinAt.eventually (h : ContDiffWithinAt 𝕜 n f s x) (hn : n ≠ ∞) :
     ∀ᶠ y in 𝓝[insert x s] x, ContDiffWithinAt 𝕜 n f s y := by
-  rcases h.contDiffOn le_rfl (by simp [hn]) with ⟨u, hu, _, hd⟩
+  rcases h.contDiffOn le_rfl (by simp [hn]) with ⟨u, hu, -, hd⟩
   have : ∀ᶠ y : E in 𝓝[insert x s] x, u ∈ 𝓝[insert x s] y ∧ y ∈ u :=
     (eventually_eventually_nhdsWithin.2 hu).and hu
   refine this.mono fun y hy => (hd y hy.2).mono_of_mem_nhdsWithin ?_
@@ -551,7 +553,7 @@ theorem contDiffOn_infty : ContDiffOn 𝕜 ∞ f s ↔ ∀ n : ℕ, ContDiffOn �
 theorem contDiffOn_all_iff_nat :
     (∀ (n : ℕ∞), ContDiffOn 𝕜 n f s) ↔ ∀ n : ℕ, ContDiffOn 𝕜 n f s := by
   refine ⟨fun H n => H n, ?_⟩
-  rintro H (_ | n)
+  rintro H (- | n)
   exacts [contDiffOn_infty.2 H, H n]
 
 theorem ContDiffOn.continuousOn (h : ContDiffOn 𝕜 n f s) : ContinuousOn f s := fun x hx =>
@@ -608,9 +610,8 @@ theorem contDiffOn_succ_iff_hasFDerivWithinAt (hn : n ≠ ∞) :
   · intro h x hx
     rw [contDiffWithinAt_succ_iff_hasFDerivWithinAt hn]
     rcases h x hx with ⟨u, u_nhbd, f_an, f', hu, hf'⟩
-    have : x ∈ u := mem_of_mem_nhdsWithin (mem_insert _ _) u_nhbd
+    have : x ∈ u := mem_of_mem_nhdsWithin (mem_insert_self _ _) u_nhbd
     exact ⟨u, u_nhbd, f_an, f', hu, hf' x this⟩
-
 
 /-! ### Iterated derivative within a set -/
 
@@ -740,7 +741,7 @@ theorem contDiffOn_of_continuousOn_differentiableOn {n : ℕ∞}
     simp only [ftaylorSeriesWithin, ContinuousMultilinearMap.curry0_apply,
       iteratedFDerivWithin_zero_apply]
   · intro k hk y hy
-    convert! (Hdiff k (lt_of_lt_of_le (mod_cast hk) (mod_cast hm)) y hy).hasFDerivWithinAt
+    exact (Hdiff k (lt_of_lt_of_le (mod_cast hk) (mod_cast hm)) y hy).hasFDerivWithinAt
   · intro k hk
     exact Hcont k (le_trans (mod_cast hk) (mod_cast hm))
 
@@ -801,7 +802,7 @@ theorem ContDiffWithinAt.differentiableWithinAt_iteratedFDerivWithin {m : ℕ}
     iteratedFDerivWithin_eventually_congr_set' _ A.symm _
   have C : DifferentiableWithinAt 𝕜 (iteratedFDerivWithin 𝕜 m f t) t x :=
     hu.differentiableOn_iteratedFDerivWithin (Nat.cast_lt.2 m.lt_succ_self) (hs.inter uo) x
-      ⟨mem_insert _ _, xu⟩
+      ⟨mem_insert_self _ _, xu⟩
   rw [differentiableWithinAt_congr_set' _ A] at C
   exact C.congr_of_eventuallyEq (B.filter_mono inf_le_left) B.self_of_nhds
 
@@ -924,7 +925,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to `n` at a point `x` if, for any integer `k ≤ n`,
 there is a neighborhood of `x` where `f` admits derivatives up to order `n`, which are continuous.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
@@ -1057,7 +1059,10 @@ variable (𝕜) in
 order `n`, which are continuous. Contrary to the case of definitions in domains (where derivatives
 might not be unique) we do not need to localize the definition in space or time.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`). In particular,
+writing `ContDiff ℝ ⊤ f` together with `HasCompactSupport f` on a connected non-compact space
+forces `f = 0`.
 
 For `n = ω`, we require the function to be analytic. The precise
 definition we give (all the derivatives should be analytic) is more involved to work around issues
@@ -1087,7 +1092,7 @@ theorem contDiffOn_univ : ContDiffOn 𝕜 n f univ ↔ ContDiff 𝕜 n f := by
       refine ⟨H.ftaylorSeriesWithin uniqueDiffOn_univ, fun i ↦ ?_⟩
       rw [← analyticOn_univ]
       exact H.analyticOn.iteratedFDerivWithin uniqueDiffOn_univ _
-    · rintro ⟨p, hp, h'p⟩ x _
+    · rintro ⟨p, hp, h'p⟩ x -
       exact ⟨univ, Filter.univ_sets _, p, (hp.hasFTaylorSeriesUpToOn univ).of_le le_top,
         fun i ↦ (h'p i).analyticOn⟩
   | (n : ℕ∞) =>
@@ -1096,7 +1101,7 @@ theorem contDiffOn_univ : ContDiffOn 𝕜 n f univ ↔ ContDiff 𝕜 n f := by
       use ftaylorSeriesWithin 𝕜 f univ
       rw [← hasFTaylorSeriesUpToOn_univ_iff]
       exact H.ftaylorSeriesWithin uniqueDiffOn_univ
-    · rintro ⟨p, hp⟩ x _ m hm
+    · rintro ⟨p, hp⟩ x - m hm
       exact ⟨univ, Filter.univ_sets _, p,
         (hp.hasFTaylorSeriesUpToOn univ).of_le (mod_cast hm)⟩
 

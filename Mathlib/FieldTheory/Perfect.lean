@@ -9,13 +9,13 @@ public import Mathlib.FieldTheory.KummerPolynomial
 public import Mathlib.FieldTheory.Separable
 
 /-!
-
 # Perfect fields and rings
 
 In this file we define perfect fields, together with a generalisation to (commutative) rings in
 prime characteristic.
 
-## Main definitions / statements:
+## Main definitions / results
+
 * `PerfectRing`: a ring of characteristic `p` (prime) is said to be perfect in the sense of Serre,
   if its absolute Frobenius map `x ↦ xᵖ` is bijective.
 * `PerfectField`: a field `K` is said to be perfect if every irreducible polynomial over `K` is
@@ -30,17 +30,18 @@ prime characteristic.
 * `Algebra.IsAlgebraic.isSeparable_of_perfectField`, `Algebra.IsAlgebraic.perfectField`:
   if `L / K` is an algebraic extension, `K` is a perfect field, then `L / K` is separable,
   and `L` is also a perfect field.
-
 -/
 
 @[expose] public section
 
 open Function Polynomial
 
-/-- A perfect ring of characteristic `p` (prime) in the sense of Serre.
+/--
+A perfect ring of characteristic `p` (prime) in the sense of Serre.
 
 NB: This is not related to the concept with the same name introduced by Bass (related to projective
-covers of modules). -/
+covers of modules).
+-/
 class PerfectRing (R : Type*) (p : ℕ) [Pow R ℕ] : Prop where
   /-- A ring is perfect if the Frobenius map is bijective. -/
   bijective_frobenius : Bijective fun x : R ↦ x ^ p
@@ -190,12 +191,12 @@ theorem frobenius_apply_frobeniusEquiv_symm (x : R) :
 
 @[simp]
 theorem frobenius_comp_frobeniusEquiv_symm :
-    (frobenius R p).comp (frobeniusEquiv R p).symm = RingHom.id R := by
+    (frobenius R p).comp (frobeniusEquiv R p).symm.toRingHom = RingHom.id R := by
   ext; simp
 
 @[simp]
 theorem frobeniusEquiv_symm_comp_frobenius :
-    ((frobeniusEquiv R p).symm : R →+* R).comp (frobenius R p) = RingHom.id R := by
+    (frobeniusEquiv R p).symm.toRingHom.comp (frobenius R p) = RingHom.id R := by
   ext; simp
 
 @[simp]
@@ -265,9 +266,9 @@ end commute
 theorem injective_pow_p {x y : R} (h : x ^ p = y ^ p) : x = y := (frobeniusEquiv R p).injective h
 
 lemma polynomial_expand_eq (f : R[X]) :
-    expand R p f = (f.map (frobeniusEquiv R p).symm) ^ p := by
-  rw [← (f.map (S := R) (frobeniusEquiv R p).symm).map_frobenius_expand p, map_expand, map_map,
-    frobenius_comp_frobeniusEquiv_symm, map_id]
+    expand R p f = (f.map (frobeniusEquiv R p).symm.toRingHom) ^ p := by
+  rw [← (f.map (S := R) (frobeniusEquiv R p).symm.toRingHom).map_frobenius_expand p, map_expand,
+    map_map, frobenius_comp_frobeniusEquiv_symm, map_id]
 
 @[simp]
 theorem not_irreducible_expand (R p) [CommSemiring R] [Fact p.Prime] [CharP R p] [PerfectRing R p]
@@ -283,9 +284,11 @@ end CommSemiring
 
 end PerfectRing
 
-/-- A perfect field.
+/--
+A perfect field.
 
-See also `PerfectRing` for a generalisation in positive characteristic. -/
+See also `PerfectRing` for a generalisation in positive characteristic.
+-/
 class PerfectField (K : Type*) [Field K] : Prop where
   /-- A field is perfect if every irreducible polynomial is separable. -/
   separable_of_irreducible : ∀ {f : K[X]}, Irreducible f → f.Separable
@@ -330,7 +333,7 @@ theorem separable_iff_squarefree {g : K[X]} : g.Separable ↔ Squarefree g := by
   replace dvd : p ∣ q := by
     rw [derivative_mul, dvd_add_left (dvd_mul_right p _)] at dvd
     exact (separable_of_irreducible h).dvd_of_dvd_mul_left dvd
-  exact (h.1 : ¬ IsUnit p) (sqf _ <| mul_dvd_mul_left _ dvd)
+  exact (h.not_isUnit : ¬ IsUnit p) (sqf _ <| mul_dvd_mul_left _ dvd)
 
 end PerfectField
 
@@ -343,7 +346,7 @@ instance Algebra.IsAlgebraic.isSeparable_of_perfectField {K L : Type*} [Field K]
 /-- If `L / K` is an algebraic extension, `K` is a perfect field, then so is `L`. -/
 theorem Algebra.IsAlgebraic.perfectField (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] [PerfectField K] : PerfectField L := ⟨fun {f} hf ↦ by
-  obtain ⟨_, _, hi, h⟩ := hf.exists_dvd_monic_irreducible_of_isIntegral (K := K)
+  obtain ⟨_, -, hi, h⟩ := hf.exists_dvd_monic_irreducible_of_isIntegral (K := K)
   exact (PerfectField.separable_of_irreducible hi).map |>.of_dvd h⟩
 
 theorem PerfectField.of_ringEquiv {K L : Type*} [Field K] [Field L] (h : K ≃+* L) [PerfectField K] :
@@ -448,7 +451,7 @@ variable [DecidableEq R]
 a map from the set of roots of `Polynomial.expand R p f` to the set of roots of `f`.
 It's given by `x ↦ x ^ p`, see `rootsExpandToRoots_apply`. -/
 noncomputable def rootsExpandToRoots : (expand R p f).roots.toFinset ↪ f.roots.toFinset where
-  toFun x := ⟨x ^ p, roots_expand_image_frobenius_subset p f (Finset.mem_image_of_mem _ x.2)⟩
+  toFun x := ⟨x ^ p, roots_expand_image_frobenius_subset p f (Finset.mem_image_of_mem _ x.property)⟩
   inj' _ _ h := Subtype.ext (frobenius_inj R p <| Subtype.ext_iff.1 h)
 
 @[simp]
@@ -460,7 +463,7 @@ It's given by `x ↦ x ^ (p ^ n)`, see `rootsExpandPowToRoots_apply`. -/
 noncomputable def rootsExpandPowToRoots :
     (expand R (p ^ n) f).roots.toFinset ↪ f.roots.toFinset where
   toFun x := ⟨x ^ p ^ n,
-    roots_expand_pow_image_iterateFrobenius_subset p n f (Finset.mem_image_of_mem _ x.2)⟩
+    roots_expand_pow_image_iterateFrobenius_subset p n f (Finset.mem_image_of_mem _ x.property)⟩
   inj' _ _ h := Subtype.ext (iterateFrobenius_inj R p n <| Subtype.ext_iff.1 h)
 
 @[simp]

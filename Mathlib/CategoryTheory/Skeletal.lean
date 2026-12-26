@@ -56,7 +56,6 @@ definitionally on the nose which is convenient in practice.
 
 @[expose] public section
 
-
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory
@@ -315,7 +314,6 @@ The constructions here are intended to be used when the category `C` is thin, ev
 some of the statements can be shown without this assumption.
 -/
 
-
 namespace ThinSkeleton
 
 /-- The thin skeleton is thin. -/
@@ -413,7 +411,7 @@ instance fromThinSkeleton_isEquivalence : (fromThinSkeleton C).IsEquivalence :=
 variable {C}
 
 theorem equiv_of_both_ways {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) : X ≈ Y :=
-  ⟨iso_of_both_ways f g⟩
+  ⟨isoOfBothWays f g⟩
 
 instance thinSkeletonPartialOrder : PartialOrder (ThinSkeleton C) :=
   { CategoryTheory.ThinSkeleton.preorder C with
@@ -424,7 +422,7 @@ instance thinSkeletonPartialOrder : PartialOrder (ThinSkeleton C) :=
           apply Quotient.sound (equiv_of_both_ways f g)) }
 
 theorem skeletal : Skeletal (ThinSkeleton C) := fun X Y =>
-  Quotient.inductionOn₂ X Y fun _ _ h => h.elim fun i => i.1.le.antisymm i.2.le
+  Quotient.inductionOn₂ X Y fun _ _ h => h.elim fun i => i.hom.le.antisymm i.inv.le
 
 theorem map_comp_eq (F : E ⥤ D) (G : D ⥤ C) : map (F ⋙ G) = map F ⋙ map G :=
   Functor.eq_of_iso skeletal <|

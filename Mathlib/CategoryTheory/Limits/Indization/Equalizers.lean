@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -15,7 +15,8 @@ import Mathlib.CategoryTheory.Limits.Indization.FilteredColimits
 We show that if a category `C` has equalizers, then ind-objects are closed under equalizers.
 
 ## References
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 6.1
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 6.1
 -/
 
 public section
@@ -50,7 +51,7 @@ we are taking the limit of comes from a diagram in a functor category `I ⥤ C`.
 that this is the case for any parallel pair of morphisms in `Ind C` and deduce that ind-objects
 are closed under equalizers.
 
-This is Proposition 6.1.16(i) in [Kashiwara2006].
+This is Proposition 6.1.16(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 theorem isIndObject_limit_comp_yoneda_comp_colim
     (hF : ∀ i, IsIndObject (limit (F.flip.obj i ⋙ yoneda))) :
@@ -65,7 +66,7 @@ end
 
 /-- If `C` has equalizers. then ind-objects are closed under equalizers.
 
-This is Proposition 6.1.17(i) in [Kashiwara2006].
+This is Proposition 6.1.17(i) in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006].
 -/
 instance isClosedUnderLimitsOfShape_isIndObject_walkingParallelPair [HasEqualizers C] :
     ObjectProperty.IsClosedUnderLimitsOfShape (IsIndObject (C := C)) WalkingParallelPair :=

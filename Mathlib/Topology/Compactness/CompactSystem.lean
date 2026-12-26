@@ -18,8 +18,6 @@ This file defines compact systems of sets.
 
 * `IsCompactSystem`: A set of sets is a compact system if, whenever a countable subfamily has empty
   intersection, then finitely many of them already have empty intersection.
-* `compactClosedSquareCylinders`: The square cylinders in a product space whose sides are
-  compact and closed.
 
 ## Main results
 
@@ -80,8 +78,27 @@ lemma of_IsEmpty [IsEmpty α] (S : Set (Set α)) : IsCompactSystem S :=
   fun s _ _ ↦ ⟨0, Set.eq_empty_of_isEmpty (dissipate s 0)⟩
 
 /-- Any subset of a compact system is a compact system. -/
-theorem mono {T : Set (Set α)} (hT : IsCompactSystem T) (hST : S ⊆ T) :
+protected theorem mono {T : Set (Set α)} (hT : IsCompactSystem T) (hST : S ⊆ T) :
     IsCompactSystem S := fun C hC1 hC2 ↦ hT C (fun i ↦ hST (hC1 i)) hC2
+
+/-- The image of a compact system by a map `f` is a compact system if each of its sets is the
+preimage by `f` of its image. -/
+protected theorem image {β : Type*} {f : α → β} (hS : IsCompactSystem S)
+    (hf : ∀ K ∈ S, f ⁻¹' (f '' K) = K) :
+    IsCompactSystem ((f '' ·) '' S) := by
+  intro C hC h_empty
+  choose K hK hKC using hC
+  obtain rfl : C = fun i ↦ f '' K i := funext fun i ↦ (hKC i).symm
+  have h_eq : ⋂ i, K i = f ⁻¹' ⋂ i, f '' K i := by
+    rw [preimage_iInter]
+    exact iInter_congr fun i ↦ (hf _ (hK i)).symm
+  obtain ⟨n, hn⟩ := hS K hK (by rw [h_eq, h_empty, preimage_empty])
+  refine ⟨n, eq_empty_of_forall_notMem fun y hy ↦ ?_⟩
+  obtain ⟨k, -, rfl⟩ := mem_dissipate.mp hy 0 (Nat.zero_le n)
+  have hk : k ∈ dissipate K n := mem_dissipate.mpr fun i hi ↦ by
+    rw [← hf _ (hK i)]
+    exact mem_dissipate.mp hy i hi
+  simp [hn] at hk
 
 /-- Inserting `∅` into a compact system gives a compact system. -/
 lemma insert_empty (h : IsCompactSystem S) : IsCompactSystem (insert ∅ S) := by
@@ -117,6 +134,9 @@ lemma insert_univ (h : IsCompactSystem S) : IsCompactSystem (insert univ S) := b
 
 end IsCompactSystem
 
+lemma isCompactSystem_singleton_empty : IsCompactSystem {(∅ : Set α)} :=
+  fun C hC _ ↦ ⟨0, by simpa using hC 0⟩
+
 /-- In this equivalent formulation for a compact system,
 note that we use `⋂ k < n, C k` rather than `⋂ k ≤ n, C k`. -/
 lemma isCompactSystem_iff_nonempty_iInter_of_lt (S : Set (Set α)) :
@@ -125,7 +145,7 @@ lemma isCompactSystem_iff_nonempty_iInter_of_lt (S : Set (Set α)) :
   simp_rw [IsCompactSystem.iff_nonempty_iInter]
   refine ⟨fun h C hi h'↦ h C hi (fun n ↦ dissipate_eq_biInter_lt ▸ (h' (n + 1))),
     fun h C hi h' ↦ h C hi ?_⟩
-  simp_rw [Set.nonempty_iff_ne_empty] at h' ⊢
+  simp_rw [← Set.ne_empty_iff_nonempty] at h' ⊢
   refine fun n g ↦ h' n ?_
   simp_rw [← subset_empty_iff, dissipate] at g ⊢
   exact le_trans (fun x ↦ by simp; grind) g
@@ -173,8 +193,8 @@ theorem isCompactSystem_iff_nonempty_iInter_of_directed (hpi : IsPiSystem S) :
 section IsCompactIsClosed
 
 /-- The set of compact and closed sets is a compact system. -/
-theorem isCompactSystem_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
-    IsCompactSystem {s : Set α | IsCompact s ∧ IsClosed s} := by
+theorem isCompactSystem_isCompact_isClosed (X : Type*) [TopologicalSpace X] :
+    IsCompactSystem {s : Set X | IsCompact s ∧ IsClosed s} := by
   refine IsCompactSystem.of_nonempty_iInter fun C hC_cc h_nonempty ↦ ?_
   rw [← iInter_dissipate]
   refine IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (Set.dissipate C)
@@ -184,15 +204,15 @@ theorem isCompactSystem_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
   · simpa using (hC_cc 0).1
 
 /-- In a `T2Space` the set of compact sets is a compact system. -/
-theorem isCompactSystem_isCompact (α : Type*) [TopologicalSpace α] [T2Space α] :
-    IsCompactSystem {s : Set α | IsCompact s} := by
-  convert! isCompactSystem_isCompact_isClosed α with s
+theorem isCompactSystem_isCompact (X : Type*) [TopologicalSpace X] [T2Space X] :
+    IsCompactSystem {s : Set X | IsCompact s} := by
+  convert! isCompactSystem_isCompact_isClosed X with s
   simpa using IsCompact.isClosed
 
 /-- The set of sets which are either compact and closed, or `univ`, is a compact system. -/
-theorem isCompactSystem_insert_univ_isCompact_isClosed (α : Type*) [TopologicalSpace α] :
-    IsCompactSystem (insert univ {s : Set α | IsCompact s ∧ IsClosed s}) :=
-  (isCompactSystem_isCompact_isClosed α).insert_univ
+theorem isCompactSystem_insert_univ_isCompact_isClosed (X : Type*) [TopologicalSpace X] :
+    IsCompactSystem (insert univ {s : Set X | IsCompact s ∧ IsClosed s}) :=
+  (isCompactSystem_isCompact_isClosed X).insert_univ
 
 end IsCompactIsClosed
 
@@ -247,9 +267,8 @@ protected theorem countableInfClosure (hS : IsCompactSystem S) :
   simp only [mem_countableInfClosure_iff_iInf, iInf_eq_iInter] at hD
   choose t ht hDt using hD
   obtain rfl : D = fun i ↦ ⋂ n, t i n := funext fun i ↦ (hDt i).symm
-  obtain ⟨n, hn⟩ := hS (fun k ↦ t k.unpair.1 k.unpair.2) (fun k ↦ ht _ _)
-    (by rwa [iInter_unpair])
-  refine ⟨n, subset_eq_empty (fun x hx ↦ ?_) hn⟩
+  gconvert hS (fun k ↦ t k.unpair.1 k.unpair.2) (fun k ↦ ht _ _) (by rwa [iInter_unpair])
+  intro x hx
   simp only [mem_dissipate, mem_iInter] at hx ⊢
   exact fun k hk ↦ hx _ ((unpair_left_le k).trans hk) _
 
@@ -340,22 +359,3 @@ protected theorem sigma {C : ∀ i, Set (Set (α i))} (hC : ∀ i, IsCompactSyst
   exact hN i y (antitone_dissipate (Finset.le_sup hi0) hiy)
 
 end IsCompactSystem
-
-section CompactClosedSquareCylinders
-
-variable {ι : Type*} (α : ι → Type*) [∀ i, TopologicalSpace (α i)]
-
-/-- The set of sets of the form `s.pi t`, where `s : Finset ι` and `t i` is both closed and
-compact for all `i ∈ s`. -/
-def compactClosedSquareCylinders : Set (Set (Π i, α i)) :=
-  MeasureTheory.squareCylinders fun i ↦ {t : Set (α i) | IsCompact t ∧ IsClosed t}
-
-/-- Compact and closed square cylinders form a compact system. -/
-theorem isCompactSystem_compactClosedSquareCylinders :
-    IsCompactSystem (compactClosedSquareCylinders α) := by
-  refine (IsCompactSystem.pi fun i ↦ isCompactSystem_insert_univ_isCompact_isClosed (α i)).mono ?_
-  rintro _ ⟨s, t, ht, rfl⟩
-  classical
-  exact ⟨fun i ↦ if i ∈ s then t i else univ, by grind⟩
-
-end CompactClosedSquareCylinders

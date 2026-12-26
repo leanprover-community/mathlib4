@@ -20,6 +20,7 @@ l|      |r
  X₃ --> X₄
     b
 ```
+
 * If this is a pullback square, then the induced map `kernel t ⟶ kernel b`
   is an isomorphism.
 * If this is a pushout square, then the induced map `cokernel t ⟶ cokernel b`
@@ -27,7 +28,6 @@ l|      |r
 
 (Similar results for the (co)kernels of the vertical maps can be obtained
 by applying these results to the flipped square.)
-
 -/
 
 public section
@@ -47,7 +47,7 @@ lemma isIso_kernel_map_of_isPullback [HasKernel t] [HasKernel b]
 
 lemma isIso_cokernel_map_of_isPushout [HasCokernel t] [HasCokernel b]
     (sq : IsPushout t l r b) :
-    IsIso (cokernel.map _ _ _ _ sq.w) :=
+    IsIso (cokernel.map _ _ _ _ sq.w.symm) :=
   ⟨cokernel.desc _ (sq.desc (cokernel.π t) 0 (by simp)) (by simp),
     by cat_disch, by ext; exact sq.hom_ext (by cat_disch) (by cat_disch)⟩
 

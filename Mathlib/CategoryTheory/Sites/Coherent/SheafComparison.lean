@@ -12,7 +12,6 @@ public import Mathlib.CategoryTheory.Sites.Coherent.ReflectsPreregular
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
 /-!
-
 # Categories of coherent sheaves
 
 Given a fully faithful functor `F : C ⥤ D` into a precoherent category, which preserves and reflects
@@ -30,7 +29,6 @@ We give the corresponding result for the regular topology as well (see
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

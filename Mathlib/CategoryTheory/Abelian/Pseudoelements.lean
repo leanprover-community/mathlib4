@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Abelian.Exact
 /-!
 # Pseudoelements in abelian categories
 
-A *pseudoelement* of an object `X` in an abelian category `C` is an equivalence class of arrows
+A _pseudoelement_ of an object `X` in an abelian category `C` is an equivalence class of arrows
 ending in `X`, where two arrows are considered equivalent if we can find two epimorphisms with a
 common domain making a commutative square with the two arrows. While the construction shows that
 pseudoelements are actually subobjects of `X` rather than "elements", it is possible to chase these
@@ -43,6 +43,7 @@ We prove that every morphism maps the zero pseudoelement to the zero pseudoeleme
 and that a zero morphism maps every pseudoelement to the zero pseudoelement (`zero_apply`).
 
 Here are the metatheorems we provide:
+
 * A morphism `f` is zero if and only if it is the zero function on pseudoelements.
 * A morphism `f` is an epimorphism if and only if it is surjective on pseudoelements.
 * A morphism `f` is a monomorphism if and only if it is injective on pseudoelements
@@ -70,11 +71,10 @@ writing `g a` raises a "function expected" error. This error can be fixed by wri
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 2*][borceux-vol2]
+* {cite "borceux-vol2"}[F. Borceux, _Handbook of Categorical Algebra 2_]
 -/
 
 @[expose] public section
-
 
 open CategoryTheory
 
@@ -103,10 +103,10 @@ theorem app_hom {P Q : C} (f : P ⟶ Q) (a : Over P) : (app f a).hom = a.hom ≫
 /-- Two arrows `f : X ⟶ P` and `g : Y ⟶ P` are called pseudo-equal if there is some object
 `R` and epimorphisms `p : R ⟶ X` and `q : R ⟶ Y` such that `p ≫ f = q ≫ g`. -/
 def PseudoEqual (P : C) (f g : Over P) : Prop :=
-  ∃ (R : C) (p : R ⟶ f.1) (q : R ⟶ g.1) (_ : Epi p) (_ : Epi q), p ≫ f.hom = q ≫ g.hom
+  ∃ (R : C) (p : R ⟶ f.left) (q : R ⟶ g.left) (_ : Epi p) (_ : Epi q), p ≫ f.hom = q ≫ g.hom
 
 instance pseudoEqual_refl {P : C} : Std.Refl (PseudoEqual P) where
-  refl f := ⟨f.1, 𝟙 f.1, 𝟙 f.1, inferInstance, inferInstance, by simp⟩
+  refl f := ⟨f.left, 𝟙 f.left, 𝟙 f.left, inferInstance, inferInstance, by simp⟩
 
 instance pseudoEqual_symm {P : C} : Std.Symm (PseudoEqual P) where
   symm _ _ := fun ⟨R, p, q, ep, Eq, comm⟩ ↦ ⟨R, q, p, Eq, ep, comm.symm⟩
@@ -194,10 +194,9 @@ section Zero
 
 /-!
 In this section we prove that for every `P` there is an equivalence class that contains
-precisely all the zero morphisms ending in `P` and use this to define *the* zero
+precisely all the zero morphisms ending in `P` and use this to define _the_ zero
 pseudoelement.
 -/
-
 
 section
 
@@ -206,7 +205,7 @@ attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 /-- The arrows pseudo-equal to a zero morphism are precisely the zero morphisms. -/
 theorem pseudoZero_aux {P : C} (Q : C) (f : Over P) : f ≈ (0 : Q ⟶ P) ↔ f.hom = 0 :=
   ⟨fun ⟨R, p, q, _, _, comm⟩ => zero_of_epi_comp p (by simp [comm]), fun hf =>
-    ⟨biprod f.1 Q, biprod.fst, biprod.snd, inferInstance, inferInstance, by
+    ⟨biprod f.left Q, biprod.fst, biprod.snd, inferInstance, inferInstance, by
       rw [hf, Over.coe_hom, HasZeroMorphisms.comp_zero, HasZeroMorphisms.comp_zero]⟩⟩
 
 end
@@ -238,7 +237,6 @@ theorem pseudoZero_iff {P : C} (a : Over P) : a = (0 : P) ↔ a.hom = 0 := by
 
 end Zero
 
-
 /-- Morphisms map the zero pseudoelement to the zero pseudoelement. -/
 @[simp]
 theorem apply_zero {P Q : C} (f : P ⟶ Q) : f 0 = 0 := by
@@ -268,8 +266,7 @@ theorem pseudo_injective_of_mono {P Q : C} (f : P ⟶ Q) [Mono f] : Function.Inj
   intro abar abar'
   induction abar, abar' using Quotient.inductionOn₂ with | _ a a'
   refine fun ha ↦ Quotient.sound ?_
-  have : (⟦(a.hom ≫ f : Over Q)⟧ : Quotient (setoid Q)) = ⟦↑(a'.hom ≫ f)⟧ := by convert!
-    ha
+  have : (⟦(a.hom ≫ f : Over Q)⟧ : Quotient (setoid Q)) = ⟦↑(a'.hom ≫ f)⟧ := ha
   have ⟨R, p, q, ep, Eq, comm⟩ := Quotient.exact this
   exact ⟨R, p, q, ep, Eq, (cancel_mono f).1 <| by
     simp only [Category.assoc]
@@ -364,11 +361,11 @@ theorem exact_of_pseudo_exact (S : ShortComplex C)
       obtain ⟨a', ha⟩ := hS _ this
       obtain ⟨a, ha'⟩ := Quotient.exists_rep a'
       rw [← ha'] at ha
-      obtain ⟨Z, r, q, _, eq, comm⟩ := Quotient.exact ha
+      obtain ⟨Z, r, q, -, eq, comm⟩ := Quotient.exact ha
       -- Consider the pullback of `kernel.ι (cokernel.π f)` and `kernel.ι g`.
       -- The commutative diagram given by the pseudo-equality `f a = b` induces
       -- a cone over this pullback, so we get a factorization `z`.
-      obtain ⟨z, _, hz₂⟩ := @pullback.lift' _ _ _ _ _ _ (kernel.ι (cokernel.π S.f))
+      obtain ⟨z, -, hz₂⟩ := @pullback.lift' _ _ _ _ _ _ (kernel.ι (cokernel.π S.f))
         (kernel.ι S.g) _ (r ≫ a.hom ≫ Abelian.factorThruImage S.f) q (by
           simp only [Category.assoc, Abelian.image.fac]
           exact comm)
@@ -383,7 +380,7 @@ theorem exact_of_pseudo_exact (S : ShortComplex C)
       -- But then `kernel.ι g` can be expressed using all of the maps of the pullback square, and we
       -- are done.
       rw [(Iso.eq_inv_comp (asIso j)).2 pullback.condition.symm]
-      simp only [Category.assoc, kernel.condition, HasZeroMorphisms.comp_zero])
+      simp)
 
 end
 
@@ -402,7 +399,7 @@ theorem sub_of_eq_image {P Q : C} (f : P ⟶ Q) (x y : P) :
             dsimp at comm
             simp [a'', sub_eq_zero.2 comm],
           fun Z g hh => by
-          obtain ⟨X, p', q', ep', _, comm'⟩ := Quotient.exact hh
+          obtain ⟨X, p', q', ep', -, comm'⟩ := Quotient.exact hh
           have : a'.hom ≫ g = 0 := by
             apply (epi_iff_cancel_zero _).1 ep' _ (a'.hom ≫ g)
             simpa using comm'
@@ -412,11 +409,13 @@ theorem sub_of_eq_image {P Q : C} (f : P ⟶ Q) (x y : P) :
           exact ⟨R, 𝟙 R, p, inferInstance, ep, by simp [a'', sub_eq_add_neg, this]⟩⟩⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If `f : P ⟶ R` and `g : Q ⟶ R` are morphisms and `p : P` and `q : Q` are pseudoelements such
+/--
+If `f : P ⟶ R` and `g : Q ⟶ R` are morphisms and `p : P` and `q : Q` are pseudoelements such
 that `f p = g q`, then there is some `s : pullback f g` such that `fst s = p` and `snd s = q`.
 
 Remark: Borceux claims that `s` is unique, but this is false. See
-`Counterexamples/Pseudoelement.lean` for details. -/
+`Counterexamples/Pseudoelement.lean` for details.
+-/
 theorem pseudo_pullback {P Q R : C} {f : P ⟶ R} {g : Q ⟶ R} {p : P} {q : Q} :
     f p = g q →
       ∃ s, pullback.fst f g s = p ∧ pullback.snd f g s = q :=

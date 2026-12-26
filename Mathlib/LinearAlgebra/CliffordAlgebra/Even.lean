@@ -35,7 +35,6 @@ choosing `S` to itself be a submodule of morphisms.
 
 @[expose] public section
 
-
 namespace CliffordAlgebra
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -102,7 +101,7 @@ variable (f : EvenHom Q A)
 
 /-- Two algebra morphisms from the even subalgebra are equal if they agree on pairs of generators.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem even.algHom_ext ⦃f g : even Q →ₐ[R] A⦄ (h : (even.ι Q).compr₂ f = (even.ι Q).compr₂ g) :
     f = g := by
@@ -179,7 +178,7 @@ private theorem fFold_fFold (m : M) (x : A × S f) : fFold f m (fFold f m x) = Q
   · ext m₁
     change f.bilin _ _ * g m = Q m • g m₁
     refine Submodule.span_induction ?_ ?_ ?_ ?_ hg
-    · rintro _ ⟨b, m₃, rfl⟩
+    · rintro - ⟨b, m₃, rfl⟩
       change f.bilin _ _ * (f.bilin _ _ * b) = Q m • (f.bilin _ _ * b)
       rw [← smul_mul_assoc, ← mul_assoc, f.contract_mid]
     · simp
@@ -211,14 +210,14 @@ theorem aux_ι (m₁ m₂ : M) : aux f ((even.ι Q).bilin m₁ m₂) = f.bilin m
 @[simp]
 theorem aux_algebraMap (r) :
     aux f (algebraMap R (even Q) r) = algebraMap R A r :=
-  (congr_arg Prod.fst (foldr_algebraMap _ _ _ _ _)).trans (Algebra.algebraMap_eq_smul_one r).symm
+  (congr_arg Prod.fst (foldr_algebraMap ..)).trans (Algebra.algebraMap_eq_smul_one r).symm
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem aux_mul (x y : even Q) : aux f (x * y) = aux f x * aux f y := by
   obtain ⟨x, x_property⟩ := x
   cases y
-  refine (congr_arg Prod.fst (foldr_mul _ _ _ _ _ _)).trans ?_
+  refine (congr_arg Prod.fst (foldr_mul ..)).trans ?_
   dsimp only
   induction x, x_property using even_induction Q with
   | algebraMap r =>

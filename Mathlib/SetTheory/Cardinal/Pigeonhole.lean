@@ -7,9 +7,6 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite pigeonhole principle
 
@@ -56,7 +53,7 @@ theorem infinite_pigeonhole_set {β α : Type u} {s : Set β} (f : s → α) (θ
     ∃ (a : α) (t : Set β) (h : t ⊆ s), θ ≤ #t ∧ ∀ ⦃x⦄ (hx : x ∈ t), f ⟨x, h hx⟩ = a := by
   obtain ⟨a, ha⟩ := infinite_pigeonhole_card f θ hθ h₁ h₂
   refine ⟨a, { x | ∃ h, f ⟨x, h⟩ = a }, ?_, ?_, ?_⟩
-  · rintro x ⟨hx, _⟩
+  · rintro x ⟨hx, -⟩
     exact hx
   · refine
       ha.trans
@@ -64,7 +61,7 @@ theorem infinite_pigeonhole_set {β α : Type u} {s : Set β} (f : s → α) (θ
           Quotient.sound ⟨Equiv.trans ?_ (Equiv.subtypeSubtypeEquivSubtypeExists _ _).symm⟩)
     simp only [coe_eq_subtype, mem_singleton_iff, mem_preimage, mem_ofPred_eq]
     rfl
-  rintro x ⟨_, hx'⟩; exact hx'
+  rintro x ⟨-, hx'⟩; exact hx'
 
 /-- A function whose domain's cardinality is infinite and strictly greater than its codomain's
 has a fiber with cardinality strictly great than the codomain. -/
@@ -76,7 +73,7 @@ theorem infinite_pigeonhole_card_lt {β α : Type u} (f : β → α) (h : #α < 
       (by rwa [isRegular_aleph0.cof_ord])
     exact ⟨a, ha.trans' (succ_le_of_lt hα)⟩
   · exact infinite_pigeonhole_card f (succ #α) (succ_le_of_lt h) (hα.trans (le_succ _))
-      ((lt_succ _).trans_le (isRegular_succ hα).2.ge)
+      ((lt_succ _).trans_le (isRegular_succ hα).le_cof_ord.ge)
 
 /-- A function whose domain's cardinality is infinite and strictly greater than its codomain's
 has an infinite fiber. -/

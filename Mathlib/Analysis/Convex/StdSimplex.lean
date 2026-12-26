@@ -23,7 +23,6 @@ coordinates with total sum `1`.
 
 When `f : X → Y` is a map between finite types, we define the map
 `stdSimplex.map f : stdSimplex 𝕜 X → stdSimplex 𝕜 Y`.
-
 -/
 
 @[expose] public section
@@ -127,11 +126,11 @@ This bijection sends the zeroth vertex `Pi.single 0 1` to `0` and
 the first vertex `Pi.single 1 1` to `1`. -/
 @[simps -fullyApplied, deprecated StdSimplex.equivIcc +typeChanged (since := "2026-08-29")]
 def stdSimplexEquivIcc : stdSimplex 𝕜 (Fin 2) ≃ Icc (0 : 𝕜) 1 where
-  toFun f := ⟨f.1 1, f.2.1 _, f.2.2 ▸
-    Finset.single_le_sum (fun i _ ↦ f.2.1 i) (Finset.mem_univ _)⟩
-  invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.2.2, x.2.1⟩, by simp⟩
+  toFun f := ⟨f.val 1, f.property.1 _, f.property.2 ▸
+    Finset.single_le_sum (fun i _ ↦ f.property.1 i) (Finset.mem_univ _)⟩
+  invFun x := ⟨![1 - x, x], Fin.forall_fin_two.2 ⟨sub_nonneg.2 x.property.2, x.property.1⟩, by simp⟩
   left_inv f := Subtype.ext <| funext <| Fin.forall_fin_two.2 <| by
-    simp [← (show f.1 0 + f.1 1 = 1 by simpa using f.2.2)]
+    simp [← (show f.val 0 + f.val 1 = 1 by simpa using f.property.2)]
 
 @[simp, deprecated StdSimplex.equivIcc_single_zero +typeChanged (since := "2026-08-29")]
 lemma stdSimplexEquivIcc_zero :
@@ -152,7 +151,7 @@ variable (R : Type*) (ι : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing
 theorem convexHull_basis_eq_stdSimplex [DecidableEq ι] :
     convexHull R (range fun i j : ι => if i = j then (1 : R) else 0) = stdSimplex R ι := by
   refine Subset.antisymm (convexHull_min ?_ (convex_stdSimplex R ι)) ?_
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     exact ite_eq_mem_stdSimplex R i
   · rintro w ⟨hw₀, hw₁⟩
     rw [pi_eq_sum_univ w]
@@ -173,7 +172,7 @@ lemma Convexity.ConvexSpace.AffineMap.convex_range {X : Type*}
     [ConvexSpace R X] {E : Type*} [AddCommGroup E] [Module R E]
     [ConvexSpace R E] [IsModuleConvexSpace R E] (f : ConvexSpace.AffineMap R X E) :
     Convex R (range f) := by
-  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ a b ha hb h
+  rintro - ⟨x, rfl⟩ - ⟨y, rfl⟩ a b ha hb h
   exact ⟨convexCombPair a b ha hb h x y, by simp [f.isAffineMap.map_convexCombPair]⟩
 
 /-- The convex hull of a set `s` is the range of the affine map
@@ -187,7 +186,7 @@ theorem Set.convexHull_eq_range_iConvexComb
   · rw [Convex.convexHull_subset_iff (ConvexSpace.AffineMap.convex_range _)]
     intro x hx
     exact ⟨.single ⟨x, hx⟩, by simp⟩
-  · rintro _ ⟨w, rfl⟩
+  · rintro - ⟨w, rfl⟩
     rw [StdSimplex.affineMapMk_apply, iConvexComb_eq_sum, Finsupp.sum]
     convert affineCombination_mem_convexHull (s := w.weights.support) (v := fun x ↦ x.val)
       (w := w.weights) (by simp) w.total
@@ -263,11 +262,11 @@ is homeomorphic to the unit interval. -/
 @[simps! -fullyApplied, deprecated StdSimplex.homeomorphI +typeChanged (since := "2026-08-29")]
 def stdSimplexHomeomorphUnitInterval : stdSimplex ℝ (Fin 2) ≃ₜ unitInterval where
   toEquiv := stdSimplexEquivIcc ℝ
-  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtype_val) _
+  continuous_toFun := .subtype_mk ((continuous_apply 1).comp continuous_subtypeVal) _
   continuous_invFun := by
     apply Continuous.subtype_mk
     exact (continuous_pi <| Fin.forall_fin_two.2
-      ⟨continuous_const.sub continuous_subtype_val, continuous_subtype_val⟩)
+      ⟨continuous_const.sub continuous_subtypeVal, continuous_subtypeVal⟩)
 
 @[simp, deprecated StdSimplex.homeomorphI_single_zero +typeChanged (since := "2026-08-29")]
 lemma stdSimplexHomeomorphUnitInterval_zero :
@@ -277,7 +276,7 @@ lemma stdSimplexHomeomorphUnitInterval_zero :
 lemma stdSimplexHomeomorphUnitInterval_one :
     stdSimplexHomeomorphUnitInterval ⟨_, single_mem_stdSimplex _ 1⟩ = 1 := rfl
 
-/-! ### Diameter of a Standard Simplex (sup metric) -/
+/-! ## Diameter of a Standard Simplex (sup metric) -/
 
 variable {ι}
 
@@ -329,10 +328,10 @@ lemma ext {s t : stdSimplex S X} (h : (s : X → S) = t) : s = t := by
   assumption
 
 @[simp, deprecated StdSimplex.weights_nonneg +typeChanged (since := "2026-08-29")]
-lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := s.2.1 x
+lemma zero_le (s : stdSimplex S X) (x : X) : 0 ≤ s x := s.property.1 x
 
 @[simp, deprecated StdSimplex.total +typeChanged (since := "2026-08-29")]
-lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := s.2.2
+lemma sum_eq_one (s : stdSimplex S X) : ∑ x, s x = 1 := s.property.2
 
 @[simp, deprecated StdSimplex.total_fin_two +typeChanged (since := "2026-08-29")]
 lemma add_eq_one (s : stdSimplex S (Fin 2)) :
@@ -352,7 +351,7 @@ lemma le_one (s : stdSimplex S X) (x : X) : s x ≤ 1 := by
 lemma image_linearMap (f : X → Y) :
     Set.image (FunOnFinite.linearMap S S f) (stdSimplex S X) ⊆ stdSimplex S Y := by
   classical
-  rintro _ ⟨s, ⟨hs₀, hs₁⟩, rfl⟩
+  rintro - ⟨s, ⟨hs₀, hs₁⟩, rfl⟩
   refine ⟨fun y ↦ ?_, ?_⟩
   · rw [FunOnFinite.linearMap_apply_apply]
     exact Finset.sum_nonneg (by aesop)
@@ -440,7 +439,7 @@ lemma eq_one_of_unique [Unique X] (s : stdSimplex S X) (x : X) :
 
 end
 
-/-! ### Barycenter of a Standard Simplex -/
+/-! ## Barycenter of a Standard Simplex -/
 
 section Barycenter
 

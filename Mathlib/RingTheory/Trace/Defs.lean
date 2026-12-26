@@ -38,12 +38,10 @@ For now, the definitions assume `S` is commutative, so the choice doesn't matter
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_trace
-
+* {url}`https://en.wikipedia.org/wiki/Field_trace`
 -/
 
 @[expose] public section
-
 
 universe w
 
@@ -95,14 +93,14 @@ theorem trace_algebraMap_of_basis (b : Basis ι R S) (x : R) :
   convert! Finset.sum_const x
   simp [-coe_lmul_eq_mul]
 
-
 /-- The trace map from `R` to itself is the identity map. -/
 @[simp] theorem trace_self : trace R R = LinearMap.id := by
   ext; simpa using trace_algebraMap_of_basis (.singleton (Fin 1) R) 1
 
 theorem trace_self_apply (a) : trace R R a = a := by simp
 
-/-- If `x` is in the base field `K`, then the trace is `[L : K] * x`.
+/--
+If `x` is in the base field `K`, then the trace is `[L : K] * x`.
 
 (If `L` is not finite-dimensional over `K`, then `trace` and `finrank` return `0`.)
 -/
@@ -140,7 +138,7 @@ theorem trace_trace [Algebra S T] [IsScalarTower R S T]
   trace_trace_of_basis (Module.Free.chooseBasis R S) (Module.Free.chooseBasis S T) x
 
 /-- Let `T / S / R` be a tower of finite extensions of fields. Then
-$\text{Trace}_{T/R} = \text{Trace}_{S/R} \circ \text{Trace}_{T/S}$. -/
+$`\text{Trace}_{T/R} = \text{Trace}_{S/R} \circ \text{Trace}_{T/S}`. -/
 @[simp, stacks 0BIJ "Trace"]
 theorem trace_comp_trace [Algebra S T] [IsScalarTower R S T]
     [Module.Free R S] [Module.Finite R S] [Module.Free S T] [Module.Finite S T] :

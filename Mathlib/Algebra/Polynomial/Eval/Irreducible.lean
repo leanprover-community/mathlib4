@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mapping irreducible polynomials
 
@@ -20,7 +17,6 @@ set_option doc.verso.suggestions false
 -/
 
 public section
-
 
 open Polynomial
 

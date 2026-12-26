@@ -6,8 +6,9 @@ Authors: Patrick Massot, Johannes Hölzl
 module
 
 public import Mathlib.Algebra.Order.AbsoluteValue.Basic
-public import Mathlib.Algebra.Ring.Subring.Defs
+public import Mathlib.Algebra.Ring.Subring.Basic
 public import Mathlib.Algebra.Ring.Subsemiring.Basic
+public import Mathlib.RingTheory.NonUnitalSubring.Basic
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Group.GroupTopology
 public import Mathlib.Topology.Algebra.Group.Subgroup
@@ -15,7 +16,6 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Algebra.Group.Neighborhood
 
 /-!
-
 # Topological (semi)rings
 
 A topological (semi)ring is a (semi)ring equipped with a topology such that all operations are
@@ -25,10 +25,10 @@ of topological (semi)rings.
 
 ## Main Results
 
-- `Subring.topologicalClosure`/`Subsemiring.topologicalClosure`: the topological closure of a
+* `Subring.topologicalClosure`/`Subsemiring.topologicalClosure`: the topological closure of a
   `Subring`/`Subsemiring` is itself a `Sub(semi)ring`.
-- The product of two topological (semi)rings is a topological (semi)ring.
-- The indexed product of topological (semi)rings is a topological (semi)ring.
+* The product of two topological (semi)rings is a topological (semi)ring.
+* The indexed product of topological (semi)rings is a topological (semi)ring.
 -/
 
 @[expose] public section
@@ -44,7 +44,7 @@ variable (R : Type*)
 /-- A topological semiring is a semiring `R` where addition and multiplication are continuous.
 We allow for non-unital and non-associative semirings as well.
 
-The `IsTopologicalSemiring` class should *only* be instantiated in the presence of a
+The `IsTopologicalSemiring` class should _only_ be instantiated in the presence of a
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsTopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes are
 mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or
@@ -64,7 +64,7 @@ class IsTopologicalRing [TopologicalSpace R] [NonUnitalNonAssocRing R] : Prop
 multiplication is continuous in each variable separately.
 We allow for non-unital and non-associative semirings as well.
 
-The `IsSemitopologicalSemiring` class should *only* be instantiated in the presence of a
+The `IsSemitopologicalSemiring` class should _only_ be instantiated in the presence of a
 `NonUnitalNonAssocSemiring` instance; if there is an instance of `NonUnitalNonAssocRing`,
 then `IsSemitopologicalRing` should be used. Note: in the presence of `NonAssocRing`, these classes
 are mathematically equivalent (see `IsTopologicalSemiring.continuousNeg_of_mul` or
@@ -156,6 +156,13 @@ theorem topologicalClosure_coe (s : NonUnitalSubsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
 
+/-- A non-unital subsemiring of a non-unital topological semiring is dense if and only if its
+topological closure is the entire semiring. -/
+theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubsemiring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem le_topologicalClosure (s : NonUnitalSubsemiring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -181,7 +188,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital subsemiring of a non-unital topological semiring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommSemiringTopologicalClosure [T2Space R] (s : NonUnitalSubsemiring R)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommSemiring s.topologicalClosure :=
@@ -223,6 +230,13 @@ theorem Subsemiring.topologicalClosure_coe (s : Subsemiring R) :
     (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
   rfl
 
+/-- A subsemiring of a topological semiring is dense if and only if its topological closure is the
+entire semiring. -/
+theorem Subsemiring.dense_iff_topologicalClosure_eq_top {s : Subsemiring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem Subsemiring.le_topologicalClosure (s : Subsemiring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -248,7 +262,7 @@ open scoped IsMulCommutative in
 /-- If a subsemiring of a topological semiring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subsemiring.commSemiringTopologicalClosure [T2Space R] (s : Subsemiring R)
     (hs : ∀ x y : s, x * y = y * x) : CommSemiring s.topologicalClosure :=
@@ -439,6 +453,18 @@ def topologicalClosure (S : NonUnitalSubring R) : NonUnitalSubring R :=
   { S.toSubsemigroup.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+@[simp]
+theorem coe_topologicalClosure (s : NonUnitalSubring R) :
+    (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
+  rfl
+
+/-- A non-unital subring of a non-unital topological ring is dense if and only if its topological
+closure is the entire ring. -/
+theorem dense_iff_topologicalClosure_eq_top {s : NonUnitalSubring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem le_topologicalClosure (s : NonUnitalSubring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -464,7 +490,7 @@ open scoped IsMulCommutative in
 /-- If a non-unital subring of a non-unital topological ring is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev nonUnitalCommRingTopologicalClosure [T2Space R] (s : NonUnitalSubring R)
     (hs : ∀ x y : s, x * y = y * x) : NonUnitalCommRing s.topologicalClosure :=
@@ -496,6 +522,18 @@ def Subring.topologicalClosure (S : Subring R) : Subring R :=
   { S.toSubmonoid.topologicalClosure, S.toAddSubgroup.topologicalClosure with
     carrier := _root_.closure (S : Set R) }
 
+@[simp]
+theorem Subring.coe_topologicalClosure (s : Subring R) :
+    (s.topologicalClosure : Set R) = _root_.closure (s : Set R) :=
+  rfl
+
+/-- A subring of a topological ring is dense if and only if its topological closure is the entire
+ring. -/
+theorem Subring.dense_iff_topologicalClosure_eq_top {s : Subring R} :
+    Dense (s : Set R) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem Subring.le_topologicalClosure (s : Subring R) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -519,7 +557,7 @@ instance Subring.isMulCommutative_topologicalClosure [T2Space R] (s : Subring R)
 open scoped IsMulCommutative in
 /-- If a subring of a topological ring is commutative, then so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subring.commRingTopologicalClosure [T2Space R] (s : Subring R)
     (hs : ∀ x y : s, x * y = y * x) : CommRing s.topologicalClosure :=
@@ -537,7 +575,6 @@ Ring topologies on a fixed ring `R` are ordered, by reverse inclusion. They form
 with `⊥` the discrete topology and `⊤` the indiscrete topology.
 
 Any function `f : R → S` induces `coinduced f : TopologicalSpace R → RingTopology S`. -/
-
 
 universe u v
 
@@ -573,22 +610,24 @@ set_option backward.privateInPublic true in
 private def def_sInf (S : Set (RingTopology R)) : RingTopology R :=
   let _ := sInf (toTopologicalSpace '' S)
   { toContinuousAdd := continuousAdd_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousAdd
+      let _ := t.toTopologicalSpace; t.toContinuousAdd
     toContinuousMul := continuousMul_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousMul
+      let _ := t.toTopologicalSpace; t.toContinuousMul
     toContinuousNeg := continuousNeg_sInf <| forall_mem_image.2 fun t _ =>
-      let _ := t.1; t.toContinuousNeg }
+      let _ := t.toTopologicalSpace; t.toContinuousNeg }
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
-/-- Ring topologies on `R` form a complete lattice, with `⊥` the discrete topology and `⊤` the
+/--
+Ring topologies on `R` form a complete lattice, with `⊥` the discrete topology and `⊤` the
 indiscrete topology.
 
 The infimum of a collection of ring topologies is the topology generated by all their open sets
 (which is a ring topology).
 
 The supremum of two ring topologies `s` and `t` is the infimum of the family of all ring topologies
-contained in the intersection of `s` and `t`. -/
+contained in the intersection of `s` and `t`.
+-/
 instance : CompleteSemilatticeInf (RingTopology R) where
   sInf := def_sInf
   isGLB_sInf _ := .of_image (f := toTopologicalSpace) .rfl (isGLB_sInf _)
@@ -624,7 +663,7 @@ and an injective ring homomorphism `f : T →+* R` -/
 @[simps!]
 def AbsoluteValue.comp {R S T : Type*} [Semiring T] [Semiring R] [Semiring S] [PartialOrder S]
     (v : AbsoluteValue R S) {f : T →+* R} (hf : Function.Injective f) : AbsoluteValue T S where
-  toMulHom := v.1.comp f
+  toMulHom := v.toMulHom.comp f
   nonneg' _ := v.nonneg _
   eq_zero' _ := v.eq_zero.trans (map_eq_zero_iff f hf)
   add_le' _ _ := congr(v $(map_add f ..)).trans_le (v.add_le _ _)

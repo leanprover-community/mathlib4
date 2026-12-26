@@ -8,9 +8,7 @@ module
 public import Mathlib.Init
 
 import Lean.Elab.Tactic.Basic
-import Lean.Elab.Term
 import Lean.Meta.Tactic.Assert
-import Lean.Meta.Tactic.Clear
 
 /-! # Additional utilities in `Lean.MVarId` -/
 

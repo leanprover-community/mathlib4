@@ -10,9 +10,6 @@ public import Mathlib.Order.Minimal
 
 import Mathlib.Order.Hom.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite preorders and finite sets in a preorder
 
@@ -81,7 +78,7 @@ is finite rather than `s` itself. -/
 `s` is finite rather than `s` itself.-/]
 lemma Finite.exists_maximalFor' (f : ι → α) (s : Set ι) (h : (f '' s).Finite) (hs : s.Nonempty) :
     ∃ i, MaximalFor (· ∈ s) f i := by
-  obtain ⟨_, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
+  obtain ⟨-, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
   exact ⟨a, ha, fun a' ha' hf ↦ hmax (mem_image_of_mem f ha') hf⟩
 
 end IsTrans
@@ -98,7 +95,7 @@ variable [Nonempty α]
 lemma infinite_of_forall_exists_gt (h : ∀ a, ∃ b ∈ s, a < b) : s.Infinite := by
   inhabit α
   let f (n : ℕ) : α := Nat.recOn n (h default).choose fun _ a ↦ (h a).choose
-  have hf : ∀ n, f n ∈ s := by rintro (_ | _) <;> exact (h _).choose_spec.1
+  have hf : ∀ n, f n ∈ s := by rintro (- | -) <;> exact (h _).choose_spec.1
   exact infinite_of_injective_forall_mem
     (strictMono_nat_of_lt_succ fun n => (h _).choose_spec.2).injective hf
 
@@ -164,8 +161,8 @@ lemma OrderEmbedding.range_eq_iff
   let i : f '' .univ ≃o g '' .univ :=
     { __ := Set.equivOfEq (by simpa using! h)
       map_rel_iff' := by rfl }
-  have : (ef.trans i).trans eg.symm = .refl _ := by
-    exact Subsingleton.elim _ _
+  have : (ef.trans i).trans eg.symm = .refl _ :=
+    Subsingleton.elim _ _
   ext x
   simpa only [OrderIso.trans_apply, OrderIso.apply_symm_apply, OrderIso.refl_apply, Subtype.ext_iff]
     using! congr(eg ($this ⟨x, Set.mem_univ x⟩))

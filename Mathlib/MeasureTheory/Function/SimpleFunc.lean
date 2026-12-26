@@ -11,7 +11,7 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 /-!
 # Simple functions
 
-A function `f` from a measurable space to any type is called *simple*, if every preimage `f ⁻¹' {x}`
+A function `f` from a measurable space to any type is called _simple_, if every preimage `f ⁻¹' {x}`
 is measurable, and the range is finite. In this file, we define simple functions and establish their
 basic properties; and we construct a sequence of simple functions approximating an arbitrary Borel
 measurable function `f : α → ℝ≥0∞`.
@@ -23,7 +23,6 @@ functions.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -41,7 +40,7 @@ namespace MeasureTheory
 
 variable {α β γ δ : Type*}
 
-/-- A function `f` from a measurable space to any type is called *simple*,
+/-- A function `f` from a measurable space to any type is called _simple_,
 if every preimage `f ⁻¹' {x}` is measurable, and the range is finite. This structure bundles
 a function with these properties. -/
 structure SimpleFunc.{u, v} (α : Type u) [MeasurableSpace α] (β : Type v) where
@@ -85,6 +84,29 @@ def ofFinite [Finite α] [MeasurableSingletonClass α] (f : α → β) : α →�
   measurableSet_fiber' x := (toFinite (f ⁻¹' {x})).measurableSet
   finite_range' := Set.finite_range f
 
+/-- A monotone function with finite range, viewed as a simple function. -/
+def ofMonotone [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
+    [OpensMeasurableSpace α] [PartialOrder β] (f : α → β) (hf : Monotone f)
+    (hfin : (Set.range f).Finite) : α →ₛ β where
+  toFun := f
+  measurableSet_fiber' _ := (Set.ordConnected_singleton.preimage_mono hf).measurableSet
+  finite_range' := hfin
+
+@[simp]
+theorem coe_ofMonotone [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
+    [OpensMeasurableSpace α] [PartialOrder β] (f : α → β) (hf : Monotone f)
+    (hfin : (Set.range f).Finite) : ⇑(ofMonotone f hf hfin) = f := rfl
+
+/-- An antitone function with finite range, viewed as a simple function. -/
+def ofAntitone [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
+    [OpensMeasurableSpace α] [PartialOrder β] (f : α → β) (hf : Antitone f)
+    (hfin : (Set.range f).Finite) : α →ₛ β :=
+  ofMonotone (β := βᵒᵈ) f hf hfin
+
+@[simp]
+theorem coe_ofAntitone [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
+    [OpensMeasurableSpace α] [PartialOrder β] (f : α → β) (hf : Antitone f)
+    (hfin : (Set.range f).Finite) : ⇑(ofAntitone f hf hfin) = f := rfl
 
 /-- Simple function defined on the empty type. -/
 def ofIsEmpty [IsEmpty α] : α →ₛ β := ofFinite isEmptyElim
@@ -877,7 +899,7 @@ lemma iSup_eapprox_apply (hf : Measurable f) (a : α) : ⨆ n, (eapprox f n : α
   rw [eapprox, iSup_approx_apply ennrealRatEmbed f a hf rfl]
   refine le_antisymm (iSup_le fun i => iSup_le fun hi => hi) (le_of_not_gt ?_)
   intro h
-  rcases ENNReal.lt_iff_exists_rat_btwn.1 h with ⟨q, _, lt_q, q_lt⟩
+  rcases ENNReal.lt_iff_exists_rat_btwn.1 h with ⟨q, -, lt_q, q_lt⟩
   have :
     (Real.toNNReal q : ℝ≥0∞) ≤ ⨆ (k : ℕ) (_ : ennrealRatEmbed k ≤ f a), ennrealRatEmbed k := by
     refine le_iSup_of_le (Encodable.encode q) ?_
@@ -1053,7 +1075,7 @@ theorem const_lintegral (c : ℝ≥0∞) : (const α c).lintegral μ = c * μ un
   cases isEmpty_or_nonempty α
   · simp [μ.eq_zero_of_isEmpty]
   · simp only [range_const, coe_const, Finset.sum_singleton]
-    unfold Function.const; rw [preimage_const_of_mem (mem_singleton c)]
+    unfold Function.const; rw [preimage_const_of_mem (mem_singleton_self c)]
 
 theorem const_lintegral_restrict (c : ℝ≥0∞) (s : Set α) :
     (const α c).lintegral (μ.restrict s) = c * μ s := by
@@ -1223,7 +1245,8 @@ lemma measure_support_lt_top_of_lintegral_ne_top {f : α →ₛ ℝ≥0∞} (hf 
 
 end FinMeasSupp
 
-/-- To prove something for an arbitrary simple function, it suffices to show
+/--
+To prove something for an arbitrary simple function, it suffices to show
 that the property holds for (multiples of) characteristic functions and is closed under
 addition (of functions with disjoint support).
 
@@ -1231,7 +1254,8 @@ It is possible to make the hypotheses in `h_add` a bit stronger, and such condit
 once we need them (for example it is only necessary to consider the case where `g` is a multiple
 of a characteristic function, and that this multiple doesn't appear in the image of `f`).
 
-To use in an induction proof, the syntax is `induction f using SimpleFunc.induction with`. -/
+To use in an induction proof, the syntax is `induction f using SimpleFunc.induction with`.
+-/
 @[elab_as_elim]
 protected theorem induction {α γ} [MeasurableSpace α] [AddZeroClass γ]
     {motive : SimpleFunc α γ → Prop}
@@ -1259,7 +1283,7 @@ protected theorem induction {α γ} [MeasurableSpace α] [AddZeroClass γ]
         insert_sdiff_self_of_notMem, sdiff_eq_empty.mpr, Set.empty_union]
       · rw [Set.image_subset_iff]
         convert Set.subset_univ _
-        exact preimage_const_of_mem (mem_singleton _)
+        exact preimage_const_of_mem (mem_singleton_self _)
       · rwa [Finset.mem_coe]
     convert add _ Pg (const x mx)
     · ext1 y
@@ -1270,11 +1294,13 @@ protected theorem induction {α γ} [MeasurableSpace α] [AddZeroClass γ]
     rintro y
     by_cases hy : y ∈ f ⁻¹' {x} <;> simp [g, hy]
 
-/-- To prove something for an arbitrary simple function, it suffices to show
+/--
+To prove something for an arbitrary simple function, it suffices to show
 that the property holds for constant functions and that it is closed under piecewise combinations
 of functions.
 
-To use in an induction proof, the syntax is `induction f with`. -/
+To use in an induction proof, the syntax is `induction f with`.
+-/
 @[induction_eliminator]
 protected theorem induction' {α γ} [MeasurableSpace α] [Nonempty γ] {P : SimpleFunc α γ → Prop}
     (const : ∀ (c), P (SimpleFunc.const _ c))
@@ -1301,7 +1327,7 @@ protected theorem induction' {α γ} [MeasurableSpace α] [Nonempty γ] {P : Sim
         insert_sdiff_self_of_notMem, sdiff_eq_empty.mpr, Set.empty_union]
       · rw [Set.image_subset_iff]
         convert Set.subset_univ _
-        exact preimage_const_of_mem (mem_singleton _)
+        exact preimage_const_of_mem (mem_singleton_self _)
       · rwa [Finset.mem_coe]
     convert pcw mx.compl Pg (const x)
     ext1 y
@@ -1331,14 +1357,16 @@ open MeasureTheory MeasureTheory.SimpleFunc
 
 variable {α : Type*} {mα : MeasurableSpace α} {μ : Measure α}
 
-/-- To prove something for an arbitrary measurable function into `ℝ≥0∞`, it suffices to show
+/--
+To prove something for an arbitrary measurable function into `ℝ≥0∞`, it suffices to show
 that the property holds for (multiples of) characteristic functions and is closed under addition
 and supremum of increasing sequences of functions.
 
 It is possible to make the hypotheses in the induction steps a bit stronger, and such conditions
 can be added once we need them (for example in `h_add` it is only necessary to consider the sum of
 a simple function with a multiple of a characteristic function and that the intersection
-of their images is a subset of `{0}`). -/
+of their images is a subset of `{0}`).
+-/
 @[elab_as_elim]
 theorem Measurable.ennreal_induction {motive : (α → ℝ≥0∞) → Prop}
     (indicator : ∀ (c : ℝ≥0∞) ⦃s⦄, MeasurableSet s → motive (Set.indicator s fun _ => c))
@@ -1353,7 +1381,8 @@ theorem Measurable.ennreal_induction {motive : (α → ℝ≥0∞) → Prop}
       SimpleFunc.induction (fun c s hs => indicator c hs)
         (fun f g hfg hf hg => add hfg f.measurable g.measurable hf hg) (eapprox f n)
 
-/-- To prove something for an arbitrary measurable function into `ℝ≥0∞`, it suffices to show
+/--
+To prove something for an arbitrary measurable function into `ℝ≥0∞`, it suffices to show
 that the property holds for (multiples of) characteristic functions with finite mass according to
 some sigma-finite measure and is closed under addition and supremum of increasing sequences of
 functions.
@@ -1361,7 +1390,8 @@ functions.
 It is possible to make the hypotheses in the induction steps a bit stronger, and such conditions
 can be added once we need them (for example in `h_add` it is only necessary to consider the sum of
 a simple function with a multiple of a characteristic function and that the intersection
-of their images is a subset of `{0}`). -/
+of their images is a subset of `{0}`).
+-/
 @[elab_as_elim]
 lemma Measurable.ennreal_sigmaFinite_induction [SigmaFinite μ] {motive : (α → ℝ≥0∞) → Prop}
     (indicator : ∀ (c : ℝ≥0∞) ⦃s⦄, MeasurableSet s → μ s < ∞ → motive (Set.indicator s fun _ ↦ c))

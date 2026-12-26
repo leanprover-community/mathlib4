@@ -13,12 +13,14 @@ public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
 When `C` is a monoidal category, the limit functor `lim : (J ⥤ C) ⥤ C` is lax monoidal,
 i.e. there are morphisms
+
 * `(𝟙_ C) → limit (𝟙_ (J ⥤ C))`
 * `limit F ⊗ limit G ⟶ limit (F ⊗ G)`
 
 satisfying the laws of a lax monoidal functor.
 
 ## TODO
+
 Now that we have oplax monoidal functors, assemble `Limits.colim` into an oplax monoidal functor.
 -/
 
@@ -37,7 +39,6 @@ variable {J : Type w} [SmallCategory J] {C : Type u} [Category.{v} C] [HasLimits
 
 open Functor.LaxMonoidal
 
-set_option backward.isDefEq.respectTransparency false in
 instance : (lim (J := J) (C := C)).LaxMonoidal :=
   Functor.LaxMonoidal.ofTensorHom
     (ε :=
@@ -51,7 +52,7 @@ instance : (lim (J := J) (C := C)).LaxMonoidal :=
             { app := fun j => limit.π F j ⊗ₘ limit.π G j
               naturality := fun j j' f => by
                 dsimp
-                simp only [Category.id_comp, tensorHom_comp_tensorHom, limit.w] } })
+                simp } })
     (μ_natural := fun f g ↦ limit.hom_ext (fun j ↦ by
       dsimp
       simp only [limit.lift_π, Cone.postcompose_obj_π, Monoidal.tensorHom_app, limit.lift_map,

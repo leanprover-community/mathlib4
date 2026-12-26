@@ -22,7 +22,6 @@ Also defined are:
 * the notion of normality of subgroupoids and its stability under intersection and preimage;
 * compatibility of the above with `CategoryTheory.Groupoid.vertexGroup`.
 
-
 ## Main definitions
 
 Given a type `C` with associated `groupoid C` instance.
@@ -33,11 +32,11 @@ Given a type `C` with associated `groupoid C` instance.
 * `CategoryTheory.Subgroupoid.comap` is the "preimage" map of subgroupoids along a functor.
 * `CategoryTheory.Subgroupoid.map` is the "image" map of subgroupoids along a functor _injective on
   objects_.
-* `CategoryTheory.Subgroupoid.vertexSubgroup` is the subgroup of the *vertex group* at a given
+* `CategoryTheory.Subgroupoid.vertexSubgroup` is the subgroup of the _vertex group_ at a given
   vertex `v`, assuming `v` is contained in the `CategoryTheory.Subgroupoid` (meaning, by definition,
   that the arrow `𝟙 v` is contained in the subgroupoid).
 
-## Implementation details
+## Implementation notes
 
 The structure of this file is copied from/inspired by `Mathlib/Algebra/Group/Subgroup/Basic.lean`
 and `Mathlib/Combinatorics/SimpleGraph/Subgraph.lean`.
@@ -55,7 +54,6 @@ category theory, groupoid, subgroupoid
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -178,7 +176,7 @@ theorem mem_iff (S : Subgroupoid C) (F : Σ c d, c ⟶ d) : F ∈ S ↔ F.2.2 �
   Iff.rfl
 
 theorem le_iff (S T : Subgroupoid C) : S ≤ T ↔ ∀ {c d}, S.arrows c d ⊆ T.arrows c d := by
-  rw [IsConcreteLE.le_iff, Sigma.forall]; exact forall_congr' fun c => Sigma.forall
+  rw [le_iff_mem_imp_mem, Sigma.forall]; exact forall_congr' fun c => Sigma.forall
 
 instance : Top (Subgroupoid C) :=
   ⟨{  arrows := fun _ _ => Set.univ
@@ -451,7 +449,7 @@ theorem galoisConnection_map_comap (hφ : Function.Injective φ.obj) :
     GaloisConnection (map φ hφ) (comap φ) := by
   rintro S T; simp_rw [le_iff]; constructor
   · exact fun h c d f fS => h (Map.Arrows.im f fS)
-  · rintro h _ _ g ⟨a, gφS⟩
+  · rintro h - - g ⟨a, gφS⟩
     exact h gφS
 
 theorem map_mono (hφ : Function.Injective φ.obj) (S T : Subgroupoid C) :
@@ -518,7 +516,7 @@ theorem isNormal_map (hφ : Function.Injective φ.obj) (hφ' : im φ hφ = ⊤) 
       obtain ⟨c', rfl⟩ := this
       have : g ∈ (im φ hφ).arrows (φ.obj c) (φ.obj c') := by rw [hφ']; trivial
       rw [mem_im_iff] at this
-      obtain ⟨b, b', f, hb, hb', _, hf⟩ := this; cases hφ hb; cases hφ hb'
+      obtain ⟨b, b', f, hb, hb', -, hf⟩ := this; cases hφ hb; cases hφ hb'
       change Map.Arrows φ hφ S (φ.obj c') (φ.obj c') _
       simp only [eqToHom_refl, Category.comp_id, Category.id_comp, inv_eq_inv]
       suffices Map.Arrows φ hφ S (φ.obj c') (φ.obj c') (φ.map <| Groupoid.inv f ≫ γ ≫ f) by
@@ -613,7 +611,7 @@ theorem full_mono {D E : Set C} (h : D ≤ E) : full D ≤ full E := by
   exact fun ⟨hc, hd⟩ => ⟨h hc, h hd⟩
 
 theorem full_arrow_eq_iff {c d : (full D).objs} {f g : c ⟶ d} :
-    f = g ↔ f.1 = g.1 :=
+    f = g ↔ f.val = g.val :=
   Subtype.ext_iff
 
 end Full

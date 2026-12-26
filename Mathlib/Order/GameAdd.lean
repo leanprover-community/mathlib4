@@ -19,12 +19,12 @@ We also define `Sym2.GameAdd`, which is the unordered pair analog of `Prod.GameA
 
 ## Main definitions and results
 
-- `Prod.GameAdd`: the game addition relation on ordered pairs.
-- `WellFounded.prod_gameAdd`: formalizes induction on ordered pairs, where exactly one entry
+* `Prod.GameAdd`: the game addition relation on ordered pairs.
+* `WellFounded.prod_gameAdd`: formalizes induction on ordered pairs, where exactly one entry
   decreases at a time.
 
-- `Sym2.GameAdd`: the game addition relation on unordered pairs.
-- `WellFounded.sym2_gameAdd`: formalizes induction on unordered pairs, where exactly one entry
+* `Sym2.GameAdd`: the game addition relation on unordered pairs.
+* `WellFounded.sym2_gameAdd`: formalizes induction on unordered pairs, where exactly one entry
   decreases at a time.
 -/
 
@@ -140,7 +140,7 @@ def GameAdd (rα : α → α → Prop) : Sym2 α → Sym2 α → Prop :=
 
 theorem gameAdd_iff : ∀ {x y : α × α},
     GameAdd rα s(x.1, x.2) s(y.1, y.2) ↔ Prod.GameAdd rα rα x y ∨ Prod.GameAdd rα rα x.swap y := by
-  rintro ⟨_, _⟩ ⟨_, _⟩
+  rintro ⟨-, -⟩ ⟨-, -⟩
   rfl
 
 theorem gameAdd_mk'_iff {a₁ a₂ b₁ b₂ : α} :

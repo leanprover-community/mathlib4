@@ -14,14 +14,13 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 ## Main definitions
 
-- `AlgebraicGeometry.AffineSpace`: `𝔸(n; S)` is the affine `n`-space over `S`.
-- `AlgebraicGeometry.AffineSpace.coord`: The standard coordinate functions on the affine space.
-- `AlgebraicGeometry.AffineSpace.homOfVector`:
+* `AlgebraicGeometry.AffineSpace`: `𝔸(n; S)` is the affine `n`-space over `S`.
+* `AlgebraicGeometry.AffineSpace.coord`: The standard coordinate functions on the affine space.
+* `AlgebraicGeometry.AffineSpace.homOfVector`:
   The morphism `X ⟶ 𝔸(n; S)` given by a `X ⟶ S` and a choice of `n`-coordinate functions.
-- `AlgebraicGeometry.AffineSpace.homOverEquiv`:
+* `AlgebraicGeometry.AffineSpace.homOverEquiv`:
   `S`-morphisms into `Spec 𝔸(n; S)` are equivalent to the choice of `n` global sections.
-- `AlgebraicGeometry.AffineSpace.SpecIso`: `𝔸(n; Spec R) ≅ Spec R[n]`
-
+* `AlgebraicGeometry.AffineSpace.SpecIso`: `𝔸(n; Spec R) ≅ Spec R[n]`
 -/
 
 @[expose] public section
@@ -59,7 +58,6 @@ lemma of_mvPolynomial_int_ext {R} {f g : ℤ[n] ⟶ R} (h : ∀ i, f (.X i) = g 
   ext1
   · exact RingHom.ext_int _ _
   · simpa using! h _
-
 
 @[simps -isSimp]
 instance over : 𝔸(n; S).CanonicallyOver S where
@@ -149,11 +147,11 @@ instance {X : Scheme.{u}} [X.Over S] (v : n → Γ(X, ⊤)) :
 @[simps]
 def homOverEquiv {X : Scheme.{u}} [X.Over S] :
     { f : X ⟶ 𝔸(n; S) // f.IsOver S } ≃ (n → Γ(X, ⊤)) where
-  toFun f i := f.1.appTop (coord S i)
+  toFun f i := f.val.appTop (coord S i)
   invFun v := ⟨homOfVector (X ↘ S) v, inferInstance⟩
   left_inv f := by
     ext : 2
-    · simp [f.2.1]
+    · simp [f.property.comp_over]
     · rw [homOfVector_appTop_coord]
   right_inv v := by ext i; simp [-TopologicalSpace.Opens.map_top, homOfVector_appTop_coord]
 
@@ -362,26 +360,24 @@ def functor : (Type u)ᵒᵖ ⥤ Scheme.{u} ⥤ Scheme.{u} where
 end functorial
 section instances
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : IsAffineHom (𝔸(n; S) ↘ S) := MorphismProperty.pullback_fst _ _ inferInstance
+instance : IsAffineHom (𝔸(n; S) ↘ S) := isAffineHom.pullback_fst _ _ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
-instance : Surjective (𝔸(n; S) ↘ S) := MorphismProperty.pullback_fst _ _ <| by
+instance : Surjective (𝔸(n; S) ↘ S) := surjective.pullback_fst _ _ <| by
   have := isIso_of_isTerminal specULiftZIsTerminal terminalIsTerminal (terminal.from _)
   rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C)),
-    MorphismProperty.cancel_right_of_respectsIso (P := @Surjective)]
+    MorphismProperty.cancel_right_of_respectsIso (P := surjective)]
   exact ⟨MvPolynomial.comap_C_surjective⟩
 
 variable (n) in
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The affine `n`-space over `S` is smooth of relative dimension `Nat.card n`. -/
 instance smoothOfRelativeDimension [Finite n] :
     SmoothOfRelativeDimension (Nat.card n) (𝔸(n; S) ↘ S) :=
-  MorphismProperty.pullback_fst _ _ <| by
+  (AlgebraicGeometry.smoothOfRelativeDimension _).pullback_fst _ _ <| by
   have := isIso_of_isTerminal specULiftZIsTerminal.{u} terminalIsTerminal (terminal.from _)
   rw [← terminal.comp_from (Spec.map (CommRingCat.ofHom C)),
-    MorphismProperty.cancel_right_of_respectsIso (P := @SmoothOfRelativeDimension _),
-    HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension _)]
+    MorphismProperty.cancel_right_of_respectsIso
+      (P := AlgebraicGeometry.smoothOfRelativeDimension _),
+    HasRingHomProperty.Spec_iff (P := AlgebraicGeometry.smoothOfRelativeDimension _)]
   apply RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso
   simp_rw [ConcreteCategory.hom_ofHom, ← MvPolynomial.algebraMap_eq,
     RingHom.isStandardSmoothOfRelativeDimension_algebraMap]
@@ -475,8 +471,9 @@ lemma isIntegralHom_over_iff_isEmpty : IsIntegralHom (𝔸(n; S) ↘ S) ↔ IsEm
     constructor
     intro i
     have := RingHom.toMorphismProperty_respectsIso_iff.mp RingHom.isIntegral_respectsIso.{u}
-    rw [← MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom (SpecIso n R).inv,
-      SpecIso_inv_over, HasAffineProperty.iff_of_isAffine (P := @IsIntegralHom)] at h
+    rw [← isIntegralHom_apply,
+      ← MorphismProperty.cancel_left_of_respectsIso isIntegralHom (SpecIso n R).inv,
+      SpecIso_inv_over, HasAffineProperty.iff_of_isAffine (P := isIntegralHom)] at h
     obtain ⟨p : Polynomial R, hp, hp'⟩ :=
       (MorphismProperty.arrow_mk_iso_iff (RingHom.toMorphismProperty RingHom.IsIntegral)
         (arrowIsoΓSpecOfIsAffine _)).mpr h.2 (X i)

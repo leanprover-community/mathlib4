@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.CategoryTheory.GradedObject.Associator
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
+
+import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 /-!
 # The associator for actions of bifunctors on homological complexes
@@ -33,7 +34,6 @@ commutation of certain functors to certain coproducts.
 
 The main application of these results shall be the construction of
 the associator for the monoidal category structure on homological complexes.
-
 -/
 
 @[expose] public section
@@ -271,7 +271,6 @@ lemma d₃_eq (i₁ : ι₁) (i₂ : ι₂) {i₃ i₃' : ι₃} (h₃ : c₃.Re
   obtain rfl := c₃.next_eq' h₃
   rfl
 
-
 section
 
 variable [HasGoodTrifunctor₁₂Obj F₁₂ G K₁ K₂ K₃ c₁₂ c₄]
@@ -293,7 +292,7 @@ noncomputable def D₂ :
 noncomputable def D₃ :
     (mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄).X j ⟶
       (mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄).X j' :=
-  mapBifunctor.D₂ _ _ _ _ _ _
+  mapBifunctor.D₂ ..
 
 end
 
@@ -314,7 +313,6 @@ lemma ι_D₂ [HasGoodTrifunctor₁₂Obj F₁₂ G K₁ K₂ K₃ c₁₂ c₄]
       d₂ F₁₂ G K₁ K₂ K₃ c₁₂ c₄ i₁ i₂ i₃ j' := by
   simp [D₂]
 
-set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc (attr := simp)]
 lemma ι_D₃ :
     ι F₁₂ G K₁ K₂ K₃ c₁₂ c₄ i₁ i₂ i₃ j h ≫ D₃ F₁₂ G K₁ K₂ K₃ c₁₂ c₄ j j' =
@@ -335,7 +333,6 @@ lemma ι_D₃ :
 
 end
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma d_eq (j j' : ι₄) [HasGoodTrifunctor₁₂Obj F₁₂ G K₁ K₂ K₃ c₁₂ c₄] :
     (mapBifunctor (mapBifunctor K₁ K₂ F₁₂ c₁₂) K₃ G c₄).d j j' =
       D₁ F₁₂ G K₁ K₂ K₃ c₁₂ c₄ j j' + D₂ F₁₂ G K₁ K₂ K₃ c₁₂ c₄ j j' +
@@ -567,7 +564,7 @@ variable (j j' : ι₄)
 noncomputable def D₁ :
     (mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄).X j ⟶
       (mapBifunctor K₁ (mapBifunctor K₂ K₃ G₂₃ c₂₃) F c₄).X j' :=
-  mapBifunctor.D₁ _ _ _ _ _ _
+  mapBifunctor.D₁ ..
 
 variable [HasGoodTrifunctor₂₃Obj F G₂₃ K₁ K₂ K₃ c₁₂ c₂₃ c₄]
 
@@ -699,7 +696,7 @@ lemma d_eq :
           · rw [d₃_eq_zero _ _ _ _ _ _ _ _ _ _ _ _ h₃]
   · rw [mapBifunctor.d₂_eq_zero _ _ _ _ _ _ _ h₁, comp_zero]
     trans 0 + 0
-    · simp only [add_zero]
+    · simp
     · congr 1
       · rw [d₂_eq_zero]
         intro h₂

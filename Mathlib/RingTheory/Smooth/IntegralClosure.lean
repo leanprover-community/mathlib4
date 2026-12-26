@@ -16,13 +16,14 @@ We define the map
 and show that it is bijective when `S` is `R`-smooth.
 
 ## Main results
-- `TensorProduct.toIntegralClosure_injective_of_flat`:
+
+* `TensorProduct.toIntegralClosure_injective_of_flat`:
   If `S` is `R`-flat, then `TensorProduct.toIntegralClosure` is injective.
-- `TensorProduct.toIntegralClosure_mvPolynomial_bijective`:
+* `TensorProduct.toIntegralClosure_mvPolynomial_bijective`:
   If `S = MvPolynomial σ R`, then `TensorProduct.toIntegralClosure` is bijective.
-- `TensorProduct.toIntegralClosure_bijective_of_isLocalization`:
+* `TensorProduct.toIntegralClosure_bijective_of_isLocalization`:
   If `S = Localization M`, then `TensorProduct.toIntegralClosure` is bijective.
-- `TensorProduct.toIntegralClosure_bijective_of_smooth`:
+* `TensorProduct.toIntegralClosure_bijective_of_smooth`:
   If `S` is `R`-smooth, then `TensorProduct.toIntegralClosure` is bijective.
 -/
 
@@ -43,7 +44,8 @@ def TensorProduct.toIntegralClosure
   | add x y _ _ => rw [map_add]; exact add_mem ‹_› ‹_›
   | tmul x y =>
     convert!
-      ((y.2.map (Algebra.TensorProduct.includeRight (R := R) (A := S))).tower_top (A := S)).smul x
+      ((y.property.map (Algebra.TensorProduct.includeRight (R := R) (A := S))).tower_top
+        (A := S)).smul x
     simp [smul_tmul']
 
 lemma TensorProduct.toIntegralClosure_injective_of_flat [Module.Flat R S] :
@@ -72,16 +74,16 @@ lemma TensorProduct.toIntegralClosure_bijective_of_tower
 lemma TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway
     {s : Set S} (hs : Ideal.span s = ⊤) (Sᵣ : s → Type*) [∀ r, CommRing (Sᵣ r)]
     [∀ r, Algebra S (Sᵣ r)] [∀ r, Algebra R (Sᵣ r)] [∀ r, IsScalarTower R S (Sᵣ r)]
-    [∀ r, IsLocalization.Away r.1 (Sᵣ r)]
+    [∀ r, IsLocalization.Away r.val (Sᵣ r)]
     (H : ∀ r, Function.Bijective (toIntegralClosure R (Sᵣ r) B)) :
     Function.Bijective (toIntegralClosure R S B) := by
-  have (r : s) : IsLocalizedModule.Away r.1
+  have (r : s) : IsLocalizedModule.Away r.val
       (Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
         (AlgHom.id R (integralClosure R B))).toLinearMap := by
     let := (Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
       (AlgHom.id R (integralClosure R B))).toAlgebra
     refine isLocalizedModule_iff_isLocalization.mpr ?_
-    refine IsLocalization.tensorProduct_tensorProduct _ _ (.powers r.1) _ ?_
+    refine IsLocalization.tensorProduct_tensorProduct _ _ (.powers r.val) _ ?_
     ext; simp [RingHom.algebraMap_toAlgebra]
   let φ (r : s) : integralClosure S (S ⊗[R] B) →ₐ[S] integralClosure (Sᵣ r) (Sᵣ r ⊗[R] B) :=
     ((Algebra.TensorProduct.map (Algebra.ofId _ _) (.id _ _)).comp
@@ -90,15 +92,15 @@ lemma TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway
     simp only [AlgHom.coe_comp, Subalgebra.coe_val, Function.comp_apply,
       Subalgebra.mem_restrictScalars, Subtype.forall, mem_integralClosure_iff]
     exact fun a ha ↦ (ha.map _).tower_top
-  have (r : s) : IsLocalizedModule.Away r.1 (φ r).toLinearMap := by
+  have (r : s) : IsLocalizedModule.Away r.val (φ r).toLinearMap := by
     let := (Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
           (AlgHom.id R B)).toAlgebra
     let := (φ r).toAlgebra
     have : IsScalarTower (integralClosure S (S ⊗[R] B)) (integralClosure (Sᵣ r) (Sᵣ r ⊗[R] B))
         (Sᵣ r ⊗[R] B) := .of_algebraMap_eq' rfl
-    have : IsLocalization (Algebra.algebraMapSubmonoid (S ⊗[R] B) (Submonoid.powers r.1))
+    have : IsLocalization (Algebra.algebraMapSubmonoid (S ⊗[R] B) (Submonoid.powers r.val))
         (Sᵣ r ⊗[R] B) := by
-      refine IsLocalization.tensorProduct_tensorProduct _ _ (.powers r.1) _ ?_
+      refine IsLocalization.tensorProduct_tensorProduct _ _ (.powers r.val) _ ?_
       ext; simp [RingHom.algebraMap_toAlgebra]
     refine isLocalizedModule_iff_isLocalization.mpr ?_
     exact IsLocalization.integralClosure ..
@@ -111,14 +113,14 @@ lemma TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway
     show Function.Bijective ((toIntegralClosure R (Sᵣ r) B).toLinearMap.restrictScalars S) from
       H r using 1
   congr!
-  refine IsLocalizedModule.ext (.powers r.1) (Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
+  refine IsLocalizedModule.ext (.powers r.val) (Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
     (AlgHom.id R (integralClosure R B))).toLinearMap
-    (IsLocalizedModule.map_units (S := .powers r.1) (φ r).toLinearMap) ?_
+    (IsLocalizedModule.map_units (S := .powers r.val) (φ r).toLinearMap) ?_
   ext x
-  congrm $(IsLocalizedModule.map_apply (.powers r.1)
+  congrm $(IsLocalizedModule.map_apply (.powers r.val)
    ((Algebra.TensorProduct.map (Algebra.ofId S (Sᵣ r))
      (AlgHom.id R (integralClosure R B))).toLinearMap)
-   (φ r).toLinearMap (toIntegralClosure R S B).toLinearMap (1 ⊗ₜ x)).1
+   (φ r).toLinearMap (toIntegralClosure R S B).toLinearMap (1 ⊗ₜ x)).val
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
 /-- Base changing to `MvPolynomial σ R` preserves integral closure. -/
@@ -133,10 +135,10 @@ lemma TensorProduct.toIntegralClosure_mvPolynomial_bijective {σ : Type*} :
   let e₁ := (Algebra.TensorProduct.comm R (MvPolynomial σ R) (integralClosure R B)).trans
     ((MvPolynomial.algebraTensorAlgEquiv R (integralClosure R B)).restrictScalars R)
   let e : MvPolynomial σ R ⊗[R] B ≃ₐ[MvPolynomial σ R] MvPolynomial σ B :=
-    { toRingEquiv := e₀.toRingEquiv, commutes' r := by
-        change e₀.toRingHom.comp (algebraMap _ _) r = _
-        congr 1
-        ext <;> simp [e₀, MvPolynomial.coeff_X] }
+    .ofCommutes e₀.toRingEquiv fun r ↦ by
+      change e₀.toRingHom.comp (algebraMap _ _) r = _
+      congr 1
+      ext <;> simp [e₀, MvPolynomial.coeff_X]
   have := MvPolynomial.isIntegral_iff_isIntegral_coeff.mp (hx.map e)
   obtain ⟨y, hy⟩ : e x ∈ RingHom.range (MvPolynomial.map (integralClosure R B).val.toRingHom) := by
     refine MvPolynomial.mem_range_map_iff_coeffs_subset.mpr ?_
@@ -167,7 +169,6 @@ lemma TensorProduct.toIntegralClosure_bijective_of_isLocalization
         (Algebra.TensorProduct.includeRight : B →ₐ[R] S ⊗[R] B).toRingHom
     simp [← IsScalarTower.algebraMap_eq]
   let := φ.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsScalarTower (integralClosure R B) (integralClosure S (S ⊗[R] B)) (S ⊗[R] B) :=
     .of_algebraMap_eq' rfl
   have := IsLocalization.integralClosure (S := B) M (Rf := S) (Sf := S ⊗[R] B)
@@ -194,20 +195,20 @@ Suppose `y` in `B = S[X]/f` is `R`-integral, then `f' * y` is the image of some 
 lemma exists_derivative_mul_eq_and_isIntegral_coeff
     {φ : S[X] →ₐ[R] B} (hφ : Function.Surjective φ) {f : S[X]} (hf : f.Monic)
     (hf' : ∀ i, IsIntegral R (f.coeff i))
-    (hfx : RingHom.ker φ.toRingHom = .span {f}) {y : B} (hy : IsIntegral R y) :
+    (hfx : φ.ker = .span {f}) {y : B} (hy : IsIntegral R y) :
     ∃ (g : S[X]), φ f.derivative * y = φ g ∧ ∀ i, IsIntegral R (g.coeff i) := by
   cases subsingleton_or_nontrivial B
   · exact ⟨0, Subsingleton.elim _ _, by simp [isIntegral_zero]⟩
   have hfd : f.natDegree ≠ 0 := by
     rw [ne_eq, hf.natDegree_eq_zero]
     rintro rfl
-    simpa using (RingHom.ker_ne_top φ.toRingHom).symm.trans_eq hfx
+    simpa using φ.ker_ne_top.symm.trans_eq hfx
   classical
   algebraize [φ.toRingHom.comp C]
   have := (algebraMap S B).domain_nontrivial
   obtain ⟨y, rfl⟩ := hφ y
   -- Consider the universal extension `S'` of `S` that splits `f`, so that `f = ∏ᵢ X - aᵢ`.
-  obtain ⟨S', _, _, _, _, _, hS'⟩ := hf.exists_splits_map
+  obtain ⟨S', _, _, -, _, _, hS'⟩ := hf.exists_splits_map
   obtain ⟨m, hm⟩ := Polynomial.splits_iff_exists_multiset.mp hS'
   simp only [hf.map _, Monic.leadingCoeff, map_one, one_mul] at hm
   algebraize [(algebraMap S S').comp (algebraMap R S)]
@@ -287,8 +288,8 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
     let e := 𝓟.equivRing.trans 𝓟.equivAwayAdjoinRoot
     algebraize [(e.symm.toAlgHom.comp (IsScalarTower.toAlgHom R (AdjoinRoot 𝓟.f) _)).toRingHom]
     have := IsLocalization.isLocalization_of_algEquiv (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g))
-      { toRingEquiv := e.symm.toRingEquiv, commutes' := by simp [RingHom.algebraMap_toAlgebra] }
-    obtain ⟨⟨_, m, rfl⟩, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
+      (.ofCommutes e.symm.toRingEquiv (by simp [RingHom.algebraMap_toAlgebra]))
+    obtain ⟨⟨-, m, rfl⟩, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
       (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g)) _ hx
     replace hm := fun k : ℕ ↦ (isIntegral_algebraMap (x := AdjoinRoot.mk 𝓟.f 𝓟.g ^ k)).mul hm
     simp only [Submonoid.smul_def, ← @IsScalarTower.algebraMap_smul (AdjoinRoot 𝓟.f) S,
@@ -304,7 +305,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
   let e := 𝓟'.equivRing.trans 𝓟'.equivAwayAdjoinRoot
   obtain ⟨a, rfl⟩ := (Algebra.TensorProduct.comm _ _ _).surjective a
   obtain ⟨a, rfl⟩ := e.symm.surjective a
-  obtain ⟨a, ⟨_, m, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq
+  obtain ⟨a, ⟨-, m, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq
     (R := AdjoinRoot 𝓟'.f) (.powers (.mk _ 𝓟'.g)) a
   have hfg : IsIntegral R (AdjoinRoot.mk 𝓟'.f 𝓟'.g) := by
     have := 𝓟.monic_f.finite_adjoinRoot
@@ -333,7 +334,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
       AlgEquiv.apply_symm_apply] at this
     rw [H, pow_add, map_mul, mul_assoc, IsLocalization.mk'_spec'_mk, ← map_mul] at this
     obtain ⟨k, hk⟩ := IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_algebraMap hfg this
-    refine ⟨k + n, by convert! hk using 1; ring_nf⟩
+    exact ⟨k + n, by convert! hk using 1; ring_nf⟩
   -- We now use the key lemma `exists_derivative_mul_eq_and_isIntegral_coeff` to get a `y : B[X]`
   -- with `R`-integral coefficients such that `f' * gᵏ * a = y` in `S ⊗[R] B`.
   obtain ⟨y, hy, hRy⟩ := exists_derivative_mul_eq_and_isIntegral_coeff
@@ -369,8 +370,8 @@ private theorem TensorProduct.toIntegralClosure_bijective_of_isStandardEtale
   intro ⟨x, hx⟩
   simp only [toIntegralClosure, Subtype.ext_iff, AlgHom.coe_codRestrict, ← AlgHom.mem_range]
   refine Algebra.adjoin_le ?_ (mem_adjoin_map_integralClosure_of_isStandardEtale x hx)
-  rintro _ ⟨y, hy : IsIntegral _ _, rfl⟩
-  refine ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
+  rintro - ⟨y, hy : IsIntegral _ _, rfl⟩
+  exact ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
 
 end IsStandardEtale
 
@@ -384,7 +385,7 @@ theorem TensorProduct.toIntegralClosure_bijective_of_smooth [Algebra.Smooth R S]
       toIntegralClosure_mvPolynomial_bijective toIntegralClosure_bijective_of_isStandardEtale⟩
   choose f hfm hf using this
   refine TensorProduct.toIntegralClosure_bijective_of_isLocalizationAway (R := R)
-    (s := Set.range f) (B := B) ?_ (Localization.Away ·.1) (Set.forall_subtype_range_iff.mpr hf)
+    (s := Set.range f) (B := B) ?_ (Localization.Away ·.val) (Set.forall_subtype_range_iff.mpr hf)
   by_contra H
   obtain ⟨m, hm, e⟩ := Ideal.exists_le_maximal _ H
   exact hfm ⟨m, inferInstance⟩ (e (Ideal.subset_span (Set.mem_range_self ⟨m, inferInstance⟩)) :)

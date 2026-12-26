@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -13,11 +13,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Products
 If `C` has limits of size `w` and `J` is `w`-essentially small, then `C` has limits of shape `J`.
 
 See also the file `FinallySmall.lean` for more general results.
-
 -/
 
 public section
-
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 

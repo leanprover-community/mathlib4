@@ -19,7 +19,6 @@ The following meta-property is defined
 * `RespectsRight P Q`: `P` respects the property `Q` on the right if `P f → P (f ≫ i)` where
   `i` satisfies `Q`.
 * `Respects`: `P` respects `Q` if `P` respects `Q` both on the left and on the right.
-
 -/
 
 @[expose] public section
@@ -64,7 +63,7 @@ lemma ext (W W' : MorphismProperty C) (h : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f 
 
 @[simp]
 lemma top_apply {X Y : C} (f : X ⟶ Y) : (⊤ : MorphismProperty C) f := by
-  simp only [top_eq]
+  simp [top_eq]
 
 lemma of_eq_top {P : MorphismProperty C} (h : P = ⊤) {X Y : C} (f : X ⟶ Y) : P f := by
   simp [h]
@@ -100,11 +99,11 @@ lemma iInf_iff {ι : Type*} (W : ι → MorphismProperty C) {X Y : C} (f : X ⟶
   simp [← sInf_range]
 
 /-- The morphism property in `Cᵒᵖ` associated to a morphism property in `C` -/
-@[simp]
+@[simp, implicit_reducible]
 def op (P : MorphismProperty C) : MorphismProperty Cᵒᵖ := fun _ _ f => P f.unop
 
 /-- The morphism property in `C` associated to a morphism property in `Cᵒᵖ` -/
-@[simp]
+@[simp, implicit_reducible]
 def unop (P : MorphismProperty Cᵒᵖ) : MorphismProperty C := fun _ _ f => P f.op
 
 theorem unop_op (P : MorphismProperty C) : P.op.unop = P :=
@@ -301,9 +300,9 @@ lemma toSet_max (W₁ W₂ : MorphismProperty C) :
 
 /-- The family of morphisms indexed by `P.toSet` which corresponds
 to `P : MorphismProperty C`, see `MorphismProperty.ofHoms_homFamily`. -/
-def homFamily (f : P.toSet) : f.1.left ⟶ f.1.right := f.1.hom
+def homFamily (f : P.toSet) : f.val.left ⟶ f.val.right := f.val.hom
 
-lemma homFamily_apply (f : P.toSet) : P.homFamily f = f.1.hom := rfl
+lemma homFamily_apply (f : P.toSet) : P.homFamily f = f.val.hom := rfl
 
 @[simp]
 lemma homFamily_arrow_mk {X Y : C} (f : X ⟶ Y) (hf : P f) :
@@ -340,7 +339,7 @@ lemma ofHoms_homFamily (P : MorphismProperty C) : ofHoms P.homFamily = P := by
   constructor
   · intro hf
     rw [ofHoms_iff] at hf
-    obtain ⟨⟨f, hf⟩, ⟨_, _⟩⟩ := hf
+    obtain ⟨⟨f, hf⟩, ⟨-, -⟩⟩ := hf
     exact hf
   · intro hf
     exact ⟨(⟨f, hf⟩ : P.toSet)⟩
@@ -455,8 +454,6 @@ abbrev RespectsIso (P : MorphismProperty C) : Prop := P.Respects (isomorphisms C
 
 instance RespectsIso.inf (P Q : MorphismProperty C) [P.RespectsIso] [Q.RespectsIso] :
     (P ⊓ Q).RespectsIso where
-
-@[deprecated (since := "2026-05-04")] alias inf := RespectsIso.inf
 
 lemma RespectsIso.sInf {W : Set (MorphismProperty C)} (h : ∀ W' ∈ W, W'.RespectsIso) :
     (sInf W).RespectsIso where
@@ -693,25 +690,28 @@ theorem epimorphisms.infer_property [hf : Epi f] : (epimorphisms C) f :=
 end
 
 instance RespectsIso.monomorphisms : RespectsIso (monomorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [monomorphisms.iff]
-      intro
-      apply mono_comp
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [monomorphisms.iff]
+    intro
+    apply mono_comp
 
 instance RespectsIso.epimorphisms : RespectsIso (epimorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [epimorphisms.iff]
-      intro
-      apply epi_comp
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [epimorphisms.iff]
+    intro
+    apply epi_comp
 
 instance RespectsIso.isomorphisms : RespectsIso (isomorphisms C) := by
-  apply RespectsIso.mk <;>
-    · intro X Y Z e f
-      simp only [isomorphisms.iff]
-      intro
-      exact IsIso.comp_isIso
+  apply RespectsIso.mk
+  all_goals
+    intro X Y Z e f
+    simp only [isomorphisms.iff]
+    intro
+    exact IsIso.comp_isIso
 
 end
 

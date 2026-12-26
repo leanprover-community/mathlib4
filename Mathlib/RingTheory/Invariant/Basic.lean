@@ -6,8 +6,10 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.FieldTheory.Fixed
-public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.GroupTheory.GroupAction.OfQuotient
 public import Mathlib.RingTheory.Invariant.Defs
+
+import Mathlib.RingTheory.Ideal.GoingUp
 
 /-!
 # Invariant Extensions of Rings
@@ -57,33 +59,45 @@ section Quotient
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subring B H) where
-  smul := Quotient.lift (fun g x ↦ ⟨g • x, fun h ↦ by
-    simpa [mul_smul] using! congr(g • $(x.2 ⟨_, ‹H.Normal›.conj_mem' _ h.2 g⟩))⟩) (by
-    rintro _ a ⟨⟨⟨b⟩, hb⟩, rfl⟩
-    ext c
-    simpa [mul_smul] using! congr(a • $(c.2 ⟨b, hb⟩)))
-  one_smul b := Subtype.ext (one_smul G b.1)
-  mul_smul := Quotient.ind₂ fun _ _ _ ↦ Subtype.ext (mul_smul _ _ _)
-  smul_zero := Quotient.ind fun _ ↦ Subtype.ext (smul_zero _)
-  smul_add := Quotient.ind fun _ _ _ ↦ Subtype.ext (smul_add _ _ _)
-  smul_one := Quotient.ind fun _ ↦ Subtype.ext (smul_one _)
-  smul_mul := Quotient.ind fun _ _ _ ↦ Subtype.ext (MulSemiringAction.smul_mul _ _ _)
+  __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
+  __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
+
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subring B H) where
+  __ := (inferInstance : MulAction G (MulAction.fixedPoints H B))
+  smul_zero g := Subtype.ext (smul_zero g)
+  smul_add g x y := Subtype.ext (smul_add g x.val y.val)
+  smul_one g := Subtype.ext (smul_one g)
+  smul_mul g x y := Subtype.ext (smul_mul' g x.val y.val)
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subring B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (MulAction.fixedPoints H B))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subring B H) B where
+  smul_distrib_smul g x y := smul_mul' g ↑x y
 
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=
   inferInstanceAs (MulSemiringAction (G ⧸ H) (FixedPoints.subring B H))
 
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (MulSemiringAction G (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subalgebra A B H) B :=
+  inferInstanceAs (SMulDistribClass G (FixedPoints.subring B H) B)
+
 instance (H : Subgroup G) [H.Normal] :
     SMulCommClass (G ⧸ H) A (FixedPoints.subalgebra A B H) where
-  smul_comm := Quotient.ind fun g r h ↦ Subtype.ext (smul_comm g r h.1)
+  smul_comm := Quotient.ind fun g r h ↦ Subtype.ext (smul_comm g r h.val)
 
 instance (H : Subgroup G) [H.Normal] [Algebra.IsInvariant A B G] :
     Algebra.IsInvariant A (FixedPoints.subalgebra A B H) (G ⧸ H) where
   isInvariant x hx := by
-    obtain ⟨y, hy⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.1
+    obtain ⟨y, hy⟩ := Algebra.IsInvariant.isInvariant (A := A) (G := G) x.val
       (fun g ↦ congr($(hx g).val))
     exact ⟨y, Subtype.ext hy⟩
 
@@ -146,6 +160,9 @@ theorem isIntegral [Finite G] : Algebra.IsIntegral A B := by
     (charpoly_mem_lifts A B G b) (monic_charpoly G b)
   exact ⟨p, hp2, by rw [← eval_map, hp1, eval_charpoly]⟩
 
+instance [Finite G] [SMulCommClass G A B] : Algebra.IsIntegral (FixedPoints.subalgebra A B G) B :=
+  isIntegral (FixedPoints.subalgebra A B G) B G
+
 /-- `G` acts transitively on the prime ideals of `B` above a given prime ideal of `A`. -/
 theorem exists_smul_of_under_eq [Finite G] [SMulCommClass G A B]
     (P Q : Ideal B) [hP : P.IsPrime] [hQ : Q.IsPrime]
@@ -175,6 +192,12 @@ theorem orbit_eq_primesOver [Finite G] [SMulCommClass G A B] (P : Ideal A) (Q : 
   obtain ⟨g, hg⟩ := exists_smul_of_under_eq A B G Q R (hP.over.symm.trans h.2.over)
   exact ⟨g, hg.symm⟩
 
+variable {A B} in
+theorem mem_map_under {b : B} (hb : ∀ g : G, g • b = b) {I : Ideal B} (hbI : b ∈ I) :
+    b ∈ (I.under A).map (algebraMap A B) := by
+  obtain ⟨a, rfl⟩ := isInvariant (A := A) b hb
+  exact Ideal.mem_map_of_mem (algebraMap A B) hbI
+
 end Algebra.IsInvariant
 
 end transitivity
@@ -203,7 +226,7 @@ private theorem fixed_of_fixed1_aux1 :
     rw [Ideal.IsPrime.inf_le' inferInstance]
     rintro ⟨g, hg1, hg2⟩
     exact (Finset.mem_filter.mp hg1).2 (smul_eq_of_smul_le hg2)
-  obtain ⟨b, hbP, hbQ⟩ := IsConcreteLE.not_le_iff_exists.mp h1
+  obtain ⟨b, hbP, hbQ⟩ := not_le_iff_exists_mem_notMem.mp h1
   replace hbP : ∀ g : G, g • Q ≠ Q → b ∈ g • Q :=
     fun g hg ↦ (Finset.inf_le (Finset.mem_filter.mpr ⟨Finset.mem_univ g, hg⟩) : P ≤ g • Q) hbP
   let f := MulSemiringAction.charpoly G b
@@ -217,7 +240,7 @@ private theorem fixed_of_fixed1_aux1 :
   have hr : r.map (algebraMap B (B ⧸ Q)) = q := by
     ext n
     rw [Polynomial.coeff_map, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       Finset.mem_range_succ_iff]
     split_ifs with hn
     · rw [← Polynomial.coeff_map, hq, Polynomial.coeff_X_pow_mul]
@@ -334,7 +357,7 @@ theorem IsFractionRing.ker_stabilizerHom :
 private theorem fixed_of_fixed2 (f : Gal(L/K)) (x : L)
     (hx : ∀ g : MulAction.stabilizer G Q, IsFractionRing.stabilizerHom G P Q K L g x = x) :
     f x = x := by
-  obtain ⟨_⟩ := nonempty_fintype G
+  obtain ⟨-⟩ := nonempty_fintype G
   have : P.IsPrime := Ideal.over_def Q P ▸ Ideal.IsPrime.under A Q
   have : Algebra.IsIntegral A B := Algebra.IsInvariant.isIntegral A B G
   obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (B ⧸ Q) x
@@ -348,7 +371,7 @@ private theorem fixed_of_fixed2 (f : Gal(L/K)) (x : L)
     rw [mul_comm, Algebra.smul_def, mul_comm] at h
     rw [div_eq_div_iff hy ha, ← map_mul, ← h, map_mul, ← algebraMap_apply]
   simp only [h, map_div₀, algebraMap_apply (A ⧸ P) K L, AlgEquiv.commutes] at hx ⊢
-  simp only [← algebraMap_apply, div_left_inj' ha] at hx ⊢
+  simp only [← algebraMap_apply, div_left_inj₀ ha] at hx ⊢
   exact fixed_of_fixed1 G P Q K L f b (fun g ↦ IsFractionRing.injective (B ⧸ Q) L
     ((IsFractionRing.fieldEquivOfAlgEquiv_algebraMap K L L
       (Ideal.Quotient.stabilizerHom Q P G g) b).symm.trans (hx g)))
@@ -359,7 +382,7 @@ theorem IsFractionRing.stabilizerHom_surjective :
   let _ := MulSemiringAction.compHom L (stabilizerHom G P Q K L)
   intro f
   obtain ⟨g, hg⟩ := FixedPoints.toAlgAut_surjective (MulAction.stabilizer G Q) L
-    (AlgEquiv.ofRingEquiv (f := f) (fun x ↦ fixed_of_fixed2 G P Q K L f x x.2))
+    (AlgEquiv.ofCommutes (e := f) (fun x ↦ fixed_of_fixed2 G P Q K L f x x.property))
   exact ⟨g, by rw [AlgEquiv.ext_iff] at hg ⊢; assumption⟩
 
 /-- The stabilizer subgroup of `Q` surjects onto `Aut((B/Q)/(A/P))`. -/
@@ -426,7 +449,7 @@ lemma Ideal.Quotient.exists_algHom_fixedPoint_quotient_under
     let e := (AlgEquiv.ofInjective f hf)
     exact ⟨(e.symm.toAlgHom.comp (Subalgebra.inclusion this)).comp (σ.comp f).rangeRestrict,
       fun x ↦ congr($(e.apply_symm_apply ⟨_, _⟩).val)⟩
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   cases nonempty_fintype G
   algebraize [(algebraMap (A ⧸ P) k).comp (algebraMap A (A ⧸ P)),
@@ -492,7 +515,7 @@ variable {R S G G' : Type*} [CommRing R] [CommRing S] [Algebra R S]
 theorem map_stabilizer_of_surjective (hf_surj : Function.Surjective f) (hf_ker : H ≤ f.ker)
     (hf : ∀ g x, algebraMap R S (f g • x) = g • algebraMap R S x) :
     (stabilizer G q).map f = stabilizer G' p := by
-  replace hf_ker (h : H) : f h = 1 := hf_ker h.2
+  replace hf_ker (h : H) : f h = 1 := hf_ker h.property
   have : SMulCommClass H R S := ⟨fun h x y ↦ by simp [Algebra.smul_def, H.smul_def, ← hf, hf_ker]⟩
   apply le_antisymm
   · rintro - ⟨g, hg, rfl⟩
@@ -513,7 +536,7 @@ theorem map_inertia_of_surjective (hf_surj : Function.Surjective f) (hf_ker : H 
     (hf : ∀ g x, algebraMap R S (f g • x) = g • algebraMap R S x) :
     (q.inertia G).map f = p.inertia G' := by
   have h_stab := (map_stabilizer_of_surjective f H p q hf_surj hf_ker hf).ge
-  replace hf_ker (h : H) : f h = 1 := hf_ker h.2
+  replace hf_ker (h : H) : f h = 1 := hf_ker h.property
   have : SMulCommClass H R S := ⟨fun h x y ↦ by simp [Algebra.smul_def, H.smul_def, ← hf, hf_ker]⟩
   apply le_antisymm
   · rintro - ⟨g, hg, rfl⟩ x
@@ -521,15 +544,14 @@ theorem map_inertia_of_surjective (hf_surj : Function.Surjective f) (hf_ker : H 
   · intro g hg
     obtain ⟨g, rfl⟩ : ∃ g' : stabilizer G q, f g' = g := by
       simpa using h_stab.ge (p.inertia_le_stabilizer hg)
-    let φ : (S ⧸ q) ≃ₐ[R ⧸ p] (S ⧸ q) :=
-    { __ := Quotient.stabilizerHom q (q.under ℤ) G g
-      commutes' x := by
+    let φ : (S ⧸ q) ≃ₐ[R ⧸ p] (S ⧸ q) := .ofCommutes (Quotient.stabilizerHom q (q.under ℤ) G g)
+      fun x ↦ by
         obtain ⟨x, rfl⟩ := Quotient.mk_surjective x
         specialize hg x
         rw [Submodule.mem_toAddSubgroup, over_def q p, mem_under, map_sub, hf, ← Quotient.eq] at hg
-        simpa }
+        simpa
     obtain ⟨g', hg'⟩ := Quotient.stabilizerHom_surjective H p q φ
-    let v : stabilizer G q := ⟨g', g'.2⟩⁻¹ * g
+    let v : stabilizer G q := ⟨g', g'.property⟩⁻¹ * g
     refine ⟨v, ?_, by simp [v, hf_ker]⟩
     rw [SetLike.mem_coe, coe_mem_inertia, ← Quotient.ker_stabilizerHom q (q.under ℤ) G,
       MonoidHom.mem_ker, map_mul, map_inv, inv_mul_eq_one]

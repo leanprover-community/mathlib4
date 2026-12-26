@@ -53,9 +53,9 @@ which are not globally defined by a cubic equation valid over the entire base.
 
 ## References
 
-* [N Katz and B Mazur, *Arithmetic Moduli of Elliptic Curves*][katz_mazur]
-* [P Deligne, *Courbes Elliptiques: Formulaire (d'après J. Tate)*][deligne_formulaire]
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "katz_mazur"}[N Katz and B Mazur, _Arithmetic Moduli of Elliptic Curves_]
+* {cite "deligne_formulaire"}[P Deligne, _Courbes Elliptiques: Formulaire (d'après J. Tate)_]
+* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -453,7 +453,7 @@ section BaseChange
 variable {A : Type v} [CommRing A] (f : R →+* A)
 
 instance : (W.map f).IsElliptic := by
-  simp only [isElliptic_iff, map_Δ, W.isUnit_Δ.map]
+  simp [isElliptic_iff, W.isUnit_Δ.map]
 
 set_option linter.docPrime false in
 lemma coe_map_Δ' : (W.map f).Δ' = f W.Δ' := by

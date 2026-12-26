@@ -9,7 +9,7 @@ public import Mathlib.Combinatorics.Quiver.Path
 public import Mathlib.Combinatorics.Quiver.Push
 
 /-!
-## Symmetric quivers and arrow reversal
+# Symmetric quivers and arrow reversal
 
 This file contains constructions related to symmetric quivers:
 
@@ -90,7 +90,7 @@ instance _root_.Prefunctor.mapReverseComp
     (φ : U ⥤q V) (ψ : V ⥤q W) [φ.MapReverse] [ψ.MapReverse] :
     (φ ⋙q ψ).MapReverse where
   map_reverse' e := by
-    simp only [Prefunctor.comp_map, Prefunctor.MapReverse.map_reverse']
+    simp
 
 instance _root_.Prefunctor.mapReverseId :
     (Prefunctor.id U).MapReverse where

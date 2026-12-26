@@ -12,18 +12,18 @@ import Mathlib.Analysis.CStarAlgebra.Exponential
 import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Analysis.Complex.Liouville
 
-
 /-! # The Fuglede–Putnam–Rosenblum theorem
 
 Let `A` be a C⋆-algebra, and let `a b x : A`. The Fuglede–Putnam–Rosenblum theorem states that
 if `a` and `b` are normal and `x` intertwines `a` and `b` (i.e., `SemiconjBy x a b`, that is,
 `x * a = b * x`), then `x` also intertwines `star a` and `star b`. Fuglede's original result
-[fuglede1950] was for `a = b` (i.e., if `x` commutes with `a`, then `x` also commutes with
-`star a`), and Putnam [putnam1951] extended it to intertwining elements.
+({cite "fuglede1950"}[Fuglede 1950]) was for `a = b` (i.e., if `x`
+commutes with `a`, then `x` also commutes with `star a`), and Putnam
+({cite "putnam1951"}[Putnam 1951]) extended it to intertwining elements.
 
-Rosenblum [rosenblum1958] later gave the elementary proof formalized here using Liouville's theorem
-which proceeds as follows. Consider the map `f : ℂ → A` given by
-`z ↦ exp (z • star b) * x * exp (z • star (-a))`.
+Rosenblum ({cite "rosenblum1958"}[Rosenblum 1958]) later gave the elementary
+proof formalized here using Liouville's theorem which proceeds as follows. Consider the map
+`f : ℂ → A` given by `z ↦ exp (z • star b) * x * exp (z • star (-a))`.
 When `x` intertwines `a` and `b` (i.e., `SemiconjBy x a b`), then it also intertwines
 `exp (star z • a)` and `exp (star z • b)`. Then the map `f` can be realized as `z ↦ u * x * v` for
 fixed unitaries `u` and `v`. In fact, `u = exp (I • 2 • ℑ (z • star b))` and
@@ -34,27 +34,26 @@ Therefore `‖f z‖ = ‖x‖` for all `z`, and since `f` is clearly entire, by
 `exp (z • star b) * x = x * exp (z • star a)`. Differentiating both sides and evaluating at `z = 0`
 proves that `star b * x = x * star a`, as desired.
 
-In a follow-up paper, Cater [cater1961] proved a number of related results using similar techniques.
-We include one of these below, `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`,
-but the proof is independent of the Fuglede–Putnam–Rosenblum theorem.
+In a follow-up paper, Cater ({cite "cater1961"}[Cater 1961]) proved a
+number of related results using similar techniques. We include one of these below,
+`isStarNormal_iff_forall_exp_mul_exp_mem_unitary`, but the proof is independent of the
+Fuglede–Putnam–Rosenblum theorem.
 
 ## Main results
 
-+ `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
+* `fuglede_putnam_rosenblum`: If `a` and `b` are normal elements in a C⋆-algebra `A` which
   are interwined by `x` (i.e., `SemiconjBy x a b`, that is, `x * a = b * x`), then `star a` and
   `star b` are also intertwined by `x`.
-+ `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
+* `isStarNormal_iff_forall_exp_mul_exp_mem_unitary`: A characterization of normal elements in a
   C⋆-algebra in terms of exponentials.
 
 ## References
 
-+ [fuglede1950] Bent Fuglede, "A commutativity theorem for normal operators"
-+ [putnam1951] C. R. Putnam, "On normal operators in Hilbert space"
-+ [rosenblum1958] M. Rosenblum, "On a theorem of Fuglede and Putnam"
-+ [cater1961] S. Cater, "Observations on a paper by Rosenblum"
-
+* {cite "fuglede1950"}[B. Fuglede, _A commutativity theorem for normal operators_]
+* {cite "putnam1951"}[C. R. Putnam, _On normal operators in Hilbert space_]
+* {cite "rosenblum1958"}[M. Rosenblum, _On a theorem of Fuglede and Putnam_]
+* {cite "cater1961"}[S. Cater, _Observations on a paper by Rosenblum_]
 -/
-
 
 open NormedSpace selfAdjoint Bornology Complex
 open scoped ComplexStarModule
@@ -111,7 +110,7 @@ public lemma isStarNormal_iff_forall_exp_mul_exp_mem_unitary {a : A} :
   refine ⟨fun ha x ↦ ?_, fun ha ↦ ?_⟩
   /- If `a` is normal, then clearly `exp (x • a) * exp (- x • star a) = exp (I • x • 2 • ℑ a)`
   and the latter is clearly an exponential unitary. -/
-  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).2
+  · convert (selfAdjoint.expUnitary (x • (2 : ℝ) • ℑ a)).property
     have hcomm := star_comm_self (x := a) |>.symm.smul_left x |>.smul_right (-x)
     rw [← exp_add_of_commute hcomm]
     simp [imaginaryPart_apply_coe, smul_comm (2 : ℝ) I, smul_comm x I, smul_smul I I, smul_add x,
@@ -162,7 +161,7 @@ section NonUnital
 
 variable [NonUnitalCStarAlgebra A] {a b x : A}
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` and `b` are normal elements in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` and `b` are normal elements in a C⋆-algebra `A` which
 are interwined by `x`, then `star a` and `star b` are also intertwined by `x`. -/
 public lemma SemiconjBy.star_right (ha : IsStarNormal a) (hb : IsStarNormal b)
     (h : SemiconjBy x a b) : SemiconjBy x (star a) (star b) := by
@@ -173,13 +172,13 @@ public lemma SemiconjBy.star_right (ha : IsStarNormal a) (hb : IsStarNormal b)
 
 public alias fuglede_putnam_rosenblum := SemiconjBy.star_right
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` is a normal element in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` is a normal element in a C⋆-algebra `A` which
 commutes with `x`, then `star a` commutes with `x`. -/
 public lemma IsStarNormal.commute_star_right (ha : IsStarNormal a) (h : Commute x a) :
     Commute x (star a) :=
   h.semiconjBy.star_right ha ha
 
-/-- **Fuglede–Putnam–Rosenblum**: If `a` is a normal element in a C⋆-algebra `A` which
+/-- *Fuglede–Putnam–Rosenblum*: If `a` is a normal element in a C⋆-algebra `A` which
 commutes with `x`, then `star a` commutes with `x`. -/
 public lemma IsStarNormal.commute_star_left (ha : IsStarNormal a) (h : Commute a x) :
     Commute (star a) x :=
@@ -195,6 +194,7 @@ public lemma Set.Pairwise.commute_star_left {s : Set A}
     s.Pairwise (fun x y ↦ Commute (star x) y) :=
   fun _ hx _ hy hxy ↦ (hs' _ hx).commute_star_left (hs hx hy hxy)
 
+open scoped Pointwise in
 public lemma Set.Pairwise.commute_union_star_self_iff_of_isStarNormal {s : Set A}
     (hs : ∀ x ∈ s, IsStarNormal x) :
     (s ∪ star s).Pairwise Commute ↔ s.Pairwise Commute := by

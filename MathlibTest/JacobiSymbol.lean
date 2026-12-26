@@ -3,6 +3,9 @@ module
 public meta import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 public import Mathlib.Tactic.NormNum.Prime
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 -- TODO(kmill): remove once the mathlib ToExpr Int instance is removed
 set_option eval.pp false
 

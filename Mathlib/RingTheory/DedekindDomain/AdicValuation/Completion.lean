@@ -16,12 +16,14 @@ the completion of `K` with respect to its `v`-adic valuation, denoted `v.adicCom
 ring of integers, denoted `v.adicCompletionIntegers`.
 
 ## Main definitions
-- `IsDedekindDomain.HeightOneSpectrum.adicCompletion v` is the completion of `K` with respect
+
+* `IsDedekindDomain.HeightOneSpectrum.adicCompletion v` is the completion of `K` with respect
   to its `v`-adic valuation.
-- `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers v` is the ring of integers of
+* `IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers v` is the ring of integers of
   `v.adicCompletion`.
 
 ## Tags
+
 dedekind domain, dedekind ring, adic valuation, completion
 -/
 
@@ -111,7 +113,7 @@ theorem isUniformInducing_toCompletion :
     IsUniformInducing (toCompletion (K := K) (v := v)) := ⟨rfl⟩
 
 instance : IsUniformAddGroup (adicCompletion K v) :=
-  IsUniformInducing.isUniformAddGroup (equiv K v).toRingHom (isUniformInducing_toCompletion K v)
+  IsUniformInducing.isUniformAddGroup (equiv K v) (isUniformInducing_toCompletion K v)
 
 /-- The `v`-adic valuation on `adicCompletion K v`, transported from the completion along `equiv`.
 -/
@@ -212,7 +214,7 @@ instance : Coe (WithVal (v.valuation K)) (adicCompletion K v) where
 instance (priority := 99) : Coe K (adicCompletion K v) where
   coe k := ofCompletion (k : (v.valuation K).Completion)
 
-@[simp] lemma coe_toCompletion (k : K) :
+lemma coe_toCompletion (k : K) :
     (↑k : adicCompletion K v).toCompletion = (k : (v.valuation K).Completion) := rfl
 
 theorem extension_apply_eq_valued (y : (v.valuation K).Completion) :
@@ -388,7 +390,7 @@ instance : Algebra R (v.adicCompletionIntegers K) where
   smul r x :=
     ⟨r • (x : v.adicCompletion K), by
       rw [Algebra.smul_def]
-      refine ValuationSubring.mul_mem _ _ _ ?_ x.2
+      refine ValuationSubring.mul_mem _ _ _ ?_ x.property
       rw [algebraMap_adicCompletion]
       exact coe_algebraMap_mem _ _ v r⟩
   algebraMap :=
@@ -481,22 +483,25 @@ lemma adicCompletion.mul_nonZeroDivisor_mem_adicCompletionIntegers (v : HeightOn
 instance : FaithfulSMul (v.adicCompletionIntegers K) (v.adicCompletion K) :=
   Subsemiring.faithfulSMul _
 
-theorem adicCompletionIntegers.integers :
-    (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).Integers ↥(adicCompletionIntegers K v) where
+theorem adicCompletionIntegers.isIntegers :
+    (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).IsIntegers ↥(adicCompletionIntegers K v) where
   hom_inj := FaithfulSMul.algebraMap_injective _ _
   map_le_one := by simp [mem_adicCompletionIntegers]
   exists_of_le_one := by simp [mem_adicCompletionIntegers]
 
+@[deprecated (since := "2026-12-17")]
+alias adicCompletionIntegers.integers := adicCompletionIntegers.isIntegers
+
 variable {K v}
 
 theorem adicCompletionIntegers.isUnit_iff_valued_eq_one {a : v.adicCompletionIntegers K} :
-    IsUnit a ↔ Valued.v a.1 = 1 := by
-  simp [Valuation.Integers.isUnit_iff_valuation_eq_one (integers K v)]
+    IsUnit a ↔ Valued.v a.val = 1 := by
+  simp [Valuation.IsIntegers.isUnit_iff_valuation_eq_one (isIntegers K v)]
 
 theorem adicCompletionIntegers.mem_units_iff_valued_eq_one {a : (v.adicCompletion K)ˣ} :
-    a ∈ (v.adicCompletionIntegers K).units ↔ Valued.v a.1 = 1 := by
+    a ∈ (v.adicCompletionIntegers K).units ↔ Valued.v a.val = 1 := by
   refine ⟨fun h ↦ ?_, fun h ↦
      ⟨h.le, by simp [mem_adicCompletionIntegers, inv_le_one_iff₀, h.symm.le]⟩⟩
-  convert! isUnit_iff_valued_eq_one.1 (Submonoid.unitsEquivIsUnitSubmonoid _ ⟨_, h⟩).2
+  exact isUnit_iff_valued_eq_one.1 (Submonoid.unitsEquivIsUnitSubmonoid _ ⟨_, h⟩).property
 
 end IsDedekindDomain.HeightOneSpectrum

@@ -29,7 +29,7 @@ integral over `R`. A special case of integrally closed rings are the Dedekind do
 
 The following definitions are closely related, especially in their applications in Mathlib.
 
-A *normal domain* is a domain that is integrally closed in its field of fractions.
+A _normal domain_ is a domain that is integrally closed in its field of fractions.
 [Stacks: normal domain](https://stacks.math.columbia.edu/tag/037B#0309)
 Normal domains are the major use case of `IsIntegrallyClosed` at the time of writing, and we have
 quite a few results that can be moved wholesale to a new `NormalDomain` definition.
@@ -56,7 +56,6 @@ but we could also consider a version of `NormalDomain` that only requires the lo
 
 public section
 
-
 open scoped nonZeroDivisors Polynomial
 
 open Polynomial
@@ -66,7 +65,8 @@ open Polynomial
 abbrev IsIntegrallyClosedIn (R A : Type*) [CommRing R] [CommRing A] [Algebra R A] :=
   IsIntegralClosure R R A
 
-/-- `R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
+/--
+`R` is integrally closed if all integral elements of `Frac(R)` are also elements of `R`.
 
 This definition uses `FractionRing R` to denote `Frac(R)`. See `isIntegrallyClosed_iff`
 if you want to choose another field of fractions for `R`.
@@ -157,7 +157,7 @@ theorem integralClosure_le_iff {T : Subring A} [IsIntegrallyClosedIn T A] :
 
 theorem integralClosure_subring_le_iff {T : Subring A} [IsIntegrallyClosedIn T A] :
     (integralClosure S A).toSubring ≤ T ↔ .ofClass S ≤ T := by
-  rw [integralClosure_le_iff, Subtype.forall, IsConcreteLE.le_iff]; rfl
+  rw [integralClosure_le_iff, Subtype.forall, le_iff_mem_imp_mem]; rfl
 
 end Subring
 
@@ -260,11 +260,11 @@ theorem exists_algebraMap_eq_of_pow_mem_subalgebra {K : Type*} [CommRing K] [Alg
 
 theorem of_equiv (f : R ≃+* S) [h : IsIntegrallyClosed R] : IsIntegrallyClosed S := by
   let _ : Algebra S R := f.symm.toRingHom.toAlgebra
-  let f : S ≃ₐ[S] R := AlgEquiv.ofRingEquiv fun _ ↦ rfl
-  let g : FractionRing S ≃ₐ[S] FractionRing R := IsFractionRing.algEquivOfAlgEquiv f
+  let f' : S ≃ₐ[S] R := AlgEquiv.ofCommutes (e := f.symm) fun _ ↦ rfl
+  let g : FractionRing S ≃ₐ[S] FractionRing R := IsFractionRing.algEquivOfAlgEquiv f'
   refine (isIntegrallyClosed_iff (FractionRing S)).mpr (fun hx ↦ ?_)
   rcases (isIntegrallyClosed_iff _).mp h ((isIntegral_algEquiv g).mpr hx).tower_top with ⟨z, hz⟩
-  exact ⟨f.symm z, (IsFractionRing.algEquivOfAlgEquiv_algebraMap f.symm z).symm.trans <|
+  exact ⟨f'.symm z, (IsFractionRing.algEquivOfAlgEquiv_algebraMap f'.symm z).symm.trans <|
     (AlgEquiv.symm_apply_eq g).mpr hz⟩
 
 variable (R S K)
@@ -283,7 +283,7 @@ lemma of_isIntegrallyClosedIn
   rw [isIntegrallyClosed_iff (K := FractionRing R)]
   intro x hx
   convert! (IsIntegralClosure.isIntegral_iff (A := R)).mp (hx.map f)
-  simp [← f.toRingHom.injective.eq_iff]
+  simp [← f.injective.eq_iff]
 
 lemma _root_.IsIntegralClosure.of_isIntegralClosure_of_isIntegrallyClosedIn
     (R S T U : Type*) [CommRing R] [CommRing S] [CommRing T] [CommRing U]
@@ -344,6 +344,32 @@ theorem _root_.Associated.pow_iff [IsDomain R] [IsIntegrallyClosed R] {n : ℕ} 
     {a b : R} :
     Associated (a ^ n) (b ^ n) ↔ Associated a b := by
   simp_rw [← dvd_dvd_iff_associated, pow_dvd_pow_iff hn]
+
+variable {S} in
+/-- Let `R` be an integrally closed domain and `S` an integral extension of `R`. Then `a` divides
+`b` in `R` if and only if it does in `S`. -/
+@[simp]
+theorem algebraMap_dvd_iff [IsDomain R] [IsIntegrallyClosed R] [Algebra R S]
+    [Algebra.IsIntegral R S] [FaithfulSMul R S] {a b : R} :
+    algebraMap R S a ∣ algebraMap R S b ↔ a ∣ b := by
+  refine ⟨fun h ↦ ?_, fun h ↦ map_dvd _ h⟩
+  by_cases ha : a = 0
+  · simp_all
+  let K := FractionRing R
+  have ha' : (algebraMap R K) a ≠ 0 := IsFractionRing.to_map_eq_zero_iff.not.mpr ha
+  suffices IsIntegral R (algebraMap R K b / algebraMap R K a) by
+    obtain ⟨c, hc⟩ := IsIntegrallyClosed.isIntegral_iff.mp this
+    refine ⟨c, ?_⟩
+    apply IsFractionRing.injective R K
+    rw [map_mul, hc, mul_div_cancel₀ _ ha']
+  obtain ⟨s, hs⟩ := h
+  obtain ⟨p, hp₁, hp₂⟩ : IsIntegral R s := Algebra.IsIntegral.isIntegral s
+  refine ⟨p, hp₁, eq_zero_of_ne_zero_of_mul_left_eq_zero (pow_ne_zero p.natDegree ha') ?_⟩
+  rw [← p.scaleRoots_eval₂_mul, mul_div_cancel₀ _ (by simpa), ← aeval_def,
+    aeval_algebraMap_apply_eq_algebraMap_eval, IsFractionRing.to_map_eq_zero_iff]
+  apply FaithfulSMul.algebraMap_injective R S
+  rw [← aeval_algebraMap_apply_eq_algebraMap_eval, hs, aeval_def, p.scaleRoots_eval₂_mul,
+    hp₂, map_zero, mul_zero]
 
 variable (R)
 

@@ -11,11 +11,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Ends.Defs
 # Properties of the ends of graphs
 
 This file is meant to contain results about the ends of (locally finite connected) graphs.
-
 -/
 
 public section
-
 
 variable {V : Type} (G : SimpleGraph V)
 

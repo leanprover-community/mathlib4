@@ -5,20 +5,20 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.Geometry.Euclidean.Angle.Bisector
-public import Mathlib.Geometry.Euclidean.Angle.Sphere
 public import Mathlib.Geometry.Euclidean.Incenter.SouthPole
+public import Mathlib.Geometry.Euclidean.Incenter.Touchpoint
 public import Mathlib.Geometry.Euclidean.Triangle
+
+import Mathlib.Geometry.Euclidean.Angle.Bisector
+import Mathlib.Geometry.Euclidean.Angle.Sphere
 
 /-!
 # Angles and incenters and excenters.
 
 This file proves lemmas relating incenters and excenters of a simplex to angle bisection.
-
 -/
 
 public section
-
 
 open EuclideanGeometry Module
 open scoped Real
@@ -391,7 +391,7 @@ lemma angle_excenter_singleton_sub {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ 
       t.angle_excenter_singleton_eq_pi_sub_angle_div_two h₁₂ h₁₃ h₂₃, angle_comm]
   field
 
-/-- Auxiliary lemma for dist_nsPole_point_eq_dist_nsPole_excenter in an oriented
+/-- Auxiliary lemma for `dist_nsPole_point_eq_dist_nsPole_excenter` in an oriented
 two-dimensional space: affine independence sub-proof. -/
 private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux_indep [Fact (finrank ℝ V = 2)]
     [Module.Oriented ℝ V (Fin 2)] (signs : Finset (Fin 3)) {i₁ i₂ i₃ : Fin 3}
@@ -465,7 +465,7 @@ private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux_indep [Fact (finrank
   simp_rw [← Set.image_univ, B, A, C, ← Set.image_singleton]
   grind
 
-/-- Auxiliary lemma for dist_nsPole_point_eq_dist_nsPole_excenter in an oriented
+/-- Auxiliary lemma for `dist_nsPole_point_eq_dist_nsPole_excenter` in an oriented
 two-dimensional space. -/
 private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux [Fact (finrank ℝ V = 2)]
     [Module.Oriented ℝ V (Fin 2)] (signs : Finset (Fin 3)) {i₁ i₂ i₃ : Fin 3}
@@ -538,8 +538,8 @@ private lemma dist_nsPole_point_eq_dist_nsPole_excenter_aux [Fact (finrank ℝ V
     _ = (2 : ℤ) • ∡ B I X := by
         rw [collinear_AIX.two_zsmul_oangle_eq_right I_ne_A.symm X_ne_I]
 
-/-- The **incenter-excenter lemma**, **trillium theorem**, **trident lemma** or **north/south pole
-theorem**: given a triangle ABC, suppose an angle bisector from A through the incenter or excenter I
+/-- The *incenter-excenter lemma*, *trillium theorem*, *trident lemma* or *north/south pole
+theorem*: given a triangle ABC, suppose an angle bisector from A through the incenter or excenter I
 meets the circumcircle again at X (including the case of an external bisector at A tangent to the
 circle, in which case X = A). Then XB = XI (= XC, by applying this lemma again). -/
 lemma dist_nsPole_point_eq_dist_nsPole_excenter (signs : Finset (Fin 3)) {i₁ i₂ : Fin 3}
@@ -554,23 +554,23 @@ lemma dist_nsPole_point_eq_dist_nsPole_excenter (signs : Finset (Fin 3)) {i₁ i
   obtain ⟨i₃, h₁₃, h₂₃⟩ : ∃ i₃, i₁ ≠ i₃ ∧ i₂ ≠ i₃ := by decide +revert
   exact t'.dist_nsPole_point_eq_dist_nsPole_excenter_aux signs h₁₂ h₁₃ h₂₃
 
-/-- The **incenter-excenter lemma**, **trillium theorem**, **trident lemma** or **south pole
-theorem**: given a triangle ABC, suppose the angle bisector from A through the incenter I meets the
+/-- The *incenter-excenter lemma*, *trillium theorem*, *trident lemma* or *south pole
+theorem*: given a triangle ABC, suppose the angle bisector from A through the incenter I meets the
 circumcircle again at S. Then SB = SI (= SC, by applying this lemma again). -/
 lemma dist_southPole_point_eq_dist_southPole_incenter {i₁ i₂ : Fin 3} (h₁₂ : i₁ ≠ i₂) :
     dist (t.southPole i₁) (t.points i₂) = dist (t.southPole i₁) (t.incenter) :=
   t.dist_nsPole_point_eq_dist_nsPole_excenter ∅ h₁₂
 
-/-- The **incenter-excenter lemma**, **trillium theorem**, **trident lemma** or **south pole
-theorem**: given a triangle ABC, suppose the angle bisector from A through the excenter I opposite A
+/-- The *incenter-excenter lemma*, *trillium theorem*, *trident lemma* or *south pole
+theorem*: given a triangle ABC, suppose the angle bisector from A through the excenter I opposite A
 meets the circumcircle again at S. Then SB = SI (= SC, by applying this lemma again). -/
 lemma dist_southPole_point_eq_dist_southPole_excenter {i₁ i₂ : Fin 3} (h₁₂ : i₁ ≠ i₂) :
     dist (t.southPole i₁) (t.points i₂) = dist (t.southPole i₁) (t.excenter {i₁}) := by
   rw [← nsPole_singleton_self]
   exact t.dist_nsPole_point_eq_dist_nsPole_excenter _ h₁₂
 
-/-- The **incenter-excenter lemma**, **trillium theorem**, **trident lemma** or **north pole
-theorem**: given a triangle ABC, suppose the angle bisector from A through the excenters not
+/-- The *incenter-excenter lemma*, *trillium theorem*, *trident lemma* or *north pole
+theorem*: given a triangle ABC, suppose the angle bisector from A through the excenters not
 opposite A meets the circumcircle again at N. Then NB = NI (= NC, by applying this lemma again). -/
 lemma dist_northPole_point_eq_dist_northPole_excenter {i₁ i₂ : Fin 3} (h₁₂ : i₁ ≠ i₂) :
     dist (t.northPole i₁) (t.points i₂) = dist (t.northPole i₁) (t.excenter {i₂}) := by

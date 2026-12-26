@@ -8,7 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.EquivalencePseudoabelian
 
 /-!
-
 # The Dold-Kan correspondence
 
 The Dold-Kan correspondence states that for any abelian category `A`, there is
@@ -61,12 +60,12 @@ In `FunctorGamma.lean`, assuming that the category `C` is additive,
 we define the functor in the other direction
 `Γ₂ : Karoubi (ChainComplex C ℕ) ⥤ Karoubi (SimplicialObject C)` as the formal
 extension of a functor `Γ₀ : ChainComplex C ℕ ⥤ SimplicialObject C` which is
-defined similarly as in [*Simplicial Homotopy Theory* by Goerss-Jardine][goerss-jardine-2009].
-In `Degeneracies.lean`, we show that `PInfty` vanishes on the image of degeneracy
+defined similarly as in {cite "goerss-jardine-2009"}[_Simplicial Homotopy Theory_ by
+Goerss-Jardine]. In `Degeneracies.lean`, we show that `PInfty` vanishes on the image of degeneracy
 operators, which is one of the key properties that makes it possible to construct
 the isomorphism `N₂Γ₂ : Γ₂ ⋙ N₂ ≅ 𝟭 (Karoubi (ChainComplex C ℕ))`.
 
-The rest of the proof follows the strategy in the [original paper by Dold][dold1958]. We show
+The rest of the proof follows the strategy in the {cite "dold1958"}[original paper by Dold]. We show
 that the functor `N₂` reflects isomorphisms in `NReflectsIso.lean`: this relies on a
 decomposition of the identity of `X _⦋n⦌` using `PInfty.f n` and degeneracies obtained in
 `Decomposition.lean`. Then, in `NCompGamma.lean`, we construct a natural transformation
@@ -115,13 +114,12 @@ TODO: dualise all of this as `CosimplicialObject A ⥤ CochainComplex A ℕ`. (I
 what is the best way to do this. The exact design may be decided when it is needed.)
 
 ## References
-* [Albrecht Dold, Homology of Symmetric Products and Other Functors of Complexes][dold1958]
-* [Paul G. Goerss, John F. Jardine, Simplicial Homotopy Theory][goerss-jardine-2009]
 
+* {cite "dold1958"}[A. Dold, _Homology of Symmetric Products and Other Functors of Complexes_]
+* {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -159,7 +157,7 @@ def comparisonN : (N : SimplicialObject A ⥤ _) ≅ Idempotents.DoldKan.N :=
     _ ≅ (N ⋙ (toKaroubiEquivalence _).functor) ⋙ (toKaroubiEquivalence _).inverse :=
           Iso.refl _
     _ ≅ N₁ ⋙ (toKaroubiEquivalence _).inverse :=
-          Functor.isoWhiskerRight (N₁_iso_normalizedMooreComplex_comp_toKaroubi A).symm _
+          Functor.isoWhiskerRight (N₁IsoNormalizedMooreComplexCompToKaroubi A).symm _
     _ ≅ Idempotents.DoldKan.N := Iso.refl _
 
 /-- The Dold-Kan equivalence for abelian categories -/

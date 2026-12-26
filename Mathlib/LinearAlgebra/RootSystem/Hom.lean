@@ -6,6 +6,7 @@ Authors: Scott Carnahan
 module
 
 public import Mathlib.LinearAlgebra.RootSystem.Basic
+public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
 /-!
 # Morphisms of root pairings
@@ -13,7 +14,8 @@ public import Mathlib.LinearAlgebra.RootSystem.Basic
 This file defines morphisms of root pairings, following the definition of morphisms of root data
 given in SGA III Exp. 21 Section 6.
 
-## Main definitions:
+## Main definitions
+
 * `Hom`: A morphism of root pairings is a linear map of weight spaces, its transverse on coweight
   spaces, and a bijection on the set that indexes roots and coroots.
 * `Hom.id`: The identity morphism.
@@ -42,9 +44,9 @@ given in SGA III Exp. 21 Section 6.
   coreflection in the corresponding coroot.
 
 ## TODO
+
 * Special types of morphisms: Isogenies, weight/coweight space embeddings
 * Weyl group reimplementation?
-
 -/
 
 @[expose] public section
@@ -224,9 +226,9 @@ lemma weightHom_injective (P : RootPairing ι R M N) : Injective (weightHom P) :
 def coweightHom (P : RootPairing ι R M N) : End P →* (N →ₗ[R] N)ᵐᵒᵖ where
   toFun g := MulOpposite.op (Hom.coweightMap (P := P) (Q := P) g)
   map_mul' g h := by
-    simp only [← MulOpposite.op_mul, coweightMap_mul, Module.End.mul_eq_comp]
+    simp [← MulOpposite.op_mul, Module.End.mul_eq_comp]
   map_one' := by
-    simp only [MulOpposite.op_eq_one_iff, coweightMap_one, Module.End.one_eq_id]
+    simp [Module.End.one_eq_id]
 
 lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom P) := by
   intro f g hfg
@@ -237,7 +239,7 @@ lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom 
     rw [← f.weight_coweight_transpose, ← g.weight_coweight_transpose] at h
     have : f.weightMap = g.weightMap := by
       have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
-      refine (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
+      exact (Module.dualMap_dualMap_eq_iff R M).mp (congrArg LinearMap.dualMap
         ((LinearEquiv.eq_comp_toLinearMap_iff f.weightMap.dualMap g.weightMap.dualMap).mp h))
     exact congrFun (congrArg DFunLike.coe this) x
   · dsimp [coweightHom] at hfg
@@ -245,8 +247,8 @@ lemma coweightHom_injective (P : RootPairing ι R M N) : Injective (coweightHom 
   · dsimp [coweightHom] at hfg
     rw [MulOpposite.op_inj] at hfg
     set y := f.indexEquiv x with hy
-    have : f.coweightMap (P.coroot y) = g.coweightMap (P.coroot y) := by
-      exact congrFun (congrArg DFunLike.coe hfg) (P.coroot y)
+    have : f.coweightMap (P.coroot y) = g.coweightMap (P.coroot y) :=
+      congrFun (congrArg DFunLike.coe hfg) (P.coroot y)
     rw [coroot_coweightMap_apply, coroot_coweightMap_apply, Embedding.apply_eq_iff_eq, hy] at this
     rw [Equiv.symm_apply_apply] at this
     rw [this, Equiv.apply_symm_apply]
@@ -263,10 +265,12 @@ variable {ι₂ M₂ N₂ : Type*}
     [AddCommGroup M₂] [Module R M₂] [AddCommGroup N₂] [Module R N₂]
     (P : RootPairing ι R M N) (Q : RootPairing ι₂ R M₂ N₂)
 
-/-- An equivalence of root pairings is a morphism where the maps of weight and coweight spaces are
+/--
+An equivalence of root pairings is a morphism where the maps of weight and coweight spaces are
 bijective.
 
-See also `RootPairing.Equiv.toEndUnit`. -/
+See also `RootPairing.Equiv.toEndUnit`.
+-/
 @[ext]
 protected structure Equiv extends Hom P Q where
   bijective_weightMap : Bijective weightMap
@@ -438,7 +442,7 @@ def symm {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module R M₂] [AddCommG
     exact Eq.symm (this (f.coweightEquiv.symm n) (f.weightEquiv.symm m))
   root_weightMap := by
     ext i
-    simp only [LinearEquiv.coe_coe, comp_apply]
+    simp only [LinearEquiv.coe_toLinearMap, comp_apply]
     have := f.root_weightMap
     rw [funext_iff] at this
     specialize this (f.indexEquiv.symm i)
@@ -446,17 +450,17 @@ def symm {ι₂ M₂ N₂ : Type*} [AddCommGroup M₂] [Module R M₂] [AddCommG
     simp [← this]
   coroot_coweightMap := by
     ext i
-    simp only [LinearEquiv.coe_coe, comp_apply, Equiv.symm_symm]
+    simp only [LinearEquiv.coe_toLinearMap, comp_apply, Equiv.symm_symm]
     have := f.coroot_coweightMap
     rw [funext_iff] at this
     specialize this (f.indexEquiv i)
     simp only [comp_apply, Equiv.symm_apply_apply] at this
     simp [← this]
   bijective_weightMap := by
-    simp only [LinearEquiv.coe_coe]
+    simp only [LinearEquiv.coe_toLinearMap]
     exact LinearEquiv.bijective f.weightEquiv.symm
   bijective_coweightMap := by
-    simp only [LinearEquiv.coe_coe]
+    simp only [LinearEquiv.coe_toLinearMap]
     exact LinearEquiv.bijective f.coweightEquiv.symm
 
 @[simp]
@@ -508,7 +512,7 @@ def mk' [IsDomain R] [CharZero R] [Finite ι₂]
     let g : N ≃ₗ[R] N₂ := P.flip.toPerfPair.trans <| f.symm.dualMap.trans Q.flip.toPerfPair.symm
     suffices Q = P.map e f g by
       ext i
-      rw [LinearEquiv.coe_coe, comp_apply, ← LinearEquiv.eq_symm_apply]
+      rw [LinearEquiv.coe_toLinearMap, comp_apply, ← LinearEquiv.eq_symm_apply]
       conv_lhs => rw [this]
       rfl
     apply IsRootSystem.ext <;> ext
@@ -550,14 +554,36 @@ lemma coweightEquiv_coreflection :
 lemma weightEquiv_symm_conj_reflection :
     e.weightEquiv.symm.conj (Q.reflection (e.indexEquiv i)) = P.reflection i := by
   ext x
-  simp_rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_symm, LinearEquiv.coe_coe,
+  simp_rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_symm, LinearEquiv.coe_toLinearMap,
     ← e.weightEquiv_reflection, weightEquiv_apply, weightEquiv_symm_weightMap]
 
 lemma coweightEquiv_conj_coreflection :
     e.coweightEquiv.conj (Q.coreflection (e.indexEquiv i)) = P.coreflection i := by
   ext y
-  simp_rw [LinearEquiv.conj_apply_apply, LinearEquiv.coe_coe, e.coweightEquiv_coreflection,
+  simp_rw [LinearEquiv.conj_apply_apply, LinearEquiv.coe_toLinearMap, e.coweightEquiv_coreflection,
     Equiv.symm_apply_apply, LinearEquiv.apply_symm_apply]
+
+include e
+
+lemma isRootSystem [P.IsRootSystem] : Q.IsRootSystem where
+  span_root_eq_top := by
+    simpa [Set.range_comp, LinearMap.range_eq_top.mpr e.bijective_weightMap.surjective]
+      using congr(Submodule.span R (Set.range $(e.root_weightMap.symm)))
+  span_coroot_eq_top := by
+    simpa [Set.range_comp, LinearMap.range_eq_top.mpr e.symm.bijective_coweightMap.surjective]
+      using congr(Submodule.span R (Set.range $(e.symm.coroot_coweightMap.symm)))
+
+lemma isValuedIn (S : Type*) [CommRing S] [Algebra S R] [P.IsValuedIn S] : Q.IsValuedIn S where
+  exists_value i j := by
+    obtain ⟨i, rfl⟩ := e.indexEquiv.surjective i
+    obtain ⟨j, rfl⟩ := e.indexEquiv.surjective j
+    simpa using P.exists_value (S := S) i j
+
+lemma isReduced [P.IsReduced] : Q.IsReduced := by
+  have hinj := e.bijective_weightMap.injective
+  simpa only [isReduced_iff, LinearIndependent.pair_iff, e.indexEquiv.surjective.forall₂,
+    ← Hom.root_weightMap_apply P Q, ← map_smul, ← map_add, ← map_neg, hinj.eq_iff,
+    map_eq_zero_iff _ hinj] using ‹P.IsReduced›
 
 end Equiv
 
@@ -691,10 +717,10 @@ def reflection (P : RootPairing ι R M N) (i : ι) : Aut P where
   root_weightMap := by ext; simp
   coroot_coweightMap := by ext; simp
   bijective_weightMap := by
-    simp only [LinearEquiv.coe_coe]
+    simp only [LinearEquiv.coe_toLinearMap]
     exact LinearEquiv.bijective (P.reflection i)
   bijective_coweightMap := by
-    simp only [LinearEquiv.coe_coe]
+    simp only [LinearEquiv.coe_toLinearMap]
     exact LinearEquiv.bijective (P.coreflection i)
 
 @[simp]

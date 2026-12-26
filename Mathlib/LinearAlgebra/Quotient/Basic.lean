@@ -5,9 +5,10 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Buzzard, Yury Kudryashov
 -/
 module
 
-public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Defs
+
+import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # Quotients by submodules
@@ -22,7 +23,6 @@ public import Mathlib.LinearAlgebra.Quotient.Defs
 * `Submodule.liftQ`: lift a map `M → M₂` to a map `M ⧸ p → M₂` if the kernel is contained in `p`
 * `Submodule.mapQ`: lift a map `M → M₂` to a map `M ⧸ p → M₂ ⧸ q` if the image of `p` is contained
   in `q`
-
 -/
 
 @[expose] public section
@@ -51,7 +51,7 @@ where `P : Submodule R M`.
 def restrictScalarsEquiv [Ring S] [SMul S R] [Module S M] [IsScalarTower S R M]
     (P : Submodule R M) : (M ⧸ P.restrictScalars S) ≃ₗ[S] M ⧸ P :=
   { Quotient.congrRight fun _ _ => Iff.rfl with
-    map_add' := fun x y => Quotient.inductionOn₂' x y fun _x' _y' => rfl
+    map_add' := fun x y => Quotient.inductionOn₂ x y fun _x' _y' => rfl
     map_smul' := fun _c x => Submodule.Quotient.induction_on _ x fun _x' => rfl }
 
 @[simp]
@@ -161,7 +161,7 @@ theorem comap_map_mkQ : comap p.mkQ (map p.mkQ p') = p ⊔ p' := by simp [comap_
 
 @[simp]
 theorem map_mkQ_eq_top : map p.mkQ p' = ⊤ ↔ p ⊔ p' = ⊤ := by
-  simp only [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm, ker_mkQ]
+  simp [LinearMap.map_eq_top_iff p.range_mkQ, sup_comm]
 
 variable (q : Submodule R₂ M₂)
 
@@ -217,8 +217,8 @@ theorem comap_liftQ (f : M →ₛₗ[τ₁₂] M₂) (h) : q.comap (p.liftQ f h)
 
 theorem map_liftQ [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) (h) (q : Submodule R (M ⧸ p)) :
     q.map (p.liftQ f h) = (q.comap p.mkQ).map f :=
-  le_antisymm (by rintro _ ⟨⟨x⟩, hxq, rfl⟩; exact ⟨x, hxq, rfl⟩)
-    (by rintro _ ⟨x, hxq, rfl⟩; exact ⟨Quotient.mk x, hxq, rfl⟩)
+  le_antisymm (by rintro - ⟨⟨x⟩, hxq, rfl⟩; exact ⟨x, hxq, rfl⟩)
+    (by rintro - ⟨x, hxq, rfl⟩; exact ⟨Quotient.mk x, hxq, rfl⟩)
 
 theorem ker_liftQ (f : M →ₛₗ[τ₁₂] M₂) (h) : ker (p.liftQ f h) = (ker f).map (mkQ p) :=
   comap_liftQ _ _ _ _
@@ -244,16 +244,17 @@ section
 
 variable {p p' p''}
 
-/-- The linear map from the quotient by a smaller submodule to the quotient by a larger submodule.
+/--
+The linear map from the quotient by a smaller submodule to the quotient by a larger submodule.
 
 This is the `Submodule.Quotient` version of `Quot.Factor`
 
 When the two submodules are of the form `I ^ m • ⊤` and `I ^ n • ⊤` and `n ≤ m`,
-please refer to the dedicated version `Submodule.factorPow`. -/
+please refer to the dedicated version `Submodule.factorPow`.
+-/
 abbrev factor (H : p ≤ p') : M ⧸ p →ₗ[R] M ⧸ p' :=
   mapQ _ _ LinearMap.id H
 
-@[simp]
 theorem factor_mk (H : p ≤ p') (x : M) : factor H (mkQ p x) = mkQ p' x :=
   rfl
 
@@ -434,7 +435,7 @@ variable {R M M₂ : Type*} {x y : M} [CommRing R] [AddCommGroup M] [Module R M]
 namespace Submodule
 
 /-- Given modules `M`, `M₂` over a commutative ring, together with submodules `p ⊆ M`, `q ⊆ M₂`,
-the natural map $\{f ∈ Hom(M, M₂) | f(p) ⊆ q \} \to Hom(M/p, M₂/q)$ is linear. -/
+the natural map $`\{f ∈ Hom(M, M₂) | f(p) ⊆ q \} \to Hom(M/p, M₂/q)` is linear. -/
 def mapQLinear : compatibleMaps p q →ₗ[R] M ⧸ p →ₗ[R] M₂ ⧸ q where
   toFun f := mapQ _ _ f.val f.property
   map_add' x y := by

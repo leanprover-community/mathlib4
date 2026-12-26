@@ -15,7 +15,6 @@ public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 This file converts lean expressions representing 2-morphisms in bicategories into `Mor₂Iso`
 or `Mor` terms. The converted expressions are used in the coherence tactics and the string diagram
 widgets.
-
 -/
 
 public meta section
@@ -112,7 +111,7 @@ variable {B : Type u} [Bicategory.{w, v} B] {a b c : B}
 
 theorem structuralIso_inv {f g : a ⟶ b} (η : f ≅ g) :
     η.symm.hom = η.inv := by
-  simp only [Iso.symm_hom]
+  simp
 
 theorem structuralIsoOfExpr_comp {f g h : a ⟶ b}
     (η : f ⟶ g) (η' : f ≅ g) (ih_η : η'.hom = η)

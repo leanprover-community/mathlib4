@@ -6,7 +6,8 @@ Authors: Jireh Loreaux
 module
 
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Complete
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Infty
 
 /-! # `lp ∞ A` as a C⋆-algebra
 

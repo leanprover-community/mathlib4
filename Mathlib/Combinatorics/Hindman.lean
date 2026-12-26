@@ -35,17 +35,15 @@ partition of a `U`-large set, one of the parts is `U`-large.
 
 ## Main results
 
-- `FS_partition_regular`: the strong form of Hindman's theorem
-- `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
+* `FS_partition_regular`: the strong form of Hindman's theorem
+* `exists_FS_of_finite_cover`: the weak form of Hindman's theorem
 
 ## Tags
 
 Ramsey theory, ultrafilter
-
 -/
 
 @[expose] public section
-
 
 open Filter
 
@@ -127,7 +125,7 @@ theorem exists_idempotent_ultrafilter_le_FP {M} [Semigroup M] (a : Stream' M) :
   have h := exists_idempotent_in_compact_subsemigroup ?_ S ?_ ?_ ?_
   · rcases h with ⟨U, hU, U_idem⟩
     refine ⟨U, U_idem, ?_⟩
-    convert! Set.mem_iInter.mp hU 0
+    exact Set.mem_iInter.mp hU 0
   · exact Ultrafilter.continuous_mul_left
   · apply IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
     · intro n U hU

@@ -180,7 +180,7 @@ theorem UniqueDiffWithinAt.accPt [T2Space E] [Nontrivial E] (h : UniqueDiffWithi
     AccPt x (𝓟 s) := by
   by_contra h'
   have : Dense (Submodule.span 𝕜 (0 : Set E) : Set E) :=
-    h.1.mono <| by gcongr; exact tangentConeAt_subset_zero h'
+    h.dense_tangentConeAt.mono <| by gcongr; exact tangentConeAt_subset_zero h'
   simp [dense_iff_closure_eq] at this
 
 end Module
@@ -213,7 +213,7 @@ end TVS
 section UniqueDiff
 
 /-!
-### Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
+## Properties of `UniqueDiffWithinAt` and `UniqueDiffOn`
 
 This section is devoted to properties of the predicates `UniqueDiffWithinAt` and `UniqueDiffOn`. -/
 

@@ -18,17 +18,15 @@ generated, similarly to other finitely-generated objects in the algebra library.
 
 ## Main Definitions
 
-- `FirstOrder.Language.Substructure.FG` indicates that a substructure is finitely generated.
-- `FirstOrder.Language.Structure.FG` indicates that a structure is finitely generated.
-- `FirstOrder.Language.Substructure.CG` indicates that a substructure is countably generated.
-- `FirstOrder.Language.Structure.CG` indicates that a structure is countably generated.
-
+* `FirstOrder.Language.Substructure.FG` indicates that a substructure is finitely generated.
+* `FirstOrder.Language.Structure.FG` indicates that a structure is finitely generated.
+* `FirstOrder.Language.Substructure.CG` indicates that a substructure is countably generated.
+* `FirstOrder.Language.Structure.CG` indicates that a structure is countably generated.
 
 ## TODO
 
 Develop a more unified definition of finite generation using the theory of closure operators, or use
 this definition of finite generation to define the others.
-
 -/
 
 @[expose] public section
@@ -101,7 +99,7 @@ theorem FG.of_map_embedding {N : Type*} [L.Structure N] (f : M ↪[L] N) {s : L.
 
 set_option backward.isDefEq.respectTransparency false in
 theorem FG.of_finite {s : L.Substructure M} [h : Finite s] : s.FG :=
-  ⟨Set.Finite.toFinset h, by simp only [Finite.coe_toFinset, closure_eq]⟩
+  ⟨Set.Finite.toFinset h, by simp⟩
 
 theorem FG.finite [L.IsRelational] {S : L.Substructure M} (h : S.FG) : Finite S := by
   obtain ⟨s, rfl⟩ := h
@@ -205,7 +203,7 @@ class CG : Prop where
 variable {L M}
 
 theorem fg_def : FG L M ↔ (⊤ : L.Substructure M).FG :=
-  ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  ⟨fun h => h.out, fun h => ⟨h⟩⟩
 
 /-- An equivalent expression of `Structure.FG` in terms of `Set.Finite` instead of `Finset`. -/
 theorem fg_iff : FG L M ↔ ∃ S : Set M, S.Finite ∧ closure L S = (⊤ : L.Substructure M) := by
@@ -247,7 +245,7 @@ instance Fg.instCountable_embedding (N : Type*) [L.Structure N]
   FG.countable_embedding N h
 
 theorem FG.of_finite [Finite M] : FG L M := by
-  simp only [fg_def, Substructure.FG.of_finite]
+  simp [fg_def, Substructure.FG.of_finite]
 
 theorem FG.finite [L.IsRelational] (h : FG L M) : Finite M :=
   Finite.of_finite_univ (Substructure.FG.finite (fg_def.1 h))
@@ -256,7 +254,7 @@ theorem fg_iff_finite [L.IsRelational] : FG L M ↔ Finite M :=
   ⟨FG.finite, fun _ => FG.of_finite⟩
 
 theorem cg_def : CG L M ↔ (⊤ : L.Substructure M).CG :=
-  ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  ⟨fun h => h.out, fun h => ⟨h⟩⟩
 
 /-- An equivalent expression of `Structure.cg`. -/
 theorem cg_iff : CG L M ↔ ∃ S : Set M, S.Countable ∧ closure L S = (⊤ : L.Substructure M) := by
@@ -276,7 +274,7 @@ theorem cg_iff_countable [Countable (Σ l, L.Functions l)] : CG L M ↔ Countabl
   rw [cg_def, Substructure.cg_iff_countable, topEquiv.toEquiv.countable_iff]
 
 theorem cg_of_countable [Countable M] : CG L M := by
-  simp only [cg_def, Substructure.cg_of_countable]
+  simp [cg_def, Substructure.cg_of_countable]
 
 theorem FG.cg (h : FG L M) : CG L M :=
   cg_def.2 (fg_def.1 h).cg

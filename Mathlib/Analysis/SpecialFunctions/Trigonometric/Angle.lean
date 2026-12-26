@@ -5,11 +5,11 @@ Authors: Calle Sönne
 -/
 module
 
-public import Mathlib.Algebra.CharZero.Quotient
 public import Mathlib.Analysis.Normed.Group.AddCircle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Topology.Instances.Sign
 
+import Mathlib.Algebra.CharZero.Quotient
 import Mathlib.Algebra.Order.Ring.Interval
 
 /-!
@@ -20,7 +20,6 @@ about trigonometric functions and angles.
 -/
 
 @[expose] public section
-
 
 open Real
 
@@ -60,7 +59,7 @@ theorem coe_coeHom : (coeHom : ℝ → Angle) = ((↑) : ℝ → Angle) :=
 `induction θ using Real.Angle.induction_on`. -/
 @[elab_as_elim]
 protected theorem induction_on {p : Angle → Prop} (θ : Angle) (h : ∀ x : ℝ, p x) : p θ :=
-  Quotient.inductionOn' θ h
+  Quotient.inductionOn θ h
 
 @[simp]
 theorem coe_zero : ↑(0 : ℝ) = (0 : Angle) :=
@@ -603,7 +602,7 @@ theorem two_nsmul_toReal_eq_two_mul_add_two_pi {θ : Angle} :
     ((2 : ℕ) • θ).toReal = 2 * θ.toReal + 2 * π ↔ θ.toReal ≤ -π / 2 := by
   nth_rw 1 [← coe_toReal θ]
   rw [← coe_nsmul, two_nsmul, ← two_mul, toReal_coe_eq_self_add_two_pi_iff, Set.mem_Ioc]
-  refine
+  exact
     ⟨fun h => by linarith, fun h =>
       ⟨by linarith [pi_pos, neg_pi_lt_toReal θ], (le_div_iff₀' (zero_lt_two' ℝ)).1 h⟩⟩
 
@@ -620,7 +619,6 @@ theorem cos_toReal (θ : Angle) : Real.cos θ.toReal = cos θ := by
   conv_rhs => rw [← coe_toReal θ, cos_coe]
 
 theorem cos_nonneg_iff_abs_toReal_le_pi_div_two {θ : Angle} : 0 ≤ cos θ ↔ |θ.toReal| ≤ π / 2 := by
-  have : 0 < π / 2 := by positivity
   have := toReal_mem_Ioc θ
   rw [← cos_toReal, ← cos_abs]
   grind [cos_neg_of_pi_div_two_lt_of_lt, cos_nonneg_of_mem_Icc]
@@ -868,7 +866,6 @@ theorem two_zsmul_eq_iff_eq {a b : Real.Angle} (ha : a.sign ≠ 0) (h : a.sign =
     · exact h1
     · have : a.sign = (b + π).sign := by aesop
       rw [Real.Angle.sign_add_pi] at this
-      have := congr($this = b.sign)
       aesop
   · intro h
     aesop
@@ -945,8 +942,8 @@ lemma abs_toReal_add_eq_two_pi_sub_abs_toReal_add_abs_toReal {θ ψ : Angle} (hs
 theorem continuousAt_sign {θ : Angle} (h0 : θ ≠ 0) (hpi : θ ≠ π) : ContinuousAt sign θ :=
   (continuousAt_sign_of_ne_zero (sin_ne_zero_iff.2 ⟨h0, hpi⟩)).comp continuous_sin.continuousAt
 
-theorem _root_.ContinuousOn.angle_sign_comp {α : Type*} [TopologicalSpace α] {f : α → Angle}
-    {s : Set α} (hf : ContinuousOn f s) (hs : ∀ z ∈ s, f z ≠ 0 ∧ f z ≠ π) :
+theorem _root_.ContinuousOn.angle_sign_comp {X : Type*} [TopologicalSpace X] {f : X → Angle}
+    {s : Set X} (hf : ContinuousOn f s) (hs : ∀ z ∈ s, f z ≠ 0 ∧ f z ≠ π) :
     ContinuousOn (sign ∘ f) s := by
   refine (continuousOn_of_forall_continuousAt fun θ hθ => ?_).comp hf (Set.mapsTo_image f s)
   obtain ⟨z, hz, rfl⟩ := hθ
@@ -954,8 +951,8 @@ theorem _root_.ContinuousOn.angle_sign_comp {α : Type*} [TopologicalSpace α] {
 
 /-- Suppose a function to angles is continuous on a connected set and never takes the values `0`
 or `π` on that set. Then the values of the function on that set all have the same sign. -/
-theorem sign_eq_of_continuousOn {α : Type*} [TopologicalSpace α] {f : α → Angle} {s : Set α}
-    {x y : α} (hc : IsConnected s) (hf : ContinuousOn f s) (hs : ∀ z ∈ s, f z ≠ 0 ∧ f z ≠ π)
+theorem sign_eq_of_continuousOn {X : Type*} [TopologicalSpace X] {f : X → Angle} {s : Set X}
+    {x y : X} (hc : IsConnected s) (hf : ContinuousOn f s) (hs : ∀ z ∈ s, f z ≠ 0 ∧ f z ≠ π)
     (hx : x ∈ s) (hy : y ∈ s) : (f y).sign = (f x).sign :=
   (hc.image _ (hf.angle_sign_comp hs)).isPreconnected.subsingleton (Set.mem_image_of_mem _ hy)
     (Set.mem_image_of_mem _ hx)

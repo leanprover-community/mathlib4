@@ -29,7 +29,7 @@ variable [AddCommMonoid N] [Module R M] [Module R N] [Module A N] [IsScalarTower
 `A ⊗[R] M →ₗ[A] N` correspond to `R`-linear maps `M →ₗ[R] N` by composing with
 `M → A ⊗[R] M`, `x ↦ 1 ⊗ₜ x`. -/
 def liftBaseChangeEquiv : (M →ₗ[R] N) ≃ₗ[A] (A ⊗[R] M →ₗ[A] N) :=
-  (LinearMap.ringLmapEquivSelf _ _ _).symm.trans (AlgebraTensorModule.lift.equiv _ _ _ _ _ _)
+  (LinearMap.ringLmapEquivSelf _ _ _).symm.trans (AlgebraTensorModule.lift.equiv ..)
 
 /-- If `N` is an `A`-module, lift a linear map `M →ₗ[R] N` to `A ⊗[R] M →ₗ[A] N`. -/
 abbrev liftBaseChange (l : M →ₗ[R] N) : A ⊗[R] M →ₗ[A] N :=
@@ -60,14 +60,14 @@ lemma liftBaseChange_comp {P} [AddCommMonoid P] [Module R P] (l : M →ₗ[R] N)
 lemma range_liftBaseChange (l : M →ₗ[R] N) :
     LinearMap.range (l.liftBaseChange A) = Submodule.span A (LinearMap.range l) := by
   apply le_antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     induction x using TensorProduct.inductionOn
     · rw [LinearMap.liftBaseChange_tmul]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
     · rw [map_add]
       exact add_mem ‹_› ‹_›
   · rw [Submodule.span_le]
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     exact ⟨1 ⊗ₜ x, by simp⟩
 
 end LinearMap

@@ -17,7 +17,6 @@ the development of immersions in algebraic geometry.
 A ring homomorphism `R →+* S` is surjective on stalks if `R_p →+* S_q` is surjective for all pairs
 of primes `p = f⁻¹(q)`. We show that this property is stable under composition and base change, and
 that surjections and localizations satisfy this.
-
 -/
 
 @[expose] public section
@@ -51,7 +50,7 @@ lemma surjective_localRingHom_iff (P : Ideal S) [P.IsPrime] :
       Submonoid.coe_one, one_mul, IsLocalization.eq_iff_exists P.primeCompl] at ha
     obtain ⟨c, hc⟩ := ha
     simp only [← mul_assoc] at hc
-    exact ⟨_, _, _, c.2, t.2, hc.symm⟩
+    exact ⟨_, _, _, c.property, t.property, hc.symm⟩
   · refine fun H y ↦ Localization.ind (fun ⟨y, t, h⟩ ↦ ?_) y
     simp only
     obtain ⟨yx, ys, yc, hyc, hy, ey⟩ := H y
@@ -191,14 +190,12 @@ lemma SurjectiveOnStalks.baseChange' [Algebra R T] [Algebra R S]
       (hf.baseChange (S := T))
         -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
 
-
 -- Subsumed by `RingHom.SurjectiveOnStalks.tensorProductMap`.
 private lemma SurjectiveOnStalks.tensorProductMap_id
     {S' : Type*} [CommRing S'] [Algebra R S] [Algebra R T] [Algebra R S']
     {f : S →ₐ[R] S'} (Hf : f.SurjectiveOnStalks) :
     (Algebra.TensorProduct.map f (AlgHom.id R T)).SurjectiveOnStalks := by
-  let := f.toRingHom.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  let := f.toAlgebra
   change (Algebra.TensorProduct.map (Algebra.ofId S S') (AlgHom.id R T)).SurjectiveOnStalks
   convert_to ((Algebra.TensorProduct.cancelBaseChange R S S S' T).toAlgHom.comp
     Algebra.TensorProduct.includeRight).SurjectiveOnStalks
@@ -216,9 +213,6 @@ lemma SurjectiveOnStalks.tensorProductMap
       (Algebra.TensorProduct.comm _ _ _).toRingEquiv.surjectiveOnStalks |>.comp <|
         RingHom.SurjectiveOnStalks.tensorProductMap_id (T := S) Hg |>.comp <|
           (Algebra.TensorProduct.comm _ _ _).toRingEquiv.surjectiveOnStalks
-  simp only [AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe,
-    AlgEquiv.toRingEquiv_toRingHom, ← AlgEquiv.toAlgHom_toRingHom, ← AlgHom.comp_toRingHom]
-  congr
   ext <;> simp
 
 lemma surjectiveOnStalks_iff_of_isLocalHom [IsLocalRing S] [IsLocalHom f] :

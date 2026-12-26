@@ -43,7 +43,8 @@ cluster point in `A`, and every countable open cover of `A` admits a finite subc
 
 ## References
 
-* [Engelking, *General Topology*][engelking1989]
+* {cite "engelking1989"}[R. Engelking, _General Topology_]
+* {cite "kremsater1972sequential"}[T. P. Kremsater, _Sequential space methods_]
 -/
 
 @[expose] public section
@@ -61,6 +62,7 @@ def IsCountablyCompact (A : Set E) : Prop :=
 
 /-- A topological space is countably compact if every countably generated proper filter has a
 cluster point. -/
+@[pibase topology P000019]
 class CountablyCompactSpace (E : Type*) [TopologicalSpace E] : Prop where
   isCountablyCompact_univ : IsCountablyCompact (Set.univ : Set E)
 
@@ -193,7 +195,7 @@ only if `s` is countably compact. -/
 theorem Topology.IsInducing.isCountablyCompact_iff {f : E → F} (hf : IsInducing f) :
     IsCountablyCompact A ↔ IsCountablyCompact (f '' A) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot Fc F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ A, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ A, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 
@@ -212,14 +214,14 @@ theorem isCountablyCompact_iff_isCountablyCompact_univ :
   rw [Subtype.isCountablyCompact_iff, image_univ, Subtype.range_coe]
 
 theorem isCountablyCompact_univ_iff : IsCountablyCompact (univ : Set E) ↔ CountablyCompactSpace E :=
-  ⟨fun h => ⟨h⟩, fun h => h.1⟩
+  ⟨fun h => ⟨h⟩, fun h => h.isCountablyCompact_univ⟩
 
 theorem isCountablyCompact_iff_countablyCompactSpace :
     IsCountablyCompact A ↔ CountablyCompactSpace A :=
   isCountablyCompact_iff_isCountablyCompact_univ.trans isCountablyCompact_univ_iff
 
 /-- If a sequential space is countably compact, then it is sequentially compact. We follow the proof
-in [kremsater1972sequential]. -/
+in {cite "kremsater1972sequential"}[Kremsater 1972]. -/
 instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
     SeqCompactSpace E := by
   -- We prove by contradiction. If `E` is not sequentially compact, then there exists a sequence
@@ -238,7 +240,7 @@ instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
   -- being a cluster point.
   obtain ⟨a, ha⟩ : ∃ a ∈ A, MapClusterPt a atTop x := by
     refine isCountablyCompact_iff_seq_clusterPt.1 this _ (.of_forall fun n => ?_)
-    exact mem_iUnion_of_mem n <| subset_closure <| mem_singleton (x n)
+    exact mem_iUnion_of_mem n <| subset_closure <| mem_singleton_self (x n)
   obtain ⟨k, hk⟩ : ∃ k, ∀ n > k, a ∉ closure {x n} := by
     by_contra!
     obtain ⟨φ, hφ1, hφ2⟩ := Nat.exists_strictMono_subsequence this
@@ -279,7 +281,7 @@ theorem isSeqCompact_iff_isSeqCompact_univ : IsSeqCompact A ↔ IsSeqCompact (un
   rw [Subtype.isSeqCompact_iff, image_univ, Subtype.range_coe]
 
 theorem isSeqCompact_univ_iff : IsSeqCompact (univ : Set E) ↔ SeqCompactSpace E :=
-  ⟨fun h => ⟨h⟩, fun h => h.1⟩
+  ⟨fun h => ⟨h⟩, fun h => h.isSeqCompact_univ⟩
 
 theorem isSeqCompact_iff_seqCompactSpace : IsSeqCompact A ↔ SeqCompactSpace A :=
   isSeqCompact_iff_isSeqCompact_univ.trans isSeqCompact_univ_iff
@@ -313,11 +315,11 @@ theorem IsCountablyCompact.exists_accPt_of_infinite
   let x : ℕ → E := (↑) ∘ f
   have hx_inj : Function.Injective x := Subtype.val_injective.comp f.injective
   obtain ⟨a, haA, hac⟩ :=
-    IsCountablyCompact.seq_clusterPt hA x (Eventually.of_forall (fun n => hBA (f n).2))
+    IsCountablyCompact.seq_clusterPt hA x (Eventually.of_forall (fun n => hBA (f n).property))
   refine ⟨a, haA, accPt_iff_clusterPt.2 <| ClusterPt.mono hac <| le_inf ?_ ?_⟩
   · exact tendsto_principal.mpr <| Nat.cofinite_eq_atTop ▸
       ((Set.finite_singleton a).preimage hx_inj.injOn).compl_mem_cofinite
-  · exact tendsto_principal.mpr <| Eventually.of_forall fun n => (f n).2
+  · exact tendsto_principal.mpr <| Eventually.of_forall fun n => (f n).property
 
 /-- In a `T₁` space, a set is countably compact if and only if every infinite subset has an
 accumulation point in the set. -/
@@ -356,9 +358,6 @@ theorem IsLindelof.isCompact (hA : IsCountablyCompact A) (hl : IsLindelof A) :
 theorem LindelofSpace.compactSpace {X : Type*} [TopologicalSpace X]
     [LindelofSpace X] [h : CountablyCompactSpace X] : CompactSpace X where
   isCompact_univ := isLindelof_univ.isCompact h.isCountablyCompact_univ
-
-@[deprecated (since := "2026-05-19")]
-alias LindelofSpace.CompactSpace := LindelofSpace.compactSpace
 
 /-- In a Hereditarily Lindelöf space, a countably compact set is compact. -/
 theorem IsCountablyCompact.isCompact [HereditarilyLindelofSpace E]

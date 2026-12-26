@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Products.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Curry and uncurry, as functors.
 
@@ -40,12 +37,7 @@ variable {B : Type u₁} [Category.{v₁} B] {C : Type u₂} [Category.{v₂} C]
 def uncurry : (C ⥤ D ⥤ E) ⥤ C × D ⥤ E where
   obj F :=
     { obj := fun X => (F.obj X.1).obj X.2
-      map := fun {X} {Y} f => (F.map f.1).app X.2 ≫ (F.obj Y.1).map f.2
-      map_comp := fun f g => by
-        simp only [prod_comp_fst, prod_comp_snd, Functor.map_comp, NatTrans.comp_app,
-          Category.assoc]
-        slice_lhs 2 3 => rw [← NatTrans.naturality]
-        rw [Category.assoc] }
+      map := fun {X} {Y} f => (F.map f.1).app X.2 ≫ (F.obj Y.1).map f.2 }
   map T :=
     { app := fun X => (T.app X.1).app X.2
       naturality := fun X Y f => by
@@ -53,6 +45,8 @@ def uncurry : (C ⥤ D ⥤ E) ⥤ C × D ⥤ E where
         slice_lhs 2 3 => rw [NatTrans.naturality]
         slice_lhs 1 2 => rw [← NatTrans.comp_app, NatTrans.naturality, NatTrans.comp_app]
         rw [Category.assoc] }
+
+to_dual_for uncurry_obj_map := by simp
 
 /-- The object level part of the currying functor. (See `curry` for the functorial version.)
 -/
@@ -97,7 +91,7 @@ def currying : C ⥤ D ⥤ E ≌ C × D ⥤ E where
     (fun F ↦ NatIso.ofComponents (fun _ ↦ Iso.refl _) (by
       rintro ⟨X₁, X₂⟩ ⟨Y₁, Y₂⟩ ⟨f₁, f₂⟩
       dsimp at f₁ f₂ ⊢
-      simp only [← F.map_comp, prod_comp, Category.comp_id, Category.id_comp]))
+      simp [← F.map_comp]))
 
 /-- The equivalence of functor categories given by flipping. -/
 @[implicit_reducible, simps!]
@@ -167,7 +161,7 @@ variable {B C D E}
 lemma uncurry_obj_curry_obj (F : B × C ⥤ D) : uncurry.obj (curry.obj F) = F :=
   Functor.ext (by simp) (fun ⟨x₁, x₂⟩ ⟨y₁, y₂⟩ ⟨f₁, f₂⟩ => by
     dsimp
-    simp only [← F.map_comp, Category.id_comp, Category.comp_id, prod_comp])
+    simp [← F.map_comp])
 
 lemma curry_obj_injective {F₁ F₂ : C × D ⥤ E} (h : curry.obj F₁ = curry.obj F₂) :
     F₁ = F₂ := by
@@ -190,13 +184,13 @@ lemma uncurry_obj_curry_obj_flip_flip (F₁ : B ⥤ C) (F₂ : D ⥤ E) (G : C �
     uncurry.obj (F₂ ⋙ (F₁ ⋙ curry.obj G).flip).flip = (F₁.prod F₂) ⋙ G :=
   Functor.ext (by simp) (fun ⟨x₁, x₂⟩ ⟨y₁, y₂⟩ ⟨f₁, f₂⟩ => by
     dsimp
-    simp only [Category.id_comp, Category.comp_id, ← G.map_comp, prod_comp])
+    simp [← G.map_comp])
 
 lemma uncurry_obj_curry_obj_flip_flip' (F₁ : B ⥤ C) (F₂ : D ⥤ E) (G : C × E ⥤ H) :
     uncurry.obj (F₁ ⋙ (F₂ ⋙ (curry.obj G).flip).flip) = (F₁.prod F₂) ⋙ G :=
   Functor.ext (by simp) (fun ⟨x₁, x₂⟩ ⟨y₁, y₂⟩ ⟨f₁, f₂⟩ => by
     dsimp
-    simp only [Category.id_comp, Category.comp_id, ← G.map_comp, prod_comp])
+    simp [← G.map_comp])
 
 /-- Natural isomorphism witnessing `comp_flip_uncurry_eq`. -/
 @[implicit_reducible, simps!]

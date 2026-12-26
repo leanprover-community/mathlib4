@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel
+Authors: Kim Morrison, Julia Himmel
 -/
 module
 
@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
 This file defines (co)equalizers as special cases of (co)limits.
 
-An equalizer is the categorical generalization of the subobject ${a ∈ A | f(a) = g(a)}$ known
+An equalizer is the categorical generalization of the subobject $`{a ∈ A | f(a) = g(a)}` known
 from abelian groups or modules. It is a limit cone over the diagram formed by `f` and `g`.
 
 A coequalizer is the dual concept.
@@ -35,13 +35,14 @@ Each of these has a dual.
   equalizer of `f` and `f`.
 
 ## Implementation notes
+
 As with the other special shapes in the limits library, all the definitions here are given as
 `abbrev`s of the general statements for limits, so all the `simp` lemmas and theorems about
 general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
 -/
 
 @[expose] public section
@@ -203,6 +204,7 @@ def parallelPairObj (X Y : C) (x : WalkingParallelPair) : C :=
 variable [Category.{v} C]
 
 /-- Implementation of `parallelPair`, do not use directly. -/
+@[implicit_reducible]
 def parallelPairHom (f g : X ⟶ Y) {x y : WalkingParallelPair} (h : x ⟶ y) :
     parallelPairObj X Y x ⟶ parallelPairObj X Y y :=
   match h with
@@ -296,7 +298,7 @@ theorem parallelPairHom_app_one {X' Y' : C} (f g : X ⟶ Y) (f' g' : X' ⟶ Y') 
 
 /-- Construct a natural isomorphism between functors out of the walking parallel pair from
 its components. -/
-@[simps!, to_dual none]
+@[to_dual none, simps! (attr := to_dual none)]
 def parallelPair.ext {F G : WalkingParallelPair ⥤ C} (zero : F.obj zero ≅ G.obj zero)
     (one : F.obj one ≅ G.obj one)
     (left : F.map left ≫ one.hom = zero.hom ≫ G.map left := by cat_disch)
@@ -446,7 +448,8 @@ only asks for a proof of facts that carry any mathematical content, and allows a
 same `s` for all parts. -/]
 def Fork.IsLimit.mk' {X Y : C} {f g : X ⟶ Y} (t : Fork f g)
     (create : ∀ s : Fork f g, { l // l ≫ t.ι = s.ι ∧ ∀ {m}, m ≫ t.ι = s.ι → m = l }) : IsLimit t :=
-  Fork.IsLimit.mk t (fun s => (create s).1) (fun s => (create s).2.1) fun s _ w => (create s).2.2 w
+  Fork.IsLimit.mk t (fun s => (create s).val) (fun s => (create s).property.1)
+    fun s _ w => (create s).property.2 w
 
 /-- Noncomputably make a limit cone from the existence of unique factorizations. -/
 @[no_expose, to_dual
@@ -469,8 +472,8 @@ This is a special case of `IsColimit.homIso'`, often useful to construct adjunct
 -/]
 def Fork.IsLimit.homIso {X Y : C} {f g : X ⟶ Y} {t : Fork f g} (ht : IsLimit t) (Z : C) :
     (Z ⟶ t.pt) ≃ { h : Z ⟶ X // h ≫ f = h ≫ g } where
-  toFun k := ⟨k ≫ t.ι, by simp only [Category.assoc, t.condition]⟩
-  invFun h := (Fork.IsLimit.lift' ht _ h.prop).1
+  toFun k := ⟨k ≫ t.ι, by simp [t.condition]⟩
+  invFun h := (Fork.IsLimit.lift' ht _ h.prop).val
   left_inv _ := Fork.IsLimit.hom_ext ht (Fork.IsLimit.lift' _ _ _).prop
   right_inv _ := Subtype.ext (Fork.IsLimit.lift' ht _ _).prop
 
@@ -538,7 +541,7 @@ def Fork.mkHom {s t : Fork f g} (k : s.pt ⟶ t.pt) (w : k ≫ t.ι = s.ι) : s 
     · simp only [Fork.app_one_eq_ι_comp_left, ← Category.assoc]
       congr
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) π_comp_hom]
 theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι := by
   cases s; cases t; cases f; aesop
 
@@ -546,11 +549,24 @@ theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι 
 it suffices to give an isomorphism between the cone points
 and check that it commutes with the `ι` morphisms.
 -/
-@[simps, to_dual none] -- TODO: use `to_dual_for` instead
+@[simps]
 def Fork.ext {s t : Fork f g} (i : s.pt ≅ t.pt) (w : i.hom ≫ t.ι = s.ι := by cat_disch) :
     s ≅ t where
   hom := Fork.mkHom i.hom w
   inv := Fork.mkHom i.inv (by rw [← w, Iso.inv_hom_id_assoc])
+
+/-- To construct an isomorphism between coforks,
+it suffices to give an isomorphism between the cocone points
+and check that it commutes with the `π` morphisms.
+-/
+@[simps]
+def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
+    s ≅ t where
+  hom := Cofork.mkHom i.hom w
+  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
+
+to_dual_for Fork.ext := Cofork.ext i (by simp [← w])
+to_dual_for Cofork.ext := Fork.ext i (by simp [← w])
 
 /-- Two forks of the form `ofι` are isomorphic whenever their `ι`'s are equal. -/
 @[to_dual CoforkOfπ.ext
@@ -568,6 +584,7 @@ def Fork.isoForkOfι (c : Fork f g) : c ≅ Fork.ofι c.ι c.condition :=
 If `f, g : X ⟶ Y` and `f', g : X' ⟶ Y'` pairwise form a commutative square with isomorphisms
 `X ≅ X'` and `Y ≅ Y'`, the categories of forks are equivalent.
 -/
+@[implicit_reducible]
 def Fork.equivOfIsos {X Y : C} {f g : X ⟶ Y} {X' Y' : C}
     {f' g' : X' ⟶ Y'} (e₀ : X ≅ X') (e₁ : Y ≅ Y')
     (comm₁ : e₀.hom ≫ f' = f ≫ e₁.hom := by cat_disch)
@@ -619,22 +636,8 @@ def Fork.isLimitOfIsos {X' Y' : C} (c : Fork f g) (hc : IsLimit c)
     (comm₃ : e.hom ≫ c'.ι = c.ι ≫ e₀.hom := by cat_disch) : IsLimit c' :=
   (Fork.isLimitEquivOfIsos c c' e₀ e₁ e) hc
 
-@[reassoc (attr := simp)]
-theorem Cofork.π_comp_hom {s t : Cofork f g} (f : s ⟶ t) : s.π ≫ f.hom = t.π := by
-  cases s; cases t; cases f; aesop
-
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom := Cofork.π_comp_hom
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom_assoc := Cofork.π_comp_hom_assoc
-
-/-- To construct an isomorphism between coforks,
-it suffices to give an isomorphism between the cocone points
-and check that it commutes with the `π` morphisms.
--/
-@[simps]
-def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
-    s ≅ t where
-  hom := Cofork.mkHom i.hom w
-  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
 
 /--
 Given two coforks with isomorphic components in such a way that the natural diagrams commute, then
@@ -702,7 +705,7 @@ noncomputable abbrev equalizer.fork : Fork f g :=
 theorem equalizer.fork_ι : (equalizer.fork f g).ι = equalizer.ι f g :=
   rfl
 
-@[to_dual (attr := simp)]
+@[to_dual]
 theorem equalizer.fork_π_app_zero : (equalizer.fork f g).π.app zero = equalizer.ι f g :=
   rfl
 
@@ -859,6 +862,7 @@ variable {f g : X ⟶ Y} {Z : C} (h : Z ⟶ X)
 /--
 Given a fork `s` on morphisms `f, g : X ⟶ Y` and a pullback cone `c` on `s.ι : s.pt ⟶ X` and a
 morphism `h : Z ⟶ X`, the projection `c.snd : c.pt ⟶ Z` induces a fork on `h ≫ f` and `h ≫ g`.
+
 ```
 c.pt → Z
 |      |
@@ -976,7 +980,7 @@ variable {C} [IsSplitMono f]
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`.
 Here we build the cone, and show in `isSplitMonoEqualizes` that it is a limit cone.
 -/
-@[to_dual (attr := simps (rhsMd := default))
+@[to_dual (attr := simps (rhsMd := default), implicit_reducible)
 /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`.
 Here we build the cocone, and show in `isSplitEpiCoequalizes` that it is a colimit cocone.
 -/]
@@ -987,7 +991,6 @@ noncomputable def coneOfIsSplitMono : Fork (𝟙 Y) (retraction f ≫ f) :=
 theorem coneOfIsSplitMono_ι : (coneOfIsSplitMono f).ι = f :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`. -/
 @[to_dual /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`. -/]
 noncomputable def isSplitMonoEqualizes {X Y : C} (f : X ⟶ Y) [IsSplitMono f] :
@@ -1025,8 +1028,8 @@ def isEqualizerCompMono {c : Fork f g} (i : IsLimit c) {Z : C} (h : Y ⟶ Z) [hm
   Fork.IsLimit.mk' _ fun s =>
     let s' : Fork f g := Fork.ofι s.ι (by apply hm.right_cancellation; simp [s.condition])
     let l := Fork.IsLimit.lift' i s'.ι s'.condition
-    ⟨l.1, l.2, fun hm => by
-      apply Fork.IsLimit.hom_ext i; rw [Fork.ι_ofι] at hm; rw [hm]; exact l.2.symm⟩
+    ⟨l.val, l.property, fun hm => by
+      apply Fork.IsLimit.hom_ext i; rw [Fork.ι_ofι] at hm; rw [hm]; exact l.property.symm⟩
 
 variable (C f g)
 

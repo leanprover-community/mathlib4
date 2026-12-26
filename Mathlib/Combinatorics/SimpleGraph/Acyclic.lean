@@ -10,10 +10,9 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
 /-!
-
 # Acyclic graphs and trees
 
-This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
+This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 ## Main definitions
 
@@ -33,7 +32,8 @@ This module introduces *acyclic graphs* (a.k.a. *forests*) and *trees*.
 
 The structure of the proofs for `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree`, including
 supporting lemmas about `SimpleGraph.IsBridge`, generally follows the high-level description
-for these theorems for multigraphs from [Chou1994].
+for these theorems for multigraphs from {cite "Chou1994"}[C.-T. Chou,
+_A formal theory of undirected graphs in higher-order logic_].
 
 ## Tags
 
@@ -42,17 +42,16 @@ acyclic graphs, trees
 
 @[expose] public section
 
-
 namespace SimpleGraph
 
 open Walk
 
 variable {V V' : Type*} (G : SimpleGraph V) (G' : SimpleGraph V')
 
-/-- A graph is *acyclic* (or a *forest*) if it has no cycles. -/
+/-- A graph is _acyclic_ (or a _forest_) if it has no cycles. -/
 def IsAcyclic : Prop := ∀ ⦃v : V⦄ (c : G.Walk v v), ¬c.IsCycle
 
-/-- A *tree* is a connected acyclic graph. -/
+/-- A _tree_ is a connected acyclic graph. -/
 @[mk_iff]
 structure IsTree : Prop extends
   connected : G.Connected where
@@ -140,7 +139,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma IsAcyclic.isTree_connectedComponent (h : G.IsAcyclic) (c : G.ConnectedComponent) :
     c.toSimpleGraph.IsTree where
   connected := c.connected_toSimpleGraph
-  isAcyclic := h.comap c.toSimpleGraph_hom <| by simp [ConnectedComponent.toSimpleGraph_hom]
+  isAcyclic := h.comap c.toSimpleGraphHom <| by simp [ConnectedComponent.toSimpleGraphHom]
 
 theorem IsAcyclic.of_card_le_two (h : ENat.card V ≤ 2) : G.IsAcyclic := by
   intro v p hp
@@ -252,10 +251,10 @@ theorem isTree_iff_existsUnique_path :
   · rintro ⟨hV, h⟩
     refine ⟨Connected.mk ?_, ?_⟩
     · intro v w
-      obtain ⟨p, _⟩ := h v w
+      obtain ⟨p, -⟩ := h v w
       exact p.reachable
     · rintro v w ⟨p, hp⟩ ⟨q, hq⟩
-      simp only [ExistsUnique.unique (h v w) hp hq]
+      simp [ExistsUnique.unique (h v w) hp hq]
 
 lemma IsTree.existsUnique_path (hG : G.IsTree) : ∀ v w, ∃! p : G.Walk v w, p.IsPath :=
   (isTree_iff_existsUnique_path.1 hG).2
@@ -397,7 +396,7 @@ lemma reachable_eq_of_maximal_isAcyclic (F : SimpleGraph V)
   let s : F.ConnectedComponent := .mk _ u
   have : v ∉ s := this ∘ s.reachable_of_mem_supp rfl
   have : ∃ d ∈ p.darts, d.fst ∈ s ∧ d.snd ∉ s := p.exists_boundary_dart s rfl this
-  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, _, hu, hv⟩
+  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, -, hu, hv⟩
   have : ¬F.Reachable v' u' := mt ConnectedComponent.sound <| s.mem_supp_iff u' |>.mp hu ▸ hv
   suffices F ⊔ edge v' u' ≤ F by grind [Adj.reachable, sup_le_iff, le_iff_adj]
   refine h.le_of_ge ⟨?_, h.prop.right.sup_edge_of_not_reachable this⟩ le_sup_left
@@ -577,8 +576,7 @@ lemma IsAcyclic.dist_ne_of_adj (hG : G.IsAcyclic) {u v w : V} (hadj : G.Adj v w)
   by_cases hw : w ∈ p.support
   · rw [hG.path_concat hq hp hadj.symm hw, q.length_concat]
     exact q.length.ne_add_one.symm
-  · have hv : v ∈ q.support := hG.mem_support_of_ne_mem_support_of_adj_of_isPath hq hp
-      hadj.symm hw
+  · have hv : v ∈ q.support := hG.mem_support_of_ne_mem_support_of_adj_of_isPath hq hp hadj.symm hw
     rw [hG.path_concat hp hq hadj hv, p.length_concat]
     exact p.length.ne_add_one
 
@@ -597,8 +595,7 @@ lemma IsTree.dist_eq_dist_add_one_of_adj (hG : G.IsTree) (u : V) {v w : V} (hadj
 
 /-- The unique two-coloring of a tree that colors the given vertex with zero -/
 noncomputable def IsTree.coloringTwoOfVert (hG : G.IsTree) (u : V) : G.Coloring (Fin 2) :=
-  Coloring.mk (fun v ↦ ⟨G.dist u v % 2, Nat.mod_lt (G.dist u v) Nat.zero_lt_two⟩) <| by
-    grind [dist_eq_dist_add_one_of_adj]
+  .mk (.ofNat 2 <| G.dist u ·) <| by grind [Fin.ofNat_eq_cast, dist_eq_dist_add_one_of_adj]
 
 /-- Arbitrary coloring with two colors for a tree -/
 noncomputable def IsTree.coloringTwo (hG : G.IsTree) : G.Coloring (Fin 2) :=
@@ -610,14 +607,10 @@ lemma IsTree.isBipartite (hG : G.IsTree) : G.IsBipartite :=
 /-- The unique two-coloring of a forest that colors the given vertices with zero -/
 noncomputable def IsAcyclic.coloringTwoOfVerts (hG : G.IsAcyclic) (verts : G.ConnectedComponent → V)
     (h : ∀ C, verts C ∈ C) : G.Coloring (Fin 2) where
-  toFun v :=
-    let u := verts <| G.connectedComponentMk v
-    ⟨G.dist u v % 2, Nat.mod_lt (G.dist u v) Nat.zero_lt_two⟩
-  map_rel' := by
-    intro u v hadj
-    have := ConnectedComponent.sound hadj.reachable
+  toFun v := .ofNat 2 <| G.dist (verts <| G.connectedComponentMk v) v
+  map_rel' hadj := by
     have := hG.dist_eq_dist_add_one_of_adj_of_reachable _ hadj <| ConnectedComponent.exact <| h _
-    grind [top_adj]
+    grind [top_adj, ConnectedComponent.sound hadj.reachable]
 
 /-- Arbitrary coloring with two colors for a forest -/
 noncomputable def IsAcyclic.coloringTwo (hG : G.IsAcyclic) : G.Coloring (Fin 2) :=

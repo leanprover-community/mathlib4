@@ -16,6 +16,7 @@ public import Mathlib.Topology.Algebra.Valued.ValuedField
 # Necessary and sufficient conditions for a locally compact valued field
 
 ## Main Definitions
+
 * `totallyBounded_iff_finite_residueField`: when the valuation ring is a DVR,
   it is totally bounded iff the residue field is finite.
 
@@ -51,14 +52,14 @@ lemma norm_le_one (x : 𝒪[K]) : ‖x‖ ≤ 1 := mem_iff.mp x.prop
 @[simp]
 lemma norm_coe_unit (u : 𝒪[K]ˣ) : ‖((u : 𝒪[K]) : K)‖ = 1 := by
   simpa [← NNReal.coe_inj] using!
-    (Valuation.integer.integers (NormedField.valuation (K := K))).valuation_unit u
+    (Valuation.integer.isIntegers (NormedField.valuation (K := K))).valuation_unit u
 
 lemma norm_unit (u : 𝒪[K]ˣ) : ‖(u : 𝒪[K])‖ = 1 := by
   simp
 
 lemma isUnit_iff_norm_eq_one {u : 𝒪[K]} : IsUnit u ↔ ‖u‖ = 1 := by
   simpa [← NNReal.coe_inj] using!
-    (Valuation.integer.integers (NormedField.valuation (K := K))).isUnit_iff_valuation_eq_one
+    (Valuation.integer.isIntegers (NormedField.valuation (K := K))).isUnit_iff_valuation_eq_one
 
 lemma norm_irreducible_lt_one {ϖ : 𝒪[K]} (h : Irreducible ϖ) : ‖ϖ‖ < 1 :=
   Valuation.integer.v_irreducible_lt_one h
@@ -92,8 +93,10 @@ lemma exists_norm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖ ∧ ‖x‖ < 1 :=
   exists_norm_coe_lt_one K
 
 variable (K) in
-lemma exists_nnnorm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖₊ ∧ ‖x‖₊ < 1 :=
+lemma exists_nnNorm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖₊ ∧ ‖x‖₊ < 1 :=
   exists_norm_coe_lt_one K
+
+@[deprecated (since := "2026-10-31")] alias exists_nnnorm_lt_one := exists_nnNorm_lt_one
 
 end Valued.integer
 
@@ -139,7 +142,7 @@ lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).Ran
 
     -- TODO: make Valued.maximalIdeal abbreviations instead of def
     rw [Valued.maximalIdeal, hp.maximalIdeal_eq, ← SetLike.mem_coe,
-      (Valuation.integer.integers _).coe_span_singleton_eq_setOfPred_le_v_algebraMap]
+      (Valuation.integer.isIntegers _).coe_span_singleton_eq_setOfPred_le_v_algebraMap]
     rw [dist_comm] at hy'
     simpa [dist_eq_norm] using! hy'.le
   · intro H
@@ -187,7 +190,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
       · simp [hxy]
     · simp
     wlog! h : x ≤ 1 generalizing x y
-    · specialize this y⁻¹ x⁻¹ (inv_lt_inv' hxy) (inv_le_one_of_one_le (h.trans hxy).le)
+    · specialize this y⁻¹ x⁻¹ (inv_lt_inv hxy) (inv_le_one_of_one_le (h.trans hxy).le)
       refine (this.inv).subset ?_
       rw [Set.inv_Icc]
       intro
@@ -223,7 +226,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
   · intro w
     simp only [U]
     split_ifs with hw
-    · obtain ⟨b, hb⟩ := MonoidHom.mem_mrange.mp z.1.2
+    · obtain ⟨b, hb⟩ := MonoidHom.mem_mrange.mp z.val.property
       rw [← hb] at z0 ⊢
       simp only [← v.restrict_le_iff]
       refine Valued.isOpen_closedBall _ ?_
@@ -276,7 +279,7 @@ lemma isPrincipalIdealRing_of_compactSpace [hc : CompactSpace 𝒪[K]] :
     IsPrincipalIdealRing 𝒪[K] := by
   -- The strategy to show that we have a PIR is by contradiction,
   -- assuming that the range of the valuation is densely ordered.
-  have hi : Valuation.Integers (R := K) Valued.v 𝒪[K] := Valuation.integer.integers v
+  have hi : Valuation.IsIntegers (R := K) Valued.v 𝒪[K] := Valuation.integer.isIntegers v
   have hc : IsCompact (X := K) 𝒪[K] := isCompact_iff_compactSpace.mpr hc
   -- We can also construct that it has a locally finite order, by compactness
   -- which leads to a contradiction.
@@ -292,7 +295,7 @@ lemma isPrincipalIdealRing_of_compactSpace [hc : CompactSpace 𝒪[K]] :
 theorem _root_.Valuation.isNontrivial_iff_not_a_field {K Γ : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) :
     v.IsNontrivial ↔ IsLocalRing.maximalIdeal v.integer ≠ ⊥ := by
-  simp_rw [ne_eq, eq_bot_iff, v.isNontrivial_iff_exists_lt_one, IsConcreteLE.le_iff, Ideal.mem_bot,
+  simp_rw [ne_eq, eq_bot_iff, v.isNontrivial_iff_exists_lt_one, le_iff_mem_imp_mem, Ideal.mem_bot,
     not_forall, exists_prop, IsLocalRing.notMem_maximalIdeal.not_right,
     Valuation.Integer.not_isUnit_iff_valuation_lt_one]
   exact ⟨fun ⟨x, hx0, hx1⟩ ↦ ⟨⟨x, hx1.le⟩, by simp [Subtype.ext_iff, *]⟩,

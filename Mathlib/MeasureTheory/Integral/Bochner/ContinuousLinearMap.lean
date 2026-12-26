@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.CompleteCodomain
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
+
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
 /-!
 # Continuous linear maps composed with integration
@@ -126,7 +127,7 @@ variable [NormedSpace ℝ F] [NormedSpace 𝕜 F] [NormedSpace ℝ E]
 theorem integral_comp_comm (L : E ≃L[𝕜] F) (φ : X → E) : ∫ x, L (φ x) ∂μ = L (∫ x, φ x ∂μ) := by
   have : CompleteSpace E ↔ CompleteSpace F :=
     completeSpace_congr (e := L.toEquiv) L.isUniformEmbedding
-  obtain ⟨_, _⟩ | ⟨_, _⟩ := iff_iff_and_or_not_and_not.mp this
+  obtain ⟨_, _⟩ | ⟨-, _⟩ := iff_iff_and_or_not_and_not.mp this
   · exact L.toContinuousLinearMap.integral_comp_comm' L.antilipschitzWith _
   · simp [integral_of_not_completeSpace, *]
 
@@ -202,7 +203,7 @@ theorem fst_integral [CompleteSpace F] {f : X → E × F} (hf : Integrable f μ)
     (∫ x, f x ∂μ).1 = ∫ x, (f x).1 ∂μ := by
   by_cases hE : CompleteSpace E
   · exact ((ContinuousLinearMap.fst ℝ E F).integral_comp_comm hf).symm
-  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (β := F)
+  · have : ¬(CompleteSpace (E × F)) := fun h ↦ hE <| .fst_of_prod (X := F)
     simp [integral_of_not_completeSpace, *]
 
 theorem snd_integral [CompleteSpace E] {f : X → E × F} (hf : Integrable f μ) :
@@ -265,7 +266,7 @@ theorem integral_withDensity_eq_integral_smul {f : X → ℝ≥0} (f_meas : Meas
     · rfl
     · exact integral_nonneg fun x => NNReal.coe_nonneg _
     · refine ⟨f_meas.coe_nnreal_real.aemeasurable.aestronglyMeasurable, ?_⟩
-      simpa [withDensity_apply _ s_meas, hasFiniteIntegral_iff_enorm] using hs
+      simpa [withDensity_apply _ s_meas, hasFiniteIntegral_iff_eNorm] using hs
   · intro u u' _ u_int u'_int h h'
     change
       (∫ x : X, u x + u' x ∂μ.withDensity fun x : X => ↑(f x)) = ∫ x : X, f x • (u x + u' x) ∂μ
@@ -289,7 +290,7 @@ theorem integral_withDensity_eq_integral_smul {f : X → ℝ≥0} (f_meas : Meas
     apply integral_congr_ae
     filter_upwards [(ae_withDensity_iff f_meas.coe_nnreal_ennreal).1 huv] with x hx
     rcases eq_or_ne (f x) 0 with (h'x | h'x)
-    · simp only [h'x, zero_smul]
+    · simp [h'x]
     · rw [hx _]
       simpa only [Ne, ENNReal.coe_eq_zero] using h'x
 

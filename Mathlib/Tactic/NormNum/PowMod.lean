@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2023 Markus Himmel. All rights reserved.
+Copyright (c) 2023 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -21,7 +21,6 @@ The approach taken here is identical to (and copied from) the development in
 
 * Adapt the `norm_num` extensions for `Nat.mod` and `Int.emod` to efficiently evaluate expressions
   of the form `a ^ b % m` using `evalNatPowMod`.
-
 -/
 
 public meta section

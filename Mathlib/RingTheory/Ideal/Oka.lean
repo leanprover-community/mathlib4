@@ -14,15 +14,17 @@ This file introduces the notion of Oka predicates and standard results about the
 
 ## Main results
 
-- `Ideal.IsOka.isPrime_of_maximal_not`: if an ideal is maximal for not satisfying an Oka predicate,
+* `Ideal.IsOka.isPrime_of_maximal_not`: if an ideal is maximal for not satisfying an Oka predicate,
   then it is prime.
-- `Ideal.IsOka.forall_of_forall_prime`: if all prime ideals of a ring satisfy an Oka predicate,
+* `Ideal.IsOka.forall_of_forall_prime`: if all prime ideals of a ring satisfy an Oka predicate,
   then all its ideals also satisfy the predicate.
 
 ## References
 
-- [stacks-project]: The Stacks project, [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
-- [lam_reyes_2009]: *Oka and Ako ideal families in commutative rings*, 2009
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
+  [tag 05K7](https://stacks.math.columbia.edu/tag/05K7)
+* {cite "lam_reyes_2009"}[T. Y. Lam, M. L. Reyes,
+  _Oka and Ako ideal families in commutative rings_], 2009
 -/
 
 public section
@@ -68,10 +70,10 @@ theorem forall_of_forall_prime (hmax : ∀ I, ¬P I → ∃ I, Maximal (¬P ·) 
 
 /-- A variant of `forall_of_forall_prime` with a different spelling of the condition `hmax`. -/
 theorem forall_of_forall_prime'
-    (hchain : ∀ C ⊆ {I | ¬P I}, IsChain (· ≤ ·) C → ∀ _ ∈ C, P (sSup C) → ∃ I ∈ C, P I)
+    (hchain : ∀ C ⊆ {I | ¬P I}, IsLEChain C → ∀ _ ∈ C, P (sSup C) → ∃ I ∈ C, P I)
     (hprime : ∀ I, I.IsPrime → P I) : ∀ I, P I := by
   refine forall_of_forall_prime hP (fun I hI ↦ ?_) hprime
-  obtain ⟨M, _, hM⟩ : ∃ M, I ≤ M ∧ Maximal (¬P ·) M := by
+  obtain ⟨M, -, hM⟩ : ∃ M, I ≤ M ∧ Maximal (¬P ·) M := by
     refine zorn_le_nonempty₀ {I | ¬P I} (fun C hC₁ hC₂ J hJ ↦ ⟨sSup C, ?_, fun _ ↦ le_sSup⟩) I hI
     intro H
     obtain ⟨_, h₁, h₂⟩ := hchain C hC₁ hC₂ J hJ H

@@ -60,7 +60,7 @@ def_wanted Jacobian (C : Over (Spec (.of k))) [IsProper C.hom]
 
 namespace Jacobian
 
-/-! ## The Jacobian of `C` is an abelian variety. -/
+/-! # The Jacobian of `C` is an abelian variety. -/
 
 /-- The group scheme structure on the Jacobian of the curve `C`. -/
 instance_wanted : GrpObj (❰Jacobian❱ C)
@@ -114,7 +114,7 @@ theorem_wanted isMonHom_of_ofCurve_comp (C : Over (Spec (.of k))) [IsProper C.ho
     [GeometricallyIrreducible A.hom] (f : C ⟶ A) (hf : P ≫ f = η[A]) :
     ∀ g : ❰Jacobian❱ C ⟶ A, f = ❰ofCurve❱ P ≫ g → IsMonHom g
 
-/-! ## Base change
+/-! # Base change
 
 For a field extension `K / k`, viewed as a morphism `f : Spec K ⟶ Spec k`, the base change of
 `Jacobian C` along `f` is the Jacobian of the base change of `C`, compatibly with the group
@@ -170,7 +170,7 @@ end BaseChange
 
 end Jacobian
 
-/-! ## Rigidity
+/-! # Rigidity
 
 Rigidity is the reason `Jacobian.existsUnique_ofCurve_comp` above quantifies over plain
 morphisms rather than homomorphisms of group schemes: by

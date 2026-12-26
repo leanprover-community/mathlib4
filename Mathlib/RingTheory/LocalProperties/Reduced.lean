@@ -18,7 +18,6 @@ Let `R` be a commutative ring, `M` be a submonoid of `R`.
 
 * `isReduced_localizationPreserves` :  `M⁻¹R` is reduced if `R` is reduced.
 * `isReduced_ofLocalizationMaximal` : `R` is reduced if `Rₘ` is reduced for all maximal ideal `m`.
-
 -/
 
 public section
@@ -27,7 +26,7 @@ public section
 theorem isReduced_localizationPreserves : LocalizationPreserves fun R _ => IsReduced R := by
   introv R _ _
   constructor
-  rintro x ⟨_ | n, e⟩
+  rintro x ⟨- | n, e⟩
   · simpa using congr($e * x)
   obtain ⟨⟨y, m⟩, hx⟩ := IsLocalization.surj M x
   dsimp only at hx

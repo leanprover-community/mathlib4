@@ -224,7 +224,7 @@ abbrev IsTorsion :=
   ∀ ⦃x : M⦄, ∃ a : R⁰, a • x = 0
 
 theorem isTorsionBySet_annihilator : IsTorsionBySet R M (annihilator R M) :=
-  fun _ r ↦ Module.mem_annihilator.mp r.2 _
+  fun _ r ↦ Module.mem_annihilator.mp r.property _
 
 theorem isTorsionBy_iff_mem_annihilator {a : R} :
     IsTorsionBy R M a ↔ a ∈ annihilator R M := by
@@ -267,7 +267,7 @@ theorem mem_torsionBy_iff (x : M) : x ∈ torsionBy R M a ↔ a • x = 0 :=
 @[simp]
 theorem mem_torsionBySet_iff (x : M) : x ∈ torsionBySet R M s ↔ ∀ a : s, (a : R) • x = 0 := by
   refine ⟨fun h ⟨a, ha⟩ => mem_sInf.mp h _ (Set.mem_image_of_mem _ ha), fun h => mem_sInf.mpr ?_⟩
-  rintro _ ⟨a, ha, rfl⟩; exact h ⟨a, ha⟩
+  rintro - ⟨a, ha, rfl⟩; exact h ⟨a, ha⟩
 
 @[simp]
 theorem torsionBySet_singleton_eq : torsionBySet R M {a} = torsionBy R M a := by
@@ -329,11 +329,11 @@ variable [Semiring R] [AddCommMonoid M] [Module R M] (s : Set R) (a : R)
 
 theorem isTorsionBySet_of_subset {s t : Set R} (h : s ⊆ t)
     (ht : IsTorsionBySet R M t) : IsTorsionBySet R M s :=
-  fun m r ↦ @ht m ⟨r, h r.2⟩
+  fun m r ↦ @ht m ⟨r, h r.property⟩
 
 @[simp]
 theorem isTorsionBySet_singleton_iff : IsTorsionBySet R M {a} ↔ IsTorsionBy R M a := by
-  refine ⟨fun h x => @h _ ⟨_, Set.mem_singleton _⟩, fun h x => ?_⟩
+  refine ⟨fun h x => @h _ ⟨_, Set.mem_singleton_self _⟩, fun h x => ?_⟩
   rintro ⟨b, rfl : b = a⟩; exact @h _
 
 theorem isTorsionBySet_iff_is_torsion_by_span :
@@ -564,7 +564,6 @@ theorem IsTorsionBySet.mk_smul [I.IsTwoSided] (hM : IsTorsionBySet R M I) (b : R
     Ideal.Quotient.mk I b • x = b • x :=
   rfl
 
-@[simp]
 theorem IsTorsionBy.mk_smul [(Ideal.span {r}).IsTwoSided] (hM : IsTorsionBy R M r) (b : R) (x : M) :
     haveI := hM.hasSMul
     Ideal.Quotient.mk (Ideal.span {r}) b • x = b • x :=
@@ -580,7 +579,7 @@ instance IsTorsionBySet.isScalarTower (hM : IsTorsionBySet R M I)
     @IsScalarTower S (R ⧸ I) M _ hM.hasSMul _ :=
   -- Porting note: still needed to be fed the Module R / I M instance
   @IsScalarTower.mk S (R ⧸ I) M _ hM.hasSMul _
-    (fun b d x => Quotient.inductionOn' d fun c => (smul_assoc b c x :))
+    (fun b d x => Quotient.inductionOn d fun c => (smul_assoc b c x :))
 
 /-- If an `R`-module `M` is annihilated by a two-sided ideal `I`, then the identity is a semilinear
 map from the `R`-module `M` to the `R ⧸ I`-module `M`. -/
@@ -681,7 +680,6 @@ instance (I : Ideal R) : Module (R ⧸ I) (torsionBySet R M I) :=
   -- Porting note: times out without the (R := R)
   Module.IsTorsionBySet.module <| torsionBySet_isTorsionBySet (R := R) I
 
-@[simp]
 theorem torsionBySet.mk_smul (I : Ideal R) (b : R) (x : torsionBySet R M I) :
     Ideal.Quotient.mk I b • x = b • x :=
   rfl
@@ -698,7 +696,6 @@ instance instModuleQuotientTorsionBy (a : R) : Module (R ⧸ R ∙ a) (torsionBy
 instance (a : R) : Module (R ⧸ Ideal.span {a}) (torsionBy R M a) :=
   inferInstanceAs <| Module (R ⧸ R ∙ a) (torsionBy R M a)
 
-@[simp]
 theorem torsionBy.mk_ideal_smul (a b : R) (x : torsionBy R M a) :
     (Ideal.Quotient.mk (Ideal.span {a})) b • x = b • x :=
   rfl
@@ -713,7 +710,7 @@ instance (a : R) {S : Type*} [SMul S R] [SMul S M] [IsScalarTower S R M] [IsScal
 
 /-- Given an `R`-module `M` and an element `a` in `R`, submodules of the `a`-torsion submodule of
 `M` do not depend on whether we take scalars to be `R` or `R ⧸ R ∙ a`. -/
-def submodule_torsionBy_orderIso (a : R) :
+def submoduleTorsionByOrderIso (a : R) :
     Submodule (R ⧸ R ∙ a) (torsionBy R M a) ≃o Submodule R (torsionBy R M a) :=
   { restrictScalarsEmbedding R (R ⧸ R ∙ a) (torsionBy R M a) with
     invFun := fun p ↦
@@ -723,6 +720,9 @@ def submodule_torsionBy_orderIso (a : R) :
         smul_mem' := by rintro ⟨b⟩; exact p.smul_mem b }
     left_inv := by intro; ext; simp [restrictScalarsEmbedding]
     right_inv := by intro; ext; simp [restrictScalarsEmbedding] }
+
+@[deprecated (since := "2026-12-21")]
+alias submodule_torsionBy_orderIso := submoduleTorsionByOrderIso
 
 instance (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] (I : Ideal R) :
     Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) :=
@@ -848,9 +848,9 @@ variable [CommRing R] [AddCommGroup M] [Module R M]
 @[simp]
 theorem torsion_eq_bot : torsion R (M ⧸ torsion R M) = ⊥ :=
   eq_bot_iff.mpr fun z =>
-    Quotient.inductionOn' z fun x ⟨a, hax⟩ => by
-      rw [Quotient.mk''_eq_mk, ← Quotient.mk_smul, Quotient.mk_eq_zero] at hax
-      rw [mem_bot, Quotient.mk''_eq_mk, Quotient.mk_eq_zero]
+    Quotient.induction_on _ z fun x ⟨a, hax⟩ => by
+      rw [← Quotient.mk_smul, Quotient.mk_eq_zero] at hax
+      rw [mem_bot, Quotient.mk_eq_zero]
       obtain ⟨b, h⟩ := hax
       exact ⟨b * a, (mul_smul _ _ _).trans h⟩
 

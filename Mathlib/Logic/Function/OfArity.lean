@@ -24,10 +24,12 @@ universe u
 
 namespace Function
 
-/-- The type of `n`-ary functions `α → α → ... → β`.
+/--
+The type of `n`-ary functions `α → α → ... → β`.
 
 Note that this is not universe polymorphic, as this would require that when `n=0` we produce either
-`Unit → β` or `ULift β`. -/
+`Unit → β` or `ULift β`.
+-/
 abbrev OfArity (α β : Type u) (n : ℕ) : Type u := FromTypes (fun (_ : Fin n) => α) β
 
 @[simp]
@@ -67,8 +69,11 @@ lemma fromTypes_fin_const (α β : Type u) (n : ℕ) :
 
 /-- The definitional equality between heterogeneous functions with constant
 domain and `n`-ary functions with that domain. -/
-def fromTypes_fin_const_equiv (α β : Type u) (n : ℕ) :
+def fromTypesFinConstEquiv (α β : Type u) (n : ℕ) :
     FromTypes (fun (_ : Fin n) => α) β ≃ OfArity α β n := .refl _
+
+@[deprecated (since := "2026-12-21")]
+alias fromTypes_fin_const_equiv := fromTypesFinConstEquiv
 
 end FromTypes
 

@@ -16,11 +16,12 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.Algebraic.Pi
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests that instances do not form diamonds -/
 
-
 /-! ## Scalar action instances -/
-
 
 section SMul
 
@@ -104,8 +105,8 @@ example (R α M : Type*) [Monoid R] [Semiring α] [DistribMulAction R α] :
   with_reducible_and_instances rfl
 
 /-!
-TODO: https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813
-```lean
+TODO: {url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813`
+```lean +error
 example {α : Type*} [CommMonoid α] :
     (Units.mulAction' : MulAction αˣ αˣ) = Monoid.toMulAction _ :=
   rfl -- fails
@@ -122,7 +123,6 @@ end SMul
 
 /-! ## `Multiplicative` instances -/
 
-
 section Multiplicative
 
 example : @Monoid.toMulOneClass (Multiplicative ℕ) CommMonoid.toMonoid =
@@ -132,7 +132,6 @@ example : @Monoid.toMulOneClass (Multiplicative ℕ) CommMonoid.toMonoid =
 end Multiplicative
 
 /-! ## `Finsupp` instances -/
-
 
 section Finsupp
 
@@ -146,7 +145,7 @@ example {k : Type _} [Semiring k] [Nontrivial k] :
   simp only [SMul.ext_iff, @SMul.smul_eq_hSMul _ _ (_), funext_iff, DFunLike.ext_iff] at h
   replace h := h u (Finsupp.single 1 1) u
   classical
-  rw [comapSMul_single, Finsupp.smul_apply, smul_eq_mul, mul_one, single_eq_same, smul_eq_mul,
+  rw [comapSMul_single, smul_apply, smul_eq_mul, mul_one, single_eq_same, smul_eq_mul,
     single_eq_of_ne hu, MulZeroClass.mul_zero] at h
   exact one_ne_zero h
 
@@ -160,7 +159,7 @@ example {k : Type _} [Semiring k] [Nontrivial kˣ] :
   simp only [SMul.ext_iff, @SMul.smul_eq_hSMul _ _ (_), funext_iff, DFunLike.ext_iff] at h
   replace h := h u (Finsupp.single 1 1) u
   classical
-  rw [comapSMul_single, Finsupp.smul_apply, Units.smul_def, smul_eq_mul, mul_one, single_eq_same,
+  rw [comapSMul_single, smul_apply, Units.smul_def, smul_eq_mul, mul_one, single_eq_same,
     smul_eq_mul, single_eq_of_ne hu, MulZeroClass.mul_zero] at h
   exact one_ne_zero h
 
@@ -210,7 +209,6 @@ end Polynomial
 
 /-! ## `Subtype` instances -/
 
-
 section Subtype
 
 -- this diamond is the reason that `Fintype.toLocallyFiniteOrder` is not an instance
@@ -223,7 +221,6 @@ example {α} [Preorder α] [LocallyFiniteOrder α] [Fintype α] [DecidableLT α]
 end Subtype
 
 /-! ## `ZMod` instances -/
-
 
 section ZMod
 

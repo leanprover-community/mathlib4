@@ -17,8 +17,8 @@ cotangent space of the extended ideal `I · (T ⊗[R] S)`.
 
 ## Main definitions
 
-- `Ideal.tensorCotangentHom`: The canonical map `T ⊗[R] I/I² → (I · (T ⊗[R] S))/(I · (T ⊗[R] S))²`.
-- `Ideal.tensorCotangentEquiv`: When `T` is `R`-flat, `tensorCotangentHom` is an isomorphism.
+* `Ideal.tensorCotangentHom`: The canonical map `T ⊗[R] I/I² → (I · (T ⊗[R] S))/(I · (T ⊗[R] S))²`.
+* `Ideal.tensorCotangentEquiv`: When `T` is `R`-flat, `tensorCotangentHom` is an isomorphism.
 -/
 
 @[expose] public noncomputable section
@@ -45,10 +45,10 @@ def tensorCotangentHom :
     Cotangent.lift
       ((map (algebraMap S (T ⊗[R] S)) I).toCotangent.restrictScalars R ∘ₗ
         (Algebra.idealMap _ I).restrictScalars R) <| fun x y ↦ by
-    simp only [AlgHom.toRingHom_eq_coe, LinearMap.coe_comp, LinearMap.coe_restrictScalars,
-      Function.comp_apply, Algebra.idealMap_mul]
-    simp only [RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, LinearMap.coe_restrictScalars,
-      toCotangent_eq_zero, sq, MulMemClass.coe_mul]
+    simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply,
+      Algebra.idealMap_mul]
+    simp only [RingHom.algebraMap_toAlgebra, LinearMap.coe_restrictScalars, toCotangent_eq_zero, sq,
+      MulMemClass.coe_mul]
     exact mul_mem_mul ((Algebra.idealMap (T ⊗[R] S) I) x).property
       ((Algebra.idealMap (T ⊗[R] S) I) y).property
 
@@ -56,7 +56,7 @@ def tensorCotangentHom :
 lemma tensorCotangentHom_tmul (t : T) (x : I) :
     tensorCotangentHom R T I (t ⊗ₜ[R] I.toCotangent x) =
       t • (I.map (Algebra.TensorProduct.includeRight.toRingHom : S →+* T ⊗[R] S)).toCotangent
-        ⟨1 ⊗ₜ x, Ideal.mem_map_of_mem _ x.2⟩ := by
+        ⟨1 ⊗ₜ x, Ideal.mem_map_of_mem _ x.property⟩ := by
   rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -75,8 +75,7 @@ lemma tensorCotangentHom_surjective :
   | tmul t x =>
     use t ⊗ₜ I.toCotangent x
     apply Ideal.cotangentToQuotientSquare_injective
-    simp [-AlgHom.toRingHom_eq_coe, tensorCotangentHom_tmul, Algebra.smul_def,
-      ← Ideal.Quotient.mk_algebraMap, ← map_mul]
+    simp [tensorCotangentHom_tmul, Algebra.smul_def, ← Ideal.Quotient.mk_algebraMap, ← map_mul]
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
@@ -116,7 +115,7 @@ def tensorCotangentEquiv [Module.Flat R T] :
 lemma tensorCotangentEquiv_tmul [Module.Flat R T] (t : T) (x : I) :
     I.tensorCotangentEquiv R T (t ⊗ₜ I.toCotangent x) =
       t • (I.map (Algebra.TensorProduct.includeRight.toRingHom : S →+* T ⊗[R] S)).toCotangent
-        ⟨1 ⊗ₜ x, Ideal.mem_map_of_mem _ x.2⟩ :=
+        ⟨1 ⊗ₜ x, Ideal.mem_map_of_mem _ x.property⟩ :=
   rfl
 
 end Ideal

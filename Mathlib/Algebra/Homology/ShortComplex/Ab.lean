@@ -23,11 +23,11 @@ The names contain the prefix `ab` in order to allow similar constructions for
 other categories like `ModuleCat`.
 
 ## Main definitions
-- `ShortComplex.abHomologyIso` identifies the homology of a short complex of abelian
-  groups to an explicit quotient.
-- `ShortComplex.ab_exact_iff` expresses that a short complex of abelian groups `S`
-  is exact iff any element in the kernel of `S.g` belongs to the image of `S.f`.
 
+* `ShortComplex.abHomologyIso` identifies the homology of a short complex of abelian
+  groups to an explicit quotient.
+* `ShortComplex.ab_exact_iff` expresses that a short complex of abelian groups `S`
+  is exact iff any element in the kernel of `S.g` belongs to the image of `S.f`.
 -/
 
 @[expose] public section
@@ -52,7 +52,7 @@ def abToCycles : S.X₁ →+ AddMonoidHom.ker S.g.hom :=
 
 /-- The explicit left homology data of a short complex of abelian group that is
 given by a kernel and a quotient given by the `AddMonoidHom` API. -/
-@[simps]
+@[simps, implicit_reducible]
 def abLeftHomologyData : S.LeftHomologyData where
   K := ↧S.g.hom.ker
   H := ↧(S.g.hom.ker ⧸ S.abToCycles.range)
@@ -65,7 +65,7 @@ def abLeftHomologyData : S.LeftHomologyData where
   wπ := by
     ext (x : S.X₁)
     dsimp
-    rw [QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
+    rw [zero_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
     apply exists_apply_eq_apply
   hπ := AddCommGrpCat.cokernelIsColimit (AddCommGrpCat.ofHom S.abToCycles)
 
@@ -78,7 +78,6 @@ the abstract `S.cycles` of the homology API and the more concrete description as
 noncomputable def abCyclesIso : S.cycles ≅ ↧(AddMonoidHom.ker S.g.hom) :=
   S.abLeftHomologyData.cyclesIso
 
-set_option backward.isDefEq.respectTransparency false in
 -- This was a simp lemma until we made `AddCommGrpCat.coe_of` a simp lemma,
 -- after which the simp normal form linter complains.
 -- It was not used a simp lemma in Mathlib.
@@ -98,7 +97,6 @@ noncomputable def abHomologyIso : S.homology ≅
     ↧((AddMonoidHom.ker S.g.hom) ⧸ AddMonoidHom.range S.abToCycles) :=
   S.abLeftHomologyData.homologyIso
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma exact_iff_surjective_abToCycles :
     S.Exact ↔ Function.Surjective S.abToCycles := by
   rw [S.abLeftHomologyData.exact_iff_epi_f', abLeftHomologyData_f',
@@ -125,7 +123,7 @@ lemma ab_exact_iff_function_exact :
   · intro h
     refine ⟨h, ?_⟩
     rintro ⟨x₁, rfl⟩
-    simp only [ab_zero_apply]
+    simp
   · tauto
 
 variable {S}
@@ -137,7 +135,7 @@ lemma ab_exact_iff_range_eq_ker : S.Exact ↔ S.f.hom.range = S.g.hom.ker := by
   constructor
   · intro h
     refine le_antisymm ?_ h
-    rintro _ ⟨x₁, rfl⟩
+    rintro - ⟨x₁, rfl⟩
     rw [AddMonoidHom.mem_ker, ← ConcreteCategory.comp_apply, S.zero]
     rfl
   · intro h

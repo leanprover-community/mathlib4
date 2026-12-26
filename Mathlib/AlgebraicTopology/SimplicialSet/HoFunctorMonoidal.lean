@@ -16,7 +16,6 @@ Given `2`-truncated simplicial sets `X` and `Y`, we introduce ad operation
 `Truncated.Edge.tensor : Edge x x' → Edge y y' → Edge (x, y) (x', y')`.
 We use this in order to construct an equivalence of categories
 `(X ⊗ Y).HomotopyCategory ≌ X.HomotopyCategory × Y.HomotopyCategory`.
-
 -/
 
 @[expose] public section
@@ -238,7 +237,6 @@ def iso :
   hom_inv_id := by ext; exact functor_comp_inverse X Y
   inv_hom_id := by ext; exact inverse_comp_functor X Y
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable {X} in
 /-- The naturality of `HomotopyCategory.BinaryProduct.inverse`
 with respect to the first variable. -/
@@ -252,7 +250,6 @@ def mapHomotopyCategoryProdIdCompInverseIso (f : X ⟶ X') :
       simp
       rfl))
 
-set_option backward.isDefEq.respectTransparency.types false in
 variable {Y} in
 /-- The naturality of `HomotopyCategory.BinaryProduct.inverse`
 with respect to the second variable. -/

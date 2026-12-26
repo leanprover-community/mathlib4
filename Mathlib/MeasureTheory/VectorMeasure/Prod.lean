@@ -115,7 +115,7 @@ theorem integrable_vectorMeasure_prodMk_left [IsFiniteMeasure μ.variation]
 
 /-- The product of two vector measures when the first one has finite variation, obtained by
 integrating the measure of the fibers, as in the definition of the product of positive measures.
-*Do not use*: This is only used to instantiate the typeclass `HasProd`. Instead, use `μ.prod ν B`,
+_Do not use_: This is only used to instantiate the typeclass `HasProd`. Instead, use `μ.prod ν B`,
 which uses the typeclass instance. -/
 private noncomputable def prodOfIsFiniteMeasureLeft
     (μ : VectorMeasure X E) (ν : VectorMeasure Y F) (B : E →L[ℝ] F →L[ℝ] G)
@@ -172,7 +172,6 @@ lemma prod_eq_of_forall_apply_prod {ρ : VectorMeasure (X × Y) G} (hρ : ∀ (s
     (μ.prod ν B).map Prod.swap = ν.prod μ B.flip := by
   by_cases h : HasProd μ ν B; swap
   · simp [prod_eq_zero_of_not_hasProd, h, hasProd_flip_iff]
-  have : HasProd ν μ B.flip := h.flip
   apply (prod_eq_of_forall_apply_prod (fun s t hs ht ↦ ?_)).symm
   rw [map_apply _ measurable_swap (hs.prod ht)]
   simp
@@ -195,22 +194,22 @@ lemma prod_flip_apply_eq_integral [CompleteSpace G] [IsFiniteMeasure μ.variatio
 
 lemma variation_prod_le [CompleteSpace G] [IsFiniteMeasure μ.variation] [SFinite ν.variation] :
     (μ.prod ν B).variation ≤ ‖B‖ₑ • μ.variation.prod ν.variation := by
-  apply variation_le_of_forall_enorm_le (fun s hs ↦ ?_)
+  apply variation_le_of_forall_eNorm_le (fun s hs ↦ ?_)
   rw [prod_apply_eq_integral hs]
   simp only [smul_apply, Measure.prod_apply hs, smul_eq_mul]
-  grw [enorm_integral_le_lintegral_enorm, ContinuousLinearMap.opENorm_flip,
-    enorm_measure_le_variation]
+  grw [eNorm_integral_le_lintegral_eNorm, ContinuousLinearMap.opENorm_flip,
+    eNorm_measure_le_variation]
 
 instance [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.variation] :
     IsFiniteMeasure (μ.prod ν B).variation := by
   have : IsFiniteMeasure (‖B‖ₑ • μ.variation.prod ν.variation) := by
-    simp only [enorm_eq_nnnorm, Measure.coe_nnreal_smul]
+    simp only [eNorm_eq_nnNorm, Measure.coe_nnreal_smul]
     infer_instance
   exact isFiniteMeasure_of_le _ variation_prod_le
 
 omit [NormedSpace ℝ H] in
 lemma _root_.MeasureTheory.Integrable.prod_vectorMeasure
-    [CompleteSpace G] [IsFiniteMeasure μ.variation] [IsFiniteMeasure ν.variation]
+    [CompleteSpace G] [IsFiniteMeasure μ.variation] [SFinite ν.variation]
     {f : X × Y → H} (hf : Integrable f (μ.variation.prod ν.variation)) :
     (μ.prod ν B).Integrable f :=
   Integrable.of_measure_le_smul (by simp) variation_prod_le hf
@@ -298,14 +297,14 @@ theorem continuous_integral_integral {B : G →L[ℝ] F →L[ℝ] H} {C : H →L
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds _ (fun i ↦ zero_le) _
     (h := fun i ↦ ∫⁻ x, ‖B‖ₑ * ∫⁻ y,
       ‖i (x, y) - g (x, y)‖ₑ ∂ν.variation ∂μ.variation); swap
-  · exact fun i ↦ lintegral_mono fun x ↦ enorm_integral_le_lintegral_enorm
+  · exact fun i ↦ lintegral_mono fun x ↦ eNorm_integral_le_lintegral_eNorm
   have A (i : X × Y →₁[μ.variation.prod ν.variation] G) : Measurable fun z ↦ ‖i z - g z‖ₑ :=
-    ((Lp.stronglyMeasurable i).sub (Lp.stronglyMeasurable g)).enorm
+    ((Lp.stronglyMeasurable i).sub (Lp.stronglyMeasurable g)).eNorm
   simp_rw [lintegral_const_mul' ‖B‖ₑ _ (by simp),
     ← lintegral_prod _ (A _).aemeasurable, ← L1.ofReal_norm_sub_eq_lintegral, ofReal_norm]
   suffices Tendsto (fun i ↦ ‖B‖ₑ * ‖i - g‖ₑ) (𝓝 g) (𝓝 (‖B‖ₑ * 0)) by simpa
   apply ENNReal.Tendsto.const_mul _ (by simp)
-  rw [← tendsto_iff_enorm_sub_tendsto_zero]
+  rw [← tendsto_iff_eNorm_sub_tendsto_zero]
   exact tendsto_id
 
 /-- **Fubini's Theorem**: For integrable functions on `X × Y`,
@@ -320,7 +319,7 @@ theorem integral_prod {B : G →L[ℝ] F →L[ℝ] J} {C : J →L[ℝ] E →L[�
     (h : ∀ x y z, D x (A y z) = C (B x z) y) :
     ∫ᵛ z, f z ∂[D; μ.prod ν A] = ∫ᵛ x, (∫ᵛ y, f (x, y) ∂[B; ν]) ∂[C; μ] := by
   by_cases hI : CompleteSpace I; swap
-  · simp only [integral_of_not_completeSpace hI]
+  · simp [integral_of_not_completeSpace hI]
   revert f
   apply Integrable.induction
   · intro c s hs h2s

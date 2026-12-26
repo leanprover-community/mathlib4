@@ -17,8 +17,10 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 Let `X` and `Y` be convex subsets of topological vector spaces `E` and `F`,
 `X` being moreover compact,
 and let `f : X × Y → ℝ` be a function such that
-- for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
-- for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+
+* for all `x ∈ X`, `f(x, ⬝)` is upper semicontinuous and quasiconcave
+* for all `y ∈ Y`, `f(⬝, y)` is lower semicontinuous and quasiconvex
+
 Then `⊓ x, ⊔ y, f (x, y) = ⊔ y, ⊓ x f (x, y)`.
 
 The classical case of the theorem assumes that `f` is continuous,
@@ -27,40 +29,39 @@ The classical case of the theorem assumes that `f` is continuous,
 As a particular case, one get the von Neumann theorem where
 `f` is bilinear and `E`, `F` are finite dimensional.
 
-We follow the proof of [Komiya (1988)][Komiya-1988].
+We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## Remark on implementation
 
-  * The essential part of the proof holds for a function
+* The essential part of the proof holds for a function
   `f : X → Y → β`, where `β` is a complete dense linear order.
-  * We have written part of it for just a dense linear order,
+* We have written part of it for just a dense linear order,
 
-  * On the other hand, if the theorem holds for such `β`,
+* On the other hand, if the theorem holds for such `β`,
   it must hold for any linear order, for the reason that
   any linear order embeds into a complete dense linear order.
   Although one can construct such an embedding using the Dedekind-Mac Neille completion,
   this result does not seem to be known to Mathlib.
 
-  * When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
+* When `β` is `ℝ`, one can use `Real.toEReal` and one gets a proof for `ℝ`.
 
 ## TODO
 
-- Spell out the particular case of von Neumann theorem.
+* Spell out the particular case of von Neumann theorem.
 
-- Use the Dedekind MacNeille completion of a linear order to simplify
+* Use the Dedekind MacNeille completion of a linear order to simplify
   the statement of `DMCompletion.exists_isSaddlePointOn`.
 
 ## References
 
-- [Neumann, John von (1928).
-  ”Zur Theorie der Gesellschaftsspiele”. *Mathematische Annalen* 100 (1): 295‑320][vonNeumann-1928]
+* {cite "vonNeumann-1928"}[Neumann, John von (1928).
+  ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
 
-- [Sion, Maurice (1958).
-  ”On general minimax theorems”. *Pacific Journal of Mathematics* 8 (1): 171‑76.][Sion-1958]
+* {cite "Sion-1958"}[Sion, Maurice (1958).
+  ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
 
-- [Komiya, Hidetoshi (1988).
-  “Elementary Proof for Sion’s Minimax Theorem”. *Kodai Mathematical Journal* 11 (1).][Komiya-1988]
-
+* {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
+  “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
 open Set Filter
@@ -133,16 +134,18 @@ theorem sublevelLeft_subset_union [AddCommGroup F] [Module ℝ F]
     (b : β) (y y' : Y) (z : segment ℝ y.val y'.val) :
     sublevelLeft X f b z ⊆ sublevelLeft X f b y ∪ sublevelLeft X f b y' := fun x hx ↦ by
     simp only [Set.mem_union, mem_sublevelLeft_iff, ← inf_le_iff]
-    specialize hfx' x x.2 (f x y ⊓ f x y')
+    specialize hfx' x x.property (f x y ⊓ f x y')
     rw [convex_iff_segment_subset] at hfx'
     specialize hfx' ⟨y.prop, inf_le_left⟩ ⟨y'.prop, inf_le_right⟩ z.prop
     exact le_trans hfx'.2 hx
 
-/-- `sublevelLeft X f b z` is contained in either
+/--
+`sublevelLeft X f b z` is contained in either
 `sublevelLeft X f b y` or in `sublevelLeft X f b y'`.
 
 The hypotheses imply that `sublevelLeft X f b z` is connected,
-and that the two other are disjoint. -/
+and that the two other are disjoint.
+-/
 theorem sublevelLeft_subset_or [TopologicalSpace E] [AddCommGroup E]
     [IsTopologicalAddGroup E] [Module ℝ E] [ContinuousSMul ℝ E]
     [AddCommGroup F] [Module ℝ F]
@@ -242,7 +245,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     {y1 : F} (hy1 : y1 ∈ Y) {y2 : F} (hy2 : y2 ∈ Y) {t : β}
     (ht : ∀ x ∈ X, t < f x y1 ⊔ f x y2) :
     ∃ y0 ∈ Y, ∀ x ∈ X, t < f x y0 := by
-  by_contra! hinfi_le
+  by_contra! hiInf_le
   obtain ⟨a, ha, ha'⟩ := (hfy y1 hy1).sup (hfy y2 hy2) |>.exists_isMinOn ne_X kX
   obtain ⟨t', htt', ht'⟩ := exists_between (ht a ha)
   lift y1 to Y using hy1
@@ -256,12 +259,13 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
   have mem_J2_iff (z : segment ℝ (y1 : F) y2) :
       z ∈ J2 ↔ sublevelLeft X f t z ⊆ sublevelLeft X f t' y2 := by
     simp [J2, setOfPred_sublevelLeft_subset, φ, Homeomorph.setCongr]
-  have h_mem_Y (z : segment ℝ (y1 : F) y2) : (z : F) ∈ Y := cY.segment_subset y1.2 y2.2 z.prop
+  have h_mem_Y (z : segment ℝ (y1 : F) y2) : (z : F) ∈ Y :=
+    cY.segment_subset y1.property y2.property z.prop
   have hJ1J2 : J1 ∩ J2 = ∅ := by
     rw [Set.eq_empty_iff_forall_notMem]
     simp only [mem_inter_iff, mem_J1_iff, mem_J2_iff]
     intro z ⟨hz1, hz2⟩
-    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hinfi_le).not_subset_empty
+    apply (nonempty_sublevelLeft ne_X kX hfy ⟨z, h_mem_Y z⟩ hiInf_le).not_subset_empty
     simpa using Set.disjoint_of_subset hz1 hz2 (disjoint_sublevelLeft ha' ht')
   have hJ1_union_J2 : J1 ∪ J2 = segment ℝ (y1 : F) y2 := by
     refine subset_antisymm (by simp) fun z hz ↦ ?_
@@ -275,11 +279,11 @@ public theorem exists_lt_iInf_of_lt_iInf_of_sup
     simpa [← Topology.IsInducing.subtypeVal.isPreconnected_image] using
       (convex_segment (y1 : F) y2).isPreconnected
   have hJ1 : IsClosed J1 := isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
-    cY hfx hfx' a t t' y1 y2 ha' hinfi_le ht' htt'
+    cY hfx hfx' a t t' y1 y2 ha' hiInf_le ht' htt'
   have hJ2 : IsClosed J2 := by
     simp only [sup_comm (f _ y1)] at ha' ht'
     simpa [J2, sup_comm] using isClosed_setOfPred_sublevelLeft_subset ne_X kX hfy hfy'
-      cY hfx hfx' a t t' y2 y1 ha' hinfi_le ht' htt'
+      cY hfx hfx' a t t' y2 y1 ha' hiInf_le ht' htt'
   have h_univ : univ ⊆ J1 ∪ J2 :=
     image_subset_image_iff Subtype.val_injective |>.mp <| by simp [hJ1_union_J2]
   have h_inter : univ ∩ (J1 ∩ J2) = ∅ := by simp [hJ1J2]
@@ -302,7 +306,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
     generalizing X with
   | empty => simpa using ht _ ne_X.choose_spec
   | @insert b s _ hs hrec =>  -- insert case
-    have hb : (b ∈ Y) := hsY (mem_insert b s)
+    have hb : (b ∈ Y) := hsY (mem_insert_self b s)
     let X' := X ∩ (fun x ↦ f x b) ⁻¹' Iic t
     rcases Set.eq_empty_or_nonempty X' with X'_e | X'_ne
     · -- When `X'` is empty, we may set `y0 := b`
@@ -319,11 +323,11 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
       (fun x hx' ↦ hfx' x (hX'X hx'))
       cX'
     have ht_lt : ∀ x ∈ X', ∃ y ∈ s, t < f x y := by
-        /- otherwise, if  infi x ∈ X', supr y ∈ s f x y ≤ t
-          then for every t' > t, there is x ∈ X' such that supr y ∈ s f x y ≤ t',
-          since x ∈ X' and t ≤ t', we have supr y ∈ insert b s f x y  ≤ t',
-          hence infi x ∈ X, supr y ∈ insert b s, f x y ≤ t',
-          so that infi x ∈ X, supr y ∈ insert b s, f x y ≤ t. -/
+        /- otherwise, if  ⨅ x ∈ X', ⨆ y ∈ s, f x y ≤ t
+          then for every t' > t, there is x ∈ X' such that ⨆ y ∈ s, f x y ≤ t',
+          since x ∈ X' and t ≤ t', we have ⨆ y ∈ insert b s, f x y  ≤ t',
+          hence ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t',
+          so that ⨅ x ∈ X, ⨆ y ∈ insert b s, f x y ≤ t. -/
       intro x hx
       obtain ⟨y, hy, h⟩ := ht x hx.1
       rcases hy with rfl | hy
@@ -349,9 +353,9 @@ public theorem minimax
   apply le_antisymm
   -- the obvious inequality
   · rw [le_isGLB_iff hinf_sup, mem_lowerBounds]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     rw [isLUB_le_iff hsup_inf, mem_upperBounds]
-    rintro _ ⟨y, hy, rfl⟩
+    rintro - ⟨y, hy, rfl⟩
     trans f x y
     · exact (hinf_x y hy).1 ⟨x, hx, rfl⟩
     · exact (hsup_y x hx).1 ⟨y, hy, rfl⟩
@@ -455,7 +459,7 @@ public theorem minimax' : (⨅ x ∈ X, ⨆ y ∈ Y, f x y) = ⨆ y ∈ Y, ⨅ x
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' in
 /-- The Sion-von Neumann minimax theorem (saddle point form),
 case of complete linear orders. -/
-public theorem exists_saddlePointOn' :
+public theorem exists_saddlePointOn :
     ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   have hlsc : LowerSemicontinuousOn (fun x => ⨆ y ∈ Y, f x y) X := fun x hx ↦ by
     apply lowerSemicontinuousWithinAt_iSup
@@ -474,13 +478,16 @@ public theorem exists_saddlePointOn' :
   refine le_trans ?_ (iSup₂_le_iff.mpr hb')
   rw [minimax' ne_X cX kX hfy hfy' cY hfx hfx']
 
+@[deprecated (since := "2026-11-23")]
+public alias exists_saddlePointOn' := Sion.exists_saddlePointOn
+
 end CompleteLinearOrder
 
 section DedekindMacNeille
 
-variable {E F β γ : Type*} [LinearOrder β]
+variable {E F Z γ : Type*} [LinearOrder Z]
 
-variable {X : Set E} {Y : Set F} {f : E → F → β}
+variable {X : Set E} {Y : Set F} {f : E → F → Z}
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     (ne_X : X.Nonempty) (cX : Convex ℝ X) (kX : IsCompact X)
@@ -493,29 +500,29 @@ variable [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
   (hfx : ∀ x ∈ X, UpperSemicontinuousOn (fun y : F => f x y) Y)
   (hfx' : ∀ x ∈ X, QuasiconcaveOn ℝ Y fun y => f x y)
 
-/- The following lines essentially assume that `β` has a densely ordered completion.
-(The Dedekind MacNeille completion is not densely ordered unless `β` is.) -/
-variable [TopologicalSpace β] [OrderTopology β]
-variable {γ : Type*} [CompleteLinearOrder γ] [DenselyOrdered γ]
-  [TopologicalSpace γ] [OrderTopology γ]
-  {ι : β ↪o γ} (hι : Continuous ι)
+/- The following lines essentially assume that `Z` has a densely ordered completion.
+(The Dedekind MacNeille completion is not densely ordered unless `Z` is.) -/
+variable [TopologicalSpace Z] [OrderTopology Z]
+variable {W : Type*} [CompleteLinearOrder W] [DenselyOrdered W]
+  [TopologicalSpace W] [OrderTopology W]
+  {ι : Z ↪o W} (hι : Continuous ι)
 
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' hι in
 /-- The minimax theorem, in the saddle point form,
-when `β` is given a Dedekind-MacNeille completion `ι : β ↪o γ` -/
+when `Z` is given a Dedekind-MacNeille completion `ι : Z ↪o W` -/
 public theorem DMCompletion.exists_isSaddlePointOn :
   ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   -- Reduce to the cae of EReal-valued functions
-  let φ : E → F → γ := fun x y ↦ ι (f x y)
+  let φ : E → F → W := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (fun y ↦ φ x y) Y := by
-    convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
+    exact Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
   have hφx' (x) (hx : x ∈ X) : QuasiconcaveOn ℝ Y fun y ↦ φ x y := by
-    convert! (hfx' x hx).monotone_comp ι.monotone
+    exact (hfx' x hx).monotone_comp ι.monotone
   have hφy (y) (hy : y ∈ Y) : LowerSemicontinuousOn (fun x ↦ φ x y) X := by
-    convert! Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
+    exact Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
   have hφy' (y) (hy : y ∈ Y) : QuasiconvexOn ℝ X fun x ↦ φ x y := by
-    convert! (hfy' y hy).monotone_comp ι.monotone
+    exact (hfy' y hy).monotone_comp ι.monotone
   obtain ⟨a, ha, b, hb, hab⟩ :=
     exists_isSaddlePointOn' ne_X kX hφy hφy' cY kY hφx hφx' cX ne_Y
   use a, ha, b, hb

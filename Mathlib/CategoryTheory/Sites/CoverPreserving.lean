@@ -25,19 +25,19 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 ## Main results
 
-- `CategoryTheory.isContinuous_of_coverPreserving`: If `G : C ⥤ D` is
+* `CategoryTheory.isContinuous_of_coverPreserving`: If `G : C ⥤ D` is
   cover-preserving and compatible-preserving, then `G` is a continuous functor,
   i.e. `G.op ⋙ -` as a functor `(Dᵒᵖ ⥤ A) ⥤ (Cᵒᵖ ⥤ A)` of presheaves maps sheaves to sheaves.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
-* https://stacks.math.columbia.edu/tag/00WU
-
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
+  _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {url}`https://stacks.math.columbia.edu/tag/00WU`
 -/
 
 public section
-
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -51,7 +51,7 @@ variable {A : Type u₃} [Category.{v₃} A]
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable {L : GrothendieckTopology A}
 
-/-- A functor `G : (C, J) ⥤ (D, K)` between sites is *cover-preserving*
+/-- A functor `G : (C, J) ⥤ (D, K)` between sites is _cover-preserving_
 if for all covering sieves `R` in `C`, `R.functorPushforward G` is a covering sieve in `D`.
 -/
 structure CoverPreserving (G : C ⥤ D) : Prop where
@@ -143,8 +143,8 @@ theorem compatiblePreservingOfDownwardsClosed (F : C ⥤ D) [F.Full] [F.Faithful
   constructor
   introv hx he
   obtain ⟨X', e⟩ := hF f₁
-  apply (ℱ.1.mapIso e.op).toEquiv.injective
-  simp only [Iso.op_hom, Iso.toEquiv_fun, ℱ.1.mapIso_hom, ← Functor.map_comp_apply]
+  apply (ℱ.obj.mapIso e.op).toEquiv.injective
+  simp only [Iso.op_hom, Iso.toEquiv_fun, ℱ.obj.mapIso_hom, ← Functor.map_comp_apply]
   simpa using!
     hx (F.preimage <| e.hom ≫ f₁) (F.preimage <| e.hom ≫ f₂) hg₁ hg₂
       (F.map_injective <| by simpa using! he)
@@ -157,18 +157,19 @@ lemma Functor.isContinuous_of_coverPreserving (hF₁ : CompatiblePreserving.{max
     (hF₂ : CoverPreserving J K F) : Functor.IsContinuous F J K where
   op_comp_isSheaf_of_types G X S hS x hx := by
     apply existsUnique_of_exists_of_unique
-    · have H := (isSheaf_iff_isSheaf_of_type _ _).1 G.2 _ (hF₂.cover_preserve hS)
+    · have H := (isSheaf_iff_isSheaf_of_type _ _).1 G.property _ (hF₂.cover_preserve hS)
       exact ⟨H.amalgamate (x.functorPushforward F) (hx.functorPushforward hF₁),
         fun V f hf => (H.isAmalgamation (hx.functorPushforward hF₁) (F.map f) _).trans
           (hF₁.apply_map _ hx hf)⟩
     · intro y₁ y₂ hy₁ hy₂
-      apply (((isSheaf_iff_isSheaf_of_type _ _).1 G.2).isSeparated _ (hF₂.cover_preserve hS)).ext
-      rintro Y _ ⟨Z, g, h, hg, rfl⟩
+      apply (((isSheaf_iff_isSheaf_of_type _ _).1 G.property).isSeparated _
+        (hF₂.cover_preserve hS)).ext
+      rintro Y - ⟨Z, g, h, hg, rfl⟩
       simpa using! congrArg _ ((hy₁ g hg).trans (hy₂ g hg).symm)
 
 variable (F J K) in
 /-- Continuous functors send covering sieves to covering sieves.
-The converse is false, see [SGA4, III, Exemple 1.9.3][sga-4-tome-1]. -/
+The converse is false, see {cite "sga-4-tome-1"}[SGA 4], Exposé III, Exemple 1.9.3. -/
 lemma CoverPreserving.of_isContinuous [F.IsContinuous J K] : CoverPreserving J K F where
   cover_preserve {X S} hS := by
     rw [K.mem_iff_isSheafFor_closedSieves]
@@ -198,8 +199,6 @@ lemma Functor.PreservesOneHypercovers.of_coverPreserving [HasPullbacks C]
   refine fun {U} E ↦ ⟨?_, fun i₁ i₂ W p₁ p₂ h ↦ ?_⟩
   · simp [PreZeroHypercover.sieve₀_map, H.cover_preserve E.mem₀]
   · let P : C := pullback (E.f i₁) (E.f i₂)
-    have : HasPullback ((E.toPreOneHypercover.map F).f i₁) ((E.toPreOneHypercover.map F).f i₂) :=
-      hasPullback_of_preservesPullback F (E.f i₁) (E.f i₂)
     have := H.cover_preserve (E.mem₁ i₁ i₂ (pullback.fst (E.f i₁) (E.f i₂)) _ pullback.condition)
     rw [PreOneHypercover.functorPushforward_sieve₁_of_preservesPullbacks _ _ _
       pullback.condition] at this

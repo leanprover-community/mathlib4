@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Reverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of monic polynomials
 
@@ -18,7 +15,6 @@ We give several tools for proving that polynomials are monic, e.g.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -79,7 +75,7 @@ theorem monic_X_pow_add {n : ℕ} (H : degree p < n) : Monic (X ^ n + p) :=
 variable (a) in
 theorem monic_X_pow_add_C {n : ℕ} (h : n ≠ 0) : (X ^ n + C a).Monic :=
   monic_X_pow_add (lt_of_le_of_lt degree_C_le
-    (by simp only [Nat.cast_pos, Nat.pos_iff_ne_zero, ne_eq, h, not_false_eq_true]))
+    (by simp [Nat.pos_iff_ne_zero, h]))
 
 theorem monic_X_add_C (x : R) : Monic (X + C x) :=
   pow_one (X : R[X]) ▸ monic_X_pow_add_C x one_ne_zero
@@ -160,7 +156,7 @@ theorem natDegree_mul_comm (hp : p.Monic) (q : R[X]) : (p * q).natDegree = (q * 
   simpa [hp.leadingCoeff, leadingCoeff_ne_zero]
 
 theorem _root_.Polynomial.not_isUnit_X_add_C [Nontrivial R] (a : R) : ¬ IsUnit (X + C a) := by
-  rintro ⟨⟨_, g, hfg, hgf⟩, rfl⟩
+  rintro ⟨⟨-, g, hfg, hgf⟩, rfl⟩
   have h := (monic_X_add_C a).natDegree_mul' (right_ne_zero_of_mul_eq_one hfg)
   rw [hfg, natDegree_one, natDegree_X_add_C] at h
   grind
@@ -243,22 +239,24 @@ abbrev MonicDegreeEq : Type _ := { p : R[X] // p.coeff n = 1 ∧ ∀ i > n, p.co
 
 @[simp]
 lemma MonicDegreeEq.natDegree [Nontrivial R] (p : MonicDegreeEq R n) :
-    p.1.natDegree = n :=
-  natDegree_eq_of_le_of_coeff_ne_zero (natDegree_le_iff_coeff_eq_zero.mpr p.2.2) (by simp [p.2.1])
+    p.val.natDegree = n :=
+  natDegree_eq_of_le_of_coeff_ne_zero (natDegree_le_iff_coeff_eq_zero.mpr p.property.2)
+    (by simp [p.property.1])
 
 @[simp]
 lemma MonicDegreeEq.degree [Nontrivial R] (p : MonicDegreeEq R n) :
-    p.1.degree = n :=
-  degree_eq_of_le_of_coeff_ne_zero (degree_le_of_natDegree_le p.natDegree.le) (by simp [p.2.1])
+    p.val.degree = n :=
+  degree_eq_of_le_of_coeff_ne_zero (degree_le_of_natDegree_le p.natDegree.le)
+    (by simp [p.property.1])
 
 lemma MonicDegreeEq.monic (p : MonicDegreeEq R n) :
-    p.1.Monic := by
+    p.val.Monic := by
   nontriviality R
-  rw [Monic, leadingCoeff, p.natDegree, p.2.1]
+  rw [Monic, leadingCoeff, p.natDegree, p.property.1]
 
 lemma MonicDegreeEq.coeff_of_ge (p : MonicDegreeEq R n) (i : ℕ) (hi : n ≤ i) :
-    p.1.coeff i = if i = n then 1 else 0 := by
-  split_ifs <;> simp_all [p.2.1, p.2.2 _ (hi.lt_of_ne (.symm _))]
+    p.val.coeff i = if i = n then 1 else 0 := by
+  split_ifs <;> simp_all [p.property.1, p.property.2 _ (hi.lt_of_ne (.symm _))]
 
 /-- The constructor for `MonicDegreeEq` given a monic polynomial of degree `n`. -/
 @[simps]
@@ -270,7 +268,7 @@ def MonicDegreeEq.mk (p : R[X]) (hp : p.Monic) (hp' : p.natDegree = n) :
 @[simps] noncomputable
 def MonicDegreeEq.map (p : MonicDegreeEq R n) (f : R →+* S) :
     MonicDegreeEq S n :=
-  ⟨p.1.map f, by simp +contextual [coeff_map, p.2]⟩
+  ⟨p.val.map f, by simp +contextual [coeff_map, p.property]⟩
 
 end MonicDegreeEq
 
@@ -290,7 +288,7 @@ theorem monic_multiset_prod_of_monic (t : Multiset ι) (f : ι → R[X]) (ht : �
 
 theorem monic_prod_of_monic (s : Finset ι) (f : ι → R[X]) (hs : ∀ i ∈ s, Monic (f i)) :
     Monic (∏ i ∈ s, f i) :=
-  monic_multiset_prod_of_monic s.1 f hs
+  monic_multiset_prod_of_monic s.val f hs
 
 theorem monic_finprod_of_monic (α : Type*) (f : α → R[X])
     (hf : ∀ i ∈ Function.mulSupport f, Monic (f i)) :
@@ -303,27 +301,25 @@ theorem monic_finprod_of_monic (α : Type*) (f : α → R[X])
 
 theorem Monic.nextCoeff_multiset_prod (t : Multiset ι) (f : ι → R[X]) (h : ∀ i ∈ t, Monic (f i)) :
     nextCoeff (t.map f).prod = (t.map fun i => nextCoeff (f i)).sum := by
-  revert h
-  refine Multiset.induction_on t ?_ fun a t ih ht => ?_
-  · simp only [Multiset.notMem_zero, forall_prop_of_true, forall_prop_of_false, Multiset.map_zero,
-      Multiset.prod_zero, Multiset.sum_zero, not_false_iff, forall_true_iff]
-    rw [← C_1]
-    rw [nextCoeff_C_eq_zero]
-  · rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
+  induction t using Multiset.induction_on with
+  | zero => simp [nextCoeff_eq_zero]
+  | cons a t ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
       Monic.nextCoeff_mul, ih]
-    exacts [fun i hi => ht i (Multiset.mem_cons_of_mem hi), ht a (Multiset.mem_cons_self _ _),
-      monic_multiset_prod_of_monic _ _ fun b bs => ht _ (Multiset.mem_cons_of_mem bs)]
+    exacts [fun i hi => h i (Multiset.mem_cons_of_mem hi), h a (Multiset.mem_cons_self _ _),
+      monic_multiset_prod_of_monic _ _ fun b bs => h _ (Multiset.mem_cons_of_mem bs)]
 
 theorem Monic.nextCoeff_prod (s : Finset ι) (f : ι → R[X]) (h : ∀ i ∈ s, Monic (f i)) :
     nextCoeff (∏ i ∈ s, f i) = ∑ i ∈ s, nextCoeff (f i) :=
-  Monic.nextCoeff_multiset_prod s.1 f h
+  Monic.nextCoeff_multiset_prod s.val f h
 
 variable [NoZeroDivisors R] {p q : R[X]}
 
 lemma irreducible_of_monic (hp : p.Monic) (hp1 : p ≠ 1) :
     Irreducible p ↔ ∀ f g : R[X], f.Monic → g.Monic → f * g = p → f = 1 ∨ g = 1 := by
   refine
-    ⟨fun h f g hf hg hp => (h.2 hp.symm).imp hf.eq_one_of_isUnit hg.eq_one_of_isUnit, fun h =>
+    ⟨fun h f g hf hg hp =>
+      (h.isUnit_or_isUnit hp.symm).imp hf.eq_one_of_isUnit hg.eq_one_of_isUnit, fun h =>
       ⟨hp1 ∘ hp.eq_one_of_isUnit, fun f g hfg =>
         (h (g * C f.leadingCoeff) (f * C g.leadingCoeff) ?_ ?_ ?_).symm.imp
           (.of_mul_eq_one _)
@@ -332,7 +328,6 @@ lemma irreducible_of_monic (hp : p.Monic) (hp1 : p ≠ 1) :
   · rwa [Monic, leadingCoeff_mul, leadingCoeff_C, ← leadingCoeff_mul, ← hfg, ← Monic]
   · rw [mul_mul_mul_comm, ← C_mul, ← leadingCoeff_mul, ← hfg, hp.leadingCoeff, C_1, mul_one,
       mul_comm, ← hfg]
-
 
 lemma Monic.irreducible_iff_natDegree (hp : p.Monic) :
     Irreducible p ↔

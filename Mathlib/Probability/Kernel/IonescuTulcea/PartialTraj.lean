@@ -199,7 +199,7 @@ private lemma fst_prod_comp_id_prod {X Y Z : Type*} {mX : MeasurableSpace X}
     Kernel.id ×ₖ (η ∘ₖ (Kernel.id ×ₖ κ)) := by
   ext x s ms
   simp_rw [comp_apply' _ _ _ ms, lintegral_id_prod (Kernel.measurable_coe _ ms),
-    deterministic_prod_apply' _ _ _ ms, id_prod_apply' _ _ ms,
+    deterministic_prod_apply _ _ _ ms, id_prod_apply _ _ ms,
     comp_apply' _ _ _ (measurable_prodMk_left ms),
     lintegral_id_prod (η.measurable_coe (measurable_prodMk_left ms))]
 
@@ -422,7 +422,7 @@ theorem dependsOn_lmarginalPartialTraj [∀ n, IsSFiniteKernel (κ n)] (a : ℕ)
     exact hf fun i hi ↦ hxy i (Iic_subset_Iic.2 hba hi)
   rw [lmarginalPartialTraj_eq_lintegral_map mf, lmarginalPartialTraj_eq_lintegral_map mf]
   congrm ∫⁻ z : _, ?_ ∂(partialTraj κ a b).map _ (fun i ↦ ?_)
-  · exact hxy i.1 i.2
+  · exact hxy i.val i.property
   · refine hf.updateFinset _ ?_
     rwa [← coe_sdiff, Iic_sdiff_Ioc_self_of_le hab]
 

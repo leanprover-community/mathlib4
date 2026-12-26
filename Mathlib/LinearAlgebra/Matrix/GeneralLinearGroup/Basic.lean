@@ -8,9 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
-# Basic lemmas about the general linear group $GL(n, R)$
+# Basic lemmas about the general linear group `GL(n, R)`
 
-This file lists various basic lemmas about the general linear group $GL(n, R)$. For the definitions,
+This file lists various basic lemmas about the general linear group `GL(n, R)`. For the definitions,
 see `Mathlib/LinearAlgebra/Matrix/GeneralLinearGroup/Defs.lean`.
 -/
 
@@ -20,8 +20,8 @@ namespace Matrix
 
 section Examples
 
-/-- The matrix $[a, -b; b, a]$ (inspired by multiplication by a complex number); it is an element of
-$GL_2(R)$ if `a ^ 2 + b ^ 2` is nonzero. -/
+/-- The matrix `[a, -b; b, a]` (inspired by multiplication by a complex number); it is an element of
+$`GL_2(R)` if `a ^ 2 + b ^ 2` is nonzero. -/
 @[simps! -fullyApplied val]
 def planeConformalMatrix {R} [Field R] (a b : R) (hab : a ^ 2 + b ^ 2 ≠ 0) :
     Matrix.GeneralLinearGroup (Fin 2) R :=
@@ -88,7 +88,7 @@ lemma SpecialLinearGroup.toGL_mem_center_iff {n R : Type*} [Fintype n] [Decidabl
   simp only [GeneralLinearGroup.center_eq_range_scalar, MonoidHom.mem_range,
     mem_center_iff, scalar_apply]
   refine ⟨fun ⟨r, hr⟩ ↦ ⟨r, by simpa [Units.ext_iff] using congr(GeneralLinearGroup.det $hr),
-    by simpa [Units.ext_iff] using hr⟩, fun ⟨r, hr1, hr⟩ ↦ ⟨⟨r, g⁻¹.1 i i, ?_, ?_⟩,
+    by simpa [Units.ext_iff] using hr⟩, fun ⟨r, hr1, hr⟩ ↦ ⟨⟨r, g⁻¹.val i i, ?_, ?_⟩,
       by simp [Units.ext_iff, hr]⟩⟩
   · simpa [-mul_inv_cancel, ← hr, ← pow_succ',
       Nat.sub_one_add_one Fintype.card_pos.ne.symm] using

@@ -38,7 +38,6 @@ variable {α β : Type*} (G H : SimpleGraph α)
 
 /-! ### Cliques -/
 
-
 section Clique
 
 variable {s t : Set α}
@@ -62,10 +61,8 @@ theorem induce_eq_top : G.induce s = ⊤ ↔ G.IsClique s := by
   · ext ⟨v, hv⟩ ⟨w, hw⟩
     simpa using ⟨Adj.ne, h hv hw⟩
 
-/-- A clique is a set of vertices whose induced graph is complete. -/
-@[deprecated induce_eq_top +typeChanged (since := "2026-04-23")]
-theorem isClique_iff_induce_eq : G.IsClique s ↔ G.induce s = ⊤ :=
-  induce_eq_top.symm
+theorem IsClique.top_isIndContained {s : Set α} (h : G.IsClique s) : completeGraph s ⊴ G :=
+  induce_eq_top.mpr h ▸ Embedding.induce s |>.isIndContained
 
 theorem isClique_iff_isChain_adj : G.IsClique s ↔ IsChain G.Adj s := by
   simp [IsChain, G.symm.iff]
@@ -123,7 +120,7 @@ theorem isClique_univ : G.IsClique .univ ↔ G = ⊤ :=
   Set.pairwise_univ.trans G.eq_top_iff_forall_ne_adj.symm
 
 protected theorem IsClique.map (h : G.IsClique s) {f : α ↪ β} : (G.map f).IsClique (f '' s) := by
-  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hab
   exact ⟨hab, a, b, h ha hb <| ne_of_apply_ne _ hab, rfl, rfl⟩
 
 theorem IsClique.inter_left {s : Set α} (hs : G.IsClique s) (t : Set α) : G.IsClique <| s ∩ t :=
@@ -161,7 +158,7 @@ theorem isClique_map_iff {f : α ↪ β} {t : Set β} :
 
 @[simp] theorem isClique_map_image_iff {f : α ↪ β} :
     (G.map f).IsClique (f '' s) ↔ G.IsClique s := by
-  rw [isClique_map_iff, f.injective.subsingleton_image_iff]
+  rw [isClique_map_iff, f.injective.injOn.subsingleton_image_iff]
   obtain (hs | hs) := s.subsingleton_or_nontrivial
   · simp [hs, IsClique.of_subsingleton]
   simp [or_iff_right hs.not_subsingleton, Set.image_eq_image f.injective]
@@ -232,10 +229,24 @@ theorem isClique_range_copy_top (f : Copy (⊤ : SimpleGraph β) G) :
   rwa [← f.topEmbedding.coe_toEmbedding, (f.topEmbedding.apply_eq_iff_eq _ _).ne,
     ← top_adj, ← f.topEmbedding.map_adj_iff] at nh
 
+protected theorem IsClique.image {G' : SimpleGraph β} {F : Type*} [FunLike F α β]
+    [HomClass F G G'] (f : F) (h : G.IsClique s) :
+    G'.IsClique (f '' s) := by
+  rintro - ⟨u, hu, rfl⟩ - ⟨v, hv, rfl⟩ hne
+  exact map_rel f <| h hu hv (mt (congrArg f) hne)
+
+theorem Embedding.isClique_image {G' : SimpleGraph β} {f : G ↪g G'} :
+    G'.IsClique (f '' s) ↔ G.IsClique s :=
+  ⟨(f.map_adj_iff.mp <| · ⟨·, ·, rfl⟩ ⟨·, ·, rfl⟩ <| f.injective.ne ·), .image f.toHom⟩
+
+@[simp]
+theorem Iso.isClique_image {G' : SimpleGraph β} {f : G ≃g G'} :
+    G'.IsClique (f '' s) ↔ G.IsClique s :=
+  f.toEmbedding.isClique_image
+
 end Clique
 
 /-! ### `n`-cliques -/
-
 
 section NClique
 
@@ -247,7 +258,7 @@ structure IsNClique (n : ℕ) (s : Finset α) : Prop where
   card_eq : #s = n
 
 theorem isNClique_iff : G.IsNClique n s ↔ G.IsClique s ∧ #s = n :=
-  ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.1, h.2⟩⟩
+  ⟨fun h ↦ ⟨h.isClique, h.card_eq⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 instance [DecidableEq α] [DecidableRel G.Adj] {n : ℕ} {s : Finset α} :
     Decidable (G.IsNClique n s) :=
@@ -266,7 +277,7 @@ theorem IsNClique.mono (h : G ≤ H) : G.IsNClique n s → H.IsNClique n s := by
 
 protected theorem IsNClique.map (h : G.IsNClique n s) {f : α ↪ β} :
     (G.map f).IsNClique n (s.map f) :=
-  ⟨by rw [coe_map]; exact h.1.map, (card_map _).trans h.2⟩
+  ⟨by rw [coe_map]; exact h.isClique.map, (card_map _).trans h.card_eq⟩
 
 theorem isNClique_map_iff (hn : 1 < n) {t : Finset β} {f : α ↪ β} :
     (G.map f).IsNClique n t ↔ ∃ s : Finset α, G.IsNClique n s ∧ s.map f = t := by
@@ -301,13 +312,13 @@ protected theorem IsNClique.insert (hs : G.IsNClique n s) (h : ∀ b ∈ s, G.Ad
     G.IsNClique (n + 1) (insert a s) := by
   constructor
   · push_cast
-    exact hs.1.insert fun b hb _ => h _ hb
-  · rw [card_insert_of_notMem fun ha => (h _ ha).ne rfl, hs.2]
+    exact hs.isClique.insert fun b hb _ => h _ hb
+  · rw [card_insert_of_notMem fun ha => (h _ ha).ne rfl, hs.card_eq]
 
 lemma IsNClique.erase_of_mem (hs : G.IsNClique n s) (ha : a ∈ s) :
     G.IsNClique (n - 1) (s.erase a) where
   isClique := hs.isClique.subset <| by simp
-  card_eq := by rw [card_erase_of_mem ha, hs.2]
+  card_eq := by rw [card_erase_of_mem ha, hs.card_eq]
 
 protected lemma IsNClique.insert_erase
     (hs : G.IsNClique n s) (ha : ∀ w ∈ s \ {b}, G.Adj a w) (hb : b ∈ s) :
@@ -352,8 +363,8 @@ theorem IsNClique.of_induce {S : Subgraph G} {F : Set α} {s : Finset { x // x �
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 lemma IsNClique.erase_of_sup_edge_of_mem [DecidableEq α] {v w : α} {s : Finset α} {n : ℕ}
     (hc : (G ⊔ edge v w).IsNClique n s) (hx : v ∈ s) : G.IsNClique (n - 1) (s.erase v) where
-  isClique := coe_erase v _ ▸ hc.1.sdiff_of_sup_edge
-  card_eq  := by rw [card_erase_of_mem hx, hc.2]
+  isClique := coe_erase v _ ▸ hc.isClique.sdiff_of_sup_edge
+  card_eq  := by rw [card_erase_of_mem hx, hc.card_eq]
 
 /-- The vertices in a copy of `⊤ : SimpleGraph β` are a `card β`-clique. -/
 theorem isNClique_map_copy_top [Fintype β] (f : Copy (⊤ : SimpleGraph β) G) :
@@ -365,10 +376,13 @@ theorem isNClique_induce_iff (s : Set α) (t : Finset s) (n : ℕ) :
     (G.induce s).IsNClique n t ↔ G.IsNClique n (t.map (.subtype _)) := by
   simp [isNClique_iff, isClique_induce_iff]
 
+theorem Embedding.isNClique_map {G' : SimpleGraph β} {f : G ↪g G'} {n : ℕ} {s : Finset α} :
+    G'.IsNClique n (s.map f.toEmbedding) ↔ G.IsNClique n s := by
+  simp [isNClique_iff, f.isClique_image]
+
 end NClique
 
 /-! ### Graphs without cliques -/
-
 
 section CliqueFree
 
@@ -440,9 +454,23 @@ theorem CliqueFree.mono (h : m ≤ n) : G.CliqueFree m → G.CliqueFree n := by
   obtain ⟨t, hts, ht⟩ := exists_subset_card_eq (h.trans hs.card_eq.ge)
   exact hG _ ⟨hs.isClique.subset hts, ht⟩
 
+theorem CliqueFree.anti_isContained (h : G ⊑ H) : H.CliqueFree n → G.CliqueFree n := by
+  simp_rw [cliqueFree_iff_isEmpty_copy_top_fin]
+  contrapose!
+  exact h.trans'
+
 @[gcongr]
 theorem CliqueFree.anti (h : G ≤ H) : H.CliqueFree n → G.CliqueFree n :=
   forall_imp fun _ ↦ mt <| IsNClique.mono h
+
+theorem Free.cliqueFree_natCard [Finite β] {H : SimpleGraph β} (h : H.Free G) :
+    G.CliqueFree (Nat.card β) := by
+  have := Fintype.ofFinite β
+  rw [Nat.card_eq_fintype_card, cliqueFree_card_iff_free_top]
+  exact h.mono <| .of_le le_top
+
+theorem Free.cliqueFree {n : ℕ} {H : SimpleGraph (Fin n)} (h : H.Free G) : G.CliqueFree n := by
+  simpa using h.cliqueFree_natCard
 
 /-- If a graph is cliquefree, any graph that is contained in it is also cliquefree. -/
 @[gcongr only]
@@ -456,7 +484,7 @@ theorem CliqueFree.comap {H : SimpleGraph β} (hle : H ⊑ G) (h : G.CliqueFree 
     (G.map f).CliqueFree n ↔ G.CliqueFree n := by
   obtain (hle | hlt) := le_or_gt n 1
   · obtain (rfl | rfl) := Nat.le_one_iff_eq_zero_or_eq_one.1 hle
-    · simp [CliqueFree]
+    · simp
     simp [CliqueFree, show ∃ (_ : β), True from ⟨f (Classical.arbitrary _), trivial⟩]
   simp [CliqueFree, isNClique_map_iff hlt]
 
@@ -525,7 +553,7 @@ protected theorem CliqueFree.replaceVertex [DecidableEq α] (h : G.CliqueFree n)
       refine Embedding.isContained ⟨φ.setValue x s, fun {a b} ↦ ?_⟩
       simp only [Embedding.coeFn_mk, Embedding.setValue, not_exists.mp ms, ite_false]
       rw [apply_ite (G.Adj · _), apply_ite (G.Adj _ ·), apply_ite (G.Adj _ ·)]
-      convert! @hφ a b <;> simp only [← φ.apply_eq_iff_eq, SimpleGraph.irrefl, hx]
+      convert! @hφ a b <;> simp [← φ.apply_eq_iff_eq, hx]
   · refine Embedding.isContained ⟨φ, ?_⟩
     simp_rw [Set.mem_range, not_exists, ← ne_eq] at mt
     conv at hφ => enter [a, b]; rw [G.adj_replaceVertex_iff_of_ne _ (mt a) (mt b)]
@@ -548,7 +576,7 @@ lemma CliqueFree.mem_of_sup_edge_isNClique {x y : α} {t : Finset α} {n : ℕ} 
     (hc : (G ⊔ edge x y).IsNClique n t) : x ∈ t := by
   by_contra hf
   have ht : (t : Set α) \ {x} = t := sdiff_eq_left.mpr <| Set.disjoint_singleton_right.mpr hf
-  exact h t ⟨ht ▸ hc.1.sdiff_of_sup_edge, hc.2⟩
+  exact h t ⟨ht ▸ hc.isClique.sdiff_of_sup_edge, hc.card_eq⟩
 
 /-- Adding an edge increases the clique number by at most one. -/
 protected theorem CliqueFree.sup_edge (h : G.CliqueFree n) (v w : α) :
@@ -573,6 +601,11 @@ lemma exists_of_maximal_cliqueFree_not_adj [DecidableEq α]
   rw [insert_erase <| mem_erase_of_ne_of_mem hne.symm h2, erase_right_comm,
       insert_erase <| mem_erase_of_ne_of_mem hne h1]
   exact ⟨(edge_comm .. ▸ hc).erase_of_sup_edge_of_mem h2, hc.erase_of_sup_edge_of_mem h1⟩
+
+theorem cliqueFree_congr {G' : SimpleGraph β} {f : G ≃g G'} {n : ℕ} :
+    G.CliqueFree n ↔ G'.CliqueFree n := by
+  contrapose
+  simp_rw [not_cliqueFree_iff_top_isContained, isContained_congr_right f]
 
 end CliqueFree
 
@@ -600,7 +633,7 @@ theorem cliqueFreeOn_empty : G.CliqueFreeOn ∅ n ↔ n ≠ 0 := by
 
 @[simp]
 theorem cliqueFreeOn_singleton : G.CliqueFreeOn {a} n ↔ 1 < n := by
-  obtain _ | _ | n := n <;>
+  obtain - | - | n := n <;>
     simp [CliqueFreeOn, isNClique_iff, ← subset_singleton_iff', (Nat.succ_ne_zero _).symm]
 
 @[simp]
@@ -611,7 +644,7 @@ protected theorem CliqueFree.cliqueFreeOn (hG : G.CliqueFree n) : G.CliqueFreeOn
   fun _t _ ↦ hG _
 
 theorem cliqueFreeOn_of_card_lt {s : Finset α} (h : #s < n) : G.CliqueFreeOn s n :=
-  fun _t hts ht => h.not_ge <| ht.2.symm.trans_le <| card_mono hts
+  fun _t hts ht => h.not_ge <| ht.card_eq.symm.trans_le <| card_mono hts
 
 -- TODO: Restate using `SimpleGraph.IndepSet` once we have it
 @[simp]
@@ -640,10 +673,40 @@ theorem cliqueFree_induce_iff (s : Set α) (n : ℕ) :
   have := h <| t.subtype _
   rwa [← filter_eq_self.mpr ht, ← subtype_map]
 
+variable {G} in
+@[simp]
+theorem Embedding.cliqueFreeOn_image {G' : SimpleGraph β} {f : G ↪g G'} {s : Set α} {n : ℕ} :
+    G'.CliqueFreeOn (f '' s) n ↔ G.CliqueFreeOn s n := by
+  have hf : s.BijOn f (f '' s) := f.injective.bijOn_image
+  simp_rw [← cliqueFree_induce_iff, cliqueFree_congr (f := f.induceIso _ _ hf)]
+
+variable {G} in
+theorem CliqueFreeOn.of_image {G' : SimpleGraph β} (F) [FunLike F α β] [HomClass F G G']
+    {f : F} {s : Set α} (hfs : s.InjOn f) {n : ℕ} (hG' : G'.CliqueFreeOn (f '' s) n) :
+    G.CliqueFreeOn s n := by
+  classical
+  unfold CliqueFreeOn at hG' ⊢
+  intro t hts ht
+  let t' : Finset β := t.image f
+  have ht' : (t' : Set β) ⊆ f '' s := by
+    rw [coe_image]
+    exact Set.image_mono hts
+  have ht'G' : G'.IsNClique n t' := by
+    constructor
+    · rw [coe_image]
+      exact ht.isClique.image f
+    · rw [card_image_of_injOn (hfs.mono hts), ht.card_eq]
+  exact hG' ht' ht'G'
+
+theorem Copy.cliqueFreeOn_image {G' : SimpleGraph β} (f : Copy G G') {s : Set α} {n : ℕ}
+    (hfs : s.InjOn f) (hG' : G'.CliqueFreeOn (f '' s) n) :
+    G.CliqueFreeOn s n :=
+  have hfs' : s.InjOn f.toHom := hfs
+  hG'.of_image _ hfs'
+
 end CliqueFreeOn
 
 /-! ### Set of cliques -/
-
 
 section CliqueSet
 
@@ -694,7 +757,7 @@ theorem cliqueSet_map (hn : n ≠ 1) (G : SimpleGraph α) (f : α ↪ β) :
       rw [map_eq_image, image_preimage, filter_true_of_mem]
       rintro a ha
       obtain ⟨b, hb, hba⟩ := exists_mem_ne (hn.lt_of_le' <| Finset.card_pos.2 ⟨a, ha⟩) a
-      obtain ⟨-, c, _, _, hc, _⟩ := hs ha hb hba.symm
+      obtain ⟨-, c, -, -, hc, -⟩ := hs ha hb hba.symm
       exact ⟨c, hc⟩
     refine ⟨s.preimage f f.injective.injOn, ⟨?_, by rw [← card_map f, hs']⟩, hs'⟩
     rw [coe_preimage]
@@ -710,10 +773,24 @@ theorem cliqueSet_map_of_equiv (G : SimpleGraph α) (e : α ≃ β) (n : ℕ) :
     simp [e.exists_congr_left]
   · simpa using cliqueSet_map hn G e.toEmbedding
 
+@[simp]
+theorem Iso.image_map_cliqueSet {G' : SimpleGraph β} (f : G ≃g G') (n : ℕ) :
+    .map f '' G.cliqueSet n = G'.cliqueSet n := by
+  refine Set.ext fun s ↦ ⟨?_, fun h ↦ ⟨s.map f.symm, ?_, by simp [Finset.map_map]⟩⟩
+  · rintro ⟨s, h, rfl⟩
+    exact ⟨by simpa using h.isClique.image f.toHom, by simpa using h.card_eq⟩
+  · exact ⟨by simpa using h.isClique.image f.symm.toHom, by simpa using h.card_eq⟩
+
+theorem IsNClique.map_copy {G' : SimpleGraph β} (f : Copy G G') (h : G.IsNClique n s) :
+    G'.IsNClique n (s.map f.toEmbedding) := by
+  constructor
+  · rw [coe_map]
+    exact h.isClique.image f.toHom
+  · exact (card_map _).trans h.card_eq
+
 end CliqueSet
 
 /-! ### Clique number -/
-
 
 section CliqueNumber
 
@@ -808,7 +885,7 @@ structure IsMaximumClique [Finite α] (G : SimpleGraph α) (s : Finset α) : Pro
 
 theorem isMaximumClique_iff [Finite α] {s : Finset α} :
     G.IsMaximumClique s ↔ G.IsClique s ∧ ∀ t : Finset α, G.IsClique t → #t ≤ #s :=
-  ⟨fun h ↦ ⟨h.1, h.2⟩, fun h ↦ ⟨h.1, h.2⟩⟩
+  ⟨fun h ↦ ⟨h.isClique, h.maximum⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 /-- A maximal clique in a graph `G` is a clique that cannot be extended by adding more vertices. -/
 theorem isMaximalClique_iff {s : Set α} :
@@ -837,10 +914,15 @@ lemma maximumClique_exists [Finite α] : ∃ (s : Finset α), G.IsMaximumClique 
   obtain ⟨s, snc⟩ := G.exists_isNClique_cliqueNum
   exact ⟨s, ⟨snc.isClique, fun t ht => snc.card_eq.symm ▸ ht.card_le_cliqueNum⟩⟩
 
+theorem cliqueNum_congr {G' : SimpleGraph β} (e : G ≃g G') :
+    G.cliqueNum = G'.cliqueNum := by
+  refine congr(sSup $(Set.ext fun _ ↦ ⟨?_, ?_⟩))
+  · exact fun ⟨_, h⟩ ↦ ⟨_, e.toEmbedding.isNClique_map.mpr h⟩
+  · exact fun ⟨_, h⟩ ↦ ⟨_, e.symm.toEmbedding.isNClique_map.mpr h⟩
+
 end CliqueNumber
 
 /-! ### Finset of cliques -/
-
 
 section CliqueFinset
 
@@ -890,6 +972,14 @@ theorem cliqueFinset_map_of_equiv (e : α ≃ β) (n : ℕ) : (G.map e).cliqueFi
       (G.cliqueFinset n).map ⟨map e.toEmbedding, Finset.map_injective _⟩ :=
   coe_injective <| by push_cast; exact cliqueSet_map_of_equiv _ _ _
 
+variable {G} in
+theorem Iso.map_cliqueFinset_finsetCongr {G' : SimpleGraph β} [DecidableRel G'.Adj] (f : G ≃g G')
+    (n : ℕ) : (G.cliqueFinset n).map f.finsetCongr.toEmbedding = G'.cliqueFinset n := by
+  rw [show f.finsetCongr = (f : α ≃ β).finsetCongr by rfl]
+  unfold cliqueFinset
+  ext s'
+  simp [← f.toEmbedding.isNClique_map, Equiv.finsetCongr_symm, Finset.map_map]
+
 end CliqueFinset
 
 /-! ### Independent Sets -/
@@ -917,7 +1007,7 @@ theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s 
 /-- An independent set in the complement graph is a clique and vice versa. -/
 @[simp] theorem isIndepSet_compl : Gᶜ.IsIndepSet s ↔ G.IsClique s := by
   rw [isIndepSet_iff, isClique_iff]; repeat rw [Set.Pairwise]
-  simp_all [compl_adj]
+  simp [compl_adj]
 
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsIndepSet s) :=
   decidable_of_iff' _ G.isIndepSet_iff
@@ -939,7 +1029,7 @@ theorem isIndepSet_neighborSet_of_triangleFree (h : G.CliqueFree 3) (v : α) :
   rw [IsIndepSet, Set.Pairwise] at nind
   push Not at nind
   simp_rw [mem_neighborSet] at nind
-  obtain ⟨j, avj, k, avk, _, ajk⟩ := nind
+  obtain ⟨j, avj, k, avk, -, ajk⟩ := nind
   exact h {v, j, k} (is3Clique_triple_iff.mpr (by simp [avj, avk, ajk]))
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -953,7 +1043,6 @@ theorem isIndepSet_induce {F : Set α} {s : Set F} :
 end IndepSet
 
 /-! ### N-Independent sets -/
-
 
 section NIndepSet
 
@@ -991,7 +1080,6 @@ end NIndepSet
 
 /-! ### Graphs without independent sets -/
 
-
 section IndepSetFree
 
 variable {n : ℕ}
@@ -1016,7 +1104,6 @@ end IndepSetFree
 
 /-! ### Set of independent sets -/
 
-
 section IndepSetSet
 
 variable {n : ℕ} {s : Finset α}
@@ -1034,7 +1121,6 @@ theorem mem_indepSetSet_iff : s ∈ G.indepSetSet n ↔ G.IsNIndepSet n s :=
 end IndepSetSet
 
 /-! ### Independence Number -/
-
 
 section IndepNumber
 
@@ -1105,7 +1191,6 @@ lemma maximumIndepSet_exists [Finite α] : ∃ (s : Finset α), G.IsMaximumIndep
 end IndepNumber
 
 /-! ### Finset of independent sets -/
-
 
 section IndepSetFinset
 

@@ -11,13 +11,13 @@ public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.LocalExtr
+public import Mathlib.Topology.Order.Nonneg
 
 /-!
 # Topological fields
 
 A topological division ring is a topological ring whose inversion function is continuous at every
 non-zero element.
-
 -/
 
 @[expose] public section
@@ -66,6 +66,11 @@ def Subfield.topologicalClosure (K : Subfield α) : Subfield α :=
       · rw [← inv_coe_set, ← Set.image_inv_eq_inv]
         exact mem_closure_image (continuousAt_inv₀ h) hx }
 
+@[simp]
+theorem Subfield.coe_topologicalClosure (s : Subfield α) :
+    (s.topologicalClosure : Set α) = _root_.closure (s : Set α) :=
+  rfl
+
 theorem Subfield.le_topologicalClosure (s : Subfield α) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
 
@@ -91,14 +96,21 @@ def Nonneg.unitsHomeomorphPos (R : Type*) [DivisionSemiring R] [PartialOrder R]
   __ := Nonneg.unitsEquivPos R
   continuous_toFun := by
     rw [Topology.IsEmbedding.subtypeVal.continuous_iff]
-    exact Continuous.subtype_val (p := (0 ≤ ·)) Units.continuous_val
+    exact Nonneg.continuous_val.comp Units.continuous_val
   continuous_invFun := by
     rw [Units.continuous_iff]
     refine ⟨by fun_prop, ?_⟩
     suffices Continuous fun (x : { r : R // 0 < r }) ↦ (x⁻¹ : R) by
-      simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def]
+      simpa [Topology.IsEmbedding.subtypeVal.continuous_iff, Function.comp_def,
+        Nonneg.unitsEquivPos] using this.nonnegMk fun x ↦ inv_nonneg.2 x.property.le
     rw [continuous_iff_continuousAt]
-    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.2.ne'
+    exact fun x ↦ ContinuousAt.inv₀ (by fun_prop) x.property.ne'
+
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_unitsHomeomorphPos_symm_apply_coe := Nonneg.val_unitsHomeomorphPos_symm_apply_val
+@[deprecated (since := "2026-12-12")]
+alias Nonneg.val_inv_unitsHomeomorphPos_symm_apply_coe :=
+  Nonneg.val_inv_unitsHomeomorphPos_symm_apply_val
 
 end Units
 
@@ -109,7 +121,6 @@ This section is about affine homeomorphisms from a topological field `𝕜` to i
 Technically it does not require `𝕜` to be a topological field, a topological ring that
 happens to be a field is enough.
 -/
-
 
 variable {𝕜 : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
 
@@ -154,12 +165,12 @@ end affineHomeomorph
 
 section LocalExtr
 
-variable {α β : Type*} [TopologicalSpace α]
-  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β] {a : α}
+variable {X β : Type*} [TopologicalSpace X]
+  [Semifield β] [LinearOrder β] [IsStrictOrderedRing β] {a : X}
 
 open scoped Topology
 
-theorem IsLocalMin.inv {f : α → β} {a : α} (h1 : IsLocalMin f a) (h2 : ∀ᶠ z in 𝓝 a, 0 < f z) :
+theorem IsLocalMin.inv {f : X → β} {a : X} (h1 : IsLocalMin f a) (h2 : ∀ᶠ z in 𝓝 a, 0 < f z) :
     IsLocalMax f⁻¹ a := by
   filter_upwards [h1, h2] with z h3 h4 using (inv_le_inv₀ h4 h2.self_of_nhds).mpr h3
 
@@ -171,10 +182,10 @@ section Preconnected
 
 open Set
 
-variable {α 𝕜 : Type*} {f g : α → 𝕜} {S : Set α} [TopologicalSpace α] [TopologicalSpace 𝕜]
+variable {X 𝕜 : Type*} {f g : X → 𝕜} {S : Set X} [TopologicalSpace X] [TopologicalSpace 𝕜]
   [T1Space 𝕜]
 
-/-- If `f` is a function `α → 𝕜` which is continuous on a preconnected set `S`, and
+/-- If `f` is a function `X → 𝕜` which is continuous on a preconnected set `S`, and
 `f ^ 2 = 1` on `S`, then either `f = 1` on `S`, or `f = -1` on `S`. -/
 theorem IsPreconnected.eq_one_or_eq_neg_one_of_sq_eq [Ring 𝕜] [NoZeroDivisors 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hsq : EqOn (f ^ 2) 1 S) :
@@ -183,24 +194,24 @@ theorem IsPreconnected.eq_one_or_eq_neg_one_of_sq_eq [Ring 𝕜] [NoZeroDivisors
     simpa only [EqOn, Pi.one_apply, Pi.pow_apply, sq_eq_one_iff] using! hsq
   simpa using! hS.eqOn_const_of_mapsTo (toFinite _).isDiscrete hf hmaps
 
-/-- If `f, g` are functions `α → 𝕜`, both continuous on a preconnected set `S`, with
+/-- If `f, g` are functions `X → 𝕜`, both continuous on a preconnected set `S`, with
 `f ^ 2 = g ^ 2` on `S`, and `g z ≠ 0` all `z ∈ S`, then either `f = g` or `f = -g` on
 `S`. -/
 theorem IsPreconnected.eq_or_eq_neg_of_sq_eq [Field 𝕜] [ContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hg : ContinuousOn g S)
-    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : α}, x ∈ S → g x ≠ 0) :
+    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : X}, x ∈ S → g x ≠ 0) :
     EqOn f g S ∨ EqOn f (-g) S := by
   have hsq : EqOn ((f / g) ^ 2) 1 S := fun x hx => by
     simpa [div_eq_one_iff_eq (pow_ne_zero _ (hg_ne hx)), div_pow] using hsq hx
   simpa +contextual [EqOn, div_eq_iff (hg_ne _)]
     using hS.eq_one_or_eq_neg_one_of_sq_eq (hf.div hg fun z => hg_ne) hsq
 
-/-- If `f, g` are functions `α → 𝕜`, both continuous on a preconnected set `S`, with
+/-- If `f, g` are functions `X → 𝕜`, both continuous on a preconnected set `S`, with
 `f ^ 2 = g ^ 2` on `S`, and `g z ≠ 0` all `z ∈ S`, then as soon as `f = g` holds at
 one point of `S` it holds for all points. -/
 theorem IsPreconnected.eq_of_sq_eq [Field 𝕜] [ContinuousInv₀ 𝕜] [ContinuousMul 𝕜]
     (hS : IsPreconnected S) (hf : ContinuousOn f S) (hg : ContinuousOn g S)
-    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : α}, x ∈ S → g x ≠ 0) {y : α} (hy : y ∈ S)
+    (hsq : EqOn (f ^ 2) (g ^ 2) S) (hg_ne : ∀ {x : X}, x ∈ S → g x ≠ 0) {y : X} (hy : y ∈ S)
     (hy' : f y = g y) : EqOn f g S := fun x hx => by
   rcases hS.eq_or_eq_neg_of_sq_eq hf hg @hsq @hg_ne with (h | h)
   · exact h hx

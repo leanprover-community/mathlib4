@@ -6,17 +6,22 @@ Authors: Johan Commelin
 
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Export cross-reference data as JSON
 
-Elaborating this file writes a JSON file listing every Mathlib declaration tagged with
-`@[wikidata ...]`, `@[stacks ...]`, `@[kerodon ...]`, `@[lmfdb ...]`, `@[dlmf ...]`, or
-`@[oeis ...]` together with its source file, line number, and the referenced identifiers.
+Elaborating this file writes a JSON file listing every Mathlib declaration with a `CrossRef.Tag`
+attribute (e.g.: `@[stacks ...]`), with its source file, line number, referenced identifier and
+resolved reference url(s).
 
 The cross-references are read from the ambient environment (like the `#stacks_tags` command), so
 the file must be run with the full `Mathlib` import elaborated:
 
-  lake env lean scripts/export_crossrefs.lean
+```code bash
+lake env lean scripts/export_crossrefs.lean
+```
 
 The output path is taken from the `CROSSREFS_OUT` environment variable (default `crossrefs.json`)
 and the recorded source commit from `CROSSREFS_COMMIT` (default `unknown`).
@@ -51,7 +56,8 @@ def buildEntries (env : Environment) : Array Json := Id.run do
     let tags := tags.qsort fun a b =>
       (compare a.database b.database).then (compare a.tag b.tag) |>.isLT
     let refs : Array Json := tags.map fun t =>
-      json% { db : $(t.database.shortName), id : $(t.tag), comment : $(t.comment) }
+      json% { db : $(t.database.shortName), id : $(t.tag), comment : $(t.comment),
+              url : $(t.database.url t.tag) }
     let (mod, line) := declLocation env decl |>.getD ("", 0)
     json% { decl : $(decl.toString), module : $(mod), line : $(line), refs : $(refs) }
 

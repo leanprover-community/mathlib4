@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Monoid
 
 import Mathlib.Analysis.Calculus.TangentCone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product of sets with unique differentiability property
 
@@ -35,7 +32,7 @@ variable {𝕜 E F : Type*} [Semiring 𝕜]
 theorem subset_tangentConeAt_prod_left (ht : y ∈ closure t) :
     LinearMap.inl 𝕜 E F '' tangentConeAt 𝕜 s x ⊆ tangentConeAt 𝕜 (s ×ˢ t) (x, y) := by
   rw [← tangentConeAt_closure (s := s ×ˢ t), closure_prod_eq]
-  rintro _ ⟨z, hz, rfl⟩
+  rintro - ⟨z, hz, rfl⟩
   rcases exists_fun_of_mem_tangentConeAt hz with ⟨ι, l, hl, c, d, hd₀, hds, hcd⟩
   refine mem_tangentConeAt_of_seq l c (fun n ↦ (d n, 0)) (hd₀.prodMk_nhds tendsto_const_nhds)
     (hds.mono fun n hn ↦ by simp [ht, subset_closure hn]) ?_
@@ -45,7 +42,7 @@ theorem subset_tangentConeAt_prod_left (ht : y ∈ closure t) :
 theorem subset_tangentConeAt_prod_right (hs : x ∈ closure s) :
     LinearMap.inr 𝕜 E F '' tangentConeAt 𝕜 t y ⊆ tangentConeAt 𝕜 (s ×ˢ t) (x, y) := by
   rw [← tangentConeAt_closure (s := s ×ˢ t), closure_prod_eq]
-  rintro _ ⟨z, hz, rfl⟩
+  rintro - ⟨z, hz, rfl⟩
   rcases exists_fun_of_mem_tangentConeAt hz with ⟨ι, l, hl, c, d, hd₀, hds, hcd⟩
   refine mem_tangentConeAt_of_seq l c (fun n ↦ (0, d n)) (tendsto_const_nhds.prodMk_nhds hd₀)
     (hds.mono fun n hn ↦ by simp [hs, subset_closure hn]) ?_
@@ -60,7 +57,7 @@ theorem UniqueDiffWithinAt.prod (hs : UniqueDiffWithinAt 𝕜 s x)
   refine ⟨?_, hs.2, ht.2⟩
   have : _ ≤ Submodule.span 𝕜 (tangentConeAt 𝕜 (s ×ˢ t) (x, y)) := Submodule.span_mono
     (union_subset (subset_tangentConeAt_prod_left ht.2) (subset_tangentConeAt_prod_right hs.2))
-  rw [LinearMap.span_inl_union_inr, IsConcreteLE.le_iff] at this
+  rw [LinearMap.span_inl_union_inr, le_iff_mem_imp_mem] at this
   exact (hs.1.prod ht.1).mono this
 
 /-- The product of two sets of unique differentiability is a set of unique differentiability. -/

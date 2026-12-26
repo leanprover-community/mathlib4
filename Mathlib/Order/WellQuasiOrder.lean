@@ -28,14 +28,16 @@ wqo, pwo, well quasi-order, partial well order, dickson order
 
 variable {α β : Type*} {r : α → α → Prop} {s : β → β → Prop}
 
-/-- A well quasi-order or WQO is a relation such that any infinite sequence contains an infinite
+/--
+A well quasi-order or WQO is a relation such that any infinite sequence contains an infinite
 monotonic subsequence, or equivalently, two elements `f m` and `f n` with `m < n` and
 `r (f m) (f n)`.
 
 For a preorder, this is equivalent to having a well-founded order with no infinite antichains.
 
 Despite the nomenclature, we don't require the relation to be preordered. Moreover, a well
-quasi-order will not in general be a well-order. -/
+quasi-order will not in general be a well-order.
+-/
 def WellQuasiOrdered (r : α → α → Prop) : Prop :=
   ∀ f : ℕ → α, ∃ m n : ℕ, m < n ∧ r (f m) (f n)
 
@@ -47,7 +49,7 @@ theorem IsAntichain.finite_of_wellQuasiOrdered {s : Set α} (hs : IsAntichain r 
   by_contra! hi
   obtain ⟨m, n, hmn, h⟩ := hr fun n => hi.natEmbedding _ n
   exact hmn.ne ((hi.natEmbedding _).injective <| Subtype.val_injective <|
-    hs.eq (hi.natEmbedding _ m).2 (hi.natEmbedding _ n).2 h)
+    hs.eq (hi.natEmbedding _ m).property (hi.natEmbedding _ n).property h)
 
 theorem Finite.wellQuasiOrdered (r : α → α → Prop) [Finite α] [Std.Refl r] :
     WellQuasiOrdered r := by
@@ -97,7 +99,7 @@ theorem WellQuasiOrdered.pi {ι : Type*} {α : ι → Type*} [Finite ι] {r : �
   refine Finset.cons_induction ?_ ?_
   · intro f
     exists RelEmbedding.refl (· ≤ ·)
-    simp only [IsEmpty.forall_iff, imp_true_iff, Finset.notMem_empty]
+    simp
   · intro i s hi ih f
     obtain ⟨g, hg⟩ := (hr i).exists_monotone_subseq (f · i)
     obtain ⟨g', hg'⟩ := ih (f ∘ g)
@@ -117,9 +119,11 @@ theorem WellQuasiOrdered.of_surjective {α β} {r : α → α → Prop}
   have ⟨_, _, hle, hr⟩ := h (Function.surjInv hf ∘ seq)
   exact ⟨_, _, hle, by simpa [Function.surjInv_eq] using f.map_rel hr⟩
 
-/-- A typeclass for an order with a well-quasi-ordered `≤` relation.
+/--
+A typeclass for an order with a well-quasi-ordered `≤` relation.
 
-Note that this is unlike `WellFoundedLT`, which instead takes a `<` relation. -/
+Note that this is unlike `WellFoundedLT`, which instead takes a `<` relation.
+-/
 @[mk_iff wellQuasiOrderedLE_def]
 class WellQuasiOrderedLE (α : Type*) [LE α] where
   wqo : @WellQuasiOrdered α (· ≤ ·)
@@ -170,7 +174,7 @@ theorem wellQuasiOrderedLE_iff :
     exact (RelEmbedding.ofMonotone _ h1).swap
   · contrapose! hc
     refine ⟨Set.range (f ∘ g), ?_, ?_⟩
-    · rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩ _ hf
+    · rintro - ⟨m, rfl⟩ - ⟨n, rfl⟩ _ hf
       obtain h | rfl | h := lt_trichotomy m n
       · exact hc _ _ (g.strictMono h) hf
       · contradiction

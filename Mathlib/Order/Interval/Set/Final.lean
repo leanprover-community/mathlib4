@@ -9,7 +9,6 @@ public import Mathlib.CategoryTheory.Filtered.Final
 
 /-!
 # Final functors between intervals
-
 -/
 
 public section
@@ -17,7 +16,7 @@ public section
 universe u
 
 instance Set.Ici.subtype_functor_final {J : Type u} [LinearOrder J] (j : J) :
-    (Subtype.mono_coe (· ∈ Set.Ici j)).functor.Final := by
+    (Subtype.val_monotone (· ∈ Set.Ici j)).functor.Final := by
   rw [Monotone.final_functor_iff]
   intro k
   exact ⟨⟨max j k, le_max_left _ _⟩, le_max_right _ _⟩

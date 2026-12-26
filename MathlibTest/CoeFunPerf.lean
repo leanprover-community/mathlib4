@@ -5,11 +5,13 @@ import Mathlib
 /-
 Test that synthesis of `CoeFun` fails quickly.
 Currently, it only tries the following instances:
+
 - `DFunLike.toCoeFun`
 - `RKHS.instFunLike`
 - `EquivLike.toFunLike`
 
 Hint: if this test fails, consider:
+
 * using unbundled inheritance from `FunLike`: turn
    `class MyClass extends FunLike F A B where ...` into `class MyClass [FunLike F A B] where ...` or,
 * reordering arguments so classes with fewer instances come first.

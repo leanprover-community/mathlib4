@@ -10,15 +10,17 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-
 /-!
 # Pointed cones
 
-A *pointed cone* is defined to be a submodule of a module where the scalars are restricted to be
+A _pointed cone_ is defined to be a submodule of a module where the scalars are restricted to be
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
 
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
 -/
 
 @[expose] public section
@@ -49,7 +51,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R] [AddCommMonoid E] [Modu
 
 instance : Coe (Submodule R E) (PointedCone R E) := ⟨ofSubmodule⟩
 
-@[simp] lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
+lemma coe_ofSubmodule (S : Submodule R E) : (ofSubmodule S : Set E) = S := rfl
 
 lemma mem_ofSubmodule_iff {S : Submodule R E} {x : E} : x ∈ (S : PointedCone R E) ↔ x ∈ S := .rfl
 
@@ -114,6 +116,10 @@ instance : Coe (PointedCone R E) (ConvexCone R E) where
 theorem toConvexCone_injective : Injective ((↑) : PointedCone R E → ConvexCone R E) :=
   fun _ _ => by simp [toConvexCone]
 
+@[simp, norm_cast]
+theorem toConvexCone_inj : (C₁ : ConvexCone R E) = C₂ ↔ C₁ = C₂ :=
+  toConvexCone_injective.eq_iff
+
 @[simp]
 theorem pointed_toConvexCone (C : PointedCone R E) : (C : ConvexCone R E).Pointed := by
   simp [toConvexCone, ConvexCone.Pointed]
@@ -145,7 +151,7 @@ def _root_.ConvexCone.toPointedCone (C : ConvexCone R E) (hC : C.Pointed) : Poin
       convert hC
       simp [← hzero]
     · apply ConvexCone.smul_mem
-      · convert hpos
+      · exact hpos
       · exact hx
 
 @[simp]
@@ -180,10 +186,12 @@ def ofConeComb (C : Set E) (nonempty : C.Nonempty)
   .ofLinearComb C nonempty fun x hx y hy ⟨a, ha⟩ ⟨b, hb⟩ => coneComb x hx y hy a ha b hb
 
 variable (R) in
-/-- The cone hull of a set `s` is the smallest pointed cone that contains `s`.
+/--
+The cone hull of a set `s` is the smallest pointed cone that contains `s`.
 
 Pointed cones being defined as submodules over nonnegative scalars, this is implemented as
-the submodule span of `s` w.r.t. nonnegative scalars. -/
+the submodule span of `s` w.r.t. nonnegative scalars.
+-/
 abbrev hull (s : Set E) : PointedCone R E := span R≥0 s
 
 lemma subset_hull {s : Set E} : s ⊆ PointedCone.hull R s := subset_span
@@ -197,7 +205,8 @@ lemma mem_hull_set {s : Set E} : x ∈ hull R s ↔
   rw [mem_span_set]
   constructor
   · rintro ⟨c, hc, rfl⟩
-    exact ⟨⟨c.support, Subtype.val ∘ c, by simp [← Subtype.val_inj]⟩, hc, fun y ↦ (c y).2, rfl⟩
+    exact ⟨⟨c.support, Nonneg.val ∘ c, by simp [← Nonneg.val_inj]⟩, hc,
+      fun y ↦ (c y).val_nonneg, rfl⟩
   · rintro ⟨c, hc, hc₀, rfl⟩
     exact ⟨⟨c.support, fun y ↦ ⟨c y, hc₀ _⟩, by simp⟩, hc, rfl⟩
 
@@ -218,11 +227,11 @@ meta def hull.unexpander : Lean.PrettyPrinter.Unexpander
 lemma mem_hull_singleton {x y : E} :
     y ∈ R ∙₊ x ↔ ∃ r : R, 0 ≤ r ∧ r • x = y := by
   rw [mem_span_singleton]
-  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.1, r.2, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
+  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.val, r.val_nonneg, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
 
 theorem le_hull_singleton_iff {C : PointedCone R E} {x : E} :
     C ≤ R ∙₊ x ↔ ∀ y ∈ C, ∃ r : R, 0 ≤ r ∧ r • x = y := by
-  simp_rw [IsConcreteLE.le_iff, mem_hull_singleton]
+  simp_rw [le_iff_mem_imp_mem, mem_hull_singleton]
 
 end Definitions
 
@@ -234,15 +243,13 @@ variable [AddCommMonoid F] [Module R F]
 variable [AddCommMonoid G] [Module R G]
 
 /-!
-
 ## Maps between pointed cones
 
 There is already a definition of maps between submodules, `Submodule.map`. In our case, these maps
 are induced from linear maps between the ambient modules that are linear over nonnegative scalars.
 Such maps are unlikely to be of any use in practice. So, we construct some API to define maps
 between pointed cones induced from linear maps between the ambient modules that are linear over
-*all* scalars.
-
+_all_ scalars.
 -/
 
 /-- The image of a pointed cone under an `R`-linear map is a pointed cone. -/
@@ -292,28 +299,40 @@ theorem mem_comap {f : E →ₗ[R] F} {C : PointedCone R F} {x : E} : x ∈ C.co
 
 end Maps
 
-section PositiveCone
+section Nonneg
 
 variable (R E)
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
 
-/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The pointed cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with other cone types. -/
 @[simps!]
-def positive : PointedCone R E where
+def nonneg : PointedCone R E where
   __ := AddSubmonoid.nonneg E
-  smul_mem' c _ hx := by simpa using smul_nonneg c.property hx
+  smul_mem' c _ hx := by simpa using smul_nonneg c.val_nonneg hx
+
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
+
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
 
 @[simp]
-theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
+theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
 
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
 @[simp, norm_cast]
-theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.nonneg R E :=
   rfl
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias toConvexCone_positive := toConvexCone_nonneg
+
+end Nonneg
 
 section AddCommGroup
 

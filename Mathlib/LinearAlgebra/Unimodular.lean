@@ -6,14 +6,15 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+
+import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-!
 # Unimodular elements and completion to a basis
 
-An element `v` of a module is *unimodular* if some linear functional takes the value `1` at `v`.
+An element `v` of a module is _unimodular_ if some linear functional takes the value `1` at `v`.
 For a free module this is equivalent to the coordinates of `v` in any basis generating the unit
-ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a *primitive* vector).
+ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a _primitive_ vector).
 
 ## Main definitions
 
@@ -32,7 +33,7 @@ ideal (for `M = ℤⁿ`: the gcd of the coordinates is `1`, i.e. `v` is a *primi
 
 ## References
 
-* [T. Y. Lam, *Serre's Problem on Projective Modules*][lam_2006].
+* {cite "lam_2006"}[T. Y. Lam, _Serre's Problem on Projective Modules_].
 -/
 
 public section
@@ -41,7 +42,7 @@ namespace Module
 
 variable (R : Type*) [Semiring R] {M : Type*} [AddCommMonoid M] [Module R M]
 
-/-- An element `v` of an `R`-module is *unimodular* if some linear functional takes the value
+/-- An element `v` of an `R`-module is _unimodular_ if some linear functional takes the value
 `1` at `v`. -/
 def IsUnimodular (v : M) : Prop := ∃ f : M →ₗ[R] R, f v = 1
 
@@ -64,9 +65,9 @@ functionals on `M`. In particular this ideal does not depend on `b`. -/
 theorem span_repr_eq_range_applyₗ {ι : Type*} (b : Basis ι R M) (v : M) :
     Ideal.span (Set.range (b.repr v)) = LinearMap.range (LinearMap.applyₗ v) := by
   refine le_antisymm (Ideal.span_le.mpr ?_) ?_
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     exact ⟨b.coord i, rfl⟩
-  · rintro _ ⟨f, rfl⟩
+  · rintro - ⟨f, rfl⟩
     simp only [LinearMap.applyₗ_apply_apply, ← congr_arg f (b.linearCombination_repr v),
       Finsupp.linearCombination_apply, map_finsuppSum, map_smul, smul_eq_mul]
     exact Submodule.finsuppSum_mem R _ _ _ fun i _ ↦
@@ -84,7 +85,7 @@ section Algebra
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Nontrivial A] [Algebra R A]
 
-/-- In a nonzero algebra that is free as a module, `1` is *unimodular*. -/
+/-- In a nonzero algebra that is free as a module, `1` is _unimodular_. -/
 theorem _root_.Module.Free.isUnimodular_one [Module.Free R A] : IsUnimodular R (1 : A) :=
   isUnimodular_iff_span_repr_eq_top.mpr (Module.Free.chooseBasis R A).span_repr_one_eq_top
 

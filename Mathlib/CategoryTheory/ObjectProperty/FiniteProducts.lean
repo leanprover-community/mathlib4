@@ -21,7 +21,6 @@ We introduce a constructor for `P.IsClosedUnderFiniteProducts`
 assuming `P.IsClosedUnderBinaryProducts`,
 `P.IsClosedUnderLimitsOfShape (Discrete.{0} PEmpty)` and that `C`
 has finite products.
-
 -/
 
 universe w
@@ -41,7 +40,7 @@ abbrev IsClosedUnderBinaryProducts :=
 lemma prop_of_isLimit_binaryFan [P.IsClosedUnderBinaryProducts] {X Y : C} {B : BinaryFan X Y}
     (hB : IsLimit B) (hX : P X) (hY : P Y) :
     P B.pt :=
-  P.prop_of_isLimit hB (by rintro ⟨_ | _⟩ <;> assumption)
+  P.prop_of_isLimit hB (by rintro ⟨- | -⟩ <;> assumption)
 
 lemma prop_prod [P.IsClosedUnderBinaryProducts] (X Y : C) [HasBinaryProduct X Y]
     (hX : P X) (hY : P Y) :
@@ -112,7 +111,7 @@ instance [P.ContainsZero] [P.IsClosedUnderIsomorphisms] :
     obtain ⟨Z, hZ, hZ₂⟩ := P.exists_prop_of_containsZero
     have hX : IsTerminal X :=
       (IsLimit.equivOfNatIsoOfIso p.diag.uniqueFromEmpty _ _
-        (by exact Cone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).1 p.isLimit
+        (by exact Cone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).toFun p.isLimit
     exact P.prop_of_isZero (IsZero.of_iso hZ
       (IsLimit.conePointUniqueUpToIso hX (IsZero.isTerminal hZ)))
 
@@ -133,7 +132,7 @@ abbrev IsClosedUnderBinaryCoproducts :=
 lemma prop_of_isColimit_binaryCofan [P.IsClosedUnderBinaryCoproducts] {X Y : C}
     {B : BinaryCofan X Y} (hB : IsColimit B) (hX : P X) (hY : P Y) :
     P B.pt :=
-  P.prop_of_isColimit hB (by rintro ⟨_ | _⟩ <;> assumption)
+  P.prop_of_isColimit hB (by rintro ⟨- | -⟩ <;> assumption)
 
 lemma prop_coprod [P.IsClosedUnderBinaryCoproducts] (X Y : C) [HasBinaryCoproduct X Y]
     (hX : P X) (hY : P Y) :
@@ -205,7 +204,7 @@ instance [P.ContainsZero] [P.IsClosedUnderIsomorphisms] :
     obtain ⟨Z, hZ, hZ₂⟩ := P.exists_prop_of_containsZero
     have hX : IsInitial X :=
       (IsColimit.equivOfNatIsoOfIso p.diag.uniqueFromEmpty _ _
-        (by exact Cocone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).1 p.isColimit
+        (by exact Cocone.ext (Iso.refl _) (by rintro ⟨⟨⟩⟩))).toFun p.isColimit
     exact P.prop_of_isZero (IsZero.of_iso hZ
       (IsColimit.coconePointUniqueUpToIso hX (IsZero.isInitial hZ)))
 

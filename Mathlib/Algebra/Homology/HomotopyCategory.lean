@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 public import Mathlib.CategoryTheory.Quotient.Linear
 public import Mathlib.CategoryTheory.Quotient.Preadditive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The homotopy category
 
@@ -45,6 +42,7 @@ instance homotopy_congruence : Congruence (homotopic V c) where
 
 /-- `HomotopyCategory V c` is the category of chain complexes of shape `c` in `V`,
 with chain maps identified when they are homotopic. -/
+@[reducible]
 def HomotopyCategory :=
   CategoryTheory.Quotient (homotopic V c)
 
@@ -134,12 +132,11 @@ def homotopyOutMap {C D : HomologicalComplex V c} (f : C ⟶ D) :
   apply homotopyOfEq
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 theorem quotient_map_out_comp_out {C D E : HomotopyCategory V c} (f : C ⟶ D) (g : D ⟶ E) :
     (quotient V c).map (Quot.out f ≫ Quot.out g) = f ≫ g := by simp
 
 /-- Homotopy equivalent complexes become isomorphic in the homotopy category. -/
-@[simps]
+@[simps, implicit_reducible]
 def isoOfHomotopyEquiv {C D : HomologicalComplex V c} (f : HomotopyEquiv C D) :
     (quotient V c).obj C ≅ (quotient V c).obj D where
   hom := (quotient V c).map f.hom
@@ -167,7 +164,7 @@ def homotopyEquivOfIso {C D : HomologicalComplex V c}
 variable (V c) in
 lemma quotient_inverts_homotopyEquivalences :
     (HomologicalComplex.homotopyEquivalences V c).IsInvertedBy (quotient V c) := by
-  rintro K L _ ⟨e, rfl⟩
+  rintro K L - ⟨e, rfl⟩
   change IsIso (isoOfHomotopyEquiv e).hom
   infer_instance
 
@@ -309,7 +306,7 @@ def Functor.preimageHomotopy
     (H : Homotopy ((F.mapHomologicalComplex c).map f₁) ((F.mapHomologicalComplex c).map f₂)) :
     Homotopy f₁ f₂ where
   hom i j := F.preimage (H.hom i j)
-  zero i j hij := F.map_injective (by simp only [map_preimage, Functor.map_zero, H.zero i j hij])
+  zero i j hij := F.map_injective (by simp [H.zero i j hij])
   comm i := F.map_injective (by simp [dsimp% H.comm i, dNext, prevD])
 
 instance (F : V ⥤ W) [F.Full] [F.Faithful] [F.Additive] :

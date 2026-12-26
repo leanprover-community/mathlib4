@@ -8,11 +8,9 @@ module
 public import Mathlib.FieldTheory.Galois.Infinite
 
 /-!
-
 # Abelian extensions
 
 In this file, we define the typeclass of abelian extensions and provide some basic API.
-
 -/
 
 public section
@@ -49,7 +47,7 @@ variable {K L M} in
 omit [IsScalarTower K L M] [Algebra L M] in
 lemma IsAbelianGalois.of_algHom (f : L →ₐ[K] M) [IsAbelianGalois K M] :
     IsAbelianGalois K L :=
-  letI := f.toRingHom.toAlgebra
+  letI := f.toAlgebra
   haveI := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   .tower_bot K L M
 

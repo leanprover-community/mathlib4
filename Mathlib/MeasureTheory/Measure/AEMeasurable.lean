@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import Mathlib.MeasureTheory.Measure.Trim
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Almost everywhere measurable functions
 
@@ -104,10 +101,14 @@ theorem sum_measure [Countable ι] {μ : ι → Measure α} (h : ∀ i, AEMeasur
     refine (piecewise_eq_of_notMem _ _ _ ?_).symm
     exact fun h => hx (mem_iInter.1 h i)
 
+theorem of_measureSum {μ : ι → Measure α} {i : ι} (h : AEMeasurable f (sum μ)) :
+    AEMeasurable f (μ i) :=
+  h.mono_measure (le_sum _ _)
+
 @[simp]
 theorem _root_.aemeasurable_sum_measure_iff [Countable ι] {μ : ι → Measure α} :
     AEMeasurable f (sum μ) ↔ ∀ i, AEMeasurable f (μ i) :=
-  ⟨fun h _ => h.mono_measure (le_sum _ _), sum_measure⟩
+  ⟨fun h _ => h.of_measureSum, sum_measure⟩
 
 @[simp]
 theorem _root_.aemeasurable_add_measure_iff :
@@ -140,7 +141,7 @@ theorem _root_.aemeasurable_iUnion_iff [Countable ι] {s : ι → Set α} :
 theorem _root_.aemeasurable_union_iff {s t : Set α} :
     AEMeasurable f (μ.restrict (s ∪ t)) ↔
       AEMeasurable f (μ.restrict s) ∧ AEMeasurable f (μ.restrict t) := by
-  simp only [union_eq_iUnion, aemeasurable_iUnion_iff, Bool.forall_bool, cond, and_comm]
+  simp [union_eq_iUnion, cond, and_comm]
 
 @[fun_prop]
 theorem smul_measure [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
@@ -194,7 +195,7 @@ theorem exists_ae_eq_range_subset (H : AEMeasurable f μ) {t : Set β} (ht : ∀
   let g : α → β := piecewise s (fun _ => h₀.some) (H.mk f)
   refine ⟨g, ?_, ?_, ?_⟩
   · exact Measurable.piecewise (measurableSet_toMeasurable _ _) measurable_const H.measurable_mk
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     by_cases hx : x ∈ s
     · simpa [g, hx] using h₀.some_mem
     · simp only [g, hx, piecewise_eq_of_notMem, not_false_iff]
@@ -261,7 +262,7 @@ theorem MeasurableEmbedding.aemeasurable_comp_iff {g : β → γ} (hg : Measurab
 
 theorem aemeasurable_restrict_iff_comap_subtype {s : Set α} (hs : MeasurableSet s) {μ : Measure α}
     {f : α → β} : AEMeasurable f (μ.restrict s) ↔ AEMeasurable (f ∘ (↑) : s → β) (comap (↑) μ) := by
-  rw [← map_comap_subtype_coe hs, (MeasurableEmbedding.subtype_coe hs).aemeasurable_map_iff]
+  rw [← map_comap_subtypeVal hs, (MeasurableEmbedding.subtypeVal hs).aemeasurable_map_iff]
 
 @[to_additive]
 theorem aemeasurable_one [One β] : AEMeasurable (fun _ : α => (1 : β)) μ :=
@@ -377,13 +378,13 @@ lemma MeasureTheory.NullMeasurable.aemeasurable {f : α → β}
     [hc : MeasurableSpace.CountablyGenerated β] (h : NullMeasurable f μ) : AEMeasurable f μ := by
   classical
   nontriviality β; inhabit β
-  rcases hc.1 with ⟨S, hSc, rfl⟩
+  rcases hc.isCountablyGenerated with ⟨S, hSc, rfl⟩
   choose! T hTf hTm hTeq using fun s hs ↦ (h <| .basic s hs).exists_measurable_subset_ae_eq
   choose! U hUf hUm hUeq using fun s hs ↦ (h <| .basic s hs).exists_measurable_superset_ae_eq
   set v := ⋃ s ∈ S, U s \ T s
   have hvm : MeasurableSet v := .biUnion hSc fun s hs ↦ (hUm s hs).diff (hTm s hs)
-  have hvμ : μ v = 0 := (measure_biUnion_null_iff hSc).2 fun s hs ↦ ae_le_set.1
-    ((hUeq s hs).trans (hTeq s hs).symm).le
+  have hvμ : μ v = 0 := (measure_biUnion_null_iff hSc).2 fun s hs ↦ ae_subset.1
+    ((hUeq s hs).trans (hTeq s hs).symm).subset
   refine ⟨v.piecewise (fun _ ↦ default) f, ?_, measure_mono_null (fun x ↦
     not_imp_comm.2 fun hxv ↦ (piecewise_eq_of_notMem _ _ _ hxv).symm) hvμ⟩
   refine measurable_of_restrict_of_restrict_compl hvm ?_ ?_
@@ -414,7 +415,7 @@ lemma MeasureTheory.NullMeasurable.aemeasurable_of_aerange {f : α → β} {t : 
     rw [range_subset_iff] at hf't
     lift f' to α → t using hf't
     replace hf'm : NullMeasurable f' μ := hf'm.measurable'.subtype_mk
-    exact (measurable_subtype_coe.comp_aemeasurable hf'm.aemeasurable).congr hff'.symm
+    exact (measurable_subtypeVal.comp_aemeasurable hf'm.aemeasurable).congr hff'.symm
 
 section prop
 

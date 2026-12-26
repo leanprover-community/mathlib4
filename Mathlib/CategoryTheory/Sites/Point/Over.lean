@@ -19,7 +19,6 @@ Given a point `Φ` of a site `(C, J)`, an object `X : C`, and `x : Φ.fiber.obj 
 we define a point `Φ.over x` of the site `(Over X, J.over X)`.
 
 We show that if `(C, J)` has enough points, then so does `(Over X, J.over X)`.
-
 -/
 
 @[expose] public section
@@ -74,7 +73,7 @@ lemma IsConservativeFamilyOfPoints.over
     obtain ⟨ι, Z, g, rfl⟩ := S.exists_eq_ofArrows
     rw [hP.jointly_reflect_ofArrows_mem_of_small]
     intro Φ y
-    obtain ⟨T, a, ⟨_, b, _, ⟨i⟩, hb⟩, ⟨z, hz₁⟩, hz₂⟩ := hS (⟨_, ⟨⟨Φ, Φ.obj.fiber.map f y⟩⟩⟩)
+    obtain ⟨T, a, ⟨-, b, -, ⟨i⟩, hb⟩, ⟨z, hz₁⟩, hz₂⟩ := hS (⟨_, ⟨⟨Φ, Φ.obj.fiber.map f y⟩⟩⟩)
       (⟨by exact y, by rw [FunctorToTypes.mem_fromOverSubfunctor_iff]; rfl⟩)
     rw [Subtype.ext_iff] at hz₂
     exact ⟨i, Φ.obj.fiber.map b z,

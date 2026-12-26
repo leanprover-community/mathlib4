@@ -8,29 +8,29 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 
+import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-!
-
 # Bessel function
 
 We introduce Bessel functions in this file. Bessel functions commonly take two complex parameters
 `a` and `x`. They are analytic for `x ∈ Complex.slitPlane`. We also provide scoped notation in
 the namespace `Complex` for these functions.
 
-## `Complex.besselJ a x`: Bessel function of the first kind $J_a(x)$
+## `Complex.besselJ a x`: Bessel function of the first kind $`J_a(x)`
 
-The Bessel function $J_a(x)$ has the representation
-$$
+The Bessel function $`J_a(x)` has the representation
+$$`
 J_a(x) = (x / 2)^a \frac{₀F₁(-; a + 1; -(x/2)^2)} {Γ(a + 1)}
-$$
-where $₀F₁$ is the hypergeometric function.
+`
+where `₀F₁` is the hypergeometric function.
 Based on this, we define `Complex.besselJ a x` using `Complex.regularizedHGFun` for the fraction
-part which removes the singularity for negative integer $a$.
+part which removes the singularity for negative integer `a`.
 
 This function is analytic for all `x` when `a` is an integer. (see `Complex.analyticAt_besselJ_int`)
 
-$J_a(0) = 0$ for all complex $a \ne 0$. For $a = 0$, we have $J_0(0) = 1$.
+$`J_a(0) = 0` for all complex $`a \ne 0`. For `a = 0`, we have $`J_0(0) = 1`.
 (See `Complex.besselJ_zero`)
 
 ## TODO
@@ -39,7 +39,6 @@ $J_a(0) = 0$ for all complex $a \ne 0$. For $a = 0$, we have $J_0(0) = 1$.
 * Differential equations
 * Generating functions
 * Bessel's integrals
-
 -/
 
 @[expose] public noncomputable section
@@ -50,7 +49,7 @@ namespace Complex
 
 local notation "F₀₁(" a ")" => regularizedHGFun 0 {(a : ℂ)}
 
-/-- Bessel function of the first kind $J_a(x)$. -/
+/-- Bessel function of the first kind $`J_a(x)`. -/
 @[pp_nodot, dlmf 10.2.E2]
 noncomputable def besselJ (a x : ℂ) := (x / 2) ^ a * F₀₁(a + 1) (- (x / 2) ^ 2)
 
@@ -58,7 +57,7 @@ local notation "J" => besselJ
 
 theorem besselJ_def : J = fun a x ↦ (x / 2) ^ a * F₀₁(a + 1) (- (x / 2) ^ 2) := rfl
 
-/-- `J a` is even or odd when $a$ is even or odd, respectively. -/
+/-- `J a` is even or odd when `a` is even or odd, respectively. -/
 theorem besselJ_int_neg (a : ℤ) (x : ℂ) : J a (-x) = (-1) ^ a * J a x := by
   simp [besselJ_def, ← mul_assoc, neg_div, ← mul_zpow]
 
@@ -137,5 +136,56 @@ theorem two_mul_self_mul_besselJ (a : ℂ) (x : ℂ) :
       grind [sub_add_cancel, cpow_add, cpow_one]
     _ = _ := by
       grind [cpow_one]
+
+@[dlmf 10.6.E2]
+theorem mul_deriv_besselJ_eq_besselJ_add_one (a : ℂ) {x : ℂ} (h : x ∈ slitPlane) :
+    x * deriv (J a) x = a * J a x - x * J (a + 1) x := by
+  have hx2 : x / 2 ∈ slitPlane := by simpa [slitPlane] using h
+  have hx0 : x / 2 ≠ 0 := fun h ↦ by simp_all
+  unfold besselJ
+  calc
+    _ = x * (deriv (fun x ↦ (x / 2) ^ a) x * F₀₁(a + 1) (-(x / 2) ^ 2) +
+        (x / 2) ^ a * deriv ((fun x ↦ F₀₁(a + 1) x) ∘ fun x ↦ -(x / 2) ^ 2) x) := by
+      rw [deriv_fun_mul (by fun_prop) (by fun_prop), Function.comp_def]
+    _ = 2 * (x / 2) * deriv (fun x ↦ (x / 2) ^ a) x * F₀₁(a + 1) (-(x / 2) ^ 2) + x *
+        (x / 2) ^ a * (F₀₁(a + 1 + 1) (-(x / 2) ^ 2) * (-x / 2)) := by
+      rw [deriv_comp _ (by fun_prop) (by fun_prop), deriv_regularizedHGFun (by simp)]
+      simp
+      ring
+    _ = _ := by
+      rw [_root_.deriv_cpow_const (by fun_prop) (by exact hx2), deriv_div_const, deriv_id'']
+      grind [cpow_add, cpow_one, cpow_sub]
+
+@[dlmf 10.6.E2]
+theorem mul_deriv_besselJ_eq_besselJ_sub_one (a : ℂ) {x : ℂ} (h : x ∈ slitPlane) :
+    x * deriv (J a) x = x * J (a - 1) x - a * J a x := by
+  linear_combination two_mul_self_mul_besselJ a x + mul_deriv_besselJ_eq_besselJ_add_one a h
+
+@[dlmf 10.6.E1]
+theorem two_mul_deriv_besselJ (a : ℂ) {x : ℂ} (h : x ∈ slitPlane) :
+    2 * deriv (J a) x = J (a - 1) x - J (a + 1) x := by
+  have hx0 : x ≠ 0 := fun h ↦ by simp_all
+  rw [← mul_left_inj' hx0]
+  linear_combination mul_deriv_besselJ_eq_besselJ_sub_one a h +
+    mul_deriv_besselJ_eq_besselJ_add_one a h
+
+@[dlmf 10.6.E1]
+theorem two_mul_deriv_besselJ_int (a : ℤ) (x : ℂ) :
+    2 * deriv (J a) x = J (a - 1) x - J (a + 1) x := by
+  revert x
+  rw [← funext_iff]
+  apply AnalyticOnNhd.eq_of_frequently_eq (by fun_prop) (by norm_cast; fun_prop) (z₀ := 1)
+  refine (eventually_nhdsWithin_of_eventually_nhds (eventually_nhds_iff.mpr ?_)).frequently
+  exact ⟨slitPlane, fun x hx ↦ two_mul_deriv_besselJ a hx, isOpen_slitPlane, by simp⟩
+
+@[dlmf 10.6.E2]
+theorem mul_deriv_besselJ_eq_besselJ_add_one_int (a : ℤ) (x : ℂ) :
+    x * deriv (J a) x = a * J a x - x * J (a + 1) x := by
+  linear_combination x * two_mul_deriv_besselJ_int a x / 2 - two_mul_self_mul_besselJ a x / 2
+
+@[dlmf 10.6.E2]
+theorem mul_deriv_besselJ_eq_besselJ_sub_one_int (a : ℤ) (x : ℂ) :
+    x * deriv (J a) x = x * J (a - 1) x - a * J a x := by
+  linear_combination two_mul_self_mul_besselJ a x + mul_deriv_besselJ_eq_besselJ_add_one_int a x
 
 end Complex

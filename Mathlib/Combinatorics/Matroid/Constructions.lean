@@ -23,12 +23,11 @@ For `E : Set α`, ...
 * `freeOn E` is the 'free matroid' whose ground set `E` is the only base.
 * For `I ⊆ E`, `uniqueBaseOn I E` is the matroid with ground set `E` in which `I` is the only base.
 
-## Implementation details
+## Implementation notes
 
 To avoid the tedious process of certifying the matroid axioms for each of these easy examples,
 we bootstrap the definitions starting with `emptyOn α` (which `simp` can prove is a matroid)
 and then construct the other examples using duality and restriction.
-
 -/
 
 @[expose] public section
@@ -101,7 +100,7 @@ def loopyOn (E : Set α) : Matroid α := emptyOn α ↾ E
 theorem eq_loopyOn_iff : M = loopyOn E ↔ M.E = E ∧ ∀ X ⊆ M.E, M.Indep X → X = ∅ := by
   simp only [ext_iff_indep, loopyOn_ground, loopyOn_indep_iff, and_congr_right_iff]
   rintro rfl
-  refine ⟨fun h I hI ↦ (h hI).1, fun h I hIE ↦ ⟨h I hIE, by rintro rfl; simp⟩⟩
+  exact ⟨fun h I hI ↦ (h hI).1, fun h I hIE ↦ ⟨h I hIE, by rintro rfl; simp⟩⟩
 
 @[simp] theorem loopyOn_isBase_iff : (loopyOn E).IsBase B ↔ B = ∅ := by
   simp [Maximal, isBase_iff_maximal_indep]

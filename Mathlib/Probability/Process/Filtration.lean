@@ -35,11 +35,9 @@ This file defines filtrations of a measurable space and σ-finite filtrations.
 ## Tags
 
 filtration, stochastic process
-
 -/
 
 @[expose] public section
-
 
 open Filter TopologicalSpace
 
@@ -249,9 +247,9 @@ namespace Filtration
 section IsRightContinuous
 
 open scoped Classical in
-/-- Given a filtration `𝓕`, its **right continuation** is the filtration `𝓕₊` defined as follows:
-- If `i` is isolated on the right, then `𝓕₊ i := 𝓕 i`;
-- Otherwise, `𝓕₊ i := ⨅ j > i, 𝓕 j`.
+/-- Given a filtration `𝓕`, its *right continuation* is the filtration `𝓕₊` defined as follows:
+* If `i` is isolated on the right, then `𝓕₊ i := 𝓕 i`;
+* Otherwise, `𝓕₊ i := ⨅ j > i, 𝓕 j`.
 
 It is sometimes simply defined as `𝓕₊ i := ⨅ j > i, 𝓕 j` when the index type is `ℝ`. In the
 general case this is not ideal however. If `i` is maximal for instance, then `𝓕₊ i = ⊤`, which
@@ -264,7 +262,7 @@ the order topology `Preorder.topology` inside the definition. Say you write a st
 `𝓕₊` which does not require a `TopologicalSpace` structure on `ι`,
 but you wish to use a statement which requires a topology (such as `rightCont_apply`).
 Then you can endow `ι` with the order topology by writing
-```lean
+```code lean
   letI := Preorder.topology ι
   haveI : OrderTopology ι := ⟨rfl⟩
 ``` -/
@@ -404,9 +402,11 @@ instance [𝓕.IsComplete μ] {i : ι} : (μ.trim (𝓕.le i)).IsComplete :=
   ⟨fun _ hs ↦ IsComplete.measurableSet_of_null (measure_eq_zero_of_trim_eq_zero (𝓕.le i) hs) i⟩
 
 variable (𝓕) in
-/-- If a filtration `𝓕` on a nonempty type is complete with respect to `μ`, then `μ` is complete.
+/--
+If a filtration `𝓕` on a nonempty type is complete with respect to `μ`, then `μ` is complete.
 
-This is not an instance since `𝓕` cannot be inferred from the goal. -/
+This is not an instance since `𝓕` cannot be inferred from the goal.
+-/
 lemma IsComplete.isComplete_measure [Nonempty ι] [𝓕.IsComplete μ] : μ.IsComplete :=
   ⟨fun _ hs ↦ 𝓕.le (Classical.arbitrary ι) _ (IsComplete.measurableSet_of_null hs _)⟩
 
@@ -456,7 +456,7 @@ theorem filtrationOfSet_eq_natural [∀ i, MulZeroOneClass (β i)] [∀ i, Nontr
   refine Filtration.ext <| funext fun i ↦ ?_
   simp only [filtrationOfSet, natural, measurableSpace_iSup_eq, exists_prop]
   refine le_antisymm (generateFrom_le ?_) (generateFrom_le ?_)
-  · rintro _ ⟨j, hij, rfl⟩
+  · rintro - ⟨j, hij, rfl⟩
     refine measurableSet_generateFrom ⟨j, measurableSet_generateFrom ⟨hij, ?_⟩⟩
     rw [comap_eq_generateFrom]
     refine measurableSet_generateFrom ⟨{1}, measurableSet_singleton 1, ?_⟩
@@ -468,7 +468,7 @@ theorem filtrationOfSet_eq_natural [∀ i, MulZeroOneClass (β i)] [∀ i, Nontr
         MeasurableSpace.generateFrom {t | ∃ (j : ι), j ≤ i ∧ s j = t} by
       exact this _ ht
     refine generateFrom_le ?_
-    rintro t ⟨hn, u, _, hu'⟩
+    rintro t ⟨hn, u, -, hu'⟩
     obtain heq | heq | heq | heq := Set.indicator_const_preimage (s n) u (1 : β n)
     on_goal 4 => rw [Set.mem_singleton_iff] at heq
     all_goals rw [heq] at hu'; rw [← hu']

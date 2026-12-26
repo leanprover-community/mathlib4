@@ -34,7 +34,6 @@ if and only if the order on `α` does not have a `LinearOrder α` instance (wher
 This is so that in a lattice we can use the same underlying constants `max`/`min`
 as in linear orders, while using the more idiomatic notation `x ⊔ y`/`x ⊓ y`.
 Lemmas about the operators `⊔` and `⊓` should use the names `sup` and `inf` respectively.
-
 -/
 
 public section
@@ -142,7 +141,8 @@ attribute [to_dual existing (reorder := 3 4) sdiff] HImp.himp
 set_option linter.translate.overwrite false in
 attribute [to_dual existing (reorder := himp (1 2))] HImp.mk
 
-/-- Syntax typeclass for Heyting negation `￢`.
+/--
+Syntax typeclass for Heyting negation `￢`.
 
 The difference between `Compl` and `HNot` is that the former belongs to Heyting algebras,
 while the latter belongs to co-Heyting algebras. They are both pseudo-complements, but `compl`
