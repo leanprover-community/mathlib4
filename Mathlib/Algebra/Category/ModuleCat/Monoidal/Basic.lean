@@ -315,6 +315,9 @@ instance monoidalCategory : MonoidalCategory (ModuleCat.{u} R) :=
     leftUnitor_eq _ := by ext1; exact TensorProduct.ext rfl
     rightUnitor_eq _ := by ext1; exact TensorProduct.ext rfl }
 
+instance : (equivalenceSemimoduleCat (R := R)).functor.Monoidal :=
+  Monoidal.fromInducedMonoidal _ _
+
 open MonoidalCategory
 
 /-- Remind ourselves that the monoidal unit, being just `R`, is still a commutative ring. -/
