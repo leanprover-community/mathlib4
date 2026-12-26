@@ -682,7 +682,7 @@ theorem le_antisymm {f g : CauSeq α abs} (fg : f ≤ g) (gf : g ≤ f) : f ≈ 
 
 theorem lt_total (f g : CauSeq α abs) : f < g ∨ f ≈ g ∨ g < f :=
   (trichotomy (g - f)).imp_right fun h =>
-    h.imp (fun h => Setoid.symm h) fun h => by rwa [neg_sub] at h
+    h.imp Setoid.symm fun h => by rwa [neg_sub] at h
 
 theorem le_total (f g : CauSeq α abs) : f ≤ g ∨ g ≤ f :=
   (or_assoc.2 (lt_total f g)).imp_right Or.inl

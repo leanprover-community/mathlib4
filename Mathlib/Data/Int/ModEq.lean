@@ -255,7 +255,7 @@ protected alias mul_right_cancel_iff' := Int.ModEq.mul_right_cancel_iff
 
 theorem dvd_iff (h : a ≡ b [ZMOD n]) : n ∣ a ↔ n ∣ b := by
   simp only [← modEq_zero_iff_dvd]
-  exact ⟨fun ha ↦ h.symm.trans ha, h.trans⟩
+  exact ⟨h.symm.trans, h.trans⟩
 
 end ModEq
 

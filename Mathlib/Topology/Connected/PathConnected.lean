@@ -303,7 +303,7 @@ theorem mem_pathComponent_of_mem (h : x ∈ pathComponent y) : y ∈ pathCompone
   Joined.symm h
 
 theorem pathComponent_symm : x ∈ pathComponent y ↔ y ∈ pathComponent x :=
-  ⟨fun h => mem_pathComponent_of_mem h, fun h => mem_pathComponent_of_mem h⟩
+  ⟨mem_pathComponent_of_mem, fun h => mem_pathComponent_of_mem h⟩
 
 theorem Continuous.mapsTo_pathComponent {f : X → Y} (hf : Continuous f) (x : X) :
     MapsTo f (pathComponent x) (pathComponent (f x)) :=

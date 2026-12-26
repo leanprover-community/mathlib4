@@ -291,7 +291,7 @@ theorem le_one_of_extendedHom_le_one [IsIntegrallyClosed A] [IsIntegrallyClosed 
 
 theorem extendedHom_le_one_iff [IsIntegrallyClosed A] [IsIntegrallyClosed B] :
     extendedHom L B I ≤ 1 ↔ I ≤ 1 :=
-  ⟨fun h ↦ le_one_of_extendedHom_le_one L B h, fun a ↦ extended_le_one_of_le_one L _ I a⟩
+  ⟨le_one_of_extendedHom_le_one L B, fun a ↦ extended_le_one_of_le_one L _ I a⟩
 
 section IsDedekindDomain
 

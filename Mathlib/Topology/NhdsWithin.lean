@@ -322,7 +322,7 @@ lemma Filter.EventuallyEqSet.mem_interior {x : X} {s t : Set X} (hst : s =ᶠ[�
 
 lemma Filter.EventuallyEqSet.mem_interior_iff {x : X} {s t : Set X} (hst : s =ᶠ[𝓝 x] t) :
     x ∈ interior s ↔ x ∈ interior t :=
-  ⟨fun h ↦ hst.mem_interior h, fun h ↦ hst.symm.mem_interior h⟩
+  ⟨hst.mem_interior, fun h ↦ hst.symm.mem_interior h⟩
 
 @[deprecated (since := "2026-08-14")]
 alias Filter.EventuallyEq.mem_interior := Filter.EventuallyEqSet.mem_interior
