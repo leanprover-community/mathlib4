@@ -6,6 +6,7 @@ Authors: Arthur Paulino, Jon Eugster
 module
 
 public import Cache.IO
+import Cache.Sha256
 import Lean.Elab.ParseImportsFast
 
 set_option doc.verso true
@@ -23,8 +24,6 @@ From a module outside the cache, such as a downstream module given as an argumen
 all imports outside Lean core.
 -/
 public structure HashMemo where
-  /-- Hash of mathlib's lake project settings. -/
-  rootHash : UInt64
   /-- Maps each visited module to the modules it imports and that `cache` visits. -/
   depsMap  : Std.HashMap Name (Array Name) := ∅
   /-- The hash of each visited module that has a hash (see `getHash`). -/
@@ -57,32 +56,74 @@ public def HashMemo.filterByRootModules (hashMemo : HashMemo) (modules : List Na
   hashMemo.hashMap.filter fun mod _ =>
     cacheClosure.contains mod || (otherClosure.contains mod && mathlibClosure.contains mod)
 
+/-- The hash function of a Mathlib checkout (the field `hash` of `CONFIGFILE`). -/
+inductive HashFunction where
+  /-- The 64-bit `hash` of Lean. Another input with the same hash is easy to construct. -/
+  | legacy
+  | sha256
+
+/-- The hash of a text. -/
+def HashFunction.text : HashFunction → String → ModuleHash
+  | .legacy, text => .ofUInt64 (hash text)
+  | .sha256, text => ⟨(Sha256.sha256 text.toUTF8).toHex⟩
+
+/-- The hash of a list of hashes. For SHA-256 it is the hash of their concatenated digits. -/
+def HashFunction.mix : HashFunction → List ModuleHash → ModuleHash
+  | .legacy, hashes => .ofUInt64 <| hash <| hashes.map (·.hex.parseHexToUInt64?.get!)
+  | .sha256, hashes => HashFunction.sha256.text <| String.join <| hashes.map (·.hex)
+
+/-- The state of `getHash`. -/
+structure HashState where
+  hashFunction : HashFunction
+  /-- Hash of mathlib's lake project settings. -/
+  rootHash : ModuleHash
+  /-- See `HashMemo.depsMap`. -/
+  depsMap : Std.HashMap Name (Array Name) := ∅
+  /-- See `HashMemo.hashMap`. The hashes are tasks, so `cache` hashes the files in parallel. -/
+  hashMap : Std.HashMap Name (Task ModuleHash) := ∅
+
 /-- We cache the hash of each file and their dependencies for later lookup -/
-abbrev HashM := StateT HashMemo CacheM
+abbrev HashM := StateT HashState CacheM
+
+/-- Reads the hash function and the generation number from `CONFIGFILE`. An unknown setting is an
+error, because this `cache` cannot compute the hashes of that checkout. -/
+def readConfig : CacheM (HashFunction × UInt64) := do
+  let file := (← read).mathlibDepPath / CONFIGFILE
+  let contents ← try IO.FS.readFile file catch
+    | .noFileOrDirectory .. => pure "{}"
+    | e => throw e
+  let config : Except String (HashFunction × UInt64) := do
+    let mut hashFunction := HashFunction.legacy
+    let mut generation := defaultRootHashGeneration
+    for (field, value) in (← (← Json.parse contents).getObj?).toList do
+      match field, value with
+      | "hash", .str "sha256" => hashFunction := .sha256
+      | "rootHashGeneration", value => generation := (← value.getNat?).toUInt64
+      | _, _ => throw s!"unknown setting `{field}: {value.compress}`"
+    return (hashFunction, generation)
+  IO.ofExcept <| config.mapError (s!"{file}: {·}")
 
 /-- Computes a canonical hash of a file's contents. -/
-def hashFileContents (contents : String) : UInt64 :=
+def hashFileContents (hashFunction : HashFunction) (contents : String) : ModuleHash :=
   -- revert potential file transformation by git's `autocrlf`
-  hash contents.crlfToLf
+  hashFunction.text contents.crlfToLf
 
 /--
-Computes the root hash, which mixes the hashes of the content of:
+Computes the root hash, which mixes the generation number and the hashes of the content of:
 
 * `lakefile.lean`
 * `lean-toolchain`
 * `lake-manifest.json`
-
-and the hash of `Lean.githash`.
 -/
-def getRootHash : CacheM UInt64 := do
+def getRootHash (hashFunction : HashFunction) (generation : UInt64) : CacheM ModuleHash := do
   let mathlibDepPath := (← read).mathlibDepPath
   let rootFiles : List FilePath := [
     mathlibDepPath / "lakefile.lean",
     mathlibDepPath / "lean-toolchain",
     mathlibDepPath / "lake-manifest.json"]
   let hashes ← rootFiles.mapM fun path =>
-    hashFileContents <$> IO.FS.readFile path
-  return hash (rootHashGeneration :: hashes)
+    hashFileContents hashFunction <$> IO.FS.readFile path
+  return hashFunction.mix (.ofUInt64 generation :: hashes)
 
 /--
 Visits `mod` and its imports (see `HashMemo`), and returns the hash of `mod`.
@@ -96,7 +137,7 @@ The hash of a module in the Mathlib cache mixes:
 Only a module in the Mathlib cache whose imports all have a hash gets a hash.
 -/
 partial def getHash (mod : Name) (sourceFile? : Option FilePath)
-    (visiting : Std.HashSet Name := ∅) : HashM <| Option UInt64 := do
+    (visiting : Std.HashSet Name := ∅) : HashM <| Option (Task ModuleHash) := do
   if visiting.contains mod then
     throw <| IO.userError s!"dependency loop found involving {mod}!"
   let stt ← get
@@ -125,10 +166,13 @@ partial def getHash (mod : Name) (sourceFile? : Option FilePath)
   We can change this at any time causing a one-time cache invalidation, just as
   a toolchain-bump would.
   -/
-  let filePath := mkFilePath (mod.components.map toString) |>.withExtension "lean"
-  let pathHash := hash filePath.components -- TODO: change to `hash mod`
-  let fileHash :=
-    hash <| (← get).rootHash :: pathHash :: hashFileContents content :: importHashes.toList
+  let filePath := mkFilePath (mod.components.map toString) |>.addExtension "lean"
+  let { hashFunction, rootHash, .. } ← get
+  let pathHash := hashFunction.mix (filePath.components.map hashFunction.text)
+  let contentHash := Task.spawn fun _ => hashFileContents hashFunction content
+  let fileHash := contentHash.bind fun contentHash =>
+    Task.mapList (tasks := importHashes.toList) fun importHashes =>
+      hashFunction.mix (rootHash :: pathHash :: contentHash :: importHashes)
   modify fun stt => { stt with hashMap := stt.hashMap.insert mod fileHash }
   return some fileHash
 
@@ -138,9 +182,14 @@ def roots : CacheM <| Array <| Name × FilePath := do
   return #[(`Mathlib, (mathlibDepPath / "Mathlib.lean"))]
 
 /-- Main API to retrieve the hashes of the Lean files -/
-public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo :=
+public def getHashMemo (extraRoots : Std.HashMap Name FilePath) : CacheM HashMemo := do
+  let (hashFunction, generation) ← readConfig
+  let rootHash ← getRootHash hashFunction generation
   -- TODO: `Std.HashMap.mapM` seems not to exist yet, so we go via `.toArray`.
-  return (← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
-    ⟨key, val⟩ => getHash key (some val)) { rootHash := ← getRootHash }).2
+  let (_, stt) ← StateT.run ((extraRoots.insertMany (← roots)).toArray.mapM fun
+    ⟨key, val⟩ => getHash key (some val)) { hashFunction, rootHash }
+  return {
+    depsMap := stt.depsMap
+    hashMap := stt.hashMap.fold (init := ∅) fun acc mod hash => acc.insert mod hash.get }
 
 end Cache.Hashing
