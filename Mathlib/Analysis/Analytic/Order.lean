@@ -425,6 +425,15 @@ lemma analyticOrderAt_iterated_deriv {𝕜 : Type*} {E : Type*} [NontriviallyNor
     simpa using (analyticOrderAt_deriv_of_pos (hf := AnalyticAt.iterated_deriv hf n')
       (n := n - n'.succ) horder)
 
+/-- If `s ⊆ t` and `f` has no zeros in `t \ s`,
+then the total orders of vanishing of `f` on `s` and on `t` are equal. -/
+theorem finsum_mem_analyticOrderNatAt_eq_of_subset {f : 𝕜 → E} {s t : Set 𝕜}
+    (hst : s ⊆ t) (h : ∀ z ∈ t \ s, f z ≠ 0) :
+    ∑ᶠ z ∈ s, analyticOrderNatAt f z = ∑ᶠ z ∈ t, analyticOrderNatAt f z := by
+  refine finsum_mem_inter_support_eq' _ _ _ fun z hz ↦ ⟨(hst ·), fun hzt ↦ ?_⟩
+  by_contra hzs
+  exact hz <| analyticOrderNatAt_eq_zero.2 <| .inr <| .inl <| h z ⟨hzt, hzs⟩
+
 attribute [local simp] Nat.factorial_ne_zero in
 /-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
