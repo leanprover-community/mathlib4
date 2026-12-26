@@ -67,7 +67,7 @@ instance (priority := low) Algebra.FormallySmooth.of_perfectField
 instance (priority := low) Algebra.FormallySmooth.of_isTranscendentalSeparable
     [Algebra.IsTranscendentalSeparable K L] : Algebra.FormallySmooth K L := by
   refine (Algebra.formallySmooth_iff _ _).mpr ⟨inferInstance, ?_⟩
-  refine Algebra.h1Cotangent_subsingleton_of_subalgebra (fun s ↦ ?_)
+  refine Algebra.subsingleton_h1Cotangent_of_forall_finset (fun s ↦ ?_)
   use (IntermediateField.adjoin K (s : Set L)).toSubalgebra
   refine ⟨IntermediateField.subset_adjoin _ _, ?_⟩
   have fg : EssFiniteType K (IntermediateField.adjoin K (s : Set L)) :=
