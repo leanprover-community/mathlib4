@@ -6,7 +6,7 @@ Authors: Floris van Doorn
 module
 
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import Mathlib.SetTheory.Cardinal.Arithmetic
 public import Mathlib.SetTheory.Cardinal.Rat
 public import Mathlib.Topology.UnitInterval
 
@@ -182,6 +182,7 @@ theorem cantorFunction_injective (h1 : 0 < c) (h2 : c < 1 / 2) :
       exact Nat.find_spec this
 
 /-- The cardinality of the reals, as a type. -/
+@[simp]
 theorem mk_real : #ℝ = 𝔠 := by
   apply le_antisymm
   · rw [Real.equivCauchy.cardinal_eq]
@@ -220,10 +221,9 @@ theorem mk_Ioi_real (a : ℝ) : #(Ioi a) = 𝔠 := by
     convert @image_const_sub_Ioi ℝ _ _ _
     simp
   rw [← h2]
-  refine add_lt_of_lt (cantor _).le ?_ h
-  refine add_lt_of_lt (cantor _).le (mk_image_le.trans_lt h) ?_
-  rw [mk_singleton]
-  exact one_lt_aleph0.trans (cantor _)
+  refine add_lt_of_lt (aleph0_le_beth _) ?_ h
+  refine add_lt_of_lt (aleph0_le_beth _) (mk_image_le.trans_lt h) ?_
+  grw [mk_singleton, one_lt_aleph0, aleph0_lt_continuum]
 
 /-- The cardinality of the interval `[a, ∞)`. -/
 theorem mk_Ici_real (a : ℝ) : #(Ici a) = 𝔠 :=
