@@ -159,6 +159,150 @@ theorem algebraMap_eq_one_iff (x : R) : algebraMap R (SymmetricAlgebra R M) x = 
 instance [Nontrivial R] : Nontrivial (SymmetricAlgebra R M) :=
   (algebraMap_leftInverse M).injective.nontrivial
 
+variable {M}
+
+/-- The canonical map from `SymmetricAlgebra R M` into `TrivSqZeroExt R M` that sends
+`SymmetricAlgebra.ι` to `TrivSqZeroExt.inr`. -/
+def toTrivSqZeroExt [Module Rᵐᵒᵖ M] [IsCentralScalar R M] :
+    SymmetricAlgebra R M →ₐ[R] TrivSqZeroExt R M :=
+  lift (TrivSqZeroExt.inrHom R M)
+
+@[simp]
+theorem toTrivSqZeroExt_ι [Module Rᵐᵒᵖ M] [IsCentralScalar R M] (x : M) :
+    toTrivSqZeroExt (ι R M x) = TrivSqZeroExt.inr x :=
+  lift_ι_apply _ _
+
+/-- The left-inverse of `ι`.
+
+As an implementation detail, we implement this using `TrivSqZeroExt` which has a suitable
+algebra structure. -/
+def ιInv : SymmetricAlgebra R M →ₗ[R] M := by
+  letI : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
+  haveI : IsCentralScalar R M := ⟨fun r m ↦ rfl⟩
+  exact TrivSqZeroExt.sndHom R M ∘ₗ toTrivSqZeroExt.toLinearMap
+
+theorem ι_leftInverse : Function.LeftInverse ιInv (ι R M) := fun x ↦ by
+  simp [ιInv]
+
+@[simp]
+theorem ιInv_ι (x : M) : ιInv (ι R M x) = x := ι_leftInverse x
+
+variable (R) in
+@[simp]
+theorem ι_inj (x y : M) : ι R M x = ι R M y ↔ x = y :=
+  ι_leftInverse.injective.eq_iff
+
+@[simp]
+theorem ι_eq_zero_iff (x : M) : ι R M x = 0 ↔ x = 0 := by rw [← ι_inj R x 0, map_zero]
+
+/-! Functoriality of the symmetric algebra. -/
+
+variable {N N' : Type*} [AddCommMonoid N] [Module R N] [AddCommMonoid N'] [Module R N']
+
+/-- The morphism of symmetric algebras induced by a linear map. -/
+def map (f : M →ₗ[R] N) : SymmetricAlgebra R M →ₐ[R] SymmetricAlgebra R N :=
+  lift (ι R N ∘ₗ f)
+
+@[simp]
+theorem map_comp_ι (f : M →ₗ[R] N) : (map f).toLinearMap ∘ₗ ι R M = ι R N ∘ₗ f :=
+  lift_comp_ι _
+
+@[simp]
+theorem map_ι (f : M →ₗ[R] N) (m : M) : map f (ι R M m) = ι R N (f m) :=
+  lift_ι_apply _ _
+
+@[simp]
+theorem map_id : map LinearMap.id = AlgHom.id R (SymmetricAlgebra R M) := by
+  simp [map]
+
+@[simp]
+theorem lift_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] A) : (lift g).comp (map f) = lift (g ∘ₗ f) := by
+  ext; simp
+
+@[simp]
+theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (map f) = map (g ∘ₗ f) :=
+  lift_comp_map f (ι R N' ∘ₗ g)
+
+@[simp]
+theorem ι_range_map_map (f : M →ₗ[R] N) :
+    (LinearMap.range (ι R M)).map (map f).toLinearMap = (LinearMap.range f).map (ι R N) := by
+  simp only [← LinearMap.range_comp, map_comp_ι]
+
+theorem algebraMapInv_comp_map (f : M →ₗ[R] N) : algebraMapInv.comp (map f) = algebraMapInv := by
+  simp [algebraMapInv]
+
+theorem toTrivSqZeroExt_comp_map [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [Module Rᵐᵒᵖ N]
+    [IsCentralScalar R N] (f : M →ₗ[R] N) :
+    toTrivSqZeroExt.comp (map f) = (TrivSqZeroExt.map f).comp toTrivSqZeroExt :=
+  algHom_ext <| LinearMap.ext fun x ↦ by simp
+
+theorem ιInv_comp_map (f : M →ₗ[R] N) : ιInv ∘ₗ (map f).toLinearMap = f ∘ₗ ιInv := by
+  let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
+  have : IsCentralScalar R M := ⟨fun r m ↦ rfl⟩
+  let : Module Rᵐᵒᵖ N := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
+  have : IsCentralScalar R N := ⟨fun r m ↦ rfl⟩
+  unfold ιInv
+  rw [LinearMap.comp_assoc, ← AlgHom.comp_toLinearMap, toTrivSqZeroExt_comp_map,
+    AlgHom.comp_toLinearMap, ← LinearMap.comp_assoc, TrivSqZeroExt.sndHom_comp_map]
+  rfl
+
+theorem ιInv_map (f : M →ₗ[R] N) (x : SymmetricAlgebra R M) : ιInv (map f x) = f (ιInv x) :=
+  congr($(ιInv_comp_map f) x)
+
+open Function in
+/-- For linear maps `f : M →ₗ[R] N` and `g : N →ₗ[R] M`, `SymmetricAlgebra.map g` is a retraction
+of `SymmetricAlgebra.map f` iff `g` is a retraction of `f`. -/
+@[simp]
+theorem leftInverse_map_iff {f : M →ₗ[R] N} {g : N →ₗ[R] M} :
+    LeftInverse (map g) (map f) ↔ LeftInverse g f :=
+  ⟨fun h x ↦ by simpa using h (ι R M x),
+    fun h x ↦ by simp [← AlgHom.comp_apply, show g ∘ₗ f = .id from LinearMap.ext h]⟩
+
+/-- A linear map that admits a linear retraction induces an injective morphism of symmetric
+algebras. -/
+theorem map_injective {f : M →ₗ[R] N} (hf : ∃ g : N →ₗ[R] M, g ∘ₗ f = .id) :
+    Function.Injective (map f) :=
+  let ⟨_, hg⟩ := hf
+  (leftInverse_map_iff.2 (DFunLike.congr_fun hg)).injective
+
+/-- A surjective linear map induces a surjective morphism of symmetric algebras. -/
+theorem map_surjective {f : M →ₗ[R] N} (hf : Function.Surjective f) :
+    Function.Surjective (map f) :=
+  SymmetricAlgebra.induction R N (motive := (· ∈ (map f).range)) (algebraMap_mem _)
+    (hf.forall.2 fun x ↦ ⟨ι R M x, map_ι f x⟩) (fun _ _ ↦ mul_mem) (fun _ _ ↦ add_mem)
+
+/-- A linear map is surjective if and only if the morphism of symmetric algebras that it induces
+is surjective. -/
+@[simp]
+theorem map_surjective_iff {f : M →ₗ[R] N} :
+    Function.Surjective (map f) ↔ Function.Surjective f :=
+  ⟨fun h y ↦ let ⟨x, hx⟩ := h (ι R N y); ⟨ιInv x, by rw [← ιInv_map, hx, ιInv_ι]⟩,
+    map_surjective⟩
+
+/-- The isomorphism of symmetric algebras induced by a linear equivalence. -/
+def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
+  .ofAlgHom (map e) (map e.symm) (by simp) (by simp)
+
+@[simp]
+theorem congr_toAlgHom (e : M ≃ₗ[R] N) : (congr e : _ →ₐ[R] _) = map (e : M →ₗ[R] N) := rfl
+
+theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) : congr e x = map e x := rfl
+
+@[simp]
+theorem congr_ι (e : M ≃ₗ[R] N) (m : M) : congr e (ι R M m) = ι R N (e m) := map_ι _ m
+
+@[simp]
+theorem congr_symm (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
+
+@[simp]
+theorem congr_refl : congr (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
+  AlgEquiv.coe_toAlgHom_injective map_id
+
+@[simp]
+theorem congr_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
+    (congr e).trans (congr e') = congr (e.trans e') :=
+  AlgEquiv.coe_toAlgHom_injective (map_comp_map _ _)
+
 end SymmetricAlgebra
 
 variable {A : Type*} [CommSemiring A] [Algebra R A] (f : M →ₗ[R] A)
