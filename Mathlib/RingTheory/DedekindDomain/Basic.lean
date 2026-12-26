@@ -81,9 +81,9 @@ theorem of_isIntegral (B : Type*) [CommRing B] [IsDomain B] [Nontrivial R]
     IsIntegral.isMaximal_of_isMaximal_under p
       (Ideal.IsPrime.isMaximal inferInstance (IsIntegral.under_ne_bot R ne_bot))
 
-nonrec instance integralClosure [Nontrivial R] [IsDomain A] [Algebra R A] [DimensionLEOne R] :
-    DimensionLEOne (integralClosure R A) :=
-  DimensionLEOne.of_isIntegral R (integralClosure R A)
+instance integralClosure [Nontrivial R] [IsDomain A] [Algebra R A] [DimensionLEOne R] :
+    DimensionLEOne (_root_.integralClosure R A) :=
+  DimensionLEOne.of_isIntegral R (_root_.integralClosure R A)
 
 variable {R}
 

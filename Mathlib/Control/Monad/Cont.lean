@@ -226,9 +226,9 @@ theorem ExceptT.goto_mkLabel {α β ε : Type _} (x : Label (Except.{u, u} ε α
   cases x; rfl
 
 /-- The `callCC` operation of `ExceptT ε m`, delegating to `callCC` in the base monad. -/
-nonrec def ExceptT.callCC {ε} [MonadCont m] {α β : Type _}
+def ExceptT.callCC {ε} [MonadCont m] {α β : Type _}
     (f : Label α (ExceptT ε m) β → ExceptT ε m α) : ExceptT ε m α :=
-  ExceptT.mk (callCC fun x : Label _ m β => ExceptT.run <| f (ExceptT.mkLabel x))
+  ExceptT.mk (MonadCont.callCC fun x : Label _ m β => ExceptT.run <| f (ExceptT.mkLabel x))
 
 instance {ε} [MonadCont m] : MonadCont (ExceptT ε m) where
   callCC := ExceptT.callCC
@@ -255,9 +255,10 @@ theorem OptionT.goto_mkLabel {α β : Type _} (x : Label (Option.{u} α) m β) (
   (rfl)
 
 /-- The `callCC` operation of `OptionT m`, delegating to `callCC` in the base monad. -/
-nonrec def OptionT.callCC [MonadCont m] {α β : Type _} (f : Label α (OptionT m) β → OptionT m α) :
+def OptionT.callCC [MonadCont m] {α β : Type _} (f : Label α (OptionT m) β → OptionT m α) :
     OptionT m α :=
-  OptionT.mk (callCC fun x : Label _ m β => OptionT.run <| f (OptionT.mkLabel x) : m (Option α))
+  OptionT.mk (MonadCont.callCC fun x : Label _ m β => OptionT.run
+    <| f (OptionT.mkLabel x) : m (Option α))
 
 @[simp]
 lemma run_callCC [MonadCont m] {α β : Type _} (f : Label α (OptionT m) β → OptionT m α) :
@@ -297,9 +298,9 @@ theorem WriterT.goto_mkLabel' {α β ω : Type _} [Monoid ω] (x : Label (α × 
 
 /-- The `callCC` operation of `WriterT ω m` (with `EmptyCollection` log),
 delegating to `callCC` in the base monad. -/
-nonrec def WriterT.callCC [MonadCont m] {α β ω : Type _} [EmptyCollection ω]
+def WriterT.callCC [MonadCont m] {α β ω : Type _} [EmptyCollection ω]
     (f : Label α (WriterT ω m) β → WriterT ω m α) : WriterT ω m α :=
-  WriterT.mk <| callCC (WriterT.run ∘ f ∘ WriterT.mkLabel : Label (α × ω) m β → m (α × ω))
+  WriterT.mk <| MonadCont.callCC (WriterT.run ∘ f ∘ WriterT.mkLabel : Label (α × ω) m β → m (α × ω))
 
 /-- The `callCC` operation of `WriterT ω m` (with `Monoid` log),
 delegating to `callCC` in the base monad. -/
@@ -326,9 +327,9 @@ theorem StateT.goto_mkLabel {α β σ : Type u} (x : Label (α × σ) m (β × �
 
 /-- The `callCC` operation of `StateT σ m`, delegating to `callCC` in the base monad;
 the state at the jump site is carried through the jump. -/
-nonrec def StateT.callCC {σ} [MonadCont m] {α β : Type _}
+def StateT.callCC {σ} [MonadCont m] {α β : Type _}
     (f : Label α (StateT σ m) β → StateT σ m α) : StateT σ m α :=
-  StateT.mk (fun r => callCC fun f' => (f <| StateT.mkLabel f').run r)
+  StateT.mk (fun r => MonadCont.callCC fun f' => (f <| StateT.mkLabel f').run r)
 
 instance {σ} [MonadCont m] : MonadCont (StateT σ m) where
   callCC := StateT.callCC
@@ -354,9 +355,9 @@ theorem ReaderT.goto_mkLabel {α ρ β} (x : Label α m β) (i : α) :
     goto (ReaderT.mkLabel ρ x) i = monadLift (goto x i) := by cases x; rfl
 
 /-- The `callCC` operation of `ReaderT ε m`, delegating to `callCC` in the base monad. -/
-nonrec def ReaderT.callCC {ε} [MonadCont m] {α β : Type _}
+def ReaderT.callCC {ε} [MonadCont m] {α β : Type _}
     (f : Label α (ReaderT ε m) β → ReaderT ε m α) : ReaderT ε m α :=
-  ReaderT.mk (fun r => callCC fun f' => (f <| ReaderT.mkLabel _ f').run r)
+  ReaderT.mk (fun r => MonadCont.callCC fun f' => (f <| ReaderT.mkLabel _ f').run r)
 
 instance {ρ} [MonadCont m] : MonadCont (ReaderT ρ m) where
   callCC := ReaderT.callCC

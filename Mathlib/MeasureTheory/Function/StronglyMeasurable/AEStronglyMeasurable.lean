@@ -878,11 +878,11 @@ theorem _root_.aestronglyMeasurable_smul_iff [TopologicalSpace G] [ContinuousInv
   ⟨fun h => (hc.fun_inv.fun_smul h).congr (by simp), fun h => hc.fun_smul h⟩
 
 @[to_fun _root_.IsUnit.aestronglyMeasurable_fun_const_smul_iff]
-nonrec theorem _root_.IsUnit.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul M β] {c : M}
+theorem _root_.IsUnit.aestronglyMeasurable_const_smul_iff [ContinuousConstSMul M β] {c : M}
     (hc : IsUnit c) :
     AEStronglyMeasurable (c • f) μ ↔ AEStronglyMeasurable f μ :=
   let ⟨u, hu⟩ := hc
-  hu ▸ aestronglyMeasurable_const_smul_iff u
+  hu ▸ _root_.aestronglyMeasurable_const_smul_iff u
 
 @[to_fun _root_.aestronglyMeasurable_fun_const_smul_iff₀]
 theorem _root_.aestronglyMeasurable_const_smul_iff₀ [ContinuousConstSMul G₀ β] {c : G₀}

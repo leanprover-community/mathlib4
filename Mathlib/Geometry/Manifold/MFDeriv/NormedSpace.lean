@@ -297,7 +297,7 @@ theorem MDifferentiableWithinAt.compContinuousLinearMapCLM [CharZero 𝕜]
       _).contDiffOn.differentiableOn one_ne_zero
   · exact hf
 
-nonrec theorem MDifferentiableAt.compContinuousLinearMapCLM [CharZero 𝕜]
+theorem MDifferentiableAt.compContinuousLinearMapCLM [CharZero 𝕜]
     {f : M → F₁ →L[𝕜] F₂} {x : M} (hf : MDiffAt f x) :
     MDiffAt
       (fun y ↦ ContinuousAlternatingMap.compContinuousLinearMapCLM (f y) :
@@ -350,7 +350,7 @@ theorem MDifferentiableWithinAt.continuousAlternatingMapCongr [CharZero 𝕜]
   · exact MDifferentiableWithinAt.compContinuousAlternatingMapCLM hg
   · exact MDifferentiableWithinAt.compContinuousLinearMapCLM hf
 
-nonrec theorem MDifferentiableAt.continuousAlternatingMapCongr [CharZero 𝕜]
+theorem MDifferentiableAt.continuousAlternatingMapCongr [CharZero 𝕜]
     {f : M → F₁ ≃L[𝕜] F₂} {g : M → F₃ ≃L[𝕜] F₄} {x : M}
     (hf : MDiffAt (fun x ↦ ((f x).symm : F₂ →L[𝕜] F₁)) x)
     (hg : MDiffAt (fun x ↦ (g x : F₃ →L[𝕜] F₄)) x) :
@@ -395,7 +395,7 @@ theorem MDifferentiableWithinAt.continuousAlternatingMap_apply
 For versions in nontrivial vector bundles, see
 `MDifferentiableAt.continuousAlternatingMap_apply_of_inCoordinates` and
 `MDifferentiableAt.continuousAlternatingMap_bundle_apply`. -/
-nonrec theorem MDifferentiableAt.continuousAlternatingMap_apply
+theorem MDifferentiableAt.continuousAlternatingMap_apply
     {g : M → F₁ [⋀^ι]→L[𝕜] F₂} {f : ι → M → F₁} (hg : MDiffAt g x) (hf : ∀ i, MDiffAt (f i) x) :
     MDiffAt (fun x ↦ g x (f · x)) x :=
   MDifferentiableWithinAt.continuousAlternatingMap_apply hg hf

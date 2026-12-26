@@ -145,7 +145,7 @@ nonrec theorem ContMDiffAt.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {x : M}
     CMDiffAt n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) x :=
   hf.clm_postcomp
 
-nonrec theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
+theorem ContMDiffOn.clm_postcomp {f : M → F₂ →L[𝕜] F₃} {s : Set M}
     (hf : CMDiff[s] n f) :
     CMDiff[s] n (fun y ↦ (f y).postcomp F₁ : M → (F₁ →L[𝕜] F₂) →L[𝕜] (F₁ →L[𝕜] F₃)) := fun x hx ↦
   (hf x hx).clm_postcomp
@@ -277,7 +277,7 @@ theorem ContMDiffWithinAt.compContinuousLinearMapCLM [CharZero 𝕜]
     exact (ContinuousAlternatingMap.cpolynomialOn_compContinuousLinearMapCLM _).contDiffOn
   · exact hf
 
-nonrec theorem ContMDiffAt.compContinuousLinearMapCLM [CharZero 𝕜] {f : M → F₁ →L[𝕜] F₂} {x : M}
+theorem ContMDiffAt.compContinuousLinearMapCLM [CharZero 𝕜] {f : M → F₁ →L[𝕜] F₂} {x : M}
     (hf : CMDiffAt n f x) :
     CMDiffAt n (fun y ↦ ContinuousAlternatingMap.compContinuousLinearMapCLM (f y) :
         M → (F₂ [⋀^ι]→L[𝕜] F₃) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₃)) x :=
@@ -330,7 +330,7 @@ theorem ContMDiffWithinAt.continuousAlternatingMapCongr [CharZero 𝕜]
   · exact ContMDiffWithinAt.compContinuousAlternatingMapCLM hg
   · exact ContMDiffWithinAt.compContinuousLinearMapCLM hf
 
-nonrec theorem ContMDiffAt.continuousAlternatingMapCongr [CharZero 𝕜]
+theorem ContMDiffAt.continuousAlternatingMapCongr [CharZero 𝕜]
     {f : M → F₁ ≃L[𝕜] F₂} {g : M → F₃ ≃L[𝕜] F₄} {x : M}
     (hf : CMDiffAt n (fun x ↦ ((f x).symm : F₂ →L[𝕜] F₁)) x)
     (hg : CMDiffAt n (fun x ↦ (g x : F₃ →L[𝕜] F₄)) x) :
@@ -374,7 +374,7 @@ theorem ContMDiffWithinAt.continuousAlternatingMap_apply
 versions in nontrivial vector bundles, see
 `ContMDiffAt.continuousAlternatingMap_apply_of_inCoordinates` and
 `ContMDiffAt.continuousAlternatingMap_bundle_apply`. -/
-nonrec theorem ContMDiffAt.continuousAlternatingMap_apply
+theorem ContMDiffAt.continuousAlternatingMap_apply
     {g : M → F₁ [⋀^ι]→L[𝕜] F₂} {f : ι → M → F₁}
     (hg : CMDiffAt n g x) (hf : ∀ i, CMDiffAt n (f i) x) :
     CMDiffAt n (fun x ↦ g x (f · x)) x :=

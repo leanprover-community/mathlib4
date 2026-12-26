@@ -429,8 +429,8 @@ variable {Y : Type*} [TopologicalSpace Y] [DiscreteTopology Y]
 
 /-- A version of `Function.extend` for bounded continuous maps. We assume that the domain has
 discrete topology, so we only need to verify boundedness. -/
-nonrec def extend (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : Y →ᵇ β where
-  toFun := extend f g h
+def extend (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : Y →ᵇ β where
+  toFun := Function.extend f g h
   continuous_toFun := continuous_of_discreteTopology
   map_bounded' := by
     rw [← isBounded_range_iff, range_extend f.injective]
@@ -441,12 +441,12 @@ theorem extend_apply (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) (x : X) :
   f.injective.extend_apply _ _ _
 
 @[simp]
-nonrec theorem extend_comp (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h ∘ f = g :=
-  extend_comp f.injective _ _
+theorem extend_comp (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h ∘ f = g :=
+  Function.extend_comp f.injective _ _
 
-nonrec theorem extend_apply' {f : X ↪ Y} {y : Y} (hx : y ∉ range f) (g : X →ᵇ β) (h : Y →ᵇ β) :
+theorem extend_apply' {f : X ↪ Y} {y : Y} (hx : y ∉ range f) (g : X →ᵇ β) (h : Y →ᵇ β) :
     extend f g h y = h y :=
-  extend_apply' _ _ _ hx
+  Function.extend_apply' _ _ _ hx
 
 theorem extend_of_empty [IsEmpty X] (f : X ↪ Y) (g : X →ᵇ β) (h : Y →ᵇ β) : extend f g h = h :=
   DFunLike.coe_injective <| Function.extend_of_isEmpty f g h

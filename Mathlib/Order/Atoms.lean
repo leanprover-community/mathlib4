@@ -541,9 +541,9 @@ theorem sSup_atoms_eq_top {α} [CompleteLattice α] [IsAtomistic α] :
   isLUB_atoms_top.sSup_eq
 
 @[to_dual]
-nonrec lemma CompleteLattice.isAtomistic_iff {α} [CompleteLattice α] :
+lemma CompleteLattice.isAtomistic_iff {α} [CompleteLattice α] :
     IsAtomistic α ↔ ∀ b : α, ∃ s : Set α, b = sSup s ∧ ∀ a ∈ s, IsAtom a := by
-  simp_rw [isAtomistic_iff, isLUB_iff_sSup_eq, eq_comm]
+  simp_rw [_root_.isAtomistic_iff, isLUB_iff_sSup_eq, eq_comm]
 
 @[to_dual]
 lemma eq_sSup_atoms {α} [CompleteLattice α] [IsAtomistic α] (b : α) :

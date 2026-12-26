@@ -113,10 +113,10 @@ protected theorem kuratowskiEmbedding.isometry (X : Type u) [MetricSpace X] [Sep
   Classical.choose_spec (exists_isometric_embedding X)
 
 /-- Version of the Kuratowski embedding for nonempty compacts -/
-nonrec def NonemptyCompacts.kuratowskiEmbedding (X : Type u) [MetricSpace X] [CompactSpace X]
+def NonemptyCompacts.kuratowskiEmbedding (X : Type u) [MetricSpace X] [CompactSpace X]
     [Nonempty X] : NonemptyCompacts ℓ^∞(ℕ, ℝ) where
-  carrier := range (kuratowskiEmbedding X)
-  isCompact' := isCompact_range (kuratowskiEmbedding.isometry X).continuous
+  carrier := range (_root_.kuratowskiEmbedding X)
+  isCompact' := isCompact_range (_root_.kuratowskiEmbedding.isometry X).continuous
   nonempty' := range_nonempty _
 
 /--

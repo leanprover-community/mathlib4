@@ -237,11 +237,11 @@ def Closeds.compl (s : Closeds X) : Opens X :=
 def Opens.compl (s : Opens X) : Closeds X :=
   ⟨sᶜ, s.is_open'.isClosed_compl⟩
 
-nonrec theorem Closeds.compl_compl (s : Closeds X) : s.compl.compl = s :=
-  Closeds.ext (compl_compl (s : Set X))
+theorem Closeds.compl_compl (s : Closeds X) : s.compl.compl = s :=
+  Closeds.ext (_root_.compl_compl (s : Set X))
 
-nonrec theorem Opens.compl_compl (s : Opens X) : s.compl.compl = s :=
-  Opens.ext (compl_compl (s : Set X))
+theorem Opens.compl_compl (s : Opens X) : s.compl.compl = s :=
+  Opens.ext (_root_.compl_compl (s : Set X))
 
 theorem Closeds.compl_bijective : Function.Bijective (@Closeds.compl X _) :=
   Function.bijective_iff_has_inverse.mpr ⟨Opens.compl, Closeds.compl_compl, Opens.compl_compl⟩
