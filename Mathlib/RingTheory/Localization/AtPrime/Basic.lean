@@ -363,12 +363,6 @@ noncomputable def algebraOfLiesOver
     Algebra (Localization.AtPrime p) (Localization.AtPrime P) :=
   (Localization.localRingHom p P (algebraMap A B) Ideal.LiesOver.over).toAlgebra
 
-/-- A deprecated predicate on the algebra map between two localizations. -/
-@[deprecated "Use `IsScalarTower` instead." (since := "2026-06-27")]
-abbrev IsLiesOverAlgebra (p : Ideal A) [p.IsPrime] (P : Ideal B) [P.IsPrime]
-    [Algebra (Localization.AtPrime p) (Localization.AtPrime P)] :=
-  IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime P)
-
 instance (p : Ideal A) [p.IsPrime] (P : Ideal B) [P.IsPrime] [P.LiesOver p] :
     letI := algebraOfLiesOver p P
     IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime P) := by
@@ -385,8 +379,6 @@ theorem algebraMap_eq (p : Ideal A) [p.IsPrime] (P : Ideal B) [P.IsPrime]
   symm
   apply localRingHom_unique
   simp [← IsScalarTower.algebraMap_apply]
-
-@[deprecated (since := "2026-06-30")] alias IsLiesOverAlgebra.algebraMap_eq := algebraMap_eq
 
 instance (p : Ideal A) [p.IsPrime] (P : Ideal B) [P.IsPrime]
     [Algebra (Localization.AtPrime p) (Localization.AtPrime P)]

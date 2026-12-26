@@ -77,28 +77,18 @@ theorem refl_iff_eq_le : Std.Refl r ↔ Eq ≤ r := by
   unfold Pi.hasLe Prop.le
   grind [Std.Refl]
 
-@[deprecated (since := "2026-06-30")] alias refl_iff_subrelation_eq := refl_iff_eq_le
-
 theorem irrefl_iff_le_ne : Std.Irrefl r ↔ r ≤ Ne := by
   unfold Pi.hasLe Prop.le
   grind [Std.Irrefl]
 
-@[deprecated (since := "2026-06-30")] alias irrefl_iff_subrelation_ne := irrefl_iff_le_ne
-
 protected theorem Std.Symm.iff [Std.Symm r] (x y : α) : r x y ↔ r y x :=
   ⟨symm_of r, symm_of r⟩
-
-@[deprecated (since := "2026-06-10")] protected alias Symmetric.iff := Std.Symm.iff
 
 theorem Std.Symm.flip_eq [Std.Symm r] : flip r = r :=
   funext₂ fun _ _ ↦ propext <| Std.Symm.iff (r := r) ..
 
-@[deprecated (since := "2026-06-10")] alias Symmetric.flip_eq := Std.Symm.flip_eq
-
 theorem Std.Symm.swap_eq [Std.Symm r] : swap r = r :=
   Std.Symm.flip_eq
-
-@[deprecated (since := "2026-06-10")] alias Symmetric.swap_eq := Std.Symm.swap_eq
 
 theorem flip_eq_iff : flip r = r ↔ Std.Symm r :=
   ⟨fun h ↦ ⟨fun _ _ ↦ congr_fun₂ h .. |>.mp⟩, fun _ ↦ Std.Symm.flip_eq⟩
@@ -117,8 +107,6 @@ instance Std.Refl.comap [Std.Refl r] (f : α → β) : Std.Refl (r on f) where
 
 instance Std.Symm.comap [Std.Symm r] (f : α → β) : Std.Symm (r on f) where
   symm _ _ hab := symm_of r hab
-
-@[deprecated (since := "2026-06-10")] alias Symmetric.comap := Std.Symm.comap
 
 instance IsTrans.comap [IsTrans β r] (f : α → β) : IsTrans α (r on f) where
   trans _ _ _ := trans_of r
@@ -248,8 +236,6 @@ instance _root_.Std.Symm.map {r : α → α → Prop} [Std.Symm r] (f : α → �
   symm _ _ := by
     rintro ⟨x, y, hxy, rfl, rfl⟩
     exact ⟨y, x, symm hxy, rfl, rfl⟩
-
-@[deprecated (since := "2026-06-10")] alias map_symmetric := Std.Symm.map
 
 lemma _root_.IsTrans.map {r : α → α → Prop} [IsTrans α r] {f : α → β}
     (hf : ∀ x y, f x = f y → r x y) : IsTrans β (Relation.Map r f f) := by
@@ -431,8 +417,6 @@ instance stdSymm [Std.Symm r] : Std.Symm (ReflGen r) where
     | refl => refl
     | single h => single <| symm h
 
-@[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
-
 instance [IsTrans α r] : IsPreorder α (ReflGen r) where
   trans := by grind [isTrans_def]
 
@@ -502,8 +486,6 @@ instance stdSymm [Std.Symm r] : Std.Symm (ReflTransGen r) where
     induction h with
     | refl => rfl
     | tail _ b c => apply c.head <| symm b
-
-@[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
 
 theorem cases_tail : ReflTransGen r a b → b = a ∨ ∃ c, ReflTransGen r a c ∧ r c b :=
   (cases_tail_iff r a b).1
@@ -620,8 +602,6 @@ instance stdSymm [Std.Symm r] : Std.Symm (TransGen r) where
     induction h with
     | single i => exact .single <| symm i
     | tail _ h₁ h₂ => exact .head (symm h₁) h₂
-
-@[deprecated (since := "2026-06-10")] alias symmetric := stdSymm
 
 instance : IsTrans α (TransGen r) where
   trans _ _ _ := TransGen.trans
@@ -969,17 +949,11 @@ theorem church_rosser (h : ∀ a b c, r a b → r a c → ∃ d, ReflGen r b d �
 theorem le_join_of_refl [Std.Refl r] : r ≤ Join r :=
   fun _ b hab ↦ ⟨b, hab, refl b⟩
 
-@[deprecated (since := "2026-06-30")] alias join_of_single := le_join_of_refl
-
 protected instance Join.symm : Std.Symm (Join r) where
   symm _ _ := fun ⟨c, hac, hcb⟩ ↦ ⟨c, hcb, hac⟩
 
-@[deprecated (since := "2026-06-10")] alias symmetric_join := Join.symm
-
 protected instance Join.refl [Std.Refl r] : Std.Refl (Join r) where
   refl a := ⟨a, _root_.refl a, _root_.refl a⟩
-
-@[deprecated (since := "2026-06-10")] alias reflexive_join := Join.refl
 
 theorem isTrans_join [IsTrans α r] (h : ∀ a b c, r a b → r a c → Join r b c) :
     IsTrans α (Join r) := by
@@ -998,21 +972,13 @@ theorem join_le_of_equivalence_of_le {r' : α → α → Prop} (hr : Equivalence
     Join r' ≤ r :=
   fun a b ⟨c, hac, hbc⟩ ↦ hr.trans (h a c hac) (hr.symm <| h b c hbc)
 
-@[deprecated (since := "2026-06-30")] alias join_of_equivalence := join_le_of_equivalence_of_le
-
 theorem reflTransGen_le_of_le {r' : α → α → Prop} [Std.Refl r] [IsTrans α r]
     (h : r' ≤ r) : ReflTransGen r' ≤ r := by
   simpa [reflTransGen_eq_self] using ReflTransGen.mono h
 
-@[deprecated (since := "2026-06-30")]
-alias reflTransGen_of_isTrans_reflexive := reflTransGen_le_of_le
-
 theorem reflTransGen_le_of_equivalence_of_le {r' : α → α → Prop} (hr : Equivalence r) :
     r' ≤ r → ReflTransGen r' ≤ r :=
   @reflTransGen_le_of_le _ _ _ hr.stdRefl hr.isTrans
-
-@[deprecated (since := "2026-06-30")]
-alias reflTransGen_of_equivalence := reflTransGen_le_of_equivalence_of_le
 
 end Join
 

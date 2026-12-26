@@ -440,8 +440,6 @@ instance : IsMulFG (𝓞 K)ˣ :=
 theorem finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) = rank K := by
   rw [← LinearEquiv.finrank_eq (logEmbeddingEquiv K).symm, unitLattice_rank]
 
-@[deprecated (since := "2026-06-05")] alias rank_modTorsion := finrank_modTorsion
-
 theorem finrank_eq : finrank ℤ (Additive (𝓞 K)ˣ) = rank K := by
   simpa [← finrank_modTorsion] using! finrank_quotient_torsion_eq.symm
 

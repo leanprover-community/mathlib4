@@ -148,10 +148,6 @@ lemma nthRootsFinset_pairwise_associated_sub_one_sub_of_prime (hζ : IsPrimitive
   simp only [hij, add_tsub_cancel_of_le] at h
   rw [← h, associated_mul_unit_right_iff]
 
-@[deprecated (since := "2026-06-23")]
-alias ntRootsFinset_pairwise_associated_sub_one_sub_of_prime :=
-  nthRootsFinset_pairwise_associated_sub_one_sub_of_prime
-
 /-- If `p` is prime and `ζ` is a `p`-th primitive root of unity, then `ζ - 1` divides `η₁ - η₂`
 for all `p`-th roots of unity `η₁` and `η₂`. -/
 lemma sub_one_dvd_sub (hζ : IsPrimitiveRoot ζ p) (hp : p.Prime)

@@ -121,12 +121,6 @@ theorem toAddEquiv_starLinearEquiv :
 theorem symm_starLinearEquiv : (starLinearEquiv R : A ≃ₗ⋆[R] A).symm = starLinearEquiv R :=
   rfl
 
-@[deprecated "Use `symm_starLinearEquiv` and `starLinearEquiv_apply` instead"
-  (since := "2026-06-03")]
-theorem starLinearEquiv_symm_apply (x : A) :
-    (starLinearEquiv R).symm x = starAddEquiv.invFun x := by
-  simp
-
 end starLinearEquiv
 
 section selfAdjoint

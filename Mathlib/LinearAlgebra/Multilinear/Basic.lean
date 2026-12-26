@@ -240,8 +240,6 @@ instance : Add ((Π i, M i) →ₘₛₗ[σ] N) :=
 
 instance : IsAddApply ((Π i, M i) →ₘₛₗ[σ] N) where
 
-@[deprecated (since := "2026-06-10")] protected alias add_apply := add_apply
-
 instance : Zero ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨⟨fun _ => 0, fun _ _ _ _ => by simp, fun _ _ c _ => by simp⟩⟩
 
@@ -249,8 +247,6 @@ instance : IsZeroApply ((Π i, M i) →ₘₛₗ[σ] N) where
 
 instance : Inhabited ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨0⟩
-
-@[deprecated (since := "2026-06-10")] protected alias zero_apply := zero_apply
 
 section SMul
 
@@ -263,10 +259,6 @@ instance : SMul S' ((Π i, M i) →ₘₛₗ[σ] N) :=
 
 instance : IsSMulApply S' ((Π i, M i) →ₘₛₗ[σ] N) where
 
-@[deprecated (since := "2026-06-10")] protected alias smul_apply := smul_apply
-
-@[deprecated (since := "2026-06-10")] alias coe_smul := FunLike.coe_smul
-
 end SMul
 
 -- The `AddMonoid` instance exists to help speedup unification
@@ -274,14 +266,6 @@ instance : AddMonoid ((Π i, M i) →ₘₛₗ[σ] N) := fast_instance% FunLike.
 
 instance addCommMonoid : AddCommMonoid ((Π i, M i) →ₘₛₗ[σ] N) := fast_instance%
   FunLike.addCommMonoid
-
-@[deprecated (since := "2026-06-10")] alias coeAddMonoidHom := FunLike.coeAddMonoidHom
-
-@[deprecated (since := "2026-06-10")] alias coeAddMonoidHom_apply := FunLike.coeAddMonoidHom_apply
-
-@[deprecated (since := "2026-06-10")] alias coe_sum := FunLike.coe_sum
-
-@[deprecated (since := "2026-06-10")] protected alias sum_apply := _root_.sum_apply
 
 /-- If `f` is a multilinear map, then `f.toLinearMap m i` is the linear map obtained by fixing all
 coordinates but `i` equal to those of `m`, and varying the `i`-th coordinate. -/
@@ -1374,8 +1358,6 @@ instance : Neg ((Π i, M i) →ₘₛₗ[σ] N) :=
 
 instance : IsNegApply ((Π i, M i) →ₘₛₗ[σ] N) where
 
-@[deprecated (since := "2026-06-10")] protected alias neg_apply := neg_apply
-
 instance : Sub ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨fun f g =>
     ⟨fun m => f m - g m, fun m i x y => by
@@ -1384,8 +1366,6 @@ instance : Sub ((Π i, M i) →ₘₛₗ[σ] N) :=
       fun m i c x => by simp only [MultilinearMap.map_update_smul, smul_sub]⟩⟩
 
 instance : IsSubApply ((Π i, M i) →ₘₛₗ[σ] N) where
-
-@[deprecated (since := "2026-06-10")] protected alias sub_apply := sub_apply
 
 instance : AddCommGroup ((Π i, M i) →ₘₛₗ[σ] N) := fast_instance% FunLike.addCommGroup
 

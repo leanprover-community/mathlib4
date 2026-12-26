@@ -99,14 +99,6 @@ instance : IsAddApply (Kernel α β) where
 
 instance : IsSMulApply ℕ (Kernel α β) where
 
-@[deprecated (since := "2026-06-30")] alias coe_zero := FunLike.coe_zero
-@[deprecated (since := "2026-06-30")] alias coe_add := FunLike.coe_add
-@[deprecated (since := "2026-06-30")] alias coe_nsmul := FunLike.coe_smul
-
-@[deprecated (since := "2026-06-30")] protected alias zero_apply := zero_apply
-@[deprecated (since := "2026-06-30")] protected alias add_apply := add_apply
-@[deprecated (since := "2026-06-30")] protected alias nsmul_apply := smul_apply
-
 noncomputable instance instAddCommMonoid : AddCommMonoid (Kernel α β) :=
   fast_instance% FunLike.addCommMonoid
 
@@ -121,14 +113,6 @@ instance instOrderBot {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] 
     OrderBot (Kernel α β) where
   bot := 0
   bot_le κ a := by simp only [zero_apply, Measure.zero_le]
-
-@[deprecated (since := "2026-06-30")] alias coeAddHom := FunLike.coe_coeAddMonoidHom
-
-@[deprecated (since := "2026-06-30")] alias coeAddHom_apply := FunLike.coeAddMonoidHom_apply
-
-@[deprecated (since := "2026-06-30")] alias coe_finsetSum := FunLike.coe_sum
-
-@[deprecated (since := "2026-06-30")] alias finsetSum_apply := sum_apply
 
 theorem finsetSum_apply' (I : Finset ι) (κ : ι → Kernel α β) (a : α) (s : Set β) :
     (∑ i ∈ I, κ i) a s = ∑ i ∈ I, κ i a s := by rw [sum_apply, sum_apply]

@@ -1036,11 +1036,6 @@ lemma multiplicative_of_symm_of_total [Std.Symm p]
   · exact hmul' rbc pab pbc pac
   · rw [hmul' rcb pac (symm pbc) pab, mul_assoc, hf_swap (symm pbc), mul_one]
 
-@[deprecated (since := "2026-06-10")]
-alias additive_of_symmetric_of_total := additive_of_symm_of_total
-@[to_additive existing additive_of_symmetric_of_total, deprecated (since := "2026-06-10")]
-alias multiplicative_of_symmetric_of_total := multiplicative_of_symm_of_total
-
 /-- If a binary function from a type equipped with a total relation `r` to a monoid is
   anti-symmetric (i.e. satisfies `f a b * f b a = 1`), in order to show it is multiplicative
   (i.e. satisfies `f a c = f a b * f b c`), we may assume `r a b` and `r b c` are satisfied.

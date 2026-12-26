@@ -659,8 +659,6 @@ theorem support_monomial_subset (n) (a : R) : (monomial n a).support ⊆ singlet
   rw [support, coeff_monomial]
   exact Finsupp.support_single_subset
 
-@[deprecated (since := "2026-06-09")] alias support_monomial' := support_monomial_subset
-
 @[simp]
 theorem support_C {a : R} (h : a ≠ 0) : (C a).support = singleton 0 :=
   support_monomial 0 h
@@ -675,8 +673,6 @@ theorem support_C_mul_X {c : R} (h : c ≠ 0) : Polynomial.support (C c * X) = s
 theorem support_C_mul_X_subset (c : R) : Polynomial.support (C c * X) ⊆ singleton 1 := by
   simpa only [C_mul_X_eq_monomial] using support_monomial_subset 1 c
 
-@[deprecated (since := "2026-06-09")] alias support_C_mul_X' := support_C_mul_X_subset
-
 @[simp]
 theorem support_C_mul_X_pow (n : ℕ) {c : R} (h : c ≠ 0) :
     Polynomial.support (C c * X ^ n) = singleton n := by
@@ -685,8 +681,6 @@ theorem support_C_mul_X_pow (n : ℕ) {c : R} (h : c ≠ 0) :
 theorem support_C_mul_X_pow_subset (n : ℕ) (c : R) :
     Polynomial.support (C c * X ^ n) ⊆ singleton n := by
   simpa only [C_mul_X_pow_eq_monomial] using support_monomial_subset n c
-
-@[deprecated (since := "2026-06-09")] alias support_C_mul_X_pow' := support_C_mul_X_pow_subset
 
 open Finset
 
@@ -697,8 +691,6 @@ theorem support_binomial_subset (k m : ℕ) (x y : R) :
       ((support_C_mul_X_pow_subset k x).trans (singleton_subset_iff.mpr (mem_insert_self k {m})))
       ((support_C_mul_X_pow_subset m y).trans
         (singleton_subset_iff.mpr (mem_insert_of_mem (mem_singleton_self m)))))
-
-@[deprecated (since := "2026-06-09")] alias support_binomial' := support_binomial_subset
 
 theorem support_trinomial_subset (k m n : ℕ) (x y z : R) :
     Polynomial.support (C x * X ^ k + C y * X ^ m + C z * X ^ n) ⊆ {k, m, n} :=
@@ -712,8 +704,6 @@ theorem support_trinomial_subset (k m n : ℕ) (x y z : R) :
             (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_self m {n}))))))
       ((support_C_mul_X_pow_subset n z).trans
         (singleton_subset_iff.mpr (mem_insert_of_mem (mem_insert_of_mem (mem_singleton_self n))))))
-
-@[deprecated (since := "2026-06-09")] alias support_trinomial' := support_trinomial_subset
 
 end Fewnomials
 

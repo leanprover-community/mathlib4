@@ -100,8 +100,6 @@ noncomputable instance : Norm (⨂[𝕜] i, E i) :=
 theorem norm_def (x : ⨂[𝕜] i, E i) :
     ‖x‖ = iInf (fun (p : lifts x) ↦ projectiveSeminormAux p.val) := rfl
 
-@[deprecated (since := "2026-06-10")] alias projectiveSeminormFun := norm
-
 theorem projectiveSeminorm_zero : ‖(0 : ⨂[𝕜] i, E i)‖ = 0 :=
   le_antisymm (ciInf_le (bddBelow_projectiveSemiNormAux _) ⟨0, lifts_zero⟩)
     (le_ciInf (fun p ↦ projectiveSeminormAux_nonneg p.val))
@@ -126,10 +124,6 @@ noncomputable instance : SeminormedAddCommGroup (⨂[𝕜] i, E i) :=
   fast_instance% AddGroupSeminorm.toSeminormedAddCommGroup projectiveSeminorm.toAddGroupSeminorm
 
 noncomputable instance : NormedSpace 𝕜 (⨂[𝕜] i, E i) := ⟨projectiveSeminorm_smul_le⟩
-
-@[deprecated norm_def +typeChanged (since := "2026-06-10")]
-theorem projectiveSeminorm_apply (x : ⨂[𝕜] i, E i) :
-    projectiveSeminorm x = iInf (fun (p : lifts x) ↦ projectiveSeminormAux p.val) := rfl
 
 theorem projectiveSeminorm_tprod_le (m : Π i, E i) :
     ‖(⨂ₜ[𝕜] i, m i)‖ ≤ ∏ i, ‖m i‖ := by

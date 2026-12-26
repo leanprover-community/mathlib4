@@ -484,16 +484,8 @@ lemma trailingCoeff_derivative (hp : p.natTrailingDegree ≠ 0) :
   simp only [trailingCoeff, ← natTrailingDegree_derivative' hp, coeff_derivative]
   norm_cast
 
-@[deprecated derivative_eq_zero +typeChanged (since := "2026-06-03")]
-alias ⟨natDegree_eq_zero_of_derivative_eq_zero, _⟩ := derivative_eq_zero
-
 lemma eq_C_of_derivative_eq_zero (h : derivative p = 0) : p = C (p.coeff 0) :=
   eq_C_of_natDegree_eq_zero <| derivative_eq_zero.1 h
-
-@[deprecated degree_derivative +typeChanged (since := "2026-06-03")]
-lemma degree_derivative_eq (p : R[X]) (hp : 0 < natDegree p) :
-    degree (derivative p) = (natDegree p - 1 : ℕ) :=
-  degree_derivative (by lia)
 
 end IsAddTorsionFree
 end Semiring

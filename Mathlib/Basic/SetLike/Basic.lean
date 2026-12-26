@@ -150,8 +150,6 @@ namespace SetLike
 
 variable {A : Type*} {B : Type*} [i : SetLike A B]
 
-@[deprecated (since := "2026-06-04")] alias coe_injective' := coe_injective
-
 instance : CoeTC A (Set B) where coe := SetLike.coe
 
 instance (priority := 100) instMembership : Membership B A :=

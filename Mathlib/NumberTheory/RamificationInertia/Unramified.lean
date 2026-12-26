@@ -96,16 +96,6 @@ lemma IsUnramifiedAt.of_liesOver
       Localization.AtPrime.map_eq_maximalIdeal]
   · grw [map_maximalIdeal_le, Ideal.map_map, ← IsScalarTower.algebraMap_eq, IsUnramifiedAt.map_eq]
 
-/-- Let `R` be a domain of characteristic 0, finite rank over `ℤ`, `S` be a Dedekind domain
-that is a finite `R`-algebra. Let `p` be a prime of `S`, then `p` is unramified iff `e(p) = 1`. -/
-@[deprecated "Use `Ideal.ramificationIdx'_eq_one_iff` instead." (since := "2026-06-30")]
-lemma isUnramifiedAt_iff_of_isDedekindDomain
-    {p : Ideal S} [p.IsPrime] [EssFiniteType R S] [IsDomain R]
-    [Module.Finite ℤ R] [CharZero R] [Algebra.IsIntegral R S] :
-    Algebra.IsUnramifiedAt R p ↔ e(p|R) = 1 := by
-  have : Ring.HasFiniteQuotients R := .of_module_finite ℤ _
-  exact Ideal.ramificationIdx'_eq_one_iff.symm
-
 /-- In characteristic zero the generic point is unramified: if `S` is a domain that is integral
 over a characteristic-zero domain `R` and `R → S` is injective, then `S` is unramified at the zero
 ideal. -/

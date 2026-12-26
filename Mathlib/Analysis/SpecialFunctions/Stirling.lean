@@ -89,9 +89,6 @@ theorem log_stirlingSeq_sdiff_hasSum (m : ℕ) :
       factorial_succ, cast_mul, cast_succ, range_one, sum_singleton, h]
     ring
 
-@[deprecated (since := "2026-06-03")]
-alias log_stirlingSeq_diff_hasSum := log_stirlingSeq_sdiff_hasSum
-
 /-- The sequence `log ∘ stirlingSeq ∘ succ` is monotone decreasing -/
 theorem log_stirlingSeq'_antitone : Antitone (Real.log ∘ stirlingSeq ∘ succ) :=
   antitone_nat_of_succ_le fun n =>
@@ -122,10 +119,6 @@ theorem log_stirlingSeq_sdiff_le (n : ℕ) :
       rw [hr]; field_simp; ring
     rw [hsub, hr]; push_cast; field_simp; ring
   grind [((hasSum_geometric_of_lt_one (by positivity) hr1).mul_right r).div_const 3]
-
-@[deprecated (since := "2026-06-03")] alias log_stirlingSeq_diff_le := log_stirlingSeq_sdiff_le
-@[deprecated "type changed" (since := "2026-06-03")]
-alias log_stirlingSeq_diff_le_geo_sum := log_stirlingSeq_sdiff_le
 
 /-- For any `n`, we have `log_stirlingSeq 1 - log_stirlingSeq n ≤ 12⁻¹`. -/
 theorem log_stirlingSeq_bounded_aux (n : ℕ) :

@@ -472,47 +472,4 @@ abbrev setCardinalLT : CardinalDirectedPoset κ :=
 
 end CardinalDirectedPoset
 
-@[deprecated (since := "2026-06-24")] alias CardinalFilteredPoset :=
-  CardinalDirectedPoset
-
-namespace CardinalFilteredPoset
-
-@[deprecated (since := "2026-06-24")] alias ι := CardinalDirectedPoset.ι
-@[deprecated (since := "2026-06-24")] alias of := CardinalDirectedPoset.of
-@[deprecated (since := "2026-06-24")] alias Hom.injective := CardinalDirectedPoset.Hom.injective
-@[deprecated (since := "2026-06-24")] alias Hom.le_iff_le := CardinalDirectedPoset.Hom.le_iff_le
-@[deprecated (since := "2026-06-24")] alias withTop := CardinalDirectedPoset.withTop
-@[deprecated (since := "2026-06-24")]
-alias functorOfPredicateSet := CardinalDirectedPoset.functorOfPredicateSet
-@[deprecated (since := "2026-06-24")]
-alias coconeOfPredicateSet := CardinalDirectedPoset.coconeOfPredicateSet
-@[deprecated (since := "2026-06-24")]
-alias isColimitCoconeOfPredicateSet := CardinalDirectedPoset.isColimitCoconeOfPredicateSet
-@[deprecated (since := "2026-06-24")]
-alias hasCardinalLTWithTerminal := CardinalDirectedPoset.hasCardinalLTWithTerminal
-@[deprecated (since := "2026-06-24")]
-alias isCardinalPresentable_of_hasCardinalLT_of_le :=
-  CardinalDirectedPoset.isCardinalPresentable_of_hasCardinalLT_of_le
-@[deprecated (since := "2026-06-24")]
-alias PropSetWithTop := CardinalDirectedPoset.PropSetWithTop
-@[deprecated (since := "2026-06-24")]
-alias propSetWithTop_pair := CardinalDirectedPoset.propSetWithTop_pair
-@[deprecated (since := "2026-06-24")]
-alias exists_mem_propSetWithTop := CardinalDirectedPoset.exists_mem_propSetWithTop
-@[deprecated (since := "2026-06-24")]
-alias coconeWithTop := CardinalDirectedPoset.coconeWithTop
-@[deprecated (since := "2026-06-24")]
-alias isColimitCoconeWithTop := CardinalDirectedPoset.isColimitCoconeWithTop
-@[deprecated (since := "2026-06-24")]
-alias isCardinalPresentable_iff := CardinalDirectedPoset.isCardinalPresentable_iff
-@[deprecated (since := "2026-06-24")]
-alias isCardinalPresentable_iff' := CardinalDirectedPoset.isCardinalPresentable_iff'
-@[deprecated (since := "2026-06-24")] alias PropSet := CardinalDirectedPoset.PropSet
-@[deprecated (since := "2026-06-24")]
-alias propSet_singleton := CardinalDirectedPoset.propSet_singleton
-@[deprecated (since := "2026-06-24")] alias cocone := CardinalDirectedPoset.cocone
-@[deprecated (since := "2026-06-24")] alias isColimitCocone := CardinalDirectedPoset.isColimitCocone
-
-end CardinalFilteredPoset
-
 end CategoryTheory

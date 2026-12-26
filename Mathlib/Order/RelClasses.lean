@@ -494,8 +494,6 @@ section SSubset
 attribute [to_set_notation]
   lt_of_eq_of_lt lt_of_lt_of_eq lt_irrefl ne_of_lt ne_of_gt lt_trans lt_asymm Eq.trans_lt
 
-@[deprecated (since := "2026-06-11")] alias ssubset_irrfl := ssubset_irrefl
-
 end SSubset
 
 section SubsetSSubset

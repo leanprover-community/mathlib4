@@ -491,9 +491,6 @@ lemma prod_primeFactors_coe_pow_factorization (hn : n ≠ 0) :
     n = ∏ (p : n.primeFactors), (p : ℕ) ^ (n.factorization p) := by
   simpa using prod_primeFactors_pow_factorization hn
 
-@[deprecated (since := "2026-06-24")]
-alias prod_pow_primeFactors_factorization := prod_primeFactors_coe_pow_factorization
-
 lemma pairwise_coprime_pow_primeFactors_factorization :
     Pairwise (Function.onFun Nat.Coprime fun (p : n.primeFactors) ↦ p ^ n.factorization p) := by
   intro p1 p2 hp

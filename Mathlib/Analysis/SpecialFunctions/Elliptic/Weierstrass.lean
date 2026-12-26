@@ -134,14 +134,9 @@ lemma isClosed_of_subset_lattice {s : Set ℂ} (hs : s ⊆ L.lattice) : IsClosed
 lemma isOpen_compl_lattice_sdiff {s : Set ℂ} : IsOpen (L.lattice \ s)ᶜ :=
   (L.isClosed_of_subset_lattice Set.sdiff_subset).isOpen_compl
 
-@[deprecated (since := "2026-06-03")] alias isOpen_compl_lattice_diff := isOpen_compl_lattice_sdiff
-
 open scoped Topology in
 lemma compl_lattice_sdiff_singleton_mem_nhds (x : ℂ) : (↑L.lattice \ {x})ᶜ ∈ 𝓝 x :=
   L.isOpen_compl_lattice_sdiff.mem_nhds (by simp)
-
-@[deprecated (since := "2026-06-03")]
-alias compl_lattice_diff_singleton_mem_nhds := compl_lattice_sdiff_singleton_mem_nhds
 
 instance : ProperSpace L.lattice := .of_isClosed L.isClosed_lattice
 

@@ -551,8 +551,6 @@ theorem degree_sub_lt_left (hd : degree p = degree q) (hp0 : p ≠ 0)
       (degree_neg (erase (natDegree q) q) ▸ degree_add_le _ _)
     _ < degree p := max_lt_iff.2 ⟨hd' ▸ degree_erase_lt hp0, hd.symm ▸ degree_erase_lt hq0⟩
 
-@[deprecated (since := "2026-06-30")] alias degree_sub_lt := degree_sub_lt_left
-
 theorem degree_sub_lt_right (hd : degree p = degree q) (hq0 : q ≠ 0)
     (hlc : p.leadingCoeff = q.leadingCoeff) : degree (p - q) < degree q := by
   rw [← degree_neg, neg_sub]

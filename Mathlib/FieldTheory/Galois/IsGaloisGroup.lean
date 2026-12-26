@@ -146,9 +146,6 @@ theorem mulEquivCongr_symm_apply_smul (g : G') (x : B) :
     (mulEquivCongr G G' A B).symm g • x = g • x := by
   rw [← mulEquivCongr_apply_smul G G' A B, MulEquiv.apply_symm_apply]
 
-@[deprecated (since := "2026-06-19")] alias mulEquivCongr' := mulEquivCongr
-@[deprecated (since := "2026-06-19")] alias mulEquivCongr'_apply_smul := mulEquivCongr_apply_smul
-
 theorem mulEquivCongr_mapSubgroup_fixingSubgroup (S : Set B) :
     (fixingSubgroup G S).map (mulEquivCongr G G' A B) = fixingSubgroup G' S := by
   ext g

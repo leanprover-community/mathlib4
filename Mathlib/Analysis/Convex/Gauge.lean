@@ -152,8 +152,6 @@ theorem setOfPred_gauge_le_eq (hs₁ : Convex ℝ s) (hs₀ : (0 : E) ∈ s) (hs
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_le_eq := setOfPred_gauge_le_eq
 
-@[deprecated (since := "2026-06-17")] alias gauge_le_eq := setOfPred_gauge_le_eq
-
 theorem setOfPred_gauge_lt_eq' (absorbs : Absorbent ℝ s) (a : ℝ) :
     { x | gauge s x < a } = ⋃ (r : ℝ) (_ : 0 < r) (_ : r < a), r • s := by
   ext
@@ -165,8 +163,6 @@ theorem setOfPred_gauge_lt_eq' (absorbs : Absorbent ℝ s) (a : ℝ) :
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_lt_eq' := setOfPred_gauge_lt_eq'
 
-@[deprecated (since := "2026-06-17")] alias gauge_lt_eq' := setOfPred_gauge_lt_eq'
-
 theorem setOfPred_gauge_lt_eq (absorbs : Absorbent ℝ s) (a : ℝ) :
     { x | gauge s x < a } = ⋃ r ∈ Set.Ioo 0 (a : ℝ), r • s := by
   ext
@@ -177,8 +173,6 @@ theorem setOfPred_gauge_lt_eq (absorbs : Absorbent ℝ s) (a : ℝ) :
 
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_lt_eq := setOfPred_gauge_lt_eq
-
-@[deprecated (since := "2026-06-17")] alias gauge_lt_eq := setOfPred_gauge_lt_eq
 
 theorem mem_openSegment_of_gauge_lt_one (absorbs : Absorbent ℝ s) (hgauge : gauge s x < 1) :
     ∃ y ∈ s, x ∈ openSegment ℝ 0 y := by
@@ -193,9 +187,6 @@ theorem setOfPred_gauge_lt_one_subset_self (hs : Convex ℝ s) (h₀ : (0 : E) �
 
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_lt_one_subset_self := setOfPred_gauge_lt_one_subset_self
-
-@[deprecated (since := "2026-06-17")]
-alias gauge_lt_one_subset_self := setOfPred_gauge_lt_one_subset_self
 
 theorem gauge_le_one_of_mem {x : E} (hx : x ∈ s) : gauge s x ≤ 1 :=
   gauge_le_of_mem zero_le_one <| by rwa [one_smul]
@@ -224,9 +215,6 @@ theorem self_subset_setOfPred_gauge_le_one : s ⊆ { x | gauge s x ≤ 1 } :=
 @[deprecated (since := "2026-07-09")]
 alias self_subset_setOf_gauge_le_one := self_subset_setOfPred_gauge_le_one
 
-@[deprecated (since := "2026-06-17")]
-alias self_subset_gauge_le_one := self_subset_setOfPred_gauge_le_one
-
 theorem Convex.setOfPred_gauge_le (hs : Convex ℝ s) (h₀ : (0 : E) ∈ s) (absorbs : Absorbent ℝ s)
     (a : ℝ) : Convex ℝ { x | gauge s x ≤ a } := by
   by_cases ha : 0 ≤ a
@@ -237,8 +225,6 @@ theorem Convex.setOfPred_gauge_le (hs : Convex ℝ s) (h₀ : (0 : E) ∈ s) (ab
 
 @[deprecated (since := "2026-07-09")]
 alias Convex.setOf_gauge_le := Convex.setOfPred_gauge_le
-
-@[deprecated (since := "2026-06-17")] alias Convex.gauge_le := Convex.setOfPred_gauge_le
 
 theorem le_gauge_of_notMem (hs₀ : StarConvex ℝ 0 s) (hs₂ : Absorbs ℝ s {x}) (hx : x ∉ a • s) :
     a ≤ gauge s x := by
@@ -397,9 +383,6 @@ theorem setOfPred_gauge_lt_one_eq_self_of_isOpen (hs₁ : Convex ℝ s) (hs₀ :
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_lt_one_eq_self_of_isOpen := setOfPred_gauge_lt_one_eq_self_of_isOpen
 
-@[deprecated (since := "2026-06-17")]
-alias gauge_lt_one_eq_self_of_isOpen := setOfPred_gauge_lt_one_eq_self_of_isOpen
-
 theorem gauge_lt_one_of_mem_of_isOpen (hs₂ : IsOpen s) {x : E} (hx : x ∈ s) :
     gauge s x < 1 :=
   interior_subset_gauge_lt_one s <| by rwa [hs₂.interior_eq]
@@ -491,9 +474,6 @@ theorem setOfPred_gauge_lt_one_eq_interior (hc : Convex ℝ s) (hs₀ : s ∈ �
 
 @[deprecated (since := "2026-07-09")]
 alias setOf_gauge_lt_one_eq_interior := setOfPred_gauge_lt_one_eq_interior
-
-@[deprecated (since := "2026-06-17")]
-alias gauge_lt_one_eq_interior := setOfPred_gauge_lt_one_eq_interior
 
 theorem gauge_lt_one_iff_mem_interior (hc : Convex ℝ s) (hs₀ : s ∈ 𝓝 0) :
     gauge s x < 1 ↔ x ∈ interior s :=

@@ -73,16 +73,6 @@ lemma mem_ofRingCon {x : R} {c : RingCon R} : x ∈ ofRingCon c ↔ c x 0 := Iff
 @[simp, norm_cast]
 lemma coe_ofRingCon {c : RingCon R} : (ofRingCon c : Set R) = {x | c x 0} := rfl
 
-/-- A deprecated alias for `ofRingCon`. -/
-@[deprecated ofRingCon (since := "2026-06-18")]
-abbrev mk (c : RingCon R) : TwoSidedIdeal R := ofRingCon c
-
-@[deprecated mem_ofRingCon (since := "2026-06-18")]
-lemma mem_mk {x : R} {c : RingCon R} : x ∈ mk c ↔ c x 0 := Iff.rfl
-
-@[deprecated coe_ofRingCon (since := "2026-06-18")]
-lemma coe_mk {c : RingCon R} : (mk c : Set R) = {x | c x 0} := rfl
-
 lemma rel_iff (x y : R) : I.ringCon x y ↔ x - y ∈ I := by
   rw [mem_iff]
   constructor

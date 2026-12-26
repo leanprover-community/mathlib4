@@ -374,8 +374,6 @@ def IsEllipticSequence : Prop :=
 def IsEllipticDvdSequence : Prop :=
   IsEllipticSequence W ∧ IsDvdSequence W
 
-@[deprecated (since := "2026-06-30")] alias IsEllDivSequence := IsEllipticDvdSequence
-
 namespace IsEllipticNet
 
 variable {W}
@@ -455,9 +453,6 @@ protected lemma comp (h : IsEllipticDvdSequence W) (f : F) : IsEllipticDvdSequen
   ⟨h.left.comp f, h.right.comp fun _ _ ↦ map_dvd _⟩
 
 end IsEllipticDvdSequence
-
-@[deprecated (since := "2026-06-30")] alias isEllDivSequence_id := IsEllipticDvdSequence.id
-@[deprecated (since := "2026-06-30")] alias IsEllDivSequence.smul := IsEllipticDvdSequence.smul
 
 variable (b c d : R)
 
