@@ -66,7 +66,6 @@ class PolishSpace (X : Type*) [h : TopologicalSpace X] : Prop
 instance [TopologicalSpace X] [SeparableSpace X] [IsCompletelyMetrizableSpace X] :
     PolishSpace X := by
   let := upgradeIsCompletelyMetrizable X
-  have := UniformSpace.secondCountable_of_separable X
   constructor
 
 namespace PolishSpace
