@@ -106,7 +106,7 @@ theorem mFourierSubalgebra_coe :
   refine .trans (fun x ↦ Submonoid.closure_induction (fun _ ↦ id) ⟨0, ?_⟩ ?_) subset_span
   · ext z
     simp [mFourier]
-  · rintro _ _ _ _ ⟨m, rfl⟩ ⟨n, rfl⟩
+  · rintro - - - - ⟨m, rfl⟩ ⟨n, rfl⟩
     refine ⟨m + n, ?_⟩
     ext z
     simp [mFourier, Finset.prod_mul_distrib]

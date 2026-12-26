@@ -80,7 +80,7 @@ theorem le_upperSqrt {ub : Dyadic} {prec : ℕ} {x : ℝ} (hx : x ≤ Dyadic.toR
 theorem sqrt_mem {x : ℝ} {I : Interval Dyadic} (prec : ℕ) (hx : x ∈ I) : √x ∈ sqrt I prec := by
   rw [mem_iff_mem_map, Interval.mem_map_iff] at hx
   rw [mem_iff_mem_map]
-  rcases I with ⟨_ | lb, _ | ub⟩ <;> simp only [sqrt]
+  rcases I with ⟨- | lb, - | ub⟩ <;> simp only [sqrt]
   · simp [Interval.map]
   · simpa [Interval.map] using le_upperSqrt (hx.right ub rfl)
   · simpa [Interval.map] using lowerSqrt_le (hx.left lb rfl)

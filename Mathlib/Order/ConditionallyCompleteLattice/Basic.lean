@@ -246,7 +246,7 @@ theorem csSup_eq_of_is_forall_le_of_forall_le_imp_ge (hs : s.Nonempty) (h_is_ub 
 lemma WithTop.le_coe_csInf {a : WithTop α} (hs : s.Nonempty) (h : ∀ b ∈ s, a ≤ (b : WithTop α)) :
     a ≤ (sInf s : α) := by
   obtain ⟨b, hb⟩ := hs
-  obtain ⟨a, rfl, _⟩ := WithTop.le_coe_iff.mp (h b hb)
+  obtain ⟨a, rfl, -⟩ := WithTop.le_coe_iff.mp (h b hb)
   simp only [WithTop.coe_le_coe] at h ⊢
   exact le_csInf ⟨b, hb⟩ h
 
@@ -561,7 +561,7 @@ theorem MonotoneOn.sInf_image_Icc [Preorder α] [PartialOrder β] [OrderInfSet �
     (h' : MonotoneOn f (Icc a b)) : sInf (f '' Icc a b) = f a := by
   refine IsGLB.sInf_eq <| isGLB_iff_le_iff.mpr (fun b' ↦ ⟨?_, ?_⟩)
   · intro hb'
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     exact hb'.trans <| h' (left_mem_Icc.mpr hab) hx hx.1
   · exact fun hb' ↦ hb' ⟨a, by simp [hab]⟩
 

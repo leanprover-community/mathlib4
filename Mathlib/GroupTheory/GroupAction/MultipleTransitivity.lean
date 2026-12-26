@@ -103,7 +103,7 @@ theorem Function.Bijective.mulActionHomEmbedding_isBijective (hf : Function.Bije
     Function.Bijective (hf.injective.mulActionHomEmbedding ι) := by
   refine ⟨hf.injective.mulActionHomEmbedding_isInjective, ?_⟩
   intro y
-  obtain ⟨g, _, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
+  obtain ⟨g, -, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
   use ⟨g ∘ y, hfg.injective.comp (EmbeddingLike.injective y)⟩
   ext
   simp only [hf.injective.mulActionHomEmbedding_apply, coeFn_mk, comp_apply]
@@ -242,7 +242,7 @@ theorem isPretransitive_of_is_two_pretransitive
     by_cases h : a = b
     · exact ⟨1, by simp [h]⟩
     · rw [is_two_pretransitive_iff] at h2
-      obtain ⟨g, h, _⟩ := h2 h (Ne.symm h)
+      obtain ⟨g, h, -⟩ := h2 h (Ne.symm h)
       exact ⟨g, h⟩
 
 /-- A `2`-transitive action is primitive. -/
@@ -486,7 +486,7 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
         · rw [Set.ncard_image_of_injective _ Subtype.coe_injective]
         apply Set.toFinite
       intro h
-      obtain ⟨⟨b, hb⟩, _, hb'⟩ := h
+      obtain ⟨⟨b, hb⟩, -, hb'⟩ := h
       apply hb
       simp [← hb']
     suffices (fixingSubgroup (stabilizer G a) t).index *
@@ -619,7 +619,7 @@ theorem _root_.IsMultiplyPretransitive.alternatingGroup_le
   -- 2 ≤ Nat.card α
   apply Equiv.Perm.alternatingGroup_le_of_index_le_two
   -- one picks up a set of cardinality (card α - 2)
-  obtain ⟨s, _, hs⟩ :=
+  obtain ⟨s, -, hs⟩ :=
     Set.exists_subset_card_eq (s := (Set.univ : Set α)) (n := Nat.card α - 2)
       (by rw [Set.ncard_univ]; exact sub_le (Nat.card α) 2)
   rw [← hs] at hmt

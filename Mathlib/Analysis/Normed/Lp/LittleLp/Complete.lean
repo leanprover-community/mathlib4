@@ -89,7 +89,7 @@ theorem memℓp_of_tendsto {F : ι → lp E p} (hF : Bornology.IsBounded (Set.ra
   rcases eq_top_or_lt_top p with (rfl | hp)
   · apply memℓp_infty
     use C
-    rintro _ ⟨a, rfl⟩
+    rintro - ⟨a, rfl⟩
     exact norm_apply_le_of_tendsto (Eventually.of_forall hCF) hf a
   · apply memℓp_gen'
     exact sum_rpow_le_of_tendsto hp.ne (Eventually.of_forall hCF) hf

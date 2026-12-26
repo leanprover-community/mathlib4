@@ -89,7 +89,7 @@ The converse is given in `PushoutCocone.isColimitMkIdId`.
 theorem mono_of_isLimitMkIdId (f : X ⟶ Y) (t : IsLimit (mk (𝟙 X) (𝟙 X) rfl : PullbackCone f f)) :
     Mono f :=
   ⟨fun {Z} g h eq => by
-    rcases PullbackCone.IsLimit.lift' t _ _ eq with ⟨_, rfl, rfl⟩
+    rcases PullbackCone.IsLimit.lift' t _ _ eq with ⟨-, rfl, rfl⟩
     rfl⟩
 
 /-- Suppose `f` and `g` are two morphisms with a common codomain and `s` is a limit cone over the

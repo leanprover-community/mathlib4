@@ -31,9 +31,8 @@ Reference:
 namespace Counterexample
 
 theorem mem_zmod_2 (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  rcases a with ⟨_ | _, _ | _ | _ | _⟩
-  · exact Or.inl rfl
-  · exact Or.inr rfl
+  revert a
+  decide
 
 theorem add_self_zmod_2 (a : ZMod 2) : a + a = 0 := by rcases mem_zmod_2 a with (rfl | rfl) <;> rfl
 

@@ -191,7 +191,7 @@ theorem isDenseEmbedding_pureCauchy : IsDenseEmbedding (pureCauchy : X → Cauch
 theorem nonempty_cauchyFilter_iff : Nonempty (CauchyFilter X) ↔ Nonempty X := by
   constructor <;> rintro ⟨c⟩
   · have := eq_univ_iff_forall.1 isDenseEmbedding_pureCauchy.isDenseInducing.closure_range c
-    obtain ⟨_, ⟨_, a, _⟩⟩ := mem_closure_iff.1 this _ isOpen_univ trivial
+    obtain ⟨-, ⟨-, a, -⟩⟩ := mem_closure_iff.1 this _ isOpen_univ trivial
     exact ⟨a⟩
   · exact ⟨pureCauchy c⟩
 

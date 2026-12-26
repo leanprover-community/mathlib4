@@ -195,7 +195,7 @@ theorem existsUnique_continuousMap_lifts [PathConnectedSpace A] [LocallyPathConn
       ⟨Γ _ (somePath a₀ a).source, Γ_0 .., by simp [← this, hep, F]⟩
     specialize uniq ((somePath a₀ a).trans γ).toContinuousMap _
       (Γ'.trans <| γ.map' <| p.continuousOn_symm.comp
-      (by fun_prop) <| by rintro _ ⟨t, rfl⟩; exact hUp (hγ _)).toContinuousMap _ (by simp)
+      (by fun_prop) <| by rintro - ⟨t, rfl⟩; exact hUp (hγ _)).toContinuousMap _ (by simp)
       (somePath a₀ x).source (by simp) (Γ_0 _ (somePath a₀ x).source) _ (Γ_lifts ..) (by simp)
     · ext
       simp only [comp, comp_apply, Path.coe_toContinuousMap, Path.trans_apply, one_div,

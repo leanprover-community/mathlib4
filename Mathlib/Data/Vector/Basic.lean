@@ -157,7 +157,7 @@ def _root_.Equiv.vectorEquivFin (α : Type*) (n : ℕ) : Vector α n ≃ (Fin n 
 
 theorem get_tail (x : Vector α n) (i) : x.tail.get i = x.get ⟨i.val + 1, by lia⟩ := by
   obtain ⟨i, ih⟩ := i; dsimp
-  rcases x with ⟨_ | _, h⟩ <;> try rfl
+  rcases x with ⟨- | -, h⟩ <;> try rfl
   rw [List.length] at h
   rw [← h] at ih
   contradiction
@@ -447,7 +447,7 @@ def inductionOn₂ {C : ∀ {n}, Vector α n → Vector β n → Sort*}
   | succ n ih =>
     rcases v with ⟨_ | ⟨a, v⟩, v_property⟩
     · cases v_property
-    rcases w with ⟨_ | ⟨b, w⟩, w_property⟩
+    rcases w with ⟨- | ⟨b, w⟩, w_property⟩
     · cases w_property
     apply @cons n _ _ ⟨v, (add_left_inj 1).mp v_property⟩ ⟨w, (add_left_inj 1).mp w_property⟩
     apply ih
@@ -468,9 +468,9 @@ def inductionOn₃ {C : ∀ {n}, Vector α n → Vector β n → Vector γ n →
   | succ n ih =>
     rcases u with ⟨_ | ⟨a, u⟩, u_property⟩
     · cases u_property
-    rcases v with ⟨_ | ⟨b, v⟩, v_property⟩
+    rcases v with ⟨- | ⟨b, v⟩, v_property⟩
     · cases v_property
-    rcases w with ⟨_ | ⟨c, w⟩, w_property⟩
+    rcases w with ⟨- | ⟨c, w⟩, w_property⟩
     · cases w_property
     apply
       @cons n _ _ _ ⟨u, (add_left_inj 1).mp u_property⟩ ⟨v, (add_left_inj 1).mp v_property⟩

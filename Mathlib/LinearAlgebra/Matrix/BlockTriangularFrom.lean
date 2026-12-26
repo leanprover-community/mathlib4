@@ -263,11 +263,11 @@ protected theorem BlockTriangularFrom.isNilpotent [DecidableEq m] [Semiring R]
     (hM : M.BlockTriangularFrom b k) (hk : 1 ≤ k) : IsNilpotent M := by
   cases isEmpty_or_nonempty m
   · simp
-  · obtain ⟨i, _, hi⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
-    obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
+  · obtain ⟨i, -, hi⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
+    obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
     let p := (Finset.Icc (b i) (b j)).card
     refine ⟨p, (hM.pow p).eq_zero_of_range_subset (lo := b i) (hi := b j) ?_ ?_⟩
-    · rintro _ ⟨a, rfl⟩
+    · rintro - ⟨a, rfl⟩
       exact ⟨hi a (Finset.mem_univ _), hj a (Finset.mem_univ _)⟩
     · exact le_mul_of_one_le_right (Int.natCast_nonneg p) hk
 

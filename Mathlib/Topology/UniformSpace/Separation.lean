@@ -252,7 +252,7 @@ theorem isClosed_of_spaced_out [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀
 theorem isClosed_range_of_spaced_out {ι} [T0Space X] {V₀ : Set (X × X)} (V₀_in : V₀ ∈ 𝓤 X)
     {f : ι → X} (hf : Pairwise fun x y => (f x, f y) ∉ V₀) : IsClosed (range f) :=
   isClosed_of_spaced_out V₀_in <| by
-    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
+    rintro - ⟨x, rfl⟩ - ⟨y, rfl⟩ h
     exact hf (ne_of_apply_ne f h)
 
 /-- Consider two functions `f g : X → Y` from a topological space to a uniform space.

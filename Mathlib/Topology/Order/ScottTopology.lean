@@ -194,7 +194,7 @@ private theorem continuous_of_image [Preorder Y] [TopologicalSpace Y] [IsScottHa
     {f : X → Y} (hf : LeftOrdContinuous f) (H : ∀ s, DirectedOn (· ≤ ·) (f '' s)) :
     Continuous f := by
   rw [continuous_iff_image_closure_subset_closure_image]
-  rintro s _ ⟨y, hy, rfl⟩
+  rintro s - ⟨y, hy, rfl⟩
   obtain ⟨d, hd, hd₀, hx⟩ := exists_isLUB_of_mem_closure hy
   exact mem_closure_of_isLUB (mem_univ _) (image_mono hd) (hd₀.image _) (H d) (hf hd₀ hx)
 

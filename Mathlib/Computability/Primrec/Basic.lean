@@ -855,7 +855,7 @@ theorem subtypeVal {p : α → Prop} [DecidablePred p] {hp : PrimrecPred p} :
     Primrec (@Subtype.val α p) := by
   let := Primcodable.subtype hp
   refine (Primcodable.prim (Subtype p)).of_eq fun n => ?_
-  rcases @decode (Subtype p) _ n with (_ | ⟨a, h⟩) <;> rfl
+  rcases @decode (Subtype p) _ n with (- | ⟨a, h⟩) <;> rfl
 
 @[deprecated (since := "2026-11-10")] alias subtype_val := subtypeVal
 
