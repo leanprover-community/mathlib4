@@ -18,8 +18,8 @@ import Mathlib.Tactic.Basify.Attr
 /-!
 # The positive natural numbers
 
-This file develops the type `ℕ+` or `PNat`, the type of positive natural numbers.
-It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
+This file develops the type `ℕ+` or `PNat`, the type of positive natural numbers, defined as
+`Pos ℕ`. It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
 that `Data.PNat.Defs` can have very few imports.
 -/
 
