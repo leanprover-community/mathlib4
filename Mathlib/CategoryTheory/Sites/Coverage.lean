@@ -45,8 +45,8 @@ All definitions are in the `CategoryTheory` namespace.
 We don't follow any particular reference, but the arguments can probably be distilled from
 the following sources:
 
-- {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
-- [nLab, _Coverage_](https://ncatlab.org/nlab/show/coverage)
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+* [nLab, _Coverage_](https://ncatlab.org/nlab/show/coverage)
 -/
 
 @[expose] public section
