@@ -167,7 +167,8 @@ theorem sum_firstReturnTime_sub_one_le :
 theorem firstReturnTime_le_card_sub_card_add_one (x : S) :
     p.firstReturnTime S x ≤ Fintype.card α - S.card + 1 := by
   have h : p.firstReturnTime S x - 1 ≤ ∑ y : S, (p.firstReturnTime S y - 1) :=
-    single_le_sum (fun _ _ => Nat.zero_le _) (mem_univ x)
+    single_le_sum (f := fun y : S => p.firstReturnTime S y - 1)
+      (fun _ _ => Nat.zero_le _) (mem_univ x)
   have hsum := sum_firstReturnTime_sub_one_le p S
   omega
 
