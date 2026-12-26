@@ -89,7 +89,7 @@ variable {𝕜 : Type*} [NormedRing 𝕜]
 theorem eLpNorm_const_smul_le' [ContinuousConstSMul 𝕜 ε] :
     eLpNorm (c • f) p μ ≤ ‖c‖ₑ * eLpNorm f p μ := by
   by_cases hf : AEStronglyMeasurable f μ
-  · refine eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul' (hf.const_smul c)
+  · exact eLpNorm_le_nnreal_smul_eLpNorm_of_ae_le_mul' (hf.const_smul c)
       (Eventually.of_forall fun _ => le_of_eq (eNorm_smul ..)) _
   rw [eLpNorm_of_not_aestronglyMeasurable hf]
   rcases eq_or_ne c 0 with rfl | hc

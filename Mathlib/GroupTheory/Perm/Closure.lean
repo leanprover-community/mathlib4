@@ -60,7 +60,7 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     induction n with
     | zero =>
       simp only [pow_zero, coe_one, id_eq, swap_self]
-      convert H.one_mem
+      exact H.one_mem
     | succ n ih =>
       by_cases h5 : x = (σ ^ n) x
       · rw [pow_succ', mul_apply, ← h5]
@@ -90,7 +90,7 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     rw [← swap_mul_swap_mul_swap h5 h6, swap_comm z x]
     exact H.mul_mem (H.mul_mem (step3 y) (step3 z)) (step3 y)
   rw [eq_top_iff, ← closure_isSwap, closure_le]
-  rintro τ ⟨y, z, _, h6⟩
+  rintro τ ⟨y, z, -, h6⟩
   rw [h6]
   exact step4 y z
 
