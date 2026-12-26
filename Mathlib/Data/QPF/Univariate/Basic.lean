@@ -1,612 +1,332 @@
 /-
-Copyright (c) 2018 Jeremy Avigad. All rights reserved.
+Copyright (c) 2025 Aaron Liu. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Jeremy Avigad
+Authors: Aaron Liu
 -/
 module
 
-public import Mathlib.Data.PFunctor.Univariate.M
+public import Mathlib.Data.PFunctor.Univariate.Basic
+public import Mathlib.Order.Setoid.Basic
+
+import Mathlib.SetTheory.Cardinal.Basic
 
 /-!
 # Quotients of Polynomial Functors
 
-We assume the following:
-
-* `P`: a polynomial functor
-* `W`: its W-type
-* `M`: its M-type
-* `F`: a functor
-
-We define:
-
-* `q`: `QPF` data, representing `F` as a quotient of `P`
-
-The main goal is to construct:
-
-* `Fix`: the initial algebra with structure map `F Fix → Fix`.
-* `Cofix`: the final coalgebra with structure map `Cofix → F Cofix`
-
-We also show that the composition of qpfs is a qpf, and that the quotient of a qpf
-is a qpf.
-
-The present theory focuses on the univariate case for qpfs
-
-## References
-
-* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
-  _Data Types as Quotients of Polynomial Functors_]
+This file defines a type of quotients of polynomial functors `QPF`,
+and defines its action on types and on functions between them.
 -/
+
+universe u v w uA uB
+
+section QPFType
+
+variable (P : PFunctor.{uA, uB})
+
+/--
+Auxiliary definition used to implement `QPF.Type`
+without making any particular choice about its value.
+-/
+opaque QPF.TypeImpl :
+    { T : Type (max uA uB) // Nonempty T ∧ ∀ i j, Nonempty (P.B i ⊕ P.B j ↪ T) } :=
+  ⟨Option (Sigma P.B ⊕ Sigma P.B), ⟨none⟩, fun i j =>
+    ⟨.trans (.sumMap (.sigmaMk i) (.sigmaMk j)) .some⟩⟩
+
+/--
+`QPF.Type P` is a type large enough such that a quotient of `P` can be specified by defining
+a quotient relation on only subsets of `QPF.Type P`, since the value of the quotient relation
+on all other types would then be determined uniquely by naturality of the quotient map.
+
+In fact for the type to be large enough it suffices to be nonempty and admit injections from
+`P.B i ⊕ P.B j` for each `i j : P.A`.
+-/
+public def QPF.Type : Type (max uA uB) := QPF.TypeImpl P
+
+public instance QPF.Type.nonempty : Nonempty (QPF.Type P) :=
+  (QPF.TypeImpl P).property.left
+
+public theorem QPF.Type.spec (i j : P.A) : Nonempty (P.B i ⊕ P.B j ↪ QPF.Type P) :=
+  (QPF.TypeImpl P).property.right i j
+
+end QPFType
+
+/--
+A `QPF` is a quotient of a polynomial functor, which is a functor `F` for which there is some
+polynomial functor `P` and a family of surjective maps `mk : P α → F α` such that the square
+```
+     P.map f
+    P α → P β
+  mk ↓     ↓ mk
+    F α → F β
+     F.map f
+```
+commutes for all choices of `f : α → β`.
+-/
+@[pp_with_univ]
+public structure QPF : Type (max uA uB + 1) where
+  /--
+  The underlying polynomial functor of a `QPF`, which `F` is a quotient of.
+  The types `F α` are quotients of `P α`.
+  -/
+  P : PFunctor.{uA, uB}
+  /--
+  The `Setoid.ker` of the map `QPF.Obj.mk : P s → F s`.
+
+  Due to limitations with Lean's type theory,
+  it is not actually possible to construct a structure containing the kernels of
+  all of the maps `mk : P α → F α` for all the possible values of `α : Type u`
+  in every universe `u` all at once.
+  So, `QPF` only retains this data for `s : Set (QPF.Type P)`,
+  which is enough to reconstruct its value on every other type.
+  -/
+  setoid (s : Set (QPF.Type P)) : Setoid (P s)
+  /--
+  `F.setoid` is coherent with respect to `P.map`. This ensures that `F.map` is well-defined.
+  -/
+  mapsto (s t : Set (QPF.Type P)) (f : s → t) : setoid s ≤ (setoid t).comap (P.map f)
+
+namespace QPF
+
+variable (F : QPF.{uA, uB}) {α : Type u} {β : Type v} {γ : Type w}
+
+section inducedSetoid
+
+open Cardinal Set Setoid
+
+variable (α) in
+/--
+The unique extension of `QPF.setoid` to a type `α` in an arbitrary universe,
+which is compatible with `P.map`. This is the kernel of the map `mk : P α → F α`.
+-/
+public def inducedSetoid : Setoid (F.P α) :=
+  ⨆ (s : Set (QPF.Type F.P)) (f : s → α), (F.setoid s).map (F.P.map f)
+
+/--
+`F.inducedSetoid` is coherent with respect to `P.map`.
+This ensures that `F.map` is well-defined.
+-/
+public theorem inducedSetoid_coherent (f : α → β) :
+    F.inducedSetoid α ≤ (F.inducedSetoid β).comap (F.P.map f) := by
+  unfold inducedSetoid
+  apply iSup₂_le
+  intro s g
+  apply gc_map_comap.le_u
+  rw [Setoid.map_map, F.P.map_comp_map]
+  apply le_iSup₂_of_le s (f ∘ g)
+  rfl
+
+/--
+`F.inducedSetoid` agrees with `F.setoid` whenever both are defined.
+-/
+public theorem inducedSetoid_eq_setoid (s : Set (QPF.Type F.P)) :
+    F.inducedSetoid s = F.setoid s := by
+  unfold inducedSetoid
+  apply le_antisymm
+  · apply iSup₂_le
+    intro t f
+    exact gc_map_comap.l_le (F.mapsto t s f)
+  · apply le_iSup₂_of_le s id
+    simp
+
+theorem inducedSetoid_unique''_aux (P : PFunctor.{uA, uB})
+    (S : Type v) (T : Type w) [Nonempty S] [Nonempty T]
+    (hS : ∀ i j, Nonempty (P.B i ⊕ P.B j ↪ S))
+    (hT : ∀ i j, Nonempty (P.B i ⊕ P.B j ↪ T))
+    (setoid₁ : ∀ α : Type u, Setoid (P α))
+    (setoid₂ : ∀ α : Type u, Setoid (P α))
+    (mapsto₁ : ∀ α β : Type u, ∀ f : α → β, setoid₁ α ≤ (setoid₁ β).comap (P.map f))
+    (mapsto₂ : ∀ α β : Type u, ∀ f : α → β, setoid₂ α ≤ (setoid₂ β).comap (P.map f))
+    (agrees : ∀ (α : Type u) (s : Set S) (t : Set T),
+      (e₁ : α ≃ s) → (e₂ : α ≃ t) → setoid₁ α = setoid₂ α) :
+    setoid₁ ≤ setoid₂ := by
+  intro α x y hxy
+  induction x with | mk ix ux
+  induction y with | mk iy uy
+  let i := Set.range ux ∪ Set.range uy
+  let kx (o : P.B ix) : i :=
+    ⟨ux o, Set.mem_union_left (Set.range uy) (Set.mem_range_self o)⟩
+  let ky (o : P.B iy) : i :=
+    ⟨uy o, Set.mem_union_right (Set.range ux) (Set.mem_range_self o)⟩
+  obtain _ | _ := isEmpty_or_nonempty i
+  · have hx : IsEmpty (P.B ix) := kx.isEmpty
+    have hy : IsEmpty (P.B iy) := ky.isEmpty
+    obtain ⟨q, ⟨kq⟩, hq₁, hq₂⟩ : ∃ q : Set α, Nonempty (α → q) ∧
+        lift.{v} #q ≤ lift.{u} #S ∧ lift.{w} #q ≤ lift.{u} #T := by
+      obtain _ | _ := isEmpty_or_nonempty α
+      · exact ⟨∅, inferInstance, by simp⟩
+      · exact ⟨{Classical.arbitrary α}, inferInstance, by simp [Cardinal.one_le_iff_ne_zero]⟩
+    apply @mapsto₂ q α (↑)
+      (.mk ix (fun o => ⟨ux o, hx.elim o⟩)) (.mk iy (fun o => ⟨uy o, hy.elim o⟩))
+    rw [← agrees q _ _
+      (Equiv.ofInjective _ (lift_mk_le'.1 hq₁).some.injective)
+      (Equiv.ofInjective _ (lift_mk_le'.1 hq₂).some.injective)]
+    exact congr(setoid₁ q
+      (.mk ix $(Subsingleton.elim _ _))
+      (.mk iy $(Subsingleton.elim _ _))).mp (mapsto₁ α q kq hxy)
+  have hi₁ : lift.{v} #i ≤ lift.{u} #S := by
+    apply (lift_monotone (mk_union_le _ _)).trans
+    rw [← lift_le.{uB}, lift_lift, ← lift_lift.{uB}, lift_add]
+    apply (lift_monotone (add_le_add mk_range_le_lift mk_range_le_lift)).trans
+    rw [← lift_add, lift_lift, lift_lift, Cardinal.add_def, ← lift_lift.{v},
+      ← lift_lift.{uB, u}, lift_le, lift_mk_le']
+    exact hS ix iy
+  have hi₂ : lift.{w} #i ≤ lift.{u} #T := by
+    apply (lift_monotone (mk_union_le _ _)).trans
+    rw [← lift_le.{uB}, lift_lift, ← lift_lift.{uB}, lift_add]
+    apply (lift_monotone (add_le_add mk_range_le_lift mk_range_le_lift)).trans
+    rw [← lift_add, lift_lift, lift_lift, Cardinal.add_def, ← lift_lift.{w},
+      ← lift_lift.{uB, u}, lift_le, lift_mk_le']
+    exact hT ix iy
+  apply @mapsto₂ i α (↑) (.mk ix kx) (.mk iy ky)
+  obtain ⟨ii, hii⟩ : Function.HasLeftInverse ((↑) : i → α) :=
+    Subtype.val_injective.hasLeftInverse
+  rw [← agrees i _ _
+      (Equiv.ofInjective _ (lift_mk_le'.1 hi₁).some.injective)
+      (Equiv.ofInjective _ (lift_mk_le'.1 hi₂).some.injective)]
+  exact congr(setoid₁ i
+    (.mk ix fun o => $(hii (kx o)))
+    (.mk iy fun o => $(hii (ky o)))).mp (mapsto₁ α i ii hxy)
+
+/--
+If two families of equivalence relations `setoid₁` and `setoid₂` on the family of types `P α`
+are both coherent with respect to `P.map`, and they agree on types of size not more than
+`S` and `T`, where `S` and `T` are both nonempty and admit injections from every `P.B i ⊕ P.B j`,
+then `setoid₁` and `setoid₂` are in fact equal.
+
+This can be used to show that `QPF.inducedSetoid` is in fact unique in
+coherently extending `QPF.setoid`.
+-/
+public theorem inducedSetoid_unique'' (P : PFunctor.{uA, uB})
+    (S : Type v) (T : Type w) [Nonempty S] [Nonempty T]
+    (hS : ∀ i j, Nonempty (P.B i ⊕ P.B j ↪ S))
+    (hT : ∀ i j, Nonempty (P.B i ⊕ P.B j ↪ T))
+    (setoid₁ : ∀ α : Type u, Setoid (P α))
+    (setoid₂ : ∀ α : Type u, Setoid (P α))
+    (mapsto₁ : ∀ α β : Type u, ∀ f : α → β, setoid₁ α ≤ (setoid₁ β).comap (P.map f))
+    (mapsto₂ : ∀ α β : Type u, ∀ f : α → β, setoid₂ α ≤ (setoid₂ β).comap (P.map f))
+    (agrees : ∀ (α : Type u) (s : Set S) (t : Set T),
+      (e₁ : α ≃ s) → (e₂ : α ≃ t) → setoid₁ α = setoid₂ α) :
+    setoid₁ = setoid₂ :=
+  le_antisymm (inducedSetoid_unique''_aux P S T hS hT setoid₁ setoid₂ mapsto₁ mapsto₂ agrees)
+    (inducedSetoid_unique''_aux P T S hT hS setoid₂ setoid₁ mapsto₂ mapsto₁
+      fun α t s e₂ e₁ => (agrees α s t e₁ e₂).symm)
+
+/--
+If a family of equivalence relations `setoid` on the family of types `P α`
+is coherent with respect to `P.map` and agrees with `F.setoid` on types of size not more than
+`QPF.Type` and `T`, where `T` is nonempty and admits injections from every `P.B i ⊕ P.B j`,
+then `setoid` is actually equal to `F.inducedSetoid`.
+-/
+public theorem inducedSetoid_unique' (T : Type v) [Nonempty T]
+    (hT : ∀ i j, Nonempty (F.P.B i ⊕ F.P.B j ↪ T)) (setoid : ∀ α : Type u, Setoid (F.P α))
+    (mapsto : ∀ α β : Type u, ∀ f : α → β, setoid α ≤ (setoid β).comap (F.P.map f))
+    (agrees : ∀ (α : Type u) (s : Set T), (e : α ≃ s) → setoid α = F.inducedSetoid α) :
+    setoid = F.inducedSetoid :=
+  inducedSetoid_unique'' F.P T (QPF.Type F.P) hT (QPF.Type.spec F.P)
+    setoid F.inducedSetoid mapsto @F.inducedSetoid_coherent
+    fun α s _ e₁ _ => agrees α s e₁
+
+/--
+If a family of equivalence relations `setoid` on the family of types `P α`
+is coherent with respect to `P.map` and agrees with `F.setoid` on types of size not more than
+`QPF.Type` then `setoid` is actually equal to `F.inducedSetoid`.
+-/
+public theorem inducedSetoid_unique (setoid : ∀ α : Type u, Setoid (F.P α))
+    (mapsto : ∀ α β : Type u, ∀ f : α → β, setoid α ≤ (setoid β).comap (F.P.map f))
+    (agrees : ∀ (α : Type u) (s : Set (QPF.Type F.P)) (e : α ≃ s),
+      setoid α = (F.setoid s).comap (F.P.mapEquiv e)) :
+    setoid = F.inducedSetoid := by
+  refine F.inducedSetoid_unique' (QPF.Type F.P) (QPF.Type.spec F.P) setoid mapsto
+    fun α s e => ?_
+  rw [agrees α s e, ← F.inducedSetoid_eq_setoid]
+  apply le_antisymm
+  · rw [comap_equiv_eq_map_symm, gc_map_comap]
+    apply F.inducedSetoid_coherent
+  · apply F.inducedSetoid_coherent
+
+end inducedSetoid
 
 @[expose] public section
 
-universe u u' v
+variable (α) in
+/-- Apply a `QPF` to an type. -/
+@[coe, implicit_reducible]
+def Obj := Quotient (inducedSetoid F α)
 
-/--
-Quotients of polynomial functors.
+instance : CoeFun QPF.{uA, uB} (fun _ => Type u → Type (max u uA uB)) where
+  coe := Obj
 
-Roughly speaking, saying that `F` is a quotient of a polynomial functor means that for each `α`,
-elements of `F α` are represented by pairs `⟨a, f⟩`, where `a` is the shape of the object and
-`f` indexes the relevant elements of `α`, in a suitably natural manner.
--/
-class QPF (F : Type u → Type v) extends Functor F where
-  P : PFunctor.{u, u'}
-  abs : ∀ {α}, P α → F α
-  repr : ∀ {α}, F α → P α
-  abs_repr : ∀ {α} (x : F α), abs (repr x) = x
-  abs_map : ∀ {α β} (f : α → β) (p : P α), abs (P.map f p) = f <$> abs p
+variable {F} in
+/-- Make an element of `F α` from a `F.P α`.
 
-namespace QPF
+Important: You should use `PFunctor.Obj.mk` instead of the quotient constructor `⟦_⟧`
+to avoid abuse of the definitional equality between `F α` and `Quotient (inducedSetoid F α)`. -/
+@[implicit_reducible]
+def Obj.mk (x : F.P α) : F α := Quotient.mk (inducedSetoid F α) x
 
-variable {F : Type u → Type v} [q : QPF F]
+variable (α) in
+theorem Obj.ker_mk : Setoid.ker QPF.Obj.mk = F.inducedSetoid α :=
+  Setoid.ext fun _ _ => Quotient.eq
 
-open Functor (Liftp Liftr)
+variable {F} in
+@[induction_eliminator, cases_eliminator, elab_as_elim]
+theorem Obj.ind {motive : F α → Prop} (mk : ∀ x, motive (Obj.mk x)) (x : F α) : motive x :=
+  Quotient.ind mk x
 
-/-
-Show that every qpf is a lawful functor.
+variable {F} in
+/-- A version of `Quotient.lift` for `QPF.Obj`. You should use this instead of `Quotient.lift`
+in order to avoid defeq abuse. -/
+@[implicit_reducible]
+def Obj.lift {β : Sort*} (f : F.P α → β) (hf : ∀ x y, F.inducedSetoid α x y → f x = f y)
+    (x : F α) : β :=
+  Quotient.lift f hf x
 
-Note: every functor has a field, `map_const`, and `lawfulFunctor` has the defining
-characterization. We can only propagate the assumption.
--/
-theorem id_map {α : Type _} (x : F α) : id <$> x = x := by
-  rw [← abs_repr x]
-  obtain ⟨a, f⟩ := repr x
-  rw [← abs_map]
+variable {F} in
+theorem Obj.lift_mk {β : Sort*} (f : F.P α → β) (hf : ∀ x y, F.inducedSetoid α x y → f x = f y)
+    (x : F.P α) : Obj.lift f hf (.mk x) = f x :=
   rfl
 
-theorem comp_map {α β γ : Type _} (f : α → β) (g : β → γ) (x : F α) :
-    (g ∘ f) <$> x = g <$> f <$> x := by
-  rw [← abs_repr x]
-  rw [← abs_map, ← abs_map, ← abs_map]
-  rfl
+variable (f : α → β) (g : β → γ) (x : F α)
 
-theorem lawfulFunctor
-    (h : ∀ α β : Type u, @Functor.mapConst F _ α _ = Functor.map ∘ Function.const β) :
-    LawfulFunctor F :=
-  { map_const := @h
-    id_map := @id_map F _
-    comp_map := @comp_map F _ }
+/-- Apply a `QPF` to a function. -/
+def map : F α → F β :=
+  Quotient.map (F.P.map f) (F.inducedSetoid_coherent f)
 
-/-
-Lifting predicates and relations
--/
-section
+instance : Functor F.Obj where map := @map F
 
-open Functor
+@[simp]
+theorem map_eq_map {α β : Type u} (f : α → β) (x : F α) : f <$> x = F.map f x := rfl
 
-theorem liftp_iff {α : Type u} (p : α → Prop) (x : F α) :
-    Liftp p x ↔ ∃ a f, x = abs (.mk a f) ∧ ∀ i, p (f i) := by
-  constructor
-  · rintro ⟨y, hy⟩
-    cases h : repr y with | mk a f
-    refine ⟨a, fun i => (f i).val, ?_, fun i => (f i).property⟩
-    rw [← hy, ← abs_repr y, h, ← abs_map]
-    rfl
-  · rintro ⟨a, f, h₀, h₁⟩
-    refine ⟨abs (.mk a fun i => ⟨f i, h₁ i⟩), ?_⟩
-    rw [← abs_map, h₀]
-    rfl
+@[simp]
+protected theorem map_mk (x : F.P α) : F.map f (.mk x) = .mk (F.P.map f x) := rfl
 
-theorem liftp_iff' {α : Type u} (p : α → Prop) (x : F α) :
-    Liftp p x ↔ ∃ u : q.P α, abs u = x ∧ ∀ i, p (u.snd i) := by
-  rw [liftp_iff]
-  constructor
-  · intro ⟨a, f, hx, hf⟩
-    exact ⟨.mk a f, hx.symm, hf⟩
-  · intro ⟨u, hx, hf⟩
-    cases u with | mk a f
-    exact ⟨a, f, hx.symm, hf⟩
+@[simp]
+theorem map_id_apply : F.map id x = x := by cases x; rfl
 
-theorem liftr_iff {α : Type u} (r : α → α → Prop) (x y : F α) :
-    Liftr r x y ↔ ∃ a f₀ f₁, x = abs (.mk a f₀) ∧ y = abs (.mk a f₁) ∧ ∀ i, r (f₀ i) (f₁ i) := by
-  constructor
-  · rintro ⟨u, rfl, rfl⟩
-    cases h : repr u with | mk a f
-    refine ⟨a, fun i => (f i).val.1, fun i => (f i).val.2, ?_, ?_, fun i => (f i).property⟩
-    · rw [← abs_repr u, h, ← abs_map]
-      rfl
-    · rw [← abs_repr u, h, ← abs_map]
-      rfl
-  · rintro ⟨a, f₀, f₁, rfl, rfl, h⟩
-    refine ⟨abs (.mk a fun i => ⟨(f₀ i, f₁ i), h i⟩), ?_, ?_⟩
-    · rw [← abs_map]
-      rfl
-    · rw [← abs_map]
-      rfl
+@[simp]
+theorem map_fun_id_apply : F.map (fun x : α => x) x = x := F.map_id_apply x
+
+theorem map_map : F.map g (F.map f x) = F.map (g ∘ f) x := by cases x; rfl
+
+@[simp]
+theorem map_id : F.map (@id α) = id := funext F.map_id_apply
+
+@[simp]
+theorem map_fun_id : F.map (fun x : α => x) = fun x => x := funext F.map_fun_id_apply
+
+theorem map_comp_map : F.map g ∘ F.map f = F.map (g ∘ f) := funext (F.map_map f g)
+
+variable {f} in
+theorem map_injective [Nonempty α] (hf : f.Injective) : (F.map f).Injective := by
+  intro x y hxy
+  apply_fun F.map f.invFun at hxy
+  rwa [F.map_map, F.map_map, f.invFun_comp hf, F.map_id_apply, F.map_id_apply] at hxy
+
+variable {f} in
+theorem map_surjective (hf : f.Surjective) : (F.map f).Surjective := by
+  apply Quotient.map_surjective
+  exact F.P.map_surjective hf
 
 end
-
-/-
-Think of trees in the `W` type corresponding to `P` as representatives of elements of the
-least fixed point of `F`, and assign a canonical representative to each equivalence class
-of trees.
--/
-/-- does recursion on `q.P.W` using `g : F α → α` rather than `g : P α → α` -/
-def recF {α : Type _} (g : F α → α) : q.P.W → α
-  | ⟨a, f⟩ => g (abs ⟨a, fun x => recF g (f x)⟩)
-
-theorem recF_eq {α : Type _} (g : F α → α) (x : q.P.W) :
-    recF g x = g (abs (q.P.map (recF g) x.dest)) := by
-  cases x
-  rfl
-
-theorem recF_eq' {α : Type _} (g : F α → α) (a : q.P.A) (f : q.P.B a → q.P.W) :
-    recF g ⟨a, f⟩ = g (abs (q.P.map (recF g) (.mk a f))) :=
-  rfl
-
-/-- two trees are equivalent if their F-abstractions are -/
-inductive Wequiv : q.P.W → q.P.W → Prop
-  | ind (a : q.P.A) (f f' : q.P.B a → q.P.W) : (∀ x, Wequiv (f x) (f' x)) → Wequiv ⟨a, f⟩ ⟨a, f'⟩
-  | abs (a : q.P.A) (f : q.P.B a → q.P.W) (a' : q.P.A) (f' : q.P.B a' → q.P.W) :
-      abs (.mk a f) = abs (.mk a' f') → Wequiv ⟨a, f⟩ ⟨a', f'⟩
-  | trans (u v w : q.P.W) : Wequiv u v → Wequiv v w → Wequiv u w
-
-/-- `recF` is insensitive to the representation -/
-theorem recF_eq_of_Wequiv {α : Type u} (u : F α → α) (x y : q.P.W) :
-    Wequiv x y → recF u x = recF u y := by
-  intro h
-  induction h with
-  | ind a f f' _ ih => simp only [recF_eq', PFunctor.map_eq, Function.comp_def, ih]
-  | abs a f a' f' h => simp only [recF_eq', abs_map, h]
-  | trans x y z _ _ ih₁ ih₂ => exact Eq.trans ih₁ ih₂
-
-theorem Wequiv.abs' (x y : q.P.W) (h : QPF.abs x.dest = QPF.abs y.dest) : Wequiv x y := by
-  cases x
-  cases y
-  apply Wequiv.abs
-  apply h
-
-theorem Wequiv.refl (x : q.P.W) : Wequiv x x := by
-  obtain ⟨a, f⟩ := x
-  exact Wequiv.abs a f a f rfl
-
-theorem Wequiv.symm (x y : q.P.W) : Wequiv x y → Wequiv y x := by
-  intro h
-  induction h with
-  | ind a f f' _ ih => exact Wequiv.ind _ _ _ ih
-  | abs a f a' f' h => exact Wequiv.abs _ _ _ _ h.symm
-  | trans x y z _ _ ih₁ ih₂ => exact QPF.Wequiv.trans _ _ _ ih₂ ih₁
-
-/-- maps every element of the W type to a canonical representative -/
-def Wrepr : q.P.W → q.P.W :=
-  recF (PFunctor.W.mk ∘ repr)
-
-theorem Wrepr_equiv (x : q.P.W) : Wequiv (Wrepr x) x := by
-  induction x with | _ a f ih
-  apply Wequiv.trans (v := PFunctor.W.mk (q.P.map Wrepr (.mk a f)))
-  · apply Wequiv.abs'
-    have : Wrepr ⟨a, f⟩ = PFunctor.W.mk (repr (abs (q.P.map Wrepr (.mk a f)))) := rfl
-    rw [this, PFunctor.W.dest_mk, abs_repr]
-    rfl
-  apply Wequiv.ind; exact ih
-
-/-- Define the fixed point as the quotient of trees under the equivalence relation `Wequiv`. -/
-@[instance_reducible]
-def Wsetoid : Setoid q.P.W :=
-  ⟨Wequiv, @Wequiv.refl _ _, @Wequiv.symm _ _, @Wequiv.trans _ _⟩
-
-attribute [local instance] Wsetoid
-
-/-- inductive type defined as initial algebra of a Quotient of Polynomial Functor -/
-def Fix (F : Type u → Type u) [q : QPF F] :=
-  Quotient (Wsetoid : Setoid q.P.W)
-
-variable {F : Type u → Type u} [q : QPF F]
-
-/-- recursor of a type defined by a qpf -/
-def Fix.rec {α : Type _} (g : F α → α) : Fix F → α :=
-  Quot.lift (recF g) (recF_eq_of_Wequiv g)
-
-/-- access the underlying W-type of a fixpoint data type -/
-def fixToW : Fix F → q.P.W :=
-  Quotient.lift Wrepr (recF_eq_of_Wequiv fun x => @PFunctor.W.mk q.P (repr x))
-
-/-- constructor of a type defined by a qpf -/
-def Fix.mk (x : F (Fix F)) : Fix F :=
-  Quot.mk _ (PFunctor.W.mk (q.P.map fixToW (repr x)))
-
-/-- destructor of a type defined by a qpf -/
-def Fix.dest : Fix F → F (Fix F) :=
-  Fix.rec (Functor.map Fix.mk)
-
-theorem Fix.rec_eq {α : Type _} (g : F α → α) (x : F (Fix F)) :
-    Fix.rec g (Fix.mk x) = g (Fix.rec g <$> x) := by
-  have : recF g ∘ fixToW = Fix.rec g := by
-    ext ⟨x⟩
-    apply recF_eq_of_Wequiv
-    rw [fixToW]
-    apply Wrepr_equiv
-  conv =>
-    lhs
-    rw [Fix.rec, Fix.mk]
-    dsimp
-  cases h : repr x with | mk a f
-  rw [PFunctor.map_eq, recF_eq, ← PFunctor.map_eq, PFunctor.W.dest_mk, PFunctor.map_map, abs_map,
-    ← h, abs_repr, this]
-
-set_option backward.isDefEq.respectTransparency false in
-theorem Fix.ind_aux (a : q.P.A) (f : q.P.B a → q.P.W) :
-    Fix.mk (abs (.mk a fun x => ⟦f x⟧)) = ⟦⟨a, f⟩⟧ := by
-  have : Fix.mk (abs (.mk a fun x => ⟦f x⟧)) = ⟦Wrepr ⟨a, f⟩⟧ := by
-    apply Quot.sound; apply Wequiv.abs'
-    rw [PFunctor.W.dest_mk, abs_map, abs_repr, ← abs_map, PFunctor.map_eq]
-    simp only [Wrepr, recF_eq, PFunctor.W.dest_mk, abs_repr, Function.comp]
-    rfl
-  rw [this]
-  apply Quot.sound
-  apply Wrepr_equiv
-
-set_option backward.isDefEq.respectTransparency false in
-theorem Fix.ind_rec {α : Type u} (g₁ g₂ : Fix F → α)
-    (h : ∀ x : F (Fix F), g₁ <$> x = g₂ <$> x → g₁ (Fix.mk x) = g₂ (Fix.mk x)) :
-    ∀ x, g₁ x = g₂ x := by
-  rintro ⟨x⟩
-  induction x with | _ a f ih
-  change g₁ ⟦⟨a, f⟩⟧ = g₂ ⟦⟨a, f⟩⟧
-  rw [← Fix.ind_aux a f]; apply h
-  rw [← abs_map, ← abs_map, PFunctor.map_eq, PFunctor.map_eq]
-  congr 2 with x
-  apply ih
-
-theorem Fix.rec_unique {α : Type u} (g : F α → α) (h : Fix F → α)
-    (hyp : ∀ x, h (Fix.mk x) = g (h <$> x)) : Fix.rec g = h := by
-  ext x
-  apply Fix.ind_rec
-  intro x hyp'
-  rw [hyp, ← hyp', Fix.rec_eq]
-
-theorem Fix.mk_dest (x : Fix F) : Fix.mk (Fix.dest x) = x := by
-  change (Fix.mk ∘ Fix.dest) x = id x
-  apply Fix.ind_rec (mk ∘ dest) id
-  intro x
-  rw [Function.comp_apply, id_eq, Fix.dest, Fix.rec_eq, id_map, comp_map]
-  intro h
-  rw [h]
-
-theorem Fix.dest_mk (x : F (Fix F)) : Fix.dest (Fix.mk x) = x := by
-  unfold Fix.dest; rw [Fix.rec_eq, ← Fix.dest, ← comp_map]
-  conv =>
-    rhs
-    rw [← id_map x]
-  congr with x
-  apply Fix.mk_dest
-
-theorem Fix.ind (p : Fix F → Prop) (h : ∀ x : F (Fix F), Liftp p x → p (Fix.mk x)) : ∀ x, p x := by
-  rintro ⟨x⟩
-  induction x with | _ a f ih
-  change p ⟦⟨a, f⟩⟧
-  rw [← Fix.ind_aux a f]
-  apply h
-  rw [liftp_iff]
-  refine ⟨_, _, rfl, ?_⟩
-  exact ih
-
-end QPF
-
-/-
-Construct the final coalgebra to a qpf.
--/
-namespace QPF
-
-variable {F : Type u → Type u} [q : QPF F]
-
-open Functor (Liftp Liftr)
-
-/-- does recursion on `q.P.M` using `g : α → F α` rather than `g : α → P α` -/
-def corecF {α : Type _} (g : α → F α) : α → q.P.M :=
-  PFunctor.M.corec fun x => repr (g x)
-
-theorem corecF_eq {α : Type _} (g : α → F α) (x : α) :
-    PFunctor.M.dest (corecF g x) = q.P.map (corecF g) (repr (g x)) := by
-  rw [corecF, PFunctor.M.dest_corec]
-
--- Equivalence
-/-- A pre-congruence on `q.P.M` _viewed as an F-coalgebra_. Not necessarily symmetric. -/
-def IsPrecongr (r : q.P.M → q.P.M → Prop) : Prop :=
-  ∀ ⦃x y⦄, r x y →
-    abs (q.P.map (Quot.mk r) (PFunctor.M.dest x)) = abs (q.P.map (Quot.mk r) (PFunctor.M.dest y))
-
-/-- The maximal congruence on `q.P.M`. -/
-def Mcongr : q.P.M → q.P.M → Prop := fun x y => ∃ r, IsPrecongr r ∧ r x y
-
-/-- coinductive type defined as the final coalgebra of a qpf -/
-def Cofix (F : Type u → Type u) [q : QPF F] :=
-  Quot (@Mcongr F q)
-
-instance [Inhabited q.P.A] : Inhabited (Cofix F) :=
-  ⟨Quot.mk _ default⟩
-
-/-- corecursor for type defined by `Cofix` -/
-def Cofix.corec {α : Type _} (g : α → F α) (x : α) : Cofix F :=
-  Quot.mk _ (corecF g x)
-
-set_option backward.isDefEq.respectTransparency false in
-/-- destructor for type defined by `Cofix` -/
-def Cofix.dest : Cofix F → F (Cofix F) :=
-  Quot.lift (fun x => Quot.mk Mcongr <$> abs (PFunctor.M.dest x))
-    (by
-      rintro x y ⟨r, pr, rxy⟩
-      have : ∀ x y, r x y → Mcongr x y := by
-        intro x y h
-        exact ⟨r, pr, h⟩
-      rw [← Quot.factor_mk_eq _ _ this]
-      conv =>
-        lhs
-        rw [comp_map, ← abs_map, pr rxy, abs_map, ← comp_map])
-
-set_option backward.isDefEq.respectTransparency false in
-theorem Cofix.dest_corec {α : Type u} (g : α → F α) (x : α) :
-    Cofix.dest (Cofix.corec g x) = Cofix.corec g <$> g x := by
-  conv =>
-    lhs
-    rw [Cofix.dest, Cofix.corec]
-  dsimp
-  rw [corecF_eq, abs_map, abs_repr, ← comp_map]; rfl
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem Cofix.bisim_aux (r : Cofix F → Cofix F → Prop) (h' : ∀ x, r x x)
-    (h : ∀ x y, r x y → Quot.mk r <$> Cofix.dest x = Quot.mk r <$> Cofix.dest y) :
-    ∀ x y, r x y → x = y := by
-  rintro ⟨x⟩ ⟨y⟩ rxy
-  apply Quot.sound
-  let r' x y := r (Quot.mk _ x) (Quot.mk _ y)
-  have : IsPrecongr r' := by
-    intro a b r'ab
-    have h₀ :
-      Quot.mk r <$> Quot.mk Mcongr <$> abs (PFunctor.M.dest a) =
-        Quot.mk r <$> Quot.mk Mcongr <$> abs (PFunctor.M.dest b) :=
-      h _ _ r'ab
-    have h₁ : ∀ u v : q.P.M, Mcongr u v → Quot.mk r' u = Quot.mk r' v := by
-      intro u v cuv
-      apply Quot.sound
-      simp only [r']
-      rw [Quot.sound cuv]
-      apply h'
-    let f : Quot r → Quot r' :=
-      Quot.lift (Quot.lift (Quot.mk r') h₁) <| by
-        rintro ⟨c⟩ ⟨d⟩ rcd
-        exact Quot.sound rcd
-    have : f ∘ Quot.mk r ∘ Quot.mk Mcongr = Quot.mk r' := rfl
-    rw [← this, ← PFunctor.map_map _ _ f, ← PFunctor.map_map _ _ (Quot.mk r), abs_map, abs_map,
-      abs_map, h₀]
-    rw [← PFunctor.map_map _ _ f, ← PFunctor.map_map _ _ (Quot.mk r), abs_map, abs_map, abs_map]
-  exact ⟨r', this, rxy⟩
-
-theorem Cofix.bisim_rel (r : Cofix F → Cofix F → Prop)
-    (h : ∀ x y, r x y → Quot.mk r <$> Cofix.dest x = Quot.mk r <$> Cofix.dest y) :
-    ∀ x y, r x y → x = y := by
-  let r' (x y) := x = y ∨ r x y
-  intro x y rxy
-  apply Cofix.bisim_aux r'
-  · intro x
-    left
-    rfl
-  · intro x y r'xy
-    rcases r'xy with r'xy | r'xy
-    · rw [r'xy]
-    have : ∀ x y, r x y → r' x y := fun x y h => Or.inr h
-    rw [← Quot.factor_mk_eq _ _ this]
-    dsimp [r']
-    rw [@comp_map _ q _ _ _ (Quot.mk r), @comp_map _ q _ _ _ (Quot.mk r)]
-    rw [h _ _ r'xy]
-  right; exact rxy
-
-theorem Cofix.bisim (r : Cofix F → Cofix F → Prop)
-    (h : ∀ x y, r x y → Liftr r (Cofix.dest x) (Cofix.dest y)) : ∀ x y, r x y → x = y := by
-  apply Cofix.bisim_rel
-  intro x y rxy
-  rcases (liftr_iff r _ _).mp (h x y rxy) with ⟨a, f₀, f₁, dxeq, dyeq, h'⟩
-  rw [dxeq, dyeq, ← abs_map, ← abs_map, PFunctor.map_eq, PFunctor.map_eq]
-  congr 2 with i
-  apply Quot.sound
-  apply h'
-
-theorem Cofix.bisim' {α : Type*} (Q : α → Prop) (u v : α → Cofix F)
-    (h : ∀ x, Q x → ∃ a f f', Cofix.dest (u x) = abs ⟨a, f⟩ ∧ Cofix.dest (v x) = abs (.mk a f') ∧
-      ∀ i, ∃ x', Q x' ∧ f i = u x' ∧ f' i = v x') :
-    ∀ x, Q x → u x = v x := fun x Qx =>
-  let R := fun w z : Cofix F => ∃ x', Q x' ∧ w = u x' ∧ z = v x'
-  Cofix.bisim R
-    (fun x y ⟨x', Qx', xeq, yeq⟩ => by
-      rcases h x' Qx' with ⟨a, f, f', ux'eq, vx'eq, h'⟩
-      rw [liftr_iff]
-      exact ⟨a, f, f', xeq.symm ▸ ux'eq, yeq.symm ▸ vx'eq, h'⟩)
-    _ _ ⟨x, Qx, rfl, rfl⟩
-
-end QPF
-
-/-
-Composition of qpfs.
--/
-namespace QPF
-
-variable {F₂ : Type u → Type u} [q₂ : QPF F₂]
-variable {F₁ : Type u → Type u} [q₁ : QPF F₁]
-
-/-- composition of qpfs gives another qpf -/
-@[instance_reducible]
-def comp : QPF (Functor.Comp F₂ F₁) where
-  P := PFunctor.comp q₂.P q₁.P
-  abs {α} p := .mk <| abs (.mk p.fst.1 fun x => abs (.mk (p.fst.2 x) fun y => p.snd ⟨x, y⟩))
-  repr {α} y :=
-    .mk (.mk (repr y.run).fst fun u => (repr ((repr y.run).snd u)).fst)
-      fun x => (repr ((repr y.run).snd x.1)).snd x.2
-  abs_repr := by simp [abs_repr]
-  abs_map {α β} f := by
-    intro p
-    cases p with | mk a g
-    cases a with | mk b h
-    simp [functor_norm, ← abs_map, Function.comp_def]
-
-end QPF
-
-/-
-Quotients.
-
-We show that if `F` is a qpf and `G` is a suitable quotient of `F`, then `G` is a qpf.
--/
-namespace QPF
-
-variable {F : Type u → Type u} [q : QPF F]
-variable {G : Type u → Type u} [Functor G]
-variable {FG_abs : ∀ {α}, F α → G α}
-variable {FG_repr : ∀ {α}, G α → F α}
-
-/-- Given a qpf `F` and a well-behaved surjection `FG_abs` from `F α` to
-functor `G α`, `G` is a qpf. We can consider `G` a quotient on `F` where
-elements `x y : F α` are in the same equivalence class if
-`FG_abs x = FG_abs y`. -/
-@[instance_reducible]
-def quotientQPF (FG_abs_repr : ∀ {α} (x : G α), FG_abs (FG_repr x) = x)
-    (FG_abs_map : ∀ {α β} (f : α → β) (x : F α), FG_abs (f <$> x) = f <$> FG_abs x) : QPF G where
-  P := q.P
-  abs {_} p := FG_abs (abs p)
-  repr {_} x := repr (FG_repr x)
-  abs_repr {α} x := by rw [abs_repr, FG_abs_repr]
-  abs_map {α β} f x := by rw [abs_map, FG_abs_map]
-
-end QPF
-
-/-
-Support.
--/
-namespace QPF
-
-variable {F : Type u → Type u} [q : QPF F]
-
-open Functor (Liftp Liftr supp)
-
-open Set
-
-theorem mem_supp {α : Type u} (x : F α) (u : α) :
-    u ∈ supp x ↔ ∀ a f, abs (.mk a f) = x → u ∈ f '' univ := by
-  rw [supp]; dsimp; constructor
-  · intro h a f haf
-    have : Liftp (fun u => u ∈ f '' univ) x := by
-      rw [liftp_iff]
-      exact ⟨a, f, haf.symm, fun i => mem_image_of_mem _ (mem_univ _)⟩
-    exact h this
-  intro h p; rw [liftp_iff]
-  rintro ⟨a, f, xeq, h'⟩
-  rcases h a f xeq.symm with ⟨i, -, hi⟩
-  rw [← hi]; apply h'
-
-theorem supp_eq {α : Type u} (x : F α) :
-    supp x = { u | ∀ a f, abs (.mk a f) = x → u ∈ f '' univ } := by
-  ext
-  apply mem_supp
-
-theorem has_good_supp_iff {α : Type u} (x : F α) :
-    (∀ p, Liftp p x ↔ ∀ u ∈ supp x, p u) ↔
-      ∃ a f, abs (.mk a f) = x ∧ ∀ a' f', abs (.mk a' f') = x → f '' univ ⊆ f' '' univ := by
-  constructor
-  · intro h
-    have : Liftp (· ∈ supp x) x := by rw [h]; intro u; exact id
-    rw [liftp_iff] at this
-    rcases this with ⟨a, f, xeq, h'⟩
-    refine ⟨a, f, xeq.symm, ?_⟩
-    intro a' f' h''
-    rintro u ⟨i, -, hfi⟩
-    have : u ∈ supp x := by rw [← hfi]; apply h'
-    exact (mem_supp x u).mp this _ _ h''
-  rintro ⟨a, f, xeq, h⟩ p; rw [liftp_iff]; constructor
-  · rintro ⟨a', f', xeq', h'⟩ u usuppx
-    rcases (mem_supp x u).mp usuppx a' f' xeq'.symm with ⟨i, -, f'ieq⟩
-    rw [← f'ieq]
-    apply h'
-  intro h'
-  refine ⟨a, f, xeq.symm, ?_⟩; intro i
-  apply h'; rw [mem_supp]
-  intro a' f' xeq'
-  apply h a' f' xeq'
-  apply mem_image_of_mem _ (mem_univ _)
-
-/-- A qpf is said to be uniform if every polynomial functor
-representing a single value all have the same range. -/
-def IsUniform : Prop :=
-  ∀ ⦃α : Type u⦄ (a a' : q.P.A) (f : q.P.B a → α) (f' : q.P.B a' → α),
-    abs (.mk a f) = abs (.mk a' f') → f '' univ = f' '' univ
-
-/-- does `abs` preserve `Liftp`? -/
-def LiftpPreservation : Prop :=
-  ∀ ⦃α⦄ (p : α → Prop) (x : q.P α), Liftp p (abs x) ↔ Liftp p x
-
-/-- does `abs` preserve `supp`? -/
-def SuppPreservation : Prop :=
-  ∀ ⦃α⦄ (x : q.P α), supp (abs x) = supp x
-
-theorem supp_eq_of_isUniform (h : q.IsUniform) {α : Type u} (a : q.P.A) (f : q.P.B a → α) :
-    supp (abs (.mk a f)) = f '' univ := by
-  ext u; rw [mem_supp]; constructor
-  · intro h'
-    apply h' _ _ rfl
-  intro h' a' f' e
-  rw [← h _ _ _ _ e.symm]; apply h'
-
-theorem liftp_iff_of_isUniform (h : q.IsUniform) {α : Type u} (x : F α) (p : α → Prop) :
-    Liftp p x ↔ ∀ u ∈ supp x, p u := by
-  rw [liftp_iff, ← abs_repr x]
-  cases repr x with | mk a f
-  constructor
-  · rintro ⟨a', f', abseq, hf⟩ u
-    rw [supp_eq_of_isUniform h, h _ _ _ _ abseq]
-    rintro ⟨i, -, hi⟩
-    rw [← hi]
-    apply hf
-  · intro h'
-    refine ⟨a, f, rfl, fun i => h' _ ?_⟩
-    rw [supp_eq_of_isUniform h]
-    exact ⟨i, mem_univ i, rfl⟩
-
-theorem supp_map (h : q.IsUniform) {α β : Type u} (g : α → β) (x : F α) :
-    supp (g <$> x) = g '' supp x := by
-  rw [← abs_repr x]
-  cases repr x with | mk a f
-  rw [← abs_map, PFunctor.map_eq]
-  rw [supp_eq_of_isUniform h, supp_eq_of_isUniform h, image_comp]
-
-theorem suppPreservation_iff_uniform : q.SuppPreservation ↔ q.IsUniform := by
-  constructor
-  · intro h α a a' f f' h'
-    rw [← PFunctor.supp_eq, ← PFunctor.supp_eq, ← h, h', h]
-  · intro h α x
-    cases x with | mk a f
-    rwa [supp_eq_of_isUniform, PFunctor.supp_eq]
-
-theorem suppPreservation_iff_liftpPreservation : q.SuppPreservation ↔ q.LiftpPreservation := by
-  constructor <;> intro h
-  · intro α p x
-    cases x with | mk a f
-    have h' := h
-    rw [suppPreservation_iff_uniform] at h'
-    dsimp only [SuppPreservation, supp] at h
-    rw [liftp_iff_of_isUniform h', supp_eq_of_isUniform h', PFunctor.liftp_iff']
-    simp
-  · intro α x
-    cases x with | mk a f
-    simp only [LiftpPreservation] at h
-    simp only [supp, h]
-
-theorem liftpPreservation_iff_uniform : q.LiftpPreservation ↔ q.IsUniform := by
-  rw [← suppPreservation_iff_liftpPreservation, suppPreservation_iff_uniform]
 
 end QPF
