@@ -24,7 +24,7 @@ parallelogram law in point form, together with its converse.
 ## Main results
 
 * `dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq`:
-  **Euler's quadrilateral theorem**.
+  *Euler's quadrilateral theorem*.
 * `dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_midpoint_eq`: the
   parallelogram law, together with its converse.
 
@@ -40,7 +40,7 @@ namespace EuclideanGeometry
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Euler's quadrilateral theorem**: for any four points, the sum of the squares of the four
+/-- *Euler's quadrilateral theorem*: for any four points, the sum of the squares of the four
 sides of the quadrilateral `a b c d` equals the sum of the squares of the two diagonals, plus
 four times the square of the distance between the midpoints of the diagonals. -/
 theorem dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq

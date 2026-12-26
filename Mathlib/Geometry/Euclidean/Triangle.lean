@@ -54,7 +54,7 @@ deduce corresponding results for Euclidean affine spaces.
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **Law of cosines** (cosine rule), vector angle form. -/
+/-- *Law of cosines* (cosine rule), vector angle form. -/
 theorem norm_sub_sq_eq_norm_sq_add_norm_sq_sub_two_mul_norm_mul_norm_mul_cos_angle (x y : V) :
     ‖x - y‖ * ‖x - y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ - 2 * ‖x‖ * ‖y‖ * Real.cos (angle x y) := by
   rw [show 2 * ‖x‖ * ‖y‖ * Real.cos (angle x y) = 2 * (Real.cos (angle x y) * (‖x‖ * ‖y‖)) by ring,
@@ -62,7 +62,7 @@ theorem norm_sub_sq_eq_norm_sq_add_norm_sq_sub_two_mul_norm_mul_norm_mul_cos_ang
     real_inner_self_eq_norm_mul_norm, ← real_inner_self_eq_norm_mul_norm, real_inner_sub_sub_self,
     sub_add_eq_add_sub]
 
-/-- **Law of sines** (sine rule), vector angle form. -/
+/-- *Law of sines* (sine rule), vector angle form. -/
 theorem sin_angle_mul_norm_eq_sin_angle_mul_norm (x y : V) :
     Real.sin (angle x y) * ‖x‖ = Real.sin (angle y (x - y)) * ‖x - y‖ := by
   obtain rfl | hy := eq_or_ne y 0
@@ -85,14 +85,14 @@ theorem sin_angle_div_norm_eq_sin_angle_div_norm (x y : V) (hx : x ≠ 0) (hxy :
     Real.sin (angle x y) / ‖x - y‖ = Real.sin (angle y (x - y)) / ‖x‖ := by
   simp [field, sin_angle_mul_norm_eq_sin_angle_mul_norm x y]
 
-/-- **Pons asinorum**, vector angle form. -/
+/-- *Pons asinorum*, vector angle form. -/
 theorem angle_sub_eq_angle_sub_rev_of_norm_eq {x y : V} (h : ‖x‖ = ‖y‖) :
     angle x (x - y) = angle y (y - x) := by
   refine Real.injOn_cos ⟨angle_nonneg _ _, angle_le_pi _ _⟩ ⟨angle_nonneg _ _, angle_le_pi _ _⟩ ?_
   rw [cos_angle, cos_angle, h, ← neg_sub, norm_neg, neg_sub, inner_sub_right, inner_sub_right,
     real_inner_self_eq_norm_mul_norm, real_inner_self_eq_norm_mul_norm, h, real_inner_comm x y]
 
-/-- **Converse of pons asinorum**, vector angle form. -/
+/-- *Converse of pons asinorum*, vector angle form. -/
 theorem norm_eq_of_angle_sub_eq_angle_sub_rev_of_angle_ne_pi {x y : V}
     (h : angle x (x - y) = angle y (y - x)) (hpi : angle x y ≠ π) : ‖x‖ = ‖y‖ := by
   replace h := Real.arccos_injOn (abs_le.mp (abs_real_inner_div_norm_mul_norm_le_one x (x - y)))
@@ -200,7 +200,7 @@ open Module InnerProductGeometry
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 2)]
 variable (o : Orientation ℝ V (Fin 2))
 
-/-- **Converse of pons asinorum**, oriented vector angle form (given equality of angles mod `π`). -/
+/-- *Converse of pons asinorum*, oriented vector angle form (given equality of angles mod `π`). -/
 theorem norm_eq_of_two_zsmul_oangle_sub_eq {x y : V}
     (h : (2 : ℤ) • o.oangle x (x - y) = (2 : ℤ) • o.oangle (y - x) y) (h0 : o.oangle x y ≠ 0)
     (hpi : o.oangle x y ≠ π) : ‖x‖ = ‖y‖ := by
@@ -236,7 +236,7 @@ open scoped EuclideanGeometry
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Law of cosines** (cosine rule), angle-at-point form. -/
+/-- *Law of cosines* (cosine rule), angle-at-point form. -/
 theorem dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle (p₁ p₂ p₃ : P) :
     dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ -
       2 * dist p₁ p₂ * dist p₃ p₂ * Real.cos (∠ p₁ p₂ p₃) := by
@@ -250,7 +250,7 @@ theorem dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle (
 
 alias law_cos := dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
 
-/-- **Law of sines** (sine rule), angle-at-point form. -/
+/-- *Law of sines* (sine rule), angle-at-point form. -/
 theorem sin_angle_mul_dist_eq_sin_angle_mul_dist (p₁ p₂ p₃ : P) :
     Real.sin (∠ p₁ p₂ p₃) * dist p₂ p₃ = Real.sin (∠ p₃ p₁ p₂) * dist p₃ p₁ := by
   simp only [dist_comm p₂ p₃, angle]
@@ -277,7 +277,7 @@ theorem dist_eq_dist_mul_sin_angle_div_sin_angle {p₁ p₂ p₃ : P}
   field_simp
   rw [mul_comm, mul_comm (dist p₃ p₁), law_sin]
 
-/-- **Isosceles Triangle Theorem**: Pons asinorum, angle-at-point form. -/
+/-- *Isosceles Triangle Theorem*: Pons asinorum, angle-at-point form. -/
 theorem angle_eq_angle_of_dist_eq {p₁ p₂ p₃ : P} (h : dist p₁ p₂ = dist p₁ p₃) :
     ∠ p₁ p₂ p₃ = ∠ p₁ p₃ p₂ := by
   rw [dist_eq_norm_vsub V p₁ p₂, dist_eq_norm_vsub V p₁ p₃] at h
@@ -310,7 +310,7 @@ theorem dist_eq_of_two_zsmul_oangle_eq [Module.Oriented ℝ V (Fin 2)]
     simp_rw [oangle] at h
     convert h <;> simp
 
-/-- The **sum of the angles of a triangle** (possibly degenerate, where two
+/-- The *sum of the angles of a triangle* (possibly degenerate, where two
 given vertices are distinct), angle-at-point. -/
 theorem angle_add_angle_add_angle_eq_pi {p₁ p₂ : P} (p₃ : P) (h : p₂ ≠ p₁) :
     ∠ p₁ p₂ p₃ + ∠ p₂ p₃ p₁ + ∠ p₃ p₁ p₂ = π := by
@@ -321,14 +321,14 @@ theorem angle_add_angle_add_angle_eq_pi {p₁ p₂ : P} (p₃ : P) (h : p₂ ≠
     vsub_sub_vsub_cancel_right p₃ p₂ p₁, ← vsub_sub_vsub_cancel_right p₂ p₃ p₁]
   exact angle_add_angle_sub_add_angle_sub_eq_pi _ fun he => h (vsub_eq_zero_iff_eq.1 he)
 
-/-- The **Exterior angle theorem**. an exterior angle of a triangle is equal to the sum of the
+/-- The *Exterior angle theorem*. an exterior angle of a triangle is equal to the sum of the
 measures of the remote interior angles. -/
 theorem exterior_angle_eq_angle_add_angle {p₁ p₂ p₃ : P} (p : P) (h : Sbtw ℝ p p₁ p₂) :
     ∠ p₃ p₁ p = ∠ p₁ p₃ p₂ + ∠ p₃ p₂ p₁ := by
   linarith [angle_add_angle_eq_pi_of_angle_eq_pi p₃ h.angle₁₂₃_eq_pi,
     angle_add_angle_add_angle_eq_pi p₃ h.right_ne.symm, angle_comm p₃ p₁ p₂]
 
-/-- The **sum of the angles of a triangle** (possibly degenerate, where the triangle is a line),
+/-- The *sum of the angles of a triangle* (possibly degenerate, where the triangle is a line),
 oriented angles at point. -/
 theorem oangle_add_oangle_add_oangle_eq_pi [Module.Oriented ℝ V (Fin 2)]
     [Fact (Module.finrank ℝ V = 2)] {p₁ p₂ p₃ : P} (h21 : p₂ ≠ p₁) (h32 : p₃ ≠ p₂)
@@ -378,7 +378,7 @@ theorem angle_add_angle_eq_of_sbtw_of_sameRay {a b c p x : P}
   rw [hab, hbc]
   exact angle_add_angle_eq_of_sbtw hx
 
-/-- **Stewart's Theorem**. -/
+/-- *Stewart's Theorem*. -/
 theorem dist_sq_mul_dist_add_dist_sq_mul_dist (a b c p : P) (h : ∠ b p c = π) :
     dist a b ^ 2 * dist c p + dist a c ^ 2 * dist b p =
     dist b c * (dist a p ^ 2 + dist b p * dist c p) := by
@@ -387,7 +387,7 @@ theorem dist_sq_mul_dist_add_dist_sq_mul_dist (a b c p : P) (h : ∠ b p c = π)
     dist_eq_add_dist_of_angle_eq_pi h]
   ring
 
-/-- **Apollonius's Theorem**. -/
+/-- *Apollonius's Theorem*. -/
 theorem dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq (a b c : P) :
     dist a b ^ 2 + dist a c ^ 2 = 2 * (dist a (midpoint ℝ b c) ^ 2 + (dist b c / 2) ^ 2) := by
   by_cases hbc : b = c

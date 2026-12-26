@@ -23,7 +23,7 @@ segment in the disk), and compute its derivative.
 
 ## Main results
 
-* `Complex.IsConservativeOn.isExactOn_ball`: **Morera's Theorem**: On a disk, a continuous function
+* `Complex.IsConservativeOn.isExactOn_ball`: *Morera's Theorem*: On a disk, a continuous function
   whose integrals on rectangles vanish, has primitives.
 * `DifferentiableOn.isExactOn_ball`: On a disk, a holomorphic function has primitives.
 
@@ -273,7 +273,7 @@ theorem IsConservativeOn.hasDerivAt_wedgeIntegral (h : IsConservativeOn f (ball 
 
 end ContinuousOnBall
 
-/-- **Morera's theorem for a disk** On a disk, a continuous function whose integrals on rectangles
+/-- *Morera's theorem for a disk* On a disk, a continuous function whose integrals on rectangles
   vanish, has primitives. -/
 theorem IsConservativeOn.isExactOn_ball (hf' : ContinuousOn f (ball c r))
     (hf : IsConservativeOn f (ball c r)) :
@@ -290,13 +290,13 @@ theorem isConservativeOn_and_continuousOn_iff_isDifferentiableOn
   apply (this z (mem_ball_self h₀)).mono_of_mem_nhdsWithin
   exact mem_nhdsWithin.mpr ⟨ball z r, isOpen_ball, mem_ball_self h₀, inter_subset_left⟩
 
-/-- **Morera's theorem for a disk** On a disk, a holomorphic function has primitives. -/
+/-- *Morera's theorem for a disk* On a disk, a holomorphic function has primitives. -/
 theorem _root_.DifferentiableOn.isExactOn_ball (hf : DifferentiableOn ℂ f (ball c r)) :
     IsExactOn f (ball c r) :=
   hf.isConservativeOn.isExactOn_ball hf.continuousOn
 
 /--
-**Morera's theorem for the complex plane** A continuous function on `ℂ` whose integrals on
+*Morera's theorem for the complex plane* A continuous function on `ℂ` whose integrals on
 rectangles vanish, has primitives.
 -/
 theorem IsConservativeOn.isExactOn_univ (h₁ : Continuous f) (h₂ : IsConservativeOn f univ) :
@@ -307,7 +307,7 @@ theorem IsConservativeOn.isExactOn_univ (h₁ : Continuous f) (h₂ : IsConserva
   exact h₃.hasDerivAt_wedgeIntegral (by fun_prop) (by aesop)
 
 /--
-**Morera's theorem for the complex plane** A holomorphic function on `ℂ` has
+*Morera's theorem for the complex plane* A holomorphic function on `ℂ` has
 primitives.
 -/
 theorem _root_.Differentiable.isExactOn_univ (hf : Differentiable ℂ f) : IsExactOn f univ := by

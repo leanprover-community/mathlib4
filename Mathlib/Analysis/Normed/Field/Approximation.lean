@@ -17,7 +17,7 @@ In this file, we prove several approximation lemmas on a normed field.
 
 ## Main results
 
-* `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` :  **Continuity of Roots.**
+* `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` :  *Continuity of Roots.*
   Let `f` and `g` be two monic polynomials such that `g` splits. If the coefficients of two
   polynomials `f` and `g` are sufficiently close, then every root of `f` has a corresponding root
   of `g` nearby.
@@ -49,7 +49,7 @@ section ContinuityOfRoots
 variable [NormedField K] [NormedField L] [NormedAlgebra K L] {f g : Polynomial K}
   {f g : Polynomial K} {ε : ℝ}
 
-/-- **Continuity of Roots.** Let `f` and `g` be two monic polynomials with `g` splits.
+/-- *Continuity of Roots.* Let `f` and `g` be two monic polynomials with `g` splits.
 If the coefficients of two polynomials `f` and `g` are sufficiently close, then every root of `f`
 has a corresponding root of `g` nearby. -/
 theorem exists_roots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : K} (ha : f.eval a = 0)
@@ -112,7 +112,7 @@ theorem exists_roots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : K} (ha
         exact pow_le_pow_right₀ (le_max_right ‖a‖ 1) (Nat.le_of_lt_succ hi)
       all_goals positivity
 
-/-- **Continuity of Roots.** A variation of
+/-- *Continuity of Roots.* A variation of
 `Polynomial.exists_roots_norm_sub_lt_of_norm_coeff_sub_lt` allowing roots of `g` lives in a
 field extension. -/
 theorem exists_aroots_norm_sub_lt_of_norm_coeff_sub_lt (hε : 0 < ε) {a : L} (ha : f.aeval a = 0)

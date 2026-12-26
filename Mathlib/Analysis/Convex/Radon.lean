@@ -36,7 +36,7 @@ namespace Convex
 variable {ι 𝕜 E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup E] [Module 𝕜 E]
 
-/-- **Radon's theorem on convex sets**.
+/-- *Radon's theorem on convex sets*.
 
 Any family `f` of affine dependent vectors contains a set `I` with the property that convex hulls of
 `I` and `Iᶜ` intersect nontrivially.
@@ -79,7 +79,7 @@ private lemma helly_theorem_corner {F : ι → Set E} {s : Finset ι}
 
 variable [FiniteDimensional 𝕜 E]
 
-/-- **Helly's theorem** for finite families of convex sets.
+/-- *Helly's theorem* for finite families of convex sets.
 
 If `F` is a finite family of convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -135,7 +135,7 @@ theorem helly_theorem' {F : ι → Set E} {s : Finset ι}
     simp [mem_erase, ne_of_mem_of_not_mem hi hj]
   · apply Nonempty.some_mem
 
-/-- **Helly's theorem** for finite families of convex sets in its classical form.
+/-- *Helly's theorem* for finite families of convex sets in its classical form.
 
 If `F` is a family of `n` convex sets in a vector space of finite dimension `d`, with `n ≥ d + 1`,
 and any `d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -150,7 +150,7 @@ theorem helly_theorem {F : ι → Set E} {s : Finset ι}
   apply Set.Nonempty.mono <| biInter_mono hI_ss_J (fun _ _ ↦ Set.Subset.rfl)
   exact h_inter J hJ_ss hJ_card
 
-/-- **Helly's theorem** for finite sets of convex sets.
+/-- *Helly's theorem* for finite sets of convex sets.
 
 If `F` is a finite set of convex sets in a vector space of finite dimension `d`, and any `k ≤ d + 1`
 sets from `F` intersect nontrivially, then all sets from `F` intersect nontrivially. -/
@@ -165,7 +165,7 @@ theorem helly_theorem_set' {F : Finset (Set E)}
   rw [show ⋂ X ∈ G, X = ⋂₀ G by ext; simp]
   exact h_inter G hG_ss hG_card
 
-/-- **Helly's theorem** for finite sets of convex sets in its classical form.
+/-- *Helly's theorem* for finite sets of convex sets in its classical form.
 
 If `F` is a finite set of convex sets in a vector space of finite dimension `d`, with `n ≥ d + 1`,
 and any `d + 1` sets from `F` intersect nontrivially,
@@ -182,7 +182,7 @@ theorem helly_theorem_set {F : Finset (Set E)}
   apply Set.Nonempty.mono this
   exact h_inter J hJ_ss (by lia)
 
-/-- **Helly's theorem** for families of compact convex sets.
+/-- *Helly's theorem* for families of compact convex sets.
 
 If `F` is a family of compact convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets of `F` intersect nontrivially, then all sets of `F` intersect nontrivially. -/
@@ -209,7 +209,7 @@ theorem helly_theorem_compact' [TopologicalSpace E] [T2Space E] {F : ι → Set 
   · intro I
     simpa using h_fin ({i0} ∪ I)
 
-/-- **Helly's theorem** for families of compact convex sets in its classical form.
+/-- *Helly's theorem* for families of compact convex sets in its classical form.
 
 If `F` is a (possibly infinite) family of more than `d + 1` compact convex sets in a vector space of
 finite dimension `d`, and any `d + 1` sets of `F` intersect nontrivially,
@@ -233,7 +233,7 @@ theorem helly_theorem_compact [TopologicalSpace E] [T2Space E] {F : ι → Set E
   apply Set.Nonempty.mono <| biInter_mono hJ_ss (by intro _ _; rfl)
   exact h_inter J hJ_card
 
-/-- **Helly's theorem** for sets of compact convex sets.
+/-- *Helly's theorem* for sets of compact convex sets.
 
 If `F` is a set of compact convex sets in a vector space of finite dimension `d`, and any
 `k ≤ d + 1` sets from `F` intersect nontrivially, then all sets from `F` intersect nontrivially. -/
@@ -254,7 +254,7 @@ theorem helly_theorem_set_compact' [TopologicalSpace E] [T2Space E] {F : Set (Se
   · apply le_trans card_image_le
     assumption
 
-/-- **Helly's theorem** for sets of compact convex sets in its classical version.
+/-- *Helly's theorem* for sets of compact convex sets in its classical version.
 
 If `F` is a (possibly infinite) set of more than `d + 1` compact convex sets in a vector space of
 finite dimension `d`, and any `d + 1` sets from `F` intersect nontrivially,

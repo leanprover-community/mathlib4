@@ -166,7 +166,7 @@ section examples
 -/
 variable (β)
 
-/-- **Unconditional summation**: a function on `β` is said to be _unconditionally summable_ if its
+/-- *Unconditional summation*: a function on `β` is said to be _unconditionally summable_ if its
 partial sums over finite subsets converge with respect to the `atTop` filter. -/
 @[simps] def unconditional : SummationFilter β where
   filter := atTop
@@ -213,7 +213,7 @@ section conditionalTop
 
 variable [Preorder β] [LocallyFiniteOrder β]
 
-/-- **Conditional summation**, for ordered types `β` such that closed intervals `[x, y]` are
+/-- *Conditional summation*, for ordered types `β` such that closed intervals `[x, y]` are
 finite: this corresponds to limits of finite sums over larger and larger intervals. -/
 @[simps] def conditional : SummationFilter β where
   filter := (atBot ×ˢ atTop).map (fun p ↦ Finset.Icc p.1 p.2)

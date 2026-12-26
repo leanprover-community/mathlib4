@@ -461,7 +461,7 @@ theorem floor_add_eq_add_add_one_iff :
   rw [floor_add_eq, add_right_inj, floor_eq_iff, cast_one, and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Floor-additivity dichotomy**: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
+/-- *Floor-additivity dichotomy*: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
 theorem floor_add_eq_or (a b : R) :
     ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ ∨ ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ + 1 := by
   grind [floor_add_eq_add_iff, floor_add_eq_add_add_one_iff]
@@ -542,7 +542,7 @@ theorem fract_add_eq_add_sub_one_iff :
     and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Fractional-part dichotomy**: `fract (a + b)` is either `fract a + fract b`
+/-- *Fractional-part dichotomy*: `fract (a + b)` is either `fract a + fract b`
 or `fract a + fract b - 1`. -/
 theorem fract_add_eq_or (a b : R) :
     fract (a + b) = fract a + fract b ∨ fract (a + b) = fract a + fract b - 1 := by

@@ -152,7 +152,7 @@ private theorem denom_mul_upperRightHom (γ : GL (Fin 2) ℝ) (t : ℝ) (z : ℍ
   simp [denom, Matrix.mul_apply]
   ring
 
-/-- **Modular forms of distinct weights are linearly independent**: if `∞` is a cusp of `Γ` and
+/-- *Modular forms of distinct weights are linearly independent*: if `∞` is a cusp of `Γ` and
 `Γ` does not fix `∞`, then `F ↦ ∑ k, F k` is injective on the graded ring of modular forms of
 level `Γ`. See `ModularForm.gradedCoe_injective` for the case of an arithmetic subgroup. -/
 theorem gradedCoe_injective_of_exists_smul_infty_ne_infty [Fact (IsCusp ∞ Γ)]
@@ -174,7 +174,7 @@ theorem gradedCoe_injective_of_exists_smul_infty_ne_infty [Fact (IsCusp ∞ Γ)]
     rw [Set.mem_ofPred_eq, ← LaurentPolynomial.eval₂_eq_smeval, Algebra.algebraMap_self,
       weightLaurent_eval z (hmem n) F, hF, Pi.zero_apply]
 
-/-- **The `q`-expansion homomorphism on the graded ring of modular forms is injective**, provided
+/-- *The `q`-expansion homomorphism on the graded ring of modular forms is injective*, provided
 `Γ` has a positive strict period `h` and does not fix the cusp `∞`. See
 `ModularForm.qExpansionAlgHom_injective` for the case of an arithmetic subgroup. -/
 theorem qExpansionAlgHom_injective_of_exists_smul_infty_ne_infty (hh : 0 < h)
@@ -192,14 +192,14 @@ section IsArithmetic
 
 variable [Γ.IsArithmetic]
 
-/-- **Modular forms of distinct weights are linearly independent**: for an arithmetic subgroup
+/-- *Modular forms of distinct weights are linearly independent*: for an arithmetic subgroup
 `Γ`, the map `F ↦ ∑ k, F k` is injective on the graded ring of modular forms of level `Γ`. -/
 theorem gradedCoe_injective : Injective (gradedCoe Γ) :=
   gradedCoe_injective_of_exists_smul_infty_ne_infty
     (Subgroup.IsArithmetic.exists_smul_infty_ne_infty Γ)
 
-/-- **The `q`-expansion homomorphism on the graded ring of modular forms of an arithmetic subgroup
-is injective**. -/
+/-- *The `q`-expansion homomorphism on the graded ring of modular forms of an arithmetic subgroup
+is injective*. -/
 theorem qExpansionAlgHom_injective (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
     Injective (qExpansionAlgHom h hh hΓ) :=
   qExpansionAlgHom_injective_of_exists_smul_infty_ne_infty hh hΓ

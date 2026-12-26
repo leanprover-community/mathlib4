@@ -511,7 +511,7 @@ theorem measurablySeparable_range_of_disjoint [T2Space X] [MeasurableSpace X]
   -- this is a contradiction.
   exact M n B
 
-/-- The **Lusin separation theorem**: if two analytic sets are disjoint, then they are contained in
+/-- The *Lusin separation theorem*: if two analytic sets are disjoint, then they are contained in
 disjoint Borel sets. -/
 theorem AnalyticSet.measurablySeparable [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
     {s t : Set X} (hs : AnalyticSet s) (ht : AnalyticSet t) (h : Disjoint s t) :
@@ -523,7 +523,7 @@ theorem AnalyticSet.measurablySeparable [T2Space X] [MeasurableSpace X] [OpensMe
   · exact ⟨univ, subset_univ _, by simp, MeasurableSet.univ⟩
   exact measurablySeparable_range_of_disjoint f_cont g_cont h
 
-/-- **Suslin's Theorem**: in a Hausdorff topological space, an analytic set with an analytic
+/-- *Suslin's Theorem*: in a Hausdorff topological space, an analytic set with an analytic
 complement is measurable. -/
 theorem AnalyticSet.measurableSet_of_compl [T2Space X] [MeasurableSpace X] [OpensMeasurableSpace X]
     {s : Set X} (hs : AnalyticSet s) (hsc : AnalyticSet sᶜ) : MeasurableSet s := by
@@ -659,7 +659,7 @@ instance QuotientGroup.borelSpace {G : Type*} [TopologicalSpace G] [PolishSpace 
 
 variable {X : Type*}
 
-/-- The **Lusin-Souslin theorem**: the range of a continuous injective function defined on a Polish
+/-- The *Lusin-Souslin theorem*: the range of a continuous injective function defined on a Polish
 space is Borel-measurable. -/
 theorem MeasureTheory.measurableSet_range_of_continuous_injective {Y : Type*} [TopologicalSpace X]
     [PolishSpace X] [TopologicalSpace Y] [T2Space Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
@@ -1204,12 +1204,12 @@ noncomputable def measurableEquivNatBoolOfNotCountable (h : ¬Countable α) : α
     MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated α
   exact ⟨borelSchroederBernstein gmeas ginj fcts.measurable finj⟩
 
-/-- The **Borel Isomorphism Theorem**: Any two uncountable standard Borel spaces are
+/-- The *Borel Isomorphism Theorem*: Any two uncountable standard Borel spaces are
 Borel isomorphic. -/
 noncomputable def measurableEquivOfNotCountable (hα : ¬Countable α) (hβ : ¬Countable β) : α ≃ᵐ β :=
   (measurableEquivNatBoolOfNotCountable hα).trans (measurableEquivNatBoolOfNotCountable hβ).symm
 
-/-- The **Borel Isomorphism Theorem**: If two standard Borel spaces have the same cardinality,
+/-- The *Borel Isomorphism Theorem*: If two standard Borel spaces have the same cardinality,
 they are Borel isomorphic. -/
 noncomputable def Equiv.measurableEquiv (e : α ≃ β) : α ≃ᵐ β := by
   by_cases h : Countable α

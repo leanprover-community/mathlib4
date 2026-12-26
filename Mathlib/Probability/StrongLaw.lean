@@ -590,7 +590,7 @@ theorem strong_law_aux7 :
 
 end StrongLawNonneg
 
-/-- **Strong law of large numbers**, almost sure version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, almost sure version: if `X n` is a sequence of independent
 identically distributed integrable real-valued random variables, then `∑ i ∈ range n, X i / n`
 converges almost surely to `𝔼[X 0]`. We give here the strong version, due to Etemadi, that only
 requires pairwise independence. Superseded by `strong_law_ae`, which works for random variables
@@ -780,7 +780,7 @@ lemma strong_law_ae_of_measurable
   _ < ε := hδ
 
 omit [IsProbabilityMeasure μ] in
-/-- **Strong law of large numbers**, almost sure version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, almost sure version: if `X n` is a sequence of independent
 identically distributed integrable random variables taking values in a Banach space,
 then `n⁻¹ • ∑ i ∈ range n, X i` converges almost surely to `𝔼[X 0]`. We give here the strong
 version, due to Etemadi, that only requires pairwise independence. -/
@@ -825,7 +825,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Strong law of large numbers**, Lᵖ version: if `X n` is a sequence of independent
+/-- *Strong law of large numbers*, Lᵖ version: if `X n` is a sequence of independent
 identically distributed random variables in Lᵖ, then `n⁻¹ • ∑ i ∈ range n, X i`
 converges in `Lᵖ` to `𝔼[X 0]`. -/
 theorem strong_law_Lp {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞) (X : ℕ → Ω → E)

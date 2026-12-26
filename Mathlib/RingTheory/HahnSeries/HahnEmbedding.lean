@@ -49,7 +49,7 @@ theorem hahnEmbedding_isOrderedModule_rat :
 end Module
 
 /--
-**Hahn embedding theorem**
+*Hahn embedding theorem*
 
 For a linearly ordered additive group `M`, there exists an injective `OrderAddMonoidHom` from `M` to
 `Lex ℝ⟦FiniteArchimedeanClass M⟧` that sends each `a : M` to an element of the `a`-Archimedean class

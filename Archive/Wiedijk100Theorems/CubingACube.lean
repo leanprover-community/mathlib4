@@ -534,7 +534,7 @@ theorem injective_sequenceOfCubes : Injective (sequenceOfCubes h) :=
 theorem not_correct : ¬Correct cs := fun h =>
   (Finite.of_injective _ <| injective_sequenceOfCubes h).false
 
-/-- **Dissection of Cubes**: A cube cannot be cubed. -/
+/-- *Dissection of Cubes*: A cube cannot be cubed. -/
 theorem cannot_cube_a_cube :
     ∀ {n : ℕ}, n ≥ 3 →                         -- In ℝ^n for n ≥ 3
     ∀ {s : Set (Cube n)}, s.Finite →           -- given a finite collection of (hyper)cubes

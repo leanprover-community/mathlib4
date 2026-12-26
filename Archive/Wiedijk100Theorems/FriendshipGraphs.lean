@@ -323,7 +323,7 @@ theorem existsPolitician_of_degree_le_two (hd : G.IsRegularOfDegree d) (h : d â‰
 end Friendship
 
 include hG in
-/-- **Friendship theorem**: We wish to show that a friendship graph has a politician (a vertex
+/-- *Friendship theorem*: We wish to show that a friendship graph has a politician (a vertex
   adjacent to all others). We proceed by contradiction, and assume the graph has no politician.
   We have already proven that a friendship graph with no politician is `d`-regular for some `d`,
   and now we do casework on `d`.

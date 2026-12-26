@@ -155,7 +155,7 @@ theorem card_subtype_not_diag [Fintype α] :
 lemma card_diagSet_compl [Fintype α] : card (diagSetᶜ : Set (Sym2 α)) = (card α).choose 2 :=
   card_subtype_not_diag
 
-/-- Type **stars and bars** for the case `n = 2`. -/
+/-- Type *stars and bars* for the case `n = 2`. -/
 protected theorem card {α} [Fintype α] : card (Sym2 α) = Nat.choose (card α + 1) 2 :=
   Finset.card_sym2 _
 

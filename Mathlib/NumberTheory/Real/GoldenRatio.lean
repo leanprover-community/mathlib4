@@ -191,11 +191,11 @@ theorem coe_fib_eq' :
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenRatio_isSol_fibRec
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenConj_isSol_fibRec
 
-/-- **Binet's formula** as a dependent equality. -/
+/-- *Binet's formula* as a dependent equality. -/
 theorem coe_fib_eq : ∀ n, (Nat.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   rw [← funext_iff, Real.coe_fib_eq']
 
-/-- **Binet's formula** for integer values. -/
+/-- *Binet's formula* for integer values. -/
 theorem coe_intFib_eq (n : ℤ) : (Int.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   obtain ⟨n, (rfl | rfl)⟩ := n.eq_nat_or_neg
   · exact coe_fib_eq n

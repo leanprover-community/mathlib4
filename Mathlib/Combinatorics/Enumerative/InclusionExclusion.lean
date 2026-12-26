@@ -62,7 +62,7 @@ lemma prod_indicator_biUnion_sub_indicator (hs : s.Nonempty) (S : ι → Set α)
     have ha : a ∉ S i := by aesop
     exact prod_eq_zero hi <| by simp [*, -coe_biUnion]
 
-/-- **Inclusion-exclusion principle**, indicator version over a finite union of sets. -/
+/-- *Inclusion-exclusion principle*, indicator version over a finite union of sets. -/
 lemma indicator_biUnion_eq_sum_powerset (s : Finset ι) (S : ι → Set α) (f : α → G) (a : α) :
     Set.indicator (⋃ i ∈ s, S i) f a = ∑ t ∈ s.powerset with t.Nonempty,
       (-1) ^ (#t + 1) • Set.indicator (⋂ i ∈ t, S i) f a := by
@@ -110,7 +110,7 @@ lemma prod_indicator_biUnion_finset_sub_indicator (hs : s.Nonempty) (S : ι → 
   simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Inclusion-exclusion principle** for the sum of a function over a union.
+/-- *Inclusion-exclusion principle* for the sum of a function over a union.
 
 The sum of a function `f` over the union of the `S i` over `i ∈ s` is the alternating sum of the
 sums of `f` over the intersections of the `S i`. -/
@@ -148,7 +148,7 @@ theorem inclusion_exclusion_sum_biUnion (s : Finset ι) (S : ι → Finset α) (
       obtain rfl | hs := s.eq_empty_or_nonempty <;>
         simp [-coe_biUnion, prod_indicator_biUnion_finset_sub_indicator, *]
 
-/-- **Inclusion-exclusion principle** for the cardinality of a union.
+/-- *Inclusion-exclusion principle* for the cardinality of a union.
 
 The cardinality of the union of the `S i` over `i ∈ s` is the alternating sum of the cardinalities
 of the intersections of the `S i`. -/
@@ -159,7 +159,7 @@ theorem inclusion_exclusion_card_biUnion (s : Finset ι) (S : ι → Finset α) 
 
 variable [Fintype α]
 
-/-- **Inclusion-exclusion principle** for the sum of a function over an intersection of complements.
+/-- *Inclusion-exclusion principle* for the sum of a function over an intersection of complements.
 
 The sum of a function `f` over the intersection of the complements of the `S i` over `i ∈ s` is the
 alternating sum of the sums of `f` over the intersections of the `S i`. -/
@@ -176,7 +176,7 @@ theorem inclusion_exclusion_sum_inf_compl (s : Finset ι) (S : ι → Finset α)
         sub_eq_add_neg, pow_succ]
     _ = ∑ t ∈ s.powerset, (-1) ^ #t • ∑ a ∈ t.inf S, f a := sum_filter_not_add_sum_filter ..
 
-/-- **Inclusion-exclusion principle** for the cardinality of an intersection of complements.
+/-- *Inclusion-exclusion principle* for the cardinality of an intersection of complements.
 
 The cardinality of the intersection of the complements of the `S i` over `i ∈ s` is the
 alternating sum of the cardinalities of the intersections of the `S i`. -/

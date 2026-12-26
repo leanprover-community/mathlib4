@@ -678,7 +678,7 @@ theorem map_fst_eq_and_of_prod_eq {w₁ w₂ : ReducedWord G A B}
   rw [← hw₁'3 _ hu, ← hw₂'3 _]
   rwa [← List.head?_map, ← hw₂'2, hw₁'2, List.head?_map]
 
-/-- **Britton's Lemma**. Any reduced word whose product is an element of `G`, has no
+/-- *Britton's Lemma*. Any reduced word whose product is an element of `G`, has no
 occurrences of `t`. -/
 theorem toList_eq_nil_of_mem_of_range (w : ReducedWord G A B)
     (hw : w.prod φ ∈ (of.range : Subgroup (HNNExtension G A B φ))) :

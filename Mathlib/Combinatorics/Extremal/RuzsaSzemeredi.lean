@@ -40,7 +40,7 @@ section ruzsaSzemerediNumber
 variable [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β] {G : SimpleGraph α}
 
 variable (α) in
-/-- The **Ruzsa-Szemerédi number** of a fintype is the maximum number of edges a locally linear
+/-- The *Ruzsa-Szemerédi number* of a fintype is the maximum number of edges a locally linear
 graph on that type can have.
 
 In other words, `ruzsaSzemerediNumber α` is the maximum number of edges a graph on `α` can have such
@@ -81,7 +81,7 @@ lemma ruzsaSzemerediNumber_mono (f : α ↪ β) : ruzsaSzemerediNumber α ≤ ru
 lemma ruzsaSzemerediNumber_congr (e : α ≃ β) : ruzsaSzemerediNumber α = ruzsaSzemerediNumber β :=
   (ruzsaSzemerediNumber_mono (e : α ↪ β)).antisymm <| ruzsaSzemerediNumber_mono e.symm
 
-/-- The `n`-th **Ruzsa-Szemerédi number** is the maximum number of edges a locally linear graph on
+/-- The `n`-th *Ruzsa-Szemerédi number* is the maximum number of edges a locally linear graph on
 `n` vertices can have.
 
 In other words, `ruzsaSzemerediNumberNat n` is the maximum number of edges a graph on `n` vertices
@@ -197,7 +197,7 @@ lemma rothNumberNat_le_ruzsaSzemerediNumberNat (n : ℕ) :
       simp_rw [← ruzsaSzemerediNumberNat_card, Fintype.card_sum, α, Fintype.card_fin]
       ring_nf
 
-/-- Lower bound on the **Ruzsa-Szemerédi problem** in terms of 3AP-free sets.
+/-- Lower bound on the *Ruzsa-Szemerédi problem* in terms of 3AP-free sets.
 
 If there exists a 3AP-free subset of `[1, ..., (n - 3) / 6]` of size `m`, then there exists a graph
 with `n` vertices and `(n / 3 - 2) * m` edges such that each edge belongs to exactly one triangle.
@@ -222,7 +222,7 @@ theorem rothNumberNat_le_ruzsaSzemerediNumberNat' :
     · norm_cast
       exact rothNumberNat_le_ruzsaSzemerediNumberNat _
 
-/-- Explicit lower bound on the **Ruzsa-Szemerédi problem**.
+/-- Explicit lower bound on the *Ruzsa-Szemerédi problem*.
 
 There exists a graph with `n` vertices and
 `(n / 3 - 2) * (n - 3) / 6 * exp (-4 * √(log ((n - 3) / 6)))` edges such that each edge belongs
@@ -239,7 +239,7 @@ theorem ruzsaSzemerediNumberNat_lower_bound (n : ℕ) :
 
 open Asymptotics Filter
 
-/-- Asymptotic lower bound on the **Ruzsa-Szemerédi problem**.
+/-- Asymptotic lower bound on the *Ruzsa-Szemerédi problem*.
 
 There exists a graph with `n` vertices and `Ω((n ^ 2 * exp (-4 * √(log n))))` edges such that
 each edge belongs to exactly one triangle. -/

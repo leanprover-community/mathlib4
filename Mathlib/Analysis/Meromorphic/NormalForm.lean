@@ -44,7 +44,7 @@ variable
 
 variable (f x) in
 /--
-A function is **meromorphic in normal form** at `x` if it vanishes around `x` or if it can locally
+A function is *meromorphic in normal form* at `x` if it vanishes around `x` or if it can locally
 be written as `fun z ↦ (z - x) ^ n • g` where `g` is analytic and does not vanish at `x`.
 -/
 @[fun_prop]
@@ -201,7 +201,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff (hf : MeromorphicNFAt f x
 -/
 
 /--
-**Local identity theorem**: two meromorphic functions in normal form agree in a neighborhood iff
+*Local identity theorem*: two meromorphic functions in normal form agree in a neighborhood iff
 they agree in a pointed neighborhood.
 
 See `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` for the analogous statement for

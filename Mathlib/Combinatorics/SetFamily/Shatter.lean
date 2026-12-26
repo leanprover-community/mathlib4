@@ -110,7 +110,7 @@ protected alias ⟨_, Shatters.shatterer⟩ := shatters_shatterer
 private lemma aux (h : ∀ t ∈ 𝒜, a ∉ t) (ht : 𝒜.Shatters t) : a ∉ t := by
   obtain ⟨u, hu, htu⟩ := ht.exists_superset; exact notMem_mono htu <| h u hu
 
-/-- Pajor's variant of the **Sauer-Shelah lemma**. -/
+/-- Pajor's variant of the *Sauer-Shelah lemma*. -/
 lemma card_le_card_shatterer (𝒜 : Finset (Finset α)) : #𝒜 ≤ #𝒜.shatterer := by
   refine memberFamily_induction_on 𝒜 ?_ ?_ ?_
   · simp
@@ -193,7 +193,7 @@ lemma Shatters.card_le_vcDim (hs : 𝒜.Shatters s) : #s ≤ 𝒜.vcDim := le_su
 lemma vcDim_compress_le (a : α) (𝒜 : Finset (Finset α)) : (𝓓 a 𝒜).vcDim ≤ 𝒜.vcDim :=
   sup_mono <| shatterer_compress_subset_shatterer _ _
 
-/-- The **Sauer-Shelah lemma**. -/
+/-- The *Sauer-Shelah lemma*. -/
 lemma card_shatterer_le_sum_vcDim [Fintype α] :
     #𝒜.shatterer ≤ ∑ k ∈ Iic 𝒜.vcDim, (Fintype.card α).choose k := by
   simp_rw [← card_univ, ← card_powersetCard]

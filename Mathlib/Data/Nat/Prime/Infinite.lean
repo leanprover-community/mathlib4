@@ -30,7 +30,7 @@ namespace Nat
 
 section Infinite
 
-/-- Euclid's theorem on the **infinitude of primes**.
+/-- Euclid's theorem on the *infinitude of primes*.
 Here given in the form: for every `n`, there exists a prime number `p ≥ n`. -/
 theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
   let p := minFac (n ! + 1)

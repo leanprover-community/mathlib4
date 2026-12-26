@@ -90,7 +90,7 @@ theorem digamma_apply_add_one (s : ℂ) (hs : ∀ m : ℕ, s ≠ - m) :
   rw [digamma_def, logDeriv_apply, logDeriv_apply, deriv_Gamma_add_one s hs0, Gamma_add_one s hs0,
     add_div, div_mul_cancel_right₀ (Gamma_ne_zero hs), mul_div_mul_left _ _ hs0, add_comm]
 
-/-- **The iterated digamma recurrence** `ψ(s + n) = ψ(s) + ∑_{k < n} 1 / (s + k)`, for
+/-- *The iterated digamma recurrence* `ψ(s + n) = ψ(s) + ∑_{k < n} 1 / (s + k)`, for
 `s ∉ {0, -1, -2, …}`. Proved by induction from `digamma_apply_add_one`. -/
 theorem digamma_apply_add_nat {s : ℂ} (hs : ∀ m : ℕ, s ≠ -m) (n : ℕ) :
     digamma (s + n) = digamma s + ∑ k ∈ .range n, (s + k)⁻¹ := by
@@ -112,7 +112,7 @@ theorem digamma_nat_add_one (n : ℕ) :
   ring
 
 open scoped Real in
-/-- **Euler's reflection formula for the digamma function**:
+/-- *Euler's reflection formula for the digamma function*:
 `ψ (1 - s) = ψ s + π * cot (π * s)` for `s` not an integer. -/
 theorem digamma_one_sub {s : ℂ} (hs : ∀ n : ℤ, s ≠ n) :
     digamma (1 - s) = digamma s + π * cot (π * s) := by
@@ -140,7 +140,7 @@ theorem _root_.HasDerivAt.logDeriv_Gamma {g : ℂ → ℂ} {a s : ℂ} (hg : Has
     logDeriv_comp (differentiableAt_Gamma _ h) hg.differentiableAt, hg.deriv, digamma_def]
   exact mul_comm _ _
 
-/-- **The digamma duplication formula** `ψ(2s) = ½(ψ(s) + ψ(s + ½)) + log 2`, for
+/-- *The digamma duplication formula* `ψ(2s) = ½(ψ(s) + ψ(s + ½)) + log 2`, for
 `2s ∉ {0, -1, -2, …}`, which is equivalent to `s` and `s + ½` both avoiding the poles of `ψ`.
 Proved from Legendre's doubling `Complex.Gamma_mul_Gamma_add_half` by taking logarithmic
 derivatives. -/

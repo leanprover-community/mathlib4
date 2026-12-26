@@ -667,7 +667,7 @@ lemma card_sdiff_eq_card_sdiff_iff : #(s \ t) = #(t \ s) ↔ #s = #t := by grind
 
 alias ⟨_, card_sdiff_comm⟩ := card_sdiff_eq_card_sdiff_iff
 
-/-- **Pigeonhole principle** for two finsets inside an ambient finset. -/
+/-- *Pigeonhole principle* for two finsets inside an ambient finset. -/
 theorem inter_nonempty_of_card_lt_card_add_card (hts : t ⊆ s) (hus : u ⊆ s)
     (hstu : #s < #t + #u) : (t ∩ u).Nonempty := by
   contrapose! hstu

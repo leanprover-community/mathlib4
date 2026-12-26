@@ -28,7 +28,7 @@ to avoid explicit topology assumptions on `Module.Dual`.
 
 The proof relies on the following result:
 
-* **Bipolar theorem** (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
+* *Bipolar theorem* (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
 
 This requires:
 

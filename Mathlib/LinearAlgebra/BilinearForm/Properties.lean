@@ -179,7 +179,7 @@ lemma isSymm_iff_basis {ι : Type*} (b : Basis ι R M) :
 
 section PositiveSemidefinite
 
-/-- A bilinear form `B` is **nonnegative** if for any `x` we have `0 ≤ B x x`. -/
+/-- A bilinear form `B` is *nonnegative* if for any `x` we have `0 ≤ B x x`. -/
 structure IsNonneg [LE R] (B : BilinForm R M) where
   nonneg : ∀ x, 0 ≤ B x x
 
@@ -202,7 +202,7 @@ protected lemma IsNonneg.smul [Preorder R] [PosMulMono R] {B : BilinForm R M} {c
     (hB : B.IsNonneg) (hc : 0 ≤ c) : (c • B).IsNonneg where
   nonneg x := mul_nonneg hc (hB.nonneg x)
 
-/-- A bilinear form `B` is **positive semidefinite** if it is symmetric and nonnegative. -/
+/-- A bilinear form `B` is *positive semidefinite* if it is symmetric and nonnegative. -/
 structure IsPosSemidef [LE R] (B : BilinForm R M) extends
   isSymm : B.IsSymm,
   isNonneg : B.IsNonneg

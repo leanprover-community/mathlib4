@@ -368,7 +368,7 @@ protected theorem PartiallyWellOrderedOn.prod {t : Set β} (hs : PartiallyWellOr
   obtain ⟨m, n, hlt, hle⟩ := ht.exists_lt fun n => (hf _).2
   exact ⟨g₁ m, g₁ n, g₁.strictMono hlt, h₁ _ _ hlt.le, hle⟩
 
-/-- A version of **Dickson's lemma** on finite product of well-quasi-ordered sets. See
+/-- A version of *Dickson's lemma* on finite product of well-quasi-ordered sets. See
 `WellQuasiOrdered.pi` when the type `α i` is well-quasi-ordered. -/
 protected theorem PartiallyWellOrderedOn.pi {α : ι → Type*} [Finite ι] {r : ∀ i, α i → α i → Prop}
     [∀ i, IsPreorder (α i) (r i)] {s : ∀ i, Set (α i)}
@@ -433,7 +433,7 @@ protected theorem IsPWO.isWF (h : s.IsPWO) : s.IsWF := by
 nonrec theorem IsPWO.prod {t : Set β} (hs : s.IsPWO) (ht : t.IsPWO) : IsPWO (s ×ˢ t) :=
   hs.prod ht
 
-/-- A version of **Dickson's lemma** on finite product of well-quasi-ordered sets.
+/-- A version of *Dickson's lemma* on finite product of well-quasi-ordered sets.
 See `Pi.wellQuasiOrderedLE` when the type `α i` is `WellQuasiOrderedLE`. -/
 theorem IsPWO.pi {α : ι → Type*} [Finite ι] [∀ i, Preorder (α i)] {s : ∀ i, Set (α i)}
     (hs : ∀ i, (s i).IsPWO) : (Set.univ.pi s).IsPWO :=

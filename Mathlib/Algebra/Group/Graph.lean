@@ -54,12 +54,12 @@ lemma mem_mgraph {f : G →* H} {x : G × H} : x ∈ f.mgraph ↔ f x.1 = x.2 :=
 @[to_additive mgraph_eq_mrange_prod]
 lemma mgraph_eq_mrange_prod (f : G →* H) : f.mgraph = mrange ((id _).prod f) := by aesop
 
-/-- **Vertical line test** for monoid homomorphisms.
+/-- *Vertical line test* for monoid homomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of monoids. Assume that `f` is surjective on the
 first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at most
 once. Then the image of `f` is the graph of some monoid homomorphism `f' : H → I`. -/
-@[to_additive /-- **Vertical line test** for monoid homomorphisms.
+@[to_additive /-- *Vertical line test* for monoid homomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of monoids. Assume that `f` is surjective on the
 first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at most
@@ -78,13 +78,13 @@ lemma exists_mrange_eq_mgraph {f : G →* H × I} (hf₁ : Surjective (Prod.fst 
       exact (hf' _ _).1 ⟨g₁ * g₂, by simp [Prod.ext_iff, (hf' (f _).1 _).1 ⟨_, rfl⟩]⟩ }
   simpa [SetLike.ext_iff] using hf'
 
-/-- **Line test** for monoid isomorphisms.
+/-- *Line test* for monoid isomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of monoids. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` and every
 "horizontal line" `{(h, i) | h : H}` at most once. Then the image of `f` is the graph of some monoid
 isomorphism `f' : H ≃ I`. -/
-@[to_additive /-- **Line test** for monoid isomorphisms.
+@[to_additive /-- *Line test* for monoid isomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of monoids. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` and every
@@ -108,11 +108,11 @@ lemma exists_mulEquiv_mrange_eq_mgraph {f : G →* H × I} (hf₁ : Surjective (
 
 end MonoidHom
 
-/-- **Vertical line test** for monoid homomorphisms.
+/-- *Vertical line test* for monoid homomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of monoids. Assume that `G` maps bijectively to the
 first factor. Then `G` is the graph of some monoid homomorphism `f : H → I`. -/
-@[to_additive /-- **Vertical line test** for additive monoid homomorphisms.
+@[to_additive /-- *Vertical line test* for additive monoid homomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of monoids. Assume that `G` surjects onto the first
 factor and `G` intersects every "vertical line" `{(h, i) | i : I}` at most once. Then `G` is the
@@ -122,11 +122,11 @@ lemma Submonoid.exists_eq_mgraph {G : Submonoid (H × I)} (hG₁ : Bijective (Pr
   simpa using MonoidHom.exists_mrange_eq_mgraph hG₁.surjective
     fun a b h ↦ congr($(hG₁.injective h).val.snd)
 
-/-- **Goursat's lemma** for monoid isomorphisms.
+/-- *Goursat's lemma* for monoid isomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of monoids. Assume that the natural maps from `G` to
 both factors are bijective. Then `G` is the graph of some isomorphism `f : H ≃* I`. -/
-@[to_additive /-- **Goursat's lemma** for additive monoid isomorphisms.
+@[to_additive /-- *Goursat's lemma* for additive monoid isomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of additive monoids. Assume that the natural maps from
 `G` to both factors are bijective. Then `G` is the graph of some isomorphism `f : H ≃+ I`. -/]
@@ -165,12 +165,12 @@ lemma mem_graph {f : G →* H} {x : G × H} : x ∈ f.graph ↔ f x.1 = x.2 := .
 @[to_additive graph_eq_range_prod]
 lemma graph_eq_range_prod (f : G →* H) : f.graph = range ((id _).prod f) := by aesop
 
-/-- **Vertical line test** for group homomorphisms.
+/-- *Vertical line test* for group homomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of groups. Assume that `f` is surjective on the
 first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at most
 once. Then the image of `f` is the graph of some group homomorphism `f' : H → I`. -/
-@[to_additive /-- **Vertical line test** for group homomorphisms.
+@[to_additive /-- *Vertical line test* for group homomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of groups. Assume that `f` is surjective on the
 first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at most
@@ -180,13 +180,13 @@ lemma exists_range_eq_graph {f : G →* H × I} (hf₁ : Surjective (Prod.fst �
     ∃ f' : H →* I, range f = f'.graph := by
   simpa [SetLike.ext_iff] using! exists_mrange_eq_mgraph hf₁ hf
 
-/-- **Line test** for group isomorphisms.
+/-- *Line test* for group isomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of groups. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` and every
 "horizontal line" `{(h, i) | h : H}` at most once. Then the image of `f` is the graph of some group
 isomorphism `f' : H ≃ I`. -/
-@[to_additive /-- **Line test** for monoid isomorphisms.
+@[to_additive /-- *Line test* for monoid isomorphisms.
 
 Let `f : G → H × I` be a homomorphism to a product of groups. Assume that `f` is surjective on both
 factors and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` and every
@@ -199,11 +199,11 @@ lemma exists_mulEquiv_range_eq_graph {f : G →* H × I} (hf₁ : Surjective (Pr
 
 end MonoidHom
 
-/-- **Vertical line test** for group homomorphisms.
+/-- *Vertical line test* for group homomorphisms.
 
 Let `G ≤ H × I` be a subgroup of a product of monoids. Assume that `G` maps bijectively to the
 first factor. Then `G` is the graph of some monoid homomorphism `f : H → I`. -/
-@[to_additive /-- **Vertical line test** for additive monoid homomorphisms.
+@[to_additive /-- *Vertical line test* for additive monoid homomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of monoids. Assume that `G` surjects onto the first
 factor and `G` intersects every "vertical line" `{(h, i) | i : I}` at most once. Then `G` is the
@@ -212,11 +212,11 @@ lemma Subgroup.exists_eq_graph {G : Subgroup (H × I)} (hG₁ : Bijective (Prod.
     ∃ f : H →* I, G = f.graph := by
   simpa [SetLike.ext_iff] using! Submonoid.exists_eq_mgraph hG₁
 
-/-- **Goursat's lemma** for monoid isomorphisms.
+/-- *Goursat's lemma* for monoid isomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of monoids. Assume that the natural maps from `G` to
 both factors are bijective. Then `G` is the graph of some isomorphism `f : H ≃* I`. -/
-@[to_additive /-- **Goursat's lemma** for additive monoid isomorphisms.
+@[to_additive /-- *Goursat's lemma* for additive monoid isomorphisms.
 
 Let `G ≤ H × I` be a submonoid of a product of additive monoids. Assume that the natural maps from
 `G` to both factors are bijective. Then `G` is the graph of some isomorphism `f : H ≃+ I`. -/]

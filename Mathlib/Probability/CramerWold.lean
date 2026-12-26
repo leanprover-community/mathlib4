@@ -34,7 +34,7 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbability
   {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {X' : Ω' → E} {X : ℕ → Ω → E}
 
-/-- The **Cramér-Wold theorem**: convergence in distribution of a sequence of random variables
+/-- The *Cramér-Wold theorem*: convergence in distribution of a sequence of random variables
 taking values in a finite-dimensional real inner product space is equivalent to convergence in
 distribution of all its scalar projections. -/
 theorem tendstoInDistribution_iff_tendstoInDistribution_inner

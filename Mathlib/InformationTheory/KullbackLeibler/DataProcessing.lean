@@ -153,7 +153,7 @@ lemma toReal_klDiv_trim_of_ac (hm : m ≤ m𝓧) (hμν : μ ≪ ν) :
   simp [trim_eq_map, toReal_klDiv_map_of_ac hμν (measurable_id'' hm)]
 
 variable (μ ν) in
-/-- **Data processing inequality** for the Kullback-Leibler divergence and measurable functions. -/
+/-- *Data processing inequality* for the Kullback-Leibler divergence and measurable functions. -/
 theorem klDiv_map_le (hg : Measurable g) : klDiv (μ.map g) (ν.map g) ≤ klDiv μ ν := by
   by_cases hμν : μ ≪ ν
   swap; · simp [hμν]
@@ -173,13 +173,13 @@ theorem klDiv_map_le (hg : Measurable g) : klDiv (μ.map g) (ν.map g) ≤ klDiv
     exact convexOn_klFun.map_condExp_rnDeriv_le hg.comap_le hf hf_cont h_int'
 
 variable (μ ν) in
-/-- **Data processing inequality** for the Kullback-Leibler divergence and sub-sigma-algebras. -/
+/-- *Data processing inequality* for the Kullback-Leibler divergence and sub-sigma-algebras. -/
 theorem klDiv_trim_le (hm : m ≤ m𝓧) : klDiv (μ.trim hm) (ν.trim hm) ≤ klDiv μ ν := by
   simp_rw [trim_eq_map]
   exact klDiv_map_le μ ν (measurable_id'' hm)
 
 variable (μ ν) in
-/-- The **Data Processing Inequality** for the Kullback-Leibler divergence and a Markov kernel. -/
+/-- The *Data Processing Inequality* for the Kullback-Leibler divergence and a Markov kernel. -/
 theorem klDiv_comp_right_le (κ : Kernel 𝓧 𝓨) [IsMarkovKernel κ] :
     klDiv (κ ∘ₘ μ) (κ ∘ₘ ν) ≤ klDiv μ ν :=
   calc klDiv (κ ∘ₘ μ) (κ ∘ₘ ν)

@@ -57,7 +57,7 @@ theorem factorial_eq_neg_one_pow_mul_half_factorial_sq {p : ℕ} (hp : Odd p) :
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **Wilson's Lemma**: the product of `1`, ..., `p-1` is `-1` modulo `p`. -/
+/-- *Wilson's Lemma*: the product of `1`, ..., `p-1` is `-1` modulo `p`. -/
 @[simp]
 theorem wilsons_lemma : ((p - 1)! : ZMod p) = -1 := by
   refine
@@ -123,7 +123,7 @@ theorem prime_of_fac_equiv_neg_one (h : ((n - 1)! : ZMod n) = -1) (h1 : n ≠ 1)
   refine hm2.ne' (Nat.dvd_one.mp ((Nat.dvd_add_right hm).mp (hm1.trans ?_)))
   rw [← ZMod.natCast_eq_zero_iff, cast_add, cast_one, h, neg_add_cancel]
 
-/-- **Wilson's Theorem**: For `n ≠ 1`, `(n-1)!` is congruent to `-1` modulo `n` iff n is prime. -/
+/-- *Wilson's Theorem*: For `n ≠ 1`, `(n-1)!` is congruent to `-1` modulo `n` iff n is prime. -/
 theorem prime_iff_fac_equiv_neg_one (h : n ≠ 1) : Prime n ↔ ((n - 1)! : ZMod n) = -1 := by
   refine ⟨fun h1 => ?_, fun h2 => prime_of_fac_equiv_neg_one h2 h⟩
   have := Fact.mk h1

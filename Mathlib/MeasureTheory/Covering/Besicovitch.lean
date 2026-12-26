@@ -648,7 +648,7 @@ theorem exist_finset_disjoint_balls_large_measure (μ : Measure X) [IsFiniteMeas
 
 variable [HasBesicovitchCovering X]
 
-/-- The **measurable Besicovitch covering theorem**. Assume that, for any `x` in a set `s`,
+/-- The *measurable Besicovitch covering theorem*. Assume that, for any `x` in a set `s`,
 one is given a set of admissible closed balls centered at `x`, with arbitrarily small radii.
 Then there exists a disjoint covering of almost all `s` by admissible closed balls centered at some
 points of `s`.
@@ -792,7 +792,7 @@ theorem exists_disjoint_closedBall_covering_ae_of_finiteMeasure_aux (μ : Measur
     rw [← Nat.succ_eq_add_one, u_succ]
     exact (hF (u n) (Pu n)).1
 
-/-- The measurable **Besicovitch covering theorem**.
+/-- The measurable *Besicovitch covering theorem*.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by
@@ -818,7 +818,7 @@ theorem exists_disjoint_closedBall_covering_ae_aux (μ : Measure X) [SFinite μ]
     ⟨t, t_count, ts, tr, tν, tdisj⟩
   exact ⟨t, t_count, ts, tr, hμν tν, tdisj⟩
 
-/-- The measurable **Besicovitch covering theorem**.
+/-- The measurable *Besicovitch covering theorem*.
 
 Assume that, for any `x` in a set `s`, one is given a set of admissible closed balls centered at
 `x`, with arbitrarily small radii. Then there exists a disjoint covering of almost all `s` by

@@ -12,7 +12,7 @@ import Mathlib.Topology.Perfect
 /-!
 # Countably compact sets
 
-A set `A` in a topological space is **countably compact** if every countably generated proper
+A set `A` in a topological space is *countably compact* if every countably generated proper
 filter contained in `A` has a cluster point in `A`. Equivalently, every sequence in `A` has a
 cluster point in `A`, and every countable open cover of `A` admits a finite subcover.
 

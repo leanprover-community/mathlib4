@@ -51,7 +51,7 @@ open ODE
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ x : E} {a r L K : ℝ≥0}
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local solution whose initial point `x` may be different from the centre `x₀` of
 the closed ball within which the properties of the vector field hold. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt
@@ -67,14 +67,14 @@ theorem exists_eq_forall_mem_Icc_hasDerivWithinAt
   nth_rw 1 [← hα]
   rw [FunSpace.compProj_of_mem ht', FunSpace.next_apply]
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. -/
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt₀
     (hf : IsPicardLindelof f t₀ x₀ a 0 L K) :
     ∃ α : ℝ → E, α t₀ = x₀ ∧
       ∀ t ∈ Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Icc tmin tmax) t :=
   exists_eq_forall_mem_Icc_hasDerivWithinAt hf (mem_closedBall_self le_rfl)
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow and that it is Lipschitz continuous in the initial point. -/
 theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
@@ -109,7 +109,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith
     apply ContinuousMap.dist_le_iff_of_nonempty.mp
     exact h x y hx hy (α x hx) (α y hy) (hα x hx) (hα y hy)
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow and that it is continuous on its domain as a (partial) map `E × ℝ → E`. -/
 theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
@@ -121,7 +121,7 @@ theorem exists_forall_mem_closedBall_eq_hasDerivWithinAt_continuousOn
   apply continuousOn_prod_of_continuousOn_lipschitzOnWith _ L' _ hα2
   exact fun x hx ↦ HasDerivWithinAt.continuousOn (hα1 x hx).2
 
-/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the
+/-- *Picard-Lindelöf (Cauchy-Lipschitz) theorem*, differential form. This version shows the
 existence of a local flow. -/
 theorem exists_forall_mem_closedBall_eq_forall_mem_Icc_hasDerivWithinAt
     (hf : IsPicardLindelof f t₀ x₀ a r L K) :
