@@ -148,6 +148,13 @@ theorem norm_extendOfNorm_apply_le (h_dense : DenseRange e) (C : ℝ)
     simpa only [← hxy, extendOfNorm_eq h_dense ⟨C, h_norm⟩ y] using h_norm y
   exact h_dense.induction h_mem (isClosed_le (by fun_prop) (by fun_prop)) x
 
+theorem norm_le_mul_norm_extendOfNorm_apply (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (C : ℝ) (h_lower : ∀ x, ‖e x‖ ≤ C * ‖f x‖)
+    (x : Eₗ) : ‖x‖ ≤ C * ‖f.extendOfNorm e x‖ := by
+  refine h_dense.induction (fun _ ⟨y, hy⟩ ↦ ?_) (isClosed_le (by fun_prop) (by fun_prop)) x
+  rw [← hy, extendOfNorm_eq h_dense h_norm]
+  exact h_lower y
+
 theorem extendOfNorm_unique (h_dense : DenseRange e) (C : ℝ) (h_norm : ∀ (x : E), ‖f x‖ ≤ C * ‖e x‖)
     (g : Eₗ →SL[σ₁₂] F) (H : g.toLinearMap.comp e = f) : extendOfNorm f e = g := by
   apply ContinuousLinearMap.extend_unique
@@ -156,6 +163,54 @@ theorem extendOfNorm_unique (h_dense : DenseRange e) (C : ℝ) (h_norm : ∀ (x 
   ext ⟨y, x, hxy⟩
   rw [compLeftInverse_apply_of_bdd _ _ ⟨C, h_norm⟩ x y hxy]
   simp [← hxy, ← H]
+
+theorem range_le_range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    f.range ≤ (f.extendOfNorm e).range := by
+  rintro _ ⟨x, rfl⟩
+  exact ⟨e x, extendOfNorm_eq h_dense h_norm x⟩
+
+lemma topologicalClosure_range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    (f.extendOfNorm e).range.topologicalClosure = f.range.topologicalClosure := by
+  have h : f.extendOfNorm e ∘ e = f := by grind [extendOfNorm_eq]
+  apply SetLike.coe_injective
+  simp only [Submodule.topologicalClosure_coe, coe_range]
+  refine le_antisymm ?_ (closure_mono (range_le_range_extendOfNorm h_dense h_norm))
+  refine closure_minimal ?_ isClosed_closure
+  rw [← h, Set.range_comp]
+  exact (ContinuousLinearMap.continuous _).range_subset_closure_image_dense h_dense
+
+theorem range_extendOfNorm_le [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    (f.extendOfNorm e).range ≤ f.range.topologicalClosure := by
+  rw [← topologicalClosure_range_extendOfNorm h_dense h_norm]
+  exact Submodule.le_topologicalClosure _
+
+theorem range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
+    (f.extendOfNorm e).range = Prod.snd '' closure (Set.range fun x ↦ (e x, f x)) := by
+  convert Set.range_comp Prod.snd (fun z : Eₗ ↦ (z, f.extendOfNorm e z))
+  · rfl
+  refine Set.Subset.antisymm (closure_minimal ?_ ?_) ?_
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨e x, by simp [extendOfNorm_eq h_dense h_norm]⟩
+  · convert (f.extendOfNorm e).cont.isClosed_graph
+    ext ⟨a, b⟩
+    simp
+  · refine (Continuous.range_subset_closure_image_dense (by fun_prop) h_dense).trans_eq ?_
+    simp [← Set.range_comp, Function.comp_def, extendOfNorm_eq h_dense h_norm]
+
+theorem range_extendOfNorm_of_lower_bound [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
+    (h_dense : DenseRange e) (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖)
+    (h_lower : ∃ C, ∀ x, ‖e x‖ ≤ C * ‖f x‖) :
+    (f.extendOfNorm e).range = f.range.topologicalClosure := by
+  obtain ⟨C, hC⟩ := h_lower
+  rw [← topologicalClosure_range_extendOfNorm h_dense h_norm,
+    IsClosed.submodule_topologicalClosure_eq]
+  refine ((f.extendOfNorm e).antilipschitz_of_bound (K := C.toNNReal) fun x ↦ ?_).isClosed_range
+    (f.extendOfNorm e).uniformContinuous
+  grw [norm_le_mul_norm_extendOfNorm_apply h_dense h_norm C hC x, C.le_coe_toNNReal]
 
 end NormedDivisionRing
 
@@ -212,6 +267,11 @@ theorem extendOfIsometry_unique (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x
     f.extendOfIsometry h_dense h_norm = g := by
   simp [extendOfIsometry, extendOfNorm_unique h_dense 1 (by simp [h_norm])
     g.toContinuousLinearMap H]
+
+theorem range_extendOfIsometry [RingHomSurjective σ₁₂] [CompleteSpace Eₗ]
+    (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x‖ = ‖e x‖) :
+    (f.extendOfIsometry h_dense h_norm).range = f.range.topologicalClosure :=
+  range_extendOfNorm_of_lower_bound h_dense ⟨1, by simp [h_norm]⟩ ⟨1, by simp [h_norm]⟩
 
 end extendOfIsometry
 
