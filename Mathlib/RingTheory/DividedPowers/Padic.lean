@@ -159,7 +159,7 @@ private lemma dividedPowers_eq (n : ℕ) (x : ℤ_[p]) :
   · have hinj : Injective (PadicInt.Coe.ringHom (p := p)) := (subring p).subtype_injective
     have heq : Coe.ringHom ⟨dpow' p n x, dpow'_int p n hx⟩ =
         inverse (n ! : ℚ_[p]) * Coe.ringHom x ^ n := by
-      simp [dpow', inverse_eq_inv', Coe.ringHom_apply]
+      simp [dpow']
     simpa only [← hinj.eq_iff, (Exists.choose_spec (_ : ∃ a, ∃ _, Coe.ringHom a = _)).2,
       RatAlgebra.dpow_apply, Submodule.mem_top] using! heq.symm
   · rfl

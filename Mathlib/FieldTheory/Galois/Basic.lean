@@ -783,7 +783,7 @@ theorem restrictNormalHomSupProd_injective (K L : IntermediateField F E) [Normal
       ← AlgEquiv.ker_restrictNormalHom]
     exact MonoidHom.ker_prod _ _
   change restrict (le_sup_left : K ≤ K ⊔ L) ⊔ restrict (le_sup_right : L ≤ K ⊔ L) = ⊤
-  exact lift_injective _ <| by simp [lift_sup, lift_restrict, lift_top]
+  exact lift_injective _ <| by simp [lift_sup]
 
 end IntermediateField
 

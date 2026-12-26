@@ -908,7 +908,7 @@ theorem btw_coe_iff {x₁ x₂ x₃ : α} :
   rw [btw_coe_iff', toIocMod_sub_eq_sub, toIcoMod_sub_eq_sub, zero_add, sub_le_sub_iff_right]
 
 instance circularPreorder : CircularPreorder (α ⧸ AddSubgroup.zmultiples p) where
-  btw_refl x := show _ ≤ _ by simp [sub_self, hp'.out.le]
+  btw_refl x := show _ ≤ _ by simp [hp'.out.le]
   btw_cyclic_left {x₁ x₂ x₃} h := by
     induction x₁ using QuotientAddGroup.induction_on
     induction x₂ using QuotientAddGroup.induction_on

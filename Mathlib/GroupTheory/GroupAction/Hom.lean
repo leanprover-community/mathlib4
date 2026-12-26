@@ -435,7 +435,7 @@ lemma coe_zero [SMul M X] [Zero Y] [SMulZeroClass N Y] : ⇑(0 : X →ₑ[σ] Y)
 
 instance [SMul M X] [AddZeroClass Y] [DistribSMul N Y] :
     AddZeroClass (X →ₑ[σ] Y) where
-  add f g := ⟨f + g, by simp [smul_add]⟩
+  add f g := ⟨f + g, by simp⟩
   zero_add _ := ext fun _ ↦ zero_add _
   add_zero _ := ext fun _ ↦ add_zero _
 

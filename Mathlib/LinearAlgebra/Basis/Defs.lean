@@ -128,7 +128,7 @@ theorem repr_self : b.repr (b i) = Finsupp.single i 1 :=
   LinearEquiv.apply_symm_apply _ _
 
 theorem repr_self_apply (j) [Decidable (i = j)] : b.repr (b i) j = if i = j then 1 else 0 := by
-  classical simp [repr_self, Finsupp.single_apply, eq_comm]
+  classical simp [Finsupp.single_apply, eq_comm]
 
 @[simp]
 theorem repr_symm_apply (v) : b.repr.symm v = Finsupp.linearCombination R b v :=
@@ -202,7 +202,7 @@ theorem reindex_refl : b.reindex (Equiv.refl ι) = b := by
 
 /-- `simp` can prove this as `Basis.coe_reindex` + `EquivLike.range_comp` -/
 theorem range_reindex : Set.range (b.reindex e) = Set.range b := by
-  simp [coe_reindex, range_comp]
+  simp [range_comp]
 
 end Reindex
 
@@ -342,7 +342,7 @@ theorem repr_apply_eq (f : M → ι → R) (hadd : ∀ x y, f (x + y) = f x + f 
   let f_i : M →ₗ[R] R :=
     { toFun x := f x i
       map_add' _ _ := by rw [hadd, Pi.add_apply]
-      map_smul' _ _ := by simp [hsmul, Pi.smul_apply] }
+      map_smul' _ _ := by simp [hsmul] }
   have : FunLike.evalLinearMap R (ι →₀ R) i ∘ₗ ↑b.repr = f_i := by
     refine b.ext fun j => ?_
     change b.repr (b j) i = f (b j) i

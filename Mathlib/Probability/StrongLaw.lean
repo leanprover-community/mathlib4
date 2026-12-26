@@ -92,7 +92,7 @@ theorem abs_truncation_le_bound (f : α → ℝ) (A : ℝ) (x : α) : |truncatio
   simp only [truncation, Set.indicator, id, Function.comp_apply]
   split_ifs with h
   · exact abs_le_abs h.2 (neg_le.2 h.1.le)
-  · simp [abs_nonneg]
+  · simp
 
 @[simp]
 theorem truncation_zero (f : α → ℝ) : truncation f 0 = 0 := by simp [truncation]; rfl
@@ -101,7 +101,7 @@ theorem abs_truncation_le_abs_self (f : α → ℝ) (A : ℝ) (x : α) : |trunca
   simp only [truncation, indicator, id, Function.comp_apply]
   split_ifs
   · exact le_rfl
-  · simp [abs_nonneg]
+  · simp
 
 theorem truncation_eq_self {f : α → ℝ} {A : ℝ} {x : α} (h : |f x| < A) :
     truncation f A x = f x := by

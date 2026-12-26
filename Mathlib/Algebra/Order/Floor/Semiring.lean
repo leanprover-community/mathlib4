@@ -257,7 +257,7 @@ theorem preimage_Ioo {a b : R} (ha : 0 ≤ a) :
 @[simp]
 theorem preimage_Ico {a b : R} : (Nat.cast : ℕ → R) ⁻¹' Set.Ico a b = Set.Ico ⌈a⌉₊ ⌈b⌉₊ := by
   ext
-  simp [ceil_le, lt_ceil]
+  simp [lt_ceil]
 
 @[simp]
 theorem preimage_Ioc {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) :
@@ -269,7 +269,7 @@ theorem preimage_Ioc {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) :
 theorem preimage_Icc {a b : R} (hb : 0 ≤ b) :
     (Nat.cast : ℕ → R) ⁻¹' Set.Icc a b = Set.Icc ⌈a⌉₊ ⌊b⌋₊ := by
   ext
-  simp [ceil_le, hb, le_floor_iff]
+  simp [hb, le_floor_iff]
 
 @[simp]
 theorem preimage_Ioi {a : R} (ha : 0 ≤ a) : (Nat.cast : ℕ → R) ⁻¹' Set.Ioi a = Set.Ioi ⌊a⌋₊ := by
@@ -279,7 +279,7 @@ theorem preimage_Ioi {a : R} (ha : 0 ≤ a) : (Nat.cast : ℕ → R) ⁻¹' Set.
 @[simp]
 theorem preimage_Ici {a : R} : (Nat.cast : ℕ → R) ⁻¹' Set.Ici a = Set.Ici ⌈a⌉₊ := by
   ext
-  simp [ceil_le]
+  simp
 
 @[simp]
 theorem preimage_Iio {a : R} : (Nat.cast : ℕ → R) ⁻¹' Set.Iio a = Set.Iio ⌈a⌉₊ := by

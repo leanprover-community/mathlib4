@@ -68,7 +68,7 @@ protected theorem TendstoLocallyUniformly.bot : TendstoLocallyUniformly F f ⊥ 
 
 theorem tendstoLocallyUniformlyOn_univ :
     TendstoLocallyUniformlyOn F f p univ ↔ TendstoLocallyUniformly F f p := by
-  simp [TendstoLocallyUniformlyOn, TendstoLocallyUniformly, nhdsWithin_univ]
+  simp [TendstoLocallyUniformlyOn, TendstoLocallyUniformly]
 
 theorem tendstoLocallyUniformlyOn_iff_forall_tendsto :
     TendstoLocallyUniformlyOn F f p s ↔

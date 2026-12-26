@@ -150,7 +150,7 @@ theorem digamma_two_mul {s : ℂ} (hs : ∀ m : ℕ, 2 * s ≠ -(m : ℂ)) :
     hs (2 * m) (by push_cast; linear_combination 2 * h)
   have hs₁ (m : ℕ) : s + 1 / 2 ≠ -(m : ℂ) := fun h ↦
     hs (2 * m + 1) (by push_cast; linear_combination 2 * h)
-  have hpow : (2 : ℂ) ^ (1 - 2 * s) ≠ 0 := by simp [cpow_eq_zero_iff]
+  have hpow : (2 : ℂ) ^ (1 - 2 * s) ≠ 0 := by simp
   have hd2 := hasDerivAt_id' s |>.const_mul 2 |>.const_sub 1 |>.const_cpow <|
     .inl (by norm_num : (2 : ℂ) ≠ 0)
   -- take logarithmic derivatives of Legendre's formula `Γ(s) Γ(s + 1/2) = Γ(2s) 2^(1-2s) √π`
@@ -392,7 +392,7 @@ theorem hasSum_gaussSeries (hx : ∀ m : ℕ, x ≠ -m) :
   · ext N
     have : digamma (x + N + (1 - x)) = harmonic N - eulerMascheroniConstant := by
       convert digamma_nat_add_one N using 2; ring
-    simp [harmonic, Finset.sum_sub_distrib, digamma_apply_add_nat hx, this]
+    simp [harmonic, digamma_apply_add_nat hx, this]
     ring
   · simp
 

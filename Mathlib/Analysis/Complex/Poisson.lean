@@ -191,7 +191,7 @@ theorem re_circleAverage_herglotzRieszKernel_smul {g : ℂ → ℝ}
       = circleAverage (Complex.reCLM ∘ fun ζ ↦ herglotzRieszKernel 0 w ζ • (g ζ : ℂ)) 0 R :=
         (Complex.reCLM.circleAverage_comp_comm h₂).symm
     _ = circleAverage ((Complex.re ∘ herglotzRieszKernel 0 w) • g) 0 R := by
-        simp [Function.comp_def, Complex.mul_re, Pi.mul_def]
+        simp [Function.comp_def, Pi.mul_def]
 
 /-!
 ## Integral Formulas

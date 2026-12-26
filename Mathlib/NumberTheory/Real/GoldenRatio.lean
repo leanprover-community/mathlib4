@@ -93,7 +93,7 @@ theorem goldenRatio_ne_zero : φ ≠ 0 :=
 
 theorem one_lt_goldenRatio : 1 < φ := by
   refine lt_of_mul_lt_mul_left ?_ (le_of_lt goldenRatio_pos)
-  simp [← sq, zero_lt_one]
+  simp [← sq]
 
 theorem goldenRatio_lt_two : φ < 2 := by calc
   (1 + √5) / 2 < (1 + 3) / 2 := by gcongr; rw [sqrt_lt'] <;> norm_num

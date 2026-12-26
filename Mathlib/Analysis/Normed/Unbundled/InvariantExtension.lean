@@ -63,7 +63,7 @@ def algNormOfAlgEquiv (σ : L ≃ₐ[K] L) :
     h_fin hu.isNonarchimedean_norm) (σ x)
   map_zero'   := by simp
   add_le' x y := by simp [map_add σ, map_add_le_add]
-  neg' x      := by simp [map_neg σ, map_neg_eq_map]
+  neg' x      := by simp [map_neg σ]
   mul_le' x y := by simp [map_mul σ, map_mul_le_mul]
   smul' x y   := by simp [map_smul σ, map_smul_eq_mul]
   eq_zero_of_map_eq_zero' x hx := EmbeddingLike.map_eq_zero_iff.mp (eq_zero_of_map_eq_zero _ hx)
@@ -144,7 +144,7 @@ theorem isNonarchimedean_invariantExtension :
 /-- The algebra norm `invariantExtension` extends the norm on `K`. -/
 theorem invariantExtension_extends (x : K) :
     (invariantExtension K L) (algebraMap K L x) = ‖x‖ := by
-  simp [algNormOfAlgEquiv_extends _ x, ciSup_const]
+  simp [algNormOfAlgEquiv_extends _ x]
 
 end invariantExtension
 

@@ -263,10 +263,10 @@ instance addMonoid : AddMonoid (WithTop α) where
     | (a : α), n => ↑(n • a)
     | ⊤, 0 => 0
     | ⊤, _n + 1 => ⊤
-  nsmul_zero a := by simp_rw [HSMul.hSMul, SMul.smul]; cases a <;> simp [zero_nsmul]
+  nsmul_zero a := by simp_rw [HSMul.hSMul, SMul.smul]; cases a <;> simp
   nsmul_succ n a := by
     simp_rw [HSMul.hSMul, SMul.smul]
-    cases a <;> cases n <;> simp [succ_nsmul, coe_add]
+    cases a <;> cases n <;> simp [succ_nsmul]
 
 @[simp, norm_cast] lemma coe_nsmul (a : α) (n : ℕ) : ↑(n • a) = n • (a : WithTop α) := rfl
 

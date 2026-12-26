@@ -153,7 +153,7 @@ def homOverEquiv {X : Scheme.{u}} [X.Over S] :
     ext : 2
     · simp [f.property.comp_over]
     · rw [homOfVector_appTop_coord]
-  right_inv v := by ext i; simp [-TopologicalSpace.Opens.map_top, homOfVector_appTop_coord]
+  right_inv v := by ext i; simp [-TopologicalSpace.Opens.map_top]
 
 set_option backward.isDefEq.respectTransparency.types false in
 variable (n) in

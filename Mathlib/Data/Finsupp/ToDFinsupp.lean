@@ -86,7 +86,7 @@ variable [DecidableEq ι] [Zero M]
 theorem Finsupp.toDFinsupp_single (i : ι) (m : M) :
     (Finsupp.single i m).toDFinsupp = DFinsupp.single i m := by
   ext
-  simp [Finsupp.single_apply, DFinsupp.single_apply, eq_comm]
+  simp [Finsupp.single_apply, eq_comm]
 
 variable [∀ m : M, Decidable (m ≠ 0)]
 
@@ -118,7 +118,7 @@ theorem DFinsupp.toFinsupp_support (f : Π₀ _ : ι, M) : f.toFinsupp.support =
 theorem DFinsupp.toFinsupp_single (i : ι) (m : M) :
     (DFinsupp.single i m : Π₀ _ : ι, M).toFinsupp = Finsupp.single i m := by
   ext
-  simp [Finsupp.single_apply, DFinsupp.single_apply, eq_comm]
+  simp [Finsupp.single_apply, eq_comm]
 
 @[simp]
 theorem Finsupp.toDFinsupp_toFinsupp (f : ι →₀ M) : f.toDFinsupp.toFinsupp = f :=

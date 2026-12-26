@@ -112,7 +112,7 @@ lemma fromSpecStalk_app {x : X} (hxU : x ∈ U) :
     hxU U.is_open'
   rw [← hV.fromSpecStalk_eq_fromSpecStalk hxV, IsAffineOpen.fromSpecStalk, Scheme.Hom.comp_app,
     hV.fromSpec_app_of_le _ hVU, ← X.presheaf.germ_res (homOfLE hVU) x hxV]
-  simp [Category.assoc, ← ΓSpecIso_inv_naturality_assoc]
+  simp [← ΓSpecIso_inv_naturality_assoc]
 
 lemma fromSpecStalk_appTop {x : X} :
     (X.fromSpecStalk x).appTop =

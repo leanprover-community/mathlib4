@@ -814,7 +814,7 @@ def whiskeringObj (D : Type*) [Category* D] (F : C ⥤ D) : Augmented C ⥤ Augm
         ext
         dsimp
         rw [Category.id_comp, Category.id_comp, ← F.map_comp, ← F.map_comp]
-        simp [w_app, map_comp] }
+        simp [w_app] }
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in

@@ -257,7 +257,7 @@ lemma mulHeight_comp_equiv (e : ι ≃ ι') (x : ι' → K) :
   · have hx' : x ∘ e ≠ 0 := by
       obtain ⟨i, hi⟩ : ∃ i, x i ≠ 0 := ne_iff.mp hx
       exact ne_iff.mpr ⟨e.symm i, by simp [hi]⟩
-    simp [mulHeight_eq hx, mulHeight_eq hx', comp_apply, H]
+    simp [mulHeight_eq hx, mulHeight_eq hx', H]
 
 lemma mulHeight_swap (x y : K) : mulHeight ![x, y] = mulHeight ![y, x] := by
   let e : Fin 2 ≃ Fin 2 := Equiv.swap 0 1
@@ -302,7 +302,7 @@ lemma _root_.Finsupp.logHeight_eq_log_mulHeight (x : α →₀ K) :
 
 private lemma max_eq_iSup {α : Type*} [ConditionallyCompleteLattice α] (a b : α) :
     max a b = iSup ![a, b] :=
-  eq_of_forall_ge_iff <| by simp [ciSup_le_iff, Fin.forall_fin_two]
+  eq_of_forall_ge_iff <| by simp [ciSup_le_iff]
 
 variable [Finite ι] [Finite ι']
 
@@ -892,7 +892,7 @@ lemma mulHeight₁_neg (x : K) : mulHeight₁ (-x) = mulHeight₁ x := by
 /-- The logarithmic height of `-x` is the same as that of `x`. -/
 @[simp]
 lemma logHeight₁_neg (x : K) : logHeight₁ (-x) = logHeight₁ x := by
-  simp [logHeight₁_eq_log_mulHeight₁, mulHeight₁_neg]
+  simp [logHeight₁_eq_log_mulHeight₁]
 
 /-- The multiplicative height of `x + y` is at most `2 ^ totalWeight K`
 times the product of the multiplicative heights of `x` and `y`. -/

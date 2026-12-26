@@ -88,7 +88,7 @@ theorem orthonormal_iff_ite [DecidableEq ι] {v : ι → E} :
   constructor
   · intro hv i j
     split_ifs with h
-    · simp [h, inner_self_eq_norm_sq_to_K, hv.norm_eq_one]
+    · simp [h, hv.norm_eq_one]
     · exact hv.inner_eq_zero h
   · intro h
     constructor

@@ -843,7 +843,7 @@ theorem Measurable.isLUB_of_mem {ι} [Countable ι] {f : ι → δ → X} {g g' 
     · have A : ∀ i, f' i b = f i b := fun i ↦ by simp [f', hb]
       simpa [A] using hg b hb
     · have A : ∀ i, f' i b = g' b := fun i ↦ by simp [f', hb]
-      simp [A, hg' hb, isLUB_singleton]
+      simp [A, hg' hb]
 
 theorem AEMeasurable.isLUB {ι} {μ : Measure δ} [Countable ι] {f : ι → δ → X} {g : δ → X}
     (hf : ∀ i, AEMeasurable (f i) μ) (hg : ∀ᵐ b ∂μ, IsLUB { a | ∃ i, f i b = a } (g b)) :

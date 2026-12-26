@@ -650,7 +650,7 @@ lemma posSemidef_outerKernel (f : X → V) : (outerKernel 𝕜 f).PosSemidef := 
   rw [posSemidef_iff_re_sum_kernel']
   refine ⟨?_, fun x ↦ ?_⟩
   · ext
-    simp [star_eq_adjoint, adjoint_rankOne]
+    simp [star_eq_adjoint]
   · simp [inner_smul_left, ← Finsupp.mul_sum, ← Finsupp.sum_mul,
       ← map_finsuppSum, RCLike.conj_mul, -inner_conj_symm]
 

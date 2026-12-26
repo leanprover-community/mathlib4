@@ -578,8 +578,8 @@ section Semiring
 variable [LinearOrderedAddCommMonoidWithTop R]
 
 instance : CommSemiring (MinTropical R) where
-  zero_mul := fun _ => untrop_injective (by simp [top_add])
-  mul_zero := fun _ => untrop_injective (by simp [add_top])
+  zero_mul := fun _ => untrop_injective (by simp)
+  mul_zero := fun _ => untrop_injective (by simp)
 
 @[simp]
 theorem succ_nsmul {R} [LinearOrder R] [OrderTop R] (x : MinTropical R) (n : ℕ) :
@@ -594,7 +594,7 @@ theorem succ_nsmul {R} [LinearOrder R] [OrderTop R] (x : MinTropical R) (n : ℕ
 --   a + b = 1 ↔ a = 1 ∨ b = 1 := sorry
 theorem mul_eq_zero_iff {R : Type*} [AddCommMonoid R]
     {a b : MinTropical (WithTop R)} : a * b = 0 ↔ a = 0 ∨ b = 0 := by
-  simp [← untrop_inj_iff, WithTop.add_eq_top]
+  simp [← untrop_inj_iff]
 
 instance {R : Type*} [AddCommMonoid R] :
     NoZeroDivisors (MinTropical (WithTop R)) :=

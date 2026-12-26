@@ -248,7 +248,7 @@ theorem nullHomotopicMap_comp (hom : ∀ i j, C.X i ⟶ D.X j) (g : D ⟶ E) :
     nullHomotopicMap hom ≫ g = nullHomotopicMap fun i j => hom i j ≫ g.f j := by
   ext n
   dsimp [nullHomotopicMap, fromNext, toPrev, AddMonoidHom.mk'_apply]
-  simp [Preadditive.add_comp, assoc, g.comm]
+  simp [g.comm]
 
 /-- Compatibility of `nullHomotopicMap'` with the postcomposition by a morphism
 of complexes. -/
@@ -409,7 +409,7 @@ theorem nullHomotopicMap'_f_eq_zero {k₀ : ι} (hk₀ : ∀ l : ι, ¬c.Rel k�
 lemma sub_eq_nullHomotopicMap (h : Homotopy f g) :
     f - g = nullHomotopicMap h.hom := by
   ext
-  simp [nullHomotopicMap, HomologicalComplex.sub_f_apply, h.comm]
+  simp [nullHomotopicMap, h.comm]
 
 lemma eq_add_nullHomotopicMap (h : Homotopy f g) :
     f = g + nullHomotopicMap h.hom := by

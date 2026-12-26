@@ -53,7 +53,7 @@ theorem natDegree_det_X_add_C_le (A B : Matrix n n α) :
       (natDegree_prod_le (Finset.univ : Finset n) fun i : n =>
         (X • A.map C + B.map C : Matrix n n α[X]) (g i) i)
     _ ≤ Finset.univ.card • 1 := (Finset.sum_le_card_nsmul _ _ 1 fun (i : n) _ => ?_)
-    _ ≤ Fintype.card n := by simp [mul_one, Finset.card_univ]
+    _ ≤ Fintype.card n := by simp
   dsimp only [Matrix.add_apply, Matrix.smul_apply, map_apply, smul_eq_mul]
   compute_degree
 

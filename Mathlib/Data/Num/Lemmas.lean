@@ -826,13 +826,13 @@ theorem castNum_shiftRight (m : Num) (n : Nat) : ↑(m >>> n) = (m : ℕ) >>> (n
     change Nat.shiftRight m n = Nat.shiftRight (m + m + 1) (n + 1)
     rw [add_comm n 1, @Nat.shiftRight_eq _ (1 + n), Nat.shiftRight_add]
     apply congr_arg fun x => Nat.shiftRight x n
-    simp [-add_assoc, Nat.shiftRight_succ, Nat.shiftRight_zero, ← Nat.div2_val, hdiv2]
+    simp [-add_assoc, Nat.shiftRight_succ, ← Nat.div2_val, hdiv2]
   · trans
     · apply IH
     change Nat.shiftRight m n = Nat.shiftRight (m + m) (n + 1)
     rw [add_comm n 1, @Nat.shiftRight_eq _ (1 + n), Nat.shiftRight_add]
     apply congr_arg fun x => Nat.shiftRight x n
-    simp [-add_assoc, Nat.shiftRight_succ, Nat.shiftRight_zero, ← Nat.div2_val, hdiv2]
+    simp [-add_assoc, Nat.shiftRight_succ, ← Nat.div2_val, hdiv2]
 
 @[simp]
 theorem castNum_testBit (m n) : testBit m n = Nat.testBit m n := by

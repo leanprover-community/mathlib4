@@ -231,7 +231,7 @@ theorem even_torsionOrder :
   suffices orderOf (⟨-1, neg_one_mem_torsion⟩ : torsion K) = 2 by
     rw [even_iff_two_dvd, ← this]
     apply orderOf_dvd_natCard
-  simp [← Subgroup.orderOf_coe, ringChar.eq_zero]
+  simp [← Subgroup.orderOf_coe]
 
 section nrRealPlaces_pos
 

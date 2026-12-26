@@ -41,7 +41,7 @@ theorem cos_arg {x : ℂ} (hx : x ≠ 0) : Real.cos (arg x) = x.re / ‖x‖ := 
   split_ifs with h₁ h₂
   · rw [Real.cos_arcsin]
     field_simp
-    simp [Real.sqrt_sq, (norm_pos_iff.mpr hx).le, *]
+    simp [(norm_pos_iff.mpr hx).le, *]
     field
   · rw [Real.cos_add_pi, Real.cos_arcsin]
     field_simp
@@ -252,7 +252,7 @@ theorem arg_eq_arg_iff {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
   rw [← ofReal_div, arg_ofReal_mul]
   exact div_pos (norm_pos_iff.mpr hy) (norm_pos_iff.mpr hx)
 
-@[simp] lemma arg_one : arg 1 = 0 := by simp [arg, zero_le_one]
+@[simp] lemma arg_one : arg 1 = 0 := by simp [arg]
 
 /-- This holds true for all `x : ℂ` because of the junk values `0 / 0 = 0` and `arg 0 = 0`. -/
 @[simp] lemma arg_div_self (x : ℂ) : arg (x / x) = 0 := by
@@ -287,7 +287,7 @@ lemma ofNat_arg {n : ℕ} [n.AtLeastTwo] : arg ofNat(n) = 0 :=
 theorem arg_eq_zero_iff {z : ℂ} : arg z = 0 ↔ 0 ≤ z.re ∧ z.im = 0 := by
   refine ⟨fun h => ?_, ?_⟩
   · rw [← norm_mul_cos_add_sin_mul_I z, h]
-    simp [norm_nonneg]
+    simp
   · obtain ⟨x, y⟩ := z
     rintro ⟨h, rfl : y = 0⟩
     exact arg_ofReal_of_nonneg h
@@ -328,7 +328,7 @@ theorem arg_eq_pi_div_two_iff {z : ℂ} : arg z = π / 2 ↔ z.re = 0 ∧ 0 < z.
     rw [← arg_I, ← arg_ofReal_mul hy I, ofReal_mul', I_re, I_im, mul_zero, mul_one]
 
 theorem arg_eq_neg_pi_div_two_iff {z : ℂ} : arg z = -(π / 2) ↔ z.re = 0 ∧ z.im < 0 := by
-  by_cases h₀ : z = 0; · simp [h₀, Real.pi_ne_zero]
+  by_cases h₀ : z = 0; · simp [h₀]
   constructor
   · intro h
     rw [← norm_mul_cos_add_sin_mul_I z, h]
@@ -481,9 +481,9 @@ theorem arg_neg_eq_arg_sub_pi_iff {x : ℂ} :
     rcases lt_trichotomy x.re 0 with (hr | hr | hr)
     · rw [arg_ofReal_of_neg hr, ← ofReal_neg, arg_ofReal_of_nonneg (Left.neg_pos_iff.2 hr).le]
       simp [hr]
-    · simp [hr, Real.pi_ne_zero]
+    · simp [hr]
     · rw [arg_ofReal_of_nonneg hr.le, ← ofReal_neg, arg_ofReal_of_neg (Left.neg_neg_iff.2 hr)]
-      simp [hr.not_gt, ← add_eq_zero_iff_eq_neg, Real.pi_ne_zero]
+      simp [hr.not_gt, ← add_eq_zero_iff_eq_neg]
   · simp [hi, arg_neg_eq_arg_sub_pi_of_im_pos]
 
 theorem arg_neg_eq_arg_add_pi_iff {x : ℂ} :
@@ -493,7 +493,7 @@ theorem arg_neg_eq_arg_add_pi_iff {x : ℂ} :
   · rw [(ext rfl hi : x = x.re)]
     rcases lt_trichotomy x.re 0 with (hr | hr | hr)
     · rw [arg_ofReal_of_neg hr, ← ofReal_neg, arg_ofReal_of_nonneg (Left.neg_pos_iff.2 hr).le]
-      simp [hr.not_gt, ← two_mul, Real.pi_ne_zero]
+      simp [hr.not_gt, ← two_mul]
     · simp [hr, Real.pi_ne_zero.symm]
     · rw [arg_ofReal_of_nonneg hr.le, ← ofReal_neg, arg_ofReal_of_neg (Left.neg_neg_iff.2 hr)]
       simp [hr]

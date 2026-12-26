@@ -471,7 +471,7 @@ theorem LFunction_eq_zero_iff_of_re_nonpos (hχ : χ.IsPrimitive) {s : ℂ} (hs 
   by_cases hχs : χ = 1 ∧ s = 0
   · rw [hχs.1, hχs.2, ← changeLevel_one (d := 1), LFunction_changeLevel,
       gammaFactor_eq_zero_iff_of_even] <;>
-      simp [LFunction_modOne_eq, riemannZeta_zero, this]
+      simp [riemannZeta_zero, this]
   have : s ≠ 0 ∨ N ≠ 1 := by contrapose! hχs; simp_all [level_one']
   suffices completedLFunction χ (1 - (1 - s)) ≠ 0 by grind [LFunction_eq_completed_div_gammaFactor]
   rw [hχ.completedLFunction_one_sub]

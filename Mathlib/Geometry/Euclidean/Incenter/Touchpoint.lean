@@ -485,7 +485,7 @@ lemma affineSpan_pair_eq_orthRadius [Fact (Module.finrank ℝ V = 2)] (signs : F
       (t.exsphere signs).orthRadius (t.touchpoint signs i₁) := by
   convert (t.excenterExists signs).affineSpan_faceOpposite_eq_orthRadius i₁
   have hc : {i₁}ᶜ = ({i₂, i₃} : Set (Fin 3)) := by grind
-  simp [Simplex.range_faceOpposite_points, hc]
+  simp [hc]
 
 lemma affineSpan_pair_eq_orthRadius_insphere [Fact (Module.finrank ℝ V = 2)]
     {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃) (h₂₃ : i₂ ≠ i₃) :
@@ -499,7 +499,7 @@ lemma affineSpan_pair_mem_tangentSet [Fact (Module.finrank ℝ V = 2)] (signs : 
   obtain ⟨i', hc⟩ : ∃ i' : Fin 3, {i'}ᶜ = ({i, j} : Finset (Fin 3)) := by decide +revert
   simp only [← Finset.coe_inj, Finset.coe_compl, Finset.coe_singleton, Finset.coe_insert] at hc
   convert (t.excenterExists signs).affineSpan_faceOpposite_mem_tangentSet i'
-  simp [Simplex.range_faceOpposite_points, hc, Set.image_insert_eq]
+  simp [hc]
 
 /-- A side line of a triangle lies in the tangent set of the incircle. -/
 lemma affineSpan_pair_mem_tangentSet_insphere [Fact (Module.finrank ℝ V = 2)]
@@ -515,7 +515,7 @@ lemma affineSpan_pair_mem_tangentsFrom [Fact (Module.finrank ℝ V = 2)] (signs 
     decide +revert
   simp only [← Finset.coe_inj, Finset.coe_compl, Finset.coe_singleton, Finset.coe_insert] at hc
   convert (t.excenterExists signs).affineSpan_faceOpposite_mem_tangentsFrom hi'i
-  simp [Simplex.range_faceOpposite_points, hc, Set.image_insert_eq]
+  simp [hc]
 
 /-- A side line of a triangle is a tangent to the incircle from a vertex. -/
 lemma affineSpan_pair_mem_tangentsFrom_insphere [Fact (Module.finrank ℝ V = 2)]

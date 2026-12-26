@@ -579,11 +579,11 @@ theorem prodComparison_snd : prodComparison F A B ≫ snd _ _ = F.map (snd A B) 
 
 @[reassoc (attr := simp)]
 theorem inv_prodComparison_map_fst [IsIso (prodComparison F A B)] :
-    inv (prodComparison F A B) ≫ F.map (fst _ _) = fst _ _ := by simp [IsIso.inv_comp_eq]
+    inv (prodComparison F A B) ≫ F.map (fst _ _) = fst _ _ := by simp
 
 @[reassoc (attr := simp)]
 theorem inv_prodComparison_map_snd [IsIso (prodComparison F A B)] :
-    inv (prodComparison F A B) ≫ F.map (snd _ _) = snd _ _ := by simp [IsIso.inv_comp_eq]
+    inv (prodComparison F A B) ≫ F.map (snd _ _) = snd _ _ := by simp
 
 variable {A B} {A' B' : C}
 

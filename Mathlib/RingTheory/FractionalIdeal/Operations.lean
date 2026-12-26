@@ -263,7 +263,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem canonicalEquiv_coeIdeal (I : Ideal R) : canonicalEquiv S P P' I = I := by
   ext
-  simp [IsLocalization.map_eq]
+  simp
 
 @[simp]
 theorem canonicalEquiv_self : canonicalEquiv S P P = RingEquiv.refl _ := by

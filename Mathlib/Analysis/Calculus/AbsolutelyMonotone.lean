@@ -113,7 +113,7 @@ theorem smul {c : ℝ} (hf : AbsolutelyMonotoneOn f s) (hc : 0 ≤ c) :
   obtain ⟨p, hp, hp_nn⟩ := hf
   -- Witness: post-composition by the CLM `y ↦ c * y`.
   set T : ℝ →L[ℝ] ℝ := c • ContinuousLinearMap.id ℝ ℝ with hT
-  have hcomp : (T ∘ f) = c • f := by ext x; simp [hT, smul_eq_mul]
+  have hcomp : (T ∘ f) = c • f := by ext x; simp [hT]
   refine ⟨_, hcomp ▸ hp.continuousLinearMap_comp T, fun n x hx => ?_⟩
   simp only [ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply, hT,
     smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]

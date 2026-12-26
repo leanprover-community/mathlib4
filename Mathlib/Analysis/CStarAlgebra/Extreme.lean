@@ -131,7 +131,7 @@ private theorem eq_zero_of_mem_extremePoints_unitClosedBall ⦃x : A⦄
     simp [sq, ← CStarRing.norm_star_mul_self, sub_mul, mul_sub, hax, hxa, ← hp, hmax]
   rw [mem_extremePoints_iff_left] at hx
   exact add_eq_left.mp <| @hx.2 (x + a) (by simpa) (x - a) (by simpa)
-    ⟨2⁻¹, 2⁻¹, by simp [smul_add, smul_sub, ← add_smul, ← one_div]⟩
+    ⟨2⁻¹, 2⁻¹, by simp [smul_sub, ← add_smul, ← one_div]⟩
 
 open Filter Topology in
 private theorem CStarAlgebra.right_identity_of_forall_eq_zero ⦃x : A⦄
@@ -376,7 +376,7 @@ theorem mem_extremePoints_selfAdjoint_inter_unitClosedBall_iff_isSelfAdjoint_and
         hx.norm_le, max_self]
     · grw [(he.1.1.isStarOrtho_iff_mul_eq_zero hx.isSelfAdjoint).mpr this |>.norm_sub, he.1.2,
         hx.norm_le, max_self]
-    simp [← one_div, smul_add, smul_sub, ← two_smul ℝ, smul_smul, mul_one_div_cancel]
+    simp [← one_div, smul_sub, ← two_smul ℝ, smul_smul, mul_one_div_cancel]
   · refine inter_extremePoints_subset_extremePoints_of_subset inter_subset_right
       ⟨⟨he.1, ?_⟩, by simpa using unitary_subset_extremePoints_unitClosedBall _ he.2⟩
     nontriviality A

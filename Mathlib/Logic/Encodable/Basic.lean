@@ -90,7 +90,7 @@ def decidableEqOfEncodable (α) [Encodable α] : DecidableEq α
 def ofLeftInjection [Encodable α] (f : β → α) (finv : α → Option β)
     (linv : ∀ b, finv (f b) = some b) : Encodable β :=
   ⟨fun b => encode (f b), fun n => (decode n).bind finv, fun b => by
-    simp [Encodable.encodek, linv]⟩
+    simp [linv]⟩
 
 /-- If `α` is encodable and `f : β → α` is invertible, then `β` is encodable as well. -/
 @[instance_reducible]
@@ -145,7 +145,7 @@ theorem decode_unit_succ (n) : decode (succ n) = (none : Option PUnit) :=
 instance _root_.Option.encodable {α : Type*} [h : Encodable α] : Encodable (Option α) :=
   ⟨fun o => Option.casesOn o Nat.zero fun a => succ (encode a), fun n =>
     Nat.casesOn n (some none) fun m => (decode m).map some, fun o => by
-    cases o <;> simp [encodek]⟩
+    cases o <;> simp⟩
 
 @[simp]
 theorem encode_none [Encodable α] : encode (@none α) = 0 :=
@@ -239,7 +239,7 @@ def decodeSum (n : ℕ) : Option (α ⊕ β) :=
 
 /-- If `α` and `β` are encodable, then so is their sum. -/
 instance _root_.Sum.encodable : Encodable (α ⊕ β) :=
-  ⟨encodeSum, decodeSum, fun s => by cases s <;> simp [encodeSum, div2_val, decodeSum, encodek]⟩
+  ⟨encodeSum, decodeSum, fun s => by cases s <;> simp [encodeSum, div2_val, decodeSum]⟩
 
 @[simp]
 theorem encode_inl (a : α) : @encode (α ⊕ β) _ (Sum.inl a) = 2 * (encode a) :=
@@ -303,7 +303,7 @@ def decodeSigma (n : ℕ) : Option (Sigma γ) :=
 
 instance _root_.Sigma.encodable : Encodable (Sigma γ) :=
   ⟨encodeSigma, decodeSigma, fun ⟨a, b⟩ => by
-    simp [encodeSigma, decodeSigma, unpair_pair, encodek]⟩
+    simp [encodeSigma, decodeSigma]⟩
 
 @[simp]
 theorem decode_sigma_val (n : ℕ) :
@@ -355,7 +355,7 @@ def decodeSubtype (v : ℕ) : Option { a : α // P a } :=
 
 /-- A decidable subtype of an encodable type is encodable. -/
 instance _root_.Subtype.encodable : Encodable { a : α // P a } :=
-  ⟨encodeSubtype, decodeSubtype, fun ⟨v, h⟩ => by simp [encodeSubtype, decodeSubtype, encodek, h]⟩
+  ⟨encodeSubtype, decodeSubtype, fun ⟨v, h⟩ => by simp [encodeSubtype, decodeSubtype, h]⟩
 
 theorem Subtype.encode_eq (a : Subtype P) : encode a = encode a.val := by cases a; rfl
 
@@ -446,7 +446,7 @@ theorem down_up {a : ULower α} : down a.up = a :=
 
 @[simp]
 theorem up_down {a : α} : (down a).up = a := by
-  simp [up, down, Equiv.symm_apply_apply]
+  simp [up, down]
 
 @[simp]
 theorem up_eq_up {a b : ULower α} : a.up = b.up ↔ a = b :=
@@ -492,7 +492,7 @@ variable {p}
 private def chooseX (h : ∃ x, p x) : { a : α // p a } :=
   have : ∃ n, good p (decode n) :=
     let ⟨w, pw⟩ := h
-    ⟨encode w, by simp [good, encodek, pw]⟩
+    ⟨encode w, by simp [good, pw]⟩
   match (motive := ∀ o, good p o → { a // p a }) _, Nat.find_spec this with
   | some a, h => ⟨a, h⟩
 

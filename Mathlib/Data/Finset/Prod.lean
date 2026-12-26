@@ -77,18 +77,18 @@ def _root_.Equiv.Finset.prod (s : Finset α) (t : Finset β) : ↥(s ×ˢ t) ≃
   right_inv _ := rfl
 
 theorem subset_product_image_fst [DecidableEq α] : (s ×ˢ t).image Prod.fst ⊆ s := fun i => by
-  simp +contextual [mem_image]
+  simp +contextual
 
 theorem subset_product_image_snd [DecidableEq β] : (s ×ˢ t).image Prod.snd ⊆ t := fun i => by
-  simp +contextual [mem_image]
+  simp +contextual
 
 theorem product_image_fst [DecidableEq α] (ht : t.Nonempty) : (s ×ˢ t).image Prod.fst = s := by
   ext i
-  simp [mem_image, ht.exists_mem]
+  simp [ht.exists_mem]
 
 theorem product_image_snd [DecidableEq β] (ht : s.Nonempty) : (s ×ˢ t).image Prod.snd = t := by
   ext i
-  simp [mem_image, ht.exists_mem]
+  simp [ht.exists_mem]
 
 theorem subset_product [DecidableEq α] [DecidableEq β] {s : Finset (α × β)} :
     s ⊆ s.image Prod.fst ×ˢ s.image Prod.snd := by grind

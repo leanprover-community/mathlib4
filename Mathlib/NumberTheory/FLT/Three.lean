@@ -348,7 +348,7 @@ lemma ex_cube_add_cube_eq_and_isCoprime_and_not_dvd_and_dvd :
   rcases lambda_sq_dvd_or_dvd_or_dvd S' with h | h | h
   · exact ⟨S'.a, S'.b, S'.H, S'.coprime, S'.ha, S'.hb, h⟩
   · refine ⟨S'.a, η * S'.b, ?_, ?_, S'.ha, fun ⟨x, hx⟩ ↦ S'.hb ⟨η ^ 2 * x, ?_⟩, h⟩
-    · simp [mul_pow, hζ.toInteger_cube_eq_one, one_mul, S'.H]
+    · simp [mul_pow, hζ.toInteger_cube_eq_one, S'.H]
     · refine (isCoprime_mul_unit_left_right (Units.isUnit η) _ _).2 S'.coprime
     · rw [mul_comm _ x, ← mul_assoc, ← hx, mul_comm _ S'.b, mul_assoc, ← pow_succ', coe_eta,
         hζ.toInteger_cube_eq_one, mul_one]

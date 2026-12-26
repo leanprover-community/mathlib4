@@ -142,7 +142,7 @@ noncomputable instance : CStarModule A C⋆ᵐᵒᵈ(A, E × F) where
     · refine inner_self.mp <| le_antisymm ?_ (inner_self_nonneg (A := A))
       exact le_add_of_nonneg_left CStarModule.inner_self_nonneg |>.trans_eq h
   inner_smul_right := by simp [mul_add]
-  inner_smul_right_complex := by simp [smul_add]
+  inner_smul_right_complex := by simp
   star_inner x y := by simp
   norm_eq_sqrt_norm_inner_self {x} := by with_reducible_and_instances rfl
 
@@ -365,7 +365,7 @@ noncomputable scoped instance instCStarModuleComplex : CStarModule ℂ E where
     exact inner_self_nonneg
   inner_self := by simp
   inner_smul_right := by simp [_root_.inner_smul_right]
-  inner_smul_right_complex := by simp [_root_.inner_smul_right, smul_eq_mul]
+  inner_smul_right_complex := by simp [_root_.inner_smul_right]
   star_inner _ _ := by simp
   norm_eq_sqrt_norm_inner_self {x} := by
     simpa only [← inner_self_re_eq_norm] using norm_eq_sqrt_re_inner x

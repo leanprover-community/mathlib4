@@ -243,7 +243,7 @@ theorem degree_pos_of_eval₂_root {p : R[X]} (hp : p ≠ 0) (f : R →+* S) {z 
 theorem coe_lt_degree {p : R[X]} {n : ℕ} : (n : WithBot ℕ) < degree p ↔ n < natDegree p := by
   by_cases h : p = 0
   · simp [h]
-  simp [degree_eq_natDegree h, Nat.cast_lt]
+  simp [degree_eq_natDegree h]
 
 @[simp]
 theorem degree_map_eq_iff {f : R →+* S} {p : Polynomial R} :

@@ -55,7 +55,7 @@ lemma mem_of_mem_nsmul {a : α} {s : Multiset α} {n : ℕ} (h : a ∈ n • s) 
 lemma mem_nsmul {a : α} {s : Multiset α} {n : ℕ} : a ∈ n • s ↔ n ≠ 0 ∧ a ∈ s := by
   refine ⟨fun ha ↦ ⟨?_, mem_of_mem_nsmul ha⟩, fun h ↦ ?_⟩
   · rintro rfl
-    simp [zero_nsmul] at ha
+    simp at ha
   obtain ⟨n, rfl⟩ := exists_eq_succ_of_ne_zero h.1
   rw [succ_nsmul, mem_add]
   exact Or.inr h.2
@@ -149,7 +149,7 @@ lemma filter_nsmul (s : Multiset α) (n : ℕ) : filter p (n • s) = n • filt
 
 @[simp]
 lemma countP_nsmul (s) (n : ℕ) : countP p (n • s) = n * countP p s := by
-  induction n <;> simp [*, succ_nsmul, succ_mul, zero_nsmul]
+  induction n <;> simp [*, succ_nsmul, succ_mul]
 
 /-- `countP p`, the number of elements of a multiset satisfying `p`, promoted to an
 `AddMonoidHom`. -/
@@ -183,7 +183,7 @@ lemma coe_countAddMonoidHom (a : α) : (countAddMonoidHom a : Multiset α → �
 
 @[simp]
 lemma count_nsmul (a : α) (n s) : count a (n • s) = n * count a s := by
-  induction n <;> simp [*, succ_nsmul, succ_mul, zero_nsmul]
+  induction n <;> simp [*, succ_nsmul, succ_mul]
 
 end
 

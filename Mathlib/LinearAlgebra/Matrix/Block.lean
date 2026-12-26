@@ -82,7 +82,7 @@ theorem isIndecomposable_submatrix_equiv_iff {e : n ≃ m} :
     (M.submatrix e e).IsIndecomposable ↔ M.IsIndecomposable := by
   refine ⟨fun h i j A B D f hf ↦ h i j A B D (f.trans e.symm) ?_,
     fun h i j A B D f hf ↦ h i j A B D (f.trans e) ?_⟩
-  · simp [hf, submatrix_submatrix, Function.comp_def]
+  · simp [hf, Function.comp_def]
   · simpa using congr(submatrix $hf e.symm e.symm)
 
 @[simp]

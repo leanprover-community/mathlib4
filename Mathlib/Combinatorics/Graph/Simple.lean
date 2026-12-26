@@ -113,7 +113,7 @@ lemma toSimpleGraph_mono (h : G ≤s H) : G.toSimpleGraph ≤ h.vertexSet_eq ▸
     obtain ⟨hle, h⟩ := h
     simp only at h
     subst GV
-    simp [toSimpleGraph_adj, hne, hadj.mono hle]
+    simp [hne, hadj.mono hle]
 
 /-- Construct a graph from a simple graph. It has every element of the vertex type as a vertex. -/
 @[expose, simps (attr := grind =)]

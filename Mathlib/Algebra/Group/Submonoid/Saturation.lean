@@ -163,7 +163,7 @@ instance : InfSet (SaturatedSubmonoid M) where
     one_mem' := Set.mem_iInter₂.mpr fun _ _ ↦ one_mem _
     mulSaturated := by
       convert Submonoid.MulSaturated.sInf (f := toSubmonoid '' f) (by simp)
-      ext; simp [Submonoid.mem_sInf] }
+      ext; simp }
 
 @[to_additive]
 theorem mem_sInf {f : Set (SaturatedSubmonoid M)} {x : M} : x ∈ sInf f ↔ ∀ s ∈ f, x ∈ s :=

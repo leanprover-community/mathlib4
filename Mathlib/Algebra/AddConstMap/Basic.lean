@@ -473,7 +473,7 @@ but we don't do this at the moment because we don't need this.
 @[simps -fullyApplied]
 def smul [DistribSMul K H] (c : K) (f : G →+c[a, b] H) : G →+c[a, c • b] H where
   toFun := c • ⇑f
-  map_add_const' x := by simp [smul_add]
+  map_add_const' x := by simp
 
 end AddZeroClass
 

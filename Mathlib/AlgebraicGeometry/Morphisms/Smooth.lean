@@ -92,7 +92,7 @@ lemma Smooth.iff_forall_exists_isStandardSmooth (f : X ⟶ Y) :
     rw [RingHom.smooth_iff_locally_isStandardSmooth]
   rw [← smooth_apply, HasRingHomProperty.iff_exists_appLE_locally (P := smooth)]
   · congr!
-    simp [Subtype.exists]
+    simp
     grind [Scheme.affineOpens]
   · exact isStandardSmooth_stableUnderCompositionWithLocalizationAway.left
   · exact isStandardSmooth_respectsIso
@@ -160,7 +160,7 @@ instance : HasRingHomProperty (smoothOfRelativeDimension n)
   · intro X Y f
     rw [smoothOfRelativeDimension_apply, smoothOfRelativeDimension_iff]
     congr!
-    simp [Subtype.exists]
+    simp
     grind [Scheme.affineOpens]
 
 /-- Smooth of relative dimension `n` is stable under base change. -/

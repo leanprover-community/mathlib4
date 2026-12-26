@@ -192,7 +192,7 @@ lemma coe_toRingHom (φ : characterSpace 𝕜 A) : ⇑(toRingHom φ) = φ := rfl
 theorem ext_ker {φ ψ : characterSpace 𝕜 A} (h : (toRingHom φ).ker = (toRingHom ψ).ker) : φ = ψ := by
   ext x
   have : x - algebraMap 𝕜 A (ψ x) ∈ (toRingHom φ).ker := by
-    simp [h, RingHom.mem_ker, map_sub, AlgHomClass.commutes]
+    simp [h, AlgHomClass.commutes]
   simpa [RingHom.mem_ker, map_sub, AlgHomClass.commutes, sub_eq_zero] using this
 
 end Ring

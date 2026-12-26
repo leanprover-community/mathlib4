@@ -484,7 +484,7 @@ lemma comap_sup_of_injective {f : M →ₛₗ[σ₁₂] M₂} [RingHomSurjective
     comap f (p ⊔ q) = comap f p ⊔ comap f q := by
   apply map_injective_of_injective hf
   rw [map_sup, map_comap_eq_self, map_comap_eq_self hp, map_comap_eq_self hq]
-  simp [sup_le_iff, hp, hq]
+  simp [hp, hq]
 
 end AddCommMonoid
 

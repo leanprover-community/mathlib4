@@ -270,7 +270,7 @@ lemma δAux_toAlgHom (f : Hom Q Q') (x) :
       (Q.cotangentSpaceBasis.repr ((1 : T) ⊗ₜ[Q.Ring] D S Q.Ring x :)) := by
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
   induction x using MvPolynomial.induction_on with
-  | C s => simp [MvPolynomial.algebraMap_eq, δAux_C]
+  | C s => simp [δAux_C]
   | add x₁ x₂ hx₁ hx₂ =>
     simp only [map_add, hx₁, hx₂, tmul_add]
     rw [add_add_add_comm]

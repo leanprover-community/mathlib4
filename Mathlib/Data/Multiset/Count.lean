@@ -90,10 +90,10 @@ theorem countP_pos {s} : 0 < countP p s ↔ ∃ a ∈ s, p a :=
   Quot.inductionOn s fun _l => by simp
 
 theorem countP_eq_zero {s} : countP p s = 0 ↔ ∀ a ∈ s, ¬p a :=
-  Quot.inductionOn s fun _l => by simp [List.countP_eq_zero]
+  Quot.inductionOn s fun _l => by simp
 
 theorem countP_eq_card {s} : countP p s = card s ↔ ∀ a ∈ s, p a :=
-  Quot.inductionOn s fun _l => by simp [List.countP_eq_length]
+  Quot.inductionOn s fun _l => by simp
 
 theorem countP_pos_of_mem {s a} (h : a ∈ s) (pa : p a) : 0 < countP p s :=
   countP_pos.2 ⟨_, h, pa⟩

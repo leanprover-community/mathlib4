@@ -75,7 +75,7 @@ lemma indToCoindAux_mul_fst (g₁ g₂ : G) (a : A) (s : S) :
      indToCoindAux A (s * g₁) (A.ρ s a) g₂ = indToCoindAux A g₁ a g₂ := by
   rcases em ((QuotientGroup.rightRel S).r g₂ g₁) with ⟨s₁, rfl⟩ | h
   · simp only [indToCoindAux, LinearMap.pi_apply]
-    rw [dite_eq_left ⟨s₁ * s⁻¹, by simp [S.toSubmonoid.smul_def, smul_eq_mul, mul_assoc]⟩,
+    rw [dite_eq_left ⟨s₁ * s⁻¹, by simp [S.toSubmonoid.smul_def, mul_assoc]⟩,
       dite_eq_left ⟨s₁, rfl⟩, ← mul_apply_eq_comp, ← map_mul]
     congr
     simp [Subtype.ext_iff, S.toSubmonoid.smul_def, mul_assoc]

@@ -340,7 +340,7 @@ instance instSMulCommClass [SMul S R] [SMul T R] [SMul S M] [SMul T M]
 instance instIsCentralScalar [SMul S R] [SMul Sᵐᵒᵖ R] [SMul S M] [SMul Sᵐᵒᵖ M]
     [IsScalarTower S R M] [IsScalarTower Sᵐᵒᵖ R M] [IsCentralScalar S M] :
     IsCentralScalar S (AdicCompletion I M) where
-  op_smul_eq_smul s f := by ext; simp [val_smul, op_smul_eq_smul]
+  op_smul_eq_smul s f := by ext; simp [val_smul]
 
 /-- The canonical inclusion from the completion to the product. -/
 @[simps]

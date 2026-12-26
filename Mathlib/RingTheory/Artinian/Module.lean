@@ -530,7 +530,7 @@ lemma isField_of_isDomain [IsDomain R] : IsField R := by
   replace hy : x ^ n * (x * y - 1) = 0 := by
     rw [mul_sub, sub_eq_zero]
     convert hy using 1
-    simp [Nat.succ_eq_add_one, pow_add, mul_assoc]
+    simp [pow_add, mul_assoc]
   rw [mul_eq_zero, sub_eq_zero] at hy
   exact ⟨_, hy.resolve_left <| pow_ne_zero _ hx⟩
 
@@ -576,7 +576,7 @@ theorem nilradical_pow_eq_iInf (n : ℕ) :
   simp only [Finset.mem_coe]
   rw [← Ideal.prod_eq_iInf_of_pairwise_isCoprime fun I _ _ _ ↦ .pow ∘ I.isCoprime_of_ne,
     Finset.prod_pow, Ideal.prod_eq_iInf_of_pairwise_isCoprime fun I _ _ _ ↦ I.isCoprime_of_ne]
-  simp [Finset.mem_univ, iInf, IsArtinianRing.primeSpectrum_asIdeal_range_eq]
+  simp [iInf, IsArtinianRing.primeSpectrum_asIdeal_range_eq]
 
 theorem nilradical_eq_iInf : nilradical R = iInf MaximalSpectrum.asIdeal := by
   simpa using nilradical_pow_eq_iInf R 1

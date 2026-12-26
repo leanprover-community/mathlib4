@@ -702,7 +702,7 @@ def ofValuation
     apply le_of_mul_le_mul_right h
     simpa [pos_iff_ne_zero] using h0
   not_vle_one_zero := by simp
-  vle_mul_comm := by simp [map_mul, mul_comm]
+  vle_mul_comm := by simp [mul_comm]
 
 instance _root_.Valuation.Compatible.ofValuation
     {S Γ : Type*} [Ring S]

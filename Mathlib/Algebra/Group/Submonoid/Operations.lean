@@ -331,7 +331,7 @@ variable {ι : Type*} {f : F}
 /-- `map f` and `comap f` form a `GaloisCoinsertion` when `f` is injective. -/
 @[to_additive /-- `map f` and `comap f` form a `GaloisCoinsertion` when `f` is injective. -/]
 def gciMapComap (hf : Function.Injective f) : GaloisCoinsertion (map f) (comap f) :=
-  (gc_map_comap f).toGaloisCoinsertion fun S x => by simp [mem_comap, mem_map, hf.eq_iff]
+  (gc_map_comap f).toGaloisCoinsertion fun S x => by simp [hf.eq_iff]
 
 variable (hf : Function.Injective f)
 include hf
@@ -861,7 +861,7 @@ theorem mrangeRestrict_mker (f : M →* N) : mker (mrangeRestrict f) = mker f :=
 @[to_additive (attr := simp)]
 theorem mker_one : mker (1 : M →* N) = ⊤ := by
   ext
-  simp [mem_mker]
+  simp
 
 @[to_additive prod_map_comap_prod']
 theorem prod_map_comap_prod' {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N']
@@ -877,12 +877,12 @@ theorem mker_prod_map {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N'
 @[to_additive (attr := simp)]
 theorem mker_inl : mker (inl M N) = ⊥ := by
   ext x
-  simp [mem_mker]
+  simp
 
 @[to_additive (attr := simp)]
 theorem mker_inr : mker (inr M N) = ⊥ := by
   ext x
-  simp [mem_mker]
+  simp
 
 @[to_additive (attr := simp)]
 lemma mker_fst : mker (fst M N) = .prod ⊥ ⊤ := SetLike.ext fun _ => (iff_of_eq (and_true _)).symm

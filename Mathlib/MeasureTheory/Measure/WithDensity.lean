@@ -153,7 +153,7 @@ theorem le_withDensity_smul (r : ℝ≥0∞) (f : α → ℝ≥0∞) :
 theorem withDensity_smul₀ (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) :
     μ.withDensity (r • f) = r • μ.withDensity f := by
   ext s hs
-  simp [hs, smul_eq_mul, lintegral_const_mul'' _ hf.restrict]
+  simp [hs, lintegral_const_mul'' _ hf.restrict]
 
 theorem withDensity_smul (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : Measurable f) :
     μ.withDensity (r • f) = r • μ.withDensity f :=
@@ -169,7 +169,7 @@ theorem withDensity_smul' (r : ℝ≥0∞) (f : α → ℝ≥0∞) (hr : r ≠ �
 theorem withDensity_smul_measure (r : ℝ≥0∞) (f : α → ℝ≥0∞) :
     (r • μ).withDensity f = r • μ.withDensity f := by
   ext s hs
-  simp [withDensity_apply, hs]
+  simp [hs]
 
 theorem isFiniteMeasure_withDensity {f : α → ℝ≥0∞} (hf : ∫⁻ a, f a ∂μ ≠ ∞) :
     IsFiniteMeasure (μ.withDensity f) :=

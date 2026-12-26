@@ -223,7 +223,7 @@ theorem isMin_iff_forall_not_lt : IsMin a ↔ ∀ b, ¬b < a :=
 
 @[to_dual (attr := simp)]
 theorem not_isMin_iff : ¬IsMin a ↔ ∃ b, b < a := by
-  simp [lt_iff_le_not_ge, IsMin, not_forall]
+  simp [lt_iff_le_not_ge, IsMin]
 
 @[to_dual (attr := simp)]
 theorem not_isMin [NoMinOrder α] (a : α) : ¬IsMin a :=

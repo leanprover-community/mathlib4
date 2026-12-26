@@ -120,7 +120,7 @@ theorem zeroth_den_eq_one : g.dens 0 = 1 :=
 
 @[simp]
 theorem zeroth_conv_eq_h : g.convs 0 = g.h := by
-  simp [conv_eq_num_div_den, num_eq_conts_a, den_eq_conts_b, div_one]
+  simp [conv_eq_num_div_den, num_eq_conts_a, den_eq_conts_b]
 
 theorem second_contAux_eq {gp : Pair K} (zeroth_s_eq : g.s.get? 0 = some gp) :
     g.contsAux 2 = ⟨gp.b * g.h + gp.a, gp.b⟩ := by

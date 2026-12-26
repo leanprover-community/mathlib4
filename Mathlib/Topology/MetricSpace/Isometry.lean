@@ -673,7 +673,7 @@ variable (ι X)
 @[simps!]
 def funUnique [Unique ι] [Fintype ι] : (ι → X) ≃ᵢ X where
   toEquiv := Equiv.funUnique ι X
-  isometry_toFun x hx := by simp [edist_pi_def, Finset.univ_unique, Finset.sup_singleton]
+  isometry_toFun x hx := by simp [edist_pi_def]
 
 /-- `piFinTwoEquiv` as an `IsometryEquiv`. -/
 @[simps!]

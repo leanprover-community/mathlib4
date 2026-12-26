@@ -51,7 +51,7 @@ theorem rotate'_nil (n : ℕ) : ([] : List α).rotate' n = [] := by simp
 theorem rotate'_zero (l : List α) : l.rotate' 0 = l := by cases l <;> rfl
 
 theorem rotate'_cons_succ (l : List α) (a : α) (n : ℕ) :
-    (a :: l : List α).rotate' n.succ = (l ++ [a]).rotate' n := by simp [rotate']
+    (a :: l : List α).rotate' n.succ = (l ++ [a]).rotate' n := by simp
 
 @[simp]
 theorem length_rotate' : ∀ (l : List α) (n : ℕ), (l.rotate' n).length = l.length
@@ -89,7 +89,7 @@ theorem rotate'_length_mul (l : List α) : ∀ n : ℕ, l.rotate' (l.length * n)
     calc
       l.rotate' (l.length * (n + 1)) =
           (l.rotate' (l.length * n)).rotate' (l.rotate' (l.length * n)).length := by
-        simp [-rotate'_length, Nat.mul_succ, rotate'_rotate']
+        simp [-rotate'_length, Nat.mul_succ]
       _ = l := by rw [rotate'_length, rotate'_length_mul l n]
 
 @[simp]
@@ -187,7 +187,7 @@ theorem rotate_eq_nil_iff {l : List α} {n : ℕ} : l.rotate n = [] ↔ l = [] :
   | succ n hn =>
     rcases l with - | ⟨hd, tl⟩
     · simp
-    · simp [rotate_cons_succ, hn]
+    · simp [hn]
 
 theorem nil_eq_rotate_iff {l : List α} {n : ℕ} : [] = l.rotate n ↔ [] = l := by
   rw [eq_comm, rotate_eq_nil_iff, eq_comm]
@@ -236,7 +236,7 @@ theorem getElem_rotate (l : List α) (n : ℕ) (k : Nat) (h : k < (l.rotate n).l
 
 theorem get_rotate (l : List α) (n : ℕ) (k : Fin (l.rotate n).length) :
     (l.rotate n).get k = l.get ⟨(k + n) % l.length, mod_lt _ (length_rotate l n ▸ k.pos)⟩ := by
-  simp [getElem_rotate]
+  simp
 
 @[simp]
 theorem head?_rotate {l : List α} {n : ℕ} (h : n < l.length) : head? (l.rotate n) = l[n]? := by

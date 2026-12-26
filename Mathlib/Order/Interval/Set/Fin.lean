@@ -62,7 +62,7 @@ theorem image_val_Ici (i : Fin n) : (↑) '' Ici i = Ico (i : ℕ) n := by
 @[simp]
 theorem image_val_Iic (i : Fin n) : (↑) '' Iic i = Iic (i : ℕ) := by
   rw [← preimage_val_Iic_val, image_preimage_eq_of_subset]
-  simp [range_val]
+  simp
 
 @[simp]
 theorem image_val_Ioi (i : Fin n) : (↑) '' Ioi i = Ioo (i : ℕ) n := by

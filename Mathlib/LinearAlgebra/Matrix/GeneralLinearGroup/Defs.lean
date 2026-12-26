@@ -155,7 +155,7 @@ noncomputable def toLin'
 lemma toLin'_apply {V : Type*} [AddCommGroup V] [Module R V]
     (b : Module.Basis n R V) (M : GL n R) (v : V) :
     (toLin' b M).toLinearEquiv v = Fintype.linearCombination R ⇑b (↑M *ᵥ (b.repr v)) := by
-  simp [toLin', toLin, Fintype.linearCombination_apply, MulEquiv.trans_apply]
+  simp [toLin', toLin, Fintype.linearCombination_apply]
 
 /-- Given a matrix with invertible determinant, we get an element of `GL n R`. -/
 @[simps! val]

@@ -270,7 +270,7 @@ theorem biUnion_coe_eq_coe (I : WithBot (Box ι)) :
 @[simp, norm_cast]
 theorem withBotCoe_subset_iff {I J : WithBot (Box ι)} : (I : Set (ι → ℝ)) ⊆ J ↔ I ≤ J := by
   induction I; · simp
-  induction J; · simp [subset_empty_iff]
+  induction J; · simp
   simp [le_def]
 
 @[simp, norm_cast]

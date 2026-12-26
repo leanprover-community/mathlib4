@@ -443,7 +443,7 @@ noncomputable instance summandAction (i : ι) : MulAction (G i) (NormalWord d) :
       exact (equivPair i).symm_apply_apply _
     mul_smul := fun _ _ _ => by
       dsimp +instances [instHSMul]
-      simp [mul_assoc, Equiv.apply_symm_apply] }
+      simp [mul_assoc] }
 
 theorem summand_smul_def' {i : ι} (g : G i) (w : NormalWord d) :
     g • w = (equivPair i).symm

@@ -629,7 +629,7 @@ theorem CliqueFreeOn.anti (hGH : G ≤ H) (hH : H.CliqueFreeOn s n) : G.CliqueFr
 
 @[simp]
 theorem cliqueFreeOn_empty : G.CliqueFreeOn ∅ n ↔ n ≠ 0 := by
-  simp [CliqueFreeOn, Set.subset_empty_iff]
+  simp [CliqueFreeOn]
 
 @[simp]
 theorem cliqueFreeOn_singleton : G.CliqueFreeOn {a} n ↔ 1 < n := by
@@ -899,7 +899,7 @@ lemma IsMaximumClique.isMaximalClique [Finite α] (s : Finset α) (M : G.IsMaxim
       by_contra hc
       have fint := ofFinite t
       have ne : s ≠ t.toFinset := fun a ↦ by subst a; simp_all[Set.coe_toFinset, not_true_eq_false]
-      have hle : #t.toFinset ≤ #s := M.maximum t.toFinset (by simp [Set.coe_toFinset, ht])
+      have hle : #t.toFinset ≤ #s := M.maximum t.toFinset (by simp [ht])
       have hlt : #s < #t.toFinset :=
         card_lt_card (ssubset_of_ne_of_subset ne (Set.subset_toFinset.mpr hsub))
       exact lt_irrefl _ (lt_of_lt_of_le hlt hle) ⟩
@@ -1007,7 +1007,7 @@ theorem isIndepSet_iff_isAntichain_adj : G.IsIndepSet s ↔ IsAntichain G.Adj s 
 /-- An independent set in the complement graph is a clique and vice versa. -/
 @[simp] theorem isIndepSet_compl : Gᶜ.IsIndepSet s ↔ G.IsClique s := by
   rw [isIndepSet_iff, isClique_iff]; repeat rw [Set.Pairwise]
-  simp [compl_adj]
+  simp
 
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsIndepSet s) :=
   decidable_of_iff' _ G.isIndepSet_iff

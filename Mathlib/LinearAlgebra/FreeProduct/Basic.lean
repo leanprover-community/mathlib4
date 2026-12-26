@@ -209,7 +209,7 @@ for every `R`-algebra `B`, every family of maps `maps : (i : I) → (A i →ₐ[
 to a unique arrow `π` from `FreeProduct R A` such that  `π ∘ ι i = maps i`. -/
 @[simp↓] theorem lift_comp_ι : lift R A maps ∘ₐ ι R A i = maps := by
   ext a
-  simp [lift_apply, ι, ← ι_apply]
+  simp [ι, ← ι_apply]
 
 @[simp↓] theorem lift_algebraMap (r : R) : lift R A maps (algebraMap R _ r) = algebraMap R _ r := by
   rw [lift_apply, AlgHom.commutes]

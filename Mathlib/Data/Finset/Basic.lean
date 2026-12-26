@@ -504,7 +504,7 @@ theorem toFinset_inter (l l' : List α) : (l ∩ l').toFinset = l.toFinset ∩ l
 @[simp]
 theorem toFinset_filter (s : List α) (p : α → Bool) :
     (s.filter p).toFinset = s.toFinset.filter (p ·) := by
-  ext; simp [List.mem_filter]
+  ext; simp
 
 theorem filter_toFinset (s : List α) (p : α → Prop) [DecidablePred p] :
     s.toFinset.filter p = (s.filter p).toFinset := by simp

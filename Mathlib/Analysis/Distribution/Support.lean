@@ -107,7 +107,7 @@ theorem dsupport_compl_eq : (dsupport f)ᶜ = ⋃₀ { a | IsVanishingOn f a ∧
 @[simp high]
 theorem notMem_dsupport_iff (x : X) :
     x ∉ (dsupport f) ↔ ∃ (s : Set X), IsVanishingOn f s ∧ IsOpen s ∧ x ∈ s := by
-  simp [← Set.mem_compl_iff, dsupport_compl_eq, Set.mem_sUnion, and_assoc]
+  simp [← Set.mem_compl_iff, dsupport_compl_eq, and_assoc]
 
 theorem mem_dsupport_iff_not_isVanishingOn (x : X) :
     x ∈ dsupport f ↔ ∀ s, x ∈ s → IsOpen s → ¬ IsVanishingOn f s := by

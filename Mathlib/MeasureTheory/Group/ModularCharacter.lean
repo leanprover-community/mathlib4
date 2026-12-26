@@ -103,7 +103,7 @@ lemma modularCharacterFun_pos (g : G) : 0 < modularCharacterFun g := by
 
 @[to_additive]
 lemma modularCharacterFun_map_one : modularCharacterFun (1 : G) = 1 := by
-  simp [modularCharacterFun, haarScalarFactor_self]
+  simp [modularCharacterFun]
 
 @[to_additive]
 lemma modularCharacterFun_map_mul (g h : G) : modularCharacterFun (g * h) =

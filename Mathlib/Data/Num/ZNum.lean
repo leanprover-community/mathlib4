@@ -651,7 +651,7 @@ protected theorem div_zero (n : ZNum) : n / 0 = 0 :=
 
 @[simp, norm_cast]
 theorem div_to_int : ∀ n d, ((n / d : ZNum) : ℤ) = n / d
-  | 0, 0 => by simp [Int.ediv_zero]
+  | 0, 0 => by simp
   | 0, pos _ => (Int.zero_ediv _).symm
   | 0, neg _ => (Int.zero_ediv _).symm
   | pos _, 0 => (Int.ediv_zero _).symm

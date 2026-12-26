@@ -254,7 +254,7 @@ theorem isElementary_of_exists (f : M ↪[L] N)
   refine fun n φ => φ.recOn ?_ ?_ ?_ ?_ ?_
   · exact fun {_} _ => Iff.rfl
   · intros
-    simp [BoundedFormula.Realize, ← Sum.comp_elim, HomClass.realize_term]
+    simp [BoundedFormula.Realize, ← Sum.comp_elim]
   · intro _ _ R ts xs
     simp only [BoundedFormula.Realize, ← Sum.comp_elim, HomClass.realize_term]
     simp_rw [← Function.comp_apply (f := (f : M → N)),

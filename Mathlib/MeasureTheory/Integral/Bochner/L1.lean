@@ -212,7 +212,7 @@ theorem integral_eq_sum_of_subset [DecidablePred fun x : F => x ≠ 0] {f : α �
   rcases hx.symm with (rfl | hx)
   · simp
   rw [SimpleFunc.mem_range] at hx
-  rw [preimage_eq_empty] <;> simp [Set.disjoint_singleton_left, hx]
+  rw [preimage_eq_empty] <;> simp [hx]
 
 @[simp]
 theorem integral_const {m : MeasurableSpace α} (μ : Measure α) (y : F) :

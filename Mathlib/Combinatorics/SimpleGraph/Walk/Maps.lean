@@ -89,7 +89,7 @@ theorem map_append {u v w : V} (p : G.Walk u v) (q : G.Walk v w) :
     (p.append q).map f = (p.map f).append (q.map f) := by induction p <;> simp [*]
 
 @[simp]
-theorem reverse_map : (p.map f).reverse = p.reverse.map f := by induction p <;> simp [map_append, *]
+theorem reverse_map : (p.map f).reverse = p.reverse.map f := by induction p <;> simp [*]
 
 @[simp]
 theorem support_map : (p.map f).support = p.support.map f := by induction p <;> simp [*]

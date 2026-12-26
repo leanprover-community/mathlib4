@@ -152,7 +152,7 @@ theorem frontier_Ioi [NoMaxOrder X] {a : X} : frontier (Ioi a) = {a} :=
 
 @[simp]
 theorem frontier_Icc [NoMinOrder X] [NoMaxOrder X] {a b : X} (h : a ≤ b) :
-    frontier (Icc a b) = {a, b} := by simp [frontier, h, Icc_sdiff_Ioo_same]
+    frontier (Icc a b) = {a, b} := by simp [frontier, h]
 
 @[simp]
 theorem frontier_Ioo {a b : X} (h : a < b) : frontier (Ioo a b) = {a, b} := by

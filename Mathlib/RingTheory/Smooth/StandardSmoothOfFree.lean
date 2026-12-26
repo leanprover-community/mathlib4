@@ -69,7 +69,7 @@ theorem IsStandardSmooth.of_basis_kaehlerDifferential [FinitePresentation R S]
       map := Sum.map _root_.id Sum.inl
       map_inj := Sum.map_injective.mpr ⟨fun _ _ h ↦ h, Sum.inl_injective⟩ }
   have hcompl : IsCompl (Set.range (Sum.inr ∘ Sum.inr)) (Set.range P'.map) := by
-    simp [P', ← eq_compl_iff_isCompl, Set.ext_iff, Set.mem_compl_iff]
+    simp [P', ← eq_compl_iff_isCompl, Set.ext_iff]
   have hbij : Function.Bijective (P'.cotangentRestrict P'.map_inj) := by
     apply P'.cotangentRestrict_bijective_of_basis_kaehlerDifferential P'.map_inj hcompl b
     intro k

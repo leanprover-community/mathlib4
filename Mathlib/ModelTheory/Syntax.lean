@@ -208,15 +208,15 @@ def constantsVarsEquiv : L[[γ]].Term α ≃ L.Term (γ ⊕ α) :=
     | @func n f _ ih =>
       cases n
       · cases f
-        · simp [constantsToVars, varsToConstants, ih]
-        · simp [constantsToVars, varsToConstants, Constants.term, eq_iff_true_of_subsingleton]
+        · simp [ih]
+        · simp [Constants.term, eq_iff_true_of_subsingleton]
       · obtain - | f := f
-        · simp [constantsToVars, varsToConstants, ih]
+        · simp [ih]
         · exact isEmptyElim f, by
     intro t
     induction t with
     | var x => cases x <;> rfl
-    | @func n f _ ih => cases n <;> simp [varsToConstants, constantsToVars, ih]⟩
+    | @func n f _ ih => cases n <;> simp [ih]⟩
 
 /-- A bijection between terms with constants and terms with extra variables. -/
 def constantsVarsEquivLeft : L[[γ]].Term (α ⊕ β) ≃ L.Term ((γ ⊕ α) ⊕ β) :=
@@ -588,8 +588,8 @@ theorem relabel_sumInl (φ : L.BoundedFormula α n) :
   simp only [relabel, relabelAux_sumInl]
   induction φ with
   | falsum => rfl
-  | equal => simp [Fin.natAdd_zero, castLE_of_eq, mapTermRel]
-  | rel => simp [Fin.natAdd_zero, castLE_of_eq, mapTermRel]; rfl
+  | equal => simp [castLE_of_eq, mapTermRel]
+  | rel => simp [castLE_of_eq, mapTermRel]; rfl
   | imp _ _ ih1 ih2 => simp_all [mapTermRel]
   | all _ ih3 => simp_all [mapTermRel]
 

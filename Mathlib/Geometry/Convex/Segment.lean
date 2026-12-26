@@ -157,7 +157,7 @@ theorem Ioo_subset_singleton (x : X) : Ioo R x x ⊆ {x} :=
 theorem Ico_self (x : X) : Ico R x x = {x} := by
   apply Set.Subset.antisymm
   · rw [← Icc_self R x]; exact Ico_subset_Icc R x x
-  · simp [left_mem_Ico]
+  · simp
 
 @[simp]
 theorem Ioo_insert_left (x y : X) : insert x (Ioo R x y) = Ico R x y := by

@@ -233,9 +233,9 @@ private theorem IsFiniteCartan.hasDynkinType_addLeaf_D
     -- the path `0, 2` is joined to the leaf by a multiple bond, and to `1` and `3`
     · have hf : Function.Injective ![u, ⟨2, by lia⟩] := by simp [Fin.ext_iff, hu₀]
       have := h.mul_add_sum_add_sum_lt_four ⟨_, hf⟩
-        (by simp [Fin.forall_fin_one, D, Fin.ext_iff, hu₀, hn₂])
+        (by simp [D, Fin.ext_iff, hu₀, hn₂])
         (s := ∅) (t := {⟨1, by lia⟩, ⟨3, by lia⟩})
-        (by simp [Fin.forall_fin_two, Fin.ext_iff]; lia) (by simp)
+        (by simp [Fin.ext_iff]; lia) (by simp)
       simp [D, Fin.ext_iff, hn₂] at this
       lia
   -- the path `u, …, 2` is joined to the leaf, to `0` and `1`, and to `u + 1`

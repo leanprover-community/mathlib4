@@ -186,7 +186,7 @@ theorem exists_bound_of_continuous (f : (Π i, E i) →ₘₗ[𝕜] G) (hf : Con
   cases isEmpty_or_nonempty ι
   · refine ⟨‖f 0‖ + 1, add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one, fun m => ?_⟩
     obtain rfl : m = 0 := funext (IsEmpty.elim ‹_›)
-    simp [univ_eq_empty, zero_le_one]
+    simp
   obtain ⟨ε : ℝ, ε0 : 0 < ε, hε : ∀ m : ∀ i, E i, ‖m - 0‖ < ε → ‖f m - f 0‖ < 1⟩ :=
     NormedAddCommGroup.tendsto_nhds_nhds.1 (hf.tendsto 0) 1 zero_lt_one
   simp only [sub_zero, f.map_zero] at hε
@@ -291,7 +291,7 @@ theorem continuous_of_bound (f : (Π i, E i) →ₘₛₗ[σ] G) (C : ℝ) (H : 
       (D * Fintype.card ι * (‖m‖ + 1) ^ (Fintype.card ι - 1)) fun m' h' => ?_
   rw [dist_eq_norm, dist_eq_norm]
   have : max ‖m'‖ ‖m‖ ≤ ‖m‖ + 1 := by
-    simp [zero_le_one, norm_le_of_mem_closedBall (le_of_lt h')]
+    simp [norm_le_of_mem_closedBall (le_of_lt h')]
   calc
     ‖f m' - f m‖ ≤ D * Fintype.card ι * max ‖m'‖ ‖m‖ ^ (Fintype.card ι - 1) * ‖m' - m‖ :=
       f.norm_image_sub_le_of_bound D_pos H m' m
@@ -531,7 +531,7 @@ theorem le_of_opNNNorm_le (f : ContinuousMultilinearMap 𝕜 E G)
 
 theorem opNNNorm_le_iff {f : ContinuousMultilinearMap 𝕜 E G} {C : ℝ≥0} :
     ‖f‖₊ ≤ C ↔ ∀ m, ‖f m‖₊ ≤ C * ∏ i, ‖m i‖₊ := by
-  simp only [← NNReal.coe_le_coe]; simp [opNorm_le_iff C.coe_nonneg, NNReal.coe_prod]
+  simp only [← NNReal.coe_le_coe]; simp [opNorm_le_iff C.coe_nonneg]
 
 theorem isLeast_opNNNorm (f : ContinuousMultilinearMap 𝕜 E G) :
     IsLeast {C : ℝ≥0 | ∀ m, ‖f m‖₊ ≤ C * ∏ i, ‖m i‖₊} ‖f‖₊ := by
@@ -822,7 +822,7 @@ def smulRightL : ContinuousMultilinearMap 𝕜 E 𝕜 →L[𝕜] G →L[𝕜] Co
           map_smul' := fun c x ↦ by ext; simp [smul_smul, mul_comm] }
       map_add' := fun f g ↦ by ext; simp [add_smul]
       map_smul' := fun c f ↦ by ext; simp [smul_smul] }
-    1 (fun f z ↦ by simp [norm_smulRight])
+    1 (fun f z ↦ by simp)
 
 @[simp] lemma smulRightL_apply (f : ContinuousMultilinearMap 𝕜 E 𝕜) (z : G) :
     smulRightL 𝕜 E G f z = f.smulRight z := rfl
@@ -841,7 +841,7 @@ protected def piFieldEquiv : G ≃ₗᵢ[𝕜] ContinuousMultilinearMap 𝕜 (fu
   invFun f := f fun _ => 1
   map_add' z z' := by
     ext
-    simp [smul_add]
+    simp
   map_smul' c z := by
     ext
     simp [smul_smul, mul_comm]
@@ -1234,7 +1234,7 @@ lemma norm_iteratedFDeriv_le' (f : ContinuousMultilinearMap 𝕜 E₁ G) (k : �
     gcongr with e _
     simpa using norm_iteratedFDerivComponent_le f e.toEquivRange x
   _ = Nat.descFactorial (Fintype.card ι) k * ‖f‖ * ‖x‖ ^ (Fintype.card ι - k) := by
-    simp [card_univ, mul_assoc]
+    simp [mul_assoc]
 
 end ContinuousMultilinearMap
 
@@ -1270,7 +1270,7 @@ variable (𝕜 G)
 
 theorem norm_ofSubsingleton_id [Subsingleton ι] [Nontrivial G] (i : ι) :
     ‖ofSubsingleton 𝕜 G G i (.id _ _)‖ = 1 := by
-  simp [ContinuousLinearMap.norm_id]
+  simp
 
 theorem nnNorm_ofSubsingleton_id [Subsingleton ι] [Nontrivial G] (i : ι) :
     ‖ofSubsingleton 𝕜 G G i (.id _ _)‖₊ = 1 :=

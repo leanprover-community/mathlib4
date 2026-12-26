@@ -1041,7 +1041,7 @@ namespace Subgroup
 -- Here `H.Normal` is an explicit argument so we can use dot notation with `comap`.
 @[to_additive]
 theorem Normal.comap {H : Subgroup N} (hH : H.Normal) (f : G →* N) : (H.comap f).Normal :=
-  ⟨fun _ => by simp +contextual [Subgroup.mem_comap, hH.conj_mem]⟩
+  ⟨fun _ => by simp +contextual [hH.conj_mem]⟩
 
 @[to_additive]
 instance (priority := 100) normal_comap {H : Subgroup N} [nH : H.Normal] (f : G →* N) :
@@ -1247,7 +1247,7 @@ The inertia subgroup of `I` is the subgroup of `G` whose action is trivial mod `
 def inertia : Subgroup G where
   carrier := { σ | ∀ x, σ • x - x ∈ I }
   mul_mem' {a b} ha hb x := by simpa [mul_smul] using add_mem (ha (b • x)) (hb x)
-  one_mem' := by simp [zero_mem]
+  one_mem' := by simp
   inv_mem' {a} ha x := by simpa using sub_mem_comm_iff.mp (ha (a⁻¹ • x))
 
 variable {I G} in

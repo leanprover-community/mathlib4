@@ -107,7 +107,7 @@ theorem integrable_measure_prodMk_left {s : Set (α × β)} (hs : MeasurableSet 
   apply lintegral_congr_ae
   filter_upwards [ae_measure_lt_top hs h2s] with x hx
   rw [lt_top_iff_ne_top] at hx
-  simp [ofReal_toReal, hx]
+  simp [hx]
 
 end Measure
 

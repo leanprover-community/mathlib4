@@ -231,7 +231,7 @@ lemma image_mk_ball (m : M) (r : ℝ) : ((↑) '' ball m r : Set (M ⧸ S)) = ba
   refine Set.ext <| mk_surjective.forall.2 fun x ↦ ?_
   simp only [mem_image, mem_ball, dist_eq_norm_div, ← mk_div, norm_lt_iff]
   apply (Equiv.divRight m).exists_congr
-  simp [mk_div, and_comm]
+  simp [and_comm]
 
 /-- An isometric version of `Subgroup.quotientEquivOfEq`. -/
 @[to_additive /-- An isometric version of `AddSubgroup.quotientEquivOfEq`. -/]

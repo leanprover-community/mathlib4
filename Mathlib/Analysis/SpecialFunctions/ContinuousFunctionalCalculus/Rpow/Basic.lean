@@ -662,7 +662,7 @@ lemma sqrt_rpow {a : A} {x : ℝ} (h : IsUnit a) : sqrt (a ^ x) = a ^ (x / 2) :=
   by_cases hnonneg : 0 ≤ a
   case pos =>
     have : IsStrictlyPositive a := by grind
-    simp [sqrt_eq_rpow, div_eq_mul_inv, one_mul, rpow_rpow _ _ _]
+    simp [sqrt_eq_rpow, div_eq_mul_inv, rpow_rpow _ _ _]
   case neg =>
     simp [sqrt_eq_cfc, rpow_def, cfc_apply_of_not_predicate a hnonneg]
 
