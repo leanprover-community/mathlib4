@@ -556,7 +556,7 @@ theorem eLpNorm_le_eLpNorm_fderiv_of_eq_inner {u : E → F'}
       rw [mul_assoc, ← lintegral_const_mul γ]
       · gcongr
         simp_rw [← mul_assoc]
-        exact eNorm_fderiv_norm_rpow_le (hu.differentiable one_ne_zero) h1γ
+        exact eNorm_fderiv_norm_rpow_le (hu.differentiable one_ne_zero).differentiableAt h1γ
       dsimp [eNorm]
       fun_prop
     _ ≤ C * γ * ((∫⁻ x, ‖u x‖ₑ ^ (p' : ℝ) ∂μ) ^ (1 / q) *
