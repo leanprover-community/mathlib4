@@ -147,10 +147,10 @@ in a second-countable space. -/
 theorem measure_null_of_locally_null [TopologicalSpace α] [SecondCountableTopology α]
     (s : Set α) (hs : ∀ x ∈ s, ∃ u ∈ 𝓝[s] x, μ u = 0) : μ s = 0 := by
   choose! u hxu hu₀ using hs
-  choose t ht using TopologicalSpace.countable_cover_nhdsWithin hxu
-  rcases ht with ⟨ts, t_count, ht⟩
+  rcases (HereditarilyLindelofSpace.isLindelof s).elim_nhdsWithin_subcover u hxu
+    with ⟨t, t_count, ts, ht⟩
   apply measure_mono_null ht
-  exact (measure_biUnion_null_iff t_count).2 fun x hx => hu₀ x (ts hx)
+  exact (measure_biUnion_null_iff t_count).2 fun x hx => hu₀ x (ts x hx)
 
 /-- If `m s ≠ 0`, then for some point `x ∈ s` and any `t ∈ 𝓝[s] x` we have `0 < m t`. -/
 theorem exists_mem_forall_mem_nhdsWithin_pos_measure [TopologicalSpace α]
