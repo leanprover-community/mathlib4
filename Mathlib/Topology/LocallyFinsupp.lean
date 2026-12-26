@@ -205,6 +205,9 @@ lemma apply_eq_zero_of_notMem [Zero Y] {z : X} (D : locallyFinsuppWithin U Y)
     (hz : z ∉ U) :
     D z = 0 := by grind [D.supportWithinDomain]
 
+lemma mem_of_apply_ne_zero [Zero Y] {z : X} (D : locallyFinsuppWithin U Y) (h : D z ≠ 0) :
+    z ∈ U := by grind only [apply_eq_zero_of_notMem]
+
 /--
 On a T1 space, the support of a function with locally finite support within `U` is discrete within
 `U`.

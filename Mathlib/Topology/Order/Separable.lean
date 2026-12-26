@@ -118,7 +118,7 @@ theorem countable_ofPred_isolated_within [SeparableSpace X] {s : Set X} :
   refine ((countable_ofPred_isolated_subtype s).image Subtype.val).mono ?_
   rintro x ⟨hxs, hx⟩
   refine ⟨⟨x, hxs⟩, ?_, rfl⟩
-  rwa [mem_ofPred_eq, isOpen_singleton_iff_punctured_nhds, nhds_ne_subtype_eq_bot_iff,
+  rwa [mem_ofPred_eq, isOpen_singleton_iff_nhdsNE, nhds_ne_subtype_eq_bot_iff,
     ← nhdsWithin_inter', ← sdiff_eq_compl_inter]
 
 /-- A separable linearly ordered topological space is hereditarily separable: every subset,
@@ -142,7 +142,7 @@ instance Set.separableSpace [SeparableSpace X] (s : Set X) : SeparableSpace s :=
   -- A point `b` of `s` in `W` with points of `W` strictly on either side of it.
   obtain ⟨b, hbs, hlo, hhi⟩ :
       ∃ b ∈ s, (W ∩ Iio b).Nonempty ∧ (W ∩ Ioi b).Nonempty := by
-    rw [isOpen_singleton_iff_punctured_nhds] at hxiso
+    rw [isOpen_singleton_iff_nhdsNE] at hxiso
     have : NeBot (𝓝[≠] x) := ⟨hxiso⟩
     have hWinf : (Subtype.val ⁻¹' W).Infinite :=
       infinite_of_mem_nhds x ((hWo.preimage continuous_subtypeVal).mem_nhds hWx)

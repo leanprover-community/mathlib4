@@ -97,12 +97,12 @@ theorem continuousAt_Gamma_one : ContinuousAt Gamma 1 :=
 /-- At `s = 0`, the Gamma function has a simple pole with residue 1. -/
 theorem tendsto_self_mul_Gamma_nhds_zero : Tendsto (fun z : ℂ => z * Gamma z) (𝓝[≠] 0) (𝓝 1) := by
   rw [show 𝓝 (1 : ℂ) = 𝓝 (Gamma (0 + 1)) by simp]
-  refine tendsto_nhdsWithin_congr Gamma_add_one (continuousAt_iff_punctured_nhds.mp ?_)
+  refine tendsto_nhdsWithin_congr Gamma_add_one (continuousAt_iff_nhdsNE.mp ?_)
   exact ContinuousAt.comp' (by simp [continuousAt_Gamma_one]) (continuous_add_const 1).continuousAt
 
 theorem not_continuousAt_Gamma_zero : ¬ ContinuousAt Gamma 0 :=
   tendsto_self_mul_Gamma_nhds_zero.not_tendsto (by simp) ∘
-    continuousAt_iff_punctured_nhds.mp ∘ continuousAt_id.mul
+    continuousAt_iff_nhdsNE.mp ∘ continuousAt_id.mul
 
 theorem not_differentiableAt_Gamma_zero : ¬ DifferentiableAt ℂ Gamma 0 :=
   mt DifferentiableAt.continuousAt not_continuousAt_Gamma_zero

@@ -403,7 +403,7 @@ theorem circleIntegrable_sub_zpow_iff {c w : ℂ} {R : ℝ} {n : ℤ} :
     simp only [circleIntegrable_iff R, deriv_circleMap]
     rw [← image_circleMap_Ioc] at hw; rcases hw with ⟨θ, hθ, rfl⟩
     replace hθ : θ ∈ [[0, 2 * π]] := Icc_subset_uIcc (Ioc_subset_Icc_self hθ)
-    refine not_intervalIntegrable_of_sub_inv_isBigO_punctured ?_ Real.two_pi_pos.ne hθ
+    refine not_intervalIntegrable_of_sub_inv_isBigO_nhdsNE ?_ Real.two_pi_pos.ne hθ
     set f : ℝ → ℂ := fun θ' => circleMap c R θ' - circleMap c R θ
     have : ∀ᶠ θ' in 𝓝[≠] θ, f θ' ∈ ball (0 : ℂ) 1 \ {0} := by
       suffices ∀ᶠ z in 𝓝[≠] circleMap c R θ, z - circleMap c R θ ∈ ball (0 : ℂ) 1 \ {0} from
@@ -597,22 +597,37 @@ theorem integral_sub_center_inv (c : ℂ) {R : ℝ} (hR : R ≠ 0) :
 
 /-- If `f' : ℂ → E` is a derivative of a complex differentiable function on the circle
 `Metric.sphere c |R|`, then `∮ z in C(c, R), f' z = 0`. -/
-theorem integral_eq_zero_of_hasDerivWithinAt' [CompleteSpace E] {f f' : ℂ → E} {c : ℂ} {R : ℝ}
+theorem integral_eq_zero_of_hasDerivWithinAt' {f f' : ℂ → E} {c : ℂ} {R : ℝ}
     (h : ∀ z ∈ sphere c |R|, HasDerivWithinAt f (f' z) (sphere c |R|) z) :
     (∮ z in C(c, R), f' z) = 0 := by
-  by_cases hi : CircleIntegrable f' c R
-  · rw [← sub_eq_zero.2 ((periodic_circleMap c R).comp f).eq]
-    refine intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => ?_) hi.out
-    exact (h _ (circleMap_mem_sphere' _ _ _)).scomp_hasDerivAt θ
-      (differentiable_circleMap _ _ _).hasDerivAt (circleMap_mem_sphere' _ _)
-  · exact integral_undef hi
+  by_cases hE : CompleteSpace E
+  · by_cases hi : CircleIntegrable f' c R
+    · rw [← sub_eq_zero.2 ((periodic_circleMap c R).comp f).eq]
+      refine intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => ?_) hi.out
+      exact (h _ (circleMap_mem_sphere' _ _ _)).scomp_hasDerivAt θ
+        (differentiable_circleMap _ _ _).hasDerivAt (circleMap_mem_sphere' _ _)
+    · exact integral_undef hi
+  · simp [circleIntegral, intervalIntegral, integral_of_not_completeSpace hE]
 
 /-- If `f' : ℂ → E` is a derivative of a complex differentiable function on the circle
 `Metric.sphere c R`, then `∮ z in C(c, R), f' z = 0`. -/
-theorem integral_eq_zero_of_hasDerivWithinAt [CompleteSpace E]
-    {f f' : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
+theorem integral_eq_zero_of_hasDerivWithinAt {f f' : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (h : ∀ z ∈ sphere c R, HasDerivWithinAt f (f' z) (sphere c R) z) : (∮ z in C(c, R), f' z) = 0 :=
   integral_eq_zero_of_hasDerivWithinAt' <| (abs_of_nonneg hR).symm ▸ h
+
+/-- If a function is complex differentiable at every point of the circle,
+then the circle integral of its derivative is zero. -/
+theorem integral_deriv_of_differentiableAt' {f : ℂ → E} {c : ℂ} {R : ℝ}
+    (h : ∀ z ∈ sphere c |R|, DifferentiableAt ℂ f z) :
+    ∮ z in C(c, R), deriv f z = 0 :=
+  integral_eq_zero_of_hasDerivWithinAt' fun z hz ↦ (h z hz).hasDerivAt.hasDerivWithinAt
+
+/-- If a function is complex differentiable at every point of the circle,
+then the circle integral of its derivative is zero. -/
+theorem integral_deriv_of_differentiableAt {f : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
+    (h : ∀ z ∈ sphere c R, DifferentiableAt ℂ f z) :
+    ∮ z in C(c, R), deriv f z = 0 :=
+  integral_eq_zero_of_hasDerivWithinAt hR fun z hz ↦ (h z hz).hasDerivAt.hasDerivWithinAt
 
 /-- If `n < 0` and `|w - c| = |R|`, then `(z - w) ^ n` is not circle integrable on the circle with
 center `c` and radius `|R|`, so the integral `∮ z in C(c, R), (z - w) ^ n` is equal to zero. -/

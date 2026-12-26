@@ -161,6 +161,16 @@ attribute [bound] norm_sub_le
 theorem norm_div_le_of_le {r₁ r₂ : ℝ} (H₁ : ‖a₁‖ ≤ r₁) (H₂ : ‖a₂‖ ≤ r₂) : ‖a₁ / a₂‖ ≤ r₁ + r₂ :=
   (norm_div_le a₁ a₂).trans <| add_le_add H₁ H₂
 
+@[to_additive]
+theorem left_ne_one_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : a ≠ 1 := by
+  rintro rfl
+  simp at h
+
+@[to_additive]
+theorem right_ne_one_of_norm_div_lt_add (h : ‖a / b‖ < ‖a‖ + ‖b‖) : b ≠ 1 := by
+  rintro rfl
+  simp at h
+
 @[to_additive dist_le_norm_add_norm]
 theorem dist_le_norm_add_norm' (a b : E) : dist a b ≤ ‖a‖ + ‖b‖ := by
   simpa [dist_eq_norm_inv_mul] using norm_mul_le' a⁻¹ b
