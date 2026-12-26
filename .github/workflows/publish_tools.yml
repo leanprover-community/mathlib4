@@ -1,5 +1,6 @@
-# Builds the trusted CI tooling (`cache` binary + the `lake-build-*` helper scripts)
-# from `master` and publishes them as a small artifact (`tools-bin`).
+# Builds the trusted CI tooling (the `cache`, `mk_all` and `runLinter` binaries + the
+# `lake-build-*` helper scripts) from `master` and publishes it as an artifact
+# (`tools-bin`).
 #
 # The CI runs of fork PRs (build_template.yml, via the `get-tools` composite action)
 # download this artifact and use the tools directly, saving a full `master` checkout
@@ -57,10 +58,32 @@ jobs:
         shell: bash
         run: |
           cd tools-branch
+          # This job runs outside a sandbox and produces the tools that CI trusts, so Lake builds
+          # them and their dependencies from this commit's sources. The empty `LAKE_CACHE_DIR`
+          # selects the empty artifact cache in `.lake/cache` instead of the runner's shared Lake
+          # cache, and `LAKE_NO_CACHE` stops the download of dependency builds (Reservoir, GitHub
+          # releases). The Mathlib cache (`lake exe cache get`) is not used.
+          export LAKE_CACHE_DIR='' LAKE_NO_CACHE=1
           # `check-yaml` and `graph` are built as a smoke test that master's tools
-          # still compile; only `cache` is bundled (the only one consumed by path).
+          # still compile; `cache`, `mk_all` and `runLinter` are consumed by path.
           lake build cache check-yaml graph
           ls .lake/build/bin/cache
+          # Without `mk_all`, the artifact ships `cache` alone and the build job runs
+          # `lake exe mk_all`.
+          if lake build mk_all; then
+            ls .lake/build/bin/mk_all
+          else
+            echo "::warning::mk_all did not build; the tools artifact ships without it."
+            rm -f .lake/build/bin/mk_all
+          fi
+          # `runLinter` is the lint driver from Batteries. Without it, the artifact ships without
+          # the driver and the lint step runs `lake lint`.
+          if lake build batteries/runLinter; then
+            ls .lake/packages/batteries/.lake/build/bin/runLinter
+          else
+            echo "::warning::runLinter did not build; the tools artifact ships without it."
+            rm -f .lake/packages/batteries/.lake/build/bin/runLinter
+          fi
 
       - name: bundle tools
         shell: bash
@@ -71,23 +94,38 @@ jobs:
           # on `include-hidden-files` or post-download `chmod`.
           #
           # We bundle exactly what `build_template.yml` invokes from `tools-branch/`:
-          #   - .lake/build:                    holds the `cache` binary that the build
-          #                                     job runs by path (.lake/build/bin/cache).
-          #                                     We ship the whole build dir, not just the
-          #                                     binary, in case it needs other files there
-          #                                     to run.
+          #   - .lake/build:                    holds the `cache` and `mk_all` binaries
+          #                                     that the build job runs by path
+          #                                     (.lake/build/bin/). We ship the whole build
+          #                                     dir, not just the binaries, in case they
+          #                                     need other files there to run. The Mathlib
+          #                                     oleans that `mk_all` was built against are
+          #                                     left out.
           #   - scripts/lake-build-with-retry.sh: builds Mathlib/Archive/Counterexamples/
           #                                     Wanted with retries.
           #   - scripts/lake-build-wrapper.py:  wraps the `lake test` step.
+          #   - scripts/mk_all.lean, Mathlib/Util/GetAllModules.lean: the sources of
+          #                                     `mk_all`; the build job runs the prebuilt
+          #                                     binary only when the branch has the same.
+          #   - .lake/packages/batteries/.lake/build/bin/runLinter: the lint driver.
+          #   - lakefile.lean, lake-manifest.json: the Lake configuration and the Batteries
+          #                                     and Cli revisions of `runLinter` and `mk_all`;
+          #                                     the build job runs a prebuilt binary only when
+          #                                     the branch has the same.
           #   - lean-toolchain:                 the toolchain this binary was built with;
           #                                     the consumer installs it (via elan) so the
           #                                     binary has a matching Lean to run against,
           #                                     even when the PR uses a newer toolchain.
+          files=(.lake/build scripts/lake-build-with-retry.sh scripts/lake-build-wrapper.py
+            scripts/mk_all.lean Mathlib/Util/GetAllModules.lean lakefile.lean lake-manifest.json
+            lean-toolchain)
+          if [[ -x .lake/packages/batteries/.lake/build/bin/runLinter ]]; then
+            files+=(.lake/packages/batteries/.lake/build/bin/runLinter)
+          fi
           tar -czf "${GITHUB_WORKSPACE}/tools-bin.tar.gz" \
-            .lake/build \
-            scripts/lake-build-with-retry.sh \
-            scripts/lake-build-wrapper.py \
-            lean-toolchain
+            --exclude=.lake/build/lib/lean/Mathlib \
+            --exclude=.lake/build/ir/Mathlib \
+            "${files[@]}"
           ls -l "${GITHUB_WORKSPACE}/tools-bin.tar.gz"
 
       - name: upload tools artifact
