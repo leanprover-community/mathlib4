@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 public import Mathlib.Topology.LocallyConstant.Basic
 
+import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.RingTheory.Localization.Free
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi

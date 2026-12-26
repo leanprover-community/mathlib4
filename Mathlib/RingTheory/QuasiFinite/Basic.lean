@@ -11,6 +11,7 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Finiteness.NilpotentKer
+import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.Localization.InvSubmonoid
 import Mathlib.RingTheory.Localization.Submodule
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
