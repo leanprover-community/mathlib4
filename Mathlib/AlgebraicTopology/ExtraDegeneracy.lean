@@ -17,7 +17,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
 
 In simplicial homotopy theory, in order to prove that the connected components
 of a simplicial set `X` are contractible, it suffices to construct an extra
-degeneracy as it is defined in *Simplicial Homotopy Theory* by Goerss-Jardine p. 190.
+degeneracy as it is defined in _Simplicial Homotopy Theory_ by Goerss-Jardine p. 190.
 It consists of a series of maps `π₀ X → X _⦋0⦌` and `X _⦋n⦌ → X _⦋n+1⦌` which
 behave formally like an extra degeneracy `σ (-1)`. It can be thought as a datum
 associated to the augmented simplicial set `X → π₀ X`.
@@ -44,9 +44,9 @@ simplicial objects in any category.
 
 ## References
 
-* [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
-* [M. Barr, J. Kennison, J. and R. Robert,
-  *Contractible simplicial objects*][barr-kennison-robert-2019]
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
+* {cite "barr-kennison-robert-2019"}[M. Barr, J. Kennison, J. and R. Robert,
+  _Contractible simplicial objects_]
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -258,7 +258,7 @@ def shift {n : ℕ} {Δ : SimplexCategory} (f : ⦋n⦌ ⟶ Δ) : ⦋n + 1⦌ �
       monotone' := fun i₁ i₂ hi => by
         by_cases h₁ : i₁ = 0
         · subst h₁
-          simp only [shiftFun_zero, Fin.zero_le]
+          simp
         · have h₂ : i₂ ≠ 0 := by
             rintro rfl
             exact h₁ (le_antisymm hi (Fin.zero_le _))

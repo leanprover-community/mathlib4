@@ -18,12 +18,12 @@ a topology.
 ## Implementation notes
 
 Topology in mathlib heavily uses filters (even more than in Bourbaki). See explanations in
-<https://leanprover-community.github.io/theories/topology.html>.
+{url}`https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html#filters`.
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
-* [I. M. James, *Topologies and Uniformities*][james1999]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "james1999"}[I. M. James, _Topologies and Uniformities_]
 
 ## Tags
 
@@ -127,7 +127,7 @@ theorem IsOpen.and : IsOpen { x | p₁ x } → IsOpen { x | p₂ x } → IsOpen 
 theorem TopologicalSpace.ext_iff_isClosed {X} {t₁ t₂ : TopologicalSpace X} :
     t₁ = t₂ ↔ ∀ s, IsClosed[t₁] s ↔ IsClosed[t₂] s := by
   rw [TopologicalSpace.ext_iff, compl_surjective.forall]
-  simp only [@isOpen_compl_iff _ _ t₁, @isOpen_compl_iff _ _ t₂]
+  simp [@isOpen_compl_iff _ _ t₁, @isOpen_compl_iff _ _ t₂]
 
 alias ⟨_, TopologicalSpace.ext_isClosed⟩ := TopologicalSpace.ext_iff_isClosed
 

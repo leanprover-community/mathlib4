@@ -54,7 +54,7 @@ variable [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
 section
 
 /-- The range of a linear map `f : M → M₂` is a submodule of `M₂`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂ :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 
@@ -101,7 +101,7 @@ theorem range_eq_top_of_surjective [RingHomSurjective τ₁₂] (f : M →ₛₗ
 
 theorem range_add_le [RingHomSurjective τ₁₂] (f g : M →ₛₗ[τ₁₂] M₂) :
     range (f + g) ≤ range f ⊔ range g := by
-  rintro - ⟨_, rfl⟩
+  rintro - ⟨-, rfl⟩
   apply add_mem_sup
   all_goals simp only [mem_range, exists_apply_eq_apply]
 
@@ -146,13 +146,12 @@ end
 -/
 @[simps]
 def iterateRange (f : M →ₗ[R] M) : ℕ →o (Submodule R M)ᵒᵈ where
-  toFun n := LinearMap.range (f ^ n)
+  toFun n := OrderDual.toDual (LinearMap.range (f ^ n))
   monotone' := monotone_nat_of_le_succ fun | n, _, ⟨x, rfl⟩ => ⟨f x, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
-    iterateRange f (n + 1) = (iterateRange f n).map f := by
-  simp only [iterateRange_coe, range_eq_map, ← map_comp, Module.End.iterate_succ']
+    (iterateRange f (n + 1)).ofDual = (iterateRange f n).ofDual.map f := by
+  simp [Module.End.iterate_succ', range_eq_map, ← map_comp]
 
 /--
 Restrict the codomain of a linear map `f` to `f.range`.
@@ -178,7 +177,7 @@ theorem _root_.Submodule.map_comap_eq [RingHomSurjective τ₁₂] (f : M →ₛ
     (q : Submodule R₂ M₂) :
     map f (comap f q) = range f ⊓ q :=
   le_antisymm (le_inf map_le_range (map_comap_le _ _)) <| by
-    rintro _ ⟨⟨x, _, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
+    rintro - ⟨⟨x, -, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
 
 theorem _root_.Submodule.map_comap_eq_self [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂}
     {q : Submodule R₂ M₂} (h : q ≤ range f) :

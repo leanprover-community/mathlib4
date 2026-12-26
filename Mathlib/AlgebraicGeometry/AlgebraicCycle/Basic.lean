@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import Mathlib.Topology.LocallyFinsupp.Pushforward
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic Cycles
 

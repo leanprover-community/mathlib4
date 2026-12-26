@@ -13,7 +13,7 @@ import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 A proof of theorems of Jordan regarding primitive permutation groups.
 
-This mostly follows the book [Wielandt, *Finite permutation groups*][Wielandt-1964].
+This mostly follows the book {cite "Wielandt-1964"}[Wielandt, _Finite permutation groups_].
 
 * `MulAction.IsPreprimitive.is_two_pretransitive` and
   `MulAction.IsPreprimitive.is_two_preprimitive` are technical lemmas
@@ -38,7 +38,7 @@ This mostly follows the book [Wielandt, *Finite permutation groups*][Wielandt-19
 
 * Prove `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`:
   a primitive subgroup of a permutation group that contains
-  a cycle of *prime* order contains the alternating group (Wielandt, 13.9).
+  a cycle of _prime_ order contains the alternating group (Wielandt, 13.9).
 
 * Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
 -/
@@ -125,12 +125,12 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
       rw [isMultiplyPreprimitive_succ_iff_ofStabilizer G α le_rfl (a := a),
         is_one_preprimitive_iff]
       exact IsPreprimitive.of_surjective
-          ofFixingSubgroup_of_singleton_bijective.surjective
+          ofFixingSubgroupOfSingleton_bijective.surjective
     rw [hsa]
     rw [ofStabilizer.isMultiplyPretransitive (a := a)]
     rw [is_one_pretransitive_iff]
     exact IsPretransitive.of_surjective_map
-      ofFixingSubgroup_of_singleton_bijective.surjective
+      ofFixingSubgroupOfSingleton_bijective.surjective
   rcases Nat.lt_or_ge (2 * (n + 1)) (Nat.card α) with hn1 | hn2
   · -- CASE where 2 * s.ncard < Nat.card α
     -- get a, b ∈ s, a ≠ b
@@ -242,10 +242,10 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
   | succ n hrec =>
     suffices ∃ (a : α) (t : Set (SubMulAction.ofStabilizer G a)),
       a ∈ s ∧ s = insert a (Subtype.val '' t) by
-      obtain ⟨a, t, _, hst⟩ := this
+      obtain ⟨a, t, -, hst⟩ := this
       have ha' : a ∉ Subtype.val '' t := by
         intro h; rw [Set.mem_image] at h; obtain ⟨x, hx⟩ := h
-        apply x.prop; rw [hx.right]; exact Set.mem_singleton a
+        apply x.prop; rw [hx.right]; exact Set.mem_singleton_self a
       have ht_prim : IsPreprimitive (stabilizer G a) (SubMulAction.ofStabilizer G a) := by
         rw [← is_one_preprimitive_iff]
         rw [← isMultiplyPreprimitive_succ_iff_ofStabilizer]
@@ -254,11 +254,11 @@ theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
       have : IsPreprimitive ↥(fixingSubgroup G (insert a (Subtype.val '' t)))
           (ofFixingSubgroup G (insert a (Subtype.val '' t))) :=
         IsPreprimitive.of_surjective
-          (ofFixingSubgroup_of_eq_bijective (hst := hst)).surjective
+          (ofFixingSubgroupOfEq_bijective (hst := hst)).surjective
       have hGs' : IsPreprimitive (fixingSubgroup (stabilizer G a) t)
         (ofFixingSubgroup (stabilizer G a) t) :=
         IsPreprimitive.of_surjective
-          ofFixingSubgroup_insert_map_bijective.surjective
+          ofFixingSubgroupInsertMap_bijective.surjective
       rw [isMultiplyPreprimitive_succ_iff_ofStabilizer G (a := a) _ (Nat.le_add_left 1 (n + 1))]
       refine hrec ht_prim ?_ ?_ hGs' Subtype.finite
       · -- t.card = Nat.succ n
@@ -338,7 +338,7 @@ theorem isPretransitive_of_isCycle_mem {g : Perm α}
     (hgc : g.IsCycle) (hg : g ∈ G) :
     IsPretransitive (fixingSubgroup G (g.supportFinset : Set α)ᶜ)
       (SubMulAction.ofFixingSubgroup G (g.supportFinset : Set α)ᶜ) := by
-  obtain ⟨a, _, hgc⟩ := hgc
+  obtain ⟨a, -, hgc⟩ := hgc
   have hs : ∀ x : α, g • x ≠ x ↔
     x ∈ SubMulAction.ofFixingSubgroup G ((↑g.supportFinset : Set α)ᶜ) := by
     intro x
@@ -380,7 +380,6 @@ theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
     rw [← Nat.card_eq_fintype_card, Nat.card_perm]
     refine le_trans (Nat.factorial_le hα3) ?_
     rw [Nat.factorial_two]
-    have : Nonempty G := One.instNonempty
     apply Nat.le_of_dvd Fintype.card_pos
     rw [← h2g.orderOf, orderOf_submonoid ⟨g, hg⟩]
     exact orderOf_dvd_card

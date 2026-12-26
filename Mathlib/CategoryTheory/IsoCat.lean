@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.EqToHom
 # Isomorphisms of categories
 
 An `IsoCat C D` is an isomorphism of categories: a pair of functors `C ⥤ D` and `D ⥤ C`
-whose composites are *equal* (not merely naturally isomorphic) to the identity functors.
+whose composites are _equal_ (not merely naturally isomorphic) to the identity functors.
 This is a strict notion, stronger than an equivalence of categories `C ≌ D`.
 We also define `Functor.IsIso` as a property saying that a functor is fully faithful and
 bijective on objects. We develop basic api for these two concepts.
@@ -89,7 +89,7 @@ lemma IsoCat.functor_comp_injective
     (e : IsoCat C D) {F G : D ⥤ E} (h : e.functor ⋙ F = e.functor ⋙ G) :
     F = G := by
   have : (e.inverse ⋙ e.functor) ⋙ F = (e.inverse ⋙ e.functor) ⋙ G := by
-    simp only [Functor.assoc, h]
+    simp [Functor.assoc, h]
   simpa [counit_eq, Functor.id_comp] using this
 
 lemma IsoCat.comp_functor_injective

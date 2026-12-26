@@ -14,7 +14,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
 # Polar set
 
 In this file we define the polar set. There are different notions of the polar, we will define the
-*absolute polar*. The advantage over the real polar is that we can define the absolute polar for
+_absolute polar_. The advantage over the real polar is that we can define the absolute polar for
 any bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, where `𝕜` is a normed commutative ring and
 `E` and `F` are modules over `𝕜`.
 
@@ -30,7 +30,7 @@ any bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, where `𝕜` is a no
 
 ## References
 
-* [H. H. Schaefer, *Topological Vector Spaces*][schaefer1966]
+* {cite "schaefer1966"}[H. H. Schaefer, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -134,6 +134,10 @@ theorem polar_zero : B.polar ({0} : Set E) = Set.univ := by
   simp only [polar_singleton, map_zero, LinearMap.zero_apply, norm_zero, zero_le_one,
     Set.ofPred_true]
 
+@[simp]
+lemma polar_insert_zero (s : Set E) : B.polar (insert 0 s) = B.polar s := by
+  rw [Set.insert_eq, polar_union, polar_zero, Set.univ_inter]
+
 theorem subset_bipolar (s : Set E) : s ⊆ B.flip.polar (B.polar s) := fun x hx y hy => by
   rw [B.flip_apply]
   exact hy x hx
@@ -148,6 +152,11 @@ theorem sInter_polar_finite_subset_eq_polar (s : Set E) :
   simp only [Set.sInter_image, Set.mem_ofPred_eq, Set.mem_iInter, and_imp]
   refine ⟨fun hx a ha ↦ ?_, fun hx F _ hF₂ => polar_antitone _ hF₂ hx⟩
   simpa [mem_polar_singleton] using hx _ (Set.finite_singleton a) (Set.singleton_subset_iff.mpr ha)
+
+open scoped Pointwise in
+theorem smul_mem_polar_iff {s : Set E} {y : F} {c : 𝕜} :
+    c • y ∈ B.polar s ↔ y ∈ B.polar (c • s) := by
+  simp [polar_mem_iff, ← Set.image_smul]
 
 end NormedRing
 
@@ -169,6 +178,12 @@ theorem polar_univ (h : SeparatingRight B) : B.polar Set.univ = {(0 : F)} := by
         mul_inv_cancel_left₀ hc.ne']
     _ ≤ ε * 1 := by gcongr; exact hy _ trivial
     _ = ε := mul_one _
+
+/-- When `B` is left-separating, the closure of `∅` for `B.polar_gc` is `{0}`, whereas its closed
+absolutely convex hull is `∅`. -/
+lemma closureOperator_polar_gc_empty_of_separatingLeft (h : B.SeparatingLeft) :
+    B.polar_gc.closureOperator (∅ : Set E) = {0} := by
+  simp [B.flip.polar_univ (flip_separatingRight.mpr h)]
 
 theorem polar_subMulAction {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) :
     B.polar m = { y | ∀ x ∈ m, B x y = 0 } := by
@@ -201,6 +216,14 @@ lemma _root_.Submodule.coe_orthogonalBilin_span_eq_polar {S : Type*} [SetLike S 
   (since := "2026-12-03")]
 def polarSubmodule {S : Type*} [SetLike S E] [SMulMemClass S 𝕜 E] (m : S) : Submodule 𝕜 F :=
   .copy (⨅ x ∈ m, LinearMap.ker (B x)) (B.polar m) <| by ext; simp [polar_subMulAction]
+
+open scoped Pointwise in
+theorem polar_smul {s : Set E} {c : 𝕜} (hc : c ≠ 0) : B.polar (c • s) = c⁻¹ • B.polar s := by
+  ext; simp [← smul_mem_polar_iff, Set.mem_inv_smul_set_iff₀ hc]
+
+theorem inv_smul_mem_polar_iff {s : Set E} {y : F} {c : 𝕜} (hc : c ≠ 0) :
+    c⁻¹ • y ∈ B.polar s ↔ ∀ x ∈ s, ‖B x y‖ ≤ ‖c‖ := by
+  simp [polar_mem_iff, norm_inv, inv_mul_le_iff₀ (norm_pos_iff.mpr hc)]
 
 end NontriviallyNormedField
 

@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Algebra.Ring.Ideal
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Completion of topological rings:
 
@@ -278,7 +275,7 @@ noncomputable def IsDenseInducing.extendRingHom {i : α →+* β} {f : α →+* 
     exacts [i.map_one.symm, f.map_one.symm]
   map_zero' := by
     convert IsDenseInducing.extend_eq (ue.isDenseInducing dr) hf.continuous 0 <;>
-    simp only [map_zero]
+    simp
   map_add' := by
     have h := (uniformContinuous_uniformly_extend ue dr hf).continuous
     refine fun x y => DenseRange.induction_on₂ dr ?_ (fun a b => ?_) x y

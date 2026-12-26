@@ -7,12 +7,8 @@ module
 
 public import Mathlib.FieldTheory.RatFunc.Valuation -- import originally for deprecation, TODO: shake
 
-import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.Topology.Algebra.Valued.ValuedField
 
 /-!
 # Function fields
@@ -35,10 +31,10 @@ adding them back in lemmas when they are needed.
 
 ## References
 
-* [D. Marcus, *Number Fields*][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, *Algebraic Number Theory*][cassels1967algebraic]
-* [P. Samuel, *Algebraic Theory of Numbers*][samuel1967]
-* [M. Rosen, *Number Theory in Function Fields*][rosen2002]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
+* {cite "rosen2002"}[M. Rosen, _Number Theory in Function Fields_]
 
 ## Tags
 
@@ -74,13 +70,13 @@ theorem functionField_iff (Ft : Type*) [Field Ft] [Algebra F[X] Ft]
     congr
     refine congr_fun (f := fun c => algebraMap Ft K (e c)) ?_ c
     refine IsLocalization.ext (nonZeroDivisors F[X]) _ _ ?_ ?_ ?_ ?_ ?_ <;> intros <;>
-      simp only [map_one, map_mul, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
+      simp [← IsScalarTower.algebraMap_apply]
   constructor <;> intro h
   · let b := Module.finBasis F⟮X⟯ K
     exact (b.mapCoeffs e this).finiteDimensional_of_finite
   · let b := Module.finBasis Ft K
     refine (b.mapCoeffs e.symm ?_).finiteDimensional_of_finite
-    intro c x; convert (this (e.symm c) x).symm; simp only [e.apply_symm_apply]
+    intro c x; convert (this (e.symm c) x).symm; simp [e.apply_symm_apply]
 
 namespace FunctionField
 

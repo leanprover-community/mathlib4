@@ -33,14 +33,14 @@ For implementation details, see `SSet/AnodyneExtensions/PushoutProduct`.
 
 ## References
 
-- [Jack McKoen, *A Formalization of Functor Quasi-Categories in Lean 4*][mckoen2026]
+* {cite "mckoen2026"}[J. A. McKoen, _A Formalization of Functor Quasi-Categories in Lean 4_]
 
 ## Note
 
 The result that the internal hom into a quasi-category is also a quasi-category was first
 formalized by Jack McKoen for his master's thesis, following an approach outlined on
-Kerodon (https://kerodon.net/tag/0066). Specifically, this approach hinges on the lemma
-https://kerodon.net/tag/0079 which is avoided in the mathlib implementation.
+Kerodon ({url}`https://kerodon.net/tag/0066`). Specifically, this approach hinges on the lemma
+{url}`https://kerodon.net/tag/0079` which is avoided in the mathlib implementation.
 -/
 
 public section
@@ -87,7 +87,7 @@ lemma innerFibration_pullbackObjObjπ [Mono i] [InnerFibration p]
   rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
   suffices (MorphismProperty.monomorphisms _).rlp sq₁₃'.π from this _ inferInstance
   rw [rlp_monomorphisms]
-  rintro _ _ _ ⟨n⟩
+  rintro - - - ⟨n⟩
   rw [← internalHomAdjunction₂.hasLiftingProperty_iff
     (Subcomplex.unionProd.pushoutObjObj.{u} _ _),
     Subcomplex.unionProd.pushoutObjObj_ι]

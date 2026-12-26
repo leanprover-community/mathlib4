@@ -17,10 +17,8 @@ Given finitely many metric spaces, one can put the max distance on their product
 a whole family of natural distances, indexed by a parameter `p : ℝ≥0∞`, that also induce
 the product topology. We define them in this file. For `0 < p < ∞`, the distance on `Π i, α i`
 is given by
-$$
-d(x, y) = \left(\sum d(x_i, y_i)^p\right)^{1/p}.
-$$,
-whereas for `p = 0` it is the cardinality of the set ${i | d (x_i, y_i) ≠ 0}$. For `p = ∞` the
+$$`  d(x, y) = \left(\sum d(x_i, y_i)^p\right)^{1/p}.  `,
+whereas for `p = 0` it is the cardinality of the set $`{i | d (x_i, y_i) ≠ 0}`. For `p = ∞` the
 distance is the supremum of the distances.
 
 We give instances of this construction for emetric spaces, metric spaces, normed groups and normed
@@ -41,18 +39,14 @@ If you wish to endow a type synonym of `Π i, α i` with the `L^p` distance, you
 We only deal with the `L^p` distance on a product of finitely many metric spaces, which may be
 distinct. A closely related construction is `lp`, the `L^p` norm on a product of (possibly
 infinitely many) normed spaces, where the norm is
-$$
-\left(\sum ‖f (x)‖^p \right)^{1/p}.
-$$
+$$`  \left(\sum ‖f (x)‖^p \right)^{1/p}.  `
 However, the topology induced by this construction is not the product topology, and some functions
 have infinite `L^p` norm. These subtleties are not present in the case of finitely many metric
 spaces, hence it is worth devoting a file to this specific case which is particularly well behaved.
 
 Another related construction is `MeasureTheory.Lp`, the `L^p` norm on the space of functions from
 a measure space to a normed space, where the norm is
-$$
-\left(\int ‖f (x)‖^p dμ\right)^{1/p}.
-$$
+$$`  \left(\int ‖f (x)‖^p dμ\right)^{1/p}.  `
 This has all the same subtleties as `lp`, and the further subtlety that this only
 defines a seminorm (as almost everywhere zero functions have zero `L^p` norm).
 The construction `PiLp` corresponds to the special case of `MeasureTheory.Lp` in which the basis
@@ -254,7 +248,7 @@ separate from `pi_Lp.pseudo_emetric` since the latter requires the type class hy
 
 Registering this separately allows for a future emetric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance : EDist (PiLp p β) where
   edist f g :=
     if p = 0 then {i | edist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -309,7 +303,7 @@ separate from `pi_Lp.pseudo_metric` since the latter requires the type class hyp
 
 Registering this separately allows for a future metric-like structure on `PiLp p β` for `p < 1`
 satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance : Dist (PiLp p α) where
   dist f g :=
     if p = 0 then {i | dist (f i) (g i) ≠ 0}.toFinite.toFinset.card
@@ -340,7 +334,7 @@ separate from `PiLp.seminormedAddCommGroup` since the latter requires the type c
 `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `PiLp p β` for `p < 1`
-satisfying a relaxed triangle inequality. These are called *quasi-norms*. -/
+satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instNorm : Norm (PiLp p β) where
   norm f :=
     if p = 0 then {i | ‖f i‖ ≠ 0}.toFinite.toFinset.card
@@ -374,7 +368,7 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note [forgetful inheritance]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
@@ -397,13 +391,10 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
   edist_comm := PiLp.edist_comm p
   edist_triangle f g h := by
     rcases p.dichotomy with (rfl | hp)
-    · simp only [edist_eq_iSup]
-      cases isEmpty_or_nonempty ι
-      · simp only [iSup_of_empty, ENNReal.bot_eq_zero, add_zero, nonpos_iff_eq_zero]
-      -- Porting note: `le_iSup` needed some help
-      refine
+    · -- Porting note: `le_iSup` needed some help
+      exact
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
-            (le_iSup (fun k => edist (f k) (g k)) i) (le_iSup (fun k => edist (g k) (h k)) i)
+          (le_iSup (fun k => edist (f k) (g k)) i) (le_iSup (fun k => edist (g k) (h k)) i)
     · simp only [edist_eq_sum (zero_lt_one.trans_le hp)]
       calc
         (∑ i, edist (f i) (h i) ^ p.toReal) ^ (1 / p.toReal) ≤
@@ -437,7 +428,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev pseudoMetricAux : PseudoMetricSpace (PiLp p α) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
     (fun f g => by

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Center of a group with zero
 -/

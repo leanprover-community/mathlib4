@@ -18,7 +18,7 @@ import Mathlib.Data.Multiset.Fintype
 /-!
 # Theory of univariate polynomials
 
-This file starts looking like the ring theory of $R[X]$
+This file starts looking like the ring theory of `R[X]`
 -/
 
 @[expose] public section
@@ -135,7 +135,7 @@ theorem one_lt_rootMultiplicity_iff_isRoot
     1 < p.rootMultiplicity t ↔ p.IsRoot t ∧ (derivative p).IsRoot t := by
   rw [one_lt_rootMultiplicity_iff_isRoot_iterate_derivative h]
   refine ⟨fun h ↦ ⟨h 0 (by simp), h 1 (by simp)⟩, fun ⟨h0, h1⟩ m hm ↦ ?_⟩
-  obtain (_ | _ | m) := m
+  obtain (- | - | m) := m
   exacts [h0, h1, by lia]
 
 end CommRing
@@ -335,6 +335,9 @@ theorem div_def : p / q = C (leadingCoeff q)⁻¹ * (p /ₘ (q * C (leadingCoeff
 theorem mod_def : p % q = p %ₘ (q * C (leadingCoeff q)⁻¹) := rfl
 
 theorem neg_mod : (-p) % q = -(p % q) := by rw [mod_def, mod_def, neg_modByMonic]
+
+theorem C_mul_mod (a : R) (p q : R[X]) : (C a * p) % q = C a * (p % q) := by
+  simp [mod_def, ← smul_eq_C_mul, smul_modByMonic]
 
 theorem modByMonic_eq_mod (p : R[X]) (hq : Monic q) : p %ₘ q = p % q :=
   show p %ₘ q = p %ₘ (q * C (leadingCoeff q)⁻¹) by
@@ -800,6 +803,14 @@ theorem mul_mod_mul_left {p₁ p₂ q : R[X]} : (q * p₁) % (q * p₂) = q * (p
       mod_eq_of_dvd_sub ⟨p₁ / p₂, by rw [← mul_sub, EuclideanDomain.mod_eq_sub_mul_div]; ring⟩
     rw [h1, mod_eq_self_iff (mul_ne_zero hq hp₂), degree_mul, degree_mul]
     exact WithBot.add_lt_add_left (degree_ne_bot.mpr hq) (degree_mod_lt p₁ hp₂)
+
+theorem mod_comp_neg_X (p q : R[X]) : (p % q).comp (-X) = p.comp (-X) % q.comp (-X) := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  have hdvd : q.comp (-X) ∣ (p % q).comp (-X) - p.comp (-X) := by
+    simp [EuclideanDomain.mod_eq_sub_mul_div]
+  rw [← mod_eq_of_dvd_sub hdvd, eq_comm, mod_eq_self_iff (by simpa)]
+  simpa using degree_mod_lt p hq
 
 end Field
 

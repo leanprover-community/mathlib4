@@ -195,7 +195,7 @@ theorem contMDiff_smul {g : M → F} {i} (hg : ∀ x ∈ tsupport (f i), CMDiffA
       <| tsupport_smul_subset_left _ _ hx
 
 /-- If `f` is a smooth partition of unity on a set `s : Set M` and `g : ι → M → F` is a family of
-functions such that `g i` is $C^n$ smooth at every point of the topological support of `f i`, then
+functions such that `g i` is $`C^n` smooth at every point of the topological support of `f i`, then
 the sum `fun x ↦ ∑ᶠ i, f i x • g i x` is smooth on the whole manifold. -/
 theorem contMDiff_finsum_smul {g : ι → M → F}
     (hg : ∀ (i), ∀ x ∈ tsupport (f i), CMDiffAt n (g i) x) :
@@ -291,8 +291,8 @@ theorem isSubordinate_toPartitionOfUnity :
 alias ⟨_, IsSubordinate.toPartitionOfUnity⟩ := isSubordinate_toPartitionOfUnity
 
 /-- If `f` is a smooth partition of unity on a set `s : Set M` subordinate to a family of open sets
-`U : ι → Set M` and `g : ι → M → F` is a family of functions such that `g i` is $C^n$ smooth on
-`U i`, then the sum `fun x ↦ ∑ᶠ i, f i x • g i x` is $C^n$ smooth on the whole manifold. -/
+`U : ι → Set M` and `g : ι → M → F` is a family of functions such that `g i` is $`C^n` smooth on
+`U i`, then the sum `fun x ↦ ∑ᶠ i, f i x • g i x` is $`C^n` smooth on the whole manifold. -/
 theorem IsSubordinate.contMDiff_finsum_smul {g : ι → M → F} (hf : f.IsSubordinate U)
     (ho : ∀ i, IsOpen (U i)) (hg : ∀ i, CMDiff[U i] n (g i)) :
     CMDiff n fun x ↦ ∑ᶠ i, f i x • g i x :=
@@ -510,7 +510,7 @@ theorem exists_contMDiffMap_zero_one_of_isClosed [T2Space M] [SigmaCompactSpace 
   refine
     ⟨⟨_, g.contMDiff_sum.of_le (by simp)⟩, fun x hx => ?_, fun x => g.sum_eq_one, fun x =>
       ⟨g.sum_nonneg x, g.sum_le_one x⟩⟩
-  suffices ∀ i, g i x = 0 by simp only [this, ContMDiffMap.coeFn_mk, finsum_zero, Pi.zero_apply]
+  suffices ∀ i, g i x = 0 by simp [this]
   refine fun i => f.toSmoothPartitionOfUnity_zero_of_zero ?_
   exact notMem_support.1 (subset_compl_comm.1 (hf.support_subset i) hx)
 
@@ -553,8 +553,8 @@ def single (i : ι) (s : Set M) : SmoothPartitionOfUnity ι I M s :=
   (BumpCovering.single i s).toSmoothPartitionOfUnity fun j => by
     classical
     rcases eq_or_ne j i with (rfl | h)
-    · simp only [contMDiff_one, FunLike.coe_one, BumpCovering.coe_single, Pi.single_eq_same]
-    · simp only [contMDiff_zero, BumpCovering.coe_single, Pi.single_eq_of_ne h, FunLike.coe_zero]
+    · simp [contMDiff_one]
+    · simp [contMDiff_zero, Pi.single_eq_of_ne h]
 
 instance [Inhabited ι] (s : Set M) : Inhabited (SmoothPartitionOfUnity ι I M s) :=
   ⟨single I default s⟩
@@ -595,9 +595,9 @@ variable [SigmaCompactSpace M] [T2Space M] {t : M → Set F} {n : ℕ∞}
 /-- Let `V` be a vector bundle over a σ-compact Hausdorff finite-dimensional topological manifold
 `M`. Let `t : M → Set (V x)` be a family of convex sets in the fibers of `V`.
 Suppose that for each point `x₀ : M` there exists a neighborhood `U_x₀` of `x₀` and a local
-section `s_loc : M → V x` such that `s_loc` is $C^n$ smooth on `U_x₀` (when viewed as a map to
+section `s_loc : M → V x` such that `s_loc` is $`C^n` smooth on `U_x₀` (when viewed as a map to
 the total space of the bundle) and `s_loc y ∈ t y` for all `y ∈ U_x₀`.
-Then there exists a global $C^n$ smooth section `s : Cₛ^n⟮I_M; F_fiber, V⟯` such that
+Then there exists a global $`C^n` smooth section `s : Cₛ^n⟮I_M; F_fiber, V⟯` such that
 `s x ∈ t x` for all `x : M`.
 -/
 theorem exists_contMDiffSection_forall_mem_convex_of_local
@@ -644,9 +644,9 @@ theorem exists_contMDiffSection_forall_mem_convex_of_local
 
 /-- Let `M` be a σ-compact Hausdorff finite-dimensional topological manifold. Let `t : M → Set F`
 be a family of convex sets. Suppose that for each point `x : M` there exists a neighborhood
-`U ∈ 𝓝 x` and a function `g : M → F` such that `g` is $C^n$ smooth on `U` and `g y ∈ t y` for all
-`y ∈ U`. Then there exists a $C^n$ smooth function `g : C^n⟮I, M; 𝓘(ℝ, F), F⟯` such that `g x ∈ t x`
-for all `x`.
+`U ∈ 𝓝 x` and a function `g : M → F` such that `g` is $`C^n` smooth on `U` and `g y ∈ t y` for all
+`y ∈ U`. Then there exists a $`C^n` smooth function `g : C^n⟮I, M; 𝓘(ℝ, F), F⟯` such that
+`g x ∈ t x` for all `x`.
 
 This is a special case of `exists_contMDiffSection_forall_mem_convex_of_local` where `V` is the
 trivial bundle. See also `exists_contMDiffMap_mem_convex_of_local_const`. -/
@@ -707,7 +707,7 @@ lemma IsOpen.exists_contMDiff_support_eq_aux {s : Set H} (hs : IsOpen s) :
   rcases h's.exists_contDiff_support_eq with ⟨f, f_supp, f_diff, f_range⟩
   refine ⟨f ∘ I, ?_, ?_, ?_⟩
   · rw [support_comp_eq_preimage, f_supp, ← preimage_comp]
-    simp only [ModelWithCorners.symm_comp_self, preimage_id_eq, id_eq]
+    simp
   · exact f_diff.comp_contMDiff I.contMDiff
   · exact Subset.trans (range_comp_subset_range _ _) f_range
 
@@ -742,7 +742,7 @@ theorem IsOpen.exists_contMDiff_support_eq {s : Set M} (hs : IsOpen s) :
     · apply finsum_eq_zero_of_forall_eq_zero
       intro c
       by_cases Hx : x ∈ tsupport (f c)
-      · suffices g c (chartAt H c x) = 0 by simp only [this, mul_zero]
+      · suffices g c (chartAt H c x) = 0 by simp [this]
         rw [← notMem_support, g_supp, ← mem_preimage, preimage_inter]
         contrapose hx
         simp only [mem_inter_iff, mem_preimage, (chartAt H c).left_inv (hf c Hx)] at hx
@@ -788,7 +788,7 @@ theorem exists_contMDiff_support_eq_eq_one_iff
     simpa only [le_add_iff_nonneg_right] using g_pos x
   -- show that the support is `s`
   · have B : support (fun x ↦ f x + g x) = univ := eq_univ_of_forall (fun x ↦ (A x).ne')
-    simp only [support_div, f_supp, B, inter_univ]
+    simp [f_supp, B]
   -- show that the function equals one exactly on `t`
   · intro x
     simp [div_eq_one_iff_eq (A x).ne', left_eq_add, ← notMem_support, g_supp]

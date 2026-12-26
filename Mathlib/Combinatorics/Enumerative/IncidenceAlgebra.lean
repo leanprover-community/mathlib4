@@ -63,12 +63,13 @@ Here are some additions to this file that could be made in the future:
 
 ## References
 
-* [Aigner, *Combinatorial Theory, Chapter IV*][aigner1997]
-* [Jacobson, *Basic Algebra I, 8.6*][jacobson1974]
-* [Doubilet, Rota, Stanley, *On the foundations of Combinatorial Theory
-  VI*][doubilet_rota_stanley_vi]
-* [Spiegel, O'Donnell, *Incidence Algebras*][spiegel_odonnell1997]
-* [Kung, Rota, Yan, *Combinatorics: The Rota Way, Chapter 3*][kung_rota_yan2009]
+* {cite "aigner1997"}[M. Aigner, _Combinatorial Theory_], Chapter IV
+* {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 8.6
+* {cite "doubilet_rota_stanley_vi"}[P. Doubilet, G.-C. Rota, R. Stanley,
+  _On the foundations of Combinatorial Theory VI_]
+* {cite "spiegel_odonnell1997"}[E. Spiegel, C. J. O'Donnell, _Incidence Algebras_]
+* {cite "kung_rota_yan2009"}[J. P. S. Kung, G.-C. Rota, C. H. Yan,
+  _Combinatorics: The Rota Way_], Chapter 3
 -/
 
 @[expose] public section
@@ -294,7 +295,7 @@ instance algebraRight [PartialOrder α] [LocallyFiniteOrder α] [DecidableEq α]
   algebraMap :=
   { toFun c := algebraMap 𝕜 𝕝 c • (1 : IncidenceAlgebra 𝕝 α)
     map_one' := by
-      ext; simp only [mul_boole, one_apply, smul_eq_mul, constSMul_apply, map_one]
+      ext; simp
     map_mul' c d := by
         ext a b
         obtain rfl | h := eq_or_ne a b

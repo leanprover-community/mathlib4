@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Ring.Parity
 /-!
 # Basic parity lemmas for the ring `ℤ`
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section
@@ -20,7 +20,7 @@ assert_not_exists DenselyOrdered Set.Subsingleton
 
 namespace Int
 
-/-! #### Parity -/
+/-! ## Parity -/
 
 variable {m n : ℤ}
 

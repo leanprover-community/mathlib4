@@ -193,31 +193,31 @@ theorem IsLittleO.trans_tendsto (hfg : f'' =o[l] g'') (hg : Tendsto g'' l (𝓝 
 lemma isLittleO_id_one [One F''] [NeZero (1 : F'')] : (fun x : E'' => x) =o[𝓝 0] (1 : E'' → F'') :=
   isLittleO_id_const one_ne_zero
 
-theorem continuousAt_iff_isLittleO {α : Type*} {E : Type*} [NormedAddCommGroup E] [One F]
-    [NormOneClass F] [TopologicalSpace α] {f : α → E} {x : α} :
-    (ContinuousAt f x) ↔ (f · - f x) =o[𝓝 x] (fun (_ : α) ↦ (1 : F)) := by
+theorem continuousAt_iff_isLittleO {X E : Type*} [NormedAddCommGroup E] [One F]
+    [NormOneClass F] [TopologicalSpace X] {f : X → E} {x : X} :
+    (ContinuousAt f x) ↔ (f · - f x) =o[𝓝 x] (fun (_ : X) ↦ (1 : F)) := by
   simp [ContinuousAt, ← tendsto_sub_nhds_zero_iff]
 
-theorem _root_.ContinuousAt.isLittleO {α : Type*} {E : Type*} [NormedAddCommGroup E] [One F]
-    [NormOneClass F] [TopologicalSpace α] {f : α → E} {x : α} (hcont : ContinuousAt f x) :
+theorem _root_.ContinuousAt.isLittleO {X E : Type*} [NormedAddCommGroup E] [One F]
+    [NormOneClass F] [TopologicalSpace X] {f : X → E} {x : X} (hcont : ContinuousAt f x) :
     (f · - f x) =o[𝓝 x] (fun _ ↦ (1 : F)) :=
   continuousAt_iff_isLittleO.mp hcont
 
-theorem _root_.ContinuousAt.isBigO {α : Type*} {E : Type*} [NormedAddCommGroup E]
-    [One F] [NormOneClass F] [TopologicalSpace α] {f : α → E} {x : α}
+theorem _root_.ContinuousAt.isBigO {X E : Type*} [NormedAddCommGroup E]
+    [One F] [NormOneClass F] [TopologicalSpace X] {f : X → E} {x : X}
     (hcont : ContinuousAt f x) :
     f =O[𝓝 x] (fun _ ↦ (1 : F)) :=
   hcont.isLittleO.isBigO.congr_of_sub.mpr (isBigO_const_one ..)
 
-theorem _root_.ContinuousAt.isTheta {α F : Type*} {E : Type*} [NormedAddCommGroup E]
-    [NormedAddCommGroup F] [One F] [NormOneClass F] [TopologicalSpace α]
-    {f : α → E} {x : α} (hcont : ContinuousAt f x) (hne : f x ≠ 0) :
+theorem _root_.ContinuousAt.isTheta {X E F : Type*} [NormedAddCommGroup E]
+    [NormedAddCommGroup F] [One F] [NormOneClass F] [TopologicalSpace X]
+    {f : X → E} {x : X} (hcont : ContinuousAt f x) (hne : f x ≠ 0) :
     f =Θ[𝓝 x] (fun _ ↦ (1 : F)) := by
   refine ⟨hcont.isBigO, ?_⟩
   rw [isBigO_const_left_iff_pos_le_norm <| ne_of_apply_ne (fun x ↦ ‖x‖) (by simp)]
   exact ⟨_, half_pos (norm_pos_iff.mpr hne), hcont.tendsto.norm.eventually_const_le (by simpa)⟩
 
-/-! ### Multiplication -/
+/-! ## Multiplication -/
 
 theorem IsBigO.of_pow {f : α → 𝕜} {g : α → R} {n : ℕ} (hn : n ≠ 0) (h : (f ^ n) =O[l] (g ^ n)) :
     f =O[l] g := by
@@ -234,7 +234,7 @@ theorem IsBigO.pow_of_le_right {f : α → ℝ}
   rw [isBigOWith_iff]
   exact hf.mono fun x hx ↦ by simp [abs_eq_self.mpr (zero_le_one.trans hx), pow_le_pow_right₀ hx h]
 
-/-! ### Scalar multiplication -/
+/-! ## Scalar multiplication -/
 
 section SMulConst
 
@@ -377,7 +377,7 @@ theorem IsLittleO.finsetProd {R 𝕜 : Type*} [SeminormedCommRing R] [NormedFiel
 
 end Prod
 
-/-! ### Relation between `f = o(g)` and `f / g → 0` -/
+/-! ## Relation between `f = o(g)` and `f / g → 0` -/
 
 theorem IsLittleO.tendsto_div_nhds_zero {f g : α → 𝕜} (h : f =o[l] g) :
     Tendsto (fun x => f x / g x) l (𝓝 0) :=
@@ -449,7 +449,7 @@ theorem isLittleO_const_id_atTop (c : E'') : (fun _x : ℝ => c) =o[atTop] id :=
 theorem isLittleO_const_id_atBot (c : E'') : (fun _x : ℝ => c) =o[atBot] id :=
   isLittleO_const_left.2 <| Or.inr tendsto_abs_atBot_atTop
 
-/-! ### Relation between `f = o(g)` and `g / f → ∞` -/
+/-! ## Relation between `f = o(g)` and `g / f → ∞` -/
 
 section div_tendsto_infty
 
@@ -469,7 +469,7 @@ theorem IsLittleO.of_tendsto_div_atBot (h : Tendsto (fun x ↦ g x / f x) l atBo
 
 end div_tendsto_infty
 
-/-! ### Equivalent definitions of the form `∃ φ, u =ᶠ[l] φ * v` in a `NormedField`. -/
+/-! ## Equivalent definitions of the form `∃ φ, u =ᶠ[l] φ * v` in a `NormedField`. -/
 
 section ExistsMulEq
 
@@ -526,7 +526,7 @@ alias ⟨IsLittleO.exists_eq_mul, _⟩ := isLittleO_iff_exists_eq_mul
 
 end ExistsMulEq
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 theorem div_isBoundedUnder_of_isBigO {α : Type*} {l : Filter α} {f g : α → 𝕜} (h : f =O[l] g) :
     IsBoundedUnder (· ≤ ·) l fun x => ‖f x / g x‖ := by
@@ -815,12 +815,12 @@ lemma Summable.mul_tendsto_const {F ι : Type*} [NormedRing F] [NormMulClass F] 
 
 namespace OpenPartialHomeomorph
 
-variable {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {E : Type*} [Norm E] {F : Type*} [Norm F]
 
 /-- Transfer `IsBigOWith` over an `OpenPartialHomeomorph`. -/
-theorem isBigOWith_congr (e : OpenPartialHomeomorph α β) {b : β} (hb : b ∈ e.target) {f : β → E}
-    {g : β → F} {C : ℝ} : IsBigOWith C (𝓝 b) f g ↔ IsBigOWith C (𝓝 (e.symm b)) (f ∘ e) (g ∘ e) :=
+theorem isBigOWith_congr (e : OpenPartialHomeomorph X Y) {b : Y} (hb : b ∈ e.target) {f : Y → E}
+    {g : Y → F} {C : ℝ} : IsBigOWith C (𝓝 b) f g ↔ IsBigOWith C (𝓝 (e.symm b)) (f ∘ e) (g ∘ e) :=
   ⟨fun h =>
     h.comp_tendsto <| by
       have := e.continuousAt (e.map_target hb)
@@ -831,14 +831,14 @@ theorem isBigOWith_congr (e : OpenPartialHomeomorph α β) {b : β} (hb : b ∈ 
       ((e.eventually_right_inverse hb).mono fun _ hx => congr(g $hx))⟩
 
 /-- Transfer `IsBigO` over an `OpenPartialHomeomorph`. -/
-theorem isBigO_congr (e : OpenPartialHomeomorph α β) {b : β} (hb : b ∈ e.target) {f : β → E}
-    {g : β → F} : f =O[𝓝 b] g ↔ (f ∘ e) =O[𝓝 (e.symm b)] (g ∘ e) := by
+theorem isBigO_congr (e : OpenPartialHomeomorph X Y) {b : Y} (hb : b ∈ e.target) {f : Y → E}
+    {g : Y → F} : f =O[𝓝 b] g ↔ (f ∘ e) =O[𝓝 (e.symm b)] (g ∘ e) := by
   simp only [isBigO_iff_isBigOWith]
   exact exists_congr fun C => e.isBigOWith_congr hb
 
 /-- Transfer `IsLittleO` over an `OpenPartialHomeomorph`. -/
-theorem isLittleO_congr (e : OpenPartialHomeomorph α β) {b : β} (hb : b ∈ e.target) {f : β → E}
-    {g : β → F} : f =o[𝓝 b] g ↔ (f ∘ e) =o[𝓝 (e.symm b)] (g ∘ e) := by
+theorem isLittleO_congr (e : OpenPartialHomeomorph X Y) {b : Y} (hb : b ∈ e.target) {f : Y → E}
+    {g : Y → F} : f =o[𝓝 b] g ↔ (f ∘ e) =o[𝓝 (e.symm b)] (g ∘ e) := by
   simp only [isLittleO_iff_forall_isBigOWith]
   exact forall₂_congr fun c _hc => e.isBigOWith_congr hb
 
@@ -846,24 +846,24 @@ end OpenPartialHomeomorph
 
 namespace Homeomorph
 
-variable {α : Type*} {β : Type*} [TopologicalSpace α] [TopologicalSpace β]
+variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 variable {E : Type*} [Norm E] {F : Type*} [Norm F]
 
 open Asymptotics
 
 /-- Transfer `IsBigOWith` over a `Homeomorph`. -/
-theorem isBigOWith_congr (e : α ≃ₜ β) {b : β} {f : β → E} {g : β → F} {C : ℝ} :
+theorem isBigOWith_congr (e : X ≃ₜ Y) {b : Y} {f : Y → E} {g : Y → F} {C : ℝ} :
     IsBigOWith C (𝓝 b) f g ↔ IsBigOWith C (𝓝 (e.symm b)) (f ∘ e) (g ∘ e) :=
   e.toOpenPartialHomeomorph.isBigOWith_congr trivial
 
 /-- Transfer `IsBigO` over a `Homeomorph`. -/
-theorem isBigO_congr (e : α ≃ₜ β) {b : β} {f : β → E} {g : β → F} :
+theorem isBigO_congr (e : X ≃ₜ Y) {b : Y} {f : Y → E} {g : Y → F} :
     f =O[𝓝 b] g ↔ (f ∘ e) =O[𝓝 (e.symm b)] (g ∘ e) := by
   simp only [isBigO_iff_isBigOWith]
   exact exists_congr fun C => e.isBigOWith_congr
 
 /-- Transfer `IsLittleO` over a `Homeomorph`. -/
-theorem isLittleO_congr (e : α ≃ₜ β) {b : β} {f : β → E} {g : β → F} :
+theorem isLittleO_congr (e : X ≃ₜ Y) {b : Y} {f : Y → E} {g : Y → F} :
     f =o[𝓝 b] g ↔ (f ∘ e) =o[𝓝 (e.symm b)] (g ∘ e) := by
   simp only [isLittleO_iff_forall_isBigOWith]
   exact forall₂_congr fun c _hc => e.isBigOWith_congr
@@ -872,7 +872,7 @@ end Homeomorph
 
 namespace ContinuousOn
 
-variable {α E F : Type*} [TopologicalSpace α] {s : Set α} {f : α → E} {c : F}
+variable {X E F : Type*} [TopologicalSpace X] {s : Set X} {f : X → E} {c : F}
 
 section IsBigO
 

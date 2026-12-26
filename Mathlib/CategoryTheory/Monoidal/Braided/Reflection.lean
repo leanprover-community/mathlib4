@@ -25,8 +25,9 @@ apply Day's reflection theorem to prove that `C` is also closed monoidal.
 
 ## References
 
-* We follow the proof on nLab, see https://ncatlab.org/nlab/show/Day%27s+reflection+theorem.
-* The original paper is [day1972] *A reflection theorem for closed categories*, by Day, 1972.
+* We follow the proof on nLab, see {url}`https://ncatlab.org/nlab/show/Day%27s+reflection+theorem`.
+* The original paper is {cite "day1972"}[B. Day, _A reflection theorem for closed categories_],
+  1972.
 -/
 
 @[expose] public section
@@ -116,7 +117,6 @@ theorem isIso_tfae : List.TFAE
     -- It is enough to show that the unit is a split monomorphism, and the retraction is given
     -- by `adjRetraction` above.
     let _ : Reflective R := { L := L, adj := adj }
-    have : IsIso adj.toMonad.μ := μ_iso_of_reflective (R := R)
     dsimp
     rw [← dsimp% [Adjunction.toMonad] adj.toMonad.isSplitMono_iff_isIso_unit]
     exact ⟨⟨adjRetraction adj _ _, adjRetraction_is_retraction adj _ _⟩⟩

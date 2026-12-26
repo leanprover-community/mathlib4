@@ -75,8 +75,8 @@ end Pi
 
 section Prod
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {A : Type*} [TopologicalSpace A]
-  {f₀ f₁ : C(A, α)} {g₀ g₁ : C(A, β)} {S : Set A}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {A : Type*} [TopologicalSpace A]
+  {f₀ f₁ : C(A, X)} {g₀ g₁ : C(A, Y)} {S : Set A}
 
 /-- The product of homotopies `F` and `G`,
   where `F` takes `f₀` to `f₁` and `G` takes `g₀` to `g₁` -/
@@ -84,8 +84,8 @@ variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {A : Type*}
 def Homotopy.prod (F : Homotopy f₀ f₁) (G : Homotopy g₀ g₁) :
     Homotopy (ContinuousMap.prodMk f₀ g₀) (ContinuousMap.prodMk f₁ g₁) where
   toFun t := (F t, G t)
-  map_zero_left x := by simp only [prod_eval, Homotopy.apply_zero]
-  map_one_left x := by simp only [prod_eval, Homotopy.apply_one]
+  map_zero_left x := by simp
+  map_one_left x := by simp
 
 /-- The relative product of homotopies `F` and `G`,
   where `F` takes `f₀` to `f₁` and `G` takes `g₀` to `g₁` -/
@@ -155,7 +155,7 @@ end Pi
 
 section Prod
 
-variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] {a₁ a₂ a₃ : α} {b₁ b₂ b₃ : β}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {a₁ a₂ a₃ : X} {b₁ b₂ b₃ : Y}
   {p₁ p₁' : Path a₁ a₂} {p₂ p₂' : Path b₁ b₂} (q₁ : Path.Homotopic.Quotient a₁ a₂)
   (q₂ : Path.Homotopic.Quotient b₁ b₂)
 
@@ -182,9 +182,9 @@ This is `trans_prod_eq_prod_trans` descended to the quotient. -/
 theorem comp_prod_eq_prod_comp : prod q₁ q₂ ⬝ prod r₁ r₂ = prod (q₁ ⬝ r₁) (q₂ ⬝ r₂) := by
   induction q₁, q₂ using Path.Homotopic.Quotient.ind₂
   induction r₁, r₂ using Path.Homotopic.Quotient.ind₂
-  simp only [prod_lift, ← Path.Homotopic.Quotient.mk_trans, Path.trans_prod_eq_prod_trans]
+  simp [prod_lift, ← Path.Homotopic.Quotient.mk_trans, Path.trans_prod_eq_prod_trans]
 
-variable {c₁ c₂ : α × β}
+variable {c₁ c₂ : X × Y}
 
 /-- Abbreviation for projection onto the left coordinate of a path class. -/
 abbrev projLeft (p : Path.Homotopic.Quotient c₁ c₂) : Path.Homotopic.Quotient c₁.1 c₂.1 :=

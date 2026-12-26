@@ -157,7 +157,7 @@ protected def symm : PartialEquiv β α where
 instance : CoeFun (PartialEquiv α β) fun _ => α → β :=
   ⟨PartialEquiv.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (e : PartialEquiv α β) : β → α :=
   e.symm
 

@@ -142,7 +142,7 @@ protected theorem continuous (f : 𝓓^{n}(Ω, F)) : Continuous f :=
 theorem toFun_eq_coe {f : 𝓓^{n}(Ω, F)} : f.toFun = (f : E → F) :=
   rfl
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (f : 𝓓^{n}(Ω, F)) : E → F := f
 
 initialize_simps_projections TestFunction (toFun → coe, as_prefix coe)
@@ -183,7 +183,7 @@ theorem coe_mk {f : E → F} {contDiff : ContDiff ℝ n f} {hasCompactSupport : 
 section AddCommGroup
 
 instance : Zero 𝓓^{n}(Ω, F) where
-  zero := ⟨0, contDiff_zero_fun, .zero, by simp only [tsupport_zero, empty_subset]⟩
+  zero := ⟨0, contDiff_zero_fun, .zero, by simp⟩
 
 instance : IsZeroApply 𝓓^{n}(Ω, F) where
 
@@ -275,7 +275,7 @@ limit of the `𝓓^{n}_{K}(E, F)`s **in the category of locally convex topologic
 (over ℝ). See `TestFunction.continuous_iff_continuous_comp` for the corresponding universal
 property.
 
-More concretely, this is defined as the infimum of *all* locally convex topologies which are
+More concretely, this is defined as the infimum of _all_ locally convex topologies which are
 coarser than the "original topology" `TestFunction.originalTop`, which corresponds to taking
 the inductive limit in the category of topological spaces. -/
 noncomputable instance topologicalSpace : TopologicalSpace 𝓓^{n}(Ω, F) :=
@@ -384,16 +384,16 @@ protected noncomputable def limitCLM [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 
     set K : Compacts E := ⟨tsupport f ∪ tsupport g, .union f.hasCompactSupport g.hasCompactSupport⟩
     have K_sub_Ω : (K : Set E) ⊆ Ω := union_subset f.tsupport_subset g.tsupport_subset
     let f_K : 𝓓^{n}_{K}(E, F) :=
-      .of_support_subset f.contDiff (subset_closure.trans subset_union_left)
+      .ofSupportSubset f.contDiff (subset_closure.trans subset_union_left)
     let g_K : 𝓓^{n}_{K}(E, F) :=
-      .of_support_subset g.contDiff (subset_closure.trans subset_union_right)
+      .ofSupportSubset g.contDiff (subset_closure.trans subset_union_right)
     change toFun (ofSupportedIn K_sub_Ω (f_K + g_K)) =
       toFun (ofSupportedIn K_sub_Ω f_K) + toFun (ofSupportedIn K_sub_Ω g_K)
     simp [toFun_eq_T]
   haveI toFun_smul (c : 𝕜) (f : 𝓓^{n}(Ω, F)) : toFun (c • f) = c • toFun f := by
     set K : Compacts E := ⟨tsupport f, f.hasCompactSupport⟩
     have K_sub_Ω : (K : Set E) ⊆ Ω := f.tsupport_subset
-    let f_K : 𝓓^{n}_{K}(E, F) := .of_support_subset f.contDiff subset_closure
+    let f_K : 𝓓^{n}_{K}(E, F) := .ofSupportSubset f.contDiff subset_closure
     change toFun (ofSupportedIn K_sub_Ω (c • f_K)) = c • toFun (ofSupportedIn K_sub_Ω f_K)
     simp [toFun_eq_T]
   TestFunction.mkCLM 𝕜 toFun toFun_add toFun_smul
@@ -715,7 +715,7 @@ variable [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 F₁] [NormedSpace ℝ F₃]
 
 -- TODO: semilinearize
 /-- Given a continuous `𝕜`-bilinear map `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃`, a measure `μ` on `E`,
-and a function `φ : E → F₂` which is locally `μ`-integrable, this is the *continuous* `𝕜`-linear map
+and a function `φ : E → F₂` which is locally `μ`-integrable, this is the _continuous_ `𝕜`-linear map
 `f ↦ ∫ x, B (f x) (φ x) ∂μ` from `𝓓^{n}(E, F₁)` to `F₃`. Otherwise, this is the zero map. -/
 noncomputable def integralAgainstBilinCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (μ : Measure E) (φ : E → F₂) :
     𝓓^{n}(Ω, F₁) →L[𝕜] F₃ := open scoped Classical in
@@ -770,7 +770,7 @@ section bilin
 
 open ContinuousLinearMap Finset
 
-/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on 𝓓^{n}_(E, F₁),
+/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function. -/
 noncomputable def bilinLeftCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) {g : E → F₂} (hg : ContDiff ℝ n g) :
     𝓓^{n}(Ω, F₁) →L[𝕜] 𝓓^{n}(Ω, F₃) :=
@@ -838,6 +838,18 @@ theorem smulLeftCLM_neg {g : E → 𝕜} (hg : ContDiff ℝ n g) :
     smulLeftCLM Ω F₁ n (-g) = -smulLeftCLM Ω F₁ n g := by
   ext f x
   simp [Pi.neg_def, hg, hg.neg, neg_smul]
+
+theorem tsupport_smulLeftCLM_subset_left (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport g := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_left g f
+  · simp [smulLeftCLM, hg]
+
+theorem tsupport_smulLeftCLM_subset_right (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport f := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_right g f
+  · simp [smulLeftCLM, hg]
 
 end smul
 

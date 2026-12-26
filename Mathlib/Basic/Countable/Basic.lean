@@ -28,7 +28,7 @@ instance : Countable ℤ :=
   Countable.of_equiv ℕ Equiv.intEquivNat.symm
 
 /-!
-### Definition in terms of `Function.Embedding`
+## Definition in terms of `Function.Embedding`
 -/
 
 section Embedding
@@ -53,7 +53,7 @@ protected lemma Function.Embedding.uncountable [Uncountable α] (f : α ↪ β) 
 end Embedding
 
 /-!
-### Operations on `Type*`s
+## Operations on `Type*`s
 -/
 
 section type
@@ -142,7 +142,7 @@ section sort
 variable {α : Sort u} {β : Sort v} {π : α → Sort w}
 
 /-!
-### Operations on `Sort*`s
+## Operations on `Sort*`s
 -/
 
 instance [Countable α] [Countable β] : Countable (α ⊕' β) :=

@@ -9,8 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.Analysis.Normed.MulAction
 public import Mathlib.LinearAlgebra.DFinsupp
 
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
-
 /-! # Constructions of continuous linear maps between (semi-)normed spaces
 
 A fundamental fact about (semi-)linear maps between normed spaces over sensible fields is that

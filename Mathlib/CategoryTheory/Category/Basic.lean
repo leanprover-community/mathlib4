@@ -27,7 +27,7 @@ Introduces notations in the `CategoryTheory` scope
 * `f ≫ g` for composition in the 'arrows' convention (type as `\gg`).
 
 Users may like to add `g ⊚ f` for composition in the standard convention, using
-```lean
+```code lean
 local notation:80 g " ⊚ " f:80 => CategoryTheory.CategoryStruct.comp f g    -- type as \oo
 ```
 -/
@@ -95,23 +95,23 @@ input parameter types. For example:
 * `HasLimitsOfSize.{v₁, u₁} (C : Type u) [Category.{v} C]` — the shape universes `v₁, u₁`
   are not determined by `C`
 * `Small.{w} (α : Type v)` — the target universe `w` is not determined by `α`
-  (but `v` is determined by `α`, so `v` *is* an output)
+  (but `v` is determined by `α`, so `v` _is_ an output)
 * `Functor.IsContinuous.{t} (F) (J) (K)` — the sheaf type universe `t` is not determined
   by `F`, `J`, `K`
 * `UnivLE.{u, v}` — has no input parameters at all
 
-By default (since https://github.com/leanprover/lean4/pull/12286), Lean treats any universe
+By default (since {url}`https://github.com/leanprover/lean4/pull/12286`), Lean treats any universe
 parameter not occurring in input types as an output parameter, and erases it from typeclass
 resolution cache keys. This means that queries differing only in such a universe share a
 cache entry — the first result found is reused.
 
 This is correct when the universe truly is determined by the inputs (e.g., `v` in
-`Small.{w} (α : Type v)`), but incorrect when the universe is part of the *question*
+`Small.{w} (α : Type v)`), but incorrect when the universe is part of the _question_
 (e.g., `v` in `Category.{v} C`). Cache collisions cause "stuck at solving universe constraint"
 errors or silent misresolution.
 
 The `@[univ_out_params]` attribute
-(from https://github.com/leanprover/lean4/pull/12423) overrides the default:
+(from {url}`https://github.com/leanprover/lean4/pull/12423`) overrides the default:
 * `@[univ_out_params]` — no universe parameters are output (all kept in cache key)
 * `@[univ_out_params v]` — only `v` is output
 
@@ -161,7 +161,7 @@ open Lean Meta Elab.Tactic in
 doing the more expensive `aesop` tactic.
 
 This gives a speedup because `simp` (called by `aesop`) can be very slow.
-https://github.com/leanprover-community/mathlib4/pull/25475 contains measurements from June 2025.
+{url}`https://github.com/leanprover-community/mathlib4/pull/25475` contains measurements from June 2025.
 
 Implementation notes:
 
@@ -170,7 +170,7 @@ Implementation notes:
   e.g. if the goal is `2 = 1 + 1`, the `rfl` tactic will give a proof of type `2 = 2`.
   Starting a proof with `refine id ?_` is a trick to make sure that the proof has exactly
   the expected type, in this case `2 = 1 + 1`. See also
-  https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof
+  {url}`https://leanprover.zulipchat.com/#narrow/channel/270676-lean4/topic/changing.20a.20proof.20can.20break.20a.20later.20proof`
 * `apply_rfl`:
   `rfl` is a macro that attempts both `eq_refl` and `apply_rfl`. Since `apply_rfl`
   subsumes `eq_refl`, we can use `apply_rfl` instead. This fails twice as fast as `rfl`.
@@ -303,7 +303,7 @@ theorem eq_of_comp_left_eq {f g : X ⟶ Y} (w : ∀ {Z : C} (h : Y ⟶ Z), f ≫
 @[to_dual eq_of_comp_right_eq']
 theorem eq_of_comp_left_eq' (f g : X ⟶ Y)
     (w : (fun {Z} (h : Y ⟶ Z) => f ≫ h) = fun {Z} (h : Y ⟶ Z) => g ≫ h) : f = g :=
-  eq_of_comp_left_eq @fun Z h => by convert congr_fun (congr_fun w Z) h
+  eq_of_comp_left_eq @fun Z h => congr_fun (congr_fun w Z) h
 
 @[to_dual id_of_comp_right_id]
 theorem id_of_comp_left_id (f : X ⟶ X) (w : ∀ {Y : C} (g : X ⟶ Y), f ≫ g = g) : f = 𝟙 X := by
@@ -343,7 +343,7 @@ theorem cancel_epi (f : X ⟶ Y) [Epi f] {g h : Y ⟶ Z} : f ≫ g = f ≫ h ↔
 @[to_dual]
 theorem cancel_epi_assoc_iff (f : X ⟶ Y) [Epi f] {g h : Y ⟶ Z} {W : C} {k l : Z ⟶ W} :
     (f ≫ g) ≫ k = (f ≫ h) ≫ l ↔ g ≫ k = h ≫ l :=
-  ⟨fun p => (cancel_epi f).1 <| by simpa using p, fun p => by simp only [Category.assoc, p]⟩
+  ⟨fun p => (cancel_epi f).1 <| by simpa using p, fun p => by simp [p]⟩
 
 @[to_dual]
 theorem cancel_epi_id (f : X ⟶ Y) [Epi f] {h : Y ⟶ Y} : f ≫ h = f ↔ h = 𝟙 Y := by
@@ -370,7 +370,7 @@ theorem epi_comp' {f : X ⟶ Y} {g : Y ⟶ Z} (hf : Epi f) (hg : Epi g) : Epi (f
 
 @[to_dual (reorder := f g)]
 theorem epi_of_epi (f : X ⟶ Y) (g : Y ⟶ Z) [Epi (f ≫ g)] : Epi g :=
-  ⟨fun _ _ w => (cancel_epi (f ≫ g)).1 <| by simp only [Category.assoc, w]⟩
+  ⟨fun _ _ w => (cancel_epi (f ≫ g)).1 <| by simp [w]⟩
 
 @[to_dual]
 theorem epi_of_epi_fac {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z} [Epi h] (w : f ≫ g = h) : Epi g := by

@@ -13,7 +13,7 @@ import Mathlib.Data.Int.Basic
 /-!
 # Facts about `ℤ` as an (unbundled) ordered group
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## Recursors
 

@@ -8,7 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
 
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
 /-! # The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
@@ -199,7 +198,7 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates
   simp_rw [contMDiffWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hb₂, ?_⟩
   apply (ContMDiffWithinAt.continuousAlternatingMap_apply hϕ
-    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert m₀ s)
+    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert_self m₀ s)
   have A : ∀ᶠ m in 𝓝[insert m₀ s] m₀, b₂ m ∈ (trivializationAt F₂ E₂ (b₂ m₀)).baseSet := by
     apply hb₂.continuousWithinAt
     apply (trivializationAt F₂ E₂ (b₂ m₀)).open_baseSet.mem_nhds

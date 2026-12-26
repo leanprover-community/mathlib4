@@ -161,7 +161,7 @@ variable [ContinuousAdd V]
 noncomputable instance : DistribMulAction ℝ (ConvexBody V) :=
   SetLike.coe_injective.distribMulAction ⟨⟨_, coe_zero⟩, coe_add⟩ coe_smul
 
-/-- The convex bodies in a fixed space $V$ form a module over the nonnegative reals. -/
+/-- The convex bodies in a fixed space `V` form a module over the nonnegative reals. -/
 noncomputable instance : Module ℝ≥0 (ConvexBody V) where
   add_smul c d K := SetLike.ext' <| Convex.add_smul K.convex c.coe_nonneg d.coe_nonneg
   zero_smul K := SetLike.ext' <| Set.zero_smul_set K.nonempty
@@ -179,7 +179,7 @@ theorem hausdorffEDist_ne_top {K L : ConvexBody V} : Metric.hausdorffEDist (K : 
   apply_rules [Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded, ConvexBody.nonempty,
     ConvexBody.isBounded]
 
-/-- Convex bodies in a fixed seminormed space $V$ form a pseudo-metric space under the Hausdorff
+/-- Convex bodies in a fixed seminormed space `V` form a pseudo-metric space under the Hausdorff
 metric. -/
 noncomputable instance : PseudoMetricSpace (ConvexBody V) where
   dist K L := Metric.hausdorffDist (K : Set V) L

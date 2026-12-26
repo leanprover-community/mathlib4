@@ -8,8 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
-import Mathlib.Topology.Order.LeftRightLim
-
 /-!
 # Stieltjes measures on the real line
 
@@ -85,7 +83,7 @@ def botSet : Set R := {x | IsBot x}
 
 @[simp] lemma Ioc_sdiff_botSet (a b : R) : Ioc a b \ botSet = Ioc a b := by
   rw [sdiff_eq_left, disjoint_iff_forall_ne]
-  rintro c ⟨hc, _⟩ _ hc' rfl
+  rintro c ⟨hc, -⟩ _ hc' rfl
   exact (hc' a).not_gt hc
 
 @[deprecated (since := "2026-06-03")] alias Ioc_diff_botSet := Ioc_sdiff_botSet
@@ -485,7 +483,7 @@ theorem measurableSet_Ioi {c : R} : MeasurableSet[f.outer.caratheodory] (Ioi c) 
   · simp only [hac, hbc, Ioc_inter_Ioi, Ioc_sdiff_Ioi, f.length_Ioc, min_eq_right,
       le_refl, Ioc_eq_empty, add_zero, max_eq_left, f.length_empty, not_lt]
 
-theorem outer_trim [MeasurableSpace R] [BorelSpace R] [DenselyOrdered R] :
+theorem outer_trim [MeasurableSpace R] [OpensMeasurableSpace R] [DenselyOrdered R] :
     f.outer.trim = f.outer := by
   refine le_antisymm (fun s => ?_) (OuterMeasure.le_trim _)
   rw [OuterMeasure.trim_eq_iInf]
@@ -642,7 +640,6 @@ theorem measure_Iic {l : ℝ} (hf : Tendsto f atBot (𝓝 l)) (x : R) :
 
 lemma measure_Iio {l : ℝ} (hf : Tendsto f atBot (𝓝 l)) (x : R) :
     f.measure (Iio x) = ofReal (leftLim f x - l) := by
-  have : Nonempty R := ⟨x⟩
   rw [← Iic_sdiff_right, measure_sdiff _ (nullMeasurableSet_singleton x), measure_singleton,
     f.measure_Iic hf, ← ofReal_sub _ (sub_nonneg.mpr <| Monotone.leftLim_le f.mono le_rfl)]
     <;> simp
@@ -687,7 +684,6 @@ lemma measure_Iic_of_tendsto_atBot_atBot (hf : Tendsto f atBot atBot) (x : R) :
 
 lemma measure_Iio_of_tendsto_atBot_atBot (hf : Tendsto f atBot atBot) (x : R) :
     f.measure (Iio x) = ∞ := by
-  have : Nonempty R := ⟨x⟩
   cases botOrderOrNoBotOrder R
   · rw [atBot_eq_pure_of_isBot isBot_bot] at hf
     simpa using (tendsto_pure_left.1 hf) _ (Iio_mem_atBot (f ⊥))

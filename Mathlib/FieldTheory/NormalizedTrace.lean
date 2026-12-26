@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.Trace.Basic
 /-!
 # Normalized trace
 
-This file defines the *normalized trace* map; that is, an `F`-linear map from the algebraic closure
+This file defines the _normalized trace_ map; that is, an `F`-linear map from the algebraic closure
 of `F` to `F` defined as the trace of an element from its adjoin extension divided by its degree.
 
 To avoid heavy imports, we define it here as a map from an arbitrary algebraic (equivalently
@@ -208,7 +208,6 @@ theorem normalizedTrace_trans_apply [Algebra.IsIntegral E K] [CharZero E] (a : K
   let E₀ := IntermediateField.adjoin F S
   have : FiniteDimensional F E₀ := IntermediateField.finiteDimensional_adjoin
     fun x _ ↦ Algebra.IsIntegral.isIntegral x
-  have : Algebra.IsIntegral E₀ E := IsIntegral.tower_top F
   have : Algebra.IsIntegral E₀ K := IsIntegral.trans E
   have hsub : S ⊆ (algebraMap E₀ E).range :=
     Subalgebra.range_algebraMap E₀.toSubalgebra ▸ IntermediateField.subset_adjoin F S

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.AlgCat.TensorAlgebra
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf
 public import Mathlib.CategoryTheory.Sites.LocallyBijective
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves of modules over a sheaf of rings
 
@@ -135,7 +132,7 @@ lemma add_val {M N : SheafOfModules.{v} R} (f g : M ⟶ N) :
     (f + g).val = f.val + g.val := rfl
 
 instance : Preadditive (SheafOfModules.{v} R) where
-  add_comp := by intros; ext1; dsimp; simp only [Preadditive.add_comp]
+  add_comp := by intros; ext1; dsimp; simp
   comp_add := by tauto
 
 instance : (forget R).Additive where

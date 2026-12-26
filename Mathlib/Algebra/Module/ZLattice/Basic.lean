@@ -132,13 +132,13 @@ def ceil (m : E) : span ℤ (Set.range b) := ∑ i, ⌈b.repr m i⌉ • b.restr
 @[simp]
 theorem repr_floor_apply (m : E) (i : ι) : b.repr (floor b m) i = ⌊b.repr m i⌋ := by
   classical simp only [floor, ← Int.cast_smul_eq_zsmul K, b.repr.map_smul, Finsupp.single_apply,
-    Finset.sum_apply', Basis.repr_self, Finsupp.smul_single', mul_one, Finset.sum_ite_eq', coe_sum,
+    sum_apply, Basis.repr_self, Finsupp.smul_single', mul_one, Finset.sum_ite_eq, coe_sum,
     Finset.mem_univ, ite_true, coe_smul_of_tower, Basis.restrictScalars_apply, map_sum]
 
 @[simp]
 theorem repr_ceil_apply (m : E) (i : ι) : b.repr (ceil b m) i = ⌈b.repr m i⌉ := by
   classical simp only [ceil, ← Int.cast_smul_eq_zsmul K, b.repr.map_smul, Finsupp.single_apply,
-    Finset.sum_apply', Basis.repr_self, Finsupp.smul_single', mul_one, Finset.sum_ite_eq', coe_sum,
+    sum_apply, Basis.repr_self, Finsupp.smul_single', mul_one, Finset.sum_ite_eq, coe_sum,
     Finset.mem_univ, ite_true, coe_smul_of_tower, Basis.restrictScalars_apply, map_sum]
 
 @[simp]
@@ -168,7 +168,7 @@ theorem fract_apply (m : E) : fract b m = m - floor b m := rfl
 
 @[simp]
 theorem repr_fract_apply (m : E) (i : ι) : b.repr (fract b m) i = Int.fract (b.repr m i) := by
-  rw [fract, map_sub, Finsupp.coe_sub, Pi.sub_apply, repr_floor_apply, Int.fract]
+  rw [fract, map_sub, sub_apply, repr_floor_apply, Int.fract]
 
 @[simp]
 theorem fract_fract (m : E) : fract b (fract b m) = fract b m :=
@@ -180,8 +180,8 @@ theorem fract_zSpan_add (m : E) {v : E} (h : v ∈ span ℤ (Set.range b)) :
   refine (Basis.ext_elem_iff b).mpr fun i => ?_
   simp_rw [repr_fract_apply, Int.fract_eq_fract]
   use (b.restrictScalars ℤ).repr ⟨v, h⟩ i
-  rw [map_add, Finsupp.coe_add, Pi.add_apply, add_tsub_cancel_right,
-    ← eq_intCast (algebraMap ℤ K) _, Basis.restrictScalars_repr_apply, coe_mk]
+  rw [map_add, add_apply, add_tsub_cancel_right, ← eq_intCast (algebraMap ℤ K) _,
+    Basis.restrictScalars_repr_apply, coe_mk]
 
 @[simp]
 theorem fract_add_ZSpan (m : E) {v : E} (h : v ∈ span ℤ (Set.range b)) :
@@ -207,8 +207,8 @@ theorem fractRestrict_apply (x : E) : (fractRestrict b x : E) = fract b x := rfl
 theorem fract_eq_fract (m n : E) : fract b m = fract b n ↔ -m + n ∈ span ℤ (Set.range b) := by
   rw [eq_comm, Basis.ext_elem_iff b]
   simp_rw [repr_fract_apply, Int.fract_eq_fract, eq_comm, Basis.mem_span_iff_repr_mem,
-    sub_eq_neg_add, map_add, map_neg, Finsupp.coe_add, Finsupp.coe_neg, Pi.add_apply,
-    Pi.neg_apply, ← eq_intCast (algebraMap ℤ K) _, Set.mem_range]
+    sub_eq_neg_add, map_add, map_neg, add_apply, neg_apply, ← eq_intCast (algebraMap ℤ K) _,
+    Set.mem_range]
 
 theorem norm_fract_le [HasSolidNorm K] (m : E) : ‖fract b m‖ ≤ ∑ i, ‖b i‖ := by
   calc
@@ -322,7 +322,7 @@ instance [Finite ι] : DiscreteTopology (span ℤ (Set.range b)) := by
     assumption
   convert DiscreteTopology.of_continuous_injective ((continuous_equivFun_basis b).restrict h) ?_
   · exact discreteTopology_pi_basisFun
-  · refine Subtype.map_injective _ (Basis.equivFun b).injective
+  · exact Subtype.map_injective _ (Basis.equivFun b).injective
 
 instance [Finite ι] : DiscreteTopology (span ℤ (Set.range b)).toAddSubgroup :=
   inferInstanceAs <| DiscreteTopology (span ℤ (Set.range b))
@@ -467,11 +467,10 @@ theorem ZLattice.FG [hs : IsZLattice K L] : L.FG := by
       (Function.Injective.injOn (Subtype.coe_injective.comp (quotientEquiv b).injective))
     have : ((fundamentalDomain b) ∩ L).Finite := by
       change ((fundamentalDomain b) ∩ L.toAddSubgroup).Finite
-      have : DiscreteTopology L.toAddSubgroup := (inferInstance : DiscreteTopology L)
       exact Metric.finite_isBounded_inter_isClosed
         DiscreteTopology.isDiscrete (fundamentalDomain_isBounded b) inferInstance
     refine Set.Finite.subset this ?_
-    rintro _ ⟨_, ⟨⟨x, ⟨h_mem, rfl⟩⟩, rfl⟩⟩
+    rintro - ⟨-, ⟨⟨x, ⟨h_mem, rfl⟩⟩, rfl⟩⟩
     rw [Function.comp_apply, mkQ_apply, quotientEquiv_apply_mk, fractRestrict_apply]
     refine ⟨?_, ?_⟩
     · exact fract_mem_fundamentalDomain b x
@@ -499,7 +498,7 @@ instance instModuleFinite_of_discrete_submodule {E : Type*} [NormedAddCommGroup 
   suffices Module.Finite ℤ L₀ by
     have : L₀.map (f.restrictScalars ℤ) = L :=
       SetLike.ext'_iff.mpr h_img
-    convert this ▸ Module.Finite.map L₀ (f.restrictScalars ℤ)
+    exact this ▸ Module.Finite.map L₀ (f.restrictScalars ℤ)
   have : DiscreteTopology L₀ := by
     refine DiscreteTopology.preimage_of_continuous_injective (L : Set E) ?_ (injective_subtype _)
     exact LinearMap.continuous_of_finiteDimensional f
@@ -587,7 +586,6 @@ theorem ZLattice.rank [hs : IsZLattice K L] : finrank ℤ L = finrank K E := by
       · exact span_mono (by simp [e, ht_inc]) (coe_mem _)
     have h_finite : Set.Finite (Metric.closedBall 0 (∑ i, ‖e i‖) ∩ (L : Set E)) := by
       change ((_ : Set E) ∩ L.toAddSubgroup).Finite
-      have : DiscreteTopology L.toAddSubgroup := (inferInstance : DiscreteTopology L)
       exact Metric.finite_isBounded_inter_isClosed DiscreteTopology.isDiscrete
         Metric.isBounded_closedBall inferInstance
     obtain ⟨n, -, m, -, h_ne, h_eq⟩ := Set.Infinite.exists_ne_map_eq_of_mapsTo
@@ -738,7 +736,7 @@ theorem ZLattice.comap_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace K G]
 
 /-- If `e` is a linear equivalence, it induces a `ℤ`-linear equivalence between
 `L` and `ZLattice.comap K L e`. -/
-def ZLattice.comap_equiv (e : F ≃ₗ[K] E) :
+def ZLattice.comapEquiv (e : F ≃ₗ[K] E) :
     L ≃ₗ[ℤ] (ZLattice.comap K L e.toLinearMap) :=
   LinearEquiv.ofBijective
     ((e.symm.toLinearMap.restrictScalars ℤ).restrict
@@ -747,15 +745,21 @@ def ZLattice.comap_equiv (e : F ≃ₗ[K] E) :
     fun ⟨x, hx⟩ ↦ ⟨⟨e x, by rwa [← SetLike.mem_coe, ZLattice.coe_comap] at hx⟩,
       by simp [Subtype.ext_iff]⟩⟩
 
+@[deprecated (since := "2026-12-21")]
+alias ZLattice.comap_equiv := ZLattice.comapEquiv
+
 @[simp]
-theorem ZLattice.comap_equiv_apply (e : F ≃ₗ[K] E) (x : L) :
-    ZLattice.comap_equiv K L e x = e.symm x := rfl
+theorem ZLattice.comapEquiv_apply (e : F ≃ₗ[K] E) (x : L) :
+    ZLattice.comapEquiv K L e x = e.symm x := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias ZLattice.comap_equiv_apply := ZLattice.comapEquiv_apply
 
 namespace Module.Basis
 
 /-- The basis of `ZLattice.comap K L e` given by the image of a basis `b` of `L` by `e.symm`. -/
 def ofZLatticeComap (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) :
-    Basis ι ℤ (ZLattice.comap K L e.toLinearMap) := b.map (ZLattice.comap_equiv K L e)
+    Basis ι ℤ (ZLattice.comap K L e.toLinearMap) := b.map (ZLattice.comapEquiv K L e)
 
 @[simp]
 theorem ofZLatticeComap_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) (i : ι) :
@@ -763,7 +767,7 @@ theorem ofZLatticeComap_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ
 
 @[simp]
 theorem ofZLatticeComap_repr_apply (e : F ≃ₗ[K] E) {ι : Type*} (b : Basis ι ℤ L) (x : L) (i : ι) :
-    (b.ofZLatticeComap K L e).repr (ZLattice.comap_equiv K L e x) i = b.repr x i := by
+    (b.ofZLatticeComap K L e).repr (ZLattice.comapEquiv K L e x) i = b.repr x i := by
   simp [Basis.ofZLatticeComap]
 
 end Module.Basis
@@ -793,11 +797,10 @@ lemma IsZLattice.isCompact_range_of_periodic
     [TopologicalSpace F]
     (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L] (f : E → F) (hf : Continuous f)
     (hf' : ∀ z w, w ∈ L → f (z + w) = f z) : IsCompact (Set.range f) := by
-  have := ZLattice.module_free ℝ L
   let b := Module.Free.chooseBasis ℤ L
   convert (b.ofZLatticeBasis ℝ).parallelepiped.isCompact.image hf
   refine le_antisymm ?_ (Set.image_subset_range _ _)
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   let x' : L := b.repr.symm (Finsupp.equivFunOnFinite.symm
     fun i ↦ ⌊(b.ofZLatticeBasis ℝ).repr x i⌋)
   refine ⟨x + (- x'), ?_, hf' _ _ (- x').property⟩

@@ -278,7 +278,6 @@ coefficients at `x ∈ u` w.r.t. `s i`, then `t` is `C^n` at `x`. -/
 lemma contMDiffAt_of_coeff_aux [FiniteDimensional 𝕜 F]
     (h : ∀ i, CMDiffAt n ((LinearMap.piApply (hs.coeff i)) t) x)
     (hu : IsOpen u) (hx : x ∈ u) : CMDiffAt n (T% t) x := by
-  have := fintypeOfFiniteDimensional hs hx
   exact hs.contMDiffAt_of_coeff h (hu.mem_nhds hx)
 
 section
@@ -459,7 +458,7 @@ end Bundle.Trivialization
 /-! ### Determining smoothness of a section via its local frame coefficients
 We show that for finite rank bundles over a complete field, a section is smooth iff its coefficients
 in a local frame induced by a local trivialisation are. In many contexts, this statement holds for
-*any* local frame (e.g., for all real bundles which admit a continuous bundle metric, as is
+_any_ local frame (e.g., for all real bundles which admit a continuous bundle metric, as is
 proven in `OrthonormalFrame.lean`).
 -/
 

@@ -29,7 +29,7 @@ initialize registerTraceClass `Tactic.field_simp
 
 variable {v : Level} {M : Q(Type v)}
 
-/-! ### Lists of expressions representing exponents and atoms, and operations on such lists -/
+/-! ## Lists of expressions representing exponents and atoms, and operations on such lists -/
 
 /-- Basic meta-code "normal form" object of the `field_simp` tactic: a type synonym
 for a list of ordered triples comprising an expression representing a term of a type `M` (where
@@ -323,9 +323,9 @@ def mkDenomConditionProofSucc' {iM : Q(CommGroupWithZero $M)}
 namespace qNF
 
 /-- Extract a common factor `L` of two products-of-powers `l₁` and `l₂` in `M`, in the sense that
-both `l₁` and `l₂` are quotients by `L` of products of *positive* powers.
+both `l₁` and `l₂` are quotients by `L` of products of _positive_ powers.
 
-The variable `cond` specifies whether we extract a *certified nonzero(/positive)* (and therefore
+The variable `cond` specifies whether we extract a _certified nonzero(/positive)_ (and therefore
 potentially smaller) common factor. If so, the metaprogram returns a "proof" that this common factor
 is nonzero/positive, i.e. an expression `Q(NF.eval $(L.toNF) ≠ 0)` / `Q(0 < NF.eval $(L.toNF))`. -/
 partial def gcd (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M)
@@ -413,11 +413,11 @@ partial def gcd (iM : Q(CommGroupWithZero $M)) (l₁ l₂ : qNF M)
 
 end qNF
 
-/-! ### Core of the `field_simp` tactic -/
+/-! ## Core of the `field_simp` tactic -/
 
 /-- The main algorithm behind the `field_simp` tactic: partially-normalizing an
-expression in a field `M` into the form x1 ^ c1 * x2 ^ c2 * ... x_k ^ c_k,
-where x1, x2, ... are distinct atoms in `M`, and c1, c2, ... are integers. -/
+expression in a field `M` into the form `x1 ^ c1 * x2 ^ c2 * ... * x_k ^ c_k`,
+where `x1`, `x2`, ... are distinct atoms in `M`, and `c1`, `c2`, ... are integers. -/
 partial def normalize (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     (iM : Q(CommGroupWithZero $M)) (x : Q($M)) :
     AtomM (Σ y : Q($M), (Σ g : Sign M, Q($x = $(g.expr y))) ×
@@ -535,7 +535,7 @@ partial def normalize (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type
   | _ => pure ⟨x, ⟨.plus, q(rfl)⟩, ← baseCase x true⟩
 
 /-- Given `x` in a commutative group-with-zero, construct a new expression in the standard form
-*** / *** (all denominators at the end) which is equal to `x`. -/
+`*** / ***` (all denominators at the end) which is equal to `x`. -/
 def reduceExprQ (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
     (iM : Q(CommGroupWithZero $M)) (x : Q($M)) : AtomM (Σ x' : Q($M), Q($x = $x')) := do
   let ⟨y, ⟨g, pf_sgn⟩, l, pf⟩ ← normalize disch iM x
@@ -596,7 +596,7 @@ def reduceLtQ (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type))
   return ⟨g₁.expr f₁', g₂.expr f₂', q(lt_eq_cancel_lt $pf_ef₁ $pf_ef₂ $pf₀)⟩
 
 /-- Given `x` in a commutative group-with-zero, construct a new expression in the standard form
-*** / *** (all denominators at the end) which is equal to `x`. -/
+`*** / ***` (all denominators at the end) which is equal to `x`. -/
 def reduceExpr (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type)) (x : Expr) :
     AtomM Simp.Result := do
   -- for `field_simp` to work with the recursive infrastructure in `AtomM.recurse`, we need to fail
@@ -648,7 +648,7 @@ def reduceProp (disch : ∀ {u : Level} (type : Q(Sort u)), MetaM Q($type)) (t :
     let t' ← mkAppM `LT.lt #[a', b']
     return { expr := t', proof? := pf }
 
-/-! ### Frontend -/
+/-! ## Frontend -/
 
 open Elab Tactic Lean.Parser.Tactic
 

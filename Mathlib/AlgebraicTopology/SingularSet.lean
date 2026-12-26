@@ -12,11 +12,11 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda
 /-!
 # The singular simplicial set of a topological space and geometric realization of a simplicial set
 
-The *singular simplicial set* `TopCat.toSSet.obj X` of a topological space `X`
+The _singular simplicial set_ `TopCat.toSSet.obj X` of a topological space `X`
 has `n`-simplices which identify to continuous maps `StdSimplex ℝ (Fin (n + 1)) → X`,
 where `StdSimplex ℝ (Fin (n + 1))` is the standard topological `n`-simplex.
 
-The *geometric realization* functor `SSet.toTop` is left adjoint to `TopCat.toSSet`.
+The _geometric realization_ functor `SSet.toTop` is left adjoint to `TopCat.toSSet`.
 It is the left Kan extension of `SimplexCategory.toTop` along the Yoneda embedding.
 
 ## Main definitions
@@ -39,7 +39,7 @@ universe u
 
 open CategoryTheory Convexity
 
-/-- The functor associating the *singular simplicial set* to a topological space.
+/-- The functor associating the _singular simplicial set_ to a topological space.
 
 Let `X : TopCat.{u}` be a topological space.
 Then the singular simplicial set of `X`
@@ -57,7 +57,7 @@ noncomputable def TopCat.toSSetObjEquiv (X : TopCat.{u}) (n : SimplexCategoryᵒ
   Equiv.ulift.{0}.trans (ConcreteCategory.homEquiv.trans
     (Homeomorph.ulift.continuousMapCongr (.refl _)))
 
-/-- The *geometric realization functor* is
+/-- The _geometric realization functor_ is
 the left Kan extension of `SimplexCategory.toTop` along the Yoneda embedding.
 
 It is left adjoint to `TopCat.toSSet`, as witnessed by `sSetTopAdj`. -/
@@ -91,9 +91,6 @@ instance : SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv :=
 lemma sSetTopAdj_unit_app_app_down (S : SSet.{u}) (m : SimplexCategoryᵒᵖ) (a : S.obj m) :
     ((sSetTopAdj.{u}.unit.app S).app m a).down =
       SSet.toTopSimplex.inv.app _ ≫ SSet.toTop.map (SSet.yonedaEquiv.symm a) := by
-  have : SSet.toTop.IsLeftKanExtension (uliftYoneda.{u}.leftKanExtensionUnit
-      SimplexCategory.toTop.{u}) :=
-    inferInstanceAs (SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv)
   exact ULift.up_injective (Presheaf.restrictedULiftYonedaAdjunction_unit_app_app.{0}
     ((uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u})) S a)
 

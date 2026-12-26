@@ -30,7 +30,7 @@ Show that
    algebraically closed.
 
 2 and 3 will be easy to implement once we establish the result that every polynomial can be
-approximated by a *separable* polynomial.
+approximated by a _separable_ polynomial.
 
 ## References
 
@@ -110,7 +110,7 @@ theorem IsAlgClosed.of_denseRange {K L : Type*} [Field K] [NontriviallyNormedFie
   have bbot : b ∈ (⊥ : IntermediateField L F) := by
     rw [Polynomial.aroots_def, Splits.roots_map ((IsAlgClosed.splits g).map _),
         Multiset.mem_map] at hb
-    obtain ⟨bCp, _, hbCp⟩ := hb
+    obtain ⟨bCp, -, hbCp⟩ := hb
     rw [IntermediateField.mem_bot]
     exact ⟨bCp, hbCp⟩
   simp only [Polynomial.mem_roots', ne_eq, Polynomial.map_eq_zero, Polynomial.IsRoot.def,

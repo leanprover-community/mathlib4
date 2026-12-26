@@ -11,7 +11,7 @@ public import Mathlib.Topology.Category.Profinite.Basic
 /-!
 # Compacta and Compact Hausdorff Spaces
 
-Recall that, given a monad `M` on `Type*`, an *algebra* for `M` consists of the following data:
+Recall that, given a monad `M` on `Type*`, an _algebra_ for `M` consists of the following data:
 
 * A type `X : Type*`
 * A "structure" map `M X → X`.
@@ -21,10 +21,10 @@ in an evident way.
 
 See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, as well as the
 following link.
-https://ncatlab.org/nlab/show/monad
+{url}`https://ncatlab.org/nlab/show/monad`
 
-This file proves the equivalence between the category of *compact Hausdorff topological spaces*
-and the category of algebras for the *ultrafilter monad*.
+This file proves the equivalence between the category of _compact Hausdorff topological spaces_
+and the category of algebras for the _ultrafilter monad_.
 
 ## Notation
 
@@ -66,8 +66,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- [E. Manes, *Algebraic theories*][manes1976]
-- https://ncatlab.org/nlab/show/ultrafilter
+* {cite "manes1976"}[E. Manes, _Algebraic theories_]
+* {url}`https://ncatlab.org/nlab/show/ultrafilter`
 -/
 
 @[expose] public section
@@ -209,7 +209,7 @@ private theorem subset_cl {X : Compactum} (A : Set X) : A ⊆ cl A := fun a ha =
   ⟨X.incl a, ha, by simp⟩
 
 private theorem cl_cl {X : Compactum} (A : Set X) : cl (cl A) ⊆ cl A := by
-  rintro _ ⟨F, hF, rfl⟩
+  rintro - ⟨F, hF, rfl⟩
   -- Notation to be used in this proof.
   let fsu := Finset (Set (Ultrafilter X))
   let ssu := Set (Set (Ultrafilter X))

@@ -10,11 +10,6 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.Topology.Sheaves.Stalks
 
-import Mathlib.Algebra.Category.Ring.Colimits
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Module structure on stalks
 
@@ -150,7 +145,7 @@ lemma IsColimit.ι_smul {cR : Cocone R} (hcR : IsColimit cR) {cM : Cocone M}
   obtain ⟨s, α, H⟩ := IsFilteredOrEmpty.cocone_maps (leftToMax i i) (rightToMax i i)
   refine Functor.ιColimitType_eq_of_map_eq_map _ _ _ (leftToMax _ _ ≫ α) α ?_
   dsimp
-  simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, *]
+  simp [← ConcreteCategory.comp_apply, ← Functor.map_comp, *]
 
 end CategoryTheory.Limits
 

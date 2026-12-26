@@ -59,16 +59,16 @@ In this section we will prove that a set `i` whose measure is negative contains 
 `j` with respect to the signed measure `s` (i.e. `s ≤[j] 0`), whose measure is negative. This lemma
 is used to prove the Hahn decomposition theorem.
 
-To prove this lemma, we will construct a sequence of measurable sets $(A_n)_{n \in \mathbb{N}}$,
-such that, for all $n$, $s(A_{n + 1})$ is close to maximal among subsets of
-$i \setminus \bigcup_{k \le n} A_k$.
+To prove this lemma, we will construct a sequence of measurable sets $`(A_n)_{n \in \mathbb{N}}`,
+such that, for all `n`, $`s(A_{n + 1})` is close to maximal among subsets of
+$`i \setminus \bigcup_{k \le n} A_k`.
 
 This sequence of sets does not necessarily exist. However, if this sequence terminates; that is,
-there does not exist any set satisfying the property, the last $A_n$ will be a negative subset
+there does not exist any set satisfying the property, the last $`A_n` will be a negative subset
 of negative measure, hence proving our claim.
 
 In the case that the sequence does not terminate, it is easy to see that
-$i \setminus \bigcup_{k = 0}^\infty A_k$ is the required negative set.
+$`i \setminus \bigcup_{k = 0}^\infty A_k` is the required negative set.
 
 To implement this in Lean, we define several auxiliary definitions.
 
@@ -82,7 +82,7 @@ To implement this in Lean, we define several auxiliary definitions.
   where
   `restrictNonposSeq s i 0 = someExistsOneDivLT s (i \ ∅)` and
   `restrictNonposSeq s i (n + 1) = someExistsOneDivLT s (i \ ⋃ k ≤ n, restrictNonposSeq k)`.
-  This definition represents the sequence $(A_n)$ in the proof as described above.
+  This definition represents the sequence $`(A_n)` in the proof as described above.
 
 With these definitions, we are able to consider the case where the sequence terminates separately,
 allowing us to prove `exists_subset_restrict_nonpos`.
@@ -189,7 +189,7 @@ private theorem measure_of_restrictNonposSeq (hi₂ : ¬s ≤[i] 0) (n : ℕ)
   cases n with
   | zero =>
     rw [restrictNonposSeq]; rw [← @Set.sdiff_empty _ i] at hi₂
-    rcases someExistsOneDivLT_spec hi₂ with ⟨_, _, h⟩
+    rcases someExistsOneDivLT_spec hi₂ with ⟨-, -, h⟩
     exact lt_trans Nat.one_div_pos_of_nat h
   | succ n =>
     rw [restrictNonposSeq_succ]
@@ -197,7 +197,7 @@ private theorem measure_of_restrictNonposSeq (hi₂ : ¬s ≤[i] 0) (n : ℕ)
       refine mt (restrict_le_zero_subset _ ?_ (by simp)) hn
       convert measurable_of_not_restrict_le_zero _ hn using 3
       exact funext fun x => by rw [Nat.lt_succ_iff]
-    rcases someExistsOneDivLT_spec h₁ with ⟨_, _, h⟩
+    rcases someExistsOneDivLT_spec h₁ with ⟨-, -, h⟩
     exact lt_trans Nat.one_div_pos_of_nat h
 
 private theorem restrictNonposSeq_measurableSet (n : ℕ) :
@@ -368,7 +368,7 @@ theorem bddBelow_measureOfNegatives : BddBelow s.measureOfNegatives := by
 (the Hahn decomposition theorem) using set complements. -/
 theorem exists_compl_positive_negative (s : SignedMeasure α) :
     ∃ i : Set α, MeasurableSet i ∧ 0 ≤[i] s ∧ s ≤[iᶜ] 0 := by
-  obtain ⟨f, _, hf₂, hf₁⟩ :=
+  obtain ⟨f, -, hf₂, hf₁⟩ :=
     exists_seq_tendsto_sInf ⟨0, @zero_mem_measureOfNegatives _ _ s⟩ bddBelow_measureOfNegatives
   choose B hB using hf₁
   have hB₁ : ∀ n, MeasurableSet (B n) := fun n => (hB n).1.1

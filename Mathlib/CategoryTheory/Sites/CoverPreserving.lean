@@ -31,8 +31,10 @@ Then, a cover-preserving and compatible-preserving functor is continuous.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.3.
-* https://stacks.math.columbia.edu/tag/00WU
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier,
+  _Théorie des topos et cohomologie étale des schémas_], SGA 4, tome 1
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {url}`https://stacks.math.columbia.edu/tag/00WU`
 -/
 
 public section
@@ -49,7 +51,7 @@ variable {A : Type u₃} [Category.{v₃} A]
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable {L : GrothendieckTopology A}
 
-/-- A functor `G : (C, J) ⥤ (D, K)` between sites is *cover-preserving*
+/-- A functor `G : (C, J) ⥤ (D, K)` between sites is _cover-preserving_
 if for all covering sieves `R` in `C`, `R.functorPushforward G` is a covering sieve in `D`.
 -/
 structure CoverPreserving (G : C ⥤ D) : Prop where
@@ -162,12 +164,12 @@ lemma Functor.isContinuous_of_coverPreserving (hF₁ : CompatiblePreserving.{max
     · intro y₁ y₂ hy₁ hy₂
       apply (((isSheaf_iff_isSheaf_of_type _ _).1 G.property).isSeparated _
         (hF₂.cover_preserve hS)).ext
-      rintro Y _ ⟨Z, g, h, hg, rfl⟩
+      rintro Y - ⟨Z, g, h, hg, rfl⟩
       simpa using! congrArg _ ((hy₁ g hg).trans (hy₂ g hg).symm)
 
 variable (F J K) in
 /-- Continuous functors send covering sieves to covering sieves.
-The converse is false, see [SGA4, III, Exemple 1.9.3][sga-4-tome-1]. -/
+The converse is false, see {cite "sga-4-tome-1"}[SGA 4], Exposé III, Exemple 1.9.3. -/
 lemma CoverPreserving.of_isContinuous [F.IsContinuous J K] : CoverPreserving J K F where
   cover_preserve {X S} hS := by
     rw [K.mem_iff_isSheafFor_closedSieves]
@@ -197,8 +199,6 @@ lemma Functor.PreservesOneHypercovers.of_coverPreserving [HasPullbacks C]
   refine fun {U} E ↦ ⟨?_, fun i₁ i₂ W p₁ p₂ h ↦ ?_⟩
   · simp [PreZeroHypercover.sieve₀_map, H.cover_preserve E.mem₀]
   · let P : C := pullback (E.f i₁) (E.f i₂)
-    have : HasPullback ((E.toPreOneHypercover.map F).f i₁) ((E.toPreOneHypercover.map F).f i₂) :=
-      hasPullback_of_preservesPullback F (E.f i₁) (E.f i₂)
     have := H.cover_preserve (E.mem₁ i₁ i₂ (pullback.fst (E.f i₁) (E.f i₂)) _ pullback.condition)
     rw [PreOneHypercover.functorPushforward_sieve₁_of_preservesPullbacks _ _ _
       pullback.condition] at this

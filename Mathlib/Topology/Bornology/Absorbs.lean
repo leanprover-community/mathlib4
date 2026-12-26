@@ -13,7 +13,7 @@ public import Mathlib.Topology.Bornology.Basic
 # Absorption of sets
 
 Let `M` act on `α`, let `A` and `B` be sets in `α`.
-We say that `A` *absorbs* `B` if for sufficiently large `a : M`, we have `B ⊆ a • A`.
+We say that `A` _absorbs_ `B` if for sufficiently large `a : M`, we have `B ⊆ a • A`.
 Formally, "for sufficiently large `a : M`" means "for all but a bounded set of `a`".
 
 Traditionally, this definition is formulated
@@ -121,7 +121,7 @@ protected theorem image {β F : Type*} [SMul M β] [FunLike F α β] [MulActionH
     {f : F} (h : Absorbs M s t) :
     Absorbs M (f '' s) (f '' t) := by
   refine h.eventually.mono fun a (ha : t ⊆ a • s) => ?_
-  rintro _ ⟨y, hy, rfl⟩
+  rintro - ⟨y, hy, rfl⟩
   obtain ⟨x, hx, rfl⟩ := ha hy
   exact ⟨f x, ⟨x, hx, rfl⟩, (map_smul ..).symm⟩
 

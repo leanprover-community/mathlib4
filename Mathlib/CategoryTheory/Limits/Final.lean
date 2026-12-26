@@ -49,7 +49,7 @@ Grothendieck construction (`Grothendieck.pre` and `Grothendieck.map`).
 ## Naming
 
 There is some discrepancy in the literature about naming; some say 'cofinal' instead of 'final'.
-The explanation for this is that the 'co' prefix here is *not* the usual category-theoretic one
+The explanation for this is that the 'co' prefix here is _not_ the usual category-theoretic one
 indicating duality, but rather indicating the sense of "along with".
 
 ## See also
@@ -65,7 +65,7 @@ Dualise condition 3 above and the implications 2 ⇒ 3 and 3 ⇒ 1 to initial fu
 
 * https://stacks.math.columbia.edu/tag/09WN
 * https://ncatlab.org/nlab/show/final+functor
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Section 2.11.
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.11.
   (Note he reverses the roles of definition and main result relative to here!)
 -/
 
@@ -197,7 +197,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : d ⟶ F.obj X₀` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : d ⟶ F.obj X), Sort*)
     (h₁ :
@@ -537,7 +537,7 @@ the particular choices `lift F d` and `homToLift F d`,
 it suffices to perform that construction for some other pair of choices
 (denoted `X₀ : C` and `k₀ : F.obj X₀ ⟶ d` below),
 and to show how to transport such a construction
-*both* directions along a morphism between such choices.
+_both_ directions along a morphism between such choices.
 -/
 def induction {d : D} (Z : ∀ (X : C) (_ : F.obj X ⟶ d), Sort*)
     (h₁ :
@@ -977,7 +977,7 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
     · refine ⟨F.obj (IsFiltered.coeq q₁ q₂),
         Final.homToLift F Y ≫ F.map (q₁ ≫ IsFiltered.coeqHom q₁ q₂), ?_⟩
       conv_lhs => rw [IsFiltered.coeq_condition]
-      simp only [F.map_comp, ← reassoc_of% h, StructuredArrow.mk_hom_eq_self, Category.assoc]
+      simp [F.map_comp, ← reassoc_of% h]
     have h₀ : P (StructuredArrow.mk (f ≫ Final.homToLift F Y)) := ⟨_, 𝟙 _, 𝟙 _, by simp⟩
     refine isPreconnected_induction P ?_ ?_ h₀ _
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
@@ -985,7 +985,7 @@ theorem IsFilteredOrEmpty.of_final (F : C ⥤ D) [Final F] [IsFilteredOrEmpty C]
       refine ⟨W, q₄, q₂ ≫ q₃, ?_⟩
       rw [F.map_comp, ← reassoc_of% hq, ← F.map_comp, hq', F.map_comp, StructuredArrow.w_assoc]
     · rintro U V h ⟨Z, q₁, q₂, hq⟩
-      exact ⟨Z, h.right ≫ q₁, q₂, by simp only [F.map_comp, StructuredArrow.w_assoc, hq]⟩
+      exact ⟨Z, h.right ≫ q₁, q₂, by simp [F.map_comp, hq]⟩
 
 /--
 Final functors preserve filteredness.

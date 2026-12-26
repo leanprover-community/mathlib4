@@ -9,7 +9,6 @@ public import Mathlib.Analysis.Polynomial.SignRight
 public import Mathlib.FieldTheory.RatFunc.Basic
 
 import Mathlib.Analysis.Polynomial.Order
-import Mathlib.Basic.Sign.Basic
 
 /-!
 # The Cauchy index of a rational function
@@ -44,9 +43,10 @@ The jump is defined algebraically, through the reduced representation `f = f.num
 `rootMultiplicity x f.denom` is odd, and only poles of odd order make `f` change sign. At such a
 pole the direction of the jump is the sign of `f.num * f.denom` (which is equal to the sign of `f`)
 immediately to the right of `x`, that is `signRight x (f.num * f.denom)`. For an arbitrary
-representation `f = q / p`, `RatFunc.jump_div` recovers the formula of [li2014]: the jump is
-`signRight x (p * q)` when `rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated
-subtraction), and `0` otherwise.
+representation `f = q / p`, `RatFunc.jump_div` recovers the formula of
+{cite "li2014"}[Li 2014]: the jump is `signRight x (p * q)` when
+`rootMultiplicity x p - rootMultiplicity x q` is odd (with truncated subtraction), and `0`
+otherwise.
 
 Most results hold over any linearly ordered field. Those computing a Cauchy index from the signs
 of a polynomial at the endpoints of the interval rely on the intermediate value theorem for
@@ -57,8 +57,8 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 
 ## References
 
-* [S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*][basu2006]
-* [W. Li, *The Sturm–Tarski Theorem*, Archive of Formal Proofs][li2014]
+* {cite "basu2006"}[S. Basu, R. Pollack, M.-F. Roy, _Algorithms in Real Algebraic Geometry_]
+* {cite "li2014"}[W. Li, _The Sturm–Tarski Theorem_]
 -/
 
 open Polynomial Set SignType
@@ -302,7 +302,7 @@ theorem cauchyIndex_div_mod [IsStrictOrderedRing K] (p q : K[X]) :
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   conv_rhs => rw [← cauchyIndex_add_toRatFunc _ (q / p)]
-  rw [div_add' _ _ _ (algebraMap_ne_zero hp), ← map_mul, ← map_add, EuclideanDomain.mod_add_div']
+  rw [div_add _ _ _ (algebraMap_ne_zero hp), ← map_mul, ← map_add, EuclideanDomain.mod_add_div']
 
 /-- Scaling by a constant `c` scales the Cauchy index by `sign c`. -/
 theorem cauchyIndex_smul [IsStrictOrderedRing K] (c : K) (f : K⟮X⟯) :

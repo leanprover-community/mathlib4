@@ -37,8 +37,8 @@ import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
 ## References
 
-- https://ncatlab.org/nlab/show/adhesive+category
-- [Stephen Lack and Paweł Sobociński, Adhesive Categories][adhesive2004]
+* https://ncatlab.org/nlab/show/adhesive+category
+* {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 
 @[expose] public section
@@ -72,7 +72,7 @@ lemma IsPushout.IsVanKampen.exists_cube_filling {H : IsPushout f g h i} (H' : H.
     ∃ (W' : C) (f' : W' ⟶ X') (g' : W' ⟶ Y') (αW : W' ⟶ W),
       IsPullback f' αW αX f ∧ IsPullback g' αW αY g ∧ IsPushout f' g' h' i' := by
   let l := hi.lift ((pullback.fst αX f) ≫ h') ((pullback.snd αX f) ≫ g)
-    (by simp only [Category.assoc, hh.toCommSq.w, pullback.condition_assoc, ← H.w])
+    (by simp [hh.toCommSq.w, pullback.condition_assoc, ← H.w])
   use (pullback αX f), (pullback.fst αX f), l, (pullback.snd αX f)
   refine ⟨IsPullback.of_hasPullback αX f, ?_, ?_⟩
   · refine IsPullback.of_right' ?_ hi
@@ -80,7 +80,7 @@ lemma IsPushout.IsVanKampen.exists_cube_filling {H : IsPushout f g h i} (H' : H.
     exact IsPullback.paste_horiz (IsPullback.of_hasPullback αX f) hh
   · refine (H' (pullback.fst αX f) l h' i' (pullback.snd αX f) αX αY αZ
       (IsPullback.of_hasPullback αX f) ?_
-        hh.toCommSq hi.toCommSq ⟨by simp only [IsPullback.lift_fst, l]⟩).2 ⟨hh, hi⟩
+        hh.toCommSq hi.toCommSq ⟨by simp [l]⟩).2 ⟨hh, hi⟩
     refine IsPullback.of_right' ?_ hi
     rw [← H.w]
     exact IsPullback.paste_horiz (IsPullback.of_hasPullback αX f) hh
@@ -98,42 +98,42 @@ theorem IsPushout.isVanKampen_iff (H : IsPushout f g h i) :
   · intro H F' c' α fα eα hα
     refine Iff.trans ?_
         ((H (F'.map WalkingSpan.Hom.fst) (F'.map WalkingSpan.Hom.snd) (c'.ι.app _) (c'.ι.app _)
-          (α.app _) (α.app _) (α.app _) fα (by convert! hα WalkingSpan.Hom.fst)
-          (by convert! hα WalkingSpan.Hom.snd) ?_ ?_ ?_).trans ?_)
+          (α.app _) (α.app _) (α.app _) fα (hα WalkingSpan.Hom.fst)
+          (hα WalkingSpan.Hom.snd) ?_ ?_ ?_).trans ?_)
     · have : F'.map WalkingSpan.Hom.fst ≫ c'.ι.app WalkingSpan.left =
           F'.map WalkingSpan.Hom.snd ≫ c'.ι.app WalkingSpan.right := by
-        simp only [Cocone.w]
+        simp
       rw [(IsColimit.equivOfNatIsoOfIso (diagramIsoSpan F') c' (PushoutCocone.mk _ _ this)
             _).nonempty_congr]
       · exact ⟨fun h => ⟨⟨this⟩, h⟩, fun h => h.isColimit'⟩
       · refine Cocone.ext (Iso.refl c'.pt) ?_
-        rintro (_ | _ | _) <;> dsimp <;>
-          simp only [c'.w, Category.id_comp, Category.comp_id]
+        rintro (- | - | -) <;> dsimp <;>
+          simp [c'.w]
     · exact ⟨congr($(eα.symm).app _)⟩
     · exact ⟨congr($(eα.symm).app _)⟩
     · exact ⟨by simp⟩
     constructor
-    · rintro ⟨h₁, h₂⟩ (_ | _ | _)
+    · rintro ⟨h₁, h₂⟩ (- | - | -)
       · rw [← c'.w WalkingSpan.Hom.fst]; exact (hα WalkingSpan.Hom.fst).paste_horiz h₁
       exacts [h₁, h₂]
     · intro h; exact ⟨h _, h _⟩
   · introv H W' hf hg hh hi w
     refine
-      Iff.trans ?_ ((H w.cocone ⟨by rintro (_ | _ | _); exacts [αW, αX, αY], ?_⟩ αZ ?_ ?_).trans ?_)
+      Iff.trans ?_ ((H w.cocone ⟨by rintro (- | - | -); exacts [αW, αX, αY], ?_⟩ αZ ?_ ?_).trans ?_)
     rotate_left
-    · rintro i _ (_ | _ | _)
-      · dsimp; simp only [Functor.map_id, Category.comp_id, Category.id_comp]
+    · rintro i - (- | - | -)
+      · dsimp; simp
       exacts [hf.w, hg.w]
     · ext (_ | _ | _)
       · simp [hh.w, hf.w_assoc]
       exacts [hh.w.symm, hi.w.symm]
-    · rintro i _ (_ | _ | _)
+    · rintro i - (- | - | -)
       · dsimp; simp_rw [Functor.map_id]
         exact IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, Category.id_comp]⟩
       exacts [hf, hg]
     · constructor
       · intro h; exact ⟨h WalkingCospan.left, h WalkingCospan.right⟩
-      · rintro ⟨h₁, h₂⟩ (_ | _ | _)
+      · rintro ⟨h₁, h₂⟩ (- | - | -)
         · dsimp; rw [PushoutCocone.condition_zero]; exact hf.paste_horiz h₁
         exacts [h₁, h₂]
     · exact ⟨fun h => h.isColimit', fun h => ⟨w, h⟩⟩
@@ -160,7 +160,7 @@ theorem IsPushout.isVanKampen_iff' {H : IsPushout f g h i} :
     constructor
     · intro H''
       rw [H' h' i' αX αY αZ sq_h sq_i]
-      refine ⟨W', f', g', αW, hf, hg, H''⟩
+      exact ⟨W', f', g', αW, hf, hg, H''⟩
     · intro ⟨hh, hi⟩
       obtain ⟨W'', f'', g'', αW', hf', hg', hP⟩ := (H' h' i' αX αY αZ sq_h sq_i).1 ⟨hh, hi⟩
       refine hP.of_iso (IsPullback.isoIsPullback _ _ hf' hf)
@@ -175,7 +175,7 @@ lemma IsPushout.isVanKampen_isPullback_isPullback_hom_ext
     {αX : X' ⟶ X} [HasPullback αX f] {αY : Y' ⟶ Y} {αZ : Z' ⟶ Z} {W : C} {f₁ f₂ : Z' ⟶ W}
     (hh : IsPullback h' αX αZ h) (hi : IsPullback i' αY αZ i)
     (h'_w : h' ≫ f₁ = h' ≫ f₂) (i'_w : i' ≫ f₁ = i' ≫ f₂) : f₁ = f₂ := by
-  obtain ⟨W', f', g', αW, _, _, H''⟩ := H'.exists_cube_filling hh hi
+  obtain ⟨W', f', g', αW, -, -, H''⟩ := H'.exists_cube_filling hh hi
   exact H''.hom_ext h'_w i'_w
 
 theorem is_coprod_iff_isPushout {X E Y YE : C} (c : BinaryCofan X E) (hc : IsColimit c) {f : X ⟶ Y}
@@ -325,7 +325,7 @@ attribute [local instance] Limits.hasPullback_symmetry in
 open IsPullback IsPushout pullback pushout in
 /-- If `a : A ⟶ Z` and `b : B ⟶ Z` are monomorphisms in an adhesive category, then the map
 `pushout (pullback.fst a b) (pullback.snd a b) ⟶ Z` induced by their pullback is a monomorphism.
-See Theorem 5.1 in [Lack and Sobociński's *Adhesive Categories*][adhesive2004]. See
+See Theorem 5.1 in {cite "adhesive2004"}[Lack and Sobociński's _Adhesive Categories_]. See
 also `CategoryTheory.IsPushout.desc_mono_of_isPullback`. -/
 instance Adhesive.desc_mono_of_mono [Adhesive C] {Z A B : C}
     {a : A ⟶ Z} {b : B ⟶ Z} [Mono a] [Mono b] :

@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Normed.Operator.Mul
 # Box additive functions
 
 We say that a function `f : Box ι → M` from boxes in `ℝⁿ` to a commutative additive monoid `M` is
-*box additive* on subboxes of `I₀ : WithTop (Box ι)` if for any box `J`, `↑J ≤ I₀`, and a partition
+_box additive_ on subboxes of `I₀ : WithTop (Box ι)` if for any box `J`, `↑J ≤ I₀`, and a partition
 `π` of `J`, `f J = ∑ J' ∈ π.boxes, f J'`. We use `I₀ : WithTop (Box ι)` instead of `I₀ : Box ι` to
 use the same definition for functions box additive on subboxes of a box and for functions box
 additive on all boxes.

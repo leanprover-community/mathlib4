@@ -183,7 +183,7 @@ theorem ascPochhammer_natDegree (n : ℕ) [NoZeroDivisors S] [Nontrivial S] :
         natDegree_mul _ (ne_zero_of_natDegree_gt <| this.symm ▸ Nat.zero_lt_one), hn, this]
     cases n
     · simp
-    · refine ne_zero_of_natDegree_gt <| hn.symm ▸ Nat.add_one_pos _
+    · exact ne_zero_of_natDegree_gt <| hn.symm ▸ Nat.add_one_pos _
 
 end Semiring
 
@@ -303,7 +303,7 @@ end
 theorem descPochhammer_eval_cast (n : ℕ) (k : ℤ) :
     (((descPochhammer ℤ n).eval k : ℤ) : R) = ((descPochhammer R n).eval k : R) := by
   rw [← descPochhammer_map (algebraMap ℤ R), eval_map, ← eq_intCast (algebraMap ℤ R)]
-  simp only [algebraMap_int_eq, eq_intCast, eval₂_at_intCast, Int.cast_id]
+  simp
 
 theorem descPochhammer_eval_zero {n : ℕ} :
     (descPochhammer R n).eval 0 = if n = 0 then 1 else 0 := by
@@ -342,7 +342,7 @@ theorem descPochhammer_natDegree (n : ℕ) [NoZeroDivisors R] [Nontrivial R] :
         natDegree_mul _ (ne_zero_of_natDegree_gt <| this.symm ▸ Nat.zero_lt_one), hn, this]
     cases n
     · simp
-    · refine ne_zero_of_natDegree_gt <| hn.symm ▸ Nat.add_one_pos _
+    · exact ne_zero_of_natDegree_gt <| hn.symm ▸ Nat.add_one_pos _
 
 theorem descPochhammer_succ_eval {S : Type*} [Ring S] (n : ℕ) (k : S) :
     (descPochhammer S (n + 1)).eval k = (descPochhammer S n).eval k * (k - n) := by
@@ -389,7 +389,7 @@ theorem ascPochhammer_eval_neg_eq_descPochhammer (r : R) : ∀ (k : ℕ),
     (ascPochhammer R k).eval (-r) = (-1) ^ k * (descPochhammer R k).eval r
   | 0 => by
     rw [ascPochhammer_zero, descPochhammer_zero]
-    simp only [eval_one, pow_zero, mul_one]
+    simp
   | (k + 1) => by
     rw [ascPochhammer_succ_right, mul_add, eval_add, eval_mul_X, ← Nat.cast_comm, eval_natCast_mul,
       Nat.cast_comm, ← mul_add, ascPochhammer_eval_neg_eq_descPochhammer r k, mul_assoc,
@@ -430,14 +430,14 @@ theorem ascPochhammer_eval_neg_natCast_of_lt {n k : ℕ} (h : k < n) :
 @[deprecated (since := "2026-10-13")]
 alias ascPochhammer_eval_neg_coe_nat_of_lt := ascPochhammer_eval_neg_natCast_of_lt
 
-/-- Over an integral domain, the Pochhammer polynomial of degree `n` has roots *only* at
+/-- Over an integral domain, the Pochhammer polynomial of degree `n` has roots _only_ at
 `0`, `-1`, ..., `-(n - 1)`. -/
 @[simp]
 theorem ascPochhammer_eval_eq_zero_iff [IsDomain R]
     (n : ℕ) (r : R) : (ascPochhammer R n).eval r = 0 ↔ ∃ k < n, k = -r := by
   refine ⟨fun zero' ↦ ?_, fun hrn ↦ ?_⟩
   · induction n with
-    | zero => simp only [ascPochhammer_zero, Polynomial.eval_one, one_ne_zero] at zero'
+    | zero => simp at zero'
     | succ n ih =>
       rw [ascPochhammer_succ_eval, mul_eq_zero] at zero'
       cases zero' with

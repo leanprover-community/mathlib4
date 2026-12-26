@@ -153,10 +153,10 @@ theorem isBigO_norm_Icc_restrict_atBot {f : C(ℝ, E)} {b : ℝ} (hb : 0 < b)
     (fun x : ℝ => ‖f.restrict (Icc (x + R) (x + S))‖) =O[atBot] fun x : ℝ => |x| ^ (-b) := by
   have h1 : (f.comp (ContinuousMap.mk _ continuous_neg)) =O[atTop] fun x : ℝ => |x| ^ (-b) := by
     convert! hf.comp_tendsto tendsto_neg_atTop_atBot using 1
-    ext1 x; simp only [Function.comp_apply, abs_neg]
+    ext1 x; simp
   have h2 := (isBigO_norm_Icc_restrict_atTop hb h1 (-S) (-R)).comp_tendsto tendsto_neg_atBot_atTop
   have : (fun x : ℝ => |x| ^ (-b)) ∘ Neg.neg = fun x : ℝ => |x| ^ (-b) := by
-    ext1 x; simp only [Function.comp_apply, abs_neg]
+    ext1 x; simp
   rw [this] at h2
   refine (isBigO_of_le _ fun x => ?_).trans h2
   -- equality holds, but less work to prove `≤` alone
@@ -200,7 +200,7 @@ theorem Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable {f : ℝ → ℂ} (h
 
 /-- **Poisson's summation formula**, assuming that both `f` and its Fourier transform decay as
 `|x| ^ (-b)` for some `1 < b`. (This is the one-dimensional case of Corollary VII.2.6 of Stein and
-Weiss, *Introduction to Fourier analysis on Euclidean spaces*.) -/
+Weiss, _Introduction to Fourier analysis on Euclidean spaces_.) -/
 theorem Real.tsum_eq_tsum_fourier_of_rpow_decay {f : ℝ → ℂ} (hc : Continuous f) {b : ℝ}
     (hb : 1 < b) (hf : f =O[cocompact ℝ] (|·| ^ (-b)))
     (hFf : (𝓕 f) =O[cocompact ℝ] (|·| ^ (-b))) (x : ℝ) :

@@ -12,7 +12,7 @@ public import Mathlib.Order.CompactlyGenerated.Basic
 
 In this file, we provide an alternative constructor for Boolean algebras.
 
-A set of *Boolean generators* in a compactly generated complete lattice is a subset `S` such that
+A set of _Boolean generators_ in a compactly generated complete lattice is a subset `S` such that
 
 * the elements of `S` are all atoms, and
 * the set `S` satisfies an atomicity condition:
@@ -85,7 +85,7 @@ lemma atomistic (hS : BooleanGenerators S) (a : α) (ha : a ≤ sSup S) : ∃ T 
   use sSup {T c h₁ h₂ | (c ∈ C) (h₁ : IsCompactElement c) (h₂ : c ≤ sSup S)}
   constructor
   · apply _root_.sSup_le
-    rintro _ ⟨c, -, h₁, h₂, rfl⟩
+    rintro - ⟨c, -, h₁, h₂, rfl⟩
     apply hT₁
   · apply le_antisymm
     · apply _root_.sSup_le

@@ -13,7 +13,7 @@ public import Mathlib.Topology.ContinuousMap.StarOrdered
 /-!
 # The continuous functional calculus
 
-This file defines a generic API for the *continuous functional calculus* which is suitable in a wide
+This file defines a generic API for the _continuous functional calculus_ which is suitable in a wide
 range of settings.
 
 A continuous functional calculus for an element `a : A` in a topological `R`-algebra is a continuous
@@ -89,7 +89,7 @@ positive semidefinite (because `cfc` preserves the predicate), and this is truly
 √a * √a = cfc NNReal.sqrt a * cfc NNReal.sqrt a =
   cfc (NNReal.sqrt ^ 2) a = cfc id a = a
 ```
-The composition property allows us to show that, in fact, this is the *unique* positive semidefinite
+The composition property allows us to show that, in fact, this is the _unique_ positive semidefinite
 square root of `a` because, if `b` is any positive semidefinite square root, then
 ```
 b = cfc id b = cfc (NNReal.sqrt ∘ (· ^ 2)) b =
@@ -145,7 +145,7 @@ open Topology ContinuousMap
 
 section Basic
 
-/-- A star `R`-algebra `A` has a *continuous functional calculus* for elements satisfying the
+/-- A star `R`-algebra `A` has a _continuous functional calculus_ for elements satisfying the
 property `p : A → Prop` if
 
 * for every such element `a : A` there is a star algebra homomorphism
@@ -298,7 +298,7 @@ end cfcL
 section CFC
 
 open scoped Classical in
-/-- This is the *continuous functional calculus* of an element `a : A` applied to bare functions.
+/-- This is the _continuous functional calculus_ of an element `a : A` applied to bare functions.
 When either `a` does not satisfy the predicate `p` (i.e., `a` is not `IsStarNormal`,
 `IsSelfAdjoint`, or `0 ≤ a` when `R` is `ℂ`, `ℝ`, or `ℝ≥0`, respectively), or when `f : R → R` is
 not continuous on the spectrum of `a`, then `cfc f a` returns the junk value `0`.
@@ -324,7 +324,7 @@ lemma cfc_apply_pi {ι : Type*} (f : ι → R → R) (a : A) (ha : p a := by cfc
     (hf : ∀ i, ContinuousOn (f i) (spectrum R a) := by cfc_cont_tac) :
     (fun i => cfc (f i) a) = (fun i => cfcHom (a := a) ha ⟨_, (hf i).domRestrict⟩) := by
   ext i
-  simp only [cfc_apply (f i) a ha (hf i)]
+  simp [cfc_apply (f i) a ha (hf i)]
 
 lemma cfc_apply_of_not_and {f : R → R} (a : A) (ha : ¬ (p a ∧ ContinuousOn f (spectrum R a))) :
     cfc f a = 0 := by
@@ -590,7 +590,7 @@ lemma cfc_map_polynomial (q : R[X]) (f : R → R) (a : A) (ha : p a := by cfc_ta
   induction q using Polynomial.induction_on with
   | C r => simp [cfc_const r a]
   | add q₁ q₂ hq₁ hq₂ =>
-    simp only [eval_add, map_add, ← hq₁, ← hq₂, cfc_add a (q₁.eval <| f ·) (q₂.eval <| f ·)]
+    simp [← hq₁, ← hq₂, cfc_add a (q₁.eval <| f ·) (q₂.eval <| f ·)]
   | monomial n r _ =>
     simp only [eval_mul, eval_C, eval_X_pow, map_mul, aeval_C, map_pow, aeval_X]
     rw [cfc_const_mul .., cfc_pow _ (n + 1) _, ← smul_eq_mul, algebraMap_smul]

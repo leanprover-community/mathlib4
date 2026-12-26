@@ -22,6 +22,10 @@ This file defines covering maps.
   covered by `f` with fiber `f ⁻¹' {x}`. The fibers `f ⁻¹' {x}` must be discrete, but if `X` is
   not connected, then the fibers `f ⁻¹' {x}` are not necessarily isomorphic. Also, `f` is not
   assumed to be surjective, so the fibers are even allowed to be empty.
+
+## References
+
+* {cite "hatcher02"}[A. Hatcher, _Algebraic topology_]
 -/
 
 @[expose] public section
@@ -242,7 +246,7 @@ protected theorem isLocalHomeomorphOn (hf : IsCoveringMapOn f s) :
   let e := (hf (f x) hx).toTrivialization
   have h := (hf (f x) hx).mem_toTrivialization_baseSet
   let he := e.mem_source.2 h
-  refine
+  exact
     ⟨e.toOpenPartialHomeomorph.trans
         { toFun := fun p => p.1
           invFun := fun p => ⟨p, x, rfl⟩
@@ -293,7 +297,7 @@ def IsCoveringMap :=
 variable {f}
 
 theorem isCoveringMap_iff_isCoveringMapOn_univ : IsCoveringMap f ↔ IsCoveringMapOn f .univ := by
-  simp only [IsCoveringMap, IsCoveringMapOn, Set.mem_univ, forall_true_left]
+  simp [IsCoveringMap, IsCoveringMapOn]
 
 protected theorem IsCoveringMap.isCoveringMapOn (hf : IsCoveringMap f) : IsCoveringMapOn f .univ :=
   isCoveringMap_iff_isCoveringMapOn_univ.mp hf
@@ -366,7 +370,7 @@ protected theorem isSeparatedMap : IsSeparatedMap f :=
 
 variable {A} [TopologicalSpace A] {s : Set A} {g g₁ g₂ : A → E}
 
-/-- Proposition 1.34 of [hatcher02]. -/
+/-- Proposition 1.34 of {cite "hatcher02"}[Hatcher 2002]. -/
 theorem eq_of_comp_eq [PreconnectedSpace A] (h₁ : Continuous g₁) (h₂ : Continuous g₂)
     (he : f ∘ g₁ = f ∘ g₂) (a : A) (ha : g₁ a = g₂ a) : g₁ = g₂ :=
   hf.isSeparatedMap.eq_of_comp_eq hf.isLocalHomeomorph.isLocallyInjective h₁ h₂ he a ha
@@ -515,8 +519,6 @@ theorem IsClosedMap.isEvenlyCovered_of_openPartialHomeomorph [T2Space E] {x : X}
     (hf : IsClosedMap f) (fin : (f ⁻¹' {x}).Finite)
     (h : ∀ e ∈ f ⁻¹' {x}, ∃ φ : OpenPartialHomeomorph E X, e ∈ φ.source ∧ φ = f) :
     IsEvenlyCovered f x (f ⁻¹' {x}) := by
-  have : DiscreteTopology (f ⁻¹' {x}) :=
-    (IsDiscrete.of_openPartialHomeomorph f subset_rfl h).to_subtype
   /- for each preimage e of x, choose a homeomorphism φₑ
     from a neighborhood of e to its image -/
   choose φ hφ using fun e : f ⁻¹' {x} ↦ h e e.property

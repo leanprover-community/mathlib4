@@ -751,8 +751,8 @@ FreeAddCommGroup.lift
   FreeAbelianGroup.lift_neg := FreeAddCommGroup.lift_neg
 @[deprecated (since := "2026-11-11")] alias
   FreeAbelianGroup.lift_neg_apply := FreeAddCommGroup.lift_neg_apply
-set_option linter.deprecated.deprecatedTarget false in
 section
+set_option linter.deprecated.deprecatedTarget false
 @[deprecated (since := "2026-11-11")] protected alias FreeAbelianGroup.induction_on' :=
   FreeAddCommGroup.induction_on'
 @[deprecated (since := "2026-11-11")] alias FreeAbelianGroup.map_pure :=

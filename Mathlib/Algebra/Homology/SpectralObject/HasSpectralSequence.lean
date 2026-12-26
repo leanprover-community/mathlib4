@@ -113,7 +113,6 @@ lemma le₀₁' (r : ℤ) (hr : r₀ ≤ r) (pq' : κ) {i₀ i₁ : ι}
     (hi₀ : i₀ = data.i₀ r pq')
     (hi₁ : i₁ = data.i₁ pq') :
     i₀ ≤ i₁ := by
-  have := data.le₀₁ r pq'
   simpa only [hi₀, hi₁] using data.le₀₁ r pq'
 
 lemma le₁₂' (pq' : κ) {i₁ i₂ : ι} (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') :
@@ -150,8 +149,8 @@ def coreE₂Cohomological :
   le₁₂ pq := by simp
   le₂₃ r pq hr := by simp; lia
   hc := by rintro r pq _ rfl _; dsimp; lia
-  hc₀₂ := by rintro r pq hr rfl _; simp; lia
-  hc₁₃ := by rintro r pq hr rfl _; simp; lia
+  hc₀₂ := by rintro r pq hr rfl _; simp; lia -filterFacts
+  hc₁₃ := by rintro r pq hr rfl _; simp; lia -filterFacts
   antitone_i₀ r r' pq hr hrr' := by simp; lia
   monotone_i₃ r r' pq hr hrr' := by simp; lia
   i₀_prev := by
@@ -159,13 +158,13 @@ def coreE₂Cohomological :
     dsimp
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   i₃_next := by
     rintro r r' hr pq rfl _ _
     dsimp
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
 
 /-- The data which allows to construct an `E₂`-cohomological spectral sequence
 indexed by `ℕ × ℕ` from a spectral object indexed by `EInt`. (Note: additional
@@ -188,24 +187,24 @@ def coreE₂CohomologicalNat :
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   hc₁₃ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   antitone_i₀ r r' pq hr hrr' := by simp; lia
   monotone_i₃ r r' pq hr hrr' := by simp; lia
   i₀_prev r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   i₃_next r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
 
 /-- The data which allows to construct an `E₂`-cohomological spectral sequence
 indexed by `ℤ × Fin l` from a spectral object indexed by `Fin (l + 1)`. -/
@@ -274,24 +273,24 @@ def coreE₂HomologicalNat :
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   hc₁₃ r pq pq' hpq hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   antitone_i₀ r r' pq hr hrr' := by simp; lia
   monotone_i₃ r r' pq hr hrr' := by simp; lia
   i₀_prev r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   i₃_next r r' pq pq' hpq hrr' hr := by
     simp only [ComplexShape.spectralSequenceNat_rel_iff] at hpq
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
 
 variable (X : SpectralObject C ι) (data : SpectralSequenceDataCore ι c r₀)
 
@@ -365,7 +364,7 @@ instance {l : ℕ} (E : SpectralObject C (Fin (l + 1))) :
         simp only [ComplexShape.spectralSequenceFin_rel_iff, not_and, Prod.forall] at hpq
         obtain ⟨t, rfl⟩ := Nat.le.dest (Nat.add_one_le_of_lt this)
         exact hpq _ ⟨t, by lia⟩ rfl (by simp; lia)
-      simp_all
+      simp
       lia
     have := isIso_homOfLE this
     apply E.isZero_H_map_mk₁_of_isIso
@@ -431,7 +430,7 @@ variable (Y : SpectralObject C EInt)
 
 /-- The conditions on a spectral object indexed by `EInt` which allow
 to obtain a (convergent) third quadrant `E₂` cohomological spectral sequence,
-or a (convergent) first quadrant `E₂` *homological* spectral sequence -/
+or a (convergent) first quadrant `E₂` _homological_ spectral sequence -/
 class IsThirdQuadrant where
   isZero₁ (i j : EInt) (hij : i ≤ j) (hi : (0 : ℤ) < i) (n : ℤ) :
     IsZero ((Y.H n).obj (mk₁ (homOfLE hij)))

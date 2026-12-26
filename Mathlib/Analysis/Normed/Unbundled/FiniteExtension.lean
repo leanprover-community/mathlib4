@@ -14,9 +14,10 @@ import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 /-!
 # Basis.norm
 
-In this file, we prove [BGR, Lemma 3.2.1./3][bosch-guntzer-remmert] : if `K` is a normed field
-with a nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists
-at least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`.
+In this file, we prove {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3 :
+if `K` is a normed field with a nonarchimedean power-multiplicative norm and `L/K` is a finite
+extension, then there exists at least one power-multiplicative `K`-algebra norm on `L` extending
+the norm on `K`.
 
 ## Main Definitions
 
@@ -31,11 +32,11 @@ at least one power-multiplicative `K`-algebra norm on `L` extending the norm on 
 * `exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional` : if `K` is a normed field with a
   nonarchimedean power-multiplicative norm and `L/K` is a finite extension, then there exists at
   least one power-multiplicative `K`-algebra norm on `L` extending the norm on `K`. This is
-  [BGR, Lemma 3.2.1./3].
+  {cite "bosch-guntzer-remmert"}[Bosch–Güntzer–Remmert 1984], Lemma 3.2.1/3.
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert]
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_]
 
 ## Tags
 
@@ -71,11 +72,11 @@ protected theorem norm_zero : B.norm 0 = 0 := by
 
 /-- For any `K`-basis of `L`, and any `x : L`, we have `B.norm (-x) = B.norm x`. -/
 protected theorem norm_neg (x : L) : B.norm (-x) = B.norm x := by
-  simp [norm, map_neg, Pi.neg_apply, _root_.norm_neg]
+  simp [norm]
 
 /-- For any `K`-basis of `L`, and any `x : L`, we have `0 ≤ B.norm x`. -/
 protected theorem norm_nonneg (x : L) : 0 ≤ B.norm x := by
-  simp only [norm, le_sup'_iff, mem_univ, norm_nonneg, and_self, exists_const]
+  simp [norm, le_sup'_iff]
 
 variable {B}
 
@@ -91,9 +92,9 @@ theorem norm_extends {i : ι} (hBi : B i = (1 : L)) (x : K) :
 /-- For any `K`-basis of `L`, if the norm on `K` is nonarchimedean, then so is `B.norm`. -/
 theorem norm_isNonarchimedean (hna : IsNonarchimedean (Norm.norm : K → ℝ)) :
     IsNonarchimedean B.norm := fun x y ↦ by
-  obtain ⟨ixy, _, hixy⟩ := exists_mem_eq_sup' univ_nonempty (fun i ↦ ‖(B.repr (x + y)) i‖)
+  obtain ⟨ixy, -, hixy⟩ := exists_mem_eq_sup' univ_nonempty (fun i ↦ ‖(B.repr (x + y)) i‖)
   have hxy : ‖B.repr (x + y) ixy‖ ≤ max ‖B.repr x ixy‖ ‖B.repr y ixy‖ := by
-    rw [map_add, Finsupp.coe_add, Pi.add_apply]; exact hna _ _
+    rw [map_add, add_apply]; exact hna _ _
   rw [Basis.norm, hixy]
   rcases le_max_iff.mp hxy with (hx | hy)
   · exact le_max_of_le_left (le_trans hx (norm_repr_le_norm B ixy))
@@ -105,13 +106,13 @@ theorem norm_mul_le_const_mul_norm {i : ι} (hBi : B i = (1 : L))
     (hna : IsNonarchimedean (Norm.norm : K → ℝ)) :
     ∃ (c : ℝ) (_ : 0 < c), ∀ x y : L, B.norm (x * y) ≤ c * B.norm x * B.norm y := by
   -- The bounding constant `c` will be the maximum of the products `B.norm (B i * B j)`.
-  obtain ⟨c, _, hc⟩ := exists_mem_eq_sup' univ_nonempty (fun i : ι × ι ↦ B.norm (B i.1 * B i.2))
+  obtain ⟨c, -, hc⟩ := exists_mem_eq_sup' univ_nonempty (fun i : ι × ι ↦ B.norm (B i.1 * B i.2))
   use B.norm (B c.1 * B c.2)
   constructor
   -- ∀ (x y : L), B.norm (x * y) ≤ B.norm (⇑B c.fst * ⇑B c.snd) * B.norm x * B.norm y
   · intro x y
     -- `ixy` is an index for which `‖B.repr (x*y) i‖` is maximum.
-    obtain ⟨ixy, _, hixy_def⟩ := exists_mem_eq_sup' univ_nonempty (fun i ↦ ‖(B.repr (x * y)) i‖)
+    obtain ⟨ixy, -, hixy_def⟩ := exists_mem_eq_sup' univ_nonempty (fun i ↦ ‖(B.repr (x * y)) i‖)
     -- We rewrite the LHS using `ixy`.
     conv_lhs => simp only [Basis.norm]; rw [hixy_def, ← Basis.sum_repr B x, ← Basis.sum_repr B y]
     rw [sum_mul, map_finsetSum]
@@ -123,8 +124,7 @@ theorem norm_mul_le_const_mul_norm {i : ι} (hBi : B i = (1 : L))
       B.repr y i_1 • B.repr (B i * B i_1)) ixy‖ ≤
       ‖(B.repr x k • ∑ j : ι, B.repr y j • B.repr (B k * B j)) ixy‖)⟩ :=
       hna'.finset_image_add _ (univ : Finset ι) <| map_zero_le (NormedField.toMulRingNorm K)
-    simp only [Finsupp.coe_smul, Finsupp.coe_finsetSum, Pi.smul_apply, Finset.sum_apply,
-      smul_eq_mul, norm_mul] at hk ⊢
+    simp only [_root_.smul_apply, sum_apply, smul_eq_mul, norm_mul, ge_iff_le] at hk ⊢
     apply le_trans hk
     -- We use the above property again.
     obtain ⟨k', hk'⟩ : ∃ (k' : ι),
@@ -179,7 +179,7 @@ theorem exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional (hfd : Finit
   let hfin : Fintype ι := FiniteDimensional.fintypeBasisIndex B
   have hem : Nonempty ι := B.index_nonempty
   have h1L : (1 : L) ∈ LinearIndepOn.extend h1 _ :=
-    Basis.subset_extend _ (Set.mem_singleton (1 : L))
+    Basis.subset_extend _ (Set.mem_singleton_self (1 : L))
   have hB1 : B ⟨1, h1L⟩ = (1 : L) := by rw [Basis.coe_extend, Subtype.coe_mk]
   -- Define a function g : L → ℝ by setting g (∑ki • ei) = maxᵢ ‖ ki ‖
   set g : L → ℝ := B.norm
@@ -197,7 +197,7 @@ theorem exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional (hfd : Finit
   -- g (-a) = g a
   have hg_neg : ∀ a : L, g (-a) = g a := B.norm_neg
   -- g is multiplicatively bounded
-  obtain ⟨_, _, hg_bdd⟩ := Basis.norm_mul_le_const_mul_norm hB1 hna
+  obtain ⟨_, -, hg_bdd⟩ := Basis.norm_mul_le_const_mul_norm hB1 hna
   -- g is a K-module norm
   have hg_mul : ∀ (k : K) (y : L), g ((algebraMap K L) k * y) = g ((algebraMap K L) k) * g y :=
     fun k y ↦ Basis.norm_smul hB1 k y
@@ -224,15 +224,7 @@ theorem exists_nonarchimedean_pow_mul_seminorm_of_finiteDimensional (hfd : Finit
       smul' := fun k y ↦ by
         have hk : ∀ y : L, f (algebraMap K L k * y) = f (algebraMap K L k) * f y :=
           seminormFromBounded_of_mul_is_mul hg_nonneg hg_bdd (hg_mul k)
-        have hfk : ‖k‖ = (smoothingSeminorm f hf_1 hf_na) ((algebraMap K L) k) := by
-          rw [← hf_ext k, eq_comm, smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na hk]
-        simp only [hfk, hF']
-        -- TODO: There are missing `simp` lemmas here, that should be able to convert
-        -- `((smoothingSeminorm f hf_1 hf_na).toRingNorm ⋯).toRingSeminorm y` to
-        -- `(smoothingSeminorm f hf_1 hf_na y)`, after which the `erw` would work as a `rw`.
-        erw [← smoothingSeminorm_of_mul f hf_1 hf_na hk y]
-        rw [Algebra.smul_def]
-        rfl }
+        simp [← hF'_ext, hF', ← smoothingSeminorm_of_mul f hf_1 hf_na hk y, Algebra.smul_def] }
   have hF_ext (k : K) : F ((algebraMap K L) k) = ‖k‖ := by
     rw [← hf_ext]
     exact smoothingSeminorm_apply_of_map_mul_eq_mul f hf_1 hf_na

@@ -26,7 +26,7 @@ and is called the `n`-th (unoriented) bordism group.
 
 This construction can be generalised one step further, to produce an extraordinary homology theory.
 Given a topological space `X`, a **singular manifold** on `X` is a closed smooth manifold `M`
-together with a continuous map `M → X`. (The word *singular* does not refer to singularities,
+together with a continuous map `M → X`. (The word _singular_ does not refer to singularities,
 but is by analogy to singular chains in the definition of singular homology.)
 
 Given two `n`-dimensional singular manifolds `s` and `t`, an (oriented) bordism between `s` and `t`
@@ -42,7 +42,7 @@ topological pair `(X, A)`; in fact, these define an extra-ordinary homology theo
 
 ## Main definitions
 
-- **SingularManifold X k I**: a singular manifold on a topological space `X`, is a pair `(M, f)` of
+* **SingularManifold X k I**: a singular manifold on a topological space `X`, is a pair `(M, f)` of
   a closed `C^k`-manifold `M` modelled on `I` together with a continuous map `M → X`.
   We don't assume `M` to be modelled on `ℝⁿ`, but add the model topological space `H`,
   the vector space `E` and the model with corners `I` as type parameters.

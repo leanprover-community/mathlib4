@@ -22,7 +22,7 @@ One way to do this is to pull back the norm from `WithLp 1 (𝕜 × A)`, that is
 `‖(k, a)‖ = ‖k‖ + ‖a‖` using `Unitization.addEquiv` (i.e., the identity map).
 This is implemented for the type synonym `WithLp 1 (Unitization 𝕜 A)` in
 `WithLp.instUnitizationNormedAddCommGroup`, and it is shown there that this is a Banach algebra.
-However, when the norm on `A` is *regular* (i.e., `ContinuousLinearMap.mul` is an isometry), there
+However, when the norm on `A` is _regular_ (i.e., `ContinuousLinearMap.mul` is an isometry), there
 is another natural choice: the pullback of the norm on `𝕜 × (A →L[𝕜] A)` under the map
 `(k, a) ↦ (k, k • 1 + ContinuousLinearMap.mul 𝕜 A a)`. It turns out that among all norms on the
 unitization satisfying the properties specified above, the norm inherited from
@@ -250,24 +250,36 @@ instance instNormOneClass : NormOneClass (Unitization 𝕜 A) where
   norm_one := by simpa only [norm_eq_sup, fst_one, norm_one, snd_one, map_one, map_zero,
       add_zero, sup_eq_left] using opNorm_le_bound _ zero_le_one fun x => by simp
 
+@[simp]
 lemma norm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ = ‖a‖ := by
   simp [norm_eq_sup]
 
+@[simp]
 lemma nnNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖₊ = ‖a‖₊ :=
   NNReal.eq <| norm_inr a
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_inr := nnNorm_inr
 
+@[simp]
+lemma eNorm_inr (a : A) : ‖(a : Unitization 𝕜 A)‖ₑ = ‖a‖ₑ := by
+  simp [eNorm_eq_nnNorm, nnNorm_inr]
+
 lemma isometry_inr : Isometry ((↑) : A → Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm (inrNonUnitalAlgHom 𝕜 A) norm_inr
 
+@[simp]
 lemma dist_inr (a b : A) : dist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = dist a b :=
   isometry_inr.dist_eq a b
 
+@[simp]
 lemma nnDist_inr (a b : A) : nnDist (a : Unitization 𝕜 A) (b : Unitization 𝕜 A) = nnDist a b :=
   isometry_inr.nnDist_eq a b
 
 @[deprecated (since := "2026-11-07")] alias nndist_inr := nnDist_inr
+
+@[simp]
+lemma eDist_inr (a b : A) : edist (a : Unitization 𝕜 A) b = edist a b :=
+  isometry_inr a b
 
 /-! These examples verify that the bornology and uniformity (hence also the topology) are the
 correct ones. -/
@@ -334,6 +346,26 @@ protected theorem continuous_inl : Continuous (inl : 𝕜 → Unitization 𝕜 A
 @[fun_prop]
 protected theorem continuous_inr : Continuous (inr : A → Unitization 𝕜 A) :=
   Unitization.uniformContinuous_inr.continuous
+
+section Lift
+
+variable [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
+variable {C : Type*} [Semiring C] [Algebra 𝕜 C] [TopologicalSpace C] [ContinuousAdd C]
+variable [ContinuousSMul 𝕜 C]
+
+/-- The lift of a continuous non-unital algebra homomorphism is continuous. -/
+@[fun_prop]
+lemma continuous_lift {φ : A →ₙₐ[𝕜] C} (hφ : Continuous φ) : Continuous (lift φ) :=
+  ((continuous_algebraMap 𝕜 C).comp Unitization.continuous_fst).add
+    (hφ.comp Unitization.continuous_snd)
+
+/-- The lift of a continuous non-unital star algebra homomorphism is continuous. -/
+@[fun_prop]
+lemma continuous_starLift [StarRing 𝕜] [StarRing A] [StarRing C] [StarModule 𝕜 C]
+    {φ : A →⋆ₙₐ[𝕜] C} (hφ : Continuous φ) : Continuous (starLift φ) :=
+  continuous_lift (φ := φ.toNonUnitalAlgHom) hφ
+
+end Lift
 
 end
 

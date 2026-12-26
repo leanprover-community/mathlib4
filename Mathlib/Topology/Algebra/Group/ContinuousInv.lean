@@ -21,7 +21,7 @@ open Set Filter Topology Pointwise
 variable {G H α : Type*}
 
 /-!
-### `ContinuousInv` and `ContinuousNeg`
+## `ContinuousInv` and `ContinuousNeg`
 -/
 
 section ContinuousInv

@@ -58,13 +58,13 @@ variable [CommSemiring R] [Ring A] [Algebra R A]
 local notation "↑ₐ" => algebraMap R A
 
 -- definition and basic properties
-/-- Given a commutative ring `R` and an `R`-algebra `A`, the *resolvent set* of `a : A`
+/-- Given a commutative ring `R` and an `R`-algebra `A`, the _resolvent set_ of `a : A`
 is the `Set R` consisting of those `r : R` for which `r•1 - a` is a unit of the
 algebra `A`. -/
 def resolventSet (a : A) : Set R :=
   {r : R | IsUnit (↑ₐ r - a)}
 
-/-- Given a commutative ring `R` and an `R`-algebra `A`, the *spectrum* of `a : A`
+/-- Given a commutative ring `R` and an `R`-algebra `A`, the _spectrum_ of `a : A`
 is the `Set R` consisting of those `r : R` for which `r•1 - a` is not a unit of the
 algebra `A`.
 
@@ -74,7 +74,7 @@ def spectrum (a : A) : Set R :=
 
 variable {R}
 
-/-- Given an `a : A` where `A` is an `R`-algebra, the *resolvent* is
+/-- Given an `a : A` where `A` is an `R`-algebra, the _resolvent_ is
     a map `R → A` which sends `r : R` to `(algebraMap R A r - a)⁻¹` when
     `r ∈ resolvent R A` and `0` when `r ∈ spectrum R A`. -/
 noncomputable def resolvent (a : A) (r : R) : A := (↑ₐ r - a)⁻¹ʳ
@@ -436,11 +436,11 @@ local notation "σ" => spectrum R
 local notation "↑ₐ" => algebraMap R A
 
 theorem apply_mem_spectrum [Nontrivial R] (φ : F) (a : A) : φ a ∈ σ a := by
-  have h : ↑ₐ (φ a) - a ∈ RingHom.ker (φ : A →+* R) := by
-    simp only [RingHom.mem_ker, map_sub, RingHom.coe_coe, AlgHomClass.commutes,
+  have h : ↑ₐ (φ a) - a ∈ RingHom.ker (.ofClass φ) := by
+    simp only [RingHom.mem_ker, map_sub, RingHom.coe_ofClass, AlgHomClass.commutes,
       Algebra.algebraMap_self, RingHom.id_apply, sub_self]
   simp only [spectrum.mem_iff, ← mem_nonunits_iff,
-    coe_subset_nonunits (RingHom.ker_ne_top (φ : A →+* R)) h]
+    coe_subset_nonunits (RingHom.ker_ne_top (.ofClass φ)) h]
 
 end CommRing
 

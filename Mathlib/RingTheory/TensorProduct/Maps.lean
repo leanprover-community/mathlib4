@@ -24,7 +24,7 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## References
 
-* [C. Kassel, *Quantum Groups* (§II.4)][Kassel1995]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
 -/
 
 @[expose] public section
@@ -298,7 +298,7 @@ lemma linearMap_comp_rid : (Algebra.linearMap S (S ⊗[R] B)).restrictScalars R 
   ext; simp
 
 @[simp] lemma rid_comp_includeLeftRingHom :
-    (Algebra.TensorProduct.rid R S A : A ⊗[R] R →+* A).comp includeLeftRingHom = .id A := by
+    (Algebra.TensorProduct.rid R S A).toRingHom.comp includeLeftRingHom = .id A := by
   ext; simp
 
 section
@@ -538,8 +538,8 @@ lemma mapRingHom_comp_includeLeftRingHom :
 
 @[simp]
 lemma mapRingHom_comp_includeRight :
-    (mapRingHom fR fS fT HS HT).comp (RingHomClass.toRingHom includeRight) =
-      (RingHomClass.toRingHom includeRight).comp fT := by ext; simp
+    (mapRingHom fR fS fT HS HT).comp includeRight.toRingHom =
+      includeRight.toRingHom.comp fT := by ext; simp
 
 end mapRingHom
 
@@ -579,8 +579,8 @@ theorem map_comp_includeLeft (f : A →ₐ[S] C) (g : B →ₐ[R] D) :
   AlgHom.ext <| by simp
 
 @[simp] lemma map_comp_includeLeftRingHom (f : A →ₐ[S] C) (g : B →ₐ[R] D) :
-    (map f g : A ⊗[R] B →+* C ⊗[R] D).comp includeLeftRingHom =
-      includeLeftRingHom.comp (f : A →+* C) := by ext; simp
+    (map f g).toRingHom.comp includeLeftRingHom =
+      includeLeftRingHom.comp f := by ext; simp
 
 @[simp]
 theorem map_restrictScalars_comp_includeRight (f : A →ₐ[S] C) (g : B →ₐ[R] D) :
@@ -596,7 +596,7 @@ theorem map_range (f : A →ₐ[R] C) (g : B →ₐ[R] D) :
     (map f g).range = (includeLeft.comp f).range ⊔ (includeRight.comp g).range := by
   apply le_antisymm
   · rw [← map_top, ← adjoin_tmul_eq_top, ← adjoin_image, adjoin_le_iff]
-    rintro _ ⟨_, ⟨a, b, rfl⟩, rfl⟩
+    rintro - ⟨-, ⟨a, b, rfl⟩, rfl⟩
     rw [map_tmul, ← mul_one (f a), ← one_mul (g b), ← tmul_mul_tmul]
     exact mul_mem_sup (AlgHom.mem_range_self _ a) (AlgHom.mem_range_self _ b)
   · rw [← map_comp_includeLeft f g, ← map_comp_includeRight f g]
@@ -871,8 +871,8 @@ variable [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 open Module
 open scoped TensorProduct
 
-/-- The natural linear map $A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)$,
-where $M_A$ and $N_A$ are the respective modules over $A$ obtained by extension of scalars.
+/-- The natural linear map $`A ⊗ \text{Hom}_R(M, N) → \text{Hom}_A (M_A, N_A)`,
+where $`M_A` and $`N_A` are the respective modules over `A` obtained by extension of scalars.
 
 See `LinearMap.tensorProductEnd` for this map specialized to endomorphisms,
 and bundled as `A`-algebra homomorphism. -/
@@ -883,7 +883,7 @@ def tensorProduct : A ⊗[R] (M →ₗ[R] N) →ₗ[A] (A ⊗[R] M) →ₗ[A] (A
     map_add' := by simp only [add_smul, forall_true_iff]
     map_smul' := by simp only [smul_assoc, RingHom.id_apply, forall_true_iff] }
 
-/-- The natural `A`-algebra homomorphism $A ⊗ (\text{End}_R M) → \text{End}_A (A ⊗ M)$,
+/-- The natural `A`-algebra homomorphism $`A ⊗ (\text{End}_R M) → \text{End}_A (A ⊗ M)`,
 where `M` is an `R`-module, and `A` an `R`-algebra. -/
 @[simps!]
 def tensorProductEnd : A ⊗[R] (End R M) →ₐ[A] End A (A ⊗[R] M) :=

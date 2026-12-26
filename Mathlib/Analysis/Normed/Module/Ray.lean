@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import Mathlib.LinearAlgebra.Ray
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rays in a real normed vector space
 

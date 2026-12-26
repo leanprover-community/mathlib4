@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.Plus
 public import Mathlib.CategoryTheory.Sites.Whiskering
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compatibility of the plus construction with functors
 
@@ -48,7 +45,7 @@ def diagramCompIso (X : C) : J.diagram P X ⋙ F ≅ J.diagram (P ⋙ F) X :=
   NatIso.ofComponents
     (fun W => by
       refine ?_ ≪≫ HasLimit.isoOfNatIso (W.unop.multicospanComp _ _).symm
-      refine
+      exact
         (isLimitOfPreserves F (limit.isLimit _)).conePointUniqueUpToIso (limit.isLimit _))
     (by
       intro A B f
@@ -76,7 +73,7 @@ def plusCompIso : J.plusObj P ⋙ F ≅ J.plusObj (P ⋙ F) :=
   NatIso.ofComponents
     (fun X => by
       refine ?_ ≪≫ HasColimit.isoOfNatIso (J.diagramCompIso F P X.unop)
-      refine
+      exact
         (isColimitOfPreserves F
               (colimit.isColimit (J.diagram P (unop X)))).coconePointUniqueUpToIso
           (colimit.isColimit _))
@@ -196,7 +193,7 @@ theorem whiskerRight_toPlus_comp_plusCompIso_hom :
   dsimp only [diagram] -- Need to unfold `diagram` before `ext` applies.
   ext a
   rw [Category.assoc, diagramCompIso_hom_ι, ← F.map_comp]
-  simp only [unop_op, limit.lift_π, Multifork.ofι_π_app, Functor.comp_obj, Functor.comp_map]
+  simp [unop_op]
 
 @[simp]
 theorem toPlus_comp_plusCompIso_inv :

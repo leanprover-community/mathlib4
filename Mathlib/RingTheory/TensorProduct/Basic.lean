@@ -24,7 +24,7 @@ multiplication is characterized by `(a₁ ⊗ₜ b₁) * (a₂ ⊗ₜ b₂) = (a
 
 ## References
 
-* [C. Kassel, *Quantum Groups* (§II.4)][Kassel1995]
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
 -/
 
 @[expose] public section
@@ -303,7 +303,7 @@ Using this as the `@[ext]` lemma instead of `Algebra.TensorProduct.ext'` allows 
 lemmas specific to `A →ₐ[S] _` and `B →ₐ[R] _`; notably this allows recursion into nested tensor
 products of algebras.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem ext ⦃f g : (A ⊗[R] B) →ₐ[S] C⦄
     (ha : f.comp includeLeft = g.comp includeLeft)
@@ -442,7 +442,7 @@ variable [CommSemiring B] [Algebra R B]
 /-- `S ⊗[R] T` has a `T`-algebra structure. This is not a global instance or else the action of
 `S` on `S ⊗[R] S` would be ambiguous. -/
 abbrev rightAlgebra : Algebra B (A ⊗[R] B) :=
-  includeRight.toRingHom.toAlgebra' fun b x => by
+  includeRight.toAlgebra' fun b x => by
     suffices LinearMap.mulLeft R (includeRight b) = LinearMap.mulRight R (includeRight b) from
       congr($this x)
     ext xa xb
@@ -565,7 +565,7 @@ of `smul` actions. Furthermore, this would not be a mere definitional diamond bu
 mathematical diamond in which `A ⊗[R] A` had two distinct scalar actions on itself: one from its
 multiplication, and one from this would-be instance. Arguably we could live with this but in any
 case the real fix is to address the ambiguity in notation, probably along the lines outlined here:
-https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.234773.20base.20change/near/240929258
+{url}`https://leanprover.zulipchat.com/#narrow/stream/144837-PR-reviews/topic/.234773.20base.20change/near/240929258`
 -/
 @[instance_reducible]
 protected def module : Module (A ⊗[R] B) M where
@@ -622,7 +622,7 @@ lemma Submodule.map_range_rTensor_subtype_lid {R Q} [CommSemiring R] [AddCommMon
   rw [← map_top, ← Submodule.map_comp, map_top]
   refine le_antisymm ?_ fun q h ↦ Submodule.smul_induction_on h
     (fun r hr q _ ↦ ⟨⟨r, hr⟩ ⊗ₜ q, by simp⟩) (by simp +contextual [add_mem])
-  rintro _ ⟨t, rfl⟩
+  rintro - ⟨t, rfl⟩
   exact t.inductionOn (by simp +contextual [Submodule.smul_mem_smul])
     (by simp +contextual [add_mem])
 
@@ -635,7 +635,7 @@ variable (R S M) in
 theorem TensorProduct.mk_surjective (h : Function.Surjective (algebraMap R S)) :
     Function.Surjective (TensorProduct.mk R S M 1) := by
   rw [← LinearMap.range_eq_top, ← top_le_iff, ← span_tmul_eq_top, Submodule.span_le]
-  rintro _ ⟨x, y, rfl⟩
+  rintro - ⟨x, y, rfl⟩
   obtain ⟨x, rfl⟩ := h x
   rw [Algebra.algebraMap_eq_smul_one, smul_tmul]
   exact ⟨x • y, rfl⟩
@@ -644,7 +644,7 @@ variable (S) in
 lemma TensorProduct.flip_mk_surjective (h : Function.Surjective (algebraMap R T)) :
     Function.Surjective ((TensorProduct.mk R S T).flip 1) := by
   rw [← LinearMap.range_eq_top, ← top_le_iff, ← span_tmul_eq_top, Submodule.span_le]
-  rintro _ ⟨s, t, rfl⟩
+  rintro - ⟨s, t, rfl⟩
   obtain ⟨r, rfl⟩ := h t
   rw [Algebra.algebraMap_eq_smul_one, ← smul_tmul]
   exact ⟨r • s, rfl⟩

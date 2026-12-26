@@ -31,7 +31,7 @@ get (a cheap approximation of) `positivity` on fields without a partial order.
 The refactor of `positivity` to avoid a partial order assumption would be large but not
 fundamentally difficult.
 
-### Main declarations
+## Main declarations
 
 * `Mathlib.Tactic.FieldSimp.discharge`: the discharger, of type `Expr → SimpM (Option Expr)`
 * `field_simp_discharge`: tactic syntax for the discharger (most useful for testing/debugging)

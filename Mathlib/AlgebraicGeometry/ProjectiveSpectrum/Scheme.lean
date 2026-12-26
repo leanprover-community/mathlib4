@@ -94,7 +94,7 @@ Finally,
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]: Chapter II.2 Proposition 2.5
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_], Chapter II.2 Proposition 2.5
 -/
 
 @[expose] public section
@@ -296,7 +296,7 @@ theorem mem_carrier_iff' (q : Spec.T A⁰_ f) (a : A) :
   (mem_carrier_iff f_deg q a).trans
     (by
       constructor <;> intro h i <;> specialize h i
-      · rw [Set.mem_image]; refine ⟨_, h, rfl⟩
+      · rw [Set.mem_image]; exact ⟨_, h, rfl⟩
       · rw [Set.mem_image] at h; rcases h with ⟨x, h, hx⟩
         change x ∈ q.asIdeal at h
         convert h
@@ -728,7 +728,7 @@ lemma toStalk_stalkMap_toSpec (f) (x) :
     (Scheme.ΓSpecIso _).inv ≫ (Spec A⁰_ f).presheaf.germ _ _ (by simp) ≫
       (toSpec 𝒜 f).stalkMap x = awayToΓ 𝒜 f ≫ (Proj| pbo f).presheaf.Γgerm x := by
   dsimp
-  erw [LocallyRingedSpace.stalkMap_germ (toSpec 𝒜 f) ⊤ x (by simp)]
+  rw [LocallyRingedSpace.stalkMap_germ (toSpec 𝒜 f) ⊤ x (by simp)]
   erw [toOpen_toSpec_val_c_app_assoc]
   rfl
 

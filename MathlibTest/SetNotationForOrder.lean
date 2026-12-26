@@ -3,6 +3,9 @@ module
 import Mathlib.Data.Set.Basic
 import Mathlib.Tactic.SetNotationForOrder
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 section Delab
 -- `LE.le` is printed as `≤` or `⊆` depending on the type.
 

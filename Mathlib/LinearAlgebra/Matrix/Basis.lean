@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 import Mathlib.GroupTheory.GroupAction.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases and matrices
 
@@ -76,7 +73,7 @@ theorem coePiBasisFun.toMatrix_eq_transpose [Finite ι] :
 theorem toMatrix_self [DecidableEq ι] : e.toMatrix e = 1 := by
   unfold Basis.toMatrix
   ext i j
-  simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [Matrix.one_apply, Finsupp.single_apply]
 
 theorem toMatrix_update [DecidableEq ι'] (x : M) :
     e.toMatrix (Function.update v j x) = Matrix.updateCol (e.toMatrix v) j (e.repr x) := by

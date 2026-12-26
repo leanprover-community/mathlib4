@@ -32,7 +32,7 @@ universe u v w
 
 variable {α : Type u} {l₁ l₂ : List α}
 
-/-! ### take, drop -/
+/-! ## take, drop -/
 
 theorem take_one_drop_eq_of_lt_length {l : List α} {n : ℕ} (h : n < l.length) :
     (l.drop n).take 1 = [l.get ⟨n, h⟩] := by
@@ -129,7 +129,7 @@ theorem takeI_eq_take : ∀ {n} {l : List α}, n ≤ length l → takeI n l = ta
 
 @[simp]
 theorem takeI_left (l₁ l₂ : List α) : takeI (length l₁) (l₁ ++ l₂) = l₁ :=
-  (takeI_eq_take (by simp only [length_append, Nat.le_add_right])).trans take_left
+  (takeI_eq_take (by simp)).trans take_left
 
 theorem takeI_left' {l₁ l₂ : List α} {n} (h : length l₁ = n) : takeI n (l₁ ++ l₂) = l₁ := by
   rw [← h]; apply takeI_left
@@ -152,14 +152,14 @@ theorem takeD_eq_take : ∀ {n} {l : List α} a, n ≤ length l → takeD n l a 
 
 @[simp]
 theorem takeD_left (l₁ l₂ : List α) (a : α) : takeD (length l₁) (l₁ ++ l₂) a = l₁ :=
-  (takeD_eq_take a (by simp only [length_append, Nat.le_add_right])).trans take_left
+  (takeD_eq_take a (by simp)).trans take_left
 
 theorem takeD_left' {l₁ l₂ : List α} {n} {a} (h : length l₁ = n) : takeD n (l₁ ++ l₂) a = l₁ := by
   rw [← h]; apply takeD_left
 
 end TakeD
 
-/-! ### filter -/
+/-! ## filter -/
 
 section Filter
 
@@ -179,7 +179,7 @@ theorem span_eq_takeWhile_dropWhile (l : List α) : span p l = (takeWhile p l, d
 
 end Filter
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 theorem dropSlice_eq (xs : List α) (n m : ℕ) : dropSlice n m xs = xs.take n ++ xs.drop (n + m) := by
   induction n generalizing xs with cases xs with grind [dropSlice]

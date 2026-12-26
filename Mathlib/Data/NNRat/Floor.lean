@@ -6,16 +6,20 @@ Authors: Eric Wieser
 module
 
 public meta import Mathlib.Data.Rat.Floor
+public import Mathlib.Algebra.Order.Nonneg.Floor
 public import Mathlib.Data.Rat.Floor
 
-import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Floor Function for Non-negative Rational Numbers
 
 ## Summary
 
-We define the `FloorSemiring` instance on `ℚ≥0`, and relate its operators to `NNRat.cast`.
+We relate the operators of the `FloorSemiring` instance on `ℚ≥0` (inherited from `Nonneg`) to
+`NNRat.cast`.
 
 Note that we cannot talk about `Int.fract`, which currently only works for rings.
 
@@ -29,13 +33,6 @@ nnrat, rationals, ℚ≥0, floor
 assert_not_exists Finset
 
 namespace NNRat
-
-instance : FloorSemiring ℚ≥0 where
-  floor q := ⌊q.val⌋₊
-  ceil q := ⌈q.val⌉₊
-  floor_of_neg h := by simpa using h.trans zero_lt_one
-  gc_floor {a n} h := by rw [← NNRat.coe_le_coe, Nat.le_floor_iff] <;> norm_cast
-  gc_ceil {a b} := by rw [← NNRat.coe_le_coe, Nat.ceil_le]; norm_cast
 
 @[simp, norm_cast]
 theorem floor_coe (q : ℚ≥0) : ⌊(q : ℚ)⌋₊ = ⌊q⌋₊ := rfl

@@ -60,7 +60,7 @@ theorem tendsto_intCast_atTop_cobounded
     Tendsto Int.cast atTop (Bornology.cobounded α) :=
   tendsto_intCast_atBot_sup_atTop_cobounded.mono_left le_sup_right
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 theorem isLittleO_pow_pow_of_lt_left {r₁ r₂ : ℝ} (h₁ : 0 ≤ r₁) (h₂ : r₁ < r₂) :
     (fun n : ℕ ↦ r₁ ^ n) =o[atTop] fun n ↦ r₂ ^ n :=
@@ -81,15 +81,15 @@ theorem isLittleO_pow_pow_of_abs_lt_left {r₁ r₂ : ℝ} (h : |r₁| < |r₂|)
 open List in
 /-- Various statements equivalent to the fact that `f n` grows exponentially slower than `R ^ n`.
 
-* 0: $f n = o(a ^ n)$ for some $-R < a < R$;
-* 1: $f n = o(a ^ n)$ for some $0 < a < R$;
-* 2: $f n = O(a ^ n)$ for some $-R < a < R$;
-* 3: $f n = O(a ^ n)$ for some $0 < a < R$;
-* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $|f n| ≤ Ca^n$
+* 0: $`f n = o(a ^ n)` for some `-R < a < R`;
+* 1: $`f n = o(a ^ n)` for some `0 < a < R`;
+* 2: $`f n = O(a ^ n)` for some `-R < a < R`;
+* 3: $`f n = O(a ^ n)` for some `0 < a < R`;
+* 4: there exist `a < R` and `C` such that one of `C` and `R` is positive and $`|f n| ≤ Ca^n`
   for all `n`;
-* 5: there exists `0 < a < R` and a positive `C` such that $|f n| ≤ Ca^n$ for all `n`;
-* 6: there exists `a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`;
-* 7: there exists `0 < a < R` such that $|f n| ≤ a ^ n$ for sufficiently large `n`.
+* 5: there exists `0 < a < R` and a positive `C` such that $`|f n| ≤ Ca^n` for all `n`;
+* 6: there exists `a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`;
+* 7: there exists `0 < a < R` such that $`|f n| ≤ a ^ n` for sufficiently large `n`.
 
 NB: For backwards compatibility, if you add more items to the list, please append them at the end of
 the list. -/
@@ -271,7 +271,7 @@ theorem AbsoluteValue.tendsto_div_one_add_pow_nhds_zero {v : AbsoluteValue R S} 
 
 end AbsoluteValue
 
-/-! ### Geometric series -/
+/-! ## Geometric series -/
 
 /-- A non-unital normed ring has summable geometric series if, for all `ξ` of norm `< 1`, the
 geometric series `∑' n, ξ ^ (n + 1)` converges. This holds both in non-unital complete normed rings
@@ -328,7 +328,7 @@ instance [CompleteSpace R] : HasSummableGeomSeries R where
   summable_geometric_of_norm_lt_one x hx := by
     have h1 : Summable fun n : ℕ ↦ ‖x‖ ^ (n + 1) :=
       summable_nat_add_iff 1 |>.mpr <| summable_geometric_of_lt_one (norm_nonneg _) hx
-    refine h1.of_norm_bounded_eventually_nat <| .of_forall <| norm_iterate_mul_le x
+    exact h1.of_norm_bounded_eventually_nat <| .of_forall <| norm_iterate_mul_le x
 
 protected theorem Summable.add_geom_series_mul_self {x : R} (h : Summable ((· * x)^[·] x)) :
     x + (∑' i : ℕ, (· * x)^[i] x) * x = (∑' i : ℕ, (· * x)^[i] x) := by
@@ -847,21 +847,21 @@ theorem NormedAddCommGroup.cauchy_series_of_le_geometric'' {C : ℝ} {u : ℕ �
 /-- The term norms of any convergent series are bounded by a constant. -/
 lemma exists_norm_le_of_cauchySeq (h : CauchySeq fun n ↦ ∑ k ∈ range n, f k) :
     ∃ C, ∀ n, ‖f n‖ ≤ C := by
-  obtain ⟨b, ⟨_, key, _⟩⟩ := cauchySeq_iff_le_tendsto_0.mp h
+  obtain ⟨b, ⟨-, key, -⟩⟩ := cauchySeq_iff_le_tendsto_0.mp h
   refine ⟨b 0, fun n ↦ ?_⟩
   simpa only [dist_partial_sum'] using key n (n + 1) 0 zero_le zero_le
 
 end SummableLeGeometric
 
-/-! ### Summability tests based on comparison with geometric series -/
+/-! ## Summability tests based on comparison with geometric series -/
 
-theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGroup α]
-    [CompleteSpace α] {f : ℕ → α} {r : ℝ} (hr₁ : r < 1)
+theorem summable_of_ratio_norm_eventually_le {E : Type*} [SeminormedAddCommGroup E]
+    [CompleteSpace E] {f : ℕ → E} {r : ℝ} (hr₁ : r < 1)
     (h : ∀ᶠ n in atTop, ‖f (n + 1)‖ ≤ r * ‖f n‖) : Summable f := by
   by_cases! hr₀ : 0 ≤ r
   · rw [eventually_atTop] at h
     rcases h with ⟨N, hN⟩
-    rw [← @summable_nat_add_iff α _ _ _ _ N]
+    rw [← @summable_nat_add_iff E _ _ _ _ N]
     refine .of_norm_bounded (g := fun n ↦ ‖f N‖ * r ^ n)
       (Summable.mul_left _ <| summable_geometric_of_lt_one hr₀ hr₁) fun n ↦ ?_
     conv_rhs => rw [mul_comm, ← zero_add N]
@@ -873,22 +873,22 @@ theorem summable_of_ratio_norm_eventually_le {α : Type*} [SeminormedAddCommGrou
     by_contra! h
     exact not_lt.mpr (norm_nonneg _) (lt_of_le_of_lt hn <| mul_neg_of_neg_of_pos hr₀ h)
 
-theorem summable_of_ratio_test_tendsto_lt_one {α : Type*} [NormedAddCommGroup α] [CompleteSpace α]
-    {f : ℕ → α} {l : ℝ} (hl₁ : l < 1) (hf : ∀ᶠ n in atTop, f n ≠ 0)
+theorem summable_of_ratio_test_tendsto_lt_one {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
+    {f : ℕ → E} {l : ℝ} (hl₁ : l < 1) (hf : ∀ᶠ n in atTop, f n ≠ 0)
     (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) : Summable f := by
   rcases exists_between hl₁ with ⟨r, hr₀, hr₁⟩
   refine summable_of_ratio_norm_eventually_le hr₁ ?_
   filter_upwards [h.eventually_le_const hr₀, hf] with _ _ h₁
   rwa [← div_le_iff₀ (norm_pos_iff.mpr h₁)]
 
-theorem not_summable_of_ratio_norm_eventually_ge {α : Type*} [SeminormedAddCommGroup α] {f : ℕ → α}
+theorem not_summable_of_ratio_norm_eventually_ge {E : Type*} [SeminormedAddCommGroup E] {f : ℕ → E}
     {r : ℝ} (hr : 1 < r) (hf : ∃ᶠ n in atTop, ‖f n‖ ≠ 0)
     (h : ∀ᶠ n in atTop, r * ‖f n‖ ≤ ‖f (n + 1)‖) : ¬Summable f := by
   rw [eventually_atTop] at h
   rcases h with ⟨N₀, hN₀⟩
   rw [frequently_atTop] at hf
   rcases hf N₀ with ⟨N, hNN₀ : N₀ ≤ N, hN⟩
-  rw [← @summable_nat_add_iff α _ _ _ _ N]
+  rw [← @summable_nat_add_iff E _ _ _ _ N]
   refine mt Summable.tendsto_atTop_zero
     fun h' ↦ not_tendsto_atTop_of_tendsto_nhds (tendsto_norm_zero.comp h') ?_
   convert tendsto_atTop_of_geom_le _ hr _
@@ -899,8 +899,8 @@ theorem not_summable_of_ratio_norm_eventually_ge {α : Type*} [SeminormedAddComm
     exact hN h''.symm
   · grind
 
-theorem not_summable_of_ratio_test_tendsto_gt_one {α : Type*} [SeminormedAddCommGroup α]
-    {f : ℕ → α} {l : ℝ} (hl : 1 < l) (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) :
+theorem not_summable_of_ratio_test_tendsto_gt_one {E : Type*} [SeminormedAddCommGroup E]
+    {f : ℕ → E} {l : ℝ} (hl : 1 < l) (h : Tendsto (fun n ↦ ‖f (n + 1)‖ / ‖f n‖) atTop (𝓝 l)) :
     ¬Summable f := by
   have key : ∀ᶠ n in atTop, ‖f n‖ ≠ 0 := by
     filter_upwards [h.eventually_const_le hl] with _ hn hc
@@ -939,12 +939,12 @@ end NormedDivisionRing
 
 section
 
-/-! ### Dirichlet and alternating series tests -/
+/-! ## Dirichlet and alternating series tests -/
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {b : ℝ} {f : ℕ → ℝ} {z : ℕ → E}
 
-/-- **Dirichlet's test** for monotone sequences. -/
+/-- *Dirichlet's test* for monotone sequences. -/
 theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) (hgb : ∀ n, ‖∑ i ∈ range n, z i‖ ≤ b) :
     CauchySeq fun n ↦ ∑ i ∈ range n, f i • z i := by
@@ -963,7 +963,7 @@ theorem Monotone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Monotone
   · rw [norm_smul, Real.norm_eq_abs, ← sub_eq_add_neg, mul_comm]
     grw [hgb]
 
-/-- **Dirichlet's test** for antitone sequences. -/
+/-- *Dirichlet's test* for antitone sequences. -/
 theorem Antitone.cauchySeq_series_mul_of_tendsto_zero_of_bounded (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) (hzb : ∀ n, ‖∑ i ∈ range n, z i‖ ≤ b) :
     CauchySeq fun n ↦ ∑ i ∈ range n, f i • z i := by
@@ -977,27 +977,27 @@ theorem norm_sum_neg_one_pow_le (n : ℕ) : ‖∑ i ∈ range n, (-1 : ℝ) ^ i
   rw [neg_one_geom_sum]
   split_ifs <;> simp
 
-/-- The **alternating series test** for monotone sequences.
+/-- The *alternating series test* for monotone sequences.
 See also `Monotone.tendsto_alternating_series_of_tendsto_zero`. -/
 theorem Monotone.cauchySeq_alternating_series_of_tendsto_zero (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) : CauchySeq fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i := by
   simp_rw [mul_comm]
   exact hfa.cauchySeq_series_mul_of_tendsto_zero_of_bounded hf0 norm_sum_neg_one_pow_le
 
-/-- The **alternating series test** for monotone sequences. -/
+/-- The *alternating series test* for monotone sequences. -/
 theorem Monotone.tendsto_alternating_series_of_tendsto_zero (hfa : Monotone f)
     (hf0 : Tendsto f atTop (𝓝 0)) :
     ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i) atTop (𝓝 l) :=
   cauchySeq_tendsto_of_complete <| hfa.cauchySeq_alternating_series_of_tendsto_zero hf0
 
-/-- The **alternating series test** for antitone sequences.
+/-- The *alternating series test* for antitone sequences.
 See also `Antitone.tendsto_alternating_series_of_tendsto_zero`. -/
 theorem Antitone.cauchySeq_alternating_series_of_tendsto_zero (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) : CauchySeq fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i := by
   simp_rw [mul_comm]
   exact hfa.cauchySeq_series_mul_of_tendsto_zero_of_bounded hf0 norm_sum_neg_one_pow_le
 
-/-- The **alternating series test** for antitone sequences. -/
+/-- The *alternating series test* for antitone sequences. -/
 theorem Antitone.tendsto_alternating_series_of_tendsto_zero (hfa : Antitone f)
     (hf0 : Tendsto f atTop (𝓝 0)) :
     ∃ l, Tendsto (fun n ↦ ∑ i ∈ range n, (-1) ^ i * f i) atTop (𝓝 l) :=
@@ -1005,7 +1005,7 @@ theorem Antitone.tendsto_alternating_series_of_tendsto_zero (hfa : Antitone f)
 
 end
 
-/-! ### Partial sum bounds on alternating convergent series -/
+/-! ## Partial sum bounds on alternating convergent series -/
 
 section
 
@@ -1112,7 +1112,7 @@ theorem alternating_series_error_bound
 end
 
 /-!
-### Factorial
+## Factorial
 -/
 
 /-- The series `∑' n, x ^ n / n!` is summable of any `x : ℝ`. See also `expSeries_div_summable`
@@ -1145,7 +1145,7 @@ section NormedAddCommGroup
 variable [SeminormedRing K] [SeminormedAddCommGroup E]
 variable [Module K E] [NormSMulClass K E]
 
-/-- If `‖f x‖` tends to infinity while `‖f x • g x‖ stays bounded, then `g x` tends to zero. -/
+/-- If `‖f x‖` tends to infinity while `‖f x • g x‖` stays bounded, then `g x` tends to zero. -/
 lemma tendsto_zero_of_isBoundedUnder_smul_of_tendsto_cobounded {f : α → K} {g : α → E}
     {l : Filter α} (hmul : IsBoundedUnder (· ≤ ·) l fun x ↦ ‖f x • g x‖)
     (hf : Tendsto f l (cobounded K)) :

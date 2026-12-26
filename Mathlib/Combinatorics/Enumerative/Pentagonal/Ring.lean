@@ -25,7 +25,7 @@ modulo summability and multipliability. The complete proof for formal power seri
 
 ## References
 
-https://math.stackexchange.com/questions/55738/how-to-prove-eulers-pentagonal-theorem-some-hints-will-help
+{url}`https://math.stackexchange.com/questions/55738/how-to-prove-eulers-pentagonal-theorem-some-hints-will-help`
 -/
 
 namespace Pentagonal
@@ -37,23 +37,23 @@ variable {R : Type*} [CommRing R]
 /--
 We define an auxiliary sequence
 
-$$ a_{k, n} = x^{(k+1)n} \prod_{i=0}^{n} (1 - x^{k + i + 1}) $$
+$$`a_{k, n} = x^{(k+1)n} \prod_{i=0}^{n} (1 - x^{k + i + 1})`
 
 We will also use its sum
 
-$$ A_k = \sum_{n=0}^{\infty} a_{k, n} $$ -/
+$$`A_k = \sum_{n=0}^{\infty} a_{k, n}` -/
 def powMulProdOneSubPow (k n : ℕ) (x : R) : R :=
   x ^ ((k + 1) * n) * ∏ i ∈ Finset.range (n + 1), (1 - x ^ (k + i + 1))
 
 /-- And a second auxiliary sequence
 
-$$ b_{k, n} = x^{(k+1)n} (x^{2k + n + 3} - 1) \prod_{i=0}^{n-1} (1 - x^{k + i + 2}) $$ -/
+$$`b_{k, n} = x^{(k+1)n} (x^{2k + n + 3} - 1) \prod_{i=0}^{n-1} (1 - x^{k + i + 2})` -/
 def aux (k n : ℕ) (x : R) : R :=
   x ^ ((k + 1) * n) * (x ^ (2 * k + n + 3) - 1) * ∏ i ∈ Finset.range n, (1 - x ^ (k + i + 2))
 
 /-- `powMulProdOneSubPow` and `aux` have relation
 
-$$ a_{k,n} + x^{3k + 5}a_{k + 1, n} = b_{k, n+1} - b_{k, n} $$ -/
+$$`a_{k,n} + x^{3k + 5}a_{k + 1, n} = b_{k, n+1} - b_{k, n}` -/
 theorem aux_sub_aux (k n : ℕ) (x : R) :
     powMulProdOneSubPow k n x + x ^ (3 * k + 5) * powMulProdOneSubPow (k + 1) n x =
     aux k (n + 1) x - aux k n x := by
@@ -63,9 +63,9 @@ theorem aux_sub_aux (k n : ℕ) (x : R) :
 
 variable [TopologicalSpace R] [IsTopologicalRing R] [T2Space R]
 
-/-- By summing with telescoping, we get a recurrence formula for $A$
+/-- By summing with telescoping, we get a recurrence formula for `A`
 
-$$ A_k = 1 - x^{2k + 3} - x^{3k + 5}A_{k + 1} $$
+$$`A_k = 1 - x^{2k + 3} - x^{3k + 5}A_{k + 1}`
 -/
 theorem tsum_powMulProdOneSubPow (k : ℕ) {x : R} (hx : IsTopologicallyNilpotent x)
     (hsum : ∀ k, Summable (powMulProdOneSubPow k · x))
@@ -86,9 +86,9 @@ theorem tsum_powMulProdOneSubPow (k : ℕ) {x : R} (hx : IsTopologicallyNilpoten
     convert h (k + 1) using 4
     ring
 
-/-- The Euler function is related to $A_0$ by
+/-- The Euler function is related to $`A_0` by
 
-$$ \prod_{n = 0}^{\infty} (1 - x^{n + 1}) = 1 - x - x^2 A_0 $$ -/
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) = 1 - x - x^2 A_0` -/
 theorem tprod_one_sub_pow_eq_powMulProdOneSubPow_zero {x : R}
     (hsum : ∀ k, Summable (powMulProdOneSubPow k · x))
     (h : ∀ k, Multipliable fun n ↦ 1 - x ^ (n + k + 1)) :
@@ -111,9 +111,9 @@ theorem tprod_one_sub_pow_eq_powMulProdOneSubPow_zero {x : R}
 
 /-- Applying the recurrence formula repeatedly, we get
 
-$$ \prod_{n = 0}^{\infty} (1 - x^{n + 1}) =
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) =
 \left(\sum_{k=0}^{j} (-1)^k \left(x^{k(3k+1)/2} - x^{(k+1)(3k+2)/2}\right) \right) +
-(-1)^{j+1}x^{(j+1)(3j+4)/2}A_j $$ -/
+(-1)^{j+1}x^{(j+1)(3j+4)/2}A_j` -/
 theorem tprod_one_sub_pow_eq_powMulProdOneSubPow (j : ℕ) {x : R} (hx : IsTopologicallyNilpotent x)
     (hsum : ∀ k, Summable (powMulProdOneSubPow k · x))
     (h : ∀ k, Multipliable (fun n ↦ 1 - x ^ (n + k + 1))) :
@@ -138,10 +138,10 @@ theorem tprod_one_sub_pow_eq_powMulProdOneSubPow (j : ℕ) {x : R} (hx : IsTopol
     simp_rw [h]
     ring_nf
 
-/-- **Pentagonal number theorem**, assuming appropriate multipliability and summability.
+/-- *Pentagonal number theorem*, assuming appropriate multipliability and summability.
 
-$$ \prod_{n = 0}^{\infty} (1 - x^{n + 1}) =
-\sum_{k=0}^{\infty} (-1)^k \left(x^{k(3k+1)/2} - x^{(k+1)(3k+2)/2}\right) $$ -/
+$$`\prod_{n = 0}^{\infty} (1 - x^{n + 1}) =
+\sum_{k=0}^{\infty} (-1)^k \left(x^{k(3k+1)/2} - x^{(k+1)(3k+2)/2}\right)` -/
 public theorem tprod_one_sub_pow {x : R} (hx : IsTopologicallyNilpotent x)
     (hsum : ∀ k, Summable
       (fun n ↦ x ^ ((k + 1) * n) * ∏ i ∈ Finset.range (n + 1), (1 - x ^ (k + i + 1))))
@@ -159,7 +159,13 @@ public theorem tprod_one_sub_pow {x : R} (hx : IsTopologicallyNilpotent x)
   rw [hrhs.hasSum_iff_tendsto_nat, (map_add_atTop_eq_nat 1).symm]
   apply tendsto_map'
   have h1 (k : ℕ) : pentagonal (k + 1) = ((k + 1) * (3 * k + 2) / 2) := by grind [pentagonal_def]
-  have h2 (k : ℕ) : pentagonal (-k) = (k * (3 * k + 1) / 2) := by grind [pentagonal_neg]
+  have h2 (k : ℕ) : pentagonal (-k) = (k * (3 * k + 1) / 2) := by
+    #adaptation_note /-- Since leanprover/lean4#16680, the local E-matching theorem built from
+    `h1` is instantiated from its preprocessed type. With `h1` in the context this `grind`
+    exhausts its `instances`, `ematch` and `ringSteps` budgets, and the declaration then runs
+    out of heartbeats. -/
+    clear h1
+    grind [pentagonal_neg]
   simp_rw [h1, h2, Function.comp_def, ← h]
   rw [← tendsto_sub_nhds_zero_iff]
   simpa [powMulProdOneSubPow] using htail.neg

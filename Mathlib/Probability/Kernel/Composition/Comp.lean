@@ -47,7 +47,7 @@ variable {α β γ : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β
 /-- Composition of two kernels. -/
 noncomputable def comp (η : Kernel β γ) (κ : Kernel α β) : Kernel α γ where
   toFun a := (κ a).bind η
-  measurable' := (Measure.measurable_bind' η.measurable).comp κ.measurable
+  measurable' := (Measure.measurable_bind η.measurable).comp κ.measurable
 
 @[inherit_doc]
 scoped[ProbabilityTheory] infixl:100 " ∘ₖ " => ProbabilityTheory.Kernel.comp
@@ -244,7 +244,7 @@ noncomputable instance : Monoid (Kernel α α) where
 
 /-- The **Chapman-Kolmogorov equation**, kernel composition version.
 The `n+m`-step transition kernel is the composition of the `n`-step and `m`-step kernels.
-Ref. *Meyn-Tweedie* Theorem 3.4.2, page 68 -/
+Ref. _Meyn-Tweedie_ Theorem 3.4.2, page 68 -/
 theorem pow_add (κ : Kernel α α) (m n : ℕ) :
     κ ^ (m + n) = (κ ^ m) ∘ₖ (κ ^ n) := _root_.pow_add κ m n
 

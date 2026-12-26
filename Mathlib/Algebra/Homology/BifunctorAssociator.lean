@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.GradedObject.Associator
 
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The associator for actions of bifunctors on homological complexes
 
@@ -699,7 +696,7 @@ lemma d_eq :
           · rw [d₃_eq_zero _ _ _ _ _ _ _ _ _ _ _ _ h₃]
   · rw [mapBifunctor.d₂_eq_zero _ _ _ _ _ _ _ h₁, comp_zero]
     trans 0 + 0
-    · simp only [add_zero]
+    · simp
     · congr 1
       · rw [d₂_eq_zero]
         intro h₂

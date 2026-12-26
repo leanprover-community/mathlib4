@@ -77,10 +77,12 @@ theorem nonempty_algEquiv_quadraticAlgebra_discr :
     (QuadraticAlgebra.algEquivDiscrZero (a : ℚ) b)⟩
 
 /-- The square root of `discr K` lies in `K`. -/
-theorem exists_sq_eq_discr : ∃ x : K, x ^ 2 = discr K := by
+theorem isSquare_intCast_discr : IsSquare (discr K : K) := by
   obtain ⟨e⟩ := nonempty_algEquiv_quadraticAlgebra_discr K
   exact ⟨e.symm QuadraticAlgebra.omega,
-    by simp [← map_pow, QuadraticAlgebra.omega_pow_two_eq_add]⟩
+    by simp [← map_mul, QuadraticAlgebra.omega_mul_omega_eq_add]⟩
+
+@[deprecated (since := "2026-12-23")] alias exists_sq_eq_discr := isSquare_intCast_discr
 
 /-- The discriminant of a quadratic field is not a square. -/
 theorem not_isSquare_discr : ¬ IsSquare (discr K) := by

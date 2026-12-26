@@ -11,7 +11,7 @@ public import Mathlib.Topology.Sets.Compacts
 /-!
 # Contents
 
-In this file we work with *contents*. A content `λ` is a function from a certain class of subsets
+In this file we work with _contents_. A content `λ` is a function from a certain class of subsets
 (such as the compact subsets) to `ℝ≥0` that is
 * additive: If `K₁` and `K₂` are disjoint sets in the domain of `λ`,
   then `λ(K₁ ∪ K₂) = λ(K₁) + λ(K₂)`;
@@ -22,7 +22,7 @@ We show that:
 
 * Given a content `λ` on compact sets, let us define a function `λ*` on open sets, by letting
   `λ* U` be the supremum of `λ K` for `K` included in `U`. This is a countably subadditive map that
-  vanishes at `∅`. In Halmos (1950) this is called the *inner content* `λ*` of `λ`, and formalized
+  vanishes at `∅`. In Halmos (1950) this is called the _inner content_ `λ*` of `λ`, and formalized
   as `innerContent`.
 * Given an inner content, we define an outer measure `μ*`, by letting `μ* E` be the infimum of
   `λ* U` over the open sets `U` containing `E`. This is indeed an outer measure. It is formalized
@@ -48,8 +48,8 @@ When the space is locally compact, `μ.measure` is also regular.
 
 ## References
 
-* [P. R. Halmos, *Measure Theory*][halmos1950measure], §53
-* <https://en.wikipedia.org/wiki/Content_(measure_theory)>
+* {cite "halmos1950measure"}[P. R. Halmos, _Measure Theory_], §53
+* {url}`https://en.wikipedia.org/wiki/Content_(measure_theory)`
 -/
 
 open scoped Finset
@@ -207,7 +207,7 @@ theorem is_mul_left_invariant_innerContent [Group G] [SeparatelyContinuousMul G]
     (h : ∀ (g : G) {K : Compacts G}, μ (K.map _ <| continuous_const_mul g) = μ K) (g : G)
     (U : Opens G) :
     μ.innerContent (Opens.comap (Homeomorph.mulLeft g).toContinuousMap U) = μ.innerContent U := by
-  convert μ.innerContent_comap (Homeomorph.mulLeft g) (fun K => h g) U
+  exact μ.innerContent_comap (Homeomorph.mulLeft g) (fun K => h g) U
 
 @[to_additive]
 theorem innerContent_pos_of_is_mul_left_invariant [Group G] [IsTopologicalGroup G]
@@ -281,7 +281,7 @@ theorem outerMeasure_preimage (f : G ≃ₜ G) (h : ∀ ⦃K : Compacts G⦄, μ
   refine inducedOuterMeasure_preimage _ μ.innerContent_iUnion_nat μ.innerContent_mono _
     (fun _ => f.isOpen_preimage) ?_
   intro s hs
-  convert! μ.innerContent_comap f h ⟨s, hs⟩
+  exact μ.innerContent_comap f h ⟨s, hs⟩
 
 theorem outerMeasure_lt_top_of_isCompact [WeaklyLocallyCompactSpace G]
     {K : Set G} (hK : IsCompact K) :
@@ -297,7 +297,7 @@ theorem outerMeasure_lt_top_of_isCompact [WeaklyLocallyCompactSpace G]
 theorem is_mul_left_invariant_outerMeasure [Group G] [SeparatelyContinuousMul G]
     (h : ∀ (g : G) {K : Compacts G}, μ (K.map _ <| continuous_const_mul g) = μ K) (g : G)
     (A : Set G) : μ.outerMeasure ((g * ·) ⁻¹' A) = μ.outerMeasure A := by
-  convert! μ.outerMeasure_preimage (Homeomorph.mulLeft g) (fun K => h g) A
+  exact μ.outerMeasure_preimage (Homeomorph.mulLeft g) (fun K => h g) A
 
 theorem outerMeasure_caratheodory (A : Set G) :
     MeasurableSet[μ.outerMeasure.caratheodory] A ↔
@@ -318,7 +318,7 @@ variable [S : MeasurableSpace G] [BorelSpace G]
 
 /-- For the outer measure coming from a content, all Borel sets are measurable. -/
 theorem borel_le_caratheodory : S ≤ μ.outerMeasure.caratheodory := by
-  rw [BorelSpace.measurable_eq (α := G)]
+  rw [BorelSpace.measurable_eq (X := G)]
   refine MeasurableSpace.generateFrom_le ?_
   intro U hU
   rw [μ.outerMeasure_caratheodory]

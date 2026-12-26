@@ -15,7 +15,7 @@ public import Mathlib.Order.SetNotation
 This file provides API to regard relations between `α` and `β` as sets of pairs `Set (α × β)`.
 
 This is in particular useful in the study of uniform spaces, which are topological spaces equipped
-with a *uniformity*, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
+with a _uniformity_, namely a filter of pairs `α × α` whose elements can be viewed as "proximity"
 relations.
 
 ## Main declarations
@@ -99,7 +99,7 @@ be considered an implementation detail. -/
 scoped notation:50 a:50 " ~[" R "] " b:50 => (a, b) ∈ R
 
 variable (R) in
-/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is *not* a groupoid inverse. -/
+/-- The inverse relation : `R.inv x y ↔ R y x`. Note that this is _not_ a groupoid inverse. -/
 def inv (R : SetRel α β) : SetRel β α := Prod.swap ⁻¹' R
 
 @[simp, grind =] lemma mem_inv : b ~[R.inv] a ↔ a ~[R] b := .rfl
@@ -327,7 +327,7 @@ lemma image_eq_biUnion : R.image s = ⋃ x ∈ s, {y | x ~[R] y} := by grind [Se
 lemma preimage_eq_biUnion : R.preimage t = ⋃ y ∈ t, {x | x ~[R] y} := by grind [Set.mem_iUnion]
 
 variable (R t) in
-/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related *only*
+/-- Core of a set `S : Set β` w.R.t `R : SetRel α β` is the set of `x : α` that are related _only_
 to elements of `S`. Other generalization of `Function.preimage`. -/
 def core : Set α := {a | ∀ ⦃b⦄, a ~[R] b → b ∈ t}
 
@@ -393,7 +393,7 @@ protected lemma refl [R.IsRefl] (a : α) : a ~[R] a := refl_of (· ~[R] ·) a
 variable (R) in
 protected lemma rfl [R.IsRefl] : a ~[R] a := R.refl a
 
-lemma id_subset [R.IsRefl] : .id ⊆ R := by rintro ⟨_, _⟩ rfl; exact R.rfl
+lemma id_subset [R.IsRefl] : .id ⊆ R := by rintro ⟨-, -⟩ rfl; exact R.rfl
 
 lemma id_subset_iff : .id ⊆ R ↔ R.IsRefl where
   mp h := ⟨fun _ ↦ h rfl⟩
@@ -428,7 +428,7 @@ lemma right_subset_comp [R.IsRefl] {S : SetRel α β} : S ⊆ R ○ S := by
 
 lemma subset_iterate_comp [R.IsRefl] {S : SetRel α β} : ∀ {n}, S ⊆ (R ○ ·)^[n] S
   | 0 => .rfl
-  | _n + 1 => right_subset_comp.trans subset_iterate_comp
+  | _n + 1 => subset_iterate_comp.trans right_subset_comp
 
 lemma self_subset_image [R.IsRefl] (s : Set α) : s ⊆ R.image s :=
   fun x hx => ⟨x, hx, R.rfl⟩

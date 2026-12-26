@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Bicategory.Extension
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kan extensions and Kan lifts in bicategories
 

@@ -43,7 +43,8 @@ in `Algebra.ContinuedFractions.Computation.ApproximationCorollaries`.
 
 ## References
 
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
+* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
+  _An Introduction to the Theory of Numbers_]
 -/
 
 @[expose] public section
@@ -73,7 +74,7 @@ theorem nth_stream_fr_nonneg_lt_one {ifp_n : IntFractPair K}
     obtain rfl : IntFractPair.of v = ifp_n := by injection nth_stream_eq
     exact ⟨fract_nonneg _, fract_lt_one _⟩
   | succ =>
-    rcases succ_nth_stream_eq_some_iff.1 nth_stream_eq with ⟨_, _, _, rfl⟩
+    rcases succ_nth_stream_eq_some_iff.1 nth_stream_eq with ⟨-, -, -, rfl⟩
     exact ⟨fract_nonneg _, fract_lt_one _⟩
 
 /-- Shows that the fractional parts of the stream are nonnegative. -/
@@ -207,7 +208,7 @@ theorem fib_le_of_contsAux_b :
   Nat.strong_induction_on n
     (by
       intro n IH hyp
-      rcases n with (_ | _ | n)
+      rcases n with (- | - | n)
       · simp [contsAux] -- case n = 0
       · simp -- case n = 1
       · let g := of v -- case 2 ≤ n
@@ -264,7 +265,7 @@ theorem zero_le_of_contsAux_b : 0 ≤ ((of v).contsAux n).b := by
       · simp
       · have : g.contsAux (n + 2) = g.contsAux (n + 1) :=
           contsAux_stable_step_of_terminated terminated
-        simp only [g, this, IH]
+        simp [g, this, IH]
     · -- non-terminating case
       calc
         (0 : K) ≤ fib (n + 1) := mod_cast (n + 1).fib.zero_le
@@ -471,7 +472,7 @@ theorem abs_sub_convergents_le' {b : K}
   -- to consider the case `(GenContFract.of v).dens n = 0`.
   rcases (zero_le_of_den (K := K)).eq_or_lt' with
     ((hB : (GenContFract.of v).dens n = 0) | hB)
-  · simp only [hB, mul_zero, zero_mul, div_zero, le_refl]
+  · simp [hB]
   · apply one_div_le_one_div_of_le
     · have : 0 < b := zero_lt_one.trans_le (of_one_le_get?_partDen nth_partDen_eq)
       apply_rules [mul_pos]

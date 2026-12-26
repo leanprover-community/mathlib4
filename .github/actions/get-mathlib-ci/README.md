@@ -45,6 +45,31 @@ Override the ref only when needed:
     ref: master
 ```
 
+## Composite actions from `mathlib-ci`
+
+Use a `mathlib-ci` composite action from the checkout, so that it follows the pinned ref:
+
+```yaml
+- name: Get mathlib-ci
+  uses: ./workflow-actions/.github/actions/get-mathlib-ci
+
+- name: Validate lake-manifest.json
+  uses: ./ci-tools/.github/actions/validate-lake-manifest
+```
+
+Don't write `uses: leanprover-community/mathlib-ci/.github/actions/<name>@<sha>`.
+`update_dependencies.yml` can't bump a ref in a workflow file: its GitHub App has
+no `workflows` permission. Such a pin then falls behind `mathlib-ci` until someone
+bumps it by hand.
+
+The exceptions are the two actions that mint credentials,
+`azure-create-github-app-token` and `mint-s3-credentials`. These are pinned in the
+workflow files and bumped by hand after review, every use of one action to the
+same SHA. The
+[`validate_mathlib_ci_paths.yml` workflow](../../workflows/validate_mathlib_ci_paths.yml)
+lists them. It fails on a pin to any other `mathlib-ci` action, on either of these
+two used from the checkout, and on two different SHAs for one of them.
+
 ## Outputs
 
 This action also exposes values that later workflow steps can reuse:

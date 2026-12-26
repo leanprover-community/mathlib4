@@ -145,7 +145,7 @@ lemma of_iSup_eq_top {ι} (U : ι → Y.Opens) (hU : iSup U = ⊤)
     (H : ∀ i, P (f ∣_ U i)) : P f := by
   refine (P.iff_of_zeroHypercover_target
     (Y.openCoverOfIsOpenCover (s := Set.range U) Subtype.val (by ext; simp [← hU]))).mpr fun i ↦ ?_
-  obtain ⟨_, i, rfl⟩ := i
+  obtain ⟨-, i, rfl⟩ := i
   refine (P.arrow_mk_iso_iff (morphismRestrictOpensRange f _)).mp ?_
   change P (f ∣_ (U i).ι.opensRange)
   rw [Scheme.Opens.opensRange_ι]
@@ -264,7 +264,7 @@ lemma of_iSup_eq_top {ι} (U : ι → X.Opens) (hU : iSup U = ⊤)
     (H : ∀ i, P ((U i).ι ≫ f)) : P f := by
   refine (P.iff_of_zeroHypercover_source
     (X.openCoverOfIsOpenCover (s := Set.range U) Subtype.val (by ext; simp [← hU]))).mpr fun i ↦ ?_
-  obtain ⟨_, i, rfl⟩ := i
+  obtain ⟨-, i, rfl⟩ := i
   exact H i
 
 theorem iff_of_iSup_eq_top {ι} (U : ι → X.Opens) (hU : iSup U = ⊤) :
@@ -352,7 +352,7 @@ def of (P : MorphismProperty Scheme) : AffineTargetMorphismProperty :=
   fun _ _ f _ ↦ P f
 
 /-- An `AffineTargetMorphismProperty` can be extended to a `MorphismProperty` such that it
-*never* holds when the target is not affine -/
+_never_ holds when the target is not affine -/
 def toProperty (P : AffineTargetMorphismProperty) :
     MorphismProperty Scheme := fun _ _ f => ∃ h, @P _ _ f h
 
@@ -634,8 +634,8 @@ theorem isStableUnderBaseChange (hP' : Q.IsStableUnderBaseChange) :
         refine pullbackSymmetry _ _ ≪≫ pullbackRightPullbackFstIso f g _ ≪≫ ?_ ≪≫
           (pullbackRightPullbackFstIso (S.affineCover.f i) g
             (pullback.snd f (S.affineCover.f i))).symm
-        exact asIso
-          (pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (𝟙 _) (by simpa using! pullback.condition) (by simp))
+        exact pullback.mapIso (.refl _) (.refl _) (.refl _)
+          (by simpa using! pullback.condition) (by simp)
       have : e.hom ≫ pullback.fst _ _ =
           pullback.snd (pullback.fst f g) ((S.affineCover.pullback₁ f).f i) := by
         simp [e]

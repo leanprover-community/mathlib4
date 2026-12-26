@@ -18,16 +18,16 @@ import Mathlib.Data.Fintype.Shrink
 We prove the Hales-Jewett theorem. We deduce Van der Waerden's theorem and the multidimensional
 Hales-Jewett theorem as corollaries.
 
-The Hales-Jewett theorem is a result in Ramsey theory dealing with *combinatorial lines*. Given
+The Hales-Jewett theorem is a result in Ramsey theory dealing with _combinatorial lines_. Given
 an 'alphabet' `α : Type*` and `a b : α`, an example of a combinatorial line in `α^5` is
 `{ (a, x, x, b, x) | x : α }`. See `Combinatorics.Line` for a precise general definition. The
 Hales-Jewett theorem states that for any fixed finite types `α` and `κ`, there exists a (potentially
 huge) finite type `ι` such that whenever `ι → α` is `κ`-colored (i.e. for any coloring
 `C : (ι → α) → κ`), there exists a monochromatic line. We prove the Hales-Jewett theorem using
-the idea of *color focusing* and a *product argument*. See the proof of
+the idea of _color focusing_ and a _product argument_. See the proof of
 `Combinatorics.Line.exists_mono_in_high_dimension'` for details.
 
-*Combinatorial subspaces* are higher-dimensional analogues of combinatorial lines. See
+_Combinatorial subspaces_ are higher-dimensional analogues of combinatorial lines. See
 `Combinatorics.Subspace`. The multidimensional Hales-Jewett theorem generalises the statement above
 from combinatorial lines to combinatorial subspaces of a fixed dimension.
 
@@ -63,7 +63,7 @@ combinatorial line, Ramsey theory, arithmetic progression
 
 ### References
 
-* https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem
+* {url}`https://en.wikipedia.org/wiki/Hales%E2%80%93Jewett_theorem`
 -/
 
 @[expose] public section
@@ -281,13 +281,13 @@ structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where
 
 instance {α ι κ} (C : (ι → Option α) → κ) : Inhabited (ColorFocused C) := by
   refine ⟨⟨0, fun _ => none, fun h => ?_, Multiset.nodup_zero⟩⟩
-  simp only [Multiset.notMem_zero, IsEmpty.forall_iff]
+  simp
 
 /-- A function `f : α → α'` determines a function `line α ι → line α' ι`. For a coordinate `i`
 `l.map f` is the identity at `i` if `l` is, and constantly `f y` if `l` is constantly `y` at `i`. -/
 def map {α α' ι} (f : α → α') (l : Line α ι) : Line α' ι where
   idxFun i := (l.idxFun i).map f
-  proper := ⟨l.proper.choose, by simp only [l.proper.choose_spec, Option.map_none]⟩
+  proper := ⟨l.proper.choose, by simp [l.proper.choose_spec]⟩
 
 /-- A point in `ι → α` and a line in `ι' → α` determine a line in `ι ⊕ ι' → α`. -/
 def vertical {α ι ι'} (v : ι → α) (l : Line α ι') : Line α (ι ⊕ ι') where
@@ -307,13 +307,13 @@ def prod {α ι ι'} (l : Line α ι) (l' : Line α ι') : Line α (ι ⊕ ι') 
 theorem apply_def (l : Line α ι) (x : α) : l x = fun i => (l.idxFun i).getD x := rfl
 
 theorem apply_none {α ι} (l : Line α ι) (x : α) (i : ι) (h : l.idxFun i = none) : l x i = x := by
-  simp only [Option.getD_none, h, l.apply_def]
+  simp [h]
 
 lemma apply_some (h : l.idxFun i = some a) : l x i = a := by simp [h]
 
 @[simp]
 theorem map_apply {α α' ι} (f : α → α') (l : Line α ι) (x : α) : l.map f (f x) = f ∘ l x := by
-  simp only [Line.apply_def, Line.map, Option.getD_map, comp_def]
+  simp [Line.apply_def, Line.map, comp_def]
 
 @[simp]
 theorem vertical_apply {α ι ι'} (v : ι → α) (l : Line α ι') (x : α) :
@@ -369,7 +369,7 @@ private theorem exists_mono_in_high_dimension' :
     by_cases h : Nonempty α
     case neg =>
       refine ⟨Unit, inferInstance, fun C => ⟨diagonal _ Unit, C fun _ => none, ?_⟩⟩
-      rintro (_ | ⟨a⟩)
+      rintro (- | ⟨a⟩)
       · rfl
       · exact (h ⟨a⟩).elim
     -- The key idea is to show that for every `r`, in high dimension we can either find
@@ -423,7 +423,7 @@ private theorem exists_mono_in_high_dimension' :
     -- If so then this is a `C'`-monochromatic line and we are done.
     · obtain ⟨p, p_mem, hp⟩ := h
       refine Or.inr (mono_of_mono ⟨p.line, p.color, ?_⟩)
-      rintro (_ | _)
+      rintro (- | -)
       · rw [hp, s.is_focused p p_mem]
       · apply p.has_color
     -- If not, we get `r+1` color focused lines by taking the product of the `r` lines with `l'`
@@ -437,9 +437,9 @@ private theorem exists_mono_in_high_dimension' :
     · rw [vertical_apply, ← congr_fun (hl' x), Line.map_apply]
     -- Our `r+1` lines have the same endpoint.
     · simp_rw [Multiset.mem_cons, Multiset.mem_map]
-      rintro _ (rfl | ⟨q, hq, rfl⟩)
-      · simp only [vertical_apply]
-      · simp only [prod_apply, s.is_focused q hq]
+      rintro - (rfl | ⟨q, hq, rfl⟩)
+      · simp
+      · simp [s.is_focused q hq]
     -- Our `r+1` lines have distinct colors (this is why we needed to split into cases above).
     · rw [Multiset.map_cons, Multiset.map_map, Multiset.nodup_cons, Multiset.mem_map]
       exact ⟨h, s.distinct_colors⟩

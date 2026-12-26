@@ -38,6 +38,8 @@ open CategoryTheory MorphismProperty Limits
 
 namespace AlgebraicGeometry
 
+universe u
+
 variable {X Y Z S : Scheme} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- We say that morphism `f : X ⟶ Y` is geometrically reduced if for all `Spec K ⟶ Y` with `K`
@@ -46,28 +48,32 @@ a field, `X ×[Y] Spec K` is reduced. -/
 class GeometricallyReduced (f : X ⟶ Y) : Prop where
   geometrically_isReduced : geometrically IsReduced f
 
+/-- The morphism property `GeometricallyReduced`. -/
+abbrev geometricallyReduced : MorphismProperty Scheme.{u} := @GeometricallyReduced
+
+@[simp]
+lemma geometricallyReduced_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    geometricallyReduced f ↔ GeometricallyReduced f := Iff.rfl
+
 lemma GeometricallyReduced.eq_geometrically :
-    @GeometricallyReduced = geometrically IsReduced := by
+    geometricallyReduced = geometrically IsReduced := by
   ext; exact geometricallyReduced_iff _
 
-instance : IsStableUnderBaseChange @GeometricallyReduced :=
+instance : IsStableUnderBaseChange geometricallyReduced :=
   GeometricallyReduced.eq_geometrically ▸ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyReduced g] : GeometricallyReduced (pullback.fst f g) :=
-  MorphismProperty.pullback_fst f g inferInstance
+  geometricallyReduced.pullback_fst f g inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance [GeometricallyReduced f] : GeometricallyReduced (pullback.snd f g) :=
-  MorphismProperty.pullback_snd f g inferInstance
+  geometricallyReduced.pullback_snd f g inferInstance
 
 instance (V : S.Opens) [GeometricallyReduced f] : GeometricallyReduced (f ∣_ V) :=
   MorphismProperty.of_isPullback (isPullback_morphismRestrict ..).flip ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (s : S) [GeometricallyReduced f] :
     GeometricallyReduced (f.fiberToSpecResidueField s) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  geometricallyReduced.pullback_snd _ _ inferInstance
 
 instance (s : S) [GeometricallyReduced f] : IsReduced (f.fiber s) :=
   GeometricallyReduced.geometrically_isReduced _ _ _ (.of_hasPullback _ _)
@@ -85,7 +91,6 @@ lemma GeometricallyReduced.isReduced_of_flat_of_finite_irreducibleComponents
   let Z := ∐ fun Z ↦ Spec (pt Z)
   let g : Z ⟶ Y := Sigma.desc fun Z ↦ Y.fromSpecStalk _
   have : Finite Z := (sigmaMk _).finite_iff.mp inferInstance
-  have : QuasiCompact g := ⟨fun _ _ _ ↦ (Set.toFinite _).isCompact⟩
   have H : IsSchemeTheoreticallyDominant g := by
     rw [isSchemeTheoreticallyDominant_iff_isDominant, isDominant_iff, denseRange_iff_closure_range,
       Set.eq_univ_iff_forall]
@@ -113,7 +118,6 @@ lemma GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian
     [IsReduced Y] [IsLocallyNoetherian Y] : IsReduced X := by
   apply +allowSynthFailures @IsReduced.of_openCover (𝒰 := Y.affineCover.pullback₁ f)
   intro i
-  have : IsReduced (Y.affineCover.X i) := isReduced_of_isOpenImmersion (Y.affineCover.f i)
   have : Finite ↑(irreducibleComponents ↥(Y.affineCover.X i)) := by
     let : IsNoetherian (Y.affineCover.X i) := {}
     exact TopologicalSpace.NoetherianSpace.finite_irreducibleComponents

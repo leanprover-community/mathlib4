@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -15,6 +15,10 @@ In this file, we show that `C` is filtered if and only if for every functor `F :
 finite category there is some `X : C` such that `lim Hom(F·, X)` is nonempty.
 
 Furthermore, we define the type classes `HasCofilteredLimitsOfSize` and `HasFilteredColimitsOfSize`.
+
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 public section
@@ -36,7 +40,7 @@ open CategoryTheory.Limits Opposite
 /-- `C` is filtered if and only if for every functor `F : J ⥤ C` from a finite category there is
     some `X : C` such that `lim Hom(F·, X)` is nonempty.
 
-    Lemma 3.1.2 of [Kashiwara2006] -/
+    Lemma 3.1.2 of {cite "Kashiwara2006"}[Kashiwara–Schapira 2006] -/
 theorem IsFiltered.iff_nonempty_limit : IsFiltered C ↔
     ∀ {J : Type v} [SmallCategory J] [FinCategory J] (F : J ⥤ C),
       ∃ (X : C), Nonempty (limit (F.op ⋙ yoneda.obj X)) := by

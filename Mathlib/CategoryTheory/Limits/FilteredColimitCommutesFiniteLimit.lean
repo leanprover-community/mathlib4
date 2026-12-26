@@ -24,7 +24,7 @@ colimit (over `K`) of the limits (over `J`) with the limit of the colimits is an
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4
 * [Stacks: Filtered colimits](https://stacks.math.columbia.edu/tag/002W)
 -/
 
@@ -66,7 +66,7 @@ only that there are finitely many objects.
 variable [Finite J]
 
 /-- This follows the proof from
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4
 -/
 theorem colimitLimitToLimitColimit_injective :
     Function.Injective (colimitLimitToLimitColimit F) := by
@@ -117,7 +117,7 @@ theorem colimitLimitToLimitColimit_injective :
             simp only [true_and, Finset.mem_univ,
               Finset.mem_image]
             refine ⟨j, ?_⟩
-            simp only))
+            simp))
     have gH :
       ∀ j, (⟨ky, k j, kyO, kjO j, g j⟩ : Σ' (X Y : K) (_ : X ∈ O) (_ : Y ∈ O), X ⟶ Y) ∈ H :=
       fun j =>
@@ -127,7 +127,7 @@ theorem colimitLimitToLimitColimit_injective :
             simp only [true_and, Finset.mem_univ,
               Finset.mem_image]
             refine ⟨j, ?_⟩
-            simp only))
+            simp))
     -- Our goal is now an equation between equivalence classes of representatives of a colimit,
     -- and so it suffices to show those representative become equal somewhere, in particular at `S`.
     apply colimit_sound' (T kxO) (T kyO)
@@ -156,7 +156,7 @@ open CategoryTheory.Prod
 variable [IsFiltered K]
 
 /-- This follows the proof from
-[F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Theorem 2.13.4,
+{cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Theorem 2.13.4,
 although with different names.
 -/
 theorem colimitLimitToLimitColimit_surjective :

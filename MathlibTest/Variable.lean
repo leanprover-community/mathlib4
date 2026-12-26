@@ -8,6 +8,9 @@ public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 public import Mathlib.Tactic.Variable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option autoImplicit true
 namespace Tests
 

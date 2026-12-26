@@ -76,7 +76,7 @@ public section
 
 open Function Set Filter
 
-/-- We say that a type `α` has a *countable separating family of sets* satisfying a predicate
+/-- We say that a type `α` has a _countable separating family of sets_ satisfying a predicate
 `p : Set α → Prop` on a set `t` if there exists a countable family of sets `S : Set (Set α)` such
 that all sets `s ∈ S` satisfy `p` and any two distinct points `x y ∈ t`, `x ≠ y`, can be separated
 by `s ∈ S`: there exists `s ∈ S` such that exactly one of `x` and `y` belongs to `s`.
@@ -167,8 +167,8 @@ theorem exists_subset_subsingleton_mem_of_forall_separating (p : Set α → Prop
     simp only [mem_sInter, mem_inter_iff, mem_iInter, mem_compl_iff] at hx hy
     refine hS x hx.1.1 y hy.1.1 (fun s hsS ↦ ?_)
     cases hl s (hSp s hsS) with
-    | inl hsl => simp only [hx.1.2 s ⟨hsS, hsl⟩, hy.1.2 s ⟨hsS, hsl⟩]
-    | inr hsl => simp only [hx.2 s hsS hsl, hy.2 s hsS hsl]
+    | inl hsl => simp [hx.1.2 s ⟨hsS, hsl⟩, hy.1.2 s ⟨hsS, hsl⟩]
+    | inr hsl => simp [hx.2 s hsS hsl, hy.2 s hsS hsl]
   · exact inter_mem
       (inter_mem hs ((countable_sInter_mem (hSc.mono inter_subset_left)).2 fun _ h ↦ h.2))
       ((countable_bInter_mem hSc).2 fun U hU ↦ iInter_mem'.2 id)

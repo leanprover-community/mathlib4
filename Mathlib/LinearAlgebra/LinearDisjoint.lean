@@ -16,7 +16,7 @@ This file contains basics about linearly disjoint submodules.
 
 ## Mathematical background
 
-We adapt the definitions in <https://en.wikipedia.org/wiki/Linearly_disjoint>.
+We adapt the definitions in {url}`https://en.wikipedia.org/wiki/Linearly_disjoint`.
 Let `R` be a commutative ring, `S` be an `R`-algebra (not necessarily commutative).
 Let `M` and `N` be `R`-submodules in `S` (`Submodule R S`).
 

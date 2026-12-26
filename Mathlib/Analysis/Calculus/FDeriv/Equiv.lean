@@ -39,7 +39,7 @@ variable {f : E → F} {f' : E →L[𝕜] F} {x : E} {s : Set E} {c : F}
 
 namespace ContinuousLinearEquiv
 
-/-! ### Differentiability of linear equivs, and invariance of differentiability -/
+/-! ## Differentiability of linear equivs, and invariance of differentiability -/
 
 variable (iso : E ≃L[𝕜] F)
 
@@ -233,7 +233,7 @@ end ContinuousLinearEquiv
 
 namespace LinearIsometryEquiv
 
-/-! ### Differentiability of linear isometry equivs, and invariance of differentiability -/
+/-! ## Differentiability of linear isometry equivs, and invariance of differentiability -/
 
 variable (iso : E ≃ₗᵢ[𝕜] F)
 

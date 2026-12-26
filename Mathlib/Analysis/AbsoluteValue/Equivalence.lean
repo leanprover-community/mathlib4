@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Equivalence of real-valued absolute values
 
-Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are *equivalent* if there exists a
+Two absolute values `v₁, v₂ : AbsoluteValue R ℝ` are _equivalent_ if there exists a
 positive real number `c` such that `v₁ x ^ c = v₂ x` for all `x : R`.
 -/
 
@@ -24,7 +24,7 @@ section OrderedSemiring
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S]
   (v w : AbsoluteValue R S)
 
-/-- Two absolute values `v` and `w` are *equivalent* if `v x ≤ v y` precisely when
+/-- Two absolute values `v` and `w` are _equivalent_ if `v x ≤ v y` precisely when
 `w x ≤ w y`.
 
 Note that for real absolute values this condition is equivalent to the existence of a positive
@@ -302,9 +302,9 @@ theorem IsEquiv.log_div_log_pos (h : v.IsEquiv w) {a : F} (ha₀ : a ≠ 0) (ha�
   · exact div_pos (log_pos hwa) (log_pos (h.one_lt_iff.2 hwa))
 
 /--
-If $v$ and $w$ are two real absolute values on a field $F$, equivalent in the sense that
-$v(x) \leq v(y)$ if and only if $w(x) \leq w(y)$, then $\frac{\log (v(a))}{\log (w(a))}$ is
-constant for all $0 \neq a\in F$ with $v(a) \neq 1$.
+If `v` and `w` are two real absolute values on a field `F`, equivalent in the sense that
+$`v(x) \leq v(y)` if and only if $`w(x) \leq w(y)`, then $`\frac{\log (v(a))}{\log (w(a))}` is
+constant for all $`0 \neq a\in F` with $`v(a) \neq 1`.
 -/
 theorem IsEquiv.log_div_log_eq_log_div_log (h : v.IsEquiv w)
     {a : F} (ha₀ : a ≠ 0) (ha₁ : v a ≠ 1) {b : F} (hb₀ : b ≠ 0) (hb₁ : v b ≠ 1) :

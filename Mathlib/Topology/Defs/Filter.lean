@@ -35,7 +35,7 @@ as well as other definitions that rely on `Filter`s.
 
 * `nhdsSetWithin s t`: the filter of neighborhoods of a set `s` within another set `t`,
   defined as `𝓝ˢ s ⊓ 𝓟 t` and denoted by `𝓝ˢ[t] s` in the `Topology` scope.
-* `nhdsKer s`: The *neighborhoods kernel* of a set is the intersection of all its neighborhoods.
+* `nhdsKer s`: The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods.
   In an Alexandrov-discrete space, this is the smallest neighborhood of the set.
 
   Note that this construction is unnamed in the literature.
@@ -66,12 +66,12 @@ as well as other definitions that rely on `Filter`s.
 
 ### Cluster points and accumulation points
 
-* `ClusterPt x F`: a point `x` is a *cluster point* of a filter `F`,
+* `ClusterPt x F`: a point `x` is a _cluster point_ of a filter `F`,
   if `𝓝 x` is not disjoint with `F`.
-* `MapClusterPt x F u`: a point `x` is a *cluster point* of a function `u` along a filter `F`,
+* `MapClusterPt x F u`: a point `x` is a _cluster point_ of a function `u` along a filter `F`,
   if it is a cluster point of the filter `Filter.map u F`.
 
-* `AccPt x F`: a point `x` is an *accumulation point* of a filter `F`,
+* `AccPt x F`: a point `x` is an _accumulation point_ of a filter `F`,
   if `𝓝[≠] x` is not disjoint with `F`.
   Every accumulation point of a filter is its cluster point, but not vice versa.
 
@@ -167,7 +167,7 @@ def nhdsSetWithin (s t : Set X) : Filter X := 𝓝ˢ s ⊓ 𝓟 t
 
 @[inherit_doc] scoped[Topology] notation "𝓝ˢ[" t "] " s:100 => nhdsSetWithin s t
 
-/-- The *neighborhoods kernel* of a set is the intersection of all its neighborhoods. In an
+/-- The _neighborhoods kernel_ of a set is the intersection of all its neighborhoods. In an
 Alexandrov-discrete space, this is the smallest neighborhood of the set. -/
 def nhdsKer (s : Set X) : Set X := (𝓝ˢ s).ker
 
@@ -208,8 +208,8 @@ def Specializes (x y : X) : Prop := 𝓝 x ≤ 𝓝 y
 @[inherit_doc]
 infixl:300 " ⤳ " => Specializes
 
-/-- Two points `x` and `y` in a topological space are `Inseparable`, or *topologically
-indistinguishable*, if any of the following equivalent properties hold:
+/-- Two points `x` and `y` in a topological space are `Inseparable`, or _topologically
+indistinguishable_, if any of the following equivalent properties hold:
 
 * `𝓝 x = 𝓝 y`; we use this property as the definition;
 * for any open set `s`, `x ∈ s ↔ y ∈ s`, see `inseparable_iff_forall_isOpen`;
@@ -269,7 +269,7 @@ end Lim
 
 /-- A point `x` is a cluster point of a filter `F` if `𝓝 x ⊓ F ≠ ⊥`.
 Also known as an accumulation point or a limit point, but beware that terminology varies.
-This is *not* the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib.
+This is _not_ the same as asking `𝓝[≠] x ⊓ F ≠ ⊥`, which is called `AccPt` in Mathlib.
 See `mem_closure_iff_clusterPt` in particular. -/
 def ClusterPt (x : X) (F : Filter X) : Prop :=
   NeBot (𝓝 x ⊓ F)
@@ -292,7 +292,7 @@ def IsCompact (s : Set X) :=
 variable (X) in
 /-- Type class for compact spaces. Separation is sometimes included in the definition, especially
 in the French literature, but we do not include it here. -/
-@[wikidata Q381892]
+@[wikidata Q381892, pibase topology P000016]
 class CompactSpace : Prop where
   /-- In a compact space, `Set.univ` is a compact set. -/
   isCompact_univ : IsCompact (Set.univ : Set X)
@@ -303,8 +303,9 @@ class NoncompactSpace : Prop where
   /-- In a noncompact space, `Set.univ` is not a compact set. -/
   noncompact_univ : ¬IsCompact (Set.univ : Set X)
 
-/-- We say that a topological space is a *weakly locally compact space*,
+/-- We say that a topological space is a _weakly locally compact space_,
 if each point of this space admits a compact neighborhood. -/
+@[pibase topology P000023]
 class WeaklyLocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- Every point of a weakly locally compact space admits a compact neighborhood. -/
   exists_compact_mem_nhds (x : X) : ∃ s, IsCompact s ∧ s ∈ 𝓝 x
@@ -319,6 +320,7 @@ when `C(X, Y)` is given the compact-open topology.
 
 See also `WeaklyLocallyCompactSpace`, a typeclass that only assumes
 that each point has a compact neighborhood. -/
+@[pibase topology P000130]
 class LocallyCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a locally compact space,
   every neighbourhood of every point contains a compact neighbourhood of that same point. -/
@@ -329,7 +331,7 @@ if for any continuous map `f : X → Y`, a point `x : X`, and a neighbourhood `s
 there exists a compact neighbourhood `K ∈ 𝓝 x` such that `f` maps `K` to `s`.
 
 This is a technical assumption that appears in several theorems,
-most notably in `ContinuousMap.continuous_comp'` and `ContinuousMap.continuous_eval`.
+most notably in `ContinuousMap.continuous_comp` and `ContinuousMap.continuous_eval`.
 It is satisfied in two cases:
 
 * if `X` is a locally compact topological space, for obvious reasons;

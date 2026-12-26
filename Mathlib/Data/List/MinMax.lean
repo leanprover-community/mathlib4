@@ -310,7 +310,7 @@ theorem le_maximum_of_length_pos_iff {b : α} (h : 0 < l.length) :
 theorem maximum_of_length_pos_mem (h : 0 < l.length) :
     maximum_of_length_pos h ∈ l := by
   apply maximum_mem
-  simp only [coe_maximum_of_length_pos]
+  simp
 
 @[to_dual minimum_of_length_pos_le_of_mem]
 theorem le_maximum_of_length_pos_of_mem (h : a ∈ l) (w : 0 < l.length) :
@@ -339,7 +339,6 @@ lemma getD_max?_eq_unbotD_maximum (l : List α) (d : α) : l.max?.getD d = l.max
     cases hz : l.max? with
     | none => simp [List.max?_eq_none_iff.mp hz] at hy
     | some z =>
-      have : Std.Antisymm (α := α) (· ≤ ·) := ⟨fun _ _ => _root_.le_antisymm⟩
       rw [List.max?_eq_some_iff] at hz
       rw [Option.getD_some]
       exact _root_.le_antisymm (hy.right _ hz.left) (hz.right _ hy.left)

@@ -16,10 +16,10 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 This file proves that:
 
 * `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`: If `f` is absolutely continuous on
-  `uIcc a b`, then *Fundamental Theorem of Calculus* holds for `f'` on `a..b`, i.e.
+  `uIcc a b`, then _Fundamental Theorem of Calculus_ holds for `f'` on `a..b`, i.e.
   `∫ (x : ℝ) in a..b, deriv f x = f b - f a`.
 * `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul`:
-  *Integration by Parts* holds for absolutely continuous functions, i.e. if `f` and `g` are
+  _Integration by Parts_ holds for absolutely continuous functions, i.e. if `f` and `g` are
   absolutely continuous on `uIcc a b`, then
   `∫ x in a..b, f x * deriv g x = f b * g b - f a * g a - ∫ x in a..b, deriv f x * g x`.
 
@@ -56,7 +56,7 @@ lemma exists_dist_slope_lt_pairwiseDisjoint_hasSum {f f' : ℝ → F} {d b η : 
   let s := {x ∈ Ioo d b | HasDerivAt f (f' x) x}
   obtain ⟨u, ⟨hu₁, hu₂, hu₃, hu₄⟩⟩ : ∃ u ⊆ t, u.Countable ∧
       u.PairwiseDisjoint (fun z ↦ Icc z.1 z.2) ∧ volume (s \ ⋃ z ∈ u, Icc z.1 z.2) = 0 := by
-    apply Vitali.exists_disjoint_covering_ae' volume s t 6 (Prod.snd - Prod.fst) Prod.fst
+    apply Vitali.exists_disjoint_covering_ae' volume s t (fun _ ↦ 6) (Prod.snd - Prod.fst) Prod.fst
       (fun z ↦ Icc z.1 z.2)
     · grind [Metric.closedBall, Real.dist_eq, Pi.sub_apply, abs_le']
     · intro A hA
@@ -68,7 +68,6 @@ lemma exists_dist_slope_lt_pairwiseDisjoint_hasSum {f f' : ℝ → F} {d b η : 
     · simp [isClosed_Icc]
     · intro x hx
       apply Eventually.frequently
-      have := hasDerivAt_iff_tendsto_slope.mp hx.right
       obtain ⟨δ, hδ₁, hδ₂⟩ := (Metric.tendsto_nhdsWithin_nhds).mp
         (hasDerivAt_iff_tendsto_slope.mp hx.right) η hη
       have evn_bound {α : ℝ} (hα : 0 < α) : ∀ᶠ (ε : ℝ) in 𝓝[>] 0, ε < α := by
@@ -224,7 +223,7 @@ theorem AbsolutelyContinuousOnInterval.const_of_ae_hasDerivAt_zero {f : ℝ → 
     (fun s hs ↦ hu₁ s hs |>.left) hu₂ hu₃ hu₄
   linarith
 
-/-- *Fundamental Theorem of Calculus* for absolutely continuous functions: if `f` is absolutely
+/-- _Fundamental Theorem of Calculus_ for absolutely continuous functions: if `f` is absolutely
 continuous on `uIcc a b`, then `∫ (x : ℝ) in a..b, deriv f x = f b - f a`. -/
 theorem AbsolutelyContinuousOnInterval.integral_deriv_eq_sub {f : ℝ → ℝ} {a b : ℝ}
     (hf : AbsolutelyContinuousOnInterval f a b) :

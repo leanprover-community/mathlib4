@@ -29,7 +29,7 @@ _uniformly_. The formal statement appears as `hasFDerivAt_of_tendstoLocallyUnifo
   `g` (resp. `g'`) be the limiting function of the `f` (resp. `g'`). Then `f'` is the derivative of
   `g` on a neighborhood of `x`
 * `hasFDerivAt_of_tendstoUniformlyOn`: An often-easier-to-use version of the above theorem when
-  *all* the derivatives exist and functions converge on a common open set and the derivatives
+  _all_ the derivatives exist and functions converge on a common open set and the derivatives
   converge uniformly there.
 
 Each of the above statements also has variations that support `deriv` instead of `fderiv`.
@@ -47,19 +47,16 @@ That is, we want to prove something like:
 
 To do so, we will need to introduce a pair of quantifiers
 
-```lean
-∀ ε > 0, ∃ N, ∀ n ≥ N, ∃ δ > 0, ∀ y ∈ B_δ(x), |y - x|⁻¹ * |(g y - g x) - g' x (y - x)| < ε.
-```
 
 So how do we write this in terms of filters? Well, the initial definition of the derivative is
 
-```lean
+```code lean
 tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
 There are two ways we might introduce `n`. We could do:
 
-```lean
+```code lean
 ∀ᶠ (n : ℕ) in atTop, Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (𝓝 x) (𝓝 0)
 ```
 
@@ -67,7 +64,7 @@ but this is equivalent to the quantifier order `∃ N, ∀ n ≥ N, ∀ ε > 0, 
 which _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is _not_ equivalent to it. On the other hand, we might
 try
 
-```lean
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop ×ˢ 𝓝 x) (𝓝 0)
 ```
 
@@ -77,7 +74,7 @@ again _implies_ our desired `∀ ∃ ∀ ∃ ∀` but is not equivalent to it.
 So to get the quantifier order we want, we need to introduce a new filter construction, which we
 call a "curried filter"
 
-```lean
+```code lean
 Tendsto (|y - x|⁻¹ * |(g y - g x) - g' x (y - x)|) (atTop.curry (𝓝 x)) (𝓝 0)
 ```
 
@@ -293,7 +290,7 @@ theorem difference_quotients_converge_uniformly
   have hyz : 0 < ‖y - x‖ := by rw [norm_pos_iff]; intro hy'; exact hyz' (eq_of_sub_eq_zero hy').symm
   rw [inv_mul_le_iff₀ hyz, mul_comm, sub_sub_sub_comm]
   simp only [Pi.zero_apply, dist_zero_left, norm_neg_add] at e
-  refine
+  exact
     Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
       (fun y hy => ((e hn (hr' hy)).2.1.sub (e hn (hr' hy)).2.2).hasFDerivWithinAt)
       (fun y hy => (e hn (hr' hy)).1.le) (convex_ball x r) (Metric.mem_ball_self hr) hy
@@ -302,11 +299,11 @@ theorem difference_quotients_converge_uniformly
 _uniformly_ to their limit at `x`.
 
 In words the assumptions mean the following:
-  * `hf'`: The `f'` converge "uniformly at" `x` to `g'`. This does not mean that the `f' n` even
-    converge away from `x`!
-  * `hf`: For all `(y, n)` with `y` sufficiently close to `x` and `n` sufficiently large, `f' n` is
-    the derivative of `f n`
-  * `hfg`: The `f n` converge pointwise to `g` on a neighborhood of `x` -/
+* `hf'`: The `f'` converge "uniformly at" `x` to `g'`. This does not mean that the `f' n` even
+  converge away from `x`!
+* `hf`: For all `(y, n)` with `y` sufficiently close to `x` and `n` sufficiently large, `f' n` is
+  the derivative of `f n`
+* `hfg`: The `f n` converge pointwise to `g` on a neighborhood of `x` -/
 theorem hasFDerivAt_of_tendstoUniformlyOnFilter [NeBot l]
     (hf' : TendstoUniformlyOnFilter f' g' l (𝓝 x))
     (hf : ∀ᶠ n : ι × E in l ×ˢ 𝓝 x, HasFDerivAt (f n.1) (f' n.1 n.2) n.2)

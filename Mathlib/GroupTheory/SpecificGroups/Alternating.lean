@@ -66,7 +66,7 @@ open Equiv Equiv.Perm Subgroup Fintype
 variable (α : Type*) [Fintype α] [DecidableEq α]
 
 /-- The alternating group on a finite type, realized as a subgroup of `Equiv.Perm`.
-  For $A_n$, use `alternatingGroup (Fin n)`. -/
+  For $`A_n`, use `alternatingGroup (Fin n)`. -/
 @[wikidata Q438814]
 def alternatingGroup : Subgroup (Perm α) :=
   sign.ker
@@ -268,12 +268,12 @@ theorem _root_.alternatingGroup.closure_cycleType_eq_two_two_eq_top (h5 : 5 ≤ 
   have := closure_cycleType_eq_two_two_eq_alternatingGroup h5
   aesop
 
-/-- Part of proving $A_5$ is simple. Shows that the square of any element of $A_5$ with a 3-cycle in
-  its cycle decomposition is a 3-cycle, so the normal closure of the original element must be
-  $A_5$. -/
+/-- Part of proving $`A_5` is simple. Shows that the square of any element of $`A_5` with a 3-cycle
+  in its cycle decomposition is a 3-cycle, so the normal closure of the original element must be
+  $`A_5`. -/
 theorem isThreeCycle_sq_of_three_mem_cycleType_five {g : Perm (Fin 5)} (h : 3 ∈ cycleType g) :
     IsThreeCycle (g * g) := by
-  obtain ⟨c, g', rfl, hd, _, h3⟩ := mem_cycleType_iff.1 h
+  obtain ⟨c, g', rfl, hd, -, h3⟩ := mem_cycleType_iff.1 h
   simp only [mul_assoc]
   rw [hd.commute.eq, ← mul_assoc g']
   suffices hg' : orderOf g' ∣ 2 by
@@ -304,7 +304,7 @@ theorem eq_bot_of_card_le_two (h2 : Nat.card α ≤ 2) : alternatingGroup α = �
 theorem nontrivial_of_three_le_card (h3 : 3 ≤ Nat.card α) : Nontrivial (alternatingGroup α) := by
   have : Nontrivial α := by
     rw [← Fintype.one_lt_card_iff_nontrivial, ← Nat.card_eq_fintype_card]
-    refine lt_of_lt_of_le (by decide) h3
+    exact lt_of_lt_of_le (by decide) h3
   rw [← Fintype.one_lt_card_iff_nontrivial, ← Nat.card_eq_fintype_card]
   refine lt_of_mul_lt_mul_left ?_ (le_of_lt Nat.prime_two.pos)
   rw [two_mul_nat_card_alternatingGroup, Nat.card_perm, ← Nat.succ_le_iff]
@@ -423,7 +423,7 @@ open Subgroup Group
 theorem eq_alternatingGroup_of_index_eq_two {G : Subgroup (Equiv.Perm α)} (hG : G.index = 2) :
     G = alternatingGroup α := by
   nontriviality α
-  obtain ⟨_, ⟨a, b, hab, rfl⟩, habG⟩ : ∃ g : Perm α, g.IsSwap ∧ g ∉ G := by
+  obtain ⟨-, ⟨a, b, hab, rfl⟩, habG⟩ : ∃ g : Perm α, g.IsSwap ∧ g ∉ G := by
     by_contra! h
     suffices G = ⊤ by rw [this, Subgroup.index_top] at hG; cases hG
     rwa [eq_top_iff, ← closure_isSwap, G.closure_le]
