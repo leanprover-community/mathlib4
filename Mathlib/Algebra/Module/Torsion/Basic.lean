@@ -546,6 +546,12 @@ namespace Module
 variable [Ring R] [AddCommGroup M] [Module R M]
 variable {I : Ideal R} {r : R}
 
+theorem isTorsion_iff_subsingleton [Module.IsTorsionFree R M] :
+    Module.IsTorsion R M ↔ Subsingleton M := by
+  refine ⟨fun h ↦ subsingleton_of_forall_eq 0 fun x ↦ ?_, fun _ _ ↦ ⟨1, Subsingleton.elim _ _⟩⟩
+  obtain ⟨⟨y, hy⟩, _⟩ := @h x
+  exact (isRegular_iff_mem_nonZeroDivisors.mpr hy).isSMulRegular (by simp_all)
+
 /-- can't be an instance because `hM` can't be inferred -/
 @[instance_reducible]
 def IsTorsionBySet.hasSMul (hM : IsTorsionBySet R M I) : SMul (R ⧸ I) M where
