@@ -107,10 +107,7 @@ def isLimitOfFactors (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ Z) [Mono h] (x : X �
         (show s.fst ≫ x = s.snd ≫ y from
           (cancel_mono h).1 <| by simp [hxh, hyh, s.condition])) :=
   PullbackCone.isLimitAux' _ fun t =>
-    have : fst t ≫ x ≫ h = snd t ≫ y ≫ h := by  -- Porting note: reassoc workaround
-      rw [← Category.assoc, ← Category.assoc]
-      apply congrArg (· ≫ h) t.condition
-    ⟨hs.lift (PullbackCone.mk t.fst t.snd <| by rw [← hxh, ← hyh, this]),
+    ⟨hs.lift (PullbackCone.mk t.fst t.snd <| by rw [← hxh, ← hyh, t.condition_assoc h]),
       ⟨hs.fac _ WalkingCospan.left, hs.fac _ WalkingCospan.right, fun hr hr' => by
         apply PullbackCone.IsLimit.hom_ext hs <;>
               simp only [PullbackCone.mk_fst, PullbackCone.mk_snd] at hr hr' ⊢ <;>
