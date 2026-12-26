@@ -220,7 +220,8 @@ instance Pi.supConvergenceClass
     [∀ i, SupConvergenceClass (X i)] : SupConvergenceClass (∀ i, X i) := by
   refine ⟨fun f s h => ?_⟩
   simp only [isLUB_pi, ← range_domRestrict] at h
-  exact tendsto_pi_nhds.2 fun i => tendsto_atTop_isLUB ((monotone_eval _).domRestrict _) (h i)
+  exact tendsto_pi_nhds.2 fun i =>
+    tendsto_atTop_isLUB ((monotone_eval (α := α) _).domRestrict _) (h i)
 
 instance Pi.infConvergenceClass
     {ι : Type*} {X : ι → Type*} [∀ i, Preorder (X i)] [∀ i, TopologicalSpace (X i)]
