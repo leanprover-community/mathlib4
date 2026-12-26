@@ -48,6 +48,11 @@ The case of prime numbers is also an instance:
 
 The proofs mostly follow {cite "IrelandRosen1990"}[Ireland and Rosen,
   _A classical introduction to modern number theory_, chapter 4].
+
+## References
+
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number
+  theory_]
 -/
 
 public section

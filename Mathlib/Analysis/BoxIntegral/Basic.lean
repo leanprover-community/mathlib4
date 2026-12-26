@@ -47,6 +47,10 @@ non-Riemann filter (e.g., Henstock-Kurzweil and McShane).
 
 * `ℝⁿ`: local notation for `ι → ℝ`
 
+## References
+
+* {cite "Gordon55"}[R. A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_]
+
 ## Tags
 
 integral

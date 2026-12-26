@@ -34,6 +34,11 @@ We approximately follow an approach sketched on MathOverflow:
 
 The result is a dependency for the proof of `WittVector.isocrystal_classification`,
 the classification of one-dimensional isocrystals over an algebraically closed field.
+
+## References
+
+* {cite "dupuis-lewis-macbeth2022"}[F. Dupuis, R. Y. Lewis, H. Macbeth, _Formalized functional
+  analysis with semilinear maps_]
 -/
 
 @[expose] public section

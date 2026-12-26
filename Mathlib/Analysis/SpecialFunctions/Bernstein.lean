@@ -50,6 +50,10 @@ but can also be given a probabilistic account.
 
 This result proves Weierstrass' theorem that polynomials are dense in `C([0,1], ℝ)`,
 although we defer an abstract statement of this until later.
+
+## References
+
+* {cite "beals2004"}[R. Beals, _Analysis. An introduction_]
 -/
 
 @[expose] public section

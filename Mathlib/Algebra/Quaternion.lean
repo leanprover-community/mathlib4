@@ -49,6 +49,10 @@ We define quaternions over any ring `R`, not just `ℝ` to be able to deal with,
 or rational quaternions without using real numbers. In particular, all definitions in this file
 are computable.
 
+## References
+
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_]
+
 ## Tags
 
 quaternion

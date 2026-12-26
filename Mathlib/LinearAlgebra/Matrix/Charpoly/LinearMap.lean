@@ -19,6 +19,12 @@ We show that every endomorphism has a matrix representation, and if `f.range ≤
 ideal `I`, we may furthermore obtain a matrix representation whose entries fall in `I`.
 
 This is used to conclude the Cayley-Hamilton theorem for f.g. modules over arbitrary rings.
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "Eisenbud1995"}[D. Eisenbud, _Commutative algebra_]
+* {cite "matsumura1987"}[H. Matsumura, _Commutative Ring Theory_]
 -/
 
 @[expose] public section

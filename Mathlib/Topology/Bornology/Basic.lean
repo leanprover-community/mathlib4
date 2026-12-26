@@ -36,6 +36,10 @@ cobounded filter is generally referred to as the _filter at infinity_.
 
 Although use of `cobounded α` is discouraged for indicating the (co)boundedness of individual sets,
 it is intended for regular use as a filter on `α`.
+
+## References
+
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 -/
 
 @[expose] public section

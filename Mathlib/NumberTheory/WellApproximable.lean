@@ -59,6 +59,12 @@ An elementary (non-measure-theoretic) argument shows that if `¬ hδ` holds then
 Use `AddCircle.exists_norm_nsmul_le` to prove:
 `addWellApproximable 𝕊 (fun n ↦ 1 / n^2) = { ξ | ¬ IsOfFinAddOrder ξ }`
 (which is equivalent to `Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational`).
+
+## References
+
+* {cite "Gallagher1961"}[P. Gallagher, _Approximation by reduced fractions_]
+* {cite "KoukoulopoulosMaynard2020"}[D. Koukoulopoulos, J. Maynard, _On the Duffin-Schaeffer
+  conjecture_]
 -/
 
 @[expose] public section

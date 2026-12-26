@@ -25,6 +25,11 @@ This file proves properties of the central binomial coefficients (that is, `Nat.
   coefficient.
 * `succ_dvd_centralBinom`: The result that `n+1 ∣ n.centralBinom`, ensuring that the explicit
   definition of the Catalan numbers is integer-valued.
+
+## References
+
+* {cite "tochiori_bertrand"}[S. Tochiori, _Considering the Proof of “There is a Prime between n and
+  2n”_]
 -/
 
 @[expose] public section

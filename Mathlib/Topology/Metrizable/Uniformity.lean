@@ -36,6 +36,10 @@ The proof follows {cite "melikhov2011"}[Sergey Melikhov, Metrizable uniform spac
 * `UniformSpace.metrizableSpace`: a T₀ uniform space with countably generated `𝓤 X` is
   metrizable. This is not an instance to avoid loops.
 
+## References
+
+* {cite "melikhov2011"}[S. A. Melikhov, _Metrizable uniform spaces_]
+
 ## Tags
 
 metrizable space, uniform space

@@ -37,6 +37,10 @@ it usually does _not_ satisfy `IsOrderedRing`.
   `StarOrderedRing` could be defined for this case (again, see
   {cite "kelleyVaught1953"}[_The positive cone in Banach algebras_]). Note that the current
   definition has the advantage of not requiring a topology.
+
+## References
+
+* {cite "kelleyVaught1953"}[J. L. Kelley, R. L. Vaught, _The positive cone in Banach algebras_]
 -/
 
 public section

@@ -27,6 +27,10 @@ and is stable under compositions and base-changes.
 
 * `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs` (*Qcqs lemma*):
   If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
+
+## References
+
+* {cite "RisingSea"}[R. Vakil, _The Rising Sea: Foundations of Algebraic Geometry Notes_]
 -/
 
 public section

@@ -43,6 +43,10 @@ Here are some discussions about the latent ambiguity of definition :
 ## TODO
 
 Try to show the reverse statement is true in finite dimensions.
+
+## References
+
+* {cite "fulton2004"}[W. Fulton, J. Harris, _Representation Theory_]
 -/
 
 @[expose] public section

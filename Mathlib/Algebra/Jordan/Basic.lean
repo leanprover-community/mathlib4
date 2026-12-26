@@ -66,10 +66,17 @@ Non-commutative Jordan algebras have connections to the Vidav-Palmer theorem
 
 ## References
 
+* {cite "alfsenshultz2003"}[E. M. Alfsen, F. W. Shultz, _Geometry of state spaces of operator
+  algebras_]
 * {cite "cabreragarciarodriguezpalacios2014"}[M. Cabrera García, Á. Rodríguez Palacios,
   _Non-associative normed algebras. Volume 1_]
+* {cite "chu2012"}[C.-H. Chu, _Jordan structures in geometry and analysis_]
+* {cite "friedmanscarr2005"}[Y. Friedman, _Physical applications of homogeneous balls_]
 * {cite "hancheolsenstormer1984"}[H. Hanche-Olsen, E. Størmer, _Jordan Operator Algebras_]
+* {cite "iordanescu2003"}[R. Iordănescu, _Jordan structures in geometry and physics_]
 * {cite "mccrimmon2004"}[K. McCrimmon, _A taste of Jordan algebras_]
+* {cite "upmeier1987"}[H. Upmeier, _Jordan algebras in analysis, operator theory, and quantum
+  mechanics_]
 -/
 
 public section

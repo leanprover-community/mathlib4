@@ -17,6 +17,10 @@ Henstock and `GP` integrable) with the same integral. The proof is based on
 
 We deduce that the same is true for the Riemann integral for continuous functions.
 
+## References
+
+* {cite "Gordon55"}[R. A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_]
+
 ## Tags
 
 integral, McShane integral, Bochner integral

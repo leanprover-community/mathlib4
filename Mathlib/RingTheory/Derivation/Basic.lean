@@ -35,6 +35,10 @@ and `Mathlib/RingTheory/Derivation/ToSquareZero.lean` for
 ## Future project
 
 * Generalize derivations into bimodules.
+
+## References
+
+* {cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite terms_]
 -/
 
 @[expose] public section

@@ -24,6 +24,10 @@ is an equivalence of categories. (Similarly for `ComonadicLeftAdjoint`.)
 
 Finally we prove that reflective functors are `MonadicRightAdjoint` and coreflective functors are
 `ComonadicLeftAdjoint`.
+
+## References
+
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_]
 -/
 
 @[expose] public section

@@ -41,6 +41,10 @@ This mostly follows the book {cite "Wielandt-1964"}[Wielandt, _Finite permutatio
   a cycle of _prime_ order contains the alternating group (Wielandt, 13.9).
 
 * Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
+
+## References
+
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 public section

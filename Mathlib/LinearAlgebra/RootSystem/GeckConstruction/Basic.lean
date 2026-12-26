@@ -48,6 +48,10 @@ We comment on these as follows:
 
 There seems to be no known construction of a Lie algebra from a root system without first choosing
 a base: https://mathoverflow.net/questions/495434/
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
 -/
 
 @[expose] public section
