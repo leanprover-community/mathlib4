@@ -8,24 +8,29 @@ module
 public import Mathlib.Topology.Order.T5
 
 /-!
-# Hereditary separability of linear orders
+# Generalized ordered spaces and hereditary separability
 
-In this file we prove some results about a separable linearly ordered topological space.
+A generalized ordered space (GO-space) is a linearly ordered set with a topology in which the
+order relation is closed and the open order connected sets form a topological basis. In
+particular, the rays `Set.Iio a` and `Set.Ioi a` are open, and a GO-space is Hausdorff.
+
+## Main definitions
+
+* `GeneralizedOrderTopology`: the class of GO-spaces for a given linear order and topology.
 
 ## Main results
 
+* `OrderTopology.to_generalizedOrderTopology`: a linear order with the order topology is a GO-space.
+* `isTopologicalBasis_isOpen_ordConnected`: the open order connected sets form a topological basis.
 * `exists_isOpen_ordConnected_mem_subset`: every point of an open set has an open order connected
   neighbourhood contained in that set.
-* `isTopologicalBasis_isOpen_ordConnected`: the open order connected sets form a topological basis.
-* `countable_ofPred_isolated_subtype`: in a separable linearly ordered topological space, the
-  points of a subset that are isolated in the subspace topology form a countable set.
+* `nhds_basis_isOpen_ordConnected`: the open order connected neighbourhoods of a point form a basis
+  of its neighbourhood filter.
+* `countable_ofPred_isolated_subtype`: in a separable GO-space, the points of a subset that are
+  isolated in the subspace topology form a countable set.
 * `countable_ofPred_isolated_within`: the same statement for the points `x ∈ s` with
   `𝓝[s \ {x}] x = ⊥`, as a set in `X`.
-* `Set.separableSpace`: a separable linearly ordered topological space is hereditarily separable.
-
-## TODO
-
-Define the class of GO-spaces and generalize the hereditary separability result.
+* `Set.separableSpace`: a separable GO-space is hereditarily separable.
 -/
 
 public section
@@ -33,13 +38,20 @@ public section
 open Filter Set TopologicalSpace
 open scoped Topology
 
-variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X]
+
+/-- A linear order `X` with a topology is a generalized ordered space (GO-space) if its order
+relation is closed and its open order connected sets form a topological basis. -/
+class GeneralizedOrderTopology (X : Type*) [TopologicalSpace X] [LinearOrder X] : Prop
+    extends OrderClosedTopology X where
+  /-- The open order connected sets form a topological basis. -/
+  isTopologicalBasis : IsTopologicalBasis {V : Set X | IsOpen V ∧ V.OrdConnected}
 
 section OrdConnected
 
-/-- Every point `x` of an open set `U` has an open order connected neighbourhood contained in `U`.
--/
-theorem exists_isOpen_ordConnected_mem_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
+-- Use the interior of the order connected component to obtain a basic neighbourhood.
+private theorem exists_isOpen_ordConnected_mem_subset_of_orderTopology [OrderTopology X]
+    {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ V, IsOpen V ∧ V.OrdConnected ∧ x ∈ V ∧ V ⊆ U := by
   refine ⟨interior (ordConnectedComponent U x), isOpen_interior, ⟨fun y hy z hz w hw ↦ ?_⟩,
     mem_interior_iff_mem_nhds.2 (ordConnectedComponent_mem_nhds.2 (hU.mem_nhds hx)),
@@ -51,13 +63,29 @@ theorem exists_isOpen_ordConnected_mem_subset {U : Set X} (hU : IsOpen U) {x : X
   exact mem_interior.2 ⟨Ioo y z, fun v hv ↦ OrdConnected.out inferInstance
     (interior_subset hy) (interior_subset hz) ⟨hv.1.le, hv.2.le⟩, isOpen_Ioo, hyw, hwz⟩
 
-/-- The open order connected sets form a topological basis of a linearly ordered topological
-space. -/
+-- see Note [lower instance priority]
+instance (priority := 100) OrderTopology.to_generalizedOrderTopology [OrderTopology X] :
+    GeneralizedOrderTopology X where
+  toOrderClosedTopology := OrderTopology.to_orderClosedTopology
+  isTopologicalBasis :=
+    isTopologicalBasis_of_isOpen_of_nhds (fun _ hu ↦ hu.1) fun _ _ ha hu ↦
+      let ⟨V, hVo, hVc, haV, hVu⟩ := exists_isOpen_ordConnected_mem_subset_of_orderTopology hu ha
+      ⟨V, ⟨hVo, hVc⟩, haV, hVu⟩
+
+variable [GeneralizedOrderTopology X]
+
+/-- The open order connected sets form a topological basis of a GO-space. -/
 theorem isTopologicalBasis_isOpen_ordConnected :
     IsTopologicalBasis {V : Set X | IsOpen V ∧ V.OrdConnected} :=
-  isTopologicalBasis_of_isOpen_of_nhds (fun _ hu ↦ hu.1) fun _ _ ha hu ↦
-    let ⟨V, hVo, hVc, haV, hVu⟩ := exists_isOpen_ordConnected_mem_subset hu ha
-    ⟨V, ⟨hVo, hVc⟩, haV, hVu⟩
+  GeneralizedOrderTopology.isTopologicalBasis
+
+/-- Every point `x` of an open set `U` in a GO-space has an open order connected neighbourhood
+contained in `U`. -/
+theorem exists_isOpen_ordConnected_mem_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
+    ∃ V, IsOpen V ∧ V.OrdConnected ∧ x ∈ V ∧ V ⊆ U := by
+  obtain ⟨V, hV, hxV, hVU⟩ :=
+    isTopologicalBasis_isOpen_ordConnected.exists_subset_of_mem_open hx hU
+  exact ⟨V, hV.1, hV.2, hxV, hVU⟩
 
 /-- The open order connected sets containing a point form a basis of its neighbourhood filter. -/
 theorem nhds_basis_isOpen_ordConnected (x : X) :
@@ -68,7 +96,8 @@ end OrdConnected
 
 section Separable
 
-private lemma countable_isolated_inter_Ioi_aux [SeparableSpace X] {s : Set X} {W : s → Set X}
+private lemma countable_isolated_inter_Ioi_aux [ClosedIicTopology X] [SeparableSpace X]
+    {s : Set X} {W : s → Set X}
     (hWo : ∀ x, IsOpen {x} → IsOpen (W x)) (hWc : ∀ x, IsOpen {x} → (W x).OrdConnected)
     (hWx : ∀ x, IsOpen {x} → {x.val} = W x ∩ s) :
     {x : s | IsOpen {x} ∧ (W x ∩ Ioi x).Nonempty}.Countable := by
@@ -82,8 +111,10 @@ private lemma countable_isolated_inter_Ioi_aux [SeparableSpace X] {s : Set X} {W
         ⟨(hWc y hy).out ((hWx y hy).le rfl).1 hzy.1 ⟨h.le, hzx.2.le⟩, x.property⟩)
   · exact fun x hx ↦ (hWo x hx.1).inter isOpen_Ioi
 
-/-- In a separable linearly ordered topological space, the points of a subset `s` that are
-isolated in the subspace `s` form a countable set. -/
+variable [GeneralizedOrderTopology X]
+
+/-- In a separable GO-space, the points of a subset `s` that are isolated in the subspace `s`
+form a countable set. -/
 theorem countable_ofPred_isolated_subtype [SeparableSpace X] (s : Set X) :
     {x : s | IsOpen {x}}.Countable := by
   obtain ⟨D, hDc, hDd⟩ := exists_countable_dense X
@@ -111,8 +142,8 @@ theorem countable_ofPred_isolated_subtype [SeparableSpace X] (s : Set X) :
     · exact .inl (.inr ⟨hx, h₂⟩)
   · exact .inl (.inl ⟨hx, h₁⟩)
 
-/-- In a separable linearly ordered topological space, the points of a subset `s` that are
-isolated within `s` form a countable set. -/
+/-- In a separable GO-space, the points of a subset `s` that are isolated within `s` form a
+countable set. -/
 theorem countable_ofPred_isolated_within [SeparableSpace X] {s : Set X} :
     {x ∈ s | 𝓝[s \ {x}] x = ⊥}.Countable := by
   refine ((countable_ofPred_isolated_subtype s).image Subtype.val).mono ?_
@@ -121,8 +152,8 @@ theorem countable_ofPred_isolated_within [SeparableSpace X] {s : Set X} :
   rwa [mem_ofPred_eq, isOpen_singleton_iff_punctured_nhds, nhds_ne_subtype_eq_bot_iff,
     ← nhdsWithin_inter', ← sdiff_eq_compl_inter]
 
-/-- A separable linearly ordered topological space is hereditarily separable: every subset,
-equipped with the subspace topology, is a separable space. -/
+/-- A separable GO-space is hereditarily separable: every subset, equipped with the subspace
+topology, is a separable space. -/
 instance Set.separableSpace [SeparableSpace X] (s : Set X) : SeparableSpace s := by
   obtain ⟨D, hc, hd⟩ := exists_countable_dense X
   -- A point of `s` strictly between `p` and `q`, whenever there is one.
