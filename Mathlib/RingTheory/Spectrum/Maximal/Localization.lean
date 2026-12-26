@@ -91,7 +91,7 @@ noncomputable def mapPiLocalization : PiLocalization R →+* PiLocalization S :=
     Pi.evalRingHom _ (⟨_, I.isMaximal.comap_bijective f hf⟩ : MaximalSpectrum R)
 
 theorem mapPiLocalization_naturality :
-    (mapPiLocalization f hf).comp (toPiLocalization R).toRingHom =
+    (mapPiLocalization f hf).comp (toPiLocalization R) =
       (toPiLocalization S).toRingHom.comp f := by
   ext r I
   change Localization.localRingHom _ _ _ rfl (algebraMap _ _ r) = algebraMap _ _ (f r)
@@ -226,7 +226,7 @@ noncomputable def mapPiLocalization : PiLocalization R →+* PiLocalization S :=
     (Localization.localRingHom _ I.asIdeal f rfl).comp (Pi.evalRingHom _ (comap f I))
 
 theorem mapPiLocalization_naturality :
-    (mapPiLocalization f).comp (toPiLocalization R).toRingHom =
+    (mapPiLocalization f).comp (toPiLocalization R) =
       (toPiLocalization S).toRingHom.comp f := by
   ext r I
   change Localization.localRingHom _ _ _ rfl (algebraMap _ _ r) = algebraMap _ _ (f r)

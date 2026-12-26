@@ -44,9 +44,9 @@ variable (g : S) [IsLocalization.Away g T] (P : Generators R S ι)
 lemma comp_localizationAway_ker (P : Generators R S ι) (f : P.Ring)
     (h : algebraMap P.Ring S f = g) :
     ((Generators.localizationAway T g).comp P).ker =
-      Ideal.map ((Generators.localizationAway T g).toComp P).toAlgHom.toRingHom P.ker ⊔
+      Ideal.map ((Generators.localizationAway T g).toComp P).toAlgHom P.ker ⊔
         Ideal.span {rename Sum.inr f * X (Sum.inl ()) - 1} := by
-  have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom.toRingHom
+  have : (localizationAway T g).ker = Ideal.map ((localizationAway T g).ofComp P).toAlgHom
       (Ideal.span {MvPolynomial.rename Sum.inr f * MvPolynomial.X (Sum.inl ()) - 1}) := by
     rw [Ideal.map_span, Set.image_singleton, map_sub, map_mul, map_one,
       ker_localizationAway, AlgHom.coe_toRingHom, Hom.toAlgHom_X, toAlgHom_ofComp_rename, h,
@@ -93,7 +93,7 @@ lemma compLocalizationAwayAlgHom_relation_eq_zero :
 
 lemma sq_ker_comp_le_ker_compLocalizationAwayAlgHom :
     ((localizationAway T g).comp P).ker ^ 2 ≤
-      RingHom.ker (compLocalizationAwayAlgHom T g P).toRingHom := by
+      (compLocalizationAwayAlgHom T g P).ker := by
   have hsple {x} (hx : x ∈ Ideal.span {(rename Sum.inr) (P.σ g) * X (Sum.inl ()) - 1}) :
         (compLocalizationAwayAlgHom T g P) x = 0 := by
     obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton.mp hx

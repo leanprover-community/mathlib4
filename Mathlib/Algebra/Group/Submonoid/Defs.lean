@@ -232,7 +232,7 @@ instance : Top (Submonoid M) :=
 @[to_additive /-- The trivial `AddSubmonoid` `{0}` of an `AddMonoid` `M`. -/]
 instance : Bot (Submonoid M) :=
   ⟨{  carrier := {1}
-      one_mem' := Set.mem_singleton 1
+      one_mem' := Set.mem_singleton_self 1
       mul_mem' := fun ha hb => by
         push _ ∈ _ at *
         rw [ha, hb, mul_one] }⟩

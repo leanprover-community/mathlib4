@@ -148,7 +148,7 @@ This indicates that the theorem `continuous_add` states the continuity of `HAdd.
 
 There are four types of theorems that are used a bit differently.
 
-- Lambda Theorems:
+* Lambda Theorems:
     These theorems are about basic lambda calculus terms like identity, constant, composition, etc.
     They are used when a bigger expression is decomposed into a sequence of function compositions.
     They are also used when, for example, we know that a function is continuous in the `x` and `y`
@@ -156,26 +156,26 @@ There are four types of theorems that are used a bit differently.
 
     There are five of them, and they should be formulated in the following way:
 
-    - Identity Theorem
+    * Identity Theorem
     ```code lean
     @[fun_prop]
     theorem continuous_id : Continuous (fun (x : X) ↦ x) := ..
     ```
 
-    - Constant Theorem
+    * Constant Theorem
     ```code lean
     @[fun_prop]
     theorem continuous_const (y : Y) : Continuous (fun (x : X) ↦ y) := ..
     ```
 
-    - Composition Theorem
+    * Composition Theorem
     ```code lean
     @[fun_prop]
     theorem continuous_comp (f : Y → Z) (g : X → Y) (hf : Continuous f) (hg : Continuous g) :
       Continuous (fun (x : X) ↦ f (g x)) := ..
     ```
 
-    - Apply Theorem
+    * Apply Theorem
       It can be either non-dependent version
     ```code lean
     @[fun_prop]
@@ -187,7 +187,7 @@ There are four types of theorems that are used a bit differently.
     theorem continuous_apply (a : α) : Continuous (fun f : ((a' : α) → E a') ↦ f a) := ..
     ```
 
-    - Pi Theorem
+    * Pi Theorem
     ```code lean
     @[fun_prop]
     theorem continuous_pi (f : X → α → Y) (hf : ∀ a, Continuous (f x a)) :
@@ -213,7 +213,7 @@ There are four types of theorems that are used a bit differently.
         Continuous (fun x ↦ (f x, g x)) := ...
     ```
 
-- Function Theorems:
+* Function Theorems:
     When `fun_prop` breaks complicated expression apart using _lambda theorems_ it then uses
     _function theorems_ to prove that each piece is, for example, continuous.
 
@@ -258,7 +258,7 @@ There are four types of theorems that are used a bit differently.
     arguments, we do not need to add new theorems that addition is also continuous only in the first
     or only in the second argument. This is automatically inferred using lambda theorems.
 
-- Morphism Theorems:
+* Morphism Theorems:
     The `fun_prop` tactic can also deal with bundled morphisms. For example, we can state that every
     continuous linear function is indeed continuous:
     ```code lean
@@ -293,7 +293,7 @@ There are four types of theorems that are used a bit differently.
         (.some { numArgs := 3, coercee := 2, type := .coeFun })
     ```
 
-- Transition Theorems:
+* Transition Theorems:
     Transition theorems allow `fun_prop` to infer one function property from another.
     For example, a theorem like:
     ```code lean

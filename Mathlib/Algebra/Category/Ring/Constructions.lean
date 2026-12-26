@@ -210,7 +210,7 @@ set_option backward.isDefEq.respectTransparency false in
 def coproductCoconeIsColimit : IsColimit (coproductCocone A B) where
   desc (s : BinaryCofan A B) :=
     ofHom (Algebra.TensorProduct.lift s.inl.hom.toIntAlgHom s.inr.hom.toIntAlgHom
-      (fun _ _ => by apply Commute.all)).toRingHom
+      (fun _ _ => by apply Commute.all))
   fac (s : BinaryCofan A B) := fun ⟨j⟩ => by cases j <;> ext a <;> simp
   uniq (s : BinaryCofan A B) := by
     rintro ⟨m : A ⊗[ℤ] B →+* s.pt⟩ hm

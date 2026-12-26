@@ -260,8 +260,6 @@ end Kernel
 
 section Native
 
-set_option linter.style.native false
-
 set_option trustEvalAsAxioms true in
 example {x y : ℝ} (hx : x ∈ Set.Icc 2 3) (hy : y ∈ Set.Icc 0 1) :
     x - y + 1 ∈ Set.Icc 2 4 := by dyadic_interval +native

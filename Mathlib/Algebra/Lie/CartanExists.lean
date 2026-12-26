@@ -137,8 +137,8 @@ Lemma 2 in {cite "barnes1967"}[Barnes 1967]. -/
 lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     (E : {engel K x | x ∈ U}) (hUle : U ≤ E) (hmin : IsMin E) :
     IsBot E := by
-  rcases E with ⟨_, x, hxU, rfl⟩
-  rintro ⟨_, y, hyU, rfl⟩
+  rcases E with ⟨-, x, hxU, rfl⟩
+  rintro ⟨-, y, hyU, rfl⟩
   -- It will be useful to repackage the Engel subalgebras
   set Ex : {engel K x | x ∈ U} := ⟨engel K x, x, hxU, rfl⟩
   set Ey : {engel K y | y ∈ U} := ⟨engel K y, y, hyU, rfl⟩
@@ -219,7 +219,7 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
       refine ⟨⟨x, self_mem_engel K x⟩, ?_, ?_⟩
       · exact Subtype.coe_ne_coe.mp hx₀
       · dsimp only [z] at hz₀
-        simp only [hz₀, map_zero, LinearMap.zero_apply]
+        simp [hz₀]
     -- If `z ≠ 0`, then `⁅α • u + x, z⁆` vanishes per axiom of Lie algebras
     refine ⟨⟨z, hUle z.property⟩, ?_, ?_⟩
     · simpa only [coe_bracket_of_module, ne_eq, Submodule.mk_eq_zero, Subtype.ext_iff] using! hz₀
@@ -363,7 +363,7 @@ lemma exists_isCartanSubalgebra_engel_of_finrank_le_card (h : finrank K L ≤ #K
   set Ex : {engel K z | z ∈ engel K x} := ⟨engel K x, x, self_mem_engel _ _, rfl⟩
   suffices IsBot Ex from @this ⟨engel K y, y, hy, rfl⟩
   apply engel_isBot_of_isMin h (engel K x) Ex le_rfl
-  rintro ⟨_, y, hy, rfl⟩ hyx
+  rintro ⟨-, y, hy, rfl⟩ hyx
   suffices finrank K (engel K x) ≤ finrank K (engel K y) by
     suffices engel K y = engel K x from this.ge
     apply LieSubalgebra.toSubmodule_injective

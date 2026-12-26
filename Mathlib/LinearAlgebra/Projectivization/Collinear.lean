@@ -66,7 +66,7 @@ lemma isCollinear_subset (s t : Set (ℙ K V)) (hst : s ⊆ t) (h : IsCollinear 
   exact ⟨M, hMfin, hM1, hst.trans hM2⟩
 
 @[simp]
-lemma isCollinear_singleton' (a : ℙ K V) : IsCollinear {a} := by
+lemma isCollinear_singleton (a : ℙ K V) : IsCollinear {a} := by
   induction a using ind with | h v hv =>
   refine ⟨(Submodule.span K {v}).projectivization, ?_, ?_, ?_⟩
   · rw [Subspace.submodule.apply_symm_apply]
@@ -74,6 +74,9 @@ lemma isCollinear_singleton' (a : ℙ K V) : IsCollinear {a} := by
   · rw [Subspace.submodule.apply_symm_apply, finrank_span_singleton hv]
     omega
   · simp [Submodule.mem_span_of_mem]
+
+@[deprecated (since := "2026-11-23")]
+alias isCollinear_singleton' := Projectivization.isCollinear_singleton
 
 lemma isCollinear_subsingleton (hS : S.Subsingleton) :
     IsCollinear S := by
@@ -92,7 +95,7 @@ lemma isCollinear_pair (a b : ℙ K V) : IsCollinear {a, b} := by
   all_goals rintro rfl; simp [Submodule.mem_span_of_mem]
 
 lemma isCollinear_of_card_eq_two (hS : S.ncard = 2) : IsCollinear S := by
-  obtain ⟨x, y, _, rfl⟩ := Set.ncard_eq_two.1 hS
+  obtain ⟨x, y, -, rfl⟩ := Set.ncard_eq_two.1 hS
   exact isCollinear_pair x y
 
 lemma line_unique' {u v : V} (hu : u ≠ 0) (hv : v ≠ 0) (huv : LinearIndependent K ![u, v])

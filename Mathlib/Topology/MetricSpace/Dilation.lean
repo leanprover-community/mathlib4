@@ -45,8 +45,8 @@ needed.
 
 ## References
 
-- {url}`https://en.wikipedia.org/wiki/Dilation_(metric_space)`
-- {cite "berger1987"}[M. Berger, _Geometry_]
+* {url}`https://en.wikipedia.org/wiki/Dilation_(metric_space)`
+* {cite "berger1987"}[M. Berger, _Geometry_]
 -/
 
 @[expose] public section
@@ -159,7 +159,7 @@ theorem edist_eq [DilationClass F X Y] (f : F) (x y : X) :
   · rcases DilationClass.edist_eq' f with ⟨r, hne, hr⟩
     replace hr := hr x y
     rcases key x y with h | h
-    · simp only [hr, h, mul_zero]
+    · simp [hr, h]
     · simp [hr, h, hne]
   exact (DilationClass.edist_eq' f).choose_spec.2 x y
 
@@ -167,7 +167,7 @@ theorem edist_eq [DilationClass F X Y] (f : F) (x y : X) :
 theorem nnDist_eq {X Y F : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] [FunLike F X Y]
     [DilationClass F X Y] (f : F) (x y : X) :
     nnDist (f x) (f y) = ratio f * nnDist x y := by
-  simp only [← ENNReal.coe_inj, ← eDist_nnDist, ENNReal.coe_mul, edist_eq]
+  simp [← ENNReal.coe_inj]
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
@@ -283,7 +283,7 @@ protected theorem injective {X : Type*} [EMetricSpace X] [FunLike F X Y] [Dilati
 /-- The identity is a dilation -/
 protected def id (X) [PseudoEMetricSpace X] : X →ᵈ X where
   toFun := id
-  edist_eq' := ⟨1, one_ne_zero, fun x y => by simp only [id, ENNReal.coe_one, one_mul]⟩
+  edist_eq' := ⟨1, one_ne_zero, fun x y => by simp [id]⟩
 
 instance : Inhabited (X →ᵈ X) :=
   ⟨Dilation.id X⟩

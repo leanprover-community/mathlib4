@@ -231,7 +231,7 @@ See `mapAlgHom'` for a variant where the base ring `R` is also quotiented.
 -/
 noncomputable def mapAlgHom (e : S →ₐ[R] T) [IsLocalHom e] :
     ResidueField S →ₐ[R] ResidueField T where
-  __ := map e.toRingHom
+  __ := map e
   commutes' x := by
     simp [IsScalarTower.algebraMap_apply R S (ResidueField S),
       IsScalarTower.algebraMap_apply R T (ResidueField T)]

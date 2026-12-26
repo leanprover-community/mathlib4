@@ -68,35 +68,50 @@ variable (ι) in
 an equivariant map on embedding types `(ι ↪ α) → (ι ↪ β)`. -/
 @[to_additive /-- An injective equivariant map `α →ₑ[σ] β` induces
 an equivariant map on embedding types `(ι ↪ α) → (ι ↪ β)`. -/]
-def Function.Injective.mulActionHom_embedding (hf : Function.Injective f) :
+def Function.Injective.mulActionHomEmbedding (hf : Function.Injective f) :
     (ι ↪ α) →ₑ[σ] (ι ↪ β) where
   toFun x := ⟨f.toFun ∘ x.toFun, hf.comp x.inj'⟩
   map_smul' m x := by ext; simp [f.map_smul']
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding := Function.Injective.mulActionHomEmbedding
+
 @[to_additive (attr := simp)]
-theorem Function.Injective.mulActionHom_embedding_apply
+theorem Function.Injective.mulActionHomEmbedding_apply
     (hf : Function.Injective f) {x : ι ↪ α} {i : ι} :
-    hf.mulActionHom_embedding ι x i = f (x i) := rfl
+    hf.mulActionHomEmbedding ι x i = f (x i) := rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding_apply :=
+  Function.Injective.mulActionHomEmbedding_apply
 
 @[to_additive]
-theorem Function.Injective.mulActionHom_embedding_isInjective
+theorem Function.Injective.mulActionHomEmbedding_isInjective
     (hf : Function.Injective f) :
-    Function.Injective (hf.mulActionHom_embedding ι) := by
+    Function.Injective (hf.mulActionHomEmbedding ι) := by
   intro _ _ hxy
   ext
   apply hf
-  simp only [← hf.mulActionHom_embedding_apply, hxy]
+  simp only [← hf.mulActionHomEmbedding_apply, hxy]
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Injective.mulActionHom_embedding_isInjective :=
+  Function.Injective.mulActionHomEmbedding_isInjective
 
 @[to_additive]
-theorem Function.Bijective.mulActionHom_embedding_isBijective (hf : Function.Bijective f) :
-    Function.Bijective (hf.injective.mulActionHom_embedding ι) := by
-  refine ⟨hf.injective.mulActionHom_embedding_isInjective, ?_⟩
+theorem Function.Bijective.mulActionHomEmbedding_isBijective (hf : Function.Bijective f) :
+    Function.Bijective (hf.injective.mulActionHomEmbedding ι) := by
+  refine ⟨hf.injective.mulActionHomEmbedding_isInjective, ?_⟩
   intro y
-  obtain ⟨g, _, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
+  obtain ⟨g, -, hfg⟩ := Function.bijective_iff_has_inverse.mp hf
   use ⟨g ∘ y, hfg.injective.comp (EmbeddingLike.injective y)⟩
   ext
-  simp only [hf.injective.mulActionHom_embedding_apply, coeFn_mk, comp_apply]
+  simp only [hf.injective.mulActionHomEmbedding_apply, coeFn_mk, comp_apply]
   exact hfg (y _)
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias Function.Bijective.mulActionHom_embedding_isBijective :=
+  Function.Bijective.mulActionHomEmbedding_isBijective
 
 end Functoriality
 
@@ -147,7 +162,7 @@ theorem IsPretransitive.of_embedding {n : Type*}
 theorem IsPretransitive.of_embedding_congr {n : Type*}
     (hσ : Function.Surjective σ) (hf : Function.Bijective f) :
     IsPretransitive G (n ↪ α) ↔ IsPretransitive H (n ↪ β) :=
-  isPretransitive_congr hσ hf.mulActionHom_embedding_isBijective
+  isPretransitive_congr hσ hf.mulActionHomEmbedding_isBijective
 
 section Zero
 
@@ -227,7 +242,7 @@ theorem isPretransitive_of_is_two_pretransitive
     by_cases h : a = b
     · exact ⟨1, by simp [h]⟩
     · rw [is_two_pretransitive_iff] at h2
-      obtain ⟨g, h, _⟩ := h2 h (Ne.symm h)
+      obtain ⟨g, h, -⟩ := h2 h (Ne.symm h)
       exact ⟨g, h⟩
 
 /-- A `2`-transitive action is primitive. -/
@@ -462,7 +477,7 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
     rw [← hat'] at hfs
     rw [hfs, Subgroup.index_map,
       MonoidHom.ker_eq_bot (stabilizer G a).subtype
-        (by simp only [Subgroup.coe_subtype, Subtype.coe_injective])]
+        (by simp)]
     simp only [sup_bot_eq, Subgroup.range_subtype]
     have htcard : t.ncard = k := by
       rw [← Nat.succ_inj, Nat.succ_eq_add_one, Nat.succ_eq_add_one, ← hs, hat', eq_comm]
@@ -471,9 +486,9 @@ theorem IsMultiplyPretransitive.index_of_fixingSubgroup_mul
         · rw [Set.ncard_image_of_injective _ Subtype.coe_injective]
         apply Set.toFinite
       intro h
-      obtain ⟨⟨b, hb⟩, _, hb'⟩ := h
+      obtain ⟨⟨b, hb⟩, -, hb'⟩ := h
       apply hb
-      simp only [← hb', Set.mem_singleton_iff]
+      simp [← hb']
     suffices (fixingSubgroup (stabilizer G a) t).index *
       (Nat.card α - 1 - k).factorial =
         (Nat.card α - 1).factorial by
@@ -604,7 +619,7 @@ theorem _root_.IsMultiplyPretransitive.alternatingGroup_le
   -- 2 ≤ Nat.card α
   apply Equiv.Perm.alternatingGroup_le_of_index_le_two
   -- one picks up a set of cardinality (card α - 2)
-  obtain ⟨s, _, hs⟩ :=
+  obtain ⟨s, -, hs⟩ :=
     Set.exists_subset_card_eq (s := (Set.univ : Set α)) (n := Nat.card α - 2)
       (by rw [Set.ncard_univ]; exact sub_le (Nat.card α) 2)
   rw [← hs] at hmt
@@ -616,7 +631,7 @@ theorem _root_.IsMultiplyPretransitive.alternatingGroup_le
     Subgroup.card_mul_index, ← (fixingSubgroup G s).index_mul_card,
     mul_assoc, mul_comm _ 2, ← mul_assoc]
   rw [this, Nat.card_perm]
-  refine Nat.le_mul_of_pos_right (Nat.card α)! card_pos
+  exact Nat.le_mul_of_pos_right (Nat.card α)! card_pos
 
 /-- The alternating group on 3 letters or more acts transitively. -/
 theorem isPretransitive_of_three_le_card (h : 3 ≤ Nat.card α) :

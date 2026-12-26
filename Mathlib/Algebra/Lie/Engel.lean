@@ -59,10 +59,10 @@ into a single statement about nilpotency of Lie modules. This is not usually emp
 
 ## Main definitions
 
-  * `LieAlgebra.IsEngelian`
-  * `LieAlgebra.isEngelian_of_isNoetherian`
-  * `LieModule.isNilpotent_iff_forall`
-  * `LieAlgebra.isNilpotent_iff_forall`
+* `LieAlgebra.IsEngelian`
+* `LieAlgebra.isEngelian_of_isNoetherian`
+* `LieModule.isNilpotent_iff_forall`
+* `LieAlgebra.isNilpotent_iff_forall`
 
 ## References
 
@@ -193,7 +193,7 @@ theorem LieAlgebra.exists_engelian_lieSubalgebra_of_lt_normalizer {K : LieSubalg
   let K' : LieSubalgebra R L :=
     { (R ∙ x) ⊔ (K : Submodule R L) with
       lie_mem' := fun {y z} => LieSubalgebra.lie_mem_sup_of_mem_normalizer hx₁ }
-  have hxK' : x ∈ K' := Submodule.mem_sup_left (Submodule.subset_span (Set.mem_singleton _))
+  have hxK' : x ∈ K' := Submodule.mem_sup_left (Submodule.subset_span (Set.mem_singleton_self _))
   have hKK' : K ≤ K' := (LieSubalgebra.toSubmodule_le_toSubmodule K K').mp le_sup_right
   have hK' : K' ≤ K.normalizer := by
     rw [← LieSubalgebra.toSubmodule_le_toSubmodule]

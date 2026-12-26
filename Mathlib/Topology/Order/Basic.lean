@@ -10,6 +10,8 @@ public import Mathlib.Order.Interval.Set.Pi
 public import Mathlib.Order.OrdContinuous
 public import Mathlib.Topology.Order.OrderClosed
 
+import Mathlib.Order.Filter.AtTopBot.Map
+
 /-!
 # Theory of topology on ordered spaces
 
@@ -528,7 +530,7 @@ theorem Dense.topology_eq_generateFrom [DenselyOrdered X] {s : Set X}
   refine le_antisymm (generateFrom_anti ?_) (le_generateFrom ?_)
   · simp only [union_subset_iff, image_subset_iff]
     exact ⟨fun a _ ↦ ⟨a, .inl rfl⟩, fun a _ ↦ ⟨a, .inr rfl⟩⟩
-  · rintro _ ⟨a, rfl | rfl⟩
+  · rintro - ⟨a, rfl | rfl⟩
     · rw [hs.Ioi_eq_biUnion]
       let _ := generateFrom (Ioi '' s ∪ Iio '' s)
       exact isOpen_iUnion fun x ↦ isOpen_iUnion fun h ↦ .basic _ <| .inl <| mem_image_of_mem _ h.1
@@ -609,9 +611,12 @@ theorem countable_setOfPred_covBy_right [SecondCountableTopology X] :
 
 /-- The set of points which are isolated on the left is countable when the space is
 second-countable. -/
-theorem countable_of_isolated_left' [SecondCountableTopology X] :
+theorem countable_of_isolated_left [SecondCountableTopology X] :
     Set.Countable { x : X | ∃ y, y < x ∧ Ioo y x = ∅ } := by
   simpa only [← covBy_iff_Ioo_eq] using countable_setOfPred_covBy_left
+
+@[deprecated (since := "2026-11-23")]
+alias countable_of_isolated_left' := countable_of_isolated_left
 
 /-- Consider a disjoint family of intervals `(x, y)` with `x < y` in a second-countable space.
 Then the family is countable.
@@ -655,7 +660,7 @@ theorem countable_image_lt_image_Ioi_within
   -- (the intervals `(f x, z x)`) is at most countable.
   have fs_count : (f '' s).Countable := by
     have A : (f '' s).PairwiseDisjoint fun x => Ioo x (z (invFunOn f s x)) := by
-      rintro _ ⟨u, us, rfl⟩ _ ⟨v, vs, rfl⟩ huv
+      rintro - ⟨u, us, rfl⟩ - ⟨v, vs, rfl⟩ huv
       wlog hle : u ≤ v generalizing u v
       · exact (this v vs u us huv.symm (le_of_not_ge hle)).symm
       have hlt : u < v := hle.lt_of_ne (ne_of_apply_ne _ huv)
@@ -664,7 +669,7 @@ theorem countable_image_lt_image_Ioi_within
       simp only [I.leftInvOn_invFunOn us, I.leftInvOn_invFunOn vs] at ha hb
       exact lt_irrefl _ ((ha.2.trans_le ((hz u us).2 v vs.1 hlt)).trans hb.1)
     apply Set.PairwiseDisjoint.countable_of_Ioo A
-    rintro _ ⟨y, ys, rfl⟩
+    rintro - ⟨y, ys, rfl⟩
     simpa only [I.leftInvOn_invFunOn ys] using (hz y ys).1
   exact MapsTo.countable_of_injOn (mapsTo_image f s) I fs_count
 
@@ -699,10 +704,10 @@ theorem countable_image_gt_image_Ioi [LinearOrder β] (f : β → X)
   countable_image_lt_image_Ioi (X := Xᵒᵈ) f
 
 @[to_dual]
-instance instIsCountablyGenerated_atTop [SeparableSpace X] :
-    IsCountablyGenerated (atTop : Filter X) := by
-  obtain (h | ⟨x, hx⟩) := Set.eq_empty_or_nonempty {x : X | IsTop x}
-  · obtain ⟨s, s_count, hs⟩ := exists_countable_dense X
+instance instIsCountablyGenerated_atTop_subtype {P : X → Prop} [SeparableSpace (Subtype P)] :
+    IsCountablyGenerated (atTop : Filter (Subtype P)) := by
+  obtain (h | ⟨x, hx⟩) := Set.eq_empty_or_nonempty {x : (Subtype P) | IsTop x}
+  · obtain ⟨s, s_count, hs⟩ := exists_countable_dense (Subtype P)
     have : atTop = generate (Ici '' s) := by
       refine atTop_eq_generate_of_not_bddAbove fun ⟨x, hx⟩ ↦ ?_
       simp only [eq_empty_iff_forall_notMem, IsTop, mem_ofPred_eq, not_forall, not_le] at h
@@ -712,6 +717,12 @@ instance instIsCountablyGenerated_atTop [SeparableSpace X] :
     exact ⟨_, s_count.image _, rfl⟩
   · rw [atTop_eq_pure_of_isTop hx]
     exact isCountablyGenerated_pure x
+
+@[to_dual]
+instance instIsCountablyGenerated_atTop [SeparableSpace X] :
+    IsCountablyGenerated (atTop : Filter X) := by
+  rw [← OrderIso.Set.univ.map_atTop]
+  apply Filter.map.isCountablyGenerated
 
 end OrderTopology
 

@@ -56,10 +56,10 @@ instance baseChange [FinitePresentation R A] : FinitePresentation B (B ⊗[R] A)
   let g : B ⊗[R] MvPolynomial (Fin n) R →ₐ[B] B ⊗[R] A :=
     Algebra.TensorProduct.map (AlgHom.id B B) f
   have hgsurj : Function.Surjective g := Algebra.FiniteType.baseChangeAux_surj B hsurj
-  have hker_eq : g.toRingHom.ker =
-      Ideal.map TensorProduct.includeRightRingHom f.toRingHom.ker :=
+  have hker_eq : g.ker =
+      Ideal.map TensorProduct.includeRightRingHom f.ker :=
     Algebra.TensorProduct.lTensor_ker f hsurj
-  have hfgg : Ideal.FG g.toRingHom.ker := by
+  have hfgg : Ideal.FG g.ker := by
     rw [hker_eq]
     exact Ideal.FG.map hfg _
   let g' : MvPolynomial (Fin n) B →ₐ[B] B ⊗[R] A :=

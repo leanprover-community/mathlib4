@@ -102,12 +102,12 @@ rules and also under binders like `∀ x, ...`, `∃ x, ...` and `fun x ↦...`.
 See the module docstring for more explanation of the differences between this tactic, `simp`
 and `rw`.
 
-- `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
+* `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
   lemmas in that order. A lemma preceded by `←` is applied in the reverse direction.
   Lemmas passed to `simp_rw` must be expressions that are valid arguments to `simp`.
-- `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
-- `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
-- `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
+* `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
+* `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
+* `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
   See the reference manual chapter [Configuring Simplification][config-simp].
 
 Examples:
