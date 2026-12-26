@@ -158,6 +158,20 @@ lemma MeromorphicNFAt.isTheta_pow_sub
     MeromorphicNFAt f x := by
   simp [meromorphicNFAt_iff_analyticAt_or, hf]
 
+/-- A version of `MeromorphicOn.divisor_nonneg_iff_analyticAt`
+that also applies to points outside of `U`. -/
+theorem MeromorphicOn.divisor_nonneg_iff_mem_imp_analyticAt (hf : MeromorphicOn f U)
+    (hfx : x ∈ U → MeromorphicNFAt f x) :
+    0 ≤ divisor f U x ↔ (x ∈ U → AnalyticAt 𝕜 f x) := by
+  by_cases hx : x ∈ U
+  · simp [hf.divisor_apply, (hfx hx).meromorphicOrderAt_nonneg_iff_analyticAt, hx]
+  · simp [hx]
+
+theorem MeromorphicOn.divisor_nonneg_iff_analyticAt (hf : MeromorphicOn f U)
+    (hfx : MeromorphicNFAt f x) (hx : x ∈ U) :
+    0 ≤ divisor f U x ↔ AnalyticAt 𝕜 f x := by
+  simp [hf.divisor_nonneg_iff_mem_imp_analyticAt fun _ ↦ hfx, hx]
+
 /--
 Meromorphic functions have normal form outside of a discrete subset in the domain of meromorphicity.
 -/
@@ -525,18 +539,8 @@ analytic.
 theorem MeromorphicNFOn.divisor_nonneg_iff_analyticOnNhd
     (h₁f : MeromorphicNFOn f U) :
     0 ≤ MeromorphicOn.divisor f U ↔ AnalyticOnNhd 𝕜 f U := by
-  constructor <;> intro h x
-  · intro hx
-    rw [← (h₁f hx).meromorphicOrderAt_nonneg_iff_analyticAt]
-    have := h x
-    simp only [Function.locallyFinsuppWithin.coe_zero, Pi.zero_apply, h₁f.meromorphicOn, hx,
-      MeromorphicOn.divisor_apply, untop₀_nonneg] at this
-    assumption
-  · by_cases hx : x ∈ U
-    · simp only [Function.locallyFinsuppWithin.coe_zero, Pi.zero_apply, h₁f.meromorphicOn, hx,
-        MeromorphicOn.divisor_apply, untop₀_nonneg]
-      exact (h₁f hx).meromorphicOrderAt_nonneg_iff_analyticAt.2 (h x hx)
-    · simp [hx]
+  simp [Function.locallyFinsuppWithin.le_def, Pi.le_def,
+    h₁f.meromorphicOn.divisor_nonneg_iff_analyticAt' (@h₁f _), AnalyticOnNhd]
 
 /-- Analytic functions are meromorphic in normal form. -/
 theorem AnalyticOnNhd.meromorphicNFOn (h₁f : AnalyticOnNhd 𝕜 f U) :
@@ -764,6 +768,12 @@ theorem meromorphicNFOn_toMeromorphicNFOn :
     exact meromorphicNFAt_toMeromorphicNFAt
   · simpa [hf] using! analyticOnNhd_const.meromorphicNFOn
 
+theorem toMeromorphicNFOn_apply_eq_self (hf : MeromorphicOn f U) :
+    toMeromorphicNFOn f U x = f x ↔ (x ∈ U → MeromorphicNFAt f x) := by
+  by_cases hxU : x ∈ U
+  · simp [toMeromorphicNFOn, hf, hf x hxU, hxU, toMeromorphicNFAt_apply_eq_self]
+  · simp [toMeromorphicNFOn, hxU, hf]
+
 /-- If `f` has normal form on `U`, then `f` equals `toMeromorphicNFOn f U`. -/
 @[simp] theorem toMeromorphicNFOn_eq_self :
     toMeromorphicNFOn f U = f ↔ MeromorphicNFOn f U := by
@@ -771,10 +781,7 @@ theorem meromorphicNFOn_toMeromorphicNFOn :
   · rw [h.symm]
     apply meromorphicNFOn_toMeromorphicNFOn
   · ext x
-    by_cases hx : x ∈ U
-    · simp only [toMeromorphicNFOn, h.meromorphicOn, ↓reduceDIte, hx]
-      rw [toMeromorphicNFAt_eq_self.2 (h hx)]
-    · simp [toMeromorphicNFOn, h.meromorphicOn, hx]
+    simpa only [toMeromorphicNFOn_apply_eq_self h.meromorphicOn] using @h x
 
 /-- Conversion of normal form does not affect orders. -/
 @[simp] theorem meromorphicOrderAt_toMeromorphicNFOn (hf : MeromorphicOn f U) (hx : x ∈ U) :
