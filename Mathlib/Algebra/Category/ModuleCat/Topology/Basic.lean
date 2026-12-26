@@ -198,6 +198,12 @@ instance : (forget₂ (TopModuleCat R) TopCat).ReflectsIsomorphisms where
     change IsIso (ofIso e).hom
     infer_instance
 
+variable {R} in
+@[simp]
+lemma forget₂_ModuleCat_map_hom_apply {X Y : TopModuleCat R} (f : X ⟶ Y) (x : X) :
+    ((forget₂ (TopModuleCat R) (ModuleCat R)).map f).hom x = f.hom x :=
+  rfl
+
 @[simp]
 lemma hom_forget₂_TopCat_map {X Y : TopModuleCat R} (f : X ⟶ Y) :
     ((forget₂ _ TopCat).map f).hom = f.hom.toContinuousMap := rfl
