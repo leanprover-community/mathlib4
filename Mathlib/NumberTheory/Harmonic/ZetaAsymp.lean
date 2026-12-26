@@ -345,7 +345,7 @@ theorem _root_.tendsto_riemannZeta_sub_one_div :
     · filter_upwards [self_mem_nhdsWithin] with a ha
       rw [mem_compl_singleton_iff, ← Complex.ofReal_one, Ne, Complex.ofReal_inj]
       exact ne_of_gt ha
-  refine ⟨_, Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO ?_ ?_⟩
+  refine ⟨_, Complex.tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isLittleO ?_ ?_⟩
   · filter_upwards [self_mem_nhdsWithin] with s hs
     refine (differentiableAt_riemannZeta hs).sub ((differentiableAt_const _).div ?_ ?_)
     · fun_prop
@@ -573,7 +573,7 @@ lemma riemannZeta_eq_inv_sub_mul {s : ℂ} (hs : s ≠ 1) :
 @[fun_prop]
 lemma differentiable_riemannZeta₀ : Differentiable ℂ riemannZeta₀ := by
   rw [← differentiableOn_univ, ← differentiableOn_compl_singleton_and_continuousAt_iff
-    (univ_mem : _ ∈ 𝓝 (1 : ℂ)), continuousAt_iff_punctured_nhds, ← compl_eq_univ_sdiff]
+    (univ_mem : _ ∈ 𝓝 (1 : ℂ)), continuousAt_iff_nhdsNE, ← compl_eq_univ_sdiff]
   constructor
   · refine .congr (f := fun s ↦ riemannZeta s - (s - 1)⁻¹) ?_ (by simp [riemannZeta₀])
     exact differentiableOn_riemannZeta.fun_sub (by fun_prop (disch := grind))

@@ -33,7 +33,7 @@ namespace Complex
 
 /-- *Removable singularity* theorem, weak version. If `f : ℂ → E` is differentiable in a punctured
 neighborhood of a point and is continuous at this point, then it is analytic at this point. -/
-theorem analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt {f : ℂ → E} {c : ℂ}
+theorem analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt {f : ℂ → E} {c : ℂ}
     (hd : ∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z) (hc : ContinuousAt f c) : AnalyticAt ℂ f c := by
   rcases (nhdsWithin_hasBasis nhds_basis_closedBall _).mem_iff.1 hd with ⟨R, hR0, hRs⟩
   lift R to ℝ≥0 using hR0.le
@@ -44,13 +44,17 @@ theorem analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt {f : ℂ 
   exact (hasFPowerSeriesOnBall_of_differentiable_off_countable (countable_singleton c) hc
     (fun z hz => hRs (sdiff_subset_sdiff_left ball_subset_closedBall hz)) hR0).analyticAt
 
+@[deprecated (since := "2026-12-19")]
+alias analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt :=
+  analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt
+
 theorem differentiableOn_compl_singleton_and_continuousAt_iff {f : ℂ → E} {s : Set ℂ} {c : ℂ}
     (hs : s ∈ 𝓝 c) :
     DifferentiableOn ℂ f (s \ {c}) ∧ ContinuousAt f c ↔ DifferentiableOn ℂ f s := by
   refine ⟨?_, fun hd => ⟨hd.mono sdiff_subset, (hd.differentiableAt hs).continuousAt⟩⟩
   rintro ⟨hd, hc⟩ x hx
   rcases eq_or_ne x c with (rfl | hne)
-  · refine (analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
+  · refine (analyticAt_of_eventually_nhdsNE_differentiableAt_of_continuousAt
       ?_ hc).differentiableAt.differentiableWithinAt
     refine eventually_nhdsWithin_iff.2 ((eventually_mem_nhds_iff.2 hs).mono fun z hz hzx => ?_)
     exact hd.differentiableAt (inter_mem hz (isOpen_ne.mem_nhds hzx))
@@ -108,7 +112,7 @@ theorem differentiableOn_update_limUnder_of_bddAbove {f : ℂ → E} {s : Set �
 
 /-- *Removable singularity* theorem: if a function `f : ℂ → E` is complex differentiable on a
 punctured neighborhood of `c` and $`f(z) - f(c)=o((z-c)^{-1})`, then `f` has a limit at `c`. -/
-theorem tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO {f : ℂ → E} {c : ℂ}
+theorem tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isLittleO {f : ℂ → E} {c : ℂ}
     (hd : ∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z)
     (ho : (fun z => f z - f c) =o[𝓝[≠] c] fun z => (z - c)⁻¹) :
     Tendsto f (𝓝[≠] c) (𝓝 <| limUnder (𝓝[≠] c) f) := by
@@ -118,16 +122,24 @@ theorem tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO {f : �
   have H := differentiableOn_update_limUnder_of_isLittleO hd this ho
   exact continuousAt_update_same.1 (H.differentiableAt hd).continuousAt
 
+@[deprecated (since := "2026-12-19")]
+alias tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO :=
+  tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isLittleO
+
 /-- *Removable singularity* theorem: if a function `f : ℂ → E` is complex differentiable and
 bounded on a punctured neighborhood of `c`, then `f` has a limit at `c`. -/
-theorem tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under {f : ℂ → E} {c : ℂ}
+theorem tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isBoundedUnder {f : ℂ → E} {c : ℂ}
     (hd : ∀ᶠ z in 𝓝[≠] c, DifferentiableAt ℂ f z)
     (hb : IsBoundedUnder (· ≤ ·) (𝓝[≠] c) fun z => ‖f z - f c‖) :
     Tendsto f (𝓝[≠] c) (𝓝 <| limUnder (𝓝[≠] c) f) :=
-  tendsto_limUnder_of_differentiable_on_punctured_nhds_of_isLittleO hd hb.isLittleO_sub_self_inv
+  tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isLittleO hd hb.isLittleO_sub_self_inv
+
+@[deprecated (since := "2026-12-19")]
+alias tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under :=
+  tendsto_limUnder_of_eventually_nhdsNE_differentiableAt_of_isBoundedUnder
 
 /-- The Cauchy formula for the derivative of a holomorphic function. -/
-theorem two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiable {U : Set ℂ}
+theorem two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiableOn {U : Set ℂ}
     (hU : IsOpen U) {c w₀ : ℂ} {R : ℝ} {f : ℂ → E} (hc : closedBall c R ⊆ U)
     (hf : DifferentiableOn ℂ f U) (hw₀ : w₀ ∈ ball c R) :
     ((2 * π * I : ℂ)⁻¹ • ∮ z in C(c, R), ((z - w₀) ^ 2)⁻¹ • f z) = deriv f w₀ := by
@@ -153,5 +165,9 @@ theorem two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiable {U : 
   · refine circleIntegral.integral_congr (pos_of_mem_ball hw₀).le fun z hz => ?_
     simp only [dslope_of_ne, Metric.sphere_disjoint_ball.ne_of_mem hz hw₀, slope, ← smul_assoc, sq,
       mul_inv, Ne, not_false_iff, vsub_eq_sub, smul_eq_mul]
+
+@[deprecated (since := "2026-12-19")]
+alias two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiable :=
+  two_pi_I_inv_smul_circleIntegral_sub_sq_inv_smul_of_differentiableOn
 
 end Complex

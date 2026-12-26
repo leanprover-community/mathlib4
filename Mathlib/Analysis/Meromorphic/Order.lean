@@ -89,8 +89,8 @@ lemma meromorphicOrderAt_eq_top_iff :
 
 lemma eventuallyConst_nhdsNE_iff_meromorphicOrderAt_sub_eq_top :
     EventuallyConst f (𝓝[≠] x) ↔ ∃ c, meromorphicOrderAt (f · - c) x = ⊤ := by
-  simp only [eventuallyConst_iff_exists_eventuallyEq, meromorphicOrderAt_eq_top_iff,
-    sub_eq_zero, EventuallyEq]
+  simp [eventuallyConst_iff_exists_eventuallyEq, meromorphicOrderAt_eq_top_iff, EventuallyEq,
+    sub_eq_zero]
 
 /-- The order of a meromorphic function `f` at `z₀` equals an integer `n` iff `f` can locally be
 written as `f z = (z - z₀) ^ n • g z`, where `g` is analytic and does not vanish at `z₀`. -/
@@ -120,6 +120,14 @@ lemma meromorphicOrderAt_eq_int_iff {n : ℤ} (hf : MeromorphicAt f x) : meromor
         zpow_natCast]
     exact ⟨fun h ↦ ⟨g, hg_an, hg_ne, h ▸ hg_eq⟩,
       AnalyticAt.unique_eventuallyEq_zpow_smul_ne_zero ⟨g, hg_an, hg_ne, hg_eq⟩⟩
+
+/-- If `f` can be written as `(z - x) ^ n • g z` on a punctured neighborhood of `x`,
+where `g` is analytic and does not vanish at `x`, then `f` has order `n` at `x`. -/
+theorem meromorphicOrderAt_eq_int_of_eventuallyEq {n : ℤ} {g : 𝕜 → E} (hg : AnalyticAt 𝕜 g x)
+    (hg₀ : g x ≠ 0) (hfg : f =ᶠ[𝓝[≠] x] (· - x) ^ n • g) : meromorphicOrderAt f x = n := by
+  have hfm : MeromorphicAt f x := meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mpr <|
+    .inr ⟨n, g, hg, hg₀, hfg⟩
+  exact meromorphicOrderAt_eq_int_iff hfm |>.mpr ⟨g, hg, hg₀, hfg⟩
 
 /--
 The order of a meromorphic function `f` at `z₀` is finite iff `f` can locally be
@@ -172,23 +180,14 @@ at this point. See also the iff version `tendsto_cobounded_iff_meromorphicOrderA
 lemma tendsto_cobounded_of_meromorphicOrderAt_neg (ho : meromorphicOrderAt f x < 0) :
     Tendsto f (𝓝[≠] x) (Bornology.cobounded E) := by
   have hf : MeromorphicAt f x := meromorphicAt_of_meromorphicOrderAt_ne_zero ho.ne
-  simp only [← tendsto_norm_atTop_iff_cobounded]
   obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp ho.ne_top
   have m_neg : m < 0 := by simpa [← hm] using ho
   rcases (meromorphicOrderAt_eq_int_iff hf).1 hm.symm with ⟨g, g_an, gx, hg⟩
-  have A : Tendsto (fun z ↦ ‖(z - x) ^ m • g z‖) (𝓝[≠] x) atTop := by
-    simp only [norm_smul]
-    apply Filter.Tendsto.atTop_mul_pos (C := ‖g x‖) (by simp [gx]) _
-      g_an.continuousAt.continuousWithinAt.tendsto.norm
-    have : Tendsto (fun z ↦ z - x) (𝓝[≠] x) (𝓝[≠] 0) := by
-      refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-      · have : ContinuousWithinAt (fun z ↦ z - x) {x}ᶜ x := by fun_prop
-        simpa using this.tendsto
-      · filter_upwards [self_mem_nhdsWithin] with y hy
-        simpa [sub_eq_zero] using hy
-    exact (tendsto_norm_cobounded_atTop.comp (tendsto_zpow_nhdsNE_zero_cobounded m_neg)).comp this
-  apply A.congr'
-  filter_upwards [hg] with z hz using by simp [hz]
+  rw [tendsto_congr' hg]
+  have : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
+    ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop) (by simp [MapsTo, sub_eq_zero])
+  exact tendsto_zpow_nhdsNE_zero_cobounded m_neg |>.comp (by rwa [sub_self] at this)
+    |>.cobounded_smul_nhds g_an.continuousAt.continuousWithinAt gx
 
 /-- If the order of a meromorphic function is zero, then this function converges to a nonzero
 limit at this point. See also the iff version `tendsto_ne_zero_iff_meromorphicOrderAt_eq_zero`. -/
@@ -316,6 +315,11 @@ theorem AnalyticAt.meromorphicOrderAt_nonneg (hf : AnalyticAt 𝕜 f x) :
     0 ≤ meromorphicOrderAt f x := by
   simp [hf.meromorphicOrderAt_eq]
 
+/-- An analytic function has order zero at `x` iff it does not vanish at `x`. -/
+theorem AnalyticAt.meromorphicOrderAt_eq_zero_iff (hf : AnalyticAt 𝕜 f x) :
+    meromorphicOrderAt f x = 0 ↔ f x ≠ 0 := by
+  simp [hf.meromorphicOrderAt_eq, hf.analyticOrderAt_eq_zero]
+
 /-- A meromorphic function has non-negative order iff there exists an analytic extension. -/
 theorem MeromorphicAt.meromorphicOrderAt_nonneg_iff
     (hf : MeromorphicAt f x) :
@@ -329,38 +333,11 @@ theorem MeromorphicAt.meromorphicOrderAt_nonneg_iff
       exact (AnalyticAt.zpow_nonneg (by fun_prop) (by simpa [h₀] using nneg)).smul hg
   · simp [meromorphicOrderAt_congr hg₂, hg₁.meromorphicOrderAt_nonneg]
 
-/-- If a function is both meromorphic and continuous at a point, then it is analytic there. -/
-protected theorem MeromorphicAt.analyticAt {f : 𝕜 → E} {x : 𝕜}
-    (h : MeromorphicAt f x) (h' : ContinuousAt f x) :
-    AnalyticAt 𝕜 f x := by
-  cases ho : meromorphicOrderAt f x with
-  | top =>
-    /- If the order is infinite, then `f` vanishes on a pointed neighborhood of `x`. By continuity,
-    it also vanishes at `x`.-/
-    have : AnalyticAt 𝕜 (fun _ ↦ (0 : E)) x := analyticAt_const
-    apply this.congr
-    rw [← ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE continuousAt_const h']
-    filter_upwards [meromorphicOrderAt_eq_top_iff.1 ho] with y hy using by simp [hy]
-  | coe n =>
-    /- If the order is finite, then the order has to be nonnegative, as otherwise the norm of `f`
-    would tend to infinity at `x`. Then the local expression of `f` coming from its meromorphicity
-    shows that it coincides with an analytic function close to `x`, except maybe at `x`. By
-    continuity of `f`, the two functions also coincide at `x`. -/
-    rcases (meromorphicOrderAt_eq_int_iff h).1 ho with ⟨g, g_an, gx, hg⟩
-    have : 0 ≤ meromorphicOrderAt f x := by
-      apply (tendsto_nhds_iff_meromorphicOrderAt_nonneg h).1
-      exact ⟨f x, h'.continuousWithinAt.tendsto⟩
-    lift n to ℕ using by simpa [ho] using this
-    have A : ∀ᶠ (z : 𝕜) in 𝓝 x, (z - x) ^ n • g z = f z := by
-      apply (ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop) h').1
-      filter_upwards [hg] with z hz using by simpa using hz.symm
-    exact AnalyticAt.congr (by fun_prop) A
-
 lemma AnalyticAt.of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
     (h : 0 < meromorphicOrderAt f x) (hf : f x = 0) :
     AnalyticAt 𝕜 f x := by
   refine (meromorphicAt_of_meromorphicOrderAt_ne_zero h.ne').analyticAt ?_
-  rw [continuousAt_iff_punctured_nhds, hf]
+  rw [continuousAt_iff_nhdsNE, hf]
   exact tendsto_zero_of_meromorphicOrderAt_pos h
 
 /--
@@ -469,17 +446,11 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
     (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
     meromorphicOrderAt (∏ i ∈ s, f i) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
   classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty =>
-    rw [Finset.prod_empty, Finset.sum_empty, ← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  | insert a s ha hs =>
-    rw [Finset.sum_insert ha, Finset.prod_insert ha, meromorphicOrderAt_mul
-      (hf a (Finset.mem_insert_self a s))
-      (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))]
-    congr
-    rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
+    simp [Pi.one_def, meromorphicOrderAt_const]
+  | cons a s ha hs =>
+    simp_all [meromorphicOrderAt_mul _ (.prod _)]
 
 /--
 A finprod of functions that do not vanish locally does not vanish locally.
@@ -496,73 +467,37 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
 @[to_fun meromorphicOrderAt_fun_pow]
 theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℕ} :
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
-  induction n
-  case zero =>
-    simp only [pow_zero, CharP.cast_eq_zero, zero_mul]
-    rw [← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  case succ n hn =>
-    simp only [pow_add, pow_one, meromorphicOrderAt_mul (hf.pow n) hf, hn, Nat.cast_add,
-      Nat.cast_one]
-    cases meromorphicOrderAt f x
-    · aesop
-    · norm_cast
-      simp only [Nat.cast_add, Nat.cast_one]
-      ring
+  simpa using meromorphicOrderAt_prod fun (i : ℕ) (_ : i ∈ Finset.range n) ↦ hf
+
+/-- The order of the inverse is the negative of the order. -/
+@[to_fun (attr := simp) meromorphicOrderAt_fun_inv]
+theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
+    meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
+  by_cases hf : MeromorphicAt f x; swap
+  · simp [hf]
+  by_cases h₂f : meromorphicOrderAt f x = ⊤
+  · rw [h₂f]
+    rw [meromorphicOrderAt_eq_top_iff] at h₂f
+    simp only [WithTop.LinearOrderedAddCommGroup.neg_top]
+    rw [meromorphicOrderAt_eq_top_iff]
+    filter_upwards [h₂f] with z hz
+    simp [hz]
+  lift meromorphicOrderAt f x to ℤ using h₂f with a ha
+  rw [← WithTop.LinearOrderedAddCommGroup.coe_neg, meromorphicOrderAt_eq_int_iff hf.inv]
+  obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 ha.symm
+  use g⁻¹, h₁g.inv h₂g, inv_ne_zero h₂g
+  filter_upwards [h₃g] with z hz
+  simp [hz, smul_inv₀]
 
 /-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
 @[to_fun meromorphicOrderAt_fun_zpow]
 theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
-  -- Trivial case: n = 0
-  by_cases hn : n = 0
-  · simp only [hn, zpow_zero, WithTop.coe_zero, zero_mul]
-    rw [← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  -- Trivial case: f locally zero
-  by_cases h : meromorphicOrderAt f x = ⊤
-  · simp only [h, ne_eq, WithTop.coe_eq_zero, hn, not_false_eq_true, WithTop.mul_top]
-    rw [meromorphicOrderAt_eq_top_iff] at *
-    filter_upwards [h]
-    intro y hy
-    simp [hy, zero_zpow n hn]
-  -- General case
-  obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff hf).1 h
-  rw [← WithTop.coe_untop₀_of_ne_top h, ← WithTop.coe_mul,
-    meromorphicOrderAt_eq_int_iff (hf.zpow n)]
-  use g ^ n, h₁g.zpow h₂g
-  constructor
-  · simp_all
-  · filter_upwards [h₃g]
-    intro y hy
-    rw [Pi.pow_apply, hy, Algebra.smul_def, Algebra.smul_def, mul_zpow, ← map_zpow₀]
-    congr 1
-    rw [mul_comm, zpow_mul]
-
-/-- The order of the inverse is the negative of the order. -/
-@[to_fun meromorphicOrderAt_fun_inv]
-theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
-    meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
-  by_cases hf : MeromorphicAt f x; swap
-  · have : ¬ MeromorphicAt (f⁻¹) x := by
-      contrapose hf
-      simpa using hf.inv
-    simp [hf, this]
-  by_cases h₂f : meromorphicOrderAt f x = ⊤
-  · rw [h₂f, ← LinearOrderedAddCommGroupWithTop.neg_top, neg_neg]
-    rw [meromorphicOrderAt_eq_top_iff] at *
-    filter_upwards [h₂f]
-    simp
-  lift meromorphicOrderAt f x to ℤ using h₂f with a ha
-  apply (meromorphicOrderAt_eq_int_iff hf.inv).2
-  obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 ha.symm
-  use g⁻¹, h₁g.inv h₂g, inv_eq_zero.not.2 h₂g
-  rw [eventually_nhdsWithin_iff] at *
-  filter_upwards [h₃g]
-  intro _ h₁a h₂a
-  simp [h₁a h₂a, Algebra.smul_def, mul_comm]
+  cases n with
+  | ofNat n => simpa using meromorphicOrderAt_pow hf (n := n)
+  | negSucc n =>
+    rw [zpow_negSucc, meromorphicOrderAt_inv, meromorphicOrderAt_pow hf]
+    simp [Int.negSucc_eq, ← neg_mul]
 
 /--
 The order of a quotient is the difference of the orders.
@@ -600,14 +535,9 @@ theorem meromorphicOrderAt_add (hf₁ : MeromorphicAt f₁ x) (hf₂ : Meromorph
     min (meromorphicOrderAt f₁ x) (meromorphicOrderAt f₂ x) ≤ meromorphicOrderAt (f₁ + f₂) x := by
   -- Handle the trivial cases where one of the orders equals ⊤
   by_cases h₂f₁ : meromorphicOrderAt f₁ x = ⊤
-  · rw [h₂f₁, min_top_left, meromorphicOrderAt_congr]
-    filter_upwards [meromorphicOrderAt_eq_top_iff.1 h₂f₁]
-    simp
+  · simp [h₂f₁, meromorphicOrderAt_add_of_top_left]
   by_cases h₂f₂ : meromorphicOrderAt f₂ x = ⊤
-  · simp only [h₂f₂, le_top, inf_of_le_left]
-    rw [meromorphicOrderAt_congr]
-    filter_upwards [meromorphicOrderAt_eq_top_iff.1 h₂f₂]
-    simp
+  · simp [h₂f₂, meromorphicOrderAt_add_of_top_right]
   -- General case
   lift meromorphicOrderAt f₁ x to ℤ using h₂f₁ with n₁ hn₁
   lift meromorphicOrderAt f₂ x to ℤ using h₂f₂ with n₂ hn₂
@@ -710,48 +640,11 @@ variable {U : Set 𝕜}
 theorem isClopen_setOfPred_meromorphicOrderAt_eq_top (hf : MeromorphicOn f U) :
     IsClopen { u : U | meromorphicOrderAt f u = ⊤ } := by
   constructor
-  · rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-    intro z hz
-    rcases (hf z.val z.property).eventually_eq_zero_or_eventually_ne_zero with h | h
-    · -- Case: f is locally zero in a punctured neighborhood of z
-      rw [← meromorphicOrderAt_eq_top_iff] at h
-      tauto
-    · -- Case: f is locally nonzero in a punctured neighborhood of z
-      obtain ⟨t', h₁t', h₂t', h₃t'⟩ := eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 h)
-      use Subtype.val ⁻¹' t'
-      constructor
-      · intro w hw
-        push _ ∈ _
-        by_cases h₁w : w = z
-        · rwa [h₁w]
-        · rw [meromorphicOrderAt_eq_top_iff, not_eventually]
-          apply Filter.Eventually.frequently
-          rw [eventually_nhdsWithin_iff, eventually_nhds_iff]
-          use t' \ {z.val}, fun y h₁y h₂y ↦ h₁t' y h₁y.1 h₁y.2, h₂t'.sdiff isClosed_singleton, hw,
-            mem_singleton_iff.not.2 (Subtype.coe_ne_coe.mpr h₁w)
-      · exact ⟨isOpen_induced h₂t', h₃t'⟩
-  · apply isOpen_iff_forall_mem_open.mpr
-    intro z hz
-    conv =>
-      arg 1; intro; left; right; arg 1; intro
-      rw [meromorphicOrderAt_eq_top_iff, eventually_nhdsWithin_iff, eventually_nhds_iff]
-    simp only [mem_ofPred_eq] at hz
-    rw [meromorphicOrderAt_eq_top_iff, eventually_nhdsWithin_iff, eventually_nhds_iff] at hz
-    obtain ⟨t', h₁t', h₂t', h₃t'⟩ := hz
-    use Subtype.val ⁻¹' t'
-    simp only [mem_compl_iff, mem_singleton_iff, isOpen_induced h₂t', mem_preimage,
-      h₃t', and_self, and_true]
-    intro w hw
-    simp only [mem_ofPred_eq]
-    -- Trivial case: w = z
-    by_cases h₁w : w = z
-    · rw [h₁w]
-      tauto
-    -- Nontrivial case: w ≠ z
-    use t' \ {z.val}, fun y h₁y _ ↦ h₁t' y (mem_of_mem_sdiff h₁y) (mem_of_mem_inter_right h₁y)
-    constructor
-    · exact h₂t'.sdiff isClosed_singleton
-    · exact ⟨hw, mem_singleton_iff.not.1 (Subtype.coe_ne_coe.2 h₁w)⟩
+  · simp only [← isOpen_compl_iff, compl_ofPred,
+      meromorphicOrderAt_ne_top_iff_eventually_ne_zero (hf _ _), Subtype.property]
+    exact isOpen_setOfPred_eventually_nhdsNE_apply (by fun_prop)
+  · simp only [meromorphicOrderAt_eq_top_iff]
+    exact isOpen_setOfPred_eventually_nhdsNE_apply (by fun_prop)
 
 @[deprecated (since := "2026-07-09")]
 alias isClopen_setOf_meromorphicOrderAt_eq_top := isClopen_setOfPred_meromorphicOrderAt_eq_top
@@ -825,20 +718,6 @@ theorem mul_inv_eventuallyEq {f : 𝕜 → 𝕜'} (hf : MeromorphicOn f U) (hU :
   refine mem_inf_of_left <| meromorphicOrderAt_eq_top_iff.mp ?_
   exact hf.meromorphicOrderAt_eq_top_of_isPreconnected hU hx hy h0
 
-/-- If a function is meromorphic on a set `U`, then for each point in `U`, it is analytic at nearby
-points in `U`. When the target space is complete, this can be strengthened to analyticity at all
-nearby points, see `MeromorphicAt.eventually_analyticAt`. -/
-theorem eventually_analyticAt (h : MeromorphicOn f U) (hx : x ∈ U) :
-    ∀ᶠ y in 𝓝[U \ {x}] x, AnalyticAt 𝕜 f y := by
-  /- At neighboring points in `U`, the function `f` is both meromorphic (by meromorphicity on `U`)
-  and continuous (thanks to the formula for a meromorphic function around the point `x`), so it is
-  analytic. -/
-  have : ∀ᶠ y in 𝓝[U \ {x}] x, ContinuousAt f y := by
-    have : U \ {x} ⊆ {x}ᶜ := by simp
-    exact nhdsWithin_mono _ this (h x hx).eventually_continuousAt
-  filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
-  exact (h y h'y.1).analyticAt hy
-
 theorem eventually_analyticAt_or_mem_compl (h : MeromorphicOn f U) (hx : x ∈ U) :
     ∀ᶠ y in 𝓝[≠] x, AnalyticAt 𝕜 f y ∨ y ∈ Uᶜ := by
   have : {x}ᶜ = (U \ {x}) ∪ Uᶜ := by aesop (add simp Classical.em)
@@ -850,13 +729,8 @@ theorem eventually_analyticAt_or_mem_compl (h : MeromorphicOn f U) (hx : x ∈ U
 
 /-- Meromorphic functions on `U` are analytic on `U`, outside of a discrete subset. -/
 theorem analyticAt_mem_codiscreteWithin (hf : MeromorphicOn f U) :
-    { x | AnalyticAt 𝕜 f x } ∈ Filter.codiscreteWithin U := by
-  rw [mem_codiscreteWithin]
-  intro x hx
-  rw [Filter.disjoint_principal_right, ← Filter.eventually_mem_set]
-  filter_upwards [hf.eventually_analyticAt_or_mem_compl hx] with y hy
-  simp
-  tauto
+    { x | AnalyticAt 𝕜 f x } ∈ Filter.codiscreteWithin U :=
+  eventually_codiscreteWithin_analyticAt hf
 
 /-- The set where a meromorphic function has zero or infinite
 order is codiscrete within its domain of meromorphicity. -/

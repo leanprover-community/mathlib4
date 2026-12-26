@@ -72,13 +72,49 @@ lemma divisor_apply {f : 𝕜 → E} (hf : MeromorphicOn f U) (hz : z ∈ U) :
 
 /-- The divisor of a function `f` evaluates to zero if `f` is not meromorphic. -/
 @[simp] theorem divisor_eq_zero_of_not_meromorphicOn {f : 𝕜 → E} (hf : ¬ MeromorphicOn f U) :
-    divisor f U z = 0 := by
+    divisor f U = 0 := by
   unfold divisor
   aesop
 
-lemma AnalyticOnNhd.divisor_apply {f : 𝕜 → E} (hf : AnalyticOnNhd 𝕜 f U) (hz : z ∈ U) :
-    divisor f U z = ((analyticOrderAt f z).map (↑)).untop₀ := by
-  rw [hf.meromorphicOn.divisor_apply hz, (hf z hz).meromorphicOrderAt_eq]
+protected lemma _root_.AnalyticAt.divisor_apply {f : 𝕜 → E} (hfU : MeromorphicOn f U)
+    (hz : z ∈ U) (hfz : AnalyticAt 𝕜 f z) :
+    divisor f U z = analyticOrderNatAt f z := by
+  rw [hfU.divisor_apply hz, hfz.meromorphicOrderAt_eq, analyticOrderNatAt]
+  cases analyticOrderAt f z <;> simp
+
+theorem _root_.AnalyticAt.divisor_eq_zero {f : 𝕜 → E} (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0) :
+    divisor f U z = 0 := by
+  rcases em (MeromorphicOn f U ∧ z ∈ U) with ⟨hfm, hzU⟩ | h
+  · simp [hf.divisor_apply hfm hzU, analyticOrderNatAt_eq_zero, hf₀]
+  · simp [divisor_def, h]
+
+theorem divisor_nonneg_of_mem_imp_analyticAt {f : 𝕜 → E} (h : z ∈ U → AnalyticAt 𝕜 f z) :
+    0 ≤ divisor f U z := by
+  by_cases H : MeromorphicOn f U ∧ z ∈ U
+  · simp [(h H.2).divisor_apply H.1 H.2]
+  · simp [divisor_def, H]
+
+protected lemma _root_.AnalyticAt.divisor_nonneg {f : 𝕜 → E} (hf : AnalyticAt 𝕜 f z) :
+    0 ≤ divisor f U z :=
+  divisor_nonneg_of_mem_imp_analyticAt fun _ ↦ hf
+
+lemma _root_.AnalyticOnNhd.divisor_apply {f : 𝕜 → E} (hf : AnalyticOnNhd 𝕜 f U) (hz : z ∈ U) :
+    divisor f U z = analyticOrderNatAt f z :=
+  (hf z hz).divisor_apply hf.meromorphicOn hz
+
+@[deprecated (since := "2026-12-25")]
+alias AnalyticOnNhd.divisor_apply := _root_.AnalyticOnNhd.divisor_apply
+
+/-- For a function analytic on a neighborhood of `U`,
+the sum of its orders of vanishing over `U` is equal to the sum of the values of its divisor. -/
+theorem _root_.AnalyticOnNhd.finsum_mem_analyticOrderNatAt_eq_finsum_divisor {f : 𝕜 → E}
+    (hf : AnalyticOnNhd 𝕜 f U) :
+    ∑ᶠ z ∈ U, (analyticOrderNatAt f z : ℤ) = ∑ᶠ z, divisor f U z := by
+  classical
+  refine finsum_congr fun z ↦ ?_
+  by_cases hzU : z ∈ U
+  · simp [hzU, hf.divisor_apply hzU]
+  · simp [hzU]
 
 /-!
 ## Support Properties
@@ -435,12 +471,10 @@ lemma divisor_sub_const_of_ne {U : Set 𝕜} {z₀ x : 𝕜} (hx : x ≠ z₀) :
       ⟨(· - z₀), analyticAt_id.fun_sub analyticAt_const, by simp [sub_ne_zero_of_ne hx]⟩
   · exact Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ hu
 
-open WithTop in
 /-- The divisor of the function `z ↦ z - z₀` at `z₀` is `1`. -/
 lemma divisor_sub_const_self {z₀ : 𝕜} {U : Set 𝕜} (h : z₀ ∈ U) : divisor (· - z₀) U z₀ = 1 := by
-  rw [divisor_apply (show MeromorphicOn (· - z₀) U by fun_prop) h, ← untop₀_coe 1]
-  congr
-  exact (meromorphicOrderAt_eq_int_iff (by fun_prop)).mpr ⟨fun _ ↦ 1, analyticAt_const, by simp⟩
+  rw [divisor_apply (by fun_prop) h]
+  simp
 
 open scoped Pointwise
 

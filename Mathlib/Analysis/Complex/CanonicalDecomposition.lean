@@ -350,7 +350,7 @@ theorem _root_.MeromorphicOn.exists_canonicalDecomp
   let g := toMeromorphicNFOn φ (closedBall 0 R)
   have h₃g : divisor g (ball 0 R) = 0 := by
     rw [divisor_congr_codiscreteWithin
-        ((toMeromorphicNFOn_eqOn_codiscrete hφ).symm.filter_mono
+        ((toMeromorphicNFOn_eventuallyEq_codiscreteWithin hφ).filter_mono
         (codiscreteWithin_mono ball_subset_closedBall)) isOpen_ball,
       divisor_smul _ (fun x hx ↦ h₁f x (ball_subset_closedBall hx))
         (fun z _ ↦ canonicalDecomposition_aux₃ hR)
@@ -393,7 +393,7 @@ theorem _root_.MeromorphicOn.exists_canonicalDecomp
         by_contra h
         simp_all
       · rw [finprod_eq_prod_of_mulSupport_subset_of_finite _ (by aesop) η₀]
-        filter_upwards [toMeromorphicNFOn_eqOn_codiscrete hφ] using by simp_all [g]
+        filter_upwards [toMeromorphicNFOn_eventuallyEq_codiscreteWithin hφ] using by simp_all [g]
   }
 
 /--
@@ -507,11 +507,11 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
         apply subsingleton_singleton.mem_codiscreteWithin
     }
   obtain ⟨g, D⟩ := h₁f.exists_canonicalDecomp h₂f
-  have h₄g : ∀ (u : closedBall (0 : ℂ) R), meromorphicOrderAt g u ≠ ⊤ := by
-    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall
+  have h₄g : ∀ u ∈ closedBall (0 : ℂ) R, meromorphicOrderAt g u ≠ ⊤ := by
+    rw [← D.meromorphicNFOn.meromorphicOn.exists_meromorphicOrderAt_ne_top_iff_forall_mem
       (Metric.isConnected_closedBall hR.le)]
     have s₁ : (0 : ℂ) ∈ closedBall 0 R := by simp [hR.le]
-    use ⟨0, s₁⟩
+    use 0, s₁
     simp [(D.meromorphicNFOn s₁).meromorphicOrderAt_eq_zero_iff.2 (D.ne_zero 0 (by simp [hR]))]
   obtain ⟨h, h₁h, h₂h, h₃h⟩ := D.meromorphicNFOn.meromorphicOn.extract_zeros_poles h₄g <|
     (divisor g (closedBall 0 R)).finiteSupport <| isCompact_closedBall 0 R
@@ -519,7 +519,7 @@ theorem _root_.MeromorphicOn.exists_ecanonicalDecomp (h₁f : MeromorphicOn f (c
   exact {
     meromorphicOn := h₁f
     analyticOnNhd := h₁h
-    ne_zero := (h₂h ⟨·, ·⟩)
+    ne_zero := h₂h
     eventuallyEq := by
       filter_upwards [D.eventuallyEq, h₃h] with a h₁a h₂a
       rw [(funext fun _ ↦ (D.divisor_eq_divisor hR).symm :
