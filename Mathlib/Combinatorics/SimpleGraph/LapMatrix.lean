@@ -269,7 +269,7 @@ lemma linearIndependent_lapMatrixKerBasisAux :
 alias linearIndependent_lapMatrix_ker_basis_aux := linearIndependent_lapMatrixKerBasisAux
 
 lemma top_le_span_range_lapMatrixKerBasisAux :
-    ⊤ ≤ Submodule.span ℝ (Set.range (lapMatrix_ker_basis_aux G)) := by
+    ⊤ ≤ Submodule.span ℝ (Set.range (lapMatrixKerBasisAux G)) := by
   intro x _
   rw [Submodule.mem_span_range_iff_exists_fun]
   use Quot.lift x.val (by rw [← lapMatrix_mulVec_eq_zero_iff_forall_reachable,
