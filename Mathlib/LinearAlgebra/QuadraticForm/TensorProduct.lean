@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 
 import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The quadratic form on a tensor product
 

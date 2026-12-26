@@ -16,9 +16,6 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 import Mathlib.MeasureTheory.Group.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fourier analysis on the additive circle
 
@@ -272,7 +269,7 @@ theorem span_fourierLp_closure_eq_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p 
   rw [map_span]
   unfold fourierLp
   rw [range_comp']
-  simp only [ContinuousLinearMap.coe_coe]
+  simp
 
 /-- The monomials `fourier n` are an orthonormal set with respect to normalised Haar measure. -/
 theorem orthonormal_fourier : Orthonormal ℂ (@fourierLp T _ 2 _) := by
@@ -284,6 +281,7 @@ theorem orthonormal_fourier : Orthonormal ℂ (@fourierLp T _ 2 _) := by
   · simp [h]
   have hij : j + -i ≠ 0 :=
     sub_ne_zero.mpr (Ne.symm h)
+  -- faster than `exact`
   convert
     integral_eq_zero_of_add_right_eq_neg (μ := haarAddCircle)
       (fourier_add_half_inv_index hij hT.elim)
@@ -508,7 +506,7 @@ theorem hasSum_fourier_series_of_summable (h : Summable (fourierCoeff f)) :
 converges everywhere pointwise to `f`. -/
 theorem hasSum_fourier_series_apply_of_summable (h : Summable (fourierCoeff f))
     (x : AddCircle T) : HasSum (fun i => fourierCoeff f i • fourier i x) (f x) := by
-  convert! (ContinuousMap.evalCLM ℂ x).hasSum (hasSum_fourier_series_of_summable h)
+  exact (ContinuousMap.evalCLM ℂ x).hasSum (hasSum_fourier_series_of_summable h)
 
 end Convergence
 

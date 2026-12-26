@@ -5,37 +5,40 @@ Authors: Ambrose Tang
 -/
 module
 
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.LinearAlgebra.Matrix.Cartan.AddLeaf
 public import Mathlib.LinearAlgebra.Matrix.Cartan.DynkinType
 
 import Mathlib.LinearAlgebra.Matrix.Cartan.Bonds
 import Mathlib.Logic.Equiv.Fin.Rotate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classification of finite Cartan matrices
 
-The file contains a partial proof of the classification of Cartan matrices of finite type.
+We prove that every nonempty indecomposable finite Cartan matrix is, after relabelling its indices,
+one of `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂`.
 
-## Main results
+The proof is by induction on the number of indices. An indecomposable finite Cartan matrix `M`
+with at least two indices has an index `v` joined to exactly one other index `u`, and removing `v`
+leaves an indecomposable finite Cartan matrix. By induction this is a relabelling of the Cartan
+matrix `N` of some Dynkin type, so `M` is a relabelling of `addLeaf N u a b` with `a ≠ 0`. It
+remains to check, for each `N`, which leaves can be attached.
 
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_A`: if `addLeaf (A n) u a b` is a finite Cartan
-  matrix, it is one of `Aₙ₊₁, Bₙ₊₁, Cₙ₊₁, Dₙ₊₁, E₆, E₇, E₈, G₂` after relabelling.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_B`: if `addLeaf (B n) u a b` is a finite Cartan
-  matrix, it is one of `Bₙ₊₁, C₃, F₄` after relabelling.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_C`: if `addLeaf (C n) u a b` is a finite Cartan
-  matrix, it is one of `Cₙ₊₁, B₃, F₄` after relabelling.
-* `Matrix.IsFiniteCartan.hasDynkinType_addLeaf_D`: if `addLeaf (D n) u a b` is a finite Cartan
-  matrix, it is one of `Dₙ₊₁, E₆, E₇, E₈` after relabelling.
-* `Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄`,
-  `Matrix.IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_G₂`: no leaf can be attached to `F₄` or
-  `G₂`.
+## Main definitions / results
 
-## TODO
+* `Matrix.dynkinGraph`: the Dynkin diagram of a matrix, as a simple graph.
+* `Matrix.IsGeneralizedCartan.isIndecomposable_iff_connected`: a generalized Cartan matrix is
+  indecomposable if and only if its Dynkin diagram is connected.
+* `Matrix.hasDynkinType_iff`: the classification.
 
-Complete the classification.
+## Implementation notes
+
+Humphreys first restricts the shape of the whole Dynkin diagram (a tree with at most one branch
+point or multiple bond) and then determines the lengths of its chains using arithmetic, specifically
+the ADE inequality `Rat.one_lt_one_div_add_one_div_add_one_div_iff`. In contrast, we only ever
+attach one leaf to a matrix already known to have Dynkin type, so most configurations that must be
+excluded have fixed size (for example the affine diagrams `E₆⁽¹⁾, E₇⁽¹⁾, E₈⁽¹⁾`) and are dispatched
+by explicit test vectors checked by `decide`.
 
 ## References
 
@@ -65,7 +68,7 @@ private lemma IsFiniteCartan.eq_zero_of_addLeaf_A_mulVec_eq_zero
   simp [A, Fin.ext_iff]
   lia
 
-theorem IsFiniteCartan.hasDynkinType_addLeaf_A
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_A
     (h : (addLeaf (A n) u a b).IsFiniteCartan) (ha : a ≠ 0) :
     (addLeaf (A n) u a b).HasDynkinType := by
   -- by reversing the path we may assume `n - 1 - u ≤ u`
@@ -142,7 +145,7 @@ private lemma IsFiniteCartan.mul_add_sum_add_sum_lt_four (f : Fin (m + 1) ↪ Fi
   · simpa [g, N] using Finset.sum_le_sum fun j _ ↦ hle (g j) 0
   · simpa [g, N] using Finset.sum_le_sum fun j _ ↦ hle (g j) (.last m)
 
-theorem IsFiniteCartan.hasDynkinType_addLeaf_B
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_B
     (h : (addLeaf (B n) u a b).IsFiniteCartan) (ha : a ≠ 0) (hn : 2 ≤ n) :
     (addLeaf (B n) u a b).HasDynkinType := by
   have hab := h.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul ha
@@ -189,7 +192,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_B
       simp [B, Fin.ext_iff] at this
       lia
 
-theorem IsFiniteCartan.hasDynkinType_addLeaf_C
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_C
     (h : (addLeaf (C n) u a b).IsFiniteCartan) (ha : a ≠ 0) (hn : 2 ≤ n) :
     (addLeaf (C n) u a b).HasDynkinType := by
   rw [← HasDynkinType.transpose_iff, addLeaf_transpose, C_transpose]
@@ -197,7 +200,7 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_C
   exact h.hasDynkinType_addLeaf_B
     (by simpa using (h.zero_comm u.castSucc (Fin.last n)).not.mpr (by simpa using ha)) hn
 
-theorem IsFiniteCartan.hasDynkinType_addLeaf_D
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_D
     (h : (addLeaf (D n) u a b).IsFiniteCartan) (ha : a ≠ 0) (hn : 4 ≤ n) :
     (addLeaf (D n) u a b).HasDynkinType := by
   -- by swapping `0` and `1` we may assume `u ≠ 1`
@@ -214,9 +217,9 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D
   · obtain ⟨rfl, rfl⟩ | hab := hab
     · obtain rfl | rfl | rfl | rfl | hn : n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ 8 ≤ n := by lia
       · obtain rfl : u = 0 := Fin.ext hu₀
-        exact ⟨.D 5, Equiv.swap 0 3, by decide⟩
+        exact ⟨.D 5, c[0, 3], by decide⟩
       · obtain rfl : u = 0 := Fin.ext hu₀
-        exact ⟨.E₆, (Equiv.swap 0 4).trans (Equiv.swap 2 3), by decide⟩
+        exact ⟨.E₆, c[0, 4].trans c[2, 3], by decide⟩
       · obtain rfl : u = 0 := Fin.ext hu₀
         exact ⟨.E₇, c[0, 2, 3, 4, 5, 6], by decide⟩
       · obtain rfl : u = 0 := Fin.ext hu₀
@@ -259,7 +262,64 @@ theorem IsFiniteCartan.hasDynkinType_addLeaf_D
       simp [f, D, Fin.ext_iff, hn₂] at this
       grind
 
-theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄ {k : Fin 4}
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_E₆ {u : Fin 6}
+    (h : (addLeaf (E 6) u a b).IsFiniteCartan) (ha : a ≠ 0) :
+    (addLeaf (E 6) u a b).HasDynkinType := by
+  have hab := h.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul ha
+  fin_cases u
+  · obtain ⟨rfl, rfl⟩ | hab := hab
+    -- `E₇`
+    · exact ⟨.E₇, c[0, 5].trans c[2, 4], by decide⟩
+    -- the path `0, 2, 3` is joined to the leaf by a multiple bond, and to `1` and `4`
+    · have := h.mul_add_sum_add_sum_lt_four ⟨![0, 2, 3], by decide⟩ (by decide)
+        (s := ∅) (t := {1, 4}) (by decide) (by decide)
+      replace this : a * b + 2 < 4 := by simpa [E] using this
+      lia
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![1, 2, 2, 3, 2, 1]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![1, 1, 2, 2, 1, 0]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![1, 1, 2, 3, 2, 1]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![0, 1, 1, 2, 2, 1]).1 ha
+  · obtain ⟨rfl, rfl⟩ | hab := hab
+    -- `E₇`
+    · exact ⟨.E₇, .refl _, by decide⟩
+    -- the path `5, 4, 3` is joined to the leaf by a multiple bond, and to `1` and `2`
+    · have := h.mul_add_sum_add_sum_lt_four ⟨![5, 4, 3], by decide⟩ (by decide)
+        (s := ∅) (t := {1, 2}) (by decide) (by decide)
+      replace this : a * b + 2 < 4 := by simpa [E] using this
+      lia
+
+private theorem IsFiniteCartan.hasDynkinType_addLeaf_E₇ {u : Fin 7}
+    (h : (addLeaf (E 7) u a b).IsFiniteCartan) (ha : a ≠ 0) :
+    (addLeaf (E 7) u a b).HasDynkinType := by
+  fin_cases u
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 2, 3, 4, 3, 2, 1]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![1, 2, 2, 3, 2, 1, 0]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![1, 2, 3, 4, 3, 2, 1]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![4, 6, 8, 12, 9, 6, 3]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![0, 1, 1, 2, 2, 1, 0]).1 ha
+  · exact absurd (h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 3, 4, 6, 5, 4, 2]).1 ha
+  · obtain ⟨rfl, rfl⟩ | hab := h.addLeaf_eq_neg_one_and_eq_neg_one_or_two_le_mul ha
+    -- `E₈`
+    · exact ⟨.E₈, .refl _, by decide⟩
+    -- the path `6, 5, 4, 3` is joined to the leaf by a multiple bond, and to `1` and `2`
+    · have := h.mul_add_sum_add_sum_lt_four ⟨![6, 5, 4, 3], by decide⟩ (by decide)
+        (s := ∅) (t := {1, 2}) (by decide) (by decide)
+      replace this : a * b + 2 < 4 := by simpa [E] using this
+      lia
+
+private theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_E₈ {k : Fin 8}
+    (h : (addLeaf (E 8) k a b).IsFiniteCartan) : a = 0 ∧ b = 0 := by
+  fin_cases k
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![4, 5, 7, 10, 8, 6, 4, 2]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![5, 8, 10, 15, 12, 9, 6, 3]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![3, 5, 7, 10, 8, 6, 4, 2]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![5, 7, 10, 15, 12, 9, 6, 3]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![8, 12, 16, 24, 20, 15, 10, 5]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![6, 9, 12, 18, 15, 12, 8, 4]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 3, 4, 6, 5, 4, 3, 1]
+  · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 3, 4, 6, 5, 4, 3, 2]
+
+private theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄ {k : Fin 4}
     (h : (addLeaf F₄ k a b).IsFiniteCartan) : a = 0 ∧ b = 0 := by
   fin_cases k
   · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 3, 2, 1]
@@ -267,10 +327,102 @@ theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_F₄ {k : Fin 4}
   · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![0, 2, 2, 1]
   · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 4, 3, 2]
 
-theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_G₂ {k : Fin 2}
+private theorem IsFiniteCartan.eq_zero_and_eq_zero_of_addLeaf_G₂ {k : Fin 2}
     (h : (addLeaf G₂ k a b).IsFiniteCartan) : a = 0 ∧ b = 0 := by
   fin_cases k
   · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![2, 1]
   · exact h.eq_zero_and_eq_zero_of_addLeaf_of_mulVec_le ![3, 2]
+
+private theorem IsFiniteCartan.hasDynkinType_addLeaf {t : DynkinType} {u : Fin t.rank}
+    (h : (addLeaf t.cartanMatrix u a b).IsFiniteCartan) (ha : a ≠ 0) :
+    (addLeaf t.cartanMatrix u a b).HasDynkinType := by
+  cases t with
+  | A => exact h.hasDynkinType_addLeaf_A ha
+  | B _ hn => exact h.hasDynkinType_addLeaf_B ha hn
+  | C _ hn => exact h.hasDynkinType_addLeaf_C ha (Nat.le_of_succ_le hn)
+  | D _ hn => exact h.hasDynkinType_addLeaf_D ha hn
+  | E₆ => exact h.hasDynkinType_addLeaf_E₆ ha
+  | E₇ => exact h.hasDynkinType_addLeaf_E₇ ha
+  | E₈ => exact absurd h.eq_zero_and_eq_zero_of_addLeaf_E₈.1 ha
+  | F₄ => exact absurd h.eq_zero_and_eq_zero_of_addLeaf_F₄.1 ha
+  | G₂ => exact absurd h.eq_zero_and_eq_zero_of_addLeaf_G₂.1 ha
+
+/-! ### The Dynkin diagram -/
+
+section DynkinGraph
+
+variable {ι κ : Type*}
+
+/-- The Dynkin diagram of `M`, without multiplicities: distinct indices `i` and `j` are adjacent if
+`M i j ≠ 0` or `M j i ≠ 0`. -/
+def dynkinGraph (M : Matrix ι ι ℤ) : SimpleGraph ι := .fromRel fun i j ↦ M i j ≠ 0
+
+@[simp] lemma dynkinGraph_adj {M : Matrix ι ι ℤ} {i j : ι} :
+    M.dynkinGraph.Adj i j ↔ i ≠ j ∧ (M i j ≠ 0 ∨ M j i ≠ 0) := .rfl
+
+instance [DecidableEq ι] {M : Matrix ι ι ℤ} : DecidableRel M.dynkinGraph.Adj :=
+  fun _ _ ↦ decidable_of_iff' _ dynkinGraph_adj
+
+lemma dynkinGraph_submatrix {M : Matrix ι ι ℤ} {f : κ → ι} (hf : Function.Injective f) :
+    (M.submatrix f f).dynkinGraph = M.dynkinGraph.comap f := by
+  ext i j
+  simp [hf.ne_iff]
+
+variable {M : Matrix ι ι ℤ} (hM : M.IsGeneralizedCartan)
+include hM
+
+lemma IsGeneralizedCartan.dynkinGraph_adj {i j : ι} :
+    M.dynkinGraph.Adj i j ↔ i ≠ j ∧ M i j ≠ 0 := by
+  simp [hM.zero_comm j i]
+
+/-- A generalized Cartan matrix is indecomposable if and only if its Dynkin diagram is
+connected. -/
+lemma IsGeneralizedCartan.isIndecomposable_iff_connected [Finite ι] [Nonempty ι] :
+    M.IsIndecomposable ↔ M.dynkinGraph.Connected := by
+  have : Std.Symm fun i j ↦ M i j ≠ 0 := ⟨fun i j ↦ (hM.zero_comm i j).not.mp⟩
+  rw [isIndecomposable_iff_reflTransGen, SimpleGraph.connected_iff, and_iff_left ‹_›,
+    SimpleGraph.Preconnected, dynkinGraph, SimpleGraph.reachable_fromRel_eq_reflTransGen]
+
+end DynkinGraph
+
+theorem IsFiniteCartan.hasDynkinType {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {M : Matrix ι ι ℤ} (hM : M.IsFiniteCartan) (hM' : M.IsIndecomposable) : M.HasDynkinType := by
+  induction hcard : Fintype.card ι using Nat.strong_induction_on generalizing ι with | ind n ih
+  obtain hι | hι := subsingleton_or_nontrivial ι
+  -- a single index is `A₁`
+  · have : Unique ι := uniqueOfSubsingleton (Classical.arbitrary ι)
+    refine ⟨.A 1, Equiv.ofUnique ι (Fin 1), funext₂ fun i j ↦ ?_⟩
+    simp [DynkinType.cartanMatrix, DynkinType.rank, A, Subsingleton.elim i j, hM.diag]
+  -- removing an index `v` joined only to `u` leaves the Dynkin diagram connected
+  obtain ⟨v, u, hvu, hvu', hleaf⟩ := hM.exists_ne_and_apply_ne_zero_and hM'
+  have hv := (hM.isIndecomposable_iff_connected.mp hM').induce_compl_singleton_of_degree_eq_one
+    (v := v) <| by
+      simp only [SimpleGraph.degree_eq_one_iff_existsUnique_adj, hM.dynkinGraph_adj]
+      exact ⟨u, ⟨hvu, hvu'⟩, fun w hw ↦ hleaf w hw.1.symm hw.2⟩
+  -- so by induction what is left has Dynkin type
+  have : Nonempty {i // i ≠ v} := ⟨⟨u, hvu.symm⟩⟩
+  have hM'' := hM.submatrix (Subtype.val_injective (p := (· ≠ v)))
+  obtain ⟨t, e, he⟩ := ih _ ((Fintype.card_subtype_lt (x := v) (by simp)).trans_eq hcard) hM''
+    (hM''.isIndecomposable_iff_connected.mpr <| by
+      rwa [dynkinGraph_submatrix Subtype.val_injective]) rfl
+  -- and `M` is a relabelling of the Cartan matrix of `t` with a leaf attached
+  let σ := finSuccEquivLast.trans (e.symm.optionCongr.trans (Equiv.optionSubtypeNe v))
+  have hσ : M.submatrix σ σ = addLeaf t.cartanMatrix (e ⟨u, hvu.symm⟩) (M u v) (M v u) := by
+    rw [show t.cartanMatrix = (M.submatrix (↑) (↑)).submatrix e.symm e.symm by simp [he]]
+    ext i j
+    induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
+      simp [σ, hM.diag, -Equiv.optionCongr_symm] <;> grind [hM.zero_comm, Equiv.symm_apply_eq]
+  have h := hM.submatrix σ.injective
+  rw [hσ] at h
+  rw [← HasDynkinType.submatrix_iff σ, hσ]
+  exact h.hasDynkinType_addLeaf ((hM.zero_comm u v).not.mpr hvu')
+
+/-- **Classification of Cartan matrices of finite-type.** The indecomposable Cartan matrices of
+finite type are exactly `Aₙ, Bₙ, Cₙ, Dₙ, E₆, E₇, E₈, F₄, G₂` up to relabelling. -/
+theorem hasDynkinType_iff {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι] {M : Matrix ι ι ℤ} :
+    M.HasDynkinType ↔ M.IsFiniteCartan ∧ M.IsIndecomposable := by
+  refine ⟨?_, fun ⟨h, h'⟩ ↦ h.hasDynkinType h'⟩
+  rintro ⟨t, e, rfl⟩
+  simpa using ⟨t.isFiniteCartan_cartanMatrix, t.isIndecomposable_cartanMatrix⟩
 
 end Matrix

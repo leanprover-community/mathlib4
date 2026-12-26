@@ -15,9 +15,6 @@ import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fin.Tuple.Finset
 import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Schwartz-Zippel lemma
 
@@ -156,7 +153,7 @@ lemma schwartz_zippel_sup_sum :
         calc
           #{x₀ ∈ S 0 | eval (cons x₀ xₜ) p = 0} ≤ #pₓ.roots.toFinset := by
             gcongr
-            simp +contextual [subset_iff, eval_eq_eval_mv_eval', pₓ, hpₓ₀, p']
+            simp +contextual [subset_iff, eval_eq_eval_mv_eval, pₓ, hpₓ₀, p']
           _ ≤ Multiset.card pₓ.roots := pₓ.roots.toFinset_card_le
           _ ≤ pₓ.natDegree := pₓ.card_roots'
           _ = k := hpₓdeg

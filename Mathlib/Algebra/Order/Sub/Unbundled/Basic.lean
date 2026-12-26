@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Algebra.Order.Sub.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about subtraction in an unbundled canonically ordered monoids
 -/

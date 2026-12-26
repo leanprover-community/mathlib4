@@ -16,9 +16,6 @@ public import Mathlib.SetTheory.Cardinal.NatCard
 
 import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition and basic properties of Galois categories
 

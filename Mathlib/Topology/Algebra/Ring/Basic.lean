@@ -15,9 +15,6 @@ public import Mathlib.Topology.Algebra.Group.Subgroup
 
 import Mathlib.Topology.Algebra.Group.Neighborhood
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological (semi)rings
 

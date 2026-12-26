@@ -10,9 +10,6 @@ public import Mathlib.Init
 
 meta import Lean.Compiler.IR.CompilerM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Setup for the `polynomial` tactic
 

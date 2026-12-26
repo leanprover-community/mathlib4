@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fundamental domain of a group action
 
@@ -318,9 +315,9 @@ protected theorem measure_eq (hs : IsFundamentalDomain G s μ) (ht : IsFundament
   simpa only [setLIntegral_one] using hs.setLIntegral_eq ht (fun _ => 1) fun _ _ => rfl
 
 @[to_additive]
-protected theorem aestronglyMeasurable_on_iff {β : Type*} [TopologicalSpace β]
-    [PseudoMetrizableSpace β] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
-    {f : α → β} (hf : ∀ (g : G) (x), f (g • x) = f x) :
+protected theorem aestronglyMeasurable_on_iff {X : Type*} [TopologicalSpace X]
+    [PseudoMetrizableSpace X] (hs : IsFundamentalDomain G s μ) (ht : IsFundamentalDomain G t μ)
+    {f : α → X} (hf : ∀ (g : G) (x), f (g • x) = f x) :
     AEStronglyMeasurable f (μ.restrict s) ↔ AEStronglyMeasurable f (μ.restrict t) :=
   calc
     AEStronglyMeasurable f (μ.restrict s) ↔
@@ -442,7 +439,7 @@ theorem exists_ne_one_smul_eq (hs : IsFundamentalDomain G s μ) (htm : NullMeasu
   dsimp [Function.onFun]
   refine (Disjoint.inf_left _ ?_).inf_right _
   rw [Set.disjoint_left]
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy : g₂ • y = g₁ • x⟩
   refine ht x hx y hy (g₂⁻¹ * g₁) (mt inv_mul_eq_one.1 hne.symm) ?_
   rw [mul_smul, ← hxy, inv_smul_smul]
 
@@ -545,7 +542,7 @@ theorem fundamentalInterior_smul [Group H] [MulAction H α] [SMulCommClass H G �
 theorem pairwise_disjoint_fundamentalInterior :
     Pairwise (Disjoint on fun g : G => g • fundamentalInterior G s) := by
   refine fun a b hab => disjoint_left.2 ?_
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
+  rintro - ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   rw [mem_fundamentalInterior] at hx hy
   refine hx.2 (a⁻¹ * b) ?_ ?_
   · rwa [Ne, inv_mul_eq_iff_eq_mul, mul_one, eq_comm]
@@ -843,7 +840,7 @@ lemma QuotientMeasureEqMeasurePreimage.sigmaFiniteQuotient
     rw [fund_dom_s.measure_eq_tsum (A n)]
     exact measure_iUnion_le _
   · rw [← image_iUnion, hA']
-    refine image_univ_of_surjective (by convert! Quotient.mk'_surjective)
+    exact image_univ_of_surjective (by convert! Quotient.mk'_surjective)
 
 /-- A measure `μ` on `α ⧸ G` satisfying `QuotientMeasureEqMeasurePreimage` and having finite
 covolume is a finite measure. -/

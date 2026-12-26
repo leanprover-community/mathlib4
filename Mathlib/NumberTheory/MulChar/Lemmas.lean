@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.MulChar.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further Results on multiplicative characters
 -/
@@ -113,20 +110,23 @@ lemma ofRootOfUnity_spec {ζ : Rˣ} (hζ : ζ ∈ rootsOfUnity (Fintype.card Mˣ
 variable (M R) in
 /-- The group of multiplicative characters on a finite monoid `M` with cyclic unit group `Mˣ`
 of order `n` is isomorphic to the group of `n`th roots of unity in the target `R`. -/
-noncomputable def equiv_rootsOfUnity [inst_cyc : IsCyclic Mˣ] :
+noncomputable def equivRootsOfUnity [inst_cyc : IsCyclic Mˣ] :
     MulChar M R ≃* rootsOfUnity (Fintype.card Mˣ) R where
   toFun χ :=
     ⟨χ.toUnitHom <| Classical.choose inst_cyc.exists_generator, by
-      simp only [toUnitHom_eq, mem_rootsOfUnity, ← map_pow, pow_card_eq_one, map_one]⟩
+      simp [← map_pow]⟩
   invFun ζ := ofRootOfUnity ζ.prop <| Classical.choose_spec inst_cyc.exists_generator
   left_inv χ := by
     simp only [toUnitHom_eq, eq_iff <| Classical.choose_spec inst_cyc.exists_generator,
       ofRootOfUnity_spec, coe_equivToUnitHom]
   right_inv ζ := by
     ext
-    simp only [toUnitHom_eq, coe_equivToUnitHom, ofRootOfUnity_spec]
+    simp [ofRootOfUnity_spec]
   map_mul' x y := by
-    simp only [toUnitHom_eq, equivToUnitHom_mul_apply, MulMemClass.mk_mul_mk]
+    simp [equivToUnitHom_mul_apply]
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_rootsOfUnity := equivRootsOfUnity
 
 end IsCyclic
 
@@ -151,7 +151,7 @@ lemma exists_mulChar_orderOf {n : ℕ} (h : n ∣ Fintype.card F - 1) {ζ : R}
     refine Nat.pos_of_ne_zero fun hn ↦ ?_
     simp only [hn, zero_dvd_iff, Nat.sub_eq_zero_iff_le] at h
     exact (Fintype.one_lt_card.trans_le h).false
-  let e := MulChar.equiv_rootsOfUnity F R
+  let e := MulChar.equivRootsOfUnity F R
   let ζ' : Rˣ := (hζ.isUnit hn₀.ne').unit
   have h' : ζ' ^ (Fintype.card Fˣ : ℕ) = 1 :=
     Units.ext_iff.mpr <| (hζ.pow_eq_one_iff_dvd _).mpr <| Fintype.card_units (α := F) ▸ h
@@ -223,7 +223,7 @@ lemma apply_mem_algebraAdjoin_of_pow_eq_one {χ : MulChar F R} {n : ℕ} [NeZero
   · exact χ.map_zero ▸ Subalgebra.zero_mem _
   · obtain ⟨ζ, hζ₁, hζ₂⟩ := apply_mem_rootsOfUnity_of_pow_eq_one hχ h
     rw [mem_rootsOfUnity, Units.ext_iff, Units.val_pow_eq_pow_val] at hζ₁
-    obtain ⟨k, _, hk⟩ := IsPrimitiveRoot.eq_pow_of_pow_eq_one hμ hζ₁
+    obtain ⟨k, -, hk⟩ := IsPrimitiveRoot.eq_pow_of_pow_eq_one hμ hζ₁
     exact hζ₂ ▸ hk ▸ Subalgebra.pow_mem _ (Algebra.self_mem_adjoin_singleton ℤ μ) k
 
 /-- The values of a multiplicative character of order `n` are contained in `ℤ[μ]` when

@@ -9,9 +9,6 @@ public import Mathlib.Order.Disjoint
 public import Mathlib.Order.RelIso.Basic
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order homomorphisms
 
@@ -206,7 +203,7 @@ theorem map_lt_map_iff (f : F) {a b : α} : f a < f b ↔ a < b :=
 @[to_dual (attr := simp) lt_map_inv_iff]
 theorem map_inv_lt_iff (f : F) {a : α} {b : β} : EquivLike.inv f b < a ↔ b < f a := by
   rw [← map_lt_map_iff f]
-  simp only [EquivLike.apply_inv_apply]
+  simp
 
 @[to_dual self]
 theorem map_inv_lt_map_inv_iff (f : F) {a b : β} :
@@ -1498,5 +1495,3 @@ universe v u in
 def ULift.orderIso {α : Type u} [Preorder α] :
     ULift.{v} α ≃o α :=
   Equiv.ulift.toOrderIso (fun _ _ ↦ id) (fun _ _ ↦ id)
-
-set_option linter.style.longFile 1700

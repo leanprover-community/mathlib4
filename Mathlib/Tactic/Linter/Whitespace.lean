@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Linter.Header  -- shake: keep
 
 import Mathlib.Util.VersoRoles
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `whitespace` linter
 

@@ -5,16 +5,12 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
 import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 import Mathlib.Tactic.FieldSimp
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Quadratic algebras: involution, norm, trace, change of generator, etc.
@@ -239,8 +235,7 @@ theorem mul_star (x y : R) :
   ext <;> simp <;> ring
 
 instance : StarRing (QuadraticAlgebra R a b) where
-  star_involutive _ := by
-    refine QuadraticAlgebra.ext (by simp) (neg_neg _)
+  star_involutive _ := QuadraticAlgebra.ext (by simp) (neg_neg _)
   star_mul a b := by ext <;>
     simp only [re_star, re_mul, im_mul, im_star, mul_neg, neg_mul, neg_neg] <;> ring
   star_add _ _ := QuadraticAlgebra.ext (by simp only [re_star, re_add, im_add]; ring) (neg_add _ _)
@@ -583,8 +578,12 @@ def baseChange :
     commutes' _ := by ext <;> simp [Algebra.algebraMap_eq_smul_one] }
 
 @[simp]
+theorem toRingHom_baseChange :
+    (baseChange S a b).toRingHom = mapRingHom (algebraMap R S) a b := rfl
+
+@[deprecated toRingHom_baseChange +typeChanged (since := "2026-12-09")]
 theorem coe_baseChange :
-    baseChange S a b = mapRingHom (algebraMap R S) a b := rfl
+    RingHom.ofClass (baseChange S a b) = mapRingHom (algebraMap R S) a b := rfl
 
 /-- The `QuadraticAlgebra R a b`-algebra structure on the base change of `QuadraticAlgebra R a b`
 along `R → S`. This is not an instance, since for `R = S` it clashes with `Algebra.id`. -/

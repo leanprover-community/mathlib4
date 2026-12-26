@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.RingTheory.Finiteness.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some finiteness results of tensor product
 
@@ -121,8 +118,8 @@ theorem exists_finite_submodule_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Fini
   · obtain ⟨M₁', N₁', hM₁', hN₁', h₁⟩ := hx
     obtain ⟨M₂', N₂', hM₂', hN₂', h₂⟩ := hy
     refine ⟨_, _, hM₁'.sup hM₂', hN₁'.sup hN₂', Set.insert_subset (add_mem ?_ ?_) fun z hz ↦ ?_⟩
-    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert x s))
-    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert y s))
+    · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.mem_insert_self x s))
+    · exact range_mapIncl_mono le_sup_right le_sup_right (h₂ (Set.mem_insert_self y s))
     · exact range_mapIncl_mono le_sup_left le_sup_left (h₁ (Set.subset_insert x s hz))
 
 /-- For a finite subset `s` of `M ⊗[R] N`, there exists a finitely generated
@@ -130,7 +127,7 @@ submodule `M'` of `M`, such that `s` is contained in the image
 of `M' ⊗[R] N` in `M ⊗[R] N`. -/
 theorem exists_finite_submodule_left_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Finite) :
     ∃ M' : Submodule R M, Module.Finite R M' ∧ s ⊆ LinearMap.range (M'.subtype.rTensor N) := by
-  obtain ⟨M', _, hfin, _, h⟩ := exists_finite_submodule_of_setFinite s hs
+  obtain ⟨M', _, hfin, -, h⟩ := exists_finite_submodule_of_setFinite s hs
   refine ⟨M', hfin, ?_⟩
   rw [mapIncl, ← LinearMap.rTensor_comp_lTensor] at h
   exact h.trans (LinearMap.range_comp_le_range _ _)
@@ -140,7 +137,7 @@ submodule `N'` of `N`, such that `s` is contained in the image
 of `M ⊗[R] N'` in `M ⊗[R] N`. -/
 theorem exists_finite_submodule_right_of_setFinite (s : Set (M ⊗[R] N)) (hs : s.Finite) :
     ∃ N' : Submodule R N, Module.Finite R N' ∧ s ⊆ LinearMap.range (N'.subtype.lTensor M) := by
-  obtain ⟨_, N', _, hfin, h⟩ := exists_finite_submodule_of_setFinite s hs
+  obtain ⟨_, N', -, hfin, h⟩ := exists_finite_submodule_of_setFinite s hs
   refine ⟨N', hfin, ?_⟩
   rw [mapIncl, ← LinearMap.lTensor_comp_rTensor] at h
   exact h.trans (LinearMap.range_comp_le_range _ _)
@@ -166,7 +163,7 @@ already submodules. -/
 theorem exists_finite_submodule_left_of_setFinite' (s : Set (M₁ ⊗[R] N₁)) (hs : s.Finite) :
     ∃ (M' : Submodule R M) (hM : M' ≤ M₁), Module.Finite R M' ∧
       s ⊆ LinearMap.range ((inclusion hM).rTensor N₁) := by
-  obtain ⟨M', _, hM, _, hfin, _, h⟩ := exists_finite_submodule_of_setFinite' s hs
+  obtain ⟨M', _, hM, _, hfin, -, h⟩ := exists_finite_submodule_of_setFinite' s hs
   refine ⟨M', hM, hfin, ?_⟩
   rw [← LinearMap.rTensor_comp_lTensor] at h
   exact h.trans (LinearMap.range_comp_le_range _ _)
@@ -176,7 +173,7 @@ already submodules. -/
 theorem exists_finite_submodule_right_of_setFinite' (s : Set (M₁ ⊗[R] N₁)) (hs : s.Finite) :
     ∃ (N' : Submodule R N) (hN : N' ≤ N₁), Module.Finite R N' ∧
       s ⊆ LinearMap.range ((inclusion hN).lTensor M₁) := by
-  obtain ⟨_, N', _, hN, _, hfin, h⟩ := exists_finite_submodule_of_setFinite' s hs
+  obtain ⟨_, N', _, hN, -, hfin, h⟩ := exists_finite_submodule_of_setFinite' s hs
   refine ⟨N', hN, hfin, ?_⟩
   rw [← LinearMap.lTensor_comp_rTensor] at h
   exact h.trans (LinearMap.range_comp_le_range _ _)

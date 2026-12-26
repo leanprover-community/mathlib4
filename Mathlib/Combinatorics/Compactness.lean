@@ -11,9 +11,6 @@ public import Mathlib.Tactic.ToAdditive
 
 import Mathlib.Topology.Compactness.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Combinatorial compactness and the Rado selection lemma
 

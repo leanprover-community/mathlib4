@@ -12,12 +12,8 @@ public import Mathlib.Topology.Algebra.UniformFilterBasis
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Schwartz space
@@ -141,7 +137,7 @@ variable (f : 𝓢(E, F))
 /-- Auxiliary lemma, used in proving the more general result `isBigO_cocompact_rpow`. -/
 theorem isBigO_cocompact_zpow_neg_nat (k : ℕ) :
     f =O[cocompact E] (‖·‖ ^ (-k : ℤ)) := by
-  obtain ⟨d, _, hd'⟩ := f.decay k 0
+  obtain ⟨d, -, hd'⟩ := f.decay k 0
   simp only [norm_iteratedFDeriv_zero] at hd'
   simp_rw [isBigO_iff]
   refine ⟨d, Filter.Eventually.filter_mono Filter.cocompact_le_cofinite ?_⟩
@@ -1269,7 +1265,7 @@ where finally
     simpa [← ZeroAtInftyContinuousMap.norm_toBCF_eq_norm,
       BoundedContinuousFunction.norm_le (apply_nonneg _ _)] using norm_le_seminorm 𝕜
 
-@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) (x : E) : toZeroAtInftyCLM 𝕜 E F f x = f x :=
+@[simp] theorem toZeroAtInftyCLM_apply (f : 𝓢(E, F)) : toZeroAtInftyCLM 𝕜 E F f = f.toZeroAtInfty :=
   rfl
 
 end ZeroAtInfty
@@ -1328,7 +1324,7 @@ variable [SecondCountableTopologyEither E F]
 
 /-- Schwartz functions are in `L^∞`; does not require `hμ.HasTemperateGrowth`. -/
 theorem memLp_top (f : 𝓢(E, F)) (μ : Measure E := by volume_tac) : MemLp f ⊤ μ := by
-  rcases f.decay 0 0 with ⟨C, _, hC⟩
+  rcases f.decay 0 0 with ⟨C, -, hC⟩
   refine memLp_top_of_bound f.continuous.aestronglyMeasurable C (ae_of_all μ fun x ↦ ?_)
   simpa using hC x
 

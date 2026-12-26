@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally finite orders
 

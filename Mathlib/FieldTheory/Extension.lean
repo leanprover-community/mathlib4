@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
 import Mathlib.Data.Fintype.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extension of field embeddings
 
@@ -108,7 +105,7 @@ def IsExtendible (σ : Lifts F E K) : Prop :=
   ∀ S : Finset E, ∃ τ ≥ σ, (S : Set E) ⊆ τ.carrier
 
 section Chain
-variable (c : Set (Lifts F E K)) (hc : IsChain (· ≤ ·) c)
+variable (c : Set (Lifts F E K)) (hc : IsLEChain c)
 
 /-- The union of a chain of lifts. -/
 noncomputable def union : Lifts F E K :=
@@ -138,7 +135,7 @@ theorem carrier_union : (union c hc).carrier = ⨆ i : c, i.val.carrier :=
     iSup_le fun i ↦ le_iSup_of_le ⟨i, .inr i.property⟩ le_rfl
 
 /-- A chain of lifts has an upper bound. -/
-theorem exists_upper_bound (c : Set (Lifts F E K)) (hc : IsChain (· ≤ ·) c) :
+theorem exists_upper_bound (c : Set (Lifts F E K)) (hc : IsLEChain c) :
     ∃ ub, ∀ a ∈ c, a ≤ ub := ⟨_, le_union c hc⟩
 
 theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
@@ -148,7 +145,6 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
   have ⟨ω, hω⟩ : ∃ ω : Ω, ∀ π : c, ∃ θ ≥ π.val, ⟨_, ω⟩ ≤ θ ∧
       θ.carrier = π.val.carrier ⊔ adjoin F S := by
     by_contra!; choose π hπ using this
-    have := finiteDimensional_adjoin (S := (S : Set E)) fun _ _ ↦ (alg.isIntegral).isIntegral _
     have ⟨π₀, hπ₀⟩ := hc.directed.finite_le π
     have ⟨θ, hθπ, hθ⟩ := hext _ π₀.property S
     rw [← adjoin_le_iff] at hθ
@@ -157,9 +153,9 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
     exact hπ θ₀ ⟨_, θ.emb.comp <| inclusion <| sup_le this.1 hθ⟩
       ⟨le_sup_left, this.2⟩ ⟨le_sup_right, fun _ ↦ rfl⟩ rfl
   choose θ ge hθ eq using hω
-  have : IsChain (· ≤ ·) (Set.range θ) := by
+  have : IsLEChain (Set.range θ) := by
     simp_rw [← restrictScalars_adjoin_eq_sup, restrictScalars_adjoin] at eq
-    rintro _ ⟨π₁, rfl⟩ _ ⟨π₂, rfl⟩ -
+    rintro - ⟨π₁, rfl⟩ - ⟨π₂, rfl⟩ -
     wlog h : π₁ ≤ π₂ generalizing π₁ π₂
     · exact (this _ _ <| (hc.total π₁.property π₂.property).resolve_left h).symm
     refine .inl (le_iff.mpr ⟨?_, algHom_ext_of_eq_adjoin _ (eq _) ?_⟩)
@@ -192,8 +188,6 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
   obtain ⟨α, -, hα⟩ := exists_mem_notMem_of_lt this.lt_top
   let _ : Algebra ϕ.carrier K := ϕ.emb.toAlgebra
   let Λ := ϕ.carrier⟮α⟯ →ₐ[ϕ.carrier] K
-  have := finiteDimensional_adjoin (S := {α}) fun _ _ ↦
-    ((alg.tower_top ϕ.carrier).isIntegral).isIntegral _
   let L (σ : Λ) : Lifts F E K := ⟨ϕ.carrier⟮α⟯.restrictScalars F, σ.restrictScalars F⟩
   have hL (σ : Λ) : ϕ < L σ := lt_iff.mpr
     ⟨by simpa only [L, restrictScalars_adjoin_eq_sup, left_lt_sup, adjoin_simple_le_iff],
@@ -215,7 +209,7 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
 theorem exists_lift_of_splits' (x : Lifts F E K) {s : E} (h1 : IsIntegral x.carrier s)
     (h2 : ((minpoly x.carrier s).map x.emb.toRingHom).Splits) : ∃ y, x ≤ y ∧ s ∈ y.carrier :=
   have I2 := (minpoly.degree_pos h1).ne'
-  letI : Algebra x.carrier K := x.emb.toRingHom.toAlgebra
+  letI : Algebra x.carrier K := x.emb.toAlgebra
   let carrier := x.carrier⟮s⟯.restrictScalars F
   let φ : carrier →ₐ[x.carrier] K := ((algHomAdjoinIntegralEquiv x.carrier h1).symm
     ⟨rootOfSplits h2 (by rwa [degree_map]), by
@@ -275,8 +269,7 @@ theorem exists_algHom_adjoin_of_splits' :
   refine ⟨(hK s hs).1.tower_top, (hK s hs).1.minpoly_splits_tower_top' ?_⟩
   convert (hK s hs).2
   ext
-  simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe,
-    AlgHom.coe_comp, Function.comp_apply, f']
+  simp only [RingHom.coe_comp, AlgHom.coe_toRingHom, AlgHom.coe_comp, Function.comp_apply, f']
   congrm f $(AlgEquiv.symm_apply_apply ..)
 
 include hK in

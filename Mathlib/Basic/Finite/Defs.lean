@@ -11,9 +11,6 @@ public import Mathlib.Logic.Equiv.Defs
 
 import Mathlib.Tactic.CrossRefAttribute
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of the `Finite` typeclass
 

@@ -3,6 +3,9 @@ This test must import everything to make the noncomputable instances which we do
 -/
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests that basic algebraic typeclasses are computable
 

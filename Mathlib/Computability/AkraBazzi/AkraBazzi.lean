@@ -9,9 +9,6 @@ public import Mathlib.Computability.AkraBazzi.SumTransform
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Divide-and-conquer recurrences and the Akra-Bazzi theorem
 
@@ -183,7 +180,7 @@ lemma growsPolynomially_deriv_rpow_p_mul_one_sub_smoothingFn (p : ℝ) :
         =ᶠ[atTop] fun z => z⁻¹ / (log z ^ 2) := by
       filter_upwards [eventually_deriv_one_sub_smoothingFn, eventually_gt_atTop 1] with x hx hx_pos
       have : 0 ≤ x⁻¹ / (log x ^ 2) := by positivity
-      simp only [hp, Real.rpow_zero, one_mul, hx, Real.norm_of_nonneg this]
+      simp [hp, hx, Real.norm_of_nonneg this]
     refine GrowsPolynomially.congr_of_eventuallyEq h₁ ?_
     refine GrowsPolynomially.div (GrowsPolynomially.inv growsPolynomially_id)
       (GrowsPolynomially.pow 2 growsPolynomially_log ?_)
@@ -228,7 +225,7 @@ lemma isBigO_apply_r_sub_b (q : ℝ → ℝ) (hq_diff : DifferentiableOn ℝ q (
   have hb' (i) : b' ≤ b i := calc b (min_bi b) / 2
     _ ≤ b i / 2 := by gcongr; aesop
     _ ≤ b i := le_of_lt <| div_two_lt_of_pos (R.b_pos i)
-  obtain ⟨c₁, _, c₂, _, hq_poly⟩ := hq_poly b' hb
+  obtain ⟨c₁, -, c₂, -, hq_poly⟩ := hq_poly b' hb
   rw [isBigO_iff]
   refine ⟨c₂, ?_⟩
   have h_tendsto : Tendsto (fun x => b' * x) atTop atTop :=

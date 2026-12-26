@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.Finite.Basic
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fermat Pseudoprimes
 
@@ -124,7 +121,7 @@ positive.
 This lemma is a small wrapper based on `coprime_of_probablePrime`
 -/
 theorem coprime_of_fermatPsp {n b : ℕ} (h : FermatPsp n b) (h₁ : 1 ≤ b) : Nat.Coprime n b := by
-  rcases h with ⟨hp, _, hn₂⟩
+  rcases h with ⟨hp, -, hn₂⟩
   exact coprime_of_probablePrime hp (by lia) h₁
 
 /-- All composite numbers are Fermat pseudoprimes to base 1.

@@ -9,9 +9,6 @@ public import Mathlib.Tactic.Ext
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Documentation of the algebraic hierarchy
 
@@ -59,8 +56,7 @@ Instead it is intended as a developer's guide, for contributors wanting to exten
 and an account of the design choices.
 See https://arxiv.org/abs/1910.09336 for an overview of mathlib as a whole,
 with some attention to the algebraic hierarchy and
-https://leanprover-community.github.io/mathlib-overview.html
-for a summary of what is in mathlib today.)
+https://mathlib.org/mathlib-overview.html for a summary of what is in mathlib today.)
 
 ## Instances
 
@@ -289,7 +285,7 @@ etc.
 
 It is often the case that one may desire to work with a commutative subobject inside an
 ambient noncommutative type. In cases like `Subgroup.center` or `Subring.center`, the subobject is
-*always* commutative, and in these cases one should simply imbue those subobjects (coerced to
+_always_ commutative, and in these cases one should simply imbue those subobjects (coerced to
 `Type`) with the appropriate `Comm*` instance. However, in other cases, the commutativity of the
 subobject may be conditional on commutativity of some other object. For example,
 `Subgroup.closure s` is not always commutative, but it is when `s` is a commutative subset.

@@ -9,9 +9,6 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.Rank
 public import Mathlib.LinearAlgebra.Quotient.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsion groups
 
@@ -204,7 +201,7 @@ theorem IsAddTorsion.module_of_torsion [Semiring R] [Module R M] (tR : IsAddTors
     IsAddTorsion M :=
   fun f ↦ isOfFinAddOrder_iff_nsmul_eq_zero.mpr <| by
     obtain ⟨n, npos, hn⟩ := (tR 1).exists_nsmul_eq_zero
-    exact ⟨n, npos, by simp only [← Nat.cast_smul_eq_nsmul R _ f, ← nsmul_one, hn, zero_smul]⟩
+    exact ⟨n, npos, by simp [← Nat.cast_smul_eq_nsmul R _ f, ← nsmul_one, hn]⟩
 
 @[deprecated (since := "2026-07-01")] alias AddMonoid.IsTorsion.module_of_torsion :=
   IsAddTorsion.module_of_torsion
@@ -311,7 +308,7 @@ theorem primaryComponent.disjoint {p' : ℕ} [hp' : Fact p'.Prime] (hne : p ≠ 
     Disjoint (CommMonoid.primaryComponent G p) (CommMonoid.primaryComponent G p') :=
   Submonoid.disjoint_def.mpr fun {g} hg hg' ↦ by
     rw [mem_primaryComponent_iff_orderOf] at hg hg'
-    obtain ⟨_ | n, hn⟩ := hg
+    obtain ⟨- | n, hn⟩ := hg
     · rwa [pow_zero, orderOf_eq_one_iff] at hn
     · obtain ⟨_, hn'⟩ := hg'
       exact absurd (eq_of_prime_pow_eq hp.out.prime hp'.out.prime n.succ_pos (hn ▸ hn')) hne

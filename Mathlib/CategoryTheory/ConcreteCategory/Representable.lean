@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Yoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Representable functors in concrete categories
 

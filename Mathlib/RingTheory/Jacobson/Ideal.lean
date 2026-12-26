@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jacobson radical
 
@@ -190,7 +187,7 @@ theorem map_jacobson_of_surjective {f : R →+* S} (hf : Function.Surjective f) 
   · refine sInf_le_sInf_of_subset_insert_top fun j hj => hj.recOn fun J hJ => ?_
     rw [← hJ.2]
     rcases map_eq_top_or_isMaximal_of_surjective f hf hJ.left.right with htop | hmax
-    · exact htop.symm ▸ Set.mem_insert ⊤ _
+    · exact htop.symm ▸ Set.mem_insert_self ⊤ _
     · exact Set.mem_insert_of_mem ⊤ ⟨map_mono hJ.1.1, hmax⟩
 
 theorem map_jacobson_of_bijective {f : R →+* S} (hf : Function.Bijective f) :
@@ -213,7 +210,7 @@ theorem comap_jacobson_of_surjective {f : R →+* S} (hf : Function.Surjective f
         (le_antisymm (sup_le_iff.2 ⟨le_of_eq rfl, le_trans (comap_mono bot_le) hJ.left⟩)
           le_sup_left)
     rcases map_eq_top_or_isMaximal_of_surjective _ hf hJ.right with htop | hmax
-    · exact ⟨⊤, Set.mem_insert ⊤ _, htop ▸ this⟩
+    · exact ⟨⊤, Set.mem_insert_self ⊤ _, htop ▸ this⟩
     · exact ⟨map f J, Set.mem_insert_of_mem _ ⟨le_map_of_comap_le_of_surjective f hf hJ.1, hmax⟩,
         this⟩
   · simp_rw [comap_sInf, le_iInf_iff]

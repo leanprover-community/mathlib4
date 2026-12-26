@@ -1,15 +1,12 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
 public import Mathlib.Algebra.Ring.Subsemiring.Support
 public import Mathlib.RingTheory.Ideal.Prime
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Ring orderings
@@ -27,7 +24,7 @@ All orderings are preorderings.
 
 ## References
 
-- {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section

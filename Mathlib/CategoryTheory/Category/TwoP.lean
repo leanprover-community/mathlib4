@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.TwoPointing
 public import Mathlib.CategoryTheory.Category.Bipointed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of two-pointed types
 

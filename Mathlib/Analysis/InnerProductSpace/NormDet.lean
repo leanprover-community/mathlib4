@@ -12,9 +12,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm determinant of a linear map
 
@@ -282,7 +279,6 @@ theorem _root_.ContinuousLinearMap.normDet_sq [CompleteSpace V] (f : U →L[𝕜
     haveI : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
     ↑(f.normDet ^ 2) = (f.adjoint ∘L f).det := by
   have : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
-  have : CompleteSpace f.range := FiniteDimensional.completeSpace 𝕜 f.range
   let bu := stdOrthonormalBasis 𝕜 U
   by_cases h : f.ker = ⊥
   · obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp h

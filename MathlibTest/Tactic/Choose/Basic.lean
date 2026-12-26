@@ -2,6 +2,9 @@ module
 import Batteries.Util.ExtendedBinder
 import Mathlib.Tactic.Choose
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `choose` tactic
 -/

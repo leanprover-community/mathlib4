@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Walk.Decomp
 
 import Mathlib.SetTheory.Cardinal.NatCard
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Trail, Path, and Cycle
 
@@ -802,7 +799,7 @@ theorem nodup_support {u v : V} (p : G.Path u v) : (p : G.Walk u v).support.Nodu
   (Walk.isPath_def _).mp p.property
 
 theorem loop_eq {v : V} (p : G.Path v v) : p = Path.nil := by
-  obtain ⟨_ | _, h⟩ := p
+  obtain ⟨- | -, h⟩ := p
   · rfl
   · simp at h
 

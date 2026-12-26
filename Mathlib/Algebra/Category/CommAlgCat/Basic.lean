@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.WithTerminal.Cone
 
 import Mathlib.CategoryTheory.Limits.Over
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of commutative algebras over a commutative ring
 
@@ -129,7 +126,7 @@ instance : Algebra R ((forget (CommAlgCat R)).obj A) := inferInstanceAs <| Algeb
 
 instance hasForgetToCommRingCat : HasForget₂ (CommAlgCat.{v} R) CommRingCat.{v} where
   forget₂.obj A := ↧A
-  forget₂.map f := CommRingCat.ofHom f.hom.toRingHom
+  forget₂.map f := CommRingCat.ofHom f.hom
 
 instance hasForgetToAlgCat : HasForget₂ (CommAlgCat.{v} R) (AlgCat.{v} R) where
   forget₂.obj A := ↧A

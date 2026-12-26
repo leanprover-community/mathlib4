@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.Matrix.Invertible
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.RingTheory.Artinian.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nonsingular inverses
 
@@ -48,7 +45,7 @@ The rest of the results in the file are then about `A⁻¹`
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
 
 ## Tags
 
@@ -297,7 +294,7 @@ lemma IsSymm.inv {A : Matrix n n α} (hA : A.IsSymm) : A⁻¹.IsSymm :=
 end Inv
 
 section InjectiveMul
-variable [Fintype n] [Fintype m] [DecidableEq m] [CommRing α]
+variable [Fintype n] [Fintype m] [DecidableEq m] [Semiring α]
 
 lemma mul_left_injective_of_inv (A : Matrix m n α) (B : Matrix n m α) (h : A * B = 1) :
     Function.Injective (fun x : Matrix l m α => x * A) := fun _ _ g => by

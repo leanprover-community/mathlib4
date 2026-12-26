@@ -4,6 +4,9 @@ import Mathlib.Init
 import Mathlib.Tactic.Linter.PrivateModule
 public import Lean.Elab.Command
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 open Lean

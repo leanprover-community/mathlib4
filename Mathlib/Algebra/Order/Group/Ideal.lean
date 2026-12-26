@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Ideal
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Order.WellFoundedSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semigroup ideals in a canonically ordered and well-quasi-ordered monoid
 

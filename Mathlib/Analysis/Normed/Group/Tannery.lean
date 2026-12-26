@@ -12,9 +12,6 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Tactic.ContinuousFunctionalCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tannery's theorem
 

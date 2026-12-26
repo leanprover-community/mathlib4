@@ -8,9 +8,6 @@ module
 public import Mathlib.NumberTheory.EulerProduct.ExpLog
 public import Mathlib.NumberTheory.LSeries.Dirichlet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Euler Product for the Riemann Zeta Function and Dirichlet L-Series
 

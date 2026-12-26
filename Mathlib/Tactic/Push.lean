@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Conv
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Util.AtLocation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `push` and `pull` tactics
 
@@ -82,8 +79,8 @@ declare_config_elab elabPushConfig Config
 `pushNegBuiltin` is a simproc for pushing `¬` in a way that can't be done
 using the `@[push]` attribute.
 
-- `¬ (p ∧ q)` turns into `p → ¬ q` or `¬ p ∨ ¬ q`, depending on the `distrib` configuration.
-- `¬ ∀ a, p` turns into `∃ a, ¬ p`, where the binder name `a` is preserved.
+* `¬ (p ∧ q)` turns into `p → ¬ q` or `¬ p ∨ ¬ q`, depending on the `distrib` configuration.
+* `¬ ∀ a, p` turns into `∃ a, ¬ p`, where the binder name `a` is preserved.
 -/
 private def pushNegBuiltin (cfg : Config) : Simp.Simproc := fun e => do
   let e := (← instantiateMVars e).cleanupAnnotations
@@ -307,9 +304,9 @@ with the `@[push]` attribute. `pull` works as both a tactic and a conv tactic.
 A lemma is considered a `pull` lemma if its reverse direction is a `push` lemma
 that actually moves the given constant away from the head. For example
 
-- `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
-- `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
-- `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
+* `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
+* `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
+* `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
   `pull` lemmas for `fun`, because every `push fun _ ↦ _` lemma is also considered a `pull` lemma.
 
 TODO: define a `@[pull]` attribute for tagging `pull` lemmas that are not `push` lemmas.

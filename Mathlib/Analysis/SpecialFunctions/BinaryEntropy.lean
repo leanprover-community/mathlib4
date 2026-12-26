@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of Shannon q-ary entropy and binary entropy functions
 

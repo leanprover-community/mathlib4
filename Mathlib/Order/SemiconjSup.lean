@@ -11,9 +11,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 import Mathlib.Order.Bounds.OrderIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Semiconjugate by `sSup`
 
@@ -94,7 +91,7 @@ theorem Semiconj.symm_adjoint [PartialOrder α] [Preorder β] {fa : α ≃o α} 
     Function.Semiconj g' fb fa := by
   refine fun y => (hg' _).unique ?_
   rw [← fa.surjective.image_preimage { x | g x ≤ fb y }, preimage_ofPred_eq]
-  simp only [h.eq, fb.le_iff_le, fa.isLUB_image'.mpr (hg' _)]
+  simp [h.eq, fb.le_iff_le, fa.isLUB_image'.mpr (hg' _)]
 
 variable {G : Type*}
 

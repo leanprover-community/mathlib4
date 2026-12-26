@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.Linarith.Datatypes
 public meta import Mathlib.Util.Qq
 public import Mathlib.Tactic.Linarith.Parsing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deriving a proof of false
 

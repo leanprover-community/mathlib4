@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The plus construction for presheaves.
 

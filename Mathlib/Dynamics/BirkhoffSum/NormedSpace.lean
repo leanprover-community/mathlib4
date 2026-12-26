@@ -8,11 +8,6 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
-import Mathlib.Analysis.RCLike.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Birkhoff average in a normed space
 
@@ -50,7 +45,7 @@ variable [NormedAddCommGroup E]
 
 theorem dist_birkhoffSum_apply_birkhoffSum (f : α → α) (g : α → E) (n : ℕ) (x : α) :
     dist (birkhoffSum f g n (f x)) (birkhoffSum f g n x) = dist (g (f^[n] x)) (g x) := by
-  simp only [dist_eq_norm, birkhoffSum_apply_sub_birkhoffSum]
+  simp [dist_eq_norm, birkhoffSum_apply_sub_birkhoffSum]
 
 theorem dist_birkhoffSum_birkhoffSum_le (f : α → α) (g : α → E) (n : ℕ) (x y : α) :
     dist (birkhoffSum f g n x) (birkhoffSum f g n y) ≤

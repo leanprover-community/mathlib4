@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral curves of vector fields on a normed vector space
 

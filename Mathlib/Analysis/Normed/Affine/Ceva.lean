@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.LinearAlgebra.AffineSpace.Ceva
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ceva's theorem.
 

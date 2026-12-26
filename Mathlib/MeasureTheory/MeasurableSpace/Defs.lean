@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Tactic.Measurability
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measurable spaces and measurable functions
 

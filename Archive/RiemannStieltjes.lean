@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.BoxIntegral.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Riemann–Stieltjes and Riemann integrals
 
 In this file we give some API for intervals (using the type `BoxIntegral.Box (Fin 1)`), and
@@ -390,7 +387,7 @@ theorem hasStieltjesIntegral_congr (hBB' : B = B')
 theorem stieltjesIntegrable_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :
     StieltjesIntegrable a b B f₁ g₁ ↔ StieltjesIntegrable a b B' f₂ g₂ := by
-  simp only [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
+  simp [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
 
 theorem stieltjesIntegral_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :

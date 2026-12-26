@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Localization.Adjunction
 public import Mathlib.CategoryTheory.ObjectProperty.Local
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bousfield localization
 
@@ -75,10 +72,10 @@ lemma isoClosure_isLocal : P.isoClosure.isLocal = P.isLocal := by
     · intro g₁ g₂ eq
       rw [← cancel_mono e.hom]
       apply (hf _ hZ').1
-      simp only [reassoc_of% eq]
+      simp [reassoc_of% eq]
     · intro g
       obtain ⟨a, h⟩ := (hf _ hZ').2 (g ≫ e.hom)
-      exact ⟨a ≫ e.inv, by simp only [reassoc_of% h, e.hom_inv_id, comp_id]⟩
+      exact ⟨a ≫ e.inv, by simp [reassoc_of% h, e.hom_inv_id]⟩
 
 instance : P.isLocal.IsMultiplicative where
   id_mem X Z _ := by simpa [id_comp] using! Function.bijective_id
@@ -105,7 +102,7 @@ lemma isLocal_iff_isIso {X Y : C} (f : X ⟶ Y) (hX : P X) (hY : P Y) :
   constructor
   · intro hf
     obtain ⟨g, hg⟩ := (hf _ hX).2 (𝟙 X)
-    exact ⟨g, hg, (hf _ hY).1 (by simp only [reassoc_of% hg, comp_id])⟩
+    exact ⟨g, hg, (hf _ hY).1 (by simp [reassoc_of% hg])⟩
   · apply isLocal_of_isIso
 
 instance : P.isLocal.RespectsIso where
@@ -215,7 +212,7 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : G ⊣ F) [F.Full] [F.Faithful]
 include adj
 
 lemma isLocal_adj_unit_app (X : D) : isLocal (· ∈ Set.range F.obj) (adj.unit.app X) := by
-  rintro _ ⟨Y, rfl⟩
+  rintro - ⟨Y, rfl⟩
   convert!
     ((Functor.FullyFaithful.ofFullyFaithful F).homEquiv.symm.trans
         (adj.homEquiv X Y)).bijective using 1
@@ -249,7 +246,7 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : G ⊣ F) [G.Full] [G.Faithful]
 include adj
 
 lemma isColocal_adj_counit_app (X : C) : isColocal (· ∈ Set.range G.obj) (adj.counit.app X) := by
-  rintro _ ⟨Y, rfl⟩
+  rintro - ⟨Y, rfl⟩
   convert!
     ((Functor.FullyFaithful.ofFullyFaithful G).homEquiv.symm.trans
         (adj.homEquiv Y X).symm).bijective using 1

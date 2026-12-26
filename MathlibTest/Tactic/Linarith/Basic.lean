@@ -5,6 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Pi
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 set_option linter.unusedVariables false
 set_option autoImplicit false
@@ -546,7 +549,7 @@ example (r : ℚ) (h' : 1 = r * 2) : 1 = 0 ∨ r = 1 / 2 := by
   by_contra! h''
   linarith +splitNe
 
-/-- https://github.com/leanprover-community/mathlib4/issues/29963 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/29963` -/
 example {V : Type*} [AddCommGroup V] {x : V} (hx : x ≠ 0) {a b : ℚ} (hab : a ≠ b) (hab' : a = b) :
     False := by
   linarith +splitNe
@@ -667,7 +670,7 @@ example (x : Nat) : 0 ≤ x ^ 9890 := by
   fail_if_success linarith -- this should not stack overflow
   apply zero_le
 
-/-- https://github.com/leanprover-community/mathlib4/issues/8875 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/8875` -/
 example (a b c d e : ℚ)
     (ha : 2 * a + b + c + d + e = 4)
     (hb : a + 2 * b + c + d + e = 5)
@@ -677,7 +680,7 @@ example (a b c d e : ℚ)
     e = 3 := by
   linarith
 
-/-- https://github.com/leanprover-community/mathlib4/issues/2717 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/2717` -/
 example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
     (3 * x4 - x3 - x2 - x1 : ℚ) < 0 →
     x5 - x4 < 0 →
@@ -693,7 +696,7 @@ example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
   intros; linarith
 
 #guard_msgs in
-/-- https://github.com/leanprover-community/mathlib4/issues/8875 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/8875` -/
 example (a b c d e : ℚ)
     (ha : 2 * a + b + c + d + e = 4)
     (hb : a + 2 * b + c + d + e = 5)
@@ -704,7 +707,7 @@ example (a b c d e : ℚ)
   linarith (oracle := .fourierMotzkin)
 
 #guard_msgs in
-/-- https://github.com/leanprover-community/mathlib4/issues/2717 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/2717` -/
 example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
     (3 * x4 - x3 - x2 - x1 : ℚ) < 0 →
     x5 - x4 < 0 →
@@ -742,7 +745,7 @@ end findSquares
 example (x : Int) (h : x = -2) : x = no_index(-2) := by
   linarith [h]
 
-/-! ### `linarith?` suggestions -/
+/-! # `linarith?` suggestions -/
 
 /--
 info: Try this:
@@ -950,7 +953,7 @@ example (a b : ℚ) (ha : 0 < a) (hne : a ≠ b) (hle : a ≥ b) : b < a := by
   linarith? +splitNe [mul_pos ha ha]
 
 /-!
-From https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Adding.20an.20extra.20hypothesis.20breaks.20linarith/near/533973472
+From {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Adding.20an.20extra.20hypothesis.20breaks.20linarith/near/533973472`
 -/
 namespace metavariables
 

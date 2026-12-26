@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.BinarySplit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic inclusion extensions for `interval_int`
 

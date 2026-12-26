@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.SimpleRing.Basic
 
 import Mathlib.Order.CompleteLattice.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subfields
 
@@ -332,8 +329,8 @@ theorem closure_eq_of_le {s : Set K} {t : Subfield K} (h₁ : s ⊆ t) (h₂ : t
     closure s = t :=
   le_antisymm (closure_le.2 h₁) h₂
 
-/-- An induction principle for closure membership. If `p` holds for `1`, and all elements
-of `s`, and is preserved under addition, negation, and multiplication, then `p` holds for all
+/-- An induction principle for closure membership. If `motive` holds for `1`, and all elements
+of `s`, and is preserved under addition, negation, and multiplication, then `motive` holds for all
 elements of the closure of `s`. -/
 @[elab_as_elim]
 theorem closure_induction {s : Set K} {motive : ∀ x ∈ closure s, Prop}

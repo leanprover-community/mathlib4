@@ -9,9 +9,6 @@ public import Mathlib.Data.Nat.Prime.Defs
 
 import Mathlib.Data.Nat.GCD.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas related to `Nat.Prime` and `lcm`
 
@@ -44,5 +41,9 @@ theorem not_dvd_lcm (ha : ¬ p ∣ a) (hb : ¬ p ∣ b) : ¬ p ∣ lcm a b :=
   hp.dvd_lcm.not.mpr <| not_or.mpr ⟨ha, hb⟩
 
 end Prime
+
+/-- If a prime `p` is coprime to `n`, then `n ≠ 0`. -/
+theorem Coprime.ne_zero_of_prime {p n : ℕ} (h : p.Coprime n) (hp : p.Prime) : n ≠ 0 :=
+  h.ne_zero_of_ne_one hp.ne_one
 
 end Nat

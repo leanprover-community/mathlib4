@@ -12,9 +12,6 @@ public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
 public import Mathlib.Topology.Sets.BaseChangeNhds
 public import Mathlib.Topology.Sheaves.Presheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # KPresheaves on a topological space
 

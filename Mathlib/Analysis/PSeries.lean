@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SumOverResidueClass
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convergence of `p`-series
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Maps.Strict.Module
 
 import Mathlib.Topology.LocalAtTarget
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict linear maps with closed range are closed under finite-rank perturbation
 

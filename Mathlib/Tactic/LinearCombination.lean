@@ -9,9 +9,6 @@ public import Mathlib.Tactic.LinearCombination.Lemmas
 public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Tactic.Ring.Compare
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `linear_combination` Tactic
 

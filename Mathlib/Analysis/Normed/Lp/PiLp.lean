@@ -10,9 +10,6 @@ public import Mathlib.Data.Fintype.Order
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `L^p` distance on finite products of metric spaces
 
@@ -395,7 +392,7 @@ def pseudoEmetricAux : PseudoEMetricSpace (PiLp p β) where
   edist_triangle f g h := by
     rcases p.dichotomy with (rfl | hp)
     · -- Porting note: `le_iSup` needed some help
-      refine
+      exact
         iSup_le fun i => (edist_triangle _ (g i) _).trans <| add_le_add
           (le_iSup (fun k => edist (f k) (g k)) i) (le_iSup (fun k => edist (g k) (h k)) i)
     · simp only [edist_eq_sum (zero_lt_one.trans_le hp)]

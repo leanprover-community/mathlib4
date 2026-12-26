@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import Mathlib.LinearAlgebra.DirectSum.Finsupp
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Vanishing of elements in a tensor product of two modules
 
 Let `M` and `N` be modules over a commutative ring `R`. Recall that every element of $`M \otimes N`
@@ -130,7 +127,7 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero (hm : Submodule.span R (Set.range 
     apply top_le_iff.mp
     rw [← hm]
     apply Submodule.span_le.mpr
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     use Finsupp.single i 1, G_basis_eq i
   /- Consider the element $\sum_i e_i \otimes n_i$ of $R^\iota \otimes N$. It is in the kernel of
   $R^\iota \otimes N \to M \otimes N$. -/
@@ -171,7 +168,7 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero (hm : Submodule.span R (Set.range 
     split
     · next h'x => rw [h'x, zero_smul]
     · rfl
-  · rintro ⟨⟨⟨k, hk⟩, _⟩, _⟩
+  · rintro ⟨⟨⟨k, hk⟩, -⟩, -⟩
     simpa only [hG, linearCombination_apply, zero_smul, implies_true, Finsupp.sum_fintype] using
       mem_ker.mp hk
 
@@ -203,7 +200,7 @@ theorem vanishesTrivially_of_sum_tmul_eq_zero_of_rTensor_injective
     rfl
   have hm'n : ∑ i, m' i ⊗ₜ n i = (0 : span R (Set.range m) ⊗[R] N) := by
     apply hm
-    simp only [m'_eq, map_sum, rTensor_tmul, coe_subtype, Subtype.coind_coe, map_zero, hmn]
+    simp [m'_eq, hmn]
   have : VanishesTrivially R m' n := vanishesTrivially_of_sum_tmul_eq_zero R hm' hm'n
   unfold VanishesTrivially at this ⊢
   convert! this with κ _ a y j

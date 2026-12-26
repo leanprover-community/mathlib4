@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Defs
 public import Mathlib.Tactic.ExtendDoc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Orders
 

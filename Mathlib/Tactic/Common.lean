@@ -124,9 +124,6 @@ public import Mathlib.Util.WhatsNew
 public meta import Lean.Elab.Tactic.Try
 public meta import Lean.Meta.Tactic.Try.Collect
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 -- Preserve custom import ordering:
 set_option linter.style.header.imports false
 

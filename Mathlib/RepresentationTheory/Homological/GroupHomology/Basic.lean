@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.RepresentationTheory.Coinvariants
 public import Mathlib.RepresentationTheory.Homological.Resolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The group homology of a `k`-linear `G`-representation
 

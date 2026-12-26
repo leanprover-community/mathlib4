@@ -17,9 +17,6 @@ import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
 import Mathlib.RingTheory.MvPolynomial.Symmetric.Eval
 import Mathlib.Topology.Algebra.Order.Floor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Lindemann-Weierstrass theorem
 

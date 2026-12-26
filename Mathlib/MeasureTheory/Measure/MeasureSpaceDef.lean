@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.OuterMeasure.AE
 public import Mathlib.MeasureTheory.OuterMeasure.Induced
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Measure spaces
 
@@ -370,12 +367,10 @@ theorem measure_toMeasurable (s : Set α) : μ (toMeasurable μ s) = μ s := by
 /-- A measure space is a measurable space equipped with a
   measure, referred to as `volume`. -/
 class MeasureSpace (α : Type*) extends MeasurableSpace α where
+  /-- `volume` is the canonical measure on `α`. -/
   volume : Measure α
 
 export MeasureSpace (volume)
-
-/-- `volume` is the canonical measure on `α`. -/
-add_decl_doc volume
 
 section MeasureSpace
 

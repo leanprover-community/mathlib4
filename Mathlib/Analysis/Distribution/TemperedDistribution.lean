@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # TemperedDistribution
 
@@ -609,7 +606,7 @@ Informally, this is usually represented as `𝓕 δ = 1`.
 -/
 theorem fourier_delta_zero : 𝓕 (delta (0 : E)) = volume.toTemperedDistribution := by
   ext f
-  simp [SchwartzMap.fourier_coe, Real.fourier_eq]
+  simp [← SchwartzMap.fourier_coe, Real.fourier_eq]
 
 end DiracDelta
 

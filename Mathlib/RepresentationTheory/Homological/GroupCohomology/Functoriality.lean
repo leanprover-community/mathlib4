@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functoriality of group cohomology
 
@@ -368,7 +365,7 @@ noncomputable def HInfRes (n : ℕ) [NeZero n] :
   X₁ := groupCohomology (A.quotientToInvariants S) n
   X₂ := groupCohomology A n
   X₃ := groupCohomology (res S.subtype A) n
-  f := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariants_lift S) n
+  f := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariantsLift S) n
   g := map S.subtype (𝟙 _) n
   zero := by rw [← map_comp, map_eq_zero _ _ _ (by simp)]
 
@@ -540,7 +537,7 @@ sending `A : Rep k G` to `Hⁿ(G ⧸ S, A^S)` and to `Hⁿ(G, A)`. -/
 @[simps]
 noncomputable def infNatTrans (S : Subgroup G) [S.Normal] (n : ℕ) :
     quotientToInvariantsFunctor k S ⋙ functor k (G ⧸ S) n ⟶ functor k G n where
-  app A := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariants_lift S) n
+  app A := map (QuotientGroup.mk' S) (ofHom <| A.ρ.quotientToInvariantsLift S) n
   naturality {X Y} φ := by simpa [← map_comp] using map_congr (by simp) (by ext; simp) _
 
 end groupCohomology

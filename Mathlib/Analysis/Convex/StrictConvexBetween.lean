@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Convex.StrictConvexSpace
 public import Mathlib.Analysis.Normed.Affine.AddTorsor
 public import Mathlib.Analysis.Normed.Affine.Isometry
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Betweenness in affine spaces for strictly convex spaces
 
@@ -122,7 +119,7 @@ lemma eq_lineMap_of_dist_eq_mul_of_dist_eq_mul (hxy : dist x y = r * dist x z)
   · obtain rfl : y = x := by simpa
     simp
   · rw [← dist_ne_zero] at hne
-    obtain ⟨a, b, _, hb, _, H⟩ := this
+    obtain ⟨a, b, -, hb, -, H⟩ := this
     rw [smul_zero, zero_add] at H
     have H' := congr(norm $H)
     rw [norm_smul, Real.norm_of_nonneg hb, ← dist_eq_norm_vsub', ← dist_eq_norm_vsub', hxy,
@@ -145,9 +142,9 @@ noncomputable def affineIsometryOfStrictConvexSpace (hi : Isometry f) : PF →�
       (fun x y => by
         apply eq_midpoint_of_dist_eq_half
         · rw [hi.dist_eq, hi.dist_eq]
-          simp only [dist_left_midpoint, Real.norm_of_nonneg zero_le_two, div_eq_inv_mul]
+          simp [div_eq_inv_mul]
         · rw [hi.dist_eq, hi.dist_eq]
-          simp only [dist_midpoint_right, Real.norm_of_nonneg zero_le_two, div_eq_inv_mul])
+          simp [div_eq_inv_mul])
       hi.continuous with
     norm_map := fun x => by simp [AffineMap.ofMapMidpoint, ← dist_eq_norm_vsub E, hi.dist_eq] }
 

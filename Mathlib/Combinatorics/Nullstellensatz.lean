@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
 
 import Mathlib.RingTheory.MvPolynomial.Groebner
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Alon's Combinatorial Nullstellensatz
 
 This is a formalization of Noga Alon's Combinatorial Nullstellensatz. It follows
@@ -181,7 +178,7 @@ private lemma Alon.of_mem_P_support {ι : Type*} (i : ι) (S : Finset R) (m : ι
     rw [← Alon.degree_P]
     apply MonomialOrder.le_degree
     rw [mem_support_iff]
-    convert he
+    exact he
   · rw [← hm]
     ext j
     by_cases hj : j = i

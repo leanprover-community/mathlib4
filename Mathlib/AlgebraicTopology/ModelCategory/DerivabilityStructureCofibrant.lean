@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The left derivability structure attached to a model category
 

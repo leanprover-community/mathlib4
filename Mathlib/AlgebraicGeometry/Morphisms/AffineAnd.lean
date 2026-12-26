@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Affine morphisms with additional ring hom property
 
@@ -95,7 +92,7 @@ lemma affineAnd_isLocal (hPi : RingHom.RespectsIso Q) (hQl : RingHom.Localizatio
     refine ⟨Γ(Y, Y.basicOpen a.val), Γ(X, X.basicOpen (f.appTop a.val)), inferInstance,
       inferInstance, inferInstance, inferInstance, inferInstance, ?_, ?_⟩
     · exact (isAffineOpen_top X).isLocalization_basicOpen (f.appTop a.val)
-    · obtain ⟨_, hf⟩ := hf a
+    · obtain ⟨-, hf⟩ := hf a
       rw [morphismRestrict_appTop, CommRingCat.hom_comp, hPi.cancel_right_isIso] at hf
       -- Not sure why the `show` fixes the following `rw` complaining about "motive is incorrect"
       have hf : Q (Scheme.Hom.app f ((Y.basicOpen a.val).ι ''ᵁ ⊤)).hom := hf
@@ -172,7 +169,7 @@ lemma targetAffineLocally_affineAnd_iff_affineLocally (hQ : RingHom.PropertyIsLo
 
 lemma targetAffineLocally_affineAnd_eq_affineLocally (hQ : RingHom.PropertyIsLocal Q) :
     targetAffineLocally (affineAnd Q) =
-      (@IsAffineHom ⊓ @affineLocally Q : MorphismProperty Scheme.{u}) := by
+      (isAffineHom ⊓ @affineLocally Q : MorphismProperty Scheme.{u}) := by
   ext X Y f
   exact targetAffineLocally_affineAnd_iff_affineLocally hQ f
 
@@ -247,19 +244,19 @@ lemma HasAffineProperty.affineAnd_iff (P : MorphismProperty Scheme.{u})
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma HasAffineProperty.affineAnd_le_isAffineHom (P : MorphismProperty Scheme.{u})
-    (hA : HasAffineProperty P (affineAnd Q)) : P ≤ @IsAffineHom := by
+    (hA : HasAffineProperty P (affineAnd Q)) : P ≤ isAffineHom := by
   intro X Y f hf
   wlog hY : IsAffine Y
-  · rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsAffineHom) _ (iSup_affineOpens_eq_top _)]
+  · rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isAffineHom) _ (iSup_affineOpens_eq_top _)]
     intro U
     exact this P hA _ (IsZariskiLocalAtTarget.restrict hf _) U.property
   rw [HasAffineProperty.iff_of_isAffine (P := P) (Q := (affineAnd Q))] at hf
-  rw [HasAffineProperty.iff_of_isAffine (P := @IsAffineHom)]
+  rw [HasAffineProperty.iff_of_isAffine (P := isAffineHom)]
   exact hf.1
 
 lemma HasAffineProperty.affineAnd_eq_of_propertyIsLocal {P P' : MorphismProperty Scheme.{u}}
     (hP : HasAffineProperty P (affineAnd Q)) [HasRingHomProperty P' Q] :
-    P = (@IsAffineHom ⊓ P' : MorphismProperty Scheme.{u}) := by
+    P = (isAffineHom ⊓ P' : MorphismProperty Scheme.{u}) := by
   rw [HasAffineProperty.eq_targetAffineLocally (P := P),
     targetAffineLocally_affineAnd_eq_affineLocally,
     HasRingHomProperty.eq_affineLocally (P := P')]

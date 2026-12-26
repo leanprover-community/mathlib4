@@ -23,9 +23,9 @@ This file defines the deficiency and its truncated variant.
 
 ## Main definitions
 
-- `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
+* `ValueDistribution.deficiency`: the deficiency of `a`, the `liminf` as `r → ∞` of the quotient
   `proximity f a r / characteristic f ⊤ r`.
-- `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
+* `ValueDistribution.truncatedDeficiency`: the truncated deficiency of `a`, one minus the `limsup`
   as `r → ∞` of the quotient `truncatedLogCounting f a r / characteristic f ⊤ r`. The truncated
   logarithmic counting function counts the solutions of `f = a` without multiplicity.
 
@@ -41,10 +41,12 @@ deficiencies, these hypotheses follow from `ValueDistribution.isBigO_proximity_c
 and `ValueDistribution.isBigO_truncatedLogCounting_characteristic_top`, using
 `Asymptotics.div_isBoundedUnder_of_isBigO`.
 
-See Section VII.3 of [Lang, *Introduction to Complex Hyperbolic Spaces*][lang1987], Section 2.5 of
-[Hayman, *Meromorphic Functions*][hayman1964] or Section 2.3 of [Noguchi-Winkelmann, *Nevanlinna
-Theory in Several Complex Variables and Diophantine Approximation*][noguchiwinkelmann2014]
-for a detailed discussion.
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_], Section VII.3
+* {cite "hayman1964"}[W. K. Hayman, _Meromorphic Functions_], Section 2.5
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_], Section 2.3
 -/
 
 @[expose] public section
@@ -63,7 +65,7 @@ section Definitions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /--
-The **deficiency** of a value `a`: the asymptotic proportion of the characteristic function that
+The *deficiency* of a value `a`: the asymptotic proportion of the characteristic function that
 stems from the proximity function, i.e. from radii `r` where `f` is close to `a` on a large portion
 of the circle `‖z‖ = r`. Values with positive deficiency are attained less often than the First Main
 Theorem allows.
@@ -72,7 +74,7 @@ noncomputable def deficiency (f : ℂ → E) (a : WithTop E) : ℝ :=
   liminf (fun r ↦ proximity f a r / characteristic f ⊤ r) atTop
 
 /--
-The **truncated deficiency** of a value `a`, defined through the truncated logarithmic counting
+The *truncated deficiency* of a value `a`, defined through the truncated logarithmic counting
 function `truncatedLogCounting f a`, which counts the solutions of `f = a` without multiplicity. It
 measures both the deficiency of `a` and the asymptotic amount of ramification of `f` over `a`. For
 meromorphic functions with unbounded characteristic function, the truncated deficiency dominates the

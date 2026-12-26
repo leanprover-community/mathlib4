@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.Ideal.Oka
 public import Mathlib.RingTheory.Noetherian.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Noetherian rings and prime ideals
 
@@ -22,7 +19,7 @@ set_option doc.verso.suggestions false
 
 ## References
 
-- {cite "cohen1950"}[I. S. Cohen, _Commutative rings with restricted minimum condition_],
+* {cite "cohen1950"}[I. S. Cohen, _Commutative rings with restricted minimum condition_],
   Theorem 2
 -/
 

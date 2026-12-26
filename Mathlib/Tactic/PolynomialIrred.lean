@@ -15,9 +15,6 @@ import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `polynomial_irred`
 

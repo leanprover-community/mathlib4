@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Projective Spaces
 
@@ -254,7 +251,7 @@ theorem linearIndependent_pair_iff_ne {D D' : ℙ K V} :
     rw [LinearIndependent.pair_iff' (rep_ne_zero _)]
     refine ⟨fun h hD ↦ h 1 (by simp [hD]), fun h a hD ↦ h ?_⟩
     rw [eq_comm, ← mk_rep D, ← mk_rep D', mk_eq_mk_iff]
-    suffices a ≠ 0 by refine ⟨(Ne.isUnit this).unit, by simp [← hD]⟩
+    suffices a ≠ 0 from ⟨(Ne.isUnit this).unit, by simp [← hD]⟩
     exact fun ha ↦ D'.rep_ne_zero (by simp [← hD, ha])
 
 theorem linearIndepOn_pair (D D' : ℙ K V) :

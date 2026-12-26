@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Integral.PeakFunction
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Euler's infinite product for the sine function
 
 This file proves the infinite product formula
@@ -100,7 +97,7 @@ theorem integral_sin_mul_sin_mul_cos_pow_eq (hn : 2 ≤ n) :
     intro x _
     have c := HasDerivAt.comp (x : ℂ) (hasDerivAt_pow (n - 1) _) (Complex.hasDerivAt_cos x)
     convert ((Complex.hasDerivAt_sin x).fun_mul c).comp_ofReal using 1
-    · simp only [Complex.ofReal_sin, Complex.ofReal_cos, Function.comp]
+    · simp [Function.comp]
     · simp only [Complex.ofReal_cos, Complex.ofReal_sin]
       rw [mul_neg, mul_neg, ← sub_eq_add_neg, Function.comp_apply]
       congr 1
@@ -235,11 +232,9 @@ theorem sin_pi_mul_eq (z : ℂ) (n : ℕ) :
           ∫ x in (0 : ℝ)..π / 2, Complex.cos (2 * z * x) * (cos x : ℂ) ^ (2 * n.succ)) =
         (2 * n + 1) / (2 * n + 2) * B by
       rw [this, Complex.ofReal_mul, Complex.ofReal_div]
-      have : (C : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (integral_cos_pow_pos _).ne'
       have : 2 * (n : ℂ) + 1 ≠ 0 := by
         convert (Nat.cast_add_one_ne_zero (2 * n) : (↑(2 * n) + 1 : ℂ) ≠ 0)
         simp
-      have : (n : ℂ) + 1 ≠ 0 := Nat.cast_add_one_ne_zero n
       simp [field]
     convert integral_cos_mul_cos_pow_even n hz
     rw [Nat.cast_succ]

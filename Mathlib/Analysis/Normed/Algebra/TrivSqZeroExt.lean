@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Instances.TrivSqZeroExt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results on `TrivSqZeroExt R M` related to the norm
 
@@ -211,8 +208,7 @@ example :
 
 set_option backward.isDefEq.respectTransparency false in
 theorem norm_def (x : tsze R M) : ‖x‖ = ‖fst x‖ + ‖snd x‖ := by
-  erw [WithLp.norm_seminormedAddCommGroupToProd]
-  rw [WithLp.prod_norm_eq_add (by simp)]
+  rw [WithLp.norm_seminormedAddCommGroupToProd, WithLp.prod_norm_eq_add (by simp)]
   simp only [WithLp.toLp_fst, ENNReal.toReal_one, Real.rpow_one, WithLp.toLp_snd, ne_eq,
     one_ne_zero, not_false_eq_true, div_self, fst, snd]
 

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Lie.Solvable
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent Lie algebras
 
@@ -21,10 +18,10 @@ carries a natural concept of nilpotency. We define these here via the lower cent
 
 ## Main definitions
 
-  * `LieModule.lowerCentralSeries`
-  * `LieModule.IsNilpotent`
-  * `LieModule.maxNilpotentSubmodule`
-  * `LieAlgebra.maxNilpotentIdeal`
+* `LieModule.lowerCentralSeries`
+* `LieModule.IsNilpotent`
+* `LieModule.maxNilpotentSubmodule`
+* `LieAlgebra.maxNilpotentIdeal`
 
 ## Tags
 

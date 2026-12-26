@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The “almost everywhere” filter of co-null sets.
 

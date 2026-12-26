@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.FundamentalGroupoid.Basic
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homotopy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homotopic maps induce isomorphic functors on the fundamental groupoid
 

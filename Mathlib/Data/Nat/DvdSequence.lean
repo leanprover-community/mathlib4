@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Algebra.Group.Action.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Divisibility sequences
 

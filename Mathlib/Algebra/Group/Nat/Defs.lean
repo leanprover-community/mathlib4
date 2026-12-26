@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Monoid
 public import Mathlib.Data.Nat.FoundationalLibraryNote
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The natural numbers form a monoid
 

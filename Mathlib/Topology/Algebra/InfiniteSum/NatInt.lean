@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Order.Filter.AtTopBot.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sums and products over `ℕ` and `ℤ`
 
@@ -193,10 +190,13 @@ protected theorem Multipliable.prod_mul_tprod_nat_mul'
   h.hasProd.prod_range_mul.tprod_eq.symm
 
 @[to_additive]
-theorem tprod_eq_zero_mul'
+theorem tprod_eq_zero_mul
     {f : ℕ → M} (hf : Multipliable (fun n ↦ f (n + 1))) :
     ∏' b, f b = f 0 * ∏' b, f (b + 1) := by
   simpa only [prod_range_one] using hf.prod_mul_tprod_nat_mul'.symm
+
+@[to_additive (attr := deprecated (since := "2026-11-23"))]
+alias tprod_eq_zero_mul' := tprod_eq_zero_mul
 
 @[to_additive]
 theorem tprod_even_mul_odd {f : ℕ → M} (he : Multipliable fun k ↦ f (2 * k))
@@ -240,7 +240,7 @@ protected theorem Multipliable.prod_mul_tprod_nat_add [T2Space G] {f : ℕ → G
 @[to_additive]
 protected theorem Multipliable.tprod_eq_zero_mul [T2Space G] {f : ℕ → G} (hf : Multipliable f) :
     ∏' b, f b = f 0 * ∏' b, f (b + 1) :=
-  tprod_eq_zero_mul' <| (multipliable_nat_add_iff 1).2 hf
+  tprod_eq_zero_mul <| (multipliable_nat_add_iff 1).2 hf
 
 /-- For `f : ℕ → G`, the product `∏' k, f (k + i)` tends to one. This does not require a
 multipliability assumption on `f`, as otherwise all such products are one. -/
@@ -357,7 +357,7 @@ lemma HasProd.of_nat_of_neg_add_one {f : ℤ → M}
   have : IsCompl (Set.range ((↑) : ℕ → ℤ)) (Set.range Int.negSucc) := by
     constructor
     · rw [disjoint_iff_inf_le]
-      rintro _ ⟨⟨i, rfl⟩, ⟨j, ⟨⟩⟩⟩
+      rintro - ⟨⟨i, rfl⟩, ⟨j, ⟨⟩⟩⟩
     · rw [codisjoint_iff_le_sup]
       rintro (i | j) <;> simp
   exact (Nat.cast_injective.hasProd_range_iff.mpr hf₁).mul_isCompl

@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Matroid.Rank.Cardinal
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transcendence basis
 
@@ -209,13 +206,13 @@ theorem IsTranscendenceBasis.sumElim_comp [NoZeroDivisors A] {x : ι → S} {y :
   set Sy := adjoin S (range y)
   let _ : Algebra Rxy Sy := by
     refine (Subalgebra.inclusion (T := Sy.restrictScalars Rx) <| adjoin_le ?_).toAlgebra
-    rintro _ ⟨i, rfl⟩; exact subset_adjoin (s := range y) ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩; exact subset_adjoin (s := range y) ⟨i, rfl⟩
   have : IsScalarTower Rxy Sy A := .of_algebraMap_eq fun ⟨a, _⟩ ↦ show a = _ from rfl
   have : IsScalarTower Rx Rxy Sy := .of_algebraMap_eq fun ⟨a, _⟩ ↦ Subtype.ext rfl
   have : Algebra.IsAlgebraic Rxy Sy := by
     refine ⟨fun ⟨a, ha⟩ ↦ adjoin_induction ?_ (fun _ ↦ .extendScalars (R := Rx) ?_ ?_)
       (fun _ _ _ _ ↦ .add) (fun _ _ _ _ ↦ .mul) ha⟩
-    · rintro _ ⟨i, rfl⟩; exact isAlgebraic_algebraMap (⟨y i, subset_adjoin ⟨i, rfl⟩⟩ : Rxy)
+    · rintro - ⟨i, rfl⟩; exact isAlgebraic_algebraMap (⟨y i, subset_adjoin ⟨i, rfl⟩⟩ : Rxy)
     · exact fun _ _ ↦ (Subtype.ext <| hy.1.algebraMap_injective <| Subtype.ext_iff.mp ·)
     · exact (hx.isAlgebraic.isAlgebraic _).algHom (IsScalarTower.toAlgHom Rx S Sy)
   exact .trans _ Sy _
@@ -243,7 +240,7 @@ theorem IsTranscendenceBasis.isAlgebraic_field {F E : Type*} {x : ι → E}
   have := hx.isAlgebraic
   set S := range x
   let : Algebra (adjoin F S) (IntermediateField.adjoin F S) :=
-    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toRingHom.toAlgebra
+    (Subalgebra.inclusion (IntermediateField.algebra_adjoin_le_adjoin F S)).toAlgebra
   have : IsScalarTower (adjoin F S) (IntermediateField.adjoin F S) E :=
     IsScalarTower.of_algebraMap_eq (congrFun rfl)
   exact Algebra.IsAlgebraic.extendScalars (R := adjoin F S) (Subalgebra.inclusion_injective _)
@@ -316,7 +313,7 @@ theorem matroid_isBasis_iff [IsDomain A] {s t : Set A} : (matroid R A).IsBasis s
     (fun ha ↦ tr (isAlgebraic_algebraMap (⟨a, subset_adjoin ha⟩ : adjoin R s)))
       ⟨.insert h.1 (by rwa [image_id]), insert_subset ha h.2⟩,
     fun alg a ha h ↦ ((AlgebraicIndepOn.insert_iff ha).mp h.1).2 <| by
-      rw [image_id]; exact alg _ <| h.2 <| mem_insert ..⟩
+      rw [image_id]; exact alg _ <| h.2 <| mem_insert_self ..⟩
 
 open Subsingleton in
 theorem matroid_isBasis_iff_of_subsingleton [Subsingleton A] {s t : Set A} :

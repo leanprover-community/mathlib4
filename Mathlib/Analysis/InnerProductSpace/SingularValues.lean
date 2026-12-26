@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 
 import Mathlib.LinearAlgebra.Eigenspace.Zero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Singular values for finite-dimensional linear maps
 

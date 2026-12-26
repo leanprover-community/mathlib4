@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.LinearMap.Index
 public import Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fredholm operators between topological vector spaces
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap
 
 import Mathlib.Algebra.Order.Field.Power
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The derivative of continuous affine maps
 

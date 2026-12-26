@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Rank
 
 import Mathlib.Basic.Finite.Sigma
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of a rank function to natural numbers
 
@@ -39,7 +36,7 @@ instance (y : P.II) : Finite { x // P.AncestralRel x y } := by
   let U := Σ (d : Fin (P.p y).val.dim), ⦋d⦌ ⟶ ⦋(P.p y).val.toN.toS.dim⦌
   let ψ : U → X.S := fun ⟨d, f⟩ ↦ S.mk (X.map f.op (P.p y).val.simplex)
   have h (t : T) : ∃ u, ψ u = t.val.val.toS := by
-    obtain ⟨f, _, hf⟩ := N.le_iff_exists_mono.1 t.property.2.le
+    obtain ⟨f, -, hf⟩ := N.le_iff_exists_mono.1 t.property.2.le
     refine ⟨⟨⟨t.val.val.dim, ?_⟩, f⟩, ?_⟩
     · simpa using SSet.N.dim_lt_of_lt t.property.2
     · rwa [SSet.S.ext_iff]

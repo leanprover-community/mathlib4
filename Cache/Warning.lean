@@ -7,6 +7,9 @@ module
 
 public import Cache.Query
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Read-time advisories
 
@@ -44,12 +47,13 @@ def scopeIsHead : IO.CacheM Bool := do
 Condition to determine if a non-default scope warning should be printed.
 
 Returns `true` if any of these hold:
-0. `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
+
+* (0) `--unsafe` was passed (`unsafeWindow?` is `some _`): the read walks several
    fork commits and trusts whoever built each of them
-1. `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
+* (1) `MATHLIB_CACHE_REPO_SCOPE` is set in the environment (any non-empty value)
    and differs from the checked-out HEAD (see `scopeIsHead`)
-2. `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
-3. `--repo` was passed and does not match the git remote (`detectedRepo?`)
+* (2) `--cache-from` selects a list that is not a prefix of the resolved repo's default chain
+* (3) `--repo` was passed and does not match the git remote (`detectedRepo?`)
 
 `detectedRepo?` is the repo reported by the git remote (from `resolveRepo`,
 probed once per command); it is `none` if it could not be determined.
@@ -93,9 +97,9 @@ Print a prominent security warning to stderr when reading at a non-default scope
 
 The warning includes:
 
-- A clear statement that the user is trusting artifacts at a non-default scope
-- The scope details (container, repo, SHA as applicable)
-- Why the warning is being issued (which condition triggered it)
+* A clear statement that the user is trusting artifacts at a non-default scope
+* The scope details (container, repo, SHA as applicable)
+* Why the warning is being issued (which condition triggered it)
 -/
 def printNonDefaultScopeWarning (repo : String) (triggerReason : String) : IO Unit := do
   let lines : List String := [
@@ -220,17 +224,17 @@ generic divergence warning applies.
 The fork hint fires only for a naive `cache get` on a fork checkout whose
 HEAD has no published fork cache:
 
-- not in `--unsafe` mode (that read already walked fork scopes and reported
+* not in `--unsafe` mode (that read already walked fork scopes and reported
   what they served)
-- no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
+* no `--scope=` / `MATHLIB_CACHE_REPO_SCOPE` set (the user has already picked
   a scope and the non-default-scope warning did the talking)
-- no `--cache-from` override (the user has taken explicit responsibility for
+* no `--cache-from` override (the user has taken explicit responsibility for
   the lookup chain)
-- the repo is a fork, not the canonical repo: the canonical repo doesn't build
+* the repo is a fork, not the canonical repo: the canonical repo doesn't build
   into the per-commit `forks` namespace this hint points at
-- HEAD is not an ancestor of `master`: misses there are master-container lag
+* HEAD is not an ancestor of `master`: misses there are master-container lag
   (CI still building master), which no fork scope can serve
-- the fork marker for HEAD is absent; when it is present the HEAD scope was
+* the fork marker for HEAD is absent; when it is present the HEAD scope was
   already read and came up short anyway, so pointing back at it would not help
 
 Guards are ordered cheapest first; the marker probe (one HTTPS round-trip)

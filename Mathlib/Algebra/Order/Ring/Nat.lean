@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Parity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The natural numbers form an ordered semiring
 
@@ -39,6 +36,6 @@ instance instLinearOrderedCommMonoidWithZero : LinearOrderedCommMonoidWithZero �
 /-! ## Miscellaneous lemmas -/
 
 lemma isCompl_even_odd : IsCompl { n : ℕ | Even n } { n | Odd n } := by
-  simp only [← Set.compl_ofPred, isCompl_compl, ← not_even_iff_odd]
+  simp [← Set.compl_ofPred, isCompl_compl, ← not_even_iff_odd]
 
 end Nat

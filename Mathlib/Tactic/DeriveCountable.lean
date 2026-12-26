@@ -14,10 +14,6 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Data.Nat.Pairing
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-!
 # `Countable` deriving handler
 
@@ -30,20 +26,20 @@ namespace Mathlib.Deriving.Countable
 open Lean Parser.Term Elab Deriving Meta
 
 /-!
-### Theory
+## Theory
 
 We use the `Nat.pair` function to encode an inductive type in the natural numbers,
 following a pattern similar to the tagged s-expressions used in Scheme/Lisp.
 We develop a little theory to make constructing the injectivity functions very straightforward.
 
 This is easiest to explain by example. Given a type
-```lean
+```code lean
 inductive T (α : Type)
   | a (n : α)
   | b (n m : α) (t : T α)
 ```
 the deriving handler constructs the following three declarations:
-```lean
+```code lean
 noncomputable def T.toNat (α : Type) [Countable α] : T α → ℕ
   | a n => Nat.pair 0 (Nat.pair (encode n) 0)
   | b n m t => Nat.pair 1 (Nat.pair (encode n) (Nat.pair (encode m) (Nat.pair t.toNat 0)))
@@ -103,7 +99,7 @@ theorem pair_encode_step {p : Prop} {α : Sort*} [Countable α]
   cons_eq_imp fun ha => h (encode_injective ha)
 
 /-!
-### Implementation
+## Implementation
 -/
 
 /-!

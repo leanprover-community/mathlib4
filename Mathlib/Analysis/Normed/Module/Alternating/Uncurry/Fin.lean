@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.Alternating.Curry
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uncurrying continuous alternating maps
 
@@ -35,10 +32,10 @@ not only a field of characteristic zero.
 
 ## Main results
 
-- `ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft`:
+* `ContinuousAlternatingMap.alternatizeUncurryFin_curryLeft`:
   the round-trip formula for currying/uncurrying, see above.
 
-- `ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
+* `ContinuousAlternatingMap.alternatizeUncurryFin_alternatizeUncurryFinLM_comp_of_symmetric`:
   If `f` is a symmetric bilinear map taking values in the space of continuous alternating maps,
   then the twice uncurried `f` is zero.
 

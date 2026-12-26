@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Division and inversion for `interval_dyadic_real`
 

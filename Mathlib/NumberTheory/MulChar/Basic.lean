@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.OrderOfElement
 
 import Mathlib.Algebra.CharP.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplicative characters of finite rings and fields
 
@@ -383,8 +380,7 @@ noncomputable def mulEquivToUnitHom : MulChar R R' ≃* (Rˣ →* R'ˣ) :=
     map_mul' := by
       intro χ ψ
       ext
-      simp only [Equiv.toFun_as_coe, coe_equivToUnitHom, coeToFun_mul, Pi.mul_apply,
-        MonoidHom.mul_apply, Units.val_mul]
+      simp
   }
 
 /--

@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Localization.NumDen
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rational root theorem and integral root theorem
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Homology.SpectralObject.Basic
 public import Mathlib.CategoryTheory.Triangulated.HomologicalFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spectral objects in triangulated categories
 

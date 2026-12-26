@@ -9,9 +9,6 @@ public import Mathlib.Init
 
 import Mathlib.Tactic.CrossRefAttribute
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Types that are empty
 

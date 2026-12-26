@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.NumberTheory.EllipticDivisibilitySequence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Division polynomials of Weierstrass curves
 

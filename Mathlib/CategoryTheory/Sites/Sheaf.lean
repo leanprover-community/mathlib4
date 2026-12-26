@@ -12,9 +12,6 @@ public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
 public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sheaves taking values in a category
 
@@ -252,7 +249,7 @@ lemma IsSheaf.hom_ext_ofArrows
     {x y : E ⟶ P.obj (op S)} (h : ∀ i, x ≫ P.map (f i).op = y ≫ P.map (f i).op) :
     x = y := by
   apply hP.hom_ext ⟨_, hf⟩
-  rintro ⟨Z, _, _, g, _, ⟨i⟩, rfl⟩
+  rintro ⟨Z, -, -, g, -, ⟨i⟩, rfl⟩
   dsimp
   rw [P.map_comp, reassoc_of% (h i)]
 

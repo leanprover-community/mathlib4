@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Monotone
 public import Mathlib.Order.Cover
 public import Mathlib.Order.LatticeIntervals
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modular Lattices
 

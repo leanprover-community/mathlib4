@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 import Mathlib.CategoryTheory.Limits.Types.Equalizers
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Type-valued flat functors
 
@@ -45,7 +42,7 @@ lemma Functor.isCofiltered_elements
   cone_objs x y := by
     let h := mapIsLimitOfPreservesOfIsLimit F _ _ (prodIsProd x.obj y.obj)
     let h' := Types.binaryProductLimit (F.obj x.obj) (F.obj y.obj)
-    refine ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, y.val⟩),
+    exact ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, y.val⟩),
       Elements.homMk prod.fst
         (ConcreteCategory.congr_hom (h'.conePointUniqueUpToIso_hom_comp h (.mk .left)) _),
       Elements.homMk prod.snd
@@ -54,7 +51,7 @@ lemma Functor.isCofiltered_elements
   cone_maps x y f g := by
     let h := isLimitForkMapOfIsLimit F _ (equalizerIsEqualizer f.hom g.hom)
     let h' := (Types.equalizerLimit (g := F.map f.hom) (h := F.map g.hom)).isLimit
-    refine ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, by simp⟩),
+    exact ⟨.mk ((h'.conePointUniqueUpToIso h).hom ⟨x.val, by simp⟩),
       Elements.homMk (equalizer.ι f.hom g.hom)
         congr($(h'.conePointUniqueUpToIso_hom_comp h .zero) ⟨x.val, by simp⟩),
       by ext; exact equalizer.condition f.hom g.hom⟩

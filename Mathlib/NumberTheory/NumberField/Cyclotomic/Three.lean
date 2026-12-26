@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.RingTheory.Fintype
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Third Cyclotomic Field
 

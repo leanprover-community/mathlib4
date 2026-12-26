@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
 import Mathlib.CategoryTheory.GuitartExact.Prod
 import Mathlib.CategoryTheory.Localization.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product of derivability structures
 

@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Measure
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connect the algebraic definition and measure theory for the volume of a simplex
 
@@ -35,11 +32,14 @@ public section
 namespace Affine.Simplex
 variable {V P : Type*}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-variable [MetricSpace P] [NormedAddTorsor V P] [MeasurableSpace P] [BorelSpace P]
+variable [MetricSpace P] [NormedAddTorsor V P] [MeasurableSpace P]
 variable {n : ℕ}
 
-theorem measurableSet_closedInterior (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
+theorem measurableSet_closedInterior [OpensMeasurableSpace P]
+    (s : Simplex ℝ P n) : MeasurableSet s.closedInterior :=
   s.isClosed_closedInterior.measurableSet
+
+variable [BorelSpace P]
 
 /--
 The volume of the cross section of a simplex is scaled from the base. This is an intermediate

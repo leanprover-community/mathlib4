@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Bird.Correctness  -- shak
 public import Mathlib.Tactic.Determinant.Bird.Cert
 public import Mathlib.Tactic.Determinant.Echelon.Cert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `norm_det` simproc and `eval_det` tactic
 
