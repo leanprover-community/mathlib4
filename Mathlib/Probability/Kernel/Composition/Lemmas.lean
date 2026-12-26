@@ -136,4 +136,14 @@ lemma compProd_map [IsSFiniteKernel κ] {f : β → γ} (hf : Measurable f) :
   _ = (μ ⊗ₘ κ).map (Prod.map id f) := by
     rw [Kernel.id, Kernel.deterministic_parallelComp_deterministic, deterministic_comp_eq_map]
 
+
+/-- Pushing `μ ⊗ₘ (κ.comap f hf)` forward along `Prod.map f id` yields `μ.map f ⊗ₘ κ`. -/
+lemma map_prodMap_id_compProd_comap [SFinite μ] {κ : Kernel γ β} [IsSFiniteKernel κ]
+    {f : α → γ} (hf : Measurable f) :
+    (μ ⊗ₘ κ.comap f hf).map (Prod.map f id) = μ.map f ⊗ₘ κ := by
+  ext s hs
+  rw [Measure.map_apply (by fun_prop) hs, Measure.compProd_apply (by measurability),
+    Measure.compProd_apply hs, lintegral_map (Kernel.measurable_kernel_prodMk_left hs) hf]
+  rfl
+
 end MeasureTheory.Measure

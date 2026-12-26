@@ -169,11 +169,7 @@ lemma HasCondDistrib.comp_right {f : 𝓩 → 𝓧}
         rw [AEMeasurable.map_map_of_aemeasurable (by fun_prop) (by fun_prop)]
         rfl
     _ = (P.map Z ⊗ₘ κ.comap f hf).map (Prod.map f id) := by rw [h.map_eq]
-    _ = (P.map Z).map f ⊗ₘ κ := by
-        ext s hs
-        rw [Measure.map_apply (by fun_prop) hs, Measure.compProd_apply (by measurability),
-          Measure.compProd_apply hs, lintegral_map (Kernel.measurable_kernel_prodMk_left hs) hf]
-        rfl
+    _ = (P.map Z).map f ⊗ₘ κ := Measure.map_prodMap_id_compProd_comap hf
     _ = P.map (f ∘ Z) ⊗ₘ κ := by
         rw [AEMeasurable.map_map_of_aemeasurable hf.aemeasurable (by fun_prop)]
 
