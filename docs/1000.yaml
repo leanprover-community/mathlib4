@@ -2776,6 +2776,10 @@ Q4666729X:
 
 Q4667501:
   title: Abhyankar–Moh theorem
+  authors: Alexander Ross Cohen (Other Mindset Lab), with Claude models (Anthropic)
+  date: 2026-12-03
+  url: https://github.com/OtherMindset/koras-russell-lean/blob/3a0ac2a97e5a7bbc9519cd3d9dc0bf2789240447/KorasRussell/AMS/Final.lean#L21-L30
+  comment: "In three forms (degree divisibility, line embedding, embedding), over any field of characteristic zero, following Makar-Limanov's proof (arXiv:1212.0163). Preprint: https://doi.org/10.5281/zenodo.25299930. A concurrent, independent formalization by a different route (approximate roots) is in Google DeepMind's PaperLib: https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/AlgebraicGeometry/AffineSurfaceFibration/AbhyankarMohSuzuki.lean"
 
 Q4677985:
   title: Acyclic models theorem
