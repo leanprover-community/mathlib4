@@ -78,12 +78,9 @@ lemma exists_ltSeries_of_hasGoingUp [Algebra.HasGoingUp R S]
     simpa [PrimeSpectrum.ext_iff] using lo.over.symm
   | cons l q lt ih =>
     simp only [RelSeries.head_cons] at lo
-    obtain ⟨Q, PQlt, hQ, Qlo⟩ :=
-      Ideal.exists_ideal_gt_liesOver_of_lt P lt
+    obtain ⟨Q, PQlt, hQ, Qlo⟩ := Ideal.exists_ideal_gt_liesOver_of_lt P lt
     obtain ⟨L, len, head, spec⟩ := ih Q
-    refine ⟨L.cons ⟨P, inferInstance⟩ (by
-      simp_all only [Set.mem_ofPred_eq]
-      exact PQlt), by simpa using len, rfl, ?_⟩
+    refine ⟨L.cons ⟨P, inferInstance⟩ (by simpa [head]), by simpa using len, rfl, ?_⟩
     simpa [spec, PrimeSpectrum.ext_iff] using lo.over.symm
 
 end Ideal
@@ -98,10 +95,8 @@ along `Spec S → Spec R`. -/
 lemma iff_specializingMap_primeSpectrumComap :
     Algebra.HasGoingUp R S ↔
       SpecializingMap (PrimeSpectrum.comap (algebraMap R S)) := by
-  refine ⟨?_, fun h ↦ ⟨fun {q} hq P hP hlt ↦ ?_⟩⟩
-  · intro h P q hq
-    simp only [flip] at hq
-    rw [← PrimeSpectrum.le_iff_specializes] at hq
+  refine ⟨fun h P q hq ↦ ?_, fun h ↦ ⟨fun {q} hq P hP hlt ↦ ?_⟩⟩
+  · rw [flip, ← PrimeSpectrum.le_iff_specializes] at hq
     obtain ⟨Q, hle, hQ, h⟩ := P.asIdeal.exists_ideal_ge_liesOver_of_le (q := q.asIdeal)
       (p := P.asIdeal.under R) hq
     refine ⟨⟨Q, hQ⟩, (PrimeSpectrum.le_iff_specializes P _).mp hle, ?_⟩
@@ -113,6 +108,18 @@ lemma iff_specializingMap_primeSpectrumComap :
     refine ⟨Q.asIdeal, (PrimeSpectrum.le_iff_specializes _ _).mpr hs, Q.isPrime, ⟨?_⟩⟩
     simpa [PrimeSpectrum.ext_iff] using heq.symm
 
+/-- Given an `R`-algebra `S` with the going up property, if the induced map `Spec B → Spec A`
+is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
+theorem ringKrullDim_le_of_comap_surjective [Algebra.HasGoingUp R S]
+    (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S))) :
+    ringKrullDim R ≤ ringKrullDim S := by
+  let f := PrimeSpectrum.comap (algebraMap R S)
+  refine Order.krullDim_le_of_gt_fibration f ?_ hsurj
+  intro P q hpq
+  obtain ⟨Q, hPQ, hQprime, hQover⟩ := Ideal.exists_ideal_gt_liesOver_of_lt
+    (p := (f P).asIdeal) (q := q.asIdeal) P.asIdeal ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).mpr hpq)
+  exact ⟨⟨Q, hQprime⟩, hPQ, PrimeSpectrum.ext_iff.mpr hQover.over.symm⟩
+
 variable (R S) in
 @[stacks 00HX]
 lemma trans (T : Type*) [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -120,9 +127,7 @@ lemma trans (T : Type*) [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower 
     Algebra.HasGoingUp R T := by
   rw [iff_specializingMap_primeSpectrumComap, IsScalarTower.algebraMap_eq R S T]
   simp only [PrimeSpectrum.comap_comp]
-  apply SpecializingMap.comp
-  · rwa [← iff_specializingMap_primeSpectrumComap]
-  · rwa [← iff_specializingMap_primeSpectrumComap]
+  apply SpecializingMap.comp <;> rwa [← iff_specializingMap_primeSpectrumComap]
 
 /-- Integral algebras satisfy the going up property. -/
 @[stacks 00GU]
