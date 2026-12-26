@@ -319,19 +319,23 @@ instance [Preorder ι] [∀ i, LT (β i)] [∀ i, DenselyOrdered (β i)] :
       · simp [Function.update_of_ne hj.ne' a]
       · simp [ha₂]
 
-theorem Lex.noMaxOrder' [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
+theorem Lex.noMaxOrder [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
     NoMaxOrder (Lex (∀ i, β i)) where
   exists_gt a := by
     obtain ⟨b, hb⟩ := exists_gt (a.ofLex i)
     classical exact ⟨⟨Function.update a.ofLex i b⟩, i, fun j hj ↦
       (Function.update_of_ne hj.ne b a.ofLex).symm, by simp [*]⟩
 
-theorem Colex.noMaxOrder' [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
+@[deprecated (since := "2026-11-23")] alias Lex.noMaxOrder' := Pi.Lex.noMaxOrder
+
+theorem Colex.noMaxOrder [Preorder ι] [∀ i, LT (β i)] (i : ι) [NoMaxOrder (β i)] :
     NoMaxOrder (Colex (∀ i, β i)) where
   exists_gt a := by
     obtain ⟨b, hb⟩ := exists_gt (a.ofColex i)
     classical exact ⟨⟨Function.update a.ofColex i b⟩, i, fun j hj ↦
       (Function.update_of_ne hj.ne' b a.ofColex).symm, by simp [*]⟩
+
+@[deprecated (since := "2026-11-23")] alias Colex.noMaxOrder' := Pi.Colex.noMaxOrder
 
 instance [LinearOrder ι] [WellFoundedLT ι] [Nonempty ι] [∀ i, PartialOrder (β i)]
     [∀ i, NoMaxOrder (β i)] : NoMaxOrder (Lex (∀ i, β i)) where
