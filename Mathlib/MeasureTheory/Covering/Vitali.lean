@@ -357,7 +357,7 @@ theorem exists_disjoint_covering_ae
       ⋃ n : ℕ, {x ∈ s ∩ U.set n | C x ≤ n} \ ⋃ a ∈ ⋃ n, (F n).val, B a := by
     intro x ⟨hxs, hx⟩
     obtain ⟨n, hn⟩ := exists_nat_ge (C x)
-    obtain ⟨k, hk⟩ : ∃ k, x ∈ U.set k := by simpa [← U.spanning] using mem_univ x
+    obtain ⟨k, hk⟩ : ∃ k, x ∈ U.set k := U.exists_mem x
     exact mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
       (le_max_right _ _) hk⟩, hn.trans (Nat.cast_le.2 (le_max_left _ _))⟩, hx⟩
   refine measure_mono_null this (measure_iUnion_null fun n ↦ ?_)

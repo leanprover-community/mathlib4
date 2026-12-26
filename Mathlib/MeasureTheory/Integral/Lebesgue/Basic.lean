@@ -251,23 +251,31 @@ theorem setLIntegral_mono {s : Set α} {f g : α → ℝ≥0∞} (hg : Measurabl
     (hfg : ∀ x ∈ s, f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
   setLIntegral_mono_ae hg.aemeasurable (ae_of_all _ hfg)
 
-theorem setLIntegral_mono_ae' {s : Set α} {f g : α → ℝ≥0∞} (hs : MeasurableSet s)
+theorem setLIntegral_mono_ae' {s : Set α} {f g : α → ℝ≥0∞} (hs : NullMeasurableSet s μ)
     (hfg : ∀ᵐ x ∂μ, x ∈ s → f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
-  lintegral_mono_ae <| (ae_restrict_iff' hs).2 hfg
+  lintegral_mono_ae <| (ae_restrict_iff'₀ hs).2 hfg
 
 theorem setLIntegral_mono' {s : Set α} {f g : α → ℝ≥0∞} (hs : MeasurableSet s)
     (hfg : ∀ x ∈ s, f x ≤ g x) : ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x in s, g x ∂μ :=
-  setLIntegral_mono_ae' hs (ae_of_all _ hfg)
+  setLIntegral_mono_ae' hs.nullMeasurableSet (ae_of_all _ hfg)
 
 theorem setLIntegral_le_lintegral (s : Set α) (f : α → ℝ≥0∞) :
     ∫⁻ x in s, f x ∂μ ≤ ∫⁻ x, f x ∂μ :=
   lintegral_mono' Measure.restrict_le_self le_rfl
 
+lemma mul_le_setLIntegral_ae {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hf : AEMeasurable f (μ.restrict s))
+    (hc : ∀ᵐ x ∂μ, x ∈ s → c ≤ f x) :
+    c * μ s ≤ ∫⁻ x in s, f x ∂μ := by
+  simpa using setLIntegral_mono_ae hf hc
+
+lemma mul_le_setLIntegral_ae' {f : α → ℝ≥0∞} {c : ℝ≥0∞} (hs : NullMeasurableSet s μ)
+    (hc : ∀ᵐ x ∂μ, x ∈ s → c ≤ f x) :
+    c * μ s ≤ ∫⁻ x in s, f x ∂μ := by
+  simpa using setLIntegral_mono_ae' hs hc
+
 lemma iInf_mul_le_setLIntegral (f : α → ℝ≥0∞) {s : Set α} (hs : MeasurableSet s) :
-    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ := by
-  calc (⨅ x ∈ s, f x) * μ s
-  _ = ∫⁻ y in s, ⨅ x ∈ s, f x ∂μ := by simp
-  _ ≤ ∫⁻ x in s, f x ∂μ := setLIntegral_mono' hs fun x hx ↦ iInf₂_le x hx
+    (⨅ x ∈ s, f x) * μ s ≤ ∫⁻ x in s, f x ∂μ :=
+  mul_le_setLIntegral_ae' hs.nullMeasurableSet <| .of_forall fun x hx ↦ iInf₂_le x hx
 
 lemma setLIntegral_le_mul {f : α → ℝ≥0∞} {s : Set α} {c : ℝ≥0∞} (h : ∀ x ∈ s, f x ≤ c) :
     ∫⁻ x in s, f x ∂μ ≤ c * μ s := by
