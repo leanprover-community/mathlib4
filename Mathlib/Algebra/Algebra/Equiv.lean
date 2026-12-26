@@ -492,10 +492,10 @@ def arrowCongr (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂') : (A�
   invFun f := (e₂.symm.toAlgHom.comp f).comp e₁.toAlgHom
   left_inv f := by
     simp only [AlgHom.comp_assoc, symm_comp]
-    simp only [← AlgHom.comp_assoc, symm_comp, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
   right_inv f := by
     simp only [AlgHom.comp_assoc, comp_symm]
-    simp only [← AlgHom.comp_assoc, comp_symm, AlgHom.id_comp, AlgHom.comp_id]
+    simp [← AlgHom.comp_assoc]
 
 theorem arrowCongr_comp (e₁ : A₁ ≃ₐ[R] A₁') (e₂ : A₂ ≃ₐ[R] A₂')
     (e₃ : A₃ ≃ₐ[R] A₃') (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₃) :
@@ -640,11 +640,13 @@ variable [NonUnitalNonAssocSemiring A₂] [DistribMulAction R A₂]
 variable [NonUnitalNonAssocSemiring A₃] [DistribMulAction R A₃]
 
 /-- Reinterpret an algebra equivalence as a non-unital algebra homomorphism. -/
-@[simps apply]
+@[simps apply, coe]
 def toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : A₁ →ₙₐ[R] A₂ :=
   { e with
     toFun := e
     map_zero' := map_zero e }
+
+instance : CoeOut (A₁ ≃ₐ[R] A₂) (A₁ →ₙₐ[R] A₂) := ⟨toNonUnitalAlgHom⟩
 
 @[simp]
 theorem coe_toNonUnitalAlgHom (e : A₁ ≃ₐ[R] A₂) : ⇑e.toNonUnitalAlgHom = e :=
@@ -668,7 +670,8 @@ theorem toNonUnitalAlgHom_inj {e₁ e₂ : A₁ ≃ₐ[R] A₂} :
     e₁.toNonUnitalAlgHom = e₂.toNonUnitalAlgHom ↔ e₁ = e₂ :=
   toNonUnitalAlgHom_injective.eq_iff
 
-theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) : e.toNonUnitalAlgHom = (e : A₁ →ₙₐ[R] A₂) :=
+theorem toNonUnitalAlgHom_eq_ofClass (e : A₁ ≃ₐ[R] A₂) :
+    e.toNonUnitalAlgHom = .ofClass e :=
   rfl
 
 end toNonUnitalAlgHom
@@ -680,6 +683,12 @@ variable [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂)
 @[simp]
 lemma toAlgHom_toLinearMap : e.toAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap := rfl
 
+@[simp]
+theorem toLinearMap_toNonUnitalAlgHom :
+    e.toNonUnitalAlgHom.toLinearMap = e.toLinearEquiv.toLinearMap :=
+  rfl
+
+@[simp]
 theorem toNonUnitalAlgHom_toAlgHom : e.toAlgHom.toNonUnitalAlgHom = e.toNonUnitalAlgHom :=
   rfl
 
@@ -813,7 +822,7 @@ def autCongr (ϕ : A₁ ≃ₐ[R] A₂) : (A₁ ≃ₐ[R] A₁) ≃* A₂ ≃ₐ
   invFun ψ := ϕ.trans (ψ.trans ϕ.symm)
   map_mul' ψ χ := by
     ext
-    simp only [mul_apply, trans_apply, symm_apply_apply]
+    simp
 
 @[simp]
 theorem autCongr_refl : autCongr AlgEquiv.refl = MulEquiv.refl (A₁ ≃ₐ[R] A₁) := rfl

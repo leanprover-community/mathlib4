@@ -32,10 +32,10 @@ We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following
 2. `Algebra.ZariskisMainProperty.of_algHom_polynomial`:
    The case where `S` is finite over `R⟨x⟩` for some `x : S`.
    The following key results are first established:
-   - `isStronglyTranscendental_mk_radical_conductor`:
+   * `isStronglyTranscendental_mk_radical_conductor`:
      Let `𝔣` be the conductor of `x` (i.e. the largest `S`-ideal in `R⟨x⟩`).
      `x` as an element of `S/√𝔣` is strongly transcendental over `R`.
-   - `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
+   * `Algebra.not_quasiFiniteAt_of_stronglyTranscendental`:
      If `S` is reduced, then `x : S` is not strongly transcendental over `R`.
      One first reduces to when `R ⊆ S` are domains, and then to when `R` is integrally closed.
      A going down theorem is now available, which could be applied to
@@ -203,7 +203,7 @@ lemma exists_isIntegral_leadingCoeff_pow_smul_sub_of_isIntegralElem_of_mul_mem_r
     simp +zetaDelta [RingHom.algebraMap_toAlgebra, IsLocalization.Away.map, ← algebraMap_apply R S])
   have ha : IsUnit (algebraMap R R' a) := IsLocalization.Away.algebraMap_isUnit a
   have H : (aeval ((algebraMap S S') (φ X))).toRingHom.comp (mapRingHom (algebraMap R R')) =
-    (algebraMap S S').comp φ.toRingHom := by ext <;>
+    (algebraMap S S').comp φ := by ext <;>
       simp [-Polynomial.algebraMap_apply, ← Polynomial.algebraMap_eq]
   obtain ⟨q, hq⟩ := exists_isIntegral_sub_of_isIntegralElem_of_mul_mem_range (R := R')
     (aeval (algebraMap S S' (φ X))) (algebraMap S S' t)
@@ -330,8 +330,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
     fun p hp ↦ not_not.mp fun hp' ↦ hx.transcendental ⟨p, hp', hp⟩
   generalize hf : aeval (R := R) x = f at *
   obtain rfl : f X = x := by simp [← hf]
-  let := f.toRingHom.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
+  let := f.toAlgebra
   have : Module.Finite R[X] S := RingHom.finite_algebraMap.mpr hx'
   have : FaithfulSMul R[X] S := by
     rw [faithfulSMul_iff_algebraMap_injective, injective_iff_map_eq_zero]
@@ -368,11 +367,9 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_au
     ¬ IsStronglyTranscendental R x := by
   intro hx
   have := (FaithfulSMul.algebraMap_injective S' L).isDomain
-  have := (FaithfulSMul.algebraMap_injective R K).isDomain
   have : Algebra.IsIntegral R R' := IsIntegralClosure.isIntegral_algebra _ K
   have : FaithfulSMul R' K := (faithfulSMul_iff_algebraMap_injective _ _).mpr
     (IsIntegralClosure.algebraMap_injective R' R K)
-  have : FaithfulSMul R R' := .tower_bot _ _ K
   have : FaithfulSMul R' L := .trans _ K _
   have : FaithfulSMul R' S' := .tower_bot _ _ L
   have : IsIntegrallyClosedIn R' K := .of_isIntegralClosure R
@@ -406,7 +403,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isDomain_au
     rw [Ideal.comap_comap]
     convert congr(($hQ.symm).asIdeal)
     ext; simp [g]
-  exact .of_surjectiveOnStalks (Q.comap g.toRingHom) _ g
+  exact .of_surjectiveOnStalks (Q.comap g) _ g
     (RingHom.surjectiveOnStalks_of_surjective hf₁) rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -699,7 +696,7 @@ lemma ZariskisMainProperty.exists_fg_and_exists_notMem_and_awayMap_bijective
       m x, pow_mem r'.property _, 1, rfl⟩
   intro x
   obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq
-    (.powers ((Algebra.adjoin R t).val.toRingHom r')) x
+    (.powers ((Algebra.adjoin R t).val r')) x
   obtain ⟨y, hy : Localization.awayMap _ _ _ = _⟩ := this ⟨x, rfl⟩
   refine ⟨y * Localization.Away.invSelf _ ^ n, ?_⟩
   simp only [map_mul, map_pow, hy]
@@ -719,8 +716,6 @@ lemma ZariskisMainProperty.quasiFiniteAt
     Algebra.QuasiFiniteAt R p := by
   obtain ⟨S', hS', r, hrp, H⟩ := H.exists_fg_and_exists_notMem_and_awayMap_bijective _
   have : Module.Finite R S' := ⟨(Submodule.fg_top _).mpr hS'⟩
-  have : Algebra.QuasiFinite R (Localization.Away r) :=
-    .trans _ S' _
   have : Algebra.QuasiFinite R (Localization.Away r.val) :=
     .of_surjective_algHom (Localization.awayMapₐ S'.val r) H.2
   let f : Localization.Away r.val →ₐ[S] Localization.AtPrime p :=
