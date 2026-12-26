@@ -239,12 +239,18 @@ theorem funMap_quotient_mk_sigma_mk {n : ℕ} {F : L.Functions n} {i : ι} {x : 
   simp only [Embedding.map_fun, comp_unify]
   rfl
 
+@[deprecated (since := "2026-12-26")]
+alias funMap_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.funMap_quotient_mk_sigma_mk
+
 @[simp]
 theorem relMap_quotient_mk_sigma_mk {n : ℕ} {R : L.Relations n} {i : ι} {x : Fin n → G i} :
     RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) = RelMap R x := by
   rw [relMap_quotient_mk']
   rw [relMap_equiv_unify G f R (fun a => .mk f i (x a)) i (fun _ ⟨_, hj⟩ => le_of_eq hj.symm)]
   rw [unify_sigma_mk_self]
+
+@[deprecated (since := "2026-12-26")]
+alias relMap_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.relMap_quotient_mk_sigma_mk
 
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_quotient_mk_sigma_mk_eq {α : Type*} [Finite α] (x : α → DirectLimit G f) :
@@ -260,6 +266,10 @@ theorem exists_quotient_mk_sigma_mk_eq {α : Type*} [Finite α] (x : α → Dire
   rw [equiv_iff G f (i := i) (hi _) this]
   · simp [DirectedSystem.map_self]
   exact ⟨a, rfl⟩
+
+@[deprecated (since := "2026-12-26")]
+alias exists_quotient_mk'_sigma_mk'_eq :=
+  FirstOrder.Language.DirectLimit.exists_quotient_mk_sigma_mk_eq
 
 variable (L ι)
 
@@ -362,6 +372,9 @@ variable (g : ∀ i, G i ↪[L] P) (Hg : ∀ i j hij x, g j (f i j hij x) = g i 
 theorem lift_quotient_mk_sigma_mk {i} (x : G i) : lift L ι G f g Hg ⟦.mk f i x⟧ = (g i) x := by
   change (lift L ι G f g Hg).toFun ⟦.mk f i x⟧ = _
   simp only [lift, Quotient.lift_mk]
+
+@[deprecated (since := "2026-12-26")]
+alias lift_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.lift_quotient_mk_sigma_mk
 
 theorem lift_of {i} (x : G i) : lift L ι G f g Hg (of L ι G f i x) = g i x := by simp
 

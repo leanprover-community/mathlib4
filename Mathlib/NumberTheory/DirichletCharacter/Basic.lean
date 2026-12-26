@@ -46,6 +46,9 @@ namespace DirichletCharacter
 
 lemma char_eq_toUnitHom {a : ZMod n} (ha : IsUnit a) : χ a = χ.toUnitHom ha.unit := by simp
 
+@[deprecated (since := "2026-12-26")]
+alias toUnitHom_eq_char' := DirichletCharacter.char_eq_toUnitHom
+
 lemma toUnitHom_inj (ψ : DirichletCharacter R n) : toUnitHom χ = toUnitHom ψ ↔ χ = ψ := by simp
 
 lemma eval_modulus_sub (x : ZMod n) : χ (n - x) = χ (-x) := by simp

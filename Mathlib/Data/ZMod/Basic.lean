@@ -74,13 +74,19 @@ theorem val_zero : ∀ {n}, (0 : ZMod n).val = 0
 theorem val_one_zmod_zero : (1 : ZMod 0).val = 1 :=
   rfl
 
+@[deprecated (since := "2026-12-26")] alias val_one' := ZMod.val_one_zmod_zero
+
 @[simp]
 theorem val_neg_zmod_zero {n : ZMod 0} : (-n).val = n.val :=
   Int.natAbs_neg n
 
+@[deprecated (since := "2026-12-26")] alias val_neg' := ZMod.val_neg_zmod_zero
+
 @[simp]
 theorem val_mul_zmod_zero {m n : ZMod 0} : (m * n).val = m.val * n.val :=
   Int.natAbs_mul m n
+
+@[deprecated (since := "2026-12-26")] alias val_mul' := ZMod.val_mul_zmod_zero
 
 @[simp]
 theorem val_natCast (n a : ℕ) : (a : ZMod n).val = a % n := by
@@ -651,6 +657,8 @@ lemma val_one_of_ne_one : ∀ {n}, n ≠ 1 → (1 : ZMod n).val = 1
   | n + 2, _ =>
     haveI : Fact (1 < n + 2) := ⟨by simp⟩
     ZMod.val_one _
+
+@[deprecated (since := "2026-12-26")] alias val_one'' := ZMod.val_one_of_ne_one
 
 theorem val_add {n : ℕ} [NeZero n] (a b : ZMod n) : (a + b).val = (a.val + b.val) % n := by
   cases n

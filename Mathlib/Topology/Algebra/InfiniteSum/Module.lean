@@ -44,6 +44,8 @@ lemma tsum_const_smul {γ : Type*} [Group γ] [DistribMulAction γ α] [Continuo
       invFun := DistribSMul.toAddMonoidHom _ g⁻¹
       left_inv a := by simp, right_inv a := by simp })).symm
 
+@[deprecated (since := "2026-12-26")] alias tsum_const_smul' := tsum_const_smul
+
 /-- Infinite sums commute with scalar multiplication. Version for scalars living in a
   `DivisionSemiring`; no summability hypothesis. This could be made to work for a
   `[GroupWithZero γ]` if there was such a thing as `DistribMulActionWithZero`. -/
@@ -53,6 +55,8 @@ lemma tsum_const_smul₀ {γ : Type*} [DivisionSemiring γ] [Module γ α] [Cont
   rcases eq_or_ne g 0 with rfl | hg
   · simp
   · exact tsum_const_smul' (Units.mk0 g hg)
+
+@[deprecated (since := "2026-12-26")] alias tsum_const_smul'' := tsum_const_smul₀
 
 end ConstSMul
 

@@ -109,6 +109,9 @@ theorem intValuationDef_one : v.intValuationDef 1 = 1 := by
     Associates.mk_one, Associates.factors_one, Associates.count_zero v.associates_irreducible,
     Int.ofNat_zero, neg_zero, exp_zero]
 
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_one' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_one
+
 /-- The `v`-adic valuation of a product equals the product of the valuations. -/
 theorem intValuationDef_mul (x y : R) :
     v.intValuationDef (x * y) = v.intValuationDef x * v.intValuationDef y := by
@@ -122,6 +125,9 @@ theorem intValuationDef_mul (x y : R) :
         Associates.count_mul (Associates.mk_ne_zero'.mpr hx) (Associates.mk_ne_zero'.mpr hy)
           v.associates_irreducible,
         Nat.cast_add]
+
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_mul' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_mul
 
 -- TODO: unused, this is general over any linear order
 theorem intValuation.le_max_iff_min_le {a b c : ℕ} :
@@ -164,6 +170,9 @@ theorem intValuationDef_add_le_max (x y : R) :
         rw [Associates.prime_pow_dvd_iff_le (Associates.mk_ne_zero'.mpr hxy) _] at h_dvd_xy
         · exact h_dvd_xy
         exact v.associates_irreducible
+
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_add_le_max' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_add_le_max
 
 /-- The `v`-adic valuation on `R`. -/
 def intValuation : Valuation R ℤᵐ⁰ where

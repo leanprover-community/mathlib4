@@ -325,6 +325,9 @@ theorem lpMeas.exists_finStronglyMeasurable_ae_eq (hm : m ≤ m0) (f : lpMeas F 
   ⟨lpMeasSubgroupToLpTrim F p μ hm f, Lp.finStronglyMeasurable _ hp_ne_top,
     (lpMeasSubgroupToLpTrim_ae_eq hm f).symm⟩
 
+@[deprecated (since := "2026-12-26")]
+alias lpMeas.ae_fin_strongly_measurable' := MeasureTheory.lpMeas.exists_finStronglyMeasurable_ae_eq
+
 /-- When applying the inverse of `lpMeasToLpTrimLie` (which takes a function in the Lp space of
 the sub-sigma algebra and returns its version in the larger Lp space) to an indicator of the
 sub-sigma-algebra, we obtain an indicator in the Lp space of the larger sigma-algebra. -/

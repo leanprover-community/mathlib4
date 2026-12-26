@@ -75,9 +75,17 @@ theorem IsSeparableContraction.exists_natDegree_mul_pow_eq {g} (hf : IsSeparable
   use m
   rw [natDegree_expand]
 
+@[deprecated (since := "2026-12-26")]
+alias IsSeparableContraction.dvd_degree' :=
+  Polynomial.IsSeparableContraction.exists_natDegree_mul_pow_eq
+
 theorem HasSeparableContraction.exists_degree_mul_pow_eq :
     ∃ m : ℕ, hf.degree * q ^ m = f.natDegree :=
   (Classical.choose_spec hf).dvd_degree'
+
+@[deprecated (since := "2026-12-26")]
+alias HasSeparableContraction.dvd_degree' :=
+  Polynomial.HasSeparableContraction.exists_degree_mul_pow_eq
 
 /-- The separable degree divides the degree. -/
 theorem HasSeparableContraction.dvd_degree : hf.degree ∣ f.natDegree :=

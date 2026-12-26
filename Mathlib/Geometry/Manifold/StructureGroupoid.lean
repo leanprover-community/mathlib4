@@ -386,6 +386,11 @@ theorem StructureGroupoid.restr_mem {G : StructureGroupoid H} [ClosedUnderRestri
     {e : OpenPartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s) : e.restr s ∈ G :=
   ClosedUnderRestriction.closedUnderRestriction he s hs
 
+@[deprecated (since := "2026-12-26")] alias closedUnderRestriction' := StructureGroupoid.restr_mem
+
+@[deprecated (since := "2026-12-26")]
+alias ClosedUnderRestriction.closedUnderRestriction := ClosedUnderRestriction.restr_mem
+
 lemma StructureGroupoid.restr_mem_of_eqOn {G : StructureGroupoid H} [ClosedUnderRestriction G]
     {e e' : OpenPartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s)
     (heq : EqOn e e' s) (hsub : e'.source ∩ s ⊆ e.source) : e'.restr s ∈ G :=

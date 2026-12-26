@@ -95,6 +95,8 @@ theorem rpow_add {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y + z) = x ^ y 
 theorem rpow_add_of_add_ne_zero (h : y + z ≠ 0) (x : ℝ≥0) : x ^ (y + z) = x ^ y * x ^ z :=
   NNReal.eq <| Real.rpow_add' x.val_nonneg h
 
+@[deprecated (since := "2026-12-26")] alias rpow_add' := NNReal.rpow_add_of_add_ne_zero
+
 lemma rpow_add_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_intCast (mod_cast hx) _ _
 
@@ -111,17 +113,29 @@ lemma rpow_add_intCast_of_add_ne_zero {n : ℤ} (h : y + n ≠ 0) (x : ℝ≥0) 
     x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_intCast' (mod_cast x.val_nonneg) h
 
+@[deprecated (since := "2026-12-26")]
+alias rpow_add_intCast' := NNReal.rpow_add_intCast_of_add_ne_zero
+
 lemma rpow_add_natCast_of_add_ne_zero {n : ℕ} (h : y + n ≠ 0) (x : ℝ≥0) :
     x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_natCast' (mod_cast x.val_nonneg) h
+
+@[deprecated (since := "2026-12-26")]
+alias rpow_add_natCast' := NNReal.rpow_add_natCast_of_add_ne_zero
 
 lemma rpow_sub_intCast_of_sub_ne_zero {n : ℤ} (h : y - n ≠ 0) (x : ℝ≥0) :
     x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_intCast' (mod_cast x.val_nonneg) h
 
+@[deprecated (since := "2026-12-26")]
+alias rpow_sub_intCast' := NNReal.rpow_sub_intCast_of_sub_ne_zero
+
 lemma rpow_sub_natCast_of_sub_ne_zero {n : ℕ} (h : y - n ≠ 0) (x : ℝ≥0) :
     x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_natCast' (mod_cast x.val_nonneg) h
+
+@[deprecated (since := "2026-12-26")]
+alias rpow_sub_natCast' := NNReal.rpow_sub_natCast_of_sub_ne_zero
 
 lemma rpow_add_one (hx : x ≠ 0) (y : ℝ) : x ^ (y + 1) = x ^ y * x := by
   simpa using rpow_add_natCast hx y 1
@@ -132,8 +146,12 @@ lemma rpow_sub_one (hx : x ≠ 0) (y : ℝ) : x ^ (y - 1) = x ^ y / x := by
 lemma rpow_add_one_of_add_ne_zero (h : y + 1 ≠ 0) (x : ℝ≥0) : x ^ (y + 1) = x ^ y * x := by
   rw [rpow_add' h, rpow_one]
 
+@[deprecated (since := "2026-12-26")] alias rpow_add_one' := NNReal.rpow_add_one_of_add_ne_zero
+
 lemma rpow_one_add_of_add_ne_zero (h : 1 + y ≠ 0) (x : ℝ≥0) : x ^ (1 + y) = x * x ^ y := by
   rw [rpow_add' h, rpow_one]
+
+@[deprecated (since := "2026-12-26")] alias rpow_one_add' := NNReal.rpow_one_add_of_add_ne_zero
 
 theorem rpow_add_of_nonneg (x : ℝ≥0) {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
     x ^ (y + z) = x ^ y * x ^ z := by
@@ -166,11 +184,17 @@ theorem rpow_sub {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y - z) = x ^ y 
 theorem rpow_sub_of_sub_ne_zero (h : y - z ≠ 0) (x : ℝ≥0) :
     x ^ (y - z) = x ^ y / x ^ z := NNReal.eq <| Real.rpow_sub_of_sub_ne_zero x.val_nonneg h
 
+@[deprecated (since := "2026-12-26")] alias rpow_sub' := NNReal.rpow_sub_of_sub_ne_zero
+
 lemma rpow_sub_one_of_sub_ne_zero (h : y - 1 ≠ 0) (x : ℝ≥0) : x ^ (y - 1) = x ^ y / x := by
   rw [rpow_sub' h, rpow_one]
 
+@[deprecated (since := "2026-12-26")] alias rpow_sub_one' := NNReal.rpow_sub_one_of_sub_ne_zero
+
 lemma rpow_one_sub_of_sub_ne_zero (h : 1 - y ≠ 0) (x : ℝ≥0) : x ^ (1 - y) = x / x ^ y := by
   rw [rpow_sub' h, rpow_one]
+
+@[deprecated (since := "2026-12-26")] alias rpow_one_sub' := NNReal.rpow_one_sub_of_sub_ne_zero
 
 theorem rpow_inv_rpow_self {y : ℝ} (hy : y ≠ 0) (x : ℝ≥0) : (x ^ y) ^ (1 / y) = x := by
   rw [← rpow_mul]

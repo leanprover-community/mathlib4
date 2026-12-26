@@ -66,6 +66,8 @@ theorem charP_of_faithfulSMul (R : Type*) [CommRing R] [Semiring A]
     [Algebra R A] [FaithfulSMul R A] (p : ℕ) [CharP R p] : CharP A p :=
   charP_of_injective_ringHom (FaithfulSMul.algebraMap_injective R A) p
 
+@[deprecated (since := "2026-12-26")] alias charP_of_injective_algebraMap' := charP_of_faithfulSMul
+
 /-- If a ring homomorphism `R →+* A` is injective and `R` has characteristic zero
 then so does `A`. -/
 theorem charZero_of_injective_ringHom [NonAssocSemiring R] [NonAssocSemiring A]
@@ -123,6 +125,9 @@ variable (R) in
 theorem expChar_of_faithfulSMul [CommRing R] [CommRing A]
     [Algebra R A] [FaithfulSMul R A] (q : ℕ) [ExpChar R q] : ExpChar A q :=
   expChar_of_injective_ringHom (FaithfulSMul.algebraMap_injective R A) q
+
+@[deprecated (since := "2026-12-26")]
+alias ExpChar.of_injective_algebraMap' := expChar_of_faithfulSMul
 
 namespace Subfield
 

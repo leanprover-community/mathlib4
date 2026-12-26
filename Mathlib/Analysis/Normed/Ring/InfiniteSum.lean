@@ -64,6 +64,9 @@ theorem summable_mul_of_summable_norm_of_summable {f : ι → R} {g : ι' → R}
     p
   simp [sum_product, ← mul_sum, ← sum_mul]
 
+@[deprecated (since := "2026-12-26")]
+alias summable_mul_of_summable_norm' := summable_mul_of_summable_norm_of_summable
+
 /-- Product of two infinite sums indexed by arbitrary types.
 See also `tsum_mul_tsum` if `f` and `g` are _not_ absolutely summable, and
 `tsum_mul_tsum_of_summable_norm'` when the space is not complete. -/
@@ -77,6 +80,9 @@ theorem tsum_mul_tsum_of_summable_norm_of_summable {f : ι → R} {g : ι' → R
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     ((∑' x, f x) * ∑' y, g y) = ∑' z : ι × ι', f z.1 * g z.2 :=
   h'f.tsum_mul_tsum h'g (summable_mul_of_summable_norm' hf h'f hg h'g)
+
+@[deprecated (since := "2026-12-26")]
+alias tsum_mul_tsum_of_summable_norm' := tsum_mul_tsum_of_summable_norm_of_summable
 
 /-! ## `ℕ`-indexed families (Cauchy product)
 
@@ -111,6 +117,10 @@ theorem summable_sum_mul_antidiagonal_of_summable_norm_of_summable {f g : ℕ �
     Summable fun n => ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 :=
   summable_sum_mul_antidiagonal_of_summable_mul (summable_mul_of_summable_norm' hf h'f hg h'g)
 
+@[deprecated (since := "2026-12-26")]
+alias summable_sum_mul_antidiagonal_of_summable_norm' :=
+  summable_sum_mul_antidiagonal_of_summable_norm_of_summable
+
 /-- The Cauchy product formula for the product of two infinite sums indexed by `ℕ`,
 expressed by summing on `Finset.antidiagonal`.
 See also `tsum_mul_tsum_eq_tsum_sum_antidiagonal` if `f` and `g` are
@@ -127,6 +137,10 @@ theorem tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm_of_summable {f g
     ((∑' n, f n) * ∑' n, g n) = ∑' n, ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 :=
   h'f.tsum_mul_tsum_eq_tsum_sum_antidiagonal h'g (summable_mul_of_summable_norm' hf h'f hg h'g)
 
+@[deprecated (since := "2026-12-26")]
+alias tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm' :=
+  tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm_of_summable
+
 theorem summable_norm_sum_mul_range_of_summable_norm {f g : ℕ → R} (hf : Summable fun x => ‖f x‖)
     (hg : Summable fun x => ‖g x‖) : Summable fun n => ‖∑ k ∈ range (n + 1), f k * g (n - k)‖ := by
   simp_rw [← sum_antidiagonal_eq_sum_range_succ fun k l => f k * g l]
@@ -138,6 +152,10 @@ theorem summable_sum_mul_range_of_summable_norm_of_summable {f g : ℕ → R}
     Summable fun n => ∑ k ∈ range (n + 1), f k * g (n - k) := by
   simp_rw [← sum_antidiagonal_eq_sum_range_succ fun k l => f k * g l]
   exact summable_sum_mul_antidiagonal_of_summable_norm' hf h'f hg h'g
+
+@[deprecated (since := "2026-12-26")]
+alias summable_sum_mul_range_of_summable_norm' :=
+  summable_sum_mul_range_of_summable_norm_of_summable
 
 /-- The Cauchy product formula for the product of two infinite sums indexed by `ℕ`,
 expressed by summing on `Finset.range`.
@@ -163,12 +181,19 @@ theorem tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm_of_summable {f g : ℕ 
   simp_rw [← sum_antidiagonal_eq_sum_range_succ fun k l => f k * g l]
   exact tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm' hf h'f hg h'g
 
+@[deprecated (since := "2026-12-26")]
+alias tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' :=
+  tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm_of_summable
+
 theorem hasSum_sum_range_mul_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     HasSum (fun n ↦ ∑ k ∈ range (n + 1), f k * g (n - k)) ((∑' n, f n) * ∑' n, g n) := by
   convert (summable_sum_mul_range_of_summable_norm' hf h'f hg h'g).hasSum
   exact tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' hf h'f hg h'g
+
+@[deprecated (since := "2026-12-26")]
+alias hasSum_sum_range_mul_of_summable_norm' := hasSum_sum_range_mul_of_summable_norm_of_summable
 
 end Nat
 

@@ -230,6 +230,8 @@ theorem extend_one : γ.extend 1 = y := by simp
 theorem extend_coe {a b : X} (γ : Path a b) (t : (Icc 0 1 : Set ℝ)) : γ.extend t = γ t :=
   IccExtend_val _ γ t
 
+@[deprecated (since := "2026-12-26")] alias extend_extends' := Path.extend_coe
+
 /-- Restricting `Path.extend` to the unit interval recovers the original path. -/
 theorem extend_comp_subtype_val {a b : X} (γ : Path a b) :
     γ.extend ∘ ((↑) : I → ℝ) = γ := funext γ.extend_extends'

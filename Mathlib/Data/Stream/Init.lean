@@ -67,8 +67,12 @@ theorem drop_drop (n m : ℕ) (s : Stream' α) : drop n (drop m s) = drop (m + n
     tail (drop i s) = s.drop (i + 1) := by
   ext; simp [Nat.add_comm, Nat.add_left_comm]
 
+@[deprecated (since := "2026-12-26")] alias tail_drop' := Stream'.tail_drop_eq_drop_add_one
+
 @[simp] theorem drop_tail_eq_drop_add_one {i : ℕ} {s : Stream' α} :
     drop i (tail s) = s.drop (i + 1) := rfl
+
+@[deprecated (since := "2026-12-26")] alias drop_tail' := Stream'.drop_tail_eq_drop_add_one
 
 theorem tail_drop (n : ℕ) (s : Stream' α) : tail (drop n s) = drop n (tail s) := by simp
 

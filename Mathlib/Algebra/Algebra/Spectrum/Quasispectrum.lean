@@ -287,7 +287,13 @@ lemma isQuasiregular_iff_isUnit_unitization (R : Type*) {A : Type*} [CommSemirin
     exact (Unitization.unitsFstOneMulEquivQuasiregular R).symm u |>.val.isUnit
   · exact ⟨(Unitization.unitsFstOneMulEquivQuasiregular R) ⟨hx.unit, by simp⟩, by simp⟩
 
+@[deprecated (since := "2026-12-26")]
+alias isQuasiregular_iff_isUnit' := isQuasiregular_iff_isUnit_unitization
+
 alias ⟨IsQuasiregular.isUnit_unitization, _⟩ := isQuasiregular_iff_isUnit_unitization
+
+@[deprecated (since := "2026-12-26")]
+alias IsQuasiregular.isUnit' := IsQuasiregular.isUnit_unitization
 
 variable (R : Type*) {A : Type*} [CommSemiring R] [NonUnitalRing A]
   [Module R A]

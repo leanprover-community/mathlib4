@@ -154,6 +154,8 @@ theorem failure_eq_none {α} : failure = (none : Option α) := rfl
 theorem _root_.guard_eq_some_iff {p : Prop} [Decidable p] (u) : _root_.guard p = some u ↔ p := by
   grind [cases Option, _root_.guard]
 
+@[deprecated (since := "2026-12-26")] alias guard_eq_some' := _root_.guard_eq_some_iff
+
 /-- Given an element of `a : Option α`, a default element `b : β` and a function `α → β`, apply this
 function to `a` if it comes from `α`, and return `b` otherwise. -/
 def casesOn' : Option α → β → (α → β) → β
