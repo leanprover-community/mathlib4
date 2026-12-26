@@ -150,11 +150,11 @@ theorem hasSum_coe {f : α → ℝ≥0} {r : ℝ≥0} :
 
 protected theorem _root_.HasSum.toNNReal {f : α → ℝ} {y : ℝ} (hf₀ : ∀ n, 0 ≤ f n)
     (hy : HasSum f y L) : HasSum (fun x => Real.toNNReal (f x)) y.toNNReal L := by
-  rcases L.neBot_or_eq_bot with _ | hL
+  rcases L.eq_or_neBot with rfl | _
+  · simp [HasSum]
   · lift y to ℝ≥0 using hy.nonneg hf₀
     lift f to α → ℝ≥0 using hf₀
     simpa [hasSum_coe] using hy
-  · simp [HasSum, hL]
 
 theorem hasSum_real_toNNReal_of_nonneg {f : α → ℝ} (hf_nonneg : ∀ n, 0 ≤ f n)
     (hf : Summable f L) :
@@ -164,11 +164,11 @@ theorem hasSum_real_toNNReal_of_nonneg {f : α → ℝ} (hf_nonneg : ∀ n, 0 �
 @[norm_cast]
 theorem summable_coe {f : α → ℝ≥0} :
     (Summable (fun a => (f a : ℝ)) L) ↔ Summable f L := by
-  rcases L.neBot_or_eq_bot with _ | hL
+  rcases L.eq_or_neBot with rfl | _
+  · simp [Summable, HasSum]
   · constructor
     · exact fun ⟨a, ha⟩ => ⟨⟨a, ha.nonneg fun x => (f x).val_nonneg⟩, hasSum_coe.1 ha⟩
     · exact fun ⟨a, ha⟩ => ⟨a.val, hasSum_coe.2 ha⟩
-  · simp [Summable, HasSum, hL]
 
 theorem summable_mk {f : α → ℝ} (hf : ∀ n, 0 ≤ f n) :
     Summable (fun n ↦ NNReal.mk (f n) (hf n)) L ↔ Summable f L :=
