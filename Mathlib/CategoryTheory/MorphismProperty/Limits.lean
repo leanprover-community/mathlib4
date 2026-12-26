@@ -383,7 +383,6 @@ theorem pushoutMap
     [HasPushoutsAlong g'] {i₂ : Y ⟶ Y'} (h₁ : P i₁) (h₂ : P i₂)
     (e₁ : f' = f ≫ i₁) (e₂ : g' = g ≫ i₂) :
     P (pushout.map f g f' g' i₁ i₂ (𝟙 _) (by simp [e₁]) (by simp [e₂])) := by
-  have : HasPushoutsAlong (Under.mk g').hom := by cat_disch
   have : pushout.map f g f' g' i₁ i₂ (𝟙 _) (by simp [e₁]) (by simp [e₂]) =
       ((pushoutSymmetry _ _).hom ≫
         ((Under.pushout f).map (Under.homMk _ e₂.symm : Under.mk g ⟶ Under.mk g')).right) ≫
@@ -1002,13 +1001,16 @@ theorem IsStableUnderBaseChange.universally_eq {P : MorphismProperty C}
 theorem universally_mono : Monotone (universally : MorphismProperty C → MorphismProperty C) :=
   fun _ _ h _ _ _ h₁ _ _ _ _ _ H => h _ (h₁ _ _ _ H)
 
-lemma universally_mk' (P : MorphismProperty C) [P.RespectsIso] {X Y : C} (g : X ⟶ Y)
+lemma universally_mk (P : MorphismProperty C) [P.RespectsIso] {X Y : C} (g : X ⟶ Y)
     (H : ∀ {T : C} (f : T ⟶ Y) [HasPullback f g], P (pullback.fst f g)) :
     universally P g := by
   introv X' h
   have := h.hasPullback
   rw [← h.isoPullback_hom_fst, P.cancel_left_of_respectsIso]
   exact H ..
+
+@[deprecated (since := "2026-11-23")]
+alias universally_mk' := CategoryTheory.MorphismProperty.universally_mk
 
 end Universally
 
