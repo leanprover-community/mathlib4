@@ -57,33 +57,41 @@ class FormallyUnramified (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V) (e : V ≤ f ⁻¹ᵁ U),
       (f.appLE U V e).hom.FormallyUnramified
 
+/-- The morphism property `FormallyUnramified`. -/
+abbrev formallyUnramified : MorphismProperty Scheme.{u} := @FormallyUnramified
+
+@[simp]
+lemma formallyUnramified_apply {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    formallyUnramified f ↔ FormallyUnramified f := Iff.rfl
+
 alias Scheme.Hom.formallyUnramified_appLE := FormallyUnramified.formallyUnramified_appLE
 
 namespace FormallyUnramified
 
-instance : HasRingHomProperty @FormallyUnramified RingHom.FormallyUnramified where
+instance : HasRingHomProperty formallyUnramified RingHom.FormallyUnramified where
   isLocal_ringHomProperty := RingHom.FormallyUnramified.propertyIsLocal
   eq_affineLocally' := by
     ext X Y f
-    rw [formallyUnramified_iff, affineLocally_iff_forall_isAffineOpen]
+    rw [formallyUnramified_apply, formallyUnramified_iff,
+      affineLocally_iff_forall_isAffineOpen]
 
-instance : MorphismProperty.IsStableUnderComposition @FormallyUnramified :=
+instance : MorphismProperty.IsStableUnderComposition formallyUnramified :=
   HasRingHomProperty.stableUnderComposition RingHom.FormallyUnramified.stableUnderComposition
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- `f : X ⟶ S` is formally unramified if `X ⟶ X ×ₛ X` is an open immersion.
 In particular, monomorphisms (e.g. immersions) are formally unramified.
 The converse is true if `f` is locally of finite type. -/
 instance (priority := 900) [IsOpenImmersion (pullback.diagonal f)] : FormallyUnramified f := by
+  rw [← formallyUnramified_apply]
   wlog hY : ∃ R, Y = Spec R
-  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := @FormallyUnramified) Y.affineCover]
+  · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := formallyUnramified) Y.affineCover]
     intro i
     have inst : IsOpenImmersion (pullback.diagonal (pullback.snd f (Y.affineCover.f i))) :=
       MorphismProperty.pullback_snd (P := .diagonal @IsOpenImmersion) _ _ ‹_›
     exact this (pullback.snd _ _) ⟨_, rfl⟩
   obtain ⟨R, rfl⟩ := hY
   wlog hX : ∃ S, X = Spec S generalizing X
-  · rw [IsZariskiLocalAtSource.iff_of_openCover (P := @FormallyUnramified) X.affineCover]
+  · rw [IsZariskiLocalAtSource.iff_of_openCover (P := formallyUnramified) X.affineCover]
     intro i
     have inst : IsOpenImmersion (pullback.diagonal (X.affineCover.f i ≫ f)) :=
       MorphismProperty.comp_mem (.diagonal @IsOpenImmersion) _ _
@@ -91,7 +99,7 @@ instance (priority := 900) [IsOpenImmersion (pullback.diagonal f)] : FormallyUnr
     exact this (_ ≫ _) ⟨_, rfl⟩
   obtain ⟨S, rfl⟩ := hX
   obtain ⟨φ, rfl : Spec.map φ = f⟩ := Spec.homEquiv.symm.surjective f
-  rw [HasRingHomProperty.Spec_iff (P := @FormallyUnramified)]
+  rw [HasRingHomProperty.Spec_iff (P := formallyUnramified)]
   algebraize [φ.hom]
   let F := (Algebra.TensorProduct.lmul' R (S := S)).toRingHom
   have hF : Function.Surjective F := fun x ↦ ⟨.mk _ _ _ x 1, by simp [F]⟩
@@ -112,13 +120,12 @@ theorem of_comp {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     algebraize [f, g, g.comp f]
     exact Algebra.FormallyUnramified.of_restrictScalars R S T) ‹_›
 
-instance : MorphismProperty.IsMultiplicative @FormallyUnramified where
+instance : MorphismProperty.IsMultiplicative formallyUnramified where
   id_mem _ := inferInstance
 
-instance : MorphismProperty.IsStableUnderBaseChange @FormallyUnramified :=
+instance : MorphismProperty.IsStableUnderBaseChange formallyUnramified :=
   HasRingHomProperty.isStableUnderBaseChange RingHom.FormallyUnramified.isStableUnderBaseChange
 
-set_option backward.isDefEq.respectTransparency.types false in
 open MorphismProperty in
 /-- The diagonal of a formally unramified morphism of finite type is an open immersion. -/
 instance isOpenImmersion_diagonal [FormallyUnramified f] [LocallyOfFiniteType f] :
@@ -133,14 +140,17 @@ instance isOpenImmersion_diagonal [FormallyUnramified f] [LocallyOfFiniteType f]
     rw [arrow_mk_iso_iff (P := @IsOpenImmersion)
       (Scheme.Pullback.diagonalRestrictIsoDiagonal f 𝒰Y 𝒰X i j)]
     have hu : FormallyUnramified ((𝒰X i).f j ≫ pullback.snd f (𝒰Y.f i)) :=
-      comp_mem _ _ _ inferInstance (pullback_snd _ _ inferInstance)
+      formallyUnramified.comp_mem _ _ inferInstance
+        (formallyUnramified.pullback_snd _ _ inferInstance)
     have hfin : LocallyOfFiniteType ((𝒰X i).f j ≫ pullback.snd f (𝒰Y.f i)) :=
-      comp_mem _ _ _ inferInstance (pullback_snd _ _ inferInstance)
+      locallyOfFiniteType.comp_mem _ _ inferInstance
+        (locallyOfFiniteType.pullback_snd _ _ inferInstance)
     exact this _ ⟨⟨_, rfl⟩, ⟨_, rfl⟩⟩
   obtain ⟨⟨S, rfl⟩, R, rfl⟩ := hX
   obtain ⟨f, rfl⟩ := Spec.map_surjective f
-  rw [HasRingHomProperty.Spec_iff (P := @FormallyUnramified),
-    HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at *
+  rename_i h1 h2
+  replace h1 := (HasRingHomProperty.Spec_iff (P := formallyUnramified)).mp h1
+  replace h2 := (HasRingHomProperty.Spec_iff (P := locallyOfFiniteType)).mp h2
   algebraize [f.hom]
   rw [show f = CommRingCat.ofHom (algebraMap R S) from rfl, diagonal_SpecMap R S,
     cancel_right_of_respectsIso (P := @IsOpenImmersion)]
@@ -199,12 +209,12 @@ protected lemma hom_ext {Z' Z : Scheme} (i : Z' ⟶ Z) (hi : IsNilpotent i.ker) 
       ← i.ker.support_pow (n + 1) (by simp), pow_succ, hn]
     simp
   refine Scheme.hom_ext_of_forall _ _ fun x ↦ ?_
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+  obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f (g₁ x))) isOpen_univ
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU : V ≤ f ⁻¹ᵁ U⟩ :=
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU : V ≤ f ⁻¹ᵁ U⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hxU (f ⁻¹ᵁ U).isOpen
   have : g₁.base = g₂.base := by ext x; obtain ⟨x, rfl⟩ := i.surjective x; congrm $hig x
-  obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWV : W ≤ _⟩ := Z.isBasis_affineOpens.exists_subset_of_mem_open
+  obtain ⟨-, ⟨W, hW, rfl⟩, hxW, hWV : W ≤ _⟩ := Z.isBasis_affineOpens.exists_subset_of_mem_open
     (And.intro hxV (by simpa [← this])) (g₁ ⁻¹ᵁ V ⊓ g₂ ⁻¹ᵁ V).isOpen
   refine ⟨W, hxW, ?_⟩
   have := f.formallyUnramified_appLE hU hV hVU
@@ -220,7 +230,7 @@ protected lemma hom_ext {Z' Z : Scheme} (i : Z' ⟶ Z) (hi : IsNilpotent i.ker) 
         Scheme.Hom.appLE_comp_appLE, hgf, -Scheme.Hom.comp_appLE] }
   suffices ψ₁ = ψ₂ by
     simpa [ψ₁, ψ₂, -Iso.cancel_iso_hom_left, IsAffineOpen.isoSpec_hom] using
-      congr(hW.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom ($this).toRingHom) ≫ hV.fromSpec)
+      congr(hW.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom $this) ≫ hV.fromSpec)
   refine Algebra.FormallyUnramified.ext' (i.app W).hom ?_ ψ₁ ψ₂ ?_
   · obtain ⟨n, hn⟩ := hi
     exact ⟨n, by simpa using congr(($hn).ideal ⟨W, hW⟩)⟩
@@ -249,17 +259,17 @@ protected lemma of_hom_ext (f : X ⟶ Y)
   refine ⟨fun {U hU V hV hVU} ↦ ?_⟩
   let := (f.appLE U V hVU).hom.toAlgebra
   refine Algebra.FormallyUnramified.iff_comp_injective.mpr fun R _ _ I hI g₁ g₂ hg₁g₂ ↦ ?_
-  have hg₁ : f.appLE U V hVU ≫ CommRingCat.ofHom g₁.toRingHom =
+  have hg₁ : f.appLE U V hVU ≫ CommRingCat.ofHom g₁ =
       CommRingCat.ofHom (algebraMap _ R) :=
     CommRingCat.hom_ext g₁.comp_algebraMap
-  have hg₂ : f.appLE U V hVU ≫ CommRingCat.ofHom g₂.toRingHom =
+  have hg₂ : f.appLE U V hVU ≫ CommRingCat.ofHom g₂ =
       CommRingCat.ofHom (algebraMap _ R) :=
     CommRingCat.hom_ext g₂.comp_algebraMap
-  have := H (.of R) (.of (R ⧸ I)) (CommRingCat.ofHom (Ideal.Quotient.mkₐ Γ(Y, U) I).toRingHom)
+  have := H (.of R) (.of (R ⧸ I)) (CommRingCat.ofHom (Ideal.Quotient.mkₐ Γ(Y, U) I))
     Ideal.Quotient.mk_surjective (by simpa)
-    (Spec.map (CommRingCat.ofHom g₁.toRingHom) ≫ hV.fromSpec)
-    (Spec.map (CommRingCat.ofHom g₂.toRingHom) ≫ hV.fromSpec)
-    (by simp only [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, ← AlgHom.toRingHom_comp, *])
+    (Spec.map (CommRingCat.ofHom g₁) ≫ hV.fromSpec)
+    (Spec.map (CommRingCat.ofHom g₂) ≫ hV.fromSpec)
+    (by simp [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, *])
     (by simp only [Category.assoc, ← hU.SpecMap_appLE_fromSpec f hV hVU, ← Spec.map_comp_assoc, *])
   rw [cancel_mono, Spec.map_inj] at this
   exact AlgHom.ext fun x ↦ congr($this x)

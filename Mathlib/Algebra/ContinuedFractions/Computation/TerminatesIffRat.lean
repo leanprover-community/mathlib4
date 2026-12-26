@@ -19,9 +19,9 @@ rational number, that is `↑v = q` for some `q : ℚ`.
 
 ## Main Theorems
 
-- `GenContFract.coe_of_rat_eq` shows that
+* `GenContFract.coe_of_rat_eq` shows that
   `GenContFract.of v = GenContFract.of q` for `v : α` given that `↑v = q` and `q : ℚ`.
-- `GenContFract.terminates_iff_rat` shows that
+* `GenContFract.terminates_iff_rat` shows that
   `GenContFract.of v` terminates if and only if `↑v = q` for some `q : ℚ`.
 
 ## Tags
@@ -65,7 +65,7 @@ nonrec theorem exists_gcf_pair_rat_eq_of_nth_contsAux :
       clear n
       let g := of v
       intro n IH
-      rcases n with (_ | _ | n)
+      rcases n with (- | - | n)
       -- n = 0
       · suffices ∃ gp : Pair ℚ, Pair.mk (1 : K) 0 = gp.map (↑) by simpa [contsAux]
         use Pair.mk 1 0
@@ -82,7 +82,7 @@ nonrec theorem exists_gcf_pair_rat_eq_of_nth_contsAux :
         · use pred_conts
           have : g.contsAux (n + 2) = g.contsAux (n + 1) :=
             contsAux_stable_of_terminated (n + 1).le_succ s_ppred_nth_eq
-          simp only [g, this, pred_conts_eq]
+          simp [g, this, pred_conts_eq]
         -- option.some
         · -- invoke the IH a second time
           obtain ⟨ppred_conts, ppred_conts_eq⟩ :=
@@ -194,7 +194,7 @@ theorem coe_of_s_get?_rat_eq (v_eq_q : v = (↑q : K)) (n : ℕ) :
   simp only [of, IntFractPair.seq1, Stream'.Seq.map_get?, Stream'.Seq.get?_tail]
   simp only [Stream'.Seq.get?]
   rw [← IntFractPair.coe_stream'_rat_eq v_eq_q]
-  rcases succ_nth_stream_eq : IntFractPair.stream q (n + 1) with (_ | ⟨_, _⟩) <;>
+  rcases succ_nth_stream_eq : IntFractPair.stream q (n + 1) with (- | ⟨_, _⟩) <;>
     simp [Stream'.map, Stream'.get, succ_nth_stream_eq]
 
 theorem coe_of_s_rat_eq (v_eq_q : v = (↑q : K)) :
@@ -253,7 +253,7 @@ theorem stream_succ_nth_fr_num_lt_nth_fr_num_rat {ifp_n ifp_succ_n : IntFractPai
   have : ifp_n = ifp_n' := by injection Eq.trans stream_nth_eq.symm stream_nth_eq'
   cases this
   rw [← IntFractPair.of_eq_ifp_succ_n]
-  obtain ⟨zero_le_ifp_n_fract, _⟩ := nth_stream_fr_nonneg_lt_one stream_nth_eq
+  obtain ⟨zero_le_ifp_n_fract, -⟩ := nth_stream_fr_nonneg_lt_one stream_nth_eq
   have : 0 < ifp_n.fr := lt_of_le_of_ne zero_le_ifp_n_fract ifp_n_fract_ne_zero.symm
   exact of_inv_fr_num_lt_num_of_pos this
 
@@ -283,10 +283,6 @@ theorem exists_nth_stream_eq_none_of_rat (q : ℚ) : ∃ n : ℕ, IntFractPair.s
     -- value is nonnegative.
     have ifp_fr_num_le_q_fr_num_sub_n : ifp.fr.num ≤ fract_q_num - n :=
       stream_nth_fr_num_le_fr_num_sub_n_rat stream_nth_eq
-    have : fract_q_num - n = -1 := by
-      have : 0 ≤ fract_q_num := Rat.num_nonneg.mpr (Int.fract_nonneg q)
-      simp only [n, Nat.cast_add, Int.natAbs_of_nonneg this, Nat.cast_one,
-        sub_add_eq_sub_sub_swap, sub_right_comm, sub_self, zero_sub]
     have : 0 ≤ ifp.fr := (nth_stream_fr_nonneg_lt_one stream_nth_eq).left
     have : 0 ≤ ifp.fr.num := Rat.num_nonneg.mpr this
     lia

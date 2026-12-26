@@ -313,17 +313,17 @@ class OuterRegular (μ : Measure X) : Prop where
     ∀ ⦃A : Set X⦄, MeasurableSet A → ∀ r > μ A, ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U < r
 
 /-- A measure `μ` is regular if
-  * it is finite on all compact sets;
-  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  * it is inner regular for open sets, using compact sets:
-    `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
+* it is finite on all compact sets;
+* it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+* it is inner regular for open sets, using compact sets:
+  `μ(U) = sup {μ(K) | K ⊆ U compact}` for `U` open. -/
 class Regular (μ : Measure X) : Prop extends IsFiniteMeasureOnCompacts μ, OuterRegular μ where
   innerRegular : InnerRegularWRT μ IsCompact IsOpen
 
 /-- A measure `μ` is weakly regular if
-  * it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
-  * it is inner regular for open sets, using closed sets:
-    `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
+* it is outer regular: `μ(A) = inf {μ(U) | A ⊆ U open}` for `A` measurable;
+* it is inner regular for open sets, using closed sets:
+  `μ(U) = sup {μ(F) | F ⊆ U closed}` for `U` open. -/
 class WeaklyRegular (μ : Measure X) : Prop extends OuterRegular μ where
   protected innerRegular : InnerRegularWRT μ IsClosed IsOpen
 
@@ -381,7 +381,7 @@ theorem _root_.Set.exists_isOpen_lt_add [OuterRegular μ] (A : Set X) (hA : μ A
 theorem _root_.Set.exists_isOpen_le_add (A : Set X) (μ : Measure X) [OuterRegular μ] {ε : ℝ≥0∞}
     (hε : ε ≠ 0) : ∃ U, U ⊇ A ∧ IsOpen U ∧ μ U ≤ μ A + ε := by
   rcases eq_or_ne (μ A) ∞ with (H | H)
-  · exact ⟨univ, subset_univ _, isOpen_univ, by simp only [H, _root_.top_add, le_top]⟩
+  · exact ⟨univ, subset_univ _, isOpen_univ, by simp [H]⟩
   · rcases A.exists_isOpen_lt_add H hε with ⟨U, AU, U_open, hU⟩
     exact ⟨U, AU, U_open, hU.le⟩
 
@@ -636,7 +636,7 @@ theorem weaklyRegular_of_finite [BorelSpace X] (μ : Measure X) [IsFiniteMeasure
     refine
       ⟨Uᶜ, compl_subset_compl.2 hsU, Fᶜ, compl_subset_compl.2 hFs, hUo.isClosed_compl,
         hFc.isOpen_compl, ?_⟩
-    simp only [measure_compl_le_add_iff, *, hUo.measurableSet, hFc.measurableSet, true_and]
+    simp [measure_compl_le_add_iff, *, hUo.measurableSet, hFc.measurableSet]
   -- check for disjoint unions
   · intro s hsd hsm H ε ε0
     have ε0' : ε / 2 ≠ 0 := (ENNReal.half_pos ε0).ne'
@@ -737,13 +737,13 @@ theorem _root_.MeasurableSet.exists_lt_isCompact [InnerRegular μ] ⦃A : Set X�
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
   InnerRegular.innerRegular hA _ hr
 
-protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
-    [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
+protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
+    [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegular μ] {f : X → Y} (hf : Continuous f) :
     InnerRegular (Measure.map f μ) :=
   ⟨InnerRegularWRT.map h.innerRegular hf.aemeasurable (fun _s hs ↦ hf.measurable hs)
     (fun _K hK ↦ hK.image hf) (fun _s hs ↦ hs)⟩
 
-protected theorem map [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
+protected theorem map [OpensMeasurableSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
     [BorelSpace Y] [InnerRegular μ] (f : X ≃ₜ Y) : (Measure.map f μ).InnerRegular :=
   InnerRegular.map_of_continuous f.continuous
 
@@ -994,8 +994,9 @@ instance smul_nnreal [InnerRegularCompactLTTop μ] (c : ℝ≥0) :
 instance (priority := 80) [InnerRegularCompactLTTop μ] [SigmaFinite μ] : InnerRegular μ :=
   ⟨InnerRegularCompactLTTop.innerRegular.trans InnerRegularWRT.of_sigmaFinite⟩
 
-protected theorem map_of_continuous [BorelSpace X] [MeasurableSpace Y] [TopologicalSpace Y]
-    [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y} (hf : Continuous f) :
+protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
+    [TopologicalSpace Y] [BorelSpace Y] [h : InnerRegularCompactLTTop μ] {f : X → Y}
+    (hf : Continuous f) :
     InnerRegularCompactLTTop (Measure.map f μ) := by
   constructor
   refine InnerRegularWRT.map h.innerRegular hf.aemeasurable ?_ (fun K hK ↦ hK.image hf) ?_

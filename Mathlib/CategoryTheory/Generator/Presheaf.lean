@@ -62,7 +62,7 @@ lemma freeYonedaHomEquiv_symm_comp {X : C} {M : A} {F G : Cᵒᵖ ⥤ A} (α : M
     (f : F ⟶ G) :
     freeYonedaHomEquiv.symm α ≫ f = freeYonedaHomEquiv.symm (α ≫ f.app (op X)) := by
   apply freeYonedaHomEquiv.injective
-  simp only [freeYonedaHomEquiv_comp, Equiv.apply_symm_apply]
+  simp [freeYonedaHomEquiv_comp]
 
 variable (C)
 
@@ -71,7 +71,7 @@ lemma isSeparating {ι : Type w} {S : ι → A} (hS : ObjectProperty.IsSeparatin
   intro F G f g h
   ext ⟨X⟩
   refine hS _ _ ?_
-  rintro _ ⟨i⟩ α
+  rintro - ⟨i⟩ α
   apply freeYonedaHomEquiv.symm.injective
   simpa only [freeYonedaHomEquiv_symm_comp] using
     h _ (ObjectProperty.ofObj_apply _ ⟨X, i⟩) (freeYonedaHomEquiv.symm α)

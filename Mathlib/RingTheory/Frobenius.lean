@@ -75,14 +75,14 @@ lemma card_pos : 0 < Nat.card (R ⧸ Q.under R) :=
   have := H.finite_quotient
   Nat.card_pos
 
-lemma le_comap : Q ≤ Q.comap φ.toRingHom := by
+lemma le_comap : Q ≤ Q.comap φ := by
   intro x hx
   simp_all only [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem (I := Q), H.mk_apply,
     zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, AlgHom.coe_toRingHom]
 
 /-- A Frobenius element at `Q` restricts to the Frobenius map on `S ⧸ Q`. -/
 def restrict : S ⧸ Q →ₐ[R ⧸ Q.under R] S ⧸ Q where
-  toRingHom := Ideal.quotientMap Q φ.toRingHom H.le_comap
+  toRingHom := Ideal.quotientMap Q φ H.le_comap
   commutes' x := by
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     congrm Ideal.Quotient.mk Q $(φ.commutes x)
@@ -100,7 +100,7 @@ lemma restrict_injective [Q.IsPrime] :
   intro x hx
   simpa [restrict_apply, H.card_pos.ne'] using hx
 
-lemma comap_eq [Q.IsPrime] : Q.comap φ.toRingHom = Q := by
+lemma comap_eq [Q.IsPrime] : Q.comap φ = Q := by
   refine le_antisymm (fun x hx ↦ ?_) H.le_comap
   rwa [← Ideal.Quotient.eq_zero_iff_mem, ← H.restrict_injective.eq_iff, map_zero, restrict_mk,
     Ideal.Quotient.eq_zero_iff_mem, ← AlgHom.coe_toRingHom, ← Ideal.mem_comap]
@@ -135,7 +135,7 @@ lemma apply_of_pow_eq_one [IsDomain S] {ζ : S} {m : ℕ} (hζ : ζ ^ m = 1) (hk
 /-- A Frobenius element at `Q` restricts to an automorphism of `S_Q`. -/
 noncomputable
 def localize [Q.IsPrime] : Localization.AtPrime Q →ₐ[R] Localization.AtPrime Q where
-  toRingHom := Localization.localRingHom _ _ φ.toRingHom H.comap_eq.symm
+  toRingHom := Localization.localRingHom _ _ φ H.comap_eq.symm
   commutes' x := by
     simp [IsScalarTower.algebraMap_apply R S (Localization.AtPrime Q),
       Localization.localRingHom_to_map]
@@ -250,7 +250,7 @@ lemma exists_primesOver_isConj (P : Ideal R)
     Algebra.IsInvariant.exists_smul_of_under_eq R S G _ _ (hQ₂.over.symm.trans Q'.property.2.over)
   choose τ hτ using this
   obtain ⟨σ, hσ⟩ := exists_of_isInvariant R G Q
-  refine ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
+  exact ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
     .trans (.symm (isConj_iff.mpr ⟨τ Q₁, rfl⟩)) (isConj_iff.mpr ⟨τ Q₂, rfl⟩)⟩
 
 variable (R G Q)

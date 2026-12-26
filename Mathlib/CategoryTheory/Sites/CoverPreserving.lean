@@ -164,7 +164,7 @@ lemma Functor.isContinuous_of_coverPreserving (hF₁ : CompatiblePreserving.{max
     · intro y₁ y₂ hy₁ hy₂
       apply (((isSheaf_iff_isSheaf_of_type _ _).1 G.property).isSeparated _
         (hF₂.cover_preserve hS)).ext
-      rintro Y _ ⟨Z, g, h, hg, rfl⟩
+      rintro Y - ⟨Z, g, h, hg, rfl⟩
       simpa using! congrArg _ ((hy₁ g hg).trans (hy₂ g hg).symm)
 
 variable (F J K) in
@@ -199,8 +199,6 @@ lemma Functor.PreservesOneHypercovers.of_coverPreserving [HasPullbacks C]
   refine fun {U} E ↦ ⟨?_, fun i₁ i₂ W p₁ p₂ h ↦ ?_⟩
   · simp [PreZeroHypercover.sieve₀_map, H.cover_preserve E.mem₀]
   · let P : C := pullback (E.f i₁) (E.f i₂)
-    have : HasPullback ((E.toPreOneHypercover.map F).f i₁) ((E.toPreOneHypercover.map F).f i₂) :=
-      hasPullback_of_preservesPullback F (E.f i₁) (E.f i₂)
     have := H.cover_preserve (E.mem₁ i₁ i₂ (pullback.fst (E.f i₁) (E.f i₂)) _ pullback.condition)
     rw [PreOneHypercover.functorPushforward_sieve₁_of_preservesPullbacks _ _ _
       pullback.condition] at this

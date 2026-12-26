@@ -194,7 +194,7 @@ theorem lift_unique (H : c ≤ ker f) (g : c.Quotient →+* P) (Hg : g.comp c.mk
 of a ring congruence relation induce a surjective homomorphism on the quotient. -/
 theorem lift_surjective_iff {h : c ≤ ker f} :
     Surjective (c.lift f h) ↔ Surjective f := by
-  refine ⟨fun H ↦ (Quot.surjective_lift fun x x_1 h_1 ↦ h h_1).mp H,
+  exact ⟨fun H ↦ (Quot.surjective_lift fun x x_1 h_1 ↦ h h_1).mp H,
     fun H ↦ AddCon.lift_surjective_of_surjective h H⟩
 
 /-- Surjective ring homomorphisms constant on the equivalence classes
@@ -214,7 +214,7 @@ theorem lift_injective_iff {h : c ≤ ker f} :
 theorem lift_bijective_iff {h : c ≤ ker f} :
     Function.Bijective (c.lift f h) ↔ c = ker f ∧ Surjective f := by
   unfold Function.Bijective
-  simp only [lift_injective_iff, lift_surjective_iff]
+  simp [lift_injective_iff, lift_surjective_iff]
 
 /-- Given a ring homomorphism `f` from `M` to `P`, the kernel of `f` is the
 unique ring congruence relation on `M` whose induced map from the quotient of
@@ -473,7 +473,7 @@ congruence relation `c` induced by an algebra homomorphism
 constant on the equivalence classes of `c`. -/
 def liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
     c.Quotient →ₐ[R] P :=
-  { c.lift f.toRingHom H with
+  { c.lift f H with
     commutes' r := AlgHomClass.commutes ↑f r }
 
 theorem toRingHom_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
@@ -486,7 +486,7 @@ theorem liftₐ_coe_toRingHom (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker
   rfl
 
 theorem coe_liftₐ (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) :
-    ⇑(c.liftₐ f H) = c.lift f.toRingHom H :=
+    ⇑(c.liftₐ f H) = c.lift f H :=
   rfl
 
 @[simp] theorem liftₐ_mk (c : RingCon M) (f : M →ₐ[R] P) (H : c ≤ ker f.toRingHom) (x : M) :

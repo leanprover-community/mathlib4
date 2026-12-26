@@ -199,7 +199,7 @@ private theorem outerMeasure_le_of_frequently_le_aux
         ((v.eventually_filterAt_mem_setsAt x).and
           (v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))))
     apply Frequently.mono this
-    rintro a ⟨ρa, _, aU⟩
+    rintro a ⟨ρa, -, aU⟩
     exact ⟨ρa, aU⟩
   have : Countable h.index := h.index_countable
   set W := ⋃ p ∈ h.index, h.covering p

@@ -109,12 +109,12 @@ theorem IsMaximal.exists_inv {I : Ideal α} (hI : I.IsMaximal) {x} (hx : x ∉ I
   obtain ⟨H₁, H₂⟩ := isMaximal_iff.1 hI
   rcases mem_span_insert.1
       (H₂ (span (insert x I)) x (Set.Subset.trans (subset_insert _ _) subset_span) hx
-        (subset_span (mem_insert _ _))) with
+        (subset_span (mem_insert_self _ _))) with
     ⟨y, z, hz, hy⟩
   refine ⟨y, z, ?_, hy.symm⟩
   rwa [← span_eq I]
 
-theorem sInf_isPrime_of_isChain {s : Set (Ideal α)} (hs : s.Nonempty) (hs' : IsChain (· ≤ ·) s)
+theorem sInf_isPrime_of_isLEChain {s : Set (Ideal α)} (hs : s.Nonempty) (hs' : IsLEChain s)
     (H : ∀ p ∈ s, p.IsPrime) : (sInf s).IsPrime :=
   ⟨fun e =>
     let ⟨x, hx⟩ := hs
@@ -128,6 +128,8 @@ theorem sInf_isPrime_of_isChain {s : Set (Ideal α)} (hs : s.Nonempty) (hs' : Is
       rcases hs'.total hI hJ with h | h
       · exact h (((H I hI).mem_or_mem (e hI)).resolve_left hI')
       · exact ((H J hJ).mem_or_mem (e hJ)).resolve_left fun x => hI' <| h x⟩
+
+@[deprecated (since := "2026-12-24")] alias sInf_isPrime_of_isChain := sInf_isPrime_of_isLEChain
 
 end Ideal
 
@@ -154,8 +156,8 @@ theorem IsMaximal.isPrime {I : Ideal α} (H : I.IsMaximal) : I.IsPrime :=
     or_iff_not_imp_left.2 fun hx => by
       let J : Ideal α := Submodule.span α (insert x ↑I)
       have IJ : I ≤ J := Set.Subset.trans (subset_insert _ _) subset_span
-      have xJ : x ∈ J := Ideal.subset_span (Set.mem_insert x I)
-      obtain ⟨_, oJ⟩ := isMaximal_iff.1 H
+      have xJ : x ∈ J := Ideal.subset_span (mem_insert_self x I)
+      obtain ⟨-, oJ⟩ := isMaximal_iff.1 H
       specialize oJ J x IJ hx xJ
       rcases Submodule.mem_span_insert.mp oJ with ⟨a, b, h, oe⟩
       obtain F : y * 1 = y * (a • x + b) := congr(y * $oe)
@@ -196,8 +198,8 @@ lemma isPrime_of_maximally_disjoint (I : Ideal α)
     have hy := maximally_disjoint (I ⊔ span {y}) (Submodule.lt_sup_iff_notMem.mpr rid.2)
     simp only [Set.not_disjoint_iff, SetLike.mem_coe, Submodule.mem_sup,
       mem_span_singleton] at hx hy
-    obtain ⟨s₁, ⟨i₁, hi₁, ⟨_, ⟨r₁, rfl⟩, hr₁⟩⟩, hs₁⟩ := hx
-    obtain ⟨s₂, ⟨i₂, hi₂, ⟨_, ⟨r₂, rfl⟩, hr₂⟩⟩, hs₂⟩ := hy
+    obtain ⟨s₁, ⟨i₁, hi₁, ⟨-, ⟨r₁, rfl⟩, hr₁⟩⟩, hs₁⟩ := hx
+    obtain ⟨s₂, ⟨i₂, hi₂, ⟨-, ⟨r₂, rfl⟩, hr₂⟩⟩, hs₂⟩ := hy
     refine disjoint.ne_of_mem
       (I.add_mem (I.mul_mem_left (i₁ + x * r₁) hi₂) <| I.add_mem (I.mul_mem_right (y * r₂) hi₁) <|
         I.mul_mem_right (r₁ * r₂) hxy)

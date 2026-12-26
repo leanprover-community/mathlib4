@@ -339,9 +339,9 @@ def tacticPasteString (tac : TSyntax `tactic) (column : Nat) : CoreM String := d
 Compute the text edit that will paste tactic `tac` into the editor.
 Return the range that should be replaced, and the new text that will replace it.
 
-- If the goal comes from some existing tactic syntax, align the inserted tactic with this syntax.
-- If the cursor is on a `by`, add a space between the `by` and the inserted tactic.
-- Otherwise, for example if the cursor is after a `by` or a `=>`,
+* If the goal comes from some existing tactic syntax, align the inserted tactic with this syntax.
+* If the cursor is on a `by`, add a space between the `by` and the inserted tactic.
+* Otherwise, for example if the cursor is after a `by` or a `=>`,
   simply insert it at the cursor position.
 
 TODO: we might want to add support for inserting in the middle of a `rw [...]` sequence.

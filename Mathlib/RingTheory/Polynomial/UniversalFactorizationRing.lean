@@ -18,12 +18,12 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 Let `R` be a commutative ring and `p : R[X]` be monic of degree `n` and let `n = m + k`.
 We construct the universal ring of the following functors on `R-Alg`:
 
-- `S ↦ "monic polynomials over S of degree n"`:
+* `S ↦ "monic polynomials over S of degree n"`:
   Represented by `R[X₁,...,Xₙ]`. See `MvPolynomial.mapEquivMonic`.
-- `S ↦ "factorizations of p into (monic deg m) * (monic deg k) in S"`:
+* `S ↦ "factorizations of p into (monic deg m) * (monic deg k) in S"`:
   Represented by an `R`-algebra (`Polynomial.UniversalFactorizationRing`) that is finitely-presented
   as an `R`-module. See `Polynomial.UniversalFactorizationRing.homEquiv`.
-- `S ↦ "factorizations of p into coprime (monic deg m) * (monic deg k) in S"`:
+* `S ↦ "factorizations of p into coprime (monic deg m) * (monic deg k) in S"`:
   Represented by an etale `R`-algebra (`Polynomial.UniversalCoprimeFactorizationRing`).
   See `Polynomial.UniversalCoprimeFactorizationRing.homEquiv`.
 -/
@@ -100,17 +100,17 @@ def mapEquivMonic : (MvPolynomial (Fin n) R →ₐ[R] S) ≃ MonicDegreeEq S n w
 
 variable {R S T} in
 lemma coe_mapEquivMonic_comp (f : MvPolynomial (Fin n) R →ₐ[R] S) (g : S →ₐ[R] T) :
-    (mapEquivMonic R T n (g.comp f)).val = (mapEquivMonic R S n f).val.map g.toRingHom :=
+    (mapEquivMonic R T n (g.comp f)).val = (mapEquivMonic R S n f).val.map g :=
   (Polynomial.map_map ..).symm
 
 variable {R S T} in
 lemma coe_mapEquivMonic_comp' (f : MvPolynomial (Fin n) R →ₐ[R] S) (g : S →ₐ[R] T) :
-    mapEquivMonic R T n (g.comp f) = (mapEquivMonic R S n f).map g.toRingHom :=
+    mapEquivMonic R T n (g.comp f) = (mapEquivMonic R S n f).map g :=
   Subtype.ext (coe_mapEquivMonic_comp ..)
 
 variable {R S T} in
 lemma mapEquivMonic_symm_map (p : MonicDegreeEq S n) (g : S →ₐ[R] T) :
-    (mapEquivMonic R T n).symm (p.map g.toRingHom) = g.comp ((mapEquivMonic R S n).symm p) := by
+    (mapEquivMonic R T n).symm (p.map g) = g.comp ((mapEquivMonic R S n).symm p) := by
   obtain ⟨f, rfl⟩ := (mapEquivMonic R S n).surjective p
   exact (mapEquivMonic R T n).symm_apply_eq.mpr (by simp [coe_mapEquivMonic_comp'])
 
@@ -155,7 +155,7 @@ lemma universalFactorizationMap_comp_map :
       (Algebra.TensorProduct.includeLeft.comp (mapAlgHom (Algebra.ofId R S)))
       ((Algebra.TensorProduct.includeRight.restrictScalars R).comp (mapAlgHom (Algebra.ofId R S)))
       fun _ _ ↦ .all _ _).toRingHom
-      (universalFactorizationMap R n m k hn).toRingHom := by
+      (universalFactorizationMap R n m k hn) := by
   ext
   · simp
   · dsimp [universalFactorizationMap, mapEquivMonic]
@@ -184,12 +184,12 @@ def universalFactorizationMapLiftEquiv (p : MonicDegreeEq S n) :
 
 lemma ker_eval₂Hom_universalFactorizationMap :
     RingHom.ker (eval₂Hom (S₁ := MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R)
-      (universalFactorizationMap R n m k hn).toRingHom (Sum.elim (.X · ⊗ₜ 1) (1 ⊗ₜ .X ·))) =
+      (universalFactorizationMap R n m k hn) (Sum.elim (.X · ⊗ₜ 1) (1 ⊗ₜ .X ·))) =
     Ideal.span (Set.range fun i ↦ C (X i) - map C (tensorEquivSum _ _ _ _
       (universalFactorizationMap R n m k hn (X i)))) := by
   set f := eval₂Hom (R := MvPolynomial (Fin n) R)
     (S₁ := MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R)
-    (universalFactorizationMap R n m k hn).toRingHom (Sum.elim (.X · ⊗ₜ 1) (1 ⊗ₜ .X ·))
+    (universalFactorizationMap R n m k hn) (Sum.elim (.X · ⊗ₜ 1) (1 ⊗ₜ .X ·))
   have H (i : _) : tensorEquivSum _ _ _ _ (f (.X i)) = .X i := by aesop
   apply le_antisymm
   · intro x hx
@@ -332,8 +332,6 @@ lemma finite_universalFactorizationMap :
   refine RingHom.IsIntegral.to_finite ?_
     (.of_finitePresentation (finitePresentation_universalFactorizationMap R n m k hn))
   let := (universalFactorizationMap R n m k hn).toAlgebra
-  have : IsDomain (MvPolynomial (Fin m) ℤ ⊗[ℤ] MvPolynomial (Fin k) ℤ) :=
-    (MvPolynomial.tensorEquivSum ℤ (Fin m) (Fin k) ℤ).toRingEquiv.isDomain_iff.mpr inferInstance
   let := (universalFactorizationMap ℤ n m k hn).toAlgebra
   let F : MvPolynomial (Fin m) ℤ ⊗[ℤ] MvPolynomial (Fin k) ℤ →ₐ[ℤ]
       MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R :=
@@ -445,7 +443,7 @@ attribute [-instance] leftModule in
 def UniversalFactorizationRing.homEquiv :
     (𝓡 →ₐ[R] S) ≃ { q : MonicDegreeEq S m × MonicDegreeEq S k //
       q.1.val * q.2.val = p.val.map (algebraMap R S) } where
-  toFun f := ⟨((factor₁ m k hn p).map f.toRingHom, (factor₂ m k hn p).map f.toRingHom), by
+  toFun f := ⟨((factor₁ m k hn p).map f, (factor₂ m k hn p).map f), by
     simp [← Polynomial.map_mul, factor₁_mul_factor₂ m k hn p, Polynomial.map_map]⟩
   invFun q :=
     letI := (MvPolynomial.universalFactorizationMap R n m k hn).toAlgebra
@@ -456,7 +454,7 @@ def UniversalFactorizationRing.homEquiv :
           (p.map (algebraMap R S))).symm q)
     Algebra.TensorProduct.lift (R := MvPolynomial (Fin n) R) (S := R) (A := R)
       (B := MvPolynomial (Fin m) R ⊗[R] MvPolynomial (Fin k) R) (C := S) (Algebra.ofId R S)
-      { toRingHom := f.val.toRingHom
+      { toRingHom := f.val
         commutes' r := congr($(f.property) r).trans
           (by simp [MvPolynomial.mapEquivMonic_symm_map_algebraMap]; rfl) } fun _ _ ↦ .all _ _
   left_inv f := by
@@ -621,7 +619,7 @@ def UniversalCoprimeFactorizationRing.homEquiv :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma UniversalCoprimeFactorizationRing.homEquiv_comp_fst {T : Type*} [CommRing T] [Algebra R T]
     (f : 𝓡' →ₐ[R] S) (g : S →ₐ[R] T) :
-    (homEquiv T m k hn p (g.comp f)).val.1 = (homEquiv S m k hn p f).val.1.map g.toRingHom := by
+    (homEquiv T m k hn p (g.comp f)).val.1 = (homEquiv S m k hn p f).val.1.map g := by
   ext1
   simp [homEquiv, UniversalFactorizationRing.homEquiv, Polynomial.map_map]
   rfl
@@ -629,7 +627,7 @@ lemma UniversalCoprimeFactorizationRing.homEquiv_comp_fst {T : Type*} [CommRing 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma UniversalCoprimeFactorizationRing.homEquiv_comp_snd {T : Type*} [CommRing T] [Algebra R T]
     (f : 𝓡' →ₐ[R] S) (g : S →ₐ[R] T) :
-    (homEquiv T m k hn p (g.comp f)).val.2 = (homEquiv S m k hn p f).val.2.map g.toRingHom := by
+    (homEquiv T m k hn p (g.comp f)).val.2 = (homEquiv S m k hn p f).val.2.map g := by
   ext1
   simp [homEquiv, UniversalFactorizationRing.homEquiv, Polynomial.map_map]
   rfl
@@ -651,7 +649,7 @@ lemma UniversalCoprimeFactorizationRing.exists_liesOver_residueFieldMap_bijectiv
       (factor₂ m k hn p).map (algebraMap _ _) := by
   let φ : 𝓡' →ₐ[R] P.ResidueField :=
     (UniversalCoprimeFactorizationRing.homEquiv _ m k hn p).symm ⟨(f, g), H.symm, Hpq⟩
-  let Q := RingHom.ker φ.toRingHom
+  let Q := φ.ker
   have : Q.IsPrime := RingHom.ker_isPrime _
   have : Q.LiesOver P := ⟨by rw [Ideal.under, RingHom.comap_ker, φ.comp_algebraMap,
     Ideal.ker_algebraMap_residueField]⟩

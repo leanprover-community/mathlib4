@@ -100,7 +100,7 @@ variable (k)
 theorem spanCoeffs_ne_top : spanCoeffs k ≠ ⊤ := by
   rw [Ideal.ne_top_iff_one, spanCoeffs, Ideal.span, ← Set.image_univ,
     Finsupp.mem_span_image_iff_linearCombination]
-  rintro ⟨v, _, hv⟩
+  rintro ⟨v, -, hv⟩
   classical
   replace hv := congr((toSplittingField <| v.support.image Prod.fst) $hv)
   rw [map_one, Finsupp.linearCombination_apply, Finsupp.sum, map_sum, Finset.sum_eq_zero] at hv
@@ -173,7 +173,7 @@ theorem Monics.map_eq_prod {f : Monics k} :
   dsimp [AlgebraicClosure]
   rw [← Ideal.Quotient.mk_comp_algebraMap, ← map_map, ← Polynomial.map_prod, ← sub_eq_zero,
     ← coeff_sub, ← Polynomial.map_sub, ← subProdXSubC, coeff_map, Ideal.Quotient.eq_zero_iff_mem]
-  refine le_maxIdeal _ (Ideal.subset_span ⟨⟨f, _⟩, rfl⟩)
+  exact le_maxIdeal _ (Ideal.subset_span ⟨⟨f, _⟩, rfl⟩)
 
 set_option backward.isDefEq.respectTransparency false in
 instance isAlgebraic : Algebra.IsAlgebraic k (AlgebraicClosure k) :=

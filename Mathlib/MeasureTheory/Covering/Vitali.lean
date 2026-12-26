@@ -144,7 +144,7 @@ theorem exists_disjoint_subfamily_covering_enlargement (B : ι → Set X) (t : S
       -- thanks to the good choice of `a'`. This is the desired inequality.
       simp only [← disjoint_iff_inter_eq_empty] at H
       rcases mem_insert_iff.1 ba'u with (rfl | H')
-      · refine ⟨b, mem_insert _ _, hcb, ?_⟩
+      · refine ⟨b, mem_insert_self _ _, hcb, ?_⟩
         calc
           δ c ≤ m := le_csSup bddA (mem_image_of_mem _ ⟨ct, H⟩)
           _ = τ * (m / τ) := by field
@@ -161,12 +161,12 @@ theorem exists_disjoint_subfamily_covering_enlargement_closedBall
     ∃ u ⊆ t,
       (u.PairwiseDisjoint fun a => closedBall (x a) (r a)) ∧
         ∀ a ∈ t, ∃ b ∈ u, closedBall (x a) (r a) ⊆ closedBall (x b) (τ * r b) := by
-  rcases eq_empty_or_nonempty t with (rfl | _)
+  rcases eq_empty_or_nonempty t with (rfl | -)
   · exact ⟨∅, Subset.refl _, pairwiseDisjoint_empty, by simp⟩
   by_cases! ht : ∀ a ∈ t, r a < 0
   · exact ⟨t, Subset.rfl, fun a ha b _ _ => by
-      simp only [closedBall_eq_empty.2 (ht a ha), empty_disjoint, Function.onFun],
-      fun a ha => ⟨a, ha, by simp only [closedBall_eq_empty.2 (ht a ha), empty_subset]⟩⟩
+      simp [closedBall_eq_empty.2 (ht a ha), Function.onFun],
+      fun a ha => ⟨a, ha, by simp [closedBall_eq_empty.2 (ht a ha)]⟩⟩
   let t' := { a ∈ t | 0 ≤ r a }
   rcases exists_disjoint_subfamily_covering_enlargement (fun a => closedBall (x a) (r a)) t' r
       ((τ - 1) / 2) (by linarith) (fun a ha => ha.2) R (fun a ha => hr a ha.1) fun a ha =>
@@ -183,8 +183,8 @@ theorem exists_disjoint_subfamily_covering_enlargement_closedBall
   rcases le_or_gt 0 (r a) with (h'a | h'a)
   · exact A a ⟨ha, h'a⟩
   · rcases ht with ⟨b, rb⟩
-    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, _⟩
-    exact ⟨c, cu, by simp only [closedBall_eq_empty.2 h'a, empty_subset]⟩
+    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, -⟩
+    exact ⟨c, cu, by simp [closedBall_eq_empty.2 h'a]⟩
 
 /- Note: it seems easier to do the analogous proof again than to apply the previous one, because the
 interior of a closed ball may not equal the open ball. -/
@@ -198,12 +198,12 @@ theorem exists_disjoint_subfamily_covering_enlargement_ball
     ∃ u ⊆ t,
       (u.PairwiseDisjoint fun a => ball (x a) (r a)) ∧
         ∀ a ∈ t, ∃ b ∈ u, ball (x a) (r a) ⊆ ball (x b) (τ * r b) := by
-  rcases eq_empty_or_nonempty t with (rfl | _)
+  rcases eq_empty_or_nonempty t with (rfl | -)
   · exact ⟨∅, Subset.refl _, pairwiseDisjoint_empty, by simp⟩
   by_cases! ht : ∀ a ∈ t, r a ≤ 0
   · exact ⟨t, Subset.rfl, fun a ha b _ _ => by
-      simp only [ball_eq_empty.2 (ht a ha), empty_disjoint, Function.onFun],
-      fun a ha => ⟨a, ha, by simp only [ball_eq_empty.2 (ht a ha), empty_subset]⟩⟩
+      simp [ball_eq_empty.2 (ht a ha), Function.onFun],
+      fun a ha => ⟨a, ha, by simp [ball_eq_empty.2 (ht a ha)]⟩⟩
   let t' := { a ∈ t | 0 < r a }
   rcases exists_disjoint_subfamily_covering_enlargement (fun a => ball (x a) (r a)) t' r
       ((τ - 1) / 2) (by linarith) (fun a ha => ha.2.le) R (fun a ha => hr a ha.1) fun a ha =>
@@ -220,8 +220,8 @@ theorem exists_disjoint_subfamily_covering_enlargement_ball
   rcases lt_or_ge 0 (r a) with (h'a | h'a)
   · exact A a ⟨ha, h'a⟩
   · rcases ht with ⟨b, rb⟩
-    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, _⟩
-    exact ⟨c, cu, by simp only [ball_eq_empty.2 h'a, empty_subset]⟩
+    rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, -⟩
+    exact ⟨c, cu, by simp [ball_eq_empty.2 h'a]⟩
 
 /-- The measurable **Vitali covering theorem**.
 
@@ -358,7 +358,7 @@ theorem exists_disjoint_covering_ae
     intro x ⟨hxs, hx⟩
     obtain ⟨n, hn⟩ := exists_nat_ge (C x)
     obtain ⟨k, hk⟩ : ∃ k, x ∈ U.set k := U.exists_mem x
-    refine mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
+    exact mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
       (le_max_right _ _) hk⟩, hn.trans (Nat.cast_le.2 (le_max_left _ _))⟩, hx⟩
   refine measure_mono_null this (measure_iUnion_null fun n ↦ ?_)
   -- the measure of the uncovered part of `s n` is at most `1 / m` for any `m ≥ n`.
@@ -395,7 +395,7 @@ theorem exists_disjoint_covering_ae'
   intro x hx ε hε
   specialize hf x hx
   rw [frequently_nhdsWithin_iff, frequently_nhds_iff] at hf
-  obtain ⟨_, _, ⟨a, ha₁, ha₂, ha₃⟩, _⟩ := hf (Ioo (-ε) ε) (by grind) isOpen_Ioo
+  obtain ⟨_, _, ⟨a, ha₁, ha₂, ha₃⟩, -⟩ := hf (Ioo (-ε) ε) (by grind) isOpen_Ioo
   exact ⟨a, ha₁, by grind, ha₃⟩
 
 /-- Assume that around every point `x` there are arbitrarily small scales at which the measure is
