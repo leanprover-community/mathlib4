@@ -152,12 +152,16 @@ be in context to choose a default.
 
 section
 
+/-- The default discharger for `linarith`, which calls `ring1`.
+It is a named constant so that configurations using it can be evaluated without compilation. -/
+-- TODO Call `ring1` directly, rather than through `evalTactic`?
+def defaultDischarger : TacticM Unit := do evalTactic (← `(tactic| ring1))
+
 /-- A configuration object for `linarith`. -/
 structure LinarithConfig : Type where
   /-- Discharger to prove that a candidate linear combination of hypothesis is zero.
   In a tactic configuration, set using `(discharger := by ...)` notation. -/
-  -- TODO There should be a def for this, rather than calling `evalTactic`?
-  discharger : TacticM Unit := do evalTactic (← `(tactic| ring1))
+  discharger : TacticM Unit := defaultDischarger
   -- We can't actually store a `Type` here,
   -- as we want `LinarithConfig : Type` rather than ` : Type 1`,
   -- so that we can define `elabLinarithConfig : Lean.Syntax → Lean.Elab.TermElabM LinarithConfig`.
@@ -515,13 +519,66 @@ syntax (name := nlinarith) "nlinarith" "!"? linarithArgsRest : tactic
   `(tactic| nlinarith ! $rest:linarithArgsRest)
 
 section
-open scoped Lean.Elab.ConfigEval
--- Enable using Meta.evalExpr' for `(config := ...)`
-private local derive_eval_expr_instance_using_meta_eval Linarith.LinarithConfig
--- Enable using Meta.evalExpr' for `(oracle := ...)` option
-private local derive_eval_expr_instance_using_meta_eval Linarith.CertificateOracle
--- Enable using Meta.evalExpr' for `(preprocessors := ...)` option
-private local derive_eval_expr_instance_using_meta_eval Linarith.GlobalBranchingPreprocessor
+open Lean.Elab.ConfigEval
+
+/-!
+Configuration values are evaluated without compiling auxiliary declarations where possible,
+so that `linarith` options also work in modules built with `meta.restrict`.
+The fields `discharger`, `preprocessors` and `oracle` contain functions, which have no expression
+interpreters. A constant such as `.fourierMotzkin`, `defaultPreprocessors` or a user's `meta def`
+is evaluated directly. Other values are first given to `interp?`, if present, and otherwise
+compiled and run with `Meta.evalExpr`.
+-/
+
+/-- Evaluates the configuration value `e : α`, where `type` is the expression for `α`. -/
+private unsafe def evalConfigValue (α : Type) (type : Expr)
+    (interp? : Option (Expr → MetaM α) := none) (e : Expr) : MetaM α := do
+  if let .const c _ := e.consumeMData then
+    recordExtraModUseFromDecl c (isMeta := true)
+    return ← evalConst α c
+  if let some interp := interp? then
+    try
+      return ← interp e
+    catch _ => pure ()
+  Meta.evalExpr α type e (safety := .partial)
+
+private local instance : EvalExpr (TacticM Unit) where
+  evalExpr := unsafe evalConfigValue (TacticM Unit) (mkApp (mkConst ``TacticM) (mkConst ``Unit))
+  expectedType? := some (mkApp (mkConst ``TacticM) (mkConst ``Unit))
+
+private local instance : EvalExpr Linarith.CertificateOracle where
+  evalExpr := unsafe evalConfigValue _ (mkConst ``Linarith.CertificateOracle)
+  expectedType? := some (mkConst ``Linarith.CertificateOracle)
+
+private local instance : EvalExpr Linarith.GlobalBranchingPreprocessor where
+  evalExpr := unsafe evalConfigValue _ (mkConst ``Linarith.GlobalBranchingPreprocessor)
+  expectedType? := some (mkConst ``Linarith.GlobalBranchingPreprocessor)
+
+/-- Evaluates a list literal of preprocessors element by element. -/
+private def evalPreprocessorList (e : Expr) :
+    MetaM (List Linarith.GlobalBranchingPreprocessor) := do
+  let some (_, es) := e.consumeMData.listLit? | throwUnsupportedExpr
+  es.mapM EvalExpr.evalExpr
+
+private local instance : EvalExpr (List Linarith.GlobalBranchingPreprocessor) where
+  evalExpr := unsafe evalConfigValue _
+    (mkApp (mkConst ``List [0]) (mkConst ``Linarith.GlobalBranchingPreprocessor))
+    evalPreprocessorList
+  expectedType? := some
+    (mkApp (mkConst ``List [0]) (mkConst ``Linarith.GlobalBranchingPreprocessor))
+
+private local ensure_eval_expr_instance Linarith.LinarithConfig
+
+/-- Evaluates a `LinarithConfig` with the derived interpreter, which evaluates each field
+with the instances above. -/
+private def evalLinarithConfigFields (e : Expr) : MetaM Linarith.LinarithConfig :=
+  EvalExpr.evalExpr e
+
+private local instance (priority := high) : EvalExpr Linarith.LinarithConfig where
+  evalExpr := unsafe evalConfigValue _ (mkConst ``Linarith.LinarithConfig)
+    evalLinarithConfigFields
+  expectedType? := some (mkConst ``Linarith.LinarithConfig)
+
 /--
 Allow elaboration of `LinarithConfig` arguments to tactics.
 -/
