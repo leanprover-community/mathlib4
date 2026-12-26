@@ -25,8 +25,8 @@ Let `S` be a submonoid of an integral domain `R` and `P` the localization of `R`
 
 ## Main statements
 
-  * the `MulLeftMono` and `MulRightMono` instances state that ideal multiplication is monotone
-  * `mul_div_self_cancel_iff` states that `1 / I` is the inverse of `I` if one exists
+* the `MulLeftMono` and `MulRightMono` instances state that ideal multiplication is monotone
+* `mul_div_self_cancel_iff` states that `1 / I` is the inverse of `I` if one exists
 
 ## Implementation notes
 
@@ -49,7 +49,7 @@ making the localization a field.
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 

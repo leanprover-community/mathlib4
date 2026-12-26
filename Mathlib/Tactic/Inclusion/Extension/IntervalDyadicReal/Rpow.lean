@@ -54,10 +54,10 @@ def zeroRpow (J : Interval Dyadic) : Interval Dyadic :=
 
 The working precision `wp` for `logPos` is chosen as
 `prec + 3 + absLog2Bound J + natAbsBound J * absLog2Bound I`:
-- `absLog2Bound J` compensates for multiplying the error of `logPos` by `|y|` for `y ∈ J`.
-- `natAbsBound J * absLog2Bound I` compensates for the outer `exp`, which scales an error in
+* `absLog2Bound J` compensates for multiplying the error of `logPos` by `|y|` for `y ∈ J`.
+* `natAbsBound J * absLog2Bound I` compensates for the outer `exp`, which scales an error in
   `y * log x` by `x ^ y = 2 ^ (y * log₂ x) ≤ 2 ^ (|y| * |log₂ x|)`.
-- The `3` guard bits absorb two-sided endpoint rounding together with the `prec + 1` error of `exp`.
+* The `3` guard bits absorb two-sided endpoint rounding together with the `prec + 1` error of `exp`.
 -/
 @[expose]
 def posRpow (I J : Interval Dyadic) (prec : ℕ) : Interval Dyadic :=

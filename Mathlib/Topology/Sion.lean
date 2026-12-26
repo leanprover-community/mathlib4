@@ -54,13 +54,13 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## References
 
-- {cite "vonNeumann-1928"}[Neumann, John von (1928).
+* {cite "vonNeumann-1928"}[Neumann, John von (1928).
   ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
 
-- {cite "Sion-1958"}[Sion, Maurice (1958).
+* {cite "Sion-1958"}[Sion, Maurice (1958).
   ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
 
-- {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
+* {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
   “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
@@ -306,7 +306,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
     generalizing X with
   | empty => simpa using ht _ ne_X.choose_spec
   | @insert b s _ hs hrec =>  -- insert case
-    have hb : (b ∈ Y) := hsY (mem_insert b s)
+    have hb : (b ∈ Y) := hsY (mem_insert_self b s)
     let X' := X ∩ (fun x ↦ f x b) ⁻¹' Iic t
     rcases Set.eq_empty_or_nonempty X' with X'_e | X'_ne
     · -- When `X'` is empty, we may set `y0 := b`
@@ -459,7 +459,7 @@ public theorem minimax' : (⨅ x ∈ X, ⨆ y ∈ Y, f x y) = ⨆ y ∈ Y, ⨅ x
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' in
 /-- The Sion-von Neumann minimax theorem (saddle point form),
 case of complete linear orders. -/
-public theorem exists_saddlePointOn' :
+public theorem exists_saddlePointOn :
     ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   have hlsc : LowerSemicontinuousOn (fun x => ⨆ y ∈ Y, f x y) X := fun x hx ↦ by
     apply lowerSemicontinuousWithinAt_iSup
@@ -477,6 +477,9 @@ public theorem exists_saddlePointOn' :
   refine le_trans (le_iInf₂ ha') ?_
   refine le_trans ?_ (iSup₂_le_iff.mpr hb')
   rw [minimax' ne_X cX kX hfy hfy' cY hfx hfx']
+
+@[deprecated (since := "2026-11-23")]
+public alias exists_saddlePointOn' := Sion.exists_saddlePointOn
 
 end CompleteLinearOrder
 
