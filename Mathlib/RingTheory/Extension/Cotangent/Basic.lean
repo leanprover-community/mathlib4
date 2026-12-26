@@ -647,16 +647,16 @@ lemma h1Cotangent_eq_comap_of_algebraMap_injective (inj : Function.Injective (al
     ← Algebra.Extension.CotangentSpace.map_comp_cotangentComplex, LinearMap.ker_comp,
     LinearMap.ker_eq_bot_of_injective inj', Submodule.comap_bot]
 
-lemma Extension.ker_eq_comap_of_subalgebra (S : Subalgebra R T) :
-    (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val).toRingHom := by
-  have algmap_eq : (algebraMap (Generators.self R T).toExtension.Ring T).comp
-    (MvPolynomial.rename S.val).toRingHom = S.val.toRingHom.comp
-    (algebraMap (Generators.self R S).toExtension.Ring S) :=
-    RingHom.ext (fun x ↦ (MvPolynomial.aeval_rename _ _ _).trans
-      (MvPolynomial.aeval_algebraMap_apply _ _root_.id _))
-  exact ((RingHom.comap_ker _ _).trans ((congr_arg RingHom.ker algmap_eq).trans
-    (RingHom.ker_comp_of_injective _ Subtype.val_injective))).symm
+lemma Extension.ker_eq_comap_rename_of_injective (f : S →ₐ[R] S') (inj : Function.Injective f) :
+    (Generators.self R S).toExtension.ker = (Generators.self R S').toExtension.ker.comap
+    (MvPolynomial.rename f).toRingHom := by
+  have algmap_eq' : (aeval (R := R) (_root_.id : S' → S')).comp
+    (MvPolynomial.rename f) = f.comp (aeval (R := R) (_root_.id : S → S)) := by
+    ext
+    simp
+  exact ((RingHom.comap_ker _ _).trans ((congr_arg RingHom.ker
+    (RingHom.ext (fun x ↦ AlgHom.congr_fun algmap_eq' x))).trans
+    (RingHom.ker_comp_of_injective _ inj))).symm
 
 lemma h1Cotangent_subsingleton_of_subalgebra
     (h : ∀ (s : Finset T), ∃ (S : Subalgebra R T),
@@ -673,7 +673,8 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have eqcomap : (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val).toRingHom := Algebra.Extension.ker_eq_comap_of_subalgebra S
+    (MvPolynomial.rename S.val).toRingHom :=
+    Extension.ker_eq_comap_rename_of_injective S.val Subtype.val_injective
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
     simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
