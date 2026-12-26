@@ -106,6 +106,8 @@ instance [DecidableEq V] : DecidableEq (SchreierGraph V ι) :=
 
 instance [Inhabited V] : Inhabited (SchreierGraph V ι) := ⟨⟨default⟩⟩
 
+instance [Nonempty V] : Nonempty (SchreierGraph V ι) := (equiv V ι).symm.nonempty
+
 /-- Transport the scalar multiplication to the Schreier graph vertices. -/
 instance schreierGraphSMul : SMul M (SchreierGraph V ι) where
   smul x y := ⟨x • y.toVertex⟩
@@ -385,6 +387,7 @@ variable [Monoid A] [MulAction A V] [SMulCommClass M A V]
 
 variable (A) in
 /-- Acting by the identity is the identity prefunctor. -/
+@[simp]
 theorem smulPrefunctor_one : smulPrefunctor ι (1 : A) = .id (SchreierGraph V ι) := by
   refine Prefunctor.ext' (fun x ↦ by simp) (fun x y ⟨s, hs⟩ ↦ ?_)
   exact Subtype.ext (by rw [homOfEq_val]; rfl)
@@ -407,12 +410,12 @@ variable [Group A] [MulAction A V] [SMulCommClass M A V]
 invertible when `A` is a group. -/
 theorem smulPrefunctor_comp_inv (a : A) :
     smulPrefunctor ι a ⋙q smulPrefunctor ι a⁻¹ = .id (SchreierGraph V ι) := by
-  rw [smulPrefunctor_comp_smulPrefunctor, inv_mul_cancel, smulPrefunctor_one]
+  simp
 
 /-- Acting by `a⁻¹` and then by `a` is the identity. -/
 theorem smulPrefunctor_inv_comp (a : A) :
     smulPrefunctor ι a⁻¹ ⋙q smulPrefunctor ι a = .id (SchreierGraph V ι) := by
-  rw [smulPrefunctor_comp_smulPrefunctor, mul_inv_cancel, smulPrefunctor_one]
+  simp
 
 end Group
 
