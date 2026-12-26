@@ -492,6 +492,11 @@ lemma Semifield.isCoprime_iff {R : Type*} [Semifield R] {m n : R} :
   refine ⟨0, n⁻¹, ?_⟩
   simp [inv_mul_cancel₀ hn]
 
+@[simp]
+lemma isCoprime_map_iff {R A : Type*} [Semifield R] [CommSemiring A] [Nontrivial A] {f : R →+* A}
+    {a b : R} : IsCoprime (f a) (f b) ↔ IsCoprime a b :=
+  ⟨fun _ ↦ Semifield.isCoprime_iff.mpr <| by grind [not_isCoprime_zero_zero], (·.map f)⟩
+
 namespace IsRelPrime
 
 variable {R} [CommRing R] {x y : R}
