@@ -176,7 +176,7 @@ theorem exists_finite_of_isMulFG [IsMulFG M] : ∃ S : Set M, S.Finite ∧ Submo
 
 @[to_additive]
 instance [IsMulFG M] : IsMulFG (MonoidHom.mrange f) :=
-  .of_surjective f.mrangeRestrict (f.mrangeRestrict_surjective)
+  .of_surjective f.mrangeRestrict f.mrangeRestrict_surjective
 
 @[to_additive]
 instance [IsMulFG M] [IsMulFG M'] : IsMulFG (M × M') := by
@@ -242,7 +242,7 @@ theorem exists_finite_of_isMulFG [IsMulFG G] : ∃ S : Set G, S.Finite ∧ Subgr
 
 @[to_additive]
 instance [IsMulFG G] : IsMulFG f.range :=
-  .of_surjective f.rangeRestrict (f.rangeRestrict_surjective)
+  .of_surjective f.rangeRestrict f.rangeRestrict_surjective
 
 end Group
 

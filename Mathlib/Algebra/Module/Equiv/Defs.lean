@@ -210,7 +210,7 @@ variable {re₁ : RingHomInvPair σ σ'} {re₂ : RingHomInvPair σ' σ}
 variable (e e' : M ≃ₛₗ[σ] M₂)
 
 @[simp]
-theorem coe_toEquiv : ⇑(e.toEquiv) = e :=
+theorem coe_toEquiv : ⇑e.toEquiv = e :=
   rfl
 
 @[simp, norm_cast]

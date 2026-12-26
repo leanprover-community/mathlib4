@@ -1090,7 +1090,7 @@ theorem subset_union_prime {R : Type u} [CommRing R] {s : Finset ι} {f : ι →
   · exact hri (((f i).add_mem_iff_left hxi).mp hrxi)
   · obtain ⟨j, hj, hrxj⟩ := Set.mem_iUnion₂.mp hrxt
     exact hxt <| Set.mem_biUnion hj <|
-      ((f j).add_mem_iff_right ((Submodule.mem_finsetInf.mp hrt j hj))).mp hrxj
+      ((f j).add_mem_iff_right (Submodule.mem_finsetInf.mp hrt j hj)).mp hrxj
 
 /-- Prime avoidance, with the two possibly non-prime ideals `f a`, `f b` written separately. -/
 theorem subset_union_prime' {R : Type u} [CommRing R] {s : Finset ι} {f : ι → Ideal R}

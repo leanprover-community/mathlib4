@@ -54,14 +54,14 @@ lemma ContinuousAt.eNorm {a : X} (h : ContinuousAt f a) : ContinuousAt (‖f ·�
 @[fun_prop]
 lemma ContinuousWithinAt.eNorm {s : Set X} {a : X} (h : ContinuousWithinAt f s a) :
     ContinuousWithinAt (‖f ·‖ₑ) s a :=
-  (ContinuousENorm.continuous_eNorm.continuousWithinAt).comp (t := Set.univ) h
+  ContinuousENorm.continuous_eNorm.continuousWithinAt.comp (t := Set.univ) h
     (fun _ _ ↦ by trivial)
 
 @[deprecated (since := "2026-11-06")] alias ContinuousWithinAt.enorm := ContinuousWithinAt.eNorm
 
 @[fun_prop]
 lemma ContinuousOn.eNorm (h : ContinuousOn f s) : ContinuousOn (‖f ·‖ₑ) s :=
-  (ContinuousENorm.continuous_eNorm.continuousOn).comp (t := Set.univ) h <| Set.mapsTo_univ _ _
+  ContinuousENorm.continuous_eNorm.continuousOn.comp (t := Set.univ) h <| Set.mapsTo_univ _ _
 
 @[deprecated (since := "2026-11-06")] alias ContinuousOn.enorm := ContinuousOn.eNorm
 

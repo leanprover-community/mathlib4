@@ -66,7 +66,7 @@ def opFunctorCompOpFunctorIso : opFunctor (C := C) ⋙ opFunctor ≅ 𝟭 _ :=
   (Functor.whiskeringLeftObjCompIso _ _).symm ≪≫
     (Functor.whiskeringLeft _ _ _).mapIso
     ((Functor.opComp _ _).symm ≪≫
-      (Functor.opHom _ _).mapIso (SimplexCategory.revCompRevIso).symm.op ≪≫
+      (Functor.opHom _ _).mapIso SimplexCategory.revCompRevIso.symm.op ≪≫
       Functor.opId _) ≪≫
     Functor.whiskeringLeftObjIdIso
 

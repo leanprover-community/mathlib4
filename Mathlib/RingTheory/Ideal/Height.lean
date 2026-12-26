@@ -455,7 +455,7 @@ lemma Ideal.sup_isPrime_height_eq_ringKrullDim [Nontrivial R] :
     by_cases I_top : I = ⊤
     · exact ⟨⊥, by simp [I_top]⟩
     · obtain ⟨P, hP⟩ := Set.nonempty_coe_sort.mp (nonempty_minimalPrimes I_top)
-      refine ⟨P, iSup_pos (α := ℕ∞) I_top ▸ le_iSup_of_le (hP.left.left) ?_⟩
+      refine ⟨P, iSup_pos (α := ℕ∞) I_top ▸ le_iSup_of_le hP.left.left ?_⟩
       have := hP.isPrime
       exact iInf_le_of_le P (iInf_le_of_le hP (ge_of_eq (Ideal.height_eq_primeHeight P)))
 
@@ -486,7 +486,7 @@ lemma Ring.krullDimLE_of_isLocalization_maximal {n : ℕ}
   simp_rw [Ring.krullDimLE_iff] at h ⊢
   nontriviality R
   rw [← Ideal.sup_isMaximal_height_eq_ringKrullDim]
-  refine (WithBot.coe_le_coe).mpr (iSup₂_le_iff.mpr fun P hP ↦ ?_)
+  refine WithBot.coe_le_coe.mpr (iSup₂_le_iff.mpr fun P hP ↦ ?_)
   rw [← WithBot.coe_le_coe, ← IsLocalization.AtPrime.ringKrullDim_eq_height P (Rₚ P)]
   exact h P
 

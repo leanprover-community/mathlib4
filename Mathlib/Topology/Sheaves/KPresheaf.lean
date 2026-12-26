@@ -190,7 +190,7 @@ of `F.obj (op U.val)` for all open relatively compact neighbourhoods `U` of `K`.
 -/
 def isColimitToKPresheafObjRcCocone [T2Space X] [LocallyCompactSpace X] :
     IsColimit (toKPresheafObjRcCocone F K) :=
-  (Functor.Final.isColimitWhiskerEquiv (K.openRcNhdsToOpenNhds_mono.functor.op) _).symm
+  (Functor.Final.isColimitWhiskerEquiv K.openRcNhdsToOpenNhds_mono.functor.op _).symm
   (isColimitToKPresheafObjCocone ..)
 
 variable {F} in
@@ -225,7 +225,7 @@ lemma ι_toKPresheafMap {K L : Compacts X} (i : K ⟶ L) (U : L.openNhds) :
 /-- The K-presheaf associated to a presheaf -/
 @[simps, implicit_reducible]
 def toKPresheaf (F : Presheaf A X) : KPresheaf A X where
-  obj K := F.toKPresheafObj (K.unop)
+  obj K := F.toKPresheafObj K.unop
   map i := F.toKPresheafMap i.unop
 
 variable {F} in

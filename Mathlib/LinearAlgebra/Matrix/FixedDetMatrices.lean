@@ -147,7 +147,7 @@ private lemma A_c_eq_zero {A : Δ m} (ha : A.val 1 0 = 0) : A.val 0 0 * A.val 1 
   simpa only [det_fin_two, ha, mul_zero, sub_zero] using A.property
 
 private lemma A_d_ne_zero {A : Δ m} (ha : A.val 1 0 = 0) (hm : m ≠ 0) : A.val 1 1 ≠ 0 :=
-  right_ne_zero_of_mul (A_c_eq_zero (ha) ▸ hm)
+  right_ne_zero_of_mul (A_c_eq_zero ha ▸ hm)
 
 private lemma A_a_ne_zero {A : Δ m} (ha : A.val 1 0 = 0) (hm : m ≠ 0) : A.val 0 0 ≠ 0 :=
   left_ne_zero_of_mul (A_c_eq_zero ha ▸ hm)

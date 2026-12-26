@@ -70,8 +70,8 @@ attribute [local simp] Types.chosenCoend_def in
 @[reassoc (attr := simp)]
 lemma triangle {C D E : Type u} [Category* C] [Category.{u} D] [Category* E]
     (P : Profunctor.{u} C D) (Q : Profunctor.{u} D E) :
-    (P.associator (Profunctor.id (C := D)) Q).hom ≫ P.whiskerLeft (Q.leftUnitor.hom) =
-      whiskerRight Q (P.rightUnitor.hom) := by
+    (P.associator (Profunctor.id (C := D)) Q).hom ≫ P.whiskerLeft Q.leftUnitor.hom =
+      whiskerRight Q P.rightUnitor.hom := by
   ext _ _ ⟨_, ⟨_, _, g⟩, _⟩
   dsimp [chosenCoend.map_apply, Quot.map, associatorHomFun]
   symm

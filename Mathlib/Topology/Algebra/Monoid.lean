@@ -400,7 +400,7 @@ theorem Topology.IsInducing.separatelyContinuousMul {M N F : Type*} [Mul M] [Mul
     (f : F) (hf : IsInducing f) : SeparatelyContinuousMul M where
   continuous_const_mul := (hf.continuousConstSMul f (map_mul f _ _)).continuous_const_smul _
   continuous_mul_const {m} :=
-    have := ((opHomeomorph.isInducing.comp hf).comp (opHomeomorph.symm.isInducing)
+    have := ((opHomeomorph.isInducing.comp hf).comp opHomeomorph.symm.isInducing
       |>.continuousConstSMul (fun x ↦ op (f (unop x))) (by simp)).continuous_const_smul (op m)
     continuous_unop.comp <| this.comp continuous_op
 

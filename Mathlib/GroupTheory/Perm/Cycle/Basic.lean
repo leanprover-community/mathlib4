@@ -675,7 +675,7 @@ theorem IsCycle.isConj (hσ : IsCycle σ) (hτ : IsCycle τ) (h : #σ.supportFin
 theorem IsCycle.isConj_iff (hσ : IsCycle σ) (hτ : IsCycle τ) :
     IsConj σ τ ↔ #σ.supportFinset = #τ.supportFinset where
   mp h := by
-    obtain ⟨π, rfl⟩ := (_root_.isConj_iff).1 h
+    obtain ⟨π, rfl⟩ := _root_.isConj_iff.1 h
     exact card_supportFinset_conj.symm
   mpr := hσ.isConj hτ
 

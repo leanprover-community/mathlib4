@@ -149,7 +149,7 @@ theorem Comp.run_mk {F : Type u → Type w} {G : Type v → Type u} {α : Type v
 
 @[simp]
 theorem Comp.mk_run {F : Type u → Type w} {G : Type v → Type u} {α : Type v}
-    (x : Comp F G α) : mk (x.run) = x := rfl
+    (x : Comp F G α) : mk x.run = x := rfl
 
 namespace Comp
 

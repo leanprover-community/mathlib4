@@ -389,7 +389,7 @@ lemma IsClopen.biUnion_connectedComponentIn {π : Type*} [TopologicalSpace π] {
 
 lemma IsClopen.connectedComponentIn_eq {U : Set X} (hU : IsClopen U) {x : X} (hx : x ∈ U) :
     connectedComponentIn U x = connectedComponent x :=
-  subset_antisymm ((isPreconnected_connectedComponentIn).subset_connectedComponent
+  subset_antisymm (isPreconnected_connectedComponentIn.subset_connectedComponent
     (mem_connectedComponentIn hx)) <|
     (isPreconnected_connectedComponent).subset_connectedComponentIn (mem_connectedComponent)
     (hU.connectedComponent_subset hx)
@@ -602,7 +602,7 @@ components of `X`. -/
 noncomputable def equivOfIsClopenOfIsConnected (hconn : ∀ i, IsConnected (U i)) :
     ConnectedComponents X ≃ ι :=
   have _ (i) : ConnectedSpace (U i) := isConnected_iff_connectedSpace.mp (hconn i)
-  letI _ (i) : Unique (ConnectedComponents <| U i) := (nonempty_unique _).some
+  letI _ i : Unique (ConnectedComponents <| U i) := (nonempty_unique _).some
   (equivOfIsClopen hclopen hdisj hunion).trans (.sigmaUnique _ _)
 
 lemma equivOfIsClopenOfIsConnected_mk (hconn : ∀ i, IsConnected (U i)) {i : ι} (x : X)

@@ -772,7 +772,7 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
   · apply ωSup_le
     intro n
     simp only [Chain.coe_map, comp_apply]
-    have : iterateChain f.toOrderHom x h (n.succ) =
+    have : iterateChain f.toOrderHom x h n.succ =
         f.toOrderHom (iterateChain f.toOrderHom x h n) :=
       Function.iterate_succ_apply' ..
     rw [← this]
@@ -783,7 +783,7 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
       change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0
         ≤ ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)
       apply le_ωSup
-    · have : iterateChain f.toOrderHom x h (n.succ) =
+    · have : iterateChain f.toOrderHom x h n.succ =
           (iterateChain f.toOrderHom x h).map f.toOrderHom n :=
         Function.iterate_succ_apply' ..
       rw [this]
@@ -802,7 +802,7 @@ theorem ωSup_iterate_le_prefixedPoint (h : x ≤ f x) {a : α}
   induction n with
   | zero => exact h_x_le_a
   | succ n h_ind =>
-    have : iterateChain f.toOrderHom x h (n.succ) = f (iterateChain f.toOrderHom x h n) :=
+    have : iterateChain f.toOrderHom x h n.succ = f (iterateChain f.toOrderHom x h n) :=
       Function.iterate_succ_apply' ..
     rw [this]
     exact le_trans (f.monotone h_ind) h_a

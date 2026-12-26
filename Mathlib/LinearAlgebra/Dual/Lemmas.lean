@@ -609,7 +609,7 @@ def dualCopairing (W : Submodule R M) : W.dualAnnihilator →ₗ[R] M ⧸ W →�
     exact (mem_dualAnnihilator φ).mp hφ w hw)
 
 @[macro_inline]
-instance (W : Submodule R M) : FunLike (W.dualAnnihilator) M R where
+instance (W : Submodule R M) : FunLike W.dualAnnihilator M R where
   coe φ := φ.val
   coe_injective φ ψ h := by
     ext

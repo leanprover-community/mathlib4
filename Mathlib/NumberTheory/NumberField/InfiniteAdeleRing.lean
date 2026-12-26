@@ -86,7 +86,7 @@ abbrev ringEquivMixedSpace : K∞ ≃+* mixedEmbedding.mixedSpace K :=
       (RingEquiv.piCongrRight (fun ⟨_, hv⟩ => Completion.ringEquivRealOfIsReal hv))
       (RingEquiv.trans
         (RingEquiv.piCongrRight (fun v => Completion.ringEquivComplexOfIsComplex
-          ((not_isReal_iff_isComplex.1 v.property))))
+          (not_isReal_iff_isComplex.1 v.property)))
         (RingEquiv.piCongrLeft (fun _ => ℂ) <|
           Equiv.subtypeEquivRight (fun _ => not_isReal_iff_isComplex))))
 

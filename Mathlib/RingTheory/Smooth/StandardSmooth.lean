@@ -131,7 +131,7 @@ dimension `Nat.card ι`, for a finite type `ι`. -/
 lemma IsStandardSmoothOfRelativeDimension.mvPolynomial [Finite ι] :
     IsStandardSmoothOfRelativeDimension (Nat.card ι) R (MvPolynomial ι R) :=
   (SubmersivePresentation.mvPolynomial.{0} R ι).isStandardSmoothOfRelativeDimension
-    (Presentation.dimension_mvPolynomial)
+    Presentation.dimension_mvPolynomial
 
 /-- The polynomial algebra `MvPolynomial (Fin n) R` is standard smooth over `R` of relative
 dimension `n`. -/

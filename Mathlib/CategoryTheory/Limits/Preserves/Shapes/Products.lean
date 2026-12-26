@@ -137,7 +137,7 @@ end
 lemma preservesLimitsOfShape_of_discrete (F : C ⥤ D)
     [∀ (f : J → C), PreservesLimit (Discrete.functor f) F] :
     PreservesLimitsOfShape (Discrete J) F where
-  preservesLimit := preservesLimit_of_iso_diagram F (Discrete.natIsoFunctor).symm
+  preservesLimit := preservesLimit_of_iso_diagram F Discrete.natIsoFunctor.symm
 
 instance {I : Type w} (F : C ⥤ D) [PreservesColimitsOfShape (Discrete I) F] :
     PreservesColimitsOfShape (Discrete I)ᵒᵖ F :=

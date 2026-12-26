@@ -115,7 +115,7 @@ theorem CPolynomialOn.sub (hf : CPolynomialOn 𝕜 f s) (hg : CPolynomialOn 𝕜
 
 @[to_fun]
 theorem CPolynomialAt.smul (hf : CPolynomialAt 𝕜 f x) (c : 𝕜) : CPolynomialAt 𝕜 (c • f) x :=
-  ContinuousLinearMap.comp_cpolynomialAt ((ContinuousLinearMap.lsmul 𝕜 𝕜 c)) hf
+  ContinuousLinearMap.comp_cpolynomialAt (ContinuousLinearMap.lsmul 𝕜 𝕜 c) hf
 
 @[to_fun]
 theorem CPolynomialOn.smul (hf : CPolynomialOn 𝕜 f s) (c : 𝕜) : CPolynomialOn 𝕜 (c • f) s :=
@@ -312,7 +312,7 @@ variable {ι : Type*} {Em : ι → Type*} [∀ i, NormedAddCommGroup (Em i)] [�
 noncomputable def toFormalMultilinearSeriesOfMultilinear :
     FormalMultilinearSeries 𝕜 (G × (Π i, Em i)) F :=
   fun n ↦ if h : Fintype.card (Option ι) = n then
-    (f.continuousMultilinearMapOption).domDomCongr (Fintype.equivFinOfCardEq h)
+    f.continuousMultilinearMapOption.domDomCongr (Fintype.equivFinOfCardEq h)
   else 0
 
 protected theorem hasFiniteFPowerSeriesOnBall_uncurry_of_multilinear :

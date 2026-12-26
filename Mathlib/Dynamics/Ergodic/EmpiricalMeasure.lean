@@ -150,7 +150,7 @@ theorem exists_measurePreserving_isProbabilityMeasure_mapClusterPt
       (fun n ↦ ∫ x, g x ∂(empiricalMeasure f (x n) (u n - 1))) := by
     have : Continuous (fun (ρ : ProbabilityMeasure X) ↦ ∫ x, g x ∂ρ) :=
       ProbabilityMeasure.continuous_integral_of_continuous_of_compactSpace hg
-    exact hμ.continuousAt_comp (this.continuousAt)
+    exact hμ.continuousAt_comp this.continuousAt
   have : ∫ x, g x ∂μ = ∫ x, g x ∂ν := by
     let g' := ContinuousMap.equivBoundedOfCompact X E ⟨g, hg⟩
     exact Measure.integral_eq_of_forall_integral_real_eq hμν g'

@@ -67,7 +67,7 @@ not necessarily equal to `Z`, but it is isomorphic, by the `counitIso` of `shift
 -/
 @[simps!, implicit_reducible]
 def Triangle.invRotate (T : Triangle C) : Triangle C :=
-  Triangle.mk (-T.mor₃⟦-1⟧' ≫ (shiftEquiv C 1).unitIso.inv.app _) (T.mor₁)
+  Triangle.mk (-T.mor₃⟦-1⟧' ≫ (shiftEquiv C 1).unitIso.inv.app _) T.mor₁
     (T.mor₂ ≫ (shiftEquiv C 1).counitIso.inv.app _)
 
 end

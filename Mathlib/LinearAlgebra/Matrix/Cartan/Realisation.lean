@@ -207,7 +207,7 @@ instance : DistribMulAction rl.weylGroup (M × N) where
   smul_add := by simp [weylGroup_smul_def]
 
 lemma flip_weyl :
-    rl.flip.weylGroup = rl.weylGroup.map (MulEquiv.prodComm.toMonoidHom) := by
+    rl.flip.weylGroup = rl.weylGroup.map MulEquiv.prodComm.toMonoidHom := by
   simp [weylGroup, MonoidHom.map_closure, ← image_univ, ← image_comp, prod_def]
 
 @[simp] lemma mem_flip_weyl {w : (N ≃ₗ[R] N) × (M ≃ₗ[R] M)} :

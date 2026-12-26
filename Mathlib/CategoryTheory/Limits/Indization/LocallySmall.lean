@@ -78,8 +78,8 @@ instance : LocallySmall.{v} (ObjectProperty.FullSubcategory (IsIndObject (C := C
   hom_small X Y := by
     obtain ⟨⟨P⟩⟩ := X.property
     obtain ⟨⟨Q⟩⟩ := Y.property
-    let e₁ := IsColimit.coconePointUniqueUpToIso (P.isColimit) (colimit.isColimit _)
-    let e₂ := IsColimit.coconePointUniqueUpToIso (Q.isColimit) (colimit.isColimit _)
+    let e₁ := IsColimit.coconePointUniqueUpToIso P.isColimit (colimit.isColimit _)
+    let e₂ := IsColimit.coconePointUniqueUpToIso Q.isColimit (colimit.isColimit _)
     let e₃ := Iso.homCongr e₁ e₂
     dsimp only [colimit.cocone_x] at e₃
     exact small_map (InducedCategory.homEquiv.trans e₃)

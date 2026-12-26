@@ -263,7 +263,7 @@ theorem pullbackLift_fst_snd [IsStableUnderBaseChange P] {S S' X Y : C} (f : S' 
 theorem overPullbackMap [IsStableUnderBaseChange P] {S S' : C} (f : S' ⟶ S)
     [HasPullbacksAlong f] {X Y : Over S} (g : X ⟶ Y) (H : P g.left) :
     P ((Over.pullback f).map g).left :=
-  pullbackLift_fst_snd f (g.w.symm) H
+  pullbackLift_fst_snd f g.w.symm H
 
 attribute [local instance] hasPullback_symmetry in
 theorem pullbackMap

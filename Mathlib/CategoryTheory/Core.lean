@@ -174,7 +174,7 @@ lemma coreLeftUnitor {F : C ⥤ D} :
 
 lemma coreRightUnitor {F : C ⥤ D} :
     F.rightUnitor.core =
-    (F).coreComp (𝟭 D) ≪≫ isoWhiskerLeft _ (Functor.coreId D) ≪≫ F.core.rightUnitor := by
+    F.coreComp (𝟭 D) ≪≫ isoWhiskerLeft _ (Functor.coreId D) ≪≫ F.core.rightUnitor := by
   cat_disch
 
 lemma coreAssociator {E : Type u₃} [Category.{v₃} E] {E' : Type u₄} [Category.{v₄} E']

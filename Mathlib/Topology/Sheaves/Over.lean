@@ -37,7 +37,7 @@ def overEquivalence : Over U ≌ Opens ↥U where
   functor.obj V := ⟨_, IsOpen.preimage (continuous_subtypeVal) V.left.isOpen⟩
   functor.map f := homOfLE (Set.preimage_mono (f := Subtype.val) (leOfHom f.left))
   inverse.obj W :=
-    Over.mk (Y := ⟨_, (U.isOpenEmbedding'.isOpen_iff_image_isOpen).1 W.isOpen⟩)
+    Over.mk (Y := ⟨_, U.isOpenEmbedding'.isOpen_iff_image_isOpen.1 W.isOpen⟩)
       (homOfLE (fun _ _ ↦ by aesop))
   inverse.map f := Over.homMk (homOfLE (Set.image_mono (leOfHom f)))
   unitIso := NatIso.ofComponents (fun V ↦ Over.isoMk (eqToIso (by

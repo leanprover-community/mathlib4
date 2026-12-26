@@ -183,7 +183,7 @@ theorem isEmbedding (h : e.source = Set.univ) : IsEmbedding e :=
 
 /-- If a `PartialEquiv` is a homeomorphism when restricted to source and target, then it is a
 `PartialHomeomorph`. -/
-def ofIsHomeomorphToEquiv (f : PartialEquiv X Y) (h : IsHomeomorph (f.toEquiv)) :
+def ofIsHomeomorphToEquiv (f : PartialEquiv X Y) (h : IsHomeomorph f.toEquiv) :
     PartialHomeomorph X Y where
   toPartialEquiv := f
   continuousOn_toFun := by

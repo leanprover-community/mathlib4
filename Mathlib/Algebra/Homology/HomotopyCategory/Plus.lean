@@ -304,7 +304,7 @@ noncomputable instance :
     F.mapHomotopyCategory (.up ℤ)) _).CommShift ℤ)
 
 instance [HasZeroObject C] [HasBinaryBiproducts C] [HasZeroObject D] [HasBinaryBiproducts D] :
-    (F.mapHomotopyCategoryPlus).IsTriangulated := by
+    F.mapHomotopyCategoryPlus.IsTriangulated := by
   dsimp only [mapHomotopyCategoryPlus]
   infer_instance
 

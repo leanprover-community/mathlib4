@@ -1334,7 +1334,7 @@ theorem continuous_ofReal : Continuous (ofReal : ℝ → K) :=
 
 open Filter in
 theorem _root_.Filter.Tendsto.ofReal' {a : ℝ} {f : X → ℝ} (hf : Tendsto f l (𝓝 a)) :
-    Tendsto (fun x ↦ ((f x) : K)) l (𝓝 ((a : K))) := (continuous_ofReal.tendsto _).comp hf
+    Tendsto (fun x ↦ ((f x) : K)) l (𝓝 (a : K)) := (continuous_ofReal.tendsto _).comp hf
 
 variable [TopologicalSpace X] {f : X → ℝ}
 

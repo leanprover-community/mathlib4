@@ -104,7 +104,7 @@ private theorem mapTriangleCommShiftIso_add
   ext <;> simp
 
 noncomputable instance [∀ (n : ℤ), (shiftFunctor C n).Additive]
-    [∀ (n : ℤ), (shiftFunctor D n).Additive] : (F.mapTriangle).CommShift ℤ where
+    [∀ (n : ℤ), (shiftFunctor D n).Additive] : F.mapTriangle.CommShift ℤ where
   commShiftIso := F.mapTriangleCommShiftIso
   commShiftIso_add _ _ := private mapTriangleCommShiftIso_add ..
 

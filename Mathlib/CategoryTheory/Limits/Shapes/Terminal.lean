@@ -215,7 +215,7 @@ variable {J : Type u} [Category.{v} J]
 
 @[to_dual]
 instance hasLimit_of_domain_hasInitial [HasInitial J] {F : J ⥤ C} : HasLimit F :=
-  HasLimit.mk { cone := _, isLimit := limitOfDiagramInitial (initialIsInitial) F }
+  HasLimit.mk { cone := _, isLimit := limitOfDiagramInitial initialIsInitial F }
 
 -- This is reducible to allow usage of lemmas about `conePointUniqueUpToIso`.
 /-- For a functor `F : J ⥤ C`, if `J` has an initial object then the image of it is isomorphic
@@ -229,7 +229,7 @@ abbrev limitOfInitial (F : J ⥤ C) [HasInitial J] : limit F ≅ F.obj (⊥_ J) 
 @[to_dual]
 instance hasLimit_of_domain_hasTerminal [HasTerminal J] {F : J ⥤ C}
     [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] : HasLimit F :=
-  HasLimit.mk { cone := _, isLimit := limitOfDiagramTerminal (terminalIsTerminal) F }
+  HasLimit.mk { cone := _, isLimit := limitOfDiagramTerminal terminalIsTerminal F }
 
 -- This is reducible to allow usage of lemmas about `conePointUniqueUpToIso`.
 /-- For a functor `F : J ⥤ C`, if `J` has a terminal object and all the morphisms in the diagram

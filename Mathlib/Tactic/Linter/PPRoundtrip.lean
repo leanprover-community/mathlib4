@@ -137,7 +137,7 @@ def ppRoundtrip : Linter where run := withSetOptionIn fun stx ↦ do
     if st != real then
       let diff := real.firstDiffPos st
       let pos := posToShiftedPos lths diff.byteIdx + origSubstring.startPos.byteIdx
-      let f := origSubstring.str.drop (pos)
+      let f := origSubstring.str.drop pos
       let extraLth := (f.takeWhile (· != diff.get st)).copy.length
       let srcCtxt := zoomString real diff.byteIdx 5
       let ppCtxt  := zoomString st diff.byteIdx 5

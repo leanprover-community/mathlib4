@@ -105,7 +105,7 @@ values in a compact subset. Version for `Measure.real`, stated in filter languag
 lemma AEStronglyMeasurable.tendsto_measureReal_comap_cocompact_nhds_zero
     {g : X → Y} (ν : Measure X) [IsFiniteMeasure ν] (hg : AEStronglyMeasurable g ν) :
     Tendsto ν.real ((cocompact Y).comap g).smallSets (𝓝 0) :=
-  (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp (hg.tendsto_measure_comap_cocompact_nhds_zero)
+  (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hg.tendsto_measure_comap_cocompact_nhds_zero
 
 /-- A strongly measurable function on a finite measure space takes with high probability its
 values in a compact subset. Version for `Measure.real`, stated in filter language. -/

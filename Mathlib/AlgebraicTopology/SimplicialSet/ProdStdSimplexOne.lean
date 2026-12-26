@@ -266,7 +266,7 @@ lemma filtration.bicartSq (j : Fin p) :
     refine le_antisymm ?_ ?_
     · rw [sup_le_iff, iSup_le_iff, Subtype.forall]
       refine ⟨fun i hi ↦ ?_, ?_⟩
-      · exact ofSimplex_le_filtration (hi.trans (j.castSucc_le_succ))
+      · exact ofSimplex_le_filtration (hi.trans j.castSucc_le_succ)
       · exact ofSimplex_le_filtration (by rfl)
     · rw [iSup_le_iff, Subtype.forall]
       intro i hi

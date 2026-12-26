@@ -102,7 +102,7 @@ def functor : Mon (ModuleCat.{u} R) ⥤ AlgCat R where
   map {_ _} f := AlgCat.ofHom
     { f.hom.hom.toAddMonoidHom with
       toFun := f.hom
-      map_one' := congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) ((1 : R)))
+      map_one' := congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.one_hom f.hom)) (1 : R))
       map_mul' := fun x y =>
         congr($(ModuleCat.hom_ext_iff.mp (IsMonHom.mul_hom f.hom)) (x ⊗ₜ y))
       commutes' := fun r =>

@@ -233,7 +233,7 @@ lemma Rat.norm_infinitePlace_completion (v : InfinitePlace ℚ) (x : ℚ) :
   exact Rat.infinitePlace_apply v x
 
 /-- The completion of a number field at an infinite place is locally compact. -/
-instance locallyCompactSpace : LocallyCompactSpace (v.Completion) :=
+instance locallyCompactSpace : LocallyCompactSpace v.Completion :=
   AbsoluteValue.Completion.locallyCompactSpace v.isometry_embedding
 
 /-- The embedding associated to an infinite place extended to an embedding `v.Completion →+* ℂ`. -/

@@ -148,8 +148,8 @@ lemma StructureGroupoid.mem_maximalAtlas_of_eqOnSource {e e' : OpenPartialHomeom
     (h : e' ≈ e) (he : e ∈ G.maximalAtlas M) : e' ∈ G.maximalAtlas M := by
   intro e'' he''
   obtain ⟨l, r⟩ := mem_maximalAtlas_iff.mp he e'' he''
-  exact ⟨G.mem_of_eqOnSource l (EqOnSource.trans' (EqOnSource.symm' h) (e''.eqOnSource_refl)),
-         G.mem_of_eqOnSource r (EqOnSource.trans' (e''.symm).eqOnSource_refl h)⟩
+  exact ⟨G.mem_of_eqOnSource l (EqOnSource.trans' (EqOnSource.symm' h) e''.eqOnSource_refl),
+         G.mem_of_eqOnSource r (EqOnSource.trans' e''.symm.eqOnSource_refl h)⟩
 
 variable (G)
 

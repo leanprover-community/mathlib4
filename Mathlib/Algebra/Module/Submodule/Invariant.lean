@@ -112,7 +112,7 @@ protected lemma top_mem : ⊤ ∈ f.invtSubmodule :=
 protected lemma bot_mem : ⊥ ∈ f.invtSubmodule :=
   (mem_invtSubmodule _).mpr bot_le
 
-instance : BoundedOrder (f.invtSubmodule) where
+instance : BoundedOrder f.invtSubmodule where
   top := ⟨⊤, invtSubmodule.top_mem f⟩
   bot := ⟨⊥, invtSubmodule.bot_mem f⟩
   le_top := fun ⟨p, hp⟩ ↦ by simp

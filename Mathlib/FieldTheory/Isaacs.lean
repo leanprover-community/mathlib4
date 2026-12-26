@@ -59,7 +59,7 @@ theorem nonempty_algHom_of_exists_root (h : ∀ x : E, ∃ y : K, aeval y (minpo
         ((AdjoinRoot.liftAlgHom _ _ _ hβ).comp
         (adjoinRootEquivAdjoin F <| (alg.isIntegral).isIntegral _).symm.toAlgHom)
       have ⟨ω, hω⟩ := exists_algHom_adjoin_of_splits
-        (fun s hs ↦ ⟨(alg.isIntegral).isIntegral _, splits s hs⟩) ϕ (adjoin_simple_le_iff.mpr hα)
+        (fun s hs ↦ ⟨alg.isIntegral.isIntegral _, splits s hs⟩) ϕ (adjoin_simple_le_iff.mpr hα)
       refine ⟨ω, β, (congr($hω (AdjoinSimple.gen F α)).trans ?_).symm⟩
       rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
         adjoinRootEquivAdjoin_symm_apply_gen, AdjoinRoot.liftAlgHom_root]
@@ -91,7 +91,7 @@ theorem nonempty_algEquiv_of_range_minpoly_eq
     by_contra hy
     have ⟨x, hx⟩ := h.ge ⟨y, rfl⟩
     rw [minpoly.eq_zero hy] at hx
-    exact minpoly.ne_zero ((alg.isIntegral).isIntegral x) hx⟩
+    exact minpoly.ne_zero (alg.isIntegral.isIntegral x) hx⟩
   have ⟨τ⟩ := nonempty_algHom_of_range_minpoly_subset h.ge
   ⟨.ofBijective _ (Algebra.IsAlgebraic.algHom_bijective₂ σ τ).1⟩
 

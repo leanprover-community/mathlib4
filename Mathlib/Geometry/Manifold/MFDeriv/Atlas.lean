@@ -242,7 +242,7 @@ theorem mdifferentiableWithinAt_extend_symm
 theorem mdifferentiableOn_extend_symm (he : e ∈ maximalAtlas I 1 M) :
     MDiff[(e.extend I).target] (e.extend I).symm := by
   intro y hy
-  exact mdifferentiableWithinAt_extend_symm he hy |>.mono (e.extend_target_subset_range)
+  exact mdifferentiableWithinAt_extend_symm he hy |>.mono e.extend_target_subset_range
 
 /-- The composition of the derivative of an extended chart `e.extend I` with the derivative of its
 inverse `(e.extend I).symm` gives the identity.

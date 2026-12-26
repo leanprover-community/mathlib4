@@ -174,7 +174,7 @@ def PreservesKernel.iso : G.obj (kernel f) ≅ kernel (G.map f) :=
 theorem PreservesKernel.iso_inv_ι :
     (PreservesKernel.iso G f).inv ≫ G.map (kernel.ι f) = kernel.ι (G.map f) :=
   IsLimit.conePointUniqueUpToIso_inv_comp (isLimitOfHasKernelOfPreservesLimit G f)
-    (limit.isLimit _) (WalkingParallelPair.zero)
+    (limit.isLimit _) WalkingParallelPair.zero
 
 @[to_dual (attr := simp) iso_inv]
 theorem PreservesKernel.iso_hom : (PreservesKernel.iso G f).hom = kernelComparison f G := by

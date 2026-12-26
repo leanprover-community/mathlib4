@@ -383,7 +383,7 @@ private lemma compRelationAux_map (r : σ') :
       (Finsupp.mapDomain Sum.inl u).prod fun i k ↦ Sum.elim X (C ∘ P.val) i ^ k).coeff m =
         (monomial u s).coeff m
   rw [monomial_eq, IsScalarTower.algebraMap_eq R S, algebraMap_eq, ← eval₂_comp_left, ← aeval_def]
-  simp [Finsupp.prod_mapDomain_index_inj (Sum.inl_injective)]
+  simp [Finsupp.prod_mapDomain_index_inj Sum.inl_injective]
 
 private lemma aux_surjective : Function.Surjective (Q.aux P) := fun p ↦ by
   induction p using MvPolynomial.induction_on with

@@ -157,7 +157,7 @@ theorem toUniformOnFun_toFun (f : C(α, β)) :
     UniformOnFun.toFun _ f.toUniformOnFunIsCompact = f := rfl
 
 theorem range_toUniformOnFunIsCompact :
-    range (toUniformOnFunIsCompact) = {f : UniformOnFun α β {K | IsCompact K} | Continuous f} :=
+    range toUniformOnFunIsCompact = {f : UniformOnFun α β {K | IsCompact K} | Continuous f} :=
   Set.ext fun f ↦ ⟨fun g ↦ g.choose_spec ▸ map_continuous g.choose, fun hf ↦ ⟨⟨f, hf⟩, rfl⟩⟩
 
 open UniformSpace in

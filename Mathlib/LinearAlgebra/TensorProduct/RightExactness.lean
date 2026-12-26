@@ -293,7 +293,7 @@ def lTensor.linearEquiv_of_rightInverse {h : P → N} (hgh : Function.RightInver
     simp [lTensor.inverseOfRightInverse_apply]
   right_inv := fun z ↦ by
     simp only [AddHom.toFun_eq_coe, coe_toAddHom]
-    obtain ⟨y, rfl⟩ := lTensor_surjective Q (hgh.surjective) z
+    obtain ⟨y, rfl⟩ := lTensor_surjective Q hgh.surjective z
     rw [lTensor.inverseOfRightInverse_apply]
     simp [lTensor.toFun] }
 

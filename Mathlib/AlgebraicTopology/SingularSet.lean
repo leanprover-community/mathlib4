@@ -92,7 +92,7 @@ lemma sSetTopAdj_unit_app_app_down (S : SSet.{u}) (m : SimplexCategoryᵒᵖ) (a
     ((sSetTopAdj.{u}.unit.app S).app m a).down =
       SSet.toTopSimplex.inv.app _ ≫ SSet.toTop.map (SSet.yonedaEquiv.symm a) := by
   exact ULift.up_injective (Presheaf.restrictedULiftYonedaAdjunction_unit_app_app.{0}
-    ((uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u})) S a)
+    (uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u}) S a)
 
 /-- The singular simplicial set of a totally disconnected space is the constant simplicial set. -/
 noncomputable def TopCat.toSSetIsoConst (X : TopCat.{u}) [TotallyDisconnectedSpace X] :

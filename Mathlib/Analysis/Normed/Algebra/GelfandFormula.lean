@@ -274,6 +274,6 @@ noncomputable def NormedRing.algEquivComplexOfComplete (hA : ∀ {a : A}, IsUnit
       simpa only [@spectrum.scalar_eq _ _ _ _ _ nt _] using!
         (@Complex.nonempty_spectrum _ _ _ _ nt <| algebraMap ℂ A z).some_mem
     right_inv := fun a =>
-      algebraMap_eq_of_mem_spectrum (@hA) (@Complex.nonempty_spectrum _ _ _ _ nt a).some_mem }
+      algebraMap_eq_of_mem_spectrum @hA (@Complex.nonempty_spectrum _ _ _ _ nt a).some_mem }
 
 end Complex

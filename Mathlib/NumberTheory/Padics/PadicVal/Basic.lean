@@ -401,7 +401,7 @@ theorem isSquare_iff_even_factorization {a : ℚ} :
     IsSquare a ↔ 0 ≤ a ∧ ∀ (p : ℕ), p.Prime → Even (padicValRat p a) := by
   constructor
   · refine fun ⟨r, hr⟩ ↦ ⟨by simpa [hr] using mul_self_nonneg r, fun p hp ↦ ?_⟩
-    have : Fact (p.Prime) := ⟨hp⟩
+    have : Fact p.Prime := ⟨hp⟩
     rw [hr]
     by_cases hr0 : r = 0
     · simp [hr0]

@@ -313,7 +313,7 @@ lemma evaluation_injective_of_isConnected (A X : C) [IsConnected A] (a : F.obj A
 
 /-- The evaluation map on automorphisms is injective for connected objects. -/
 lemma evaluation_aut_injective_of_isConnected (A : C) [IsConnected A] (a : F.obj A) :
-    Function.Injective (fun f : Aut A ↦ F.map (f.asIso.hom) a) :=
+    Function.Injective (fun f : Aut A ↦ F.map f.asIso.hom a) :=
   (evaluation_injective_of_isConnected F A A a).comp (by cat_disch)
 
 /-- A morphism from an object `X` with non-empty fiber to a connected object `A` is an

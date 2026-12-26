@@ -818,7 +818,7 @@ lemma min_edist_le_edist_pi (x y : ∀ i, F i) (i : ι) :
   grw [edist_eq_tsum, ← le_tsum _ i]
 
 lemma edist_le_two : edist x y ≤ 2 :=
-  (ENNReal.tsum_geometric_two_encode_le_two).trans' <| by
+  ENNReal.tsum_geometric_two_encode_le_two.trans' <| by
     grw [edist_eq_tsum, min_le_left]
 
 lemma edist_lt_top : edist x y < ∞ := edist_le_two.trans_lt (by simp)

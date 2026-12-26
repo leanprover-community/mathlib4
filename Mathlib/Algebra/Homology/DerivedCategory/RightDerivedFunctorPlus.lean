@@ -190,7 +190,7 @@ instance (τ : F₁ ⟶ F₂) : τ.rightDerivedFunctorPlus.CommShift ℤ :=
 lemma rightDerivedFunctorPlus_fac (τ : F₁ ⟶ F₂) :
     F₁.rightDerivedFunctorPlusUnit ≫
       whiskerLeft DerivedCategory.Plus.Q τ.rightDerivedFunctorPlus =
-    whiskerRight (τ.mapCochainComplexPlus) _ ≫ F₂.rightDerivedFunctorPlusUnit := by
+    whiskerRight τ.mapCochainComplexPlus _ ≫ F₂.rightDerivedFunctorPlusUnit := by
   cat_disch
 
 /-- The additive map from `F₁ ⟶ F₂` to `F₁.rightDerivedFunctorPlus ⟶ F₂.rightDerivedFunctorPlus`
@@ -199,7 +199,7 @@ that is given by `NatTrans.rightDerivedFunctorPlus`. -/
 noncomputable def rightDerivedFunctorPlusAddMonoidHom :
     (F₁ ⟶ F₂) →+ (F₁.rightDerivedFunctorPlus ⟶ F₂.rightDerivedFunctorPlus) :=
   AddMonoidHom.mk' rightDerivedFunctorPlus
-    (fun τ τ' ↦ rightDerived_ext _ (F₁.rightDerivedFunctorPlusUnit)
+    (fun τ τ' ↦ rightDerived_ext _ F₁.rightDerivedFunctorPlusUnit
       (CochainComplex.Plus.quasiIso C) _ _ _ (by cat_disch))
 
 @[simp]
@@ -227,7 +227,7 @@ variable (F₁) in
 @[simp]
 lemma rightDerivedFunctorPlus_id :
     NatTrans.rightDerivedFunctorPlus (𝟙 F₁) = 𝟙 _ :=
-  rightDerived_ext _ (F₁.rightDerivedFunctorPlusUnit) (CochainComplex.Plus.quasiIso C) _ _ _
+  rightDerived_ext _ F₁.rightDerivedFunctorPlusUnit (CochainComplex.Plus.quasiIso C) _ _ _
     (by cat_disch)
 
 attribute [local simp] mapCochainComplexPlus_comp in
@@ -235,7 +235,7 @@ attribute [local simp] mapCochainComplexPlus_comp in
 lemma rightDerivedFunctorPlus_comp (τ : F₁ ⟶ F₂) (τ' : F₂ ⟶ F₃) :
     (τ ≫ τ').rightDerivedFunctorPlus =
       τ.rightDerivedFunctorPlus ≫ τ'.rightDerivedFunctorPlus :=
-  rightDerived_ext _ (F₁.rightDerivedFunctorPlusUnit) (CochainComplex.Plus.quasiIso C) _ _ _
+  rightDerived_ext _ F₁.rightDerivedFunctorPlusUnit (CochainComplex.Plus.quasiIso C) _ _ _
     (by cat_disch)
 
 end NatTrans

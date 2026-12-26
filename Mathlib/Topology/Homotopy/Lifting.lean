@@ -368,7 +368,7 @@ def liftHomotopyRel [PreconnectedSpace A]
       refine congr_fun (cov.eq_of_comp_eq
         (ContinuousMap.continuous _) f₁'.continuous ?_ a <| (rel 1 a ha).trans he)
       ext a; rw [h₁, Function.comp_apply, ContinuousMap.curry_apply]
-      exact congr($(cov.liftHomotopy_lifts F.toContinuousMap f₀' _) ((1, a))).trans (F.apply_one a)
+      exact congr($(cov.liftHomotopy_lifts F.toContinuousMap f₀' _) (1, a)).trans (F.apply_one a)
     prop' := rel }
 
 /-- Two continuous maps from a preconnected space to the total space of a covering map

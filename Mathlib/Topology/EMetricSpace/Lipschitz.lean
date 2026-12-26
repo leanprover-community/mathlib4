@@ -370,7 +370,7 @@ protected theorem continuous {f : X → Y} (hf : LocallyLipschitz f) : Continuou
   rw [continuous_iff_continuousAt]
   intro x
   rcases (hf x) with ⟨K, t, ht, hK⟩
-  exact (hK.continuousOn).continuousAt ht
+  exact hK.continuousOn.continuousAt ht
 
 /-- The composition of locally Lipschitz functions is locally Lipschitz. -/
 protected lemma comp {f : Y → Z} {g : X → Y}

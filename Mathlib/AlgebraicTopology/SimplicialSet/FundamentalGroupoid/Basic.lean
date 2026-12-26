@@ -120,7 +120,7 @@ variable {D : Type*} [Groupoid D]
 
 /-- Auxiliary definition for `desc`. -/
 @[no_expose]
-private def desc' : FreeGroupoid (X.HomotopyCategory) ⥤ D :=
+private def desc' : FreeGroupoid X.HomotopyCategory ⥤ D :=
   FreeGroupoid.lift (HomotopyCategory.lift obj map (fun X ↦ by
     rw [← cancel_epi (map (.id X)), Category.comp_id, map_comp (.idCompId X)]) map_comp)
 

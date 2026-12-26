@@ -132,7 +132,7 @@ theorem exists_linearCombination_eq_zero {V ι : Type*} [AddCommMonoid V] [Modul
     · simp [v', Finsupp.notMem_support_iff.mp hi]
   refine ⟨b, hb, v', hv', ?_⟩
   rw [Finsupp.linearCombination_apply] at h ⊢
-  rw [Finsupp.sum_of_support_subset _ (Finsupp.support_onFinset_subset) _ (by simp)]
+  rw [Finsupp.sum_of_support_subset _ Finsupp.support_onFinset_subset _ (by simp)]
   calc ∑ i ∈ v.support, v' i • f i = b • ∑ i ∈ v.support, v i • f i := by
         rw [Finset.smul_sum]
         exact Finset.sum_congr rfl fun i _ ↦ by rw [← algebraMap_smul K (v' i), hv', smul_assoc]

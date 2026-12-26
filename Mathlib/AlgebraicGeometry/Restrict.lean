@@ -200,7 +200,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The open sets of an open subscheme corresponds to the open sets containing in the subset. -/
 def opensRestrict :
     Scheme.Opens U ≃ { V : X.Opens // V ≤ U } :=
-  (IsOpenImmersion.opensEquiv (U.ι)).trans (Equiv.subtypeEquivProp (by simp))
+  (IsOpenImmersion.opensEquiv U.ι).trans (Equiv.subtypeEquivProp (by simp))
 
 @[simp]
 lemma opensRestrict_apply_coe (V : Scheme.Opens U) :
