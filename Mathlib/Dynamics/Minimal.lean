@@ -84,6 +84,14 @@ theorem IsCompact.exists_finite_cover_smul [IsMinimal G α] [ContinuousConstSMul
     _ = ⋃ g : G, g • U := (hUo.iUnion_smul G hne).symm
 
 @[to_additive]
+theorem IsLindelof.exists_countable_cover_smul [IsMinimal G α] [ContinuousConstSMul G α]
+    {K U : Set α} (hK : IsLindelof K) (hUo : IsOpen U) (hne : U.Nonempty) :
+    ∃ I : Set G, I.Countable ∧ K ⊆ ⋃ g ∈ I, g • U :=
+  (hK.elim_countable_subcover (fun g ↦ g • U) fun _ ↦ hUo.smul _) <| calc
+    K ⊆ univ := subset_univ K
+    _ = ⋃ g : G, g • U := (hUo.iUnion_smul G hne).symm
+
+@[to_additive]
 theorem dense_of_nonempty_smul_invariant [IsMinimal M α] {s : Set α} (hne : s.Nonempty)
     (hsmul : ∀ c : M, c • s ⊆ s) : Dense s :=
   let ⟨x, hx⟩ := hne

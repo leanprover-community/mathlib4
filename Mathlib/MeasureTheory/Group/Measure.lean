@@ -601,30 +601,31 @@ alias tendsto_measure_smul_diff_isCompact_isClosed := tendsto_measure_smul_sdiff
 section IsMulLeftInvariant
 variable [IsMulLeftInvariant μ]
 
-/-- If a left-invariant measure gives positive mass to a compact set, then it gives positive mass to
-any open set. -/
+/-- If a left-invariant measure gives positive mass to a Lindelöf set (e.g., to a compact set),
+then it gives positive mass to any nonempty open set. -/
 @[to_additive
-/-- If a left-invariant measure gives positive mass to a compact set, then it gives positive mass to
-any open set. -/]
-theorem isOpenPosMeasure_of_mulLeftInvariant_of_compact (K : Set G) (hK : IsCompact K)
+/-- If a left-invariant measure gives positive mass to a Lindelöf set (e.g., to a compact set),
+then it gives positive mass to any nonempty open set. -/]
+theorem isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof (K : Set G) (hK : IsLindelof K)
     (h : μ K ≠ 0) : IsOpenPosMeasure μ := by
-  refine ⟨fun U hU hne => ?_⟩
+  refine ⟨fun U hU ⟨y, hy⟩ => ?_⟩
   contrapose h
-  rw [← nonpos_iff_eq_zero]
-  rw [← hU.interior_eq] at hne
-  obtain ⟨t, hKt⟩ : ∃ t : Finset G, K ⊆ ⋃ (g : G) (_ : g ∈ t), (fun h : G => g * h) ⁻¹' U :=
-    compact_covered_by_mul_left_translates hK hne
-  calc
-    μ K ≤ μ (⋃ (g : G) (_ : g ∈ t), (fun h : G => g * h) ⁻¹' U) := measure_mono hKt
-    _ ≤ ∑ g ∈ t, μ ((fun h : G => g * h) ⁻¹' U) := measure_biUnion_finset_le _ _
-    _ = 0 := by simp [measure_preimage_mul, h]
+  refine hK.measure_zero_of_nhdsWithin fun x _ ↦ ⟨(fun z ↦ y * x⁻¹ * z) ⁻¹' U, ?_, ?_⟩
+  · exact mem_nhdsWithin_of_mem_nhds <| (hU.preimage (continuous_const_mul _)).mem_nhds (by simpa)
+  · rwa [measure_preimage_mul]
+
+@[to_additive (attr := deprecated isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof +typeChanged
+  (since := "2026-12-25"))]
+theorem isOpenPosMeasure_of_mulLeftInvariant_of_compact (K : Set G) (hK : IsCompact K)
+    (h : μ K ≠ 0) : IsOpenPosMeasure μ :=
+  isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof K hK.isLindelof h
 
 /-- A nonzero left-invariant regular measure gives positive mass to any open set. -/
 @[to_additive /-- A nonzero left-invariant regular measure gives positive mass to any open set. -/]
 instance (priority := 80) isOpenPosMeasure_of_mulLeftInvariant_of_regular [Regular μ] [NeZero μ] :
     IsOpenPosMeasure μ :=
   let ⟨K, hK, h2K⟩ := Regular.exists_isCompact_not_null.mpr (NeZero.ne μ)
-  isOpenPosMeasure_of_mulLeftInvariant_of_compact K hK h2K
+  isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof K hK.isLindelof h2K
 
 /-- A nonzero left-invariant inner regular measure gives positive mass to any open set. -/
 @[to_additive
@@ -633,7 +634,7 @@ instance (priority := 80) isOpenPosMeasure_of_mulLeftInvariant_of_innerRegular
     [InnerRegular μ] [NeZero μ] :
     IsOpenPosMeasure μ :=
   let ⟨K, hK, h2K⟩ := InnerRegular.exists_isCompact_not_null.mpr (NeZero.ne μ)
-  isOpenPosMeasure_of_mulLeftInvariant_of_compact K hK h2K
+  isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof K hK.isLindelof h2K
 
 @[to_additive]
 theorem null_iff_of_isMulLeftInvariant [Regular μ] {s : Set G} (hs : IsOpen s) :
@@ -832,7 +833,7 @@ theorem isHaarMeasure_of_isCompact_nonempty_interior [IsTopologicalGroup G] [Bor
     (h'K : (interior K).Nonempty) (h : μ K ≠ 0) (h' : μ K ≠ ∞) : IsHaarMeasure μ :=
   { lt_top_of_isCompact := fun _L hL =>
       measure_lt_top_of_isCompact_of_isMulLeftInvariant' h'K h' hL
-    toIsOpenPosMeasure := isOpenPosMeasure_of_mulLeftInvariant_of_compact K hK h }
+    toIsOpenPosMeasure := isOpenPosMeasure_of_mulLeftInvariant_of_isLindelof K hK.isLindelof h }
 
 /-- The image of a Haar measure under a continuous surjective proper group homomorphism is again
 a Haar measure. See also `MulEquiv.isHaarMeasure_map` and `ContinuousMulEquiv.isHaarMeasure_map`. -/
@@ -928,22 +929,10 @@ instance _root_.ContinuousLinearEquiv.isAddHaarMeasure_map
     IsAddHaarMeasure (μ.map L) :=
   AddEquiv.isAddHaarMeasure_map _ (L : E ≃+ F) L.continuous L.symm.continuous
 
-/--
-A Haar measure on a σ-compact space is σ-finite.
-
-See {library_note}`lower instance priority`.
--/
-@[to_additive
-/--
-A Haar measure on a σ-compact space is σ-finite.
-
-See {library_note}`lower instance priority`.
--/]
-instance (priority := 100) IsHaarMeasure.sigmaFinite [SigmaCompactSpace G] : SigmaFinite μ :=
-  ⟨⟨{   set := compactCovering G
-        set_mem := fun _ => mem_univ _
-        finite := fun n => IsCompact.measure_lt_top <| isCompact_compactCovering G n
-        spanning := iUnion_compactCovering G }⟩⟩
+@[to_additive (attr := deprecated SigmaFinite.of_isFiniteMeasureOnCompacts +typeChanged
+  (since := "2026-12-25"))]
+theorem IsHaarMeasure.sigmaFinite [SigmaCompactSpace G] : SigmaFinite μ :=
+  inferInstance
 
 @[to_additive]
 instance prod.instIsHaarMeasure {G : Type*} [Group G] [TopologicalSpace G] {_ : MeasurableSpace G}

@@ -734,6 +734,14 @@ theorem _root_.Continuous.stronglyMeasurable [MeasurableSpace α] [TopologicalSp
     exact isSeparable_range hf
   · exact hf.measurable.stronglyMeasurable
 
+/-- A continuous function on a Lindelöf space is strongly measurable. -/
+theorem _root_.Continuous.stronglyMeasurable_of_lindelofSpace [MeasurableSpace α]
+    [TopologicalSpace α] [OpensMeasurableSpace α] [LindelofSpace α] [TopologicalSpace β]
+    [PseudoMetrizableSpace β] {f : α → β} (hf : Continuous f) : StronglyMeasurable f := by
+  borelize β
+  rw [stronglyMeasurable_iff_measurable_separable]
+  exact ⟨hf.measurable, (isLindelof_range hf).isSeparable⟩
+
 /-- A right-continuous function on a second-countable linear order is strongly measurable. -/
 @[to_dual /-- A left-continuous function on a second-countable linear order is strongly
 measurable. -/]
@@ -746,17 +754,29 @@ theorem _root_.IsRightContinuous.stronglyMeasurable [MeasurableSpace α] [Topolo
   rw [stronglyMeasurable_iff_measurable_separable]
   exact ⟨hf.measurable, .of_subtype _⟩
 
+/-- A continuous function whose support is contained in a Lindelöf set is strongly measurable. -/
+@[to_additive /-- A continuous function whose support is contained in a Lindelöf set is strongly
+measurable. -/]
+theorem _root_.Continuous.stronglyMeasurable_of_mulSupport_subset_isLindelof
+    [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α] [TopologicalSpace β]
+    [PseudoMetrizableSpace β] [One β] {f : α → β} (hf : Continuous f) {k : Set α}
+    (hk : IsLindelof k) (h'f : mulSupport f ⊆ k) : StronglyMeasurable f := by
+  borelize β
+  rw [stronglyMeasurable_iff_measurable_separable]
+  refine ⟨hf.measurable, ((hk.image hf).insert 1).isSeparable.mono ?_⟩
+  rintro - ⟨x, rfl⟩
+  by_cases hx : f x = 1
+  · exact .inl hx
+  · exact .inr ⟨x, h'f hx, rfl⟩
+
 /-- A continuous function whose support is contained in a compact set is strongly measurable. -/
 @[to_additive /-- A continuous function whose support is contained in a compact set is strongly
 measurable. -/]
 theorem _root_.Continuous.stronglyMeasurable_of_mulSupport_subset_isCompact
     [MeasurableSpace α] [TopologicalSpace α] [OpensMeasurableSpace α] [TopologicalSpace β]
     [PseudoMetrizableSpace β] [One β] {f : α → β} (hf : Continuous f) {k : Set α}
-    (hk : IsCompact k) (h'f : mulSupport f ⊆ k) : StronglyMeasurable f := by
-  borelize β
-  let : PseudoMetricSpace β := pseudoMetrizableSpacePseudoMetric β
-  rw [stronglyMeasurable_iff_measurable_separable]
-  exact ⟨hf.measurable, (isCompact_range_of_mulSupport_subset_isCompact hf hk h'f).isSeparable⟩
+    (hk : IsCompact k) (h'f : mulSupport f ⊆ k) : StronglyMeasurable f :=
+  hf.stronglyMeasurable_of_mulSupport_subset_isLindelof hk.isLindelof h'f
 
 /-- A continuous function with compact support is strongly measurable. -/
 @[to_additive /-- A continuous function with compact support is strongly measurable. -/]

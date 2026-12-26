@@ -809,12 +809,12 @@ theorem ContinuousOn.aestronglyMeasurable [TopologicalSpace α] [TopologicalSpac
     exact isSeparable_range <| continuousOn_iff_continuous_domRestrict.1 hf
   · exact .of_separableSpace _
 
-/-- A function which is continuous on a compact set `s` is almost everywhere strongly measurable
+/-- A function which is continuous on a Lindelöf set `s` is almost everywhere strongly measurable
 with respect to `μ.restrict t` for any measurable subset `t` of `s`. -/
-theorem ContinuousOn.aestronglyMeasurable_of_subset_isCompact
+theorem ContinuousOn.aestronglyMeasurable_of_subset_isLindelof
     [TopologicalSpace α] [OpensMeasurableSpace α]
     [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s t : Set α} {μ : Measure α}
-    (hf : ContinuousOn f s) (hs : IsCompact s) (ht : MeasurableSet t) (hts : t ⊆ s) :
+    (hf : ContinuousOn f s) (hs : IsLindelof s) (ht : MeasurableSet t) (hts : t ⊆ s) :
     AEStronglyMeasurable f (μ.restrict t) := by
   borelize X
   rw [aestronglyMeasurable_iff_aemeasurable_separable]
@@ -822,18 +822,41 @@ theorem ContinuousOn.aestronglyMeasurable_of_subset_isCompact
   · exact (hs.image_of_continuousOn hf).isSeparable
   · filter_upwards [ae_restrict_mem ht] with a ha using image_mono hts (mem_image_of_mem f ha)
 
+/-- A function which is continuous on a Lindelöf set `s` is almost everywhere strongly measurable
+with respect to `μ.restrict s`. -/
+theorem ContinuousOn.aestronglyMeasurable_of_isLindelof
+    [TopologicalSpace α] [OpensMeasurableSpace α]
+    [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s : Set α} {μ : Measure α}
+    (hf : ContinuousOn f s) (hs : IsLindelof s) (h's : MeasurableSet s) :
+    AEStronglyMeasurable f (μ.restrict s) :=
+  hf.aestronglyMeasurable_of_subset_isLindelof hs h's Subset.rfl
+
+lemma Continuous.aestronglyMeasurable_of_lindelofSpace [TopologicalSpace α] [OpensMeasurableSpace α]
+    [LindelofSpace α] [TopologicalSpace X] [PseudoMetrizableSpace X] {μ : Measure α} {f : α → X}
+    (hf : Continuous f) : AEStronglyMeasurable f μ :=
+  hf.stronglyMeasurable_of_lindelofSpace.aestronglyMeasurable
+
+/-- A function which is continuous on a compact set `s` is almost everywhere strongly measurable
+with respect to `μ.restrict t` for any measurable subset `t` of `s`. -/
+theorem ContinuousOn.aestronglyMeasurable_of_subset_isCompact
+    [TopologicalSpace α] [OpensMeasurableSpace α]
+    [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s t : Set α} {μ : Measure α}
+    (hf : ContinuousOn f s) (hs : IsCompact s) (ht : MeasurableSet t) (hts : t ⊆ s) :
+    AEStronglyMeasurable f (μ.restrict t) :=
+  hf.aestronglyMeasurable_of_subset_isLindelof hs.isLindelof ht hts
+
 /-- A function which is continuous on a compact set `s` is almost everywhere strongly measurable
 with respect to `μ.restrict s`. -/
 theorem ContinuousOn.aestronglyMeasurable_of_isCompact [TopologicalSpace α] [OpensMeasurableSpace α]
     [TopologicalSpace X] [PseudoMetrizableSpace X] {f : α → X} {s : Set α} {μ : Measure α}
     (hf : ContinuousOn f s) (hs : IsCompact s) (h's : MeasurableSet s) :
     AEStronglyMeasurable f (μ.restrict s) :=
-  hf.aestronglyMeasurable_of_subset_isCompact hs h's Subset.rfl
+  hf.aestronglyMeasurable_of_isLindelof hs.isLindelof h's
 
 lemma Continuous.aestronglyMeasurable_of_compactSpace [TopologicalSpace α] [OpensMeasurableSpace α]
     [CompactSpace α] [TopologicalSpace X] [PseudoMetrizableSpace X] {μ : Measure α} {f : α → X}
-    (hf : Continuous f) : AEStronglyMeasurable f μ := by
-  simpa using hf.continuousOn.aestronglyMeasurable_of_isCompact isCompact_univ .univ
+    (hf : Continuous f) : AEStronglyMeasurable f μ :=
+  hf.aestronglyMeasurable_of_lindelofSpace
 
 theorem ContinuousOn.integrableAt_nhdsWithin_of_isSeparable [TopologicalSpace α]
     [PseudoMetrizableSpace α] [OpensMeasurableSpace α] {μ : Measure α} [IsLocallyFiniteMeasure μ]

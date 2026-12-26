@@ -143,7 +143,7 @@ theorem LocallyIntegrableOn.exists_countable_integrableOn [SecondCountableTopolo
   choose u u_open xu hu using this
   obtain ⟨T, T_count, hT⟩ : ∃ T : Set s, T.Countable ∧ s ⊆ ⋃ i ∈ T, u i := by
     have : s ⊆ ⋃ x : s, u x := fun y hy => mem_iUnion_of_mem ⟨y, hy⟩ (xu ⟨y, hy⟩)
-    obtain ⟨T, hT_count, hT_un⟩ := isOpen_iUnion_countable u u_open
+    obtain ⟨T, hT_count, hT_un⟩ := exists_countable_biUnion_eq_iUnion_of_isOpen u_open
     exact ⟨T, hT_count, by rwa [hT_un]⟩
   refine ⟨u '' T, T_count.image _, ?_, by rwa [biUnion_image], ?_⟩
   · rintro v ⟨w, -, rfl⟩

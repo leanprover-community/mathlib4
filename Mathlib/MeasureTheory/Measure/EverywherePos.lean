@@ -101,17 +101,14 @@ protected lemma _root_.IsCompact.everywherePosSubset (hs : IsCompact s) :
   rw [hu]
   exact hs.diff u_open
 
-/-- Any compact set contained in `s \ μ.everywherePosSubset s` has zero measure. -/
+/-- Any Lindelöf set (e.g., any compact set) contained in `s \ μ.everywherePosSubset s`
+has zero measure. -/
 lemma measure_eq_zero_of_subset_sdiff_everywherePosSubset
-    (hk : IsCompact k) (h'k : k ⊆ s \ μ.everywherePosSubset s) : μ k = 0 := by
-  apply hk.induction_on (p := fun t ↦ μ t = 0)
-  · exact measure_empty
-  · exact fun s t hst ht ↦ measure_mono_null hst ht
-  · exact fun s t hs ht ↦ measure_union_null hs ht
-  · intro x hx
-    obtain ⟨u, ux, hu⟩ : ∃ u ∈ 𝓝[s] x, μ u = 0 := by
-      simpa [everywherePosSubset, (h'k hx).1] using (h'k hx).2
-    exact ⟨u, nhdsWithin_mono x (h'k.trans sdiff_subset) ux, hu⟩
+    (hk : IsLindelof k) (h'k : k ⊆ s \ μ.everywherePosSubset s) : μ k = 0 := by
+  refine hk.measure_zero_of_nhdsWithin fun x hx ↦ ?_
+  obtain ⟨u, ux, hu⟩ : ∃ u ∈ 𝓝[s] x, μ u = 0 := by
+    simpa [everywherePosSubset, (h'k hx).1] using (h'k hx).2
+  exact ⟨u, nhdsWithin_mono x (h'k.trans sdiff_subset) ux, hu⟩
 
 /-- In a space with an inner regular measure, any measurable set coincides almost everywhere with
 its everywhere positive subset. -/
@@ -120,7 +117,7 @@ lemma everywherePosSubset_ae_eq [OpensMeasurableSpace X] [InnerRegular μ] (hs :
   simp only [ae_eq_set, sdiff_eq_empty.mpr (everywherePosSubset_subset μ s), measure_empty,
     true_and, (hs.diff hs.everywherePosSubset).measure_eq_iSup_isCompact, ENNReal.iSup_eq_zero]
   intro k hk h'k
-  exact measure_eq_zero_of_subset_sdiff_everywherePosSubset h'k hk
+  exact measure_eq_zero_of_subset_sdiff_everywherePosSubset h'k.isLindelof hk
 
 /-- In a space with an inner regular measure for finite measure sets, any measurable set of finite
 measure coincides almost everywhere with its everywhere positive subset. -/
@@ -133,7 +130,7 @@ lemma everywherePosSubset_ae_eq_of_measure_ne_top
     true_and, (hs.diff hs.everywherePosSubset).measure_eq_iSup_isCompact_of_ne_top A,
     ENNReal.iSup_eq_zero]
   intro k hk h'k
-  exact measure_eq_zero_of_subset_sdiff_everywherePosSubset h'k hk
+  exact measure_eq_zero_of_subset_sdiff_everywherePosSubset h'k.isLindelof hk
 
 /-- In a space with an inner regular measure, the everywhere positive subset of a measurable set
 is itself everywhere positive. This is not obvious as `μ.everywherePosSubset s` is defined as
