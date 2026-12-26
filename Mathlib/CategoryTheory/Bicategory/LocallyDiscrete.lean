@@ -137,7 +137,7 @@ namespace Quiver.Hom
 variable {C : Type u} [CategoryStruct.{v} C]
 
 /-- The 1-morphism in `LocallyDiscrete C` associated to a given morphism `f : a ⟶ b` in `C` -/
-@[simps]
+@[simps, implicit_reducible]
 def toLoc {a b : C} (f : a ⟶ b) : LocallyDiscrete.mk a ⟶ LocallyDiscrete.mk b :=
   ⟨f⟩
 
