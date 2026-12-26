@@ -6339,6 +6339,7 @@ public import Mathlib.Order.CompactlyGenerated.Intervals
 public import Mathlib.Order.Comparable
 public import Mathlib.Order.Compare
 public import Mathlib.Order.CompleteBooleanAlgebra
+public import Mathlib.Order.CompleteDeMorganAlgebra
 public import Mathlib.Order.CompleteLattice.Basic
 public import Mathlib.Order.CompleteLattice.Chain
 public import Mathlib.Order.CompleteLattice.Defs
@@ -6366,6 +6367,9 @@ public import Mathlib.Order.Copy
 public import Mathlib.Order.CountableDenseLinearOrder
 public import Mathlib.Order.CountableSupClosed
 public import Mathlib.Order.Cover
+public import Mathlib.Order.DeMorgan.Basic
+public import Mathlib.Order.DeMorgan.Heyting
+public import Mathlib.Order.DeMorgan.Lemmas
 public import Mathlib.Order.Defs.Lattice
 public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Defs.PartialOrder

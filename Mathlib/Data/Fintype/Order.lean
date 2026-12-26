@@ -9,6 +9,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Order
 public import Mathlib.Data.Set.Finite.Basic  -- shake: keep (IsAtomic α), cf. lean#13417
 public import Mathlib.Order.Atoms
+public import Mathlib.Order.CompleteDeMorganAlgebra
 
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Order.ConditionallyCompleteLattice.Finset
@@ -143,6 +144,13 @@ noncomputable abbrev toCompleteAtomicBooleanAlgebra [BooleanAlgebra α] :
     CompleteAtomicBooleanAlgebra α :=
   (toCompleteBooleanAlgebra α).toCompleteAtomicBooleanAlgebra
 
+-- See note [reducible non-instances]
+/-- A finite De Morgan algebra is complete. -/
+noncomputable abbrev toCompleteDeMorganAlgebra [h : DeMorganAlgebra α] :
+    CompleteDeMorganAlgebra α where
+  __ := h
+  __ := Fintype.toCompleteDistribLattice α
+
 end BoundedOrder
 
 section Nonempty
@@ -168,8 +176,39 @@ end Fintype
 
 /-! ### Concrete instances -/
 
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeLinearOrderFin1 : CompleteLinearOrder (Fin 1) where
+  __ := instBiheytingAlgebra
+  __ := instLinearOrder
+  sSup _ := 0
+  sInf _ := 0
+  isLUB_sSup _ := by simp [IsLUB, upperBounds, Bot.bot]
+  isGLB_sInf _ := by simp [IsGLB, lowerBounds]
+
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeDeMorganAlgebraFin1 : CompleteDeMorganAlgebra (Fin 1) where
+
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeBooleanAlgebraFin1 : CompleteBooleanAlgebra (Fin 1) where
+
+-- see Note [higher instance priority]
+instance (priority := 1100) Fin.completeAtomicBooleanAlgebraFin1 :
+    CompleteAtomicBooleanAlgebra (Fin 1) :=
+  completeBooleanAlgebraFin1.toCompleteAtomicBooleanAlgebra
+
 noncomputable instance Fin.completeLinearOrder {n : ℕ} [NeZero n] : CompleteLinearOrder (Fin n) :=
   Fintype.toCompleteLinearOrder _
+
+noncomputable instance Fin.completeDeMorganAlgebra {n : ℕ} [NeZero n] :
+    CompleteDeMorganAlgebra (Fin n) :=
+  Fintype.toCompleteDeMorganAlgebra _
+
+noncomputable instance Fin.completeBooleanAlgebraFin2 : CompleteBooleanAlgebra (Fin 2) :=
+  Fintype.toCompleteBooleanAlgebra _
+
+noncomputable instance Fin.completeAtomicBooleanAlgebraFin2 :
+    CompleteAtomicBooleanAlgebra (Fin 2) :=
+  Fintype.toCompleteAtomicBooleanAlgebra _
 
 noncomputable instance Bool.completeBooleanAlgebra : CompleteBooleanAlgebra Bool :=
   Fintype.toCompleteBooleanAlgebra _
@@ -181,6 +220,9 @@ noncomputable instance Bool.completeLinearOrder : CompleteLinearOrder Bool where
 
 noncomputable instance Bool.completeAtomicBooleanAlgebra : CompleteAtomicBooleanAlgebra Bool :=
   Fintype.toCompleteAtomicBooleanAlgebra _
+
+noncomputable instance Bool.completeDeMorganAlgebra : CompleteDeMorganAlgebra Bool :=
+  Fintype.toCompleteDeMorganAlgebra _
 
 /-! ### Directed Orders -/
 

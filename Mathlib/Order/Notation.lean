@@ -154,9 +154,19 @@ class HNot (α : Type*) where
   /-- Heyting negation `￢` -/
   hnot : α → α
 
+/--
+Syntax typeclass for De Morgan negation `∼`, which satisfies De Morgan's laws
+(`∼(x ⊔ y) = ∼x ⊓ ∼y` and `∼(x ⊓ y) = ∼x ⊔ ∼y`).
+-/
+@[notation_class]
+class DMNot (α : Type*) where
+  /-- De Morgan negation `∼` -/
+  dmnot : α → α
+
 export HImp (himp)
 export SDiff (sdiff)
 export HNot (hnot)
+export DMNot (dmnot)
 
 /-- Heyting implication -/
 infixr:60 " ⇨ " => himp
@@ -164,8 +174,12 @@ infixr:60 " ⇨ " => himp
 /-- Heyting negation -/
 prefix:72 "￢" => hnot
 
+/-- De Morgan negation -/
+prefix:72 "∼" => dmnot
+
 initialize_simps_projections HImp
 initialize_simps_projections HNot
+initialize_simps_projections DMNot
 
 /-- Typeclass for the `⊤` (`\top`) notation -/
 @[notation_class, ext]
@@ -194,6 +208,7 @@ attribute [match_pattern] Bot.bot Top.top
 recommended_spelling "compl" for "ᶜ" in [Compl.compl, «term_ᶜ»]
 recommended_spelling "himp" for "⇨" in [HImp.himp, «term_⇨_»]
 recommended_spelling "hnot" for "￢" in [HNot.hnot, «term￢_»]
+recommended_spelling "dmnot" for "~" in [DMNot.dmnot, «term∼_»]
 recommended_spelling "top" for "⊤" in [Top.top, «term⊤»]
 recommended_spelling "bot" for "⊥" in [Bot.bot, «term⊥»]
 
