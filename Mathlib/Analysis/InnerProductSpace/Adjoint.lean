@@ -195,6 +195,13 @@ theorem orthogonal_range (T : E →L[𝕜] F) : T.rangeᗮ = T†.ker := by
   rw [← T†.ker.orthogonal_orthogonal, T†.orthogonal_ker]
   simp
 
+omit [CompleteSpace F] in
+/-- Any continuous linear map `T` factors through the orthogonal projection onto `(ker T)ᗮ`. -/
+theorem apply_starProjection_orthogonal_ker (T : E →L[𝕜] F) (x : E) :
+    T (T.kerᗮ.starProjection x) = T x := by
+  simpa [Submodule.starProjection_orthogonal'] using
+    LinearMap.mem_ker.mp (T.ker.starProjection_apply_mem x)
+
 /-- The fitted value `A x` minimizes the distance to `y` among points in `A.range`
 if and only if the adjoint of `A` sends the residual `y - A x` to zero. -/
 theorem norm_eq_iInf_range_iff_adjoint_apply_eq_zero (A : E →L[𝕜] F) (y : F) (x : E) :
@@ -1049,6 +1056,19 @@ theorem LinearIsometry.adjoint_comp_self {E E' : Type*}
     [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
     f.toContinuousLinearMap.adjoint ∘L f.toContinuousLinearMap = 1 :=
   f.toContinuousLinearMap.isometry_iff_adjoint_comp_self.mp f.isometry
+
+/-- For a linear isometry `f`, `f ∘L f†` is the orthogonal projection onto the range of `f`. -/
+theorem LinearIsometry.self_comp_adjoint {E E' : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
+    [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E'] (f : E →ₗᵢ[𝕜] E') :
+    f.toContinuousLinearMap ∘L f.toContinuousLinearMap.adjoint =
+      f.toLinearMap.range.starProjection := by
+  ext y
+  symm
+  apply Submodule.eq_starProjection_of_mem_of_inner_eq_zero
+  · exact LinearMap.mem_range_self _ _
+  · rintro _ ⟨x, rfl⟩
+    simp [inner_sub_left, ContinuousLinearMap.adjoint_inner_left]
 
 /-- A version of `LinearIsometry.adjoint_comp_self` in terms of `LinearMap.adjoint`. -/
 @[simp]
