@@ -157,8 +157,7 @@ theorem meromorphicTrailingCoeffAt_const {x : 𝕜} {e : 𝕜} :
   by_cases he : e = 0
   · rw [he]
     apply MeromorphicAt.meromorphicTrailingCoeffAt_of_order_eq_top
-    rw [meromorphicOrderAt_eq_top_iff]
-    simp
+    simp [meromorphicOrderAt_eq_top_iff, Pi.zero_def]
   · exact analyticAt_const.meromorphicTrailingCoeffAt_of_ne_zero he
 
 /--
@@ -241,10 +240,7 @@ theorem MeromorphicAt.meromorphicTrailingCoeffAt_add_eq_left_of_lt {f₁ f₂ : 
   rw [WithTop.coe_lt_coe] at h
   have τ₀ : ∀ᶠ z in 𝓝[≠] x, (f₁ + f₂) z = (z - x) ^ n₁ • (g₁ + (z - x) ^ (n₂ - n₁) • g₂) z := by
     filter_upwards [h₃g₁, h₃g₂, self_mem_nhdsWithin] with z h₁z h₂z h₃z
-    simp only [Pi.add_apply, h₁z, h₂z, Pi.smul_apply, smul_add, ← smul_assoc, smul_eq_mul,
-      add_right_inj]
-    rw [← zpow_add₀, add_sub_cancel]
-    simp_all [sub_ne_zero]
+    simp_all [smul_smul, sub_eq_zero, ← zpow_add₀]
   have τ₁ : AnalyticAt 𝕜 (fun z ↦ g₁ z + (z - x) ^ (n₂ - n₁) • g₂ z) x :=
     h₁g₁.fun_add (AnalyticAt.fun_smul (AnalyticAt.fun_zpow_nonneg (by fun_prop)
       (sub_nonneg_of_le h.le)) h₁g₂)

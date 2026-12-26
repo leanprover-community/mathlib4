@@ -1961,6 +1961,7 @@ public import Mathlib.Analysis.Complex.AbelLimit
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Complex.Angle
 public import Mathlib.Analysis.Complex.Arg
+public import Mathlib.Analysis.Complex.ArgumentPrinciple
 public import Mathlib.Analysis.Complex.Asymptotics
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.BorelCaratheodory
@@ -1981,6 +1982,7 @@ public import Mathlib.Analysis.Complex.Harmonic.Liouville
 public import Mathlib.Analysis.Complex.Harmonic.MeanValue
 public import Mathlib.Analysis.Complex.Harmonic.Poisson
 public import Mathlib.Analysis.Complex.HasPrimitives
+public import Mathlib.Analysis.Complex.Hurwitz
 public import Mathlib.Analysis.Complex.IntegerCompl
 public import Mathlib.Analysis.Complex.IsIntegral
 public import Mathlib.Analysis.Complex.Isometry
@@ -2003,6 +2005,7 @@ public import Mathlib.Analysis.Complex.ReImTopology
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Complex.RemovableSingularity
 public import Mathlib.Analysis.Complex.RiemannMapping
+public import Mathlib.Analysis.Complex.Rouche
 public import Mathlib.Analysis.Complex.Schwarz
 public import Mathlib.Analysis.Complex.Spectrum
 public import Mathlib.Analysis.Complex.SqrtDeriv

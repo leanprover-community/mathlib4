@@ -6,11 +6,10 @@ Authors: Vincent Beffara
 module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.Rouche
 
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Polynomial
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-!
 # The open mapping theorem for holomorphic functions
@@ -22,10 +21,10 @@ it is constant in a neighborhood of `z₀` or it maps any neighborhood of `z₀`
 its image `f z₀`. The results extend in higher dimension to `g : E → ℂ`.
 
 The proof of the local version on `ℂ` goes through two main steps: first, assuming that the function
-is not constant around `z₀`, use the isolated zero principle to show that `‖f z‖` is bounded below
-on a small `sphere z₀ r` around `z₀`, and then use the maximum principle applied to the auxiliary
-function `(fun z ↦ ‖f z - v‖)` to show that any `v` close enough to `f z₀` is in `f '' ball z₀ r`.
-That second step is implemented in `DiffContOnCl.ball_subset_image_closedBall`.
+is not constant around `z₀`, use the isolated zero principle to show that `‖f z - f z₀‖` is bounded
+below on a small `sphere z₀ r` around `z₀`, and then use Rouché's theorem to show that any `v` close
+enough to `f z₀` is in `f '' ball z₀ r`.
+That second step is implemented in `DiffContOnCl.surjOn_ball`.
 
 ## Main results
 
@@ -48,44 +47,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {U : Set E} {f :
 
 /-- If the modulus of a holomorphic function `f` is bounded below by `ε` on a circle, then its range
 contains a disk of radius `ε / 2`. -/
+@[deprecated DiffContOnCl.surjOn_ball +typeChanged (since := "2026-12-26")]
 theorem DiffContOnCl.ball_subset_image_closedBall (h : DiffContOnCl ℂ f (ball z₀ r)) (hr : 0 < r)
-    (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖) (hz₀ : ∃ᶠ z in 𝓝 z₀, f z ≠ f z₀) :
+    (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖) (_hz₀ : ∃ᶠ z in 𝓝 z₀, f z ≠ f z₀) :
     ball (f z₀) (ε / 2) ⊆ f '' closedBall z₀ r := by
-  /- This is a direct application of the maximum principle. Pick `v` close to `f z₀`, and look at
-    the function `fun z ↦ ‖f z - v‖`: it is bounded below on the circle, and takes a small value
-    at `z₀` so it is not constant on the disk, which implies that its infimum is equal to `0` and
-    hence that `v` is in the range of `f`. -/
-  rintro v hv
-  have h1 : DiffContOnCl ℂ (fun z => f z - v) (ball z₀ r) := h.sub_const v
-  have h2 : ContinuousOn (fun z => ‖f z - v‖) (closedBall z₀ r) :=
-    continuous_norm.comp_continuousOn (closure_ball z₀ hr.ne.symm ▸ h1.continuousOn)
-  have h3 : AnalyticOnNhd ℂ f (ball z₀ r) := h.differentiableOn.analyticOnNhd isOpen_ball
-  have h4 : ∀ z ∈ sphere z₀ r, ε / 2 ≤ ‖f z - v‖ := fun z hz => by
-    linarith [hf z hz, show ‖v - f z₀‖ < ε / 2 from mem_ball_iff_norm.1 hv,
-      norm_sub_sub_norm_sub_le_norm_sub (f z) v (f z₀)]
-  have h5 : ‖f z₀ - v‖ < ε / 2 := by simpa [← dist_eq_norm, dist_comm] using mem_ball.mp hv
-  obtain ⟨z, hz1, hz2⟩ : ∃ z ∈ ball z₀ r, IsLocalMin (fun z => ‖f z - v‖) z :=
-    exists_isLocalMin_mem_ball h2 (mem_closedBall_self hr.le) fun z hz => h5.trans_le (h4 z hz)
-  refine ⟨z, ball_subset_closedBall hz1, sub_eq_zero.mp ?_⟩
-  have h6 := h1.differentiableOn.eventually_differentiableAt (isOpen_ball.mem_nhds hz1)
-  refine (eventually_eq_or_eq_zero_of_isLocalMin_norm h6 hz2).resolve_left fun key => ?_
-  have h7 : ∀ᶠ w in 𝓝 z, f w = f z := by filter_upwards [key] with h; simp
-  replace h7 : ∃ᶠ w in 𝓝[≠] z, f w = f z := (h7.filter_mono nhdsWithin_le_nhds).frequently
-  have h8 : IsPreconnected (ball z₀ r) := (convex_ball z₀ r).isPreconnected
-  have h9 := h3.eqOn_of_preconnected_of_frequently_eq analyticOnNhd_const h8 hz1 h7
-  have h10 : f z = f z₀ := (h9 (mem_ball_self hr)).symm
-  exact not_eventually.mpr hz₀ (mem_of_superset (ball_mem_nhds z₀ hr) (h10 ▸ h9))
+  intro v hv
+  refine image_mono ball_subset_closedBall (h.surjOn_ball hr hf ?_)
+  rw [mem_ball] at hv ⊢
+  linarith [dist_nonneg (x := v) (y := f z₀)]
 
-/-- A function `f : ℂ → ℂ` which is analytic at a point `z₀` is either constant in a neighborhood
-of `z₀`, or behaves locally like an open function (in the sense that the image of every neighborhood
-of `z₀` is a neighborhood of `f z₀`, as in `isOpenMap_iff_nhds_le`). For a function `f : E → ℂ`
-the same result holds, see `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`. -/
-theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux (hf : AnalyticAt ℂ f z₀) :
+/-- Auxiliary lemma for `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`:
+the local version of the open mapping theorem for functions `f : ℂ → ℂ`. -/
+private theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux' (hf : AnalyticAt ℂ f z₀) :
     (∀ᶠ z in 𝓝 z₀, f z = f z₀) ∨ 𝓝 (f z₀) ≤ map f (𝓝 z₀) := by
   /- The function `f` is analytic in a neighborhood of `z₀`; by the isolated zeros principle, if `f`
-    is not constant in a neighborhood of `z₀`, then it is nonzero, and therefore bounded below, on
-    every small enough circle around `z₀` and then `DiffContOnCl.ball_subset_image_closedBall`
-    provides an explicit ball centered at `f z₀` contained in the range of `f`. -/
+    is not constant in a neighborhood of `z₀`, then it does not take the value `f z₀` on
+    every small enough circle around `z₀`. The image of this circle is closed, hence it does not
+    meet some ball centered at `f z₀`, and `DiffContOnCl.surjOn_ball` says that this ball
+    is contained in the range of `f`. -/
   refine or_iff_not_imp_left.mpr fun h => ?_
   refine (nhds_basis_ball.le_basis_iff (nhds_basis_closedBall.map f)).mpr fun R hR => ?_
   have h1 := (hf.eventually_eq_or_eventually_ne analyticAt_const).resolve_left h
@@ -103,18 +82,19 @@ theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux (hf : AnalyticAt 
   have h6 : DiffContOnCl ℂ f (ball z₀ r) := h3.mono (ball_subset_ball inf_le_left)
   have h7 : ∀ z ∈ sphere z₀ r, f z ≠ f z₀ := fun z hz =>
     h4 z (h5 (sphere_subset_closedBall hz)) (ne_of_mem_sphere hz hr.ne.symm)
-  have h8 : (sphere z₀ r).Nonempty := NormedSpace.sphere_nonempty.mpr hr.le
-  have h9 : ContinuousOn (fun x => ‖f x - f z₀‖) (sphere z₀ r) := continuous_norm.comp_continuousOn
-    ((h6.sub_const (f z₀)).continuousOn_ball.mono sphere_subset_closedBall)
-  obtain ⟨x, hx, hfx⟩ := (isCompact_sphere z₀ r).exists_isMinOn h8 h9
-  refine ⟨‖f x - f z₀‖ / 2, half_pos (norm_sub_pos_iff.mpr (h7 x hx)), ?_⟩
-  exact (h6.ball_subset_image_closedBall hr (fun z hz => hfx hz) (not_eventually.mp h)).trans
-    (by gcongr; exact inf_le_right)
+  have h8 : IsClosed (f '' sphere z₀ r) := (isCompact_sphere z₀ r).image_of_continuousOn
+    (h6.continuousOn_ball.mono sphere_subset_closedBall) |>.isClosed
+  obtain ⟨ε, hε, hεs⟩ : ∃ ε > 0, ball (f z₀) ε ⊆ (f '' sphere z₀ r)ᶜ :=
+    Metric.mem_nhds_iff.mp <| h8.isOpen_compl.mem_nhds fun ⟨z, hz, hfz⟩ => h7 z hz hfz
+  have h9 : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖ := fun z hz => by
+    rw [← dist_eq_norm, ← not_lt]
+    exact fun h => hεs h (mem_image_of_mem f hz)
+  exact ⟨ε, hε, (h6.surjOn_ball hr h9).mono
+    (ball_subset_closedBall.trans <| closedBall_subset_closedBall inf_le_right) Subset.rfl⟩
 
-/-- The _open mapping theorem_ for holomorphic functions, local version: is a function `g : E → ℂ`
+/-- The _open mapping theorem_ for holomorphic functions, local version: if a function `g : E → ℂ`
 is analytic at a point `z₀`, then either it is constant in a neighborhood of `z₀`, or it maps every
-neighborhood of `z₀` to a neighborhood of `z₀`. For the particular case of a holomorphic function on
-`ℂ`, see `AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux`. -/
+neighborhood of `z₀` to a neighborhood of `g z₀`. -/
 theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds {z₀ : E} (hg : AnalyticAt ℂ g z₀) :
     (∀ᶠ z in 𝓝 z₀, g z = g z₀) ∨ 𝓝 (g z₀) ≤ map g (𝓝 z₀) := by
   /- The idea of the proof is to use the one-dimensional version applied to the restriction of `g`
@@ -153,11 +133,20 @@ theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds {z₀ : E} (hg : Anal
     -- Otherwise, it is open along at least one direction and that implies the result
     obtain ⟨z, hz, hrz⟩ := h
     specialize h1 z hz 0 (mem_ball_self hr)
-    have h7 := h1.eventually_constant_or_nhds_le_map_nhds_aux.resolve_left hrz
+    have h7 := h1.eventually_constant_or_nhds_le_map_nhds_aux'.resolve_left hrz
     rw [show gray z 0 = g z₀ by simp [gray, ray], ← map_compose] at h7
     refine h7.trans (map_mono ?_)
     have h10 : Continuous fun t : ℂ => z₀ + t • z := by fun_prop
     simpa using! h10.tendsto 0
+
+/-- A function `f : ℂ → ℂ` which is analytic at a point `z₀` is either constant in a neighborhood
+of `z₀`, or behaves locally like an open function (in the sense that the image of every neighborhood
+of `z₀` is a neighborhood of `f z₀`, as in `isOpenMap_iff_nhds_le`). -/
+@[deprecated AnalyticAt.eventually_constant_or_nhds_le_map_nhds +typeChanged
+  (since := "2026-12-26")]
+theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux (hf : AnalyticAt ℂ f z₀) :
+    (∀ᶠ z in 𝓝 z₀, f z = f z₀) ∨ 𝓝 (f z₀) ≤ map f (𝓝 z₀) :=
+  hf.eventually_constant_or_nhds_le_map_nhds
 
 /-- The _open mapping theorem_ for holomorphic functions, global version: if a function `g : E → ℂ`
 is analytic on a connected set `U`, then either it is constant on `U`, or it is open on `U` (in the
