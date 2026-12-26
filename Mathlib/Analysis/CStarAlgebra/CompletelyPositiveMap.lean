@@ -37,7 +37,7 @@ as much as possible.
 
 @[expose] public section
 
-open scoped CStarAlgebra
+open scoped CStarAlgebra NNReal
 
 /--
 A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ if
@@ -105,9 +105,11 @@ end CompletelyPositiveMapClass
 
 namespace CompletelyPositiveMap
 
-variable {A₁ A₂ : Type*} [NonUnitalCStarAlgebra A₁]
-  [NonUnitalCStarAlgebra A₂] [PartialOrder A₁] [PartialOrder A₂] [StarOrderedRing A₁]
-  [StarOrderedRing A₂]
+variable {A₁ A₂ A₃ A₄ : Type*}
+  [NonUnitalCStarAlgebra A₁] [NonUnitalCStarAlgebra A₂] [NonUnitalCStarAlgebra A₃]
+  [NonUnitalCStarAlgebra A₄]
+  [PartialOrder A₁] [PartialOrder A₂] [PartialOrder A₃] [PartialOrder A₄]
+  [StarOrderedRing A₁] [StarOrderedRing A₂] [StarOrderedRing A₃] [StarOrderedRing A₄]
 
 @[macro_inline]
 instance : FunLike (A₁ →CP A₂) A₁ A₂ where
@@ -118,6 +120,11 @@ instance : FunLike (A₁ →CP A₂) A₁ A₂ where
     congr
     apply DFunLike.coe_injective
     exact h
+
+initialize_simps_projections CompletelyPositiveMap (toFun → apply, as_prefix toLinearMap)
+
+@[ext]
+protected lemma ext {f g : A₁ →CP A₂} (h : ∀ a, f a = g a) : f = g := DFunLike.ext f g h
 
 instance : LinearMapClass (A₁ →CP A₂) ℂ A₁ A₂ where
   map_add f := map_add f.toLinearMap
@@ -131,6 +138,7 @@ protected lemma coe_ofClass {F : Type*} [FunLike F A₁ A₂] [LinearMapClass F 
     [CompletelyPositiveMapClass F A₁ A₂] (f : F) :
     ⇑(CompletelyPositiveMap.ofClass f) = f := rfl
 
+-- generalise to class
 open CStarMatrix in
 lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M : CStarMatrix n n A₁)
     (hM : 0 ≤ M) : 0 ≤ M.map φ := by
@@ -141,6 +149,84 @@ lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M :
     exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg' _ k _ (map_nonneg _ hM)
   rw [← mapₗ_reindexₐ] at hmain
   simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
+
+variable (A₁) in
+/-- The identity bundled as a CP map. -/
+protected def id : A₁ →CP A₁ :=
+  { LinearMap.id with
+    map_cstarMatrix_nonneg' k M hM := by simp [hM] }
+
+/-- The composition of two CP maps, as a CP map. -/
+@[simps!]
+protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
+  { LinearMap.comp f.toLinearMap g.toLinearMap with
+    map_cstarMatrix_nonneg' k M hM := by
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_comp,
+        ← CStarMatrix.map_map]
+      exact map_cstarMatrix_nonneg _ _ (map_cstarMatrix_nonneg _ _ hM) }
+
+--@[simp]
+--lemma toLinearMap_apply {f : A₁ →CP A₂} {a : A₁} : f.toLinearMap a = f a := rfl
+
+lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
+    (f.comp g).comp h = f.comp (g.comp h) := rfl
+
+@[simp]
+lemma id_comp (f : A₁ →CP A₂) : (CompletelyPositiveMap.id _).comp f = f := rfl
+
+@[simp]
+lemma comp_id (f : A₁ →CP A₂) : f.comp (CompletelyPositiveMap.id _) = f := rfl
+
+@[simp]
+lemma coe_toLinearMap (f : A₁ →CP A₂) : (f.toLinearMap : A₁ → A₂) = f := rfl
+
+instance : Zero (A₁ →CP A₂) where
+  zero := .mk 0 fun k M hM => by
+      change 0 ≤ M.map 0
+      simp
+
+instance : IsZeroApply (A₁ →CP A₂) where
+
+instance : Add (A₁ →CP A₂) where
+  add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
+      simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_add,
+        CStarMatrix.map_add]
+      exact add_nonneg (map_cstarMatrix_nonneg _ _ hM) (map_cstarMatrix_nonneg _ _ hM)
+
+-- TODO: LinearMap.coe_zero
+
+instance : SMul ℕ (A₁ →CP A₂) where
+  smul n f := .mk (n • f.toLinearMap) fun k M h => by
+    induction n with
+    | zero =>
+      simp only [zero_nsmul, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom]
+      change 0 ≤ M.map 0
+      simp
+    | succ n ih =>
+      simp only [add_nsmul, one_smul, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+        LinearMap.coe_add, LinearMap.coe_smul, coe_toLinearMap, CStarMatrix.map_add,
+        CStarMatrix.map_smul]
+      exact add_nonneg (smul_nonneg (Nat.zero_le n) (map_cstarMatrix_nonneg f M h))
+        (map_cstarMatrix_nonneg f M h)
+
+@[simp]
+lemma add_toLinearMap (f g : A₁ →CP A₂) :
+    (f + g).toLinearMap = f.toLinearMap + g.toLinearMap := rfl
+
+@[simp]
+lemma toLinearMap_nsmul (f : A₁ →CP A₂) (n : ℕ) :
+    (n • f).toLinearMap = n • f.toLinearMap := rfl
+
+instance : IsAddApply (A₁ →CP A₂) where
+  add_apply _ _ _ := rfl
+
+instance : IsSMulApply ℕ (A₁ →CP A₂) where
+
+--instance : AddMonoid (A₁ →CP A₂) :=
+--  DFunLike.coe_injective.addMonoid _ (by sorry) (by sorry) (by sorry)
+
+instance : AddCommMonoid (A₁ →CP A₂) :=
+  DFunLike.coe_injective.addCommMonoid _ rfl (by simp) (fun _ _ => by ext; simp)
 
 end CompletelyPositiveMap
 
