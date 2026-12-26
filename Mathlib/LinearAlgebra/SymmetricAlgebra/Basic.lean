@@ -283,27 +283,32 @@ theorem map_surjective_iff {f : M →ₗ[R] N} :
     map_surjective⟩
 
 /-- The isomorphism of symmetric algebras induced by a linear equivalence. -/
-def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
+def equivOfLinearEquiv (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
   .ofAlgHom (map e) (map e.symm) (by simp) (by simp)
 
 @[simp]
-theorem congr_toAlgHom (e : M ≃ₗ[R] N) : (congr e : _ →ₐ[R] _) = map (e : M →ₗ[R] N) := rfl
+theorem equivOfLinearEquiv_toAlgHom (e : M ≃ₗ[R] N) :
+    (equivOfLinearEquiv e : _ →ₐ[R] _) = map (e : M →ₗ[R] N) := rfl
 
-theorem congr_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) : congr e x = map e x := rfl
-
-@[simp]
-theorem congr_ι (e : M ≃ₗ[R] N) (m : M) : congr e (ι R M m) = ι R N (e m) := map_ι _ m
-
-@[simp]
-theorem congr_symm (e : M ≃ₗ[R] N) : (congr e).symm = congr e.symm := rfl
+theorem equivOfLinearEquiv_apply (e : M ≃ₗ[R] N) (x : SymmetricAlgebra R M) :
+    equivOfLinearEquiv e x = map e x := rfl
 
 @[simp]
-theorem congr_refl : congr (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
+theorem equivOfLinearEquiv_ι (e : M ≃ₗ[R] N) (m : M) :
+    equivOfLinearEquiv e (ι R M m) = ι R N (e m) := map_ι _ m
+
+@[simp]
+theorem equivOfLinearEquiv_symm (e : M ≃ₗ[R] N) :
+    (equivOfLinearEquiv e).symm = equivOfLinearEquiv e.symm := rfl
+
+@[simp]
+theorem equivOfLinearEquiv_refl :
+    equivOfLinearEquiv (.refl R M) = .refl (A₁ := SymmetricAlgebra R M) :=
   AlgEquiv.coe_toAlgHom_injective map_id
 
 @[simp]
-theorem congr_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
-    (congr e).trans (congr e') = congr (e.trans e') :=
+theorem equivOfLinearEquiv_trans (e : M ≃ₗ[R] N) (e' : N ≃ₗ[R] N') :
+    (equivOfLinearEquiv e).trans (equivOfLinearEquiv e') = equivOfLinearEquiv (e.trans e') :=
   AlgEquiv.coe_toAlgHom_injective (map_comp_map _ _)
 
 end SymmetricAlgebra
