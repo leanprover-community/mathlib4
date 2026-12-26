@@ -8,7 +8,7 @@ module
 public import Mathlib.Tactic.Translate.TagUnfoldBoundary
 
 /-!
-# The `@[to_dual]` attribute.
+# The `@[to_dual]` attribute
 
 The `@[to_dual]` attribute is used to translate declarations to their dual equivalent.
 See the docstrings of `to_dual` and `to_additive` for more information.
