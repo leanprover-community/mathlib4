@@ -22,9 +22,7 @@ subset of `s`. See also `convexHull_eq_union` for the convex hull version.
 
 open Set Finset
 
-universe u
-
-variable {𝕜 : Type*} {E : Type u} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {𝕜 : Type*} {E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
   [AddCommGroup E] [Module 𝕜 E] {s : Set E} {x : E}
 
 namespace PointedCone
@@ -77,22 +75,21 @@ theorem hull_eq_union :
 
 /-- A point in the conic hull of `s` can be represented as a positive span of linearly
 independent vectors. A more explicit version of `hull_eq_union`. -/
-theorem eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) : ∃ (ι : Type u) (_ : Fintype ι),
-    ∃ (z : ι → E) (w : ι → 𝕜),
+theorem eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) :
+    ∃ (n : ℕ) (z : Fin n → E) (w : Fin n → 𝕜),
       Set.range z ⊆ s ∧ LinearIndependent 𝕜 z ∧ (∀ i, 0 < w i) ∧ ∑ i, w i • z i = x := by
   rw [← SetLike.mem_coe, hull_eq_union] at hx
   simp only [exists_prop, Set.mem_iUnion] at hx
   obtain ⟨t, ht₁, ht₂, ht₃⟩ := hx
   obtain ⟨w, -, hw₁, hw₂⟩ := mem_hull_finset.mp ht₃
   let t' := {i ∈ t | w i ≠ 0}
-  refine ⟨t', t'.fintypeCoeSort, ((↑) : t' → E), fun i ↦ w i, ?_, ?_, ?_, ?_⟩
-  · rw [Subtype.range_coe_subtype]
+  let e := t'.equivFin.symm
+  refine ⟨#t', (↑) ∘ e, fun i ↦ w (e i), ?_, ?_, ?_, ?_⟩
+  · rw [range_comp, e.range_eq_univ, image_univ, Subtype.range_coe_subtype]
     exact Subset.trans (filter_subset _ t) ht₁
-  · exact ht₂.mono (coe_subset.mpr (filter_subset _ t))
-  · exact fun i ↦ (hw₁ i).lt_of_ne (mem_filter.mp i.2).2.symm
-  · rw [sum_coe_sort t' fun e ↦ w e • e, sum_filter_of_ne, hw₂]
-    intro e _ h contra
-    apply h
-    rw [contra, zero_smul]
+  · exact (ht₂.mono (coe_subset.mpr (filter_subset _ t))).comp e e.injective
+  · exact fun i ↦ (hw₁ _).lt_of_ne (mem_filter.mp (e i).property).2.symm
+  · refine (e.sum_comp fun i ↦ w i • i.val).trans ?_
+    rwa [sum_coe_sort t' fun e ↦ w e • e, sum_filter_of_ne fun e _ ↦ (smul_eq_zero_of_left · e).mt]
 
 end PointedCone
