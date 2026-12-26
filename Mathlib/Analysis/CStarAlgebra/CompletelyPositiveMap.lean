@@ -37,7 +37,7 @@ as much as possible.
 
 @[expose] public section
 
-open scoped CStarAlgebra NNReal
+open scoped CStarAlgebra
 
 /--
 A linear map `φ : A₁ →ₗ[ℂ] A₂`  is called _completely positive (CP)_ if
@@ -152,6 +152,7 @@ lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] (φ : A₁ →CP A₂) (M :
 
 variable (A₁) in
 /-- The identity bundled as a CP map. -/
+@[simps!]
 protected def id : A₁ →CP A₁ :=
   { LinearMap.id with   
     map_cstarMatrix_nonneg' k M hM := by simp [hM] }

@@ -780,6 +780,9 @@ instance : Zero (M →ₛₗ[σ₁₂] M₂) :=
       map_add' := by simp
       map_smul' := by simp }⟩
 
+@[simp]
+lemma coe_zero : (0 : M →ₛₗ[σ₁₂] M₂) = (0 : M → M₂) := rfl
+
 @[simp] lemma coe_zero_iff (f : M →ₛₗ[σ₁₂] M₂) : ⇑f = 0 ↔ f = 0 := by
   aesop
 
