@@ -87,7 +87,7 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
   obtain ⟨π, rfl, hπ, s, hs⟩ :
       ∃ π : P ⟶ S, iP ≫ π = f ∧ Function.Surjective π ∧ (RingHom.ker π.hom).FG := by
     obtain ⟨π, h₁, h₂⟩ := hn
-    exact ⟨CommRingCat.ofHom π.toRingHom, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
+    exact ⟨CommRingCat.ofHom π, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
   obtain ⟨i, g', hg', hg''⟩ : ∃ (i : J) (g' : P ⟶ F.obj i),
       π ≫ g = g' ≫ c.ι.app i ∧ iP ≫ g' = α.app i := by
     choose j x h using fun i ↦ Types.jointly_surjective_of_isColimit hc' ((π ≫ g) (.X i))
@@ -127,7 +127,7 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
     suffices (iP ≫ g' ≫ F.map (c'.ι.app none)) x = α.app c'.pt x by
       simpa [RingHom.liftOfRightInverse_comp_apply] using! this
     rw [← Category.assoc, hg'', ← NatTrans.naturality]
-    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp]
+    simp
   · ext x
     obtain ⟨x, rfl⟩ := hπ x
     suffices (π ≫ g) x = (g' ≫ F.map (c'.ι.app none) ≫ c.ι.app _) x by

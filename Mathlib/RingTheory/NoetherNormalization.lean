@@ -206,12 +206,12 @@ private noncomputable abbrev eqv1 :
   ((I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom)
     (I.map (varChange f).toRingHom) (finSuccEquiv k n).symm <| by
   set g := (finSuccEquiv k n)
-  have : g.symm.toRingHom.comp g.toRingHom = RingHom.id _ :=
+  have : g.symm.toRingHom.comp g = RingHom.id _ :=
     g.toRingEquiv.symm_toRingHom_comp_toRingHom
   calc
-    _ = Ideal.map ((RingHom.id _).comp (varChange f).toRingHom) I := by simp
-    _ = (I.map (varChange f).toRingHom).map (RingHom.id _) := by simp
-    _ = (I.map (varChange f).toRingHom).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
+    _ = Ideal.map ((RingHom.id _).comp (varChange f)) I := by simp
+    _ = (I.map (varChange f)).map (RingHom.id _) := by simp
+    _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
       exact congr(Ideal.map $(this.symm) (I.map (varChange f).toRingHom))
     _ = _ := by simp [← Ideal.map_map]
 
@@ -269,7 +269,7 @@ theorem exists_integral_inj_algHom_of_quotient (I : Ideal (MvPolynomial (Fin n) 
     · obtain ⟨f, fi, fne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot eqi
       set ϕ := kerLiftAlg <| hom2 f I
       have := Quotient.nontrivial_iff.mpr hi
-      obtain ⟨s, _, g, injg, intg⟩ := hd (hom2 f I).toRingHom.ker
+      obtain ⟨s, _, g, injg, intg⟩ := hd (hom2 f I).ker
         (ker_ne_top _)
       exact ⟨s, by lia, ϕ.comp g, (ϕ.coe_comp g) ▸ (kerLiftAlg_injective _).comp injg,
         intg.trans g.toRingHom ϕ.toRingHom (hom2_isIntegral f I fne fi).kerLift⟩
@@ -288,7 +288,7 @@ theorem exists_integral_inj_algHom_of_fg : ∃ s, ∃ g : (MvPolynomial (Fin s) 
   obtain ⟨n, f, fsurj⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp fin
   set ϕ := quotientKerAlgEquivOfSurjective fsurj
   obtain ⟨s, _, g, injg, intg⟩ := exists_integral_inj_algHom_of_quotient
-    f.toRingHom.ker (ker_ne_top _)
+    f.ker (ker_ne_top _)
   use s, ϕ.toAlgHom.comp g
   simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EmbeddingLike.comp_injective]
   exact ⟨injg, intg.trans _ _ (isIntegral_of_surjective _ ϕ.surjective)⟩
