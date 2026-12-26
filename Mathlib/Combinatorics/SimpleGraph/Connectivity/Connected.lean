@@ -894,6 +894,16 @@ theorem reachable_sup_edge_iff (G : SimpleGraph V) {s t u v : V} :
     grind only [sup_adj, edge_adj, =_ ConnectedComponent.eq, → Adj.reachable]
   · grind only [← Reachable.sup_edge, → Reachable.mono, → Reachable.symm, le_sup_left]
 
+/-- Inserting an edge preserves reachability iff its endpoints are already connected. -/
+theorem reachable_sup_edge_eq_iff (G : SimpleGraph V) (s t : V) :
+    (G ⊔ edge s t).Reachable = G.Reachable ↔ G.Reachable s t := by
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · rw [← h]
+    exact Reachable.rfl.sup_edge .rfl
+  · ext x y
+    rw [reachable_sup_edge_iff]
+    grind only [→ Reachable.trans, → Reachable.symm]
+
 /-! ### Bridge edges -/
 
 section BridgeEdges
@@ -1008,10 +1018,8 @@ alias isBridge_iff_mem_and_forall_cycle_notMem := isBridge_iff_forall_cycle_notM
 theorem Reachable.reachable_deleteEdges_of_not_isBridge (he : ¬G.IsBridge e) (h : G.Reachable u v) :
     (G.deleteEdges {e}).Reachable u v := by
   obtain ⟨a, b⟩ := e
-  have bypass := isBridge_iff.not_left.mp he
-  have ways := ((G.deleteEdges {s(a, b)}).reachable_sup_edge_iff (s := a) (t := b)).mp
-    (h.mono le_sdiff_sup)
-  grind only [→ Reachable.trans, → Reachable.symm]
+  rw [← (reachable_sup_edge_eq_iff _ a b).2 (isBridge_iff.not_left.mp he)]
+  exact h.mono le_sdiff_sup
 
 /-- Deleting a non-bridge edge from a connected graph preserves connectedness. -/
 theorem Preconnected.connected_deleteEdges_of_not_isBridge (hG : G.Preconnected)

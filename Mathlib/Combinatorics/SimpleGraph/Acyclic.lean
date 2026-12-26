@@ -370,21 +370,6 @@ theorem isAcyclic_add_edge_iff_of_not_reachable (x y : V) (hxy : ¬ G.Reachable 
     (G ⊔ edge x y).IsAcyclic ↔ IsAcyclic G :=
   ⟨.anti le_sup_left, .sup_edge_of_not_reachable hxy⟩
 
-/-- Adding an edge results in an acyclic graph iff the original graph was acyclic and
-the edge connects vertices that previously had no path between them. -/
-theorem isAcyclic_sup_fromEdgeSet_iff {u v : V} :
-    (G ⊔ edge u v).IsAcyclic ↔
-      G.IsAcyclic ∧ (G.Reachable u v → u = v ∨ G.Adj u v) := by
-  by_cases huv : u = v
-  · grind [sup_eq_left, edge_le, Sym2.mem_diagSet, Sym2.mk_isDiag_iff]
-  by_cases hadj : G.Adj u v
-  · grind [sup_eq_left, edge_le, mem_edgeSet]
-  refine ⟨?_, fun ⟨hacyc, hreach⟩ ↦ hacyc.sup_edge_of_not_reachable <| by grind⟩
-  refine fun hacyc ↦ ⟨hacyc.anti le_sup_left, fun hreach ↦ False.elim ?_⟩
-  refine isAcyclic_iff_forall_isBridge.mp (e := s(u, v)) hacyc (by simp [huv]) ?_
-  convert hreach
-  simp [deleteEdges_sup, hadj]
-
 /--
 The reachability relation of a maximal acyclic subgraph agrees with that of the larger graph.
 -/
@@ -412,6 +397,20 @@ theorem maximal_isAcyclic_iff_reachable_eq {F : SimpleGraph V} (hle : F ≤ G) (
   cases e
   rw [isBridge_iff, this, h] at h_bridge
   exact h_bridge <| hHG heH |>.reachable
+
+/-- Adding an edge results in an acyclic graph iff the original graph was acyclic and
+the edge connects vertices that previously had no path between them. -/
+theorem isAcyclic_sup_fromEdgeSet_iff {u v : V} :
+    (G ⊔ edge u v).IsAcyclic ↔
+      G.IsAcyclic ∧ (G.Reachable u v → u = v ∨ G.Adj u v) := by
+  rw [← edge_le_iff G, ← sup_eq_left]
+  refine ⟨fun h ↦ ⟨h.anti le_sup_left, fun huv ↦ ?_⟩, fun ⟨h, h'⟩ ↦ ?_⟩
+  · have hmax := (maximal_isAcyclic_iff_reachable_eq (G := G ⊔ edge u v)
+      le_sup_left (h.anti le_sup_left)).2 ((reachable_sup_edge_eq_iff G u v).2 huv).symm
+    exact hmax.eq_of_ge ⟨le_rfl, h⟩ le_sup_left
+  · by_cases huv : G.Reachable u v
+    · rwa [h' huv]
+    · exact h.sup_edge_of_not_reachable huv
 
 /-- A subgraph of a connected graph is maximal acyclic iff it is a tree. -/
 theorem Connected.maximal_le_isAcyclic_iff_isTree {T : SimpleGraph V} (hG : G.Connected)
