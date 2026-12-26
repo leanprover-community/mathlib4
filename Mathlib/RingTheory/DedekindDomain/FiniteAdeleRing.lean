@@ -165,6 +165,14 @@ instance : IsTopologicalRing 𝔸ᶠ[R, K] :=
     ⟨fun _ ↦ Valued.isOpen_valuationSubring _⟩
   RestrictedProduct.isTopologicalRing (fun (v : HeightOneSpectrum R) ↦ v.adicCompletion K)
 
+instance [∀ v : HeightOneSpectrum R, CompactSpace (v.adicCompletionIntegers K)] :
+    LocallyCompactSpace 𝔸ᶠ[R, K] :=
+  haveI : Fact (∀ v : HeightOneSpectrum R,
+      IsOpen (v.adicCompletionIntegers K : Set (v.adicCompletion K))) :=
+    ⟨fun _ ↦ Valued.isOpen_valuationSubring _⟩
+  inferInstanceAs <| LocallyCompactSpace <|
+    Πʳ v : HeightOneSpectrum R, [v.adicCompletion K, v.adicCompletionIntegers K]
+
 end Topology
 
 section Units

@@ -14,6 +14,7 @@ public import Mathlib.Topology.Algebra.Valued.NormedValued
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Order.Archimedean.Submonoid
 import Mathlib.RingTheory.Valuation.Archimedean
+import Mathlib.Topology.Algebra.Valued.LocallyCompact
 
 /-!
 # Finite places of number fields
@@ -51,11 +52,13 @@ open Ideal IsDedekindDomain HeightOneSpectrum WithZeroMulInt WithZero
 
 open scoped WithZero NNReal
 
+namespace IsDedekindDomain.HeightOneSpectrum
+
 section DVR
 
 variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (K : Type*) [Field K] [Algebra A K] [IsFractionRing A K]
-    (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
+    (v : HeightOneSpectrum A)
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
   rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
@@ -64,6 +67,8 @@ instance : IsPrincipalIdealRing (v.valuation K).integer := by
 
 instance : IsDiscreteValuationRing (v.valuation K).integer :=
   (v.valuation K).valuationSubring_isDiscreteValuationRing
+
+namespace adicCompletionIntegers
 
 instance : IsPrincipalIdealRing (v.adicCompletionIntegers K) := by
   unfold HeightOneSpectrum.adicCompletionIntegers
@@ -84,7 +89,26 @@ instance : IsDiscreteValuationRing (v.adicCompletionIntegers K) where
     simp [hπ, ← exp_zero,
       ← (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).map_eq_zero_iff]
 
+open Valued.integer in
+instance [Finite (A ⧸ v.asIdeal)] : CompactSpace (v.adicCompletionIntegers K) := by
+  have : (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).RankOne :=
+    Valuation.IsRankOneDiscrete.rankOne _ one_lt_two
+  exact compactSpace_iff_completeSpace_and_isDiscreteValuationRing_and_finite_residueField.2
+    ⟨(Valued.isClosed_valuationSubring _).completeSpace_coe,
+      inferInstanceAs (IsDiscreteValuationRing (v.adicCompletionIntegers K)),
+      adicCompletionIntegers.finite_residueField K v⟩
+
+end adicCompletionIntegers
+
+instance [Finite (A ⧸ v.asIdeal)] : LocallyCompactSpace (v.adicCompletion K) :=
+  have h : IsCompact (v.adicCompletionIntegers K : Set (v.adicCompletion K)) :=
+    isCompact_iff_compactSpace.2 <| inferInstanceAs (CompactSpace (v.adicCompletionIntegers K))
+  h.locallyCompactSpace_of_mem_nhds_of_addGroup
+    ((Valued.isOpen_valuationSubring _).mem_nhds (zero_mem (v.adicCompletionIntegers K)))
+
 end DVR
+
+end IsDedekindDomain.HeightOneSpectrum
 
 namespace NumberField
 
@@ -99,12 +123,6 @@ noncomputable def FinitePlace.embedding : K →+* adicCompletion K v :=
 theorem FinitePlace.embedding_apply (x : K) : embedding v x = ↑x := rfl
 
 section AbsoluteValue
-
-noncomputable instance : ((Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰)).IsRankOneDiscrete where
-  exists_generator_lt_one' := by
-    have h : (v.valuation K).IsRankOneDiscrete := Valuation.IsRankOneDiscrete.mk' (valuation K v)
-    exact ⟨h.generator, by rw [h.generator_zpowers_eq_valueGroup, adicCompletion_valueGroup_eq],
-      h.generator_lt_one⟩
 
 section HasFiniteQuotients
 

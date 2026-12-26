@@ -6,6 +6,7 @@ Authors: María Inés de Frutos-Fernández
 module
 
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.Topology.Algebra.Valued.WithVal
 
 /-!
@@ -439,6 +440,12 @@ theorem valuedAdicCompletion_eq_valuation' (k : K) :
   exact Valued.valuedCompletion_apply _
 
 variable {R K} in
+/-- Version of `valuedAdicCompletion_eq_valuation'` stated using `algebraMap`. -/
+theorem valued_algebraMap_adicCompletion (k : K) :
+    Valued.v (algebraMap K (v.adicCompletion K) k) = v.valuation K k :=
+  valuedAdicCompletion_eq_valuation' v k
+
+variable {R K} in
 open scoped algebraMap in -- to make the coercion from `R` fire
 /-- A global integer is in the local integers. -/
 lemma coe_mem_adicCompletionIntegers (r : R) :
@@ -503,5 +510,47 @@ theorem adicCompletionIntegers.mem_units_iff_valued_eq_one {a : (v.adicCompletio
   refine ⟨fun h ↦ ?_, fun h ↦
      ⟨h.le, by simp [mem_adicCompletionIntegers, inv_le_one_iff₀, h.symm.le]⟩⟩
   convert! isUnit_iff_valued_eq_one.1 (Submonoid.unitsEquivIsUnitSubmonoid _ ⟨_, h⟩).property
+
+instance : (Valued.v : Valuation (v.adicCompletion K) ℤᵐ⁰).IsRankOneDiscrete where
+  exists_generator_lt_one' := by
+    have h : (v.valuation K).IsRankOneDiscrete := Valuation.IsRankOneDiscrete.mk' (valuation K v)
+    exact ⟨h.generator, by rw [h.generator_zpowers_eq_valueGroup, adicCompletion_valueGroup_eq],
+      h.generator_lt_one⟩
+
+section ResidueField
+
+open IsLocalRing
+
+variable (K v)
+
+/-- Every `v`-adic integer is congruent to an element of `R` modulo the maximal ideal. -/
+theorem adicCompletionIntegers.exists_valued_algebraMap_sub_lt_one
+    (x : v.adicCompletionIntegers K) :
+    ∃ r : R, Valued.v (algebraMap R (v.adicCompletionIntegers K) r - x : v.adicCompletion K) <
+      1 := by
+  obtain ⟨k, hk⟩ := (denseRange_algebraMap K v).exists_mem_open
+    ((Valued.isOpen_ball _ 1).preimage (continuous_sub_right x.val)) ⟨x, by simp⟩
+  replace hk := (Valuation.restrict_lt_one_iff _).1 hk
+  obtain ⟨r, hr⟩ := v.exists_valuation_sub_lt_of_integer
+    (by simpa [valued_algebraMap_adicCompletion] using Valued.v.map_add_le hk.le x.property) 1
+  rw [← valued_algebraMap_adicCompletion, map_sub] at hr
+  exact ⟨r, sub_add_sub_cancel _ _ x.val ▸ Valued.v.map_add_lt hr hk⟩
+
+theorem adicCompletionIntegers.algebraMap_residueField_surjective :
+    Function.Surjective (algebraMap R (ResidueField (v.adicCompletionIntegers K))) := by
+  intro y
+  obtain ⟨x, rfl⟩ := residue_surjective y
+  obtain ⟨r, hr⟩ := exists_valued_algebraMap_sub_lt_one K v x
+  exact ⟨r, Ideal.Quotient.eq.2 ((Valuation.mem_maximalIdeal_iff _ _).2 hr)⟩
+
+instance adicCompletionIntegers.finite_residueField [Finite (R ⧸ v.asIdeal)] :
+    Finite (ResidueField (v.adicCompletionIntegers K)) := by
+  refine .of_surjective (Ideal.Quotient.lift v.asIdeal
+    (algebraMap R (ResidueField (v.adicCompletionIntegers K))) fun r hr ↦ ?_)
+    (Ideal.Quotient.lift_surjective_of_surjective _ _ (algebraMap_residueField_surjective K v))
+  refine (residue_eq_zero_iff _).2 ((Valuation.mem_maximalIdeal_iff _ _).2 ?_)
+  exact (valuedAdicCompletion_eq_valuation v r).trans_lt ((v.valuation_lt_one_iff_mem r).2 hr)
+
+end ResidueField
 
 end IsDedekindDomain.HeightOneSpectrum

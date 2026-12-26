@@ -487,6 +487,9 @@ namespace HeightOneSpectrum
 
 instance isMaximal : v.asIdeal.IsMaximal := v.isPrime.isMaximal v.ne_bot
 
+omit [IsDedekindDomain R] in
+instance : NeZero v.asIdeal := ⟨v.ne_bot⟩
+
 theorem prime : Prime v.asIdeal := Ideal.prime_of_isPrime v.ne_bot v.isPrime
 
 instance : Coe (HeightOneSpectrum R) (Ideal R) where
