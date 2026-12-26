@@ -48,9 +48,9 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 ## References
 
-* [F. Q. Gouvêa, _p-adic numbers_][gouvea1997]
-* [R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* {url}`https://en.wikipedia.org/wiki/P-adic_number`
 
 ## Tags
 
@@ -543,9 +543,9 @@ theorem multiplicity_mul_pow_right {q : ℕ} [hp : Fact p.Prime] [hq : Fact q.Pr
 
 /-- The p-adic valuation of `n` is less than or equal to its logarithm w.r.t. `p`. -/
 lemma multiplicity_le_nat_log (n : ℕ) : multiplicity p n ≤ Nat.log p n := by
-  rcases n with _ | n
+  rcases n with - | n
   · simp
-  rcases p with _ | _ | p
+  rcases p with - | - | p
   · simp
   · simp
   exact Nat.le_log_of_pow_le p.one_lt_succ_succ (le_of_dvd n.succ_pos (pow_multiplicity_dvd ..))
@@ -675,7 +675,7 @@ largest multiple of `p` below `n`, i.e. `(p * ⌊n / p⌋)!`. -/
 @[deprecated (since := "2026-10-28")] alias padicValNat_mul_div_factorial :=
   multiplicity_mul_div_factorial
 
-/-- **Legendre's Theorem**
+/-- *Legendre's Theorem*
 
 The `p`-adic valuation of `n!` is the sum of the quotients `n / p ^ i`. This sum is expressed
 over the finset `Ico 1 b` where `b` is any bound greater than `log p n`. -/
@@ -721,7 +721,7 @@ theorem multiplicity_factorial_le [hp : Fact p.Prime] (n : ℕ) : multiplicity p
 
 variable {p}
 
-/-- **Kummer's Theorem**
+/-- *Kummer's Theorem*
 
 The `p`-adic valuation of `n.choose k` is the number of carries when `k` and `n - k` are added
 in base `p`. This sum is expressed over the finset `Ico 1 b` where `b` is any bound greater than
@@ -733,7 +733,7 @@ theorem multiplicity_choose {n k b : ℕ} [hp : Fact p.Prime] (hkn : k ≤ n) (h
 
 @[deprecated (since := "2026-10-28")] alias padicValNat_choose := multiplicity_choose
 
-/-- **Kummer's Theorem**
+/-- *Kummer's Theorem*
 
 The `p`-adic valuation of `(n + k).choose k` is the number of carries when `k` and `n` are added
 in base `p`. This sum is expressed over the finset `Ico 1 b` where `b` is any bound greater than
@@ -745,7 +745,7 @@ theorem multiplicity_choose' {n k b : ℕ} [hp : Fact p.Prime] (hnb : log p (n +
 
 @[deprecated (since := "2026-10-28")] alias padicValNat_choose' := multiplicity_choose'
 
-/-- **Kummer's Theorem**
+/-- *Kummer's Theorem*
 Taking (`p - 1`) times the `p`-adic valuation of the binomial `n + k` over `k` equals the sum of the
 digits of `k` plus the sum of the digits of `n` minus the sum of digits of `n + k`, all base `p`.
 -/
@@ -765,7 +765,7 @@ theorem sub_one_mul_multiplicity_choose_eq_sub_sum_digits' {k n : ℕ} [hp : Fac
 @[deprecated (since := "2026-10-28")] alias sub_one_mul_padicValNat_choose_eq_sub_sum_digits' :=
   sub_one_mul_multiplicity_choose_eq_sub_sum_digits'
 
-/-- **Kummer's Theorem**
+/-- *Kummer's Theorem*
 Taking (`p - 1`) times the `p`-adic valuation of the binomial `n` over `k` equals the sum of the
 digits of `k` plus the sum of the digits of `n - k` minus the sum of digits of `n`, all base `p`.
 -/

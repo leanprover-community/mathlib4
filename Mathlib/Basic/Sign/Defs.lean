@@ -10,16 +10,10 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Multiset.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sign type
 
-This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic instances.
+This file defines the type of signs $`\{-1, 0, 1\}` and its basic arithmetic instances.
 -/
 
 @[expose] public section
@@ -59,6 +53,36 @@ theorem neg_eq_neg_one : neg = -1 :=
 @[simp]
 theorem pos_eq_one : pos = 1 :=
   rfl
+
+/-- Recursor for `SignType` using the preferred forms `0`, `-1`, and `1`. -/
+@[elab_as_elim, cases_eliminator, induction_eliminator]
+def recZeroNegOne {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) (t : SignType) : motive t :=
+  match t with
+  | 0 => zero
+  | -1 => neg_one
+  | 1 => one
+
+@[simp]
+theorem recZeroNegOne_zero {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one 0 = zero := rfl
+
+@[simp]
+theorem recZeroNegOne_neg_one {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one (-1) = neg_one := rfl
+
+@[simp]
+theorem recZeroNegOne_one {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) :
+    recZeroNegOne zero neg_one one 1 = one := rfl
+
+@[simp]
+theorem recZeroNegOne_neg {motive : SignType → Sort*}
+    (zero : motive 0) (neg_one : motive (-1)) (one : motive 1) (t : SignType) :
+    @recZeroNegOne motive zero neg_one one (-t) =
+      recZeroNegOne zero one neg_one t := by cases t <;> rfl
 
 theorem trichotomy (a : SignType) : a = -1 ∨ a = 0 ∨ a = 1 := by
   cases a <;> simp
@@ -111,6 +135,9 @@ instance : BoundedOrder SignType where
     #adaptation_note /-- https://github.com/leanprover/lean4/pull/6053
     Added `by exact`, but don't understand why it was needed. -/
     by exact LE.of_neg
+
+@[simp] theorem bot_eq_neg_one : (⊥ : SignType) = -1 := rfl
+@[simp] theorem top_eq_one : (⊤ : SignType) = 1 := rfl
 
 instance : HasDistribNeg SignType where
   neg_neg := by rintro ⟨_⟩ <;> rfl
@@ -265,7 +292,7 @@ variable [Zero α] [Preorder α] [DecidableLT α] {a : α}
 
 /-- The sign of an element is 1 if it's positive, -1 if negative, 0 otherwise. -/
 def SignType.sign : α →o SignType :=
-  ⟨fun a => if 0 < a then 1 else if a < 0 then -1 else 0, fun a b h => by
+  ⟨fun a => if 0 < a then 1 else if a < 0 then -1 else 0, id fun a b h => by
     dsimp
     split_ifs with h₁ h₂ h₃ h₄ _ _ h₂ h₃ <;> try constructor!
     · cases lt_irrefl 0 (h₁.trans <| h.trans_lt h₃)
@@ -375,4 +402,4 @@ theorem Right.sign_neg [AddRightStrictMono α] (a : α) :
 end AddGroup
 
 theorem Int.sign_eq_sign (n : ℤ) : Int.sign n = SignType.sign n := by
-  obtain (n | _) | _ := n <;> simp [sign, negSucc_lt_zero]
+  obtain (n | -) | - := n <;> simp [sign, negSucc_lt_zero]

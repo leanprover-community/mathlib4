@@ -14,7 +14,7 @@ public import Mathlib.Tactic.Ring.Common
 
 A tactic for solving equations in commutative (semi)rings,
 where the exponents can also contain variables.
-Based on <http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf> .
+Based on {url}`http://www.cs.ru.nl/~freek/courses/tt-2014/read/10.1.1.61.3041.pdf` .
 
 More precisely, expressions of the following form are supported:
 
@@ -358,12 +358,12 @@ lemma smul_eq_mul {α : Type*} [Mul α] {a a' : α} (h : a = a') (b : α) : a �
 
 theorem Nat.smul_eq_mul {n n' : ℕ} {r : R} (hr : n = r) (hn : n' = n) (a : R) : n' • a = r * a := by
   subst_vars
-  simp only [nsmul_eq_mul]
+  simp
 
 theorem Int.smul_eq_mul {R} {n n' : ℤ} {r : R} [CommRing R] (hr : n = r) (hn : n' = n) (a : R) :
     n' • a = r * a := by
   subst_vars
-  simp only [zsmul_eq_mul]
+  simp
 
 /-- Turn coefficient data into a NormNum.Result. -/
 def RatCoeff.toResult {a : Q($α)} : RatCoeff a → NormNum.Result a

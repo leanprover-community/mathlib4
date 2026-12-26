@@ -61,8 +61,8 @@ section Jacobi
 /-!
 ### Definition of the Jacobi symbol
 
-We define the Jacobi symbol $\Bigl(\frac{a}{b}\Bigr)$ for integers `a` and natural numbers `b`
-as the product of the Legendre symbols $\Bigl(\frac{a}{p}\Bigr)$, where `p` runs through the
+We define the Jacobi symbol $`\Bigl(\frac{a}{b}\Bigr)` for integers `a` and natural numbers `b`
+as the product of the Legendre symbols $`\Bigl(\frac{a}{p}\Bigr)`, where `p` runs through the
 prime divisors (with multiplicity) of `b`, as provided by `b.factors`. This agrees with the
 Jacobi symbol when `b` is odd and gives less meaningful values when it is not (e.g., the symbol
 is `1` when `b = 0`). This is called `jacobiSym a b`.
@@ -94,12 +94,12 @@ namespace jacobiSym
 /-- The symbol `J(a | 0)` has the value `1`. -/
 @[simp]
 theorem zero_right (a : ℤ) : J(a | 0) = 1 := by
-  simp only [jacobiSym, primeFactorsList_zero, List.prod_nil, List.pmap]
+  simp [jacobiSym]
 
 /-- The symbol `J(a | 1)` has the value `1`. -/
 @[simp]
 theorem one_right (a : ℤ) : J(a | 1) = 1 := by
-  simp only [jacobiSym, primeFactorsList_one, List.prod_nil, List.pmap]
+  simp [jacobiSym]
 
 /-- The Legendre symbol `legendreSym p a` with an integer `a` and a prime number `p`
 is the same as the Jacobi symbol `J(a | p)`. -/
@@ -205,7 +205,7 @@ theorem sq_one' {a : ℤ} {b : ℕ} (h : a.gcd b = 1) : J(a ^ 2 | b) = 1 := by r
 /-- The symbol `J(a | b)` depends only on `a` mod `b`. -/
 theorem mod_left (a : ℤ) (b : ℕ) : J(a | b) = J(a % b | b) :=
   congr(List.prod $(List.pmap_congr_left _ (by
-        rintro p hp _ h₂
+        rintro p hp - h₂
         conv_rhs =>
           rw [legendreSym.mod, Int.emod_emod_of_dvd _ (Int.natCast_dvd_natCast.2 <|
             dvd_of_mem_primeFactorsList hp), ← legendreSym.mod])))
@@ -224,14 +224,14 @@ theorem prime_dvd_of_eq_neg_one {p : ℕ} [Fact p.Prime] {a : ℤ} (h : J(a | p)
 /-- We can pull out a product over a list in the first argument of the Jacobi symbol. -/
 theorem list_prod_left {l : List ℤ} {n : ℕ} : J(l.prod | n) = (l.map fun a => J(a | n)).prod := by
   induction l with
-  | nil => simp only [List.prod_nil, List.map_nil, one_left]
+  | nil => simp
   | cons n l' ih => rw [List.map, List.prod_cons, List.prod_cons, mul_left, ih]
 
 /-- We can pull out a product over a list in the second argument of the Jacobi symbol. -/
 theorem list_prod_right {a : ℤ} {l : List ℕ} (hl : ∀ n ∈ l, n ≠ 0) :
     J(a | l.prod) = (l.map fun n => J(a | n)).prod := by
   induction l with
-  | nil => simp only [List.prod_nil, one_right, List.map_nil]
+  | nil => simp
   | cons n l' ih =>
     have hn := hl n List.mem_cons_self
     -- `n ≠ 0`
@@ -519,7 +519,7 @@ private theorem fastJacobiSymAux.eq_jacobiSym {a b : ℕ} {flip : Bool} {ha0 : a
   unfold fastJacobiSymAux
   split <;> rename_i ha4
   · rw [IH (a / 4) (a.div_lt_self ha0 (by decide)) hb2 hb1]
-    simp only [Int.natCast_ediv, Nat.cast_ofNat, div_four_left (a := a) (mod_cast ha4) hb2]
+    simp [div_four_left (a := a) (mod_cast ha4) hb2]
   split <;> rename_i ha2
   · rw [IH (a / 2) (a.div_lt_self ha0 (by decide)) hb2 hb1]
     simp only [Int.natCast_ediv, Nat.cast_ofNat, ← even_odd (a := a) (mod_cast ha2) hb2]

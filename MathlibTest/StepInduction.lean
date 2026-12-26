@@ -2,6 +2,9 @@ module
 
 import Mathlib.Data.Nat.Fib.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 The examples below are ported from the [Rocq supplementary material](https://zenodo.org/records/13855491)
 accompanying Olivier Danvy's "[Nested Summations](https://doi.org/10.1145/3694848.3694858)".

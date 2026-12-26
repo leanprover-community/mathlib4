@@ -40,6 +40,12 @@ such that `IsScalarTower R A A` holds (equivalent to the data of a ring homomorp
 by `ringHomEquivModuleIsScalarTower`), we can still define `1 : Submodule R A` and
 `Mul (Submodule R A)`, but `1` is only a left identity, not necessarily a right one.
 
+## References
+
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_]
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+
 ## Tags
 
 multiplication of submodules, division of submodules, submodule semiring
@@ -160,7 +166,7 @@ theorem smul_bot : I • (⊥ : Submodule R M) = ⊥ :=
 
 @[simp]
 theorem bot_smul : (⊥ : Submodule R A) • N = ⊥ :=
-  le_bot_iff.mp <| smul_le.mpr <| by rintro _ rfl _ _; rw [zero_smul]; exact zero_mem _
+  le_bot_iff.mp <| smul_le.mpr <| by rintro - rfl - -; rw [zero_smul]; exact zero_mem _
 
 theorem smul_sup : I • (N ⊔ P) = I • N ⊔ I • P :=
   toAddSubmonoid_injective <| by
@@ -757,7 +763,8 @@ theorem mker_spanSingleton :
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in [Weibel2013] or Theorem 2.4 in [RobertsSingh1993]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel 2013] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :
@@ -858,7 +865,7 @@ section Quotient
 In fact, we define `x ∈ I / J` to be `∀ y ∈ J, x * y ∈ I` (see `mem_div_iff_forall_mul_mem`),
 which is equivalent to `x • J ⊆ I` (see `mem_div_iff_smul_subset`), but nicer to use in proofs.
 
-This is the general form of the ideal quotient, traditionally written $I : J$.
+This is the general form of the ideal quotient, traditionally written `I : J`.
 -/
 instance : Div (Submodule R A) :=
   ⟨fun I J =>
@@ -909,7 +916,7 @@ protected theorem map_div {B : Type*} [CommSemiring B] [Algebra R B] (I J : Subm
   ext x
   simp only [mem_map, mem_div_iff_forall_mul_mem, AlgEquiv.toLinearMap_apply]
   constructor
-  · rintro ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  · rintro ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
     exact ⟨x * y, hx _ hy, map_mul h x y⟩
   · rintro hx
     refine ⟨h.symm x, fun z hz => ?_, h.apply_symm_apply x⟩
@@ -930,7 +937,7 @@ theorem restrictScalars_image_smul_eq {S M : Type*}
   refine le_antisymm (fun x x_in ↦ ?_) (set_smul_le _ _ _ fun r x r_in x_in ↦ ?_)
   · rw [restrictScalars_mem] at x_in
     refine set_smul_inductionOn x x_in ?_ ?_ (fun _ _ _ _ h h' ↦ add_mem h h') (zero_mem _)
-    · rintro _ x ⟨r, r_in, rfl⟩ x_in
+    · rintro - x ⟨r, r_in, rfl⟩ x_in
       rw [algebraMap_smul]
       exact mem_set_smul_of_mem_mem r_in x_in
     · intro r y h h'

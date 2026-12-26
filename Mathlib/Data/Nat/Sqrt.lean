@@ -23,8 +23,7 @@ variable {m n a : ℕ}
 /-!
 ## `sqrt`
 
-See [Wikipedia, _Methods of computing square roots_]
-(https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_(base_2)).
+See [Wikipedia, _Methods of computing square roots_](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_\(base_2\)).
 -/
 
 lemma sqrt_le' (n : ℕ) : sqrt n ^ 2 ≤ n := by simpa [Nat.pow_two] using sqrt_le n

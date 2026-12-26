@@ -14,7 +14,7 @@ Hardy's `Z` function is the real-valued function on `ℝ` whose zeros are exactl
 the zeros of `ζ` on the critical line. It is defined here by dividing the completed zeta
 function `Λ` on the critical line by the modulus of its archimedean factor:
 
-$$ Z(t) = \frac{\Lambda(1/2 + it)}{|\Gamma_{\mathbb{R}}(1/2 + it)|}. $$
+$$`Z(t) = \frac{\Lambda(1/2 + it)}{|\Gamma_{\mathbb{R}}(1/2 + it)|}.`
 
 The numerator is real, by `completedRiemannZeta_conj` together with the functional equation
 `completedRiemannZeta_one_sub`, and the denominator is a positive real, so `Z` is real-valued.
@@ -31,11 +31,11 @@ The numerator is real, by `completedRiemannZeta_conj` together with the function
 ## TODO
 
 * Add the relation to the Riemann–Siegel theta function, see
-  <https://en.wikipedia.org/wiki/Riemann%E2%80%93Siegel_theta_function>.
+  {url}`https://en.wikipedia.org/wiki/Riemann%E2%80%93Siegel_theta_function`.
 
 ## References
 
-* [E. C. Titchmarsh, _The theory of the Riemann zeta-function_, §4.17][Titchmarsh1986]
+* {cite "Titchmarsh1986"}[E. C. Titchmarsh, _The theory of the Riemann zeta-function_], §4.17
 -/
 
 @[expose] public section
@@ -70,7 +70,7 @@ private theorem ofReal_completedRiemannZeta_half_add_mul_I_re (t : ℝ) :
 private theorem Gammaℝ_half_add_mul_I_ne_zero (t : ℝ) : Gammaℝ (1 / 2 + t * I) ≠ 0 :=
   Gammaℝ_ne_zero_of_re_pos (by simp)
 
-/-- **Hardy's Z function**: the real-valued function on `ℝ` obtained by dividing `Λ` on the
+/-- *Hardy's Z function*: the real-valued function on `ℝ` obtained by dividing `Λ` on the
 critical line by the modulus of its archimedean factor. Its zeros are exactly the heights of
 the zeros of `ζ` on the critical line. -/
 noncomputable def hardyZ (t : ℝ) : ℝ :=

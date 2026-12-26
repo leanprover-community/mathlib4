@@ -31,9 +31,9 @@ namespace MonTypeEquivalenceMon
 instance monMonoid (A : Type u) [MonObj A] : Monoid A where
   one := η[A] PUnit.unit
   mul x y := μ[A] (x, y)
-  one_mul x := by convert! congr_hom (CC := fun X ↦ X) (one_mul A) (PUnit.unit, x)
-  mul_one x := by convert! congr_hom (CC := fun X ↦ X) (mul_one A) (x, PUnit.unit)
-  mul_assoc x y z := by convert! congr_hom (CC := fun X ↦ X) (mul_assoc A) ((x, y), z)
+  one_mul x := congr_hom (CC := fun X ↦ X) (one_mul A) (PUnit.unit, x)
+  mul_one x := congr_hom (CC := fun X ↦ X) (mul_one A) (x, PUnit.unit)
+  mul_assoc x y z := congr_hom (CC := fun X ↦ X) (mul_assoc A) ((x, y), z)
 
 /-- Converting a monoid object in `Type` to a bundled monoid.
 -/
@@ -58,13 +58,13 @@ noncomputable def inverse : MonCat.{u} ⥤ Mon (Type u) where
           mul_assoc := by ext ⟨⟨x, y⟩, z⟩; simp [_root_.mul_assoc] } }
   map f := .mk' (↾f)
     (one_f := by
-      #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12244
-      this argument was provided by the auto_param. -/
+      #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12244`
+      this argument was provided by the `auto_param`. -/
       simp +instances only
       cat_disch)
     (mul_f := by
-      #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12244
-      this argument was provided by the auto_param. -/
+      #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12244`
+      this argument was provided by the `auto_param`. -/
       simp +instances only
       cat_disch)
 
@@ -95,7 +95,7 @@ namespace CommMonTypeEquivalenceCommMon
 instance commMonCommMonoid (A : Type u) [MonObj A] [IsCommMonObj A] : CommMonoid A :=
   { MonTypeEquivalenceMon.monMonoid A with
     mul_comm := fun x y => by
-      convert! congr_hom (CC := fun X ↦ X) (IsCommMonObj.mul_comm A) (y, x) }
+      exact congr_hom (CC := fun X ↦ X) (IsCommMonObj.mul_comm A) (y, x) }
 
 /-- Converting a commutative monoid object in `Type` to a bundled commutative monoid.
 -/

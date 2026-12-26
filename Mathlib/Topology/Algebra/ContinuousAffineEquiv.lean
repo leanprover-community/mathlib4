@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous affine equivalences
 

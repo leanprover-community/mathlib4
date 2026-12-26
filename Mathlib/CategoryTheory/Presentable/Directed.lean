@@ -29,9 +29,9 @@ have to be multiplicative.)
 
 ## References
 
-* [Alexander Grothendieck and Jean-Louis Verdier, _Exposé I : Préfaisceaux_,
-  SGA 4 I 8.1.6][sga-4-tome-1]
-* [Adámek, J. and Rosický, J., _Locally presentable and accessible categories_][Adamek_Rosicky_1994]
+* {cite "sga-4-tome-1"}[A. Grothendieck, J.-L. Verdier, _Exposé I: Préfaisceaux_], SGA 4 I 8.1.6
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -403,7 +403,7 @@ lemma isCardinalFiltered : IsCardinalFiltered (DiagramWithUniqueTerminal J κ) �
           exact ⟨φ ⟨i, j, (D i).src hf⟩, φ ⟨i, k, (D i).tgt hf⟩, Or.inr ⟨_⟩, Or.inr ⟨_⟩,
             by simp [φ, (D i).isTerminal.comm_assoc _ hf]⟩
         · exact ⟨𝟙 _, 𝟙 _, Or.inl (Or.inr ⟨⟨⟩⟩), Or.inl (Or.inr ⟨⟨⟩⟩), by simp⟩
-        · refine ⟨φ ⟨i, j, hj⟩, 𝟙 _, Or.inr ⟨_⟩, Or.inl (Or.inr ⟨⟨⟩⟩), by simp [φ]⟩
+        · exact ⟨φ ⟨i, j, hj⟩, 𝟙 _, Or.inr ⟨_⟩, Or.inl (Or.inr ⟨⟨⟩⟩), by simp [φ]⟩
     let D₂' : DiagramWithUniqueTerminal J κ :=
       { toDiagram := D₂ D hι u
         top := _

@@ -3,10 +3,13 @@ module
 public import Mathlib.Init
 public import Init.Data.Iterators.Combinators.Monadic.FilterMap
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `auxLemma` linter
 
-The important tests here reference *genuinely* auto-generated declarations (`match_1`,
+The important tests here reference _genuinely_ auto-generated declarations (`match_1`,
 `_proof_1`, `_sizeOf_1`), produced by the elaborator from the definitions below. If Lean's
 naming scheme for these auxiliary declarations ever changes, these tests break — which is the
 point: the linter would otherwise silently stop catching anything.

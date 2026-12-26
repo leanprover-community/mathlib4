@@ -9,7 +9,6 @@ public import Mathlib.FieldTheory.Extension
 public import Mathlib.FieldTheory.Perfect
 
 import Mathlib.Algebra.Ring.Hom.InjSurj
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Localization.Integral
 
 /-!
@@ -44,7 +43,7 @@ algebraic closure, algebraically closed
   For the stronger fact that only requires every such polynomial has a root in `K`,
   see `IsAlgClosure.of_exists_root`.
 
-  Reference: <https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf>, Theorem 2
+  Reference: {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf`, Theorem 2
 -/
 
 @[expose] public section
@@ -323,7 +322,7 @@ theorem eval_surjective {p : M[X]} (hp : p.natDegree ≠ 0) : Function.Surjectiv
 
 /-- If E/L/K is a tower of field extensions with E/L algebraic, and if M is an algebraically
   closed extension of K, then any embedding of L/K into M/K extends to an embedding of E/K.
-  Known as the extension lemma in https://math.stackexchange.com/a/687914. -/
+  Known as the extension lemma in {url}`https://math.stackexchange.com/a/687914`. -/
 theorem surjective_domRestrict_of_isAlgebraic {E : Type*}
     [Field E] [Algebra K E] [Algebra L E] [IsScalarTower K L E] [Algebra.IsAlgebraic L E] :
     Function.Surjective fun φ : E →ₐ[K] M ↦ φ.domRestrict L :=
@@ -473,8 +472,7 @@ noncomputable def equivOfEquivAux (hSR : S ≃+* R) :
     (show Function.Injective (algebraMap S R) from hSR.injective))
   refine ⟨equivOfAlgebraic' R S L M, ?_⟩
   ext x
-  simp only [RingEquiv.toRingHom_eq_coe, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_comp,
-    RingHom.coe_coe, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
   conv_lhs => rw [← hSR.symm_apply_apply x]
   change equivOfAlgebraic' R S L M (algebraMap R L (hSR x)) = _
   rw [AlgEquiv.commutes]
@@ -485,7 +483,7 @@ noncomputable def equivOfEquiv (hSR : S ≃+* R) : L ≃+* M :=
 
 @[simp]
 theorem equivOfEquiv_comp_algebraMap (hSR : S ≃+* R) :
-    (↑(equivOfEquiv L M hSR) : L →+* M).comp (algebraMap S L) = (algebraMap R M).comp hSR :=
+    (equivOfEquiv L M hSR).toRingHom.comp (algebraMap S L) = (algebraMap R M).comp hSR.toRingHom :=
   (equivOfEquivAux L M hSR).property
 
 @[simp]
@@ -500,8 +498,8 @@ theorem equivOfEquiv_symm_algebraMap (hSR : S ≃+* R) (r : R) :
 
 @[simp]
 theorem equivOfEquiv_symm_comp_algebraMap (hSR : S ≃+* R) :
-    ((equivOfEquiv L M hSR).symm : M →+* L).comp (algebraMap R M) =
-      (algebraMap S L).comp hSR.symm :=
+    (equivOfEquiv L M hSR).symm.toRingHom.comp (algebraMap R M) =
+      (algebraMap S L).comp hSR.symm.toRingHom :=
   RingHom.ext_iff.2 (equivOfEquiv_symm_algebraMap L M hSR)
 
 end EquivOfEquiv

@@ -9,4 +9,4 @@ permissions: {}
 jobs:
   call-splice-bot:
     if: ${{ contains(github.event.comment.body, 'splice-bot') }}
-    uses: leanprover-community/SpliceBot/.github/workflows/splice.yaml@d004ecff78992a31a444fe6ba23914bf9bfbc01e # master
+    uses: leanprover-community/SpliceBot/.github/workflows/splice.yaml@3a860a755b8687daf08a3b3fda66ff66cca8457b # master

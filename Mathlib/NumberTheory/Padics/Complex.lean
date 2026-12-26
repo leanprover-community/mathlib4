@@ -11,9 +11,6 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The field `ℂ_[p]` of `p`-adic complex numbers.
 
@@ -262,5 +259,8 @@ def PadicComplexInt : ValuationSubring ℂ_[p] := (PadicComplex.valued p).v.valu
 notation "𝓞_ℂ_[" p "]" => PadicComplexInt p
 
 /-- `𝓞_ℂ_[p]` is the ring of integers of `ℂ_[p]`. -/
-theorem PadicComplexInt.integers : Valuation.Integers (PadicComplex.valued p).v 𝓞_ℂ_[p] :=
-  Valuation.integer.integers _
+theorem PadicComplexInt.isIntegers : Valuation.IsIntegers (PadicComplex.valued p).v 𝓞_ℂ_[p] :=
+  Valuation.integer.isIntegers _
+
+@[deprecated (since := "2026-12-17")]
+alias PadicComplexInt.integers := PadicComplexInt.isIntegers

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Localization.BaseChange
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Base change properties
 

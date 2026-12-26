@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Normed.Operator.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Properties of continuously polynomial functions
 
 We expand the API around continuously polynomial functions. Notably, we show that this class is
@@ -167,7 +164,7 @@ protected theorem hasFiniteFPowerSeriesOnBall :
 
 lemma cpolynomialAt : CPolynomialAt 𝕜 f x :=
   f.hasFiniteFPowerSeriesOnBall.cpolynomialAt_of_mem
-    (by simp only [Metric.eball_top, Set.mem_univ])
+    (by simp)
 
 lemma cpolynomialOn : CPolynomialOn 𝕜 f s := fun _ _ ↦ f.cpolynomialAt
 
@@ -333,7 +330,7 @@ protected theorem hasFiniteFPowerSeriesOnBall_uncurry_of_multilinear :
 lemma cpolynomialAt_uncurry_of_multilinear :
     CPolynomialAt 𝕜 (fun (p : G × (Π i, Em i)) ↦ f p.1 p.2) x :=
   f.hasFiniteFPowerSeriesOnBall_uncurry_of_multilinear.cpolynomialAt_of_mem
-    (by simp only [Metric.eball_top, Set.mem_univ])
+    (by simp)
 
 lemma cpolynomialOn_uncurry_of_multilinear :
     CPolynomialOn 𝕜 (fun (p : G × (Π i, Em i)) ↦ f p.1 p.2) s :=

@@ -23,7 +23,7 @@ The proof involves:
 The proof of `linear_isometry_complex_aux` is separated in the following parts:
 1. show that the real parts match up: `LinearIsometry.re_apply_eq_re`
 2. show that I maps to either I or -I
-3. every z is a linear combination of a + b * I
+3. every z is a linear combination of `a + b * I`
 
 ## References
 

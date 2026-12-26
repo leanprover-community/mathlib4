@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 public import Mathlib.GroupTheory.Perm.Cycle.Factors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Some lemmas pertaining to the action of `ConjAct (Perm α)` on `Perm α`
 

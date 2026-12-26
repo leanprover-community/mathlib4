@@ -16,6 +16,9 @@ public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.RingTheory.Algebraic.Pi
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests that instances do not form diamonds -/
 
 /-! ## Scalar action instances -/
@@ -102,8 +105,8 @@ example (R α M : Type*) [Monoid R] [Semiring α] [DistribMulAction R α] :
   with_reducible_and_instances rfl
 
 /-!
-TODO: https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813
-```lean
+TODO: {url}`https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/units.2Emul_action'.20diamond/near/246402813`
+```lean +error
 example {α : Type*} [CommMonoid α] :
     (Units.mulAction' : MulAction αˣ αˣ) = Monoid.toMulAction _ :=
   rfl -- fails

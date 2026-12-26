@@ -12,12 +12,7 @@ public import Mathlib.Algebra.Ring.FunLike
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Order.Setoid.Basic
 
-import Mathlib.Algebra.Group.Action.Pi
-import Mathlib.Algebra.Ring.Pi
 import Mathlib.Tactic.Positivity.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Cauchy sequences
@@ -517,7 +512,7 @@ theorem smul_equiv_smul {G : Type*} [SMul G β] [IsScalarTower G β β] {f1 f2 :
 
 theorem pow_equiv_pow {f1 f2 : CauSeq β abv} (hf : f1 ≈ f2) (n : ℕ) : f1 ^ n ≈ f2 ^ n := by
   induction n with
-  | zero => simp only [pow_zero, Setoid.refl]
+  | zero => simp
   | succ n ih => simpa only [pow_succ'] using mul_equiv_mul hf ih
 
 end Ring

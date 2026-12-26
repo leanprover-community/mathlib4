@@ -6,6 +6,9 @@ Authors: Anne Baanen, Mario Carneiro
 module
 import Mathlib.Tactic.SimpRw
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 
 -- `simp_rw` can perform rewrites under binders:

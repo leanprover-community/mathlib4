@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.Forall2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lists with no duplicates
 
@@ -254,7 +251,7 @@ lemma nodup_tail_reverse (l : List α) (h : l[0]? = l.getLast?) :
   | cons a l ih =>
     by_cases hl : l = []
     · simp_all
-    · simp_all only [List.tail_reverse, List.nodup_reverse,
+    · simp only [List.tail_reverse, List.nodup_reverse,
         List.dropLast_cons_of_ne_nil hl, List.tail_cons]
       simp only [length_cons, Nat.zero_lt_succ, getElem?_eq_getElem,
         Nat.add_one_sub_one, Nat.lt_add_one, Option.some.injEq, List.getElem_cons,
@@ -318,7 +315,7 @@ protected theorem Nodup.product {l₂ : List β} (d₁ : l₁.Nodup) (d₂ : l�
   nodup_flatMap.2
     ⟨fun a _ => d₂.map <| LeftInverse.injective fun b => (rfl : (a, b).2 = b),
       d₁.imp fun {a₁ a₂} n x h₁ h₂ => by
-        rcases mem_map.1 h₁ with ⟨b₁, _, rfl⟩
+        rcases mem_map.1 h₁ with ⟨b₁, -, rfl⟩
         rcases mem_map.1 h₂ with ⟨b₂, mb₂, ⟨⟩⟩
         exact n rfl⟩
 
@@ -327,7 +324,7 @@ theorem Nodup.sigma {σ : α → Type*} {l₂ : ∀ a, List (σ a)} (d₁ : Nodu
   nodup_flatMap.2
     ⟨fun a _ => (d₂ a).map fun b b' h => by injection h with _ h,
       d₁.imp fun {a₁ a₂} n x h₁ h₂ => by
-        rcases mem_map.1 h₁ with ⟨b₁, _, rfl⟩
+        rcases mem_map.1 h₁ with ⟨b₁, -, rfl⟩
         rcases mem_map.1 h₂ with ⟨b₂, mb₂, ⟨⟩⟩
         exact n rfl⟩
 

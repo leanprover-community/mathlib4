@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Maps.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Open quotient maps
 
@@ -71,7 +68,7 @@ theorem continuous_comp_iff (h : IsOpenQuotientMap f) {g : Y → Z} :
 
 theorem continuousAt_comp_iff (h : IsOpenQuotientMap f) {g : Y → Z} {x : X} :
     ContinuousAt (g ∘ f) x ↔ ContinuousAt g (f x) := by
-  simp only [ContinuousAt, ← h.map_nhds_eq, tendsto_map'_iff, comp_def]
+  simp [ContinuousAt, ← h.map_nhds_eq, comp_def]
 
 theorem isOpenMap_iff (hf : IsOpenQuotientMap f) {g : Y → Z} :
     IsOpenMap g ↔ IsOpenMap (g ∘ f) :=

@@ -45,7 +45,7 @@ namespace Injective
 variable {M₁ : Type*} {M₂ : Type*} [Mul M₁]
 
 /-- A type endowed with `*` is a semigroup, if it admits an injective map that preserves `*` to
-a semigroup. See note [reducible non-instances]. -/
+a semigroup. See {library_note}`reducible non-instances`. -/
 @[to_additive /-- A type endowed with `+` is an additive semigroup, if it admits an
 injective map that preserves `+` to an additive semigroup. -/]
 protected abbrev semigroup [Semigroup M₂] (f : M₁ → M₂) (hf : Injective f)
@@ -62,7 +62,7 @@ protected abbrev commMagma [CommMagma M₂] (f : M₁ → M₂) (hf : Injective 
   mul_comm x y := hf <| by rw [mul, mul, mul_comm]
 
 /-- A type endowed with `*` is a commutative semigroup, if it admits an injective map that
-preserves `*` to a commutative semigroup.  See note [reducible non-instances]. -/
+preserves `*` to a commutative semigroup.  See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `+` is an additive commutative semigroup,if it admits
 an injective map that preserves `+` to an additive commutative semigroup. -/]
@@ -97,7 +97,7 @@ protected theorem isCancelMul [Mul M₂] [IsCancelMul M₂] (f : M₁ → M₂) 
   __ := hf.isRightCancelMul f mul
 
 /-- A type endowed with `*` is a left cancel semigroup, if it admits an injective map that
-preserves `*` to a left cancel semigroup.  See note [reducible non-instances]. -/
+preserves `*` to a left cancel semigroup.  See {library_note}`reducible non-instances`. -/
 @[to_additive /-- A type endowed with `+` is an additive left cancel semigroup, if it admits an
 injective map that preserves `+` to an additive left cancel semigroup. -/]
 protected abbrev leftCancelSemigroup [LeftCancelSemigroup M₂] (f : M₁ → M₂) (hf : Injective f)
@@ -105,7 +105,7 @@ protected abbrev leftCancelSemigroup [LeftCancelSemigroup M₂] (f : M₁ → M�
   { hf.semigroup f mul, hf.isLeftCancelMul f mul with }
 
 /-- A type endowed with `*` is a right cancel semigroup, if it admits an injective map that
-preserves `*` to a right cancel semigroup.  See note [reducible non-instances]. -/
+preserves `*` to a right cancel semigroup.  See {library_note}`reducible non-instances`. -/
 @[to_additive /-- A type endowed with `+` is an additive right
 cancel semigroup, if it admits an injective map that preserves `+` to an additive right cancel
 semigroup. -/]
@@ -116,7 +116,7 @@ protected abbrev rightCancelSemigroup [RightCancelSemigroup M₂] (f : M₁ → 
 variable [One M₁]
 
 /-- A type endowed with `1` and `*` is a `MulOneClass`, if it admits an injective map that
-preserves `1` and `*` to a `MulOneClass`.  See note [reducible non-instances]. -/
+preserves `1` and `*` to a `MulOneClass`.  See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an `AddZeroClass`, if it admits an
 injective map that preserves `0` and `+` to an `AddZeroClass`. -/]
@@ -128,11 +128,11 @@ protected abbrev mulOneClass [MulOneClass M₂] (f : M₁ → M₂) (hf : Inject
 variable [Pow M₁ ℕ]
 
 /-- A type endowed with `1` and `*` is a monoid, if it admits an injective map that preserves `1`
-and `*` to a monoid.  See note [reducible non-instances]. -/
+and `*` to a monoid.  See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive monoid, if it admits an
-injective map that preserves `0` and `+` to an additive monoid. See note
-[reducible non-instances]. -/]
+injective map that preserves `0` and `+` to an additive monoid. See
+{library_note}`reducible non-instances`. -/]
 protected abbrev monoid [Monoid M₂] (f : M₁ → M₂) (hf : Injective f) (one : f 1 = 1)
     (mul : ∀ x y, f (x * y) = f x * f y) (npow : ∀ (x) (n : ℕ), f (x ^ n) = f x ^ n) : Monoid M₁ :=
   { hf.semigroup f mul, hf.mulOneClass f one mul with
@@ -141,7 +141,7 @@ protected abbrev monoid [Monoid M₂] (f : M₁ → M₂) (hf : Injective f) (on
     npow_succ := fun n x => hf <| by rw [npow, pow_succ, mul, npow] }
 
 /-- A type endowed with `1` and `*` is a left cancel monoid, if it admits an injective map that
-preserves `1` and `*` to a left cancel monoid. See note [reducible non-instances]. -/
+preserves `1` and `*` to a left cancel monoid. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive left cancel monoid, if it
 admits an injective map that preserves `0` and `+` to an additive left cancel monoid. -/]
@@ -151,7 +151,7 @@ protected abbrev leftCancelMonoid [LeftCancelMonoid M₂] (f : M₁ → M₂) (h
   { hf.monoid f one mul npow, hf.leftCancelSemigroup f mul with }
 
 /-- A type endowed with `1` and `*` is a right cancel monoid, if it admits an injective map that
-preserves `1` and `*` to a right cancel monoid. See note [reducible non-instances]. -/
+preserves `1` and `*` to a right cancel monoid. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive left cancel monoid,if it
 admits an injective map that preserves `0` and `+` to an additive left cancel monoid. -/]
@@ -161,7 +161,7 @@ protected abbrev rightCancelMonoid [RightCancelMonoid M₂] (f : M₁ → M₂) 
   { hf.monoid f one mul npow, hf.rightCancelSemigroup f mul with }
 
 /-- A type endowed with `1` and `*` is a cancel monoid, if it admits an injective map that preserves
-`1` and `*` to a cancel monoid. See note [reducible non-instances]. -/
+`1` and `*` to a cancel monoid. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive left cancel monoid,if it
 admits an injective map that preserves `0` and `+` to an additive left cancel monoid. -/]
@@ -171,7 +171,7 @@ protected abbrev cancelMonoid [CancelMonoid M₂] (f : M₁ → M₂) (hf : Inje
   { hf.leftCancelMonoid f one mul npow, hf.rightCancelMonoid f one mul npow with }
 
 /-- A type endowed with `1` and `*` is a commutative monoid, if it admits an injective map that
-preserves `1` and `*` to a commutative monoid.  See note [reducible non-instances]. -/
+preserves `1` and `*` to a commutative monoid.  See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive commutative monoid, if it
 admits an injective map that preserves `0` and `+` to an additive commutative monoid. -/]
@@ -181,7 +181,8 @@ protected abbrev commMonoid [CommMonoid M₂] (f : M₁ → M₂) (hf : Injectiv
   { hf.monoid f one mul npow, hf.commSemigroup f mul with }
 
 /-- A type endowed with `1` and `*` is a cancel commutative monoid if it admits an injective map
-that preserves `1` and `*` to a cancel commutative monoid. See note [reducible non-instances]. -/
+that preserves `1` and `*` to a cancel commutative monoid.
+See {library_note}`reducible non-instances`. -/
 @[to_additive /-- A type endowed with `0` and `+` is an additive cancel commutative monoid if it
 admits an injective map that preserves `0` and `+` to an additive cancel commutative monoid. -/]
 protected abbrev cancelCommMonoid [CancelCommMonoid M₂] (f : M₁ → M₂) (hf : Injective f)
@@ -190,7 +191,7 @@ protected abbrev cancelCommMonoid [CancelCommMonoid M₂] (f : M₁ → M₂) (h
   { hf.commMonoid f one mul npow, hf.leftCancelSemigroup f mul with }
 
 /-- A type has an involutive inversion if it admits a surjective map that preserves `⁻¹` to a type
-which has an involutive inversion. See note [reducible non-instances] -/
+which has an involutive inversion. See {library_note}`reducible non-instances` -/
 @[to_additive
 /-- A type has an involutive negation if it admits a surjective map that
 preserves `-` to a type which has an involutive negation. -/]
@@ -201,7 +202,7 @@ protected abbrev involutiveInv {M₁ : Type*} [Inv M₁] [InvolutiveInv M₂] (f
 variable [Inv M₁]
 
 /-- A type endowed with `1` and `⁻¹` is a `InvOneClass`, if it admits an injective map that
-preserves `1` and `⁻¹` to a `InvOneClass`.  See note [reducible non-instances]. -/
+preserves `1` and `⁻¹` to a `InvOneClass`.  See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and unary `-` is an `NegZeroClass`, if it admits an
 injective map that preserves `0` and unary `-` to an `NegZeroClass`. -/]
@@ -212,7 +213,8 @@ protected abbrev invOneClass [InvOneClass M₂] (f : M₁ → M₂) (hf : Inject
 variable [Div M₁] [Pow M₁ ℤ]
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivInvMonoid` if it admits an injective map
-that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvMonoid`. See note [reducible non-instances]. -/
+that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvMonoid`.
+See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0`, `+`, unary `-`, and binary `-` is a
 `SubNegMonoid` if it admits an injective map that preserves `0`, `+`, unary `-`, and binary `-` to
@@ -230,8 +232,8 @@ protected abbrev divInvMonoid [DivInvMonoid M₂] (f : M₁ → M₂) (hf : Inje
     div_eq_mul_inv := fun x y => hf <| by rw [div, mul, inv, div_eq_mul_inv] }
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivInvOneMonoid` if it admits an injective
-map that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvOneMonoid`. See note
-[reducible non-instances]. -/
+map that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvOneMonoid`. See
+{library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0`, `+`, unary `-`, and binary `-` is a
 `SubNegZeroMonoid` if it admits an injective map that preserves `0`, `+`, unary `-`, and binary
@@ -244,7 +246,8 @@ protected abbrev divInvOneMonoid [DivInvOneMonoid M₂] (f : M₁ → M₂) (hf 
   { hf.divInvMonoid f one mul inv div npow zpow, hf.invOneClass f one inv with }
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivisionMonoid` if it admits an injective map
-that preserves `1`, `*`, `⁻¹`, and `/` to a `DivisionMonoid`. See note [reducible non-instances] -/
+that preserves `1`, `*`, `⁻¹`, and `/` to a `DivisionMonoid`.
+See {library_note}`reducible non-instances` -/
 @[to_additive
 /-- A type endowed with `0`, `+`, unary `-`, and binary `-`
 is a `SubtractionMonoid` if it admits an injective map that preserves `0`, `+`, unary `-`, and
@@ -261,7 +264,7 @@ protected abbrev divisionMonoid [DivisionMonoid M₂] (f : M₁ → M₂) (hf : 
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivisionCommMonoid` if it admits an
 injective map that preserves `1`, `*`, `⁻¹`, and `/` to a `DivisionCommMonoid`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive subtractionCommMonoid
 /-- A type endowed with `0`, `+`, unary `-`, and binary
 `-` is a `SubtractionCommMonoid` if it admits an injective map that preserves `0`, `+`, unary `-`,
@@ -274,7 +277,7 @@ protected abbrev divisionCommMonoid [DivisionCommMonoid M₂] (f : M₁ → M₂
   { hf.divisionMonoid f one mul inv div npow zpow, hf.commSemigroup f mul with }
 
 /-- A type endowed with `1`, `*` and `⁻¹` is a group, if it admits an injective map that preserves
-`1`, `*` and `⁻¹` to a group. See note [reducible non-instances]. -/
+`1`, `*` and `⁻¹` to a group. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive group, if it admits an
 injective map that preserves `0` and `+` to an additive group. -/]
@@ -286,7 +289,7 @@ protected abbrev group [Group M₂] (f : M₁ → M₂) (hf : Injective f) (one 
     inv_mul_cancel := fun x => hf <| by rw [mul, inv, inv_mul_cancel, one] }
 
 /-- A type endowed with `1`, `*` and `⁻¹` is a commutative group, if it admits an injective map that
-preserves `1`, `*` and `⁻¹` to a commutative group. See note [reducible non-instances]. -/
+preserves `1`, `*` and `⁻¹` to a commutative group. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive commutative group, if it
 admits an injective map that preserves `0` and `+` to an additive commutative group. -/]
@@ -307,16 +310,16 @@ namespace Surjective
 variable {M₁ : Type*} {M₂ : Type*} [Mul M₂]
 
 /-- A type endowed with `*` is a semigroup, if it admits a surjective map that preserves `*` from a
-semigroup. See note [reducible non-instances]. -/
+semigroup. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `+` is an additive semigroup, if it admits a
 surjective map that preserves `+` from an additive semigroup. -/]
 protected abbrev semigroup [Semigroup M₁] (f : M₁ → M₂) (hf : Surjective f)
     (mul : ∀ x y, f (x * y) = f x * f y) : Semigroup M₂ where
-  mul_assoc := hf.forall₃.2 fun x y z => by simp only [← mul, mul_assoc]
+  mul_assoc := hf.forall₃.2 fun x y z => by simp [← mul, mul_assoc]
 
 /-- A type endowed with `*` is a commutative semigroup, if it admits a surjective map that preserves
-`*` from a commutative semigroup. See note [reducible non-instances]. -/
+`*` from a commutative semigroup. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `+` is an additive commutative semigroup, if it admits
 a surjective map that preserves `+` from an additive commutative semigroup. -/]
@@ -325,7 +328,7 @@ protected abbrev commMagma [CommMagma M₁] (f : M₁ → M₂) (hf : Surjective
   mul_comm := hf.forall₂.2 fun x y => by rw [← mul, ← mul, mul_comm]
 
 /-- A type endowed with `*` is a commutative semigroup, if it admits a surjective map that preserves
-`*` from a commutative semigroup. See note [reducible non-instances]. -/
+`*` from a commutative semigroup. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `+` is an additive commutative semigroup, if it admits
 a surjective map that preserves `+` from an additive commutative semigroup. -/]
@@ -337,7 +340,7 @@ protected abbrev commSemigroup [CommSemigroup M₁] (f : M₁ → M₂) (hf : Su
 variable [One M₂]
 
 /-- A type endowed with `1` and `*` is a `MulOneClass`, if it admits a surjective map that preserves
-`1` and `*` from a `MulOneClass`. See note [reducible non-instances]. -/
+`1` and `*` from a `MulOneClass`. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an `AddZeroClass`, if it admits a
 surjective map that preserves `0` and `+` to an `AddZeroClass`. -/]
@@ -349,7 +352,7 @@ protected abbrev mulOneClass [MulOneClass M₁] (f : M₁ → M₂) (hf : Surjec
 variable [Pow M₂ ℕ]
 
 /-- A type endowed with `1` and `*` is a monoid, if it admits a surjective map that preserves `1`
-and `*` to a monoid. See note [reducible non-instances]. -/
+and `*` to a monoid. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive monoid, if it admits a
 surjective map that preserves `0` and `+` to an additive monoid. This version takes a custom `nsmul`
@@ -363,7 +366,7 @@ protected abbrev monoid [Monoid M₁] (f : M₁ → M₂) (hf : Surjective f) (o
       rw [← npow, pow_succ, ← npow, ← mul] }
 
 /-- A type endowed with `1` and `*` is a commutative monoid, if it admits a surjective map that
-preserves `1` and `*` from a commutative monoid. See note [reducible non-instances]. -/
+preserves `1` and `*` from a commutative monoid. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive commutative monoid, if it
 admits a surjective map that preserves `0` and `+` to an additive commutative monoid. -/]
@@ -373,7 +376,7 @@ protected abbrev commMonoid [CommMonoid M₁] (f : M₁ → M₂) (hf : Surjecti
   { hf.monoid f one mul npow, hf.commSemigroup f mul with }
 
 /-- A type has an involutive inversion if it admits a surjective map that preserves `⁻¹` to a type
-which has an involutive inversion. See note [reducible non-instances] -/
+which has an involutive inversion. See {library_note}`reducible non-instances` -/
 @[to_additive
 /-- A type has an involutive negation if it admits a surjective map that
 preserves `-` to a type which has an involutive negation. -/]
@@ -384,7 +387,8 @@ protected abbrev involutiveInv {M₂ : Type*} [Inv M₂] [InvolutiveInv M₁] (f
 variable [Inv M₂] [Div M₂] [Pow M₂ ℤ]
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a `DivInvMonoid` if it admits a surjective map
-that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvMonoid`. See note [reducible non-instances]. -/
+that preserves `1`, `*`, `⁻¹`, and `/` to a `DivInvMonoid`.
+See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0`, `+`, unary `-`, and binary `-` is a
 `SubNegMonoid` if it admits a surjective map that preserves `0`, `+`, unary `-`, and binary `-` to
@@ -403,7 +407,7 @@ protected abbrev divInvMonoid [DivInvMonoid M₁] (f : M₁ → M₂) (hf : Surj
     div_eq_mul_inv := hf.forall₂.2 fun x y => by rw [← inv, ← mul, ← div, div_eq_mul_inv] }
 
 /-- A type endowed with `1`, `*` and `⁻¹` is a group, if it admits a surjective map that preserves
-`1`, `*` and `⁻¹` to a group. See note [reducible non-instances]. -/
+`1`, `*` and `⁻¹` to a group. See {library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive group, if it admits a
 surjective map that preserves `0` and `+` to an additive group. -/]
@@ -415,8 +419,8 @@ protected abbrev group [Group M₁] (f : M₁ → M₂) (hf : Surjective f) (one
     inv_mul_cancel := hf.forall.2 fun x => by rw [← inv, ← mul, inv_mul_cancel, one] }
 
 /-- A type endowed with `1`, `*`, `⁻¹`, and `/` is a commutative group, if it admits a surjective
-map that preserves `1`, `*`, `⁻¹`, and `/` from a commutative group. See note
-[reducible non-instances]. -/
+map that preserves `1`, `*`, `⁻¹`, and `/` from a commutative group. See
+{library_note}`reducible non-instances`. -/
 @[to_additive
 /-- A type endowed with `0` and `+` is an additive commutative group, if it
 admits a surjective map that preserves `0` and `+` to an additive commutative group. -/]

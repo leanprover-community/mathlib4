@@ -11,9 +11,6 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Infinite sum and product in a topological monoid
 

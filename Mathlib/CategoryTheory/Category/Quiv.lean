@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Category.Cat
 public import Mathlib.CategoryTheory.PathCategory.MorphismProperty
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of quivers
 
@@ -115,7 +112,7 @@ def freeMapCompIso {V₁ : Type u₁} {V₂ : Type u₂} {V₃ : Type u₃}
     freeMap (F ⋙q G) ≅ freeMap F ⋙ freeMap G :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun f ↦ by
     dsimp
-    simp only [Category.comp_id, Category.id_comp, Prefunctor.mapPath_comp_apply])
+    simp)
 
 theorem freeMap_comp {V₁ : Type u₁} {V₂ : Type u₂} {V₃ : Type u₃}
     [Quiver.{v₁} V₁] [Quiver.{v₂} V₂] [Quiver.{v₃} V₃]

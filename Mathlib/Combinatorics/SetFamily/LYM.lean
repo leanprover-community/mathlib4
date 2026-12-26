@@ -9,12 +9,11 @@ public import Mathlib.Algebra.Field.Rat
 public import Mathlib.Combinatorics.SetFamily.Shadow
 
 import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Order.Ring
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem
@@ -169,7 +168,7 @@ theorem IsAntichain.disjoint_slice_shadow_falling {m n : ℕ}
     (h𝒜 : IsAntichain (· ⊆ ·) (𝒜 : Set (Finset α))) : Disjoint (𝒜 # m) (∂ (falling n 𝒜)) :=
   disjoint_right.2 fun s h₁ h₂ => by
     simp_rw [mem_shadow_iff, mem_falling] at h₁
-    obtain ⟨s, ⟨⟨t, ht, hst⟩, _⟩, a, ha, rfl⟩ := h₁
+    obtain ⟨s, ⟨⟨t, ht, hst⟩, -⟩, a, ha, rfl⟩ := h₁
     refine h𝒜 (slice_subset h₂) ht ?_ ((erase_subset _ _).trans hst)
     rintro rfl
     exact notMem_erase _ _ (hst ha)

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Data.List.SignVariations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sturm sequences
 

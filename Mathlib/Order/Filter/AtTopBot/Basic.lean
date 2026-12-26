@@ -11,9 +11,6 @@ public import Mathlib.Order.Nat
 
 import Mathlib.Tactic.Subsingleton
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on `Filter.atTop` and `Filter.atBot` filters
 

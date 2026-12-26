@@ -3,6 +3,9 @@ module
 public import Lean.Elab.Tactic.ElabTerm
 public import Mathlib.Tactic.Widget.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Instead of testing `conv?` directly, we test the `insertEnterSyntax` function.
 This has the advantage of not having to run javascript in the tests,
@@ -246,7 +249,8 @@ conv =>
 trace: k : Nat
 l : List Nat
 h : ∃ h, k < l.length → l[k] = 0
-| h.2
+| let p := Exists.rec (fun w h => w) h;
+  Exists.rec (motive := fun e => k < l.length → l[k] = 0) (fun w h => h) h
 -/
 #guard_msgs in
 example (k : Nat) (l : List Nat) (h : ∃ (h : k < l.length), k < l.length → l[k] = 0) :
@@ -335,7 +339,7 @@ conv =>
     enter [1, 2, 2]
     skip
 ---
-trace: f : ∀ {a : Nat} ⦃b : Nat⦄, optParam (0 < 1) Nat.zero_lt_one → ∀ (c : Nat), 1 < 0
+trace: f : ∀ {a : Nat} ⦃b : Nat⦄ (x : 0 < 1 := Nat.zero_lt_one) (c : Nat), 1 < 0
 | 17
 -/
 #guard_msgs in

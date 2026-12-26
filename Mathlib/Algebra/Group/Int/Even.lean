@@ -11,9 +11,6 @@ public import Mathlib.Data.Int.Sqrt
 
 import Mathlib.Tactic.Attr.Core
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Parity of integers
 -/

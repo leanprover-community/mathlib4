@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Ideal
 public import Mathlib.Algebra.Lie.OfAssociative
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of Lie algebras and Lie modules
 
@@ -23,8 +20,8 @@ is a statement and proof of the universal property of these quotients.
 
 ## Main definitions
 
-  * `LieSubmodule.Quotient.lieQuotientLieModule`
-  * `LieSubmodule.Quotient.lieQuotientLieAlgebra`
+* `LieSubmodule.Quotient.lieQuotientLieModule`
+* `LieSubmodule.Quotient.lieQuotientLieAlgebra`
 
 ## Tags
 

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Martingale.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Centering lemma for stochastic processes
 
@@ -114,8 +111,8 @@ theorem stronglyAdapted_predictablePart :
   fun _ => Finset.stronglyMeasurable_sum _ fun _ hin =>
     stronglyMeasurable_condExp.mono (ℱ.mono (Finset.mem_range_succ_iff.mp hin))
 
-lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] :
-    IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
+lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] : IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
   IsStronglyPredictable.of_measurable_add_one (by measurability)
     fun n ↦ (stronglyAdapted_predictablePart n)
 

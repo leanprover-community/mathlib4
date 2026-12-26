@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.Digraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Graph Orientation
 

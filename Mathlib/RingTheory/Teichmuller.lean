@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Perfection
 
 import Mathlib.LinearAlgebra.SModEq.Pow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Teichmüller map
 
 Let `R` be an `I`-adically complete ring, and `p` be a prime number with `p ∈ I`.
@@ -36,7 +33,7 @@ noncomputable def teichmullerAux (x : Perfection (R ⧸ I) p) : ℕ → R
 
 theorem teichmullerAux_sModEq (x : Perfection (R ⧸ I) p) (m : ℕ) :
     teichmullerAux x m ≡ teichmullerAux x (m + 1) [SMOD I ^ m] := by
-  obtain _ | m := m
+  obtain - | m := m
   · simp
   symm
   rw [teichmullerAux, pow_succ' p, pow_mul]

@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 public import Mathlib.RingTheory.Valuation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Valuations on Hahn Series rings
 
@@ -29,7 +26,7 @@ admits an additive valuation given by `orderTop`.
 
 ## References
 
-- {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

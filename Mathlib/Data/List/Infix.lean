@@ -12,9 +12,6 @@ public import Mathlib.Order.Basic
 
 import Mathlib.Data.List.TakeDrop
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prefixes, suffixes, infixes
 
@@ -157,7 +154,7 @@ theorem singleton_infix_iff (x : α) (xs : List α) :
 theorem singleton_infix_singleton_iff {x y : α} :
     [x] <:+: [y] ↔ x = y := by
   constructor
-  · rintro ⟨_ | _, bs, h⟩ <;> simp_all
+  · rintro ⟨- | _, bs, h⟩ <;> simp_all
   · rintro rfl; rfl
 
 theorem infix_singleton_iff (xs : List α) (x : α) :
@@ -167,7 +164,7 @@ theorem infix_singleton_iff (xs : List α) (x : α) :
   | [_] => simp [List.singleton_infix_singleton_iff]
   | _ :: _ :: _ =>
     constructor
-    · rintro ⟨_ | _, _, h⟩ <;> simp at h
+    · rintro ⟨- | _, _, h⟩ <;> simp at h
     · simp
 
 lemma infix_antisymm {l₁ l₂ : List α} (h₁ : l₁ <:+: l₂) (h₂ : l₂ <:+: l₁) :
@@ -228,7 +225,7 @@ theorem mem_inits : ∀ s t : List α, s ∈ inits t ↔ s <+: t
 @[simp]
 theorem mem_tails : ∀ s t : List α, s ∈ tails t ↔ s <:+ t
   | s, [] => by
-    simp only [tails, mem_singleton, suffix_nil]
+    simp
   | s, a :: t => by
     simp only [tails, mem_cons, mem_tails s t]
     exact
@@ -346,8 +343,8 @@ theorem insert_eq_ite (a : α) (l : List α) : insert a l = if a ∈ l then l el
 @[simp]
 theorem suffix_insert (a : α) (l : List α) : l <:+ l.insert a := by
   by_cases h : a ∈ l
-  · simp only [insert_of_mem h, suffix_refl]
-  · simp only [insert_of_not_mem h, suffix_cons]
+  · simp [insert_of_mem h]
+  · simp [insert_of_not_mem h]
 
 theorem infix_insert (a : α) (l : List α) : l <:+: l.insert a :=
   (suffix_insert a l).isInfix

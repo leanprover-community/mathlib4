@@ -13,6 +13,7 @@ public import Mathlib.Order.Interval.Set.WithBotTop
 
 import Mathlib.Tactic.Basify.Attr
 
+
 /-!
 # Extended non-negative reals
 
@@ -98,8 +99,8 @@ open Function Set NNReal
 
 variable {α : Type*}
 
-/-- The extended nonnegative real numbers. This is usually denoted [0, ∞],
-  and is relevant as the codomain of a measure. -/
+/-- The extended nonnegative real numbers. This is usually denoted `[0, ∞]`,
+and is relevant as the codomain of a measure. -/
 def ENNReal := WithTop ℝ≥0
 
 @[inherit_doc]
@@ -494,7 +495,8 @@ noncomputable def ofNNRealHom : ℝ≥0 →+* ℝ≥0∞ where
 
 section Order
 
-theorem bot_eq_zero : (⊥ : ℝ≥0∞) = 0 := rfl
+@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-11-20")]
+protected theorem bot_eq_zero : (⊥ : ℝ≥0∞) = 0 := rfl
 
 -- `coe_lt_top` moved up
 
@@ -579,9 +581,9 @@ theorem toReal_le_coe_of_le_coe {a : ℝ≥0∞} {b : ℝ≥0} (h : a ≤ b) : a
 theorem lt_iff_exists_rat_btwn :
     a < b ↔ ∃ q : ℚ, 0 ≤ q ∧ a < Real.toNNReal q ∧ (Real.toNNReal q : ℝ≥0∞) < b :=
   ⟨fun h => by
-    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, _⟩
+    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, -⟩
     rcases exists_between h with ⟨c, pc, cb⟩
-    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, _⟩
+    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, -⟩
     rcases (NNReal.lt_iff_exists_rat_btwn _ _).1 (coe_lt_coe.1 pc) with ⟨q, hq0, pq, qr⟩
     exact ⟨q, hq0, coe_lt_coe.2 pq, lt_trans (coe_lt_coe.2 qr) cb⟩,
       fun ⟨_, _, qa, qb⟩ => lt_trans qa qb⟩

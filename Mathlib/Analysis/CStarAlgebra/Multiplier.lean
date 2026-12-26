@@ -41,17 +41,17 @@ separately.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Multiplier_algebra
+* {url}`https://en.wikipedia.org/wiki/Multiplier_algebra`
 
 ## TODO
 
-+ Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
+* Define a type synonym for `𝓜(𝕜, A)` which is equipped with the strict uniform space structure
   and show it is complete
-+ Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
-+ Prove the universal property of `𝓜(𝕜, A)`
-+ Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
+* Show that the image of `A` in `𝓜(𝕜, A)` is an essential ideal
+* Prove the universal property of `𝓜(𝕜, A)`
+* Construct a double centralizer from a pair of maps (not necessarily linear or continuous)
   `L : A → A`, `R : A → A` satisfying the centrality condition `∀ x y, R x * y = x * L y`.
-+ Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
+* Show that if `A` is unital, then `A ≃⋆ₐ[𝕜] 𝓜(𝕜, A)`.
 -/
 
 @[expose] public section
@@ -60,10 +60,10 @@ open NNReal ContinuousLinearMap MulOpposite
 
 universe u v
 
-/-- The type of *double centralizers*, also known as the *multiplier algebra* and denoted by
+/-- The type of _double centralizers_, also known as the _multiplier algebra_ and denoted by
 `𝓜(𝕜, A)`, of a non-unital normed algebra.
 
-If `x : 𝓜(𝕜, A)`, then `x.fst` and `x.snd` are what is usually referred to as $L$ and $R$. -/
+If `x : 𝓜(𝕜, A)`, then `x.fst` and `x.snd` are what is usually referred to as `L` and `R`. -/
 structure DoubleCentralizer (𝕜 : Type u) (A : Type v) [NontriviallyNormedField 𝕜]
     [NonUnitalNormedRing A] [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A] extends
     (A →L[𝕜] A) × (A →L[𝕜] A) where
@@ -91,7 +91,7 @@ variable (𝕜 A : Type*) [NontriviallyNormedField 𝕜] [NonUnitalNormedRing A]
 variable [NormedSpace 𝕜 A] [SMulCommClass 𝕜 A A] [IsScalarTower 𝕜 A A]
 
 /-!
-### Algebraic structure
+## Algebraic structure
 
 Because the multiplier algebra is defined as the algebra of double centralizers, there is a natural
 injection `DoubleCentralizer.toProdMulOpposite : 𝓜(𝕜, A) → (A →L[𝕜] A) × (A →L[𝕜] A)ᵐᵒᵖ`
@@ -374,7 +374,7 @@ theorem algebraMap_snd (k : 𝕜) : (algebraMap 𝕜 𝓜(𝕜, A) k).snd = alge
   rfl
 
 /-!
-### Star structure
+## Star structure
 -/
 
 section Star
@@ -419,7 +419,7 @@ instance instStarModule : StarModule 𝕜 𝓜(𝕜, A) :=
 end Star
 
 /-!
-### Coercion from an algebra into its multiplier algebra
+## Coercion from an algebra into its multiplier algebra
 -/
 
 variable (𝕜) in
@@ -475,7 +475,7 @@ noncomputable def coeHom [StarRing 𝕜] [StarRing A] [StarModule 𝕜 A] [Norme
     (ContinuousLinearMap.ext fun _ => (star_mul_star _ _).symm)
 
 /-!
-### Norm structures
+## Norm structures
 We define the norm structure on `𝓜(𝕜, A)` as the pullback under
 `DoubleCentralizer.toProdMulOppositeHom : 𝓜(𝕜, A) →+* (A →L[𝕜] A) × (A →L[𝕜] A)ᵐᵒᵖ`, which
 provides a definitional isometric embedding. Consequently, completeness of `𝓜(𝕜, A)` is obtained
@@ -631,7 +631,7 @@ instance instCStarRing : CStarRing 𝓜(𝕜, A) where
       · simp only [Set.mem_image, exists_exists_and_eq_and]
         have hr' : NNReal.sqrt r < ‖a‖₊ := ‖a‖₊.sqrt_mul_self ▸ NNReal.sqrt_lt_sqrt.2 hr
         simp_rw [← nnNorm_fst, ← sSup_unitClosedBall_eq_nnNorm] at hr'
-        obtain ⟨_, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
+        obtain ⟨-, ⟨x, hx, rfl⟩, hxr⟩ := exists_lt_of_lt_csSup (hball.image _) hr'
         have hx' : ‖x‖₊ ≤ 1 := mem_closedBall_zero_iff.1 hx
         refine ⟨star x, mem_closedBall_zero_iff.2 ((nnNorm_star x).trans_le hx'), ?_⟩
         refine lt_csSup_of_lt ?_ ⟨x, hx, rfl⟩ ?_

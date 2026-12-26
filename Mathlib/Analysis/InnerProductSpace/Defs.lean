@@ -60,12 +60,13 @@ inner product space, Hilbert space, norm
 
 ## References
 
-* [F. Clément, V. Martin, *The Lax-Milgram Theorem. A detailed proof to be formalized in
-  Coq*][clementmartin2016]
-* [S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, *A Coq formal proof of the
-  Lax–Milgram theorem*][boldoetal2017]
+* {cite "clementmartin2016"}[F. Clément, V. Martin, _The Lax-Milgram Theorem. A detailed proof to be
+  formalized in Coq_]
+* {cite "boldoetal2017"}[S. Boldo, F. Clément, F. Faissole, V. Martin, M. Mayero, _A Coq formal
+  proof of the Lax–Milgram theorem_]
 
-The Coq code is available at the following address: <http://www.lri.fr/~sboldo/elfic/index.html>
+The Coq code is available at the following address:
+{url}`http://www.lri.fr/~sboldo/elfic/index.html`
 -/
 
 @[expose] public section
@@ -317,7 +318,7 @@ theorem re_inner_smul_ofReal_smul_self (x : F) {t : ℝ} :
     re ⟪(t : 𝕜) • x, (t : 𝕜) • x⟫ = normSqF x * t * t := by
   simp [inner_smul_ofReal_left, inner_smul_ofReal_right, normSq]
 
-/-- An auxiliary equality useful to prove the **Cauchy–Schwarz inequality**. Here we use the
+/-- An auxiliary equality useful to prove the *Cauchy–Schwarz inequality*. Here we use the
 standard argument involving the discriminant of quadratic form. -/
 lemma cauchy_schwarz_aux' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re ⟪x, y⟫ * t
     + normSqF y := by
@@ -335,7 +336,7 @@ lemma cauchy_schwarz_aux' (x y : F) (t : ℝ) : 0 ≤ normSqF x * t * t + 2 * re
   _ = normSq x * t * t + re ⟪x, y⟫ * t + re ⟪x, y⟫ * t + normSq y := by rw [inner_re_symm]
   _ = normSq x * t * t + 2 * re ⟪x, y⟫ * t + normSq y := by ring
 
-/-- Another auxiliary equality related with the **Cauchy–Schwarz inequality**: the square of the
+/-- Another auxiliary equality related with the *Cauchy–Schwarz inequality*: the square of the
 seminorm of `⟪x, y⟫ • x - ⟪x, x⟫ • y` is equal to `‖x‖ ^ 2 * (‖x‖ ^ 2 * ‖y‖ ^ 2 - ‖⟪x, y⟫‖ ^ 2)`.
 We use `InnerProductSpace.ofCore.normSq x` etc. (defeq to `is_R_or_C.re ⟪x, x⟫`) instead of
 `‖x‖ ^ 2` etc. to avoid extra rewrites when applying it to an `InnerProductSpace`. -/
@@ -348,7 +349,7 @@ theorem cauchy_schwarz_aux (x y : F) : normSqF (⟪x, y⟫ • x - ⟪x, x⟫ �
   push_cast
   ring
 
-/-- **Cauchy–Schwarz inequality**.
+/-- *Cauchy–Schwarz inequality*.
 We need this for the `PreInnerProductSpace.Core` structure to prove the triangle inequality below
 when showing the core is a normed group and to take the quotient.
 

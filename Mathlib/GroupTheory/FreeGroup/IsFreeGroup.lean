@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 public import Mathlib.GroupTheory.FreeGroup.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Free groups structures on arbitrary types
 

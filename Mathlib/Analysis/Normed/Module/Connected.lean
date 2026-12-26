@@ -9,11 +9,7 @@ public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.Topology.Algebra.Module.Cardinality
 
-import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Normed.Module.Convex
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Connectedness of subsets of vector spaces

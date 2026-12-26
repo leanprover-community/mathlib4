@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.PiSystem
 public import Mathlib.Topology.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # π-systems of cylinders and square cylinders
 
@@ -394,7 +391,7 @@ theorem measurableCylinders_nat {X : ℕ → Type*} [∀ n, MeasurableSpace (X n
     Finset.measurable_restrict₂ _ mS, ?_⟩
   unfold cylinder
   rw [← preimage_comp, Finset.restrict₂_comp_restrict]
-  exact mem_singleton _
+  exact mem_singleton_self _
 
 end cylinders
 

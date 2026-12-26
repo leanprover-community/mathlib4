@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Tactic.FinCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integers mod `n`
 
@@ -49,8 +46,8 @@ def finEquiv : ∀ (n : ℕ) [NeZero n], Fin n ≃+* ZMod n
 instance charZero : CharZero (ZMod 0) := inferInstanceAs (CharZero ℤ)
 
 /-- `val a` is a natural number defined as:
-  * for `a : ZMod 0` it is the absolute value of `a`
-  * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+* for `a : ZMod 0` it is the absolute value of `a`
+* for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 See `ZMod.valMinAbs` for a variant that takes values in the integers.
 -/
@@ -101,12 +98,14 @@ lemma val_ofNat_of_lt {n a : ℕ} [a.AtLeastTwo] (han : a < n) : (ofNat(a) : ZMo
   val_natCast_of_lt han
 
 set_option backward.isDefEq.respectTransparency false in
-theorem val_unit' {n : ZMod 0} : IsUnit n ↔ n.val = 1 := by
+theorem val_unit {n : ZMod 0} : IsUnit n ↔ n.val = 1 := by
   simp only [val]
   rw [Int.isUnit_iff, Int.natAbs_eq_iff, Nat.cast_one]
 
+@[deprecated (since := "2026-11-23")] alias val_unit' := ZMod.val_unit
+
 lemma eq_one_of_isUnit_natCast {n : ℕ} (h : IsUnit (n : ZMod 0)) : n = 1 := by
-  rw [← Nat.mod_zero n, ← val_natCast, val_unit'.mp h]
+  rw [← Nat.mod_zero n, ← val_natCast, val_unit.mp h]
 
 instance charP (n : ℕ) : CharP (ZMod n) n where
   cast_eq_zero_iff := by
@@ -596,6 +595,11 @@ theorem intCast_mod (a : ℤ) (b : ℕ) : ((a % b : ℤ) : ZMod b) = (a : ZMod b
   rw [ZMod.intCast_eq_intCast_iff]
   apply Int.mod_modEq
 
+@[simp]
+theorem natCast_natMod (n : ℕ) [NeZero n] (a : ℤ) : ((a.natMod n : ℕ) : ZMod n) = a := by
+  have : (n : ℤ) ≠ 0 := by aesop
+  rw [Int.natMod, ← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ this), intCast_mod]
+
 theorem ker_intCastAddHom (n : ℕ) :
     (Int.castAddHom (ZMod n)).ker = AddSubgroup.zmultiples (n : ℤ) := by
   ext
@@ -930,7 +934,7 @@ def chineseRemainder {m n : ℕ} (h : m.Coprime n) : ZMod (m * n) ≃+* ZMod m �
 
 lemma subsingleton_iff {n : ℕ} : Subsingleton (ZMod n) ↔ n = 1 := by
   constructor
-  · obtain (_ | _ | n) := n
+  · obtain (- | - | n) := n
     · simpa [ZMod] using not_subsingleton _
     · simp [ZMod]
     · simpa [ZMod] using not_subsingleton _
@@ -1035,7 +1039,7 @@ theorem neg_val {n : ℕ} [NeZero n] (a : ZMod n) : (-a).val = if a = 0 then 0 e
   exact Nat.sub_lt (NeZero.pos n) (val_pos.mpr h)
 
 theorem val_neg_of_ne_zero {n : ℕ} [nz : NeZero n] (a : ZMod n) [na : NeZero a] :
-    (-a).val = n - a.val := by simp_all [neg_val a, na.out]
+    (-a).val = n - a.val := by simp [neg_val a, na.out]
 
 theorem val_sub {n : ℕ} [NeZero n] {a b : ZMod n} (h : b.val ≤ a.val) :
     (a - b).val = a.val - b.val := by
@@ -1113,7 +1117,7 @@ instance subsingleton_ringHom [Semiring R] : Subsingleton (ZMod n →+* R) :=
 
 instance subsingleton_ringEquiv [Semiring R] : Subsingleton (ZMod n ≃+* R) :=
   ⟨fun f g => by
-    rw [RingEquiv.toRingHom_inj_iff]
+    rw [← RingEquiv.toRingHom_inj]
     apply RingHom.ext_zmod _ _⟩
 
 set_option backward.isDefEq.respectTransparency false in

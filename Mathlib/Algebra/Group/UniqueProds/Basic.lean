@@ -16,21 +16,21 @@ import Mathlib.Algebra.Group.ULift
 /-!
 # Unique products and related notions
 
-A group `G` has *unique products* if for any two non-empty finite subsets `A, B ⊆ G`, there is an
+A group `G` has _unique products_ if for any two non-empty finite subsets `A, B ⊆ G`, there is an
 element `g ∈ A * B` that can be written uniquely as a product of an element of `A` and an element
 of `B`.  We call the formalization this property `UniqueProds`.  Since the condition requires no
 property of the group operation, we define it for a Type simply satisfying `Mul`.  We also
 introduce the analogous "additive" companion, `UniqueSums`, and link the two so that `to_additive`
 converts `UniqueProds` into `UniqueSums`.
 
-A common way of *proving* that a group satisfies the `UniqueProds/Sums` property is by assuming
+A common way of _proving_ that a group satisfies the `UniqueProds/Sums` property is by assuming
 the existence of some kind of ordering on the group that is well-behaved with respect to the
 group operation and showing that minima/maxima are the "unique products/sums".
 However, the order is just a convenience and is not part of the `UniqueProds/Sums` setup.
 
 Here you can see several examples of Types that have `UniqueSums/Prods`
 (`inferInstance` uses `Covariant.to_uniqueProds_left` and `Covariant.to_uniqueSums_left`).
-```lean
+```code lean
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Data.PNat.Basic
@@ -49,6 +49,11 @@ example : UniqueProds ℕ+ := inferInstance
 about the grading type and then a generic statement of the form "look at the coefficient of the
 'unique product/sum'".
 The file `Algebra/MonoidAlgebra/NoZeroDivisors` contains several examples of this use.
+
+## References
+
+* {cite "Strojnowski1980"}[A. Strojnowski, _A note on u.p. groups_]
+* {cite "Okninski1991"}[J. Okniński, _Semigroup Algebras_]
 -/
 
 @[expose] public section
@@ -115,7 +120,7 @@ theorem iff_existsUnique (aA : a0 ∈ A) (bB : b0 ∈ B) :
   ⟨fun _ ↦ ⟨(a0, b0), ⟨Finset.mk_mem_product aA bB, rfl⟩, by simpa⟩,
     fun h ↦ h.elim
       (by
-        rintro ⟨x1, x2⟩ _ J x y hx hy l
+        rintro ⟨x1, x2⟩ - J x y hx hy l
         rcases Prod.mk_inj.mp (J (a0, b0) ⟨Finset.mk_mem_product aA bB, rfl⟩) with ⟨rfl, rfl⟩
         exact Prod.mk_inj.mp (J (x, y) ⟨Finset.mk_mem_product hx hy, l⟩))⟩
 
@@ -263,7 +268,7 @@ lemma uniqueMul_of_twoUniqueMul {G} [Mul G] {A B : Finset G} (h : 1 < #A * #B �
   by_cases! +distrib hc : #A ≤ 1 ∧ #B ≤ 1
   · exact UniqueMul.of_card_le_one hA hB hc.1 hc.2
   rw [← Finset.card_pos] at hA hB
-  obtain ⟨p, hp, _, _, _, hu, _⟩ := h (Nat.one_lt_mul_iff.mpr ⟨hA, hB, hc⟩)
+  obtain ⟨p, hp, -, -, -, hu, -⟩ := h (Nat.one_lt_mul_iff.mpr ⟨hA, hB, hc⟩)
   rw [Finset.mem_product] at hp
   exact ⟨p.1, hp.1, p.2, hp.2, hu⟩
 
@@ -353,7 +358,7 @@ open MulOpposite in
   mul_right_cancel _ _ _ h :=
     op_injective <| toIsLeftCancelMul.mul_left_cancel _ <| unop_injective h
 
-/-! Two theorems in [Andrzej Strojnowski, *A note on u.p. groups*][Strojnowski1980] -/
+/-! Two theorems in {cite "Strojnowski1980"}[Strojnowski 1980] -/
 
 /-- `UniqueProds G` says that for any two nonempty `Finset`s `A` and `B` in `G`, `A × B`
   contains a unique pair with the `UniqueMul` property. Strojnowski showed that if `G` is
@@ -376,7 +381,7 @@ open MulOpposite in
 /-- If a group has `UniqueProds`, then it actually has `TwoUniqueProds`.
   For an example of a semigroup `G` embeddable into a group that has `UniqueProds`
   but not `TwoUniqueProds`, see Example 10.13 in
-  [J. Okniński, _Semigroup Algebras_][Okninski1991]. -/
+  {cite "Okninski1991"}[Okniński 1991]. -/
 @[to_additive] theorem toTwoUniqueProds_of_group {G}
     [Group G] [UniqueProds G] : TwoUniqueProds G where
   uniqueMul_of_one_lt_card {A B} hc := by
@@ -405,8 +410,8 @@ open MulOpposite in
     · obtain ⟨e, he, f, hf, hu⟩ := this
       clear_value C D
       simp only [UniqueMul, mem_mul, mem_image] at he hf hu
-      obtain ⟨_, ⟨d1, hd1, rfl⟩, c1, hc1, rfl⟩ := he
-      obtain ⟨d2, hd2, _, ⟨c2, hc2, rfl⟩, rfl⟩ := hf
+      obtain ⟨-, ⟨d1, hd1, rfl⟩, c1, hc1, rfl⟩ := he
+      obtain ⟨d2, hd2, -, ⟨c2, hc2, rfl⟩, rfl⟩ := hf
       by_cases! h12 : c1 ≠ 1 ∨ d2 ≠ 1
       · refine ⟨c1, hc1, d2, hd2, h12, fun c3 d3 hc3 hd3 he => ?_⟩
         specialize hu ⟨_, ⟨_, hd1, rfl⟩, _, hc3, rfl⟩ ⟨_, hd3, _, ⟨_, hc2, rfl⟩, rfl⟩

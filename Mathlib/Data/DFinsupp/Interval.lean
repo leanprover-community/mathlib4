@@ -12,9 +12,6 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Fintype.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite intervals of finitely supported functions
 
@@ -40,7 +37,7 @@ def dfinsupp (s : Finset ι) (t : ∀ i, Finset (α i)) : Finset (Π₀ i, α i)
     ⟨fun f => DFinsupp.mk s fun i => f i i.property, by
       refine (mk_injective _).comp fun f g h => ?_
       ext i hi
-      convert! congr($h ⟨i, hi⟩)⟩
+      exact congr($h ⟨i, hi⟩)⟩
 
 @[simp]
 theorem card_dfinsupp (s : Finset ι) (t : ∀ i, Finset (α i)) : #(s.dfinsupp t) = ∏ i ∈ s, #(t i) :=
@@ -141,7 +138,7 @@ theorem mem_pi {f : Π₀ i, Finset (α i)} {g : Π₀ i, α i} : g ∈ f.pi ↔
 @[simp]
 theorem card_pi (f : Π₀ i, Finset (α i)) : #f.pi = f.prod fun i ↦ #(f i) := by
   rw [pi, card_dfinsupp]
-  exact Finset.prod_congr rfl fun i _ => by simp only [Pi.natCast_apply, Nat.cast_id]
+  exact Finset.prod_congr rfl fun i _ => by simp
 
 end Pi
 

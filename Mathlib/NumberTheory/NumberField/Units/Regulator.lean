@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 
 import Mathlib.LinearAlgebra.Matrix.Determinant.Misc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Regulator of a number field
 
@@ -130,7 +127,7 @@ theorem isMaxRank_iff_closure_finiteIndex {u : Fin (rank K) → (𝓞 K)ˣ} :
     rw [← SetLike.isDiscrete_iff_discreteTopology]
     refine (inferInstance : DiscreteTopology (unitLattice K)).isDiscrete.mono ?_
     rw [SetLike.coe_subset_coe, Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     exact ⟨Additive.ofMul (u i), mem_top, rfl⟩
   rw [finiteIndex_iff_sup_torsion_finiteIndex, finiteIndex_iff, h₁, finiteQuotient_iff,
     unitLattice_rank, ← Set.finrank, IsMaxRank, linearIndependent_iff_card_eq_finrank_span,

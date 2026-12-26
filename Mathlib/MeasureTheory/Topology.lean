@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theorems combining measure theory and topology
 
@@ -23,8 +20,8 @@ open Filter MeasureTheory
 /-- Under reasonable assumptions, sets that are codiscrete within `U` are contained in the "almost
 everywhere" filter of co-null sets. -/
 theorem ae_restrict_le_codiscreteWithin
-    {α : Type*} [MeasurableSpace α] [TopologicalSpace α] [SecondCountableTopology α]
-    {μ : Measure α} [NullSingletonClass μ] {U : Set α} (hU : MeasurableSet U) :
+    {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [SecondCountableTopology X]
+    {μ : Measure X} [NullSingletonClass μ] {U : Set X} (hU : MeasurableSet U) :
     ae (μ.restrict U) ≤ codiscreteWithin U := by
   intro s hs
   have : DiscreteTopology ↑(sᶜ ∩ U) := isDiscrete_iff_discreteTopology.mp

@@ -9,9 +9,6 @@ public import Mathlib.Probability.Kernel.Basic
 
 import Mathlib.Tactic.Peel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of families of sets with respect to a kernel and a measure
 
@@ -835,8 +832,8 @@ theorem indep_iff_forall_indepSet (m₁ m₂ : MeasurableSpace Ω) {_m0 : Measur
     (κ : Kernel α Ω) (μ : Measure α) :
     Indep m₁ m₂ κ μ ↔ ∀ s t, MeasurableSet[m₁] s → MeasurableSet[m₂] t → IndepSet s t κ μ :=
   ⟨fun h => fun _s _t hs ht => h.indepSet_of_measurableSet hs ht, fun h s t hs ht =>
-    h s t hs ht s t (measurableSet_generateFrom (Set.mem_singleton s))
-      (measurableSet_generateFrom (Set.mem_singleton t))⟩
+    h s t hs ht s t (measurableSet_generateFrom (mem_singleton_self s))
+      (measurableSet_generateFrom (mem_singleton_self t))⟩
 
 end IndepSet
 

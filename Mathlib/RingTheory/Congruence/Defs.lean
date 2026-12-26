@@ -199,8 +199,7 @@ variable {c}
 variable (c)
 
 /-- Coercion from a type with addition and multiplication to its quotient by a congruence relation.
-
-See Note [use has_coe_t]. -/
+-/
 instance : CoeTC R c.Quotient :=
   ⟨toQuotient⟩
 

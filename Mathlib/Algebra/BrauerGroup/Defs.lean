@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 import Mathlib.LinearAlgebra.Matrix.Reindex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of Brauer group of a field K
 

@@ -18,7 +18,7 @@ these rules and also under binders like `∀ x, ...`, `∃ x, ...` and `fun x �
 
 `rw` alone cannot solve the following, but `simp_rw` can:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -31,7 +31,7 @@ that `simp_rw` shows. `rw` alone cannot solve this because [it cannot rewrite ex
 containing bound variables](https://github.com/leanprover/lean4/issues/6033). With `conv` and
 `intro`, `rw` can be used:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :
@@ -52,7 +52,7 @@ Unlike `rw`, `simp_rw` cannot introduce new subgoals for conditional rewrite rul
 For example, the following works with `rw`, while `simp_rw` requires the proofs of the side
 conditions to be provided upfront, such as `simp_rw [h1 h2 h3]`:
 
-```lean
+```code lean
 example (a b c : ℕ) (h1 : a = b → b = c → a = c) (h2 : a = b) (h3 : b = c) : a + 1 = c + 1 := by
   rw [h1]
   -- The rewrite rule `a = c` is applied on the goal, closing it.
@@ -102,17 +102,17 @@ rules and also under binders like `∀ x, ...`, `∃ x, ...` and `fun x ↦...`.
 See the module docstring for more explanation of the differences between this tactic, `simp`
 and `rw`.
 
-- `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
+* `simp_rw [lemma_1, ..., lemma_n]` will rewrite the goal by applying the
   lemmas in that order. A lemma preceded by `←` is applied in the reverse direction.
   Lemmas passed to `simp_rw` must be expressions that are valid arguments to `simp`.
-- `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
-- `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
-- `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
+* `simp_rw [lemma_1, ..., lemma_n] at h₁ ... hₙ` will rewrite the given hypotheses.
+* `simp_rw [...] at *` rewrites in the whole context: all hypotheses and the goal.
+* `simp_rw (config := cfg)` uses `cfg` as additional configuration options for `simp`.
   See the reference manual chapter [Configuring Simplification][config-simp].
 
 Examples:
 
-```lean
+```code lean
 example {a : ℕ}
     (h1 : ∀ a b : ℕ, a - 1 ≤ b ↔ a ≤ b + 1)
     (h2 : ∀ a b : ℕ, a ≤ b ↔ ∀ c, c < a → c < b) :

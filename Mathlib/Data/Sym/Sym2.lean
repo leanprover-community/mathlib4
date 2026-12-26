@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Prod
 public import Mathlib.Data.Sym.Basic
 public import Mathlib.Data.Sym.Sym2.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The symmetric square
 
@@ -458,7 +455,7 @@ def pmap {P : α → Prop} (f : ∀ a, P a → β) (s : Sym2 α) : (∀ a ∈ s,
     apply hpq.imp <;> rintro rfl <;> simp
 
 theorem forall_mem_pair {P : α → Prop} {a b : α} : (∀ x ∈ s(a, b), P x) ↔ P a ∧ P b := by
-  simp only [mem_iff, forall_eq_or_imp, forall_eq]
+  simp
 
 lemma pair_eq_pmap {P : α → Prop} (f : ∀ a, P a → β) (a b : α) (h : P a) (h' : P b) :
     s(f a h, f b h') = pmap f s(a, b) (forall_mem_pair.mpr ⟨h, h'⟩) := rfl
@@ -1019,7 +1016,7 @@ lemma lift_smul_lift {α R N} [SMul R N] (f : { f : α → α → R // ∀ a₁ 
     lift f • lift g = lift ⟨f.val • g.val, fun _ _ => by
       rw [Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', f.prop, g.prop]⟩ := by
   ext ⟨i, j⟩
-  simp_all only [Pi.smul_apply', lift_mk]
+  simp
 
 /--
 Multiplication as a function from `Sym2`.

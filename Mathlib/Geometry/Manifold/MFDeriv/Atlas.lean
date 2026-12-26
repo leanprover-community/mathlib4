@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differentiability of models with corners and (extended) charts
 

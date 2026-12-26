@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 
-set_option doc.verso true
-
 /-! # The positive tangent cone and curves
 
 In this file we provide a characterization of the positive tangent cone in terms of the derivative

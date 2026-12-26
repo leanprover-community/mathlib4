@@ -16,7 +16,7 @@ grows at a subexponential rate compared to `Complex.re z`. Then
 * `Complex.isLittleO_log_abs_re`: `Real.log ∘ Complex.abs` is `o`-small of
   `Complex.re` along `l`;
 
-* `Complex.isLittleO_cpow_mul_exp`: $z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)$
+* `Complex.isLittleO_cpow_mul_exp`: $`z^{a_1}e^{b_1 * z} = o\left(z^{a_1}e^{b_1 * z}\right)`
   along `l` for any complex `a₁`, `a₂` and real `b₁ < b₂`.
 
 We use these assumptions on `l` for two reasons. First, these are the assumptions that naturally
@@ -59,7 +59,7 @@ theorem of_isBigO_im_re_rpow (hre : Tendsto re l atTop) (r : ℝ) (hr : im =O[l]
         (fun z : ℂ => z.im ^ n) =O[l] fun z => (z.re ^ r) ^ n := hr.pow n
         _ =ᶠ[l] fun z => z.re ^ (r * n) :=
           ((hre.eventually_ge_atTop 0).mono fun z hz => by
-            simp only [Real.rpow_mul hz r n, Real.rpow_natCast])
+            simp [Real.rpow_mul hz r n])
         _ =o[l] fun z => Real.exp z.re := (isLittleO_rpow_exp_atTop _).comp_tendsto hre ⟩
 
 theorem of_isBigO_im_re_pow (hre : Tendsto re l atTop) (n : ℕ) (hr : im =O[l] fun z => z.re ^ n) :
@@ -96,9 +96,9 @@ theorem isLittleO_im_pow_exp_re (hl : IsExpCmpFilter l) (n : ℕ) :
     (fun z : ℂ => z.im ^ n) =o[l] fun z => Real.exp z.re :=
   flip IsLittleO.of_pow two_ne_zero <|
     calc
-      (fun z : ℂ ↦ (z.im ^ n) ^ 2) = (fun z ↦ z.im ^ (2 * n)) := by simp only [pow_mul']
+      (fun z : ℂ ↦ (z.im ^ n) ^ 2) = (fun z ↦ z.im ^ (2 * n)) := by simp [pow_mul']
       _ =O[l] fun z ↦ Real.exp z.re := hl.isBigO_im_pow_re _
-      _ =     fun z ↦ (Real.exp z.re) ^ 1 := by simp only [pow_one]
+      _ =     fun z ↦ (Real.exp z.re) ^ 1 := by simp
       _ =o[l] fun z ↦ (Real.exp z.re) ^ 2 :=
         (isLittleO_pow_pow_atTop_of_lt one_lt_two).comp_tendsto <|
           Real.tendsto_exp_atTop.comp hl.tendsto_re
@@ -107,7 +107,7 @@ theorem abs_im_pow_eventuallyLE_exp_re (hl : IsExpCmpFilter l) (n : ℕ) :
     (fun z : ℂ => |z.im| ^ n) ≤ᶠ[l] fun z => Real.exp z.re := by
   simpa using! (hl.isLittleO_im_pow_exp_re n).bound zero_lt_one
 
-/-- If `l : Filter ℂ` is an "exponential comparison filter", then $\log |z| =o(ℜ z)$ along `l`.
+/-- If `l : Filter ℂ` is an "exponential comparison filter", then $`\log |z| =o(ℜ z)` along `l`.
 This is the main lemma in the proof of `Complex.IsExpCmpFilter.isLittleO_cpow_exp` below.
 -/
 theorem isLittleO_log_norm_re (hl : IsExpCmpFilter l) : (fun z => Real.log ‖z‖) =o[l] re :=

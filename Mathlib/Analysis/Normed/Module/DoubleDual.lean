@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Analysis.Normed.Module.WeakDual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The double dual of a normed space
 

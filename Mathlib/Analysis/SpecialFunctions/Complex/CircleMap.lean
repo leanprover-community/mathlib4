@@ -14,11 +14,11 @@ import Mathlib.Analysis.Calculus.Deriv.Linear
 /-!
 # circleMap
 
-This file defines the circle map $θ ↦ c + R e^{θi}$, a parametrization of a circle.
+This file defines the circle map $`θ ↦ c + R e^{θi}`, a parametrization of a circle.
 
 ## Main definitions
 
-* `circleMap c R`: the exponential map $θ ↦ c + R e^{θi}$.
+* `circleMap c R`: the exponential map $`θ ↦ c + R e^{θi}`.
 
 ## Tags
 -/
@@ -30,7 +30,7 @@ open Complex Function Metric Real Set Filter
 
 open scoped ComplexConjugate Pointwise
 
-/-- The exponential map $θ ↦ c + R e^{θi}$. The range of this map is the circle in `ℂ` with center
+/-- The exponential map $`θ ↦ c + R e^{θi}`. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/
 def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
 

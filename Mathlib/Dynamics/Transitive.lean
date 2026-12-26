@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Dynamics.Minimal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topologically transitive monoid actions
 

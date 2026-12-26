@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Data.Finsupp.SMulWithZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid algebras
 

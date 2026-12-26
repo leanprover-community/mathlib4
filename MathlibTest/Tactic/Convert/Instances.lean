@@ -3,6 +3,9 @@ module
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
 public import Mathlib.Tactic.Convert
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 
 /-! `convert` should not pop up goals about instances. -/

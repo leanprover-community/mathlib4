@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie brackets of vector fields on manifolds
 
@@ -317,7 +314,7 @@ protected theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField
 protected theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField_of_insert
     (hV : V₁ =ᶠ[𝓝[insert x s] x] V) (hW : W₁ =ᶠ[𝓝[insert x s] x] W) :
     mlieBracketWithin I V₁ W₁ s x = mlieBracketWithin I V W s x := by
-  apply mem_of_mem_nhdsWithin (mem_insert x s)
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s)
     (hV.mlieBracketWithin_vectorField' hW (subset_insert x s))
 
 theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField_eq_nhds

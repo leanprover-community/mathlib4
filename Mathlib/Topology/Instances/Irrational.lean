@@ -11,9 +11,6 @@ import Mathlib.Data.Rat.Encodable
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Separation.GDelta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology of irrational numbers
 
@@ -48,7 +45,7 @@ protected theorem IsGδ.setOfPred_irrational : IsGδ { x | Irrational x } :=
 theorem dense_irrational : Dense { x : ℝ | Irrational x } := by
   refine Real.isTopologicalBasis_Ioo_rat.dense_iff.2 ?_
   simp only [mem_iUnion, mem_singleton_iff, exists_prop, forall_exists_index, and_imp]
-  rintro _ a b hlt rfl _
+  rintro - a b hlt rfl -
   rw [inter_comm]
   exact exists_irrational_btwn (Rat.cast_lt.2 hlt)
 

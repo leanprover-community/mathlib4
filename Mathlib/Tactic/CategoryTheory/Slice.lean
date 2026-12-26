@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Category.Basic  -- shake: keep (tactic output dependency)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `slice` tactic
 

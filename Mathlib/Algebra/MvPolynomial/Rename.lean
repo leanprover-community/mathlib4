@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Eval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Renaming variables of polynomials
 
@@ -55,9 +52,8 @@ section Rename
 def rename (f : σ → τ) : MvPolynomial σ R →ₐ[R] MvPolynomial τ R :=
   AddMonoidAlgebra.mapDomainAlgHom _ _ (mapDomain.addMonoidHom f)
 
-set_option backward.isDefEq.respectTransparency.types false in
-theorem rename_C (f : σ → τ) (r : R) : rename f (C r) = C r := by
-  unfold rename C monomial MvPolynomial; simp
+theorem rename_C (f : σ → τ) (r : R) : rename f (C r) = C r :=
+  (rename f).commutes r
 
 @[simp]
 theorem rename_X (f : σ → τ) (i : σ) : rename f (X i : MvPolynomial σ R) = X (f i) := by

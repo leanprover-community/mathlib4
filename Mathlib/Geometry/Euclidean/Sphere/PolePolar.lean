@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.Geometry.Euclidean.Sphere.OrthRadius
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Poles and polars
 

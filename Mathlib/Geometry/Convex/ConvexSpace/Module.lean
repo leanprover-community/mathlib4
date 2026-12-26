@@ -13,9 +13,6 @@ public import Mathlib.Tactic.NormNum.Basic
 
 import Mathlib.LinearAlgebra.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modules are convex spaces
 
@@ -197,7 +194,7 @@ instance _root_.SMulCommClass.toIsConvexCombComm : IsConvexCombComm R S M where
   iConvexComb_comm' f g := by
     simp only [iConvexComb_eq_sum, Finsupp.sum, Finset.smul_sum]
     rw [Finset.sum_comm]
-    simp only [smul_comm]
+    simp [smul_comm]
 
 end IsConvexCombComm
 

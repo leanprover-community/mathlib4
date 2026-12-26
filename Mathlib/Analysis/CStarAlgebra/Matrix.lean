@@ -30,7 +30,7 @@ This transports the operator norm on `EuclideanSpace 𝕜 n →L[𝕜] Euclidean
 * `Matrix.l2_opNorm_le_frobenius_norm`, `Matrix.frobenius_norm_le_sqrt_min_card_mul_l2_opNorm`:
   comparison with the Frobenius norm.
 * `Matrix.l2_opNorm_le_sqrt_card_mul_linfty_opNorm`,
-  `Matrix.linfty_opNorm_le_sqrt_card_mul_l2_opNorm`: comparison with the $L^\infty$ operator norm.
+  `Matrix.linfty_opNorm_le_sqrt_card_mul_l2_opNorm`: comparison with the $`L^\infty` operator norm.
 
 ## Implementation notes
 
@@ -61,7 +61,7 @@ theorem entry_norm_bound_of_unitary {U : Matrix n n 𝕜} (hU : U ∈ Matrix.uni
       apply sq_nonneg
     · rw [Multiset.mem_map]
       use j
-      simp only [Finset.mem_univ_val, and_self_iff]
+      simp
   -- The L2 norm of a row is a diagonal entry of U * Uᴴ
   have diag_eq_norm_sum : (U * Uᴴ) i i = (∑ x : n, ‖U i x‖ ^ 2 : ℝ) := by
     simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, ← starRingEnd_apply, RCLike.mul_conj]
@@ -74,7 +74,7 @@ theorem entry_norm_bound_of_unitary {U : Matrix n n 𝕜} (hU : U ∈ Matrix.uni
   -- Since U is unitary, the diagonal entries of U * Uᴴ are all 1
   have mul_eq_one : U * Uᴴ = 1 := Unitary.mul_star_self_of_mem hU
   have diag_eq_one : RCLike.re ((U * Uᴴ) i i) = 1 := by
-    simp only [mul_eq_one, Matrix.one_apply_eq, RCLike.one_re]
+    simp [mul_eq_one, Matrix.one_apply_eq, RCLike.one_re]
   -- Putting it all together
   rw [← sq_le_one_iff₀ (norm_nonneg (U i j)), ← diag_eq_one, re_diag_eq_norm_sum]
   exact norm_sum
@@ -285,6 +285,11 @@ def instL2OpNormedSpace : NormedSpace 𝕜 (Matrix m n 𝕜) where
 
 scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instL2OpNormedSpace
 
+lemma instL2OpProperSpace : ProperSpace (Matrix m n 𝕜) :=
+  FiniteDimensional.proper 𝕜 _
+
+scoped[Matrix.Norms.L2Operator] attribute [instance] Matrix.instL2OpProperSpace
+
 /-- The normed ring structure on `Matrix n n 𝕜` arising from the operator norm given by the
 identification with (continuous) linear endomorphisms of `EuclideanSpace 𝕜 n`. -/
 @[instance_reducible]
@@ -332,17 +337,17 @@ namespace Matrix
 
 variable [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- The elementwise norm never exceeds the $\ell^2$ operator norm. -/
+/-- The elementwise norm never exceeds the $`\ell^2` operator norm. -/
 lemma nnNorm_le_l2_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Elementwise in ‖A‖₊) ≤ (open scoped Norms.L2Operator in ‖A‖₊) :=
   nnNorm_le_iff.2 <| nnNorm_apply_le_l2_opNNNorm A
 
-/-- The elementwise norm never exceeds the $\ell^2$ operator norm. -/
+/-- The elementwise norm never exceeds the $`\ell^2` operator norm. -/
 lemma norm_le_l2_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Elementwise in ‖A‖) ≤ (open scoped Norms.L2Operator in ‖A‖) :=
   nnNorm_le_l2_opNNNorm A
 
-/-- The $\ell^2$ operator norm never exceeds the Frobenius norm. -/
+/-- The $`\ell^2` operator norm never exceeds the Frobenius norm. -/
 lemma l2_opNNNorm_le_frobenius_nnNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖₊) ≤ (open scoped Norms.Frobenius in ‖A‖₊) := by
   refine ContinuousLinearMap.opNNNorm_le_bound _ _ fun x => ?_
@@ -351,24 +356,24 @@ lemma l2_opNNNorm_le_frobenius_nnNorm (A : Matrix m n 𝕜) :
     ← frobenius_nnNorm_replicateCol (ι := Fin 1)]
   exact frobenius_nnNorm_mul A (replicateCol (Fin 1) x)
 
-/-- The $\ell^2$ operator norm never exceeds the Frobenius norm. -/
+/-- The $`\ell^2` operator norm never exceeds the Frobenius norm. -/
 lemma l2_opNorm_le_frobenius_norm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖) ≤ (open scoped Norms.Frobenius in ‖A‖) :=
   l2_opNNNorm_le_frobenius_nnNorm A
 
-/-- The $\ell^2$ operator norm is bounded by a multiple of the elementwise norm. -/
+/-- The $`\ell^2` operator norm is bounded by a multiple of the elementwise norm. -/
 lemma l2_opNNNorm_le_sqrt_card_mul_nnNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖₊) ≤
       .sqrt (Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖₊) :=
   (l2_opNNNorm_le_frobenius_nnNorm A).trans (frobenius_nnNorm_le_sqrt_card_mul_nnNorm A)
 
-/-- The $\ell^2$ operator norm is bounded by a multiple of the elementwise norm. -/
+/-- The $`\ell^2` operator norm is bounded by a multiple of the elementwise norm. -/
 lemma l2_opNorm_le_sqrt_card_mul_norm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖) ≤
       √(Fintype.card m * Fintype.card n) * (open scoped Norms.Elementwise in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (l2_opNNNorm_le_sqrt_card_mul_nnNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖₊) ≤
       .sqrt (Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖₊) := by
@@ -377,26 +382,26 @@ lemma frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm (A : Matrix m n 𝕜) 
   simpa [PiLp.nnNorm_eq_of_L2, NNReal.sqrt_le_iff_le_sq] using
     A.l2_opNNNorm_mulVec (PiLp.single 2 j 1)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma frobenius_norm_le_sqrt_card_right_mul_l2_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖) ≤
       √(Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖₊) ≤
       .sqrt (Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖₊) := by
   classical
   simpa [l2_opNNNorm_conjTranspose] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm Aᴴ
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma frobenius_norm_le_sqrt_card_left_mul_l2_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Frobenius in ‖A‖) ≤
       √(Fintype.card m) * (open scoped Norms.L2Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A)
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm.
 
 TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
 lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
@@ -406,7 +411,7 @@ lemma frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
   · simpa [h] using frobenius_nnNorm_le_sqrt_card_left_mul_l2_opNNNorm A
   · simpa [h] using frobenius_nnNorm_le_sqrt_card_right_mul_l2_opNNNorm A
 
-/-- The Frobenius norm is bounded by a multiple of the $\ell^2$ operator norm.
+/-- The Frobenius norm is bounded by a multiple of the $`\ell^2` operator norm.
 
 TODO: strengthen from `min (Fintype.card m) (Fintype.card n)` to `A.rank`. -/
 lemma frobenius_norm_le_sqrt_min_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
@@ -415,19 +420,19 @@ lemma frobenius_norm_le_sqrt_min_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
   simpa [← Real.sqrt_monotone.map_min] using
     NNReal.coe_le_coe.mpr (frobenius_nnNorm_le_sqrt_min_card_mul_l2_opNNNorm A)
 
-/-- The $\ell^2$ operator norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+/-- The $`\ell^2` operator norm is bounded by a multiple of the $`L_\infty` operator norm. -/
 lemma l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖₊) ≤
       .sqrt (Fintype.card m) * (open scoped Norms.Operator in ‖A‖₊) :=
   (l2_opNNNorm_le_frobenius_nnNorm A).trans (frobenius_nnNorm_le_sqrt_card_mul_linfty_opNNNorm A)
 
-/-- The $\ell^2$ operator norm is bounded by a multiple of the $L_\infty$ operator norm. -/
+/-- The $`\ell^2` operator norm is bounded by a multiple of the $`L_\infty` operator norm. -/
 lemma l2_opNorm_le_sqrt_card_mul_linfty_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.L2Operator in ‖A‖) ≤
       √(Fintype.card m) * (open scoped Norms.Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (l2_opNNNorm_le_sqrt_card_mul_linfty_opNNNorm A)
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Operator in ‖A‖₊) ≤
       .sqrt (Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖₊) := by
@@ -439,10 +444,34 @@ lemma linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm (A : Matrix m n 𝕜) :
   · gcongr
     simpa [l2_opNNNorm_conjTranspose] using Aᴴ.l2_opNNNorm_mulVec (PiLp.single 2 i 1)
 
-/-- The $L_\infty$ operator norm is bounded by a multiple of the $\ell^2$ operator norm. -/
+/-- The $`L_\infty` operator norm is bounded by a multiple of the $`\ell^2` operator norm. -/
 lemma linfty_opNorm_le_sqrt_card_mul_l2_opNorm (A : Matrix m n 𝕜) :
     (open scoped Norms.Operator in ‖A‖) ≤
       √(Fintype.card n) * (open scoped Norms.L2Operator in ‖A‖) := by
   simpa using NNReal.coe_le_coe.mpr (linfty_opNNNorm_le_sqrt_card_mul_l2_opNNNorm A)
 
 end Matrix
+
+section Compact
+
+namespace Matrix
+
+variable [RCLike 𝕜] [Fintype n] [DecidableEq n]
+
+/-- The unitary group of `n × n` matrices over `ℝ` or `ℂ` is compact.
+See `Matrix.isCompact_unitary_of_cstarAlgebra` for matrices over a proper C⋆-algebra. -/
+protected lemma isCompact_unitary : IsCompact (unitary (Matrix n n 𝕜) : Set (Matrix n n 𝕜)) :=
+  open scoped Norms.L2Operator in isCompact_unitary
+
+instance : CompactSpace (unitary (Matrix n n 𝕜)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary
+
+lemma isCompact_specialUnitaryGroup : IsCompact (specialUnitaryGroup n 𝕜 : Set (Matrix n n 𝕜)) :=
+  Matrix.isCompact_unitary.inter_right (isClosed_singleton.preimage continuous_id.matrix_det)
+
+instance : CompactSpace (specialUnitaryGroup n 𝕜) :=
+  isCompact_iff_compactSpace.mp isCompact_specialUnitaryGroup
+
+end Matrix
+
+end Compact

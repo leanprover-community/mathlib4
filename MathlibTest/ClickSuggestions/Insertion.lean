@@ -3,6 +3,9 @@ module
 public import Mathlib.Tactic.Common
 public meta import Lean.Elab.Frontend
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 We test the logic that `#click_suggestions` uses to insert its suggestions into the source file.
 To do this, we take command as a `String`, parse it and elaborate it,

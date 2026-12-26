@@ -38,7 +38,7 @@ general, the constructions of fiber bundles we will make will be of this form.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Bundle_(mathematics)
+* {url}`https://en.wikipedia.org/wiki/Bundle_(mathematics)`
 -/
 
 @[expose] public section
@@ -93,9 +93,9 @@ theorem TotalSpace.exists {p : TotalSpace F E → Prop} : (∃ x, p x) ↔ ∃ b
 @[simp]
 theorem TotalSpace.range_mk (b : B) : range ((↑) : E b → TotalSpace F E) = π F E ⁻¹' {b} := by
   apply Subset.antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     rfl
-  · rintro ⟨_, x⟩ rfl
+  · rintro ⟨-, x⟩ rfl
     exact ⟨x, rfl⟩
 
 /-- Notation for the direct sum of two bundles over the same base. -/

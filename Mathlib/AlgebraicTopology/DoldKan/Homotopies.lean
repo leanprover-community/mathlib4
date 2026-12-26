@@ -27,7 +27,7 @@ In `PInfty.lean`, this endomorphism `PInfty` shall be obtained by
 passing to the limit idempotent endomorphisms `P q` for all `(q : ℕ)`.
 These endomorphisms `P q` are defined by induction. The idea is to
 start from the identity endomorphism `P 0` of `K[X]` and to ensure by
-induction that the `q` higher face maps (except $d_0$) vanish on the
+induction that the `q` higher face maps (except $`d_0`) vanish on the
 image of `P q`. Then, in a certain degree `n`, the image of `P q` for
 a big enough `q` will be contained in the normalized subcomplex. This
 construction is done in `Projections.lean`.
@@ -52,8 +52,8 @@ compatible with the application of additive functors (see `map_Hσ`).
 
 ## References
 
-* [Albrecht Dold, _Homology of Symmetric Products and Other Functors of Complexes_][dold1958]
-* [Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_][goerss-jardine-2009]
+* {cite "dold1958"}[A. Dold, _Homology of Symmetric Products and Other Functors of Complexes_]
+* {cite "goerss-jardine-2009"}[P. G. Goerss, J. F. Jardine, _Simplicial Homotopy Theory_]
 -/
 
 @[expose] public section
@@ -119,7 +119,7 @@ theorem hσ'_eq' {q n a : ℕ} (ha : n = a + q) :
       (-1 : ℤ) ^ a • X.σ ⟨a, Nat.lt_succ_iff.mpr (Nat.le.intro (Eq.symm ha))⟩ := by
   rw [hσ'_eq ha rfl, eqToHom_refl, comp_id]
 
-/-- The null homotopic map $(hσ q) ∘ d + d ∘ (hσ q)$ -/
+/-- The null homotopic map `(hσ q) ∘ d + d ∘ (hσ q)` -/
 def Hσ (q : ℕ) : K[X] ⟶ K[X] :=
   nullHomotopicMap' (hσ' q)
 
@@ -131,7 +131,7 @@ def homotopyHσToZero (q : ℕ) : Homotopy (Hσ q : K[X] ⟶ K[X]) 0 :=
 theorem Hσ_eq_zero (q : ℕ) : (Hσ q : K[X] ⟶ K[X]).f 0 = 0 := by
   unfold Hσ
   rw [nullHomotopicMap'_f_of_not_rel_left (c_mk 1 0 rfl) cs_down_0_not_rel_left]
-  rcases q with (_ | q)
+  rcases q with (- | q)
   · rw [hσ'_eq (show 0 = 0 + 0 by rfl) (c_mk 1 0 rfl)]
     suffices X.σ 0 ≫ X.δ 0 + -X.σ 0 ≫ X.δ 1 = 0 by simpa
     rw [← Fin.succ_zero_eq_one, δ_comp_σ_succ, δ_comp_σ_self' X (Fin.castSucc_zero.symm)]
@@ -156,7 +156,7 @@ def natTransHσ (q : ℕ) : alternatingFaceMapComplex C ⟶ alternatingFaceMapCo
     rw [nullHomotopicMap'_comp, comp_nullHomotopicMap']
     congr
     ext n m hnm
-    simp only [alternatingFaceMapComplex_map_f, hσ'_naturality]
+    simp [hσ'_naturality]
 
 /-- The maps `hσ' q n m hnm` are compatible with the application of additive functors. -/
 theorem map_hσ' {D : Type*} [Category* D] [Preadditive D] (G : C ⥤ D) [G.Additive]
@@ -165,7 +165,7 @@ theorem map_hσ' {D : Type*} [Category* D] [Preadditive D] (G : C ⥤ D) [G.Addi
       G.map (hσ' q n m hnm : K[X].X n ⟶ _) := by
   unfold hσ' hσ
   split_ifs
-  · simp only [Functor.map_zero, zero_comp]
+  · simp
   · simp only [eqToHom_map, Functor.map_comp, Functor.map_zsmul]
     rfl
 

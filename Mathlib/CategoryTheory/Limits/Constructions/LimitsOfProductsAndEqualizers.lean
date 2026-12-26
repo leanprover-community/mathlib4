@@ -14,9 +14,6 @@ public import Mathlib.Data.Fintype.Sigma
 
 import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing limits from products and equalizers.
 
@@ -335,7 +332,7 @@ def buildColimit
         dsimp
         have reassoced (f : (p : J × J) × (p.fst ⟶ p.snd)) {W : C} {h : _ ⟶ W} :
           c₁.ι.app ⟨f⟩ ≫ s ≫ h = F.map f.snd ≫ c₂.ι.app ⟨f.fst.snd⟩ ≫ h := by
-            simp only [← Category.assoc, eq_whisker (hs f)]
+            simp [← Category.assoc, eq_whisker (hs f)]
         rw [Category.comp_id, ← reassoced ⟨⟨_, _⟩, f⟩, i.condition, ← Category.assoc, ht] }
 
 variable

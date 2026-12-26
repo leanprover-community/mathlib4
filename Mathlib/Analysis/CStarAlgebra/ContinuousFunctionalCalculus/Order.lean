@@ -9,14 +9,8 @@ public import Mathlib.Algebra.Order.Star.Unitization
 public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
-import Mathlib.Analysis.CStarAlgebra.Unitization
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
-import Mathlib.Topology.ContinuousMap.ContinuousSqrt
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Facts about star-ordered rings that depend on the continuous functional calculus
 
@@ -190,7 +184,7 @@ lemma norm_or_neg_norm_mem_spectrum [Nontrivial A] (a : A)
     (ha : IsSelfAdjoint a := by cfc_tac) : ‖a‖ ∈ spectrum ℝ a ∨ -‖a‖ ∈ spectrum ℝ a := by
   have ha' : SpectrumRestricts a Complex.reCLM := ha.spectrumRestricts
   rw [← ha.toReal_spectralRadius_eq_norm]
-  exact Real.spectralRadius_mem_spectrum_or (ha'.image ▸ (spectrum.nonempty a).image _)
+  exact Real.spectralRadius_mem_spectrum_or (ha'.image ▸ (Complex.nonempty_spectrum a).image _)
 
 variable [PartialOrder A] [StarOrderedRing A]
 
@@ -199,7 +193,7 @@ lemma nnNorm_mem_spectrum_of_nonneg [Nontrivial A] (a : A) (ha : 0 ≤ a := by c
   have : IsSelfAdjoint a := .of_nonneg ha
   convert NNReal.spectralRadius_mem_spectrum (a := a) ?_ (.nnreal_of_nonneg ha)
   · simp [this.spectrumRestricts.spectralRadius_eq, this.spectralRadius_eq_nnNorm]
-  · exact this.spectrumRestricts.image ▸ (spectrum.nonempty a).image _
+  · exact this.spectrumRestricts.image ▸ (Complex.nonempty_spectrum a).image _
 
 @[deprecated (since := "2026-10-31")]
 alias nnnorm_mem_spectrum_of_nonneg := nnNorm_mem_spectrum_of_nonneg
@@ -350,7 +344,7 @@ lemma le_iff_norm_sqrt_mul_rpow (a b : A) (ha : 0 ≤ a := by cfc_tac)
         simp
         simp [CFC.rpow_zero (b : A)]
       _ = sqrt ↑b * (↑b ^ (-(1 / 2) : ℝ) * a * ↑b ^ (-(1 / 2) : ℝ)) * sqrt ↑b := by
-        simp only [mul_assoc]
+        simp [mul_assoc]
       _ ≤ b := conjugate_le_conjugate_of_nonneg h (sqrt_nonneg _) |>.trans <| by
         simp [CFC.sqrt_mul_sqrt_self (b : A)]
 

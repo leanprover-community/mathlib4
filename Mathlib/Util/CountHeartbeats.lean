@@ -9,9 +9,6 @@ public meta import Lean.Meta.Tactic.TryThis
 public meta import Lean.Util.Heartbeats
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting heartbeats
 
@@ -128,6 +125,7 @@ other contributors will find that their (likely unrelated) changes
 have pushed the declaration over the limit.
 `count_heartbeats in` will automatically suggest a `set_option maxHeartbeats` via "Try this:"
 using the least number of the form `2^k * 200000` that suffices.
+No suggestion is made under `set_option maxHeartbeats 0`, which means there is no limit.
 
 Note that the internal heartbeat counter accessible via `IO.getNumHeartbeats`
 has granularity 1000 times finer than the limits set by `set_option maxHeartbeats`.
@@ -149,7 +147,10 @@ elab "#count_heartbeats " approx:(&"approximately ")? "in" ppLine cmd:command : 
     let elapsed := (finish - start) / 1000
     let roundElapsed := roundDownIf elapsed approx.isSome
     let max := (← Command.liftCoreM getMaxHeartbeats) / 1000
-    if elapsed < max then
+    if max == 0 then
+      -- `maxHeartbeats 0` means there is no limit, so there is nothing to suggest raising.
+      logInfo m!"Used {roundElapsed} heartbeats; there is no maximum since `maxHeartbeats` is 0."
+    else if elapsed < max then
       logInfo
         m!"Used {roundElapsed} heartbeats, which is less than the current maximum of {max}."
     else
