@@ -309,6 +309,8 @@ public def subsetDotNotationLinter : Batteries.Linter where
 
 /-! ## Lemma translation -/
 
+namespace ToSetNotation
+
 @[inherit_doc GuessName.GuessNameData.nameDict]
 def nameDict : Std.HashMap String (List String) := .ofList [
   ("le", ["Subset"]),
@@ -323,13 +325,27 @@ def nameDict : Std.HashMap String (List String) := .ofList [
   ("iSup", ["IUnion"]),
 ]
 
+/-- Environment extension for storing the argument names specified with `to_set_notation_args`. -/
+initialize argsExt : SimpleScopedEnvExtension NameSet NameSet ←
+  registerSimpleScopedEnvExtension {
+    addEntry _ names := names
+    initial := {}
+  }
+
+/-- `to_set_notation_args` takes a space-separated list of identifiers as input. After this command
+is used, the `to_set_notation` attribute will add `UsesSetNotationForOrder` typeclass assumptions
+only for arguments in this list until the current section is closed. Note that when
+`to_set_notation_args` is used multiple times, only the last use is taken into account. -/
+elab "to_set_notation_args" names:ident+ : command =>
+  modifyEnv (argsExt.addLocalEntry · <| .ofArray <| names.map (·.getId))
+
 /--
 Generate a variant of a theorem by restricting the order on the specified types to those
 that are tagged `@[use_set_notation_for_order]`.
 
-Explicitly, `to_set_notation` inserts a `[UsesSetNotationForOrder α]` type class
-assumption for each type `α`.
-TODO: it would be nice to be able to restrict which types get the assumption.
+By default, `to_set_notation` inserts a `[UsesSetNotationForOrder α]` type class
+assumption for each type `α`. The `to_set_notation_args` command can be used for restricting this
+behavior to some subset of the type arguments.
 
 This is used to automatically generate theorems like `subset_trans` from `le_trans`.
 The theorem name is automatically translated.
@@ -347,18 +363,22 @@ initialize
         (docstringPrefix? := s!"Set notation form of `{src}`") (hoverInfo := true)
         fun value levels => do
         forallTelescope (← inferType value) fun xs _ ↦ do
+          let argsToProcess := argsExt.getState (← getEnv)
           let mut value := mkAppN value xs
           for x in xs.reverse do
-            if let .sort (.succ u) ← inferType x then
-              -- If `x` is a type,
-              -- create a constant lambda expression for the proof that now assumes `cls`.
-              let cls := .app (.const ``UsesSetNotationForOrder [u]) x
-              let ident ← withFreshMacroScope <| MonadQuotation.addMacroScope `inst
-              value := .lam ident cls value .instImplicit
+            if argsToProcess.isEmpty || argsToProcess.contains (← x.fvarId!.getUserName) then
+              if let .sort (.succ u) ← inferType x then
+                -- If `x` is a type,
+                -- create a constant lambda expression for the proof that now assumes `cls`.
+                let cls := .app (.const ``UsesSetNotationForOrder [u]) x
+                let ident ← withFreshMacroScope <| MonadQuotation.addMacroScope `inst
+                value := .lam ident cls value .instImplicit
             value ← mkLambdaFVars #[x] value
           return (value, levels)
       liftCommandElabM <| Elab.Command.elabCommand (← `(command|
         attribute [nolint unusedArguments] $(mkCIdent tgt)))
   }
+
+end ToSetNotation
 
 end Mathlib.Meta.SetNotationForOrder
