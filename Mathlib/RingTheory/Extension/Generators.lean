@@ -369,7 +369,7 @@ lemma finiteType {α : Type*} [Finite α] (P : Generators R S α) : FiniteType R
 lemma _root_.Algebra.FiniteType.iff_exists_generators :
     FiniteType R S ↔ ∃ (n : ℕ), Nonempty (Generators R S (Fin n)) := by
   refine ⟨fun h ↦ ?_, fun ⟨n, ⟨P⟩⟩ ↦ P.finiteType⟩
-  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp h
+  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial_fin.mp h
   exact ⟨n, ⟨.ofSurjective (fun i ↦ f (X i)) <| by rwa [aeval_unique f] at hf⟩⟩
 
 end Construction

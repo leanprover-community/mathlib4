@@ -47,7 +47,7 @@ theorem num_smul_one_lt_den_smul_add {u v : ℚ} {x y : M}
     refine (mul_smul_one_lt_iff (mul_pos u.den_pos v.den_pos)).mp ?_
     rwa [Nat.cast_mul, ← mul_assoc, mul_comm _ ((u + v).den : ℤ), ← smul_eq_mul ((u + v).den : ℤ),
       smul_assoc]
-  rw [Rat.add_num_den', mul_comm, ← smul_smul]
+  rw [Rat.add_num_mul_den_mul_den, mul_comm, ← smul_smul]
   rw [smul_lt_smul_iff_of_pos_left (by simpa using (u + v).den_pos)]
   rw [add_smul, smul_add]
   exact add_lt_add hu' ((mul_smul_one_lt_iff u.den_pos).mpr hv)

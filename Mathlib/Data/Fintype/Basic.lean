@@ -98,13 +98,21 @@ theorem Fin.univ_succAbove (n : ℕ) (p : Fin (n + 1)) :
     Finset.univ.image l.get = l.toFinset := by
   simp [univ_image_def]
 
-@[simp] theorem Fin.univ_image_getElem' [DecidableEq β] (l : List α) (f : α → β) :
+@[simp] theorem Fin.univ_image_getElem [DecidableEq α] (l : List α) :
+    Finset.univ.image (fun i : Fin l.length => l[(i : Nat)]) = l.toFinset := by
+  simp only [univ_image_def, List.ofFn_getElem]
+
+@[simp] theorem Fin.univ_image_apply_getElem [DecidableEq β] (l : List α) (f : α → β) :
     Finset.univ.image (fun i : Fin l.length => f l[(i : Nat)]) = (l.map f).toFinset := by
   simp only [univ_image_def, List.ofFn_getElem_eq_map]
 
-theorem Fin.univ_image_get' [DecidableEq β] (l : List α) (f : α → β) :
+@[deprecated (since := "2026-12-26")] alias Fin.univ_image_getElem' := Fin.univ_image_apply_getElem
+
+theorem Fin.univ_image_apply_get [DecidableEq β] (l : List α) (f : α → β) :
     Finset.univ.image (f <| l.get ·) = (l.map f).toFinset := by
   simp
+
+@[deprecated (since := "2026-12-26")] alias Fin.univ_image_get' := Fin.univ_image_apply_get
 
 lemma Fin.eq_iff_eq_zero_iff (a b : Fin 2) : a = b ↔ (a = 0 ↔ b = 0) :=
   ⟨by rintro rfl; rfl, fin_two_eq_of_eq_zero_iff⟩

@@ -54,7 +54,7 @@ variable {R A B}
 /-- A finitely presented algebra is of finite type. -/
 instance of_finitePresentation [FinitePresentation R A] : FiniteType R A := by
   obtain ⟨n, f, hf⟩ := FinitePresentation.out (R := R) (A := A)
-  apply FiniteType.iff_quotient_mvPolynomial''.2
+  apply FiniteType.iff_quotient_mvPolynomial_fin.2
   exact ⟨n, f, hf.1⟩
 
 end FiniteType
@@ -67,7 +67,7 @@ variable {R A B}
 presented. -/
 theorem of_finiteType [IsNoetherianRing R] : FiniteType R A ↔ FinitePresentation R A := by
   refine ⟨fun h => ?_, fun hfp => Algebra.FiniteType.of_finitePresentation⟩
-  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 h
+  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial_fin.1 h
   refine ⟨n, f, hf, ?_⟩
   exact (inferInstance : IsNoetherianRing (MvPolynomial (Fin n) R)).noetherian
     f.ker
@@ -136,7 +136,7 @@ theorem iff :
 
 /-- An algebra is finitely presented if and only if it is a quotient of a polynomial ring whose
 variables are indexed by a fintype by a finitely generated ideal. -/
-theorem iff_quotient_mvPolynomial' :
+theorem iff_quotient_mvPolynomial_fintype :
     FinitePresentation R A ↔
       ∃ (ι : Type*) (_ : Fintype ι) (f : MvPolynomial ι R →ₐ[R] A),
         Surjective f ∧ f.ker.FG := by
@@ -154,13 +154,16 @@ theorem iff_quotient_mvPolynomial' :
       equiv.symm.surjective
     simpa using! Submodule.fg_bot
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial' := Algebra.FinitePresentation.iff_quotient_mvPolynomial_fintype
+
 universe v in
 /-- If `A` is a finitely presented `R`-algebra, then `MvPolynomial (Fin n) A` is finitely presented
 as `R`-algebra. -/
 theorem mvPolynomial_of_finitePresentation [FinitePresentation R A] (ι : Type v) [Finite ι] :
     FinitePresentation R (MvPolynomial ι A) := by
   have hfp : FinitePresentation R A := inferInstance
-  rw [iff_quotient_mvPolynomial'] at hfp ⊢
+  rw [iff_quotient_mvPolynomial_fintype] at hfp ⊢
   -- Make universe level `v` explicit so it matches that of `ι`
   obtain ⟨(ι' : Type v), _, f, hf_surj, hf_ker⟩ := hfp
   let g := (MvPolynomial.mapAlgHom f).comp (MvPolynomial.sumAlgEquiv R ι ι').toAlgHom

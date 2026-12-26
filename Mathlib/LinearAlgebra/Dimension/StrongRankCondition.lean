@@ -107,7 +107,8 @@ then for any finite basis `b : Basis ι R M`,
 and any finite spanning set `w : Set M`,
 the cardinality of `ι` is bounded by the cardinality of `w`.
 -/
-theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
+private theorem Basis.card_le_card_of_span_eq_top {ι : Type*} [Fintype ι] (b : Basis ι R M)
+    {w : Set M} [Fintype w]
     (s : span R w = ⊤) : Fintype.card ι ≤ Fintype.card w := by
   -- We construct a surjective linear map `(w → R) →ₗ[R] (ι → R)`,
   -- by expressing a linear combination in `w` as a linear combination in `ι`.
@@ -122,13 +123,14 @@ theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M}
 Another auxiliary lemma for `Basis.le_span`, which does not require assuming the basis is finite,
 but still assumes we have a finite spanning set.
 -/
-theorem basis_le_span' {ι : Type*} (b : Basis ι R M) {w : Set M} [Fintype w] (s : span R w = ⊤) :
+private theorem Basis.mk_le_card_of_span_eq_top {ι : Type*} (b : Basis ι R M) {w : Set M}
+    [Fintype w] (s : span R w = ⊤) :
     #ι ≤ Fintype.card w := by
   have := basis_finite_of_finite_spans w.toFinite s b
   cases nonempty_fintype ι
   rw [Cardinal.mk_fintype ι]
   simp only [Nat.cast_le]
-  exact Basis.le_span'' b s
+  exact Basis.card_le_card_of_span_eq_top b s
 
 -- Note that if `R` satisfies the strong rank condition,
 -- this also follows from `linearIndependent_le_span` below.
@@ -139,7 +141,7 @@ theorem Module.Basis.le_span {J : Set M} (v : Basis ι R M) (hJ : span R J = ⊤
     #(range v) ≤ #J := by
   cases fintypeOrInfinite J
   · rw [← Cardinal.lift_le, Cardinal.mk_range_eq_of_injective v.injective, Cardinal.mk_fintype J]
-    convert Cardinal.lift_le.{v}.2 (basis_le_span' v hJ)
+    convert Cardinal.lift_le.{v}.2 (Basis.mk_le_card_of_span_eq_top v hJ)
     simp
   · let S : J → Set ι := fun j => ↑(v.repr j).support
     let S' : J → Set M := fun j => v '' S j
@@ -161,6 +163,16 @@ theorem Module.Basis.le_span {J : Set M} (v : Basis ι R M) (hJ : span R J = ⊤
     · exact fun j => (Cardinal.mk_lt_aleph0 _).le
     · simpa
 
+@[deprecated "Use `Module.Basis.le_span` instead." (since := "2026-12-26")]
+theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
+    (s : span R w = ⊤) : Fintype.card ι ≤ Fintype.card w := by
+  exact Basis.card_le_card_of_span_eq_top b s
+
+@[deprecated "Use `Module.Basis.le_span` instead." (since := "2026-12-26")]
+theorem basis_le_span' {ι : Type*} (b : Basis ι R M) {w : Set M} [Fintype w] (s : span R w = ⊤) :
+    #ι ≤ Fintype.card w := by
+  exact Basis.mk_le_card_of_span_eq_top b s
+
 end RankCondition
 
 section StrongRankCondition
@@ -171,7 +183,7 @@ open Submodule Finsupp
 
 -- An auxiliary lemma for `linearIndependent_le_span'`,
 -- with the additional assumption that the linearly independent family is finite.
-theorem linearIndependent_le_span_aux' {ι : Type*} [Fintype ι] (v : ι → M)
+private theorem linearIndependent_le_span_aux {ι : Type*} [Fintype ι] (v : ι → M)
     (i : LinearIndependent R v) (w : Set M) [Fintype w] (s : range v ≤ span R w) :
     Fintype.card ι ≤ Fintype.card w := by
   -- We construct an injective linear map `(ι → R) →ₗ[R] (w → R)`,
@@ -199,7 +211,7 @@ lemma LinearIndependent.finite_of_le_span_finite {ι : Type*} (v : ι → M) (i 
     let v' := fun x : (t : Set ι) => v x
     have i' : LinearIndependent R v' := i.comp _ Subtype.val_injective
     have s' : range v' ≤ span R w := (range_comp_subset_range _ _).trans s
-    simpa using linearIndependent_le_span_aux' v' i' w s'
+    simpa using linearIndependent_le_span_aux v' i' w s'
 
 /-- If `R` satisfies the strong rank condition,
 then for any linearly independent family `v : ι → M`
@@ -212,7 +224,13 @@ theorem linearIndependent_le_span' {ι : Type*} (v : ι → M) (i : LinearIndepe
   let := Fintype.ofFinite ι
   rw [Cardinal.mk_fintype]
   simp only [Nat.cast_le]
-  exact linearIndependent_le_span_aux' v i w s
+  exact linearIndependent_le_span_aux v i w s
+
+@[deprecated "Use `linearIndependent_le_span'` instead." (since := "2026-12-26")]
+theorem linearIndependent_le_span_aux' {ι : Type*} [Fintype ι] (v : ι → M)
+    (i : LinearIndependent R v) (w : Set M) [Fintype w] (s : range v ≤ span R w) :
+    Fintype.card ι ≤ Fintype.card w := by
+  exact linearIndependent_le_span_aux v i w s
 
 /-- If `R` satisfies the strong rank condition,
 then for any linearly independent family `v : ι → M`

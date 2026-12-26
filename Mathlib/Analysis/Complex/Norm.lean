@@ -45,7 +45,7 @@ theorem abs_re_le_norm (z : ℂ) : |z.re| ≤ ‖z‖ := by
 theorem re_le_norm (z : ℂ) : z.re ≤ ‖z‖ :=
   (abs_le.1 (abs_re_le_norm _)).2
 
-protected theorem norm_add_le' (z w : ℂ) : ‖z + w‖ ≤ ‖z‖ + ‖w‖ :=
+private theorem norm_add_le_aux (z w : ℂ) : ‖z + w‖ ≤ ‖z‖ + ‖w‖ :=
   (mul_self_le_mul_self_iff (Complex.norm_nonneg (z + w)) (add_nonneg (Complex.norm_nonneg z)
     (Complex.norm_nonneg w))).2 <| by
     rw [norm_mul_self_eq_normSq, add_mul_self_eq, norm_mul_self_eq_normSq, norm_mul_self_eq_normSq,
@@ -57,19 +57,23 @@ protected theorem norm_add_le' (z w : ℂ) : ‖z + w‖ ≤ ‖z‖ + ‖w‖ :
 protected theorem norm_eq_zero_iff {z : ℂ} : ‖z‖ = 0 ↔ z = 0 :=
   (Real.sqrt_eq_zero <| normSq_nonneg _).trans normSq_eq_zero
 
-protected theorem norm_map_zero' : ‖(0 : ℂ)‖ = 0 :=
+private theorem norm_zero_aux : ‖(0 : ℂ)‖ = 0 :=
   Complex.norm_eq_zero_iff.mpr rfl
 
-protected theorem norm_neg' (z : ℂ) : ‖-z‖ = ‖z‖ := by
+private theorem norm_neg_aux (z : ℂ) : ‖-z‖ = ‖z‖ := by
   rw [Complex.norm_def, norm_def, normSq_neg]
 
 instance instNormedAddCommGroup : NormedAddCommGroup ℂ :=
   AddGroupNorm.toNormedAddCommGroup
   { toFun := norm
-    map_zero' := Complex.norm_map_zero'
-    add_le' := Complex.norm_add_le'
-    neg' := Complex.norm_neg'
+    map_zero' := by exact norm_zero_aux
+    add_le' := by exact norm_add_le_aux
+    neg' := by exact norm_neg_aux
     eq_zero_of_map_eq_zero' := fun _ ↦ Complex.norm_eq_zero_iff.mp }
+
+@[deprecated (since := "2026-12-26")] protected alias norm_add_le' := _root_.norm_add_le
+@[deprecated (since := "2026-12-26")] protected alias norm_map_zero' := _root_.norm_zero
+@[deprecated (since := "2026-12-26")] protected alias norm_neg' := _root_.norm_neg
 
 @[simp 1100]
 protected theorem norm_mul (z w : ℂ) : ‖z * w‖ = ‖z‖ * ‖w‖ := by

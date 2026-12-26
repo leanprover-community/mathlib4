@@ -41,7 +41,7 @@ theorem hasFDerivAt_norm_rpow (x : E) {p : ℝ} (hp : 1 < p) :
         = (fun x : E ↦ ‖x‖ ^ p) := by simp [zero_lt_one.trans hp |>.ne']
       _ = (fun x : E ↦ ‖x‖ * ‖x‖ ^ (p - 1)) := by
           ext x
-          rw [← rpow_one_add' (norm_nonneg x) (by positivity)]
+          rw [← rpow_one_add_of_add_ne_zero (norm_nonneg x) (by positivity)]
           ring_nf
       _ =o[𝓝 0] (fun x : E ↦ ‖x‖ * 1) := by
         refine (isBigO_refl _ _).mul_isLittleO <| (isLittleO_const_iff <| by simp).mpr ?_
@@ -84,7 +84,8 @@ theorem norm_fderiv_norm_rpow_le {f : F → E} (hf : Differentiable ℝ f) {x : 
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc]
   grw [ContinuousLinearMap.opNorm_comp_le]
   apply le_of_eq
-  rw [innerSL_apply_norm, ← mul_assoc (_ ^ _), ← Real.rpow_add_one' (by positivity) (by linarith)]
+  rw [innerSL_apply_norm, ← mul_assoc (_ ^ _),
+    ← Real.rpow_add_one_of_add_ne_zero (by positivity) (by linarith)]
   ring_nf
 
 theorem norm_fderiv_norm_id_rpow (x : E) {p : ℝ} (hp : 1 < p) :
@@ -92,7 +93,7 @@ theorem norm_fderiv_norm_id_rpow (x : E) {p : ℝ} (hp : 1 < p) :
   rw [fderiv_norm_rpow x hp, norm_smul, norm_mul]
   simp_rw [norm_rpow_of_nonneg (norm_nonneg _), norm_norm, norm_eq_abs,
     abs_eq_self.mpr <| zero_le_one.trans hp.le, mul_assoc, innerSL_apply_norm]
-  rw [← Real.rpow_add_one' (by positivity) (by linarith)]
+  rw [← Real.rpow_add_one_of_add_ne_zero (by positivity) (by linarith)]
   ring_nf
 
 theorem nnNorm_fderiv_norm_rPow_le {f : F → E} (hf : Differentiable ℝ f)

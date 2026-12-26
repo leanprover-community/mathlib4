@@ -230,24 +230,30 @@ noncomputable instance instStructureDirectLimit : L.Structure (DirectLimit G f) 
   inferInstanceAs <| L.Structure (Quotient (DirectLimit.setoid G f))
 
 @[simp]
-theorem funMap_quotient_mk'_sigma_mk' {n : ℕ} {F : L.Functions n} {i : ι} {x : Fin n → G i} :
+theorem funMap_quotient_mk_sigma_mk {n : ℕ} {F : L.Functions n} {i : ι} {x : Fin n → G i} :
     funMap F (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) = ⟦.mk f i (funMap F x)⟧ := by
-  simp only [funMap_quotient_mk', Quotient.eq]
+  simp only [funMap_quotient_mk, Quotient.eq]
   obtain ⟨k, ik, jk⟩ :=
     directed_of (· ≤ ·) i (Classical.choose (Finite.bddAbove_range fun _ : Fin n => i))
   refine ⟨k, jk, ik, ?_⟩
   simp only [Embedding.map_fun, comp_unify]
   rfl
 
+@[deprecated (since := "2026-12-26")]
+alias funMap_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.funMap_quotient_mk_sigma_mk
+
 @[simp]
-theorem relMap_quotient_mk'_sigma_mk' {n : ℕ} {R : L.Relations n} {i : ι} {x : Fin n → G i} :
+theorem relMap_quotient_mk_sigma_mk {n : ℕ} {R : L.Relations n} {i : ι} {x : Fin n → G i} :
     RelMap R (fun a => (⟦.mk f i (x a)⟧ : DirectLimit G f)) = RelMap R x := by
-  rw [relMap_quotient_mk']
+  rw [relMap_quotient_mk]
   rw [relMap_equiv_unify G f R (fun a => .mk f i (x a)) i (fun _ ⟨_, hj⟩ => le_of_eq hj.symm)]
   rw [unify_sigma_mk_self]
 
+@[deprecated (since := "2026-12-26")]
+alias relMap_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.relMap_quotient_mk_sigma_mk
+
 set_option backward.isDefEq.respectTransparency false in
-theorem exists_quotient_mk'_sigma_mk'_eq {α : Type*} [Finite α] (x : α → DirectLimit G f) :
+theorem exists_quotient_mk_sigma_mk_eq {α : Type*} [Finite α] (x : α → DirectLimit G f) :
     ∃ (i : ι) (y : α → G i), x = fun a => ⟦.mk f i (y a)⟧ := by
   obtain ⟨i, hi⟩ := Finite.bddAbove_range fun a => (x a).out.1
   refine ⟨i, unify f (Quotient.out ∘ x) i hi, ?_⟩
@@ -261,6 +267,10 @@ theorem exists_quotient_mk'_sigma_mk'_eq {α : Type*} [Finite α] (x : α → Di
   · simp [DirectedSystem.map_self]
   exact ⟨a, rfl⟩
 
+@[deprecated (since := "2026-12-26")]
+alias exists_quotient_mk'_sigma_mk'_eq :=
+  FirstOrder.Language.DirectLimit.exists_quotient_mk_sigma_mk_eq
+
 variable (L ι)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -272,7 +282,7 @@ noncomputable def of (i : ι) : G i ↪[L] DirectLimit G f where
     obtain ⟨j, h1, _, h3⟩ := h
     exact (f i j h1).injective h3
   map_fun' F x := by
-    rw [← funMap_quotient_mk'_sigma_mk']
+    rw [← funMap_quotient_mk_sigma_mk]
     rfl
   map_rel' := by
     intro n R x
@@ -315,7 +325,7 @@ substructure in some component of the directed system. -/
 theorem exists_fg_substructure_in_Sigma (S : L.Substructure (DirectLimit G f)) (S_fg : S.FG) :
     ∃ i, ∃ T : L.Substructure (G i), T.map (of L ι G f i).toHom = S := by
   let ⟨A, A_closure⟩ := S_fg
-  let ⟨i, y, eq_y⟩ := exists_quotient_mk'_sigma_mk'_eq G _ (fun a : A ↦ a.val)
+  let ⟨i, y, eq_y⟩ := exists_quotient_mk_sigma_mk_eq G _ (fun a : A ↦ a.val)
   use i
   use Substructure.closure L (range y)
   rw [Substructure.map_closure]
@@ -344,24 +354,27 @@ noncomputable def lift (g : ∀ i, G i ↪[L] P) (Hg : ∀ i j hij x, g j (f i j
     rw [← Quotient.out_eq x, ← Quotient.out_eq y, Quotient.eq_iff_equiv, equiv_iff G f hx hy]
     exact (g i).injective xy
   map_fun' F x := by
-    obtain ⟨i, y, rfl⟩ := exists_quotient_mk'_sigma_mk'_eq G f x
+    obtain ⟨i, y, rfl⟩ := exists_quotient_mk_sigma_mk_eq G f x
     change _ = funMap F (Quotient.lift _ _ ∘ Quotient.mk _ ∘ Structure.Sigma.mk f i ∘ y)
-    rw [funMap_quotient_mk'_sigma_mk', ← Function.comp_assoc, Quotient.lift_comp_mk]
+    rw [funMap_quotient_mk_sigma_mk, ← Function.comp_assoc, Quotient.lift_comp_mk]
     simp only [Quotient.lift_mk, Embedding.map_fun]
     rfl
   map_rel' R x := by
-    obtain ⟨i, y, rfl⟩ := exists_quotient_mk'_sigma_mk'_eq G f x
+    obtain ⟨i, y, rfl⟩ := exists_quotient_mk_sigma_mk_eq G f x
     change RelMap R (Quotient.lift _ _ ∘ Quotient.mk _ ∘ Structure.Sigma.mk f i ∘ y) ↔ _
-    rw [relMap_quotient_mk'_sigma_mk' G f, ← (g i).map_rel R y, ← Function.comp_assoc,
+    rw [relMap_quotient_mk_sigma_mk G f, ← (g i).map_rel R y, ← Function.comp_assoc,
       Quotient.lift_comp_mk]
     rfl
 
 variable (g : ∀ i, G i ↪[L] P) (Hg : ∀ i j hij x, g j (f i j hij x) = g i x)
 
 @[simp]
-theorem lift_quotient_mk'_sigma_mk' {i} (x : G i) : lift L ι G f g Hg ⟦.mk f i x⟧ = (g i) x := by
+theorem lift_quotient_mk_sigma_mk {i} (x : G i) : lift L ι G f g Hg ⟦.mk f i x⟧ = (g i) x := by
   change (lift L ι G f g Hg).toFun ⟦.mk f i x⟧ = _
   simp only [lift, Quotient.lift_mk]
+
+@[deprecated (since := "2026-12-26")]
+alias lift_quotient_mk'_sigma_mk' := FirstOrder.Language.DirectLimit.lift_quotient_mk_sigma_mk
 
 theorem lift_of {i} (x : G i) : lift L ι G f g Hg (of L ι G f i x) = g i x := by simp
 

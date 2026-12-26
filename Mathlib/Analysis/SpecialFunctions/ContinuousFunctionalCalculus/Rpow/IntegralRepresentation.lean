@@ -85,7 +85,7 @@ lemma rpowIntegrand₀₁_eq_sub {p t : ℝ} (hp : p ≠ 1) (ht : 0 < t) :
     rpowIntegrand₀₁ p t = fun x => t ^ (p - 1) - t ^ p * (t + x)⁻¹ := by
   unfold rpowIntegrand₀₁
   ext x
-  rw [mul_sub, ← rpow_neg_one, ← rpow_add' (by grind) (by grind)]
+  rw [mul_sub, ← rpow_neg_one, ← rpow_add_of_add_ne_zero (by grind) (by grind)]
   grind only
 
 lemma rpowIntegrand₀₁_nonneg (hp : 0 < p) (ht : 0 ≤ t) (hx : 0 ≤ x) :
@@ -141,7 +141,7 @@ lemma rpowIntegrand₀₁_apply_mul' (hp : p ∈ Ioo 0 1) (ht : 0 ≤ t) (hx : 0
     rpowIntegrand₀₁ p (x * t) x * x = (rpowIntegrand₀₁ p t 1) * x ^ p := by
   simp only [rpowIntegrand₀₁_apply_mul hp ht hx, mul_assoc]
   congr
-  simpa using Eq.symm <| Real.rpow_add' hx (by aesop : (p - 1) + 1 ≠ 0)
+  simpa using Eq.symm <| Real.rpow_add_of_add_ne_zero hx (by aesop : (p - 1) + 1 ≠ 0)
 
 lemma rpowIntegrand₀₁_apply_mul_eqOn_Ici (hp : p ∈ Ioo 0 1) (hx : 0 ≤ x) :
     (Ici 0).EqOn (fun t => rpowIntegrand₀₁ p (x * t) x * x)
@@ -419,7 +419,7 @@ lemma rpow_eq_const_mul_integral_rpowIntegrand₁₂ (hp : p ∈ Ioo 1 2) (hx : 
   rw [integral_congr_ae hmain, integral_const_mul_of_integrable
       (integrableOn_rpowIntegrand₀₁_Ioi (by grind) hx)]
   have h₁ : x ^ p = x * x ^ (p - 1) := by
-    rw [mul_comm, ← rpow_add_one' hx (by grind)]
+    rw [mul_comm, ← rpow_add_one_of_add_ne_zero hx (by grind)]
     simp
   rw [h₁, rpow_eq_const_mul_integral (by grind) hx]
   grind

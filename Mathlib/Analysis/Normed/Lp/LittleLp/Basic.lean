@@ -142,7 +142,7 @@ theorem norm_neg ⦃f : lp E p⦄ : ‖-f‖ = ‖f‖ := by
   rcases p.trichotomy with (rfl | rfl | hp)
   · simp [norm_eq_card_dsupport]
   · cases isEmpty_or_nonempty α
-    · simp only [lp.eq_zero' f, neg_zero, norm_zero]
+    · simp only [lp.eq_zero_of_isEmpty f, neg_zero, norm_zero]
     apply (lp.isLUB_norm (-f)).unique
     simpa only [FunLike.coe_neg, Pi.neg_apply, norm_neg] using lp.isLUB_norm f
   · suffices ‖-f‖ ^ p.toReal = ‖f‖ ^ p.toReal by
@@ -158,7 +158,7 @@ instance normedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (lp E p) 
       add_le' := fun f g => by
         rcases p.dichotomy with (rfl | hp')
         · cases isEmpty_or_nonempty α
-          · simp only [lp.eq_zero' f, zero_add, norm_zero, le_refl]
+          · simp only [lp.eq_zero_of_isEmpty f, zero_add, norm_zero, le_refl]
           refine (lp.isLUB_norm (f + g)).2 ?_
           rintro x ⟨i, rfl⟩
           refine le_trans ?_ (add_mem_upperBounds_add
@@ -236,7 +236,7 @@ theorem norm_le_of_forall_le' [Nonempty α] {f : lp E ∞} (C : ℝ) (hCf : ∀ 
 theorem norm_le_of_forall_le {f : lp E ∞} {C : ℝ} (hC : 0 ≤ C) (hCf : ∀ i, ‖f i‖ ≤ C) :
     ‖f‖ ≤ C := by
   cases isEmpty_or_nonempty α
-  · simpa [eq_zero' f] using hC
+  · simpa [eq_zero_of_isEmpty f] using hC
   · exact norm_le_of_forall_le' C hCf
 
 theorem norm_le_of_tsum_le (hp : 0 < p.toReal) {C : ℝ} (hC : 0 ≤ C) {f : lp E p}
@@ -314,7 +314,7 @@ theorem norm_const_smul_le (hp : p ≠ 0) (c : 𝕜) (f : lp E p) : ‖c • f�
   rcases p.trichotomy with (rfl | rfl | hp)
   · exact absurd rfl hp
   · cases isEmpty_or_nonempty α
-    · simp [lp.eq_zero' f]
+    · simp [lp.eq_zero_of_isEmpty f]
     have hfc := (lp.isLUB_norm f).mul_left (norm_nonneg c)
     simp_rw [← Set.range_comp, Function.comp_def] at hfc
     exact norm_le_of_forall_le (by positivity)

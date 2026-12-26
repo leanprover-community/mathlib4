@@ -360,9 +360,11 @@ variable [AddMonoid A] [HasShift C A] (X Y : C) (f : X ⟶ Y)
 abbrev shiftAdd (i j : A) : X⟦i + j⟧ ≅ X⟦i⟧⟦j⟧ :=
   (shiftFunctorAdd C i j).app _
 
-theorem shift_shift' (i j : A) :
+theorem shift_shift_map (i j : A) :
     f⟦i⟧'⟦j⟧' = (shiftAdd X i j).inv ≫ f⟦i + j⟧' ≫ (shiftAdd Y i j).hom := by
   simp
+
+@[deprecated (since := "2026-12-26")] alias shift_shift' := CategoryTheory.shift_shift_map
 
 variable (A)
 
@@ -370,10 +372,12 @@ variable (A)
 abbrev shiftZero : X⟦0⟧ ≅ X :=
   (shiftFunctorZero C A).app _
 
-theorem shiftZero' : f⟦0⟧' = (shiftZero A X).hom ≫ f ≫ (shiftZero A Y).inv := by
+theorem shiftZero_map : f⟦0⟧' = (shiftZero A X).hom ≫ f ≫ (shiftZero A Y).inv := by
   symm
   rw [Iso.app_inv, Iso.app_hom]
   apply NatIso.naturality_2
+
+@[deprecated (since := "2026-12-26")] alias shiftZero' := CategoryTheory.shiftZero_map
 
 variable (C) {A}
 
@@ -439,15 +443,19 @@ lemma shiftFunctorCompIsoId_naturality_1 (i j : A) (hij : i + j = 0) :
     (shiftFunctorCompIsoId C i j hij).hom.app Y = f :=
   NatIso.naturality_1 (shiftFunctorCompIsoId C i j hij) f
 
-theorem shift_shift_neg' (i : A) :
+theorem shift_shift_neg_map (i : A) :
     f⟦i⟧'⟦-i⟧' = (shiftFunctorCompIsoId C i (-i) (add_neg_cancel i)).hom.app X ≫
       f ≫ (shiftFunctorCompIsoId C i (-i) (add_neg_cancel i)).inv.app Y :=
   (NatIso.naturality_2 (shiftFunctorCompIsoId C i (-i) (add_neg_cancel i)) f).symm
 
-theorem shift_neg_shift' (i : A) :
+@[deprecated (since := "2026-12-26")] alias shift_shift_neg' := CategoryTheory.shift_shift_neg_map
+
+theorem shift_neg_shift_map (i : A) :
     f⟦-i⟧'⟦i⟧' = (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)).hom.app X ≫ f ≫
       (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)).inv.app Y :=
   (NatIso.naturality_2 (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)) f).symm
+
+@[deprecated (since := "2026-12-26")] alias shift_neg_shift' := CategoryTheory.shift_neg_shift_map
 
 theorem shift_equiv_triangle (n : A) (X : C) :
     (shiftShiftNeg X n).inv⟦n⟧' ≫ (shiftNegShift (X⟦n⟧) n).hom = 𝟙 (X⟦n⟧) :=
@@ -613,16 +621,18 @@ theorem shiftComm_symm (i j : A) : (shiftComm X i j).symm = shiftComm X j i := b
 variable {X Y}
 
 /-- When shifts are indexed by an additive commutative monoid, then shifts commute. -/
-theorem shiftComm' (i j : A) :
+theorem shiftComm_map (i j : A) :
     f⟦i⟧'⟦j⟧' = (shiftComm _ _ _).hom ≫ f⟦j⟧'⟦i⟧' ≫ (shiftComm _ _ _).hom := by
   erw [← shiftComm_symm Y i j, ← ((shiftFunctorComm C i j).hom.naturality_assoc f)]
   dsimp
   simp only [Iso.hom_inv_id_app, Functor.comp_obj, Category.comp_id]
 
+@[deprecated (since := "2026-12-26")] alias shiftComm' := CategoryTheory.shiftComm_map
+
 @[reassoc]
 theorem shiftComm_hom_comp (i j : A) :
     (shiftComm X i j).hom ≫ f⟦j⟧'⟦i⟧' = f⟦i⟧'⟦j⟧' ≫ (shiftComm Y i j).hom := by
-  rw [shiftComm', ← shiftComm_symm, Iso.symm_hom, Iso.inv_hom_id_assoc]
+  rw [shiftComm_map, ← shiftComm_symm, Iso.symm_hom, Iso.inv_hom_id_assoc]
 
 lemma shiftFunctorZero_hom_app_shift (n : A) :
     (shiftFunctorZero C A).hom.app (X⟦n⟧) =

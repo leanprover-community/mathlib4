@@ -92,7 +92,7 @@ theorem slash_action_eqn [SlashInvariantFormClass F Γ k] (f : F) (γ) (hγ : γ
     ↑f ∣[k] γ = ⇑f :=
   SlashInvariantFormClass.slash_action_eq f γ hγ
 
-theorem slash_action_eqn' {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ k]
+theorem apply_smul_eq_zpow_mul {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ k]
     (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
     f (γ • z) = (γ 1 0 * z + γ 1 1) ^ k * f z := by
   have : f (γ • z) = f z * denom γ z ^ k := by
@@ -100,17 +100,27 @@ theorem slash_action_eqn' {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ
       Subgroup.HasDetOne.det_eq hγ] using congr($(slash_action_eqn f γ hγ) z)
   rw [this, denom, mul_comm]
 
-/-- Every `SlashInvariantForm` `f` satisfies ` f (γ • z) = (denom γ z) ^ k * f z`. -/
-theorem slash_action_eqn'' {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ k]
-    (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
-    f (γ • z) = (denom γ z) ^ k * f z :=
-  SlashInvariantForm.slash_action_eqn' f hγ z
+@[deprecated (since := "2026-12-26")]
+alias slash_action_eqn' := SlashInvariantForm.apply_smul_eq_zpow_mul
 
 /-- Every `SlashInvariantForm` `f` satisfies ` f (γ • z) = (denom γ z) ^ k * f z`. -/
-theorem slash_action_eqn_SL'' {k : ℤ} {Γ : Subgroup SL(2, ℤ)} [SlashInvariantFormClass F Γ k]
+theorem apply_smul_eq_denom_zpow_mul {k : ℤ} [Γ.HasDetOne] [SlashInvariantFormClass F Γ k]
     (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
     f (γ • z) = (denom γ z) ^ k * f z :=
-  SlashInvariantForm.slash_action_eqn' f (by simpa using hγ) z
+  SlashInvariantForm.apply_smul_eq_zpow_mul f hγ z
+
+@[deprecated (since := "2026-12-26")]
+alias slash_action_eqn'' := SlashInvariantForm.apply_smul_eq_denom_zpow_mul
+
+/-- Every `SlashInvariantForm` `f` satisfies ` f (γ • z) = (denom γ z) ^ k * f z`. -/
+theorem apply_smul_eq_denom_zpow_mul_SL {k : ℤ} {Γ : Subgroup SL(2, ℤ)}
+    [SlashInvariantFormClass F Γ k]
+    (f : F) {γ} (hγ : γ ∈ Γ) (z : ℍ) :
+    f (γ • z) = (denom γ z) ^ k * f z :=
+  SlashInvariantForm.apply_smul_eq_zpow_mul f (by simpa using hγ) z
+
+@[deprecated (since := "2026-12-26")]
+alias slash_action_eqn_SL'' := SlashInvariantForm.apply_smul_eq_denom_zpow_mul_SL
 
 instance [SlashInvariantFormClass F Γ k] : CoeTC F (SlashInvariantForm Γ k) :=
   ⟨fun f ↦ { slash_action_eq' := slash_action_eqn f, .. }⟩

@@ -39,7 +39,7 @@ theorem baseChangeAux_surj {σ : Type*} {f : MvPolynomial σ R →ₐ[R] A} (hf 
   · exact hf
 
 instance baseChange [hfa : FiniteType R A] : Algebra.FiniteType B (B ⊗[R] A) := by
-  rw [iff_quotient_mvPolynomial''] at *
+  rw [iff_quotient_mvPolynomial_fin] at *
   obtain ⟨n, f, hf⟩ := hfa
   let g : B ⊗[R] MvPolynomial (Fin n) R →ₐ[B] B ⊗[R] A :=
     Algebra.TensorProduct.map (AlgHom.id B B) f

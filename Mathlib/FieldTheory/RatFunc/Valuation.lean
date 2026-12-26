@@ -52,13 +52,18 @@ Explicitly, if `f/g ∈ F(t)` is a nonzero quotient of polynomials, its valuatio
 def inftyValuationDef (r : RatFunc F) : ℤᵐ⁰ :=
   if r = 0 then 0 else exp r.intDegree
 
-theorem InftyValuation.map_zero' : inftyValuationDef F 0 = 0 :=
+theorem inftyValuationDef_zero : inftyValuationDef F 0 = 0 :=
   ite_eq_left rfl
 
-theorem InftyValuation.map_one' : inftyValuationDef F 1 = 1 :=
+@[deprecated (since := "2026-12-26")]
+alias InftyValuation.map_zero' := RatFunc.inftyValuationDef_zero
+
+theorem inftyValuationDef_one : inftyValuationDef F 1 = 1 :=
   (ite_eq_right one_ne_zero).trans <| by simp
 
-theorem InftyValuation.map_mul' (x y : RatFunc F) :
+@[deprecated (since := "2026-12-26")] alias InftyValuation.map_one' := RatFunc.inftyValuationDef_one
+
+theorem inftyValuationDef_mul (x y : RatFunc F) :
     inftyValuationDef F (x * y) = inftyValuationDef F x * inftyValuationDef F y := by
   rw [inftyValuationDef, inftyValuationDef, inftyValuationDef]
   by_cases hx : x = 0
@@ -67,11 +72,16 @@ theorem InftyValuation.map_mul' (x y : RatFunc F) :
     · rw [hy, mul_zero, ite_eq_left (Eq.refl _), mul_zero]
     · simp_all [RatFunc.intDegree_mul]
 
-theorem InftyValuation.map_add_le_max' (x y : RatFunc F) :
+@[deprecated (since := "2026-12-26")] alias InftyValuation.map_mul' := RatFunc.inftyValuationDef_mul
+
+theorem inftyValuationDef_add_le_max (x y : RatFunc F) :
     inftyValuationDef F (x + y) ≤ max (inftyValuationDef F x) (inftyValuationDef F y) := by
   unfold inftyValuationDef
   have := @RatFunc.intDegree_add_le F
   aesop
+
+@[deprecated (since := "2026-12-26")]
+alias InftyValuation.map_add_le_max' := RatFunc.inftyValuationDef_add_le_max
 
 @[simp]
 theorem inftyValuation_of_ne_zero {x : RatFunc F} (hx : x ≠ 0) :
@@ -83,10 +93,10 @@ theorem inftyValuation_of_ne_zero {x : RatFunc F} (hx : x ≠ 0) :
 /-- The valuation at infinity on `F(t)`. -/
 def inftyValuation : Valuation (RatFunc F) ℤᵐ⁰ where
   toFun := inftyValuationDef F
-  map_zero' := InftyValuation.map_zero' F
-  map_one' := InftyValuation.map_one' F
-  map_mul' := InftyValuation.map_mul' F
-  map_add_le_max' := InftyValuation.map_add_le_max' F
+  map_zero' := inftyValuationDef_zero F
+  map_one' := inftyValuationDef_one F
+  map_mul' := inftyValuationDef_mul F
+  map_add_le_max' := inftyValuationDef_add_le_max F
 
 theorem inftyValuation_apply {x : RatFunc F} : inftyValuation F x = inftyValuationDef F x :=
   rfl

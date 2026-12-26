@@ -142,7 +142,7 @@ theorem iff_quotient_mvPolynomial :
 
 /-- An algebra is finitely generated if and only if it is a quotient
 of a polynomial ring whose variables are indexed by a fintype. -/
-theorem iff_quotient_freeAlgebra' : FiniteType R A ↔
+theorem iff_quotient_freeAlgebra_fintype : FiniteType R A ↔
     ∃ (ι : Type uA) (_ : Fintype ι) (f : FreeAlgebra R ι →ₐ[R] A), Surjective f := by
   constructor
   · rw [iff_quotient_freeAlgebra]
@@ -152,9 +152,12 @@ theorem iff_quotient_freeAlgebra' : FiniteType R A ↔
     let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_freeAlgebra' := Algebra.FiniteType.iff_quotient_freeAlgebra_fintype
+
 /-- A commutative algebra is finitely generated if and only if it is a quotient
 of a polynomial ring whose variables are indexed by a fintype. -/
-theorem iff_quotient_mvPolynomial' : FiniteType R S ↔
+theorem iff_quotient_mvPolynomial_fintype : FiniteType R S ↔
     ∃ (ι : Type uS) (_ : Fintype ι) (f : MvPolynomial ι R →ₐ[R] S), Surjective f := by
   constructor
   · rw [iff_quotient_mvPolynomial]
@@ -164,17 +167,23 @@ theorem iff_quotient_mvPolynomial' : FiniteType R S ↔
     let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial' := Algebra.FiniteType.iff_quotient_mvPolynomial_fintype
+
 /-- A commutative algebra is finitely generated if and only if it is a quotient of a polynomial ring
 in `n` variables. -/
-theorem iff_quotient_mvPolynomial'' :
+theorem iff_quotient_mvPolynomial_fin :
     FiniteType R S ↔ ∃ (n : ℕ) (f : MvPolynomial (Fin n) R →ₐ[R] S), Surjective f := by
   constructor
-  · rw [iff_quotient_mvPolynomial']
+  · rw [iff_quotient_mvPolynomial_fintype]
     rintro ⟨ι, hfintype, f, hsur⟩
     have equiv := MvPolynomial.renameEquiv R (Fintype.equivFin ι)
     exact ⟨Fintype.card ι, AlgHom.comp f equiv.symm.toAlgHom, by simpa using hsur⟩
   · rintro ⟨n, f, hsur⟩
     exact .of_surjective f hsur
+
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial'' := Algebra.FiniteType.iff_quotient_mvPolynomial_fin
 
 instance prod [hA : FiniteType R A] [hB : FiniteType R B] : FiniteType R (A × B) :=
   ⟨by rw [← Subalgebra.prod_top]; exact hA.out.prod hB.out⟩

@@ -99,18 +99,19 @@ theorem intValuationDef_if_neg {r : R} (hr : r ≠ 0) :
         (-(Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {r} : Ideal R)).factors : ℤ) :=
   ite_eq_right hr
 
-/-- The `v`-adic valuation of `0 : R` equals 0. -/
-theorem intValuation.map_zero' : v.intValuationDef 0 = 0 :=
-  v.intValuationDef_if_pos rfl
+@[deprecated (since := "2026-12-26")] alias intValuation.map_zero' := intValuationDef_zero
 
 /-- The `v`-adic valuation of `1 : R` equals 1. -/
-theorem intValuation.map_one' : v.intValuationDef 1 = 1 := by
+theorem intValuationDef_one : v.intValuationDef 1 = 1 := by
   rw [v.intValuationDef_if_neg one_ne_zero, Ideal.span_singleton_one, ← Ideal.one_eq_top,
     Associates.mk_one, Associates.factors_one, Associates.count_zero v.associates_irreducible,
     Int.ofNat_zero, neg_zero, exp_zero]
 
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_one' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_one
+
 /-- The `v`-adic valuation of a product equals the product of the valuations. -/
-theorem intValuation.map_mul' (x y : R) :
+theorem intValuationDef_mul (x y : R) :
     v.intValuationDef (x * y) = v.intValuationDef x * v.intValuationDef y := by
   simp only [intValuationDef]
   by_cases hx : x = 0
@@ -123,6 +124,9 @@ theorem intValuation.map_mul' (x y : R) :
           v.associates_irreducible,
         Nat.cast_add]
 
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_mul' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_mul
+
 -- TODO: unused, this is general over any linear order
 theorem intValuation.le_max_iff_min_le {a b c : ℕ} :
     Multiplicative.ofAdd (-c : ℤ) ≤
@@ -132,7 +136,7 @@ theorem intValuation.le_max_iff_min_le {a b c : ℕ} :
     ← min_le_iff]
 
 /-- The `v`-adic valuation of a sum is bounded above by the maximum of the valuations. -/
-theorem intValuation.map_add_le_max' (x y : R) :
+theorem intValuationDef_add_le_max (x y : R) :
     v.intValuationDef (x + y) ≤ max (v.intValuationDef x) (v.intValuationDef y) := by
   by_cases hx : x = 0
   · rw [hx, zero_add]
@@ -165,13 +169,16 @@ theorem intValuation.map_add_le_max' (x y : R) :
         · exact h_dvd_xy
         exact v.associates_irreducible
 
+@[deprecated (since := "2026-12-26")]
+alias intValuation.map_add_le_max' := IsDedekindDomain.HeightOneSpectrum.intValuationDef_add_le_max
+
 /-- The `v`-adic valuation on `R`. -/
 def intValuation : Valuation R ℤᵐ⁰ where
   toFun := v.intValuationDef
-  map_zero' := intValuation.map_zero' v
-  map_one' := intValuation.map_one' v
-  map_mul' := intValuation.map_mul' v
-  map_add_le_max' := intValuation.map_add_le_max' v
+  map_zero' := intValuationDef_zero v
+  map_one' := intValuationDef_one v
+  map_mul' := intValuationDef_mul v
+  map_add_le_max' := intValuationDef_add_le_max v
 
 theorem intValuation_apply {r : R} (v : IsDedekindDomain.HeightOneSpectrum R) :
     intValuation v r = intValuationDef v r := rfl

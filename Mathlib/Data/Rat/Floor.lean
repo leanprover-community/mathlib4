@@ -39,18 +39,22 @@ instance : FloorRing ℚ :=
 /--
 This variant of `floor_def` uses the `Int.floor` (for any `FloorRing`) rather than `Rat.floor`.
 -/
-protected theorem floor_def' {q : ℚ} : ⌊q⌋ = q.num / q.den := Rat.floor_def q
+protected theorem intFloor_def {q : ℚ} : ⌊q⌋ = q.num / q.den := Rat.floor_def q
+
+@[deprecated (since := "2026-12-26")] protected alias floor_def' := Rat.intFloor_def
 
 /--
 This variant of `ceil_def` uses the `Int.ceil` (for any `FloorRing`) rather than `Rat.ceil`.
 -/
-protected theorem ceil_def' (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
+protected theorem intCeil_def (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
   change -⌊-q⌋ = _
-  rw [Rat.floor_def', neg_num, neg_den]
+  rw [Rat.intFloor_def, neg_num, neg_den]
+
+@[deprecated (since := "2026-12-26")] protected alias ceil_def' := Rat.intCeil_def
 
 @[norm_cast]
 theorem floor_intCast_div_natCast (n : ℤ) (d : ℕ) : ⌊(↑n / ↑d : ℚ)⌋ = n / (↑d : ℤ) := by
-  rw [Rat.floor_def']
+  rw [Rat.intFloor_def]
   obtain rfl | hd := eq_zero_or_pos (a := d)
   · simp
   set q := (n : ℚ) / d with q_eq

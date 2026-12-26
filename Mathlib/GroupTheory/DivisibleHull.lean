@@ -230,7 +230,7 @@ instance : Module ℚ (DivisibleHull M) where
       all_goals
       simp [← natCast_zsmul, smul_smul, ← add_smul]
       ring_nf
-    rw [Rat.add_num_den']
+    rw [Rat.add_num_mul_den_mul_den]
   mul_smul a b x := by
     induction x with | mk m s
     simp_rw [qsmul_mk, mk_eq_mk]
@@ -240,7 +240,7 @@ instance : Module ℚ (DivisibleHull M) where
       all_goals
       simp [← natCast_zsmul, smul_smul]
       ring_nf
-    rw [Rat.mul_num_den']
+    rw [Rat.mul_num_mul_den_mul_den]
 
 theorem zsmul_mk (a : ℤ) (m : M) (s : ℕ+) : a • mk m s = mk (a • m) s := by
   simp [← Int.cast_smul_eq_zsmul ℚ a, qsmul_mk]
