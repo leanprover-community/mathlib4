@@ -433,6 +433,9 @@ related to the elements of `f⁻¹(y)` by `r`.' -/
 def map (r : Setoid α) (f : α → β) : Setoid β :=
   Relation.EqvGen.setoid (Relation.Map r f f)
 
+theorem coe_map (r : Setoid α) (f : α → β) :
+    ⇑(map r f) = Relation.EqvGen (Relation.Map r f f) := rfl
+
 theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
     ⇑(map r f) = Relation.Map r f f ⊔ (· = ·) := by
   refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro _ _ rfl; exact .refl _))
@@ -475,8 +478,11 @@ theorem comap_rel (f : α → β) (r : Setoid β) (x y : α) : comap f r x y ↔
 
 /-- Given a map `f : N → M` and an equivalence relation `r` on `β`, the equivalence relation
 induced on `α` by `f` equals the kernel of `r`'s quotient map composed with `f`. -/
-theorem comap_eq {f : α → β} {r : Setoid β} : comap f r = ker (@Quotient.mk'' _ r ∘ f) :=
-  ext fun x y => show _ ↔ ⟦_⟧ = ⟦_⟧ by rw [Quotient.eq]; rfl
+theorem comap_eq_ker {f : α → β} {r : Setoid β} : comap f r = ker (@Quotient.mk'' _ r ∘ f) :=
+  ext fun x y => by simp [comap_rel, Quotient.eq'']
+
+@[deprecated (since := "2026-12-07")]
+alias comap_eq := comap_eq_ker
 
 @[simp]
 theorem comap_id (c : Setoid α) : c.comap id = c := rfl
@@ -517,15 +523,11 @@ theorem map_eq_comap_of_inverse {f : α → β} {g : β → α}
 
 theorem map_equiv_eq_comap_symm (e : α ≃ β)
     (s : Setoid α) : s.map e = s.comap e.symm :=
-  le_antisymm
-    (Setoid.map_le_comap_of_inverse e.left_inv s)
-    (Setoid.comap_le_map_of_inverse e.right_inv s)
+  map_eq_comap_of_inverse e.left_inv e.right_inv s
 
 theorem comap_equiv_eq_map_symm (e : α ≃ β)
     (s : Setoid β) : s.comap e = s.map e.symm :=
-  le_antisymm
-    (Setoid.comap_le_map_of_inverse e.left_inv s)
-    (Setoid.map_le_comap_of_inverse e.right_inv s)
+  (map_equiv_eq_comap_symm e.symm s).symm
 
 theorem map_monotone (f : α → β) : Monotone (fun s => Setoid.map s f) :=
   Setoid.gc_map_comap.monotone_l
@@ -533,12 +535,8 @@ theorem map_monotone (f : α → β) : Monotone (fun s => Setoid.map s f) :=
 theorem comap_monotone (f : α → β) : Monotone (Setoid.comap f) :=
   Setoid.gc_map_comap.monotone_u
 
-theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
-    Function.Injective (comap f) :=
-  fun _ _ h => ext <| hf.forall₂.2 <| Setoid.ext_iff.1 h
-
 theorem le_comap_map {r : Setoid α} {f : α → β} : r ≤ comap f (r.map f) :=
-  fun _ _ h => Relation.EqvGen.rel _ _ ⟨_, _, h, rfl, rfl⟩
+  gc_map_comap.le_u_l r
 
 @[simp]
 theorem comap_bot (f : α → β) : comap f ⊥ = ker f := rfl
@@ -552,27 +550,54 @@ theorem ker_le_comap (f : α → β) (s : Setoid β) : ker f ≤ comap f s := by
   rw [← comap_bot]
   exact comap_monotone f bot_le
 
+@[simp]
+theorem map_ker (f : α → β) : map (ker f) f = ⊥ := by
+  rw [← comap_bot, gc_map_comap.l_u_bot]
+
 theorem comap_map_of_ker_le (f : α → β) (r : Setoid α) (hf : ker f ≤ r) :
     comap f (r.map f) = r := by
-  apply le_antisymm _ le_comap_map
+  refine le_antisymm ?_ le_comap_map
   rw [le_iff_rel_le, comap_rel_eq, coe_map_of_ker_le _ _ hf]
   rintro x y (⟨a, b, h, ha, hb⟩ | h)
-  · replace ha := hf ha
-    replace hb := hf hb
-    exact trans (symm ha) (trans h hb)
+  · exact trans (symm (hf ha)) (trans h (hf hb))
   · exact hf h
+
+theorem comap_map_eq_sup_ker (f : α → β) (r : Setoid α) :
+    comap f (map r f) = r ⊔ ker f := by
+  refine le_antisymm ?_ (sup_le le_comap_map (ker_le_comap f (map r f)))
+  rw [← sup_bot_eq (map r f), ← map_ker f, ← gc_map_comap.l_sup,
+    comap_map_of_ker_le f _ le_sup_right]
+
+theorem comap_map_eq_ker_sup (f : α → β) (r : Setoid α) :
+    comap f (map r f) = ker f ⊔ r := by
+  rw [comap_map_eq_sup_ker, sup_comm]
 
 theorem comap_map_eq (f : α → β) (r : Setoid α) (hf : f.Injective) : comap f (r.map f) = r :=
   comap_map_of_ker_le f r <| ker_eq_bot_iff.2 hf ▸ bot_le
 
+theorem map_comap_eq (f : α → β) (r : Setoid β) (hf : f.Surjective) : map (comap f r) f = r :=
+  le_antisymm (gc_map_comap.l_u_le r) (hf.forall₂.2 fun _ _ hxy => le_comap_map hxy)
+
+theorem map_injective (f : α → β) (hf : Function.Injective f) :
+    Function.Injective (fun s => map s f) :=
+  Function.HasLeftInverse.injective ⟨comap f, fun r => comap_map_eq f r hf⟩
+
+theorem map_surjective (f : α → β) (hf : Function.Surjective f) :
+    Function.Surjective (fun s => map s f) :=
+  Function.HasRightInverse.surjective ⟨comap f, fun r => map_comap_eq f r hf⟩
+
+theorem comap_injective (f : α → β) (hf : Function.Surjective f) :
+    Function.Injective (comap f) :=
+  Function.HasLeftInverse.injective ⟨fun s => map s f, fun r => map_comap_eq f r hf⟩
+
 theorem comap_surjective (f : α → β) (hf : Function.Injective f) :
-    Function.Surjective (Setoid.comap f) :=
-  fun r => ⟨_, comap_map_eq f r hf⟩
+    Function.Surjective (comap f) :=
+  Function.HasRightInverse.surjective ⟨fun s => map s f, fun r => comap_map_eq f r hf⟩
 
 /-- The second isomorphism theorem for sets. -/
 noncomputable def comapQuotientEquiv (f : α → β) (r : Setoid β) :
     Quotient (comap f r) ≃ Set.range (@Quotient.mk'' _ r ∘ f) :=
-  (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq).trans <| quotientKerEquivRange <|
+  (Quotient.congrRight <| Setoid.ext_iff.1 comap_eq_ker).trans <| quotientKerEquivRange <|
     Quotient.mk'' ∘ f
 
 variable (r f)
