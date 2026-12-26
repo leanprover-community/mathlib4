@@ -490,16 +490,12 @@ theorem Dense.borel_eq_generateFrom_Ioc_mem_aux {X : Type*} [TopologicalSpace X]
     (hbot : ∀ x, IsTop x → x ∈ s) (hIoo : ∀ x y : X, x < y → Ioo x y = ∅ → x ∈ s) :
     borel X = .generateFrom { S : Set X | ∃ l ∈ s, ∃ u ∈ s, l < u ∧ Ioc l u = S } := by
   convert!
-    hd.orderDual.borel_eq_generateFrom_Ico_mem_aux hbot fun x y hlt he => hIoo y x hlt _ using 2
+    hd.orderDual.borel_eq_generateFrom_Ico_mem_aux hbot fun x y hlt he =>
+      hIoo (OrderDual.ofDual y) (OrderDual.ofDual x) hlt _ using 2
   · ext s
     constructor <;> rintro ⟨l, hl, u, hu, hlt, rfl⟩
     exacts [⟨u, hu, l, hl, hlt, Ico_toDual⟩, ⟨u, hu, l, hl, hlt, Ioc_toDual⟩]
-  · calc
-      _ = OrderDual.ofDual '' (Ioo x y) := by
-        ext
-        simp only [mem_Ioo, mem_image_equiv, OrderDual.ofDual_symm_eq]
-        exact And.comm
-      _ = _ := by rw [he, image_empty]
+  · rw [Ioo_ofDual, he, preimage_empty]
 
 theorem Dense.borel_eq_generateFrom_Ioc_mem {X : Type*} [TopologicalSpace X] [LinearOrder X]
     [OrderTopology X] [SecondCountableTopology X] [DenselyOrdered X] [NoMaxOrder X] {s : Set X}
@@ -542,7 +538,6 @@ theorem ext_of_Ico_finite {X : Type*} [TopologicalSpace X] {m : MeasurableSpace 
   rintro - ⟨a, b, hlt, rfl⟩
   exact h hlt
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Two finite measures on a Borel space are equal if they agree on all open-closed intervals.  If
 `X` is a conditionally complete linear order with no top element,
 `MeasureTheory.Measure.ext_of_Ioc` is an extensionality lemma with weaker assumptions on `μ` and
@@ -551,7 +546,8 @@ theorem ext_of_Ioc_finite {X : Type*} [TopologicalSpace X] {m : MeasurableSpace 
     [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (hμν : μ univ = ν univ) (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) :
     μ = ν := by
-  refine ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioc X))
+  refine
+    ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioc X))
       (isPiSystem_Ioc (id : X → X) id) ?_ hμν
   rintro - ⟨a, b, hlt, rfl⟩
   exact h hlt
@@ -587,10 +583,9 @@ theorem ext_of_Ioc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
     [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] [NoMinOrder X]
     (μ ν : Measure X) (hμ : ∀ ⦃a b⦄, a < b → μ (Ioc a b) ≠ ∞)
     (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) : μ = ν := by
-  refine @ext_of_Ico' Xᵒᵈ _ _ _ _ _ ‹_› _ μ ν (fun a b hab ↦ ?_) (fun a b hab ↦ ?_)
-  · exact (congrArg μ (OrderDual.ofDual_Ioc_preimage_Ioc a b)).trans_ne (hμ hab)
-  · exact (congrArg μ (OrderDual.ofDual_Ioc_preimage_Ioc a b)).trans <|
-      (h hab).trans (congrArg ν (OrderDual.ofDual_Ioc_preimage_Ioc a b)).symm
+  refine @ext_of_Ico' Xᵒᵈ _ _ _ _ _ ‹_› _ μ ν (fun a b hab ↦ ?_) (fun a b hab ↦ ?_) <;>
+    rw [← OrderDual.toDual_ofDual a, ← OrderDual.toDual_ofDual b, Ico_toDual]
+  exacts [hμ hab, h hab]
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
 closed-open intervals. -/
