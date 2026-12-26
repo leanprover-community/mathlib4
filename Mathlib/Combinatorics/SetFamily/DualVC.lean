@@ -33,10 +33,10 @@ for small `d`.
 
 ## References
 
-* {cite "assouad1983"}[P. Assouad, _Densité et dimension_, Ann. Inst. Fourier **33** (3) (1983),
+* {cite "assouad1983"}[P. Assouad, _Densité et dimension_, Ann. Inst. Fourier *33* (3) (1983),
   Theorem 2.13]
 * {cite "matousek2002"}[J. Matoušek, _Lectures on Discrete Geometry_, Graduate Texts in
-  Mathematics **212**, Springer, 2002, §10.3 Lemma 10.3.3]
+  Mathematics *212*, Springer, 2002, §10.3 Lemma 10.3.3]
 
 ## Tags
 
@@ -50,7 +50,7 @@ namespace Finset
 variable {α : Type*} [DecidableEq α] {𝒜 : Finset (Finset α)} {X : Finset α}
   {𝒞 : Finset (Finset α)}
 
-/-- The **dual family** of `𝒜 : Finset (Finset α)` relative to a ground set
+/-- The *dual family* of `𝒜 : Finset (Finset α)` relative to a ground set
 `X : Finset α`: for each `x ∈ X`, the subfamily `{A ∈ 𝒜 | x ∈ A}`.
 
 Viewing `𝒜` as rows of a binary incidence matrix indexed by `X × 𝒜`, the
@@ -103,7 +103,7 @@ private lemma mem_cubeBitSlice_iff {n : ℕ} {S : Finset (Finset α)}
   refine ⟨fun ⟨b', hb'k, hb'eq⟩ ↦ ?_, fun hk ↦ ⟨b, hk, rfl⟩⟩
   rwa [cube.injective (Subtype.ext hb'eq)] at hb'k
 
-/-- **Bitstring coding (Assouad 1983, Theorem 2.13).** If `𝒜.dualFamily X`
+/-- *Bitstring coding (Assouad 1983, Theorem 2.13).* If `𝒜.dualFamily X`
 shatters a subfamily `S` of size at least `2 ^ n`, then `𝒜` shatters
 some `n`-element subset of `X`.
 
@@ -149,7 +149,7 @@ theorem exists_shatters_of_dualFamily_shatters
     · obtain ⟨k, -, rfl⟩ := mem_map.mp (ht hyt)
       exact ⟨ht hyt, (hx_cube _ k).mpr (decide_eq_true hyt)⟩
 
-/-- **Assouad's dual VC bound.** If `𝒜 : Finset (Finset α)` has VC dimension
+/-- *Assouad's dual VC bound.* If `𝒜 : Finset (Finset α)` has VC dimension
 at most `d`, then for any ground set `X : Finset α` the dual family has VC
 dimension at most `2 ^ (d + 1) - 1`.
 

@@ -31,7 +31,7 @@ sequence `g` in terms of the partial sums of `f`.
 * `sq_sum_le_card_mul_sum_sq`: Special case of Chebyshev's inequality when `f = g`.
 * `Finset.sum_mul_le_sum_mul_of_sum_range_le`, `Finset.sum_mul_le_mul_of_sum_range_le`,
   `Finset.mul_le_sum_mul_of_le_sum_range`, `Finset.abs_sum_mul_le_mul_of_abs_sum_range_le`:
-  **Abel's inequality** and its one-sided and absolute-value forms.
+  *Abel's inequality* and its one-sided and absolute-value forms.
 
 ## Implementation notes
 
@@ -58,7 +58,7 @@ variable [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE 
   [AddCommMonoid β] [LinearOrder β] [IsOrderedCancelAddMonoid β]
   [Module α β] [PosSMulMono α β] {s : Finset ι} {σ : Perm ι} {f : ι → α} {g : ι → β}
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` monovary together (e.g. they are both
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` monovary together (e.g. they are both
 monotone/antitone), the scalar product of their sum is less than the size of the set times their
 scalar product. -/
 theorem MonovaryOn.sum_smul_sum_le_card_smul_sum (hfg : MonovaryOn f g s) :
@@ -68,7 +68,7 @@ theorem MonovaryOn.sum_smul_sum_le_card_smul_sum (hfg : MonovaryOn f g s) :
   exact sum_le_card_nsmul _ _ _ fun n _ ↦
     hfg.sum_smul_comp_perm_le_sum_smul fun x hx ↦ hs fun h ↦ hx <| IsFixedPt.perm_pow h _
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` antivary together (e.g. one is monotone, the
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` antivary together (e.g. one is monotone, the
 other is antitone), the scalar product of their sum is less than the size of the set times their
 scalar product. -/
 theorem AntivaryOn.card_smul_sum_le_sum_smul_sum (hfg : AntivaryOn f g s) :
@@ -77,14 +77,14 @@ theorem AntivaryOn.card_smul_sum_le_sum_smul_sum (hfg : AntivaryOn f g s) :
 
 variable [Fintype ι]
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` monovary together (e.g. they are both
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` monovary together (e.g. they are both
 monotone/antitone), the scalar product of their sum is less than the size of the set times their
 scalar product. -/
 theorem Monovary.sum_smul_sum_le_card_smul_sum (hfg : Monovary f g) :
     (∑ i, f i) • ∑ i, g i ≤ Fintype.card ι • ∑ i, f i • g i :=
   (hfg.monovaryOn _).sum_smul_sum_le_card_smul_sum
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` antivary together (e.g. one is monotone, the
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` antivary together (e.g. one is monotone, the
 other is antitone), the scalar product of their sum is less than the size of the set times their
 scalar product. -/
 theorem Antivary.card_smul_sum_le_sum_smul_sum (hfg : Antivary f g) :
@@ -103,7 +103,7 @@ section Mul
 variable [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
   {s : Finset ι} {f g : ι → α}
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` monovary together (e.g. they are both
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` monovary together (e.g. they are both
 monotone/antitone), the product of their sum is less than the size of the set times their scalar
 product. -/
 theorem MonovaryOn.sum_mul_sum_le_card_mul_sum (hfg : MonovaryOn f g s) :
@@ -111,7 +111,7 @@ theorem MonovaryOn.sum_mul_sum_le_card_mul_sum (hfg : MonovaryOn f g s) :
   rw [← nsmul_eq_mul]
   exact hfg.sum_smul_sum_le_card_smul_sum
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` antivary together (e.g. one is monotone, the
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` antivary together (e.g. one is monotone, the
 other is antitone), the product of their sum is greater than the size of the set times their scalar
 product. -/
 theorem AntivaryOn.card_mul_sum_le_sum_mul_sum (hfg : AntivaryOn f g s) :
@@ -119,7 +119,7 @@ theorem AntivaryOn.card_mul_sum_le_sum_mul_sum (hfg : AntivaryOn f g s) :
   rw [← nsmul_eq_mul]
   exact hfg.card_smul_sum_le_sum_smul_sum
 
-/-- Special case of **Jensen's inequality** for sums of powers. -/
+/-- Special case of *Jensen's inequality* for sums of powers. -/
 lemma pow_sum_le_card_mul_sum_pow (hf : ∀ i ∈ s, 0 ≤ f i) :
     ∀ n, (∑ i ∈ s, f i) ^ (n + 1) ≤ (#s : α) ^ n * ∑ i ∈ s, f i ^ (n + 1)
   | 0 => by simp
@@ -135,13 +135,13 @@ lemma pow_sum_le_card_mul_sum_pow (hf : ∀ i ∈ s, 0 ≤ f i) :
         exact ((monovaryOn_self ..).pow_left₀ hf _).sum_mul_sum_le_card_mul_sum
       _ = _ := by simp_rw [← mul_assoc, ← pow_succ]
 
-/-- Special case of **Chebyshev's Sum Inequality** or the **Cauchy-Schwarz Inequality**: The square
+/-- Special case of *Chebyshev's Sum Inequality* or the *Cauchy-Schwarz Inequality*: The square
 of the sum is less than the size of the set times the sum of the squares. -/
 theorem sq_sum_le_card_mul_sum_sq : (∑ i ∈ s, f i) ^ 2 ≤ #s * ∑ i ∈ s, f i ^ 2 := by
   simp_rw [sq]
   exact (monovaryOn_self _ _).sum_mul_sum_le_card_mul_sum
 
-/-- Special case of **Chebyshev's Sum Inequality** or the **Cauchy-Schwarz Inequality** for a
+/-- Special case of *Chebyshev's Sum Inequality* or the *Cauchy-Schwarz Inequality* for a
 multiset: the square of the sum is at most the cardinality times the sum of the squares. -/
 theorem Multiset.sq_sum_le_card_mul_sum_sq (m : Multiset α) :
     m.sum ^ 2 ≤ m.card * (m.map (· ^ 2)).sum := by
@@ -151,14 +151,14 @@ theorem Multiset.sq_sum_le_card_mul_sum_sq (m : Multiset α) :
 
 variable [Fintype ι]
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` monovary together (e.g. they are both
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` monovary together (e.g. they are both
 monotone/antitone), the product of their sum is less than the size of the set times their scalar
 product. -/
 theorem Monovary.sum_mul_sum_le_card_mul_sum (hfg : Monovary f g) :
     (∑ i, f i) * ∑ i, g i ≤ Fintype.card ι * ∑ i, f i * g i :=
   (hfg.monovaryOn _).sum_mul_sum_le_card_mul_sum
 
-/-- **Chebyshev's Sum Inequality**: When `f` and `g` antivary together (e.g. one is monotone, the
+/-- *Chebyshev's Sum Inequality*: When `f` and `g` antivary together (e.g. one is monotone, the
 other is antitone), the product of their sum is less than the size of the set times their scalar
 product. -/
 theorem Antivary.card_mul_sum_le_sum_mul_sum (hfg : Antivary f g) :
@@ -170,7 +170,7 @@ end Mul
 variable [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
   {s : Finset ι} {f : ι → α}
 
-/-- Special case of **Jensen's inequality** for sums of powers. -/
+/-- Special case of *Jensen's inequality* for sums of powers. -/
 lemma pow_sum_div_card_le_sum_pow (hf : ∀ i ∈ s, 0 ≤ f i) (n : ℕ) :
     (∑ i ∈ s, f i) ^ (n + 1) / #s ^ n ≤ ∑ i ∈ s, f i ^ (n + 1) := by
   obtain rfl | hs := s.eq_empty_or_nonempty
@@ -194,7 +194,7 @@ variable {R : Type*} {f c g : ℕ → R} {M m : R} {n : ℕ}
 section IsOrderedRing
 variable [Ring R] [PartialOrder R] [IsOrderedRing R]
 
-/-- **Abel's inequality** (comparison form): if the partial sums of `f` are dominated by those of
+/-- *Abel's inequality* (comparison form): if the partial sums of `f` are dominated by those of
 `c` up to `n`, and `g` is nonnegative and antitone, then the `g`-weighted sum of `f` is dominated by
 that of `c`. -/
 theorem sum_mul_le_sum_mul_of_sum_range_le
@@ -210,7 +210,7 @@ theorem sum_mul_le_sum_mul_of_sum_range_le
   exact mul_nonpos_of_nonneg_of_nonpos (hD (i + 1) (by lia))
     (sub_nonpos.2 (hg (Set.mem_Iio.2 (by lia)) (Set.mem_Iio.2 (by lia)) (Nat.le_succ i)))
 
-/-- **Abel's inequality** (one-sided upper form): if every partial sum of `f` up to `n` is at most
+/-- *Abel's inequality* (one-sided upper form): if every partial sum of `f` up to `n` is at most
 `M`, and `g` is nonnegative and antitone, then `∑ i ∈ range n, f i * g i ≤ M * g 0`. -/
 theorem sum_mul_le_mul_of_sum_range_le
     (hf : ∀ k ≤ n, ∑ i ∈ range k, f i ≤ M) (hg₀ : 0 ≤ g) (hg : AntitoneOn g (Set.Iio n)) :
@@ -223,7 +223,7 @@ theorem sum_mul_le_mul_of_sum_range_le
   · simp_rw [ite_mul, zero_mul, sum_ite_eq']
     split_ifs <;> simp [mul_nonneg this (hg₀ 0)]
 
-/-- **Abel's inequality** (one-sided lower form): if every partial sum of `f` up to `n` is at least
+/-- *Abel's inequality* (one-sided lower form): if every partial sum of `f` up to `n` is at least
 `m`, and `g` is nonnegative and antitone, then `m * g 0 ≤ ∑ i ∈ range n, f i * g i`. -/
 theorem mul_le_sum_mul_of_le_sum_range
     (hf : ∀ k ≤ n, m ≤ ∑ i ∈ range k, f i) (hg₀ : 0 ≤ g) (hg : AntitoneOn g (Set.Iio n)) :
@@ -238,7 +238,7 @@ theorem mul_le_sum_mul_of_le_sum_range
 
 end IsOrderedRing
 
-/-- **Abel's inequality**: if every partial sum of `f` up to `n` has absolute value at most `M`, and
+/-- *Abel's inequality*: if every partial sum of `f` up to `n` has absolute value at most `M`, and
 `g` is nonnegative and antitone, then `|∑ i ∈ range n, f i * g i| ≤ M * g 0`. -/
 theorem abs_sum_mul_le_mul_of_abs_sum_range_le [Ring R] [LinearOrder R] [IsOrderedRing R]
     (hf : ∀ k ≤ n, |∑ i ∈ range k, f i| ≤ M) (hg₀ : 0 ≤ g) (hg : AntitoneOn g (Set.Iio n)) :

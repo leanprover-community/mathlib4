@@ -32,7 +32,7 @@ In this file, we define:
   noetherian ring, in which case the two notions agree.
   This is an instance in the scope `LinearMap.FiniteRangeSetoid`,
   so opening this scope allows this relation to be denoted by `≈`.
-* `LinearMap.IsQuasiInverse`: two linear maps `u` and `v` are **quasi-inverses** if we have
+* `LinearMap.IsQuasiInverse`: two linear maps `u` and `v` are *quasi-inverses* if we have
   `u ∘ₗ v ≈ id` and `v ∘ₗ u ≈ id` modulo linear maps with noetherian ranges.
 -/
 
@@ -51,11 +51,11 @@ variable [Semiring K]
   [AddCommMonoid V₂] [Module K V₂]
   [AddCommMonoid V₃] [Module K V₃]
 
-/-- A linear map **has Noetherian range** if its range is a Noetherian module. -/
+/-- A linear map *has Noetherian range* if its range is a Noetherian module. -/
 def HasNoetherianRange (f : V →ₗ[K] V₂) : Prop :=
   IsNoetherian K f.range
 
-/-- A linear map **has finite range** if its range is finitely generated. -/
+/-- A linear map *has finite range* if its range is finitely generated. -/
 def HasFiniteRange (f : V →ₗ[K] V₂) : Prop :=
   f.range.FG
 
@@ -311,19 +311,19 @@ variable [CommRing K]
 
 open scoped LinearMap.FiniteRangeSetoid
 
-/-- `u` is a **left quasi-inverse** to `v` if `u ∘ₗ v ≈ id` modulo
+/-- `u` is a *left quasi-inverse* to `v` if `u ∘ₗ v ≈ id` modulo
 linear maps with noetherian ranges. Recall that if the scalar ring is noetherian
 (e.g a field), then "noetherian range" can be replaced by "finitely generated range". -/
 def IsLeftQuasiInverse (u : V →ₗ[K] V₂) (v : V₂ →ₗ[K] V) : Prop :=
   u ∘ₗ v ≈ .id
 
-/-- `u` is a **right quasi-inverse** to `v` if `v ∘ₗ u ≈ id` modulo
+/-- `u` is a *right quasi-inverse* to `v` if `v ∘ₗ u ≈ id` modulo
 linear maps with noetherian ranges. Recall that if the scalar ring is noetherian
 (e.g a field), then "noetherian range" can be replaced by "finitely generated range". -/
 def IsRightQuasiInverse (u : V₃ →ₗ[K] V₂) (v : V₂ →ₗ[K] V₃) : Prop :=
   v ∘ₗ u ≈ .id
 
-/-- `u` is a **quasi-inverse** to `v` if `u ∘ₗ v ≈ id` and `v ∘ₗ u ≈ id` modulo
+/-- `u` is a *quasi-inverse* to `v` if `u ∘ₗ v ≈ id` and `v ∘ₗ u ≈ id` modulo
 linear maps with noetherian ranges. Recall that if the scalar ring is noetherian
 (e.g a field), then "noetherian range" can be replaced by "finitely generated range". -/
 def IsQuasiInverse (u : V₃ →ₗ[K] V₂) (v : V₂ →ₗ[K] V₃) : Prop :=

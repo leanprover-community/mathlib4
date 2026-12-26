@@ -26,7 +26,7 @@ namespace Rat
 
 open Denumerable
 
-/-- **Denumerability of the Rational Numbers** -/
+/-- *Denumerability of the Rational Numbers* -/
 instance instDenumerable : Denumerable ℚ := ofEncodableOfInfinite ℚ
 
 end Rat
