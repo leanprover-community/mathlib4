@@ -4285,6 +4285,7 @@ public import Mathlib.Data.LawfulXor.Basic
 public import Mathlib.Data.LawfulXor.Equiv
 public import Mathlib.Data.List.AList
 public import Mathlib.Data.List.Basic
+public import Mathlib.Data.List.Bracelet
 public import Mathlib.Data.List.Chain
 public import Mathlib.Data.List.ChainOfFn
 public import Mathlib.Data.List.Count
