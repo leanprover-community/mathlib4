@@ -658,7 +658,7 @@ lemma Extension.ker_eq_comap_rename_of_injective (f : S →ₐ[R] S') (inj : Fun
     (RingHom.ext (fun x ↦ AlgHom.congr_fun algmap_eq' x))).trans
     (RingHom.ker_comp_of_injective _ inj))).symm
 
-lemma h1Cotangent_subsingleton_of_subalgebra
+lemma subsingleton_h1Cotangent_of_forall_finset
     (h : ∀ (s : Finset T), ∃ (S : Subalgebra R T),
       (s : Set T) ⊆ S ∧ Subsingleton (H1Cotangent R S)) :
     Subsingleton (H1Cotangent R T) := by
