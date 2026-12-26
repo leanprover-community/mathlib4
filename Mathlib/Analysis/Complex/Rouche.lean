@@ -27,10 +27,11 @@ then `f` and `g` have the same number of zeros (counted with multiplicities) in 
 ## Main results
 
 * `Complex.circleIntegral_logDeriv_smul_eq_finsum_divisor_closedBall`,
-  `Complex.circleIntegral_logDeriv_eq_finsum_divisor_closedBall`: the argument principle.
+  `Complex.circleIntegral_logDeriv_eq_finsum_divisor_closedBall`:
+  the argument principle for a function meromorphic on a closed disc.
 * `Complex.finsum_divisor_closedBall_eq_of_norm_sub_lt`: Rouché's theorem for meromorphic functions.
 * `Complex.finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt`: Rouché's theorem
-  for functions that are complex differentiable on an open disc and continuous on its closure.
+  for functions that are analytic an open disc and continuous on its closure.
 -/
 
 public section
@@ -151,7 +152,8 @@ theorem finsum_divisor_closedBall_eq_of_norm_sub_lt
     have hg₀ : ∀ z ∈ sphere c r, g z ≠ 0 := fun z hz ↦
       right_ne_zero_of_norm_sub_lt_add (hfg z hz)
     simpa [circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hfm hfa hf₀,
-      circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hgm hga hg₀, ← Int.cast_finsum']
+      circleIntegral_logDeriv_eq_finsum_divisor_closedBall hr hgm hga hg₀,
+      ← Int.cast_finsum_of_charZero]
       using circleIntegral_logDeriv_congr_of_norm_sub_lt hr hfa hga hfg
 
 /-- **Rouché's theorem** for functions analytic on a neighborhood of a closed ball:
