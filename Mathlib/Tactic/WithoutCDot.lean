@@ -9,9 +9,6 @@ public meta import Lean.Elab.SyntheticMVars
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `without_cdot()` elaborator
 -/

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locally Free Sheaves
 

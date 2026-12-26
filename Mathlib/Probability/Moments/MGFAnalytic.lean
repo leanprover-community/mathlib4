@@ -10,9 +10,6 @@ public import Mathlib.Probability.Moments.ComplexMGF
 import Mathlib.Analysis.Calculus.Taylor
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The moment-generating function is analytic
 

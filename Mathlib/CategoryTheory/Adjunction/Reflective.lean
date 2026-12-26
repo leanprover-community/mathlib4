@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.HomCongr
 
 import Mathlib.CategoryTheory.Functor.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reflective functors
 

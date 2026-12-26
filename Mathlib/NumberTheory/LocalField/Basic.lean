@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import Mathlib.RingTheory.Valuation.DiscreteValuativeRel
 import Mathlib.Topology.Algebra.Module.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definition of (Non-archimedean) local fields
 

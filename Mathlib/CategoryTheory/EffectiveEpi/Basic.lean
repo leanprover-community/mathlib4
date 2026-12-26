@@ -30,9 +30,9 @@ our notion of `EffectiveEpi` is often called "strict epi" in the literature.
 
 ## References
 
-- [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1, Example 2.1.12.
-- [nlab: _Effective Epimorphism_](https://ncatlab.org/nlab/show/effective+epimorphism) and
-- [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP) for the standard definitions.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+* [nlab: _Effective Epimorphism_](https://ncatlab.org/nlab/show/effective+epimorphism)
+* [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP)
 -/
 
 @[expose] public section
@@ -177,7 +177,7 @@ lemma EffectiveEpiFamily.hom_ext {B W : C} {α : Type*} (X : α → C) (π : (a 
     [EffectiveEpiFamily X π] (m₁ m₂ : B ⟶ W) (h : ∀ a, π a ≫ m₁ = π a ≫ m₂) :
     m₁ = m₂ := by
   have : m₂ = EffectiveEpiFamily.desc X π (fun a => π a ≫ m₂)
-      (fun a₁ a₂ g₁ g₂ h => by simp only [← assoc, h]) := by
+      (fun a₁ a₂ g₁ g₂ h => by simp [← assoc, h]) := by
     apply EffectiveEpiFamily.uniq; intro; rfl
   rw [this]
   exact EffectiveEpiFamily.uniq _ _ _ _ _ h

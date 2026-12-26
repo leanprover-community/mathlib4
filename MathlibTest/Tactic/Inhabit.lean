@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Inhabit
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace InhabitTests
 
 universe u

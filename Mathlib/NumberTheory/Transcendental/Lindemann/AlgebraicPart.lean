@@ -14,9 +14,6 @@ import Mathlib.FieldTheory.Normal.Closure
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.Invariant.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Lindemann-Weierstrass theorem
 
@@ -227,12 +224,11 @@ public theorem exists_add_sum_map_aroots_eq_zero {S : Type*} [Field S] [CharZero
     · simpa [u', v']
   open scoped AlgebraMonoidAlgebra in
   let A := FixedPoints.subalgebra ℚ ℚ[K] Gal(K/ℚ)
-  have : Algebra.IsIntegral A ℚ[K] := Algebra.IsInvariant.isIntegral A ℚ[K] Gal(K/ℚ)
   have : Algebra.IsIntegral A K[K] := Algebra.IsIntegral.trans ℚ[K]
   obtain ⟨f, f0, hf⟩ := (Algebra.IsIntegral.isIntegral (R := A) f).isAlgebraic
     |>.exists_ne_zero_map_algebraMap_eq_zero _ f0 hf
-  rw [Subalgebra.algebraMap_def, AddMonoidAlgebra.algebraMap_def, AlgHom.toRingHom_eq_coe,
-    RingHom.coe_coe, AddMonoidAlgebra.lift_mapRingHom_algebraMap] at hf
+  rw [Subalgebra.algebraMap_def, AddMonoidAlgebra.algebraMap_def, AlgHom.coe_toRingHom,
+    AddMonoidAlgebra.lift_mapRingHom_algebraMap] at hf
   obtain ⟨v, v0, hv⟩ := exists_sum_conjRootClass_eq_zero _ f f0 hf
   obtain ⟨b, hb, v', hbv, hv'⟩ := IsFractionRing.exists_linearCombination_eq_zero ℤ _ v hv
   obtain ⟨w', hw', h⟩ := exists_sum_conjRootClass_eq_add_sum_map_aroots ℤ φ v'

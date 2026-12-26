@@ -9,9 +9,6 @@ public import Mathlib.Basic.Rel
 
 import Mathlib.Data.Set.Pairwise.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform separation
 

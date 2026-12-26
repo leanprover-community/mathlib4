@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.BaseChange
 public import Mathlib.Algebra.Lie.Quotient
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Solvable Lie algebras
 
@@ -21,15 +18,15 @@ prove that it is solvable when the Lie algebra is Noetherian.
 
 ## Main definitions
 
-  * `LieAlgebra.derivedSeriesOfIdeal`
-  * `LieAlgebra.derivedSeries`
-  * `LieAlgebra.IsSolvable`
-  * `LieAlgebra.isSolvableAdd`
-  * `LieAlgebra.radical`
-  * `LieAlgebra.radicalIsSolvable`
-  * `LieAlgebra.derivedLengthOfIdeal`
-  * `LieAlgebra.derivedLength`
-  * `LieAlgebra.derivedAbelianOfIdeal`
+* `LieAlgebra.derivedSeriesOfIdeal`
+* `LieAlgebra.derivedSeries`
+* `LieAlgebra.IsSolvable`
+* `LieAlgebra.isSolvableAdd`
+* `LieAlgebra.radical`
+* `LieAlgebra.radicalIsSolvable`
+* `LieAlgebra.derivedLengthOfIdeal`
+* `LieAlgebra.derivedLength`
+* `LieAlgebra.derivedAbelianOfIdeal`
 
 ## Tags
 
@@ -469,7 +466,7 @@ theorem abelian_of_solvable_ideal_eq_bot_iff (I : LieIdeal R L) [h : IsSolvable 
   split
   · simp_all only [derivedLength_zero]
   · rename_i k h
-    obtain ⟨_, h₂⟩ := (derivedSeries_of_derivedLength_succ R L I k).mp h
+    obtain ⟨-, h₂⟩ := (derivedSeries_of_derivedLength_succ R L I k).mp h
     have h₃ : I ≠ ⊥ := by rintro rfl; apply h₂; apply derivedSeries_of_bot_eq_bot
     simp only [h₂, h₃]
 

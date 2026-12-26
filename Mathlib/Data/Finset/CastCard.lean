@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Int.Cast.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cardinality of a finite set and subtraction
 

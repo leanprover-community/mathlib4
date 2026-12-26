@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Quasiconvex
 public import Mathlib.Order.SaddlePoint
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Formalization of Sion's version of the von Neumann minimax theorem
 
 ## Statements
@@ -57,13 +54,13 @@ We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
 
 ## References
 
-- {cite "vonNeumann-1928"}[Neumann, John von (1928).
+* {cite "vonNeumann-1928"}[Neumann, John von (1928).
   ”Zur Theorie der Gesellschaftsspiele”. _Mathematische Annalen_ 100 (1): 295‑320]
 
-- {cite "Sion-1958"}[Sion, Maurice (1958).
+* {cite "Sion-1958"}[Sion, Maurice (1958).
   ”On general minimax theorems”. _Pacific Journal of Mathematics_ 8 (1): 171‑76.]
 
-- {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
+* {cite "Komiya-1988"}[Komiya, Hidetoshi (1988).
   “Elementary Proof for Sion’s Minimax Theorem”. _Kodai Mathematical Journal_ 11 (1).]
 -/
 
@@ -309,7 +306,7 @@ public theorem exists_lt_iInf_of_lt_iInf_of_finite
     generalizing X with
   | empty => simpa using ht _ ne_X.choose_spec
   | @insert b s _ hs hrec =>  -- insert case
-    have hb : (b ∈ Y) := hsY (mem_insert b s)
+    have hb : (b ∈ Y) := hsY (mem_insert_self b s)
     let X' := X ∩ (fun x ↦ f x b) ⁻¹' Iic t
     rcases Set.eq_empty_or_nonempty X' with X'_e | X'_ne
     · -- When `X'` is empty, we may set `y0 := b`
@@ -356,9 +353,9 @@ public theorem minimax
   apply le_antisymm
   -- the obvious inequality
   · rw [le_isGLB_iff hinf_sup, mem_lowerBounds]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     rw [isLUB_le_iff hsup_inf, mem_upperBounds]
-    rintro _ ⟨y, hy, rfl⟩
+    rintro - ⟨y, hy, rfl⟩
     trans f x y
     · exact (hinf_x y hy).1 ⟨x, hx, rfl⟩
     · exact (hsup_y x hx).1 ⟨y, hy, rfl⟩
@@ -462,7 +459,7 @@ public theorem minimax' : (⨅ x ∈ X, ⨆ y ∈ Y, f x y) = ⨆ y ∈ Y, ⨅ x
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' in
 /-- The Sion-von Neumann minimax theorem (saddle point form),
 case of complete linear orders. -/
-public theorem exists_saddlePointOn' :
+public theorem exists_saddlePointOn :
     ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   have hlsc : LowerSemicontinuousOn (fun x => ⨆ y ∈ Y, f x y) X := fun x hx ↦ by
     apply lowerSemicontinuousWithinAt_iSup
@@ -481,13 +478,16 @@ public theorem exists_saddlePointOn' :
   refine le_trans ?_ (iSup₂_le_iff.mpr hb')
   rw [minimax' ne_X cX kX hfy hfy' cY hfx hfx']
 
+@[deprecated (since := "2026-11-23")]
+public alias exists_saddlePointOn' := Sion.exists_saddlePointOn
+
 end CompleteLinearOrder
 
 section DedekindMacNeille
 
-variable {E F β γ : Type*} [LinearOrder β]
+variable {E F Z γ : Type*} [LinearOrder Z]
 
-variable {X : Set E} {Y : Set F} {f : E → F → β}
+variable {X : Set E} {Y : Set F} {f : E → F → Z}
 variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
     [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     (ne_X : X.Nonempty) (cX : Convex ℝ X) (kX : IsCompact X)
@@ -500,29 +500,29 @@ variable [TopologicalSpace F] [AddCommGroup F] [Module ℝ F]
   (hfx : ∀ x ∈ X, UpperSemicontinuousOn (fun y : F => f x y) Y)
   (hfx' : ∀ x ∈ X, QuasiconcaveOn ℝ Y fun y => f x y)
 
-/- The following lines essentially assume that `β` has a densely ordered completion.
-(The Dedekind MacNeille completion is not densely ordered unless `β` is.) -/
-variable [TopologicalSpace β] [OrderTopology β]
-variable {γ : Type*} [CompleteLinearOrder γ] [DenselyOrdered γ]
-  [TopologicalSpace γ] [OrderTopology γ]
-  {ι : β ↪o γ} (hι : Continuous ι)
+/- The following lines essentially assume that `Z` has a densely ordered completion.
+(The Dedekind MacNeille completion is not densely ordered unless `Z` is.) -/
+variable [TopologicalSpace Z] [OrderTopology Z]
+variable {W : Type*} [CompleteLinearOrder W] [DenselyOrdered W]
+  [TopologicalSpace W] [OrderTopology W]
+  {ι : Z ↪o W} (hι : Continuous ι)
 
 include ne_X ne_Y cX cY kX kY hfx hfx' hfy hfy' hι in
 /-- The minimax theorem, in the saddle point form,
-when `β` is given a Dedekind-MacNeille completion `ι : β ↪o γ` -/
+when `Z` is given a Dedekind-MacNeille completion `ι : Z ↪o W` -/
 public theorem DMCompletion.exists_isSaddlePointOn :
   ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y f a b := by
   -- Reduce to the cae of EReal-valued functions
-  let φ : E → F → γ := fun x y ↦ ι (f x y)
+  let φ : E → F → W := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (fun y ↦ φ x y) Y := by
-    convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
+    exact Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
   have hφx' (x) (hx : x ∈ X) : QuasiconcaveOn ℝ Y fun y ↦ φ x y := by
-    convert! (hfx' x hx).monotone_comp ι.monotone
+    exact (hfx' x hx).monotone_comp ι.monotone
   have hφy (y) (hy : y ∈ Y) : LowerSemicontinuousOn (fun x ↦ φ x y) X := by
-    convert! Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
+    exact Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
   have hφy' (y) (hy : y ∈ Y) : QuasiconvexOn ℝ X fun x ↦ φ x y := by
-    convert! (hfy' y hy).monotone_comp ι.monotone
+    exact (hfy' y hy).monotone_comp ι.monotone
   obtain ⟨a, ha, b, hb, hab⟩ :=
     exists_isSaddlePointOn' ne_X kX hφy hφy' cY kY hφx hφx' cX ne_Y
   use a, ha, b, hb

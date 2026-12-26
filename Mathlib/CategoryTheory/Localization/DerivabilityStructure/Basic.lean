@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.GuitartExact.Opposite
 public import Mathlib.CategoryTheory.Localization.Resolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivability structures
 

@@ -155,7 +155,7 @@ This is the database-agnostic core of every cross-reference attribute's `add` ha
 
 TODO: due to the docstring extension being `.async .asyncEnv`, this can only add new docstrings
 and not replace them. We do not know a good alternative.
-See Zulip: https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323
+See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323`
 -/
 def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : CoreM Unit := do
   let oldDoc := (← findDocString? (← getEnv) decl).getD ""
@@ -325,15 +325,15 @@ def pibaseIdParser : Parser :=
 /-! ## DLMF parser -/
 
 /-- `dlmfId` is the node kind of DLMF references:
-generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
-See https://dlmf.nist.gov/help/cite for more details on the permalink format.
+generally `<chapter_no>.<section_no>.E<equation_no>` (e.g. `5.4.E1`).
+See {url}`https://dlmf.nist.gov/help/cite` for more details on the permalink format.
 Note that while underscores are not mentioned in the DLMF permalink table, they are
 supported and present in some actual links for equations. -/
 abbrev dlmfIdKind : SyntaxNodeKind := `dlmfId
 
 /-- The main parser for DLMF references:
-generally <chapter_no>.<section_no>.E<equation_no> (e.g. `5.4.E1`).
-See https://dlmf.nist.gov/help/cite for more details on the permalink format.
+generally `<chapter_no>.<section_no>.E<equation_no>` (e.g. `5.4.E1`).
+See {url}`https://dlmf.nist.gov/help/cite` for more details on the permalink format.
 Note that while underscores are not mentioned in the DLMF permalink table, they are
 supported and present in some actual links for equations. -/
 def dlmfIdFn : ParserFn := fun c s =>

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Projective
 public import Mathlib.RingTheory.Flat.IsBaseChange
+public import Mathlib.RingTheory.Localization.Algebra
 public import Mathlib.RingTheory.Localization.BaseChange
 
 import Mathlib.LinearAlgebra.LeftExact
@@ -299,7 +300,7 @@ instance prod [Module.FinitePresentation R M] [Module.FinitePresentation R N] :
   have hf : Function.Surjective (LinearMap.fst R M N) := LinearMap.fst_surjective
   have : FinitePresentation R ↥(LinearMap.ker (LinearMap.fst R M N)) := by
     rw [LinearMap.ker_fst]
-    exact .of_equiv (LinearEquiv.ofInjective (LinearMap.inr R M N) LinearMap.inr_injective)
+    exact .of_equiv (Submodule.sndEquiv R M N).symm
   apply Module.finitePresentation_of_ker (.fst R M N) hf
 
 instance pi {ι : Type*} (M : ι → Type*)
@@ -447,6 +448,64 @@ lemma Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule
 variable {M' : Type*} [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] M') [IsLocalizedModule S f]
 variable {N' : Type*} [AddCommGroup N'] [Module R N'] (g : N →ₗ[R] N') [IsLocalizedModule S g]
 
+lemma Module.Finite.exists_localizedModuleMap_powers_eq [Module.Finite R M] {u v : M →ₗ[R] N}
+    (hf : IsLocalizedModule.map S f g u = IsLocalizedModule.map S f g v) :
+    ∃ r ∈ S, ∀ (t : R),
+      r ∣ t → LocalizedModule.map (.powers t) u = LocalizedModule.map (.powers t) v := by
+  obtain ⟨s, hs⟩ : ∃ (s : S), s • u = s • v := by
+    refine Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S g u v ?_
+    ext x
+    simpa using DFunLike.congr_fun hf (f x)
+  refine ⟨s, s.property, fun t ht ↦ LinearMap.restrictScalars_injective R ?_⟩
+  refine IsLocalizedModule.linearMap_ext (.powers t) (LocalizedModule.mkLinearMap _ _)
+    (LocalizedModule.mkLinearMap _ _) ?_
+  ext x
+  dsimp
+  simp only [LocalizedModule.mkLinearMap_apply, LocalizedModule.map_mk, LocalizedModule.mk_eq,
+    one_smul, Subtype.exists, Submonoid.mk_smul, exists_prop]
+  refine ⟨t, ⟨1, by simp⟩, ?_⟩
+  obtain ⟨a, rfl⟩ := exists_eq_mul_left_of_dvd ht
+  simp only [mul_smul, ← Submonoid.smul_def, ← LinearMap.smul_apply, hs]
+
+open Localization IsLocalizedModule in
+lemma Module.Finite.exists_lTensor_away_eq [Module.Finite R M] {u v : M →ₗ[R] N}
+    (hf : IsLocalizedModule.map S f g u = IsLocalizedModule.map S f g v) :
+    ∃ r ∈ S, ∀ (t : R), r ∣ t → u.lTensor (Away t) = v.lTensor (Away t) := by
+  obtain ⟨r, hr, h⟩ := exists_localizedModuleMap_powers_eq _ _ _ hf
+  refine ⟨r, hr, fun t ht ↦ ?_⟩
+  rw [← map_tensorProductMk_eq_lTensor (.powers t), ← map_tensorProductMk_eq_lTensor (.powers t),
+    map_eq_map_iff_localizedModule]
+  apply h t ht
+
+lemma Module.Finite.exists_algebraTensorProductMap_id_eq {A B : Type*} [CommRing A] [CommRing B]
+    [Algebra R A] [Algebra R B] [Module.Finite R A] (Rₚ : Type*) (Aₚ Bₚ : Type*) [CommRing Rₚ]
+    [CommRing Aₚ] [CommRing Bₚ] [Algebra R Rₚ] [Algebra R Aₚ] [Algebra R Bₚ] [Algebra Rₚ Aₚ]
+    [Algebra Rₚ Bₚ] [Algebra A Aₚ] [Algebra B Bₚ] [IsScalarTower R A Aₚ] [IsScalarTower R B Bₚ]
+    [IsScalarTower R Rₚ Aₚ] [IsScalarTower R Rₚ Bₚ] [IsLocalization S Rₚ]
+    [IsLocalization (Algebra.algebraMapSubmonoid A S) Aₚ]
+    [IsLocalization (Algebra.algebraMapSubmonoid B S) Bₚ] (f g : A →ₐ[R] B)
+    (hf : IsLocalization.mapₐ S Rₚ Aₚ Bₚ f = IsLocalization.mapₐ S Rₚ Aₚ Bₚ g) :
+    ∃ r ∈ S, ∀ (t : R), r ∣ t →
+      Algebra.TensorProduct.map (.id (Localization.Away t) (Localization.Away t)) f =
+        Algebra.TensorProduct.map (.id (Localization.Away t) (Localization.Away t)) g := by
+  have :
+      IsLocalizedModule.map S
+        (IsScalarTower.toAlgHom _ A Aₚ).toLinearMap (IsScalarTower.toAlgHom R B Bₚ).toLinearMap
+        f.toLinearMap =
+      IsLocalizedModule.map S
+        (IsScalarTower.toAlgHom R A Aₚ).toLinearMap (IsScalarTower.toAlgHom R B Bₚ).toLinearMap
+        g.toLinearMap := by
+    apply IsLocalizedModule.linearMap_ext S (IsScalarTower.toAlgHom R A Aₚ).toLinearMap
+        (IsScalarTower.toAlgHom R B Bₚ).toLinearMap
+    ext x
+    simp only [LinearMap.coe_comp, Function.comp_apply, IsLocalizedModule.map_apply]
+    simpa using congr($(hf) (algebraMap A Aₚ x))
+  obtain ⟨r, hr, h⟩ := Module.Finite.exists_lTensor_away_eq S
+    (IsScalarTower.toAlgHom R A Aₚ).toLinearMap (IsScalarTower.toAlgHom R B Bₚ).toLinearMap this
+  refine ⟨r, hr, fun t ht ↦ ?_⟩
+  ext x
+  simpa using congr($(h t ht) (1 ⊗ₜ x))
+
 /--
 Let `M` be a finite `R`-module, and `N` be a finitely presented `R`-module.
 If `l : M →ₗ[R] N` is a linear map whose localization at `S : Submonoid R` is bijective,
@@ -586,7 +645,7 @@ instance Module.FinitePresentation.isLocalizedModule_map [Module.FinitePresentat
     obtain ⟨h', s, e⟩ := Module.FinitePresentation.exists_lift_of_isLocalizedModule S g (h ∘ₗ f)
     refine ⟨⟨h', s⟩, ?_⟩
     apply IsLocalizedModule.ext S f (IsLocalizedModule.map_units g)
-    refine e.symm.trans (by ext; simp)
+    exact e.symm.trans (by ext; simp)
   · intro h₁ h₂ e
     apply Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S g
     ext x
@@ -620,7 +679,7 @@ lemma IsLocalizedModule.exists_isLocalizedModule_powers_of_finitePresentation
   refine ⟨r, hrp, ⟨fun x ↦ IsLocalizedModule.map_units f ⟨x, hrp' x.property⟩, ?_, ?_⟩⟩
   · intro y
     obtain ⟨x, hx⟩ := (H _ dvd_rfl).2 (LocalizedModule.mkLinearMap _ _ y)
-    obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, rfl⟩ := IsLocalizedModule.mk'_surjective
+    obtain ⟨⟨x, ⟨-, n, rfl⟩⟩, rfl⟩ := IsLocalizedModule.mk'_surjective
       (.powers r) (LocalizedModule.mkLinearMap _ _) x
     obtain ⟨m, hm⟩ : ∃ m, r ^ (m + n) • y = f (r ^ m • x) := by
       simpa [LocalizedModule.map, IsLocalizedModule.mk_eq_mk', -IsLocalizedModule.mk'_one,

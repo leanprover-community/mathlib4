@@ -9,9 +9,6 @@ public import Mathlib.Topology.Category.CompHaus.Basic
 
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Compactly generated topological spaces
 

@@ -9,9 +9,6 @@ public import Mathlib.Topology.Sequences
 
 import Mathlib.Topology.Perfect
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Countably compact sets
 
@@ -198,7 +195,7 @@ only if `s` is countably compact. -/
 theorem Topology.IsInducing.isCountablyCompact_iff {f : E → F} (hf : IsInducing f) :
     IsCountablyCompact A ↔ IsCountablyCompact (f '' A) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot Fc F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ A, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ A, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 
@@ -243,7 +240,7 @@ instance (priority := 50) [SequentialSpace E] [CountablyCompactSpace E] :
   -- being a cluster point.
   obtain ⟨a, ha⟩ : ∃ a ∈ A, MapClusterPt a atTop x := by
     refine isCountablyCompact_iff_seq_clusterPt.1 this _ (.of_forall fun n => ?_)
-    exact mem_iUnion_of_mem n <| subset_closure <| mem_singleton (x n)
+    exact mem_iUnion_of_mem n <| subset_closure <| mem_singleton_self (x n)
   obtain ⟨k, hk⟩ : ∃ k, ∀ n > k, a ∉ closure {x n} := by
     by_contra!
     obtain ⟨φ, hφ1, hφ2⟩ := Nat.exists_strictMono_subsequence this

@@ -13,9 +13,6 @@ import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.QuadraticForm.Dual
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of bases for crystallographic root systems
 

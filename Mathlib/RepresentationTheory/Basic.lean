@@ -15,13 +15,13 @@ representations.
 
 ## Main definitions
 
-  * `Representation`
-  * `Representation.directSum`
-  * `Representation.prod`
-  * `Representation.tprod`
-  * `Representation.linHom`
-  * `Representation.dual`
-  * `Representation.free`
+* `Representation`
+* `Representation.directSum`
+* `Representation.prod`
+* `Representation.tprod`
+* `Representation.linHom`
+* `Representation.dual`
+* `Representation.free`
 
 ## Implementation notes
 
@@ -632,17 +632,14 @@ theorem tprod_apply (g : G) : (ρV ⊗ ρW) g = TensorProduct.map (ρV g) (ρW g
 theorem smul_tprod_one_asModule (r : k[G]) (x : V) (y : W) :
     r • (show (ρV.tprod 1).asModule from x ⊗ₜ y) = (r • show ρV.asModule from x) ⊗ₜ y := by
   change asAlgebraHom (ρV ⊗ 1) _ _ = asAlgebraHom ρV _ _ ⊗ₜ _
-  simp only [asAlgebraHom_def, MonoidAlgebra.lift_apply, tprod_apply, MonoidHom.one_apply,
-    LinearMap.finsupp_sum_apply, LinearMap.smul_apply, TensorProduct.map_tmul, one_apply_eq_self]
-  simp only [Finsupp.sum, TensorProduct.sum_tmul]
+  simp only [asAlgebraHom_def, lift_apply, Finsupp.sum, tprod_apply, one_apply, coe_sum, coe_smul,
+    Finset.sum_apply, Pi.smul_apply, map_tmul, one_apply_eq_self, sum_tmul]
   rfl
 
 theorem smul_one_tprod_asModule (r : k[G]) (x : V) (y : W) :
     r • (show (1 ⊗ ρW).asModule from x ⊗ₜ y) = x ⊗ₜ (r • show ρW.asModule from y) := by
   change asAlgebraHom (1 ⊗ ρW) _ _ = _ ⊗ₜ asAlgebraHom ρW _ _
-  simp only [asAlgebraHom_def, MonoidAlgebra.lift_apply, tprod_apply, MonoidHom.one_apply,
-    LinearMap.finsupp_sum_apply, LinearMap.smul_apply, TensorProduct.map_tmul, one_apply_eq_self]
-  simp only [Finsupp.sum, TensorProduct.tmul_sum, TensorProduct.tmul_smul]
+  simp [asAlgebraHom_def, MonoidAlgebra.lift_apply, Finsupp.sum, TensorProduct.tmul_sum]
 
 end TensorProduct
 
@@ -682,11 +679,11 @@ def dual : Representation k G (Module.Dual k V) where
 theorem dual_apply (g : G) : (dual ρV) g = Module.Dual.transpose (R := k) (ρV g⁻¹) :=
   rfl
 
-/-- Given $k$-modules $V, W$, there is a homomorphism $φ : V^* ⊗ W → Hom_k(V, W)$
+/-- Given `k`-modules `V, W`, there is a homomorphism $`φ : V^* ⊗ W → Hom_k(V, W)`
 (implemented by `dualTensorHom` in `Mathlib/LinearAlgebra/Contraction.lean`).
-Given representations of $G$ on $V$ and $W$,there are representations of $G$ on $V^* ⊗ W$ and on
-$Hom_k(V, W)$.
-This lemma says that $φ$ is $G$-linear.
+Given representations of `G` on `V` and `W`,there are representations of `G` on $`V^* ⊗ W` and on
+$`Hom_k(V, W)`.
+This lemma says that `φ` is `G`-linear.
 -/
 theorem dualTensorHom_comm (g : G) :
     dualTensorHom k V W ∘ₗ TensorProduct.map (ρV.dual g) (ρW g) =

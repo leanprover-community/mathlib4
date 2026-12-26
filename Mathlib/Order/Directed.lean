@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Set.Image
 public import Mathlib.Util.Delaborators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Directed indexed families and sets
 
@@ -74,13 +71,13 @@ theorem directedOn_image {s : Set β} {f : β → α} :
 @[to_dual directedOn_ge_image]
 theorem Monotone.directedOn_le_image [LinearOrder α] [Preorder β] {f : α → β} (hf : Monotone f)
     (s : Set α) : DirectedOn (· ≤ ·) (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact ⟨_, Set.mem_image_of_mem _ (max_rec' _ hx hy), hf (le_max_left x y), hf (le_max_right x y)⟩
 
 @[to_dual directedOn_ge_image]
 theorem Antitone.directedOn_le_image [LinearOrder α] [Preorder β] {f : α → β} (hf : Antitone f)
     (s : Set α) : DirectedOn (· ≤ ·) (f '' s) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact ⟨_, Set.mem_image_of_mem _ (min_rec' _ hx hy), hf (min_le_left x y), hf (min_le_right x y)⟩
 
 @[to_dual directedOn_ge_range]
@@ -126,7 +123,7 @@ theorem DirectedOn.mono_comp {r : α → α → Prop} {rb : β → β → Prop} 
 lemma directedOn_onFun_iff {r : α → α → Prop} {f : β → α} {s : Set β} :
     DirectedOn (r on f) s ↔ DirectedOn r (f '' s) := by
   refine ⟨DirectedOn.mono_comp (by simp), fun h x hx y hy ↦ ?_⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hz'⟩ := h (f x) (Set.mem_image_of_mem f hx) (f y)
+  obtain ⟨-, ⟨z, hz, rfl⟩, hz'⟩ := h (f x) (Set.mem_image_of_mem f hx) (f y)
     (Set.mem_image_of_mem f hy)
   grind
 
@@ -257,7 +254,7 @@ theorem Set.Subsingleton.directedOn [Std.Refl r] {s : Set α} (h : s.Subsingleto
 protected theorem DirectedOn.insert [Std.Refl r] (a : α) {s : Set α} (hd : DirectedOn r s)
     (ha : ∀ b ∈ s, ∃ c ∈ s, a ≼ c ∧ b ≼ c) : DirectedOn r (insert a s) := by
   rintro x (rfl | hx) y (rfl | hy)
-  · exact ⟨y, Set.mem_insert _ _, refl _, refl _⟩
+  · exact ⟨y, Set.mem_insert_self _ _, refl _, refl _⟩
   · obtain ⟨w, hws, hwr⟩ := ha y hy
     exact ⟨w, Set.mem_insert_of_mem _ hws, hwr⟩
   · obtain ⟨w, hws, hwr⟩ := ha x hx

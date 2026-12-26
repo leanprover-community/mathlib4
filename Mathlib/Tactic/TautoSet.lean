@@ -37,7 +37,7 @@ In other words, this tactic proves propositional tautologies, expressed in the l
 This is a finishing tactic: it either closes the goal or raises an error.
 
 Examples:
-```lean
+```code lean
 example {α} (A B C D : Set α) (h1 : A ⊆ B) (h2 : C ⊆ D) : C \ B ⊆ D \ A := by
   tauto_set
 

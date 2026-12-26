@@ -7,11 +7,7 @@ module
 
 public import Mathlib.Init
 
-import Lean.Meta.AppBuilder
 import Lean.Meta.Coe
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Additions to `Lean.Meta.Basic`
@@ -128,3 +124,10 @@ def Lean.Meta.ensureIsSort (e : Expr) : MetaM Expr := do
   if ty.isSort then return e else (← coerceToSort? e).getDM <|
     throwError "Expected{indentD e}\nof type{indentD ty}\nto be a Sort, or to be coercible to \
       a Sort"
+
+-- TODO: should this be in Mathlib.Lean.Expr.Basic instead?
+/-- If an expression `e` is a function application, `e.getApp` returns the head symbol of the
+function application. (Otherwise, it returns `e`.) -/
+meta def _root_.Lean.Expr.getApp : Expr → Expr
+| .app f _ => f
+| e => e

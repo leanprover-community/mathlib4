@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Commute.Basic
 public import Mathlib.Algebra.Group.SelfInv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Torsion-free monoids and groups
 

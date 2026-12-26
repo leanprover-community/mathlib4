@@ -11,9 +11,6 @@ public import Mathlib.Topology.UniformSpace.Matrix
 
 import Mathlib.Analysis.Matrix.Normed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices with entries in a C⋆-algebra
 
@@ -23,10 +20,10 @@ it the operator norm, and this norm makes `CStarMatrix n n A` a C⋆-algebra.
 
 ## Main declarations
 
-+ `CStarMatrix m n A`: the type copy
-+ `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
+* `CStarMatrix m n A`: the type copy
+* `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
     form a non-unital C⋆-algebra
-+ `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
+* `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
     unital C⋆-algebra
 
 ## Implementation notes

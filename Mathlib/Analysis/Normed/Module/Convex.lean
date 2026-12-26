@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Group.Pointwise
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Metric properties of convex sets in normed spaces
 
@@ -169,20 +166,20 @@ theorem convexHull_ediam (s : Set E) : ediam (convexHull ℝ s) = ediam s := by
 /-- Diameter of the convex hull of a set `s` equals the emetric diameter of `s`. -/
 @[simp]
 theorem convexHull_diam (s : Set E) : diam (convexHull ℝ s) = diam s := by
-  simp only [diam, convexHull_ediam]
+  simp [diam]
 
 /-- Convex hull of `s` is bounded if and only if `s` is bounded. -/
 @[simp]
 theorem isBounded_convexHull {s : Set E} :
     Bornology.IsBounded (convexHull ℝ s) ↔ Bornology.IsBounded s := by
-  simp only [isBounded_iff_ediam_ne_top, convexHull_ediam]
+  simp [isBounded_iff_ediam_ne_top]
 
 instance (priority := 100) NormedSpace.instPathConnectedSpace : PathConnectedSpace E :=
   IsTopologicalAddGroup.pathConnectedSpace
 
 /-- The set of vectors in the same ray as `x` is connected. -/
 theorem isConnected_setOfPred_sameRay (x : E) : IsConnected { y | SameRay ℝ x y } := by
-  by_cases hx : x = 0; · simpa [hx] using isConnected_univ (α := E)
+  by_cases hx : x = 0; · simpa [hx] using isConnected_univ (X := E)
   simp_rw [← exists_nonneg_left_iff_sameRay hx]
   exact isConnected_Ici.image _ (by fun_prop)
 

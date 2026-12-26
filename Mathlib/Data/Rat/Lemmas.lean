@@ -11,9 +11,6 @@ public import Mathlib.Data.PNat.Defs
 
 import Mathlib.Algebra.GroupWithZero.Divisibility
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further lemmas for the Rational Numbers
 -/

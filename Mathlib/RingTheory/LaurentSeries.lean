@@ -14,9 +14,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Laurent Series
 
@@ -899,7 +896,6 @@ theorem coe_range_dense : DenseRange ((↑) : K⟮X⟯ → K⸨X⸩) := by
   rw [uniformity_eq_comap_neg_add_nhds_zero] at hV
   obtain ⟨T, hT₀, hT₁⟩ := hV
   obtain ⟨γ, hγ⟩ := Valued.mem_nhds_zero.mp hT₀
-  have := embedding γ.val
   obtain ⟨P, hP⟩ := exists_ratFunc_val_lt f
     <| γ.map (embedding (f := ((valued K).v : K⸨X⸩ →*₀ ℤᵐ⁰)))
   use P
@@ -1217,7 +1213,7 @@ lemma algebraMap_C_mem_adicCompletionIntegers (x : K) :
       adicCompletionIntegers K⟮X⟯ (idealX K) := by
   have : HahnSeries.C x = ofPowerSeries ℤ K (PowerSeries.C x) := by
     simp [C_apply, ofPowerSeries_C]
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this]
+  simp only [RingHom.comp_apply, this]
   apply LaurentSeriesRingEquiv_mem_valuationSubring
 
 instance : Algebra K ((idealX K).adicCompletionIntegers K⟮X⟯) :=

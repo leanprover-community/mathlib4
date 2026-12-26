@@ -13,6 +13,10 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 We say that `F` creates limits of `K` if, given any limit cone `c` for `K ⋙ F`
 (i.e. below), we can lift it to a cone "above", and further that `F` reflects
 limits for `K`.
+
+## References
+
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_]
 -/
 
 @[expose] public section
@@ -62,7 +66,7 @@ structure LiftableCocone (K : J ⥤ C) (F : C ⥤ D) (c : Cocone (K ⋙ F)) wher
   /-- the isomorphism expressing that `liftedCocone` lifts the given cocone -/
   validLift : F.mapCocone liftedCocone ≅ c
 
-/-- Definition 3.3.1 of [Riehl].
+/-- Definition 3.3.1 of {cite "riehl2017"}[Riehl 2017].
 We say that `F` creates limits of `K` if, given any limit cone `c` for `K ⋙ F`
 (i.e. below) we can lift it to a cone "above", and further that `F` reflects
 limits for `K`.
@@ -96,7 +100,7 @@ class CreatesLimitsOfSize (F : C ⥤ D) where
 abbrev CreatesLimits (F : C ⥤ D) :=
   CreatesLimitsOfSize.{v₂, v₂} F
 
-/-- Dual of definition 3.3.1 of [Riehl].
+/-- Dual of definition 3.3.1 of {cite "riehl2017"}[Riehl 2017].
 We say that `F` creates colimits of `K` if, given any limit cocone `c` for
 `K ⋙ F` (i.e. below) we can lift it to a cocone "above", and further that `F`
 reflects limits for `K`.
@@ -334,7 +338,7 @@ def createsLimitOfFullyFaithfulOfIso' {K : J ⥤ C} {F : C ⥤ D} [F.Full] [F.Fa
           naturality := fun Y Z f =>
             F.map_injective <| by
               simpa using (l.w f).symm } }
-    (Cone.ext i fun j => by simp only [Functor.map_preimage, Functor.mapCone_π_app])
+    (Cone.ext i fun j => by simp)
 
 -- Notice however that even if the isomorphism is `Iso.refl _`,
 -- this construction will insert additional identity morphisms in the cone maps,

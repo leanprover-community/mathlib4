@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Category.CompHaus.Limits
 public import Mathlib.Topology.Category.CompHausLike.EffectiveEpi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Effective epimorphisms in `CompHaus`
 

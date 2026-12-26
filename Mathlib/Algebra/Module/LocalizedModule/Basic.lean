@@ -51,7 +51,7 @@ variable (T : Type*) [CommSemiring T] [Algebra R T] [IsLocalization S T]
 variable (T' : Type*) [CommSemiring T'] [Algebra R T'] [IsLocalization S T']
 
 /-- The equivalence relation on `M × S` where `(m1, s1) ≈ (m2, s2)` if and only if
-for some (u : S), u * (s2 • m1 - s1 • m2) = 0 -/
+for some `(u : S)`, `u * (s2 • m1 - s1 • m2) = 0` -/
 def r (a b : M × S) : Prop :=
   ∃ u : S, u • b.2 • a.1 = u • a.2 • b.1
 
@@ -123,7 +123,7 @@ def liftOn {α : Type*} (x : LocalizedModule S M) (f : M × S → α)
   Quotient.liftOn x f (by simpa +instances only [r.setoid, ← oreEqv_eq_r S M] using wd)
 
 theorem liftOn_mk {α : Type*} {f : M × S → α} (wd : ∀ (p p' : M × S), p ≈ p' → f p = f p')
-    (m : M) (s : S) : liftOn (mk m s) f wd = f ⟨m, s⟩ := by convert! Quotient.liftOn_mk f wd ⟨m, s⟩
+    (m : M) (s : S) : liftOn (mk m s) f wd = f ⟨m, s⟩ := Quotient.liftOn_mk f wd ⟨m, s⟩
 
 /-- If `f : M × S → M × S → α` respects the equivalence relation `LocalizedModule.r`, then
 `f` descents to a map `LocalizedModule M S → LocalizedModule M S → α`.
@@ -135,7 +135,7 @@ def liftOn₂ {α : Type*} (x y : LocalizedModule S M) (f : M × S → M × S �
 theorem liftOn₂_mk {α : Type*} (f : M × S → M × S → α)
     (wd : ∀ (p q p' q' : M × S), p ≈ p' → q ≈ q' → f p q = f p' q') (m m' : M)
     (s s' : S) : liftOn₂ (mk m s) (mk m' s') f wd = f ⟨m, s⟩ ⟨m', s'⟩ := by
-  convert! Quotient.liftOn₂_mk f wd _ _
+  exact Quotient.liftOn₂_mk f wd _ _
 
 /-- If `S` contains `0` then the localization at `S` is trivial. -/
 theorem subsingleton (h : 0 ∈ S) : Subsingleton (LocalizedModule S M) := by
@@ -156,7 +156,7 @@ theorem mk_neg {M : Type*} [AddCommGroup M] [Module R M] {m : M} {s : S} :
 The multiplication on the localized module.
 Note that this gives a diamond with the instance on `R[S⁻¹]` (which does not require commutativity),
 but is defeq to it under `with_reducible_and_instances`.
-See https://github.com/leanprover-community/mathlib4/pull/25671 for an approach to generalize this
+See {url}`https://github.com/leanprover-community/mathlib4/pull/25671` for an approach to generalize this
 but it requires right `R` actions on `R`-algebras.
 -/
 protected def mul {A : Type*} [Semiring A] [Algebra R A] {S : Submonoid R}
@@ -736,10 +736,10 @@ lemma IsLocalizedModule.restrictScalars (S : Submonoid R) [Module A M]
     simp only [← IsScalarTower.algebraMap_apply, Module.End.isUnit_iff] at this ⊢
     exact this
   surj y := by
-    obtain ⟨⟨x, ⟨_, ⟨r, ⟨hr₁, rfl⟩⟩⟩⟩, hx⟩ := h.surj y
+    obtain ⟨⟨x, ⟨-, ⟨r, ⟨hr₁, rfl⟩⟩⟩⟩, hx⟩ := h.surj y
     exact ⟨⟨x, ⟨r, hr₁⟩⟩, by simpa [Submonoid.smul_def] using hx⟩
   exists_of_eq {x₁ x₂} e := by
-    obtain ⟨⟨_, ⟨r, ⟨hr, rfl⟩⟩⟩, hc⟩ := h.exists_of_eq e
+    obtain ⟨⟨-, ⟨r, ⟨hr, rfl⟩⟩⟩, hc⟩ := h.exists_of_eq e
     exact ⟨⟨r, hr⟩, by simpa [Submonoid.smul_def] using hc⟩
 
 lemma IsLocalizedModule.restrictScalars_powers [Module A M]
@@ -756,7 +756,7 @@ lemma IsLocalizedModule.of_restrictScalars (S : Submonoid R)
     (f : M →ₗ[A] N) [IsLocalizedModule S (f.restrictScalars R)] :
     IsLocalizedModule (Algebra.algebraMapSubmonoid A S) f where
   map_units x := by
-    obtain ⟨_, x, hx, rfl⟩ := x
+    obtain ⟨-, x, hx, rfl⟩ := x
     have := IsLocalizedModule.map_units (f.restrictScalars R) ⟨x, hx⟩
     simp only [← IsScalarTower.algebraMap_apply, Module.End.isUnit_iff] at this ⊢
     exact this
@@ -765,7 +765,7 @@ lemma IsLocalizedModule.of_restrictScalars (S : Submonoid R)
     exact ⟨⟨x, ⟨_, t, t.property, rfl⟩⟩, by simpa [Submonoid.smul_def] using e⟩
   exists_of_eq {x₁ x₂} e := by
     obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := S) (f := f.restrictScalars R) e
-    refine ⟨⟨_, c, c.property, rfl⟩, by simpa [Submonoid.smul_def]⟩
+    exact ⟨⟨_, c, c.property, rfl⟩, by simpa [Submonoid.smul_def]⟩
 
 lemma IsLocalizedModule.restrictScalars_iff (S : Submonoid R)
     {N : Type*} [AddCommMonoid N] [Module R N] [Module A M] [Module A N]
@@ -1266,7 +1266,7 @@ variable (M)
 /-- The linear map `(LocalizedModule S M) → (LocalizedModule S M)` from `iso` is the identity. -/
 lemma iso_localizedModule_eq_refl : iso S (mkLinearMap S M) = refl R (LocalizedModule S M) := by
   let f := mkLinearMap S M
-  obtain ⟨e, _, univ⟩ := is_universal S f f (map_units f)
+  obtain ⟨e, -, univ⟩ := is_universal S f f (map_units f)
   rw [← toLinearMap_inj, univ (iso S f) ((eq_toLinearMap_symm_comp f f).1 (iso_symm_comp S f).symm)]
   exact Eq.symm <| univ (refl R (LocalizedModule S M)) (by simp)
 

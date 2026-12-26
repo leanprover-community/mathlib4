@@ -26,17 +26,22 @@ This file proves Wedderburn's Little Theorem.
 A couple simple generalisations are possible:
 
 * A finite ring is commutative iff all its nilpotents lie in the center.
-  [Chintala, Vineeth, _Sorry, the Nilpotents Are in the Center_][chintala2020]
+  {cite "chintala2020"}[Chintala 2020]
 * A ring is commutative if all its elements have finite order.
-  [Dolan, S. W., _A Proof of Jacobson's Theorem_][dolan1976]
+  {cite "dolan1976"}[Dolan 1976]
 
 When alternativity is added to Mathlib, one could formalise the Artin-Zorn theorem, which states
 that any finite alternative division ring is in fact a field.
-https://en.wikipedia.org/wiki/Artin%E2%80%93Zorn_theorem
+{url}`https://en.wikipedia.org/wiki/Artin%E2%80%93Zorn_theorem`
 
 If interested, generalisations to semifields could be explored. The theory of semi-vector spaces is
 not clear, but assuming that such a theory could be found where every module considered in the
 below proof is free, then the proof works nearly verbatim.
+
+## References
+
+* {cite "chintala2020"}[V. Chintala, _Sorry, the Nilpotents Are in the Center_]
+* {cite "dolan1976"}[S. W. Dolan, _A Proof of Jacobson's Theorem_]
 -/
 
 open scoped Polynomial
@@ -119,7 +124,7 @@ theorem center_eq_top [Finite D] (hD : InductionHyp D) : Subring.center D = ⊤ 
   have hZx : Zx ≠ ⊤ := by
     by_contra hZx
     refine (ConjClasses.mk_bijOn (Dˣ)).mapsTo (Set.subset_center_units ?_) hx
-    exact Subring.centralizer_eq_top_iff_subset.mp hZx <| Set.mem_singleton _
+    exact Subring.centralizer_eq_top_iff_subset.mp hZx <| Set.mem_singleton_self _
   let : Field Zx := hD.field hZx.lt_top
   let : Algebra Z Zx := (Subring.inclusion <| Subring.center_le_centralizer {(x : D)}).toAlgebra
   let d := finrank Z Zx

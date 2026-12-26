@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.
@@ -698,7 +695,7 @@ theorem contMDiffVectorBundle : @ContMDiffVectorBundle n
     _ _ F E _ _ _ _ _ _ IB _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle a.toVectorBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle; letI := a.toVectorBundle
   { contMDiffOn_coordChangeL := by
-      rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+      rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
       refine (a.contMDiffOn_contMDiffCoordChange he he').congr ?_
       intro b hb
       ext v

@@ -51,7 +51,7 @@ coordinates will be defined in `Mathlib/AlgebraicGeometry/EllipticCurve/Affine/P
 
 ## References
 
-[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+{cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -404,7 +404,7 @@ lemma addX_of_X_ne {x₁ y₁ x₂ y₂ : F} (hn : x₁ ≠ x₂) :
   grind only [addX, slope]
 
 /-!
-### Some statements about the numerator and denominator of the x-coordinate of 2*P
+### Some statements about the numerator and denominator of the x-coordinate of `2*P`
 
 We add the explicit formula for the duplication map on the `x`-coordinate here
 (see `WeierstrassCurve.Affine.addX_self_of_Y_ne` below)
@@ -523,27 +523,27 @@ lemma baseChange_negPolynomial :
   rw [← map_negPolynomial, map_baseChange]
 
 lemma baseChange_negY : (W'⁄B).negY (f x) (f y) = f ((W'⁄A).negY x y) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_addPolynomial :
     (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f := by
-  rw [← RingHom.coe_coe, ← map_addPolynomial, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addPolynomial, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f x₁) (f x₂) (f ℓ) = f ((W'⁄A).addX x₁ x₂ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY :
     (W'⁄B).negAddY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).negAddY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f x₁) (f x₂) (f y₁) (f ℓ) = f ((W'⁄A).addY x₁ x₂ y₁ ℓ) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_slope [DecidableEq F] [DecidableEq K] [Algebra R F] [Algebra S F]
     [IsScalarTower R S F] [Algebra R K] [Algebra S K] [IsScalarTower R S K] (f : F →ₐ[S] K)
     (x₁ x₂ y₁ y₂ : F) :
     (W'⁄K).slope (f x₁) (f x₂) (f y₁) (f y₂) = f ((W'⁄F).slope x₁ x₂ y₁ y₂) := by
-  rw [← RingHom.coe_coe, ← map_slope, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_slope, map_baseChange]
 
 end Affine
 

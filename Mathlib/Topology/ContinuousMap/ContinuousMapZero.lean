@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Star.ZeroHom
 public import Mathlib.Topology.ContinuousMap.Compact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous maps sending zero to zero
 
@@ -212,15 +209,15 @@ noncomputable def mkD [Zero X] (f : X → R) (default : C(X, R)₀) : C(X, R)₀
 
 lemma mkD_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : Continuous f) (hf₀ : f 0 = 0) :
     mkD f g = ⟨⟨f, hf⟩, hf₀⟩ := by
-  simp only [mkD, And.intro hf hf₀, true_and, ↓reduceDIte]
+  simp [mkD, And.intro hf hf₀, ↓reduceDIte]
 
 lemma mkD_of_not_continuous [Zero X] {f : X → R} {g : C(X, R)₀} (hf : ¬ Continuous f) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_left _ hf, ↓reduceDIte]
 
 lemma mkD_of_not_zero [Zero X] {f : X → R} {g : C(X, R)₀} (hf : f 0 ≠ 0) :
     mkD f g = g := by
-  simp only [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
+  simp [mkD, not_and_of_not_right _ hf, ↓reduceDIte]
 
 lemma mkD_apply_of_continuous [Zero X] {f : X → R} {g : C(X, R)₀} {x : X}
     (hf : Continuous f) (hf₀ : f 0 = 0) :
@@ -552,7 +549,7 @@ variable (R) in
 /-- The functor `C(·, R)₀` from topological spaces with zero (and `ContinuousMapZero` maps) to
 non-unital star algebras. -/
 @[simps]
-def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
+def nonUnitalStarAlgHomPrecomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(X, R)₀ where
   toFun g := g.comp f
   map_zero' := rfl
   map_add' _ _ := rfl
@@ -560,11 +557,17 @@ def nonUnitalStarAlgHom_precomp (f : C(X, Y)₀) : C(Y, R)₀ →⋆ₙₐ[R] C(
   map_star' _ := rfl
   map_smul' _ _ := rfl
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp := nonUnitalStarAlgHomPrecomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_precomp_apply := nonUnitalStarAlgHomPrecomp_apply
+
 variable (X) in
 /-- The functor `C(X, ·)₀` from non-unital topological star algebras (with non-unital continuous
 star homomorphisms) to non-unital star algebras. -/
 @[simps apply]
-def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
+def nonUnitalStarAlgHomPostcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ) :
     C(X, R)₀ →⋆ₙₐ[M] C(X, S)₀ where
   toFun := .comp ⟨⟨φ, hφ⟩, by simp⟩
   map_zero' := ext <| by simp
@@ -573,6 +576,12 @@ def nonUnitalStarAlgHom_postcomp (φ : R →⋆ₙₐ[M] S) (hφ : Continuous φ
   map_star' _ := ext <| by simp [map_star]
   map_smul' r f := ext <| by simp
 
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp := nonUnitalStarAlgHomPostcomp
+
+@[deprecated (since := "2026-12-21")]
+alias nonUnitalStarAlgHom_postcomp_apply := nonUnitalStarAlgHomPostcomp_apply
+
 variable (R) in
 /-- Precomposition with a homeomorphism of the domains sending `0 : X` to `0 : Y` as a star
 algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
@@ -580,8 +589,8 @@ algebra equivalence between `C(Y, R)₀` and `C(X, R)₀`. -/
 def starAlgEquivPrecomp (f : X ≃ₜ Y) (hf : f 0 = 0) :
     C(Y, R)₀ ≃⋆ₐ[R] C(X, R)₀ :=
   .ofNonUnitalStarAlgHom
-    (nonUnitalStarAlgHom_precomp R ⟨f.toContinuousMap, by simpa⟩)
-    (nonUnitalStarAlgHom_precomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.toContinuousMap, by simpa⟩)
+    (nonUnitalStarAlgHomPrecomp R ⟨f.symm.toContinuousMap, by simpa using congr(f.symm $hf.symm)⟩)
     (by ext; simp) (by ext; simp)
 
 end CompHoms

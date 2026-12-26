@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Prelax
 public import Mathlib.Tactic.CategoryTheory.ToApp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lax functors
 

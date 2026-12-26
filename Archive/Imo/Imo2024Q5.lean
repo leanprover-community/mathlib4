@@ -13,14 +13,11 @@ public import Mathlib.Data.Fintype.Fin
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.FinCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2024 Q5
 
-Turbo the snail plays a game on a board with $2024$ rows and $2023$ columns. There are hidden
-monsters in $2022$ of the cells. Initially, Turbo does not know where any of the monsters are,
+Turbo the snail plays a game on a board with `2024` rows and `2023` columns. There are hidden
+monsters in `2022` of the cells. Initially, Turbo does not know where any of the monsters are,
 but he knows that there is exactly one monster in each row except the first row and the last
 row, and that each column contains at most one monster.
 
@@ -32,14 +29,14 @@ new attempt. The monsters do not move, and Turbo remembers whether or not each c
 visited contains a monster. If he reaches any cell in the last row, his attempt ends and the
 game is over.
 
-Determine the minimum value of $n$ for which Turbo has a strategy that guarantees reaching
-the last row on the $n$th attempt or earlier, regardless of the locations of the monsters.
+Determine the minimum value of `n` for which Turbo has a strategy that guarantees reaching
+the last row on the `n`th attempt or earlier, regardless of the locations of the monsters.
 
 We follow the solution from the
-[official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). To show that $n$
-is at least $3$, it is possible that the first cell Turbo encounters in the second row on his
+[official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). To show that `n`
+is at least `3`, it is possible that the first cell Turbo encounters in the second row on his
 first attempt contains a monster, and also possible that the first cell Turbo encounters in the
-third row on his second attempt contains a monster. To show that $3$ attempts suffice, the first
+third row on his second attempt contains a monster. To show that `3` attempts suffice, the first
 attempt can be used to locate the monster in the second row; if this is not at either side of
 the board, two more attempts suffice to pass behind that monster and from there go along its
 column to the last row, while if it is at one side of the board, the second attempt follows a
@@ -156,7 +153,7 @@ lemma MonsterData.mk_mem_monsterCells_iff_of_le {m : MonsterData N} {r : Fin (N 
   simp only [monsterCells, Set.mem_range, Prod.mk.injEq]
   refine ⟨?_, ?_⟩
   · rintro ⟨r', rfl, rfl⟩
-    simp only
+    simp
   · rintro rfl
     exact ⟨⟨r, hr1, hrN⟩, rfl, rfl⟩
 
@@ -367,7 +364,7 @@ lemma Path.firstMonster_eq_of_findFstEq_mem {p : Path N} {m : MonsterData N}
       · simp only [List.getElem_cons_zero] at h1
         have h1' : htail.1 = 1 := by simp [Fin.ext_iff, h1]
         simp only [h1', decide_true, List.find?_cons_of_pos, Option.get_some] at h
-        simp only [h1', h, decide_true, List.find?_cons_of_pos]
+        simp [h1', h]
   case ind p ht =>
     have h1 : (1 : Fin (N + 2)) ≠ 0 := by simp
     rw [p.tail_findFstEq h1, p.tail_firstMonster m] at ht

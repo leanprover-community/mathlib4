@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Action.Faithful
 public import Mathlib.Algebra.GroupWithZero.Action.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Scalar actions on and by `Mᵐᵒᵖ`
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 
 import Mathlib.LinearAlgebra.Complex.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiple angle formulas in terms of Chebyshev polynomials
 

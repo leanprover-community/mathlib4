@@ -10,24 +10,23 @@ public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Archimedean.Basic
 
-import Mathlib.Algebra.Module.NatInt
 import Mathlib.Algebra.Order.Group.Basic
 
 /-!
 # Maps (semi)conjugating a shift to a shift
 
-Denote by $S^1$ the unit circle `UnitAddCircle`.
-A common way to study a self-map $f\colon S^1\to S^1$ of degree `1`
-is to lift it to a map $\tilde f\colon \mathbb R\to \mathbb R$
-such that $\tilde f(x + 1) = \tilde f(x)+1$ for all `x`.
+Denote by $`S^1` the unit circle `UnitAddCircle`.
+A common way to study a self-map $`f\colon S^1\to S^1` of degree `1`
+is to lift it to a map $`\tilde f\colon \mathbb R\to \mathbb R`
+such that $`\tilde f(x + 1) = \tilde f(x)+1` for all `x`.
 
 In this file we define a structure and a typeclass
 for bundled maps satisfying `f (x + a) = f x + b`.
 
 We use parameters `a` and `b` instead of `1` to accommodate for two use cases:
 
-- maps between circles of different lengths;
-- self-maps $f\colon S^1\to S^1$ of degree other than one,
+* maps between circles of different lengths;
+* self-maps $`f\colon S^1\to S^1` of degree other than one,
   including orientation-reversing maps.
 -/
 
@@ -196,16 +195,20 @@ theorem map_sub_one [AddGroup G] [One G] [AddGroup H] [AddConstMapClass F G H 1 
 
 -- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
-theorem map_sub_nat' [AddGroupWithOne G] [AddGroup H] [AddConstMapClass F G H 1 b]
+theorem map_sub_nat [AddGroupWithOne G] [AddGroup H] [AddConstMapClass F G H 1 b]
     (f : F) (x : G) (n : ℕ) : f (x - n) = f x - n • b := by
   simpa using map_sub_nsmul f x n
 
+@[deprecated (since := "2026-11-23")] alias map_sub_nat' := AddConstMapClass.map_sub_nat
+
 -- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
-theorem map_sub_ofNat' [AddGroupWithOne G] [AddGroup H] [AddConstMapClass F G H 1 b]
+theorem map_sub_ofNat [AddGroupWithOne G] [AddGroup H] [AddConstMapClass F G H 1 b]
     (f : F) (x : G) (n : ℕ) [n.AtLeastTwo] :
     f (x - ofNat(n)) = f x - ofNat(n) • b :=
-  map_sub_nat' f x n
+  map_sub_nat f x n
+
+@[deprecated (since := "2026-11-23")] alias map_sub_ofNat' := AddConstMapClass.map_sub_ofNat
 
 -- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Hom.BoundedLattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Heyting algebra morphisms
 

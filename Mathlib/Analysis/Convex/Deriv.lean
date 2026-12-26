@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.Analysis.Convex.Slope
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convexity of functions and derivatives
 
@@ -243,7 +240,7 @@ lemma convexOn_of_hasDerivWithinAt2_nonneg {D : Set ℝ} (hD : Convex ℝ D) {f 
     exact fun x hx ↦ (hf'' _ hx).differentiableWithinAt
   · rintro x hx
     convert hf''₀ _ hx
-    dsimp
+    dsimp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
     rw [deriv_eqOn isOpen_interior (fun y hy ↦ ?_) hx]
     exact (hf'' _ hy).congr this <| by rw [this hy]
 
@@ -259,7 +256,7 @@ lemma concaveOn_of_hasDerivWithinAt2_nonpos {D : Set ℝ} (hD : Convex ℝ D) {f
     exact fun x hx ↦ (hf'' _ hx).differentiableWithinAt
   · rintro x hx
     convert hf''₀ _ hx
-    dsimp
+    dsimp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
     rw [deriv_eqOn isOpen_interior (fun y hy ↦ ?_) hx]
     exact (hf'' _ hy).congr this <| by rw [this hy]
 
@@ -504,7 +501,7 @@ lemma monotoneOn_rightDeriv (hfc : ConvexOn ℝ S f) :
     rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.2
     exact ⟨z, habs ⟨hxab.1.trans hxz, hzb⟩, hxz⟩
-  · rintro _ ⟨z, ⟨hzs, hyz : y < z⟩, rfl⟩
+  · rintro - ⟨z, ⟨hzs, hyz : y < z⟩, rfl⟩
     rw [slope_comm]
     exact slope_mono hfc (interior_subset hys) ⟨interior_subset hxs, hxy.ne⟩ ⟨hzs, hyz.ne'⟩
       (hxy.trans hyz).le
@@ -524,7 +521,7 @@ lemma monotoneOn_leftDeriv (hfc : ConvexOn ℝ S f) :
     rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.1
     exact ⟨z, habs ⟨hxz, hzb.trans hxab.2⟩, hzb⟩
-  · rintro _ ⟨z, ⟨hzs, hyz : z < x⟩, rfl⟩
+  · rintro - ⟨z, ⟨hzs, hyz : z < x⟩, rfl⟩
     exact slope_mono hfc (interior_subset hxs) ⟨hzs, hyz.ne⟩ ⟨interior_subset hys, hxy.ne'⟩
       (hyz.trans hxy).le
 
@@ -539,12 +536,12 @@ lemma leftDeriv_le_rightDeriv_of_mem_interior (hfc : ConvexOn ℝ S f) (hxs : x 
   · rw [image_nonempty]
     obtain ⟨z, haz, hzx⟩ := exists_between hxab.1
     exact ⟨z, habs ⟨haz, hzx.trans hxab.2⟩, hzx⟩
-  rintro _ ⟨z, ⟨hzs, hzx⟩, rfl⟩
+  rintro - ⟨z, ⟨hzs, hzx⟩, rfl⟩
   refine le_csInf ?_ ?_
   · rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.2
     exact ⟨z, habs ⟨hxab.1.trans hxz, hzb⟩, hxz⟩
-  rintro _ ⟨y, ⟨hys, hxy⟩, rfl⟩
+  rintro - ⟨y, ⟨hys, hxy⟩, rfl⟩
   exact slope_mono hfc (interior_subset hxs) ⟨hzs, hzx.ne⟩ ⟨hys, hxy.ne'⟩ (hzx.trans hxy).le
 
 end Interior
@@ -697,21 +694,13 @@ theorem monotoneOn_deriv (hfc : ConvexOn ℝ S f) (hfd : ∀ x ∈ S, Differenti
 
 lemma isMinOn_of_leftDeriv_nonpos_of_rightDeriv_nonneg (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_ld : derivWithin f (Iio x) x ≤ 0) (hf_rd : 0 ≤ derivWithin f (Ioi x) x) :
-    IsMinOn f S x := by
-  intro y hy
-  rcases lt_trichotomy x y with hxy | h_eq | hyx
-  · suffices 0 ≤ slope f x y by
-      simp only [slope_def_field, div_nonneg_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hxy, and_false, or_false] at this
-      exact this.1
-    exact hf_rd.trans <| rightDeriv_le_slope_of_mem_interior hf hx hy hxy
-  · simp [h_eq]
-  · suffices slope f x y ≤ 0 by
-      simp only [slope_def_field, div_nonpos_iff, sub_nonneg, tsub_le_iff_right, zero_add,
-        not_le.mpr hyx, and_false, or_false] at this
-      exact this.1
-    rw [slope_comm]
-    exact (slope_le_leftDeriv_of_mem_interior hf hy hx hyx).trans hf_ld
+    IsMinOn f S x := isMinOn_iff.2 fun y hy ↦ by
+  obtain hxy | rfl | hyx := lt_trichotomy x y
+  · grw [← slope_nonneg_iff_of_le hxy.le, hf_rd]
+    exact rightDeriv_le_slope_of_mem_interior hf hx hy hxy
+  · rfl
+  · grw [← slope_nonpos_iff_of_le hyx.le, (slope_le_leftDeriv_of_mem_interior hf hy hx hyx) ]
+    exact hf_ld
 
 lemma isMinOn_of_rightDeriv_eq_zero (hf : ConvexOn ℝ S f) (hx : x ∈ interior S)
     (hf_rd : derivWithin f (Ioi x) x = 0) :

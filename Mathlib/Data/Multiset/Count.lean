@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.Multiset.ZeroCons
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting multiplicity in a multiset
 -/
@@ -159,7 +156,7 @@ theorem count_singleton_self (a : α) : count a ({a} : Multiset α) = 1 :=
   count_eq_one_of_mem (nodup_singleton a) <| mem_singleton_self a
 
 theorem count_singleton (a b : α) : count a ({b} : Multiset α) = if a = b then 1 else 0 := by
-  simp only [count_cons, ← cons_zero, count_zero, Nat.zero_add]
+  simp [count_cons, ← cons_zero]
 
 @[simp]
 lemma count_attach (a : {x // x ∈ s}) : s.attach.count a = s.count ↑a :=
@@ -207,7 +204,7 @@ variable {δ : Type*} {r : α → β → Prop} {p : γ → δ → Prop}
 theorem Rel.countP_eq (r : α → α → Prop) [IsTrans α r] [Std.Symm r] {s t : Multiset α} (x : α)
     [DecidablePred (r x)] (h : Rel r s t) : countP (r x) s = countP (r x) t := by
   induction s using Multiset.induction_on generalizing t with
-  | empty => rw [rel_zero_left.mp h]
+  | zero => rw [rel_zero_left.mp h]
   | cons y s ih =>
     obtain ⟨b, bs, hb1, hb2, rfl⟩ := rel_cons_left.mp h
     rw [countP_cons, countP_cons, ih hb2]

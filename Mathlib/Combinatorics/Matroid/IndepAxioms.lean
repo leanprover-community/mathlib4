@@ -112,7 +112,7 @@ or one of the several other available constructors for `IndepMatroid`,
 and the `_` represent the proofs that this constructor requires.
 
 After such a definition is made, the facts that `myMatroid.Indep = myIndep` and `myMatroid.E = E`
-are true by either `rfl` or `simp [myMatroid]`, and can be made directly into @[simp] lemmas.
+are true by either `rfl` or `simp [myMatroid]`, and can be made directly into `@[simp]` lemmas.
 -/
 structure IndepMatroid (α : Type*) where
   /-- The ground set -/
@@ -445,7 +445,7 @@ theorem ofFinset_indep' [DecidableEq α] (E : Set α) Indep indep_empty indep_su
     subset_ground {I : Set α} : (IndepMatroid.ofFinset
       E Indep indep_empty indep_subset indep_aug subset_ground).Indep I ↔
         ∀ (J : Finset α), (J : Set α) ⊆ I → Indep J := by
-  simp only [IndepMatroid.ofFinset, ofFinitaryCardAugment_indep]
+  simp [IndepMatroid.ofFinset]
 
 end IndepMatroid
 
@@ -461,7 +461,7 @@ namespace Matroid
     (hM : ∃ (M : Matroid α), E = M.E ∧ ∀ I, M.Indep I ↔ Indep I) : Matroid α :=
   IndepMatroid.matroid <|
   have hex : ∃ (M : Matroid α), E = M.E ∧ M.Indep = Indep := by
-    obtain ⟨M, rfl, h⟩ := hM; refine ⟨_, rfl, funext (by simp [h])⟩
+    obtain ⟨M, rfl, h⟩ := hM; exact ⟨_, rfl, funext (by simp [h])⟩
   IndepMatroid.mk (E := E) (Indep := Indep)
   (indep_empty := by obtain ⟨M, -, rfl⟩ := hex; exact M.empty_indep)
   (indep_subset := by obtain ⟨M, -, rfl⟩ := hex; exact fun I J hJ hIJ ↦ hJ.subset hIJ)

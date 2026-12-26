@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Hom.Basic
 public import Mathlib.Algebra.GroupWithZero.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoid with zero and group with zero homomorphisms
 
@@ -240,7 +237,7 @@ monoid with zero morphism sending `x` to `f x * g x`. -/
 instance {β} [CommMonoidWithZero β] : Mul (α →*₀ β) where
   mul f g :=
     { (f * g : α →* β) with
-      map_zero' := by dsimp; rw [map_zero, zero_mul] }
+      map_zero' := by simp }
 
 /-- The trivial homomorphism between monoids with zero, sending 0 to 0 and all other elements to 1.
 -/

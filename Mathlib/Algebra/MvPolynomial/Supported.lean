@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Variables
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomials supported by a set of variables
 
@@ -123,7 +120,7 @@ theorem exists_restrict_to_vars (R : Type*) [CommRing R] {F : MvPolynomial σ �
   obtain ⟨F', hF'⟩ := hF
   use fun z ↦ aeval z F'
   intro x
-  simp only [← hF', aeval_rename]
+  simp [← hF', aeval_rename]
 
 end CommSemiring
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.Embedding.Boundary
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Homology.Embedding.Restriction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relations between `extend` and `restriction`
 
@@ -155,7 +152,7 @@ lemma f_eq {i : ι} {i' : ι'} (h : e.f i = i') :
 lemma comm (i j : ι) :
     f ψ i ≫ L.d i j = K.d (e.f i) (e.f j) ≫ f ψ j := by
   dsimp [f]
-  simp only [assoc, ← ψ.comm_assoc, L.extend_d_eq e rfl rfl, Iso.inv_hom_id, comp_id]
+  simp [← ψ.comm_assoc, L.extend_d_eq e rfl rfl]
 
 end homRestrict
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Integral.CircleAverage
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fourier Coefficients of Polynomials
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Localization preserves unique factorization
 
 ## Main results

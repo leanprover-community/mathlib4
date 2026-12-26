@@ -3,6 +3,9 @@ module
 public import Mathlib.Tactic.DeprecateTo
 public import Mathlib.Tactic.ToAdditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 set_option linter.translate.redundant false in

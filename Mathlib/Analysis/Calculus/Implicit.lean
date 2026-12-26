@@ -12,9 +12,6 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 import Mathlib.Analysis.Calculus.FDeriv.Add
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Implicit function theorem
 
@@ -32,7 +29,7 @@ Finally, if the codomain of `f` is a finite-dimensional space, then we can autom
 that the kernel of `f'` is complemented, hence the only assumptions are `HasStrictFDerivAt`
 and `f'.range = ⊤`. This version is named `HasStrictFDerivAt.implicitFunction`.
 
-For the version where the implicit equation is defined by a $C^n$ function `f : E × F → G` with an
+For the version where the implicit equation is defined by a $`C^n` function `f : E × F → G` with an
 invertible derivative `∂f/∂y`, see `ContDiffAt.implicitFunction`.
 
 ## TODO

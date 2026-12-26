@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Unitization
 public import Mathlib.Algebra.Order.Group.Cone
 public import Mathlib.Algebra.Order.Star.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The star order on `Unitization R A`
 
 Suppose `A` is a non-unital star-ordered star-`R`-algebra and that `R` is also star-ordered with
@@ -58,7 +55,7 @@ lemma of_mem_starOrder {x : Unitization R A} (hx : x ∈ starOrder (Unitization 
   | zero => simp
   | add x y _ _ hx hy =>
     refine ⟨by simpa using add_nonneg hx.1 hy.1, fun h ↦ ?_⟩
-    rw [fst_add, add_eq_zero_iff_of_nonneg hx.1 hy.1] at h
+    rw [fst_add, add_eq_zero_iff_of_nonneg_left hx.1 hy.1] at h
     simpa using add_nonneg (hx.2 h.1) (hy.2 h.2)
 
 lemma isPointed_starOrder : (starOrder (Unitization R A)).IsPointed := by

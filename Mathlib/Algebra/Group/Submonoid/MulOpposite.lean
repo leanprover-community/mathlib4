@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Group.Equiv.Opposite
 public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.Subsemigroup.MulOpposite
 
-import Mathlib.Algebra.Group.Opposite
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submonoid of opposite monoids
 

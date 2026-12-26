@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
 public import Mathlib.Logic.Equiv.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Encodable types
 
