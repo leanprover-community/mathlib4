@@ -105,7 +105,8 @@ by the model.
 
 A single sweep accumulates the transform `L` alongside the working matrix `W`, maintaining
 `L * (A.submatrix σ id) = W` for the row arrangement `σ` so far. The divisions are exact
-by Sylvester's identity, although the data-only computation does not prove that.
+by Sylvester's identity (see `Matrix.det_of_det_submatrix_sumElim`), although the data-only
+computation does not prove that.
 -/
 def bareissDecomp {V : Type} (ops : RingOps V) (A : Array (Array V)) :
     MetaM (BareissData V) := do

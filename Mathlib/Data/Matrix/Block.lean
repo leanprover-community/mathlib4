@@ -147,6 +147,13 @@ theorem fromBlocks_submatrix_sumMap {r s : Type*} (A : Matrix n l α) (B : Matri
         (A.submatrix f₁ g₁) (B.submatrix f₁ g₂) (C.submatrix f₂ g₁) (D.submatrix f₂ g₂) := by
   ext (_ | _) (_ | _) <;> rfl
 
+theorem submatrix_sumElim_sumElim (M : Matrix p q α) (r₁ : n → p) (r₂ : o → p) (c₁ : l → q)
+    (c₂ : m → q) :
+    M.submatrix (Sum.elim r₁ r₂) (Sum.elim c₁ c₂) =
+      fromBlocks (M.submatrix r₁ c₁) (M.submatrix r₁ c₂) (M.submatrix r₂ c₁)
+        (M.submatrix r₂ c₂) := by
+  ext (i | i) (j | j) <;> rfl
+
 @[simp]
 theorem fromBlocks_submatrix_sum_swap_left (A : Matrix n l α) (B : Matrix n m α) (C : Matrix o l α)
     (D : Matrix o m α) (f : p → l ⊕ m) :
