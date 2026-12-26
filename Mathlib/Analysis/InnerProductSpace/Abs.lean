@@ -104,6 +104,25 @@ theorem ker_abs (T : E →L[ℂ] F) : T.abs.ker = T.ker := by
   simp [← ker_adjoint_comp_self]
 
 @[simp]
+theorem inner_abs_apply_abs_apply (T : E →L[ℂ] F) (x y : E) :
+    inner ℂ (T.abs x) (T.abs y) = inner ℂ (T x) (T y) := by
+  simp [← adjoint_inner_right, ← comp_apply]
+
+@[simp]
+theorem abs_apply_eq_zero_iff (T : E →L[ℂ] F) (x : E) : T.abs x = 0 ↔ T x = 0 :=
+  SetLike.ext_iff.mp T.ker_abs x
+
+@[simp]
+theorem topologicalClosure_range_abs (T : E →L[ℂ] F) :
+    T.abs.range.topologicalClosure = T.kerᗮ := by
+  rw [← T.ker_abs, orthogonal_ker, adjoint_abs]
+
+@[simp]
+theorem orthogonal_range_abs (T : E →L[ℂ] F) :
+    T.abs.rangeᗮ = T.ker := by
+  simp [orthogonal_range]
+
+@[simp]
 protected theorem norm_abs (T : E →L[ℂ] F) : ‖T.abs‖ = ‖T‖ := by
   simp_rw [norm_def T.abs, norm_abs_apply, norm_def]
 
@@ -163,12 +182,28 @@ protected theorem abs_smul {𝕜 : Type*} [RCLike 𝕜] [Module 𝕜 F] [Continu
   simp [mul_def, ← smul_assoc, Complex.mul_conj', map_smulₛₗ, sq, -algebraMap_smul]
   norm_cast
 
+section
+
+variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+
 @[simp]
-theorem abs_linearIsometry_comp {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G]
-    [CompleteSpace G] (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
+theorem abs_linearIsometry_comp (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
     (U.toContinuousLinearMap ∘L T).abs = T.abs := by
   simp [ContinuousLinearMap.abs_def, comp_assoc, ← comp_assoc (U.toContinuousLinearMap†),
     (isometry_iff_adjoint_comp_self U.toContinuousLinearMap).mp U.isometry, one_def]
+
+theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E) :
+    (T ∘L (U : G →L[ℂ] E)).abs = U.symm.conjStarAlgEquiv T.abs := by
+  rw [ContinuousLinearMap.abs_def, ContinuousLinearMap.abs_def,
+    CFC.map_sqrt _ _ T.isPositive_adjoint_comp_self.nonneg,
+    LinearIsometryEquiv.symm_conjStarAlgEquiv_adjoint_comp]
+
+theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : E ≃ₗᵢ[ℂ] G) :
+    (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs := by
+  simp_rw [abs_eq_cfcAbs]
+  exact (CFC.map_abs _ _).symm
+
+end
 
 end Abs
 

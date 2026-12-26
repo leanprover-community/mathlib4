@@ -297,6 +297,21 @@ lemma sqrt_eq_real_sqrt (a : A) (ha : 0 ≤ a := by cfc_tac) :
       ← sqrt_eq_iff _ (hb := cfcₙ_nonneg (fun x _ ↦ Real.sqrt_nonneg x))] at this
   exact cfcₙ_congr fun x hx ↦ Real.mul_self_sqrt <| quasispectrum_nonneg_of_nonneg a ha x hx
 
+section map
+
+variable {F B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
+  [Module ℝ B] [SMulCommClass ℝ B B] [IsScalarTower ℝ B B] [StarOrderedRing B]
+  [NonUnitalContinuousFunctionalCalculus ℝ B IsSelfAdjoint]
+  [IsSemitopologicalRing B] [T2Space B] [FunLike F A B]
+  [MulHomClass F A B] [OrderHomClass F A B] [ZeroHomClass F A B]
+
+lemma map_sqrt (f : F) (a : A) (ha : 0 ≤ a := by cfc_tac) :
+    f (sqrt a) = sqrt (f a) := by
+  refine (sqrt_unique ?_ (by grind [map_nonneg])).symm
+  rw [← map_mul, sqrt_mul_sqrt_self a]
+
+end map
+
 section prod
 
 variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
