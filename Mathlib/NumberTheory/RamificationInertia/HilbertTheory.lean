@@ -445,7 +445,7 @@ theorem IsDecompositionField.rank_right [IsDecompositionField K L P D] [IsGalois
     Module.finrank K D = (p.primesOver B).ncard := by
   have : FiniteDimensional D L := FiniteDimensional.right K D L
   refine mul_left_injective₀ (b := Module.finrank D L) Module.finrank_pos.ne' ?_
-  dsimp only
+  beta_reduce
   rw [Module.finrank_mul_finrank, rank_left A K L p P D,
     ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p B Gal(L/K),
     IsGaloisGroup.card_eq_finrank Gal(L/K) K L]
@@ -473,7 +473,7 @@ theorem IsInertiaField.rank_right [IsInertiaField K L P E] [IsGalois K L] [Algeb
     Module.finrank K E = (p.primesOver B).ncard * p.inertiaDegIn B := by
   have : FiniteDimensional E L := FiniteDimensional.right K E L
   refine mul_left_injective₀ (b := Module.finrank E L) Module.finrank_pos.ne' ?_
-  dsimp only
+  beta_reduce
   rw [Module.finrank_mul_finrank, rank_left A K L p P E, mul_assoc, mul_comm (p.inertiaDegIn B),
     ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p B Gal(L/K),
     IsGaloisGroup.card_eq_finrank Gal(L/K) K L]

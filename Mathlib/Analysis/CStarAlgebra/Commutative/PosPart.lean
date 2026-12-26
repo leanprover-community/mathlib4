@@ -61,7 +61,7 @@ protected lemma posPart_mono : Monotone (fun a : A ↦ a⁺) := by
   have hφ : Isometry φ :=
     StarAlgEquiv.isometry (gelfandStarTransform (A⁺¹)) |>.comp <| Unitization.isometry_inr
   intro a b hab
-  simp only
+  beta_reduce
   by_cases ha : IsSelfAdjoint a
   · have hb := ha.of_ge hab
     have key₁ {a : A} (ha : IsSelfAdjoint a) : φ a⁺ = (φ a)⁺ :=

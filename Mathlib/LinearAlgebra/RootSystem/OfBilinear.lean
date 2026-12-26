@@ -60,7 +60,7 @@ def coroot : M →ₗ[R] R where
   toFun y := (hx.dvd_two_mul y).choose
   map_add' a b := by
     refine hx.regular.left ?_
-    simp only
+    beta_reduce
     rw [← (hx.dvd_two_mul (a + b)).choose_spec, mul_add, ← (hx.dvd_two_mul a).choose_spec,
       ← (hx.dvd_two_mul b).choose_spec, map_add, mul_add]
   map_smul' r a := by
@@ -138,7 +138,7 @@ def ofBilinear [IsReflexive R M] (B : M →ₗ[R] M →ₗ[R] R) (hNB : LinearMa
         simp_rw [apply_self_mul_coroot_apply B y.property] at h2y -- (y,y)x*(z) = 2(y,z)
         have h2xy : B x x = B y y := by
           refine h2.left ?_
-          dsimp only
+          beta_reduce
           specialize h2x y
           rw [coroot_apply_self] at h2x
           specialize h2y x
@@ -148,7 +148,7 @@ def ofBilinear [IsReflexive R M] (B : M →ₗ[R] M →ₗ[R] R) (hNB : LinearMa
         refine hNB.1 _ (fun z => ?_)
         rw [map_sub, LinearMap.sub_apply, sub_eq_zero]
         refine h2.left ?_
-        dsimp only
+        beta_reduce
         rw [h2x z, ← h2y z, hxy, h2xy] }
   root_coroot_two x := coroot_apply_self B x.property
   reflectionPerm x :=
