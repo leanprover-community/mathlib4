@@ -1,9 +1,14 @@
+/-
+Copyright (c) 2026 Vladimir Ushakov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Vladimir Ushakov
+-/
 module
 
-public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.RingTheory.Length.LocalizedChain
 public import Mathlib.RingTheory.Length.SurviveLemma
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.Topology.Instances.ENat
 
 /-!
 # Module length as a sum of localized lengths
