@@ -92,7 +92,7 @@ def destruct : WSeq α → Computation (Option (α × WSeq α)) :=
 @[elab_as_elim]
 def recOn {motive : WSeq α → Sort v} (s : WSeq α) (nil : motive nil)
     (cons : ∀ x s, motive (cons x s)) (think : ∀ s, motive (think s)) : motive s :=
-  Seq.recOn s nil fun o => Option.recOn o think cons
+  Seq.recOn s nil fun o => Option.casesOn o think cons
 
 /-- membership for weak sequences -/
 protected def Mem (s : WSeq α) (a : α) :=
@@ -121,7 +121,7 @@ def flatten : Computation (WSeq α) → WSeq α :=
   wrapper, unlike `head`, because `flatten` allows us to hide this
   in the construction of the weak sequence itself. -/
 def tail (s : WSeq α) : WSeq α :=
-  flatten <| (fun o => Option.recOn o nil Prod.snd) <$> destruct s
+  flatten <| (fun o => Option.casesOn o nil Prod.snd) <$> destruct s
 
 /-- drop the first `n` elements from `s`. -/
 def drop (s : WSeq α) : ℕ → WSeq α
