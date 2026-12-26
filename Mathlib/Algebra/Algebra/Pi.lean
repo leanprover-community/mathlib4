@@ -203,7 +203,7 @@ def piCongrLeft' : ((i : ι) → A i) ≃ₐ[R] ((i' : ι') → A (e.symm i')) w
 
 /--
 This lemma has `simp` priority `low` to ensure generic `map_{add, mul, smul, zero, one}` lemmas are
-applied to `AlgEquiv.piCongrLeft' R A e` first (since `Equiv.piCongrLeft' A e` isn't a
+applied to `AlgEquiv.piCongrLeft' R A e` first (since `RingEquiv.piCongrLeft' A e` isn't an algebra
 homomorphism).
 -/
 @[simp low]
@@ -211,8 +211,8 @@ lemma piCongrLeft'_apply (x : (Π i, A i)) : piCongrLeft' R A e x = Equiv.piCong
 
 /--
 This lemma has `simp` priority `low` to ensure generic `map_{add, mul, smul, zero, one}` lemmas are
-applied to `(AlgEquiv.piCongrLeft' R A e).symm` first (since `(Equiv.piCongrLeft' A e).symm` isn't a
-homomorphism).
+applied to `(AlgEquiv.piCongrLeft' R A e).symm` first (since `(RingEquiv.piCongrLeft' A e).symm`
+isn't an algebra homomorphism).
 -/
 @[simp low]
 lemma piCongrLeft'_symm_apply (x : Π i', A (e.symm i')) :
@@ -238,7 +238,8 @@ def piCongrLeft : ((i : ι) → A' (e i)) ≃ₐ[R] ((i : ι') → A' i) := (piC
 
 /--
 This lemma has `simp` priority `low` to ensure generic `map_{add, mul, smul, zero, one}` lemmas are
-applied to `AlgEquiv.piCongrLeft R A e` first (since `Equiv.piCongrLeft A e` isn't a homomorphism).
+applied to `AlgEquiv.piCongrLeft R A e` first (since `RingEquiv.piCongrLeft A e` isn't an algebra
+homomorphism).
 -/
 @[simp low]
 lemma piCongrLeft_apply (x : Π i, A' (e i)) :
@@ -246,8 +247,8 @@ lemma piCongrLeft_apply (x : Π i, A' (e i)) :
 
 /--
 This lemma has `simp` priority `low` to ensure generic `map_{add, mul, smul, zero, one}` lemmas are
-applied to `(AlgEquiv.piCongrLeft R A e).symm` first (since `(Equiv.piCongrLeft A e).symm` isn't a
-homomorphism).
+applied to `(AlgEquiv.piCongrLeft R A e).symm` first (since `(RingEquiv.piCongrLeft A e).symm` isn't
+an algebra homomorphism).
 -/
 @[simp low]
 lemma piCongrLeft_symm_apply (x : Π i', A' i') :
