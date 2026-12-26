@@ -63,9 +63,9 @@ instance (priority := low) Algebra.FormallySmooth.of_perfectField
     convert H <;> simp
   exact .of_algebraicIndependent_of_isSeparable hs.1
 
-variable (K L) in
-lemma Algebra.FormallySmooth.of_isTranscendentalSeparable [Algebra.IsTranscendentalSeparable K L] :
-    Algebra.FormallySmooth K L := by
+/-- Transcendental separable field extensions are formally smooth. -/
+instance (priority := low) Algebra.FormallySmooth.of_isTranscendentalSeparable
+    [Algebra.IsTranscendentalSeparable K L] : Algebra.FormallySmooth K L := by
   refine (Algebra.formallySmooth_iff _ _).mpr ⟨inferInstance, ?_⟩
   refine Algebra.h1Cotangent_subsingleton_of_subalgebra (fun s ↦ ?_)
   use (IntermediateField.adjoin K (s : Set L)).toSubalgebra
