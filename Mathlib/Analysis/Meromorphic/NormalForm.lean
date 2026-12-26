@@ -158,6 +158,20 @@ lemma MeromorphicNFAt.isTheta_pow_sub
     MeromorphicNFAt f x := by
   simp [meromorphicNFAt_iff_analyticAt_or, hf]
 
+/-- A version of `MeromorphicOn.divisor_nonneg_iff_analyticAt`
+that also applies to points outside of `U`. -/
+theorem MeromorphicOn.divisor_nonneg_iff_mem_imp_analyticAt (hf : MeromorphicOn f U)
+    (hfx : x ∈ U → MeromorphicNFAt f x) :
+    0 ≤ divisor f U x ↔ (x ∈ U → AnalyticAt 𝕜 f x) := by
+  by_cases hx : x ∈ U
+  · simp [hf.divisor_apply, (hfx hx).meromorphicOrderAt_nonneg_iff_analyticAt, hx]
+  · simp [hx]
+
+theorem MeromorphicOn.divisor_nonneg_iff_analyticAt (hf : MeromorphicOn f U)
+    (hfx : MeromorphicNFAt f x) (hx : x ∈ U) :
+    0 ≤ divisor f U x ↔ AnalyticAt 𝕜 f x := by
+  simp [hf.divisor_nonneg_iff_mem_imp_analyticAt fun _ ↦ hfx, hx]
+
 /--
 Meromorphic functions have normal form outside of a discrete subset in the domain of meromorphicity.
 -/
@@ -202,39 +216,59 @@ theorem meromorphicNFAt_congr {g : 𝕜 → E} (hfg : f =ᶠ[𝓝 x] g) :
 ### Criteria to guarantee normal form
 -/
 
+/-- Pointwise scalar multiplication of two meromorphic functions in normal form
+is a meromorphic function in normal form,
+unless they have opposite nonzero meromorphic order at the point. -/
+lemma MeromorphicNFAt.smul {R : Type*} [NormedRing R] [NoZeroDivisors R] [Module R E]
+    [IsBoundedSMul R E] [Module.IsTorsionFree R E] [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
+    {f : 𝕜 → R} {g : 𝕜 → E} (hf : MeromorphicNFAt f x) (hg : MeromorphicNFAt g x)
+    (hord : meromorphicOrderAt f x + meromorphicOrderAt g x = 0 → meromorphicOrderAt f x = 0) :
+    MeromorphicNFAt (f • g) x := by
+  rw [meromorphicNFAt_iff_meromorphicAt_and,
+    meromorphicOrderAt_smul hf.meromorphicAt hg.meromorphicAt]
+  refine ⟨hf.meromorphicAt.smul hg.meromorphicAt, ?_, ?_⟩
+  · intro hfg
+    specialize hord hfg
+    rw [hord, zero_add] at hfg
+    exact hf.analyticAt hord.ge |>.smul (hg.analyticAt hfg.ge) |>.continuousAt
+  · intro hfg
+    obtain h₀ | h₀ : meromorphicOrderAt f x ≠ 0 ∨ meromorphicOrderAt g x ≠ 0 := by
+      simp only [ne_eq, ← not_and_or]
+      rintro ⟨hf₀, hg₀⟩
+      simp_all
+    all_goals simp_all [meromorphicOrderAt_eq_zero_iff]
+
 /--
 If `f` is meromorphic in normal form at `x` and `g` is analytic without zero at `x`, then `g • f` is
 meromorphic in normal form at `x`.
--/
-lemma MeromorphicNFAt.smul_analytic (hf : MeromorphicNFAt f x)
-    (h₁g : AnalyticAt 𝕜 g x) (h₂g : g x ≠ 0) :
-    MeromorphicNFAt (g • f) x := by
-  rcases hf with h₁f | ⟨n, g_f, h₁g_f, h₂g_f, h₃g_f⟩
-  · left
-    filter_upwards [h₁f]
-    simp_all
-  · right
-    use n, g • g_f, h₁g.smul h₁g_f
-    constructor
-    · simp [smul_ne_zero h₂g h₂g_f]
-    · filter_upwards [h₃g_f]
-      intro y hy
-      simp only [Pi.smul_apply', hy, Pi.pow_apply]
-      rw [smul_comm]
 
-@[fun_prop] theorem MeromorphicNFAt.smul_const {s : 𝕜} (hf : MeromorphicNFAt f x) :
-    MeromorphicNFAt (s • f) x := by
-  by_cases h : s = 0
-  · rw [h, zero_smul]
-    fun_prop
-  exact hf.smul_analytic (by fun_prop) h
+For a more precise condition see `MeromorphicNFAt.smul`.
+-/
+lemma AnalyticAt.smul_meromorphicNFAt {R : Type*} [NormedRing R] [NoZeroDivisors R] [Module R E]
+    [IsBoundedSMul R E] [Module.IsTorsionFree R E] [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
+    {f : 𝕜 → R} {g : 𝕜 → E} (hf : AnalyticAt 𝕜 f x) (hg : MeromorphicNFAt g x) (hf₀ : f x ≠ 0) :
+    MeromorphicNFAt (f • g) x :=
+  hf.meromorphicNFAt.smul hg fun _ ↦ hf.meromorphicOrderAt_eq_zero_iff.mpr hf₀
+
+
+@[deprecated (since := "2026-12-26")]
+alias MeromorphicNFAt.smul_analytic := AnalyticAt.smul_meromorphicNFAt
+
+@[fun_prop]
+theorem MeromorphicNFAt.const_smul {R : Type*} [NormedRing R] [NoZeroDivisors R] [Module R E]
+    [IsBoundedSMul R E] [Module.IsTorsionFree R E] [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
+    (hf : MeromorphicNFAt f x) (c : R) : MeromorphicNFAt (c • f) x :=
+  analyticAt_const.meromorphicNFAt.smul hf <| by
+    classical by_cases hc : c = 0 <;> simp [hc, meromorphicOrderAt_const]
+
+@[deprecated (since := "2026-12-26")]
+alias MeromorphicNFAt.smul_const := AnalyticAt.const_smul
 
 /--
 If `f` is any function and `g` is analytic without zero at `z₀`, then `f` is meromorphic in normal
 form at `z₀` iff `g • f` is meromorphic in normal form at `z₀`.
 -/
-theorem meromorphicNFAt_smul_iff_right_of_analyticAt (h₁g : AnalyticAt 𝕜 g x)
-    (h₂g : g x ≠ 0) :
+theorem meromorphicNFAt_smul_iff_right_of_analyticAt (h₁g : AnalyticAt 𝕜 g x) (h₂g : g x ≠ 0) :
     MeromorphicNFAt (g • f) x ↔ MeromorphicNFAt f x where
   mp hprod := by
     have : f =ᶠ[𝓝 x] g⁻¹ • g • f := by
@@ -244,8 +278,8 @@ theorem meromorphicNFAt_smul_iff_right_of_analyticAt (h₁g : AnalyticAt 𝕜 g 
         Set.mem_singleton_iff] at hy
       simp [hy]
     rw [meromorphicNFAt_congr this]
-    exact hprod.smul_analytic (h₁g.inv h₂g) (inv_ne_zero h₂g)
-  mpr hf := hf.smul_analytic h₁g h₂g
+    exact (h₁g.inv h₂g).smul_meromorphicNFAt  hprod (inv_ne_zero h₂g)
+  mpr hf := h₁g.smul_meromorphicNFAt hf h₂g
 
 /--
 If `f` is any function and `g` is analytic without zero at `z₀`, then `f` is meromorphic in normal
@@ -341,15 +375,18 @@ theorem MeromorphicNFAt.inv {f : 𝕜 → 𝕜} (hf : MeromorphicNFAt f x) :
   ⟨fun h ↦ by simpa using h.inv, .inv⟩
 
 @[to_fun (attr := fun_prop)]
-theorem MeromorphicNFOn.div {f : 𝕜 → 𝕜} {g : 𝕜 → 𝕜} {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
-    (hg : MeromorphicNFAt g x) (hor : g x ≠ 0 ∨ f x ≠ 0) : MeromorphicNFAt (f / g) x := by
+theorem AnalyticAt.div_meromorphicNFAt {f : 𝕜 → 𝕜} {g : 𝕜 → 𝕜} {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
+    (hg : MeromorphicNFAt g x) (hor : f x ≠ 0 ∨ g x ≠ 0) : MeromorphicNFAt (f / g) x := by
   rw [div_eq_mul_inv]
-  rcases hor with hgne | hfne
+  rcases hor with hfne | hgne
+  · grind [meromorphicNFAt_mul_iff_right, hg.inv]
   · have hf := hf.meromorphicNFAt
     have hgAnalytic : AnalyticAt 𝕜 g x := by grind [meromorphicNFAt_iff_analyticAt_or]
     have hgInvAnalytic : AnalyticAt 𝕜 g⁻¹ x := hgAnalytic.inv hgne
     rwa [← meromorphicNFAt_mul_iff_left hgInvAnalytic (inv_ne_zero hgne)] at hf
-  · grind [meromorphicNFAt_mul_iff_right, hg.inv]
+
+@[deprecated (since := "2026-12-26")]
+alias MeromorphicNFOn.div := AnalyticAt.div_meromorphicNFAt
 
 /--
 The composition of a meromorphic function in normal form and an analytic function is meromorphic in
@@ -525,18 +562,8 @@ analytic.
 theorem MeromorphicNFOn.divisor_nonneg_iff_analyticOnNhd
     (h₁f : MeromorphicNFOn f U) :
     0 ≤ MeromorphicOn.divisor f U ↔ AnalyticOnNhd 𝕜 f U := by
-  constructor <;> intro h x
-  · intro hx
-    rw [← (h₁f hx).meromorphicOrderAt_nonneg_iff_analyticAt]
-    have := h x
-    simp only [Function.locallyFinsuppWithin.coe_zero, Pi.zero_apply, h₁f.meromorphicOn, hx,
-      MeromorphicOn.divisor_apply, untop₀_nonneg] at this
-    assumption
-  · by_cases hx : x ∈ U
-    · simp only [Function.locallyFinsuppWithin.coe_zero, Pi.zero_apply, h₁f.meromorphicOn, hx,
-        MeromorphicOn.divisor_apply, untop₀_nonneg]
-      exact (h₁f hx).meromorphicOrderAt_nonneg_iff_analyticAt.2 (h x hx)
-    · simp [hx]
+  simp [Function.locallyFinsuppWithin.le_def, Pi.le_def,
+    h₁f.meromorphicOn.divisor_nonneg_iff_mem_imp_analyticAt (@h₁f _), AnalyticOnNhd]
 
 /-- Analytic functions are meromorphic in normal form. -/
 theorem AnalyticOnNhd.meromorphicNFOn (h₁f : AnalyticOnNhd 𝕜 f U) :
@@ -583,7 +610,7 @@ theorem meromorphicNFOn_smul_iff_right_of_analyticOnNhd {g : 𝕜 → 𝕜} (h�
   constructor <;> intro h z hz
   · rw [← meromorphicNFAt_smul_iff_right_of_analyticAt (h₁g z hz) (h₂g z hz)]
     exact h hz
-  · apply (h hz).smul_analytic (h₁g z hz)
+  · apply (h₁g z hz).smul_meromorphicNFAt (h hz)
     exact h₂g z hz
 
 /--
@@ -638,12 +665,14 @@ theorem meromorphicNFOn_const_smul_iff_meromorphicNFOn {s : 𝕜} (hs : s ≠ 0)
 theorem MeromorphicNFOn.zpow {f : 𝕜 → 𝕜} {n : ℤ} {U : Set 𝕜} (hf : MeromorphicNFOn f U) :
     MeromorphicNFOn (f ^ n) U := fun _ hz ↦ (hf hz).zpow
 
+
 /-- A function to 𝕜 is meromorphic in normal form on `U` iff its inverse is. -/
 @[to_fun meromorphicNFOn_fun_inv]
-theorem meromorphicNFOn_inv {f : 𝕜 → 𝕜} :
-    MeromorphicNFOn f⁻¹ U ↔ MeromorphicNFOn f U where
-  mp h _ hx := meromorphicNFAt_inv.1 (h hx)
-  mpr h _ hx := meromorphicNFAt_inv.2 (h hx)
+theorem meromorphicNFOn_inv {f : 𝕜 → 𝕜} : MeromorphicNFOn f⁻¹ U ↔ MeromorphicNFOn f U := by
+  simp [MeromorphicNFOn]
+
+@[to_fun]
+protected alias ⟨_, MeromorphicNFOn.inv⟩ := meromorphicNFOn_inv
 
 /-- `MeromorphicNFOn` is invariant under translation. -/
 @[to_fun meromorphicNFOn_fun_comp_add_const_iff_meromorphicNFOn]
@@ -707,19 +736,6 @@ noncomputable def toMeromorphicNFOn :
     toMeromorphicNFOn f U = 0 := by
   simp [toMeromorphicNFOn, hf]
 
-/-- Conversion to normal form on `U` does not change values outside of `U`. -/
-@[simp] lemma toMeromorphicNFOn_eq_self_on_compl (hf : MeromorphicOn f U) :
-    Set.EqOn (toMeromorphicNFOn f U) f Uᶜ := by
-  intro x hx
-  simp_all [toMeromorphicNFOn]
-
-/-- Conversion to normal form on `U` changes the value only along a discrete subset of `U`. -/
-theorem toMeromorphicNFOn_eqOn_codiscrete (hf : MeromorphicOn f U) :
-    f =ᶠ[Filter.codiscreteWithin U] toMeromorphicNFOn f U := by
-  have : U ∈ Filter.codiscreteWithin U := by simp
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin, this] with a h₁a h₂a
-  simp [toMeromorphicNFOn, hf, ← (toMeromorphicNFAt_eq_self.2 h₁a.meromorphicNFAt).symm]
-
 /--
 If `f` is meromorphic on `U` and `x ∈ U`, then `f` and its conversion to normal form on `U` agree in
 a punctured neighborhood of `x`.
@@ -764,18 +780,6 @@ theorem meromorphicNFOn_toMeromorphicNFOn :
     exact meromorphicNFAt_toMeromorphicNFAt
   · simpa [hf] using! analyticOnNhd_const.meromorphicNFOn
 
-/-- If `f` has normal form on `U`, then `f` equals `toMeromorphicNFOn f U`. -/
-@[simp] theorem toMeromorphicNFOn_eq_self :
-    toMeromorphicNFOn f U = f ↔ MeromorphicNFOn f U := by
-  constructor <;> intro h
-  · rw [h.symm]
-    apply meromorphicNFOn_toMeromorphicNFOn
-  · ext x
-    by_cases hx : x ∈ U
-    · simp only [toMeromorphicNFOn, h.meromorphicOn, ↓reduceDIte, hx]
-      rw [toMeromorphicNFAt_eq_self.2 (h hx)]
-    · simp [toMeromorphicNFOn, h.meromorphicOn, hx]
-
 /-- Conversion of normal form does not affect orders. -/
 @[simp] theorem meromorphicOrderAt_toMeromorphicNFOn (hf : MeromorphicOn f U) (hx : x ∈ U) :
     meromorphicOrderAt (toMeromorphicNFOn f U) x = meromorphicOrderAt f x := by
@@ -783,7 +787,42 @@ theorem meromorphicNFOn_toMeromorphicNFOn :
   exact hf.toMeromorphicNFOn_eq_self_on_nhdsNE hx
 
 /-- Conversion of normal form does not affect divisors. -/
-@[simp] theorem MeromorphicOn.divisor_of_toMeromorphicNFOn (hf : MeromorphicOn f U) :
+@[simp] theorem MeromorphicOn.divisor_toMeromorphicNFOn :
     divisor (toMeromorphicNFOn f U) U = divisor f U := by
-  ext z
-  by_cases hz : z ∈ U <;> simp [hf, (meromorphicNFOn_toMeromorphicNFOn f U).meromorphicOn, hz]
+  by_cases hf : MeromorphicOn f U
+  · ext z
+    by_cases hz : z ∈ U <;> simp [hf, (meromorphicNFOn_toMeromorphicNFOn f U).meromorphicOn, hz]
+  · simp [hf, Pi.zero_def]
+
+@[deprecated (since := "2026-12-26")]
+alias MeromorphicOn.divisor_of_toMeromorphicNFOn := MeromorphicOn.divisor_toMeromorphicNFOn
+
+/-- Conversion to normal form on `U` does not change values outside of `U`. -/
+@[simp] lemma toMeromorphicNFOn_eq_self_on_compl (hf : MeromorphicOn f U) :
+    Set.EqOn (toMeromorphicNFOn f U) f Uᶜ := by
+  intro x hx
+  simp_all [toMeromorphicNFOn]
+
+theorem toMeromorphicNFOn_apply_eq_self (hf : MeromorphicOn f U) :
+    toMeromorphicNFOn f U x = f x ↔ (x ∈ U → MeromorphicNFAt f x) := by
+  by_cases hxU : x ∈ U
+  · simp [toMeromorphicNFOn, hf, hf x hxU, hxU, toMeromorphicNFAt_apply_eq_self]
+  · simp [toMeromorphicNFOn, hxU, hf]
+
+/-- If `f` has normal form on `U`, then `f` equals `toMeromorphicNFOn f U`. -/
+@[simp] theorem toMeromorphicNFOn_eq_self :
+    toMeromorphicNFOn f U = f ↔ MeromorphicNFOn f U := by
+  constructor <;> intro h
+  · rw [h.symm]
+    apply meromorphicNFOn_toMeromorphicNFOn
+  · ext x
+    simpa only [toMeromorphicNFOn_apply_eq_self h.meromorphicOn] using @h x
+
+/-- Conversion to normal form on `U` changes the value only along a discrete subset of `U`. -/
+theorem toMeromorphicNFOn_eventuallyEq_codiscreteWithin (hf : MeromorphicOn f U) :
+    toMeromorphicNFOn f U =ᶠ[Filter.codiscreteWithin U] f := by
+  filter_upwards [hf.analyticAt_mem_codiscreteWithin] with a h₁a
+  simp [toMeromorphicNFOn_apply_eq_self hf, h₁a.meromorphicNFAt]
+
+@[deprecated (since := "2026-12-26")]
+alias toMeromorphicNFOn_eqOn_codiscrete := toMeromorphicNFOn_eventuallyEq_codiscreteWithin
