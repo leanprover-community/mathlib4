@@ -523,37 +523,71 @@ theorem piCongrRight_trans {ι : Type*} {R S T : ι → Type*}
     (piCongrRight e).trans (piCongrRight f) = piCongrRight fun i => (e i).trans (f i) :=
   rfl
 
+section piCongrLeft
+
+variable {ι ι' : Type*} {R : ι → Type*} {R' : ι' → Type*} (e : ι ≃ ι')
+  [∀ i, NonUnitalNonAssocSemiring (R i)] [∀ i', NonUnitalNonAssocSemiring (R' i')]
+
+variable (R) in
 /--
 Transport dependent functions through an equivalence of the base space.
 
 This is `Equiv.piCongrLeft'` as a `RingEquiv`.
 -/
-@[simps!]
-def piCongrLeft' {ι ι' : Type*} (R : ι → Type*) (e : ι ≃ ι')
-    [∀ i, NonUnitalNonAssocSemiring (R i)] :
-    ((i : ι) → R i) ≃+* ((i : ι') → R (e.symm i)) where
-  toEquiv := Equiv.piCongrLeft' R e
+def piCongrLeft' : ((i : ι) → R i) ≃+* ((i' : ι') → R (e.symm i')) where
+  __ := Equiv.piCongrLeft' R e
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-@[simp]
-theorem piCongrLeft'_symm {R : Type*} [NonUnitalNonAssocSemiring R] (e : α ≃ β) :
-    (RingEquiv.piCongrLeft' (fun _ => R) e).symm = RingEquiv.piCongrLeft' _ e.symm := by
-  simp only [piCongrLeft', RingEquiv.symm, MulEquiv.symm, Equiv.piCongrLeft'_symm]
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, mul, zero, one}` lemmas are
+applied to `RingEquiv.piCongrLeft' R e` first (since `Equiv.piCongrLeft' R e` isn't a homomorphism).
+-/
+@[simp low]
+theorem piCongrLeft'_apply (x : (Π i, R i)) : piCongrLeft' R e x = Equiv.piCongrLeft' R e x := rfl
 
-#adaptation_note
-/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
-set_option backward.isDefEq.respectTransparency.types false in
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, mul, zero, one}` lemmas are
+applied to `(RingEquiv.piCongrLeft' R e).symm` first (since `(Equiv.piCongrLeft' R e).symm` isn't a
+homomorphism).
+-/
+@[simp low]
+theorem piCongrLeft'_symm_apply (x : Π i', R (e.symm i')) :
+    (piCongrLeft' R e).symm x = (Equiv.piCongrLeft' R e).symm x := rfl
+
+/--
+In the non-dependent case we can move the `.symm` inwards.
+-/
+@[simp]
+theorem piCongrLeft'_symm {R : Type*} [NonUnitalNonAssocSemiring R] :
+    (piCongrLeft' (fun _ => R) e).symm = piCongrLeft' (fun _ => R) e.symm := by
+  simp_rw [piCongrLeft', RingEquiv.symm, MulEquiv.symm, Equiv.piCongrLeft'_symm]
+
+variable (R') in
 /--
 Transport dependent functions through an equivalence of the base space.
 
 This is `Equiv.piCongrLeft` as a `RingEquiv`.
 -/
-@[simps!]
-def piCongrLeft {ι ι' : Type*} (S : ι' → Type*) (e : ι ≃ ι')
-    [∀ i, NonUnitalNonAssocSemiring (S i)] :
-    ((i : ι) → S (e i)) ≃+* ((i : ι') → S i) :=
-  (RingEquiv.piCongrLeft' S e.symm).symm
+def piCongrLeft : ((i : ι) → R' (e i)) ≃+* ((i' : ι') → R' i') := (piCongrLeft' R' e.symm).symm
+
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, mul, zero, one}` lemmas are
+applied to `RingEquiv.piCongrLeft R e` first (since `Equiv.piCongrLeft R e` isn't a homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft_apply (x : Π i, R' (e i)) : piCongrLeft R' e x = Equiv.piCongrLeft R' e x := rfl
+
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, mul, zero, one}` lemmas are
+applied to `(RingEquiv.piCongrLeft R e).symm` first (since `(Equiv.piCongrLeft R e).symm` isn't a
+homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft_symm_apply (x : Π i', R' i') :
+    (piCongrLeft R' e).symm x = (Equiv.piCongrLeft R' e).symm x := rfl
+
+end piCongrLeft
 
 /-- Splits the indices of ring `∀ (i : ι), Y i` along the predicate `p`. This is
 `Equiv.piEquivPiSubtypeProd` as a `RingEquiv`. -/
