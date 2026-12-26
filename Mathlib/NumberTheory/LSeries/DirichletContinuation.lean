@@ -9,6 +9,7 @@ public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
 public import Mathlib.NumberTheory.LSeries.ZMod
 
 import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.NumberTheory.MulChar.Lemmas
 
 /-!
 # Analytic continuation of Dirichlet L-functions
@@ -39,13 +40,15 @@ All definitions and theorems are in the `DirichletCharacter` namespace.
 * `IsPrimitive.completedLFunction_one_sub`: the **functional equation** for Dirichlet L-functions,
   showing that if `χ` is primitive modulo `N`, then
   `completedLFunction χ (1 - s) = N ^ (s - 1 / 2) * rootNumber χ * completedLFunction χ⁻¹ s`.
+* `LFunction_inv_conj` and `completedLFunction_inv_conj`: conjugation symmetry relating values
+  at `conj s` (for `χ⁻¹`) and `s` (for `χ`), valid for all `s : ℂ`.
 -/
 
 @[expose] public section
 
 open Complex Finset ZMod Filter
 
-open scoped Real Topology
+open scoped Real Topology ComplexConjugate
 
 namespace DirichletCharacter
 
@@ -76,6 +79,14 @@ series.
 lemma LFunction_eq_LSeries (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < re s) :
     LFunction χ s = LSeries (χ ·) s :=
   ZMod.LFunction_eq_LSeries χ hs
+
+/-- Conjugation symmetry for the L-function of a Dirichlet character:
+`L(χ⁻¹, conj s) = conj (L(χ, s))` for all `s : ℂ`. -/
+@[simp]
+theorem LFunction_inv_conj (χ : DirichletCharacter ℂ N) (s : ℂ) :
+    LFunction χ⁻¹ (conj s) = conj (LFunction χ s) := by
+  have h : ⇑(χ⁻¹) = conj ∘ ⇑χ := funext fun j ↦ (MulChar.star_apply' χ j).symm
+  rw [LFunction, LFunction, h, ZMod.LFunction_conj]
 
 lemma deriv_LFunction_eq_deriv_LSeries (χ : DirichletCharacter ℂ N) {s : ℂ} (hs : 1 < s.re) :
     deriv (LFunction χ) s = deriv (LSeries (χ ·)) s := by
@@ -224,6 +235,15 @@ lemma gammaFactor_eq_zero_iff_of_odd {χ : DirichletCharacter ℂ N} (hχ : χ.O
     gammaFactor χ s = 0 ↔ ∃ n : ℕ, s + 1 = -(2 * n) := by
   rw [hχ.gammaFactor_def, Gammaℝ_eq_zero_iff]
 
+/-- Conjugation symmetry for the archimedean Gamma factor of a Dirichlet character. -/
+@[simp]
+lemma gammaFactor_conj (χ : DirichletCharacter ℂ N) (s : ℂ) :
+    gammaFactor χ (conj s) = conj (gammaFactor χ s) := by
+  rcases χ.even_or_odd with hχ | hχ
+  · rw [hχ.gammaFactor_def, hχ.gammaFactor_def, Gammaℝ_conj]
+  · rw [hχ.gammaFactor_def, hχ.gammaFactor_def, show conj s + 1 = conj (s + 1) by simp,
+      Gammaℝ_conj]
+
 end gammaFactor
 
 /--
@@ -240,6 +260,14 @@ function.
 lemma completedLFunction_modOne_eq {χ : DirichletCharacter ℂ 1} :
     completedLFunction χ = completedRiemannZeta := by
   ext; rw [completedLFunction, ZMod.completedLFunction_modOne_eq, map_one, one_mul]
+
+/-- Conjugation symmetry for the completed L-function of a Dirichlet character:
+`Λ(χ⁻¹, conj s) = conj (Λ(χ, s))` for all `s : ℂ`. -/
+@[simp]
+theorem completedLFunction_inv_conj (χ : DirichletCharacter ℂ N) (s : ℂ) :
+    completedLFunction χ⁻¹ (conj s) = conj (completedLFunction χ s) := by
+  have h : ⇑(χ⁻¹) = conj ∘ ⇑χ := funext fun j ↦ (MulChar.star_apply' χ j).symm
+  rw [completedLFunction, completedLFunction, h, ZMod.completedLFunction_conj]
 
 /--
 The completed L-function of a Dirichlet character is differentiable, with the following

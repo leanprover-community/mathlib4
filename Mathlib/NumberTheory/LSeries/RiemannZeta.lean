@@ -34,6 +34,8 @@ Euler-Mascheroni constant see `riemannZeta_one`, `completedRiemannZeta_one` and 
   `ζ(s) = ∑' (n : ℕ), 1 / (n + 1) ^ s`.
 * `completedRiemannZeta₀_one_sub`, `completedRiemannZeta_one_sub`, and `riemannZeta_one_sub` :
   functional equation relating values at `s` and `1 - s`.
+* `completedRiemannZeta₀_conj`, `completedRiemannZeta_conj`, and `riemannZeta_conj` :
+  conjugation symmetry relating values at `conj s` and `s`.
 
 For special-value formulae expressing `ζ (2 * k)` and `ζ (1 - 2 * k)` in terms of Bernoulli numbers
 see `Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`. For computation of the constant term as
@@ -51,7 +53,7 @@ open CharZero Set Filter HurwitzZeta
 
 open Complex hiding exp continuous_exp
 
-open scoped Topology Real
+open scoped Topology Real ComplexConjugate
 
 noncomputable section
 
@@ -105,6 +107,19 @@ theorem completedRiemannZeta₀_one_sub (s : ℂ) :
 theorem completedRiemannZeta_one_sub (s : ℂ) :
     completedRiemannZeta (1 - s) = completedRiemannZeta s := by
   rw [← completedHurwitzZetaEven_zero, ← completedCosZeta_zero, completedHurwitzZetaEven_one_sub]
+
+/-- **Conjugation symmetry of the modified completed zeta function**:
+`Λ₀ (conj s) = conj (Λ₀ s)`. -/
+@[simp]
+theorem completedRiemannZeta₀_conj (s : ℂ) :
+    completedRiemannZeta₀ (conj s) = conj (completedRiemannZeta₀ s) :=
+  completedHurwitzZetaEven₀_conj 0 s
+
+/-- **Conjugation symmetry of the completed zeta function**: `Λ (conj s) = conj (Λ s)`. -/
+@[simp]
+theorem completedRiemannZeta_conj (s : ℂ) :
+    completedRiemannZeta (conj s) = conj (completedRiemannZeta s) :=
+  completedHurwitzZetaEven_conj 0 s
 
 /-- The residue of `Λ(s)` at `s = 1` is equal to `1`. -/
 lemma completedRiemannZeta_residue_one :
@@ -177,6 +192,11 @@ theorem riemannZeta_neg_two_mul_nat_add_one (n : ℕ) : riemannZeta (-2 * (n + 1
 theorem riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) (hs' : s ≠ 1) :
     riemannZeta (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * riemannZeta s := by
   rw [riemannZeta, hurwitzZetaEven_one_sub 0 hs (Or.inr hs'), cosZeta_zero, hurwitzZetaEven_zero]
+
+/-- **Conjugation symmetry of the Riemann zeta function**: `ζ (conj s) = conj (ζ s)`. -/
+@[simp]
+theorem riemannZeta_conj (s : ℂ) : riemannZeta (conj s) = conj (riemannZeta s) :=
+  hurwitzZetaEven_conj 0 s
 
 /-- A formal statement of the **Riemann hypothesis**. See
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)

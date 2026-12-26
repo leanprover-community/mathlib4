@@ -62,9 +62,7 @@ Results for completed L-functions:
 
 open HurwitzZeta Complex ZMod Finset Filter Set
 
-open scoped Topology
-
-open scoped Real
+open scoped Topology Real ComplexConjugate
 
 namespace ZMod
 
@@ -92,6 +90,16 @@ lemma LFunction_modOne_eq (Φ : ZMod 1 → ℂ) (s : ℂ) :
     LFunction Φ s = Φ 0 * riemannZeta s := by
   simp only [LFunction, Nat.cast_one, one_cpow, ← singleton_eq_univ (0 : ZMod 1), sum_singleton,
     map_zero, hurwitzZeta_zero, one_mul]
+
+private lemma natCast_cpow_neg_conj (N : ℕ) (s : ℂ) :
+    (N : ℂ) ^ (-conj s) = conj ((N : ℂ) ^ (-s)) := by
+  have h := conj_cpow (N : ℂ) (-conj s) (by rw [natCast_arg]; exact Real.pi_ne_zero.symm)
+  simpa using h
+
+/-- Conjugation symmetry for `ZMod.LFunction`. -/
+lemma LFunction_conj (Φ : ZMod N → ℂ) (s : ℂ) :
+    LFunction (conj ∘ Φ) (conj s) = conj (LFunction Φ s) := by
+  simp [LFunction, natCast_cpow_neg_conj]
 
 /-- For `1 < re s` the congruence L-function agrees with the sum of the Dirichlet series. -/
 lemma LFunction_eq_LSeries (Φ : ZMod N → ℂ) {s : ℂ} (hs : 1 < re s) :
@@ -330,6 +338,11 @@ lemma completedLFunction_modOne_eq (Φ : ZMod 1 → ℂ) (s : ℂ) :
     Nat.cast_one, one_cpow, one_mul, ← singleton_eq_univ 0, sum_singleton, map_zero,
     completedHurwitzZetaEven_zero, Subsingleton.elim 0 1]
 
+/-- Conjugation symmetry for `ZMod.completedLFunction`. -/
+lemma completedLFunction_conj (Φ : ZMod N → ℂ) (s : ℂ) :
+    completedLFunction (conj ∘ Φ) (conj s) = conj (completedLFunction Φ s) := by
+  simp [completedLFunction, natCast_cpow_neg_conj]
+
 /--
 The completed L-function of a function `ZMod N → ℂ`, modified by adding multiples of `N ^ (-s) / s`
 and `N ^ (-s) / (1 - s)` to make it entire.
@@ -344,6 +357,11 @@ lemma differentiable_completedLFunction₀ (Φ : ZMod N → ℂ) :
   refine .add ?_ ?_ <;>
   refine .mul (by fun_prop) (.fun_sum fun i _ ↦ .const_mul ?_ _)
   exacts [differentiable_completedHurwitzZetaEven₀ _, differentiable_completedHurwitzZetaOdd _]
+
+/-- Conjugation symmetry for `ZMod.completedLFunction₀`. -/
+lemma completedLFunction₀_conj (Φ : ZMod N → ℂ) (s : ℂ) :
+    completedLFunction₀ (conj ∘ Φ) (conj s) = conj (completedLFunction₀ Φ s) := by
+  simp [completedLFunction₀, natCast_cpow_neg_conj]
 
 lemma completedLFunction_eq (Φ : ZMod N → ℂ) (s : ℂ) :
     completedLFunction Φ s =

@@ -370,6 +370,25 @@ lemma completedSinZeta_neg (a : UnitAddCircle) (s : ℂ) :
   simp [completedSinZeta, (isStrong_hurwitzOddFEPair _).symm_Λ_eq, mellin, sinKernel_neg,
     integral_neg, neg_div]
 
+/-- Conjugation symmetry for `completedHurwitzZetaOdd`. -/
+@[simp]
+lemma completedHurwitzZetaOdd_conj (a : UnitAddCircle) (s : ℂ) :
+    completedHurwitzZetaOdd a (conj s) = conj (completedHurwitzZetaOdd a s) := by
+  rw [completedHurwitzZetaOdd, completedHurwitzZetaOdd, map_div₀, map_ofNat,
+    show (conj s + 1) / 2 = conj ((s + 1) / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzOddFEPair a).Λ_conj (fun _ _ ↦ by simp) (by simp) (by simp) (by simp) _
+
+/-- Conjugation symmetry for `completedSinZeta`. -/
+@[simp]
+lemma completedSinZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    completedSinZeta a (conj s) = conj (completedSinZeta a s) := by
+  rw [completedSinZeta, completedSinZeta, map_div₀, map_ofNat,
+    show (conj s + 1) / 2 = conj ((s + 1) / 2) by simp [map_ofNat]]
+  congr 1
+  exact (hurwitzOddFEPair a).symm.Λ_conj (fun _ _ ↦ by simp [WeakFEPair.symm])
+    (by simp [WeakFEPair.symm]) (by simp [WeakFEPair.symm]) (by simp [WeakFEPair.symm]) _
+
 /-- Functional equation for the odd Hurwitz zeta function. -/
 theorem completedHurwitzZetaOdd_one_sub (a : UnitAddCircle) (s : ℂ) :
     completedHurwitzZetaOdd a (1 - s) = completedSinZeta a s := by
@@ -462,6 +481,13 @@ lemma hurwitzZetaOdd_neg (a : UnitAddCircle) (s : ℂ) :
     hurwitzZetaOdd (-a) s = -hurwitzZetaOdd a s := by
   simp_rw [hurwitzZetaOdd, completedHurwitzZetaOdd_neg, neg_div]
 
+/-- Conjugation symmetry for `hurwitzZetaOdd`. -/
+@[simp]
+lemma hurwitzZetaOdd_conj (a : UnitAddCircle) (s : ℂ) :
+    hurwitzZetaOdd a (conj s) = conj (hurwitzZetaOdd a s) := by
+  rw [hurwitzZetaOdd, hurwitzZetaOdd, map_div₀, completedHurwitzZetaOdd_conj,
+    show conj s + 1 = conj (s + 1) by simp, Gammaℝ_conj]
+
 /-- The odd Hurwitz zeta function is differentiable everywhere. -/
 lemma differentiable_hurwitzZetaOdd (a : UnitAddCircle) :
     Differentiable ℂ (hurwitzZetaOdd a) :=
@@ -476,6 +502,13 @@ noncomputable def sinZeta (a : UnitAddCircle) (s : ℂ) :=
 lemma sinZeta_neg (a : UnitAddCircle) (s : ℂ) :
     sinZeta (-a) s = -sinZeta a s := by
   simp_rw [sinZeta, completedSinZeta_neg, neg_div]
+
+/-- Conjugation symmetry for `sinZeta`. -/
+@[simp]
+lemma sinZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    sinZeta a (conj s) = conj (sinZeta a s) := by
+  rw [sinZeta, sinZeta, map_div₀, completedSinZeta_conj,
+    show conj s + 1 = conj (s + 1) by simp, Gammaℝ_conj]
 
 /-- The sine zeta function is differentiable everywhere. -/
 lemma differentiableAt_sinZeta (a : UnitAddCircle) :

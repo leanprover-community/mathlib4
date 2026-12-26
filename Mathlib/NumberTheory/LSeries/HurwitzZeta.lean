@@ -39,7 +39,7 @@ This file gives the definition and properties of the following two functions:
 
 open Set Real Complex Filter
 
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 namespace HurwitzZeta
 
@@ -62,6 +62,12 @@ lemma hurwitzZetaOdd_eq (a : UnitAddCircle) (s : ℂ) :
     hurwitzZetaOdd a s = (hurwitzZeta a s - hurwitzZeta (-a) s) / 2 := by
   simp only [hurwitzZeta, hurwitzZetaEven_neg, hurwitzZetaOdd_neg]
   ring_nf
+
+/-- Conjugation symmetry for `hurwitzZeta`. -/
+@[simp]
+lemma hurwitzZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    hurwitzZeta a (conj s) = conj (hurwitzZeta a s) := by
+  simp [hurwitzZeta]
 
 /-- The Hurwitz zeta function is differentiable away from `s = 1`. -/
 lemma differentiableAt_hurwitzZeta (a : UnitAddCircle) {s : ℂ} (hs : s ≠ 1) :
@@ -125,6 +131,12 @@ lemma sinZeta_eq (a : UnitAddCircle) (s : ℂ) :
     sinZeta a s = (expZeta a s - expZeta (-a) s) / (2 * I) := by
   rw [expZeta, expZeta, cosZeta_neg, sinZeta_neg]
   field
+
+/-- Conjugation symmetry for `expZeta`. -/
+@[simp]
+lemma expZeta_conj (a : UnitAddCircle) (s : ℂ) :
+    expZeta a (conj s) = conj (expZeta (-a) s) := by
+  simp [expZeta, cosZeta_neg, sinZeta_neg]
 
 lemma hasSum_expZeta_of_one_lt_re (a : ℝ) {s : ℂ} (hs : 1 < re s) :
     HasSum (fun n : ℕ ↦ cexp (2 * π * I * a * n) / n ^ s) (expZeta a s) := by

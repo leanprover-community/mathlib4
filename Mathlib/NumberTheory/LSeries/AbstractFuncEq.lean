@@ -68,7 +68,7 @@ noncomputable section
 
 open Real Complex Filter Asymptotics Set MeasureTheory
 
-open scoped Topology
+open scoped Topology ComplexConjugate
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
@@ -458,6 +458,29 @@ theorem Λ_residue_zero : Tendsto (fun s ↦ s • P.Λ s) (𝓝[≠] 0) (𝓝 (
   · rw [show 𝓝 0 = 𝓝 ((0 : ℂ) • (P.ε / (P.k - 0 : ℂ)) • P.g₀) by rw [zero_smul]]
     exact (continuousAt_id.smul ((continuousAt_const.div ((continuous_sub_left _).continuousAt)
       (by simpa using P.hk.ne')).smul continuousAt_const)).mono_left nhdsWithin_le_nhds
+
+/-- Conjugation symmetry for `P.Λ₀` when the kernel and boundary data are real-valued. -/
+lemma Λ₀_conj {P : WeakFEPair ℂ}
+    (hf : ∀ x, 0 < x → conj (P.f x) = P.f x)
+    (hf₀ : conj P.f₀ = P.f₀) (hg₀ : conj P.g₀ = P.g₀) (hε : conj P.ε = P.ε) (s : ℂ) :
+    P.Λ₀ (conj s) = conj (P.Λ₀ s) := by
+  rw [Λ₀, mellin, mellin, ← integral_conj]
+  refine setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ ?_
+  have ht0 : (t : ℂ) ≠ 0 := ofReal_ne_zero.mpr ht.ne'
+  simp only [smul_eq_mul, map_mul, cpow_def_of_ne_zero ht0, ← exp_conj,
+    ← ofReal_log ht.le, conj_ofReal, map_sub, map_one]
+  congr 1
+  simp only [f_modif, Pi.add_apply, map_add]
+  congr 1
+  · by_cases h1 : t ∈ Ioi (1 : ℝ) <;> simp [h1, hf t ht, hf₀]
+  · by_cases h2 : t ∈ Ioo (0 : ℝ) 1 <;> simp [h2, hf t ht, hg₀, hε]
+
+/-- Conjugation symmetry for `P.Λ` when the kernel and boundary data are real-valued. -/
+lemma Λ_conj {P : WeakFEPair ℂ}
+    (hf : ∀ x, 0 < x → conj (P.f x) = P.f x)
+    (hf₀ : conj P.f₀ = P.f₀) (hg₀ : conj P.g₀ = P.g₀) (hε : conj P.ε = P.ε) (s : ℂ) :
+    P.Λ (conj s) = conj (P.Λ s) := by
+  simp [Λ, Λ₀_conj hf hf₀ hg₀ hε, hf₀, hg₀, hε]
 
 end WeakFEPair
 
