@@ -361,7 +361,7 @@ variable (A : Rep k G) (S : Subgroup G) [S.Normal]
 /-- The short complex `Hⁿ(G ⧸ S, A^S) ⟶ Hⁿ(G, A) ⟶ Hⁿ(S, A)`. -/
 @[implicit_reducible, simps]
 noncomputable def HInfRes (n : ℕ) [NeZero n] :
-    ShortComplex (ModuleCat k) where
+    ShortComplex (ModuleCat.{u} k) where
   X₁ := groupCohomology (A.quotientToInvariants S) n
   X₂ := groupCohomology A n
   X₃ := groupCohomology (res S.subtype A) n
@@ -370,7 +370,7 @@ noncomputable def HInfRes (n : ℕ) [NeZero n] :
   zero := by rw [← map_comp, map_eq_zero _ _ _ (by simp)]
 
 /-- The short complex `H¹(G ⧸ S, A^S) ⟶ H¹(G, A) ⟶ H¹(S, A)`. -/
-noncomputable abbrev H1InfRes : ShortComplex (ModuleCat k) := HInfRes A S 1
+noncomputable abbrev H1InfRes : ShortComplex (ModuleCat.{u} k) := HInfRes A S 1
 
 /-- The inflation map `H¹(G ⧸ S, A^S) ⟶ H¹(G, A)` is a monomorphism. -/
 instance : Mono (H1InfRes A S).f := by
@@ -502,7 +502,7 @@ variable (k G)
 
 /-- The functor sending a representation to its complex of inhomogeneous cochains. -/
 @[simps]
-noncomputable def cochainsFunctor : Rep k G ⥤ CochainComplex (ModuleCat k) ℕ where
+noncomputable def cochainsFunctor : Rep k G ⥤ CochainComplex (ModuleCat.{u} k) ℕ where
   obj A := inhomogeneousCochains A
   map f := cochainsMap (MonoidHom.id _) f
   map_id _ := cochainsMap_id
@@ -513,7 +513,7 @@ instance : (cochainsFunctor k G).Additive where
 
 /-- The functor sending a `G`-representation `A` to `Hⁿ(G, A)`. -/
 @[implicit_reducible, simps]
-noncomputable def functor (n : ℕ) : Rep k G ⥤ ModuleCat k where
+noncomputable def functor (n : ℕ) : Rep k G ⥤ ModuleCat.{u} k where
   obj A := groupCohomology A n
   map φ := map (MonoidHom.id _) φ n
   map_id _ := HomologicalComplex.homologyMap_id _ _

@@ -31,7 +31,7 @@ section
 
 -- implementation details of `HasImage` for ModuleCat; use the API, not these
 /-- The image of a morphism in `ModuleCat R` is just the bundling of `LinearMap.range f` -/
-def image : ModuleCat R := ↧f.hom.range
+def image : ModuleCat.{v} R := ↧f.hom.range
 
 /-- The inclusion of `image f` into the target -/
 def image.ι : image f ⟶ H :=
