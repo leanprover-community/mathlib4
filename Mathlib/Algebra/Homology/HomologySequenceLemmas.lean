@@ -232,4 +232,62 @@ lemma acyclic_X₂ (hS : S.ShortExact) (h₁ : S.X₁.Acyclic) (h₃ : S.X₃.Ac
 lemma acyclic_X₃ (hS : S.ShortExact) (h : _root_.QuasiIso S.f) : S.X₃.Acyclic :=
   fun i ↦ hS.exactAt_X₃ i
 
+lemma epi_homologyMap_f (hS : S.ShortExact) (i : ι) (h : ExactAt S.X₃ i) :
+    Epi (HomologicalComplex.homologyMap S.f i) :=
+  (hS.homology_exact₂ i).epi_f (h.isZero_homology.eq_of_tgt ..)
+
+lemma mono_homologyMap_g (hS : S.ShortExact) (i : ι) (h : ExactAt S.X₁ i) :
+    Mono (HomologicalComplex.homologyMap S.g i) :=
+  (hS.homology_exact₂ i).mono_g (h.isZero_homology.eq_of_src ..)
+
+lemma mono_homologyMap_f (hS : S.ShortExact) (j : ι)
+    (h : ∀ (i : ι), c.Rel i j → ExactAt S.X₃ i) :
+    Mono (HomologicalComplex.homologyMap S.f j) := by
+  by_cases! hj : ∃ i, c.Rel i j
+  · obtain ⟨i, hij⟩ := hj
+    exact (hS.homology_exact₁ i j hij).mono_g ((h i hij).isZero_homology.eq_of_src ..)
+  · have := hS.mono_f
+    exact HomologicalComplex.mono_homologyMap_of_mono_of_not_rel S.f j hj
+
+lemma epi_homologyMap_g (hS : S.ShortExact) (i : ι)
+    (h : ∀ (j : ι), c.Rel i j → ExactAt S.X₁ j) :
+    Epi (HomologicalComplex.homologyMap S.g i) := by
+  by_cases! hi : ∃ j, c.Rel i j
+  · obtain ⟨j, hij⟩ := hi
+    exact (hS.homology_exact₃ i j hij).epi_f ((h j hij).isZero_homology.eq_of_tgt ..)
+  · have := hS.epi_g
+    exact HomologicalComplex.epi_homologyMap_of_epi_of_not_rel S.g i hi
+
+lemma quasiIsoAt_f (hS : S.ShortExact) (j : ι) (h₁ : ExactAt S.X₃ j)
+    (h₂ : ∀ (i : ι), c.Rel i j → ExactAt S.X₃ i) :
+    QuasiIsoAt S.f j := by
+  have := hS.epi_homologyMap_f j h₁
+  have := hS.mono_homologyMap_f j h₂
+  rw [quasiIsoAt_iff_isIso_homologyMap]
+  exact Balanced.isIso_of_mono_of_epi _
+
+lemma quasiIsoAt_g (hS : S.ShortExact) (i : ι) (h₁ : ExactAt S.X₁ i)
+    (h₂ : ∀ (j : ι), c.Rel i j → ExactAt S.X₁ j) :
+    QuasiIsoAt S.g i := by
+  have := hS.mono_homologyMap_g i h₁
+  have := hS.epi_homologyMap_g i h₂
+  rw [quasiIsoAt_iff_isIso_homologyMap]
+  exact Balanced.isIso_of_mono_of_epi _
+
+lemma quasiIso_f (hS : S.ShortExact) (h : S.X₃.Acyclic) :
+    _root_.QuasiIso S.f where
+  quasiIsoAt _ := hS.quasiIsoAt_f _ (h _) (fun _ _ ↦ h _)
+
+lemma quasiIso_g (hS : S.ShortExact) (h : S.X₁.Acyclic) :
+    _root_.QuasiIso S.g where
+  quasiIsoAt _ := hS.quasiIsoAt_g _ (h _) (fun _ _ ↦ h _)
+
+lemma acyclic_X₁_iff (hS : S.ShortExact) :
+    S.X₁.Acyclic ↔ _root_.QuasiIso S.g :=
+  ⟨hS.quasiIso_g, hS.acyclic_X₁⟩
+
+lemma acyclic_X₃_iff (hS : S.ShortExact) :
+    S.X₃.Acyclic ↔ _root_.QuasiIso S.f :=
+  ⟨hS.quasiIso_f, hS.acyclic_X₃⟩
+
 end CategoryTheory.ShortComplex.ShortExact

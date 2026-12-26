@@ -287,7 +287,7 @@ end PreservesHomology
 variable (C c)
 
 /-- The morphism property on `HomologicalComplex C c` given by quasi-isomorphisms. -/
-def quasiIso [CategoryWithHomology C] :
+abbrev quasiIso [CategoryWithHomology C] :
     MorphismProperty (HomologicalComplex C c) := fun _ _ f => QuasiIso f
 
 variable {C c} [CategoryWithHomology C]
