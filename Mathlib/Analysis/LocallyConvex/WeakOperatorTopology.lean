@@ -326,8 +326,8 @@ instance instTopologicalSpace : TopologicalSpace (E →SWOT[σ] F) :=
 lemma continuous_inducingFn : Continuous (inducingFn σ E F) :=
   continuous_induced_dom
 
-lemma continuous_dual_apply (x : E) (y : F⋆) : Continuous fun (A : E →SWOT[σ] F) => y (A x) := by
-  refine (continuous_pi_iff.mp continuous_inducingFn) ⟨x, y⟩
+lemma continuous_dual_apply (x : E) (y : F⋆) : Continuous fun (A : E →SWOT[σ] F) => y (A x) :=
+  (continuous_pi_iff.mp continuous_inducingFn) ⟨x, y⟩
 
 @[fun_prop]
 lemma continuous_of_dual_apply_continuous {X : Type*} [TopologicalSpace X] {g : X → E →SWOT[σ] F}
@@ -476,7 +476,7 @@ lemma comp_apply (g : F →SWOT[σ₂₃] G) (f : E →SWOT[σ₁₂] F) (x : E)
 
 lemma comp_assoc (g₃₄ : G →SWOT[σ₃₄] H) (g₂₃ : F →SWOT[σ₂₃] G) (g₁₂ : E →SWOT[σ₁₂] F) :
     (g₃₄.comp g₂₃).comp g₁₂ = g₃₄.comp (g₂₃.comp g₁₂) := by
-  simp only [comp, ContinuousLinearMap.comp_assoc]
+  simp [comp, ContinuousLinearMap.comp_assoc]
 
 lemma mul_eq_comp [IsTopologicalAddGroup F] (f g : F →WOT[𝕜₂] F) : f * g = f.comp g := rfl
 

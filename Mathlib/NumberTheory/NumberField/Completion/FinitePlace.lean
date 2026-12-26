@@ -58,7 +58,7 @@ variable (A : Type*) [CommRing A] [IsDedekindDomain A]
     (v : HeightOneSpectrum A) (hv : Finite (A ⧸ v.asIdeal))
 
 instance : IsPrincipalIdealRing (v.valuation K).integer := by
-  rw [(Valuation.integer.integers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.integer.isIntegers (v.valuation K)).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using (v.valuation K).toMonoidWithZeroHom.range_nontrivial
 
@@ -67,7 +67,7 @@ instance : IsDiscreteValuationRing (v.valuation K).integer :=
 
 instance : IsPrincipalIdealRing (v.adicCompletionIntegers K) := by
   unfold HeightOneSpectrum.adicCompletionIntegers
-  rw [(Valuation.valuationSubring.integers (Valued.v)).isPrincipalIdealRing_iff_not_denselyOrdered,
+  rw [(Valuation.valuationSubring.isIntegers Valued.v).isPrincipalIdealRing_iff_not_denselyOrdered,
     WithZero.denselyOrdered_set_iff_subsingleton]
   simpa using Valued.v.range_nontrivial
 
@@ -150,7 +150,7 @@ noncomputable instance instRankOneAdicCompletion :
 
 lemma rankOne_hom'_def :
     (instRankOneAdicCompletion K v).hom' = (toNNReal (absNorm_ne_zero_nnreal v)).comp
-      (valueGroup₀_equiv_withZeroMulInt Valued.v).toMonoidWithZeroHom := rfl
+      (valueGroup₀EquivWithZeroMulInt Valued.v).toMonoidWithZeroHom := rfl
 
 /-- The `v`-adic completion of `K` is a normed field. -/
 noncomputable instance instNormedFieldValuedAdicCompletion : NormedField (adicCompletion K v) :=
@@ -188,7 +188,7 @@ for the equality involving `‖embedding v x‖` on the LHS. -/
 theorem FinitePlace.norm_def (x : v.adicCompletion K) :
     ‖x‖ = toNNReal (absNorm_ne_zero_nnreal v) (Valued.v x) := by
   simp [Valued.toNormedField.norm_def, Valuation.RankOne.hom, HeightOneSpectrum.rankOne_hom'_def,
-    valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
+    valueGroup₀EquivWithZeroMulInt_restrict_apply_of_surjective
       (valuedAdicCompletion_surjective K v)]
 
 /-- The norm of the image after the embedding associated to `v` is equal to the `v`-adic absolute

@@ -3,7 +3,7 @@ module
 import Mathlib.Tactic.Simproc.IsIndecomposable
 
 import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
 set_option doc.verso true
 set_option doc.verso.suggestions false

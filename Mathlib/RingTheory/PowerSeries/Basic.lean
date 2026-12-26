@@ -6,7 +6,7 @@ Authors: Johan Commelin, Kenny Lau, Ralf Stephan
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
@@ -513,7 +513,7 @@ theorem X_pow_dvd_iff {n : ℕ} {φ : R⟦X⟧} :
   convert! @MvPowerSeries.X_pow_dvd_iff Unit R _ () n φ
   constructor <;> intro h m hm
   · rw [Finsupp.unique_single m]
-    convert! h _ hm
+    exact h _ hm
   · apply h
     simpa only [Finsupp.single_eq_same] using hm
 
@@ -523,6 +523,11 @@ theorem X_dvd_iff {φ : R⟦X⟧} : (X : R⟦X⟧) ∣ φ ↔ constantCoeff φ =
   · exact h 0 zero_lt_one
   · intro m hm
     rwa [Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ hm)]
+
+lemma ker_constantCoeff {R : Type*} [CommSemiring R] :
+    RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
+  ext
+  simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
 
 end Semiring
 
@@ -618,8 +623,8 @@ theorem rescale_map {S : Type*} [CommSemiring S] (φ : R →+* S) (r : R) (f : R
 
 theorem rescale_algebraMap_map {A S : Type*} [CommSemiring A] [Algebra A R] [CommSemiring S]
     [Algebra A S] (φ : R →ₐ[A] S) (a : A) (f : R⟦X⟧) :
-    rescale (algebraMap A S a) (f.map φ.toRingHom) =
-      (rescale (algebraMap A R a) f).map φ.toRingHom := by
+    rescale (algebraMap A S a) (f.map φ) =
+      (rescale (algebraMap A R a) f).map φ := by
   convert rescale_map φ.toRingHom _ _
   simp
 
@@ -751,7 +756,7 @@ def mapAlgHom (φ : A →ₐ[R] B) :
   MvPowerSeries.mapAlgHom φ
 
 theorem mapAlgHom_apply (φ : A →ₐ[R] B) (f : A⟦X⟧) :
-    mapAlgHom φ f = f.map φ.toRingHom :=
+    mapAlgHom φ f = f.map φ :=
   MvPowerSeries.mapAlgHom_apply φ f
 
 end Algebra
@@ -937,7 +942,7 @@ open Polynomial
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A] (f : R⟦X⟧)
 
 instance algebraPolynomial : Algebra R[X] A⟦X⟧ :=
-  RingHom.toAlgebra (Polynomial.coeToPowerSeries.algHom A).toRingHom
+  (Polynomial.coeToPowerSeries.algHom A).toAlgebra
 
 instance algebraPowerSeries : Algebra R⟦X⟧ A⟦X⟧ :=
   (map (algebraMap R A)).toAlgebra

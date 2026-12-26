@@ -213,7 +213,7 @@ end SplittingFieldAux
 @[stacks 09HV "The construction of the splitting field."]
 def SplittingField (f : K[X]) :=
   MvPolynomial (SplittingFieldAux f.natDegree f) K ⧸
-    RingHom.ker (MvPolynomial.aeval (R := K) id).toRingHom
+    (MvPolynomial.aeval (R := K) id).ker
 deriving Inhabited
 
 namespace SplittingField

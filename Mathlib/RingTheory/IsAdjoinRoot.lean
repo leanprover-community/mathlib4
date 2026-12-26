@@ -88,7 +88,7 @@ structure IsAdjoinRoot {R : Type u} (S : Type v) [CommSemiring R] [Semiring S] [
     (f : R[X]) : Type max u v where
   map : R[X] →ₐ[R] S
   map_surjective : Function.Surjective map
-  ker_map : RingHom.ker map.toRingHom = Ideal.span {f}
+  ker_map : map.ker = Ideal.span {f}
 
 -- This class doesn't really make sense on a predicate
 /--
@@ -120,7 +120,7 @@ def root : S := h.map X
 theorem algebraMap_apply (x : R) :
     algebraMap R S x = h.map (Polynomial.C x) := AlgHom.algebraMap_eq_apply h.map rfl
 
-theorem mem_ker_map {p} : p ∈ RingHom.ker h.map.toRingHom ↔ f ∣ p := by
+theorem mem_ker_map {p} : p ∈ h.map.ker ↔ f ∣ p := by
   rw [h.ker_map, Ideal.mem_span_singleton]
 
 @[simp]
@@ -349,7 +349,7 @@ theorem liftHom_root : h.liftHom x hx' h.root = x := by rw [← lift_algebraMap_
 
 /-- Unicity of `liftHom`: a map that agrees on `h.root` agrees with `liftHom` everywhere. -/
 theorem eq_liftHom (g : S →ₐ[R] T) (hroot : g h.root = x) : g = h.liftHom x hx' :=
-  AlgHom.ext (h.apply_eq_lift hx' g.toRingHom g.commutes hroot)
+  AlgHom.ext (h.apply_eq_lift hx' g g.commutes hroot)
 
 end lift
 

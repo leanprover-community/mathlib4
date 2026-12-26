@@ -16,7 +16,7 @@ import Mathlib.Analysis.Normed.Module.Dual
 
 ## Main statements
 
-- `LinearMap.flip_polar_polar`: The Bipolar Theorem: let `E` be a locally convex space over `𝕜` and
+* `LinearMap.flip_polar_polar`: The Bipolar Theorem: let `E` be a locally convex space over `𝕜` and
   `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` a compatible dual system, i.e., the continuous linear functionals on `E`
   are exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E`
   coincides with its closed absolutely convex hull.

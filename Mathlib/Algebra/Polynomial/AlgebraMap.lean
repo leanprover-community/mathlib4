@@ -152,7 +152,7 @@ This is `Polynomial.eval₂RingHom'` for `AlgHom`s.
 -/
 @[simps!]
 def eval₂AlgHom (f : A →ₐ[R] B) (b : B) (hf : ∀ a, Commute (f a) b) : A[X] →ₐ[R] B where
-  toRingHom := eval₂RingHom' f.toRingHom b hf
+  toRingHom := eval₂RingHom' f b hf
   commutes' _ := (eval₂_C _ _).trans (f.commutes _)
 
 section Map
@@ -161,11 +161,11 @@ section Map
 
   This is the algebra version of `Polynomial.mapRingHom`. -/
 def mapAlgHom (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B where
-  toRingHom := mapRingHom f.toRingHom
+  toRingHom := mapRingHom f
   commutes' := by simp
 
 @[simp]
-theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f.toRingHom :=
+theorem coe_mapAlgHom (f : A →ₐ[R] B) : ⇑(mapAlgHom f) = map f :=
   rfl
 
 @[simp]
@@ -583,14 +583,14 @@ theorem aevalTower_C (x : R) : aevalTower g y (C x) = g x :=
   eval₂_C _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R R[X] x) = g x :=
   eval₂_C _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g.toRingHom :=
+    (aevalTower g y).toRingHom.comp (algebraMap R R[X]) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) : aevalTower g y (IsScalarTower.toAlgHom S R R[X] x) = g x :=
@@ -755,7 +755,7 @@ theorem eq_zero_of_mul_eq_zero_of_smul (P : R[X]) (h : ∀ r : R, r • P = 0 �
     intro i hi
     rw [coeff_eq_zero_of_natDegree_lt hi, zero_smul]
   intro l IH
-  obtain _ | hl := (natDegree_smul_le (P.coeff l) Q).lt_or_eq
+  obtain - | hl := (natDegree_smul_le (P.coeff l) Q).lt_or_eq
   · apply eq_zero_of_mul_eq_zero_of_smul _ h (P.coeff l • Q)
     rw [smul_eq_C_mul, mul_left_comm, hQ, mul_zero]
   suffices P.coeff l * Q.leadingCoeff = 0 by

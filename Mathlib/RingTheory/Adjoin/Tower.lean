@@ -104,9 +104,9 @@ theorem exists_subalgebra_of_fg (hAC : (⊤ : Subalgebra A C).FG) (hBC : (⊤ : 
         span (Algebra.adjoin A (↑s : Set B)) (↑(insert 1 y : Finset C) : Set C) ≤
       span (Algebra.adjoin A (↑s : Set B)) (↑(insert 1 y : Finset C) : Set C) := by
     rw [span_mul_span, span_le, coe_insert]
-    rintro _ ⟨yi, rfl | hyi, yj, rfl | hyj, rfl⟩ <;> dsimp
+    rintro - ⟨yi, rfl | hyi, yj, rfl | hyj, rfl⟩ <;> dsimp
     · rw [mul_one]
-      exact subset_span (Set.mem_insert _ _)
+      exact subset_span (Set.mem_insert_self _ _)
     · rw [one_mul]
       exact subset_span (Set.mem_insert_of_mem _ hyj)
     · rw [mul_one]
@@ -124,7 +124,7 @@ theorem exists_subalgebra_of_fg (hAC : (⊤ : Subalgebra A C).FG) (hBC : (⊤ : 
   convert restrictScalars_injective A (Algebra.adjoin A (s : Set B)) C _
   rw [restrictScalars_top, eq_top_iff, ← Algebra.top_toSubmodule, ← hx, Algebra.adjoin_eq_span,
     span_le]
-  refine fun r hr =>
+  exact fun r hr =>
     Submonoid.closure_induction (fun c hc => hxy c hc) (subset_span <| mem_insert_self _ _)
       (fun p q _ _ hp hq => hyy <| Submodule.mul_mem_mul hp hq) hr
 

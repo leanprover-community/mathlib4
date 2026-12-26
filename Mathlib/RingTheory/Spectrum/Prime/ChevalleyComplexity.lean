@@ -105,7 +105,7 @@ private def coeffSubmodule (e : InductionObj R n) : Submodule R₀ R :=
   .span R₀ ({1} ∪ ⋃ i, coeff(e i))
 
 private lemma coeffSubmodule_mapRingHom_comp (e : InductionObj R n) (f : R →ₐ[R₀] S) :
-    ({ val := mapRingHom f.toRingHom ∘ e } : InductionObj S n).coeffSubmodule R₀
+    ({ val := mapRingHom f ∘ e } : InductionObj S n).coeffSubmodule R₀
       = (e.coeffSubmodule R₀).map f.toLinearMap := by
   simp [coeffSubmodule, Submodule.map_span, Set.image_iUnion, ← Set.range_comp,
     coeff_map_eq_comp]
@@ -231,7 +231,7 @@ private lemma induction_structure (n : ℕ)
             comp_apply]
           use j
           simp only [update_self]
-          refine ((degree_modByMonic_lt _ hi).trans_le i_min).ne
+          exact ((degree_modByMonic_lt _ hi).trans_le i_min).ne
     -- Case II : The `e i ≠ 0` with minimal degree has non-invertible leading coefficient
     obtain ⟨i, hi, i_min⟩ :
         ∃ i, e.val i ≠ 0 ∧ ∀ j, e.val j ≠ 0 → (e.val i).degree ≤ (e.val j).degree := by
@@ -289,8 +289,8 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
   set q₂ := Ideal.Quotient.mkₐ R₀ (.span {c})
   have q₂_surjective : Surjective q₂ := Ideal.Quotient.mk_surjective
   set e₁ : InductionObj (Away c) n :=
-    ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) • mapRingHom q₁.toRingHom ∘ e⟩
-  set e₂ : InductionObj (R ⧸ Ideal.span {c}) n := ⟨mapRingHom q₂.toRingHom ∘ e⟩
+    ⟨Polynomial.C (IsLocalization.Away.invSelf (S := Away c) c) • mapRingHom q₁ ∘ e⟩
+  set e₂ : InductionObj (R ⧸ Ideal.span {c}) n := ⟨mapRingHom q₂ ∘ e⟩
   have degBound_e₁_le : e₁.degBound ≤ e.degBound := by
     unfold degBound
     gcongr with j
@@ -304,8 +304,8 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
     · gcongr
       exact degree_map_lt (by simp [q₂, ← hi]) (by simpa [hi] using hc)
   intro (H₁ : Statement R₀ _ _ e₁) (H₂ : Statement R₀ _ _ e₂) f
-  obtain ⟨T₁, hT₁⟩ := H₁ (mapRingHom q₁.toRingHom f)
-  obtain ⟨T₂, hT₂⟩ := H₂ (mapRingHom q₂.toRingHom f)
+  obtain ⟨T₁, hT₁⟩ := H₁ (mapRingHom q₁ f)
+  obtain ⟨T₂, hT₂⟩ := H₂ (mapRingHom q₂ f)
   simp only [forall_and] at hT₁ hT₂
   obtain ⟨hT₁, hT₁deg, hT₁span⟩ := hT₁
   obtain ⟨hT₂, hT₂deg, hT₂span⟩ := hT₂
@@ -346,9 +346,9 @@ private lemma induction_aux (R : Type*) [CommRing R] [Algebra R₀ R]
   · calc
       comap Polynomial.C '' (zeroLocus (.range e) \ zeroLocus {f})
         = comap q₁.toRingHom '' (comap Polynomial.C ''
-            (comap (mapRingHom q₁.toRingHom) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) ∪
+            (comap (mapRingHom q₁) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) ∪
           comap q₂.toRingHom '' (comap Polynomial.C ''
-            (comap (mapRingHom q₂.toRingHom) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) :=
+            (comap (mapRingHom q₂) ⁻¹' (zeroLocus (.range e) \ zeroLocus {f}))) :=
         Set.image_of_range_union_range_eq_univ (by ext; simp) (by ext; simp)
           (by rw [Ideal.Quotient.mkₐ_toRingHom,
             ← range_comap_algebraMap_localization_compl_eq_range_comap_quotientMk,
@@ -438,14 +438,14 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
       · simp only [basicOpen_eq_zeroLocus_compl, Set.compl_eq_univ_sdiff]
         congr 1
         rw [← Set.univ_subset_iff]
-        rintro x _ _ ⟨_, rfl⟩
+        rintro x - - ⟨-, rfl⟩
         exact zero_mem x.asIdeal
       · suffices Set.range f.coeff = ⋃ i < f.natDegree + 2, {f.coeff i} by
           simp [BasicConstructibleSetData.toSet, ConstructibleSetData.toSet,
             ← Set.compl_eq_univ_sdiff, eq_compl_comm (y := zeroLocus _), ← zeroLocus_iUnion₂, this]
         trans f.coeff '' (Set.Iio (f.natDegree + 2))
         · refine ((Set.image_subset_range _ _).antisymm ?_).symm
-          rintro _ ⟨i, rfl⟩
+          rintro - ⟨i, rfl⟩
           by_cases! hi : i ≤ f.natDegree
           · exact ⟨i, hi.trans_lt (by simp), rfl⟩
           · exact ⟨f.natDegree + 1, by simp, by simp [f.coeff_eq_zero_of_natDegree_lt hi]⟩
@@ -497,7 +497,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
             · refine Set.iUnion_subset fun k ↦ ?_
               simp only [update_apply, hi', modByMonic_one, c']
               split_ifs
-              · rintro _ ⟨_, rfl⟩
+              · rintro - ⟨-, rfl⟩
                 exact zero_mem _
               · exact (Set.subset_iUnion (fun i ↦ coeff(c.val i)) k).trans
                   (Set.subset_union_right.trans Submodule.subset_span)
@@ -644,7 +644,7 @@ lemma degBound_le_degBound (hk : k₁ ≤ k₂) :
   | 0, hD => by simp
   | n + 1, hD => by
     rw [degBound_succ, degBound_succ]
-    refine Nat.mul_le_mul (Nat.pow_self_mono (numBound_mono hk _ hD)) (degBound_le_degBound hk _
+    exact Nat.mul_le_mul (Nat.pow_self_mono (numBound_mono hk _ hD)) (degBound_le_degBound hk _
       fun i hi ↦ hD _ (hi.trans n.lt_succ_self))
 
 lemma numBound_mono (hk : k₁ ≤ k₂) :
@@ -806,11 +806,11 @@ lemma chevalley_mvPolynomial_mvPolynomial
     (hS : ∀ C ∈ S, ∀ j, (C.g j).degrees ≤ d)
     (hf : ∀ i, (f (.X i)).degrees ≤ d) :
     ∃ T : ConstructibleSetData (MvPolynomial (Fin n) R),
-      comap f.toRingHom '' S.toSet = T.toSet ∧
+      comap f '' S.toSet = T.toSet ∧
       ∀ C ∈ T, C.n ≤ numBound k m n d ∧ ∀ i j, (C.g i).degreeOf j ≤ degBound k m n d := by
   let g : MvPolynomial (Fin m) (MvPolynomial (Fin n) R) →+* MvPolynomial (Fin m) R :=
-    eval₂Hom f.toRingHom X
-  have hg : g.comp (algebraMap (MvPolynomial (Fin n) R) _) = f.toRingHom := by
+    eval₂Hom f X
+  have hg : g.comp (algebraMap (MvPolynomial (Fin n) R) _) = f := by
     ext x : 2 <;> simp [g]
   let σ : MvPolynomial (Fin m) R →+* MvPolynomial (Fin m) (MvPolynomial (Fin n) R) :=
     map (algebraMap _ _)
@@ -842,7 +842,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
       | add p q hp hq =>
         obtain ⟨q₁, q₂, hq₁, rfl⟩ := hp
         obtain ⟨q₃, q₄, hq₃, rfl⟩ := hq
-        refine ⟨q₁ + q₃, q₂ + q₄, add_mem hq₁ hq₃, by simp only [map_add, add_add_add_comm]⟩
+        exact ⟨q₁ + q₃, q₂ + q₄, add_mem hq₁ hq₃, by simp only [map_add, add_add_add_comm]⟩
       | mul_X p i hp =>
         obtain ⟨q₁, q₂, hq₁, rfl⟩ := hp
         simp only [← (commAlgEquiv R (Fin n) (Fin m)).injective.eq_iff,

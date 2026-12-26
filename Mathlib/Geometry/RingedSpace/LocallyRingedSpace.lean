@@ -178,10 +178,12 @@ theorem comp_toShHom {X Y Z : LocallyRingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
     (f ≫ g).toShHom = f.toShHom ≫ g.toShHom :=
   rfl
 
-/-- A variant of `id_toShHom'` that works with `𝟙 X` instead of `id X`. -/
-@[simp] theorem id_toShHom' (X : LocallyRingedSpace.{u}) :
+@[simp] theorem id_toShHom (X : LocallyRingedSpace.{u}) :
     Hom.toShHom (𝟙 X) = 𝟙 X.toSheafedSpace :=
   rfl
+
+@[deprecated (since := "2026-11-23")]
+alias id_toShHom' := AlgebraicGeometry.LocallyRingedSpace.id_toShHom
 
 theorem comp_base {X Y Z : LocallyRingedSpace.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).base = f.base ≫ g.base :=
@@ -341,7 +343,7 @@ instance component_nontrivial (X : LocallyRingedSpace.{u}) (U : Opens X.carrier)
 @[simp]
 lemma iso_hom_base_inv_base {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) :
     e.hom.base ≫ e.inv.base = 𝟙 _ := by
-  simp only [← comp_base, Iso.hom_inv_id, id_toHom, PresheafedSpace.id_base]
+  simp [← comp_base]
 
 @[simp]
 lemma iso_hom_base_inv_base_apply {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) (x : X) :
@@ -352,7 +354,7 @@ lemma iso_hom_base_inv_base_apply {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) (
 @[simp]
 lemma iso_inv_base_hom_base {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) :
     e.inv.base ≫ e.hom.base = 𝟙 _ := by
-  simp only [← comp_base, Iso.inv_hom_id, id_toHom, PresheafedSpace.id_base]
+  simp [← comp_base]
 
 @[simp]
 lemma iso_inv_base_hom_base_apply {X Y : LocallyRingedSpace.{u}} (e : X ≅ Y) (y : Y) :

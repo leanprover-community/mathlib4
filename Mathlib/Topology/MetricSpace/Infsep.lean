@@ -75,7 +75,7 @@ theorem einfsep_lt_iff {d} :
   simp_rw [einfsep, iInf_lt_iff, exists_prop]
 
 theorem nontrivial_of_einfsep_lt_top (hs : s.einfsep < ∞) : s.Nontrivial := by
-  rcases einfsep_lt_top.1 hs with ⟨_, hx, _, hy, hxy, _⟩
+  rcases einfsep_lt_top.1 hs with ⟨_, hx, _, hy, hxy, -⟩
   exact ⟨_, hx, _, hy, hxy⟩
 
 theorem nontrivial_of_einfsep_ne_top (hs : s.einfsep ≠ ∞) : s.Nontrivial :=
@@ -120,7 +120,7 @@ theorem einfsep_anti (hst : s ⊆ t) : t.einfsep ≤ s.einfsep :=
 
 theorem einfsep_insert_le : (insert x s).einfsep ≤ ⨅ (y ∈ s) (_ : x ≠ y), edist x y := by
   simp_rw [le_iInf_iff]
-  exact fun _ hy hxy => einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ hy) hxy
+  exact fun _ hy hxy => einfsep_le_edist_of_mem (mem_insert_self _ _) (mem_insert_of_mem _ hy) hxy
 
 theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set X).einfsep := by
   simp_rw [le_einfsep_iff, inf_le_iff, mem_insert_iff, mem_singleton_iff]
@@ -128,7 +128,7 @@ theorem le_einfsep_pair : edist x y ⊓ edist y x ≤ ({x, y} : Set X).einfsep :
     contradiction
 
 theorem einfsep_pair_le_left (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist x y :=
-  einfsep_le_edist_of_mem (mem_insert _ _) (mem_insert_of_mem _ (mem_singleton _)) hxy
+  einfsep_le_edist_of_mem (by simp) (by simp) hxy
 
 theorem einfsep_pair_le_right (hxy : x ≠ y) : ({x, y} : Set X).einfsep ≤ edist y x := by
   rw [pair_comm]; exact einfsep_pair_le_left hxy.symm
@@ -373,7 +373,7 @@ theorem infsep_eq_iInf [Decidable s.Nontrivial] :
   · have hb : BddBelow (uncurry dist '' s.offDiag) := by
       refine ⟨0, fun d h => ?_⟩
       simp_rw [mem_image, Prod.exists, uncurry_apply_pair] at h
-      rcases h with ⟨_, _, _, rfl⟩
+      rcases h with ⟨-, -, -, rfl⟩
       exact dist_nonneg
     refine eq_of_forall_le_iff fun _ => ?_
     simp_rw [hs.le_infsep_iff, le_ciInf_set_iff (offDiag_nonempty.mpr hs) hb, imp_forall_iff,
