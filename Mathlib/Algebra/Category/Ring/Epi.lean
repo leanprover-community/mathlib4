@@ -31,7 +31,7 @@ lemma CommRingCat.epi_iff_epi {R S : Type u} [CommRing R] [CommRing S] [Algebra 
   · intro H
     have := H.left_cancellation (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom)
       (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := S)).toRingHom)
-      (by ext r; change algebraMap R S r ⊗ₜ 1 = 1 ⊗ₜ algebraMap R S r;
+      (by ext r; change algebraMap R S r ⊗ₜ 1 = 1 ⊗ₜ algebraMap R S r
           simp only [Algebra.algebraMap_eq_smul_one, smul_tmul])
     exact RingHom.congr_fun (congrArg Hom.hom this)
   · refine fun H ↦ ⟨fun {T} f g e ↦ ?_⟩

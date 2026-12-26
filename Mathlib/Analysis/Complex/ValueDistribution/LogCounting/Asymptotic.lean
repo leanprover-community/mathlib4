@@ -145,7 +145,7 @@ lemma finite_support_of_logCounting_isBigO_log [ProperSpace E]
     filter_upwards [eventually_ge_atTop R₀] with r hr using calc
       logCounting D' r = ∑ c ∈ t, logCounting (single c 1) r := by simp [hD']
        _ = ∑ z ∈ t, (log r - log ‖z‖) := by
-        congr! 1 with z hz;
+        congr! 1 with z hz
         simpa using logCounting_single_eq_log_sub_const (e := z) (n := 1) ((hR₀ z hz).trans hr)
        _ = (N : ℝ) * log r - K := by simp [Finset.sum_sub_distrib, hK, htcard]
   -- Combine the bounds into a contradiction with `log → ∞`.
