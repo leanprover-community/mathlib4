@@ -142,14 +142,14 @@ theorem mem_sSup_of_mem {S : Set (Submonoid M)} {s : Submonoid M} (hs : s ∈ S)
   exact le_sSup hs
 
 /-- An induction principle for elements of `⨆ i, S i`.
-If `C` holds for `1` and all elements of `S i` for all `i`, and is preserved under multiplication,
-then it holds for all elements of the supremum of `S`. -/
+If `motive` holds for `1` and all elements of `S i` for all `i`,
+and is preserved under multiplication, then it holds for all elements of the supremum of `S`. -/
 @[to_additive (attr := elab_as_elim)
       /-- An induction principle for elements of `⨆ i, S i`.
-      If `C` holds for `0` and all elements of `S i` for all `i`, and is preserved under addition,
-      then it holds for all elements of the supremum of `S`. -/]
+      If `motive` holds for `0` and all elements of `S i` for all `i`,
+      and is preserved under addition, then it holds for all elements of the supremum of `S`. -/]
 theorem iSup_induction {ι : Sort*} (S : ι → Submonoid M) {motive : M → Prop} {x : M}
-    (hx : x ∈ ⨆ i, S i) (mem : ∀ (i), ∀ x ∈ S i, motive x) (one : motive 1)
+    (hx : x ∈ ⨆ i, S i) (mem : ∀ i, ∀ x ∈ S i, motive x) (one : motive 1)
     (mul : ∀ x y, motive x → motive y → motive (x * y)) : motive x := by
   rw [iSup_eq_closure] at hx
   refine closure_induction (fun x hx => ?_) one (fun _ _ _ _ ↦ mul _ _) hx
