@@ -41,8 +41,6 @@ Once this is done,
 open Set WithLp
 open scoped Manifold Topology
 
-noncomputable section
-
 variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : WithTop ℕ∞}
@@ -58,11 +56,12 @@ the canonical injection, see `mfderiv_subtypeVal_Icc_one`.
 Note that one cannot abuse defeqs for this definition: this is _not_ the same as the vector
 `fun _ ↦ 1` in `EuclideanSpace ℝ (Fin 1)` through defeqs, as one of the charts of `Icc x y` is
 orientation-reversing. -/
-@[no_expose] def oneTangentSpaceIcc {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) :
+@[no_expose] noncomputable def oneTangentSpaceIcc {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) :
     TangentSpace (𝓡∂ 1) z :=
   mfderiv[Icc x y] (Set.projIcc x y h.out.le) z 1
 
-instance {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) : One (TangentSpace (𝓡∂ 1) z) where
+noncomputable instance {x y : ℝ} [h : Fact (x < y)] (z : Icc x y) :
+    One (TangentSpace (𝓡∂ 1) z) where
   one := oneTangentSpaceIcc z
 
 variable {x y : ℝ} [h : Fact (x < y)] {n : WithTop ℕ∞}

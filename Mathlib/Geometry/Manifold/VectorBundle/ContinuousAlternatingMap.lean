@@ -26,8 +26,6 @@ For now, we only implement the characteristic zero case as it is the most import
 
 public section
 
-noncomputable section
-
 open Bundle Set OpenPartialHomeomorph ContinuousAlternatingMap Pretrivialization FiberBundle
 
 open scoped Manifold Bundle Topology

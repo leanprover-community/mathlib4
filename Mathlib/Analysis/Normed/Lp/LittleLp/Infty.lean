@@ -20,8 +20,6 @@ When each `B i` is a normed ring, `lp B ∞` is one too.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal Function
 
 variable {𝕜 : Type*}
@@ -53,14 +51,15 @@ instance : IsMulApply (lp B ∞) where
 
 instance nonUnitalRing : NonUnitalRing (lp B ∞) := fast_instance% FunLike.nonUnitalRing
 
-instance nonUnitalNormedRing : NonUnitalNormedRing (lp B ∞) :=
+noncomputable instance nonUnitalNormedRing : NonUnitalNormedRing (lp B ∞) :=
   { lp.nonUnitalRing, lp.normedAddCommGroup with
     norm_mul_le f g := lp.norm_le_of_forall_le (by positivity) fun i ↦ calc
       ‖(f * g) i‖ ≤ ‖f i‖ * ‖g i‖ := norm_mul_le _ _
       _ ≤ ‖f‖ * ‖g‖ := mul_le_mul (lp.norm_apply_le_norm ENNReal.top_ne_zero f i)
         (lp.norm_apply_le_norm ENNReal.top_ne_zero g i) (norm_nonneg _) (norm_nonneg _) }
 
-instance nonUnitalNormedCommRing {B : I → Type*} [∀ i, NonUnitalNormedCommRing (B i)] :
+noncomputable instance nonUnitalNormedCommRing {B : I → Type*}
+    [∀ i, NonUnitalNormedCommRing (B i)] :
     NonUnitalNormedCommRing (lp B ∞) where
   mul_comm _ _ := ext <| mul_comm ..
 
@@ -137,7 +136,7 @@ def _root_.lpInftySubring : Subring (Π i, B i) :=
 instance [Nonempty I] : NormOneClass (lp B ∞) where
   norm_one := by simp_rw [lp.norm_eq_ciSup, one_apply, norm_one, ciSup_const]
 
-instance inftyNormedRing : NormedRing (lp B ∞) :=
+noncomputable instance inftyNormedRing : NormedRing (lp B ∞) :=
   { lp.inftyRing, lp.nonUnitalNormedRing with }
 
 end NormedRing
@@ -146,7 +145,7 @@ section NormedCommRing
 
 variable {I : Type*} {B : I → Type*} [∀ i, NormedCommRing (B i)] [∀ i, NormOneClass (B i)]
 
-instance inftyNormedCommRing : NormedCommRing (lp B ∞) where
+noncomputable instance inftyNormedCommRing : NormedCommRing (lp B ∞) where
   mul_comm := mul_comm
 
 end NormedCommRing

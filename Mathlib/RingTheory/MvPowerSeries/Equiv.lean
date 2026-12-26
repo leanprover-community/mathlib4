@@ -32,8 +32,6 @@ is patterned after `Mathlib/Algebra/MvPolynomial/Equiv.lean`.
 
 @[expose] public section
 
-noncomputable section
-
 open Finsupp Finset Function
 
 namespace MvPowerSeries
@@ -47,7 +45,7 @@ section isEmptyEquiv
 variable (σ R) in
 /-- The isomorphism between multivariable power series in no variables and the ground ring. -/
 @[simps!]
-def isEmptyEquiv [IsEmpty σ] : MvPowerSeries σ R ≃ₐ[R] R where
+noncomputable def isEmptyEquiv [IsEmpty σ] : MvPowerSeries σ R ≃ₐ[R] R where
   __ := constantCoeff
   invFun := C
   left_inv _ := by ext x; simp [Subsingleton.eq_zero x]
@@ -59,7 +57,8 @@ section optionEquivLeft
 
 variable (R σ) in
 /-- Implementation detail for `optionEquivLeft`. Use `MvPowerSeries.optionEquivLeft` instead. -/
-private def optionFunLeft (p : MvPowerSeries (Option σ) R) : PowerSeries (MvPowerSeries σ R) :=
+private noncomputable def optionFunLeft (p : MvPowerSeries (Option σ) R) :
+    PowerSeries (MvPowerSeries σ R) :=
   .mk fun n ↦ fun x ↦ p.coeff (x.optionElim n)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -102,7 +101,7 @@ private lemma optionFunLeft_mul (p q : MvPowerSeries (Option σ) R) :
 
 variable (R σ) in
 /-- An inverse function of `optionFunLeft`. -/
-private def optionInvFunLeft (p : PowerSeries (MvPowerSeries σ R)) :
+private noncomputable def optionInvFunLeft (p : PowerSeries (MvPowerSeries σ R)) :
     MvPowerSeries (Option σ) R := fun x ↦ (p.coeff (x none)).coeff x.some
 
 private lemma coeff_optionInvFunLeft (p : PowerSeries (MvPowerSeries σ R)) (x : Option σ →₀ ℕ) :
@@ -112,7 +111,8 @@ variable (R σ) in
 /-- The algebra isomorphism between multivariable power series in `Option σ` and
   power series with coefficients in `MvPowerSeries σ R`. -/
 @[no_expose]
-def optionEquivLeft : MvPowerSeries (Option σ) R ≃ₐ[R] PowerSeries (MvPowerSeries σ R) where
+noncomputable def optionEquivLeft :
+    MvPowerSeries (Option σ) R ≃ₐ[R] PowerSeries (MvPowerSeries σ R) where
   toFun := optionFunLeft σ R
   invFun := optionInvFunLeft σ R
   left_inv _ := by ext; simp [coeff_optionInvFunLeft, coeff_coeff_optionFunLeft]
@@ -160,7 +160,8 @@ private lemma embDomain_finSuccEquiv_cons {M : Type*} [AddCommMonoid M] {n : ℕ
 variable (n R) in
 /-- The algebra isomorphism between multivariable power series in `Fin (n + 1)` and
 power series over multivariable power series in `Fin n`. -/
-def finSuccEquiv : MvPowerSeries (Fin (n + 1)) R ≃ₐ[R] PowerSeries (MvPowerSeries (Fin n) R) :=
+noncomputable def finSuccEquiv :
+    MvPowerSeries (Fin (n + 1)) R ≃ₐ[R] PowerSeries (MvPowerSeries (Fin n) R) :=
   (renameEquiv R (_root_.finSuccEquiv n)).trans (optionEquivLeft (Fin n) R)
 
 theorem coeff_coeff_finSuccEquiv (p : MvPowerSeries (Fin (n + 1)) R) {k : ℕ} {x : Fin n →₀ ℕ} :
@@ -249,7 +250,7 @@ lemma truncTotal_mul_sub_mul_truncTotal_mem_pow_idealOfVars (p q : MvPowerSeries
 the quotient ring of multivariate polynomials by the `n`-th power of
 the ideal spanned by all variables. -/
 @[simps]
-def truncTotalAlgHom (σ R : Type*) [Finite σ] [CommRing R] (n : ℕ) :
+noncomputable def truncTotalAlgHom (σ R : Type*) [Finite σ] [CommRing R] (n : ℕ) :
     MvPowerSeries σ R →ₐ[MvPolynomial σ R]
       MvPolynomial σ R ⧸ (MvPolynomial.idealOfVars σ R) ^ n where
   toFun p := truncTotal n p
@@ -275,7 +276,7 @@ def truncTotalAlgHom (σ R : Type*) [Finite σ] [CommRing R] (n : ℕ) :
 /-- The canonical map from multivariate power series to the adic completion of
 multivariate polynomials with respect to the ideal spanned by all variables
 when the index is finite. -/
-def toAdicCompletion (σ R : Type*) [Finite σ] [CommRing R] :
+noncomputable def toAdicCompletion (σ R : Type*) [Finite σ] [CommRing R] :
     MvPowerSeries σ R →ₐ[MvPolynomial σ R]
       AdicCompletion (MvPolynomial.idealOfVars σ R) (MvPolynomial σ R) :=
   AdicCompletion.liftAlgHom (MvPolynomial.idealOfVars σ R) (truncTotalAlgHom σ R)
@@ -306,7 +307,7 @@ theorem toAdicCompletion_coe (p : MvPolynomial σ R) :
   exact (MvPolynomial.mem_pow_idealOfVars_iff' ..).mpr fun x hx ↦ by simp [coeff_truncTotal _ hx]
 
 /-- An inverse function of `toAdicCompletion`. -/
-def toAdicCompletionInv (σ R : Type*) [CommRing R]
+noncomputable def toAdicCompletionInv (σ R : Type*) [CommRing R]
     (f : AdicCompletion (MvPolynomial.idealOfVars σ R) (MvPolynomial σ R)) :
       MvPowerSeries σ R := fun x ↦ (f.val (degree x + 1)).out.coeff x
 
@@ -335,7 +336,7 @@ theorem mk_truncTotal_toAdicCompletionInv {n : ℕ}
 /-- The isomorphism from multivariate power series to the adic completion of
 multivariate polynomials with respect to the ideal spanned by all variables
 when the index is finite. -/
-def toAdicCompletionAlgEquiv (σ R : Type*) [Finite σ] [CommRing R] :
+noncomputable def toAdicCompletionAlgEquiv (σ R : Type*) [Finite σ] [CommRing R] :
     MvPowerSeries σ R ≃ₐ[MvPolynomial σ R]
       AdicCompletion (MvPolynomial.idealOfVars σ R) (MvPolynomial σ R) where
   __ := toAdicCompletion σ R

@@ -147,22 +147,22 @@ namespace HasSubobjectClassifier
 
 variable [HasSubobjectClassifier C]
 
-noncomputable section
+section
 variable (C)
 
 /-- Notation for the `Ω₀` in an arbitrary choice of a subobject classifier -/
-abbrev Ω₀ : C := HasSubobjectClassifier.exists_classifier.some.Ω₀
+noncomputable abbrev Ω₀ : C := HasSubobjectClassifier.exists_classifier.some.Ω₀
 
 /-- Notation for the `Ω` in an arbitrary choice of a subobject classifier -/
-abbrev Ω : C := HasSubobjectClassifier.exists_classifier.some.Ω
+noncomputable abbrev Ω : C := HasSubobjectClassifier.exists_classifier.some.Ω
 
 /-- Notation for the "truth arrow" in an arbitrary choice of a subobject classifier -/
-abbrev truth : Ω₀ C ⟶ Ω C := HasSubobjectClassifier.exists_classifier.some.truth
+noncomputable abbrev truth : Ω₀ C ⟶ Ω C := HasSubobjectClassifier.exists_classifier.some.truth
 
 variable {C} {U X : C} (m : U ⟶ X) [Mono m]
 
 /-- returns the characteristic morphism of the subobject `(m : U ⟶ X) [Mono m]` -/
-def χ : X ⟶ Ω C :=
+noncomputable def χ : X ⟶ Ω C :=
   HasSubobjectClassifier.exists_classifier.some.χ m
 
 /-- The diagram

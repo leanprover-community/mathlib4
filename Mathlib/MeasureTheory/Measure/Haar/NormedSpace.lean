@@ -14,8 +14,6 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 public section
 
-noncomputable section
-
 open Function Filter Inv MeasureTheory.Measure Module Set TopologicalSpace
 open scoped NNReal ENNReal Pointwise Topology
 

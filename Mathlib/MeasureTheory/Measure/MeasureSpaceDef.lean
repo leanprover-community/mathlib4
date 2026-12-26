@@ -58,8 +58,6 @@ measure, almost everywhere, measure space
 
 assert_not_exists Module.Basis
 
-noncomputable section
-
 open Set Function MeasurableSpace Filter ENNReal
 
 open Filter hiding map
@@ -120,7 +118,8 @@ theorem trimmed (μ : Measure α) : μ.toOuterMeasure.trim = μ.toOuterMeasure :
 /-! ### General facts about measures -/
 
 /-- Obtain a measure by giving a countably additive function that sends `∅` to `0`. -/
-def ofMeasurable (m : ∀ s : Set α, MeasurableSet s → ℝ≥0∞) (m0 : m ∅ MeasurableSet.empty = 0)
+noncomputable def ofMeasurable (m : ∀ s : Set α, MeasurableSet s → ℝ≥0∞)
+    (m0 : m ∅ MeasurableSet.empty = 0)
     (mU :
       ∀ ⦃f : ℕ → Set α⦄ (h : ∀ i, MeasurableSet (f i)),
         Pairwise (Disjoint on f) → m (⋃ i, f i) (MeasurableSet.iUnion h) = ∑' i, m (f i) (h i)) :
@@ -335,7 +334,7 @@ This property holds without the assumption `μ s ≠ ∞` when the space is s-fi
 If `s` is a null measurable set, then
 we also have `t =ᵐ[μ] s`, see `NullMeasurableSet.toMeasurable_ae_eq`.
 This notion is sometimes called a "measurable hull" in the literature. -/
-@[no_expose] def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
+@[no_expose] noncomputable def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
   if h : ∃ t, t ⊇ s ∧ MeasurableSet t ∧ t =ᵐ[μ] s then h.choose else
     if h' : ∃ t, t ⊇ s ∧ MeasurableSet t ∧
       ∀ u, MeasurableSet u → μ (t ∩ u) = μ (s ∩ u) then h'.choose
@@ -448,7 +447,7 @@ lemma of_discrete [DiscreteMeasurableSpace α] : AEMeasurable f μ :=
 /-- Given an almost everywhere measurable function `f`, associate to it a measurable function
 that coincides with it almost everywhere. `f` is explicit in the definition to make sure that
 it shows in pretty-printing. -/
-def mk (f : α → β) (h : AEMeasurable f μ) : α → β :=
+noncomputable def mk (f : α → β) (h : AEMeasurable f μ) : α → β :=
   Classical.choose h
 
 @[fun_prop]

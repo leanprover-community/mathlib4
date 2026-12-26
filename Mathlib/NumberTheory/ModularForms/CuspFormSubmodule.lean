@@ -37,7 +37,7 @@ q-expansion coefficient (for `𝒮ℒ`).
   q-expansion having vanishing constant term.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open UpperHalfPlane ModularForm Complex SlashInvariantForm SlashInvariantFormClass
  ModularFormClass OnePoint Filter
@@ -84,7 +84,8 @@ lemma mem_cuspFormSubmodule_iff [Γ.HasDetOne] {f : ModularForm Γ k} :
     f ∈ cuspFormSubmodule Γ k ↔ IsCuspForm f := Iff.rfl
 
 /-- The cusp form submodule is linearly equivalent to the type of cusp forms. -/
-def CuspForm.equivCuspFormSubmodule (Γ : Subgroup (GL (Fin 2) ℝ)) (k : ℤ) [Γ.HasDetOne] :
+noncomputable def CuspForm.equivCuspFormSubmodule (Γ : Subgroup (GL (Fin 2) ℝ)) (k : ℤ)
+    [Γ.HasDetOne] :
     CuspForm Γ k ≃ₗ[ℂ] cuspFormSubmodule Γ k :=
   LinearEquiv.ofInjective CuspForm.toModularFormₗ CuspForm.toModularFormₗ_injective
 

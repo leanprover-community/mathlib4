@@ -26,7 +26,7 @@ modular form.
 
 open scoped Finset
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Complex UpperHalfPlane Matrix.SpecialLinearGroup
 
@@ -303,7 +303,7 @@ instance : AddCommGroup (ModularForm Γ k) := fast_instance% FunLike.addCommGrou
 
 @[deprecated (since := "2026-07-10")] alias coeHom := FunLike.coeMonoidHom
 
-instance : Module ℝ (ModularForm Γ k) := fast_instance% FunLike.module
+noncomputable instance : Module ℝ (ModularForm Γ k) := fast_instance% FunLike.module
 
 instance [Γ.HasDetOne] : Module ℂ (ModularForm Γ k) := fast_instance% FunLike.module
 
@@ -473,7 +473,7 @@ instance : AddCommGroup (CuspForm Γ k) := fast_instance% FunLike.addCommGroup
 
 @[deprecated (since := "2026-07-10")] alias coeHom_apply := FunLike.coeMonoidHom_apply
 
-instance : Module ℝ (CuspForm Γ k) := fast_instance% FunLike.module
+noncomputable instance : Module ℝ (CuspForm Γ k) := fast_instance% FunLike.module
 
 instance [Γ.HasDetOne] : Module ℂ (CuspForm Γ k) := fast_instance% FunLike.module
 

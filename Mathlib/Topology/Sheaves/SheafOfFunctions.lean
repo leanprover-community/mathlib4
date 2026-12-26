@@ -36,8 +36,6 @@ Obviously there's more to do:
 
 open CategoryTheory TopologicalSpace Opens
 
-noncomputable section
-
 variable (X : TopCat)
 
 open TopCat

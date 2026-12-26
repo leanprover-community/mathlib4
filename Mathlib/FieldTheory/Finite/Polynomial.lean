@@ -46,7 +46,7 @@ end MvPolynomial
 
 namespace MvPolynomial
 
-noncomputable section
+section
 
 open LinearMap Submodule
 
@@ -57,7 +57,7 @@ section Indicator
 variable [Fintype K] [Fintype σ]
 
 /-- Over a field, this is the indicator function as an `MvPolynomial`. -/
-def indicator [CommRing K] (a : σ → K) : MvPolynomial σ K :=
+noncomputable def indicator [CommRing K] (a : σ → K) : MvPolynomial σ K :=
   ∏ n, (1 - (X n - C (a n)) ^ (Fintype.card K - 1))
 
 section CommRing

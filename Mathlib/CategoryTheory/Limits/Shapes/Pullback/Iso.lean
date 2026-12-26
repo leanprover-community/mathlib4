@@ -15,8 +15,6 @@ This file provides some basic results about the pullback (and pushout) of an iso
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory
 
 universe w v₁ v₂ v u u₂
@@ -35,7 +33,7 @@ to_dual_name_hint Fst Inl, Snd Inr, π ι
 
 /-- If `f : X ⟶ Z` is iso, then `X ×[Z] Y ≅ Y`. This is the explicit limit cone. -/
 @[to_dual /-- If `f : Z ⟶ X` is iso, then `X ⨿[Z] Y ≅ Y`. This is the explicit colimit cocone. -/]
-def pullbackConeOfLeftIso : PullbackCone f g :=
+noncomputable def pullbackConeOfLeftIso : PullbackCone f g :=
   PullbackCone.mk (g ≫ inv f) (𝟙 _) <| by simp
 
 @[to_dual (attr := simp)]
@@ -59,7 +57,7 @@ theorem pullbackConeOfLeftIso_π_app_right : (pullbackConeOfLeftIso f g).π.app 
 
 /-- Verify that the constructed limit cone is indeed a limit. -/
 @[to_dual /-- Verify that the constructed cocone is indeed a colimit. -/]
-def pullbackConeOfLeftIsoIsLimit : IsLimit (pullbackConeOfLeftIso f g) :=
+noncomputable def pullbackConeOfLeftIsoIsLimit : IsLimit (pullbackConeOfLeftIso f g) :=
   PullbackCone.isLimitAux' _ fun s => ⟨s.snd, by simp [← s.condition_assoc]⟩
 
 @[deprecated (since := "2026-11-24")]
@@ -91,7 +89,7 @@ variable (f : X ⟶ Z) (g : Y ⟶ Z) [IsIso g]
 
 /-- If `g : Y ⟶ Z` is iso, then `X ×[Z] Y ≅ X`. This is the explicit limit cone. -/
 @[to_dual /-- If `f : Z ⟶ Y` is iso, then `X ⨿[Z] Y ≅ X`. This is the explicit colimit cocone. -/]
-def pullbackConeOfRightIso : PullbackCone f g :=
+noncomputable def pullbackConeOfRightIso : PullbackCone f g :=
   PullbackCone.mk (𝟙 _) (f ≫ inv g) <| by simp
 
 @[to_dual (attr := simp)]
@@ -116,7 +114,7 @@ theorem pullbackConeOfRightIso_π_app_right : (pullbackConeOfRightIso f g).π.ap
 
 /-- Verify that the constructed limit cone is indeed a limit. -/
 @[to_dual /-- Verify that the constructed cocone is indeed a colimit. -/]
-def pullbackConeOfRightIsoIsLimit : IsLimit (pullbackConeOfRightIso f g) :=
+noncomputable def pullbackConeOfRightIsoIsLimit : IsLimit (pullbackConeOfRightIso f g) :=
   PullbackCone.isLimitAux' _ fun s => ⟨s.fst, by simp [s.condition_assoc]⟩
 
 @[deprecated (since := "2026-11-24")]

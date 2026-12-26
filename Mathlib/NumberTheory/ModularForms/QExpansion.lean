@@ -54,7 +54,7 @@ and bounded at infinity.
 
 assert_not_exists AddCircle.fourierCoeffOn -- guard against import creep
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open ModularForm Complex Filter Function Matrix.SpecialLinearGroup Metric Set UpperHalfPlane
 
@@ -69,7 +69,7 @@ namespace UpperHalfPlane
 
 /-- The value of `f` at the cusp `∞` (or an arbitrary choice of value if this limit is not
 well-defined). -/
-def valueAtInfty (f : ℍ → ℂ) : ℂ := limUnder atImInfty f
+noncomputable def valueAtInfty (f : ℍ → ℂ) : ℂ := limUnder atImInfty f
 
 lemma IsZeroAtImInfty.valueAtInfty_eq_zero {f : ℍ → ℂ} (hf : IsZeroAtImInfty f) :
     valueAtInfty f = 0 :=
@@ -84,7 +84,7 @@ variable (h) in
 The analytic function `F` such that `f τ = F (exp (2 * π * I * τ / h))`, extended by a choice of
 limit at `0`.
 -/
-def cuspFunction (f : ℍ → ℂ) : ℂ → ℂ :=
+noncomputable def cuspFunction (f : ℍ → ℂ) : ℂ → ℂ :=
   Function.Periodic.cuspFunction h (f ∘ ofComplex)
 
 theorem eq_cuspFunction {f : ℍ → ℂ} (τ : ℍ) (hh : h ≠ 0)
@@ -162,7 +162,7 @@ variable (h) in
 /-- The `q`-expansion of a function on the upper half plane with strict period `h`, bundled as a
 `PowerSeries`. The `m`-th coefficient is the Taylor coefficient of the `cuspFunction` at `q = 0`,
 where `q = exp(2πiτ/h)` is the local parameter at the cusp. -/
-def qExpansion (f : ℍ → ℂ) : PowerSeries ℂ :=
+noncomputable def qExpansion (f : ℍ → ℂ) : PowerSeries ℂ :=
   .mk fun m ↦ (↑m.factorial)⁻¹ * iteratedDeriv m (cuspFunction h f) 0
 
 lemma qExpansion_coeff (f : ℍ → ℂ) (m : ℕ) :
@@ -199,7 +199,7 @@ The `q`-expansion of a function on the upper half plane, bundled as a `FormalMul
 TODO: Maybe get rid of this and instead define a general API for converting `PowerSeries` to
 `FormalMultilinearSeries`.
 -/
-def qExpansionFormalMultilinearSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
+noncomputable def qExpansionFormalMultilinearSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
   .ofScalars ℂ fun m ↦ (qExpansion h f).coeff m
 
 @[simp]
@@ -660,7 +660,7 @@ protected lemma mul_ne_zero [Γ.HasDetPlusMinusOne] (hΓ : ∃ h ∈ Γ.strictPe
   exact mul_ne_zero hf hg
 
 /-- The qExpansion map as an additive group hom. to power series over `ℂ`. -/
-def qExpansionAddHom (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) (k : ℤ) :
+noncomputable def qExpansionAddHom (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) (k : ℤ) :
     ModularForm Γ k →+ PowerSeries ℂ where
   toFun f := qExpansion h f
   map_zero' := qExpansion_zero h
@@ -683,7 +683,7 @@ lemma qExpansion_inj (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) {k : ℤ} {f g 
 
 open scoped DirectSum in
 /-- The qExpansion map as a map from the graded ring of modular forms to power series over `ℂ`. -/
-def qExpansionRingHom (h) [Γ.HasDetPlusMinusOne] (hh : 0 < h)
+noncomputable def qExpansionRingHom (h) [Γ.HasDetPlusMinusOne] (hh : 0 < h)
     (hΓ : h ∈ Γ.strictPeriods) : (⨁ k, ModularForm Γ k) →+* PowerSeries ℂ :=
   DirectSum.toSemiring (qExpansionAddHom hh hΓ) ModularForm.qExpansion_one
     (ModularForm.qExpansion_mul hh hΓ)
@@ -698,7 +698,7 @@ open scoped DirectSum in
 /-- The qExpansion map as a `ℂ`-algebra map from the graded ring of modular forms to power series
 over `ℂ`. This requires `Γ.HasDetOne` so that `ModularForm Γ k` carries a
 `ℂ`-module structure. Compare `ModularForm.const` with `ModularForm.constℝ`. -/
-def qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
+noncomputable def qExpansionAlgHom (h) [Γ.HasDetOne] (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods) :
     (⨁ k, ModularForm Γ k) →ₐ[ℂ] PowerSeries ℂ :=
   DirectSum.toAlgebra ℂ _
     (fun _ ↦

@@ -25,8 +25,6 @@ The definition of subcomplexes is in the file `Mathlib/Topology/CWComplex/Classi
 
 public section
 
-noncomputable section
-
 open Metric Set
 
 namespace Topology

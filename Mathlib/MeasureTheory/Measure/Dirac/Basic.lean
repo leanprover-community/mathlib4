@@ -23,8 +23,6 @@ defined in the `Dirac.Def` file.
 open Function Set
 open scoped ENNReal NNReal
 
-noncomputable section
-
 variable {α β δ : Type*} [MeasurableSpace α] [MeasurableSpace β] {s : Set α} {a : α}
 
 namespace MeasureTheory

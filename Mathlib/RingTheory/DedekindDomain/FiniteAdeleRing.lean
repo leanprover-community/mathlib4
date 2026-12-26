@@ -74,8 +74,6 @@ lemma HeightOneSpectrum.Support.finite (k : K) : (Support R k).Finite := by
 
 end IsDedekindDomain
 
-noncomputable section
-
 open Function Set IsDedekindDomain.HeightOneSpectrum
 
 namespace IsDedekindDomain
@@ -99,10 +97,10 @@ are in `R_v` for all but finitely many `v`.
 def FiniteAdeleRing : Type _ :=
   Πʳ v : HeightOneSpectrum R, [v.adicCompletion K, v.adicCompletionIntegers K]
 
-instance : CommRing (FiniteAdeleRing R K) := inferInstanceAs <|
+noncomputable instance : CommRing (FiniteAdeleRing R K) := inferInstanceAs <|
   CommRing <| Πʳ v : HeightOneSpectrum R, [v.adicCompletion K, v.adicCompletionIntegers K]
 
-instance : TopologicalSpace (FiniteAdeleRing R K) := inferInstanceAs <|
+noncomputable instance : TopologicalSpace (FiniteAdeleRing R K) := inferInstanceAs <|
   TopologicalSpace <| Πʳ v : HeightOneSpectrum R, [v.adicCompletion K, v.adicCompletionIntegers K]
 
 @[macro_inline]
@@ -131,7 +129,7 @@ The canonical map from `K` to the finite adeles of `K`.
 The content of the existence of this map is the fact that an element `k` of `K` is integral at
 all but finitely many places, which is `IsDedekindDomain.HeightOneSpectrum.Support.finite R k`.
 -/
-protected def algebraMap : K →+* 𝔸ᶠ[R, K] where
+protected noncomputable def algebraMap : K →+* 𝔸ᶠ[R, K] where
   toFun k := ⟨fun i ↦ k, by
     simp only [Filter.eventually_cofinite, SetLike.mem_coe, mem_adicCompletionIntegers R K,
      valuedAdicCompletion_eq_valuation', not_le]
@@ -141,13 +139,13 @@ protected def algebraMap : K →+* 𝔸ᶠ[R, K] where
   map_zero' := Subtype.ext <| funext fun _ ↦ adicCompletion.coe_zero ..
   map_add' x y := Subtype.ext <| funext fun _ ↦ adicCompletion.coe_add ..
 
-instance : Algebra K 𝔸ᶠ[R, K] := (FiniteAdeleRing.algebraMap R K).toAlgebra
+noncomputable instance : Algebra K 𝔸ᶠ[R, K] := (FiniteAdeleRing.algebraMap R K).toAlgebra
 
 @[simp]
 theorem algebraMap_apply (k : K) (v : HeightOneSpectrum R) :
     algebraMap K 𝔸ᶠ[R, K] k v = k := rfl
 
-instance : Algebra R 𝔸ᶠ[R, K] := Algebra.compHom _ (algebraMap R K)
+noncomputable instance : Algebra R 𝔸ᶠ[R, K] := Algebra.compHom _ (algebraMap R K)
 
 instance : IsScalarTower R K 𝔸ᶠ[R, K] :=
   IsScalarTower.of_algebraMap_eq' rfl
@@ -199,7 +197,7 @@ variable (R)
 
 variable (K) in
 /-- The global embedding of the units of `K` into the units of `FiniteAdeleRing R K`. -/
-def unitEmbedding : Kˣ →* 𝔸ᶠ[R, K]ˣ := Units.map (algebraMap K 𝔸ᶠ[R, K])
+noncomputable def unitEmbedding : Kˣ →* 𝔸ᶠ[R, K]ˣ := Units.map (algebraMap K 𝔸ᶠ[R, K])
 
 @[simp] theorem unitEmbedding_apply (k : Kˣ) : unitEmbedding R K k = algebraMap K 𝔸ᶠ[R, K] k := rfl
 
@@ -208,7 +206,8 @@ variable {R}
 variable (K) in
 /-- The embedding of the completion `Kᵥ` at a finite place `v` into the finite adele ring. -/
 @[simps!]
-def ofAdicCompletion (v : HeightOneSpectrum R) : v.adicCompletion K →* FiniteAdeleRing R K :=
+noncomputable def ofAdicCompletion (v : HeightOneSpectrum R) :
+    v.adicCompletion K →* FiniteAdeleRing R K :=
   letI := Classical.decEq (HeightOneSpectrum R)
   RestrictedProduct.mulSingleMonoidHom (fun w ↦ w.adicCompletionIntegers K) v
 

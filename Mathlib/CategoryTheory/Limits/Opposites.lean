@@ -17,8 +17,6 @@ We construct limits and colimits in the opposite categories.
 
 universe w v₁ v₂ u₁ u₂
 
-noncomputable section
-
 open CategoryTheory
 
 open CategoryTheory.Functor
@@ -197,7 +195,7 @@ instance hasLimit_unop_of_hasColimit (F : Jᵒᵖ ⥤ Cᵒᵖ) [HasColimit F] : 
 
 /-- The limit of `F.op` is the opposite of `colimit F`. -/
 @[to_dual /-- The colimit of `F.op` is the opposite of `limit F`. -/]
-def limitOpIsoOpColimit (F : J ⥤ C) [HasColimit F] :
+noncomputable def limitOpIsoOpColimit (F : J ⥤ C) [HasColimit F] :
     limit F.op ≅ op (colimit F) :=
   limit.isoLimitCone ⟨_, (colimit.isColimit _).op⟩
 
@@ -213,7 +211,7 @@ lemma limitOpIsoOpColimit_hom_comp_ι (F : J ⥤ C) [HasColimit F] (j : J) :
 
 /-- The limit of `F.leftOp` is the unopposite of `colimit F`. -/
 @[to_dual /-- The colimit of `F.leftOp` is the unopposite of `limit F`. -/]
-def limitLeftOpIsoUnopColimit (F : J ⥤ Cᵒᵖ) [HasColimit F] :
+noncomputable def limitLeftOpIsoUnopColimit (F : J ⥤ Cᵒᵖ) [HasColimit F] :
     limit F.leftOp ≅ unop (colimit F) :=
   limit.isoLimitCone ⟨_, isLimitConeLeftOpOfCocone _ (colimit.isColimit _)⟩
 
@@ -229,7 +227,7 @@ lemma limitLeftOpIsoUnopColimit_hom_comp_ι (F : J ⥤ Cᵒᵖ) [HasColimit F] (
 
 /-- The limit of `F.rightOp` is the opposite of `colimit F`. -/
 @[to_dual /-- The colimit of `F.rightOp` is the opposite of `limit F`. -/]
-def limitRightOpIsoOpColimit (F : Jᵒᵖ ⥤ C) [HasColimit F] :
+noncomputable def limitRightOpIsoOpColimit (F : Jᵒᵖ ⥤ C) [HasColimit F] :
     limit F.rightOp ≅ op (colimit F) :=
   limit.isoLimitCone ⟨_, isLimitConeRightOpOfCocone _ (colimit.isColimit _)⟩
 
@@ -245,7 +243,7 @@ lemma limitRightOpIsoOpColimit_hom_comp_ι (F : Jᵒᵖ ⥤ C) [HasColimit F] (j
 
 /-- The limit of `F.unop` is the unopposite of `colimit F`. -/
 @[to_dual /-- The colimit of `F.unop` is the unopposite of `limit F`. -/]
-def limitUnopIsoUnopColimit (F : Jᵒᵖ ⥤ Cᵒᵖ) [HasColimit F] :
+noncomputable def limitUnopIsoUnopColimit (F : Jᵒᵖ ⥤ Cᵒᵖ) [HasColimit F] :
     limit F.unop ≅ unop (colimit F) :=
   limit.isoLimitCone ⟨_, isLimitConeUnopOfCocone _ (colimit.isColimit _)⟩
 

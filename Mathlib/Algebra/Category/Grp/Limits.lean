@@ -25,8 +25,6 @@ open CategoryTheory CategoryTheory.Limits
 
 universe v u w
 
-noncomputable section
-
 variable {J : Type v} [Category.{w} J]
 
 namespace GrpCat
@@ -440,7 +438,7 @@ namespace AddCommGrpCat
 /-- The categorical kernel of a morphism in `AddCommGrpCat`
 agrees with the usual group-theoretical kernel.
 -/
-def kernelIsoKer {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
+noncomputable def kernelIsoKer {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
     kernel f ≅ ↧f.hom.ker where
   hom := ofHom
     { toFun := fun g => ⟨kernel.ι f g, congr($(kernel.condition f) g)⟩
@@ -475,7 +473,7 @@ theorem kernelIsoKer_inv_comp_ι {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
 /-- The categorical kernel inclusion for `f : G ⟶ H`, as an object over `G`,
 agrees with the `AddSubgroup.subtype` map.
 -/
-def kernelIsoKerOver {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
+noncomputable def kernelIsoKerOver {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
     Over.mk (kernel.ι f) ≅ @Over.mk _ _ G ↧f.hom.ker
       (ofHom (AddSubgroup.subtype f.hom.ker)) :=
   Over.isoMk (kernelIsoKer f)

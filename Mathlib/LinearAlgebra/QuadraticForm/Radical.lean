@@ -24,7 +24,7 @@ Chapter II, §7 of {cite "elman-karpenko-merkurjev-2008"}[Elman–Karpenko–Mer
 
 open Finset QuadraticMap
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace QuadraticMap
 

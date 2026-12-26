@@ -16,8 +16,6 @@ In this file, we define instances of algebraic structures over `C^n` functions.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped Manifold ContDiff
 
 open TopologicalSpace

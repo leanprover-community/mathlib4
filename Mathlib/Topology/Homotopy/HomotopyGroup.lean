@@ -46,8 +46,6 @@ open scoped unitInterval Topology
 
 open Homeomorph
 
-noncomputable section
-
 /-- `I^N` is notation (in the Topology namespace) for `N → I`,
 i.e. the unit cube indexed by a type `N`. -/
 scoped[Topology] notation "I^" N => N → I
@@ -396,7 +394,7 @@ theorem homotopicFrom (i : N) {p q : Ω^ N X x} :
 
 set_option backward.defeqAttrib.useBackward true in
 /-- Concatenation of two `GenLoop`s along the `i`th coordinate. -/
-def transAt (i : N) (f g : Ω^ N X x) : Ω^ N X x :=
+noncomputable def transAt (i : N) (f g : Ω^ N X x) : Ω^ N X x :=
   copy (fromLoop i <| (toLoop i f).trans <| toLoop i g)
     (fun t ↦ if (t i : ℝ) ≤ 1 / 2
       then f (Function.update t i <| Set.projIcc 0 1 zero_le_one (2 * t i))
@@ -448,7 +446,7 @@ open GenLoop
 
 /-- Equivalence between the homotopy group of X and the fundamental group of
   `Ω^{j // j ≠ i} x`. -/
-def homotopyGroupEquivFundamentalGroup (i : N) :
+noncomputable def homotopyGroupEquivFundamentalGroup (i : N) :
     HomotopyGroup N X x ≃ FundamentalGroup (Ω^ { j // j ≠ i } X x) const :=
   Equiv.trans
     (by exact Quotient.congr (loopHomeo i).toEquiv fun _ _ ↦ ⟨homotopicTo i, homotopicFrom i⟩)
@@ -508,7 +506,7 @@ def genLoopEquivOfUnique (N) [Unique N] : Ω^ N X x ≃ Ω X x where
   with possibly worse defeq. -/
 /-- The homotopy group at `x` indexed by a singleton is in bijection with the fundamental group,
   i.e. the loops based at `x` up to homotopy. -/
-def homotopyGroupEquivFundamentalGroupOfUnique (N) [Unique N] :
+noncomputable def homotopyGroupEquivFundamentalGroupOfUnique (N) [Unique N] :
     HomotopyGroup N X x ≃ FundamentalGroup X x := by
   refine Equiv.trans ?_ CategoryTheory.End.homEquiv.symm
   exact Quotient.congr (genLoopEquivOfUnique N) fun a₁ a₂ ↦ by
@@ -528,7 +526,7 @@ def homotopyGroupEquivFundamentalGroupOfUnique (N) [Unique N] :
       exact (H.eq_fst _ iH).trans congr(a₁ $((eq_const_of_unique y).symm))
 
 /-- The first homotopy group at `x` is in bijection with the fundamental group. -/
-def HomotopyGroup.pi1EquivFundamentalGroup : π_ 1 X x ≃ FundamentalGroup X x :=
+noncomputable def HomotopyGroup.pi1EquivFundamentalGroup : π_ 1 X x ≃ FundamentalGroup X x :=
   homotopyGroupEquivFundamentalGroupOfUnique (Fin 1)
 
 lemma HomotopyGroup.genLoopEquivOfUnique_transAt (N) [DecidableEq N] [Unique N] (p q : Ω^ N X x) :
@@ -545,13 +543,13 @@ lemma HomotopyGroup.genLoopEquivOfUnique_transAt (N) [DecidableEq N] [Unique N] 
 namespace HomotopyGroup
 
 /-- Group structure on `HomotopyGroup N X x` for nonempty `N` (in particular `π_(n+1) X x`). -/
-instance group (N) [DecidableEq N] [Nonempty N] : Group (HomotopyGroup N X x) :=
+noncomputable instance group (N) [DecidableEq N] [Nonempty N] : Group (HomotopyGroup N X x) :=
   (homotopyGroupEquivFundamentalGroup <| Classical.arbitrary N).group
 
 /-- Group structure on `HomotopyGroup` obtained by pulling back path composition along the
   `i`th direction. The group structures for two different `i j : N` distribute over each
   other, and therefore are equal by the Eckmann-Hilton argument. -/
-abbrev auxGroup (i : N) : Group (HomotopyGroup N X x) :=
+noncomputable abbrev auxGroup (i : N) : Group (HomotopyGroup N X x) :=
   (homotopyGroupEquivFundamentalGroup i).group
 
 theorem isUnital_auxGroup (i : N) :
@@ -601,7 +599,7 @@ theorem inv_spec [Nonempty N] {i} {p : Ω^ N X x} :
 
 /-- Multiplication on `HomotopyGroup N X x` is commutative for nontrivial `N`.
   In particular, multiplication on `π_(n+2)` is commutative. -/
-instance commGroup [Nontrivial N] : CommGroup (HomotopyGroup N X x) :=
+noncomputable instance commGroup [Nontrivial N] : CommGroup (HomotopyGroup N X x) :=
   let h := exists_ne (Classical.arbitrary N)
   fast_instance% @EckmannHilton.commGroup (HomotopyGroup N X x) _ 1
     (isUnital_auxGroup <| Classical.choose h) _
@@ -613,7 +611,7 @@ instance commGroup [Nontrivial N] : CommGroup (HomotopyGroup N X x) :=
 
 /-- The homotopy group at `x` indexed by a singleton is isomorphic to the fundamental group,
   i.e. the loops based at `x` up to homotopy. -/
-def homotopyGroupOfUniqueMulEquivFundamentalGroup (N) [Unique N] :
+noncomputable def homotopyGroupOfUniqueMulEquivFundamentalGroup (N) [Unique N] :
     HomotopyGroup N X x ≃* FundamentalGroup X x where
   toEquiv := homotopyGroupEquivFundamentalGroupOfUnique N
   map_mul' a b := Quotient.inductionOn₂ a b fun p q => by
@@ -623,7 +621,7 @@ def homotopyGroupOfUniqueMulEquivFundamentalGroup (N) [Unique N] :
     simp [genLoopEquivOfUnique_transAt]
 
 /-- The first homotopy group at `x` is isomorphic to the fundamental group. -/
-def pi1MulEquivFundamentalGroup :
+noncomputable def pi1MulEquivFundamentalGroup :
     π_ 1 X x ≃* FundamentalGroup X x where
   toEquiv := HomotopyGroup.pi1EquivFundamentalGroup (X := X) (x := x)
   map_mul' a b := Quotient.inductionOn₂ a b fun p q => by

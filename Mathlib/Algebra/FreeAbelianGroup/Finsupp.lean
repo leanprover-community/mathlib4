@@ -26,16 +26,14 @@ We use this to transport the notion of `support` from `Finsupp` to `FreeAddCommG
 
 assert_not_exists Cardinal Module.Basis
 
-noncomputable section
-
 variable {X : Type*}
 
 /-- The group homomorphism `FreeAddCommGroup X →+ (X →₀ ℤ)`. -/
-def FreeAddCommGroup.toFinsupp : FreeAddCommGroup X →+ X →₀ ℤ :=
+noncomputable def FreeAddCommGroup.toFinsupp : FreeAddCommGroup X →+ X →₀ ℤ :=
   FreeAddCommGroup.lift fun x => Finsupp.single x (1 : ℤ)
 
 /-- The group homomorphism `(X →₀ ℤ) →+ FreeAddCommGroup X`. -/
-def Finsupp.toFreeAddCommGroup : (X →₀ ℤ) →+ FreeAddCommGroup X :=
+noncomputable def Finsupp.toFreeAddCommGroup : (X →₀ ℤ) →+ FreeAddCommGroup X :=
   Finsupp.liftAddHom fun x => (smulAddHom ℤ (FreeAddCommGroup X)).flip (FreeAddCommGroup.of x)
 
 @[simp] lemma FreeAddCommGroup.toFinsupp_of (x : X) : toFinsupp (of x) = .single x 1 := by
@@ -84,7 +82,7 @@ variable (X)
 
 /-- The additive equivalence between `FreeAddCommGroup X` and `(X →₀ ℤ)`. -/
 @[simps!]
-def equivFinsupp : FreeAddCommGroup X ≃+ (X →₀ ℤ) where
+noncomputable def equivFinsupp : FreeAddCommGroup X ≃+ (X →₀ ℤ) where
   toFun := toFinsupp
   invFun := toFreeAddCommGroup
   left_inv := toFreeAddCommGroup_toFinsupp
@@ -95,12 +93,12 @@ variable {X}
 
 /-- `coeff x` is the additive group homomorphism `FreeAddCommGroup X →+ ℤ`
 that sends `a` to the multiplicity of `x : X` in `a`. -/
-def coeff (x : X) : FreeAddCommGroup X →+ ℤ :=
+noncomputable def coeff (x : X) : FreeAddCommGroup X →+ ℤ :=
   (FunLike.evalAddMonoidHom (X →₀ ℤ) x).comp toFinsupp
 
 /-- `support a` for `a : FreeAddCommGroup X` is the finite set of `x : X`
 that occur in the formal sum `a`. -/
-def support (a : FreeAddCommGroup X) : Finset X :=
+noncomputable def support (a : FreeAddCommGroup X) : Finset X :=
   a.toFinsupp.support
 
 @[simp]

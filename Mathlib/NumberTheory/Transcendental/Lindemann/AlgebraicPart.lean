@@ -22,8 +22,6 @@ import Mathlib.RingTheory.Invariant.Basic
 * {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
 -/
 
-noncomputable section
-
 /-- If `B` is a domain, `x : B` is nonzero and algebraic over `A`, and a ring hom out of `B` kills
 `x`, then it also kills `algebraMap A B y` for some nonzero `y : A`. -/
 theorem IsAlgebraic.exists_ne_zero_map_algebraMap_eq_zero {A B S : Type*} [CommRing A]
@@ -55,7 +53,8 @@ theorem mem_fixedPoints_iff_forall_isConjRoot {x : R[K]} :
     AddMonoidAlgebra.coeff_comapSMul, isConjRoot_iff_exists_algEquiv, forall_exists_index]
   exact ⟨by rintro h _ b g rfl; simpa using (h g (g b)).symm, fun h g m ↦ h _ _ g⁻¹ rfl⟩
 
-def classSumReprAux : FixedPoints.subalgebra R R[K] Gal(K/F) ≃ (ConjRootClass F K →₀ R) :=
+noncomputable def classSumReprAux :
+    FixedPoints.subalgebra R R[K] Gal(K/F) ≃ (ConjRootClass F K →₀ R) :=
   (AddMonoidAlgebra.coeffEquiv.subtypeEquiv
     (q := fun f : K →₀ R ↦ ∀ a b, IsConjRoot F a b → f a = f b)
     fun _ ↦ mem_fixedPoints_iff_forall_isConjRoot).trans <|
@@ -72,7 +71,8 @@ theorem classSumReprAux_apply_mk (x : FixedPoints.subalgebra R R[K] Gal(K/F)) (i
 variable (F R K) in
 /-- The `Gal(K/F)`-invariant elements of `R[K]` have a basis indexed by `ConjRootClass F K`:
 the sums `∑ i ∈ c, X ^ i` of the monomials over a conjugacy class `c`. -/
-def classSumBasis : Module.Basis (ConjRootClass F K) R (FixedPoints.subalgebra R R[K] Gal(K/F)) :=
+noncomputable def classSumBasis :
+    Module.Basis (ConjRootClass F K) R (FixedPoints.subalgebra R R[K] Gal(K/F)) :=
   .ofRepr
     { toEquiv := classSumReprAux
       map_add' x y := by ext i; induction i; simp

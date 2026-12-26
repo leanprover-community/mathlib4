@@ -35,7 +35,7 @@ In this file we define the various notions of derivatives of Schwartz functions.
 * `SchwartzMap.integral_bilinear_laplacian_right_eq_left`: Integration by parts for the Laplacian
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {ι 𝕜 D E F V F F₁ F₂ F₃ : Type*}
 
@@ -54,7 +54,7 @@ variable [RCLike 𝕜] [NormedSpace 𝕜 F]
 
 variable (F) in
 /-- The 1-dimensional derivative on Schwartz space as a continuous `𝕜`-linear map. -/
-def derivCLM : 𝓢(ℝ, F) →L[𝕜] 𝓢(ℝ, F) :=
+noncomputable def derivCLM : 𝓢(ℝ, F) →L[𝕜] 𝓢(ℝ, F) :=
   mkCLM (deriv ·) ?_ ?_ ?_ ?_
 where finally
   · intro f g _
@@ -85,7 +85,7 @@ variable [SMulCommClass ℝ 𝕜 F]
 
 variable (E F) in
 /-- The Fréchet derivative on Schwartz space as a continuous `𝕜`-linear map. -/
-def fderivCLM : 𝓢(E, F) →L[𝕜] 𝓢(E, E →L[ℝ] F) :=
+noncomputable def fderivCLM : 𝓢(E, F) →L[𝕜] 𝓢(E, E →L[ℝ] F) :=
   mkCLM (fderiv ℝ ·) ?_ ?_ ?_ ?_
 where finally
   · intro f g _
@@ -109,7 +109,7 @@ theorem hasFDerivAt (f : 𝓢(E, F)) (x : E) : HasFDerivAt f (fderiv ℝ f x) x 
 
 /-- The partial derivative (or directional derivative) in the direction `m : E` as a
 continuous linear map on Schwartz space. -/
-instance : LineDeriv E 𝓢(E, F) 𝓢(E, F) where
+noncomputable instance : LineDeriv E 𝓢(E, F) 𝓢(E, F) where
   lineDerivOp m f := (SchwartzMap.evalCLM ℝ E F m ∘L fderivCLM ℝ E F) f
 
 theorem lineDerivOp_apply_eq_fderiv (m : E) (f : 𝓢(E, F)) (x : E) :
@@ -201,7 +201,7 @@ variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
 open Laplacian LineDeriv
 
-instance : Laplacian 𝓢(E, F) 𝓢(E, F) where
+noncomputable instance : Laplacian 𝓢(E, F) 𝓢(E, F) where
   laplacian := laplacianCLM ℝ E 𝓢(E, F)
 
 theorem laplacianCLM_eq' (f : 𝓢(E, F)) : laplacianCLM ℝ E 𝓢(E, F) f = Δ f := rfl

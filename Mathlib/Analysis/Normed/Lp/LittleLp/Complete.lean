@@ -20,8 +20,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal Function
 
 variable {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]

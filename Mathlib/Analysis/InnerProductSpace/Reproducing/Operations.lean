@@ -21,7 +21,7 @@ to a set of kernels relate to the RKHSs of the constituant kernels.
 * `projection`: isometry yielding the elements of `H × H'` achieving the norm of `H + H'`.
 -/
 
-public noncomputable section
+public section
 
 open InnerProductSpace Submodule RKHS
 
@@ -102,7 +102,7 @@ scoped instance : Fact (K + K').PosSemidef :=
 
 /-- The RKHSs constructed from the sum of two kernels is linearly isometrically isomorphic to the
 sum of the RKHSs created by the constituent kernels. -/
-def OfKernelAddEquiv : OfKernel (K + K') ≃ₗᵢ[𝕜] OfKernel K + OfKernel K' := equiv
+noncomputable def OfKernelAddEquiv : OfKernel (K + K') ≃ₗᵢ[𝕜] OfKernel K + OfKernel K' := equiv
   (by simp [OfKernel.kernel_ofKernel, kernel_sum_eq_sum_of_kernel])
 
 end OfKernel
@@ -111,7 +111,7 @@ end CompleteSpaceV
 
 /-- Projection that takes a function `f : H + H'` to the unique pair in `H × H'` that achieves
 its norm. -/
-def projection : H + H' →ₗᵢ[𝕜] WithLp 2 (H × H') :=
+noncomputable def projection : H + H' →ₗᵢ[𝕜] WithLp 2 (H × H') :=
   ((generator H H').kerᗮ).subtypeₗᵢ.comp
     (generator H H').ker.quotientEquivOrthogonal.toLinearIsometry
 

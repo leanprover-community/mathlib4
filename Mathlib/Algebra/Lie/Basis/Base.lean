@@ -17,8 +17,6 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
 @[expose] public section
 
-noncomputable section
-
 namespace LieAlgebra
 
 open AddSubmonoid Function IsKilling LieModule LieSubalgebra Matrix Set
@@ -32,7 +30,7 @@ namespace Basis
 variable {ι : Type*} [Fintype ι] (b : Basis ι H)
 
 /-- The elements `LieAlgebra.Basis.baseSupp` as roots in the sense of `LieSubalgebra.root`. -/
-def baseSupp' (i : ι) :
+noncomputable def baseSupp' (i : ι) :
     letI := b.isCartanSubalgebra
     H.root := by
   let := b.isCartanSubalgebra
@@ -83,7 +81,7 @@ lemma root_mem_or_mem_neg (χ : letI := b.isCartanSubalgebra; H.root) :
   refine hs.symm.imp (fun ⟨n, hn₀, hn⟩ ↦ ?_) (fun ⟨n, hn₀, hn⟩ ↦ ?_) <;> simpa [hn] using this n
 
 /-- The distinguished root system base associated to a basis. -/
-def base :
+noncomputable def base :
     letI := b.isCartanSubalgebra
     RootPairing.Base (rootSystem H) :=
   letI := b.isCartanSubalgebra
@@ -91,7 +89,7 @@ def base :
 
 /-- The support of `LieAlgebra.Basis.base` is in one-to-one correspondence with the indexing
 set of the basis. -/
-def baseSupportEquiv : ι ≃ b.base.support :=
+noncomputable def baseSupportEquiv : ι ≃ b.base.support :=
   have : Injective b.baseSupp' :=
     fun i j hij ↦ b.linearIndependent_baseSupp.injective <| by simpa [baseSupp'] using hij
   (Equiv.ofInjective _ this).trans (Set.Finite.subtypeEquivToFinset _)
@@ -265,7 +263,8 @@ lemma exists_basis_of_base [IsKilling K L] (b : (rootSystem H).Base) :
 
 open scoped Classical in
 /-- Lie algebras with equivalent root systems are equivalent. -/
-def equivOfRootSystemEquiv {L₂ : Type*} [LieRing L₂] [LieAlgebra K L₂] [FiniteDimensional K L₂]
+noncomputable def equivOfRootSystemEquiv {L₂ : Type*} [LieRing L₂] [LieAlgebra K L₂]
+    [FiniteDimensional K L₂]
     {H₂ : LieSubalgebra K L₂} [H₂.IsCartanSubalgebra] [IsTriangularizable K H₂ L₂]
     [IsSimple K L] [IsSimple K L₂]
     (e : (rootSystem H).Equiv (rootSystem H₂)) :

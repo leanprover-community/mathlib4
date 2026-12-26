@@ -27,7 +27,7 @@ In this file we construct the transfer homomorphism.
   If `hP : N(P) ≤ C(P)`, then `(transfer P hP).ker` is a normal `p`-complement.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {G : Type*} [Group G] {H : Subgroup G} {A : Type*} [CommGroup A] (ϕ : H →* A)
 
@@ -43,7 +43,7 @@ variable (R S T : H.LeftTransversal) [FiniteIndex H]
 
 /-- The difference of two left transversals -/
 @[to_additive /-- The difference of two left transversals -/]
-def diff : A :=
+noncomputable def diff : A :=
   let α := S.property.leftQuotientEquiv
   let β := T.property.leftQuotientEquiv
   let _ := H.fintypeQuotientOfFiniteIndex
@@ -84,7 +84,7 @@ variable (H) in
 /-- The transfer transversal as a function. Given a `⟨g⟩`-orbit `q₀, g • q₀, ..., g ^ (m - 1) • q₀`
   in `G ⧸ H`, an element `g ^ k • q₀` is mapped to `g ^ k • g₀` for a fixed choice of
   representative `g₀` of `q₀`. -/
-def transferFunction : G ⧸ H → G := fun q =>
+noncomputable def transferFunction : G ⧸ H → G := fun q =>
   g ^ (cast (quotientEquivSigmaZMod H g q).2 : ℤ) * (quotientEquivSigmaZMod H g q).1.out.out
 
 lemma transferFunction_apply (q : G ⧸ H) :
@@ -99,14 +99,14 @@ lemma coe_transferFunction (q : G ⧸ H) : ↑(transferFunction H g q) = q := by
 variable (H) in
 /-- The transfer transversal as a set. Contains elements of the form `g ^ k • g₀` for fixed choices
 of representatives `g₀` of fixed choices of representatives `q₀` of `⟨g⟩`-orbits in `G ⧸ H`. -/
-def transferSet : Set G := Set.range (transferFunction H g)
+noncomputable def transferSet : Set G := Set.range (transferFunction H g)
 
 lemma mem_transferSet (q : G ⧸ H) : transferFunction H g q ∈ transferSet H g := ⟨q, rfl⟩
 
 variable (H) in
 /-- The transfer transversal. Contains elements of the form `g ^ k • g₀` for fixed choices
   of representatives `g₀` of fixed choices of representatives `q₀` of `⟨g⟩`-orbits in `G ⧸ H`. -/
-def transferTransversal : H.LeftTransversal :=
+noncomputable def transferTransversal : H.LeftTransversal :=
   ⟨transferSet H g, isComplement_range_left (coe_transferFunction g)⟩
 
 lemma transferTransversal_apply (q : G ⧸ H) :
@@ -143,7 +143,7 @@ open MulAction Subgroup Subgroup.leftTransversals
 the transfer homomorphism is `transfer ϕ : G →* A`. -/
 @[to_additive /-- Given `ϕ : H →+ A` from `H : AddSubgroup G` to an additive commutative group `A`,
 the transfer homomorphism is `transfer ϕ : G →+ A`. -/]
-def transfer [FiniteIndex H] : G →* A :=
+noncomputable def transfer [FiniteIndex H] : G →* A :=
   let T : H.LeftTransversal := default
   { toFun := fun g => diff ϕ T (g • T)
     map_one' := by rw [one_smul, diff_self]
@@ -226,7 +226,7 @@ theorem transfer_center_eq_pow [FiniteIndex (center G)] (g : G) :
 
 variable (G) in
 /-- The transfer homomorphism `G →* center G`. -/
-def transferCenterPow [FiniteIndex (center G)] : G →* center G where
+noncomputable def transferCenterPow [FiniteIndex (center G)] : G →* center G where
   toFun g := ⟨g ^ (center G).index, (center G).pow_index_mem g⟩
   map_one' := Subtype.ext (one_pow (center G).index)
   map_mul' a b := by simp_rw [← show ∀ _, (_ : center G) = _ from transfer_center_eq_pow, map_mul]
@@ -243,7 +243,7 @@ include hP
 
 open scoped IsMulCommutative in
 /-- The homomorphism `G →* P` in Burnside's transfer theorem. -/
-def transferSylow [P.FiniteIndex] : G →* P :=
+noncomputable def transferSylow [P.FiniteIndex] : G →* P :=
   haveI : IsMulCommutative P :=
     ⟨⟨fun a b => Subtype.ext (hP (le_normalizer b.property) a a.property)⟩⟩
   transfer (MonoidHom.id P)

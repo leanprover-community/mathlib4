@@ -18,7 +18,7 @@ This file indirectly formalizes that construction, by proving that the Dedekind 
 rationals is order isomorphic to the extended reals.
 -/
 
-public noncomputable section
+public section
 
 namespace EReal
 
@@ -45,7 +45,7 @@ theorem lowerBounds_setOfPred_le_ratCast (x : EReal) :
     simpa using le_trans (b := x) hy hz
 
 /-- The Dedekind completion of the rationals is order isomorphic to the extended reals. -/
-def dedekindCutOrderIso : DedekindCut ℚ ≃o EReal where
+noncomputable def dedekindCutOrderIso : DedekindCut ℚ ≃o EReal where
   toFun := factorEmbedding (Rat.castOrderEmbedding.trans Real.coeOrderEmbedding)
   invFun x := {
     extent := {q : ℚ | (q : ℝ) ≤ x}

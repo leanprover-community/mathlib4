@@ -34,8 +34,6 @@ and then as a right-rigid monoidal category.
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory Module
 
 universe v w u
@@ -213,7 +211,7 @@ def FGModuleCatDual : FGModuleCat K :=
 open CategoryTheory.MonoidalCategory
 
 /-- The coevaluation map is defined in `LinearAlgebra.coevaluation`. -/
-def FGModuleCatCoevaluation : 𝟙_ (FGModuleCat K) ⟶ V ⊗ FGModuleCatDual K V :=
+noncomputable def FGModuleCatCoevaluation : 𝟙_ (FGModuleCat K) ⟶ V ⊗ FGModuleCatDual K V :=
   ConcreteCategory.ofHom <| coevaluation K V
 
 theorem FGModuleCatCoevaluation_apply_one :
@@ -252,16 +250,16 @@ private theorem evaluation_coevaluation :
   ext : 1
   apply contractLeft_assoc_coevaluation' K V
 
-instance exactPairing : ExactPairing V (FGModuleCatDual K V) where
+noncomputable instance exactPairing : ExactPairing V (FGModuleCatDual K V) where
   coevaluation' := FGModuleCatCoevaluation K V
   evaluation' := FGModuleCatEvaluation K V
   coevaluation_evaluation' := private coevaluation_evaluation K V
   evaluation_coevaluation' := private evaluation_coevaluation K V
 
-instance rightDual : HasRightDual V :=
+noncomputable instance rightDual : HasRightDual V :=
   ⟨FGModuleCatDual K V⟩
 
-instance rightRigidCategory : RightRigidCategory (FGModuleCat K) where
+noncomputable instance rightRigidCategory : RightRigidCategory (FGModuleCat K) where
 
 end Field
 

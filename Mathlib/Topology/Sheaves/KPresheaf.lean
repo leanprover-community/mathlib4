@@ -104,7 +104,7 @@ def pushforward {Y : TopCat.{w}} (f : X ⟶ Y) (pf : IsProperMap f) :
 
 end KPresheaf
 
-noncomputable section
+section
 
 namespace Presheaf
 
@@ -113,7 +113,8 @@ variable [HasFilteredColimitsOfSize.{w, w} A] (F : Presheaf A X) {K : Compacts X
 variable (K) in
 /-- The `.obj` component of `TopCat.Presheaf.toKPresheaf` -/
 @[no_expose]
-def toKPresheafObj : A := colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
+noncomputable def toKPresheafObj : A :=
+  colimit ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
 
 /-- Let `K` be a compact subset of a topological space `X`, `U` be a relatively compact open
 neighbourhood of `K`, and `F` a presheaf over `X`.
@@ -121,7 +122,7 @@ neighbourhood of `K`, and `F` a presheaf over `X`.
 Then `ιToKPresheafObj U` corresponds to the canonical map from `F.obj (op U.val)` to
 `F.toKPresheafObj K`. -/
 @[no_expose]
-def ιToKPresheafObj (U : K.openNhds) :
+noncomputable def ιToKPresheafObj (U : K.openNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   colimit.ι ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) _
 
@@ -134,7 +135,7 @@ variable (K) in
 /-- The cocone structure of `F.toKPresheafObj K` over all values of opens subset
 that contains `K` -/
 @[simps, implicit_reducible]
-def toKPresheafObjCocone :
+noncomputable def toKPresheafObjCocone :
     Cocone ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F) where
   pt := F.toKPresheafObj K
   ι.app U := ιToKPresheafObj F U.unop
@@ -143,7 +144,7 @@ variable (K) in
 /-- If `F` is a presheaf and `K` is a compact, then `F.toKPresheafObj K` identifies to the colimit
 of `F.obj (op U.val)` for all open neighbourhoods `U` of `K`. -/
 @[no_expose]
-def isColimitToKPresheafObjCocone : IsColimit (toKPresheafObjCocone F K) :=
+noncomputable def isColimitToKPresheafObjCocone : IsColimit (toKPresheafObjCocone F K) :=
   colimit.isColimit _
 
 variable {F} in
@@ -166,7 +167,7 @@ neighbourhood of `K`, and `F` a presheaf over `X`.
 Then `ιToKPresheafObjRc U` corresponds to the canonical map from `F.obj (op U.val)` to
 `F.toKPresheafObj K` obtained with `ιToKPresheafObj` by forgetting that `U` is relatively
 compact. -/
-abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
+noncomputable abbrev ιToKPresheafObjRc (U : K.openRcNhds) :
     F.obj (op U.val) ⟶ F.toKPresheafObj K :=
   F.ιToKPresheafObj (K.openRcNhdsToOpenNhds_mono.functor.obj U)
 
@@ -179,7 +180,7 @@ variable (K) in
 /-- The cocone structure of `F.toKPresheafObj K` over all values of relatively compacts opens subset
 that contains `K` -/
 @[simps, implicit_reducible]
-def toKPresheafObjRcCocone :
+noncomputable def toKPresheafObjRcCocone :
     Cocone ((Set.subtypeVal_monotone K.openRcNhds).functor.op ⋙ F) where
   pt := F.toKPresheafObj K
   ι.app U := F.ιToKPresheafObjRc U.unop
@@ -188,7 +189,7 @@ variable (K) in
 /-- If `F` is a presheaf and `K` is a compact, then `F.toKPresheafObj K` identifies to the colimit
 of `F.obj (op U.val)` for all open relatively compact neighbourhoods `U` of `K`.
 -/
-def isColimitToKPresheafObjRcCocone [T2Space X] [LocallyCompactSpace X] :
+noncomputable def isColimitToKPresheafObjRcCocone [T2Space X] [LocallyCompactSpace X] :
     IsColimit (toKPresheafObjRcCocone F K) :=
   (Functor.Final.isColimitWhiskerEquiv (K.openRcNhdsToOpenNhds_mono.functor.op) _).symm
   (isColimitToKPresheafObjCocone ..)
@@ -210,7 +211,7 @@ lemma toKPresheafObjRc_ι_desc [T2Space X] [LocallyCompactSpace X] {K : Compacts
 
 /-- The `.map` component of `TopCat.Presheaf.toKPresheaf` -/
 @[no_expose]
-def toKPresheafMap {K L : Compacts X} (i : K ⟶ L) :
+noncomputable def toKPresheafMap {K L : Compacts X} (i : K ⟶ L) :
     F.toKPresheafObj L ⟶ F.toKPresheafObj K :=
   colimit.pre ((Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F)
     (baseChangeOpenNhds_mono i).functor.op
@@ -224,7 +225,7 @@ lemma ι_toKPresheafMap {K L : Compacts X} (i : K ⟶ L) (U : L.openNhds) :
 
 /-- The K-presheaf associated to a presheaf -/
 @[simps, implicit_reducible]
-def toKPresheaf (F : Presheaf A X) : KPresheaf A X where
+noncomputable def toKPresheaf (F : Presheaf A X) : KPresheaf A X where
   obj K := F.toKPresheafObj (K.unop)
   map i := F.toKPresheafMap i.unop
 
@@ -244,7 +245,7 @@ lemma toKPresheafMap_comp {K L M : Compacts X} (i : K ⟶ L) (j : L ⟶ M) :
 
 /-- The `.app` component of `TopCat.Presheaf.toKPresheafFunctorMap` -/
 @[no_expose]
-def toKPresheafFunctorMapApp {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) (K : Compacts X) :
+noncomputable def toKPresheafFunctorMapApp {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) (K : Compacts X) :
     F1.toKPresheafObj K ⟶ F2.toKPresheafObj K :=
   colimMap <| Functor.whiskerLeft _ τ
 
@@ -256,13 +257,13 @@ lemma ι_toKPresheafFunctorMapApp {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) {K : C
 
 /-- The morphism of `K`-presheaves that induces by a morphism of presheaves. -/
 @[simps]
-def toKPresheafFunctorMap {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) :
+noncomputable def toKPresheafFunctorMap {F1 F2 : Presheaf A X} (τ : F1 ⟶ F2) :
     F1.toKPresheaf ⟶ F2.toKPresheaf where
   app K := toKPresheafFunctorMapApp τ K.unop
 
 /-- The functor sending presheaves into K-presheaves -/
 @[simps, implicit_reducible]
-def toKPresheafFunctor : Presheaf A X ⥤ KPresheaf A X where
+noncomputable def toKPresheafFunctor : Presheaf A X ⥤ KPresheaf A X where
   obj := toKPresheaf
   map := toKPresheafFunctorMap
 
@@ -286,7 +287,7 @@ variable [HasCofilteredLimitsOfSize.{w, w} A] (G : KPresheaf A X) {U : Opens X}
 variable (U) in
 /-- The `.obj` component of `TopCat.KPresheaf.toPresheaf` -/
 @[no_expose]
-def toPresheafObj (U : Opens X) : A :=
+noncomputable def toPresheafObj (U : Opens X) : A :=
   limit ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G)
 
 /-- Let `U` be an open subset of a topological space `X`, and `K` be a compact inside `U`.
@@ -294,7 +295,7 @@ def toPresheafObj (U : Opens X) : A :=
 Then `πToPresheafObj K` corresponds to the canonical map from `G.toPresheafObj U` to
 `G.obj (op K.val)`. -/
 @[no_expose]
-def πToPresheafObj (K : U.compactsInside) :
+noncomputable def πToPresheafObj (K : U.compactsInside) :
     G.toPresheafObj U ⟶ G.obj (op K.val) :=
   limit.π ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G) _
 
@@ -306,7 +307,7 @@ variable (U) in
 /-- The cone structure of `G.toPresheafObj U` over all values of compact subsets
 inside `U` -/
 @[simp, implicit_reducible]
-def toPresheafObjCone :
+noncomputable def toPresheafObjCone :
     Cone ((Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G) where
   pt := G.toPresheafObj U
   π.app U := πToPresheafObj G U.unop
@@ -315,7 +316,7 @@ variable (U) in
 /-- If `G` is a K-presheaf and `U` is an open, then `G.toPresheafObj U` identifies to the limit of
 `G.obj (op U.val)` for all compact `K` inside `U`. -/
 @[no_expose]
-def isLimitToPresheafObjCone : IsLimit (toPresheafObjCone G U) :=
+noncomputable def isLimitToPresheafObjCone : IsLimit (toPresheafObjCone G U) :=
   limit.isLimit _
 
 variable {G} in
@@ -333,7 +334,7 @@ lemma toPresheafObj_lift_π {U : Opens X}
 
 /-- The `.map` component of `TopCat.KPresheaf.toPresheaf` -/
 @[no_expose]
-def toPresheafMap {U V : Opens X} (i : U ⟶ V) :
+noncomputable def toPresheafMap {U V : Opens X} (i : U ⟶ V) :
     G.toPresheafObj V ⟶ G.toPresheafObj U :=
   limit.pre ((Set.subtypeVal_monotone V.compactsInside).functor.op ⋙ G)
   (baseChangeCompactsInside_mono i).functor.op
@@ -346,7 +347,7 @@ lemma toPresheafMap_π {U V : Opens X} (i : U ⟶ V) (K : U.compactsInside) :
 
 /-- The presheaf associated to a K-presheaf -/
 @[simps, implicit_reducible]
-def toPresheaf (G : KPresheaf A X) : Presheaf A X where
+noncomputable def toPresheaf (G : KPresheaf A X) : Presheaf A X where
   obj U := G.toPresheafObj U.unop
   map i := G.toPresheafMap i.unop
 
@@ -360,7 +361,7 @@ lemma toPresheafObj_hom_ext' {Y : A} {U : (Opens X)ᵒᵖ}
 
 /-- The `.app` component of `TopCat.KPresheaf.toPresheafFunctorMap` -/
 @[no_expose]
-def toPresheafFunctorMapApp {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) (U : Opens X) :
+noncomputable def toPresheafFunctorMapApp {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) (U : Opens X) :
     G1.toPresheafObj U ⟶ G2.toPresheafObj U :=
   limMap <| Functor.whiskerLeft _ σ
 
@@ -373,7 +374,7 @@ lemma toPresheafFunctorMapApp_π {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) {U : O
 /-- The natural transformation between presheaves induced by a natural transformation between
 their coresponding K-presheaves -/
 @[simps]
-def toPresheafFunctorMap {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) :
+noncomputable def toPresheafFunctorMap {G1 G2 : KPresheaf A X} (σ : G1 ⟶ G2) :
     G1.toPresheaf ⟶ G2.toPresheaf where
   app U := toPresheafFunctorMapApp σ U.unop
 
@@ -383,7 +384,7 @@ lemma toPresheafFunctorMapId {G : KPresheaf A X} : toPresheafFunctorMap (𝟙 G)
 
 /-- The functor sending K-presheaves into presheaves -/
 @[simps, implicit_reducible]
-def toPresheafFunctor : KPresheaf A X ⥤ Presheaf A X where
+noncomputable def toPresheafFunctor : KPresheaf A X ⥤ Presheaf A X where
   obj := toPresheaf
   map := toPresheafFunctorMap
 
@@ -410,7 +411,8 @@ variable {F : Presheaf A X} {G : KPresheaf A X} (τ : F.toKPresheaf ⟶ G)
 
 /-- The cone to build `KPresheaf.adjunction.homEquivToFun` -/
 @[simps, implicit_reducible]
-def homEquivToFunCone : Cone <| (Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G where
+noncomputable def homEquivToFunCone :
+    Cone <| (Set.subtypeVal_monotone U.compactsInside).functor.op ⋙ G where
   pt := F.obj (op U)
   π.app K := F.ιToKPresheafObj (openNhdsOfCompactsInside K.unop) ≫ τ.app (op K.unop.val)
   π.naturality {_ _} _ := by
@@ -419,7 +421,7 @@ def homEquivToFunCone : Cone <| (Set.subtypeVal_monotone U.compactsInside).funct
 
 /-- The function from `F.toKPresheaf ⟶ G` to `F ⟶ G.toPresheaf` -/
 @[simps]
-def homEquivToFun : F ⟶ G.toPresheaf where
+noncomputable def homEquivToFun : F ⟶ G.toPresheaf where
  app U := (G.isLimitToPresheafObjCone U.unop).lift (homEquivToFunCone τ U.unop)
  naturality {U V} i := by
   ext K
@@ -429,13 +431,14 @@ def homEquivToFun : F ⟶ G.toPresheaf where
 
 /-- The cocone to build `KPresheaf.adjunction.homEquivInvFun` -/
 @[simps, implicit_reducible]
-def homEquivInvFunCocone : Cocone <| (Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F where
+noncomputable def homEquivInvFunCocone :
+    Cocone <| (Set.subtypeVal_monotone K.openNhds).functor.op ⋙ F where
   pt := G.obj (op K)
   ι.app U := σ.app _ ≫ G.πToPresheafObj (compactsInsideOfOpenNhds U.unop)
 
 /-- The function from `F ⟶ G.toPresheaf` to `F.toKPresheaf ⟶ G` -/
 @[simps]
-def homEquivInvFun : F.toKPresheaf ⟶ G where
+noncomputable def homEquivInvFun : F.toKPresheaf ⟶ G where
   app K := (F.isColimitToKPresheafObjCocone K.unop).desc (homEquivInvFunCocone σ _)
   naturality {K L} i := by
     ext U
@@ -447,7 +450,7 @@ end adjunction
 
 /-- The adjunction between `toKPresheafFunctor` and `toPresheafFunctor` -/
 @[no_expose, local simp]
-def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
+noncomputable def adjunction : toKPresheafFunctor (A := A) (X := X) ⊣ toPresheafFunctor :=
   Adjunction.mkOfHomEquiv ⟨fun _ _ => {
     toFun := adjunction.homEquivToFun
     invFun := adjunction.homEquivInvFun

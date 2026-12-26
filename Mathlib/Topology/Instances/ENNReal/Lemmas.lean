@@ -19,8 +19,6 @@ public import Mathlib.Topology.Order.LiminfLimsup
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Function Metric Set Topology
 open scoped Finset ENNReal NNReal
 

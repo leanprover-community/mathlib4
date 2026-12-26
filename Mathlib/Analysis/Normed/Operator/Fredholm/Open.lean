@@ -27,7 +27,7 @@ neighborhood of `T₀`, such that `φ(T₀) = S₀` and `φ(T)` is a quasi-inver
 a neighborhood of `T₀`.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Topology Submodule Module LinearMap
 

@@ -39,7 +39,7 @@ some theory of _bounded_ power series over normed rings.
 * {cite "colmez2010"}[P. Colmez, _Fonctions d'une variable p-adique_], section II.2
 -/
 
-public noncomputable section
+public section
 
 open scoped AbstractMeasure PowerSeries
 
@@ -73,7 +73,7 @@ coefficient `μ (mahler n)`. More suggestively, this is the series `∫ a : ℤ_
 
 See also `amiceTransformEquiv` for the same map bundled as a linear equivalence.
 -/
-def amiceTransform : D(ℤ_[p], R) →ₗ[R] R⟦X⟧ where
+noncomputable def amiceTransform : D(ℤ_[p], R) →ₗ[R] R⟦X⟧ where
   toFun μ := .mk fun n ↦ μ ((mahler n : C(ℤ_[p], ℤ_[p])) • (1 : C(ℤ_[p], R)))
   map_add' μ ν := by ext; simp
   map_smul' r μ := by ext; simp
@@ -110,7 +110,7 @@ private lemma invTransformSummable (F : ℤ_[p]⟦X⟧) (f : C(ℤ_[p], ℤ_[p])
   · rw [← tendsto_zero_iff_norm_tendsto_zero]
     exact ZeroAtInftyContinuousMap.zero_at_infty' _
 
-private def invTransformₗ (F : ℤ_[p]⟦X⟧) : C(ℤ_[p], ℤ_[p]) →ₗ[ℤ_[p]] ℤ_[p] where
+private noncomputable def invTransformₗ (F : ℤ_[p]⟦X⟧) : C(ℤ_[p], ℤ_[p]) →ₗ[ℤ_[p]] ℤ_[p] where
   toFun f := ∑' i, PadicInt.mahlerEquiv ℤ_[p] f i * F.coeff i
   map_add' f g := by
     simp only [map_add, add_apply, add_mul]
@@ -125,7 +125,7 @@ private def invTransformₗ (F : ℤ_[p]⟦X⟧) : C(ℤ_[p], ℤ_[p]) →ₗ[�
 The inverse of the Amice transform, sending a power series `F` to the unique measure that sends
 `mahler n` to the `n`-th coefficient of `F`.
 -/
-def invTransform (F : ℤ_[p]⟦X⟧) : D(ℤ_[p], ℤ_[p]) :=
+noncomputable def invTransform (F : ℤ_[p]⟦X⟧) : D(ℤ_[p], ℤ_[p]) :=
   AbstractMeasure.toCLMEquiv.symm <| (invTransformₗ F).mkContinuous 1 <| by
     intro f
     apply IsUltrametricDist.norm_tsum_le_of_forall_le
@@ -153,7 +153,7 @@ The Amice transform bundled as a linear equivalence (with coefficients in `ℤ_[
 (TODO: Define this more generally -- this will need a definition for bounded power series over a
 normed ring.)
 -/
-def amiceTransformEquiv : D(ℤ_[p], ℤ_[p]) ≃ₗ[ℤ_[p]] ℤ_[p]⟦X⟧ where
+noncomputable def amiceTransformEquiv : D(ℤ_[p], ℤ_[p]) ≃ₗ[ℤ_[p]] ℤ_[p]⟦X⟧ where
   __ := amiceTransform
   invFun := invTransform
   right_inv := amiceTransform_invTransform
@@ -175,7 +175,7 @@ variable {R : Type*} [CommRing R] [TopologicalSpace R] [Algebra ℤ_[p] R] [Cont
 
 /-- A multiplicative version of the Mahler basis functions. -/
 @[expose, simps -isSimp]
-def mulMahler (n : ℕ) : C(Multiplicative ℤ_[p], R) where
+noncomputable def mulMahler (n : ℕ) : C(Multiplicative ℤ_[p], R) where
   toFun x := mahler n (Multiplicative.toAdd x) • 1
   continuous_toFun := by fun_prop
 
@@ -188,12 +188,12 @@ variable [IsTopologicalRing R]
 
 section MultiplicativeEquivs
 
-private def ofAddMeasureEquiv : D(Multiplicative ℤ_[p], R) ≃ₗ[R] D(ℤ_[p], R) :=
+private noncomputable def ofAddMeasureEquiv : D(Multiplicative ℤ_[p], R) ≃ₗ[R] D(ℤ_[p], R) :=
   AbstractMeasure.arrowCongrLeft Homeomorph.ofAdd.symm
 
 end MultiplicativeEquivs
 
-private def amiceTransformₘ : D(Multiplicative ℤ_[p], R) →ₗ[R] PowerSeries R :=
+private noncomputable def amiceTransformₘ : D(Multiplicative ℤ_[p], R) →ₗ[R] PowerSeries R :=
   amiceTransform.comp ofAddMeasureEquiv.toLinearMap
 
 private lemma coeff_amiceTransformₘ (μ : D(Multiplicative ℤ_[p], R)) (n : ℕ) :
@@ -210,7 +210,7 @@ private lemma amiceTransformₘ_mul (μ ν : D(Multiplicative ℤ_[p], R)) :
 /--
 The Amice transform `D(Multiplicative ℤ_[p], R) → R[X]`, as a homomorphism of `R`-algebras.
 -/
-def amiceTransformₐ : D(Multiplicative ℤ_[p], R) →ₐ[R] PowerSeries R :=
+noncomputable def amiceTransformₐ : D(Multiplicative ℤ_[p], R) →ₐ[R] PowerSeries R :=
   .ofLinearMap amiceTransformₘ
     (by ext; simp [coeff_amiceTransformₘ, mulMahler_apply, mahler_apply, Ring.choose_zero_ite])
     amiceTransformₘ_mul
@@ -226,7 +226,8 @@ The Amice transform `D(Multiplicative ℤ_[p], ℤ_[p]) → ℤ_[p][X]`, as an i
 (TODO: Define this more generally -- this will need a definition for bounded power series over a
 normed ring, as in `amiceTransformEquiv`.)
 -/
-def amiceTransformEquivₐ : D(Multiplicative ℤ_[p], ℤ_[p]) ≃ₐ[ℤ_[p]] PowerSeries ℤ_[p] :=
+noncomputable def amiceTransformEquivₐ :
+    D(Multiplicative ℤ_[p], ℤ_[p]) ≃ₐ[ℤ_[p]] PowerSeries ℤ_[p] :=
   .ofLinearEquiv (ofAddMeasureEquiv.trans amiceTransformEquiv) (map_mul amiceTransformₐ)
 
 end multiplicative

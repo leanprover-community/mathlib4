@@ -39,14 +39,15 @@ instance (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
     simp +instances [Transported.instBraidedCategory, BraidedCategory.ofFaithful,
       fromInducedCoreMonoidal, Functor.CoreMonoidal.toLaxMonoidal]
 
-noncomputable section
+section
 
 /--
 This is a def because once we have that both `(e' e).inverse` and `(e' e).functor` are
 braided, this causes a diamond.
 -/
 @[instance_reducible]
-def transportedFunctorCompInverseLaxBraided (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
+noncomputable def transportedFunctorCompInverseLaxBraided (e : C ≌ D) [MonoidalCategory C]
+    [BraidedCategory C] :
     ((e' e).functor ⋙ (e' e).inverse).LaxBraided :=
   Functor.LaxBraided.ofNatIso (e' e).unitIso
 
@@ -56,11 +57,12 @@ This is a def because once we have that both `(e' e).inverse` and `(e' e).functo
 braided, this causes a diamond.
 -/
 @[instance_reducible]
-def transportedFunctorCompInverseBraided (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
+noncomputable def transportedFunctorCompInverseBraided (e : C ≌ D) [MonoidalCategory C]
+    [BraidedCategory C] :
     ((e' e).functor ⋙ (e' e).inverse).Braided where
 
 attribute [local instance] transportedFunctorCompInverseBraided in
-instance (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
+noncomputable instance (e : C ≌ D) [MonoidalCategory C] [BraidedCategory C] :
     (e' e).functor.Braided where
   braided X Y := by
     apply (e' e).inverse.map_injective

@@ -23,7 +23,7 @@ multiplying a Schwartz function by a rescaled smooth cutoff.
 * `SchwartzMap.dense_hasCompactSupport`: compactly supported Schwartz functions are dense.
 -/
 
-public noncomputable section
+public section
 
 open scoped Topology ContDiff
 open Filter Metric Real Finset Function

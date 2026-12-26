@@ -31,8 +31,6 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set Valuation MonoidWithZeroHom
 
 open scoped NNReal
@@ -58,7 +56,7 @@ theorem valuation_apply (x : K) : valuation x = ‖x‖₊ := rfl
 open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
 
 /-- The valuation of a normed field has rank at most one -/
-instance : RankLeOne (valuation (K := K)) where
+noncomputable instance : RankLeOne (valuation (K := K)) where
   hom' := embedding
   strictMono' := embedding_strictMono
 
@@ -98,7 +96,7 @@ def toValued : Valued K ℝ≥0 :=
         · exact NNReal.coe_pos.mpr <| embedding_unit_pos _
         · simpa [restrict_lt_iff_lt_embedding] using! (mem_ball_zero_iff.mp hx) }
 
-instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
+noncomputable instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
     Valuation.RankOne (valuation (K := K)) where
   hom' := ValueGroup₀.embedding
   strictMono' := ValueGroup₀.embedding_strictMono
@@ -116,7 +114,7 @@ variable {R : Type*} [Ring R] {L : Type*} [DivisionRing L]
   {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) [hv : RankLeOne v]
 
 /-- The norm function determined by a rank one valuation on a field `L`. -/
-def norm : R → ℝ := fun x : R ↦ hv.hom' (v.restrict x)
+noncomputable def norm : R → ℝ := fun x : R ↦ hv.hom' (v.restrict x)
 
 theorem norm_def {x : R} : v.norm x = hv.hom' (v.restrict x) := rfl
 
@@ -133,7 +131,7 @@ theorem norm_pos_iff_valuation_pos {x : R} : 0 < v.norm x ↔ (0 : Γ₀) < v x 
 
 /-- Absolute value corresponding to a valuation of rank at most one. -/
 @[simps]
-def absoluteValue (v : Valuation L Γ₀) [hv : RankLeOne v] : AbsoluteValue L ℝ where
+noncomputable def absoluteValue (v : Valuation L Γ₀) [hv : RankLeOne v] : AbsoluteValue L ℝ where
   toFun    := v.norm
   map_mul' := by simp [norm_def]
   nonneg'  := by simp [norm_def]
@@ -155,7 +153,7 @@ open Valuation
 
 /-- The normed field structure determined by a rank one valuation. -/
 @[instance_reducible]
-def toNormedField : NormedField L :=
+noncomputable def toNormedField : NormedField L :=
   { (inferInstance : Field L) with
     norm := val.v.norm
     dist := fun x y => val.v.norm (x - y)
@@ -283,7 +281,7 @@ end toNormedField
 The nontrivially normed field structure determined by a rank one valuation.
 -/
 @[instance_reducible]
-def toNontriviallyNormedField : NontriviallyNormedField L := {
+noncomputable def toNontriviallyNormedField : NontriviallyNormedField L := {
   val.toNormedField with
   non_trivial := by
     obtain ⟨x, hx⟩ := Valuation.RankOne.nontrivial val.v

@@ -30,8 +30,6 @@ open Set Filter Function
 
 open scoped Topology
 
-noncomputable section
-
 namespace Real
 
 variable {x y : ℝ}

@@ -347,7 +347,7 @@ def forgetEval (i : ι) : forget V c ⋙ GradedObject.eval i ≅ eval V c i :=
 
 end
 
-noncomputable section
+section
 
 @[reassoc]
 lemma XIsoOfEq_hom_naturality {K L : HomologicalComplex V c} (φ : K ⟶ L) {n n' : ι} (h : n = n') :
@@ -389,24 +389,24 @@ section
 
 /-- Either `C.X j`, if there is some `j` with `c.rel i j`, or `C.X i`. -/
 @[to_dual /-- Either `C.X i`, if there is some `i` with `c.Rel i j`, or `C.X j`. -/]
-abbrev xNext (i : ι) : V :=
+noncomputable abbrev xNext (i : ι) : V :=
   C.X (c.next i)
 
 /-- If `c.Rel i j`, then `C.xNext i` is isomorphic to `C.X j`. -/
 @[to_dual /-- If `c.Rel i j`, then `C.xPrev j` is isomorphic to `C.X i`. -/]
-def xNextIso {i j : ι} (r : c.Rel i j) : C.xNext i ≅ C.X j :=
+noncomputable def xNextIso {i j : ι} (r : c.Rel i j) : C.xNext i ≅ C.X j :=
   eqToIso <| by rw [← c.next_eq' r]
 
 /-- If there is no `j` so `c.Rel i j`, then `C.xNext i` is isomorphic to `C.X i`. -/
 @[to_dual /-- If there is no `i` so `c.Rel i j`, then `C.xPrev j` is isomorphic to `C.X j`. -/]
-def xNextIsoSelf {i : ι} (h : ¬c.Rel i (c.next i)) : C.xNext i ≅ C.X i :=
+noncomputable def xNextIsoSelf {i : ι} (h : ¬c.Rel i (c.next i)) : C.xNext i ≅ C.X i :=
   eqToIso <| by rw [xNext, ComplexShape.next, dite_eq_right]; rintro ⟨j, hj⟩; grind [c.next_eq' hj]
 
 to_dual_name_hint From To
 
 /-- The differential mapping out of `C.X i`, or zero if there isn't one. -/
 @[to_dual /-- The differential mapping into `C.X j`, or zero if there isn't one. -/]
-abbrev dFrom (i : ι) : C.X i ⟶ C.xNext i :=
+noncomputable abbrev dFrom (i : ι) : C.X i ⟶ C.xNext i :=
   C.d i (c.next i)
 
 @[to_dual]
@@ -490,7 +490,7 @@ theorem isIso_of_components (f : C₁ ⟶ C₂) [∀ n : ι, IsIso (f.f n)] : Is
 
 /-- `f.next i` is `f.f j` if there is some `r i j`, and `f.f j` otherwise. -/
 @[to_dual /-- `f.prev j` is `f.f i` if there is some `r i j`, and `f.f j` otherwise. -/]
-abbrev next (f : Hom C₁ C₂) (i : ι) : C₁.xNext i ⟶ C₂.xNext i :=
+noncomputable abbrev next (f : Hom C₁ C₂) (i : ι) : C₁.xNext i ⟶ C₂.xNext i :=
   f.f _
 
 @[to_dual]
@@ -512,7 +512,7 @@ induces a morphism of arrows of the differentials out of each object.
 /-- A morphism of chain complexes
 induces a morphism of arrows of the differentials into each object.
 -/]
-def sqFrom (f : Hom C₁ C₂) (i : ι) : Arrow.mk (C₁.dFrom i) ⟶ Arrow.mk (C₂.dFrom i) :=
+noncomputable def sqFrom (f : Hom C₁ C₂) (i : ι) : Arrow.mk (C₁.dFrom i) ⟶ Arrow.mk (C₂.dFrom i) :=
   Arrow.homMk _ _ (f.comm_from i)
 
 @[to_dual (attr := simp)]

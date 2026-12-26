@@ -53,8 +53,6 @@ provided.
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory TopologicalSpace Topology
 
 universe v u
@@ -301,7 +299,7 @@ instance (h : MkCore.{u}) (i j : h.J) : IsIso (h.t i j) := by
   use h.t j i; constructor <;> ext1; exacts [h.t_inv _ _ _, h.t_inv _ _ _]
 
 /-- (Implementation) the restricted transition map to be fed into `TopCat.GlueData`. -/
-def MkCore.t' (h : MkCore.{u}) (i j k : h.J) :
+noncomputable def MkCore.t' (h : MkCore.{u}) (i j k : h.J) :
     pullback (h.V i j).inclusion' (h.V i k).inclusion' ⟶
       pullback (h.V j k).inclusion' (h.V j i).inclusion' := by
   refine (pullbackIsoProdSubtype _ _).hom ≫ ofHom ⟨?_, ?_⟩ ≫ (pullbackIsoProdSubtype _ _).inv
@@ -315,7 +313,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- This is a constructor of `TopCat.GlueData` whose arguments are in terms of elements and
 intersections rather than subobjects and pullbacks. Please refer to `TopCat.GlueData.MkCore` for
 details. -/
-def mk' (h : MkCore.{u}) : TopCat.GlueData where
+noncomputable def mk' (h : MkCore.{u}) : TopCat.GlueData where
   J := h.J
   U := h.U
   V i := (Opens.toTopCat _).obj (h.V i.1 i.2)
@@ -350,7 +348,7 @@ variable {X : Type u} [TopologicalSpace X] {J : Type u} (U : J → Opens X)
 
 /-- We may construct a glue data from a family of open sets. -/
 @[simps! toGlueData_J toGlueData_U toGlueData_V toGlueData_t toGlueData_f]
-def ofOpenSubsets : TopCat.GlueData.{u} :=
+noncomputable def ofOpenSubsets : TopCat.GlueData.{u} :=
   mk'.{u}
     { J
       U := fun i => (Opens.toTopCat ↧X).obj (U i)
@@ -365,7 +363,7 @@ def ofOpenSubsets : TopCat.GlueData.{u} :=
 This map is an open embedding (`fromOpenSubsetsGlue_isOpenEmbedding`),
 and its range is `⋃ i, (U i : Set X)` (`range_fromOpenSubsetsGlue`).
 -/
-def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧X :=
+noncomputable def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧X :=
   Multicoequalizer.desc _ _ (fun _ => Opens.inclusion' _) (by rintro ⟨i, j⟩; ext x; rfl)
 
 @[simp, elementwise nosimp]
@@ -420,7 +418,7 @@ theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (
     exact ⟨(ofOpenSubsets U).toGlueData.ι i ⟨x, hx⟩, ι_fromOpenSubsetsGlue_apply _ _ _⟩
 
 /-- The gluing of an open cover is homeomorphic to the original space. -/
-def openCoverGlueHomeo (h : ⋃ i, (U i : Set X) = Set.univ) :
+noncomputable def openCoverGlueHomeo (h : ⋃ i, (U i : Set X) = Set.univ) :
     (ofOpenSubsets U).toGlueData.glued ≃ₜ X :=
   Equiv.toHomeomorphOfContinuousOpen
     (Equiv.ofBijective (fromOpenSubsetsGlue U)

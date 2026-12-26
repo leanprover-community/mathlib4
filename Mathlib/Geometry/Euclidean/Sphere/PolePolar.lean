@@ -26,7 +26,7 @@ This file defines poles and polars for spheres in Euclidean spaces.
 * `EuclideanGeometry.Sphere.mem_polar_iff_mem_polar`: La Hire's theorem.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace EuclideanGeometry
 
@@ -40,13 +40,13 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P] [Norme
 
 /-- The pole of an affine subspace is the inversion in the sphere of the point in that subspace
 closest to the center. -/
-def pole (s : Sphere P) (as : AffineSubspace ℝ P) [Nonempty as]
+noncomputable def pole (s : Sphere P) (as : AffineSubspace ℝ P) [Nonempty as]
     [as.direction.HasOrthogonalProjection] : P :=
   inversion s.center s.radius (orthogonalProjection as s.center)
 
 /-- The polar of a point is the affine subspace orthogonal to the radius vector at that point
 and passing through its inversion in the sphere. -/
-def polar (s : Sphere P) (p : P) : AffineSubspace ℝ P :=
+noncomputable def polar (s : Sphere P) (p : P) : AffineSubspace ℝ P :=
   s.orthRadius (inversion s.center s.radius p)
 
 instance (s : Sphere P) (p : P) : (s.polar p).direction.HasOrthogonalProjection := by

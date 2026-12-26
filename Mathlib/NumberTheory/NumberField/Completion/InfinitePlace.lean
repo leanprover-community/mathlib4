@@ -57,7 +57,6 @@ number field, embeddings, infinite places, completion, absolute value
 -/
 
 @[expose] public section
-noncomputable section
 
 namespace NumberField.InfinitePlace
 
@@ -86,7 +85,7 @@ abbrev Completion : Type _ := v.val.Completion
 namespace Completion
 
 /-- Coercion of an element of `K` into the completion. -/
-instance : Coe K v.Completion where
+noncomputable instance : Coe K v.Completion where
   coe k := (WithAbs.toAbs v.val k : v.val.Completion)
 
 /-- The identity map `v.1.Completion → v.Completion`. -/
@@ -110,7 +109,7 @@ theorem equivCompletion_symm_apply_toCompletion (x : v.val.Completion) :
 
 /-- The identity ring isomorphism `v.Completion ≃+* v.1.Completion`. -/
 @[deprecated "`v.Completion` is now an abbreviation for `v.1.Completion`" (since := "2026-10-30")]
-def equiv : v.Completion ≃+* v.val.Completion := RingEquiv.refl _
+noncomputable def equiv : v.Completion ≃+* v.val.Completion := RingEquiv.refl _
 
 @[deprecated "`v.Completion` is now an abbreviation for `v.1.Completion`" (since := "2026-10-30")]
 theorem equiv_apply (x : v.Completion) : equiv v x = toCompletion x := rfl
@@ -163,7 +162,7 @@ theorem isometry_toCompletion : Isometry (toCompletion (v := v)) := isometry_id
 
 /-- The identity isometry equivalence `v.Completion ≃ᵢ v.1.Completion`. -/
 @[deprecated "`v.Completion` is now an abbreviation for `v.1.Completion`" (since := "2026-10-30")]
-def isometryEquivCompletion : v.Completion ≃ᵢ v.val.Completion := IsometryEquiv.refl _
+noncomputable def isometryEquivCompletion : v.Completion ≃ᵢ v.val.Completion := IsometryEquiv.refl _
 
 @[deprecated "`v.Completion` is now an abbreviation for `v.1.Completion`" (since := "2026-10-30")]
 theorem continuous_toCompletion : Continuous (toCompletion (v := v)) := continuous_id
@@ -216,8 +215,8 @@ theorem algebraMap_apply (k : K) :
 theorem norm_coe (x : WithAbs v.val) : ‖(x : v.Completion)‖ = v (WithAbs.equiv v.val x) :=
   AbsoluteValue.Completion.norm_coe x
 
-example : NormedField v.Completion := inferInstance
-example : Algebra K v.Completion := inferInstance
+noncomputable example : NormedField v.Completion := inferInstance
+noncomputable example : Algebra K v.Completion := inferInstance
 example : IsTopologicalRing v.Completion := inferInstance
 
 /-- The coercion from the rationals to its completion along an infinite place is `Rat.cast`. -/
@@ -237,12 +236,13 @@ instance locallyCompactSpace : LocallyCompactSpace (v.Completion) :=
   AbsoluteValue.Completion.locallyCompactSpace v.isometry_embedding
 
 /-- The embedding associated to an infinite place extended to an embedding `v.Completion →+* ℂ`. -/
-def extensionEmbedding : v.Completion →+* ℂ :=
+noncomputable def extensionEmbedding : v.Completion →+* ℂ :=
   UniformSpace.Completion.extensionHom _ v.isometry_embedding.continuous |>.comp
     AbsoluteValue.Completion.toCompletion
 
 /-- The embedding `K →+* ℝ` associated to a real infinite place extended to `v.Completion →+* ℝ`. -/
-def extensionEmbeddingOfIsReal {v : InfinitePlace K} (hv : IsReal v) : v.Completion →+* ℝ :=
+noncomputable def extensionEmbeddingOfIsReal {v : InfinitePlace K} (hv : IsReal v) :
+    v.Completion →+* ℝ :=
   UniformSpace.Completion.extensionHom _ (v.isometry_embeddingOfIsReal hv).continuous |>.comp
     AbsoluteValue.Completion.toCompletion
 
@@ -310,14 +310,14 @@ theorem bijective_extensionEmbedding_of_isComplex {v : InfinitePlace K} (hv : Is
 
 /-- The ring isomorphism `v.Completion ≃+* ℂ`, when `v` is complex, given by the bijection
 `v.Completion →+* ℂ`. -/
-def ringEquivComplexOfIsComplex {v : InfinitePlace K} (hv : IsComplex v) :
+noncomputable def ringEquivComplexOfIsComplex {v : InfinitePlace K} (hv : IsComplex v) :
     v.Completion ≃+* ℂ := RingEquiv.ofBijective _ (bijective_extensionEmbedding_of_isComplex hv)
 
 @[simp] theorem ringEquivComplexOfIsComplex_apply {v : InfinitePlace K} (hv : IsComplex v)
     (x : v.Completion) : ringEquivComplexOfIsComplex hv x = extensionEmbedding v x := rfl
 
 /-- If the infinite place `v` is complex, then `v.Completion` is isometric to `ℂ`. -/
-def isometryEquivComplexOfIsComplex {v : InfinitePlace K} (hv : IsComplex v) :
+noncomputable def isometryEquivComplexOfIsComplex {v : InfinitePlace K} (hv : IsComplex v) :
     v.Completion ≃ᵢ ℂ where
   toEquiv := ringEquivComplexOfIsComplex hv
   isometry_toFun := isometry_extensionEmbedding v
@@ -335,14 +335,16 @@ theorem bijective_extensionEmbeddingOfIsReal {v : InfinitePlace K} (hv : IsReal 
 
 /-- The ring isomorphism `v.Completion ≃+* ℝ`, when `v` is real, given by the bijection
 `v.Completion →+* ℝ`. -/
-def ringEquivRealOfIsReal {v : InfinitePlace K} (hv : IsReal v) : v.Completion ≃+* ℝ :=
+noncomputable def ringEquivRealOfIsReal {v : InfinitePlace K} (hv : IsReal v) :
+    v.Completion ≃+* ℝ :=
   RingEquiv.ofBijective _ (bijective_extensionEmbeddingOfIsReal hv)
 
 @[simp] theorem ringEquivRealOfIsReal_apply {v : InfinitePlace K} (hv : IsReal v)
     (x : v.Completion) : ringEquivRealOfIsReal hv x = extensionEmbeddingOfIsReal hv x := rfl
 
 /-- If the infinite place `v` is real, then `v.Completion` is isometric to `ℝ`. -/
-def isometryEquivRealOfIsReal {v : InfinitePlace K} (hv : IsReal v) : v.Completion ≃ᵢ ℝ where
+noncomputable def isometryEquivRealOfIsReal {v : InfinitePlace K} (hv : IsReal v) :
+    v.Completion ≃ᵢ ℝ where
   toEquiv := ringEquivRealOfIsReal hv
   isometry_toFun := isometry_extensionEmbeddingOfIsReal hv
 

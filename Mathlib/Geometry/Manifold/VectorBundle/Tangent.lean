@@ -42,8 +42,6 @@ open Bundle Set IsManifold OpenPartialHomeomorph ContinuousLinearMap
 
 open scoped Manifold Topology Bundle ContDiff
 
-noncomputable section
-
 section General
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω} {E : Type*} [NormedAddCommGroup E]
@@ -83,7 +81,7 @@ E -----> H -----> M --> H --> E
 ```
 within the set `range I ⊆ E` at `I (i x) : E`. -/
 @[simps indexAt coordChange]
-def tangentBundleCore : VectorBundleCore 𝕜 M E (atlas H M) where
+noncomputable def tangentBundleCore : VectorBundleCore 𝕜 M E (atlas H M) where
   baseSet i := i.val.source
   isOpen_baseSet i := i.val.open_source
   indexAt := achart H
@@ -142,7 +140,7 @@ outside the intersection of the sources of the two charts.
 Note that this definition takes advantage of the fact that `tangentBundleCore` has the same base
 sets as the preferred charts of the base manifold.
 -/
-abbrev tangentCoordChange (x y : M) : M → E →L[𝕜] E :=
+noncomputable abbrev tangentCoordChange (x y : M) : M → E →L[𝕜] E :=
   (tangentBundleCore I M).coordChange (achart H x) (achart H y)
 
 lemma tangentCoordChange_def {x y z : M} : tangentCoordChange I x y z =
@@ -184,7 +182,7 @@ section TangentBundleInstances
 instance : TopologicalSpace TM :=
   inferInstanceAs <| TopologicalSpace (tangentBundleCore I M).TotalSpace
 
-instance TangentSpace.fiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
+noncomputable instance TangentSpace.fiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   inferInstanceAs <| FiberBundle E (tangentBundleCore I M).Fiber
 
 instance TangentSpace.vectorBundle : VectorBundle 𝕜 E (TangentSpace I : M → Type _) :=
@@ -520,7 +518,7 @@ by composing it with appropriate coordinate changes.
 
 This is the underlying function of the trivializations of the hom of (pullbacks of) tangent spaces.
 -/
-def inTangentCoordinates (f : N → M) (g : N → M')
+noncomputable def inTangentCoordinates (f : N → M) (g : N → M')
     (ϕ : Π x : N, TangentSpace I (f x) →L[𝕜] TangentSpace I' (g x)) : N → N → E →L[𝕜] E' :=
   fun x₀ x => inCoordinates E (TangentSpace I) E' (TangentSpace I') (f x₀) (f x) (g x₀) (g x) (ϕ x)
 

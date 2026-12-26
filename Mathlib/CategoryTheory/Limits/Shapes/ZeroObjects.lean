@@ -21,8 +21,6 @@ see `CategoryTheory.Limits.Shapes.ZeroMorphisms`.
 
 @[expose] public section
 
-noncomputable section
-
 universe v u v' u'
 
 open CategoryTheory
@@ -65,7 +63,7 @@ If `h : is_zero X`, then `h.from_ Y` is a choice of unique morphism `Y → X`.
 
 `from` is a reserved word, it was replaced by `from_`
 -/]
-protected def to_ (h : IsZero X) (Y : C) : X ⟶ Y :=
+protected noncomputable def to_ (h : IsZero X) (Y : C) : X ⟶ Y :=
   (h.unique_to Y).some.default
 
 @[to_dual]
@@ -85,7 +83,7 @@ lemma epi (h : IsZero X) {Y : C} (f : Y ⟶ X) : Epi f where
   left_cancellation _ _ _ := h.eq_of_src _ _
 
 /-- Any two zero objects are isomorphic. -/
-def iso (hX : IsZero X) (hY : IsZero Y) : X ≅ Y where
+noncomputable def iso (hX : IsZero X) (hY : IsZero Y) : X ≅ Y where
   hom := hX.to_ Y
   inv := hX.from_ Y
   hom_inv_id := hX.eq_of_src _ _
@@ -97,12 +95,12 @@ lemma isIso (hX : IsZero X) (hY : IsZero Y) (f : X ⟶ Y) : IsIso f :=
 
 /-- A zero object is in particular initial. -/
 @[to_dual /-- A zero object is in particular terminal. -/]
-protected def isInitial (hX : IsZero X) : IsInitial X :=
+protected noncomputable def isInitial (hX : IsZero X) : IsInitial X :=
   @IsInitial.ofUnique _ _ X fun Y => (hX.unique_to Y).some
 
 /-- The (unique) isomorphism between any initial object and the zero object. -/
 @[to_dual /-- The (unique) isomorphism between any terminal object and the zero object. -/]
-def isoIsInitial (hX : IsZero X) (hY : IsInitial Y) : X ≅ Y :=
+noncomputable def isoIsInitial (hX : IsZero X) (hY : IsInitial Y) : X ≅ Y :=
   IsInitial.uniqueUpToIso hX.isInitial hY
 
 theorem of_iso (hY : IsZero Y) (e : X ≅ Y) : IsZero X := by
@@ -123,7 +121,7 @@ theorem unop {X : Cᵒᵖ} (h : IsZero X) : IsZero (Opposite.unop X) :=
 
 variable (Y) in
 /-- A zero object is a retract of every object. -/
-def retract (h : IsZero X) : Retract X Y where
+noncomputable def retract (h : IsZero X) : Retract X Y where
   i := h.to_ Y
   r := h.from_ Y
   retract := h.isInitial.hom_ext _ _
@@ -182,7 +180,7 @@ variable [HasZeroObject C]
 This cannot be a global instance as it will trigger for every `Zero C` typeclass search.
 -/
 @[instance_reducible]
-protected def HasZeroObject.zero' : Zero C where zero := HasZeroObject.zero.choose
+protected noncomputable def HasZeroObject.zero' : Zero C where zero := HasZeroObject.zero.choose
 
 scoped[ZeroObject] attribute [instance] CategoryTheory.Limits.HasZeroObject.zero'
 
@@ -207,7 +205,7 @@ theorem IsZero.hasZeroObject {X : C} (hX : IsZero X) : HasZeroObject C :=
   ⟨⟨X, hX⟩⟩
 
 /-- Every zero object is isomorphic to _the_ zero object. -/
-def IsZero.isoZero [HasZeroObject C] {X : C} (hX : IsZero X) : X ≅ 0 :=
+noncomputable def IsZero.isoZero [HasZeroObject C] {X : C} (hX : IsZero X) : X ≅ 0 :=
   hX.iso (isZero_zero C)
 
 theorem IsZero.obj [HasZeroObject D] {F : C ⥤ D} (hF : IsZero F) (X : C) : IsZero (F.obj X) := by
@@ -231,7 +229,7 @@ variable [HasZeroObject C]
 /-- There is a unique morphism from the zero object to any object `X`. -/
 @[to_dual (attr := instance_reducible)
 /-- There is a unique morphism from any object `X` to the zero object. -/]
-protected def uniqueTo (X : C) : Unique (0 ⟶ X) :=
+protected noncomputable def uniqueTo (X : C) : Unique (0 ⟶ X) :=
   ((isZero_zero C).unique_to X).some
 
 scoped[ZeroObject] attribute [instance] CategoryTheory.Limits.HasZeroObject.uniqueTo
@@ -252,7 +250,7 @@ instance zero_to_zero_isIso (f : (0 : C) ⟶ 0) : IsIso f := by
 
 /-- A zero object is in particular initial. -/
 @[to_dual /-- A zero object is in particular terminal. -/]
-def zeroIsInitial : IsInitial (0 : C) :=
+noncomputable def zeroIsInitial : IsInitial (0 : C) :=
   (isZero_zero C).isInitial
 
 /-- A zero object is in particular initial. -/
@@ -262,13 +260,13 @@ instance (priority := 10) hasInitial : HasInitial C :=
 
 /-- The (unique) isomorphism between any initial object and the zero object. -/
 @[to_dual /-- The (unique) isomorphism between any terminal object and the zero object. -/]
-def zeroIsoIsInitial {X : C} (t : IsInitial X) : 0 ≅ X :=
+noncomputable def zeroIsoIsInitial {X : C} (t : IsInitial X) : 0 ≅ X :=
   zeroIsInitial.uniqueUpToIso t
 
 /-- The (unique) isomorphism between the chosen initial object and the chosen zero object. -/
 @[to_dual
 /-- The (unique) isomorphism between the chosen terminal object and the chosen zero object. -/]
-def zeroIsoInitial [HasInitial C] : 0 ≅ ⊥_ C :=
+noncomputable def zeroIsoInitial [HasInitial C] : 0 ≅ ⊥_ C :=
   zeroIsInitial.uniqueUpToIso initialIsInitial
 
 instance (priority := 100) initialMonoClass : InitialMonoClass C :=

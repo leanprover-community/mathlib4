@@ -250,7 +250,7 @@ namespace DifferentialObject
 variable {S : Type*} [AddCommGroupWithOne S] (C : Type u) [Category.{v} C]
 variable [HasZeroMorphisms C] [HasShift C S]
 
-noncomputable section
+section
 
 /-- The shift functor on `DifferentialObject S C`. -/
 @[simps]

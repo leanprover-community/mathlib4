@@ -19,8 +19,6 @@ asserts the existence of some `P.factorThru f : X ⟶ (P : C)` making the obviou
 
 universe v₁ v₂ u₁ u₂
 
-noncomputable section
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C] {X Y Z : C}
@@ -43,7 +41,8 @@ theorem factors_congr {X : C} {f g : MonoOver X} {Y : C} (h : Y ⟶ X) (e : f �
 
 /-- `P.factorThru f h` provides a factorisation of `f : X ⟶ Y` through some `P : MonoOver Y`,
 given the evidence `h : P.Factors f` that such a factorisation exists. -/
-def factorThru {X Y : C} (P : MonoOver Y) (f : X ⟶ Y) (h : Factors P f) : X ⟶ (P : C) :=
+noncomputable def factorThru {X Y : C} (P : MonoOver Y) (f : X ⟶ Y) (h : Factors P f) :
+    X ⟶ (P : C) :=
   Classical.choose h
 
 end MonoOver
@@ -101,7 +100,7 @@ theorem factors_of_le {Y Z : C} {P Q : Subobject Y} (f : Z ⟶ Y) (h : P ≤ Q) 
 
 /-- `P.factorThru f h` provides a factorisation of `f : X ⟶ Y` through some `P : Subobject Y`,
 given the evidence `h : P.Factors f` that such a factorisation exists. -/
-def factorThru {X Y : C} (P : Subobject Y) (f : X ⟶ Y) (h : Factors P f) : X ⟶ P :=
+noncomputable def factorThru {X Y : C} (P : Subobject Y) (f : X ⟶ Y) (h : Factors P f) : X ⟶ P :=
   Classical.choose ((factors_iff _ _).mp h)
 
 @[reassoc (attr := simp)]

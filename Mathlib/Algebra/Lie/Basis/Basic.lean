@@ -42,8 +42,6 @@ See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. 
 
 open Function LieSubalgebra Module Set
 
-noncomputable section
-
 namespace LieAlgebra
 
 /-- A basis for a semisimple Lie algebra distinguishes a natural Cartan subalgebra and a base
@@ -257,7 +255,7 @@ variable [Fintype ι]
 
 /-- These elements constitute a base for the root system of the Lie algebra relative to the
 associated Cartan subalgebra. -/
-def baseSupp (i : ι) : Dual R H :=
+noncomputable def baseSupp (i : ι) : Dual R H :=
   ∑ j, b.A i j •
     ((Basis.span b.linInd).map (LinearEquiv.ofEq _ _ b.coe_cartan_eq_span).symm).coord j
 

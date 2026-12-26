@@ -44,8 +44,6 @@ universe u
 
 open Function Set
 
-noncomputable section
-
 /-- A free group basis `FreeAddGroupBasis ι G` is a structure recording the isomorphism between an
 additive group `G` and the additive free group over `ι`. One may think of such a basis as a function
 from `ι` to `G` (which is registered through a `FunLike` instance) together with the fact that the
@@ -210,7 +208,7 @@ the universal property is expressed as in `IsFreeGroup.unique_lift`. -/
 /-- If an additive group satisfies the universal property of an additive free group with respect to
 a given type, then it admits an additive free group basis based on this type. Here
 the universal property is expressed as in `IsFreeAddGroup.unique_lift`. -/]
-def ofUniqueLift {G : Type u} [Group G] (X : Type u) (of : X → G)
+noncomputable def ofUniqueLift {G : Type u} [Group G] (X : Type u) (of : X → G)
     (h : ∀ {H : Type u} [Group H] (f : X → H), ∃! F : G →* H, ∀ a, F (of a) = f a) :
     FreeGroupBasis X G :=
   let lift {H : Type u} [Group H] : (X → H) ≃ (G →* H) :=
@@ -234,25 +232,25 @@ def Generators : Type _ := (IsFreeGroup.nonempty_basis (G := G)).choose
 
 /-- Any free group is isomorphic to "the" free group. -/
 @[no_expose, to_additive /-- Any additive free group is isomorphic to "the" additive free group. -/]
-def mulEquiv : FreeGroup (Generators G) ≃* G :=
+noncomputable def mulEquiv : FreeGroup (Generators G) ≃* G :=
   (IsFreeGroup.nonempty_basis (G := G)).choose_spec.some.repr.symm
 
 /-- A free group basis of a free group `G`, over the set `Generators G`. -/
 @[to_additive
 /-- An additive free group basis of an additive free group `G`, over the set `Generators G`. -/]
-def basis : FreeGroupBasis (Generators G) G := FreeGroupBasis.ofRepr (mulEquiv G).symm
+noncomputable def basis : FreeGroupBasis (Generators G) G := FreeGroupBasis.ofRepr (mulEquiv G).symm
 
 /-- Any free group is isomorphic to "the" free group. -/
 @[to_additive (attr := simps!)
 /-- Any additive free group is isomorphic to "the" additive free group. -/]
-def toFreeGroup : G ≃* FreeGroup (Generators G) :=
+noncomputable def toFreeGroup : G ≃* FreeGroup (Generators G) :=
   (mulEquiv G).symm
 
 variable {G}
 
 /-- The canonical injection of G's generators into G -/
 @[to_additive /-- The canonical injection of G's generators into G -/]
-def of : Generators G → G :=
+noncomputable def of : Generators G → G :=
   (mulEquiv G).toFun ∘ FreeGroup.of
 
 variable {H : Type*} [Group H]
@@ -262,7 +260,7 @@ given by those generators. -/
 @[to_additive
 /-- The equivalence between functions on the generators and additive group homomorphisms from an
 additive free group given by those generators. -/]
-def lift : (Generators G → H) ≃ (G →* H) :=
+noncomputable def lift : (Generators G → H) ≃ (G →* H) :=
   (basis G).lift
 
 @[to_additive (attr := simp)]

@@ -15,7 +15,7 @@ are conditionally complete lattices when `α` is. We also show that `WithTop (Wi
 `WithBot (WithTop α)` are complete lattices.
 -/
 
-public noncomputable section
+public section
 
 -- Guard against import creep
 assert_not_exists Multiset
@@ -58,14 +58,14 @@ open scoped Classical in
 /-- This instance ensures `OrderSupSet (WithTop α)` whenever `OrderSupSet α`. -/
 @[no_expose, to_dual
 /-- This instance ensures `OrderInfSet (WithBot α)` whenever `OrderInfSet α`. -/]
-instance instSupSet [SupSet α] : SupSet (WithTop α) :=
+noncomputable instance instSupSet [SupSet α] : SupSet (WithTop α) :=
   ⟨fun S => if ⊤ ∈ S ∨ ¬BddAbove ((↑) ⁻¹' S : Set α) then ⊤ else ↑(sSup ((↑) ⁻¹' S : Set α))⟩
 
 open scoped Classical in
 /-- This instance ensures `OrderInfSet (WithTop α)` whenever `OrderInfSet α`. -/
 @[no_expose, to_dual
 /-- This instance ensures `OrderSupSet (WithBot α)` whenever `OrderSupSet α`. -/]
-instance instInfSet [InfSet α] : InfSet (WithTop α) :=
+noncomputable instance instInfSet [InfSet α] : InfSet (WithTop α) :=
   ⟨fun S => if S ⊆ {⊤} ∨ ¬BddBelow S then ⊤ else ↑(sInf ((fun (a : α) ↦ ↑a) ⁻¹' S : Set α))⟩
 
 @[to_dual]
@@ -195,7 +195,7 @@ theorem isLUB_sSup_of_preimage [SupSet α] {s : Set (WithTop α)}
   exact ⟨h.1, hs h.1 h.2⟩
 
 @[to_dual]
-instance instOrderSupSet [OrderSupSet α] : OrderSupSet (WithTop α) where
+noncomputable instance instOrderSupSet [OrderSupSet α] : OrderSupSet (WithTop α) where
   isLUB_sSup_of_isLUB
   | s, ⊤, h => by rwa [sSup_eq_top_iff.2 (isLUB_top_iff.1 h)]
   | s, (a : α), h => by
@@ -204,7 +204,7 @@ instance instOrderSupSet [OrderSupSet α] : OrderSupSet (WithTop α) where
     exact ⟨h.1, h.2.isLUB_sSup⟩
 
 @[to_dual]
-instance instOrderInfSet [OrderInfSet α] : OrderInfSet (WithTop α) where
+noncomputable instance instOrderInfSet [OrderInfSet α] : OrderInfSet (WithTop α) where
   isGLB_sInf_of_isGLB
   | s, ⊤, h => by rwa [sInf_eq_top_iff.2 (.inl (isGLB_top_iff.1 h))]
   | s, (a : α), h => by
@@ -268,7 +268,7 @@ theorem isGLB_sInf' {β : Type*} [ConditionallyCompleteLattice β] {s : Set (Wit
 theorem isGLB_sInf (s : Set (WithTop α)) : IsGLB s (sInf s) :=
   isGLB_sInf' (OrderBot.bddBelow _)
 
-instance : CompleteLinearOrder (WithTop α) where
+noncomputable instance : CompleteLinearOrder (WithTop α) where
   __ := linearOrder
   __ := linearOrder.toBiheytingAlgebra
   isLUB_sSup := isLUB_sSup
@@ -308,25 +308,26 @@ gives a conditionally complete lattice -/
 @[to_dual
 /-- Adding a bottom element to a conditionally complete lattice
 gives a conditionally complete lattice -/]
-instance WithTop.conditionallyCompleteLattice {α : Type*}
+noncomputable instance WithTop.conditionallyCompleteLattice {α : Type*}
     [ConditionallyCompleteLattice α] : ConditionallyCompleteLattice (WithTop α) where
   exists_isLUB_of_nonempty_bddAbove _ hS _ := ⟨_, WithTop.isLUB_sSup' hS⟩
   exists_isGLB_of_nonempty_bddBelow _ _ hS := ⟨_, WithTop.isGLB_sInf' hS⟩
 
 @[to_dual]
-instance [CompleteLattice α] : CompleteLattice (WithTop α) where
+noncomputable instance [CompleteLattice α] : CompleteLattice (WithTop α) where
   isLUB_sSup s := ⟨fun _ ↦ le_csSup (OrderTop.bddAbove _), fun _ has ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (csSup_le · has)⟩
   isGLB_sInf s := ⟨fun _ ↦ csInf_le (OrderBot.bddBelow _), fun _ hsa ↦
     s.eq_empty_or_nonempty.elim (by simp [·]) (le_csInf · hsa)⟩
 
-instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
+noncomputable instance [CompleteLinearOrder α] : CompleteLinearOrder (WithBot α) where
   __ := WithBot.linearOrder
   __ := WithBot.linearOrder.toBiheytingAlgebra
   __ := show CompleteLattice (WithBot α) from inferInstance
 
 @[to_dual]
-instance WithTop.conditionallyCompleteLinearOrder [ConditionallyCompleteLinearOrder α] :
+noncomputable instance WithTop.conditionallyCompleteLinearOrder
+    [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrder (WithTop α) where
   le_total
   toDecidableLE := WithTop.decidableLE
@@ -335,12 +336,12 @@ instance WithTop.conditionallyCompleteLinearOrder [ConditionallyCompleteLinearOr
   csSup_of_not_bddAbove s := absurd <| OrderTop.bddAbove s
   csInf_of_not_bddBelow s h := by simp [h]
 
-instance [ConditionallyCompleteLinearOrder α] :
+noncomputable instance [ConditionallyCompleteLinearOrder α] :
     ConditionallyCompleteLinearOrderBot (WithBot α) where
 
 open scoped Classical in
 @[to_dual WithBot.WithTop.completeLattice]
-instance WithTop.WithBot.completeLattice {α : Type*}
+noncomputable instance WithTop.WithBot.completeLattice {α : Type*}
     [ConditionallyCompleteLattice α] : CompleteLattice (WithTop (WithBot α)) where
   isLUB_sSup S := ⟨fun a haS ↦ (WithTop.isLUB_sSup' ⟨a, haS⟩).1 haS, fun a ha ↦ by
     rcases S.eq_empty_or_nonempty with h | h
@@ -363,7 +364,7 @@ instance WithTop.WithBot.completeLattice {α : Type*}
           exact bot_le,
     fun a haS ↦ (WithTop.isGLB_sInf' ⟨a, haS⟩).2 haS⟩
 
-instance WithBot.WithTop.completeLinearOrder {α : Type*}
+noncomputable instance WithBot.WithTop.completeLinearOrder {α : Type*}
     [ConditionallyCompleteLinearOrder α] : CompleteLinearOrder (WithBot (WithTop α)) where
   __ := completeLattice
   __ := linearOrder

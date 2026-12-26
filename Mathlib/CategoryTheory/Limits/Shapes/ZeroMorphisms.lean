@@ -29,7 +29,7 @@ zero object provides zero morphisms, as the unique morphisms factoring through t
 
 @[expose] public section
 
-noncomputable section
+section
 
 universe w v v' u u'
 
@@ -210,7 +210,7 @@ code should generally ask for an instance of `HasZeroMorphisms` separately, even
 asks for an instance of `HasZeroObject`.
 -/
 @[instance_reducible]
-def IsZero.hasZeroMorphisms {O : C} (hO : IsZero O) : HasZeroMorphisms C where
+noncomputable def IsZero.hasZeroMorphisms {O : C} (hO : IsZero O) : HasZeroMorphisms C where
   zero X Y := { zero := hO.from_ X ≫ hO.to_ Y }
   zero_comp X {Y Z} f := by
     change (hO.from_ X ≫ hO.to_ Y) ≫ f = hO.from_ X ≫ hO.to_ Z
@@ -240,7 +240,7 @@ code should generally ask for an instance of `HasZeroMorphisms` separately, even
 asks for an instance of `HasZeroObject`.
 -/
 @[instance_reducible]
-def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
+noncomputable def zeroMorphismsOfZeroObject : HasZeroMorphisms C where
   zero X _ := { zero := (default : X ⟶ 0) ≫ default }
   zero_comp X {Y Z} f := by
     change ((default : X ⟶ 0) ≫ default) ≫ f = (default : X ⟶ 0) ≫ default
@@ -328,7 +328,7 @@ An object `X` has `𝟙 X = 0` if and only if it is isomorphic to the zero objec
 Because `X ≅ 0` contains data (even if a subsingleton), we express this `↔` as an `≃`.
 -/
 @[simps]
-def idZeroEquivIsoZero (X : C) : 𝟙 X = 0 ≃ (X ≅ 0) where
+noncomputable def idZeroEquivIsoZero (X : C) : 𝟙 X = 0 ≃ (X ≅ 0) where
   toFun h :=
     { hom := 0
       inv := 0 }
@@ -340,20 +340,20 @@ attribute [to_dual existing idZeroEquivIsoZero_apply_inv] idZeroEquivIsoZero_app
 
 /-- If `0 : X ⟶ Y` is an epimorphism, then `Y ≅ 0`. -/
 @[to_dual (attr := simps) /-- If `0 : X ⟶ Y` is a monomorphism, then `X ≅ 0`. -/]
-def isoZeroOfEpiZero {X Y : C} (_ : Epi (0 : X ⟶ Y)) : Y ≅ 0 where
+noncomputable def isoZeroOfEpiZero {X Y : C} (_ : Epi (0 : X ⟶ Y)) : Y ≅ 0 where
   hom := 0
   inv := 0
   hom_inv_id := (cancel_epi (0 : X ⟶ Y)).mp (by simp)
 
 /-- If an epimorphism in to `Y` is zero, then `Y ≅ 0`. -/
 @[to_dual /-- If a monomorphism out of `X` is zero, then `X ≅ 0`. -/]
-def isoZeroOfEpiEqZero {X Y : C} {f : X ⟶ Y} [Epi f] (h : f = 0) : Y ≅ 0 := by
+noncomputable def isoZeroOfEpiEqZero {X Y : C} {f : X ⟶ Y} [Epi f] (h : f = 0) : Y ≅ 0 := by
   subst h
   apply isoZeroOfEpiZero (X := X) ‹_›
 
 /-- If an object `X` is isomorphic to 0, there's no need to use choice to construct
 an explicit isomorphism: the zero morphism suffices. -/
-def isoOfIsIsomorphicZero {X : C} (P : IsIsomorphic X 0) : X ≅ 0 where
+noncomputable def isoOfIsIsomorphicZero {X : C} (P : IsIsomorphic X 0) : X ≅ 0 where
   hom := 0
   inv := 0
   hom_inv_id := by
@@ -395,7 +395,7 @@ open ZeroObject
 /-- A zero morphism `0 : X ⟶ Y` is an isomorphism if and only if
 `X` and `Y` are isomorphic to the zero object.
 -/
-def isIsoZeroEquivIsoZero (X Y : C) : IsIso (0 : X ⟶ Y) ≃ (X ≅ 0) × (Y ≅ 0) := by
+noncomputable def isIsoZeroEquivIsoZero (X Y : C) : IsIso (0 : X ⟶ Y) ≃ (X ≅ 0) × (Y ≅ 0) := by
   -- This is lame, because `Prod` can't cope with `Prop`, so we can't use `Equiv.prodCongr`.
   refine (isIsoZeroEquiv X Y).trans ?_
   symm
@@ -430,7 +430,7 @@ theorem isIso_of_source_target_iso_zero {X Y : C} (f : X ⟶ Y) (i : X ≅ 0) (j
 /-- A zero morphism `0 : X ⟶ X` is an isomorphism if and only if
 `X` is isomorphic to the zero object.
 -/
-def isIsoZeroSelfEquivIsoZero (X : C) : IsIso (0 : X ⟶ X) ≃ (X ≅ 0) :=
+noncomputable def isIsoZeroSelfEquivIsoZero (X : C) : IsIso (0 : X ⟶ X) ≃ (X ≅ 0) :=
   (isIsoZeroEquivIsoZero X X).trans subsingletonProdSelfEquiv
 
 end IsIso
@@ -464,14 +464,14 @@ open ZeroObject
 /-- The zero morphism has a `MonoFactorisation` through the zero object.
 -/
 @[implicit_reducible, simps]
-def monoFactorisationZero (X Y : C) : MonoFactorisation (0 : X ⟶ Y) where
+noncomputable def monoFactorisationZero (X Y : C) : MonoFactorisation (0 : X ⟶ Y) where
   I := 0
   m := 0
   e := 0
 
 /-- The factorisation through the zero object is an image factorisation.
 -/
-def imageFactorisationZero (X Y : C) : ImageFactorisation (0 : X ⟶ Y) where
+noncomputable def imageFactorisationZero (X Y : C) : ImageFactorisation (0 : X ⟶ Y) where
   F := monoFactorisationZero X Y
   isImage := { lift := fun _ => 0 }
 
@@ -479,11 +479,11 @@ instance hasImage_zero {X Y : C} : HasImage (0 : X ⟶ Y) :=
   HasImage.mk <| imageFactorisationZero _ _
 
 /-- The image of a zero morphism is the zero object. -/
-def imageZero {X Y : C} : image (0 : X ⟶ Y) ≅ 0 :=
+noncomputable def imageZero {X Y : C} : image (0 : X ⟶ Y) ≅ 0 :=
   IsImage.isoExt (Image.isImage (0 : X ⟶ Y)) (imageFactorisationZero X Y).isImage
 
 /-- The image of a morphism which is equal to zero is the zero object. -/
-def imageZero' {X Y : C} {f : X ⟶ Y} (h : f = 0) [HasImage f] : image f ≅ 0 :=
+noncomputable def imageZero' {X Y : C} {f : X ⟶ Y} (h : f = 0) [HasImage f] : image f ≅ 0 :=
   image.eqToIso h ≪≫ imageZero
 
 @[simp]
@@ -586,7 +586,7 @@ variable [HasZeroMorphisms C] {β : Type w} [DecidableEq β] (f : β → C) [Has
 /-- In the presence of 0-morphism we can define an inclusion morphism into any product. -/
 @[to_dual π
 /-- In the presence of 0-morphisms we can define a projection morphism from any coproduct. -/]
-def Pi.ι (b : β) : f b ⟶ ∏ᶜ f :=
+noncomputable def Pi.ι (b : β) : f b ⟶ ∏ᶜ f :=
   Pi.lift (Function.update (fun _ ↦ 0) b (𝟙 _))
 
 @[to_dual (attr := reassoc (attr := simp), grind =)]
@@ -632,7 +632,7 @@ into any product of objects `X ⨯ Y`. -/
 @[to_dual fst
 /-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
 its first component `X`. -/]
-def prod.inl : X ⟶ X ⨯ Y :=
+noncomputable def prod.inl : X ⟶ X ⨯ Y :=
   prod.lift (𝟙 _) 0
 
 /-- If a category `C` has 0-morphisms, there is a canonical inclusion from the second component `Y`
@@ -640,7 +640,7 @@ into any product of objects `X ⨯ Y`. -/
 @[to_dual snd
 /-- If a category `C` has 0-morphisms, there is a canonical projection from a coproduct `X ⨿ Y` to
 its second component `Y`. -/]
-def prod.inr : Y ⟶ X ⨯ Y :=
+noncomputable def prod.inr : Y ⟶ X ⨯ Y :=
   prod.lift 0 (𝟙 _)
 
 @[to_dual (attr := reassoc (attr := simp))]

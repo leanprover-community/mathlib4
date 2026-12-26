@@ -212,7 +212,7 @@ instance : Nontrivial WitnessRing := ⟨⟨(2 : WitnessRing) * bw, 0, two_bw_ne_
 ### The base ring `R = ℤ[a, b] / (a³, b³, a²b + 2)`
 -/
 
-noncomputable section
+section
 
 open MvPolynomial
 
@@ -220,23 +220,23 @@ open MvPolynomial
 abbrev P := MvPolynomial (Fin 2) ℤ
 
 /-- The polynomial variable `a`. -/
-abbrev ap : P := X 0
+noncomputable abbrev ap : P := X 0
 
 /-- The polynomial variable `b`. -/
-abbrev bp : P := X 1
+noncomputable abbrev bp : P := X 1
 
 /-- The ideal `(a³, b³, a²b + 2)` of `ℤ[a, b]`. -/
-def baseIdeal : Ideal P :=
+noncomputable def baseIdeal : Ideal P :=
   Ideal.span ({ap ^ 3, bp ^ 3, ap ^ 2 * bp + C 2} : Set P)
 
 /-- The base ring `R = ℤ[a, b] / (a³, b³, a²b + 2)`. -/
 abbrev R := P ⧸ baseIdeal
 
 /-- The class of the variable `a` in the base ring `R`. -/
-def a : R := Ideal.Quotient.mk baseIdeal ap
+noncomputable def a : R := Ideal.Quotient.mk baseIdeal ap
 
 /-- The class of the variable `b` in the base ring `R`. -/
-def b : R := Ideal.Quotient.mk baseIdeal bp
+noncomputable def b : R := Ideal.Quotient.mk baseIdeal bp
 
 @[simp] theorem a_cube : a ^ 3 = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 <| Ideal.subset_span (by simp)
@@ -258,7 +258,7 @@ theorem baseIdeal_le_ker_evalWitness : baseIdeal ≤ RingHom.ker evalWitness := 
   rcases hp with rfl | rfl | rfl <;> simp [evalWitness, ap, bp]
 
 /-- The ring map `R → WitnessRing`, giving an action of `R` on `M`. -/
-def witnessHom : R →+* WitnessRing :=
+noncomputable def witnessHom : R →+* WitnessRing :=
   Ideal.Quotient.lift baseIdeal evalWitness baseIdeal_le_ker_evalWitness
 
 @[simp] theorem witnessHom_b : witnessHom b = bw := by
@@ -284,32 +284,32 @@ open scoped QuadraticAlgebra
 abbrev B := QuadraticAlgebra R 0 (a ^ 2)
 
 /-- The generator `VB` of `B`, satisfying `VB² = a²·VB`. -/
-abbrev VB : B := ω
+noncomputable abbrev VB : B := ω
 
 @[simp] theorem VB_relation : VB ^ 2 = algebraMap R B (a ^ 2) * VB := by
   simp [pow_two, QuadraticAlgebra.omega_mul_omega_eq_algebraMap]
 
 /-- The image of `a` in `B`. -/
-abbrev aB : B := algebraMap R B a
+noncomputable abbrev aB : B := algebraMap R B a
 
 /-- The image of `b` in `B`. -/
-abbrev bB : B := algebraMap R B b
+noncomputable abbrev bB : B := algebraMap R B b
 
 /-- The coordinate algebra `A = B[U] / (U² - abU + b²V) = R[U, V] / (U² - abU + b²V, V² - a²V)`,
 finite free of rank four over the base ring `R`. -/
 abbrev A := QuadraticAlgebra B (-(bB ^ 2) * VB) (aB * bB)
 
 /-- The generator `U` of `A`, satisfying `U² = abU - b²V`. -/
-abbrev U : A := ω
+noncomputable abbrev U : A := ω
 
 /-- The image `V` of `VB` in `A`. -/
-abbrev V : A := algebraMap B A VB
+noncomputable abbrev V : A := algebraMap B A VB
 
 /-- The image `aA` of `a` in `A`. -/
-abbrev aA : A := algebraMap R A a
+noncomputable abbrev aA : A := algebraMap R A a
 
 /-- The image `bA` of `b` in `A`. -/
-abbrev bA : A := algebraMap R A b
+noncomputable abbrev bA : A := algebraMap R A b
 
 @[simp] theorem U_relation :
     U ^ 2 = algebraMap R A (a * b) * U - algebraMap R A (b ^ 2) * V := by
@@ -355,7 +355,7 @@ section UniversalProperty
 variable {S : Type*} [CommRing S] [Algebra R S]
 
 /-- The `R`-algebra map `B →ₐ[R] S` sending `VB` to a root of `X² - a²X`. -/
-def mkAlgHomB (v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v) :
+noncomputable def mkAlgHomB (v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v) :
     B →ₐ[R] S :=
   QuadraticAlgebra.lift ⟨v, by rw [zero_smul, zero_add, Algebra.smul_def, ← pow_two, hv]⟩
 
@@ -366,7 +366,7 @@ theorem mkAlgHomB_VB (v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v) :
 /-- If `S` is an arbitrary `R`-algebra, then to give an `R`-algebra map `A →ₐ[R] S`
 it suffices to give a pair of elements `u` and `v` in `S` satisfying the
 equations `v²=a²v` and `u²=abu-b²v`. -/
-def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
+noncomputable def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     A →ₐ[R] S :=
   let : Algebra B S := (mkAlgHomB v hv).toAlgebra
@@ -426,7 +426,7 @@ private theorem law_lambda_generic {S : Type*} [CommRing S]
   grind
 
 /-- The group-like unit `(1+aU)(1+bV)` of `A` controlling the semidirect-product law. -/
-def lambda : A := (1 + aA * U) * (1 + bA * V)
+noncomputable def lambda : A := (1 + aA * U) * (1 + bA * V)
 
 private theorem mapped_relations {S : Type*} [CommRing S] [Algebra R S]
     (f : A →ₐ[R] S) :
@@ -453,16 +453,16 @@ private theorem mapped_relations {S : Type*} [CommRing S] [Algebra R S]
 open scoped TensorProduct
 
 /-- The inclusion of the left tensor factor `A → A ⊗[R] A`. -/
-abbrev left : A →ₐ[R] A ⊗[R] A := Algebra.TensorProduct.includeLeft
+noncomputable abbrev left : A →ₐ[R] A ⊗[R] A := Algebra.TensorProduct.includeLeft
 
 /-- The inclusion of the right tensor factor `A → A ⊗[R] A`. -/
-abbrev right : A →ₐ[R] A ⊗[R] A := Algebra.TensorProduct.includeRight
+noncomputable abbrev right : A →ₐ[R] A ⊗[R] A := Algebra.TensorProduct.includeRight
 
 /-- The image of `a` in `A ⊗[R] A`. -/
-abbrev a₁ : A ⊗[R] A := left aA
+noncomputable abbrev a₁ : A ⊗[R] A := left aA
 
 /-- The image of `b` in `A ⊗[R] A`. -/
-abbrev b₁ : A ⊗[R] A := left bA
+noncomputable abbrev b₁ : A ⊗[R] A := left bA
 
 private theorem right_aA : right aA = a₁ := by
   change (1 : A) ⊗ₜ[R] aA = aA ⊗ₜ[R] (1 : A)
@@ -475,30 +475,30 @@ private theorem right_bA : right bA = b₁ := by
   exact (TensorProduct.tmul_smul b 1 1).trans (TensorProduct.smul_tmul' b 1 1).symm
 
 /-- The element `U ⊗ₜ 1` in `A ⊗ A`. -/
-abbrev u₁ : A ⊗[R] A := left U
+noncomputable abbrev u₁ : A ⊗[R] A := left U
 
 /-- The element `V ⊗ₜ 1` in `A ⊗ A`. -/
-abbrev v₁ : A ⊗[R] A := left V
+noncomputable abbrev v₁ : A ⊗[R] A := left V
 
 /-- The element `1 ⊗ₜ U` in `A ⊗ A`. -/
-abbrev u₂ : A ⊗[R] A := right U
+noncomputable abbrev u₂ : A ⊗[R] A := right U
 
 /-- The element `1 ⊗ₜ V` in `A ⊗ A`. -/
-abbrev v₂ : A ⊗[R] A := right V
+noncomputable abbrev v₂ : A ⊗[R] A := right V
 
 /-- The element `λ ⊗ₜ 1 = (1+aU)(1+bV) ⊗ₜ 1` in `A ⊗ A`. -/
-abbrev l₁ : A ⊗[R] A := (1 + a₁ * u₁) * (1 + b₁ * v₁)
+noncomputable abbrev l₁ : A ⊗[R] A := (1 + a₁ * u₁) * (1 + b₁ * v₁)
 
 /-- The element `1 ⊗ₜ λ = 1 ⊗ₜ (1+aU)(1+bV)` in `A ⊗ A`. -/
-abbrev l₂ : A ⊗[R] A := (1 + a₁ * u₂) * (1 + b₁ * v₂)
+noncomputable abbrev l₂ : A ⊗[R] A := (1 + a₁ * u₂) * (1 + b₁ * v₂)
 
 /-- The element `δ_V := V ⊗ₜ λ + 1 ⊗ₜ V` which will be the image of V under the comultiplication
 on A. -/
-def deltaV : A ⊗[R] A := v₁ * l₂ + v₂
+noncomputable def deltaV : A ⊗[R] A := v₁ * l₂ + v₂
 
 /-- The element `δ_U := U ⊗ₜ 1 + λ ⊗ₜ U` which will be the image of U under the comultiplication
 on A. -/
-def deltaU : A ⊗[R] A := u₁ + l₁ * u₂
+noncomputable def deltaU : A ⊗[R] A := u₁ + l₁ * u₂
 
 /-- The proof that `δ_V` and `δ_U` satisfy the same relations as `V` and `U`. -/
 private theorem delta_relations :
@@ -528,7 +528,7 @@ private theorem b₁_smul : b₁ = b • 1 := by
   exact TensorProduct.smul_tmul' b 1 1
 
 /-- The coproduct algebra homomorphism, sending `U` to `δ_U` and `V` to `δ_V`. -/
-def comul : A →ₐ[R] A ⊗[R] A :=
+noncomputable def comul : A →ₐ[R] A ⊗[R] A :=
   mkAlgHom deltaU deltaV
     (by rw [← left.commutes (a ^ 2), map_pow, map_pow]; exact delta_relations.1)
     (by rw [← left.commutes (a * b), ← left.commutes (b ^ 2), map_mul, map_mul, map_pow,
@@ -596,7 +596,7 @@ theorem algHom_ext {S : Type*} [Semiring S] [Algebra R S]
 -/
 
 /-- The counit algebra homomorphism, sending `U` and `V` to zero. -/
-def counit : A →ₐ[R] R :=
+noncomputable def counit : A →ₐ[R] R :=
   mkAlgHom 0 0 (by simp) (by simp)
 
 @[simp] theorem counit_V : counit V = 0 := mkAlgHom_V _ _
@@ -631,7 +631,7 @@ theorem counit_right :
   · simp [counit_lambda]
 
 /-- The bialgebra structure underlying the counterexample. -/
-instance instBialgebra : Bialgebra R A :=
+noncomputable instance instBialgebra : Bialgebra R A :=
   Bialgebra.ofAlgHom comul counit comul_coassoc counit_left counit_right
 
 private theorem bialgebra_comulAlgHom : Bialgebra.comulAlgHom R A = comul := rfl
@@ -657,7 +657,7 @@ coordinates it is controlled by the geometric sum
 -/
 
 /-- The square-zero part of the group-like coordinate. -/
-def theta : A := lambda - 1
+noncomputable def theta : A := lambda - 1
 
 private theorem theta_identities_generic {S : Type*} [CommRing S]
     {aa bb uu vv : S}
@@ -679,12 +679,12 @@ theorem two_theta : 2 * theta = 2 * bA * V := by
 open WithConv
 
 /-- The universal point, in the convolution monoid of `R`-algebra endomorphisms. -/
-def universalPoint : WithConv (A →ₐ[R] A) :=
+noncomputable def universalPoint : WithConv (A →ₐ[R] A) :=
   toConv (AlgHom.id R A)
 
 /-- The `n`th convolution power of the identity of `A`: the coordinate ring map of the
 pointwise `n`th power map of the group scheme. -/
-def powerMap (n : ℕ) : A →ₐ[R] A :=
+noncomputable def powerMap (n : ℕ) : A →ₐ[R] A :=
   (universalPoint ^ n).ofConv
 
 @[simp] theorem powerMap_zero_apply (x : A) : powerMap 0 x = algebraMap R A (counit x) := by
@@ -849,11 +849,11 @@ theorem antipode_left_identity :
   exact h
 
 /-- The Hopf `R`-algebra structure on `A`. -/
-instance instHopfAlgebra : HopfAlgebra R A :=
+noncomputable instance instHopfAlgebra : HopfAlgebra R A :=
   HopfAlgebra.ofAlgHom (powerMap 7) antipode_right_identity antipode_left_identity
 
 /-- The bundled commutative Hopf algebra representing the affine group scheme. -/
-def coordinateHopfAlgebra : CommHopfAlgCat R :=
+noncomputable def coordinateHopfAlgebra : CommHopfAlgCat R :=
   CommHopfAlgCat.of R A
 
 /-- The formal counterexample: over the nontrivial base ring `R`, the commutative Hopf
@@ -900,13 +900,13 @@ not cocommutative.  We verify this directly: the coefficient functional of `U` d
 -/
 
 /-- The `R`-linear coefficient functional of `U` in the basis `1, V, U, U * V` of `A`. -/
-private def coeffU : A →ₗ[R] R where
+private noncomputable def coeffU : A →ₗ[R] R where
   toFun x := x.im.re
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 /-- The `R`-linear coefficient functional of `V` in the basis `1, V, U, U * V` of `A`. -/
-private def coeffV : A →ₗ[R] R where
+private noncomputable def coeffV : A →ₗ[R] R where
   toFun x := x.re.im
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
@@ -982,7 +982,7 @@ theorem id_pow_op_four_ne_one : 𝟙 (op (CommAlgCat.of R A)) ^ 4 ≠ 1 := by
 /-- The rank-four counterexample as an affine group scheme: the group object in the opposite
 of the category of commutative `R`-algebras corresponding to `coordinateHopfAlgebra` under
 Mathlib's antiequivalence `commHopfAlgCatEquivCogrpCommAlgCat`. -/
-def affineGroupScheme : Grp (CommAlgCat R)ᵒᵖ :=
+noncomputable def affineGroupScheme : Grp (CommAlgCat R)ᵒᵖ :=
   ((commHopfAlgCatEquivCogrpCommAlgCat R).functor.obj coordinateHopfAlgebra).unop
 
 theorem affineGroupScheme_X : affineGroupScheme.X = op (CommAlgCat.of R A) := rfl

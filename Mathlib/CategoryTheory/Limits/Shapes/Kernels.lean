@@ -52,8 +52,6 @@ general limits can be used.
 
 @[expose] public section
 
-noncomputable section
-
 universe v v₂ u u' u₂
 
 open CategoryTheory
@@ -306,12 +304,12 @@ variable [HasKernel f]
 
 /-- The kernel of a morphism, expressed as the equalizer with the 0 morphism. -/
 @[to_dual /-- A cokernel cofork is just a cofork where the second morphism is a zero morphism. -/]
-abbrev kernel (f : X ⟶ Y) [HasKernel f] : C :=
+noncomputable abbrev kernel (f : X ⟶ Y) [HasKernel f] : C :=
   equalizer f 0
 
 /-- The map from `kernel f` into the source of `f`. -/
 @[to_dual /-- The map from the target of `f` to `cokernel f`. -/]
-abbrev kernel.ι : kernel f ⟶ X :=
+noncomputable abbrev kernel.ι : kernel f ⟶ X :=
   equalizer.ι f 0
 
 @[to_dual (attr := simp)]
@@ -323,7 +321,8 @@ theorem kernel.condition : kernel.ι f ≫ f = 0 :=
 
 /-- The kernel built from `kernel.ι f` is limiting. -/
 @[to_dual /-- The cokernel built from `cokernel.π f` is colimiting. -/]
-def kernelIsKernel : IsLimit (Fork.ofι (kernel.ι f) ((kernel.condition f).trans comp_zero.symm)) :=
+noncomputable def kernelIsKernel :
+    IsLimit (Fork.ofι (kernel.ι f) ((kernel.condition f).trans comp_zero.symm)) :=
   IsLimit.ofIsoLimit (limit.isLimit _) (Fork.ext (Iso.refl _) (by simp))
 
 /-- Given any morphism `k : W ⟶ X` satisfying `k ≫ f = 0`, `k` factors through `kernel.ι f`
@@ -331,7 +330,7 @@ via `kernel.lift : W ⟶ kernel f`. -/
 @[to_dual
 /-- Given any morphism `k : Y ⟶ W` such that `f ≫ k = 0`, `k` factors through `cokernel.π f`
 via `cokernel.desc : cokernel f ⟶ W`. -/]
-abbrev kernel.lift {W : C} (k : W ⟶ X) (h : k ≫ f = 0) : W ⟶ kernel f :=
+noncomputable abbrev kernel.lift {W : C} (k : W ⟶ X) (h : k ≫ f = 0) : W ⟶ kernel f :=
   (kernelIsKernel f).lift (KernelFork.ofι k h)
 
 @[to_dual (attr := reassoc (attr := simp)) π_desc]
@@ -354,13 +353,15 @@ instance kernel.lift_mono {W : C} (k : W ⟶ X) (h : k ≫ f = 0) [Mono k] : Mon
 @[to_dual
 /-- Any morphism `k : X ⟶ W` satisfying `f ≫ k = 0` induces `l : cokernel f ⟶ W` such that
 `cokernel.π f ≫ l = k`. -/]
-def kernel.lift' {W : C} (k : W ⟶ X) (h : k ≫ f = 0) : { l : W ⟶ kernel f // l ≫ kernel.ι f = k } :=
+noncomputable def kernel.lift' {W : C} (k : W ⟶ X) (h : k ≫ f = 0) :
+    { l : W ⟶ kernel f // l ≫ kernel.ι f = k } :=
   ⟨kernel.lift f k h, kernel.lift_ι _ _ _⟩
 
 /-- A commuting square induces a morphism of kernels. -/
 @[to_dual (reorder := f f', p q)
 /-- A commuting square induces a morphism of cokernels. -/]
-abbrev kernel.map {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') [HasKernel f] [HasKernel f']
+noncomputable abbrev kernel.map {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') [HasKernel f]
+    [HasKernel f']
     (p : X ⟶ X') (q : Y ⟶ Y') (w : f ≫ q = p ≫ f') : kernel f ⟶ kernel f' :=
   kernel.lift f' (kernel.ι f ≫ p) (by simp [← w])
 
@@ -433,7 +434,7 @@ lemma kernel.map_zero {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') [HasKernel 
   cat_disch
 
 /-- A commuting square of isomorphisms induces an isomorphism of kernels. -/
-def kernel.mapIso {X' Y' : C} (f' : X' ⟶ Y') [HasKernel f'] (p : X ≅ X') (q : Y ≅ Y')
+noncomputable def kernel.mapIso {X' Y' : C} (f' : X' ⟶ Y') [HasKernel f'] (p : X ≅ X') (q : Y ≅ Y')
     (w : f ≫ q.hom = p.hom ≫ f') : kernel f ≅ kernel f' where
   hom := kernel.map f f' p.hom q.hom w
   inv :=
@@ -443,7 +444,7 @@ def kernel.mapIso {X' Y' : C} (f' : X' ⟶ Y') [HasKernel f'] (p : X ≅ X') (q 
         simp [w])
 
 /-- A commuting square of isomorphisms induces an isomorphism of cokernels. -/
-def cokernel.mapIso [HasCokernel f] {X' Y' : C} (f' : X' ⟶ Y') [HasCokernel f']
+noncomputable def cokernel.mapIso [HasCokernel f] {X' Y' : C} (f' : X' ⟶ Y') [HasCokernel f']
     (p : X ≅ X') (q : Y ≅ Y')
     (w : f ≫ q.hom = p.hom ≫ f') : cokernel f ≅ cokernel f' where
   hom := cokernel.map f f' p.hom q.hom w.symm
@@ -467,7 +468,7 @@ theorem eq_zero_of_epi_kernel [Epi (kernel.ι f)] : f = 0 :=
 /-- The kernel of a zero morphism is isomorphic to the source. -/
 @[to_dual cokernelZeroIsoTarget
 /-- The cokernel of a zero morphism is isomorphic to the target. -/]
-def kernelZeroIsoSource : kernel (0 : X ⟶ Y) ≅ X :=
+noncomputable def kernelZeroIsoSource : kernel (0 : X ⟶ Y) ≅ X :=
   equalizer.isoSourceOfSelf 0
 
 @[to_dual (attr := simp) cokernelZeroIsoTarget_inv]
@@ -481,7 +482,8 @@ theorem kernelZeroIsoSource_inv :
 
 /-- If two morphisms are known to be equal, then their kernels are isomorphic. -/
 @[to_dual /-- If two morphisms are known to be equal, then their cokernels are isomorphic. -/]
-def kernelIsoOfEq {f g : X ⟶ Y} [HasKernel f] [HasKernel g] (h : f = g) : kernel f ≅ kernel g :=
+noncomputable def kernelIsoOfEq {f g : X ⟶ Y} [HasKernel f] [HasKernel g] (h : f = g) :
+    kernel f ≅ kernel g :=
   HasLimit.isoOfNatIso (by rw [h])
 
 @[to_dual (attr := simp)]
@@ -539,7 +541,7 @@ instance hasKernel_comp_mono {X Y Z : C} (f : X ⟶ Y) [HasKernel f] (g : Y ⟶ 
 /-- When `g` is a monomorphism, the kernel of `f ≫ g` is isomorphic to the kernel of `f`. -/
 @[to_dual (attr := simps) cokernelEpiComp
 /-- When `f` is an epimorphism, the cokernel of `f ≫ g` is isomorphic to the cokernel of `g`. -/]
-def kernelCompMono {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [HasKernel f] [Mono g] :
+noncomputable def kernelCompMono {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [HasKernel f] [Mono g] :
     kernel (f ≫ g) ≅ kernel f where
   hom :=
     kernel.lift _ (kernel.ι _)
@@ -563,7 +565,7 @@ instance hasKernel_iso_comp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso f] [H
 /-- When `f` is an isomorphism, the kernel of `f ≫ g` is isomorphic to the kernel of `g`. -/
 @[to_dual (attr := simps) cokernelCompIsIso
 /-- When `f` is an isomorphism, the cokernel of `g ≫ f` is isomorphic to the cokernel of `g`. -/]
-def kernelIsIsoComp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso f] [HasKernel g] :
+noncomputable def kernelIsIsoComp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIso f] [HasKernel g] :
     kernel (f ≫ g) ≅ kernel g where
   hom := kernel.lift _ (kernel.ι _ ≫ f) (by simp)
   inv := kernel.lift _ (kernel.ι _ ≫ inv f) (by simp)
@@ -587,7 +589,7 @@ open ZeroObject
 /-- The morphism from the zero object determines a cone on a kernel diagram -/
 @[to_dual (attr := simps! pt)
 /-- The morphism to the zero object determines a cocone on a cokernel diagram -/]
-def kernel.zeroKernelFork : KernelFork f :=
+noncomputable def kernel.zeroKernelFork : KernelFork f :=
   KernelFork.ofι (0 : 0 ⟶ X) zero_comp
 
 @[to_dual (attr := simp)]
@@ -595,7 +597,7 @@ lemma kernel.zeroKernelFork_ι : (kernel.zeroKernelFork f).ι = 0 := rfl
 
 /-- The map from the zero object is a kernel of a monomorphism -/
 @[to_dual /-- The morphism to the zero object is a cokernel of an epimorphism -/]
-def kernel.isLimitConeZeroCone [Mono f] : IsLimit (kernel.zeroKernelFork f) :=
+noncomputable def kernel.isLimitConeZeroCone [Mono f] : IsLimit (kernel.zeroKernelFork f) :=
   Fork.IsLimit.mk _ (fun _ => 0)
     (fun s => by
       rw [zero_comp]
@@ -605,7 +607,7 @@ def kernel.isLimitConeZeroCone [Mono f] : IsLimit (kernel.zeroKernelFork f) :=
 
 /-- The kernel of a monomorphism is isomorphic to the zero object -/
 @[to_dual /-- The cokernel of an epimorphism is isomorphic to the zero object -/]
-def kernel.ofMono [HasKernel f] [Mono f] : kernel f ≅ 0 :=
+noncomputable def kernel.ofMono [HasKernel f] [Mono f] : kernel f ≅ 0 :=
   Functor.mapIso (Cone.forget _) <|
     IsLimit.uniqueUpToIso (limit.isLimit (parallelPair f 0)) (kernel.isLimitConeZeroCone f)
 
@@ -617,7 +619,7 @@ theorem kernel.ι_of_mono [HasKernel f] [Mono f] : kernel.ι f = 0 :=
 /-- If `g ≫ f = 0` implies `g = 0` for all `g`, then `0 : 0 ⟶ X` is a kernel of `f`. -/
 @[to_dual
 /-- If `f ≫ g = 0` implies `g = 0` for all `g`, then `0 : X ⟶ 0` is a cokernel of `g`. -/]
-def zeroKernelOfCancelZero {X Y : C} (f : X ⟶ Y)
+noncomputable def zeroKernelOfCancelZero {X Y : C} (f : X ⟶ Y)
     (hf : ∀ (Z : C) (g : Z ⟶ X) (_ : g ≫ f = 0), g = 0) :
     IsLimit (KernelFork.ofι (0 : 0 ⟶ X) (show 0 ≫ f = 0 by simp)) :=
   Fork.IsLimit.mk _ (fun _ => 0) (fun s => by rw [hf _ _ (KernelFork.condition s), zero_comp])
@@ -647,7 +649,8 @@ def IsKernel.ofCompIso {Z : C} (l : X ⟶ Z) (i : Z ≅ Y) (h : l ≫ i.hom = f)
       simpa using h
 
 /-- If `i` is an isomorphism such that `l ≫ i.hom = f`, the kernel of `f` is a kernel of `l`. -/
-def kernel.ofCompIso [HasKernel f] {Z : C} (l : X ⟶ Z) (i : Z ≅ Y) (h : l ≫ i.hom = f) :
+noncomputable def kernel.ofCompIso [HasKernel f] {Z : C} (l : X ⟶ Z) (i : Z ≅ Y)
+    (h : l ≫ i.hom = f) :
     IsLimit
       (KernelFork.ofι (kernel.ι f) <| show kernel.ι f ≫ l = 0 by simp [← i.comp_inv_eq.2 h.symm]) :=
   IsKernel.ofCompIso f l i h <| limit.isLimit _
@@ -663,7 +666,7 @@ def IsKernel.isoKernel {Z : C} (l : Z ⟶ X) {s : KernelFork f} (hs : IsLimit s)
       · dsimp; rw [← h]; simp
 
 /-- If `i` is an isomorphism such that `i.hom ≫ kernel.ι f = l`, then `l` is a kernel of `f`. -/
-def kernel.isoKernel [HasKernel f] {Z : C} (l : Z ⟶ X) (i : Z ≅ kernel f)
+noncomputable def kernel.isoKernel [HasKernel f] {Z : C} (l : Z ⟶ X) (i : Z ≅ kernel f)
     (h : i.hom ≫ kernel.ι f = l) :
     IsLimit (@KernelFork.ofι _ _ _ _ _ f _ l <| by simp [← h]) :=
   IsKernel.isoKernel f l (limit.isLimit _) i h
@@ -723,7 +726,8 @@ The cokernel of the image inclusion of a morphism `f` is isomorphic to the coker
 This holds in any category with equalizers.)
 -/
 @[simps]
-def cokernelImageι {X Y : C} (f : X ⟶ Y) [HasImage f] [HasCokernel (image.ι f)] [HasCokernel f]
+noncomputable def cokernelImageι {X Y : C} (f : X ⟶ Y) [HasImage f] [HasCokernel (image.ι f)]
+    [HasCokernel f]
     [Epi (factorThruImage f)] : cokernel (image.ι f) ≅ cokernel f where
   hom :=
     cokernel.desc _ (cokernel.π f)
@@ -748,7 +752,7 @@ section
 variable (f : X ⟶ Y) [HasKernel f] [HasImage f] [HasKernel (factorThruImage f)]
 
 /-- The kernel of the morphism `X ⟶ image f` is just the kernel of `f`. -/
-def kernelFactorThruImage : kernel (factorThruImage f) ≅ kernel f :=
+noncomputable def kernelFactorThruImage : kernel (factorThruImage f) ≅ kernel f :=
   (kernelCompMono (factorThruImage f) (image.ι f)).symm ≪≫ (kernelIsoOfEq (by simp))
 
 @[reassoc (attr := simp)]
@@ -778,7 +782,7 @@ instance kernel.of_cokernel_of_epi [HasCokernel f] [HasKernel (cokernel.π f)] [
   equalizer.ι_of_eq <| cokernel.π_of_epi f
 
 /-- If `f ≫ g = 0` implies `g = 0` for all `g`, then `0 : Y ⟶ 0` is a cokernel of `f`. -/
-def zeroCokernelOfZeroCancel {X Y : C} (f : X ⟶ Y)
+noncomputable def zeroCokernelOfZeroCancel {X Y : C} (f : X ⟶ Y)
     (hf : ∀ (Z : C) (g : Y ⟶ Z) (_ : f ≫ g = 0), g = 0) :
     IsColimit (CokernelCofork.ofπ (0 : Y ⟶ 0) (show f ≫ 0 = 0 by simp)) :=
   Cofork.IsColimit.mk _ (fun _ => 0)
@@ -802,7 +806,8 @@ def IsCokernel.ofIsoComp {Z : C} (l : Z ⟶ Y) (i : X ≅ Z) (h : i.hom ≫ l = 
 
 /-- If `i` is an isomorphism such that `i.hom ≫ l = f`, then the cokernel of `f` is a cokernel of
 `l`. -/
-def cokernel.ofIsoComp [HasCokernel f] {Z : C} (l : Z ⟶ Y) (i : X ≅ Z) (h : i.hom ≫ l = f) :
+noncomputable def cokernel.ofIsoComp [HasCokernel f] {Z : C} (l : Z ⟶ Y) (i : X ≅ Z)
+    (h : i.hom ≫ l = f) :
     IsColimit
       (CokernelCofork.ofπ (cokernel.π f) <|
         show l ≫ cokernel.π f = 0 by simp [i.eq_inv_comp.2 h]) :=
@@ -829,7 +834,7 @@ def IsCokernel.ofIso {X' Y' : C} {f' : X' ⟶ Y'} {s : CokernelCofork f} (hs : I
     Cocone.ext e (by rintro (_ | _) <;> simp [α, ← H'])
 
 /-- If `i` is an isomorphism such that `cokernel.π f ≫ i.hom = l`, then `l` is a cokernel of `f`. -/
-def cokernel.cokernelIso [HasCokernel f] {Z : C} (l : Y ⟶ Z) (i : cokernel f ≅ Z)
+noncomputable def cokernel.cokernelIso [HasCokernel f] {Z : C} (l : Y ⟶ Z) (i : cokernel f ≅ Z)
     (h : cokernel.π f ≫ i.hom = l) :
     IsColimit (@CokernelCofork.ofπ _ _ _ _ _ f _ l <| by simp [← h]) :=
   IsCokernel.cokernelIso f l (colimit.isColimit _) i h
@@ -846,7 +851,8 @@ This is an isomorphism iff `G` preserves the kernel of `f`; see
 `Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.lean`
 -/
 @[to_dual /-- The comparison morphism for the cokernel of `f`. -/]
-def kernelComparison [HasKernel f] [HasKernel (G.map f)] : G.obj (kernel f) ⟶ kernel (G.map f) :=
+noncomputable def kernelComparison [HasKernel f] [HasKernel (G.map f)] :
+    G.obj (kernel f) ⟶ kernel (G.map f) :=
   kernel.lift _ (G.map (kernel.ι f))
     (by simp [← G.map_comp])
 
@@ -907,7 +913,7 @@ noncomputable def ker : Arrow C ⥤ C where
 
 /-- The kernel inclusion is natural. -/
 @[to_dual (attr := simps) /-- The cokernel projection is natural. -/]
-def ker.ι : ker (C := C) ⟶ Arrow.leftFunc where app f := kernel.ι _
+noncomputable def ker.ι : ker (C := C) ⟶ Arrow.leftFunc where app f := kernel.ι _
 
 @[to_dual (attr := reassoc (attr := simp))]
 lemma ker.condition : ι C ≫ Arrow.leftToRight = 0 := by cat_disch

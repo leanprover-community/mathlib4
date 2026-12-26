@@ -22,8 +22,6 @@ elsewhere, and show that for `p ≠ ∞` every element of `lp E p` is the sum of
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal Function
 
 variable {𝕜 : Type*} {α : Type*} {E : α → Type*} {p : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]

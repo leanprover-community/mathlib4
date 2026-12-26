@@ -34,8 +34,6 @@ Generalize the construction of the Dedekind zeta function.
 
 variable (K : Type*) [Field K] [NumberField K]
 
-noncomputable section
-
 open Filter Ideal NumberField.InfinitePlace NumberField.Units nonZeroDivisors
 
 open scoped Topology
@@ -51,14 +49,14 @@ coefficient is the number of integral ideals of norm `n`. Its half-plane of conv
 
 TODO: Replace this definition with the meromorphic continuation of the Dedekind zeta function.
 -/
-def dedekindZeta (s : ℂ) :=
+noncomputable def dedekindZeta (s : ℂ) :=
   LSeries (fun n ↦ Nat.card {I : Ideal (𝓞 K) // absNorm I = n}) s
 
 /--
 The value of the residue at `s = 1` of the Dedekind zeta function, see
 `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`.
 -/
-def dedekindZetaResidue : ℝ :=
+noncomputable def dedekindZetaResidue : ℝ :=
   (2 ^ nrRealPlaces K * (2 * π) ^ nrComplexPlaces K * regulator K * classNumber K) /
     (torsionOrder K * Real.sqrt |discr K|)
 

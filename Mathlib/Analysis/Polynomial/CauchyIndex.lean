@@ -64,7 +64,7 @@ isomorphic to `ℝ`. These lemmas should generalise to real closed fields.
 open Polynomial Set SignType
 open scoped RatFunc
 
-public noncomputable section
+public section
 
 namespace RatFunc
 
@@ -74,7 +74,7 @@ variable {K : Type*} [Field K] [LinearOrder K]
 
 /-- The jump of the rational function `f` at `x`: `1` if it goes from `-∞` to `+∞`, `-1` if it
 goes from `+∞` to `-∞`, and `0` otherwise (in particular when `f` has no pole at `x`). -/
-def jump (f : K⟮X⟯) (x : K) : ℤ :=
+noncomputable def jump (f : K⟮X⟯) (x : K) : ℤ :=
   if Odd (f.denom.rootMultiplicity x) then signRight x (f.num * f.denom) else 0
 
 /-- There is no jump at a point that is not a pole. -/
@@ -248,7 +248,7 @@ theorem jump_add_jump_inv [IsStrictOrderedRing K] (f : K⟮X⟯) :
 
 /-- The Cauchy index of the rational function `f` on the open interval `(a, b)`: the sum of the
 jumps of `f` at its poles in `(a, b)`. The roots of `f.denom` are exactly the poles of `f`. -/
-def cauchyIndex (f : K⟮X⟯) (a b : K) : ℤ :=
+noncomputable def cauchyIndex (f : K⟮X⟯) (a b : K) : ℤ :=
   ∑ x ∈ f.denom.roots.toFinset with x ∈ Ioo a b, f.jump x
 
 /-- The Cauchy index can be computed as a sum over the roots of any nonzero multiple of the

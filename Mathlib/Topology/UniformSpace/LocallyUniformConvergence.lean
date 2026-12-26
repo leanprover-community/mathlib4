@@ -37,8 +37,6 @@ Uniform limit, uniform convergence, tends uniformly to
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set
 
 open scoped Topology Uniformity

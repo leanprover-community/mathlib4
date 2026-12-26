@@ -43,8 +43,6 @@ function field, ring of integers
 
 @[expose] public section
 
-noncomputable section
-
 open scoped nonZeroDivisors Polynomial WithZero RatFunc
 
 variable (F K : Type*) [Field F] [Field K]
@@ -92,7 +90,7 @@ The function field analogue of `NumberField.ringOfIntegers`:
 We don't actually assume `K` is a function field over `F` in the definition,
 only when proving its properties.
 -/
-def ringOfIntegers [Algebra F[X] K] :=
+noncomputable def ringOfIntegers [Algebra F[X] K] :=
   integralClosure F[X] K
 
 namespace ringOfIntegers

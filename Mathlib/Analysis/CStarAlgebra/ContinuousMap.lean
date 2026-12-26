@@ -18,19 +18,18 @@ earlier files.
 public section
 
 variable {X A : Type*}
-noncomputable section
 
 namespace BoundedContinuousFunction
 
 variable [TopologicalSpace X]
 
-instance [NonUnitalCStarAlgebra A] : NonUnitalCStarAlgebra (X →ᵇ A) where
+noncomputable instance [NonUnitalCStarAlgebra A] : NonUnitalCStarAlgebra (X →ᵇ A) where
 
-instance [NonUnitalCommCStarAlgebra A] : NonUnitalCommCStarAlgebra (X →ᵇ A) where
+noncomputable instance [NonUnitalCommCStarAlgebra A] : NonUnitalCommCStarAlgebra (X →ᵇ A) where
 
-instance [CStarAlgebra A] : CStarAlgebra (X →ᵇ A) where
+noncomputable instance [CStarAlgebra A] : CStarAlgebra (X →ᵇ A) where
 
-instance [CommCStarAlgebra A] : CommCStarAlgebra (X →ᵇ A) where
+noncomputable instance [CommCStarAlgebra A] : CommCStarAlgebra (X →ᵇ A) where
 
 end BoundedContinuousFunction
 
@@ -38,13 +37,13 @@ namespace ContinuousMap
 
 variable [TopologicalSpace X] [CompactSpace X]
 
-instance [NonUnitalCStarAlgebra A] : NonUnitalCStarAlgebra C(X, A) where
+noncomputable instance [NonUnitalCStarAlgebra A] : NonUnitalCStarAlgebra C(X, A) where
 
-instance [NonUnitalCommCStarAlgebra A] : NonUnitalCommCStarAlgebra C(X, A) where
+noncomputable instance [NonUnitalCommCStarAlgebra A] : NonUnitalCommCStarAlgebra C(X, A) where
 
-instance [CStarAlgebra A] : CStarAlgebra C(X, A) where
+noncomputable instance [CStarAlgebra A] : CStarAlgebra C(X, A) where
 
-instance [CommCStarAlgebra A] : CommCStarAlgebra C(X, A) where
+noncomputable instance [CommCStarAlgebra A] : CommCStarAlgebra C(X, A) where
 
 end ContinuousMap
 
@@ -52,9 +51,10 @@ namespace ZeroAtInftyContinuousMap
 
 open scoped ZeroAtInfty
 
-instance [TopologicalSpace X] [NonUnitalCStarAlgebra A] : NonUnitalCStarAlgebra C₀(X, A) where
+noncomputable instance [TopologicalSpace X] [NonUnitalCStarAlgebra A] :
+    NonUnitalCStarAlgebra C₀(X, A) where
 
-instance [TopologicalSpace X] [NonUnitalCommCStarAlgebra A] :
+noncomputable instance [TopologicalSpace X] [NonUnitalCommCStarAlgebra A] :
     NonUnitalCommCStarAlgebra C₀(X, A) where
 
 end ZeroAtInftyContinuousMap

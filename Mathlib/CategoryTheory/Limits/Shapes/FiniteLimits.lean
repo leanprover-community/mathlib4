@@ -21,8 +21,6 @@ public section
 
 universe w' w v' u' v u
 
-noncomputable section
-
 open CategoryTheory
 
 namespace CategoryTheory.Limits
@@ -105,7 +103,7 @@ instance fintypeWalkingParallelPair : Fintype WalkingParallelPair where
   elems := [WalkingParallelPair.zero, WalkingParallelPair.one].toFinset
   complete x := by cases x <;> simp
 
-instance instFintypeWalkingParallelPairHom (j j' : WalkingParallelPair) :
+noncomputable instance instFintypeWalkingParallelPairHom (j j' : WalkingParallelPair) :
     Fintype (WalkingParallelPairHom j j') where
   elems :=
     WalkingParallelPair.recOn j
@@ -115,7 +113,7 @@ instance instFintypeWalkingParallelPairHom (j j' : WalkingParallelPair) :
   complete := by rintro (_ | _ | (_ | _)) <;> simp
 end
 
-instance : FinCategory WalkingParallelPair where
+noncomputable instance : FinCategory WalkingParallelPair where
   fintypeObj := fintypeWalkingParallelPair
   fintypeHom := instFintypeWalkingParallelPairHom
 
@@ -139,7 +137,7 @@ instance fintypeObj [Fintype J] : Fintype (WidePullbackShape J) :=
   inferInstanceAs <| Fintype (Option _)
 
 @[to_dual (reorder := j j')]
-instance fintypeHom (j j' : WidePullbackShape J) : Fintype (j ⟶ j') where
+noncomputable instance fintypeHom (j j' : WidePullbackShape J) : Fintype (j ⟶ j') where
   elems := by
     obtain - | j' := j'
     · obtain - | j := j
@@ -157,7 +155,7 @@ instance fintypeHom (j j' : WidePullbackShape J) : Fintype (j ⟶ j') where
 end WidePullbackShape
 
 @[to_dual]
-instance finCategoryWidePullback [Fintype J] : FinCategory (WidePullbackShape J) where
+noncomputable instance finCategoryWidePullback [Fintype J] : FinCategory (WidePullbackShape J) where
   fintypeHom := WidePullbackShape.fintypeHom
 
 -- We can't just made this an `abbrev`

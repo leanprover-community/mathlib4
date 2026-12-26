@@ -58,7 +58,7 @@ instance should be obtained at the beginning of the proof, using the term
 * {cite "hovey-2001"}[Mark Hovey, _Model category structures on chain complexes of sheaves_]
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 assert_not_exists TwoSidedIdeal
 
@@ -78,7 +78,7 @@ abbrev HasDerivedCategory := MorphismProperty.HasLocalization.{w}
 with respect to quasi-isomorphisms. This should be used only while proving statements
 which do not involve the derived category. -/
 @[instance_reducible]
-def HasDerivedCategory.standard : HasDerivedCategory.{max u v} C :=
+noncomputable def HasDerivedCategory.standard : HasDerivedCategory.{max u v} C :=
   MorphismProperty.HasLocalization.standard _
 
 variable [HasDerivedCategory.{w} C]
@@ -136,7 +136,7 @@ instance : Qh.IsLocalization (HomotopyCategory.subcategoryAcyclic C).trW := by
   rw [← HomotopyCategory.quasiIso_eq_trW_subcategoryAcyclic]
   infer_instance
 
-instance : Preadditive (DerivedCategory C) :=
+noncomputable instance : Preadditive (DerivedCategory C) :=
   Localization.preadditive Qh (HomotopyCategory.subcategoryAcyclic C).trW
 
 instance : (Qh (C := C)).Additive :=
@@ -148,13 +148,13 @@ instance : (Q (C := C)).Additive :=
 instance : HasZeroObject (DerivedCategory C) :=
   Q.hasZeroObject_of_additive
 
-instance : HasShift (DerivedCategory C) ℤ :=
+noncomputable instance : HasShift (DerivedCategory C) ℤ :=
   HasShift.localized Qh (HomotopyCategory.subcategoryAcyclic C).trW ℤ
 
-instance : (Qh (C := C)).CommShift ℤ :=
+noncomputable instance : (Qh (C := C)).CommShift ℤ :=
   Functor.CommShift.localized Qh (HomotopyCategory.subcategoryAcyclic C).trW ℤ
 
-instance : (Q (C := C)).CommShift ℤ :=
+noncomputable instance : (Q (C := C)).CommShift ℤ :=
   Functor.CommShift.ofIso (quotientCompQhIso C) ℤ
 
 instance : NatTrans.CommShift (quotientCompQhIso C).hom ℤ :=
@@ -165,7 +165,7 @@ instance (n : ℤ) : (shiftFunctor (DerivedCategory C) n).Additive := by
     Qh (HomotopyCategory.subcategoryAcyclic C).trW]
   exact Functor.additive_of_iso (Qh.commShiftIso n)
 
-instance : Pretriangulated (DerivedCategory C) :=
+noncomputable instance : Pretriangulated (DerivedCategory C) :=
   Triangulated.Localization.pretriangulated
     Qh (HomotopyCategory.subcategoryAcyclic C).trW
 
@@ -234,12 +234,12 @@ variable (C)
 /-- The single functors `C ⥤ DerivedCategory C` for all `n : ℤ` along with
 their compatibilities with shifts. -/
 @[implicit_reducible]
-def singleFunctors : SingleFunctors C (DerivedCategory C) ℤ :=
+noncomputable def singleFunctors : SingleFunctors C (DerivedCategory C) ℤ :=
   (CochainComplex.singleFunctors C).postcomp Q
 
 /-- The single functor `C ⥤ DerivedCategory C` which sends `X : C` to the
 single cochain complex with `X` sitting in degree `n : ℤ`. -/
-abbrev singleFunctor (n : ℤ) := (singleFunctors C).functor n
+noncomputable abbrev singleFunctor (n : ℤ) := (singleFunctors C).functor n
 
 instance (n : ℤ) : (singleFunctor C n).Additive := by
   dsimp [singleFunctor, singleFunctors]
@@ -256,7 +256,7 @@ lemma Q_map_single_map (n : ℤ) {X Y : C} (f : X ⟶ Y) :
 /-- The isomorphism
 `DerivedCategory.singleFunctors C ≅ (HomotopyCategory.singleFunctors C).postcomp Qh` given
 by the definition of `DerivedCategory.singleFunctors`. -/
-def singleFunctorsPostcompQhIso :
+noncomputable def singleFunctorsPostcompQhIso :
     singleFunctors C ≅ (HomotopyCategory.singleFunctors C).postcomp Qh :=
   SingleFunctors.postcompIsoOfIso _ (quotientCompQhIso C).symm ≪≫
     (SingleFunctors.postcompPostcompIso _ _ _).symm
@@ -264,17 +264,17 @@ def singleFunctorsPostcompQhIso :
 /-- The isomorphism
 `DerivedCategory.singleFunctors C ≅ (CochainComplex.singleFunctors C).postcomp Q`. -/
 @[simps! hom_hom inv_hom]
-def singleFunctorsPostcompQIso :
+noncomputable def singleFunctorsPostcompQIso :
     singleFunctors C ≅ (CochainComplex.singleFunctors C).postcomp Q :=
   Iso.refl _
 
 /-- The isomorphism `singleFunctor C n ≅ CochainComplex.singleFunctor C n ⋙ Q`. -/
 @[simps! -isSimp]
-def singleFunctorIsoCompQ (n : ℤ) :
+noncomputable def singleFunctorIsoCompQ (n : ℤ) :
     singleFunctor C n ≅ CochainComplex.singleFunctor C n ⋙ Q := Iso.refl _
 
 /-- The isomorphism `singleFunctor C n ≅ HomotopyCategory.singleFunctor C n ⋙ Qh`. -/
-def singleFunctorIsoCompQh (n : ℤ) :
+noncomputable def singleFunctorIsoCompQh (n : ℤ) :
     singleFunctor C n ≅ HomotopyCategory.singleFunctor C n ⋙ Qh :=
   (SingleFunctors.evaluation _ _ n).mapIso (singleFunctorsPostcompQhIso C)
 

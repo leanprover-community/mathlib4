@@ -28,8 +28,6 @@ open Filter Topology
 
 open scoped Uniformity
 
-noncomputable section
-
 universe u v
 
 variable {α : Type u} {β : Type v} [PseudoMetricSpace α]
@@ -38,7 +36,7 @@ namespace UniformSpace.Completion
 
 /-- The distance on the completion is obtained by extending the distance on the original space,
 by uniform continuity. -/
-instance : Dist (Completion α) :=
+noncomputable instance : Dist (Completion α) :=
   ⟨Completion.extension₂ dist⟩
 
 /-- The new distance is uniformly continuous. -/
@@ -147,7 +145,7 @@ protected theorem uniformity_dist : 𝓤 (Completion α) = ⨅ ε > 0, 𝓟 { p 
   simpa [iInf_subtype] using @Completion.uniformity_dist' α _
 
 /-- Metric space structure on the completion of a `PseudoMetric` space. -/
-instance instMetricSpace : MetricSpace (Completion α) :=
+noncomputable instance instMetricSpace : MetricSpace (Completion α) :=
   @MetricSpace.ofT0PseudoMetricSpace _
     { dist_self := Completion.dist_self
       dist_comm := Completion.dist_comm
@@ -210,7 +208,8 @@ variable [Ring α] [IsTopologicalRing α] [IsUniformAddGroup α] [Ring β]
 
 /-- The extension of an isometry to the completion of the domain. -/
 @[deprecated Completion.extensionHom +typeChanged (since := "2026-08-11")]
-def Isometry.extensionHom [CompleteSpace β] [T0Space β] {f : α →+* β} (h : Isometry f) :
+noncomputable def Isometry.extensionHom [CompleteSpace β] [T0Space β] {f : α →+* β}
+    (h : Isometry f) :
     Completion α →+* β := Completion.extensionHom f h.continuous
 
 @[deprecated Completion.extensionHom_coe +typeChanged (since := "2026-08-11")]
@@ -219,7 +218,8 @@ theorem Isometry.extensionHom_coe [CompleteSpace β] [T0Space β] {f : α →+* 
 
 /-- The lift of an isometry to completions. -/
 @[deprecated Completion.mapRingHom +typeChanged (since := "2026-08-11")]
-def Isometry.mapRingHom {f : α →+* β} (h : Isometry f) : Completion α →+* Completion β :=
+noncomputable def Isometry.mapRingHom {f : α →+* β} (h : Isometry f) :
+    Completion α →+* Completion β :=
   Completion.mapRingHom f h.continuous
 
 @[deprecated Completion.mapRingHom_coe +typeChanged (since := "2026-08-11")]

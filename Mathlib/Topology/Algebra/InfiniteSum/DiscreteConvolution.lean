@@ -70,7 +70,7 @@ Precedence design: `f:68` and `g:67` gives right associativity (`f ⋆ g ⋆ h` 
 
 open scoped BigOperators
 
-noncomputable section
+section
 
 namespace DiscreteConvolution
 
@@ -107,7 +107,7 @@ sum of `L (f a) (g b)` over all pairs `(a, b)` with `a * b = x`. -/
 @[to_additive (dont_translate := S E E' F) addConvolution
   /-- Additive convolution: the value at `x` is the sum of `L (f a) (g b)` over all pairs
   `(a, b)` with `a + b = x`. -/]
-def convolution (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') : M → F :=
+noncomputable def convolution (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (g : M → E') : M → F :=
   fun x => ∑' ab : mulFiber x, L (f ab.val.1) (g ab.val.2)
 
 /-- Notation for discrete convolution with explicit bilinear map:
@@ -304,7 +304,7 @@ variable [Monoid M] [TopologicalSpace R]
 /-- The discrete convolution of two functions using multiplication to combine their values. -/
 @[to_additive (dont_translate := R) addRingConvolution
   /-- The additive-index convolution using multiplication to combine values. -/]
-def ringConvolution (f g : M → R) : M → R :=
+noncomputable def ringConvolution (f g : M → R) : M → R :=
   convolution (.mul ℕ R) f g
 
 /-- Notation for convolution using multiplication to combine values. -/

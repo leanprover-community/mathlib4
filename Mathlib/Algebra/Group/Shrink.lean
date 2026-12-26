@@ -12,18 +12,18 @@ public import Mathlib.Logic.Small.Defs
 # Transfer group structures from `α` to `Shrink α`
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe v
 variable {M α : Type*} [Small.{v} α]
 
 namespace Shrink
 
-@[to_additive] instance [One α] : One (Shrink.{v} α) := (equivShrink α).symm.one
-@[to_additive] instance [Mul α] : Mul (Shrink.{v} α) := (equivShrink α).symm.mul
-@[to_additive] instance [Div α] : Div (Shrink.{v} α) := (equivShrink α).symm.div
-@[to_additive] instance [Inv α] : Inv (Shrink.{v} α) := (equivShrink α).symm.Inv
-@[to_additive] instance [Pow α M] : Pow (Shrink.{v} α) M := (equivShrink α).symm.pow M
+@[to_additive] noncomputable instance [One α] : One (Shrink.{v} α) := (equivShrink α).symm.one
+@[to_additive] noncomputable instance [Mul α] : Mul (Shrink.{v} α) := (equivShrink α).symm.mul
+@[to_additive] noncomputable instance [Div α] : Div (Shrink.{v} α) := (equivShrink α).symm.div
+@[to_additive] noncomputable instance [Inv α] : Inv (Shrink.{v} α) := (equivShrink α).symm.Inv
+@[to_additive] noncomputable instance [Pow α M] : Pow (Shrink.{v} α) M := (equivShrink α).symm.pow M
 
 end Shrink
 
@@ -73,13 +73,14 @@ namespace Shrink
 
 /-- Shrink `α` to a smaller universe preserves multiplication. -/
 @[to_additive (attr := simps!) /-- Shrink `α` to a smaller universe preserves addition. -/]
-def mulEquiv [Mul α] : Shrink.{v} α ≃* α := (equivShrink α).symm.mulEquiv
+noncomputable def mulEquiv [Mul α] : Shrink.{v} α ≃* α := (equivShrink α).symm.mulEquiv
 
 @[to_additive]
-instance [Semigroup α] : Semigroup (Shrink.{v} α) := fast_instance% (equivShrink α).symm.semigroup
+noncomputable instance [Semigroup α] : Semigroup (Shrink.{v} α) :=
+  fast_instance% (equivShrink α).symm.semigroup
 
 @[to_additive]
-instance [CommSemigroup α] : CommSemigroup (Shrink.{v} α) :=
+noncomputable instance [CommSemigroup α] : CommSemigroup (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.commSemigroup
 
 @[to_additive]
@@ -94,27 +95,27 @@ instance [Mul α] [IsRightCancelMul α] : IsRightCancelMul (Shrink.{v} α) :=
 instance [Mul α] [IsCancelMul α] : IsCancelMul (Shrink.{v} α) := (equivShrink α).symm.isCancelMul
 
 @[to_additive]
-instance [MulOneClass α] : MulOneClass (Shrink.{v} α) :=
+noncomputable instance [MulOneClass α] : MulOneClass (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.mulOneClass
 
 @[to_additive]
-instance [Monoid α] : Monoid (Shrink.{v} α) :=
+noncomputable instance [Monoid α] : Monoid (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.monoid
 
 @[to_additive]
-instance [CommMonoid α] : CommMonoid (Shrink.{v} α) :=
+noncomputable instance [CommMonoid α] : CommMonoid (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.commMonoid
 
 @[to_additive]
-instance [Group α] : Group (Shrink.{v} α) :=
+noncomputable instance [Group α] : Group (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.group
 
 @[to_additive]
-instance [CommGroup α] : CommGroup (Shrink.{v} α) :=
+noncomputable instance [CommGroup α] : CommGroup (Shrink.{v} α) :=
   fast_instance% (equivShrink α).symm.commGroup
 
 @[to_additive]
-instance [Monoid M] [MulAction M α] : MulAction M (Shrink.{v} α) :=
+noncomputable instance [Monoid M] [MulAction M α] : MulAction M (Shrink.{v} α) :=
   (equivShrink α).symm.mulAction M
 
 end Shrink

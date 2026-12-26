@@ -39,7 +39,7 @@ is a monadic algebra. This eliminates the need for explicit extensionality axiom
 universe issues with indexed families.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe u v w u₁ u₂
 
@@ -136,7 +136,7 @@ variable [IsStrictOrderedRing R]
 
 /-- The point mass distribution concentrated at `x`. -/
 @[simps weights]
-def single (x : X) : StdSimplex R X where
+noncomputable def single (x : X) : StdSimplex R X where
   weights := .single x 1
   nonneg := by simp
   total := by simp
@@ -164,7 +164,7 @@ lemma weights_apply_le_one
   · rw [← s.total]
     exact Finset.single_le_sum (by simp) (by simpa)
 
-instance [Inhabited X] : Inhabited (StdSimplex R X) where
+noncomputable instance [Inhabited X] : Inhabited (StdSimplex R X) where
   default := .single default
 
 instance [Nonempty X] : Nonempty (StdSimplex R X) :=
@@ -174,12 +174,13 @@ instance [Nontrivial X] : Nontrivial (StdSimplex R X) := by
   obtain ⟨x, y, h⟩ := exists_pair_ne X
   exact ⟨.single x, .single y, single_injective.ne h⟩
 
-instance [Unique X] : Unique (StdSimplex R X) where
+noncomputable instance [Unique X] : Unique (StdSimplex R X) where
   uniq := by subsingleton
 
 /-- A probability distribution with weight `s` on `x` and weight `t` on `y`. -/
 @[simps weights]
-def duple (x y : X) {s t : R} (hs : 0 ≤ s) (ht : 0 ≤ t) (h : s + t = 1) : StdSimplex R X where
+noncomputable def duple (x y : X) {s t : R} (hs : 0 ≤ s) (ht : 0 ≤ t) (h : s + t = 1) :
+    StdSimplex R X where
   weights := .single x s + .single y t
   nonneg := add_nonneg (by simpa) (by simpa)
   total := by classical simpa [sum_add_index]
@@ -189,7 +190,8 @@ Map a function over the support of a standard simplex.
 For each n : Y, the weight is the sum of weights of all m : X with g m = n.
 -/
 @[simps weights]
-def map {X : Type v} {Y : Type w} (g : X → Y) (f : StdSimplex R X) : StdSimplex R Y where
+noncomputable def map {X : Type v} {Y : Type w} (g : X → Y) (f : StdSimplex R X) :
+    StdSimplex R Y where
   weights := f.weights.mapDomain g
   nonneg := f.weights.mapDomain_nonneg f.nonneg
   total := by simp [sum_mapDomain_index]
@@ -273,7 +275,7 @@ variable {R' : Type*} [Ring R'] [PartialOrder R'] [IsStrictOrderedRing R']
 /-- The bijection between the one dimensional standard simplex
 and the interval `[0, 1]`. -/
 @[simps -isSimp]
-def equivIcc : StdSimplex R' (Fin 2) ≃ Set.Icc (0 : R') 1 where
+noncomputable def equivIcc : StdSimplex R' (Fin 2) ≃ Set.Icc (0 : R') 1 where
   toFun s := ⟨s.weights 1, by simp⟩
   invFun t := duple (s := 1 - t) (t := t) 0 1 (by grind) (by grind) (by simp)
   left_inv s := by
@@ -308,7 +310,7 @@ Given a distribution over distributions, flattens it to a single distribution.
 Use `ConvexSpace.sConvexComb` instead.
 -/
 @[simps weights]
-def join (f : StdSimplex R (StdSimplex R X)) : StdSimplex R X where
+noncomputable def join (f : StdSimplex R (StdSimplex R X)) : StdSimplex R X where
   weights := f.weights.sum (fun d r => r • d.weights)
   nonneg := f.weights.sum_nonneg fun d _ ↦ smul_nonneg (f.nonneg d) d.nonneg
   total := by simp [sum_sum_index, sum_smul_index, ← mul_sum]
@@ -340,7 +342,8 @@ private lemma restrict_ne_zero_aux {w : StdSimplex K X} {p : X → Prop} [Decida
 
 /-- Project an element of the standard simplex to a lower-dimensional standard simplex,
 assuming at least one non-zero weight subsists. -/
-def restrict (w : StdSimplex K X) (s : Set X) (hs : ∃ x ∈ s, w.weights x ≠ 0) : StdSimplex K X where
+noncomputable def restrict (w : StdSimplex K X) (s : Set X) (hs : ∃ x ∈ s, w.weights x ≠ 0) :
+    StdSimplex K X where
   weights := open scoped Classical in
     ((w.weights.filter (· ∈ s)).sum fun x k ↦ k)⁻¹ • w.weights.filter (· ∈ s)
   nonneg := by
@@ -408,10 +411,11 @@ export ConvexSpace (sConvexComb sConvexComb_single)
 attribute [simp] sConvexComb_single
 
 /-- Take a convex combination with the given weight distribution of an indexed family of points. -/
-def iConvexComb (s : StdSimplex R I) (f : I → X) : X := sConvexComb (s.map f)
+noncomputable def iConvexComb (s : StdSimplex R I) (f : I → X) : X := sConvexComb (s.map f)
 
 /-- Take a convex combination of two points. -/
-def convexCombPair (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) (x y : X) : X :=
+noncomputable def convexCombPair (s t : R) (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) (x y : X) :
+    X :=
   sConvexComb (.duple x y hs ht hst)
 
 namespace StdSimplex
@@ -420,7 +424,7 @@ namespace StdSimplex
 export ConvexSpace (sConvexComb)
 export Convexity (iConvexComb)
 
-instance : ConvexSpace R (StdSimplex R I) where
+noncomputable instance : ConvexSpace R (StdSimplex R I) where
   sConvexComb σ := σ.join
   assoc f := by exact (join_join f).symm
   sConvexComb_single := by exact join_single

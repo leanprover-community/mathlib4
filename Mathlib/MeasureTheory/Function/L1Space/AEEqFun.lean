@@ -28,8 +28,6 @@ function space, l1
 
 @[expose] public section
 
-noncomputable section
-
 open ENNReal Filter MeasureTheory Set
 
 variable {α β ε ε' : Type*} {m : MeasurableSpace α} {μ : Measure α}

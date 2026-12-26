@@ -37,8 +37,6 @@ Hahn decomposition theorem
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal MeasureTheory
 
 variable {α β : Type*} [MeasurableSpace α]
@@ -102,7 +100,7 @@ private theorem existsNatOneDivLTMeasure_of_not_negative (hi : ¬s ≤[i] 0) :
 open scoped Classical in
 /-- Given the set `i`, if `i` is not negative, `findExistsOneDivLT s i` is the
 least natural number `n` such that `ExistsOneDivLT s i n`, otherwise, it returns 0. -/
-private def findExistsOneDivLT (s : SignedMeasure α) (i : Set α) : ℕ :=
+private noncomputable def findExistsOneDivLT (s : SignedMeasure α) (i : Set α) : ℕ :=
   if hi : ¬s ≤[i] 0 then Nat.find (existsNatOneDivLTMeasure_of_not_negative hi) else 0
 
 private theorem findExistsOneDivLT_spec (hi : ¬s ≤[i] 0) :
@@ -120,7 +118,7 @@ open scoped Classical in
 /-- Given the set `i`, if `i` is not negative, `someExistsOneDivLT` chooses the set
 `k` from `ExistsOneDivLT s i (findExistsOneDivLT s i)`, otherwise, it returns the
 empty set. -/
-private def someExistsOneDivLT (s : SignedMeasure α) (i : Set α) : Set α :=
+private noncomputable def someExistsOneDivLT (s : SignedMeasure α) (i : Set α) : Set α :=
   if hi : ¬s ≤[i] 0 then Classical.choose (findExistsOneDivLT_spec hi) else ∅
 
 private theorem someExistsOneDivLT_spec (hi : ¬s ≤[i] 0) :
@@ -162,7 +160,7 @@ Given the set `i`, `restrictNonposSeq s i` is the sequence of sets defined induc
 For each `n : ℕ`,`s (restrictNonposSeq s i n)` is close to maximal among all subsets of
 `i \ ⋃ k ≤ n, restrictNonposSeq s i k`.
 -/
-private def restrictNonposSeq (s : SignedMeasure α) (i : Set α) : ℕ → Set α
+private noncomputable def restrictNonposSeq (s : SignedMeasure α) (i : Set α) : ℕ → Set α
   | 0 => someExistsOneDivLT s (i \ ∅) -- I used `i \ ∅` instead of `i` to simplify some proofs
   | n + 1 =>
     someExistsOneDivLT s

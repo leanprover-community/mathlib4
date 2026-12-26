@@ -30,8 +30,6 @@ Once we have cocartesian-monoidal categories, replace `monoidalOfHasFiniteCoprod
 
 universe v u
 
-noncomputable section
-
 namespace CategoryTheory
 
 variable (C : Type u) [Category.{v} C] {X Y : C}
@@ -44,7 +42,8 @@ section
 the four fields starting from `id_tensorHom_id` were provided by the `auto_param` -/
 /-- A category with an initial object and binary coproducts has a natural monoidal structure. -/
 @[instance_reducible]
-def monoidalOfHasFiniteCoproducts [HasInitial C] [HasBinaryCoproducts C] : MonoidalCategory C :=
+noncomputable def monoidalOfHasFiniteCoproducts [HasInitial C] [HasBinaryCoproducts C] :
+    MonoidalCategory C :=
   letI : MonoidalCategoryStruct C := {
     tensorObj X Y := X ⨿ Y
     whiskerLeft _ _ _ g := Limits.coprod.map (𝟙 _) g
@@ -128,7 +127,7 @@ attribute [local instance] monoidalOfHasFiniteCoproducts
 /-- The monoidal structure coming from finite coproducts is symmetric.
 -/
 @[simps, instance_reducible]
-def symmetricOfHasFiniteCoproducts [HasInitial C] [HasBinaryCoproducts C] :
+noncomputable def symmetricOfHasFiniteCoproducts [HasInitial C] [HasBinaryCoproducts C] :
     SymmetricCategory C where
   braiding X Y := Limits.coprod.braiding X Y
   braiding_naturality_left f g := by simp

@@ -35,8 +35,6 @@ general limits can be used.
 
 @[expose] public section
 
-noncomputable section
-
 universe w w' w₂ w₃ v v₂ u u₂
 
 open CategoryTheory
@@ -136,7 +134,7 @@ so for most facts about `piObj f`, you will just use general facts about limits.
 /-- `sigmaObj f` computes the coproduct of a family of elements `f`.
 (It is defined as an abbreviation for `colimit (Discrete.functor f)`,
 so for most facts about `sigmaObj f`, you will just use general facts about colimits.) -/]
-abbrev piObj (f : β → C) [HasProduct f] :=
+noncomputable abbrev piObj (f : β → C) [HasProduct f] :=
   limit (Discrete.functor f)
 
 /-- notation for categorical products. We need `ᶜ` to avoid conflict with `Finset.prod`. -/
@@ -150,7 +148,7 @@ insert_to_dual_translation CategoryTheory.Limits.Pi CategoryTheory.Limits.Sigma
 /-- The `b`-th projection from the pi object over `f` has the form `∏ᶜ f ⟶ f b`. -/
 @[to_dual ι
 /-- The `b`-th inclusion into the sigma object over `f` has the form `f b ⟶ ∐ f`. -/]
-abbrev Pi.π (f : β → C) [HasProduct f] (b : β) : ∏ᶜ f ⟶ f b :=
+noncomputable abbrev Pi.π (f : β → C) [HasProduct f] (b : β) : ∏ᶜ f ⟶ f b :=
   limit.π (Discrete.functor f) (Discrete.mk b)
 
 /-- Without this lemma, `limit.hom_ext` would be applied, but the goal would involve terms
@@ -164,7 +162,7 @@ lemma Pi.hom_ext {f : β → C} [HasProduct f] {X : C} (g₁ g₂ : X ⟶ ∏ᶜ
 
 /-- The fan constructed of the projections from the product is limiting. -/
 @[to_dual /-- The cofan constructed of the inclusions from the coproduct is colimiting. -/]
-def productIsProduct (f : β → C) [HasProduct f] : IsLimit (Fan.mk _ (Pi.π f)) :=
+noncomputable def productIsProduct (f : β → C) [HasProduct f] : IsLimit (Fan.mk _ (Pi.π f)) :=
   IsLimit.ofIsoLimit (limit.isLimit (Discrete.functor f)) (Iso.refl _)
 
 -- TODO?: simp can prove this using `eqToHom_naturality`
@@ -178,7 +176,7 @@ attribute [simp] Sigma.eqToHom_comp_ι Sigma.eqToHom_comp_ι_assoc
 
 /-- A collection of morphisms `P ⟶ f b` induces a morphism `P ⟶ ∏ᶜ f`. -/
 @[to_dual desc /-- A collection of morphisms `f b ⟶ P` induces a morphism `∐ f ⟶ P`. -/]
-abbrev Pi.lift {f : β → C} [HasProduct f] {P : C} (p : ∀ b, P ⟶ f b) : P ⟶ ∏ᶜ f :=
+noncomputable abbrev Pi.lift {f : β → C} [HasProduct f] {P : C} (p : ∀ b, P ⟶ f b) : P ⟶ ∏ᶜ f :=
   limit.lift _ (Fan.mk P p)
 
 @[to_dual (attr := simp) desc_ι]
@@ -222,7 +220,7 @@ to_dual_for Cofan.ext_inv_hom := Fan.ext_hom_hom e fun j ↦ (Iso.inv_comp_eq e)
 /-- A fan `c` on `f` such that the induced map `c.pt ⟶ ∏ f` is an iso, is a product. -/
 @[to_dual isColimitOfIsIsoSigmaDesc
 /-- A cofan `c` on `f` such that the induced map `∐ f ⟶ c.pt` is an iso, is a coproduct. -/]
-def Fan.isLimitOfIsIsoPiLift {f : β → C} [HasProduct f] (c : Fan f)
+noncomputable def Fan.isLimitOfIsIsoPiLift {f : β → C} [HasProduct f] (c : Fan f)
     [hc : IsIso (Pi.lift c.proj)] : IsLimit c :=
   IsLimit.ofIsoLimit (limit.isLimit (Discrete.functor f))
     (Fan.ext (@asIso _ _ _ _ _ hc) (fun _ => (limit.lift_π _ _).symm)).symm
@@ -256,7 +254,8 @@ from a family of morphisms between the factors.
 /-- Construct a morphism between categorical coproducts (indexed by the same type)
 from a family of morphisms between the factors.
 -/]
-def Pi.map {f g : β → C} [HasProduct f] [HasProduct g] (p : ∀ b, f b ⟶ g b) : ∏ᶜ f ⟶ ∏ᶜ g :=
+noncomputable def Pi.map {f g : β → C} [HasProduct f] [HasProduct g] (p : ∀ b, f b ⟶ g b) :
+    ∏ᶜ f ⟶ ∏ᶜ g :=
   limMap (Discrete.natTrans fun X => p X.as)
 
 @[to_dual (attr := reassoc (attr := simp), elementwise nosimp) ι_map]
@@ -284,7 +283,7 @@ factors. -/
 @[to_dual
 /-- Construct a morphism between categorical coproducts from a family of morphisms between the
 factors. -/]
-def Pi.map' {f : α → C} {g : β → C} [HasProduct f] [HasProduct g] (p : β → α)
+noncomputable def Pi.map' {f : α → C} {g : β → C} [HasProduct f] [HasProduct g] (p : β → α)
     (q : ∀ (b : β), f (p b) ⟶ g b) : ∏ᶜ f ⟶ ∏ᶜ g :=
   Pi.lift (fun a => Pi.π _ _ ≫ q a)
 
@@ -334,7 +333,8 @@ from a family of isomorphisms between the factors.
 /-- Construct an isomorphism between categorical coproducts (indexed by the same type)
 from a family of isomorphisms between the factors.
 -/]
-def Pi.mapIso {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ≅ g b) : ∏ᶜ f ≅ ∏ᶜ g :=
+noncomputable def Pi.mapIso {f g : β → C} [HasProductsOfShape β C] (p : ∀ b, f b ≅ g b) :
+    ∏ᶜ f ≅ ∏ᶜ g :=
   lim.mapIso (Discrete.natIso fun X => p X.as)
 
 @[to_dual (attr := reassoc (attr := simp)) ι_mapIso_inv]
@@ -364,13 +364,13 @@ by `∏ᶜ (fun j => X.obj (Discrete.mk j))`. -/
 @[to_dual (attr := implicit_reducible, simps)
 /-- A colimit cocone for `X : Discrete α ⥤ C` that is given
 by `∐ (fun j => X.obj (Discrete.mk j))`. -/]
-def Pi.cone : Cone X where
+noncomputable def Pi.cone : Cone X where
   pt := ∏ᶜ (fun j => X.obj (Discrete.mk j))
   π := Discrete.natTrans (fun _ => Pi.π _ _)
 
 /-- The cone `Pi.cone X` is a limit cone. -/
 @[to_dual /-- The cocone `Sigma.cocone X` is a colimit cocone. -/]
-def productIsProduct' :
+noncomputable def productIsProduct' :
     IsLimit (Pi.cone X) where
   lift s := Pi.lift (fun j => s.π.app ⟨j⟩)
   fac s := by simp
@@ -384,7 +384,7 @@ variable [HasLimit X]
 
 /-- The isomorphism `∏ᶜ (fun j => X.obj (Discrete.mk j)) ≅ limit X`. -/
 @[to_dual /-- The isomorphism `∐ (fun j => X.obj (Discrete.mk j)) ≅ colimit X`. -/]
-def Pi.isoLimit : ∏ᶜ (fun j => X.obj (Discrete.mk j)) ≅ limit X :=
+noncomputable def Pi.isoLimit : ∏ᶜ (fun j => X.obj (Discrete.mk j)) ≅ limit X :=
   IsLimit.conePointUniqueUpToIso (productIsProduct' X) (limit.isLimit X)
 
 @[to_dual (attr := reassoc (attr := simp)) ι_isoColimit_hom]
@@ -406,7 +406,8 @@ and up to isomorphism in the factors, are isomorphic.
 /-- Two coproducts which differ by an equivalence in the indexing type,
 and up to isomorphism in the factors, are isomorphic.
 -/]
-def Pi.whiskerEquiv {J K : Type*} {f : J → C} {g : K → C} (e : J ≃ K) (w : ∀ j, g (e j) ≅ f j)
+noncomputable def Pi.whiskerEquiv {J K : Type*} {f : J → C} {g : K → C} (e : J ≃ K)
+    (w : ∀ j, g (e j) ≅ f j)
     [HasProduct f] [HasProduct g] : ∏ᶜ f ≅ ∏ᶜ g where
   hom := Pi.map' e.symm fun k => (w (e.symm k)).inv ≫ eqToHom (by simp)
   inv := Pi.map' e fun j => (w j).hom
@@ -424,7 +425,7 @@ instance {ι : Type*} (f : ι → Type*) (g : (i : ι) → (f i) → C)
 /-- An iterated product is a product over a sigma type. -/
 @[to_dual (attr := simps) sigmaSigmaIso
 /-- An iterated coproduct is a coproduct over a sigma type. -/]
-def piPiIso {ι : Type*} (f : ι → Type*) (g : (i : ι) → (f i) → C)
+noncomputable def piPiIso {ι : Type*} (f : ι → Type*) (g : (i : ι) → (f i) → C)
     [∀ i, HasProduct (g i)] [HasProduct fun i => ∏ᶜ g i] :
     (∏ᶜ fun i => ∏ᶜ g i) ≅ (∏ᶜ fun p : Σ i, f i => g p.1 p.2) where
   hom := Pi.lift fun ⟨i, x⟩ => Pi.π _ i ≫ Pi.π _ x
@@ -440,7 +441,7 @@ of `f`, see `PreservesProduct.ofIsoComparison`. -/
 @[to_dual sigmaComparison
 /-- The comparison morphism for the coproduct of `f`. This is an iso iff `G` preserves the coproduct
 of `f`, see `PreservesCoproduct.ofIsoComparison`. -/]
-def piComparison [HasProduct f] [HasProduct fun b => G.obj (f b)] :
+noncomputable def piComparison [HasProduct f] [HasProduct fun b => G.obj (f b)] :
     G.obj (∏ᶜ f) ⟶ ∏ᶜ fun b => G.obj (f b) :=
   Pi.lift fun b => G.map (Pi.π f b)
 
@@ -510,12 +511,12 @@ instance (priority := 100) hasProductsOfShape_of_hasProducts [HasProducts.{w} C]
 open Opposite in
 /-- The functor sending `(X, n)` to the product of copies of `X` indexed by `n`. -/
 @[implicit_reducible, simps]
-def piConst [Limits.HasProducts.{w} C] : C ⥤ Type wᵒᵖ ⥤ C where
+noncomputable def piConst [Limits.HasProducts.{w} C] : C ⥤ Type wᵒᵖ ⥤ C where
   obj X := { obj n := ∏ᶜ fun _ : (unop n :) ↦ X, map f := Limits.Pi.map' f.unop fun _ ↦ 𝟙 _ }
   map f := { app n := Limits.Pi.map fun _ ↦ f }
 
 /-- `n ↦ ∏ₙ X` is left adjoint to `Hom(-, X)`. -/
-def piConstAdj [Limits.HasProducts.{v} C] (X : C) :
+noncomputable def piConstAdj [Limits.HasProducts.{v} C] (X : C) :
     (piConst.obj X).rightOp ⊣ yoneda.obj X where
   unit := { app n := ↾fun i ↦ Limits.Pi.π (fun _ : n ↦ X) i }
   counit :=
@@ -527,12 +528,12 @@ def piConstAdj [Limits.HasProducts.{v} C] (X : C) :
 -- improve automation downstream
 /-- The functor sending `(X, n)` to the coproduct of copies of `X` indexed by `n`. -/
 @[implicit_reducible, simps]
-def sigmaConst [Limits.HasCoproducts.{w} C] : C ⥤ Type w ⥤ C where
+noncomputable def sigmaConst [Limits.HasCoproducts.{w} C] : C ⥤ Type w ⥤ C where
   obj X := { obj n := ∐ fun _ : n ↦ X, map f := Limits.Sigma.map' f fun _ ↦ 𝟙 _ }
   map f := { app n := Limits.Sigma.map fun _ ↦ f }
 
 /-- `n ↦ ∐ₙ X` is left adjoint to `Hom(X, -)`. -/
-def sigmaConstAdj [Limits.HasCoproducts.{v} C] (X : C) :
+noncomputable def sigmaConstAdj [Limits.HasCoproducts.{v} C] (X : C) :
     sigmaConst.obj X ⊣ coyoneda.obj (Opposite.op X) where
   unit := { app n := ↾fun i ↦ Limits.Sigma.ι (fun _ : n ↦ X) i }
   counit := { app Y := Limits.Sigma.desc id }
@@ -570,7 +571,7 @@ instance (priority := 100) hasProduct_unique [Nonempty β] [Subsingleton β] (f 
 /-- A product over an index type with exactly one term is just the object over that term. -/
 @[to_dual
 /-- A coproduct over an index type with exactly one term is just the object over that term. -/]
-def productUniqueIso [Unique β] (f : β → C) : ∏ᶜ f ≅ f default :=
+noncomputable def productUniqueIso [Unique β] (f : β → C) : ∏ᶜ f ≅ f default :=
   IsLimit.conePointUniqueUpToIso (limit.isLimit _) (limitConeOfUnique f).isLimit
 
 @[to_dual (attr := simp) coproductUniqueIso_inv]
@@ -603,7 +604,7 @@ variable {γ : Type w'} (ε : β ≃ γ) (f : γ → C) [HasProduct f] [HasProdu
 
 /-- Reindex a categorical product via an equivalence of the index types. -/
 @[to_dual /-- Reindex a categorical coproduct via an equivalence of the index types. -/]
-def Pi.reindex : piObj (f ∘ ε) ≅ piObj f :=
+noncomputable def Pi.reindex : piObj (f ∘ ε) ≅ piObj f :=
   HasLimit.isoOfEquivalence (Discrete.equivalence ε) (Discrete.natIso fun _ => Iso.refl _)
 
 @[to_dual (attr := reassoc (attr := simp)) ι_reindex_hom]
@@ -677,7 +678,7 @@ noncomputable def Pi.functor [HasProductsOfShape α C] : (α → C) ⥤ C where
 
 /-- The natural transformation induced by `Pi.π`. -/
 @[to_dual (attr := simps) /-- The natural transformation induced by `Sigma.ι`. -/]
-def Pi.functorπ [HasProductsOfShape α C] (a : α) :
+noncomputable def Pi.functorπ [HasProductsOfShape α C] (a : α) :
     Pi.functor α ⟶ Pi.eval (fun _ ↦ C) a where
   app f := Pi.π f a
 
@@ -686,7 +687,7 @@ variable (α) in
 @[to_dual (attr := simps!)
 /-- Up to pre-composing with an equivalence of categories, `Sigma.functor` is isomorphic
 to `colim`. -/]
-def piEquivalenceFunctorDiscreteCompLim [HasProductsOfShape α C] :
+noncomputable def piEquivalenceFunctorDiscreteCompLim [HasProductsOfShape α C] :
     (piEquivalenceFunctorDiscrete α C).functor ⋙ lim ≅ Pi.functor _ :=
   NatIso.ofComponents fun _ ↦ Iso.refl _
 

@@ -19,8 +19,6 @@ public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 
 universe v u
 
-noncomputable section
-
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
 
 namespace CategoryTheory.Functor

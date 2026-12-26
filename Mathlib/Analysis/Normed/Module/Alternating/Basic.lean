@@ -21,8 +21,6 @@ Most proofs just invoke the corresponding fact about continuous multilinear maps
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal Nat
 open Finset
 
@@ -174,7 +172,7 @@ theorem bound (f : E [⋀^ι]→L[𝕜] F) : ∃ (C : ℝ), 0 < C ∧ (∀ m, �
 /-- Continuous alternating maps form a seminormed additive commutative group.
 We override projection to `PseudoMetricSpace` to ensure that instances commute
 in `with_reducible_and_instances`. -/
-instance instSeminormedAddCommGroup : SeminormedAddCommGroup (E [⋀^ι]→L[𝕜] F) where
+noncomputable instance instSeminormedAddCommGroup : SeminormedAddCommGroup (E [⋀^ι]→L[𝕜] F) where
   toPseudoMetricSpace := .induced toContinuousMultilinearMap inferInstance
   __ := SeminormedAddCommGroup.induced _ _ (toMultilinearAddHom : E [⋀^ι]→L[𝕜] F →+ _)
   norm f := ‖f.toContinuousMultilinearMap‖
@@ -430,7 +428,7 @@ theorem norm_compContinuousAlternatingMap_le (g : F →L[𝕜] G) (f : E [⋀^ι
 
 /-- Flip arguments in `f : F →L[𝕜] E [⋀^ι]→L[𝕜] G` to get `⋀^ι⟮𝕜; E; F →L[𝕜] G⟯` -/
 @[simps! apply_apply]
-def flipAlternating (f : F →L[𝕜] (E [⋀^ι]→L[𝕜] G)) : E [⋀^ι]→L[𝕜] (F →L[𝕜] G) where
+noncomputable def flipAlternating (f : F →L[𝕜] (E [⋀^ι]→L[𝕜] G)) : E [⋀^ι]→L[𝕜] (F →L[𝕜] G) where
   toContinuousMultilinearMap :=
     ((ContinuousAlternatingMap.toContinuousMultilinearMapCLM 𝕜).comp f).flipMultilinear
   map_eq_zero_of_eq' v i j hv hne := by ext x; simp [(f x).map_eq_zero_of_eq v hv hne]
@@ -481,7 +479,7 @@ The derivative with respect to `g` is given by
 `f.fderivCompContinuousLinearMap g dg v = ∑ i, f fun j ↦ Function.update (fun _ ↦ g) i dg j (v j)`,
 see `fderivCompContinuousLinearMap_apply` below.
 -/
-def fderivCompContinuousLinearMap (f : F [⋀^ι]→L[𝕜] G) (g : E →L[𝕜] F) :
+noncomputable def fderivCompContinuousLinearMap (f : F [⋀^ι]→L[𝕜] G) (g : E →L[𝕜] F) :
     (E →L[𝕜] F) →L[𝕜] (E [⋀^ι]→L[𝕜] G) :=
   liftCLM (f.toContinuousMultilinearMap.fderivCompContinuousLinearMap (fun _ : ι ↦ g) ∘L
       .pi fun _ ↦ .id _ _) <| by
@@ -521,7 +519,7 @@ lemma fderivCompContinuousLinearMap_of_isEmpty [IsEmpty ι] :
 
 variable (G) in
 /-- `fderivCompContinuousLinearMap` as a continuous linear map -/
-def fderivCompContinuousLinearMapCLM (g : E →L[𝕜] F) :
+noncomputable def fderivCompContinuousLinearMapCLM (g : E →L[𝕜] F) :
     (F [⋀^ι]→L[𝕜] G) →L[𝕜] (E →L[𝕜] F) →L[𝕜] (E [⋀^ι]→L[𝕜] G) :=
   LinearMap.mkContinuous
     { toFun := (fderivCompContinuousLinearMap · g)
@@ -567,7 +565,7 @@ In order to lift, e.g., a map `f : (E [⋀^ι]→ₗ[𝕜] F) →ₗ[𝕜] E' [�
 to a map `(E [⋀^ι]→L[𝕜] F) →L[𝕜] E' [⋀^ι]→L[𝕜] G`,
 one can apply this construction to `f.comp ContinuousAlternatingMap.toAlternatingMapLinear`
 which is a linear map from `E [⋀^ι]→L[𝕜] F` to `E' [⋀^ι]→ₗ[𝕜] G`. -/
-def mkContinuousLinear (f : F →ₗ[𝕜] E [⋀^ι]→ₗ[𝕜] G) (C : ℝ)
+noncomputable def mkContinuousLinear (f : F →ₗ[𝕜] E [⋀^ι]→ₗ[𝕜] G) (C : ℝ)
     (H : ∀ x m, ‖f x m‖ ≤ C * ‖x‖ * ∏ i, ‖m i‖) : F →L[𝕜] E [⋀^ι]→L[𝕜] G :=
   LinearMap.mkContinuous
     { toFun x := (f x).mkContinuous (C * ‖x‖) <| H x
@@ -591,7 +589,7 @@ variable {ι' : Type*} [Fintype ι']
 /-- Given a map `f : E [⋀^ι]→ₗ[𝕜] (F [⋀^ι']→ₗ[𝕜] G)` and an estimate
 `H : ∀ m m', ‖f m m'‖ ≤ C * ∏ i, ‖m i‖ * ∏ i, ‖m' i‖`, upgrade all `AlternatingMap`s in the type
 to `ContinuousAlternatingMap`s. -/
-def mkContinuousAlternating (f : E [⋀^ι]→ₗ[𝕜] (F [⋀^ι']→ₗ[𝕜] G))
+noncomputable def mkContinuousAlternating (f : E [⋀^ι]→ₗ[𝕜] (F [⋀^ι']→ₗ[𝕜] G))
     (C : ℝ) (H : ∀ m₁ m₂, ‖f m₁ m₂‖ ≤ (C * ∏ i, ‖m₁ i‖) * ∏ i, ‖m₂ i‖) :
     E [⋀^ι]→L[𝕜] (F [⋀^ι']→L[𝕜] G) :=
   mkContinuous
@@ -644,7 +642,7 @@ variable {𝕜 : Type u} {E : Type wE} {F : Type wF} {ι : Type v}
 namespace ContinuousAlternatingMap
 
 /-- Continuous alternating maps themselves form a normed group with respect to the operator norm. -/
-instance instNormedAddCommGroup : NormedAddCommGroup (E [⋀^ι]→L[𝕜] F) :=
+noncomputable instance instNormedAddCommGroup : NormedAddCommGroup (E [⋀^ι]→L[𝕜] F) :=
   NormedAddCommGroup.ofSeparation fun _f hf ↦
     toContinuousMultilinearMap_injective <| norm_eq_zero.mp hf
 

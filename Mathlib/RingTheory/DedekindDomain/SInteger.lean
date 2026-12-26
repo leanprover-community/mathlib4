@@ -57,7 +57,7 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 S-integer, S-unit
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open IsDedekindDomain
 
@@ -129,7 +129,7 @@ variable [IsDedekindDomain R]
 
 /-- The `R`-subalgebra of `S`-integers of `K`. -/
 @[simps!]
-def integer : Subalgebra R K :=
+noncomputable def integer : Subalgebra R K :=
   { (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring).copy
         {x : K | ∀ (v) (_ : v ∉ S), v.valuation K x ≤ 1} <|
       Set.ext fun _ ↦ by simp [SetLike.mem_coe] with
@@ -231,7 +231,7 @@ instance [Fact (IsMulTorsion (ClassGroup R))] : IsDedekindDomain (S.integer K) :
 
 /-- The subgroup of `S`-units of `Kˣ`. -/
 @[simps!]
-def unit : Subgroup Kˣ :=
+noncomputable def unit : Subgroup Kˣ :=
   (⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.unitGroup).copy
       {x : Kˣ | ∀ (v) (_ : v ∉ S), (v : HeightOneSpectrum R).valuation K x = 1} <|
     Set.ext fun _ => by
@@ -286,7 +286,7 @@ lemma unit_empty :
 
 /-- The valuations of an `S`-unit at the primes in `S`. -/
 @[simps!]
-def unitValuation : S.unit K →* S → Multiplicative ℤ :=
+noncomputable def unitValuation : S.unit K →* S → Multiplicative ℤ :=
   .pi fun v ↦ v.val.unitValuation.comp (S.unit K).subtype
 
 /-- The kernel of `Set.unitValuation` is the group of `∅`-units, that is, the image of `Rˣ`

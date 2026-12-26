@@ -23,8 +23,6 @@ convergence in measure.
 
 @[expose] public section
 
-noncomputable section
-
 open ENNReal Filter Set
 
 open scoped Topology
@@ -111,7 +109,7 @@ Given some `ε > 0`, `notConvergentSeqLTIndex` provides the index such that
 
 This definition is useful for Egorov's theorem.
 -/
-def notConvergentSeqLTIndex (hε : 0 < ε)
+noncomputable def notConvergentSeqLTIndex (hε : 0 < ε)
     (hf : ∀ n, AEMeasurable (fun a ↦ edist (f n a) (g a)) μ)
     (hsm : NullMeasurableSet s μ) (hs : μ s ≠ ∞)
     (hfg : ∀ᵐ x ∂μ, x ∈ s → Tendsto (fun n => f n x) atTop (𝓝 (g x))) (n : ℕ) : ι :=
@@ -130,7 +128,7 @@ specific indices such that `iUnionNotConvergentSeq` has measure less equal than 
 
 This definition is useful for Egorov's theorem.
 -/
-def iUnionNotConvergentSeq (hε : 0 < ε)
+noncomputable def iUnionNotConvergentSeq (hε : 0 < ε)
     (hf : ∀ n, AEMeasurable (fun a ↦ edist (f n a) (g a)) μ)
     (hsm : NullMeasurableSet s μ) (hs : μ s ≠ ∞)
     (hfg : ∀ᵐ x ∂μ, x ∈ s → Tendsto (fun n => f n x) atTop (𝓝 (g x))) : Set α :=

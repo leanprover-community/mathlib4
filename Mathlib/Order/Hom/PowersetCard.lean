@@ -21,7 +21,7 @@ the finite sets of that type.
   a linearly ordered type.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Finset Function Set
 
@@ -77,7 +77,7 @@ def permOfDisjoint {m n : ℕ}
 
 /-- A subset `s` of a linearly-ordered finite type `I`, determines a permutation of `I` by moving
 all these terms of `s` to the front. This is the sign of that permutation. -/
-protected def sign [Fintype I] (s : powersetCard I n) : ℤˣ :=
+protected noncomputable def sign [Fintype I] (s : powersetCard I n) : ℤˣ :=
   have : ∃ m, n + m = Fintype.card I :=
     Nat.le.dest <| by simpa using powersetCard.nonempty_iff.mp ⟨s⟩
   letI t := (powersetCard.compl this.choose_spec).symm s

@@ -16,7 +16,7 @@ public import Mathlib.Tactic.LinearCombination
 The main theorem is `Polynomial.binom_expansion`.
 -/
 
-public noncomputable section
+public section
 
 namespace Polynomial
 

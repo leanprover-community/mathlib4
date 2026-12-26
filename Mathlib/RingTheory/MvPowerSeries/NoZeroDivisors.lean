@@ -39,7 +39,7 @@ but not in general. See {cite "Fields1971"}[Fields 1971]
 
 public section
 
-noncomputable section
+section
 
 open Finset (antidiagonal mem_antidiagonal)
 

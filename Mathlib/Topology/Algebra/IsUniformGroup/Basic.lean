@@ -27,8 +27,6 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Pointwise
 
 open scoped Uniformity Topology

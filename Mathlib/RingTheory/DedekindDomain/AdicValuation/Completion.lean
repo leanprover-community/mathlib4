@@ -29,8 +29,6 @@ dedekind domain, dedekind ring, adic valuation, completion
 
 @[expose] public section
 
-noncomputable section
-
 open WithZero Multiplicative IsDedekindDomain
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K S : Type*} [Field K] [CommSemiring S]
@@ -40,7 +38,7 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 /-- `K` as a valued field with the `v`-adic valuation. -/
 @[instance_reducible]
-def adicValued : Valued K ℤᵐ⁰ :=
+noncomputable def adicValued : Valued K ℤᵐ⁰ :=
   Valued.mk' (v.valuation K)
 
 theorem adicValued_apply {x : K} : v.adicValued.v x = v.valuation K x :=
@@ -137,7 +135,7 @@ theorem valueGroup_eq :
 /-- The value group `(valuation K v).valueGroup` of the canonical valuation on `v.adicCompletion K`
 is equivalent multiplicatively to the value group of the valuation of `K` extended to
 `v.adicCompletion K`. -/
-def valueGroupMulEquiv :
+noncomputable def valueGroupMulEquiv :
     (valuation K v).valueGroup ≃*
       (Valuation.extension (WithVal.valuation (v.valuation K))).valueGroup where
   __ := Set.equivOfEq (by rw [valueGroup_eq K v])
@@ -189,7 +187,7 @@ theorem valueGroupOrderMonoidIso_restrict (x : v.adicCompletion K) :
 @[deprecated (since := "2026-09-28")]
   alias valueGroupOrderIso_restrict := valueGroupOrderMonoidIso_restrict
 
-instance : ValuativeRel (v.adicCompletion K) := .ofValuation (valuation K v)
+noncomputable instance : ValuativeRel (v.adicCompletion K) := .ofValuation (valuation K v)
 instance : (valuation K v).Compatible := .ofValuation (valuation K v)
 
 instance : IsValuativeTopology (v.adicCompletion K) := by
@@ -207,11 +205,11 @@ noncomputable instance : CompleteSpace (adicCompletion K v) :=
     inferInstance
 
 /-- Coercion of an element of `WithVal (v.valuation K)` into the adic completion. -/
-instance : Coe (WithVal (v.valuation K)) (adicCompletion K v) where
+noncomputable instance : Coe (WithVal (v.valuation K)) (adicCompletion K v) where
   coe x := ofCompletion (x : (v.valuation K).Completion)
 
 /-- Coercion of an element of `K` into the adic completion. -/
-instance (priority := 99) : Coe K (adicCompletion K v) where
+noncomputable instance (priority := 99) : Coe K (adicCompletion K v) where
   coe k := ofCompletion (k : (v.valuation K).Completion)
 
 lemma coe_toCompletion (k : K) :
@@ -293,10 +291,10 @@ lemma adicCompletion_valueGroup_eq : (Valued.v (R := adicCompletion K v)).valueG
   exact ⟨b, by rw [hb]; exact ha0, y, by rw [hb, hy]; exact hx⟩
 
 /-- The ring of integers of `adicCompletion`. -/
-def adicCompletionIntegers : ValuationSubring (v.adicCompletion K) :=
+noncomputable def adicCompletionIntegers : ValuationSubring (v.adicCompletion K) :=
   Valued.v.valuationSubring
 
-instance : Inhabited (adicCompletionIntegers K v) :=
+noncomputable instance : Inhabited (adicCompletionIntegers K v) :=
   ⟨0⟩
 
 variable (R)
@@ -386,7 +384,7 @@ theorem coe_algebraMap_mem (r : R) : ↑((algebraMap R K) r) ∈ adicCompletionI
     adicCompletion.coe_toCompletion, Valued.valuedCompletion_apply]
   simpa using v.valuation_le_one _
 
-instance : Algebra R (v.adicCompletionIntegers K) where
+noncomputable instance : Algebra R (v.adicCompletionIntegers K) where
   smul r x :=
     ⟨r • (x : v.adicCompletion K), by
       rw [Algebra.smul_def]

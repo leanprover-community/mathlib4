@@ -46,8 +46,6 @@ uniformly integrable, uniformly absolutely continuous integral, Vitali convergen
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal Topology
 
 namespace MeasureTheory

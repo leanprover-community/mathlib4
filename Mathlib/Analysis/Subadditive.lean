@@ -22,8 +22,6 @@ Define a bundled `SubadditiveHom`, use it.
 
 @[expose] public section
 
-noncomputable section
-
 open Set Filter
 
 open scoped Topology
@@ -41,7 +39,7 @@ variable {u : ℕ → ℝ} (h : Submultiplicative u)
 
 /-- The limit of the nth roots of a submultiplicative sequence. The fact that the nth roots indeed
 converge to this limit is given in `Submultiplicative.tendsto_lim`. -/
-protected def lim (_h : Submultiplicative u) :=
+protected noncomputable def lim (_h : Submultiplicative u) :=
   sInf ((fun n : ℕ ↦ u n ^ (n : ℝ)⁻¹) '' Ici 1)
 
 theorem lim_le_rpow (hbdd : ∀ n, 0 ≤ u n) {n : ℕ} (hn : n ≠ 0) : h.lim ≤ u n ^ (n : ℝ)⁻¹ := by
@@ -103,7 +101,7 @@ variable {u : ℕ → ℝ} (h : Subadditive u)
 /-- The limit of a bounded-below subadditive sequence. The fact that the sequence indeed tends to
 this limit is given in `Subadditive.tendsto_lim` -/
 @[nolint unusedArguments, irreducible]
-protected def lim (_h : Subadditive u) :=
+protected noncomputable def lim (_h : Subadditive u) :=
   sInf ((fun n : ℕ => u n / n) '' Ici 1)
 
 theorem lim_le_div (hbdd : BddBelow (range fun n => u n / n)) {n : ℕ} (hn : n ≠ 0) :

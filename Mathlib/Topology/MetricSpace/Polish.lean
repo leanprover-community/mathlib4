@@ -44,8 +44,6 @@ with additional properties:
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Function Metric TopologicalSpace Set Topology
 open scoped Uniformity
 
@@ -155,7 +153,7 @@ namespace CompleteCopy
 by `dist' x y = dist x y + |1 / dist x sᶜ - 1 / dist y sᶜ|`, where the second term blows up close to
 the boundary to ensure that Cauchy sequences for `dist'` remain well inside `s`. -/
 @[deprecated "No replacement" (since := "2026-10-14")]
-instance instDist : Dist (CompleteCopy s) where
+noncomputable instance instDist : Dist (CompleteCopy s) where
   dist x y := dist x.val y.val + abs (1 / infDist x.val sᶜ - 1 / infDist y.val sᶜ)
 
 @[deprecated "No replacement" (since := "2026-10-14")]
@@ -185,7 +183,7 @@ This definition ensures the `TopologicalSpace` structure on
 `TopologicalSpace.Opens.CompleteCopy s` is definitionally equal to the original one.
 -/
 @[deprecated "No replacement" (since := "2026-10-14")]
-instance instMetricSpace : MetricSpace (CompleteCopy s) := by
+noncomputable instance instMetricSpace : MetricSpace (CompleteCopy s) := by
   refine @MetricSpace.ofT0PseudoMetricSpace (CompleteCopy s)
     (.ofDistTopology dist (fun _ ↦ ?_) (fun _ _ ↦ ?_) (fun x y z ↦ ?_) fun t ↦ ?_) _
   · simp [dist_eq]
@@ -266,7 +264,7 @@ variable [MetricSpace X] {ι : Type*} {U : ι → Set X}
 are open, this is a closed embedding: the `i`-th coordinate of the second component blows up as
 `x` approaches the boundary of `U i`, so that the boundary is sent "to infinity". This guarantees
 limit points will have their first coordinates within all of the `U i`. -/
-def gδEmbedding (U : ι → Set X) (x : ↥(⋂ i, U i)) : X × (ι → ℝ≥0) :=
+noncomputable def gδEmbedding (U : ι → Set X) (x : ↥(⋂ i, U i)) : X × (ι → ℝ≥0) :=
   (x.val, fun i ↦ (infEDist x.val (U i)ᶜ)⁻¹.toNNReal)
 
 theorem inv_infEDist_compl_ne_top (hUo : ∀ i, IsOpen (U i)) (x : ↥(⋂ i, U i)) (i : ι) :

@@ -119,7 +119,7 @@ TODO: Define a coercion to MvPolynomial.
 
 namespace MvPowerSeries
 
-noncomputable section
+section
 
 open ENat Finsupp Finset
 
@@ -135,7 +135,7 @@ theorem ne_zero_iff_exists_coeff_ne_zero_and_weight :
 
 /-- The weighted order with respect to `w : σ → ℕ`. This is the minimum value
 of `weight w d` over all exponents `d` with nonzero coefficient `coeff d f`. -/
-def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ := by
+noncomputable def weightedOrder (f : MvPowerSeries σ R) : ℕ∞ := by
   classical
   exact dite (f = 0) (fun _ => ⊤) fun h =>
     Nat.find ((ne_zero_iff_exists_coeff_ne_zero_and_weight w).mp h)
@@ -416,7 +416,7 @@ theorem ne_zero_iff_exists_coeff_ne_zero_and_degree :
 
 /-- The order of a multivariate power series is the minimum total degree over all
 exponents `d` with nonzero coefficient `coeff d f`. -/
-def order (f : MvPowerSeries σ R) : ℕ∞ := weightedOrder (fun _ => 1) f
+noncomputable def order (f : MvPowerSeries σ R) : ℕ∞ := weightedOrder (fun _ => 1) f
 
 @[simp]
 theorem order_zero : (0 : MvPowerSeries σ R).order = ⊤ :=
@@ -638,7 +638,8 @@ protected theorem IsWeightedHomogeneous.mul {f g : MvPowerSeries σ R} {p q : �
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The weighted homogeneous components of an `MvPowerSeries f`. -/
-def weightedHomogeneousComponent (p : ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R where
+noncomputable def weightedHomogeneousComponent (p : ℕ) :
+    MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R where
   toFun f d := if weight w d = p then coeff d f else 0
   map_add' f g := by
     ext d
@@ -752,7 +753,7 @@ protected theorem IsHomogeneous.mul {f g : MvPowerSeries σ R} {p q : ℕ}
   IsWeightedHomogeneous.mul hf hg
 
 /-- The homogeneous components of an `MvPowerSeries` -/
-def homogeneousComponent (p : ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R :=
+noncomputable def homogeneousComponent (p : ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R :=
   weightedHomogeneousComponent 1 p
 
 theorem coeff_homogeneousComponent (p : ℕ) (d : σ →₀ ℕ) (f : MvPowerSeries σ R) :

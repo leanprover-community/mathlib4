@@ -54,7 +54,7 @@ often statements are only written in terms of `HasLimit`.
 
 @[expose] public section
 
-noncomputable section
+section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Functor Opposite
 
@@ -105,7 +105,7 @@ theorem HasLimit.mk {F : J ⥤ C} (d : LimitCone F) : HasLimit F :=
 /-- Use the axiom of choice to extract explicit `LimitCone F` from `HasLimit F`. -/
 @[no_expose, to_dual
 /-- Use the axiom of choice to extract explicit `ColimitCocone F` from `HasColimit F`. -/]
-def getLimitCone (F : J ⥤ C) [HasLimit F] : LimitCone F :=
+noncomputable def getLimitCone (F : J ⥤ C) [HasLimit F] : LimitCone F :=
   Classical.choice HasLimit.exists_limit
 
 variable (J C)
@@ -174,18 +174,18 @@ instance (priority := 100) {J : Type u₁} [Category.{v₁} J]
 -- Interface to the `HasLimit` class.
 /-- An arbitrary choice of limit cone for a functor. -/
 @[to_dual colimit.cocone /-- An arbitrary choice of colimit cocone of a functor. -/]
-def limit.cone (F : J ⥤ C) [HasLimit F] : Cone F :=
+noncomputable def limit.cone (F : J ⥤ C) [HasLimit F] : Cone F :=
   (getLimitCone F).cone
 
 /-- An arbitrary choice of limit object of a functor. -/
 @[to_dual (attr := implicit_reducible) /-- An arbitrary choice of colimit object of a functor. -/]
-def limit (F : J ⥤ C) [HasLimit F] :=
+noncomputable def limit (F : J ⥤ C) [HasLimit F] :=
   (limit.cone F).pt
 
 /-- The projection from the limit object to a value of the functor. -/
 @[to_dual (attr := implicit_reducible) ι
 /-- The coprojection from a value of the functor to the colimit object. -/]
-def limit.π (F : J ⥤ C) [HasLimit F] (j : J) : limit F ⟶ F.obj j :=
+noncomputable def limit.π (F : J ⥤ C) [HasLimit F] (j : J) : limit F ⟶ F.obj j :=
   (limit.cone F).π.app j
 
 @[to_dual (attr := reassoc) eqToHom_comp_ι]
@@ -210,13 +210,13 @@ theorem limit.w (F : J ⥤ C) [HasLimit F] {j j' : J} (f : j ⟶ j') :
 /-- Evidence that the arbitrary choice of cone provided by `limit.cone F` is a limit cone. -/
 @[to_dual
 /-- Evidence that the arbitrary choice of cocone is a colimit cocone. -/]
-def limit.isLimit (F : J ⥤ C) [HasLimit F] : IsLimit (limit.cone F) :=
+noncomputable def limit.isLimit (F : J ⥤ C) [HasLimit F] : IsLimit (limit.cone F) :=
   (getLimitCone F).isLimit
 
 /-- The morphism from the cone point of any other cone to the limit object. -/
 @[to_dual
 /-- The morphism from the colimit object to the cone point of any other cocone. -/]
-def limit.lift (F : J ⥤ C) [HasLimit F] (c : Cone F) : c.pt ⟶ limit F :=
+noncomputable def limit.lift (F : J ⥤ C) [HasLimit F] (c : Cone F) : c.pt ⟶ limit F :=
   (limit.isLimit F).lift c
 
 @[to_dual (attr := simp)]
@@ -244,7 +244,7 @@ Usually this morphism should be accessed through `colim.map`,
 but may be needed separately when you have specified colimits for the source and target functors,
 but not necessarily for all functors of shape `J`.
 -/]
-def limMap {F G : J ⥤ C} [HasLimit F] [HasLimit G] (α : F ⟶ G) : limit F ⟶ limit G :=
+noncomputable def limMap {F G : J ⥤ C} [HasLimit F] [HasLimit G] (α : F ⟶ G) : limit F ⟶ limit G :=
   IsLimit.map _ (limit.isLimit G) α
 
 @[to_dual (attr := reassoc (attr := simp)) ι_colimMap]
@@ -254,7 +254,7 @@ theorem limMap_π {F G : J ⥤ C} [HasLimit F] [HasLimit G] (α : F ⟶ G) (j : 
 
 /-- The cone morphism from any cone to the arbitrary choice of limit cone. -/
 @[to_dual /-- The cocone morphism from the arbitrary choice of colimit cocone to any cocone. -/]
-def limit.coneMorphism {F : J ⥤ C} [HasLimit F] (c : Cone F) : c ⟶ limit.cone F :=
+noncomputable def limit.coneMorphism {F : J ⥤ C} [HasLimit F] (c : Cone F) : c ⟶ limit.cone F :=
   (limit.isLimit F).liftConeMorphism c
 
 @[to_dual (attr := simp)]
@@ -285,7 +285,8 @@ theorem limit.existsUnique {F : J ⥤ C} [HasLimit F] (t : Cone F) :
 @[to_dual
 /-- Given any other colimit cocone for `F`, the chosen `colimit F` is isomorphic to the cocone
 point. -/]
-def limit.isoLimitCone {F : J ⥤ C} [HasLimit F] (t : LimitCone F) : limit F ≅ t.cone.pt :=
+noncomputable def limit.isoLimitCone {F : J ⥤ C} [HasLimit F] (t : LimitCone F) :
+    limit F ≅ t.cone.pt :=
   IsLimit.conePointUniqueUpToIso (limit.isLimit F) t.isLimit
 
 @[to_dual (attr := reassoc (attr := simp)) isoColimitCocone_ι_inv]
@@ -325,7 +326,7 @@ theorem limit.lift_cone {F : J ⥤ C} [HasLimit F] : limit.lift F (limit.cone F)
 morphisms from a specified object `W` to the limit object,
 and cones with cone point `W`.
 -/
-def limit.homIso (F : J ⥤ C) [HasLimit F] (W : C) :
+noncomputable def limit.homIso (F : J ⥤ C) [HasLimit F] (W : C) :
     ULift.{u₁} (W ⟶ limit F : Type v) ≅ F.cones.obj (op W) :=
   (limit.isLimit F).homIso W
 
@@ -343,7 +344,7 @@ and an explicit componentwise description of cones with cone point `W`.
 morphisms from the colimit object to a specified object `W`,
 and an explicit componentwise description of cocones with cone point `W`.
 -/]
-def limit.homIso' (F : J ⥤ C) [HasLimit F] (W : C) :
+noncomputable def limit.homIso' (F : J ⥤ C) [HasLimit F] (W : C) :
     ULift.{u₁} (W ⟶ limit F : Type v) ≅
       { p : ∀ j, W ⟶ F.obj j // ∀ {j j' : J} (f : j ⟶ j'), p j ≫ F.map f = p j' } :=
   (limit.isLimit F).homIso' W
@@ -378,7 +379,8 @@ if the functors are naturally isomorphic.
 /-- The colimits of `F : J ⥤ C` and `G : J ⥤ C` are isomorphic,
 if the functors are naturally isomorphic.
 -/]
-def HasLimit.isoOfNatIso {F G : J ⥤ C} [HasLimit F] [HasLimit G] (w : F ≅ G) : limit F ≅ limit G :=
+noncomputable def HasLimit.isoOfNatIso {F G : J ⥤ C} [HasLimit F] [HasLimit G] (w : F ≅ G) :
+    limit F ≅ limit G :=
   IsLimit.conePointsIsoOfNatIso (limit.isLimit F) (limit.isLimit G) w
 
 @[to_dual (attr := reassoc (attr := simp)) ι_isoOfNatIso_inv]
@@ -412,7 +414,8 @@ if there is an equivalence `e : J ≌ K` making the triangle commute up to natur
 /-- The colimits of `F : J ⥤ C` and `G : K ⥤ C` are isomorphic,
 if there is an equivalence `e : J ≌ K` making the triangle commute up to natural isomorphism.
 -/]
-def HasLimit.isoOfEquivalence {F : J ⥤ C} [HasLimit F] {G : K ⥤ C} [HasLimit G] (e : J ≌ K)
+noncomputable def HasLimit.isoOfEquivalence {F : J ⥤ C} [HasLimit F] {G : K ⥤ C} [HasLimit G]
+    (e : J ≌ K)
     (w : e.functor ⋙ G ≅ F) : limit F ≅ limit G :=
   IsLimit.conePointsIsoOfEquivalence (limit.isLimit F) (limit.isLimit G) e w
 
@@ -439,7 +442,7 @@ variable [HasLimit F] (E : K ⥤ J) [HasLimit (E ⋙ F)]
 
 /-- The canonical morphism from the limit of `F` to the limit of `E ⋙ F`. -/
 @[to_dual /-- The canonical morphism from the colimit of `E ⋙ F` to the colimit of `F`. -/]
-def limit.pre : limit F ⟶ limit (E ⋙ F) :=
+noncomputable def limit.pre : limit F ⟶ limit (E ⋙ F) :=
   limit.lift (E ⋙ F) ((limit.cone F).whisker E)
 
 @[to_dual (attr := reassoc (attr := simp)) ι_pre]
@@ -485,7 +488,7 @@ variable (F : J ⥤ C) [HasLimit F] (G : C ⥤ D) [HasLimit (F ⋙ G)]
 /-- The canonical morphism from `G` applied to the limit of `F` to the limit of `F ⋙ G`. -/
 @[to_dual
 /-- The canonical morphism from the colimit of `F ⋙ G` to `G` applied to the colimit of `F`. -/]
-def limit.post : G.obj (limit F) ⟶ limit (F ⋙ G) :=
+noncomputable def limit.post : G.obj (limit F) ⟶ limit (F ⋙ G) :=
   limit.lift (F ⋙ G) (G.mapCone (limit.cone F))
 
 @[to_dual (attr := reassoc (attr := simp)) ι_post]
@@ -552,13 +555,13 @@ variable [HasLimitsOfShape J C]
 /-- `limit F` is functorial in `F`, when `C` has all limits of shape `J`. -/
 @[to_dual (attr := implicit_reducible, simps)
 /-- `colimit F` is functorial in `F`, when `C` has all colimits of shape `J`. -/]
-def lim : (J ⥤ C) ⥤ C where
+noncomputable def lim : (J ⥤ C) ⥤ C where
   obj F := limit F
   map α := limMap α
 
 /-- The natural transformation induced by `limit.π`. -/
 @[to_dual (attr := simps) ι /-- The natural transformation induced by `colimit.ι`. -/]
-def lim.π (j : J) : lim ⟶ (evaluation J C).obj j where
+noncomputable def lim.π (j : J) : lim ⟶ (evaluation J C).obj j where
   app F := limit.π F j
 
 variable {G : J ⥤ C} (α : F ⟶ G)
@@ -599,12 +602,12 @@ morphisms from `W` to the cone point of the limit cone for `F`
 and cones over `F` with cone point `W`
 is natural in `F`.
 -/
-def limYoneda :
+noncomputable def limYoneda :
     lim ⋙ yoneda ⋙ (whiskeringRight _ _ _).obj uliftFunctor.{u₁} ≅ CategoryTheory.cones J C :=
   NatIso.ofComponents fun F => NatIso.ofComponents fun W => limit.homIso F (unop W)
 
 /-- The constant functor and limit functor are adjoint to each other -/
-def constLimAdj : (const J : C ⥤ J ⥤ C) ⊣ lim := Adjunction.mk' {
+noncomputable def constLimAdj : (const J : C ⥤ J ⥤ C) ⊣ lim := Adjunction.mk' {
   homEquiv := fun c g ↦
     { toFun := fun f => limit.lift _ ⟨c, f⟩
       invFun := fun f =>
@@ -715,7 +718,7 @@ section Colimit
 morphisms from the colimit object to a specified object `W`,
 and cocones with cone point `W`.
 -/
-def colimit.homIso (F : J ⥤ C) [HasColimit F] (W : C) :
+noncomputable def colimit.homIso (F : J ⥤ C) [HasColimit F] (W : C) :
     ULift.{u₁} (colimit F ⟶ W : Type v) ≅ F.cocones.obj W :=
   (colimit.isColimit F).homIso W
 
@@ -758,13 +761,14 @@ morphisms from the cone point of the colimit cocone for `F` to `W`
 and cocones over `F` with cone point `W`
 is natural in `F`.
 -/
-def colimCoyoneda : colim.op ⋙ coyoneda ⋙ (whiskeringRight _ _ _).obj uliftFunctor.{u₁}
+noncomputable def colimCoyoneda :
+    colim.op ⋙ coyoneda ⋙ (whiskeringRight _ _ _).obj uliftFunctor.{u₁}
     ≅ CategoryTheory.cocones J C :=
   NatIso.ofComponents fun F => NatIso.ofComponents fun W => colimit.homIso (unop F) W
 
 /-- The colimit functor and constant functor are adjoint to each other
 -/
-def colimConstAdj : (colim : (J ⥤ C) ⥤ C) ⊣ const J := Adjunction.mk' {
+noncomputable def colimConstAdj : (colim : (J ⥤ C) ⥤ C) ⊣ const J := Adjunction.mk' {
   homEquiv := fun f c ↦
     { toFun := fun g =>
         { app := fun _ => colimit.ι _ _ ≫ g }

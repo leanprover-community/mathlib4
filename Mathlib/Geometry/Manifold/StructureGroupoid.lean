@@ -38,8 +38,6 @@ composition of partial equivs with `≫`.
 
 @[expose] public section
 
-noncomputable section
-
 open TopologicalSpace
 
 variable {H : Type*}

@@ -22,8 +22,6 @@ objects.
 
 universe w v v₁ v₂ u u₁ u₂
 
-noncomputable section
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
 
 variable {C : Type u₁} [Category.{v₁} C]
@@ -42,13 +40,15 @@ def isLimitMapConeEmptyConeEquiv :
 
 /-- The property of preserving terminal objects expressed in terms of `IsTerminal`. -/
 @[to_dual /-- The property of preserving initial objects expressed in terms of `IsInitial`. -/]
-def IsTerminal.isTerminalObj [PreservesLimit (Functor.empty.{0} C) G] (l : IsTerminal X) :
+noncomputable def IsTerminal.isTerminalObj [PreservesLimit (Functor.empty.{0} C) G]
+    (l : IsTerminal X) :
     IsTerminal (G.obj X) :=
   isLimitMapConeEmptyConeEquiv G X (isLimitOfPreserves G l)
 
 /-- The property of reflecting terminal objects expressed in terms of `IsTerminal`. -/
 @[to_dual /-- The property of reflecting initial objects expressed in terms of `IsInitial`. -/]
-def IsTerminal.isTerminalOfObj [ReflectsLimit (Functor.empty.{0} C) G] (l : IsTerminal (G.obj X)) :
+noncomputable def IsTerminal.isTerminalOfObj [ReflectsLimit (Functor.empty.{0} C) G]
+    (l : IsTerminal (G.obj X)) :
     IsTerminal X :=
   isLimitOfReflects G ((isLimitMapConeEmptyConeEquiv G X).symm l)
 
@@ -56,7 +56,7 @@ def IsTerminal.isTerminalOfObj [ReflectsLimit (Functor.empty.{0} C) G] (l : IsTe
 `IsTerminal`. -/
 @[to_dual
 /-- A functor that preserves and reflects initial objects induces an equivalence on `IsInitial`. -/]
-def IsTerminal.isTerminalIffObj [PreservesLimit (Functor.empty.{0} C) G]
+noncomputable def IsTerminal.isTerminalIffObj [PreservesLimit (Functor.empty.{0} C) G]
     [ReflectsLimit (Functor.empty.{0} C) G] (X : C) :
     IsTerminal X ≃ IsTerminal (G.obj X) where
   toFun := IsTerminal.isTerminalObj G X
@@ -81,7 +81,7 @@ object is terminal.
 /-- If `G` preserves the initial object and `C` has an initial object, then the image of the initial
 object is initial.
 -/]
-def isLimitOfHasTerminalOfPreservesLimit [PreservesLimit (Functor.empty.{0} C) G] :
+noncomputable def isLimitOfHasTerminalOfPreservesLimit [PreservesLimit (Functor.empty.{0} C) G] :
     IsTerminal (G.obj (⊤_ C)) :=
   terminalIsTerminal.isTerminalObj G (⊤_ C)
 
@@ -134,7 +134,7 @@ variable [PreservesLimit (Functor.empty.{0} C) G]
 -/
 @[to_dual PreservesInitial.iso
 /-- If `G` preserves initial objects, then the initial comparison map for `G` is an isomorphism. -/]
-def PreservesTerminal.iso : G.obj (⊤_ C) ≅ ⊤_ D :=
+noncomputable def PreservesTerminal.iso : G.obj (⊤_ C) ≅ ⊤_ D :=
   (isLimitOfHasTerminalOfPreservesLimit G).conePointUniqueUpToIso (limit.isLimit _)
 
 @[to_dual (attr := simp) PreservesInitial.iso_hom]

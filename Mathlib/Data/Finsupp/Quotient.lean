@@ -14,8 +14,6 @@ public import Mathlib.Data.Set.Finite.Lattice
 
 @[expose] public section
 
-noncomputable section
-
 open Finset Function
 
 variable {α β : Type*}
@@ -25,7 +23,7 @@ namespace Quot
 variable {r : α → α → Prop} [Zero β] (f : α →₀ β) (h : ∀ a b, r a b → f a = f b)
 
 /-- Lift a function `α →₀ β` to `Quot r →₀ β`. -/
-protected def liftFinsupp : Quot r →₀ β := by
+protected noncomputable def liftFinsupp : Quot r →₀ β := by
   classical
   refine ⟨image (mk r) f.support, Quot.lift f h, fun a => ⟨?_, ?_⟩⟩
   · rw [mem_image]; rintro ⟨b, hb, rfl⟩; exact Finsupp.mem_support_iff.mp hb
@@ -44,7 +42,7 @@ namespace Quotient
 variable {s : Setoid α} [Zero β] (f : α →₀ β) (h : ∀ a b, s a b → f a = f b)
 
 /-- Lift a function `α →₀ β` to `Quot r →₀ β`. -/
-protected def liftFinsupp : Quotient s →₀ β :=
+protected noncomputable def liftFinsupp : Quotient s →₀ β :=
   Quot.liftFinsupp f h
 
 @[simp]
@@ -59,7 +57,7 @@ variable (s : Setoid α) [Zero β]
 
 /-- Finitely supported functions on `α` that are constant on the classes of `s` correspond to
 finitely supported functions on `Quotient s`, provided the classes are finite. -/
-def liftFinsuppEquiv (hs : ∀ a, {b | s b a}.Finite) :
+noncomputable def liftFinsuppEquiv (hs : ∀ a, {b | s b a}.Finite) :
     {f : α →₀ β // ∀ a b, s a b → f a = f b} ≃ (Quotient s →₀ β) where
   toFun f := Quotient.liftFinsupp f.val f.property
   invFun f := ⟨Finsupp.ofSupportFinite (f ∘ Quotient.mk s) <| by

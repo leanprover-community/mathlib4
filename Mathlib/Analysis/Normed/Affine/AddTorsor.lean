@@ -21,7 +21,7 @@ This file contains lemmas about normed additive torsors over normed spaces.
 
 @[expose] public section
 
-noncomputable section
+section
 
 open NNReal
 
@@ -305,7 +305,8 @@ alias nndist_midpoint_midpoint_le := nnDist_midpoint_midpoint_le
 
 /-- A continuous map between two normed affine spaces is an affine map provided that
 it sends midpoints to midpoints. -/
-def AffineMap.ofMapMidpoint (f : P → Q) (h : ∀ x y, f (midpoint ℝ x y) = midpoint ℝ (f x) (f y))
+noncomputable def AffineMap.ofMapMidpoint (f : P → Q)
+    (h : ∀ x y, f (midpoint ℝ x y) = midpoint ℝ (f x) (f y))
     (hfc : Continuous f) : P →ᵃ[ℝ] Q :=
   let c := Classical.arbitrary P
   AffineMap.mk' f (↑((AddMonoidHom.ofMapMidpoint ℝ ℝ

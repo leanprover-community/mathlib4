@@ -54,7 +54,7 @@ Convergence:
   convergence radius `1`.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace Complex
 
@@ -67,7 +67,7 @@ variable {p q : ℕ}
 variable {a : Multiset ℂ} {b : Multiset ℂ} {n m : ℕ} {j k : ℂ}
 
 /-- The coefficients of the regularized hypergeometric series. -/
-def regularizedHGFunCoeff (a : Multiset ℂ) (b : Multiset ℂ) (n : ℕ) : ℂ :=
+noncomputable def regularizedHGFunCoeff (a : Multiset ℂ) (b : Multiset ℂ) (n : ℕ) : ℂ :=
   (a.map (ascPochhammer ℂ n).eval).prod / (n ! * (b.map (Gamma <| · + n)).prod)
 
 local notation "C" => regularizedHGFunCoeff
@@ -197,7 +197,7 @@ theorem multiset_prod_div_multiset_prod_mul (a : Multiset ℂ) (b : Multiset ℂ
 
 variable (a b) in
 /-- The regularized hypergeometric series. -/
-def regularizedHGFunSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
+noncomputable def regularizedHGFunSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
   .ofScalars ℂ (C a b)
 
 @[simp]
@@ -213,7 +213,7 @@ theorem regularizedHGFunSeries_eq_zero :
 
 variable (a b) in
 /-- The regularized hypergeometric function. -/
-def regularizedHGFun (z : ℂ) : ℂ := (regularizedHGFunSeries a b).sum z
+noncomputable def regularizedHGFun (z : ℂ) : ℂ := (regularizedHGFunSeries a b).sum z
 
 @[simp]
 theorem regularizedHGFun_zero : regularizedHGFun a b 0 = C a b 0 := by
@@ -462,11 +462,11 @@ end ZeroZero
 section Gaussian
 
 /-- The regularized Gaussian hypergeometric function. -/
-def regularizedGaussHGFunSeries (a b c : ℂ) : FormalMultilinearSeries ℂ ℂ ℂ :=
+noncomputable def regularizedGaussHGFunSeries (a b c : ℂ) : FormalMultilinearSeries ℂ ℂ ℂ :=
   regularizedHGFunSeries {a, b} {c}
 
 /-- The regularized Gaussian hypergeometric function. -/
-def regularizedGaussHGFun (a b c z : ℂ) : ℂ :=
+noncomputable def regularizedGaussHGFun (a b c z : ℂ) : ℂ :=
   (regularizedGaussHGFunSeries a b c).sum z
 
 variable {a b c z : ℂ}

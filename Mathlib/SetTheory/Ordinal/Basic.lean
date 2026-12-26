@@ -59,8 +59,6 @@ for the empty set by convention.
 
 assert_not_exists Module Field
 
-noncomputable section
-
 open Function Cardinal Set Equiv Order
 open scoped Cardinal InitialSeg
 
@@ -228,7 +226,8 @@ To define a function on ordinals, it suffices to define them on order types of w
 Since `LinearOrder` is data-carrying, `liftOnWellOrder_type` is not a definitional equality, unlike
 `Quotient.liftOn_mk` which is always def-eq.
 -/
-def liftOnWellOrder {δ : Sort v} (o : Ordinal) (f : ∀ (α) [LinearOrder α] [WellFoundedLT α], δ)
+noncomputable def liftOnWellOrder {δ : Sort v} (o : Ordinal)
+    (f : ∀ (α) [LinearOrder α] [WellFoundedLT α], δ)
     (c : ∀ (α) [LinearOrder α] [WellFoundedLT α] (β) [LinearOrder β] [WellFoundedLT β],
       typeLT α = typeLT β → f α = f β) : δ :=
   Quotient.liftOn o (fun w ↦ @f w.α (linearOrderOfSTO w.r) w.wo.wf)
@@ -282,7 +281,7 @@ instance partialOrder : PartialOrder Ordinal where
     Quotient.inductionOn₂ a b fun _ _ ⟨h₁⟩ ⟨h₂⟩ =>
       Quot.sound ⟨InitialSeg.antisymm h₁ h₂⟩
 
-instance : LinearOrder Ordinal :=
+noncomputable instance : LinearOrder Ordinal :=
   { (inferInstance : PartialOrder Ordinal) with
     le_total := fun a b => Quotient.inductionOn₂ a b fun ⟨_, r, _⟩ ⟨_, s, _⟩ =>
       (InitialSeg.total r s).recOn (fun f => Or.inl ⟨f⟩) fun f => Or.inr ⟨f⟩
@@ -407,7 +406,8 @@ That is, `enum` maps an initial segment of the ordinals, those less than the ord
 the elements of `α`.
 -/
 @[simps! symm_apply_coe]
-def enum (r : α → α → Prop) [IsWellOrder α r] : (· < · : Iio (type r) → Iio (type r) → Prop) ≃r r :=
+noncomputable def enum (r : α → α → Prop) [IsWellOrder α r] :
+    (· < · : Iio (type r) → Iio (type r) → Prop) ≃r r :=
   (typein r).subrelIso
 
 @[simp]
@@ -472,7 +472,7 @@ instance lt_wf : WellFoundedLT Ordinal :=
 instance wellFoundedRelation : WellFoundedRelation Ordinal :=
   WellFoundedLT.toWellFoundedRelation
 
-instance : ConditionallyCompleteLinearOrderBot Ordinal :=
+noncomputable instance : ConditionallyCompleteLinearOrderBot Ordinal :=
   WellFoundedLT.conditionallyCompleteLinearOrderBot _
 
 theorem typein_apply {α β} {r : α → α → Prop} {s : β → β → Prop} [IsWellOrder α r] [IsWellOrder β s]
@@ -662,7 +662,7 @@ Ordinal.ToType.toOrd : o.ToType → Iio o
 abbrev ToType (o : Ordinal.{u}) : Type u :=
   Shrink (Iio o)
 
-instance (o : Ordinal) : WellFoundedRelation o.ToType :=
+noncomputable instance (o : Ordinal) : WellFoundedRelation o.ToType :=
   WellFoundedLT.toWellFoundedRelation
 
 noncomputable instance (o : Ordinal) : SuccOrder o.ToType :=
@@ -898,7 +898,7 @@ instance uniqueIioOne : Unique (Iio (1 : Ordinal)) where
 theorem Iio_one_default_eq : (default : Iio (1 : Ordinal)) = ⟨0, zero_lt_one' Ordinal⟩ :=
   rfl
 
-instance uniqueToTypeOne : Unique (ToType 1) where
+noncomputable instance uniqueToTypeOne : Unique (ToType 1) where
   default := enum (α := ToType 1) (· < ·) ⟨0, by simp⟩
   uniq a := by
     rw [← enum_typein (α := ToType 1) (· < ·) a]
@@ -966,7 +966,7 @@ open Ordinal
 
 /-- The ordinal corresponding to a cardinal `c` is the least ordinal whose cardinal is `c`. -/
 @[no_expose]
-def ord (c : Cardinal) : Ordinal :=
+noncomputable def ord (c : Cardinal) : Ordinal :=
   Quot.liftOn c (fun α : Type u => ⨅ r : { r // IsWellOrder α r }, @type α r.val r.property) <| by
   rintro α β ⟨f⟩
   refine congr_arg sInf <| ext fun o ↦ ⟨?_, ?_⟩ <;>
@@ -1011,7 +1011,7 @@ theorem gc_ord_card : GaloisConnection ord card := by
     exact (ord_le_type _).trans g.ordinal_type_le
 
 /-- Galois coinsertion between `Cardinal.ord` and `Ordinal.card`. -/
-def gciOrdCard : GaloisCoinsertion ord card :=
+noncomputable def gciOrdCard : GaloisCoinsertion ord card :=
   gc_ord_card.toGaloisCoinsertion fun c ↦ c.card_ord.le
 
 theorem ord_le {c o} : ord c ≤ o ↔ c ≤ o.card :=

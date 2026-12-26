@@ -29,8 +29,6 @@ algebras.
 
 public section
 
-noncomputable section
-
 namespace RootPairing.GeckConstruction
 
 open Function Submodule

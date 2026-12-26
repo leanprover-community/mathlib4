@@ -42,8 +42,6 @@ we made everything classical.
 
 @[expose] public section
 
-noncomputable section
-
 universe w w' v u
 
 open CategoryTheory
@@ -214,7 +212,8 @@ instance (B : Bicone F) (j : J) : IsSplitEpi (B.π j) := (B.retract j).instIsSpl
 open scoped Classical in
 /-- We can turn any limit cone over a discrete collection of objects into a bicone. -/
 @[implicit_reducible, simps]
-def ofLimitCone {f : J → C} {t : Cone (Discrete.functor f)} (ht : IsLimit t) : Bicone f where
+noncomputable def ofLimitCone {f : J → C} {t : Cone (Discrete.functor f)} (ht : IsLimit t) :
+    Bicone f where
   pt := t.pt
   π j := t.π.app ⟨j⟩
   ι j := ht.lift (Fan.mk _ fun j' => if h : j = j' then eqToHom (congr_arg f h) else 0)
@@ -230,7 +229,7 @@ theorem ι_of_isLimit {f : J → C} {t : Bicone f} (ht : IsLimit t.toCone) (j : 
 open scoped Classical in
 /-- We can turn any colimit cocone over a discrete collection of objects into a bicone. -/
 @[implicit_reducible, simps]
-def ofColimitCocone {f : J → C} {t : Cocone (Discrete.functor f)} (ht : IsColimit t) :
+noncomputable def ofColimitCocone {f : J → C} {t : Cocone (Discrete.functor f)} (ht : IsColimit t) :
     Bicone f where
   pt := t.pt
   π j := ht.desc (Cofan.mk _ fun j' => if h : j' = j then eqToHom (congr_arg f h) else 0)
@@ -327,23 +326,26 @@ theorem HasBiproduct.mk {F : J → C} (d : LimitBicone F) : HasBiproduct F :=
   ⟨Nonempty.intro d⟩
 
 /-- Use the axiom of choice to extract explicit `BiproductData F` from `HasBiproduct F`. -/
-def getBiproductData (F : J → C) [HasBiproduct F] : LimitBicone F :=
+noncomputable def getBiproductData (F : J → C) [HasBiproduct F] : LimitBicone F :=
   Classical.choice HasBiproduct.exists_biproduct
 
 /-- A bicone for `F` which is both a limit cone and a colimit cocone. -/
-def biproduct.bicone (F : J → C) [HasBiproduct F] : Bicone F :=
+noncomputable def biproduct.bicone (F : J → C) [HasBiproduct F] : Bicone F :=
   (getBiproductData F).bicone
 
 /-- `biproduct.bicone F` is a bilimit bicone. -/
-def biproduct.isBilimit (F : J → C) [HasBiproduct F] : (biproduct.bicone F).IsBilimit :=
+noncomputable def biproduct.isBilimit (F : J → C) [HasBiproduct F] :
+    (biproduct.bicone F).IsBilimit :=
   (getBiproductData F).isBilimit
 
 /-- `biproduct.bicone F` is a limit cone. -/
-def biproduct.isLimit (F : J → C) [HasBiproduct F] : IsLimit (biproduct.bicone F).toCone :=
+noncomputable def biproduct.isLimit (F : J → C) [HasBiproduct F] :
+    IsLimit (biproduct.bicone F).toCone :=
   (getBiproductData F).isBilimit.isLimit
 
 /-- `biproduct.bicone F` is a colimit cocone. -/
-def biproduct.isColimit (F : J → C) [HasBiproduct F] : IsColimit (biproduct.bicone F).toCocone :=
+noncomputable def biproduct.isColimit (F : J → C) [HasBiproduct F] :
+    IsColimit (biproduct.bicone F).toCocone :=
   (getBiproductData F).isBilimit.isColimit
 
 instance (priority := 100) hasProduct_of_hasBiproduct [HasBiproduct F] : HasProduct F :=
@@ -410,7 +412,7 @@ variable {C}
 
 /-- The isomorphism between the specified limit and the specified colimit for
 a functor with a bilimit. -/
-def biproductIso (F : J → C) [HasBiproduct F] : Limits.piObj F ≅ Limits.sigmaObj F :=
+noncomputable def biproductIso (F : J → C) [HasBiproduct F] : Limits.piObj F ≅ Limits.sigmaObj F :=
   (IsLimit.conePointUniqueUpToIso (limit.isLimit _) (biproduct.isLimit F)).trans <|
     IsColimit.coconePointUniqueUpToIso (biproduct.isColimit F) (colimit.isColimit _)
 
@@ -420,14 +422,14 @@ variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 /-- `biproduct f` computes the biproduct of a family of elements `f`. (It is defined as an
 abbreviation for `limit (Discrete.functor f)`, so for most facts about `biproduct f`, you will
 just use general facts about limits and colimits.) -/
-abbrev biproduct (f : J → C) [HasBiproduct f] : C :=
+noncomputable abbrev biproduct (f : J → C) [HasBiproduct f] : C :=
   (biproduct.bicone f).pt
 
 @[inherit_doc biproduct]
 notation "⨁ " f:20 => biproduct f
 
 /-- The projection onto a summand of a biproduct. -/
-abbrev biproduct.π (f : J → C) [HasBiproduct f] (b : J) : ⨁ f ⟶ f b :=
+noncomputable abbrev biproduct.π (f : J → C) [HasBiproduct f] (b : J) : ⨁ f ⟶ f b :=
   (biproduct.bicone f).π b
 
 @[simp]
@@ -435,7 +437,7 @@ theorem biproduct.bicone_π (f : J → C) [HasBiproduct f] (b : J) :
     (biproduct.bicone f).π b = biproduct.π f b := rfl
 
 /-- The inclusion into a summand of a biproduct. -/
-abbrev biproduct.ι (f : J → C) [HasBiproduct f] (b : J) : f b ⟶ ⨁ f :=
+noncomputable abbrev biproduct.ι (f : J → C) [HasBiproduct f] (b : J) : f b ⟶ ⨁ f :=
   (biproduct.bicone f).ι b
 
 @[simp]
@@ -471,11 +473,13 @@ theorem biproduct.π_comp_eqToHom (f : J → C) [HasBiproduct f] {j j' : J} (w :
   simp [*]
 
 /-- Given a collection of maps into the summands, we obtain a map into the biproduct. -/
-abbrev biproduct.lift {f : J → C} [HasBiproduct f] {P : C} (p : ∀ b, P ⟶ f b) : P ⟶ ⨁ f :=
+noncomputable abbrev biproduct.lift {f : J → C} [HasBiproduct f] {P : C} (p : ∀ b, P ⟶ f b) :
+    P ⟶ ⨁ f :=
   (biproduct.isLimit f).lift (Fan.mk P p)
 
 /-- Given a collection of maps out of the summands, we obtain a map out of the biproduct. -/
-abbrev biproduct.desc {f : J → C} [HasBiproduct f] {P : C} (p : ∀ b, f b ⟶ P) : ⨁ f ⟶ P :=
+noncomputable abbrev biproduct.desc {f : J → C} [HasBiproduct f] {P : C} (p : ∀ b, f b ⟶ P) :
+    ⨁ f ⟶ P :=
   (biproduct.isColimit f).desc (Cofan.mk P p)
 
 @[reassoc (attr := simp)]
@@ -488,14 +492,16 @@ theorem biproduct.ι_desc {f : J → C} [HasBiproduct f] {P : C} (p : ∀ b, f b
 
 /-- Given a collection of maps between corresponding summands of a pair of biproducts
 indexed by the same type, we obtain a map between the biproducts. -/
-abbrev biproduct.map {f g : J → C} [HasBiproduct f] [HasBiproduct g] (p : ∀ b, f b ⟶ g b) :
+noncomputable abbrev biproduct.map {f g : J → C} [HasBiproduct f] [HasBiproduct g]
+    (p : ∀ b, f b ⟶ g b) :
     ⨁ f ⟶ ⨁ g :=
   IsLimit.map (biproduct.bicone f).toCone (biproduct.isLimit g)
     (Discrete.natTrans (fun j => p j.as))
 
 /-- An alternative to `biproduct.map` constructed via colimits.
 This construction only exists in order to show it is equal to `biproduct.map`. -/
-abbrev biproduct.map' {f g : J → C} [HasBiproduct f] [HasBiproduct g] (p : ∀ b, f b ⟶ g b) :
+noncomputable abbrev biproduct.map' {f g : J → C} [HasBiproduct f] [HasBiproduct g]
+    (p : ∀ b, f b ⟶ g b) :
     ⨁ f ⟶ ⨁ g :=
   IsColimit.map (biproduct.isColimit f) (biproduct.bicone g).toCocone
     (Discrete.natTrans fun j => p j.as)
@@ -513,7 +519,7 @@ theorem biproduct.hom_ext' {f : J → C} [HasBiproduct f] {Z : C} (g h : ⨁ f �
   (biproduct.isColimit f).hom_ext fun j => w j.as
 
 /-- The canonical isomorphism between the chosen biproduct and the chosen product. -/
-def biproduct.isoProduct (f : J → C) [HasBiproduct f] : ⨁ f ≅ ∏ᶜ f :=
+noncomputable def biproduct.isoProduct (f : J → C) [HasBiproduct f] : ⨁ f ≅ ∏ᶜ f :=
   IsLimit.conePointUniqueUpToIso (biproduct.isLimit f) (limit.isLimit _)
 
 @[simp]
@@ -527,7 +533,7 @@ theorem biproduct.isoProduct_inv {f : J → C} [HasBiproduct f] :
   biproduct.hom_ext _ _ fun j => by simp [Iso.inv_comp_eq]
 
 /-- The canonical isomorphism between the chosen biproduct and the chosen coproduct. -/
-def biproduct.isoCoproduct (f : J → C) [HasBiproduct f] : ⨁ f ≅ ∐ f :=
+noncomputable def biproduct.isoCoproduct (f : J → C) [HasBiproduct f] : ⨁ f ≅ ∐ f :=
   IsColimit.coconePointUniqueUpToIso (biproduct.isColimit f) (colimit.isColimit _)
 
 @[simp]
@@ -543,7 +549,7 @@ theorem biproduct.isoCoproduct_hom {f : J → C} [HasBiproduct f] :
 /-- If a category has biproducts of a shape `J`, its `colim` and `lim` functor on diagrams over `J`
 are isomorphic. -/
 @[simps!]
-def HasBiproductsOfShape.colimIsoLim [HasBiproductsOfShape J C] :
+noncomputable def HasBiproductsOfShape.colimIsoLim [HasBiproductsOfShape J C] :
     colim (J := Discrete J) (C := C) ≅ lim :=
   NatIso.ofComponents (fun F => (Sigma.isoColimit F).symm ≪≫
       (biproduct.isoCoproduct _).symm ≪≫ biproduct.isoProduct _ ≪≫ Pi.isoLimit F)
@@ -592,7 +598,8 @@ theorem biproduct.lift_map {f g : J → C} [HasBiproduct f] [HasBiproduct g] {P 
 /-- Given a collection of isomorphisms between corresponding summands of a pair of biproducts
 indexed by the same type, we obtain an isomorphism between the biproducts. -/
 @[simps]
-def biproduct.mapIso {f g : J → C} [HasBiproduct f] [HasBiproduct g] (p : ∀ b, f b ≅ g b) :
+noncomputable def biproduct.mapIso {f g : J → C} [HasBiproduct f] [HasBiproduct g]
+    (p : ∀ b, f b ≅ g b) :
     ⨁ f ≅ ⨁ g where
   hom := biproduct.map fun b => (p b).hom
   inv := biproduct.map fun b => (p b).inv
@@ -638,7 +645,8 @@ Unfortunately there are two natural ways to define each direction of this isomor
 We give the alternative definitions as lemmas below.
 -/
 @[simps]
-def biproduct.whiskerEquiv {f : J → C} {g : K → C} (e : J ≃ K) (w : ∀ j, g (e j) ≅ f j)
+noncomputable def biproduct.whiskerEquiv {f : J → C} {g : K → C} (e : J ≃ K)
+    (w : ∀ j, g (e j) ≅ f j)
     [HasBiproduct f] [HasBiproduct g] : ⨁ f ≅ ⨁ g where
   hom := biproduct.desc fun j => (w j).inv ≫ biproduct.ι g (e j)
   inv := biproduct.desc fun k => eqToHom (by simp) ≫ (w (e.symm k)).hom ≫ biproduct.ι f _
@@ -704,7 +712,7 @@ instance {ι} (f : ι → Type*) (g : (i : ι) → (f i) → C)
 
 /-- An iterated biproduct is a biproduct over a sigma type. -/
 @[simps]
-def biproductBiproductIso {ι} (f : ι → Type*) (g : (i : ι) → (f i) → C)
+noncomputable def biproductBiproductIso {ι} (f : ι → Type*) (g : (i : ι) → (f i) → C)
     [∀ i, HasBiproduct (g i)] [HasBiproduct fun i => ⨁ g i] :
     (⨁ fun i => ⨁ g i) ≅ (⨁ fun p : Σ i, f i => g p.1 p.2) where
   hom := biproduct.lift fun ⟨i, x⟩ => biproduct.π _ i ≫ biproduct.π _ x
@@ -719,12 +727,12 @@ variable (p : J → Prop) [HasBiproduct (Subtype.restrict p f)]
 
 /-- The canonical morphism from the biproduct over a restricted index type to the biproduct of
 the full index type. -/
-def biproduct.fromSubtype : ⨁ Subtype.restrict p f ⟶ ⨁ f :=
+noncomputable def biproduct.fromSubtype : ⨁ Subtype.restrict p f ⟶ ⨁ f :=
   biproduct.desc fun j => biproduct.ι _ j.val
 
 /-- The canonical morphism from a biproduct to the biproduct over a restriction of its index
 type. -/
-def biproduct.toSubtype : ⨁ f ⟶ ⨁ Subtype.restrict p f :=
+noncomputable def biproduct.toSubtype : ⨁ f ⟶ ⨁ Subtype.restrict p f :=
   biproduct.lift fun _ => biproduct.π _ _
 
 @[reassoc (attr := simp)]
@@ -817,7 +825,7 @@ variable (f : J → C) (i : J) [HasBiproduct f] [HasBiproduct (Subtype.restrict 
 open scoped Classical in
 /-- The kernel of `biproduct.π f i` is the inclusion from the biproduct which omits `i`
 from the index set `J` into the biproduct over `J`. -/
-def biproduct.isLimitFromSubtype :
+noncomputable def biproduct.isLimitFromSubtype :
     IsLimit (KernelFork.ofι (biproduct.fromSubtype f fun j => j ≠ i) (by simp) :
     KernelFork (biproduct.π f i)) :=
   Fork.IsLimit.mk' _ fun s =>
@@ -837,13 +845,14 @@ instance : HasKernel (biproduct.π f i) :=
 
 /-- The kernel of `biproduct.π f i` is `⨁ Subtype.restrict {i}ᶜ f`. -/
 @[simps!]
-def kernelBiproductπIso : kernel (biproduct.π f i) ≅ ⨁ Subtype.restrict (fun j => j ≠ i) f :=
+noncomputable def kernelBiproductπIso :
+    kernel (biproduct.π f i) ≅ ⨁ Subtype.restrict (fun j => j ≠ i) f :=
   limit.isoLimitCone ⟨_, biproduct.isLimitFromSubtype f i⟩
 
 open scoped Classical in
 /-- The cokernel of `biproduct.ι f i` is the projection from the biproduct over the index set `J`
 onto the biproduct omitting `i`. -/
-def biproduct.isColimitToSubtype :
+noncomputable def biproduct.isColimitToSubtype :
     IsColimit (CokernelCofork.ofπ (biproduct.toSubtype f fun j => j ≠ i) (by simp) :
     CokernelCofork (biproduct.ι f i)) :=
   Cofork.IsColimit.mk' _ fun s =>
@@ -862,7 +871,8 @@ instance : HasCokernel (biproduct.ι f i) :=
 
 /-- The cokernel of `biproduct.ι f i` is `⨁ Subtype.restrict {i}ᶜ f`. -/
 @[simps!]
-def cokernelBiproductιIso : cokernel (biproduct.ι f i) ≅ ⨁ Subtype.restrict (fun j => j ≠ i) f :=
+noncomputable def cokernelBiproductιIso :
+    cokernel (biproduct.ι f i) ≅ ⨁ Subtype.restrict (fun j => j ≠ i) f :=
   colimit.isoColimitCocone ⟨_, biproduct.isColimitToSubtype f i⟩
 
 end
@@ -875,7 +885,7 @@ variable {K : Type} [Finite K] [HasFiniteBiproducts C] (f : K → C)
 /-- The limit cone exhibiting `⨁ Subtype.restrict pᶜ f` as the kernel of
 `biproduct.toSubtype f p` -/
 @[simps, implicit_reducible]
-def kernelForkBiproductToSubtype (p : K → Prop) :
+noncomputable def kernelForkBiproductToSubtype (p : K → Prop) :
     LimitCone (parallelPair (biproduct.toSubtype f p) 0) where
   cone :=
     KernelFork.ofι (biproduct.fromSubtype f pᶜ)
@@ -905,14 +915,14 @@ instance (p : K → Prop) : HasKernel (biproduct.toSubtype f p) :=
 
 /-- The kernel of `biproduct.toSubtype f p` is `⨁ Subtype.restrict pᶜ f`. -/
 @[simps!]
-def kernelBiproductToSubtypeIso (p : K → Prop) :
+noncomputable def kernelBiproductToSubtypeIso (p : K → Prop) :
     kernel (biproduct.toSubtype f p) ≅ ⨁ Subtype.restrict pᶜ f :=
   limit.isoLimitCone (kernelForkBiproductToSubtype f p)
 
 /-- The colimit cocone exhibiting `⨁ Subtype.restrict pᶜ f` as the cokernel of
 `biproduct.fromSubtype f p` -/
 @[simps, implicit_reducible]
-def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
+noncomputable def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
     ColimitCocone (parallelPair (biproduct.fromSubtype f p) 0) where
   cocone :=
     CokernelCofork.ofπ (biproduct.toSubtype f pᶜ)
@@ -942,7 +952,7 @@ instance (p : K → Prop) : HasCokernel (biproduct.fromSubtype f p) :=
 
 /-- The cokernel of `biproduct.fromSubtype f p` is `⨁ Subtype.restrict pᶜ f`. -/
 @[simps!]
-def cokernelBiproductFromSubtypeIso (p : K → Prop) :
+noncomputable def cokernelBiproductFromSubtypeIso (p : K → Prop) :
     cokernel (biproduct.fromSubtype f p) ≅ ⨁ Subtype.restrict pᶜ f :=
   colimit.isoColimitCocone (cokernelCoforkBiproductFromSubtype f p)
 
@@ -956,7 +966,7 @@ variable {J : Type*} [Finite J] {K : Type} [Finite K] {C : Type u} [Category.{v}
   [HasZeroMorphisms C] [HasFiniteBiproducts C] {f : J → C} {g : K → C}
 
 /-- Convert a (dependently typed) matrix to a morphism of biproducts. -/
-def biproduct.matrix (m : ∀ j k, f j ⟶ g k) : ⨁ f ⟶ ⨁ g :=
+noncomputable def biproduct.matrix (m : ∀ j k, f j ⟶ g k) : ⨁ f ⟶ ⨁ g :=
   biproduct.desc fun j => biproduct.lift fun k => m j k
 
 @[reassoc (attr := simp)]
@@ -971,7 +981,7 @@ theorem biproduct.ι_matrix (m : ∀ j k, f j ⟶ g k) (j : J) :
   simp [biproduct.matrix]
 
 /-- Extract the matrix components from a morphism of biproducts. -/
-def biproduct.components (m : ⨁ f ⟶ ⨁ g) (j : J) (k : K) : f j ⟶ g k :=
+noncomputable def biproduct.components (m : ⨁ f ⟶ ⨁ g) (j : J) (k : K) : f j ⟶ g k :=
   biproduct.ι f j ≫ m ≫ biproduct.π g k
 
 @[simp]
@@ -986,7 +996,7 @@ theorem biproduct.components_matrix (m : ⨁ f ⟶ ⨁ g) :
 
 /-- Morphisms between direct sums are matrices. -/
 @[simps]
-def biproduct.matrixEquiv : (⨁ f ⟶ ⨁ g) ≃ ∀ j k, f j ⟶ g k where
+noncomputable def biproduct.matrixEquiv : (⨁ f ⟶ ⨁ g) ≃ ∀ j k, f j ⟶ g k where
   toFun := biproduct.components
   invFun := biproduct.matrix
   left_inv := biproduct.components_matrix
@@ -1025,7 +1035,8 @@ but in the case of biproducts we can give an isomorphism with particularly nice 
 properties, namely that `biproduct.lift b.π` and `biproduct.desc b.ι` are inverses of each
 other. -/
 @[simps]
-def biproduct.uniqueUpToIso (f : J → C) [HasBiproduct f] {b : Bicone f} (hb : b.IsBilimit) :
+noncomputable def biproduct.uniqueUpToIso (f : J → C) [HasBiproduct f] {b : Bicone f}
+    (hb : b.IsBilimit) :
     b.pt ≅ ⨁ f where
   hom := biproduct.lift b.π
   inv := biproduct.desc b.ι
@@ -1068,7 +1079,7 @@ instance (priority := 100) hasBiproduct_unique [Subsingleton J] [Nonempty J] (f 
 
 /-- A biproduct over an index type with exactly one term is just the object over that term. -/
 @[simps!]
-def biproductUniqueIso [Unique J] (f : J → C) : ⨁ f ≅ f default :=
+noncomputable def biproductUniqueIso [Unique J] (f : J → C) : ⨁ f ≅ f default :=
   (biproduct.uniqueUpToIso _ (limitBiconeOfUnique f).isBilimit).symm
 
 end

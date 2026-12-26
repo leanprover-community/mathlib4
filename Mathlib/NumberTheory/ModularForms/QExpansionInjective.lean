@@ -41,7 +41,7 @@ of `Γ`, exhibits infinitely many roots of that Laurent polynomial, so all its c
 vanish.
 -/
 
-public noncomputable section
+public section
 
 open DirectSum Function OnePoint UpperHalfPlane ModularFormClass
 open Matrix.GeneralLinearGroup (upperRightHom)
@@ -105,7 +105,8 @@ end GradedCoe
 section WeightLaurent
 
 /-- `denom γ z` as a unit. -/
-private def denomUnit (γ : GL (Fin 2) ℝ) (z : ℍ) : ℂˣ := Units.mk0 _ (denom_ne_zero γ z)
+private noncomputable def denomUnit (γ : GL (Fin 2) ℝ) (z : ℍ) : ℂˣ :=
+  Units.mk0 _ (denom_ne_zero γ z)
 
 @[simp]
 private theorem val_denomUnit (γ : GL (Fin 2) ℝ) (z : ℍ) : (denomUnit γ z : ℂ) = denom γ z := rfl
@@ -113,7 +114,7 @@ private theorem val_denomUnit (γ : GL (Fin 2) ℝ) (z : ℍ) : (denomUnit γ z 
 variable (Γ) in
 /-- The Laurent polynomial `∑ k, (F k z) T ^ k` attached to `F : ⨁ k, ModularForm Γ k` and to a
 point `(z : ℍ)`. -/
-private def weightLaurent (z : ℍ) : (⨁ k, ModularForm Γ k) →+ ℂ[T;T⁻¹] :=
+private noncomputable def weightLaurent (z : ℍ) : (⨁ k, ModularForm Γ k) →+ ℂ[T;T⁻¹] :=
   toAddMonoid fun k ↦
     { toFun := fun f ↦ LaurentPolynomial.C (f z) * LaurentPolynomial.T k
       map_zero' := by simp

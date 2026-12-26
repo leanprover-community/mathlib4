@@ -165,10 +165,10 @@ lemma setIntegral_support_birkhoffMax_nonneg (hf : MeasurePreserving f μ μ) (h
 
 end MeasurePreserving
 
-noncomputable section BirkhoffSup
+section BirkhoffSup
 
 /-- The supremum of the Birkhoff sums of `g` along orbits of `f`. -/
-def birkhoffSumSup (f : α → α) (g : α → ℝ) (x : α) : EReal :=
+noncomputable def birkhoffSumSup (f : α → α) (g : α → ℝ) (x : α) : EReal :=
   ⨆ n, ↑(birkhoffSum f g n x)
 
 lemma birkhoffSumSup_eq_iSup_birkhoffMax :
@@ -177,7 +177,7 @@ lemma birkhoffSumSup_eq_iSup_birkhoffMax :
     ← map_partialSups]
 
 /-- The maximal ergodic operator: the supremum of the Birkhoff averages of `g`. -/
-def birkhoffAverageSup (f : α → α) (g : α → ℝ) (x : α) : EReal :=
+noncomputable def birkhoffAverageSup (f : α → α) (g : α → ℝ) (x : α) : EReal :=
   ⨆ n, ↑(birkhoffAverage ℝ f g n x)
 
 end BirkhoffSup

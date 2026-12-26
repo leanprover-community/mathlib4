@@ -67,8 +67,6 @@ dedekind domain, dedekind ring, adic valuation
 
 @[expose] public section
 
-noncomputable section
-
 open WithZero Multiplicative IsDedekindDomain
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] {K S : Type*} [Field K] [CommSemiring S]
@@ -82,7 +80,7 @@ open scoped Classical in
 /-- The additive `v`-adic valuation of `r : R` is the exponent of `v` in the factorization of the
 ideal `(r)`, if `r` is nonzero, or infinity, if `r = 0`. `intValuationDef` is the corresponding
 multiplicative valuation. -/
-def intValuationDef (r : R) : ℤᵐ⁰ :=
+noncomputable def intValuationDef (r : R) : ℤᵐ⁰ :=
   if r = 0 then 0
   else
     exp (-(Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {r} : Ideal R)).factors : ℤ)
@@ -166,7 +164,7 @@ theorem intValuation.map_add_le_max' (x y : R) :
         exact v.associates_irreducible
 
 /-- The `v`-adic valuation on `R`. -/
-def intValuation : Valuation R ℤᵐ⁰ where
+noncomputable def intValuation : Valuation R ℤᵐ⁰ where
   toFun := v.intValuationDef
   map_zero' := intValuation.map_zero' v
   map_one' := intValuation.map_one' v
@@ -321,7 +319,7 @@ variable (K) in
 /-- The `v`-adic valuation of `x : K` is the valuation of `r` divided by the valuation of `s`,
 where `r` and `s` are chosen so that `x = r/s`. -/
 @[no_expose]
-def valuation (v : HeightOneSpectrum R) : Valuation K ℤᵐ⁰ :=
+noncomputable def valuation (v : HeightOneSpectrum R) : Valuation K ℤᵐ⁰ :=
   v.intValuation.extendToLocalization
     (fun r hr => Set.mem_compl <| v.intValuation_ne_zero' ⟨r, hr⟩) K
 
@@ -486,7 +484,7 @@ local instance : IsLocalRing (subalgebra.ofField K _ v.asIdeal.primeCompl_le_non
 variable (K) in
 /-- Given a Dedekind domain `R` in `K`, its field of fractions, the localization of `R` at
 a nonzero prime is a valuation subring of `K`. -/
-def valuationSubringAtPrime : ValuationSubring K :=
+noncomputable def valuationSubringAtPrime : ValuationSubring K :=
   .ofSubring (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors).toSubring fun x ↦
     by simpa [IsLocalization.IsInteger] using ValuationRing.isInteger_or_isInteger
         (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors) x
@@ -503,7 +501,7 @@ theorem valuationSubringAtPrime_le_valuation :
   suffices (valuation K v) (a / (s : K)) ≤ 1 by rwa [division_def (a : K) s] at this
   rwa [valuation_div_le_one_iff (K := K) v a (by aesop) (fun _ ↦ by contradiction)]
 
-instance : Algebra R (valuationSubringAtPrime K v) :=
+noncomputable instance : Algebra R (valuationSubringAtPrime K v) :=
   (subalgebra.ofField K _ v.asIdeal.primeCompl_le_nonZeroDivisors).algebra'
 
 instance : IsScalarTower R (valuationSubringAtPrime K v) K :=
@@ -602,7 +600,7 @@ variable {b : ℝ≥0} (hb : 1 < b) (r : R) (x : K)
 
 /-- The `v`-adic absolute value function on `R` defined as `b` raised to negative `v`-adic
 valuation, for some `b` in `ℝ≥0` -/
-def intAdicAbvDef (r : R) : ℝ≥0 := toNNReal (ne_zero_of_lt hb) (v.intValuation r)
+noncomputable def intAdicAbvDef (r : R) : ℝ≥0 := toNNReal (ne_zero_of_lt hb) (v.intValuation r)
 
 lemma isNonarchimedean_intAdicAbvDef : IsNonarchimedean (v.intAdicAbvDef hb) := by
   intro x y
@@ -613,7 +611,7 @@ lemma isNonarchimedean_intAdicAbvDef : IsNonarchimedean (v.intAdicAbvDef hb) := 
 
 /-- The `v`-adic absolute value on `R` defined as `b` raised to negative `v`-adic
 valuation, for some `b` in `ℝ≥0` -/
-def intAdicAbv : AbsoluteValue R ℝ where
+noncomputable def intAdicAbv : AbsoluteValue R ℝ where
   toFun r := v.intAdicAbvDef hb r
   map_mul' _ _ := by simp [intAdicAbvDef]
   nonneg' _ := zero_le_coe
@@ -637,7 +635,7 @@ theorem intAdicAbv_eq_one_iff : v.intAdicAbv hb r = 1 ↔ r ∉ v.asIdeal := by
 
 /-- The `v`-adic absolute value function on `K` defined as `b` raised to negative `v`-adic
 valuation, for some `b` in `ℝ≥0` -/
-def adicAbvDef (x : K) : ℝ≥0 := toNNReal (ne_zero_of_lt hb) (v.valuation K x)
+noncomputable def adicAbvDef (x : K) : ℝ≥0 := toNNReal (ne_zero_of_lt hb) (v.valuation K x)
 
 lemma isNonarchimedean_adicAbvDef : IsNonarchimedean (α := K) (v.adicAbvDef hb) := by
   intro x y
@@ -648,7 +646,7 @@ lemma isNonarchimedean_adicAbvDef : IsNonarchimedean (α := K) (v.adicAbvDef hb)
 
 /-- The `v`-adic absolute value on `K` defined as `b` raised to negative `v`-adic
 valuation, for some `b` in `ℝ≥0` -/
-def adicAbv : AbsoluteValue K ℝ where
+noncomputable def adicAbv : AbsoluteValue K ℝ where
   toFun x := v.adicAbvDef hb x
   map_mul' _ _ := by simp [adicAbvDef]
   nonneg' _ := zero_le_coe
@@ -708,7 +706,7 @@ end AbsoluteValue
 /-! ### Adic valuations on the units of `K` -/
 
 /-- The multiplicative `v`-adic valuation on `Kˣ`. -/
-def unitValuation : Kˣ →* Multiplicative ℤ :=
+noncomputable def unitValuation : Kˣ →* Multiplicative ℤ :=
   unitsWithZeroEquiv.toMonoidHom.comp <| Units.map <| v.valuation K
 
 @[deprecated (since := "2026-12-23")] alias valuationOfNeZero := unitValuation
@@ -749,7 +747,7 @@ theorem unitValuation_map_algebraMap (x : Rˣ) :
 @[deprecated (since := "2026-12-23")] alias valuation_of_unit_eq := unitValuation_map_algebraMap
 
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
-def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
+noncomputable def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
   QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.unitValuation) <| by
     rintro _ ⟨x, rfl⟩
     simp
@@ -779,7 +777,7 @@ alias valuation_of_unit_mod_eq := unitValuationMod_map_algebraMap
 
 /-- The multiplicative `v`-adic valuation on `Kˣ`, as a function. -/
 @[deprecated unitValuation +typeChanged (since := "2026-11-29")]
-def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
+noncomputable def valuationOfNeZeroToFun (x : Kˣ) : Multiplicative ℤ :=
   v.unitValuation x
 
 @[deprecated coe_unitValuation +typeChanged (since := "2026-11-29")]

@@ -21,8 +21,6 @@ basic compatibility properties with algebraic operations and pushforwards.
 
 @[expose] public section
 
-noncomputable section
-
 open ENNReal
 
 namespace MeasureTheory

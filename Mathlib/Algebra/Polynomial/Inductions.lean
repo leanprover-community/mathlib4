@@ -16,8 +16,6 @@ This file contains lemmas dealing with different flavours of induction on polyno
 
 @[expose] public section
 
-noncomputable section
-
 open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
@@ -32,7 +30,7 @@ variable [Semiring R] {p q : R[X]}
 
 /-- `divX p` returns a polynomial `q` such that `q * X + C (p.coeff 0) = p`.
   It can be used in a semiring where the usual division algorithm is not possible -/
-def divX (p : R[X]) : R[X] :=
+noncomputable def divX (p : R[X]) : R[X] :=
   AddMonoidAlgebra.divOf p 1
 
 @[simp]
@@ -169,7 +167,7 @@ with appropriate restrictions on each term.
 See `recOnHorner` for a variant with a zero base case.
 -/
 @[elab_as_elim]
-def recOnHornerConst {motive : R[X] → Sort*}
+noncomputable def recOnHornerConst {motive : R[X] → Sort*}
     (hC : ∀ a, motive (C a))
     (ha : ∀ p a, (hp : p.coeff 0 = 0) → (hdeg : 0 < p.natDegree) → (ha : a ≠ 0) →
       (ih : motive p) → motive (p + C a))

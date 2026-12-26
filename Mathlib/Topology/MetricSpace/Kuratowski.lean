@@ -21,8 +21,6 @@ Any partially defined Lipschitz map into `ℓ^∞` can be extended to the whole 
 
 @[expose] public section
 
-noncomputable section
-
 open Set Metric TopologicalSpace NNReal ENNReal lp Function
 
 universe u
@@ -102,7 +100,8 @@ open KuratowskiEmbedding
 
 /-- The Kuratowski embedding is an isometric embedding of a separable metric space in `ℓ^∞(ℕ, ℝ)`.
 -/
-def kuratowskiEmbedding (X : Type u) [MetricSpace X] [SeparableSpace X] : X → ℓ^∞(ℕ, ℝ) :=
+noncomputable def kuratowskiEmbedding (X : Type u) [MetricSpace X] [SeparableSpace X] :
+    X → ℓ^∞(ℕ, ℝ) :=
   Classical.choose (KuratowskiEmbedding.exists_isometric_embedding X)
 
 /--
@@ -113,7 +112,8 @@ protected theorem kuratowskiEmbedding.isometry (X : Type u) [MetricSpace X] [Sep
   Classical.choose_spec (exists_isometric_embedding X)
 
 /-- Version of the Kuratowski embedding for nonempty compacts -/
-nonrec def NonemptyCompacts.kuratowskiEmbedding (X : Type u) [MetricSpace X] [CompactSpace X]
+noncomputable nonrec def NonemptyCompacts.kuratowskiEmbedding (X : Type u) [MetricSpace X]
+    [CompactSpace X]
     [Nonempty X] : NonemptyCompacts ℓ^∞(ℕ, ℝ) where
   carrier := range (kuratowskiEmbedding X)
   isCompact' := isCompact_range (kuratowskiEmbedding.isometry X).continuous

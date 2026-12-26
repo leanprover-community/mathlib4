@@ -109,8 +109,6 @@ weak-star, weak dual
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Function Bornology Metric Set Topology Filter
 
 variable {𝕜 M E : Type*}
@@ -203,7 +201,8 @@ Uniform Boundedness Principle, it coincides with the von Neumann bornology whene
 variable (𝕜 E) in
 /-- The family of seminorms on `WeakDual 𝕜 E` given by `fun x f ↦ ‖f x‖`, indexed by `E`.
 This is the seminorm family associated to the weak-\* topology via `WeakDual.pairing`. -/
-def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E := (pairing 𝕜 E).toSeminormFamily
+noncomputable def seminormFamily : SeminormFamily 𝕜 (WeakDual 𝕜 E) E :=
+  (pairing 𝕜 E).toSeminormFamily
 
 @[simp]
 lemma seminormFamily_apply (x : E) (f : WeakDual 𝕜 E) : seminormFamily 𝕜 E x f = ‖f x‖ := rfl
@@ -285,7 +284,7 @@ variable (𝕜)
 
 /-- The polar set `polar 𝕜 s` of `s : Set E` seen as a subset of the dual of `E` with the
 weak-star topology is `WeakDual.polar 𝕜 s`. -/
-def polar (s : Set M) : Set (WeakDual 𝕜 M) := toStrongDual ⁻¹' (StrongDual.polar 𝕜) s
+noncomputable def polar (s : Set M) : Set (WeakDual 𝕜 M) := toStrongDual ⁻¹' (StrongDual.polar 𝕜) s
 
 theorem polar_def (s : Set M) : polar 𝕜 s = { f : WeakDual 𝕜 M | ∀ x ∈ s, ‖f x‖ ≤ 1 } := rfl
 

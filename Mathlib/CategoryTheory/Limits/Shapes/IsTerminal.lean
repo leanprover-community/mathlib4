@@ -27,7 +27,7 @@ objects are defined in `Terminal.lean`.
 
 assert_not_exists CategoryTheory.Limits.HasLimit
 
-noncomputable section
+section
 
 universe w w' v v₁ v₂ u u₁ u₂
 
@@ -279,7 +279,7 @@ In `limitOfDiagramTerminal` we show it is a limit cone. -/
 /-- From a functor `F : J ⥤ C`, given an initial object of `J`, construct a cocone for `J`,
 provided that the morphisms in the diagram are isomorphisms.
 In `colimitOfDiagramInitial` we show it is a colimit cocone. -/]
-def coneOfDiagramTerminal {X : J} (hX : IsTerminal X) (F : J ⥤ C)
+noncomputable def coneOfDiagramTerminal {X : J} (hX : IsTerminal X) (F : J ⥤ C)
     [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] : Cone F where
   pt := F.obj X
   π :=

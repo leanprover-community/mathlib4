@@ -20,8 +20,6 @@ the limit of `f`.
 
 @[expose] public section
 
-noncomputable section
-
 universe w v₁ v₂ u₁ u₂
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -50,14 +48,16 @@ def isLimitMapConeFanMkEquiv {P : C} (g : ∀ j, P ⟶ f j) :
 
 /-- The property of preserving products expressed in terms of fans. -/
 @[to_dual /-- The property of preserving coproducts expressed in terms of cofans. -/]
-def isLimitFanMkObjOfIsLimit [PreservesLimit (Discrete.functor f) G] {P : C} (g : ∀ j, P ⟶ f j)
+noncomputable def isLimitFanMkObjOfIsLimit [PreservesLimit (Discrete.functor f) G] {P : C}
+    (g : ∀ j, P ⟶ f j)
     (t : IsLimit (Fan.mk _ g)) :
     IsLimit (Fan.mk (G.obj P) fun j => G.map (g j) : Fan fun j => G.obj (f j)) :=
   isLimitMapConeFanMkEquiv _ _ _ (isLimitOfPreserves G t)
 
 /-- The property of reflecting products expressed in terms of fans. -/
 @[to_dual /-- The property of reflecting coproducts expressed in terms of cofans. -/]
-def isLimitOfIsLimitFanMkObj [ReflectsLimit (Discrete.functor f) G] {P : C} (g : ∀ j, P ⟶ f j)
+noncomputable def isLimitOfIsLimitFanMkObj [ReflectsLimit (Discrete.functor f) G] {P : C}
+    (g : ∀ j, P ⟶ f j)
     (t : IsLimit (Fan.mk _ fun j => G.map (g j) : Fan fun j => G.obj (f j))) :
     IsLimit (Fan.mk P g) :=
   isLimitOfReflects G ((isLimitMapConeFanMkEquiv _ _ _).symm t)
@@ -74,7 +74,7 @@ product is a limit.
 /-- If `G` preserves coproducts and `C` has them,
 then the cofan constructed of the mapped inclusion of a coproduct is a colimit.
 -/]
-def isLimitOfHasProductOfPreservesLimit [PreservesLimit (Discrete.functor f) G] :
+noncomputable def isLimitOfHasProductOfPreservesLimit [PreservesLimit (Discrete.functor f) G] :
     IsLimit (Fan.mk _ fun j : J => G.map (Pi.π f j) : Fan fun j => G.obj (f j)) :=
   isLimitFanMkObjOfIsLimit G f _ (productIsProduct _)
 
@@ -109,7 +109,7 @@ images.
 /-- If `G` preserves colimits,
 we have an isomorphism from the image of a coproduct to the coproduct of the images.
 -/]
-def PreservesProduct.iso : G.obj (∏ᶜ f) ≅ ∏ᶜ fun j => G.obj (f j) :=
+noncomputable def PreservesProduct.iso : G.obj (∏ᶜ f) ≅ ∏ᶜ fun j => G.obj (f j) :=
   IsLimit.conePointUniqueUpToIso (isLimitOfHasProductOfPreservesLimit G f) (limit.isLimit _)
 
 @[to_dual (attr := simp) iso_inv]

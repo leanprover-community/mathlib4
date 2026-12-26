@@ -38,8 +38,6 @@ with the above definition of "preserves limits".
 
 open CategoryTheory
 
-noncomputable section
-
 namespace CategoryTheory.Limits
 
 -- morphism levels before object levels. See note [category theory universes].
@@ -115,7 +113,7 @@ then `F.mapCone c` is a limit cone.
 /-- If `F` preserves the colimit of a functor `K` and `c` is a colimit cocone for `K`,
 then `F.mapCocone c` is a colimit cocone.
 -/]
-def isLimitOfPreserves (F : C ⥤ D) {c : Cone K} (t : IsLimit c) [PreservesLimit K F] :
+noncomputable def isLimitOfPreserves (F : C ⥤ D) {c : Cone K} (t : IsLimit c) [PreservesLimit K F] :
     IsLimit (F.mapCone c) :=
   (PreservesLimit.preserves t).some
 
@@ -351,7 +349,7 @@ guide typeclass resolution.
 /-- A convenience function for `ReflectsColimit`, which takes the functor as an explicit argument to
 guide typeclass resolution.
 -/]
-def isLimitOfReflects (F : C ⥤ D) {c : Cone K} (t : IsLimit (F.mapCone c))
+noncomputable def isLimitOfReflects (F : C ⥤ D) {c : Cone K} (t : IsLimit (F.mapCone c))
     [ReflectsLimit K F] : IsLimit c :=
   (ReflectsLimit.reflects t).some
 

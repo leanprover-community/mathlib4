@@ -100,8 +100,6 @@ open Filter Set Function SetRel
 
 open scoped Topology Uniformity
 
-noncomputable section
-
 universe u v w
 
 variable {X : Type u} {Y : Type v} {Z : Type w}
@@ -423,7 +421,7 @@ Factoring functions to a separated space through the separation quotient.
 
 TODO: unify with `SeparationQuotient.lift`.
 -/
-def lift' [T0Space Y] (f : X → Y) : SeparationQuotient X → Y :=
+noncomputable def lift' [T0Space Y] (f : X → Y) : SeparationQuotient X → Y :=
   if hc : UniformContinuous f then lift f fun _ _ h => (h.map hc.continuous).eq
   else fun x => f (Nonempty.some ⟨x.out⟩)
 
@@ -438,7 +436,7 @@ theorem uniformContinuous_lift' [T0Space Y] (f : X → Y) : UniformContinuous (l
     exact uniformContinuous_of_const fun a _ => rfl
 
 /-- The separation quotient functor acting on functions. -/
-def map (f : X → Y) : SeparationQuotient X → SeparationQuotient Y := lift' (mk ∘ f)
+noncomputable def map (f : X → Y) : SeparationQuotient X → SeparationQuotient Y := lift' (mk ∘ f)
 
 theorem map_mk {f : X → Y} (h : UniformContinuous f) (a : X) : map f (mk a) = mk (f a) := by
   rw [map, lift'_mk (uniformContinuous_mk.comp h)]; rfl

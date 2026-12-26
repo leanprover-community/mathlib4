@@ -34,7 +34,7 @@ open scoped Manifold MatrixGroups Topology
 
 namespace Derivative
 
-public noncomputable section
+public section
 
 /-- The dimension argument: let `F` be a weight-`k'` modular form whose underlying function is
 the Serre derivative `∂_κ f` of a holomorphic `f` with limit `l` at `i∞`. If the space of
@@ -102,7 +102,7 @@ private lemma serreDerivativeOne_E2_slash (γ : SL(2, ℤ)) :
   linear_combination -6 * hz + 36 * (γ 1 0 : ℂ) ^ 2 * I_sq
 
 /-- The weight-1 Serre derivative of `E₂`, packaged as a modular form of weight `4`. -/
-private def serreDerivativeOneE2 : ModularForm 𝒮ℒ 4 where
+private noncomputable def serreDerivativeOneE2 : ModularForm 𝒮ℒ 4 where
   toFun := serreDerivative 1 E2
   slash_action_eq' := fun _ ⟨γ, hγ⟩ ↦ hγ ▸ serreDerivativeOne_E2_slash γ
   holo' := serreDerivative_mdifferentiable 1 E2_mdifferentiable

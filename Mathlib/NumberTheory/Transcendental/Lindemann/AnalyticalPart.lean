@@ -21,8 +21,6 @@ import Mathlib.Topology.Algebra.Polynomial
 The proof is partially based on {cite "jacobson1974"}[Jacobson, _Basic Algebra I, 4.12_].
 -/
 
-noncomputable section
-
 namespace LindemannWeierstrass
 
 open scoped Nat
@@ -59,7 +57,7 @@ This approach is based on
 [the wikipedia proof](https://en.wikipedia.org/wiki/Lindemann%E2%80%93Weierstrass_theorem):
 `Iᵢ(s) = P(fᵢ, s)`. Jacobson finds a slightly different bound using the power series of `eˣ`.
 -/
-def P (f : ℂ[X]) (s : ℂ) :=
+noncomputable def P (f : ℂ[X]) (s : ℂ) :=
   exp s * f.sumIDeriv.eval 0 - f.sumIDeriv.eval s
 
 theorem P_eq_integral_exp_mul_eval (f : ℂ[X]) (s : ℂ) :

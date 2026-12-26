@@ -67,8 +67,6 @@ universe uι uE uH uM uF
 open Bundle Function Filter Module Set
 open scoped Topology Manifold ContDiff
 
-noncomputable section
-
 variable {ι : Type uι} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] {H : Type uH}
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M]
@@ -169,7 +167,7 @@ theorem sum_le_one (x : M) : ∑ᶠ i, f i x ≤ 1 :=
 
 /-- Reinterpret a smooth partition of unity as a continuous partition of unity. -/
 @[simps]
-def toPartitionOfUnity : PartitionOfUnity ι M s :=
+noncomputable def toPartitionOfUnity : PartitionOfUnity ι M s :=
   { f with toFun := fun i => (f i).toContinuousMap }
 
 lemma toPartitionOfUnity_toFun_apply (i : ι) (a : M) :
@@ -224,7 +222,7 @@ variable {s : Set M} (ρ : SmoothPartitionOfUnity ι I M s) (x₀ : M)
 
 /-- The support of a smooth partition of unity at a point `x₀` as a `Finset`.
 This is the set of `i : ι` such that `x₀ ∈ support f i`, i.e. `f i x₀ ≠ 0`. -/
-def finsupport : Finset ι := ρ.toPartitionOfUnity.finsupport x₀
+noncomputable def finsupport : Finset ι := ρ.toPartitionOfUnity.finsupport x₀
 
 @[simp]
 theorem mem_finsupport {i : ι} : i ∈ ρ.finsupport x₀ ↔ i ∈ support fun i ↦ ρ i x₀ :=
@@ -256,7 +254,7 @@ theorem finite_tsupport : {i | x₀ ∈ tsupport (ρ i)}.Finite :=
 
 /-- The tsupport of a partition of unity at a point `x₀` as a `Finset`.
 This is the set of `i : ι` such that `x₀ ∈ tsupport f i`. -/
-def fintsupport (x : M) : Finset ι :=
+noncomputable def fintsupport (x : M) : Finset ι :=
   (ρ.finite_tsupport x).toFinset
 
 theorem mem_fintsupport_iff (i : ι) : i ∈ ρ.fintsupport x₀ ↔ x₀ ∈ tsupport (ρ i) :=
@@ -324,7 +322,7 @@ In our formalization, not every `f : BumpCovering ι M s` with smooth functions 
 `SmoothBumpFunction`s. So, we define `BumpCovering.toSmoothPartitionOfUnity`, then reuse it
 in `SmoothBumpCovering.toSmoothPartitionOfUnity`.
 -/
-def toSmoothPartitionOfUnity (f : BumpCovering ι M s) (hf : ∀ i, CMDiff ∞ (f i)) :
+noncomputable def toSmoothPartitionOfUnity (f : BumpCovering ι M s) (hf : ∀ i, CMDiff ∞ (f i)) :
     SmoothPartitionOfUnity ι I M s :=
   { f.toPartitionOfUnity with
     toFun := fun i => ⟨f.toPartitionOfUnity i, f.contMDiff_toPartitionOfUnity hf i⟩ }
@@ -402,7 +400,7 @@ protected theorem point_finite (x : M) : {i | fs i x ≠ 0}.Finite :=
   fs.locallyFinite.point_finite x
 
 /-- Index of a bump function such that `fs i =ᶠ[𝓝 x] 1`. -/
-def ind (x : M) (hx : x ∈ s) : ι :=
+noncomputable def ind (x : M) (hx : x ∈ s) : ι :=
   (fs.eventuallyEq_one' x hx).choose
 
 theorem eventuallyEq_one (x : M) (hx : x ∈ s) : fs (fs.ind x hx) =ᶠ[𝓝 x] 1 :=
@@ -431,7 +429,7 @@ theorem mem_extChartAt_ind_source (x : M) (hx : x ∈ s) :
 
 /-- The index type of a `SmoothBumpCovering` of a compact manifold is finite. -/
 @[instance_reducible]
-protected def fintype [CompactSpace M] : Fintype ι :=
+protected noncomputable def fintype [CompactSpace M] : Fintype ι :=
   fs.locallyFinite.fintypeOfCompact fun i => (fs i).nonempty_support
 
 variable [T2Space M]
@@ -439,7 +437,7 @@ variable [IsManifold I ∞ M]
 
 /-- Reinterpret a `SmoothBumpCovering` as a continuous `BumpCovering`. Note that not every
 `f : BumpCovering ι M s` with smooth functions `f i` is a `SmoothBumpCovering`. -/
-def toBumpCovering : BumpCovering ι M s where
+noncomputable def toBumpCovering : BumpCovering ι M s where
   toFun i := ⟨fs i, (fs i).continuous⟩
   locallyFinite' := fs.locallyFinite
   nonneg' i _ := (fs i).nonneg
@@ -454,7 +452,7 @@ theorem isSubordinate_toBumpCovering {f : SmoothBumpCovering ι I M s} {U : M �
 alias ⟨_, IsSubordinate.toBumpCovering⟩ := isSubordinate_toBumpCovering
 
 /-- Every `SmoothBumpCovering` defines a smooth partition of unity. -/
-def toSmoothPartitionOfUnity : SmoothPartitionOfUnity ι I M s :=
+noncomputable def toSmoothPartitionOfUnity : SmoothPartitionOfUnity ι I M s :=
   fs.toBumpCovering.toSmoothPartitionOfUnity fun i => (fs i).contMDiff
 
 theorem toSmoothPartitionOfUnity_apply (i : ι) (x : M) :
@@ -549,14 +547,14 @@ namespace SmoothPartitionOfUnity
 
 /-- A `SmoothPartitionOfUnity` that consists of a single function, uniformly equal to one,
 defined as an example for `Inhabited` instance. -/
-def single (i : ι) (s : Set M) : SmoothPartitionOfUnity ι I M s :=
+noncomputable def single (i : ι) (s : Set M) : SmoothPartitionOfUnity ι I M s :=
   (BumpCovering.single i s).toSmoothPartitionOfUnity fun j => by
     classical
     rcases eq_or_ne j i with (rfl | h)
     · simp [contMDiff_one]
     · simp [contMDiff_zero, Pi.single_eq_of_ne h]
 
-instance [Inhabited ι] (s : Set M) : Inhabited (SmoothPartitionOfUnity ι I M s) :=
+noncomputable instance [Inhabited ι] (s : Set M) : Inhabited (SmoothPartitionOfUnity ι I M s) :=
   ⟨single I default s⟩
 
 variable [T2Space M] [SigmaCompactSpace M]

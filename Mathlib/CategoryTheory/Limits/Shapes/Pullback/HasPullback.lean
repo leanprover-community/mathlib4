@@ -69,8 +69,6 @@ pullbacks.
 
 @[expose] public section
 
-noncomputable section
-
 open CategoryTheory
 
 universe w v₁ v₂ v u u₂
@@ -94,25 +92,28 @@ abbrev HasPullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) :=
 /-- `pullback f g` computes the pullback of a pair of morphisms with the same target. -/
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- `pushout f g` computes the pushout of a pair of morphisms with the same source. -/]
-abbrev pullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :=
+noncomputable abbrev pullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :=
   limit (cospan f g)
 
 /-- The cone associated to the pullback of `f` and `g` -/
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- The cocone associated to the pushout of `f` and `g` -/]
-abbrev pullback.cone {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] : PullbackCone f g :=
+noncomputable abbrev pullback.cone {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
+    PullbackCone f g :=
   limit.cone (cospan f g)
 
 /-- The first projection of the pullback of `f` and `g`. -/
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- The first inclusion into the pushout of `f` and `g`. -/]
-abbrev pullback.fst {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] : pullback f g ⟶ X :=
+noncomputable abbrev pullback.fst {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
+    pullback f g ⟶ X :=
   limit.π (cospan f g) WalkingCospan.left
 
 /-- The second projection of the pullback of `f` and `g`. -/
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- The second inclusion into the pushout of `f` and `g`. -/]
-abbrev pullback.snd {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] : pullback f g ⟶ Y :=
+noncomputable abbrev pullback.snd {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
+    pullback f g ⟶ Y :=
   limit.π (cospan f g) WalkingCospan.right
 
 /-- A pair of morphisms `h : W ⟶ X` and `k : W ⟶ Y` satisfying `h ≫ f = k ≫ g` induces a morphism
@@ -120,7 +121,8 @@ abbrev pullback.snd {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] : 
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- A pair of morphisms `h : Y ⟶ W` and `k : Z ⟶ W` satisfying `f ≫ h = g ≫ k` induces a morphism
 `pushout.desc : pushout f g ⟶ W`. -/]
-abbrev pullback.lift {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] (h : W ⟶ X)
+noncomputable abbrev pullback.lift {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g]
+    (h : W ⟶ X)
     (k : W ⟶ Y) (w : h ≫ f = k ≫ g := by cat_disch) : W ⟶ pullback f g :=
   limit.lift _ (PullbackCone.mk h k w)
 
@@ -133,7 +135,7 @@ lemma pullback.exists_lift {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullbac
 /-- The cone associated to a pullback is a limit cone. -/
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- The cocone associated to a pushout is a colimit cone. -/]
-abbrev pullback.isLimit {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
+noncomputable abbrev pullback.isLimit {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
     IsLimit (pullback.cone f g) :=
   limit.isLimit (cospan f g)
 
@@ -160,7 +162,8 @@ theorem pullback.lift_snd {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback
 @[to_dual (rename := Z → X, X → Y, Y → Z)
 /-- A pair of morphisms `h : Y ⟶ W` and `k : Z ⟶ W` satisfying `f ≫ h = g ≫ k` induces a morphism
 `l : pushout f g ⟶ W` such that `pushout.inl _ _ ≫ l = h` and `pushout.inr _ _ ≫ l = k`. -/]
-def pullback.lift' {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] (h : W ⟶ X) (k : W ⟶ Y)
+noncomputable def pullback.lift' {W X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f g] (h : W ⟶ X)
+    (k : W ⟶ Y)
     (w : h ≫ f = k ≫ g) :
     { l : W ⟶ pullback f g // l ≫ pullback.fst f g = h ∧ l ≫ pullback.snd f g = k } :=
   ⟨pullback.lift h k w, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -184,7 +187,7 @@ theorem pullback.hom_ext {X Y Z : C} {f : X ⟶ Z} {g : Y ⟶ Z} [HasPullback f 
 
 /-- The pullback cone built from the pullback projections is a pullback. -/
 @[to_dual /-- The pushout cocone built from the pushout coprojections is a pushout. -/]
-def pullbackIsPullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
+noncomputable def pullbackIsPullback {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] :
     IsLimit (PullbackCone.mk (pullback.fst f g) (pullback.snd f g) pullback.condition) :=
   PullbackCone.mkSelfIsLimit <| pullback.isLimit f g
 
@@ -214,7 +217,8 @@ T ⟶ S
   Z ⟶ X
 ```
 -/]
-abbrev pullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [HasPullback f₁ f₂] (g₁ : Y ⟶ T)
+noncomputable abbrev pullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [HasPullback f₁ f₂]
+    (g₁ : Y ⟶ T)
     (g₂ : Z ⟶ T) [HasPullback g₁ g₂] (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T)
     (eq₁ : f₁ ≫ i₃ = i₁ ≫ g₁) (eq₂ : f₂ ≫ i₃ = i₂ ≫ g₂) : pullback f₁ f₂ ⟶ pullback g₁ g₂ :=
   pullback.lift (pullback.fst f₁ f₂ ≫ i₁) (pullback.snd f₁ f₂ ≫ i₂)
@@ -222,7 +226,8 @@ abbrev pullback.map {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) [HasPull
 
 /-- The canonical map `X ×ₛ Y ⟶ X ×ₜ Y` given `S ⟶ T`. -/
 @[to_dual /-- The canonical map `X ⨿ₜ Y ⟶ X ⨿ₛ Y` given `T ⟶ S`. -/]
-abbrev pullback.mapDesc {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T) [HasPullback f g]
+noncomputable abbrev pullback.mapDesc {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T)
+    [HasPullback f g]
     [HasPullback (f ≫ i) (g ≫ i)] : pullback f g ⟶ pullback (f ≫ i) (g ≫ i) :=
   pullback.map f g (f ≫ i) (g ≫ i) (𝟙 _) (𝟙 _) i (Category.id_comp _).symm (Category.id_comp _).symm
 
@@ -256,7 +261,7 @@ instance pullback.map_isIso {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) 
 /-- An isomorphism of cospans induces an isomorphism of pullbacks. -/
 @[to_dual (attr := simps)
 /-- An isomorphism of spans induces an isomorphism of pushouts. -/]
-def pullback.mapIso {W X Y Z S T : C} {f₁ : W ⟶ S} {f₂ : X ⟶ S} [HasPullback f₁ f₂]
+noncomputable def pullback.mapIso {W X Y Z S T : C} {f₁ : W ⟶ S} {f₂ : X ⟶ S} [HasPullback f₁ f₂]
     {g₁ : Y ⟶ T} {g₂ : Z ⟶ T} [HasPullback g₁ g₂] (i₁ : W ≅ Y) (i₂ : X ≅ Z) (i₃ : S ≅ T)
     (eq₁ : f₁ ≫ i₃.hom = i₁.hom ≫ g₁) (eq₂ : f₂ ≫ i₃.hom = i₂.hom ≫ g₂) :
     pullback f₁ f₂ ≅ pullback g₁ g₂ where
@@ -270,7 +275,8 @@ isomorphism `pullback f₁ g₁ ≅ pullback f₂ g₂` -/
 @[to_dual (attr := simps)
 /-- If `f₁ = f₂` and `g₁ = g₂`, we may construct a canonical
 isomorphism `pushout f₁ g₁ ≅ pullback f₂ g₂` -/]
-def pullback.congrHom {X Y Z : C} {f₁ f₂ : X ⟶ Z} {g₁ g₂ : Y ⟶ Z} (h₁ : f₁ = f₂) (h₂ : g₁ = g₂)
+noncomputable def pullback.congrHom {X Y Z : C} {f₁ f₂ : X ⟶ Z} {g₁ g₂ : Y ⟶ Z} (h₁ : f₁ = f₂)
+    (h₂ : g₁ = g₂)
     [HasPullback f₁ g₁] [HasPullback f₂ g₂] : pullback f₁ g₁ ≅ pullback f₂ g₂ where
   hom := pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (𝟙 _) (by simp [h₁]) (by simp [h₂])
   inv := pullback.map _ _ _ _ (𝟙 _) (𝟙 _) (𝟙 _) (by simp [h₁]) (by simp [h₂])
@@ -296,7 +302,8 @@ This is an isomorphism iff `G` preserves the pullback of `f,g`; see
 This is an isomorphism iff `G` preserves the pushout of `f,g`; see
 `Mathlib/CategoryTheory/Limits/Preserves/Shapes/Pullbacks.lean`
 -/]
-def pullbackComparison (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g] [HasPullback (G.map f) (G.map g)] :
+noncomputable def pullbackComparison (f : X ⟶ Z) (g : Y ⟶ Z) [HasPullback f g]
+    [HasPullback (G.map f) (G.map g)] :
     G.obj (pullback f g) ⟶ pullback (G.map f) (G.map g) :=
   pullback.lift (G.map (pullback.fst f g)) (G.map (pullback.snd f g))
     (by simp only [← G.map_comp, pullback.condition])
@@ -348,7 +355,7 @@ attribute [local instance] hasPullback_symmetry
 
 /-- The isomorphism `X ×[Z] Y ≅ Y ×[Z] X`. -/
 @[to_dual /-- The isomorphism `X ⨿[X] Y ≅ Y ⨿[X] X`. -/]
-def pullbackSymmetry [HasPullback f g] : pullback f g ≅ pullback g f :=
+noncomputable def pullbackSymmetry [HasPullback f g] : pullback f g ≅ pullback g f :=
   IsLimit.conePointUniqueUpToIso
     (PullbackCone.flipIsLimit (pullbackIsPullback f g)) (limit.isLimit _)
 

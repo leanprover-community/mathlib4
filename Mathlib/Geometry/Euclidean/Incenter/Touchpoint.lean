@@ -35,8 +35,6 @@ variable [NormedAddTorsor V P]
 variable {V₂ P₂ : Type*} [NormedAddCommGroup V₂] [InnerProductSpace ℝ V₂] [MetricSpace P₂]
 variable [NormedAddTorsor V₂ P₂]
 
-noncomputable section
-
 namespace Affine
 
 namespace Simplex
@@ -44,7 +42,7 @@ namespace Simplex
 variable {m n : ℕ} [NeZero m] [NeZero n] (s : Simplex ℝ P n)
 
 /-- A touchpoint is where an exsphere of a simplex is tangent to one of the faces. -/
-@[expose] def touchpoint (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : P :=
+@[expose] noncomputable def touchpoint (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : P :=
   (s.faceOpposite i).orthogonalProjectionSpan (s.excenter signs)
 
 lemma touchpoint_reindex (e : Fin (n + 1) ≃ Fin (m + 1)) (signs : Finset (Fin (m + 1)))
@@ -312,7 +310,8 @@ lemma sign_signedInfDist_touchpoint_empty {i j : Fin (n + 1)} (hne : i ≠ j) :
   s.excenterExists_empty.sign_signedInfDist_touchpoint hne
 
 /-- The unique weights of the vertices in an affine combination equal to the given touchpoint. -/
-def touchpointWeights (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : Fin (n + 1) → ℝ :=
+noncomputable def touchpointWeights (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) :
+    Fin (n + 1) → ℝ :=
   (eq_affineCombination_of_mem_affineSpan_of_fintype
     (s.touchpoint_mem_affineSpan_simplex signs i)).choose
 

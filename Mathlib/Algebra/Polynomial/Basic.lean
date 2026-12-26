@@ -60,8 +60,6 @@ in general not be used once the basic API for polynomials is constructed.
 
 @[expose] public section
 
-noncomputable section
-
 /--
 `Polynomial R` is the type of univariate polynomials over `R`,
 denoted as `R[X]` within the `Polynomial` namespace.
@@ -247,7 +245,7 @@ variable (R)
 /-- Ring isomorphism between `R[X]` and `R[ℕ]`. This is just an
 implementation detail, but it can be useful to transfer results from `Finsupp` to polynomials. -/
 @[deprecated "Now a tautology" (since := "2026-07-18"), simps! -isSimp apply symm_apply]
-def toFinsuppIso : R[X] ≃+* R[ℕ] := .refl _
+noncomputable def toFinsuppIso : R[X] ≃+* R[ℕ] := .refl _
 
 attribute [deprecated "Now a tautology" (since := "2026-07-18")]
   toFinsuppIso_apply toFinsuppIso_symm_apply
@@ -255,7 +253,7 @@ attribute [deprecated "Now a tautology" (since := "2026-07-18")]
 /-- Linear isomorphism between `R[X]` and `R[ℕ]`. This is just an
 implementation detail, but it can be useful to transfer results from `Finsupp` to polynomials. -/
 @[deprecated "Now a tautology" (since := "2026-07-18"), simps! -isSimp]
-def toFinsuppIsoLinear : R[X] ≃ₗ[R] R[ℕ] := .refl ..
+noncomputable def toFinsuppIsoLinear : R[X] ≃ₗ[R] R[ℕ] := .refl ..
 
 attribute [deprecated "Now a tautology" (since := "2026-07-18")]
   toFinsuppIsoLinear_apply toFinsuppIsoLinear_symm_apply
@@ -300,7 +298,7 @@ theorem support_eq_empty : p.support = ∅ ↔ p = 0 := by
 theorem card_support_eq_zero : #p.support = 0 ↔ p = 0 := by simp
 
 /-- `monomial s a` is the monomial `a * X^s` -/
-def monomial (n : ℕ) : R →ₗ[R] R[X] where
+noncomputable def monomial (n : ℕ) : R →ₗ[R] R[X] where
   toFun t := .single n t
   map_add' x y := by simp
   map_smul' r x := by simp
@@ -355,7 +353,7 @@ theorem support_add : (p + q).support ⊆ p.support ∪ q.support := by
 /-- `C a` is the constant polynomial `a`.
 `C` is provided as a ring homomorphism.
 -/
-def C : R →+* R[X] :=
+noncomputable def C : R →+* R[X] :=
   { monomial 0 with
     map_one' := by simp [monomial_zero_one]
     map_mul' := by simp [monomial_mul_monomial]
@@ -402,7 +400,7 @@ theorem monomial_mul_C : monomial n a * C b = monomial n (a * b) := by
   simp [← monomial_zero_left, monomial_mul_monomial]
 
 /-- `X` is the polynomial variable (aka indeterminate). -/
-def X : R[X] :=
+noncomputable def X : R[X] :=
   monomial 1 1
 
 theorem monomial_one_one_eq_X : monomial 1 (1 : R) = X :=
@@ -923,7 +921,7 @@ theorem support_update_ne_zero (p : R[X]) (n : ℕ) {a : R} (ha : a ≠ 0) :
 end Update
 
 /-- The finset of nonzero coefficients of a polynomial. -/
-def coeffs (p : R[X]) : Finset R :=
+noncomputable def coeffs (p : R[X]) : Finset R :=
   letI := Classical.decEq R
   Finset.image (fun n ↦ p.coeff n) p.support
 
@@ -1050,7 +1048,7 @@ theorem nontrivial_iff [Semiring R] : Nontrivial R[X] ↔ Nontrivial R :=
     fun _ ↦ inferInstance⟩
 
 /-- The map sending a collection of roots into a polynomial, as a morphism. -/
-@[simps] def ofMultiset [CommRing R] : AddChar (Multiset R) R[X] where
+@[simps] noncomputable def ofMultiset [CommRing R] : AddChar (Multiset R) R[X] where
   toFun s := (s.map (fun a ↦ X - C a)).prod
   map_zero_eq_one' := by simp
   map_add_eq_mul' := by simp

@@ -21,8 +21,6 @@ The file is a home for results about the bilinear forms on exterior powers of a 
 * `LinearMap.BilinForm.discr`: the discriminant of a bilinear form with respect to a volume form.
 -/
 
-noncomputable section
-
 namespace LinearMap.BilinForm
 
 open Function exteriorPower
@@ -31,7 +29,7 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   (B : LinearMap.BilinForm R M) (n : ℕ)
 
 /-- A bilinear form on `M` induces a bilinear form on each exterior power. -/
-public protected def exteriorPower : LinearMap.BilinForm R (⋀[R]^n M) :=
+public protected noncomputable def exteriorPower : LinearMap.BilinForm R (⋀[R]^n M) :=
   (pairingDual R M n).comp (map n B)
 
 @[simp] public lemma bilinForm_ιMulti_ιMulti (v w : Fin n → M) :
@@ -58,7 +56,7 @@ open Module
 variable (vol : ⋀[R]^(finrank R M) M ≃ₗ[R] R)
 
 /-- The discriminant of a bilinear form with respect to a volume form. -/
-public def discr : R := B.exteriorPower (finrank R M) (vol.symm 1) (vol.symm 1)
+public noncomputable def discr : R := B.exteriorPower (finrank R M) (vol.symm 1) (vol.symm 1)
 
 public lemma discr_def :
     B.discr vol = B.exteriorPower (finrank R M) (vol.symm 1) (vol.symm 1) := by

@@ -32,8 +32,6 @@ normal space, shrinking lemma
 
 open Set Function
 
-noncomputable section
-
 variable {ι X : Type*} [TopologicalSpace X]
 
 namespace ShrinkingLemma
@@ -107,7 +105,8 @@ def chainSupCarrier (c : Set (PartialRefinement u s p)) : Set ι :=
 open scoped Classical in
 /-- Choice of an element of a nonempty chain of partial refinements. If `i` belongs to one of
 `carrier v`, `v ∈ c`, then `find c ne i` is one of these partial refinements. -/
-def find (c : Set (PartialRefinement u s p)) (ne : c.Nonempty) (i : ι) : PartialRefinement u s p :=
+noncomputable def find (c : Set (PartialRefinement u s p)) (ne : c.Nonempty) (i : ι) :
+    PartialRefinement u s p :=
   if hi : ∃ v ∈ c, i ∈ carrier v then hi.choose else ne.some
 
 theorem find_mem {c : Set (PartialRefinement u s p)} (i : ι) (ne : c.Nonempty) :
@@ -132,7 +131,7 @@ theorem find_apply_of_mem {c : Set (PartialRefinement u s p)} (hc : IsLEChain c)
     hi
 
 /-- Least upper bound of a nonempty chain of partial refinements. -/
-def chainSup (c : Set (PartialRefinement u s p)) (hc : IsLEChain c) (ne : c.Nonempty)
+noncomputable def chainSup (c : Set (PartialRefinement u s p)) (hc : IsLEChain c) (ne : c.Nonempty)
     (hfin : ∀ x ∈ s, { i | x ∈ u i }.Finite) (hU : s ⊆ ⋃ i, u i) : PartialRefinement u s p where
   toFun i := find c ne i i
   carrier := chainSupCarrier c

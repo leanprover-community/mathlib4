@@ -25,8 +25,6 @@ always finite in this context.
 
 public section
 
-noncomputable section
-
 open Set Function TopologicalSpace Filter ENNReal Metric
 
 open scoped Topology
@@ -61,7 +59,8 @@ theorem hausdorffEDist_le_of_mem_hausdorffEntourage {s t : Set X} {δ : ℝ≥0�
 
 /-- The Hausdorff pseudo emetric on the powerset of a pseudo emetric space.
 See {library_note}`reducible non-instances`. -/
-protected abbrev _root_.PseudoEMetricSpace.hausdorff : PseudoEMetricSpace (Set X) where
+protected noncomputable abbrev _root_.PseudoEMetricSpace.hausdorff :
+    PseudoEMetricSpace (Set X) where
   edist s t := hausdorffEDist s t
   edist_self _ := hausdorffEDist_self
   edist_comm _ _ := hausdorffEDist_comm
@@ -87,7 +86,7 @@ namespace Closeds
 
 /-- In emetric spaces, the Hausdorff edistance defines an emetric space structure
 on the type of closed subsets -/
-instance instEMetricSpace : EMetricSpace (Closeds X) where
+noncomputable instance instEMetricSpace : EMetricSpace (Closeds X) where
   __ := PseudoEMetricSpace.hausdorff.induced SetLike.coe
   eq_of_edist_eq_zero {s t} h := Closeds.ext <| (s.isClosed.hausdorffEDist_zero_iff t.isClosed).1 h
 
@@ -220,7 +219,7 @@ namespace Compacts
 
 /-- In an emetric space, the type of compact subsets is an emetric space,
 where the edistance is the Hausdorff edistance -/
-instance instEMetricSpace : EMetricSpace (Compacts X) where
+noncomputable instance instEMetricSpace : EMetricSpace (Compacts X) where
   /- Since the topology on `Compacts` is not defeq to the one induced by
   `UniformSpace.hausdorff`, we replace the uniformity by `Compacts.uniformSpace`, which has
   the right topology. -/
@@ -252,7 +251,7 @@ namespace NonemptyCompacts
 
 /-- In an emetric space, the type of non-empty compact subsets is an emetric space,
 where the edistance is the Hausdorff edistance -/
-instance instEMetricSpace : EMetricSpace (NonemptyCompacts X) where
+noncomputable instance instEMetricSpace : EMetricSpace (NonemptyCompacts X) where
   /- Since the topology on `NonemptyCompacts` is not defeq to the one induced by
   `UniformSpace.hausdorff`, we replace the uniformity by `NonemptyCompacts.uniformSpace`, which has
   the right topology. -/
@@ -289,7 +288,7 @@ variable {X : Type*} [MetricSpace X]
 
 /-- `NonemptyCompacts X` inherits a metric space structure, as the Hausdorff
 edistance between two such sets is finite. -/
-instance : MetricSpace (NonemptyCompacts X) :=
+noncomputable instance : MetricSpace (NonemptyCompacts X) :=
   EMetricSpace.toMetricSpace fun x y =>
     Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded x.nonempty y.nonempty x.isCompact.isBounded
       y.isCompact.isBounded

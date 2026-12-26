@@ -35,8 +35,6 @@ not the Hausdorff condition. We then define `StoneCech α` as `T2Quotient (PreSt
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set
 
 open Topology
@@ -167,7 +165,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- The extension of a function `α → X` to a function `Ultrafilter α → X`.
   When `X` is a compact Hausdorff space it will be continuous. -/
-def Ultrafilter.extend (f : α → X) : Ultrafilter α → X :=
+noncomputable def Ultrafilter.extend (f : α → X) : Ultrafilter α → X :=
   letI : TopologicalSpace α := ⊥
   isDenseInducing_pure.extend f
 
@@ -278,7 +276,7 @@ lemma preStoneCechCompat {F G : Ultrafilter X} {x : X} (hF : ↑F ≤ 𝓝 x) (h
 
 /-- The extension of a continuous function from `X` to a compact
   Hausdorff space `Y` to the pre-Stone-Čech compactification of `X`. -/
-def preStoneCechExtend : PreStoneCech X → Y :=
+noncomputable def preStoneCechExtend : PreStoneCech X → Y :=
   Quot.lift (Ultrafilter.extend g) fun _ _ ⟨_, hF, hG⟩ ↦ preStoneCechCompat hg hF hG
 
 @[simp]
@@ -364,7 +362,7 @@ variable [CompactSpace Y]
 /-- The extension of a continuous function from `X` to a compact
   Hausdorff space `Y` to the Stone-Čech compactification of `X`.
   This extension implements the universal property of this compactification. -/
-def stoneCechExtend : StoneCech X → Y :=
+noncomputable def stoneCechExtend : StoneCech X → Y :=
   T2Quotient.lift (continuous_preStoneCechExtend hg)
 
 set_option backward.isDefEq.respectTransparency false in

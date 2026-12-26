@@ -29,8 +29,6 @@ In this file we define the Fourier transform on $`L^2` as a linear isometry equi
 
 @[expose] public section
 
-noncomputable section
-
 variable {E F : Type*}
 
 section L2Space
@@ -50,14 +48,15 @@ namespace MeasureTheory.Lp
 variable (E F) in
 /-- The Fourier transform on `L2` as a linear isometry equivalence. -/
 @[wikidata Q6520159]
-def fourierTransformₗᵢ : (Lp (α := E) F 2) ≃ₗᵢ[ℂ] (Lp (α := E) F 2) :=
+noncomputable def fourierTransformₗᵢ : (Lp (α := E) F 2) ≃ₗᵢ[ℂ] (Lp (α := E) F 2) :=
   (fourierEquiv ℂ 𝓢(E, F)).extendOfIsometry
     (toLpCLM ℂ (E := E) F 2 volume) (toLpCLM ℂ (E := E) F 2 volume)
     -- Not explicitly stating the measure as being the volume causes time-outs in the proofs below
     (denseRange_toLpCLM ENNReal.ofNat_ne_top) (denseRange_toLpCLM ENNReal.ofNat_ne_top)
     norm_fourier_toL2_eq
 
-instance instFourierTransform : FourierTransform (Lp (α := E) F 2) (Lp (α := E) F 2) where
+noncomputable instance instFourierTransform :
+    FourierTransform (Lp (α := E) F 2) (Lp (α := E) F 2) where
   fourier := fourierTransformₗᵢ E F
 
 instance instFourierAdd : FourierAdd (Lp (α := E) F 2) (Lp (α := E) F 2) where
@@ -69,7 +68,8 @@ instance instFourierSMul : FourierSMul ℂ (Lp (α := E) F 2) (Lp (α := E) F 2)
 instance instContinuousFourier : ContinuousFourier (Lp (α := E) F 2) (Lp (α := E) F 2) where
   continuous_fourier := (fourierTransformₗᵢ E F).continuous
 
-instance instFourierTransformInv : FourierTransformInv (Lp (α := E) F 2) (Lp (α := E) F 2) where
+noncomputable instance instFourierTransformInv :
+    FourierTransformInv (Lp (α := E) F 2) (Lp (α := E) F 2) where
   fourierInv := (fourierTransformₗᵢ E F).symm
 
 instance instFourierInvAdd : FourierInvAdd (Lp (α := E) F 2) (Lp (α := E) F 2) where
@@ -161,7 +161,7 @@ variable (E F) in
 /-- The Fourier transform from `L1` to `C₀` as a continuous linear map.
 
 This is the bundled version of the Riemann-Lebesgue lemma. -/
-def fourierTransformZeroAtInftyCLM : (Lp (α := E) F 1) →L[ℂ] C₀(E, F) :=
+noncomputable def fourierTransformZeroAtInftyCLM : (Lp (α := E) F 1) →L[ℂ] C₀(E, F) :=
   (toZeroAtInftyCLM ℂ E F ∘L (fourierCLM ℂ 𝓢(E, F))).toLinearMap.extendOfNorm
     (toLpCLM ℂ (E := E) F 1)
 

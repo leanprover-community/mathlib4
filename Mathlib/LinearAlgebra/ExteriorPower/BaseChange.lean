@@ -19,8 +19,6 @@ This file contains a proof that exterior powers commute with base change.
   `S ⊗[R] (⋀[R]^i M) ≃ₗ[S] ⋀[S]^i (S ⊗[R] M)`.
 -/
 
-noncomputable section
-
 variable (R M S : Type*) [CommRing R] [AddCommGroup M] [Module R M] [CommRing S] [Algebra R S]
   (i : ℕ)
 
@@ -51,7 +49,7 @@ def baseChangeEquivForwardAux : M [⋀^Fin i]→ₗ[R] ⋀[S]^i (S ⊗[R] M) :=
 
 /-- Forward map of `exteriorPower.baseChangeEquiv`: the base change of the linear map
 `⋀[R]^i M →ₗ[R] ⋀[S]^i (S ⊗[R] M)` corresponding to `exteriorPower.baseChangeEquivForwardAux`. -/
-def baseChangeEquivForward : S ⊗[R] (⋀[R]^i M) →ₗ[S] ⋀[S]^i (S ⊗[R] M) :=
+noncomputable def baseChangeEquivForward : S ⊗[R] (⋀[R]^i M) →ₗ[S] ⋀[S]^i (S ⊗[R] M) :=
   (alternatingMapLinearEquiv (baseChangeEquivForwardAux R M S i)).liftBaseChange S
 
 lemma baseChangeEquivForward_tmul_ιMulti (s : S) (m : Fin i → M) :
@@ -76,7 +74,7 @@ lemma baseChangeInverseAlternating_apply_tmul (s : Fin i → S) (m : Fin i → M
 
 /-- Inverse map of `exteriorPower.baseChangeEquiv`,
 obtained from `exteriorPower.baseChangeInverseAlternating`. -/
-def baseChangeEquivInverse : ⋀[S]^i (S ⊗[R] M) →ₗ[S] S ⊗[R] (⋀[R]^i M) :=
+noncomputable def baseChangeEquivInverse : ⋀[S]^i (S ⊗[R] M) →ₗ[S] S ⊗[R] (⋀[R]^i M) :=
   alternatingMapLinearEquiv (baseChangeInverseAlternating R M S i)
 
 lemma baseChangeEquivInverse_ιMulti_tmul (s : Fin i → S) (m : Fin i → M) :
@@ -107,7 +105,7 @@ lemma baseChangeEquivForward_surjective :
 end Auxiliary
 
 /-- Exterior powers commute with base change. -/
-public def baseChangeEquiv : S ⊗[R] (⋀[R]^i M) ≃ₗ[S] ⋀[S]^i (S ⊗[R] M) where
+public noncomputable def baseChangeEquiv : S ⊗[R] (⋀[R]^i M) ≃ₗ[S] ⋀[S]^i (S ⊗[R] M) where
   __ := baseChangeEquivForward R M S i
   invFun := baseChangeEquivInverse R M S i
   left_inv := leftInverse_baseChangeEquivInverse R M S i

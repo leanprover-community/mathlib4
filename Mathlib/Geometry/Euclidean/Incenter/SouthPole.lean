@@ -30,7 +30,7 @@ the incenter or an excenter.
 * Paul Averous, [Problèmes du Club de Maths](https://doi.org/10.13140/RG.2.2.18317.10726)
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open EuclideanGeometry
 open scoped Finset RealInnerProductSpace
@@ -48,7 +48,7 @@ variable {m n : ℕ} [NeZero m] [NeZero n] (s : Simplex ℝ P n)
 
 /-- The generalized north pole of a simplex with respect to a given vertex and excenter is the
 second intersection with the circumsphere of the line through that vertex and excenter. -/
-def nsPole (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : P :=
+noncomputable def nsPole (signs : Finset (Fin (n + 1))) (i : Fin (n + 1)) : P :=
   s.circumsphere.secondInter (s.points i) (s.excenter signs -ᵥ s.points i)
 
 lemma nsPole_reindex (e : Fin (n + 1) ≃ Fin (m + 1)) (signs : Finset (Fin (m + 1)))
@@ -76,7 +76,7 @@ variable {s} in
 
 /-- The south pole of a simplex with respect to a given vertex is the second intersection with the
 circumsphere of the line through that vertex and the incenter. -/
-def southPole (i : Fin (n + 1)) : P :=
+noncomputable def southPole (i : Fin (n + 1)) : P :=
   s.circumsphere.secondInter (s.points i) (s.incenter -ᵥ s.points i)
 
 lemma southPole_reindex (e : Fin (n + 1) ≃ Fin (m + 1)) (i : Fin (m + 1)) :
@@ -196,7 +196,7 @@ lemma nsPole_singleton_of_ne {i₁ i₂ i₃ : Fin 3} (h₁₂ : i₁ ≠ i₂) 
 /-- The north pole of a triangle with respect to a given vertex is the second intersection with the
 circumsphere of the line through that vertex and an excenter other than the one opposite that
 vertex. -/
-def northPole (i : Fin 3) : P := t.nsPole {i + 1} i
+noncomputable def northPole (i : Fin 3) : P := t.nsPole {i + 1} i
 
 lemma nsPole_singleton_eq_northPole {i j : Fin 3} (h : i ≠ j) :
     t.nsPole {j} i = t.northPole i := by

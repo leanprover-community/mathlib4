@@ -23,8 +23,6 @@ import Mathlib.Algebra.Polynomial.Degree.Domain
 
 @[expose] public section
 
-noncomputable section
-
 open AddMonoidAlgebra Finset
 
 open Polynomial
@@ -44,7 +42,7 @@ section Semiring
 variable [Semiring R] {p : R[X]}
 
 /-- `derivative p` is the formal derivative of the polynomial `p` -/
-def derivative : R[X] →ₗ[R] R[X] where
+noncomputable def derivative : R[X] →ₗ[R] R[X] where
   toFun p := p.sum fun n a => C (a * n) * X ^ (n - 1)
   map_add' p q := by
     rw [sum_add_index] <;>

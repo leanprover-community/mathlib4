@@ -40,8 +40,6 @@ open scoped Finset MeasureTheory NNReal ENNReal
 
 open TopologicalSpace MeasureTheory.Measure PMF ProbabilityTheory
 
-noncomputable section
-
 namespace MeasureTheory
 
 variable {E : Type*} [MeasurableSpace E] {μ : Measure E}
@@ -171,7 +169,7 @@ lemma IsUniform.cond {s : Set E} :
 
 /-- The density of the uniform measure on a set with respect to itself. This allows us to abstract
 away the choice of random variable and probability space. -/
-def uniformPDF (s : Set E) (x : E) (μ : Measure E := by volume_tac) : ℝ≥0∞ :=
+noncomputable def uniformPDF (s : Set E) (x : E) (μ : Measure E := by volume_tac) : ℝ≥0∞ :=
   s.indicator ((μ s)⁻¹ • (1 : E → ℝ≥0∞)) x
 
 /-- Check that indeed any uniform random variable has the uniformPDF. -/
@@ -196,7 +194,7 @@ open scoped NNReal ENNReal
 section UniformOfFinset
 
 /-- Uniform distribution taking the same non-zero probability on the nonempty finset `s` -/
-def uniformOfFinset (s : Finset α) : Measure α :=
+noncomputable def uniformOfFinset (s : Finset α) : Measure α :=
   ∑ a ∈ s, (s.card⁻¹ : ℝ≥0∞) • dirac a
 
 variable [MeasurableSingletonClass α] {s : Finset α} {a : α}
@@ -291,7 +289,7 @@ section OfMultiset
 open scoped Classical in
 /-- Given a non-empty multiset `s` we construct the measure which sends `a` to the fraction of
   elements in `s` that are `a`. -/
-def ofMultiset (s : Multiset α) : Measure α :=
+noncomputable def ofMultiset (s : Multiset α) : Measure α :=
   ∑ a ∈ s.toFinset, (s.count a / s.card : ℝ≥0∞) • dirac a
 
 variable [MeasurableSingletonClass α] {s : Multiset α}

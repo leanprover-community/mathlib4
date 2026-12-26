@@ -56,7 +56,7 @@ positive semidefinite matrices.
   _An introduction to the theory of reproducing kernel Hilbert spaces_]
 -/
 
-public noncomputable section
+public section
 
 open ContinuousLinearMap InnerProductSpace Submodule Filter
 
@@ -140,13 +140,14 @@ variable (H) [CompleteSpace H] [CompleteSpace V]
 
 /-- The kernel functions of a reproducing kernel Hilbert space are the adjoint of the point
 evaluation. -/
-def kerFun (x : X) : V →L[𝕜] H := (eval H x).adjoint
+noncomputable def kerFun (x : X) : V →L[𝕜] H := (eval H x).adjoint
 
 lemma kerFun_eq_adjoint_eval (x : X) : kerFun H x = (eval H x).adjoint := by rfl
 
 /-- The kernel of a reproducing kernel Hilbert space is a matrix of entries given by the
 kernel functions. -/
-def kernel : Matrix X X (V →L[𝕜] V) := .of fun x y ↦ (kerFun H x).adjoint ∘L kerFun H y
+noncomputable def kernel : Matrix X X (V →L[𝕜] V) :=
+  .of fun x y ↦ (kerFun H x).adjoint ∘L kerFun H y
 
 @[simp]
 lemma kerFun_apply (y : X) (v : V) (x : X) : kerFun H y v x = kernel H x y v := by
@@ -412,10 +413,10 @@ instance instPreInnerProductSpaceCoreH₀ : PreInnerProductSpace.Core 𝕜 (H₀
     rw [Finsupp.sum_smul_index] <;> simp [Finsupp.mul_sum, ← mul_assoc]
   re_inner_nonneg := (Fact.out : K.PosSemidef).re_sum_kernel
 
-instance instSeminormedAddCommGroupH₀ : SeminormedAddCommGroup (H₀ K) :=
+noncomputable instance instSeminormedAddCommGroupH₀ : SeminormedAddCommGroup (H₀ K) :=
   InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := 𝕜)
 
-instance instInnerProductSpaceH₀ : InnerProductSpace 𝕜 (H₀ K) := .ofCore _
+noncomputable instance instInnerProductSpaceH₀ : InnerProductSpace 𝕜 (H₀ K) := .ofCore _
 
 private lemma inner_H₀_def (f g : H₀ K) :
     ⟪f, g⟫_𝕜 = f.sum fun ⟨y, u⟩ z ↦ g.sum fun ⟨x, v⟩ w ↦ star z * w * ⟪K x y u, v⟫_𝕜 := rfl
@@ -429,7 +430,7 @@ abbrev OfKernel := UniformSpace.Completion (H₀ K)
 
 namespace OfKernel
 
-private abbrev kerFunAux (x : X) : V →ₗ[𝕜] UniformSpace.Completion (H₀ K) where
+private noncomputable abbrev kerFunAux (x : X) : V →ₗ[𝕜] UniformSpace.Completion (H₀ K) where
   toFun v := .coe' (.single ⟨x, v⟩ 1)
   map_add' _ _ := by
     refine UniformSpace.Completion.denseRange_coe.eq_of_inner_left 𝕜 fun f ↦ ?_
@@ -443,7 +444,7 @@ variable (K) in
 This is marked as private because it equals `RKHS.kerFun`. However, it must be defined separately
 since the `RKHS.kerFun` spelling depends on the `RKHS (OfKernel K)` instance, which itself
 depends on `OfKernel.kerFun`. -/
-private abbrev kerFun (x : X) :
+private noncomputable abbrev kerFun (x : X) :
     V →L[𝕜] UniformSpace.Completion (H₀ K) := (kerFunAux x).mkContinuous √‖K x x‖ fun v ↦ by
   refine (sq_le_sq₀ (by simp) (by simp [mul_nonneg])).mp ?_
   simp only [LinearMap.coe_mk, AddHom.coe_mk, UniformSpace.Completion.norm_coe,
@@ -456,7 +457,7 @@ private abbrev kerFun (x : X) :
     _ ≤ _ := by simp [mul_pow, mul_assoc, ← sq]
 
 @[no_expose]
-instance instRKHS : RKHS 𝕜 (OfKernel K) X V where
+noncomputable instance instRKHS : RKHS 𝕜 (OfKernel K) X V where
   coeCLM := .pi fun x ↦ (OfKernel.kerFun K x).adjoint
   coeCLM_injective := by
     refine (injective_iff_map_eq_zero _).mpr fun f h ↦ ?_
@@ -492,7 +493,7 @@ variable [RKHS 𝕜 H' X V]
 
 variable (H) in
 /-- Helper function that maps the kernel functions of `H` into the RKHS `H'` isometrically. -/
-private def toH' (h : kernel H = kernel H') : H₀ (kernel H) →ₗᵢ[𝕜] H' where
+private noncomputable def toH' (h : kernel H = kernel H') : H₀ (kernel H) →ₗᵢ[𝕜] H' where
   toLinearMap := Finsupp.linearCombination 𝕜 fun (xv : X × V) => RKHS.kerFun H' xv.1 xv.2
   norm_map' f := by
     simp_rw [norm_eq_sqrt_re_inner (𝕜 := 𝕜), inner_H₀_def, Finsupp.linearCombination_apply,
@@ -500,7 +501,7 @@ private def toH' (h : kernel H = kernel H') : H₀ (kernel H) →ₗᵢ[𝕜] H'
       mul_assoc]
     simp
 
-private def equivAux (h : kernel H = kernel H') : OfKernel (kernel H) ≃ₗᵢ[𝕜] H' :=
+private noncomputable def equivAux (h : kernel H = kernel H') : OfKernel (kernel H) ≃ₗᵢ[𝕜] H' :=
   .ofSurjective (toH' H h).fromCompletion <| by
     have h_sub : Set.range (toH' H h) ⊆ Set.range ⇑(toH' H h).fromCompletion := by
       rintro _ ⟨f, rfl⟩
@@ -534,7 +535,7 @@ private lemma equivAux_apply_coe (h : kernel H = kernel H') (x₀ : H₀ (kernel
     using UniformSpace.Completion.extension_coe (OfKernel.toH' H h).isometry.uniformContinuous _
 
 /-- If the two RKHS have the same kernel, then they are isometrically isomorphic. -/
-def equiv (h : kernel H = kernel H') : H ≃ₗᵢ[𝕜] H' :=
+noncomputable def equiv (h : kernel H = kernel H') : H ≃ₗᵢ[𝕜] H' :=
   (OfKernel.equivAux rfl).symm.trans (OfKernel.equivAux h)
 
 theorem equiv_kerFun (h : kernel H = kernel H') (x : X) (v : V) :
@@ -593,7 +594,7 @@ section outerKernel
 variable (𝕜) in
 /-- The kernel generated from a function `f : X → V` with the rank-one operators
 `⟪f y, ·⟫ • f x` as its entries. -/
-def outerKernel (f : X → V) : Matrix X X (V →L[𝕜] V) :=
+noncomputable def outerKernel (f : X → V) : Matrix X X (V →L[𝕜] V) :=
   .of fun x y ↦ rankOne 𝕜 (f x) (f y)
 
 omit [CompleteSpace V] in

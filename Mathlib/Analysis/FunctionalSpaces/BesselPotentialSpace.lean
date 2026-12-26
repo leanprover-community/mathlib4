@@ -26,7 +26,7 @@ as a one-field structure of `Lp`. The approach of having both `u` and `v` as par
 gives better definitional equalities.
 -/
 
-public noncomputable section
+public section
 
 variable {E F : Type*}
 
@@ -118,7 +118,7 @@ theorem injective_toLp :
     _ = besselPotential E F (-s) g.toLp := by congr
     _ = g.toDistr := by simp
 
-instance : Zero H^{s, p}(E, F) where
+noncomputable instance : Zero H^{s, p}(E, F) where
   zero := {
     toDistr := 0
     toLp := 0
@@ -130,7 +130,7 @@ theorem toDistr_zero : (0 : H^{s, p}(E, F)).toDistr = 0 := rfl
 @[simp]
 theorem toLp_zero : (0 : H^{s, p}(E, F)).toLp = 0 := rfl
 
-instance : Add H^{s, p}(E, F) where
+noncomputable instance : Add H^{s, p}(E, F) where
   add f g := {
     toDistr := f + g
     toLp := f.toLp + g.toLp
@@ -143,7 +143,7 @@ theorem toDistr_add (f g : H^{s, p}(E, F)) : (f + g).toDistr = f + g := rfl
 @[simp]
 theorem toLp_add (f g : H^{s, p}(E, F)) : (f + g).toLp = f.toLp + g.toLp := rfl
 
-instance : Sub H^{s, p}(E, F) where
+noncomputable instance : Sub H^{s, p}(E, F) where
   sub f g := {
     toDistr := f - g
     toLp := f.toLp - g.toLp
@@ -156,7 +156,7 @@ theorem toDistr_sub (f g : H^{s, p}(E, F)) : (f - g).toDistr = f - g := rfl
 @[simp]
 theorem toLp_sub (f g : H^{s, p}(E, F)) : (f - g).toLp = f.toLp - g.toLp := rfl
 
-instance : Neg H^{s, p}(E, F) where
+noncomputable instance : Neg H^{s, p}(E, F) where
   neg f := {
     toDistr := -f.toDistr
     toLp := -f.toLp
@@ -186,7 +186,7 @@ theorem toDistr_smul (c : R) (f : H^{s, p}(E, F)) : (c • f).toDistr = c • f 
 @[simp]
 theorem toLp_smul (c : R) (f : H^{s, p}(E, F)) : (c • f).toLp = c • f.toLp := rfl
 
-instance : AddCommGroup H^{s, p}(E, F) :=
+noncomputable instance : AddCommGroup H^{s, p}(E, F) :=
   fast_instance% (injective_toLp E F s p).addCommGroup _ rfl (fun _ _ => rfl) (fun _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
 
@@ -200,7 +200,7 @@ def coeAddMonoidHom : H^{s, p}(E, F) →+ 𝓢'(E, F) where
 theorem coeAddMonoidHom_injective : Function.Injective (coeAddMonoidHom E F s p) := by
   apply ext
 
-instance : Module ℂ H^{s, p}(E, F) :=
+noncomputable instance : Module ℂ H^{s, p}(E, F) :=
   fast_instance% coeAddMonoidHom_injective.module ℂ (coeAddMonoidHom E F s p) fun _ _ => by rfl
 
 variable (E F s p) in
@@ -216,7 +216,7 @@ def toLpₗ : H^{s, p}(E, F) →ₗ[ℂ] Lp F p (volume : Measure E) where
 
 variable (s) in
 /-- Every `Lp` function defines a Sobolev function by `f ↦ besselPotential E F (-s) f`. -/
-def ofLp (f : Lp F p (volume : Measure E)) : H^{s, p}(E, F) where
+noncomputable def ofLp (f : Lp F p (volume : Measure E)) : H^{s, p}(E, F) where
   toDistr := besselPotential E F (-s) f
   toLp := f
   bessel_toDistr_eq_toLp := by simp
@@ -238,20 +238,20 @@ theorem ofLp_toLp (f : H^{s, p}(E, F)) :
 theorem toLpₗ_apply (f : H^{s, p}(E, F)) :
     toLpₗ E F s p f = toLp f := by rfl
 
-instance : NormedAddCommGroup H^{s, p}(E, F) :=
+noncomputable instance : NormedAddCommGroup H^{s, p}(E, F) :=
   fast_instance% NormedAddCommGroup.induced H^{s, p}(E, F)
     (Lp F p (volume : Measure E)) (toLpₗ E F s p) (by exact injective_toLp E F s p)
 
 @[simp]
 theorem norm_toLp_eq (f : H^{s, p}(E, F)) : ‖f.toLp‖ = ‖f‖ := by rfl
 
-instance : NormedSpace ℂ H^{s, p}(E, F) where
+noncomputable instance : NormedSpace ℂ H^{s, p}(E, F) where
   norm_smul_le c f := by
     simp [← norm_toLp_eq, ← norm_smul]
 
 variable (E F s p) in
 /-- The linear isometry between `H^{s,p}` and `Lp`. -/
-def toLpₗᵢ : H^{s, p}(E, F) ≃ₗᵢ[ℂ] Lp F p (volume : Measure E) where
+noncomputable def toLpₗᵢ : H^{s, p}(E, F) ≃ₗᵢ[ℂ] Lp F p (volume : Measure E) where
   __ := toLpₗ E F s p
   invFun := ofLp s
   left_inv f := by simp
@@ -280,7 +280,7 @@ variable {s : ℝ}
 theorem norm_fourier_toLp_eq (f : H^{s}(E, F)) : ‖𝓕 f.toLp‖ = ‖f‖ :=
   LinearIsometryEquiv.norm_map' _ _
 
-instance (s : ℝ) : InnerProductSpace ℂ H^{s}(E, F) where
+noncomputable instance (s : ℝ) : InnerProductSpace ℂ H^{s}(E, F) where
   inner f g := inner ℂ f.toLp g.toLp
   norm_sq_eq_re_inner f := by exact norm_sq_eq_re_inner f.toLp
   conj_inner_symm f g := by simp
@@ -300,7 +300,8 @@ variable [NormedSpace ℂ F]
 variable {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
 
 /-- Every unbundled Sobolev tempered distribution defines an element in `H^{s, p}`. -/
-def MemSobolev.toBesselPotentialSpace {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) : H^{s, p}(E, F) where
+noncomputable def MemSobolev.toBesselPotentialSpace {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) :
+    H^{s, p}(E, F) where
   toDistr := f
   toLp := hf.choose
   bessel_toDistr_eq_toLp := hf.choose_spec

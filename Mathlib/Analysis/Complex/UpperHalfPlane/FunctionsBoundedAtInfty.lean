@@ -22,8 +22,6 @@ open Complex Filter
 
 open scoped Topology UpperHalfPlane
 
-noncomputable section
-
 namespace UpperHalfPlane
 
 variable {α : Type*}

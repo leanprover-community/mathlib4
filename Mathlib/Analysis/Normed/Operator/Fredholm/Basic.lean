@@ -90,7 +90,7 @@ changes:
 * {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 3, n° 2
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Topology Submodule LinearMap Function
 open Set (MapsTo)
@@ -155,7 +155,7 @@ structure _root_.FredholmDecomposition where
 /-- Given a Fredholm decomposition `dec` of the space `E`, `dec.proj` is the (continuous linear)
 projection onto the "essential part" `dec.X₁` along the "inessential part" `dec.X₀`.
 This is a Fredholm operator, see `FredholmDecomposition.isFredholm_proj`. -/
-abbrev _root_.FredholmDecomposition.proj (dec : FredholmDecomposition 𝕜 E) :
+noncomputable abbrev _root_.FredholmDecomposition.proj (dec : FredholmDecomposition 𝕜 E) :
     E →L[𝕜] dec.X₁ := dec.X₁.projectionOntoL dec.X₀ dec.isTopCompl
 
 lemma _root_.FredholmDecomposition.cofg_X₁ (dec : FredholmDecomposition 𝕜 E) :
@@ -205,7 +205,7 @@ lemma FredholmPackage.isInvertible_restrict {u : E →L[𝕜] F} (pkg : Fredholm
   ⟨pkg.equiv, pkg.equiv_eq_restrict⟩
 
 /-- The data of a Fredholm package for `u` determines a canonical quasi-inverse of `u`. -/
-def FredholmPackage.quasiInverse {u : E →L[𝕜] F} (pkg : FredholmPackage u) :
+noncomputable def FredholmPackage.quasiInverse {u : E →L[𝕜] F} (pkg : FredholmPackage u) :
     F →L[𝕜] E :=
   pkg.decDom.X₁.subtypeL ∘L pkg.equiv.symm ∘L pkg.decCodom.proj
 
@@ -294,7 +294,7 @@ by considering the decompositions `E = dom₁ ⊕ u.ker`, `F = u.range ⊕ codom
 If you need control over the decompositions, this is the primary way to get a `FredholmPackage`.
 Otherwise, see `IsFredholm.nonempty_fredholmPackage`.
 -/
-def IsFredholm.fredholmPackage {u : E →L[𝕜] F}
+noncomputable def IsFredholm.fredholmPackage {u : E →L[𝕜] F}
     (u_fred : IsFredholm u) {dom₁ : Submodule 𝕜 E} {codom₀ : Submodule 𝕜 F}
     (h_dom : IsTopCompl u.ker dom₁) (h_codom : IsTopCompl u.range codom₀) :
     FredholmPackage u where

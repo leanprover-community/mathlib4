@@ -72,8 +72,6 @@ boilerplate lemmas to `ValuationClass`.
 
 open Function Ideal
 
-noncomputable section
-
 variable {K F R : Type*} [DivisionRing K]
 
 section
@@ -496,7 +494,7 @@ open MonoidWithZeroHom MonoidWithZeroHom.ValueGroup₀
 
 /-- The restriction of a valuation so that it takes values in its `valueGroup₀`. -/
 @[implicit_reducible]
-def restrict : Valuation R v.ValueGroup₀ where
+noncomputable def restrict : Valuation R v.ValueGroup₀ where
   __ := restrict₀ (v : R →*₀ Γ₀)
   map_add_le_max' x y := by
     by_cases H : v x ≠ 0 ∨ v y ≠ 0
@@ -848,7 +846,7 @@ private theorem valueGroupFun_spec (h : v.IsEquiv w) {r s : R} (hr : v r ≠ 0) 
 
 /-- The order preserving isomorphism between the `valueGroup`s of the underlying
 `MonoidWithZeroHom`s of two equivalent valuations. -/
-def orderMonoidIso (h : v.IsEquiv w) :
+noncomputable def orderMonoidIso (h : v.IsEquiv w) :
     v.valueGroup ≃*o w.valueGroup where
   toFun       := valueGroupFun h
   invFun      := valueGroupFun h.symm

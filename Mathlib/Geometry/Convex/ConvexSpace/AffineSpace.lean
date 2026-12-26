@@ -21,7 +21,7 @@ This file shows that every affine space is a convex space.
 * `AddTorsor.convexCombPair_eq_lineMap`: Binary convex combinations are given by `lineMap`.
 -/
 
-public noncomputable section
+public section
 
 open scoped Affine
 
@@ -35,7 +35,7 @@ open Convexity
 
 /-- The convex combination of points in an affine space, given a probability distribution. -/
 @[expose]
-def convexCombination (s : StdSimplex R P) : P :=
+noncomputable def convexCombination (s : StdSimplex R P) : P :=
   s.weights.support.affineCombination R id s.weights
 
 theorem convexCombination_single (x : P) :
@@ -105,7 +105,7 @@ This is not an instance because its convex combination operation is defined thro
 arbitrary basepoint, which makes it very diamond-prone.
 -/
 @[implicit_reducible]
-def ConvexSpace.ofAddTorsor : ConvexSpace R P where
+noncomputable def ConvexSpace.ofAddTorsor : ConvexSpace R P where
   sConvexComb := AddTorsor.convexCombination
   sConvexComb_single := AddTorsor.convexCombination_single
   assoc := AddTorsor.convexCombination_assoc

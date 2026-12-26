@@ -25,8 +25,6 @@ is always an isomorphism is an abelian category.
 
 @[expose] public section
 
-noncomputable section
-
 universe v u
 
 open CategoryTheory
@@ -44,17 +42,17 @@ variable [HasCokernel f] [HasKernel (cokernel.π f)]
 
 /-- The kernel of the cokernel of `f` is called the (abelian) image of `f`. -/
 @[to_dual coimage /-- The cokernel of the kernel of `f` is called the (abelian) coimage of `f`. -/]
-protected abbrev image : C :=
+protected noncomputable abbrev image : C :=
   kernel (cokernel.π f)
 
 /-- The inclusion of the image into the codomain. -/
 @[to_dual π /-- The projection onto the coimage. -/]
-protected abbrev image.ι : Abelian.image f ⟶ Q :=
+protected noncomputable abbrev image.ι : Abelian.image f ⟶ Q :=
   kernel.ι (cokernel.π f)
 
 /-- There is a canonical epimorphism `p : P ⟶ image f` for every `f`. -/
 @[to_dual factorThruCoimage /-- There is a canonical monomorphism `i : coimage f ⟶ Q`. -/]
-protected abbrev factorThruImage : P ⟶ Abelian.image f :=
+protected noncomputable abbrev factorThruImage : P ⟶ Abelian.image f :=
   kernel.lift (cokernel.π f) f <| cokernel.condition f
 
 /-- `f` factors through its image via the canonical morphism `p`. -/
@@ -82,7 +80,7 @@ in which this is always an isomorphism, is abelian.
 @[stacks 0107, to_dual coimageImageComparison'
 /-- An alternative formulation of the canonical map from the abelian coimage to the abelian image.
 -/]
-def coimageImageComparison : Abelian.coimage f ⟶ Abelian.image f :=
+noncomputable def coimageImageComparison : Abelian.coimage f ⟶ Abelian.image f :=
   cokernel.desc (kernel.ι f) (kernel.lift (cokernel.π f) f (by simp)) (by ext; simp)
 
 theorem coimageImageComparison_eq_coimageImageComparison' :
@@ -100,7 +98,7 @@ variable [HasKernels C] [HasCokernels C]
 
 /-- The coimage-image comparison morphism is functorial. -/
 @[simps! obj map]
-def coimageImageComparisonFunctor : Arrow C ⥤ Arrow C where
+noncomputable def coimageImageComparisonFunctor : Arrow C ⥤ Arrow C where
   obj f := Arrow.mk (coimageImageComparison f.hom)
   map {f g} η := Arrow.homMk
     (cokernel.map _ _ (kernel.map _ _ η.left η.right (by simp)) η.left (by simp))

@@ -56,8 +56,6 @@ indicator of an interval, whence the theorem (`tendsto_sum_div`).
 This file is adapted from the `PrimeNumberTheoremAnd` project.
 -/
 
-noncomputable section
-
 open Complex hiding log
 open Real MeasureTheory Filter Set FourierTransform LSeries Asymptotics SchwartzMap Function
 open scoped Topology ContDiff ComplexConjugate LSeries.notation
@@ -94,7 +92,7 @@ variable (ψ : 𝓢(ℝ, ℂ)) (u : ℝ)
 
 /-- A bespoke seminorm on Schwartz functions `ψ` controlling the decay of their Fourier transform:
 `‖𝓕 ψ u‖ ≤ fourierSeminorm ψ / (1 + u ^ 2)`, see `norm_fourier_le_fourierSeminorm_mul`. -/
-abbrev fourierSeminorm : ℝ := (𝓕 ψ).seminorm ℝ 0 0 + (𝓕 ψ).seminorm ℝ 2 0
+noncomputable abbrev fourierSeminorm : ℝ := (𝓕 ψ).seminorm ℝ 0 0 + (𝓕 ψ).seminorm ℝ 2 0
 
 lemma fourierSeminorm_nonneg : 0 ≤ fourierSeminorm ψ := by
   positivity
@@ -134,7 +132,7 @@ end FourierSeminorm
 section Weight
 
 /-- A weight function appearing in the analysis. -/
-def weight (t : ℝ) : ℝ := (t * (1 + ((2 * π)⁻¹ * log t) ^ 2))⁻¹
+noncomputable def weight (t : ℝ) : ℝ := (t * (1 + ((2 * π)⁻¹ * log t) ^ 2))⁻¹
 
 variable {a c t x : ℝ} {n : ℕ}
 
@@ -236,16 +234,16 @@ variable (f : ℕ → ℝ) (A : ℝ) (σ : ℝ) (φ : 𝓢(ℝ, ℂ)) (x : ℝ)
 
 /-- The smoothed sum `∑' n, term f σ n * φ ((2 * π)⁻¹ * log (n / x))` of `f` against a test
 function `φ` at the scale `x`. -/
-def smoothedSum : ℂ := ∑' n, term ↗f σ n * φ ((2 * π)⁻¹ * log (n / x))
+noncomputable def smoothedSum : ℂ := ∑' n, term ↗f σ n * φ ((2 * π)⁻¹ * log (n / x))
 
 /-- The contribution to `smoothedSum` of a pole of `LSeries f` at `s = 1` with residue `A`. -/
-def poleTerm : ℂ :=
+noncomputable def poleTerm : ℂ :=
   A * ↑(x ^ (1 - σ)) * ∫ u in Ici (-log x), rexp (-u * (σ - 1)) * φ ((2 * π)⁻¹ * u)
 
 /-- A key statistic in the Wiener-Ikehara analysis involving an exponent `σ`, a test
 function `φ`, and a scale parameter `x`: the smoothed sum of `f` minus the contribution of the
 pole of its `L`-series. -/
-def remainder : ℂ := smoothedSum f σ φ x - poleTerm A σ φ x
+noncomputable def remainder : ℂ := smoothedSum f σ φ x - poleTerm A σ φ x
 
 lemma poleTerm_one : poleTerm A 1 φ x = A * ∫ u in Ici (-log x), φ ((2 * π)⁻¹ * u) := by
   simp [poleTerm]

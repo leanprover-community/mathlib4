@@ -21,8 +21,6 @@ spaces.
 
 @[expose] public section
 
-noncomputable section
-
 open NNReal
 
 open Filter

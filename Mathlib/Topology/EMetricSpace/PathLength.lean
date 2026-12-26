@@ -34,14 +34,14 @@ open Set unitInterval
 
 namespace Path
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpace E] {a b c : E}
 
 /-! ## Definition and basic properties -/
 
 /-- The length of a path is the arc length of its underlying map on the unit interval. -/
-def length (γ : Path a b) : ℝ≥0∞ :=
+noncomputable def length (γ : Path a b) : ℝ≥0∞ :=
   arcLength γ 0 1
 
 /-- The length of a path agrees with the variation of its underlying map on `Set.univ`. -/

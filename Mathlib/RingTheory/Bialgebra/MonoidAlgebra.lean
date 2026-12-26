@@ -29,7 +29,7 @@ coalgebra structure.
 * `(Add)MonoidAlgebra.tensorBialgEquiv`: the bialgebra isomorphism `R[M] ⊗[R] R[N] ≃ R[M × N]`.
 -/
 
-public noncomputable section
+public section
 
 open TensorProduct Bialgebra Coalgebra Function WithConv
 
@@ -59,7 +59,7 @@ variable [Monoid M] [Monoid N] [Monoid O]
 
 variable (R A M) in
 @[to_additive (dont_translate := R A)]
-instance instBialgebra : Bialgebra R A[M] where
+noncomputable instance instBialgebra : Bialgebra R A[M] where
   counit_one := by simp only [one_def, counit_single, Bialgebra.counit_one]
   mul_compr₂_counit := by ext; simp
   comul_one := by
@@ -81,7 +81,7 @@ their monoid algebras. -/
 @[expose, to_additive (attr := simps!) (dont_translate := R)
 /-- If `f : M → N` is an additive monoid hom, then `MonoidAlgebra.mapDomain f` is a bialgebra hom
 between their additive monoid algebras. -/]
-def mapDomainBialgHom (f : M →* N) : R[M] →ₐc[R] R[N] :=
+noncomputable def mapDomainBialgHom (f : M →* N) : R[M] →ₐc[R] R[N] :=
   .ofAlgHom (mapDomainAlgHom R R f) (by ext; simp) (by ext; simp)
 
 @[to_additive (attr := simp)]
@@ -134,7 +134,7 @@ variable (R A) in
 /-- Isomorphic monoids have isomorphic monoid algebras. -/
 @[expose, to_additive (attr := simps! -isSimp) (dont_translate := R A)
 /-- Isomorphic monoids have isomorphic monoid algebras. -/]
-def domCongrBialgEquiv (e : M ≃* N) : A[M] ≃ₐc[R] A[N] :=
+noncomputable def domCongrBialgEquiv (e : M ≃* N) : A[M] ≃ₐc[R] A[N] :=
   .ofAlgEquiv (domCongr R A e) (by ext <;> simp) <| by
     ext a
     · simp
@@ -144,7 +144,7 @@ variable (M) in
 /-- The trivial monoid algebra is isomorphic to the base ring. -/
 @[expose, to_additive (dont_translate := R)
 /-- The trivial monoid algebra is isomorphic to the base ring. -/]
-def bialgEquivOfSubsingleton [Subsingleton M] : R[M] ≃ₐc[R] R where
+noncomputable def bialgEquivOfSubsingleton [Subsingleton M] : R[M] ≃ₐc[R] R where
   __ := counitBialgHom ..
   invFun := algebraMap _ _
   left_inv r := by
@@ -160,7 +160,7 @@ as bialgebras. -/
 @[expose, to_additive (dont_translate := R)
 /-- The tensor product of two additive monoid algebras is the additive monoid algebra of their
 product, as bialgebras. -/]
-def tensorBialgEquiv : R[M] ⊗[R] R[N] ≃ₐc[R] R[M × N] :=
+noncomputable def tensorBialgEquiv : R[M] ⊗[R] R[N] ≃ₐc[R] R[M × N] :=
   .ofAlgEquiv (tensorAlgEquiv R) (by ext <;> simp [one_def]) (by ext <;> simp [one_def])
 
 @[to_additive (dont_translate := R) (attr := simp)]
@@ -177,7 +177,7 @@ lemma isGroupLikeElem_of (m : M) : IsGroupLikeElem R (of A M m) := isGroupLikeEl
 
 /-- The `R`-bialgebra map from the group algebra on the group-like elements of `A` to `A`. -/
 @[expose, simps!]
-def liftGroupLikeBialgHom : R[GroupLike R A] →ₐc[R] A :=
+noncomputable def liftGroupLikeBialgHom : R[GroupLike R A] →ₐc[R] A :=
   .ofAlgHom
     (lift R A (GroupLike R A) { toFun g := g.val, map_one' := by simp, map_mul' := by simp })
     (by ext; simp) (by ext; simp)
@@ -187,7 +187,7 @@ variable (R A M) in
 `Additive`. -/
 -- TODO: Make `BialgEquiv.toCoalgEquiv` the simp normal form so that this can be simp
 @[expose, simps! -isSimp]
-def toAdditiveBialgEquiv : A[M] ≃ₐc[R] AddMonoidAlgebra A (Additive M) :=
+noncomputable def toAdditiveBialgEquiv : A[M] ≃ₐc[R] AddMonoidAlgebra A (Additive M) :=
   .ofAlgEquiv (toAdditiveAlgEquiv R A M) (by ext <;> simp) <| by
     ext a
     · simp
@@ -209,7 +209,7 @@ variable [Algebra R A] [Monoid M]
 variable (R M A) in
 /-- `MonoidAlgebra.lift` as a `MulEquiv`. -/
 @[expose, simps!]
-def liftMulEquiv : (M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
+noncomputable def liftMulEquiv : (M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
   toEquiv := (lift R A M).trans (WithConv.equiv _).symm
   map_mul' f g := by ext; simp [AlgHom.convMul_apply]
 
@@ -280,7 +280,7 @@ section Group
 variable [Group G] [Group H] [Group I]
 
 @[to_additive (dont_translate := R)]
-private def mapDomainOfBialgHomFun (f : R[G] →ₐc[R] R[H]) (g : G) : H :=
+private noncomputable def mapDomainOfBialgHomFun (f : R[G] →ₐc[R] R[H]) (g : G) : H :=
   (isGroupLikeElem_iff_mem_range_single_one.1 <| (isGroupLikeElem_single_one g).map f).choose
 
 @[to_additive (dont_translate := R) (attr := simp)]
@@ -297,7 +297,7 @@ See `MonoidAlgebra.mapDomainBialgHom` for the forward map. -/
 group hom `G → H`.
 
 See `MonoidAlgebra.mapDomainBialgHom` for the forward map. -/]
-def mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) : G →* H where
+noncomputable def mapDomainOfBialgHom (f : R[G] →ₐc[R] R[H]) : G →* H where
   toFun := mapDomainOfBialgHomFun f
   map_one' := single_left_injective (R := R) one_ne_zero <| by simp [← one_def]
   map_mul' g₁ g₂ := by
@@ -342,7 +342,7 @@ over a domain. -/
 @[expose, to_additive (attr := simps)
 /-- The equivalence between group homs `G → H` and bialgebra homs `R[G] → R[H]` of group algebras
 over a domain. -/]
-def mapDomainBialgHomEquiv : (G →* H) ≃ (R[G] →ₐc[R] R[H]) where
+noncomputable def mapDomainBialgHomEquiv : (G →* H) ≃ (R[G] →ₐc[R] R[H]) where
   toFun := mapDomainBialgHom R
   invFun := mapDomainOfBialgHom
   left_inv := mapDomainOfBialgHom_mapDomainBialgHom
@@ -356,7 +356,7 @@ variable [CommGroup G] [CommGroup H]
 /-- The group isomorphism between group homs `G → H` and bialgebra homs `R[G] → R[H]` of group
 algebras over a domain. -/
 @[expose, simps!]
-def mapDomainBialgHomMulEquiv : (G →* H) ≃* WithConv (R[G] →ₐc[R] R[H]) where
+noncomputable def mapDomainBialgHomMulEquiv : (G →* H) ≃* WithConv (R[G] →ₐc[R] R[H]) where
   toEquiv := mapDomainBialgHomEquiv.trans (WithConv.equiv _).symm
   map_mul' f g := by simp
 
@@ -385,7 +385,7 @@ variable (R A M) in
 `Multiplicative`. -/
 -- TODO: Make `BialgEquiv.toCoalgEquiv` the simp normal form so that this can be simp
 @[expose, simps! -isSimp]
-def toMultiplicativeBialgEquiv : A[M] ≃ₐc[R] MonoidAlgebra A (Multiplicative M) :=
+noncomputable def toMultiplicativeBialgEquiv : A[M] ≃ₐc[R] MonoidAlgebra A (Multiplicative M) :=
   .ofAlgEquiv (toMultiplicativeAlgEquiv R A M) (by ext <;> simp) <| by
     ext a
     · simp
@@ -404,7 +404,7 @@ variable [CommSemiring A] [Algebra R A] [AddMonoid M]
 variable (R M A) in
 /-- `AddMonoidAlgebra.lift` as a `MulEquiv`. -/
 @[expose, simps!]
-def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
+noncomputable def liftMulEquiv : (Multiplicative M →* A) ≃* WithConv (R[M] →ₐ[R] A) where
   toEquiv := (lift R A M).trans (WithConv.equiv _).symm
   map_mul' f g := by ext; simp [AlgHom.convMul_apply]
 
@@ -442,7 +442,8 @@ variable [AddCommGroup G] [AddCommGroup H]
 
 /-- The group isomorphism between group homs `G → H` and bialgebra homs `R[G] → R[H]` of group
 algebras over a domain. -/
-def mapDomainBialgHomAddEquiv : (G →+ H) ≃+ Additive (WithConv <| R[G] →ₐc[R] R[H]) where
+noncomputable def mapDomainBialgHomAddEquiv :
+    (G →+ H) ≃+ Additive (WithConv <| R[G] →ₐc[R] R[H]) where
   toEquiv := mapDomainBialgHomEquiv.trans <| (WithConv.equiv _).symm.trans Additive.ofMul
   map_add' f g := by simp
 
@@ -456,7 +457,7 @@ open AddMonoidAlgebra
 
 variable {R : Type*} [CommSemiring R] {A : Type*} [Semiring A] [Bialgebra R A]
 
-instance instBialgebra : Bialgebra R A[T;T⁻¹] :=
+noncomputable instance instBialgebra : Bialgebra R A[T;T⁻¹] :=
   inferInstanceAs <| Bialgebra R A[ℤ]
 
 @[simp]

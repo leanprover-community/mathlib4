@@ -21,7 +21,7 @@ the multivariate formal power series in the large sense, where arbitrary infinit
 monomials are permitted.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 open Finset
 

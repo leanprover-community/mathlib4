@@ -66,8 +66,6 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
 
 @[expose] public section
 
-noncomputable section
-
 open Set Inv Function TopologicalSpace MeasurableSpace
 
 open scoped NNReal ENNReal Pointwise Topology Finset
@@ -119,7 +117,7 @@ theorem prehaar_nonneg (K₀ : PositiveCompacts G) {U : Set G} (K : Compacts G) 
 /-- `haarProduct K₀` is the product of intervals `[0, (K : K₀)]`, for all compact sets `K`.
   For all `U`, we can show that `prehaar K₀ U ∈ haarProduct K₀`. -/
 @[to_additive /-- additive version of `MeasureTheory.Measure.haar.haarProduct` -/]
-def haarProduct (K₀ : Set G) : Set (Compacts G → ℝ) :=
+noncomputable def haarProduct (K₀ : Set G) : Set (Compacts G → ℝ) :=
   pi univ fun K => Icc 0 <| index (K : Set G) K₀
 
 @[to_additive (attr := simp)]
@@ -133,7 +131,7 @@ theorem mem_prehaar_empty {K₀ : Set G} {f : Compacts G → ℝ} :
   We show that the intersection of all these sets is nonempty, and the Haar measure
   on compact sets is defined to be an element in the closure of this intersection. -/
 @[to_additive /-- additive version of `MeasureTheory.Measure.haar.clPrehaar` -/]
-def clPrehaar (K₀ : Set G) (V : OpenNhdsOf (1 : G)) : Set (Compacts G → ℝ) :=
+noncomputable def clPrehaar (K₀ : Set G) (V : OpenNhdsOf (1 : G)) : Set (Compacts G → ℝ) :=
   closure <| prehaar K₀ '' { U : Set G | U ⊆ V.toOpens ∧ IsOpen U ∧ (1 : G) ∈ U }
 
 variable [IsTopologicalGroup G]

@@ -26,8 +26,6 @@ rectangular box, box partition
 
 @[expose] public section
 
-noncomputable section
-
 open Finset Function NNReal Set
 
 namespace BoxIntegral
@@ -89,7 +87,7 @@ theorem isPartition_iff_iUnion_eq : IsPartition π ↔ π.iUnion = I :=
 
 /-- The tagged partition made of boxes of `π` that satisfy predicate `p`. -/
 @[simps! -fullyApplied]
-def filter (p : Box ι → Prop) : TaggedPrepartition I :=
+noncomputable def filter (p : Box ι → Prop) : TaggedPrepartition I :=
   ⟨π.toPrepartition.filter p, π.tag, π.tag_mem_Icc⟩
 
 @[simp]
@@ -110,7 +108,7 @@ variable {I J : Box ι}
 /-- Given a partition `π` of `I : BoxIntegral.Box ι` and a collection of tagged partitions
 `πi J` of all boxes `J ∈ π`, returns the tagged partition of `I` into all the boxes of `πi J`
 with tags coming from `(πi J).tag`. -/
-def biUnionTagged (π : Prepartition I) (πi : ∀ J : Box ι, TaggedPrepartition J) :
+noncomputable def biUnionTagged (π : Prepartition I) (πi : ∀ J : Box ι, TaggedPrepartition J) :
     TaggedPrepartition I where
   toPrepartition := π.biUnion fun J => (πi J).toPrepartition
   tag J := (πi (π.biUnionIndex (fun J => (πi J).toPrepartition) J)).tag J
@@ -161,7 +159,8 @@ is defined to be the `π.tag` of the box of the partition `π` that includes `J`
 Note that usually the result is not a Henstock partition.
 -/
 @[simps -fullyApplied tag]
-def biUnionPrepartition (π : TaggedPrepartition I) (πi : ∀ J : Box ι, Prepartition J) :
+noncomputable def biUnionPrepartition (π : TaggedPrepartition I)
+    (πi : ∀ J : Box ι, Prepartition J) :
     TaggedPrepartition I where
   toPrepartition := π.toPrepartition.biUnion πi
   tag J := π.tag (π.toPrepartition.biUnionIndex πi J)
@@ -178,7 +177,8 @@ partition with `toPrepartition = π₁.toPrepartition ⊓ π₂` and tags coming
 
 Note that usually the result is not a Henstock partition.
 -/
-def infPrepartition (π : TaggedPrepartition I) (π' : Prepartition I) : TaggedPrepartition I :=
+noncomputable def infPrepartition (π : TaggedPrepartition I) (π' : Prepartition I) :
+    TaggedPrepartition I :=
   π.biUnionPrepartition fun J => π'.restrict J
 
 @[simp]
@@ -294,7 +294,7 @@ theorem iUnion_single (hJ : J ≤ I) (h : x ∈ Box.Icc I) : (single I J hJ x h)
 
 open scoped Classical in
 /-- Union of two tagged prepartitions with disjoint unions of boxes. -/
-def disjUnion (π₁ π₂ : TaggedPrepartition I) (h : Disjoint π₁.iUnion π₂.iUnion) :
+noncomputable def disjUnion (π₁ π₂ : TaggedPrepartition I) (h : Disjoint π₁.iUnion π₂.iUnion) :
     TaggedPrepartition I where
   toPrepartition := π₁.toPrepartition.disjUnion π₂.toPrepartition h
   tag := π₁.boxes.piecewise π₁.tag π₂.tag
@@ -362,7 +362,7 @@ variable [Fintype ι] (π)
 open Finset
 
 /-- The distortion of a tagged prepartition is the maximum of distortions of its boxes. -/
-def distortion : ℝ≥0 :=
+noncomputable def distortion : ℝ≥0 :=
   π.toPrepartition.distortion
 
 theorem distortion_le_of_mem (h : J ∈ π) : J.distortion ≤ π.distortion :=

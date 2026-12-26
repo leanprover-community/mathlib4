@@ -34,15 +34,13 @@ public section
 
 assert_not_exists Module
 
-noncomputable section
-
 open Finset Function
 
 variable {α M N R S : Type*}
 
 namespace Finsupp
 
-instance smulZeroClass [Zero M] [SMulZeroClass R M] : SMulZeroClass R (α →₀ M) where
+noncomputable instance smulZeroClass [Zero M] [SMulZeroClass R M] : SMulZeroClass R (α →₀ M) where
   smul a v := v.mapRange (a • ·) (smul_zero _)
   smul_zero a := by
     ext
@@ -64,12 +62,13 @@ protected theorem smul_apply [Zero M] [SMulZeroClass R M] (b : R) (v : α →₀
     (b • v) a = b • v a :=
   rfl
 
-instance instSMulWithZero [Zero R] [Zero M] [SMulWithZero R M] : SMulWithZero R (α →₀ M) :=
+noncomputable instance instSMulWithZero [Zero R] [Zero M] [SMulWithZero R M] :
+    SMulWithZero R (α →₀ M) :=
   FunLike.smulWithZero
 
 variable (α M)
 
-instance distribSMul [AddZeroClass M] [DistribSMul R M] : DistribSMul R (α →₀ M) :=
+noncomputable instance distribSMul [AddZeroClass M] [DistribSMul R M] : DistribSMul R (α →₀ M) :=
   FunLike.distribSMul
 
 instance isScalarTower [Zero M] [SMulZeroClass R M] [SMulZeroClass S M] [SMul R S]

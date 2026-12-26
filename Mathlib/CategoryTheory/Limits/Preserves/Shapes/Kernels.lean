@@ -19,8 +19,6 @@ the limit of the parallel pair `f,0`, as well as the dual result.
 
 @[expose] public section
 
-noncomputable section
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -66,7 +64,7 @@ preserves the corresponding limit. -/
 @[to_dual
 /-- A colimit cokernel cofork is mapped to a colimit cokernel cofork by a functor `G`
 when this functor preserves the corresponding colimit. -/]
-def mapIsLimit (hc : IsLimit c) (G : C ⥤ D)
+noncomputable def mapIsLimit (hc : IsLimit c) (G : C ⥤ D)
     [Functor.PreservesZeroMorphisms G] [PreservesLimit (parallelPair f 0) G] :
     IsLimit (c.map G) :=
   c.isLimitMapConeEquiv G (isLimitOfPreserves G hc)
@@ -111,7 +109,7 @@ which we can't use directly between `G.map 0 = 0` does not hold definitionally.
 This is a variant of `isColimitCoforkMapOfIsColimit` for equalizers,
 which we can't use directly between `G.map 0 = 0` does not hold definitionally.
 -/]
-def isLimitForkMapOfIsLimit' [PreservesLimit (parallelPair f 0) G]
+noncomputable def isLimitForkMapOfIsLimit' [PreservesLimit (parallelPair f 0) G]
     (l : IsLimit (KernelFork.ofι h w)) :
     IsLimit
       (KernelFork.ofι (G.map h) (by simp only [← G.map_comp, w, Functor.map_zero]) :
@@ -129,7 +127,7 @@ a kernel fork is a limit.
 If `G` preserves cokernels and `C` has them, then the cofork constructed of the mapped morphisms of
 a cokernel cofork is a colimit.
 -/]
-def isLimitOfHasKernelOfPreservesLimit [PreservesLimit (parallelPair f 0) G] :
+noncomputable def isLimitOfHasKernelOfPreservesLimit [PreservesLimit (parallelPair f 0) G] :
     IsLimit
       (Fork.ofι (G.map (kernel.ι f))
           (by simp only [← G.map_comp, kernel.condition, comp_zero, Functor.map_zero]) :
@@ -167,7 +165,7 @@ an isomorphism.
 /-- If `G` preserves the cokernel of `f`, then the cokernel comparison map for `G` at `f` is
 an isomorphism.
 -/]
-def PreservesKernel.iso : G.obj (kernel f) ≅ kernel (G.map f) :=
+noncomputable def PreservesKernel.iso : G.obj (kernel f) ≅ kernel (G.map f) :=
   IsLimit.conePointUniqueUpToIso (isLimitOfHasKernelOfPreservesLimit G f) (limit.isLimit _)
 
 @[to_dual (attr := reassoc (attr := simp)) π_iso_hom]
@@ -237,7 +235,7 @@ is isomorphic to the `zeroKernelFork` of `G.map f`. -/
 @[to_dual
 /-- Mapping a `zeroCokernelCofork` of `f : X ⟶ Y` along a functor `G` that preserves zero morphisms
 is isomorphic to the `zeroCokernelCofork` of `G.map f`. -/]
-def mapZeroKernelFork :
+noncomputable def mapZeroKernelFork :
     (kernel.zeroKernelFork f).map G ≅ (kernel.zeroKernelFork (G.map f)) :=
   Fork.ext G.mapZeroObject
 

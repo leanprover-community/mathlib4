@@ -39,8 +39,6 @@ It is naturally endowed with a topology: the Zariski topology.
 
 @[expose] public section
 
-noncomputable section
-
 open DirectSum SetLike TopCat TopologicalSpace
 
 variable {A σ : Type*}

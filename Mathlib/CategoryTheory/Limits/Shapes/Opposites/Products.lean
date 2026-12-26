@@ -19,8 +19,6 @@ We construct products and coproducts in the opposite categories.
 
 universe v₁ v₂ u₁ u₂
 
-noncomputable section
-
 open CategoryTheory
 
 open CategoryTheory.Functor
@@ -111,7 +109,7 @@ in the opposite category.
 The canonical isomorphism from the opposite of an abstract product to the corresponding coproduct
 in the opposite category.
 -/]
-def opCoproductIsoProduct' {c : Cofan Z} {f : Fan (op <| Z ·)}
+noncomputable def opCoproductIsoProduct' {c : Cofan Z} {f : Fan (op <| Z ·)}
     (hc : IsColimit c) (hf : IsLimit f) : op c.pt ≅ f.pt :=
   IsLimit.conePointUniqueUpToIso (Cofan.IsColimit.op hc) hf
 
@@ -125,7 +123,7 @@ category.
 The canonical isomorphism from the opposite of the product to the coproduct in the opposite
 category.
 -/]
-def opCoproductIsoProduct : op (∐ Z) ≅ ∏ᶜ (op <| Z ·) :=
+noncomputable def opCoproductIsoProduct : op (∐ Z) ≅ ∏ᶜ (op <| Z ·) :=
   opCoproductIsoProduct' (coproductIsCoproduct Z) (productIsProduct (op <| Z ·))
 
 end
@@ -207,7 +205,7 @@ variable (A B) in
 The canonical isomorphism from the opposite of the binary product to the coproduct in the opposite
 category.
 -/
-def opProdIsoCoprod : op (A ⨯ B) ≅ (op A ⨿ op B) where
+noncomputable def opProdIsoCoprod : op (A ⨯ B) ≅ (op A ⨿ op B) where
   hom := (prod.lift coprod.inl.unop coprod.inr.unop).op
   inv := coprod.desc prod.fst.op prod.snd.op
   hom_inv_id := by

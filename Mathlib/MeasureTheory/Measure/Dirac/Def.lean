@@ -19,17 +19,15 @@ and prove some basic facts about it.
 open Function Set
 open scoped ENNReal NNReal
 
-noncomputable section
-
 variable {α : Type*} [MeasurableSpace α] {s : Set α} {a : α}
 
 namespace MeasureTheory.Measure
 
 /-- The dirac measure. -/
 @[wikidata Q1227387]
-def dirac (a : α) : Measure α := (OuterMeasure.dirac a).toMeasure (by simp)
+noncomputable def dirac (a : α) : Measure α := (OuterMeasure.dirac a).toMeasure (by simp)
 
-instance : MeasureSpace PUnit :=
+noncomputable instance : MeasureSpace PUnit :=
   ⟨dirac PUnit.unit⟩
 
 theorem le_dirac_apply {a} : s.indicator 1 a ≤ dirac a s :=

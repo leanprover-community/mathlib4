@@ -34,8 +34,6 @@ and `M₁`, `M₂`, ... all live in the same universe.
 
 public section
 
-noncomputable section
-
 universe w w' u u' v v'
 
 variable {R : Type u} {R' : Type u'} {M M₁ : Type v} {M' : Type v'}
@@ -65,7 +63,7 @@ See also `Module.finrank` for a `ℕ`-valued function which returns the correct 
 for a finite-dimensional vector space (but 0 for an infinite-dimensional vector space).
 -/
 @[stacks 09G3 "first part"]
-protected def Module.rank : Cardinal :=
+protected noncomputable def Module.rank : Cardinal :=
   ⨆ ι : { s : Set M // LinearIndepOn R id s }, (#ι.val)
 
 alias Module.rank_def := Module.rank.eq_def

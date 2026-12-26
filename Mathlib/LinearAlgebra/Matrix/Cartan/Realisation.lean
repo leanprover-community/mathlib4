@@ -33,7 +33,7 @@ to formalise item 2.
   associated to a Cartan matrix, with coefficients in any field of characteristic zero.
 -/
 
-public noncomputable section
+public section
 
 open Function Matrix Module Prod Set
 open Submodule (span subset_span)
@@ -387,9 +387,9 @@ instance : Finite rl.idx := by
   rintro - ⟨w, hw, i, rfl⟩
   exact ⟨⟨w, hw, i, rfl⟩, ⟨(w.2, w.1), rl.mem_flip_weyl.mpr hw, i, rfl⟩⟩
 
-instance : Fintype rl.idx := .ofFinite _
+noncomputable instance : Fintype rl.idx := .ofFinite _
 
-instance : DecidableEq rl.idx := Classical.decEq _
+noncomputable instance : DecidableEq rl.idx := Classical.decEq _
 
 /-- The (co)reflection determined by a root / coroot pair. -/
 def reflectionPair {p : M × N} (hp : p ∈ rl.idx) : (M ≃ₗ[R] M) × (N ≃ₗ[R] N) :=
@@ -439,7 +439,7 @@ lemma injOn_snd : InjOn snd rl.idx := by
   simpa using rl.flip.injOn_fst hp hq h
 
 /-- The root pairing associated to a realisation of a Cartan matrix. -/
-def toRootPairing :
+noncomputable def toRootPairing :
     RootPairing rl.idx R M N :=
   .mk' rl.pairing
     ⟨fun p ↦ (p : M × N).1, fun i j h ↦ Subtype.ext <| rl.injOn_fst i.property j.property h⟩
@@ -581,7 +581,7 @@ def baseIdx : n ↪ rl.idx where
   rfl
 
 /-- The base carried by the root pairing associated to a realisation of a Cartan matrix. -/
-def rootPairingBase : rl.toRootPairing.Base :=
+noncomputable def rootPairingBase : rl.toRootPairing.Base :=
   letI P := rl.toRootPairing
   letI supp := (range rl.baseIdx).toFinite.toFinset
   have : Set.Pairwise supp fun i j ↦ P.pairingIn ℤ i j ≤ 0 := by
@@ -604,7 +604,7 @@ def rootPairingBase : rl.toRootPairing.Base :=
 
 /-- The indexing type of a Cartan matrix realisation bijects to the support of the base carried by
 the corresponding root pairing. -/
-def rootPairingBaseEquiv :
+noncomputable def rootPairingBaseEquiv :
     n ≃ rl.rootPairingBase.support :=
   (Equiv.ofInjective _ rl.baseIdx.injective).trans <| .subtypeEquivRight (by simp [rootPairingBase])
 
@@ -629,7 +629,7 @@ namespace Matrix.IsFiniteCartan
 variable {n R M N} {A : Matrix n n ℤ} (hA : A.IsFiniteCartan)
 
 /-- If a Cartan matrix is invertible in `R` then it has a canonical realisation. -/
-def toRealisation (hAI : Invertible <| A.map (Int.cast : ℤ → R)) :
+noncomputable def toRealisation (hAI : Invertible <| A.map (Int.cast : ℤ → R)) :
     CartanMatrix.Realisation n R (n → R) (n → R) where
   matrix := A
   isCartan := hA
@@ -648,7 +648,7 @@ private lemma span_range_sRoot_eq_top :
 
 /-- Given a field `k` of characteristic zero and Cartan matrix `A`, this is a reduced
 crystallographic root system over `k`. It carries a natural base with Cartan matrix `A`. -/
-def toRootPairing := (hA.toRealisation (hA.isUnit_map k).invertible).toRootPairing
+noncomputable def toRootPairing := (hA.toRealisation (hA.isUnit_map k).invertible).toRootPairing
 
 instance : (hA.toRootPairing k).IsReduced :=
   inferInstanceAs (hA.toRealisation (hA.isUnit_map k).invertible).toRootPairing.IsReduced
@@ -665,11 +665,11 @@ lemma isIrreducible_toRootPairing [Nonempty n] (hA' : A.IsIndecomposable) :
   CartanMatrix.Realisation.isIrreducible_toRootPairing _ (hA.span_range_sRoot_eq_top k) hA'
 
 /-- The base of the root system defined by a Cartan matrix. -/
-def rootPairingBase : (hA.toRootPairing k).Base :=
+noncomputable def rootPairingBase : (hA.toRootPairing k).Base :=
   (hA.toRealisation (hA.isUnit_map k).invertible).rootPairingBase
 
 /-- The Cartan matrix indexing type indexes the elements of the support of the base. -/
-def rootPairingBaseEquiv :
+noncomputable def rootPairingBaseEquiv :
     n ≃ (hA.rootPairingBase k).support :=
   (hA.toRealisation (hA.isUnit_map k).invertible).rootPairingBaseEquiv
 

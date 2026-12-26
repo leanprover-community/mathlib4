@@ -34,8 +34,6 @@ satisfying compatibilities involving the faces and degeneracies.
 
 universe v u v' u'
 
-noncomputable section
-
 open SimplexCategory Opposite
 
 open scoped Simplicial

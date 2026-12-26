@@ -26,7 +26,7 @@ braiding and associating isomorphisms, and the product comparison morphism.
 * [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe v v₁ u u₁ u₂
 
@@ -46,7 +46,7 @@ abbrev HasBinaryProduct (X Y : C) :=
 /-- If we have a product of `X` and `Y`, we can access it using `prod X Y` or `X ⨯ Y`. -/
 @[to_dual
 /-- If we have a coproduct of `X` and `Y`, we can access it using `coprod X Y` or `X ⨿ Y`. -/]
-abbrev prod (X Y : C) [HasBinaryProduct X Y] :=
+noncomputable abbrev prod (X Y : C) [HasBinaryProduct X Y] :=
   limit (pair X Y)
 
 /-- Notation for the product -/
@@ -57,17 +57,17 @@ notation:20 X " ⨿ " Y:20 => coprod X Y
 
 /-- The projection map to the first component of the product. -/
 @[to_dual inl /-- The inclusion map from the first component of the coproduct. -/]
-abbrev prod.fst {X Y : C} [HasBinaryProduct X Y] : X ⨯ Y ⟶ X :=
+noncomputable abbrev prod.fst {X Y : C} [HasBinaryProduct X Y] : X ⨯ Y ⟶ X :=
   limit.π (pair X Y) ⟨WalkingPair.left⟩
 
 /-- The projection map to the second component of the product. -/
 @[to_dual inr /-- The inclusion map from the second component of the coproduct. -/]
-abbrev prod.snd {X Y : C} [HasBinaryProduct X Y] : X ⨯ Y ⟶ Y :=
+noncomputable abbrev prod.snd {X Y : C} [HasBinaryProduct X Y] : X ⨯ Y ⟶ Y :=
   limit.π (pair X Y) ⟨WalkingPair.right⟩
 
 /-- The binary fan constructed from the projection maps is a limit. -/
 @[to_dual /-- The binary cofan constructed from the coprojection maps is a colimit. -/]
-def prodIsProd (X Y : C) [HasBinaryProduct X Y] :
+noncomputable def prodIsProd (X Y : C) [HasBinaryProduct X Y] :
     IsLimit (BinaryFan.mk (prod.fst : X ⨯ Y ⟶ X) prod.snd) :=
   (limit.isLimit _).ofIsoLimit (Cone.ext (Iso.refl _) (fun ⟨u⟩ => by
     cases u
@@ -85,13 +85,13 @@ induces a morphism `prod.lift f g : W ⟶ X ⨯ Y`. -/
 @[to_dual desc
 /-- If the coproduct of `X` and `Y` exists, then every pair of morphisms `f : X ⟶ W` and
 `g : Y ⟶ W` induces a morphism `coprod.desc f g : X ⨿ Y ⟶ W`. -/]
-abbrev prod.lift {W X Y : C} [HasBinaryProduct X Y]
+noncomputable abbrev prod.lift {W X Y : C} [HasBinaryProduct X Y]
     (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ X ⨯ Y :=
   limit.lift _ (BinaryFan.mk f g)
 
 /-- diagonal arrow of the binary product in the category `fam I` -/
 @[to_dual /-- codiagonal arrow of the binary coproduct -/]
-abbrev diag (X : C) [HasBinaryProduct X X] : X ⟶ X ⨯ X :=
+noncomputable abbrev diag (X : C) [HasBinaryProduct X X] : X ⟶ X ⨯ X :=
   prod.lift (𝟙 _) (𝟙 _)
 
 @[to_dual (attr := reassoc) inl_desc]
@@ -120,7 +120,7 @@ induces a morphism `l : W ⟶ X ⨯ Y` satisfying `l ≫ Prod.fst = f` and `l �
 /-- If the coproduct of `X` and `Y` exists, then every pair of morphisms `f : X ⟶ W` and
 `g : Y ⟶ W` induces a morphism `l : X ⨿ Y ⟶ W` satisfying `coprod.inl ≫ l = f` and
 `coprod.inr ≫ l = g`. -/]
-def prod.lift' {W X Y : C} [HasBinaryProduct X Y] (f : W ⟶ X) (g : W ⟶ Y) :
+noncomputable def prod.lift' {W X Y : C} [HasBinaryProduct X Y] (f : W ⟶ X) (g : W ⟶ Y) :
     { l : W ⟶ X ⨯ Y // l ≫ prod.fst = f ∧ l ≫ prod.snd = g } :=
   ⟨prod.lift f g, prod.lift_fst _ _, prod.lift_snd _ _⟩
 
@@ -129,7 +129,7 @@ def prod.lift' {W X Y : C} [HasBinaryProduct X Y] (f : W ⟶ X) (g : W ⟶ Y) :
 @[to_dual
 /-- If the coproducts `W ⨿ X` and `Y ⨿ Z` exist, then every pair of morphisms `f : W ⟶ Y` and
 `g : W ⟶ Z` induces a morphism `coprod.map f g : W ⨿ X ⟶ Y ⨿ Z`. -/]
-def prod.map {W X Y Z : C} [HasBinaryProduct W X] [HasBinaryProduct Y Z]
+noncomputable def prod.map {W X Y Z : C} [HasBinaryProduct W X] [HasBinaryProduct Y Z]
     (f : W ⟶ Y) (g : X ⟶ Z) : W ⨯ X ⟶ Y ⨯ Z :=
   limMap (mapPair f g)
 
@@ -208,7 +208,8 @@ theorem prod.map_id_comp {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) [HasBinaryPro
 @[to_dual (attr := simps)
 /-- If the coproducts `W ⨿ X` and `Y ⨿ Z` exist, then every pair of isomorphisms `f : W ≅ Y` and
 `g : W ≅ Z` induces an isomorphism `coprod.mapIso f g : W ⨿ X ≅ Y ⨿ Z`. -/]
-def prod.mapIso {W X Y Z : C} [HasBinaryProduct W X] [HasBinaryProduct Y Z] (f : W ≅ Y)
+noncomputable def prod.mapIso {W X Y Z : C} [HasBinaryProduct W X] [HasBinaryProduct Y Z]
+    (f : W ≅ Y)
     (g : X ≅ Z) : W ⨯ X ≅ Y ⨯ Z where
   hom := prod.map f.hom g.hom
   inv := prod.map f.inv g.inv
@@ -273,7 +274,8 @@ variable {C}
 
 /-- The braiding isomorphism which swaps a binary product. -/
 @[to_dual (attr := simps) /-- The braiding isomorphism which swaps a binary coproduct. -/]
-def prod.braiding (P Q : C) [HasBinaryProduct P Q] [HasBinaryProduct Q P] : P ⨯ Q ≅ Q ⨯ P where
+noncomputable def prod.braiding (P Q : C) [HasBinaryProduct P Q] [HasBinaryProduct Q P] :
+    P ⨯ Q ≅ Q ⨯ P where
   hom := prod.lift prod.snd prod.fst
   inv := prod.lift prod.snd prod.fst
 
@@ -295,7 +297,7 @@ theorem prod.symmetry (P Q : C) [HasBinaryProduct P Q] [HasBinaryProduct Q P] :
 
 /-- The associator isomorphism for binary products. -/
 @[to_dual (attr := simps) /-- The associator isomorphism for binary coproducts. -/]
-def prod.associator [HasBinaryProducts C] (P Q R : C) : (P ⨯ Q) ⨯ R ≅ P ⨯ Q ⨯ R where
+noncomputable def prod.associator [HasBinaryProducts C] (P Q R : C) : (P ⨯ Q) ⨯ R ≅ P ⨯ Q ⨯ R where
   hom := prod.lift (prod.fst ≫ prod.fst) (prod.lift (prod.fst ≫ prod.snd) prod.snd)
   inv := prod.lift (prod.lift prod.fst (prod.snd ≫ prod.fst)) (prod.snd ≫ prod.snd)
 
@@ -318,7 +320,7 @@ variable [HasTerminal C]
 /-- The left unitor isomorphism for binary products with the terminal object. -/
 @[to_dual (attr := simps)
 /-- The left unitor isomorphism for binary coproducts with the initial object. -/]
-def prod.leftUnitor (P : C) [HasBinaryProduct (⊤_ C) P] : (⊤_ C) ⨯ P ≅ P where
+noncomputable def prod.leftUnitor (P : C) [HasBinaryProduct (⊤_ C) P] : (⊤_ C) ⨯ P ≅ P where
   hom := prod.snd
   inv := prod.lift (terminal.from P) (𝟙 _)
   hom_inv_id := by apply prod.hom_ext <;> simp [eq_iff_true_of_subsingleton]
@@ -327,7 +329,7 @@ def prod.leftUnitor (P : C) [HasBinaryProduct (⊤_ C) P] : (⊤_ C) ⨯ P ≅ P
 /-- The right unitor isomorphism for binary products with the terminal object. -/
 @[to_dual (attr := simps)
 /-- The right unitor isomorphism for binary coproducts with the initial object. -/]
-def prod.rightUnitor (P : C) [HasBinaryProduct P (⊤_ C)] : P ⨯ ⊤_ C ≅ P where
+noncomputable def prod.rightUnitor (P : C) [HasBinaryProduct P (⊤_ C)] : P ⨯ ⊤_ C ≅ P where
   hom := prod.fst
   inv := prod.lift (𝟙 _) (terminal.from P)
   hom_inv_id := by apply prod.hom_ext <;> simp [eq_iff_true_of_subsingleton]
@@ -403,7 +405,7 @@ variable {C} [HasBinaryProducts C]
 
 /-- The binary product functor. -/
 @[to_dual (attr := simps, implicit_reducible) /-- The binary coproduct functor. -/]
-def prod.functor : C ⥤ C ⥤ C where
+noncomputable def prod.functor : C ⥤ C ⥤ C where
   obj X :=
     { obj := fun Y => X ⨯ Y
       map := fun {_ _} => prod.map (𝟙 X) }
@@ -412,7 +414,7 @@ def prod.functor : C ⥤ C ⥤ C where
 
 /-- The product functor can be decomposed. -/
 @[to_dual /-- The coproduct functor can be decomposed. -/]
-def prod.functorLeftComp (X Y : C) :
+noncomputable def prod.functorLeftComp (X Y : C) :
     prod.functor.obj (X ⨯ Y) ≅ prod.functor.obj Y ⋙ prod.functor.obj X :=
   NatIso.ofComponents (prod.associator _ _)
 
@@ -437,7 +439,7 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Auxiliary definition for `Over.coprod`. -/
 @[simps, implicit_reducible]
-def Over.coprodObj [HasBinaryCoproducts C] {A : C} :
+noncomputable def Over.coprodObj [HasBinaryCoproducts C] {A : C} :
     Over A → Over A ⥤ Over A :=
   fun f =>
   { obj := fun g => Over.mk (coprod.desc f.hom g.hom)
@@ -445,7 +447,7 @@ def Over.coprodObj [HasBinaryCoproducts C] {A : C} :
 
 /-- A category with binary coproducts has a functorial `sup` operation on over categories. -/
 @[simps, implicit_reducible]
-def Over.coprod [HasBinaryCoproducts C] {A : C} : Over A ⥤ Over A ⥤ Over A where
+noncomputable def Over.coprod [HasBinaryCoproducts C] {A : C} : Over A ⥤ Over A ⥤ Over A where
   obj f := Over.coprodObj f
   map k :=
     { app := fun g => Over.homMk (coprod.map k.left (𝟙 _)) (by

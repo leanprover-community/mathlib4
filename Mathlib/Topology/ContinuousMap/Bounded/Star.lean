@@ -15,8 +15,6 @@ public import Mathlib.Topology.ContinuousMap.Star
 
 @[expose] public section
 
-noncomputable section
-
 open BoundedContinuousFunction
 
 open Set
@@ -52,7 +50,7 @@ variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [TopologicalSpace X] 
 
 variable [NormedSpace 𝕜 β] [StarModule 𝕜 β]
 
-instance instStarAddMonoid : StarAddMonoid (X →ᵇ β) where
+noncomputable instance instStarAddMonoid : StarAddMonoid (X →ᵇ β) where
   star f := f.comp star starNormedAddGroupHom.lipschitzWith
   star_involutive f := ext fun x => star_star (f x)
   star_add f g := ext fun x => star_add (f x) (g x)
@@ -78,7 +76,7 @@ section CStarRing
 variable [TopologicalSpace X]
 variable [NonUnitalNormedRing β] [StarRing β]
 
-instance instStarRing [NormedStarGroup β] : StarRing (X →ᵇ β) where
+noncomputable instance instStarRing [NormedStarGroup β] : StarRing (X →ᵇ β) where
   __ := instStarAddMonoid
   star_mul f g := ext fun x ↦ star_mul (f x) (g x)
 

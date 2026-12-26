@@ -27,8 +27,6 @@ public section
 
 universe w v u
 
-noncomputable section
-
 namespace CategoryTheory
 
 instance discreteFintype {α : Type*} [Fintype α] : Fintype (Discrete α) :=
@@ -38,7 +36,8 @@ instance {α : Type*} [Finite α] : Finite (Discrete α) :=
   Finite.of_equiv α discreteEquiv.symm
 
 @[no_expose]
-instance discreteHomFintype {α : Type*} (X Y : Discrete α) : Fintype (X ⟶ Y) := .ofFinite _
+noncomputable instance discreteHomFintype {α : Type*} (X Y : Discrete α) : Fintype (X ⟶ Y) :=
+  .ofFinite _
 
 /-- A category with a `Fintype` of objects, and a `Fintype` for each morphism space. -/
 class FinCategory (J : Type v) [SmallCategory J] where
@@ -49,9 +48,11 @@ attribute [to_dual self] FinCategory.fintypeHom FinCategory.mk
 
 attribute [instance_reducible, instance] FinCategory.fintypeObj FinCategory.fintypeHom
 
-instance finCategoryDiscreteOfFintype (J : Type v) [Fintype J] : FinCategory (Discrete J) where
+noncomputable instance finCategoryDiscreteOfFintype (J : Type v) [Fintype J] :
+    FinCategory (Discrete J) where
 
-instance {J : Type u} [Fintype J] [SmallCategory J] [Quiver.IsThin J] : FinCategory J :=
+noncomputable instance {J : Type u} [Fintype J] [SmallCategory J] [Quiver.IsThin J] :
+    FinCategory J :=
   FinCategory.mk ‹Fintype J› fun j j' ↦ Fintype.ofFinite (j ⟶ j')
 
 open Opposite

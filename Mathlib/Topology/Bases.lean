@@ -60,8 +60,6 @@ More fine grained instances for `FirstCountableTopology`,
 
 open Set Filter Function Topology
 
-noncomputable section
-
 namespace TopologicalSpace
 
 universe u
@@ -377,7 +375,7 @@ A dense sequence in a non-empty separable topological space.
 If `X` might be empty, then `TopologicalSpace.exists_countable_dense` is the main way to use
 separability of `X`.
 -/
-def denseSeq [SeparableSpace X] [Nonempty X] : ℕ → X :=
+noncomputable def denseSeq [SeparableSpace X] [Nonempty X] : ℕ → X :=
   Classical.choose (exists_dense_seq X)
 
 /-- The sequence `TopologicalSpace.denseSeq X` has dense range. -/
@@ -826,13 +824,14 @@ theorem exists_seq_basis [SecondCountableTopology X] :
   · exact ⟨fun n => ∅, by simp_all⟩
 
 /-- A countable topological basis of `X`. -/
-def countableBasis [SecondCountableTopology X] : Set (Set X) :=
+noncomputable def countableBasis [SecondCountableTopology X] : Set (Set X) :=
   (exists_countable_basis X).choose
 
 theorem countable_countableBasis [SecondCountableTopology X] : (countableBasis X).Countable :=
   (exists_countable_basis X).choose_spec.1
 
-instance encodableCountableBasis [SecondCountableTopology X] : Encodable (countableBasis X) :=
+noncomputable instance encodableCountableBasis [SecondCountableTopology X] :
+    Encodable (countableBasis X) :=
   (countable_countableBasis X).toEncodable
 
 theorem empty_notMem_countableBasis [SecondCountableTopology X] : ∅ ∉ countableBasis X :=

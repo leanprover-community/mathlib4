@@ -75,7 +75,7 @@ on a discrete copy of the original type, as mathlib only contains the space of a
 continuous functions (which is the useful one).
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 namespace Counterexample
 
@@ -124,7 +124,8 @@ def boundedIntegrableFunctions [MeasurableSpace α] (μ : Measure α) :
 /-- The integral, as a continuous linear map on the subspace of integrable functions in the space
 of all bounded functions on a type. This is a technical device, that we will extend through
 Hahn-Banach. -/
-def boundedIntegrableFunctionsIntegralCLM [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ] :
+noncomputable def boundedIntegrableFunctionsIntegralCLM [MeasurableSpace α] (μ : Measure α)
+    [IsFiniteMeasure μ] :
     boundedIntegrableFunctions μ →L[ℝ] ℝ :=
   LinearMap.mkContinuous (E := ↥(boundedIntegrableFunctions μ))
     { toFun := fun f => ∫ x, f.val x ∂μ
@@ -149,7 +150,8 @@ theorem exists_linear_extension_to_boundedFunctions [MeasurableSpace α] (μ : M
 
 /-- An arbitrary extension of the integral to all bounded functions, as a continuous linear map.
 It is not at all canonical, and constructed using Hahn-Banach. -/
-def _root_.MeasureTheory.Measure.extensionToBoundedFunctions [MeasurableSpace α] (μ : Measure α)
+noncomputable def _root_.MeasureTheory.Measure.extensionToBoundedFunctions [MeasurableSpace α]
+    (μ : Measure α)
     [IsFiniteMeasure μ] : (DiscreteCopy α →ᵇ ℝ) →L[ℝ] ℝ :=
   (exists_linear_extension_to_boundedFunctions μ).choose
 
@@ -184,7 +186,7 @@ instance : CoeFun (BoundedAdditiveMeasure α) fun _ => Set α → ℝ :=
 namespace BoundedAdditiveMeasure
 
 /-- A constant bounding the mass of any set for `f`. -/
-def C (f : BoundedAdditiveMeasure α) :=
+noncomputable def C (f : BoundedAdditiveMeasure α) :=
   f.exists_bound.choose
 
 theorem additive (f : BoundedAdditiveMeasure α) (s t : Set α) (h : Disjoint s t) :
@@ -326,7 +328,7 @@ theorem exists_discrete_support (f : BoundedAdditiveMeasure α) :
 
 /-- A countable set outside of which the measure gives zero mass to countable sets. We are not
 claiming this set is unique, but we make an arbitrary choice of such a set. -/
-def discreteSupport (f : BoundedAdditiveMeasure α) : Set α :=
+noncomputable def discreteSupport (f : BoundedAdditiveMeasure α) : Set α :=
   (exists_discrete_support f).choose
 
 theorem countable_discreteSupport (f : BoundedAdditiveMeasure α) : f.discreteSupport.Countable :=
@@ -338,12 +340,12 @@ theorem apply_countable (f : BoundedAdditiveMeasure α) (t : Set α) (ht : t.Cou
 
 /-- The discrete part of a bounded additive measure, obtained by restricting the measure to its
 countable support. -/
-def discretePart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
+noncomputable def discretePart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
   f.restrict f.discreteSupport
 
 /-- The continuous part of a bounded additive measure, giving zero measure to every countable
 set. -/
-def continuousPart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
+noncomputable def continuousPart (f : BoundedAdditiveMeasure α) : BoundedAdditiveMeasure α :=
   f.restrict (univ \ f.discreteSupport)
 
 theorem eq_add_parts (f : BoundedAdditiveMeasure α) (s : Set α) :
@@ -387,7 +389,8 @@ theorem norm_indicator_le_one (s : Set α) (x : α) : ‖(indicator s (1 : α �
 
 /-- A functional in the dual space of bounded functions gives rise to a bounded additive measure,
 by applying the functional to the indicator functions. -/
-def _root_.ContinuousLinearMap.toBoundedAdditiveMeasure [TopologicalSpace α] [DiscreteTopology α]
+noncomputable def _root_.ContinuousLinearMap.toBoundedAdditiveMeasure [TopologicalSpace α]
+    [DiscreteTopology α]
     (f : (α →ᵇ ℝ) →L[ℝ] ℝ) : BoundedAdditiveMeasure α where
   toFun s := f (ofNormedAddCommGroupDiscrete (indicator s 1) 1 (norm_indicator_le_one s))
   additive' s t hst := by
@@ -466,7 +469,7 @@ theorem sierpinski_pathological_family (Hcont : #ℝ = ℵ₁) :
 
 /-- A family of sets in `ℝ` which only miss countably many points, but such that any point is
 contained in only countably many of them. -/
-def spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : Set ℝ :=
+noncomputable def spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : Set ℝ :=
   (sierpinski_pathological_family Hcont).choose x
 
 theorem countable_compl_spf (Hcont : #ℝ = ℵ₁) (x : ℝ) : (univ \ spf Hcont x).Countable :=
@@ -491,7 +494,7 @@ which is large (it has countable complement), as in the Sierpinski pathological 
 /-- A family of bounded functions `f_x` from `ℝ` (seen with the discrete topology) to `ℝ` (in fact
 taking values in `{0, 1}`), indexed by a real parameter `x`, corresponding to the characteristic
 functions of the different fibers of the Sierpinski pathological family -/
-def f (Hcont : #ℝ = ℵ₁) (x : ℝ) : DiscreteCopy ℝ →ᵇ ℝ :=
+noncomputable def f (Hcont : #ℝ = ℵ₁) (x : ℝ) : DiscreteCopy ℝ →ᵇ ℝ :=
   ofNormedAddCommGroupDiscrete (indicator (spf Hcont x) 1) 1 (norm_indicator_le_one _)
 
 set_option backward.isDefEq.respectTransparency false in

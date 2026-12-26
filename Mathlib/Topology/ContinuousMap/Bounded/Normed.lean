@@ -22,8 +22,6 @@ pointwise operations and checking that they are compatible with the uniform dist
 
 assert_not_exists CStarRing
 
-noncomputable section
-
 open NNReal Set Function
 
 universe u v w
@@ -37,7 +35,7 @@ section NormedAddCommGroup
 variable [TopologicalSpace X] [SeminormedAddCommGroup β]
 variable (f g : X →ᵇ β) {x : X} {C : ℝ}
 
-instance instNorm : Norm (X →ᵇ β) := ⟨(dist · 0)⟩
+noncomputable instance instNorm : Norm (X →ᵇ β) := ⟨(dist · 0)⟩
 
 theorem norm_def : ‖f‖ = dist f 0 := rfl
 
@@ -162,7 +160,7 @@ instance instNormOneClass [Nonempty X] [One β] [NormOneClass β] : NormOneClass
   norm_one := by simp only [norm_eq_iSup_norm, FunLike.coe_one, Pi.one_apply, norm_one, ciSup_const]
 
 /-- The pointwise opposite of a bounded continuous function is again bounded continuous. -/
-instance : Neg (X →ᵇ β) :=
+noncomputable instance : Neg (X →ᵇ β) :=
   ⟨fun f =>
     ofNormedAddCommGroup (-f) f.continuous.neg ‖f‖ fun x =>
       norm_neg ((⇑f) x) ▸ f.norm_coe_le_norm x⟩
@@ -196,12 +194,13 @@ instance : IsSMulApply ℤ (X →ᵇ β) where
 
 @[deprecated (since := "2026-10-20")] alias zsmul_apply := smul_apply
 
-instance instAddCommGroup : AddCommGroup (X →ᵇ β) := fast_instance% FunLike.addCommGroup
+noncomputable instance instAddCommGroup : AddCommGroup (X →ᵇ β) :=
+  fast_instance% FunLike.addCommGroup
 
-instance instSeminormedAddCommGroup : SeminormedAddCommGroup (X →ᵇ β) where
+noncomputable instance instSeminormedAddCommGroup : SeminormedAddCommGroup (X →ᵇ β) where
   dist_eq f g := by simp only [norm_eq, dist_eq, dist_eq_norm_neg_add, add_apply, neg_apply]
 
-instance instNormedAddCommGroup {X β} [TopologicalSpace X] [NormedAddCommGroup β] :
+noncomputable instance instNormedAddCommGroup {X β} [TopologicalSpace X] [NormedAddCommGroup β] :
     NormedAddCommGroup (X →ᵇ β) :=
   { instSeminormedAddCommGroup with
     eq_of_dist_eq_zero }
@@ -286,7 +285,7 @@ variable (X) in
 /-- Postcomposition of bounded continuous functions into a normed module by a continuous linear map
 is a continuous linear map.
 Upgraded version of `ContinuousLinearMap.compLeftContinuous`, similar to `LinearMap.compLeft`. -/
-protected def _root_.ContinuousLinearMap.compLeftContinuousBounded (g : β →L[𝕜] γ) :
+protected noncomputable def _root_.ContinuousLinearMap.compLeftContinuousBounded (g : β →L[𝕜] γ) :
     (X →ᵇ β) →L[𝕜] X →ᵇ γ :=
   LinearMap.mkContinuous
     { toFun := fun f =>
@@ -314,7 +313,7 @@ variable [TopologicalSpace γ] [NormedField 𝕜] [NormedSpace 𝕜 β]
 variable (β 𝕜) in
 /-- Precomposition with a continuous map is a continuous linear map from bounded continuous
 functions to bounded continuous functions. -/
-def compContinuousCLM (g : C(γ, X)) : (X →ᵇ β) →L[𝕜] γ →ᵇ β :=
+noncomputable def compContinuousCLM (g : C(γ, X)) : (X →ᵇ β) →L[𝕜] γ →ᵇ β :=
   LinearMap.mkContinuous
     { toFun f := f.compContinuous g,
       map_add' := by intros; ext; simp,
@@ -351,9 +350,10 @@ section Seminormed
 
 variable [NonUnitalSeminormedRing R]
 
-instance instNonUnitalRing : NonUnitalRing (X →ᵇ R) := fast_instance% FunLike.nonUnitalRing
+noncomputable instance instNonUnitalRing : NonUnitalRing (X →ᵇ R) :=
+  fast_instance% FunLike.nonUnitalRing
 
-instance instNonUnitalSeminormedRing : NonUnitalSeminormedRing (X →ᵇ R) where
+noncomputable instance instNonUnitalSeminormedRing : NonUnitalSeminormedRing (X →ᵇ R) where
   __ := instSeminormedAddCommGroup
   __ := instNonUnitalRing
   norm_mul_le f g := norm_ofNormedAddCommGroup_le _ (by positivity)
@@ -405,15 +405,16 @@ lemma nnNorm_sum_eq_sup [IsCancelMulZero R] {ι : Type*} {f : ι → (X →ᵇ R
 
 end Seminormed
 
-instance instNonUnitalSeminormedCommRing [NonUnitalSeminormedCommRing R] :
+noncomputable instance instNonUnitalSeminormedCommRing [NonUnitalSeminormedCommRing R] :
     NonUnitalSeminormedCommRing (X →ᵇ R) where
   mul_comm _ _ := ext fun _ ↦ mul_comm ..
 
-instance instNonUnitalNormedRing [NonUnitalNormedRing R] : NonUnitalNormedRing (X →ᵇ R) where
+noncomputable instance instNonUnitalNormedRing [NonUnitalNormedRing R] :
+    NonUnitalNormedRing (X →ᵇ R) where
   __ := instNonUnitalSeminormedRing
   __ := instNormedAddCommGroup
 
-instance instNonUnitalNormedCommRing [NonUnitalNormedCommRing R] :
+noncomputable instance instNonUnitalNormedCommRing [NonUnitalNormedCommRing R] :
     NonUnitalNormedCommRing (X →ᵇ R) where
   mul_comm := mul_comm
 
@@ -454,9 +455,9 @@ instance : IsIntCastApply (X →ᵇ R) where
 
 @[deprecated (since := "2026-10-20")] alias coe_intCast := FunLike.coe_intCast
 
-instance instRing : Ring (X →ᵇ R) := fast_instance% FunLike.ring
+noncomputable instance instRing : Ring (X →ᵇ R) := fast_instance% FunLike.ring
 
-instance instSeminormedRing : SeminormedRing (X →ᵇ R) where
+noncomputable instance instSeminormedRing : SeminormedRing (X →ᵇ R) where
   __ := instRing
   __ := instNonUnitalSeminormedRing
 
@@ -471,7 +472,7 @@ protected def _root_.RingHom.compLeftContinuousBounded (X : Type*)
 
 end Seminormed
 
-instance instNormedRing [NormedRing R] : NormedRing (X →ᵇ R) where
+noncomputable instance instNormedRing [NormedRing R] : NormedRing (X →ᵇ R) where
   __ := instRing
   __ := instNonUnitalNormedRing
 
@@ -481,13 +482,15 @@ section NormedCommRing
 
 variable [TopologicalSpace X] {R : Type*}
 
-instance instCommRing [SeminormedCommRing R] : CommRing (X →ᵇ R) := fast_instance% FunLike.commRing
+noncomputable instance instCommRing [SeminormedCommRing R] : CommRing (X →ᵇ R) :=
+  fast_instance% FunLike.commRing
 
-instance instSeminormedCommRing [SeminormedCommRing R] : SeminormedCommRing (X →ᵇ R) where
+noncomputable instance instSeminormedCommRing [SeminormedCommRing R] :
+    SeminormedCommRing (X →ᵇ R) where
   __ := instCommRing
   __ := instNonUnitalSeminormedRing
 
-instance instNormedCommRing [NormedCommRing R] : NormedCommRing (X →ᵇ R) where
+noncomputable instance instNormedCommRing [NormedCommRing R] : NormedCommRing (X →ᵇ R) where
   __ := instSeminormedCommRing
   __ := instNormedAddCommGroup
 
@@ -569,7 +572,7 @@ If `β` is a normed `𝕜`-space, then we show that the space of bounded continu
 functions from `X` to `β` is naturally a module over the algebra of bounded continuous
 functions from `X` to `𝕜`. -/
 
-instance instSMul' : SMul (X →ᵇ 𝕜) (X →ᵇ β) where
+noncomputable instance instSMul' : SMul (X →ᵇ 𝕜) (X →ᵇ β) where
   smul f g :=
     ofNormedAddCommGroup (fun x => f x • g x) (f.continuous.smul g.continuous) (‖f‖ * ‖g‖) fun x =>
       calc
@@ -577,7 +580,7 @@ instance instSMul' : SMul (X →ᵇ 𝕜) (X →ᵇ β) where
         _ ≤ ‖f‖ * ‖g‖ :=
           mul_le_mul (f.norm_coe_le_norm _) (g.norm_coe_le_norm _) (norm_nonneg _) (norm_nonneg _)
 
-instance instModule' : Module (X →ᵇ 𝕜) (X →ᵇ β) :=
+noncomputable instance instModule' : Module (X →ᵇ 𝕜) (X →ᵇ β) :=
   Module.ofMinimalAxioms
       (fun c _ _ => ext fun a => smul_add (c a) _ _)
       (fun _ _ _ => ext fun _ => add_smul _ _ _)

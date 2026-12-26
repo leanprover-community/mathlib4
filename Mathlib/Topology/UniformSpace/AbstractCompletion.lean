@@ -46,8 +46,6 @@ uniform spaces, completion, universal property
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set Function
 
 /-- A completion of `X` is the data of a complete separated uniform space
@@ -115,7 +113,7 @@ variable [UniformSpace Y]
 section Extend
 
 /-- Extension of maps to completions -/
-protected def extend (f : X → Y) : hatα → Y :=
+protected noncomputable def extend (f : X → Y) : hatα → Y :=
   open scoped Classical in
   if UniformContinuous f then pkg.isDenseInducing.extend f else fun x => f (pkg.dense.some x)
 
@@ -177,7 +175,7 @@ local notation "hatβ" => pkg'.space
 local notation "ι'" => pkg'.coe
 
 /-- Lifting maps to completions -/
-protected def map (f : X → Y) : hatα → hatβ :=
+protected noncomputable def map (f : X → Y) : hatα → hatβ :=
   pkg.extend (ι' ∘ f)
 
 local notation "map" => pkg.map pkg'
@@ -227,7 +225,7 @@ theorem map_comp {g : Y → Z} {f : X → Y} (hg : UniformContinuous g) (hf : Un
   pkg.extend_map pkg' (pkg''.uniformContinuous_coe.comp hg) hf
 
 /-- The uniform isomorphism between two completions of isomorphic uniform spaces. -/
-def mapEquiv (e : X ≃ᵤ Y) : hatα ≃ᵤ hatβ where
+noncomputable def mapEquiv (e : X ≃ᵤ Y) : hatα ≃ᵤ hatβ where
   toFun := pkg.map pkg' e
   invFun := pkg'.map pkg e.symm
   uniformContinuous_toFun := uniformContinuous_map ..
@@ -253,7 +251,7 @@ section Compare
 variable (pkg' : AbstractCompletion.{vα'} X)
 
 /-- The comparison map between two completions of the same uniform space. -/
-def compare : pkg.space → pkg'.space :=
+noncomputable def compare : pkg.space → pkg'.space :=
   pkg.extend pkg'.coe
 
 @[fun_prop]
@@ -272,7 +270,7 @@ theorem inverse_compare : pkg.compare pkg' ∘ pkg'.compare pkg = id := by
   rfl
 
 /-- The uniform bijection between two completions of the same uniform space. -/
-def compareEquiv : pkg.space ≃ᵤ pkg'.space where
+noncomputable def compareEquiv : pkg.space ≃ᵤ pkg'.space where
   toFun := pkg.compare pkg'
   invFun := pkg'.compare pkg
   left_inv := congr_fun (pkg'.inverse_compare pkg)
@@ -358,7 +356,7 @@ variable {Z : Type uγ} [UniformSpace Z]
 open Function
 
 /-- Extend two variable map to completions. -/
-protected def extend₂ (f : X → Y → Z) : hatα → hatβ → Z :=
+protected noncomputable def extend₂ (f : X → Y → Z) : hatα → hatβ → Z :=
   curry <| (pkg.prod pkg').extend (uncurry f)
 
 section T0Space
@@ -400,7 +398,7 @@ local notation "ι''" => pkg''.coe
 local notation f " ∘₂ " g => bicompr f g
 
 /-- Lift two variable maps to completions. -/
-protected def map₂ (f : X → Y → Z) : hatα → hatβ → hatγ :=
+protected noncomputable def map₂ (f : X → Y → Z) : hatα → hatβ → hatγ :=
   pkg.extend₂ pkg' (pkg''.coe ∘₂ f)
 
 @[fun_prop]

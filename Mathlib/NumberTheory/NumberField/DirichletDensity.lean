@@ -38,8 +38,6 @@ it does not exist).
 
 public section
 
-noncomputable section
-
 open Filter IsDedekindDomain Set
 
 open scoped Topology
@@ -51,7 +49,7 @@ open NumberField
 variable {K : Type*} [Field K] [NumberField K] (S : Set (HeightOneSpectrum (𝓞 K)))
 
 /-- The partial Dirichlet series $`\sum_{\mathfrak p \in S} \operatorname{N} \mathfrak p^{-s}`. -/
-def primeIdealZetaSum (S : Set (HeightOneSpectrum (𝓞 K))) (s : ℝ) : ℝ :=
+noncomputable def primeIdealZetaSum (S : Set (HeightOneSpectrum (𝓞 K))) (s : ℝ) : ℝ :=
   ∑' 𝔭 : S, (Ideal.absNorm 𝔭.val.asIdeal : ℝ) ^ (-s)
 
 theorem primeIdealZetaSum_def (s : ℝ) :
@@ -86,7 +84,7 @@ open scoped Classical in
 /-- The Dirichlet density of `S` as a real number, taking the junk value `0` when `S` has no
 density. As with `tsum`, this value only has content when `S` has a density; the genuine statement
 that `S` has density `0` is `HasDirichletDensity S 0`. -/
-def dirichletDensity : ℝ :=
+noncomputable def dirichletDensity : ℝ :=
   if h : ∃ δ, S.HasDirichletDensity δ then h.choose else 0
 
 variable {S}

@@ -41,8 +41,6 @@ inhomogeneous `p`-seminorm.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal
 
 variable {α ε E : Type*} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ} {f : α → E}
@@ -70,7 +68,7 @@ this quantity is finite.
 Note: this is a purely auxiliary quantity; lemmas about `eLpNorm'` should only be used to
 prove results about `eLpNorm`; every `eLpNorm'` lemma should have a `eLpNorm` version.
 -/
-def eLpNorm' {_ : MeasurableSpace α} (f : α → ε) (q : ℝ) (μ : Measure α) : ℝ≥0∞ :=
+noncomputable def eLpNorm' {_ : MeasurableSpace α} (f : α → ε) (q : ℝ) (μ : Measure α) : ℝ≥0∞ :=
   (∫⁻ a, ‖f a‖ₑ ^ q ∂μ) ^ (1 / q)
 
 lemma eLpNorm'_eq_lintegral_eNorm (f : α → ε) (q : ℝ) (μ : Measure α) :
@@ -81,7 +79,7 @@ lemma eLpNorm'_eq_lintegral_eNorm (f : α → ε) (q : ℝ) (μ : Measure α) :
 alias eLpNorm'_eq_lintegral_enorm := eLpNorm'_eq_lintegral_eNorm
 
 /-- seminorm for `ℒ∞`, equal to the essential supremum of `‖f‖ₑ`. -/
-def eLpNormEssSup (f : α → ε) (μ : Measure α) :=
+noncomputable def eLpNormEssSup (f : α → ε) (μ : Measure α) :=
   essSup (fun x => ‖f x‖ₑ) μ
 
 lemma eLpNormEssSup_eq_essSup_eNorm (f : α → ε) (μ : Measure α) :
@@ -99,7 +97,7 @@ lemma eLpNormEssSup_dirac [MeasurableSingletonClass α] (f : α → ε) (a : α)
 equal to `0` for `p=0`, to `(∫⁻ ‖f a‖ₑ^p ∂μ) ^ (1/p)` for `0 < p < ∞` and to
 `essSup ‖f‖ₑ μ` for `p = ∞`. For not almost everywhere strongly measurable functions,
 it is defined to be `∞`. -/
-def eLpNorm [TopologicalSpace ε] {_ : MeasurableSpace α}
+noncomputable def eLpNorm [TopologicalSpace ε] {_ : MeasurableSpace α}
     (f : α → ε) (p : ℝ≥0∞) (μ : Measure α := by volume_tac) : ℝ≥0∞ :=
   open scoped Classical in
   if AEStronglyMeasurable f μ then
@@ -220,7 +218,7 @@ measurable functions, it is defined to be `∞`.
 
 Under this modification, the triangle inequality holds for all `p`. This makes the inhomogeneous
 version sometimes more convenient. -/
-def inhmgELpNorm {_ : MeasurableSpace α}
+noncomputable def inhmgELpNorm {_ : MeasurableSpace α}
     (f : α → ε) (p : ℝ≥0∞) (μ : Measure α := by volume_tac) : ℝ≥0∞ :=
   open scoped Classical in
   if AEStronglyMeasurable f μ then

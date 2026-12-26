@@ -21,8 +21,6 @@ We prove basic results about univariate polynomials.
 
 assert_not_exists Ideal.map
 
-noncomputable section
-
 open Polynomial
 
 namespace Polynomial
@@ -67,7 +65,7 @@ theorem smul_modByMonic (c : R) (p : R[X]) : c • p %ₘ q = c • (p %ₘ q) :
 
 /-- `_ /ₘ q` as an `R`-linear map. -/
 @[simps]
-def divByMonicHom (q : R[X]) : R[X] →ₗ[R] R[X] where
+noncomputable def divByMonicHom (q : R[X]) : R[X] →ₗ[R] R[X] where
   toFun p := p /ₘ q
   map_add' := add_divByMonic
   map_smul' := smul_divByMonic
@@ -78,7 +76,7 @@ theorem mem_ker_divByMonic [Nontrivial R] (hq : q.Monic) {p : R[X]} :
 
 /-- `_ %ₘ q` as an `R`-linear map. -/
 @[simps]
-def modByMonicHom (q : R[X]) : R[X] →ₗ[R] R[X] where
+noncomputable def modByMonicHom (q : R[X]) : R[X] →ₗ[R] R[X] where
   toFun p := p %ₘ q
   map_add' := add_modByMonic
   map_smul' := smul_modByMonic

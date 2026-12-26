@@ -61,7 +61,7 @@ multiple of a single monomial. If `p` maps to zero, then `r (1, 1) = 0` because 
 * {cite "serre1973"}[J.-P. Serre, _A Course in Arithmetic_], VII.3.2.
 -/
 
-public noncomputable section
+public section
 
 open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries
 
@@ -134,7 +134,7 @@ theorem discriminant_eq_E₄_cube_sub_E₆_sq_graded :
 /-- The evaluation homomorphism from `ℂ[X₀, X₁]` to the graded ring `⨁ k, ModularForm 𝒮ℒ k` of
 level-1 modular forms, sending `X₀ = MvPolynomial.X 0` to `E₄` (in weight `4`) and
 `X₁ = MvPolynomial.X 1` to `E₆` (in weight `6`). It is surjective (`evalE₄E₆_surjective`). -/
-def evalE₄E₆ : MvPolynomial (Fin 2) ℂ →ₐ[ℂ] DirectSum ℤ (ModularForm 𝒮ℒ) :=
+noncomputable def evalE₄E₆ : MvPolynomial (Fin 2) ℂ →ₐ[ℂ] DirectSum ℤ (ModularForm 𝒮ℒ) :=
   MvPolynomial.aeval ![DirectSum.of (ModularForm 𝒮ℒ) 4 E₄, DirectSum.of (ModularForm 𝒮ℒ) 6 E₆]
 
 /-- `evalE₄E₆` sends `X 0` to `E₄`, in weight `4` of the graded ring `⨁ k, ModularForm 𝒮ℒ k`. -/
@@ -147,7 +147,7 @@ lemma evalE₄E₆_X_zero : evalE₄E₆ (MvPolynomial.X 0) = DirectSum.of (Modu
 lemma evalE₄E₆_X_one : evalE₄E₆ (MvPolynomial.X 1) = DirectSum.of (ModularForm 𝒮ℒ) 6 E₆ :=
   MvPolynomial.aeval_X _ 1
 
-private def discriminantPoly : MvPolynomial (Fin 2) ℂ :=
+private noncomputable def discriminantPoly : MvPolynomial (Fin 2) ℂ :=
   (1 / 1728 : ℂ) • (MvPolynomial.X 0 ^ 3 - MvPolynomial.X 1 ^ 2)
 
 private lemma evalE₄E₆_discriminantPoly : evalE₄E₆ discriminantPoly =
@@ -364,7 +364,7 @@ theorem algebraicIndependent_E₄_E₆ : AlgebraicIndependent ℂ ![DirectSum.of
 /-- The `ℂ`-algebra isomorphism `ℂ[X₀, X₁] ≃ₐ[ℂ] ⨁ k, ModularForm 𝒮ℒ k` given by `evalE₄E₆`,
 sending `X₀` to `E₄` (in weight `4`) and `X₁` to `E₆` (in weight `6`). Its inverse writes each
 element of the graded ring of level-1 modular forms uniquely as a polynomial in `E₄` and `E₆`. -/
-def mvPolynomialEquiv : MvPolynomial (Fin 2) ℂ ≃ₐ[ℂ] DirectSum ℤ (ModularForm 𝒮ℒ) :=
+noncomputable def mvPolynomialEquiv : MvPolynomial (Fin 2) ℂ ≃ₐ[ℂ] DirectSum ℤ (ModularForm 𝒮ℒ) :=
   AlgEquiv.ofBijective evalE₄E₆ ⟨evalE₄E₆_injective, evalE₄E₆_surjective⟩
 
 /-- As a function, `mvPolynomialEquiv` is the evaluation map `evalE₄E₆`, so `simp`

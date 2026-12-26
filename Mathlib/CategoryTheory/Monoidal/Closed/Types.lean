@@ -21,7 +21,7 @@ Note this implies that the category of presheaves on a small category `C` is Car
 
 namespace CategoryTheory
 
-noncomputable section
+section
 
 open Category Limits MonoidalCategory
 
@@ -49,7 +49,7 @@ Use the instance in `Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes` inst
 @[deprecated "Use the instance in `Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes` instead"
   (since := "2026-09-25"),
 instance_reducible]
-def cartesianClosedFunctorToTypesSmall {C : Type v₁} [SmallCategory C] :
+noncomputable def cartesianClosedFunctorToTypesSmall {C : Type v₁} [SmallCategory C] :
     MonoidalClosed (C ⥤ Type v₁) :=
   MonoidalClosed.mk fun F => by
     letI : PreservesColimits (tensorLeft F) := ⟨by infer_instance⟩
@@ -64,7 +64,7 @@ target category is `Type (max u₁ v₁)`. -/
 @[deprecated "Use the instance in `Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes` instead"
   (since := "2026-09-25"),
 instance_reducible]
-def cartesianClosedFunctorToTypes {C : Type u₁} [Category.{v₁} C] :
+noncomputable def cartesianClosedFunctorToTypes {C : Type u₁} [Category.{v₁} C] :
     MonoidalClosed (C ⥤ Type (max u₁ v₁ u₂)) :=
   let e : (ULiftHom.{max u₁ v₁ u₂} (ULift.{max u₁ v₁ u₂} C)) ⥤ Type (max u₁ v₁ u₂) ≌
       C ⥤ Type (max u₁ v₁ u₂) :=

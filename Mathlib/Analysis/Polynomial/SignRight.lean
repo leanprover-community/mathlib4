@@ -42,7 +42,7 @@ sign of a Sturm sequence changes across a root.
 
 open Polynomial Set Filter SignType Topology
 
-public noncomputable section
+public section
 
 namespace Polynomial
 
@@ -50,7 +50,7 @@ variable {R : Type*} [CommRing R] [LinearOrder R]
 
 /-- The sign of `p` immediately to the right of `x`: the sign of the trailing coefficient of
 the Taylor polynomial of `p` centered at `x`. -/
-def signRight (x : R) (p : R[X]) : SignType :=
+noncomputable def signRight (x : R) (p : R[X]) : SignType :=
   SignType.sign (taylor x p).trailingCoeff
 
 @[simp] theorem signRight_zero (x : R) : signRight x (0 : R[X]) = 0 := by

@@ -13,8 +13,6 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 
 @[expose] public section
 
-noncomputable section
-
 open TopologicalSpace Topology
 
 universe u
@@ -258,7 +256,7 @@ variable [Nonempty X]
 /-- An open embedding of `X` into `H` induces an `H`-charted space structure on `X`.
 See `OpenPartialHomeomorph.singletonChartedSpace`. -/
 @[instance_reducible]
-def singletonChartedSpace {f : X → H} (h : IsOpenEmbedding f) : ChartedSpace H X :=
+noncomputable def singletonChartedSpace {f : X → H} (h : IsOpenEmbedding f) : ChartedSpace H X :=
   (h.toOpenPartialHomeomorph f).singletonChartedSpace (toOpenPartialHomeomorph_source _ _)
 
 theorem singletonChartedSpace_chartAt_eq {f : X → H} (h : IsOpenEmbedding f) {x : X} :
@@ -281,7 +279,7 @@ variable (G : StructureGroupoid H) [HasGroupoid M G]
 variable (s : Opens M)
 
 /-- An open subset of a charted space is naturally a charted space. -/
-protected instance instChartedSpace : ChartedSpace H s where
+protected noncomputable instance instChartedSpace : ChartedSpace H s where
   atlas := ⋃ x : s, {(chartAt H x.val).subtypeRestr ⟨x⟩}
   chartAt x := (chartAt H x.val).subtypeRestr ⟨x⟩
   mem_chart_source x := ⟨trivial, mem_chart_source H x.val⟩
@@ -471,7 +469,8 @@ theorem StructureGroupoid.restriction_mem_maximalAtlas_subtype
   exact G.mem_maximalAtlas_of_eqOnSource (M := s) this (G.subtypeRestr_mem_maximalAtlas he hs)
 
 /-- Each chart of a charted space is a structomorphism between its source and target. -/
-def OpenPartialHomeomorph.toStructomorph {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M)
+noncomputable def OpenPartialHomeomorph.toStructomorph {e : OpenPartialHomeomorph M H}
+    (he : e ∈ atlas H M)
     [HasGroupoid M G] [ClosedUnderRestriction G] :
     let s : Opens M := { carrier := e.source, is_open' := e.open_source }
     let t : Opens H := { carrier := e.target, is_open' := e.open_target }

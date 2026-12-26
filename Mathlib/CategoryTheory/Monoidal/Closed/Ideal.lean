@@ -28,8 +28,6 @@ following are equivalent.
 
 universe v₁ v₂ u₁ u₂
 
-noncomputable section
-
 namespace CategoryTheory
 
 open Category
@@ -75,7 +73,7 @@ the presence of a natural isomorphism `i ⋙ exp A ⋙ leftAdjoint i ⋙ i ≅ i
 `(A ⟹ iB) ≅ i L (A ⟹ iB)`, naturally in `B`.
 The converse is given in `ExponentialIdeal.mk_of_iso`.
 -/
-def exponentialIdealReflective (A : C) [Reflective i] [ExponentialIdeal i] :
+noncomputable def exponentialIdealReflective (A : C) [Reflective i] [ExponentialIdeal i] :
     i ⋙ ihom A ⋙ reflector i ⋙ i ≅ i ⋙ ihom A := by
   symm
   apply NatIso.ofComponents _ _
@@ -115,7 +113,8 @@ finite chosen products. -/
 -- Note: This is not an instance as one might already have a (different) `CartesianMonoidalCategory`
 -- instance on `D` (as for example with sheaves).
 -- See note [reducible non-instances]
-abbrev CartesianMonoidalCategory.ofReflective [CartesianMonoidalCategory C] [Reflective i] :
+noncomputable abbrev CartesianMonoidalCategory.ofReflective [CartesianMonoidalCategory C]
+    [Reflective i] :
     CartesianMonoidalCategory D :=
   .ofChosenFiniteProducts
     ({ cone := Limits.asEmptyCone <| (reflector i).obj (𝟙_ C)
@@ -193,7 +192,8 @@ takes in an explicit choice of lift of the essential image of `i` to `D`, in the
 to the respective exponential objects in `C`.
 -/
 @[instance_reducible]
-def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D) (φ : l ⋙ i ≅ i.essImage.ι) :
+noncomputable def cartesianClosedOfReflective' (l : i.EssImageSubcategory ⥤ D)
+    (φ : l ⋙ i ≅ i.essImage.ι) :
     MonoidalClosed D where
   closed := fun B =>
     { rightAdj := i.essImage.lift (i ⋙ ihom (i.obj B))
@@ -221,7 +221,7 @@ essential image of `i`; if you need better control over definitional equality, u
 `cartesianClosedOfReflective'` instead.
 -/
 @[instance_reducible]
-def cartesianClosedOfReflective : MonoidalClosed D :=
+noncomputable def cartesianClosedOfReflective : MonoidalClosed D :=
   cartesianClosedOfReflective' i (i.essImage.ι ⋙ reflector i)
     (NatIso.ofComponents (fun X ↦
       have := Functor.essImage.unit_isIso X.property

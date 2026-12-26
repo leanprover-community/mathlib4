@@ -21,8 +21,6 @@ This file relates module orientations to volume forms on top exterior powers.
 
 public section
 
-noncomputable section
-
 namespace exteriorPower
 
 open Module Set
@@ -32,7 +30,7 @@ variable {R M : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- The orientation associated to a volume form. -/
 @[expose]
-def volOrientation {n : ℕ} (vol : ⋀[R]^n M ≃ₗ[R] R) : Orientation R M (Fin n) :=
+noncomputable def volOrientation {n : ℕ} (vol : ⋀[R]^n M ≃ₗ[R] R) : Orientation R M (Fin n) :=
   rayOfNeZero R (alternatingMapLinearEquiv.symm vol.toLinearMap) <| by
     rw [alternatingMapLinearEquiv.symm.map_ne_zero_iff]
     intro h
@@ -62,7 +60,7 @@ lemma exists_volOrientation_eq (o : Orientation R M (Fin (finrank R M))) :
 variable [Module.Oriented R M (Fin (finrank R M))]
 
 /-- A volume form compatible with the positive orientation on a finite free module. -/
-def volOfOrientation : ⋀[R]^(finrank R M) M ≃ₗ[R] R :=
+noncomputable def volOfOrientation : ⋀[R]^(finrank R M) M ≃ₗ[R] R :=
   (exists_volOrientation_eq positiveOrientation).choose
 
 @[simp]

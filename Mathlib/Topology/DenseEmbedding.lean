@@ -24,8 +24,6 @@ has to be `IsDenseInducing` (not necessarily injective).
 
 @[expose] public section
 
-noncomputable section
-
 open Filter Set Topology
 
 variable {X : Type*} {Y : Type*} {Z : Type*} {W : Type*}
@@ -134,7 +132,7 @@ variable [TopologicalSpace Z]
 /-- If `i : X → Y` is a dense inducing, then any function `f : X → Z` "extends" to a function `g =
   IsDenseInducing.extend di f : Y → Z`. If `Z` is Hausdorff and `f` has a continuous extension, then
   `g` is the unique such extension. In general, `g` might not be continuous or even extend `f`. -/
-def extend (di : IsDenseInducing i) (f : X → Z) (b : Y) : Z :=
+noncomputable def extend (di : IsDenseInducing i) (f : X → Z) (b : Y) : Z :=
   @limUnder _ _ _ ⟨f (di.dense.some b)⟩ (comap i (𝓝 b)) f
 
 theorem tendsto_extend (di : IsDenseInducing i) {f : X → Z} {a : X} (hf : ContinuousAt f a) :

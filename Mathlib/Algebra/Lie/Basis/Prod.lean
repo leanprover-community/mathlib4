@@ -17,8 +17,6 @@ Given two finite-dimensional simple Lie algebras, if they admit bases with match
 they must be isomorphic. This file provides a proof of this as `LieAlgebra.Basis.equivOfReindex`.
 -/
 
-noncomputable section
-
 namespace LieAlgebra.Basis
 
 open Function LieSubalgebra Set Submodule
@@ -89,7 +87,7 @@ lemma prodCartanEquiv_aux :
 
 open LinearMap in
 /-- The Lie subalgebra `LieAlgebra.Basis.prod` is a copy of the Cartan subalgebra of the input. -/
-def prodCartanEquiv :
+noncomputable def prodCartanEquiv :
     prodCartan eι b₁ b₂ ≃ₗ[R] H₁ :=
   /- Informally this is obvious since `prodCartan eι b₁ b₂` is the linear span of
   `{(b₁.h i, b₂.h (eι i)) | i : ι₁}` and `H₁` is the linear span of `{b₁.h i | i : ι₁}` (and both
@@ -267,7 +265,7 @@ lemma prod_lt_top [Nontrivial L₂] :
 variable [IsSimple K L₁] [IsSimple K L₂]
 
 /-- `LieAlgebra.Basis.prod` is equivalent to its left input algebra. -/
-def prodEquivLeft :
+noncomputable def prodEquivLeft :
     b₁.prod eι b₂ ≃ₗ⁅K⁆ L₁ :=
   let L : LieSubalgebra K (L₁ × L₂) := b₁.prod eι b₂
   let p₁ : L →ₗ⁅K⁆ L₁ := (LieHom.fst K L₁ L₂).comp L.incl
@@ -299,12 +297,12 @@ def prodEquivLeft :
   .ofBijective p₁ ⟨this, surjective_fst_prod eι b₁ b₂⟩
 
 /-- `LieAlgebra.Basis.prod` is equivalent to its right input algebra. -/
-def prodEquivRight :
+noncomputable def prodEquivRight :
     b₁.prod eι b₂ ≃ₗ⁅K⁆ L₂ :=
   (prodSymmEquiv eι b₁ b₂).symm.trans (prodEquivLeft eι.symm b₂ b₁ <| by simp [← hA])
 
 /-- Simple Lie algebras with equivalent bases are equivalent. -/
-public def equivOfReindex :
+public noncomputable def equivOfReindex :
     L₁ ≃ₗ⁅K⁆ L₂ :=
   (prodEquivLeft eι b₁ b₂ hA).symm.trans (prodEquivRight eι b₁ b₂ hA)
 

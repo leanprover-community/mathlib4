@@ -25,8 +25,6 @@ purely inseparable residue field extensions (also known as a radical morphism), 
 
 public section
 
-noncomputable section
-
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v u

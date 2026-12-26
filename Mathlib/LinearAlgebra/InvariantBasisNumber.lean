@@ -99,8 +99,6 @@ free module, rank, Orzech property, (strong) rank condition, invariant basis num
 
 public section
 
-noncomputable section
-
 open Function
 
 universe u v w

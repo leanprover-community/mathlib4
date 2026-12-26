@@ -19,8 +19,6 @@ In this file, we prove that the exterior algebra commutes with base change.
   `S ⊗[R] ExteriorAlgebra R M ≃ₐ[S] ExteriorAlgebra S (S ⊗[R] M)`.
 -/
 
-noncomputable section
-
 variable (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
 variable (S : Type*) [CommRing S] [Algebra R S]

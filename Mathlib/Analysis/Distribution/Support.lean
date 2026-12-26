@@ -31,7 +31,7 @@ compactly supported) and all basic properties are proved in an abstract setting 
   and classical distributions.
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 variable {ι X β E F V : Type*}
 

@@ -35,15 +35,13 @@ additive group, and a normed space under appropriate conditions.
 
 @[expose] public section
 
-noncomputable section
-
 open scoped NNReal ENNReal Function
 
 variable {𝕜 𝕜' : Type*} {α : Type*} {E : α → Type*} {p q : ℝ≥0∞} [∀ i, NormedAddCommGroup (E i)]
 
 namespace lp
 
-instance : Norm (lp E p) where
+noncomputable instance : Norm (lp E p) where
   norm f :=
     if hp : p = 0 then by
       subst hp
@@ -150,7 +148,7 @@ theorem norm_neg ⦃f : lp E p⦄ : ‖-f‖ = ‖f‖ := by
     apply (lp.hasSum_norm hp (-f)).unique
     simpa only [FunLike.coe_neg, Pi.neg_apply, _root_.norm_neg] using lp.hasSum_norm hp f
 
-instance normedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (lp E p) :=
+noncomputable instance normedAddCommGroup [hp : Fact (1 ≤ p)] : NormedAddCommGroup (lp E p) :=
   fast_instance% AddGroupNorm.toNormedAddCommGroup
     { toFun := norm
       map_zero' := norm_zero
@@ -499,7 +497,7 @@ def evalₗ (i : α) : lp E p →ₗ[𝕜] E i where
 
 variable (𝕜 E p) in
 /-- Evaluation at a single coordinate, as a continuous linear map on `lp E p`. -/
-def evalCLM [Fact (1 ≤ p)] (i : α) : lp E p →L[𝕜] E i :=
+noncomputable def evalCLM [Fact (1 ≤ p)] (i : α) : lp E p →L[𝕜] E i :=
   (evalₗ E p i).mkContinuous 1 fun x ↦ by
     have hp : p ≠ 0 := zero_lt_one.trans_le Fact.out |>.ne'
     simpa only [evalₗ_apply, one_mul, ge_iff_le] using norm_apply_le_norm hp x i

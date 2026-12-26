@@ -37,8 +37,6 @@ primitive element, separable field extension, separable extension, intermediate 
 
 @[expose] public section
 
-noncomputable section
-
 open Module Polynomial IntermediateField
 
 namespace Field

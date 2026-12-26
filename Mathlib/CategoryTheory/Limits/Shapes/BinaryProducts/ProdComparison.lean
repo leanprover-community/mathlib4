@@ -18,7 +18,7 @@ Naturality of the product and coproduct constructions with respect to functors.
 * [Stacks: coproducts of pairs](https://stacks.math.columbia.edu/tag/04AN)
 -/
 
-@[expose] public noncomputable section
+@[expose] public section
 
 universe v v₂ v₃ u u₂ u₃ w w'
 
@@ -44,7 +44,7 @@ In `CategoryTheory/Limits/Preserves` we show this is always an iso iff
 
 In `CategoryTheory/Limits/Preserves` we show this is always an iso iff
 `F` preserves binary coproducts. -/]
-def prodComparison (F : C ⥤ D) (A B : C) [HasBinaryProduct A B]
+noncomputable def prodComparison (F : C ⥤ D) (A B : C) [HasBinaryProduct A B]
     [HasBinaryProduct (F.obj A) (F.obj B)] : F.obj (A ⨯ B) ⟶ F.obj A ⨯ F.obj B :=
   prod.lift (F.map prod.fst) (F.map prod.snd)
 
@@ -94,7 +94,8 @@ variable (F)
 /-- The coproduct comparison morphism from `FA ⨿ F-` to `F(A ⨿ -)`, whose components are given by
 `coprodComparison`.
 -/]
-def prodComparisonNatTrans [HasBinaryProducts C] [HasBinaryProducts D] (F : C ⥤ D) (A : C) :
+noncomputable def prodComparisonNatTrans [HasBinaryProducts C] [HasBinaryProducts D] (F : C ⥤ D)
+    (A : C) :
     prod.functor.obj A ⋙ F ⟶ F ⋙ prod.functor.obj (F.obj A) where
   app B := prodComparison F A B
   naturality f := by simp [prodComparison_natural]
@@ -123,7 +124,7 @@ isomorphism (as `B` changes).
 /-- The natural isomorphism `FA ⨿ F- ≅ F(A ⨿ -)`, provided each `coprodComparison F A B` is an
 isomorphism (as `B` changes).
 -/]
-def prodComparisonNatIso [HasBinaryProducts C] [HasBinaryProducts D] (A : C)
+noncomputable def prodComparisonNatIso [HasBinaryProducts C] [HasBinaryProducts D] (A : C)
     [∀ B, IsIso (prodComparison F A B)] :
     prod.functor.obj A ⋙ F ≅ F ⋙ prod.functor.obj (F.obj A) :=
   delta% @asIso _ _ _ _ (prodComparisonNatTrans F A)

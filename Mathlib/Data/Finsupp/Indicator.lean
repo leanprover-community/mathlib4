@@ -19,8 +19,6 @@ This file defines `Finsupp.indicator` to help create finsupps from finsets.
 
 @[expose] public section
 
-noncomputable section
-
 open Finset Function
 
 variable {ι α : Type*}
@@ -30,7 +28,7 @@ namespace Finsupp
 variable [Zero α] {s t : Finset ι} (f : ∀ i ∈ s, α) {i : ι}
 
 /-- Create an element of `ι →₀ α` from a finset `s` and a function `f` defined on this finset. -/
-def indicator (s : Finset ι) (f : ∀ i ∈ s, α) : ι →₀ α :=
+noncomputable def indicator (s : Finset ι) (f : ∀ i ∈ s, α) : ι →₀ α :=
   .onFinset s (fun i ↦ haveI := Classical.decEq ι; if H : i ∈ s then f i H else 0) (by grind)
 
 theorem indicator_of_mem (hi : i ∈ s) (f : ∀ i ∈ s, α) : indicator s f i = f i hi :=

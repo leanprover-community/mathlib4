@@ -23,8 +23,6 @@ the solid theory (see the lecture series on analytic stacks:
 
 @[expose] public section
 
-noncomputable section
-
 universe u
 
 open CategoryTheory MonoidalCategory MonoidalClosed Limits Functor

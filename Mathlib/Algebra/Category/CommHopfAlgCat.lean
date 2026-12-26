@@ -16,7 +16,7 @@ This file defines the bundled category `CommHopfAlgCat` of commutative Hopf alge
 commutative ring `R` along with the forgetful functor to `CommBialgCat`.
 -/
 
-public noncomputable section
+public section
 
 open CategoryTheory Coalgebra HopfAlgebra Limits
 
@@ -167,7 +167,7 @@ end CommHopfAlgCat
 
 attribute [local ext] Quiver.Hom.unop_inj
 
-instance CommAlgCat.grpObjOpOf {A : Type u} [CommRing A] [HopfAlgebra R A] :
+noncomputable instance CommAlgCat.grpObjOpOf {A : Type u} [CommRing A] [HopfAlgebra R A] :
     GrpObj (Opposite.op <| CommAlgCat.of R A) where
   inv := (CommAlgCat.ofHom <| antipodeAlgHom R A).op
   left_inv := by
@@ -205,7 +205,8 @@ variable (R) in
 `R`-algebras. -/
 @[expose, implicit_reducible, simps! functor_obj_unop_X inverse_obj unitIso_hom_app unitIso_inv_app
   counitIso_hom_app counitIso_inv_app]
-def commHopfAlgCatEquivCogrpCommAlgCat : CommHopfAlgCat R ≌ (Grp (CommAlgCat R)ᵒᵖ)ᵒᵖ where
+noncomputable def commHopfAlgCatEquivCogrpCommAlgCat :
+    CommHopfAlgCat R ≌ (Grp (CommAlgCat R)ᵒᵖ)ᵒᵖ where
   functor.obj A := op <| .mk <| op <| .of R A
   functor.map {A B} f := op <| .mk <| .mk' <| op <| CommAlgCat.ofHom f.hom
   inverse.obj A := .of R A.unop.X.unop

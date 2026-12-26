@@ -22,8 +22,6 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 public section
 
-noncomputable section
-
 open Finset
 
 open Polynomial
@@ -57,7 +55,8 @@ theorem adjoin_singleton_eq_range_aeval (x : A) : R[x] = (aeval x).range := by
 theorem _root_.Polynomial.aeval_mem_adjoin_singleton : aeval x p ∈ R[x] := by
   simp [adjoin_singleton_eq_range_aeval]
 
-instance {A B : Type*} [CommSemiring A] [Semiring B] [Algebra A B] (x : B) (p : Polynomial A) :
+noncomputable instance {A B : Type*} [CommSemiring A] [Semiring B] [Algebra A B] (x : B)
+    (p : Polynomial A) :
     CoeDep B (p.aeval x) A[x] where
   coe := ⟨p.aeval x, aeval_mem_adjoin_singleton A x⟩
 

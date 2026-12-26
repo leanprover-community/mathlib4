@@ -19,8 +19,6 @@ import Mathlib.CategoryTheory.Preadditive.Yoneda.Limits
 
 public section
 
-noncomputable section
-
 open CategoryTheory Limits Injective Opposite
 
 universe v u

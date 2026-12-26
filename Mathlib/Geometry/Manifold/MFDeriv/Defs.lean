@@ -103,8 +103,6 @@ derivative, manifold
 
 @[expose] public section
 
-noncomputable section
-
 open scoped Topology ContDiff
 open Set ChartedSpace
 
@@ -334,7 +332,8 @@ variable (I I') in
 /-- {lean}`mfderivWithin I I' f s x`, given a function {lean}`f` between two manifolds,
 is the derivative of {lean}`f` at {lean}`x` within {lean}`s`, as a continuous linear map
 from the tangent space at {lean}`x` to the tangent space at {lean}`f x`. -/
-def mfderivWithin (f : M → M') (s : Set M) (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
+noncomputable def mfderivWithin (f : M → M') (s : Set M) (x : M) :
+    TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableWithinAt I I' f s x then
     ((tangentSpaceCastModel I' (f x)).symm) ∘L
     (fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
@@ -346,7 +345,7 @@ variable (I I') in
 /-- {lean}`mfderiv I I' f x`, given a function {lean}`f` between two manifolds, is the derivative of
 {lean}`f` at {lean}`x`, as a continuous linear map from the tangent space at {lean}`x` to the
 tangent space at {lean}`f x`. -/
-def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
+noncomputable def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableAt I I' f x then
     ((tangentSpaceCastModel I' (f x)).symm) ∘L
     (fderivWithin 𝕜 (writtenInExtChartAt I I' x f : E → E') (range I) ((extChartAt I x) x)) ∘L
@@ -356,13 +355,14 @@ def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I'
 variable (I I') in
 /-- {lean}`tangentMapWithin I I' f s` is the derivative of {lean}`f : M → M'` within a set
 {lean}`s`, as a map between the tangent bundles `TM` and `TM'`. -/
-def tangentMapWithin (f : M → M') (s : Set M) : TangentBundle I M → TangentBundle I' M' := fun p =>
+noncomputable def tangentMapWithin (f : M → M') (s : Set M) :
+    TangentBundle I M → TangentBundle I' M' := fun p =>
   ⟨f p.proj, mfderivWithin I I' f s p.proj p.snd⟩
 
 variable (I I') in
 /-- {lean}`tangentMap I I' f` is the derivative of {lean}`f : M → M'` as a map between the tangent
 bundles `TM` and `TM'`. -/
-def tangentMap (f : M → M') : TangentBundle I M → TangentBundle I' M' := fun p =>
+noncomputable def tangentMap (f : M → M') : TangentBundle I M → TangentBundle I' M' := fun p =>
   ⟨f p.proj, mfderiv I I' f p.proj p.snd⟩
 
 end DerivativesDefinitions

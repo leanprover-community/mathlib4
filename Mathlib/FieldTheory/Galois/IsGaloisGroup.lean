@@ -541,7 +541,7 @@ theorem restrictHom_eq_restrictNormalHom (E : Type*) [Field E] [Algebra K E] [Al
 
 end Domain
 
-noncomputable section IntermediateField
+section IntermediateField
 
 variable (N : Subgroup G) [N.Normal] [IsGaloisGroup N F L]
 

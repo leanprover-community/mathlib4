@@ -18,8 +18,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
 @[expose] public section
 
-noncomputable section
-
 universe w w' v v₁ v₂ u u₁ u₂
 
 open CategoryTheory
@@ -65,7 +63,7 @@ This object is characterized by having a unique morphism from any object.
 You can use the notation `⊥_ C`.
 This object is characterized by having a unique morphism to any object.
 -/]
-abbrev terminal [HasTerminal C] : C :=
+noncomputable abbrev terminal [HasTerminal C] : C :=
   limit (Functor.empty.{0} C)
 
 /-- Notation for the terminal object in `C` -/
@@ -95,16 +93,16 @@ theorem IsTerminal.hasTerminal {X : C} (h : IsTerminal X) : HasTerminal C :=
 
 /-- The map from an object to the terminal object. -/
 @[to_dual «to» /-- The map to an object from the initial object. -/]
-abbrev terminal.from [HasTerminal C] (P : C) : P ⟶ ⊤_ C :=
+noncomputable abbrev terminal.from [HasTerminal C] (P : C) : P ⟶ ⊤_ C :=
   limit.lift (Functor.empty C) (asEmptyCone P)
 
 /-- A terminal object is terminal. -/
 @[to_dual /-- An initial object is initial. -/]
-def terminalIsTerminal [HasTerminal C] : IsTerminal (⊤_ C) where
+noncomputable def terminalIsTerminal [HasTerminal C] : IsTerminal (⊤_ C) where
   lift _ := terminal.from _
 
 @[to_dual uniqueFromInitial]
-instance uniqueToTerminal [HasTerminal C] (P : C) : Unique (P ⟶ ⊤_ C) :=
+noncomputable instance uniqueToTerminal [HasTerminal C] (P : C) : Unique (P ⟶ ⊤_ C) :=
   isTerminalEquivUnique _ (⊤_ C) terminalIsTerminal P
 
 @[to_dual (attr := ext)]
@@ -119,7 +117,7 @@ theorem terminal.comp_from [HasTerminal C] {P Q : C} (f : P ⟶ Q) :
 /-- The (unique) isomorphism between the chosen initial object and any other initial object. -/
 @[to_dual (attr := simps!)
 /-- The (unique) isomorphism between the chosen terminal object and any other terminal object. -/]
-def initialIsoIsInitial [HasInitial C] {P : C} (t : IsInitial P) : ⊥_ C ≅ P :=
+noncomputable def initialIsoIsInitial [HasInitial C] {P : C} (t : IsInitial P) : ⊥_ C ≅ P :=
   initialIsInitial.uniqueUpToIso t
 
 /-- Any morphism from a terminal object is split mono. -/
@@ -146,7 +144,8 @@ instance {J : Type*} [Category* J] {C : Type*} [Category* C] [HasTerminal C] :
 
 /-- The limit of the constant `⊤_ C` functor is `⊤_ C`. -/
 @[simps hom]
-def limitConstTerminal {J : Type*} [Category* J] {C : Type*} [Category* C] [HasTerminal C] :
+noncomputable def limitConstTerminal {J : Type*} [Category* J] {C : Type*} [Category* C]
+    [HasTerminal C] :
     limit ((CategoryTheory.Functor.const J).obj (⊤_ C)) ≅ ⊤_ C where
   hom := terminal.from _
   inv :=
@@ -162,7 +161,8 @@ theorem limitConstTerminal_inv_π {J : Type*} [Category* J] {C : Type*} [Categor
 
 /-- The colimit of the constant `⊥_ C` functor is `⊥_ C`. -/
 @[simps inv]
-def colimitConstInitial {J : Type*} [Category* J] {C : Type*} [Category* C] [HasInitial C] :
+noncomputable def colimitConstInitial {J : Type*} [Category* J] {C : Type*} [Category* C]
+    [HasInitial C] :
     colimit ((CategoryTheory.Functor.const J).obj (⊥_ C)) ≅ ⊥_ C where
   hom :=
     colimit.desc ((CategoryTheory.Functor.const J).obj (⊥_ C))
@@ -206,7 +206,7 @@ This is an isomorphism iff `G` preserves terminal objects, see
 The comparison morphism from the initial object in the target category to the image of the initial
 object.
 -/]
-def terminalComparison [HasTerminal C] [HasTerminal D] : G.obj (⊤_ C) ⟶ ⊤_ D :=
+noncomputable def terminalComparison [HasTerminal C] [HasTerminal D] : G.obj (⊤_ C) ⟶ ⊤_ D :=
   terminal.from _
 
 end Comparison
@@ -223,7 +223,7 @@ to the limit of `F`. -/
 @[to_dual
 /-- For a functor `F : J ⥤ C`, if `J` has a terminal object then the image of it is isomorphic
 to the colimit of `F`. -/]
-abbrev limitOfInitial (F : J ⥤ C) [HasInitial J] : limit F ≅ F.obj (⊥_ J) :=
+noncomputable abbrev limitOfInitial (F : J ⥤ C) [HasInitial J] : limit F ≅ F.obj (⊥_ J) :=
   IsLimit.conePointUniqueUpToIso (limit.isLimit _) (limitOfDiagramInitial initialIsInitial F)
 
 @[to_dual]
@@ -237,7 +237,8 @@ are isomorphisms, then the image of the terminal object is isomorphic to the lim
 @[to_dual
 /-- For a functor `F : J ⥤ C`, if `J` has an initial object and all the morphisms in the diagram
 are isomorphisms, then the image of the initial object is isomorphic to the colimit of `F`. -/]
-abbrev limitOfTerminal (F : J ⥤ C) [HasTerminal J] [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] :
+noncomputable abbrev limitOfTerminal (F : J ⥤ C) [HasTerminal J]
+    [∀ (i j : J) (f : i ⟶ j), IsIso (F.map f)] :
     limit F ≅ F.obj (⊤_ J) :=
   IsLimit.conePointUniqueUpToIso (limit.isLimit _) (limitOfDiagramTerminal terminalIsTerminal F)
 
