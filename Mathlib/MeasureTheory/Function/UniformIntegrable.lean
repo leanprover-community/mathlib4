@@ -265,8 +265,7 @@ theorem unifLpTail_iff_tendsto_iSup_eLpNorm_zero (h : p ≠ 0) :
   rw [not_le] at hp
   have hp₀ : 0 < p.toReal := p.toReal_pos h (ne_top_of_lt hp)
   simp only [UnifLpTail, inhmgELpNorm_eq_eLpNorm_pow hp.le h, ← iSup_rpow_of_pos hp₀]
-  nth_rw 1 [← zero_rpow_of_pos hp₀]
-  exact (ENNReal.tendsto_rpow_const_iff_tendsto hp₀.ne').symm
+  nth_rw 1 [← zero_rpow_of_pos hp₀, tendsto_rpow_comp_iff_tendsto hp₀.ne']
 
 theorem unifLpTail_exponent_zero_iff (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
     UnifLpTail f 0 μ ↔ Tendsto (fun M ↦ ⨆ i, μ { x | M ≤ ‖f i x‖ₑ }) (𝓝 ∞) (𝓝 0) := by
@@ -697,7 +696,7 @@ theorem tendsto_Lp_finite_of_tendstoInMeasure [IsFiniteMeasure μ] (hp : 1 ≤ p
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hg : MemLp g p μ) (hui : UnifIntegrable f p μ)
     (hfg : TendstoInMeasure μ f atTop g) : Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0) := by
   refine tendsto_of_subseq_tendsto fun ns hns => ?_
-  obtain ⟨ms, _, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε => (hfg ε hε).comp hns
+  obtain ⟨ms, -, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε => (hfg ε hε).comp hns
   exact ⟨ms, tendsto_Lp_finite_of_tendsto_ae hp hp' (fun _ ↦ hf _) hg (hui.comp _) hms'⟩
 
 /-- **Vitali's convergence theorem**: A sequence of functions `f` converges to `g` in Lp if and
