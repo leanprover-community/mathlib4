@@ -304,7 +304,7 @@ meta def evalZPow : NormNumExt where eval {u α} e := do
     | .isNegNNRat dα' qe' nume' dene' pe' =>
       assumeInstancesCommute
       let proof := q(isRat_zpow_pos $pb $pe')
-      return .isRat dα' qe' nume' dene' proof
+      return .isRat dα' qe' q(.negOfNat $nume') dene' proof
   | .isNegNat sβ nb pb =>
     have h : $e =Q (HPow.hPow (γ := $α) $a $b) := ⟨⟩
     h.check

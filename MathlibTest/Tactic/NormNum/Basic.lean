@@ -57,6 +57,8 @@ example : (-3 : ℝ) ^ (2 : ℤ) = 9 := by norm_num1
 example : (1/3 : ℝ) ^ (2 : ℤ) = 1/9 := by norm_num1
 example : (1/3 : ℝ) ^ (-2 : ℤ) = 9 := by norm_num1
 example : (-1/3 : ℝ) ^ (-1 : ℤ) = -3 := by norm_num1
+example : (-1/3 : ℝ) ^ (1 : ℤ) = -1/3 := by norm_num1
+example : (-2/3 : ℝ) ^ (3 : ℤ) = -8/27 := by norm_num1
 example : (3 : ℝ≥0) ^ (2 : ℤ) = 9 := by norm_num1
 
 section InvLit
