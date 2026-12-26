@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import Mathlib.LinearAlgebra.Span.Basic
 
 /-!
 # The zero and limit cases in the induction for Nöbeling's theorem
