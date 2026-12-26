@@ -121,8 +121,8 @@ theorem intervalGapsWithin_surjOn : (Set.Iio k).SurjOn
   intro z hz
   rw [← F.range_orderEmbOfFin h (α := α ×ₗ α)] at hz
   obtain ⟨j, hj⟩ := hz
-  use j.val, j.prop
-  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.prop, hj,
+  use j.val, j.isLt
+  simp [intervalGapsWithin_snd_of_lt, intervalGapsWithin_succ_fst_of_lt, j.isLt, hj,
     -coe_eq_castSucc]
 
 theorem intervalGapsWithin_le_fst {a b : α} (hFab : ∀ ⦃z⦄, z ∈ F → a ≤ z.1 ∧ z.1 ≤ z.2 ∧ z.2 ≤ b) :

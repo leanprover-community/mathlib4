@@ -240,27 +240,27 @@ def completeEquipartiteGraph.turanGraph :
     refine fun v ↦ ⟨v.2 * r + v.1, ?_⟩
     conv_rhs =>
       rw [← Nat.sub_one_add_one_eq_of_pos v.2.pos, Nat.mul_add_one, mul_comm r (t - 1)]
-    exact add_lt_add_of_le_of_lt (Nat.mul_le_mul_right r (Nat.le_pred_of_lt v.2.prop)) v.1.prop
+    exact add_lt_add_of_le_of_lt (Nat.mul_le_mul_right r (Nat.le_pred_of_lt v.2.isLt)) v.1.isLt
   invFun := by
     refine fun v ↦ (⟨v % r, ?_⟩, ⟨v / r, ?_⟩)
     · have ⟨hr, _⟩ := CanonicallyOrderedAdd.mul_pos.mp v.pos
       exact Nat.mod_lt v hr
-    · exact Nat.div_lt_of_lt_mul v.prop
+    · exact Nat.div_lt_of_lt_mul v.isLt
   left_inv v := by
     refine Prod.ext (Fin.ext ?_) (Fin.ext ?_)
     · conv =>
         enter [1, 1, 1, 1, 1]
         rw [Nat.mul_add_mod_self_right]
-      exact Nat.mod_eq_of_lt v.1.prop
+      exact Nat.mod_eq_of_lt v.1.isLt
     · apply le_antisymm
       · rw [Nat.div_le_iff_le_mul_add_pred v.1.pos, mul_comm r ↑v.2]
-        exact Nat.add_le_add_left (Nat.le_pred_of_lt v.1.prop) (↑v.2 * r)
+        exact Nat.add_le_add_left (Nat.le_pred_of_lt v.1.isLt) (↑v.2 * r)
       · rw [Nat.le_div_iff_mul_le v.1.pos]
         exact Nat.le_add_right (↑v.2 * r) ↑v.1
   right_inv v := Fin.ext (Nat.div_add_mod' v r)
   map_rel_iff' {v w} := by
-    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.prop,
-      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.prop, ← Fin.ext_iff.ne,
+    rw [turanGraph_adj, Equiv.coe_fn_mk, Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt v.1.isLt,
+      Nat.mul_add_mod_self_right, Nat.mod_eq_of_lt w.1.isLt, ← Fin.ext_iff.ne,
       ← completeEquipartiteGraph_adj]
 
 /-- `completeEquipartiteGraph r t` contains no edges when `r ≤ 1` or `t = 0`. -/

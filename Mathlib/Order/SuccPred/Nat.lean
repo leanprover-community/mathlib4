@@ -81,7 +81,7 @@ lemma forall_ne_zero_iff (P : ℕ → Prop) :
 end Nat
 
 @[simp] theorem Fin.covBy_iff {n : ℕ} {a b : Fin n} : a ⋖ b ↔ (a : ℕ) ⋖ b :=
-  and_congr_right' ⟨fun h c ha hb ↦ @h ⟨c, hb.trans b.prop⟩ ha hb, fun h _c hc ↦ h hc⟩
+  and_congr_right' ⟨fun h c ha hb ↦ @h ⟨c, hb.trans b.isLt⟩ ha hb, fun h _c hc ↦ h hc⟩
 
 alias ⟨CovBy.coe_fin, _⟩ := Fin.covBy_iff
 
