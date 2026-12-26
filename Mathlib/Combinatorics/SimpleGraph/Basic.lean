@@ -936,6 +936,11 @@ def commonNeighbors (v w : V) : Set V :=
 theorem commonNeighbors_eq (v w : V) : G.commonNeighbors v w = G.neighborSet v ∩ G.neighborSet w :=
   rfl
 
+variable {G} in
+theorem disjoint_neighborSet_iff_commonNeighbors_eq_empty :
+    Disjoint (G.neighborSet u) (G.neighborSet v) ↔ G.commonNeighbors u v = ∅ :=
+  Set.disjoint_iff_inter_eq_empty
+
 theorem mem_commonNeighbors {u v w : V} : u ∈ G.commonNeighbors v w ↔ G.Adj v u ∧ G.Adj w u :=
   Iff.rfl
 
