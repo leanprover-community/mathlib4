@@ -120,6 +120,12 @@ theorem nhdsWithinLE_sup_nhdsWithinGT (a : X) : 𝓝[s ∩ Iic a] a ⊔ 𝓝[s �
 theorem nhdsLT_sup_nhdsGT (a : X) : 𝓝[<] a ⊔ 𝓝[>] a = 𝓝[≠] a := by
   rw [← nhdsWithin_union, Iio_union_Ioi]
 
+/-- Writing a punctured neighborhood filter as a sup of left and right filters. -/
+@[deprecated nhdsLT_sup_nhdsGT +typeChanged (since := "2026-12-19")]
+theorem punctured_nhds_eq_nhdsWithin_sup_nhdsWithin {x : X} :
+    𝓝[≠] x = 𝓝[<] x ⊔ 𝓝[>] x :=
+  nhdsLT_sup_nhdsGT x |>.symm
+
 @[to_dual nhdsWithinGT_sup_nhdsWithinLT]
 theorem nhdsWithinLT_sup_nhdsWithinGT (a : X) :
     𝓝[s ∩ Iio a] a ⊔ 𝓝[s ∩ Ioi a] a = 𝓝[s \ {a}] a := by
