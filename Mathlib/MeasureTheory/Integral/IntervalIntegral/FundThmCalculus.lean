@@ -1182,22 +1182,6 @@ theorem integral_deriv_eq_sub (hderiv : ∀ x ∈ [[a, b]], DifferentiableAt ℝ
     (hint : IntervalIntegrable (deriv f) volume a b) : ∫ y in a..b, deriv f y = f b - f a :=
   integral_eq_sub_of_hasDerivAt (fun x hx => (hderiv x hx).hasDerivAt) hint
 
-omit [CompleteSpace E] in
-/-- Fundamental theorem of calculus-2, the case of equal endpoint values.
-
-If `f : ℝ → E` is differentiable at every `x` in `[a, b]` and `f a = f b`,
-then the integral of its derivative over `[a, b]` equals zero.
-
-Unlike other versions of FTC-2, this version assumes neither integrability of the derivative,
-nor completeness of the codomain, because the integral uses the junk value of `0` in these cases. -/
-theorem integral_deriv_eq_zero_of_eq (hderiv : ∀ x ∈ [[a, b]], DifferentiableAt ℝ f x)
-    (hab : f a = f b) : ∫ y in a..b, deriv f y = 0 := by
-  by_cases hE : CompleteSpace E
-  · by_cases hint : IntervalIntegrable (deriv f) volume a b
-    · simp [integral_deriv_eq_sub hderiv hint, hab]
-    · exact integral_undef hint
-  · simp [intervalIntegral, integral_of_not_completeSpace hE]
-
 theorem integral_deriv_eq_sub' (f) (hderiv : deriv f = f')
     (hdiff : ∀ x ∈ uIcc a b, DifferentiableAt ℝ f x) (hcont : ContinuousOn f' (uIcc a b)) :
     ∫ y in a..b, f' y = f b - f a := by
