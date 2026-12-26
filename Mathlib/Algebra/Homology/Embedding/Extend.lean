@@ -351,11 +351,17 @@ noncomputable def extendFunctor [HasZeroMorphisms C] :
 /-- Given an embedding `e : c.Embedding c'` of complex shapes, this is the isomorphism
 `e.extendFunctor C ⋙ HomologicalComplex.eval _ _ i' ≅ HomologicalComplex.eval _ _ i`
 when `e.f i = i'`. -/
+@[simps!]
 noncomputable def extendFunctorCompEvalIso
     [HasZeroMorphisms C] {i : ι} {i' : ι'} (h : e.f i = i') :
     e.extendFunctor C ⋙ HomologicalComplex.eval _ _ i' ≅ HomologicalComplex.eval _ _ i :=
   NatIso.ofComponents (fun K ↦ K.extendXIso e h)
     (fun _ ↦ by simp [HomologicalComplex.extendMap_f _ _ h])
+
+lemma isZero_extendFunctor_comp_eval
+    [HasZeroMorphisms C] (i' : ι') (h : ∀ i, e.f i ≠ i') :
+    IsZero (e.extendFunctor C ⋙ HomologicalComplex.eval _ _ i') :=
+  Functor.isZero _ (fun _ ↦ HomologicalComplex.isZero_extend_X _ _ _ h)
 
 instance [HasZeroMorphisms C] : (e.extendFunctor C).PreservesZeroMorphisms where
 
