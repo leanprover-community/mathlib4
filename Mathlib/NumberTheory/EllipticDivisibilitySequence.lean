@@ -552,7 +552,7 @@ lemma preNormEDS_even (m : ℤ) : preNormEDS b c d (2 * m) =
       preNormEDS b c d (m - 2) * preNormEDS b c d m * preNormEDS b c d (m + 1) ^ 2 := by
   induction m using Int.negInduction with
   | nat m =>
-    rcases m with _ | _ | _ | m
+    rcases m with - | - | - | m
     on_goal 1 2 3 => simp
     simpa [← preNormEDS_ofNat, add_assoc, add_sub_assoc] using preNormEDS'_even b c d m
   | neg ih m => grind only [preNormEDS_neg b c d <| -_]
@@ -791,7 +791,7 @@ lemma complEDS_even (m : ℤ) :
     complEDS b c d k (2 * m) = complEDS b c d k m * complEDS₂ b c d (m * k) := by
   induction m using Int.negInduction with
   | nat m =>
-    rcases m with _ | _
+    rcases m with - | -
     on_goal 1 => simp
     simpa [← complEDS_ofNat] using complEDS'_even ..
   | neg ih => simp [ih]

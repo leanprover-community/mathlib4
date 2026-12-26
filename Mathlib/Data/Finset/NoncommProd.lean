@@ -47,7 +47,7 @@ def noncommFoldr (s : Multiset α)
     (comm : { x | x ∈ s }.Pairwise fun x y => ∀ b, f x (f y b) = f y (f x b)) (b : β) : β :=
   letI : LeftCommutative (α := { x // x ∈ s }) (f ∘ Subtype.val) :=
     ⟨fun ⟨_, hx⟩ ⟨_, hy⟩ =>
-      haveI : Std.Refl fun x y => ∀ b, f x (f y b) = f y (f x b) := ⟨fun _ _ => rfl⟩
+      have : Std.Refl fun x y => ∀ b, f x (f y b) = f y (f x b) := ⟨fun _ _ => rfl⟩
       comm.forall₂ hx hy⟩
   s.attach.foldr (f ∘ Subtype.val) b
 
@@ -176,7 +176,7 @@ variable [FunLike F α β]
 protected theorem map_noncommProd_aux [MulHomClass F α β] (s : Multiset α)
     (comm : { x | x ∈ s }.Pairwise Commute) (f : F) : { x | x ∈ s.map f }.Pairwise Commute := by
   simp only [Multiset.mem_map]
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩ -
   exact (comm.forall₂ hx hy).map f
 
 @[to_additive]
