@@ -234,8 +234,7 @@ Transport dependent functions through an equivalence of the base space, expresse
 
 This is `Equiv.piCongrLeft` as an `AlgEquiv`.
 -/
-def piCongrLeft : ((i : ι) → A' (e i)) ≃ₐ[R] ((i : ι') → A' i) :=
-  (AlgEquiv.piCongrLeft' R A' e.symm).symm
+def piCongrLeft : ((i : ι) → A' (e i)) ≃ₐ[R] ((i : ι') → A' i) := (piCongrLeft' R A' e.symm).symm
 
 /--
 This lemma has `simp` priority `low` to ensure generic `map_{add, mul, smul, zero, one}` lemmas are
