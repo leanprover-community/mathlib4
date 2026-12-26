@@ -1423,7 +1423,6 @@ theorem ncard_neighborSet (G' : Subgraph G) (v : V) [Fintype (G'.neighborSet v)]
     (G'.neighborSet v).ncard = G'.degree v := by
   rw [degree, Set.ncard_eq_toFinset_card', Set.toFinset_card]
 
-@[simp]
 theorem ncard_edgeSet_coe (G' : Subgraph G) : G'.coe.edgeSet.ncard = G'.edgeSet.ncard := by
   rw [← image_coe_edgeSet_coe G',
     Set.ncard_image_of_injective _ (Sym2.map.injective Subtype.val_injective)]
