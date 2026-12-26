@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel, Andrew Yang. All rights reserved.
+Copyright (c) 2025 Julia Himmel, Andrew Yang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Andrew Yang
+Authors: Julia Himmel, Andrew Yang
 -/
 module
 

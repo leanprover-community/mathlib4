@@ -164,7 +164,7 @@ theorem mul_edist_le (h : LipschitzWith K f) (x y : X) :
   exact ENNReal.div_le_of_le_mul' (h x y)
 
 protected theorem of_edist_le (h : ∀ x y, edist (f x) (f y) ≤ edist x y) : LipschitzWith 1 f :=
-  fun x y => by simp only [ENNReal.coe_one, one_mul, h]
+  fun x y => by simp [h]
 
 protected theorem weaken (hf : LipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') : LipschitzWith K' f :=
   fun x y => le_trans (hf x y) <| mul_left_mono (ENNReal.coe_le_coe.2 h)
@@ -172,7 +172,7 @@ protected theorem weaken (hf : LipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') 
 theorem ediam_image_le (hf : LipschitzWith K f) (s : Set X) :
     Metric.ediam (f '' s) ≤ K * Metric.ediam s := by
   apply Metric.ediam_le
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact hf.edist_le_mul_of_le (Metric.edist_le_ediam_of_mem hx hy)
 
 theorem edist_lt_of_edist_lt_div (hf : LipschitzWith K f) {x y : X} {d : ℝ≥0∞}
@@ -192,10 +192,10 @@ protected theorem continuous (hf : LipschitzWith K f) : Continuous f :=
 
 /-- Constant functions are Lipschitz (with any constant). -/
 protected theorem const (b : Y) : LipschitzWith 0 fun _ : X => b := fun x y => by
-  simp only [edist_self, zero_le]
+  simp
 
 protected theorem const' (b : Y) {K : ℝ≥0} : LipschitzWith K fun _ : X => b := fun x y => by
-  simp only [edist_self, zero_le]
+  simp
 
 @[simp]
 lemma zero_iff {Y : Type*} [EMetricSpace Y] (f : X → Y) : LipschitzWith 0 f ↔ ∀ x y, f x = f y := by
@@ -218,7 +218,7 @@ theorem subtype_mk (hf : LipschitzWith K f) {p : Y → Prop} (hp : ∀ x, p (f x
 
 protected theorem eval {X : ι → Type u} [∀ i, PseudoEMetricSpace (X i)] [Fintype ι] (i : ι) :
     LipschitzWith 1 (Function.eval i : (∀ i, X i) → X i) :=
-  LipschitzWith.of_edist_le fun f g => by convert edist_le_pi_edist f g i
+  LipschitzWith.of_edist_le fun f g => edist_le_pi_edist f g i
 
 /-- The restriction of a `K`-Lipschitz function is `K`-Lipschitz. -/
 protected theorem restrict (hf : LipschitzWith K f) (s : Set X) :

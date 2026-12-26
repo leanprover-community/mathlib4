@@ -15,7 +15,7 @@ set_option doc.verso.suggestions false
 # Checker for well-formed title and labels
 
 This script checks if a PR title matches some of
-[mathlib's commit conventions](https://leanprover-community.github.io/contribute/commit.html).
+[mathlib's commit conventions](https://mathlib.org/contribute/commit.html).
 Currently, we only verify very basic checks: this could be made stricter in the future.
 -/
 
@@ -44,7 +44,7 @@ open Cli in
 def checkTitleLabels : Cmd := `[Cli|
   «check-title-labels» VIA checkTitleLabelsCLI; ["0.0.1"]
   "Check that a PR title matches the formatting requirements at
-  <https://leanprover-community.github.io/contribute/commit.html>.
+  <https://mathlib.org/contribute/commit.html>.
   If this PR is a feature PR, also verify that it has a topic label,
   and that there are no contradictory labels.
 

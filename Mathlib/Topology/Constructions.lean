@@ -199,9 +199,12 @@ theorem continuous_map_of_le {X : Type*} [TopologicalSpace X]
     {s t : Setoid X} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
   continuous_coinduced_rng
 
-theorem continuous_map_sInf {X : Type*} [TopologicalSpace X]
-    {S : Set (Setoid X)} {s : Setoid X} (h : s ∈ S) : Continuous (Setoid.map_sInf h) :=
+theorem continuous_mapSInf {X : Type*} [TopologicalSpace X]
+    {S : Set (Setoid X)} {s : Setoid X} (h : s ∈ S) : Continuous (Setoid.mapSInf h) :=
   continuous_coinduced_rng
+
+@[deprecated (since := "2026-12-21")]
+alias continuous_map_sInf := continuous_mapSInf
 
 instance {p : X → Prop} [TopologicalSpace X] [DiscreteTopology X] : DiscreteTopology (Subtype p) :=
   ⟨bot_unique fun s _ => ⟨(↑) '' s, isOpen_discrete _, preimage_image_eq _ Subtype.val_injective⟩⟩
@@ -1188,7 +1191,7 @@ theorem pi_generateFrom_eq {A : ι → Type*} {g : ∀ a, Set (Set (A a))} :
         { t | ∃ (s : ∀ a, Set (A a)) (i : Finset ι), (∀ a ∈ i, s a ∈ g a) ∧ t = pi (↑i) s } := by
   refine le_antisymm ?_ ?_
   · apply le_generateFrom
-    rintro _ ⟨s, i, hi, rfl⟩
+    rintro - ⟨s, i, hi, rfl⟩
     let := fun a => generateFrom (g a)
     exact isOpen_set_pi i.finite_toSet (fun a ha => GenerateOpen.basic _ (hi a ha))
   · classical

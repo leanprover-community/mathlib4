@@ -30,7 +30,7 @@ number field at an infinite place is then derived in this file, as `InfinitePlac
 * `NumberField.InfinitePlace.Completion.extensionEmbedding` : the embedding `v.embedding : K →+* ℂ`
   extended to `v.Completion →+* ℂ`.
 * `NumberField.InfinitePlace.Completion.extensionEmbeddingOfIsReal` : if the infinite place `v`
-  is real, then this extends the embedding `v.embedding_of_isReal : K →+* ℝ` to
+  is real, then this extends the embedding `v.embeddingOfIsReal : K →+* ℝ` to
   `v.Completion →+* ℝ`.
 * `NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal` : the ring isomorphism
   `v.Completion ≃+* ℝ` when `v` is a real infinite place; the forward direction of this is
@@ -69,10 +69,13 @@ theorem isometry_embedding : Isometry (v.embedding.comp (WithAbs.equiv v.val).to
   AddMonoidHomClass.isometry_of_norm _ fun x ↦ by
     simpa using! v.norm_embedding_eq (WithAbs.equiv v.val x)
 
-theorem isometry_embedding_of_isReal (hv : v.IsReal) :
-    Isometry ((v.embedding_of_isReal hv).comp (WithAbs.equiv v.val).toRingHom) :=
+theorem isometry_embeddingOfIsReal (hv : v.IsReal) :
+    Isometry ((v.embeddingOfIsReal hv).comp (WithAbs.equiv v.val).toRingHom) :=
   AddMonoidHomClass.isometry_of_norm _ fun x ↦ by
-    simpa using! v.norm_embedding_of_isReal hv (WithAbs.equiv v.val x)
+    simpa using! v.norm_embeddingOfIsReal hv (WithAbs.equiv v.val x)
+
+@[deprecated (since := "2026-12-21")]
+alias isometry_embedding_of_isReal := isometry_embeddingOfIsReal
 
 instance : CompletableTopField (WithAbs v.val) :=
   v.isometry_embedding.isUniformInducing.completableTopField
@@ -240,7 +243,7 @@ def extensionEmbedding : v.Completion →+* ℂ :=
 
 /-- The embedding `K →+* ℝ` associated to a real infinite place extended to `v.Completion →+* ℝ`. -/
 def extensionEmbeddingOfIsReal {v : InfinitePlace K} (hv : IsReal v) : v.Completion →+* ℝ :=
-  UniformSpace.Completion.extensionHom _ (v.isometry_embedding_of_isReal hv).continuous |>.comp
+  UniformSpace.Completion.extensionHom _ (v.isometry_embeddingOfIsReal hv).continuous |>.comp
     AbsoluteValue.Completion.toCompletion
 
 @[simp]
@@ -250,7 +253,7 @@ theorem extensionEmbedding_coe (x : WithAbs v.val) :
 
 @[simp]
 theorem extensionEmbeddingOfIsReal_coe {v : InfinitePlace K} (hv : IsReal v) (x : WithAbs v.val) :
-    extensionEmbeddingOfIsReal hv x = embedding_of_isReal hv (WithAbs.equiv v.val x) := by
+    extensionEmbeddingOfIsReal hv x = embeddingOfIsReal hv (WithAbs.equiv v.val x) := by
   simp [extensionEmbeddingOfIsReal, UniformSpace.Completion.extensionHom_coe]
 
 /-- The embedding `v.Completion →+* ℂ` is an isometry. -/
@@ -261,7 +264,7 @@ theorem isometry_extensionEmbedding : Isometry (extensionEmbedding v) :=
 /-- The embedding `v.Completion →+* ℝ` at a real infinite place is an isometry. -/
 theorem isometry_extensionEmbeddingOfIsReal {v : InfinitePlace K} (hv : IsReal v) :
     Isometry (extensionEmbeddingOfIsReal hv) :=
-  (v.isometry_embedding_of_isReal hv).completion_extension.comp
+  (v.isometry_embeddingOfIsReal hv).completion_extension.comp
     (AbsoluteValue.Completion.isometry_toCompletion v.val)
 
 @[simp]

@@ -205,3 +205,12 @@ run_meta do
   let m ← mkFreshExprMVarQ q(ℕ → ℕ → ℕ)
   for keys in ← encodeExprWithEta (labelledStars := true) q(fun x : Nat => $m x x) do
     logInfo m! "{← keysAsPattern keys}"
+
+/-! The entries that `fun_prop` stores in the `.olean` files should not contain a metavariable
+context or a local context. -/
+run_meta do
+  for ext in [Mathlib.Meta.FunProp.transitionTheoremsExt, Mathlib.Meta.FunProp.morTheoremsExt] do
+    for trie in (ext.getState (← getEnv)).theorems.tries do
+      for (entry, thm) in trie.pending do
+        unless entry.previous.isNone && entry.stack.isEmpty && entry.mctx.decls.isEmpty do
+          throwError "the `fun_prop` entry of `{thm.thmName}` contains a context"

@@ -187,7 +187,7 @@ theorem convolution_apply (B : F₁ →L[ℂ] F₂ →L[ℂ] F₃) (f : 𝓢(E, 
     convolution B f g x = (f ⋆[B] g) x := calc
   _ = 𝓕⁻ (𝓕 (convolution B f g)) x := by simp
   _ = 𝓕⁻ (fun y ↦ 𝓕 (f ⋆[B] g) y) x := by
-    rw [fourierInv_coe]
+    rw [← fourierInv_coe]
     apply MeasureTheory.integral_congr_ae
     filter_upwards with x
     rw [fourier_convolution_apply]

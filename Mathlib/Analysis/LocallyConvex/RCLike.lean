@@ -62,7 +62,7 @@ theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : 
   · intro s hs
     change s ∈ Set.iUnion _ at hs
     simp_rw [Set.mem_iUnion, Set.mem_singleton_iff] at hs
-    rcases hs with ⟨I, r, _, rfl⟩
+    rcases hs with ⟨I, r, -, rfl⟩
     exact (Seminorm.convex_ball _ _ _).rcLike 𝕜
 
 instance (priority := low) [PolynormableSpace 𝕜 E] : LocallyConvexSpace 𝕜 E :=

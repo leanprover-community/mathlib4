@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel, Bhavik Mehta
+Authors: Kim Morrison, Julia Himmel, Bhavik Mehta
 -/
 module
 

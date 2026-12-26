@@ -19,11 +19,11 @@ who present substitution of power series as an application of evaluation.
 For an `R`-algebra `S`, `f : MvPowerSeries σ R` and `a : σ → MvPowerSeries τ S`,
 `MvPowerSeries.subst a f` is the substitution of `X s` by `a s` in `f`.
 It is only well defined under one of the two following conditions:
-  * `f` is a polynomial, in which case it is the classical evaluation;
-  * or the condition `MvPowerSeries.HasSubst a` holds, which means:
-    * For every `s`, the constant coefficient of `a s` is nilpotent;
-    * For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
-      `(a s).coeff d` vanish.
+* `f` is a polynomial, in which case it is the classical evaluation;
+* or the condition `MvPowerSeries.HasSubst a` holds, which means:
+  * For every `s`, the constant coefficient of `a s` is nilpotent;
+  * For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
+    `(a s).coeff d` vanish.
 
 In the other cases, it is defined as 0 (dummy value).
 
@@ -183,7 +183,7 @@ theorem hasSubst_of_constantCoeff_nilpotent [Finite σ]
 theorem hasSubst_of_constantCoeff_zero [Finite σ]
     {a : σ → MvPowerSeries τ S} (ha : ∀ s, constantCoeff (a s) = 0) :
     HasSubst a :=
-  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp only [ha s, IsNilpotent.zero])
+  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp [ha s])
 
 lemma HasSubst.X_X {i j : σ} : HasSubst (S := R) ![X i, X j] :=
   hasSubst_of_constantCoeff_zero (by simp)
@@ -450,9 +450,7 @@ theorem eval₂_subst
       eval₂ (algebraMap R T) (fun s ↦ eval₂ (algebraMap S T) b (a s)) f := by
   let ε : MvPowerSeries τ S →ₐ[R] T := (aeval hb).restrictScalars R
   have hε : Continuous ε := continuous_aeval hb
-  simpa only [AlgHom.coe_restrictScalars', AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_restrictScalars, RingHom.coe_coe, ε, coe_aeval]
-    using comp_subst_apply ha hε f
+  simpa [AlgHom.coe_restrictScalars', ε, coe_aeval] using comp_subst_apply ha hε f
 
 variable {υ : Type*}
   {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]

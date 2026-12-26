@@ -34,8 +34,8 @@ We prove the adjugate behaves like `det A • A⁻¹`.
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
-  * {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_]
+* {url}`https://en.wikipedia.org/wiki/Cramer's_rule#Finding_inverse_matrix`
+* {cite "grinberg2025"}[D. Grinberg, _The trace Cayley-Hamilton theorem_]
 
 ## Tags
 
@@ -104,7 +104,7 @@ theorem cramer_transpose_row_self (i : n) : Aᵀ.cramer (A i) = Pi.single i A.de
   split_ifs with h
   · -- i = j: this entry should be `A.det`
     subst h
-    simp only [updateCol_transpose, det_transpose, updateRow_eq_self]
+    simp [updateCol_transpose]
   · -- i ≠ j: this entry should be 0
     rw [updateCol_transpose, det_transpose]
     apply det_zero_of_row_eq h
@@ -489,7 +489,7 @@ theorem det_smul_adjugate_adjugate (A : Matrix n n α) :
 theorem adjugate_adjugate (A : Matrix n n α) (h : Fintype.card n ≠ 1) :
     adjugate (adjugate A) = det A ^ (Fintype.card n - 2) • A := by
   -- get rid of the `- 2`
-  rcases h_card : Fintype.card n with _ | n'
+  rcases h_card : Fintype.card n with - | n'
   · subsingleton [Fintype.card_eq_zero_iff.mp h_card]
   cases n'
   · exact (h h_card).elim

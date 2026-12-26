@@ -183,7 +183,7 @@ theorem _root_.Isometry.cospherical {E F : Type*} [MetricSpace E] [MetricSpace F
     (hf : Isometry f) {ps : Set E} (hps : Cospherical ps) : Cospherical (f '' ps) := by
   rcases hps with ⟨c, r, hc⟩
   refine ⟨f c, r, ?_⟩
-  rintro _ ⟨p, hp, rfl⟩
+  rintro - ⟨p, hp, rfl⟩
   rw [hf.dist_eq, hc p hp]
 
 end MetricSpace
@@ -224,7 +224,7 @@ include V in
 /-- Two points are cospherical. -/
 theorem cospherical_pair (p₁ p₂ : P) : Cospherical ({p₁, p₂} : Set P) :=
   ⟨midpoint ℝ p₁ p₂, ‖(2 : ℝ)‖⁻¹ * dist p₁ p₂, by
-    rintro p (rfl | rfl | _)
+    rintro p (rfl | rfl | -)
     · rw [dist_comm, dist_midpoint_left (𝕜 := ℝ)]
     · rw [dist_comm, dist_midpoint_right (𝕜 := ℝ)]⟩
 
@@ -434,9 +434,7 @@ theorem Cospherical.affineIndependent_of_mem_of_ne {s : Set P} (hs : Cospherical
 /-- The three points of a cospherical set are affinely independent. -/
 theorem Cospherical.affineIndependent_of_ne {p₁ p₂ p₃ : P} (hs : Cospherical ({p₁, p₂, p₃} : Set P))
     (h₁₂ : p₁ ≠ p₂) (h₁₃ : p₁ ≠ p₃) (h₂₃ : p₂ ≠ p₃) : AffineIndependent ℝ ![p₁, p₂, p₃] :=
-  hs.affineIndependent_of_mem_of_ne (Set.mem_insert _ _)
-    (Set.mem_insert_of_mem _ (Set.mem_insert _ _))
-    (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) h₁₂ h₁₃ h₂₃
+  hs.affineIndependent_of_mem_of_ne (by simp) (by simp) (by simp) h₁₂ h₁₃ h₂₃
 
 /-- Suppose that `p₁` and `p₂` lie in spheres `s₁` and `s₂`. Then the vector between the centers
 of those spheres is orthogonal to that between `p₁` and `p₂`; this is a version of

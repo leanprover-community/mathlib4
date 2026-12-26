@@ -283,7 +283,7 @@ def CWComplex.mkFinite.{u} {X : Type u} [TopologicalSpace X] (C : Set X)
   (continuousOn := continuousOn)
   (continuousOn_symm := continuousOn_symm)
   (pairwiseDisjoint' := pairwiseDisjoint')
-  (disjointBase' := by simp only [disjoint_empty, implies_true])
+  (disjointBase' := by simp)
   (mapsTo := by simpa only [empty_union])
   (isClosedBase := isClosed_empty)
   (union' := by simpa only [empty_union])).toCWComplex
@@ -329,7 +329,7 @@ lemma RelCWComplex.finite_of_finite_cells (finite : _root_.Finite (Σ n, cell C 
     have hmA : m ∈ A := by
       simp only [Finset.mem_image, Finset.mem_univ, true_and, A]
       simp only [← exists_true_iff_nonempty] at h'
-      obtain ⟨j, _⟩ := h'
+      obtain ⟨j, -⟩ := h'
       use ⟨m, j⟩
     linarith [A.le_max' m hmA]
   finite_cell _ := Finite.of_injective (Sigma.mk _) sigma_mk_injective

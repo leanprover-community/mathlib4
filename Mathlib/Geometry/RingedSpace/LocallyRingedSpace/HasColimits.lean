@@ -247,7 +247,7 @@ theorem coequalizer_π_stalk_isLocalHom (x : Y) :
     ← isUnit_map_iff (Y.presheaf.map (eqToHom hV').op).hom]
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11224): change `rw` to `erw`
   erw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← Y.presheaf.map_comp]
-  convert!
+  exact
     @RingedSpace.isUnit_res_basicOpen Y.toRingedSpace (unop _)
       (((coequalizer.π f.toShHom g.toShHom).hom.c.app (op U)) s)
 
@@ -281,7 +281,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def coequalizerCoforkIsColimit : IsColimit (coequalizerCofork f g) := by
   refine Cofork.IsColimit.mk' _ (fun s ↦ ?_)
   have e : f.toShHom ≫ s.π.toShHom = g.toShHom ≫ s.π.toShHom := by
-    simp only [← comp_toShHom, s.condition]
+    simp [← comp_toShHom, s.condition]
   refine ⟨⟨(coequalizer.desc s.π.toShHom e).hom, fun x ↦ ?_⟩,
     ⟨Hom.ext' (Functor.congr_map SheafedSpace.forgetToPresheafedSpace
       (coequalizer.π_desc (Hom.toShHom s.π) e)),
