@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 public import Mathlib.MeasureTheory.Measure.Count
+public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Basic
 
 /-!
 # Lebesgue integral over finite and countable types, sets and measures
@@ -121,6 +122,38 @@ theorem _root_.NNReal.count_const_le_le_of_tsum_le [MeasurableSingletonClass α]
   rw [ENNReal.tsum_coe_eq a_summable.hasSum]
 
 end DiracAndCount
+
+section DiscreteMeasure
+
+lemma lintegral_discrete₀ {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α} {f : α → ℝ≥0∞}
+    (hf : AEMeasurable f (discrete p x)) :
+    ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
+  rw [discrete_def, lintegral_sum_measure]
+  refine tsum_congr fun i ↦ ?_
+  by_cases hi : p i = 0
+  · simp [hi]
+  rw [lintegral_smul_measure, smul_eq_mul,
+    lintegral_dirac₀ _ (hf.mono_ac (dirac_absolutelyContinuous_discrete x hi))]
+
+/-- Unlike `lintegral_discrete₀`, this needs no measurability of `f`. -/
+lemma lintegral_discrete {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α}
+    [MeasurableSingletonClass (NullMeasurableSpace α (discrete p x))] (f : α → ℝ≥0∞) :
+    ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
+  rw [discrete_def, lintegral_sum_measure]
+  refine tsum_congr fun i ↦ ?_
+  by_cases hi : p i = 0
+  · simp [hi]
+  rw [lintegral_smul_measure, smul_eq_mul,
+    lintegral_dirac₀ _ (aemeasurable_dirac' (measurableSet_singleton_of_discrete x hi))]
+
+lemma Measure.IsDiscrete.lintegral_eq_tsum [μ.IsDiscrete]
+    [MeasurableSingletonClass (NullMeasurableSpace α μ)] (f : α → ℝ≥0∞) :
+    ∫⁻ a, f a ∂μ = ∑' a, μ {a} * f a := by
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
+  rw [lintegral_discrete]
+  simp
+
+end DiscreteMeasure
 
 section Countable
 
