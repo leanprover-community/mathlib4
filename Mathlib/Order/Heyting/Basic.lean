@@ -59,7 +59,7 @@ open Function OrderDual
 to_dual_name_hint Compl HNot
 to_dual_name_hint SDiff HImp
 
-universe u
+universe u v
 
 variable {ι α β : Type*}
 
@@ -943,6 +943,24 @@ protected abbrev biheytingAlgebra [BiheytingAlgebra β] : BiheytingAlgebra α :=
 end Equiv
 
 end lift
+
+namespace ULift
+
+@[to_dual]
+instance [GeneralizedHeytingAlgebra α] : GeneralizedHeytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.generalizedHeytingAlgebra _ down_le down_lt down_sup down_inf down_top
+    down_himp
+
+@[to_dual]
+instance [HeytingAlgebra α] : HeytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.heytingAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_compl down_himp
+
+instance [BiheytingAlgebra α] : BiheytingAlgebra (ULift.{v} α) :=
+  ULift.down_injective.biheytingAlgebra _ down_le down_lt down_sup down_inf down_top down_bot
+    down_compl down_hnot down_himp down_sdiff
+
+end ULift
 
 namespace PUnit
 
