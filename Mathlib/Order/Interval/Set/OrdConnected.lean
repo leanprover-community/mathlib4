@@ -200,6 +200,12 @@ theorem ordConnected_singleton {α : Type*} [PartialOrder α] {a : α} :
 theorem ordConnected_empty : OrdConnected (∅ : Set α) :=
   ⟨fun _ => False.elim⟩
 
+theorem Subsingleton.ordConnected {α : Type*} [PartialOrder α] {s : Set α} (h : s.Subsingleton) :
+    s.OrdConnected := by
+  rcases h.eq_empty_or_singleton with rfl | ⟨_, rfl⟩
+  · exact ordConnected_empty
+  · exact ordConnected_singleton
+
 @[instance]
 theorem ordConnected_univ : OrdConnected (univ : Set α) :=
   ⟨fun _ _ _ _ => subset_univ _⟩
