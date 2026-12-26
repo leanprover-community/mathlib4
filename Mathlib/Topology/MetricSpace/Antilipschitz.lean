@@ -104,7 +104,8 @@ protected theorem injective {X : Type*} {Y : Type*} [EMetricSpace X] [PseudoEMet
     {K : ℝ≥0} {f : X → Y} (hf : AntilipschitzWith K f) : Function.Injective f := fun x y h => by
   simpa only [h, edist_self, mul_zero, edist_le_zero] using hf x y
 
-protected theorem weaken (hf : AntilipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') :
+@[gcongr]
+protected theorem mono (hf : AntilipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') :
     AntilipschitzWith K' f :=
   fun x y ↦ (hf x y).trans <| by gcongr
 
