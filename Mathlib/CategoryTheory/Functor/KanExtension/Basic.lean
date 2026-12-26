@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Shapes.Equivalence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kan extensions
 

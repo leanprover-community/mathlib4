@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Geometry.Convex.Cone.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pointed cones
 
@@ -20,6 +17,10 @@ A _pointed cone_ is defined to be a submodule of a module where the scalars are 
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
 -/
 
 @[expose] public section
@@ -150,7 +151,7 @@ def _root_.ConvexCone.toPointedCone (C : ConvexCone R E) (hC : C.Pointed) : Poin
       convert hC
       simp [← hzero]
     · apply ConvexCone.smul_mem
-      · convert hpos
+      · exact hpos
       · exact hx
 
 @[simp]
@@ -298,28 +299,40 @@ theorem mem_comap {f : E →ₗ[R] F} {C : PointedCone R F} {x : E} : x ∈ C.co
 
 end Maps
 
-section PositiveCone
+section Nonneg
 
 variable (R E)
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
 
-/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The pointed cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with other cone types. -/
 @[simps!]
-def positive : PointedCone R E where
+def nonneg : PointedCone R E where
   __ := AddSubmonoid.nonneg E
   smul_mem' c _ hx := by simpa using smul_nonneg c.val_nonneg hx
 
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
+
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
+
 @[simp]
-theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
+theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
 
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
 @[simp, norm_cast]
-theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.nonneg R E :=
   rfl
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias toConvexCone_positive := toConvexCone_nonneg
+
+end Nonneg
 
 section AddCommGroup
 

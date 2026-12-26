@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The functional equation for the logarithmic derivative of the Riemann zeta function
 
@@ -40,8 +37,6 @@ theorem logDeriv_riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℤ, s ≠ n) (hz :
   have : s ≠ 1 := mod_cast hs 1
   have : cos (π * s / 2) ≠ 0 :=
     mt cos_eq_zero_iff.mp fun ⟨k, _⟩ ↦ hs (2 * k + 1) (mod_cast by grind)
-  have : HasDerivAt (fun z : ℂ ↦ π * z / 2) (π / 2) s := by
-    simpa using ((hasDerivAt_id s).const_mul (π : ℂ)).div_const 2
   have := (hasDerivAt_neg' s).differentiableAt.const_cpow (Or.inl h2π)
   have : riemannZeta ∘ (1 - ·) =ᶠ[𝓝 s]
       fun z ↦ 2 * (2 * π) ^ (-z) * Gamma z * cos (π * z / 2) * riemannZeta z := by

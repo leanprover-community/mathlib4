@@ -7,11 +7,7 @@ module
 
 public meta import Lean.Meta.CoeAttr
 public import Mathlib.Basic.Unique
-public import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.SplitIfs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Typeclass for a type `F` with an injective map to `A → B`

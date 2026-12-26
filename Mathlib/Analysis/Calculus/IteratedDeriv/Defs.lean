@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # One-dimensional iterated derivatives
 
@@ -213,7 +210,9 @@ theorem iteratedDerivWithin_eq_iterate {x : 𝕜} :
 taking the `n`-th derivative of the derivative. -/
 theorem iteratedDerivWithin_succ' :
     iteratedDerivWithin (n + 1) f s = (iteratedDerivWithin n (derivWithin f s) s) := by
-  ext x; rw [iteratedDerivWithin_eq_iterate, iteratedDerivWithin_eq_iterate]; rfl
+  ext x
+  rw [iteratedDerivWithin_eq_iterate, iteratedDerivWithin_eq_iterate]
+  exact congrFun (Function.iterate_succ_apply _ _ _) x
 
 /-- `C^{n + 1}` is equivalent to `C^n` and the `n`-th derivative being `C^1`. -/
 theorem contDiffOn_nat_succ_iff_contDiffOn_one_iteratedDerivWithin {n : ℕ}
@@ -365,25 +364,16 @@ theorem iteratedDerivWithin_const {n : ℕ} {c : F} {s : Set 𝕜} {x : 𝕜} :
     iteratedDerivWithin n (fun _ ↦ c) s x = if n = 0 then c else 0 := by
   induction n generalizing c with
   | zero => simp
-  | succ n h => simp [iteratedDerivWithin_succ', Pi.zero_def, h]
+  | succ n h => simp [iteratedDerivWithin_succ', h]
 
-@[simp]
-lemma iteratedDeriv_fun_const_zero : iteratedDeriv n (fun _ ↦ 0) x = (0 : F) := by
-  simpa using @iteratedDeriv_const 𝕜 _ F _ _ n 0
-
-@[simp]
+@[to_fun (attr := simp) iteratedDeriv_fun_const_zero]
 lemma iteratedDeriv_const_zero : iteratedDeriv n (0 : 𝕜 → F) x = (0 : F) := by
-  simp [Pi.zero_def]
+  simpa using! @iteratedDeriv_const 𝕜 _ F _ _ n 0
 
-@[simp]
-lemma iteratedDerivWithin_fun_const_zero {s : Set 𝕜} :
-    iteratedDerivWithin n (fun _ ↦ 0) s x = (0 : F) := by
-  simpa using @iteratedDerivWithin_const 𝕜 _ F _ _ n 0
-
-@[simp]
+@[to_fun (attr := simp) iteratedDerivWithin_fun_const_zero]
 lemma iteratedDerivWithin_const_zero {s : Set 𝕜} :
     iteratedDerivWithin n (0 : 𝕜 → F) s x = (0 : F) := by
-  simp [Pi.zero_def]
+  simpa using! @iteratedDerivWithin_const 𝕜 _ F _ _ n 0
 
 /-- `C^{n + 1}` is equivalent to `C^n` and the `n`-th derivative being `C^1`. -/
 theorem contDiff_nat_succ_iff_contDiff_one_iteratedDeriv {n : ℕ} : ContDiff 𝕜 (n + 1 : ℕ) f ↔

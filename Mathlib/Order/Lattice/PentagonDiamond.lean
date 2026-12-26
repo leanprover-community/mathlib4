@@ -10,8 +10,8 @@ public import Mathlib.Order.ModularLattice
 /-!
 # The pentagon and diamond characterisations of modular and distributive lattices
 
-A lattice contains a *pentagon* `N₅` if there are `a < c` and `b` with `a ⊓ b = c ⊓ b` and
-`a ⊔ b = c ⊔ b`, and a *diamond* `M₃` if there are three distinct elements with a common pairwise
+A lattice contains a _pentagon_ `N₅` if there are `a < c` and `b` with `a ⊓ b = c ⊓ b` and
+`a ⊔ b = c ⊔ b`, and a _diamond_ `M₃` if there are three distinct elements with a common pairwise
 meet and a common pairwise join. We prove the classical characterisations, stated without naming
 these sublattices.
 
@@ -34,7 +34,7 @@ For `x y z` in a modular lattice, let `d` and `e` be the two sides of the median
 
 ## References
 
-* [G. Grätzer, *Lattice Theory: Foundation*, Theorems 101 and 102][Gratzer2011]
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_, Theorems 101 and 102]
 -/
 
 public section

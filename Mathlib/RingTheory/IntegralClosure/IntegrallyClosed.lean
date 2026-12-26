@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrally closed rings
 
@@ -286,7 +283,7 @@ lemma of_isIntegrallyClosedIn
   rw [isIntegrallyClosed_iff (K := FractionRing R)]
   intro x hx
   convert! (IsIntegralClosure.isIntegral_iff (A := R)).mp (hx.map f)
-  simp [← f.toRingHom.injective.eq_iff]
+  simp [← f.injective.eq_iff]
 
 lemma _root_.IsIntegralClosure.of_isIntegralClosure_of_isIntegrallyClosedIn
     (R S T U : Type*) [CommRing R] [CommRing S] [CommRing T] [CommRing U]
@@ -347,6 +344,32 @@ theorem _root_.Associated.pow_iff [IsDomain R] [IsIntegrallyClosed R] {n : ℕ} 
     {a b : R} :
     Associated (a ^ n) (b ^ n) ↔ Associated a b := by
   simp_rw [← dvd_dvd_iff_associated, pow_dvd_pow_iff hn]
+
+variable {S} in
+/-- Let `R` be an integrally closed domain and `S` an integral extension of `R`. Then `a` divides
+`b` in `R` if and only if it does in `S`. -/
+@[simp]
+theorem algebraMap_dvd_iff [IsDomain R] [IsIntegrallyClosed R] [Algebra R S]
+    [Algebra.IsIntegral R S] [FaithfulSMul R S] {a b : R} :
+    algebraMap R S a ∣ algebraMap R S b ↔ a ∣ b := by
+  refine ⟨fun h ↦ ?_, fun h ↦ map_dvd _ h⟩
+  by_cases ha : a = 0
+  · simp_all
+  let K := FractionRing R
+  have ha' : (algebraMap R K) a ≠ 0 := IsFractionRing.to_map_eq_zero_iff.not.mpr ha
+  suffices IsIntegral R (algebraMap R K b / algebraMap R K a) by
+    obtain ⟨c, hc⟩ := IsIntegrallyClosed.isIntegral_iff.mp this
+    refine ⟨c, ?_⟩
+    apply IsFractionRing.injective R K
+    rw [map_mul, hc, mul_div_cancel₀ _ ha']
+  obtain ⟨s, hs⟩ := h
+  obtain ⟨p, hp₁, hp₂⟩ : IsIntegral R s := Algebra.IsIntegral.isIntegral s
+  refine ⟨p, hp₁, eq_zero_of_ne_zero_of_mul_left_eq_zero (pow_ne_zero p.natDegree ha') ?_⟩
+  rw [← p.scaleRoots_eval₂_mul, mul_div_cancel₀ _ (by simpa), ← aeval_def,
+    aeval_algebraMap_apply_eq_algebraMap_eval, IsFractionRing.to_map_eq_zero_iff]
+  apply FaithfulSMul.algebraMap_injective R S
+  rw [← aeval_algebraMap_apply_eq_algebraMap_eval, hs, aeval_def, p.scaleRoots_eval₂_mul,
+    hp₂, map_zero, mul_zero]
 
 variable (R)
 

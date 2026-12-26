@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Finsupp
 public import Mathlib.Algebra.Group.Submonoid.Basic
 public import Mathlib.Algebra.Group.TypeTags.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensionality for maps on `Finsupp`
 
@@ -47,7 +44,7 @@ then they are equal. -/
 theorem addHom_ext [AddZeroClass N] ⦃f g : (α →₀ M) →+ N⦄
     (H : ∀ x y, f (single x y) = g (single x y)) : f = g := by
   refine AddMonoidHom.eq_of_eqOn_denseM add_closure_setOfPred_eq_single ?_
-  rintro _ ⟨x, y, rfl⟩
+  rintro - ⟨x, y, rfl⟩
   apply H
 
 /--

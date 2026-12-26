@@ -19,8 +19,8 @@ with support contained in a given compact set.
 Given `n : ℕ∞` and a compact subset `K` of a normed space `E`, we consider the type of bundled
 functions `f : E → F` (where `F` is a normed vector space) such that:
 
-- `f` is `n`-times continuously differentiable: `ContDiff ℝ n f`.
-- `f` vanishes outside of a compact set: `EqOn f 0 Kᶜ`.
+* `f` is `n`-times continuously differentiable: `ContDiff ℝ n f`.
+* `f` vanishes outside of a compact set: `EqOn f 0 Kᶜ`.
 
 The main reason this exists as a bundled type is to be endowed with its natural locally convex
 topology (namely, uniform convergence of `f` and its derivatives up to order `n`).
@@ -32,18 +32,18 @@ larger space of test functions.
 
 ## Main definitions
 
-- `ContDiffMapSupportedIn E F n K`: the type of bundled `n`-times continuously differentiable
+* `ContDiffMapSupportedIn E F n K`: the type of bundled `n`-times continuously differentiable
   functions `E → F` which vanish outside of `K`.
-- `ContDiffMapSupportedIn.iteratedFDerivLM`: wrapper, as a `𝕜`-linear map, for
+* `ContDiffMapSupportedIn.iteratedFDerivLM`: wrapper, as a `𝕜`-linear map, for
   `iteratedFDeriv` from `ContDiffMapSupportedIn E F n K` to
   `ContDiffMapSupportedIn E (E [×i]→L[ℝ] F) k K`.
-- `ContDiffMapSupportedIn.topologicalSpace`, `ContDiffMapSupportedIn.uniformSpace`: the topology
+* `ContDiffMapSupportedIn.topologicalSpace`, `ContDiffMapSupportedIn.uniformSpace`: the topology
   and uniform structures on `𝓓^{n}_{K}(E, F)`, given by uniform convergence of the functions and
   all their derivatives up to order `n`.
 
 ## Main statements
 
-- `ContDiffMapSupportedIn.isTopologicalAddGroup`, `ContDiffMapSupportedIn.continuousSMul` and
+* `ContDiffMapSupportedIn.isTopologicalAddGroup`, `ContDiffMapSupportedIn.continuousSMul` and
   `ContDiffMapSupportedIn.instLocallyConvexSpace`: `𝓓^{n}_{K}(E, F)` is a locally convex
   topological vector space.
 
@@ -51,13 +51,13 @@ larger space of test functions.
 
 In the `Distributions` scope, we introduce the following notations:
 
-- `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
+* `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
   which vanish outside of `K`.
-- `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
+* `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
   which vanish outside of `K`, i.e. `𝓓^{⊤}_{K}(E, F)`.
-- `N[𝕜; F]_{K, n, i}` (or simply `N[𝕜]_{K, n, i}`): the `𝕜`-seminorm on `𝓓^{n}_{K}(E, F)`
+* `N[𝕜; F]_{K, n, i}` (or simply `N[𝕜]_{K, n, i}`): the `𝕜`-seminorm on `𝓓^{n}_{K}(E, F)`
   given by the sup-norm of the `i`-th derivative.
-- `N[𝕜; F]_{K, i}` (or simply `N[𝕜]_{K, i}`): the `𝕜`-seminorm on `𝓓_{K}(E, F)`
+* `N[𝕜; F]_{K, i}` (or simply `N[𝕜]_{K, i}`): the `𝕜`-seminorm on `𝓓_{K}(E, F)`
   given by the sup-norm of the `i`-th derivative.
 
 ## Implementation notes
@@ -67,8 +67,8 @@ In the `Distributions` scope, we introduce the following notations:
 * Having the parameter `n` (instead of just using smooth functions) is useful because
   it allows us to track the regularity of our operations, which will tell us how the order
   of a distribution behaves under the transpose of said operation. For example, the fact
-  that differentiation of test functions *decreases* regularity by (at most) one will imply that
-  differentiation of distributions *increases* their order by (at most) one. This comes
+  that differentiation of test functions _decreases_ regularity by (at most) one will imply that
+  differentiation of distributions _increases_ their order by (at most) one. This comes
   with the downside of many regularity parameters; we considered specializing all the
   definitions to the (most common) smooth case, but we believe it is better to wait and see
   what is more practical to use later on.
@@ -170,7 +170,7 @@ protected theorem compact_supp (f : 𝓓^{n}_{K}(E, F)) : HasCompactSupport f :=
 theorem toFun_eq_coe {f : 𝓓^{n}_{K}(E, F)} : f.toFun = (f : E → F) :=
   rfl
 
-/-- See note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (f : 𝓓^{n}_{K}(E, F)) : E → F := f
 
 initialize_simps_projections ContDiffMapSupportedIn (toFun → coe, as_prefix coe)
@@ -282,11 +282,17 @@ protected theorem continuous (f : 𝓓^{n}_{K}(E, F)) : Continuous f :=
 /-- Inclusion of unbundled `n`-times continuously differentiable function with support included
 in a compact `K` into the space `𝓓^{n}_{K}`. -/
 @[simps]
-protected def of_support_subset {f : E → F} (hf : ContDiff ℝ n f) (hsupp : support f ⊆ K) :
+protected def ofSupportSubset {f : E → F} (hf : ContDiff ℝ n f) (hsupp : support f ⊆ K) :
     𝓓^{n}_{K}(E, F) where
   toFun := f
   contDiff' := hf
   zero_on_compl' := support_subset_iff'.mp hsupp
+
+@[deprecated (since := "2026-12-21")]
+protected alias of_support_subset := ContDiffMapSupportedIn.ofSupportSubset
+
+@[deprecated (since := "2026-12-21")]
+alias coe_of_support_subset := coe_ofSupportSubset
 
 protected theorem bounded_iteratedFDeriv (f : 𝓓^{n}_{K}(E, F)) {i : ℕ} (hi : i ≤ n) :
     ∃ C, ∀ x, ‖iteratedFDeriv ℝ i f x‖ ≤ C :=
@@ -356,7 +362,7 @@ noncomputable def monoLM :
     𝓓^{n₁}_{K₁}(E, F) →ₗ[𝕜] 𝓓^{n₂}_{K₂}(E, F) where
   toFun f :=
     if h : n₂ ≤ n₁ ∧ K₁ ≤ K₂ then
-      .of_support_subset (f.contDiff.of_le (mod_cast h.1)) (f.support_subset.trans h.2)
+      .ofSupportSubset (f.contDiff.of_le (mod_cast h.1)) (f.support_subset.trans h.2)
     else 0
   map_add' f g := by split_ifs <;> ext <;> simp
   map_smul' c f := by split_ifs <;> ext <;> simp
@@ -387,7 +393,7 @@ noncomputable def fderivLM :
     𝓓^{n}_{K}(E, F) →ₗ[𝕜] 𝓓^{k}_{K}(E, E →L[ℝ] F) where
   toFun f :=
     if hk : k + 1 ≤ n then
-      .of_support_subset
+      .ofSupportSubset
         (f.contDiff.fderiv_right <| mod_cast hk)
         ((support_fderiv_subset ℝ).trans f.tsupport_subset)
     else 0
@@ -445,7 +451,7 @@ noncomputable def iteratedFDerivLM (i : ℕ) :
   -/
   toFun f :=
     if hi : k + i ≤ n then
-      .of_support_subset
+      .ofSupportSubset
         (f.contDiff.iteratedFDeriv_right <| mod_cast hi)
         ((support_iteratedFDeriv_subset i).trans f.tsupport_subset)
     else 0
@@ -1016,7 +1022,7 @@ lemma norm_integralAgainstBilinLM_le {B : F₁ →L[𝕜] F₂ →L[𝕜] F₃} 
 
 -- TODO: semilinearize
 /-- Given a continuous `𝕜`-bilinear map `B : F₁ →L[𝕜] F₂ →L[𝕜] F₃`, a measure `μ` on `E`,
-and a function `φ : E → F₂` which is integrable on `K`, this is the *continuous* `𝕜`-linear map
+and a function `φ : E → F₂` which is integrable on `K`, this is the _continuous_ `𝕜`-linear map
 `f ↦ ∫ x, B (f x) (φ x) ∂μ` from `𝓓^{n}_{K}(E, F₁)` to `F₃`. Otherwise, this is the zero map. -/
 noncomputable def integralAgainstBilinCLM (B : F₁ →L[𝕜] F₂ →L[𝕜] F₃) (μ : Measure E) (φ : E → F₂) :
     𝓓^{n}_{K}(E, F₁) →L[𝕜] F₃ :=
@@ -1057,7 +1063,7 @@ variable {𝕜} {F₁ F₂ F₃ G : Type*} [NormedAlgebra ℝ 𝕜]
 
 open ContinuousLinearMap Finset
 
-/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on 𝓓^{n}_{K}(E, F₁),
+/-- The map `f ↦ (x ↦ B (f x) (g x))` as a continuous `𝕜`-linear map on `𝓓^{n}_{K}(E, F₁)`,
 where `B` is a continuous `𝕜`-linear map and `g` is a C^n function.
 
 TODO: Introduce a type of bundled C^k functions. -/
@@ -1069,7 +1075,7 @@ where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
     exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
-  case hsupp => simp only [φ.zero_on_compl hx, Pi.zero_apply, map_zero, zero_apply]
+  case hsupp => simp [φ.zero_on_compl hx]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
         (fun i ↦ ‖iteratedFDeriv ℝ i g x‖) :=

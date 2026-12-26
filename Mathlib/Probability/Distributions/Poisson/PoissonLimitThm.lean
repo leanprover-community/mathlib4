@@ -10,9 +10,6 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Analysis.SpecialFunctions.Choose
 import Mathlib.Probability.Distributions.Binomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Poisson limit of binomial probabilities
 

@@ -35,7 +35,7 @@ events `σ x < σ y` and `σ x < σ z` are positively correlated.
 
 ## Proof
 
-We follow Shepp's proof through the FKG inequality (see Alon-Spencer, *The Probabilistic Method*,
+We follow Shepp's proof through the FKG inequality (see Alon-Spencer, _The Probabilistic Method_,
 §6.4), made finite. Order-preserving maps `ω : α → Fin m` are encoded as
 `(-ω x, i ↦ ω i - ω x)` in the distributive lattice `ℤ × (α → ℤ)`; their image is closed under
 `⊓` and `⊔`, and the events `ω x < ω y` and `ω x < ω z` are up-sets there, so the four functions
@@ -45,8 +45,8 @@ are not injective. Letting `m` be large enough concludes.
 
 ## References
 
-* [L. A. Shepp, *The XYZ conjecture and the FKG inequality*][Shepp1982]
-* [P. C. Fishburn, *A correlational inequality for linear extensions of a poset*][Fishburn1984]
+* {cite "Shepp1982"}[L. A. Shepp, _The XYZ conjecture and the FKG inequality_]
+* {cite "Fishburn1984"}[P. C. Fishburn, _A correlational inequality for linear extensions of a poset_]
 -/
 
 public section

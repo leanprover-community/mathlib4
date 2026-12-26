@@ -38,8 +38,8 @@ instance : SetLike (UpperSet α) α where
   coe := UpperSet.carrier
   coe_injective s t h := by cases s; cases t; congr
 
-/-- See Note [custom simps projection]. -/
-@[to_dual /-- See Note [custom simps projection]. -/]
+/-- See {library_note}`custom simps projection`. -/
+@[to_dual /-- See {library_note}`custom simps projection`. -/]
 def Simps.coe (s : UpperSet α) : Set α := s
 
 initialize_simps_projections UpperSet (carrier → coe, as_prefix coe)

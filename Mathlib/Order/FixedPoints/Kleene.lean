@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Order.FixedPoints
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kleene's fixed point theorem
 

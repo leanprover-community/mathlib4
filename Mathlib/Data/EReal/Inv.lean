@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Cast.Order.Field
 
 import Mathlib.Basic.ENNReal.Inv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute value, sign, inversion and division on extended real numbers
 
@@ -91,10 +88,9 @@ theorem sign_top : sign (⊤ : EReal) = 1 := rfl
 
 theorem sign_bot : sign (⊥ : EReal) = -1 := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem sign_coe (x : ℝ) : sign (x : EReal) = sign x := by
-  simp only [sign, OrderHom.coe_mk, EReal.coe_pos, EReal.coe_neg']
+  simp [sign_apply]
 
 @[simp, norm_cast]
 theorem coe_coe_sign (x : SignType) : ((x : ℝ) : EReal) = x := by cases x <;> rfl
@@ -133,9 +129,9 @@ theorem sign_eq_and_abs_eq_iff_eq {x y : EReal} :
 
 theorem le_iff_sign {x y : EReal} :
     x ≤ y ↔ sign x < sign y ∨
-      sign x = SignType.neg ∧ sign y = SignType.neg ∧ y.abs ≤ x.abs ∨
-        sign x = SignType.zero ∧ sign y = SignType.zero ∨
-          sign x = SignType.pos ∧ sign y = SignType.pos ∧ x.abs ≤ y.abs := by
+      sign x = -1 ∧ sign y = -1 ∧ y.abs ≤ x.abs ∨
+        sign x = 0 ∧ sign y = 0 ∨
+          sign x = 1 ∧ sign y = 1 ∧ x.abs ≤ y.abs := by
   constructor
   · intro h
     refine (sign.monotone h).lt_or_eq.imp_right (fun hs => ?_)
@@ -521,7 +517,7 @@ private lemma exists_mul_left_lt (h₁ : a ≠ 0 ∨ b ≠ ⊤) (h₂ : a ≠ �
   · rcases lt_trichotomy a 0 with a0 | rfl | a0
     · obtain ⟨a', aa', a0'⟩ := exists_between a0
       rw [mul_top_of_neg a0] at hc
-      refine ⟨a', mem_Ioo.2 ⟨aa', lt_top_of_lt a0'⟩, mul_top_of_neg a0' ▸ hc⟩
+      exact ⟨a', mem_Ioo.2 ⟨aa', lt_top_of_lt a0'⟩, mul_top_of_neg a0' ▸ hc⟩
     · rw [ne_self_iff_false, ne_self_iff_false, false_or] at h₁; exact h₁.rec
     · rw [mul_top_of_pos a0] at hc; exact (not_top_lt hc).rec
   · obtain ⟨a', aa', hc'⟩ := exists_between ((lt_div_iff b0 b_top.ne).2 hc)

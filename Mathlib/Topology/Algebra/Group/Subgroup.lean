@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subgroups of topological groups
 
@@ -49,6 +46,15 @@ def Subgroup.topologicalClosure (s : Subgroup G) : Subgroup G :=
 theorem Subgroup.topologicalClosure_coe {s : Subgroup G} :
     (s.topologicalClosure : Set G) = _root_.closure s :=
   rfl
+
+/-- A subgroup of a topological group is dense if and only if its topological closure is the
+entire group. -/
+@[to_additive /-- An additive subgroup of a topological group is dense if and only if its
+topological closure is the entire group. -/]
+theorem Subgroup.dense_iff_topologicalClosure_eq_top {s : Subgroup G} :
+    Dense (s : Set G) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 @[to_additive]
 theorem Subgroup.le_topologicalClosure (s : Subgroup G) : s ≤ s.topologicalClosure :=
@@ -93,7 +99,7 @@ theorem mul_mem_connectedComponent_one {G : Type*} [TopologicalSpace G] [MulOneC
   have hmul : g ∈ connectedComponent (g * h) := by
     apply Continuous.image_connectedComponent_subset (continuous_const_mul g)
     rw [← connectedComponent_eq hh]
-    exact ⟨(1 : G), mem_connectedComponent, by simp only [mul_one]⟩
+    exact ⟨(1 : G), mem_connectedComponent, by simp⟩
   simpa [← connectedComponent_eq hmul] using mem_connectedComponent
 
 @[to_additive]

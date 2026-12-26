@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Finset
 
 import Mathlib.Algebra.Ring.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # e-transforms
 

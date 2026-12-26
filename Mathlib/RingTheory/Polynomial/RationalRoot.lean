@@ -23,7 +23,7 @@ Finally, we use this to show unique factorization domains are integrally closed.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Rational_root_theorem
+* {url}`https://en.wikipedia.org/wiki/Rational_root_theorem`
 -/
 
 public section
@@ -146,3 +146,10 @@ theorem IsIntegral.mem_range_ratCast_iff {α : Type*} [DivisionRing α] [CharZer
 
 @[deprecated (since := "2026-07-17")]
 alias IsIntegral.exists_int_iff_exists_rat := IsIntegral.mem_range_ratCast_iff
+
+/-- Let `S` be an integral extension of `ℤ` of characteristic zero. Then `a` divides `b` in `ℤ` if
+and only if it does in `S`. -/
+@[simp, norm_cast]
+theorem Int.cast_dvd_cast_iff {S : Type*} [CommRing S] [CharZero S] [Algebra.IsIntegral ℤ S]
+    {a b : ℤ} : (a : S) ∣ (b : S) ↔ a ∣ b := by
+  simpa using IsIntegrallyClosed.algebraMap_dvd_iff (S := S) (a := a) (b := b)

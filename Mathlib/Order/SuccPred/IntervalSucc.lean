@@ -9,9 +9,6 @@ public import Mathlib.Order.SuccPred.Archimedean
 
 import Mathlib.Data.Set.Lattice.Bounded
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Intervals `Ixx (f x) (f (Order.succ x))`
 

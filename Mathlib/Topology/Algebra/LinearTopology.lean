@@ -21,7 +21,8 @@ if and only if there exists a basis of neighborhoods of 0 consisting of `(R, R')
 In particular, we say that a topology on the ring `R` is _linear_ if it is linear if
 it is linear when `R` is viewed as an `(R, Rᵐᵒᵖ)`-bimodule. By the previous results,
 this means that there exists a basis of neighborhoods of 0 consisting of two-sided ideals,
-hence our definition agrees with [N. Bourbaki, _Algebra II_, chapter 4, §2, n° 3][bourbaki1981].
+hence our definition agrees with {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_], chapter 4, §2,
+n° 3.
 
 ## Main definitions and statements
 
@@ -57,10 +58,12 @@ hence our definition agrees with [N. Bourbaki, _Algebra II_, chapter 4, §2, n°
   (invariance by translation) would be enough. In fact, in presence of `IsLinearTopology R M`,
   invariance by translation implies that `M` is a topological additive group on which `R` acts
   by homeomorphisms. Similarly, `IsLinearTopology R R` and `ContinuousConstVAdd R R` imply that
-  `R` is a topological ring. All of this will follow from https://github.com/leanprover-community/mathlib4/issues/18437.
+  `R` is a topological ring. All of this will follow from
+  {url}`https://github.com/leanprover-community/mathlib4/issues/18437`.
 
   Nevertheless, we don't plan on adding those facts as instances: one should use directly
-  results from https://github.com/leanprover-community/mathlib4/issues/18437 to get `IsTopologicalAddGroup` and `IsTopologicalRing` instances.
+  results from {url}`https://github.com/leanprover-community/mathlib4/issues/18437` to get
+  `IsTopologicalAddGroup` and `IsTopologicalRing` instances.
 
 * The main constructor for `IsLinearTopology`, `IsLinearTopology.mk_of_hasBasis`
   is formulated in terms of the subobject classes `AddSubmonoidClass` and `SMulMemClass`
@@ -170,8 +173,8 @@ open Set Pointwise in
 is linear with respect to each of these rings. Then, it has a basis of neighborhoods of zero
 made of sub-`(R, R')`-bimodules.
 
-The proof is inspired by lemma 9 in [I. Kaplansky, _Topological Rings_][kaplansky_topological_1947].
-TODO: Formalize the lemma in its full strength.
+The proof is inspired by lemma 9 in {cite "kaplansky_topological_1947"}[I. Kaplansky, _Topological
+Rings_]. TODO: Formalize the lemma in its full strength.
 
 Note: due to the lack of a satisfying theory of sub-bimodules, we use `AddSubgroup`s with
 extra conditions. -/

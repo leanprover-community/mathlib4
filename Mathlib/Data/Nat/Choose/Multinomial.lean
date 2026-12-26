@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Data.Nat.Factorial.BigOperators
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multinomial
 
@@ -321,7 +318,7 @@ theorem sum_pow_of_commute (x : α → R) (s : Finset α)
   induction s using Finset.induction with
   | empty =>
     rw [sum_empty]
-    rintro (_ | n)
+    rintro (- | n)
     · rw [_root_.pow_zero, Fintype.sum_subsingleton]
       swap
       · exact ⟨0, by simp [eq_iff_true_of_subsingleton]⟩
@@ -482,7 +479,7 @@ theorem multinomial_singleton (n : ℕ) :
 theorem multinomial_add (m m' : Multiset ℕ) :
     (m + m').multinomial = Nat.choose (m + m').sum m.sum * m.multinomial * m'.multinomial := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons x m hind =>
     simp only [cons_add, sum_cons, sum_add, multinomial_cons, hind, ← mul_assoc]
     congr 2
@@ -506,7 +503,7 @@ theorem multinomial_nsmul_singleton (k n : ℕ) :
 
 theorem multinomial_pos (m : Multiset ℕ) : 0 < m.multinomial := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons x m h =>
     simp only [multinomial_cons, h, mul_pos_iff_of_pos_right]
     exact Nat.choose_pos (Nat.le_add_right x m.sum)

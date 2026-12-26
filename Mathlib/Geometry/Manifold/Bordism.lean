@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Unoriented) bordism theory
 
@@ -45,7 +42,7 @@ topological pair `(X, A)`; in fact, these define an extra-ordinary homology theo
 
 ## Main definitions
 
-- **SingularManifold X k I**: a singular manifold on a topological space `X`, is a pair `(M, f)` of
+* **SingularManifold X k I**: a singular manifold on a topological space `X`, is a pair `(M, f)` of
   a closed `C^k`-manifold `M` modelled on `I` together with a continuous map `M → X`.
   We don't assume `M` to be modelled on `ℝⁿ`, but add the model topological space `H`,
   the vector space `E` and the model with corners `I` as type parameters.

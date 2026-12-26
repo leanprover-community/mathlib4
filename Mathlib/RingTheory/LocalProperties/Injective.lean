@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.Algebra.Module.FinitePresentation
 import Mathlib.RingTheory.LocalProperties.Exactness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Being injective is a local property
 

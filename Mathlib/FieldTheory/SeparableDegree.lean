@@ -22,23 +22,23 @@ This file contains basics about the separable degree of a field extension.
 * `Field.Emb F E`: the type of `F`-algebra homomorphisms from `E` to the algebraic closure of `E`
   (the algebraic closure of `F` is usually used in the literature, but our definition has the
   advantage that `Field.Emb F E` lies in the same universe as `E` rather than the maximum over `F`
-  and `E`). Usually denoted by $\operatorname{Emb}_F(E)$ in textbooks.
+  and `E`). Usually denoted by $`\operatorname{Emb}_F(E)` in textbooks.
 
-* `Field.finSepDegree F E`: the (finite) separable degree $[E:F]_s$ of an extension `E / F`
+* `Field.finSepDegree F E`: the (finite) separable degree $`[E:F]_s` of an extension `E / F`
   of fields, defined to be the number of `F`-algebra homomorphisms from `E` to the algebraic
   closure of `E`, as a natural number. It is zero if `Field.Emb F E` is not finite.
   Note that if `E / F` is not algebraic, then this definition makes no mathematical sense.
 
-  **Remark:** the `Cardinal`-valued, potentially infinite separable degree `Field.sepDegree F E`
+  *Remark:* the `Cardinal`-valued, potentially infinite separable degree `Field.sepDegree F E`
   for a general algebraic extension `E / F` is defined to be the degree of `L / F`, where `L` is
   the separable closure of `F` in `E`, which is not defined in this file yet. Later we
   will show that (`Field.finSepDegree_eq`), if `Field.Emb F E` is finite, then these two
   definitions coincide. If `E / F` is algebraic with infinite separable degree, we have
   `#(Field.Emb F E) = 2 ^ Field.sepDegree F E` instead.
   (See `Field.Emb.cardinal_eq_two_pow_sepDegree` in another file.) For example, if
-  $F = \mathbb{Q}$ and $E = \mathbb{Q}( \mu_{p^\infty} )$, then $\operatorname{Emb}_F (E)$
-  is in bijection with $\operatorname{Gal}(E/F)$, which is isomorphic to
-  $\mathbb{Z}_p^\times$, which is uncountable, whereas $ [E:F] $ is countable.
+  $`F = \mathbb{Q}` and $`E = \mathbb{Q}( \mu_{p^\infty} )`, then $`\operatorname{Emb}_F (E)`
+  is in bijection with $`\operatorname{Gal}(E/F)`, which is isomorphic to
+  $`\mathbb{Z}_p^\times`, which is uncountable, whereas ` [E:F] ` is countable.
 
 * `Polynomial.natSepDegree`: the separable degree of a polynomial is a natural number,
   defined to be the number of distinct roots of it over its splitting field.
@@ -63,7 +63,7 @@ This file contains basics about the separable degree of a field extension.
 * `Field.embProdEmbOfIsAlgebraic`, `Field.finSepDegree_mul_finSepDegree_of_isAlgebraic`:
   if `K / E / F` is a field extension tower, such that `K / E` is algebraic,
   then there is a non-canonical bijection `Field.Emb F E × Field.Emb E K ≃ Field.Emb F K`.
-  In particular, the separable degrees satisfy the tower law: $[E:F]_s [K:E]_s = [K:F]_s$
+  In particular, the separable degrees satisfy the tower law: $`[E:F]_s [K:E]_s = [K:F]_s`
   (see also `Module.finrank_mul_finrank`).
 
 * `Field.infinite_emb_of_transcendental`: `Field.Emb` is infinite for transcendental extensions.
@@ -148,7 +148,7 @@ instance instNeZeroFinSepDegree [FiniteDimensional F E] : NeZero (finSepDegree F
 as `F`-algebras. -/
 def embEquivOfEquiv (i : E ≃ₐ[F] K) :
     Emb F E ≃ Emb F K := AlgEquiv.arrowCongr i <| AlgEquiv.symm <| by
-  let _ : Algebra E K := i.toAlgHom.toRingHom.toAlgebra
+  let _ : Algebra E K := i.toAlgHom.toAlgebra
   have : Algebra.IsAlgebraic E K := by
     constructor
     intro x
@@ -242,8 +242,8 @@ then there is a non-canonical bijection
 def embProdEmbOfIsAlgebraic [Algebra E K] [IsScalarTower F E K] [Algebra.IsAlgebraic E K] :
     Emb F E × Emb E K ≃ Emb F K :=
   let e : ∀ f : E →ₐ[F] AlgebraicClosure K,
-      @AlgHom E K _ _ _ _ _ f.toRingHom.toAlgebra ≃ Emb E K := fun f ↦
-    (@embEquivOfIsAlgClosed E K _ _ _ _ _ f.toRingHom.toAlgebra).symm
+      @AlgHom E K _ _ _ _ _ f.toAlgebra ≃ Emb E K := fun f ↦
+    (@embEquivOfIsAlgClosed E K _ _ _ _ _ f.toAlgebra).symm
   (algHomEquivSigma (A := F) (B := E) (C := K) (D := AlgebraicClosure K) |>.trans
     (Equiv.sigmaEquivProdOfEquiv e) |>.trans <| Equiv.prodCongrLeft <|
       fun _ : Emb E K ↦ AlgEquiv.arrowCongr (@AlgEquiv.refl F E _ _ _) <|
@@ -281,7 +281,7 @@ theorem finSepDegree_eq_zero_of_transcendental [Algebra.Transcendental F E] :
 
 /-- If `K / E / F` is a field extension tower, such that `K / E` is algebraic, then their
 separable degrees satisfy the tower law
-$[E:F]_s [K:E]_s = [K:F]_s$. See also `Module.finrank_mul_finrank`. -/
+$`[E:F]_s [K:E]_s = [K:F]_s`. See also `Module.finrank_mul_finrank`. -/
 @[stacks 09HK "Part 1, `finSepDegree` variant"]
 theorem finSepDegree_mul_finSepDegree_of_isAlgebraic
     [Algebra E K] [IsScalarTower F E K] [Algebra.IsAlgebraic E K] :

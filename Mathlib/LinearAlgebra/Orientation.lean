@@ -28,7 +28,7 @@ that index type is a `Fintype` and there exists a basis of the same cardinality.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Orientation_(vector_space)
+* {url}`https://en.wikipedia.org/wiki/Orientation_(vector_space)`
 -/
 
 @[expose] public section
@@ -124,7 +124,7 @@ theorem Orientation.map_of_isEmpty [IsEmpty ι] (x : Orientation R M ι) (f : M 
   ext i
   rw [AlternatingMap.compLinearMap_apply]
   congr
-  simp only [LinearEquiv.coe_toLinearMap, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 end OrderedCommSemiring
 

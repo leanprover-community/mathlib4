@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Proper maps between topological spaces
 

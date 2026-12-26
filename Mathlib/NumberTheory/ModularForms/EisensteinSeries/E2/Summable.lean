@@ -9,9 +9,6 @@ module
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Summability of E2
 
@@ -237,7 +234,7 @@ private lemma aux_tsum_identity_2 (d : ℕ+) :
     simp only [cotTerm, one_div] at *
     simp only [← Nat.cast_add_one] at this
     rw [summable_nat_add_iff (f := fun n ↦ (-d / (z : ℂ) - n)⁻¹ + (-d / (z : ℂ) + n)⁻¹)] at this
-    apply this.subtype
+    exact this.comp_injective PNat.coe_injective
 
 private lemma aux_tendsto_tsum_cexp_pnat :
     Tendsto (fun N : ℕ+ ↦ ∑' (n : ℕ+), cexp (2 * π * I * (-N / z)) ^ (n : ℕ)) atTop (𝓝 0) := by

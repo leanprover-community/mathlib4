@@ -11,9 +11,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
 
 import Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The corners theorem and Roth's theorem
 

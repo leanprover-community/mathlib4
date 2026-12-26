@@ -361,8 +361,8 @@ variable {a b : ℝ} {ha : 0 ≤ a} {hb : 0 ≤ b}
 @[gcongr, simp] theorem mk_lt_mk : NNReal.mk a ha < NNReal.mk b hb ↔ a < b := Iff.rfl
 
 @[simp] theorem mk_eq_zero : NNReal.mk a ha = 0 ↔ a = 0 := coe_inj.symm
-/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful`. -/
-/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful`. -/
+/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful. -/
+/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful. -/
 
 @[simp] theorem zero_eq_mk : 0 = NNReal.mk a ha ↔ 0 = a := coe_inj.symm
 /-! No `NNReal.mk_nonneg`, that's just a special case of `zero_le`. -/
@@ -541,7 +541,8 @@ theorem lt_iff_exists_rat_btwn (a b : ℝ≥0) :
         simp [Real.coe_toNNReal _ this, NNReal.coe_lt_coe.symm, haq, hqb]⟩)
     fun ⟨_, _, haq, hqb⟩ => lt_trans haq hqb
 
-theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
+@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-11-20")]
+protected theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
 
 theorem mul_sup (a b c : ℝ≥0) : a * (b ⊔ c) = a * b ⊔ a * c :=
   mul_max_of_nonneg _ _ zero_le
@@ -780,7 +781,7 @@ end Pow
 section Sub
 
 /-!
-### Lemmas about subtraction
+## Lemmas about subtraction
 
 In this section we provide a few lemmas about subtraction that do not fit well into any other
 typeclass. For lemmas about subtraction and addition see lemmas about `OrderedSub` in the file

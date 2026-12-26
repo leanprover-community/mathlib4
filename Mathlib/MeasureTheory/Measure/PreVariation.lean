@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.VectorMeasure.Operations
 public import Mathlib.Order.Partition.Finpartition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pre-variation of a subadditive set function
 
@@ -127,7 +124,7 @@ lemma exists_finpartition_sum_ge {s : Set X} (hs : MeasurableSet s) {ε : ℝ≥
     preVariationFun f s ≤ ∑ p ∈ P.parts, f p + ε := by
   let ε' := min ε (preVariationFun f s).toNNReal
   have hε' : ε' ≤ preVariationFun f s := by simp_all [ε']
-  have : ε' ≤ ε := by simp_all [ε']
+  have : ε' ≤ ε := by simp [ε']
   obtain hw | hw : preVariationFun f s ≠ 0 ∨ preVariationFun f s = 0 := ne_or_eq _ _
   · have : 0 < ε' := by
       simp only [lt_inf_iff, ε']

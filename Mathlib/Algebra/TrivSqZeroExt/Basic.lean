@@ -170,7 +170,7 @@ theorem inr_injective [Zero R] : Function.Injective (inr : M → tsze R M) :=
 
 end Basic
 
-/-! ### Structures inherited from `Prod`
+/-! ## Structures inherited from `Prod`
 
 Additive operators and scalar multiplication operate elementwise. -/
 
@@ -398,7 +398,7 @@ def sndHom [Semiring R] [AddCommMonoid M] [Module R M] : tsze R M →ₗ[R] M :=
 
 end Additive
 
-/-! ### Multiplicative structure -/
+/-! ## Multiplicative structure -/
 
 section Mul
 
@@ -548,12 +548,12 @@ instance nonAssocRing [Ring R] [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ 
 
 /-- In the general non-commutative case, the power operator is
 
-$$\begin{align}
+$$`\begin{align}
 (r + m)^n &= r^n + r^{n-1}m + r^{n-2}mr + \cdots + rmr^{n-2} + mr^{n-1} \\
           & =r^n + \sum_{i = 0}^{n - 1} r^{(n - 1) - i} m r^{i}
-\end{align}$$
+\end{align}`
 
-In the commutative case this becomes the simpler $(r + m)^n = r^n + nr^{n-1}m$.
+In the commutative case this becomes the simpler $`(r + m)^n = r^n + nr^{n-1}m`.
 -/
 instance [Monoid R] [AddMonoid M] [DistribMulAction R M] [DistribMulAction Rᵐᵒᵖ M] :
     Pow (tsze R M) ℕ :=
@@ -632,8 +632,8 @@ theorem fst_list_prod [Monoid R] [AddMonoid M] [DistribMulAction R M] [DistribMu
 instance semiring [Semiring R] [AddCommMonoid M]
     [Module R M] [Module Rᵐᵒᵖ M] [SMulCommClass R Rᵐᵒᵖ M] : Semiring (tsze R M) where
 
-/-- The second element of a product $\prod_{i=0}^n (r_i + m_i)$ is a sum of terms of the form
-$r_0\cdots r_{i-1}m_ir_{i+1}\cdots r_n$. -/
+/-- The second element of a product $`\prod_{i=0}^n (r_i + m_i)` is a sum of terms of the form
+$`r_0\cdots r_{i-1}m_ir_{i+1}\cdots r_n`. -/
 theorem snd_list_prod [Monoid R] [AddCommMonoid M] [DistribMulAction R M] [DistribMulAction Rᵐᵒᵖ M]
     [SMulCommClass R Rᵐᵒᵖ M] (l : List (tsze R M)) :
     l.prod.snd =
@@ -683,7 +683,7 @@ section Inv
 variable {R : Type u} {M : Type v}
 variable [Neg M] [Inv R] [SMul Rᵐᵒᵖ M] [SMul R M]
 
-/-- Inversion of the trivial-square-zero extension, sending $r + m$ to $r^{-1} - r^{-1}mr^{-1}$.
+/-- Inversion of the trivial-square-zero extension, sending `r + m` to $`r^{-1} - r^{-1}mr^{-1}`.
 
 Strictly this is only a _two_-sided inverse when the left and right actions associate. -/
 instance instInv : Inv (tsze R M) :=
@@ -755,7 +755,7 @@ def invertibleEquivInvertibleFst (x : tsze R M) : Invertible x ≃ Invertible x.
 
 /-- When lowered to a prop, `Matrix.invertibleEquivInvertibleFst` forms an `iff`. -/
 theorem isUnit_iff_isUnit_fst {x : tsze R M} : IsUnit x ↔ IsUnit x.fst := by
-  simp only [← nonempty_invertible_iff_isUnit, (invertibleEquivInvertibleFst x).nonempty_congr]
+  simp [← nonempty_invertible_iff_isUnit, (invertibleEquivInvertibleFst x).nonempty_congr]
 
 @[simp]
 theorem isUnit_inl_iff {r : R} : IsUnit (inl r : tsze R M) ↔ IsUnit r := by
@@ -892,7 +892,7 @@ def fstHom : tsze R M →ₐ[S] R where
 /-- `R'` as an algebra over `TrivSqZeroExt R' M`. Not an instance since it creates a different
 `Algebra (TrivSqZeroExt R' M) (TrivSqZeroExt R' M)` instance from `TrivSqZeroExt.algebra'`. -/
 abbrev algebraBase : Algebra (tsze R' M) R' where
-  algebraMap := (fstHom R' R' M).toRingHom
+  algebraMap := fstHom R' R' M
   smul x r := x.fst * r
   commutes' _ _ := mul_comm ..
   smul_def' _ _ := rfl
@@ -1115,12 +1115,12 @@ theorem sndHom_comp_map (f : M →ₗ[R'] N) :
 @[simp]
 theorem map_id : map (LinearMap.id : M →ₗ[R'] M) = AlgHom.id R' _ := by
   apply algHom_ext
-  simp only [map_inr, LinearMap.id_coe, id_eq, AlgHom.coe_id, forall_const]
+  simp
 
 theorem map_comp_map (f : M →ₗ[R'] N) (g : N →ₗ[R'] P) :
     map (g.comp f) = (map g).comp (map f) := by
   apply algHom_ext
-  simp only [map_inr, LinearMap.coe_comp, Function.comp_apply, AlgHom.coe_comp, forall_const]
+  simp
 
 end map
 

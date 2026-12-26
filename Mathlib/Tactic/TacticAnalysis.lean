@@ -12,9 +12,6 @@ public meta import Lean.Util.Heartbeats
 public meta import Mathlib.Lean.Elab.Tactic.Meta
 public import Mathlib.Lean.ContextInfo
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Tactic analysis framework
 
 In this file we define a framework for analyzing sequences of tactics.
@@ -303,9 +300,9 @@ deriving BEq
 
 The overall design will have three user-supplied components:
 
-  * **trigger** on a piece of syntax (which could contain multiple tactic calls);
-  * **test** if a suggested change is indeed an improvement;
-  * **tell** the user where changes can be made.
+* **trigger** on a piece of syntax (which could contain multiple tactic calls);
+* **test** if a suggested change is indeed an improvement;
+* **tell** the user where changes can be made.
 -/
 structure ComplexConfig where
   /-- Type returned by the `.test` function. -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Opposite
 public import Mathlib.Algebra.Algebra.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The R-algebra structure on families of R-algebras
 
@@ -77,7 +74,10 @@ def evalAlgHom (i : ι) : (Π i, A i) →ₐ[R] A i :=
     toFun := fun f ↦ f i
     commutes' := fun _ ↦ rfl }
 
-lemma coe_evalAlgHom (i : ι) : evalAlgHom R A i = evalRingHom A i := rfl
+lemma toRingHom_evalAlgHom (i : ι) : (evalAlgHom R A i).toRingHom = evalRingHom A i := rfl
+
+@[deprecated toRingHom_evalAlgHom +typeChanged (since := "2026-12-09")]
+lemma coe_evalAlgHom (i : ι) : RingHom.ofClass (evalAlgHom R A i) = evalRingHom A i := rfl
 
 @[simp]
 theorem _root_.AlgHom.pi_evalAlgHom : AlgHom.pi (evalAlgHom R A) = AlgHom.id R (Π i, A i) :=

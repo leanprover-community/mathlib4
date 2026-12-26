@@ -22,7 +22,7 @@ Note that we do not need `α` to be measurable to define an outer measure.
 
 ## References
 
-<https://en.wikipedia.org/wiki/Outer_measure>
+{url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 
