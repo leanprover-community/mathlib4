@@ -988,10 +988,6 @@ theorem norm_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] 
 theorem isometry_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : Isometry e.conjStarAlgEquiv :=
   AddMonoidHomClass.isometry_of_norm _ (norm_conjStarAlgEquiv_apply e)
 
-@[fun_prop]
-theorem continuous_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : Continuous e.conjStarAlgEquiv :=
-  e.isometry_conjStarAlgEquiv.continuous
-
 end LinearIsometryEquiv
 end linearIsometryEquiv
 
