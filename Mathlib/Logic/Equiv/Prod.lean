@@ -375,7 +375,9 @@ functions on `ι` and on `ι'`. This is a dependent version of `Equiv.sumArrowEq
 def sumPiEquivProdPi {ι ι'} (π : ι ⊕ ι' → Type*) :
     (∀ i, π i) ≃ (∀ i, π (inl i)) × ∀ i', π (inr i') where
   toFun f := ⟨fun i => f (inl i), fun i' => f (inr i')⟩
-  invFun g := Sum.rec g.1 g.2
+  invFun g
+    | inl i => g.1 i
+    | inr i' => g.2 i'
   left_inv f := by ext (i | i) <;> rfl
 
 /-- The equivalence between a product of two dependent functions types and a single dependent
