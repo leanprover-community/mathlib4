@@ -151,6 +151,56 @@ theorem isOpen_of_isLowerSet (hDL : IsLowerSet D) (h : IsLowerSet s) : IsOpen s 
 theorem isClosed_of_isUpperSet (hDL : IsLowerSet D) (h : IsUpperSet s) : IsClosed s :=
   (isClosed_iff_dirSupClosedOn hDL).2 h.dirSupClosedOn
 
+theorem IsOpen.Iio_of_isLowerSet (h : IsLowerSet D) (a : X) : IsOpen (Iio a) :=
+  isOpen_iff_dirSupInaccOn h |>.mpr <| .Iio a
+
+theorem IsOpen.Iic_of_isLowerSet (h : IsLowerSet D) (a : X) : IsOpen (Iic a) :=
+  isOpen_iff_dirSupInaccOn h |>.mpr <| .Iic a
+
+theorem IsOpen.Ioi_of_isLowerSet {X : Type*} [LinearOrder X] [TopologicalSpace X] {D : Set (Set X)}
+    [IsScottHausdorff X D] (h : IsLowerSet D) (a : X) : IsOpen (Ioi a) :=
+  isOpen_iff_dirSupInaccOn h |>.mpr <| .Ioi a
+
+theorem IsOpen.Ioo_of_isLowerSet {X : Type*} [LinearOrder X] [TopologicalSpace X] {D : Set (Set X)}
+    [IsScottHausdorff X D] (h : IsLowerSet D) (a b : X) : IsOpen (Ioo a b) :=
+  isOpen_iff_dirSupInaccOn h |>.mpr <| .Ioo a b
+
+theorem IsOpen.Ioc_of_isLowerSet {X : Type*} [LinearOrder X] [TopologicalSpace X] {D : Set (Set X)}
+    [IsScottHausdorff X D] (h : IsLowerSet D) (a b : X) : IsOpen (Ioc a b) :=
+  isOpen_iff_dirSupInaccOn h |>.mpr <| .Ioc a b
+
+theorem IsClosed.Iic_of_isLowerSet (h : IsLowerSet D) (a : X) : IsClosed (Iic a) :=
+  isClosed_iff_dirSupClosedOn h |>.mpr <| .Iic a
+
+theorem IsClosed.Ici_of_isLowerSet (h : IsLowerSet D) (a : X) : IsClosed (Ici a) :=
+  isClosed_iff_dirSupClosedOn h |>.mpr <| .Ici a
+
+theorem IsClosed.Ioi_of_isLowerSet (h : IsLowerSet D) (a : X) : IsClosed (Ioi a) :=
+  isClosed_iff_dirSupClosedOn h |>.mpr <| .Ioi a
+
+theorem IsClosed.Ioc_of_isLowerSet (h : IsLowerSet D) (a b : X) : IsClosed (Ioc a b) :=
+  isClosed_iff_dirSupClosedOn h |>.mpr <| .Ioc a b
+
+theorem IsClosed.Icc_of_isLowerSet (h : IsLowerSet D) (a b : X) : IsClosed (Icc a b) :=
+  isClosed_iff_dirSupClosedOn h |>.mpr <| .Icc a b
+
+theorem ClosedIicTopology.of_isLowerSet (h : IsLowerSet D) : ClosedIicTopology X where
+  isClosed_Iic := IsClosed.Iic_of_isLowerSet h
+
+theorem ClosedIciTopology.of_isLowerSet (h : IsLowerSet D) : ClosedIciTopology X where
+  isClosed_Ici := IsClosed.Ici_of_isLowerSet h
+
+theorem IsClopen.Iic_of_isLowerSet (h : IsLowerSet D) (a : X) : IsClopen (Iic a) :=
+  ⟨IsClosed.Iic_of_isLowerSet h a, IsOpen.Iic_of_isLowerSet h a⟩
+
+theorem IsClopen.Ioi_of_isLowerSet {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    {D : Set (Set X)} [IsScottHausdorff X D] (h : IsLowerSet D) (a : X) : IsClopen (Ioi a) :=
+  ⟨IsClosed.Ioi_of_isLowerSet h a, IsOpen.Ioi_of_isLowerSet h a⟩
+
+theorem IsClopen.Ioc_of_isLowerSet {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    {D : Set (Set X)} [IsScottHausdorff X D] (h : IsLowerSet D) (a b : X) : IsClopen (Ioc a b) :=
+  ⟨IsClosed.Ioc_of_isLowerSet h a b, IsOpen.Ioc_of_isLowerSet h a b⟩
+
 end General
 
 section univ
@@ -169,6 +219,39 @@ theorem dirSupInacc_interior : DirSupInacc (interior s) := by
 theorem dirSupClosed_closure : DirSupClosed (closure s) := by
   rw [← isClosed_iff_dirSupClosed]
   exact isClosed_closure
+
+protected theorem IsOpen.Iio (a : X) : IsOpen (Iio a) :=
+  isOpen_iff_dirSupInacc.mpr <| .Iio a
+
+protected theorem IsOpen.Iic (a : X) : IsOpen (Iic a) :=
+  isOpen_iff_dirSupInacc.mpr <| .Iic a
+
+protected theorem IsOpen.Ioc {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    [IsScottHausdorff X univ] (a b : X) : IsOpen (Ioc a b) :=
+  isOpen_iff_dirSupInacc.mpr <| .Ioc a b
+
+protected theorem IsClosed.Ioi (a : X) : IsClosed (Ioi a) :=
+  isClosed_iff_dirSupClosed.mpr <| .Ioi a
+
+protected theorem IsClosed.Ioc (a b : X) : IsClosed (Ioc a b) :=
+  isClosed_iff_dirSupClosed.mpr <| .Ioc a b
+
+instance : ClosedIicTopology X where
+  isClosed_Iic a := isClosed_iff_dirSupClosed.mpr <| .Iic a
+
+instance : ClosedIciTopology X where
+  isClosed_Ici a := isClosed_iff_dirSupClosed.mpr <| .Ici a
+
+protected theorem IsClopen.Iic (a : X) : IsClopen (Iic a) :=
+  ⟨isClosed_Iic, IsOpen.Iic a⟩
+
+protected theorem IsClopen.Ioi {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    [IsScottHausdorff X univ] (a : X) : IsClopen (Ioi a) :=
+  ⟨IsClosed.Ioi a, isOpen_Ioi⟩
+
+protected theorem IsClopen.Ioc {X : Type*} [LinearOrder X] [TopologicalSpace X]
+    [IsScottHausdorff X univ] (a b : X) : IsClopen (Ioc a b) :=
+  ⟨IsClosed.Ioc a b, IsOpen.Ioc a b⟩
 
 /-- This theorem can fail in partial orders if the assumption that `d` is directed is added. -/
 theorem closure_subset_setOfPred_isLUB (s : Set X) :
