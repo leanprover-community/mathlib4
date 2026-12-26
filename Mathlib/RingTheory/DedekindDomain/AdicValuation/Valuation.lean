@@ -751,7 +751,7 @@ theorem unitValuation_map_algebraMap (x : Rˣ) :
 /-- The multiplicative `v`-adic valuation on `Kˣ` modulo `n`-th powers. -/
 def unitValuationMod (n : ℕ) : Units.ModPow K n →* Multiplicative (ZMod n) :=
   QuotientGroup.lift _ ((Int.castAddHom (ZMod n)).toMultiplicative.comp v.unitValuation) <| by
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     simp
 
 @[deprecated (since := "2026-12-23")] alias valuationOfNeZeroMod := unitValuationMod

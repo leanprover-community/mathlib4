@@ -90,7 +90,7 @@ lemma UpperScottContinuousOn.id : UpperScottContinuousOn D (id : α → α) := b
 
 @[to_dual (attr := fun_prop, to_fun (attr := simp))]
 lemma UpperScottContinuousOn.const (x : β) : UpperScottContinuousOn D (Function.const α x) := by
-  rintro s _ ⟨a⟩ _ _ _
+  rintro s - ⟨a⟩ - - -
   simp [IsLUB, IsLeast, upperBounds, lowerBounds]; grind
 
 @[deprecated (since := "2026-11-08")] alias ScottContinuousOn.const := UpperScottContinuousOn.const
