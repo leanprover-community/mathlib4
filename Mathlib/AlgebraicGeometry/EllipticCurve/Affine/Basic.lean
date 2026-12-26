@@ -14,7 +14,7 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 Let `W` be a Weierstrass curve over a commutative ring `R` with coefficients `aᵢ`. An _affine point_
 on `W` is a tuple `(x, y)` of elements in `R` satisfying the _Weierstrass equation_ `W(X, Y) = 0` in
 _affine coordinates_, where `W(X, Y) := Y² + a₁XY + a₃Y - (X³ + a₂X² + a₄X + a₆)`. It is
-_nonsingular_ if its partial derivatives `W_X(x, y)` and `W_Y(x, y)` do not vanish simultaneously.
+_nonsingular_ if its partial derivatives `W_X(x, y)` and `W_Y(x, y)` generate the unit ideal `R`.
 
 This file defines polynomials associated to Weierstrass equations and the nonsingular condition in
 affine coordinates. The group law on the actual type of nonsingular points in affine coordinates
@@ -61,9 +61,7 @@ local macro "map_simp" : tactic =>
     Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_div, coe_mapRingHom,
     WeierstrassCurve.map])
 
-universe r s u v
-
-variable {R : Type r}
+variable {R S A F B : Type*}
 
 namespace WeierstrassCurve
 
@@ -71,17 +69,20 @@ namespace WeierstrassCurve
 
 variable (R) in
 /-- An abbreviation for a Weierstrass curve in affine coordinates. -/
-abbrev Affine : Type r :=
+abbrev Affine :=
   WeierstrassCurve R
 
 /-- The conversion from a Weierstrass curve to affine coordinates. -/
 abbrev toAffine (W : WeierstrassCurve R) : Affine R :=
   W
 
-variable [CommRing R] {W : Affine R}
-  {S : Type s} [CommRing S] {A : Type u} [CommRing A] {B : Type v} [CommRing B]
+variable [CommRing R] [CommRing S] [CommRing A] [CommRing B] [Field F]
 
 namespace Affine
+
+section CommRing
+
+variable {W : Affine R}
 
 /-! ## Weierstrass equations in affine coordinates -/
 
@@ -207,52 +208,43 @@ variable (W) in
 /--
 The proposition that an affine point `(x, y)` on a Weierstrass curve `W` is nonsingular.
 
-In other words, either `W_X(x, y) ≠ 0` or `W_Y(x, y) ≠ 0`.
+In other words, `W_X(x, y)` and `W_Y(x, y)` generate the unit ideal `R`.
 
-Note that this definition is only mathematically accurate for fields.
+Note that this definition is only mathematically accurate for certain rings `R` whose Picard group
+has trivial 12-torsion, such as a field or a PID.
 -/
--- TODO: generalise this definition to be mathematically accurate for a larger class of rings.
 def Nonsingular (x y : R) : Prop :=
-  W.Equation x y ∧ (W.polynomialX.evalEval x y ≠ 0 ∨ W.polynomialY.evalEval x y ≠ 0)
-
-lemma nonsingular_iff' (x y : R) : W.Nonsingular x y ↔ W.Equation x y ∧
-    (W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) ≠ 0 ∨ 2 * y + W.a₁ * x + W.a₃ ≠ 0) := by
-  rw [Nonsingular, equation_iff', evalEval_polynomialX, evalEval_polynomialY]
+  W.Equation x y ∧ IsCoprime (W.polynomialX.evalEval x y) (W.polynomialY.evalEval x y)
 
 lemma nonsingular_iff (x y : R) : W.Nonsingular x y ↔ W.Equation x y ∧
-    (W.a₁ * y ≠ 3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ ∨ y ≠ -y - W.a₁ * x - W.a₃) := by
-  rw [nonsingular_iff', sub_ne_zero, ← sub_ne_zero (a := y)]
-  congr! 3
-  ring1
+    IsCoprime (W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄)) (2 * y + W.a₁ * x + W.a₃) := by
+  rw [Nonsingular, evalEval_polynomialX, evalEval_polynomialY]
+
+@[deprecated (since := "2026-12-17")] alias nonsingular_iff' := nonsingular_iff
 
 @[simp]
-lemma nonsingular_zero : W.Nonsingular 0 0 ↔ W.a₆ = 0 ∧ (W.a₃ ≠ 0 ∨ W.a₄ ≠ 0) := by
-  rw [Nonsingular, equation_zero, evalEval_polynomialX_zero, neg_ne_zero, evalEval_polynomialY_zero,
-    or_comm]
+lemma nonsingular_zero : W.Nonsingular 0 0 ↔ W.a₆ = 0 ∧ IsCoprime W.a₃ W.a₄ := by
+  simp [Nonsingular, isCoprime_comm, IsCoprime.neg_right_iff]
 
 lemma nonsingular_iff_variableChange (x y : R) :
     W.Nonsingular x y ↔ (VariableChange.mk 1 x 0 y • W).toAffine.Nonsingular 0 0 := by
-  rw [nonsingular_iff', equation_iff_variableChange, equation_zero, ← neg_ne_zero, or_comm,
-    nonsingular_zero, variableChange_a₃, variableChange_a₄, inv_one, Units.val_one]
-  simp only [variableChange_def]
-  congr! 3 <;> ring1
+  rw [nonsingular_iff, equation_iff_variableChange, nonsingular_iff]
+  congr! 2 <;> simp [variableChange_def] <;> ring1
 
-private lemma equation_zero_iff_nonsingular_zero_of_Δ_ne_zero (hΔ : W.Δ ≠ 0) :
+private lemma equation_zero_iff_nonsingular_zero_of_isUnit_Δ (hΔ : IsUnit W.Δ) :
     W.Equation 0 0 ↔ W.Nonsingular 0 0 := by
-  simp only [equation_zero, nonsingular_zero, iff_self_and]
-  contrapose! hΔ
-  simp only [b₂, b₄, b₆, b₈, Δ, hΔ]
-  ring1
+  rw [equation_zero, nonsingular_zero, iff_self_and]
+  exact fun h ↦ ⟨↑hΔ.unit⁻¹ * W.a₃ * (W.b₄ * (W.b₂ + 8 * W.a₂) - W.a₂ * W.c₄ - 27 * W.b₆),
+    ↑hΔ.unit⁻¹ * (W.b₄ - W.a₄) * (W.c₄ - 8 * W.b₄),
+    by linear_combination (norm := (simp only [b₂, b₄, b₆, b₈, c₄, Δ, h]; ring1)) hΔ.val_inv_mul⟩
 
-lemma equation_iff_nonsingular_of_Δ_ne_zero {x y : R} (hΔ : W.Δ ≠ 0) :
+lemma equation_iff_nonsingular_of_isUnit_Δ {x y : R} (hΔ : IsUnit W.Δ) :
     W.Equation x y ↔ W.Nonsingular x y := by
   rw [equation_iff_variableChange, nonsingular_iff_variableChange,
-    equation_zero_iff_nonsingular_zero_of_Δ_ne_zero <| by
-      rwa [variableChange_Δ, inv_one, Units.val_one, one_pow, one_mul]]
+    equation_zero_iff_nonsingular_zero_of_isUnit_Δ <| by simpa [variableChange_Δ]]
 
-lemma equation_iff_nonsingular [Nontrivial R] [W.IsElliptic] {x y : R} :
-    W.Equation x y ↔ W.Nonsingular x y :=
-  W.equation_iff_nonsingular_of_Δ_ne_zero <| W.coe_Δ' ▸ W.Δ'.ne_zero
+lemma equation_iff_nonsingular [W.IsElliptic] {x y : R} : W.Equation x y ↔ W.Nonsingular x y :=
+  equation_iff_nonsingular_of_isUnit_Δ W.isUnit_Δ
 
 /-! ### Maps and base changes -/
 
@@ -268,8 +260,8 @@ variable (S) in
 abbrev baseChange [Algebra R S] : Affine S :=
   WeierstrassCurve.baseChange W S
 
-/-- The notation `\textf` for `WeierstrassCurve.Affine.baseChange W S`. -/
-scoped notation:max W:max "⁄" S:max => baseChange W S
+/-- The notation `\textf` for `WeierstrassCurve.Affine.baseChange S W`. -/
+scoped notation:max W:max "⁄" S:max => baseChange S W
 
 lemma map_polynomial : (W.map f).polynomial = W.polynomial.map (mapRingHom f) := by
   simp only [polynomial]
@@ -292,11 +284,10 @@ lemma map_polynomialY : (W.map f).polynomialY = W.polynomialY.map (mapRingHom f)
   simp only [polynomialY]
   map_simp
 
-variable {f} in
-lemma map_nonsingular (hf : Function.Injective f) (x y : R) :
-    (W.map f).Nonsingular (f x) (f y) ↔ W.Nonsingular x y := by
-  simp only [Nonsingular, evalEval, W.map_equation hf, map_polynomialX, map_polynomialY,
-    map_mapRingHom_evalEval, map_ne_zero_iff f hf]
+variable {W} in
+lemma Nonsingular.map {x y : R} (h : W.Nonsingular x y) : (W.map f).Nonsingular (f x) (f y) := by
+  simp only [Nonsingular, map_polynomialX, map_polynomialY, map_mapRingHom_evalEval]
+  exact ⟨h.left.map f, h.right.map f⟩
 
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
   [IsScalarTower R S B] (f : A →ₐ[S] B)
@@ -309,13 +300,13 @@ lemma baseChange_polynomial : (W⁄B).polynomial = (W⁄A).polynomial.map (mapRi
 
 variable {W} in
 lemma Equation.baseChange {x y : A} (h : (W⁄A).Equation x y) : (W⁄B).Equation (f x) (f y) := by
-  convert Equation.map f.toRingHom h using 1
+  convert h.map f.toRingHom
   rw [map_baseChange]
 
 variable {f} in
 lemma baseChange_equation (hf : Function.Injective f) (x y : A) :
     (W⁄B).Equation (f x) (f y) ↔ (W⁄A).Equation x y := by
-  rw [← map_equation _ hf, map_baseChange, AlgHom.coe_toRingHom]
+  rw [← AlgHom.coe_toRingHom, ← map_equation _ hf, map_baseChange]
 
 lemma baseChange_polynomialX :
     (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f) := by
@@ -325,10 +316,42 @@ lemma baseChange_polynomialY :
     (W⁄B).polynomialY = (W⁄A).polynomialY.map (mapRingHom f) := by
   rw [← map_polynomialY, map_baseChange]
 
-variable {f} in
-lemma baseChange_nonsingular (hf : Function.Injective f) (x y : A) :
-    (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄A).Nonsingular x y := by
-  rw [← map_nonsingular _ hf, map_baseChange, AlgHom.coe_toRingHom]
+variable {W} in
+lemma Nonsingular.baseChange {x y : A} (h : (W⁄A).Nonsingular x y) :
+    (W⁄B).Nonsingular (f x) (f y) := by
+  convert h.map f.toRingHom
+  rw [map_baseChange]
+
+end CommRing
+
+section Field
+
+/-! ## Weierstrass curves over fields -/
+
+variable {W : Affine F}
+
+lemma nonsingular_iff_of_field (x y : F) : W.Nonsingular x y ↔ W.Equation x y ∧
+    (W.a₁ * y - (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) ≠ 0 ∨ 2 * y + W.a₁ * x + W.a₃ ≠ 0) := by
+  rw [nonsingular_iff, Semifield.isCoprime_iff]
+
+@[deprecated equation_iff_nonsingular_of_isUnit_Δ +typeChanged (since := "2026-12-08")]
+lemma equation_iff_nonsingular_of_Δ_ne_zero {x y : F} (hΔ : W.Δ ≠ 0) :
+    W.Equation x y ↔ W.Nonsingular x y :=
+  equation_iff_nonsingular_of_isUnit_Δ hΔ.isUnit
+
+variable (W) in
+lemma map_nonsingular {f : F →+* S} (hf : Function.Injective f) (x y : F) :
+    (W.map f).Nonsingular (f x) (f y) ↔ W.Nonsingular x y := by
+  simp [Nonsingular, W.map_equation hf, map_polynomialX, map_polynomialY, map_mapRingHom_evalEval,
+    hf.nontrivial]
+
+lemma baseChange_nonsingular [Algebra R S] [Algebra R F] [Algebra S F] [IsScalarTower R S F]
+    [Algebra R B] [Algebra S B] [IsScalarTower R S B] (W : Affine R) {f : F →ₐ[S] B}
+    (hf : Function.Injective f) (x y : F) :
+    (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄F).Nonsingular x y := by
+  rw [← AlgHom.coe_toRingHom, ← map_nonsingular _ hf, map_baseChange]
+
+end Field
 
 end Affine
 
