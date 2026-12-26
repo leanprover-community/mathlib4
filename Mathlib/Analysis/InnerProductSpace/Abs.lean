@@ -193,7 +193,8 @@ theorem abs_linearIsometry_comp (U : F →ₗᵢ[ℂ] G) (T : E →L[ℂ] F) :
 
 theorem abs_comp_linearIsometryEquiv (T : E →L[ℂ] F) (U : G ≃ₗᵢ[ℂ] E) :
     (T ∘L (U : G →L[ℂ] E)).abs = U.symm.conjStarAlgEquiv T.abs := by
-  rw [T.abs_def, CFC.map_sqrt .., U.symm_conjStarAlgEquiv_adjoint_comp, ContinuousLinearMap.abs_def]
+  rw [T.abs_def, CFC.map_sqrt .., U.symm.conjStarAlgEquiv_comp', ContinuousLinearMap.abs_def]
+  simp [adjoint_comp, -LinearIsometryEquiv.toContinuousLinearEquiv_symm]
 
 theorem abs_conjStarAlgEquiv (T : E →L[ℂ] E) (U : E ≃ₗᵢ[ℂ] G) :
     (U.conjStarAlgEquiv T).abs = U.conjStarAlgEquiv T.abs :=

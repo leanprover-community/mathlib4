@@ -139,7 +139,8 @@ variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCom
   [Module R N] (e : M ≃ₗ[R] N) (f : Module.End R M)
 
 @[simp]
-theorem range_linearEquivConj : LinearMap.range (e.conj f) = (LinearMap.range f).map (e : M →ₗ[R] N) := by
+theorem range_linearEquivConj :
+    LinearMap.range (e.conj f) = (LinearMap.range f).map (e : M →ₗ[R] N) := by
   rw [conj_apply, LinearMap.range_comp_of_range_eq_top _ e.symm.range, LinearMap.range_comp]
 
 @[simp]

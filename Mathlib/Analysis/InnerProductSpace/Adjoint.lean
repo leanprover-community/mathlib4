@@ -932,14 +932,9 @@ theorem conjStarAlgEquiv_trans {G : Type*} [NormedAddCommGroup G] [InnerProductS
     [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (f : K ≃ₗᵢ[𝕜] G) :
     (e.trans f).conjStarAlgEquiv = e.conjStarAlgEquiv.trans f.conjStarAlgEquiv := rfl
 
-lemma symm_conjStarAlgEquiv_adjoint_comp {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
-    [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T S : K →L[𝕜] G) :
-    e.symm.conjStarAlgEquiv (T.adjoint ∘L S) = (T ∘L e).adjoint ∘L S ∘L e := by
-  simp [adjoint_comp, conjStarAlgEquiv_apply, comp_assoc]
-
-lemma conjStarAlgEquiv_comp_adjoint {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
-    [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T S : G →L[𝕜] H) :
-    e.conjStarAlgEquiv (T ∘L S.adjoint) = (e ∘L T) ∘L (e ∘L S).adjoint := by
+lemma conjStarAlgEquiv_comp' {G : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G]
+    [CompleteSpace G] (e : H ≃ₗᵢ[𝕜] K) (T : G →L[𝕜] H) (S : H →L[𝕜] G) :
+    e.conjStarAlgEquiv (T ∘L S) = (e ∘L T) ∘L (e ∘L S.adjoint).adjoint := by
   simp [adjoint_comp, conjStarAlgEquiv_apply, comp_assoc]
 
 lemma adjoint_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
@@ -979,11 +974,7 @@ theorem conjStarAlgEquiv_ext_iff (f g : H ≃ₗᵢ[𝕜] K) :
 @[simp]
 theorem norm_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
     ‖e.conjStarAlgEquiv x‖ = ‖x‖ := by
-  refine le_antisymm
-    (opNorm_le_bound _ (norm_nonneg _) fun y ↦ ?_)
-    (opNorm_le_bound _ (norm_nonneg _) fun y ↦ ?_)
-  · simpa using x.le_opNorm (e.symm y)
-  · simpa using (e.conjStarAlgEquiv x).le_opNorm (e y)
+  simp [conjStarAlgEquiv_apply, -toContinuousLinearEquiv_symm]
 
 theorem isometry_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : Isometry e.conjStarAlgEquiv :=
   AddMonoidHomClass.isometry_of_norm _ (norm_conjStarAlgEquiv_apply e)
