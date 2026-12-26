@@ -12,12 +12,10 @@ import Mathlib.Order.Lattice
 /-!
 # Intervals in ℕ
 
-This file defines intervals of naturals. `List.Ico m n` is the list of integers greater than `m`
-and strictly less than `n`.
+This file defines the intervals `List.Ico`, `List.Ioo` and `List.Icc` of natural numbers.
 
 ## TODO
 
-* Define `Ioo` and `Icc`, state basic lemmas about them.
 * Also do the versions for integers?
 * One could generalise even further, defining 'locally finite partial orders', for which
   `Set.Ico a b` is `[Finite]`, and 'locally finite total orders', for which there is a list model.
@@ -198,5 +196,66 @@ theorem trichotomy (n a b : ℕ) : n < a ∨ b ≤ n ∨ n ∈ Ico a b := by
   grind [mem]
 
 end Ico
+
+/-- `Ioo n m` is the list of natural numbers `n < x < m`. -/
+def Ioo (n m : ℕ) : List ℕ :=
+  range' (n + 1) (m - (n + 1))
+
+@[simp]
+theorem Ioo_self {a : ℕ} : Ioo a a = [] := by
+  rw [Ioo]
+  simp
+
+@[simp]
+protected theorem length_Ioo (n m : ℕ) : (Ioo n m).length = m - n - 1 := by
+  rw [Ioo]
+  simp
+  rfl
+
+@[simp]
+theorem mem_Ioo {n m x : ℕ} : x ∈ Ioo n m ↔ n < x ∧ x < m := by
+  rw [Ioo]
+  simp only [mem_range'_1]
+  lia
+
+@[simp]
+theorem toList_roo_eq_Ioo (n m : ℕ) : (n<...<m).toList = Ioo n m := by
+  rw [Ioo, Nat.toList_roo_eq_toList_rco]
+  by_cases h : n + 1 ≤ m
+  case pos =>
+    rw [List.range'_eq_toList_rco, Nat.add_sub_cancel' h]
+  case neg =>
+    have hm : m ≤ n + 1 := by lia
+    simp [Nat.toList_rco_eq_nil hm, Nat.sub_eq_zero_of_le hm]
+
+/-- `Icc n m` is the list of natural numbers `n ≤ x ≤ m`. -/
+def Icc (n m : ℕ) : List ℕ :=
+  range' n (m + 1 - n)
+
+@[simp]
+theorem Icc_self {a : ℕ} : Icc a a = [a] := by
+  rw [Icc]
+  simp
+
+@[simp]
+protected theorem length_Icc (n m : ℕ) : (Icc n m).length = m + 1 - n := by
+  rw [Icc]
+  simp
+
+@[simp]
+theorem mem_Icc {n m x : ℕ} : x ∈ Icc n m ↔ n ≤ x ∧ x ≤ m := by
+  rw [Icc]
+  simp only [mem_range'_1, and_congr_right_iff]
+  lia
+
+@[simp]
+theorem toList_rcc_eq_Icc (n m : ℕ) : (n...=m).toList = Icc n m := by
+  rw [Icc, Nat.toList_rcc_eq_toList_rco]
+  by_cases h : n ≤ m + 1
+  case pos =>
+    rw [List.range'_eq_toList_rco, Nat.add_sub_cancel' h]
+  case neg =>
+    have hm : m + 1 ≤ n := by lia
+    simp [Nat.toList_rco_eq_nil hm, Nat.sub_eq_zero_of_le hm]
 
 end List
