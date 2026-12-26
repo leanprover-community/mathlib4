@@ -363,7 +363,7 @@ theorem isPretransitive_of_isCycle_mem {g : Perm α}
   exact ⟨g' ^ i, hi.symm⟩
 
 set_option backward.isDefEq.respectTransparency false in
-omit [Fintype α] in variable [Finite α] in
+omit [Fintype α] [DecidableEq α] in variable [Finite α] in
 /-- A primitive subgroup of `Equiv.Perm α` that contains a swap
 is the full permutation group (Jordan). -/
 theorem subgroup_eq_top_of_isPreprimitive_of_isSwap_mem

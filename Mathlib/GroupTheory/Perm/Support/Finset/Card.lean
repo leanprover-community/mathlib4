@@ -101,7 +101,7 @@ theorem card_supportFinset_eq_two {f : Perm α} : #f.supportFinset = 2 ↔ IsSwa
   · obtain ⟨x, t, hmem, hins, ht⟩ := card_eq_succ.1 h
     obtain ⟨y, rfl⟩ := card_eq_one.1 ht
     rw [mem_singleton] at hmem
-    refine ⟨x, y, hmem, ?_⟩
+    refine isSwap_iff_exists_ne_eq_swap.2 ⟨x, y, hmem, ?_⟩
     ext a
     have key : ∀ b, f b ≠ b ↔ _ := fun b => by
       rw [← mem_supportFinset_iff, ← hins, mem_insert, mem_singleton]
@@ -112,7 +112,7 @@ theorem card_supportFinset_eq_two {f : Perm α} : #f.supportFinset = 2 ↔ IsSwa
       obtain rfl | rfl := (key a).mp ha
       · rw [Or.resolve_left ha' ha, swap_apply_left]
       · rw [Or.resolve_right ha' ha, swap_apply_right]
-  · obtain ⟨x, y, hxy, rfl⟩ := h
+  · obtain ⟨x, y, hxy, rfl⟩ := isSwap_iff_exists_ne_eq_swap.1 h
     exact card_supportFinset_swap hxy
 
 @[deprecated (since := "2026-11-16")] alias card_support_eq_two := card_supportFinset_eq_two

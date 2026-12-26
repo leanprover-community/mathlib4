@@ -51,7 +51,7 @@ the roots in `S` must be the identity permutation or a transposition.
 Such polynomials are called _Morse functions_ in Section 4.4 of
 {cite "serre-galois"}[Serre 2008]. -/
 theorem Splits.toPermHom_apply_eq_one_or_isSwap_of_ncard_le_of_mem_inertia
-    [DecidableEq (f.rootSet S)] (hf : (f.map (algebraMap R S)).Splits)
+    (hf : (f.map (algebraMap R S)).Splits)
     (p : Ideal S) [p.IsPrime] (hp : (f.rootSet S).ncard ≤ (f.rootSet (S ⧸ p)).ncard + 1)
     (g : G) (hg : g ∈ p.inertia G) :
     MulAction.toPermHom G (f.rootSet S) g = 1 ∨ (MulAction.toPermHom G (f.rootSet S) g).IsSwap := by
@@ -66,7 +66,7 @@ theorem Splits.toPermHom_apply_eq_one_or_isSwap_of_ncard_le_of_mem_inertia
   have hπ (x : S) : π (g • x) = π x := (Ideal.Quotient.mk_eq_mk_iff_sub_mem (g • x) x).mpr (hg x)
   rw [or_iff_not_imp_left, Equiv.ext_iff, not_forall]
   rintro ⟨x, hx : g • x ≠ x⟩
-  refine ⟨g • x, x, hx, ?_⟩
+  refine Equiv.Perm.isSwap_iff_exists_ne_eq_swap.2 ⟨g • x, x, hx, ?_⟩
   ext z
   simp only [Equiv.swap_apply_def, MulAction.toPermHom_apply, MulAction.toPerm_apply]
   split_ifs with hz hz'
