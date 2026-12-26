@@ -34,7 +34,7 @@ protected theorem TendstoUniformlyOn.eventually_norm_sub_lt {ι X E : Type*} [To
     (hs : IsCompact s) (hf₀ : ∀ x ∈ s, f x ≠ 0) :
     ∀ᶠ i in l, ∀ x ∈ s, ‖F i x - f x‖ < ‖f x‖ := by
   obtain ⟨a, ha₀, ha⟩ : ∃ a, 0 < a ∧ ∀ b ∈ s, a ≤ ‖f b‖ :=
-    hs.exists_forall_le' (hF.continuousOn hFc).norm <| by simpa
+    hs.exists_forall_le (hF.continuousOn hFc).norm <| by simpa
   refine Metric.tendstoUniformlyOn_iff.mp hF a ha₀ |>.mono fun i hi z hz ↦ ?_
   rw [← dist_eq_norm']
   exact (hi z hz).trans_le (ha z hz)
