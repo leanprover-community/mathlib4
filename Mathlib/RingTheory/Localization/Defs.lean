@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.MonoidLocalization.MonoidWithZero
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localizations of commutative rings
 
@@ -676,9 +673,9 @@ noncomputable def ringEquivOfRingEquiv (h : R ≃+* P) (H : M.map h.toMonoidHom 
     congr
     ext
     apply h.symm_apply_apply
-  { map Q (h : R →+* P) (M.le_comap_of_map_le (le_of_eq H)) with
-    toFun := map Q (h : R →+* P) (M.le_comap_of_map_le (le_of_eq H))
-    invFun := map S (h.symm : P →+* R) (T.le_comap_of_map_le (le_of_eq H'))
+  { map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H)) with
+    toFun := map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H))
+    invFun := map S h.symm.toRingHom (T.le_comap_of_map_le (le_of_eq H'))
     left_inv := fun x => by
       rw [map_map, map_unique _ (RingHom.id _), RingHom.id_apply]
       simp
@@ -689,8 +686,8 @@ noncomputable def ringEquivOfRingEquiv (h : R ≃+* P) (H : M.map h.toMonoidHom 
 end
 
 theorem ringEquivOfRingEquiv_eq_map {j : R ≃+* P} (H : M.map j.toMonoidHom = T) :
-    (ringEquivOfRingEquiv S Q j H : S →+* Q) =
-      map Q (j : R →+* P) (M.le_comap_of_map_le (le_of_eq H)) :=
+    (ringEquivOfRingEquiv S Q j H).toRingHom =
+      map Q j.toRingHom (M.le_comap_of_map_le (le_of_eq H)) :=
   rfl
 
 theorem ringEquivOfRingEquiv_eq {j : R ≃+* P} (H : M.map j.toMonoidHom = T) (x) :
@@ -738,7 +735,7 @@ theorem isLocalization_of_base_ringEquiv [IsLocalization M S] (h : R ≃+* P) :
     IsLocalization (M.map h) S := by
   let : Algebra P S := ((algebraMap R S).comp h.symm.toRingHom).toAlgebra
   constructor; constructor
-  · rintro ⟨_, ⟨y, hy, rfl⟩⟩
+  · rintro ⟨-, ⟨y, hy, rfl⟩⟩
     convert IsLocalization.map_units S ⟨y, hy⟩
     dsimp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
     exact congr_arg _ (h.symm_apply_apply _)

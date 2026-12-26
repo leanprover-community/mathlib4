@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Monovary
 public import Mathlib.Analysis.Convex.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Product of convex functions
 

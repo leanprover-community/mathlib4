@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparing sums and integrals
 
@@ -102,7 +99,7 @@ theorem AntitoneOn.integral_le_sum_of_integrableOn (hf : AntitoneOn f (Ico x₀ 
     rw [Finset.mem_range, ← Nat.add_one_le_iff] at hi
     have := hii _ hi
     rify at hi this ⊢
-    refine integral_mono_on_of_le_Ioo (by simp) this (by simp) fun _ _ ↦ by apply hf <;> grind
+    exact integral_mono_on_of_le_Ioo (by simp) this (by simp) fun _ _ ↦ by apply hf <;> grind
   _ = _ := by simp
 
 theorem AntitoneOn.integral_le_sum (hf : AntitoneOn f (Icc x₀ (x₀ + a))) :

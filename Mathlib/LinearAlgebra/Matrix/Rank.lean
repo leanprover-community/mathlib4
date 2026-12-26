@@ -15,10 +15,6 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.RingTheory.SimpleModule.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Rank of matrices
@@ -76,7 +72,7 @@ lemma cRank_toNat_eq_finrank (A : Matrix m n R) :
 lemma lift_cRank_submatrix_le (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) :
     lift.{um} (A.submatrix r c).cRank ≤ lift.{um₀} A.cRank := by
   have h : ((A.submatrix r id).submatrix id c).cRank ≤ (A.submatrix r id).cRank :=
-    Submodule.rank_mono <| span_mono <| by rintro _ ⟨x, rfl⟩; exact ⟨c x, rfl⟩
+    Submodule.rank_mono <| span_mono <| by rintro - ⟨x, rfl⟩; exact ⟨c x, rfl⟩
   refine (Cardinal.lift_monotone h).trans ?_
   let f : (m → R) →ₗ[R] (m₀ → R) := LinearMap.funLeft R R r
   have h_eq : Submodule.map f (span R (range A.col)) = span R (range (A.submatrix r id).col) := by
@@ -318,27 +314,20 @@ lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain 
   have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
   rank_mul_eq_right_of_det_ne_zero A B hdet
 
-/-- Taking a subset of the rows and columns reduces the rank. -/
-theorem rank_submatrix_le [CommSemiring R] [StrongRankCondition R] [Finite n] [Finite n₀]
-    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank := by
-  have := Module.Finite.span_of_finite R (Set.finite_range (A.submatrix r id).col)
-  have := Fintype.ofFinite n
-  calc
-    _ = (((A.submatrix r id)ᵀᵀ.submatrix id c)ᵀᵀ).rank := by simp
-    _ ≤ finrank R (span R (range (A.submatrix r id).col)) := by
-      have := Fintype.ofFinite n₀
-      rw [← finrank_range_mulVecLin, Matrix.mulVecLin_transpose, Matrix.transpose_submatrix,
-        transpose_transpose, range_vecMulLinear, ← Matrix.transpose_submatrix, row_transpose]
-      exact Submodule.finrank_mono (Submodule.span_mono (fun v ⟨j, hj⟩ => ⟨c j, hj⟩))
-    _ = (A.submatrix r id)ᵀᵀ.rank := by
-      rw [← finrank_range_mulVecLin, Matrix.mulVecLin_transpose, range_vecMulLinear]
-      rfl
-    _ = (A.submatrix r (Equiv.refl n)).rank := by simp
-  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_submatrix,
-    LinearMap.range_comp, LinearMap.range_comp,
-    show LinearMap.funLeft R R (Equiv.refl n).symm = LinearEquiv.funCongrLeft R R
-      (Equiv.refl n).symm from rfl, LinearEquiv.range, Submodule.map_top]
-  exact Submodule.finrank_map_le _ _
+theorem rank_submatrix_le [Semiring R]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) (h : A.eRank ≠ ⊤) :
+    (A.submatrix r c).rank ≤ A.rank := by
+  simpa using ENat.toNat_le_toNat (A.eRank_submatrix_le r c) h
+
+theorem rank_submatrix_le_of_finite_width [Semiring R] [StrongRankCondition R] [Finite n]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_width
+
+theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] [Finite m]
+    (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
+  rank_submatrix_le A r c <|
+    ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)

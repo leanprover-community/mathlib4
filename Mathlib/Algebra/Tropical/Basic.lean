@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tropical algebraic structures
 

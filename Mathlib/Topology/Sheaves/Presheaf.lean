@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 public import Mathlib.Topology.Category.TopCat.Opens
 public import Mathlib.Topology.Sheaves.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presheaves on a topological space
 
@@ -206,8 +203,10 @@ def pushforwardEq {X Y : TopCat.{w}} {f g : X ⟶ Y} (h : f = g) (ℱ : X.Preshe
     f _* ℱ ≅ g _* ℱ :=
   isoWhiskerRight (NatIso.op (Opens.mapIso f g h).symm) ℱ
 
-theorem pushforward_eq' {X Y : TopCat.{w}} {f g : X ⟶ Y} (h : f = g) (ℱ : X.Presheaf C) :
+theorem pushforward_eq {X Y : TopCat.{w}} {f g : X ⟶ Y} (h : f = g) (ℱ : X.Presheaf C) :
     f _* ℱ = g _* ℱ := by rw [h]
+
+@[deprecated (since := "2026-11-23")] alias pushforward_eq' := TopCat.Presheaf.pushforward_eq
 
 @[simp]
 theorem pushforwardEq_hom_app {X Y : TopCat.{w}} {f g : X ⟶ Y}

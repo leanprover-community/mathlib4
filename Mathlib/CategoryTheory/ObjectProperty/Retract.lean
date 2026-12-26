@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.Small
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Properties of objects which are stable under retracts
 
 Given a category `C` and `P : ObjectProperty C` (i.e. `P : C → Prop`),
@@ -70,11 +67,11 @@ instance (priority := 100) [HasZeroObject C] [P.Nonempty] : P.ContainsZero where
 
 lemma of_binaryBicone_left [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P X :=
-  of_retract c.retract_left h
+  of_retract c.retractLeft h
 
 lemma of_binaryBicone_right [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P Y :=
-  of_retract c.retract_right h
+  of_retract c.retractRight h
 
 lemma of_biprod_left [HasZeroMorphisms C] {X Y : C} [HasBinaryBiproduct X Y] (h : P (X ⊞ Y)) :
     P X :=
@@ -143,7 +140,7 @@ lemma retractClosure_isoClosure :
 instance : IsStableUnderRetracts (retractClosure P) where
   of_retract := by
     rintro X Y r₁ ⟨Z, hZ, ⟨r₂⟩⟩
-    refine ⟨Z, hZ, ⟨r₁.trans r₂⟩⟩
+    exact ⟨Z, hZ, ⟨r₁.trans r₂⟩⟩
 
 @[simp]
 lemma retractClosure_retractClosure :

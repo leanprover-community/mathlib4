@@ -11,9 +11,6 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Krull dimension of polynomial ring
 
@@ -63,12 +60,12 @@ private lemma height_eq_height_add_one_of_isMaximal (p : Ideal R) [p.IsMaximal] 
     rw [height_eq_height_add_of_liesOver_of_hasGoingDown p, h]
   let e : (R[X] ⧸ (p.map (algebraMap R R[X]))) ≃+* (R ⧸ p)[X] :=
     (polynomialQuotientEquivQuotientPolynomial p).symm
-  let P' : Ideal (R ⧸ p)[X] := Ideal.map e <| P.map (Ideal.Quotient.mk <| p.map (algebraMap R R[X]))
+  let P' : Ideal (R ⧸ p)[X] := Ideal.map e.toRingHom <|
+    P.map (Ideal.Quotient.mk <| p.map (algebraMap R R[X]))
   have : (P.map (Ideal.Quotient.mk <| p.map (algebraMap R R[X]))).IsMaximal := by
     refine .map_of_surjective_of_ker_le Quotient.mk_surjective ?_
     rw [mk_ker, LiesOver.over (P := P) (p := p)]
     exact map_comap_le
-  have : P'.IsMaximal := map_isMaximal_of_equiv e
   have : P'.height = 1 :=
     IsPrincipalIdealRing.height_eq_one_of_isMaximal P' (Polynomial.not_isField (R ⧸ p))
   rwa [← e.height_map <| P.map (Ideal.Quotient.mk <| p.map (algebraMap R R[X]))]
@@ -88,9 +85,6 @@ lemma height_eq_height_add_one (p : Ideal R)
   have : p.IsPrime := by rw [P.over_def p]; infer_instance
   let Rₚ := Localization.AtPrime p
   set p' : Ideal Rₚ := p.map (algebraMap R Rₚ) with p'_def
-  have : p'.IsMaximal := by
-    rw [p'_def, Localization.AtPrime.map_eq_maximalIdeal]
-    exact IsLocalRing.maximalIdeal.isMaximal Rₚ
   let P' : Ideal Rₚ[X] := P.map (algebraMap R[X] Rₚ[X])
   have disj : Disjoint (p.primeCompl.map C : Set R[X]) P := by
     refine Set.disjoint_left.mpr fun a ⟨b, hb⟩ ha ↦ hb.1 ?_

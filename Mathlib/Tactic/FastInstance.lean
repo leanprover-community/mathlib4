@@ -125,7 +125,7 @@ constructor applications that leverage existing instances. It uses the expected 
 the constructor applications and lambda binders of data fields.
 
 For instance, when used as
-```lean
+```code lean
 instance instSemiring : Semiring X := sorry
 instance instRing : Ring X := fast_instance% Function.Injective.ring ..
 ```

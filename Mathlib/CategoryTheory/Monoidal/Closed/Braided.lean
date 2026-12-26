@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
 import Mathlib.CategoryTheory.Adjunction.ParametrizedLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closed braided monoidal categories
 

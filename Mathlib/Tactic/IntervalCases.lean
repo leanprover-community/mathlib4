@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.Simps
 public import Mathlib.Tactic.NormNum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Case bash on variables in finite intervals
 

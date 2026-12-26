@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Types.Multiequalizer
 public import Mathlib.CategoryTheory.Sites.Hypercover.One
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `1`-hypercovers and (pre)sheaves of types
 

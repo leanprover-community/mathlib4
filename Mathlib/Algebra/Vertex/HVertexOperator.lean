@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.HahnSeries.Multiplication
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vertex operators
 
@@ -91,20 +88,32 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Given a coefficient function valued in linear maps satisfying a partially well-ordered support
 condition, we produce a heterogeneous vertex operator. -/
 @[simps]
-def of_coeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f · x)).IsPWO) :
+def ofCoeff (f : Γ → V →ₗ[R] W) (hf : ∀ (x : V), (Function.support (f · x)).IsPWO) :
     HVertexOperator Γ R V W where
   toFun x := (of R) { coeff := fun g => f g x, isPWO_support' := hf x }
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
-@[simp]
-theorem coeff_of_coeff (f : Γ → V →ₗ[R] W)
-    (hf : ∀ (x : V), (Function.support (fun g => f g x)).IsPWO) : (of_coeff f hf).coeff = f :=
-  rfl
+@[deprecated (since := "2026-12-21")]
+alias of_coeff := ofCoeff
+
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_apply := ofCoeff_apply
 
 @[simp]
-theorem of_coeff_coeff (A : HVertexOperator Γ R V W) : of_coeff A.coeff A.isPWO_support_coeff = A :=
+theorem coeff_ofCoeff (f : Γ → V →ₗ[R] W)
+    (hf : ∀ (x : V), (Function.support (fun g => f g x)).IsPWO) : (ofCoeff f hf).coeff = f :=
   rfl
+
+@[deprecated (since := "2026-12-21")]
+alias coeff_of_coeff := coeff_ofCoeff
+
+@[simp]
+theorem ofCoeff_coeff (A : HVertexOperator Γ R V W) : ofCoeff A.coeff A.isPWO_support_coeff = A :=
+  rfl
+
+@[deprecated (since := "2026-12-21")]
+alias of_coeff_coeff := ofCoeff_coeff
 
 end Coeff
 

@@ -70,7 +70,7 @@ instance : ToMessageData Parameter where
 /--
 Given a (full, resolvable) declaration name `foo` and an array of parameters
 `#[p₁, p₂, ..., pₙ]`, constructs the message:
-```null
+```
 `{foo}` does not use the following hypothes(is/es) in its type{ outside of proofs}:
   • {p₁}
   • {p₂}
@@ -223,7 +223,7 @@ fun unusedParams => do
     <extra caption>"
 ```
 which logs
-```null
+```
 `{foo}` has the hypothes(is/es):
   • {p₁}
   • {p₂}

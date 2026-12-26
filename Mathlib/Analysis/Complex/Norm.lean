@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
   # Norm on the complex numbers
 -/

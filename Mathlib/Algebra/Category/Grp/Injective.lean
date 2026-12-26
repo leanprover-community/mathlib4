@@ -12,9 +12,6 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 
 import Mathlib.Algebra.EuclideanDomain.Int
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective objects in the category of abelian groups
 
@@ -42,7 +39,8 @@ theorem Module.Baer.of_isDivisibleBy [IsDivisibleBy A ℕ] : Module.Baer ℤ A :
     rw [Submodule.span_zero_singleton] at hn
     subst hn
     exact (map_zero g).symm
-  obtain ⟨d, hd⟩ := IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton _)⟩) h0
+  obtain ⟨d, hd⟩ :=
+    IsDivisibleBy.exists_div (g ⟨m, Submodule.subset_span (Set.mem_singleton_self _)⟩) h0
   refine ⟨LinearMap.toSpanSingleton ℤ A d, fun n hn ↦ ?_⟩
   rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
   rw [map_zsmul, LinearMap.toSpanSingleton_apply, hd, ← map_zsmul g, SetLike.mk_smul_mk]
@@ -55,7 +53,7 @@ theorem Module.Baer.of_divisible [DivisibleBy A ℤ] : Module.Baer ℤ A := fun 
     rw [Submodule.span_zero_singleton] at hn
     subst hn
     exact (map_zero g).symm
-  let gₘ := g ⟨m, Submodule.subset_span (Set.mem_singleton _)⟩
+  let gₘ := g ⟨m, Submodule.subset_span (Set.mem_singleton_self _)⟩
   refine ⟨LinearMap.toSpanSingleton ℤ A (DivisibleBy.div gₘ m), fun n hn ↦ ?_⟩
   rcases Submodule.mem_span_singleton.mp hn with ⟨n, rfl⟩
   rw [map_zsmul, LinearMap.toSpanSingleton_apply, DivisibleBy.div_cancel gₘ h0, ← map_zsmul g,

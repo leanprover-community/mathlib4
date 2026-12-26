@@ -13,9 +13,6 @@ public import Mathlib.Topology.ContinuousMap.Polynomial
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Normed.Order.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bernstein approximations and Weierstrass' theorem
 

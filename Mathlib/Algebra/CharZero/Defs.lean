@@ -10,9 +10,6 @@ public import Mathlib.Data.Int.Cast.Defs
 import Mathlib.Basic.Logic.Basic
 import Mathlib.Tactic.Basify.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristic zero
 

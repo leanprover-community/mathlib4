@@ -8,9 +8,6 @@ module
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.CategoryTheory.Category.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `check_compositions` tactic
 

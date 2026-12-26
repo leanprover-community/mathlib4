@@ -11,9 +11,6 @@ public meta import Std.Sync.Mutex
 public import Mathlib.Tactic.Linter.DirectoryDependency
 public import Std.Sync.Mutex
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The "header" linter
 

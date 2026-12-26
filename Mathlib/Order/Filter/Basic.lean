@@ -10,9 +10,6 @@ public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.Filter.Defs
 public import Mathlib.Tactic.ToFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of filters on sets
 
@@ -186,7 +183,7 @@ theorem le_generate_iff {s : Set (Set α)} {f : Filter α} : f ≤ generate s �
       inter_mem hx hy
 
 @[simp] lemma generate_singleton (s : Set α) : generate {s} = 𝓟 s :=
-  le_antisymm (fun _t ht ↦ mem_of_superset (mem_generate_of_mem <| mem_singleton _) ht) <|
+  le_antisymm (fun _t ht ↦ mem_of_superset (mem_generate_of_mem <| mem_singleton_self _) ht) <|
     le_generate_iff.2 <| singleton_subset_iff.2 Subset.rfl
 
 /-- `mkOfClosure s hs` constructs a filter on `α` whose elements set is exactly
@@ -824,8 +821,13 @@ lemma frequently_iff_neBot {l : Filter α} {p : α → Prop} :
     (∃ᶠ x in l, p x) ↔ NeBot (l ⊓ 𝓟 {x | p x}) := by
   rw [neBot_iff, Ne, inf_principal_eq_bot]; rfl
 
+alias ⟨Frequently.neBot', _⟩ := frequently_iff_neBot
+
 lemma frequently_mem_iff_neBot {l : Filter α} {s : Set α} : (∃ᶠ x in l, x ∈ s) ↔ NeBot (l ⊓ 𝓟 s) :=
   frequently_iff_neBot
+
+lemma Frequently.neBot {l : Filter α} {p : α → Prop} (h : ∃ᶠ x in l, p x) : l.NeBot :=
+  h.neBot'.mono inf_le_left
 
 theorem frequently_iff_forall_eventually_exists_and {p : α → Prop} {f : Filter α} :
     (∃ᶠ x in f, p x) ↔ ∀ {q : α → Prop}, (∀ᶠ x in f, q x) → ∃ x, p x ∧ q x :=

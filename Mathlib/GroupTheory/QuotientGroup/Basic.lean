@@ -12,9 +12,6 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.GroupTheory.Coset.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Quotients of groups by normal subgroups
 
@@ -126,7 +123,7 @@ theorem rangeKerLift_injective : Injective (rangeKerLift φ) := fun a b =>
 
 @[to_additive]
 theorem rangeKerLift_surjective : Surjective (rangeKerLift φ) := by
-  rintro ⟨_, g, rfl⟩
+  rintro ⟨-, g, rfl⟩
   use mk g
   rfl
 

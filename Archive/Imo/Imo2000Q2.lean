@@ -16,7 +16,7 @@ Let `A`, `B`, `C` be positive reals with `ABC = 1`. Prove that
 ## Solution
 
 We follow the first solution from
-<https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2>.
+{url}`https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2`.
 
 We parametrize `A = x / y`, `B = y / z`, `C = z / x` where `x, y, z > 0`.
 This reduces the problem to proving `(x - y + z)(y - z + x)(z - x + y) ≤ xyz`.
@@ -30,7 +30,7 @@ these gives `(uvw) ^ 2 ≤ (xyz) ^ 2`, from which the inequality follows.
 
 ## References
 
-* <https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2>
+* {url}`https://artofproblemsolving.com/wiki/index.php?title=2000_IMO_Problems/Problem_2`
 -/
 
 @[expose] public section
@@ -71,7 +71,7 @@ lemma prod_sub_add_le {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
     _ ≤ x ^ 2 * y ^ 2 * z ^ 2 := by gcongr
     _ = (x * y * z) ^ 2 := by ring
 
-/-- **IMO 2000 Q2**. If `A`, `B`, `C > 0` and `ABC = 1`, then
+/-- *IMO 2000 Q2*. If `A`, `B`, `C > 0` and `ABC = 1`, then
 `(A - 1 + 1 / B)(B - 1 + 1 / C)(C - 1 + 1 / A) ≤ 1`. -/
 theorem imo2000_q2 {A B C : ℝ}
     (A_pos : 0 < A) (B_pos : 0 < B) (C_pos : 0 < C) (h_prod : A * B * C = 1) :

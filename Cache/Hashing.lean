@@ -8,6 +8,9 @@ module
 public import Cache.IO
 import Lean.Elab.ParseImportsFast
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 namespace Cache.Hashing
 
 open Lean Cache.IO

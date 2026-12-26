@@ -631,6 +631,8 @@ theorem lift_inj {a b : Ordinal} : lift.{u, v} a = lift.{u, v} b ↔ a = b := by
 theorem lift_lt {a b : Ordinal} : lift.{u, v} a < lift.{u, v} b ↔ a < b := by
   simp_rw [lt_iff_le_not_ge, lift_le]
 
+theorem lift_injective : Function.Injective lift := fun _ ↦ by simp
+
 @[simp]
 theorem lift_typein_top {r : α → α → Prop} {s : β → β → Prop}
     [IsWellOrder α r] [IsWellOrder β s] (f : r ≺i s) : lift.{u} (typein s f.top) = lift (type r) :=
@@ -698,10 +700,9 @@ theorem typein_lt_self {o : Ordinal} (i : o.ToType) : typein (α := o.ToType) (�
   simp_rw [← type_toType o]
   apply typein_lt_type
 
--- TODO: generalize to other well-orders
 @[simp]
-theorem enum_le_enum' (a : Ordinal) {o₁ o₂ : Iio (type (· < ·))} :
-    enum (· < ·) o₁ ≤ enum (α := a.ToType) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
+theorem enum_le_enum' [LinearOrder α] [WellFoundedLT α] {o₁ o₂ : Iio (typeLT α)} :
+    enum (· < ·) o₁ ≤ enum (α := α) (· < ·) o₂ ↔ o₁ ≤ o₂ := by
   rw [← enum_le_enum, not_lt]
 
 theorem enum_zero_le' {o : Ordinal} (h0 : 0 < o) (a : o.ToType) :
@@ -839,7 +840,7 @@ theorem type_lt_withBot {α : Type u} [LinearOrder α] [WellFoundedLT α] :
 
 @[simp]
 theorem card_nat (n : ℕ) : card.{u} n = n := by
-  induction n <;> [simp; simp only [card_add, card_one, Nat.cast_succ, *]]
+  induction n <;> [simp; simp [Nat.cast_succ, *]]
 
 @[simp]
 theorem card_ofNat (n : ℕ) [n.AtLeastTwo] :
@@ -1108,7 +1109,7 @@ theorem ord_aleph0 : ord.{u} ℵ₀ = ω := by
 @[simp]
 theorem lift_ord (c) : Ordinal.lift.{u, v} (ord c) = ord (lift.{u, v} c) := by
   refine le_antisymm (le_of_forall_lt fun a ha => ?_) ?_
-  · rcases Ordinal.lt_lift_iff.1 ha with ⟨a, _, rfl⟩
+  · rcases Ordinal.lt_lift_iff.1 ha with ⟨a, -, rfl⟩
     rwa [lt_ord, ← lift_card, lift_lt, ← lt_ord, ← Ordinal.lift_lt]
   · rw [ord_le, ← lift_card, card_ord]
 
@@ -1127,6 +1128,28 @@ theorem mk_Iio_lt [LinearOrder α] [WellFoundedLT α] (i : α) (h : ord #α = ty
 theorem mk_Ioi_lt {α : Type*} [LinearOrder α] [WellFoundedGT α] (i : α) (h : ord #α = typeLT αᵒᵈ) :
     #(Ioi i) < #α :=
   mk_Iio_lt (OrderDual.toDual i) h
+
+/-- A family of at most `κ` sets, each of cardinality at least `κ`,
+has an injective choice function. -/
+lemma exists_injective_forall_mem {s : α → Set β} (hs : ∀ a, lift.{v} #α ≤ lift.{u} #(s a)) :
+   ∃ x : α → β, Injective x ∧ ∀ a, x a ∈ s a := by
+  obtain ⟨r, hwo, hr⟩ := exists_ord_eq α
+  have key (a : α) (g : ∀ b, r b a → β) :
+      (s a \ range fun b : {b // r b a} ↦ g b b.property).Nonempty := by
+    rw [sdiff_nonempty]
+    intro hsub
+    have h₁ : #{b // r b a} < #α := card_typein_lt a hr
+    have h₂ := (lift_le.2 <| mk_le_mk_of_subset hsub).trans mk_range_le_lift
+    exact ((hs a).trans h₂).not_gt (lift_lt.2 h₁)
+  let x : α → β := hwo.wf.fix fun a g ↦ (key a g).some
+  have hx (a : α) : x a ∈ s a \ range fun b : {b // r b a} ↦ x b := by
+    rw [show x a = (key a fun b _ ↦ x b).some from WellFounded.fix_eq _ _ _]
+    exact (key a fun b _ ↦ x b).some_mem
+  refine ⟨x, fun a b hab ↦ ?_, fun a ↦ (hx a).1⟩
+  obtain h | h | h := trichotomous_of r a b
+  · cases (hx b).2 ⟨⟨a, h⟩, hab⟩
+  · exact h
+  · cases (hx a).2 ⟨⟨b, h⟩, hab.symm⟩
 
 @[simp]
 theorem ord_eq_zero {a : Cardinal} : a.ord = 0 ↔ a = 0 :=
@@ -1247,7 +1270,7 @@ theorem card_le_ofNat {o} {n : ℕ} [n.AtLeastTwo] :
 
 @[simp]
 theorem card_eq_nat {o} {n : ℕ} : card o = n ↔ o = n := by
-  simp only [le_antisymm_iff, card_le_nat, nat_le_card]
+  simp [le_antisymm_iff]
 
 @[simp]
 theorem card_eq_zero {o} : card o = 0 ↔ o = 0 := by

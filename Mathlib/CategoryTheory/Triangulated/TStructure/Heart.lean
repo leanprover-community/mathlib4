@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.TStructure.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The heart of a t-structure
 

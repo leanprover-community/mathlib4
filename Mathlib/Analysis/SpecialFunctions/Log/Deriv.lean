@@ -10,12 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 import Mathlib.Tactic.AdaptationNote
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Derivative and series expansion of real logarithm
@@ -137,7 +133,7 @@ theorem deriv.log (hf : DifferentiableAt ℝ f x) (hx : f x ≠ 0) :
 `f x  ≠ 0`. -/
 lemma Real.deriv_log_comp_eq_logDeriv {f : ℝ → ℝ} {x : ℝ} (h₁ : DifferentiableAt ℝ f x)
     (h₂ : f x ≠ 0) : deriv (log ∘ f) x = logDeriv f x := by
-  simp only [logDeriv, Pi.div_apply, ← deriv.log h₁ h₂, Function.comp_def]
+  simp [logDeriv, ← deriv.log h₁ h₂, Function.comp_def]
 
 end deriv
 

@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 public import Mathlib.CategoryTheory.Idempotents.HomologicalComplex
 public import Mathlib.CategoryTheory.Idempotents.KaroubiKaroubi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # N₁ and N₂ reflect isomorphisms
 
@@ -83,7 +80,7 @@ theorem compatibility_N₂_N₁_karoubi :
       · rfl
       · dsimp
         simp only [karoubi_PInfty_f, comp_id, PInfty_f_naturality, id_comp]
-    · rintro _ n (rfl : n + 1 = _)
+    · rintro - n (rfl : n + 1 = _)
       ext
       have h := (AlternatingFaceMapComplex.map P.p).comm (n + 1) n
       dsimp [N₂, karoubiChainComplexEquivalence,

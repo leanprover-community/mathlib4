@@ -12,9 +12,6 @@ public import Mathlib.Topology.MetricSpace.DilationEquiv
 
 import Mathlib.Analysis.Normed.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normed fields
 
@@ -277,7 +274,7 @@ end NormedField
 instance Rat.instNormedField : NormedField ℚ where
   __ := instField
   __ := instNormedAddCommGroup
-  norm_mul a b := by simp only [norm, Rat.cast_mul, abs_mul]
+  norm_mul a b := by simp [norm]
 
 instance Rat.instDenselyNormedField : DenselyNormedField ℚ where
   lt_norm_lt r₁ r₂ h₀ hr :=

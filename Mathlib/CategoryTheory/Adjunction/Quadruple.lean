@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Triple
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjoint quadruples
 

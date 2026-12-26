@@ -7,6 +7,9 @@ module
 
 public import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Mathlib used to have a tactic (`polyrith`) that communicated with a remote Sage server
 to do Grobner basis calculations.
@@ -15,7 +18,7 @@ but uses the `grobner` tactic instead.
 (Recall `grobner` is a thin wrapper around `grind` disabling other modules.)
 -/
 
-/-! ### Standard Cases over ℤ, ℚ, and ℝ -/
+/-! # Standard Cases over ℤ, ℚ, and ℝ -/
 
 example (x y : ℤ) (h1 : 3*x + 2*y = 10) :
   3*x + 2*y = 10 := by grobner
@@ -40,7 +43,7 @@ example (w x y z : ℝ) (h1 : x + 2.1*y + 2*z = 2) (h2 : x + 8*z + 5*w = -6.5)
 example (a b c d : ℚ) (h1 : a = 4) (h2 : 3 = b) (h3 : c*3 = d) (h4 : -d = a) :
   2*a - 3 + 9*c + 3*d = 8 - b + 3*d - 3*a := by grobner
 
-/-! ### Case with ambiguous identifiers -/
+/-! # Case with ambiguous identifiers -/
 
 example («def evil» y : ℤ) (h1 : 3*«def evil» + 2*y = 10) :
   3*«def evil» + 2*y = 10 := by grobner
@@ -48,7 +51,7 @@ example («def evil» y : ℤ) (h1 : 3*«def evil» + 2*y = 10) :
 example («¥» y : ℤ) (h1 : 3*«¥» + 2*y = 10) :
   «¥» * (3*«¥» + 2*y) = 10 * «¥» := by grobner
 
-/-! ### Cases with arbitrary coefficients -/
+/-! # Cases with arbitrary coefficients -/
 
 example (a b : ℤ) (h : a = b) :
   a * a = a * b := by grobner
@@ -64,7 +67,7 @@ example (x y : ℚ) (h1 : x + y = 3) (h2 : 3*x = 7) :
 
 example (x y z w : ℚ) (hzw : z = w) : x*z + 2*y*z = x*w + 2*y*w := by grobner
 
-/-! ### Cases with non-hypothesis inputs/input restrictions -/
+/-! # Cases with non-hypothesis inputs/input restrictions -/
 
 example (a b : ℝ) (ha : 2*a = 4) (hab : 2*b = a - b) (hignore : 3 = a + b) :
   b = 2 / 3 := by grobner
@@ -90,7 +93,7 @@ example (a b : ℚ) : a + b^3 = 0 := by
   have := bad (b^2)
   grobner
 
-/-! ### Case over arbitrary field/ring -/
+/-! # Case over arbitrary field/ring -/
 
 example {α} [h : CommRing α] {a b c d e f : α} (h1 : a*d = b*c) (h2 : c*f = e*d) :
   c * (a*f - b*e) = 0 := by grobner
@@ -108,7 +111,7 @@ example {K : Type*} [Field K] [Invertible 2] [Invertible 3]
     grobner
   grobner
 
-/-! ## Degenerate cases -/
+/-! # Degenerate cases -/
 
 example {K : Type*} [Field K] [CharZero K] {s : K} (hs : 3 * s + 1 = 4) : s = 1 := by grobner
 

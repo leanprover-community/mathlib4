@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Polynomial.Subring
 import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.RingTheory.Artinian.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic elements and integral elements
 
@@ -272,7 +269,6 @@ theorem restrictScalars [Algebra.IsAlgebraic R S]
   rw [← faithfulSMul_iff_algebraMap_injective] at hRS
   have := NoZeroDivisors.of_faithfulSMul R S
   have := Algebra.nontrivial_of_isAlgebraic R S
-  have : IsDomain R := NoZeroDivisors.to_isDomain _
   classical
   have ⟨r, hr, int⟩ := Algebra.IsAlgebraic.exists_integral_multiples R (p.support.image p.coeff)
   let p := (r • p).toSubring (integralClosure R S).toSubring fun s hs ↦ by

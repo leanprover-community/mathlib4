@@ -11,9 +11,6 @@ public import Lean.Meta.ExprLens
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Find the positions of a pattern in an expression
 

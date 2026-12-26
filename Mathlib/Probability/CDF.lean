@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Disintegration.CondCDF
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cumulative distribution function of a real probability measure
 

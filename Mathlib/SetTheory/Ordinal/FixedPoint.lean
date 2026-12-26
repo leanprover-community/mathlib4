@@ -9,9 +9,6 @@ public import Mathlib.Logic.Small.List
 public import Mathlib.SetTheory.Ordinal.Enum
 public import Mathlib.SetTheory.Ordinal.Exponential
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fixed points of normal functions
 
@@ -124,7 +121,7 @@ theorem not_bddAbove_fp_family [Small.{u} ι] (H : ∀ i, IsNormal (f i)) :
     ¬ BddAbove (⋂ i, Function.fixedPoints (f i)) := by
   rw [not_bddAbove_iff]
   refine fun a ↦ ⟨nfpFamily f (succ a), ?_, (lt_succ a).trans_le (le_nfpFamily f _)⟩
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   exact nfpFamily_fp (H i) _
 
 /--

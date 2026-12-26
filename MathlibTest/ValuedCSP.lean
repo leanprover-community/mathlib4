@@ -7,6 +7,9 @@ public import Mathlib.Data.Fin.Tuple.Curry
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # VCSP examples
 

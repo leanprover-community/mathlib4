@@ -15,9 +15,6 @@ import Mathlib.Algebra.Order.CauSeq.BigOperators
 import Mathlib.Basic.Complex.BigOperators
 import Mathlib.Data.Nat.Choose.Sum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Exponential Function
 

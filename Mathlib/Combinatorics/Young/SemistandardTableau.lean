@@ -16,7 +16,7 @@ strictly-increasing top-to-bottom along columns (i.e. for fixed `j`).
 
 An example of an SSYT of shape `μ = [4, 2, 1]` is:
 
-```text
+```code text
 0 0 0 2
 1 1
 2
@@ -27,10 +27,10 @@ for all pairs `(i, j) ∉ μ` and to satisfy the row-weak and column-strict cond
 
 ## Main definitions
 
-- `SemistandardYoungTableau (μ : YoungDiagram)`: semistandard Young tableaux of shape `μ`. There is
+* `SemistandardYoungTableau (μ : YoungDiagram)`: semistandard Young tableaux of shape `μ`. There is
   a `coe` instance such that `T i j` is value of the `(i, j)` entry of the semistandard Young
   tableau `T`.
-- `SemistandardYoungTableau.highestWeight (μ : YoungDiagram)`: the semistandard Young tableau whose
+* `SemistandardYoungTableau.highestWeight (μ : YoungDiagram)`: the semistandard Young tableau whose
   `i`th row consists entirely of `i`s, for each `i`.
 
 ## Tags
@@ -39,7 +39,7 @@ Semistandard Young tableau
 
 ## References
 
-<https://en.wikipedia.org/wiki/Young_tableau>
+{url}`https://en.wikipedia.org/wiki/Young_tableau`
 -/
 
 @[expose] public section

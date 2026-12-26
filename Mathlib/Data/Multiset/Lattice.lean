@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Multiset.FinsetOps
 public import Mathlib.Data.Multiset.Fold
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice operations on multisets
 
@@ -86,7 +83,7 @@ theorem sup_ndinsert (a : α) (s : Multiset α) : (ndinsert a s).sup = a ⊔ s.s
 theorem nodup_sup_iff {α : Type*} [DecidableEq α] {m : Multiset (Multiset α)} :
     m.sup.Nodup ↔ ∀ a : Multiset α, a ∈ m → a.Nodup := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons _ _ h => simp [h]
 
 end Multiset

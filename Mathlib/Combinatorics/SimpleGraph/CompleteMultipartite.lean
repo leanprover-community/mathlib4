@@ -28,7 +28,7 @@ A graph is complete multipartite iff non-adjacency is transitive.
   The lemma `colorable_iff_isCompleteMultipartite_of_maximal_cliqueFree` states that a maximally
   `r + 1`-cliquefree graph is `r`-colorable iff it is complete multipartite.
 
-* `SimpleGraph.completeEquipartiteGraph`: the **complete equipartite graph** in parts of _equal_
+* `SimpleGraph.completeEquipartiteGraph`: the *complete equipartite graph* in parts of _equal_
   size such that two vertices are adjacent if and only if they are in different parts.
 * `SimpleGraph.CompleteEquipartiteSubgraph G r t` is a complete equipartite subgraph, that is,
   `r` subsets of vertices each of size `t` such that the vertices in distinct subsets are
@@ -102,7 +102,7 @@ lemma isCompleteMultipartite_iff : G.IsCompleteMultipartite ↔ ∃ (ι : Type u
     (_ : ∀ i, Nonempty (V i)), Nonempty (G ≃g completeMultipartiteGraph V) := by
   constructor <;> intro h
   · exact ⟨_, _, fun _ ↦ ⟨_, h.setoid.refl _⟩, ⟨h.iso⟩⟩
-  · obtain ⟨_, _, _, ⟨e⟩⟩ := h
+  · obtain ⟨_, _, -, ⟨e⟩⟩ := h
     refine ⟨fun _ _ _ h1 h2 ↦ ?_⟩
     rw [← e.map_rel_iff] at *
     exact completeMultipartiteGraph.isCompleteMultipartite _ |>.trans _ _ _ h1 h2
@@ -208,8 +208,8 @@ section CompleteEquipartiteGraph
 
 variable {r t : ℕ}
 
-/-- The **complete equipartite graph** in `r` parts each of _equal_ size `t` such that two
-vertices are adjacent if and only if they are in different parts, often denoted $K_r(t)$.
+/-- The *complete equipartite graph* in `r` parts each of _equal_ size `t` such that two
+vertices are adjacent if and only if they are in different parts, often denoted $`K_r(t)`.
 
 This is isomorphic to a corresponding `completeMultipartiteGraph` and `turanGraph`. The difference
 is that the former vertices are a product type.
@@ -508,7 +508,6 @@ theorem completeEquipartiteGraph_succ_isContained_iff :
       · simp_rw [mem_cons, forall_eq_or_imp]
         exact ⟨hs, fun p ↦ K.card_mem_parts⟩
       · rw [coe_cons]
-        have : Std.Symm G.IsCompleteBetween := by simp [symm_def, isCompleteBetween_comm]
         exact K.isCompleteBetween.insert_of_symm fun p hp _ ↦ hadj p hp |>.symm
 
 end CompleteEquipartiteSubgraph

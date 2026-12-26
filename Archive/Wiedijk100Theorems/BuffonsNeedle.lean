@@ -32,17 +32,17 @@ otherwise. This is defined as `fun ω => Set.indicator (needleProjX l (B ω).1 (
 
 As in many references, the result is stated in two cases, `l ≤ d` (`buffon_short`), and `d ≤ l`
 (`buffon_long`). We first show that
-```lean
+```code lean
 ℙ[N] = (d * π) ⁻¹ *
     ∫ θ in 0..π,
       ∫ x in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
 Then we show the outer integral simplifies to
-```lean
+```code lean
 ∫ θ in 0..π, min d (θ.sin * l)
 ```
 which can be expanded to
-```lean
+```code lean
 2 * (
   ∫ θ in 0..(d / l).arcsin, min d (θ.sin * l) +
   ∫ θ in (d / l).arcsin..(π / 2), min d (θ.sin * l)
@@ -50,7 +50,7 @@ which can be expanded to
 ```
 We then show the two integrals equal their respective values `l - √(l^2 - d^2)` and
 `(π / 2 - (d / l).arcsin) * d`. Then with some algebra we conclude
-```lean
+```code lean
 ℙ[N] = (2 * l) / (d * π) - 2 / (d * π) * (√(l^2 - d^2) + d * (d / l).arcsin) + 1
 ```
 Because of Mathlib's conventions about junk values of `Real.arcsin` and `Real.sqrt`,
@@ -60,9 +60,9 @@ then use it to deduce `buffon_short` in the case `l ≤ d`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Buffon%27s_needle_problem
-* https://www.math.leidenuniv.nl/~hfinkeln/seminarium/stelling_van_Buffon.pdf
-* https://www.isa-afp.org/entries/Buffons_Needle.html
+* {url}`https://en.wikipedia.org/wiki/Buffon%27s_needle_problem`
+* {url}`https://www.math.leidenuniv.nl/~hfinkeln/seminarium/stelling_van_Buffon.pdf`
+* {url}`https://www.isa-afp.org/entries/Buffons_Needle.html`
 -/
 
 @[expose] public section
@@ -138,7 +138,7 @@ lemma stronglyMeasurable_needleCrossesIndicator :
   refine stronglyMeasurable_iff_measurable_separable.mpr
     ⟨measurable_needleCrossesIndicator l, {0, 1}, ?separable⟩
   have range_finite : Set.Finite ({0, 1} : Set ℝ) := by
-    simp only [Set.finite_singleton, Set.Finite.insert]
+    simp
   refine ⟨range_finite.countable, ?subset_closure⟩
   rw [IsClosed.closure_eq range_finite.isClosed, Set.subset_def, Set.range]
   intro x ⟨p, hxp⟩
@@ -156,7 +156,7 @@ lemma integrable_needleCrossesIndicator :
         (Measure.restrict ℙ (Set.Icc 0 π))) := by
   have needleCrossesIndicator_nonneg p : 0 ≤ needleCrossesIndicator l p := by
     apply Set.indicator_apply_nonneg
-    simp only [Pi.one_apply, zero_le_one, implies_true]
+    simp
   have needleCrossesIndicator_le_one p : needleCrossesIndicator l p ≤ 1 := by
     unfold needleCrossesIndicator
     by_cases hp : 0 ∈ needleProjX l p.1 p.2
@@ -181,7 +181,7 @@ include hd hB hBₘ in
 /--
 This is a common step in both the short and the long case to simplify the expectation of the
 needle crossing a line to a double integral.
-```lean
+```code lean
 ∫ (θ : ℝ) in Set.Icc 0 π,
   ∫ (x : ℝ) in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1
 ```
@@ -222,7 +222,7 @@ lemma buffon_integral :
 include hl in
 /--
 From `buffon_integral`, in both the short and the long case, we have
-```lean
+```code lean
 𝔼[N l B] = (d * π)⁻¹ *
   ∫ (θ : ℝ) in Set.Icc 0 π,
     ∫ (x : ℝ) in Set.Icc (-d / 2) (d / 2) ∩ Set.Icc (-θ.sin * l / 2) (θ.sin * l / 2), 1

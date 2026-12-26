@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Trim
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Functions a.e. measurable with respect to a sub-σ-algebra
 
 A function `f` verifies `AEStronglyMeasurable[m] f μ` if it is `μ`-a.e. equal to
@@ -45,16 +42,16 @@ open scoped ENNReal MeasureTheory
 
 namespace MeasureTheory
 
-theorem ae_eq_trim_iff_of_aestronglyMeasurable {α β} [TopologicalSpace β] [MetrizableSpace β]
-    {m m0 : MeasurableSpace α} {μ : Measure α} {f g : α → β} (hm : m ≤ m0)
+theorem ae_eq_trim_iff_of_aestronglyMeasurable {α X} [TopologicalSpace X] [MetrizableSpace X]
+    {m m0 : MeasurableSpace α} {μ : Measure α} {f g : α → X} (hm : m ≤ m0)
     (hfm : AEStronglyMeasurable[m] f μ) (hgm : AEStronglyMeasurable[m] g μ) :
     hfm.mk f =ᵐ[μ.trim hm] hgm.mk g ↔ f =ᵐ[μ] g :=
   (hfm.stronglyMeasurable_mk.ae_eq_trim_iff hm hgm.stronglyMeasurable_mk).trans
     ⟨fun h => hfm.ae_eq_mk.trans (h.trans hgm.ae_eq_mk.symm), fun h =>
       hfm.ae_eq_mk.symm.trans (h.trans hgm.ae_eq_mk)⟩
 
-theorem AEStronglyMeasurable.comp_ae_measurable' {α β γ : Type*} [TopologicalSpace β]
-    {mα : MeasurableSpace α} {_ : MeasurableSpace γ} {f : α → β} {μ : Measure γ} {g : γ → α}
+theorem AEStronglyMeasurable.comp_ae_measurable' {α X γ : Type*} [TopologicalSpace X]
+    {mα : MeasurableSpace α} {_ : MeasurableSpace γ} {f : α → X} {μ : Measure γ} {g : γ → α}
     (hf : AEStronglyMeasurable f (μ.map g)) (hg : AEMeasurable g μ) :
     AEStronglyMeasurable[mα.comap g] (f ∘ g) μ :=
   ⟨hf.mk f ∘ g, hf.stronglyMeasurable_mk.comp_measurable (measurable_iff_comap_le.mpr le_rfl),
@@ -113,7 +110,7 @@ theorem mem_lpMeas_self {m0 : MeasurableSpace α} (μ : Measure α) (f : Lp F p 
 
 theorem mem_lpMeas_indicatorConstLp {m m0 : MeasurableSpace α} (hm : m ≤ m0) {μ : Measure α}
     {s : Set α} (hs : MeasurableSet[m] s) (hμs : μ s ≠ ∞) {c : F} :
-    indicatorConstLp p (hm s hs) hμs c ∈ lpMeas F 𝕜 m p μ :=
+    indicatorConstLp p (hm s hs).nullMeasurableSet hμs c ∈ lpMeas F 𝕜 m p μ :=
   ⟨s.indicator fun _ : α => c, (@stronglyMeasurable_const _ _ m _ _).indicator hs,
     indicatorConstLp_coeFn⟩
 
@@ -333,11 +330,12 @@ the sub-sigma algebra and returns its version in the larger Lp space) to an indi
 sub-sigma-algebra, we obtain an indicator in the Lp space of the larger sigma-algebra. -/
 theorem lpMeasToLpTrimLie_symm_indicator [one_le_p : Fact (1 ≤ p)] [NormedSpace ℝ F] {hm : m ≤ m0}
     {s : Set α} {μ : Measure α} (hs : MeasurableSet[m] s) (hμs : μ.trim hm s ≠ ∞) (c : F) :
-    ((lpMeasToLpTrimLie F ℝ p μ hm).symm (indicatorConstLp p hs hμs c) : Lp F p μ) =
-      indicatorConstLp p (hm s hs) ((le_trim hm).trans_lt hμs.lt_top).ne c := by
+    ((lpMeasToLpTrimLie F ℝ p μ hm).symm
+      (indicatorConstLp p hs.nullMeasurableSet hμs c) : Lp F p μ) =
+        indicatorConstLp p (hm s hs).nullMeasurableSet ((le_trim hm).trans_lt hμs.lt_top).ne c := by
   ext1
   change
-    lpTrimToLpMeas F ℝ p μ hm (indicatorConstLp p hs hμs c) =ᵐ[μ]
+    lpTrimToLpMeas F ℝ p μ hm (indicatorConstLp p hs.nullMeasurableSet hμs c) =ᵐ[μ]
       (indicatorConstLp p _ _ c : α → F)
   grw [lpTrimToLpMeas_ae_eq, ae_eq_of_ae_eq_trim indicatorConstLp_coeFn, indicatorConstLp_coeFn]
 
@@ -371,7 +369,7 @@ theorem Lp.induction_stronglyMeasurable_aux (hm : m ≤ m0) (hp_ne_top : p ≠ �
   let f' := (⟨f, hf⟩ : lpMeas F ℝ m p μ)
   let g := lpMeasToLpTrimLie F ℝ p μ hm f'
   have hfg : f' = (lpMeasToLpTrimLie F ℝ p μ hm).symm g := by
-    simp only [f', g, LinearIsometryEquiv.symm_apply_apply]
+    simp [f', g]
   change P ↑f'
   rw [hfg]
   refine

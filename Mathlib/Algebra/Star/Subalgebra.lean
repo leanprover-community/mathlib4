@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.Algebra.Star.NonUnitalSubalgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star subalgebras
 
@@ -458,7 +455,7 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  Algebra.subset_adjoin <| Set.mem_union_left _ (Set.mem_singleton x)
+  Algebra.subset_adjoin <| Set.mem_union_left _ (Set.mem_singleton_self x)
 
 theorem star_self_mem_adjoin_singleton (x : A) : star x ∈ adjoin R ({x} : Set A) :=
   star_mem <| self_mem_adjoin_singleton R x
@@ -513,13 +510,13 @@ theorem _root_.Subalgebra.starClosure_eq_adjoin (S : Subalgebra R A) :
 /-- If some predicate holds for all `x ∈ (s : Set A)` and this predicate is closed under the
 `algebraMap`, addition, multiplication and star operations, then it holds for `a ∈ adjoin R s`. -/
 @[elab_as_elim]
-theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), p x (subset_adjoin R s h))
-    (algebraMap : ∀ r, p (algebraMap R _ r) (algebraMap_mem _ r))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (star : ∀ x hx, p x hx → p (star x) (star_mem hx))
-    {a : A} (ha : a ∈ adjoin R s) : p a ha := by
+theorem adjoin_induction {s : Set A} {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x h, motive x (subset_adjoin R s h))
+    (algebraMap : ∀ r, motive (algebraMap R _ r) (algebraMap_mem _ r))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (star : ∀ x hx, motive x hx → motive (star x) (star_mem hx))
+    {a : A} (ha : a ∈ adjoin R s) : motive a ha := by
   refine Algebra.adjoin_induction (fun x hx ↦ ?_) algebraMap add mul ha
   push _ ∈ _ at hx
   obtain (hx | hx) := hx
@@ -527,34 +524,37 @@ theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
   · simpa using star _ (Algebra.subset_adjoin (by simpa using Or.inl hx)) (mem _ hx)
 
 @[elab_as_elim]
-theorem adjoin_induction₂ {s : Set A} {p : (x y : A) → x ∈ adjoin R s → y ∈ adjoin R s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_adjoin R s hx)
-      (subset_adjoin R s hy))
-    (algebraMap_both : ∀ r₁ r₂, p (algebraMap R A r₁) (algebraMap R A r₂)
-      (algebraMap_mem _ r₁) (algebraMap_mem _ r₂))
-    (algebraMap_left : ∀ (r) (x) (hx : x ∈ s), p (algebraMap R A r) x (algebraMap_mem _ r)
-      (subset_adjoin R s hx))
-    (algebraMap_right : ∀ (r) (x) (hx : x ∈ s), p x (algebraMap R A r) (subset_adjoin R s hx)
-      (algebraMap_mem _ r))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
-    (star_left : ∀ x y hx hy, p x y hx hy → p (star x) y (star_mem hx) hy)
-    (star_right : ∀ x y hx hy, p x y hx hy → p x (star y) hx (star_mem hy))
+theorem adjoin_induction₂ {s : Set A} {motive : (x y : A) → x ∈ adjoin R s → y ∈ adjoin R s → Prop}
+    (mem_mem : ∀ x y hx hy, motive x y (subset_adjoin R s hx) (subset_adjoin R s hy))
+    (algebraMap_algebraMap : ∀ r₁ r₂,
+      motive (algebraMap R A r₁) (algebraMap R A r₂) (algebraMap_mem _ r₁) (algebraMap_mem _ r₂))
+    (algebraMap_mem : ∀ r x hx,
+      motive (algebraMap R A r) x (_root_.algebraMap_mem _ r) (subset_adjoin R s hx))
+    (mem_algebraMap : ∀ r x hx,
+      motive x (algebraMap R A r) (subset_adjoin R s hx) (_root_.algebraMap_mem _ r))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
+    (star_left : ∀ x y hx hy, motive x y hx hy → motive (star x) y (star_mem hx) hy)
+    (star_right : ∀ x y hx hy, motive x y hx hy → motive x (star y) hx (star_mem hy))
     {a b : A} (ha : a ∈ adjoin R s) (hb : b ∈ adjoin R s) :
-    p a b ha hb := by
+    motive a b ha hb := by
   induction hb using adjoin_induction with
   | mem z hz => induction ha using adjoin_induction with
     | mem _ h => exact mem_mem _ _ h hz
-    | algebraMap _ => exact algebraMap_left _ _ hz
+    | algebraMap _ => exact algebraMap_mem _ _ hz
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
     | star _ _ h => exact star_left _ _ _ _ h
   | algebraMap r =>
     induction ha using adjoin_induction with
-    | mem _ h => exact algebraMap_right _ _ h
-    | algebraMap _ => exact algebraMap_both _ _
+    | mem _ h => exact mem_algebraMap _ _ h
+    | algebraMap _ => exact algebraMap_algebraMap _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
     | star _ _ h => exact star_left _ _ _ _ h
@@ -564,10 +564,11 @@ theorem adjoin_induction₂ {s : Set A} {p : (x y : A) → x ∈ adjoin R s → 
 
 /-- The difference with `StarAlgebra.adjoin_induction` is that this acts on the subtype. -/
 @[elab_as_elim]
-theorem adjoin_induction_subtype {s : Set A} {p : adjoin R s → Prop} (a : adjoin R s)
-    (mem : ∀ (x) (h : x ∈ s), p ⟨x, subset_adjoin R s h⟩) (algebraMap : ∀ r, p (algebraMap R _ r))
-    (add : ∀ x y, p x → p y → p (x + y)) (mul : ∀ x y, p x → p y → p (x * y))
-    (star : ∀ x, p x → p (star x)) : p a :=
+theorem adjoin_induction_subtype {s : Set A} {motive : adjoin R s → Prop} (a : adjoin R s)
+    (mem : ∀ x h, motive ⟨x, subset_adjoin R s h⟩) (algebraMap : ∀ r, motive (algebraMap R _ r))
+    (add : ∀ x y, motive x → motive y → motive (x + y))
+    (mul : ∀ x y, motive x → motive y → motive (x * y))
+    (star : ∀ x, motive x → motive (star x)) : motive a :=
   Subtype.recOn a fun b hb => by
     induction hb using adjoin_induction with
     | mem _ h => exact mem _ h
@@ -739,14 +740,13 @@ variable [StarModule R A]
 theorem ext_adjoin {s : Set A} [FunLike F (adjoin R s) B]
     [AlgHomClass F R (adjoin R s) B] [StarHomClass F (adjoin R s) B] {f g : F}
     (h : ∀ x : adjoin R s, (x : A) ∈ s → f x = g x) : f = g := by
-  refine DFunLike.ext f g fun a =>
-    adjoin_induction_subtype (p := fun y => f y = g y) a (fun x hx => ?_) (fun r => ?_)
-    (fun x y hx hy => ?_) (fun x y hx hy => ?_) fun x hx => ?_
-  · exact h ⟨x, subset_adjoin R s hx⟩ hx
-  · simp only [AlgHomClass.commutes]
-  · simp only [map_add, map_add, hx, hy]
-  · simp only [map_mul, map_mul, hx, hy]
-  · simp only [map_star, hx]
+  refine DFunLike.ext f g fun a => ?_
+  induction a using adjoin_induction_subtype with
+  | mem x hx => exact h ⟨x, subset_adjoin R s hx⟩ hx
+  | algebraMap r => simp only [AlgHomClass.commutes]
+  | add x y ihx ihy => simp only [map_add, ihx, ihy]
+  | mul x y ihx ihy => simp only [map_mul, ihx, ihy]
+  | star x ih => simp only [map_star, ih]
 
 theorem ext_adjoin_singleton {a : A} [FunLike F (adjoin R ({a} : Set A)) B]
     [AlgHomClass F R (adjoin R ({a} : Set A)) B] [StarHomClass F (adjoin R ({a} : Set A)) B]
@@ -793,6 +793,10 @@ protected def range
 theorem range_eq_map_top (φ : A →⋆ₐ[R] B) : φ.range = (⊤ : StarSubalgebra R A).map φ :=
   StarSubalgebra.ext fun x =>
     ⟨by rintro ⟨a, ha⟩; exact ⟨a, by simp, ha⟩, by rintro ⟨a, -, ha⟩; exact ⟨a, ha⟩⟩
+
+@[simp]
+theorem range_id : (StarAlgHom.id R A).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 end
 
@@ -863,10 +867,13 @@ variable (R : Type*) {S A B : Type*} [CommSemiring R]
   [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B]
   [Algebra R A] [Algebra R B] [IsScalarTower R S A] [IsScalarTower R S B] [Star A] [Star B]
 
-@[simps!]
 def StarAlgHom.restrictScalars (f : A →⋆ₐ[S] B) : A →⋆ₐ[R] B where
   toAlgHom := f.toAlgHom.restrictScalars R
   map_star' := map_star f
+
+@[simp]
+theorem StarAlgHom.restrictScalars_apply (f : A →⋆ₐ[S] B) (a : A) : f.restrictScalars R a = f a :=
+  rfl
 
 theorem StarAlgHom.restrictScalars_injective :
     Function.Injective (StarAlgHom.restrictScalars R : (A →⋆ₐ[S] B) → A →⋆ₐ[R] B) :=

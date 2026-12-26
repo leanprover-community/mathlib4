@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Nat.Defs
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The naturals form a linear ordered monoid
 

@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Multiplicative inverse and iteration of real logarithm
 
@@ -83,7 +80,7 @@ theorem differentiableOn_inv_log : DifferentiableOn ℝ (fun x ↦ (log x)⁻¹)
 
 theorem inv_log_isLittleO_one : (fun x ↦ (log x)⁻¹) =o[atTop] fun _ ↦ (1 : ℝ) := by
   rw [isLittleO_one_iff]
-  convert tendsto_log_atTop.inv_tendsto_atTop
+  exact tendsto_log_atTop.inv_tendsto_atTop
 
 /- ## Derivative of the iterated logarithm -/
 

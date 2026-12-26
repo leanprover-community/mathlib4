@@ -7,9 +7,6 @@ module
 
 import Mathlib.Data.List.Induction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Palindromes
 

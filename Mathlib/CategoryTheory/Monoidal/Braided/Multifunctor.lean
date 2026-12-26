@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.CurryingThree
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing braided categories from natural transformations between multifunctors
 

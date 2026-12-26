@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of degrees of polynomials
 
@@ -138,7 +135,7 @@ lemma degree_C_mul_of_mul_ne_zero (h : a * p.leadingCoeff ≠ 0) : (C a * p).deg
 
 theorem natDegree_add_coeff_mul (f g : R[X]) :
     (f * g).coeff (f.natDegree + g.natDegree) = f.coeff f.natDegree * g.coeff g.natDegree := by
-  simp only [coeff_natDegree, coeff_mul_degree_add_degree]
+  simp
 
 theorem natDegree_lt_coeff_mul (h : p.natDegree + q.natDegree < m + n) :
     (p * q).coeff (m + n) = 0 :=
@@ -343,7 +340,7 @@ lemma natDegree_eq_one : p.natDegree = 1 ↔ ∃ a ≠ 0, ∃ b, C a * X + C b =
   · rw [← hp, coeff_natDegree, leadingCoeff_eq_zero] at h
     simp_all
   · ext n
-    obtain _ | _ | n := n
+    obtain - | - | n := n
     · simp
     · simp
     · simp only [coeff_add, coeff_mul_X, coeff_C_succ, add_zero]
@@ -368,17 +365,17 @@ theorem degree_C_mul (a0 : a ≠ 0) : (C a * p).degree = p.degree := by
   rw [degree_mul, degree_C a0, zero_add]
 
 theorem natDegree_mul_C (a0 : a ≠ 0) : (p * C a).natDegree = p.natDegree := by
-  simp only [natDegree, degree_mul_C a0]
+  simp [natDegree, degree_mul_C a0]
 
 theorem natDegree_C_mul (a0 : a ≠ 0) : (C a * p).natDegree = p.natDegree := by
-  simp only [natDegree, degree_C_mul a0]
+  simp [natDegree, degree_C_mul a0]
 
 theorem natDegree_comp : natDegree (p.comp q) = natDegree p * natDegree q := by
   by_cases q0 : q.natDegree = 0
   · rw [degree_le_zero_iff.mp (natDegree_eq_zero_iff_degree_le_zero.mp q0), comp_C, natDegree_C,
       natDegree_C, mul_zero]
   · by_cases p0 : p = 0
-    · simp only [p0, zero_comp, natDegree_zero, zero_mul]
+    · simp [p0]
     · simp only [Ne, mul_eq_zero, leadingCoeff_eq_zero, p0, natDegree_comp_eq_of_mul_ne_zero,
         ne_zero_of_natDegree_gt (Nat.pos_of_ne_zero q0), not_false_eq_true, pow_ne_zero, or_self]
 

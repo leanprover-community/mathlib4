@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.ShrinkYoneda
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The restricted Yoneda functor
 
@@ -21,7 +18,7 @@ which sends `Y : D` and `X : Cᵒᵖ` to a type that is equivalent to
 
 ## References
 
-* {cite "MM92"}[S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section

@@ -15,8 +15,8 @@ Here we assume that `o` is an ordinal such that `contained C (o+1)` and `o < I`.
 corresponding to `o` is called `term I ho`, but in this informal docstring we refer to it simply as
 `o`.
 
-This section follows the proof in [scholze2019condensed] quite closely. A translation of the
-notation there is as follows:
+This section follows the proof in {cite "scholze2019condensed"}[Scholze 2019] quite closely. A
+translation of the notation there is as follows:
 
 ```
 [scholze2019condensed]                  | This file
@@ -28,15 +28,18 @@ The left map in the exact sequence      |`πs`
 The right map in the exact sequence     |`Linear_CC'`
 ```
 
-When comparing the proof of the successor case in Theorem 5.4 in [scholze2019condensed] with this
-proof, one should read the phrase "is a basis" as "is linearly independent". Also, the short exact
-sequence in [scholze2019condensed] is only proved to be left exact here (indeed, that is enough
+When comparing the proof of the successor case in Theorem 5.4 in
+{cite "scholze2019condensed"}[Scholze 2019] with this proof, one
+should read the phrase "is a basis" as "is linearly independent". Also, the short exact sequence in
+{cite "scholze2019condensed"}[Scholze 2019] is only proved to be
+left exact here (indeed, that is enough
 since we are only proving linear independence).
 
 This section is split into two sections. The first one, `ExactSequence` defines the left exact
 sequence mentioned in the previous paragraph (see `succ_mono` and `succ_exact`). It corresponds to
-the penultimate paragraph of the proof in [scholze2019condensed]. The second one, `GoodProducts`
-corresponds to the last paragraph in the proof in [scholze2019condensed].
+the penultimate paragraph of the proof in {cite "scholze2019condensed"}[Scholze 2019]. The second
+one, `GoodProducts` corresponds to the last paragraph in the proof in
+{cite "scholze2019condensed"}[Scholze 2019].
 
 For the overall proof outline see `Mathlib/Topology/Category/Profinite/Nobeling/Basic.lean`.
 
@@ -49,7 +52,7 @@ The main definitions in the section `GoodProducts` are as follows:
 
 * `MaxProducts`: the set of good products that contain the ordinal `o` (since we have
   `contained C (o+1)`, these all start with `o`).
-* `GoodProducts.sum_equiv`: the equivalence between `GoodProducts C` and the disjoint union of
+* `GoodProducts.sumEquiv`: the equivalence between `GoodProducts C` and the disjoint union of
   `MaxProducts C` and `GoodProducts (π C (ord I · < o))`.
 
 ## Main results
@@ -75,7 +78,7 @@ The main results in the section `GoodProducts` are as follows:
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -251,7 +254,7 @@ theorem CC_exact {f : LocallyConstant C ℤ} (hf : Linear_CC' C hsC ho f = 0) :
     ((continuous_swapTrue o).comp continuous_subtypeVal) _
   refine ⟨LocallyConstant.piecewise' ?_ (isClosed_C0 C hC ho)
       (isClosed_proj _ o (isClosed_C1 C hC ho)) (f.comap ⟨C₀C, h₀⟩) (f.comap ⟨C₁C, h₁⟩) ?_, ?_⟩
-  · rintro _ ⟨y, hyC, rfl⟩
+  · rintro - ⟨y, hyC, rfl⟩
     simp only [Set.mem_union]
     rw [← union_C0C1_eq C ho] at hyC
     refine hyC.imp (fun hyC ↦ ?_) (fun hyC ↦ ⟨y, hyC, rfl⟩)
@@ -322,33 +325,48 @@ theorem union_succ : GoodProducts C = GoodProducts (π C (ord I · < o)) ∪ Max
 
 /-- The inclusion map from the sum of `GoodProducts (π C (ord I · < o))` and
 `(MaxProducts C ho)` to `Products I`. -/
-def sum_to : (GoodProducts (π C (ord I · < o))) ⊕ (MaxProducts C ho) → Products I :=
+def sumTo : (GoodProducts (π C (ord I · < o))) ⊕ (MaxProducts C ho) → Products I :=
   Sum.elim Subtype.val Subtype.val
 
-theorem injective_sum_to : Function.Injective (sum_to C ho) := by
+@[deprecated (since := "2026-12-21")]
+alias sum_to := sumTo
+
+theorem injective_sumTo : Function.Injective (sumTo C ho) := by
   refine Function.Injective.sumElim Subtype.val_injective Subtype.val_injective
     (fun ⟨a,ha⟩ ⟨b,hb⟩ ↦ (fun (hab : a = b) ↦ ?_))
   rw [← hab] at hb
   have ha' := Products.prop_of_isGood C _ ha (term I ho) hb.2
-  simp only [ord_term_aux, lt_self_iff_false] at ha'
+  simp at ha'
 
-theorem sum_to_range :
-    Set.range (sum_to C ho) = GoodProducts (π C (ord I · < o)) ∪ MaxProducts C ho := by
-  have : Set.range (sum_to C ho) = _ ∪ _ := Set.Sum.elim_range _ _
+@[deprecated (since := "2026-12-21")]
+alias injective_sum_to := injective_sumTo
+
+theorem sumTo_range :
+    Set.range (sumTo C ho) = GoodProducts (π C (ord I · < o)) ∪ MaxProducts C ho := by
+  have : Set.range (sumTo C ho) = _ ∪ _ := Set.Sum.elim_range _ _
   simp_all
+
+@[deprecated (since := "2026-12-21")]
+alias sum_to_range := sumTo_range
 
 /-- The equivalence from the sum of `GoodProducts (π C (ord I · < o))` and
 `(MaxProducts C ho)` to `GoodProducts C`. -/
 noncomputable
-def sum_equiv (hsC : contained C (Order.succ o)) (ho : o < Ordinal.type (· < · : I → I → Prop)) :
+def sumEquiv (hsC : contained C (Order.succ o)) (ho : o < Ordinal.type (· < · : I → I → Prop)) :
     GoodProducts (π C (ord I · < o)) ⊕ (MaxProducts C ho) ≃ GoodProducts C :=
-  calc _ ≃ Set.range (sum_to C ho) := Equiv.ofInjective (sum_to C ho) (injective_sum_to C ho)
-       _ ≃ _ := Set.equivOfEq <| by rw [sum_to_range C ho, union_succ C hsC ho]
+  calc _ ≃ Set.range (sumTo C ho) := Equiv.ofInjective (sumTo C ho) (injective_sumTo C ho)
+       _ ≃ _ := Set.equivOfEq <| by rw [sumTo_range C ho, union_succ C hsC ho]
 
-theorem sum_equiv_comp_eval_eq_elim : eval C ∘ (sum_equiv C hsC ho).toFun =
+@[deprecated (since := "2026-12-21")]
+alias sum_equiv := sumEquiv
+
+theorem sumEquiv_comp_eval_eq_elim : eval C ∘ (sumEquiv C hsC ho).toFun =
     (Sum.elim (fun (l : GoodProducts (π C (ord I · < o))) ↦ Products.eval C l.val)
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
   ext ⟨_, _⟩ <;> [rfl; rfl]
+
+@[deprecated (since := "2026-12-21")]
+alias sum_equiv_comp_eval_eq_elim := sumEquiv_comp_eval_eq_elim
 
 /--
 Let
@@ -384,8 +402,8 @@ set_option backward.isDefEq.respectTransparency false in
 include hsC in
 theorem linearIndependent_iff_sum :
     LinearIndependent ℤ (eval C) ↔ LinearIndependent ℤ (SumEval C ho) := by
-  rw [← linearIndependent_equiv (sum_equiv C hsC ho), SumEval,
-    ← sum_equiv_comp_eval_eq_elim C hsC ho]
+  rw [← linearIndependent_equiv (sumEquiv C hsC ho), SumEval,
+    ← sumEquiv_comp_eval_eq_elim C hsC ho]
   exact Iff.rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -393,8 +411,8 @@ include hsC in
 theorem span_sum : Set.range (eval C) = Set.range (Sum.elim
     (fun (l : GoodProducts (π C (ord I · < o))) ↦ Products.eval C l.val)
     (fun (l : MaxProducts C ho) ↦ Products.eval C l.val)) := by
-  rw [← sum_equiv_comp_eval_eq_elim C hsC ho, Equiv.toFun_as_coe,
-    EquivLike.range_comp (e := sum_equiv C hsC ho)]
+  rw [← sumEquiv_comp_eval_eq_elim C hsC ho, Equiv.toFun_as_coe,
+    EquivLike.range_comp (e := sumEquiv C hsC ho)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem square_commutes : SumEval C ho ∘ Sum.inl =
@@ -410,7 +428,7 @@ theorem swapTrue_eq_true (x : I → Bool) : SwapTrue o x (term I ho) = true := b
   simp only [SwapTrue, ord_term_aux, ite_true]
 
 theorem mem_C'_eq_false : ∀ x, x ∈ C' C ho → x (term I ho) = false := by
-  rintro x ⟨_, y, _, rfl⟩
+  rintro x ⟨-, y, -, rfl⟩
   simp only [Proj, ord_term_aux, lt_self_iff_false, ite_false]
 
 /-- `List.tail` as a `Products`. -/

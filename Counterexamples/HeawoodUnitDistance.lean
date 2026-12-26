@@ -16,10 +16,11 @@ Besides being 3-regular and symmetric it has a number of interesting properties:
 it is the unique (3,6)-cage, it can be embedded on the torus with dual `K₇` and so on.
 
 In 1972 Chvátal wrote of a "suspicion" that the Heawood graph was not unit-distance embeddable
-into the Euclidean plane (Problem 21 in [chvatal1972]). In 2009 Gerbracht disproved the suspicion
-by presenting an explicit embedding [gerbracht2009], but the embeddings presented there are
-very hard to describe: the minimal polynomials of their vertex coordinates go up to degree 79.
-Other embeddings found since then, such as the one in [hong2014], suffer from the same
+into the Euclidean plane (Problem 21 in {cite "chvatal1972"}[Chvátal–Klarner–Knuth 1972]). In 2009
+Gerbracht disproved the suspicion by presenting an explicit embedding
+{cite "gerbracht2009"}[Gerbracht 2009], but the embeddings presented there are very hard to
+describe: the minimal polynomials of their vertex coordinates go up to degree 79. Other embeddings
+found since then, such as the one in {cite "hong2014"}[Hong–Ismailescu 2014], suffer from the same
 complexity issue.
 
 This file formalises a much simpler embedding, independently found by Moritz Firsching [in July 2016](https://mathoverflow.net/q/244604)
