@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public import Mathlib.Data.ENat.Basic
 public import Mathlib.Data.Finset.Update
 public import Mathlib.Data.Prod.TProd
 public import Mathlib.Data.Set.UnionLift
@@ -43,15 +44,14 @@ theorem measurable_to_countable' [MeasurableSpace α] [Countable α] [Measurable
     (h : ∀ x, MeasurableSet (f ⁻¹' {x})) : Measurable f :=
   measurable_to_countable fun y => h (f y)
 
-set_option backward.isDefEq.respectTransparency false in
 theorem ENat.measurable_iff {α : Type*} [MeasurableSpace α] {f : α → ℕ∞} :
     Measurable f ↔ ∀ n : ℕ, MeasurableSet (f ⁻¹' {↑n}) := by
   refine ⟨fun hf n ↦ hf <| measurableSet_singleton _, fun h ↦ measurable_to_countable' fun n ↦ ?_⟩
   cases n with
   | top =>
-    rw [← WithTop.none_eq_top, ← compl_range_some, preimage_compl, ← iUnion_singleton_eq_range,
-      preimage_iUnion]
-    exact .compl <| .iUnion h
+    convert MeasurableSet.compl <| .iUnion h
+    ext a
+    cases ha : f a <;> simp [ha]
   | coe n => exact h n
 
 theorem measurable_unit [MeasurableSpace α] (f : Unit → α) : Measurable f :=
