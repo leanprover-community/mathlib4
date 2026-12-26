@@ -17,7 +17,8 @@ example of a proof needing to construct a sequence by induction in the middle of
 
 ## References
 
-* H. Hofer and C. Viterbo, _The Weinstein conjecture in the presence of holomorphic spheres_
+* {cite "hofer_viterbo1992"}[H. Hofer, C. Viterbo,
+  _The Weinstein conjecture in the presence of holomorphic spheres_]
 -/
 
 public section

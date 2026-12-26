@@ -54,7 +54,7 @@ earlier file and give it a proper API.
 
 ## References
 
-{cite "Graham1983"}[_Applications of the FKG Inequality and Its Relatives_, Graham]
+* {cite "Graham1983"}[R. L. Graham, _Applications of the FKG Inequality and Its Relatives_]
 -/
 
 public section

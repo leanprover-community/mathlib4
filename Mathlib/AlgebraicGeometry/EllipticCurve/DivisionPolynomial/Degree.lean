@@ -43,7 +43,7 @@ polynomials `preΨₙ`, `ΨSqₙ`, and `Φₙ` all have their expected leading t
 
 ## References
 
-{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

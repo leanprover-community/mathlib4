@@ -39,7 +39,7 @@ abbreviation for `WeierstrassCurve` that can be converted using `WeierstrassCurv
 
 ## References
 
-{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 

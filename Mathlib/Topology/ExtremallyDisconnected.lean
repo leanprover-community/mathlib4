@@ -27,7 +27,7 @@ compact Hausdorff spaces.
 
 ## References
 
-{cite "gleason1958"}[Gleason, _Projective topological spaces_]
+* {cite "gleason1958"}[A. M. Gleason, _Projective topological spaces_]
 -/
 
 @[expose] public section

@@ -21,7 +21,7 @@ In a proper metric space, sets admitting a finite cover are precisely the relati
 
 ## References
 
-{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], Section 4.2.
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_], Section 4.2
 -/
 
 @[expose] public section

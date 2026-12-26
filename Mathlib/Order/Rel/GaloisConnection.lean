@@ -26,8 +26,8 @@ We define `R.leftFixedPoints` (resp. `R.rightFixedPoints`) as the set of fixed p
 
 ## References
 
-⋆ Engendrement de topologies, démontrabilité et opérations sur les sous-topos, Olivia Caramello and
-  Laurent Lafforgue (in preparation)
+* {cite "caramello_lafforgue2025"}[O. Caramello, L. Lafforgue,
+  _Engendrement de topologies de Grothendieck, démontrabilité et opérations sur les sous-topos_]
 
 ## Tags
 

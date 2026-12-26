@@ -71,10 +71,12 @@ family of measures using `inducedFamily` and `partialTraj κ a`. Then we build a
 
 ## References
 
-We follow the proof of Theorem 8.24 in
-{cite "kallenberg2021"}[O. Kallenberg, _Foundations of Modern Probability_]. For a more detailed
-proof in the case of constant kernels (i.e. measures),
-see Proposition 10.6.1 in {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_].
+We follow the proof of Theorem 8.24 in {cite "kallenberg2021"}[Kallenberg 2021].
+For a more detailed proof in the case of constant kernels (i.e. measures),
+see Proposition 10.6.1 in {cite "cohn2013measure"}[Cohn 2013].
+
+* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
+* {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_]
 
 ## Tags
 

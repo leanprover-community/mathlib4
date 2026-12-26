@@ -77,8 +77,8 @@ set_option linter.style.longLine false in
 /-!
 ## References
 
-{cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
-_Data Types as Quotients of Polynomial Functors_]
+* {cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+  _Data Types as Quotients of Polynomial Functors_]
 -/
 
 universe u

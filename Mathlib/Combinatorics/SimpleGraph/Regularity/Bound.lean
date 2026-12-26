@@ -27,7 +27,7 @@ This entire file is internal to the proof of Szemerédi Regularity Lemma.
 
 ## References
 
-{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
+* {cite "srl_itp"}[Y. Dillies, B. Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section

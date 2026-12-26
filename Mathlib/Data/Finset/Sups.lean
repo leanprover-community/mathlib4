@@ -35,7 +35,7 @@ We define the following notation in scope `FinsetFamily`:
 
 ## References
 
-{cite "bollobas1986"}[B. Bollobás, _Combinatorics_]
+* {cite "bollobas1986"}[B. Bollobás, _Combinatorics_]
 -/
 
 @[expose] public section

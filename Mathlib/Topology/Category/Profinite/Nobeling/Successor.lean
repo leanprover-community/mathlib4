@@ -19,7 +19,7 @@ This section follows the proof in {cite "scholze2019condensed"}[Scholze 2019] qu
 translation of the notation there is as follows:
 
 ```
-[scholze2019condensed]                  | This file
+Scholze 2019                            | This file
 `S₀`                                    |`C0`
 `S₁`                                    |`C1`
 `\overline{S}`                          |`π C (ord I · < o)

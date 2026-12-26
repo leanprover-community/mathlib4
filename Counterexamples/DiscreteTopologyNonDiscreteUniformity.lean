@@ -75,7 +75,8 @@ This induces the discrete topology, as proven in `TopIsDiscrete` and the `atTop`
 Since most of the statements evolve around membership of explicit natural numbers (framed by some
 inequality) to explicit subsets, many proofs are easily closed by `aesop` or `omega` or `linarith`.
 
-### References
+## References
+
 * {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], Chapter II
 -/
 

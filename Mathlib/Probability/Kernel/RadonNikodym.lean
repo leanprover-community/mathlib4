@@ -67,7 +67,7 @@ Uniqueness results: if `κ = η.withDensity f + ξ` for measurable `f` and `ξ` 
 
 ## References
 
-Theorem 1.28 in {cite "kallenberg2017"}[O. Kallenberg, Random Measures, Theory and Applications].
+* {cite "kallenberg2017"}[O. Kallenberg, _Random Measures, Theory and Applications_], Theorem 1.28
 -/
 
 @[expose] public section

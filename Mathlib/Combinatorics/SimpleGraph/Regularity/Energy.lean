@@ -22,7 +22,7 @@ has an energy greater than the previous one plus some fixed constant.
 
 ## References
 
-{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
+* {cite "srl_itp"}[Y. Dillies, B. Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section

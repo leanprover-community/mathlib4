@@ -50,10 +50,11 @@ convergence theorems.
 * `MeasureTheory.Submartingale.mul_lintegral_upcrossings_le_lintegral_pos_part`: the inequality
   obtained by taking the supremum on both sides of Doob's upcrossing estimate.
 
-### References
+## References
 
-We mostly follow the proof from
-{cite "kallenberg2021"}[Kallenberg, _Foundations of modern probability_]
+We mostly follow the proof from {cite "kallenberg2021"}[Kallenberg 2021].
+
+* {cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_]
 -/
 
 @[expose] public section

@@ -46,8 +46,8 @@ and do not have `map (Int.castRingHom R)` interfering all the time.
 
 ## References
 
-{cite "ponton2020chebyshev"}[Lionel Ponton, _Roots of the Chebyshev polynomials: A purely algebraic
-approach_]
+* {cite "ponton2020chebyshev"}[L. Ponton,
+  _Roots of Chebyshev polynomials: a purely algebraic approach_]
 
 ## TODO
 

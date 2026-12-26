@@ -57,7 +57,7 @@ rather late in this file in order to immediately relate them to the lattice stru
 
 ## References
 
-*  {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 
 Important note: Bourbaki requires that a filter on `X` cannot contain all sets of `X`, which
 we do _not_ require. This gives `Filter X` better formal properties, in particular a bottom element
