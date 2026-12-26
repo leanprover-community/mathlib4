@@ -367,7 +367,7 @@ variable {ι : Type*} {𝔸 𝔸' : Type*} [NormedRing 𝔸] [NormedCommRing �
   {g' : ι → E →L[𝕜] 𝔸'}
 
 @[fun_prop]
-theorem hasStrictFDerivAt_list_prod' [Finite ι] {l : List ι} {x : ι → 𝔸} :
+theorem hasStrictFDerivAt_listProd [Finite ι] {l : List ι} {x : ι → 𝔸} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.map x).prod)
       (∑ i : Fin l.length, ((l.take i).map x).prod •
         proj l[i] <• ((l.drop (.succ i)).map x).prod) x := by
@@ -380,7 +380,7 @@ theorem hasStrictFDerivAt_list_prod' [Finite ι] {l : List ι} {x : ι → 𝔸}
       (by ext; simp [Fin.sum_univ_succ, Finset.mul_sum, mul_assoc, add_comm])
 
 @[fun_prop]
-theorem hasStrictFDerivAt_list_prod_finRange' {n : ℕ} {x : Fin n → 𝔸} :
+theorem hasStrictFDerivAt_listProd_finRange {n : ℕ} {x : Fin n → 𝔸} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ ((List.finRange n).map x).prod)
       (∑ i : Fin n, (((List.finRange n).take i).map x).prod •
         proj i <• (((List.finRange n).drop (.succ i)).map x).prod) x :=
@@ -388,7 +388,7 @@ theorem hasStrictFDerivAt_list_prod_finRange' {n : ℕ} {x : Fin n → 𝔸} :
     Finset.sum_equiv (finCongr List.length_finRange) (by simp) (by simp)
 
 @[fun_prop]
-theorem hasStrictFDerivAt_list_prod_attach' {l : List ι} {x : {i // i ∈ l} → 𝔸} :
+theorem hasStrictFDerivAt_listProd_attach {l : List ι} {x : {i // i ∈ l} → 𝔸} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.attach.map x).prod)
       (∑ i : Fin l.length, ((l.attach.take i).map x).prod •
         proj l.attach[i.cast List.length_attach.symm] <•
@@ -397,21 +397,21 @@ theorem hasStrictFDerivAt_list_prod_attach' {l : List ι} {x : {i // i ∈ l} �
     Finset.sum_equiv (finCongr List.length_attach.symm) (by simp) (by simp)
 
 @[fun_prop]
-theorem hasFDerivAt_list_prod' [Finite ι] {l : List ι} {x : ι → 𝔸'} :
+theorem hasFDerivAt_listProd [Finite ι] {l : List ι} {x : ι → 𝔸'} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.map x).prod)
       (∑ i : Fin l.length, ((l.take i).map x).prod •
         proj l[i] <• ((l.drop (.succ i)).map x).prod) x :=
   hasStrictFDerivAt_list_prod'.hasFDerivAt
 
 @[fun_prop]
-theorem hasFDerivAt_list_prod_finRange' {n : ℕ} {x : Fin n → 𝔸} :
+theorem hasFDerivAt_listProd_finRange {n : ℕ} {x : Fin n → 𝔸} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ ((List.finRange n).map x).prod)
       (∑ i : Fin n, (((List.finRange n).take i).map x).prod •
         proj i <• (((List.finRange n).drop (.succ i)).map x).prod) x :=
   hasStrictFDerivAt_list_prod_finRange'.hasFDerivAt
 
 @[fun_prop]
-theorem hasFDerivAt_list_prod_attach' {l : List ι} {x : {i // i ∈ l} → 𝔸} :
+theorem hasFDerivAt_listProd_attach {l : List ι} {x : {i // i ∈ l} → 𝔸} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.attach.map x).prod)
       (∑ i : Fin l.length, ((l.attach.take i).map x).prod •
         (proj l.attach[i.cast List.length_attach.symm]) <•
@@ -424,7 +424,7 @@ Auxiliary lemma for `hasStrictFDerivAt_multiset_prod`.
 For `NormedCommRing 𝔸'`, can rewrite as `Multiset` using `Multiset.prod_coe`.
 -/
 @[fun_prop]
-theorem hasStrictFDerivAt_list_prod [DecidableEq ι] [Finite ι] {l : List ι} {x : ι → 𝔸'} :
+theorem hasStrictFDerivAt_listProd_of_comm [DecidableEq ι] [Finite ι] {l : List ι} {x : ι → 𝔸'} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (l.map x).prod)
       (l.map fun i ↦ ((l.erase i).map x).prod • proj i).sum x := by
   refine hasStrictFDerivAt_list_prod'.congr_fderiv ?_
@@ -436,13 +436,13 @@ theorem hasStrictFDerivAt_list_prod [DecidableEq ι] [Finite ι] {l : List ι} {
     ext; simp only [smul_apply, op_smul_eq_smul, smul_eq_mul]; ring
 
 @[fun_prop]
-theorem hasStrictFDerivAt_multiset_prod [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
+theorem hasStrictFDerivAt_multisetProd [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
     HasStrictFDerivAt (𝕜 := 𝕜) (fun x ↦ (u.map x).prod)
       (u.map (fun i ↦ ((u.erase i).map x).prod • proj i)).sum x :=
   u.inductionOn fun l ↦ by simpa using hasStrictFDerivAt_list_prod
 
 @[fun_prop]
-theorem hasFDerivAt_multiset_prod [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
+theorem hasFDerivAt_multisetProd [DecidableEq ι] [Finite ι] {u : Multiset ι} {x : ι → 𝔸'} :
     HasFDerivAt (𝕜 := 𝕜) (fun x ↦ (u.map x).prod)
       (Multiset.sum (u.map (fun i ↦ ((u.erase i).map x).prod • proj i))) x :=
   hasStrictFDerivAt_multiset_prod.hasFDerivAt
@@ -459,7 +459,7 @@ theorem hasFDerivAt_finsetProd [DecidableEq ι] [Finite ι] {x : ι → 𝔸'} :
 section Comp
 
 @[fun_prop]
-theorem HasStrictFDerivAt.list_prod' {l : List ι} {x : E}
+theorem HasStrictFDerivAt.listProd {l : List ι} {x : E}
     (h : ∀ i ∈ l, HasStrictFDerivAt (f i ·) (f' i) x) :
     HasStrictFDerivAt (fun x ↦ (l.map (f · x)).prod)
       (∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
@@ -475,7 +475,7 @@ theorem HasStrictFDerivAt.list_prod' {l : List ι} {x : E}
 Unlike `HasFDerivAt.finsetProd`, supports non-commutative multiply and duplicate elements.
 -/
 @[fun_prop]
-theorem HasFDerivAt.list_prod' {l : List ι} {x : E}
+theorem HasFDerivAt.listProd {l : List ι} {x : E}
     (h : ∀ i ∈ l, HasFDerivAt (f i ·) (f' i) x) :
     HasFDerivAt (fun x ↦ (l.map (f · x)).prod)
       (∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
@@ -488,7 +488,7 @@ theorem HasFDerivAt.list_prod' {l : List ι} {x : E}
     proj_apply, pi_apply]
 
 @[fun_prop]
-theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
+theorem HasFDerivWithinAt.listProd {l : List ι} {x : E}
     (h : ∀ i ∈ l, HasFDerivWithinAt (f i ·) (f' i) s x) :
     HasFDerivWithinAt (fun x ↦ (l.map (f · x)).prod)
       (∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
@@ -500,14 +500,14 @@ theorem HasFDerivWithinAt.list_prod' {l : List ι} {x : E}
   simp_rw [List.map_take, List.map_drop, List.map_map, comp_apply, sum_apply, smul_apply,
     proj_apply, pi_apply]
 
-theorem fderiv_list_prod' {l : List ι} {x : E}
+theorem fderiv_listProd {l : List ι} {x : E}
     (h : ∀ i ∈ l, DifferentiableAt 𝕜 (f i ·) x) :
     fderiv 𝕜 (fun x ↦ (l.map (f · x)).prod) x =
       ∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
         (fderiv 𝕜 (fun x ↦ f l[i] x) x) <• ((l.drop (.succ i)).map (f · x)).prod :=
   (HasFDerivAt.list_prod' fun i hi ↦ (h i hi).hasFDerivAt).fderiv
 
-theorem fderivWithin_list_prod' {l : List ι} {x : E}
+theorem fderivWithin_listProd {l : List ι} {x : E}
     (hxs : UniqueDiffWithinAt 𝕜 s x) (h : ∀ i ∈ l, DifferentiableWithinAt 𝕜 (f i ·) s x) :
     fderivWithin 𝕜 (fun x ↦ (l.map (f · x)).prod) s x =
       ∑ i : Fin l.length, ((l.take i).map (f · x)).prod •
@@ -515,7 +515,7 @@ theorem fderivWithin_list_prod' {l : List ι} {x : E}
   (HasFDerivWithinAt.list_prod' fun i hi ↦ (h i hi).hasFDerivWithinAt).fderivWithin hxs
 
 @[fun_prop]
-theorem HasStrictFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
+theorem HasStrictFDerivAt.multisetProd [DecidableEq ι] {u : Multiset ι} {x : E}
     (h : ∀ i ∈ u, HasStrictFDerivAt (g i ·) (g' i) x) :
     HasStrictFDerivAt (fun x ↦ (u.map (g · x)).prod)
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • g' i).sum x := by
@@ -529,7 +529,7 @@ theorem HasStrictFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
 Unlike `HasFDerivAt.finsetProd`, supports duplicate elements.
 -/
 @[fun_prop]
-theorem HasFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
+theorem HasFDerivAt.multisetProd [DecidableEq ι] {u : Multiset ι} {x : E}
     (h : ∀ i ∈ u, HasFDerivAt (g i ·) (g' i) x) :
     HasFDerivAt (fun x ↦ (u.map (g · x)).prod)
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • g' i).sum x := by
@@ -539,7 +539,7 @@ theorem HasFDerivAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
 @[fun_prop]
-theorem HasFDerivWithinAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
+theorem HasFDerivWithinAt.multisetProd [DecidableEq ι] {u : Multiset ι} {x : E}
     (h : ∀ i ∈ u, HasFDerivWithinAt (g i ·) (g' i) s x) :
     HasFDerivWithinAt (fun x ↦ (u.map (g · x)).prod)
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • g' i).sum s x := by
@@ -549,13 +549,13 @@ theorem HasFDerivWithinAt.multiset_prod [DecidableEq ι] {u : Multiset ι} {x : 
       hasFDerivWithinAt_pi.mpr fun i ↦ h (Subtype.val i) i.prop)
     (by ext; simp [Finset.sum_multiset_map_count, u.erase_attach_map (g · x)])
 
-theorem fderiv_multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
+theorem fderiv_multisetProd [DecidableEq ι] {u : Multiset ι} {x : E}
     (h : ∀ i ∈ u, DifferentiableAt 𝕜 (g i ·) x) :
     fderiv 𝕜 (fun x ↦ (u.map (g · x)).prod) x =
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • fderiv 𝕜 (g i) x).sum :=
   (HasFDerivAt.multiset_prod fun i hi ↦ (h i hi).hasFDerivAt).fderiv
 
-theorem fderivWithin_multiset_prod [DecidableEq ι] {u : Multiset ι} {x : E}
+theorem fderivWithin_multisetProd [DecidableEq ι] {u : Multiset ι} {x : E}
     (hxs : UniqueDiffWithinAt 𝕜 s x) (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (g i ·) s x) :
     fderivWithin 𝕜 (fun x ↦ (u.map (g · x)).prod) s x =
       (u.map fun i ↦ ((u.erase i).map (g · x)).prod • fderivWithin 𝕜 (g i) s x).sum :=

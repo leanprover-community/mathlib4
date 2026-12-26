@@ -135,10 +135,11 @@ Unfold lemma for `detAux`.
 
 See also `detAux_def''` which allows you to vary the basis.
 -/
-theorem detAux_def' (b : Basis ι A M) (f : M →ₗ[A] M) :
+theorem detAux_mk (b : Basis ι A M) (f : M →ₗ[A] M) :
     LinearMap.detAux (Trunc.mk b) f = Matrix.det (LinearMap.toMatrix b b f) := (rfl)
 
-theorem detAux_def'' {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (tb : Trunc <| Basis ι A M)
+theorem detAux_eq_det_toMatrix {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    (tb : Trunc <| Basis ι A M)
     (b' : Basis ι' A M) (f : M →ₗ[A] M) :
     LinearMap.detAux tb f = Matrix.det (LinearMap.toMatrix b' b' f) := by
   induction tb using Trunc.induction_on with

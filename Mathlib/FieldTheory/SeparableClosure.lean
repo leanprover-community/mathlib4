@@ -400,18 +400,20 @@ section Tower
 
 variable [Algebra E K] [IsScalarTower F E K]
 
-theorem lift_sepDegree_bot' : Cardinal.lift.{v} (sepDegree F (⊥ : IntermediateField E K)) =
+theorem lift_sepDegree_bot_of_isScalarTower :
+    Cardinal.lift.{v} (sepDegree F (⊥ : IntermediateField E K)) =
     Cardinal.lift.{w} (sepDegree F E) :=
   lift_sepDegree_eq_of_equiv _ _ _ ((botEquiv E K).restrictScalars F)
 
-theorem lift_insepDegree_bot' : Cardinal.lift.{v} (insepDegree F (⊥ : IntermediateField E K)) =
+theorem lift_insepDegree_bot_of_isScalarTower :
+    Cardinal.lift.{v} (insepDegree F (⊥ : IntermediateField E K)) =
     Cardinal.lift.{w} (insepDegree F E) :=
   lift_insepDegree_eq_of_equiv _ _ _ ((botEquiv E K).restrictScalars F)
 
 variable {F}
 
 @[simp]
-theorem finInsepDegree_bot' :
+theorem finInsepDegree_bot_of_isScalarTower :
     finInsepDegree F (⊥ : IntermediateField E K) = finInsepDegree F E := by
   simpa only [Cardinal.toNat_lift] using! congr($(lift_insepDegree_bot' F E K).toNat)
 
@@ -430,11 +432,12 @@ theorem finInsepDegree_top : finInsepDegree F (⊤ : IntermediateField E K) = fi
 variable (K : Type v) [Field K] [Algebra F K] [Algebra E K] [IsScalarTower F E K]
 
 @[simp]
-theorem sepDegree_bot' : sepDegree F (⊥ : IntermediateField E K) = sepDegree F E :=
+theorem sepDegree_bot_of_isScalarTower : sepDegree F (⊥ : IntermediateField E K) = sepDegree F E :=
   sepDegree_eq_of_equiv _ _ _ ((botEquiv E K).restrictScalars F)
 
 @[simp]
-theorem insepDegree_bot' : insepDegree F (⊥ : IntermediateField E K) = insepDegree F E :=
+theorem insepDegree_bot_of_isScalarTower :
+    insepDegree F (⊥ : IntermediateField E K) = insepDegree F E :=
   insepDegree_eq_of_equiv _ _ _ ((botEquiv E K).restrictScalars F)
 
 variable (F) in

@@ -104,13 +104,13 @@ theorem intValuation.map_zero' : v.intValuationDef 0 = 0 :=
   v.intValuationDef_if_pos rfl
 
 /-- The `v`-adic valuation of `1 : R` equals 1. -/
-theorem intValuation.map_one' : v.intValuationDef 1 = 1 := by
+theorem intValuationDef_one : v.intValuationDef 1 = 1 := by
   rw [v.intValuationDef_if_neg one_ne_zero, Ideal.span_singleton_one, ← Ideal.one_eq_top,
     Associates.mk_one, Associates.factors_one, Associates.count_zero v.associates_irreducible,
     Int.ofNat_zero, neg_zero, exp_zero]
 
 /-- The `v`-adic valuation of a product equals the product of the valuations. -/
-theorem intValuation.map_mul' (x y : R) :
+theorem intValuationDef_mul (x y : R) :
     v.intValuationDef (x * y) = v.intValuationDef x * v.intValuationDef y := by
   simp only [intValuationDef]
   by_cases hx : x = 0
@@ -132,7 +132,7 @@ theorem intValuation.le_max_iff_min_le {a b c : ℕ} :
     ← min_le_iff]
 
 /-- The `v`-adic valuation of a sum is bounded above by the maximum of the valuations. -/
-theorem intValuation.map_add_le_max' (x y : R) :
+theorem intValuationDef_add_le_max (x y : R) :
     v.intValuationDef (x + y) ≤ max (v.intValuationDef x) (v.intValuationDef y) := by
   by_cases hx : x = 0
   · rw [hx, zero_add]

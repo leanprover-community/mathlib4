@@ -92,7 +92,7 @@ theorem one_rpow (x : ℝ) : (1 : ℝ≥0) ^ x = 1 :=
 theorem rpow_add {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y + z) = x ^ y * x ^ z :=
   NNReal.eq <| Real.rpow_add ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hx) _ _
 
-theorem rpow_add' (h : y + z ≠ 0) (x : ℝ≥0) : x ^ (y + z) = x ^ y * x ^ z :=
+theorem rpow_add_of_add_ne_zero (h : y + z ≠ 0) (x : ℝ≥0) : x ^ (y + z) = x ^ y * x ^ z :=
   NNReal.eq <| Real.rpow_add' x.val_nonneg h
 
 lemma rpow_add_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y + n) = x ^ y * x ^ n := by
@@ -107,16 +107,20 @@ lemma rpow_sub_intCast (hx : x ≠ 0) (y : ℝ) (n : ℤ) : x ^ (y - n) = x ^ y 
 lemma rpow_sub_natCast (hx : x ≠ 0) (y : ℝ) (n : ℕ) : x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_natCast (mod_cast hx) _ _
 
-lemma rpow_add_intCast' {n : ℤ} (h : y + n ≠ 0) (x : ℝ≥0) : x ^ (y + n) = x ^ y * x ^ n := by
+lemma rpow_add_intCast_of_add_ne_zero {n : ℤ} (h : y + n ≠ 0) (x : ℝ≥0) :
+    x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_intCast' (mod_cast x.val_nonneg) h
 
-lemma rpow_add_natCast' {n : ℕ} (h : y + n ≠ 0) (x : ℝ≥0) : x ^ (y + n) = x ^ y * x ^ n := by
+lemma rpow_add_natCast_of_add_ne_zero {n : ℕ} (h : y + n ≠ 0) (x : ℝ≥0) :
+    x ^ (y + n) = x ^ y * x ^ n := by
   ext; exact Real.rpow_add_natCast' (mod_cast x.val_nonneg) h
 
-lemma rpow_sub_intCast' {n : ℤ} (h : y - n ≠ 0) (x : ℝ≥0) : x ^ (y - n) = x ^ y / x ^ n := by
+lemma rpow_sub_intCast_of_sub_ne_zero {n : ℤ} (h : y - n ≠ 0) (x : ℝ≥0) :
+    x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_intCast' (mod_cast x.val_nonneg) h
 
-lemma rpow_sub_natCast' {n : ℕ} (h : y - n ≠ 0) (x : ℝ≥0) : x ^ (y - n) = x ^ y / x ^ n := by
+lemma rpow_sub_natCast_of_sub_ne_zero {n : ℕ} (h : y - n ≠ 0) (x : ℝ≥0) :
+    x ^ (y - n) = x ^ y / x ^ n := by
   ext; exact Real.rpow_sub_natCast' (mod_cast x.val_nonneg) h
 
 lemma rpow_add_one (hx : x ≠ 0) (y : ℝ) : x ^ (y + 1) = x ^ y * x := by
@@ -125,10 +129,10 @@ lemma rpow_add_one (hx : x ≠ 0) (y : ℝ) : x ^ (y + 1) = x ^ y * x := by
 lemma rpow_sub_one (hx : x ≠ 0) (y : ℝ) : x ^ (y - 1) = x ^ y / x := by
   simpa using rpow_sub_natCast hx y 1
 
-lemma rpow_add_one' (h : y + 1 ≠ 0) (x : ℝ≥0) : x ^ (y + 1) = x ^ y * x := by
+lemma rpow_add_one_of_add_ne_zero (h : y + 1 ≠ 0) (x : ℝ≥0) : x ^ (y + 1) = x ^ y * x := by
   rw [rpow_add' h, rpow_one]
 
-lemma rpow_one_add' (h : 1 + y ≠ 0) (x : ℝ≥0) : x ^ (1 + y) = x * x ^ y := by
+lemma rpow_one_add_of_add_ne_zero (h : 1 + y ≠ 0) (x : ℝ≥0) : x ^ (1 + y) = x * x ^ y := by
   rw [rpow_add' h, rpow_one]
 
 theorem rpow_add_of_nonneg (x : ℝ≥0) {y z : ℝ} (hy : 0 ≤ y) (hz : 0 ≤ z) :
@@ -159,13 +163,13 @@ theorem rpow_neg_one (x : ℝ≥0) : x ^ (-1 : ℝ) = x⁻¹ := by simp [rpow_ne
 theorem rpow_sub {x : ℝ≥0} (hx : x ≠ 0) (y z : ℝ) : x ^ (y - z) = x ^ y / x ^ z :=
   NNReal.eq <| Real.rpow_sub ((NNReal.coe_pos.trans pos_iff_ne_zero).mpr hx) y z
 
-theorem rpow_sub' (h : y - z ≠ 0) (x : ℝ≥0) : x ^ (y - z) = x ^ y / x ^ z :=
-  NNReal.eq <| Real.rpow_sub' x.val_nonneg h
+theorem rpow_sub_of_sub_ne_zero (h : y - z ≠ 0) (x : ℝ≥0) :
+    x ^ (y - z) = x ^ y / x ^ z := NNReal.eq <| Real.rpow_sub_of_sub_ne_zero x.val_nonneg h
 
-lemma rpow_sub_one' (h : y - 1 ≠ 0) (x : ℝ≥0) : x ^ (y - 1) = x ^ y / x := by
+lemma rpow_sub_one_of_sub_ne_zero (h : y - 1 ≠ 0) (x : ℝ≥0) : x ^ (y - 1) = x ^ y / x := by
   rw [rpow_sub' h, rpow_one]
 
-lemma rpow_one_sub' (h : 1 - y ≠ 0) (x : ℝ≥0) : x ^ (1 - y) = x / x ^ y := by
+lemma rpow_one_sub_of_sub_ne_zero (h : 1 - y ≠ 0) (x : ℝ≥0) : x ^ (1 - y) = x / x ^ y := by
   rw [rpow_sub' h, rpow_one]
 
 theorem rpow_inv_rpow_self {y : ℝ} (hy : y ≠ 0) (x : ℝ≥0) : (x ^ y) ^ (1 / y) = x := by

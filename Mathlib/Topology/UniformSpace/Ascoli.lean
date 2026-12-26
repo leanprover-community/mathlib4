@@ -261,7 +261,7 @@ subset of `X → Y`.
 This is a version of `EquicontinuousOn.comap_uniformOnFun_eq` stated in terms of `IsUniformInducing`
 for convenience.
 -/
-lemma EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi' [UniformSpace ι]
+lemma EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict [UniformSpace ι]
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) :
     IsUniformInducing (UniformOnFun.ofFun 𝔖 ∘ F) ↔
@@ -304,7 +304,7 @@ subset of `X → Y`.
 This is a consequence of `EquicontinuousOn.comap_uniformOnFun_eq` stated in terms of `IsInducing`
 for convenience.
 -/
-lemma EquicontinuousOn.inducing_uniformOnFun_iff_pi' [TopologicalSpace ι]
+lemma EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict [TopologicalSpace ι]
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) :
     IsInducing (UniformOnFun.ofFun 𝔖 ∘ F) ↔
@@ -342,7 +342,7 @@ lemma EquicontinuousOn.isInducing_uniformOnFun_iff_pi [TopologicalSpace ι]
 `Y` a uniform space, `F : ι → (X → Y)` a family equicontinuous on each `K ∈ 𝔖`, and `ℱ` a filter
 on `ι`. Then, `F` tends to `f : X → Y` along `ℱ` _uniformly on each `K ∈ 𝔖`_ iff it tends to `f`
 _pointwise on `⋃₀ 𝔖`_ along `ℱ`. -/
-theorem EquicontinuousOn.tendsto_uniformOnFun_iff_pi'
+theorem EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict
     {𝔖 : Set (Set X)} (𝔖_compact : ∀ K ∈ 𝔖, IsCompact K)
     (F_eqcont : ∀ K ∈ 𝔖, EquicontinuousOn F K) (ℱ : Filter ι) (f : X → Y) :
     Tendsto (UniformOnFun.ofFun 𝔖 ∘ F) ℱ (𝓝 <| UniformOnFun.ofFun 𝔖 f) ↔

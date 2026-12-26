@@ -47,7 +47,7 @@ theorem summable_mul_of_summable_norm [CompleteSpace R] {f : ι → R} {g : ι' 
     Summable fun x : ι × ι' => f x.1 * g x.2 :=
   (hf.mul_norm hg).of_norm
 
-theorem summable_mul_of_summable_norm' {f : ι → R} {g : ι' → R}
+theorem summable_mul_of_summable_norm_of_summable {f : ι → R} {g : ι' → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     Summable fun x : ι × ι' => f x.1 * g x.2 := by
@@ -72,7 +72,7 @@ theorem tsum_mul_tsum_of_summable_norm [CompleteSpace R] {f : ι → R} {g : ι'
     ((∑' x, f x) * ∑' y, g y) = ∑' z : ι × ι', f z.1 * g z.2 :=
   hf.of_norm.tsum_mul_tsum hg.of_norm (summable_mul_of_summable_norm hf hg)
 
-theorem tsum_mul_tsum_of_summable_norm' {f : ι → R} {g : ι' → R}
+theorem tsum_mul_tsum_of_summable_norm_of_summable {f : ι → R} {g : ι' → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     ((∑' x, f x) * ∑' y, g y) = ∑' z : ι × ι', f z.1 * g z.2 :=
@@ -105,7 +105,7 @@ theorem summable_norm_sum_mul_antidiagonal_of_summable_norm {f g : ℕ → R}
       norm_sum_le _ _
     _ ≤ ∑ kl ∈ antidiagonal n, ‖f kl.1‖ * ‖g kl.2‖ := by gcongr; apply norm_mul_le
 
-theorem summable_sum_mul_antidiagonal_of_summable_norm' {f g : ℕ → R}
+theorem summable_sum_mul_antidiagonal_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     Summable fun n => ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 :=
@@ -121,7 +121,7 @@ theorem tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm [CompleteSpace R
     ((∑' n, f n) * ∑' n, g n) = ∑' n, ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 :=
   hf.of_norm.tsum_mul_tsum_eq_tsum_sum_antidiagonal hg.of_norm (summable_mul_of_summable_norm hf hg)
 
-theorem tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm' {f g : ℕ → R}
+theorem tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     ((∑' n, f n) * ∑' n, g n) = ∑' n, ∑ kl ∈ antidiagonal n, f kl.1 * g kl.2 :=
@@ -132,7 +132,7 @@ theorem summable_norm_sum_mul_range_of_summable_norm {f g : ℕ → R} (hf : Sum
   simp_rw [← sum_antidiagonal_eq_sum_range_succ fun k l => f k * g l]
   exact summable_norm_sum_mul_antidiagonal_of_summable_norm hf hg
 
-theorem summable_sum_mul_range_of_summable_norm' {f g : ℕ → R}
+theorem summable_sum_mul_range_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     Summable fun n => ∑ k ∈ range (n + 1), f k * g (n - k) := by
@@ -156,14 +156,14 @@ theorem hasSum_sum_range_mul_of_summable_norm [CompleteSpace R] {f g : ℕ → R
   convert (summable_norm_sum_mul_range_of_summable_norm hf hg).of_norm.hasSum
   exact tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm hf hg
 
-theorem tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm' {f g : ℕ → R}
+theorem tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     ((∑' n, f n) * ∑' n, g n) = ∑' n, ∑ k ∈ range (n + 1), f k * g (n - k) := by
   simp_rw [← sum_antidiagonal_eq_sum_range_succ fun k l => f k * g l]
   exact tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm' hf h'f hg h'g
 
-theorem hasSum_sum_range_mul_of_summable_norm' {f g : ℕ → R}
+theorem hasSum_sum_range_mul_of_summable_norm_of_summable {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (h'f : Summable f)
     (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
     HasSum (fun n ↦ ∑ k ∈ range (n + 1), f k * g (n - k)) ((∑' n, f n) * ∑' n, g n) := by

@@ -228,21 +228,21 @@ lemma μ_pullback_left_snd (R S : Over X) :
   simp [CartesianMonoidalCategory.prodComparison]
 
 @[simp]
-lemma μ_pullback_left_fst_fst' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_fst_fst_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.fst (pullback.fst g₁ g₂ ≫ g₁) f ≫ pullback.fst g₁ g₂ =
         pullback.fst _ _ ≫ pullback.fst _ _ :=
   μ_pullback_left_fst_fst ..
 
 @[simp]
-lemma μ_pullback_left_fst_snd' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_fst_snd_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.fst (pullback.fst g₁ g₂ ≫ g₁) f ≫ pullback.snd g₁ g₂ =
         pullback.snd _ _ ≫ pullback.fst _ _ :=
   μ_pullback_left_fst_snd ..
 
 @[simp]
-lemma μ_pullback_left_snd' (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
+lemma μ_pullback_left_snd_mk (g₁ : Y ⟶ X) (g₂ : Z ⟶ X) :
     (LaxMonoidal.μ (Over.pullback f) (.mk g₁) (.mk g₂)).left ≫
       pullback.snd (pullback.fst g₁ g₂ ≫ g₁) f =
         pullback.snd _ _ ≫ pullback.snd _ _ := μ_pullback_left_snd ..
@@ -263,14 +263,14 @@ lemma prodComparisonIso_pullback_inv_left_fst_fst (f : X ⟶ Y) (A B : Over Y) :
   simp [CartesianMonoidalCategory.prodComparison, fst]
 
 @[simp]
-lemma prodComparisonIso_pullback_Spec_inv_left_fst_fst' (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
+lemma prodComparisonIso_pullback_inv_left_fst_fst_mk (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
     (prodComparisonIso (Over.pullback f) (.mk gA) (.mk gB)).inv.left ≫
       pullback.fst (pullback.fst gA gB ≫ gA) f ≫ pullback.fst _ _ =
         pullback.fst (pullback.snd gA f) (pullback.snd gB f) ≫ pullback.fst _ _ :=
   prodComparisonIso_pullback_inv_left_fst_fst ..
 
 @[simp]
-lemma prodComparisonIso_pullback_inv_left_fst_snd' (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
+lemma prodComparisonIso_pullback_inv_left_fst_snd_mk (f : X ⟶ Y) (gA : A ⟶ Y) (gB : B ⟶ Y) :
     (prodComparisonIso (Over.pullback f) (.mk gA) (.mk gB)).inv.left ≫
       pullback.fst (pullback.fst gA gB ≫ gA) f ≫ pullback.snd _ _ =
         pullback.snd _ _ ≫ pullback.fst _ _ := by

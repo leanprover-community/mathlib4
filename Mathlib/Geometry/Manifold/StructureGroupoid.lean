@@ -382,7 +382,7 @@ class ClosedUnderRestriction (G : StructureGroupoid H) : Prop where
   closedUnderRestriction :
     ∀ {e : OpenPartialHomeomorph H H}, e ∈ G → ∀ s : Set H, IsOpen s → e.restr s ∈ G
 
-theorem closedUnderRestriction' {G : StructureGroupoid H} [ClosedUnderRestriction G]
+theorem StructureGroupoid.restr_mem {G : StructureGroupoid H} [ClosedUnderRestriction G]
     {e : OpenPartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s) : e.restr s ∈ G :=
   ClosedUnderRestriction.closedUnderRestriction he s hs
 

@@ -151,7 +151,7 @@ theorem seq_some {α β} {a : α} {f : α → β} : some f <*> some a = some (f 
 theorem failure_eq_none {α} : failure = (none : Option α) := rfl
 
 @[simp]
-theorem guard_eq_some' {p : Prop} [Decidable p] (u) : _root_.guard p = some u ↔ p := by
+theorem _root_.guard_eq_some_iff {p : Prop} [Decidable p] (u) : _root_.guard p = some u ↔ p := by
   grind [cases Option, _root_.guard]
 
 /-- Given an element of `a : Option α`, a default element `b : β` and a function `α → β`, apply this
