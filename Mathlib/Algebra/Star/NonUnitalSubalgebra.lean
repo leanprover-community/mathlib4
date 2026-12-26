@@ -690,19 +690,20 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton x)
+  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton_self x)
 
 theorem star_self_mem_adjoin_singleton (x : A) : star x ∈ adjoin R ({x} : Set A) :=
   star_mem <| self_mem_adjoin_singleton R x
 
 @[elab_as_elim]
-lemma adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x : A) (hx : x ∈ s), p x (subset_adjoin R s hx))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (zero : p 0 (zero_mem _)) (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (smul : ∀ (r : R) x hx, p x hx → p (r • x) (SMulMemClass.smul_mem r hx))
-    (star : ∀ x hx, p x hx → p (star x) (star_mem hx))
-    {a : A} (ha : a ∈ adjoin R s) : p a ha := by
+lemma adjoin_induction {s : Set A} {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x hx, motive x (subset_adjoin R s hx))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (zero : motive 0 (zero_mem _))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (smul : ∀ r x hx, motive x hx → motive (r • x) (SMulMemClass.smul_mem r hx))
+    (star : ∀ x hx, motive x hx → motive (star x) (star_mem hx))
+    {a : A} (ha : a ∈ adjoin R s) : motive a ha := by
   refine NonUnitalAlgebra.adjoin_induction (fun x hx ↦ ?_) add zero mul smul ha
   push _ ∈ _ at hx
   obtain (hx | hx) := hx

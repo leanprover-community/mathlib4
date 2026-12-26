@@ -48,8 +48,8 @@ open scoped Topology ENNReal
 open Set
 
 variable {X E ι : Type*} {hm : MeasurableSpace X} {μ : Measure X} [TopologicalSpace X]
-  [BorelSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : X → E} {l : Filter ι} {x₀ : X}
-  {s t : Set X} {φ : ι → X → ℝ} {a : E}
+  [OpensMeasurableSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E] {g : X → E} {l : Filter ι}
+  {x₀ : X} {s t : Set X} {φ : ι → X → ℝ} {a : E}
 
 /-- If a sequence of peak functions `φᵢ` converges uniformly to zero away from a point `x₀`, and
 `g` is integrable and has a limit at `x₀`, then `φᵢ • g` is eventually integrable. -/
@@ -247,7 +247,7 @@ For a less precise but more usable version, see
 `tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn`.
 -/
 theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_measure_nhdsWithin_pos
-    [MetrizableSpace X] [IsLocallyFiniteMeasure μ] (hs : IsCompact s)
+    [MetrizableSpace X] [IsFiniteMeasureOnCompacts μ] (hs : IsCompact s)
     (hμ : ∀ u, IsOpen u → x₀ ∈ u → 0 < μ (u ∩ s)) {c : X → ℝ} (hc : ContinuousOn c s)
     (h'c : ∀ y ∈ s, y ≠ x₀ → c y < c x₀) (hnc : ∀ x ∈ s, 0 ≤ c x) (hnc₀ : 0 < c x₀) (h₀ : x₀ ∈ s)
     (hmg : IntegrableOn g s μ) (hcg : ContinuousWithinAt g s x₀) :
@@ -349,7 +349,7 @@ For a less precise but more usable version, see
 `tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn`.
 -/
 theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_integrableOn
-    [MetrizableSpace X] [IsLocallyFiniteMeasure μ] [IsOpenPosMeasure μ] (hs : IsCompact s)
+    [MetrizableSpace X] [IsFiniteMeasureOnCompacts μ] [IsOpenPosMeasure μ] (hs : IsCompact s)
     {c : X → ℝ} (hc : ContinuousOn c s) (h'c : ∀ y ∈ s, y ≠ x₀ → c y < c x₀)
     (hnc : ∀ x ∈ s, 0 ≤ c x) (hnc₀ : 0 < c x₀) (h₀ : x₀ ∈ closure (interior s))
     (hmg : IntegrableOn g s μ) (hcg : ContinuousWithinAt g s x₀) :
@@ -370,7 +370,7 @@ then the sequence of functions `(c x) ^ n / ∫ (c x) ^ n` is a sequence of peak
 concentrating around `x₀`. Therefore, `∫ (c x) ^ n * g / ∫ (c x) ^ n` converges to `g x₀` if `g` is
 continuous on `s`. -/
 theorem tendsto_setIntegral_pow_smul_of_unique_maximum_of_isCompact_of_continuousOn
-    [MetrizableSpace X] [IsLocallyFiniteMeasure μ] [IsOpenPosMeasure μ] (hs : IsCompact s)
+    [MetrizableSpace X] [IsFiniteMeasureOnCompacts μ] [IsOpenPosMeasure μ] (hs : IsCompact s)
     {c : X → ℝ} (hc : ContinuousOn c s) (h'c : ∀ y ∈ s, y ≠ x₀ → c y < c x₀)
     (hnc : ∀ x ∈ s, 0 ≤ c x) (hnc₀ : 0 < c x₀) (h₀ : x₀ ∈ closure (interior s))
     (hmg : ContinuousOn g s) :

@@ -106,7 +106,7 @@ theorem reduce.not {p : Prop} :
       split_ifs with h <;> intro H
       · rw [H] at r
         exact @reduce.not _ L1 ((y, c) :: L2) L3 x' b' r
-      rcases L2 with (_ | ⟨a, L2⟩)
+      rcases L2 with (- | ⟨a, L2⟩)
       · injections; subst_vars
         simp at h
       · refine @reduce.not _ L1 L2 L3 x' b' ?_
@@ -443,11 +443,11 @@ def norm (x : FreeGroup α) : ℕ :=
 
 @[to_additive (attr := simp)]
 theorem norm_inv_eq {x : FreeGroup α} : norm x⁻¹ = norm x := by
-  simp only [norm, toWord_inv, invRev_length]
+  simp [norm]
 
 @[to_additive (attr := simp)]
 theorem norm_eq_zero {x : FreeGroup α} : norm x = 0 ↔ x = 1 := by
-  simp only [norm, List.length_eq_zero_iff, toWord_eq_nil_iff]
+  simp [norm]
 
 @[to_additive (attr := simp)]
 theorem norm_one : norm (1 : FreeGroup α) = 0 :=

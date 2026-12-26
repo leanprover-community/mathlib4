@@ -1087,7 +1087,7 @@ theorem left_mem_affineSpan_pair (p₁ p₂ : P) : p₁ ∈ line[k, p₁, p₂] 
 
 /-- The second of two points lies in their affine span. -/
 theorem right_mem_affineSpan_pair (p₁ p₂ : P) : p₂ ∈ line[k, p₁, p₂] :=
-  mem_affineSpan _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+  mem_affineSpan _ (Set.mem_insert_of_mem _ (mem_singleton_self _))
 
 variable {k}
 

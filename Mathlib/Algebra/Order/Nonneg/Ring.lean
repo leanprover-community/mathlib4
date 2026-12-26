@@ -85,6 +85,6 @@ instance orderedSub [Ring α] [LinearOrder α] [IsStrictOrderedRing α] :
     OrderedSub (Nonneg α) :=
   ⟨by
     rintro ⟨a, ha⟩ ⟨b, hb⟩ ⟨c, hc⟩
-    simp only [sub_le_iff_le_add, mk_le_mk, mk_sub_mk, mk_add_mk, toNonneg_le]⟩
+    simp⟩
 
 end Nonneg

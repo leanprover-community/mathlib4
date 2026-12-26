@@ -236,11 +236,11 @@ lemma vertexFiber_subset_incs : vertexFiber G v ⊆ I(G) :=
   image_subset_iff.mpr fun i _ ↦ i.property
 
 lemma mem_edges_of_mem_edgeFiber (hi : i ∈ edgeFiber G e) : e ∈ E(G) := by
-  obtain ⟨j, rfl, _⟩ := hi
+  obtain ⟨j, rfl, -⟩ := hi
   exact (edgeMap' j).property
 
 lemma mem_verts_of_mem_vertexFiber (hi : i ∈ vertexFiber G v) : v ∈ V(G) := by
-  obtain ⟨j, rfl, _⟩ := hi
+  obtain ⟨j, rfl, -⟩ := hi
   exact (attach' j).property
 
 @[simp]
@@ -378,11 +378,11 @@ lemma mem_incEdges : e ∈ incEdges G v ↔ v ∈ incVerts G e := by
 
 lemma incVerts_eq_image [Nonempty V] (G : Gr) [HypergraphLike V I E G] :
     incVerts G e = attach G '' edgeFiber G e := by
-  simp only [incVerts, edgeFiber, image_image, val_attach']
+  simp [incVerts, edgeFiber, image_image]
 
 lemma incEdges_eq_image [Nonempty E] (G : Gr) [HypergraphLike V I E G] :
     incEdges G v = edgeMap G '' vertexFiber G v := by
-  simp only [incEdges, vertexFiber, image_image, val_edgeMap']
+  simp [incEdges, vertexFiber, image_image]
 
 lemma mem_incVerts_iff_exists_incidence [Nonempty V] [Nonempty E] :
     v ∈ incVerts G e ↔ ∃ i, i ∈ I(G) ∧ edgeMap G i = e ∧ attach G i = v := by
@@ -390,16 +390,16 @@ lemma mem_incVerts_iff_exists_incidence [Nonempty V] [Nonempty E] :
 
 lemma mem_incEdges_iff_exists_incidence [Nonempty V] [Nonempty E] :
     e ∈ incEdges G v ↔ ∃ i, i ∈ I(G) ∧ attach G i = v ∧ edgeMap G i = e := by
-  simp only [incEdges_eq_image, mem_image, mem_vertexFiber, and_assoc]
+  simp [incEdges_eq_image, and_assoc]
 
 @[grind! ←]
 lemma incVerts_subset_verts : incVerts G e ⊆ V(G) := by
-  rintro v ⟨i, _, rfl⟩
+  rintro v ⟨i, -, rfl⟩
   exact (attach' i).property
 
 @[grind! ←]
 lemma incEdges_subset_edges : incEdges G v ⊆ E(G) := by
-  rintro e ⟨i, _, rfl⟩
+  rintro e ⟨i, -, rfl⟩
   exact (edgeMap' i).property
 
 @[grind →]

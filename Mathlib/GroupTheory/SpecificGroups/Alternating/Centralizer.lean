@@ -191,11 +191,11 @@ theorem count_le_one_of_centralizer_le_alternating
     simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_supportFinset]
     have H : (⟨c, hc⟩ : g.cycleFactorsFinset) ≠ ⟨d, hd⟩ := Subtype.coe_ne_coe.mp hm'
     simp only [τ, supportFinset_swap H]
-    rw [Finset.sum_insert (by simp only [mem_singleton, H, not_false_eq_true]),
+    rw [Finset.sum_insert (by simp [H]),
       Finset.sum_singleton, hm, mul_two]
   rw [that]
   simp only [cycleType_def, Multiset.mem_map]
-  exact ⟨c, hc, by simp only [Function.comp_apply]⟩
+  exact ⟨c, hc, by simp⟩
 
 theorem OnCycleFactors.kerParam_range_eq_centralizer_of_count_le_one
     (h_count : ∀ i, g.cycleType.count i ≤ 1) :
@@ -228,7 +228,7 @@ theorem centralizer_le_alternating_iff :
     rw [mem_alternatingGroup, sign_kerParam_apply_apply (g := g) y uv]
     convert mul_one _
     · apply Finset.prod_eq_one
-      rintro ⟨c, hc⟩ _
+      rintro ⟨c, hc⟩ -
       obtain ⟨k, hk⟩ := (uv _).prop
       rw [← hk, map_zpow]
       convert one_zpow k
@@ -270,7 +270,7 @@ theorem alternatingGroup.commutator_perm_le :
     commutator (Perm α) ≤ alternatingGroup α := by
   simp only [commutator_eq_closure, closure_le, Set.subset_def, mem_commutatorSet_iff,
     SetLike.mem_coe, mem_alternatingGroup, forall_exists_index]
-  rintro _ p q rfl
+  rintro - p q rfl
   simp [map_commutatorElement, commutatorElement_eq_one_iff_commute, Commute.all]
 
 /-- If `n ≥ 5`, then the alternating group on `n` letters is perfect -/

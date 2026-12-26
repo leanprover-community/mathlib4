@@ -94,7 +94,6 @@ lemma IsClosedUnderFiniteColimits.of_finiteCoproducts_of_coequalizers [HasFinite
     [HasCoequalizers C] [P.IsClosedUnderFiniteCoproducts]
     [P.IsClosedUnderColimitsOfShape WalkingParallelPair] : P.IsClosedUnderFiniteColimits where
   isClosedUnderColimitsOfShape J _ _ := by
-    have := IsClosedUnderBinaryCoproducts.closedUnderIsomorphisms P
     refine ⟨fun X ⟨pres, hpres⟩ ↦ ?_⟩
     refine P.prop_of_iso ((colimitCoconeOfCoequalizerAndCoproduct
       pres.diag).isColimit.coconePointUniqueUpToIso pres.isColimit)

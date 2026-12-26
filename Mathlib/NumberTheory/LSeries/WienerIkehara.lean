@@ -649,7 +649,6 @@ public theorem tendsto_sum_div : Tendsto (fun x ↦ (∑ n ∈ .Icc 0 ⌊x⌋₊
     · convert (tendsto_nat_floor_div_atTop (R := ℝ)).add tendsto_inv_atTop_zero <;> grind
   apply this.congr'
   filter_upwards [eventually_gt_atTop 0] with x
-  have : (⌊x⌋₊ : ℝ) + 1 ≠ 0 := by positivity
   rw [Nat.range_eq_Icc_zero_sub_one _ (by lia)]
   simp [field]
 

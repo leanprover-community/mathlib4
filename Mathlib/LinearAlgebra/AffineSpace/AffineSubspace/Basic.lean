@@ -157,7 +157,7 @@ theorem singleton_ne_top [Nontrivial P] (x : P) : ({x} : AffineSubspace k P) ≠
   simp [← SetLike.coe_ne_coe]
 
 instance unique_affineSpan_singleton (p : P) : Unique (affineSpan k {p}) where
-  default := ⟨p, mem_affineSpan _ (Set.mem_singleton _)⟩
+  default := ⟨p, mem_affineSpan _ (mem_singleton_self _)⟩
   uniq := fun x ↦ Subtype.ext ((mem_affineSpan_singleton _ _).1 x.property)
 
 @[simp]
@@ -307,7 +307,7 @@ theorem vectorSpan_range_eq_span_range_vsub_left_ne (p : ι → P) (i₀ : ι) :
   congr with v
   simp only [Set.mem_range, Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, Subtype.exists]
   constructor
-  · rintro ⟨x, ⟨i₁, ⟨⟨_, hi₁⟩, rfl⟩⟩, hv⟩
+  · rintro ⟨x, ⟨i₁, ⟨⟨-, hi₁⟩, rfl⟩⟩, hv⟩
     exact ⟨i₁, hi₁, hv⟩
   · exact fun ⟨i₁, hi₁, hv⟩ => ⟨p i₁, ⟨i₁, ⟨Set.mem_univ _, hi₁⟩, rfl⟩, hv⟩
 
@@ -320,7 +320,7 @@ theorem vectorSpan_range_eq_span_range_vsub_right_ne (p : ι → P) (i₀ : ι) 
   congr with v
   simp only [Set.mem_range, Set.mem_image, Set.mem_sdiff, Set.mem_singleton_iff, Subtype.exists]
   constructor
-  · rintro ⟨x, ⟨i₁, ⟨⟨_, hi₁⟩, rfl⟩⟩, hv⟩
+  · rintro ⟨x, ⟨i₁, ⟨⟨-, hi₁⟩, rfl⟩⟩, hv⟩
     exact ⟨i₁, hi₁, hv⟩
   · exact fun ⟨i₁, hi₁, hv⟩ => ⟨p i₁, ⟨i₁, ⟨Set.mem_univ _, hi₁⟩, rfl⟩, hv⟩
 
@@ -343,9 +343,9 @@ theorem affineSpan_singleton_union_vadd_eq_top_of_span_eq_top {s : Set V} (p : P
     affineSpan k ({p} ∪ (fun v => v +ᵥ p) '' s) = ⊤ := by
   convert
     ext_of_direction_eq _
-      ⟨p, mem_affineSpan k (Set.mem_union_left _ (Set.mem_singleton _)), mem_top k V p⟩
+      ⟨p, mem_affineSpan k (Set.mem_union_left _ (mem_singleton_self _)), mem_top k V p⟩
   rw [direction_affineSpan, direction_top,
-    vectorSpan_eq_span_vsub_set_right k (Set.mem_union_left _ (Set.mem_singleton _) : p ∈ _),
+    vectorSpan_eq_span_vsub_set_right k (Set.mem_union_left _ (mem_singleton_self _) : p ∈ _),
     eq_top_iff, ← h]
   apply Submodule.span_mono
   rintro v ⟨v', rfl⟩

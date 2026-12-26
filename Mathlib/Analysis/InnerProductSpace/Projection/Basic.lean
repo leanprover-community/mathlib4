@@ -471,7 +471,7 @@ theorem IsOrtho.starProjection_comp_starProjection {U V : Submodule 𝕜 E}
     [U.HasOrthogonalProjection] [V.HasOrthogonalProjection] (h : U ⟂ V) :
     U.starProjection ∘L V.starProjection = 0 := calc
   _ = U.subtypeL ∘L (U.orthogonalProjectionOnto ∘L V.subtypeL) ∘L V.orthogonalProjectionOnto := by
-      simp only [starProjection, ContinuousLinearMap.comp_assoc]
+      simp [starProjection, ContinuousLinearMap.comp_assoc]
     _ = 0 := by simp [h.orthogonalProjectionOnto_comp_subtypeL]
 
 /-- The projection into `U` from `V` is the zero map if and only if `U` and `V` are orthogonal. -/
@@ -636,7 +636,7 @@ lemma _root_.LinearMap.isSymmetricProjection_iff_eq_coe_starProjection {p : E �
     p.IsSymmetricProjection
       ↔ ∃ (K : Submodule 𝕜 E) (_ : K.HasOrthogonalProjection), p = K.starProjection :=
   ⟨fun h ↦ ⟨LinearMap.range p, p.isSymmetricProjection_iff_eq_coe_starProjection_range.mp h⟩,
-    by rintro ⟨_, _, rfl⟩; exact isSymmetricProjection_starProjection _⟩
+    by rintro ⟨-, -, rfl⟩; exact isSymmetricProjection_starProjection _⟩
 
 theorem starProjection_apply_eq_zero_iff [K.HasOrthogonalProjection] {v : E} :
     K.starProjection v = 0 ↔ v ∈ Kᗮ := by

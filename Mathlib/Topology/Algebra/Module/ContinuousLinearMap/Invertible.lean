@@ -137,7 +137,7 @@ lemma IsInvertible.inverse_comp_of_left {g : M₂ →L[R] M₃} {f : M →L[R] M
 
 lemma IsInvertible.inverse_comp_apply_of_left {g : M₂ →L[R] M₃} {f : M →L[R] M₂} {v : M₃}
     (hg : g.IsInvertible) : (g ∘L f).inverse v = f.inverse (g.inverse v) := by
-  simp only [hg.inverse_comp_of_left, comp_apply]
+  simp [hg.inverse_comp_of_left]
 
 lemma IsInvertible.inverse_comp_of_right {g : M₂ →L[R] M₃} {f : M →L[R] M₂}
     (hf : f.IsInvertible) : (g ∘L f).inverse = f.inverse ∘L g.inverse := by
@@ -146,12 +146,12 @@ lemma IsInvertible.inverse_comp_of_right {g : M₂ →L[R] M₃} {f : M →L[R] 
 
 lemma IsInvertible.inverse_comp_apply_of_right {g : M₂ →L[R] M₃} {f : M →L[R] M₂} {v : M₃}
     (hf : f.IsInvertible) : (g ∘L f).inverse v = f.inverse (g.inverse v) := by
-  simp only [hf.inverse_comp_of_right, comp_apply]
+  simp [hf.inverse_comp_of_right]
 
 @[simp]
 theorem ringInverse_equiv (e : M ≃L[R] M) : (↑e)⁻¹ʳ = inverse (e : M →L[R] M) := by
   suffices ((ContinuousLinearEquiv.unitsEquiv _ _).symm e : M →L[R] M)⁻¹ʳ = inverse ↑e by
-    convert! this
+    exact this
   simp
   rfl
 
@@ -227,7 +227,7 @@ protected theorem inverse_inverse (hf : f.IsInvertible) : f.inverse.inverse = f 
 
 protected theorem of_isInvertible_inverse (hf : f.inverse.IsInvertible) : f.IsInvertible := by
   by_contra H
-  obtain ⟨_, _⟩ : Subsingleton M₂ ∧ Subsingleton M := by simpa [inverse, H] using hf
+  obtain ⟨-, _⟩ : Subsingleton M₂ ∧ Subsingleton M := by simpa [inverse, H] using hf
   simp_all [Subsingleton.elim f 0]
 
 end IsInvertible
