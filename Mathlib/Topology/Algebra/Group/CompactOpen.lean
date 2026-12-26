@@ -6,11 +6,10 @@ Authors: Thomas Browning, Nailin Guan
 module
 
 public import Mathlib.Topology.ContinuousMap.Algebra
-public import Mathlib.Topology.UniformSpace.Equicontinuity
+public import Mathlib.Topology.UniformSpace.Ascoli
 
 import Mathlib.Topology.Algebra.Equicontinuity
 import Mathlib.Topology.Algebra.Group.Compact
-import Mathlib.Topology.UniformSpace.Ascoli
 
 /-!
 # The compact-open topology on continuous monoid morphisms.
