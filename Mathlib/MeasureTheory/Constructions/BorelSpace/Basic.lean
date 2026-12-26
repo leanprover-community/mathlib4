@@ -97,7 +97,7 @@ theorem borel_comap {f : α → X} {t : TopologicalSpace X} :
   (comap_generateFrom (s := {s | IsOpen[t] s})).symm
 
 theorem Continuous.borel_measurable [TopologicalSpace α] [TopologicalSpace X] {f : α → X}
-    (hf : Continuous f) : @Measurable α X (borel α) (borel X) f :=
+    (hf : Continuous f) : Measurable[borel α, borel X] f :=
   Measurable.of_le_map <|
     generateFrom_le fun s hs => GenerateMeasurable.basic (f ⁻¹' s) (hs.preimage hf)
 
