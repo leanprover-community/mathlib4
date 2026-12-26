@@ -252,6 +252,8 @@ theorem condExpInd_smul [NormedSpace ℝ F] (c : 𝕜) (x : F) :
     condExpInd F hm μ s (c • x) = c • condExpInd F hm μ s x :=
   condExpIndL1_smul' c x
 
+@[deprecated (since := "2026-12-26")] alias condExpInd_smul' := MeasureTheory.condExpInd_smul
+
 theorem norm_condExpInd_apply_le (x : G) : ‖condExpInd G hm μ s x‖ ≤ μ.real s * ‖x‖ :=
   norm_condExpIndL1_le x
 

@@ -141,6 +141,10 @@ lemma isConservativeFamilyOfPoints_pointSmallEtale
     obtain ⟨W, g, ⟨Z, p, _, ⟨a⟩, rfl⟩, y, rfl⟩ := hR ⟨_, ⟨i⟩⟩ x'
     exact ⟨a, (pointSmallEtaleFiberObjToPreimage (s i) hi (y ≫ p.hom)).val, rfl⟩)
 
+@[deprecated (since := "2026-12-26")]
+alias isConservative_pointSmallEtale :=
+  AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale
+
 lemma isConservativeFamilyOfPoints_pointSmallEtale_separableClosure (S : Scheme.{u}) :
     (ObjectProperty.ofObj (fun (s : S) ↦ pointSmallEtale
       ((SpecToEquivOfField (SeparableClosure (S.residueField s)) _).invFun
@@ -150,6 +154,10 @@ lemma isConservativeFamilyOfPoints_pointSmallEtale_separableClosure (S : Scheme.
     ext s
     simp only [Equiv.invFun_as_coe, Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
     exact ⟨s, default, by simp [SpecToEquivOfField]⟩)
+
+@[deprecated (since := "2026-12-26")]
+alias isConservativeFamilyOfPoints_pointSmallEtale' :=
+  AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale_separableClosure
 
 instance : GrothendieckTopology.HasEnoughPoints.{u} (smallEtaleTopology S) where
   exists_objectProperty :=

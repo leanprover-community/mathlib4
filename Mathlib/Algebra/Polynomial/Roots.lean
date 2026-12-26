@@ -686,6 +686,9 @@ theorem rootSet_mapsTo_of_map_eq_zero_imp {p : T[X]} {S S'} [CommRing S] [IsDoma
   rw [aeval_algHom, AlgHom.comp_apply, hx.2, _root_.map_zero]
   exact ⟨mt hp hx.1, rfl⟩
 
+@[deprecated (since := "2026-12-26")]
+alias rootSet_maps_to' := Polynomial.rootSet_mapsTo_of_map_eq_zero_imp
+
 theorem ne_zero_of_mem_rootSet {p : T[X]} [CommRing S] [IsDomain S] [Algebra T S] {a : S}
     (h : a ∈ p.rootSet S) : p ≠ 0 := fun hf => by rwa [hf, rootSet_zero] at h
 

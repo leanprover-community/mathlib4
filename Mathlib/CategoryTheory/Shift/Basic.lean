@@ -364,6 +364,8 @@ theorem shift_shift_map (i j : A) :
     f⟦i⟧'⟦j⟧' = (shiftAdd X i j).inv ≫ f⟦i + j⟧' ≫ (shiftAdd Y i j).hom := by
   simp
 
+@[deprecated (since := "2026-12-26")] alias shift_shift' := CategoryTheory.shift_shift_map
+
 variable (A)
 
 /-- Shifting by zero is the identity functor. -/
@@ -374,6 +376,8 @@ theorem shiftZero_map : f⟦0⟧' = (shiftZero A X).hom ≫ f ≫ (shiftZero A Y
   symm
   rw [Iso.app_inv, Iso.app_hom]
   apply NatIso.naturality_2
+
+@[deprecated (since := "2026-12-26")] alias shiftZero' := CategoryTheory.shiftZero_map
 
 variable (C) {A}
 
@@ -444,10 +448,14 @@ theorem shift_shift_neg_map (i : A) :
       f ≫ (shiftFunctorCompIsoId C i (-i) (add_neg_cancel i)).inv.app Y :=
   (NatIso.naturality_2 (shiftFunctorCompIsoId C i (-i) (add_neg_cancel i)) f).symm
 
+@[deprecated (since := "2026-12-26")] alias shift_shift_neg' := CategoryTheory.shift_shift_neg_map
+
 theorem shift_neg_shift_map (i : A) :
     f⟦-i⟧'⟦i⟧' = (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)).hom.app X ≫ f ≫
       (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)).inv.app Y :=
   (NatIso.naturality_2 (shiftFunctorCompIsoId C (-i) i (neg_add_cancel i)) f).symm
+
+@[deprecated (since := "2026-12-26")] alias shift_neg_shift' := CategoryTheory.shift_neg_shift_map
 
 theorem shift_equiv_triangle (n : A) (X : C) :
     (shiftShiftNeg X n).inv⟦n⟧' ≫ (shiftNegShift (X⟦n⟧) n).hom = 𝟙 (X⟦n⟧) :=
@@ -618,6 +626,8 @@ theorem shiftComm_map (i j : A) :
   erw [← shiftComm_symm Y i j, ← ((shiftFunctorComm C i j).hom.naturality_assoc f)]
   dsimp
   simp only [Iso.hom_inv_id_app, Functor.comp_obj, Category.comp_id]
+
+@[deprecated (since := "2026-12-26")] alias shiftComm' := CategoryTheory.shiftComm_map
 
 @[reassoc]
 theorem shiftComm_hom_comp (i j : A) :

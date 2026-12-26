@@ -163,6 +163,16 @@ theorem Module.Basis.le_span {J : Set M} (v : Basis ι R M) (hJ : span R J = ⊤
     · exact fun j => (Cardinal.mk_lt_aleph0 _).le
     · simpa
 
+@[deprecated "Use `Module.Basis.le_span` instead." (since := "2026-12-26")]
+theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
+    (s : span R w = ⊤) : Fintype.card ι ≤ Fintype.card w := by
+  exact Basis.card_le_card_of_span_eq_top b s
+
+@[deprecated "Use `Module.Basis.le_span` instead." (since := "2026-12-26")]
+theorem basis_le_span' {ι : Type*} (b : Basis ι R M) {w : Set M} [Fintype w] (s : span R w = ⊤) :
+    #ι ≤ Fintype.card w := by
+  exact Basis.mk_le_card_of_span_eq_top b s
+
 end RankCondition
 
 section StrongRankCondition
@@ -215,6 +225,12 @@ theorem linearIndependent_le_span' {ι : Type*} (v : ι → M) (i : LinearIndepe
   rw [Cardinal.mk_fintype]
   simp only [Nat.cast_le]
   exact linearIndependent_le_span_aux' v i w s
+
+@[deprecated "Use `linearIndependent_le_span'` instead." (since := "2026-12-26")]
+theorem linearIndependent_le_span_aux' {ι : Type*} [Fintype ι] (v : ι → M)
+    (i : LinearIndependent R v) (w : Set M) [Fintype w] (s : range v ≤ span R w) :
+    Fintype.card ι ≤ Fintype.card w := by
+  exact linearIndependent_le_span_aux v i w s
 
 /-- If `R` satisfies the strong rank condition,
 then for any linearly independent family `v : ι → M`

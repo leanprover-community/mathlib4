@@ -103,6 +103,8 @@ theorem bernoulli'_spec_antidiagonal (n : ℕ) :
   refine sum_congr rfl fun x hx => ?_
   simp only [add_tsub_cancel_of_le, mem_range_succ_iff.mp hx, cast_sub]
 
+@[deprecated (since := "2026-12-26")] alias bernoulli'_spec' := bernoulli'_spec_antidiagonal
+
 /-! ## Examples -/
 
 section Examples
@@ -292,6 +294,8 @@ theorem bernoulli_spec_antidiagonal (n : ℕ) :
       ((not_congr (HasAntidiagonal.antidiagonal_congr h' h₁)).mp h'')]
   · simp [field, h₃]
     norm_num
+
+@[deprecated (since := "2026-12-26")] alias bernoulli_spec' := bernoulli_spec_antidiagonal
 
 /-- The exponential generating function for the Bernoulli numbers `bernoulli n`. -/
 def bernoulliPowerSeries :=

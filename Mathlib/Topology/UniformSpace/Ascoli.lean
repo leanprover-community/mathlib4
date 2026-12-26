@@ -270,6 +270,10 @@ lemma EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict [UniformSp
       ← EquicontinuousOn.comap_uniformOnFun_eq 𝔖_compact F_eqcont]
   rfl
 
+@[deprecated (since := "2026-12-26")]
+alias EquicontinuousOn.isUniformInducing_uniformOnFun_iff_pi' :=
+  EquicontinuousOn.isUniformInducing_uniformOnFun_iff_domRestrict
+
 /--
 Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets, `Y` a uniform space,
 and `F : ι → (X → Y)` a family which is equicontinuous on each `K ∈ 𝔖`. Then, the uniform
@@ -313,6 +317,10 @@ lemma EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict [TopologicalSpace
   change (_ = ((UniformOnFun.uniformSpace X Y 𝔖).comap F).toTopologicalSpace) ↔
     (_ = ((Pi.uniformSpace _).comap ((⋃₀ 𝔖).domRestrict ∘ F)).toTopologicalSpace)
   rw [← EquicontinuousOn.comap_uniformOnFun_eq 𝔖_compact F_eqcont]
+
+@[deprecated (since := "2026-12-26")]
+alias EquicontinuousOn.inducing_uniformOnFun_iff_pi' :=
+  EquicontinuousOn.isInducing_uniformOnFun_iff_domRestrict
 
 /--
 Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets, `Y` a uniform space,
@@ -362,6 +370,10 @@ theorem EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict
   have : CompactSpace K := isCompact_iff_compactSpace.mp (𝔖_compact K hK)
   rw [← (equicontinuous_restrict_iff _ |>.mpr <| F_eqcont K hK).tendsto_uniformFun_iff_pi]
   rfl
+
+@[deprecated (since := "2026-12-26")]
+alias EquicontinuousOn.tendsto_uniformOnFun_iff_pi' :=
+  EquicontinuousOn.tendsto_uniformOnFun_iff_domRestrict
 
 /-- Let `X` be a topological space, `𝔖` a covering of `X` by compact subsets,
 `Y` a uniform space, `F : ι → (X → Y)` a family equicontinuous on each `K ∈ 𝔖`, and `ℱ` a filter

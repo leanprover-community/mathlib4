@@ -55,8 +55,13 @@ def inftyValuationDef (r : RatFunc F) : ℤᵐ⁰ :=
 theorem inftyValuationDef_zero : inftyValuationDef F 0 = 0 :=
   ite_eq_left rfl
 
+@[deprecated (since := "2026-12-26")]
+alias InftyValuation.map_zero' := RatFunc.inftyValuationDef_zero
+
 theorem inftyValuationDef_one : inftyValuationDef F 1 = 1 :=
   (ite_eq_right one_ne_zero).trans <| by simp
+
+@[deprecated (since := "2026-12-26")] alias InftyValuation.map_one' := RatFunc.inftyValuationDef_one
 
 theorem inftyValuationDef_mul (x y : RatFunc F) :
     inftyValuationDef F (x * y) = inftyValuationDef F x * inftyValuationDef F y := by
@@ -67,11 +72,16 @@ theorem inftyValuationDef_mul (x y : RatFunc F) :
     · rw [hy, mul_zero, ite_eq_left (Eq.refl _), mul_zero]
     · simp_all [RatFunc.intDegree_mul]
 
+@[deprecated (since := "2026-12-26")] alias InftyValuation.map_mul' := RatFunc.inftyValuationDef_mul
+
 theorem inftyValuationDef_add_le_max (x y : RatFunc F) :
     inftyValuationDef F (x + y) ≤ max (inftyValuationDef F x) (inftyValuationDef F y) := by
   unfold inftyValuationDef
   have := @RatFunc.intDegree_add_le F
   aesop
+
+@[deprecated (since := "2026-12-26")]
+alias InftyValuation.map_add_le_max' := RatFunc.inftyValuationDef_add_le_max
 
 @[simp]
 theorem inftyValuation_of_ne_zero {x : RatFunc F} (hx : x ≠ 0) :

@@ -301,6 +301,9 @@ theorem ContinuousOn.exists_isMaxOn [ClosedIciTopology α] {s : Set X} {f : X �
     (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
   ContinuousOn.exists_isMinOn (α := αᵒᵈ) hf hsc h₀ hc
 
+@[deprecated (since := "2026-12-26")]
+alias ContinuousOn.exists_isMaxOn' := ContinuousOn.exists_isMaxOn
+
 /-- The **extreme value theorem**: if a continuous function `f` is larger than a value in its range
 away from compact sets, then it has a global minimum. -/
 theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : X → α} (hf : Continuous f)

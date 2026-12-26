@@ -121,10 +121,20 @@ theorem DifferentiableWithinAt.derivWithin_inv (hc : DifferentiableWithinAt 𝕜
   · exact (hc.hasDerivWithinAt.inv hx).derivWithin hsx
   · simp [derivWithin_zero_of_not_uniqueDiffWithinAt hsx]
 
+@[deprecated (since := "2026-12-26")]
+alias derivWithin_inv' := DifferentiableWithinAt.derivWithin_inv
+
+@[deprecated (since := "2026-12-26")]
+alias derivWithin_fun_inv' := DifferentiableWithinAt.derivWithin_fun_inv
+
 @[to_fun (attr := simp) DifferentiableAt.deriv_fun_inv]
 theorem DifferentiableAt.deriv_inv (hc : DifferentiableAt 𝕜 c x) (hx : c x ≠ 0) :
     deriv (c⁻¹) x = -deriv c x / c x ^ 2 :=
   (hc.hasDerivAt.inv hx).deriv
+
+@[deprecated (since := "2026-12-26")] alias deriv_inv'' := DifferentiableAt.deriv_inv
+
+@[deprecated (since := "2026-12-26")] alias deriv_fun_inv'' := DifferentiableAt.deriv_fun_inv
 
 end Inverse
 

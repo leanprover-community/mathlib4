@@ -71,6 +71,10 @@ instance instNormedAddCommGroup : NormedAddCommGroup ℂ :=
     neg' := Complex.norm_neg'
     eq_zero_of_map_eq_zero' := fun _ ↦ Complex.norm_eq_zero_iff.mp }
 
+@[deprecated (since := "2026-12-26")] protected alias norm_add_le' := _root_.norm_add_le
+@[deprecated (since := "2026-12-26")] protected alias norm_map_zero' := _root_.norm_zero
+@[deprecated (since := "2026-12-26")] protected alias norm_neg' := _root_.norm_neg
+
 @[simp 1100]
 protected theorem norm_mul (z w : ℂ) : ‖z * w‖ = ‖z‖ * ‖w‖ := by
   rw [norm_def, norm_def, norm_def, normSq_mul, Real.sqrt_mul (normSq_nonneg _)]

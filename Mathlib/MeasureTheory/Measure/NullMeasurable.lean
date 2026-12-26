@@ -406,6 +406,10 @@ protected theorem NullMeasurable.measurable_nullMeasurableSpace (h : NullMeasura
     @Measurable (NullMeasurableSpace α μ) β _ _ f :=
   h
 
+@[deprecated (since := "2026-12-26")]
+protected alias NullMeasurable.measurable' :=
+  MeasureTheory.NullMeasurable.measurable_nullMeasurableSpace
+
 omit [MeasurableSpace β] in
 theorem nullMeasurable_generateFrom {s : Set (Set β)}
     (h : ∀ t ∈ s, NullMeasurableSet (f ⁻¹' t) μ) :

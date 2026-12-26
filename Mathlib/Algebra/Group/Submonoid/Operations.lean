@@ -869,6 +869,9 @@ theorem prod_map_comap_prod {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneCl
     (S.prod S').comap (prodMap f g) = (S.comap f).prod (S'.comap g) :=
   SetLike.coe_injective <| Set.preimage_prod_map_prod f g _ _
 
+@[to_additive (attr := deprecated (since := "2026-12-26")) prod_map_comap_prod']
+alias prod_map_comap_prod' := MonoidHom.prod_map_comap_prod
+
 @[to_additive mker_prod_map]
 theorem mker_prod_map {M' : Type*} {N' : Type*} [MulOneClass M'] [MulOneClass N'] (f : M →* N)
     (g : M' →* N') : mker (prodMap f g) = (mker f).prod (mker g) := by

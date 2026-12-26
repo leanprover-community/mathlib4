@@ -152,6 +152,9 @@ theorem iff_quotient_freeAlgebra_fintype : FiniteType R A ↔
     let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_freeAlgebra' := Algebra.FiniteType.iff_quotient_freeAlgebra_fintype
+
 /-- A commutative algebra is finitely generated if and only if it is a quotient
 of a polynomial ring whose variables are indexed by a fintype. -/
 theorem iff_quotient_mvPolynomial_fintype : FiniteType R S ↔
@@ -164,6 +167,9 @@ theorem iff_quotient_mvPolynomial_fintype : FiniteType R S ↔
     let : Fintype ι := hfintype
     exact .of_surjective f hsur
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial' := Algebra.FiniteType.iff_quotient_mvPolynomial_fintype
+
 /-- A commutative algebra is finitely generated if and only if it is a quotient of a polynomial ring
 in `n` variables. -/
 theorem iff_quotient_mvPolynomial_fin :
@@ -175,6 +181,9 @@ theorem iff_quotient_mvPolynomial_fin :
     exact ⟨Fintype.card ι, AlgHom.comp f equiv.symm.toAlgHom, by simpa using hsur⟩
   · rintro ⟨n, f, hsur⟩
     exact .of_surjective f hsur
+
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial'' := Algebra.FiniteType.iff_quotient_mvPolynomial_fin
 
 instance prod [hA : FiniteType R A] [hB : FiniteType R B] : FiniteType R (A × B) :=
   ⟨by rw [← Subalgebra.prod_top]; exact hA.out.prod hB.out⟩

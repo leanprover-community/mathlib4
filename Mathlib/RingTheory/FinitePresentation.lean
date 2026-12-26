@@ -154,6 +154,9 @@ theorem iff_quotient_mvPolynomial_fintype :
       equiv.symm.surjective
     simpa using! Submodule.fg_bot
 
+@[deprecated (since := "2026-12-26")]
+alias iff_quotient_mvPolynomial' := Algebra.FinitePresentation.iff_quotient_mvPolynomial_fintype
+
 universe v in
 /-- If `A` is a finitely presented `R`-algebra, then `MvPolynomial (Fin n) A` is finitely presented
 as `R`-algebra. -/

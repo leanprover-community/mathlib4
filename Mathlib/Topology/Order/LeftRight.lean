@@ -148,6 +148,9 @@ theorem continuousAt_iff_continuous_Iio_Ioi {a : X} {f : X → Y} :
   rw [continuousWithinAt_Ioi_iff_Ici, continuousWithinAt_Iio_iff_Iic,
     continuousAt_iff_continuous_left_right]
 
+@[deprecated (since := "2026-12-26")]
+alias continuousAt_iff_continuous_left'_right' := continuousAt_iff_continuous_Iio_Ioi
+
 @[to_dual none]
 theorem continuousWithinAt_iff_continuous_left_right {a : X} {f : X → Y} :
     ContinuousWithinAt f s a ↔
@@ -160,5 +163,8 @@ theorem continuousWithinAt_iff_continuous_Iio_Ioi {a : X} {f : X → Y} :
       ContinuousWithinAt f (s ∩ Iio a) a ∧ ContinuousWithinAt f (s ∩ Ioi a) a := by
   rw [continuousWithinAt_inter_Ioi_iff_Ici, continuousWithinAt_inter_Iio_iff_Iic,
     continuousWithinAt_iff_continuous_left_right]
+
+@[deprecated (since := "2026-12-26")]
+alias continuousWithinAt_iff_continuous_left'_right' := continuousWithinAt_iff_continuous_Iio_Ioi
 
 end TopologicalSpace

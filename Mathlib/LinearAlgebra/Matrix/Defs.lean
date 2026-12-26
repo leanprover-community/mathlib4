@@ -360,12 +360,16 @@ theorem map_smul_of_map_mul [Mul α] [Mul β] (f : α → β) (r : α) (A : Matr
     (hf : ∀ a₁ a₂, f (a₁ * a₂) = f a₁ * f a₂) : (r • A).map f = f r • A.map f :=
   ext fun _ _ => hf _ _
 
+@[deprecated (since := "2026-12-26")] alias map_smul' := Matrix.map_smul_of_map_mul
+
 /-- The scalar action via `mul.toOppositeSMul` is transformed by the same map as the
 elements of the matrix, when `f` preserves multiplication. -/
 theorem map_op_smul_of_map_mul [Mul α] [Mul β] (f : α → β) (r : α) (A : Matrix m n α)
     (hf : ∀ a₁ a₂, f (a₁ * a₂) = f a₁ * f a₂) :
     (MulOpposite.op r • A).map f = MulOpposite.op (f r) • A.map f :=
   ext fun _ _ => hf _ _
+
+@[deprecated (since := "2026-12-26")] alias map_op_smul' := Matrix.map_op_smul_of_map_mul
 
 theorem _root_.IsSMulRegular.matrix [SMul R S] {k : R} (hk : IsSMulRegular S k) :
     IsSMulRegular (Matrix m n S) k :=

@@ -139,6 +139,10 @@ theorem coeff_pow_eq_ite_of_natDegree_le_of_le_of_coeff_eq {m n o : ℕ} {a : R}
     · exact natDegree_pow_le_of_le m ‹_›
     · exact Iff.mp ne_comm h
 
+@[deprecated (since := "2026-12-26")]
+alias coeff_pow_of_natDegree_le_of_eq_ite' :=
+  Mathlib.Tactic.ComputeDegree.coeff_pow_eq_ite_of_natDegree_le_of_le_of_coeff_eq
+
 section SMul
 
 variable {S : Type*} [SMulZeroClass S R] {n : ℕ} {a : S} {f : R[X]}

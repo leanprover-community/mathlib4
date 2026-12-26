@@ -475,6 +475,8 @@ theorem inv_mulShift (ψ : AddChar R M) : ψ⁻¹ = mulShift ψ (-1) := by
 theorem mulShift_natCast_apply (ψ : AddChar R M) (n : ℕ) (x : R) : mulShift ψ n x = ψ x ^ n := by
   rw [mulShift_apply, ← nsmul_eq_mul, map_nsmul_eq_pow]
 
+@[deprecated (since := "2026-12-26")] alias mulShift_spec' := AddChar.mulShift_natCast_apply
+
 /-- If `n` is a natural number, then `ψ ^ n = mulShift ψ n`. -/
 theorem pow_mulShift (ψ : AddChar R M) (n : ℕ) : ψ ^ n = mulShift ψ n := by
   ext x

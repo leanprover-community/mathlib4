@@ -138,12 +138,16 @@ See also `detAux_def''` which allows you to vary the basis.
 theorem detAux_mk (b : Basis ι A M) (f : M →ₗ[A] M) :
     LinearMap.detAux (Trunc.mk b) f = Matrix.det (LinearMap.toMatrix b b f) := (rfl)
 
+@[deprecated (since := "2026-12-26")] alias detAux_def' := LinearMap.detAux_mk
+
 theorem detAux_eq_det_toMatrix {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (tb : Trunc <| Basis ι A M)
     (b' : Basis ι' A M) (f : M →ₗ[A] M) :
     LinearMap.detAux tb f = Matrix.det (LinearMap.toMatrix b' b' f) := by
   induction tb using Trunc.induction_on with
   | h b => rw [detAux_def', det_toMatrix_eq_det_toMatrix b b']
+
+@[deprecated (since := "2026-12-26")] alias detAux_def'' := LinearMap.detAux_eq_det_toMatrix
 
 @[simp]
 theorem detAux_id (b : Trunc <| Basis ι A M) : LinearMap.detAux b LinearMap.id = 1 :=

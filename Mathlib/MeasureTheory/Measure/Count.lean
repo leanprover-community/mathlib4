@@ -34,6 +34,9 @@ def count : Measure α :=
 
 @[simp] lemma count_ne_zero_of_nonempty [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
 
+@[deprecated (since := "2026-12-26")]
+alias count_ne_zero' := MeasureTheory.Measure.count_ne_zero_of_nonempty
+
 @[deprecated (since := "2026-11-23")] alias count_ne_zero'' := MeasureTheory.Measure.count_ne_zero'
 
 theorem le_count_apply : ∑' _ : s, (1 : ℝ≥0∞) ≤ count s :=

@@ -201,6 +201,8 @@ theorem mul_num_mul_den_mul_den (q r : ℚ) :
   rw [num_divInt_den, num_divInt_den] at h
   rw [h, mul_comm, ← Rat.eq_iff_mul_eq_mul, ← divInt_eq_div]
 
+@[deprecated (since := "2026-12-26")] alias mul_num_den' := Rat.mul_num_mul_den_mul_den
+
 theorem add_num_mul_den_mul_den (q r : ℚ) :
     (q + r).num * q.den * r.den = (q.num * r.den + r.num * q.den) * (q + r).den := by
   let s := divInt (q.num * r.den + r.num * q.den) (q.den * r.den : ℤ)
@@ -220,9 +222,13 @@ theorem add_num_mul_den_mul_den (q r : ℚ) :
   apply Rat.eq_iff_mul_eq_mul.mp
   rw [← divInt_eq_div]
 
+@[deprecated (since := "2026-12-26")] alias add_num_den' := Rat.add_num_mul_den_mul_den
+
 theorem sub_num_mul_den_mul_den (q r : ℚ) :
     (q - r).num * q.den * r.den = (q.num * r.den - r.num * q.den) * (q - r).den := by
   rw [sub_eq_add_neg, sub_eq_add_neg, ← neg_mul, ← neg_num, ← neg_den r, add_num_den' q (-r)]
+
+@[deprecated (since := "2026-12-26")] alias sub_num_den' := Rat.sub_num_mul_den_mul_den
 
 @[deprecated (since := "2026-09-17")] alias substr_num_den' := sub_num_den'
 

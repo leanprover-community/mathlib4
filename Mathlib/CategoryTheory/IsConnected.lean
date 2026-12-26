@@ -447,6 +447,8 @@ theorem exists_isChain_zag [IsConnected J] (j₁ j₂ : J) :
     ∃ l, List.IsChain Zag (j₁ :: l) ∧ List.getLast (j₁ :: l) (List.cons_ne_nil _ _) = j₂ :=
   List.exists_isChain_cons_of_relationReflTransGen (isPreconnected_zigzag _ _)
 
+@[deprecated (since := "2026-12-26")] alias exists_zigzag' := CategoryTheory.exists_isChain_zag
+
 /--
 If any two objects in a nonempty category are linked by a sequence of (potentially reversed)
 morphisms, then J is connected.

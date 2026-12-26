@@ -109,15 +109,24 @@ lemma i₀_le_of_eq {r r' : ℤ} (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq' : κ
   rw [hi₀', hi₀]
   exact data.antitone_i₀ r r' pq'
 
+@[deprecated (since := "2026-12-26")]
+alias i₀_le' := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.i₀_le_of_eq
+
 lemma le₀₁_of_eq (r : ℤ) (hr : r₀ ≤ r) (pq' : κ) {i₀ i₁ : ι}
     (hi₀ : i₀ = data.i₀ r pq')
     (hi₁ : i₁ = data.i₁ pq') :
     i₀ ≤ i₁ := by
   simpa only [hi₀, hi₁] using data.le₀₁ r pq'
 
+@[deprecated (since := "2026-12-26")]
+alias le₀₁' := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.le₀₁_of_eq
+
 lemma le₁₂_of_eq (pq' : κ) {i₁ i₂ : ι} (hi₁ : i₁ = data.i₁ pq') (hi₂ : i₂ = data.i₂ pq') :
     i₁ ≤ i₂ := by
   simpa only [hi₁, hi₂] using data.le₁₂ pq'
+
+@[deprecated (since := "2026-12-26")]
+alias le₁₂' := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.le₁₂_of_eq
 
 lemma le₂₃_of_eq (r : ℤ) (hr : r₀ ≤ r) (pq' : κ)
     {i₂ i₃ : ι}
@@ -126,12 +135,18 @@ lemma le₂₃_of_eq (r : ℤ) (hr : r₀ ≤ r) (pq' : κ)
     i₂ ≤ i₃ := by
   simpa only [hi₂, hi₃] using data.le₂₃ r pq'
 
+@[deprecated (since := "2026-12-26")]
+alias le₂₃' := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.le₂₃_of_eq
+
 lemma i₃_le_of_eq {r r' : ℤ} (hrr' : r + 1 = r') (hr : r₀ ≤ r) (pq' : κ)
     {i₃ i₃' : ι}
     (hi₃ : i₃ = data.i₃ r pq')
     (hi₃' : i₃' = data.i₃ r' pq') :
     i₃ ≤ i₃' := by
   simpa only [hi₃, hi₃'] using data.monotone_i₃ r r' pq'
+
+@[deprecated (since := "2026-12-26")]
+alias le₃₃' := CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore.i₃_le_of_eq
 
 end SpectralSequenceDataCore
 
@@ -326,6 +341,9 @@ lemma isZero_H_obj_mk₁_i₀_le_of_eq (r r' : ℤ) (hrr' : r + 1 = r') (hr : r�
   subst hi₀' hi₀
   exact HasSpectralSequence.isZero_H_obj_mk₁_i₀_le r r' pq hpq n hn
 
+@[deprecated (since := "2026-12-26")]
+alias isZero_H_obj_mk₁_i₀_le' := CategoryTheory.Abelian.SpectralObject.isZero_H_obj_mk₁_i₀_le_of_eq
+
 lemma isZero_H_obj_mk₁_i₃_le (r r' : ℤ) (hrr' : r + 1 = r') (hr : r₀ ≤ r)
     (pq : κ) (hpq : ∀ (pq' : κ), ¬ ((c r).Rel pq' pq))
     (n : ℤ) (hn : n = data.deg pq - 1) :
@@ -341,6 +359,9 @@ lemma isZero_H_obj_mk₁_i₃_le_of_eq (r r' : ℤ) (hrr' : r + 1 = r') (hr : r�
       simpa only [hi₃, hi₃'] using data.i₃_le r r' pq)))) := by
   subst hi₃ hi₃'
   exact HasSpectralSequence.isZero_H_obj_mk₁_i₃_le r r' pq hpq n hn
+
+@[deprecated (since := "2026-12-26")]
+alias isZero_H_obj_mk₁_i₃_le' := CategoryTheory.Abelian.SpectralObject.isZero_H_obj_mk₁_i₃_le_of_eq
 
 instance (E : SpectralObject C EInt) : E.HasSpectralSequence coreE₂Cohomological where
   isZero_H_obj_mk₁_i₀_le r r' pq hpq n hn hrr' hr := by

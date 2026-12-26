@@ -480,6 +480,9 @@ theorem abs_sub_convs_le_of_partDens_eq {b : K}
       gcongr
       exact le_of_succ_get?_den nth_partDen_eq
 
+@[deprecated (since := "2026-12-26")]
+alias abs_sub_convergents_le' := GenContFract.abs_sub_convs_le_of_partDens_eq
+
 end ErrorTerm
 
 end GenContFract
