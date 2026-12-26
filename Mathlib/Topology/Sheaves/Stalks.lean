@@ -13,7 +13,7 @@ import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
 /-!
 # Stalks
 
-For a presheaf `F` on a topological space `X`, valued in some category `C`, the *stalk* of `F`
+For a presheaf `F` on a topological space `X`, valued in some category `C`, the _stalk_ of `F`
 at the point `x : X` is defined as the colimit of the composition of the inclusion of categories
 `(OpenNhds x)ᵒᵖ ⥤ (Opens X)ᵒᵖ` and the functor `F : (Opens X)ᵒᵖ ⥤ C`.
 For an open neighborhood `U` of `x`, we define the map `F.germ x : F.obj (op U) ⟶ F.stalk x` as the
@@ -469,7 +469,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma exists_mem_germ_eq_of_isBasis (F : X.Presheaf C) (x : X) (t : ToType (F.stalk x)) :
     ∃ (U : Opens X) (m : x ∈ U) (_ : U ∈ B) (s : ToType (F.obj (op U))), F.germ _ x m s = t := by
   obtain ⟨U, hxU, s, rfl⟩ := F.exists_germ_eq t
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := hB.exists_subset_of_mem_open hxU U.is_open'
+  obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ := hB.exists_subset_of_mem_open hxU U.is_open'
   exact ⟨V, hxV, hV, F.map (homOfLE hVU).op s, by rw [← ConcreteCategory.comp_apply, F.germ_res']⟩
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -479,7 +479,7 @@ lemma germ_eq_of_isBasis (F : X.Presheaf C) {U V : Opens X} (x : X) (mU : x ∈ 
     ∃ (W : Opens X) (_ : x ∈ W) (_ : W ∈ B) (hWU : W ≤ U) (hWV : W ≤ V),
       F.map (homOfLE hWU).op s = F.map (homOfLE hWV).op t := by
   obtain ⟨W, hxW, hWU, hWV, e⟩ := F.germ_eq x mU mV _ _ h
-  obtain ⟨_, ⟨W', hW', rfl⟩, hxW', hW'W⟩ := hB.exists_subset_of_mem_open hxW W.is_open'
+  obtain ⟨-, ⟨W', hW', rfl⟩, hxW', hW'W⟩ := hB.exists_subset_of_mem_open hxW W.is_open'
   refine ⟨W', hxW', hW', hW'W.trans hWU.le, hW'W.trans hWV.le, ?_⟩
   simpa only [← ConcreteCategory.comp_apply, ← F.map_comp] using!
     congr(ConcreteCategory.hom (F.map (homOfLE hW'W).op) $e)
@@ -570,7 +570,7 @@ theorem mono_iff_stalk_mono {F G : Sheaf C X} (f : F ⟶ G) :
   ⟨fun _ => stalk_mono_of_mono _, fun _ => mono_of_stalk_mono _⟩
 
 /-- For surjectivity, we are given an arbitrary section `t` and need to find a preimage for it.
-We claim that it suffices to find preimages *locally*. That is, for each `x : U` we construct
+We claim that it suffices to find preimages _locally_. That is, for each `x : U` we construct
 a neighborhood `V ≤ U` and a section `s : F.obj (op V)` such that `f.app (op V) s` and `t`
 agree on `V`. -/
 theorem app_surjective_of_injective_of_locally_surjective {F G : Sheaf C X} (f : F ⟶ G)

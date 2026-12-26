@@ -16,9 +16,9 @@ import Mathlib.RingTheory.RingHom.FiniteType
 
 In this file we show that
 
-- `Algebra.FiniteType`:
-- `Algebra.FinitePresentation`:
-- `Module.Finite`:
+* `Algebra.FiniteType`:
+* `Algebra.FinitePresentation`:
+* `Module.Finite`:
 
 descend along faithfully flat base change.
 -/
@@ -106,8 +106,8 @@ lemma FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat
       (Algebra.TensorProduct.commRight R (MvPolynomial (Fin n) R) T).symm.toLinearEquiv
   let fT := Algebra.TensorProduct.map (.id T T) f
   refine .of_surjective hf (.of_FG_map_of_faithfullyFlat (S := T ⊗[R] MvPolynomial (Fin n) R) ?_)
-  have : (RingHom.ker f.toRingHom).map
-      (algebraMap (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R)) = RingHom.ker fT :=
+  have : f.ker.map
+      (algebraMap (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R)) = fT.ker :=
     (Algebra.TensorProduct.lTensor_ker f hf).symm
   rw [this]
   apply ker_fG_of_surjective

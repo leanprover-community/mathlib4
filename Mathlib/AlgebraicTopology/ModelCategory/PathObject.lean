@@ -33,7 +33,7 @@ in the lemma `PathObject.exists_very_good`.
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
 * https://ncatlab.org/nlab/show/path+space+object
 -/
 
@@ -89,7 +89,7 @@ section
 variable [HasBinaryProduct A A]
 
 /-- The map from `P.P` to the product of two copies of `A`, when `P` is
-a pre-path object for `A`. `P` shall be a *good* path object
+a pre-path object for `A`. `P` shall be a _good_ path object
 when this morphism is a fibration. -/
 noncomputable def p : P.P ⟶ A ⨯ A := prod.lift P.p₀ P.p₁
 

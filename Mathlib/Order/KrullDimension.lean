@@ -29,24 +29,17 @@ coheight is defined to be `sup {n | a ≤ a₀ < a₁ < ... < aₙ}` .
 ## Main results
 
 * The Krull dimension is the same as that of the dual order (`krullDim_orderDual`).
-
 * The Krull dimension is the supremum of the heights of the elements (`krullDim_eq_iSup_height`),
   or their coheights (`krullDim_eq_iSup_coheight`), or their sums of height and coheight
   (`krullDim_eq_iSup_height_add_coheight_of_nonempty`)
-
 * The height in the dual order equals the coheight, and vice versa.
-
 * The height is monotone (`height_mono`), and strictly monotone if finite (`height_strictMono`).
-
 * The coheight is antitone (`coheight_anti`), and strictly antitone if finite
   (`coheight_strictAnti`).
-
 * The height is the supremum of the successor of the height of all smaller elements
   (`height_eq_iSup_lt_height`).
-
 * The elements of height zero are the minimal elements (`height_eq_zero`), and the elements of
   height `n` are minimal among those of height `≥ n` (`height_eq_coe_iff_minimal_le_height`).
-
 * Concrete calculations for the height, coheight and Krull dimension in `ℕ`, `ℤ`, `WithTop`,
   `WithBot` and `ℕ∞`.
 
@@ -625,7 +618,7 @@ lemma krullDim_nonpos_iff_forall_isMax : krullDim α ≤ 0 ↔ ∀ x : α, IsMax
   simp only [krullDim, iSup_le_iff, isMax_iff_forall_not_lt]
   refine ⟨fun H x y h ↦ (H ⟨1, ![x, y],
     fun i ↦ by obtain rfl := Subsingleton.elim i 0; simpa⟩).not_gt (by simp), ?_⟩
-  rintro H ⟨_ | n, l, h⟩
+  rintro H ⟨- | n, l, h⟩
   · simp
   · cases H (l 0) (l 1) (h 0)
 
@@ -637,7 +630,7 @@ lemma krullDim_le_one_iff : krullDim α ≤ 1 ↔ ∀ x : α, IsMin x ∨ IsMax 
   simp_rw [isMax_iff_forall_not_lt, isMin_iff_forall_not_lt, krullDim, iSup_le_iff]
   contrapose!
   constructor
-  · rintro ⟨⟨_ | _ | n, l, hl⟩, hl'⟩
+  · rintro ⟨⟨- | - | n, l, hl⟩, hl'⟩
     iterate 2 · cases hl'.not_ge (by simp)
     exact ⟨l 1, ⟨l 0, hl 0⟩, l 2, hl 1⟩
   · rintro ⟨x, ⟨y, hxy⟩, z, hzx⟩
@@ -1198,7 +1191,7 @@ lemma krullDim_le_of_krullDim_preimage_le' (f : α → β) (h_mono : Monotone f)
 
 lemma krullDim_le_of_orderEmbedding (e : α ↪o β) : Order.krullDim α ≤ Order.krullDim β := by
   have (b : β) : Subsingleton (e ⁻¹' {b}) := Set.Subsingleton.coe_sort <|
-    Set.Subsingleton.preimage Set.subsingleton_singleton e.injective
+    Set.subsingleton_singleton.preimage e.injective
   simpa using Order.krullDim_le_of_krullDim_preimage_le' e e.monotone fun _ ↦
     Order.krullDim_nonpos_of_subsingleton
 

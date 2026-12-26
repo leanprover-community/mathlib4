@@ -18,7 +18,7 @@ stopped value of `f` at `τ` has expectation smaller than its stopped value at `
 This file also contains Doob's maximal inequality: given a non-negative submartingale `f`, for all
 `ε : ℝ≥0`, we have `ε • μ {ε ≤ f* n} ≤ ∫ ω in {ε ≤ f* n}, f n` where `f * n ω = max_{k ≤ n}, f k ω`.
 
-### Main results
+## Main results
 
 * `MeasureTheory.submartingale_iff_expected_stoppedValue_mono`: the optional stopping theorem.
 * `MeasureTheory.Submartingale.stoppedProcess`: the stopped process of a submartingale with

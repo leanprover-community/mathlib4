@@ -24,7 +24,6 @@ the action of `S = [[0, -1], [1, 0]]`.
 
 * **`G2_T_transform`**: `G2` is invariant under `T = [[1, 1], [0, 1]]`:
   `G₂|[2] T = G₂`
-
 * **`G2_S_transform`**: The transformation under `S` involves a correction term:
   `G₂(z) = z⁻² G₂(-1/z) - 2πi/z`
 
@@ -37,7 +36,6 @@ the action of `S = [[0, -1], [1, 0]]`.
 
 * **`E2_slash_action`**: The normalized version:
   `E₂|[2] γ = E₂ - (1/(2ζ(2))) D₂(γ)`
-
 * **`E2_periodic`**: as a consequence of invariance under `T`, `E2` is `1`-periodic.
 
 ## Proof Strategy
@@ -161,7 +159,7 @@ lemma G2_S_action_eq_tsum_G2Term (z : ℍ) : ((z : ℂ) ^ 2)⁻¹ * G2 (S • z)
     rw [Summable.tsum_finsetSum (fun i hi ↦ ?_)]
     simpa using! linear_left_summable (ne_zero z) i (k := 2) (by simp)
   · apply HasSum.summable (a := -2 * π * I / z)
-    rw [hasSum_symmetricIco_int_iff, ← tendsto_comp_val_Ioi_atTop]
+    rw [hasSum_symmetricIco_int_iff, ← PNat.tendsto_comp_val_iff]
     exact tendsto_tsum_one_div_linear_sub_succ_eq z
   · have := G2Term_summable z
     rw [← ((finTwoArrowEquiv _).trans (.prodComm ..)).symm.summable_iff] at this
@@ -199,7 +197,7 @@ lemma G2_T_transform : G2 ∣[(2 : ℤ)] T = G2 := by
 lemma G2_slash_action (γ : SL(2, ℤ)) : G2 ∣[(2 : ℤ)] γ = G2 - D2 γ := by
   have : γ ∈ Subgroup.closure {S, T} := by simp [SpecialLinearGroup.SL2Z_generators]
   induction this using Subgroup.closure_induction with
-  | one => simp only [SlashAction.slash_one, D2_one, sub_zero]
+  | one => simp
   | mem g hg =>
       simp only [mem_insert_iff, mem_singleton_iff] at hg
       rcases hg with (h1 | h2)

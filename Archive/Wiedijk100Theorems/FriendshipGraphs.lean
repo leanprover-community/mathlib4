@@ -12,29 +12,30 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.FiniteField
 # The Friendship Theorem
 
 ## Definitions and Statement
-- A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
-- A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
+* A `Friendship` graph is one in which any two distinct vertices have exactly one neighbor in common
+* A `Politician`, at least in the context of this problem, is a vertex in a graph which is adjacent
   to every other vertex.
-- The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
+* The friendship theorem (Erdős, Rényi, Sós 1966) states that every finite friendship graph has a
   politician.
 
 ## Proof outline
 The proof revolves around the theory of adjacency matrices, although some steps could equivalently
 be phrased in terms of counting walks.
-- Assume `G` is a finite friendship graph.
-- First we show that any two nonadjacent vertices have the same degree
-- Assume for contradiction that `G` does not have a politician.
-- Conclude from the last two points that `G` is `d`-regular for some `d : ℕ`.
-- Show that `G` has `d ^ 2 - d + 1` vertices.
-- By casework, show that if `d = 0, 1, 2`, then `G` has a politician.
-- If `3 ≤ d`, let `p` be a prime factor of `d - 1`.
-- If `A` is the adjacency matrix of `G` with entries in `ℤ/pℤ`, we show that `A ^ p` has trace `1`.
-- This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
+
+* Assume `G` is a finite friendship graph.
+* First we show that any two nonadjacent vertices have the same degree
+* Assume for contradiction that `G` does not have a politician.
+* Conclude from the last two points that `G` is `d`-regular for some `d : ℕ`.
+* Show that `G` has `d ^ 2 - d + 1` vertices.
+* By casework, show that if `d = 0, 1, 2`, then `G` has a politician.
+* If `3 ≤ d`, let `p` be a prime factor of `d - 1`.
+* If `A` is the adjacency matrix of `G` with entries in `ℤ/pℤ`, we show that `A ^ p` has trace `1`.
+* This gives a contradiction, as `A` has trace `0`, and thus `A ^ p` has trace `0`.
 
 ## References
 
-- [P. Erdős, A. Rényi, V. Sós, *On A Problem of Graph Theory*][erdosrenyisos]
-- [C. Huneke, *The Friendship Theorem*][huneke2002]
+* {cite "erdosrenyisos"}[P. Erdős, A. Rényi, V. Sós, _On A Problem of Graph Theory_]
+* {cite "huneke2002"}[C. Huneke, _The Friendship Theorem_]
 -/
 
 @[expose] public section

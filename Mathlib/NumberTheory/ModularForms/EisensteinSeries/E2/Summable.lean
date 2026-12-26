@@ -33,7 +33,6 @@ The difference `-2πi/z` between these two orderings is precisely the correction
 
 1. For fixed `m ≠ 0`, the inner sum over `n` telescopes to zero (each term cancels with its
    neighbor), establishing the first identity.
-
 2. For fixed `n`, the inner sum over `m` can be computed using the cotangent series expansion.
    As `n → ±∞` in symmetric intervals, these sums contribute `-2πi/z`.
 -/
@@ -235,7 +234,7 @@ private lemma aux_tsum_identity_2 (d : ℕ+) :
     simp only [cotTerm, one_div] at *
     simp only [← Nat.cast_add_one] at this
     rw [summable_nat_add_iff (f := fun n ↦ (-d / (z : ℂ) - n)⁻¹ + (-d / (z : ℂ) + n)⁻¹)] at this
-    apply this.subtype
+    exact this.comp_injective PNat.coe_injective
 
 private lemma aux_tendsto_tsum_cexp_pnat :
     Tendsto (fun N : ℕ+ ↦ ∑' (n : ℕ+), cexp (2 * π * I * (-N / z)) ^ (n : ℕ)) atTop (𝓝 0) := by

@@ -609,7 +609,7 @@ theorem exists_strictMono_subsequence {P : ℕ → Prop} (h : ∀ N, ∃ n > N, 
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, P (φ n) := by
   have : NoMaxOrder {n // P n} :=
     ⟨fun n ↦ Exists.intro ⟨(h n.val).choose, (h n.val).choose_spec.2⟩ (h n.val).choose_spec.1⟩
-  obtain ⟨f, hf, _⟩ := Nat.exists_strictMono' (⟨(h 0).choose, (h 0).choose_spec.2⟩ : {n // P n})
+  obtain ⟨f, hf, -⟩ := Nat.exists_strictMono' (⟨(h 0).choose, (h 0).choose_spec.2⟩ : {n // P n})
   exact Exists.intro (fun n ↦ (f n).val) ⟨hf, fun n ↦ (f n).property⟩
 
 variable (α)
@@ -676,7 +676,7 @@ theorem exists_strictMono : ∃ f : ℤ → α, StrictMono f := by
   rcases Nat.exists_strictMono' (default : α) with ⟨f, hf, hf₀⟩
   rcases Nat.exists_strictAnti' (default : α) with ⟨g, hg, hg₀⟩
   refine ⟨fun n ↦ Int.casesOn n f fun n ↦ g (n + 1), strictMono_int_of_lt_succ ?_⟩
-  rintro (n | _ | n)
+  rintro (n | - | n)
   · exact hf n.lt_succ_self
   · change g 1 < f 0
     rw [hf₀, ← hg₀]
@@ -738,12 +738,14 @@ lemma Nat.stabilises_of_monotone {f : ℕ → ℕ} {b n : ℕ} (hfmono : Monoton
     (congr_arg f (Nat.add_sub_of_le hk)).symm.trans (key (k - m)).2
   exact (key n (hmb.trans hbn)).trans (key b hmb).symm
 
-/-- An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
+/--
+An antitone function `f : ℕ → ℕ` which is constant after stabilising for the first time,
 stabilises in at most `f 0` steps.
 
 Compared to `WellFoundedLT.antitone_chain_condition`, this lemma requires the extra hypothesis
 `hfstab` and only applies to `ℕ`-valued functions, but in return it gives an explicit bound on the
-stabilisation index. -/
+stabilisation index.
+-/
 lemma Nat.stabilises_of_antitone {f : ℕ → ℕ} (hfmono : Antitone f)
     (hfstab : ∀ m, f m = f (m + 1) → f (m + 1) = f (m + 2)) :
     ∃ n ≤ f 0, ∀ m, n ≤ m → f m = f n := by

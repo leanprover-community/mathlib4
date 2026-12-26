@@ -16,20 +16,20 @@ This file contains basic results about relative perfect closures.
 
 ## Main definitions
 
-- `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
+* `perfectClosure`: the relative perfect closure of `F` in `E`, it consists of the elements
   `x` of `E` such that there exists a natural number `n` such that `x ^ (ringExpChar F) ^ n`
   is contained in `F`, where `ringExpChar F` is the exponential characteristic of `F`.
   It is also the maximal purely inseparable subextension of `E / F` (`le_perfectClosure_iff`).
 
 ## Main results
 
-- `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
+* `le_perfectClosure_iff`: an intermediate field of `E / F` is contained in the relative perfect
   closure of `F` in `E` if and only if it is purely inseparable over `F`.
 
-- `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
+* `perfectClosure.perfectRing`, `perfectClosure.perfectField`: if `E` is a perfect field, then the
   (relative) perfect closure `perfectClosure F E` is perfect.
 
-- `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
+* `IntermediateField.isPurelyInseparable_adjoin_iff_pow_mem`: if `F` is of exponential
   characteristic `q`, then `F(S) / F` is a purely inseparable extension if and only if for any
   `x ∈ S`, `x ^ (q ^ n)` is contained in `F` for some `n : ℕ`.
 
@@ -98,8 +98,8 @@ instance perfectClosure.isAlgebraic : Algebra.IsAlgebraic F (perfectClosure F E)
   IsPurelyInseparable.isAlgebraic F _
 
 /-- If `E / F` is separable, then the perfect closure of `F` in `E` is equal to `F`. Note that
-  the converse is not necessarily true (see https://math.stackexchange.com/a/3009197)
-  even when `E / F` is algebraic. -/
+the converse is not necessarily true (see {url}`https://math.stackexchange.com/a/3009197`)
+even when `E / F` is algebraic. -/
 theorem perfectClosure.eq_bot_of_isSeparable [Algebra.IsSeparable F E] : perfectClosure F E = ⊥ :=
   haveI := Algebra.isSeparable_tower_bot_of_isSeparable F (perfectClosure F E) E
   eq_bot_of_isPurelyInseparable_of_isSeparable _
@@ -232,7 +232,6 @@ theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable (S : Set E)
     [Algebra.IsSeparable F (adjoin F S)] (q : ℕ) [ExpChar F q] (n : ℕ) :
     adjoin F S = adjoin F ((· ^ q ^ n) '' S) := by
   set M := adjoin F ((· ^ q ^ n) '' S)
-  have := expChar_of_injective_algebraMap (algebraMap F M).injective q
   refine le_antisymm (adjoin_le_iff.2 fun x hx ↦ ?_) (adjoin_le_iff.2 ?_)
   · have : Algebra.IsSeparable M M⟮x⟯ :=
       (isSeparable_adjoin_simple_iff_isSeparable M E).2 <|
@@ -244,7 +243,7 @@ theorem adjoin_eq_adjoin_pow_expChar_pow_of_isSeparable (S : Set E)
     rw [M⟮x⟯.eq_bot_of_isPurelyInseparable_of_isSeparable, mem_bot] at hx'
     obtain ⟨y, rfl⟩ := hx'
     exact y.property
-  · rintro _ ⟨y, hy, rfl⟩
+  · rintro - ⟨y, hy, rfl⟩
     exact pow_mem (subset_adjoin F S hy) _
 
 /-- If `E / F` is a separable field extension of exponential characteristic `q`, then
@@ -363,7 +362,7 @@ theorem LinearIndependent.map_pow_expChar_pow_of_isSeparable'
     (h : LinearIndependent F v) : LinearIndependent F (v · ^ q ^ n) := by
   let E' := adjoin F (Set.range v)
   have : Algebra.IsSeparable F E' := (isSeparable_adjoin_iff_isSeparable F _).2 <| by
-    rintro _ ⟨y, rfl⟩; exact hsep y
+    rintro - ⟨y, rfl⟩; exact hsep y
   let v' (i : ι) : E' := ⟨v i, subset_adjoin F _ ⟨i, rfl⟩⟩
   have h' : LinearIndependent F v' := h.of_comp E'.val.toLinearMap
   exact (h'.map_pow_expChar_pow_of_isSeparable q n).map'

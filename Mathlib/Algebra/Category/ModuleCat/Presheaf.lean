@@ -76,6 +76,9 @@ lemma map_comp_apply {U V W : Cᵒᵖ} (i : U ⟶ V) (j : V ⟶ W) (x) :
     M.map (i ≫ j) x = M.map j (M.map i x) := by
   rw [M.map_comp]; rfl
 
+lemma map_id_apply (X : Cᵒᵖ) (x : M.obj X) : M.map (𝟙 X) x = x := by
+  rw [M.map_id]; rfl
+
 /-- The restriction map `M.map f` of a presheaf of modules `M`, bundled as a semilinear map
 along the ring map `R.map f`. -/
 noncomputable def restrictₛₗ {X Y : Cᵒᵖ} (f : X ⟶ Y) :
@@ -259,12 +262,12 @@ instance : Sub (M₁ ⟶ M₂) where
 @[simp] lemma sub_app (f g : M₁ ⟶ M₂) (X : Cᵒᵖ) : (f - g).app X = f.app X - g.app X := rfl
 
 instance : AddCommGroup (M₁ ⟶ M₂) where
-  add_assoc := by intros; ext1; simp only [add_app, add_assoc]
-  zero_add := by intros; ext1; simp only [add_app, zero_app, zero_add]
-  neg_add_cancel := by intros; ext1; simp only [add_app, neg_app, neg_add_cancel, zero_app]
-  add_zero := by intros; ext1; simp only [add_app, zero_app, add_zero]
+  add_assoc := by intros; ext1; simp [add_assoc]
+  zero_add := by intros; ext1; simp
+  neg_add_cancel := by intros; ext1; simp
+  add_zero := by intros; ext1; simp
   add_comm := by intros; ext1; simp only [add_app]; apply add_comm
-  sub_eq_add_neg := by intros; ext1; simp only [add_app, sub_app, neg_app, sub_eq_add_neg]
+  sub_eq_add_neg := by intros; ext1; simp [sub_eq_add_neg]
   nsmul := nsmulRec
   zsmul := zsmulRec
 

@@ -21,14 +21,14 @@ cochain complexes `φ : K ⟶ L`.
 This result first appeared in the Liquid Tensor Experiment. In the LTE, the
 formalization followed the Stacks Project: in particular, the distinguished
 triangles were defined using degreewise-split short exact sequences of cochain
-complexes. Here, we follow the original definitions in [Verdier's thesis, I.3][verdier1996]
+complexes. Here, we follow the original definitions in {cite "verdier1996"}[Verdier's thesis, I.3]
 (with the better sign conventions from the introduction of
-[Brian Conrad's book *Grothendieck duality and base change*][conrad2000]).
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_]).
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*][verdier1996]
-* [Brian Conrad, Grothendieck duality and base change][conrad2000]
+* {cite "verdier1996"}[Jean-Louis Verdier, _Des catégories dérivées des catégories abéliennes_]
+* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
 * https://stacks.math.columbia.edu/tag/014P
 -/
 
@@ -419,19 +419,23 @@ lemma shift_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexSha
   obtain ⟨K, L, φ, ⟨e⟩⟩ := hT
   exact ⟨_, _, _, ⟨Functor.mapIso _ e ≪≫ CochainComplex.mappingCone.shiftTrianglehIso φ n⟩⟩
 
-lemma invRotate_distinguished_triangle' (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ)))
+lemma invRotate_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ)))
     (hT : T ∈ distinguishedTriangles C) : T.invRotate ∈ distinguishedTriangles C :=
   isomorphic_distinguished _
     (shift_distinguished_triangle _ (rotate_distinguished_triangle' _
       (rotate_distinguished_triangle' _ hT)) _) _
     ((invRotateIsoRotateRotateShiftFunctorNegOne _).app T)
 
+@[deprecated (since := "2026-11-23")]
+alias invRotate_distinguished_triangle' :=
+  HomotopyCategory.Pretriangulated.invRotate_distinguished_triangle
+
 lemma rotate_distinguished_triangle (T : Triangle (HomotopyCategory C (ComplexShape.up ℤ))) :
     T ∈ distinguishedTriangles C ↔ T.rotate ∈ distinguishedTriangles C := by
   constructor
   · exact rotate_distinguished_triangle' T
   · intro hT
-    exact isomorphic_distinguished _ (invRotate_distinguished_triangle' T.rotate hT) _
+    exact isomorphic_distinguished _ (invRotate_distinguished_triangle T.rotate hT) _
       ((triangleRotation _).unitIso.app T)
 
 open CochainComplex.mappingCone in

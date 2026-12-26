@@ -9,11 +9,7 @@ public import Mathlib.Algebra.GroupWithZero.Idempotent
 public import Mathlib.Algebra.Ring.Defs
 
 import Mathlib.Algebra.Group.Torsion
-import Mathlib.Order.Notation
 import Mathlib.Tactic.Convert
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Idempotent elements of a ring

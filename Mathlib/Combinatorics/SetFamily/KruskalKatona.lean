@@ -18,6 +18,7 @@ This file proves the Kruskal-Katona theorem. This is a sharp statement about how
 ## Main declarations
 
 The key results proved here are:
+
 * `Finset.kruskal_katona`: The basic Kruskal-Katona theorem. Given a set family `𝒜` consisting of
   `r`-sets, and `𝒞` an initial segment of the colex order of the same size, the shadow of `𝒞` is
   smaller than the shadow of `𝒜`. In particular, this shows that the minimum shadow size is
@@ -195,10 +196,12 @@ lemma isInitSeg_of_compressed {ℬ : Finset (Finset α)} {r : ℕ} (h₁ : (ℬ 
 
 attribute [-instance] Fintype.decidableForallFintype
 
-/-- This measures roughly how compressed the family is.
+/--
+This measures roughly how compressed the family is.
 
 Note that this does depend on the order of the ground set, unlike the Kruskal-Katona theorem itself
-(although `kruskal_katona` currently is stated in an order-dependent manner). -/
+(although `kruskal_katona` currently is stated in an order-dependent manner).
+-/
 private def familyMeasure (𝒜 : Finset (Finset (Fin n))) : ℕ := ∑ A ∈ 𝒜, ∑ a ∈ A, 2 ^ (a : ℕ)
 
 /-- Applying a compression strictly decreases the measure. This helps show that "compress until we
@@ -288,8 +291,9 @@ theorem iterated_kk (h₁ : (𝒜 : Set (Finset (Fin n))).Sized r) (h₂ : #𝒞
   induction k generalizing r 𝒜 𝒞 with
   | zero => simpa
   | succ _ ih =>
+    rw [Function.iterate_succ_apply, Function.iterate_succ_apply]
     refine ih h₁.shadow (kruskal_katona h₁ h₂ h₃) ?_
-    convert h₃.shadow
+    exact h₃.shadow
 
 /-- The **Lovasz formulation of the Kruskal-Katona theorem**.
 
@@ -359,7 +363,7 @@ theorem erdos_ko_rado {𝒜 : Finset (Finset (Fin n))} {r : ℕ}
   -- Its iterated shadow (∂^[n-2k] 𝒜ᶜˢ) is disjoint from 𝒜 by intersecting-ness
   have : Disjoint 𝒜 (∂^[n - 2 * r] 𝒜ᶜˢ) := disjoint_right.2 fun A hAbar hA ↦ by
     simp only [mem_shadow_iterate_iff_exists_sdiff, mem_compls] at hAbar
-    obtain ⟨C, hC, hAC, _⟩ := hAbar
+    obtain ⟨C, hC, hAC, -⟩ := hAbar
     exact h𝒜 hA hC (disjoint_of_subset_left hAC disjoint_compl_right)
   have : r ≤ n := h₃.trans (Nat.div_le_self n 2)
   have : 1 ≤ n := ‹1 ≤ r›.trans ‹r ≤ n›

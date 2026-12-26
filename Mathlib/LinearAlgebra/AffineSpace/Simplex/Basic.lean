@@ -18,9 +18,7 @@ This file defines n-dimensional simplices in affine space.
 
 * `Simplex` is a bundled type with collection of `n + 1` points in affine space that are affinely
   independent, where `n` is the dimension of the simplex.
-
 * `Triangle` is a simplex with three points, defined as an abbreviation for simplex with `n = 2`.
-
 * `face` is a simplex with a subset of the points of the original simplex.
 
 ## References
@@ -210,7 +208,7 @@ lemma affineCombination_mem_affineSpan_faceOpposite_iff {n : ℕ} [NeZero n] {s 
 def map {n : ℕ} (s : Affine.Simplex k P n) (f : P →ᵃ[k] P₂) (hf : Function.Injective f) :
     Affine.Simplex k P₂ n where
   points := f ∘ s.points
-  independent := s.independent.map' f hf
+  independent := s.independent.map f hf
 
 @[simp]
 theorem map_id {n : ℕ} (s : Affine.Simplex k P n) :

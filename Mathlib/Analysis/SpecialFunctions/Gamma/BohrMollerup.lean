@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 /-! # Convexity properties of the Gamma function
 
 In this file, we prove that `Gamma` and `log ∘ Gamma` are convex functions on the positive real
-line. We then prove the Bohr-Mollerup theorem, which characterises `Gamma` as the *unique*
+line. We then prove the Bohr-Mollerup theorem, which characterises `Gamma` as the _unique_
 positive-real-valued, log-convex function on the positive reals satisfying `f (x + 1) = x f x` and
 `f 1 = 1`.
 
@@ -125,8 +125,8 @@ theorem convexOn_Gamma : ConvexOn ℝ (Ioi 0) Gamma := by
       fun x hx => exp_log (Gamma_pos_of_pos hx)
   rw [convex_iff_isPreconnected]
   refine isPreconnected_Ioi.image _ fun x hx => ContinuousAt.continuousWithinAt ?_
-  refine (differentiableAt_Gamma fun m => ?_).continuousAt.log (Gamma_pos_of_pos hx).ne'
-  exact (neg_lt_iff_pos_add.mpr (add_pos_of_pos_of_nonneg (mem_Ioi.mp hx) (Nat.cast_nonneg m))).ne'
+  exact (differentiableAt_Gamma (ne_neg_natCast_of_pos hx)).continuousAt.log
+    (Gamma_pos_of_pos hx).ne'
 
 end Convexity
 
@@ -301,7 +301,7 @@ theorem tendsto_log_gamma {x : ℝ} (hx : 0 < x) :
 end BohrMollerup
 
 -- (namespace)
-/-- The **Bohr-Mollerup theorem**: the Gamma function is the *unique* log-convex, positive-valued
+/-- The **Bohr-Mollerup theorem**: the Gamma function is the _unique_ log-convex, positive-valued
 function on the positive reals which satisfies `f 1 = 1` and `f (x + 1) = x * f x` for all `x`. -/
 theorem eq_Gamma_of_log_convex {f : ℝ → ℝ} (hf_conv : ConvexOn ℝ (Ioi 0) (log ∘ f))
     (hf_feq : ∀ {y : ℝ}, 0 < y → f (y + 1) = y * f y) (hf_pos : ∀ {y : ℝ}, 0 < y → 0 < f y)
@@ -339,7 +339,7 @@ theorem Gamma_three_div_two_lt_one : Gamma (3 / 2) < 1 := by
     log_mul A.ne' (Gamma_pos_of_pos A).ne', ← le_sub_iff_add_le',
     log_le_iff_le_exp (Gamma_pos_of_pos A)] at this
   refine this.trans_lt (exp_lt_one_iff.mpr ?_)
-  rw [mul_comm, ← mul_div_assoc, div_sub' two_ne_zero]
+  rw [mul_comm, ← mul_div_assoc, div_sub two_ne_zero]
   refine div_neg_of_neg_of_pos ?_ two_pos
   rw [sub_neg, mul_one, ← Nat.cast_two, ← log_pow, ← exp_lt_exp, Nat.cast_two, exp_log two_pos,
       exp_log] <;>

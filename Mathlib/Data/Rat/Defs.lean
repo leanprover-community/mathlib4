@@ -24,11 +24,11 @@ once the `Field` class has been defined.
 
 ## Main Definitions
 
-- `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
+* `Rat.divInt n d` constructs a rational number `q = n / d` from `n d : ℤ`.
 
 ## Notation
 
-- `/.` is infix notation for `Rat.divInt`.
+* `/.` is infix notation for `Rat.divInt`.
 -/
 
 @[expose] public section
@@ -274,7 +274,7 @@ end Casts
 
 /--
 A version of `Rat.casesOn` that uses `/` instead of `Rat.mk'`. Use as
-```lean
+```code lean
 cases r with
 | div p q nonzero coprime =>
 ```
