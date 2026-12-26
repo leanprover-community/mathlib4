@@ -153,7 +153,7 @@ theorem left_induction {P : CliffordAlgebra Q → Prop} (algebraMap : ∀ r : R,
   refine reverse_involutive.surjective.forall.2 ?_
   intro x
   induction x using CliffordAlgebra.right_induction with
-  | algebraMap r => simpa only [CliffordAlgebra.reverse_algebraMap] using algebraMap r
+  | algebraMap r => simpa only [reverse_algebraMap] using algebraMap r
   | add _ _ hx hy => simpa only [map_add] using add _ _ hx hy
   | mul_ι _ _ hx => simpa only [reverse_mul, reverse_ι] using ι_mul _ _ hx
 
