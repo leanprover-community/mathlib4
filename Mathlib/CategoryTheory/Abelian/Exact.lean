@@ -138,7 +138,6 @@ def Exact.isColimitCoimage (h : S.Exact) :
   ext
   rw [hm, cokernel.π_desc]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `(f, g)` is exact, then `factorThruImage g` is a cokernel of `f`. -/
 def Exact.isColimitImage (h : S.Exact) :
     IsColimit (CokernelCofork.ofπ (Limits.factorThruImage S.g)

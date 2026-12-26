@@ -180,7 +180,6 @@ lemma le_largerSubobject (A : Subobject X) :
     simp
   · exact (lt_largerSubobject hG A hA).le
 
-set_option backward.isDefEq.respectTransparency false in
 lemma pushouts_ofLE_le_largerSubobject (A : Subobject X) :
       (generatingMonomorphisms G).pushouts
         (Subobject.ofLE _ _ (le_largerSubobject hG A)) := by
@@ -218,7 +217,7 @@ variable (A₀ : Subobject X) (J : Type w) [LinearOrder J] [WellFoundedLT J]
 the functor `J ⥤ MonoOver X` which corresponds to the evaluation
 at `A₀` of the transfinite iteration of the map
 `largerSubobject hG : Subobject X → Subobject X`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def functorToMonoOver : J ⥤ MonoOver X where
   obj j := MonoOver.mk (supTransfiniteIterate (largerSubobject hG) j A₀).arrow
   map {j j'} f := MonoOver.homMk (Subobject.ofLE _ _
@@ -228,7 +227,6 @@ noncomputable def functorToMonoOver : J ⥤ MonoOver X where
 noncomputable abbrev functor : J ⥤ C :=
   functorToMonoOver hG A₀ J ⋙ MonoOver.forget _ ⋙ Over.forget _
 
-set_option backward.defeqAttrib.useBackward true in
 instance : (functor hG A₀ J).IsWellOrderContinuous where
   nonempty_isColimit m hm := ⟨by
     have := hm.nonempty_Iio.to_subtype
@@ -240,8 +238,6 @@ instance : (functor hG A₀ J).IsWellOrderContinuous where
     simp only [Subobject.mk_arrow]
     exact supTransfiniteIterate_limit (largerSubobject hG) A₀ hm⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 variable {J} in
 /-- For any `j`, the map `(functor hG A₀ J).map (homOfLE bot_le : ⊥ ⟶ j)`
 is a transfinite composition of pushouts of monomorphisms in the
@@ -257,6 +253,7 @@ noncomputable def transfiniteCompositionOfShapeMapFromBot [OrderBot J] [SuccOrde
   isColimit := colimitOfDiagramTerminal isTerminalTop _
   map_mem k hk := by
     dsimp [MonoOver.forget]
+    simp only [InducedCategory.homMk_hom, MonoOver.mk_obj, Over.homMk_left]
     convert pushouts_ofLE_le_largerSubobject hG
       (supTransfiniteIterate (largerSubobject hG) k.val A₀) using 2
     all_goals
@@ -267,8 +264,6 @@ end
 
 variable {A : C} {f : A ⟶ X} [Mono f]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- If `supTransfiniteIterate (largerSubobject hG) j (Subobject.mk f) = ⊤`,
 then the monomorphism `f` is a transfinite composition of pushouts of
 monomorphisms in the family `generatingMonomorphisms G`. -/
@@ -282,8 +277,9 @@ noncomputable def transfiniteCompositionOfShapeOfEqTop
   refine Arrow.isoMk ((Subobject.isoOfEq _ _ (supTransfiniteIterate_bot _ _) ≪≫
     Subobject.underlyingIso f)) (asIso t.arrow) ?_
   dsimp [MonoOver.forget]
-  rw [assoc, Subobject.underlyingIso_hom_comp_eq_mk, Subobject.ofLE_arrow,
-    Subobject.ofLE_arrow]
+  simp only [Subobject.isoOfEq_hom, assoc, Subobject.underlyingIso_hom_comp_eq_mk,
+    Subobject.ofLE_arrow, InducedCategory.homMk_hom, MonoOver.mk_obj, Over.homMk_left]
+  rw [Subobject.ofLE_arrow]
 
 variable (f)
 

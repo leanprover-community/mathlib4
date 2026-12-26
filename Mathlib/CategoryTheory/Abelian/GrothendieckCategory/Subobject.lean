@@ -78,7 +78,6 @@ lemma subobjectMk_of_isColimit_eq_iSup :
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Let `X : C` be an object in a Grothendieck abelian category,
 `F : J ⥤ MonoOver X` a functor from a filtered category, `c` a cocone for
 the composition `F ⋙ MonoOver.forget _ : J ⥤ Over X`. We assume
@@ -101,7 +100,7 @@ noncomputable def isColimitMapCoconeOfSubobjectMkEqISup
     (Cocone.ext (Subobject.isoOfMkEqMk _ _ this) (fun j ↦ ?_))
   rw [← cancel_mono (c.pt.hom)]
   dsimp
-  rw [Category.assoc, Subobject.ofMkLEMk_comp, Over.w]
+  simp only [Subobject.isoOfMkEqMk_hom, Category.assoc, Subobject.ofMkLEMk_comp, Over.w]
   apply colimit.ι_desc
 
 /-- If `C` is a Grothendieck abelian category, `X : C`, if `F : J ⥤ MonoOver X` is a

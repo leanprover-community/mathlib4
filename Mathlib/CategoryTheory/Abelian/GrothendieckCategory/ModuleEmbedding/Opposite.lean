@@ -68,6 +68,7 @@ set_option backward.privateInPublic.warn false in
 /-- Given a functor `F : D ⥤ Cᵒᵖ`, where `C` is Grothendieck abelian, this is a ring `R` such that
 `Cᵒᵖ` has a nice embedding into `ModuleCat (EmbeddingRing F)`; see
 `OppositeModuleEmbedding.embedding`. -/
+@[implicit_reducible]
 def EmbeddingRing : Type v := (End (generator F))ᵐᵒᵖ
 
 set_option backward.privateInPublic true in
@@ -79,6 +80,7 @@ set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 /-- This is a functor `embedding F : Cᵒᵖ ⥤ ModuleCat (EmbeddingRing F)`. We have that `embedding F`
 is faithful and preserves finite limits and colimits. Furthermore, `F ⋙ embedding F` is full. -/
+@[implicit_reducible]
 noncomputable def embedding : Cᵒᵖ ⥤ ModuleCat.{v} (EmbeddingRing F) :=
   preadditiveCoyonedaObj (generator F)
 
@@ -88,7 +90,6 @@ instance faithful_embedding [Nonempty D] : (embedding F).Faithful :=
 instance full_embedding [Nonempty D] [F.Full] : (F ⋙ embedding F).Full :=
   full_comp_preadditiveCoyonedaObj _ (isSeparator F) (exists_epi F)
 
-set_option backward.isDefEq.respectTransparency false in
 instance preservesFiniteLimits_embedding : PreservesFiniteLimits (embedding F) := by
   rw [embedding]
   apply preservesFiniteLimits_of_preservesFiniteLimitsOfSize

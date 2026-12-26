@@ -41,8 +41,6 @@ projection `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 category theory, preradical, colon, pullback, torsion theory
 -/
 
-set_option backward.defeqAttrib.useBackward true
-
 @[expose] public section
 
 namespace CategoryTheory.Abelian
@@ -73,7 +71,7 @@ noncomputable def isColimitCokernelCofork : IsColimit (CokernelCofork.ofπ _ Φ.
 
 /-- The short complex `Φ.r ⟶ 𝟭 C ⟶ Φ.quotient` in the functor category associated to a preradical
 `Φ`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def shortComplex : ShortComplex (C ⥤ C) where
   f := Φ.ι
   g := Φ.π
@@ -95,7 +93,7 @@ lemma ι_π_app (X : C) : Φ.ι.app X ≫ Φ.π.app X = 0 := by
 
 /-- For `X : C`, the short complex `Φ.r.obj X ⟶ X ⟶ Φ.quotient.obj X` obtained by evaluating
 `Φ.shortComplex` at `X`. -/
-@[simps]
+@[simps, implicit_reducible]
 noncomputable def shortComplexObj (X : C) : ShortComplex C where
   f := Φ.ι.app X
   g := Φ.π.app X
@@ -123,6 +121,7 @@ open CategoryTheory.Functor
 
 /-- The colon preradical from Stenström, defined as the pullback of `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 `Φ.quotient.whiskerLeft Ψ.ι ≫ Φ.quotient.rightUnitor.hom : Φ.quotient ⋙ Ψ.r ⟶ Φ.quotient` -/
+@[implicit_reducible]
 noncomputable def colon : Preradical C :=
   MonoOver.mk
     (pullback.fst Φ.π (whiskerLeft Φ.quotient Ψ.ι ≫ (rightUnitor _).hom))
@@ -130,7 +129,6 @@ noncomputable def colon : Preradical C :=
 /-- The second projection of the pullback defining the colon preradical. -/
 noncomputable def colonπ : (colon Φ Ψ).r ⟶ Φ.quotient ⋙ Ψ.r := pullback.snd _ _
 
-set_option backward.isDefEq.respectTransparency false in
 instance : Epi (colonπ Φ Ψ) := by dsimp [colonπ]; infer_instance
 
 instance (X : C) : Epi ((colonπ Φ Ψ).app X) := instEpiAppOfFunctor (Φ.colonπ Ψ) X

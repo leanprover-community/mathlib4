@@ -36,7 +36,7 @@ variable [HasZeroObject C] [Preadditive C] {X : C}
 
 /-- If `R : InjectiveResolution X`, this is the cochain complex indexed by `ℤ`
 obtained by extending by zero the cochain complex `R.cocomplex` indexed by `ℕ`. -/
-noncomputable def cochainComplex : CochainComplex C ℤ :=
+noncomputable abbrev cochainComplex : CochainComplex C ℤ :=
   R.cocomplex.extend ComplexShape.embeddingUpNat
 
 instance : R.cochainComplex.IsStrictlyGE 0 := by
@@ -67,7 +67,6 @@ noncomputable def ι' : (CochainComplex.singleFunctor C 0).obj X ⟶ R.cochainCo
   (HomologicalComplex.extendSingleIso _ _ _ _ (by simp)).inv ≫
     (ComplexShape.embeddingUpNat.extendFunctor C).map R.ι
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma ι'_f_zero :
     R.ι'.f 0 = (HomologicalComplex.singleObjXSelf (.up ℤ) 0 X).hom ≫ R.ι.f 0 ≫
@@ -81,7 +80,6 @@ end
 
 variable [Abelian C] {X : C} (R : InjectiveResolution X)
 
-set_option backward.isDefEq.respectTransparency false in
 instance : QuasiIso R.ι' := by dsimp [ι']; infer_instance
 
 instance : R.cochainComplex.IsLE 0 := by
@@ -98,7 +96,6 @@ an (heterogeneous) morphism of injective resolutions. -/
 noncomputable def hom' : R.cochainComplex ⟶ R'.cochainComplex :=
   HomologicalComplex.extendMap φ.hom _
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma hom'_f (n : ℤ) (m : ℕ) (h : m = n) :
     φ.hom'.f n =

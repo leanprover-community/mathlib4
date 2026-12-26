@@ -238,6 +238,7 @@ variable [HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) [HasCokernel f]
 /-- When `C` has enough injectives, the object `Injective.syzygies f` is
 an arbitrarily chosen injective object under `cokernel f`.
 -/
+@[implicit_reducible]
 def syzygies : C :=
   under (cokernel f)
 deriving Injective
