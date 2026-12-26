@@ -65,10 +65,9 @@ bumps it by hand.
 The exceptions are the two actions that mint credentials,
 `azure-create-github-app-token` and `mint-s3-credentials`. These are pinned in the
 workflow files and bumped by hand after review, every use of one action to the
-same SHA. The
-[`validate_mathlib_ci_paths.yml` workflow](../../workflows/validate_mathlib_ci_paths.yml)
-lists them. It fails on a pin to any other `mathlib-ci` action, on either of these
-two used from the checkout, and on two different SHAs for one of them.
+same SHA. The [`validate-action-pins` job](../../workflows/actionlint.yml)
+rejects pins for other mathlib-ci actions. It also rejects inconsistent pins for
+the same action and any use of either credential action from a local checkout.
 
 ## Outputs
 

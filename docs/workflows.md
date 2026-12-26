@@ -49,13 +49,17 @@ for fork permissions and recovery procedures.
 |---|---|
 | [`build_template.yml`](../.github/workflows/build_template.yml) | Reusable CI workflow (`workflow_call`) that performs Lean setup, build/test/lint steps, cache/artifact handling, and reporting. Cache uploads have a 20-minute timeout; post-build checks have a 30-minute timeout. |
 
+The build template checks mathlib-ci pins, script paths, and checkout usage.
+Bors requires the Merge checks job on `staging` and `trying`.
+Other runs report rule violations as warnings so PRs can test unmerged changes.
+
 ## Pull requests
 
 Primary trigger for this section: PR/merge-queue events (`pull_request`, `pull_request_target`).
 
 | File | Name | Importance | Triggers | Description |
 |---|---|---|---|---|
-| [`actionlint.yml`](../.github/workflows/actionlint.yml) | Check workflows<br>[![passed/failed](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib4/actionlint.yml?label=status)](https://github.com/leanprover-community/mathlib4/actions/workflows/actionlint.yml) | Medium | `pull_request` | Runs `actionlint` for workflow changes on PRs and merge queues and posts suggestions using `reviewdog`. Also checks that every action is pinned to a SHA, and that nothing uses the Actions cache. |
+| [`actionlint.yml`](../.github/workflows/actionlint.yml) | Check workflows<br>[![passed/failed](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib4/actionlint.yml?label=status)](https://github.com/leanprover-community/mathlib4/actions/workflows/actionlint.yml) | Medium | `pull_request` | Runs `actionlint` with `reviewdog`, checks SHA pins and mathlib-ci action usage, and forbids the Actions cache. |
 | [`commit_verification.yml`](../.github/workflows/commit_verification.yml) | Commit Verification<br>[![passed/failed](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib4/commit_verification.yml?label=status)](https://github.com/leanprover-community/mathlib4/actions/workflows/commit_verification.yml) | Medium | `pull_request` | Verifies `transient:` and `x:` commits in PRs and posts a verification summary comment. |
 | [`check_pr_titles.yaml`](../.github/workflows/check_pr_titles.yaml) | Check PR titles<br>[![passed/failed](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib4/check_pr_titles.yaml?label=status)](https://github.com/leanprover-community/mathlib4/actions/workflows/check_pr_titles.yaml) | Low | `pull_request_target` | Validates PR titles against project conventions and maintains a sticky guidance comment. |
 | [`lint_and_suggest_pr.yml`](../.github/workflows/lint_and_suggest_pr.yml) | lint and autofix<br>[![passed/failed](https://img.shields.io/github/actions/workflow/status/leanprover-community/mathlib4/lint_and_suggest_pr.yml?label=status)](https://github.com/leanprover-community/mathlib4/actions/workflows/lint_and_suggest_pr.yml) | Medium | `pull_request` | Runs the style linters and the `pre-commit` hooks in fixing mode and pushes the result to the PR branch via pre-commit.ci lite. Also checks that files under `Mathlib/` have a `.lean` or `.md` extension. |
