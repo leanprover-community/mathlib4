@@ -16,6 +16,8 @@ The file is a home for results about the bilinear forms on exterior powers of a 
 
 * `LinearMap.BilinForm.exteriorPower`: a bilinear form on a module induces a bilinear form on its
   exterior powers.
+* `LinearMap.BilinForm.isSymm_exteriorPower`: if `B` is symmetric, so are the induced bilinear
+  forms on its exterior powers.
 * `LinearMap.BilinForm.bijective_exteriorPower`: if a module carries a bijective bilinear form,
   the induced bilinear forms on its exterior powers is also bijective.
 * `LinearMap.BilinForm.discr`: the discriminant of a bilinear form with respect to a volume form.
@@ -37,6 +39,19 @@ public protected def exteriorPower : LinearMap.BilinForm R (⋀[R]^n M) :=
 @[simp] public lemma bilinForm_ιMulti_ιMulti (v w : Fin n → M) :
     B.exteriorPower n (ιMulti R n v) (ιMulti R n w) = (Matrix.of fun i j ↦ B (v j) (w i)).det := by
   simp [LinearMap.BilinForm.exteriorPower]
+
+@[simp] public lemma flip_exteriorPower :
+    (B.exteriorPower n).flip = LinearMap.BilinForm.exteriorPower B.flip n := by
+  ext v w
+  simp only [LinearMap.compAlternatingMap_apply, LinearMap.flip_apply, bilinForm_ιMulti_ιMulti]
+  rw [← Matrix.det_transpose]
+  rfl
+
+/-- If `B` is symmetric, so is the induced bilinear form on each exterior power. -/
+public lemma isSymm_exteriorPower (hB : B.IsSymm) :
+    (B.exteriorPower n).IsSymm := by
+  rw [LinearMap.isSymm_iff_eq_flip] at hB ⊢
+  rw [flip_exteriorPower, ← hB]
 
 public lemma bijective_exteriorPower [Module.Free R M] [Module.Finite R M] (hB : Bijective B) :
     Bijective (B.exteriorPower n) := by
