@@ -1,14 +1,13 @@
 /-
 Copyright (c) 2026 Rémy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Rémy Degenne, Paulo Rauber
+Authors: Rémy Degenne, Paulo Rauber, Bo Cowgill
 -/
 
 module
 
 public import Mathlib.Probability.HasLaw
-
-import Mathlib.Probability.Kernel.Composition.Lemmas
+public import Mathlib.Probability.Kernel.CondDistrib
 
 /-!
 # A predicate for having a specified conditional distribution
@@ -18,12 +17,19 @@ given `X` under the measure `P` is equal to the kernel `κ`.
 The statement uses `HasLaw` to express that the law of the pair `(X, Y)` under `P` is equal to
 `(P.map X) ⊗ₘ κ`, the product of the law of `X` under `P` and the kernel `κ`.
 The use of `HasLaw` also implies that `Y` and `X` are a.e. measurable.
+When a regular conditional distribution exists, we show that `condDistrib Y X P` is, up to
+almost-everywhere equality, the only finite kernel that satisfies this predicate. We also
+characterize independence in terms of constant conditional distributions.
 
 ## Main definitions
 
 * `HasCondDistrib Y X κ P` : predicate stating that the conditional distribution of `Y` given `X`
   under the measure `P` is equal to the kernel `κ`.
 
+## Main results
+
+* `indepFun_iff_hasCondDistrib_const`: independence is equivalent to the constant marginal kernel
+  being a conditional distribution.
 -/
 
 @[expose] public section
@@ -49,7 +55,7 @@ lemma HasCondDistrib.aemeasurable_fst (h : HasCondDistrib Y X κ P) :
 lemma HasCondDistrib.aemeasurable_snd (h : HasCondDistrib Y X κ P) :
     AEMeasurable Y P := h.aemeasurable.snd
 
-lemma HasLaw.prodMk_of_hasCondDistrib {Q : Measure 𝓧} [IsSFiniteKernel κ]
+lemma HasLaw.prodMk_of_hasCondDistrib {Q : Measure 𝓧}
     (h1 : HasLaw X Q P) (h2 : HasCondDistrib Y X κ P) :
     HasLaw (fun ω ↦ (X ω, Y ω)) (Q ⊗ₘ κ) P := by rwa [← h1.map_eq]
 
@@ -60,9 +66,62 @@ lemma HasCondDistrib.hasLaw_of_const [IsProbabilityMeasure P] {Q : Measure 𝓨}
     have h_snd : (P.map (fun ω ↦ (X ω, Y ω))).snd = Q := by
       rw [h.map_eq, Measure.snd_compProd]
       simp [Measure.map_apply_of_aemeasurable h.aemeasurable_fst]
-    rwa [Measure.snd_map_prodMk₀ h.aemeasurable_fst] at h_snd
+    rwa [Measure.snd_map_prodMk₀ h.aemeasurable_fst (by fun_prop)] at h_snd
 
-variable [SFinite P] [IsSFiniteKernel κ]
+/-- If `X` is `AEMeasurable` and `Y` has a specified law, they are independent if and only if the
+conditional distribution of `Y` given `X` is the constant kernel at the law of `Y`. -/
+theorem indepFun_iff_hasCondDistrib_const_of_hasLaw [IsFiniteMeasure P]
+    {ν : Measure 𝓨} (hX : AEMeasurable X P) (hY : HasLaw Y ν P) :
+    X ⟂ᵢ[P] Y ↔ HasCondDistrib Y X (Kernel.const 𝓧 ν) P := by
+  simp [indepFun_iff_hasLaw_prodMk_prod ⟨hX, rfl⟩ hY, HasCondDistrib, ← hY.map_eq,
+    Measure.compProd_const]
+
+/-- Two `AEMeasurable` random variables are independent if and only if the conditional
+distribution of the second given the first is the constant kernel at its marginal distribution. -/
+theorem indepFun_iff_hasCondDistrib_const [IsFiniteMeasure P]
+    (hX : AEMeasurable X P) (hY : AEMeasurable Y P) :
+    X ⟂ᵢ[P] Y ↔ HasCondDistrib Y X (Kernel.const 𝓧 (P.map Y)) P :=
+  indepFun_iff_hasCondDistrib_const_of_hasLaw hX ⟨hY, rfl⟩
+
+alias ⟨IndepFun.hasCondDistrib_const, IndepFun.of_hasCondDistrib_const⟩ :=
+  indepFun_iff_hasCondDistrib_const
+
+section CondDistrib
+
+variable [StandardBorelSpace 𝓨] [Nonempty 𝓨] [IsFiniteMeasure P]
+
+/-- The regular conditional distribution of `Y` given `X` is a conditional distribution. -/
+lemma hasCondDistrib_condDistrib (hX : AEMeasurable X P) (hY : AEMeasurable Y P) :
+    HasCondDistrib Y X (condDistrib Y X P) P where
+  map_eq := (compProd_map_condDistrib hX hY).symm
+
+/-- A finite kernel is a conditional distribution of `Y` given `X` if and only if it is almost
+everywhere equal to the regular conditional distribution. -/
+theorem hasCondDistrib_iff_condDistrib_ae_eq [IsFiniteKernel κ]
+    (hX : AEMeasurable X P) (hY : AEMeasurable Y P) :
+    HasCondDistrib Y X κ P ↔ condDistrib Y X P =ᵐ[P.map X] κ where
+  mp h := condDistrib_ae_eq_of_measure_eq_compProd hX hY h.map_eq
+  mpr h := ⟨by fun_prop, (hasCondDistrib_condDistrib hX hY).map_eq.trans (Measure.compProd_congr h)⟩
+
+/-- Two random variables with specified laws are independent if and only if the conditional
+distribution of the second given the first is almost everywhere the constant kernel at its law. -/
+theorem indepFun_iff_condDistrib_ae_eq_const_of_hasLaw {μ : Measure 𝓧} {ν : Measure 𝓨}
+    (hX : HasLaw X μ P) (hY : HasLaw Y ν P) :
+    X ⟂ᵢ[P] Y ↔ condDistrib Y X P =ᵐ[μ] Kernel.const 𝓧 ν := by
+  have : IsFiniteMeasure ν := hY.isFiniteMeasure_iff.mp inferInstance
+  rw [← hX.map_eq, indepFun_iff_hasCondDistrib_const_of_hasLaw hX.aemeasurable hY,
+    hasCondDistrib_iff_condDistrib_ae_eq hX.aemeasurable hY.aemeasurable]
+
+/-- Two `AEMeasurable` random variables are independent if and only if the conditional
+distribution of the second given the first is almost everywhere its marginal distribution. -/
+theorem indepFun_iff_condDistrib_ae_eq_const
+    (hX : AEMeasurable X P) (hY : AEMeasurable Y P) :
+    X ⟂ᵢ[P] Y ↔ condDistrib Y X P =ᵐ[P.map X] Kernel.const 𝓧 (P.map Y) :=
+  indepFun_iff_condDistrib_ae_eq_const_of_hasLaw ⟨hX, rfl⟩ ⟨hY, rfl⟩
+
+end CondDistrib
+
+variable [IsSFiniteKernel κ]
 
 lemma HasCondDistrib.comp_left (h : HasCondDistrib Y X κ P) {f : 𝓨 → 𝓩} (hf : Measurable f) :
     HasCondDistrib (f ∘ Y) X (κ.map f) P where
@@ -86,6 +145,21 @@ lemma HasCondDistrib.snd {Y : Ω → 𝓨 × 𝓩} {κ : Kernel 𝓧 (𝓨 × �
   rw [Kernel.snd_eq]
   exact h.comp_left measurable_snd
 
+lemma HasCondDistrib.of_compProd {Z : Ω → 𝓩} {η : Kernel (𝓧 × 𝓨) 𝓩} [IsMarkovKernel η]
+    (h : HasCondDistrib (fun a ↦ (Y a, Z a)) X (κ ⊗ₖ η) P) :
+    HasCondDistrib Z (fun a ↦ (X a, Y a)) η P := by
+  have hZ : AEMeasurable Z P := h.aemeasurable_snd.snd
+  have hY : AEMeasurable Y P := h.aemeasurable_snd.fst
+  refine ⟨by fun_prop, ?_⟩
+  calc P.map (fun a ↦ ((X a, Y a), Z a))
+  _ = (P.map X ⊗ₘ (κ ⊗ₖ η)).map MeasurableEquiv.prodAssoc.symm := by
+      rw [← h.map_eq, AEMeasurable.map_map_of_aemeasurable (by fun_prop) (by fun_prop)]
+      rfl
+  _ = P.map X ⊗ₘ κ ⊗ₘ η := Measure.compProd_assoc
+  _ = P.map (fun a ↦ (X a, Y a)) ⊗ₘ η := by simp [h.fst.map_eq]
+
+variable [SFinite P]
+
 lemma HasCondDistrib.comp_right {f : 𝓩 → 𝓧}
     {hf : Measurable f} {Z : Ω → 𝓩} (h : HasCondDistrib Y Z (κ.comap f hf) P) :
     HasCondDistrib Y (f ∘ Z) κ P where
@@ -107,18 +181,5 @@ lemma HasCondDistrib.measurableEquiv_comp_right (h : HasCondDistrib Y X κ P) (f
     HasCondDistrib Y (f ∘ X) (κ.comap f.symm f.symm.measurable) P := by
   apply HasCondDistrib.comp_right (hf := f.measurable)
   simpa [← Kernel.comap_comp_right]
-
-lemma HasCondDistrib.of_compProd {Z : Ω → 𝓩} {η : Kernel (𝓧 × 𝓨) 𝓩} [IsMarkovKernel η]
-    (h : HasCondDistrib (fun a ↦ (Y a, Z a)) X (κ ⊗ₖ η) P) :
-    HasCondDistrib Z (fun a ↦ (X a, Y a)) η P := by
-  have hZ : AEMeasurable Z P := h.aemeasurable_snd.snd
-  have hY : AEMeasurable Y P := h.aemeasurable_snd.fst
-  refine ⟨by fun_prop, ?_⟩
-  calc P.map (fun a ↦ ((X a, Y a), Z a))
-  _ = (P.map X ⊗ₘ (κ ⊗ₖ η)).map MeasurableEquiv.prodAssoc.symm := by
-      rw [← h.map_eq, AEMeasurable.map_map_of_aemeasurable (by fun_prop) (by fun_prop)]
-      rfl
-  _ = P.map X ⊗ₘ κ ⊗ₘ η := Measure.compProd_assoc
-  _ = P.map (fun a ↦ (X a, Y a)) ⊗ₘ η := by simp [h.fst.map_eq]
 
 end ProbabilityTheory

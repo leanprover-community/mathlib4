@@ -6,13 +6,14 @@ Authors: Jean Lo
 module
 
 public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # ω-limits
 
-For a function `ϕ : τ → α → β` where `β` is a topological space, we
+For a function `ϕ : τ → α → X` where `X` is a topological space, we
 define the ω-limit under `ϕ` of a set `s` in `α` with respect to
-filter `f` on `τ`: an element `y : β` is in the ω-limit of `s` if the
+filter `f` on `τ`: an element `y : X` is in the ω-limit of `s` if the
 forward images of `s` intersect arbitrarily small neighbourhoods of
 `y` frequently "in the direction of `f`".
 
@@ -33,18 +34,19 @@ endowed with an order.
 
 @[expose] public section
 
+open Set Function Filter
 
-open Set Function Filter Topology
+open scoped Topology
 
 /-!
 ### Definition and notation
 -/
 section omegaLimit
 
-variable {τ : Type*} {α : Type*} {β : Type*} {ι : Type*}
+variable {τ : Type*} {α : Type*} {X : Type*} {ι : Type*}
 
 /-- The ω-limit of a set `s` under `ϕ` with respect to a filter `f` is `⋂ u ∈ f, cl (ϕ u s)`. -/
-def omegaLimit [TopologicalSpace β] (f : Filter τ) (ϕ : τ → α → β) (s : Set α) : Set β :=
+def omegaLimit [TopologicalSpace X] (f : Filter τ) (ϕ : τ → α → X) (s : Set α) : Set X :=
   ⋂ u ∈ f, closure (image2 ϕ u s)
 
 @[inherit_doc]
@@ -56,8 +58,8 @@ scoped[omegaLimit] notation "ω⁺" => omegaLimit Filter.atTop
 /-- The ω-limit w.r.t. `Filter.atBot`. -/
 scoped[omegaLimit] notation "ω⁻" => omegaLimit Filter.atBot
 
-variable [TopologicalSpace β]
-variable (f : Filter τ) (ϕ : τ → α → β) (s s₁ s₂ : Set α)
+variable [TopologicalSpace X]
+variable (f : Filter τ) (ϕ : τ → α → X) (s s₁ s₂ : Set α)
 
 /-!
 ### Elementary properties
@@ -81,8 +83,8 @@ theorem omegaLimit_mono_right {s₁ s₂ : Set α} (hs : s₁ ⊆ s₂) : ω f �
 theorem isClosed_omegaLimit : IsClosed (ω f ϕ s) :=
   isClosed_iInter fun _u ↦ isClosed_iInter fun _hu ↦ isClosed_closure
 
-theorem mapsTo_omegaLimit' {α' β' : Type*} [TopologicalSpace β'] {f : Filter τ} {ϕ : τ → α → β}
-    {ϕ' : τ → α' → β'} {ga : α → α'} {s' : Set α'} (hs : MapsTo ga s s') {gb : β → β'}
+theorem mapsTo_omegaLimit' {α' X' : Type*} [TopologicalSpace X'] {f : Filter τ} {ϕ : τ → α → X}
+    {ϕ' : τ → α' → X'} {ga : α → α'} {s' : Set α'} (hs : MapsTo ga s s') {gb : X → X'}
     (hg : ∀ᶠ t in f, EqOn (gb ∘ ϕ t) (ϕ' t ∘ ga) s) (hgc : Continuous gb) :
     MapsTo gb (ω f ϕ s) (ω f ϕ' s') := by
   simp only [omegaLimit_def, mem_iInter, MapsTo]
@@ -92,16 +94,16 @@ theorem mapsTo_omegaLimit' {α' β' : Type*} [TopologicalSpace β'] {f : Filter 
     ϕ' t (ga x) ∈ image2 ϕ' u s' := mem_image2_of_mem ht.1 (hs hx)
     _ = gb (ϕ t x) := ht.2 hx |>.symm
 
-theorem mapsTo_omegaLimit {α' β' : Type*} [TopologicalSpace β'] {f : Filter τ} {ϕ : τ → α → β}
-    {ϕ' : τ → α' → β'} {ga : α → α'} {s' : Set α'} (hs : MapsTo ga s s') {gb : β → β'}
+theorem mapsTo_omegaLimit {α' X' : Type*} [TopologicalSpace X'] {f : Filter τ} {ϕ : τ → α → X}
+    {ϕ' : τ → α' → X'} {ga : α → α'} {s' : Set α'} (hs : MapsTo ga s s') {gb : X → X'}
     (hg : ∀ t x, gb (ϕ t x) = ϕ' t (ga x)) (hgc : Continuous gb) :
     MapsTo gb (ω f ϕ s) (ω f ϕ' s') :=
   mapsTo_omegaLimit' _ hs (Eventually.of_forall fun t x _hx ↦ hg t x) hgc
 
-theorem omegaLimit_image_eq {α' : Type*} (ϕ : τ → α' → β) (f : Filter τ) (g : α → α') :
+theorem omegaLimit_image_eq {α' : Type*} (ϕ : τ → α' → X) (f : Filter τ) (g : α → α') :
     ω f ϕ (g '' s) = ω f (fun t x ↦ ϕ t (g x)) s := by simp only [omegaLimit, image2_image_right]
 
-theorem omegaLimit_preimage_subset {α' : Type*} (ϕ : τ → α' → β) (s : Set α') (f : Filter τ)
+theorem omegaLimit_preimage_subset {α' : Type*} (ϕ : τ → α' → X) (s : Set α') (f : Filter τ)
     (g : α → α') : ω f (fun t x ↦ ϕ t (g x)) (g ⁻¹' s) ⊆ ω f ϕ s :=
   mapsTo_omegaLimit _ (mapsTo_preimage _ _) (fun _t _x ↦ rfl) continuous_id
 
@@ -114,12 +116,12 @@ characterising ω-limits:
 
 /-- An element `y` is in the ω-limit set of `s` w.r.t. `f` if the
 preimages of an arbitrary neighbourhood of `y` frequently (w.r.t. `f`) intersects of `s`. -/
-theorem mem_omegaLimit_iff_frequently (y : β) :
+theorem mem_omegaLimit_iff_frequently (y : X) :
     y ∈ ω f ϕ s ↔ ∀ n ∈ 𝓝 y, ∃ᶠ t in f, (s ∩ ϕ t ⁻¹' n).Nonempty := by
   simp_rw [frequently_iff, omegaLimit_def, mem_iInter, mem_closure_iff_nhds]
   constructor
   · intro h _ hn _ hu
-    rcases h _ hu _ hn with ⟨_, _, _, ht, _, hx, rfl⟩
+    rcases h _ hu _ hn with ⟨-, _, _, ht, _, hx, rfl⟩
     exact ⟨_, ht, _, hx, by rwa [mem_preimage]⟩
   · intro h _ hu _ hn
     rcases h _ hn hu with ⟨_, ht, _, hx, hϕtx⟩
@@ -127,19 +129,16 @@ theorem mem_omegaLimit_iff_frequently (y : β) :
 
 /-- An element `y` is in the ω-limit set of `s` w.r.t. `f` if the forward images of `s`
 frequently (w.r.t. `f`) intersect arbitrary neighbourhoods of `y`. -/
-theorem mem_omegaLimit_iff_frequently₂ (y : β) :
+theorem mem_omegaLimit_iff_frequently₂ (y : X) :
     y ∈ ω f ϕ s ↔ ∀ n ∈ 𝓝 y, ∃ᶠ t in f, (ϕ t '' s ∩ n).Nonempty := by
   simp_rw [mem_omegaLimit_iff_frequently, image_inter_nonempty_iff]
 
 /-- An element `y` is in the ω-limit of `x` w.r.t. `f` if the forward
 images of `x` frequently (w.r.t. `f`) falls within an arbitrary neighbourhood of `y`. -/
-theorem mem_omegaLimit_singleton_iff_mapClusterPt (x : α) (y : β) :
+theorem mem_omegaLimit_singleton_iff_mapClusterPt (x : α) (y : X) :
     y ∈ ω f ϕ {x} ↔ MapClusterPt y f fun t ↦ ϕ t x := by
   simp_rw [mem_omegaLimit_iff_frequently, mapClusterPt_iff_frequently, singleton_inter_nonempty,
     mem_preimage]
-
-@[deprecated (since := "2026-03-31")]
-alias mem_omegaLimit_singleton_iff_map_cluster_point := mem_omegaLimit_singleton_iff_mapClusterPt
 
 /-!
 ### Set operations and omega limits
@@ -159,9 +158,9 @@ theorem omegaLimit_union : ω f ϕ (s₁ ∪ s₂) = ω f ϕ s₁ ∪ ω f ϕ s�
     contrapose!
     simp only [← subset_empty_iff]
     rintro ⟨⟨n₁, hn₁, h₁⟩, ⟨n₂, hn₂, h₂⟩⟩
-    refine ⟨n₁ ∩ n₂, inter_mem hn₁ hn₂, h₁.mono fun t ↦ ?_, h₂.mono fun t ↦ ?_⟩
-    exacts [Subset.trans <| inter_subset_inter_right _ <| preimage_mono inter_subset_left,
-      Subset.trans <| inter_subset_inter_right _ <| preimage_mono inter_subset_right]
+    refine ⟨n₁ ∩ n₂, inter_mem hn₁ hn₂, ?_, ?_⟩
+    · gconvert h₁; exact inter_subset_left
+    · gconvert h₂; exact inter_subset_right
   · rintro (hy | hy)
     exacts [omegaLimit_mono_right _ _ subset_union_left hy,
       omegaLimit_mono_right _ _ subset_union_right hy]
@@ -196,9 +195,6 @@ theorem omegaLimit_subset_closure_image2 {u : Set τ} (hu : u ∈ f) :
   rw [mem_iInter] at hx
   exact hx ⟨u, hu⟩
 
-@[deprecated (since := "2026-03-31")]
-alias omegaLimit_subset_closure_fw_image := omegaLimit_subset_closure_image2
-
 -- An instance with better keys
 instance : Inhabited f.sets := Filter.inhabitedMem
 
@@ -210,8 +206,8 @@ instance : Inhabited f.sets := Filter.inhabitedMem
 if `c` is a compact set such that `closure {ϕ t x | t ∈ v, x ∈ s} ⊆ c` for some `v ∈ f`
 and `n` is an open neighbourhood of `ω f ϕ s`, then for some `u ∈ f` we have
 `closure {ϕ t x | t ∈ u, x ∈ s} ⊆ n`. -/
-theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset' {c : Set β}
-    (hc₁ : IsCompact c) (hc₂ : ∃ v ∈ f, closure (image2 ϕ v s) ⊆ c) {n : Set β} (hn₁ : IsOpen n)
+theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset' {c : Set X}
+    (hc₁ : IsCompact c) (hc₂ : ∃ v ∈ f, closure (image2 ϕ v s) ⊆ c) {n : Set X} (hn₁ : IsOpen n)
     (hn₂ : ω f ϕ s ⊆ n) : ∃ u ∈ f, closure (image2 ϕ u s) ⊆ n := by
   rcases hc₂ with ⟨v, hv₁, hv₂⟩
   let k := closure (image2 ϕ v s)
@@ -235,8 +231,7 @@ theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit
     intro u hu
     unfold w
     gcongr
-    refine iInter_subset_of_subset u (iInter_subset_of_subset hu ?_)
-    all_goals exact Subset.rfl
+    exact iInter₂_subset_of_subset u hu Subset.rfl
   have hw₄ : kᶜ ⊆ (closure (image2 ϕ w s))ᶜ := by
     simp only [compl_subset_compl]
     exact closure_mono (image2_subset inter_subset_right Subset.rfl)
@@ -249,14 +244,14 @@ theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit
 if `c` is a compact set such that `closure {ϕ t x | t ∈ v, x ∈ s} ⊆ c` for some `v ∈ f`
 and `n` is an open neighbourhood of `ω f ϕ s`, then for some `u ∈ f` we have
 `closure {ϕ t x | t ∈ u, x ∈ s} ⊆ n`. -/
-theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset [T2Space β]
-    {c : Set β} (hc₁ : IsCompact c) (hc₂ : ∀ᶠ t in f, MapsTo (ϕ t) s c) {n : Set β} (hn₁ : IsOpen n)
+theorem eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset [T2Space X]
+    {c : Set X} (hc₁ : IsCompact c) (hc₂ : ∀ᶠ t in f, MapsTo (ϕ t) s c) {n : Set X} (hn₁ : IsOpen n)
     (hn₂ : ω f ϕ s ⊆ n) : ∃ u ∈ f, closure (image2 ϕ u s) ⊆ n :=
   eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset' f ϕ _ hc₁
     ⟨_, hc₂, closure_minimal (image2_subset_iff.2 fun _t ↦ id) hc₁.isClosed⟩ hn₁ hn₂
 
-theorem eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset [T2Space β]
-    {c : Set β} (hc₁ : IsCompact c) (hc₂ : ∀ᶠ t in f, MapsTo (ϕ t) s c) {n : Set β} (hn₁ : IsOpen n)
+theorem eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset [T2Space X]
+    {c : Set X} (hc₁ : IsCompact c) (hc₂ : ∀ᶠ t in f, MapsTo (ϕ t) s c) {n : Set X} (hn₁ : IsOpen n)
     (hn₂ : ω f ϕ s ⊆ n) : ∀ᶠ t in f, MapsTo (ϕ t) s n := by
   rcases eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset f ϕ s hc₁
       hc₂ hn₁ hn₂ with
@@ -264,19 +259,19 @@ theorem eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset 
   refine mem_of_superset hu_mem fun t ht x hx ↦ ?_
   exact hu (subset_closure <| mem_image2_of_mem ht hx)
 
-theorem eventually_closure_subset_of_isOpen_of_omegaLimit_subset [CompactSpace β] {v : Set β}
+theorem eventually_closure_subset_of_isOpen_of_omegaLimit_subset [CompactSpace X] {v : Set X}
     (hv₁ : IsOpen v) (hv₂ : ω f ϕ s ⊆ v) : ∃ u ∈ f, closure (image2 ϕ u s) ⊆ v :=
   eventually_closure_subset_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset' _ _ _
     isCompact_univ ⟨univ, univ_mem, subset_univ _⟩ hv₁ hv₂
 
-theorem eventually_mapsTo_of_isOpen_of_omegaLimit_subset [CompactSpace β] {v : Set β}
+theorem eventually_mapsTo_of_isOpen_of_omegaLimit_subset [CompactSpace X] {v : Set X}
     (hv₁ : IsOpen v) (hv₂ : ω f ϕ s ⊆ v) : ∀ᶠ t in f, MapsTo (ϕ t) s v := by
   rcases eventually_closure_subset_of_isOpen_of_omegaLimit_subset f ϕ s hv₁ hv₂ with ⟨u, hu_mem, hu⟩
   refine mem_of_superset hu_mem fun t ht x hx ↦ ?_
   exact hu (subset_closure <| mem_image2_of_mem ht hx)
 
 /-- The ω-limit of a nonempty set w.r.t. a nontrivial filter is nonempty. -/
-theorem nonempty_omegaLimit_of_isCompact_absorbing [NeBot f] {c : Set β} (hc₁ : IsCompact c)
+theorem nonempty_omegaLimit_of_isCompact_absorbing [NeBot f] {c : Set X} (hc₁ : IsCompact c)
     (hc₂ : ∃ v ∈ f, closure (image2 ϕ v s) ⊆ c) (hs : s.Nonempty) : (ω f ϕ s).Nonempty := by
   rcases hc₂ with ⟨v, hv₁, hv₂⟩
   rw [omegaLimit_eq_iInter_inter _ _ _ hv₁]
@@ -291,12 +286,10 @@ theorem nonempty_omegaLimit_of_isCompact_absorbing [NeBot f] {c : Set β} (hc₁
     exact hn.mono subset_closure
   · intro
     apply hc₁.of_isClosed_subset isClosed_closure
-    calc
-      _ ⊆ closure (image2 ϕ v s) := closure_mono (image2_subset inter_subset_right Subset.rfl)
-      _ ⊆ c := hv₂
+    grw [inter_subset_right, hv₂]
   · exact fun _ ↦ isClosed_closure
 
-theorem nonempty_omegaLimit [CompactSpace β] [NeBot f] (hs : s.Nonempty) : (ω f ϕ s).Nonempty :=
+theorem nonempty_omegaLimit [CompactSpace X] [NeBot f] (hs : s.Nonempty) : (ω f ϕ s).Nonempty :=
   nonempty_omegaLimit_of_isCompact_absorbing _ _ _ isCompact_univ ⟨univ, univ_mem, subset_univ _⟩ hs
 
 end omegaLimit
@@ -306,8 +299,8 @@ end omegaLimit
 -/
 namespace Flow
 
-variable {τ : Type*} [TopologicalSpace τ] [AddMonoid τ] {α : Type*}
-  [TopologicalSpace α] (f : Filter τ) (ϕ : Flow τ α) (s : Set α)
+variable {τ : Type*} [TopologicalSpace τ] [AddMonoid τ] {X : Type*}
+  [TopologicalSpace X] (f : Filter τ) (ϕ : Flow τ X) (s : Set X)
 
 open omegaLimit
 
@@ -329,8 +322,8 @@ end Flow
 -/
 namespace Flow
 
-variable {τ : Type*} [TopologicalSpace τ] [AddCommGroup τ] {α : Type*}
-  [TopologicalSpace α] (f : Filter τ) (ϕ : Flow τ α) (s : Set α)
+variable {τ : Type*} [TopologicalSpace τ] [AddCommGroup τ] {X : Type*}
+  [TopologicalSpace X] (f : Filter τ) (ϕ : Flow τ X) (s : Set X)
 
 open omegaLimit
 
@@ -352,7 +345,7 @@ theorem omegaLimit_omegaLimit (hf : ∀ t, Tendsto (t + ·) f f) : ω f ϕ (ω f
       (inter_subset_inter_left _
         ((isInvariant_iff_image _ _).mp (isInvariant_omegaLimit _ _ _ hf) _))
   have l₂ : (closure (image2 ϕ u s) ∩ o).Nonempty :=
-    l₁.mono fun b hb ↦ ⟨omegaLimit_subset_closure_image2 _ _ _ hu hb.1, hb.2⟩
+    l₁.mono <| inter_subset_inter_left o <| omegaLimit_subset_closure_image2 _ _ _ hu
   have l₃ : (o ∩ image2 ϕ u s).Nonempty := by
     rcases l₂ with ⟨b, hb₁, hb₂⟩
     exact mem_closure_iff_nhds.mp hb₁ o (IsOpen.mem_nhds ho₂ hb₂)

@@ -6,15 +6,14 @@ Authors: Moritz Doll
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.Normed.Lp.ProdLp
 
 /-!
 # `L²` inner product space structure on products of inner product spaces
 
 The `L²` norm on product of two inner product spaces is compatible with an inner product
-$$
+$$`
 \langle x, y\rangle = \langle x_1, y_1 \rangle + \langle x_2, y_2 \rangle.
-$$
+`
 This is recorded in this file as an inner product space instance on `WithLp 2 (E × F)`.
 -/
 
@@ -145,10 +144,10 @@ def quotientEquivOrthogonal : (E ⧸ K) ≃ₗᵢ[𝕜] ↥Kᗮ where
   __ := K.quotientEquivOfIsCompl Kᗮ K.isCompl_orthogonal
   norm_map' y := by
     set f := K.quotientEquivOfIsCompl Kᗮ K.isCompl_orthogonal
-    rw [coe_norm, ← norm_orthogonalProjectionOnto_apply Kᗮ (f y).2,
-      orthogonalProjectionOnto_orthogonal, coe_norm, starProjection_minimal, eq_comm]
+    rw [← norm_coe, ← norm_orthogonalProjectionOnto_apply Kᗮ (f y).property,
+      orthogonalProjectionOnto_orthogonal, ← norm_coe, starProjection_minimal, eq_comm]
     have h : ‖Quotient.mk (f y).val‖ = sInf ((fun (x : E) ↦ ‖(f y).val + x‖) '' K.toAddSubgroup) :=
-      quotient_norm_mk_eq K.toAddSubgroup (f y).1
+      quotient_norm_mk_eq K.toAddSubgroup (f y).val
     convert! h using 2
     · simp [f]
     · rw [sInf_image', ← Equiv.iInf_comp (Equiv.neg K)]

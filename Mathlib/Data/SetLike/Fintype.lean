@@ -5,7 +5,6 @@ Authors: Chris Hughes
 -/
 module
 
-public import Mathlib.Data.SetLike.Basic
 public import Mathlib.Data.Fintype.Powerset
 
 /-!
@@ -16,7 +15,6 @@ and `Fintype B` then `Fintype A`.
 -/
 
 public section
-
 
 namespace SetLike
 

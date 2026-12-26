@@ -5,16 +5,13 @@ Authors: Parikshit Khanna, Jeremy Avigad, Leonardo de Moura, Floris van Doorn, M
 -/
 module
 
+public import Batteries.Data.List.Lemmas
+public import Mathlib.Basic.Unique
 public import Mathlib.Data.List.Defs
 public import Mathlib.Data.List.Monad
-public import Mathlib.Logic.OpClass
-public import Mathlib.Logic.Unique
-public import Mathlib.Tactic.Common
-public import Batteries.Data.List.Lemmas
-public import Batteries.Tactic.Lint.Simp
-public import Batteries.Tactic.SeqFocus
 public import Mathlib.Data.Subtype
 public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.Common
 
 /-!
 # Basic properties of lists
@@ -57,10 +54,12 @@ instance : Std.Associative (α := List α) Append.append where
 
 theorem singleton_injective : Injective fun a : α => [a] := fun _ _ h => (cons_eq_cons.1 h).1
 
-theorem set_of_mem_cons (l : List α) (a : α) : { x | x ∈ a :: l } = insert a { x | x ∈ l } :=
+theorem setOfPred_mem_cons (l : List α) (a : α) : { x | x ∈ a :: l } = insert a { x | x ∈ l } :=
   Set.ext fun _ => mem_cons
 
-/-! ### mem -/
+@[deprecated (since := "2026-07-13")] alias set_of_mem_cons := setOfPred_mem_cons
+
+/-! ## mem -/
 
 theorem _root_.Decidable.List.eq_or_ne_mem_of_mem [DecidableEq α]
     {a b : α} {l : List α} (h : a ∈ b :: l) : a = b ∨ a ≠ b ∧ a ∈ l := by
@@ -84,7 +83,7 @@ theorem _root_.Function.Involutive.exists_mem_and_apply_eq_iff {f : α → α}
 theorem mem_map_of_involutive {f : α → α} (hf : Involutive f) {a : α} {l : List α} :
     a ∈ map f l ↔ f a ∈ l := by rw [mem_map, hf.exists_mem_and_apply_eq_iff]
 
-/-! ### length -/
+/-! ## length -/
 
 alias ⟨_, length_pos_of_ne_nil⟩ := length_pos_iff
 
@@ -128,7 +127,7 @@ theorem length_eq_three {l : List α} : l.length = 3 ↔ ∃ a b c, l = [a, b, c
 theorem length_eq_four {l : List α} : l.length = 4 ↔ ∃ a b c d, l = [a, b, c, d] :=
   ⟨fun _ => let [a, b, c, d] := l; ⟨a, b, c, d, rfl⟩, fun ⟨_, _, _, _, e⟩ => e ▸ rfl⟩
 
-/-! ### set-theoretic notation of lists -/
+/-! ## set-theoretic notation of lists -/
 
 instance instSingletonList : Singleton α (List α) := ⟨fun x => [x]⟩
 
@@ -136,7 +135,7 @@ instance [DecidableEq α] : Insert α (List α) := ⟨List.insert⟩
 
 instance [DecidableEq α] : LawfulSingleton α (List α) :=
   { insert_empty_eq := fun x =>
-      show (if x ∈ ([] : List α) then [] else [x]) = [x] from if_neg not_mem_nil }
+      show (if x ∈ ([] : List α) then [] else [x]) = [x] from ite_eq_right not_mem_nil }
 
 theorem singleton_eq (x : α) : ({x} : List α) = [x] :=
   rfl
@@ -152,7 +151,7 @@ theorem doubleton_eq [DecidableEq α] {x y : α} (h : x ≠ y) : ({x, y} : List 
   rw [insert_neg, singleton_eq]
   rwa [singleton_eq, mem_singleton]
 
-/-! ### bounded quantifiers over lists -/
+/-! ## bounded quantifiers over lists -/
 
 theorem forall_mem_of_forall_mem_cons {p : α → Prop} {a : α} {l : List α} (h : ∀ x ∈ a :: l, p x) :
     ∀ x ∈ l, p x := (forall_mem_cons.1 h).2
@@ -170,7 +169,13 @@ theorem or_exists_of_exists_mem_cons {p : α → Prop} {a : α} {l : List α} : 
 theorem exists_mem_cons_iff (p : α → Prop) (a : α) (l : List α) :
     (∃ x ∈ a :: l, p x) ↔ p a ∨ ∃ x ∈ l, p x := by grind
 
-/-! ### list subset -/
+/-! ## list subset -/
+
+attribute [refl] List.Subset.refl
+
+instance : IsPreorder (List α) (· ⊆ ·) where
+  refl := .refl
+  trans _ _ _ := .trans
 
 theorem cons_subset_of_subset_of_mem {a : α} {l m : List α}
     (ainm : a ∈ m) (lsubm : l ⊆ m) : a::l ⊆ m :=
@@ -188,7 +193,7 @@ theorem map_subset_iff {l₁ l₂ : List α} (f : α → β) (h : Injective f) :
 
 lemma notMem_of_subset (h : l ⊆ l₁) {a : α} (ha : a ∉ l₁) : a ∉ l := (ha <| h ·)
 
-/-! ### append -/
+/-! ## append -/
 
 theorem append_eq_has_append {L₁ L₂ : List α} : List.append L₁ L₂ = L₁ ++ L₂ :=
   rfl
@@ -199,7 +204,7 @@ theorem append_right_injective (s : List α) : Injective fun t ↦ s ++ t :=
 theorem append_left_injective (t : List α) : Injective fun s ↦ s ++ t :=
   fun _ _ ↦ append_cancel_right
 
-/-! ### replicate -/
+/-! ## replicate -/
 
 theorem eq_replicate_length {a : α} : ∀ {l : List α}, l = replicate l.length a ↔ ∀ b ∈ l, b = a
   | [] => by simp
@@ -212,7 +217,7 @@ theorem replicate_subset_singleton (n) (a : α) : replicate n a ⊆ [a] := fun _
   mem_singleton.2 (eq_of_mem_replicate h)
 
 theorem subset_singleton_iff {a : α} {L : List α} : L ⊆ [a] ↔ ∃ n, L = replicate n a := by
-  simp only [eq_replicate_iff, subset_def, mem_singleton, exists_eq_left']
+  simp [eq_replicate_iff, subset_def]
 
 theorem replicate_right_injective {n : ℕ} (hn : n ≠ 0) : Injective (@replicate α n) :=
   fun _ _ h => (eq_replicate_iff.1 h).2 _ <| mem_replicate.2 ⟨hn, rfl⟩
@@ -224,7 +229,7 @@ theorem replicate_right_inj {a b : α} {n : ℕ} (hn : n ≠ 0) :
 theorem replicate_right_inj' {a b : α} : ∀ {n},
     replicate n a = replicate n b ↔ n = 0 ∨ a = b
   | 0 => by simp
-  | n + 1 => (replicate_right_inj n.succ_ne_zero).trans <| by simp only [n.succ_ne_zero, false_or]
+  | n + 1 => (replicate_right_inj n.succ_ne_zero).trans <| by simp
 
 theorem replicate_left_injective (a : α) : Injective (replicate · a) :=
   LeftInverse.injective (length_replicate (n := ·))
@@ -244,22 +249,22 @@ theorem getLast?_flatten_replicate {n : ℕ} (h : n ≠ 0) (l : List α) :
   rw [← List.head?_reverse, ← List.head?_reverse, List.reverse_flatten, List.map_replicate,
   List.reverse_replicate, head?_flatten_replicate h]
 
-/-! ### pure -/
+/-! ## pure -/
 
 theorem mem_pure (x y : α) : x ∈ (pure y : List α) ↔ x = y := by simp
 
-/-! ### bind -/
+/-! ## bind -/
 
 @[simp]
 theorem bind_eq_flatMap {α β} (f : α → List β) (l : List α) : l >>= f = l.flatMap f :=
   rfl
 
-/-! ### concat -/
+/-! ## concat -/
 
-/-! ### reverse -/
+/-! ## reverse -/
 
 theorem reverse_cons' (a : α) (l : List α) : reverse (a :: l) = concat (reverse l) a := by
-  simp only [reverse_cons, concat_eq_append]
+  simp
 
 theorem reverse_concat' (l : List α) (a : α) : (l ++ [a]).reverse = a :: l.reverse := by
   rw [reverse_append]; rfl
@@ -283,7 +288,7 @@ theorem concat_eq_reverse_cons (a : α) (l : List α) : concat l a = reverse (a 
 
 theorem map_reverseAux (f : α → β) (l₁ l₂ : List α) :
     map f (reverseAux l₁ l₂) = reverseAux (map f l₁) (map f l₂) := by
-  simp only [reverseAux_eq, map_append, map_reverse]
+  simp
 
 -- TODO: Rename `List.reverse_perm` to `List.reverse_perm_self`
 @[simp] lemma reverse_perm' : l₁.reverse ~ l₂ ↔ l₁ ~ l₂ where
@@ -294,7 +299,7 @@ theorem map_reverseAux (f : α → β) (l₁ l₂ : List α) :
   mp hl := hl.trans l₂.reverse_perm
   mpr hl := hl.trans l₂.reverse_perm.symm
 
-/-! ### getLast -/
+/-! ## getLast -/
 
 attribute [simp] getLast_cons
 
@@ -309,7 +314,6 @@ theorem getLast_append_of_right_ne_nil (l₁ l₂ : List α) (h : l₂ ≠ []) :
 theorem getLast_concat' {a : α} (l : List α) : getLast (concat l a) (by simp) = a := by
   simp
 
-@[simp]
 theorem getLast_singleton' (a : α) : getLast [a] (cons_ne_nil a []) = a := rfl
 
 theorem dropLast_append_getLast : ∀ {l : List α} (h : l ≠ []), dropLast l ++ [getLast l h] = l
@@ -328,7 +332,7 @@ theorem getLast_replicate_succ (m : ℕ) (a : α) :
   simp only [replicate_succ']
   exact getLast_append_singleton _
 
-/-! ### getLast? -/
+/-! ## getLast? -/
 
 theorem mem_getLast?_eq_getLast : ∀ {l : List α} {x : α}, x ∈ l.getLast? → ∃ h, x = getLast l h
   | [], x, hx
@@ -358,10 +362,6 @@ theorem getLastI_eq_getLast?_getD [Inhabited α] : ∀ l : List α, l.getLastI =
   | [_, _, _] => rfl
   | _ :: _ :: c :: l => by simp [getLastI, getLastI_eq_getLast?_getD (c :: l)]
 
-@[deprecated getLastI_eq_getLast?_getD (since := "2026-01-05")]
-theorem getLastI_eq_getLast? [Inhabited α] : ∀ l : List α, l.getLastI = l.getLast?.getD default :=
-  getLastI_eq_getLast?_getD
-
 theorem getLast?_append_cons :
     ∀ (l₁ : List α) (a : α) (l₂ : List α), getLast? (l₁ ++ a :: l₂) = getLast? (a :: l₂)
   | [], _, _ => rfl
@@ -389,7 +389,7 @@ theorem mem_dropLast_of_mem_of_ne_getLast? {a : α} (ha : a ∈ l) (ha' : a ≠ 
     a ∈ l.dropLast :=
   mem_dropLast_of_mem_of_ne_getLast ha <| by grind
 
-/-! ### head(!?) and tail -/
+/-! ## head(!?) and tail -/
 
 @[simp]
 theorem head!_nil [Inhabited α] : ([] : List α).head! = default := rfl
@@ -400,10 +400,6 @@ theorem head_eq_getElem_zero {l : List α} (hl : l ≠ []) :
 
 theorem head!_eq_head?_getD [Inhabited α] (l : List α) : head! l = (head? l).getD default := by
   cases l <;> rfl
-
-@[deprecated head!_eq_head?_getD (since := "2026-01-05")]
-theorem head!_eq_head? [Inhabited α] (l : List α) : head! l = (head? l).getD default :=
-  head!_eq_head?_getD l
 
 theorem surjective_head! [Inhabited α] : Surjective (@head! α _) := fun x => ⟨[x], rfl⟩
 
@@ -472,7 +468,7 @@ theorem exists_mem_iff_get {l : List α} {p : α → Prop} :
 
 theorem forall_mem_iff_getElem {l : List α} {p : α → Prop} :
     (∀ x ∈ l, p x) ↔ ∀ (i : ℕ) (_ : i < l.length), p l[i] := by
-  simp [mem_iff_getElem, @forall_comm α]
+  simp [mem_iff_getElem]
 
 theorem forall_mem_iff_get {l : List α} {p : α → Prop} :
     (∀ x ∈ l, p x) ↔ ∀ (i : Fin l.length), p (l.get i) :=
@@ -503,7 +499,24 @@ theorem getElem_mem_tail {k : ℕ} (l : List α) (h : k ≠ 0) (hk : k < l.lengt
     l[k]'hk ∈ l.tail := by
   cases l <;> grind
 
-/-! ### sublists -/
+theorem tail_eq_nil_iff : l.tail = [] ↔ l.length ≤ 1 := by
+  grind [length_tail, length_eq_zero_iff]
+
+theorem dropLast_eq_nil_iff : l.dropLast = [] ↔ l.length ≤ 1 := by
+  grind [length_dropLast, length_eq_zero_iff]
+
+theorem eq_of_head?_eq_of_tail_eq (hh : l₁.head? = l₂.head?) (ht : l₁.tail = l₂.tail) :
+    l₁ = l₂ := by
+  by_cases! hnil : l₁ = [] ∨ l₂ = []
+  · grind [head?_eq_none_iff]
+  · grind [cons_head_tail hnil.1, cons_head_tail hnil.2]
+
+theorem eq_of_tail_eq_of_dropLast_eq (h : 1 < l₁.length) (ht : l₁.tail = l₂.tail)
+    (hd : l₁.dropLast = l₂.dropLast) : l₁ = l₂ := by
+  have hnil : l₁.dropLast ≠ [] ∧ l₂.dropLast ≠ [] := by grind [dropLast_eq_nil_iff]
+  grind [cons_head_tail, head_dropLast hnil.1, head_dropLast hnil.2]
+
+/-! ## sublists -/
 
 attribute [refl] List.Sublist.refl
 
@@ -518,12 +531,17 @@ theorem sublist_cons_of_sublist (a : α) (h : l₁ <+ l₂) : l₁ <+ a :: l₂ 
 theorem Sublist.antisymm (s₁ : l₁ <+ l₂) (s₂ : l₂ <+ l₁) : l₁ = l₂ :=
   s₁.eq_of_length_le s₂.length_le
 
+instance : IsPartialOrder (List α) List.Sublist where
+  refl := .refl
+  trans _ _ _ := .trans
+  antisymm _ _ := Sublist.antisymm
+
 /-- If the first element of two lists are different, then a sublist relation can be reduced. -/
 theorem Sublist.of_cons_of_ne {a b} (h₁ : a ≠ b) (h₂ : a :: l₁ <+ b :: l₂) : a :: l₁ <+ l₂ :=
   match h₁, h₂ with
   | _, .cons _ h => h
 
-/-! ### indexOf -/
+/-! ## indexOf -/
 
 section IndexOf
 
@@ -604,9 +622,13 @@ theorem idxOf_getLast {l : List α} (hl : l ≠ []) (hl' : l.getLast hl ∉ l.dr
     contrapose hl'
     rwa [mem_dropLast_iff_idxOf_lt <| getLast_mem hl, ← Nat.not_le]
 
+theorem idxOf_tail_of_head_ne {a : α} (hl : l ≠ []) (ha : l.head hl ≠ a) :
+    l.tail.idxOf a = l.idxOf a - 1 := by
+  induction l <;> simp_all
+
 end IndexOf
 
-/-! ### nth element -/
+/-! ## nth element -/
 
 section deprecated
 
@@ -635,7 +657,7 @@ theorem ext_get_iff {l₁ l₂ : List α} :
 
 theorem ext_getElem?_iff' {l₁ l₂ : List α} : l₁ = l₂ ↔
     ∀ n < max l₁.length l₂.length, l₁[n]? = l₂[n]? :=
-  ⟨by rintro rfl _ _; rfl, ext_getElem?'⟩
+  ⟨by rintro rfl - -; rfl, ext_getElem?'⟩
 
 /-- If two lists `l₁` and `l₂` are the same length and `l₁[n]! = l₂[n]!` for all `n`,
 then the lists are equal. -/
@@ -659,12 +681,14 @@ theorem idxOf_inj [BEq α] [LawfulBEq α] {l : List α} {x y : α} (hx : x ∈ l
   rw [← getElem_idxOf (idxOf_lt_length_iff.mpr hx)]
   simp [h]
 
-theorem get_reverse' (l : List α) (n) (hn') :
+theorem get_reverse (l : List α) (n) (hn') :
     l.reverse.get n = l.get ⟨l.length - 1 - n, hn'⟩ := by
   simp
 
-theorem eq_cons_of_length_one {l : List α} (h : l.length = 1) : l = [l.get ⟨0, by lia⟩] := by
-  refine ext_get (by convert! h) (by grind)
+@[deprecated (since := "2026-11-23")] alias get_reverse' := List.get_reverse
+
+theorem eq_cons_of_length_one {l : List α} (h : l.length = 1) : l = [l.get ⟨0, by lia⟩] :=
+  ext_get (h) (by grind)
 
 end deprecated
 
@@ -673,7 +697,7 @@ theorem getElem_set_of_ne {l : List α} {i j : ℕ} (h : i ≠ j) (a : α)
     (l.set i a)[j] = l[j]'(by simpa using hj) := by
   simp [h]
 
-/-! ### map -/
+/-! ## map -/
 
 -- `List.map_const` (the version with `Function.const` instead of a lambda) is already tagged
 -- `simp` in Core
@@ -685,7 +709,7 @@ theorem flatMap_pure_eq_map (f : α → β) (l : List α) : l.flatMap (pure ∘ 
 
 theorem flatMap_congr {l : List α} {f g : α → List β} (h : ∀ x ∈ l, f x = g x) :
     l.flatMap f = l.flatMap g :=
-  (congr_arg List.flatten <| map_congr_left h :)
+  congr(List.flatten $(map_congr_left h))
 
 theorem infix_flatMap_of_mem {a : α} {as : List α} (h : a ∈ as) (f : α → List α) :
     f a <:+: as.flatMap f :=
@@ -777,7 +801,7 @@ theorem eq_of_mem_map_const {b₁ b₂ : β} {l : List α} (h : b₁ ∈ map (co
 lemma eq_nil_or_concat' (l : List α) : l = [] ∨ ∃ L b, l = L ++ [b] := by
   simpa using l.eq_nil_or_concat
 
-/-! ### foldl, foldr -/
+/-! ## foldl, foldr -/
 
 theorem foldl_ext (f g : α → β → α) (a : α) {l : List β} (H : ∀ a : α, ∀ b ∈ l, f a b = g a b) :
     foldl f a l = foldl g a l := by
@@ -791,17 +815,17 @@ theorem foldr_ext (f g : α → β → β) (b : β) {l : List α} (H : ∀ a ∈
     foldr f b l = foldr g b l := by
   induction l with | nil => rfl | cons hd tl ih => ?_
   simp only [mem_cons, or_imp, forall_and, forall_eq] at H
-  simp only [foldr, ih H.2, H.1]
+  simp [foldr, ih H.2, H.1]
 
 theorem foldl_concat
     (f : β → α → β) (b : β) (x : α) (xs : List α) :
     List.foldl f b (xs ++ [x]) = f (List.foldl f b xs) x := by
-  simp only [List.foldl_append, List.foldl]
+  simp [List.foldl]
 
 theorem foldr_concat
     (f : α → β → β) (b : β) (x : α) (xs : List α) :
     List.foldr f b (xs ++ [x]) = (List.foldr f (f x b) xs) := by
-  simp only [List.foldr_append, List.foldr]
+  simp [List.foldr]
 
 theorem foldl_fixed' {f : α → β → α} {a : α} (hf : ∀ b, f a b = a) : ∀ l : List β, foldl f a l = a
   | [] => rfl
@@ -827,13 +851,13 @@ theorem foldl_hom₂ (l : List ι) (f : α → β → γ) (op₁ : α → ι →
     foldl op₃ (f a b) l = f (foldl op₁ a l) (foldl op₂ b l) :=
   Eq.symm <| by
     revert a b
-    induction l <;> intros <;> [rfl; simp only [*, foldl]]
+    induction l <;> intros <;> [rfl; simp [*, foldl]]
 
 theorem foldr_hom₂ (l : List ι) (f : α → β → γ) (op₁ : ι → α → α) (op₂ : ι → β → β)
     (op₃ : ι → γ → γ) (a : α) (b : β) (h : ∀ a b i, f (op₁ i a) (op₂ i b) = op₃ i (f a b)) :
     foldr op₃ (f a b) l = f (foldr op₁ a l) (foldr op₂ b l) := by
   revert a
-  induction l <;> intros <;> [rfl; simp only [*, foldr]]
+  induction l <;> intros <;> [rfl; simp [*, foldr]]
 
 theorem injective_foldl_comp {l : List (α → α)} {f : α → α}
     (hl : ∀ f ∈ l, Function.Injective f) (hf : Function.Injective f) :
@@ -860,7 +884,7 @@ lemma append_cons_inj_of_notMem {x₁ x₂ z₁ z₂ : List α} {a₁ a₂ : α}
   · rintro ⟨rfl, rfl, rfl⟩
     rfl
 
-/-! ### foldlM, foldrM, mapM -/
+/-! ## foldlM, foldrM, mapM -/
 
 section FoldlMFoldrM
 
@@ -878,18 +902,18 @@ theorem foldlM_eq_foldl (f : β → α → m β) (b l) :
     by simp [← h (pure b)]
   induction l with
   | nil => simp
-  | cons _ _ l_ih => intro; simp only [List.foldlM, foldl, ← l_ih, functor_norm]
+  | cons _ _ l_ih => intro; simp [List.foldlM, foldl, ← l_ih, functor_norm]
 
 end FoldlMFoldrM
 
-/-! ### filter -/
+/-! ## filter -/
 
 theorem length_eq_length_filter_add {l : List (α)} (f : α → Bool) :
     l.length = (l.filter f).length + (l.filter (!f ·)).length := by
   simp_rw [← List.countP_eq_length_filter, l.length_eq_countP_add_countP f, Bool.not_eq_true,
     Bool.decide_eq_false]
 
-/-! ### filterMap -/
+/-! ## filterMap -/
 
 theorem filterMap_eq_flatMap_toList (f : α → Option β) (l : List α) :
     l.filterMap f = l.flatMap fun a ↦ (f a).toList := by
@@ -897,9 +921,9 @@ theorem filterMap_eq_flatMap_toList (f : α → Option β) (l : List α) :
   rcases f a <;> simp [ih]
 
 @[congr]
-theorem filterMap_congr {f g : α → Option β} {l : List α}
-    (h : ∀ x ∈ l, f x = g x) : l.filterMap f = l.filterMap g := by
-  induction l <;> simp_all [filterMap_cons]
+theorem filterMap_congr {f g : α → Option β} {l l' : List α}
+    (hl : l = l') (h : ∀ x ∈ l, f x = g x) : l.filterMap f = l'.filterMap g := by
+  subst hl; induction l <;> simp_all [filterMap_cons]
 
 theorem filterMap_eq_map_iff_forall_eq_some {f : α → Option β} {g : α → β} {l : List α} :
     l.filterMap f = l.map g ↔ ∀ x ∈ l, f x = some (g x) where
@@ -910,14 +934,14 @@ theorem filterMap_eq_map_iff_forall_eq_some {f : α → Option β} {g : α → �
       have : (filterMap f l).length = l.length + 1 := by grind
       grind
     · simp +contextual [ha, ih]
-  mpr h := Eq.trans (filterMap_congr <| by simpa) (congr_fun filterMap_eq_map _)
+  mpr h := Eq.trans (filterMap_congr rfl <| by simpa) congr($filterMap_eq_map _)
 
 @[simp]
 lemma filterMap_none (l : List α) :
     l.filterMap (fun _ ↦ @Option.none β) = [] := by
   induction l <;> simp [*]
 
-/-! ### filter -/
+/-! ## filter -/
 
 section Filter
 
@@ -928,13 +952,15 @@ theorem filter_singleton {a : α} : [a].filter p = bif p a then [a] else [] :=
 
 theorem filter_eq_foldr (p : α → Bool) (l : List α) :
     filter p l = foldr (fun a out => bif p a then a :: out else out) [] l := by
-  induction l <;> simp [*, filter]; rfl
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    simp [filter, ih]
+    cases p a <;> rfl
 
 @[simp]
 theorem filter_subset_self (l : List α) : filter p l ⊆ l :=
   filter_sublist.subset
-
-@[deprecated (since := "2026-04-24")] alias filter_subset' := filter_subset_self
 
 theorem of_mem_filter {a : α} {l} (h : a ∈ filter p l) : p a := (mem_filter.1 h).2
 
@@ -982,7 +1008,7 @@ theorem filter_false (l : List α) :
 
 end Filter
 
-/-! ### eraseP -/
+/-! ## eraseP -/
 
 section eraseP
 
@@ -994,7 +1020,7 @@ theorem length_eraseP_add_one {l : List α} {a} (al : a ∈ l) (pa : p a) :
 
 end eraseP
 
-/-! ### erase -/
+/-! ## erase -/
 
 section Erase
 
@@ -1007,12 +1033,12 @@ theorem length_erase_add_one {a : α} {l : List α} (h : a ∈ l) :
 
 theorem map_erase [BEq β] [LawfulBEq β] {f : α → β} (finj : Injective f) {a : α} (l : List α) :
     map f (l.erase a) = (map f l).erase (f a) := by
-  have this : (a == ·) = (f a == f ·) := by ext b; simp [finj.eq_iff]
+  have : (a == ·) = (f a == f ·) := by ext b; simp [finj.eq_iff]
   rw [erase_eq_eraseP, erase_eq_eraseP, eraseP_map, this]; rfl
 
 theorem map_foldl_erase [BEq β] [LawfulBEq β] {f : α → β} (finj : Injective f) {l₁ l₂ : List α} :
     map f (foldl List.erase l₁ l₂) = foldl (fun l a => l.erase (f a)) (map f l₁) l₂ := by
-  induction l₂ generalizing l₁ <;> [rfl; simp only [foldl_cons, map_erase finj, *]]
+  induction l₂ generalizing l₁ <;> [rfl; simp [map_erase finj, *]]
 
 theorem erase_getElem [BEq ι] [LawfulBEq ι] {l : List ι} {i : ℕ} (hi : i < l.length) :
     Perm (l.erase l[i]) (l.eraseIdx i) := by
@@ -1025,7 +1051,7 @@ theorem length_eraseIdx_add_one {l : List ι} {i : ℕ} (h : i < l.length) :
 
 end Erase
 
-/-! ### diff -/
+/-! ## diff -/
 
 section Diff
 
@@ -1033,7 +1059,7 @@ section Diff
 theorem map_diff [BEq α] [LawfulBEq α] [BEq β] [LawfulBEq β] {f : α → β}
     (finj : Injective f) {l₁ l₂ : List α} :
     map f (l₁.diff l₂) = (map f l₁).diff (map f l₂) := by
-  simp only [diff_eq_foldl, foldl_map, map_foldl_erase finj]
+  simp [diff_eq_foldl, foldl_map, map_foldl_erase finj]
 
 end Diff
 
@@ -1052,7 +1078,7 @@ theorem choose_property (hp : ∃ a, a ∈ l ∧ p a) : p (choose p l hp) :=
 
 end Choose
 
-/-! ### Forall -/
+/-! ## Forall -/
 
 section Forall
 
@@ -1089,10 +1115,10 @@ instance (p : α → Prop) [DecidablePred p] : DecidablePred (Forall p) := fun _
 
 end Forall
 
-/-! ### Miscellaneous lemmas -/
+/-! ## Miscellaneous lemmas -/
 
 theorem get_attach (l : List α) (i) :
-    (l.attach.get i).1 = l.get ⟨i, length_attach (l := l) ▸ i.2⟩ := by simp
+    (l.attach.get i).val = l.get ⟨i, length_attach (l := l) ▸ i.isLt⟩ := by simp
 
 section Disjoint
 
@@ -1159,7 +1185,7 @@ lemma range'_0 (a b : ℕ) : range' a b 0 = replicate b a := by
   | succ b ih => simp [range'_succ, ih, replicate_succ]
 
 lemma left_le_of_mem_range' {a b s x : ℕ} (hx : x ∈ List.range' a b s) : a ≤ x := by
-  obtain ⟨i, _, rfl⟩ := List.mem_range'.mp hx
+  obtain ⟨i, -, rfl⟩ := List.mem_range'.mp hx
   exact le_add_right a (s * i)
 
 end range'

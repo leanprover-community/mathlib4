@@ -40,13 +40,18 @@ such that `IsScalarTower R A A` holds (equivalent to the data of a ring homomorp
 by `ringHomEquivModuleIsScalarTower`), we can still define `1 : Submodule R A` and
 `Mul (Submodule R A)`, but `1` is only a left identity, not necessarily a right one.
 
+## References
+
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_]
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+
 ## Tags
 
 multiplication of submodules, division of submodules, submodule semiring
 -/
 
 @[expose] public section
-
 
 universe uι u v
 
@@ -109,7 +114,8 @@ instance : SMul (Submodule R A) (Submodule R M) where
   { __ := A'.toAddSubmonoid • M'.toAddSubmonoid
     smul_mem' := fun r m hm ↦ AddSubmonoid.smul_induction_on hm
       (fun a ha m hm ↦ by rw [← smul_assoc]; exact AddSubmonoid.smul_mem_smul (A'.smul_mem r ha) hm)
-      fun m₁ m₂ h₁ h₂ ↦ by rw [smul_add]; exact (A'.1 • M'.1).add_mem h₁ h₂ }
+      fun m₁ m₂ h₁ h₂ ↦ by
+        rw [smul_add]; exact (A'.toAddSubmonoid • M'.toAddSubmonoid).add_mem h₁ h₂ }
 
 section
 
@@ -160,7 +166,7 @@ theorem smul_bot : I • (⊥ : Submodule R M) = ⊥ :=
 
 @[simp]
 theorem bot_smul : (⊥ : Submodule R A) • N = ⊥ :=
-  le_bot_iff.mp <| smul_le.mpr <| by rintro _ rfl _ _; rw [zero_smul]; exact zero_mem _
+  le_bot_iff.mp <| smul_le.mpr <| by rintro - rfl - -; rw [zero_smul]; exact zero_mem _
 
 theorem smul_sup : I • (N ⊔ P) = I • N ⊔ I • P :=
   toAddSubmonoid_injective <| by
@@ -214,7 +220,7 @@ consists of finite sums of elements `m * n` for `m ∈ M` and `n ∈ N`. -/
 instance mul : Mul (Submodule R A) where
   mul := (· • ·)
 
-variable (S T : Set A) {M N P Q : Submodule R A} {m n : A}
+variable {M N P : Submodule R A} {m n : A}
 
 theorem mul_mem_mul (hm : m ∈ M) (hn : n ∈ N) : m * n ∈ M * N :=
   smul_mem_smul hm hn
@@ -461,11 +467,11 @@ protected theorem map_mul {A'} [Semiring A'] [Algebra R A'] (f : A →ₐ[R] A')
       apply congr_arg sSup
       ext S
       constructor <;> rintro ⟨y, hy⟩
-      · use ⟨f y, mem_map.mpr ⟨y.1, y.2, rfl⟩⟩
+      · use ⟨f y, mem_map.mpr ⟨y.val, y.property, rfl⟩⟩
         refine Eq.trans ?_ hy
         ext
         simp
-      · obtain ⟨y', hy', fy_eq⟩ := mem_map.mp y.2
+      · obtain ⟨y', hy', fy_eq⟩ := mem_map.mp y.property
         use ⟨y', hy'⟩
         refine Eq.trans ?_ hy
         rw [f.toLinearMap_apply] at fy_eq
@@ -530,9 +536,11 @@ section
 
 open scoped Pointwise
 
-/-- `Submodule.pointwiseNeg` distributes over multiplication.
+/--
+`Submodule.pointwiseNeg` distributes over multiplication.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance in the `Pointwise` locale.
+-/
 @[instance_reducible]
 protected def hasDistribPointwiseNeg {A} [Ring A] [Algebra R A] : HasDistribNeg (Submodule R A) :=
   toAddSubmonoid_injective.hasDistribNeg _ neg_toAddSubmonoid mul_toAddSubmonoid
@@ -562,7 +570,7 @@ theorem mul_eq_span_mul_set (s t : Submodule R A) : s * t = span R ((s : Set A) 
 theorem mem_span_mul_finite_of_mem_mul {P Q : Submodule R A} {x : A} (hx : x ∈ P * Q) :
     ∃ T T' : Finset A, (T : Set A) ⊆ P ∧ (T' : Set A) ⊆ Q ∧ x ∈ span R (T * T' : Set A) :=
   Submodule.mem_span_mul_finite_of_mem_span_mul
-    (by rwa [← Submodule.span_eq P, ← Submodule.span_eq Q, Submodule.span_mul_span] at hx)
+    (by rwa [← span_eq P, ← span_eq Q, span_mul_span] at hx)
 
 variable {M N P}
 
@@ -574,7 +582,7 @@ theorem mem_mul_span_singleton {x y : A} : x ∈ P * span R {y} ↔ ∃ z ∈ P,
     LinearMap.mul_apply_apply]
 
 lemma span_singleton_mul {x : A} {p : Submodule R A} :
-    Submodule.span R {x} * p = x • p := ext fun _ ↦ mem_span_singleton_mul
+    span R {x} * p = x • p := ext fun _ ↦ mem_span_singleton_mul
 
 lemma mem_smul_iff_inv_mul_mem {S} [DivisionSemiring S] [Algebra R S] {x : S} {p : Submodule R S}
     {y : S} (hx : x ≠ 0) : y ∈ x • p ↔ x⁻¹ * y ∈ p := by
@@ -690,10 +698,10 @@ submodules. -/
 def equivOpposite : Submodule R Aᵐᵒᵖ ≃+* (Submodule R A)ᵐᵒᵖ where
   toFun p := op <| p.comap (↑(opLinearEquiv R : A ≃ₗ[R] Aᵐᵒᵖ) : A →ₗ[R] Aᵐᵒᵖ)
   invFun p := p.unop.comap (↑(opLinearEquiv R : A ≃ₗ[R] Aᵐᵒᵖ).symm : Aᵐᵒᵖ →ₗ[R] A)
-  left_inv _ := SetLike.coe_injective <| rfl
+  left_inv _ := SetLike.coe_injective rfl
   right_inv _ := unop_injective <| SetLike.coe_injective rfl
   map_add' p q := by simp [comap_equiv_eq_map_symm, ← op_add]
-  map_mul' _ _ := congr_arg op <| comap_op_mul _ _
+  map_mul' _ _ := congr(op $(comap_op_mul ..))
 
 protected theorem map_pow {A'} [Semiring A'] [Algebra R A'] (f : A →ₐ[R] A') (n : ℕ) :
     map f.toLinearMap (M ^ n) = map f.toLinearMap M ^ n :=
@@ -722,20 +730,20 @@ theorem map_unop_pow (n : ℕ) (M : Submodule R Aᵐᵒᵖ) :
 /-- `span` is a semiring homomorphism (recall multiplication is pointwise multiplication of subsets
 on either side). -/
 @[simps]
-noncomputable def span.ringHom : SetSemiring A →+* Submodule R A where
-  toFun s := Submodule.span R (SetSemiring.down s)
+def span.ringHom : SetSemiring A →+* Submodule R A where
+  toFun s := span R s.toSet
   map_zero' := span_empty
   map_one' := one_eq_span.symm
-  map_add' := span_union
-  map_mul' s t := by simp_rw [SetSemiring.down_mul, span_mul_span]
+  map_add' := by simp
+  map_mul' s t := by simp_rw [SetSemiring.toSet_mul, span_mul_span]
 
 variable (R) in
 /-- `(span R {·})` as a `MonoidWithZeroHom`. -/
-noncomputable def spanSingleton : A →*₀ Submodule R A where
-  __ := Submodule.span.ringHom.toMonoidHom.comp SetSemiring.singletonMonoidHom
+def spanSingleton : A →*₀ Submodule R A where
+  __ := span.ringHom.toMonoidHom.comp SetSemiring.singletonMonoidHom
   map_zero' := by simp [SetSemiring.singletonMonoidHom]
 
-@[simp] lemma spanSingleton_apply (x : A) : spanSingleton R x = Submodule.span R {x} := rfl
+@[simp] lemma spanSingleton_apply (x : A) : spanSingleton R x = span R {x} := rfl
 
 section FaithfulSMul
 
@@ -750,16 +758,17 @@ theorem span_singleton_eq_one_iff {x : A} : span R {x} = 1 ↔ ∃ r : Rˣ, x = 
   mpr := by rintro ⟨r, rfl⟩; exact span_singleton_algebraMap_of_isUnit r.isUnit
 
 theorem mker_spanSingleton :
-    MonoidHom.mker (Submodule.spanSingleton R) = (IsUnit.submonoid R).map (algebraMap R A) := by
+    MonoidHom.mker (spanSingleton R) = (IsUnit.submonoid R).map (algebraMap R A) := by
   ext; simp_rw [Submonoid.mem_map, IsUnit.mem_submonoid_iff, IsUnit, existsAndEq, true_and, eq_comm]
   exact span_singleton_eq_one_iff
 
 /-- Exactness of the sequence `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at `Aˣ`.
-See Exercise I.3.7(iv) in [Weibel2013] or Theorem 2.4 in [RobertsSingh1993]. -/
+See Exercise I.3.7(iv) in {cite "Weibel2013"}[Weibel 2013] or Theorem 2.4 in
+{cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 /- Note: `assert_not_exists Submodule.hasQuotient` in `Mathlib.RingTheory.Ideal.Operations`
 forbids importing `Function.MulExact` into this file. -/
 theorem ker_unitsMap_spanSingleton :
-    (Units.map (Submodule.spanSingleton R).toMonoidHom).ker =
+    (Units.map (spanSingleton R).toMonoidHom).ker =
     (Units.map (algebraMap R A).toMonoidHom).range := by
   ext; simpa [Units.ext_iff, eq_comm] using span_singleton_eq_one_iff
 
@@ -769,11 +778,13 @@ section
 
 variable {α : Type*} [Monoid α] [MulSemiringAction α A] [SMulCommClass α R A]
 
-/-- The action on a submodule corresponding to applying the action to every element.
+/--
+The action on a submodule corresponding to applying the action to every element.
 
 This is available as an instance in the `Pointwise` locale.
 
-This is a stronger version of `Submodule.pointwiseDistribMulAction`. -/
+This is a stronger version of `Submodule.pointwiseDistribMulAction`.
+-/
 @[instance_reducible]
 protected def pointwiseMulSemiringAction : MulSemiringAction α (Submodule R A) where
   __ := Submodule.pointwiseDistribMulAction
@@ -805,8 +816,8 @@ instance : IdemCommSemiring (Submodule R A) :=
   { Submodule.idemSemiring with mul_comm := Submodule.mul_comm }
 
 theorem prod_span {ι : Type*} (s : Finset ι) (M : ι → Set A) :
-    (∏ i ∈ s, Submodule.span R (M i)) = Submodule.span R (∏ i ∈ s, M i) := by
-  letI := Classical.decEq ι
+    (∏ i ∈ s, span R (M i)) = span R (∏ i ∈ s, M i) := by
+  let := Classical.decEq ι
   refine Finset.induction_on s ?_ ?_
   · simp [one_eq_span, Set.singleton_one]
   · intro _ _ H ih
@@ -819,34 +830,32 @@ theorem prod_span_singleton {ι : Type*} (s : Finset ι) (x : ι → A) :
 variable (R A)
 
 /-- R-submodules of the R-algebra A are a module over `Set A`. -/
-noncomputable instance moduleSet : Module (SetSemiring A) (Submodule R A) where
-  smul s P := span R (SetSemiring.down s) * P
+instance moduleSet : Module (SetSemiring A) (Submodule R A) where
+  smul s P := span R s.toSet * P
   smul_add _ _ _ := mul_add _ _ _
   add_smul s t P := by
-    simp_rw [HSMul.hSMul, SetSemiring.down_add, span_union, sup_mul, add_eq_sup]
+    simp_rw [HSMul.hSMul, SetSemiring.toSet_add, span_union, sup_mul, add_eq_sup]
   mul_smul s t P := by
-    simp_rw [HSMul.hSMul, SetSemiring.down_mul, ← mul_assoc, span_mul_span]
+    simp_rw [HSMul.hSMul, SetSemiring.toSet_mul, ← mul_assoc, span_mul_span]
   one_smul P := by
-    simp_rw [HSMul.hSMul, SetSemiring.down_one, ← one_eq_span_one_set, one_mul]
+    simp_rw [HSMul.hSMul, SetSemiring.toSet_one, ← one_eq_span_one_set, one_mul]
   zero_smul P := by
-    simp_rw [HSMul.hSMul, SetSemiring.down_zero, span_empty, bot_mul, bot_eq_zero]
+    simp_rw [HSMul.hSMul, SetSemiring.toSet_zero, span_empty, bot_mul, bot_eq_zero]
   smul_zero _ := mul_bot _
 
 variable {R A}
 
-theorem setSemiring_smul_def (s : SetSemiring A) (P : Submodule R A) :
-    s • P = span R (SetSemiring.down (α := A) s) * P :=
+theorem setSemiring_smul_def (s : SetSemiring A) (P : Submodule R A) : s • P = span R s.toSet * P :=
   rfl
 
 theorem smul_le_smul {s t : SetSemiring A} {M N : Submodule R A}
-    (h₁ : SetSemiring.down (α := A) s ⊆ SetSemiring.down (α := A) t)
-    (h₂ : M ≤ N) : s • M ≤ t • N :=
+    (h₁ : s.toSet ⊆ t.toSet) (h₂ : M ≤ N) : s • M ≤ t • N :=
   mul_le_mul' (span_mono h₁) h₂
 
 theorem singleton_smul (a : A) (M : Submodule R A) :
-    Set.up ({a} : Set A) • M = M.map (LinearMap.mulLeft R a) := by
+    SetSemiring.ofSet {a} • M = M.map (LinearMap.mulLeft R a) := by
   conv_lhs => rw [← span_eq M]
-  rw [setSemiring_smul_def, SetSemiring.down_up, span_mul_span, singleton_mul]
+  rw [setSemiring_smul_def, SetSemiring.toSet_ofSet, span_mul_span, singleton_mul]
   exact (map (LinearMap.mulLeft R a) M).span_eq
 
 section Quotient
@@ -856,7 +865,7 @@ section Quotient
 In fact, we define `x ∈ I / J` to be `∀ y ∈ J, x * y ∈ I` (see `mem_div_iff_forall_mul_mem`),
 which is equivalent to `x • J ⊆ I` (see `mem_div_iff_smul_subset`), but nicer to use in proofs.
 
-This is the general form of the ideal quotient, traditionally written $I : J$.
+This is the general form of the ideal quotient, traditionally written `I : J`.
 -/
 instance : Div (Submodule R A) :=
   ⟨fun I J =>
@@ -907,12 +916,12 @@ protected theorem map_div {B : Type*} [CommSemiring B] [Algebra R B] (I J : Subm
   ext x
   simp only [mem_map, mem_div_iff_forall_mul_mem, AlgEquiv.toLinearMap_apply]
   constructor
-  · rintro ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  · rintro ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
     exact ⟨x * y, hx _ hy, map_mul h x y⟩
   · rintro hx
     refine ⟨h.symm x, fun z hz => ?_, h.apply_symm_apply x⟩
     obtain ⟨xz, xz_mem, hxz⟩ := hx (h z) ⟨z, hz, rfl⟩
-    convert! xz_mem
+    convert xz_mem
     apply h.injective
     rw [map_mul, h.apply_symm_apply, hxz]
 
@@ -928,7 +937,7 @@ theorem restrictScalars_image_smul_eq {S M : Type*}
   refine le_antisymm (fun x x_in ↦ ?_) (set_smul_le _ _ _ fun r x r_in x_in ↦ ?_)
   · rw [restrictScalars_mem] at x_in
     refine set_smul_inductionOn x x_in ?_ ?_ (fun _ _ _ _ h h' ↦ add_mem h h') (zero_mem _)
-    · rintro _ x ⟨r, r_in, rfl⟩ x_in
+    · rintro - x ⟨r, r_in, rfl⟩ x_in
       rw [algebraMap_smul]
       exact mem_set_smul_of_mem_mem r_in x_in
     · intro r y h h'

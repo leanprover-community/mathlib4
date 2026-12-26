@@ -3,26 +3,29 @@ Copyright (c) 2024 Bhavik Mehta. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bhavik Mehta
 -/
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Data.Setoid.Partition
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Order.WellFoundedSet
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Order.Setoid.Partition
+public import Mathlib.Order.WellFoundedSet
 
 /-!
 # Disproof of the Aharoni–Korman conjecture
 
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies at least one of the following:
-- It contains an infinite antichain
-- It contains a chain C, together with a partition into antichains such that every part meets C.
+
+* It contains an infinite antichain
+* It contains a chain C, together with a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture. In this file, we construct Hollom's
-counterexample P_5 and show it satisfies neither of the above, and thus disprove the conjecture.
-See [hollom2025] for further details.
+counterexample `P_5` and show it satisfies neither of the above, and thus disprove the conjecture.
+See {cite "hollom2025"}[Hollom 2025] for further details.
 
-We show a number of key properties of P_5:
+We show a number of key properties of `P_5`:
 1. It is a partial order
 2. It is countable
 3. It has no infinite antichains
@@ -35,6 +38,7 @@ as they represent other important properties of the partial order.
 The final point is the most involved, so we sketch its proof here.
 
 The proof structure is as follows:
+
 * Begin by defining the type `Hollom` as a synonym for `ℕ³` and giving it the partial order
   structure as required.
 * Define the levels `level` of the partial order, corresponding to `L` in the informal proof.
@@ -67,9 +71,9 @@ aim of reaching a contradiction (as then, no such partition can exist). We may f
   we have a contradiction (`no_spinalMap`), and therefore show that no spinal map exists.
 -/
 
-attribute [aesop 2 simp] Set.subset_def Finset.subset_iff
+@[expose] public section
 
-/-- A type synonym on ℕ³ on which we will construct Hollom's partial order P_5. -/
+/-- A type synonym on ℕ³ on which we will construct Hollom's partial order `P_5`. -/
 @[ext]
 structure Hollom where
   /--
@@ -187,7 +191,7 @@ lemma toHollom_le_toHollom {a b c d e f : ℕ} (h : (a, b) ≤ (d, e)) (hcf : f 
 /--
 The Hollom partial order is divided into "levels", indexed by the natural numbers. These correspond
 to the third coordinate of the tuple.
-This is written $L_n$ in the [hollom2025].
+This is written $`L_n` in {cite "hollom2025"}[Hollom 2025].
 -/
 def level (n : ℕ) : Set Hollom := {h(x, y, n) | (x : ℕ) (y : ℕ)}
 
@@ -211,7 +215,7 @@ partial order.
 -/
 def embed (n : ℕ) : ℕ × ℕ ↪o Hollom where
   toFun x := h(x.1, x.2, n)
-  inj' x := by aesop
+  inj' := by simp [Function.Injective]
   map_rel_iff' := by simp
 
 lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
@@ -219,7 +223,7 @@ lemma embed_apply (n : ℕ) (x y : ℕ) : embed n (x, y) = h(x, y, n) := rfl
 lemma embed_strictMono {n : ℕ} : StrictMono (embed n) := (embed n).strictMono
 
 lemma level_eq_range (n : ℕ) : level n = Set.range (embed n) := by
-  simp [level, Set.range, embed]
+  simp [level, Set.range, embed_apply]
 
 lemma level_isPWO {n : ℕ} : (level n).IsPWO := by
   rw [level_eq_range, ← Set.image_univ]
@@ -239,11 +243,11 @@ lemma no_infinite_antichain_level {n : ℕ} {A : Set Hollom} (hA : A ⊆ level n
 /--
 Each level is order-connected, i.e. for any `x ∈ level n` and `y ∈ level n` we have
 `[x, y] ⊆ level n`.
-This corresponds to 5.8 (i) in the [hollom2025].
+This corresponds to 5.8 (i) in {cite "hollom2025"}[Hollom 2025].
 -/
 lemma ordConnected_level {n : ℕ} : (level n).OrdConnected := by
   rw [Set.ordConnected_iff]
-  simp only [level_eq, Set.mem_setOf_eq, Set.subset_def, Set.mem_Icc, and_imp, Hollom.forall,
+  simp only [level_eq, Set.mem_ofPred_eq, Set.subset_def, Set.mem_Icc, and_imp, Hollom.forall,
     Prod.forall, forall_eq, toHollom_le_toHollom_iff_fixed_right]
   intro a b c d ac bd e f g h1 h2
   exact le_antisymm (le_of_toHollom_le_toHollom h1) (le_of_toHollom_le_toHollom h2)
@@ -253,7 +257,7 @@ lemma ordConnected_level {n : ℕ} : (level n).OrdConnected := by
 
 @[simp] lemma line_toHollom (x : ℕ × ℕ × ℕ) : line (toHollom x) = x.1 + x.2.1 := rfl
 
-lemma line_injOn {C : Set Hollom} (n : ℕ) (hC : IsChain (· ≤ ·) C) (hCn : C ⊆ level n) :
+lemma line_injOn {C : Set Hollom} (n : ℕ) (hC : IsLEChain C) (hCn : C ⊆ level n) :
     C.InjOn line := by
   rw [Set.InjOn]
   intro x hx y hy h
@@ -342,7 +346,8 @@ theorem scattered {f : ℚ → Hollom} (hf : StrictMono f) : False := by
   exact h₁ (h₃.subset h₂)
 
 /--
-Any antichain in the Hollom partial order is finite. This corresponds to Lemma 5.9 in [hollom2025].
+Any antichain in the Hollom partial order is finite. This corresponds to Lemma 5.9 in
+{cite "hollom2025"}[Hollom 2025].
 -/
 theorem no_infinite_antichain {A : Set Hollom} (hC : IsAntichain (· ≤ ·) A) : A.Finite := by
   let f (x : Hollom) : ℕ := (ofHollom x).2.2
@@ -376,9 +381,9 @@ open Filter
 /--
 Show that every chain in the Hollom partial order has a finite intersection with infinitely many
 levels.
-This corresponds to Lemma 5.10 from [hollom2025].
+This corresponds to Lemma 5.10 from {cite "hollom2025"}[Hollom 2025].
 -/
-theorem exists_finite_intersection (hC : IsChain (· ≤ ·) C) :
+theorem exists_finite_intersection (hC : IsLEChain C) :
     ∃ᶠ n in atTop, (C ∩ level n).Finite := by
   -- Begin by assuming `C ∩ level n` is infinite for all `n ≥ n₀`
   rw [frequently_atTop]
@@ -415,7 +420,7 @@ theorem exists_finite_intersection (hC : IsChain (· ≤ ·) C) :
   -- In fact, we only need it to be nonempty, and find a point.
   obtain ⟨x, hxy⟩ := this.nonempty
   induction hxy.1.2 using induction_on_level with | h x y =>
-  simp only [Set.mem_sdiff, Set.mem_inter_iff, toHollom_mem_level_iff, and_true, Set.mem_setOf_eq,
+  simp only [Set.mem_sdiff, Set.mem_inter_iff, toHollom_mem_level_iff, and_true, Set.mem_ofPred_eq,
     not_le, D] at hxy
   -- Take the point `(x, y, n + 1)` in `C` that avoids `D`. As `(u, v, n)` is also in the chain `C`,
   -- they must be comparable.
@@ -455,7 +460,7 @@ instance : FunLike (SpinalMap C) α α where
   coe := SpinalMap.toFun
   coe_injective | ⟨f, _, _, _⟩, ⟨g, _, _, _⟩, h => by simp_all only
 
-/-! ### Basic lemmas for spinal maps -/
+/-! ## Basic lemmas for spinal maps -/
 namespace SpinalMap
 
 variable (f : SpinalMap C)
@@ -487,26 +492,26 @@ lemma incomp_apply (hx : f x ≠ x) : ¬ (f x ≤ x ∨ x ≤ f x) :=
 lemma not_apply_lt : ¬ f x < x := f.not_lt_of_eq (by simp)
 lemma not_lt_apply : ¬ x < f x := f.not_lt_of_eq (by simp)
 
-lemma le_apply_of_le (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hx : y ≤ x) : y ≤ f x :=
+lemma le_apply_of_le (hC : IsLEChain C) (hy : y ∈ C) (hx : y ≤ x) : y ≤ f x :=
   hC.le_of_not_gt (f.mem x) hy fun hxy ↦ f.not_apply_lt (hxy.trans_le hx)
 
-lemma apply_le_of_le (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hx : x ≤ y) : f x ≤ y :=
+lemma apply_le_of_le (hC : IsLEChain C) (hy : y ∈ C) (hx : x ≤ y) : f x ≤ y :=
   hC.le_of_not_gt hy (f.mem x) fun hxy ↦ f.not_lt_apply (hx.trans_lt hxy)
 
-lemma lt_apply_of_lt (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hx : y < x) : y < f x :=
+lemma lt_apply_of_lt (hC : IsLEChain C) (hy : y ∈ C) (hx : y < x) : y < f x :=
   hC.lt_of_not_ge (f.mem x) hy fun hxy ↦ f.not_apply_lt (hxy.trans_lt hx)
 
-lemma apply_lt_of_lt (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hx : x < y) : f x < y :=
+lemma apply_lt_of_lt (hC : IsLEChain C) (hy : y ∈ C) (hx : x < y) : f x < y :=
   hC.lt_of_not_ge hy (f.mem x) fun hxy ↦ f.not_lt_apply (hx.trans_le hxy)
 
-lemma apply_mem_Icc_of_mem_Icc (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hz : z ∈ C)
+lemma apply_mem_Icc_of_mem_Icc (hC : IsLEChain C) (hy : y ∈ C) (hz : z ∈ C)
     (hx : x ∈ Set.Icc y z) : f x ∈ Set.Icc y z :=
   ⟨f.le_apply_of_le hC hy hx.1, f.apply_le_of_le hC hz hx.2⟩
 
-lemma mapsTo_Icc_self (hC : IsChain (· ≤ ·) C) (hy : y ∈ C) (hz : z ∈ C) :
+lemma mapsTo_Icc_self (hC : IsLEChain C) (hy : y ∈ C) (hz : z ∈ C) :
     Set.MapsTo f (Set.Icc y z) (Set.Icc y z) := fun _ ↦ apply_mem_Icc_of_mem_Icc _ hC hy hz
 
-lemma injOn_of_isChain {D : Set α} (hD : IsChain (· ≤ ·) D) : D.InjOn f := by
+lemma injOn_of_isChain {D : Set α} (hD : IsLEChain D) : D.InjOn f := by
   intro x hx y hy h
   by_contra! h'
   exact f.incomp_of_eq h h' (hD.total hx hy)
@@ -517,6 +522,7 @@ end SpinalMap
 
 /--
 Given a chain `C` in a partial order `α`, the existence of the following are equivalent:
+
 * a partition of `α` into antichains, each which meets `C`
 * a function `f : α → C` which is the identity on `C` and for which each fiber is an antichain
 
@@ -524,7 +530,7 @@ In fact, these two are in bijection, but we only need the weaker version that th
 is equivalent.
 -/
 theorem exists_partition_iff_nonempty_spinalMap
-    {α : Type*} [PartialOrder α] {C : Set α} (hC : IsChain (· ≤ ·) C) :
+    {α : Type*} [PartialOrder α] {C : Set α} (hC : IsLEChain C) :
     (∃ S, Setoid.IsPartition S ∧ ∀ A ∈ S, IsAntichain (· ≤ ·) A ∧ (A ∩ C).Nonempty) ↔
       Nonempty (SpinalMap C) := by
   constructor
@@ -542,15 +548,15 @@ theorem exists_partition_iff_nonempty_spinalMap
     exact ⟨⟨f, fun x ↦ hGC _ _, hfCid, hf⟩⟩
   · rintro ⟨f⟩
     refine ⟨_, (Setoid.ker f).isPartition_classes, ?_⟩
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     exact ⟨f.fibre_antichain _, f x, by simp⟩
 
 variable {f : SpinalMap C}
 
-/-! ### Explicit chains
+/-! ## Explicit chains
 In this section we construct an explicit chain in ℕ × ℕ that will be useful later.
-These comprise part of 5.8(iv) from [hollom2025]: the full strength of that observation is not
-actually needed.
+These comprise part of 5.8(iv) from {cite "hollom2025"}[Hollom 2025]: the full strength of that
+observation is not actually needed.
 -/
 section make_chains
 
@@ -567,7 +573,7 @@ def chainBetween (a b c d : ℕ) : Finset (ℕ × ℕ) :=
     else ∅
 
 lemma chainBetween_isChain {a b c d : ℕ} :
-    IsChain (· ≤ ·) (chainBetween a b c d : Set (ℕ × ℕ)) := by
+    IsLEChain (chainBetween a b c d : Set (ℕ × ℕ)) := by
   rw [chainBetween]
   split_ifs
   · rintro ⟨v, w⟩ hvw ⟨x, y⟩ hxy
@@ -576,14 +582,14 @@ lemma chainBetween_isChain {a b c d : ℕ} :
   · simp
 
 lemma image_chainBetween_isChain {a b c d n : ℕ} :
-    IsChain (· ≤ ·) ((chainBetween a b c d).image (embed n) : Set Hollom) := by
+    IsLEChain ((chainBetween a b c d).image (embed n) : Set Hollom) := by
   rw [coe_image]
   apply chainBetween_isChain.image
 
 open Finset in
 lemma card_chainBetween {a b c d : ℕ} (hac : a ≤ c) (hbd : b ≤ d) :
     #(chainBetween a b c d) = c + d + 1 - (a + b) := by
-  rw [chainBetween, if_pos ⟨hac, hbd⟩, card_union_of_disjoint, Finset.card_Icc_prod]
+  rw [chainBetween, ite_eq_left ⟨hac, hbd⟩, card_union_of_disjoint, Finset.card_Icc_prod]
   · simp only [Icc_self, card_singleton, Nat.card_Icc]
     rw [← Finset.Ico_map_sectR, card_map, Nat.card_Ico]
     lia
@@ -600,7 +606,7 @@ lemma chainBetween_subset {a b c d : ℕ} :
 end make_chains
 
 open Finset in
-lemma mapsTo_Icc_image (hC : IsChain (· ≤ ·) C) {a b c d n : ℕ}
+lemma mapsTo_Icc_image (hC : IsLEChain C) {a b c d n : ℕ}
     (hab : h(a, b, n) ∈ C) (hcd : h(c, d, n) ∈ C) :
     Set.MapsTo f
       ((Icc (a, b) (c, d)).image (embed n))
@@ -616,7 +622,7 @@ In other words, this collection must be a maximal chain relative to the interval
 Note `card_C_inter_Icc_eq` strengthens this to an equality.
 -/
 lemma C_inter_Icc_large (f : SpinalMap C) {n : ℕ} {xl yl xh yh : ℕ}
-    (hC : IsChain (· ≤ ·) C)
+    (hC : IsLEChain C)
     (hx : xl ≤ xh) (hy : yl ≤ yh)
     (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C) :
     xh + yh + 1 - (xl + yl) ≤ #{x ∈ (Icc (xl, yl) (xh, yh)).image (embed n) | x ∈ C} := by
@@ -641,15 +647,15 @@ In other words, this collection must be a maximal chain relative to the interval
 Alternatively speaking, it has the same size as any maximal chain in that interval.
 -/
 theorem card_C_inter_Icc_eq (f : SpinalMap C) {n : ℕ} {xl yl xh yh : ℕ}
-    (hC : IsChain (· ≤ ·) C)
+    (hC : IsLEChain C)
     (hx : xl ≤ xh) (hy : yl ≤ yh)
     (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C) :
     #{x ∈ (Icc (xl, yl) (xh, yh)).image (embed n) | x ∈ C} = xh + yh + 1 - (xl + yl) := by
   set int : Finset Hollom := (Icc (xl, yl) (xh, yh)).image (embed n)
   set I : Finset Hollom := {x ∈ int | x ∈ C}
   have int_eq : int = Set.Icc h(xl, yl, n) h(xh, yh, n) := by
-    simp only [coe_image, coe_Icc, int, embed_image_Icc]
-  have hI : IsChain (· ≤ ·) I := hC.mono (by simp [Set.subset_def, I])
+    simp [int, embed_image_Icc]
+  have hI : IsLEChain I := hC.mono (by simp [Set.subset_def, I])
   have hIn : ↑I ⊆ level n := by simp +contextual [Set.subset_def, I, int, embed_apply]
   have : Set.MapsTo line int (Icc (xl + yl) (xh + yh)) := by
     rw [int_eq, coe_Icc]
@@ -668,13 +674,15 @@ Here we show the special case where the two points are `(x + 1, y, n)` and `(x, 
 they are beside each other.
 -/
 lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
-    (hC : IsChain (· ≤ ·) C)
-    (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C) (hx : xl ≤ xh) (hy : yl ≤ yh)
+    (hC : IsLEChain C)
+    (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C)
     {x y : ℕ}
     (h₁l : h(xl, yl, n) ≤ h(x + 1, y, n)) (h₂l : h(xl, yl, n) ≤ h(x, y + 1, n))
     (h₁h : h(x + 1, y, n) ≤ h(xh, yh, n)) (h₂h : h(x, y + 1, n) ≤ h(xh, yh, n)) :
     f h(x + 1, y, n) = f h(x, y + 1, n) := by
   classical
+  obtain ⟨hx, hy⟩ : xl ≤ xh ∧ yl ≤ yh := by
+    simpa [toHollom_le_toHollom_iff_fixed_right] using h₁l.trans h₁h
   -- Write `int` for the interval `[(xl, yl, n), (xh, yh, n)]`, as a finite set, and `I` for the
   -- intersection of `C` with this interval.
   set int : Finset Hollom := (Icc (xl, yl) (xh, yh)).image (embed n)
@@ -682,7 +690,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
   -- Previous results give an exact expression for `#I`.
   have cI : #I = xh + yh + 1 - (xl + yl) := card_C_inter_Icc_eq f hC hx hy hlo hhi
   have int_eq : int = Set.Icc h(xl, yl, n) h(xh, yh, n) := by
-    simp only [coe_image, coe_Icc, int, embed_image_Icc]
+    simp [int, embed_image_Icc]
   -- Write `B` for the union of chains `(xl, yl, n)` to `(x, y, n)` and `(x + 1, y + 1, n)`
   -- to `(xh, yh, n)`, observing that adding either of `(x + 1, y, n)` or `(x, y + 1, n)` would
   -- make `B` into a maximal chain.
@@ -699,7 +707,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
       card_chainBetween h₂l.1 h₁l.2, card_chainBetween h₁h.1 h₂h.2]
     · lia
     · simp [disjoint_left, chainBetween, *]
-      lia
+      lia -filterFacts
   -- It is easy to see that our chain `B` lives entirely within `int`
   have hB : B ⊆ int := by
     refine Finset.image_subset_image ?_
@@ -744,7 +752,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
       · rintro _ _ c a b hab rfl rfl rfl h
         have : (x + 1, y + 1) ≤ (a, b) := (Finset.mem_Icc.1 (chainBetween_subset hab)).1
         rw [← embed_apply, ← embed_apply] at h
-        exact f.not_lt_of_eq congr(toHollom $(h.symm)) (embed_strictMono (this.trans_lt' (by simp)))
+        exact f.not_lt_of_eq congr(toHollom $h.symm) (embed_strictMono (this.trans_lt' (by simp)))
   -- Therefore the image of both points is in `I \ B.image f`,
   replace hleft : f h(x + 1, y, n) ∈ I \ B.image f := by simpa [mem_sdiff, hleft, I] using this.1
   replace hright : f h(x, y + 1, n) ∈ I \ B.image f := by simpa [mem_sdiff, hright, I] using this.2
@@ -757,8 +765,8 @@ Here we show the special case where the two points are `(x + k, y, n)` and `(x, 
 induction on `k` with `apply_eq_of_line_eq_step`.
 -/
 lemma apply_eq_of_line_eq_aux (f : SpinalMap C) {n xl yl xh yh : ℕ}
-    (hC : IsChain (· ≤ ·) C)
-    (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C) (hx : xl ≤ xh) (hy : yl ≤ yh)
+    (hC : IsLEChain C)
+    (hlo : h(xl, yl, n) ∈ C) (hhi : h(xh, yh, n) ∈ C)
     {x y k : ℕ}
     (h₁l : h(xl, yl, n) ≤ h(x + k, y, n)) (h₂l : h(xl, yl, n) ≤ h(x, y + k, n))
     (h₁h : h(x + k, y, n) ≤ h(xh, yh, n)) (h₂h : h(x, y + k, n) ≤ h(xh, yh, n)) :
@@ -768,7 +776,7 @@ lemma apply_eq_of_line_eq_aux (f : SpinalMap C) {n xl yl xh yh : ℕ}
   | succ k ih =>
       have : f h(x + (k + 1), y, n) = f h(x + k, y + 1, n) := by
         simp only [← add_assoc] at h₁l h₁h ⊢
-        refine apply_eq_of_line_eq_step f hC hlo hhi hx hy h₁l ?_ h₁h ?_
+        refine apply_eq_of_line_eq_step f hC hlo hhi h₁l ?_ h₁h ?_
         all_goals
           simp only [toHollom_le_toHollom_iff_fixed_right] at h₁l h₁h h₂l h₂h ⊢
           lia
@@ -781,8 +789,8 @@ lemma apply_eq_of_line_eq_aux (f : SpinalMap C) {n xl yl xh yh : ℕ}
 For two points of `C` in the same level, and two points `(a, b, n)` and `(c, d, n)` between them,
 if `a + b = c + d` then `f (a, b, n) = f (c, d, n)`.
 -/
-theorem apply_eq_of_line_eq (f : SpinalMap C) {n : ℕ} (hC : IsChain (· ≤ ·) C)
-    {lo hi : Hollom} (hlo : lo ∈ C ∩ level n) (hhi : hi ∈ C ∩ level n) (hlohi : lo ≤ hi)
+theorem apply_eq_of_line_eq (f : SpinalMap C) {n : ℕ} (hC : IsLEChain C)
+    {lo hi : Hollom} (hlo : lo ∈ C ∩ level n) (hhi : hi ∈ C ∩ level n)
     {x y : Hollom} (h : line x = line y)
     (h₁l : lo ≤ x) (h₂l : lo ≤ y) (h₁h : x ≤ hi) (h₂h : y ≤ hi) :
     f x = f y := by
@@ -792,16 +800,17 @@ theorem apply_eq_of_line_eq (f : SpinalMap C) {n : ℕ} (hC : IsChain (· ≤ ·
   have hy : y ∈ level n := ordConnected_level.out hlo.2 hhi.2 ⟨h₂l, h₂h⟩
   induction hx using induction_on_level with | h x₁ y₁ =>
   induction hy using induction_on_level with | h x₂ y₂ =>
-  simp only [] at hxy
+  simp only at hxy
   simp only [line_toHollom] at h
   obtain ⟨k, rfl⟩ := exists_add_of_le hxy
   obtain rfl : y₂ = y₁ + k := by lia
   induction hlo.2 using induction_on_level with | h xlo ylo =>
   induction hhi.2 using induction_on_level with | h xhi yhi =>
-  exact apply_eq_of_line_eq_aux f hC hlo.1 hhi.1 (by simp_all) (by simp_all) h₁l h₂l h₁h h₂h
+  exact apply_eq_of_line_eq_aux f hC hlo.1 hhi.1 h₁l h₂l h₁h h₂h
 
 /--
 Construction of the set `R`, which has the following key properties:
+
 * It is a subset of `level n`.
 * Each of its elements is comparable to all of `C ∩ level n`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ R`.
@@ -817,6 +826,7 @@ A helper lemma to show `square_subset_R`.  In particular shows that if `C ∩ le
 set of points `x` such that `x` is at least as large as every element of `C ∩ level n` contains an
 "infinite square", i.e. a set of the form `{(x, y, n) | x ≥ a ∧ y ≥ a}`.
 The precise statement here is stronger in two ways:
+
 * Instead of showing that some `a` works, we instead show that any sufficiently large `a` work.
   This is not much of a strengthening, but is convenient to have for chaining "sufficiently large"
   choices later.
@@ -840,7 +850,7 @@ lemma square_subset_above (h : (C ∩ level n).Finite) :
   simp +contextual only [sup_le_iff, embed, RelEmbedding.coe_mk,
     Function.Embedding.coeFn_mk, Set.mem_inter_iff, and_imp, «forall», toHollom_mem_level_iff,
     Prod.forall, Set.subset_def, Set.mem_image, Set.mem_Ici, Prod.exists, Prod.mk_le_mk,
-    Set.mem_setOf_eq, forall_exists_index, Prod.mk.injEq,
+    Set.mem_ofPred_eq, forall_exists_index, Prod.mk.injEq,
     toHollom_le_toHollom_iff_fixed_right, Set.mem_sdiff, and_true, ← max_add_add_right,
     Hollom.ext_iff]
   -- After simplifying, direct calculations show the subset relation as required.
@@ -856,7 +866,7 @@ lemma square_subset_above (h : (C ∩ level n).Finite) :
 lemma square_subset_R (h : (C ∩ level n).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ R n C \ (C ∩ level n) := by
   filter_upwards [square_subset_above h] with a ha
-  rintro _ ⟨⟨x, y⟩, hxy, rfl⟩
+  rintro - ⟨⟨x, y⟩, hxy, rfl⟩
   exact ⟨⟨by simp [embed], fun b hb ↦ .inr ((ha ⟨_, hxy, rfl⟩).1 _ hb)⟩, (ha ⟨_, hxy, rfl⟩).2⟩
 
 lemma R_sdiff_infinite (h : (C ∩ level n).Finite) : (R n C \ (C ∩ level n)).Infinite := by
@@ -870,7 +880,7 @@ lemma not_R_hits_same {x : Hollom} (hx : x ∈ R n C) (hx' : x ∉ C ∩ level n
   apply f.incomp_apply _ (hx.2 _ hfx).symm
   exact ne_of_mem_of_not_mem hfx hx'
 
-open Classical in
+open scoped Classical in
 /--
 Given a subset `C` of the Hollom partial order, and an index `n`, find the smallest element of
 `C ∩ level (n + 1)`, expressed as `(x₀, y₀, n + 1)`.
@@ -886,14 +896,14 @@ noncomputable def x0y0 (n : ℕ) (C : Set Hollom) : ℕ × ℕ :=
 
 lemma x0y0_mem (h : (C ∩ level (n + 1)).Nonempty) :
     embed (n + 1) (x0y0 n C) ∈ C := by
-  rw [x0y0, dif_pos h]
+  rw [x0y0, dite_eq_left h]
   exact WellFounded.min_mem _ {x | embed (n + 1) x ∈ C} _
 
-lemma x0y0_min (z : ℕ × ℕ) (hC : IsChain (· ≤ ·) C) (h : embed (n + 1) z ∈ C) :
+lemma x0y0_min (z : ℕ × ℕ) (hC : IsLEChain C) (h : embed (n + 1) z ∈ C) :
     embed (n + 1) (x0y0 n C) ≤ embed (n + 1) z := by
   have : (C ∩ level (n + 1)).Nonempty := ⟨_, h, by simp [level_eq_range]⟩
   refine hC.le_of_not_gt h (x0y0_mem this) ?_
-  rw [x0y0, dif_pos this, OrderEmbedding.lt_iff_lt]
+  rw [x0y0, dite_eq_left this, OrderEmbedding.lt_iff_lt]
   exact wellFounded_lt.not_lt_min {x | embed (n + 1) x ∈ C} h
 
 /--
@@ -909,12 +919,13 @@ noncomputable def y0 (n : ℕ) (C : Set Hollom) : ℕ := (x0y0 n C).2
 
 lemma x0_y0_mem (h : (C ∩ level (n + 1)).Nonempty) : h(x0 n C, y0 n C, n + 1) ∈ C := x0y0_mem h
 
-lemma x0_y0_min (hC : IsChain (· ≤ ·) C) {a b : ℕ} (h : h(a, b, n + 1) ∈ C) :
+lemma x0_y0_min (hC : IsLEChain C) {a b : ℕ} (h : h(a, b, n + 1) ∈ C) :
     h(x0 n C, y0 n C, n + 1) ≤ h(a, b, n + 1) := x0y0_min (a, b) hC h
 
-open Classical in
+open scoped Classical in
 /--
 Construction of the set `S`, which has the following key properties:
+
 * It is a subset of `R`.
 * No element of it can be mapped to an element of `C ∩ level (n + 1)` by `f`.
 * There exists an `a` such that `{(x, y, n) | x ≥ a ∧ y ≥ a} ⊆ S`.
@@ -942,7 +953,7 @@ We will later show the same assuming `C ∩ level (n + 1)` is infinite.
 -/
 lemma square_subset_S_case_1 (h : (C ∩ level n).Finite) (h' : (C ∩ level (n + 1)).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ S n C \ (C ∩ level n) := by
-  rw [S, if_pos h']
+  rw [S, ite_eq_left h']
   -- Take a maximal pair `(b, c)` so that any `(d, e, n)` in `C` satisfies
   -- `(d, e, n) ≤ (b, c, n)`.
   obtain ⟨b, c, hab⟩ : ∃ b c, ∀ d e, h(d, e, n + 1) ∈ C → (d, e) ≤ (b, c) := by
@@ -956,10 +967,10 @@ lemma square_subset_S_case_1 (h : (C ∩ level n).Finite) (h' : (C ∩ level (n 
     rw [eventually_atTop, level_eq]
     refine ⟨max b c, ?_⟩
     simp only [sup_le_iff, embed, RelEmbedding.coe_mk, Function.Embedding.coeFn_mk,
-      Set.mem_inter_iff, Set.mem_setOf_eq, and_imp, «forall», Prod.forall,
+      Set.mem_inter_iff, Set.mem_ofPred_eq, and_imp, «forall», Prod.forall,
       Set.subset_def, Set.mem_image, Set.mem_Ici, Prod.exists, Prod.mk_le_mk, forall_exists_index,
       Prod.mk.injEq, Hollom.ext_iff]
-    rintro d hbd hcd _ _ _ e f hde hdf rfl rfl rfl g h _ hgh rfl
+    rintro d hbd hcd _ _ _ e f hde hdf rfl rfl rfl g h - hgh rfl
     right
     apply toHollom_le_toHollom _ (by simp)
     have := hab _ _ hgh
@@ -977,7 +988,7 @@ We earlier showed the same assuming `C ∩ level (n + 1)` is finite.
 -/
 lemma square_subset_S_case_2 (h : (C ∩ level n).Finite) (h' : (C ∩ level (n + 1)).Infinite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ S n C \ (C ∩ level n) := by
-  rw [S, if_neg h']
+  rw [S, ite_eq_right h']
   filter_upwards [eventually_ge_atTop (x0 n C + 1), eventually_ge_atTop (y0 n C + 1),
     square_subset_R h] with a hax hay haR
   simp [Set.subset_def, embed_apply] at *
@@ -995,6 +1006,7 @@ lemma S_infinite (h : (C ∩ level n).Finite) : (S n C \ (C ∩ level n)).Infini
 /--
 Given `(a, b, n)` which is a lower bound on `C ∩ level n`, and assuming `C ∩ level n` is infinite,
 we either have:
+
 * for any `i`, there is an element of `C ∩ level n` greater than `(a, i, n)`
 * for any `i`, there is an element of `C ∩ level n` greater than `(i, b, n)`
 -/
@@ -1021,24 +1033,24 @@ lemma left_or_right_bias {n : ℕ} (a b : ℕ)
 Given a point `x` in `S` which is not in `C ∩ level n`, its image under `f` cannot be in
 `C ∩ level (n + 1)`.
 -/
-theorem not_S_hits_next (f : SpinalMap C) (hC : IsChain (· ≤ ·) C)
+theorem not_S_hits_next (f : SpinalMap C) (hC : IsLEChain C)
     {x : Hollom} (hx : x ∈ S n C) (hx' : x ∉ C ∩ level n) :
     f x ∉ C ∩ level (n + 1) := by
   cases (C ∩ level (n + 1)).finite_or_infinite
   -- In the case that `C ∩ level (n + 1)` is finite, this is immediate from the definition of `S`.
   case inl h =>
-    rw [S, if_pos h, Set.mem_setOf_eq] at hx
+    rw [S, ite_eq_left h, Set.mem_ofPred_eq] at hx
     intro hy
     refine f.incomp_apply ?_ (hx.2 _ hy).symm
     have := R_subset_level hx.1
-    simp only [level_eq, Set.mem_setOf_eq] at this
+    simp only [level_eq, Set.mem_ofPred_eq] at this
     intro h
     simp [level_eq, h, this] at hy
   -- So suppose it is infinite
   case inr h =>
     -- Write `(x, y, n)` for our given point, and set `(a, b, n + 1) := f(x, y, n)`
     induction S_subset_level hx using induction_on_level with | h x y =>
-    simp only [S, if_neg h, Set.mem_setOf_eq] at hx
+    simp only [S, ite_eq_right h, Set.mem_ofPred_eq] at hx
     intro hp
     set fp := f h(x, y, n) with hfp
     clear_value fp
@@ -1063,7 +1075,7 @@ theorem not_S_hits_next (f : SpinalMap C) (hC : IsChain (· ≤ ·) C)
       have : line h(a, b, n + 1) = line h(x0 n C, a + b - x0 n C, n + 1) := by simp; lia
       -- Then we have `f(a, b, n + 1) = f(x0, a + b - x0, n + 1)` since they are at the same line
       have : f h(a, b, n + 1) = f h(x0 n C, a + b - x0 n C, n + 1) := apply_eq_of_line_eq f hC
-        ⟨x0_y0_mem h.nonempty, by simp⟩ hjCn ‹_› this (x0_y0_min hC hp.1) (by simp; lia) hj' hj
+        ⟨x0_y0_mem h.nonempty, by simp⟩ hjCn this (x0_y0_min hC hp.1) (by simp; lia) hj' hj
       -- so `f(x, y, n) = (a, b, n + 1) = f(a, b, n + 1) = f(x0, a + b - x0, n + 1)`
       have : f h(x, y, n) = f h(x0 n C, a + b - x0 n C, n + 1) := by
         rw [← this, ← hfp, f.eq_self_of_mem hp.1]
@@ -1081,14 +1093,14 @@ theorem not_S_hits_next (f : SpinalMap C) (hC : IsChain (· ≤ ·) C)
         lia
       have h0j : h(x0 n C, y0 n C, n + 1) ≤ j := hj'.trans' (by simp [ha, hb])
       have : line h(a, b, n + 1) = line h(a + b - y0 n C, y0 n C, n + 1) := by simp; lia
-      have := apply_eq_of_line_eq f hC ⟨x0_y0_mem h.nonempty, by simp⟩ hjCn ‹_› this
+      have := apply_eq_of_line_eq f hC ⟨x0_y0_mem h.nonempty, by simp⟩ hjCn this
         (x0_y0_min hC hp.1) (by simp; lia) hj' hj
       have : f h(x, y, n) = f h(a + b - y0 n C, y0 n C, n + 1) := by
         rw [← this, ← hfp, f.eq_self_of_mem hp.1]
       exact f.not_le_of_eq this.symm (by simp) (.next_min (hx.2.trans' (by simp)))
 
 /-- Every element of `S \ (C ∩ level n)` must be mapped into `C ∩ level (n - 1)`. -/
-lemma S_mapsTo_previous (f : SpinalMap C) (hC : IsChain (· ≤ ·) C) (hn : n ≠ 0) :
+lemma S_mapsTo_previous (f : SpinalMap C) (hC : IsLEChain C) (hn : n ≠ 0) :
     ∀ x ∈ S n C \ (C ∩ level n), f x ∈ C ∩ level (n - 1) := by
   -- Clearly it must be mapped into `C`
   intro x hx
@@ -1134,7 +1146,7 @@ open Finset in
 /--
 Supposing that all of `S \ (C ∩ level n)` is sent to `C ∩ level (n - 1)`, we deduce a contradiction.
 -/
-theorem not_S_mapsTo_previous (hC : IsChain (· ≤ ·) C)
+theorem not_S_mapsTo_previous (hC : IsLEChain C)
     (hCn : (C ∩ level n).Finite) (hn : n ≠ 0)
     (h : ∀ x ∈ S n C \ (C ∩ level n), f x ∈ C ∩ level (n - 1)) :
     False := by
@@ -1163,7 +1175,7 @@ theorem not_S_mapsTo_previous (hC : IsChain (· ≤ ·) C)
     set c := f x with hc
     have hc' : c ∈ C ∩ level (n - 1) := h _ (F_subs hx)
     clear_value c
-    rw [coe_image, chainBetween, Ico_self, if_pos (by lia), empty_union, ← Icc_map_sectL] at hx
+    rw [coe_image, chainBetween, Ico_self, ite_eq_left (by lia), empty_union, ← Icc_map_sectL] at hx
     simp only [embed_apply, coe_map, Function.Embedding.sectL_apply, coe_Icc,
       Set.mem_image, Set.mem_Icc, exists_exists_and_eq_and] at hx
     obtain ⟨b, ⟨hab, hba⟩, rfl⟩ := hx
@@ -1182,7 +1194,7 @@ theorem not_S_mapsTo_previous (hC : IsChain (· ≤ ·) C)
   have F_inj : Set.InjOn f F := f.injOn_of_isChain image_chainBetween_isChain
   -- By definition of `T`, the `line` map sends it to the interval `[0, 2a)`
   have line_mapsTo : Set.MapsTo line T (range (2 * a)) := by
-    rintro x ⟨_, hx⟩
+    rintro x ⟨-, hx⟩
     simpa using hx
   -- and it does so injectively, as `T` is a chain.
   have line_inj : Set.InjOn line T :=
@@ -1197,7 +1209,7 @@ theorem not_S_mapsTo_previous (hC : IsChain (· ≤ ·) C)
   lia
 
 /-- The Hollom partial order has no spinal maps. -/
-theorem no_spinalMap (hC : IsChain (· ≤ ·) C) (f : SpinalMap C) : False := by
+theorem no_spinalMap (hC : IsLEChain C) (f : SpinalMap C) : False := by
   obtain ⟨n, hn, hn'⟩ : ∃ n, n ≠ 0 ∧ (C ∩ Hollom.level n).Finite := by
     obtain ⟨n, hn, hn'⟩ := Filter.frequently_atTop.1 (Hollom.exists_finite_intersection hC) 1
     exact ⟨n, by lia, hn'⟩
@@ -1219,8 +1231,9 @@ example {f : ℚ → Hollom} : ¬ StrictMono f := Hollom.scattered
 /--
 The Aharoni–Korman conjecture (sometimes called the fishbone conjecture) says that every partial
 order satisfies one of the following:
-- It contains an infinite antichain
-- It contains a chain C, and has a partition into antichains such that every part meets C.
+
+* It contains an infinite antichain
+* It contains a chain C, and has a partition into antichains such that every part meets C.
 
 In November 2024, Hollom disproved this conjecture.
 
@@ -1230,7 +1243,7 @@ above conditions.
 theorem aharoni_korman_false :
     ¬ ∀ (α : Type) (_ : PartialOrder α),
         (∃ A : Set α, IsAntichain (· ≤ ·) A ∧ A.Infinite) ∨
-        (∃ C : Set α, IsChain (· ≤ ·) C ∧
+        (∃ C : Set α, IsLEChain C ∧
          ∃ S : Set (Set α), Setoid.IsPartition S ∧
           ∀ A ∈ S, IsAntichain (· ≤ ·) A ∧ (A ∩ C).Nonempty) := by
   simp only [not_forall, not_or, not_exists]

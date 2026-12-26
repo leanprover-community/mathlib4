@@ -5,10 +5,9 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Small
+public import Mathlib.CategoryTheory.Generator.StrongGenerator
 public import Mathlib.CategoryTheory.Presentable.Limits
 public import Mathlib.CategoryTheory.Presentable.Retracts
-public import Mathlib.CategoryTheory.Generator.StrongGenerator
 
 /-!
 # Presentable generators
@@ -27,13 +26,14 @@ that `C` is locally `w`-small and that there exists an (essentially) small `P`
 such that `P.IsCardinalFilteredGenerator κ` holds.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
 
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 public section
 
-universe w v u
+universe w₁ w₂ w v u
 
 namespace CategoryTheory
 
@@ -41,6 +41,10 @@ variable {C : Type u} [Category.{v} C]
 
 namespace Limits.ColimitPresentation
 
+/-- If an object `X` admits a presentation `p` as a colimit of
+a functor `p.diag : J ⥤ C` with values in `κ`-presentable objects,
+then `X` is `κ'`-presentable if `κ ≤ κ'` and the cardinality
+of `Arrow J` is `< κ'`. -/
 lemma isCardinalPresentable {X : C} {J : Type w} [SmallCategory J]
     (p : ColimitPresentation J X) (κ : Cardinal.{w}) [Fact κ.IsRegular]
     (h : ∀ (j : J), IsCardinalPresentable (p.diag.obj j) κ) [LocallySmall.{w} C]
@@ -52,12 +56,15 @@ lemma isCardinalPresentable {X : C} {J : Type w} [SmallCategory J]
 
 end Limits.ColimitPresentation
 
-open Limits
-
 namespace ObjectProperty
 
 variable {P : ObjectProperty C}
 
+/-- If an object `X` admits a presentation `p : P.ColimitsOfShape J X`
+as a colimit of a functor `p.diag : J ⥤ C` with values in objects
+satisfying a property `P` such that `P ≤ isCardinalPresentable C κ`,
+then `X` is `κ'`-presentable if `κ ≤ κ'` and the cardinality
+of `Arrow J` is `< κ'`. -/
 lemma ColimitOfShape.isCardinalPresentable {X : C} {J : Type w} [SmallCategory J]
     (p : P.ColimitOfShape J X) {κ : Cardinal.{w}} [Fact κ.IsRegular]
     (hP : P ≤ isCardinalPresentable C κ) [LocallySmall.{w} C]
@@ -82,6 +89,17 @@ structure IsCardinalFilteredGenerator : Prop where
       P.colimitsOfShape J X
 
 namespace IsCardinalFilteredGenerator
+
+lemma mk' (h₁ : P ≤ isCardinalPresentable C κ)
+    (h₂ : ∀ (X : C), ∃ (J : Type w₁) (_ : Category.{w₂} J)
+      (_ : EssentiallySmall.{w} J) (_ : IsCardinalFiltered J κ), P.colimitsOfShape J X) :
+    P.IsCardinalFilteredGenerator κ where
+  le_isCardinalPresentable := h₁
+  exists_colimitsOfShape X := by
+    obtain ⟨J, _, _, _, p⟩ := h₂ X
+    exact ⟨SmallModel.{w} J, inferInstance,
+      IsCardinalFiltered.of_equivalence κ (equivSmallModel.{w} J),
+      by rwa [← P.colimitsOfShape_congr (equivSmallModel.{w} J)]⟩
 
 variable (h : P.IsCardinalFilteredGenerator κ) (X : C)
 
@@ -108,7 +126,7 @@ lemma isoClosure_iff :
 include h in
 lemma presentable [LocallySmall.{w} C] (X : C) :
     IsPresentable.{w} X := by
-  obtain ⟨J, _, _, ⟨hX⟩⟩ := h.exists_colimitsOfShape X
+  obtain ⟨J, _, -, ⟨hX⟩⟩ := h.exists_colimitsOfShape X
   obtain ⟨κ', _, le, hκ'⟩ : ∃ (κ' : Cardinal.{w}) (_ : Fact κ'.IsRegular) (_ : κ ≤ κ'),
       HasCardinalLT (Arrow J) κ' := by
     obtain ⟨κ', h₁, h₂⟩ := HasCardinalLT.exists_regular_cardinal_forall.{w}
@@ -122,7 +140,7 @@ lemma presentable [LocallySmall.{w} C] (X : C) :
 include h in
 lemma isStrongGenerator : P.IsStrongGenerator :=
   IsStrongGenerator.mk_of_exists_colimitsOfShape.{w} (fun X ↦ by
-    obtain ⟨_, _, _, hX⟩ := h.exists_colimitsOfShape X
+    obtain ⟨_, _, -, hX⟩ := h.exists_colimitsOfShape X
     exact ⟨_, _, hX⟩)
 
 include h in
@@ -131,7 +149,6 @@ lemma isPresentable_eq_retractClosure :
   refine le_antisymm (fun X hX ↦ ?_) ?_
   · rw [isCardinalPresentable_iff] at hX
     obtain ⟨J, _, _, ⟨p⟩⟩ := h.exists_colimitsOfShape X
-    have := essentiallySmall_of_small_of_locallySmall.{w} J
     obtain ⟨j, f, hf⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ p.isColimit (𝟙 X)
     exact ⟨_, p.prop_diag_obj j, ⟨{ i := _, r := _, retract := hf}⟩⟩
   · simpa only [ObjectProperty.retractClosure_le_iff] using h.le_isCardinalPresentable

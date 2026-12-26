@@ -8,7 +8,8 @@ module
 public import Mathlib.Analysis.Convex.Cone.Dual
 public import Mathlib.Geometry.Convex.Cone.Simplicial
 public import Mathlib.Geometry.Convex.Cone.TensorProduct
-public import Mathlib.Topology.Algebra.Module.TopDualPairing
+
+import Mathlib.Topology.Algebra.Module.TopDualPairing
 
 /-!
 # Tensor Products of Pointed Cones
@@ -30,8 +31,9 @@ The proof relies on the following result:
 * **Bipolar theorem** (`ProperCone.dual_dual_flip`): The double dual of a proper cone is itself.
 
 This requires:
-- Local convexity and Hausdorff separation (for Hahn-Banach)
-- A continuous perfect pairing between the module and its dual.
+
+* Local convexity and Hausdorff separation (for Hahn-Banach)
+* A continuous perfect pairing between the module and its dual.
 
 ## Main results
 
@@ -45,7 +47,7 @@ This requires:
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 public section
@@ -81,6 +83,7 @@ variable [FiniteDimensional ℝ F] [ContinuousSMul ℝ F] [LocallyConvexSpace �
 
 open TensorProduct Module
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If `C₁` is a simplicial and generating cone and `C₂` is a proper cone, then their minimal
 and maximal tensor products are equal. -/
 theorem minTensorProduct_eq_max_of_simplicial_generating_left (C₁ : PointedCone ℝ E)
@@ -88,12 +91,12 @@ theorem minTensorProduct_eq_max_of_simplicial_generating_left (C₁ : PointedCon
     minTensorProduct C₁ C₂.toPointedCone = maxTensorProduct C₁ C₂.toPointedCone := by
   classical
   obtain ⟨s, hs_fin, hs_lin, hs_span⟩ := h₁_simp
-  haveI : Fintype s := hs_fin.fintype
+  have : Fintype s := hs_fin.fintype
   -- The conic hull (R≥0-span) is contained in the linear span (ℝ-span)
   have hull_sub_span : (hull ℝ s : Set E) ⊆ Submodule.span ℝ s := by
     intro x hx
     rw [SetLike.mem_coe, PointedCone.mem_hull_set] at hx
-    obtain ⟨c, hc_supp, _, hc_sum⟩ := hx
+    obtain ⟨c, hc_supp, -, hc_sum⟩ := hx
     exact hc_sum ▸ Submodule.sum_mem _ fun m hm =>
       Submodule.smul_mem _ _ (Submodule.subset_span (hc_supp hm))
   -- Extract basis from `C₁.IsSimplicial` + generating
@@ -120,7 +123,7 @@ theorem minTensorProduct_eq_max_of_simplicial_generating_left (C₁ : PointedCon
     have h_eq : dualDistrib ℝ E F ((b.coord i) ⊗ₜ[ℝ] (f : F →ₗ[ℝ] ℝ)) =
         (f : F →ₗ[ℝ] ℝ) ∘ₗ (TensorProduct.lid ℝ F) ∘ₗ (b.coord i).rTensor F := by
       ext; simp [mul_comm]
-    simpa only [h_eq, LinearMap.comp_apply, LinearEquiv.coe_coe] using! h_nonneg
+    simpa only [h_eq, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using! h_nonneg
 
 /-- If `C₁` is a proper cone and `C₂` is a simplicial and generating cone, then their minimal
 and maximal tensor products are equal. -/

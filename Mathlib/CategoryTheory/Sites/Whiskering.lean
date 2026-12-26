@@ -5,10 +5,11 @@ Authors: Adam Topaz
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
+public import Mathlib.CategoryTheory.Sites.Sheaf
 
 /-!
+# Whiskering sheaves by a functor
 
 In this file we construct the functor `Sheaf J A ⥤ Sheaf J B` between sheaf categories
 obtained by composition with a functor `F : A ⥤ B`.
@@ -19,16 +20,14 @@ sheaf condition.
 
 The functor between sheaf categories is called `sheafCompose J F`.
 Given a natural transformation `η : F ⟶ G`, we obtain a natural transformation
-`sheafCompose J F ⟶ sheafCompose J G`, which we call `sheafCompose_map J η`.
-
+`sheafCompose J F ⟶ sheafCompose J G`, which we call `sheafComposeMap J η`.
 -/
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
-open CategoryTheory.Limits Functor
+open CategoryTheory.Limits CategoryTheory.Functor
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -36,7 +35,6 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {A : Type u₂} [Category.{v₂} A]
 variable {B : Type u₃} [Category.{v₃} B]
 variable (J : GrothendieckTopology C)
-variable {U : C} (R : Presieve U)
 variable (F G H : A ⥤ B) (η : F ⟶ G) (γ : G ⟶ H)
 
 /-- Describes the property of a functor to "preserve sheaves". -/
@@ -47,7 +45,7 @@ class GrothendieckTopology.HasSheafCompose : Prop where
 variable [J.HasSheafCompose F] [J.HasSheafCompose G] [J.HasSheafCompose H]
 
 /-- Composing a functor which `HasSheafCompose`, yields a functor between sheaf categories. -/
-@[simps! obj_obj map_hom]
+@[implicit_reducible, simps! obj_obj map_hom]
 def sheafCompose : Sheaf J A ⥤ Sheaf J B :=
   ObjectProperty.lift _
     (sheafToPresheaf _ _ ⋙ (Functor.whiskeringRight _ _ _).obj F)
@@ -87,20 +85,22 @@ instance [F.ReflectsIsomorphisms] : (sheafCompose J F).ReflectsIsomorphisms wher
 
 variable {F G}
 
-set_option backward.defeqAttrib.useBackward true in
 /--
 If `η : F ⟶ G` is a natural transformation then we obtain a morphism of functors
 `sheafCompose J F ⟶ sheafCompose J G` by whiskering with `η` on the level of presheaves.
 -/
-def sheafCompose_map : sheafCompose J F ⟶ sheafCompose J G where
+def sheafComposeMap : sheafCompose J F ⟶ sheafCompose J G where
   app := fun _ => .mk <| whiskerLeft _ η
 
+@[deprecated (since := "2026-12-21")]
+alias sheafCompose_map := sheafComposeMap
+
 @[simp]
-lemma sheafCompose_id : sheafCompose_map (F := F) J (𝟙 _) = 𝟙 _ := rfl
+lemma sheafCompose_id : sheafComposeMap (F := F) J (𝟙 _) = 𝟙 _ := rfl
 
 @[simp]
 lemma sheafCompose_comp :
-    sheafCompose_map J (η ≫ γ) = sheafCompose_map J η ≫ sheafCompose_map J γ := rfl
+    sheafComposeMap J (η ≫ γ) = sheafComposeMap J η ≫ sheafComposeMap J γ := rfl
 
 namespace GrothendieckTopology.Cover
 
@@ -122,6 +122,7 @@ def multicospanComp : (S.index (P ⋙ F)).multicospan ≅ (S.index P).multicospa
       rintro (a | b) (a | b) (f | f | f)
       all_goals cat_disch)
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- Mapping the multifork associated to a cover `S : J.Cover X` and a presheaf `P` with
 respect to a functor `F` is isomorphic (upto a natural isomorphism of the underlying functors)
@@ -166,12 +167,21 @@ lemma Sheaf.isSeparated {FA : A → A → Type*} {CA : A → Type*}
     (F : Sheaf J A) : Presheaf.IsSeparated J F.obj := by
   rintro X S hS x y h
   exact (((isSheaf_iff_isSheaf_of_type _ _).1
-    ((sheafCompose J (forget A)).obj F).2).isSeparated S hS).ext (fun _ _ hf => h _ _ hf)
+    ((sheafCompose J (forget A)).obj F).property).isSeparated S hS).ext (fun _ _ hf => h _ _ hf)
 
 lemma Presheaf.IsSheaf.isSeparated {F : Cᵒᵖ ⥤ A} {FA : A → A → Type*} {CA : A → Type*}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
     [J.HasSheafCompose (forget A)] (hF : Presheaf.IsSheaf J F) :
     Presheaf.IsSeparated J F :=
   Sheaf.isSeparated ⟨F, hF⟩
+
+variable {FA : A → A → Type*} {CA : A → Type v₂} [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)]
+  [ConcreteCategory A FA]
+
+instance [(forget A).IsCorepresentable] : J.HasSheafCompose (forget A) where
+  isSheaf P hP := by
+    rw [isSheaf_iff_isSheaf_of_type]
+    exact Presieve.isSheaf_iso J (Functor.isoWhiskerLeft P (forget A).coreprW)
+      (hP (forget A).coreprX)
 
 end CategoryTheory

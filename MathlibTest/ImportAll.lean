@@ -7,6 +7,9 @@ import ProofWidgets
 import Mathlib
 import Plausible
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 Verify that Mathlib and all its upstream dependencies can be simultaneously imported.
 

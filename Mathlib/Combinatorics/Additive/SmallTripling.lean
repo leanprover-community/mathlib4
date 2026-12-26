@@ -5,14 +5,12 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Combinatorics.Additive.PluenneckeRuzsa
-public import Mathlib.Data.Fin.VecNotation
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.NormNum
-public import Mathlib.Tactic.Positivity.Finset
-public import Mathlib.Tactic.Ring
+
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 
 /-!
 # Small tripling implies small powers
@@ -27,7 +25,7 @@ implies small powers. See `Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean`.
 
 public section
 
-open Fin MulOpposite
+open Fin
 open List hiding tail
 open scoped Pointwise
 
@@ -42,7 +40,7 @@ private lemma inductive_claim_mul (hm : 3 ≤ m)
   induction m, hm using Nat.le_induction with
   | base => simpa using h ε hε
   | succ m hm ih =>
-    obtain _ | m := m
+    obtain - | m := m
     · simp at hm
     have hm₀ : m ≠ 0 := by simp at hm; positivity
     have hε₀ i : ε i ≠ 0 := fun h ↦ by simpa [h] using hε i

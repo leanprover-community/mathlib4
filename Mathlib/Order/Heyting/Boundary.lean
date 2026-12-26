@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.BooleanAlgebra.Basic
 public import Mathlib.Tactic.Common
 
+import Mathlib.Tactic.Attr.Core
+
 /-!
 # Co-Heyting boundary
 
@@ -42,7 +44,7 @@ def boundary (a : α) : α :=
 /-- The boundary of an element of a co-Heyting algebra. -/
 scoped[Heyting] prefix:120 "∂ " => Coheyting.boundary
 
-open Heyting
+open scoped Heyting
 
 -- TODO: Should hnot be named hNot?
 theorem inf_hnot_self (a : α) : a ⊓ ￢a = ∂ a :=
@@ -89,7 +91,7 @@ proof can be obtained from the other using the equivalence of Heyting algebras a
 logic and duality between Heyting and co-Heyting algebras. It is crucial that the following proof be
 intuitionistic. -/
 example (a b : Prop) : (a ∧ b ∨ ¬(a ∧ b)) ∧ ((a ∨ b) ∨ ¬(a ∨ b)) → a ∨ ¬a := by
-  rintro ⟨⟨ha, _⟩ | hnab, (ha | hb) | hnab⟩ <;> try exact Or.inl ha
+  rintro ⟨⟨ha, -⟩ | hnab, (ha | hb) | hnab⟩ <;> try exact Or.inl ha
   · exact Or.inr fun ha => hnab ⟨ha, hb⟩
   · exact Or.inr fun ha => hnab <| Or.inl ha
 
@@ -134,7 +136,7 @@ theorem hnot_eq_top_iff_exists_boundary : ￢a = ⊤ ↔ ∃ b, ∂ b = a :=
 
 end Coheyting
 
-open Heyting
+open scoped Heyting
 
 section BooleanAlgebra
 

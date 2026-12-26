@@ -17,11 +17,13 @@ This file proves several formulations of Zorn's Lemma.
 
 The primary statement of Zorn's lemma is `exists_maximal_of_chains_bounded`. Then it is specialized
 to particular relations:
+
 * `(≤)` with `zorn_le`
 * `(⊆)` with `zorn_subset`
 * `(⊇)` with `zorn_superset`
 
 Lemma names carry modifiers:
+
 * `₀`: Quantifies over a set, as opposed to over a type.
 * `_nonempty`: Doesn't ask to prove that the empty chain is bounded and lets you give an element
   that will be smaller than the maximal element found (the maximal element is no smaller than any
@@ -38,7 +40,7 @@ walkthrough:
 3. Fill in the details. This is where you start talking about chains.
 
 A typical proof using Zorn could look like this
-```lean
+```code lean
 lemma zorny_lemma : zorny_statement := by
   let s : Set α := {x | whatever x}
   suffices ∃ x ∈ s, ∀ y ∈ s, y ⊆ x → y = x by -- or with another operator xxx
@@ -54,6 +56,10 @@ lemma zorny_lemma : zorny_statement := by
       proof_that_construction_contains_all_stuff_in_c⟩
 ```
 
+## TODO
+
+Zorn's lemma can be proved over `<`-chains, which is more general than for `≤`-chains.
+
 ## Notes
 
 Originally ported from Isabelle/HOL. The
@@ -65,24 +71,24 @@ public section
 
 open Set
 
-variable {α β : Type*} {r : α → α → Prop} {c : Set α}
+variable {α : Type*} {r : α → α → Prop} {c : Set α}
 
 /-- Local notation for the relation being considered. -/
 local infixl:50 " ≺ " => r
 
-/-- **Zorn's lemma**
+/-- *Zorn's lemma*
 
 If every chain has an upper bound, then there exists a maximal element. -/
 theorem exists_maximal_of_chains_bounded (h : ∀ c, IsChain r c → ∃ ub, ∀ a ∈ c, a ≺ ub)
     (trans : ∀ {a b c}, a ≺ b → b ≺ c → a ≺ c) : ∃ m, ∀ a, m ≺ a → a ≺ m :=
-  have : ∃ ub, ∀ a ∈ maxChain r, a ≺ ub := h _ <| maxChain_spec.left
+  have : ∃ ub, ∀ a ∈ maxChain r, a ≺ ub := h _ maxChain_spec.left
   let ⟨ub, (hub : ∀ a ∈ maxChain r, a ≺ ub)⟩ := this
   ⟨ub, fun a ha =>
     have : IsChain r (insert a <| maxChain r) :=
       maxChain_spec.1.insert fun b hb _ => Or.inr <| trans (hub b hb) ha
     hub a <| by
       rw [maxChain_spec.right this (subset_insert _ _)]
-      exact mem_insert _ _⟩
+      exact mem_insert_self _ _⟩
 
 /-- A variant of Zorn's lemma. If every nonempty chain of a nonempty type has an upper bound, then
 there is a maximal element.
@@ -100,27 +106,31 @@ section Preorder
 
 variable [Preorder α]
 
-theorem zorn_le (h : ∀ c : Set α, IsChain (· ≤ ·) c → BddAbove c) : ∃ m : α, IsMax m :=
+@[to_dual zorn_ge]
+theorem zorn_le (h : ∀ c : Set α, IsLEChain c → BddAbove c) : ∃ m : α, IsMax m :=
   exists_maximal_of_chains_bounded h le_trans
 
+@[to_dual zorn_ge_nonempty]
 theorem zorn_le_nonempty [Nonempty α]
-    (h : ∀ c : Set α, IsChain (· ≤ ·) c → c.Nonempty → BddAbove c) : ∃ m : α, IsMax m :=
+    (h : ∀ c : Set α, IsLEChain c → c.Nonempty → BddAbove c) : ∃ m : α, IsMax m :=
   exists_maximal_of_nonempty_chains_bounded h le_trans
 
-theorem zorn_le₀ (s : Set α) (ih : ∀ c ⊆ s, IsChain (· ≤ ·) c → ∃ ub ∈ s, ∀ z ∈ c, z ≤ ub) :
+@[to_dual zorn_ge₀]
+theorem zorn_le₀ (s : Set α) (ih : ∀ c ⊆ s, IsLEChain c → ∃ ub ∈ s, ∀ z ∈ c, z ≤ ub) :
     ∃ m, Maximal (· ∈ s) m :=
   let ⟨⟨m, hms⟩, h⟩ :=
     @zorn_le s _ fun c hc =>
       let ⟨ub, hubs, hub⟩ :=
         ih (Subtype.val '' c) (fun _ ⟨⟨_, hx⟩, _, h⟩ => h ▸ hx)
           (by
-            rintro _ ⟨p, hpc, rfl⟩ _ ⟨q, hqc, rfl⟩ hpq
+            rintro - ⟨p, hpc, rfl⟩ - ⟨q, hqc, rfl⟩ hpq
             exact hc hpc hqc fun t => hpq (Subtype.ext_iff.1 t))
       ⟨⟨ub, hubs⟩, fun ⟨_, _⟩ hc => hub _ ⟨_, hc, rfl⟩⟩
   ⟨m, hms, fun z hzs hmz => @h ⟨z, hzs⟩ hmz⟩
 
+@[to_dual zorn_ge_nonempty₀]
 theorem zorn_le_nonempty₀ (s : Set α)
-    (ih : ∀ c ⊆ s, IsChain (· ≤ ·) c → ∀ y ∈ c, ∃ ub ∈ s, ∀ z ∈ c, z ≤ ub) (x : α) (hxs : x ∈ s) :
+    (ih : ∀ c ⊆ s, IsLEChain c → ∀ y ∈ c, ∃ ub ∈ s, ∀ z ∈ c, z ≤ ub) (x : α) (hxs : x ∈ s) :
     ∃ m, x ≤ m ∧ Maximal (· ∈ s) m := by
   have H := zorn_le₀ ({ y ∈ s | x ≤ y }) fun c hcs hc => ?_
   · rcases H with ⟨m, ⟨hms, hxm⟩, hm⟩
@@ -130,8 +140,9 @@ theorem zorn_le_nonempty₀ (s : Set α)
     · rcases ih c (fun z hz => (hcs hz).1) hc y hy with ⟨z, hzs, hz⟩
       exact ⟨z, ⟨hzs, (hcs hy).2.trans <| hz _ hy⟩, hz⟩
 
+@[to_dual zorn_ge_nonempty_Iic₀]
 theorem zorn_le_nonempty_Ici₀ (a : α)
-    (ih : ∀ c ⊆ Ici a, IsChain (· ≤ ·) c → ∀ y ∈ c, ∃ ub, ∀ z ∈ c, z ≤ ub) (x : α) (hax : a ≤ x) :
+    (ih : ∀ c ⊆ Ici a, IsLEChain c → ∀ y ∈ c, ∃ ub, ∀ z ∈ c, z ≤ ub) (x : α) (hax : a ≤ x) :
     ∃ m, x ≤ m ∧ IsMax m := by
   let ⟨m, hxm, ham, hm⟩ := zorn_le_nonempty₀ (Ici a) (fun c hca hc y hy ↦ ?_) x hax
   · exact ⟨m, hxm, fun z hmz => hm (ham.trans hmz) hmz⟩
@@ -181,15 +192,18 @@ namespace Flag
 
 variable [Preorder α] {c : Set α} {s : Flag α} {a b : α}
 
-lemma _root_.IsChain.exists_subset_flag (hc : IsChain (· ≤ ·) c) : ∃ s : Flag α, c ⊆ s :=
+lemma _root_.IsLEChain.exists_subset_flag (hc : IsLEChain c) : ∃ s : Flag α, c ⊆ s :=
   let ⟨s, hs, hcs⟩ := hc.exists_maxChain; ⟨ofIsMaxChain s hs, hcs⟩
 
+@[deprecated (since := "2026-12-24")]
+alias _root_.IsChain.exists_subset_flag := IsLEChain.exists_subset_flag
+
 lemma exists_mem (a : α) : ∃ s : Flag α, a ∈ s :=
-  let ⟨s, hs⟩ := Set.subsingleton_singleton (a := a).isChain.exists_subset_flag
+  let ⟨s, hs⟩ := IsLEChain.exists_subset_flag <| Set.subsingleton_singleton.isChain
   ⟨s, hs rfl⟩
 
 lemma exists_mem_mem (hab : a ≤ b) : ∃ s : Flag α, a ∈ s ∧ b ∈ s := by
-  simpa [Set.insert_subset_iff] using (IsChain.pair hab).exists_subset_flag
+  simpa [Set.insert_subset_iff] using IsLEChain.exists_subset_flag (IsChain.pair hab)
 
 instance : Nonempty (Flag α) := ⟨.ofIsMaxChain _ maxChain_spec⟩
 

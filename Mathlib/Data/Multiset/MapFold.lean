@@ -5,7 +5,6 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.List.Perm.Basic
 public import Mathlib.Data.Multiset.Replicate
 public import Mathlib.Data.Set.List
 
@@ -22,7 +21,6 @@ public import Mathlib.Data.Set.List
 
 Many lemmas about `Multiset.map` are proven in `Mathlib/Data/Multiset/Filter.lean`:
 should we switch the import direction?
-
 -/
 
 @[expose] public section
@@ -39,7 +37,6 @@ variable {α : Type*} {β : Type v} {γ : Type*}
 namespace Multiset
 
 /-! ### `Multiset.map` -/
-
 
 /-- `map f s` is the lift of the list `map` operation. The multiplicity
   of `b` in `map f s` is the number of `a ∈ s` (counting multiplicity)
@@ -61,7 +58,7 @@ theorem map_hcongr {β' : Type v} {m : Multiset α} {f : α → β} {f' : α →
 
 theorem forall_mem_map_iff {f : α → β} {p : β → Prop} {s : Multiset α} :
     (∀ y ∈ s.map f, p y) ↔ ∀ x ∈ s, p (f x) :=
-  Quotient.inductionOn' s fun _L => List.forall_mem_map
+  Quotient.inductionOn s fun _L => List.forall_mem_map
 
 @[simp, norm_cast] lemma map_coe (f : α → β) (l : List α) : map f l = l.map f := rfl
 
@@ -83,7 +80,7 @@ theorem map_singleton (f : α → β) (a : α) : ({a} : Multiset α).map f = {f 
 
 @[simp]
 theorem map_replicate (f : α → β) (k : ℕ) (a : α) : (replicate k a).map f = replicate k (f a) := by
-  simp only [← coe_replicate, map_coe, List.map_replicate]
+  simp [← coe_replicate]
 
 @[simp]
 theorem map_add (f : α → β) (s t) : map f (s + t) = map f s + map f t :=
@@ -192,7 +189,7 @@ theorem map_subset_map {f : α → β} {s t : Multiset α} (H : s ⊆ t) : map f
 
 theorem map_erase [DecidableEq α] [DecidableEq β] (f : α → β) (hf : Function.Injective f) (x : α)
     (s : Multiset α) : (s.erase x).map f = (s.map f).erase (f x) := by
-  induction s using Multiset.induction_on with | empty => simp | cons y s ih => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons y s ih
   by_cases hxy : y = x
   · cases hxy
     simp
@@ -200,7 +197,7 @@ theorem map_erase [DecidableEq α] [DecidableEq β] (f : α → β) (hf : Functi
 
 theorem map_erase_of_mem [DecidableEq α] [DecidableEq β] (f : α → β)
     (s : Multiset α) {x : α} (h : x ∈ s) : (s.erase x).map f = (s.map f).erase (f x) := by
-  induction s using Multiset.induction_on with | empty => simp | cons y s ih => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons y s ih
   rcases eq_or_ne y x with rfl | hxy
   · simp
   replace h : x ∈ s := by simpa [hxy.symm] using h
@@ -210,14 +207,13 @@ theorem map_surjective_of_surjective {f : α → β} (hf : Function.Surjective f
     Function.Surjective (map f) := by
   intro s
   induction s using Multiset.induction_on with
-  | empty => exact ⟨0, map_zero _⟩
+  | zero => exact ⟨0, map_zero _⟩
   | cons x s ih =>
     obtain ⟨y, rfl⟩ := hf x
     obtain ⟨t, rfl⟩ := ih
     exact ⟨y ::ₘ t, map_cons _ _ _⟩
 
 /-! ### `Multiset.fold` -/
-
 
 section foldl
 
@@ -283,7 +279,7 @@ theorem coe_foldl (f : β → α → β) [RightCommutative f] (b : β) (l : List
 
 theorem coe_foldr_swap (f : α → β → β) [LeftCommutative f] (b : β) (l : List α) :
     foldr f b l = l.foldl (fun x y => f y x) b :=
-  (congr_arg (foldr f b) (coe_reverse l)).symm.trans foldr_reverse
+  congr(foldr f b $(coe_reverse l)).symm.trans foldr_reverse
 
 theorem foldr_swap (f : α → β → β) [LeftCommutative f] (b : β) (s : Multiset α) :
     foldr f b s = foldl (fun x y => f y x) b s :=
@@ -297,7 +293,7 @@ theorem foldr_induction' (f : α → β → β) [LeftCommutative f] (x : β) (q 
     (p : β → Prop) (s : Multiset α) (hpqf : ∀ a b, q a → p b → p (f a b)) (px : p x)
     (q_s : ∀ a ∈ s, q a) : p (foldr f x s) := by
   induction s using Multiset.induction with
-  | empty => simpa
+  | zero => simpa
   | cons a s ihs =>
     simp only [forall_mem_cons, foldr_cons] at q_s ⊢
     exact hpqf _ _ q_s.1 (ihs q_s.2)
@@ -329,7 +325,7 @@ theorem map_pmap {p : α → Prop} (g : β → γ) (f : ∀ a, p a → β) (s) :
   Quot.inductionOn s fun _ H => congr_arg _ <| List.map_pmap H
 
 theorem pmap_eq_map_attach {p : α → Prop} (f : ∀ a, p a → β) (s) :
-    ∀ H, pmap f s H = s.attach.map fun x => f x.1 (H _ x.2) :=
+    ∀ H, pmap f s H = s.attach.map fun x => f x.val (H _ x.property) :=
   Quot.inductionOn s fun _ H => congr_arg _ <| List.pmap_eq_map_attach H
 
 @[simp]
@@ -340,17 +336,18 @@ theorem attach_map_val' (s : Multiset α) (f : α → β) : (s.attach.map fun i 
 theorem attach_map_val (s : Multiset α) : s.attach.map Subtype.val = s :=
   (attach_map_val' _ _).trans s.map_id
 
+set_option backward.isDefEq.respectTransparency false in
 theorem attach_cons (a : α) (m : Multiset α) :
     (a ::ₘ m).attach =
-      ⟨a, mem_cons_self a m⟩ ::ₘ m.attach.map fun p => ⟨p.1, mem_cons_of_mem p.2⟩ :=
+      ⟨a, mem_cons_self a m⟩ ::ₘ m.attach.map fun p => ⟨p.val, mem_cons_of_mem p.property⟩ :=
   Quotient.inductionOn m fun l =>
     congr_arg _ <|
-      congr_arg (List.cons _) <| by
-        rw [List.map_pmap]; exact List.pmap_congr_left _ fun _ _ _ _ => Subtype.ext rfl
+      congr(List.cons _ $(by
+        rw [List.map_pmap]; exact List.pmap_congr_left _ fun _ _ _ _ => Subtype.ext rfl))
 
 section
 
-variable [DecidableEq α] {s t u : Multiset α}
+variable [DecidableEq α] {s : Multiset α}
 
 lemma erase_attach_map_val (s : Multiset α) (x : {x // x ∈ s}) :
     (s.attach.erase x).map (↑) = s.erase x := by
@@ -366,7 +363,7 @@ end
 /-! ### Subtraction -/
 
 section sub
-variable [DecidableEq α] {s t u : Multiset α} {a : α}
+variable [DecidableEq α] {s t : Multiset α}
 
 lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
   Quotient.inductionOn₂ s t fun l₁ l₂ => by
@@ -378,7 +375,6 @@ lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
 end sub
 
 /-! ### Lift a relation to `Multiset`s -/
-
 
 section Rel
 
@@ -403,7 +399,7 @@ section Map
 theorem map_eq_map {f : α → β} (hf : Function.Injective f) {s t : Multiset α} :
     s.map f = t.map f ↔ s = t := by
   rw [← rel_eq, ← rel_eq, rel_map]
-  simp only [hf.eq_iff]
+  simp [hf.eq_iff]
 
 theorem map_injective {f : α → β} (hf : Function.Injective f) :
     Function.Injective (Multiset.map f) := fun _x _y => (map_eq_map hf).1
@@ -472,13 +468,13 @@ theorem map_eq_map_of_bij_of_nodup (f : α → γ) (g : β → γ) {s : Multiset
     (hs : s.Nodup) (ht : t.Nodup) (i : ∀ a ∈ s, β) (hi : ∀ a ha, i a ha ∈ t)
     (i_inj : ∀ a₁ ha₁ a₂ ha₂, i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
     (i_surj : ∀ b ∈ t, ∃ a ha, i a ha = b) (h : ∀ a ha, f a = g (i a ha)) : s.map f = t.map g := by
-  have : t = s.attach.map fun x => i x.1 x.2 := by
+  have : t = s.attach.map fun x => i x.val x.property := by
     rw [ht.ext]
     · aesop
-    · exact hs.attach.map fun x y hxy ↦ Subtype.ext <| i_inj _ x.2 _ y.2 hxy
+    · exact hs.attach.map fun x y hxy ↦ Subtype.ext <| i_inj _ x.property _ y.property hxy
   calc
     s.map f = s.pmap (fun x _ => f x) fun _ => id := by rw [pmap_eq_map]
-    _ = s.attach.map fun x => f x.1 := by rw [pmap_eq_map_attach]
+    _ = s.attach.map fun x => f x.val := by rw [pmap_eq_map_attach]
     _ = t.map g := by rw [this, Multiset.map_map]; exact map_congr rfl fun x _ => h _ _
 
 end Nodup

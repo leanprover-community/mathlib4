@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Tactic.CategoryTheory.Elementwise
-public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 
 /-!
 # Use the `elementwise` attribute to create applied versions of lemmas.
@@ -18,9 +17,7 @@ so we need to add the attribute after the fact.
 
 public section
 
-
 /-! We now add some `elementwise` attributes to lemmas that were proved earlier. -/
-
 
 open CategoryTheory
 

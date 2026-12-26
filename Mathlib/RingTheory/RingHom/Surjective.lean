@@ -8,7 +8,6 @@ module
 public import Mathlib.RingTheory.LocalProperties.Basic
 
 /-!
-
 # The meta properties of surjective ring homomorphisms.
 
 ## Main results
@@ -20,11 +19,9 @@ Let `R` be a commutative ring, `M` be a submonoid of `R`.
   spans `R` such that `Rᵣ →+* Sᵣ` is surjective.
 * `surjective_localRingHom_of_surjective` : A surjective ring homomorphism `R →+* S` induces a
   surjective homomorphism `R_{f⁻¹(P)} →+* S_P` for every prime ideal `P` of `S`.
-
 -/
 
 public section
-
 
 namespace RingHom
 
@@ -47,10 +44,8 @@ theorem surjective_respectsIso : RespectsIso surjective := by
 
 theorem surjective_isStableUnderBaseChange : IsStableUnderBaseChange surjective := by
   refine IsStableUnderBaseChange.mk surjective_respectsIso ?_
-  classical
   introv h x
   induction x with
-  | zero => exact ⟨0, map_zero _⟩
   | tmul x y =>
     obtain ⟨y, rfl⟩ := h y; use y • x; dsimp
     rw [TensorProduct.smul_tmul, Algebra.algebraMap_eq_smul_one]
@@ -60,7 +55,7 @@ theorem surjective_isStableUnderBaseChange : IsStableUnderBaseChange surjective 
 theorem surjective_localizationPreserves :
     LocalizationPreserves surjective := by
   introv R H x
-  obtain ⟨x, ⟨_, s, hs, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (M.map f) x
+  obtain ⟨x, ⟨-, s, hs, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (M.map f) x
   obtain ⟨y, rfl⟩ := H x
   use IsLocalization.mk' R' y ⟨s, hs⟩
   rw [IsLocalization.map_mk']
@@ -70,16 +65,16 @@ theorem surjective_localizationPreserves :
 theorem surjective_ofLocalizationSpan : OfLocalizationSpan surjective := by
   introv R e H
   rw [← Set.range_eq_univ, Set.eq_univ_iff_forall]
-  letI := f.toAlgebra
+  let := f.toAlgebra
   intro x
   apply Submodule.mem_of_span_eq_top_of_smul_pow_mem
     (LinearMap.range (Algebra.linearMap R S)) s e
   intro r
   obtain ⟨a, e'⟩ := H r (algebraMap _ _ x)
-  obtain ⟨b, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers (r : R)) a
+  obtain ⟨b, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers (r : R)) a
   rw [Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_mk', eq_comm,
     IsLocalization.eq_mk'_iff_mul_eq, Subtype.coe_mk, Subtype.coe_mk, ← map_mul] at e'
-  obtain ⟨⟨_, n', rfl⟩, e''⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (f r)) _).mp e'
+  obtain ⟨⟨-, n', rfl⟩, e''⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (f r)) _).mp e'
   dsimp only at e''
   rw [mul_comm x, ← mul_assoc, ← map_pow, ← map_mul, ← map_mul, ← pow_add] at e''
   exact ⟨n' + n, _, e''.symm⟩

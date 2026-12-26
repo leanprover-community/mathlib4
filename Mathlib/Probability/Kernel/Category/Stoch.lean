@@ -6,10 +6,9 @@ Authors: Gaëtan Serré
 
 module
 
-public import Mathlib.CategoryTheory.MarkovCategory.Positive
 public import Mathlib.CategoryTheory.CopyDiscardCategory.Widesubcategory
+public import Mathlib.CategoryTheory.MarkovCategory.Positive
 public import Mathlib.Probability.Kernel.Category.SFinKer
-public import Mathlib.Probability.Kernel.Deterministic
 
 /-!
 # Stoch
@@ -27,14 +26,15 @@ The category of measurable spaces with Markov kernels is a positive Markov categ
 Among categories of measurable spaces and probability kernels, `Stoch` stands out as the unique
 positive Markov category. In contrast, `SFinKer` and the category of finite kernels (not
 implemented) do not satisfy positivity. To see why, consider the counterexample with
-$X = Y = \{\varnothing\}$, kernels $\kappa(\cdot | \varnothing) = 2\delta_{\varnothing}$ and
-$\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}$: although their composition is
+$`X = Y = \{\varnothing\}`, kernels $`\kappa(\cdot | \varnothing) = 2\delta_{\varnothing}` and
+$`\eta(\cdot | \varnothing) = (1/2)\delta_{\varnothing}`: although their composition is
 deterministic, the positivity equation fails.
 
 ## References
 
-* [A synthetic approach to
-  Markov kernels, conditional independence and theorems on sufficient statistics][fritz2020]
+* {cite "fritz2020"}[T. Fritz,
+  _A synthetic approach to Markov kernels, conditional independence and theorems on sufficient
+  statistics_]
 -/
 
 public section
@@ -46,7 +46,7 @@ open scoped MonoidalCategory SFinKer ComonObj
 universe u
 
 /-- Morphism property selecting Markov kernels in `SFinKer`. -/
-abbrev StochHom : MorphismProperty SFinKer := fun _ _ κ => IsMarkovKernel κ.1
+abbrev StochHom : MorphismProperty SFinKer := fun _ _ κ => IsMarkovKernel κ.hom
 
 instance : StochHom.IsStableUnderBraiding where
   id_mem X := by dsimp [StochHom]; infer_instance
@@ -89,7 +89,7 @@ instance (X Y : Stoch) (κ : Kernel X.obj Y.obj) [IsDeterministic κ] [IsMarkovK
 
 section PositiveCategory
 
-instance : IsMarkovKernel κ.hom.hom := κ.2
+instance : IsMarkovKernel κ.hom.hom := κ.property
 
 instance [Deterministic κ] : Deterministic κ.hom where
   hom_comul := WideSubcategory.hom_ext_iff.mp <| Deterministic.copy_natural κ

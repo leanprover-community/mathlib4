@@ -5,9 +5,9 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Colon
-public import Mathlib.RingTheory.Ideal.Operations
+
+import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
 # Primary submodules
@@ -22,16 +22,15 @@ A proper submodule `S : Submodule R M` is primary iff
   See https://mathoverflow.net/questions/3910/primary-decomposition-for-modules
   for a comparison of this definition (a la Atiyah-Macdonald) vs "locally nilpotent" (Matsumura).
 
-## Implementation details
+## Implementation notes
 
 This is a generalization of `Ideal.IsPrimary`. For brevity, the pointwise instances are used
 to define the nilpotency of `r : R`.
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, *Introduction to commutative algebra*][atiyah-macdonald]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
   Chapter 4, Exercise 21.
-
 -/
 
 @[expose] public section
@@ -63,7 +62,7 @@ lemma IsPrimary.mem_or_mem (h : S.IsPrimary) {r : R} {m : M} (hrm : r • m ∈ 
 protected lemma IsPrimary.inf (hS : S.IsPrimary) (hT : T.IsPrimary)
     (h : (S.colon Set.univ).radical = (T.colon Set.univ).radical) :
     (S ⊓ T).IsPrimary := by
-  obtain ⟨_, hS⟩ := hS
+  obtain ⟨-, hS⟩ := hS
   obtain ⟨_, hT⟩ := hT
   refine ⟨by grind, fun ⟨hS', hT'⟩ ↦ ?_⟩
   simp_rw [← mem_colon_iff_le, ← Ideal.mem_radical_iff, inf_colon, Ideal.radical_inf,

@@ -1,22 +1,25 @@
-import Mathlib.Lean.Name
+module
+
+public import Mathlib.Lean.Name
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! Tests that if `Lean.Name.willRoundTrip` is true for a name, then it roundtrips. We do not
-insist that if `Lean.Name.willRoundTrip` is false, then it does *not* roundtrip. -/
+insist that if `Lean.Name.willRoundTrip` is false, then it does _not_ roundtrip. -/
+
 open Lean Name
 
 -- `fun $n : Prop => $n`
-def mkTestLambda (n : Name) : Expr :=
+meta def mkTestLambda (n : Name) : Expr :=
   .lam n (.sort 0) (.bvar 0) .default
-
-def mkDocComment (s : String) : TSyntax `Lean.Parser.Command.docComment :=
-  .mk <| mkNode ``Parser.Command.docComment #[mkAtom "/--", mkAtom (s ++ "-/")]
 
 open Parser Elab Command in
 /--
 `test "some.pretty.printed.name" shouldRoundTrip name` is silent iff all of the following are true:
-- `name : Name` pretty prints as `"some.pretty.printed.name"` (in a `fun` binder)
-- `name.willRoundTrip == shouldRoundTrip`
-- `shouldRoundTrip` implies that `"some.pretty.printed.name"` parses as an identifier with name
+* `name : Name` pretty prints as `"some.pretty.printed.name"` (in a `fun` binder)
+* `name.willRoundTrip == shouldRoundTrip`
+* `shouldRoundTrip` implies that `"some.pretty.printed.name"` parses as an identifier with name
   `name`
 -/
 elab "test" str:str bool:(&"false" <|> &"true") name:term : command => do
@@ -40,7 +43,7 @@ elab "test" str:str bool:(&"false" <|> &"true") name:term : command => do
     else
       throwErrorAt str "Failed to parse {str} as an identifier, despite expecting to roundtrip"
   -- Check that pretty-printing `name` recovers `str`
-  let doc := mkDocComment s!"info: fun {str.getString} => {str.getString} : Prop → Prop\n"
+  let doc := mkMarkdownDocComment s!"info: fun {str.getString} => {str.getString} : Prop → Prop\n"
   elabCommand <| ←
     `(command| $doc:docComment #guard_msgs in #check by_elab return mkTestLambda $name:term)
 

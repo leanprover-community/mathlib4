@@ -6,6 +6,7 @@ Authors: Rémy Degenne
 module
 
 public import Mathlib.Probability.IdentDistrib
+
 import Mathlib.Probability.Independence.Integration
 
 /-!
@@ -39,7 +40,6 @@ import Mathlib.Probability.Independence.Integration
 -/
 
 @[expose] public section
-
 
 open MeasureTheory Filter Finset Real
 
@@ -186,13 +186,9 @@ theorem mgf_pos' (hμ : μ ≠ 0) (h_int_X : Integrable (fun ω => exp (t * X ω
   have : ∫ x : Ω, exp (t * X x) ∂μ = ∫ x : Ω in Set.univ, exp (t * X x) ∂μ := by
     simp only [Measure.restrict_univ]
   rw [this, setIntegral_pos_iff_support_of_nonneg_ae _ _]
-  · have h_eq_univ : (Function.support fun x : Ω => exp (t * X x)) = Set.univ := by
-      ext1 x
-      simp only [Function.mem_support, Set.mem_univ, iff_true]
-      exact (exp_pos _).ne'
-    rw [h_eq_univ, Set.inter_univ _]
-    refine Ne.bot_lt ?_
-    simp only [hμ, ENNReal.bot_eq_zero, Ne, Measure.measure_univ_eq_zero, not_false_iff]
+  · suffices Function.support (fun x : Ω ↦ exp (t * X x)) = .univ by simp [this, hμ]
+    ext
+    simp
   · filter_upwards with x
     rw [Pi.zero_apply]
     exact (exp_pos _).le
@@ -437,7 +433,7 @@ theorem measure_ge_le_exp_mul_mgf [IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
   calc
     μ.real {ω | ε ≤ X ω} = μ.real {ω | exp (t * ε) ≤ exp (t * X ω)} := by
       congr 1 with ω
-      simp only [Set.mem_setOf_eq, exp_le_exp]
+      simp only [Set.mem_ofPred_eq, exp_le_exp]
       exact ⟨fun h => mul_le_mul_of_nonneg_left h ht_pos.le,
         fun h => le_of_mul_le_mul_left h ht_pos⟩
     _ ≤ (exp (t * ε))⁻¹ * μ[fun ω => exp (t * X ω)] := by
@@ -475,10 +471,9 @@ theorem measure_le_le_exp_cgf [IsFiniteMeasure μ] (ε : ℝ) (ht : t ≤ 0)
 
 end Chernoff
 
-lemma mgf_dirac {x : ℝ} (hX : μ.map X = .dirac x) (t : ℝ) : mgf X μ t = exp (x * t) := by
-  have : IsProbabilityMeasure (μ.map X) := by rw [hX]; infer_instance
-  rw [← mgf_id_map (.of_map_ne_zero <| IsProbabilityMeasure.ne_zero _), mgf, hX, integral_dirac,
-    mul_comm, id_def]
+lemma mgf_dirac {x : ℝ} (hX : HasLaw X (.dirac x) μ) (t : ℝ) : mgf X μ t = exp (x * t) := by
+  have : IsProbabilityMeasure (μ.map X) := by rw [hX.map_eq]; infer_instance
+  rw [← mgf_id_map hX.aemeasurable, mgf, hX.map_eq, integral_dirac, mul_comm, id_def]
 
 lemma mgf_dirac' [MeasurableSingletonClass Ω] {ω : Ω} :
     mgf X (Measure.dirac ω) t = exp (t * X ω) := by

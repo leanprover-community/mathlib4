@@ -26,9 +26,9 @@ The hierarchy is extended further by `Module`, defined elsewhere.
 
 ## Notation
 
-- `a • b` is used as notation for `SMul.smul a b`.
+* `a • b` is used as notation for `SMul.smul a b`.
 
-## Implementation details
+## Implementation notes
 
 This file should avoid depending on other parts of `GroupTheory`, to avoid import cycles.
 More sophisticated lemmas belong in `GroupTheory.GroupAction`.
@@ -66,14 +66,14 @@ lemma smul_eq_zero_of_right (a : M) {b : A} (h : b = 0) : a • b = 0 := h.symm 
 lemma right_ne_zero_of_smul {a : M} {b : A} : a • b ≠ 0 → b ≠ 0 := mt <| smul_eq_zero_of_right a
 
 /-- Pullback a zero-preserving scalar multiplication along an injective zero-preserving map.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Injective.smulZeroClass [Zero B] [SMul M B] (f : ZeroHom B A)
     (hf : Injective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) :
     SMulZeroClass M B where
-  smul_zero c := hf <| by simp only [smul, map_zero, smul_zero]
+  smul_zero c := hf <| by simp [smul]
 
 /-- Pushforward a zero-preserving scalar multiplication along a zero-preserving map.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev ZeroHom.smulZeroClass [Zero B] [SMul M B] (f : ZeroHom A B)
     (smul : ∀ (c : M) (x), f (c • x) = c • f x) :
     SMulZeroClass M B where
@@ -92,7 +92,7 @@ abbrev Function.Surjective.smulZeroClassLeft {R S M : Type*} [Zero M] [SMulZeroC
 variable (A)
 
 /-- Compose a `SMulZeroClass` with a function, with scalar multiplication `f r' • m`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev SMulZeroClass.compFun (f : N → M) :
     SMulZeroClass N A where
   smul := SMul.comp.smul f
@@ -160,7 +160,7 @@ protected abbrev Function.Surjective.smulWithZero (f : ZeroHom A A') (hf : Surje
 variable (A)
 
 /-- Compose a `SMulWithZero` with a `ZeroHom`, with action `f r' • m` -/
-@[implicit_reducible]
+@[instance_reducible]
 def SMulWithZero.compHom (f : ZeroHom M₀' M₀) : SMulWithZero M₀' A where
   smul := (f · • ·)
   smul_zero m := smul_zero (f m)
@@ -240,7 +240,7 @@ protected abbrev Function.Surjective.mulActionWithZero (f : ZeroHom A A') (hf : 
 variable (A)
 
 /-- Compose a `MulActionWithZero` with a `MonoidWithZeroHom`, with action `f r' • m` -/
-@[implicit_reducible]
+@[instance_reducible]
 def MulActionWithZero.compHom (f : M₀' →*₀ M₀) : MulActionWithZero M₀' A where
   __ := SMulWithZero.compHom A f.toZeroHom
   mul_smul r s m := by change f (r * s) • m = f r • f s • m; simp [mul_smul]
@@ -254,15 +254,16 @@ variable [GroupWithZero G₀] [GroupWithZero G₀'] [MulActionWithZero G₀ G₀
 
 lemma smul_inv₀ (c : G₀) (x : G₀') : (c • x)⁻¹ = c⁻¹ • x⁻¹ := by
   obtain rfl | hc := eq_or_ne c 0
-  · simp only [inv_zero, zero_smul]
+  · simp
   obtain rfl | hx := eq_or_ne x 0
-  · simp only [inv_zero, smul_zero]
+  · simp
   · refine inv_eq_of_mul_eq_one_left ?_
     rw [smul_mul_smul_comm, inv_mul_cancel₀ hc, inv_mul_cancel₀ hx, one_smul]
 
 end GroupWithZero
 
-/-- Typeclass for scalar multiplication that preserves `0` and `+` on the right.
+/--
+Typeclass for scalar multiplication that preserves `0` and `+` on the right.
 
 This is exactly `DistribMulAction` without the `MulAction` part.
 -/
@@ -280,24 +281,25 @@ theorem smul_add (a : M) (b₁ b₂ : A) : a • (b₁ + b₂) = a • b₁ + a 
 
 /-- Pullback a distributive scalar multiplication along an injective additive monoid
 homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Injective.distribSMul [AddZeroClass B] [SMul M B] (f : B →+ A)
     (hf : Injective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) : DistribSMul M B :=
   { hf.smulZeroClass f.toZeroHom smul with
-    smul_add := fun c x y => hf <| by simp only [smul, map_add, smul_add] }
+    smul_add := fun c x y => hf <| by simp [smul, map_add, smul_add] }
 
 /-- Pushforward a distributive scalar multiplication along a surjective additive monoid
 homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Surjective.distribSMul [AddZeroClass B] [SMul M B] (f : A →+ B)
     (hf : Surjective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) : DistribSMul M B :=
   { f.toZeroHom.smulZeroClass smul with
     smul_add := fun c x y => by
       rcases hf x with ⟨x, rfl⟩
       rcases hf y with ⟨y, rfl⟩
-      simp only [smul_add, ← smul, ← map_add] }
+      simp [smul_add, ← smul, ← map_add] }
 
-/-- Push forward the multiplication of `R` on `M` along a compatible surjective map `f : R → S`.
+/--
+Push forward the multiplication of `R` on `M` along a compatible surjective map `f : R → S`.
 
 See also `Function.Surjective.distribMulActionLeft`.
 -/
@@ -305,12 +307,12 @@ abbrev Function.Surjective.distribSMulLeft {R S M : Type*} [AddZeroClass M] [Dis
     [SMul S M] (f : R → S) (hf : Function.Surjective f)
     (hsmul : ∀ (c) (x : M), f c • x = c • x) : DistribSMul S M :=
   { hf.smulZeroClassLeft f hsmul with
-    smul_add := hf.forall.mpr fun c x y => by simp only [hsmul, smul_add] }
+    smul_add := hf.forall.mpr fun c x y => by simp [hsmul, smul_add] }
 
 variable (A)
 
 /-- Compose a `DistribSMul` with a function, with scalar multiplication `f r' • m`.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev DistribSMul.compFun (f : N → M) : DistribSMul N A :=
   { SMulZeroClass.compFun A f with
     smul_add := fun x => smul_add (f x) }
@@ -331,7 +333,8 @@ instance AddMonoid.nat_smulCommClass' {M A : Type*} [AddMonoid A] [DistribSMul M
 
 end DistribSMul
 
-/-- Typeclass for multiplicative actions on additive structures.
+/--
+Typeclass for multiplicative actions on additive structures.
 
 For example, if `G` is a group (with group law written as multiplication) and `A` is an
 abelian group (with group law written as addition), then to give `A` a `G`-module
@@ -366,24 +369,19 @@ example :
 
 /-- Pullback a distributive multiplicative action along an injective additive monoid
 homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Injective.distribMulAction [AddMonoid B] [SMul M B] (f : B →+ A)
     (hf : Injective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) : DistribMulAction M B :=
   { hf.distribSMul f smul, hf.mulAction f smul with }
 
 /-- Pushforward a distributive multiplicative action along a surjective additive monoid
 homomorphism.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 protected abbrev Function.Surjective.distribMulAction [AddMonoid B] [SMul M B] (f : A →+ B)
     (hf : Surjective f) (smul : ∀ (c : M) (x), f (c • x) = c • f x) : DistribMulAction M B :=
   { hf.distribSMul f smul, hf.mulAction f smul with }
 
 variable (A)
-
-/-- Each element of the monoid defines an additive monoid homomorphism. -/
-@[simps!, deprecated DistribSMul.toAddMonoidHom (since := "2026-01-07")]
-def DistribMulAction.toAddMonoidHom (x : M) : A →+ A :=
-  DistribSMul.toAddMonoidHom A x
 
 variable (M)
 
@@ -428,13 +426,22 @@ lemma smul_ne_zero_iff_ne (a : α) {x : β} : a • x ≠ 0 ↔ x ≠ 0 :=
 
 end DistribMulAction
 
-section MulDistribMulAction
-variable [Group α] [GroupWithZero β] [MulDistribMulAction α β]
+section MonoidWithZero
+variable [Group α] [MonoidWithZero β] [MulDistribMulAction α β]
 
 instance : SMulZeroClass α β where
-  smul_zero g := not_imp_comm.mp mul_inv_cancel₀ <| by
-    rw [← smul_one g, ← inv_smul_eq_iff, smul_mul', inv_smul_smul, zero_mul]
-    exact zero_ne_one
+  smul_zero g := by rw [← zero_mul (g⁻¹ • 0), smul_mul', smul_inv_smul, mul_zero, zero_mul]
+
+-- Assuming `MulAction` and `SMulZeroClass` together would create an `SMul` diamond, so merging
+-- this with `smul_eq_zero_iff_eq` needs a class combining them, which slows down instance search.
+/-- A version of `smul_eq_zero_iff_eq` for a multiplicative action on a monoid with zero. -/
+lemma smul_eq_zero_iff_eq' (a : α) {x : β} : a • x = 0 ↔ x = 0 :=
+  ⟨fun h ↦ by rw [← inv_smul_smul a x, h, smul_zero], fun h ↦ h.symm ▸ smul_zero _⟩
+
+end MonoidWithZero
+
+section MulDistribMulAction
+variable [Group α] [GroupWithZero β] [MulDistribMulAction α β]
 
 /-- A version of `smul_inv'` for groups with zero. -/
 @[simp] theorem smul_inv₀' (g : α) (x : β) : g • x⁻¹ = (g • x)⁻¹ := by

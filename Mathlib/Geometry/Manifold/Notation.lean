@@ -5,8 +5,9 @@ Authors: Patrick Massot, Michael Rothgang, Thomas Murrills
 -/
 module
 
-public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
+
+import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Elaborators for differential geometry
@@ -60,7 +61,7 @@ trivial model with corners on a product `E × F` and the product of the trivial 
 Secondly, this file adds an elaborator `T%` to ease working with sections in a fibre bundle,
 which converts a section `s : Π x : M, V x` to a non-dependent function into the total space of the
 bundle.
-```lean
+```code lean
 -- omitted: let `V` be a fibre bundle over `M`
 
 variable {σ : Π x : M, V x} in
@@ -73,8 +74,6 @@ variable {σ : (x : E) → Trivial E E' x} in
 variable {s : E → E'} in
 #check T% s -- `(fun a ↦ TotalSpace.mk' E' a (s a)) : E → TotalSpace E' (Trivial E E')`
 ```
-
----
 
 These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
@@ -90,7 +89,6 @@ These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
 If you would like to work on any of these, please coordinate with Michael Rothgang (@grunweg)
 to avoid duplicating or conflicting work.
-
 -/
 
 public meta section
@@ -126,12 +124,14 @@ private def findSomeLocalHyp? {α} (p : Expr → Expr → MetaM (Option α)) : M
     let type ← whnfR <| ← instantiateMVars decl.type
     p decl.toExpr type
 
-/-- Given `V : Expr` representing `E : B → Type*`, try to find a model fiber for `E`
+/--
+Given `V : Expr` representing `E : B → Type*`, try to find a model fiber for `E`
 by searching in local context for either a `FiberBundle F E` or
 `TopologicalSpace (TotalSpace F E)` instance.
 
 We could try a more systematic search of `TotalSpace F E` anywhere in the local context,
-but the current heuristic is faster and sufficient so far. -/
+but the current heuristic is faster and sufficient so far.
+-/
 private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
   withTraceNode `Elab.DiffGeo.TotalSpaceMk
     (fun _ ↦ do return m!"Searching for a model fiber for {← ppExpr V}") do
@@ -164,10 +164,11 @@ private def findModelFiber? (V : Expr) : MetaM (Option Expr) := do
 Utility for sections in a fibre bundle: if an expression `e` is a section
 `s : Π x : M, V x` as a dependent function, convert it to a non-dependent function into the total
 space. This handles the cases of
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -231,10 +232,11 @@ open Elab in
 /--
 Elaborator for sections in a fibre bundle: converts a section `s : Π x : M, V x` as a dependent
 function to a non-dependent function into the total space. This handles the cases of
-- sections of a trivial bundle
-- vector fields on a manifold (i.e., sections of the tangent bundle)
-- sections of an explicit fibre bundle
-- turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
+
+* sections of a trivial bundle
+* vector fields on a manifold (i.e., sections of the tangent bundle)
+* sections of an explicit fibre bundle
+* turning a bare function `E → E'` into a section of the trivial bundle `Bundle.Trivial E E'`
 
 This elaborator searches the local context for suitable hypotheses for the above cases by matching
 on the expression structure, avoiding `isDefEq`. Therefore, it should be fast enough to always run.
@@ -261,6 +263,16 @@ private def isCLMReduciblyDefeqCoefficients (e : Expr) : TermElabM <| Expr × Ex
     | _ => throwError "`{e}` is a space of continuous (semi-)linear maps over `{σ}`, \
       which is not the identity"
   | _ => throwError "`{e}` is not a space of continuous linear maps"
+
+/-- Check if an expression `e` is a space of `ContinuousAlternatingMap`s.
+If so, we return the coefficient ring `R`. Otherwise, we error.
+Assumes that `e` is already in `whnf` and has had metavariables instantiated. -/
+private def isContAlternatingMaps (e : Expr) : TermElabM Expr := do
+  match_expr e with
+  | ContinuousAlternatingMap R _M _N _ι _ _ _ _ _ _ _ =>
+    trace[Elab.DiffGeo.MDiff] "`{e}` is a space of continuous alternating maps over `{R}`"
+    return R
+  | _ => throwError "`{e}` is not a space of continuous alternating maps"
 
 /--
 Captures information when a model with corners is the trivial model on a normed space
@@ -297,7 +309,8 @@ deriving Inhabited
 instance : Coe Expr FindModelResult where
   coe model := { model }
 
-/-- Try a strategy `x : TermElabM` which either successfully finds a `ModelWithCorners` or fails.
+/--
+Try a strategy `x : TermElabM` which either successfully finds a `ModelWithCorners` or fails.
 On failure in `x`, exceptions are caught, traced (`trace.Elab.DiffGeo.MDiff`), and `none` is
 successfully returned.
 
@@ -306,7 +319,8 @@ exceptions, and under `withSynthesize` in order to force typeclass synthesis err
 be caught.
 
 Trace messages produced during the execution of `x` are wrapped in a collapsible trace node titled
-with `strategyDescr` and an indicator of success. -/
+with `strategyDescr` and an indicator of success.
+-/
 private def tryStrategy (strategyDescr : MessageData) (x : TermElabM FindModelResult) :
     TermElabM (Option FindModelResult) := do
   let s ← saveState
@@ -331,20 +345,47 @@ private def tryStrategy (strategyDescr : MessageData) (x : TermElabM FindModelRe
     s.restore true
     return none
 
-set_option linter.style.emptyLine false in -- linter false positive
+/-- Given an `Expr`ession `e`, try to find a `NormedSpace` instance on `e` and return the
+underlying base field. Search local instances, before recursing into product and bundled
+continuous linear maps. -/
+partial def guessBaseFieldForNormedSpace (e : Expr) : TermElabM <| Option Expr := do
+  if let some k ← findFromLocalInstance e then return k
+  match_expr e with
+  | Prod E _F =>
+    guessBaseFieldForNormedSpace E
+  | _ =>
+    try
+      let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
+      return k
+    catch _e =>
+      try
+        isContAlternatingMaps e
+      catch _e =>
+        findFromLocalInstance e
+where findFromLocalInstance (e : Expr) : TermElabM <| Option Expr := do
+  findSomeLocalInstanceOf? ``NormedSpace fun _ type ↦ do
+    match_expr type with
+    | NormedSpace K E _ _ =>
+      if ← withReducible (pureIsDefEq E e) then
+        trace[Elab.DiffGeo.MDiff] "`{e}` is a normed field over `{K}`"; return some K
+      else return none
+    | _ => pure none
+
+set_option linter.longDeclaration false in
 /-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance. This supports the following cases:
-- the model with corners on the total space of a vector bundle
-- the model with corners on the tangent space of a manifold
-- a model with corners on a manifold, or on its underlying model space
-- a closed interval of real numbers (including the unit interval)
-- Euclidean space, Euclidean half-space and Euclidean quadrants
-- a metric sphere in a real or complex inner product space
-- the units of a normed algebra
-- the complex upper half plane
-- a space of continuous k-linear maps
-- the trivial model `𝓘(𝕜, E)` on a normed space
-- if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
+
+* the model with corners on the total space of a vector bundle
+* the model with corners on the tangent space of a manifold
+* a model with corners on a manifold, or on its underlying model space
+* a closed interval of real numbers (including the unit interval)
+* Euclidean space, Euclidean half-space and Euclidean quadrants
+* a metric sphere in a real or complex inner product space
+* the units of a normed algebra
+* the complex upper half plane
+* a space of continuous k-linear maps
+* the trivial model `𝓘(𝕜, E)` on a normed space
+* if the above are not found, try to find a `NontriviallyNormedField` instance on the type of `e`,
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.
@@ -355,11 +396,6 @@ Return an expression describing the found model with corners, together with info
 whether the model is the trivial model with corners on a normed space. (This is important for
 forming products of models.)
 
-`baseInfo` is only used for the first case, a model with corners on the total space of the vector
-bundle. In this case, it contains a pair of expressions `(e, i)` describing the type of the base
-and the model with corners on the base: these are required to construct the right model with
-corners.
-
 Note that the matching on `e` does not see through reducibility (e.g. we distinguish the `abbrev`
 `TangentBundle` from its definition), so `whnfR` should not be run on `e` prior to calling
 `findModel` on it.
@@ -368,13 +404,13 @@ This implementation is not maximally robust yet.
 -/
 -- TODO: better error messages when all strategies fail
 -- TODO: consider lowering monad to `MetaM`
-def findModelInner (e : Expr) (baseInfo : Option (Expr × Expr) := none) :
-    TermElabM (Option FindModelResult) := do
+partial def findModelInner (e : Expr) : TermElabM (Option FindModelResult) := do
   if let some m ← tryStrategy "TotalSpace"          fromTotalSpace      then return some m
   if let some m ← tryStrategy "TangentBundle"       fromTangentBundle   then return some m
   if let some m ← tryStrategy "NormedSpace"         fromNormedSpace     then return some m
   if let some m ← tryStrategy "Manifold"            fromManifold        then return some m
   if let some m ← tryStrategy "ContinuousLinearMap" fromCLM             then return some m
+  if let some m ← tryStrategy "ContinuousAlternatingMap" fromCAM        then return some m
   if let some m ← tryStrategy "RealInterval"        fromRealInterval    then return some m
   if let some m ← tryStrategy "EuclideanSpace"      fromEuclideanSpace  then return some m
   if let some m ← tryStrategy "UpperHalfPlane"      fromUpperHalfPlane  then return some m
@@ -389,51 +425,49 @@ def findModelInner (e : Expr) (baseInfo : Option (Expr × Expr) := none) :
 where
   /- Note that errors thrown in the following are caught by `tryStrategy` and converted to trace
   messages. -/
-  /-- Attempt to find a model from a `TotalSpace` first by attempting to use any provided
-  `baseInfo`, then by seeing if it is the total space of a tangent bundle. -/
+  /-- Attempt to find a model from a `TotalSpace` first by seeing if it is the total space of a
+  tangent bundle, and otherwise by finding a model with corners on its base. -/
   fromTotalSpace : TermElabM FindModelResult := do
     match_expr e with
     | Bundle.TotalSpace _ F V => do
       if let some m ← tryStrategy m!"TangentSpace" (fromTotalSpace.tangentSpace V) then return m
-      if let some m ← tryStrategy m!"From base info" (fromTotalSpace.fromBaseInfo F) then return m
-      throwError "Having a TotalSpace as source is not yet supported"
+      trace[Elab.DiffGeo.MDiff]
+        "{e} is the total space of a fiber bundle: trying to find a model on the base of `{V}`"
+      -- `V` should be of type `B → Type*`, where `B` is the base of the vector bundle.
+      -- Then, the desired model with corners is `I.prod 𝓘(𝕜, F)`, where `I` is the model on `B`
+      -- and `𝕜` is the base field for `F`.
+      let vtype ← whnf <| ← instantiateMVars <| ← inferType V
+      trace[Elab.DiffGeo.MDiff] "`{V}` has type `{vtype}`"
+      match vtype with
+      | .forallE _x base _tgt _ =>
+        let baseModel ← withTraceNode `Elab.DiffGeo.MDiff
+            (fun _ ↦ pure m!"searching for a model with corners on the base `{base}`") do
+          let some baseI ← findModelInner base
+            | throwError m!"found no model with corners on the base {base} of `TotalSpace {F} {V}`"
+          return baseI.model
+        -- Very likely, `F` is a normed space over some field: let's see if `F` is a normed space
+        -- on the nose.
+        let some K ← guessBaseFieldForNormedSpace F
+          | throwError "Couldn't find a `NormedSpace` structure on `{F}`"
+        let tgtMod ← mkAppOptM ``modelWithCornersSelf #[K, none, F, none, none]
+        mkAppM ``ModelWithCorners.prod #[baseModel, tgtMod]
+      | _ =>
+        throwError s!"{e} is a TotalSpace {F} {V}, but {V} is not a pi type --- \
+          could not infer base of the bundle"
     | _ => throwError "`{e}` is not a `Bundle.TotalSpace`."
-  /-- Attempt to use the provided `baseInfo` to find a model. -/
-  fromTotalSpace.fromBaseInfo (F : Expr) : TermElabM Expr := do
-    if let some (src, srcI) := baseInfo then
-      trace[Elab.DiffGeo.MDiff] "Using base info `{src}`, `{srcI}`"
-      let some K ← findSomeLocalInstanceOf? ``NormedSpace fun _ type ↦ do
-          match_expr type with
-          | NormedSpace K E _ _ =>
-            if ← withReducible (pureIsDefEq E F) then
-              trace[Elab.DiffGeo.MDiff] "`{F}` is a normed field over `{K}`"; return some K
-            else return none
-          | _ => return none
-        | throwError "Couldn't find a `NormedSpace` structure on `{F}` among local instances."
-      let kT : Term ← Term.exprToSyntax K
-      let srcIT : Term ← Term.exprToSyntax srcI
-      let FT : Term ← Term.exprToSyntax F
-      let iTerm : Term ← ``(ModelWithCorners.prod $srcIT 𝓘($kT, $FT))
-      Term.elabTerm iTerm none
-    else
-      throwError "No `baseInfo` provided"
   /-- Attempt to find a model from the total space of a tangent bundle. -/
   fromTotalSpace.tangentSpace (V : Expr) : TermElabM Expr := do
     match_expr V with
     | TangentSpace _k _ _E _ _ _H _ I M _ _ => do
       trace[Elab.DiffGeo.MDiff] "`{V}` is the total space of the `TangentBundle` of `{M}`"
-      let srcIT : Term ← Term.exprToSyntax I
-      let resTerm : Term ← ``(ModelWithCorners.tangent $srcIT)
-      Term.elabTerm resTerm none
+      mkAppM ``ModelWithCorners.tangent #[I]
     | _ => throwError "`{V}` is not a `TangentSpace`"
   /-- Attempt to find a model on a `TangentBundle` -/
   fromTangentBundle : TermElabM Expr := do
     match_expr e with
     | TangentBundle _k _ _E _ _ _H _ I M _ _ => do
       trace[Elab.DiffGeo.MDiff] "`{e}` is a `TangentBundle` over model `{I}` on `{M}`"
-      let srcIT : Term ← Term.exprToSyntax I
-      let resTerm : Term ← ``(ModelWithCorners.tangent $srcIT)
-      Term.elabTerm resTerm none
+      mkAppM ``ModelWithCorners.tangent #[I]
     | _ => throwError "`{e}` is not a `TangentBundle`"
   /-- Attempt to find the trivial model on a normed space. -/
   fromNormedSpace : TermElabM FindModelResult := do
@@ -466,6 +500,24 @@ where
       model := ← mkAppOptM ``modelWithCornersSelf #[K, none, e, none, inst']
       normedSpaceInfo? := some { normedSpace := e, baseField := K }
     }
+  /-- Attempt to find a model with corners on a Euclidean space, half-space or quadrant
+  on a type (represented by an expression `e`):
+  if successful, return `some m` where `m` is an expression describing the model found.
+  Otherwise, return `none`. -/
+  -- Shared function used for the `fromManifold` and `fromEuclideanSpace` strategies.
+  tryFromEuclideanSpace (e : Expr) : TermElabM (Option Expr) := do
+    -- We don't use `match_expr` to avoid importing `EuclideanHalfSpace`.
+    match (← instantiateMVars e).cleanupAnnotations with
+    | mkApp2 (.const `EuclideanSpace _) k _n =>
+      trace[Elab.DiffGeo.MDiff] "`{e}` is a Euclidean space over `{k}`"
+      mkAppOptM ``modelWithCornersSelf #[k, none, e, none, none]
+    | mkApp2 (.const `EuclideanHalfSpace _) n _ =>
+      trace[Elab.DiffGeo.MDiff] "`{e}` is a Euclidean half-space"
+      mkAppOptM `modelWithCornersEuclideanHalfSpace #[n, none]
+    | mkApp (.const `EuclideanQuadrant _) n =>
+      trace[Elab.DiffGeo.MDiff] "`{e}` is a Euclidean quadrant"
+      mkAppOptM `modelWithCornersEuclideanQuadrant #[n]
+    | _ => return none
   /-- Attempt to find a model with corners on a manifold, or on the charted space of a manifold. -/
   fromManifold : TermElabM Expr := do
     -- Return an expression for a type `H` (if any) such that `e` is a ChartedSpace over `H`,
@@ -490,22 +542,25 @@ where
         | _ => return none
       | trace[Elab.DiffGeo.MDiff]
           "Couldn't find a `ModelWithCorners` with model space `{H}` in the local context."
-        -- Try a normed space, and a normed field as last alternatives.
-        let a ← findSomeLocalInstanceOf? ``NormedSpace fun inst type ↦ do
-          match_expr type with
-          | NormedSpace K E _ _ =>
-            if ← withReducible (pureIsDefEq E H) then return some (inst, K)
-            else return none
-          | _ => return none
-        if let some (inst, K) := a then
-          trace[Elab.DiffGeo.MDiff] "`{H}` is a normed space over the field `{K}`"
-          return ← mkAppOptM ``modelWithCornersSelf #[K, none, H, none, inst]
-        trace[Elab.DiffGeo.MDiff] "Couldn't find a normed space structure on {H}` either: \
-          assuming it is a non-trivially normed field"
-        -- Return the trivial model with corners: this will work if `H` is a normed field.
-        let eT : Term ← Term.exprToSyntax H
-        let iTerm : Term ← ``(𝓘($eT))
-        Term.elabTerm iTerm none
+        -- As last alternatives, check if `H` is Euclidean half-space, a Euclidean quadrant,
+        -- Euclidean space, a normed space or a normed field.
+        if let some m ← tryFromEuclideanSpace H then
+          return m
+        else
+          trace[Elab.DiffGeo.MDiff] "`{H}` is not a Euclidean space, half-space or quadrant"
+          let a ← findSomeLocalInstanceOf? ``NormedSpace fun inst type ↦ do
+            match_expr type with
+            | NormedSpace K E _ _ =>
+              if ← withReducible (pureIsDefEq E H) then return some (inst, K)
+              else return none
+            | _ => return none
+          if let some (inst, K) := a then
+            trace[Elab.DiffGeo.MDiff] "`{H}` is a normed space over the field `{K}`"
+            return ← mkAppOptM ``modelWithCornersSelf #[K, none, H, none, inst]
+          trace[Elab.DiffGeo.MDiff] "Couldn't find a normed space structure on {H}` either: \
+            assuming it is a non-trivially normed field"
+          -- Return the trivial model with corners: this will work if `H` is a normed field.
+          mkAppOptM ``modelWithCornersSelf #[H, none, H, none, none]
     return m
   /-- Attempt to find a model with corners on a space of continuous linear maps -/
   -- Note that (continuous) linear equivalences are not an abelian group, so are not a model with
@@ -516,23 +571,15 @@ where
     -- the standard model with corners.
     -- Therefore, we only check definitional equality at reducible transparency.
     let (k, _E, _F) ← isCLMReduciblyDefeqCoefficients e
-    let eK : Term ← Term.exprToSyntax k
-    let eT : Term ← Term.exprToSyntax e
-    let iTerm : Term ← ``(𝓘($eK, $eT))
-    Term.elabTerm iTerm none
+    mkAppOptM ``modelWithCornersSelf #[k, none, e, none, none]
+  /-- Attempt to find a model with corners on a space of continuous alternating linear maps -/
+  fromCAM : TermElabM Expr := do
+    let R ← isContAlternatingMaps e
+    mkAppOptM ``modelWithCornersSelf #[R, none, e, none, none]
   /-- Attempt to find a model with corners on a Euclidean space, half-space or quadrant -/
   fromEuclideanSpace : TermElabM Expr := do
-    -- We don't use `match_expr` to avoid importing `EuclideanHalfSpace`.
-    match (← instantiateMVars e).cleanupAnnotations with
-    | mkApp2 (.const `EuclideanSpace _) k _n =>
-      let eK : Term ← Term.exprToSyntax k
-      let eT : Term ← Term.exprToSyntax e
-      Term.elabTerm (← ``(𝓘($eK, $eT))) none
-    | mkApp2 (.const `EuclideanHalfSpace _) n _ =>
-      mkAppOptM `modelWithCornersEuclideanHalfSpace #[n, none]
-    | mkApp (.const `EuclideanQuadrant _) n =>
-      mkAppOptM `modelWithCornersEuclideanQuadrant #[n]
-    | _ => throwError "`{e}` is not a Euclidean space, half-space or quadrant"
+    if let some m ← tryFromEuclideanSpace e then return m else
+    throwError "`{e}` is not a Euclidean space, half-space or quadrant"
   /-- Attempt to find a model with corners on a closed interval of real numbers,
   or on the unit interval of real numbers -/
   fromRealInterval : TermElabM Expr := do
@@ -560,8 +607,7 @@ where
   fromUpperHalfPlane : TermElabM Expr := do
     -- We don't use `match_expr` to avoid importing `UpperHalfPlane`.
     if (← instantiateMVars e).cleanupAnnotations.isConstOf `UpperHalfPlane then
-      let c ← Term.exprToSyntax (mkConst `Complex)
-      Term.elabTerm (← `(𝓘($c))) none
+      mkAppOptM ``modelWithCornersSelf #[mkConst `Complex, none, mkConst `Complex, none, none]
     else throwError "`{e}` is not the complex upper half plane"
   /-- Attempt to find a model with corners on the units in a normed algebra -/
   fromUnitsOfAlgebra : TermElabM Expr := do
@@ -588,9 +634,7 @@ where
           | _ => return none
       if let some (k, R) := searchNormedAlgebra then
         trace[Elab.DiffGeo.MDiff] "found a normed algebra: `{α}` is a normed `{k}`-algebra"
-        let eK : Term ← Term.exprToSyntax k
-        let eR : Term ← Term.exprToSyntax R
-        Term.elabTerm (← ``(𝓘($eK, $eR))) none
+        mkAppOptM ``modelWithCornersSelf #[k, none, R, none, none]
       else
         trace[Elab.DiffGeo.MDiff] "`{α}` is not a normed algebra on the nose: try via a space of \
           continuous linear maps"
@@ -615,9 +659,7 @@ where
           match normedSpace? with
           | some (k, _R) =>
             trace[Elab.DiffGeo.MDiff] "found a normed space: `{V}` is a normed space over `{k}`"
-            let eK : Term ← Term.exprToSyntax k
-            let eα : Term ← Term.exprToSyntax α
-            Term.elabTerm (← ``(𝓘($eK, $eα))) none
+            mkAppOptM ``modelWithCornersSelf #[k, none, α, none, none]
           | _ => throwError  "Found no `NormedSpace` structure on `{V}` among local instances"
         else
           -- NB. If further instances of `NormedAlgebra` arise in practice, adding another check
@@ -633,9 +675,8 @@ where
     -- We don't use `match_expr` to avoid importing `Circle`.
     if (← instantiateMVars e).cleanupAnnotations.isConstOf `Circle then
       -- We have not imported `EuclideanSpace` yet, so build an expression by hand.
-      let r ← Term.exprToSyntax q(ℝ)
-      let eE ← Term.exprToSyntax <| ← mkAppM `EuclideanSpace #[q(ℝ), q(Fin 1)]
-      Term.elabTerm (← ``(𝓘($r, $eE))) none
+      let euclE ← mkAppM `EuclideanSpace #[q(ℝ), q(Fin 1)]
+      mkAppOptM ``modelWithCornersSelf #[q(ℝ), none, euclE, none, none]
     else throwError "`{e}` is not the complex unit circle"
   /-- Attempt to find a model with corners on a metric sphere in a real normed space -/
   fromSphere : TermElabM Expr := do
@@ -699,30 +740,21 @@ where
         let some nE ← factFinder E
           | throwError "Found no fact `finrank ℝ {E} = n + 1` in the local context"
         -- We have not imported `EuclideanSpace` yet, so build an expression by hand.
-        let r ← Term.exprToSyntax q(ℝ)
-        let eE ← Term.exprToSyntax <| ← mkAppM `EuclideanSpace #[q(ℝ), q(Fin $nE)]
-        Term.elabTerm (← ``(𝓘($r, $eE))) none
+        let euclE ← mkAppM `EuclideanSpace #[q(ℝ), q(Fin $nE)]
+        mkAppOptM ``modelWithCornersSelf #[q(ℝ), none, euclE, none, none]
       else throwError "found no real normed space instance on `{α}`"
     | _ => throwError "`{e}` is not a sphere in a real normed space"
   /-- Attempt to find a model with corners from a normed field.
   We attempt to find a global instance here. -/
-  fromNormedField : TermElabM Expr := do
-    let eT : Term ← Term.exprToSyntax e
-    let iTerm : Term ← ``(𝓘($eT, $eT))
-    Term.elabTerm iTerm none
+  fromNormedField : TermElabM Expr := mkAppOptM ``modelWithCornersSelf #[e, none, e, none, none]
 
-set_option linter.style.emptyLine false in -- linter false positive
-/-- Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
+/--
+Try to find a `ModelWithCorners` instance on a type (represented by an expression `e`),
 using the local context to infer the appropriate instance.
 This supports all `ModelWithCorners` instances that are currently defined in mathlib.
 Further cases can be added as necessary.
 
 Return an expression describing the found model with corners.
-
-`baseInfo` is only used for the first case, a model with corners on the total space of the vector
-bundle. In this case, it contains a pair of expressions `(e, i)` describing the type of the base
-and the model with corners on the base: these are required to construct the right model with
-corners.
 
 Note that the matching on `e` does not see through reducibility (e.g. we distinguish the `abbrev`
 `TangentBundle` from its definition), so `whnfR` should not be run on `e` prior to calling
@@ -737,9 +769,9 @@ This implementation is not maximally robust yet.
 -- This should not be an issue in practice.
 -- FIXME: can one prove this terminates w.r.t. a suitable measure? This is only recursing into
 -- subexpressions (at least, after match_expr), right?
-partial def findModel (e : Expr) (baseInfo : Option (Expr × Expr) := none) : TermElabM Expr := do
+partial def findModel (e : Expr) : TermElabM Expr := do
   trace[Elab.DiffGeo.MDiff] "Finding a model with corners for: `{e}`"
-  if let some { model .. } ← go e baseInfo then
+  if let some { model .. } ← go e then
     return model
   else
     let tracing := (← isTracingEnabledFor `Elab.DiffGeo.MDiff)
@@ -751,9 +783,9 @@ partial def findModel (e : Expr) (baseInfo : Option (Expr × Expr) := none) : Te
           command `set_option trace.Elab.DiffGeo.MDiff true`."
     throwError "Could not find a model with corners for `{e}`.{hint}"
 where
-  go (e : Expr) (baseInfo : Option (Expr × Expr)) : TermElabM (Option FindModelResult) := do
+  go (e : Expr)  : TermElabM (Option FindModelResult) := do
     -- At first, try finding a model with corners on the space itself.
-    if let some m ← findModelInner e baseInfo then return some m
+    if let some m ← findModelInner e then return some m
     -- Otherwise, we recurse into the expression,
     -- depending whether we have an open subset of a space, a product, or a direct sum of spaces.
     match_expr e with
@@ -774,38 +806,37 @@ where
               trace[Elab.DiffGeo.MDiff] "`{e}` is an open set of `{M}`, finding a model on `{M}`"
               -- `M` is not a open set of another manifold, as `Opens X` is (currently) not a
               -- topological space (and this would be strange). Therefore, do not recurse into `M`.
-              go M baseInfo
+              go M
             | _ => return none
           | _ => return none
         | _ => return none
       | _ => return none
     | Prod E F =>
       trace[Elab.DiffGeo.MDiff] "Expression `{e}` is a product, recursing into each factor"
-      let some { model := srcE, normedSpaceInfo? := normedSpaceE } ← go E baseInfo
+      let some { model := srcE, normedSpaceInfo? := normedSpaceE } ← go E
         | throwError "Found no model with corners on first factor `{E}`"
-      let some { model := srcF, normedSpaceInfo? := normedSpaceF } ← go F baseInfo
+      let some { model := srcF, normedSpaceInfo? := normedSpaceF } ← go F
         | throwError "Found no model with corners on second factor `{F}`"
       -- If both E and F are normed spaces, we have ambiguity: warn and exit.
       if normedSpaceE.isSome && normedSpaceF.isSome then
         throwError "`{e}` is a product of normed spaces, so there are two potential models with \
         corners\nFor now, please specify the model by hand."
       -- Otherwise, we are not a normed space, and normally form the product model.
-      let eTerm : Term ← Term.exprToSyntax srcE
-      let fTerm : Term ← Term.exprToSyntax srcF
-      let iTerm : Term ← ``(ModelWithCorners.prod $eTerm $fTerm)
-      return some { model := ← Term.elabTerm iTerm none }
+      return some { model := ← mkAppM ``ModelWithCorners.prod #[srcE, srcF] }
     | Sum E F =>
       trace[Elab.DiffGeo.MDiff] "Expression `{e}` is a direct sum of `{E}` and `{F}`\n\
         We assume the models match, and only look into the first summand"
-      go E baseInfo
+      go E
     | _ => return none
 
-/-- If the type of `e` is a non-dependent function between spaces `src` and `tgt`, try to find a
+/--
+If the type of `e` is a non-dependent function between spaces `src` and `tgt`, try to find a
 model with corners on both `src` and `tgt`. If successful, return both models.
 
 We pass `e` instead of just its type for better diagnostics.
 
-If `es` is `some`, we verify that `src` and the type of `es` are definitionally equal. -/
+If `es` is `some`, we verify that `src` and the type of `es` are definitionally equal.
+-/
 def findModels (e : Expr) (es : Option Expr) : TermElabM (Expr × Expr) := do
   let etype ← whnf <| ← instantiateMVars <| ← inferType e
   match etype with
@@ -823,7 +854,7 @@ def findModels (e : Expr) (es : Option Expr) : TermElabM (Expr × Expr) := do
       if !(← isDefEq estype <| ← mkAppM ``Set #[src]) then
         throwError "The domain `{src}` of `{e}` is not definitionally equal to the carrier type of \
           the set `{es}` : `{estype}`"
-    let tgtI ← findModel tgt (src, srcI)
+    let tgtI ← findModel tgt
     return (srcI, tgtI)
   | _ => throwError "Expected{indentD e}\nof type{indentD etype}\nto be a function"
 
@@ -1053,120 +1084,95 @@ namespace Manifold
 
 open Bundle PrettyPrinter Delaborator SubExpr
 
+/-- Delaborator for `fun _ ↦ TotalSpace.mk' ..` using the `T%` elaborator.
+Supports parametrised families of sections; is not 100% bug-free yet! -/
+@[delab lam] public meta def delabLamTPercent : Delab := do
+  whenPPOption getPPNotation do
+  let .lam n _ b _ ← getExpr | failure
+  guard <| b.isAppOf ``Bundle.TotalSpace.mk'
+  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
+  -- TODO: this always adds parentheses; find a more parsimonious way!
+  `((T% $σs)) >>= annotateGoToSyntaxDef
+
 /-- Delaborator for `Bundle.TotalSpace.mk` using anonymous constructor notation. -/
 @[app_delab TotalSpace.mk] meta def delabTotalSpaceMk : Delab := do
   whenPPOption getPPNotation do
   withOverApp 5 do
-  let bd ← withNaryArg 3 <| delab
-  let vd ← withNaryArg 4 <| delab
+  let bd ← withNaryArg 3 delab
+  let vd ← withNaryArg 4 delab
   `(⟨$bd, $vd⟩)
 
 /-- Delaborator for `Bundle.TotalSpace.mk'` using anonymous constructor notation. -/
 @[app_delab Bundle.TotalSpace.mk'] meta def delabTotalSpaceMkPrime : Delab := do
   whenPPOption getPPNotation do
   withOverApp 5 do
-  let bd ← withNaryArg 3 <| delab
-  let vd ← withNaryArg 4 <| delab
+  let bd ← withNaryArg 3 delab
+  let vd ← withNaryArg 4 delab
   `(⟨$bd, $vd⟩)
 
-/-- Delaborator for `mfderiv` using the custom elaborator, and special-casing
-arguments that can use the `T%` elaborator. -/
+/-- Delaborator for `mfderiv` using the custom elaborator -/
 @[app_delab mfderiv] meta def delabMFDeriv : Delab := do
   whenPPOption getPPNotation do
   withOverApp 21 do
-  try
-    let fe := (← getExpr).appArg!
-    let .lam n _ b _ := fe | failure
-    guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-    let σe := b.getAppArgs[4]!.getAppFn
-    guard <| σe.isFVar
-    let Tσs ← withAppArg do
-      let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
-      `(T% $σs) >>= annotateGoToSyntaxDef
-    `(mfderiv% ($Tσs)) >>= annotateGoToSyntaxDef
-  catch _ =>
-    let fs ← withAppArg delab
-    `(mfderiv% $fs) >>= annotateGoToSyntaxDef
+  let fs ← withAppArg delab
+  `(mfderiv% $fs) >>= annotateGoToSyntaxDef
 
--- TODO: add a delaborator for mfderivWithin (with a test)
+/-- Delaborator for `mfderivWithin` using the custom elaborator -/
+@[app_delab mfderivWithin] meta def delabMFDerivWithin : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let ss ← withAppArg delab
+  let fs ← withNaryArg 20 delab
+  `(mfderiv[$ss] $fs) >>= annotateGoToSyntaxDef
 
-/-- Delaborator for `MDifferentiable` using the custom elaborator, and special-casing
-arguments that can use the `T%` elaborator. -/
+/-- Delaborator for `MDifferentiable` using the custom elaborator -/
 @[app_delab MDifferentiable] meta def delabMDifferentiable : Delab := do
   whenPPOption getPPNotation do
   withOverApp 21 do
-  try
-    let fe := (← getExpr).appArg!
-    let .lam n _ b _ := fe | failure
-    guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-    let σe := b.getAppArgs[4]!.getAppFn
-    guard <| σe.isFVar
-    let Tσs ← withAppArg do
-      let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
-      `((T% $σs)) >>= annotateGoToSyntaxDef
-    `(MDiff $Tσs) >>= annotateGoToSyntaxDef
-  catch _ =>
-    let fs ← withAppArg delab
-    `(MDiff $fs) >>= annotateGoToSyntaxDef
+  let fs ← withAppArg delab
+  `(MDiff $fs) >>= annotateGoToSyntaxDef
 
-/-- Delaborator for `MDifferentiableAt` using the custom elaborator, and special-casing
-arguments that can use the `T%` elaborator. -/
+/-- Delaborator for `MDifferentiableAt` using the custom elaborator -/
 @[app_delab MDifferentiableAt] meta def delabMDifferentiableAt : Delab := do
   whenPPOption getPPNotation do
   withOverApp 21 do
-  try
-    let fe := (← getExpr).appArg!
-    let .lam n _ b _ := fe | failure
-    guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-    let σe := b.getAppArgs[4]!.getAppFn
-    guard <| σe.isFVar
-    let Tσs ← withAppArg do
-      let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
-      `((T% $σs)) >>= annotateGoToSyntaxDef
-    `(MDiffAt $Tσs) >>= annotateGoToSyntaxDef
-  catch _ =>
-    let fs ← withAppArg delab
-    `(MDiffAt $fs) >>= annotateGoToSyntaxDef
+  let fs ← withAppArg delab
+  `(MDiffAt $fs) >>= annotateGoToSyntaxDef
 
-/-- Delaborator for `MDifferentiableOn` using the custom elaborator, and special-casing
-arguments that can use the `T%` elaborator. -/
+/-- Delaborator for `MDifferentiableOn` using the custom elaborator -/
 @[app_delab MDifferentiableOn] meta def delabMDifferentiableOn : Delab := do
   whenPPOption getPPNotation do
   withOverApp 22 do
   let ss ← withAppArg delab
-  try
-    let f := (← getExpr).getAppArgs[20]!
-    let .lam n _ b _ := f | failure
-    guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-    let σe := b.getAppArgs[4]!.getAppFn
-    guard <| σe.isFVar
-    let Tσs ← withNaryArg 20 do
-      let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
-      `((T% $σs)) >>= annotateGoToSyntaxDef
-    `(MDiff[$ss] $Tσs) >>= annotateGoToSyntaxDef
-  catch _ =>
-    let fs ← withNaryArg 20 <| delab
-    `(MDiff[$ss] $fs) >>= annotateGoToSyntaxDef
+  let fs ← withNaryArg 20 delab
+  `(MDiff[$ss] $fs) >>= annotateGoToSyntaxDef
 
-/-- Delaborator for `MDifferentiableWithinAt` using the custom elaborator, and special-casing
-arguments that can use the `T%` elaborator. -/
+/-- Delaborator for `MDifferentiableWithinAt` using the custom elaborator -/
 @[app_delab MDifferentiableWithinAt] meta def delabMDifferentiableWithinAt : Delab := do
   whenPPOption getPPNotation do
   withOverApp 22 do
   let ss ← withAppArg delab
-  try
-    let f := (← getExpr).getAppArgs[20]!
-    let .lam n _ b _ := f | failure
-    guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-    let s := b.getAppArgs[4]!.getAppFn
-    guard <| s.isFVar
-    let Tσs ← withNaryArg 20 do
-      let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
-      `((T% $σs)) >>= annotateGoToSyntaxDef
-    `(MDiffAt[$ss] $Tσs) >>= annotateGoToSyntaxDef
-  catch _ =>
-    let fs ← withNaryArg 20 <| delab
-    `(MDiffAt[$ss] $fs) >>= annotateGoToSyntaxDef
+  let fs ← withNaryArg 20 delab
+  `(MDiffAt[$ss] $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `HasMFDerivWithinAt` using the custom elaborator -/
+@[app_delab HasMFDerivWithinAt] meta def delabHasMFDerivWithinAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 24 do
+  let ss ← withNaryArg 21 delab
+  let xs ← withNaryArg 22 delab
+  let f' ← withNaryArg 23 delab
+  let fs ← withNaryArg 20 delab
+  `(HasMFDerivAt[$ss] $fs $xs $f') >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `HasMFDerivWithinAt` using the custom elaborator -/
+@[app_delab HasMFDerivAt] meta def delabHasMFDerivAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let xs ← withNaryArg 21 delab
+  let f' ← withNaryArg 22 delab
+  let fs ← withNaryArg 20 delab
+  `(HasMFDerivAt% $fs $xs $f') >>= annotateGoToSyntaxDef
 
 /-- Delaborator for `UniqueMDiffOn` using the custom elaborator. -/
 @[app_delab UniqueMDiffOn] meta def delabUniqueMDiffOn : Delab := do
@@ -1182,8 +1188,39 @@ arguments that can use the `T%` elaborator. -/
   let ss ← withAppArg delab
   `(UniqueMDiffAt[$ss]) >>= annotateGoToSyntaxDef
 
--- TODO: add more delaborators (and tests) for
--- ContMDiff, ContMDiffOn, ContMDiffAt, ContMDiffWithinAt, HasMFDerivAt, HasMFDerivWithinAt
+/-- Delaborator for `ContMDiffWithinAt` using the custom elaborator. -/
+@[app_delab ContMDiffWithinAt] meta def delabContMDiffWithinAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiffAt[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffAt` using the custom elaborator. -/
+@[app_delab ContMDiffAt] meta def delabContMDiffAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiffAt $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffOn` using the custom elaborator. -/
+@[app_delab ContMDiffOn] meta def delabContMDiffOn : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiff[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiff` using the custom elaborator. -/
+@[app_delab ContMDiff] meta def delabContMDiff : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiff $m $fs) >>= annotateGoToSyntaxDef
 
 -- TODO: when adding more elaborators, also add the corresponding delaborators
 

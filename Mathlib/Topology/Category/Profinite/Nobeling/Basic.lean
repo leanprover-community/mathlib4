@@ -19,10 +19,10 @@ See the section docstrings for more information.
 
 ## Proof idea
 
-We follow the proof of theorem 5.4 in [scholze2019condensed], in which the idea is to embed `S` in
-a product of `I` copies of `Bool` for some sufficiently large `I`, and then to choose a
-well-ordering on `I` and use ordinal induction over that well-order. Here we can let `I` be
-the set of clopen subsets of `S` since `S` is totally separated.
+We follow the proof of theorem 5.4 in {cite "scholze2019condensed"}[Scholze 2019], in which
+the idea is to embed `S` in a product of `I` copies of `Bool` for some sufficiently large `I`,
+and then to choose a well-ordering on `I` and use ordinal induction over that well-order. Here we
+can let `I` be the set of clopen subsets of `S` since `S` is totally separated.
 
 The above means it suffices to prove the following statement: For a closed subset `C` of `I → Bool`,
 the `ℤ`-module `LocallyConstant C ℤ` is free.
@@ -40,7 +40,7 @@ independent. The fact that it spans is proved directly in
 
 ## References
 
-- [scholze2019condensed], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
 -/
 
 @[expose] public section
@@ -71,11 +71,10 @@ In this section we define the relevant projection maps and prove some compatibil
 
 * Let `J : I → Prop`. Then `Proj J : (I → Bool) → (I → Bool)` is the projection mapping everything
   that satisfies `J i` to itself, and everything else to `false`.
-
 * The image of `C` under `Proj J` is denoted `π C J` and the corresponding map `C → π C J` is called
   `ProjRestrict`. If `J` implies `K` we have a map `ProjRestricts : π C K → π C J`.
 
-* `spanCone_isLimit` establishes that when `C` is compact, it can be written as a limit of its
+* `spanConeIsLimit` establishes that when `C` is compact, it can be written as a limit of its
   images under the maps `Proj (· ∈ s)` where `s : Finset I`.
 -/
 
@@ -149,17 +148,20 @@ theorem continuous_projRestricts (h : ∀ i, J i → K i) : Continuous (ProjRest
 theorem surjective_projRestricts (h : ∀ i, J i → K i) : Function.Surjective (ProjRestricts C h) :=
   (Homeomorph.surjective _).comp (Set.surjective_mapsTo_image_restrict _ _)
 
+set_option backward.isDefEq.respectTransparency.types false in
 variable (J) in
 theorem projRestricts_eq_id : ProjRestricts C (fun i (h : J i) ↦ h) = id := by
   ext ⟨x, y, hy, rfl⟩ i
-  simp +contextual only [π, Proj, ProjRestricts_coe, id_eq, if_true]
+  simp +contextual only [π, Proj, ProjRestricts_coe, id_eq, ite_true]
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem projRestricts_eq_comp (hJK : ∀ i, J i → K i) (hKL : ∀ i, K i → L i) :
     ProjRestricts C hJK ∘ ProjRestricts C hKL = ProjRestricts C (fun i ↦ hKL i ∘ hJK i) := by
   ext x i
   simp only [π, Proj, Function.comp_apply, ProjRestricts_coe]
   simp_all
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem projRestricts_comp_projRestrict (h : ∀ i, J i → K i) :
     ProjRestricts C h ∘ ProjRestrict C K = ProjRestrict C J := by
   ext x i
@@ -169,29 +171,35 @@ theorem projRestricts_comp_projRestrict (h : ∀ i, J i → K i) :
 variable (J)
 
 /-- The objectwise map in the isomorphism `spanFunctor ≅ Profinite.indexFunctor`. -/
-def iso_map : C(π C J, (IndexFunctor.obj C J)) :=
+def isoMap : C(π C J, (IndexFunctor.obj C J)) :=
   ⟨fun x ↦ ⟨fun i ↦ x.val i.val, by
     rcases x with ⟨x, y, hy, rfl⟩
     refine ⟨y, hy, ?_⟩
     ext ⟨i, hi⟩
     simp [precomp, Proj, hi]⟩, by
     refine Continuous.subtype_mk (continuous_pi fun i ↦ ?_) _
-    exact (continuous_apply i.val).comp continuous_subtype_val⟩
+    exact (continuous_apply i.val).comp continuous_subtypeVal⟩
 
-lemma iso_map_bijective : Function.Bijective (iso_map C J) := by
+@[deprecated (since := "2026-12-21")]
+alias iso_map := isoMap
+
+lemma isoMap_bijective : Function.Bijective (isoMap C J) := by
   refine ⟨fun a b h ↦ ?_, fun a ↦ ?_⟩
   · ext i
     rw [Subtype.ext_iff] at h
     by_cases hi : J i
-    · exact congr_fun h ⟨i, hi⟩
-    · rcases a with ⟨_, c, hc, rfl⟩
-      rcases b with ⟨_, d, hd, rfl⟩
-      simp only [Proj, if_neg hi]
+    · congrm $h ⟨i, hi⟩
+    · rcases a with ⟨-, c, hc, rfl⟩
+      rcases b with ⟨-, d, hd, rfl⟩
+      simp [Proj, ite_eq_right hi]
   · refine ⟨⟨fun i ↦ if hi : J i then a.val ⟨i, hi⟩ else false, ?_⟩, ?_⟩
-    · rcases a with ⟨_, y, hy, rfl⟩
+    · rcases a with ⟨-, y, hy, rfl⟩
       exact ⟨y, hy, rfl⟩
     · ext i
-      exact dif_pos i.prop
+      exact dite_eq_left i.prop
+
+@[deprecated (since := "2026-12-21")]
+alias iso_map_bijective := isoMap_bijective
 
 variable {C}
 
@@ -229,25 +237,28 @@ noncomputable def spanFunctorIsoIndexFunctor
     [∀ (s : Finset I) (i : I), Decidable (i ∈ s)] (hC : IsCompact C) :
     spanFunctor hC ≅ indexFunctor hC :=
   NatIso.ofComponents
-    (fun s ↦ CompHausLike.isoOfBijective (ConcreteCategory.ofHom (iso_map C (· ∈ unop s)))
-      (iso_map_bijective C (· ∈ unop s))) (by
+    (fun s ↦ CompHausLike.isoOfBijective (ConcreteCategory.ofHom (isoMap C (· ∈ unop s)))
+      (isoMap_bijective C (· ∈ unop s))) (by
         rintro ⟨s⟩ ⟨t⟩ ⟨⟨⟨f⟩⟩⟩
         ext x
-        have : iso_map C (· ∈ t) ∘ ProjRestricts C f =
-            IndexFunctor.map C f ∘ iso_map C (· ∈ s) := by
-          ext _ i; exact dif_pos i.prop
-        exact congr_fun this x)
+        have : isoMap C (· ∈ t) ∘ ProjRestricts C f =
+            IndexFunctor.map C f ∘ isoMap C (· ∈ s) := by
+          ext _ i; exact dite_eq_left i.prop
+        congrm $this x)
 
 /-- `spanCone` is a limit cone. -/
 noncomputable
-def spanCone_isLimit [∀ (s : Finset I) (i : I), Decidable (i ∈ s)] (hC : IsCompact C) :
+def spanConeIsLimit [∀ (s : Finset I) (i : I), Decidable (i ∈ s)] (hC : IsCompact C) :
     CategoryTheory.Limits.IsLimit (spanCone hC) :=
   IsLimit.postcomposeHomEquiv (spanFunctorIsoIndexFunctor hC) _
-    (IsLimit.ofIsoLimit (indexCone_isLimit hC) (Cone.ext (Iso.refl _) (fun ⟨s⟩ ↦ by
+    (IsLimit.ofIsoLimit (indexConeIsLimit hC) (Cone.ext (Iso.refl _) (fun ⟨s⟩ ↦ by
       ext
-      have : iso_map C (· ∈ s) ∘ ProjRestrict C (· ∈ s) = IndexFunctor.π_app C (· ∈ s) := by
-        ext _ i; exact dif_pos i.prop
-      exact congr_fun this.symm _)))
+      have : isoMap C (· ∈ s) ∘ ProjRestrict C (· ∈ s) = IndexFunctor.πApp C (· ∈ s) := by
+        ext _ i; exact dite_eq_left i.prop
+      congrm $this.symm _)))
+
+@[deprecated (since := "2026-12-21")]
+alias spanCone_isLimit := spanConeIsLimit
 
 end Projections
 
@@ -263,13 +274,11 @@ of `e`.
 
 * For `i : I`, we let `e C i : LocallyConstant C ℤ` denote the map
   `fun f ↦ (if f.val i then 1 else 0)`.
-
 * `Products I` is the type of lists of decreasing elements of `I`, so a typical element is
   `[i₁, i₂,..., iᵣ]` with `i₁ > i₂ > ... > iᵣ`.
 
 * `Products.eval C` is the `C`-evaluation of a list. It takes a term `[i₁, i₂,..., iᵣ] : Products I`
   and returns the actual product `e C i₁ ··· e C iᵣ : LocallyConstant C ℤ`.
-
 * `GoodProducts C` is the set of `Products I` such that their `C`-evaluation cannot be written as
   a linear combination of evaluations of lexicographically smaller lists.
 
@@ -277,7 +286,6 @@ of `e`.
 
 * `Products.evalFacProp` and `Products.evalFacProps` establish the fact that `Products.eval`
   interacts nicely with the projection maps from the previous section.
-
 * `GoodProducts.span_iff_products`: the good products span `LocallyConstant C ℤ` iff all the
   products span `LocallyConstant C ℤ`.
 -/
@@ -291,7 +299,7 @@ def e (i : I) : LocallyConstant C ℤ where
   isLocallyConstant := by
     rw [IsLocallyConstant.iff_continuous]
     exact (continuous_of_discreteTopology (f := fun (a : Bool) ↦ (if a then (1 : ℤ) else 0))).comp
-      ((continuous_apply i).comp continuous_subtype_val)
+      ((continuous_apply i).comp continuous_subtypeVal)
 
 variable [LinearOrder I]
 
@@ -324,7 +332,7 @@ instance [WellFoundedLT I] : WellFoundedLT (Products I) := by
   infer_instance
 
 /-- The evaluation `e C i₁ ··· e C iᵣ : C → ℤ` of a formal product `[i₁, i₂, ..., iᵣ]`. -/
-def eval (l : Products I) := (l.1.map (e C)).prod
+def eval (l : Products I) := (l.val.map (e C)).prod
 
 /--
 The predicate on products which we prove picks out a basis of `LocallyConstant C ℤ`. We call such a
@@ -335,7 +343,7 @@ def isGood (l : Products I) : Prop :=
 
 theorem rel_head!_of_mem [Inhabited I] {i : I} {l : Products I} (hi : i ∈ l.val) :
     i ≤ l.val.head! :=
-  List.Pairwise.head!_le l.2.sortedGT.sortedGE.pairwise hi
+  List.Pairwise.head!_le l.property.sortedGT.sortedGE.pairwise hi
 
 theorem head!_le_of_lt [Inhabited I] {q l : Products I} (h : q < l) (hq : q.val ≠ []) :
     q.val.head! ≤ l.val.head! :=
@@ -350,7 +358,7 @@ namespace GoodProducts
 
 /-- Evaluation of good products. -/
 def eval (l : {l : Products I // l.isGood C}) : LocallyConstant C ℤ :=
-  Products.eval C l.1
+  Products.eval C l.val
 
 theorem injective : Function.Injective (eval C) := by
   intro ⟨a, ha⟩ ⟨b, hb⟩ h
@@ -365,15 +373,18 @@ def range := Set.range (GoodProducts.eval C)
 
 /-- The type of good products is equivalent to its image. -/
 noncomputable
-def equiv_range : GoodProducts C ≃ range C :=
+def equivRange : GoodProducts C ≃ range C :=
   Equiv.ofInjective (eval C) (injective C)
 
-theorem equiv_toFun_eq_eval : (equiv_range C).toFun = Set.rangeFactorization (eval C) := rfl
+@[deprecated (since := "2026-12-21")]
+alias equiv_range := equivRange
+
+theorem equiv_toFun_eq_eval : (equivRange C).toFun = Set.rangeFactorization (eval C) := rfl
 
 theorem linearIndependent_iff_range : LinearIndependent ℤ (GoodProducts.eval C) ↔
-    LinearIndependent ℤ (fun (p : range C) ↦ p.1) := by
+    LinearIndependent ℤ (fun (p : range C) ↦ p.val) := by
   rw [← @Set.rangeFactorization_eq _ _ (GoodProducts.eval C), ← equiv_toFun_eq_eval C]
-  exact linearIndependent_equiv (equiv_range C)
+  exact linearIndependent_equiv (equivRange C)
 
 end GoodProducts
 
@@ -382,25 +393,26 @@ namespace Products
 set_option backward.defeqAttrib.useBackward true in
 theorem eval_eq (l : Products I) (x : C) :
     l.eval C x = if ∀ i, i ∈ l.val → (x.val i = true) then 1 else 0 := by
-  change LocallyConstant.evalMonoidHom x (l.eval C) = _
+  change FunLike.evalMonoidHom _ x (l.eval C) = _
   rw [eval, map_list_prod]
   split_ifs with h
   · simp only [List.map_map]
     apply List.prod_eq_one
     simp only [List.mem_map, Function.comp_apply]
-    rintro _ ⟨i, hi, rfl⟩
-    exact if_pos (h i hi)
+    rintro - ⟨i, hi, rfl⟩
+    exact ite_eq_left (h i hi)
   · simp only [List.map_map, List.prod_eq_zero_iff, List.mem_map, Function.comp_apply]
     push Not at h
     convert! h with i
     dsimp [LocallyConstant.evalMonoidHom, e]
     simp only [ite_eq_right_iff, one_ne_zero]
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem evalFacProp {l : Products I} (J : I → Prop)
     (h : ∀ a, a ∈ l.val → J a) [∀ j, Decidable (J j)] :
     l.eval (π C J) ∘ ProjRestrict C J = l.eval C := by
   ext x
-  dsimp [ProjRestrict]
+  dsimp only [ProjRestrict, Function.comp_apply]
   rw [Products.eval_eq, Products.eval_eq]
   simp +contextual [h, Proj]
 
@@ -422,7 +434,7 @@ theorem prop_of_isGood {l : Products I} (J : I → Prop) [∀ j, Decidable (J j)
     rw [this]
     exact Submodule.zero_mem _
   ext ⟨_, _, _, rfl⟩
-  rw [eval_eq, if_neg fun h ↦ ?_, LocallyConstant.zero_apply]
+  rw [eval_eq, ite_eq_right fun h ↦ ?_, _root_.zero_apply]
   simpa [Proj, h'] using h i hi
 
 end Products
@@ -436,7 +448,7 @@ theorem GoodProducts.span_iff_products [WellFoundedLT I] :
   rintro f ⟨l, rfl⟩
   let L : Products I → Prop := fun m ↦ m.eval C ∈ span ℤ (Set.range (GoodProducts.eval C))
   suffices L l by assumption
-  apply IsWellFounded.induction (· < · : Products I → Products I → Prop)
+  apply WellFounded.induction' (· < · : Products I → Products I → Prop)
   intro l h
   by_cases hl : l.isGood C
   · apply subset_span
@@ -462,9 +474,7 @@ can be regarded as the set of all strictly smaller ordinals, allowing to apply o
 ### Main definitions
 
 * `ord I i` is the term `i` of `I` regarded as an ordinal.
-
 * `term I ho` is a sufficiently small ordinal regarded as a term of `I`.
-
 * `contained C o` is a predicate saying that `C` is "small" enough in relation to the ordinal `o`
   to satisfy the inductive hypothesis.
 
@@ -520,7 +530,7 @@ theorem Products.prop_of_isGood_of_contained {l : Products I} (o : Ordinal) (h :
   apply h
   suffices eval C l = 0 by simp [this]
   ext x
-  simp only [eval_eq, LocallyConstant.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
+  simp only [eval_eq, FunLike.coe_zero, Pi.zero_apply, ite_eq_right_iff, one_ne_zero]
   contrapose! h'
   exact hsC x.val x.prop i (h'.1 i hi)
 
@@ -592,7 +602,7 @@ namespace Products
 
 theorem lt_ord_of_lt {l m : Products I} {o : Ordinal} (h₁ : m < l)
     (h₂ : ∀ i ∈ l.val, ord I i < o) : ∀ i ∈ m.val, ord I i < o :=
-  List.SortedGT.lt_ord_of_lt l.2.sortedGT m.2.sortedGT h₁ h₂
+  List.SortedGT.lt_ord_of_lt m.property.sortedGT h₁ h₂
 
 theorem eval_πs {l : Products I} {o : Ordinal} (hlt : ∀ i ∈ l.val, ord I i < o) :
     πs C o (l.eval (π C (ord I · < o))) = l.eval C := by
@@ -609,7 +619,7 @@ theorem eval_πs_image {l : Products I} {o : Ordinal}
     (hl : ∀ i ∈ l.val, ord I i < o) : eval C '' { m | m < l } =
     (πs C o) '' eval (π C (ord I · < o)) '' { m | m < l } := by
   ext f
-  simp only [Set.mem_image, Set.mem_setOf_eq, exists_exists_and_eq_and]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, exists_exists_and_eq_and]
   apply exists_congr; intro m
   apply and_congr_right; intro hm
   rw [eval_πs C (lt_ord_of_lt hm hl)]
@@ -618,7 +628,7 @@ theorem eval_πs_image' {l : Products I} {o₁ o₂ : Ordinal} (h : o₁ ≤ o�
     (hl : ∀ i ∈ l.val, ord I i < o₁) : eval (π C (ord I · < o₂)) '' { m | m < l } =
     (πs' C h) '' eval (π C (ord I · < o₁)) '' { m | m < l } := by
   ext f
-  simp only [Set.mem_image, Set.mem_setOf_eq, exists_exists_and_eq_and]
+  simp only [Set.mem_image, Set.mem_ofPred_eq, exists_exists_and_eq_and]
   apply exists_congr; intro m
   apply and_congr_right; intro hm
   rw [eval_πs' C h (lt_ord_of_lt hm hl)]

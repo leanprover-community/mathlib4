@@ -5,10 +5,9 @@ Authors: Yury Kudryashov, Joseph Myers
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Orthogonal
-public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.InnerProductSpace.Affine
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
 
 /-!
 # Perpendicular bisector of a segment
@@ -18,7 +17,7 @@ We define `AffineSubspace.perpBisector p₁ p₂` to be the perpendicular bisect
 bisector if and only if it is equidistant from `p₁` and `p₂`, as well as a few linear equations that
 define this subspace.
 
-## Keywords
+## Tags
 
 euclidean geometry, perpendicular, perpendicular bisector, line segment bisector, equidistant
 -/
@@ -72,6 +71,8 @@ theorem midpoint_mem_perpBisector (p₁ p₂ : P) :
 theorem perpBisector_nonempty : (perpBisector p₁ p₂ : Set P).Nonempty :=
   ⟨_, midpoint_mem_perpBisector _ _⟩
 
+instance : Nonempty (perpBisector p₁ p₂) := perpBisector_nonempty.to_subtype
+
 @[simp]
 theorem direction_perpBisector (p₁ p₂ : P) :
     (perpBisector p₁ p₂).direction = (ℝ ∙ (p₂ -ᵥ p₁))ᗮ := by
@@ -97,10 +98,10 @@ theorem mem_perpBisector_iff_dist_eq : c ∈ perpBisector p₁ p₂ ↔ dist c p
     neg_vsub_eq_vsub_rev, mem_perpBisector_iff_inner_eq_inner]
 
 theorem mem_perpBisector_iff_dist_eq' : c ∈ perpBisector p₁ p₂ ↔ dist p₁ c = dist p₂ c := by
-  simp only [mem_perpBisector_iff_dist_eq, dist_comm]
+  simp [mem_perpBisector_iff_dist_eq, dist_comm]
 
 theorem perpBisector_comm (p₁ p₂ : P) : perpBisector p₁ p₂ = perpBisector p₂ p₁ := by
-  ext c; simp only [mem_perpBisector_iff_dist_eq, eq_comm]
+  ext c; simp [mem_perpBisector_iff_dist_eq, eq_comm]
 
 @[simp] theorem right_mem_perpBisector : p₂ ∈ perpBisector p₁ p₂ ↔ p₁ = p₂ := by
   simpa [mem_perpBisector_iff_inner_eq_inner] using eq_comm

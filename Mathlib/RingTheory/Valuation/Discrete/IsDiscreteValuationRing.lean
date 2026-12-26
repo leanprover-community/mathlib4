@@ -5,7 +5,7 @@ Authors: María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
 # Valuations associated to discrete valuation rings
@@ -45,8 +45,7 @@ def maximalIdeal : HeightOneSpectrum A where
 
 instance isRankOneDiscrete :
     IsRankOneDiscrete ((maximalIdeal A).valuation K) := by
-  have : Nontrivial (valueGroup
-      (.ofClass (valuation K (maximalIdeal A)))) := by
+  have : Nontrivial (valueGroup (valuation K (maximalIdeal A)).toMonoidWithZeroHom) := by
     let v := (maximalIdeal A).valuation K
     let π := valuation_exists_uniformizer K (maximalIdeal A) |>.choose
     have hπ : v π = ↑(ofAdd (-1 : ℤ)) :=
@@ -77,9 +76,9 @@ theorem exists_lift_of_le_one {x : K} (H : ((maximalIdeal A).valuation K) x ≤ 
     obtain ⟨m, w, rfl⟩ := eq_unit_mul_pow_irreducible (nonZeroDivisors.ne_zero hb) hπ
     replace hb := (mul_mem_nonZeroDivisors.mp hb).2
     rw [mul_comm (w : A) _, map_mul _ (u : A) _, map_mul _ _ (w : A), div_eq_mul_inv, mul_assoc,
-      Valuation.map_mul, Integers.one_of_isUnit' u.isUnit (valuation_le_one _), one_mul,
+      Valuation.map_mul, IsIntegers.one_of_isUnit' u.isUnit (valuation_le_one _), one_mul,
       mul_inv, ← mul_assoc, Valuation.map_mul, map_mul, map_inv₀, map_inv₀,
-      Integers.one_of_isUnit' w.isUnit (valuation_le_one _), inv_one, mul_one, ← div_eq_mul_inv,
+      IsIntegers.one_of_isUnit' w.isUnit (valuation_le_one _), inv_one, mul_one, ← div_eq_mul_inv,
       ← map_div₀, ← IsFractionRing.mk'_mk_eq_div hb,
       valuation_of_mk', map_pow, map_pow] at H
     have h_mn : m ≤ n := by
@@ -89,9 +88,8 @@ theorem exists_lift_of_le_one {x : K} (H : ((maximalIdeal A).valuation K) x ≤ 
       zify
       rw [← WithZero.coe_one, div_eq_mul_inv, ← zpow_natCast, ← zpow_natCast, ← ofAdd_zero,
         ← zpow_neg, ← zpow_add₀ v_π_ne_zero, ← sub_eq_add_neg] at H
-      rwa [← sub_nonneg, ← zpow_le_one_iff_right_of_lt_one₀ (zero_lt_iff.mpr v_π_ne_zero)
-        v_π_lt_one]
-    use u * π ^ (n - m) * w.2
+      rwa [← sub_nonneg, ← zpow_le_one_iff_right_of_lt_one₀ v_π_ne_zero.pos v_π_lt_one]
+    use u * π ^ (n - m) * w.inv
     simp only [← h_frac, Units.inv_eq_val_inv, _root_.map_mul, _root_.map_pow, map_units_inv,
       mul_assoc, mul_div_assoc ((algebraMap A _) ↑u) _ _]
     congr 1
@@ -129,14 +127,14 @@ theorem associated_of_valuation_eq (x y : K)
   rw [mker_valuation_eq_isUnitSubmonoid] at this
   obtain ⟨u, h⟩ := this
   use IsUnit.unit h.1
-  simp only [Units.smul_def, Algebra.smul_def, IsUnit.unit_spec, h.2]
+  simp only [Units.smul_def, Algebra.smul_def, IsUnit.unit_spec h.1, h.2]
   field_simp
 
 theorem map_algebraMap_eq_valuationSubring : Subring.map (algebraMap A K) ⊤ =
     ((maximalIdeal A).valuation K).valuationSubring.toSubring := by
   ext
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · obtain ⟨_, _, rfl⟩ := Subring.mem_map.mp h
+  · obtain ⟨-, -, rfl⟩ := Subring.mem_map.mp h
     apply valuation_le_one
   · obtain ⟨y, rfl⟩ := exists_lift_of_le_one h
     rw [Subring.mem_map]
@@ -159,8 +157,30 @@ lemma intValuation_maximalIdeal (x : A) :
   obtain ⟨n, u, rfl⟩ := eq_unit_mul_pow_irreducible hx hϖ
   have : (maximalIdeal A).intValuation ↑u = 1 := by simp [maximalIdeal]
   simp [(maximalIdeal A).intValuation_singleton hϖ.ne_zero
-    hϖ.maximalIdeal_eq, hϖ, this, WithZero.exp_eq_coe_ofAdd (n : ℤ)]
+    hϖ.maximalIdeal_eq, hϖ, this, ← WithZero.exp_eq_coe_ofAdd]
 
 end IsDiscreteValuationRing
+
+section ValuationSubring
+
+variable {F : Type*} [Field F] (A : ValuationSubring F) [IsDiscreteValuationRing A]
+
+section IsRankOneDiscrete
+
+theorem IsDiscreteValuationRing.maximalIdeal_valuation_isEquiv :
+    ((IsDiscreteValuationRing.maximalIdeal A).valuation F).IsEquiv A.valuation := by
+  rw [Valuation.isEquiv_iff_valuationSubring]
+  apply ValuationSubring.toSubring_injective
+  ext
+  simp [← IsDiscreteValuationRing.map_algebraMap_eq_valuationSubring]
+
+/-- The valuation of a DVR valuation subring is rank-one discrete. -/
+instance ValuationSubring.isRankOneDiscrete_valuation :
+    A.valuation.IsRankOneDiscrete :=
+  .of_isEquiv (IsDiscreteValuationRing.maximalIdeal_valuation_isEquiv A)
+
+end IsRankOneDiscrete
+
+end ValuationSubring
 
 end

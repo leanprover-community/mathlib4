@@ -6,13 +6,14 @@ Authors: Michael Stoll
 module
 
 public import Mathlib.NumberTheory.GaussSum
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.RootsOfUnity.Lemmas
+
+import Mathlib.NumberTheory.MulChar.Lemmas
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
 
 /-!
 # Jacobi Sums
 
-This file defines the *Jacobi sum* of two multiplicative characters `χ` and `ψ` on a finite
+This file defines the _Jacobi sum_ of two multiplicative characters `χ` and `ψ` on a finite
 commutative ring `R` with values in another commutative ring `R'`:
 
 `jacobiSum χ ψ = ∑ x : R, χ x * ψ (1 - x)`
@@ -22,8 +23,9 @@ commutative ring `R` with values in another commutative ring `R'`:
 ## References
 
 We essentially follow
-* [K. Ireland, M. Rosen, *A classical introduction to modern number theory*
-  (Section 8.3)][IrelandRosen1990]
+
+* {cite "IrelandRosen1990"}[K. Ireland, M. Rosen, _A classical introduction to modern number theory_
+  (Section 8.3)]
 
 but generalize where appropriate.
 
@@ -43,7 +45,7 @@ section Def
 -- need `Fintype` instead of `Finite` to make `jacobiSum` computable.
 variable {R R' : Type*} [CommRing R] [Fintype R] [CommRing R']
 
-/-- The *Jacobi sum* of two multiplicative characters on a finite commutative ring. -/
+/-- The _Jacobi sum_ of two multiplicative characters on a finite commutative ring. -/
 def jacobiSum (χ ψ : MulChar R R') : R' :=
   ∑ x : R, χ x * ψ (1 - x)
 
@@ -106,7 +108,7 @@ theorem jacobiSum_trivial_trivial :
   rw [jacobiSum_eq_sum_sdiff]
   have : ∀ x ∈ univ \ {0, 1}, (MulChar.trivial F R) x * (MulChar.trivial F R) (1 - x) = 1 := by
     intro x hx
-    rw [← map_mul, MulChar.trivial_apply, if_pos]
+    rw [← map_mul, MulChar.trivial_apply, ite_eq_left]
     simp only [mem_sdiff, mem_univ, mem_insert, mem_singleton, not_or, ← ne_eq, true_and] at hx
     simpa only [isUnit_iff_ne_zero, mul_ne_zero_iff, ne_eq, sub_eq_zero, @eq_comm _ _ x] using hx
   calc ∑ x ∈ univ \ {0, 1}, (MulChar.trivial F R) x * (MulChar.trivial F R) (1 - x)
@@ -250,7 +252,7 @@ private
 lemma MulChar.exists_apply_sub_one_eq_mul_sub_one {n : ℕ} [NeZero n] {χ : MulChar F R} {μ : R}
     (hχ : χ ^ n = 1) (hμ : IsPrimitiveRoot μ n) {x : F} (hx : x ≠ 0) :
     ∃ z ∈ ℤ[μ], χ x - 1 = z * (μ - 1) := by
-  obtain ⟨k, _, hk⟩ := exists_apply_eq_pow hχ hμ hx
+  obtain ⟨k, -, hk⟩ := exists_apply_eq_pow hχ hμ hx
   refine hk ▸ ⟨(Finset.range k).sum (μ ^ ·), ?_, (geom_sum_mul μ k).symm⟩
   exact Subalgebra.sum_mem _ fun m _ ↦ Subalgebra.pow_mem _ (self_mem_adjoin_singleton _ μ) _
 

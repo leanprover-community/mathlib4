@@ -14,23 +14,24 @@ This file studies linear maps on inner product spaces.
 
 ## Main results
 
-- We define `innerSL` as the inner product bundled as a continuous sesquilinear map
-- We prove a general polarization identity for linear maps (`inner_map_polarization`)
-- We show that a linear map preserving the inner product is an isometry
+* We define `innerSL` as the inner product bundled as a continuous sesquilinear map
+* We prove a general polarization identity for linear maps (`inner_map_polarization`)
+* We show that a linear map preserving the inner product is an isometry
   (`LinearMap.isometryOfInner`) and conversely an isometry preserves the inner product
   (`LinearIsometry.inner_map_map`).
 
 ## Tags
 
 inner product space, Hilbert space, norm
-
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open RCLike Real Filter Topology ComplexConjugate Finsupp
+open RCLike Real
+
+open scoped ComplexConjugate
 
 open LinearMap (BilinForm)
 
@@ -88,7 +89,7 @@ theorem inner_map_self_eq_zero (T : V →ₗ[ℂ] V) : (∀ x : V, ⟪T x, x⟫_
     simp only [hT]
     simp
   · rintro rfl x
-    simp only [LinearMap.zero_apply, inner_zero_left]
+    simp
 
 /--
 Two linear maps `S` and `T` are equal, if and only if the identity `⟪S x, x⟫_ℂ = ⟪T x, x⟫_ℂ` holds
@@ -103,9 +104,7 @@ end Complex
 
 section
 
-variable {ι : Type*} {ι' : Type*} {ι'' : Type*}
 variable {E' : Type*} [SeminormedAddCommGroup E'] [InnerProductSpace 𝕜 E']
-variable {E'' : Type*} [SeminormedAddCommGroup E''] [InnerProductSpace 𝕜 E'']
 
 /-- A linear isometry preserves the inner product. -/
 @[simp]
@@ -151,8 +150,8 @@ theorem LinearEquiv.isometryOfInner_toLinearEquiv (f : E ≃ₗ[𝕜] E') (h) :
 /-- A linear map is an isometry if and it preserves the inner product. -/
 theorem LinearMap.norm_map_iff_inner_map_map {F : Type*} [FunLike F E E'] [LinearMapClass F 𝕜 E E']
     (f : F) : (∀ x, ‖f x‖ = ‖x‖) ↔ (∀ x y, ⟪f x, f y⟫_𝕜 = ⟪x, y⟫_𝕜) :=
-  ⟨({ toLinearMap := LinearMapClass.linearMap f, norm_map' := · : E →ₗᵢ[𝕜] E' }.inner_map_map),
-    (LinearMapClass.linearMap f |>.isometryOfInner · |>.norm_map)⟩
+  ⟨({ toLinearMap := LinearMap.ofClass f, norm_map' := · : E →ₗᵢ[𝕜] E' }.inner_map_map),
+    (LinearMap.ofClass f |>.isometryOfInner · |>.norm_map)⟩
 
 end
 
@@ -163,7 +162,7 @@ in `InnerProductSpace.Dual` is a version of this given as a linear isometry (res
 isometric equivalence). -/
 def innerSL : E →L⋆[𝕜] E →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous₂ (innerₛₗ 𝕜) 1 fun x y => by
-    simp only [norm_inner_le_norm, one_mul, innerₛₗ_apply_apply]
+    simp [norm_inner_le_norm]
 
 @[simp]
 theorem coe_innerSL_apply (v : E) : ⇑(innerSL 𝕜 v) = fun w => ⟪v, w⟫ :=
@@ -294,14 +293,16 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSp
 open ContinuousLinearMap
 
 variable (𝕜) in
-/-- A rank-one operator on an inner product space is given by `x ↦ y ↦ z ↦ ⟪y, z⟫ • x`.
+/--
+A rank-one operator on an inner product space is given by `x ↦ y ↦ z ↦ ⟪y, z⟫ • x`.
 
 This is also sometimes referred to as an outer product of vectors on a Hilbert space.
 This corresponds to the matrix outer product `Matrix.vecMulVec`, see
 `InnerProductSpace.toMatrix_rankOne` and `InnerProductSpace.symm_toEuclideanLin_rankOne` in
-`Mathlib/Analysis/InnerProductSpace/PiL2.lean`. -/
+`Mathlib/Analysis/InnerProductSpace/PiL2.lean`.
+-/
 noncomputable def rankOne : E →L[𝕜] F →L⋆[𝕜] F →L[𝕜] E :=
-  .flip <| .comp (.smulRightL 𝕜 _ _) (innerSL 𝕜)
+  .flip <| .comp (StrongDual.smulRightL 𝕜 _ _) (innerSL 𝕜)
 
 lemma rankOne_def (x : E) (y : F) : rankOne 𝕜 x y = (innerSL 𝕜 y).smulRight x := rfl
 
@@ -313,11 +314,15 @@ lemma toLinearMap_rankOne (x : E) (y : F) :
 @[simp] theorem norm_rankOne (x : E) (y : F) : ‖rankOne 𝕜 x y‖ = ‖x‖ * ‖y‖ := by
   rw [rankOne_def, norm_smulRight_apply, innerSL_apply_norm, mul_comm]
 
-@[simp] theorem nnnorm_rankOne (x : E) (y : F) : ‖rankOne 𝕜 x y‖₊ = ‖x‖₊ * ‖y‖₊ :=
+@[simp] theorem nnNorm_rankOne (x : E) (y : F) : ‖rankOne 𝕜 x y‖₊ = ‖x‖₊ * ‖y‖₊ :=
   NNReal.eq <| norm_rankOne _ _
 
-@[simp] theorem enorm_rankOne (x : E) (y : F) : ‖rankOne 𝕜 x y‖ₑ = ‖x‖ₑ * ‖y‖ₑ :=
-  ENNReal.coe_inj.mpr <| nnnorm_rankOne _ _
+@[deprecated (since := "2026-10-31")] alias nnnorm_rankOne := nnNorm_rankOne
+
+@[simp] theorem eNorm_rankOne (x : E) (y : F) : ‖rankOne 𝕜 x y‖ₑ = ‖x‖ₑ * ‖y‖ₑ :=
+  ENNReal.coe_inj.mpr <| nnNorm_rankOne _ _
+
+@[deprecated (since := "2026-11-06")] alias enorm_rankOne := eNorm_rankOne
 
 @[simp] lemma rankOne_apply (x : E) (y z : F) : rankOne 𝕜 x y z = inner 𝕜 y z • x := rfl
 

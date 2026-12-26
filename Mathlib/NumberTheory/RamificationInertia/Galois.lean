@@ -5,6 +5,7 @@ Authors: Yongle Hu, Jiedong Jiang
 -/
 module
 
+public import Mathlib.RingTheory.Invariant.Galois
 public import Mathlib.RingTheory.RamificationInertia.Basic
 
 /-!
@@ -38,8 +39,7 @@ Assume `B / A` is a finite extension of Dedekind domains, `K` is the fraction ri
 
 ## References
 
-* [J Neukirch, *Algebraic Number Theory*][Neukirch1992]
-
+* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ open scoped Classical in
   maximal ideal `p` of `A` are the same, which we define as `Ideal.ramificationIdxIn`. -/
 noncomputable def ramificationIdxIn {A : Type*} [CommRing A] (p : Ideal A)
     (B : Type*) [CommRing B] [Algebra A B] : ℕ :=
-  if h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p then h.choose.ramificationIdx' A
+  if h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p then h.choose.ramificationIdx A
   else 0
 
 open scoped Classical in
@@ -66,7 +66,7 @@ open scoped Classical in
   maximal ideal `p` of `A` are the same, which we define as `Ideal.inertiaDegIn`. -/
 noncomputable def inertiaDegIn {A : Type*} [CommRing A] (p : Ideal A)
     (B : Type*) [CommRing B] [Algebra A B] : ℕ :=
-  if h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p then h.choose.inertiaDeg' A else 0
+  if h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p then h.choose.inertiaDeg A else 0
 
 section MulAction
 
@@ -74,17 +74,16 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] {p : Ideal A}
   {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
 instance : MulAction G (primesOver p B) where
-  smul σ Q := primesOver.mk p (σ • Q.1)
-  one_smul Q := Subtype.ext (one_smul G Q.1)
-  mul_smul σ τ Q := Subtype.ext (mul_smul σ τ Q.1)
+  smul σ Q := primesOver.mk p (σ • Q.val)
+  one_smul Q := Subtype.ext (one_smul G Q.val)
+  mul_smul σ τ Q := Subtype.ext (mul_smul σ τ Q.val)
 
 @[simp]
-theorem coe_smul_primesOver (σ : G) (P : primesOver p B) : (σ • P).1 = σ • P.1 :=
+theorem coe_smul_primesOver (σ : G) (P : primesOver p B) : (σ • P).val = σ • P.val :=
   rfl
 
-@[simp]
 theorem coe_smul_primesOver_mk (σ : G) (P : Ideal B) [P.IsPrime] [P.LiesOver p] :
-    (σ • primesOver.mk p P).1 = σ • P :=
+    (σ • primesOver.mk p P).val = σ • P :=
   rfl
 
 variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [Algebra B L]
@@ -92,23 +91,27 @@ variable (K L : Type*) [Field K] [Field L] [Algebra A K] [IsFractionRing A K] [A
   [IsIntegralClosure B A L] [FiniteDimensional K L]
 
 noncomputable instance : MulAction Gal(L/K) (primesOver p B) where
-  smul σ Q := primesOver.mk p (map (galRestrict A K L B σ) Q.1)
+  smul σ Q :=
+    have : (map (galRestrict A K L B σ).toRingHom Q).IsPrime :=
+      map_isPrime_of_surjective (AlgEquiv.surjective _) (by simp)
+    primesOver.mk p (map (galRestrict A K L B σ).toRingHom Q)
   one_smul Q := by
     apply Subtype.val_inj.mp
-    change map _ Q.1 = Q.1
-    simpa only [map_one] using! map_id Q.1
+    change map _ Q.val = Q.val
+    simpa only [map_one] using! map_id Q.val
   mul_smul σ τ Q := by
     apply Subtype.val_inj.mp
-    change map _ Q.1 = map _ (map _ Q.1)
+    change map _ Q.val = map _ (map _ Q.val)
     rw [map_mul]
-    exact (Q.1.map_map ((galRestrict A K L B) τ).toRingHom ((galRestrict A K L B) σ).toRingHom).symm
+    exact (Q.val.map_map ((galRestrict A K L B) τ).toRingHom
+      ((galRestrict A K L B) σ).toRingHom).symm
 
 theorem coe_smul_primesOver_eq_map_galRestrict (σ : Gal(L/K)) (P : primesOver p B) :
-    (σ • P).1 = map (galRestrict A K L B σ) P :=
+    (σ • P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 theorem coe_smul_primesOver_mk_eq_map_galRestrict (σ : Gal(L/K)) (P : Ideal B) [P.IsPrime]
-    [P.LiesOver p] : (σ • primesOver.mk p P).1 = map (galRestrict A K L B σ) P :=
+    [P.LiesOver p] : (σ • primesOver.mk p P).val = map (galRestrict A K L B σ).toRingHom P :=
   rfl
 
 end MulAction
@@ -137,24 +140,24 @@ instance isPretransitive_of_isGaloisGroup : MulAction.IsPretransitive G (primesO
 include p G in
 /-- All the `Ideal.ramificationIdx` over a fixed maximal ideal are the same. -/
 theorem ramificationIdx_eq_of_isGaloisGroup :
-    P.ramificationIdx' A = Q.ramificationIdx' A := by
+    P.ramificationIdx A = Q.ramificationIdx A := by
   rcases exists_smul_eq_of_isGaloisGroup p P Q G with ⟨σ, rfl⟩
-  rw [ramificationIdx'_smul]
+  rw [ramificationIdx_smul]
 
 include p G in
 /-- All the `Ideal.inertiaDeg` over a fixed maximal ideal are the same. -/
 theorem inertiaDeg_eq_of_isGaloisGroup :
-    P.inertiaDeg' A = Q.inertiaDeg' A := by
+    P.inertiaDeg A = Q.inertiaDeg A := by
   rcases exists_smul_eq_of_isGaloisGroup p P Q G with ⟨σ, rfl⟩
-  rw [inertiaDeg'_smul]
+  rw [inertiaDeg_smul]
 
 include p G in
 /-- The `ramificationIdxIn` is equal to any ramification index over the same ideal. -/
 theorem ramificationIdxIn_eq_ramificationIdx :
-    ramificationIdxIn p B = P.ramificationIdx' A := by
+    ramificationIdxIn p B = P.ramificationIdx A := by
   have h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p := ⟨P, hPp, hp⟩
   obtain ⟨_, _⟩ := h.choose_spec
-  rw [ramificationIdxIn, dif_pos h]
+  rw [ramificationIdxIn, dite_eq_left h]
   exact ramificationIdx_eq_of_isGaloisGroup p h.choose P G
 
 include G in
@@ -162,15 +165,15 @@ theorem ramificationIdxIn_ne_zero [Module.Finite A B] [FaithfulSMul A B] {p : Id
     p.ramificationIdxIn B ≠ 0 := by
   obtain ⟨P⟩ := (inferInstance : Nonempty (primesOver p B))
   rw [ramificationIdxIn_eq_ramificationIdx p P G]
-  exact (P.1.ramificationIdx'_pos A).ne'
+  exact (P.val.ramificationIdx_pos A).ne'
 
 include G in
 /-- The `inertiaDegIn` is equal to any ramification index over the same ideal. -/
 theorem inertiaDegIn_eq_inertiaDeg :
-    inertiaDegIn p B = P.inertiaDeg' A := by
+    inertiaDegIn p B = P.inertiaDeg A := by
   have h : ∃ P : Ideal B, P.IsPrime ∧ P.LiesOver p := ⟨P, hPp, hp⟩
   obtain ⟨_, _⟩ := h.choose_spec
-  rw [inertiaDegIn, dif_pos h]
+  rw [inertiaDegIn, dite_eq_left h]
   exact inertiaDeg_eq_of_isGaloisGroup p h.choose P G
 
 include G in
@@ -178,7 +181,7 @@ theorem inertiaDegIn_ne_zero [Module.Finite A B] [FaithfulSMul A B] {p : Ideal A
     inertiaDegIn p B ≠ 0 := by
   obtain ⟨P⟩ := (inferInstance : Nonempty (primesOver p B))
   rw [inertiaDegIn_eq_inertiaDeg p P G]
-  exact (P.1.inertiaDeg'_pos A).ne'
+  exact (P.val.inertiaDeg_pos A).ne'
 
 section tower
 
@@ -187,25 +190,65 @@ variable (C : Type*) [CommRing C] [Algebra A C] [Algebra B C]
   (GAC : Type*) [Group GAC] [Finite GAC] [MulSemiringAction GAC C] [IsGaloisGroup GAC A C]
   (GBC : Type*) [Group GBC] [Finite GBC] [MulSemiringAction GBC C] [IsGaloisGroup GBC B C]
 
+-- Note that `hPp` is not needed in this section: indeed `Nonempty (P.primesOver C)` implies
+-- that `P` is prime (see `Ideal.isPrime_of_liesOver`).
+omit hPp
+
 include G GAC GBC in
 theorem inertiaDegIn_mul_inertiaDegIn :
     p.inertiaDegIn B * P.inertiaDegIn C = p.inertiaDegIn C := by
   obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
   have : Q.LiesOver p := LiesOver.trans Q P p
   rw [inertiaDegIn_eq_inertiaDeg p P G, inertiaDegIn_eq_inertiaDeg p Q GAC,
-    inertiaDegIn_eq_inertiaDeg P Q GBC, ← inertiaDeg'_tower P Q]
+    inertiaDegIn_eq_inertiaDeg P Q GBC, ← inertiaDeg_tower P Q]
 
 variable {p} in
 include G GAC GBC in
 theorem ramificationIdxIn_mul_ramificationIdxIn [Flat B C] :
     p.ramificationIdxIn B * P.ramificationIdxIn C = p.ramificationIdxIn C := by
   obtain ⟨⟨Q, _, hQ⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
   have : Q.LiesOver p := LiesOver.trans Q P p
   rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC,
-    ramificationIdxIn_eq_ramificationIdx P Q GBC, ← ramificationIdx'_tower P Q]
+    ramificationIdxIn_eq_ramificationIdx P Q GBC, ← ramificationIdx_tower P Q]
 
 @[deprecated (since := "2026-06-18")] alias ramificationIdxIn_mul_ramificationIdxIn' :=
   ramificationIdxIn_mul_ramificationIdxIn
+
+include GAC GBC in
+theorem ramificationIdxIn_above_le [Module.Finite A C] [Flat B C] :
+    P.ramificationIdxIn C ≤ p.ramificationIdxIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [ramificationIdxIn_eq_ramificationIdx p Q GAC, ramificationIdxIn_eq_ramificationIdx P Q GBC]
+  exact P.ramificationIdx_above_le Q
+
+include P G GAC in
+theorem ramificationIdxIn_below_le [Module.Finite A C] [Flat B C] :
+    p.ramificationIdxIn B ≤ p.ramificationIdxIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [ramificationIdxIn_eq_ramificationIdx p P G, ramificationIdxIn_eq_ramificationIdx p Q GAC]
+  exact P.ramificationIdx_below_le Q
+
+include GAC GBC in
+theorem inertiaDegIn_above_le [Module.Finite A C] :
+    P.inertiaDegIn C ≤ p.inertiaDegIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [inertiaDegIn_eq_inertiaDeg p Q GAC, inertiaDegIn_eq_inertiaDeg P Q GBC]
+  exact P.inertiaDeg_above_le Q
+
+include P G GAC in
+theorem inertiaDegIn_below_le [Module.Finite A C] :
+    p.inertiaDegIn B ≤ p.inertiaDegIn C := by
+  obtain ⟨⟨Q, _, _⟩⟩ := (inferInstance : Nonempty (primesOver P C))
+  have := isPrime_of_liesOver Q P
+  have : Q.LiesOver p := LiesOver.trans Q P p
+  rw [inertiaDegIn_eq_inertiaDeg p P G, inertiaDegIn_eq_inertiaDeg p Q GAC]
+  exact P.inertiaDeg_below_le Q
 
 end tower
 
@@ -231,43 +274,49 @@ end fundamental_identity
 
 section tower
 
-variable {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
-  [Algebra A B] [Flat A B] {p : Ideal A} (P : Ideal B) [p.IsPrime]
+variable {A B : Type*} [CommRing A] [CommRing B]
+  [Algebra A B] {p : Ideal A} (P : Ideal B)
   [P.IsPrime] [P.LiesOver p] (G : Type*) [Group G] [Finite G] [MulSemiringAction G B]
   [IsGaloisGroup G A B] (C : Type*) [CommRing C] [IsDomain C] [Algebra A C]
-  [Algebra B C] [Module.Finite A B] [Module.Finite A C] [Module.Finite B C] [Flat A C]
-  [Flat B C] [IsScalarTower A B C]
+  [Algebra B C] [FaithfulSMul B C] [IsScalarTower A B C]
   (GAC : Type*) [Group GAC] [Finite GAC] [MulSemiringAction GAC C] [IsGaloisGroup GAC A C]
-  (GBC : Type*) [Group GBC] [Finite GBC] [MulSemiringAction GBC C] [IsGaloisGroup GBC B C]
 
--- todo: use transitivity to prove this under much weaker assumptions
-include G GAC GBC in
+include G GAC in
+open IsGaloisGroup MulAction in
 theorem ncard_primesOver_mul_ncard_primesOver :
     (p.primesOver B).ncard * (P.primesOver C).ncard = (p.primesOver C).ncard := by
-  let := IsFractionRing.mulSemiringAction G B (FractionRing B)
-  let := IsFractionRing.mulSemiringAction GAC C (FractionRing C)
-  let := IsFractionRing.mulSemiringAction GBC C (FractionRing C)
-  have : p.ramificationIdxIn C * p.inertiaDegIn C ≠ 0 :=
-    mul_ne_zero (ramificationIdxIn_ne_zero GAC) (inertiaDegIn_ne_zero GAC)
-  rw [← Nat.mul_left_inj this, ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p C GAC]
-  calc
-    _ = ((p.primesOver B).ncard * (p.ramificationIdxIn B * p.inertiaDegIn B)) *
-          ((P.primesOver C).ncard * (P.ramificationIdxIn C * P.inertiaDegIn C)) := by
-      rw [← inertiaDegIn_mul_inertiaDegIn p P G C GAC GBC,
-        ← ramificationIdxIn_mul_ramificationIdxIn P G C GAC GBC]
-      ring
-    _ = Nat.card GAC := by
-      rw [ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p B G,
-        ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn P C GBC,
-        (IsGaloisGroup.toFractionRing G A B).card_eq_finrank,
-        (IsGaloisGroup.toFractionRing GAC A C).card_eq_finrank,
-        (IsGaloisGroup.toFractionRing GBC B C).card_eq_finrank, Module.finrank_mul_finrank]
+  have : Algebra.IsIntegral A C := isInvariant.isIntegral A C GAC
+  have : Algebra.IsIntegral B C := Algebra.IsIntegral.tower_top A
+  let f := restrictHom GAC G A B C
+  let H := (stabilizer G P).comap f
+  have key (Q Q' : Ideal C) [Q.LiesOver P] [Q'.LiesOver P] g (hg : g • Q = Q') : g ∈ H := by
+    simpa [← restrictHom_smul_under GAC G A, ← over_def _ P, H] using congr(under B $hg)
+  obtain ⟨Q, _, _⟩ := (inferInstance : Nonempty (P.primesOver C))
+  have : Q.LiesOver p := .trans Q P p
+  have orbit_eq : orbit H Q = P.primesOver C := by
+    ext Q'
+    constructor
+    · rintro ⟨g, rfl : g • Q = Q'⟩
+      refine ⟨inferInstance, ?_⟩
+      rw [liesOver_iff, H.smul_def, ← restrictHom_smul_under GAC G A B C, ← Q.over_def P]
+      exact g.property.symm
+    · rintro ⟨_, _⟩
+      have : Q'.LiesOver p := .trans Q' P p
+      obtain ⟨g, hg⟩ :=
+        IsInvariant.exists_smul_of_under_eq A C GAC Q Q' ((Q.over_def p).symm.trans (Q'.over_def p))
+      exact ⟨⟨g, key Q Q' g hg.symm⟩, by simpa [Subgroup.smul_def] using hg.symm⟩
+  rw [← IsInvariant.orbit_eq_primesOver A B G p P, ← index_stabilizer,
+    ← orbit_eq, ← index_stabilizer, ← stabilizer_subgroupOf, ← Subgroup.relIndex,
+    ← IsInvariant.orbit_eq_primesOver A C GAC p Q, ← index_stabilizer,
+    ← (stabilizer G P).index_comap_of_surjective (restrictHom_surjective GAC G A B C),
+    mul_comm, Subgroup.relIndex_mul_index]
+  exact key Q Q
 
 end tower
 
 section inertia
 
-variable {R S G : Type*} [CommRing R] [CommRing S] [Algebra R S] [Group G]
+variable {R S : Type*} (G : Type*) [CommRing R] [CommRing S] [Algebra R S] [Group G]
   [MulSemiringAction G S] [IsGaloisGroup G R S] [Finite G]
 
 open scoped Pointwise
@@ -276,11 +325,9 @@ open Algebra
 
 attribute [local instance] Ideal.Quotient.field in
 theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]
-    (P : Ideal S) [P.LiesOver p] [P.IsPrime] [PerfectField p.ResidueField] :
-    Nat.card (MulAction.stabilizer G P) = Nat.card (inertia G P) * P.inertiaDeg' R := by
+    (P : Ideal S) [P.LiesOver p] [P.IsPrime] [Algebra.HasSeparableResidueFieldsAt R S p] :
+    Nat.card (MulAction.stabilizer G P) = Nat.card (inertia G P) * P.inertiaDeg R := by
   let := Localization.AtPrime.algebraOfLiesOver p P
-  let : Algebra (R ⧸ p) p.ResidueField := inferInstance
-  let : Algebra (S ⧸ P) P.ResidueField := inferInstance
   have heq : (algebraMap (S ⧸ P) P.ResidueField).comp (algebraMap (R ⧸ p) (S ⧸ P)) =
       (algebraMap p.ResidueField P.ResidueField).comp (algebraMap (R ⧸ p) p.ResidueField) := by
     ext
@@ -294,37 +341,43 @@ theorem card_stabilizer_eq_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]
     Ideal.IsFractionRing.finite_of_isInvariant G p P p.ResidueField P.ResidueField
   have : Subgroup.index _ = _ := Nat.card_congr
     (IsFractionRing.stabilizerQuotientInertiaEquiv G p P p.ResidueField P.ResidueField).toEquiv
-  rw [inertiaDeg'_eq p P, ← IsGalois.card_aut_eq_finrank p.ResidueField P.ResidueField, ← this,
+  rw [inertiaDeg_eq p P, ← IsGalois.card_aut_eq_finrank p.ResidueField P.ResidueField, ← this,
     ← ((inertia G P).subgroupOf (MulAction.stabilizer G P)).card_mul_index,
     Nat.card_congr (Subgroup.subgroupOfEquivOfLe (inertia_le_stabilizer (M := G) P)).toEquiv,
     AddSubgroup.subgroupOf_inertia]
 
 lemma ncard_primesOver_mul_card_inertia_mul_finrank (p : Ideal R) [p.IsPrime]
-    (P : Ideal S) [P.LiesOver p] [P.IsPrime] [PerfectField p.ResidueField] :
-    (p.primesOver S).ncard * Nat.card (P.inertia G) * P.inertiaDeg' R = Nat.card G := by
-  rw [mul_assoc, ← card_stabilizer_eq_card_inertia_mul_finrank p P,
+    (P : Ideal S) [P.LiesOver p] [P.IsPrime] [Algebra.HasSeparableResidueFieldsAt R S p] :
+    (p.primesOver S).ncard * Nat.card (P.inertia G) * P.inertiaDeg R = Nat.card G := by
+  rw [mul_assoc, ← card_stabilizer_eq_card_inertia_mul_finrank G p P,
     ← IsInvariant.orbit_eq_primesOver R S G p P]
   simpa using Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup G P)
 
 /-- The cardinality of the inertia group is equal to the ramification index. -/
 lemma card_inertia_eq_ramificationIdxIn [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]
     (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
-    [PerfectField p.ResidueField] :
+    [Algebra.HasSeparableResidueFieldsAt R S p] :
     Nat.card (P.inertia G) = Ideal.ramificationIdxIn p S := by
-  have H := ncard_primesOver_mul_card_inertia_mul_finrank (G := G) p P
+  have H := ncard_primesOver_mul_card_inertia_mul_finrank G p P
   rw [← inertiaDegIn_eq_inertiaDeg p P G] at H
   have h1 : (p.primesOver S).ncard ≠ 0 := by grind [Nat.card_pos]
   have h2 : p.inertiaDegIn S ≠ 0 := by grind [Nat.card_pos]
   rwa [← ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p S G,
     mul_assoc, mul_right_inj' h1, mul_left_inj' h2] at H
 
+theorem isUnramifiedAt_iff_inertia_eq_bot [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]
+    (q : Ideal S) [q.IsPrime] [Algebra.HasSeparableResidueFieldsAt R S (q.under R)] :
+    Algebra.IsUnramifiedAt R q ↔ q.inertia G = ⊥ := by
+  rw [← ramificationIdx_eq_one_iff, ← ramificationIdxIn_eq_ramificationIdx (q.under R) q G,
+    ← card_inertia_eq_ramificationIdxIn G (q.under R) q, Subgroup.card_eq_one]
+
 /-- The cardinality of the decomposition group is equal to the ramification index times the
 inertia degree. -/
 lemma card_stabilizer_eq [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S]
     (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime]
-    [PerfectField p.ResidueField] :
+    [Algebra.HasSeparableResidueFieldsAt R S p] :
     Nat.card (MulAction.stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
-  rw [card_stabilizer_eq_card_inertia_mul_finrank p P, card_inertia_eq_ramificationIdxIn p,
+  rw [card_stabilizer_eq_card_inertia_mul_finrank G p P, card_inertia_eq_ramificationIdxIn G p,
     inertiaDegIn_eq_inertiaDeg p P G]
 
 end inertia
@@ -338,10 +391,9 @@ variable (R K L S : Type*) [CommRing R] [CommRing S] [Algebra R S] [Field K] [Fi
 
 lemma exists_comap_galRestrict_eq [IsDedekindDomain R] [IsGalois K L] {p : Ideal R}
     {P₁ P₂ : Ideal S} (hP₁ : P₁ ∈ primesOver p S) (hP₂ : P₂ ∈ primesOver p S) :
-    ∃ σ, P₁.comap (galRestrict R K L S σ) = P₂ := by
+    ∃ σ, P₁.comap (galRestrict R K L S σ).toRingHom = P₂ := by
   have : IsDomain S :=
     (IsIntegralClosure.equiv R S L (integralClosure R L)).toMulEquiv.isDomain (integralClosure R L)
-  have := IsIntegralClosure.isDedekindDomain R K L S
   have : Module.Finite R S := IsIntegralClosure.finite R K L S
   have := hP₁.1
   have := hP₁.2

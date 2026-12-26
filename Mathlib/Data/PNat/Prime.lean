@@ -17,7 +17,6 @@ This file extends the theory of `ℕ+` with `gcd`, `lcm` and `Prime` functions, 
 
 @[expose] public section
 
-
 namespace Nat.Primes
 
 /-- The canonical map from `Nat.Primes` to `ℕ+` -/
@@ -94,8 +93,7 @@ theorem eq_one_of_lt_two {n : ℕ+} : n < 2 → n = 1 := by
 
 section Prime
 
-/-! ### Prime numbers -/
-
+/-! ## Prime numbers -/
 
 /-- Primality predicate for `ℕ+`, defined in terms of `Nat.Prime`. -/
 def Prime (p : ℕ+) : Prop :=
@@ -143,6 +141,7 @@ theorem Prime.not_dvd_one {p : ℕ+} : p.Prime → ¬p ∣ 1 := fun pp : p.Prime
   rw [dvd_iff]
   apply Nat.Prime.not_dvd_one pp
 
+set_option backward.isDefEq.respectTransparency false in
 theorem exists_prime_and_dvd {n : ℕ+} (hn : n ≠ 1) : ∃ p : ℕ+, p.Prime ∧ p ∣ n := by
   obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (mt coe_eq_one_iff.mp hn)
   exists (⟨p, Nat.Prime.pos hp.left⟩ : ℕ+); rw [dvd_iff]; apply hp
@@ -151,8 +150,7 @@ end Prime
 
 section Coprime
 
-/-! ### Coprime numbers and gcd -/
-
+/-! ## Coprime numbers and gcd -/
 
 /-- Two pnats are coprime if their gcd is 1. -/
 def Coprime (m n : ℕ+) : Prop :=

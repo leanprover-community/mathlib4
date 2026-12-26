@@ -8,13 +8,13 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
 /-!
-
 # Relatively representable morphisms
 
 In this file we define and develop basic results about relatively representable morphisms.
 
 Classically, a morphism `f : F ⟶ G` of presheaves is said to be representable if for any morphism
 `g : yoneda.obj X ⟶ G`, there exists a pullback square of the following form
+
 ```
   yoneda.obj Y --yoneda.map snd--> yoneda.obj X
       |                                |
@@ -35,6 +35,7 @@ Throughout this file, `F : C ⥤ D` is a functor between categories `C` and `D`.
 * `Functor.relativelyRepresentable`: A morphism `f : X ⟶ Y` in `D` is said to be relatively
   representable with respect to `F`, if for any `g : F.obj a ⟶ Y`, there exists a pullback square
   of the following form
+
   ```
   F.obj b --F.map snd--> F.obj a
       |                     |
@@ -43,7 +44,6 @@ Throughout this file, `F : C ⥤ D` is a functor between categories `C` and `D`.
       v                     v
       X ------- f --------> Y
   ```
-
 * `MorphismProperty.relative`: Given a morphism property `P` in `C`, a morphism `f : X ⟶ Y` in `D`
   satisfies `P.relative F` if it is relatively representable and for any `g : F.obj a ⟶ Y`, the
   property `P` holds for any represented pullback of `f` by `g`.
@@ -51,6 +51,7 @@ Throughout this file, `F : C ⥤ D` is a functor between categories `C` and `D`.
 ## API
 
 Given `hf : relativelyRepresentable f`, with `f : X ⟶ Y` and `g : F.obj a ⟶ Y`, we provide:
+
 * `hf.pullback g` which is the object in `C` such that `F.obj (hf.pullback g)` is a
   pullback of `f` and `g`.
 * `hf.snd g` is the morphism `hf.pullback g ⟶ F.obj a`
@@ -76,7 +77,6 @@ as possible is phrased internally to `C`.
 * `relativelyRepresentable.isStableUnderBaseChange`: Being relatively representable is stable under
   base change.
 * `relativelyRepresentable.of_isIso`: Isomorphisms are relatively representable.
-
 -/
 
 @[expose] public section
@@ -150,7 +150,8 @@ hf.fst g                              g
     |                                 |
     v                                 v
     X -------------- f -------------> Y
-``` -/
+```
+-/
 noncomputable abbrev fst : F.obj (hf.pullback g) ⟶ X :=
   (hf g).choose_spec.choose_spec.choose
 
@@ -196,6 +197,7 @@ lemma hom_ext [Faithful F] {c : C} {a b : c ⟶ hf.pullback g}
 
 /-- In the case of a representable morphism `f' : F.obj Y ⟶ G`, whose codomain lies
 in the image of `F`, we get that two morphism `a b : Z ⟶ hf.pullback g` are equal if
+
 * Their compositions (in `C`) with `hf'.snd g : hf.pullback  ⟶ X` are equal.
 * Their compositions (in `C`) with `hf'.fst' g : hf.pullback  ⟶ Y` are equal. -/
 @[ext]
@@ -319,6 +321,7 @@ def relative : MorphismProperty D :=
 
 /-- Given a morphism property `P` in a category `C`, a morphism `f : F ⟶ G` of presheaves in the
 category `Cᵒᵖ ⥤ Type v` satisfies the morphism property `P.presheaf` iff:
+
 * The morphism is representable.
 * For any morphism `g : F.obj a ⟶ G`, the property `P` holds for any represented pullback of
   `f` by `g`.
@@ -342,11 +345,10 @@ lemma relative.property_snd {f : X ⟶ Y} (hf : P.relative F f) {a : C} (g : F.o
     P (hf.rep.snd g) :=
   hf.property g _ _ (hf.rep.isPullback g)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given a morphism property `P` which respects isomorphisms, then to show that a morphism
 `f : X ⟶ Y` satisfies `P.relative` it suffices to show that:
 * The morphism is representable.
-* For any morphism `g : F.obj a ⟶ G`, the property `P` holds for *some* represented pullback
+* For any morphism `g : F.obj a ⟶ G`, the property `P` holds for _some_ represented pullback
   of `f` by `g`. -/
 lemma relative.of_exists [F.Faithful] [F.Full] [P.RespectsIso] {f : X ⟶ Y}
     (h₀ : ∀ ⦃a : C⦄ (g : F.obj a ⟶ Y), ∃ (b : C) (fst : F.obj b ⟶ X) (snd : b ⟶ a)
@@ -426,7 +428,7 @@ section
 lemma presheaf_monomorphisms_le_monomorphisms :
     (monomorphisms C).presheaf ≤ monomorphisms _ := fun F G f hf ↦ by
   suffices ∀ {X : C} {a b : yoneda.obj X ⟶ F}, a ≫ f = b ≫ f → a = b from
-    ⟨fun _ _ h ↦ hom_ext_yoneda (fun _ _ ↦ this (by simp only [assoc, h]))⟩
+    ⟨fun _ _ h ↦ hom_ext_yoneda (fun _ _ ↦ this (by simp [h]))⟩
   intro X a b h
   /- It suffices to show that the lifts of `a` and `b` to morphisms
   `X ⟶ hf.rep.pullback g` are equal, where `g = a ≫ f = a ≫ f`. -/
@@ -435,7 +437,7 @@ lemma presheaf_monomorphisms_le_monomorphisms :
     simpa using yoneda.congr_map this =≫ (hf.rep.fst (a ≫ f))
   -- This follows from the fact that the induced maps `hf.rep.pullback g ⟶ X` are mono.
   have : Mono (hf.rep.snd (a ≫ f)) := hf.property_snd (a ≫ f)
-  simp only [← cancel_mono (hf.rep.snd (a ≫ f)), lift_snd]
+  simp [← cancel_mono (hf.rep.snd (a ≫ f))]
 
 variable {G : Cᵒᵖ ⥤ Type v₁}
 
@@ -499,6 +501,7 @@ noncomputable def pullback₃.π : F.obj (pullback₃ hf₁ f₂ f₃) ⟶ X :=
 lemma pullback₃.map_p₁_comp : F.map (p₁ hf₁ f₂ f₃) ≫ f₁ = π _ _ _ :=
   rfl
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc (attr := simp)]
 lemma pullback₃.map_p₂_comp : F.map (p₂ hf₁ f₂ f₃) ≫ f₂ = π _ _ _ := by
   simp [π, p₁, p₂, ← hf₁.w f₂]
@@ -550,6 +553,7 @@ lemma pullback₃.snd_fst'_eq_p₁ :
     pullback.snd (hf₁.fst' f₂) (hf₁.fst' f₃) ≫ hf₁.fst' f₃ = pullback₃.p₁ hf₁ f₂ f₃ :=
   pullback.condition.symm
 
+set_option backward.isDefEq.respectTransparency.types false in
 variable {hf₁ f₂ f₃} in
 @[ext]
 lemma pullback₃.hom_ext [Faithful F] {Z : C} {φ φ' : Z ⟶ pullback₃ hf₁ f₂ f₃}
@@ -571,7 +575,6 @@ variable [HasPullbacks D] [HasBinaryProducts D] [HasTerminal D]
 variable [Full F]
 variable [PreservesLimitsOfShape (Discrete WalkingPair) F]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Assume that
 1. `C` has binary products,
 2. `D` has pullbacks, binary products and a terminal object, and
@@ -622,8 +625,6 @@ lemma toPullbackTerminal {X : D} {a : C}
   apply (respectsIso F).toRespectsRight.postcomp _ (inferInstance : IsIso _) _
   exact map_preimage F (_ ≫ pbIso.hom) ▸ map F (F.preimage _)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Assume that
 1. `C` has binary products and pullbacks,
 2. `D` has pullbacks, binary products and a terminal object, and

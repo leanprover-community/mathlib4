@@ -5,16 +5,24 @@ Authors: Damiano Testa
 -/
 
 --import Mathlib.Init
-import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+module
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Create a deprecated module
 
 This file defines the lean script for creating a deprecated module.
 -/
+
+meta section
 
 open Lean Elab Command
 
@@ -29,7 +37,7 @@ We only use this for `git`, though.)
 This is convenient to get both the output of the function, but also for reproducing the exact
 command-line text that produced the output for better reproducibility and error reporting.
 
-*Warning*. Splitting of the input string happens at *every* space. This means that if you
+_Warning_. Splitting of the input string happens at _every_ space. This means that if you
 pass `"git commit -m 'message with spaces'`, the command will be split into
 `["git", "commit", "-m", "'message", "with", "spaces'"]`, which is not what you want.
 -/
@@ -40,6 +48,7 @@ def runCmd (s : String) : IO String := do
 /--
 `getHeader fname fileContent keepTrailing` takes as input two strings and a `Bool`ean.
 It uses
+
 * `fname`, as the path of a file (which need not exist);
 * `fileContent`, as the content of `fname` (regardless of whether the file exists and what its
   content is);
@@ -50,13 +59,19 @@ It returns just the imports of `fileContent`, including trailing comments if `ke
 -/
 def getHeader (fname fileContent : String) (keepTrailing : Bool) : IO String := do
   let (stx, _) ← Parser.parseHeader (Parser.mkInputContext fileContent fname)
+  -- The first argument is a module token (if any).
+  let isModule := !(stx.raw.getArg 0).getArgs.isEmpty
   let imports := stx.raw.getArg 2  -- extract just the imports list
   let imports := if keepTrailing then imports else imports.unsetTrailing
   -- Use `withLeading := false` to exclude leading comments (e.g. copyright header) that the
   -- parser now attaches to the first token (see leanprover/lean4#12662).
   let some substring := imports.getSubstring? (withLeading := false) |
     throw <| .userError "No substring: we have a problem!"
-  return substring.toString
+  -- This implementation is geared for to create a deprecated module:
+  -- since imports there are unused by definition, we need to tell shake to keep them.
+  -- For a general-purpose implementation, whether to add the `--keep-all` flag
+  -- should be made configurable.
+  return (if isModule then "module -- shake: keep-all\n\n" else "") ++ substring.toString
 
 /--
 `getHeaderFromFileName fname keepTrailing` is similar to `getHeader`, except that it assumes that
@@ -93,7 +108,7 @@ The command `#create_deprecated_module filePath (<comment>)? (rename_to <fname>)
 generates a module deprecation.
 
 Writing
-```lean
+```
 #create_deprecated_module path/To/DeletedFile.lean "This file is no longer relevant" rename_to "Mathlib/Path/To/Rename.lean"
 ```
 checks that `path/To/DeletedFile.lean` is not currently present, but was present in `Mathlib/`
@@ -101,7 +116,7 @@ at some point.
 
 If the check is successful, then it reports on its findings, shows how the corresponding
 deprecated module should look like, using `"This file is no longer relevant"` as the (optional)
-<comment>.
+`<comment>`.
 
 If the message is not explicitly used, `#create_deprecated_module` defaults to
 `"Auto-generated deprecation"`.
@@ -111,7 +126,7 @@ If `rename_to "Mathlib/Path/To/Rename.lean"` is present, then instead of copying
 from a deleted file, it uses `import Mathlib.Path.To.Rename`.
 
 Finally, if everything looks correct, adding a final `write` actually generates the file:
-```lean
+```
 #create_deprecated_module path/To/DeletedFile.lean "This file is no longer relevant" write
 ```
 -/
@@ -161,6 +176,8 @@ def mkRenamesDict (percent : Nat := 100) : IO (Std.HashMap String String) := do
           and a similarity percentage.\nFull git line: '{git}'"
       continue
     let some pctNat := (pct.drop 1).toNat? | continue
+    -- We skip renames of files in `MathlibTest`.
+    if oldName.startsWith "MathlibTest/" then continue
     -- This looks like a rename with a similarity index at least as big as our threshold:
     -- we add the rename to our dictionary.
     if percent ≤ pctNat then
@@ -178,7 +195,7 @@ def mkRenamesDict (percent : Nat := 100) : IO (Std.HashMap String String) := do
 `mkModName fname` takes as input a file path and returns the guessed module name:
 the dir-separators get converted to `.` and a trailing `.lean` gets removed, if it exists.
 
-*Note*. The input path is relative to the root of the project.  E.g., within `mathlib`, every path
+_Note_. The input path is relative to the root of the project.  E.g., within `mathlib`, every path
 effectively starts as `Mathlib/...`.
 -/
 def mkModName (fname : System.FilePath) : String :=
@@ -202,6 +219,7 @@ def mkModName (fname : System.FilePath) : String :=
 * an optional comment to add in the `deprecated module` syntax.
 
 It returns a pair consisting of
+
 * an array of `MessageData` giving details about the last time that `fname` was modified
   and when it was deleted;
 * if `rename = some preRenamedModule`, then a suggestion to create a file with `import newName`
@@ -233,10 +251,11 @@ def deprecateFilePath (fname : String) (rename comment : Option String) :
   -- Retrieve the final version of the file, before it was deleted.
   let file ← runCmd s!"git show {modifiedHash}:{fname}"
   -- Generate a module deprecation for the file `fname`.
+  -- As mathlib uses the module system, it is fine to always generate a module.
   let fileHeader ← match rename with
     | some rename => do
       let modName := mkModName rename
-      pure s!"import {modName}"
+      pure s!"module -- shake: keep-all\n\npublic import {modName}"
     | none => getHeader fname file false
   let deprecatedFile := s!"{fileHeader.trimAsciiEnd}\n\n{deprecation.pretty.trimAsciiEnd}\n"
   msgs := msgs.push <| .trace {cls := `Deprecation} m!"{fname}" #[m!"\n{deprecatedFile}"]
@@ -379,9 +398,12 @@ the deprecations later on.
 #find_deleted_files 500 10%
 
 /--
-info: import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+info: module -- shake: keep-all
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -/
 #guard_msgs in
 run_cmd
@@ -390,9 +412,12 @@ run_cmd
   logInfo head
 
 /--
-info: import Std.Time.Format
-import Std.Time.Zoned
-import Lean.Meta.Tactic.TryThis
+info: module -- shake: keep-all
+
+meta import Std.Time.Format
+meta import Std.Time.Zoned
+public meta import Lean.Meta.Tactic.TryThis
+public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 -/
 #guard_msgs in

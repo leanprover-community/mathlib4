@@ -5,9 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Local
-public import Mathlib.CategoryTheory.MorphismProperty.Composition
 public import Mathlib.CategoryTheory.Localization.Adjunction
+public import Mathlib.CategoryTheory.ObjectProperty.Local
 
 /-!
 # Bousfield localization
@@ -30,7 +29,6 @@ The dual results are also obtained.
 ## References
 
 * https://ncatlab.org/nlab/show/left+Bousfield+localization+of+model+categories
-
 -/
 
 @[expose] public section
@@ -74,10 +72,10 @@ lemma isoClosure_isLocal : P.isoClosure.isLocal = P.isLocal := by
     · intro g₁ g₂ eq
       rw [← cancel_mono e.hom]
       apply (hf _ hZ').1
-      simp only [reassoc_of% eq]
+      simp [reassoc_of% eq]
     · intro g
       obtain ⟨a, h⟩ := (hf _ hZ').2 (g ≫ e.hom)
-      exact ⟨a ≫ e.inv, by simp only [reassoc_of% h, e.hom_inv_id, comp_id]⟩
+      exact ⟨a ≫ e.inv, by simp [reassoc_of% h, e.hom_inv_id]⟩
 
 instance : P.isLocal.IsMultiplicative where
   id_mem X Z _ := by simpa [id_comp] using! Function.bijective_id
@@ -104,7 +102,7 @@ lemma isLocal_iff_isIso {X Y : C} (f : X ⟶ Y) (hX : P X) (hY : P Y) :
   constructor
   · intro hf
     obtain ⟨g, hg⟩ := (hf _ hX).2 (𝟙 X)
-    exact ⟨g, hg, (hf _ hY).1 (by simp only [reassoc_of% hg, comp_id])⟩
+    exact ⟨g, hg, (hf _ hY).1 (by simp [reassoc_of% hg])⟩
   · apply isLocal_of_isIso
 
 instance : P.isLocal.RespectsIso where
@@ -214,14 +212,13 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : G ⊣ F) [F.Full] [F.Faithful]
 include adj
 
 lemma isLocal_adj_unit_app (X : D) : isLocal (· ∈ Set.range F.obj) (adj.unit.app X) := by
-  rintro _ ⟨Y, rfl⟩
+  rintro - ⟨Y, rfl⟩
   convert!
     ((Functor.FullyFaithful.ofFullyFaithful F).homEquiv.symm.trans
         (adj.homEquiv X Y)).bijective using 1
   dsimp [Adjunction.homEquiv]
   aesop
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isLocal_iff_isIso_map {X Y : D} (f : X ⟶ Y) :
     isLocal (· ∈ Set.range F.obj) f ↔ IsIso (G.map f) := by
   have := adj.unit.naturality f
@@ -249,14 +246,13 @@ variable {F : C ⥤ D} {G : D ⥤ C} (adj : G ⊣ F) [G.Full] [G.Faithful]
 include adj
 
 lemma isColocal_adj_counit_app (X : C) : isColocal (· ∈ Set.range G.obj) (adj.counit.app X) := by
-  rintro _ ⟨Y, rfl⟩
+  rintro - ⟨Y, rfl⟩
   convert!
     ((Functor.FullyFaithful.ofFullyFaithful G).homEquiv.symm.trans
         (adj.homEquiv Y X).symm).bijective using 1
   dsimp [Adjunction.homEquiv]
   cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isColocal_iff_isIso_map {X Y : C} (f : X ⟶ Y) :
     isColocal (· ∈ Set.range G.obj) f ↔ IsIso (F.map f) := by
   have := adj.counit.naturality f
@@ -297,29 +293,5 @@ lemma ObjectProperty.le_isColocal_isColocal (P : ObjectProperty C) :
 lemma MorphismProperty.le_isColocal_isColocal (W : MorphismProperty C) :
     W ≤ W.isColocal.isColocal := by
   rw [ObjectProperty.le_isColocal_iff]
-
-@[deprecated (since := "2025-11-20")] alias ObjectProperty.le_isLocal_W :=
-  ObjectProperty.le_isLocal_isLocal
-@[deprecated (since := "2025-11-20")] alias MorphismProperty.le_leftBousfieldW_isLocal :=
-  MorphismProperty.le_isLocal_isLocal
-
-namespace Localization.LeftBousfield
-
-open ObjectProperty
-
-@[deprecated (since := "2025-11-20")] alias W := isLocal
-@[deprecated (since := "2025-11-20")] alias W.homEquiv := isLocal.homEquiv
-@[deprecated (since := "2025-11-20")] alias W_isoClosure := isoClosure_isLocal
-@[deprecated (since := "2025-11-20")] alias W_of_isIso := isLocal_of_isIso
-@[deprecated (since := "2025-11-20")] alias W_iff_isIso := isLocal_iff_isIso
-@[deprecated (since := "2025-11-20")] alias le_W_iff := le_isLocal_iff
-@[deprecated (since := "2025-11-20")] alias galoisConnection := galoisConnection_isLocal
-@[deprecated (since := "2025-11-20")] alias W_adj_unit_app := isLocal_adj_unit_app
-@[deprecated (since := "2025-11-20")] alias W_iff_isIso_map := isLocal_iff_isIso_map
-@[deprecated (since := "2025-11-20")] alias W_eq_inverseImage_isomorphisms :=
-  isLocal_eq_inverseImage_isomorphisms
-@[deprecated (since := "2025-11-20")] alias isLocalization := isLocalization_isLocal
-
-end Localization.LeftBousfield
 
 end CategoryTheory

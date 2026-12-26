@@ -19,7 +19,6 @@ We also include some elementary results on the values of `Fintype.card` on speci
 * `Fintype.card α`: Cardinality of a fintype. Equal to `Finset.univ.card`.
 * `Finite.surjective_of_injective`: an injective function from a finite type to
   itself is also surjective.
-
 -/
 
 @[expose] public section
@@ -30,7 +29,7 @@ open Function
 
 universe u v
 
-variable {α β γ : Type*}
+variable {α β : Type*}
 
 open Finset
 
@@ -90,7 +89,7 @@ end Fintype
 
 namespace Set
 
-variable {s t : Set α}
+variable {s : Set α}
 
 -- We use an arbitrary `[Fintype s]` instance here,
 -- not necessarily coming from a `[Fintype α]`.
@@ -213,20 +212,20 @@ theorem Fintype.card_subtype_true [Fintype α] {h : Fintype {_a : α // True}} :
 
 /-- Given that `α ⊕ β` is a fintype, `α` is also a fintype. This is non-computable as it uses
 that `Sum.inl` is an injection, but there's no clear inverse if `α` is empty. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def Fintype.sumLeft {α β} [Fintype (α ⊕ β)] : Fintype α :=
   Fintype.ofInjective (Sum.inl : α → α ⊕ β) Sum.inl_injective
 
 /-- Given that `α ⊕ β` is a fintype, `β` is also a fintype. This is non-computable as it uses
 that `Sum.inr` is an injection, but there's no clear inverse if `β` is empty. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def Fintype.sumRight {α β} [Fintype (α ⊕ β)] : Fintype β :=
   Fintype.ofInjective (Sum.inr : β → α ⊕ β) Sum.inr_injective
 
 theorem Finite.exists_univ_list (α) [Finite α] : ∃ l : List α, l.Nodup ∧ ∀ x : α, x ∈ l := by
   cases nonempty_fintype α
-  obtain ⟨l, e⟩ := Quotient.exists_rep (@univ α _).1
-  have := And.intro (@univ α _).2 (@mem_univ_val α _)
+  obtain ⟨l, e⟩ := Quotient.exists_rep (@univ α _).val
+  have := And.intro (@univ α _).nodup (@mem_univ_val α _)
   exact ⟨_, by rwa [← e] at this⟩
 
 theorem List.Nodup.length_le_card {α : Type*} [Fintype α] {l : List α} (h : l.Nodup) :
@@ -245,7 +244,7 @@ theorem not_injective_of_card_lt (f : α → β) (h : card β < card α) :
   Nat.not_le_of_lt h ∘ card_le_of_injective f
 
 theorem card_le_of_embedding (f : α ↪ β) : card α ≤ card β :=
-  card_le_of_injective f f.2
+  card_le_of_injective f f.inj'
 
 theorem card_lt_of_injective_of_notMem (f : α → β) (h : Function.Injective f) {b : β}
     (w : b ∉ Set.range f) : card α < card β :=
@@ -255,6 +254,13 @@ theorem card_lt_of_injective_of_notMem (f : α → β) (h : Function.Injective f
       Finset.card_lt_univ_of_notMem (x := b) <| by
         rwa [← mem_coe, coe_map, coe_univ, Set.image_univ]
 
+/-- Given an injective map `f : α → β` such that `β` has cardinality one more
+than `α`, there exists a unique element of `β` not in the image of `f`. -/
+theorem existsUnique_notMem_image_of_injective_of_card_eq_add_one [DecidableEq β]
+    (f : α → β) (hf : f.Injective) (h : card β = card α + 1) : ∃! x, x ∉ univ.image f := by
+    simpa using existsUnique_notMem_image_of_injOn_of_card_eq_add_one
+      (s := .univ) (t := .univ) (Set.injOn_of_injective hf) (by simp) (by simpa)
+
 theorem card_lt_of_injective_not_surjective (f : α → β) (h : Function.Injective f)
     (h' : ¬Function.Surjective f) : card α < card β :=
   let ⟨_y, hy⟩ := not_forall.1 h'
@@ -263,6 +269,7 @@ theorem card_lt_of_injective_not_surjective (f : α → β) (h : Function.Inject
 theorem card_le_of_surjective (f : α → β) (h : Function.Surjective f) : card β ≤ card α :=
   card_le_of_injective _ (Function.injective_surjInv h)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem card_range_le {α β : Type*} (f : α → β) [Fintype α] [Fintype (Set.range f)] :
     Fintype.card (Set.range f) ≤ Fintype.card α :=
   Fintype.card_le_of_surjective (fun a => ⟨f a, by simp⟩) fun ⟨_, a, ha⟩ => ⟨a, by simpa using ha⟩
@@ -352,12 +359,6 @@ alias ⟨_root_.Function.Injective.surjective_of_finite,
     _root_.Function.Surjective.injective_of_finite⟩ :=
   injective_iff_surjective_of_equiv
 
-@[deprecated (since := "2025-11-28")]
-alias _root_.Function.Injective.surjective_of_fintype := Injective.surjective_of_finite
-
-@[deprecated (since := "2025-11-28")]
-alias _root_.Function.Surjective.injective_of_fintype := Surjective.injective_of_finite
-
 end Finite
 
 @[simp]
@@ -401,9 +402,10 @@ theorem Fintype.card_subtype_compl [Fintype α] (p : α → Prop) [Fintype { x /
     Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x } := by
   classical
     rw [Fintype.card_of_subtype (Set.toFinset { x | p x }ᶜ), Set.toFinset_compl,
-      Finset.card_compl, Fintype.card_of_subtype] <;>
-    · intro
-      simp only [Set.mem_toFinset, Set.mem_compl_iff, Set.mem_setOf]
+      Finset.card_compl, Fintype.card_of_subtype]
+    all_goals
+      intro
+      simp only [Set.mem_toFinset, Set.mem_compl_iff, Set.mem_ofPred]
 
 theorem Fintype.card_subtype_mono (p q : α → Prop) (h : p ≤ q) [Fintype { x // p x }]
     [Fintype { x // q x }] : Fintype.card { x // p x } ≤ Fintype.card { x // q x } :=
@@ -437,8 +439,7 @@ theorem wellFounded_of_trans_of_irrefl (r : α → α → Prop) [IsTrans α r] [
   cases nonempty_fintype α
   have (x y) (hxy : r x y) : #{z | r z x} < #{z | r z y} :=
     Finset.card_lt_card <| by
-      simp_rw [Finset.lt_iff_ssubset.symm, lt_iff_le_not_ge, Finset.le_iff_subset,
-        Finset.subset_iff, mem_filter_univ]
+      simp_rw [lt_iff_le_not_ge, Finset.subset_iff, mem_filter_univ]
       exact
         ⟨fun z hzx => _root_.trans hzx hxy,
           not_forall_of_exists_not ⟨x, Classical.not_imp.2 ⟨hxy, irrefl x⟩⟩⟩
@@ -447,7 +448,7 @@ theorem wellFounded_of_trans_of_irrefl (r : α → α → Prop) [IsTrans α r] [
 -- See note [lower instance priority]
 @[to_dual]
 instance (priority := 100) to_wellFoundedLT [Preorder α] : WellFoundedLT α :=
-  ⟨wellFounded_of_trans_of_irrefl _⟩
+  wellFounded_of_trans_of_irrefl _
 
 end Finite
 
@@ -468,7 +469,8 @@ def truncOfCardPos {α} [Fintype α] (h : 0 < Fintype.card α) : Trunc α :=
 
 end Trunc
 
-/-- A custom induction principle for fintypes. The base case is a subsingleton type,
+/--
+A custom induction principle for fintypes. The base case is a subsingleton type,
 and the induction step is for non-trivial types, and one can assume the hypothesis for
 smaller types (via `Fintype.card`).
 
@@ -482,7 +484,7 @@ theorem Fintype.induction_subsingleton_or_nontrivial {P : ∀ (α) [Fintype α],
       (∀ (β) [Fintype β], Fintype.card β < Fintype.card α → P β) → P α) :
     P α := by
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card α = n := ⟨Fintype.card α, rfl⟩
-  induction n using Nat.strong_induction_on generalizing α with | _ n ih
+  induction n using Nat.strong_induction_on generalizing α with | ind n ih
   rcases subsingleton_or_nontrivial α with hsing | hnontriv
   · apply hbase
   · apply hstep

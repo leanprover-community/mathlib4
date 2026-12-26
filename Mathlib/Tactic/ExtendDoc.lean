@@ -5,14 +5,14 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.DocString
+public import Mathlib.Init
 
 /-!
 # `extend_doc` command
 
 In a file where declaration `decl` is defined, writing
-```lean
+```code lean
 extend_doc decl
   before "I will be added as a prefix to the docs of `decl`"
   after "I will be added as a suffix to the docs of `decl`"

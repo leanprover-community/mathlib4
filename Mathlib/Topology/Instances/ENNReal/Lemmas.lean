@@ -5,14 +5,13 @@ Authors: Johannes Hölzl
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Data.ENNReal.BigOperators
-public import Mathlib.Topology.Order.LiminfLimsup
-public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Basic.ENNReal.Action
+public import Mathlib.Basic.ENNReal.BigOperators
 public import Mathlib.Topology.Instances.NNReal.Lemmas
-public import Mathlib.Topology.MetricSpace.Pseudo.Real
 public import Mathlib.Topology.MetricSpace.ProperSpace.Real
+public import Mathlib.Topology.MetricSpace.Pseudo.Real
 public import Mathlib.Topology.Metrizable.Uniformity
+public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Topology on extended non-negative reals
@@ -25,7 +24,7 @@ noncomputable section
 open Filter Function Metric Set Topology
 open scoped Finset ENNReal NNReal
 
-variable {α : Type*} {β : Type*} {γ : Type*}
+variable {α : Type*} {X : Type*} {γ : Type*}
 
 namespace ENNReal
 
@@ -63,8 +62,8 @@ theorem tendsto_nhds_coe_iff {α : Type*} {l : Filter α} {x : ℝ≥0} {f : ℝ
     Tendsto f (𝓝 ↑x) l ↔ Tendsto (f ∘ (↑) : ℝ≥0 → α) (𝓝 x) l := by
   rw [nhds_coe, tendsto_map'_iff]
 
-theorem continuousAt_coe_iff {α : Type*} [TopologicalSpace α] {x : ℝ≥0} {f : ℝ≥0∞ → α} :
-    ContinuousAt f ↑x ↔ ContinuousAt (f ∘ (↑) : ℝ≥0 → α) x :=
+theorem continuousAt_coe_iff {X : Type*} [TopologicalSpace X] {x : ℝ≥0} {f : ℝ≥0∞ → X} :
+    ContinuousAt f ↑x ↔ ContinuousAt (f ∘ (↑) : ℝ≥0 → X) x :=
   tendsto_nhds_coe_iff
 
 theorem continuous_ofReal : Continuous ENNReal.ofReal :=
@@ -112,7 +111,7 @@ lemma continuousAt_toReal (hx : x ≠ ∞) : ContinuousAt ENNReal.toReal x :=
 /-- The set of finite `ℝ≥0∞` numbers is homeomorphic to `ℝ≥0`. -/
 def neTopHomeomorphNNReal : { a | a ≠ ∞ } ≃ₜ ℝ≥0 where
   toEquiv := neTopEquivNNReal
-  continuous_toFun := continuousOn_iff_continuous_restrict.1 continuousOn_toNNReal
+  continuous_toFun := continuousOn_iff_continuous_domRestrict.1 continuousOn_toNNReal
   continuous_invFun := continuous_coe.subtype_mk _
 
 /-- The set of finite `ℝ≥0∞` numbers is homeomorphic to `ℝ≥0`. -/
@@ -146,7 +145,7 @@ theorem tendsto_nhds_top {m : α → ℝ≥0∞} {f : Filter α} (h : ∀ n : �
 
 theorem tendsto_nat_nhds_top : Tendsto (fun n : ℕ => ↑n) atTop (𝓝 ∞) :=
   tendsto_nhds_top fun n =>
-    mem_atTop_sets.2 ⟨n + 1, fun _m hm => mem_setOf.2 <| Nat.cast_lt.2 <| Nat.lt_of_succ_le hm⟩
+    mem_atTop_sets.2 ⟨n + 1, fun _m hm => mem_ofPred.2 <| Nat.cast_lt.2 <| Nat.lt_of_succ_le hm⟩
 
 @[simp, norm_cast]
 theorem tendsto_coe_nhds_top {f : α → ℝ≥0} {l : Filter α} :
@@ -253,11 +252,11 @@ theorem tendsto_const_sub_nhds_zero_iff {l : Filter α} {f : α → ℝ≥0∞} 
     rw [tsub_le_iff_right] at hN_left ⊢
     rwa [add_comm]
 
-protected theorem tendsto_atTop [Nonempty β] [SemilatticeSup β] {f : β → ℝ≥0∞} {a : ℝ≥0∞}
+protected theorem tendsto_atTop [Nonempty X] [SemilatticeSup X] {f : X → ℝ≥0∞} {a : ℝ≥0∞}
     (ha : a ≠ ∞) : Tendsto f atTop (𝓝 a) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, f n ∈ Icc (a - ε) (a + ε) :=
   .trans (atTop_basis.tendsto_iff (hasBasis_nhds_of_ne_top ha)) (by simp only [true_and]; rfl)
 
-protected theorem tendsto_atTop_zero [Nonempty β] [SemilatticeSup β] {f : β → ℝ≥0∞} :
+protected theorem tendsto_atTop_zero [Nonempty X] [SemilatticeSup X] {f : X → ℝ≥0∞} :
     Tendsto f atTop (𝓝 0) ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, f n ≤ ε :=
   .trans (atTop_basis.tendsto_iff nhds_zero_basis_Iic) (by simp only [true_and]; rfl)
 
@@ -278,13 +277,13 @@ theorem tendsto_atTop_zero_iff_lt_of_antitone {β : Type*} [Nonempty β] [Semila
   constructor <;> intro h ε hε
   · obtain ⟨n, hn⟩ := h (min 1 (ε / 2))
       (lt_min_iff.mpr ⟨zero_lt_one, (ENNReal.div_pos_iff.mpr ⟨hε.ne', by finiteness⟩)⟩)
-    · refine ⟨n, hn.trans_lt ?_⟩
-      by_cases hε_top : ε = ∞
-      · simp [hε_top]
-      refine (min_le_right _ _).trans_lt ?_
-      rw [ENNReal.div_lt_iff (Or.inr hε.ne') (Or.inr hε_top)]
-      conv_lhs => rw [← mul_one ε]
-      gcongr; simp
+    refine ⟨n, hn.trans_lt ?_⟩
+    by_cases hε_top : ε = ∞
+    · simp [hε_top]
+    refine (min_le_right _ _).trans_lt ?_
+    rw [ENNReal.div_lt_iff (Or.inr hε.ne') (Or.inr hε_top)]
+    conv_lhs => rw [← mul_one ε]
+    gcongr; simp
   · obtain ⟨n, hn⟩ := h ε hε
     exact ⟨n, hn.le⟩
 
@@ -376,9 +375,6 @@ theorem tendsto_finsetProd_of_ne_top {ι : Type*} {f : ι → α → ℝ≥0∞}
         h' _ (Finset.mem_insert_of_mem hi)
     · exact Or.inr (h' _ (Finset.mem_insert_self _ _))
 
-@[deprecated (since := "2026-04-08")]
-alias tendsto_finset_prod_of_ne_top := tendsto_finsetProd_of_ne_top
-
 protected theorem continuousAt_const_mul {a b : ℝ≥0∞} (h : a ≠ ∞ ∨ b ≠ 0) :
     ContinuousAt (a * ·) b :=
   Tendsto.const_mul tendsto_id h.symm
@@ -390,6 +386,9 @@ protected theorem continuousAt_mul_const {a b : ℝ≥0∞} (h : a ≠ ∞ ∨ b
 @[fun_prop]
 protected theorem continuous_const_mul {a : ℝ≥0∞} (ha : a ≠ ∞) : Continuous (a * ·) :=
   continuous_iff_continuousAt.2 fun _ => ENNReal.continuousAt_const_mul (Or.inl ha)
+
+instance : ContinuousConstSMul ℝ≥0 ℝ≥0∞ where
+  continuous_const_smul t := ENNReal.continuous_const_mul (by simp)
 
 @[fun_prop]
 protected theorem continuous_mul_const {a : ℝ≥0∞} (ha : a ≠ ∞) : Continuous fun x => x * a :=
@@ -418,13 +417,13 @@ theorem continuousOn_sub :
     ContinuousOn (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) { p : ℝ≥0∞ × ℝ≥0∞ | p ≠ ⟨∞, ∞⟩ } := by
   rw [ContinuousOn]
   rintro ⟨x, y⟩ hp
-  simp only [Ne, Set.mem_setOf_eq, Prod.mk_inj] at hp
+  simp only [Ne, Set.mem_ofPred_eq, Prod.mk_inj] at hp
   exact tendsto_nhdsWithin_of_tendsto_nhds (tendsto_sub (not_and_or.mp hp))
 
 theorem continuous_sub_left {a : ℝ≥0∞} (a_ne_top : a ≠ ∞) : Continuous (a - ·) := by
   change Continuous (Function.uncurry Sub.sub ∘ (a, ·))
   refine continuousOn_sub.comp_continuous (.prodMk_right a) fun x => ?_
-  simp only [a_ne_top, Ne, mem_setOf_eq, Prod.mk_inj, false_and, not_false_iff]
+  simp only [a_ne_top, Ne, mem_ofPred_eq, Prod.mk_inj, false_and, not_false_iff]
 
 theorem continuous_nnreal_sub {a : ℝ≥0} : Continuous fun x : ℝ≥0∞ => (a : ℝ≥0∞) - x :=
   continuous_sub_left coe_ne_top
@@ -432,7 +431,7 @@ theorem continuous_nnreal_sub {a : ℝ≥0} : Continuous fun x : ℝ≥0∞ => (
 theorem continuousOn_sub_left (a : ℝ≥0∞) : ContinuousOn (a - ·) { x : ℝ≥0∞ | x ≠ ∞ } := by
   rw [show (fun x => a - x) = (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) ∘ fun x => ⟨a, x⟩ by rfl]
   apply continuousOn_sub.comp (by fun_prop)
-  rintro _ h (_ | _)
+  rintro - h (- | -)
   exact h none_eq_top
 
 theorem continuous_sub_right (a : ℝ≥0∞) : Continuous fun x : ℝ≥0∞ => x - a := by
@@ -441,7 +440,7 @@ theorem continuous_sub_right (a : ℝ≥0∞) : Continuous fun x : ℝ≥0∞ =>
   · rw [show (fun x => x - a) = (fun p : ℝ≥0∞ × ℝ≥0∞ => p.fst - p.snd) ∘ fun x => ⟨x, a⟩ by rfl]
     apply continuousOn_sub.comp_continuous (by fun_prop)
     intro x
-    simp only [a_infty, Ne, mem_setOf_eq, Prod.mk_inj, and_false, not_false_iff]
+    simp only [a_infty, Ne, mem_ofPred_eq, Prod.mk_inj, and_false, not_false_iff]
 
 protected theorem Tendsto.pow {f : Filter α} {m : α → ℝ≥0∞} {a : ℝ≥0∞} {n : ℕ}
     (hm : Tendsto m f (𝓝 a)) : Tendsto (fun x => m x ^ n) f (𝓝 (a ^ n)) :=
@@ -464,9 +463,7 @@ theorem inv_liminf {ι : Sort _} {x : ι → ℝ≥0∞} {l : Filter ι} :
 @[fun_prop]
 protected theorem continuous_zpow : ∀ n : ℤ, Continuous (· ^ n : ℝ≥0∞ → ℝ≥0∞)
   | (n : ℕ) => mod_cast ENNReal.continuous_pow n
-  | .negSucc n => by simpa using (ENNReal.continuous_pow _).inv
-
-@[deprecated (since := "2026-01-15")] protected alias tendsto_inv_iff := tendsto_inv_iff
+  | .negSucc n => by simpa using (ENNReal.continuous_pow _).fun_inv
 
 protected theorem Tendsto.div {f : Filter α} {ma : α → ℝ≥0∞} {mb : α → ℝ≥0∞} {a b : ℝ≥0∞}
     (hma : Tendsto ma f (𝓝 a)) (ha : a ≠ 0 ∨ b ≠ 0) (hmb : Tendsto mb f (𝓝 b))
@@ -555,27 +552,28 @@ end ENNReal
 
 section
 
-variable [EMetricSpace β]
+variable [EMetricSpace X]
 
 open ENNReal Filter
 
 /-- In an emetric ball, the distance between points is everywhere finite -/
-theorem edist_ne_top_of_mem_ball {a : β} {r : ℝ≥0∞} (x y : eball a r) : edist x.1 y.1 ≠ ∞ :=
+theorem edist_ne_top_of_mem_ball {a : X} {r : ℝ≥0∞} (x y : eball a r) : edist x.val y.val ≠ ∞ :=
   ne_of_lt <|
     calc
-      edist x y ≤ edist a x + edist a y := edist_triangle_left x.1 y.1 a
-      _ < r + r := by rw [edist_comm a x, edist_comm a y]; exact ENNReal.add_lt_add x.2 y.2
+      edist x y ≤ edist a x + edist a y := edist_triangle_left x.val y.val a
+      _ < r + r := by
+        rw [edist_comm a x, edist_comm a y]; exact ENNReal.add_lt_add x.property y.property
       _ ≤ ∞ := le_top
 
 /-- Each ball in an extended metric space gives us a metric space, as the edist
 is everywhere finite. -/
-@[implicit_reducible]
-def metricSpaceEMetricBall (a : β) (r : ℝ≥0∞) : MetricSpace (eball a r) :=
+@[instance_reducible]
+def metricSpaceEMetricBall (a : X) (r : ℝ≥0∞) : MetricSpace (eball a r) :=
   EMetricSpace.toMetricSpace edist_ne_top_of_mem_ball
 
-theorem nhds_eq_nhds_emetric_ball (a x : β) (r : ℝ≥0∞) (h : x ∈ eball a r) :
-    𝓝 x = map ((↑) : eball a r → β) (𝓝 ⟨x, h⟩) :=
-  (map_nhds_subtype_coe_eq_nhds _ <| isOpen_eball.mem_nhds h).symm
+theorem nhds_eq_nhds_emetric_ball (a x : X) (r : ℝ≥0∞) (h : x ∈ eball a r) :
+    𝓝 x = map ((↑) : eball a r → X) (𝓝 ⟨x, h⟩) :=
+  (map_nhds_subtypeVal_eq_nhds _ <| isOpen_eball.mem_nhds h).symm
 
 end
 
@@ -585,15 +583,15 @@ variable [PseudoEMetricSpace α]
 
 open EMetric
 
-theorem tendsto_iff_edist_tendsto_0 {l : Filter β} {f : β → α} {y : α} :
+theorem tendsto_iff_edist_tendsto_0 {l : Filter X} {f : X → α} {y : α} :
     Tendsto f l (𝓝 y) ↔ Tendsto (fun x => edist (f x) y) l (𝓝 0) := by
   simp only [Metric.nhds_basis_eball.tendsto_right_iff, Metric.mem_eball,
-    @tendsto_order ℝ≥0∞ β _ _, forall_prop_of_false ENNReal.not_lt_zero, forall_const, true_and]
+    @tendsto_order ℝ≥0∞ X _ _, forall_prop_of_false ENNReal.not_lt_zero, forall_const, true_and]
 
 /-- Yet another metric characterization of Cauchy sequences on integers. This one is often the
 most efficient. -/
-theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty β] [SemilatticeSup β] {s : β → α} :
-    CauchySeq s ↔ ∃ b : β → ℝ≥0∞, (∀ n m N : β, N ≤ n → N ≤ m → edist (s n) (s m) ≤ b N) ∧
+theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty X] [SemilatticeSup X] {s : X → α} :
+    CauchySeq s ↔ ∃ b : X → ℝ≥0∞, (∀ n m N : X, N ≤ n → N ≤ m → edist (s n) (s m) ≤ b N) ∧
       Tendsto b atTop (𝓝 0) := EMetric.cauchySeq_iff.trans <| by
   constructor
   · intro hs
@@ -605,7 +603,7 @@ theorem EMetric.cauchySeq_iff_le_tendsto_0 [Nonempty β] [SemilatticeSup β] {s 
     · refine ENNReal.tendsto_nhds_zero.2 fun ε ε0 => ?_
       rcases hs ε ε0 with ⟨N, hN⟩
       refine (eventually_ge_atTop N).mono fun n hn => Metric.ediam_le ?_
-      rintro _ ⟨k, hk, rfl⟩ _ ⟨l, hl, rfl⟩
+      rintro - ⟨k, hk, rfl⟩ - ⟨l, hl, rfl⟩
       exact (hN _ (hn.trans hk) _ (hn.trans hl)).le
   · rintro ⟨b, ⟨b_bound, b_lim⟩⟩ ε εpos
     have : ∀ᶠ n in atTop, b n < ε := b_lim.eventually (gt_mem_nhds εpos)
@@ -634,19 +632,16 @@ theorem continuous_edist : Continuous fun p : α × α => edist p.1 p.2 := by
     _ = edist x' y' + 2 * edist (x, y) (x', y') := by rw [← mul_two, mul_comm]
 
 @[continuity, fun_prop]
-theorem Continuous.edist [TopologicalSpace β] {f g : β → α} (hf : Continuous f)
+theorem Continuous.edist [TopologicalSpace X] {f g : X → α} (hf : Continuous f)
     (hg : Continuous g) : Continuous fun b => edist (f b) (g b) :=
   continuous_edist.comp (hf.prodMk hg :)
 
-theorem Filter.Tendsto.edist {f g : β → α} {x : Filter β} {a b : α} (hf : Tendsto f x (𝓝 a))
+theorem Filter.Tendsto.edist {f g : X → α} {x : Filter X} {a b : α} (hf : Tendsto f x (𝓝 a))
     (hg : Tendsto g x (𝓝 b)) : Tendsto (fun x => edist (f x) (g x)) x (𝓝 (edist a b)) :=
   (continuous_edist.tendsto (a, b)).comp (hf.prodMk_nhds hg)
 
 theorem Metric.isClosed_closedEBall {a : α} {r : ℝ≥0∞} : IsClosed (closedEBall a r) :=
   isClosed_le (by fun_prop) continuous_const
-
-@[deprecated (since := "2026-01-24")]
-alias EMetric.isClosed_closedBall := Metric.isClosed_closedEBall
 
 @[simp]
 theorem Metric.ediam_closure (s : Set α) : ediam (closure s) = ediam s := by
@@ -655,30 +650,36 @@ theorem Metric.ediam_closure (s : Set α) : ediam (closure s) = ediam s := by
     map_mem_closure₂ continuous_edist hx hy fun x hx y hy => edist_le_ediam_of_mem hx hy
   rwa [closure_Iic] at this
 
-@[deprecated (since := "2026-01-04")] alias EMetric.diam_closure := Metric.ediam_closure
-
 @[simp]
-theorem Metric.diam_closure {α : Type*} [PseudoMetricSpace α] (s : Set α) :
+theorem Metric.diam_closure {X : Type*} [PseudoMetricSpace X] (s : Set X) :
     Metric.diam (closure s) = diam s := by simp only [Metric.diam, Metric.ediam_closure]
 
-theorem isClosed_setOf_lipschitzOnWith {α β} [PseudoEMetricSpace α] [PseudoEMetricSpace β] (K : ℝ≥0)
-    (s : Set α) : IsClosed { f : α → β | LipschitzOnWith K f s } := by
-  simp only [LipschitzOnWith, setOf_forall]
+theorem isClosed_setOfPred_lipschitzOnWith {α X} [PseudoEMetricSpace α] [PseudoEMetricSpace X]
+    (K : ℝ≥0)
+    (s : Set α) : IsClosed { f : α → X | LipschitzOnWith K f s } := by
+  simp only [LipschitzOnWith, ofPred_forall]
   refine isClosed_biInter fun x _ => isClosed_biInter fun y _ => isClosed_le ?_ ?_
   exacts [.edist (continuous_apply x) (continuous_apply y), continuous_const]
 
-theorem isClosed_setOf_lipschitzWith {α β} [PseudoEMetricSpace α] [PseudoEMetricSpace β] (K : ℝ≥0) :
-    IsClosed { f : α → β | LipschitzWith K f } := by
-  simp only [← lipschitzOnWith_univ, isClosed_setOf_lipschitzOnWith]
+@[deprecated (since := "2026-07-09")]
+alias isClosed_setOf_lipschitzOnWith := isClosed_setOfPred_lipschitzOnWith
 
-protected lemma LipschitzOnWith.closure [PseudoEMetricSpace β] {f : α → β} {s : Set α} {K : ℝ≥0}
+theorem isClosed_setOfPred_lipschitzWith {α X} [PseudoEMetricSpace α] [PseudoEMetricSpace X]
+    (K : ℝ≥0) :
+    IsClosed { f : α → X | LipschitzWith K f } := by
+  simp only [← lipschitzOnWith_univ, isClosed_setOfPred_lipschitzOnWith]
+
+@[deprecated (since := "2026-07-09")]
+alias isClosed_setOf_lipschitzWith := isClosed_setOfPred_lipschitzWith
+
+protected lemma LipschitzOnWith.closure [PseudoEMetricSpace X] {f : α → X} {s : Set α} {K : ℝ≥0}
     (hcont : ContinuousOn f (closure s)) (hf : LipschitzOnWith K f s) :
     LipschitzOnWith K f (closure s) := by
   have := ENNReal.continuous_const_mul (ENNReal.coe_ne_top (r := K))
   refine fun x hx ↦ le_on_closure (fun y hy ↦ le_on_closure (fun x hx ↦ hf hx hy) ?_ ?_ hx) ?_ ?_
   all_goals fun_prop
 
-lemma lipschitzOnWith_closure_iff [PseudoEMetricSpace β] {f : α → β} {s : Set α} {K : ℝ≥0}
+lemma lipschitzOnWith_closure_iff [PseudoEMetricSpace X] {f : α → X} {s : Set α} {K : ℝ≥0}
     (hcont : ContinuousOn f (closure s)) :
     LipschitzOnWith K f (closure s) ↔ LipschitzOnWith K f s :=
   ⟨fun hf ↦ hf.mono subset_closure, LipschitzOnWith.closure hcont⟩
@@ -916,19 +917,19 @@ end LimsupLiminf
 
 end ENNReal -- namespace
 
-lemma Dense.lipschitzWith_extend {α β : Type*}
-    [PseudoEMetricSpace α] [EMetricSpace β] [CompleteSpace β]
-    {s : Set α} (hs : Dense s) {f : s → β} {K : ℝ≥0} (hf : LipschitzWith K f) :
+lemma Dense.lipschitzWith_extend {X Y : Type*}
+    [PseudoEMetricSpace X] [EMetricSpace Y] [CompleteSpace Y]
+    {s : Set X} (hs : Dense s) {f : s → Y} {K : ℝ≥0} (hf : LipschitzWith K f) :
     LipschitzWith K (hs.extend f) := by
-  have : IsClosed {p : α × α | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
+  have : IsClosed {p : X × X | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
     have : Continuous (hs.extend f) := (hs.uniformContinuous_extend hf.uniformContinuous).continuous
     apply isClosed_le (by fun_prop)
     exact (ENNReal.continuous_const_mul (by simp)).comp (by fun_prop)
-  have : Dense {p : α × α | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
+  have : Dense {p : X × X | edist (hs.extend f p.1) (hs.extend f p.2) ≤ K * edist p.1 p.2} := by
     apply (hs.prod hs).mono
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     have Ax : hs.extend f x = f ⟨x, hx⟩ := hs.extend_eq hf.continuous ⟨x, hx⟩
     have Ay : hs.extend f y = f ⟨y, hy⟩ := hs.extend_eq hf.continuous ⟨y, hy⟩
-    simp only [Set.mem_setOf_eq, Ax, Ay]
+    simp only [Set.mem_ofPred_eq, Ax, Ay]
     exact hf ⟨x, hx⟩ ⟨y, hy⟩
-  simpa only [Dense, IsClosed.closure_eq, Set.mem_setOf_eq, Prod.forall] using! this
+  simpa only [Dense, IsClosed.closure_eq, Set.mem_ofPred_eq, Prod.forall] using! this

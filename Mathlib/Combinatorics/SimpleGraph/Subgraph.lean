@@ -6,7 +6,6 @@ Authors: Hunter Monroe, Kyle Miller, Alena Gusakov
 module
 
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-public import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Subgraphs of a simple graph
@@ -18,21 +17,15 @@ sub-relation of the adjacency relation of the simple graph.
 ## Main definitions
 
 * `Subgraph G` is the type of subgraphs of a `G : SimpleGraph V`.
-
 * `Subgraph.neighborSet`, `Subgraph.incidenceSet`, and `Subgraph.degree` are like their
   `SimpleGraph` counterparts, but they refer to vertices from `G` to avoid subtype coercions.
-
 * `Subgraph.coe` is the coercion from a `G' : Subgraph G` to a `SimpleGraph G'.verts`.
   (In Lean 3 this could not be a `Coe` instance since the destination type depends on `G'`.)
-
 * `Subgraph.IsSpanning` for whether a subgraph is a spanning subgraph and
   `Subgraph.IsInduced` for whether a subgraph is an induced subgraph.
-
 * Instances for `DistribLattice G.Subgraph` and `BoundedOrder (Subgraph G)`.
-
 * `SimpleGraph.toSubgraph`: If a `SimpleGraph` is a subgraph of another, then you can turn it
   into a member of the larger graph's `SimpleGraph.Subgraph` type.
-
 * Graph homomorphisms from a subgraph to a graph (`Subgraph.map_top`) and between subgraphs
   (`Subgraph.map`).
 
@@ -44,21 +37,21 @@ sub-relation of the adjacency relation of the simple graph.
 ## TODO
 
 * Images of graph homomorphisms as subgraphs.
-
 -/
 
 @[expose] public section
-
 
 universe u v
 
 namespace SimpleGraph
 
-/-- A subgraph of a `SimpleGraph` is a subset of vertices along with a restriction of the adjacency
+/--
+A subgraph of a `SimpleGraph` is a subset of vertices along with a restriction of the adjacency
 relation that is symmetric and is supported by the vertex subset.  They also form a bounded lattice.
 
 Thinking of `V → V → Prop` as `Set (V × V)`, a set of darts (i.e., half-edges), then
-`Subgraph.adj_sub` is that the darts of a subgraph are a subset of the darts of `G`. -/
+`Subgraph.adj_sub` is that the darts of a subgraph are a subset of the darts of `G`.
+-/
 @[ext]
 structure Subgraph {V : Type u} (G : SimpleGraph V) where
   /-- Vertices of the subgraph -/
@@ -70,6 +63,8 @@ structure Subgraph {V : Type u} (G : SimpleGraph V) where
   symm : Std.Symm Adj := by aesop_graph
 
 initialize_simps_projections SimpleGraph.Subgraph (Adj → adj)
+
+attribute [instance] Subgraph.symm
 
 variable {ι : Sort*} {V : Type u} {W : Type v}
 
@@ -96,9 +91,9 @@ def subgraphOfAdj (G : SimpleGraph V) {v w : V} (hvw : G.Adj v w) : G.Subgraph w
 
 namespace Subgraph
 
-variable {G : SimpleGraph V} {G₁ G₂ : G.Subgraph} {a b : V}
+variable {G : SimpleGraph V} {G' G₁ G₂ : G.Subgraph} {a b : V}
 
-protected theorem loopless (G' : Subgraph G) : Std.Irrefl G'.Adj where
+protected instance loopless (G' : Subgraph G) : Std.Irrefl G'.Adj where
   irrefl _ hadj := G.irrefl <| G'.adj_sub hadj
 
 theorem adj_comm (G' : Subgraph G) (v w : V) : G'.Adj v w ↔ G'.Adj w v :=
@@ -111,6 +106,7 @@ theorem adj_symm (G' : Subgraph G) {u v : V} (h : G'.Adj u v) : G'.Adj v u :=
 protected theorem Adj.symm {G' : Subgraph G} {u v : V} (h : G'.Adj u v) : G'.Adj v u :=
   G'.adj_symm h
 
+@[grind →]
 protected theorem Adj.adj_sub {H : G.Subgraph} {u v : V} (h : H.Adj u v) : G.Adj u v :=
   H.adj_sub h
 
@@ -151,7 +147,7 @@ protected theorem Adj.coe {H : G.Subgraph} {u v : V} (h : H.Adj u v) :
 instance (G : SimpleGraph V) (H : Subgraph G) [DecidableRel H.Adj] : DecidableRel H.coe.Adj :=
   fun a b ↦ ‹DecidableRel H.Adj› _ _
 
-/-- A subgraph is called a *spanning subgraph* if it contains all the vertices of `G`. -/
+/-- A subgraph is called a _spanning subgraph_ if it contains all the vertices of `G`. -/
 def IsSpanning (G' : Subgraph G) : Prop :=
   ∀ v : V, v ∈ G'.verts
 
@@ -169,17 +165,19 @@ protected def spanningCoe (G' : Subgraph G) : SimpleGraph V where
   symm := G'.symm
   loopless.irrefl _ hadj := G.irrefl hadj.adj_sub
 
+attribute [grind =] Subgraph.spanningCoe_adj
+
 @[simp]
 lemma spanningCoe_coe (G' : G.Subgraph) : G'.coe.spanningCoe = G'.spanningCoe := by
   ext
   simp only [map_adj, Function.Embedding.subtype_apply, Subtype.exists]
-  grind [spanningCoe_adj, coe_adj, edge_vert, adj_symm]
+  grind [coe_adj, edge_vert, adj_symm]
 
 theorem Adj.of_spanningCoe {G' : Subgraph G} {u v : G'.verts} (h : G'.spanningCoe.Adj u v) :
     G.Adj u v :=
   G'.adj_sub h
 
-lemma spanningCoe_le (G' : G.Subgraph) : G'.spanningCoe ≤ G := fun _ _ ↦ G'.3
+lemma spanningCoe_le (G' : G.Subgraph) : G'.spanningCoe ≤ G := fun _ _ ↦ G'.adj_sub
 
 theorem spanningCoe_inj : G₁.spanningCoe = G₂.spanningCoe ↔ G₁.Adj = G₂.Adj := by
   simp [Subgraph.spanningCoe]
@@ -208,14 +206,14 @@ def spanningCoeEquivCoeOfSpanning (G' : Subgraph G) (h : G'.IsSpanning) :
   invFun v := v
   map_rel_iff' := Iff.rfl
 
-/-- A subgraph is called an *induced subgraph* if vertices of `G'` are adjacent if
+/-- A subgraph is called an _induced subgraph_ if vertices of `G'` are adjacent if
 they are adjacent in `G`. -/
 def IsInduced (G' : Subgraph G) : Prop :=
   ∀ ⦃v⦄, v ∈ G'.verts → ∀ ⦃w⦄, w ∈ G'.verts → G.Adj v w → G'.Adj v w
 
 @[simp] protected lemma IsInduced.adj {G' : G.Subgraph} (hG' : G'.IsInduced) {a b : G'.verts} :
     G'.Adj a b ↔ G.Adj a b :=
-  ⟨coe_adj_sub _ _ _, hG' a.2 b.2⟩
+  ⟨coe_adj_sub _ _ _, hG' a.property b.property⟩
 
 /-- `H.support` is the set of vertices that form edges in the subgraph `H`. -/
 def support (H : Subgraph G) : Set V := SetRel.dom {(v, w) | H.Adj v w}
@@ -240,14 +238,31 @@ theorem mem_neighborSet (G' : Subgraph G) (v w : V) : w ∈ G'.neighborSet v ↔
 /-- A subgraph as a graph has equivalent neighbor sets. -/
 def coeNeighborSetEquiv {G' : Subgraph G} (v : G'.verts) :
     G'.coe.neighborSet v ≃ G'.neighborSet v where
-  toFun w := ⟨w, w.2⟩
-  invFun w := ⟨⟨w, G'.edge_vert (G'.adj_symm w.2)⟩, w.2⟩
+  toFun w := ⟨w, w.property⟩
+  invFun w := ⟨⟨w, G'.edge_vert (G'.adj_symm w.property)⟩, w.property⟩
+
+theorem image_neighborSet_coe (v : G'.verts) : (↑) '' G'.coe.neighborSet v = G'.neighborSet v := by
+  ext
+  simpa using Adj.snd_mem
+
+@[simp]
+theorem neighborSet_coe (v : G'.verts) : G'.coe.neighborSet v = (↑) ⁻¹' G'.neighborSet v := by
+  simp [← image_neighborSet_coe]
+
+variable (G') in
+@[simp]
+theorem neighborSet_spanningCoe (v : V) : G'.spanningCoe.neighborSet v = G'.neighborSet v := by
+  congr!
 
 /-- The edge set of `G'` consists of a subset of edges of `G`. -/
 def edgeSet (G' : Subgraph G) : Set (Sym2 V) := Sym2.fromRel G'.symm
 
 theorem edgeSet_subset (G' : Subgraph G) : G'.edgeSet ⊆ G.edgeSet :=
   Sym2.ind (fun _ _ ↦ G'.adj_sub)
+
+variable (G') in
+theorem disjoint_edgeSet_diagSet : Disjoint G'.edgeSet Sym2.diagSet :=
+  G.disjoint_edgeSet_diagSet.mono_left G'.edgeSet_subset
 
 @[simp]
 protected lemma mem_edgeSet {G' : Subgraph G} {v w : V} : s(v, w) ∈ G'.edgeSet ↔ G'.Adj v w := .rfl
@@ -258,13 +273,18 @@ protected lemma mem_edgeSet {G' : Subgraph G} {v w : V} : s(v, w) ∈ G'.edgeSet
 lemma image_coe_edgeSet_coe (G' : G.Subgraph) : Sym2.map (↑) '' G'.coe.edgeSet = G'.edgeSet := by
   rw [edgeSet_coe, Set.image_preimage_eq_iff]
   rintro e he
-  induction e using Sym2.ind with | h a b =>
+  induction e using Sym2.ind with | mk a b =>
   rw [Subgraph.mem_edgeSet] at he
   exact ⟨s(⟨a, edge_vert _ he⟩, ⟨b, edge_vert _ he.symm⟩), Sym2.map_mk ..⟩
 
 @[simp]
 lemma edgeSet_spanningCoe (G' : G.Subgraph) : G'.spanningCoe.edgeSet = G'.edgeSet := by
   rfl
+
+variable (G') in
+@[simp]
+theorem fromEdgeSet_edgeSet : fromEdgeSet G'.edgeSet = G'.spanningCoe := by
+  simp [← edgeSet_inj, disjoint_edgeSet_diagSet]
 
 theorem mem_verts_of_mem_edge {G' : Subgraph G} {e : Sym2 V} {v : V} (he : e ∈ G'.edgeSet)
     (hv : v ∈ e) : v ∈ G'.verts := by
@@ -288,7 +308,7 @@ abbrev vert (G' : Subgraph G) (v : V) (h : v ∈ G'.verts) : G'.verts := ⟨v, h
 
 /--
 Create an equal copy of a subgraph (see `copy_eq`) with possibly different definitional equalities.
-See Note [range copy pattern].
+See {library_note}`range copy pattern`.
 -/
 def copy (G' : Subgraph G) (V'' : Set V) (hV : V'' = G'.verts)
     (adj' : V → V → Prop) (hadj : adj' = G'.Adj) : Subgraph G where
@@ -392,7 +412,7 @@ theorem eq_bot_iff_verts_eq_empty (G' : G.Subgraph) : G' = ⊥ ↔ G'.verts = �
     funext₂ fun _ _ ↦ propext ⟨fun h' ↦ (h ▸ h'.fst_mem :), False.elim⟩⟩
 
 theorem ne_bot_iff_nonempty_verts (G' : G.Subgraph) : G' ≠ ⊥ ↔ G'.verts.Nonempty :=
-  G'.eq_bot_iff_verts_eq_empty.not.trans <| Set.nonempty_iff_ne_empty.symm
+  G'.eq_bot_iff_verts_eq_empty.not.trans Set.ne_empty_iff_nonempty
 
 @[simp]
 theorem sSup_adj {s : Set G.Subgraph} : (sSup s).Adj a b ↔ ∃ G ∈ s, Adj G a b :=
@@ -466,11 +486,8 @@ instance : BoundedOrder (Subgraph G) where
   le_top x := ⟨Set.subset_univ _, fun _ _ => x.adj_sub⟩
   bot_le _ := ⟨Set.empty_subset _, fun _ _ => False.elim⟩
 
-/-- Note that subgraphs do not form a Boolean algebra, because of `verts`. -/
-@[implicit_reducible]
-def completelyDistribLatticeMinimalAxioms : CompletelyDistribLattice.MinimalAxioms G.Subgraph where
-  le_top G' := ⟨Set.subset_univ _, fun _ _ => G'.adj_sub⟩
-  bot_le _ := ⟨Set.empty_subset _, fun _ _ => False.elim⟩
+set_option linter.unusedVariables false in
+instance : CompleteLattice (Subgraph G) where
   isLUB_sSup _ :=
     ⟨fun G' hG' ↦ ⟨Set.subset_biUnion_of_mem hG', fun _ _ hab => ⟨G', hG', hab⟩⟩,
       fun G' hG' ↦
@@ -479,12 +496,13 @@ def completelyDistribLatticeMinimalAxioms : CompletelyDistribLattice.MinimalAxio
     ⟨fun G' hG' ↦ ⟨Set.iInter₂_subset G' hG', fun _ _ hab => hab.1 hG'⟩,
       fun G' hG' ↦
         ⟨Set.subset_iInter₂ fun _ hH => (hG' hH).1, fun _ _ hab =>
-          ⟨fun _ hH => (hG' hH).2 hab, G'.adj_sub hab⟩⟩⟩
-  iInf_iSup_eq f := Subgraph.ext (by simpa using! iInf_iSup_eq)
-    (by ext; simp [Classical.skolem])
+         ⟨fun _ hH => (hG' hH).2 hab, G'.adj_sub hab⟩⟩⟩
 
+/-- Note that subgraphs do not form a Boolean algebra, because of `verts`. -/
 instance : CompletelyDistribLattice G.Subgraph :=
-  fast_instance% .ofMinimalAxioms completelyDistribLatticeMinimalAxioms
+  fast_instance% .ofMinimalAxioms {
+    iInf_iSup_eq f := Subgraph.ext (by simpa using! iInf_iSup_eq)
+      (by ext; simp [Classical.skolem]) }
 
 @[gcongr] lemma verts_mono {H H' : G.Subgraph} (h : H ≤ H') : H.verts ⊆ H'.verts := h.1
 lemma verts_monotone : Monotone (verts : G.Subgraph → Set V) := fun _ _ h ↦ h.1
@@ -615,7 +633,7 @@ theorem _root_.Disjoint.edgeSet {H₁ H₂ : Subgraph G} (h : Disjoint H₁ H₂
 lemma disjoint_verts_iff_disjoint {H H' : Subgraph G} :
     Disjoint H.verts H'.verts ↔ Disjoint H H' := by
   constructor
-  · rintro hdisj M' ⟨hsub₀, _⟩ ⟨hsub₁, _⟩
+  · rintro hdisj M' ⟨hsub₀, -⟩ ⟨hsub₁, -⟩
     rw [le_bot_iff]
     ext
     · grind [verts_bot]
@@ -623,7 +641,7 @@ lemma disjoint_verts_iff_disjoint {H H' : Subgraph G} :
   · intro hdisj S h₀ h₁ v hvS
     let M' : Subgraph G := { verts := {v}, Adj := ⊥, adj_sub := by simp, edge_vert := by simp }
     have hle {M : Subgraph G} (h : v ∈ M.verts) : M' ≤ M := by constructor <;> simp [h, M']
-    exact hdisj (hle <| h₀ hvS) (hle <| h₁ hvS) |>.left <| Set.mem_singleton v
+    exact hdisj (hle <| h₀ hvS) (hle <| h₁ hvS) |>.left <| Set.mem_singleton_self v
 
 section map
 variable {G' : SimpleGraph W} {f : G →g G'}
@@ -654,7 +672,7 @@ lemma map_comp {U : Type*} {G'' : SimpleGraph U} (H : G.Subgraph) (f : G →g G'
     simp only [map_verts, Set.mem_image, forall_exists_index, and_imp]
     rintro v hv rfl
     exact ⟨_, hH.1 hv, rfl⟩
-  · rintro _ _ ⟨u, v, ha, rfl, rfl⟩
+  · rintro - - ⟨u, v, ha, rfl, rfl⟩
     exact ⟨_, _, hH.2 ha, rfl, rfl⟩
 
 lemma map_monotone : Monotone (Subgraph.map f) := fun _ _ ↦ map_mono
@@ -663,10 +681,19 @@ theorem map_sup (f : G →g G') (H₁ H₂ : G.Subgraph) : (H₁ ⊔ H₂).map f
   ext <;> simp [Set.image_union, map_adj, sup_adj, Relation.Map, or_and_right, exists_or]
 
 @[simp] lemma map_iso_top {H : SimpleGraph W} (e : G ≃g H) : Subgraph.map e.toHom ⊤ = ⊤ := by
-  ext <;> simp [Relation.Map, e.apply_eq_iff_eq_symm_apply, ← e.map_rel_iff]
+  ext <;> simp [Relation.Map, ← e.eq_symm_apply, ← e.map_rel_iff]
 
 @[simp] lemma edgeSet_map (f : G →g G') (H : G.Subgraph) :
     (H.map f).edgeSet = Sym2.map f '' H.edgeSet := Sym2.fromRel_relationMap ..
+
+protected lemma IsInduced.map {H : G.Subgraph} (hH : H.IsInduced) (e : G ↪g G') :
+    (H.map e.toHom).IsInduced := by
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hAdj
+  exact ⟨a, b, hH ha hb (e.map_adj_iff.mp hAdj), rfl, rfl⟩
+
+@[simp] protected lemma isInduced_map_iso (e : G ≃g G') {H : G.Subgraph} :
+    (H.map e.toHom).IsInduced ↔ H.IsInduced :=
+  ⟨fun h ↦ by simpa [← map_comp] using h.map e.symm.toEmbedding, fun h ↦ h.map e.toEmbedding⟩
 
 end map
 
@@ -711,7 +738,8 @@ instance [DecidableEq V] [Fintype V] [DecidableRel G.Adj] : Fintype G.Subgraph :
   refine .ofBijective
     (α := {H : Finset V × (V → V → Bool) //
       (∀ a b, H.2 a b → G.Adj a b) ∧ (∀ a b, H.2 a b → a ∈ H.1) ∧ ∀ a b, H.2 a b = H.2 b a})
-    (fun H ↦ ⟨H.1.1, fun a b ↦ H.1.2 a b, @H.2.1, @H.2.2.1, by simp [symm_def, H.2.2.2]⟩)
+    (fun H ↦ ⟨H.val.1, fun a b ↦ H.val.2 a b, @H.property.1, @H.property.2.1,
+      by simp [symm_def, H.property.2.2]⟩)
     ⟨?_, fun H ↦ ?_⟩
   · rintro ⟨⟨_, _⟩, -⟩ ⟨⟨_, _⟩, -⟩
     simp [funext_iff]
@@ -769,10 +797,12 @@ instance finiteAt {G' : Subgraph G} (v : G'.verts) [DecidableRel G'.Adj]
     [Fintype (G.neighborSet v)] : Fintype (G'.neighborSet v) :=
   Set.fintypeSubset (G.neighborSet v) (G'.neighborSet_subset v)
 
-/-- If a subgraph is locally finite at a vertex, then so are subgraphs of that subgraph.
+/--
+If a subgraph is locally finite at a vertex, then so are subgraphs of that subgraph.
 
-This is not an instance because `G''` cannot be inferred. -/
-@[implicit_reducible]
+This is not an instance because `G''` cannot be inferred.
+-/
+@[instance_reducible]
 def finiteAtOfSubgraph {G' G'' : Subgraph G} [DecidableRel G'.Adj] (h : G' ≤ G'') (v : G'.verts)
     [Fintype (G''.neighborSet v)] : Fintype (G'.neighborSet v) :=
   Set.fintypeSubset (G''.neighborSet v) (neighborSet_subset_of_subgraph h v)
@@ -823,8 +853,7 @@ theorem coe_degree (G' : Subgraph G) (v : G'.verts) [Fintype (G'.coe.neighborSet
 @[simp]
 theorem degree_spanningCoe {G' : G.Subgraph} (v : V) [Fintype (G'.neighborSet v)]
     [Fintype (G'.spanningCoe.neighborSet v)] : G'.spanningCoe.degree v = G'.degree v := by
-  rw [← card_neighborSet_eq_degree, Subgraph.degree]
-  congr!
+  simp [← card_neighborSet_eq_degree, degree]
 
 theorem degree_pos_iff_exists_adj {G' : Subgraph G} {v : V} [Fintype (G'.neighborSet v)] :
     0 < G'.degree v ↔ ∃ w, G'.Adj v w := by
@@ -841,7 +870,7 @@ theorem degree_eq_zero_of_subsingleton (G' : Subgraph G) (v : V) [Fintype (G'.ne
 theorem degree_eq_one_iff_existsUnique_adj {G' : Subgraph G} {v : V} [Fintype (G'.neighborSet v)] :
     G'.degree v = 1 ↔ ∃! w : V, G'.Adj v w := by
   rw [← finset_card_neighborSet_eq_degree, Finset.card_eq_one, Finset.singleton_iff_unique_mem]
-  simp only [Set.mem_toFinset, mem_neighborSet]
+  simp
 
 theorem nontrivial_verts_of_degree_ne_zero {G' : Subgraph G} {v : V} [Fintype (G'.neighborSet v)]
     (h : G'.degree v ≠ 0) : Nontrivial G'.verts := by
@@ -864,6 +893,23 @@ lemma adj_iff_of_neighborSet_equiv {v : V} {H : Subgraph G}
 
 end Subgraph
 
+/-- The canonical embedding of an induced subgraph into the ambient graph.
+Unlike `Subgraph.hom`, this is an embedding rather than a homomorphism, since induced subgraphs
+reflect adjacency. -/
+def Embedding.ofIsInduced {G : SimpleGraph V} (G' : G.Subgraph) (hG' : G'.IsInduced) :
+    G'.coe ↪g G where
+  toEmbedding := .subtype _
+  map_rel_iff' := hG'.adj.symm
+
+@[simp] lemma Embedding.toHom_ofIsInduced {G : SimpleGraph V} (G' : G.Subgraph)
+    (hG' : G'.IsInduced) : (Embedding.ofIsInduced G' hG').toHom = G'.hom := rfl
+
+@[simp] lemma Embedding.coe_ofIsInduced {G : SimpleGraph V} (G' : G.Subgraph)
+    (hG' : G'.IsInduced) : ⇑(Embedding.ofIsInduced G' hG') = (↑) := rfl
+
+@[simp] lemma Embedding.toEmbedding_ofIsInduced {G : SimpleGraph V} (G' : G.Subgraph)
+    (hG' : G'.IsInduced) : (Embedding.ofIsInduced G' hG').toEmbedding = .subtype _ := rfl
+
 theorem card_neighborSet_toSubgraph (G H : SimpleGraph V) (h : H ≤ G)
     (v : V) [Fintype ↑((toSubgraph H h).neighborSet v)] [Fintype ↑(H.neighborSet v)] :
     Fintype.card ↑((toSubgraph H h).neighborSet v) = H.degree v := by
@@ -875,12 +921,11 @@ theorem card_neighborSet_toSubgraph (G H : SimpleGraph V) (h : H ≤ G)
 lemma degree_toSubgraph (G H : SimpleGraph V) (h : H ≤ G) {v : V}
     [Fintype ↑((toSubgraph H h).neighborSet v)] [Fintype ↑(H.neighborSet v)] :
     (toSubgraph H h).degree v = H.degree v := by
-  simp [Subgraph.degree, card_neighborSet_toSubgraph]
+  simp [Subgraph.degree, card_neighborSet_toSubgraph, -Set.fintypeCard_eq_ncard]
 
 section MkProperties
 
 /-! ### Properties of `singletonSubgraph` and `subgraphOfAdj` -/
-
 
 variable {G : SimpleGraph V} {G' : SimpleGraph W}
 
@@ -890,7 +935,7 @@ instance (v : V) : Unique (G.singletonSubgraph v).verts :=
 @[simp]
 theorem singletonSubgraph_le_iff (v : V) (H : G.Subgraph) :
     G.singletonSubgraph v ≤ H ↔ v ∈ H.verts := by
-  refine ⟨fun h ↦ h.1 (Set.mem_singleton v), ?_⟩
+  refine ⟨fun h ↦ h.1 (Set.mem_singleton_self v), ?_⟩
   intro h
   constructor
   · rwa [singletonSubgraph_verts, Set.singleton_subset_iff]
@@ -958,8 +1003,7 @@ theorem subgraphOfAdj_symm {v w : V} (hvw : G.Adj v w) :
 @[simp]
 theorem map_subgraphOfAdj (f : G →g G') {v w : V} (hvw : G.Adj v w) :
     Subgraph.map f (G.subgraphOfAdj hvw) = G'.subgraphOfAdj (f.map_adj hvw) := by
-  ext <;> grind [Subgraph.map_verts, subgraphOfAdj_verts, Relation.Map, Subgraph.map_adj,
-    subgraphOfAdj_adj]
+  ext <;> grind [Subgraph.map_verts, subgraphOfAdj_verts, Subgraph.map_adj, subgraphOfAdj_adj]
 
 theorem neighborSet_subgraphOfAdj_subset {u v w : V} (hvw : G.Adj v w) :
     (G.subgraphOfAdj hvw).neighborSet u ⊆ {v, w} :=
@@ -1015,7 +1059,6 @@ variable {G : SimpleGraph V}
 
 /-! ### Subgraphs of subgraphs -/
 
-
 /-- Given a subgraph of a subgraph of `G`, construct a subgraph of `G`. -/
 protected abbrev coeSubgraph {G' : G.Subgraph} : G'.coe.Subgraph → G.Subgraph :=
   Subgraph.map G'.hom
@@ -1066,7 +1109,6 @@ lemma coeSubgraph_restrict_eq {H : G.Subgraph} (H' : G.Subgraph) :
 
 /-! ### Edge deletion -/
 
-
 /-- Given a subgraph `G'` and a set of vertex pairs, remove all of the corresponding edges
 from its edge set, if present.
 
@@ -1105,6 +1147,7 @@ theorem deleteEdges_spanningCoe_eq :
   ext
   simp
 
+set_option backward.isDefEq.respectTransparency false in
 theorem deleteEdges_coe_eq (s : Set (Sym2 G'.verts)) :
     G'.coe.deleteEdges s = (G'.deleteEdges (Sym2.map (↑) '' s)).coe := by
   ext ⟨v, hv⟩ ⟨w, hw⟩
@@ -1121,6 +1164,7 @@ theorem deleteEdges_coe_eq (s : Set (Sym2 G'.verts)) :
   · intro h' hs
     exact h' _ hs rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem coe_deleteEdges_eq (s : Set (Sym2 V)) :
     (G'.deleteEdges s).coe = G'.coe.deleteEdges (Sym2.map (↑) ⁻¹' s) := by
   ext ⟨v, hv⟩ ⟨w, hw⟩
@@ -1145,6 +1189,7 @@ theorem deleteEdges_inter_edgeSet_right_eq :
     G'.deleteEdges (s ∩ G'.edgeSet) = G'.deleteEdges s := by
   ext <;> simp +contextual [imp_false]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem coe_deleteEdges_le : (G'.deleteEdges s).coe ≤ (G'.coe : SimpleGraph G'.verts) := by
   intro v w
   simp +contextual
@@ -1156,7 +1201,6 @@ theorem spanningCoe_deleteEdges_le (G' : G.Subgraph) (s : Set (Sym2 V)) :
 end DeleteEdges
 
 /-! ### Induced subgraphs -/
-
 
 /- Given a subgraph, we can change its vertex set while removing any invalid edges, which
 gives induced subgraphs. See also `SimpleGraph.induce` for the `SimpleGraph` version, which,
@@ -1172,6 +1216,7 @@ def induce (G' : G.Subgraph) (s : Set V) : G.Subgraph where
   edge_vert h := h.1
   symm.symm _ _ h := ⟨h.2.1, h.1, h.2.2.symm⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem _root_.SimpleGraph.induce_eq_coe_induce_top (s : Set V) :
     G.induce s = ((⊤ : G.Subgraph).induce s).coe := by
   ext
@@ -1240,11 +1285,69 @@ lemma le_induce_union : G'.induce s ⊔ G'.induce s' ≤ G'.induce (s ∪ s') :=
   · simp only [sup_adj, induce_adj, Set.mem_union]
     rintro v w (h | h) <;> simp [h]
 
-lemma le_induce_union_left : G'.induce s ≤ G'.induce (s ∪ s') := by
-  exact (sup_le_iff.mp le_induce_union).1
+lemma le_induce_union_left : G'.induce s ≤ G'.induce (s ∪ s') :=
+  (sup_le_iff.mp le_induce_union).1
 
-lemma le_induce_union_right : G'.induce s' ≤ G'.induce (s ∪ s') := by
-  exact (sup_le_iff.mp le_induce_union).2
+lemma le_induce_union_right : G'.induce s' ≤ G'.induce (s ∪ s') :=
+  (sup_le_iff.mp le_induce_union).2
+
+variable (G') in
+theorem le_induce_iUnion (s : ι → Set V) : ⨆ i, G'.induce (s i) ≤ G'.induce (⋃ i, s i) :=
+  iSup_le fun i ↦ induce_mono_right <| le_iSup s i
+
+variable (G') in
+@[simp]
+theorem induce_inter : G'.induce (s ∩ s') = G'.induce s ⊓ G'.induce s' := by
+  ext u v
+  · simp
+  · grind [induce_adj, inf_adj]
+
+variable (G') in
+@[simp]
+theorem induce_iInter [Nonempty ι] (s : ι → Set V) :
+    G'.induce (⋂ i, s i) = ⨅ i, G'.induce (s i) := by
+  ext u v
+  · simp
+  · rw [iInf_adj]
+    refine ⟨fun h ↦ ?_, fun ⟨h, _⟩ ↦ ?_⟩
+    · grind [induce_adj, Set.mem_iInter, adj_sub]
+    · grind [induce_adj, Set.mem_iInter, h <| Classical.arbitrary ι]
+
+variable (G' G'' s) in
+@[simp]
+theorem induce_sup : (G' ⊔ G'').induce s = G'.induce s ⊔ G''.induce s := by
+  ext
+  · simp
+  · grind [induce_adj, sup_adj]
+
+variable (s) in
+@[simp]
+theorem induce_iSup [Nonempty ι] (G' : ι → G.Subgraph) :
+    (⨆ i, G' i).induce s = ⨆ i, (G' i).induce s := by
+  ext <;> simp
+
+variable (G' G'' s) in
+@[simp]
+theorem induce_inf : (G' ⊓ G'').induce s = G'.induce s ⊓ G''.induce s := by
+  ext
+  · simp
+  · grind [induce_adj, inf_adj]
+
+variable (s) in
+@[simp]
+theorem induce_iInf [Nonempty ι] (G' : ι → G.Subgraph) :
+    (⨅ i, G' i).induce s = ⨅ i, (G' i).induce s := by
+  ext u v
+  · simp
+  · rw [iInf_adj]
+    refine ⟨fun h ↦ ?_, fun ⟨h, _⟩ ↦ ?_⟩
+    · grind [induce_adj, iInf_adj]
+    · grind [induce_adj, iInf_adj, h <| Classical.arbitrary ι]
+
+theorem induce_eq_inf_of_subset_verts (hs : s ⊆ G'.verts) : G'.induce s = G' ⊓ induce ⊤ s := by
+  ext u v
+  · simpa using @hs u
+  · grind [induce_adj, inf_adj, top_adj, adj_sub]
 
 theorem singletonSubgraph_eq_induce {v : V} :
     G.singletonSubgraph v = (⊤ : G.Subgraph).induce {v} := by
@@ -1309,6 +1412,7 @@ theorem deleteVerts_mono {G' G'' : G.Subgraph} (h : G' ≤ G'') :
     G'.deleteVerts s ≤ G''.deleteVerts s :=
   induce_mono h (Set.sdiff_subset_sdiff_left h.1)
 
+set_option backward.isDefEq.respectTransparency false in
 @[mono]
 lemma deleteVerts_mono' {G' : SimpleGraph V} (u : Set V) (h : G ≤ G') :
     ((⊤ : Subgraph G).deleteVerts u).coe ≤ ((⊤ : Subgraph G').deleteVerts u).coe := by
@@ -1334,7 +1438,7 @@ instance instDecidableRel_deleteVerts_adj (u : Set V) [r : DecidableRel G.Adj] :
     if h : G.Adj x y
     then
       .isTrue <| SimpleGraph.Subgraph.Adj.coe <| Subgraph.deleteVerts_adj.mpr
-        ⟨by trivial, x.2.2, by trivial, y.2.2, h⟩
+        ⟨by trivial, x.property.2, by trivial, y.property.2, h⟩
     else
       .isFalse <| fun hadj ↦ h <| Subgraph.coe_adj_sub _ _ _ hadj
 
@@ -1342,7 +1446,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Equivalence between a subgraph with deleted vertices and its corresponding simple graph. -/
 def coeDeleteVertsIso (s : Set V) :
     (G'.deleteVerts s).coe ≃g G'.coe.induce {v : G'.verts | ↑v ∉ s} where
-  toFun := fun ⟨v, hv⟩ ↦ ⟨⟨v, Set.mem_of_mem_inter_left hv⟩, by aesop⟩
+  toFun := fun ⟨v, hv⟩ ↦ ⟨⟨v, Set.mem_of_mem_sdiff hv⟩, by aesop⟩
   invFun := fun ⟨v, hv⟩ ↦ ⟨v, by simp_all⟩
   map_rel_iff' := by simp
 

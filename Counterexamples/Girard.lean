@@ -3,8 +3,10 @@ Copyright (c) 2021 Mario Carneiro. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Mario Carneiro
 -/
-import Mathlib.Logic.Basic
-import Mathlib.Data.Set.Defs
+module
+
+public import Mathlib.Basic.Logic.Basic
+public import Mathlib.Data.Set.Defs
 
 /-!
 # Girard's paradox
@@ -18,17 +20,18 @@ Furthermore, we don't actually want false axioms in mathlib, so rather than intr
 using `axiom` or `constant` declarations, we take them as assumptions to the `girard` theorem.
 
 Based on Watkins' LF implementation of Hurkens' simplification of Girard's paradox:
-<http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf>.
+{url}`http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf`.
 
 ## Main statements
 
 * `girard`: there are no Girard universes.
 -/
 
+@[expose] public section
 
 namespace Counterexample
 
-/-- **Girard's paradox**: there are no universes `u` such that `Type u : Type u`.
+/-- *Girard's paradox*: there are no universes `u` such that `Type u : Type u`.
 Since we can't actually change the type of Lean's `Π` operator, we assume the existence of
 `pi`, `lam`, `app` and the `beta` rule equivalent to the `Π` and `app` constructors of type theory.
 -/

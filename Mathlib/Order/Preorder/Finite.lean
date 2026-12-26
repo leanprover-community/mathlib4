@@ -8,11 +8,16 @@ module
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Order.Minimal
 
+import Mathlib.Order.Hom.Set
+
 /-!
 # Finite preorders and finite sets in a preorder
 
 This file shows that non-empty finite sets in a preorder have minimal/maximal elements, and
 contrapositively that non-empty sets without minimal or maximal elements are infinite.
+
+It also provides uniqueness results for order embeddings and order homomorphisms on finite linear
+orders.
 -/
 
 public section
@@ -73,7 +78,7 @@ is finite rather than `s` itself. -/
 `s` is finite rather than `s` itself.-/]
 lemma Finite.exists_maximalFor' (f : ι → α) (s : Set ι) (h : (f '' s).Finite) (hs : s.Nonempty) :
     ∃ i, MaximalFor (· ∈ s) f i := by
-  obtain ⟨_, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
+  obtain ⟨-, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
   exact ⟨a, ha, fun a' ha' hf ↦ hmax (mem_image_of_mem f ha') hf⟩
 
 end IsTrans
@@ -90,7 +95,7 @@ variable [Nonempty α]
 lemma infinite_of_forall_exists_gt (h : ∀ a, ∃ b ∈ s, a < b) : s.Infinite := by
   inhabit α
   let f (n : ℕ) : α := Nat.recOn n (h default).choose fun _ a ↦ (h a).choose
-  have hf : ∀ n, f n ∈ s := by rintro (_ | _) <;> exact (h _).choose_spec.1
+  have hf : ∀ n, f n ∈ s := by rintro (- | -) <;> exact (h _).choose_spec.1
   exact infinite_of_injective_forall_mem
     (strictMono_nat_of_lt_succ fun n => (h _).choose_spec.2).injective hf
 
@@ -145,3 +150,45 @@ lemma Finite.exists_le_maximal (h : p a) : ∃ b, a ≤ b ∧ Maximal p b :=
   {x | p x}.toFinite.exists_le_maximal h
 
 end Preorder
+
+lemma OrderEmbedding.range_eq_iff
+    {α β : Type*} [LinearOrder α] [PartialOrder β] [Finite α]
+    {f g : α ↪o β} :
+    Set.range f = Set.range g ↔ f = g := by
+  refine ⟨fun h ↦ ?_, by rintro rfl; rfl⟩
+  let ef := (f.strictMono.strictMonoOn .univ).orderIso
+  let eg := (g.strictMono.strictMonoOn .univ).orderIso
+  let i : f '' .univ ≃o g '' .univ :=
+    { __ := Set.equivOfEq (by simpa using! h)
+      map_rel_iff' := by rfl }
+  have : (ef.trans i).trans eg.symm = .refl _ :=
+    Subsingleton.elim _ _
+  ext x
+  simpa only [OrderIso.trans_apply, OrderIso.apply_symm_apply, OrderIso.refl_apply, Subtype.ext_iff]
+    using! congr(eg ($this ⟨x, Set.mem_univ x⟩))
+
+lemma OrderHom.range_eq_iff {α β : Type*} [LinearOrder α] [PartialOrder β]
+    [Finite α] {f g : α →o β}
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    Set.range f = Set.range g ↔ f = g := by
+  refine ⟨fun h ↦ ?_, by rintro rfl; rfl⟩
+  ext : 2
+  congrm $((OrderEmbedding.range_eq_iff
+   (f := .ofStrictMono f (f.monotone.strictMono_of_injective hf))
+   (g := .ofStrictMono g (g.monotone.strictMono_of_injective hg))).1 (by simpa)) _
+
+lemma OrderHom.eq_id_of_injective {α : Type*} [LinearOrder α] [Finite α] (f : α →o α)
+    (hf : Function.Injective f) :
+    f = .id :=
+  (range_eq_iff hf Function.injective_id).1 (by
+    simpa [Set.range_eq_univ] using Finite.surjective_of_injective hf)
+
+/-- A strictly monotone self-map of a finite linear order is the identity. -/
+theorem StrictMono.eq_id {α : Type*} [LinearOrder α] [Finite α] {f : α → α}
+    (hf : StrictMono f) : f = id :=
+  le_antisymm hf.le_id hf.id_le
+
+/-- A strictly monotone self-map of a finite linear order fixes every point. -/
+theorem StrictMono.apply_eq {α : Type*} [LinearOrder α] [Finite α] {f : α → α}
+    {x : α} (hf : StrictMono f) : f x = x :=
+  congr($hf.eq_id x)

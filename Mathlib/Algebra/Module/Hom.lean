@@ -5,11 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Group.Hom.Instances
 public import Mathlib.Algebra.GroupWithZero.Action.End
-public import Mathlib.Algebra.GroupWithZero.Action.Hom
 public import Mathlib.Algebra.Module.End
-public import Mathlib.Algebra.Ring.Opposite
 public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 /-!
@@ -37,7 +34,7 @@ instance instModule [Semiring R] [AddMonoid A] [AddCommMonoid B] [Module R B] :
 
 end ZeroHom
 
-/-! ### Instances for `AddMonoidHom` -/
+/-! ## Instances for `AddMonoidHom` -/
 
 namespace AddMonoidHom
 
@@ -51,7 +48,7 @@ instance instDomMulActModule
     {S M M₂ : Type*} [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂] [Module S M] :
     Module Sᵈᵐᵃ (M →+ M₂) where
   add_smul s s' f := AddMonoidHom.ext fun m ↦ by
-    simp_rw [AddMonoidHom.add_apply, DomMulAct.smul_addMonoidHom_apply, ← map_add, ← add_smul]; rfl
+    simp_rw [add_apply, DomMulAct.smul_addMonoidHom_apply, ← map_add, ← add_smul]; rfl
   zero_smul _ := AddMonoidHom.ext fun _ ↦ by
     rw [DomMulAct.smul_addMonoidHom_apply]
     -- TODO there should be a simp lemma for `DomMulAct.mk.symm 0`
@@ -60,7 +57,7 @@ instance instDomMulActModule
 end AddMonoidHom
 
 /-!
-### Instances for `AddMonoid.End`
+## Instances for `AddMonoid.End`
 
 These are direct copies of the instances above.
 -/
@@ -108,16 +105,9 @@ instance applyModule [AddCommMonoid A] : Module (AddMonoid.End A) A where
 
 end AddMonoid.End
 
-/-! ### Miscellaneous morphisms -/
+/-! ## Miscellaneous morphisms -/
 
 namespace AddMonoidHom
-
-/-- Scalar multiplication on the left as an additive monoid homomorphism.
-
-See also the linear map version of this `Module.End.smulLeft`. -/
-@[simps! -fullyApplied, deprecated DistribSMul.toAddMonoidHom (since := "2026-01-07")]
-protected def smulLeft [AddMonoid A] [DistribSMul M A] (c : M) : A →+ A :=
-  DistribSMul.toAddMonoidHom _ c
 
 /-- Scalar multiplication as a biadditive monoid homomorphism. We need `M` to be commutative
 to have addition on `M →+ M`. -/

@@ -5,10 +5,6 @@ Authors: Michael Lee
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Basic
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Algebra.MvPolynomial.Rename
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 
 /-!
@@ -32,13 +28,12 @@ terms).
 
 * `MvPolynomial.mul_esymm_eq_sum`: a recurrence relation for the `k`th elementary
   symmetric polynomial in terms of lower-degree elementary symmetric polynomials and power sums.
-
 * `MvPolynomial.psum_eq_mul_esymm_sub_sum`: a recurrence relation for the degree-`k` power sum
   in terms of lower-degree elementary symmetric polynomials and power sums.
 
 ## References
 
-See [zeilberger1984] for the combinatorial proof of Newton's identities.
+* {cite "zeilberger1984"}[D. Zeilberger, _A combinatorial proof of Newton's identities_]
 -/
 
 public section
@@ -161,11 +156,13 @@ private theorem sum_filter_pairs_eq_sum_powersetCard_mem_filter_antidiagonal_sum
   have : #p.fst ≤ k := by apply le_of_lt; simp_all
   aesop
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma filter_pairs_lt (k : ℕ) :
     (pairs σ k).filter (fun (s, _) ↦ #s < k) =
       (range k).disjiUnion (powersetCard · univ) ((pairwise_disjoint_powersetCard _).set_pairwise _)
         ×ˢ univ := by ext; aesop (add unsafe le_of_lt)
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem sum_filter_pairs_eq_sum_filter_antidiagonal_powersetCard_sum (k : ℕ)
     (f : Finset σ × σ → MvPolynomial σ R) :
     ∑ t ∈ pairs σ k with #t.1 < k, f t =
@@ -247,7 +244,7 @@ the elementary symmetric polynomials and would like to calculate the values of t
 theorem psum_eq_mul_esymm_sub_sum (k : ℕ) (h : 0 < k) :
     psum σ R k = (-1) ^ (k + 1) * k * esymm σ R k -
     ∑ a ∈ antidiagonal k with a.1 ∈ Set.Ioo 0 k, (-1) ^ a.fst * esymm σ R a.1 * psum σ R a.2 := by
-  simp only [Set.Ioo, Set.mem_setOf_eq, and_comm]
+  simp only [Set.Ioo, Set.mem_ofPred_eq, and_comm]
   have hesymm := mul_esymm_eq_sum σ R k
   rw [← (sum_filter_add_sum_filter_not {a ∈ antidiagonal k | a.fst < k}
     (fun a ↦ 0 < a.fst) (fun a ↦ (-1) ^ a.fst * esymm σ R a.fst * psum σ R a.snd))] at hesymm
@@ -263,7 +260,7 @@ theorem psum_eq_mul_esymm_sub_sum (k : ℕ) (h : 0 < k) :
     ext a
     rw [mem_filter, mem_antidiagonal, mem_singleton]
     refine ⟨?_, by rintro rfl; lia⟩
-    rintro ⟨ha, ⟨_, ha0⟩⟩
+    rintro ⟨ha, ⟨-, ha0⟩⟩
     rw [← ha, Nat.eq_zero_of_not_pos ha0, zero_add, ← Nat.eq_zero_of_not_pos ha0]
   rw [this, sum_singleton] at sub_both_sides
   simp only [_root_.pow_zero, esymm_zero, mul_one, one_mul, filter_filter] at sub_both_sides

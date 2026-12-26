@@ -17,7 +17,6 @@ public import Mathlib.Data.Multiset.Bind
 
 @[expose] public section
 
-
 namespace Multiset
 
 section Pi
@@ -44,18 +43,18 @@ variable {m a}
 
 theorem cons_same {b : δ a} {f : ∀ a ∈ m, δ a} (h : a ∈ a ::ₘ m) :
     cons m a b f a h = b :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 theorem cons_ne {a a' : α} {b : δ a} {f : ∀ a ∈ m, δ a} (h' : a' ∈ a ::ₘ m)
     (h : a' ≠ a) : Pi.cons m a b f a' h' = f a' ((mem_cons.1 h').resolve_left h) :=
-  dif_neg h
+  dite_eq_right h
 
 theorem cons_swap {a a' : α} {b : δ a} {b' : δ a'} {m : Multiset α} {f : ∀ a ∈ m, δ a}
     (h : a ≠ a') : Pi.cons (a' ::ₘ m) a b (Pi.cons m a' b' f) ≍
       Pi.cons (a ::ₘ m) a' b' (Pi.cons m a b f) := by
   apply hfunext rfl
   simp only [heq_iff_eq]
-  rintro a'' _ rfl
+  rintro a'' - rfl
   refine hfunext (by rw [Multiset.cons_swap]) fun ha₁ ha₂ _ => ?_
   rcases Decidable.ne_or_eq a'' a with (h₁ | rfl)
   on_goal 1 => rcases Decidable.eq_or_ne a'' a' with (rfl | h₂)
@@ -158,7 +157,7 @@ protected theorem Nodup.pi {s : Multiset α} {t : ∀ a, Multiset (β a)} :
 theorem mem_pi (m : Multiset α) (t : ∀ a, Multiset (β a)) (f : ∀ a ∈ m, β a) :
     f ∈ pi m t ↔ ∀ (a) (h : a ∈ m), f a h ∈ t a := by
   induction m using Multiset.induction_on with
-  | empty =>
+  | zero =>
     have : f = Pi.empty β := funext (fun _ => funext fun h => (notMem_zero _ h).elim)
     simp only [this, pi_zero, mem_singleton, true_iff]
     intro _ h; exact (notMem_zero _ h).elim

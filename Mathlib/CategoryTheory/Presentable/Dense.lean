@@ -5,10 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Filtered.Final
-public import Mathlib.CategoryTheory.Functor.KanExtension.Dense
-public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 public import Mathlib.CategoryTheory.Presentable.Finite
+public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
 /-!
 # `κ`-presentable objects form a dense subcategory
@@ -17,7 +15,6 @@ In a `κ`-accessible category `C`, the inclusion of the full subcategory
 of `κ`-presentable objects is a dense functor. This expresses canonically
 any object `X : C` as a colimit of `κ`-presentable objects, and we show
 that this is a `κ`-filtered colimit.
-
 -/
 
 public section
@@ -34,7 +31,7 @@ variable (C κ) in
 lemma isCardinalFilteredGenerator_isCardinalPresentable
     [IsCardinalAccessibleCategory C κ] :
     (isCardinalPresentable C κ).IsCardinalFilteredGenerator κ := by
-  obtain ⟨P, _, hP⟩ := HasCardinalFilteredGenerator.exists_generator C κ
+  obtain ⟨P, -, hP⟩ := HasCardinalFilteredGenerator.exists_generator C κ
   refine hP.of_le_isoClosure ?_ le_rfl
   rw [ObjectProperty.isoClosure_eq_self]
   exact hP.le_isCardinalPresentable
@@ -55,13 +52,12 @@ instance final_toCostructuredArrow
       g₁.left.hom g₂.left.hom ((CostructuredArrow.w g₁).trans (CostructuredArrow.w g₂).symm)
     exact ⟨k, a, by cat_disch⟩
 
-set_option backward.defeqAttrib.useBackward true in
 instance [IsCardinalAccessibleCategory C κ] :
     (isCardinalPresentable C κ).ι.IsDense where
   isDenseAt X := by
     obtain ⟨J, _, _, ⟨p⟩⟩ :=
       (isCardinalFilteredGenerator_isCardinalPresentable C κ).exists_colimitsOfShape X
-    exact ⟨(Functor.Final.isColimitWhiskerEquiv (F := p.toCostructuredArrow) _).1
+    exact ⟨(Functor.Final.isColimitWhiskerEquiv (F := p.toCostructuredArrow) _).toFun
       (IsColimit.ofIsoColimit p.isColimit (Cocone.ext (Iso.refl _)))⟩
 
 instance [IsCardinalAccessibleCategory C κ] (X : C) :

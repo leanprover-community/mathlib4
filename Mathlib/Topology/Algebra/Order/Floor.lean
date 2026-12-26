@@ -6,8 +6,9 @@ Authors: Anatole Dedecker
 module
 
 public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Order.Filter.AtTopBot.Floor
 public import Mathlib.Topology.Algebra.Order.Group
+
+import Mathlib.Order.Filter.AtTopBot.Floor
 
 /-!
 # Topological facts about `Int.floor`, `Int.ceil` and `Int.fract`
@@ -27,7 +28,6 @@ This file proves statements about limits and continuity of functions involving `
 -/
 
 public section
-
 
 open Filter Function Int Set Topology
 
@@ -58,10 +58,9 @@ theorem tendsto_pow_div_factorial_atTop (c : K) :
 
 end FloorSemiring
 
-variable {α β γ : Type*} [Ring α] [LinearOrder α] [FloorRing α]
+variable {α X Y : Type*} [Ring α] [LinearOrder α] [FloorRing α]
 
 section
-variable [IsStrictOrderedRing α]
 -- TODO: move to `Mathlib/Order/Filter/AtTopBot/Floor.lean`
 
 theorem tendsto_floor_atTop : Tendsto (floor : α → ℤ) atTop atTop :=
@@ -86,21 +85,48 @@ theorem continuousOn_floor (n : ℤ) :
     ContinuousOn (fun x => floor x : α → α) (Ico n (n + 1) : Set α) :=
   (continuousOn_congr <| floor_eq_on_Ico' n).mpr continuousOn_const
 
-theorem continuousOn_ceil [IsStrictOrderedRing α] (n : ℤ) :
+theorem continuousOn_ceil (n : ℤ) :
     ContinuousOn (fun x => ceil x : α → α) (Ioc (n - 1) n : Set α) :=
   (continuousOn_congr <| ceil_eq_on_Ioc' n).mpr continuousOn_const
 
 section OrderClosedTopology
 
-variable [IsStrictOrderedRing α] [OrderClosedTopology α]
+variable [OrderClosedTopology α]
 
-omit [IsStrictOrderedRing α] in
 theorem tendsto_floor_right_pure_floor (x : α) : Tendsto (floor : α → ℤ) (𝓝[≥] x) (pure ⌊x⌋) :=
   tendsto_pure.2 <| mem_of_superset (Ico_mem_nhdsGE <| lt_floor_add_one x) fun _y hy =>
     floor_eq_on_Ico _ _ ⟨(floor_le x).trans hy.1, hy.2⟩
 
 theorem tendsto_floor_right_pure (n : ℤ) : Tendsto (floor : α → ℤ) (𝓝[≥] n) (pure n) := by
   simpa only [floor_intCast] using tendsto_floor_right_pure_floor (n : α)
+
+theorem tendsto_ceil_right_pure_floor_add_one (x : α) :
+    Tendsto (ceil : α → ℤ) (𝓝[>] x) (pure (⌊x⌋ + 1)) :=
+  have : ↑(⌊x⌋ + 1) - 1 ≤ x := by rw [cast_add, cast_one, add_sub_cancel_right]; exact floor_le _
+  tendsto_pure.2 <| mem_of_superset (Ioc_mem_nhdsGT <| lt_succ_floor _) fun _y hy =>
+    ceil_eq_on_Ioc _ _ ⟨this.trans_lt hy.1, hy.2⟩
+
+theorem tendsto_ceil_right_pure_add_one (n : ℤ) :
+    Tendsto (ceil : α → ℤ) (𝓝[>] n) (pure (n + 1)) := by
+  simpa only [floor_intCast] using tendsto_ceil_right_pure_floor_add_one (n : α)
+
+theorem tendsto_floor_right (n : ℤ) : Tendsto (fun x => floor x : α → α) (𝓝[≥] n) (𝓝[≥] n) :=
+  ((tendsto_pure_pure _ _).comp (tendsto_floor_right_pure n)).mono_right <|
+    pure_le_nhdsWithin le_rfl
+
+theorem tendsto_floor_right' (n : ℤ) : Tendsto (fun x => floor x : α → α) (𝓝[≥] n) (𝓝 n) :=
+  (tendsto_floor_right n).mono_right inf_le_left
+
+theorem tendsto_ceil_right (n : ℤ) :
+    Tendsto (fun x => ceil x : α → α) (𝓝[>] n) (𝓝[≥] (n + 1)) :=
+  ((tendsto_pure_pure _ _).comp (tendsto_ceil_right_pure_add_one n)).mono_right <| by
+    rw [← @cast_one α, ← cast_add]; exact pure_le_nhdsWithin le_rfl
+
+theorem tendsto_ceil_right' (n : ℤ) :
+    Tendsto (fun x => ceil x : α → α) (𝓝[>] n) (𝓝 (n + 1)) :=
+  (tendsto_ceil_right n).mono_right inf_le_left
+
+variable [IsOrderedAddMonoid α]
 
 theorem tendsto_ceil_left_pure_ceil (x : α) : Tendsto (ceil : α → ℤ) (𝓝[≤] x) (pure ⌈x⌉) :=
   tendsto_pure.2 <| mem_of_superset
@@ -121,24 +147,6 @@ theorem tendsto_floor_left_pure_sub_one (n : ℤ) :
     Tendsto (floor : α → ℤ) (𝓝[<] n) (pure (n - 1)) := by
   simpa only [ceil_intCast] using tendsto_floor_left_pure_ceil_sub_one (n : α)
 
-omit [IsStrictOrderedRing α] in
-theorem tendsto_ceil_right_pure_floor_add_one (x : α) :
-    Tendsto (ceil : α → ℤ) (𝓝[>] x) (pure (⌊x⌋ + 1)) :=
-  have : ↑(⌊x⌋ + 1) - 1 ≤ x := by rw [cast_add, cast_one, add_sub_cancel_right]; exact floor_le _
-  tendsto_pure.2 <| mem_of_superset (Ioc_mem_nhdsGT <| lt_succ_floor _) fun _y hy =>
-    ceil_eq_on_Ioc _ _ ⟨this.trans_lt hy.1, hy.2⟩
-
-theorem tendsto_ceil_right_pure_add_one (n : ℤ) :
-    Tendsto (ceil : α → ℤ) (𝓝[>] n) (pure (n + 1)) := by
-  simpa only [floor_intCast] using tendsto_ceil_right_pure_floor_add_one (n : α)
-
-theorem tendsto_floor_right (n : ℤ) : Tendsto (fun x => floor x : α → α) (𝓝[≥] n) (𝓝[≥] n) :=
-  ((tendsto_pure_pure _ _).comp (tendsto_floor_right_pure n)).mono_right <|
-    pure_le_nhdsWithin le_rfl
-
-theorem tendsto_floor_right' (n : ℤ) : Tendsto (fun x => floor x : α → α) (𝓝[≥] n) (𝓝 n) :=
-  (tendsto_floor_right n).mono_right inf_le_left
-
 theorem tendsto_ceil_left (n : ℤ) : Tendsto (fun x => ceil x : α → α) (𝓝[≤] n) (𝓝[≤] n) :=
   ((tendsto_pure_pure _ _).comp (tendsto_ceil_left_pure n)).mono_right <|
     pure_le_nhdsWithin le_rfl
@@ -152,18 +160,9 @@ theorem tendsto_floor_left (n : ℤ) :
   ((tendsto_pure_pure _ _).comp (tendsto_floor_left_pure_sub_one n)).mono_right <| by
     rw [← @cast_one α, ← cast_sub]; exact pure_le_nhdsWithin le_rfl
 
-theorem tendsto_ceil_right (n : ℤ) :
-    Tendsto (fun x => ceil x : α → α) (𝓝[>] n) (𝓝[≥] (n + 1)) :=
-  ((tendsto_pure_pure _ _).comp (tendsto_ceil_right_pure_add_one n)).mono_right <| by
-    rw [← @cast_one α, ← cast_add]; exact pure_le_nhdsWithin le_rfl
-
 theorem tendsto_floor_left' (n : ℤ) :
     Tendsto (fun x => floor x : α → α) (𝓝[<] n) (𝓝 (n - 1)) :=
   (tendsto_floor_left n).mono_right inf_le_left
-
-theorem tendsto_ceil_right' (n : ℤ) :
-    Tendsto (fun x => ceil x : α → α) (𝓝[>] n) (𝓝 (n + 1)) :=
-  (tendsto_ceil_right n).mono_right inf_le_left
 
 end OrderClosedTopology
 
@@ -176,7 +175,11 @@ theorem continuousAt_fract [OrderClosedTopology α] [IsTopologicalAddGroup α]
   (continuousOn_fract ⌊x⌋).continuousAt <|
     Ico_mem_nhds ((floor_le _).lt_of_ne h.symm) (lt_floor_add_one _)
 
-variable [IsStrictOrderedRing α]
+theorem tendsto_fract_right' [OrderClosedTopology α] [IsTopologicalAddGroup α] (n : ℤ) :
+    Tendsto (fract : α → α) (𝓝[≥] n) (𝓝 0) :=
+  sub_self (n : α) ▸ (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).sub (tendsto_floor_right' n)
+
+variable [IsOrderedAddMonoid α]
 
 theorem tendsto_fract_left' [OrderClosedTopology α] [IsTopologicalAddGroup α] (n : ℤ) :
     Tendsto (fract : α → α) (𝓝[<] n) (𝓝 1) := by
@@ -189,10 +192,6 @@ theorem tendsto_fract_left [OrderClosedTopology α] [IsTopologicalAddGroup α] (
   tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ (tendsto_fract_left' _)
     (Eventually.of_forall fract_lt_one)
 
-theorem tendsto_fract_right' [OrderClosedTopology α] [IsTopologicalAddGroup α] (n : ℤ) :
-    Tendsto (fract : α → α) (𝓝[≥] n) (𝓝 0) :=
-  sub_self (n : α) ▸ (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).sub (tendsto_floor_right' n)
-
 theorem tendsto_fract_right [OrderClosedTopology α] [IsTopologicalAddGroup α] (n : ℤ) :
     Tendsto (fract : α → α) (𝓝[≥] n) (𝓝[≥] 0) :=
   tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ (tendsto_fract_right' _)
@@ -200,11 +199,11 @@ theorem tendsto_fract_right [OrderClosedTopology α] [IsTopologicalAddGroup α] 
 
 local notation "I" => (Icc 0 1 : Set α)
 
-variable [OrderTopology α] [TopologicalSpace β] [TopologicalSpace γ]
+variable [OrderTopology α] [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Do not use this, use `ContinuousOn.comp_fract` instead. -/
-theorem ContinuousOn.comp_fract' {f : β → α → γ} (h : ContinuousOn (uncurry f) <| univ ×ˢ I)
-    (hf : ∀ s, f s 0 = f s 1) : Continuous fun st : β × α => f st.1 (fract st.2) := by
+theorem ContinuousOn.comp_fract' {f : X → α → Y} (h : ContinuousOn (uncurry f) <| univ ×ˢ I)
+    (hf : ∀ s, f s 0 = f s 1) : Continuous fun st : X × α => f st.1 (fract st.2) := by
   change Continuous (uncurry f ∘ Prod.map id fract)
   rw [continuous_iff_continuousAt]
   rintro ⟨s, t⟩
@@ -223,13 +222,13 @@ theorem ContinuousOn.comp_fract' {f : β → α → γ} (h : ContinuousOn (uncur
     refine (h.continuousAt ?_).comp (continuousAt_id.prodMap (continuousAt_fract ht))
     exact prod_mem_nhds univ_mem (Icc_mem_nhds (fract_pos.2 ht) (fract_lt_one _))
 
-theorem ContinuousOn.comp_fract {s : β → α} {f : β → α → γ}
+theorem ContinuousOn.comp_fract {s : X → α} {f : X → α → Y}
     (h : ContinuousOn (uncurry f) <| univ ×ˢ Icc 0 1) (hs : Continuous s)
-    (hf : ∀ s, f s 0 = f s 1) : Continuous fun x : β => f x <| Int.fract (s x) :=
+    (hf : ∀ s, f s 0 = f s 1) : Continuous fun x : X => f x <| Int.fract (s x) :=
   (h.comp_fract' hf).comp (continuous_id.prodMk hs)
 
 /-- A special case of `ContinuousOn.comp_fract`. -/
-theorem ContinuousOn.comp_fract'' {f : α → β} (h : ContinuousOn f I) (hf : f 0 = f 1) :
+theorem ContinuousOn.comp_fract'' {f : α → X} (h : ContinuousOn f I) (hf : f 0 = f 1) :
     Continuous (f ∘ fract) :=
   ContinuousOn.comp_fract (h.comp continuousOn_snd fun _x hx => (mem_prod.mp hx).2) continuous_id
     fun _ => hf

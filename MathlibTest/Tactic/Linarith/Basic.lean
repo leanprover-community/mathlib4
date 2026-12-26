@@ -5,6 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Pi
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 set_option linter.unusedVariables false
 set_option autoImplicit false
@@ -546,7 +549,7 @@ example (r : ℚ) (h' : 1 = r * 2) : 1 = 0 ∨ r = 1 / 2 := by
   by_contra! h''
   linarith +splitNe
 
-/-- https://github.com/leanprover-community/mathlib4/issues/29963 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/29963` -/
 example {V : Type*} [AddCommGroup V] {x : V} (hx : x ≠ 0) {a b : ℚ} (hab : a ≠ b) (hab' : a = b) :
     False := by
   linarith +splitNe
@@ -667,7 +670,7 @@ example (x : Nat) : 0 ≤ x ^ 9890 := by
   fail_if_success linarith -- this should not stack overflow
   apply zero_le
 
-/-- https://github.com/leanprover-community/mathlib4/issues/8875 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/8875` -/
 example (a b c d e : ℚ)
     (ha : 2 * a + b + c + d + e = 4)
     (hb : a + 2 * b + c + d + e = 5)
@@ -677,7 +680,7 @@ example (a b c d e : ℚ)
     e = 3 := by
   linarith
 
-/-- https://github.com/leanprover-community/mathlib4/issues/2717 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/2717` -/
 example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
     (3 * x4 - x3 - x2 - x1 : ℚ) < 0 →
     x5 - x4 < 0 →
@@ -693,7 +696,7 @@ example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
   intros; linarith
 
 #guard_msgs in
-/-- https://github.com/leanprover-community/mathlib4/issues/8875 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/8875` -/
 example (a b c d e : ℚ)
     (ha : 2 * a + b + c + d + e = 4)
     (hb : a + 2 * b + c + d + e = 5)
@@ -704,7 +707,7 @@ example (a b c d e : ℚ)
   linarith (oracle := .fourierMotzkin)
 
 #guard_msgs in
-/-- https://github.com/leanprover-community/mathlib4/issues/2717 -/
+/-- {url}`https://github.com/leanprover-community/mathlib4/issues/2717` -/
 example {x1 x2 x3 x4 x5 x6 x7 x8 : ℚ} :
     (3 * x4 - x3 - x2 - x1 : ℚ) < 0 →
     x5 - x4 < 0 →
@@ -742,7 +745,7 @@ end findSquares
 example (x : Int) (h : x = -2) : x = no_index(-2) := by
   linarith [h]
 
-/-! ### `linarith?` suggestions -/
+/-! # `linarith?` suggestions -/
 
 /--
 info: Try this:
@@ -754,7 +757,7 @@ example (a : ℚ) (h : a < 0) : a ≤ 0 := by
 
 /--
 info: Try this:
-  [apply] linarith only [h₂, h₁]
+  [apply] linarith only [h₁, h₂]
 -/
 #guard_msgs in
 example (a b : ℚ) (h₁ : a ≤ b) (h₂ : b < a) : False := by
@@ -778,7 +781,7 @@ example (a b c d : ℚ) (h₁ : a < 0) (h₂ : b ≤ c) (h₃ : c ≤ d) : a ≤
 
 /--
 info: Try this:
-  [apply] linarith only [h₂, h₁]
+  [apply] linarith only [h₁, h₂]
 -/
 #guard_msgs in
 example (a b c d : ℚ) (h₁ : a ≤ b) (h₂ : b < a)
@@ -787,7 +790,7 @@ example (a b c d : ℚ) (h₁ : a ≤ b) (h₂ : b < a)
 
 /--
 info: Try this:
-  [apply] linarith only [h₄, h₂, h₁]
+  [apply] linarith only [h₁, h₂, h₄]
 -/
 #guard_msgs in
 example (x y : ℚ) (h₁ : x ≤ 0) (h₂ : y ≤ 0) (h₃ : x + y ≤ 0) (h₄ : x + y > 0) : False := by
@@ -795,14 +798,162 @@ example (x y : ℚ) (h₁ : x ≤ 0) (h₂ : y ≤ 0) (h₃ : x + y ≤ 0) (h₄
 
 /--
 info: Try this:
-  [apply] linarith only [h₄, h₂, h₁]
+  [apply] linarith only [h₁, h₂, h₄]
 -/
 #guard_msgs in
 example (x y : ℚ) (h₁ : x ≤ 0) (h₂ : y ≤ 0) (h₃ : x + y ≤ 0) (h₄ : x + y > 0) : False := by
   linarith? -minimize only [h₁, h₂, h₃, h₄]
 
+/--
+info: Try this:
+  [apply] linarith only [h₁, h₂, h₄]
+-/
+#guard_msgs in
+example (x y : ℚ) (h₁ : x ≤ 0) (h₂ : y ≤ 0) (h₃ : x + y ≤ 0) (h₄ : x + y > 0) : False := by
+  linarith? +minimize only [h₁, h₂, h₃, h₄]
+
+/--
+info: Try this:
+  [apply] linarith only [h₁, h₂, h₄]
+-/
+#guard_msgs in
+example (x y : ℚ) (h₁ : x ≤ 0) (h₂ : y ≤ 0) (h₃ : x + y ≤ 0) (h₄ : x + y > 0) : False := by
+  linarith? (minimize := true) only [h₁, h₂, h₃, h₄]
+
+/--
+info: Try this:
+  [apply] linarith (oracle := .fourierMotzkin) only [h]
+-/
+#guard_msgs in
+example (a : ℚ) (h : a < 0) : a ≤ 0 := by
+  linarith? (oracle := .fourierMotzkin)
+
+/--
+info: Try this:
+  [apply] linarith (oracle := .fourierMotzkin) only [h]
+-/
+#guard_msgs in
+example (a : ℚ) (h : a < 0) : a ≤ 0 := by
+  linarith? -minimize (oracle := .fourierMotzkin) only [h]
+
+/--
+info: Try this:
+  [apply] linarith! only [h]
+-/
+#guard_msgs in
+example (a : ℚ) (h : a < 0) : a ≤ 0 := by
+  linarith?!
+
+/--
+info: Try this:
+  [apply] linarith only [hu, hv]
+-/
+#guard_msgs in
+example (x y u v : ℚ) (hu : u < v) (hv : v < u) : x < y := by
+  linarith?
+
+/--
+info: Try this:
+  [apply] linarith only [h]
+-/
+#guard_msgs in
+example (a u v : ℚ) (gu : u < v) (h : a < 0) : a ≤ 0 := by
+  linarith?
+
+/--
+info: Try this:
+  [apply] linarith only [hu, hv]
+-/
+#guard_msgs in
+example (u v : ℚ) (hu : u < v) (hv : v < u) : False := by
+  linarith?
+
+-- `splitHypotheses` turns one hypothesis into two facts
+/--
+info: Try this:
+  [apply] linarith only [h]
+-/
+#guard_msgs in
+example (a b c : ℚ) (h : a < b ∧ b < c) (junk : c < c + 1) : a < c := by
+  linarith?
+
+-- `natToInt` adds nonnegativity facts that come from no hypothesis at all
+/--
+info: Try this:
+  [apply] linarith only [h]
+-/
+#guard_msgs in
+example (m n : ℕ) (h : m < n) (junk : n < n + 5) : m + 1 ≤ n := by
+  linarith?
+
+-- an equality goal runs `linarith` twice
+/--
+info: Try this:
+  [apply] linarith only [h₁, h₂]
+-/
+#guard_msgs in
+example (a b : ℚ) (h₁ : a ≤ b) (h₂ : b ≤ a) (junk : a < a + 1) : a = b := by
+  linarith?
+
+-- ... and the union of the two runs is still exact without minimization
+/--
+info: Try this:
+  [apply] linarith only [h₁, h₂]
+-/
+#guard_msgs in
+example (a b : ℚ) (h₁ : a ≤ b) (h₂ : b ≤ a) (junk : a < a + 1) : a = b := by
+  linarith? -minimize
+
+-- `splitNe` case splits on the `≠` hypothesis; the facts introduced in each branch are
+-- attributed back to it
+/--
+info: Try this:
+  [apply] linarith +splitNe only [hne, hle]
+-/
+#guard_msgs in
+example (a b : ℚ) (hne : a ≠ b) (hle : a ≥ b) (junk : (0:ℚ) < 1) : b < a := by
+  linarith? +splitNe
+
+-- `nlinarithExtras` multiplies `ha` and `hb`; the product is attributed to both of them.
+-- There is no `nlinarith?`, so this calls `linarithUsedHyps` directly, without minimization.
+/-- info: [ha, hb] -/
+#guard_msgs in
+open Mathlib.Tactic.Linarith in
+example (a b : ℚ) (ha : 0 < a) (hb : 0 < b) (junk : a < a + 1) : 0 < a * b := by
+  run_tac do
+    let cfg : LinarithConfig := { preprocessors := defaultPreprocessors.concat nlinarithExtras }
+    Lean.logInfo m!"{← linarithUsedHyps false [] cfg (← Lean.Elab.Tactic.getMainGoal)}"
+
+-- the goal alone suffices
+/--
+info: Try this:
+  [apply] linarith only []
+-/
+#guard_msgs in
+example (a : ℚ) : a ≤ a := by
+  linarith?
+
+-- A term argument that the certificate actually needs cannot be rendered as a named hypothesis,
+-- so `linarith?` reports the limitation rather than a suggestion.
+/--
+error: linarith? cannot suggest the term argument mul_pos ha hb; only named hypotheses are supported
+-/
+#guard_msgs in
+example (a b : ℚ) (ha : 0 < a) (hb : 0 < b) : 0 < a * b := by
+  linarith? [mul_pos ha hb]
+
+-- A redundant term argument is fine, including under `splitNe`: the check for term arguments
+-- happens after minimization, which drops the unused `mul_pos ha ha`.
+/--
+info: Try this:
+  [apply] linarith +splitNe only [hne, hle]
+-/
+#guard_msgs in
+example (a b : ℚ) (ha : 0 < a) (hne : a ≠ b) (hle : a ≥ b) : b < a := by
+  linarith? +splitNe [mul_pos ha ha]
+
 /-!
-From https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Adding.20an.20extra.20hypothesis.20breaks.20linarith/near/533973472
+From {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Adding.20an.20extra.20hypothesis.20breaks.20linarith/near/533973472`
 -/
 namespace metavariables
 

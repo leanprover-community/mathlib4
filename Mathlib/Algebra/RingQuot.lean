@@ -6,7 +6,6 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Algebra.Algebra.Equiv
-public import Mathlib.RingTheory.Congruence.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import Mathlib.RingTheory.Ideal.Span
 
@@ -53,18 +52,18 @@ theorem Rel.neg {R : Type uR} [Ring R] {r : R → R → Prop} ⦃a b : R⦄ (h :
     Rel r (-a) (-b) := by simp only [neg_eq_neg_one_mul a, neg_eq_neg_one_mul b, Rel.mul_right h]
 
 theorem Rel.sub_left {R : Type uR} [Ring R] {r : R → R → Prop} ⦃a b c : R⦄ (h : Rel r a b) :
-    Rel r (a - c) (b - c) := by simp only [sub_eq_add_neg, h.add_left]
+    Rel r (a - c) (b - c) := by simp [sub_eq_add_neg, h.add_left]
 
 theorem Rel.sub_right {R : Type uR} [Ring R] {r : R → R → Prop} ⦃a b c : R⦄ (h : Rel r b c) :
-    Rel r (a - b) (a - c) := by simp only [sub_eq_add_neg, h.neg.add_right]
+    Rel r (a - b) (a - c) := by simp [sub_eq_add_neg, h.neg.add_right]
 
 theorem Rel.smul {r : A → A → Prop} (k : S) ⦃a b : A⦄ (h : Rel r a b) : Rel r (k • a) (k • b) := by
-  simp only [Algebra.smul_def, Rel.mul_right h]
+  simp [Algebra.smul_def, Rel.mul_right h]
 
 /-- `EqvGen (RingQuot.Rel r)` is a ring congruence. -/
 def ringCon (r : R → R → Prop) : RingCon R where
   r := Relation.EqvGen (Rel r)
-  iseqv := Relation.EqvGen.is_equivalence _
+  iseqv := Relation.EqvGen.equivalence _
   add' {a b c d} hab hcd := by
     induction hab generalizing c d with
     | rel _ _ hab =>
@@ -158,7 +157,7 @@ instance : NatCast (RingQuot r) :=
       | zero => rw [pow_zero, pow_zero]
       | succ n ih =>
         simpa +instances [pow_succ, (· * ·), instMul, Quot.map₂_mk, mk.injEq] using
-          congr_arg₂ (fun x y ↦ (⟨x⟩ : RingQuot r) * ⟨y⟩) ih (Quot.sound h))
+          congr((⟨$ih⟩ * ⟨$(Quot.sound h)⟩ : RingQuot r)))
     a⟩⟩
 
 @[no_expose] instance {R : Type uR} [Ring R] (r : R → R → Prop) : Neg (RingQuot r) :=
@@ -204,29 +203,29 @@ theorem smul_quot [Algebra S R] {n : S} {a : R} :
 
 instance instIsScalarTower [CommSemiring T] [SMul S T] [Algebra S R] [Algebra T R]
     [IsScalarTower S T R] : IsScalarTower S T (RingQuot r) :=
-  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp only [RingQuot.smul_quot, smul_assoc]⟩
+  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp [RingQuot.smul_quot]⟩
 
 instance instSMulCommClass [CommSemiring T] [Algebra S R] [Algebra T R] [SMulCommClass S T R] :
     SMulCommClass S T (RingQuot r) :=
-  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp only [RingQuot.smul_quot, smul_comm s t]⟩
+  ⟨fun s t ⟨a⟩ => Quot.inductionOn a fun a' => by simp [RingQuot.smul_quot, smul_comm s t]⟩
 
 instance instAddCommMonoid (r : R → R → Prop) : AddCommMonoid (RingQuot r) where
   add_assoc := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp only [add_quot, add_assoc]
+    simp [add_quot, add_assoc]
   zero_add := by
     rintro ⟨⟨⟩⟩
     simp [add_quot, ← zero_quot, zero_add]
   add_zero := by
     rintro ⟨⟨⟩⟩
-    simp only [add_quot, ← zero_quot, add_zero]
+    simp [add_quot, ← zero_quot]
   add_comm := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp only [add_quot, add_comm]
+    simp [add_quot, add_comm]
   nsmul := (· • ·)
   nsmul_zero := by
     rintro ⟨⟨⟩⟩
-    simp only [smul_quot, zero_smul, zero_quot]
+    simp [smul_quot, zero_quot]
   nsmul_succ := by
     rintro n ⟨⟨⟩⟩
     simp only [smul_quot, nsmul_eq_mul, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
@@ -235,36 +234,36 @@ instance instAddCommMonoid (r : R → R → Prop) : AddCommMonoid (RingQuot r) w
 instance instMonoidWithZero (r : R → R → Prop) : MonoidWithZero (RingQuot r) where
   mul_assoc := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp only [mul_quot, mul_assoc]
+    simp [mul_quot, mul_assoc]
   one_mul := by
     rintro ⟨⟨⟩⟩
-    simp only [mul_quot, ← one_quot, one_mul]
+    simp [mul_quot, ← one_quot]
   mul_one := by
     rintro ⟨⟨⟩⟩
-    simp only [mul_quot, ← one_quot, mul_one]
+    simp [mul_quot, ← one_quot]
   zero_mul := by
     rintro ⟨⟨⟩⟩
-    simp only [mul_quot, ← zero_quot, zero_mul]
+    simp [mul_quot, ← zero_quot]
   mul_zero := by
     rintro ⟨⟨⟩⟩
-    simp only [mul_quot, ← zero_quot, mul_zero]
+    simp [mul_quot, ← zero_quot]
   npow n x := x ^ n
   npow_zero := by
     rintro ⟨⟨⟩⟩
-    simp only [pow_quot, ← one_quot, pow_zero]
+    simp [pow_quot, ← one_quot]
   npow_succ := by
     rintro n ⟨⟨⟩⟩
-    simp only [pow_quot, mul_quot, pow_succ]
+    simp [pow_quot, mul_quot, pow_succ]
 
 instance instSemiring (r : R → R → Prop) : Semiring (RingQuot r) where
   natCast_zero := by simp +instances [instNatCast, natCast, ← zero_quot]
   natCast_succ := by simp +instances [instNatCast, natCast, ← one_quot, add_quot]
   left_distrib := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp only [mul_quot, add_quot, left_distrib]
+    simp [mul_quot, add_quot, left_distrib]
   right_distrib := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩ ⟨⟨⟩⟩
-    simp only [mul_quot, add_quot, right_distrib]
+    simp [mul_quot, add_quot, right_distrib]
 
 -- Has to be exposed, otherwise we get diamonds in ℤ-algebras.
 /-- The `intCast` function for `RingQuot`. -/
@@ -278,7 +277,6 @@ instance instRing {R : Type uR} [Ring R] (r : R → R → Prop) : Ring (RingQuot
   sub_eq_add_neg := by
     rintro ⟨⟨⟩⟩ ⟨⟨⟩⟩
     simp [neg_quot, sub_quot, add_quot, sub_eq_add_neg]
-  zsmul := (· • ·)
   zsmul_zero' := by
     rintro ⟨⟨⟩⟩
     simp [smul_quot, ← zero_quot]
@@ -322,7 +320,7 @@ instance instAlgebra [Algebra S R] (r : R → R → Prop) : Algebra S (RingQuot 
 
 /-- The quotient map from a ring to its quotient, as a homomorphism of rings.
 -/
-irreducible_def mkRingHom (r : R → R → Prop) : R →+* RingQuot r :=
+@[no_expose] def mkRingHom (r : R → R → Prop) : R →+* RingQuot r :=
   { toFun := fun x ↦ ⟨Quot.mk _ x⟩
     map_one' := by simp [← one_quot]
     map_mul' := by simp [mul_quot]
@@ -330,10 +328,10 @@ irreducible_def mkRingHom (r : R → R → Prop) : R →+* RingQuot r :=
     map_add' := by simp [add_quot] }
 
 theorem mkRingHom_rel {r : R → R → Prop} {x y : R} (w : r x y) : mkRingHom r x = mkRingHom r y := by
-  simp [mkRingHom_def, Quot.sound (Rel.of w)]
+  simp [mkRingHom, Quot.sound (Rel.of w)]
 
 theorem mkRingHom_surjective (r : R → R → Prop) : Function.Surjective (mkRingHom r) := by
-  simp only [mkRingHom_def, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
+  simp only [mkRingHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk]
   rintro ⟨⟨⟩⟩
   simp
 
@@ -342,11 +340,11 @@ theorem ringQuot_ext [NonAssocSemiring T] {r : R → R → Prop} (f g : RingQuot
     (w : f.comp (mkRingHom r) = g.comp (mkRingHom r)) : f = g := by
   ext x
   rcases mkRingHom_surjective r x with ⟨x, rfl⟩
-  exact (RingHom.congr_fun w x :)
+  congrm $w x
 
 variable [Semiring T]
 
-irreducible_def preLift {r : R → R → Prop} {f : R →+* T} (h : ∀ ⦃x y⦄, r x y → f x = f y) :
+@[no_expose] def preLift {r : R → R → Prop} {f : R →+* T} (h : ∀ ⦃x y⦄, r x y → f x = f y) :
   RingQuot r →+* T :=
   { toFun := fun x ↦ Quot.lift f
         (by
@@ -357,37 +355,28 @@ irreducible_def preLift {r : R → R → Prop} {f : R →+* T} (h : ∀ ⦃x y�
           | mul_left _ r' => rw [map_mul, map_mul, r']
           | mul_right _ r' => rw [map_mul, map_mul, r'])
         x.toQuot
-    map_zero' := by simp only [← zero_quot, f.map_zero]
+    map_zero' := by simp [← zero_quot, f.map_zero]
     map_add' := by
       rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
-      simp only [add_quot, f.map_add x y]
-    map_one' := by simp only [← one_quot, f.map_one]
+      simp [add_quot, f.map_add x y]
+    map_one' := by simp [← one_quot, f.map_one]
     map_mul' := by
       rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
-      simp only [mul_quot, f.map_mul x y] }
+      simp [mul_quot, f.map_mul x y] }
 
 /-- Any ring homomorphism `f : R →+* T` which respects a relation `r : R → R → Prop`
 factors uniquely through a morphism `RingQuot r →+* T`.
 -/
-irreducible_def lift {r : R → R → Prop} :
+@[no_expose] def lift {r : R → R → Prop} :
   { f : R →+* T // ∀ ⦃x y⦄, r x y → f x = f y } ≃ (RingQuot r →+* T) :=
   { toFun := fun f ↦ preLift f.prop
-    invFun := fun F ↦ ⟨F.comp (mkRingHom r), fun _ _ h ↦ congr_arg F (mkRingHom_rel h)⟩
-    left_inv := fun f ↦ by
-      ext
-      simp only [preLift_def, mkRingHom_def, RingHom.coe_comp, RingHom.coe_mk, MonoidHom.coe_mk,
-                 OneHom.coe_mk, Function.comp_apply]
-    right_inv := fun F ↦ by
-      simp only [preLift_def]
-      ext
-      simp only [mkRingHom_def, RingHom.coe_comp, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
-        Function.comp_apply] }
+    invFun := fun F ↦ ⟨F.comp (mkRingHom r), fun _ _ h ↦ congr(F $(mkRingHom_rel h))⟩
+    left_inv := fun f ↦ by rfl
+    right_inv := fun F ↦ by ext; rfl }
 
 @[simp]
 theorem lift_mkRingHom_apply (f : R →+* T) {r : R → R → Prop} (w : ∀ ⦃x y⦄, r x y → f x = f y) (x) :
-    lift ⟨f, w⟩ (mkRingHom r x) = f x := by
-  simp_rw [lift_def, preLift_def, mkRingHom_def]
-  rfl
+    lift ⟨f, w⟩ (mkRingHom r x) = f x := (rfl)
 
 -- note this is essentially `lift.symm_apply_eq.mp h`
 theorem lift_unique (f : R →+* T) {r : R → R → Prop} (w : ∀ ⦃x y⦄, r x y → f x = f y)
@@ -396,8 +385,8 @@ theorem lift_unique (f : R →+* T) {r : R → R → Prop} (w : ∀ ⦃x y⦄, r
   simp [h]
 
 theorem eq_lift_comp_mkRingHom {r : R → R → Prop} (f : RingQuot r →+* T) :
-    f = lift ⟨f.comp (mkRingHom r), fun _ _ h ↦ congr_arg f (mkRingHom_rel h)⟩ :=
-  lift_unique (f.comp (mkRingHom r)) (fun _ _ h ↦ congr_arg (⇑f) (mkRingHom_rel h)) f rfl
+    f = lift ⟨f.comp (mkRingHom r), fun _ _ h ↦ congr(f $(mkRingHom_rel h))⟩ :=
+  lift_unique (f.comp (mkRingHom r)) (fun _ _ h ↦ congr(f $(mkRingHom_rel h))) f rfl
 
 section CommRing
 
@@ -405,7 +394,6 @@ section CommRing
 We now verify that in the case of a commutative ring, the `RingQuot` construction
 agrees with the quotient by the appropriate ideal.
 -/
-
 
 variable {B : Type uR} [CommRing B]
 
@@ -417,9 +405,7 @@ def ringQuotToIdealQuotient (r : B → B → Prop) : RingQuot r →+* B ⧸ Idea
 
 @[simp]
 theorem ringQuotToIdealQuotient_apply (r : B → B → Prop) (x : B) :
-    ringQuotToIdealQuotient r (mkRingHom r x) = Ideal.Quotient.mk (Ideal.ofRel r) x := by
-  simp_rw [ringQuotToIdealQuotient, lift_def, preLift_def, mkRingHom_def]
-  rfl
+    ringQuotToIdealQuotient r (mkRingHom r x) = Ideal.Quotient.mk (Ideal.ofRel r) x := (rfl)
 
 /-- The universal ring homomorphism from `B ⧸ Ideal.ofRel r` to `RingQuot r`. -/
 def idealQuotientToRingQuot (r : B → B → Prop) : B ⧸ Ideal.ofRel r →+* RingQuot r :=
@@ -441,7 +427,6 @@ theorem idealQuotientToRingQuot_apply (r : B → B → Prop) (x : B) :
     idealQuotientToRingQuot r (Ideal.Quotient.mk _ x) = mkRingHom r x :=
   rfl
 
-
 /-- The ring equivalence between `RingQuot r` and `(Ideal.ofRel r).quotient`
 -/
 def ringQuotEquivIdealQuotient (r : B → B → Prop) : RingQuot r ≃+* B ⧸ Ideal.ofRel r :=
@@ -461,22 +446,22 @@ variable (S)
 
 /-- The quotient map from an `S`-algebra to its quotient, as a homomorphism of `S`-algebras.
 -/
-irreducible_def mkAlgHom (s : A → A → Prop) : A →ₐ[S] RingQuot s :=
+@[no_expose] def mkAlgHom (s : A → A → Prop) : A →ₐ[S] RingQuot s :=
   { mkRingHom s with
-    commutes' := fun _ ↦ by simp [mkRingHom_def]; rfl }
+    commutes' _ := by rfl }
 
 @[simp]
-theorem mkAlgHom_coe (s : A → A → Prop) : (mkAlgHom S s : A →+* RingQuot s) = mkRingHom s := by
-  simp_rw [mkAlgHom_def, mkRingHom_def]
-  rfl
+theorem toRingHom_mkAlgHom (s : A → A → Prop) : (mkAlgHom S s).toRingHom = mkRingHom s := (rfl)
+
+@[deprecated toRingHom_mkAlgHom +typeChanged (since := "2026-12-09")]
+theorem mkAlgHom_coe (s : A → A → Prop) : RingHom.ofClass (mkAlgHom S s) = mkRingHom s := (rfl)
 
 theorem mkAlgHom_rel {s : A → A → Prop} {x y : A} (w : s x y) :
     mkAlgHom S s x = mkAlgHom S s y := by
-  simp [mkAlgHom_def, mkRingHom_def, Quot.sound (Rel.of w)]
+  simp [mkAlgHom, mkRingHom, Quot.sound (Rel.of w)]
 
 theorem mkAlgHom_surjective (s : A → A → Prop) : Function.Surjective (mkAlgHom S s) := by
-  suffices Function.Surjective fun x ↦ (⟨.mk (Rel s) x⟩ : RingQuot s) by
-    simpa [mkAlgHom_def, mkRingHom_def]
+  change Function.Surjective fun x ↦ (⟨.mk (Rel s) x⟩ : RingQuot s)
   rintro ⟨⟨a⟩⟩
   use a
 
@@ -487,27 +472,27 @@ theorem ringQuot_ext' {s : A → A → Prop} (f g : RingQuot s →ₐ[S] B)
     (w : f.comp (mkAlgHom S s) = g.comp (mkAlgHom S s)) : f = g := by
   ext x
   rcases mkAlgHom_surjective S s x with ⟨x, rfl⟩
-  exact AlgHom.congr_fun w x
+  congrm $w x
 
-irreducible_def preLiftAlgHom {s : A → A → Prop} {f : A →ₐ[S] B}
+@[no_expose] def preLiftAlgHom {s : A → A → Prop} {f : A →ₐ[S] B}
   (h : ∀ ⦃x y⦄, s x y → f x = f y) : RingQuot s →ₐ[S] B :=
 { toFun := fun x ↦ Quot.lift f
             (by
               rintro _ _ r
               induction r with
               | of r => exact h r
-              | add_left _ r' => simp only [map_add, r']
-              | mul_left _ r' => simp only [map_mul, r']
-              | mul_right _ r' => simp only [map_mul, r'])
+              | add_left _ r' => simp [r']
+              | mul_left _ r' => simp [r']
+              | mul_right _ r' => simp [r'])
             x.toQuot
-  map_zero' := by simp only [← zero_quot, map_zero]
+  map_zero' := by simp [← zero_quot]
   map_add' := by
     rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
-    simp only [add_quot, map_add _ x y]
-  map_one' := by simp only [← one_quot, map_one]
+    simp [add_quot, map_add _ x y]
+  map_one' := by simp [← one_quot]
   map_mul' := by
     rintro ⟨⟨x⟩⟩ ⟨⟨y⟩⟩
-    simp only [mul_quot, map_mul _ x y]
+    simp [mul_quot, map_mul _ x y]
   commutes' := by
     rintro x
     simp [← one_quot, smul_quot, Algebra.algebraMap_eq_smul_one] }
@@ -515,26 +500,16 @@ irreducible_def preLiftAlgHom {s : A → A → Prop} {f : A →ₐ[S] B}
 /-- Any `S`-algebra homomorphism `f : A →ₐ[S] B` which respects a relation `s : A → A → Prop`
 factors uniquely through a morphism `RingQuot s →ₐ[S] B`.
 -/
-irreducible_def liftAlgHom {s : A → A → Prop} :
+@[no_expose] def liftAlgHom {s : A → A → Prop} :
   { f : A →ₐ[S] B // ∀ ⦃x y⦄, s x y → f x = f y } ≃ (RingQuot s →ₐ[S] B) :=
   { toFun := fun f' ↦ preLiftAlgHom _ f'.prop
-    invFun := fun F ↦ ⟨F.comp (mkAlgHom S s), fun _ _ h ↦ congr_arg F (mkAlgHom_rel S h)⟩
-    left_inv := fun f ↦ by
-      ext
-      simp only [preLiftAlgHom_def, mkAlgHom_def, mkRingHom_def,
-        AlgHom.coe_comp, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
-        Function.comp_apply]
-    right_inv := fun F ↦ by
-      ext
-      simp only [preLiftAlgHom_def, mkAlgHom_def, mkRingHom_def,
-                 AlgHom.coe_comp, AlgHom.coe_mk, RingHom.coe_mk,
-                 MonoidHom.coe_mk, OneHom.coe_mk, Function.comp_apply] }
+    invFun := fun F ↦ ⟨F.comp (mkAlgHom S s), fun _ _ h ↦ congr(F $(mkAlgHom_rel S h))⟩
+    left_inv := fun f ↦ by rfl
+    right_inv := fun F ↦ by ext; rfl }
 
 @[simp]
 theorem liftAlgHom_mkAlgHom_apply (f : A →ₐ[S] B) {s : A → A → Prop}
-    (w : ∀ ⦃x y⦄, s x y → f x = f y) (x) : (liftAlgHom S ⟨f, w⟩) ((mkAlgHom S s) x) = f x := by
-  simp_rw [liftAlgHom_def, preLiftAlgHom_def, mkAlgHom_def, mkRingHom_def]
-  rfl
+    (w : ∀ ⦃x y⦄, s x y → f x = f y) (x) : (liftAlgHom S ⟨f, w⟩) ((mkAlgHom S s) x) = f x := (rfl)
 
 -- note this is essentially `(liftAlgHom S).symm_apply_eq.mp h`
 theorem liftAlgHom_unique (f : A →ₐ[S] B) {s : A → A → Prop} (w : ∀ ⦃x y⦄, s x y → f x = f y)
@@ -543,8 +518,8 @@ theorem liftAlgHom_unique (f : A →ₐ[S] B) {s : A → A → Prop} (w : ∀ �
   simp [h]
 
 theorem eq_liftAlgHom_comp_mkAlgHom {s : A → A → Prop} (f : RingQuot s →ₐ[S] B) :
-    f = liftAlgHom S ⟨f.comp (mkAlgHom S s), fun _ _ h ↦ congr_arg f (mkAlgHom_rel S h)⟩ :=
-  liftAlgHom_unique S (f.comp (mkAlgHom S s)) (fun _ _ h ↦ congr_arg (⇑f) (mkAlgHom_rel S h)) f rfl
+    f = liftAlgHom S ⟨f.comp (mkAlgHom S s), fun _ _ h ↦ congr(f $(mkAlgHom_rel S h))⟩ :=
+  liftAlgHom_unique S (f.comp (mkAlgHom S s)) (fun _ _ h ↦ congr(f $(mkAlgHom_rel S h))) f rfl
 
 open scoped Function -- required for scoped `on` notation
 
@@ -560,11 +535,11 @@ def algEquivQuotAlgEquiv (f : A ≃ₐ[S] B) (rel : A → A → Prop) :
     (RingQuot.liftAlgHom S (s := rel)
       ⟨AlgHom.comp (RingQuot.mkAlgHom S (rel on f.symm)) f,
       fun x y h_rel ↦ by
-        apply RingQuot.mkAlgHom_rel
+        apply RingQuot.mkAlgHom_rel S
         simpa [Function.onFun]⟩)
     ((RingQuot.liftAlgHom S (s := rel on f.symm)
       ⟨AlgHom.comp (RingQuot.mkAlgHom S rel) f.symm,
-      fun x y h ↦ by apply RingQuot.mkAlgHom_rel; simpa⟩))
+      fun x y h ↦ by apply RingQuot.mkAlgHom_rel S; simpa⟩))
     (by ext b; simp) (by ext a; simp)
 
 /-- If two (semi)rings are equivalent and their quotients by a relation `rel` are defined,
@@ -574,8 +549,7 @@ then their quotients are also equivalent.
 case of the third isomorphism theorem.) -/
 def equivQuotEquiv (f : A ≃+* B) (rel : A → A → Prop) :
     RingQuot rel ≃+* RingQuot (rel on f.symm) :=
-  let f_alg : A ≃ₐ[ℕ] B :=
-    AlgEquiv.ofRingEquiv (f := f) (fun n ↦ by simp)
+  let f_alg : A ≃ₐ[ℕ] B := { f with map_smul' n := by simp }
   algEquivQuotAlgEquiv f_alg rel |>.toRingEquiv
 
 end Algebra

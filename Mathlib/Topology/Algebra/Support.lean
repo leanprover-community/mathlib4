@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Group.Submonoid.BigOperators
 public import Mathlib.Algebra.GroupWithZero.Indicator
 public import Mathlib.Algebra.Module.Basic
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
-public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
@@ -33,7 +32,6 @@ worth reconsidering namespacing the definitions here.
 -/
 
 @[expose] public section
-
 
 open Function Set Filter Topology
 
@@ -207,10 +205,10 @@ section CompactSupport
 variable [TopologicalSpace α] [TopologicalSpace α'] [One β] [One γ] [One δ]
   {g : β → γ} {f : α → β} {f₂ : α → γ} {m : β → γ → δ}
 
-/-- A function `f` *has compact multiplicative support* or is *compactly supported* if the closure
+/-- A function `f` _has compact multiplicative support_ or is _compactly supported_ if the closure
 of the multiplicative support of `f` is compact. In a T₂ space this is equivalent to `f` being equal
 to `1` outside a compact set. -/
-@[to_additive /-- A function `f` *has compact support* or is *compactly supported* if the closure of
+@[to_additive /-- A function `f` _has compact support_ or is _compactly supported_ if the closure of
 the support of `f` is compact. In a T₂ space this is equivalent to `f` being equal to `0` outside a
 compact set. -/]
 def HasCompactMulSupport (f : α → β) : Prop :=
@@ -223,8 +221,7 @@ theorem hasCompactMulSupport_def : HasCompactMulSupport f ↔ IsCompact (closure
 @[to_additive]
 theorem exists_compact_iff_hasCompactMulSupport [R1Space α] :
     (∃ K : Set α, IsCompact K ∧ ∀ x, x ∉ K → f x = 1) ↔ HasCompactMulSupport f := by
-  simp_rw [← notMem_mulSupport, ← mem_compl_iff, ← subset_def, compl_subset_compl,
-    hasCompactMulSupport_def, exists_isCompact_superset_iff]
+  grind [hasCompactMulSupport_def, exists_isCompact_superset_iff]
 
 namespace HasCompactMulSupport
 
@@ -249,12 +246,17 @@ theorem of_mulSupport_subset_isCompact [R1Space α] (hK : IsCompact K) (h : mulS
   hK.closure_of_subset h
 
 @[to_additive]
+theorem _root_.hasCompactMulSupport_mulIndicator {s : Set α} (hs : IsCompact (closure s)) :
+    HasCompactMulSupport (s.mulIndicator f) :=
+  hs.of_isClosed_subset isClosed_closure (closure_mono mulSupport_mulIndicator_subset)
+
+@[to_additive]
 theorem isCompact (hf : HasCompactMulSupport f) : IsCompact (mulTSupport f) := hf
 
 @[to_additive]
 theorem _root_.hasCompactMulSupport_iff_eventuallyEq :
     HasCompactMulSupport f ↔ f =ᶠ[coclosedCompact α] 1 :=
-  mem_coclosedCompact_iff.symm
+  (mem_coclosedCompact_iff (s := {x | f x = (1 : α → β) x})).symm
 
 @[to_additive]
 theorem _root_.isCompact_range_of_mulSupport_subset_isCompact [TopologicalSpace β]
@@ -345,7 +347,7 @@ theorem continuous_extend_one [TopologicalSpace β] {U : Set α'} (hU : IsOpen U
     Continuous (Subtype.val.extend f 1) :=
   continuous_of_mulTSupport fun x h ↦ by
     rw [show x = ↑(⟨x, Subtype.coe_image_subset _ _
-      (supp.mulTSupport_extend_one_subset continuous_subtype_val h)⟩ : U) by rfl,
+      (supp.mulTSupport_extend_one_subset continuous_subtypeVal h)⟩ : U) by rfl,
       ← (hU.isOpenEmbedding_subtypeVal).continuousAt_iff, extend_comp Subtype.val_injective]
     exact cont.continuousAt
 
@@ -367,8 +369,8 @@ section Compact
 
 variable [CompactSpace α]
 
-/-- In a compact space `α`, any function has compact support. -/
-@[to_additive]
+/-- In a compact space `α`, any function has compact multiplicative support. -/
+@[to_additive /-- In a compact space `α`, any function has compact support. -/]
 theorem HasCompactMulSupport.of_compactSpace (f : α → γ) :
     HasCompactMulSupport f :=
   IsCompact.of_isClosed_subset isCompact_univ (isClosed_mulTSupport f)
@@ -390,8 +392,8 @@ theorem HasCompactMulSupport.mul (hf : HasCompactMulSupport f) (hf' : HasCompact
     HasCompactMulSupport (f * f') := hf.comp₂_left hf' (mul_one 1)
 
 @[to_additive, simp]
-protected lemma HasCompactMulSupport.one {α β : Type*} [TopologicalSpace α] [One β] :
-    HasCompactMulSupport (1 : α → β) := by
+protected lemma HasCompactMulSupport.one {X β : Type*} [TopologicalSpace X] [One β] :
+    HasCompactMulSupport (1 : X → β) := by
   simp [HasCompactMulSupport]
 
 variable (α β) in
@@ -408,10 +410,10 @@ theorem HasCompactMulSupport.mem_submonoid_iff {f : α → β} :
   Iff.rfl
 
 @[to_additive]
-theorem HasCompactMulSupport.list_prod {α β : Type*} [TopologicalSpace α] [Monoid β]
-    {l : List (α → β)} (hl : ∀ f ∈ l, HasCompactMulSupport f) :
+theorem HasCompactMulSupport.list_prod {X β : Type*} [TopologicalSpace X] [Monoid β]
+    {l : List (X → β)} (hl : ∀ f ∈ l, HasCompactMulSupport f) :
     HasCompactMulSupport l.prod :=
-  list_prod_mem (S := HasCompactMulSupport.submonoid α β) hl
+  list_prod_mem (S := HasCompactMulSupport.submonoid X β) hl
 
 end Monoid
 
@@ -436,14 +438,14 @@ end CommMonoid
 section DivisionMonoid
 
 @[to_additive]
-protected lemma HasCompactMulSupport.inv {α β : Type*} [TopologicalSpace α] [DivisionMonoid β]
-    {f : α → β} (hf : HasCompactMulSupport f) :
+protected lemma HasCompactMulSupport.inv {X β : Type*} [TopologicalSpace X] [DivisionMonoid β]
+    {f : X → β} (hf : HasCompactMulSupport f) :
     HasCompactMulSupport (f⁻¹) := by
   simpa only [HasCompactMulSupport, mulTSupport, mulSupport_inv] using hf
 
 @[to_additive]
-theorem HasCompactSupport.div {α β : Type*} [TopologicalSpace α] [DivisionMonoid β]
-    {f f' : α → β} (hf : HasCompactMulSupport f) (hf' : HasCompactMulSupport f') :
+theorem HasCompactSupport.div {X β : Type*} [TopologicalSpace X] [DivisionMonoid β]
+    {f f' : X → β} (hf : HasCompactMulSupport f) (hf' : HasCompactMulSupport f') :
     HasCompactMulSupport (f / f') :=
   div_eq_mul_inv f f' ▸ hf.mul hf'.inv
 
@@ -528,7 +530,7 @@ theorem LocallyFinite.exists_finset_nhds_mulSupport_subset {U : ι → Set X} [O
         rw [inter_assoc] at hz
         exact mem_of_mem_inter_left hz
       replace hz := mem_of_mem_inter_right (mem_of_mem_inter_left hz)
-      simp only [js, Finset.mem_filter, Finite.mem_toFinset, mem_setOf_eq, mem_iInter,
+      simp only [js, Finset.mem_filter, Finite.mem_toFinset, mem_ofPred_eq, mem_iInter,
         and_imp] at hz
       suffices (mulSupport fun i => f i z) ⊆ hnf.toFinset by
         refine hnf.toFinset.subset_coe_filter_of_subset_forall _ this fun i hi => ?_
@@ -536,7 +538,7 @@ theorem LocallyFinite.exists_finset_nhds_mulSupport_subset {U : ι → Set X} [O
         contrapose hz
         simp [hz, subset_mulTSupport (f i) hi]
       intro i hi
-      simp only [Finite.coe_toFinset, mem_setOf_eq]
+      simp only [Finite.coe_toFinset, mem_ofPred_eq]
       exact ⟨z, ⟨hi, hzn⟩⟩
 
 @[to_additive]

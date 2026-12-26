@@ -5,7 +5,6 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.Algebra.Category.Ring.Colimits
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 
@@ -55,7 +54,7 @@ lemma toAlgHom_apply {A B : Under R} (f : A ⟶ B) (a : A) :
 
 variable (R) in
 /-- Make an object of `Under R` from an `R`-algebra. -/
-@[simps! hom, simps! -isSimp right]
+@[implicit_reducible, simps! hom, simps! -isSimp right]
 def mkUnder (A : Type u) [CommRing A] [Algebra R A] : Under R :=
   Under.mk (CommRingCat.ofHom <| algebraMap R A)
 
@@ -73,7 +72,7 @@ namespace AlgHom
 /-- Make a morphism in `Under R` from an algebra map. -/
 def toUnder {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (f : A →ₐ[R] B) : CommRingCat.mkUnder R A ⟶ CommRingCat.mkUnder R B :=
-  Under.homMk (CommRingCat.ofHom f.toRingHom) <| by
+  Under.homMk (CommRingCat.ofHom f) <| by
     ext a
     exact f.commutes' a
 
@@ -99,12 +98,6 @@ def toUnder {A B : Type u} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     CommRingCat.mkUnder R A ≅ CommRingCat.mkUnder R B where
   hom := f.toAlgHom.toUnder
   inv := f.symm.toAlgHom.toUnder
-  hom_inv_id := by
-    ext (a : (CommRingCat.mkUnder R A).right)
-    simp
-  inv_hom_id := by
-    ext a
-    simp
 
 @[simp]
 lemma toUnder_hom_right_apply {A B : Type u} [CommRing A] [CommRing B] [Algebra R A]
@@ -142,14 +135,14 @@ variable (S) in
 def tensorProdObjIsoPushoutObj (A : Under R) :
     mkUnder S (S ⊗[R] A) ≅ (Under.pushout (ofHom <| algebraMap R S)).obj A :=
   Under.isoMk (CommRingCat.isPushout_tensorProduct R S A).flip.isoPushout <| by
-    simp only [mkUnder_hom, AlgHom.toRingHom_eq_coe, IsPushout.inr_isoPushout_hom]
+    simp only [mkUnder_hom, IsPushout.inr_isoPushout_hom]
     rfl
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma pushout_inl_tensorProdObjIsoPushoutObj_inv_right (A : Under R) :
     pushout.inl A.hom (ofHom <| algebraMap R S) ≫ (tensorProdObjIsoPushoutObj S A).inv.right =
-      (ofHom <| Algebra.TensorProduct.includeRight.toRingHom) := by
+      (ofHom Algebra.TensorProduct.includeRight.toRingHom) := by
   simp [tensorProdObjIsoPushoutObj]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -157,7 +150,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma pushout_inr_tensorProdObjIsoPushoutObj_inv_right (A : Under R) :
     pushout.inr A.hom (ofHom <| algebraMap R S) ≫
       (tensorProdObjIsoPushoutObj S A).inv.right =
-      (CommRingCat.ofHom <| Algebra.TensorProduct.includeLeftRingHom) := by
+      (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) := by
   simp [tensorProdObjIsoPushoutObj]
 
 set_option backward.defeqAttrib.useBackward true in

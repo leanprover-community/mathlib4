@@ -6,7 +6,6 @@ Authors: Mario Carneiro, Floris van Doorn, Yury Kudryashov
 module
 
 public import Mathlib.Topology.Instances.NNReal.Lemmas
-public import Mathlib.Topology.Order.MonotoneContinuity
 
 /-!
 # Square root of a real number
@@ -58,7 +57,7 @@ lemma sqrt_le_sqrt : sqrt x ≤ sqrt y ↔ x ≤ y := sqrt.le_iff_le
 
 lemma sqrt_lt_sqrt : sqrt x < sqrt y ↔ x < y := sqrt.lt_iff_lt
 
-lemma sqrt_eq_iff_eq_sq : sqrt x = y ↔ x = y ^ 2 := sqrt.toEquiv.apply_eq_iff_eq_symm_apply
+lemma sqrt_eq_iff_eq_sq : sqrt x = y ↔ x = y ^ 2 := sqrt.toEquiv.eq_symm_apply.symm
 
 lemma sqrt_le_iff_le_sq : sqrt x ≤ y ↔ x ≤ y ^ 2 := sqrt.to_galoisConnection _ _
 
@@ -106,9 +105,11 @@ end NNReal
 
 namespace Real
 
-/-- The square root of a real number. This returns 0 for negative inputs.
+/--
+The square root of a real number. This returns 0 for negative inputs.
 
-This has notation `√x`. Note that `√x⁻¹` is parsed as `√(x⁻¹)`. -/
+This has notation `√x`. Note that `√x⁻¹` is parsed as `√(x⁻¹)`.
+-/
 @[irreducible] noncomputable def sqrt (x : ℝ) : ℝ :=
   NNReal.sqrt (Real.toNNReal x)
 
@@ -274,7 +275,7 @@ theorem sqrt_ne_zero' : √x ≠ 0 ↔ 0 < x := by rw [← not_le, not_iff_not, 
 
 /-- Variant of `sq_sqrt` without a non-negativity assumption on `x`. -/
 theorem sq_sqrt' : √x ^ 2 = max x 0 := by
-  rcases lt_trichotomy x 0 with _ | _ | _ <;> grind [sqrt_eq_zero', sq_sqrt]
+  rcases lt_trichotomy x 0 with - | - | - <;> grind [sqrt_eq_zero', sq_sqrt]
 
 -- Add the rule for `√x ^ 2` to the grind whiteboard whenever we see a real square root.
 grind_pattern sq_sqrt' => √x
@@ -303,11 +304,23 @@ lemma sqrt_le_sqrt_iff' (hx : 0 < x) : √x ≤ √y ↔ x ≤ y := by
 @[simp] lemma isSquare_iff : IsSquare x ↔ 0 ≤ x :=
   ⟨(·.nonneg), (⟨√x, mul_self_sqrt · |>.symm⟩)⟩
 
+@[simp] lemma sqrt_le_self_iff : √x ≤ x ↔ x = 0 ∨ 1 ≤ x := by
+  rw [sqrt_le_iff, ← sub_nonneg (a := x ^ 2), sq, ← mul_sub_one]
+  grind [mul_nonneg_iff]
+
+@[simp] lemma le_sqrt_self_iff : x ≤ √x ↔ x ≤ 1 := by
+  obtain hx | hx := le_or_gt x 0
+  · simp [hx.trans]
+  · rw [le_sqrt' hx, sq, mul_le_iff_le_one_left hx]
+
+@[simp] lemma sqrt_lt_self_iff : √x < x ↔ 1 < x := by simp [← not_le]
+@[simp] lemma lt_sqrt_self_iff : x < √x ↔ x ≠ 0 ∧ x < 1 := by simp [← not_le]
+
 end Real
 
 namespace Mathlib.Meta.Positivity
 
-open Lean Meta Qq Function
+open Lean Qq
 
 /-- Extension for the `positivity` tactic: a square root of a strictly positive nonnegative real is
 positive. -/
@@ -433,7 +446,7 @@ theorem sqrt_one_add_le (h : -1 ≤ x) : √(1 + x) ≤ 1 + x / 2 := by
 
 theorem sqrt_prod {ι : Type*} (s : Finset ι) {x : ι → ℝ} (hx : ∀ i ∈ s, 0 ≤ x i) :
     √(∏ i ∈ s, x i) = ∏ i ∈ s, √(x i) := by
-  convert! congr_arg NNReal.toReal <| map_prod NNReal.sqrtHom (Real.toNNReal ∘ x) s <;>
+  convert! congr($(map_prod NNReal.sqrtHom (Real.toNNReal ∘ x) s).toReal) <;>
     simp +contextual [-map_prod, NNReal.sqrtHom, hx]
 
 end Real

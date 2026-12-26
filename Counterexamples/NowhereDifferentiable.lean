@@ -3,31 +3,34 @@ Copyright (c) 2025 Weiyi Wang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Weiyi Wang
 -/
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
 /-!
 # Weierstrass function: a function that is continuous everywhere but differentiable nowhere
 
 This file defines the real-valued Weierstrass function as
 
-$$f(x) = \sum_{n=0}^\infty a^n \cos (b^n\pi x)$$
+$$`f(x) = \sum_{n=0}^\infty a^n \cos (b^n\pi x)`
 
-and prove that it is continuous everywhere but differentiable nowhere for $a \in (0, 1)$, and
-a positive odd integer $b$ such that
+and prove that it is continuous everywhere but differentiable nowhere for $`a \in (0, 1)`, and
+a positive odd integer `b` such that
 
-$$ab > 1 + \frac{3}{2}\pi$$
+$$`ab > 1 + \frac{3}{2}\pi`
 
-which is the original bound given by Karl Weierstrass. There is a better bound $ab \ge 1$ given by
-[G. H. Hardy][hardyweierstrass] with a less elementary proof, which is not implemented here.
+which is the original bound given by Karl Weierstrass. There is a better bound $`ab \ge 1` given by
+{cite "hardyweierstrass"}[G. H. Hardy] with a less elementary proof, which is not implemented here.
 
 ## References
 
-* [Weierstrass, Karl, *Über continuirliche Functionen eines reellen Arguments, die für keinen Werth
-  des letzeren einen bestimmten Differentialquotienten besitzen*][weierstrass1895]
-* [G. H. Hardy, *Weierstrass's Non-Differentiable Function*][hardyweierstrass]
-
+* {cite "weierstrass1895"}[Weierstrass, Karl, _Über continuirliche Functionen eines reellen
+  Arguments, die für keinen Werth des letzeren einen bestimmten Differentialquotienten besitzen_]
+* {cite "hardyweierstrass"}[G. H. Hardy, _Weierstrass's Non-Differentiable Function_]
 -/
+
+@[expose] public section
 
 namespace NowhereDifferentiable
 open Real Topology Filter
@@ -35,17 +38,16 @@ open Real Topology Filter
 /-!
 ### Definition
 
-For real parameter $a$ and $b$, define the Weierstrass function as
-$$f(x) = \sum_{n=0}^\infty a^n \cos (b^n\pi x)$$
+For real parameter `a` and `b`, define the Weierstrass function as
+$$`f(x) = \sum_{n=0}^\infty a^n \cos (b^n\pi x)`
 -/
 
-noncomputable
-def weierstrass (a b x : ℝ) := ∑' n, a ^ n * cos (b ^ n * π * x)
+noncomputable def weierstrass (a b x : ℝ) := ∑' n, a ^ n * cos (b ^ n * π * x)
 
 /-!
 ### Continuity
 
-We show that for $a \in (0, 1)$, the summation in the definition is uniformly convergent,
+We show that for $`a \in (0, 1)`, the summation in the definition is uniformly convergent,
 each term is uniformly continuous, and therefore Weierstrass function is uniformly continuous.
 -/
 
@@ -74,14 +76,14 @@ theorem uniformContinuous_weierstrass {a : ℝ} (ha : a ∈ Set.Ioo 0 1) (b : �
 /-!
 ### Non-differentiability
 
-To show that Weierstrass function $f(x)$ is not differentiable at any $x$, we choose a sequence
-$\{x_m\}$ such that, as $m\to\infty$
- - $\{x_m\}$ converges to $x$
- - The slope $(f(x_m) - f(x)) / (x_m - x)$ grows unbounded,
-   which means the derivative $f'(x)$ cannot exist.
+To show that Weierstrass function `f(x)` is not differentiable at any `x`, we choose a sequence
+$`\{x_m\}` such that, as $`m\to\infty`
+* $`\{x_m\}` converges to `x`
+* The slope $`(f(x_m) - f(x)) / (x_m - x)` grows unbounded,
+   which means the derivative `f'(x)` cannot exist.
 -/
 
-/-- The approximating sequence `seq` is defined as $x_m = \lfloor b^m x + 3/2 \rfloor / b^m$ -/
+/-- The approximating sequence `seq` is defined as $`x_m = \lfloor b^m x + 3/2 \rfloor / b^m` -/
 noncomputable
 abbrev seq (b x : ℝ) (m : ℕ) := ⌊b ^ m * x + 3 / 2⌋ / b ^ m
 
@@ -93,7 +95,7 @@ theorem seq_mul_pow {b : ℝ} (hb : b ≠ 0) (x : ℝ) (m : ℕ) :
   norm_num
 
 /-!
-Show that $x_m \in (x, x + 3 / (2b^m)]$, and it tends to $x$ by squeeze theorem.
+Show that $`x_m \in (x, x + 3 / (2b^m)]`, and it tends to `x` by squeeze theorem.
 -/
 
 theorem lt_seq {b : ℝ} (hb : 0 < b) (x : ℝ) (m : ℕ) : x < seq b x m := by
@@ -121,14 +123,14 @@ theorem tendsto_seq_sub_inv {b : ℝ} (hb : 1 < b) (x : ℝ) :
   · simpa using lt_seq (by grind) x
 
 /-!
-To estimate the slope $(f(x_m) - f(x)) / (x_m - x)$, we break the infinite sum in
-$f(x_m) - f(x)$ into two parts $f(x_m) - f(x) = A + B$, where
+To estimate the slope $`(f(x_m) - f(x)) / (x_m - x)`, we break the infinite sum in
+$`f(x_m) - f(x)` into two parts $`f(x_m) - f(x) = A + B`, where
 
-$$ A = ∑_{n=0}^{m-1} a^n (\cos(b^n\pi x_m) - \cos(b^n\pi x)) $$
-$$ B = ∑_{n=m}^{\infty} a^n (\cos(b^n\pi x_m) - \cos(b^n\pi x)) $$
+$$` A = ∑_{n=0}^{m-1} a^n (\cos(b^n\pi x_m) - \cos(b^n\pi x)) `
+$$` B = ∑_{n=m}^{\infty} a^n (\cos(b^n\pi x_m) - \cos(b^n\pi x)) `
 -/
 
-/-- The partial sum has upper bound in absolute value $|A| \le |x_m - x| \pi (ab)^m / (ab - 1)$ -/
+/-- The partial sum has upper bound in absolute value $`|A| \le |x_m - x| \pi (ab)^m / (ab - 1)` -/
 theorem weierstrass_partial {a : ℝ} (ha : 0 < a) {b : ℕ} (hab : 1 < a * b) (x : ℝ) (m : ℕ) :
     |∑ n ∈ Finset.range m, a ^ n * (cos (b ^ n * π * seq b x m) - cos (b ^ n * π * x))| ≤
       |seq b x m - x| * (π / (a * b - 1) * (a * b) ^ m) := by
@@ -143,10 +145,9 @@ theorem weierstrass_partial {a : ℝ} (ha : 0 < a) {b : ℕ} (hab : 1 < a * b) (
     ring
   simp_rw [this, ← Finset.sum_mul, geom_sum_eq hab.ne.symm]
   field_simp
-  refine div_le_div_of_nonneg_right ?_ (sub_nonneg.mpr hab.le)
   simp [sub_one_mul]
 
-/-- The remainder has lower bound in absolute value $|B| \ge |x_m - x| 2 (ab)^m / 3$ -/
+/-- The remainder has lower bound in absolute value $`|B| \ge |x_m - x| 2 (ab)^m / 3` -/
 theorem weierstrass_remainder {a : ℝ} (ha : 0 < a) {b : ℕ} (hb : Odd b) {x : ℝ} {m : ℕ}
     (hsum : Summable fun n ↦
       a ^ (n + m) * (cos (b ^ (n + m) * π * seq b x m) - cos (b ^ (n + m) * π * x))) :
@@ -167,7 +168,6 @@ theorem weierstrass_remainder {a : ℝ} (ha : 0 < a) {b : ℕ} (hb : Odd b) {x :
     · rw [abs_of_nonneg (by simpa using (lt_seq hb0' _ _).le), seq]
       grw [Int.floor_le]
       apply le_of_eq
-      have : b ^ m ≠ (0 : ℝ) := by simp [hb0]
       field_simp
       ring
     · rw [le_add_iff_nonneg_right]
@@ -221,12 +221,12 @@ theorem weierstrass_remainder {a : ℝ} (ha : 0 < a) {b : ℕ} (hb : Odd b) {x :
   simpa using tsum_nonneg (fun n ↦ h (n + 1))
 
 /-!
-With bounds for $|A|$ and $|B|$ found, we have
+With bounds for `|A|` and `|B|` found, we have
 
-$$ |f(x_m) - f(x)| = |A + B| \ge |B| - |A| \ge
-  |x_m - x| (ab)^m \left(\frac{2}{3} - \frac{\pi}{ab - 1}\right) $$
+$$` |f(x_m) - f(x)| = |A + B| \ge |B| - |A| \ge
+  |x_m - x| (ab)^m \left(\frac{2}{3} - \frac{\pi}{ab - 1}\right) `
 
-It is obvious that $|f(x_m) - f(x)| / |x_m - x|$ grows exponentially and gives no limit for the
+It is obvious that $`|f(x_m) - f(x)| / |x_m - x|` grows exponentially and gives no limit for the
 derivative.
 -/
 
@@ -254,10 +254,11 @@ theorem not_differentiableAt_weierstrass
   have hb0' : (0 : ℝ) < b := by simpa using Nat.pos_of_ne_zero hb0
   have hb1 : (1 : ℝ) < b := by
     contrapose! hab with hb1
-    apply (mul_le_one₀ (ha.2.le) hb0'.le hb1).trans
-    simp [pi_nonneg]
+    calc
+      a * b ≤ 1 := by bound [ha.2]
+      1 ≤ 3 / 2 * π + 1 := by simp [pi_nonneg]
   have hab' : 1 < a * b := lt_trans (lt_add_of_pos_left _ (mul_pos (by norm_num) pi_pos)) hab
-  by_contra!
+  by_contra
   obtain ⟨f', h⟩ := this
   have : Tendsto (fun m ↦ (seq b x m - x)⁻¹ * (weierstrass a b (seq b x m) - weierstrass a b x))
       atTop (𝓝 (f' 1)) := by
@@ -278,7 +279,7 @@ theorem not_differentiableAt_weierstrass
     grind
   exact (tendsto_const_nhds_iff.mpr rfl).pos_mul_atTop hpos (tendsto_pow_atTop_atTop_of_one_lt hab')
 
-/-- A concrete example of $a$ and $b$ to show that the condition is not vacuous. -/
+/-- A concrete example of `a` and `b` to show that the condition is not vacuous. -/
 theorem not_differentiableAt_weierstrass_seven (x : ℝ) :
     ¬ DifferentiableAt ℝ (weierstrass 0.9 7) x := by
   apply not_differentiableAt_weierstrass (by norm_num) (by decide)

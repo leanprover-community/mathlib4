@@ -45,6 +45,12 @@ theorem mapIdx_eq_ofFn (l : List α) (f : ℕ → α → β) :
   | nil => simp
   | cons _ _ IH => simp [IH]
 
+theorem mapIdx_replicate (f : ℕ → α → β) (n : ℕ) (a : α) :
+    mapIdx f (replicate n a) = map (fun n ↦ f n a) (range n) := by
+  induction n with
+  | zero => simp
+  | succ n hn => simp [replicate_succ', mapIdx_append, range_succ, hn]
+
 end MapIdx
 
 section MapIdxM'
@@ -54,7 +60,7 @@ variable {m : Type u → Type v} [Monad m] [LawfulMonad m]
 theorem mapIdxMAux'_eq_mapIdxMGo {α} (f : ℕ → α → m PUnit) (as : List α) (arr : Array PUnit) :
     mapIdxMAux' f arr.size as = mapIdxM.go f as arr *> pure PUnit.unit := by
   induction as generalizing arr with
-  | nil => simp only [mapIdxMAux', mapIdxM.go, seqRight_eq, map_pure, seq_pure]
+  | nil => simp [mapIdxMAux', mapIdxM.go, seqRight_eq]
   | cons head tail ih =>
     simp only [mapIdxMAux', seqRight_eq, map_eq_pure_bind, seq_eq_bind_map, bind_pure_unit,
       LawfulMonad.bind_assoc, pure_bind, mapIdxM.go]

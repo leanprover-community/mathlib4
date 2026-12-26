@@ -5,8 +5,8 @@ Authors: Patrick Massot, Riccardo Brasca
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Group.Hom
+public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
@@ -37,19 +37,16 @@ this instance in `Submodule.Quotient.completeSpace` so that it applies to these 
 
 ## Main definitions
 
-
 We use `M` and `N` to denote seminormed groups and `S : AddSubgroup M`.
 All the following definitions are in the `AddSubgroup` namespace. Hence we can access
 `AddSubgroup.normedMk S` as `S.normedMk`.
 
 * `seminormedAddCommGroupQuotient` : The seminormed group structure on the quotient by
     an additive subgroup. This is an instance so there is no need to explicitly use it.
-
 * `normedAddCommGroupQuotient` : The normed group structure on the quotient by
     a closed additive subgroup. This is an instance so there is no need to explicitly use it.
 
 * `normedMk S` : the normed group hom from `M` to `M ⧸ S`.
-
 * `lift S f hf`: implements the universal property of `M ⧸ S`. Here
     `(f : NormedAddGroupHom M N)`, `(hf : ∀ s ∈ S, f s = 0)` and
     `lift S f hf : NormedAddGroupHom (M ⧸ S) N`.
@@ -61,12 +58,10 @@ All the following definitions are in the `AddSubgroup` namespace. Hence we can a
 ## Main results
 
 * `norm_normedMk` : the operator norm of the projection is `1` if the subspace is not dense.
-
 * `IsQuotient.norm_lift`: Provided `f : normed_hom M N` satisfies `IsQuotient f`, for every
      `n : N` and positive `ε`, there exists `m` such that `f m = n ∧ ‖m‖ < ‖n‖ + ε`.
 
-
-## Implementation details
+## Implementation notes
 
 For any `SeminormedAddCommGroup M` and any `S : AddSubgroup M` we define a norm on `M ⧸ S` by
 `‖x‖ = sInf (norm '' {m | mk' S m = x})`. This formula is really an implementation detail, it
@@ -80,8 +75,9 @@ Mathematically there is something to prove. The main point is proved in the auxi
 admits as basis of neighborhoods in the quotient topology the sets `{x | ‖x‖ < ε}` for positive `ε`.
 
 Once this mathematical point is settled, we have two topologies that are propositionally equal. This
-is not good enough for the type class system. As usual we ensure *definitional* equality
-using forgetful inheritance, see Note [forgetful inheritance]. A (semi)-normed group structure
+is not good enough for the type class system. As usual we ensure _definitional_ equality
+using forgetful inheritance, see {library_note}`forgetful inheritance`.
+A (semi)-normed group structure
 includes a uniform space structure which includes a topological space structure, together
 with propositional fields asserting compatibility conditions.
 The usual way to define a `SeminormedAddCommGroup` is to let Lean build a uniform space structure
@@ -91,15 +87,15 @@ which uses the topological structure and the group structure to build the unifor
 uniform structure induces the correct topological structure by construction, but the fact that it
 is compatible with the norm is not obvious; this is where the mathematical content explained in
 the previous paragraph kicks in.
-
 -/
 
 @[expose] public section
 
-
 noncomputable section
 
-open Metric Set Topology NNReal
+open Metric Set NNReal
+
+open scoped Topology
 
 namespace QuotientGroup
 variable {M : Type*} [SeminormedCommGroup M] {S T : Subgroup M} {x : M ⧸ S} {m : M} {r ε : ℝ}
@@ -152,7 +148,8 @@ lemma norm_lt_iff : ‖x‖ < r ↔ ∃ m : M, ↑m = x ∧ ‖m‖ < r := by
 lemma nhds_one_hasBasis : (𝓝 (1 : M ⧸ S)).HasBasis (fun ε ↦ 0 < ε) fun ε ↦ {x | ‖x‖ < ε} := by
   have : ∀ ε : ℝ, mk '' ball (1 : M) ε = {x : M ⧸ S | ‖x‖ < ε} := by
     refine fun ε ↦ Set.ext <| forall_mk.2 fun x ↦ ?_
-    rw [ball_one_eq, mem_setOf_eq, norm_lt_iff, mem_image]
+    rw [ball_one_eq]
+    simp only [mem_image, mem_ofPred_eq, norm_lt_iff]
     exact exists_congr fun _ ↦ and_comm
   rw [← mk_one, nhds_eq, ← funext this]
   exact .map _ Metric.nhds_basis_ball
@@ -211,7 +208,7 @@ noncomputable instance instSeminormedCommGroup : SeminormedCommGroup (M ⧸ S) w
   __ := groupSeminorm.toSeminormedCommGroup
   uniformity_dist := by
     rw [uniformity_eq_comap_nhds_one_left, (nhds_one_hasBasis.comap _).eq_biInf]
-    simp only [dist, preimage_setOf_eq, norm_eq_groupSeminorm]
+    simp only [dist, preimage_ofPred_eq, norm_eq_groupSeminorm]
 
 variable (S) in
 /-- The quotient in the category of normed groups. -/
@@ -228,6 +225,13 @@ example :
 
 example [IsClosed (S : Set M)] :
     (instSeminormedCommGroup S) = NormedCommGroup.toSeminormedCommGroup := rfl
+
+@[to_additive]
+lemma image_mk_ball (m : M) (r : ℝ) : ((↑) '' ball m r : Set (M ⧸ S)) = ball (m : M ⧸ S) r := by
+  refine Set.ext <| mk_surjective.forall.2 fun x ↦ ?_
+  simp only [mem_image, mem_ball, dist_eq_norm_div, ← mk_div, norm_lt_iff]
+  apply (Equiv.divRight m).exists_congr
+  simp [mk_div, and_comm]
 
 /-- An isometric version of `Subgroup.quotientEquivOfEq`. -/
 @[to_additive /-- An isometric version of `AddSubgroup.quotientEquivOfEq`. -/]
@@ -259,7 +263,7 @@ def quotientQuotientIsometryEquivQuotient (h : S ≤ T) : (M ⧸ S) ⧸ T.map (m
 
 end QuotientGroup
 
-open QuotientAddGroup Metric Set Topology NNReal
+open QuotientAddGroup Metric Set NNReal
 
 variable {M N : Type*} [SeminormedAddCommGroup M] [SeminormedAddCommGroup N]
 
@@ -300,6 +304,7 @@ theorem ker_normedMk (S : AddSubgroup M) : S.normedMk.ker = S :=
 theorem norm_normedMk_le (S : AddSubgroup M) : ‖S.normedMk‖ ≤ 1 :=
   NormedAddGroupHom.opNorm_le_bound _ zero_le_one fun m => by simp [norm_mk_le_norm]
 
+set_option backward.isDefEq.respectTransparency.types false in
 theorem _root_.QuotientAddGroup.norm_lift_apply_le {S : AddSubgroup M} (f : NormedAddGroupHom M N)
     (hf : ∀ x ∈ S, f x = 0) (x : M ⧸ S) : ‖lift S f.toAddMonoidHom hf x‖ ≤ ‖f‖ * ‖x‖ := by
   cases (norm_nonneg f).eq_or_lt' with
@@ -382,7 +387,7 @@ theorem IsQuotient.norm_le {f : NormedAddGroupHom M N} (hquot : IsQuotient f) (m
   rw [hquot.norm]
   apply csInf_le
   · use 0
-    rintro _ ⟨m', -, rfl⟩
+    rintro - ⟨m', -, rfl⟩
     apply norm_nonneg
   · exact ⟨0, f.ker.zero_mem, by simp⟩
 
@@ -441,6 +446,10 @@ nonrec theorem Submodule.Quotient.norm_mk_lt {S : Submodule R M} (x : M ⧸ S) {
 
 theorem Submodule.Quotient.norm_mk_le (m : M) : ‖(Submodule.Quotient.mk m : M ⧸ S)‖ ≤ ‖m‖ :=
   norm_mk_le_norm
+
+theorem Submodule.Quotient.image_mk_ball (m : M) (r : ℝ) :
+    (Submodule.Quotient.mk '' ball m r : Set (M ⧸ S)) = ball (Submodule.Quotient.mk m) r :=
+  QuotientAddGroup.image_mk_ball (S := S.toAddSubgroup) m r
 
 instance Submodule.Quotient.instIsBoundedSMul (𝕜 : Type*)
     [SeminormedCommRing 𝕜] [Module 𝕜 M] [IsBoundedSMul 𝕜 M] [SMul 𝕜 R] [IsScalarTower 𝕜 R M] :

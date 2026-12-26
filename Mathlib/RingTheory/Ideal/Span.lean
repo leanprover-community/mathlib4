@@ -5,7 +5,6 @@ Authors: Kenny Lau, Chris Hughes, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Associated
 public import Mathlib.Algebra.Ring.Idempotent
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Ideal.Lattice
@@ -79,7 +78,7 @@ theorem span_eq : span (I : Set α) = I := by simp
 
 @[simp]
 theorem span_singleton_one : span ({1} : Set α) = ⊤ :=
-  (eq_top_iff_one _).2 <| subset_span <| mem_singleton _
+  (eq_top_iff_one _).2 <| subset_span <| mem_singleton_self _
 
 theorem isCompactElement_top : IsCompactElement (⊤ : Ideal α) := by
   simpa only [← span_singleton_one] using Submodule.singleton_span_isCompactElement 1
@@ -149,7 +148,7 @@ theorem zero_ne_one_of_proper {I : Ideal α} (h : I ≠ ⊤) : (0 : α) ≠ 1 :=
   I.ne_top_iff_one.1 h <| hz ▸ I.zero_mem
 
 theorem span_pair_comm {x y : α} : (span {x, y} : Ideal α) = span {y, x} := by
-  simp only [span_insert, sup_comm]
+  simp [span_insert, sup_comm]
 
 theorem mem_span_pair {x y z : α} : z ∈ span ({x, y} : Set α) ↔ ∃ a b, a * x + b * y = z :=
   Submodule.mem_span_pair
@@ -169,7 +168,7 @@ lemma span_range_eq_span_range_support (x : ι → α) :
   congr
   ext1 a
   simp only [mem_sdiff, mem_range, mem_singleton_iff]
-  exact ⟨fun ⟨⟨i, hi⟩, ha⟩ ↦ ⟨⟨i, mem_setOf.mpr (hi ▸ ha)⟩, hi⟩,
+  exact ⟨fun ⟨⟨i, hi⟩, ha⟩ ↦ ⟨⟨i, mem_ofPred.mpr (hi ▸ ha)⟩, hi⟩,
     fun ⟨j, hj⟩ ↦ ⟨⟨j.val, hj⟩, by grind⟩⟩
 
 end Semiring

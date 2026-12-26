@@ -5,10 +5,13 @@ Authors: Michael Rothgang, Samantha Naranjo Guevara
 -/
 module
 
-public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
 public import Mathlib.Analysis.Normed.Module.Shrink
-public import Mathlib.Topology.Algebra.Module.TransferInstance
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.LocalSourceTargetProperty
+
+import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import Mathlib.Geometry.Manifold.Notation
+import Mathlib.Topology.Algebra.Module.TransferInstance
 
 /-! # Smooth submersions
 
@@ -46,20 +49,23 @@ if there exist charts near `x` and `f x` in which `f` looks like the standard pr
   the set of points where `IsSubmersionAt(OfComplement)` holds is open.
 * `IsSubmersionAt.prodMap` and `IsSubmersion.prodMap`: the product of two submersions (at a point)
   is a submersion (at the product point).
+* `IsSubmersionAt.contMDiffAt`: if `f` is a submersion at `x`, it is `C^n` at `x`.
+* `IsSubmersion.contMDiff`: if `f` is a submersion, it is automatically `C^n`
+  in the sense of `ContMDiff`.
 
 ## Implementation notes
 
 The implementation strategy is identical to the one for immersions. See the implementation notes in
 `Mathlib/Geometry/Manifold/Immersion` for details on:
+
 * `IsSubmersionAt(OfComplement)`,
 * universe level issues for complements,
 * `small` and `smallEquiv` constructions.
 
 ## TODO
+
 * The converse to `IsSubmersionAtOfComplement.congr_F` also holds: any two complements are
   isomorphic, as they are isomorphic to the kernel of the differential `mfderiv I J f x`.
-* `IsSubmersionAt.contMDiffAt`: if f is a submersion at `x`, it is `C^n` at `x`.
-* `IsSubmersion.contMDiff`: if f is a submersion, it is `C^n`.
 * If `f` is a submersion at `x`, its differential `mfderiv I J f x` admits a continuous right
   inverse, in particular is surjective.
 * If `f : M → N` is a map between Banach manifolds, `mfderiv I J f x` having a continuous right
@@ -76,20 +82,18 @@ The implementation strategy is identical to the one for immersions. See the impl
 
 ## References
 
-* [Alexander Schmeding, *An introduction to infinite-dimensional differential geometry*]
-  [schmeding2023]
+* {cite "schmeding2023"}[Alexander Schmeding, _An introduction to infinite-dimensional differential
+  geometry_]
 * Note that Margelef-Roig and Dominguez have a slightly different definition of submersions.
 
-**Please do not work** on this file without prior discussion with Michael Rothgang.
-This will be the topic of Samantha Naranjo's master's thesis, and it's nice to coordinate.
-
+**Please talk** to Michael Rothgang before working on this file, to avoid duplicate work.
+The above TODOs are the topic of Samantha Naranjo's master's thesis; it's nicer to coordinate.
 -/
 
 public noncomputable section
 
-open scoped Topology ContDiff
-
-open Function Set
+open scoped Topology ContDiff Manifold
+open OpenPartialHomeomorph Function Set
 
 namespace Manifold
 
@@ -134,7 +138,8 @@ lemma isLocalSourceTargetProperty_submmersionAtProp :
     grind
 
 variable (F I J n) in
-/-- `f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `(u, v) ↦ u`.
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
@@ -142,7 +147,7 @@ NB. We don't know the particular atlasses used for `M` and `N`, so asking for `�
 in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E''` in `E`:
-being an immersion at `x` includes a choice of linear isomorphism between `E'' × F` and `E`.
+being an submersion at `x` includes a choice of linear isomorphism between `E'' × F` and `E`.
 While the particular choice of complement is often not important, choosing a complement is useful
 in some settings, such as proving that embedded submanifolds are locally given either by an
 immersion or a submersion.
@@ -154,7 +159,8 @@ def IsSubmersionAtOfComplement (f : M → N) (x : M) : Prop :=
 -- Lift the universe from `E`, to avoid a free universe parameter.
 
 variable (I J n) in
-/-- `f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
+/--
+`f : M → N` is a `C^n` submersion at `x` if there are charts `φ` and `ψ` of `M` and `N`
 around `x` and `f x`, respectively such that in these charts, `f` looks like `(u, v) ↦ u`.
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
@@ -236,6 +242,10 @@ lemma source_subset_preimage_source (h : IsSubmersionAtOfComplement F I J n f x)
     h.domChart.source ⊆ f ⁻¹' h.codChart.source :=
   LiftSourceTargetPropertyAt.source_subset_preimage_source h
 
+lemma mapsto_domChart_source_codChart_source (h : IsSubmersionAtOfComplement F I J n f x) :
+    MapsTo f h.domChart.source h.codChart.source :=
+  h.source_subset_preimage_source
+
 /-- A linear equivalence `E ≃L[𝕜] E'' × F` which belongs to the data of a submersion `f` at `x`:
 the particular equivalence is arbitrary, but this choice matches the witnesses given by
 `h.domChart` and `h.codChart`. -/
@@ -250,7 +260,8 @@ lemma writtenInCharts (h : IsSubmersionAtOfComplement F I J n f x) :
 lemma property (h : IsSubmersionAtOfComplement F I J n f x) :
     LiftSourceTargetPropertyAt I J n f x (SubmersionAtProp F I J M N) := h
 
-/-- If `f` is a submersion at `x`, it maps its domain chart's target to its codomain chart's target:
+/--
+If `f` is a submersion at `x`, it maps its domain chart's target to its codomain chart's target:
 `(h.domChart.extend I).target` to `(h.domChart.extend J).target`.
 
 See `target_subset_preimage_target` for a version stated using preimages instead of images.
@@ -274,8 +285,8 @@ lemma target_subset_preimage_target (h : IsSubmersionAtOfComplement F I J n f x)
 /-- If `f` is a submersion at `x` and `g = f` on some neighbourhood of `x`,
 then `g` is a submersion at `x`. -/
 lemma congr_of_eventuallyEq (hf : IsSubmersionAtOfComplement F I J n f x) (hfg : f =ᶠ[𝓝 x] g) :
-    IsSubmersionAtOfComplement F I J n g x := by
-  exact LiftSourceTargetPropertyAt.congr_of_eventuallyEq
+    IsSubmersionAtOfComplement F I J n g x :=
+  LiftSourceTargetPropertyAt.congr_of_eventuallyEq
     isLocalSourceTargetProperty_submmersionAtProp hf.property hfg
 
 /-- If `f = g` on some neighbourhood of `x`,
@@ -308,7 +319,7 @@ mathematically, this is just the identity map; however, this is technically usef
 us to always work with `hf.smallComplement`. -/
 def smallEquiv (hf : IsSubmersionAtOfComplement F I J n f x) : F ≃L[𝕜] hf.smallComplement :=
   haveI := hf.small
-  ((equivShrink F).symm.continuousLinearEquiv 𝕜).symm
+  ((Shrink.addEquiv (α := F)).continuousLinearEquiv 𝕜).symm
 
 lemma trans_F (h : IsSubmersionAtOfComplement F I J n f x) (e : F ≃L[𝕜] F') :
     IsSubmersionAtOfComplement F' I J n f x := by
@@ -326,10 +337,9 @@ lemma congr_F (e : F ≃L[𝕜] F') :
 
 /- The set of points where `IsSubmersionAtOfComplement` holds is open. -/
 lemma _root_.isOpen_isSubmersionAtOfComplement :
-    IsOpen {x | IsSubmersionAtOfComplement F I J n f x} := by
-  exact IsOpen.liftSourceTargetPropertyAt
+    IsOpen {x | IsSubmersionAtOfComplement F I J n f x} :=
+  IsOpen.liftSourceTargetPropertyAt
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If `f: M → N` and `g: M' → N'` are submersions at `x` and `x'`, respectively,
 then `f × g: M × M' → N × N'` is a submersion at `(x, x')`. -/
 theorem prodMap {f : M → N} {g : M' → N'} {x' : M'}
@@ -343,15 +353,35 @@ theorem prodMap {f : M → N} {g : M' → N'} {x' : M'}
   rw [φ₁.extend_prod φ₂, ψ₁.extend_prod, PartialEquiv.prod_target, eqOn_prod_iff]
   exact ⟨fun x ⟨hx, hx'⟩ ↦ by simpa using hfprop hx, fun x ⟨hx, hx'⟩ ↦ by simpa using hgprop hx'⟩
 
-/-- If `f` is a submersion at `x` w.r.t. some complement `F`, it is a submersion at `x`.
+/--
+If `f` is a submersion at `x` w.r.t. some complement `F`, it is a submersion at `x`.
 
 Note that the proof contains a small formalisation-related subtlety: `F` can live in any universe,
 while being a submersion at `x` requires the existence of a complement in the same universe as
-the model normed space of `N`. This is solved by `smallComplement` and `smallEquiv`. -/
+the model normed space of `N`. This is solved by `smallComplement` and `smallEquiv`.
+-/
 lemma isSubmersionAt (h : IsSubmersionAtOfComplement F I J n f x) :
     IsSubmersionAt I J n f x := by
   use h.smallComplement, by infer_instance, by infer_instance
   exact (IsSubmersionAtOfComplement.congr_F h.smallEquiv).mp h
+
+/--
+If `f` is a `C^n` submersion at `x`, then `f` is `C^n` on its domain chart's source,
+in particular on an open neighbourhood of `x`.
+
+Prefer using `IsSubmersionAtOfComplement.contMDiffAt` instead.
+-/
+theorem contMDiffOn (h : IsSubmersionAtOfComplement F I J n f x) :
+    ContMDiffOn I J n f h.domChart.source := by
+  rw [← contMDiffOn_writtenInExtend_iff h.domChart_mem_maximalAtlas
+    h.codChart_mem_maximalAtlas le_rfl h.mapsto_domChart_source_codChart_source,
+    ← h.domChart.extend_target_eq_image_source]
+  have : CMDiff n (Prod.fst ∘ h.equiv) := by rw [contMDiff_iff_contDiff]; fun_prop
+  exact this.contMDiffOn.congr h.writtenInCharts
+
+/-- A `C^n` submersion at `x` is `C^n` at `x`. -/
+theorem contMDiffAt (h : IsSubmersionAtOfComplement F I J n f x) : CMDiffAt n f x :=
+  h.contMDiffOn.contMDiffAt (h.domChart.open_source.mem_nhds (mem_domChart_source h))
 
 end IsSubmersionAtOfComplement
 
@@ -492,21 +522,37 @@ theorem prodMap {f : M → N} {g : M' → N'} {x' : M'}
   hf.isSubmersionAtOfComplement_complement.prodMap hg.isSubmersionAtOfComplement_complement
     |>.isSubmersionAt
 
+/--
+If `f` is a submersion at `x`, then `f` is `C^n` on its domain chart's source,
+in particular on an open neighbourhood of `x`.
+
+Prefer using `IsSubmersionAt.contMDiffAt` instead
+-/
+theorem contMDiffOn (h : IsSubmersionAt I J n f x) : CMDiff[h.domChart.source] n f :=
+  h.isSubmersionAtOfComplement_complement.contMDiffOn
+
+/-- A `C^n` submersion at `x` is `C^n` at `x`. -/
+theorem contMDiffAt (h : IsSubmersionAt I J n f x) : CMDiffAt n f x :=
+  h.isSubmersionAtOfComplement_complement.contMDiffAt
+
 end IsSubmersionAt
 
 variable (F I J n) in
-/-- `f : M → N` is a `C^n` submersion if around each point `x ∈ M`,
+/--
+`f : M → N` is a `C^n` submersion if around each point `x ∈ M`,
 there are charts `φ` and `ψ` of `M` and `N` around `x` and `f x`, respectively
 such that in these charts, `f` looks like `(u, v) ↦ u`.
 
 In other words, `f` is a submersion at each `x ∈ M`.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E` in `E'`:
-being a submersion at `x` includes a choice of linear isomorphism between `E` and `E'' × F`. -/
+being a submersion at `x` includes a choice of linear isomorphism between `E` and `E'' × F`.
+-/
 def IsSubmersionOfComplement (f : M → N) : Prop := ∀ x, IsSubmersionAtOfComplement F I J n f x
 
 variable (I J n) in
-/-- `f : M → N` is a `C^n` submersion if around each point `x ∈ M`,
+/--
+`f : M → N` is a `C^n` submersion if around each point `x ∈ M`,
 there are charts `φ` and `ψ` of `M` and `N` around `x` and `f x`, respectively
 such that in these charts, `f` looks like `(u, v) ↦ u`.
 
@@ -547,7 +593,8 @@ theorem prodMap {f : M → N} {g : M' → N'}
     IsSubmersionOfComplement (F × F') (I.prod I') (J.prod J') n (Prod.map f g) :=
   fun ⟨x, x'⟩ ↦ (h x).prodMap (h' x')
 
-/-- If `f` is a submersion w.r.t. some complement `F`, it is a submersion.
+/--
+If `f` is a submersion w.r.t. some complement `F`, it is a submersion.
 
 Note that the proof contains a small formalisation-related subtlety: `F` can live in any universe,
 while being a submersion requires the existence of a complement in the same universe as
@@ -575,6 +622,10 @@ protected lemma id [IsManifold I n M] : IsSubmersionOfComplement PUnit I I n (@i
   have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
     rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
   simpa
+
+/-- A `C^n` submersion is `C^n` -/
+theorem contMDiff (h : IsSubmersionOfComplement F I J n f) : CMDiff n f :=
+  fun x ↦ (h x).contMDiffAt
 
 end IsSubmersionOfComplement
 
@@ -615,6 +666,10 @@ theorem prodMap {f : M → N} {g : M' → N'}
 protected lemma id [IsManifold I n M] : IsSubmersion I I n (@id M) := by
   use PUnit, by infer_instance, by infer_instance
   exact IsSubmersionOfComplement.id
+
+/-- A `C^n` submersion is `C^n` -/
+theorem contMDiff (h : IsSubmersion I J n f) : CMDiff n f :=
+  h.isSubmersionOfComplement_complement.contMDiff
 
 end IsSubmersion
 

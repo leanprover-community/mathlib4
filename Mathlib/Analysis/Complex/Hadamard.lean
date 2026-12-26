@@ -5,7 +5,6 @@ Authors: Xavier Généreux
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 
 /-!
@@ -15,7 +14,7 @@ In this file we present a proof of Hadamard's three-lines Theorem.
 
 ## Main result
 
-- `norm_le_interp_of_mem_verticalClosedStrip` :
+* `norm_le_interp_of_mem_verticalClosedStrip` :
   Hadamard three-line theorem: If `f` is a bounded function, continuous on
   `re ⁻¹' [l, u]` and differentiable on `re ⁻¹' (l, u)`, then for
   `M(x) := sup ((norm ∘ f) '' re ⁻¹' {x})`, that is `M(x)` is the supremum of the absolute value
@@ -24,32 +23,28 @@ In this file we present a proof of Hadamard's three-lines Theorem.
   This can be seen to be equivalent to the statement
   that `log M(re z)` is a convex function on `[0, 1]`.
 
-- `norm_le_interp_of_mem_verticalClosedStrip'` :
-  Variant of the above lemma in simpler terms. In particular, it makes no mention of the helper
-  functions defined in this file.
-
 ## Main definitions
 
-- `Complex.HadamardThreeLines.verticalStrip` :
+* `Complex.HadamardThreeLines.verticalStrip` :
     The vertical strip defined by : `re ⁻¹' Ioo a b`
 
-- `Complex.HadamardThreeLines.verticalClosedStrip` :
+* `Complex.HadamardThreeLines.verticalClosedStrip` :
     The vertical strip defined by : `re ⁻¹' Icc a b`
 
-- `Complex.HadamardThreeLines.sSupNormIm` :
+* `Complex.HadamardThreeLines.sSupNormIm` :
     The supremum function on vertical lines defined by : `sSup {|f(z)| : z.re = x}`
 
-- `Complex.HadamardThreeLines.interpStrip` :
+* `Complex.HadamardThreeLines.interpStrip` :
     The interpolation between the `sSupNormIm` on the edges of the vertical strip `re⁻¹ [0, 1]`.
 
-- `Complex.HadamardThreeLines.interpStrip` :
+* `Complex.HadamardThreeLines.interpStrip` :
     The interpolation between the `sSupNormIm` on the edges of any vertical strip.
 
-- `Complex.HadamardThreeLines.invInterpStrip` :
+* `Complex.HadamardThreeLines.invInterpStrip` :
     Inverse of the interpolation between the `sSupNormIm` on the edges of the
     vertical strip `re⁻¹ [0, 1]`.
 
-- `Complex.HadamardThreeLines.F` :
+* `Complex.HadamardThreeLines.F` :
     Function defined by `f` times `invInterpStrip`. Convenient form for proofs.
 
 ## Note
@@ -60,8 +55,9 @@ We then use a limit argument to cover the case when either of the sides are `0`.
 
 @[expose] public section
 
+open Set Filter Function Complex
 
-open Set Filter Function Complex Topology
+open scoped Topology
 
 namespace Complex
 namespace HadamardThreeLines
@@ -88,7 +84,8 @@ In other words, this is the inverse of the right side of the target inequality:
 `|f(z)| ≤ |M(0) ^ (1-z)| * |M(1) ^ z|`.
 
 Shifting this by a positive epsilon allows us to prove the case when either of the boundaries
-is zero. -/
+is zero.
+-/
 noncomputable def invInterpStrip (ε : ℝ) : ℂ :=
   (ε + sSupNormIm f 0) ^ (z - 1) * (ε + sSupNormIm f 1) ^ (-z)
 
@@ -98,7 +95,7 @@ noncomputable def F [NormedSpace ℂ E] (ε : ℝ) := fun z ↦ invInterpStrip f
 /-- `sSup` of `norm` is nonneg applied to the image of `f` on the vertical line `re z = x` -/
 lemma sSupNormIm_nonneg (x : ℝ) : 0 ≤ sSupNormIm f x := by
   apply Real.sSup_nonneg
-  rintro y ⟨z1, _, hz2⟩
+  rintro y ⟨z1, -, hz2⟩
   simp only [← hz2, comp, norm_nonneg]
 
 /-- `sSup` of `norm` translated by `ε > 0` is positive applied to the image of `f` on the
@@ -134,10 +131,10 @@ lemma norm_le_sSupNormIm (f : ℂ → E) (z : ℂ) (hD : z ∈ verticalClosedStr
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1)) :
     ‖f z‖ ≤ sSupNormIm f (z.re) := by
   refine le_csSup ?_ ?_
-  · revert hB; gcongr
+  · gconvert hB
     exact preimage_mono (singleton_subset_iff.mpr hD)
   · apply mem_image_of_mem (norm ∘ f)
-    simp only [mem_preimage, mem_singleton]
+    simp only [mem_preimage, mem_singleton_self]
 
 /-- Alternative version of `norm_le_sSupNormIm` with a strict inequality and a positive `ε`. -/
 lemma norm_lt_sSupNormIm_eps (f : ℂ → E) (ε : ℝ) (hε : ε > 0) (z : ℂ)
@@ -147,6 +144,7 @@ lemma norm_lt_sSupNormIm_eps (f : ℂ → E) (ε : ℝ) (hε : ε > 0) (z : ℂ)
 
 variable [NormedSpace ℂ E]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- When the function `f` is bounded above on a vertical strip, then so is `F`. -/
 lemma F_BddAbove (f : ℂ → E) (ε : ℝ) (hε : ε > 0)
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1)) :
@@ -242,7 +240,8 @@ In other words, this is the right side of the target inequality:
 `|f(z)| ≤ |M(0) ^ (1-z)| * |M(1) ^ z|`.
 
 Note that if `sSupNormIm f 0 = 0 ∨ sSupNormIm f 1 = 0` then the power is not continuous
-since `0 ^ 0 = 1`. Hence the use of `ite`. -/
+since `0 ^ 0 = 1`. Hence the use of `ite`.
+-/
 noncomputable def interpStrip (z : ℂ) : ℂ :=
   if sSupNormIm f 0 = 0 ∨ sSupNormIm f 1 = 0
     then 0
@@ -251,12 +250,12 @@ noncomputable def interpStrip (z : ℂ) : ℂ :=
 /-- Rewrite for `InterpStrip` when `0 < sSupNormIm f 0` and `0 < sSupNormIm f 1`. -/
 lemma interpStrip_eq_of_pos (z : ℂ) (h0 : 0 < sSupNormIm f 0) (h1 : 0 < sSupNormIm f 1) :
     interpStrip f z = sSupNormIm f 0 ^ (1 - z) * sSupNormIm f 1 ^ z := by
-  simp only [ne_of_gt h0, ne_of_gt h1, interpStrip, if_false, or_false]
+  simp only [ne_of_gt h0, ne_of_gt h1, interpStrip, ite_false, or_false]
 
 /-- Rewrite for `InterpStrip` when `0 = sSupNormIm f 0` or `0 = sSupNormIm f 1`. -/
 lemma interpStrip_eq_of_zero (z : ℂ) (h : sSupNormIm f 0 = 0 ∨ sSupNormIm f 1 = 0) :
     interpStrip f z = 0 :=
-  if_pos h
+  ite_eq_left h
 
 /-- Rewrite for `InterpStrip` on the open vertical strip. -/
 lemma interpStrip_eq_of_mem_verticalStrip (z : ℂ) (hz : z ∈ verticalStrip 0 1) :
@@ -319,7 +318,7 @@ lemma scale_bddAbove {f : ℂ → E} {l u : ℝ} (hul : l < u)
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip l u)) :
     BddAbove ((norm ∘ scale f l u) '' verticalClosedStrip 0 1) := by
   refine hB.mono ?_
-  rintro _ ⟨z, hz, rfl⟩
+  rintro - ⟨z, hz, rfl⟩
   exact ⟨l + z * (u - l), scale_id_mem_verticalClosedStrip_of_mem_verticalClosedStrip hul hz, rfl⟩
 
 /-- A bound to the norm of `f` on the line `z.re = l` induces a bound to the norm of
@@ -410,7 +409,7 @@ lemma norm_le_interpStrip_of_mem_verticalClosedStrip_eps (ε : ℝ) (hε : ε > 
   · simp only [Real.rpow_pos_of_pos (sSupNormIm_eps_pos f hε _) z.re]
   · simp only [Real.rpow_pos_of_pos (sSupNormIm_eps_pos f hε _) (1 - z.re)]
 
-lemma eventuallyle (z : ℂ) (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1))
+lemma eventuallyLE (z : ℂ) (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1))
     (hd : DiffContOnCl ℂ f (verticalStrip 0 1)) (hz : z ∈ verticalStrip 0 1) :
     (fun _ : ℝ ↦ ‖f z‖) ≤ᶠ[𝓝[>] 0]
     (fun ε ↦ ‖((ε + sSupNormIm f 0) ^ (1 - z) * (ε + sSupNormIm f 1) ^ z : ℂ)‖) := by
@@ -418,15 +417,17 @@ lemma eventuallyle (z : ℂ) (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip
     norm_le_interpStrip_of_mem_verticalClosedStrip_eps f ε hε z hB hd
       (mem_of_mem_of_subset hz (preimage_mono Ioo_subset_Icc_self))
 
+@[deprecated (since := "2026-09-17")] alias eventuallyle := eventuallyLE
+
 lemma norm_le_interpStrip_of_mem_verticalStrip_zero (z : ℂ)
     (hd : DiffContOnCl ℂ f (verticalStrip 0 1))
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1)) (hz : z ∈ verticalStrip 0 1) :
     ‖f z‖ ≤ ‖interpStrip f z‖ := by
-  apply tendsto_le_of_eventuallyLE _ _ (eventuallyle f z hB hd hz)
+  apply tendsto_le_of_eventuallyLE _ _ (eventuallyLE f z hB hd hz)
   · simp only [tendsto_const_nhds_iff]
   -- Proof that we can let epsilon tend to zero.
   · rw [interpStrip_eq_of_mem_verticalStrip _ _ hz]
-    convert! ContinuousWithinAt.tendsto _ using 2
+    convert ContinuousWithinAt.tendsto _ using 2
     · simp only [ofReal_zero, zero_add]
     · simp_rw [← ofReal_add]
       have : ∀ x ∈ Ioi 0, (x + sSupNormIm f 0) ^ (1 - z.re) * (x + sSupNormIm f 1) ^ z.re
@@ -465,8 +466,8 @@ lemma norm_le_interpStrip_of_mem_verticalClosedStrip₀₁ (f : ℂ → E) {z : 
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1)) :
     ‖f z‖ ≤ ‖interpStrip f z‖ := by
   apply le_on_closure (fun w hw ↦ norm_le_interpStrip_of_mem_verticalStrip_zero f w hd hB hw)
-    (Continuous.comp_continuousOn' continuous_norm hd.2)
-    (Continuous.comp_continuousOn' continuous_norm (diffContOnCl_interpStrip f).2)
+    (Continuous.comp_continuousOn' continuous_norm hd.continuousOn)
+    (Continuous.comp_continuousOn' continuous_norm (diffContOnCl_interpStrip f).continuousOn)
   rwa [verticalClosedStrip, ← closure_Ioo zero_ne_one, ← closure_preimage_re] at hz
 
 /-- **Hadamard three-line theorem** on `re ⁻¹' [0, 1]` (Variant in simpler terms): Let `f` be a
@@ -474,7 +475,7 @@ bounded function, continuous on the closed strip `re ⁻¹' [0, 1]` and differen
 `re ⁻¹' (0, 1)`. If, for all `z.re = 0`, `‖f z‖ ≤ a` for some `a ∈ ℝ` and, similarly, for all
 `z.re = 1`, `‖f z‖ ≤ b` for some `b ∈ ℝ` then for all `z` in the closed strip
 `re ⁻¹' [0, 1]` the inequality `‖f(z)‖ ≤ a ^ (1 - z.re) * b ^ z.re` holds. -/
-lemma norm_le_interp_of_mem_verticalClosedStrip₀₁' (f : ℂ → E) {z : ℂ} {a b : ℝ}
+lemma norm_le_interp_of_mem_verticalClosedStrip₀₁ (f : ℂ → E) {z : ℂ} {a b : ℝ}
     (hz : z ∈ verticalClosedStrip 0 1) (hd : DiffContOnCl ℂ f (verticalStrip 0 1))
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 0 1))
     (ha : ∀ z ∈ re ⁻¹' {0}, ‖f z‖ ≤ a) (hb : ∀ z ∈ re ⁻¹' {1}, ‖f z‖ ≤ b) :
@@ -509,13 +510,15 @@ lemma norm_le_interp_of_mem_verticalClosedStrip₀₁' (f : ℂ → E) {z : ℂ}
     · use ‖(f 0)‖, 0
       simp
   · apply Real.rpow_le_rpow (sSupNormIm_nonneg f _) _ hz.1
-    · rw [sSupNormIm]
-      apply csSup_le _
-      · simpa [comp_apply, mem_image, forall_exists_index,
-          and_imp, forall_apply_eq_imp_iff₂] using hb
-      · use ‖(f 1)‖, 1
-        simp only [mem_preimage, one_re, mem_singleton_iff, comp_apply,
-          and_self]
+    rw [sSupNormIm]
+    apply csSup_le _
+    · simpa [comp_apply, mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂] using hb
+    · use ‖(f 1)‖, 1
+      simp
+
+@[deprecated (since := "2026-11-23")]
+alias norm_le_interp_of_mem_verticalClosedStrip₀₁' :=
+  Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip₀₁
 
 /-- The transformation on ℂ that is used for `scale` maps the strip ``re ⁻¹' (l, u)``
   to the strip ``re ⁻¹' (0, 1)``. -/
@@ -604,17 +607,21 @@ bounded function, continuous on the closed strip `re ⁻¹' [l, u]` and differen
 `re ⁻¹' [l, u]` the inequality
 `‖f(z)‖ ≤ a ^ (1 - (z.re - l) / (u - l)) * b ^ ((z.re - l) / (u - l))`
 holds. -/
-lemma norm_le_interp_of_mem_verticalClosedStrip' {f : ℂ → E} {z : ℂ} {a b l u : ℝ}
+lemma norm_le_interp_of_mem_verticalClosedStrip {f : ℂ → E} {z : ℂ} {a b l u : ℝ}
     (hul : l < u) (hz : z ∈ verticalClosedStrip l u) (hd : DiffContOnCl ℂ f (verticalStrip l u))
     (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip l u))
     (ha : ∀ z ∈ re ⁻¹' {l}, ‖f z‖ ≤ a) (hb : ∀ z ∈ re ⁻¹' {u}, ‖f z‖ ≤ b) :
     ‖f z‖ ≤ a ^ (1 - (z.re - l) / (u - l)) * b ^ ((z.re - l) / (u - l)) := by
-  have hgoal := norm_le_interp_of_mem_verticalClosedStrip₀₁' (scale f l u)
+  have hgoal := norm_le_interp_of_mem_verticalClosedStrip₀₁ (scale f l u)
     (mem_verticalClosedStrip_of_scale_id_mem_verticalClosedStrip hul hz) (scale_diffContOnCl hul hd)
     (scale_bddAbove hul hB) (scale_bound_left ha) (scale_bound_right hb)
   simp only [scale, smul_eq_mul, sub_re] at hgoal
   rw [fun_arg_eq hul, bound_exp_eq hul] at hgoal
   exact hgoal
+
+@[deprecated (since := "2026-11-23")]
+alias norm_le_interp_of_mem_verticalClosedStrip' :=
+  Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip
 
 end HadamardThreeLines
 end Complex

@@ -5,14 +5,11 @@ Authors: Antoine Chambert-Loir, María Inés de Frutos-Fernández
 -/
 module
 
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.RingTheory.Ideal.BigOperators
 public import Mathlib.RingTheory.MvPowerSeries.PiTopology
-public import Mathlib.RingTheory.MvPowerSeries.Trunc
 public import Mathlib.Topology.Algebra.Algebra
-public import Mathlib.Topology.Algebra.TopologicallyNilpotent
-public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.UniformRing
+
+import Mathlib.RingTheory.Ideal.BigOperators
 
 /-! # Evaluation of multivariate power series
 
@@ -24,13 +21,13 @@ consisting of ideals.
 
 Given `φ : R →+* S`, `a : σ → S`, and `f : MvPowerSeries σ R`,
 `MvPowerSeries.eval₂ f φ a` is the evaluation of the multivariate power series `f` at `a`.
-It `f` is (the coercion of) a polynomial, it coincides with the evaluation of that polynomial.
+If `f` is (the coercion of) a polynomial, it coincides with the evaluation of that polynomial.
 Otherwise, it is defined by density from polynomials;
 its values are irrelevant unless `φ` is continuous and `a` satisfies two conditions
 bundled in `MvPowerSeries.HasEval a` :
-  - for all `s : σ`, `a s` is topologically nilpotent,
-    meaning that `(a s) ^ n` tends to 0 when `n` tends to infinity
-  - when `a s` tends to zero for the filter of cofinite subsets of `σ`.
+* for all `s : σ`, `a s` is topologically nilpotent,
+  meaning that `(a s) ^ n` tends to 0 when `n` tends to infinity
+* when `a s` tends to zero for the filter of cofinite subsets of `σ`.
 
 Under `Continuous φ` and `HasEval a`, the following lemmas furnish the properties of evaluation:
 
@@ -39,14 +36,13 @@ Under `Continuous φ` and `HasEval a`, the following lemmas furnish the properti
 * `MvPowerSeries.uniformContinuous_eval₂`: uniform continuity of the evaluation
 * `MvPowerSeries.continuous_eval₂`: continuity of the evaluation
 * `MvPowerSeries.eval₂_eq_tsum`: the evaluation is given by the sum of its monomials, evaluated.
-
 -/
 
 @[expose] public section
 
 namespace MvPowerSeries
 
-open Topology
+open scoped Topology
 
 open Filter MvPolynomial RingHom Set TopologicalSpace UniformSpace
 
@@ -92,7 +88,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
     (c : σ → S) {x : σ → S} (hx : HasEval x) : HasEval (x * c) :=
   mul_comm x c ▸ HasEval.mul_left c hx
 
-/-- [Bourbaki, *Algebra*, chap. 4, §4, n°3, Prop. 4 (i) (a & b)][bourbaki1981]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
 theorem HasEval.map (hφ : Continuous φ) {a : σ → R} (ha : HasEval a) :
     HasEval (fun s ↦ φ (a s)) where
   hpow s := (ha.hpow s).map hφ
@@ -139,7 +135,6 @@ set_option backward.privateInPublic true in
 private instance : UniformSpace (MvPolynomial σ R) :=
   comap toMvPowerSeries inferInstance
 
-set_option backward.privateInPublic true in
 /-- The induced uniform structure of MvPolynomial σ R is an additive group uniform structure -/
 private instance [IsUniformAddGroup R] : IsUniformAddGroup (MvPolynomial σ R) :=
   IsUniformAddGroup.comap coeToMvPowerSeries.ringHom
@@ -196,10 +191,12 @@ theorem _root_.MvPolynomial.toMvPowerSeries_uniformContinuous
 
 variable (φ a)
 open scoped Classical in
-/-- Evaluation of a multivariate power series at `f` at a point `a : σ → S`.
+/--
+Evaluation of a multivariate power series at `f` at a point `a : σ → S`.
 
 It coincides with the evaluation of `f` as a polynomial if `f` is the coercion of a polynomial.
-Otherwise, it is only relevant if `φ` is continuous and `HasEval a`. -/
+Otherwise, it is only relevant if `φ` is continuous and `HasEval a`.
+-/
 noncomputable def eval₂ (f : MvPowerSeries σ R) : S :=
   if H : ∃ p : MvPolynomial σ R, p = f then (MvPolynomial.eval₂ φ a H.choose)
   else IsDenseInducing.extend toMvPowerSeries_isDenseInducing (MvPolynomial.eval₂ φ a) f
@@ -208,7 +205,7 @@ noncomputable def eval₂ (f : MvPowerSeries σ R) : S :=
 theorem eval₂_coe (f : MvPolynomial σ R) :
     MvPowerSeries.eval₂ φ a f = MvPolynomial.eval₂ φ a f := by
   have : ∃ p : MvPolynomial σ R, (p : MvPowerSeries σ R) = f := ⟨f, rfl⟩
-  rw [eval₂, dif_pos this]
+  rw [eval₂, dite_eq_left this]
   congr
   rw [← MvPolynomial.coe_inj, this.choose_spec]
 
@@ -298,7 +295,7 @@ theorem comp_eval₂ (hφ : Continuous φ) (ha : HasEval a)
     simp only [Function.comp_apply, eval₂_coe]
     rw [← MvPolynomial.coe_eval₂Hom, ← comp_apply, MvPolynomial.comp_eval₂Hom,
       MvPolynomial.coe_eval₂Hom]
-  · simp only [coe_comp, Continuous.comp hε hφ]
+  · simp [Continuous.comp hε hφ]
 
 variable [Algebra R S] [ContinuousSMul R S]
 
@@ -306,12 +303,13 @@ variable [Algebra R S] [ContinuousSMul R S]
 noncomputable def aeval (ha : HasEval a) : MvPowerSeries σ R →ₐ[R] S where
   toRingHom := MvPowerSeries.eval₂Hom (continuous_algebraMap R S) ha
   commutes' r := by
-    simp only [toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
+    simp only [toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
+      MonoidHom.coe_ofClass]
     rw [← c_eq_algebraMap, coe_eval₂Hom, eval₂_C]
 
 theorem coe_aeval (ha : HasEval a) :
     ↑(aeval ha) = eval₂ (algebraMap R S) a := by
-  simp only [aeval, AlgHom.coe_mk, coe_eval₂Hom]
+  simp [aeval, coe_eval₂Hom]
 
 theorem continuous_aeval (ha : HasEval a) :
     Continuous (aeval ha : MvPowerSeries σ R → S) := by
@@ -353,10 +351,10 @@ theorem comp_aeval (ha : HasEval a)
     ε.comp (aeval ha) = aeval (ha.map hε) := by
   apply DFunLike.ext'
   simp only [AlgHom.coe_comp, coe_aeval ha]
-  rw [← RingHom.coe_coe,
-    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous (ε : S →+* T) from hε), coe_aeval]
+  rw [← AlgHom.coe_toRingHom,
+    comp_eval₂ (continuous_algebraMap R S) ha (show Continuous ε from hε), coe_aeval]
   congr!
-  simp only [AlgHom.comp_algebraMap_of_tower]
+  simp
 
 end Evaluation
 

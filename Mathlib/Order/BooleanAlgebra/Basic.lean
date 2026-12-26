@@ -16,14 +16,14 @@ classes related to Boolean algebras as defined in `Mathlib/Order/BooleanAlgebra/
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations>
-* [*Postulates for Boolean Algebras and Generalized Boolean Algebras*, M.H. Stone][Stone1935]
-* [*Lattice Theory: Foundation*, George Grätzer][Gratzer2011]
+* {url}`https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations`
+* {cite "Stone1935"}[M. H. Stone,
+  _Postulates for Boolean Algebras and Generalized Boolean Algebras_]
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
 
 ## Tags
 
 generalized Boolean algebras, Boolean algebras, lattices, sdiff, compl
-
 -/
 
 public section
@@ -37,10 +37,9 @@ variable {α : Type u} {β : Type*} {x y z : α}
 
 Some of the lemmas in this section are from:
 
-* [*Lattice Theory: Foundation*, George Grätzer][Gratzer2011]
-* <https://ncatlab.org/nlab/show/relative+complement>
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
-
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
+* {url}`https://ncatlab.org/nlab/show/relative+complement`
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 -/
 
 -- We might want an `IsCompl_of` predicate (for relative complements) generalizing `IsCompl`,
@@ -142,9 +141,11 @@ instance (priority := 100) GeneralizedBooleanAlgebra.toGeneralizedCoheytingAlgeb
         _ ≤ x ⊔ z ⊔ x := sup_le_sup_right h x
         _ ≤ z ⊔ x := by rw [sup_assoc, sup_comm, sup_assoc, sup_idem])⟩
 
+@[grind .]
 theorem disjoint_sdiff_self_left : Disjoint (y \ x) x :=
   disjoint_iff_inf_le.mpr inf_sdiff_self_left.le
 
+@[grind .]
 theorem disjoint_sdiff_self_right : Disjoint x (y \ x) :=
   disjoint_iff_inf_le.mpr inf_sdiff_self_right.le
 
@@ -154,6 +155,8 @@ lemma le_sdiff : x ≤ y \ z ↔ x ≤ y ∧ Disjoint x z :=
 
 @[simp] lemma sdiff_eq_left : x \ y = x ↔ Disjoint x y :=
   ⟨fun h ↦ disjoint_sdiff_self_left.mono_left h.ge, Disjoint.sdiff_eq_left⟩
+
+grind_pattern sdiff_eq_left => x \ y, Disjoint x y
 
 /- TODO: we could make an alternative constructor for `GeneralizedBooleanAlgebra` using
 `Disjoint x (y \ x)` and `x ⊔ (y \ x) = y` as axioms. -/
@@ -191,7 +194,7 @@ theorem inf_sdiff_eq_bot_iff (hz : z ≤ y) (hx : x ≤ y) : z ⊓ y \ x = ⊥ �
 
 -- cf. `IsCompl.left_le_iff` and `IsCompl.right_le_iff`
 theorem le_iff_eq_sup_sdiff (hz : z ≤ y) (hx : x ≤ y) : x ≤ z ↔ y = z ⊔ y \ x :=
-  ⟨fun H => (sup_sdiff_cancel' H hz).symm,
+  ⟨fun H => (sup_sdiff_cancel H hz).symm,
     fun H => by
     conv_lhs at H => rw [← sup_sdiff_cancel_right hx]
     refine le_of_inf_le_sup_le ?_ H.le
@@ -290,10 +293,6 @@ theorem sdiff_eq_comm (hy : y ≤ x) (hz : z ≤ x) : x \ y = z ↔ x \ z = y :=
 theorem sdiff_right_inj (hxz : x ≤ z) (hyz : y ≤ z) : z \ x = z \ y ↔ x = y :=
   ⟨fun h => by rw [← sdiff_sdiff_eq_self hxz, h, sdiff_sdiff_eq_self hyz], congrArg (z \ ·)⟩
 
-@[deprecated sdiff_right_inj (since := "2026-04-16")]
-theorem eq_of_sdiff_eq_sdiff (hxz : x ≤ z) (hyz : y ≤ z) (h : z \ x = z \ y) : x = y :=
-  (sdiff_right_inj hxz hyz).mp h
-
 theorem sdiff_le_sdiff_iff_le (hx : x ≤ z) (hy : y ≤ z) : z \ x ≤ z \ y ↔ y ≤ x := by
   refine ⟨fun h ↦ ?_, sdiff_le_sdiff_left⟩
   rw [← sdiff_sdiff_eq_self hx, ← sdiff_sdiff_eq_self hy]
@@ -352,7 +351,7 @@ lemma inf_sdiff_left_comm (a b c : α) : a ⊓ (b \ c) = b ⊓ (a \ c) := by
   simp_rw [← inf_sdiff_assoc, inf_comm]
 
 theorem inf_sdiff_distrib_left (a b c : α) : a ⊓ b \ c = (a ⊓ b) \ (a ⊓ c) := by
-  rw [sdiff_inf, sdiff_eq_bot_iff.2 inf_le_left, bot_sup_eq, inf_sdiff_assoc]
+  rw [sdiff_inf, (sdiff_eq_bot_iff (α := α)).2 inf_le_left, bot_sup_eq, inf_sdiff_assoc]
 
 theorem inf_sdiff_distrib_right (a b c : α) : a \ b ⊓ c = (a ⊓ c) \ (b ⊓ c) := by
   simp_rw [inf_comm _ c, inf_sdiff_distrib_left]
@@ -391,7 +390,6 @@ instance Pi.instGeneralizedBooleanAlgebra {ι : Type*} {α : ι → Type*}
   inf_inf_sdiff := fun f g => funext fun a => inf_inf_sdiff (f a) (g a)
 
 end GeneralizedBooleanAlgebra
-
 
 /-!
 ### Boolean algebras

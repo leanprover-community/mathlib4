@@ -2,6 +2,9 @@ module
 import Mathlib.Tactic.TFAE
 import Mathlib.Tactic.SuccessIfFailWithMsg
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open List
 set_option autoImplicit true
 
@@ -133,7 +136,7 @@ example : TFAE [P, Q] := by
   tfae_have 2 ← 1 := fun p => ?Qgoal
   case Qgoal => exact pq p
   refine ?a
-  fail_if_success (tfae_have 1 ← 2 := ((?a).out 1 2 sorry sorry).mpr)
+  fail_if_success (tfae_have 1 ← 2 := ((?a).out 2 3 sorry sorry).mpr)
   tfae_have 2 → 1 := qp
   tfae_finish
 

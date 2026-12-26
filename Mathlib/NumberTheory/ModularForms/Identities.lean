@@ -5,9 +5,8 @@ Authors: Chris Birkbeck
 -/
 module
 
-public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
-public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.NumberTheory.ModularForms.Cusps
+public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
 /-!
 # Identities of ModularForms and SlashInvariantForms
@@ -17,8 +16,6 @@ Collection of useful identities of modular forms.
 
 public section
 
-noncomputable section
-
 open ModularForm UpperHalfPlane Matrix CongruenceSubgroup Matrix.SpecialLinearGroup MatrixGroups
 
 namespace SlashInvariantForm
@@ -27,7 +24,7 @@ theorem vAdd_apply_of_mem_strictPeriods {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
     {F : Type*} [FunLike F ℍ ℂ] [SlashInvariantFormClass F Γ k]
     (f : F) (τ : ℍ) {h : ℝ} (hH : h ∈ Γ.strictPeriods) :
     f (h +ᵥ τ) = f τ := by
-  rw [← congr_fun (slash_action_eqn f _ <| Γ.mem_strictPeriods_iff.mp hH) τ]
+  rw [← congr($(slash_action_eqn f _ <| Γ.mem_strictPeriods_iff.mp hH) τ)]
   suffices GeneralLinearGroup.upperRightHom h • τ = h +ᵥ τ by
     simp_rw [slash_def, this]
     simp [σ, denom, GeneralLinearGroup.val_det_apply, denom]
@@ -47,7 +44,7 @@ theorem T_zpow_width_invariant (N : ℕ) (k n : ℤ) (f : SlashInvariantForm (Ga
 lemma slash_S_apply (f : ℍ → ℂ) (k : ℤ) (z : ℍ) :
     (f ∣[k] ModularGroup.S) z = f (.mk _ z.im_inv_neg_coe_pos) * z ^ (-k) := by
   rw [SL_slash_apply, modular_S_smul]
-  simp [ModularGroup.S, denom]
+  simp [denom]
 
 section Generators
 
@@ -56,12 +53,12 @@ theorem slash_action_generators {f : ℍ → ℂ} {Γ : Subgroup (GL (Fin 2) ℝ
     (∀ γ ∈ Γ, f ∣[k] γ = f) ↔ (∀ γ ∈ s, f ∣[k] γ = f) := by
   constructor <;> intro h γ hγ
   · exact h γ (hΓ ▸ Subgroup.mem_closure_of_mem hγ)
-  · apply Subgroup.closure_induction (p := fun γ _ ↦ f ∣[k] γ = f) h (by simp)
-    · simp +contextual [SlashAction.slash_mul]
-    · intro x hx hf
-      rw [← hf, ← SlashAction.slash_mul]
-      simp [hf]
-    · simpa [← hΓ]
+  · rw [hΓ] at hγ
+    induction hγ using Subgroup.closure_induction with
+    | mem x hx => exact h x hx
+    | one => simp
+    | mul x y hx hy ihx ihy => simp [SlashAction.slash_mul, ihx, ihy]
+    | inv x hx hf => rw [← hf, ← SlashAction.slash_mul, hf, mul_inv_cancel, SlashAction.slash_one]
 
 end Generators
 

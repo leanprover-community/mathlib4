@@ -38,6 +38,7 @@ def PontryaginDual :=
   A →ₜ* Circle
 deriving TopologicalSpace
 
+/-- A discrete monoid has compact Pontryagin dual. -/
 instance [LocallyCompactSpace H] : LocallyCompactSpace (PontryaginDual H) := by
   let Vn : ℕ → Set Circle := fun n ↦ Circle.centeredArc (π / 2 ^ (n + 1))
   have hVn : ∀ n x, x ∈ Vn n ↔ |Complex.arg x| < π / 2 ^ (n + 1) :=
@@ -61,10 +62,6 @@ namespace PontryaginDual
 
 open ContinuousMonoidHom
 
-#adaptation_note /-- nightly-2026-03-31
-This `set_option` is necessary because of a compiler bug.
--/
-set_option backward.inferInstanceAs.wrap.data false in
 instance : CommGroup (PontryaginDual A) := inferInstanceAs (CommGroup (A →ₜ* Circle))
 
 deriving instance
@@ -81,15 +78,12 @@ theorem ext {ψ φ : PontryaginDual A} (h : ∀ a, ψ a = φ a) : ψ = φ :=
 theorem one_apply (a : A) : (1 : PontryaginDual A) a = 1 :=
   rfl
 
-/-- A discrete monoid has compact Pontryagin dual. -/
-add_decl_doc instLocallyCompactSpacePontryaginDual
-
 /-- A compact monoid has discrete Pontryagin dual. -/
 instance [CompactSpace A] : DiscreteTopology (PontryaginDual A) := by
   let V : Set (PontryaginDual A) := {ψ | Set.MapsTo ψ Set.univ (Circle.centeredArc (π / 2))}
   have hVopen : IsOpen V := by
     dsimp only [V]
-    exact isOpen_induced (ContinuousMap.isOpen_setOf_mapsTo isCompact_univ
+    exact isOpen_induced (ContinuousMap.isOpen_setOfPred_mapsTo isCompact_univ
       (Circle.isOpen_centeredArc (π / 2)))
   have hVeq : V = ({1} : Set (PontryaginDual A)) := by
     ext ψ

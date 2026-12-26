@@ -6,9 +6,9 @@ Jireh Loreaux
 -/
 module
 
-public meta import Lean.Elab.Tactic.Conv.Simp
 public meta import Lean.Elab.ConfigEval
-public import Mathlib.Logic.Basic
+public meta import Lean.Elab.Tactic.Conv.Simp
+public import Mathlib.Basic.Logic.Basic
 public import Mathlib.Tactic.Conv
 public import Mathlib.Tactic.Push.Attr
 public import Mathlib.Util.AtLocation
@@ -41,7 +41,7 @@ attribute [push ←] ne_eq
 -- TODO: lemmas involving `∃` should be tagged using `binderNameHint`,
 -- and lemmas involving `∀` would need manual rewriting to keep the binder name.
 attribute [push]
-  forall_const forall_and forall_or_left forall_or_right forall_eq forall_eq' forall_self_imp
+  forall_const forall_and forall_or_left forall_or_right forall_eq forall_eq' Classical.skolem
   exists_const exists_or exists_and_left exists_and_right exists_eq exists_eq'
   and_or_left and_or_right and_true true_and and_false false_and
   or_and_left or_and_right or_true true_or or_false false_or
@@ -78,8 +78,9 @@ declare_config_elab elabPushConfig Config
 /--
 `pushNegBuiltin` is a simproc for pushing `¬` in a way that can't be done
 using the `@[push]` attribute.
-- `¬ (p ∧ q)` turns into `p → ¬ q` or `¬ p ∨ ¬ q`, depending on the `distrib` configuration.
-- `¬ ∀ a, p` turns into `∃ a, ¬ p`, where the binder name `a` is preserved.
+
+* `¬ (p ∧ q)` turns into `p → ¬ q` or `¬ p ∨ ¬ q`, depending on the `distrib` configuration.
+* `¬ ∀ a, p` turns into `∃ a, ¬ p`, where the binder name `a` is preserved.
 -/
 private def pushNegBuiltin (cfg : Config) : Simp.Simproc := fun e => do
   let e := (← instantiateMVars e).cleanupAnnotations
@@ -127,8 +128,12 @@ def pushCore (head : Head) (cfg : Config) (disch? : Option Simp.Discharge) (tgt 
       (simpTheorems := #[])
       (congrTheorems := ← getSimpCongrTheorems)
   let methods := match disch? with
-    | none => { pre := pushStep head cfg }
-    | some disch => { pre := pushStep head cfg, discharge? := disch, wellBehavedDischarge := false }
+    | none => { pre := pushStep head cfg, post _ := return .continue }
+    | some disch => {
+      pre := pushStep head cfg,
+      post _ := return .continue,
+      discharge? := disch,
+      wellBehavedDischarge := false }
   (·.1) <$> Simp.main tgt ctx (methods := methods)
 
 /-- Try to rewrite using a `pull` lemma. -/
@@ -233,6 +238,7 @@ To instead move a constant closer to the head of the expression, use the `pull` 
 * `push (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
+
 * `push Not` is the same as `push ¬ _`, and it rewrites `¬ ∀ ε > 0, ∃ δ > 0, δ < ε` into
   `∃ ε > 0, ∀ δ > 0, ε ≤ δ`. Notably, this preserves the binder names.
 * `push _ ∈ _` rewrites `x ∈ {y} ∪ zᶜ` into `x = y ∨ ¬ x ∈ z`.
@@ -266,7 +272,7 @@ that negation. These include `by_cases!`, `contrapose!` and `by_contra!`.
 
 Example:
 
-```lean
+```code lean
 example (h : ¬ ∀ ε > 0, ∃ δ > 0, ∀ x, |x - x₀| ≤ δ → |f x - y₀| ≤ ε) :
     ∃ ε > 0, ∀ δ > 0, ∃ x, |x - x₀| ≤ δ ∧ ε < |f x - y₀| := by
   push_neg at h
@@ -297,9 +303,10 @@ with the `@[push]` attribute. `pull` works as both a tactic and a conv tactic.
 
 A lemma is considered a `pull` lemma if its reverse direction is a `push` lemma
 that actually moves the given constant away from the head. For example
-- `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
-- `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
-- `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
+
+* `not_or : ¬ (p ∨ q) ↔ ¬ p ∧ ¬ q` is a `pull` lemma, but `not_not : ¬ ¬ p ↔ p` is not.
+* `log_mul : log (x * y) = log x + log y` is a `pull` lemma, but `log_abs : log |x| = log x` is not.
+* `Pi.mul_def : f * g = fun (i : ι) => f i * g i` and `Pi.one_def : 1 = fun (x : ι) => 1` are both
   `pull` lemmas for `fun`, because every `push fun _ ↦ _` lemma is also considered a `pull` lemma.
 
 TODO: define a `@[pull]` attribute for tagging `pull` lemmas that are not `push` lemmas.
@@ -310,6 +317,7 @@ TODO: define a `@[pull]` attribute for tagging `pull` lemmas that are not `push`
 * `pull (disch := tac) c` uses the tactic `tac` to discharge any hypotheses for `@[push]` lemmas.
 
 Examples:
+
 * `pull _ ∈ _` rewrites `x ∈ y ∨ ¬ x ∈ z` into `x ∈ y ∪ zᶜ`.
 * `pull (disch := positivity) Real.log` rewrites `log a + 2 * log b` into `log (a * b ^ 2)`.
 * `pull fun _ ↦ _` rewrites `f ^ 2 + 5` into `fun x => f x ^ 2 + 5` where `f` is a function.

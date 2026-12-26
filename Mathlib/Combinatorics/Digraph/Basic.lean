@@ -5,8 +5,8 @@ Authors: Kyle Miller, Jack Cheverton, Jeremy Tan
 -/
 module
 
-public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Order.CompleteBooleanAlgebra
 
 /-!
 # Digraphs
@@ -28,7 +28,6 @@ of digraphs on `V`.
 
 * `Digraph` is a structure for relations. Unlike `SimpleGraph`, the relation does not need to be
   symmetric or irreflexive.
-
 * `CompleteAtomicBooleanAlgebra` instance: Under the subgraph relation, `Digraph` forms a
   `CompleteAtomicBooleanAlgebra`. In other words, this is the complete lattice of spanning subgraphs
   of the complete graph.
@@ -36,7 +35,7 @@ of digraphs on `V`.
 
 @[expose] public section
 
-open Finset Function
+open Function
 
 /--
 A digraph is a relation `Adj` on a vertex type `V`.

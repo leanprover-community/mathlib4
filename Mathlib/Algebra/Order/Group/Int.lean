@@ -14,7 +14,7 @@ public import Mathlib.Algebra.Order.Monoid.Defs
 This file contains the instance necessary to show that the integers are a linear ordered
 additive group.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 -/
 
 public section

@@ -15,7 +15,6 @@ public import Mathlib.CategoryTheory.Generator.Basic
 Let `c : ComplexShape ι` be a complex shape with no loop.
 If a category `C` has a separator, then `HomologicalComplex C c`
 has a separating family, and a separator when suitable coproducts exist.
-
 -/
 
 @[expose] public section
@@ -49,7 +48,7 @@ lemma isSeparating_separatingFamily :
   intro K L f g h
   ext j
   apply hX
-  rintro _ ⟨a⟩ p
+  rintro - ⟨a⟩ p
   have H := evalCompCoyonedaCorepresentable c (X a) j
   apply H.homEquiv.symm.injective
   simpa only [H.homEquiv_symm_comp] using! h _

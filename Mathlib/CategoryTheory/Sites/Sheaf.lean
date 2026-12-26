@@ -5,24 +5,23 @@ Authors: Kevin Buzzard, Bhavik Mehta
 -/
 module
 
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
-public import Mathlib.CategoryTheory.Limits.Yoneda
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
-public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 public import Mathlib.CategoryTheory.Sites.EqualizerSheafCondition
-public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal
+public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 
 /-!
 # Sheaves taking values in a category
 
 If C is a category with a Grothendieck topology, we define the notion of a sheaf taking values in
-an arbitrary category `A`. We follow the definition in https://stacks.math.columbia.edu/tag/00VR,
-noting that the presheaf of sets "defined above" can be seen in the comments between tags 00VQ and
-00VR on the page <https://stacks.math.columbia.edu/tag/00VL>. The advantage of this definition is
-that we need no assumptions whatsoever on `A` other than the assumption that the morphisms in `C`
-and `A` live in the same universe.
+an arbitrary category `A`. We follow the definition in
+{url}`https://stacks.math.columbia.edu/tag/00VR`, noting that the presheaf of sets "defined above"
+can be seen in the comments between tags 00VQ and 00VR on the page
+{url}`https://stacks.math.columbia.edu/tag/00VL`. The advantage of this definition is that we need
+no assumptions whatsoever on `A` other than the assumption that the morphisms in `C` and `A` live
+in the same universe.
 
 * An `A`-valued presheaf `P : Cᵒᵖ ⥤ A` is defined to be a sheaf (for the topology `J`) iff for
   every `E : A`, the type-valued presheaves of sets given by sending `U : Cᵒᵖ` to `Hom_{A}(E, P U)`
@@ -34,14 +33,14 @@ and `A` live in the same universe.
 * An alternate definition when `C` is small, has pullbacks and `A` has products is given by an
   equalizer condition `CategoryTheory.Presheaf.IsSheaf'`. This is equivalent to the earlier
   definition, shown in `CategoryTheory.Presheaf.isSheaf_iff_isSheaf'`.
-* When `A = Type`, this is *definitionally* equal to the equalizer condition for presieves in
+* When `A = Type`, this is _definitionally_ equal to the equalizer condition for presieves in
   `CategoryTheory.Sites.SheafOfTypes`.
 * When `A` has limits and there is a functor `s : A ⥤ Type` which is faithful, reflects isomorphisms
   and preserves limits, then `P : Cᵒᵖ ⥤ A` is a sheaf iff the underlying presheaf of types
   `P ⋙ s : Cᵒᵖ ⥤ Type` is a sheaf (`CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`).
-  Cf https://stacks.math.columbia.edu/tag/0073, which is a weaker version of this statement (it's
-  only over spaces, not sites) and https://stacks.math.columbia.edu/tag/00YR (a), which
-  additionally assumes filtered colimits.
+  Cf {url}`https://stacks.math.columbia.edu/tag/0073`, which is a weaker version of this statement
+  (it's only over spaces, not sites) and {url}`https://stacks.math.columbia.edu/tag/00YR` (a),
+  which additionally assumes filtered colimits.
 
 ## Implementation notes
 
@@ -52,10 +51,12 @@ a category `A'` instead, whose morphism universe of `A'` is defined to be `max u
 `u₁, v₁` are the universes for `C`. Perhaps after we get better at handling universe
 inequalities this can be changed.
 
+## References
+
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
-
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -91,8 +92,6 @@ open Presieve Presieve.FamilyOfElements Limits
 
 variable (P : Cᵒᵖ ⥤ A) {X : C} (S : Sieve X) (R : Presieve X) (E : Aᵒᵖ)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Given a sieve `S` on `X : C`, a presheaf `P : Cᵒᵖ ⥤ A`, and an object `E` of `A`,
     the cones over the natural diagram `S.arrows.diagram.op ⋙ P` associated to `S` and `P`
     with cone point `E` are in 1-1 correspondence with `SieveCompatible` family of elements
@@ -106,12 +105,12 @@ def conesEquivSieveCompatibleFamily :
         S.arrows.categoryMk f hf := ObjectProperty.homMk (Over.homMk _ rfl)
       simpa using! π.naturality φ.op⟩
   invFun x :=
-    { app := fun f => x.1 f.unop.1.hom f.unop.2
+    { app := fun f => x.val f.unop.obj.hom f.unop.property
       naturality := fun f f' g => by
-        have := x.2 f.unop.1.hom g.unop.hom.left f.unop.2
+        have := x.property f.unop.obj.hom g.unop.hom.left f.unop.property
         dsimp at this ⊢
         rw [id_comp, ← this]
-        convert! rfl
+        convert rfl
         simp only [Over.w] }
 
 variable {P S E}
@@ -130,7 +129,7 @@ def _root_.CategoryTheory.Presieve.FamilyOfElements.SieveCompatible.cone :
 def homEquivAmalgamation :
     (hx.cone ⟶ P.mapCone S.arrows.cocone.op) ≃ { t // x.IsAmalgamation t } where
   toFun l := ⟨l.hom, fun _ f hf => l.w (op ⟨Over.mk f, hf⟩)⟩
-  invFun t := ⟨t.1, fun f => t.2 f.unop.1.hom f.unop.2⟩
+  invFun t := ⟨t.val, fun f => t.property f.unop.obj.hom f.unop.property⟩
 
 variable (P S)
 
@@ -149,9 +148,9 @@ theorem isLimit_iff_isSheafFor :
   · rintro h ⟨E, π⟩
     let eqv := conesEquivSieveCompatibleFamily P S (op E)
     rw [← eqv.left_inv π]
-    erw [(homEquivAmalgamation (eqv π).2).uniqueCongr.nonempty_congr]
+    erw [(homEquivAmalgamation (eqv π).property).uniqueCongr.nonempty_congr]
     rw [unique_subtype_iff_existsUnique]
-    exact h _ _ (eqv π).2
+    exact h _ _ (eqv π).property
 
 /-- Given sieve `S` and presheaf `P : Cᵒᵖ ⥤ A`, their natural associated cone admits at most one
     morphism from every cone in the same category (i.e. over the same diagram),
@@ -172,10 +171,10 @@ theorem subsingleton_iff_isSeparatedFor :
     constructor
     rw [← eqv.left_inv π]
     intro f₁ f₂
-    let eqv' := homEquivAmalgamation (eqv π).2
+    let eqv' := homEquivAmalgamation (eqv π).property
     apply eqv'.injective
     ext
-    apply h _ (eqv π).1 <;> exact (eqv' _).2
+    apply h _ (eqv π).val <;> exact (eqv' _).property
 
 /-- A presheaf `P` is a sheaf for the Grothendieck topology `J` iff for every covering sieve
     `S` of `J`, the natural cone associated to `P` and `S` is a limit cone. -/
@@ -250,7 +249,7 @@ lemma IsSheaf.hom_ext_ofArrows
     {x y : E ⟶ P.obj (op S)} (h : ∀ i, x ≫ P.map (f i).op = y ≫ P.map (f i).op) :
     x = y := by
   apply hP.hom_ext ⟨_, hf⟩
-  rintro ⟨Z, _, _, g, _, ⟨i⟩, rfl⟩
+  rintro ⟨Z, -, -, g, -, ⟨i⟩, rfl⟩
   dsimp
   rw [P.map_comp, reassoc_of% (h i)]
 
@@ -305,16 +304,6 @@ section
 
 variable {J A}
 
-/-- The underlying presheaf of a sheaf. -/
-@[deprecated "Use ObjectProperty.obj" (since := "2026-03-03")]
-abbrev Sheaf.val (F : Sheaf J A) : Cᵒᵖ ⥤ A := F.obj
-
-@[deprecated "Use ObjectProperty.FullSubcategory.property" (since := "2026-03-03")]
-lemma Sheaf.cond (F : Sheaf J A) : Presheaf.IsSheaf J F.obj := F.property
-
-@[deprecated (since := "2026-03-03")]
-alias Sheaf.Hom.mk := ObjectProperty.homMk
-
 lemma Sheaf.hom_ext_iff {F G : Sheaf J A} {f g : F ⟶ G} :
     f = g ↔ f.hom = g.hom := by
   cat_disch
@@ -349,6 +338,9 @@ variable {J A}
 abbrev Sheaf.homEquiv {X Y : Sheaf J A} : (X ⟶ Y) ≃ (X.obj ⟶ Y.obj) :=
   (fullyFaithfulSheafToPresheaf J A).homEquiv
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- `Sheaf.homEquiv` as a natural isomorphism. -/
 @[simps! +dsimpLhs]
 def sheafToPresheafCompYonedaCompWhiskeringLeftSheafToPresheaf :
@@ -363,6 +355,9 @@ lemma sheafToPresheafCompYonedaCompWhiskeringLeftSheafToPresheaf_app_app {X Y : 
       Sheaf.homEquiv.symm.toIso :=
   rfl
 
+#adaptation_note
+/-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/
+set_option backward.isDefEq.respectTransparency.types false in
 /-- `Sheaf.homEquiv` as a natural isomorphism, using coyoneda. -/
 @[simps! +dsimpLhs]
 def sheafToPresheafCompCoyonedaCompWhiskeringLeftSheafToPresheaf :
@@ -382,14 +377,13 @@ end
 
 /-- This is stated as a lemma to prevent class search from forming a loop since a sheaf morphism is
 monic if and only if it is monic as a presheaf morphism (under suitable assumption). -/
-theorem Sheaf.Hom.mono_of_presheaf_mono {F G : Sheaf J A} (f : F ⟶ G) [h : Mono f.1] : Mono f :=
+theorem Sheaf.Hom.mono_of_presheaf_mono {F G : Sheaf J A} (f : F ⟶ G) [h : Mono f.hom] : Mono f :=
   (sheafToPresheaf J A).mono_of_mono_map h
 
-instance Sheaf.Hom.epi_of_presheaf_epi {F G : Sheaf J A} (f : F ⟶ G) [h : Epi f.1] : Epi f :=
+instance Sheaf.Hom.epi_of_presheaf_epi {F G : Sheaf J A} (f : F ⟶ G) [h : Epi f.hom] : Epi f :=
   (sheafToPresheaf J A).epi_of_epi_map h
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 theorem isSheaf_iff_isSheaf_of_type (P : Cᵒᵖ ⥤ Type w) :
     Presheaf.IsSheaf J P ↔ Presieve.IsSheaf J P := by
   constructor
@@ -459,10 +453,10 @@ variable {J} {A}
 
 /-- If the empty sieve is a cover of `X`, then `F(X)` is terminal. -/
 def Sheaf.isTerminalOfBotCover (F : Sheaf J A) (X : C) (H : ⊥ ∈ J X) :
-    IsTerminal (F.1.obj (op X)) := by
+    IsTerminal (F.obj.obj (op X)) := by
   refine @IsTerminal.ofUnique _ _ _ ?_
   intro Y
-  choose t h using F.2 Y _ H (by tauto) (by tauto)
+  choose t h using F.property Y _ H (by tauto) (by tauto)
   exact ⟨⟨t⟩, fun a => h.2 a (by tauto)⟩
 
 variable (J) in
@@ -491,7 +485,7 @@ noncomputable def Sheaf.isTerminalOfEqTop (H : J = ⊤) (F : Sheaf J A) :
 
 @[simp]
 theorem Sheaf.Hom.add_app [Preadditive A] {P Q : Sheaf J A} (f g : P ⟶ Q) (U : Cᵒᵖ) :
-    (f + g).1.app U = f.1.app U + g.1.app U :=
+    (f + g).hom.app U = f.hom.app U + g.hom.app U :=
   rfl
 
 end CategoryTheory
@@ -570,7 +564,6 @@ def IsSheaf.isLimitMultifork
   rw [Presheaf.isSheaf_iff_multifork] at hP
   exact (hP X S).some
 
-set_option backward.isDefEq.respectTransparency false in
 theorem isSheaf_iff_multiequalizer [∀ (X : C) (S : J.Cover X), HasMultiequalizer (S.index P)] :
     IsSheaf J P ↔ ∀ (X : C) (S : J.Cover X), IsIso (S.toMultiequalizer P) := by
   rw [isSheaf_iff_multifork]
@@ -593,17 +586,19 @@ section
 variable [HasProducts.{max u₁ v₁} A]
 variable [HasProducts.{max u₁ v₁} A']
 
-/-- The middle object of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The middle object of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry. -/
 @[stacks 00VM "The middle object of the fork diagram there."]
 def firstObj : A :=
   ∏ᶜ fun f : Σ V, { f : V ⟶ U // R f } => P.obj (op f.1)
 
-/-- The left morphism of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The left morphism of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry. -/
 @[stacks 00VM "The left morphism the fork diagram there."]
 def forkMap : P.obj (op U) ⟶ firstObj R P :=
-  Pi.lift fun f => P.map f.2.1.op
+  Pi.lift fun f => P.map f.2.val.op
 
 variable [HasPullbacks C]
 
@@ -613,7 +608,7 @@ contains the data used to check a family of elements for a presieve is compatibl
 @[stacks 00VM "The rightmost object of the fork diagram there."]
 def secondObj : A :=
   ∏ᶜ fun fg : (Σ V, { f : V ⟶ U // R f }) × Σ W, { g : W ⟶ U // R g } =>
-    P.obj (op (pullback fg.1.2.1 fg.2.2.1))
+    P.obj (op (pullback fg.1.2.val fg.2.2.val))
 
 /-- The map `pr₀*` of the Stacks entry. -/
 @[stacks 00VM "The map `pr₀*` there."]
@@ -706,7 +701,7 @@ theorem isSheaf_comp_of_isSheaf (s : A ⥤ B) [PreservesLimitsOfSize.{v₁, max 
 theorem isSheaf_iff_isSheaf_comp (s : A ⥤ B) [HasLimitsOfSize.{v₁, max v₁ u₁} A]
     [PreservesLimitsOfSize.{v₁, max v₁ u₁} s] [s.ReflectsIsomorphisms] :
     IsSheaf J P ↔ IsSheaf J (P ⋙ s) := by
-  letI : ReflectsLimitsOfSize s := reflectsLimits_of_reflectsIsomorphisms
+  let : ReflectsLimitsOfSize s := reflectsLimits_of_reflectsIsomorphisms
   exact ⟨isSheaf_comp_of_isSheaf J P s, isSheaf_of_isSheaf_comp J P s⟩
 
 /--

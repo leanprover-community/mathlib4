@@ -5,12 +5,11 @@ Authors: Bhavik Mehta, Yaël Dillies
 -/
 module
 
-public import Mathlib.Analysis.Convex.Cone.Extension
-public import Mathlib.Analysis.Convex.Gauge
-public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.RCLike.Extend
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
+
+import Mathlib.Analysis.Convex.Cone.Extension
+import Mathlib.Analysis.Convex.Gauge
 
 /-!
 # Separation Hahn-Banach theorem
@@ -20,6 +19,7 @@ exists a continuous linear functional separating them, geometrically meaning tha
 a plane between them.
 
 We provide many variations to stricten the result under more assumptions on the convex sets:
+
 * `geometric_hahn_banach_open`: One set is open. Weak separation.
 * `geometric_hahn_banach_open_point`, `geometric_hahn_banach_point_open`: One set is open, the
   other is a singleton. Weak separation.
@@ -48,6 +48,7 @@ open scoped Pointwise
 
 variable {𝕜 E : Type*}
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Given a set `s` which is a convex neighbourhood of `0` and a point `x₀` outside of it, there is
 a continuous linear functional `f` separating `x₀` and `s`, in the sense that it sends `x₀` to 1 and
 all of `s` to values strictly below `1`. -/
@@ -66,8 +67,8 @@ theorem separate_convex_open_set [TopologicalSpace E] [AddCommGroup E] [IsTopolo
       (hφ₂ x).trans_lt (gauge_lt_one_of_mem_of_isOpen hs₂ hx)
     refine ⟨⟨φ, ?_⟩, hφ₃, hφ₄⟩
     refine
-      φ.continuous_of_nonzero_on_open _ (hs₂.vadd (-x₀)) (Nonempty.vadd_set ⟨0, hs₀⟩)
-        (vadd_set_subset_iff.mpr fun x hx => ?_)
+      φ.continuous_of_ne_zero_on_open _ (hs₂.vadd (-x₀)) (Nonempty.vadd_set ⟨0, hs₀⟩) ?_
+    rintro - ⟨x, hx, rfl⟩
     change φ (-x₀ + x) ≠ 0
     rw [map_add, map_neg]
     specialize hφ₄ x hx
@@ -125,7 +126,7 @@ theorem geometric_hahn_banach_open_point (hs₁ : Convex ℝ s) (hs₂ : IsOpen 
     ∃ f : StrongDual ℝ E, ∀ a ∈ s, f a < f x :=
   let ⟨f, _s, hs, hx⟩ :=
     geometric_hahn_banach_open hs₁ hs₂ (convex_singleton x) (disjoint_singleton_right.2 disj)
-  ⟨f, fun a ha => lt_of_lt_of_le (hs a ha) (hx x (mem_singleton _))⟩
+  ⟨f, fun a ha => lt_of_lt_of_le (hs a ha) (hx x (mem_singleton_self _))⟩
 
 theorem geometric_hahn_banach_point_open (ht₁ : Convex ℝ t) (ht₂ : IsOpen t) (disj : x ∉ t) :
     ∃ f : StrongDual ℝ E, ∀ b ∈ t, f x < f b :=
@@ -188,7 +189,7 @@ theorem geometric_hahn_banach_of_nonempty_interior_point
   obtain ⟨f, u, hfne, hA', hx'⟩ :=
     geometric_hahn_banach_of_nonempty_interior hA (convex_singleton x)
       (disjoint_singleton_right.2 hxA) hAint (singleton_nonempty x)
-  exact ⟨f, hfne, fun a ha => (hA' a ha).trans (hx' x (mem_singleton _))⟩
+  exact ⟨f, hfne, fun a ha => (hA' a ha).trans (hx' x (mem_singleton_self _))⟩
 
 variable [LocallyConvexSpace ℝ E]
 
@@ -225,14 +226,14 @@ theorem geometric_hahn_banach_point_closed (ht₁ : Convex ℝ t) (ht₂ : IsClo
   let ⟨f, _u, v, ha, hst, hb⟩ :=
     geometric_hahn_banach_compact_closed (convex_singleton x) isCompact_singleton ht₁ ht₂
       (disjoint_singleton_left.2 disj)
-  ⟨f, v, hst.trans' <| ha x <| mem_singleton _, hb⟩
+  ⟨f, v, hst.trans' <| ha x <| mem_singleton_self _, hb⟩
 
 theorem geometric_hahn_banach_closed_point (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) (disj : x ∉ s) :
     ∃ (f : StrongDual ℝ E) (u : ℝ), (∀ a ∈ s, f a < u) ∧ u < f x :=
   let ⟨f, s, _t, ha, hst, hb⟩ :=
     geometric_hahn_banach_closed_compact hs₁ hs₂ (convex_singleton x) isCompact_singleton
       (disjoint_singleton_right.2 disj)
-  ⟨f, s, ha, hst.trans <| hb x <| mem_singleton _⟩
+  ⟨f, s, ha, hst.trans <| hb x <| mem_singleton_self _⟩
 
 /-- See also `SeparatingDual.eq_iff_forall_dual_eq`. -/
 theorem geometric_hahn_banach_point_point [T1Space E] (hxy : x ≠ y) :
@@ -245,7 +246,7 @@ theorem geometric_hahn_banach_point_point [T1Space E] (hxy : x ≠ y) :
 /-- A closed convex set is the intersection of the half-spaces containing it. -/
 theorem iInter_halfSpaces_eq (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
     ⋂ l : StrongDual ℝ E, { x | ∃ y ∈ s, l x ≤ l y } = s := by
-  rw [Set.iInter_setOf]
+  rw [Set.iInter_ofPred]
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx l => ⟨x, hx, le_rfl⟩
   by_contra h
   obtain ⟨l, s, hlA, hl⟩ := geometric_hahn_banach_closed_point hs₁ hs₂ h
@@ -354,14 +355,14 @@ theorem geometric_hahn_banach_point_closed (ht₁ : Convex ℝ t) (ht₂ : IsClo
   let ⟨f, _u, v, ha, hst, hb⟩ :=
     geometric_hahn_banach_compact_closed (convex_singleton x) isCompact_singleton ht₁ ht₂
       (disjoint_singleton_left.2 disj)
-  ⟨f, v, hst.trans' <| ha x <| mem_singleton _, hb⟩
+  ⟨f, v, hst.trans' <| ha x <| mem_singleton_self _, hb⟩
 
 theorem geometric_hahn_banach_closed_point (hs₁ : Convex ℝ s) (hs₂ : IsClosed s)
     (disj : x ∉ s) : ∃ (f : StrongDual 𝕜 E) (u : ℝ), (∀ a ∈ s, re (f a) < u) ∧ u < re (f x) :=
   let ⟨f, s, _t, ha, hst, hb⟩ :=
     geometric_hahn_banach_closed_compact hs₁ hs₂ (convex_singleton x) isCompact_singleton
       (disjoint_singleton_right.2 disj)
-  ⟨f, s, ha, hst.trans <| hb x <| mem_singleton _⟩
+  ⟨f, s, ha, hst.trans <| hb x <| mem_singleton_self _⟩
 
 theorem geometric_hahn_banach_point_point [T1Space E] (hxy : x ≠ y) :
     ∃ f : StrongDual 𝕜 E, re (f x) < re (f y) := by
@@ -372,7 +373,7 @@ theorem geometric_hahn_banach_point_point [T1Space E] (hxy : x ≠ y) :
 
 theorem iInter_halfSpaces_eq (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
     ⋂ l : StrongDual 𝕜 E, { x | ∃ y ∈ s, re (l x) ≤ re (l y) } = s := by
-  rw [Set.iInter_setOf]
+  rw [Set.iInter_ofPred]
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx l => ⟨x, hx, le_rfl⟩
   by_contra h
   obtain ⟨l, s, hlA, hl⟩ := geometric_hahn_banach_closed_point (𝕜 := 𝕜) hs₁ hs₂ h
@@ -381,7 +382,7 @@ theorem iInter_halfSpaces_eq (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
 
 theorem iInter_halfSpaces_eq' (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
     ⋂ (l : StrongDual 𝕜 E) (c : ℝ) (_ : ∀ y ∈ s, re (l y) ≤ c), { x | re (l x) ≤ c } = s := by
-  simp_rw [Set.iInter_setOf]
+  simp_rw [Set.iInter_ofPred]
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx l c hc => hc x hx
   by_contra h
   obtain ⟨l, c, hls, hl⟩ := geometric_hahn_banach_closed_point (𝕜 := 𝕜) hs₁ hs₂ h

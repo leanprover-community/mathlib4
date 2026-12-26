@@ -3,9 +3,11 @@ Copyright (c) 2021 Manuel Candales. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Manuel Candales
 -/
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Data.Nat.Cast.Order.Field
-import Mathlib.Data.Nat.Squarefree
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Data.Nat.Cast.Order.Field
+public import Mathlib.Data.Nat.Squarefree
 
 /-!
 # Divergence of the Prime Reciprocal Series
@@ -36,8 +38,10 @@ The formalization follows Erdős's proof by upper and lower estimates.
 
 ## References
 
-https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes
+* {url}`https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes`
 -/
+
+@[expose] public section
 
 open Filter Finset
 
@@ -52,7 +56,7 @@ of `p`, i.e., those `e < x` for which there is a prime `p ∈ (k, x]` that divid
 -/
 def U (x k : ℕ) : Finset ℕ := (P x k).biUnion fun p ↦ {e ∈ range x | p ∣ e + 1}
 
-open Classical in
+open scoped Classical in
 /-- Those `e < x` for which `e + 1` is a product of powers of primes smaller than or equal to `k`.
 -/
 noncomputable def M (x k : ℕ) : Finset ℕ := {e ∈ range x | ∀ p : ℕ, p.Prime ∧ p ∣ e + 1 → p ≤ k}
@@ -71,10 +75,10 @@ theorem sum_lt_half_of_not_tendsto
   have h0 :
     (fun n => ∑ p ∈ range n with p.Prime, 1 / (p : ℝ)) = fun n =>
       ∑ p ∈ range n, ite (Nat.Prime p) (1 / (p : ℝ)) 0 := by
-    simp only [sum_filter]
+    simp [sum_filter]
   have hf : ∀ n : ℕ, 0 ≤ ite (Nat.Prime n) (1 / (n : ℝ)) 0 := by
     intro n; split_ifs
-    · simp only [one_div, inv_nonneg, Nat.cast_nonneg]
+    · simp
     · exact le_rfl
   rw [h0, ← summable_iff_not_tendsto_nat_atTop_of_nonneg hf, summable_iff_vanishing] at h
   obtain ⟨s, h⟩ := h (Set.Ioo (-1) (1 / 2)) (isOpen_Ioo.mem_nhds (by simp))
@@ -89,8 +93,8 @@ theorem sum_lt_half_of_not_tendsto
   exact ((mem_range.mp (hk hb)).trans ha.2).ne'
 
 /--
-Removing from {0, ..., x - 1} those elements `e` for which `e + 1` is a product of powers of primes
-smaller than or equal to `k` leaves those `e` for which there is a prime `p > k` that divides
+Removing from `{0, ..., x - 1}` those elements `e` for which `e + 1` is a product of powers of
+primes smaller than or equal to `k` leaves those `e` for which there is a prime `p > k` that divides
 `e + 1`, or the union over those primes `p > k` of the sets of `e`s for which `e + 1` is a multiple
 of `p`.
 -/

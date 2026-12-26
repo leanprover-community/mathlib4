@@ -5,10 +5,15 @@ Authors: Michał Świętek
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+import Mathlib.Algebra.Order.Field.Power
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Sym.Sym2
+import Mathlib.RingTheory.LocalRing.Basic
+import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Schauder Bases and Generalized Bases
@@ -18,7 +23,7 @@ sequential notion with modern generalized bases.
 
 ## Overview
 
-A **basis** in a normed space allows every vector to be expanded as a (potentially infinite) linear
+A *basis* in a normed space allows every vector to be expanded as a (potentially infinite) linear
 combination of basis vectors. Historically, this was defined strictly for sequences with convergence
 of partial sums (the "classical Schauder basis").
 
@@ -27,9 +32,10 @@ However, modern functional analysis requires bases indexed by arbitrary sets
 is defined via nets over finite subsets (unconditional convergence).
 
 This file provides a unified structure `GeneralSchauderBasis` that captures both:
-* **Classical Schauder Bases:** Indexed by `ℕ`, using `SummationFilter.conditional`
+
+* *Classical Schauder Bases:* Indexed by `ℕ`, using `SummationFilter.conditional`
   to enforce sequential convergence of partial sums.
-* **Unconditional/Extended Bases:** Indexed by an arbitrary type `β`, using
+* *Unconditional/Extended Bases:* Indexed by an arbitrary type `β`, using
   `SummationFilter.unconditional` to enforce convergence of the net of all finite subsets.
 
 ## Main Definitions
@@ -45,7 +51,7 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 * `SchauderBasis.proj b n`: The `n`-th projection `X → X`,
   mapping `x ↦ ∑ i ∈ Finset.range n, b.coord i x • b i`.
 * `UnconditionalSchauderBasis.enormProjBound`: The supremum of projection norms (`ℝ≥0∞`).
-* `UnconditionalSchauderBasis.nnnormProjBound`: The supremum of projection norms (`ℝ≥0`),
+* `UnconditionalSchauderBasis.nnNormProjBound`: The supremum of projection norms (`ℝ≥0`),
   requires `[CompleteSpace X]`.
 * `RankOneDecomposition 𝕜 X`: Data for constructing a Schauder basis from
   a sequence of finite-rank projections whose differences are rank one.
@@ -66,17 +72,18 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* [Albiac, Fernando. and Kalton, Nigel J., Topics in Banach Space Theory][Albiac_Kalton_2016].
-* [Singer, Ivan, Bases in Banach spaces][Singer_1970].
-* [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969].
-
+* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_].
+* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_].
+* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_].
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Filter Topology LinearMap Set ENNReal NNReal
+open Filter LinearMap Set ENNReal NNReal
+
+open scoped Topology
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
@@ -86,6 +93,7 @@ open scoped Classical in
 A generalized Schauder basis indexed by `β` with summation along filter `L`.
 
 The key fields are:
+
 * `basis`: The basis vectors `e i` for `i : β`
 * `coord`: The coordinate functionals `f i` for `i : β` in the dual space
 * `ortho`: Biorthogonality condition `f i (e j) = if i = j then 1 else 0`
@@ -119,10 +127,11 @@ abbrev SchauderBasis (𝕜 : Type*) (X : Type*) [NontriviallyNormedField 𝕜]
 An unconditional Schauder basis indexed by `β`.
 
 In the literature, this is known as:
-* An **Extended Basis** [Marti, Jürg T., Introduction to the theory of bases][MartiJurg1969]:
-Defined via convergence of the net of finite partial sums.
-* An **Unconditional Basis** [Singer, Ivan., Bases in Banach spaces][Singer_1970]: On an arbitrary
-set, convergence is necessarily unconditional.
+
+* An *Extended Basis* {cite "MartiJurg1969"}[Marti 1969]:
+  Defined via convergence of the net of finite partial sums.
+* An *Unconditional Basis* {cite "Singer_1970"}[Singer 1970]:
+  On an arbitrary set, convergence is necessarily unconditional.
 
 This structure generalizes the classical Schauder basis by replacing sequential
 convergence with summability over the directed set of finite subsets.
@@ -144,7 +153,7 @@ theorem linearIndependent : LinearIndependent 𝕜 b := by
   classical
   refine linearIndependent_iff.mpr (fun l hl ↦ l.ext ?_)
   simpa [l.linearCombination_apply, Finsupp.sum, b.ortho, Pi.single_apply] using
-    fun i ↦ congr_arg (b.coord i) hl
+    fun i ↦ congr(b.coord i $hl)
 
 /-- Projection onto a finite set of basis vectors. -/
 def proj (A : Finset β) : X →L[𝕜] X := ∑ i ∈ A, (b.coord i).smulRight (b i)
@@ -172,16 +181,16 @@ theorem tendsto_proj (x : X) : Tendsto (fun A ↦ b.proj A x) L.filter (𝓝 x) 
 theorem range_proj_eq_span (A : Finset β) :
     (b.proj A).toLinearMap.range = Submodule.span 𝕜 (b '' A) := by
   apply le_antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     rw [ContinuousLinearMap.coe_coe, proj_apply]
     exact Submodule.sum_mem _ fun i hi ↦
       Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, hi, rfl⟩)
   · rw [Submodule.span_le]
-    rintro _ ⟨i, hi, rfl⟩
+    rintro - ⟨i, hi, rfl⟩
     use b i
-    rw [ContinuousLinearMap.coe_coe, proj_apply_basis_mem, if_pos (Finset.mem_coe.mp hi)]
+    rw [ContinuousLinearMap.coe_coe, proj_apply_basis_mem, ite_eq_left (Finset.mem_coe.mp hi)]
 
-open Classical in
+open scoped Classical in
 /-- Composition of projections: `proj A (proj B x) = proj (A ∩ B) x`. -/
 theorem proj_comp (A B : Finset β) (x : X) : b.proj A (b.proj B x) = b.proj (A ∩ B) x := by
   simp only [proj_apply, map_sum, map_smul, b.ortho, Pi.single_apply, ite_smul, one_smul, zero_smul,
@@ -205,12 +214,15 @@ namespace UnconditionalSchauderBasis
 
 variable (b : UnconditionalSchauderBasis β 𝕜 X)
 
-/-- The basis constant for unconditional bases (supremum over all finite sets) as `enorm`. -/
+/-- The basis constant for unconditional bases (supremum over all finite sets) as `eNorm`. -/
 noncomputable def enormProjBound : ℝ≥0∞ := ⨆ A : Finset β, ‖b.proj A‖ₑ
 
-/-- The `enorm` of any projection is bounded by the basis constant. -/
-theorem enorm_proj_le_enormProjBound (A : Finset β) : ‖b.proj A‖ₑ ≤ b.enormProjBound :=
+/-- The `eNorm` of any projection is bounded by the basis constant. -/
+theorem eNorm_proj_le_enormProjBound (A : Finset β) : ‖b.proj A‖ₑ ≤ b.enormProjBound :=
   le_iSup (fun A ↦ ‖b.proj A‖ₑ) A
+
+@[deprecated (since := "2026-11-06")]
+alias enorm_proj_le_enormProjBound := eNorm_proj_le_enormProjBound
 
 /-- Projections are uniformly bounded for unconditional bases. -/
 theorem exists_norm_proj_le [CompleteSpace X] : ∃ C : ℝ, ∀ A : Finset β, ‖b.proj A‖ ≤ C := by
@@ -234,30 +246,40 @@ theorem exists_norm_proj_le [CompleteSpace X] : ∃ C : ℝ, ∀ A : Finset β, 
   exact Finset.le_sup' id <| Finset.mem_image_of_mem (fun B ↦ ‖b.proj B x‖)
       (Finset.mem_powerset.2 Finset.inter_subset_right)
 
-/-- The basis constant for unconditional bases (supremum over all finite sets) as `nnnorm`.
+/-- The basis constant for unconditional bases (supremum over all finite sets) as `nnNorm`.
     It requires completeness to guarantee that the supremum is finite,
-    see lemma `bddAbove_range_nnnorm_proj` below. -/
-noncomputable def nnnormProjBound : ℝ≥0 := ⨆ A : Finset β, ‖b.proj A‖₊
+    see lemma `bddAbove_range_nnNorm_proj` below. -/
+noncomputable def nnNormProjBound : ℝ≥0 := ⨆ A : Finset β, ‖b.proj A‖₊
+
+@[deprecated (since := "2026-10-31")] alias nnnormProjBound := nnNormProjBound
 
 /-- The projection norms are bounded above in a complete space. -/
-theorem bddAbove_range_nnnorm_proj [CompleteSpace X] :
+theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
     BddAbove (Set.range (fun A : Finset β ↦ ‖b.proj A‖₊)) := by
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [GeneralSchauderBasis.proj_empty] using hC ∅
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨A, rfl⟩
-  rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnnorm]
+  rintro - ⟨A, rfl⟩
+  rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC A
 
-/-- The `nnnorm` of any projection is bounded by the basis constant. -/
-theorem nnnorm_proj_le_nnnormProjBound [CompleteSpace X] (A : Finset β) :
-    ‖b.proj A‖₊ ≤ b.nnnormProjBound :=
-  le_ciSup (bddAbove_range_nnnorm_proj b) A
+@[deprecated (since := "2026-10-31")] alias bddAbove_range_nnnorm_proj := bddAbove_range_nnNorm_proj
+
+/-- The `nnNorm` of any projection is bounded by the basis constant. -/
+theorem nnNorm_proj_le_nnNormProjBound [CompleteSpace X] (A : Finset β) :
+    ‖b.proj A‖₊ ≤ b.nnNormProjBound :=
+  le_ciSup (bddAbove_range_nnNorm_proj b) A
+
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_proj_le_nnnormProjBound := nnNorm_proj_le_nnNormProjBound
 
 /-- The norm of any projection is bounded by the basis constant. -/
-theorem norm_proj_le_nnnormProjBound [CompleteSpace X] (A : Finset β) :
-    ‖b.proj A‖ ≤ b.nnnormProjBound :=
-  mod_cast b.nnnorm_proj_le_nnnormProjBound A
+theorem norm_proj_le_nnNormProjBound [CompleteSpace X] (A : Finset β) :
+    ‖b.proj A‖ ≤ b.nnNormProjBound :=
+  mod_cast b.nnNorm_proj_le_nnNormProjBound A
+
+@[deprecated (since := "2026-10-31")]
+alias norm_proj_le_nnnormProjBound := norm_proj_le_nnNormProjBound
 
 end UnconditionalSchauderBasis
 
@@ -316,37 +338,50 @@ theorem exists_norm_proj_le [CompleteSpace X] : ∃ C : ℝ, ∀ n : ℕ, ‖b.p
     (Metric.isBounded_range_of_tendsto (fun n ↦ b.proj n x) (tendsto_proj b x))
   exact ⟨M, Set.forall_mem_range.mp hM⟩
 
-/-- The basis constant for Schauder bases (supremum over projections) as `enorm`. -/
+/-- The basis constant for Schauder bases (supremum over projections) as `eNorm`. -/
 noncomputable def enormProjBound : ℝ≥0∞ := ⨆ n, ‖b.proj n‖ₑ
 
-/-- The enorm of any projection is bounded by the basis constant. -/
-theorem enorm_proj_le_enormProjBound (n : ℕ) : ‖b.proj n‖ₑ ≤ b.enormProjBound :=
+/-- The eNorm of any projection is bounded by the basis constant. -/
+theorem eNorm_proj_le_enormProjBound (n : ℕ) : ‖b.proj n‖ₑ ≤ b.enormProjBound :=
   le_iSup (fun i ↦ ‖b.proj i‖ₑ) n
 
-/-- The basis constant for Schauder bases (supremum over projections) as `nnnorm`.
+@[deprecated (since := "2026-11-06")]
+alias enorm_proj_le_enormProjBound := eNorm_proj_le_enormProjBound
+
+/-- The basis constant for Schauder bases (supremum over projections) as `nnNorm`.
     Requires completeness to guarantee the supremum is finite,
-    see lemma `bddAbove_range_nnnorm_proj` below. -/
-noncomputable def nnnormProjBound : ℝ≥0 := ⨆ n, ‖b.proj n‖₊
+    see lemma `bddAbove_range_nnNorm_proj` below. -/
+noncomputable def nnNormProjBound : ℝ≥0 := ⨆ n, ‖b.proj n‖₊
+
+@[deprecated (since := "2026-10-31")] alias nnnormProjBound := nnNormProjBound
 
 /-- The projection norms are bounded above in a complete space. -/
-theorem bddAbove_range_nnnorm_proj [CompleteSpace X] :
+theorem bddAbove_range_nnNorm_proj [CompleteSpace X] :
     BddAbove (Set.range (fun n : ℕ ↦ ‖b.proj n‖₊)) := by
   obtain ⟨C, hC⟩ := b.exists_norm_proj_le
   have hCpos : 0 ≤ C := by simpa [proj_zero] using hC 0
   refine ⟨C.toNNReal, ?_⟩
-  rintro _ ⟨n, rfl⟩
-  rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnnorm]
+  rintro - ⟨n, rfl⟩
+  rw [← NNReal.coe_le_coe, Real.coe_toNNReal C hCpos, coe_nnNorm]
   exact hC n
 
-/-- The `nnnorm` of any projection is bounded by the basis constant. -/
-theorem nnnorm_proj_le_nnnormProjBound [CompleteSpace X] (n : ℕ) :
-    ‖b.proj n‖₊ ≤ b.nnnormProjBound :=
-  le_ciSup (bddAbove_range_nnnorm_proj b) n
+@[deprecated (since := "2026-10-31")] alias bddAbove_range_nnnorm_proj := bddAbove_range_nnNorm_proj
+
+/-- The `nnNorm` of any projection is bounded by the basis constant. -/
+theorem nnNorm_proj_le_nnNormProjBound [CompleteSpace X] (n : ℕ) :
+    ‖b.proj n‖₊ ≤ b.nnNormProjBound :=
+  le_ciSup (bddAbove_range_nnNorm_proj b) n
+
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_proj_le_nnnormProjBound := nnNorm_proj_le_nnNormProjBound
 
 /-- The norm of any projection is bounded by the basis constant. -/
-theorem norm_proj_le_nnnormProjBound [CompleteSpace X] (n : ℕ) :
-    ‖b.proj n‖ ≤ b.nnnormProjBound :=
-  mod_cast b.nnnorm_proj_le_nnnormProjBound n
+theorem norm_proj_le_nnNormProjBound [CompleteSpace X] (n : ℕ) :
+    ‖b.proj n‖ ≤ b.nnNormProjBound :=
+  mod_cast b.nnNorm_proj_le_nnNormProjBound n
+
+@[deprecated (since := "2026-10-31")]
+alias norm_proj_le_nnnormProjBound := norm_proj_le_nnNormProjBound
 
 /-!
 ### Construction of Schauder basis
@@ -394,10 +429,10 @@ lemma finrank_range_succSub_eq_one {P : ℕ → X →L[𝕜] X}
   let V := (P n).toLinearMap.range
   let W := (P (n + 1)).toLinearMap.range
   have hV : V ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact ⟨P n y, by simp [ContinuousLinearMap.coe_coe, hcomp]⟩
   have hUW : U ≤ W := by
-    rintro _ ⟨y, rfl⟩
+    rintro - ⟨y, rfl⟩
     exact Submodule.sub_mem W ⟨y, rfl⟩ (hV ⟨y, rfl⟩)
   have hW : W = U ⊔ V := by
     apply le_antisymm
@@ -420,6 +455,7 @@ variable (𝕜 X) in
 /-- Data for constructing a Schauder basis from a sequence of finite-rank projections.
 
 Given a sequence of continuous linear maps `P n : X →L[𝕜] X` satisfying:
+
 * `P 0 = 0` and `finrank(range(P n)) = n`,
 * `P n ∘ P m = P (min n m)` (the projections are nested and commute),
 * `P n x → x` for every `x` (pointwise convergence to the identity),
@@ -428,7 +464,8 @@ the differences `succSub P n = P (n+1) - P n` are rank-one operators
 (see `finrank_range_succSub_eq_one`). Choosing a nonzero vector `e n` in the range of each
 `succSub P n` yields a Schauder basis for `X`.
 
-Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data. -/
+Use `RankOneDecomposition.basis` to construct the `SchauderBasis` from this data.
+-/
 structure RankOneDecomposition where
   /-- The sequence of finite-rank projections. -/
   P : ℕ → X →L[𝕜] X
@@ -483,7 +520,7 @@ def basis : SchauderBasis 𝕜 X :=
     coord := fun n ↦ LinearMap.mkContinuous
       { toFun := coeff n
         map_add' := fun x y ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
-          simp only [add_smul, ← hcoeff, map_add]
+          simp [add_smul, ← hcoeff]
         map_smul' := fun c x ↦ smul_left_injective 𝕜 (D.e_ne_zero n) <| by
           dsimp only [RingHom.id_apply]
           rw [smul_eq_mul, ← smul_smul, ← hcoeff, ← hcoeff, map_smul] }

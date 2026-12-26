@@ -5,11 +5,7 @@ Authors: Joseph Myers
 -/
 module
 
-public import Mathlib.Geometry.Euclidean.Projection
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
-public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid
-public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import Mathlib.Tactic.DeriveFintype
 
 /-!
 # Circumcenter and circumradius
@@ -27,15 +23,14 @@ the circumcenter.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Circumscribed_circle
-
+* {url}`https://en.wikipedia.org/wiki/Circumscribed_circle`
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open RealInnerProductSpace
+open scoped RealInnerProductSpace
 
 namespace EuclideanGeometry
 
@@ -56,7 +51,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
     (hp : p ∉ s) (hu : ∃! cs : Sphere P, cs.center ∈ s ∧ ps ⊆ (cs : Set P)) :
     ∃! cs₂ : Sphere P,
       cs₂.center ∈ affineSpan ℝ (insert p (s : Set P)) ∧ insert p ps ⊆ (cs₂ : Set P) := by
-  haveI : Nonempty s := Set.Nonempty.to_subtype (hnps.mono hps)
+  have : Nonempty s := Set.Nonempty.to_subtype (hnps.mono hps)
   rcases hu with ⟨⟨cc, cr⟩, ⟨hcc, hcr⟩, hcccru⟩
   simp only at hcc hcr hcccru
   let x := dist cc (orthogonalProjection s p)
@@ -67,15 +62,16 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
   let cr₂ := √(cr * cr + ycc₂ * ycc₂)
   use ⟨cc₂, cr₂⟩
   simp -zeta -proj only
-  have hpo : p = (1 : ℝ) • (p -ᵥ orthogonalProjection s p : V) +ᵥ (orthogonalProjection s p : P) :=
-    by simp
+  have hpo : p = (1 : ℝ) • (p -ᵥ orthogonalProjection s p : V) +ᵥ
+    (orthogonalProjection s p : P) := by
+    simp
   constructor
   · constructor
     · refine vadd_mem_of_mem_direction ?_ (mem_affineSpan ℝ (Set.mem_insert_of_mem _ hcc))
       rw [direction_affineSpan]
       exact
         Submodule.smul_mem _ _
-          (vsub_mem_vectorSpan ℝ (Set.mem_insert _ _)
+          (vsub_mem_vectorSpan ℝ (Set.mem_insert_self _ _)
             (Set.mem_insert_of_mem _ (orthogonalProjection_mem _)))
     · intro p₁ hp₁
       rw [Sphere.mem_coe, mem_sphere, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
@@ -118,7 +114,7 @@ theorem existsUnique_dist_eq_of_insert {s : AffineSubspace ℝ P}
         dist_eq_norm_vsub V p, Real.norm_eq_abs, ← mul_assoc, mul_comm _ |t₃|, ← mul_assoc,
         abs_mul_abs_self]
       ring
-    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert _ _) hcr₃
+    replace hcr₃ := dist_of_mem_subset_mk_sphere (Set.mem_insert_self _ _) hcr₃
     rw [hpo, hcc₃'', hcr₃val, ← mul_self_inj_of_nonneg dist_nonneg (Real.sqrt_nonneg _),
       dist_sq_smul_orthogonal_vadd_smul_orthogonal_vadd (orthogonalProjection_mem p) hcc₃' _ _
         (vsub_orthogonalProjection_mem_direction_orthogonal s p),
@@ -143,12 +139,12 @@ theorem _root_.AffineIndependent.existsUnique_dist_eq {ι : Type*} [hne : Nonemp
     rcases m with - | m
     · rw [Fintype.card_eq_one_iff] at hn
       obtain ⟨i, hi⟩ := hn
-      haveI : Unique ι := ⟨⟨i⟩, hi⟩
+      have : Unique ι := ⟨⟨i⟩, hi⟩
       use ⟨p i, 0⟩
       simp only [Set.range_unique, AffineSubspace.mem_affineSpan_singleton]
       constructor
       · simp_rw [hi default, Set.singleton_subset_iff]
-        exact ⟨⟨⟩, by simp only [Metric.sphere_zero, Set.mem_singleton_iff]⟩
+        exact ⟨⟨⟩, by simp⟩
       · rintro ⟨cc, cr⟩
         rintro ⟨rfl, hdist⟩
         replace hdist : 0 = cr := by simpa using hdist
@@ -158,12 +154,12 @@ theorem _root_.AffineIndependent.existsUnique_dist_eq {ι : Type*} [hne : Nonemp
       classical
       have hc : Fintype.card ι2 = m + 1 := by
         rw [Fintype.card_of_subtype {x | x ≠ i}]
-        · rw [Finset.filter_not, Finset.filter_eq' _ i, if_pos (Finset.mem_univ _),
+        · rw [Finset.filter_not, Finset.filter_eq' _ i, ite_eq_left (Finset.mem_univ _),
             Finset.card_sdiff, Finset.card_univ, hn]
           simp
         · simp
-      haveI : Nonempty ι2 := Fintype.card_pos_iff.1 (hc.symm ▸ Nat.zero_lt_succ _)
-      have ha2 : AffineIndependent ℝ fun i2 : ι2 => p i2 := ha.subtype _
+      have : Nonempty ι2 := Fintype.card_pos_iff.1 (hc.symm ▸ Nat.zero_lt_succ _)
+      have ha2 : AffineIndependent ℝ fun i2 : ι2 => p i2 := ha.subtype {x | x ≠ i}
       replace hm := hm ha2 _ hc
       have hr : Set.range p = insert (p i) (Set.range fun i2 : ι2 => p i2) := by
         change _ = insert _ (Set.range fun i2 : { x | x ≠ i } => p i2)
@@ -172,7 +168,7 @@ theorem _root_.AffineIndependent.existsUnique_dist_eq {ι : Type*} [hne : Nonemp
         simp [Classical.em]
       rw [hr, ← affineSpan_insert_affineSpan]
       refine existsUnique_dist_eq_of_insert (Set.range_nonempty _) (subset_affineSpan ℝ _) ?_ hm
-      convert! ha.notMem_affineSpan_sdiff i Set.univ
+      convert ha.notMem_affineSpan_sdiff i Set.univ
       change (Set.range fun i2 : { x | x ≠ i } => p i2) = _
       rw [← Set.image_eq_range]
       congr 1 with j
@@ -283,11 +279,11 @@ theorem circumradius_pos {n : ℕ} (s : Simplex ℝ P (n + 1)) : 0 < s.circumrad
 /-- The circumcenter of a 0-simplex equals its unique point. -/
 theorem circumcenter_eq_point (s : Simplex ℝ P 0) (i : Fin 1) : s.circumcenter = s.points i := by
   have h := s.circumcenter_mem_affineSpan
-  have : Unique (Fin 1) := ⟨⟨0, by decide⟩, fun a => by simp only [Fin.eq_zero]⟩
+  have : Unique (Fin 1) := ⟨⟨0, by decide⟩, fun a => by simp [Fin.eq_zero]⟩
   simp only [Set.range_unique, AffineSubspace.mem_affineSpan_singleton] at h
   rw [h]
   congr
-  simp only [eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 lemma circumcenter_ne_point {n : ℕ} (s : Simplex ℝ P (n + 1)) (i : Fin (n + 2)) :
     s.circumcenter ≠ s.points i := by
@@ -367,12 +363,11 @@ theorem circumradius_reindex {m n : ℕ} (s : Simplex ℝ P m) (e : Fin (m + 1) 
 
 theorem dist_circumcenter_sq_eq_sq_sub_circumradius {n : ℕ} {r : ℝ} (s : Simplex ℝ P n) {p₁ : P}
     (h₁ : ∀ i : Fin (n + 1), dist (s.points i) p₁ = r)
-    (h₁' : ↑(s.orthogonalProjectionSpan p₁) = s.circumcenter)
-    (h : s.points 0 ∈ affineSpan ℝ (Set.range s.points)) :
+    (h₁' : ↑(s.orthogonalProjectionSpan p₁) = s.circumcenter) :
     dist p₁ s.circumcenter * dist p₁ s.circumcenter = r * r - s.circumradius * s.circumradius := by
-  rw [dist_comm, ← h₁ 0,
-    s.dist_sq_eq_dist_orthogonalProjection_sq_add_dist_orthogonalProjection_sq p₁ h]
-  simp only [h₁', dist_comm p₁, add_sub_cancel_left, Simplex.dist_circumcenter_eq_circumradius]
+  rw [dist_comm, ← h₁ 0, s.dist_sq_eq_dist_orthogonalProjection_sq_add_dist_orthogonalProjection_sq
+    p₁ (mem_affineSpan_range ..)]
+  simp [h₁', dist_comm p₁]
 
 /-- If there exists a distance that a point has from all vertices of a
 simplex, the orthogonal projection of that point onto the subspace
@@ -455,7 +450,7 @@ theorem sum_pointsWithCircumcenter {α : Type*} [AddCommMonoid α] {n : ℕ}
   change _ = (∑ i, f (pointIndexEmbedding n i)) + _
   rw [add_comm, h, ← sum_map, sum_insert]
   simp_rw [Finset.mem_map, not_exists]
-  rintro x ⟨_, h⟩
+  rintro x ⟨-, h⟩
   injection h
 
 /-- The vertices of a simplex plus its circumcenter. -/
@@ -561,7 +556,7 @@ theorem circumcenter_eq_affineCombination_of_pointsWithCircumcenter {n : ℕ} (s
   rw [← pointsWithCircumcenter_eq_circumcenter]
   symm
   refine affineCombination_of_eq_one_of_eq_zero _ _ _ (mem_univ _) rfl ?_
-  rintro ⟨i⟩ _ hn <;> tauto
+  rintro ⟨i⟩ - hn <;> tauto
 
 /-- The weights for the reflection of the circumcenter in an edge of a
 simplex.  This definition is only valid with `i₁ ≠ i₂`. -/
@@ -578,7 +573,7 @@ theorem sum_reflectionCircumcenterWeightsWithCircumcenter {n : ℕ} {i₁ i₂ :
     sum_const, filter_or, filter_eq']
   rw [card_union_of_disjoint]
   · norm_num
-  · simpa only [if_true, mem_univ, disjoint_singleton] using h
+  · simpa only [ite_true, mem_univ, disjoint_singleton] using h
 
 /-- The reflection of the circumcenter of a simplex in an edge, in
 terms of `pointsWithCircumcenter`. -/
@@ -607,6 +602,71 @@ theorem reflection_circumcenter_eq_affineCombination_of_pointsWithCircumcenter {
     apply_ite₂ (· + ·), add_zero, ← add_smul, hc, zero_sub, neg_smul, sub_self, add_zero]
   convert! sum_const_zero
   norm_num
+
+theorem inner_vsub_circumcenter_vsub_circumcenter {n : ℕ} (s : Simplex ℝ P n) (i j : Fin (n + 1)) :
+    ⟪s.points i -ᵥ s.circumcenter, s.points j -ᵥ s.circumcenter⟫ =
+      s.circumradius ^ 2 - dist (s.points i) (s.points j) ^ 2 / 2 := by
+  rw [real_inner_eq_norm_mul_self_add_norm_mul_self_sub_norm_sub_mul_self_div_two]
+  simp_rw [vsub_sub_vsub_cancel_right, ← sq, ← dist_eq_norm_vsub, dist_circumcenter_eq_circumradius]
+  ring
+
+/-- This calculates the distance from a vertex to an arbitrary point on the Euler line in terms of
+circumradius and edge lengths. -/
+theorem dist_lineMap_circumcenter_centroid_sq {n : ℕ} (s : Simplex ℝ P n) (i : Fin (n + 1))
+    (x : ℝ) :
+    dist (s.points i) (AffineMap.lineMap s.circumcenter s.centroid x) ^ 2 =
+      (1 - x) ^ 2 * s.circumradius ^ 2 +
+        (1 - x / (n + 1)) * (x / (n + 1)) * ∑ j ∈ {i}ᶜ, dist (s.points i) (s.points j) ^ 2 -
+          (x / (n + 1)) ^ 2 / 2 * ∑ j ∈ {i}ᶜ, ∑ k ∈ {i}ᶜ, dist (s.points j) (s.points k) ^ 2 := calc
+  _ = ‖s.points i -ᵥ AffineMap.lineMap s.circumcenter s.centroid x‖ ^ 2 := by
+    rw [dist_eq_norm_vsub]
+  _ = ‖(1 - x) • (s.points i -ᵥ s.circumcenter) + x • (s.points i -ᵥ s.centroid)‖ ^ 2 := by
+    rw [AffineMap.vsub_lineMap, AffineMap.lineMap_apply_module]
+  _ = ‖(1 - x) • (s.points i -ᵥ s.circumcenter) +
+      (x / (n + 1)) • ∑ j ∈ {i}ᶜ, (s.points i -ᵥ s.points j)‖ ^ 2 := by
+    rw [vsub_centroid_eq, smul_smul, ← sum_eq_of_subset (subset_univ {i}ᶜ) _ (by simp),
+      ← div_eq_mul_inv]
+  _ = ‖(1 - x) • (s.points i -ᵥ s.circumcenter) +
+      (x / (n + 1)) •
+      ∑ j ∈ {i}ᶜ, ((s.points i -ᵥ s.circumcenter) - (s.points j -ᵥ s.circumcenter))‖ ^ 2 := by
+      simp
+  _ = ‖(1 - x + x / (n + 1) * n) • (s.points i -ᵥ s.circumcenter) -
+      (x / (n + 1)) • ∑ j ∈ {i}ᶜ, (s.points j -ᵥ s.circumcenter)‖ ^ 2 := by
+      congrm ‖?_‖ ^ 2
+      rw [sum_sub_distrib, sum_const, card_compl, Fintype.card_fin, card_singleton,
+        add_tsub_cancel_right]
+      module
+  _ = ‖(1 - x / (n + 1)) • (s.points i -ᵥ s.circumcenter) -
+      (x / (n + 1)) • ∑ j ∈ {i}ᶜ, (s.points j -ᵥ s.circumcenter)‖ ^ 2 :=
+      congr(‖$(by field) • _ - _‖ ^ 2)
+  _ = ‖(1 - x / (n + 1)) • (s.points i -ᵥ s.circumcenter)‖ ^ 2 -
+      2 * ⟪((1 - x / (n + 1)) • (s.points i -ᵥ s.circumcenter)),
+        (x / (n + 1)) • ∑ j ∈ {i}ᶜ, (s.points j -ᵥ s.circumcenter)⟫ +
+      ‖(x / (n + 1)) • ∑ j ∈ {i}ᶜ, (s.points j -ᵥ s.circumcenter)‖ ^ 2 := by
+      rw [norm_sub_sq_real]
+  _ = (1 - x / (n + 1)) ^ 2 * s.circumradius ^ 2 -
+      2 * (1 - x / (n + 1)) * (x / (n + 1)) *
+        ∑ j ∈ {i}ᶜ, ⟪s.points i -ᵥ s.circumcenter, s.points j -ᵥ s.circumcenter⟫ +
+      (x / (n + 1)) ^ 2 * ∑ j ∈ {i}ᶜ, ∑ k ∈ {i}ᶜ, ⟪s.points j -ᵥ s.circumcenter,
+        s.points k -ᵥ s.circumcenter⟫ := by
+    congrm ?_ - ?_ + ?_
+    · rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, ← dist_eq_norm_vsub,
+        dist_circumcenter_eq_circumradius]
+    · rw [real_inner_smul_left, real_inner_smul_right, inner_sum]
+      ring
+    · rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, ← real_inner_self_eq_norm_sq, sum_inner]
+      simp_rw [inner_sum]
+  _ = (1 - x / (n + 1)) ^ 2 * s.circumradius ^ 2 -
+      2 * (1 - x / (n + 1)) * (x / (n + 1)) *
+        ∑ j ∈ {i}ᶜ, (s.circumradius ^ 2 - dist (s.points i) (s.points j) ^ 2 / 2) +
+      (x / (n + 1)) ^ 2 * ∑ j ∈ {i}ᶜ, ∑ k ∈ {i}ᶜ,
+        (s.circumradius ^ 2 - dist (s.points j) (s.points k) ^ 2 / 2) := by
+    simp_rw [inner_vsub_circumcenter_vsub_circumcenter]
+  _ = _ := by
+    simp_rw [sum_sub_distrib, sum_const, card_compl, Fintype.card_fin, card_singleton,
+      add_tsub_cancel_right, ← sum_div, nsmul_eq_mul]
+    rw [← sub_eq_zero]
+    field
 
 end Simplex
 
@@ -796,13 +856,12 @@ theorem eq_or_eq_reflection_of_dist_eq {n : ℕ} {s : Simplex ℝ P n} {p p₁ p
     subst hp₂
     exact s.coe_orthogonalProjection_vadd_smul_vsub_orthogonalProjection hp₂o
   rw [h₂'] at hp₂
-  have h : s.points 0 ∈ span_s := mem_affineSpan ℝ (Set.mem_range_self _)
   have hd₁ :
     dist p₁ s.circumcenter * dist p₁ s.circumcenter = r * r - s.circumradius * s.circumradius :=
-    s.dist_circumcenter_sq_eq_sq_sub_circumradius h₁ h₁' h
+    s.dist_circumcenter_sq_eq_sq_sub_circumradius h₁ h₁'
   have hd₂ :
     dist p₂ s.circumcenter * dist p₂ s.circumcenter = r * r - s.circumradius * s.circumradius :=
-    s.dist_circumcenter_sq_eq_sq_sub_circumradius h₂ h₂' h
+    s.dist_circumcenter_sq_eq_sq_sub_circumradius h₂ h₂'
   rw [← hd₂, hp₁, hp₂, dist_eq_norm_vsub V _ s.circumcenter, dist_eq_norm_vsub V _ s.circumcenter,
     vadd_vsub, vadd_vsub, ← real_inner_self_eq_norm_mul_norm, ← real_inner_self_eq_norm_mul_norm,
     real_inner_smul_left, real_inner_smul_left, real_inner_smul_right, real_inner_smul_right, ←
@@ -810,7 +869,7 @@ theorem eq_or_eq_reflection_of_dist_eq {n : ℕ} {s : Simplex ℝ P n} {p p₁ p
   by_cases hp : p = s.orthogonalProjectionSpan p
   · rw [Simplex.orthogonalProjectionSpan] at hp
     rw [hp₁, hp₂, ← hp]
-    simp only [true_or, smul_zero, vsub_self]
+    simp
   · have hz : ⟪p -ᵥ orthogonalProjection span_s p, p -ᵥ orthogonalProjection span_s p⟫ ≠ 0 := by
       simpa only [Ne, vsub_eq_zero_iff_eq, inner_self_eq_zero] using! hp
     rw [mul_left_inj' hz, mul_self_eq_mul_self_iff] at hd₁

@@ -24,7 +24,6 @@ axioms of a bicategory.
 
 @[expose] public section
 
-
 universe w w₁ w₂ v v₁ v₂ u u₁ u₂
 
 namespace CategoryTheory
@@ -317,6 +316,7 @@ def liftHom₂ : ∀ {a b : FreeBicategory B} {f g : a ⟶ b}, Hom₂ f g → (l
   | _, _, _, _, Hom₂.whisker_left f η => liftHom F f ◁ liftHom₂ η
   | _, _, _, _, Hom₂.whisker_right h η => liftHom₂ η ▷ liftHom F h
 
+set_option backward.isDefEq.respectTransparency.types false in
 attribute [local simp] whisker_exchange in
 theorem liftHom₂_congr {a b : FreeBicategory B} {f g : a ⟶ b} {η θ : Hom₂ f g} (H : Rel η θ) :
     liftHom₂ F η = liftHom₂ F θ := by induction H <;> (dsimp [liftHom₂]; cat_disch)

@@ -5,8 +5,9 @@ Authors: Qi Ge, Christian Merten, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Category.Ring.LinearAlgebra
 public import Mathlib.AlgebraicGeometry.ResidueField
+
+import Mathlib.Algebra.Category.Ring.LinearAlgebra
 
 /-!
 # Underlying topological space of fibre product of schemes
@@ -16,14 +17,13 @@ topological space of `pullback f g`, i.e. the fiber product `X ×[S] Y`.
 
 ## Main results
 
-- `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
+* `AlgebraicGeometry.Scheme.Pullback.carrierEquiv`: The bijective correspondence between the points
   of `X ×[S] Y` and pairs `(z, p)` of triples `z = (x, y, s)` with `f x = s = g y` and
   prime ideals `q` of `κ(x) ⊗[κ(s)] κ(y)`.
-- `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
+* `AlgebraicGeometry.Scheme.Pullback.exists_preimage`: For every triple `(x, y, s)` with
   `f x = s = g y`, there exists `z : X ×[S] Y` lying above `x` and `y`.
 
 We also give the ranges of `pullback.fst`, `pullback.snd` and `pullback.map`.
-
 -/
 
 @[expose] public section
@@ -143,7 +143,6 @@ def SpecTensorTo : Spec T.tensor ⟶ pullback f g :=
     (Spec.map T.tensorInr ≫ Y.fromSpecResidueField T.y)
     (SpecMap_tensorInl_fromSpecResidueField _)
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma fst_SpecTensorTo_apply (p : Spec T.tensor) :
     pullback.fst f g (T.SpecTensorTo p) = T.x := by
@@ -151,7 +150,6 @@ lemma fst_SpecTensorTo_apply (p : Spec T.tensor) :
   rw [← Scheme.Hom.comp_apply]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma snd_SpecTensorTo_apply (p : Spec T.tensor) :
     pullback.snd f g (T.SpecTensorTo p) = T.y := by
@@ -183,6 +181,7 @@ lemma ofPoint_SpecTensorTo (T : Triplet f g) (p : Spec T.tensor) :
 
 end Triplet
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 lemma residueFieldCongr_inv_residueFieldMap_ofPoint (t : ↑(pullback f g)) :
     ((S.residueFieldCongr (Triplet.ofPoint t).hx).inv ≫ f.residueFieldMap (Triplet.ofPoint t).x) ≫
@@ -219,6 +218,7 @@ point of `Spec κ(s)` in `Spec κ(x) ⊗[κ(s)] κ(y)`. -/
 def SpecOfPoint (t : ↑(pullback f g)) : Spec (Triplet.ofPoint t).tensor :=
     Spec.map (ofPointTensor t) (⊥ : PrimeSpectrum _)
 
+set_option backward.isDefEq.respectTransparency.types false in
 @[simp]
 lemma SpecTensorTo_SpecOfPoint (t : ↑(pullback f g)) :
     (Triplet.ofPoint t).SpecTensorTo (SpecOfPoint t) = t := by
@@ -228,7 +228,7 @@ lemma SpecTensorTo_SpecOfPoint (t : ↑(pullback f g)) :
 lemma tensorCongr_SpecTensorTo {T T' : Triplet f g} (h : T = T') :
     Spec.map (Triplet.tensorCongr h).hom ≫ T.SpecTensorTo = T'.SpecTensorTo := by
   subst h
-  simp only [Triplet.tensorCongr_refl, Iso.refl_hom, Spec.map_id, Category.id_comp]
+  simp
 
 lemma Triplet.Spec_ofPointTensor_SpecTensorTo (T : Triplet f g) (p : Spec T.tensor) :
     Spec.map (Hom.residueFieldMap T.SpecTensorTo p) ≫
@@ -249,11 +249,12 @@ lemma carrierEquiv_eq_iff {T₁ T₂ : Σ T : Triplet f g, Spec T.tensor} :
   constructor
   · rintro rfl
     simp
-  · obtain ⟨T, _⟩ := T₁
-    obtain ⟨T', _⟩ := T₂
+  · obtain ⟨T, -⟩ := T₁
+    obtain ⟨T', -⟩ := T₂
     rintro ⟨rfl : T = T', e⟩
     simpa [e]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /--
 The points of the underlying topological space of `X ×[S] Y` bijectively correspond to
 pairs of triples `x : X`, `y : Y`, `s : S` with `f x = s = f y` and prime ideals of
@@ -307,7 +308,7 @@ lemma _root_.AlgebraicGeometry.Scheme.isEmpty_pullback_iff {f : X ⟶ S} {g : Y 
   refine ⟨?_, Scheme.isEmpty_pullback f g⟩
   rw [Set.disjoint_iff_forall_ne]
   contrapose!
-  rintro ⟨_, ⟨x, rfl⟩, _, ⟨y, rfl⟩, e⟩
+  rintro ⟨-, ⟨x, rfl⟩, -, ⟨y, rfl⟩, e⟩
   obtain ⟨z, -⟩ := exists_preimage_pullback x y e
   exact ⟨z⟩
 
@@ -346,7 +347,6 @@ lemma range_snd_comp :
     Set.range (pullback.snd f g ≫ g) = Set.range f ∩ Set.range g := by
   rw [← pullback.condition, range_fst_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma range_map {X' Y' S' : Scheme.{u}} (f' : X' ⟶ S') (g' : Y' ⟶ S') (i₁ : X ⟶ X')
     (i₂ : Y ⟶ Y') (i₃ : S ⟶ S') (e₁ : f ≫ i₃ = i₁ ≫ f')
     (e₂ : g ≫ i₃ = i₂ ≫ g') [Mono i₃] :
@@ -369,7 +369,7 @@ lemma range_map {X' Y' S' : Scheme.{u}} (f' : X' ⟶ S') (g' : Y' ⟶ S') (i₁ 
     obtain ⟨w₂, hw₂⟩ := T₂.exists_preimage
     let T : Triplet (pullback.fst (pullback.fst f' g') i₁) (pullback.fst (pullback.snd f' g') i₂) :=
       Triplet.mk' w₁ w₂ <| by simp [hw₁.left, hw₂.left, T₁, T₂]
-    obtain ⟨t, _, ht₂⟩ := T.exists_preimage
+    obtain ⟨t, -, ht₂⟩ := T.exists_preimage
     use (pullbackFstFstIso f g f' g' i₁ i₂ i₃ e₁ e₂).hom t
     rw [pullback_map_eq_pullbackFstFstIso_inv, ← Scheme.Hom.comp_apply, Iso.hom_inv_id_assoc]
     simp [ht₂, T, hw₂.left, T₂]
@@ -387,7 +387,8 @@ lemma pullbackComparison_forget_surjective {X Y S : Scheme.{u}} (f : X ⟶ S) (g
     Function.Surjective (pullbackComparison forget f g) := by
   refine .of_comp_left (fun x ↦ ?_) <|
     injective_of_mono (Types.pullbackIsoPullback (forget.map f) (forget.map g)).hom
-  obtain ⟨z, h1, h2⟩ := Pullback.exists_preimage_pullback (f := f) (g := g) x.1.1 x.1.2 x.2
+  obtain ⟨z, h1, h2⟩ :=
+    Pullback.exists_preimage_pullback (f := f) (g := g) x.val.1 x.val.2 x.property
   use z
   ext
   · simp only [Function.comp_apply, Types.pullbackIsoPullback_hom_fst]
@@ -416,7 +417,8 @@ lemma image_preimage_eq_of_isPullback {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {sn
     {f : X ⟶ Z} {g : Y ⟶ Z} (h : IsPullback fst snd f g) (s : Set X) :
     snd.base '' fst.base ⁻¹' s = g.base ⁻¹' f.base '' s := by
   refine subset_antisymm ?_ (fun x hx ↦ ?_)
-  · rw [Set.image_subset_iff, ← Set.preimage_comp, ← TopCat.coe_comp, ← Hom.comp_base, ← h.1.1]
+  · rw [Set.image_subset_iff, ← Set.preimage_comp, ← TopCat.coe_comp, ← Hom.comp_base,
+      ← h.toCommSq.w]
     rw [Hom.comp_base, TopCat.coe_comp, ← Set.image_subset_iff, Set.image_comp]
     exact Set.image_mono (Set.image_preimage_subset _ _)
   · obtain ⟨y, hy, heq⟩ := hx
@@ -428,7 +430,7 @@ end Scheme
 
 namespace Surjective
 
-instance : MorphismProperty.IsStableUnderBaseChange @Surjective := by
+instance : MorphismProperty.IsStableUnderBaseChange surjective := by
   refine .mk' ?_
   introv hg
   simp only [surjective_iff, ← Set.range_eq_univ, Scheme.Pullback.range_fst] at hg ⊢
@@ -436,10 +438,10 @@ instance : MorphismProperty.IsStableUnderBaseChange @Surjective := by
 
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective g] :
     Surjective (pullback.fst f g) :=
-  MorphismProperty.pullback_fst _ _ inferInstance
+  surjective.pullback_fst _ _ inferInstance
 
 instance {X Y Z : Scheme.{u}} (f : X ⟶ Z) (g : Y ⟶ Z) [Surjective f] :
     Surjective (pullback.snd f g) :=
-  MorphismProperty.pullback_snd _ _ inferInstance
+  surjective.pullback_snd _ _ inferInstance
 
 end AlgebraicGeometry.Surjective

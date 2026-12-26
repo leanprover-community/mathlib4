@@ -6,11 +6,12 @@ Authors: Jeremy Avigad, Leonardo de Moura
 module
 
 public import Batteries.Tactic.Congr
-public import Mathlib.Data.Option.Basic
 public import Mathlib.Data.Prod.Basic
+public import Mathlib.Data.Set.Inclusion
 public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Data.Set.SymmDiff
-public import Mathlib.Data.Set.Inclusion
+
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Images and preimages of sets
@@ -18,20 +19,17 @@ public import Mathlib.Data.Set.Inclusion
 ## Main definitions
 
 * `preimage f t : Set α` : the preimage f⁻¹(t) (written `f ⁻¹' t` in Lean) of a subset of β.
-
 * `range f : Set β` : the image of `univ` under `f`.
   Also works for `{p : Prop} (f : p → α)` (unlike `image`)
 
 ## Notation
 
 * `f ⁻¹' t` for `Set.preimage f t`
-
 * `f '' s` for `Set.image f s`
 
 ## Tags
 
 set, sets, image, preimage, pre-image, range
-
 -/
 
 public section
@@ -47,7 +45,6 @@ namespace Set
 variable {α β γ : Type*} {ι : Sort*}
 
 /-! ### Inverse image -/
-
 
 section Preimage
 
@@ -100,7 +97,12 @@ theorem preimage_ite (f : α → β) (s t₁ t₂ : Set β) :
   rfl
 
 @[simp]
-theorem preimage_setOf_eq {p : α → Prop} {f : β → α} : f ⁻¹' { a | p a } = { a | p (f a) } :=
+theorem preimage_ofPred_eq {p : α → Prop} {f : β → α} : f ⁻¹' { a | p a } = { a | p (f a) } :=
+  rfl
+
+@[deprecated (since := "2026-07-09")] alias preimage_setOf_eq := preimage_ofPred_eq
+
+theorem preimage_singleton (f : α → β) (y : β) : f ⁻¹' {y} = {x | f x = y} :=
   rfl
 
 @[simp]
@@ -151,8 +153,11 @@ theorem preimage_preimage {g : β → γ} {f : α → β} {s : Set γ} :
     f ⁻¹' g ⁻¹' s = (fun x => g (f x)) ⁻¹' s :=
   preimage_comp.symm
 
-theorem eq_preimage_subtype_val_iff {p : α → Prop} {s : Set (Subtype p)} {t : Set α} :
+theorem eq_preimage_subtypeVal_iff {p : α → Prop} {s : Set (Subtype p)} {t : Set α} :
     s = Subtype.val ⁻¹' t ↔ ∀ (x) (h : p x), (⟨x, h⟩ : Subtype p) ∈ s ↔ x ∈ t := by grind
+
+@[deprecated (since := "2026-11-11")]
+alias eq_preimage_subtype_val_iff := eq_preimage_subtypeVal_iff
 
 theorem nonempty_of_nonempty_preimage {s : Set β} {f : α → β} (hf : (f ⁻¹' s).Nonempty) :
     s.Nonempty :=
@@ -167,13 +172,16 @@ theorem nonempty_preimage_iff {s : Set β} {f : α → β} :
 
 @[simp] theorem preimage_singleton_false (p : α → Prop) : p ⁻¹' {False} = {a | ¬p a} := by ext; simp
 
-theorem preimage_subtype_coe_eq_compl {s u v : Set α} (hsuv : s ⊆ u ∪ v)
+theorem preimage_subtypeVal_eq_compl {s u v : Set α} (hsuv : s ⊆ u ∪ v)
     (H : s ∩ (u ∩ v) = ∅) : ((↑) : s → α) ⁻¹' u = ((↑) ⁻¹' v)ᶜ := by
   ext ⟨x, x_in_s⟩
   constructor
   · intro x_in_u x_in_v
     exact eq_empty_iff_forall_notMem.mp H x ⟨x_in_s, ⟨x_in_u, x_in_v⟩⟩
   · grind
+
+@[deprecated (since := "2026-11-10")]
+alias preimage_subtype_coe_eq_compl := preimage_subtypeVal_eq_compl
 
 lemma preimage_subset {s t} (hs : s ⊆ f '' t) (hf : Set.InjOn f (f ⁻¹' s)) : f ⁻¹' s ⊆ t := by
   rintro a ha
@@ -184,7 +192,6 @@ lemma preimage_subset {s t} (hs : s ⊆ f '' t) (hf : Set.InjOn f (f ⁻¹' s)) 
 end Preimage
 
 /-! ### Image of a set under a function -/
-
 
 section Image
 
@@ -212,7 +219,8 @@ theorem image_congr {f g : α → β} {s : Set α} (h : ∀ a ∈ s, f a = g a) 
   aesop
 
 /-- A common special case of `image_congr` -/
-theorem image_congr' {f g : α → β} {s : Set α} (h : ∀ x : α, f x = g x) : f '' s = g '' s := by
+theorem image_congr' {f g : α → β} {s t : Set α} (hs : s = t) (h : ∀ x : α, f x = g x) :
+    f '' s = g '' t := by
   grind
 
 @[gcongr]
@@ -275,7 +283,7 @@ theorem image_singleton {f : α → β} {a : α} : f '' {a} = {f a} := by grind
 @[simp]
 theorem Nonempty.image_const {s : Set α} (hs : s.Nonempty) (a : β) : (fun _ => a) '' s = {a} :=
   ext fun _ =>
-    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton _, fun h =>
+    ⟨fun ⟨_, _, h⟩ => h ▸ mem_singleton_self _, fun h =>
       (eq_of_mem_singleton h).symm ▸ hs.imp fun _ hy => ⟨hy, rfl⟩⟩
 
 @[simp, mfld_simps]
@@ -317,6 +325,7 @@ theorem compl_compl_image [BooleanAlgebra α] (s : Set α) :
     Compl.compl '' Compl.compl '' s = s := by
   rw [← image_comp, compl_comp_compl, image_id]
 
+@[simp]
 theorem image_insert_eq {f : α → β} {a : α} {s : Set α} :
     f '' insert a s = insert (f a) (f '' s) := by grind
 
@@ -339,8 +348,7 @@ theorem range_inter_ssubset_iff_preimage_ssubset {f : α → β} {s s' : Set β}
   constructor
   all_goals
     intro r x hx
-    simp_all only [subset_inter_iff, inter_subset_left, true_and, mem_preimage,
-      mem_inter_iff, mem_range, true_and]
+    simp only [mem_preimage, mem_inter_iff, mem_range]
     aesop
 
 theorem image_eq_preimage_of_inverse {f : α → β} {g : β → α} (h₁ : LeftInverse g f)
@@ -367,16 +375,20 @@ theorem subset_image_compl {f : α → β} {s : Set α} (H : Surjective f) : (f 
 theorem image_compl_eq {f : α → β} {s : Set α} (H : Bijective f) : f '' sᶜ = (f '' s)ᶜ :=
   Subset.antisymm (image_compl_subset H.1) (subset_image_compl H.2)
 
-private theorem subset_image_sdiff (f : α → β) (s t : Set α) : f '' s \ f '' t ⊆ f '' (s \ t) := by
+theorem subset_image_sdiff (f : α → β) (s t : Set α) : f '' s \ f '' t ⊆ f '' (s \ t) := by
   rw [sdiff_subset_iff, ← image_union, union_sdiff_self]
   exact image_mono subset_union_right
+
+open scoped symmDiff in
+lemma subset_image_symmDiff : (f '' s) ∆ (f '' t) ⊆ f '' s ∆ t := by
+  grw [Set.symmDiff_def, Set.symmDiff_def, subset_image_sdiff, subset_image_sdiff, image_union]
 
 theorem image_sdiff {f : α → β} (hf : Injective f) (s t : Set α) : f '' (s \ t) = f '' s \ f '' t :=
   Subset.antisymm
     (Subset.trans (image_sdiff_subset f s t) <| inter_subset_inter_right _ <| image_compl_subset hf)
     (subset_image_sdiff f s t)
 
-@[deprecated image_sdiff (since := "2026-06-03")] alias subset_image_diff := subset_image_sdiff
+@[deprecated (since := "2026-06-03")] alias subset_image_diff := subset_image_sdiff
 @[deprecated (since := "2026-06-03")] alias image_diff := image_sdiff
 
 open scoped symmDiff in
@@ -433,12 +445,12 @@ theorem Nonempty.subset_preimage_const {s : Set α} (hs : Set.Nonempty s) (t : S
 
 @[simp]
 theorem preimage_injective : Injective (preimage f) ↔ Surjective f := by
-  rw [← Injective.of_comp_iff Set.mem_injective, ← Injective.of_comp_iff' _ Set.setOf_bijective]
+  rw [← Injective.of_comp_iff Set.mem_injective, ← Injective.of_comp_iff' _ Set.ofPred_bijective]
   exact injective_comp_right_iff_surjective
 
 @[simp]
 theorem preimage_surjective : Surjective (preimage f) ↔ Injective f := by
-  rw [← Surjective.of_comp_iff _ Set.setOf_bijective.surjective,
+  rw [← Surjective.of_comp_iff _ Set.ofPred_bijective.surjective,
     ← Surjective.of_comp_iff' Set.mem_bijective]
   exact surjective_comp_right_iff_injective
 
@@ -473,8 +485,10 @@ theorem image_sdiff_preimage {f : α → β} {s : Set α} {t : Set β} :
 theorem compl_image : image (compl : Set α → Set α) = preimage compl :=
   image_eq_preimage_of_inverse compl_compl compl_compl
 
-theorem compl_image_set_of {p : Set α → Prop} : compl '' { s | p s } = { s | p sᶜ } :=
+theorem compl_image_ofPred {p : Set α → Prop} : compl '' { s | p s } = { s | p sᶜ } :=
   congr_fun compl_image {x | p x}
+
+@[deprecated (since := "2026-07-13")] alias compl_image_set_of := compl_image_ofPred
 
 theorem inter_preimage_subset (s : Set α) (t : Set β) (f : α → β) :
     s ∩ f ⁻¹' t ⊆ f ⁻¹' (f '' s ∩ t) := fun _ h => ⟨mem_image_of_mem _ h.left, h.right⟩
@@ -558,7 +572,7 @@ theorem powerset_insert (s : Set α) (a : α) : 𝒫 insert a s = 𝒫 s ∪ ins
   · intro h
     by_cases hs : a ∈ t
     · right
-      refine ⟨t \ {a}, by grind⟩
+      exact ⟨t \ {a}, by grind⟩
     · grind
   · grind
 
@@ -571,7 +585,6 @@ theorem powerset_insert_injOn {s : Set α} {a : α} (h : a ∉ s) :
   grind
 
 /-! ### Lemmas about range of a function. -/
-
 
 section Range
 
@@ -869,7 +882,7 @@ theorem range_subtype_map {p : α → Prop} {q : β → Prop} (f : α → β) (h
     range (Subtype.map f h) = (↑) ⁻¹' f '' { x | p x } := by
   ext ⟨x, hx⟩
   simp_rw [mem_preimage, mem_range, mem_image, Subtype.exists, Subtype.map]
-  simp only [Subtype.mk.injEq, exists_prop, mem_setOf_eq]
+  simp only [Subtype.mk.injEq, exists_prop, mem_ofPred_eq]
 
 theorem image_swap_eq_preimage_swap : image (@Prod.swap α β) = preimage Prod.swap :=
   image_eq_preimage_of_inverse Prod.swap_leftInverse Prod.swap_rightInverse
@@ -890,11 +903,16 @@ theorem rangeFactorization_eq {f : ι → β} : Subtype.val ∘ rangeFactorizati
   funext fun _ => rfl
 
 @[simp]
-theorem rangeFactorization_coe (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
+theorem subtypeVal_rangeFactorization (f : ι → β) (a : ι) : (rangeFactorization f a : β) = f a :=
   rfl
 
+@[deprecated (since := "2026-11-26")] alias rangeFactorization_coe := subtypeVal_rangeFactorization
+
 @[simp]
-theorem coe_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+theorem subtypeVal_comp_rangeFactorization (f : ι → β) : (↑) ∘ rangeFactorization f = f := rfl
+
+@[deprecated (since := "2026-11-26")]
+alias coe_comp_rangeFactorization := subtypeVal_comp_rangeFactorization
 
 theorem image_eq_range (f : α → β) (s : Set α) : f '' s = range fun x : s => f x := by
   ext
@@ -928,13 +946,13 @@ theorem range_unique [Unique ι] : range f = {f default} := by
   aesop (add simp [Unique.eq_default])
 
 @[simp]
-theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton x⟩} :=
+theorem range_singleton {x : α} (f : ({x} : Set α) → β) : range f = {f ⟨x, mem_singleton_self x⟩} :=
   range_unique
 
 @[simp]
 theorem range_insert {x : α} {s : Set α} (f : ((insert x s) : Set α) → β) :
-    range f = insert (f ⟨x, mem_insert x s⟩)
-      (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.2⟩) := by
+    range f = insert (f ⟨x, mem_insert_self x s⟩)
+      (range fun y : s ↦ f ⟨y, mem_insert_of_mem _ y.property⟩) := by
   aesop
 
 theorem range_sdiff_image_subset (f : α → β) (s : Set α) : range f \ f '' s ⊆ f '' sᶜ :=
@@ -951,7 +969,7 @@ theorem range_inclusion (h : s ⊆ t) : range (inclusion h) = { x : t | (x : α)
 theorem leftInverse_rangeSplitting (f : α → β) :
     LeftInverse (rangeFactorization f) (rangeSplitting f) := fun x => by
   ext
-  simp only [rangeFactorization_coe]
+  simp only [subtypeVal_rangeFactorization]
   apply apply_rangeSplitting
 
 theorem rangeSplitting_injective (f : α → β) : Injective (rangeSplitting f) :=
@@ -1011,65 +1029,69 @@ section Subsingleton
 
 variable {s : Set α} {f : α → β}
 
-/-- The image of a subsingleton is a subsingleton. -/
-theorem Subsingleton.image (hs : s.Subsingleton) (f : α → β) : (f '' s).Subsingleton :=
+theorem Subsingleton.image (f : α → β) (hs : s.Subsingleton) : (f '' s).Subsingleton :=
   fun _ ⟨_, hx, Hx⟩ _ ⟨_, hy, Hy⟩ => Hx ▸ Hy ▸ congr_arg f (hs hx hy)
 
-/-- The preimage of a subsingleton under an injective map is a subsingleton. -/
-theorem Subsingleton.preimage {s : Set β} (hs : s.Subsingleton)
-    (hf : Function.Injective f) : (f ⁻¹' s).Subsingleton := fun _ ha _ hb => hf <| hs ha hb
+theorem Subsingleton.preimage {s : Set β} (hf : Function.Injective f) (hs : s.Subsingleton) :
+    (f ⁻¹' s).Subsingleton := fun _ ha _ hb => hf <| hs ha hb
 
-/-- If the image of a set under an injective map is a subsingleton, the set is a subsingleton. -/
-theorem subsingleton_of_image (hf : Function.Injective f) (s : Set α)
-    (hs : (f '' s).Subsingleton) : s.Subsingleton :=
-  (hs.preimage hf).anti <| subset_preimage_image _ _
+theorem subsingleton_of_image (hf : s.InjOn f) (hs : (f '' s).Subsingleton) : s.Subsingleton :=
+  fun _x hx _y hy ↦ hf hx hy <| hs (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
 
-/-- If the preimage of a set under a surjective map is a subsingleton,
-the set is a subsingleton. -/
-theorem subsingleton_of_preimage (hf : Function.Surjective f) (s : Set β)
+theorem subsingleton_of_preimage {s : Set β} (hf : f.Surjective)
     (hs : (f ⁻¹' s).Subsingleton) : s.Subsingleton := fun fx hx fy hy => by
   rcases hf fx, hf fy with ⟨⟨x, rfl⟩, ⟨y, rfl⟩⟩
   exact congr_arg f (hs hx hy)
 
+@[simp]
+theorem InjOn.subsingleton_image_iff (hf : s.InjOn f) : (f '' s).Subsingleton ↔ s.Subsingleton :=
+  ⟨subsingleton_of_image hf, fun h ↦ h.image f⟩
+
+@[deprecated (since := "2026-11-29")]
+alias _root_.Function.Injective.subsingleton_image_iff := InjOn.subsingleton_image_iff
+
+@[simp]
+theorem _root_.Function.Bijective.subsingleton_preimage_iff (hf : f.Bijective) {s : Set β} :
+    (f ⁻¹' s).Subsingleton ↔ s.Subsingleton :=
+  ⟨subsingleton_of_preimage hf.surjective, fun h ↦ h.preimage hf.injective⟩
+
 theorem subsingleton_range {α : Sort*} [Subsingleton α] (f : α → β) : (range f).Subsingleton :=
   forall_mem_range.2 fun x => forall_mem_range.2 fun y => congr_arg f (Subsingleton.elim x y)
 
-/-- The preimage of a nontrivial set under a surjective map is nontrivial. -/
-theorem Nontrivial.preimage {s : Set β} (hs : s.Nontrivial)
-    (hf : Function.Surjective f) : (f ⁻¹' s).Nontrivial := by
-  rcases hs with ⟨fx, hx, fy, hy, hxy⟩
-  rcases hf fx, hf fy with ⟨⟨x, rfl⟩, ⟨y, rfl⟩⟩
-  exact ⟨x, hx, y, hy, mt (congr_arg f) hxy⟩
+theorem Nontrivial.image (hf : s.InjOn f) (hs : s.Nontrivial) : (f '' s).Nontrivial := by
+  contrapose! hs
+  exact subsingleton_of_image hf hs
 
-/-- The image of a nontrivial set under an injective map is nontrivial. -/
-theorem Nontrivial.image (hs : s.Nontrivial) (hf : Function.Injective f) :
-    (f '' s).Nontrivial :=
-  let ⟨x, hx, y, hy, hxy⟩ := hs
-  ⟨f x, mem_image_of_mem f hx, f y, mem_image_of_mem f hy, hf.ne hxy⟩
+@[deprecated (since := "2026-11-29")] alias Nontrivial.image_of_injOn := Nontrivial.image
 
-theorem Nontrivial.image_of_injOn (hs : s.Nontrivial) (hf : s.InjOn f) :
-    (f '' s).Nontrivial := by
-  obtain ⟨x, hx, y, hy, hxy⟩ := hs
-  exact ⟨f x, mem_image_of_mem _ hx, f y, mem_image_of_mem _ hy, (hxy <| hf hx hy ·)⟩
+theorem Nontrivial.preimage {s : Set β} (hf : Function.Surjective f) (hs : s.Nontrivial) :
+    (f ⁻¹' s).Nontrivial := by
+  contrapose! hs
+  exact subsingleton_of_preimage hf hs
 
-/-- If the image of a set is nontrivial, the set is nontrivial. -/
-theorem nontrivial_of_image (f : α → β) (s : Set α) (hs : (f '' s).Nontrivial) : s.Nontrivial :=
-  let ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, hxy⟩ := hs
-  ⟨x, hx, y, hy, mt (congr_arg f) hxy⟩
+theorem nontrivial_of_image (hs : (f '' s).Nontrivial) : s.Nontrivial := by
+  contrapose! hs
+  exact hs.image _
+
+theorem nontrivial_of_preimage {s : Set β} (hf : f.Injective) (hs : (f ⁻¹' s).Nontrivial) :
+    s.Nontrivial := by
+  contrapose! hs
+  exact Subsingleton.preimage hf hs
 
 @[simp]
-theorem image_nontrivial (hf : f.Injective) : (f '' s).Nontrivial ↔ s.Nontrivial :=
-  ⟨nontrivial_of_image f s, fun h ↦ h.image hf⟩
+theorem InjOn.nontrivial_image_iff (hf : s.InjOn f) : (f '' s).Nontrivial ↔ s.Nontrivial :=
+  ⟨nontrivial_of_image, fun h ↦ h.image hf⟩
+
+@[deprecated (since := "2026-11-29")] alias InjOn.image_nontrivial_iff := nontrivial_image_iff
+@[deprecated (since := "2026-11-29")] alias image_nontrivial := InjOn.nontrivial_image_iff
 
 @[simp]
-theorem InjOn.image_nontrivial_iff (hf : s.InjOn f) :
-    (f '' s).Nontrivial ↔ s.Nontrivial :=
-  ⟨nontrivial_of_image f s, fun h ↦ h.image_of_injOn hf⟩
+theorem _root_.Function.Bijective.nontrivial_preimage_iff {s : Set β} (hf : f.Bijective) :
+    (f ⁻¹' s).Nontrivial ↔ s.Nontrivial :=
+  ⟨nontrivial_of_preimage hf.injective, fun h ↦ h.preimage hf.surjective⟩
 
-/-- If the preimage of a set under an injective map is nontrivial, the set is nontrivial. -/
-theorem nontrivial_of_preimage (hf : Function.Injective f) (s : Set β)
-    (hs : (f ⁻¹' s).Nontrivial) : s.Nontrivial :=
-  (hs.image hf).mono <| image_preimage_subset _ _
+@[deprecated (since := "2026-12-20")]
+alias _root_.Bijective.nontrivial_preimage_iff := Function.Bijective.nontrivial_preimage_iff
 
 end Subsingleton
 
@@ -1089,10 +1111,6 @@ theorem Injective.preimage_image (hf : Injective f) (s : Set α) : f ⁻¹' f ''
 
 theorem Injective.preimage_surjective (hf : Injective f) : Surjective (preimage f) :=
   Set.preimage_surjective.mpr hf
-
-theorem Injective.subsingleton_image_iff (hf : Injective f) {s : Set α} :
-    (f '' s).Subsingleton ↔ s.Subsingleton :=
-  ⟨subsingleton_of_image hf s, fun h => h.image f⟩
 
 theorem Surjective.image_preimage (hf : Surjective f) (s : Set β) : f '' f ⁻¹' s = s :=
   image_preimage_eq s hf
@@ -1125,7 +1143,7 @@ theorem Surjective.range_comp {ι' : Sort*} {f : ι → ι'} (hf : Surjective f)
 
 theorem Injective.mem_range_iff_existsUnique (hf : Injective f) {b : β} :
     b ∈ range f ↔ ∃! a, f a = b :=
-  ⟨fun ⟨a, h⟩ => ⟨a, h, fun _ ha => hf (ha.trans h.symm)⟩, ExistsUnique.exists⟩
+  hf.existsUnique_iff_exists.symm
 
 alias ⟨Injective.existsUnique_of_mem_range, _⟩ := Injective.mem_range_iff_existsUnique
 
@@ -1158,7 +1176,6 @@ variable {ι ι' : Sort*} {E : Type*} [EquivLike E ι ι']
 end EquivLike
 
 /-! ### Image and preimage on subtypes -/
-
 
 namespace Subtype
 
@@ -1236,7 +1253,7 @@ lemma preimage_val_subset_preimage_val_iff (s t u : Set α) :
   · rw [← image_preimage_coe, ← image_preimage_coe]
     exact image_mono
   · intro h x a
-    exact (h ⟨x.2, a⟩).2
+    exact (h ⟨x.property, a⟩).2
 
 theorem exists_set_subtype {t : Set α} (p : Set α → Prop) :
     (∃ s : Set t, p (((↑) : t → α) '' s)) ↔ ∃ s : Set α, s ⊆ t ∧ p s := by
@@ -1266,7 +1283,6 @@ end Subtype
 
 /-! ### Images and preimages on `Option` -/
 
-
 namespace Option
 
 theorem injective_iff {α β} {f : Option α → β} :
@@ -1274,7 +1290,7 @@ theorem injective_iff {α β} {f : Option α → β} :
   simp only [mem_range, not_exists, (· ∘ ·)]
   refine
     ⟨fun hf => ⟨hf.comp (Option.some_injective _), fun x => hf.ne <| Option.some_ne_none _⟩, ?_⟩
-  rintro ⟨h_some, h_none⟩ (_ | a) (_ | b) hab
+  rintro ⟨h_some, h_none⟩ (- | a) (- | b) hab
   exacts [rfl, (h_none _ hab.symm).elim, (h_none _ hab).elim, congr_arg some (h_some hab)]
 
 theorem range_eq {α β} (f : Option α → β) : range f = insert (f none) (range (f ∘ some)) :=
@@ -1298,7 +1314,6 @@ namespace Set
 
 /-! ### Injectivity and surjectivity lemmas for image and preimage -/
 
-
 section ImagePreimage
 
 variable {α : Type u} {β : Type v} {f : α → β}
@@ -1307,7 +1322,7 @@ variable {α : Type u} {β : Type v} {f : α → β}
 theorem image_surjective : Surjective (image f) ↔ Surjective f := by
   refine ⟨fun h y => ?_, Surjective.image_surjective⟩
   rcases h {y} with ⟨s, hs⟩
-  have := mem_singleton y; rw [← hs] at this; rcases this with ⟨x, _, hx⟩
+  have := mem_singleton_self y; rw [← hs] at this; rcases this with ⟨x, -, hx⟩
   exact ⟨x, hx⟩
 
 @[simp]
@@ -1337,12 +1352,12 @@ theorem Disjoint.preimage (f : α → β) {s t : Set β} (h : Disjoint s t) :
 
 lemma Codisjoint.preimage (f : α → β) {s t : Set β} (h : Codisjoint s t) :
     Codisjoint (f ⁻¹' s) (f ⁻¹' t) := by
-  simp only [codisjoint_iff_le_sup, Set.sup_eq_union, top_le_iff, ← Set.preimage_union] at h ⊢
+  simp only [codisjoint_iff_le_sup, top_le_iff, ← Set.preimage_union] at h ⊢
   rw [h]; rfl
 
 lemma IsCompl.preimage (f : α → β) {s t : Set β} (h : IsCompl s t) :
     IsCompl (f ⁻¹' s) (f ⁻¹' t) :=
-  ⟨h.1.preimage f, h.2.preimage f⟩
+  ⟨h.disjoint.preimage f, h.codisjoint.preimage f⟩
 
 namespace Set
 
@@ -1405,8 +1420,10 @@ section Sigma
 
 variable {α : Type*} {β : α → Type*} {i j : α} {s : Set (β i)}
 
-lemma sigma_mk_preimage_image' (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
+lemma sigma_mk_preimage_image (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
   simp [image, h]
+
+@[deprecated (since := "2026-11-23")] alias sigma_mk_preimage_image' := sigma_mk_preimage_image
 
 lemma sigma_mk_preimage_image_eq_self : Sigma.mk i ⁻¹' Sigma.mk i '' s = s := by
   simp [image]

@@ -6,8 +6,9 @@ Authors: David Loeffler
 module
 
 public import Mathlib.Analysis.Complex.RemovableSingularity
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Order.Filter.ZeroAndBoundedAtFilter
+
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 /-!
 # Periodic holomorphic functions
@@ -18,7 +19,7 @@ at some `z`, then `F` is holomorphic at `exp (2 * π * I * z / h)`.
 
 We also show (using Riemann's removable singularity theorem) that if `f` is holomorphic and bounded
 for all sufficiently large `im z`, then `F` extends to a holomorphic function on a neighbourhood of
-`0`. As a consequence, if `f` tends to zero as `im z → ∞`, then in fact it decays *exponentially*
+`0`. As a consequence, if `f` tends to zero as `im z → ∞`, then in fact it decays _exponentially_
 to zero. These results are important in the theory of modular forms.
 -/
 
@@ -62,17 +63,27 @@ theorem qParam_right_inv (hh : h ≠ 0) {q : ℂ} (hq : q ≠ 0) : 𝕢 h (invQP
   simp only [qParam, invQParam, ← mul_assoc, mul_div_cancel₀ _ two_pi_I_ne_zero,
     mul_div_cancel_left₀ _ (ofReal_ne_zero.mpr hh), exp_log hq]
 
+/-- Translating by half the period negates the `q`-parameter. -/
+theorem qParam_add_half_period (hh : h ≠ 0) (z : ℂ) :
+    𝕢 (2 * h) (h + z) = -𝕢 (2 * h) z := by
+  simp only [qParam, ofReal_mul, ofReal_ofNat, ← exp_add_pi_mul_I]
+  field_simp [hh]
+  ring_nf
+
 theorem qParam_left_inv_mod_period (hh : h ≠ 0) (z : ℂ) :
     ∃ m : ℤ, invQParam h (𝕢 h z) = z + m * h := by
   dsimp only [qParam, invQParam]
   obtain ⟨m, hm⟩ := log_exp_exists (2 * ↑π * I * z / ↑h)
-  refine ⟨m, by rw [hm, mul_div_assoc, mul_comm (m : ℂ), ← mul_add, ← mul_assoc,
+  exact ⟨m, by rw [hm, mul_div_assoc, mul_comm (m : ℂ), ← mul_add, ← mul_assoc,
     div_mul_cancel₀ _ two_pi_I_ne_zero, mul_add, mul_div_cancel₀ _ (mod_cast hh), mul_comm]⟩
 
 theorem norm_qParam_lt_iff (hh : 0 < h) (A : ℝ) (z : ℂ) :
     ‖qParam h z‖ < Real.exp (-2 * π * A / h) ↔ A < im z := by
   rw [norm_qParam, Real.exp_lt_exp, div_lt_div_iff_of_pos_right hh, mul_lt_mul_left_of_neg]
   simpa using Real.pi_pos
+
+theorem norm_qParam_lt_one (hh : 0 < h) {z : ℂ} (hz : 0 < im z) : ‖𝕢 h z‖ < 1 := by
+  simpa using (norm_qParam_lt_iff hh 0 z).mpr hz
 
 lemma qParam_ne_zero (z : ℂ) : 𝕢 h z ≠ 0 := by
   simp [qParam, exp_ne_zero]
@@ -116,14 +127,22 @@ variable (h : ℝ) (f : ℂ → ℂ)
 def cuspFunction : ℂ → ℂ :=
   update (f ∘ invQParam h) 0 (limUnder (𝓝[≠] 0) (f ∘ invQParam h))
 
-theorem cuspFunction_eq_of_nonzero {q : ℂ} (hq : q ≠ 0) :
+@[simp]
+theorem cuspFunction_zero : cuspFunction h (0 : ℂ → ℂ) = 0 := by
+  simp only [cuspFunction, Function.comp_def, Pi.zero_apply]
+  rw [tendsto_const_nhds.limUnder_eq]
+  exact update_eq_self _ _
+
+theorem cuspFunction_eq_of_ne_zero {q : ℂ} (hq : q ≠ 0) :
     cuspFunction h f q = f (invQParam h q) :=
   update_of_ne hq ..
+
+@[deprecated (since := "2026-10-13")] alias cuspFunction_eq_of_nonzero := cuspFunction_eq_of_ne_zero
 
 theorem cuspFunction_zero_eq_limUnder_nhds_ne :
     cuspFunction h f 0 = limUnder (𝓝[≠] 0) (cuspFunction h f) := by
   conv_lhs => simp only [cuspFunction, update_self]
-  refine congr_arg lim (Filter.map_congr <| eventuallyEq_nhdsWithin_of_eqOn fun r hr ↦ ?_)
+  congrm lim $(Filter.map_congr <| eventuallyEq_nhdsWithin_of_eqOn fun r hr ↦ ?_)
   rw [cuspFunction, update_of_ne hr]
 
 variable {f h}
@@ -139,7 +158,7 @@ theorem eq_cuspFunction (hh : h ≠ 0) (hf : Periodic f h) (z : ℂ) :
 lemma tendsto_nhds_zero {f : ℂ → ℂ} (hcts : ContinuousAt (cuspFunction h f) 0) :
     Tendsto (fun x ↦ f (invQParam h x)) (𝓝[≠] 0) (𝓝 (cuspFunction h f 0)) := by
   apply (tendsto_nhdsWithin_of_tendsto_nhds hcts.tendsto).congr'
-  filter_upwards [self_mem_nhdsWithin] with a using cuspFunction_eq_of_nonzero h f
+  filter_upwards [self_mem_nhdsWithin] with a using cuspFunction_eq_of_ne_zero h f
 
 end PeriodicOnℂ
 
@@ -193,7 +212,7 @@ theorem boundedAtFilter_cuspFunction (hh : 0 < h) (h_bd : BoundedAtFilter I∞ f
     BoundedAtFilter (𝓝[≠] 0) (cuspFunction h f) := by
   refine (h_bd.comp_tendsto <| invQParam_tendsto hh).congr' ?_ (by simp)
   refine eventually_nhdsWithin_of_forall fun q hq ↦ ?_
-  rw [cuspFunction_eq_of_nonzero _ _ hq, comp_def]
+  rw [cuspFunction_eq_of_ne_zero _ _ hq, comp_def]
 
 theorem cuspFunction_zero_of_zero_at_inf (hh : 0 < h) (h_zer : ZeroAtFilter I∞ f) :
     cuspFunction h f 0 = 0 := by

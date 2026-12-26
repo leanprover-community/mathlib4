@@ -5,9 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
-public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Algebra.DirectSum.Algebra
+public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
 
 /-!
 # Tensor power of a semimodule over a commutative semiring
@@ -18,7 +17,7 @@ We define the `n`th tensor power of `M` as the n-ary tensor product indexed by `
 This file introduces the notation `⨂[R]^n M` for `TensorPower R n M`, which in turn is an
 abbreviation for `⨂[R] i : Fin n, M`.
 
-## Main definitions:
+## Main definitions
 
 * `TensorPower.gsemiring`: the tensor powers form a graded semiring.
 * `TensorPower.galgebra`: the tensor powers form a graded algebra.
@@ -33,7 +32,7 @@ tensor powers. Elsewhere, using `1` and `*` on `GradedMonoid` should be preferre
 
 open scoped TensorProduct
 
-/-- Homogeneous tensor powers $M^{\otimes n}$. `⨂[R]^n M` is a shorthand for
+/-- Homogeneous tensor powers $`M^{\otimes n}`. `⨂[R]^n M` is a shorthand for
 `⨂[R] (i : Fin n), M`. -/
 abbrev TensorPower (R : Type*) (n : ℕ) (M : Type*) [CommSemiring R] [AddCommMonoid M]
     [Module R M] : Type _ :=
@@ -45,12 +44,13 @@ variable {R : Type*} {M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
 namespace PiTensorProduct
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Two dependent pairs of tensor products are equal if their index is equal and the contents
 are equal after a canonical reindexing. -/
 @[ext (iff := false)]
 theorem gradedMonoid_eq_of_reindex_cast {ιι : Type*} {ι : ιι → Type*} :
     ∀ {a b : GradedMonoid fun ii => ⨂[R] _ : ι ii, M} (h : a.fst = b.fst),
-      reindex R (fun _ ↦ M) (Equiv.cast <| congr_arg ι h) a.snd = b.snd → a = b
+      reindex R (fun _ ↦ M) (Equiv.cast <| congr(ι $h)) a.snd = b.snd → a = b
   | ⟨ai, a⟩, ⟨bi, b⟩ => fun (hi : ai = bi) (h : reindex R (fun _ ↦ M) _ a = b) => by
     subst hi
     simp_all
@@ -102,7 +102,7 @@ theorem cast_tprod {i j} (h : i = j) (a : Fin i → M) :
 
 @[simp]
 theorem cast_refl {i} (h : i = i) : cast R M h = LinearEquiv.refl _ _ :=
-  (congr_arg (reindex R fun _ ↦ M) <| finCongr_refl h).trans reindex_refl
+  congr((reindex R fun _ ↦ M) $(finCongr_refl h)).trans reindex_refl
 
 @[simp]
 theorem cast_symm {i j} (h : i = j) : (cast R M h).symm = cast R M h.symm :=
@@ -151,7 +151,7 @@ theorem one_mul {n} (a : ⨂[R]^n M) : cast R M (zero_add n) (ₜ1 ₜ* a) = a :
     rw [TensorProduct.tmul_smul, map_smul, map_smul, ← gMul_def, tprod_mul_tprod, cast_tprod]
     congr 2 with i
     rw [Fin.elim0_append]
-    refine congr_arg a (Fin.ext ?_)
+    congrm a $(Fin.ext ?_)
     simp
   | add x y hx hy =>
     rw [TensorProduct.tmul_add, map_add, map_add, hx, hy]
@@ -229,14 +229,17 @@ instance gsemiring : DirectSum.GSemiring fun i => ⨂[R]^i M :=
     mul_add := fun _ _ _ => map_add _ _ _
     add_mul := fun _ _ _ => LinearMap.map_add₂ _ _ _ _
     natCast := fun n => algebraMap₀ (n : R)
-    natCast_zero := by simp only [Nat.cast_zero, map_zero]
-    natCast_succ := fun n => by simp only [Nat.cast_succ, map_add, algebraMap₀_one] }
+    natCast_zero := by simp
+    natCast_succ := fun n => by simp [Nat.cast_succ, algebraMap₀_one] }
 
 example : Semiring (⨁ n : ℕ, ⨂[R]^n M) := by infer_instance
 
-/-- The tensor powers form a graded algebra.
+set_option backward.isDefEq.respectTransparency false in
+/--
+The tensor powers form a graded algebra.
 
-Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`. -/
+Note that this instance implies `Algebra R (⨁ n : ℕ, ⨂[R]^n M)` via `DirectSum.Algebra`.
+-/
 instance galgebra : DirectSum.GAlgebra R fun i => ⨂[R]^i M where
   toFun := (algebraMap₀ : R ≃ₗ[R] (⨂[R]^0) M).toLinearMap.toAddMonoidHom
   map_one := algebraMap₀_one

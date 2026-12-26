@@ -5,20 +5,25 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.Module.LocalizedModule.Submodule
-public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.OreLocalization.OreSet
+
+import Mathlib.Algebra.Group.Pointwise.Finset.Scalar
+import Mathlib.Algebra.Module.LocalizedModule.Submodule
+import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 
 /-!
 # Rank of localization
 
 ## Main statements
 
-- `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-- `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
+* `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
+* `rank_quotient_add_rank_of_isDomain`: The *rank-nullity theorem* for commutative domains.
+
+## References
+
+* {cite "cohn_1995"}[P. M. Cohn, _Skew Fields: Theory of General Division Rings_]
 -/
 
 public section
@@ -44,7 +49,7 @@ include f
 lemma IsLocalizedModule.lift_rank_eq :
     Cardinal.lift.{uM} (Module.rank R N) = Cardinal.lift.{uN} (Module.rank R M) := by
   cases subsingleton_or_nontrivial R
-  · simp only [rank_subsingleton, lift_one]
+  · simp
   apply le_antisymm <;>
     rw [Module.rank_def, lift_iSup bddAbove_of_small] <;>
     apply ciSup_le' <;>
@@ -54,7 +59,7 @@ lemma IsLocalizedModule.lift_rank_eq :
       |>.cardinal_lift_le_rank]
 
 lemma IsLocalizedModule.finrank_eq : finrank R N = finrank R M := by
-  simpa using! congr_arg toNat (lift_rank_eq p f hp)
+  simpa using! congr(toNat $(lift_rank_eq p f hp))
 
 end
 
@@ -64,15 +69,98 @@ lemma IsLocalizedModule.rank_eq {N : Type uM} [AddCommGroup N] [Module R N] (f :
 
 lemma IsLocalization.rank_eq : Module.rank S N = Module.rank R N := by
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R S).codomain_trivial; simp only [rank_subsingleton]
+  · have := (algebraMap R S).codomain_trivial; simp
   have inj := IsLocalization.injective S hp
-  apply le_antisymm <;> (rw [Module.rank]; apply ciSup_le'; intro ⟨s, hs⟩)
+  apply le_antisymm <;> (rw [Module.rank_def]; apply ciSup_le'; intro ⟨s, hs⟩)
   · have := (faithfulSMul_iff_algebraMap_injective R S).mpr inj
     exact (hs.restrict_scalars' R).cardinal_le_rank
   · have := inj.nontrivial
     exact (hs.localization S p).cardinal_le_rank
 
+theorem IsLocalization.finrank_eq : finrank S N = finrank R N := by
+  simp_rw [finrank, rank_eq S p hp]
+
 end
+
+variable {S} in
+theorem IsLocalization.linearIndepOn_finsetIntegerMultiple {A : Type*} [CommRing A] [Algebra S A]
+    [Algebra R A] [IsScalarTower R S A] (M : Submonoid S) [IsLocalization M A] [FaithfulSMul S A]
+    {s : Finset A} (hs : LinearIndepOn R id (s : Set A)) [DecidableEq S] :
+    LinearIndepOn R id (finsetIntegerMultiple M s : Set S) := by
+  classical
+  rw [← LinearIndepOn.id_image_algebraMap_iff (A := A),
+    finsetIntegerMultiple_image, ← s.coe_smul_finset]
+  rw [linearIndepOn_finset_iff] at hs ⊢
+  intro f h
+  rw [s.smul_finset_def, s.forall_mem_image]
+  apply hs
+  have inj := (IsLocalization.smul_bijective A (commonDenomOfFinset M s)).injective
+  rw [← inj.eq_iff, smul_zero, s.smul_sum, ← h, s.smul_finset_def, s.sum_image inj.injOn]
+  exact s.sum_congr rfl fun x hx ↦ smul_comm ..
+
+section
+
+variable (R N) [IsFractionRing R S]
+
+/--
+Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the rank `rank S N`
+of the right part of the tower equals the rank `rank R N` of the whole tower.
+
+See `IsFractionRing.finrank_right_eq` for the finrank version.
+-/
+theorem IsFractionRing.rank_right_eq : Module.rank S N = Module.rank R N :=
+  IsLocalization.rank_eq S R⁰ le_rfl
+
+/--
+Given `IsScalarTower R S N`, if `S` is the fraction ring of `R`, then the finrank `finrank S N`
+of the right part of the tower equals the finrank `finrank R N` of the whole tower.
+
+See `IsFractionRing.rank_right_eq` for the rank version.
+See `IsFractionRing.finrank_left_eq` for the left version.
+See `IsFractionRing.finrank_eq` for the simultaneous version.
+-/
+theorem IsFractionRing.finrank_right_eq : finrank S N = finrank R N :=
+  IsLocalization.finrank_eq S R⁰ le_rfl
+
+end
+
+variable (R) in
+open IsLocalization in
+/--
+Given `IsScalarTower R S A`, if `A` is the fraction ring of `S`, then the finrank `finrank R S`
+of the left part of the tower equals the finrank `finrank R A` of the whole tower.
+
+See `IsFractionRing.finrank_right_eq` for the right version.
+See `IsFractionRing.finrank_eq` for the simultaneous version.
+-/
+theorem IsFractionRing.finrank_left_eq (A : Type*) [CommRing A] [Algebra S A] [Algebra R A]
+    [IsScalarTower R S A] [IsFractionRing S A] : Module.finrank R S = Module.finrank R A := by
+  nontriviality R
+  classical
+  apply Cardinal.toNat_eq_of_forall_le_iff
+  intro n
+  simp_rw [Module.le_rank_iff_exists_finset, LinearIndepOn]
+  constructor
+  · rintro ⟨s, rfl, hs⟩
+    let f : S ↪ A := ⟨algebraMap S A, FaithfulSMul.algebraMap_injective S A⟩
+    exact ⟨s.map f, s.card_map f,
+      (linearIndependent_equiv (s.equivMap f)).mp (LinearIndependent.algebraMap_comp_iff.mpr hs)⟩
+  · rintro ⟨s, rfl, hs⟩
+    exact ⟨finsetIntegerMultiple S⁰ s, card_finsetIntegerMultiple S⁰ s,
+      linearIndepOn_finsetIntegerMultiple S⁰ hs⟩
+
+/--
+If `K` is the fraction ring of `A` and `L` is the fraction ring of `B`, then the finrank
+`finrank K L` of the fraction rings equals the finrank `finrank A B` of the base rings.
+
+See `IsFractionRing.finrank_left_eq` and `IsFractionRing.finrank_right_eq` for one-sided versions.
+See `Algebra.IsAlgebraic.rank_of_isFractionRing` for a rank version with additional assumptions.
+-/
+protected theorem IsFractionRing.finrank_eq (A K B L : Type*)
+    [CommRing A] [CommRing K] [CommRing B] [CommRing L] [Algebra A B] [Module K L]
+    [Algebra A K] [Algebra B L] [Algebra A L] [IsScalarTower A K L] [IsScalarTower A B L]
+    [IsFractionRing A K] [IsFractionRing B L] : Module.finrank K L = Module.finrank A B :=
+  (finrank_right_eq A K L).trans (finrank_left_eq A B L).symm
 
 variable (R M) in
 theorem exists_set_linearIndependent_of_isDomain [IsDomain R] :
@@ -87,7 +175,7 @@ theorem exists_set_linearIndependent_of_isDomain [IsDomain R] :
     IsLocalization.rank_eq (FractionRing R) R⁰ le_rfl,
     IsLocalizedModule.lift_rank_eq R⁰ (LocalizedModule.mkLinearMap R⁰ M) le_rfl]
 
-/-- The **rank-nullity theorem** for commutative domains. Also see `rank_quotient_add_rank`. -/
+/-- The *rank-nullity theorem* for commutative domains. Also see `rank_quotient_add_rank`. -/
 theorem rank_quotient_add_rank_of_isDomain [IsDomain R] (M' : Submodule R M) :
     Module.rank R (M ⧸ M') + Module.rank R M' = Module.rank R M := by
   apply lift_injective.{max uR uM}
@@ -135,7 +223,7 @@ theorem lift_rank_eq_of_le_nonZeroDivisors :
     AlgebraTensorModule.congr (.refl ..) ((isLocalizedModule_iff_isBaseChange p S f).mp ‹_›).equiv
 
 theorem finrank_eq_of_le_nonZeroDivisors : finrank T P = finrank R M := by
-  simpa using! congr_arg toNat (lift_rank_eq_of_le_nonZeroDivisors S f hp hpT bc)
+  simpa using! congr(toNat $(lift_rank_eq_of_le_nonZeroDivisors S f hp hpT bc))
 
 omit bc
 theorem rank_eq_of_le_nonZeroDivisors {P : Type uM} [AddCommGroup P] [Module R P] [Module T P]
@@ -156,7 +244,7 @@ theorem lift_rank_eq :
   have inj := FaithfulSMul.algebraMap_injective R T
   have := inj.noZeroDivisors _ (map_zero _) (map_mul _)
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R T).codomain_trivial; simp only [rank_subsingleton, lift_one]
+  · have := (algebraMap R T).codomain_trivial; simp
   have := (isDomain_iff_noZeroDivisors_and_nontrivial T).mpr
     ⟨‹_›, (FaithfulSMul.algebraMap_injective R T).nontrivial⟩
   let FR := FractionRing R
@@ -167,7 +255,7 @@ theorem lift_rank_eq :
   let _ : Algebra FT (FR ⊗[R] FT) := Algebra.TensorProduct.rightAlgebra
   let _ := isLocalizedModule_iff_isLocalization.mp this |>.atUnits _ _ ?_ |>.symm.isField
     (Field.toIsField FT) |>.toField
-  on_goal 2 => rintro _ ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
+  on_goal 2 => rintro - ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
   have := bc.comp_iff.2 ((isLocalizedModule_iff_isBaseChange T⁰ FT g).1 inferInstance)
   rw [← lift_inj.{_, max uT uP}, lift_lift, lift_lift, ← lift_lift.{max uT uP, uM},
     ← IsLocalizedModule.lift_rank_eq T⁰ g le_rfl, lift_lift, ← lift_lift.{uM},
@@ -175,7 +263,7 @@ theorem lift_rank_eq :
     lift_rank_eq_of_le_nonZeroDivisors FR (LocalizedModule.mkLinearMap R⁰ M) le_rfl
       (map_le_nonZeroDivisors_of_injective _ inj le_rfl) this, lift_lift]
 
-theorem finrank_eq : finrank T P = finrank R M := by simpa using! congr_arg toNat bc.lift_rank_eq
+theorem finrank_eq : finrank T P = finrank R M := by simpa using! congr(toNat $bc.lift_rank_eq)
 
 omit bc
 theorem rank_eq {P : Type uM} [AddCommGroup P] [Module R P] [Module T P] [IsScalarTower R T P]
@@ -191,10 +279,9 @@ section Ring
 variable {R} [Ring R] [IsDomain R]
 
 /-- A domain that is not (left) Ore is of infinite rank.
-See [cohn_1995] Proposition 1.3.6 -/
+See {cite "cohn_1995"}[Cohn 1995], Proposition 1.3.6 -/
 lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R⁰)) :
     ℵ₀ ≤ Module.rank R R := by
-  classical
   rw [← not_nonempty_iff, OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors] at hS
   push Not at hS
   obtain ⟨r, s, h⟩ := hS
@@ -204,7 +291,7 @@ lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R�
   suffices ∀ (g : ℕ → R) (x), (∑ i ∈ Finset.range n, g i • (r * s ^ (i + x))) = 0 →
       ∀ i < n, g i = 0 by
     refine Fintype.linearIndependent_iff.mpr fun g hg i ↦ ?_
-    simpa only [dif_pos i.prop] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
+    simpa only [dite_eq_left i.prop] using this (fun i ↦ if h : i < n then g ⟨i, h⟩ else 0) 0
       (by simp [← Fin.sum_univ_eq_sum_range, ← hg]) i i.prop
   intro g x hg i hin
   induction n generalizing g x i with
@@ -220,7 +307,7 @@ lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R�
     have := mul_right_cancel₀ (mem_nonZeroDivisors_iff_ne_zero.mp (s ^ x).prop) hg
     exact (h _ ⟨(g 0), mem_nonZeroDivisors_iff_ne_zero.mpr (by simpa)⟩ this.symm).elim
 
--- TODO: Upgrade this to an iff. See [lam_1999] Exercise 10.21
+-- TODO: Upgrade this to an iff. See [lam1999] Exercise 10.21
 lemma nonempty_oreSet_of_strongRankCondition [StrongRankCondition R] :
     Nonempty (OreLocalization.OreSet R⁰) := by
   by_contra! h
@@ -229,3 +316,20 @@ lemma nonempty_oreSet_of_strongRankCondition [StrongRankCondition R] :
   exact this.not_gt one_lt_aleph0
 
 end Ring
+
+section FractionRing
+
+universe u
+
+variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
+
+lemma Submodule.span_range_eq_top_of_injective_of_rank_le {M N : Type u} [IsDomain R]
+    [IsFractionRing R K] [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] [Module K N] [IsScalarTower R K N] [Module.Finite K N]
+    {f : M →ₗ[R] N} (hf : Function.Injective f) (h : Module.rank K N ≤ Module.rank R M) :
+    Submodule.span K (LinearMap.range f : Set N) = ⊤ := by
+  rw [← rank_range_of_injective f hf, ← rank_span_eq_rank_of_linearIndepOn (K := K)] at h
+  · exact eq_top_of_finrank_eq congr(Cardinal.toNat $(le_antisymm (rank_le _) h))
+  · exact fun _ _ ↦ (LinearIndependent.iff_fractionRing R K).mp
+
+end FractionRing

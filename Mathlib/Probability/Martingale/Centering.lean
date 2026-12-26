@@ -28,13 +28,11 @@ two processes `martingalePart f ℱ μ` and `predictablePart f ℱ μ`.
   is strongly adapted.
   That is, `predictablePart` is predictable.
 * `MeasureTheory.martingale_martingalePart`: `martingalePart f ℱ μ` is a martingale.
-
 -/
 
 @[expose] public section
 
-
-open TopologicalSpace Filter
+open Filter
 
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory
 
@@ -99,8 +97,8 @@ lemma Submartingale.predictablePart_nonneg
   filter_upwards [hf.monotone_predictablePart] with ω hω n
   simpa [predictablePart_zero] using hω (Nat.zero_le n)
 
-lemma IsStronglyPredictable.predictablePart_eq [SecondCountableTopology E] [MeasurableSpace E]
-    [BorelSpace E] [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
+lemma IsStronglyPredictable.predictablePart_eq
+    [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
     (hfint : ∀ n, Integrable (f n) μ) (n : ℕ) :
     predictablePart f ℱ μ n =ᵐ[μ] f n - f 0 := by
   simp only [predictablePart, ← Finset.sum_range_sub]
@@ -113,8 +111,8 @@ theorem stronglyAdapted_predictablePart :
   fun _ => Finset.stronglyMeasurable_sum _ fun _ hin =>
     stronglyMeasurable_condExp.mono (ℱ.mono (Finset.mem_range_succ_iff.mp hin))
 
-lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] :
-    IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
+lemma isPredictable_predictablePart [SecondCountableTopology E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] : IsStronglyPredictable ℱ (predictablePart f ℱ μ) :=
   IsStronglyPredictable.of_measurable_add_one (by measurability)
     fun n ↦ (stronglyAdapted_predictablePart n)
 
@@ -148,8 +146,7 @@ lemma Martingale.martingalePart_eq [CompleteSpace E] (hf : Martingale f ℱ μ) 
   filter_upwards [hf.predictablePart_eq_zero n] with ω hω
   simp [martingalePart, hω]
 
-lemma IsPredictable.martingalePart_eq [SecondCountableTopology E] [MeasurableSpace E]
-    [BorelSpace E] [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
+lemma IsPredictable.martingalePart_eq [SigmaFiniteFiltration μ ℱ] (hf : IsStronglyPredictable ℱ f)
     (hfint : ∀ n, Integrable (f n) μ) (n : ℕ) :
     martingalePart f ℱ μ n =ᵐ[μ] f 0 := by
   filter_upwards [hf.predictablePart_eq (μ := μ) hfint n] with ω hω
@@ -175,44 +172,45 @@ theorem integrable_martingalePart [CompleteSpace E] (hf_int : ∀ n, Integrable 
 
 theorem martingale_martingalePart [CompleteSpace E]
     (hf : StronglyAdapted ℱ f) (hf_int : ∀ n, Integrable (f n) μ)
-    [SigmaFiniteFiltration μ ℱ] : Martingale (martingalePart f ℱ μ) ℱ μ := by
-  refine ⟨stronglyAdapted_martingalePart hf, fun i j hij => ?_⟩
-  -- ⊢ μ[martingalePart f ℱ μ j | ℱ i] =ᵐ[μ] martingalePart f ℱ μ i
-  have h_eq_sum : μ[martingalePart f ℱ μ j | ℱ i] =ᵐ[μ]
-      f 0 + ∑ k ∈ Finset.range j,
-        (μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i]) := by
+    [SigmaFiniteFiltration μ ℱ] : Martingale (martingalePart f ℱ μ) ℱ μ where
+  stronglyAdapted := stronglyAdapted_martingalePart hf
+  condExp_ae_eq {i j} hij := by
+    -- ⊢ μ[martingalePart f ℱ μ j | ℱ i] =ᵐ[μ] martingalePart f ℱ μ i
+    have h_eq_sum : μ[martingalePart f ℱ μ j | ℱ i] =ᵐ[μ]
+        f 0 + ∑ k ∈ Finset.range j,
+          (μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i]) := by
+      rw [martingalePart_eq_sum]
+      refine (condExp_add (hf_int 0) (by fun_prop) _).trans ?_
+      refine (EventuallyEq.rfl.add (condExp_finsetSum (fun i _ => by fun_prop) _)).trans ?_
+      refine EventuallyEq.add ?_ ?_
+      · rw [condExp_of_stronglyMeasurable (ℱ.le _) _ (hf_int 0)]
+        exact (hf 0).mono (ℱ.mono zero_le)
+      · exact eventuallyEq_sum fun k _ => condExp_sub (by fun_prop) integrable_condExp _
+    refine h_eq_sum.trans ?_
+    have h_ge : ∀ k, i ≤ k →
+        μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ] 0 := by
+      intro k hk
+      have : μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ] μ[f (k + 1) - f k | ℱ i] :=
+        condExp_condExp_of_le (ℱ.mono hk) (ℱ.le k)
+      filter_upwards [this] with x hx
+      rw [Pi.sub_apply, Pi.zero_apply, hx, sub_self]
+    have h_lt : ∀ k, k < i → μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ]
+        f (k + 1) - f k - μ[f (k + 1) - f k | ℱ k] := by
+      refine fun k hk => EventuallyEq.sub ?_ ?_
+      · rw [condExp_of_stronglyMeasurable]
+        · exact ((hf (k + 1)).mono (ℱ.mono (Nat.succ_le_of_lt hk))).sub ((hf k).mono (ℱ.mono hk.le))
+        · exact (hf_int _).sub (hf_int _)
+      · rw [condExp_of_stronglyMeasurable]
+        · exact stronglyMeasurable_condExp.mono (ℱ.mono hk.le)
+        · exact integrable_condExp
     rw [martingalePart_eq_sum]
-    refine (condExp_add (hf_int 0) (by fun_prop) _).trans ?_
-    refine (EventuallyEq.rfl.add (condExp_finsetSum (fun i _ => by fun_prop) _)).trans ?_
-    refine EventuallyEq.add ?_ ?_
-    · rw [condExp_of_stronglyMeasurable (ℱ.le _) _ (hf_int 0)]
-      · exact (hf 0).mono (ℱ.mono zero_le)
-    · exact eventuallyEq_sum fun k _ => condExp_sub (by fun_prop) integrable_condExp _
-  refine h_eq_sum.trans ?_
-  have h_ge : ∀ k, i ≤ k →
-      μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ] 0 := by
-    intro k hk
-    have : μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ] μ[f (k + 1) - f k | ℱ i] :=
-      condExp_condExp_of_le (ℱ.mono hk) (ℱ.le k)
-    filter_upwards [this] with x hx
-    rw [Pi.sub_apply, Pi.zero_apply, hx, sub_self]
-  have h_lt : ∀ k, k < i → μ[f (k + 1) - f k | ℱ i] - μ[μ[f (k + 1) - f k | ℱ k] | ℱ i] =ᵐ[μ]
-      f (k + 1) - f k - μ[f (k + 1) - f k | ℱ k] := by
-    refine fun k hk => EventuallyEq.sub ?_ ?_
-    · rw [condExp_of_stronglyMeasurable]
-      · exact ((hf (k + 1)).mono (ℱ.mono (Nat.succ_le_of_lt hk))).sub ((hf k).mono (ℱ.mono hk.le))
-      · exact (hf_int _).sub (hf_int _)
-    · rw [condExp_of_stronglyMeasurable]
-      · exact stronglyMeasurable_condExp.mono (ℱ.mono hk.le)
-      · exact integrable_condExp
-  rw [martingalePart_eq_sum]
-  refine EventuallyEq.add EventuallyEq.rfl ?_
-  rw [← Finset.sum_range_add_sum_Ico _ hij, ←
-    add_zero (∑ i ∈ Finset.range i, (f (i + 1) - f i - μ[f (i + 1) - f i | ℱ i]))]
-  refine (eventuallyEq_sum fun k hk => h_lt k (Finset.mem_range.mp hk)).add ?_
-  refine (eventuallyEq_sum fun k hk => h_ge k (Finset.mem_Ico.mp hk).1).trans ?_
-  simp only [Finset.sum_const_zero]
-  rfl
+    refine EventuallyEq.add EventuallyEq.rfl ?_
+    rw [← Finset.sum_range_add_sum_Ico _ hij, ←
+      add_zero (∑ i ∈ Finset.range i, (f (i + 1) - f i - μ[f (i + 1) - f i | ℱ i]))]
+    refine (eventuallyEq_sum fun k hk => h_lt k (Finset.mem_range.mp hk)).add ?_
+    refine (eventuallyEq_sum fun k hk => h_ge k (Finset.mem_Ico.mp hk).1).trans ?_
+    simp only [Finset.sum_const_zero]
+    rfl
 
 -- The following two lemmas demonstrate the essential uniqueness of the decomposition
 theorem martingalePart_add_ae_eq [CompleteSpace E] [SigmaFiniteFiltration μ ℱ] {f g : ℕ → Ω → E}
@@ -245,22 +243,18 @@ theorem predictablePart_add_ae_eq [CompleteSpace E] [SigmaFiniteFiltration μ �
 
 section Difference
 
-theorem predictablePart_bdd_difference {R : ℝ≥0} {f : ℕ → Ω → ℝ} (ℱ : Filtration ℕ m0)
-    (hbdd : ∀ᵐ ω ∂μ, ∀ i, |f (i + 1) ω - f i ω| ≤ R) :
-    ∀ᵐ ω ∂μ, ∀ i, |predictablePart f ℱ μ (i + 1) ω - predictablePart f ℱ μ i ω| ≤ R := by
+theorem predictablePart_bdd_difference [CompleteSpace E] {R : ℝ} {f : ℕ → Ω → E}
+    (ℱ : Filtration ℕ m0) (hbdd : ∀ᵐ ω ∂μ, ∀ i, ‖f (i + 1) ω - f i ω‖ ≤ R) :
+    ∀ᵐ ω ∂μ, ∀ i, ‖predictablePart f ℱ μ (i + 1) ω - predictablePart f ℱ μ i ω‖ ≤ R := by
   simp_rw [predictablePart, Finset.sum_apply, Finset.sum_range_succ_sub_sum]
-  exact ae_all_iff.2 fun i => ae_bdd_condExp_of_ae_bdd <| ae_all_iff.1 hbdd i
+  exact ae_all_iff.2 fun i => ae_bdd_norm_condExp_of_ae_bdd_norm <| ae_all_iff.1 hbdd i
 
-theorem martingalePart_bdd_difference {R : ℝ≥0} {f : ℕ → Ω → ℝ} (ℱ : Filtration ℕ m0)
-    (hbdd : ∀ᵐ ω ∂μ, ∀ i, |f (i + 1) ω - f i ω| ≤ R) :
-    ∀ᵐ ω ∂μ, ∀ i, |martingalePart f ℱ μ (i + 1) ω - martingalePart f ℱ μ i ω| ≤ ↑(2 * R) := by
+theorem martingalePart_bdd_difference [CompleteSpace E] {R : ℝ} {f : ℕ → Ω → E}
+    (ℱ : Filtration ℕ m0) (hbdd : ∀ᵐ ω ∂μ, ∀ i, ‖f (i + 1) ω - f i ω‖ ≤ R) :
+    ∀ᵐ ω ∂μ, ∀ i, ‖martingalePart f ℱ μ (i + 1) ω - martingalePart f ℱ μ i ω‖ ≤ 2 * R := by
   filter_upwards [hbdd, predictablePart_bdd_difference ℱ hbdd] with ω hω₁ hω₂ i
-  simp only [two_mul, martingalePart, Pi.sub_apply]
-  have : |f (i + 1) ω - predictablePart f ℱ μ (i + 1) ω - (f i ω - predictablePart f ℱ μ i ω)| =
-      |f (i + 1) ω - f i ω - (predictablePart f ℱ μ (i + 1) ω - predictablePart f ℱ μ i ω)| := by
-    ring_nf -- `ring` suggests `ring_nf` despite proving the goal
-  rw [this]
-  exact (abs_sub _ _).trans (add_le_add (hω₁ i) (hω₂ i))
+  simpa [two_mul, martingalePart, sub_sub_sub_comm] using
+    (norm_sub_le _ _).trans (add_le_add (hω₁ i) (hω₂ i))
 
 end Difference
 

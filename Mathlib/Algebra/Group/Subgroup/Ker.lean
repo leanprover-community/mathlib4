@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Tactic.ApplyFun
 
-import Mathlib.Algebra.Group.Equiv.Basic
-
 /-!
 # Kernel and range of group homomorphisms
 
@@ -21,19 +19,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `x` is an element of type `G`
+* `x` is an element of type `G`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
 Definitions in the file:
 
 * `MonoidHom.range f` : the range of the group homomorphism `f` is a subgroup
-
 * `MonoidHom.ker f` : the kernel of a group homomorphism `f` is the subgroup of elements `x : G`
   such that `f x = 1`
-
 * `MonoidHom.eqLocus f g` : given group homomorphisms `f`, `g`, the elements of `G` such that
   `f x = g x` form a subgroup of `G`
 
@@ -43,6 +39,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -53,7 +50,7 @@ assert_not_exists IsOrderedMonoid Multiset Ring
 open Function
 open scoped Int
 
-variable {G G' G'' : Type*} [Group G] [Group G'] [Group G'']
+variable {G G' : Type*} [Group G] [Group G']
 variable {A : Type*} [AddGroup A]
 
 namespace MonoidHom
@@ -75,12 +72,30 @@ lemma subsingleton_coe_range [Subsingleton G] (f : G →* N) : (f.range : Set N)
 theorem coe_range (f : G →* N) : (f.range : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_range {f : G →* N} {y : N} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_range' {f : G →* N} {y : N} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
 theorem range_eq_map (f : G →* N) : f.range = (⊤ : Subgroup G).map f := by ext; simp
+
+@[to_additive (attr := simp)]
+theorem range_id : (id G).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
+/-- The image of `⊤` under a group homomorphism equals its range. -/
+@[to_additive]
+theorem _root_.Subgroup.map_top (f : G →* N) : (⊤ : Subgroup G).map f = f.range :=
+  (range_eq_map f).symm
+
+@[to_additive (attr := simp)]
+theorem comap_range_self (f : G →* N) : f.range.comap f = ⊤ := by
+  ext
+  simp
 
 @[to_additive]
 instance _root_.Subgroup.range_isMulCommutative {G : Type*} [Group G] [IsMulCommutative G]
@@ -89,9 +104,13 @@ instance _root_.Subgroup.range_isMulCommutative {G : Type*} [Group G] [IsMulComm
   range_eq_map f ▸ Subgroup.map_isMulCommutative ⊤ f
 
 @[to_additive (attr := simp)]
-theorem restrict_range (f : G →* N) : (f.restrict K).range = K.map f := by
-  simp_rw [SetLike.ext_iff, mem_range, mem_map, restrict_apply, SetLike.exists,
+theorem domRestrict_range (f : G →* N) : (f.domRestrict K).range = K.map f := by
+  simp_rw [SetLike.ext_iff, mem_range, mem_map, domRestrict_apply, SetLike.exists,
     exists_prop, forall_const]
+
+@[deprecated (since := "2026-07-19")] alias restrict_range := domRestrict_range
+@[deprecated (since := "2026-07-19")]
+alias _root_.AddMonoidHom.restrict_range := _root_.AddMonoidHom.domRestrict_range
 
 /-- The canonical surjective group homomorphism `G →* f(G)` induced by a group
 homomorphism `G →* N`. -/
@@ -112,7 +131,7 @@ theorem coe_comp_rangeRestrict (f : G →* N) :
 
 @[to_additive]
 theorem subtype_comp_rangeRestrict (f : G →* N) : f.range.subtype.comp f.rangeRestrict = f :=
-  ext <| f.coe_rangeRestrict
+  ext f.coe_rangeRestrict
 
 @[to_additive]
 theorem rangeRestrict_surjective (f : G →* N) : Function.Surjective f.rangeRestrict :=
@@ -143,11 +162,11 @@ theorem range_eq_top_of_surjective {N} [Group N] (f : G →* N) (hf : Function.S
 
 @[to_additive (attr := simp)]
 theorem range_one : (1 : G →* N).range = ⊥ :=
-  SetLike.ext fun x => by simpa using @comm _ (· = ·) _ 1 x
+  SetLike.ext fun x => by simp
 
 @[to_additive (attr := simp)]
 theorem _root_.Subgroup.range_subtype (H : Subgroup G) : H.subtype.range = H :=
-  SetLike.coe_injective <| (coe_range _).trans <| Subtype.range_coe
+  SetLike.coe_injective <| (coe_range _).trans Subtype.range_coe
 
 @[to_additive]
 alias _root_.Subgroup.subtype_range := Subgroup.range_subtype
@@ -270,9 +289,17 @@ theorem comap_ker {P : Type*} [MulOneClass P] (g : N →* P) (f : G →* N) :
 theorem comap_bot (f : G →* N) : (⊥ : Subgroup N).comap f = f.ker :=
   rfl
 
+@[to_additive]
+theorem ker_le_comap (f : G →* N) (H : Subgroup N) : f.ker ≤ H.comap f :=
+  comap_mono bot_le
+
 @[to_additive (attr := simp)]
-theorem ker_restrict (f : G →* M) : (f.restrict K).ker = f.ker.subgroupOf K :=
+theorem ker_domRestrict (f : G →* M) : (f.domRestrict K).ker = f.ker.subgroupOf K :=
   rfl
+
+@[deprecated (since := "2026-07-19")] alias ker_restrict := ker_domRestrict
+@[deprecated (since := "2026-07-19")]
+alias _root_.AddMonoidHom.ker_restrict := _root_.AddMonoidHom.ker_domRestrict
 
 @[to_additive (attr := simp)]
 theorem ker_codRestrict {S} [SetLike S N] [SubmonoidClass S N] (f : G →* N) (s : S)
@@ -291,8 +318,9 @@ theorem ker_one : (1 : G →* M).ker = ⊤ :=
 theorem ker_id : (MonoidHom.id G).ker = ⊥ :=
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 @[to_additive] theorem ker_eq_top_iff {f : G →* M} : f.ker = ⊤ ↔ f = 1 := by
-  simp [ker, ← top_le_iff, SetLike.le_def, f.ext_iff]
+  simp [ker, ← top_le_iff, le_iff_mem_imp_mem, f.ext_iff]
 
 @[to_additive] theorem range_eq_bot_iff {f : G →* G'} : f.range = ⊥ ↔ f = 1 := by
   rw [← le_bot_iff, f.range_eq_map, map_le_iff_le_comap, top_le_iff, comap_bot, ker_eq_top_iff]
@@ -338,9 +366,17 @@ theorem ker_prod {M N : Type*} [MulOneClass M] [MulOneClass N] (f : G →* M) (g
     (f.prod g).ker = f.ker ⊓ g.ker :=
   SetLike.ext fun _ => Prod.mk_eq_one
 
+@[to_additive (attr := simp)]
+theorem ker_inl : (inl G M).ker = ⊥ := by
+  ext; simp
+
+@[to_additive (attr := simp)]
+theorem ker_inr : (inr M G).ker = ⊥ := by
+  ext; simp
+
 @[to_additive]
 theorem range_le_ker_iff (f : G →* G') (g : G' →* M) : f.range ≤ g.ker ↔ g.comp f = 1 :=
-  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h _ ⟨y, rfl⟩; exact DFunLike.congr_fun h y⟩
+  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h - ⟨y, rfl⟩; congrm $h y⟩
 
 @[to_additive]
 instance (priority := 100) normal_ker (f : G →* M) : f.ker.Normal :=
@@ -401,6 +437,10 @@ theorem map_eq_bot_iff {f : G →* N} : H.map f = ⊥ ↔ H ≤ f.ker :=
 theorem map_eq_bot_iff_of_injective {f : G →* N} (hf : Function.Injective f) :
     H.map f = ⊥ ↔ H = ⊥ := by rw [map_eq_bot_iff, f.ker_eq_bot hf, le_bot_iff]
 
+@[to_additive (attr := simp)]
+theorem map_ker_self (f : G →* N) : f.ker.map f = ⊥ := by
+  rw [map_eq_bot_iff]
+
 open MonoidHom
 
 variable (f : G →* N)
@@ -458,6 +498,15 @@ theorem comap_lt_comap_of_surjective {f : G →* N} {K L : Subgroup N} (hf : Fun
 theorem comap_injective {f : G →* N} (h : Function.Surjective f) : Function.Injective (comap f) :=
   fun K L => by simp only [le_antisymm_iff, comap_le_comap_of_surjective h, imp_self]
 
+@[to_additive (attr := simp)]
+theorem comap_eq_ker {f : G →* N} {H : Subgroup N} : H.comap f = f.ker ↔ Disjoint H f.range := by
+  rw [← H.ker_le_comap f |>.ge_iff_eq', ← map_eq_bot_iff, map_comap_eq, disjoint_iff, inf_comm]
+
+@[to_additive]
+theorem comap_eq_ker_of_surjective {f : G →* N} (hf : Surjective f) {H : Subgroup N} :
+    H.comap f = f.ker ↔ H = ⊥ := by
+  rw [comap_eq_ker, f.range_eq_top_of_surjective hf, disjoint_top]
+
 @[to_additive]
 theorem comap_map_eq_self {f : G →* N} {H : Subgroup G} (h : f.ker ≤ H) :
     comap f (map f H) = H := by
@@ -495,20 +544,21 @@ theorem map_subtype_le_map_subtype {G' : Subgroup G} {H K : Subgroup G'} :
     H.map G'.subtype ≤ K.map G'.subtype ↔ H ≤ K :=
   map_le_map_iff_of_injective G'.subtype_injective
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Subgroups of the subgroup `H` are considered as subgroups that are less than or equal to
 `H`. -/
 @[to_additive (attr := simps apply_coe) /-- Additive subgroups of the subgroup `H` are considered as
 additive subgroups that are less than or equal to `H`. -/]
 def MapSubtype.orderIso (H : Subgroup G) : Subgroup ↥H ≃o { H' : Subgroup G // H' ≤ H } where
   toFun H' := ⟨H'.map H.subtype, map_subtype_le H'⟩
-  invFun sH' := sH'.1.subgroupOf H
+  invFun sH' := sH'.val.subgroupOf H
   left_inv H' := comap_map_eq_self_of_injective H.subtype_injective H'
-  right_inv sH' := Subtype.ext (map_subgroupOf_eq_of_le sH'.2)
+  right_inv sH' := Subtype.ext (map_subgroupOf_eq_of_le sH'.property)
   map_rel_iff' := by simp
 
 @[to_additive (attr := simp)]
 lemma MapSubtype.orderIso_symm_apply (H : Subgroup G) (sH' : { H' : Subgroup G // H' ≤ H }) :
-    (MapSubtype.orderIso H).symm sH' = sH'.1.subgroupOf H :=
+    (MapSubtype.orderIso H).symm sH' = sH'.val.subgroupOf H :=
   rfl
 
 @[to_additive]
@@ -602,6 +652,6 @@ open MonoidHom in
 lemma map_range_powMonoidHom (e : M ≃* N) (n : ℕ) :
     (powMonoidHom (α := M) n).range.map e = (powMonoidHom (α := N) n).range := by
   have H : (e : M →* N).comp (powMonoidHom n) = (powMonoidHom n).comp e := by ext : 1; simp
-  rw [map_range, H, range_comp, e.range_eq_top, ← range_eq_map]
+  rw [map_range, H, range_comp, e.range_eq_top, Subgroup.map_top]
 
 end MulEquiv

@@ -5,10 +5,7 @@ Authors: Aaron Anderson, Jalex Stark, Kyle Miller, Alena Gusakov, Hunter Monroe
 -/
 module
 
-public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Finite
-public import Mathlib.Combinatorics.SimpleGraph.Maps
-public import Mathlib.Data.Int.Cast.Basic
 
 /-!
 # Edge deletion
@@ -20,16 +17,14 @@ case.
 
 * `SimpleGraph.deleteEdges G s` is the simple graph `G` with the edges `s : Set (Sym2 V)` removed
   from the edge set.
-
 * `SimpleGraph.deleteIncidenceSet G v` is the simple graph `G` with the incidence set of `v`
   removed from the edge set.
 
-* `SimpleGraph.DeleteFar G p r` is the predicate that a graph is `r`-*delete-far* from a property
+* `SimpleGraph.DeleteFar G p r` is the predicate that a graph is `r`-_delete-far_ from a property
   `p`, that is, at least `r` edges must be deleted to satisfy `p`.
 -/
 
 @[expose] public section
-
 
 open Finset Fintype
 
@@ -39,10 +34,12 @@ variable {V : Type*} {v w : V} (G : SimpleGraph V)
 
 section DeleteEdges
 
-/-- Given a set of vertex pairs, remove all of the corresponding edges from the
+/--
+Given a set of vertex pairs, remove all of the corresponding edges from the
 graph's edge set, if present.
 
-See also: `SimpleGraph.Subgraph.deleteEdges`. -/
+See also: `SimpleGraph.Subgraph.deleteEdges`.
+-/
 def deleteEdges (s : Set (Sym2 V)) : SimpleGraph V := G \ fromEdgeSet s
 
 variable {G} {H : SimpleGraph V} {s s₁ s₂ : Set (Sym2 V)}
@@ -162,7 +159,7 @@ instance {G : SimpleGraph V} [DecidableRel G.Adj] {x : V} :
 subgraph of the vertices `{x}ᶜ`. -/
 theorem card_edgeFinset_induce_compl_singleton (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) :
     #(G.induce {x}ᶜ).edgeFinset = #(G.deleteIncidenceSet x).edgeFinset := by
-  have h_notMem : x ∉ ({x}ᶜ : Set V) := Set.notMem_compl_iff.mpr (Set.mem_singleton x)
+  have h_notMem : x ∉ ({x}ᶜ : Set V) := Set.notMem_compl_iff.mpr (Set.mem_singleton_self x)
   simp_rw [edgeFinset, Set.toFinset_card,
     ← G.induce_deleteIncidenceSet_of_notMem h_notMem, ← Set.toFinset_card]
   apply card_edgeFinset_induce_of_support_subset
@@ -194,7 +191,7 @@ theorem edgeFinset_deleteIncidenceSet_eq_filter (G : SimpleGraph V) [DecidableRe
   apply filter_congr
   intro _ h
   rw [incidenceFinset, Set.mem_toFinset, incidenceSet,
-    Set.mem_setOf_eq, not_and, Classical.imp_iff_right_iff]
+    Set.mem_ofPred_eq, not_and, Classical.imp_iff_right_iff]
   left
   rwa [mem_edgeFinset] at h
 
@@ -217,7 +214,7 @@ section DeleteFar
 variable {𝕜 : Type*} [Ring 𝕜] [PartialOrder 𝕜]
   [Fintype G.edgeSet] {p : SimpleGraph V → Prop} {r r₁ r₂ : 𝕜}
 
-/-- A graph is `r`-*delete-far* from a property `p` if we must delete at least `r` edges from it to
+/-- A graph is `r`-_delete-far_ from a property `p` if we must delete at least `r` edges from it to
 get a graph with the property `p`. -/
 def DeleteFar (p : SimpleGraph V → Prop) (r : 𝕜) : Prop :=
   ∀ ⦃s⦄, s ⊆ G.edgeFinset → p (G.deleteEdges s) → r ≤ #s

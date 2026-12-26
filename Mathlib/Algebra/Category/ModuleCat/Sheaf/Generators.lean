@@ -24,7 +24,6 @@ define sheaves of modules of finite type.
 ## References
 
 * https://stacks.math.columbia.edu/tag/01B4
-
 -/
 
 @[expose] public section
@@ -35,7 +34,6 @@ open CategoryTheory Limits
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
   [HasWeakSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [J.HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
 
 namespace SheafOfModules
 
@@ -87,10 +85,10 @@ def equivOfIso (e : M ≅ N) :
   invFun σ := σ.ofEpi e.inv
   left_inv σ := by
     dsimp
-    simp only [← opEpi_comp, e.hom_inv_id, opEpi_id]
+    simp [← opEpi_comp, e.hom_inv_id, opEpi_id]
   right_inv σ := by
     dsimp
-    simp only [← opEpi_comp, e.inv_hom_id, opEpi_id]
+    simp [← opEpi_comp, e.inv_hom_id, opEpi_id]
 
 /-- `σ : M.GeneratingSections` is finite type if the index type `σ.I` is finite. -/
 class IsFiniteType (σ : M.GeneratingSections) : Prop where
@@ -108,7 +106,6 @@ section
 
 variable [∀ (X : C), HasWeakSheafify (J.over X) AddCommGrpCat.{u}]
   [∀ (X : C), (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [∀ (X : C), (J.over X).HasSheafCompose (forget₂ RingCat AddCommGrpCat.{u})]
 
 /-- The data of generating sections of the restriction of a sheaf of modules
 over a covering of the terminal object. -/
@@ -126,12 +123,12 @@ noncomputable
 def LocalGeneratorsData.shrink {M : SheafOfModules.{u} R} (q : M.LocalGeneratorsData) :
     LocalGeneratorsData.{u'} M where
   I := Set.range q.X
-  X i := q.X i.2.choose
+  X i := q.X i.property.choose
   coversTop X := by
     refine J.superset_covering (fun Y hY H ↦ ?_) (q.coversTop X)
     obtain ⟨i, ⟨hi⟩⟩ := (Sieve.mem_ofObjects_iff ..).mp H
     exact ⟨⟨_, i, rfl⟩, ⟨hi ≫ eqToHom (by grind)⟩⟩
-  generators i := q.generators i.2.choose
+  generators i := q.generators i.property.choose
 
 variable {M} in
 /-- The data of local generators of a sheaf of modules is finite type if
@@ -151,7 +148,6 @@ noncomputable section
 
 variable {C' : Type u₁} [Category.{v₁} C'] {J' : GrothendieckTopology C'} {S : Sheaf J' RingCat.{u}}
   [HasSheafify J' AddCommGrpCat] [J'.WEqualsLocallyBijective AddCommGrpCat]
-  [J'.HasSheafCompose (forget₂ RingCat AddCommGrpCat)]
 
 variable {M : SheafOfModules.{u} R} (G : M.GeneratingSections)
   (F : SheafOfModules.{u} R ⥤ SheafOfModules.{u} S) [PreservesColimitsOfSize.{u, u} F]
@@ -189,8 +185,7 @@ instance [IsIso G.π] : IsIso (G.map F η).π := by
   rw [GeneratingSections.map_π_eq]
   infer_instance
 
-variable [∀ X, (J.over X).HasSheafCompose (forget₂ RingCat.{u} AddCommGrpCat.{u})]
-  [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
+variable [∀ X, HasSheafify (J.over X) AddCommGrpCat.{u}] [HasBinaryProducts C]
   [∀ X, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Given `G : M.GeneratingSections`, we naturally obtain `M.LocalGeneratorsData` using the

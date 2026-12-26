@@ -22,13 +22,13 @@ As such it is a good target for organizing and splitting further.
 submodule, subspace, linear map
 -/
 
-@[expose] public section
+public section
 
 open Function
 
 universe u'' u' u v w
 
-variable {G : Type u''} {S : Type u'} {R : Type u} {M : Type v} {ι : Type w}
+variable {S : Type u'} {R : Type u} {M : Type v} {ι : Type w}
 
 namespace Submodule
 
@@ -66,8 +66,8 @@ variable [Semiring R] [AddCommMonoid M]
 -- We can infer the module structure implicitly from the bundled submodule,
 -- rather than via typeclass resolution.
 variable {module_M : Module R M}
-variable {p q : Submodule R M}
-variable {r : R} {x y : M}
+variable {p : Submodule R M}
+variable {r : R}
 variable (p)
 
 protected theorem sum_mem {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → (∑ i ∈ t, f i) ∈ p :=
@@ -94,7 +94,6 @@ These instances work particularly well in conjunction with `AddGroup.toAddAction
 `s +ᵥ m` as an alias for `↑s + m`.
 -/
 
-
 variable {α β : Type*}
 
 instance [VAdd M α] : VAdd p α :=
@@ -120,8 +119,6 @@ section AddCommGroup
 variable [Ring R] [AddCommGroup M]
 variable {module_M : Module R M}
 variable (p p' : Submodule R M)
-variable {r : R} {x y : M}
-
 
 @[gcongr, mono]
 theorem toAddSubgroup_strictMono : StrictMono (toAddSubgroup : Submodule R M → AddSubgroup M) :=
@@ -141,6 +138,7 @@ theorem toAddSubgroup_toAddSubmonoid (p : Submodule R M) :
   rfl
 
 -- See `neg_coe_set`
+open scoped Pointwise in
 theorem neg_coe : -(p : Set M) = p :=
   Set.ext fun _ => p.neg_mem_iff
 
@@ -149,7 +147,7 @@ end AddCommGroup
 section IsDomain
 
 variable [Ring R] [IsDomain R]
-variable [AddCommGroup M] [Module R M] {b : ι → M}
+variable [AddCommGroup M] [Module R M]
 
 theorem notMem_of_ortho {x : M} {N : Submodule R M}
     (ortho : ∀ (c : R), ∀ y ∈ N, c • x + y = (0 : M) → c = 0) : x ∉ N := by
@@ -168,7 +166,7 @@ namespace Submodule
 
 variable [DivisionSemiring S] [Semiring R] [AddCommMonoid M] [Module R M]
 variable [SMul S R] [Module S M] [IsScalarTower S R M]
-variable (p : Submodule R M) {s : S} {x y : M}
+variable (p : Submodule R M) {s : S} {x : M}
 
 theorem smul_mem_iff (s0 : s ≠ 0) : s • x ∈ p ↔ x ∈ p :=
   p.toSubMulAction.smul_mem_iff s0

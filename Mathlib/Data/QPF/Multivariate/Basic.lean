@@ -16,30 +16,30 @@ for defining inductive and coinductive types, their quotients and nesting.
 The idea is based on building ever larger functors. For instance, we can define
 a list using a shape functor:
 
-```lean
+```code lean
 inductive ListShape (a b : Type)
   | nil : ListShape
   | cons : a -> b -> ListShape
 ```
 
-This shape can itself be decomposed as a sum of product which are themselves
+This shape can itself be decomposed as a sum of products which are themselves
 QPFs. It follows that the shape is a QPF and we can take its fixed point
 and create the list itself:
 
-```lean
+```code lean
 def List (a : Type) := fix ListShape a -- not the actual notation
 ```
 
 We can continue and define the quotient on permutation of lists and create
 the multiset type:
 
-```lean
+```code lean
 def Multiset (a : Type) := QPF.quot List.perm List a -- not the actual notion
 ```
 
 And `Multiset` is also a QPF. We can then create a novel data type (for Lean):
 
-```lean
+```code lean
 inductive Tree (a : Type)
   | node : a -> Multiset Tree -> Tree
 ```
@@ -48,7 +48,7 @@ An unordered tree. This is currently not supported by Lean because it nests
 an inductive type inside of a quotient. We can go further and define
 unordered, possibly infinite trees:
 
-```lean
+```code lean
 coinductive Tree' (a : Type)
 | node : a -> Multiset Tree' -> Tree'
 ```
@@ -68,18 +68,18 @@ matched because they preserve the properties of QPF. The latter example,
   * Prj
   * Const
 
-each proves that some operations on functors preserves the QPF structure
+each proves that some operations on functors preserve the QPF structure
 -/
 
 @[expose] public section
 
 set_option linter.style.longLine false in
 /-!
-## Reference
+## References
 
-[Jeremy Avigad, Mario M. Carneiro and Simon Hudon, *Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+{cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+_Data Types as Quotients of Polynomial Functors_]
 -/
-
 
 universe u
 
@@ -104,7 +104,6 @@ open MvFunctor (LiftP LiftR)
 ### Show that every MvQPF is a lawful MvFunctor.
 -/
 
-
 protected theorem id_map {α : TypeVec n} (x : F α) : TypeVec.id <$$> x = x := by
   rw [← abs_repr x, ← abs_map]
   rfl
@@ -119,6 +118,7 @@ instance (priority := 100) lawfulMvFunctor : LawfulMvFunctor F where
   id_map := @MvQPF.id_map n F _
   comp_map := @comp_map n F _
 
+set_option backward.isDefEq.respectTransparency false in
 -- Lifting predicates and relations
 theorem liftP_iff {α : TypeVec n} (p : ∀ ⦃i⦄, α i → Prop) (x : F α) :
     LiftP p x ↔ ∃ a f, x = abs ⟨a, f⟩ ∧ ∀ i j, p (f i j) := by
@@ -134,6 +134,7 @@ theorem liftP_iff {α : TypeVec n} (p : ∀ ⦃i⦄, α i → Prop) (x : F α) :
   use abs ⟨a, fun i j => ⟨f i j, h₁ i j⟩⟩
   rw [← abs_map, h₀]; rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem liftR_iff {α : TypeVec n} (r : ∀ ⦃i⦄, α i → α i → Prop) (x y : F α) :
     LiftR r x y ↔ ∃ a f₀ f₁, x = abs ⟨a, f₀⟩ ∧ y = abs ⟨a, f₁⟩ ∧ ∀ i j, r (f₀ i j) (f₁ i j) := by
   constructor
@@ -174,7 +175,7 @@ theorem has_good_supp_iff {α : TypeVec n} (x : F α) :
       ∃ a f, abs ⟨a, f⟩ = x ∧ ∀ i a' f', abs ⟨a', f'⟩ = x → f i '' univ ⊆ f' i '' univ := by
   constructor
   · intro h
-    have : LiftP (supp x) x := by rw [h]; introv; exact id
+    have : LiftP (fun i u => u ∈ supp x i) x := by rw [h]; introv; exact id
     rw [liftP_iff] at this
     rcases this with ⟨a, f, xeq, h'⟩
     refine ⟨a, f, xeq.symm, ?_⟩
@@ -184,7 +185,7 @@ theorem has_good_supp_iff {α : TypeVec n} (x : F α) :
     exact (mem_supp x _ u).mp hh _ _ hu
   rintro ⟨a, f, xeq, h⟩ p; rw [liftP_iff]; constructor
   · rintro ⟨a', f', xeq', h'⟩ i u usuppx
-    rcases (mem_supp x _ u).mp (@usuppx) a' f' xeq'.symm with ⟨i, _, f'ieq⟩
+    rcases (mem_supp x _ u).mp (@usuppx) a' f' xeq'.symm with ⟨i, -, f'ieq⟩
     rw [← f'ieq]
     apply h'
   intro h'
@@ -222,7 +223,7 @@ theorem liftP_iff_of_isUniform (h : q.IsUniform) {α : TypeVec n} (x : F α) (p 
   obtain ⟨a, f⟩ := repr x; constructor
   · rintro ⟨a', f', abseq, hf⟩ u
     rw [supp_eq_of_isUniform h, h _ _ _ _ abseq]
-    rintro b ⟨i, _, hi⟩
+    rintro b ⟨i, -, hi⟩
     rw [← hi]
     apply hf
   intro h'
@@ -230,12 +231,14 @@ theorem liftP_iff_of_isUniform (h : q.IsUniform) {α : TypeVec n} (x : F α) (p 
   rw [supp_eq_of_isUniform h]
   exact ⟨i, mem_univ i, rfl⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem supp_map (h : q.IsUniform) {α β : TypeVec n} (g : α ⟹ β) (x : F α) (i) :
     supp (g <$$> x) i = g i '' supp x i := by
   rw [← abs_repr x]; obtain ⟨a, f⟩ := repr x; rw [← abs_map, MvPFunctor.map_eq]
   rw [supp_eq_of_isUniform h, supp_eq_of_isUniform h, ← image_comp]
   rfl
 
+set_option backward.isDefEq.respectTransparency false in
 theorem suppPreservation_iff_isUniform : q.SuppPreservation ↔ q.IsUniform := by
   constructor
   · intro h α a a' f f' h' i
@@ -244,6 +247,7 @@ theorem suppPreservation_iff_isUniform : q.SuppPreservation ↔ q.IsUniform := b
     ext
     rwa [supp_eq_of_isUniform, MvPFunctor.supp_eq]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem suppPreservation_iff_liftpPreservation : q.SuppPreservation ↔ q.LiftPPreservation := by
   constructor <;> intro h
   · rintro α p ⟨a, f⟩
@@ -256,7 +260,7 @@ theorem suppPreservation_iff_liftpPreservation : q.SuppPreservation ↔ q.LiftPP
   · rintro α ⟨a, f⟩
     simp only [LiftPPreservation] at h
     ext
-    simp only [supp, h, mem_setOf_eq]
+    simp only [supp, h, mem_ofPred_eq]
 
 theorem liftpPreservation_iff_uniform : q.LiftPPreservation ↔ q.IsUniform := by
   rw [← suppPreservation_iff_liftpPreservation, suppPreservation_iff_isUniform]
@@ -264,7 +268,7 @@ theorem liftpPreservation_iff_uniform : q.LiftPPreservation ↔ q.IsUniform := b
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- Any type function `F` that is (extensionally) equivalent to a QPF, is itself a QPF,
 assuming that the functorial map of `F` behaves similar to `MvFunctor.ofEquiv eqv` -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofEquiv {F F' : TypeVec.{u} n → Type*} [q : MvQPF F'] [MvFunctor F]
     (eqv : ∀ α, F α ≃ F' α)
     (map_eq : ∀ (α β : TypeVec n) (f : α ⟹ β) (a : F α),

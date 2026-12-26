@@ -6,7 +6,6 @@ Authors: Oliver Nash
 module
 
 public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.LinearAlgebra.Matrix.Reindex
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 /-!
@@ -18,9 +17,9 @@ primary value stems from their utility when constructing the classical Lie algeb
 
 ## Main definitions
 
-  * `lieEquivMatrix'`
-  * `Matrix.lieConj`
-  * `Matrix.reindexLieEquiv`
+* `lieEquivMatrix'`
+* `Matrix.lieConj`
+* `Matrix.reindexLieEquiv`
 
 ## Tags
 
@@ -28,7 +27,6 @@ lie algebra, matrix
 -/
 
 @[expose] public section
-
 
 universe u v w w₁ w₂
 
@@ -58,7 +56,7 @@ theorem lieEquivMatrix'_apply (f : Module.End R (n → R)) :
 
 @[simp]
 theorem lieEquivMatrix'_symm_apply (A : Matrix n n R) :
-    (@lieEquivMatrix' R _ n _ _).symm A = Matrix.toLin' A :=
+    (@lieEquivMatrix' R _ n _ _).symm A = A.mulVecLin :=
   rfl
 
 namespace Matrix
@@ -70,14 +68,12 @@ def lieConj (P : Matrix n n R) (h : Invertible P) : Matrix n n R ≃ₗ⁅R⁆ M
 @[simp]
 theorem lieConj_apply (P A : Matrix n n R) (h : Invertible P) :
     P.lieConj h A = P * A * P⁻¹ := by
-  simp [LinearEquiv.conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp,
-    LinearMap.toMatrix'_toLin']
+  simp [LinearEquiv.conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp]
 
 @[simp]
 theorem lieConj_symm_apply (P A : Matrix n n R) (h : Invertible P) :
     (P.lieConj h).symm A = P⁻¹ * A * P := by
-  simp [LinearEquiv.symm_conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp,
-    LinearMap.toMatrix'_toLin']
+  simp [LinearEquiv.symm_conj_apply, Matrix.lieConj, LinearMap.toMatrix'_comp]
 
 variable {m : Type w₁} [DecidableEq m] [Fintype m] (e : n ≃ m)
 
@@ -104,7 +100,7 @@ instance : LieRingModule (Matrix n n R) (n → R) where
   bracket := mulVec
   add_lie := add_mulVec
   lie_add := mulVec_add
-  leibniz_lie x y v := by simp only [Ring.lie_def, mulVec_mulVec, sub_mulVec, sub_add_cancel]
+  leibniz_lie x y v := by simp [Ring.lie_def, sub_mulVec]
 
 instance : LieModule R (Matrix n n R) (n → R) where
   smul_lie := smul_mulVec

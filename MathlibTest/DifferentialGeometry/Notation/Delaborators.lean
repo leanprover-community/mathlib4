@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-!
 # Tests for the differential geometry delaborators
 
 Specific tests for the delaborators corresponding to the custom elaborators.
-
 -/
 
 set_option pp.unicode.fun true
@@ -18,8 +22,8 @@ variable
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M]
-  (f : M → M) (x : M) (s : Set M)
-  (v : (x : M) → TangentSpace I x)
+  (f : M → M) (x : M) (s : Set M) (f' : TangentSpace I x →L[ℝ] TangentSpace I (f x))
+  (v : (x : M) → TangentSpace I x) (n : ℕ)
 
 /-- info: MDiff f : Prop -/
 #guard_msgs in
@@ -74,6 +78,14 @@ variable
 #guard_msgs in
 #check mfderiv% (T% v) x
 
+/-- info: mfderiv[s] f x : TangentSpace I x →L[ℝ] TangentSpace I (f x) -/
+#guard_msgs in
+#check mfderivWithin I I f s x
+
+/-- info: mfderiv[s] f x : TangentSpace I x →L[ℝ] TangentSpace I (f x) -/
+#guard_msgs in
+#check mfderiv[s] f x
+
 /-- info: ⟨x, v x⟩ : TotalSpace E (TangentSpace I) -/
 #guard_msgs in
 #check TotalSpace.mk' E x (v x)
@@ -98,6 +110,175 @@ variable
 #guard_msgs in
 #check UniqueMDiffWithinAt (𝕜 := ℝ) I s
 
+/-- info: HasMFDerivAt[s] f x f' : Prop -/
+#guard_msgs in
+#check HasMFDerivWithinAt I I f s x f'
+
+/-- info: HasMFDerivAt[s] f x f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt[s] f x f'
+
+/-- info: HasMFDerivAt% f x f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt I I f x f'
+
+/-- info: HasMFDerivAt% f x f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt% f x f'
+
+/-- info: CMDiffAt[s] (↑n) f x : Prop -/
+#guard_msgs in
+#check CMDiffAt[s] n f x
+
+/-- info: CMDiffAt[s] (↑n) f x : Prop -/
+#guard_msgs in
+#check ContMDiffWithinAt I I n f s x
+
+/-- info: CMDiffAt (↑n) f x : Prop -/
+#guard_msgs in
+#check CMDiffAt n f x
+
+/-- info: CMDiffAt (↑n) f x : Prop -/
+#guard_msgs in
+#check ContMDiffAt I I n f x
+
+/-- info: CMDiff[s] (↑n) f : Prop -/
+#guard_msgs in
+#check ContMDiffOn I I n f s
+
+/-- info: CMDiff[s] (↑n) f : Prop -/
+#guard_msgs in
+#check CMDiff[s] n f
+
+/-- info: CMDiff (↑n) f : Prop -/
+#guard_msgs in
+#check ContMDiff I I n f
+
+/-- info: CMDiff (↑n) f : Prop -/
+#guard_msgs in
+#check CMDiff n f
+
+section TotalSpace
+
+variable {𝕜 B : Type*} {E : B → Type*}
+
+variable
+  -- Let `E` be a fiber bundle with base `B` and fiber `F` (a vector space over `𝕜`)
+  [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)]
+  [NormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F] [FiberBundle F E]
+  -- Moreover let `E` be a vector bundle
+  [(x : B) → AddCommGroup (E x)] [(x : B) → Module 𝕜 (E x)] [VectorBundle 𝕜 F E]
+  -- Let the base `B` be charted over a fixed model space `HB`
+  {HB : Type*} [TopologicalSpace HB] [ChartedSpace HB B]
+  -- Moreover let `HB` be modelled on a normed space `EB` so that `B` (and hence `E`) have
+  -- differentiable structures
+  {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {I : ModelWithCorners 𝕜 EB HB}
+
+variable {f : B → 𝕜} {a : 𝕜} {s : Π x : B, E x} {u : Set B} {x₀ : B}
+  {f' : TangentSpace I x₀ →L[𝕜] TangentSpace (I.prod 𝓘(𝕜, F)) (⟨x₀, s x₀⟩ : TotalSpace F E)}
+
+/--
+info: mfderiv% (T% s) : (x : B) → TangentSpace I x →L[𝕜] TangentSpace (I.prod 𝓘(𝕜, F)) ⟨x, s x⟩
+-/
+#guard_msgs in
+#check mfderiv I (I.prod 𝓘(𝕜, F)) (T% s)
+
+/--
+info: mfderiv% (T% s) : (x : B) → TangentSpace I x →L[𝕜] TangentSpace (I.prod 𝓘(𝕜, F)) ⟨x, s x⟩
+-/
+#guard_msgs in
+#check mfderiv% (T% s)
+
+/-- info: mfderiv[u] (T% s) x₀ : TangentSpace I x₀ →L[𝕜] TangentSpace (I.prod 𝓘(𝕜, F)) ⟨x₀, s x₀⟩ -/
+#guard_msgs in
+#check mfderivWithin I (I.prod 𝓘(𝕜, F)) (T% s) u x₀
+
+/-- info: mfderiv[u] (T% s) x₀ : TangentSpace I x₀ →L[𝕜] TangentSpace (I.prod 𝓘(𝕜, F)) ⟨x₀, s x₀⟩ -/
+#guard_msgs in
+#check mfderiv[u] (T% s) x₀
+
+/-- info: MDiff (T% s) : Prop -/
+#guard_msgs in
+#check MDifferentiable I (I.prod 𝓘(𝕜, F)) (T% s)
+
+/-- info: MDiff (T% s) : Prop -/
+#guard_msgs in
+#check MDiff (T% s)
+
+/-- info: MDiffAt (T% s) x₀ : Prop -/
+#guard_msgs in
+#check MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (T% s) x₀
+
+/-- info: MDiffAt (T% s) x₀ : Prop -/
+#guard_msgs in
+#check MDiffAt (T% s) x₀
+
+/-- info: MDiff[u] (T% s) : Prop -/
+#guard_msgs in
+#check MDifferentiableOn I (I.prod 𝓘(𝕜, F)) (T% s) u
+
+/-- info: MDiff[u] (T% s) : Prop -/
+#guard_msgs in
+#check MDiff[u] (T% s)
+
+/-- info: MDiffAt[u] (T% s) x₀ : Prop -/
+#guard_msgs in
+#check MDifferentiableWithinAt I (I.prod 𝓘(𝕜, F)) (T% s) u x₀
+
+/-- info: MDiffAt[u] (T% s) x₀ : Prop -/
+#guard_msgs in
+#check MDiffAt[u] (T% s) x₀
+
+/-- info: HasMFDerivAt[u] (T% s) x₀ f' : Prop -/
+#guard_msgs in
+#check HasMFDerivWithinAt I (I.prod 𝓘(𝕜, F)) (T% s) u x₀ f'
+
+/-- info: HasMFDerivAt[u] (T% s) x₀ f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt[u] (T% s) x₀ f'
+
+/-- info: HasMFDerivAt% (T% s) x₀ f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt I (I.prod 𝓘(𝕜, F)) (T% s) x₀ f'
+
+/-- info: HasMFDerivAt% (T% s) x₀ f' : Prop -/
+#guard_msgs in
+#check HasMFDerivAt% (T% s) x₀ f'
+
+/-- info: CMDiffAt[u] ↑n (T% s) : B → Prop -/
+#guard_msgs in
+#check ContMDiffWithinAt I (I.prod 𝓘(𝕜, F)) n (T% s) u
+
+/-- info: CMDiffAt[u] ↑n (T% s) : B → Prop -/
+#guard_msgs in
+#check CMDiffAt[u] n (T% s)
+
+/-- info: CMDiffAt ↑n (T% s) : B → Prop -/
+#guard_msgs in
+#check ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (T% s)
+
+/-- info: CMDiffAt ↑n (T% s) : B → Prop -/
+#guard_msgs in
+#check CMDiffAt n (T% s)
+
+/-- info: CMDiff[u] ↑n (T% s) : Prop -/
+#guard_msgs in
+#check ContMDiffOn I (I.prod 𝓘(𝕜, F)) n (T% s) u
+
+/-- info: CMDiff[u] ↑n (T% s) : Prop -/
+#guard_msgs in
+#check CMDiff[u] n (T% s)
+
+/-- info: CMDiff ↑n (T% s) : Prop -/
+#guard_msgs in
+#check ContMDiff I (I.prod 𝓘(𝕜, F)) n (T% s)
+
+/-- info: CMDiff ↑n (T% s) : Prop -/
+#guard_msgs in
+#check CMDiff n (T% s)
+
+end TotalSpace
+
 section ambiguity
 
 variable {g : E × E → M} in
@@ -117,7 +298,6 @@ variable {g : E × E → E × E}
 #check MDifferentiable 𝓘(ℝ, E × E) ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) g
 
 -- This can yield rather confusing errors
-set_option pp.mvars.anonymous false in
 /--
 error: Tactic `apply` failed: could not unify the conclusion of `@mdifferentiable_id`
   MDiff id
@@ -142,7 +322,9 @@ inst✝ : IsManifold I ∞ M
 f : M → M
 x : M
 s : Set M
+f' : TangentSpace I x →L[ℝ] TangentSpace I (f x)
 v : (x : M) → TangentSpace I x
+n : ℕ
 g✝ g : E × E → E × E
 ⊢ MDiff id
 -/

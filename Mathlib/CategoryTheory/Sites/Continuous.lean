@@ -5,15 +5,13 @@ Authors: Joël Riou, Andrew Yang
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.Closed
-public import Mathlib.CategoryTheory.Sites.Localization
-public import Mathlib.CategoryTheory.Sites.Hypercover.IsSheaf
-public import Mathlib.CategoryTheory.Sites.PreservesSheafification
 public import Mathlib.CategoryTheory.Adjunction.Opposites
 public import Mathlib.CategoryTheory.Adjunction.Whiskering
-public import Mathlib.CategoryTheory.Subfunctor.Basic
-public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
-public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Sites.Coverage
+public import Mathlib.CategoryTheory.Sites.Hypercover.IsSheaf
+public import Mathlib.CategoryTheory.Sites.PreservesSheafification
+
+import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 
 /-!
 # Continuous functors between sites.
@@ -38,14 +36,14 @@ category).
 
 ## Main result
 
-- `Functor.isContinuous_of_preservesOneHypercovers`: if the topology on `C` is generated
+* `Functor.isContinuous_of_preservesOneHypercovers`: if the topology on `C` is generated
   by 1-hypercovers of size `w` and that `F : C ⥤ D` preserves 1-hypercovers of size `w`,
   then `F` is continuous (for any auxiliary universe parameter `t`).
   This is an instance for `w = max u₁ v₁` when `C : Type u₁` and `[Category.{v₁} C]`
 
 ## References
-* https://stacks.math.columbia.edu/tag/00WU
 
+* https://stacks.math.columbia.edu/tag/00WU
 -/
 
 @[expose] public section
@@ -94,6 +92,7 @@ section
 
 variable {E} {W : C} {i₁ i₂ : E.I₀} (p₁ : W ⟶ E.X i₁) (p₂ : W ⟶ E.X i₂)
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 lemma functorPushforward_sieve₁_map_le :
     Sieve.functorPushforward F (E.sieve₁ p₁ p₂) ≤ (E.map F).sieve₁ (F.map p₁) (F.map p₂) := by
@@ -128,8 +127,6 @@ lemma functorPushforward_sieve₁_of_preservesPullbacks (h : p₁ ≫ E.f _ = p�
     [HasPullbacks C] [PreservesLimitsOfShape WalkingCospan F] :
     Sieve.functorPushforward F (E.sieve₁ p₁ p₂) = (E.map F).sieve₁ (F.map p₁) (F.map p₂) := by
   refine le_antisymm (PreOneHypercover.functorPushforward_sieve₁_map_le _ _ _) ?_
-  have : HasPullback ((E.map F).f i₁) ((E.map F).f i₂) :=
-    hasPullback_of_preservesPullback F (E.f i₁) (E.f i₂)
   rintro T f ⟨k, u, hf₁, hf₂⟩
   let l : W ⟶ pullback (E.f i₁) (E.f i₂) := pullback.lift p₁ p₂ h
   have hl₁ : l ≫ pullback.fst _ _ = p₁ := by simp [l]
@@ -208,7 +205,6 @@ private lemma W_map_of_adjunction_of_isContinuous_aux (F : C ⥤ D)
   rw [isSheaf_iff_isSheaf_of_type]
   exact IsContinuous.op_comp_isSheaf_of_types (F := F) ⟨U, hU⟩
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `Functor.IsContinuous` is preserved under enlarging the universe if the starting
 universe is large enough. SGA 4 III 1.5. -/
 private lemma isSheaf_of_isContinuous_aux (F : C ⥤ D) [Functor.IsContinuous F J K]
@@ -222,8 +218,6 @@ private lemma isSheaf_of_isContinuous_aux (F : C ⥤ D) [Functor.IsContinuous F 
   intro X S hS
   have hWS : J.W (Sieve.shrinkFunctor.{max u₁ v₁ u₂ v₂} S).ι :=
     Sieve.W_shrinkFunctor_ι_of_mem.{max u₁ v₁ u₂ v₂} _ S hS
-  have : K.W _ := Functor.W_map_of_adjunction_of_isContinuous_aux (J := J) K F H adj
-    (Sieve.shrinkFunctor.{max u₁ v₁ u₂ v₂} S).ι hWS
   let e : H ⋙ (Functor.whiskeringRight _ _ _).obj uliftFunctor.{w} ≅
       (Functor.whiskeringRight _ _ _).obj uliftFunctor.{w} ⋙ H' :=
     uliftFunctor.{w, max (max (max u₁ u₂) v₁) v₂}.lanCompIsoOfPreserves F.op
@@ -237,7 +231,6 @@ private lemma isSheaf_of_isContinuous_aux (F : C ⥤ D) [Functor.IsContinuous F 
           Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, Iso.app_inv, Category.assoc]
         rw [← Functor.map_comp_assoc, ← dsimp% e.inv.naturality, ← Functor.map_comp_assoc,
           Sieve.shrinkFunctorUliftFunctorIso_inv_ι]
-        rfl
   rw [K.W.arrow_mk_iso_iff iso]
   apply GrothendieckTopology.W_of_preservesSheafification
   exact F.W_map_of_adjunction_of_isContinuous_aux J K H adj
@@ -285,7 +278,7 @@ lemma isContinuous_of_iso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂)
       (F₁.op_comp_isSheaf_of_types J K G)
 
 instance isContinuous_id : Functor.IsContinuous (𝟭 C) J J where
-  op_comp_isSheaf_of_types G := (isSheaf_iff_isSheaf_of_type _ _).1 G.2
+  op_comp_isSheaf_of_types G := (isSheaf_iff_isSheaf_of_type _ _).1 G.property
 
 lemma isContinuous_comp (F₁ : C ⥤ D) (F₂ : D ⥤ E) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) (L : GrothendieckTopology E)
@@ -385,6 +378,7 @@ def sheafPushforwardContinuousComp [IsContinuous G K L] :
     sheafPushforwardContinuous G A K L ⋙ sheafPushforwardContinuous F A J K ≅
     sheafPushforwardContinuous (F ⋙ G) A J L := Iso.refl _
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 variable {F F'} in
 /-- The action of a natural transformation on pushforward functors of sheaves. -/
@@ -393,6 +387,7 @@ def sheafPushforwardContinuousNatTrans [IsContinuous F' J K] :
     sheafPushforwardContinuous F' A J K ⟶ sheafPushforwardContinuous F A J K where
   app M := ⟨whiskerRight (NatTrans.op τ) _⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 variable {F F'} in
 /-- The action of a natural isomorphism on pushforward functors of sheaves. -/
@@ -422,10 +417,11 @@ def sheafPushforwardContinuousComp'
     sheafPushforwardContinuous G A K L ⋙ sheafPushforwardContinuous F A J K ≅
     sheafPushforwardContinuous FG A J L :=
   letI := isContinuous_comp F G J K L
-  sheafPushforwardContinuousComp _ _ _ _ _ _ ≪≫ sheafPushforwardContinuousIso eFG _ _ _
+  sheafPushforwardContinuousComp .. ≪≫ sheafPushforwardContinuousIso eFG _ _ _
 
 end Functor
 
+set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
 /-- If `F ⊣ G` is an adjunction between continuous functors, the associated
 pushforwards on sheaves are adjoint. -/

@@ -5,8 +5,9 @@ Authors: Jou Glasheen, Kevin Buzzard
 -/
 module
 
-public import Mathlib.Analysis.Normed.Field.ProperSpace
 public import Mathlib.NumberTheory.Padics.RingHoms
+
+import Mathlib.Analysis.Normed.Field.ProperSpace
 
 /-!
 # Properness of the p-adic numbers
@@ -16,13 +17,13 @@ and that `ℚ_[p]` is proper.
 
 ## Main results
 
-- `PadicInt.totallyBounded_univ` : The set of p-adic integers `ℤ_[p]` is totally bounded.
-- `PadicInt.compactSpace` : The set of p-adic integers `ℤ_[p]` is a compact topological space.
-- `Padic.instProperSpace` : The field of p-adic numbers `ℚ_[p]` is a proper metric space.
+* `PadicInt.totallyBounded_univ` : The set of p-adic integers `ℤ_[p]` is totally bounded.
+* `PadicInt.compactSpace` : The set of p-adic integers `ℤ_[p]` is a compact topological space.
+* `Padic.instProperSpace` : The field of p-adic numbers `ℚ_[p]` is a proper metric space.
 
 ## Notation
 
-- `p` : Is a natural prime.
+* `p` : Is a natural prime.
 
 ## References
 
@@ -34,7 +35,9 @@ public section
 
 assert_not_exists FiniteDimensional
 
-open Metric Topology
+open Metric
+
+open scoped Topology
 
 variable (p : ℕ) [Fact (Nat.Prime p)]
 
@@ -54,7 +57,7 @@ theorem totallyBounded_univ : TotallyBounded (Set.univ : Set ℤ_[p]) := by
 /-- The set of p-adic integers `ℤ_[p]` is a compact topological space. -/
 instance compactSpace : CompactSpace ℤ_[p] := by
   rw [← isCompact_univ_iff, isCompact_iff_totallyBounded_isComplete]
-  exact ⟨totallyBounded_univ p, complete_univ⟩
+  exact ⟨totallyBounded_univ p, isComplete_univ⟩
 
 end PadicInt
 

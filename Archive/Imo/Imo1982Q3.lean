@@ -3,29 +3,34 @@ Copyright (c) 2024 Violeta Hernández Palacios. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Violeta Hernández Palacios, Alex Brodbelt
 -/
-import Mathlib.Algebra.Order.Field.GeomSum
-import Mathlib.Data.NNReal.Basic
+module
+
+public import Mathlib.Algebra.Order.Field.GeomSum
+public import Mathlib.Basic.NNReal.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset -- for `Finset.sq_sum_div_le_sum_sq_div`
 
 /-!
 # IMO 1982 Q3
 
-Consider infinite sequences $\{x_n\}$ of positive reals such that $x_0 = 1$ and
-$x_0 \ge x_1 \ge x_2 \ge \ldots$
+Consider infinite sequences $`\{x_n\}` of positive reals such that $`x_0 = 1` and
+$`x_0 \ge x_1 \ge x_2 \ge \ldots`
 
-a) Prove that for every such sequence there is an $n \ge 1$ such that:
+a) Prove that for every such sequence there is an $`n \ge 1` such that:
 
-$$\frac{x_0^2}{x_1} + \ldots + \frac{x_{n-1}^2}{x_n} \ge 3.999$$
+$$`\frac{x_0^2}{x_1} + \ldots + \frac{x_{n-1}^2}{x_n} \ge 3.999`
 
-b) Find such a sequence such that for all $n$:
+b) Find such a sequence such that for all `n`:
 
-$$\frac{x_0^2}{x_1} + \ldots + \frac{x_{n-1}^2}{x_n} < 4$$
+$$`\frac{x_0^2}{x_1} + \ldots + \frac{x_{n-1}^2}{x_n} < 4`
 
 The solution is based on Solution 1 from the
 [Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1982_IMO_Problems/Problem_3)
 website. For part a, we use Sedrakyan's lemma to show the sum is bounded below by
-$\frac{4n}{n + 1}$, which can be made arbitrarily close to $4$ by taking large $n$. For part b, we
-show the sequence $x_n = 2^{-n}$ satisfies the desired inequality.
+$`\frac{4n}{n + 1}`, which can be made arbitrarily close to `4` by taking large `n`. For part b, we
+show the sequence $`x_n = 2^{-n}` satisfies the desired inequality.
 -/
+
+@[expose] public section
 
 open Finset NNReal
 

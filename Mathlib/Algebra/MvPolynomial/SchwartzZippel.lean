@@ -5,15 +5,15 @@ Authors: Bolton Bailey, Yaël Dillies, Andrew Yang
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.MvPolynomial.Variables
-public import Mathlib.Algebra.Order.GroupWithZero.Finset
-public import Mathlib.Algebra.Order.Ring.Finset
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Data.Fin.Tuple.Finset
-public import Mathlib.Tactic.Positivity.Finset
-public import Mathlib.Tactic.GCongr
+
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.Order.GroupWithZero.Finset
+import Mathlib.Algebra.Order.Ring.Finset
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Fin.Tuple.Finset
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Schwartz-Zippel lemma
@@ -29,13 +29,13 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## Main results
 
-- `MvPolynomial.schwartz_zippel_sup_sum`:
+* `MvPolynomial.schwartz_zippel_sup_sum`:
   Sharper version of Schwartz-Zippel for a dependent product of sets `S i`, with the RHS being
   the supremum of `∑ i, degᵢ s / #(S i)` ranging over monomials `s` of the polynomial.
-- `MvPolynomial.schwartz_zippel_sum_degreeOf`:
+* `MvPolynomial.schwartz_zippel_sum_degreeOf`:
   Schwartz-Zippel for a dependent product of sets `S i`,
   with the RHS being the sum of `degᵢ p / #(S i)`.
-- `MvPolynomial.schwartz_zippel_totalDegree`:
+* `MvPolynomial.schwartz_zippel_totalDegree`:
   Nondependent version of `schwartz_zippel_sup_sum`, with the RHS being `p.totalDegree / #S`.
 
 ## TODO
@@ -47,9 +47,11 @@ of the field. This lemma is useful as a probabilistic polynomial identity test.
 
 ## References
 
-* [demillo_lipton_1978]
-* [schwartz_1980]
-* [zippel_1979]
+* {cite "demillo_lipton_1978"}[R. A. DeMillo, R. J. Lipton,
+  _A probabilistic remark on algebraic program testing_]
+* {cite "schwartz_1980"}[J. T. Schwartz,
+  _Fast probabilistic algorithms for verification of polynomial identities_]
+* {cite "zippel_1979"}[R. Zippel, _Probabilistic algorithms for sparse polynomials_]
 -/
 
 public section
@@ -64,7 +66,7 @@ variable {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
 -- A user should be able to provide `hp` as a named argument
 -- regardless of whether one has used pattern-matching or induction to prove the lemma.
 set_option linter.unusedVariables false in
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from a product of finite subsets `S i` of the integral
@@ -151,7 +153,7 @@ lemma schwartz_zippel_sup_sum :
         calc
           #{x₀ ∈ S 0 | eval (cons x₀ xₜ) p = 0} ≤ #pₓ.roots.toFinset := by
             gcongr
-            simp +contextual [subset_iff, eval_eq_eval_mv_eval', pₓ, hpₓ₀, p']
+            simp +contextual [subset_iff, eval_eq_eval_mv_eval, pₓ, hpₓ₀, p']
           _ ≤ Multiset.card pₓ.roots := pₓ.roots.toFinset_card_le
           _ ≤ pₓ.natDegree := pₓ.card_roots'
           _ = k := hpₓdeg
@@ -171,7 +173,7 @@ lemma schwartz_zippel_sup_sum :
       gcongr
       simp [natDegree_finSuccEquiv, p']
 
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from a product of finite subsets `S i` of the integral
@@ -184,7 +186,7 @@ lemma schwartz_zippel_sum_degreeOf {n} {p : MvPolynomial (Fin n) R} (hp : p ≠ 
     _ ≤ ∑ i, (p.degreeOf i / #(S i) : ℚ≥0) := Finset.sup_le fun s hs ↦ by
       gcongr with i; exact monomial_le_degreeOf i hs
 
-/-- The **Schwartz-Zippel lemma**
+/-- The *Schwartz-Zippel lemma*
 
 For a nonzero multivariable polynomial `p` over an integral domain, the probability that `p`
 evaluates to zero at points drawn at random from some finite subset `S` of the integral domain is
@@ -197,7 +199,6 @@ lemma schwartz_zippel_totalDegree {n} {p : MvPolynomial (Fin n) R} (hp : p ≠ 0
     _ = p.totalDegree / #S := by
       obtain rfl | hs := S.eq_empty_or_nonempty
       · simp
-        simp only [← _root_.bot_eq_zero, sup_bot]
       simp_rw [totalDegree, Nat.cast_finsetSup]
       rw [sup_div₀ (by positivity)]
       simp [← sum_div, Finsupp.sum_fintype]

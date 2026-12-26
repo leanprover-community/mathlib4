@@ -6,12 +6,13 @@ Authors: Arend Mellendijk
 module
 
 public meta import Lean.Meta.Tactic.NormCast
-public import Mathlib.Tactic.Algebra.Lemmas
-public import Mathlib.Tactic.Ring.RingNF
-
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Tactic.Algebra.Lemmas  -- shake: keep (Qq output dependency)
+public import Mathlib.Tactic.Ring.RingNF  -- shake: keep (`initialize`s `Ring.ringCleanupRef`)
 
 /-!
 # The `algebra` tactic
+
 A suite of three tactics for solving equations in commutative algebras over commutative (semi)rings,
 where the exponents can also contain variables.
 
@@ -19,24 +20,25 @@ Based largely on the implementation of `ring`. The `algebra` normal form mirrors
 except that the constants are expressions in the base ring that are kept in ring normal form.
 
 ## Organization
+
 This tactic is implemented using the machinery of `Ring.Common`
 
 * Normalized expressions are stored as an `Common.ExSum`, with a custom type for
-representing coefficients in `R`.
+  representing coefficients in `R`.
 * While `ring` stores coefficients as rational numbers normalized by `norm_num`, `algebra` stores
-coefficients as experssions in the base ring `R`, normalized by `ring`.
+  coefficients as expressions in the base ring `R`, normalized by `ring`.
 * These coefficients are sums, not products. The normal form of `a • x + b • x` is `(a + b) • x`.
 
 This tactic is used internally to implement the `polynomial` tactic.
 
 ## Limitations
+
 The main limitation of the current implementation is that it does not handle rational constants
 when the algebra `A` is a field but the base ring `R` is not. This is never an issue when working
 with polynomials, but would be an issue when working with a number field over its ring of integers.
 
-When inferring the base ring, we assum that any two rings `R` and `S` that appear are comparable,
+When inferring the base ring, we assume that any two rings `R` and `S` that appear are comparable,
 in the sense that either `R` is an `S`-algebra or `S` is an `R`-algebra.
-
 -/
 
 open Lean hiding Module
@@ -88,7 +90,7 @@ def ExSum := Common.ExSum (BaseType sAlg) sA
 set_option linter.unusedVariables false in
 variable {a} in
 /-- Evaluates a numeric literal in the algebra `A` by lifting it through the base ring `R`. -/
-def evalCast (cR : Algebra.Cache q($sR)) (cA : Algebra.Cache q($sA)):
+def evalCast (cR : Algebra.Cache q($sR)) (cA : Algebra.Cache q($sA)) :
     NormNum.Result a → Option (Common.Result (ExSum sAlg) q($a))
   | .isNat _ (.lit (.natVal 0)) p => do
     assumeInstancesCommute
@@ -136,7 +138,6 @@ def pushCast (e : Expr) : MetaM Simp.Result := do
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
   let (r, _) ← simp e ctx (simprocs := #[])
   return r
-
 
 /-- Handle scalar multiplication when the scalar ring `R'` doesn't match the base ring `R`.
 Assumes `R` is an `R'`-algebra (i.e., `R'` is smaller), and casts the scalar using `algebraMap`. -/
@@ -289,67 +290,25 @@ def ringCompute (cR : Algebra.Cache sR) (cA : Algebra.Cache sA) :
 
 end BaseType
 
-
 open Lean Parser.Tactic Elab Command Elab.Tactic Meta Qq
 
 theorem Nat.cast_eq_algebraMap (A : Type*) [CommSemiring A] (n : ℕ) :
     Nat.cast n = algebraMap ℕ A n := rfl
 
-theorem Nat.algebraMap_eq_cast (A : Type*) [CommSemiring A] (n : ℕ) :
-    algebraMap ℕ A n = Nat.cast n := rfl
-
 theorem Int.cast_eq_algebraMap (A : Type*) [CommRing A] (n : ℤ) :
     Int.cast n = algebraMap ℤ A n := rfl
 
-theorem Int.algebraMap_eq_cast (A : Type*) [CommRing A] (n : ℤ) :
-    algebraMap ℤ A n = Int.cast n := rfl
-
 /-- Remove some nonstandard spellings of `algebraMap` such as `Nat.cast` -/
-def preprocess (mvarId : MVarId) : MetaM MVarId := do
+def preprocess (e : Expr) : MetaM Simp.Result := do
   -- collect the available `push_cast` lemmas
   let thms : SimpTheorems := {}
   let thms ← [``Nat.cast_eq_algebraMap, ``Int.cast_eq_algebraMap,
     ``Algebra.algebraMap_eq_smul_one].foldlM (·.addConst ·) thms
   let ctx ← Simp.mkContext { failIfUnchanged := false } (simpTheorems := #[thms])
-  let (some r, _) ← simpTarget mvarId ctx (simprocs := #[]) |
-    throwError "internal error in polynomial tactic: preprocessing should not close goals"
-  return r
+  return (← Simp.main e ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
 
-/-- Clean up the normal form into a more human-friendly format. This does everything
-  `RingNF.cleanup` does and also pulls the scalar multiplication from the end of of each term to
-  the start. i.e. x * y * (r • 1) → r • (x * y)
-  Used by `cleanup`. -/
-def cleanupSMul (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
-  let thms : SimpTheorems := {}
-  let thms ← [``add_zero, ``add_assoc_rev, ``_root_.mul_one, ``mul_assoc_rev, ``_root_.pow_one,
-    ``mul_neg, ``add_neg, ``one_smul, ``mul_smul_comm, ``Nat.algebraMap_eq_cast,
-    ``Int.algebraMap_eq_cast].foldlM (·.addConst ·) thms
-  let thms ← [``nat_rawCast_0, ``nat_rawCast_1, ``nat_rawCast_2, ``int_rawCast_neg,
-      ``nnrat_rawCast, ``rat_rawCast_neg].foldlM (·.addConst · (post := false)) thms
-  let ctx ← Simp.mkContext { zetaDelta := cfg.zetaDelta }
-    (simpTheorems := #[thms])
-    (congrTheorems := ← getSimpCongrTheorems)
-  pure <| ←
-    r.mkEqTrans (← Simp.main r.expr ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
-
-/-- Turn scalar multiplication by an explicit constant in `R` into multiplication in `A`.
-
-e.g. `(4 : ℚ) • x` becomes `4 * x` but `↑n • x` stays `↑n • x`.
--/
-def cleanupConsts (cfg : RingNF.Config) (r : Simp.Result) : MetaM Simp.Result := do
-  let thms : SimpTheorems := {}
-  let thms ← [``add_zero, ``_root_.one_mul, ``_root_.mul_one,
-    ``neg_mul, ``add_neg].foldlM (·.addConst ·) thms
-  let thms ← [``ofNat_smul, ``neg_ofNat_smul, ``neg_1_smul, ``nnRat_ofNat_smul_1,
-    ``nnRat_ofNat_smul_2, ``rat_ofNat_smul_1, ``rat_ofNat_smul_2
-    ].foldlM (·.addConst · (post := false)) thms
-  let ctx ← Simp.mkContext { zetaDelta := cfg.zetaDelta }
-    (simpTheorems := #[thms])
-    (congrTheorems := ← getSimpCongrTheorems)
-  pure <| ←
-    r.mkEqTrans (← Simp.main r.expr ctx (methods := Lean.Meta.Simp.mkDefaultMethodsCore {})).1
-
-/-- Collect all scalar rings from scalar multiplications using a state monad for performance.
+/--
+Collect all scalar rings from scalar multiplications using a state monad for performance.
 
 Note: The match in this definition should be kept up to date with the `Common.eval` function.
 -/
@@ -459,7 +418,8 @@ where
       have : $a =Q $b := ⟨⟩
       return q($pb ▸ $pa)
 
-/-- `algebra` solves equalities in the language of algebras: ring operations and scalar
+/--
+`algebra` solves equalities in the language of algebras: ring operations and scalar
 multiplications.
 
 Given a goal which is an equality in a commutative `R`-algebra `A`, `algebra` parses the LHS and
@@ -473,18 +433,18 @@ and `S` that appear are comparable, in the sense that either `R` is an `S`-algeb
 `R`-algebra.
 
 * `algebra with R` uses the term `R` as the scalar ring, instead of attempting to infer it
-automatically.
- -/
+  automatically.
+-/
 elab (name := algebra) "algebra":tactic =>
   withMainContext do
-    liftMetaTactic' preprocess
+    liftMetaTactic1 (transformAtTarget (fun e _ ↦ preprocess e) "algebra" .silent · default)
     let g ← getMainGoal
     AtomM.run .default (proveEq none g)
 
 @[tactic_alt algebra]
 elab (name := algebraWith) "algebra" " with " R:term : tactic =>
   withMainContext do
-    liftMetaTactic' preprocess
+    liftMetaTactic1 (transformAtTarget (fun e _ ↦ preprocess e) "algebra" .silent · default)
     let ⟨u, R⟩ ← getLevelQ' (← elabTerm R none)
     let g ← getMainGoal
     AtomM.run .default (proveEq (some ⟨u, R⟩) g)

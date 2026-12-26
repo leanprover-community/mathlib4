@@ -13,13 +13,12 @@ public import Mathlib.Data.Nat.Factorization.Defs
 
 @[expose] public section
 
-open Nat Finset List Finsupp
+open Nat Finsupp
 
 namespace Nat
-variable {a b m n p : ℕ}
+variable {a b n p : ℕ}
 
 /-! ## Definitions -/
-
 
 /-- Given `P 0, P 1` and a way to extend `P a` to `P (p ^ n * a)` for prime `p` not dividing `a`,
 we can define `P` for all natural numbers. -/
@@ -37,7 +36,7 @@ def recOnPrimePow {motive : ℕ → Sort*} (zero : motive 0) (one : motive 1)
       letI t := (k + 2).factorization p
       haveI hpt : p ^ t ∣ k + 2 := ordProj_dvd _ _
       haveI htp : 0 < t := hp.factorization_pos_of_dvd (k + 1).succ_ne_zero (k + 2).minFac_dvd
-      convert! prime_pow_mul ((k + 2) / p ^ t) p t hp _ htp (hk _ (Nat.div_lt_of_lt_mul _)) using 1
+      convert prime_pow_mul ((k + 2) / p ^ t) p t hp _ htp (hk _ (Nat.div_lt_of_lt_mul _)) using 1
       · rw [Nat.mul_div_cancel' hpt]
       · rw [Nat.dvd_div_iff_mul_dvd hpt, ← Nat.pow_succ]
         exact pow_succ_factorization_not_dvd (k + 1).succ_ne_zero hp
@@ -96,7 +95,7 @@ lemma prime_composite_induction {motive : ℕ → Prop} (zero : motive 0) (one :
     (composite : ∀ a, 2 ≤ a → motive a → ∀ b, 2 ≤ b → motive b → motive (a * b))
     (n : ℕ) : motive n := by
   refine induction_on_primes zero one ?_ _
-  rintro p (_ | _ | a) hp ha
+  rintro p (- | - | a) hp ha
   · simpa
   · simpa using prime _ hp
   · exact composite _ hp.two_le (prime _ hp) _ a.one_lt_succ_succ ha

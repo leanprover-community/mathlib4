@@ -6,16 +6,16 @@ Authors: Adam Topaz
 module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
-/-!
 
+/-!
 # Effective epimorphisms
 
 We define the notion of effective epimorphism and effective epimorphic family of morphisms.
 
-A morphism is an *effective epi* if it is a joint coequalizer of all pairs of
+A morphism is an _effective epi_ if it is a joint coequalizer of all pairs of
 morphisms which it coequalizes.
 
-A family of morphisms with fixed target is *effective epimorphic* if it is initial among families
+A family of morphisms with fixed target is _effective epimorphic_ if it is initial among families
 of morphisms with its sources and a general fixed target, coequalizing every pair of morphisms it
 coequalizes (here, the pair of morphisms coequalized can have different targets among the sources
 of the family).
@@ -24,15 +24,15 @@ We have defined the notion of effective epi for morphisms and families of morphi
 way that avoids requiring the existence of pullbacks. However, if the relevant pullbacks exist
 then these definitions are equivalent, see the file
 `Mathlib/CategoryTheory/EffectiveEpi/RegularEpi.lean`
-See [nlab: *Effective Epimorphism*](https://ncatlab.org/nlab/show/effective+epimorphism) and
+See [nlab: _Effective Epimorphism_](https://ncatlab.org/nlab/show/effective+epimorphism) and
 [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP) for the standard definitions. Note that
 our notion of `EffectiveEpi` is often called "strict epi" in the literature.
 
 ## References
-- [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.1, Example 2.1.12.
-- [nlab: *Effective Epimorphism*](https://ncatlab.org/nlab/show/effective+epimorphism) and
-- [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP) for the standard definitions.
 
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+* [nlab: _Effective Epimorphism_](https://ncatlab.org/nlab/show/effective+epimorphism)
+* [Stacks 00WP](https://stacks.math.columbia.edu/tag/00WP)
 -/
 
 @[expose] public section
@@ -101,8 +101,6 @@ instance epi_of_effectiveEpi {X Y : C} (f : Y ⟶ X) [EffectiveEpi f] : Epi f wh
   left_cancellation m₁ m₂ h := by
     rw [show m₂ = desc f (f ≫ m₂) (fun _ _ h => by simp [← assoc, h]) from uniq _ _ _ _ rfl]
     exact uniq _ _ _ _ h
-
-@[deprecated (since := "2025-11-20")] alias epiOfEffectiveEpi := epi_of_effectiveEpi
 
 instance (priority := 100) strongEpi_of_effectiveEpi {X Y : C} (f : X ⟶ Y) [EffectiveEpi f] :
     StrongEpi f :=
@@ -179,7 +177,7 @@ lemma EffectiveEpiFamily.hom_ext {B W : C} {α : Type*} (X : α → C) (π : (a 
     [EffectiveEpiFamily X π] (m₁ m₂ : B ⟶ W) (h : ∀ a, π a ≫ m₁ = π a ≫ m₂) :
     m₁ = m₂ := by
   have : m₂ = EffectiveEpiFamily.desc X π (fun a => π a ≫ m₂)
-      (fun a₁ a₂ g₁ g₂ h => by simp only [← assoc, h]) := by
+      (fun a₁ a₂ g₁ g₂ h => by simp [← assoc, h]) := by
     apply EffectiveEpiFamily.uniq; intro; rfl
   rw [this]
   exact EffectiveEpiFamily.uniq _ _ _ _ _ h
@@ -219,7 +217,6 @@ theorem effectiveEpi_iff_effectiveEpiFamily {B X : C} (f : X ⟶ B) :
     EffectiveEpi f ↔ EffectiveEpiFamily (fun () ↦ X) (fun () ↦ f) :=
   ⟨fun _ ↦ inferInstance, fun _ ↦ inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 A family of morphisms with the same target inducing an isomorphism from the coproduct to the target
 is an `EffectiveEpiFamily`.

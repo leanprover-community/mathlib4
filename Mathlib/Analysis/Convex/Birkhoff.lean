@@ -5,12 +5,10 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.Analysis.Convex.Combination
-public import Mathlib.Analysis.Convex.Extreme
-public import Mathlib.Analysis.Convex.Jensen
-public import Mathlib.Analysis.Normed.Module.Convex
-public import Mathlib.Combinatorics.Hall.Basic
 public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+public import Mathlib.Analysis.Convex.Extreme
+
+import Mathlib.Combinatorics.Hall.Basic
 
 /-!
 # Birkhoff's theorem
@@ -44,11 +42,12 @@ section LinearOrderedSemifield
 
 variable [Semifield R] [LinearOrder R] [IsStrictOrderedRing R] {M : Matrix n n R}
 
+set_option backward.isDefEq.respectTransparency.types false in
 /--
 If M is a positive scalar multiple of a doubly stochastic matrix, then there is a permutation matrix
 whose support is contained in the support of M.
 -/
-private lemma exists_perm_eq_zero_implies_eq_zero [Nonempty n] {s : R} (hs : 0 < s)
+private lemma exists_perm_eq_zero_implies_eq_zero {s : R} (hs : 0 < s)
     (hM : ∃ M' ∈ doublyStochastic R n, M = s • M') :
     ∃ σ : Equiv.Perm n, ∀ i j, M i j = 0 → σ.permMatrix R i j = 0 := by
   rw [exists_mem_doublyStochastic_eq_smul_iff hs.le] at hM
@@ -126,7 +125,7 @@ private lemma doublyStochastic_sum_perm_aux (M : Matrix n n R)
     rw [ssubset_iff_of_subset (monotone_filter_right _ _)]
     · simp_rw [mem_filter_univ, not_not, Prod.exists]
       exact ⟨i, σ i, hMi'.ne', by simp [N, Equiv.toPEquiv_apply]⟩
-    · rintro ⟨i', j'⟩ _ hN' hM'
+    · rintro ⟨i', j'⟩ - hN' hM'
       have hσ' : σ i' ≠ j' := by
         simpa [Equiv.toPEquiv_apply] using hσ i' j' hM'
       exact hN' <| by simp [N, hM', hσ', Equiv.toPEquiv_apply]
@@ -152,7 +151,7 @@ lemma exists_eq_sum_perm_of_mem_doublyStochastic (hM : M ∈ doublyStochastic R 
   refine ⟨w, hw1, ?_, hw3⟩
   inhabit n
   have : ∑ j, ∑ σ : Equiv.Perm n, w σ • σ.permMatrix R default j = 1 := by
-    simp only [← smul_apply (m := n), ← Finset.sum_apply, hw3]
+    simp only [← Matrix.smul_apply (m := n), ← Finset.sum_apply, hw3]
     rw [sum_row_of_mem_doublyStochastic hM]
   simpa [sum_comm (γ := n), Equiv.toPEquiv_apply] using this
 
@@ -180,7 +179,7 @@ theorem extremePoints_doublyStochastic :
   refine subset_antisymm ?_ ?_
   · rw [doublyStochastic_eq_convexHull_permMatrix]
     exact extremePoints_convexHull_subset
-  rintro _ ⟨σ, rfl⟩
+  rintro - ⟨σ, rfl⟩
   refine ⟨permMatrix_mem_doublyStochastic, fun x₁ hx₁ x₂ hx₂ hσ ↦ ?_⟩
   suffices ∀ i j : n, x₁ i j = x₂ i j by
     obtain rfl : x₁ = x₂ := by simpa [← Matrix.ext_iff]

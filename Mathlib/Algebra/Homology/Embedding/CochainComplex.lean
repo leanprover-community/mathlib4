@@ -6,8 +6,9 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.Embedding.AreComplementary
-public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
+public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
 public import Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence
+public import Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors
 
 /-!
 # Truncations on cochain complexes indexed by the integers.
@@ -17,7 +18,6 @@ In this file, we introduce abbreviations for the canonical truncations
 complexes indexed by `ℤ`, as well as the conditions
 `CochainComplex.IsStrictlyLE`, `CochainComplex.IsStrictlyGE`,
 `CochainComplex.IsLE`, and `CochainComplex.IsGE`.
-
 -/
 
 @[expose] public section
@@ -220,6 +220,22 @@ lemma isGE_of_iso (n : ℤ) [K.IsGE n] : L.IsGE n := by
 
 end
 
+@[simp]
+lemma isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero :
+    K.IsStrictlySupported embeddingUpNat ↔ K.IsStrictlyGE 0 := by
+  rw [← embeddingUpIntGE_zero]
+
+@[simp]
+lemma isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero :
+    K.IsStrictlySupported embeddingDownNat ↔ K.IsStrictlyLE 0 := by
+  rw [← embeddingUpIntLE_zero]
+
+instance [K.IsStrictlyGE 0] : K.IsStrictlySupported embeddingUpNat := by
+  rwa [isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero]
+
+instance [K.IsStrictlyLE 0] : K.IsStrictlySupported embeddingDownNat := by
+  rwa [isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero]
+
 section
 
 variable [HasZeroObject C]
@@ -289,7 +305,6 @@ instance [K.IsLE n] : QuasiIso (K.ιTruncLE n) := by
 
 variable {K L}
 
-set_option backward.defeqAttrib.useBackward true in
 lemma quasiIso_truncGEMap_iff :
     QuasiIso (truncGEMap φ n) ↔ ∀ (i : ℤ) (_ : n ≤ i), QuasiIsoAt φ i := by
   rw [HomologicalComplex.quasiIso_truncGEMap_iff]
@@ -300,7 +315,6 @@ lemma quasiIso_truncGEMap_iff :
   · rintro h i i' rfl
     exact h _ (by dsimp; lia)
 
-set_option backward.defeqAttrib.useBackward true in
 lemma quasiIso_truncLEMap_iff :
     QuasiIso (truncLEMap φ n) ↔ ∀ (i : ℤ) (_ : i ≤ n), QuasiIsoAt φ i := by
   rw [HomologicalComplex.quasiIso_truncLEMap_iff]
@@ -310,6 +324,34 @@ lemma quasiIso_truncLEMap_iff :
     exact h k _ (by dsimp; lia)
   · rintro h i i' rfl
     exact h _ (by dsimp; lia)
+
+instance [K.IsStrictlyGE 0] : IsIso (K.ιStupidTrunc embeddingUpNat) := by
+  have : K.IsStrictlySupported embeddingUpNat := by
+    rwa [isStrictlySupported_embeddingUpNat_iff_isStrictlyGE_zero]
+  infer_instance
+
+instance [K.IsStrictlyLE 0] : IsIso (K.πStupidTrunc embeddingDownNat) := by
+  have : K.IsStrictlySupported embeddingDownNat := by
+    rwa [isStrictlySupported_embeddingDownNat_iff_isStrictlyLE_zero]
+  infer_instance
+
+end
+
+section
+
+variable {D : Type*} [Category* D] [HasZeroMorphisms D]
+
+lemma isStrictlyGE_mapHomologicalComplex_obj_iff
+    (F : C ⥤ D) [F.Faithful] [F.PreservesZeroMorphisms] (n : ℤ) :
+    CochainComplex.IsStrictlyGE ((F.mapHomologicalComplex (.up ℤ)).obj K) n ↔
+      K.IsStrictlyGE n :=
+  isStrictlySupported_mapHomologicalComplex_obj_iff ..
+
+lemma isStrictlyLE_mapHomologicalComplex_obj_iff
+    (F : C ⥤ D) [F.Faithful] [F.PreservesZeroMorphisms] (n : ℤ) :
+    CochainComplex.IsStrictlyLE ((F.mapHomologicalComplex (.up ℤ)).obj K) n ↔
+      K.IsStrictlyLE n :=
+  isStrictlySupported_mapHomologicalComplex_obj_iff ..
 
 end
 
@@ -367,7 +409,6 @@ variable {C : Type*} [Category C] [HasZeroMorphisms C] [HasZeroObject C]
   (K L : CochainComplex C ℤ) (φ : K ⟶ L) (e : K ≅ L)
   [∀ (i : ℤ), K.HasHomology i] [∀ (i : ℤ), L.HasHomology i] (n : ℤ)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `K` is a cochain complex indexed by `ℤ` and `n < i`, this is
 the isomorphism `(K.truncGE n).X i ≅ K.X i`. -/
 noncomputable def truncGEXIso (n i : ℤ) (hi : n < i := by lia) :
@@ -377,9 +418,8 @@ noncomputable def truncGEXIso (n i : ℤ) (hi : n < i := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), add_sub_cancel])
     (fun h ↦ by
       rw [boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- When `K` is a cochain complex indexed by `ℤ` and `i < n`, this is
 the isomorphism `(K.truncLE n).X i ≅ K.X i`. -/
 noncomputable def truncLEXIso (n i : ℤ) (hi : i < n := by lia) :
@@ -389,7 +429,7 @@ noncomputable def truncLEXIso (n i : ℤ) (hi : i < n := by lia) :
       rw [Int.natAbs_of_nonneg (by lia), sub_sub_cancel])
     (fun h ↦ by
       rw [boundaryLE_embeddingUpIntLE_iff, Int.natAbs_eq_zero] at h
-      lia)
+      lia -filterFacts)
 
 /-- When `K` is a cochain complex indexed by `ℤ`, this is the isomorphism
 `(K.truncGE n).X n ≅ K.opcycles n`. -/
@@ -431,18 +471,32 @@ lemma shortComplexTruncLE_shortExact (n : ℤ) :
     (K.shortComplexTruncLE n).ShortExact := by
   apply HomologicalComplex.shortComplexTruncLE_shortExact
 
-variable (n₀ n₁ : ℤ) (h : n₀ + 1 = n₁)
+variable (n₀ n₁ : ℤ)
 
 /-- The canonical morphism `(K.shortComplexTruncLE n₀).X₃ ⟶ K.truncGE n₁`. -/
-noncomputable abbrev shortComplexTruncLEX₃ToTruncGE :
+noncomputable abbrev shortComplexTruncLEX₃ToTruncGE (h : n₀ + 1 = n₁ := by lia) :
     (K.shortComplexTruncLE n₀).X₃ ⟶ K.truncGE n₁ :=
   HomologicalComplex.shortComplexTruncLEX₃ToTruncGE K
     (Embedding.embeddingUpInt_areComplementary n₀ n₁ h)
 
 @[reassoc]
-lemma g_shortComplexTruncLEX₃ToTruncGE :
+lemma g_shortComplexTruncLEX₃ToTruncGE (h : n₀ + 1 = n₁ := by lia) :
     (K.shortComplexTruncLE n₀).g ≫ K.shortComplexTruncLEX₃ToTruncGE n₀ n₁ h = K.πTruncGE n₁ := by
   apply HomologicalComplex.g_shortComplexTruncLEX₃ToTruncGE
+
+lemma injective_opcycles [Injective (K.X n₀)] [Injective (K.X n₁)]
+    [K.IsStrictlyGE n₀] (hK : K.ExactAt n₀) (h : n₀ + 1 = n₁ := by lia) :
+    Injective (K.opcycles n₁) := by
+  let S : ShortComplex C := ShortComplex.mk (K.d n₀ n₁) (K.pOpcycles n₁) (by simp)
+  have : Mono S.f := by
+    let T := K.sc' (n₀ - 1) n₀ n₁
+    have hT : T.Exact := by
+      rwa [← K.exactAt_iff' (n₀ - 1) n₀ n₁ (by simp) (by simpa)]
+    exact hT.mono_g ((K.isZero_of_isStrictlyGE n₀ _).eq_of_src ..)
+  have hS : S.ShortExact :=
+    { exact := S.exact_of_g_is_cokernel (K.opcyclesIsCokernel n₀ n₁ (by simp [← h])) }
+  exact Retract.injective
+    { i := _, r := _, retract := (hS.splittingOfInjective).s_g }
 
 end Abelian
 

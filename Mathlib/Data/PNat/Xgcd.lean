@@ -5,14 +5,16 @@ Authors: Neil Strickland
 -/
 module
 
-public import Mathlib.Tactic.Ring
 public import Mathlib.Data.PNat.Prime
+
+import Mathlib.Tactic.Ring
 
 /-!
 # Euclidean algorithm for ℕ
 
 This file sets up a version of the Euclidean algorithm that only works with natural numbers.
 Given `0 < a, b`, it computes the unique `(w, x, y, z, d)` such that the following identities hold:
+
 * `a = (w + x) d`
 * `b = (y + z) d`
 * `w * z = x * y + 1`
@@ -35,7 +37,6 @@ See `Nat.Xgcd` for a very similar algorithm allowing values in `ℤ`.
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -135,12 +136,13 @@ def IsSpecial : Prop :=
 def IsSpecial' : Prop :=
   u.w * u.z = succPNat (u.x * u.y)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   dsimp [IsSpecial, IsSpecial']
   let ⟨wp, x, y, zp, ap, bp⟩ := u
   constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
     simp only [← coe_inj, mul_coe, mk_coe] at *
-  · simp_all [← h]; ring
+  · simp [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,
       Nat.add_right_cancel_iff] at h
     rw [← h]; ring
@@ -236,7 +238,7 @@ theorem start_v (a b : ℕ+) : (start a b).v = ⟨a, b⟩ := by
   have := b.pos
   #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
   we need to re-enable model-based theory combination in `lia` for this to go through. -/
-  lia +mbtc
+  lia +mbtc -filterFacts
 
 /-- `finish` happens when the reducing process ends. -/
 def finish : XgcdType :=
@@ -308,11 +310,11 @@ decreasing_by apply u.step_wf _h
 
 theorem reduce_a {u : XgcdType} (h : u.r = 0) : u.reduce = u.finish := by
   rw [reduce]
-  exact if_pos h
+  exact ite_eq_left h
 
 theorem reduce_b {u : XgcdType} (h : u.r ≠ 0) : u.reduce = u.step.reduce.flip := by
   rw [reduce]
-  exact if_neg h
+  exact ite_eq_right h
 
 theorem reduce_isReduced : ∀ u : XgcdType, u.reduce.IsReduced
   | u =>
@@ -420,8 +422,8 @@ theorem gcd_props :
   let hv : Prod.mk (w * d + x * ur.b : ℕ) (y * d + z * ur.b : ℕ) = ⟨a, b⟩ :=
     u.reduce_v.trans (XgcdType.start_v a b)
   rw [← hb, ← add_mul, ← add_mul, ← ha', ← hb'] at hv
-  have ha'' : (a : ℕ) = a' * d := (congr_arg Prod.fst hv).symm
-  have hb'' : (b : ℕ) = b' * d := (congr_arg Prod.snd hv).symm
+  have ha'' : (a : ℕ) = a' * d := congr($(hv).fst).symm
+  have hb'' : (b : ℕ) = b' * d := congr($(hv).snd).symm
   constructor
   · exact eq ha''
   constructor
@@ -441,7 +443,7 @@ theorem gcd_props :
   grind
 
 theorem gcd_eq : gcdD a b = gcd a b := by
-  rcases gcd_props a b with ⟨_, h₁, h₂, _, _, h₅, _⟩
+  rcases gcd_props a b with ⟨-, h₁, h₂, -, -, h₅, -⟩
   apply dvd_antisymm
   · apply dvd_gcd
     · exact Dvd.intro (gcdA' a b) (h₁.trans (mul_comm _ _)).symm

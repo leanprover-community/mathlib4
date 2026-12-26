@@ -20,13 +20,14 @@ homeomorphisms (the charts) going to a model space `H`, and the changes of chart
 maps.
 
 In this file, we introduce a general framework describing these notions, where the model space is an
-arbitrary topological space. We avoid the word *manifold*, which should be reserved for the
+arbitrary topological space. We avoid the word _manifold_, which should be reserved for the
 situation where the model space is a (subset of a) vector space, and use the terminology
-*charted space* instead.
+_charted space_ instead.
 
 If the changes of charts satisfy some additional property (for instance if they are smooth), then
 `M` inherits additional structure (it makes sense to talk about smooth manifolds). There are
 therefore two different ingredients in a charted space:
+
 * the set of charts, which is data
 * the fact that changes of charts belong to some group (in fact groupoid), which is additional Prop.
 
@@ -79,11 +80,11 @@ Additional useful definitions:
 
 ## Implementation notes
 
-The atlas in a charted space is *not* a maximal atlas in general: the notion of maximality depends
+The atlas in a charted space is _not_ a maximal atlas in general: the notion of maximality depends
 on the groupoid one considers, and changing groupoids changes the maximal atlas. With the current
 formalization, it makes sense first to choose the atlas, and then to ask whether this precise atlas
 defines a smooth manifold, an orientable manifold, and so on. A consequence is that structomorphisms
-between `M` and `M'` do *not* induce a bijection between the atlases of `M` and `M'`: the
+between `M` and `M'` do _not_ induce a bijection between the atlases of `M` and `M'`: the
 definition is only that, read in charts, the structomorphism locally belongs to the groupoid under
 consideration. (This is equivalent to inducing a bijection between elements of the maximal atlas).
 A consequence is that the invariance under structomorphisms of properties defined in terms of the
@@ -120,9 +121,11 @@ open TopologicalSpace Topology
 
 universe u
 
-variable {H : Type u} {H' : Type*} {M : Type*} {M' : Type*} {M'' : Type*}
+variable {H : Type u} {H' : Type*} {M : Type*} {M' : Type*}
 
-open Set OpenPartialHomeomorph Manifold
+open Set OpenPartialHomeomorph
+
+open scoped Manifold
 
 /-! ### Charted spaces -/
 
@@ -211,11 +214,10 @@ theorem achart_def (x : M) : achart H x = ⟨chartAt H x, chart_mem_atlas H x⟩
 theorem coe_achart (x : M) : (achart H x : OpenPartialHomeomorph M H) = chartAt H x :=
   rfl
 
-@[simp, mfld_simps]
-theorem achart_val (x : M) : (achart H x).1 = chartAt H x :=
+theorem achart_val (x : M) : (achart H x).val = chartAt H x :=
   rfl
 
-theorem mem_achart_source (x : M) : x ∈ (achart H x).1.source :=
+theorem mem_achart_source (x : M) : x ∈ (achart H x).val.source :=
   mem_chart_source H x
 
 open TopologicalSpace
@@ -223,9 +225,9 @@ open TopologicalSpace
 theorem ChartedSpace.secondCountable_of_countable_cover [SecondCountableTopology H] {s : Set M}
     (hs : ⋃ (x) (_ : x ∈ s), (chartAt H x).source = univ) (hsc : s.Countable) :
     SecondCountableTopology M := by
-  haveI : ∀ x : M, SecondCountableTopology (chartAt H x).source :=
+  have : ∀ x : M, SecondCountableTopology (chartAt H x).source :=
     fun x ↦ (chartAt (H := H) x).secondCountableTopology_source
-  haveI := hsc.toEncodable
+  have := hsc.toEncodable
   rw [biUnion_eq_iUnion] at hs
   exact secondCountableTopology_of_countable_cover (fun x : s ↦ (chartAt H (x : M)).open_source) hs
 
@@ -247,7 +249,7 @@ theorem ChartedSpace.locallyCompactSpace [LocallyCompactSpace H] : LocallyCompac
     exact ((compact_basis_nhds (chartAt H x x)).hasBasis_self_subset
       (chart_target_mem_nhds H x)).map _
   refine .of_hasBasis this ?_
-  rintro x s ⟨_, h₂, h₃⟩
+  rintro x s ⟨-, h₂, h₃⟩
   exact h₂.image_of_continuousOn ((chartAt H x).continuousOn_symm.mono h₃)
 
 /-- If a topological space admits an atlas with locally connected charts, then the space itself is
@@ -276,8 +278,9 @@ theorem ChartedSpace.locallyPathConnectedSpace [LocallyPathConnectedSpace H] :
     apply e.symm.image_mem_nhds (by simp [e])
     exact pathComponentIn_mem_nhds <| e.image_mem_nhds (mem_chart_source _ _) ht
   · refine (isPathConnected_pathComponentIn <| mem_image_of_mem e (mem_of_mem_nhds ht)).image' ?_
-    refine e.continuousOn_symm.mono <| subset_trans ?_ e.image_source_subset
-    exact (pathComponentIn_mono <| image_mono inter_subset_right).trans pathComponentIn_subset
+    refine e.continuousOn_symm.mono ?_
+    unfold t
+    grw [pathComponentIn_subset, inter_subset_right, e.image_source_subset]
   · exact (image_mono pathComponentIn_subset).trans
       (PartialEquiv.symm_image_image_of_subset_source _ inter_subset_right).subset
 
@@ -286,7 +289,7 @@ alias ChartedSpace.locPathConnectedSpace := ChartedSpace.locallyPathConnectedSpa
 
 /-- If `M` is modelled on `H'` and `H'` is itself modelled on `H`, then we can consider `M` as being
 modelled on `H`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def ChartedSpace.comp (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalSpace H']
     (M : Type*) [TopologicalSpace M] [ChartedSpace H H'] [ChartedSpace H' M] :
     ChartedSpace H M where
@@ -300,7 +303,7 @@ theorem chartAt_comp (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalS
     (letI := ChartedSpace.comp H H' M; chartAt H x) = chartAt H' x ≫ₕ chartAt H (chartAt H' x x) :=
   rfl
 
-/-- A charted space over a T1 space is T1. Note that this is *not* true for T2 (for instance for
+/-- A charted space over a T1 space is T1. Note that this is _not_ true for T2 (for instance for
 the real line with a double origin). -/
 theorem ChartedSpace.t1Space [T1Space H] : T1Space M := by
   apply t1Space_iff_exists_open.2 (fun x y hxy ↦ ?_)
@@ -317,7 +320,7 @@ theorem ChartedSpace.discreteTopology [DiscreteTopology H] : DiscreteTopology M 
   apply discreteTopology_iff_isOpen_singleton.2 (fun x ↦ ?_)
   have : IsOpen ((chartAt H x).source ∩ (chartAt H x) ⁻¹' {chartAt H x x}) :=
     isOpen_inter_preimage _ (isOpen_discrete _)
-  convert! this
+  convert this
   refine Subset.antisymm (by simp) ?_
   simp only [subset_singleton_iff, mem_inter_iff, mem_preimage, mem_singleton_iff, and_imp]
   intro y hy h'y
@@ -328,7 +331,7 @@ end
 section Constructions
 
 /-- An empty type is a charted space over any topological space. -/
-@[implicit_reducible]
+@[instance_reducible]
 def ChartedSpace.empty (H : Type*) [TopologicalSpace H]
     (M : Type*) [TopologicalSpace M] [IsEmpty M] : ChartedSpace H M where
   atlas := ∅
@@ -341,7 +344,7 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
   atlas := {OpenPartialHomeomorph.refl H}
   chartAt _ := OpenPartialHomeomorph.refl H
   mem_chart_source x := mem_univ x
-  chart_mem_atlas _ := mem_singleton _
+  chart_mem_atlas _ := mem_singleton_self _
 
 /-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
 the atlas members are just the identity. -/
@@ -351,6 +354,7 @@ theorem chartedSpaceSelf_atlas {H : Type*} [TopologicalSpace H] {e : OpenPartial
   Iff.rfl
 
 /-- In the model space, `chartAt` is always the identity. -/
+@[simp, mfld_simps]
 theorem chartAt_self_eq {H : Type*} [TopologicalSpace H] {x : H} :
     chartAt H x = OpenPartialHomeomorph.refl H := rfl
 
@@ -359,7 +363,7 @@ We keep this as a definition (not an instance) to avoid instance search trying t
 `DiscreteTopology` or `Unique` instances.
 -/
 @[instance_reducible]
-def ChartedSpace.of_discreteTopology [TopologicalSpace M] [TopologicalSpace H]
+def ChartedSpace.ofDiscreteTopology [TopologicalSpace M] [TopologicalSpace H]
     [DiscreteTopology M] [h : Unique H] : ChartedSpace H M where
   atlas :=
     letI f := fun x : M ↦ OpenPartialHomeomorph.const
@@ -369,11 +373,14 @@ def ChartedSpace.of_discreteTopology [TopologicalSpace M] [TopologicalSpace H]
   mem_chart_source x := by simp
   chart_mem_atlas x := by simp
 
+@[deprecated (since := "2026-07-26")]
+alias ChartedSpace.of_discreteTopology := ChartedSpace.ofDiscreteTopology
+
 /-- A chart on the discrete space is the constant chart. -/
 @[simp, mfld_simps]
 lemma chartedSpace_of_discreteTopology_chartAt [TopologicalSpace M] [TopologicalSpace H]
     [DiscreteTopology M] [h : Unique H] {x : M} :
-    haveI := ChartedSpace.of_discreteTopology (M := M) (H := H)
+    haveI := ChartedSpace.ofDiscreteTopology (M := M) (H := H)
     chartAt H x = OpenPartialHomeomorph.const (isOpen_discrete {x}) (isOpen_discrete {h.default}) :=
   rfl
 
@@ -394,14 +401,15 @@ the two `chartedSpaceSelf` on each component. They are equal, but not defeq (bec
 of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
 solves this problem. -/
 
-
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
+@[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
 /-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
+@[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i
 
@@ -459,7 +467,6 @@ theorem prodChartedSpace_chartAt :
     chartAt (ModelProd H H') x = (chartAt H x.fst).prod (chartAt H' x.snd) :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 theorem chartedSpaceSelf_prod : prodChartedSpace H H H' H' = chartedSpaceSelf (H × H') := by
   ext1
   · simp [atlas, ChartedSpace.atlas]
@@ -495,22 +502,22 @@ variable [TopologicalSpace H] [TopologicalSpace M] [TopologicalSpace M']
 
 /-- The disjoint union of two charted spaces modelled on a non-empty space `H`
 is a charted space over `H`. -/
-@[implicit_reducible]
-def ChartedSpace.sum_of_nonempty [Nonempty H] : ChartedSpace H (M ⊕ M') where
-  atlas := ((fun e ↦ e.lift_openEmbedding IsOpenEmbedding.inl) '' cm.atlas) ∪
-    ((fun e ↦ e.lift_openEmbedding IsOpenEmbedding.inr) '' cm'.atlas)
+@[instance_reducible]
+def ChartedSpace.sumOfNonempty [Nonempty H] : ChartedSpace H (M ⊕ M') where
+  atlas := ((fun e ↦ e.liftOpenEmbedding IsOpenEmbedding.inl) '' cm.atlas) ∪
+    ((fun e ↦ e.liftOpenEmbedding IsOpenEmbedding.inr) '' cm'.atlas)
   -- At `x : M`, the chart is the chart in `M`; at `x' ∈ M'`, it is the chart in `M'`.
-  chartAt := Sum.elim (fun x ↦ (cm.chartAt x).lift_openEmbedding IsOpenEmbedding.inl)
-    (fun x ↦ (cm'.chartAt x).lift_openEmbedding IsOpenEmbedding.inr)
+  chartAt := Sum.elim (fun x ↦ (cm.chartAt x).liftOpenEmbedding IsOpenEmbedding.inl)
+    (fun x ↦ (cm'.chartAt x).liftOpenEmbedding IsOpenEmbedding.inr)
   mem_chart_source p := by
     cases p with
     | inl x =>
-      rw [Sum.elim_inl, lift_openEmbedding_source,
-        ← OpenPartialHomeomorph.lift_openEmbedding_source _ IsOpenEmbedding.inl]
+      rw [Sum.elim_inl, liftOpenEmbedding_source,
+        ← OpenPartialHomeomorph.liftOpenEmbedding_source _ IsOpenEmbedding.inl]
       use x, cm.mem_chart_source x
     | inr x =>
-      rw [Sum.elim_inr, lift_openEmbedding_source,
-        ← OpenPartialHomeomorph.lift_openEmbedding_source _ IsOpenEmbedding.inr]
+      rw [Sum.elim_inr, liftOpenEmbedding_source,
+        ← OpenPartialHomeomorph.liftOpenEmbedding_source _ IsOpenEmbedding.inr]
       use x, cm'.mem_chart_source x
   chart_mem_atlas p := by
     cases p with
@@ -523,10 +530,12 @@ def ChartedSpace.sum_of_nonempty [Nonempty H] : ChartedSpace H (M ⊕ M') where
       right
       use ChartedSpace.chartAt x, cm'.chart_mem_atlas x
 
-open scoped Classical in
+@[deprecated (since := "2026-07-26")]
+alias ChartedSpace.sum_of_nonempty := ChartedSpace.sumOfNonempty
+
 instance ChartedSpace.sum : ChartedSpace H (M ⊕ M') := by
   by_cases! h : Nonempty H
-  · exact ChartedSpace.sum_of_nonempty
+  · exact ChartedSpace.sumOfNonempty
   have : IsEmpty M := isEmpty_of_chartedSpace H
   have : IsEmpty M' := isEmpty_of_chartedSpace H
   exact empty H (M ⊕ M')
@@ -534,35 +543,35 @@ instance ChartedSpace.sum : ChartedSpace H (M ⊕ M') := by
 lemma ChartedSpace.sum_chartAt_inl (x : M) :
     haveI : Nonempty H := nonempty_of_chartedSpace x
     chartAt H (Sum.inl x)
-      = (chartAt H x).lift_openEmbedding (X' := M ⊕ M') IsOpenEmbedding.inl := by
+      = (chartAt H x).liftOpenEmbedding (X' := M ⊕ M') IsOpenEmbedding.inl := by
   simp +instances only [chartAt, sum, nonempty_of_chartedSpace x, ↓reduceDIte]
   rfl
 
 lemma ChartedSpace.sum_chartAt_inr (x' : M') :
     haveI : Nonempty H := nonempty_of_chartedSpace x'
     chartAt H (Sum.inr x')
-      = (chartAt H x').lift_openEmbedding (X' := M ⊕ M') IsOpenEmbedding.inr := by
+      = (chartAt H x').liftOpenEmbedding (X' := M ⊕ M') IsOpenEmbedding.inr := by
   simp +instances only [chartAt, sum, nonempty_of_chartedSpace x', ↓reduceDIte]
   rfl
 
 @[simp, mfld_simps] lemma sum_chartAt_inl_apply {x y : M} :
     (chartAt H (.inl x : M ⊕ M')) (Sum.inl y) = (chartAt H x) y := by
-  haveI : Nonempty H := nonempty_of_chartedSpace x
+  have : Nonempty H := nonempty_of_chartedSpace x
   rw [ChartedSpace.sum_chartAt_inl]
-  exact OpenPartialHomeomorph.lift_openEmbedding_apply _ _
+  exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
 @[simp, mfld_simps] lemma sum_chartAt_inr_apply {x y : M'} :
     (chartAt H (.inr x : M ⊕ M')) (Sum.inr y) = (chartAt H x) y := by
-  haveI : Nonempty H := nonempty_of_chartedSpace x
+  have : Nonempty H := nonempty_of_chartedSpace x
   rw [ChartedSpace.sum_chartAt_inr]
-  exact OpenPartialHomeomorph.lift_openEmbedding_apply _ _
+  exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
 lemma ChartedSpace.mem_atlas_sum [h : Nonempty H]
     {e : OpenPartialHomeomorph (M ⊕ M') H} (he : e ∈ atlas H (M ⊕ M')) :
     (∃ f : OpenPartialHomeomorph M H, f ∈ (atlas H M)
-      ∧ e = (f.lift_openEmbedding IsOpenEmbedding.inl))
+      ∧ e = (f.liftOpenEmbedding IsOpenEmbedding.inl))
     ∨ (∃ f' : OpenPartialHomeomorph M' H, f' ∈ (atlas H M') ∧
-      e = (f'.lift_openEmbedding IsOpenEmbedding.inr)) := by
+      e = (f'.liftOpenEmbedding IsOpenEmbedding.inr)) := by
   simp +instances only [atlas, sum, h, ↓reduceDIte] at he
   obtain (⟨x, hx, hxe⟩ | ⟨x, hx, hxe⟩) := he
   · rw [← hxe]; left; use x
@@ -576,7 +585,7 @@ variable [TopologicalSpace M] [TopologicalSpace M'] [TopologicalSpace H] [Charte
 
 /-- Given a right inverse for a local homeomorphism `f : M → M'`, endow `M'` with a `ChartedSpace`
 structure by pushing forward the `ChartedSpace` structure from `M`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def IsLocalHomeomorph.chartedSpaceOfRightInverse
     {f : M → M'} (hf : IsLocalHomeomorph f) {g : M' → M} (hg : Function.RightInverse g f) :
     ChartedSpace H M' where
@@ -589,7 +598,7 @@ def IsLocalHomeomorph.chartedSpaceOfRightInverse
 
 /-- Given a surjective local homeomorphism `f : M → M'`, endow `M'` with a `ChartedSpace` structure
 by pushing forward the `ChartedSpace` structure from `M`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def IsLocalHomeomorph.chartedSpace
     {f : M → M'} (hf : IsLocalHomeomorph f) (hf' : Function.Surjective f) :
     ChartedSpace H M' :=
@@ -629,7 +638,7 @@ namespace ChartedSpaceCore
 variable [TopologicalSpace H] (c : ChartedSpaceCore H M) {e : PartialEquiv M H}
 
 /-- Topology generated by a set of charts on a Type. -/
-@[implicit_reducible]
+@[instance_reducible]
 protected def toTopologicalSpace : TopologicalSpace M :=
   TopologicalSpace.generateFrom <|
     ⋃ (e : PartialEquiv M H) (_ : e ∈ c.atlas) (s : Set H) (_ : IsOpen s),
@@ -654,10 +663,10 @@ protected def openPartialHomeomorph (e : PartialEquiv M H) (he : e ∈ c.atlas) 
     @OpenPartialHomeomorph M H c.toTopologicalSpace _ :=
   { __ := c.toTopologicalSpace
     __ := e
-    open_source := by convert! c.open_source' he
-    open_target := by convert! c.open_target he
+    open_source := c.open_source' he
+    open_target := c.open_target he
     continuousOn_toFun := by
-      letI : TopologicalSpace M := c.toTopologicalSpace
+      let : TopologicalSpace M := c.toTopologicalSpace
       rw [continuousOn_open_iff (c.open_source' he)]
       intro s s_open
       rw [inter_comm]
@@ -665,7 +674,7 @@ protected def openPartialHomeomorph (e : PartialEquiv M H) (he : e ∈ c.atlas) 
       simp only [exists_prop, mem_iUnion, mem_singleton_iff]
       exact ⟨e, he, ⟨s, s_open, rfl⟩⟩
     continuousOn_invFun := by
-      letI : TopologicalSpace M := c.toTopologicalSpace
+      let : TopologicalSpace M := c.toTopologicalSpace
       apply continuousOn_isOpen_of_generateFrom
       intro t ht
       simp only [exists_prop, mem_iUnion, mem_singleton_iff] at ht
@@ -684,7 +693,7 @@ protected def openPartialHomeomorph (e : PartialEquiv M H) (he : e ∈ c.atlas) 
 
 /-- Given a charted space without topology, endow it with a genuine charted space structure with
 respect to the topology constructed from the atlas. -/
-@[implicit_reducible]
+@[instance_reducible]
 def toChartedSpace : @ChartedSpace H _ M c.toTopologicalSpace :=
   { __ := c.toTopologicalSpace
     atlas := ⋃ (e : PartialEquiv M H) (he : e ∈ c.atlas), {c.openPartialHomeomorph e he}

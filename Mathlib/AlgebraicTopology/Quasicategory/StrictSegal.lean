@@ -24,11 +24,12 @@ public section
 universe u
 
 open CategoryTheory
-open Simplicial SimplicialObject SimplexCategory
+open SimplicialObject SimplexCategory
+
+open scoped Simplicial
 
 namespace SSet.StrictSegal
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Any `StrictSegal` simplicial set is a `Quasicategory`. -/
 theorem quasicategory {X : SSet.{u}} (sx : StrictSegal X) : Quasicategory X := by
@@ -61,7 +62,7 @@ theorem quasicategory {X : SSet.{u}} (sx : StrictSegal X) : Quasicategory X := b
       Quiver.Hom.unop_op, SSet.yonedaEquiv_map, Equiv.apply_symm_apply,
       mkOfSucc_δ_gt hgt]
     rfl
-  · obtain _ | n := n
+  · obtain - | n := n
     · /- The only inner horn of `Δ[2]` does not contain the diagonal edge. -/
       obtain rfl : k = 0 := by omega
       fin_cases i <;> contradiction

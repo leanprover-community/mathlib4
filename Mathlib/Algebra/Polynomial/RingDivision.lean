@@ -8,13 +8,13 @@ module
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Coprime.Basic
+
 import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Theory of univariate polynomials
 
 We prove basic results about univariate polynomials.
-
 -/
 
 @[expose] public section
@@ -25,13 +25,11 @@ noncomputable section
 
 open Polynomial
 
-open Finset
-
 namespace Polynomial
 
 universe u v w z
 
-variable {R : Type u} {S : Type v} {T : Type w} {a b : R} {n : ℕ}
+variable {R : Type u} {S : Type v} {a b : R} {n : ℕ}
 
 section CommRing
 
@@ -51,15 +49,32 @@ theorem degree_pos_of_aeval_root [Algebra R S] {p : R[X]} (hp : p ≠ 0) {z : S}
 
 end
 
-theorem smul_modByMonic (c : R) (p : R[X]) : c • p %ₘ q = c • (p %ₘ q) := by
+private theorem smul_divByMonic_modByMonic (c : R) (p : R[X]) :
+    c • p /ₘ q = c • (p /ₘ q) ∧ c • p %ₘ q = c • (p %ₘ q) := by
   by_cases hq : q.Monic
   · rcases subsingleton_or_nontrivial R with hR | hR
-    · simp only [eq_iff_true_of_subsingleton]
-    · exact
-      (div_modByMonic_unique (c • (p /ₘ q)) (c • (p %ₘ q)) hq
-          ⟨by rw [mul_smul_comm, ← smul_add, modByMonic_add_div],
-            (degree_smul_le _ _).trans_lt (degree_modByMonic_lt _ hq)⟩).2
-  · simp_rw [modByMonic_eq_of_not_monic _ hq]
+    · simp [eq_iff_true_of_subsingleton]
+    · exact div_modByMonic_unique (c • (p /ₘ q)) (c • (p %ₘ q)) hq
+        ⟨by rw [mul_smul_comm, ← smul_add, modByMonic_add_div],
+         (degree_smul_le _ _).trans_lt (degree_modByMonic_lt _ hq)⟩
+  · simp [divByMonic_eq_of_not_monic _ hq, modByMonic_eq_of_not_monic _ hq]
+
+theorem smul_divByMonic (c : R) (p : R[X]) : c • p /ₘ q = c • (p /ₘ q) :=
+  (smul_divByMonic_modByMonic c p).1
+
+theorem smul_modByMonic (c : R) (p : R[X]) : c • p %ₘ q = c • (p %ₘ q) :=
+  (smul_divByMonic_modByMonic c p).2
+
+/-- `_ /ₘ q` as an `R`-linear map. -/
+@[simps]
+def divByMonicHom (q : R[X]) : R[X] →ₗ[R] R[X] where
+  toFun p := p /ₘ q
+  map_add' := add_divByMonic
+  map_smul' := smul_divByMonic
+
+theorem mem_ker_divByMonic [Nontrivial R] (hq : q.Monic) {p : R[X]} :
+    p ∈ LinearMap.ker (divByMonicHom q) ↔ degree p < degree q :=
+  LinearMap.mem_ker.trans (divByMonic_eq_zero_iff hq)
 
 /-- `_ %ₘ q` as an `R`-linear map. -/
 @[simps]
@@ -100,7 +115,6 @@ theorem trailingDegree_mul : (p * q).trailingDegree = p.trailingDegree + q.trail
 
 end NoZeroDivisors
 
-
 section CommRing
 
 variable [CommRing R]
@@ -124,20 +138,20 @@ section nonZeroDivisors
 open scoped nonZeroDivisors
 
 theorem Monic.mem_nonZeroDivisors {p : R[X]} (h : p.Monic) : p ∈ R[X]⁰ :=
-  mem_nonzeroDivisors_of_coeff_mem _ (h.coeff_natDegree ▸ one_mem R⁰)
+  mem_nonZeroDivisors_of_coeff_mem _ (h.coeff_natDegree ▸ one_mem R⁰)
 
 theorem mem_nonZeroDivisors_of_leadingCoeff {p : R[X]} (h : p.leadingCoeff ∈ R⁰) : p ∈ R[X]⁰ :=
-  mem_nonzeroDivisors_of_coeff_mem _ h
+  mem_nonZeroDivisors_of_coeff_mem _ h
 
 theorem mem_nonZeroDivisors_of_trailingCoeff {p : R[X]} (h : p.trailingCoeff ∈ R⁰) : p ∈ R[X]⁰ :=
-  mem_nonzeroDivisors_of_coeff_mem _ h
+  mem_nonZeroDivisors_of_coeff_mem _ h
 
 end nonZeroDivisors
 
 lemma _root_.Irreducible.aeval_ne_zero_of_natDegree_ne_one [IsDomain R] [Ring S] [Algebra R S]
     [FaithfulSMul R S] {p : R[X]} (hp : Irreducible p) (hdeg : p.natDegree ≠ 1) {x : S}
     (hx : x ∈ (algebraMap R S).range) : p.aeval x ≠ 0 := by
-  obtain ⟨_, rfl⟩ := hx
+  obtain ⟨-, rfl⟩ := hx
   rw [aeval_algebraMap_apply_eq_algebraMap_eval]
   exact fun heq ↦ hp.not_isRoot_of_natDegree_ne_one hdeg <|
     FaithfulSMul.algebraMap_injective _ _ <| map_zero (algebraMap R S) ▸ heq
@@ -223,7 +237,7 @@ theorem prime_X_sub_C (r : R) : Prime (X - C r) :=
     exact id⟩
 
 theorem prime_X : Prime (X : R[X]) := by
-  convert! prime_X_sub_C (0 : R)
+  convert prime_X_sub_C (0 : R)
   simp
 
 theorem Monic.prime_of_degree_eq_one (hp1 : degree p = 1) (hm : Monic p) : Prime p :=
@@ -273,7 +287,7 @@ lemma aeval_ne_zero_of_isCoprime {R} [CommSemiring R] [Nontrivial S] [Semiring S
   by_contra! ⟨hp, hq⟩
   rcases h with ⟨_, _, h⟩
   apply_fun aeval s at h
-  simp only [map_add, map_mul, map_one, hp, hq, mul_zero, add_zero, zero_ne_one] at h
+  simp [hp, hq] at h
 
 theorem isCoprime_X_sub_C_of_isUnit_sub {R} [CommRing R] {a b : R} (h : IsUnit (a - b)) :
     IsCoprime (X - C a) (X - C b) :=
@@ -293,9 +307,15 @@ theorem rootMultiplicity_mul {p q : R[X]} {x : R} (hpq : p * q ≠ 0) :
   classical
   have hp : p ≠ 0 := left_ne_zero_of_mul hpq
   have hq : q ≠ 0 := right_ne_zero_of_mul hpq
-  rw [rootMultiplicity_eq_multiplicity (p * q), if_neg hpq, rootMultiplicity_eq_multiplicity p,
-    if_neg hp, rootMultiplicity_eq_multiplicity q, if_neg hq,
-    multiplicity_mul (prime_X_sub_C x) (finiteMultiplicity_X_sub_C _ hpq)]
+  rw [rootMultiplicity_eq_multiplicity (p * q), ite_eq_right hpq,
+    rootMultiplicity_eq_multiplicity p, ite_eq_right hp, rootMultiplicity_eq_multiplicity q,
+    ite_eq_right hq, multiplicity_mul (prime_X_sub_C x) (finiteMultiplicity_X_sub_C _ hpq)]
+
+theorem rootMultiplicity_C_mul {p : R[X]} {x c : R} (hc : c ≠ 0) :
+    rootMultiplicity x (C c * p) = rootMultiplicity x p := by
+  rcases eq_or_ne p 0 with rfl | hp
+  · simp
+  rw [rootMultiplicity_mul (mul_ne_zero (C_ne_zero.2 hc) hp), rootMultiplicity_C, zero_add]
 
 open Multiset in
 theorem exists_multiset_roots [DecidableEq R] :

@@ -14,10 +14,9 @@ In this file we define and then prove facts about periodic and antiperiodic func
 
 ## Main definitions
 
-* `Function.Periodic`: A function `f` is *periodic* if `∀ x, f (x + c) = f x`.
+* `Function.Periodic`: A function `f` is _periodic_ if `∀ x, f (x + c) = f x`.
   `f` is referred to as periodic with period `c` or `c`-periodic.
-
-* `Function.Antiperiodic`: A function `f` is *antiperiodic* if `∀ x, f (x + c) = -f x`.
+* `Function.Antiperiodic`: A function `f` is _antiperiodic_ if `∀ x, f (x + c) = -f x`.
   `f` is referred to as antiperiodic with antiperiod `c` or `c`-antiperiodic.
 
 Note that any `c`-antiperiodic function will necessarily also be `2 • c`-periodic.
@@ -33,12 +32,9 @@ assert_not_exists Field
 
 variable {α β γ : Type*} {f g : α → β} {c c₁ c₂ x : α}
 
-open Set
-
 namespace Function
 
 /-! ### Periodicity -/
-
 
 /-- A function `f` is said to be `Periodic` with period `c` if for all `x`, `f (x + c) = f x`. -/
 @[simp, wikidata Q184743]
@@ -53,7 +49,7 @@ protected theorem Periodic.comp [Add α] (h : Periodic f c) (g : β → γ) : Pe
 
 theorem Periodic.comp_addHom [Add α] [Add γ] (h : Periodic f c) (g : AddHom γ α) (g_inv : α → γ)
     (hg : RightInverse g_inv g) : Periodic (f ∘ g) (g_inv c) := fun x => by
-  simp only [hg c, h (g x), map_add, comp_apply]
+  simp [hg c, h (g x)]
 
 @[to_additive]
 protected theorem Periodic.mul [Add α] [Mul β] (hf : Periodic f c) (hg : Periodic g c) :
@@ -119,7 +115,7 @@ theorem Periodic.add_const [AddCommSemigroup α] (h : Periodic f c) (a : α) :
 
 theorem Periodic.const_sub [AddCommGroup α] (h : Periodic f c) (a : α) :
     Periodic (fun x => f (a - x)) c := fun x => by
-  simp only [← sub_sub, h.sub_eq]
+  simp [← sub_sub, h.sub_eq]
 
 theorem Periodic.sub_const [SubtractionCommMonoid α] (h : Periodic f c) (a : α) :
     Periodic (fun x => f (x - a)) c := by
@@ -201,18 +197,18 @@ iff `a` is a periodic point for `f`. -/
 theorem periodic_iterate_iff {f : α → α} {n : ℕ} {a : α} :
     Periodic (f^[·] a) n ↔ IsPeriodicPt f n a := by
   refine ⟨fun h ↦ h.eq, fun h k ↦ ?_⟩
-  simp only [Function.iterate_add_apply, h.eq]
+  simp [Function.iterate_add_apply, h.eq]
 
 alias ⟨Periodic.isPeriodicPt, IsPeriodicPt.periodic_iterate⟩ := periodic_iterate_iff
 
 theorem Periodic.map_vadd_zmultiples [AddCommGroup α] (hf : Periodic f c)
     (a : AddSubgroup.zmultiples c) (x : α) : f (a +ᵥ x) = f x := by
-  rcases a with ⟨_, m, rfl⟩
+  rcases a with ⟨-, m, rfl⟩
   simp [AddSubgroup.vadd_def, add_comm _ x, hf.zsmul m x]
 
 theorem Periodic.map_vadd_multiples [AddCommMonoid α] (hf : Periodic f c)
     (a : AddSubmonoid.multiples c) (x : α) : f (a +ᵥ x) = f x := by
-  rcases a with ⟨_, m, rfl⟩
+  rcases a with ⟨-, m, rfl⟩
   simp [AddSubmonoid.vadd_def, add_comm _ x, hf.nsmul m x]
 
 /-- Lift a periodic function to a function from the quotient group. -/
@@ -220,7 +216,7 @@ def Periodic.lift [AddGroup α] (h : Periodic f c) (x : α ⧸ AddSubgroup.zmult
   Quotient.liftOn' x f fun a b h' => by
     rw [QuotientAddGroup.leftRel_apply] at h'
     obtain ⟨k, hk⟩ := h'
-    exact (h.zsmul k _).symm.trans (congr_arg f (add_eq_of_eq_neg_add hk))
+    exact (h.zsmul k _).symm.trans congr(f $(add_eq_of_eq_neg_add hk))
 
 @[simp]
 theorem Periodic.lift_coe [AddGroup α] (h : Periodic f c) (a : α) :
@@ -295,7 +291,7 @@ theorem Antiperiodic.int_odd_mul_antiperiodic [NonAssocRing α] [InvolutiveNeg �
   rw [← add_assoc, h, h.int_even_mul_periodic]
 
 theorem Antiperiodic.sub_eq [AddGroup α] [InvolutiveNeg β] (h : Antiperiodic f c) (x : α) :
-    f (x - c) = -f x := by simp only [← neg_eq_iff_eq_neg, ← h (x - c), sub_add_cancel]
+    f (x - c) = -f x := by simp [← neg_eq_iff_eq_neg, ← h (x - c)]
 
 theorem Antiperiodic.sub_eq' [SubtractionCommMonoid α] [Neg β] (h : Antiperiodic f c) :
     f (c - x) = -f (-x) := by simpa only [sub_eq_neg_add] using h (-x)
@@ -370,7 +366,7 @@ theorem Antiperiodic.add_const [AddCommSemigroup α] [Neg β] (h : Antiperiodic 
 
 theorem Antiperiodic.const_sub [AddCommGroup α] [InvolutiveNeg β] (h : Antiperiodic f c) (a : α) :
     Antiperiodic (fun x => f (a - x)) c := fun x => by
-  simp only [← sub_sub, h.sub_eq]
+  simp [← sub_sub, h.sub_eq]
 
 theorem Antiperiodic.sub_const [SubtractionCommMonoid α] [Neg β] (h : Antiperiodic f c) (a : α) :
     Antiperiodic (fun x => f (x - a)) c := by
@@ -414,5 +410,12 @@ theorem Antiperiodic.mul [Add α] [Mul β] [HasDistribNeg β] (hf : Antiperiodic
 
 theorem Antiperiodic.div [Add α] [DivisionMonoid β] [HasDistribNeg β] (hf : Antiperiodic f c)
     (hg : Antiperiodic g c) : Periodic (f / g) c := by simp_all [neg_div_neg_eq]
+
+/-- For an antiperiodic function `f` with antiperiod `c`, summing `f` over a `Finset` shifted by
+`c` (via `addRightEmbedding c`) negates the sum over the original `Finset`. -/
+theorem Antiperiodic.sum_map_addRightEmbedding [Add α] [IsRightCancelAdd α]
+    [SubtractionCommMonoid β] (hf : Antiperiodic f c) (s : Finset α) :
+    ∑ k ∈ s.map (addRightEmbedding c), f k = -∑ k ∈ s, f k := by
+  simp [hf _]
 
 end Function

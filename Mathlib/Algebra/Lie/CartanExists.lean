@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Lie.Rank
 # Existence of Cartan subalgebras
 
 In this file we prove existence of Cartan subalgebras in finite-dimensional Lie algebras,
-following [barnes1967].
+following {cite "barnes1967"}[Barnes 1967].
 
 ## Main results
 
@@ -24,8 +24,7 @@ following [barnes1967].
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
-
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section
@@ -60,7 +59,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-We follow the proof strategy of Lemma 2 in [barnes1967].
+We follow the proof strategy of Lemma 2 in {cite "barnes1967"}[Barnes 1967].
 -/
 
 variable (R M)
@@ -82,8 +81,8 @@ This polynomial is captured in `lieCharpoly R M x y`. -/
 private noncomputable
 def lieCharpoly : Polynomial R[X] :=
   letI bL := chooseBasis R L
-  (polyCharpoly (LieHom.toLinearMap φ) bL).map <| RingHomClass.toRingHom <|
-    MvPolynomial.aeval fun i ↦ C (bL.repr y i) * X + C (bL.repr x i)
+  (polyCharpoly (LieHom.toLinearMap φ) bL).map
+    (MvPolynomial.aeval fun i ↦ C (bL.repr y i) * X + C (bL.repr x i)).toRingHom
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
@@ -104,15 +103,15 @@ lemma lieCharpoly_map_eval (r : R) :
   set b := chooseBasis R L
   have aux : (fun i ↦ (b.repr y) i * r + (b.repr x) i) = b.repr (r • y + x) := by
     ext i; simp [mul_comm r]
-  simp_rw [← coe_aeval_eq_evalRingHom, ← AlgHom.comp_toRingHom, MvPolynomial.comp_aeval,
+  simp_rw [← toRingHom_aeval_eq_evalRingHom, ← AlgHom.toRingHom_comp, MvPolynomial.comp_aeval,
     map_add, map_mul, aeval_C, Algebra.algebraMap_self, RingHom.id_apply, aeval_X, aux,
-    MvPolynomial.coe_aeval_eq_eval, polyCharpoly_map_eq_charpoly, LieHom.coe_toLinearMap, map_add]
+    MvPolynomial.toRingHom_aeval_eq_eval, polyCharpoly_map_eq_charpoly, LieHom.coe_toLinearMap,
+    map_add]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 lemma lieCharpoly_coeff_natDegree [Nontrivial R] (i j : ℕ) (hij : i + j = finrank R M) :
     ((lieCharpoly R M x y).coeff i).natDegree ≤ j := by
-  classical
   rw [← mul_one j, lieCharpoly, coeff_map]
   apply MvPolynomial.aeval_natDegree_le
   · apply (polyCharpoly_coeff_isHomogeneous φ (chooseBasis R L) _ _ hij).totalDegree_le
@@ -129,18 +128,17 @@ variable {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [Module.Finite K L
 
 open Module LieSubalgebra LieSubmodule Polynomial Cardinal LieModule engel_isBot_of_isMin
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Let `L` be a Lie algebra of dimension `n` over a field `K` with at least `n` elements.
 Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ engel K x`.
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-Lemma 2 in [barnes1967]. -/
+Lemma 2 in {cite "barnes1967"}[Barnes 1967]. -/
 lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     (E : {engel K x | x ∈ U}) (hUle : U ≤ E) (hmin : IsMin E) :
     IsBot E := by
-  rcases E with ⟨_, x, hxU, rfl⟩
-  rintro ⟨_, y, hyU, rfl⟩
+  rcases E with ⟨-, x, hxU, rfl⟩
+  rintro ⟨-, y, hyU, rfl⟩
   -- It will be useful to repackage the Engel subalgebras
   set Ex : {engel K x | x ∈ U} := ⟨engel K x, x, hxU, rfl⟩
   set Ey : {engel K y | y ∈ U} := ⟨engel K y, y, hyU, rfl⟩
@@ -221,13 +219,13 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
       refine ⟨⟨x, self_mem_engel K x⟩, ?_, ?_⟩
       · exact Subtype.coe_ne_coe.mp hx₀
       · dsimp only [z] at hz₀
-        simp only [hz₀, map_zero, LinearMap.zero_apply]
+        simp [hz₀]
     -- If `z ≠ 0`, then `⁅α • u + x, z⁆` vanishes per axiom of Lie algebras
-    refine ⟨⟨z, hUle z.2⟩, ?_, ?_⟩
+    refine ⟨⟨z, hUle z.property⟩, ?_, ?_⟩
     · simpa only [coe_bracket_of_module, ne_eq, Submodule.mk_eq_zero, Subtype.ext_iff] using! hz₀
     · change ⁅z, _⁆ = (0 : E)
       ext
-      exact lie_self z.1
+      exact lie_self z.val
   -- We are left with the case `i ≠ 0`, and want to show `coeff χ i = 0`.
   -- We will do this once again by showing that `coeff χ i` vanishes
   -- on a sufficiently large subset `s` of `K`.
@@ -301,16 +299,16 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
   intro α hα
   -- Once again, we are left with showing that `⁅y, _⁆` acts nilpotently on `E`.
   rw [← coe_evalRingHom, ← coeff_map, lieCharpoly_map_eval,
-    (LinearMap.charpoly_eq_X_pow_iff _).mpr, coeff_X_pow, if_neg hi.ne]
+    (LinearMap.charpoly_eq_X_pow_iff _).mpr, coeff_X_pow, ite_eq_right hi.ne]
   -- To do so, it suffices to show that the Engel subalgebra of `v = a • u + x` is contained in `E`.
   let v := α • u + x'
   suffices engel K (v : L) ≤ engel K x by
     -- Indeed, in that case the minimality assumption on `E` implies
     -- that `E` is contained in the Engel subalgebra of `v`.
-    replace this : engel K x ≤ engel K (v : L) := (hmin ⟨_, v, v.2, rfl⟩ this).ge
+    replace this : engel K x ≤ engel K (v : L) := (hmin ⟨_, v, v.property, rfl⟩ this).ge
     intro z
     -- And so we are done, by the definition of Engel subalgebra.
-    simpa only [mem_engel_iff, Subtype.ext_iff, coe_toEnd_pow _ _ _ E] using! this z.2
+    simpa only [mem_engel_iff, Subtype.ext_iff, coe_toEnd_pow _ _ _ E] using! this z.property
   -- Now we are in good shape.
   -- Fix an element `z` in the Engel subalgebra of `y`.
   intro z hz
@@ -329,15 +327,15 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     rw [← hn]
     clear hn
     induction n with
-    | zero => simp only [z', pow_zero, Module.End.one_apply]
-    | succ n ih => rw [pow_succ', pow_succ', Module.End.mul_apply, ih]; rfl
+    | zero => simp [z']
+    | succ n ih => rw [pow_succ', pow_succ', mul_apply_eq_comp, ih]; rfl
   classical
   -- Now let `n` be the smallest power such that `⁅v, _⁆ ^ n` kills `z'`.
   set n := Nat.find hz' with _hn
   have hn : (toEnd K U Q v ^ n) z' = 0 := Nat.find_spec hz'
   -- If `n = 0`, then we are done.
   obtain hn₀ | ⟨k, hk⟩ : n = 0 ∨ ∃ k, n = k + 1 := by cases n <;> simp
-  · simpa only [hn₀, pow_zero, Module.End.one_apply] using hn
+  · simpa [hn₀] using hn
   -- If `n = k + 1`, then we can write `⁅v, _⁆ ^ n = ⁅v, _⁆ ∘ ⁅v, _⁆ ^ k`.
   -- Recall that `constantCoeff ψ` is non-zero on `α`, and `v = α • u + x`.
   specialize hsψ α hα
@@ -351,7 +349,7 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
   refine ⟨?_, ?_⟩
   · -- And `⁅v, _⁆ ^ k` applied to `z'` is non-zero by definition of `n`.
     apply Nat.find_min hz'; lia
-  · rw [← hn, hk, pow_succ', Module.End.mul_apply]
+  · rw [← hn, hk, pow_succ', mul_apply_eq_comp]
 
 variable (K L)
 
@@ -365,7 +363,7 @@ lemma exists_isCartanSubalgebra_engel_of_finrank_le_card (h : finrank K L ≤ #K
   set Ex : {engel K z | z ∈ engel K x} := ⟨engel K x, x, self_mem_engel _ _, rfl⟩
   suffices IsBot Ex from @this ⟨engel K y, y, hy, rfl⟩
   apply engel_isBot_of_isMin h (engel K x) Ex le_rfl
-  rintro ⟨_, y, hy, rfl⟩ hyx
+  rintro ⟨-, y, hy, rfl⟩ hyx
   suffices finrank K (engel K x) ≤ finrank K (engel K y) by
     suffices engel K y = engel K x from this.ge
     apply LieSubalgebra.toSubmodule_injective

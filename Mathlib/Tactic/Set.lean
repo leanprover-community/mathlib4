@@ -5,8 +5,8 @@ Authors: Ian Benway
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.Elab.Tactic.ElabTerm
+public import Mathlib.Init
 
 /-!
 # The `set` tactic
@@ -34,7 +34,7 @@ the local context and replaces `t` with `a` everywhere it can.
 
 `set! a := t with h` does not do any replacing.
 
-```lean
+```code lean
 example (x : Nat) (h : x + x - x = 3) : x + x - x = 3 := by
   set y := x with ← h2
   sorry

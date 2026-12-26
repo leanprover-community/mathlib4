@@ -9,20 +9,16 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
 public import Mathlib.FieldTheory.IsSepClosed
 
 /-!
-
 # Elliptic curves with same j-invariants are isomorphic
 
 ## Main results
 
-- `WeierstrassCurve.exists_variableChange_of_j_eq`: if `E` and `E'` are elliptic curves with the
+* `WeierstrassCurve.exists_variableChange_of_j_eq`: if `E` and `E'` are elliptic curves with the
   same `j`-invariants defined over a separably closed field, then there exists a change of variables
   over that field which change `E` into `E'`.
-
 -/
 
 public section
-
-open Polynomial
 
 variable {F : Type*} [Field F] [IsSepClosed F]
 
@@ -60,7 +56,7 @@ private lemma exists_variableChange_of_char_two_of_j_eq_zero
   rw [E.coe_Δ', Δ_of_isCharTwoJEqZeroNF_of_char_two, pow_ne_zero_iff (Nat.succ_ne_zero _)] at ha₃
   have ha₃' := E'.Δ'.ne_zero
   rw [E'.coe_Δ', Δ_of_isCharTwoJEqZeroNF_of_char_two, pow_ne_zero_iff (Nat.succ_ne_zero _)] at ha₃'
-  haveI : NeZero (3 : F) := NeZero.mk <| by
+  have : NeZero (3 : F) := NeZero.mk <| by
     rw [show (3 : F) = 1 by linear_combination CharP.cast_eq_zero F 2]
     exact one_ne_zero
   obtain ⟨u, hu⟩ := IsSepClosed.exists_pow_nat_eq (E.a₃ / E'.a₃) 3
@@ -89,8 +85,8 @@ private lemma exists_variableChange_of_char_two_of_j_eq_zero
 
 private lemma exists_variableChange_of_char_two (heq : E.j = E'.j) :
     ∃ C : VariableChange F, C • E = E' := by
-  obtain ⟨C, _ | _⟩ := E.exists_variableChange_isCharTwoNF
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharTwoNF
+  obtain ⟨C, - | -⟩ := E.exists_variableChange_isCharTwoNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharTwoNF
     · simp_rw [← variableChange_j E C, ← variableChange_j E' C',
         j_of_isCharTwoJNeZeroNF_of_char_two, one_div, inv_inj] at heq
       obtain ⟨C'', hC⟩ := exists_variableChange_of_char_two_of_j_ne_zero _ _ heq
@@ -100,7 +96,7 @@ private lemma exists_variableChange_of_char_two (heq : E.j = E'.j) :
       rw [variableChange_j, heq, ← variableChange_j E' C',
         j_of_isCharTwoJEqZeroNF_of_char_two] at h
       exact False.elim (h rfl)
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharTwoNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharTwoNF
     · have h := (C' • E').j_ne_zero_of_isCharTwoJNeZeroNF_of_char_two
       rw [variableChange_j, ← heq, ← variableChange_j E C,
         j_of_isCharTwoJEqZeroNF_of_char_two] at h
@@ -126,7 +122,7 @@ private lemma exists_variableChange_of_char_three_of_j_ne_zero
   rw [E'.coe_Δ', Δ_of_isCharThreeJNeZeroNF_of_char_three, mul_ne_zero_iff, neg_ne_zero,
     pow_ne_zero_iff three_ne_zero] at h
   obtain ⟨ha₂', ha₆'⟩ := h
-  haveI : NeZero (2 : F) := NeZero.mk <| by
+  have : NeZero (2 : F) := NeZero.mk <| by
     rw [show (2 : F) = -1 by linear_combination CharP.cast_eq_zero F 3, neg_ne_zero]
     exact one_ne_zero
   obtain ⟨u, hu⟩ := IsSepClosed.exists_pow_nat_eq (E.a₂ / E'.a₂) 2
@@ -158,7 +154,7 @@ private lemma exists_variableChange_of_char_three_of_j_eq_zero
   rw [E.coe_Δ', Δ_of_isShortNF_of_char_three, neg_ne_zero, pow_ne_zero_iff three_ne_zero] at ha₄
   have ha₄' := E'.Δ'.ne_zero
   rw [E'.coe_Δ', Δ_of_isShortNF_of_char_three, neg_ne_zero, pow_ne_zero_iff three_ne_zero] at ha₄'
-  haveI : NeZero (4 : F) := NeZero.mk <| by
+  have : NeZero (4 : F) := NeZero.mk <| by
     rw [show (4 : F) = 1 by linear_combination CharP.cast_eq_zero F 3]
     exact one_ne_zero
   obtain ⟨u, hu⟩ := IsSepClosed.exists_pow_nat_eq (E.a₄ / E'.a₄) 4
@@ -187,8 +183,8 @@ private lemma exists_variableChange_of_char_three_of_j_eq_zero
 
 private lemma exists_variableChange_of_char_three (heq : E.j = E'.j) :
     ∃ C : VariableChange F, C • E = E' := by
-  obtain ⟨C, _ | _⟩ := E.exists_variableChange_isCharThreeNF
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharThreeNF
+  obtain ⟨C, - | -⟩ := E.exists_variableChange_isCharThreeNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharThreeNF
     · rw [← variableChange_j E C, ← variableChange_j E' C'] at heq
       obtain ⟨C'', hC⟩ := exists_variableChange_of_char_three_of_j_ne_zero _ _ heq
       use C'⁻¹ * C'' * C
@@ -196,7 +192,7 @@ private lemma exists_variableChange_of_char_three (heq : E.j = E'.j) :
     · have h := (C • E).j_ne_zero_of_isCharThreeJNeZeroNF_of_char_three
       rw [variableChange_j, heq, ← variableChange_j E' C', j_of_isShortNF_of_char_three] at h
       exact False.elim (h rfl)
-  · obtain ⟨C', _ | _⟩ := E'.exists_variableChange_isCharThreeNF
+  · obtain ⟨C', - | -⟩ := E'.exists_variableChange_isCharThreeNF
     · have h := (C' • E').j_ne_zero_of_isCharThreeJNeZeroNF_of_char_three
       rw [variableChange_j, ← heq, ← variableChange_j E C, j_of_isShortNF_of_char_three] at h
       exact False.elim (h rfl)
@@ -213,17 +209,17 @@ private lemma exists_variableChange_of_char_ne_two_or_three
     ∃ C : VariableChange F, C • E = E' := by
   replace hchar2 : (2 : F) ≠ 0 := CharP.cast_ne_zero_of_ne_of_prime F Nat.prime_two hchar2
   replace hchar3 : (3 : F) ≠ 0 := CharP.cast_ne_zero_of_ne_of_prime F Nat.prime_three hchar3
-  haveI := NeZero.mk hchar2
-  haveI : NeZero (4 : F) := NeZero.mk <| by
+  have := NeZero.mk hchar2
+  have : NeZero (4 : F) := NeZero.mk <| by
     have := pow_ne_zero 2 hchar2
     norm_num1 at this
     exact this
-  haveI : NeZero (6 : F) := NeZero.mk <| by
+  have : NeZero (6 : F) := NeZero.mk <| by
     have := mul_ne_zero hchar2 hchar3
     norm_num1 at this
     exact this
-  letI : Invertible (2 : F) := invertibleOfNonzero hchar2
-  letI : Invertible (3 : F) := invertibleOfNonzero hchar3
+  let : Invertible (2 : F) := invertibleOfNonzero hchar2
+  let : Invertible (3 : F) := invertibleOfNonzero hchar3
   wlog _ : E.IsShortNF generalizing E
   · obtain ⟨C, hE⟩ := E.exists_variableChange_isShortNF
     rw [← variableChange_j E C] at heq
@@ -237,7 +233,7 @@ private lemma exists_variableChange_of_char_ne_two_or_three
   simp_rw [j, Units.val_inv_eq_inv_val, inv_mul_eq_div,
     div_eq_div_iff E.Δ'.ne_zero E'.Δ'.ne_zero, coe_Δ', Δ_of_isShortNF, c₄_of_isShortNF] at heq
   replace heq : E.a₄ ^ 3 * E'.a₆ ^ 2 = E'.a₄ ^ 3 * E.a₆ ^ 2 := by
-    letI : Invertible (47775744 : F) := invertibleOfNonzero <| by
+    let : Invertible (47775744 : F) := invertibleOfNonzero <| by
       have := mul_ne_zero (pow_ne_zero 16 hchar2) (pow_ne_zero 6 hchar3)
       norm_num1 at this
       exact this

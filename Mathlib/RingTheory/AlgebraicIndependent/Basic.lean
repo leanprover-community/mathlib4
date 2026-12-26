@@ -23,12 +23,11 @@ This file contains basic results on algebraic independence of a family of elemen
 * [Stacks: Transcendence](https://stacks.math.columbia.edu/tag/030D)
 
 ## Tags
-transcendence basis, transcendence degree, transcendence
 
+transcendence basis, transcendence degree, transcendence
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -43,11 +42,11 @@ variable (R A) in
 /-- The transcendence degree of a commutative algebra `A` over a commutative ring `R` is
 defined to be the maximal cardinality of an `R`-algebraically independent set in `A`. -/
 @[stacks 030G] def Algebra.trdeg : Cardinal.{v} :=
-  ⨆ ι : { s : Set A // AlgebraicIndepOn R _root_.id s }, Cardinal.mk ι.1
+  ⨆ ι : { s : Set A // AlgebraicIndepOn R _root_.id s }, Cardinal.mk ι.val
 
 theorem algebraicIndependent_iff_ker_eq_bot :
     AlgebraicIndependent R x ↔
-      RingHom.ker (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom = ⊥ :=
+      (MvPolynomial.aeval x : MvPolynomial ι R →ₐ[R] A).ker = ⊥ :=
   RingHom.injective_iff_ker_eq_bot _
 
 @[simp]
@@ -109,7 +108,7 @@ theorem aeval_of_algebraicIndependent
     AlgebraicIndependent R fun i ↦ aeval x (f i) := by
   rw [algebraicIndependent_iff] at hx hf ⊢
   intro p hp
-  exact hf _ (hx _ (by rwa [← aeval_comp_bind₁, AlgHom.comp_apply] at hp))
+  exact hf _ (hx _ (by rwa [← comp_aeval_apply] at hp))
 
 omit hx in
 /-- If `{f_i(x) | i : ι}` is algebraically independent over `R`, then
@@ -121,17 +120,17 @@ theorem of_aeval {f : ι → MvPolynomial ι R}
     AlgebraicIndependent R f := by
   rw [algebraicIndependent_iff] at H ⊢
   intro p hp
-  exact H p (by rw [← aeval_comp_bind₁, AlgHom.comp_apply, bind₁, hp, map_zero])
+  exact H p (by rw [← comp_aeval_apply, hp, map_zero])
 
 end AlgebraicIndependent
 
 theorem isEmpty_algebraicIndependent (h : ¬ Injective (algebraMap R A)) :
     IsEmpty { s : Set A // AlgebraicIndepOn R id s } where
-  false s := h s.2.algebraMap_injective
+  false s := h s.property.algebraMap_injective
 
 theorem trdeg_eq_zero_of_not_injective (h : ¬ Injective (algebraMap R A)) : trdeg R A = 0 := by
   have := isEmpty_algebraicIndependent h
-  rw [trdeg, ciSup_of_empty, bot_eq_zero]
+  rw [trdeg, iSup_of_empty, bot_eq_zero]
 
 theorem MvPolynomial.algebraicIndependent_X (σ R : Type*) [CommRing R] :
     AlgebraicIndependent R (X (R := R) (σ := σ)) := by
@@ -177,7 +176,7 @@ theorem AlgebraicIndependent.restrictScalars {K : Type*} [CommRing K] [Algebra R
     [IsScalarTower R K A] (hinj : Function.Injective (algebraMap R K))
     (ai : AlgebraicIndependent K x) : AlgebraicIndependent R x := by
   have : (aeval x : MvPolynomial ι K →ₐ[K] A).toRingHom.comp (MvPolynomial.map (algebraMap R K)) =
-      (aeval x : MvPolynomial ι R →ₐ[R] A).toRingHom := by
+      (aeval x : MvPolynomial ι R →ₐ[R] A) := by
     ext <;> simp [algebraMap_eq_smul_one]
   change Injective (aeval x).toRingHom
   rw [← this, RingHom.coe_comp]
@@ -189,8 +188,7 @@ variable {S B FRS FAB : Type*} [CommRing S] [CommRing B] [Algebra S B]
 
 section
 
-variable [FunLike FRS R S] [RingHomClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R →+* S) (g : A →+* B)
 
 theorem AlgebraicIndependent.of_ringHom_of_comp_eq (H : AlgebraicIndependent S (g ∘ x))
     (hf : Function.Injective f)
@@ -199,9 +197,9 @@ theorem AlgebraicIndependent.of_ringHom_of_comp_eq (H : AlgebraicIndependent S (
   rw [algebraicIndependent_iff] at H ⊢
   intro p hp
   have := H (p.map f) <| by
-    have : (g : A →+* B) _ = _ := congr(g $hp)
+    have := congr(g $hp)
     rwa [map_zero, map_aeval, ← h, ← eval₂Hom_map_hom, ← aeval_eq_eval₂Hom] at this
-  exact map_injective (f : R →+* S) hf (by rwa [map_zero])
+  exact map_injective f hf (by rwa [map_zero])
 
 theorem AlgebraicIndependent.ringHom_of_comp_eq (H : AlgebraicIndependent R x)
     (hf : Function.Surjective f) (hg : Function.Injective g)
@@ -209,23 +207,22 @@ theorem AlgebraicIndependent.ringHom_of_comp_eq (H : AlgebraicIndependent R x)
     AlgebraicIndependent S (g ∘ x) := by
   rw [algebraicIndependent_iff] at H ⊢
   intro p hp
-  obtain ⟨q, rfl⟩ := map_surjective (f : R →+* S) hf p
-  rw [H q (hg (by rwa [map_zero, ← RingHom.coe_coe g, map_aeval, ← h, ← eval₂Hom_map_hom,
-    ← aeval_eq_eval₂Hom])), map_zero]
+  obtain ⟨q, rfl⟩ := map_surjective f hf p
+  rw [H q (hg (by rwa [map_zero, map_aeval, ← h, ← eval₂Hom_map_hom, ← aeval_eq_eval₂Hom])),
+    map_zero]
 
 end
 
 section
 
-variable [EquivLike FRS R S] [RingEquivClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R ≃+* S) (g : A →+* B)
 
 theorem algebraicIndependent_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) :
     AlgebraicIndependent S (g ∘ x) ↔ AlgebraicIndependent R x :=
-  ⟨fun H ↦ H.of_ringHom_of_comp_eq f g (EquivLike.injective f) h,
-    fun H ↦ H.ringHom_of_comp_eq f g (EquivLike.surjective f) hg h⟩
+  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g f.injective h,
+    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g f.surjective hg h⟩
 
 end
 
@@ -236,16 +233,16 @@ theorem algebraicIndependent_finset_map_embedding_subtype (s : Set A)
     (li : AlgebraicIndependent R ((↑) : s → A)) (t : Finset s) :
     AlgebraicIndependent R ((↑) : Finset.map (Embedding.subtype (· ∈ s)) t → A) := by
   let f : t.map (Embedding.subtype (· ∈ s)) → s := fun x =>
-    ⟨x.1, by
+    ⟨x.val, by
       obtain ⟨x, h⟩ := x
       rw [Finset.mem_map] at h
-      obtain ⟨a, _, rfl⟩ := h
+      obtain ⟨a, -, rfl⟩ := h
       simp only [Subtype.coe_prop, Embedding.coe_subtype]⟩
   convert! AlgebraicIndependent.comp li f _
   rintro ⟨x, hx⟩ ⟨y, hy⟩
   rw [Finset.mem_map] at hx hy
-  obtain ⟨a, _, rfl⟩ := hx
-  obtain ⟨b, _, rfl⟩ := hy
+  obtain ⟨a, -, rfl⟩ := hx
+  obtain ⟨b, -, rfl⟩ := hy
   simp only [f, imp_self, Subtype.mk_eq_mk]
 
 /-- If every finite set of algebraically independent element has cardinality at most `n`,
@@ -263,7 +260,7 @@ theorem algebraicIndependent_bounded_of_finset_algebraicIndependent_bounded {n :
 section Subtype
 
 theorem AlgebraicIndependent.restrict_of_comp_subtype {s : Set ι}
-    (hs : AlgebraicIndependent R (x ∘ (↑) : s → A)) : AlgebraicIndependent R (s.restrict x) :=
+    (hs : AlgebraicIndependent R (x ∘ (↑) : s → A)) : AlgebraicIndependent R (s.domRestrict x) :=
   hs
 
 variable (R A)
@@ -311,11 +308,11 @@ lemma IsTranscendenceBasis.of_comp_algebraMap [Algebra A A'] [IsScalarTower R A 
 for the composition with an algebraic extension. -/
 theorem AlgEquiv.isTranscendenceBasis (e : A ≃ₐ[R] A') (hx : IsTranscendenceBasis R x) :
     IsTranscendenceBasis R (e ∘ x) :=
-  .of_comp e.symm.toAlgHom e.symm.injective (by convert! hx; ext; simp)
+  .of_comp e.symm.toAlgHom e.symm.injective (by convert hx; ext; simp)
 
 theorem AlgEquiv.isTranscendenceBasis_iff (e : A ≃ₐ[R] A') :
     IsTranscendenceBasis R (e ∘ x) ↔ IsTranscendenceBasis R x :=
-  ⟨fun hx ↦ by convert! e.symm.isTranscendenceBasis hx; ext; simp, e.isTranscendenceBasis⟩
+  ⟨fun hx ↦ by convert e.symm.isTranscendenceBasis hx; ext; simp, e.isTranscendenceBasis⟩
 
 section trdeg
 
@@ -334,7 +331,7 @@ theorem lift_trdeg_le_of_injective (f : A →ₐ[R] A') (hf : Injective f) :
     lift.{v'} (trdeg R A) ≤ lift.{v} (trdeg R A') := by
   nontriviality R
   rw [trdeg, lift_iSup bddAbove_of_small]
-  exact ciSup_le' fun i ↦ (i.2.map' hf).lift_cardinalMk_le_trdeg
+  exact ciSup_le' fun i ↦ (i.property.map' hf).lift_cardinalMk_le_trdeg
 
 theorem trdeg_le_of_injective {A' : Type v} [CommRing A'] [Algebra R A'] (f : A →ₐ[R] A')
     (hf : Injective f) : trdeg R A ≤ trdeg R A' := by
@@ -344,9 +341,9 @@ theorem lift_trdeg_le_of_surjective (f : A →ₐ[R] A') (hf : Surjective f) :
     lift.{v} (trdeg R A') ≤ lift.{v'} (trdeg R A) := by
   nontriviality R
   rw [trdeg, lift_iSup bddAbove_of_small]
-  refine ciSup_le' fun i ↦ (lift_cardinalMk_le_trdeg (x := fun a : i.1 ↦ (⇑f).invFun a) <|
+  refine ciSup_le' fun i ↦ (lift_cardinalMk_le_trdeg (x := fun a : i.val ↦ (⇑f).invFun a) <|
     of_comp f ?_)
-  convert! i.2; simp [invFun_eq (hf _)]
+  convert! i.property; simp [invFun_eq (hf _)]
 
 theorem trdeg_le_of_surjective {A' : Type v} [CommRing A'] [Algebra R A'] (f : A →ₐ[R] A')
     (hf : Surjective f) : trdeg R A' ≤ trdeg R A := by
@@ -367,9 +364,6 @@ theorem algebraicIndependent_comp_subtype {s : Set ι} :
     AlgebraicIndependent R (x ∘ (↑) : s → A) ↔
       ∀ p ∈ MvPolynomial.supported R s, aeval x p = 0 → p = 0 := by
   have : (aeval (x ∘ (↑) : s → A) : _ →ₐ[R] _) = (aeval x).comp (rename (↑)) := by ext; simp
-  have : ∀ p : MvPolynomial s R, rename ((↑) : s → ι) p = 0 ↔ p = 0 :=
-    (injective_iff_map_eq_zero' (rename ((↑) : s → ι) : MvPolynomial s R →ₐ[R] _).toRingHom).1
-      (rename_injective _ Subtype.val_injective)
   simp [algebraicIndependent_iff, supported_eq_range_rename, *]
 
 theorem algebraicIndependent_subtype {s : Set A} :
@@ -399,7 +393,7 @@ theorem AlgebraicIndependent.image_of_comp {ι ι'} (s : Set ι) (f : ι → ι'
 theorem AlgebraicIndependent.image {ι} {s : Set ι} {f : ι → A}
     (hs : AlgebraicIndependent R fun x : s => f x) :
     AlgebraicIndependent R fun x : f '' s => (x : A) := by
-  convert! AlgebraicIndependent.image_of_comp s f id hs
+  exact AlgebraicIndependent.image_of_comp s f id hs
 
 theorem algebraicIndependent_iUnion_of_directed {η : Type*} [Nonempty η] {s : η → Set A}
     (hs : Directed (· ⊆ ·) s) (h : ∀ i, AlgebraicIndependent R ((↑) : s i → A)) :
@@ -412,7 +406,7 @@ theorem algebraicIndependent_iUnion_of_directed {η : Type*} [Nonempty η] {s : 
 theorem algebraicIndependent_sUnion_of_directed {s : Set (Set A)} (hsn : s.Nonempty)
     (hs : DirectedOn (· ⊆ ·) s) (h : ∀ a ∈ s, AlgebraicIndependent R ((↑) : a → A)) :
     AlgebraicIndependent R ((↑) : ⋃₀ s → A) := by
-  letI : Nonempty s := Nonempty.to_subtype hsn
+  let : Nonempty s := Nonempty.to_subtype hsn
   rw [sUnion_eq_iUnion]
   exact algebraicIndependent_iUnion_of_directed hs.directed_val (by simpa using h)
 
@@ -425,22 +419,20 @@ theorem exists_maximal_algebraicIndependent (s t : Set A) (hst : s ⊆ t)
   exact fun x ⟨w, hyc, hwy⟩ ↦ (hc hyc).2 hwy
 
 theorem AlgebraicIndependent.repr_ker (hx : AlgebraicIndependent R x) :
-    RingHom.ker (hx.repr : adjoin R (range x) →+* MvPolynomial ι R) = ⊥ :=
+    hx.repr.ker = ⊥ :=
   (RingHom.injective_iff_ker_eq_bot _).1 (AlgEquiv.injective _)
 
--- TODO - make this an `AlgEquiv`
 /-- The isomorphism between `MvPolynomial (Option ι) R` and the polynomial ring over
 the algebra generated by an algebraically independent family. -/
 def AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin (hx : AlgebraicIndependent R x) :
-    MvPolynomial (Option ι) R ≃+* Polynomial (adjoin R (Set.range x)) :=
-  (MvPolynomial.optionEquivLeft _ _).toRingEquiv.trans
-    (Polynomial.mapEquiv hx.aevalEquiv.toRingEquiv)
+    MvPolynomial (Option ι) R ≃ₐ[R] Polynomial (adjoin R (Set.range x)) :=
+  (MvPolynomial.optionEquivLeft _ _).trans (Polynomial.mapAlgEquiv hx.aevalEquiv)
 
 @[simp]
 theorem AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_apply
     (hx : AlgebraicIndependent R x) (y) :
     hx.mvPolynomialOptionEquivPolynomialAdjoin y =
-      Polynomial.map (hx.aevalEquiv : MvPolynomial ι R →+* adjoin R (range x))
+      Polynomial.map hx.aevalEquiv.toRingHom
         (aeval (fun o : Option ι => o.elim Polynomial.X fun s : ι => Polynomial.C (X s)) y) :=
   rfl
 
@@ -469,26 +461,19 @@ theorem AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_X_some
     hx.mvPolynomialOptionEquivPolynomialAdjoin (X (some i)) =
       Polynomial.C (hx.aevalEquiv (X i)) := by
   rw [AlgebraicIndependent.mvPolynomialOptionEquivPolynomialAdjoin_apply, aeval_X, Option.elim,
-    Polynomial.map_C, RingHom.coe_coe]
+    Polynomial.map_C, RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv]
 
 theorem AlgebraicIndependent.aeval_comp_mvPolynomialOptionEquivPolynomialAdjoin
     (hx : AlgebraicIndependent R x) (a : A) :
-    RingHom.comp
-        (↑(Polynomial.aeval a : Polynomial (adjoin R (Set.range x)) →ₐ[_] A) :
-          Polynomial (adjoin R (Set.range x)) →+* A)
-        hx.mvPolynomialOptionEquivPolynomialAdjoin.toRingHom =
-      ↑(MvPolynomial.aeval fun o : Option ι => o.elim a x : MvPolynomial (Option ι) R →ₐ[R] A) := by
-  refine MvPolynomial.ringHom_ext ?_ ?_ <;>
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgHom.coe_toRingHom, AlgHom.coe_toRingHom]
-  · intro r
-    rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_C, aeval_C, Polynomial.aeval_C,
-      IsScalarTower.algebraMap_apply R (adjoin R (range x)) A]
-  · rintro (⟨⟩ | ⟨i⟩)
-    · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_none, aeval_X, Polynomial.aeval_X,
-        Option.elim]
-    · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_some, Polynomial.aeval_C,
-        hx.algebraMap_aevalEquiv, aeval_X, aeval_X, Option.elim]
+    ((Polynomial.aeval a).restrictScalars R).comp
+        hx.mvPolynomialOptionEquivPolynomialAdjoin.toAlgHom =
+      MvPolynomial.aeval fun o : Option ι ↦ o.elim a x := by
+  refine MvPolynomial.algHom_ext fun o ↦ ?_
+  simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom]
+  rcases o with - | i
+  · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_none, Polynomial.aeval_X, aeval_X, Option.elim]
+  · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_some, Polynomial.aeval_C,
+      hx.algebraMap_aevalEquiv, aeval_X, aeval_X, Option.elim]
 
 section Field
 

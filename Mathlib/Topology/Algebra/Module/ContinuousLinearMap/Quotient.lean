@@ -5,6 +5,7 @@ Authors: Anatole Dedecker, Sharvil Kesarwani
 -/
 module
 
+public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-!
@@ -75,6 +76,10 @@ theorem coe_liftQL (f : M →SL[σ] M₂) (h : S ≤ f.ker) :
 theorem liftQL_apply (f : M →SL[σ] M₂) (h : S ≤ f.ker) (x : M ⧸ S) :
     S.liftQL f h x = S.liftQ f.toLinearMap h x := by
   simp
+
+@[simp]
+theorem liftQL_comp_mkQL (f : M →SL[σ] M₂) (h : S ≤ f.ker) : (S.liftQL f h).comp S.mkQL = f :=
+  rfl
 
 end Ring
 

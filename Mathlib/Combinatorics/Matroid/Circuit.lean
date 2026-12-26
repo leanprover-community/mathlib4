@@ -38,7 +38,7 @@ In matroids arising from graphs, circuits correspond to graphical cycles.
 * `Matroid.IsBase.mem_fundCocircuit_iff_mem_fundCircuit` : `e` is in the fundamental circuit
   for `B` and `f` iff `f` is in the fundamental cocircuit for `B` and `e`.
 
-## Implementation Details
+## Implementation notes
 
 Since `Matroid.fundCircuit M e I` is only sensible if `I` is independent and `e ∈ M.closure I \ I`,
 to avoid hypotheses being explicitly included in the definition,
@@ -51,7 +51,7 @@ These make the useful statement `e ∈ M.fundCircuit e I ⊆ insert e I` true un
 
 @[expose] public section
 
-variable {α : Type*} {M : Matroid α} {C C' I X Y R : Set α} {e f x y : α}
+variable {α : Type*} {M : Matroid α} {C C' I X Y R : Set α} {e f x : α}
 
 open Set
 
@@ -107,7 +107,7 @@ lemma isCircuit_iff_forall_ssubset : M.IsCircuit C ↔ M.Dep C ∧ ∀ ⦃I⦄, 
   exact fun h ↦ ⟨fun h' I hIC ↦ ((not_dep_iff (hIC.subset.trans h.subset_ground)).1 (h' hIC)),
     fun h I hIC ↦ (h hIC).not_dep⟩
 
-lemma isCircuit_antichain : IsAntichain (· ⊆ ·) (setOf M.IsCircuit) :=
+lemma isCircuit_antichain : IsAntichain (· ⊆ ·) (Set.ofPred M.IsCircuit) :=
   fun _ hC _ hC' hne hss ↦ hne <| (IsCircuit.minimal hC').eq_of_subset hC.dep hss
 
 lemma IsCircuit.eq_of_not_indep_subset (hC : M.IsCircuit C) (hX : ¬ M.Indep X) (hXC : X ⊆ C) :
@@ -227,7 +227,7 @@ lemma fundCircuit_subset_ground (he : e ∈ M.E) (hI : I ⊆ M.E := by aesop_mat
   (M.fundCircuit_subset_insert e I).trans (insert_subset he hI)
 
 lemma mem_fundCircuit (M : Matroid α) (e : α) (I : Set α) : e ∈ fundCircuit M e I :=
-  mem_insert ..
+  mem_insert_self ..
 
 lemma fundCircuit_sdiff_eq_inter (M : Matroid α) (heI : e ∉ I) :
     (M.fundCircuit e I) \ {e} = (M.fundCircuit e I) ∩ I :=
@@ -256,7 +256,7 @@ lemma Indep.fundCircuit_isCircuit (hI : M.Indep I) (hecl : e ∈ M.closure I) (h
   · simp [show ∃ x ⊆ I, e ∈ M.closure x ∧ e ∉ x from ⟨I, by simp [hecl, heI]⟩]
   · rw [hI.closure_sInter_eq_biInter_closure_of_forall_subset ⟨I, by simpa⟩ (by simp +contextual)]
     simp
-  simp only [mem_sInter, mem_setOf_eq, and_imp]
+  simp only [mem_sInter, mem_ofPred_eq, and_imp]
   exact fun f hf hecl ↦ (hf _ (sdiff_subset.trans aux) hecl).2 rfl
 
 lemma Indep.mem_fundCircuit_iff (hI : M.Indep I) (hecl : e ∈ M.closure I) (heI : e ∉ I) :
@@ -301,7 +301,7 @@ lemma fundCircuit_restrict {R : Set α} (hIR : I ⊆ R) (heR : e ∈ R) (hR : R 
   refine closure_subset_closure_of_subset_closure ?_
   rw [restrict_closure_eq _ (hJI.trans hIR) hR] at heJ
   simp only [subset_inter_iff, inter_subset_right, and_true] at heJ
-  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton e) (hR heR)]) heJ
+  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton_self e) (hR heR)]) heJ
 
 @[simp] lemma fundCircuit_restrict_univ (M : Matroid α) :
     (M ↾ univ).fundCircuit e I = M.fundCircuit e I := by
@@ -435,7 +435,8 @@ lemma IsCircuit.strong_multi_elimination_insert (x : ι → α) (I : ι → Set 
   rw [union_sdiff_distrib, union_comm]
   exact union_subset_union_left _ sdiff_subset
 
-/-- A generalization of the strong circuit elimination axiom `Matroid.IsCircuit.strong_elimination`
+/--
+A generalization of the strong circuit elimination axiom `Matroid.IsCircuit.strong_elimination`
 to an infinite collection of circuits.
 
 It states that, given a circuit `C₀`, an arbitrary collection `C : ι → Set α` of circuits,
@@ -444,7 +445,8 @@ the union of `C₀` and the `C i` contains a circuit containing `z` but none of 
 
 This is one of the axioms when defining infinite matroids via circuits.
 
-TODO : A similar statement will hold even when all mentions of `z` are removed. -/
+TODO : A similar statement will hold even when all mentions of `z` are removed.
+-/
 lemma IsCircuit.strong_multi_elimination (hC₀ : M.IsCircuit C₀) (x : ι → α) (C : ι → Set α) (z : α)
     (hC : ∀ i, M.IsCircuit (C i)) (h_mem_C₀ : ∀ i, x i ∈ C₀) (h_mem : ∀ i, x i ∈ C i)
     (h_unique : ∀ ⦃i i'⦄, x i ∈ C i' → i = i') (hzC₀ : z ∈ C₀) (hzC : ∀ i, z ∉ C i) :
@@ -457,12 +459,12 @@ lemma IsCircuit.strong_multi_elimination (hC₀ : M.IsCircuit C₀) (x : ι → 
       (iUnion_subset fun i ↦ subset_sdiff.2
         ⟨sdiff_subset.trans (subset_union_of_subset_right (subset_iUnion ..) _), ?_⟩)
     rw [disjoint_iff_forall_ne]
-    rintro _ he _ ⟨j, hj, rfl⟩ rfl
+    rintro - he - ⟨j, hj, rfl⟩ rfl
     obtain rfl : j = i := h_unique he.1
     simp at he
   · simpa [insert_eq_of_mem (h_mem i)] using hC i
   · rwa [sdiff_union_self, union_eq_self_of_subset_right]
-    rintro _ ⟨i, hi, rfl⟩
+    rintro - ⟨i, hi, rfl⟩
     exact h_mem_C₀ i
   · rintro ⟨i, hi, rfl⟩
     exact hzC _ (h_mem i)
@@ -498,11 +500,13 @@ lemma IsCircuit.strong_elimination (hC₁ : M.IsCircuit C₁) (hC₂ : M.IsCircu
     (by simpa) (by simpa) (by simpa) (by simp) (by simpa) (by simpa)
   exact ⟨C, hCs.trans (sdiff_subset_sdiff (by simp) (by simp)), hC, hfC⟩
 
-/-- The circuit elimination axiom : for any pair of distinct circuits `C₁, C₂` and any `e`,
+/--
+The circuit elimination axiom : for any pair of distinct circuits `C₁, C₂` and any `e`,
 some circuit is contained in `(C₁ ∪ C₂) \ {e}`.
 
 This is one of the axioms when defining a finitary matroid via circuits;
-as an axiom, it is usually stated with the extra assumption that `e ∈ C₁ ∩ C₂`. -/
+as an axiom, it is usually stated with the extra assumption that `e ∈ C₁ ∩ C₂`.
+-/
 lemma IsCircuit.elimination (hC₁ : M.IsCircuit C₁) (hC₂ : M.IsCircuit C₂) (h : C₁ ≠ C₂) (e : α) :
     ∃ C ⊆ (C₁ ∪ C₂) \ {e}, M.IsCircuit C := by
   have hnss : ¬ (C₁ ⊆ C₂) := fun hss ↦ h <| hC₁.eq_of_subset_isCircuit hC₂ hss
@@ -646,7 +650,7 @@ lemma IsCircuit.inter_isCocircuit_ne_singleton (hC : M.IsCircuit C) (hK : M.IsCo
   intro he
   have heC : e ∈ C := (he.symm.subset rfl).1
   simp_rw [isCocircuit_iff_minimal_compl_nonspanning, minimal_iff_forall_ssubset, not_not] at hK
-  have' hKe := hK.2 (t := K \ {e}) (sdiff_singleton_ssubset.2 (he.symm.subset rfl).2)
+  have hKe := hK.2 (t := K \ {e}) (sdiff_singleton_ssubset.2 (he.symm.subset rfl).2)
   apply hK.1
   rw [spanning_iff_ground_subset_closure]
   nth_rw 1 [← hKe.closure_eq, sdiff_sdiff_eq_sdiff_union]
@@ -666,7 +670,7 @@ lemma IsCircuit.isCocircuit_inter_nontrivial (hC : M.IsCircuit C) (hK : M.IsCoci
 
 lemma IsCircuit.isCocircuit_disjoint_or_nontrivial_inter (hC : M.IsCircuit C)
     (hK : M.IsCocircuit K) : Disjoint C K ∨ (C ∩ K).Nontrivial := by
-  rw [or_iff_not_imp_left, disjoint_iff_inter_eq_empty, ← ne_eq, ← nonempty_iff_ne_empty]
+  rw [or_iff_not_imp_left, disjoint_iff_inter_eq_empty, ← ne_eq, ne_empty_iff_nonempty]
   exact hC.isCocircuit_inter_nontrivial hK
 
 lemma dual_rankPos_iff_exists_isCircuit : M✶.RankPos ↔ ∃ C, M.IsCircuit C := by
@@ -696,7 +700,7 @@ lemma fundCocircuit_isCocircuit (he : e ∈ B) (hB : M.IsBase B) :
   exact hB.subset_ground he
 
 lemma mem_fundCocircuit (M : Matroid α) (e : α) (B : Set α) : e ∈ M.fundCocircuit e B :=
-  mem_insert _ _
+  mem_insert_self _ _
 
 lemma fundCocircuit_subset_insert_compl (M : Matroid α) (e : α) (B : Set α) :
     M.fundCocircuit e B ⊆ insert e (M.E \ B) :=

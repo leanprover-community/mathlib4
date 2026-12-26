@@ -7,7 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.AlgebraicTopology.SimplicialSet.CategoryWithFibrations
-public import Mathlib.AlgebraicTopology.SimplicialSet.Subcomplex
 
 /-!
 # Kan complexes
@@ -21,8 +20,7 @@ we show that every Kan complex is a quasicategory.
 
 ## TODO
 
-- Show that the singular simplicial set of a topological space is a Kan complex.
-
+* Show that the singular simplicial set of a topological space is a Kan complex.
 -/
 
 public section
@@ -31,7 +29,9 @@ universe u
 
 namespace SSet
 
-open CategoryTheory Simplicial Limits HomotopicalAlgebra
+open CategoryTheory Limits HomotopicalAlgebra
+
+open scoped Simplicial
 
 open modelCategoryQuillen in
 /-- A simplicial set `S` is a Kan complex if it is fibrant, which means that
@@ -56,7 +56,7 @@ lemma exists_lift_of_kanComplex [KanComplex X]
     (hf : horn.IsCompatible f) :
     ∃ (φ : Δ[n + 1] ⟶ X),
       ∀ (j : Fin (n + 2)) (hj : j ≠ i), stdSimplex.δ j ≫ φ = f j hj := by
-  obtain ⟨φ, hφ, _⟩ := hf.exists_lift (terminal.from _) (terminal.from _) (by simp)
+  obtain ⟨φ, hφ, -⟩ := hf.exists_lift (terminal.from _) (terminal.from _) (by simp)
   exact ⟨φ, hφ⟩
 
 /-- If `X` is a Kan complex and `f : ∀ (j : Fin (n + 2)) (_ : j ≠ i), Δ[n] ⟶ X`
@@ -98,5 +98,24 @@ lemma KanComplex.iff {Z : SSet.{u}} :
     l := φ
     fac_left := horn.hom_ext' (by simpa using hφ)
     fac_right := by subsingleton }⟩⟩
+
+instance {X : SSet.{u}} [KanComplex X] : KanComplex X.op := by
+  rw [KanComplex.iff]
+  intro n i f hf
+  replace hf : horn.IsCompatible (i := i.rev)
+      (fun j hj ↦ yonedaEquiv.symm (opObjEquiv (yonedaEquiv (f j.rev (by grind))))) := by
+    obtain _ | n := n
+    · simp
+    · rw [horn.isCompatible_iff]
+      intro j k jh hk hjk
+      simp only [stdSimplex.δ_comp_yonedaEquiv_symm, δ_opObjEquiv,
+        ← stdSimplex.yonedaEquiv_δ_comp]
+      congr 3
+      convert (hf.δ_pred_comp k.rev j.rev (by grind) (by grind) (by grind)).symm <;>
+        grind [Fin.castPred]
+  refine ⟨yonedaEquiv.symm (opObjEquiv.symm (yonedaEquiv hf.liftOfKanComplex)), fun j hj ↦ ?_⟩
+  rw [stdSimplex.δ_comp_yonedaEquiv_symm, op_δ, Equiv.apply_symm_apply,
+    ← stdSimplex.yonedaEquiv_δ_comp, hf.δ_liftOfKanComplex ..]
+  simp
 
 end SSet

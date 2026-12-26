@@ -5,18 +5,18 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Init
-public meta import Lean.Meta.Eqns
 public meta import Batteries.Lean.NameMapAttribute
 public meta import Lean.Elab.Exception
 public meta import Lean.Elab.InfoTree.Main
+public meta import Lean.Meta.Eqns
+public import Mathlib.Init
 
 /-! # The `@[eqns]` attribute
 
 This file provides the `eqns` attribute as a way of overriding the default equation lemmas. For
 example
 
-```lean4
+```code lean
 def transpose {m n} (A : m → n → ℕ) : n → m → ℕ
   | i, j => A j i
 

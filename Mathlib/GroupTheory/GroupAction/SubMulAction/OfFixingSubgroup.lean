@@ -5,25 +5,26 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Group.Pointwise.Set.Card
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 public import Mathlib.GroupTheory.GroupAction.Transitive
-public import Mathlib.GroupTheory.GroupAction.Primitive
-public import Mathlib.Tactic.Group
+
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+import Mathlib.Tactic.Group
 
 /-!
 # SubMulActions on complements of invariant subsets
 
 Given a `MulAction` of `G` on `α` and `s : Set α`,
 
-- `SubMulAction.ofFixingSubgroup` is the action
+* `SubMulAction.ofFixingSubgroup` is the action
   of `FixingSubgroup G s` on the complement `sᶜ` of `s`.
 
-- We define equivariant maps that relate various of these `SubMulAction`s
+* We define equivariant maps that relate various of these `SubMulAction`s
   and permit to manipulate them in a relatively smooth way:
 
-  * `SubMulAction.ofFixingSubgroup_equivariantMap`:
+  * `SubMulAction.ofFixingSubgroupEquivariantMap`:
     the identity map from `sᶜ` to `α`, as an equivariant map
     relative to the injection of `FixingSubgroup G s` into `G`.
 
@@ -31,7 +32,7 @@ Given a `MulAction` of `G` on `α` and `s : Set α`,
     multiplicative equivalence between `fixingSubgroup M (insert a s)`
     and `fixingSubgroup (stabilizer M a) s`
 
-  * `SubMulAction.ofFixingSubgroup_insert_map`: the equivariant
+  * `SubMulAction.ofFixingSubgroupInsertMap`: the equivariant
     map between `SubMulAction.ofFixingSubgroup M (Set.insert a s)`
     and `SubMulAction.ofFixingSubgroup (MulAction.stabilizer M a) s`.
 
@@ -45,16 +46,16 @@ Given a `MulAction` of `G` on `α` and `s : Set α`,
     and `SubMulAction.ofFixingSubgroup M s`
     induced by `g : M` such that `g • t = s`.
 
-  * `SubMulAction.ofFixingSubgroup_of_inclusion`:
+  * `SubMulAction.ofFixingSubgroupOfInclusion`:
     the identity from `SubMulAction.ofFixingSubgroup M s`
     to `SubMulAction.ofFixingSubgroup M t`, when `t ⊆ s`,
     as an equivariant map.
 
-  * `SubMulAction.ofFixingSubgroup_of_singleton`:
+  * `SubMulAction.ofFixingSubgroupOfSingleton`:
     the identity map from `SubMulAction.ofStabilizer M a`
     to `SubMulAction.ofFixingSubgroup M {a}`.
 
-  * `SubMulAction.ofFixingSubgroup_of_eq`:
+  * `SubMulAction.ofFixingSubgroupOfEq`:
     the identity from `SubMulAction.ofFixingSubgroup M s`
     to `SubMulAction.ofFixingSubgroup M t`, when `s = t`,
     as an equivariant map.
@@ -62,7 +63,6 @@ Given a `MulAction` of `G` on `α` and `s : Set α`,
   * `SubMulAction.ofFixingSubgroup.append`: appends
     an enumeration of `ofFixingSubgroup M s` at the end
     of an enumeration of `s`, as an equivariant map.
-
 -/
 
 @[expose] public section
@@ -99,14 +99,17 @@ theorem mem_ofFixingSubgroup_iff {x : α} :
 variable {M}
 
 @[to_additive]
-theorem not_mem_of_mem_ofFixingSubgroup (x : ofFixingSubgroup M s) :
+theorem notMem_of_mem_ofFixingSubgroup (x : ofFixingSubgroup M s) :
     ↑x ∉ s := x.prop
+
+@[to_additive (attr := deprecated (since := "2026-09-28"))]
+alias not_mem_of_mem_ofFixingSubgroup := notMem_of_mem_ofFixingSubgroup
 
 @[to_additive]
 theorem disjoint_val_image {t : Set (ofFixingSubgroup M s)} :
     Disjoint s (Subtype.val '' t) := by
   rw [Set.disjoint_iff]
-  rintro a ⟨hbs, ⟨b, _, rfl⟩⟩; exact (b.prop hbs).elim
+  rintro a ⟨hbs, ⟨b, -, rfl⟩⟩; exact (b.prop hbs).elim
 
 variable (M s) in
 /-- The identity map of the `SubMulAction` of the `fixingSubgroup`
@@ -114,16 +117,22 @@ into the ambient set, as an equivariant map. -/
 @[to_additive
 /-- The identity map of the `SubAddAction` of the `fixingAddSubgroup`
 into the ambient set, as an equivariant map. -/]
-def ofFixingSubgroup_equivariantMap :
+def ofFixingSubgroupEquivariantMap :
     ofFixingSubgroup M s →ₑ[(fixingSubgroup M s).subtype] α where
   toFun x := x
   map_smul' _ _ := rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_equivariantMap := ofFixingSubgroupEquivariantMap
+
 @[to_additive]
-theorem ofFixingSubgroup_equivariantMap_injective :
-    Injective (ofFixingSubgroup_equivariantMap M s) := by
+theorem ofFixingSubgroupEquivariantMap_injective :
+    Injective (ofFixingSubgroupEquivariantMap M s) := by
   rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
   simpa [Subtype.mk.injEq] using! hxy
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_equivariantMap_injective := ofFixingSubgroupEquivariantMap_injective
 
 section Comparisons
 
@@ -131,8 +140,8 @@ section Empty
 
 @[to_additive]
 theorem ofFixingSubgroupEmpty_equivariantMap_bijective :
-    Bijective (ofFixingSubgroup_equivariantMap M (∅ : Set α)) := by
-  refine ⟨ofFixingSubgroup_equivariantMap_injective, fun x ↦ ?_⟩
+    Bijective (ofFixingSubgroupEquivariantMap M (∅ : Set α)) := by
+  refine ⟨ofFixingSubgroupEquivariantMap_injective, fun x ↦ ?_⟩
   exact ⟨⟨x, (mem_ofFixingSubgroup_iff M).mp (Set.notMem_empty x)⟩, rfl⟩
 
 @[to_additive]
@@ -167,7 +176,7 @@ theorem mem_ofFixingSubgroup_insert_iff {a : α} {s : Set (ofStabilizer M a)} {x
 @[to_additive /-- The natural additive group isomorphism between fixing additive subgroups. -/]
 def fixingSubgroupInsertEquiv (a : α) (s : Set (ofStabilizer M a)) :
     fixingSubgroup M (insert a (Subtype.val '' s)) ≃* fixingSubgroup (stabilizer M a) s where
-  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert _ _)⟩,
+  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert_self _ _)⟩,
       fun ⟨x, hx⟩ => by
         simp only [← SetLike.coe_eq_coe]
         refine (mem_fixingSubgroup_iff M).mp m.prop _ (Set.mem_insert_of_mem a ?_)
@@ -181,7 +190,7 @@ def fixingSubgroupInsertEquiv (a : α) (s : Set (ofStabilizer M a)) :
 into the fixing subgroup of the extended set, as an equivariant map. -/
 @[to_additive /-- The identity map of fixing additive subgroup of stabilizer
 into the fixing additive subgroup of the extended set, as an equivariant map. -/]
-def ofFixingSubgroup_insert_map (a : α) (s : Set (ofStabilizer M a)) :
+def ofFixingSubgroupInsertMap (a : α) (s : Set (ofStabilizer M a)) :
     ofFixingSubgroup M (insert a (Subtype.val '' s))
       →ₑ[fixingSubgroupInsertEquiv a s]
         ofFixingSubgroup (stabilizer M a) s where
@@ -190,20 +199,29 @@ def ofFixingSubgroup_insert_map (a : α) (s : Set (ofStabilizer M a)) :
     exact ⟨_, hx'⟩
   map_smul' _ _ := rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_insert_map := ofFixingSubgroupInsertMap
+
 @[to_additive (attr := simp)]
-theorem ofFixingSubgroup_insert_map_apply {a : α} {s : Set (ofStabilizer M a)}
+theorem ofFixingSubgroupInsertMap_apply {a : α} {s : Set (ofStabilizer M a)}
     {x : α} (hx : x ∈ ofFixingSubgroup M (insert a (Subtype.val '' s))) :
-    (ofFixingSubgroup_insert_map a s) ⟨x, hx⟩ = x :=
+    (ofFixingSubgroupInsertMap a s) ⟨x, hx⟩ = x :=
   rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_insert_map_apply := ofFixingSubgroupInsertMap_apply
+
 @[to_additive]
-theorem ofFixingSubgroup_insert_map_bijective {a : α} {s : Set (ofStabilizer M a)} :
-    Bijective (ofFixingSubgroup_insert_map a s) := by
+theorem ofFixingSubgroupInsertMap_bijective {a : α} {s : Set (ofStabilizer M a)} :
+    Bijective (ofFixingSubgroupInsertMap a s) := by
   constructor
   · rintro ⟨x, hx⟩ ⟨y, hy⟩ h
-    simpa only [← Subtype.coe_inj, ofFixingSubgroup_insert_map_apply] using h
+    simpa only [← Subtype.coe_inj, ofFixingSubgroupInsertMap_apply] using h
   · rintro ⟨⟨x, hx1⟩, hx2⟩
     exact ⟨⟨x, mem_ofFixingSubgroup_insert_iff.mpr ⟨hx1, hx2⟩⟩, rfl⟩
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_insert_map_bijective := ofFixingSubgroupInsertMap_bijective
 
 end FixingSubgroupInsert
 
@@ -225,7 +243,7 @@ theorem _root_.Set.conj_mem_fixingSubgroup (hg : g • t = s) {k : M} (hk : k �
 theorem fixingSubgroup_map_conj_eq (hg : g • t = s) :
     (fixingSubgroup M t).map (MulAut.conj g).toMonoidHom = fixingSubgroup M s := by
   ext k
-  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map, MonoidHom.coe_coe]
+  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map, MonoidHom.coe_ofClass]
   constructor
   · rintro ⟨n, hn, rfl⟩
     exact Set.conj_mem_fixingSubgroup hg hn
@@ -370,59 +388,81 @@ variable (M) in
 /-- The equivariant map on `SubMulAction.ofFixingSubgroup` given a set inclusion. -/
 @[to_additive
 /-- The equivariant map on `SubAddAction.ofFixingAddSubgroup` given a set inclusion. -/]
-def ofFixingSubgroup_of_inclusion (hst : t ⊆ s) :
+def ofFixingSubgroupOfInclusion (hst : t ⊆ s) :
     ofFixingSubgroup M s
       →ₑ[Subgroup.inclusion (fixingSubgroup_antitone M α hst)]
         ofFixingSubgroup M t where
   toFun y := ⟨y.val, fun h => y.prop (hst h)⟩
   map_smul' _ _ := rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_inclusion := ofFixingSubgroupOfInclusion
+
 @[to_additive]
-lemma ofFixingSubgroup_of_inclusion_injective {hst : t ⊆ s} :
-    Injective (ofFixingSubgroup_of_inclusion M hst) := by
+lemma ofFixingSubgroupOfInclusion_injective {hst : t ⊆ s} :
+    Injective (ofFixingSubgroupOfInclusion M hst) := by
   rintro ⟨x, hx⟩ ⟨y, hy⟩ hxy
   rw [← SetLike.coe_eq_coe] at hxy ⊢
   exact hxy
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_inclusion_injective := ofFixingSubgroupOfInclusion_injective
+
+set_option backward.isDefEq.respectTransparency false in
 variable (M) in
 /-- The equivariant map between `SubMulAction.ofStabilizer M a`
 and `ofFixingSubgroup M {a}`. -/
 @[to_additive /-- The equivariant map between `SubAddAction.ofStabilizer M a`
 and `ofFixingAddSubgroup M {a}`. -/]
-def ofFixingSubgroup_of_singleton (a : α) :
+def ofFixingSubgroupOfSingleton (a : α) :
     let φ : fixingSubgroup M ({a} : Set α) → stabilizer M a := fun ⟨m, hm⟩ =>
-      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton a)⟩
+      ⟨m, ((mem_fixingSubgroup_iff M).mp hm) a (Set.mem_singleton_self a)⟩
     ofFixingSubgroup M ({a} : Set α) →ₑ[φ] ofStabilizer M a where
   toFun x := ⟨x, by simp⟩
   map_smul' _ _ := rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_singleton := ofFixingSubgroupOfSingleton
+
 @[to_additive]
-theorem ofFixingSubgroup_of_singleton_bijective {a : α} :
-    Bijective (ofFixingSubgroup_of_singleton M a) :=
+theorem ofFixingSubgroupOfSingleton_bijective {a : α} :
+    Bijective (ofFixingSubgroupOfSingleton M a) :=
   ⟨fun _ _ ↦ id, fun x ↦ ⟨x, rfl⟩⟩
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_singleton_bijective := ofFixingSubgroupOfSingleton_bijective
 
 variable (M) in
 /-- The identity between the `SubMulAction`s of `fixingSubgroup`s
 of equal sets, as an equivariant map. -/
 @[to_additive /-- The identity between the `SubAddAction`s of `fixingAddSubgroup`s
 of equal sets, as an equivariant map. -/]
-def ofFixingSubgroup_of_eq (hst : s = t) :
+def ofFixingSubgroupOfEq (hst : s = t) :
     let φ : fixingSubgroup M s ≃* fixingSubgroup M t :=
       MulEquiv.subgroupCongr (congrArg₂ _ rfl hst)
     ofFixingSubgroup M s →ₑ[φ] ofFixingSubgroup M t where
   toFun := fun ⟨x, hx⟩ => ⟨x, by rw [← hst]; exact hx⟩
   map_smul' := fun ⟨m, hm⟩ ⟨x, hx⟩ => rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_eq := ofFixingSubgroupOfEq
+
 @[to_additive (attr := simp)]
-theorem ofFixingSubgroup_of_eq_apply {hst : s = t}
+theorem ofFixingSubgroupOfEq_apply {hst : s = t}
     (x : ofFixingSubgroup M s) :
-    ((ofFixingSubgroup_of_eq M hst x) : α) = x := rfl
+    ((ofFixingSubgroupOfEq M hst x) : α) = x := rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_eq_apply := ofFixingSubgroupOfEq_apply
 
 @[to_additive]
-theorem ofFixingSubgroup_of_eq_bijective {hst : s = t} :
-    Bijective (ofFixingSubgroup_of_eq M hst) :=
+theorem ofFixingSubgroupOfEq_bijective {hst : s = t} :
+    Bijective (ofFixingSubgroupOfEq M hst) :=
   ⟨fun _ _ hxy ↦ by simpa [← SetLike.coe_eq_coe] using hxy,
     fun ⟨x, hxt⟩ ↦ ⟨⟨x, by rwa [hst]⟩, by simp [← SetLike.coe_eq_coe]⟩⟩
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias ofFixingSubgroup_of_eq_bijective := ofFixingSubgroupOfEq_bijective
 
 end Comparisons
 
@@ -471,7 +511,7 @@ theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
     (hs : IsPretransitive (fixingSubgroup M s) (ofFixingSubgroup M s))
     {g : M} (ha : s ∪ g • s ≠ ⊤) :
     IsPretransitive (fixingSubgroup M (s ∩ g • s)) (ofFixingSubgroup M (s ∩ g • s)) := by
-  rw [Ne, Set.top_eq_univ, ← Set.compl_empty_iff, ← Ne, ← Set.nonempty_iff_ne_empty] at ha
+  rw [Ne, Set.top_eq_univ, ← Set.compl_empty_iff, ← Ne, Set.ne_empty_iff_nonempty] at ha
   obtain ⟨a, ha⟩ := ha
   rw [Set.compl_union] at ha
   have ha' : a ∈ (s ∩ g • s)ᶜ := by
@@ -483,7 +523,8 @@ theorem IsPretransitive.isPretransitive_ofFixingSubgroup_inter
   rcases hx with hx | hx
   · obtain ⟨⟨k, hk⟩, hkax⟩ := hs.exists_smul_eq ⟨a, ha.1⟩ ⟨x, hx⟩
     use ⟨k, fun ⟨y, hy⟩ ↦ hk ⟨y, hy.1⟩⟩
-    rwa [Subtype.ext_iff] at hkax ⊢
+    rw [Subtype.ext_iff] at hkax ⊢
+    exact hkax
   · have hg'x : g⁻¹ • x ∈ ofFixingSubgroup M s := mt Set.mem_smul_set_iff_inv_smul_mem.mpr hx
     have hg'a : g⁻¹ • a ∈ ofFixingSubgroup M s := mt Set.mem_smul_set_iff_inv_smul_mem.mpr ha.2
     obtain ⟨⟨k, hk⟩, hkax⟩ := hs.exists_smul_eq ⟨g⁻¹ • a, hg'a⟩ ⟨g⁻¹ • x, hg'x⟩
@@ -502,9 +543,9 @@ theorem IsPreprimitive.isPreprimitive_ofFixingSubgroup_inter
     {g : M} (ha : s ∪ g • s ≠ ⊤) :
     IsPreprimitive (fixingSubgroup M (s ∩ g • s)) (ofFixingSubgroup M (s ∩ g • s)) := by
   have := IsPretransitive.isPretransitive_ofFixingSubgroup_inter hs.toIsPretransitive ha
-  apply IsPreprimitive.of_card_lt (f := ofFixingSubgroup_of_inclusion M Set.inter_subset_left)
+  apply IsPreprimitive.of_card_lt (f := ofFixingSubgroupOfInclusion M Set.inter_subset_left)
   rw [show Nat.card (ofFixingSubgroup M (s ∩ g • s)) = (s ∩ g • s)ᶜ.ncard from
-    Nat.card_coe_set_eq _, Set.ncard_range_of_injective ofFixingSubgroup_of_inclusion_injective,
+    Nat.card_coe_set_eq _, Set.ncard_range_of_injective ofFixingSubgroupOfInclusion_injective,
     show Nat.card (ofFixingSubgroup M s) = sᶜ.ncard from Nat.card_coe_set_eq _, Set.compl_inter]
   refine (Set.ncard_union_lt sᶜ.toFinite (g • s)ᶜ.toFinite ?_).trans_le ?_
   · rwa [Set.disjoint_compl_right_iff_subset, Set.compl_subset_iff_union]

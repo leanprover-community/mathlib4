@@ -41,8 +41,8 @@ def cartesianComon : C ⥤ Comon C where
     }
   }
   map f := .mk' f (f_comul := by
-    #adaptation_note /-- Prior to https://github.com/leanprover/lean4/pull/12244
-    this argument was provided by the auto_param. -/
+    #adaptation_note /-- Prior to {url}`https://github.com/leanprover/lean4/pull/12244`
+    this argument was provided by the `auto_param`. -/
     simp +instances)
 
 variable {C}
@@ -63,7 +63,6 @@ the canonical comonoid structure on the underlying object.
   { hom := .mk' (𝟙 _)
     inv := .mk' (𝟙 _) }
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /--
 The category of comonoid objects in a Cartesian monoidal category is equivalent
