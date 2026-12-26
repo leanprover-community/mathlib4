@@ -103,7 +103,7 @@ theorem IsOpen.exists_contDiff_support_eq {n : ℕ∞} {s : Set E} (hs : IsOpen 
         simp only [g, hf.2.2.2.2, mem_support, Ne, one_ne_zero, not_false_iff]
       exact mem_iUnion_of_mem _ this
     simp_rw [← this]
-    apply isOpen_iUnion_countable
+    apply exists_countable_biUnion_eq_iUnion_of_isOpen
     rintro ⟨f, hf⟩
     exact hf.2.2.1.continuous.isOpen_support
   obtain ⟨g0, hg⟩ : ∃ g0 : ℕ → ι, T = range g0 := by
