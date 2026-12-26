@@ -47,7 +47,7 @@ theorem Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical
   · exact (this b a (mul_comm a b ▸ h)
       (hi.isUnit_or_isUnit (by rw [h, Polynomial.map_mul]) |>.resolve_right hb)).symm
   have hn (i : ℕ) (hi : i ≠ 0) : IsNilpotent (b.coeff i) := by
-    obtain ⟨_, _, h⟩ := Polynomial.isUnit_iff.1 hb
+    obtain ⟨_, -, h⟩ := Polynomial.isUnit_iff.1 hb
     simpa [← RingHom.mem_ker, mem_nilradical, show RingHom.ker ι = nilradical R from Ideal.mk_ker,
       hi] using congr(coeff $h.symm i)
   refine .inr <| isUnit_of_coeff_isUnit_isNilpotent (isUnit_of_mul_isUnit_right

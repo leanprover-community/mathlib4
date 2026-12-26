@@ -645,7 +645,7 @@ instance Module.FinitePresentation.isLocalizedModule_map [Module.FinitePresentat
     obtain ⟨h', s, e⟩ := Module.FinitePresentation.exists_lift_of_isLocalizedModule S g (h ∘ₗ f)
     refine ⟨⟨h', s⟩, ?_⟩
     apply IsLocalizedModule.ext S f (IsLocalizedModule.map_units g)
-    refine e.symm.trans (by ext; simp)
+    exact e.symm.trans (by ext; simp)
   · intro h₁ h₂ e
     apply Module.Finite.exists_smul_of_comp_eq_of_isLocalizedModule S g
     ext x
@@ -679,7 +679,7 @@ lemma IsLocalizedModule.exists_isLocalizedModule_powers_of_finitePresentation
   refine ⟨r, hrp, ⟨fun x ↦ IsLocalizedModule.map_units f ⟨x, hrp' x.property⟩, ?_, ?_⟩⟩
   · intro y
     obtain ⟨x, hx⟩ := (H _ dvd_rfl).2 (LocalizedModule.mkLinearMap _ _ y)
-    obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, rfl⟩ := IsLocalizedModule.mk'_surjective
+    obtain ⟨⟨x, ⟨-, n, rfl⟩⟩, rfl⟩ := IsLocalizedModule.mk'_surjective
       (.powers r) (LocalizedModule.mkLinearMap _ _) x
     obtain ⟨m, hm⟩ : ∃ m, r ^ (m + n) • y = f (r ^ m • x) := by
       simpa [LocalizedModule.map, IsLocalizedModule.mk_eq_mk', -IsLocalizedModule.mk'_one,

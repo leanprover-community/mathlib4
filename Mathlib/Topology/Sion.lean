@@ -353,9 +353,9 @@ public theorem minimax
   apply le_antisymm
   -- the obvious inequality
   · rw [le_isGLB_iff hinf_sup, mem_lowerBounds]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     rw [isLUB_le_iff hsup_inf, mem_upperBounds]
-    rintro _ ⟨y, hy, rfl⟩
+    rintro - ⟨y, hy, rfl⟩
     trans f x y
     · exact (hinf_x y hy).1 ⟨x, hx, rfl⟩
     · exact (hsup_y x hx).1 ⟨y, hy, rfl⟩
@@ -516,13 +516,13 @@ public theorem DMCompletion.exists_isSaddlePointOn :
   let φ : E → F → W := fun x y ↦ ι (f x y)
   -- suffices : ∃ a ∈ X, ∃ b ∈ Y, IsSaddlePointOn X Y φ a b
   have hφx (x) (hx : x ∈ X) : UpperSemicontinuousOn (fun y ↦ φ x y) Y := by
-    convert! Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
+    exact Continuous.comp_upperSemicontinuousOn hι (hfx x hx) ι.monotone
   have hφx' (x) (hx : x ∈ X) : QuasiconcaveOn ℝ Y fun y ↦ φ x y := by
-    convert! (hfx' x hx).monotone_comp ι.monotone
+    exact (hfx' x hx).monotone_comp ι.monotone
   have hφy (y) (hy : y ∈ Y) : LowerSemicontinuousOn (fun x ↦ φ x y) X := by
-    convert! Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
+    exact Continuous.comp_lowerSemicontinuousOn hι (hfy y hy) ι.monotone
   have hφy' (y) (hy : y ∈ Y) : QuasiconvexOn ℝ X fun x ↦ φ x y := by
-    convert! (hfy' y hy).monotone_comp ι.monotone
+    exact (hfy' y hy).monotone_comp ι.monotone
   obtain ⟨a, ha, b, hb, hab⟩ :=
     exists_isSaddlePointOn' ne_X kX hφy hφy' cY kY hφx hφx' cX ne_Y
   use a, ha, b, hb
