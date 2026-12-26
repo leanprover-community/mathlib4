@@ -991,28 +991,4 @@ lemma whiskerLeft_app_tensor_app {X' Y' : J} (f : X' ⟶ Y') (X : J) :
 
 end NatTrans
 
-section ObjectProperty
-
-open ObjectProperty
-
-/-- The restriction of a monoidal category along an object property
-that's closed under the monoidal structure. -/
--- See note [reducible non-instances]
-abbrev MonoidalCategory.fullSubcategory
-    {C : Type u} [Category.{v} C] [MonoidalCategory C] (P : ObjectProperty C)
-    (tensorUnit : P (𝟙_ C))
-    (tensorObj : ∀ X Y, P X → P Y → P (X ⊗ Y)) :
-    MonoidalCategory P.FullSubcategory where
-  tensorObj X Y := ⟨X.obj ⊗ Y.obj, tensorObj X.obj Y.obj X.property Y.property⟩
-  whiskerLeft X _ _ f := homMk (X.obj ◁ f.hom)
-  whiskerRight f X := homMk (f.hom ▷ X.obj)
-  tensorHom f g := homMk (f.hom ⊗ₘ g.hom)
-  tensorUnit := ⟨𝟙_ C, tensorUnit⟩
-  associator X Y Z := P.fullyFaithfulι.preimageIso (α_ X.obj Y.obj Z.obj)
-  leftUnitor X := P.fullyFaithfulι.preimageIso (λ_ X.obj)
-  rightUnitor X := P.fullyFaithfulι.preimageIso (ρ_ X.obj)
-  tensorHom_def _ _ := by ext; apply tensorHom_def
-
-end ObjectProperty
-
 end CategoryTheory
