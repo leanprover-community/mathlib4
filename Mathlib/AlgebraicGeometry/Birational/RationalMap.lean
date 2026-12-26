@@ -300,7 +300,7 @@ lemma equiv_id_iff (f : X.PartialMap X) :
   · intro ⟨U, hU₁, hU₂, w, e⟩
     exact ⟨U, hU₁, hU₂, by simpa using homOfLE_ι X w ▸ e⟩
   · intro ⟨U, hU₁, hU₂, e⟩
-    refine ⟨U, hU₁, hU₂, le_top, by simpa using (homOfLE_ι X le_top).symm ▸ e⟩
+    exact ⟨U, hU₁, hU₂, le_top, by simpa using (homOfLE_ι X le_top).symm ▸ e⟩
 
 set_option backward.isDefEq.respectTransparency false in
 lemma equiv_of_fromSpecStalkOfMem_eq [IrreducibleSpace X]

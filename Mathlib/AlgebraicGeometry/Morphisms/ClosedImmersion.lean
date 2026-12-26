@@ -361,7 +361,7 @@ instance IsClosedImmersion.hasAffineProperty : HasAffineProperty isClosedImmersi
     (affineAnd fun f ↦ Function.Surjective f) := by
   convert! HasAffineProperty.of_isZariskiLocalAtTarget isClosedImmersion using 1
   ext
-  refine ⟨fun ⟨h₁, h₂⟩ ↦ of_surjective_of_isAffine _ h₂, by apply isAffine_surjective_of_isAffine⟩
+  exact ⟨fun ⟨h₁, h₂⟩ ↦ of_surjective_of_isAffine _ h₂, by apply isAffine_surjective_of_isAffine⟩
 
 lemma isClosedImmersion_iff_isAffineHom {f : X ⟶ Y} :
     IsClosedImmersion f ↔

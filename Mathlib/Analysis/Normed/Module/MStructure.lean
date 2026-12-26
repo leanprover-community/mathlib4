@@ -102,28 +102,28 @@ theorem Lcomplement_iff (P : M) : IsLprojection X P ↔ IsLprojection X (1 - P) 
 theorem commute [FaithfulSMul M X] {P Q : M} (h₁ : IsLprojection X P) (h₂ : IsLprojection X Q) :
     Commute P Q := by
   have PR_eq_RPR : ∀ R : M, IsLprojection X R → P * R = R * P * R := fun R h₃ => by
-    refine @eq_of_smul_eq_smul _ X _ _ _ _ fun x => by
-      rw [← norm_sub_eq_zero_iff]
-      have e1 : ‖R • x‖ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ :=
-        calc
-          ‖R • x‖ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖(R * R) • x - R • P • R • x‖ + ‖(1 - R) • (1 - P) • R • x‖) := by
-            rw [h₁.Lnorm, h₃.Lnorm, h₃.Lnorm ((1 - P) • R • x), sub_smul 1 P, one_smul, smul_sub,
-              mul_smul]
-          _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖R • x - R • P • R • x‖ + ‖((1 - R) * R) • x - (1 - R) • P • R • x‖) := by
-            rw [h₃.proj.eq, sub_smul 1 P, one_smul, smul_sub, mul_smul]
-          _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
-              (‖R • x - R • P • R • x‖ + ‖(1 - R) • P • R • x‖) := by
-            rw [sub_mul, h₃.proj.eq, one_mul, sub_self, zero_smul, zero_sub, norm_neg]
-          _ = ‖R • P • R • x‖ + ‖R • x - R • P • R • x‖ + 2 • ‖(1 - R) • P • R • x‖ := by abel
-          _ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ := by
-            rw [ge_iff_le]
-            have :=
-              add_le_add_left (norm_le_insert' (R • x) (R • P • R • x)) (2 • ‖(1 - R) • P • R • x‖)
-            simpa only [mul_smul, sub_smul, one_smul] using this
-      rw [two_smul] at e1
-      nlinarith [e1, norm_nonneg ((P * R) • x - (R * P * R) • x)]
+    refine @eq_of_smul_eq_smul _ X _ _ _ _ fun x ↦ ?_
+    rw [← norm_sub_eq_zero_iff]
+    have e1 : ‖R • x‖ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ :=
+      calc
+        ‖R • x‖ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖(R * R) • x - R • P • R • x‖ + ‖(1 - R) • (1 - P) • R • x‖) := by
+          rw [h₁.Lnorm, h₃.Lnorm, h₃.Lnorm ((1 - P) • R • x), sub_smul 1 P, one_smul, smul_sub,
+            mul_smul]
+        _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖R • x - R • P • R • x‖ + ‖((1 - R) * R) • x - (1 - R) • P • R • x‖) := by
+          rw [h₃.proj.eq, sub_smul 1 P, one_smul, smul_sub, mul_smul]
+        _ = ‖R • P • R • x‖ + ‖(1 - R) • P • R • x‖ +
+            (‖R • x - R • P • R • x‖ + ‖(1 - R) • P • R • x‖) := by
+          rw [sub_mul, h₃.proj.eq, one_mul, sub_self, zero_smul, zero_sub, norm_neg]
+        _ = ‖R • P • R • x‖ + ‖R • x - R • P • R • x‖ + 2 • ‖(1 - R) • P • R • x‖ := by abel
+        _ ≥ ‖R • x‖ + 2 • ‖(P * R) • x - (R * P * R) • x‖ := by
+          rw [ge_iff_le]
+          have :=
+            add_le_add_left (norm_le_insert' (R • x) (R • P • R • x)) (2 • ‖(1 - R) • P • R • x‖)
+          simpa only [mul_smul, sub_smul, one_smul] using this
+    rw [two_smul] at e1
+    nlinarith [e1, norm_nonneg ((P * R) • x - (R * P * R) • x)]
   have QP_eq_QPQ : Q * P = Q * P * Q := by
     have e1 : Q * P - Q * P * Q = 0 := by
       calc
