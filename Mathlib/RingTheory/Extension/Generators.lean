@@ -783,6 +783,25 @@ lemma toAlgHom_ofComp_localizationAway (g : S) [IsLocalization.Away g T] :
       (rename Sum.inr (P.σ g) * X (Sum.inl ()) - 1) = C g * X () - 1 := by
   simp [Generators.Hom.toAlgHom, Generators.ofComp, aeval_rename]
 
+variable {ιS ιT : Type*} (GS : Algebra.Generators R S ιS) (GT : Algebra.Generators R T ιT)
+
+/-- Hom of generators induced by a compatible map of indices. -/
+noncomputable def homOfComm (f : ιS → ιT)
+    (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) : GS.Hom GT where
+  val s := MvPolynomial.X (f s)
+  aeval_val s := by simpa using congr_fun comm s
+
+lemma homOfComm_toExtensionHom_toAlgHom
+    (f : ιS → ιT) (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) :
+    (GS.homOfComm GT f comm).toExtensionHom.toAlgHom = MvPolynomial.rename f :=
+  (MvPolynomial.rename_eq_aeval _).symm
+
+omit [IsScalarTower R S T] in
+lemma defaultHom_eq_homOfComm : (self R S).defaultHom (self R T) =
+    homOfComm _ _ (algebraMap S T) rfl := by
+  ext
+  simp [homOfComm]
+
 end Hom
 
 end Algebra.Generators
