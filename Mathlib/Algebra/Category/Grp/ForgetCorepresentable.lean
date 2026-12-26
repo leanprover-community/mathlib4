@@ -81,7 +81,7 @@ instance AddCommGrpCat.forget_isCorepresentable :
 theorem uliftZMultiplesHom_apply_add (G : Type u) [AddCommGroup G] (x y : G) :
     uliftZMultiplesHom G (x + y) = uliftZMultiplesHom G x + uliftZMultiplesHom G y := by
   ext
-  simp only [uliftZMultiplesHom_apply_apply, smul_add, add_apply]
+  simp [smul_add]
 
 /-- The additive equivalence `(ℤ ⟶ G) ≃+ G` -/
 @[simps!]

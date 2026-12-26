@@ -301,7 +301,7 @@ lemma fundCircuit_restrict {R : Set α} (hIR : I ⊆ R) (heR : e ∈ R) (hR : R 
   refine closure_subset_closure_of_subset_closure ?_
   rw [restrict_closure_eq _ (hJI.trans hIR) hR] at heJ
   simp only [subset_inter_iff, inter_subset_right, and_true] at heJ
-  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton e) (hR heR)]) heJ
+  exact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton_self e) (hR heR)]) heJ
 
 @[simp] lemma fundCircuit_restrict_univ (M : Matroid α) :
     (M ↾ univ).fundCircuit e I = M.fundCircuit e I := by
@@ -459,12 +459,12 @@ lemma IsCircuit.strong_multi_elimination (hC₀ : M.IsCircuit C₀) (x : ι → 
       (iUnion_subset fun i ↦ subset_sdiff.2
         ⟨sdiff_subset.trans (subset_union_of_subset_right (subset_iUnion ..) _), ?_⟩)
     rw [disjoint_iff_forall_ne]
-    rintro _ he _ ⟨j, hj, rfl⟩ rfl
+    rintro - he - ⟨j, hj, rfl⟩ rfl
     obtain rfl : j = i := h_unique he.1
     simp at he
   · simpa [insert_eq_of_mem (h_mem i)] using hC i
   · rwa [sdiff_union_self, union_eq_self_of_subset_right]
-    rintro _ ⟨i, hi, rfl⟩
+    rintro - ⟨i, hi, rfl⟩
     exact h_mem_C₀ i
   · rintro ⟨i, hi, rfl⟩
     exact hzC _ (h_mem i)
