@@ -5,6 +5,7 @@ Authors: Bhavik Mehta, Yaël Dillies
 -/
 module
 
+public import Mathlib.Analysis.LocallyConvex.RCLike
 public import Mathlib.Analysis.RCLike.Extend
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
@@ -84,11 +85,11 @@ theorem separate_convex_open_set [TopologicalSpace E] [AddCommGroup E] [IsTopolo
       one_le_gauge_of_notMem (hs₁.starConvex hs₀)
         (absorbent_nhds_zero <| hs₂.mem_nhds hs₀).absorbs hx₀
 
-variable [TopologicalSpace E] [AddCommGroup E] [Module ℝ E]
-  {s t : Set E} {x y : E}
+variable [TopologicalSpace E] [AddCommGroup E] {s t : Set E} {x y : E}
+
 section
 
-variable [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
+variable [Module ℝ E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 
 /-- A version of the **Hahn-Banach theorem**: given disjoint convex sets `s`, `t` where `s` is open,
 there is a continuous linear functional which separates them. -/
@@ -256,52 +257,64 @@ end
 
 namespace RCLike
 
-variable [RCLike 𝕜] [Module 𝕜 E] [IsScalarTower ℝ 𝕜 E]
-variable [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
+open scoped ComplexOrder
+
+variable [RCLike 𝕜] [Module 𝕜 E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E]
 
 theorem separate_convex_open_set {s : Set E}
-    (hs₀ : (0 : E) ∈ s) (hs₁ : Convex ℝ s) (hs₂ : IsOpen s) {x₀ : E} (hx₀ : x₀ ∉ s) :
+    (hs₀ : (0 : E) ∈ s) (hs₁ : Convex 𝕜 s) (hs₂ : IsOpen s) {x₀ : E} (hx₀ : x₀ ∉ s) :
     ∃ f : StrongDual 𝕜 E, re (f x₀) = 1 ∧ ∀ x ∈ s, re (f x) < 1 := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨g, hg⟩ := _root_.separate_convex_open_set hs₀ hs₁ hs₂ hx₀
+  obtain ⟨g, hg⟩ := _root_.separate_convex_open_set hs₀ hs₁.of_rcLike hs₂ hx₀
   use g.extendRCLikeₗ
   simpa [g.extendRCLikeₗ_apply]
 
-theorem geometric_hahn_banach_open (hs₁ : Convex ℝ s) (hs₂ : IsOpen s) (ht : Convex ℝ t)
+theorem geometric_hahn_banach_open (hs₁ : Convex 𝕜 s) (hs₂ : IsOpen s) (ht : Convex 𝕜 t)
     (disj : Disjoint s t) : ∃ (f : StrongDual 𝕜 E) (u : ℝ), (∀ a ∈ s, re (f a) < u) ∧
     ∀ b ∈ t, u ≤ re (f b) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨f, u, h⟩ := _root_.geometric_hahn_banach_open hs₁ hs₂ ht disj
+  obtain ⟨f, u, h⟩ := _root_.geometric_hahn_banach_open hs₁.of_rcLike hs₂ ht.of_rcLike disj
   use f.extendRCLikeₗ
   simpa [f.extendRCLikeₗ_apply] using Exists.intro u h
 
-theorem geometric_hahn_banach_open_point (hs₁ : Convex ℝ s) (hs₂ : IsOpen s) (disj : x ∉ s) :
+theorem geometric_hahn_banach_open_point (hs₁ : Convex 𝕜 s) (hs₂ : IsOpen s) (disj : x ∉ s) :
     ∃ f : StrongDual 𝕜 E, ∀ a ∈ s, re (f a) < re (f x) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨f, h⟩ := _root_.geometric_hahn_banach_open_point hs₁ hs₂ disj
+  obtain ⟨f, h⟩ := _root_.geometric_hahn_banach_open_point hs₁.of_rcLike hs₂ disj
   use f.extendRCLikeₗ
   simpa [f.extendRCLikeₗ_apply]
 
-theorem geometric_hahn_banach_point_open (ht₁ : Convex ℝ t) (ht₂ : IsOpen t) (disj : x ∉ t) :
+theorem geometric_hahn_banach_point_open (ht₁ : Convex 𝕜 t) (ht₂ : IsOpen t) (disj : x ∉ t) :
     ∃ f : StrongDual 𝕜 E, ∀ b ∈ t, re (f x) < re (f b) :=
   let ⟨f, hf⟩ := geometric_hahn_banach_open_point ht₁ ht₂ disj
   ⟨-f, by simpa⟩
 
-theorem geometric_hahn_banach_open_open (hs₁ : Convex ℝ s) (hs₂ : IsOpen s)
-    (ht₁ : Convex ℝ t) (ht₃ : IsOpen t) (disj : Disjoint s t) :
+theorem geometric_hahn_banach_open_open (hs₁ : Convex 𝕜 s) (hs₂ : IsOpen s)
+    (ht₁ : Convex 𝕜 t) (ht₃ : IsOpen t) (disj : Disjoint s t) :
     ∃ (f : StrongDual 𝕜 E) (u : ℝ), (∀ a ∈ s, re (f a) < u) ∧ ∀ b ∈ t, u < re (f b) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨f, u, h⟩ := _root_.geometric_hahn_banach_open_open hs₁ hs₂ ht₁ ht₃ disj
+  obtain ⟨f, u, h⟩ := _root_.geometric_hahn_banach_open_open hs₁.of_rcLike hs₂ ht₁.of_rcLike ht₃
+    disj
   use f.extendRCLikeₗ
   simpa [f.extendRCLikeₗ_apply] using Exists.intro u h
 
 theorem geometric_hahn_banach_of_nonempty_interior
-  (hs : Convex ℝ s) (ht : Convex ℝ t) (hst : Disjoint (interior s) t)
+  (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) (hst : Disjoint (interior s) t)
     (hsint : (interior s).Nonempty) (htne : t.Nonempty) :
     ∃ (f : StrongDual 𝕜 E) (u : ℝ), f ≠ 0 ∧ (∀ a ∈ s, re (f a) ≤ u) ∧ ∀ b ∈ t, u ≤ re (f b) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
   obtain ⟨f, u, hfne, hA', hB'⟩ :=
-    _root_.geometric_hahn_banach_of_nonempty_interior hs ht hst hsint htne
+    _root_.geometric_hahn_banach_of_nonempty_interior hs.of_rcLike ht.of_rcLike hst hsint htne
   refine ⟨f.extendRCLikeₗ, u, fun hzero ↦ ?_, ?_, ?_⟩
   · exact hfne <| (StrongDual.extendRCLikeₗ (𝕜 := 𝕜)).injective (by simpa using hzero)
   · simpa [f.extendRCLikeₗ_apply] using hA'
@@ -311,7 +324,7 @@ theorem geometric_hahn_banach_of_nonempty_interior
 `𝕜`-linear functional weakly separates `s` and `t`. If `t` is nonempty, this follows from
 `geometric_hahn_banach_of_nonempty_interior`; if `t = ∅`, the zero functional works. -/
 theorem geometric_hahn_banach_of_nonempty_interior'
-  (hs : Convex ℝ s) (ht : Convex ℝ t) (hst : Disjoint (interior s) t)
+  (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) (hst : Disjoint (interior s) t)
     (hsint : (interior s).Nonempty) :
     ∃ (f : StrongDual 𝕜 E) (u : ℝ), (∀ a ∈ s, re (f a) ≤ u) ∧ ∀ b ∈ t, u ≤ re (f b) := by
   by_cases htne : t.Nonempty
@@ -326,38 +339,45 @@ theorem geometric_hahn_banach_of_nonempty_interior'
 /-- If `A` is convex with nonempty interior and `x ∉ interior A`, then there is a nonzero
 continuous `𝕜`-linear functional whose real part attains its maximum on `A` at `x`. -/
 theorem geometric_hahn_banach_of_nonempty_interior_point
-    {A : Set E} (hA : Convex ℝ A) (hxA : x ∉ interior A) (hAint : (interior A).Nonempty) :
+    {A : Set E} (hA : Convex 𝕜 A) (hxA : x ∉ interior A) (hAint : (interior A).Nonempty) :
     ∃ f : StrongDual 𝕜 E, f ≠ 0 ∧ ∀ a ∈ A, re (f a) ≤ re (f x) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨f, hfne, hA'⟩ := _root_.geometric_hahn_banach_of_nonempty_interior_point hA hxA hAint
+  obtain ⟨f, hfne, hA'⟩ := _root_.geometric_hahn_banach_of_nonempty_interior_point hA.of_rcLike hxA
+    hAint
   refine ⟨f.extendRCLikeₗ, fun hzero ↦ ?_, ?_⟩
   · exact hfne <| (StrongDual.extendRCLikeₗ (𝕜 := 𝕜)).injective (by simpa using hzero)
   · simpa [f.extendRCLikeₗ_apply] using hA'
 
-variable [LocallyConvexSpace ℝ E]
+variable [LocallyConvexSpace 𝕜 E]
 
-theorem geometric_hahn_banach_compact_closed (hs₁ : Convex ℝ s) (hs₂ : IsCompact s)
-    (ht₁ : Convex ℝ t) (ht₂ : IsClosed t) (disj : Disjoint s t) :
+theorem geometric_hahn_banach_compact_closed (hs₁ : Convex 𝕜 s) (hs₂ : IsCompact s)
+    (ht₁ : Convex 𝕜 t) (ht₂ : IsClosed t) (disj : Disjoint s t) :
     ∃ (f : StrongDual 𝕜 E) (u v : ℝ), (∀ a ∈ s, re (f a) < u) ∧ u < v ∧ ∀ b ∈ t, v < re (f b) := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
   have := IsScalarTower.continuousSMul (M := ℝ) (α := E) 𝕜
-  obtain ⟨g, u, v, h1⟩ := _root_.geometric_hahn_banach_compact_closed hs₁ hs₂ ht₁ ht₂ disj
+  have : LocallyConvexSpace ℝ E := ‹LocallyConvexSpace 𝕜 E›.of_rcLike
+  obtain ⟨g, u, v, h1⟩ :=
+    _root_.geometric_hahn_banach_compact_closed hs₁.of_rcLike hs₂ ht₁.of_rcLike ht₂ disj
   use g.extendRCLikeₗ
   simpa [g.extendRCLikeₗ_apply, exists_and_left] using ⟨u, h1.1, v, h1.2⟩
 
-theorem geometric_hahn_banach_closed_compact (hs₁ : Convex ℝ s) (hs₂ : IsClosed s)
-    (ht₁ : Convex ℝ t) (ht₂ : IsCompact t) (disj : Disjoint s t) :
+theorem geometric_hahn_banach_closed_compact (hs₁ : Convex 𝕜 s) (hs₂ : IsClosed s)
+    (ht₁ : Convex 𝕜 t) (ht₂ : IsCompact t) (disj : Disjoint s t) :
     ∃ (f : StrongDual 𝕜 E) (u v : ℝ), (∀ a ∈ s, re (f a) < u) ∧ u < v ∧ ∀ b ∈ t, v < re (f b) :=
   let ⟨f, s, t, hs, st, ht⟩ := geometric_hahn_banach_compact_closed ht₁ ht₂ hs₁ hs₂ disj.symm
   ⟨-f, -t, -s, by simpa using ht, by simpa using st, by simpa using hs⟩
 
-theorem geometric_hahn_banach_point_closed (ht₁ : Convex ℝ t) (ht₂ : IsClosed t)
+theorem geometric_hahn_banach_point_closed (ht₁ : Convex 𝕜 t) (ht₂ : IsClosed t)
     (disj : x ∉ t) : ∃ (f : StrongDual 𝕜 E) (u : ℝ), re (f x) < u ∧ ∀ b ∈ t, u < re (f b) :=
   let ⟨f, _u, v, ha, hst, hb⟩ :=
     geometric_hahn_banach_compact_closed (convex_singleton x) isCompact_singleton ht₁ ht₂
       (disjoint_singleton_left.2 disj)
   ⟨f, v, hst.trans' <| ha x <| mem_singleton_self _, hb⟩
 
-theorem geometric_hahn_banach_closed_point (hs₁ : Convex ℝ s) (hs₂ : IsClosed s)
+theorem geometric_hahn_banach_closed_point (hs₁ : Convex 𝕜 s) (hs₂ : IsClosed s)
     (disj : x ∉ s) : ∃ (f : StrongDual 𝕜 E) (u : ℝ), (∀ a ∈ s, re (f a) < u) ∧ u < re (f x) :=
   let ⟨f, s, _t, ha, hst, hb⟩ :=
     geometric_hahn_banach_closed_compact hs₁ hs₂ (convex_singleton x) isCompact_singleton
@@ -371,7 +391,7 @@ theorem geometric_hahn_banach_point_point [T1Space E] (hxy : x ≠ y) :
       (convex_singleton y) isClosed_singleton (disjoint_singleton.2 hxy)
   exact ⟨f, by linarith [hs x rfl, ht y rfl]⟩
 
-theorem iInter_halfSpaces_eq (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
+theorem iInter_halfSpaces_eq (hs₁ : Convex 𝕜 s) (hs₂ : IsClosed s) :
     ⋂ l : StrongDual 𝕜 E, { x | ∃ y ∈ s, re (l x) ≤ re (l y) } = s := by
   rw [Set.iInter_ofPred]
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx l => ⟨x, hx, le_rfl⟩
@@ -380,7 +400,7 @@ theorem iInter_halfSpaces_eq (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
   obtain ⟨y, hy, hxy⟩ := hx l
   exact ((hxy.trans_lt (hlA y hy)).trans hl).false
 
-theorem iInter_halfSpaces_eq' (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
+theorem iInter_halfSpaces_eq' (hs₁ : Convex 𝕜 s) (hs₂ : IsClosed s) :
     ⋂ (l : StrongDual 𝕜 E) (c : ℝ) (_ : ∀ y ∈ s, re (l y) ≤ c), { x | re (l x) ≤ c } = s := by
   simp_rw [Set.iInter_ofPred]
   refine Set.Subset.antisymm (fun x hx => ?_) fun x hx l c hc => hc x hx
@@ -389,7 +409,7 @@ theorem iInter_halfSpaces_eq' (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
   exact (hl.trans_le (hx l c (fun y hy ↦ (hls y hy).le))).false
 
 theorem iInter_countable_halfSpaces_eq [HereditarilyLindelofSpace E]
-    (hs₁ : Convex ℝ s) (hs₂ : IsClosed s) :
+    (hs₁ : Convex 𝕜 s) (hs₂ : IsClosed s) :
     ∃ l : ℕ → StrongDual 𝕜 E, ∃ c : ℕ → ℝ, ⋂ n, { x | re (l n x) ≤ c n } = s := by
   set ι := Σ (l : StrongDual 𝕜 E), { c : ℝ // ∀ y ∈ s, re (l y) ≤ c }
   set l : ι → StrongDual 𝕜 E := fun lc ↦ lc.1

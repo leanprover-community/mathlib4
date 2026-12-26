@@ -5,7 +5,7 @@ Authors: Moritz Doll
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.LocallyConvex.RCLike
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.Algebra.Module.IsCompatibleDual
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakBilin
@@ -224,16 +224,17 @@ end Topology
 
 section LocallyConvex
 
-variable [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
-variable [NormedSpace ℝ 𝕜] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]
+open scoped ComplexOrder
+
+variable [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
 
 /-- Not an instance, since `B` cannot be inferred. -/
 theorem LinearMap.IsWeak.locallyConvexSpace [TopologicalSpace E] (B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜)
-    [B.IsWeak] : LocallyConvexSpace ℝ E :=
+    [B.IsWeak] : LocallyConvexSpace 𝕜 E :=
   IsWeak.withSeminorms B |>.toLocallyConvexSpace
 
 instance WeakBilin.locallyConvexSpace {B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜} :
-    LocallyConvexSpace ℝ (WeakBilin B) :=
+    LocallyConvexSpace 𝕜 (WeakBilin B) :=
   LinearMap.IsWeak.locallyConvexSpace (WeakBilin.pairing B)
 
 end LocallyConvex

@@ -1,0 +1,75 @@
+/-
+Copyright (c) 2026 Jireh Loreaux. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Frédéric Dupuis, Moritz Doll, Anatole Dedecker, Jireh Loreaux
+-/
+module
+
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.RCLike.Basic
+
+/-! # Locally convex spaces over `RCLike` fields -/
+
+public section
+
+open scoped ComplexOrder
+
+variable {𝕜 E ι : Type*} [RCLike 𝕜]
+
+section Convex
+
+variable [AddCommMonoid E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] {s : Set E}
+
+lemma convex_RCLike_iff_convex_real : Convex 𝕜 s ↔ Convex ℝ s :=
+  ⟨Convex.lift ℝ, fun hs =>
+    convex_of_nonneg_surjective_algebraMap _ (fun _ => RCLike.nonneg_iff_exists_ofReal.mp) hs⟩
+
+alias ⟨Convex.of_rcLike, _⟩ := convex_RCLike_iff_convex_real
+
+variable (𝕜) in
+lemma Convex.rcLike (hs : Convex ℝ s) : Convex 𝕜 s :=
+  convex_RCLike_iff_convex_real.mpr hs
+
+end Convex
+
+section LocallyConvexSpace
+
+variable [AddCommMonoid E] [Module 𝕜 E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [TopologicalSpace E]
+
+lemma locallyConvexSpace_real_iff_rcLike : LocallyConvexSpace ℝ E ↔ LocallyConvexSpace 𝕜 E := by
+  simp only [locallyConvexSpace_iff, convex_RCLike_iff_convex_real (𝕜 := 𝕜)]
+
+alias ⟨_, LocallyConvexSpace.of_rcLike⟩ := locallyConvexSpace_real_iff_rcLike
+
+variable (𝕜) in
+lemma LocallyConvexSpace.rcLike (h : LocallyConvexSpace ℝ E) : LocallyConvexSpace 𝕜 E :=
+  locallyConvexSpace_real_iff_rcLike.mp h
+
+end LocallyConvexSpace
+
+section WithSeminorms
+
+variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
+
+theorem WithSeminorms.toLocallyConvexSpace {p : SeminormFamily 𝕜 E ι} (hp : WithSeminorms p) :
+    LocallyConvexSpace 𝕜 E := by
+  let : Module ℝ E := .restrictScalars ℝ 𝕜 E
+  have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
+  have := hp.isTopologicalAddGroup
+  apply LocallyConvexSpace.ofBasisZero 𝕜 E id fun s => s ∈ p.basisSets
+  · rw [hp.topology_eq_withSeminorms, AddGroupFilterBasis.nhds_eq _, AddGroupFilterBasis.N_zero]
+    exact FilterBasis.hasBasis _
+  · intro s hs
+    change s ∈ Set.iUnion _ at hs
+    simp_rw [Set.mem_iUnion, Set.mem_singleton_iff] at hs
+    rcases hs with ⟨I, r, -, rfl⟩
+    exact (Seminorm.convex_ball _ _ _).rcLike 𝕜
+
+instance (priority := low) [PolynormableSpace 𝕜 E] : LocallyConvexSpace 𝕜 E :=
+  PolynormableSpace.withSeminorms 𝕜 E |>.toLocallyConvexSpace
+
+end WithSeminorms
+
+instance NormedSpace.toLocallyConvexSpace [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] :
+    LocallyConvexSpace 𝕜 E :=
+  (norm_withSeminorms 𝕜 E).toLocallyConvexSpace

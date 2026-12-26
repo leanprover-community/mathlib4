@@ -44,20 +44,10 @@ class SeparatingDual (R V : Type*) [Ring R] [AddCommGroup V] [TopologicalSpace V
   /-- Any nonzero vector can be mapped by a continuous linear map to a nonzero scalar. -/
   exists_ne_zero' : ∀ (x : V), x ≠ 0 → ∃ f : StrongDual R V, f x ≠ 0
 
-instance {E : Type*} [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGroup E]
-    [Module ℝ E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] [T1Space E] : SeparatingDual ℝ E :=
-  ⟨fun x hx ↦ by
-    rcases geometric_hahn_banach_point_point hx.symm with ⟨f, hf⟩
-    simp only [map_zero] at hf
-    exact ⟨f, hf.ne'⟩⟩
-
-instance {E 𝕜 : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] : SeparatingDual 𝕜 E :=
-  ⟨fun x hx ↦
-    let : NormedSpace ℝ E := .restrictScalars ℝ 𝕜 E
-    let : Module ℝ E := .restrictScalars ℝ 𝕜 E
-    have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
-    have : LocallyConvexSpace ℝ E := NormedSpace.toLocallyConvexSpace' 𝕜
-    RCLike.geometric_hahn_banach_point_point hx |>.imp fun f hf hf' ↦ by simp [hf'] at hf⟩
+open scoped ComplexOrder in
+instance {𝕜 E : Type*} [RCLike 𝕜] [TopologicalSpace E] [AddCommGroup E] [IsTopologicalAddGroup E]
+    [Module 𝕜 E] [ContinuousSMul 𝕜 E] [LocallyConvexSpace 𝕜 E] [T1Space E] : SeparatingDual 𝕜 E :=
+  ⟨fun _ hx ↦ RCLike.geometric_hahn_banach_point_point hx |>.imp fun f hf hf' ↦ by simp [hf'] at hf⟩
 
 namespace SeparatingDual
 

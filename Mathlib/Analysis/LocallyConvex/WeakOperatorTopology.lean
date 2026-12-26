@@ -410,11 +410,6 @@ lemma hasBasis_seminorms :
     (𝓝 (0 : E →SWOT[σ] F)).HasBasis (· ∈ (seminormFamily σ E F).basisSets) id :=
   withSeminorms.hasBasis
 
-instance instLocallyConvexSpace [NormedSpace ℝ 𝕜₂] [Module ℝ (E →SWOT[σ] F)]
-    [IsScalarTower ℝ 𝕜₂ (E →SWOT[σ] F)] :
-    LocallyConvexSpace ℝ (E →SWOT[σ] F) :=
-  withSeminorms.toLocallyConvexSpace
-
 end Seminorms
 
 section toWOT_continuous
@@ -531,5 +526,19 @@ instance : IsSemitopologicalRing (F →WOT[𝕜₂] F) where
   continuous_mul_const {_} := by simp_rw [mul_eq_comp]; fun_prop
 
 end Comp
+
+end ContinuousLinearMapWOT
+
+namespace ContinuousLinearMapWOT
+
+open scoped ComplexOrder
+
+variable {𝕜₁ 𝕜₂ : Type*} [NormedField 𝕜₁] [RCLike 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} {E F : Type*}
+  [AddCommGroup E] [TopologicalSpace E] [Module 𝕜₁ E]
+  [AddCommGroup F] [TopologicalSpace F] [Module 𝕜₂ F]
+  [IsTopologicalAddGroup F] [ContinuousConstSMul 𝕜₂ F]
+
+instance instLocallyConvexSpace : LocallyConvexSpace 𝕜₂ (E →SWOT[σ] F) :=
+  withSeminorms.toLocallyConvexSpace
 
 end ContinuousLinearMapWOT
