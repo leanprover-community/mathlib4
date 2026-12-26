@@ -16,7 +16,7 @@ import Mathlib.Topology.Order.T5
 In this file we prove the purely topological part of Rolle's Theorem:
 a function that is continuous on an interval `[a, b]`, `a < b`,
 has a local extremum at a point `x ∈ (a, b)` provided that `f(a)=f(b)`.
-We also prove several variations of this statement.
+We also treat the case of equal limits at `atBot` and `atTop`.
 
 In `Mathlib/Analysis/Calculus/LocalExtr/Rolle` we use these lemmas
 to prove several versions of Rolle's Theorem from calculus.
@@ -119,3 +119,48 @@ lemma exists_isLocalExtr_uIoo_of_tendsto (hab : a ≠ b) (hfc : ContinuousOn f (
     ∃ c ∈ uIoo a b, IsLocalExtr f c :=
   let ⟨c, cmem, hc⟩ := exists_isExtrOn_uIoo_of_tendsto hab hfc ha hb
   ⟨c, cmem, hc.isLocalExtr <| Ioo_mem_nhds cmem.1 cmem.2⟩
+
+omit [DenselyOrdered X] in
+private lemma exists_isMaxOn_univ_of_lt_of_tendsto {x : X} (hc : Continuous f)
+    (ha : Tendsto f atBot (𝓝 l)) (hb : Tendsto f atTop (𝓝 l)) (hx : l < f x) :
+    ∃ c, IsMaxOn f univ c := by
+  obtain ⟨a, ha⟩ := eventually_atBot.1 (ha.eventually (Iio_mem_nhds hx))
+  obtain ⟨b, hb⟩ := eventually_atTop.1 (hb.eventually (Iio_mem_nhds hx))
+  have hax : a < x := lt_of_not_ge fun h ↦ (lt_irrefl _) (ha x h)
+  have hxb : x < b := lt_of_not_ge fun h ↦ (lt_irrefl _) (hb x h)
+  have hmem : x ∈ Icc a b := ⟨hax.le, hxb.le⟩
+  obtain ⟨c, _, hm⟩ := isCompact_Icc.exists_isMaxOn ⟨x, hmem⟩ hc.continuousOn
+  refine ⟨c, fun y _ ↦ ?_⟩
+  rcases le_total y a with h | h
+  · exact (ha y h).le.trans (hm hmem)
+  rcases le_total b y with h' | h'
+  · exact (hb y h').le.trans (hm hmem)
+  exact hm ⟨h, h'⟩
+
+omit [DenselyOrdered X] in
+/-- A continuous function has a global extremum if it has the same limit at
+`atBot` and `atTop`. -/
+theorem exists_isExtrOn_univ_of_tendsto_atBot_atTop
+    [Nonempty X]
+    (hc : Continuous f) (ha : Tendsto f atBot (𝓝 l)) (hb : Tendsto f atTop (𝓝 l)) :
+    ∃ c, IsExtrOn f univ c := by
+  by_cases h : ∀ x, f x = l
+  · obtain ⟨c⟩ := ‹Nonempty X›
+    exact ⟨c, Or.inr fun x _ ↦ ((h x).trans (h c).symm).le⟩
+  obtain ⟨x, hx⟩ := not_forall.mp h
+  rcases lt_or_gt_of_ne hx with hlt | hgt
+  · obtain ⟨c, hm⟩ := exists_isMaxOn_univ_of_lt_of_tendsto (Y := Yᵒᵈ) (f := f)
+      (l := l) (x := x) hc ha hb hlt
+    exact ⟨c, Or.inl hm⟩
+  obtain ⟨c, hm⟩ := exists_isMaxOn_univ_of_lt_of_tendsto (x := x) hc ha hb hgt
+  exact ⟨c, Or.inr hm⟩
+
+omit [DenselyOrdered X] in
+/-- A continuous function has a local extremum if it has the same limit at
+`atBot` and `atTop`. -/
+theorem exists_isLocalExtr_of_tendsto_atBot_atTop
+    [Nonempty X]
+    (hc : Continuous f) (ha : Tendsto f atBot (𝓝 l)) (hb : Tendsto f atTop (𝓝 l)) :
+    ∃ c, IsLocalExtr f c :=
+  let ⟨c, hm⟩ := exists_isExtrOn_univ_of_tendsto_atBot_atTop hc ha hb
+  ⟨c, hm.isLocalExtr univ_mem⟩
