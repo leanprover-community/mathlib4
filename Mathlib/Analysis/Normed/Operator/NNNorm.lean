@@ -174,18 +174,17 @@ theorem AntilipschitzWith.of_nnNorm_sub_lt {f g : E →SL[σ₁₂] F} {K : ℝ�
     AntilipschitzWith (K⁻¹ - ‖g - f‖₊)⁻¹ g :=
   hf.add_sub_lipschitzWith (g - f).lipschitzWith hfg
 
-/-- If `f` is an antilipschitz continuous linear map, then all continuous linear maps in a
-neighbourhood of `f` are antilipschitz with a common constant. -/
-theorem AntilipschitzWith.exists_eventually_nhds {f : E →SL[σ₁₂] F} {K : ℝ≥0}
-    (hf : AntilipschitzWith K f) :
-    ∃ K' : ℝ≥0, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
-  have hK : 0 < (K + 1)⁻¹ := by positivity
-  refine ⟨((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, ?_⟩
-  filter_upwards [ball_mem_nhds f (NNReal.coe_pos.2 (half_pos hK))] with g hg
-  have hg : ‖g - f‖₊ < (K + 1)⁻¹ / 2 := mem_ball_iff_norm.1 hg
-  refine ((hf.weaken le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK))).weaken ?_
-  gcongr
-  exact tsub_pos_of_lt (half_lt_self hK)
+/-- If a continuous linear map `f` is antilipschitz with constant `K`, then for every `K' > K` all
+continuous linear maps in a neighbourhood of `f` are antilipschitz with constant `K'`. -/
+theorem AntilipschitzWith.eventually_nhds {f : E →SL[σ₁₂] F} {K K' : ℝ≥0} (hK : K < K')
+    (hf : AntilipschitzWith K f) : ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
+  obtain ⟨L, hKL, hLK'⟩ := exists_between hK
+  have hL : 0 < L := hKL.pos
+  have hr : 0 < L⁻¹ - K'⁻¹ := tsub_pos_of_lt ((inv_lt_inv₀ (hL.trans hLK') hL).2 hLK')
+  filter_upwards [ball_mem_nhds f (NNReal.coe_pos.2 hr)] with g hg
+  have hg : ‖g - f‖₊ < L⁻¹ - K'⁻¹ := mem_ball_iff_norm.1 hg
+  exact ((hf.mono hKL.le).of_nnNorm_sub_lt (hg.trans_le tsub_le_self)).mono <|
+    inv_le_of_inv_le₀ (hL.trans hLK') (le_tsub_of_add_le_right (lt_tsub_iff_left.1 hg).le)
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {A : X → E →SL[σ₁₂] F}
 
@@ -197,11 +196,10 @@ theorem IsCompact.exists_antilipschitzWith (hs : IsCompact s) (hA : ContinuousOn
   refine hs.induction_on (p := fun t ↦ ∃ K, ∀ x ∈ t, AntilipschitzWith K (A x))
     ⟨0, by simp⟩ (fun t u htu ⟨K, hK⟩ ↦ ⟨K, fun x hx ↦ hK x (htu hx)⟩) ?_ fun x hx ↦ ?_
   · rintro t u ⟨K, hK⟩ ⟨L, hL⟩
-    exact ⟨max K L, fun x hx ↦ hx.elim (fun hx ↦ (hK x hx).weaken (le_max_left _ _))
-      fun hx ↦ (hL x hx).weaken (le_max_right _ _)⟩
+    exact ⟨max K L, fun x hx ↦ hx.elim (fun hx ↦ (hK x hx).mono (le_max_left _ _))
+      fun hx ↦ (hL x hx).mono (le_max_right _ _)⟩
   · obtain ⟨K, hK⟩ := h x hx
-    obtain ⟨K', hK'⟩ := hK.exists_eventually_nhds
-    exact ⟨_, (hA x hx).eventually hK', K', fun y hy ↦ hy⟩
+    exact ⟨_, (hA x hx).eventually (hK.eventually_nhds (lt_add_one K)), K + 1, fun y hy ↦ hy⟩
 
 /-- If each member of a continuous family of continuous linear maps over a compact set is
 antilipschitz, then all maps uniformly close to the family are antilipschitz with a common
@@ -214,7 +212,7 @@ theorem IsCompact.exists_antilipschitzWith_of_norm_sub_lt (hs : IsCompact s)
   refine ⟨((K + 1)⁻¹ / 2 : ℝ≥0), NNReal.coe_pos.2 (half_pos hK'),
     ((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, fun x hx g hg ↦ ?_⟩
   have hg : ‖g - A x‖₊ < (K + 1)⁻¹ / 2 := hg
-  refine (((hK x hx).weaken le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK'))).weaken ?_
+  refine (((hK x hx).mono le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK'))).mono ?_
   gcongr
   exact tsub_pos_of_lt (half_lt_self hK')
 
