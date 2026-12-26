@@ -50,7 +50,7 @@ theorem isClique_iff : G.IsClique s ↔ s.Pairwise G.Adj :=
   Iff.rfl
 
 lemma not_isClique_iff : ¬ G.IsClique s ↔ ∃ (v w : s), v ≠ w ∧ ¬ G.Adj v w := by
-  aesop (add simp [isClique_iff, Set.Pairwise])
+  aesop (add simp [Set.Pairwise])
 
 variable {G} in
 @[simp]
@@ -76,7 +76,7 @@ lemma isClique_empty : G.IsClique ∅ := by simp
 
 lemma isClique_singleton (a : α) : G.IsClique {a} := by simp
 
-theorem IsClique.of_subsingleton {G : SimpleGraph α} (hs : s.Subsingleton) : G.IsClique s :=
+theorem IsClique.of_subsingleton (hs : s.Subsingleton) : G.IsClique s :=
   hs.pairwise G.Adj
 
 lemma isClique_pair : G.IsClique {a, b} ↔ a ≠ b → G.Adj a b :=
@@ -95,8 +95,7 @@ lemma isClique_insert_of_notMem (ha : a ∉ s) :
 
 lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a b) :
     G.IsClique (insert a s) :=
-  have := G.symm
-  hs.insert_of_symm h
+  isClique_insert.mpr ⟨hs, h⟩
 
 @[gcongr]
 theorem IsClique.mono (h : G ≤ H) : G.IsClique s → H.IsClique s := Set.Pairwise.mono' h
@@ -123,10 +122,10 @@ protected theorem IsClique.map (h : G.IsClique s) {f : α ↪ β} : (G.map f).Is
   rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
   exact ⟨hab, a, b, h ha hb <| ne_of_apply_ne _ hab, rfl, rfl⟩
 
-theorem IsClique.inter_left {s : Set α} (hs : G.IsClique s) (t : Set α) : G.IsClique <| s ∩ t :=
+theorem IsClique.inter_left (hs : G.IsClique s) (t : Set α) : G.IsClique <| s ∩ t :=
   Set.Pairwise.inter_left hs t
 
-theorem IsClique.inter_right {s : Set α} (hs : G.IsClique s) (t : Set α) : G.IsClique <| t ∩ s :=
+theorem IsClique.inter_right (hs : G.IsClique s) (t : Set α) : G.IsClique <| t ∩ s :=
   Set.Pairwise.inter_right hs t
 
 theorem isClique_sUnion {S : Set (Set α)} (hd : DirectedOn (· ⊆ ·) S) :
@@ -201,13 +200,13 @@ theorem IsClique.of_induce {S : Subgraph G} {F : Set α} {A : Set F}
   intro _ ⟨_, ainA⟩ _ ⟨_, binA⟩ anb
   exact S.adj_sub (c ainA binA (Subtype.coe_ne_coe.mp anb)).2.2
 
-lemma IsClique.sdiff_of_sup_edge {v w : α} {s : Set α} (hc : (G ⊔ edge v w).IsClique s) :
+lemma IsClique.sdiff_of_sup_edge {v w : α} (hc : (G ⊔ edge v w).IsClique s) :
     G.IsClique (s \ {v}) := by
   intro _ hx _ hy hxy
   have := hc hx.1 hy.1 hxy
   simp_all [sup_adj, edge_adj]
 
-lemma isClique_sup_edge_of_ne_sdiff {v w : α} {s : Set α} (h : v ≠ w) (hv : G.IsClique (s \ {v}))
+lemma isClique_sup_edge_of_ne_sdiff {v w : α} (h : v ≠ w) (hv : G.IsClique (s \ {v}))
     (hw : G.IsClique (s \ {w})) : (G ⊔ edge v w).IsClique s := by
   intro x hx y hy hxy
   by_cases h' : x ∈ s \ {v} ∧ y ∈ s \ {v} ∨ x ∈ s \ {w} ∧ y ∈ s \ {w}
@@ -216,7 +215,7 @@ lemma isClique_sup_edge_of_ne_sdiff {v w : α} {s : Set α} (h : v ≠ w) (hv : 
     · exact hw.mono le_sup_left hx hy hxy
   · exact Or.inr ⟨by by_cases x = v <;> aesop, hxy⟩
 
-lemma isClique_sup_edge_of_ne_iff {v w : α} {s : Set α} (h : v ≠ w) :
+lemma isClique_sup_edge_of_ne_iff {v w : α} (h : v ≠ w) :
     (G ⊔ edge v w).IsClique s ↔ G.IsClique (s \ {v}) ∧ G.IsClique (s \ {w}) :=
   ⟨fun h' ↦ ⟨h'.sdiff_of_sup_edge, (edge_comm .. ▸ h').sdiff_of_sup_edge⟩,
     fun h' ↦ isClique_sup_edge_of_ne_sdiff h h'.1 h'.2⟩
