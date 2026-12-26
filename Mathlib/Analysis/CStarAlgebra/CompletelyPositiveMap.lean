@@ -170,7 +170,7 @@ protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃
     map_cstarMatrix_nonneg' k M hM := by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_comp, coe_toLinearMap,
         ← CStarMatrix.map_map]
-      exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ 
+      exact CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _
         (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM) }
 
 lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
@@ -193,7 +193,7 @@ instance : Add (A₁ →CP A₂) where
   add f g := .mk (f.toLinearMap + g.toLinearMap) fun k M hM => by
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_add, coe_toLinearMap,
         CStarMatrix.map_add]
-      exact add_nonneg (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM) 
+      exact add_nonneg (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
         (CompletelyPositiveMapClass.map_cstarMatrix_nonneg _ _ hM)
 
 instance : IsAddApply (A₁ →CP A₂) where
@@ -209,7 +209,7 @@ instance : SMul ℕ (A₁ →CP A₂) where
     | succ n ih =>
       simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearMap.coe_smul, coe_toLinearMap,
         CStarMatrix.map_smul, add_smul, one_smul, LinearMap.coe_add, CStarMatrix.map_add] at ih ⊢
-      exact add_nonneg 
+      exact add_nonneg
         (smul_nonneg (Nat.zero_le n) (CompletelyPositiveMapClass.map_cstarMatrix_nonneg f M h))
         (CompletelyPositiveMapClass.map_cstarMatrix_nonneg f M h)
 
