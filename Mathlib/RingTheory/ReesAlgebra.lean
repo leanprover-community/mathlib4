@@ -161,3 +161,56 @@ lemma mem_map_algebraMap_reesAlgebra_iff (f : reesAlgebra I) :
       | add s1 hs1 s2 hs2 mem1 mem2 => simpa using add_mem mem1 mem2
     apply this
     simpa [pow_succ'] using h i
+
+/-- The associated ring with respect to an ideal `I`. -/
+abbrev associatedGraded (I : Ideal R) : Type u :=
+  (reesAlgebra I) ⧸ I.map (algebraMap R (reesAlgebra I))
+
+/-- The canonical morphism from `reesAlgebra` to associated graded ring. -/
+noncomputable abbrev reesAlgebraToAssociatedGraded (I : Ideal R) :
+    (reesAlgebra I) →+* associatedGraded I :=
+  Ideal.Quotient.mk (I.map (algebraMap R (reesAlgebra I)))
+
+/-- The ideal `⨁ i, J ⊓ Iⁱ / J ⊓ Iⁱ⁺¹` corresponding to an ideal `J` of `R`. -/
+noncomputable abbrev Ideal.toAssociatedGraded (J I : Ideal R) : Ideal (associatedGraded I) :=
+  ((J.map Polynomial.C).comap (reesAlgebra I).val).map (reesAlgebraToAssociatedGraded I)
+
+variable (I) in
+lemma exists_monomial_span_of_toAssociatedGraded_fg (J : Ideal R)
+    (fg : (J.toAssociatedGraded I).FG) :
+    ∃ (ι : Type u) (f : ι → reesAlgebra I) (deg : ι → ℕ) (coeff : ι → R), Finite ι ∧
+      (∀ i : ι, (f i).val = monomial (deg i) (coeff i)) ∧ (∀ i : ι, coeff i ∈ J) ∧
+        (Ideal.span (Set.range f)).map (reesAlgebraToAssociatedGraded I) =
+          J.toAssociatedGraded I := by
+  obtain ⟨s, hs⟩ := fg
+  have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ hs ▸ Ideal.subset_span hx
+  choose g g_spec using fun (x : s) ↦
+    (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp (smem x.val x.property)
+  let ι := Sigma (fun (x : s) ↦ (g x).val.support)
+  let deg : ι → ℕ := fun ⟨i, j⟩ ↦ j
+  let coeff : ι → R := fun ⟨i, j⟩ ↦ (g i).val.coeff j.val
+  have monomial_mem (i : ι) : monomial (deg i) (coeff i) ∈ reesAlgebra I :=
+    reesAlgebra.monomial_coeff_mem (g i.1) i.2
+  have monomial_mem' (i : ι) : monomial (deg i) (coeff i) ∈ J.map C := by
+    match i with
+    | ⟨i, j⟩ => simpa [Polynomial.monomial_mem_map_C_iff, coeff]
+      using Ideal.mem_map_C_iff.mp (Ideal.mem_comap.mp (g_spec i).1) j
+  let f : ι → reesAlgebra I := fun i ↦ ⟨monomial (deg i) (coeff i), monomial_mem i⟩
+  use ι, f, deg, coeff
+  refine ⟨inferInstance, fun i ↦ rfl, fun ⟨i, j⟩ ↦ ?_, le_antisymm ?_ ?_⟩
+  · exact Ideal.mem_map_C_iff.mp (g_spec i).1 j
+  · simp only [Ideal.map_span, Ideal.span_le, Set.image_subset_iff]
+    rintro x ⟨y, hy⟩
+    apply Ideal.mem_map_of_mem
+    simpa [← hy] using monomial_mem' y
+  · simp only [← hs, Ideal.span_le]
+    intro x hx
+    have : _ = x := (g_spec ⟨x, hx⟩).2
+    rw [← this]
+    apply Ideal.mem_map_of_mem
+    have : g ⟨x, hx⟩ =
+      ∑ j, ⟨monomial (deg ⟨⟨x, hx⟩, j⟩) (coeff ⟨⟨x, hx⟩, j⟩), monomial_mem ⟨⟨x, hx⟩, j⟩⟩ :=
+      (reesAlgebra.as_sum_support _).trans (Finset.sum_attach _ _).symm
+    rw [this]
+    apply sum_mem (fun i hi ↦ Ideal.subset_span ?_)
+    exact ⟨⟨⟨x, hx⟩, i⟩, rfl⟩
