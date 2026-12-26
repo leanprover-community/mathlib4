@@ -6,7 +6,9 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.SetTheory.Cardinal.Continuum
 
+import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.UrysohnsLemma
 
 /-!
@@ -36,6 +38,8 @@ assuming additionally that `s` has finite measure.
   finite measure set can be approximated from inside by level sets of continuous
   compactly supported functions. This property is also known as completion-regularity of Haar
   measures.
+* `exists_normal_subgroup_card_quotient_le_continuum`: in a σ-compact locally compact group, a null
+  set is contained in a null set invariant under a normal subgroup of index at most continuum.
 -/
 
 @[expose] public section
@@ -311,6 +315,106 @@ theorem innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group :
       K_comp.measure_lt_top.ne
 
 end IsTopologicalGroup
+
+section Quotient
+
+open Cardinal TopologicalSpace
+
+universe u v
+
+variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [LocallyCompactSpace G] [SigmaCompactSpace G]
+
+/-- In a σ-compact locally compact group, `κ`-many continuous functions are invariant
+under a normal subgroup of index at most `𝔠 ^ κ`. -/
+@[to_additive /-- In a σ-compact locally compact group, `κ`-many continuous functions are invariant
+under a normal subgroup of index at most `𝔠 ^ κ`. -/]
+lemma exists_normal_subgroup_forall_mul_eq {ι : Type v} {g : ι → G → ℝ}
+    (hg : ∀ i, Continuous (g i)) :
+    ∃ K : Subgroup G, K.Normal ∧ lift.{v} #(G ⧸ K) ≤ 𝔠 ^ lift.{u} #ι ∧
+      ∀ i, ∀ x, ∀ k ∈ K, g i (x * k) = g i x := by
+  let K : Subgroup G :=
+    { carrier := {k | ∀ i x y, g i (x * k * y) = g i (x * y)}
+      one_mem' := by simp
+      mul_mem' {a b} ha hb i x y := by
+        rw [← mul_assoc, hb, ha]
+      inv_mem' {a} ha i x y := by simpa using (ha i (x * a⁻¹) y).symm }
+  let Φ (i : ι) : C(G, C(G × G, ℝ)) :=
+    ContinuousMap.curry ⟨fun p : G × G × G ↦ g i (p.2.1 * p.1 * p.2.2), by fun_prop⟩
+  have hΦK {a b : G} (h : ∀ i, Φ i a = Φ i b) : a⁻¹ * b ∈ K := by
+    intro i x y
+    simpa [Φ, mul_assoc] using congr($((h i).symm) (x * a⁻¹, y))
+  refine ⟨K, ⟨fun k hk a i x y ↦ ?_⟩, ?_, fun i x k hk ↦ by simpa using hk i x 1⟩
+  · simpa [mul_assoc] using hk i (x * a) (a⁻¹ * y)
+  · have key (i : ι) : ∃ e : range (Φ i) → ℕ → Bool, Function.Injective e := by
+      have hsep : IsSeparable (range (Φ i)) := by
+        let := metrizableSpaceMetric C(G × G, ℝ)
+        rw [← image_univ, ← iUnion_compactCovering, image_iUnion]
+        exact .iUnion fun n ↦
+          ((isCompact_compactCovering G n).image (Φ i).continuous).isSeparable
+      have := hsep.secondCountableTopology
+      let : MeasurableSpace (range (Φ i)) := borel _
+      have : BorelSpace (range (Φ i)) := ⟨rfl⟩
+      obtain ⟨e, -, he⟩ :=
+        MeasurableSpace.measurable_injection_nat_bool_of_countablySeparated (range (Φ i))
+      exact ⟨e, he⟩
+    choose e he using key
+    have hinj : Function.Injective
+        fun (q : G ⧸ K) i ↦ e i ⟨Φ i q.out, mem_range_self _⟩ := fun p q hpq ↦ by
+      have := QuotientGroup.eq.2 <| hΦK fun i ↦ congrArg Subtype.val (he i (congr_fun hpq i))
+      simpa using this
+    simpa using lift_mk_le_lift_mk_of_injective hinj
+
+variable [MeasurableSpace G] [BorelSpace G]
+
+/-- In a σ-compact locally compact group, a null set is contained in a null set invariant under a
+normal subgroup of index at most continuum. -/
+@[to_additive /-- In a σ-compact locally compact additive group, a null set is contained in a null
+set invariant under a normal subgroup of index at most continuum. -/]
+theorem exists_normal_subgroup_card_quotient_le_continuum (μ : Measure G) [μ.IsHaarMeasure]
+    [μ.InnerRegularCompactLTTop] {N : Set G} (hN : μ N = 0) :
+    ∃ (K : Subgroup G) (Z : Set G), K.Normal ∧ #(G ⧸ K) ≤ 𝔠 ∧ N ⊆ Z ∧ μ Z = 0 ∧
+      ∀ z ∈ Z, ∀ k ∈ K, z * k ∈ Z := by
+  let A (i : ℕ) : Set G := spanningSets μ i \ toMeasurable μ N
+  have hA (i : ℕ) : MeasurableSet (A i) :=
+    (measurableSet_spanningSets μ i).diff (measurableSet_toMeasurable μ N)
+  have hA' (i : ℕ) : μ (A i) ≠ ∞ :=
+    measure_ne_top_of_subset sdiff_subset (measure_spanningSets_lt_top μ i).ne
+  have approx (p : ℕ × ℕ) : ∃ g : G → ℝ, Continuous g ∧ g ⁻¹' {1} ⊆ A p.1 ∧
+      μ (A p.1 \ g ⁻¹' {1}) ≤ (p.2 : ℝ≥0∞)⁻¹ := by
+    by_cases h₀ : μ (A p.1) = 0
+    · exact ⟨0, continuous_const, fun x hx ↦ (zero_ne_one hx).elim, by
+        rw [measure_mono_null sdiff_subset h₀]; exact zero_le⟩
+    obtain ⟨_, hsub, ⟨g, hg, -, rfl⟩, hlt⟩ :=
+      innerRegularWRT_preimage_one_hasCompactSupport_measure_ne_top_of_group (μ := μ)
+        ⟨hA p.1, hA' p.1⟩ (μ (A p.1) - (p.2 : ℝ≥0∞)⁻¹)
+        (ENNReal.sub_lt_self (hA' _) h₀ (by simp))
+    refine ⟨g, hg, hsub, ?_⟩
+    rw [measure_sdiff hsub (hg.measurable (measurableSet_singleton 1)).nullMeasurableSet
+      (measure_ne_top_of_subset hsub (hA' _)), tsub_le_iff_left]
+    exact tsub_le_iff_right.1 hlt.le
+  choose g hg hgA hμg using approx
+  obtain ⟨K, hK, hKc, hgK⟩ := exists_normal_subgroup_forall_mul_eq hg
+  refine ⟨K, (⋃ p, g p ⁻¹' {1})ᶜ, hK, by simpa using hKc, ?_, ?_, fun z hz k hk ↦ ?_⟩
+  · intro x hx h
+    obtain ⟨p, hp⟩ := mem_iUnion.1 h
+    exact (hgA p hp).2 (subset_toMeasurable μ N hx)
+  · have hsub : (⋃ p, g p ⁻¹' {1})ᶜ ⊆ toMeasurable μ N ∪ ⋃ i, ⋂ m, (A i \ g (i, m) ⁻¹' {1}) := by
+      intro x hx
+      by_cases hxN : x ∈ toMeasurable μ N
+      · exact .inl hxN
+      · refine .inr <| mem_iUnion.2 ⟨spanningSetsIndex μ x, mem_iInter.2 fun m ↦
+          ⟨⟨mem_spanningSetsIndex μ x, hxN⟩, fun h ↦ hx <| mem_iUnion.2 ⟨_, h⟩⟩⟩
+    refine measure_mono_null hsub <| measure_union_null (by simpa using hN) <|
+      measure_iUnion_null fun i ↦ ?_
+    refine le_antisymm (ge_of_tendsto' ENNReal.tendsto_inv_nat_nhds_zero fun m ↦ ?_) zero_le
+    exact (measure_mono <| iInter_subset _ m).trans (hμg (i, m))
+  · simp only [mem_compl_iff, mem_iUnion, mem_preimage, not_exists] at hz ⊢
+    intro p
+    rw [hgK p z k hk]
+    exact hz p
+
+end Quotient
 
 end Measure
 

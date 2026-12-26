@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.MetricSpace.Polish
 public import Mathlib.Topology.Perfect
 
+import Mathlib.SetTheory.Cardinal.Continuum
 import Mathlib.Topology.MetricSpace.CantorScheme
 import Mathlib.Topology.Metrizable.Real
 
@@ -21,6 +22,7 @@ including a version of the Cantor-Bendixson Theorem.
 
 * `Perfect.exists_nat_bool_injection`: A perfect nonempty set in a complete metric space
   admits an embedding from the Cantor space.
+* `exists_bernstein_set`: Existence of a Bernstein set in a Polish space.
 
 ## References
 
@@ -140,3 +142,42 @@ theorem IsClosed.exists_nat_bool_injection_of_not_countable {X : Type*} [Topolog
   obtain ⟨D, hD, Dnonempty, hDC⟩ := exists_perfect_nonempty_of_isClosed_of_not_countable hC hunc
   obtain ⟨f, hfD, hf⟩ := hD.exists_nat_bool_injection Dnonempty
   exact ⟨f, hfD.trans hDC, hf⟩
+
+open Cardinal TopologicalSpace in
+/-- Existence of a **Bernstein set**: every Polish space has a subset such that neither it nor
+its complement contains an uncountable closed set. -/
+theorem exists_bernstein_set (X : Type*) [TopologicalSpace X] [PolishSpace X] :
+    ∃ T : Set X, ∀ P : Set X, IsClosed P → ¬ P.Countable → (P ∩ T).Nonempty ∧ (P \ T).Nonempty := by
+  let ι := {P : Set X // IsClosed P ∧ ¬ P.Countable}
+  have hι : #(ι × Bool) ≤ 𝔠 := by
+    have h₁ : #ι ≤ 𝔠 := by
+      have : Injective fun P : ι ↦ {n : countableBasis X | Disjoint (n : Set X) P} := by
+        rintro ⟨P, hP, _⟩ ⟨Q, hQ, _⟩ h
+        have key {P Q : Set X} (hP : IsClosed P)
+            (h : ∀ n ∈ countableBasis X, Disjoint n P → Disjoint n Q) : Q ⊆ P := by
+          intro x hxQ
+          by_contra hxP
+          obtain ⟨n, hn, hxn, hnP⟩ :=
+            (isBasis_countableBasis X).exists_subset_of_mem_open hxP hP.isOpen_compl
+          exact disjoint_left.1 (h n hn <| disjoint_left.2 fun y hy ↦ hnP hy) hxn hxQ
+        simp only [Set.ext_iff, mem_ofPred_eq, Subtype.forall] at h
+        exact Subtype.ext <| (key hQ fun n hn ↦ (h n hn).2).antisymm (key hP fun n hn ↦ (h n hn).1)
+      refine (mk_le_of_injective this).trans ?_
+      rw [mk_set, ← two_power_aleph0]
+      exact power_le_power_left two_ne_zero mk_le_aleph0
+    rw [mk_prod, ← continuum_mul_self]
+    exact mul_le_mul' (lift_le_continuum.2 h₁)
+      (lift_le_continuum.2 <| mk_le_aleph0.trans aleph0_le_continuum)
+  obtain ⟨x, hx, hxP⟩ := Cardinal.exists_injective_forall_mem
+      (s := fun i : ι × Bool ↦ (i.1 : Set X)) <| by
+    rintro ⟨⟨P, hP, hPc⟩, b⟩
+    obtain ⟨g, hgP, -, hg⟩ := hP.exists_nat_bool_injection_of_not_countable hPc
+    have hgP' : Injective fun a ↦ (⟨g a, hgP ⟨a, rfl⟩⟩ : P) :=
+      fun a b h ↦ hg <| congrArg Subtype.val h
+    simp only [lift_id]
+    exact hι.trans <| by simpa using lift_mk_le_lift_mk_of_injective hgP'
+  refine ⟨range fun i : ι ↦ x (i, true), fun P hP hPc ↦
+    ⟨⟨x (⟨P, hP, hPc⟩, true), hxP (⟨P, hP, hPc⟩, true), ⟨P, hP, hPc⟩, rfl⟩,
+      x (⟨P, hP, hPc⟩, false), hxP (⟨P, hP, hPc⟩, false), ?_⟩⟩
+  rintro ⟨i, hi⟩
+  simpa using hx hi

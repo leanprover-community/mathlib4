@@ -161,6 +161,9 @@ for the more fine-grained definitions above as they apply more generally.
 * `MeasurableSet.exists_lt_isCompact_of_ne_top` and `MeasurableSet.exists_isCompact_lt_add`:
   a measurable set of finite measure can be approximated by a compact subset (stated as
   `r < μ K` and `μ s < μ K + ε`, respectively).
+* These lemmas also have versions for null-measurable sets, in the `NullMeasurableSet` namespace.
+* `MeasureTheory.exists_isCompact_isClosed_continuousOn` is **Lusin's theorem**: a null-measurable
+  function to a second countable space is continuous on compact sets of almost full measure.
 
 ## Implementation notes
 
@@ -819,12 +822,39 @@ namespace InnerRegularCompactLTTop
 variable [TopologicalSpace X]
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+then any null-measurable set of finite measure can be approximated by a
+compact subset. See also `NullMeasurableSet.exists_lt_isCompact_of_ne_top`. -/
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop μ]
+    ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ A < μ K + ε := by
+  obtain ⟨B, hBA, hB, hBA'⟩ := hA.exists_measurable_subset_ae_eq
+  rw [← measure_congr hBA'] at h'A ⊢
+  obtain ⟨K, hKB, hK⟩ :=
+    InnerRegularCompactLTTop.innerRegular.exists_subset_lt_add isCompact_empty ⟨hB, h'A⟩ h'A hε
+  exact ⟨K, hKB.trans hBA, hK⟩
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
 compact subset. See also `MeasurableSet.exists_lt_isCompact_of_ne_top`. -/
 theorem _root_.MeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop μ]
     ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ μ A < μ K + ε :=
-  InnerRegularCompactLTTop.innerRegular.exists_subset_lt_add isCompact_empty ⟨hA, h'A⟩ h'A hε
+  hA.nullMeasurableSet.exists_isCompact_lt_add h'A hε
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+then any null-measurable set of finite measure can be approximated by a compact closed subset.
+Compared to `NullMeasurableSet.exists_isCompact_lt_add`,
+this version additionally assumes that `X` is an R₁ space with Borel σ-algebra.
+-/
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_lt_add
+    [InnerRegularCompactLTTop μ] [R1Space X] [BorelSpace X]
+    ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ A < μ K + ε := by
+  obtain ⟨B, hBA, hB, hBA'⟩ := hA.exists_measurable_subset_ae_eq
+  rw [← measure_congr hBA'] at h'A ⊢
+  obtain ⟨K, hKB, hK, hμK⟩ := hB.exists_isCompact_lt_add h'A hε
+  exact ⟨closure K, (hK.closure_subset_measurableSet hB hKB).trans hBA, hK.closure,
+    isClosed_closure, by rwa [hK.measure_closure]⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a compact closed subset.
@@ -835,9 +865,19 @@ theorem _root_.MeasurableSet.exists_isCompact_isClosed_lt_add
     [InnerRegularCompactLTTop μ] [R1Space X] [BorelSpace X]
     ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ A < μ K + ε :=
-  let ⟨K, hKA, hK, hμK⟩ := hA.exists_isCompact_lt_add h'A hε
-  ⟨closure K, hK.closure_subset_measurableSet hA hKA, hK.closure, isClosed_closure,
-    by rwa [hK.measure_closure]⟩
+  hA.nullMeasurableSet.exists_isCompact_isClosed_lt_add h'A hε
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+then any null-measurable set of finite measure can be approximated by a
+compact subset. See also `NullMeasurableSet.exists_isCompact_lt_add` and
+`NullMeasurableSet.exists_lt_isCompact_of_ne_top`. -/
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace X]
+    [T2Space X] [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ)
+    (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ (A \ K) < ε := by
+  rcases hA.exists_isCompact_lt_add h'A hε with ⟨K, hKA, hKc, hK⟩
+  exact ⟨K, hKA, hKc, measure_sdiff_lt_of_lt_add hKc.nullMeasurableSet hKA
+    (ne_top_of_le_ne_top h'A <| measure_mono hKA) hK⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
@@ -846,14 +886,24 @@ compact subset. See also `MeasurableSet.exists_isCompact_lt_add` and
 theorem _root_.MeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace X] [T2Space X]
     [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ (A \ K) < ε := by
-  rcases hA.exists_isCompact_lt_add h'A hε with ⟨K, hKA, hKc, hK⟩
-  exact ⟨K, hKA, hKc, measure_sdiff_lt_of_lt_add hKc.nullMeasurableSet hKA
-    (ne_top_of_le_ne_top h'A <| measure_mono hKA) hK⟩
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ (A \ K) < ε :=
+  hA.nullMeasurableSet.exists_isCompact_sdiff_lt h'A hε
 
 @[deprecated (since := "2026-06-03")]
 alias _root_.MeasurableSet.exists_isCompact_diff_lt :=
   _root_.MeasurableSet.exists_isCompact_sdiff_lt
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+then any null-measurable set of finite measure can be approximated by a compact closed subset.
+Compared to `NullMeasurableSet.exists_isCompact_sdiff_lt`,
+this lemma additionally assumes that `X` is an R₁ space with Borel σ-algebra. -/
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace X]
+    [R1Space X] [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ)
+    (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ (A \ K) < ε := by
+  rcases hA.exists_isCompact_isClosed_lt_add h'A hε with ⟨K, hKA, hKco, hKcl, hK⟩
+  exact ⟨K, hKA, hKco, hKcl, measure_sdiff_lt_of_lt_add hKcl.nullMeasurableSet hKA
+    (ne_top_of_le_ne_top h'A <| measure_mono hKA) hK⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a compact closed subset.
@@ -862,14 +912,24 @@ this lemma additionally assumes that `X` is an R₁ space with Borel σ-algebra.
 theorem _root_.MeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace X] [R1Space X]
     [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ (A \ K) < ε := by
-  rcases hA.exists_isCompact_isClosed_lt_add h'A hε with ⟨K, hKA, hKco, hKcl, hK⟩
-  exact ⟨K, hKA, hKco, hKcl, measure_sdiff_lt_of_lt_add hKcl.nullMeasurableSet hKA
-    (ne_top_of_le_ne_top h'A <| measure_mono hKA) hK⟩
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ (A \ K) < ε :=
+  hA.nullMeasurableSet.exists_isCompact_isClosed_sdiff_lt h'A hε
 
 @[deprecated (since := "2026-06-03")]
 alias _root_.MeasurableSet.exists_isCompact_isClosed_diff_lt :=
   _root_.MeasurableSet.exists_isCompact_isClosed_sdiff_lt
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+then any null-measurable set of finite measure can be approximated by a
+compact subset. See also `NullMeasurableSet.exists_isCompact_lt_add`. -/
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_lt_isCompact_of_ne_top
+    [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞)
+    {r : ℝ≥0∞} (hr : r < μ A) :
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K := by
+  obtain ⟨B, hBA, hB, hBA'⟩ := hA.exists_measurable_subset_ae_eq
+  rw [← measure_congr hBA'] at h'A hr
+  obtain ⟨K, hKB, hK⟩ := InnerRegularCompactLTTop.innerRegular ⟨hB, h'A⟩ _ hr
+  exact ⟨K, hKB.trans hBA, hK⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
@@ -877,14 +937,23 @@ compact subset. See also `MeasurableSet.exists_isCompact_lt_add`. -/
 theorem _root_.MeasurableSet.exists_lt_isCompact_of_ne_top [InnerRegularCompactLTTop μ] ⦃A : Set X⦄
     (hA : MeasurableSet A) (h'A : μ A ≠ ∞) {r : ℝ≥0∞} (hr : r < μ A) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
-  InnerRegularCompactLTTop.innerRegular ⟨hA, h'A⟩ _ hr
+  hA.nullMeasurableSet.exists_lt_isCompact_of_ne_top h'A hr
+
+/-- If `μ` is inner regular for finite measure sets with respect to compact sets,
+any null-measurable set of finite mass can be approximated from inside by compact sets. -/
+theorem _root_.MeasureTheory.NullMeasurableSet.measure_eq_iSup_isCompact_of_ne_top
+    [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) :
+    μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsCompact K), μ K := by
+  refine le_antisymm (le_of_forall_lt fun r hr ↦ ?_) <|
+    iSup₂_le fun K hKA ↦ iSup_le fun _ ↦ measure_mono hKA
+  simpa only [lt_iSup_iff, exists_prop] using hA.exists_lt_isCompact_of_ne_top h'A hr
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 any measurable set of finite mass can be approximated from inside by compact sets. -/
 theorem _root_.MeasurableSet.measure_eq_iSup_isCompact_of_ne_top [InnerRegularCompactLTTop μ]
     ⦃A : Set X⦄ (hA : MeasurableSet A) (h'A : μ A ≠ ∞) :
     μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsCompact K), μ K :=
-  InnerRegularCompactLTTop.innerRegular.measure_eq_iSup ⟨hA, h'A⟩
+  hA.nullMeasurableSet.measure_eq_iSup_isCompact_of_ne_top h'A
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets, then its
 restriction to any set also is. -/
@@ -938,18 +1007,18 @@ protected theorem _root_.IsCompact.exists_isOpen_lt_add [InnerRegularCompactLTTo
 
 /-- Let `μ` be a locally finite measure on an R₁ topological space with Borel σ-algebra.
 If `μ` is inner regular for finite measure sets with respect to compact sets,
-then any measurable set of finite measure can be approximated in measure by an open set.
+then any null measurable set of finite measure can be approximated in measure by an open set.
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
-protected theorem _root_.MeasurableSet.exists_isOpen_symmDiff_lt [InnerRegularCompactLTTop μ]
-    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
-    {s : Set X} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+protected theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
+    [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
+    {s : Set X} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
   have : ε / 2 ≠ 0 := (ENNReal.half_pos hε).ne'
   rcases hs.exists_isCompact_isClosed_sdiff_lt hμs this with ⟨K, hKs, hKco, hKcl, hμK⟩
   rcases hKco.exists_isOpen_lt_add (μ := μ) this with ⟨U, hKU, hUo, hμU⟩
   refine ⟨U, hUo, hμU.trans_le le_top, ?_⟩
-  rw [← ENNReal.add_halves ε, measure_symmDiff_eq hUo.nullMeasurableSet hs.nullMeasurableSet]
+  rw [← ENNReal.add_halves ε, measure_symmDiff_eq hUo.nullMeasurableSet hs]
   gcongr
   · calc
       μ (U \ s) ≤ μ (U \ K) := by gcongr
@@ -960,17 +1029,14 @@ protected theorem _root_.MeasurableSet.exists_isOpen_symmDiff_lt [InnerRegularCo
 
 /-- Let `μ` be a locally finite measure on an R₁ topological space with Borel σ-algebra.
 If `μ` is inner regular for finite measure sets with respect to compact sets,
-then any null measurable set of finite measure can be approximated in measure by an open set.
+then any measurable set of finite measure can be approximated in measure by an open set.
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
-protected theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
-    [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
-    {s : Set X} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
-  rcases hs with ⟨t, htm, hst⟩
-  rcases htm.exists_isOpen_symmDiff_lt (by rwa [← measure_congr hst]) hε with ⟨U, hUo, hμU, hUs⟩
-  refine ⟨U, hUo, hμU, ?_⟩
-  rwa [measure_congr <| .symmDiff .rfl hst]
+protected theorem _root_.MeasurableSet.exists_isOpen_symmDiff_lt [InnerRegularCompactLTTop μ]
+    [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
+    {s : Set X} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε :=
+  hs.nullMeasurableSet.exists_isOpen_symmDiff_lt hμs hε
 
 instance smul [h : InnerRegularCompactLTTop μ] (c : ℝ≥0∞) : InnerRegularCompactLTTop (c • μ) := by
   by_cases hc : c = 0
@@ -1004,6 +1070,17 @@ protected theorem map_of_continuous [OpensMeasurableSpace X] [MeasurableSpace Y]
     exact ⟨hf.measurable hs, by rwa [map_apply hf.measurable hs] at h's⟩
   · rintro s ⟨hs, -⟩
     exact hs
+
+open Topology in
+/-- Inner regularity on finite measure sets passes to the comap under an open embedding. -/
+protected theorem comap' [BorelSpace X] {mβ : MeasurableSpace Y} [TopologicalSpace Y]
+    [BorelSpace Y] (μ : Measure Y)
+    [H : μ.InnerRegularCompactLTTop] {f : X → Y} (hf : IsOpenEmbedding f) :
+    (μ.comap f).InnerRegularCompactLTTop where
+  innerRegular := H.innerRegular.comap hf.measurableEmbedding
+    (fun _ hU ↦ ⟨hf.measurableEmbedding.measurableSet_image' hU.1, by
+      rw [← hf.measurableEmbedding.comap_apply]; exact hU.2⟩)
+    (fun _ hKrange hK ↦ hf.isInducing.isCompact_preimage' hK hKrange)
 
 end InnerRegularCompactLTTop
 
@@ -1201,5 +1278,58 @@ instance (priority := 100) {X : Type*}
   exact WeaklyRegular.innerRegular_measurable.trans InnerRegularWRT.of_sigmaFinite
 
 end Measure
+
+/-- **Lusin's theorem**: a null-measurable function to a second countable space is continuous on
+compact sets of almost full measure. -/
+theorem exists_isCompact_isClosed_continuousOn {X Y : Type*} [TopologicalSpace X] [R1Space X]
+    [MeasurableSpace X] [BorelSpace X] {μ : Measure X} [μ.InnerRegularCompactLTTop] {E : Set X}
+    [TopologicalSpace Y] [SecondCountableTopology Y]
+    (hE : NullMeasurableSet E μ) (hE' : μ E ≠ ∞) {F : X → Y}
+    (hF : ∀ O, IsOpen O → NullMeasurableSet (E ∩ F ⁻¹' O) μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ C ⊆ E, IsCompact C ∧ IsClosed C ∧ μ (E \ C) < ε ∧ ContinuousOn F C := by
+  have hε2 : ε / 2 ≠ 0 := by simpa using hε
+  obtain ⟨K₀, hK₀E, hK₀, hK₀', hμK₀⟩ := hE.exists_isCompact_isClosed_sdiff_lt hE' hε2
+  obtain ⟨δ, hδ, hδε⟩ := ENNReal.exists_pos_sum_of_countable' hε2 (countableBasis Y × Bool)
+  have hopen (B : countableBasis Y) : IsOpen (B : Set Y) := isOpen_of_mem_countableBasis B.property
+  have hF' (B : countableBasis Y) : NullMeasurableSet (E ∩ F ⁻¹' (B : Set Y)ᶜ) μ := by
+    convert hE.diff (hF B (hopen B)) using 1
+    ext; simp
+  choose K hKE hK hK' hμK using fun B : countableBasis Y ↦
+    (hF B (hopen B)).exists_isCompact_isClosed_sdiff_lt
+      (measure_ne_top_of_subset inter_subset_left hE') (hδ (B, true)).ne'
+  choose L hLE hL hL' hμL using fun B : countableBasis Y ↦
+    (hF' B).exists_isCompact_isClosed_sdiff_lt
+      (measure_ne_top_of_subset inter_subset_left hE') (hδ (B, false)).ne'
+  have hclosed : IsClosed (⋂ B, (K B ∪ L B)) := isClosed_iInter fun B ↦ (hK' B).union (hL' B)
+  refine ⟨K₀ ∩ ⋂ B, (K B ∪ L B), inter_subset_left.trans hK₀E, hK₀.inter_right hclosed,
+    hK₀'.inter hclosed, ?_, fun x hx ↦ ?_⟩
+  · let R (i : countableBasis Y × Bool) : Set X :=
+      if i.2 then (E ∩ F ⁻¹' i.1) \ K i.1 else (E ∩ F ⁻¹' (i.1 : Set Y)ᶜ) \ L i.1
+    have hR (i) : μ (R i) ≤ δ i := by
+      obtain ⟨B, _ | _⟩ := i
+      · simpa [R] using (hμL B).le
+      · simpa [R] using (hμK B).le
+    have hsub : E \ (K₀ ∩ ⋂ B, (K B ∪ L B)) ⊆ (E \ K₀) ∪ ⋃ i, R i := by
+      rintro x ⟨hxE, hx⟩
+      by_cases hx₀ : x ∈ K₀
+      · simp only [mem_inter_iff, hx₀, true_and, mem_iInter, not_forall, mem_union, not_or] at hx
+        obtain ⟨B, hxK, hxL⟩ := hx
+        refine .inr <| mem_iUnion.2 ?_
+        by_cases hxB : F x ∈ (B : Set Y)
+        · exact ⟨(B, true), by simp [R, hxE, hxB, hxK]⟩
+        · exact ⟨(B, false), by simp [R, hxE, hxB, hxL]⟩
+      · exact .inl ⟨hxE, hx₀⟩
+    calc μ (E \ (K₀ ∩ ⋂ B, (K B ∪ L B))) ≤ μ (E \ K₀) + ∑' i, μ (R i) :=
+          (measure_mono hsub).trans <| (measure_union_le _ _).trans <| by
+            gcongr; exact measure_iUnion_le _
+      _ ≤ μ (E \ K₀) + ∑' i, δ i := by gcongr with i; exact hR i
+      _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hμK₀ hδε
+      _ = ε := ENNReal.add_halves ε
+  · refine ((isBasis_countableBasis Y).nhds_hasBasis).tendsto_right_iff.2 ?_
+    rintro B ⟨hB, hxB⟩
+    have hxL : x ∈ (L ⟨B, hB⟩)ᶜ := fun h ↦ (hLE _ h).2 hxB
+    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds <|
+      (hL' ⟨B, hB⟩).isOpen_compl.mem_nhds hxL] with y hy hyL
+    exact (hKE _ <| (mem_iInter.1 hy.2 ⟨B, hB⟩).resolve_right hyL).2
 
 end MeasureTheory

@@ -148,6 +148,12 @@ variable (G) in
 lemma Subgroup.coe_topologicalClosure_bot :
     ((⊥ : Subgroup G).topologicalClosure : Set G) = _root_.closure ({1} : Set G) := by simp
 
+@[to_additive]
+lemma Subgroup.isSigmaCompact_closure {s : Set G} (hs : IsCompact s) :
+    IsSigmaCompact (Subgroup.closure s : Set G) := by
+  rw [coe_closure_eq_iUnion_pow]
+  exact isSigmaCompact_iUnion_of_isCompact _ fun _ ↦ (hs.union hs.inv).pow
+
 end IsTopologicalGroup
 
 section

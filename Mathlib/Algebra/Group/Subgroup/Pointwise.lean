@@ -263,6 +263,10 @@ lemma closure_pow {n : ℕ} (hs : 1 ∈ s) (hn : n ≠ 0) : closure (s ^ n) = cl
   closure_pow_le.antisymm <| by grw [← subset_pow hs hn]
 
 @[to_additive]
+lemma coe_closure_eq_iUnion_pow (s : Set G) : (closure s : Set G) = ⋃ n : ℕ, (s ∪ s⁻¹) ^ n := by
+  rw [← coe_toSubmonoid, closure_toSubmonoid, Submonoid.coe_closure_eq_iUnion_pow]
+
+@[to_additive]
 theorem sup_eq_closure_mul (H K : Subgroup G) : H ⊔ K = closure ((H : Set G) * (K : Set G)) :=
   le_antisymm
     (sup_le (fun h hh => subset_closure ⟨h, hh, 1, K.one_mem, mul_one h⟩) fun k hk =>
