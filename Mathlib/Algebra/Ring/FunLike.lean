@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.GroupWithZero.FunLike
 public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Algebra.Ring.Pi
+public import Mathlib.Data.Nat.Cast.IsApply
 
 /-! # Ring instances for `FunLike` types
 In this file we define various instances related to ring for `FunLike` types.
