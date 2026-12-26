@@ -76,6 +76,10 @@ lemma unitization_nnNorm_def (x : WithLp 1 (Unitization 𝕜 A)) :
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_def := unitization_nnNorm_def
 
+lemma unitization_eNorm_def (x : WithLp 1 (Unitization 𝕜 A)) :
+    ‖x‖ₑ = ‖(ofLp x).fst‖ₑ + ‖(ofLp x).snd‖ₑ := by
+  simp [eNorm_eq_nnNorm, unitization_nnNorm_def]
+
 @[simp]
 lemma unitization_norm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖ = ‖x‖ := by
   simp [unitization_norm_def]
@@ -85,6 +89,10 @@ lemma unitization_nnNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖₊ 
   simp [unitization_nnNorm_def]
 
 @[deprecated (since := "2026-10-31")] alias unitization_nnnorm_inr := unitization_nnNorm_inr
+
+@[simp]
+lemma unitization_eNorm_inr (x : A) : ‖toLp 1 (x : Unitization 𝕜 A)‖ₑ = ‖x‖ₑ := by
+  simp [eNorm_eq_nnNorm]
 
 lemma unitization_isometry_inr : Isometry fun x : A ↦ toLp 1 (x : Unitization 𝕜 A) :=
   AddMonoidHomClass.isometry_of_norm
