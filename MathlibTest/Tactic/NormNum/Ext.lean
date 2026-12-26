@@ -519,6 +519,14 @@ example : J(58378362899022564339483801989973056405585914719065 |
 example : J(3 + 4 | 3 * 5) = -1 := by norm_num1
 example : J(J(-1 | 7) | 11) = -1 := by norm_num1
 
+-- `b` divisible by `4`
+example : J(3 | 4) = 1 := by norm_num1
+example : J(3 | 8) = 1 := by norm_num1
+example : J(5 | 12) = -1 := by norm_num1
+example : J(-7 | 96) = -1 := by norm_num1
+example : J(1001 | 138240) = -1 := by norm_num1
+example : J(123456789 | 1048576) = 1 := by norm_num1
+
 instance prime_1000003 : Fact (Nat.Prime 1000003) := ⟨by norm_num1⟩
 example : legendreSym 1000003 7 = -1 := by norm_num1
 
