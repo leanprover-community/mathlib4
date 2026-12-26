@@ -37,7 +37,7 @@ we get the more familiar semiring of formal power series with coefficients in `R
 
 ## References
 
-- [J. van der Hoeven, _Operators on Generalized Power Series_][van_der_hoeven]
+* {cite "van_der_hoeven"}[J. van der Hoeven, _Operators on Generalized Power Series_]
 -/
 
 @[expose] public section

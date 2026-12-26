@@ -560,14 +560,14 @@ variable (f : L →ₐ[K] L')
 /-- The range of an algebra homomorphism, as an intermediate field. -/
 @[simps toSubalgebra]
 def fieldRange : IntermediateField K L' :=
-  { f.range, (f : L →+* L').fieldRange with }
+  { f.range, f.toRingHom.fieldRange with }
 
 @[simp]
 theorem coe_fieldRange : ↑f.fieldRange = Set.range f :=
   rfl
 
 @[simp]
-theorem fieldRange_toSubfield : f.fieldRange.toSubfield = (f : L →+* L').fieldRange :=
+theorem fieldRange_toSubfield : f.fieldRange.toSubfield = f.toRingHom.fieldRange :=
   rfl
 
 variable {f} in
@@ -730,7 +730,7 @@ theorem lift_inj {F : IntermediateField K L} (E E' : IntermediateField K F) :
   (lift_injective F).eq_iff
 
 theorem lift_le {F : IntermediateField K L} (E : IntermediateField K F) : lift E ≤ F := by
-  rintro _ ⟨x, _, rfl⟩
+  rintro - ⟨x, -, rfl⟩
   exact x.property
 
 theorem mem_lift {F : IntermediateField K L} {E : IntermediateField K F} (x : F) :
@@ -877,11 +877,10 @@ variable (F)
 
 /-- `Subfield.extendScalars.orderIso` bundles `Subfield.extendScalars`
 into an order isomorphism from
-`{ E : Subfield L // F ≤ E }` to `IntermediateField F L`. Its inverse is
+`Ici F` to `IntermediateField F L`. Its inverse is
 `IntermediateField.toSubfield`. -/
 @[simps apply symm_apply]
-def extendScalars.orderIso :
-    { E : Subfield L // F ≤ E } ≃o IntermediateField F L where
+def extendScalars.orderIso : Set.Ici F ≃o IntermediateField F L where
   toFun E := extendScalars E.property
   invFun E := ⟨E.toSubfield, fun x hx ↦ E.algebraMap_mem ⟨x, hx⟩⟩
   map_rel_iff' {E E'} := by
@@ -889,7 +888,7 @@ def extendScalars.orderIso :
     exact extendScalars_le_extendScalars_iff _ _
 
 theorem extendScalars_injective :
-    Function.Injective fun E : { E : Subfield L // F ≤ E } ↦ extendScalars E.property :=
+    Function.Injective fun E : Set.Ici F ↦ extendScalars E.property :=
   (extendScalars.orderIso F).injective
 
 end Subfield
@@ -928,10 +927,10 @@ variable (F)
 
 /-- `IntermediateField.extendScalars.orderIso` bundles `IntermediateField.extendScalars`
 into an order isomorphism from
-`{ E : IntermediateField K L // F ≤ E }` to `IntermediateField F L`. Its inverse is
+`Ici F` to `IntermediateField F L`. Its inverse is
 `IntermediateField.restrictScalars`. -/
 @[simps]
-def extendScalars.orderIso : { E : IntermediateField K L // F ≤ E } ≃o IntermediateField F L where
+def extendScalars.orderIso : Set.Ici F ≃o IntermediateField F L where
   toFun E := extendScalars E.property
   invFun E := ⟨E.restrictScalars K, fun x hx ↦ E.algebraMap_mem ⟨x, hx⟩⟩
   map_rel_iff' {E E'} := by
@@ -939,7 +938,7 @@ def extendScalars.orderIso : { E : IntermediateField K L // F ≤ E } ≃o Inter
     exact extendScalars_le_extendScalars_iff _ _
 
 theorem extendScalars_injective :
-    Function.Injective fun E : { E : IntermediateField K L // F ≤ E } ↦ extendScalars E.property :=
+    Function.Injective fun E : Set.Ici F ↦ extendScalars E.property :=
   (extendScalars.orderIso F).injective
 
 end IntermediateField

@@ -80,7 +80,7 @@ theorem toSet_subset {c c' : Cube n} : c.toSet ⊆ c'.toSet ↔ ∀ j, c.side j 
 
 theorem toSet_disjoint {c c' : Cube n} :
     Disjoint c.toSet c'.toSet ↔ ∃ j, Disjoint (c.side j) (c'.side j) := by
-  simp only [← univ_pi_side, disjoint_univ_pi]
+  simp [← univ_pi_side]
 
 theorem b_mem_toSet (c : Cube n) : c.b ∈ c.toSet := by simp [toSet]
 
@@ -278,7 +278,7 @@ theorem w_lt_w (hi : i ∈ bcubes cs c) : (cs i).w < c.w := by
 
 /-- There are at least two cubes in a valley -/
 theorem nontrivial_bcubes : (bcubes cs c).Nontrivial := by
-  rcases v.1 c.b_mem_bottom with ⟨_, ⟨i, rfl⟩, hi⟩
+  rcases v.1 c.b_mem_bottom with ⟨-, ⟨i, rfl⟩, hi⟩
   have h2i : i ∈ bcubes cs c :=
     ⟨hi.1.symm, v.2.1 i hi.1.symm ⟨tail c.b, hi.2, fun j => c.b_mem_side j.succ⟩⟩
   let j : Fin (n + 1) := ⟨2, h.three_le⟩
@@ -286,12 +286,12 @@ theorem nontrivial_bcubes : (bcubes cs c).Nontrivial := by
   let p : Fin (n + 1) → ℝ := fun j' => if j' = j then c.b j + (cs i).w else c.b j'
   have hp : p ∈ c.bottom := by
     constructor
-    · simp only [p, ite_eq_right hj]
+    · simp [p, ite_eq_right hj]
     intro j'; simp only [tail, side_tail]
     by_cases hj' : j'.succ = j
     · simp [p, ite_eq_left, side, hj', hw', w_lt_w h v h2i]
     · simp [p, ite_eq_right hj']
-  rcases v.1 hp with ⟨_, ⟨i', rfl⟩, hi'⟩
+  rcases v.1 hp with ⟨-, ⟨i', rfl⟩, hi'⟩
   have h2i' : i' ∈ bcubes cs c := ⟨hi'.1.symm, v.2.1 i' hi'.1.symm ⟨tail p, hi'.2, hp.2⟩⟩
   refine ⟨i, h2i, i', h2i', ?_⟩
   rintro rfl
@@ -393,7 +393,7 @@ theorem mi_not_onBoundary (j : Fin n) : ¬OnBoundary (mi_mem_bcubes : mi h v ∈
     by_cases hj₂ : j₂ = j
     · simp [hj₂, hx]
     simp only [hj₂, ite_false]; apply tail_sub hi; apply b_mem_side
-  rcases v.1 hp with ⟨_, ⟨i', rfl⟩, hi'⟩
+  rcases v.1 hp with ⟨-, ⟨i', rfl⟩, hi'⟩
   have h2i' : i' ∈ bcubes cs c := ⟨hi'.1.symm, v.2.1 i' hi'.1.symm ⟨tail p, hi'.2, hp.2⟩⟩
   have i_i' : i ≠ i' := by rintro rfl; simpa [i, p, side_tail, h2x] using hi'.2 j
   have : Nonempty (↥((cs i').tail.side j' \ (cs i).tail.side j')) := by
@@ -408,7 +408,7 @@ theorem mi_not_onBoundary (j : Fin n) : ¬OnBoundary (mi_mem_bcubes : mi h v ∈
     intro j₂
     by_cases hj₂ : j₂ = j'; · simpa [hj₂] using! tail_sub h2i' _ hx'.1
     simp only [ite_false, hj₂]; apply tail_sub hi; apply b_mem_side
-  rcases v.1 hp' with ⟨_, ⟨i'', rfl⟩, hi''⟩
+  rcases v.1 hp' with ⟨-, ⟨i'', rfl⟩, hi''⟩
   have h2i'' : i'' ∈ bcubes cs c := ⟨hi''.1.symm, v.2.1 i'' hi''.1.symm ⟨tail p', hi''.2, hp'.2⟩⟩
   have i'_i'' : i' ≠ i'' := by
     rintro ⟨⟩
@@ -468,14 +468,14 @@ theorem valley_mi : Valley cs (cs (mi h v)).shiftUp := by
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h]; exact h ▸ h3w
         · simp only [ite_eq_right h]; exact hp2 j'
-      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; convert! h2w
+      · simp only [toSet, not_forall, mem_ofPred_eq]; use j; rw [ite_eq_left rfl]; exact h2w
       · intro j'; by_cases h : j' = j
         · simp only [ite_eq_left h, side_tail]; exact h ▸ hw
         · simp only [ite_eq_right h]; apply hi.2; apply h2p2
     rcases this with ⟨p3, h1p3, h2p3, h3p3⟩
     let p := @cons n (fun _ => ℝ) (c.b 0) p3
     have hp : p ∈ c.bottom := by refine ⟨rfl, ?_⟩; rwa [tail_cons]
-    rcases v.1 hp with ⟨_, ⟨i'', rfl⟩, hi''⟩
+    rcases v.1 hp with ⟨-, ⟨i'', rfl⟩, hi''⟩
     have h2i'' : i'' ∈ bcubes cs c := by
       use hi''.1.symm; apply v.2.1 i'' hi''.1.symm
       use tail p; constructor

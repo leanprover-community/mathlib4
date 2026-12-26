@@ -207,7 +207,7 @@ lemma isCompact_setOfPred_finiteMeasure_le_of_isCompact
         ofPred_subset_ofPred, F, T]
       intro μ hμ
       rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl]
-      refine ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
+      exact ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
   rw [this]
   apply IsCompact.image _ (by fun_prop)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -596,12 +596,12 @@ lemma exists_measure_iUnion_gt_of_isCompact_closure
     ∃ (k : ℕ), ∀ μ ∈ S, 1 - ε < μ (⋃ i ≤ k, U i) := by
   have εfin : ε ≠ ∞ := ne_top_of_le_ne_top (by simp) hεbound
   lift ε to ℝ≥0 using εfin
-  obtain ⟨ε, hε', rfl⟩ : ∃ (ε' : ℝ) (hε' : 0 ≤ ε'), ε = .mk ε' hε' := ⟨↑ε, ε.property, rfl⟩
+  obtain ⟨ε, hε', rfl⟩ : ∃ (ε' : ℝ) (hε' : 0 ≤ ε'), ε = .mk ε' hε' := ⟨↑ε, ε.val_nonneg, rfl⟩
   simp only [ENNReal.coe_pos, ← NNReal.coe_lt_coe, NNReal.coe_zero, coe_mk, coe_le_one_iff,
       ← NNReal.coe_le_coe, NNReal.coe_one] at hε hεbound
   by_contra! nh
   choose μ hμInS hcontradiction using nh
-  obtain ⟨μlim, _, sub, hsubmono, hμconverges⟩ :=
+  obtain ⟨μlim, -, sub, hsubmono, hμconverges⟩ :=
       hcomp.isSeqCompact (fun n ↦ subset_closure <| hμInS n)
   have Measurebound n : (μlim (⋃ (i ≤ n), U i) : ℝ) ≤ 1 - ε := calc
     (μlim (⋃ (i ≤ n), U i) : ℝ)

@@ -11,9 +11,6 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
 public import Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of the Dirac measure
 
@@ -151,7 +148,7 @@ lemma exists_sum_smul_dirac [Countable α] (μ : Measure α) :
     ∃ s : Set α, μ = Measure.sum (fun x : s ↦ μ (measurableAtom x) • dirac (x : α)) := by
   let measurableAtoms := measurableAtom '' (Set.univ : Set α)
   have h_nonempty (s : measurableAtoms) : Set.Nonempty s.val := by
-    obtain ⟨y, _, hy⟩ := s.property
+    obtain ⟨y, -, hy⟩ := s.property
     rw [← hy]
     exact ⟨y, mem_measurableAtom_self y⟩
   let points : measurableAtoms → α := fun s ↦ (h_nonempty s).some
@@ -290,7 +287,7 @@ lemma mutuallySingular_dirac_of_measure_eq_zero {x : α} {μ : Measure α} (hx :
     dirac x ⟂ₘ μ := by
   obtain ⟨s, hxs, hs, hμs⟩ := exists_measurable_superset_of_null hx
   refine ⟨sᶜ, hs.compl, ?_, by simp [hμs]⟩
-  simp [dirac_apply' _ hs.compl, hxs (mem_singleton x)]
+  simp [dirac_apply' _ hs.compl, hxs (mem_singleton_self x)]
 
 @[simp]
 lemma mutuallySingular_dirac_iff {x : α} {μ : Measure α} : dirac x ⟂ₘ μ ↔ μ {x} = 0 := by
@@ -333,9 +330,9 @@ lemma dirac_ne_dirac_iff_exists_measurableSet {x y : α} :
     Measure.dirac x ≠ Measure.dirac y ↔ ∃ A, MeasurableSet A ∧ x ∈ A ∧ y ∉ A := by
   apply not_iff_not.mp
   simp only [ne_eq, not_not, not_exists, not_and, dirac_eq_dirac_iff_forall_mem_iff_mem]
-  refine ⟨fun h A A_mble ↦ by simp only [h A A_mble, imp_self], fun h A A_mble ↦ ?_⟩
+  refine ⟨fun h A A_mble ↦ by simp [h A A_mble], fun h A A_mble ↦ ?_⟩
   by_cases x_in_A : x ∈ A
-  · simp only [x_in_A, h A A_mble x_in_A]
+  · simp [x_in_A, h A A_mble x_in_A]
   · simpa only [x_in_A, false_iff] using! h Aᶜ (MeasurableSet.compl_iff.mpr A_mble) x_in_A
 
 open MeasurableSpace

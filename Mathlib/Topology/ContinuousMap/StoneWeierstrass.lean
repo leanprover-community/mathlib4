@@ -108,7 +108,7 @@ theorem comp_attachBound_mem_closure (A : Subalgebra ℝ C(X, ℝ)) (f : A)
             p).tendsto.frequently_map
       _ ?_ frequently_mem_polynomials
   -- but need to show that those pullbacks are actually in `A`.
-  rintro _ ⟨g, ⟨-, rfl⟩⟩
+  rintro - ⟨g, ⟨-, rfl⟩⟩
   simp only [SetLike.mem_coe, AlgHom.coe_toRingHom,
     Polynomial.toContinuousMapOnAlgHom_apply]
   apply polynomial_comp_attachBound_mem
@@ -248,7 +248,7 @@ theorem sublattice_closure_eq_top (L : Set C(X, ℝ)) (nA : L.Nonempty)
   -- We rewrite into this particular form,
   -- so that simp lemmas about inequalities involving `Finset.inf'` can fire.
   rw [show ∀ a b ε : ℝ, dist a b < ε ↔ a < b + ε ∧ b - ε < a by
-        intros; simp only [← Metric.mem_ball, Real.ball_eq_Ioo, Set.mem_Ioo, and_comm]]
+        intros; simp [← Metric.mem_ball, Real.ball_eq_Ioo, and_comm]]
   constructor
   · simp only [k, Finset.inf'_lt_iff, ContinuousMap.inf'_apply]
     exact Set.exists_set_mem_of_union_eq_top _ _ xs_w z
@@ -375,7 +375,7 @@ theorem Subalgebra.SeparatesPoints.rclike_to_real {A : StarSubalgebra 𝕜 C(X, 
         (ofRealAm.compLeftContinuous ℝ continuous_ofReal)).SeparatesPoints := by
   intro x₁ x₂ hx
   -- Let `f` in the subalgebra `A` separate the points `x₁`, `x₂`
-  obtain ⟨_, ⟨f, hfA, rfl⟩, hf⟩ := hA hx
+  obtain ⟨-, ⟨f, hfA, rfl⟩, hf⟩ := hA hx
   let F : C(X, 𝕜) := f - const _ (f x₂)
   -- Subtract the constant `f x₂` from `f`; this is still an element of the subalgebra
   have hFA : F ∈ A := by
@@ -560,7 +560,7 @@ lemma adjoin_id_eq_span_one_add (s : Set 𝕜) :
 
 lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0 : 0 ∈ s) :
     (adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ⊆
-      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker := by
   intro f hf
   induction hf using adjoin_induction with
   | mem f hf =>
@@ -574,7 +574,7 @@ lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0
 
 lemma ker_evalStarAlgHom_inter_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) :
     (StarAlgebra.adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ∩
-      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker  = adjoin 𝕜 {restrict s (.id 𝕜)} := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker  = adjoin 𝕜 {restrict s (.id 𝕜)} := by
   ext f
   constructor
   · rintro ⟨hf₁, hf₂⟩
@@ -593,10 +593,10 @@ theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra 
     [TopologicalSpace K] [T1Space K] [TopologicalSpace A] [ContinuousSub A] [ContinuousSMul K A]
     [SetLike S A] [OneMemClass S A] [AddSubgroupClass S A]
     [SMulMemClass S K A] (φ : A →ₐ[K] K) (hφ : Continuous φ) (s : S) :
-    closure (s ∩ φ.toRingHom.ker) = closure s ∩ (φ.toRingHom.ker : Set A) := by
+    closure (s ∩ φ.ker) = closure s ∩ (φ.ker : Set A) := by
   refine subset_antisymm ?_ ?_
   · simpa [ker_eq, (isClosed_singleton.preimage hφ).closure_eq]
-      using closure_inter_subset_inter_closure s (ker φ.toRingHom : Set A)
+      using closure_inter_subset_inter_closure s (φ.ker : Set A)
   · intro x ⟨hxs, (hxφ : φ x = 0)⟩
     rw [mem_closure_iff_clusterPt, ClusterPt] at hxs
     have : Tendsto (fun y ↦ y - φ y • 1) (𝓝 x ⊓ 𝓟 s) (𝓝 x) := by
@@ -607,7 +607,7 @@ theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra 
       ⟨sub_mem hg (SMulMemClass.smul_mem _ <| one_mem _), by simp [RingHom.mem_ker]⟩
 
 lemma ker_evalStarAlgHom_eq_closure_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) [CompactSpace s] :
-    ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker : Set C(s, 𝕜)) =
+    ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker : Set C(s, 𝕜)) =
       closure (adjoin 𝕜 {(restrict s (.id 𝕜))}) := by
   rw [← ker_evalStarAlgHom_inter_adjoin_id s h0,
     AlgHom.closure_ker_inter (φ := (evalStarAlgHom 𝕜 𝕜 (X := s) ⟨0, h0⟩).toAlgHom)
@@ -684,8 +684,8 @@ lemma ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero {𝕜 A : Type*}
   | zero => simp [map_zero]
   | id => exact hmul_id
   | star_id => exact hmul_star_id
-  | add _ _ h₁ h₂ => simp only [map_add, add_mul, h₁, h₂, zero_add]
-  | mul _ _ _ h => simp only [map_mul, mul_assoc, h, mul_zero]
+  | add _ _ h₁ h₂ => simp [add_mul, h₁, h₂]
+  | mul _ _ _ h => simp [mul_assoc, h]
   | smul _ _ h => rw [map_smul, smul_mul_assoc, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | φ g * a = 0}) <|
@@ -701,8 +701,8 @@ lemma ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero {𝕜 A : Type*}
   | zero => simp [map_zero]
   | id => exact hmul_id
   | star_id => exact hmul_star_id
-  | add _ _ h₁ h₂ => simp only [map_add, mul_add, h₁, h₂, zero_add]
-  | mul _ _ h _ => simp only [map_mul, ← mul_assoc, h, zero_mul]
+  | add _ _ h₁ h₂ => simp [mul_add, h₁, h₂]
+  | mul _ _ h _ => simp [← mul_assoc, h]
   | smul _ _ h => rw [map_smul, mul_smul_comm, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | a * φ g = 0}) <|

@@ -44,9 +44,9 @@ simplicial objects in any category.
 
 ## References
 
-* [Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_][goerss-jardine-2009]
-* [M. Barr, J. Kennison, J. and R. Robert,
-  _Contractible simplicial objects_][barr-kennison-robert-2019]
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
+* {cite "barr-kennison-robert-2019"}[M. Barr, J. Kennison, J. and R. Robert,
+  _Contractible simplicial objects_]
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -258,7 +258,7 @@ def shift {n : ℕ} {Δ : SimplexCategory} (f : ⦋n⦌ ⟶ Δ) : ⦋n + 1⦌ �
       monotone' := fun i₁ i₂ hi => by
         by_cases h₁ : i₁ = 0
         · subst h₁
-          simp only [shiftFun_zero, Fin.zero_le]
+          simp
         · have h₂ : i₂ ≠ 0 := by
             rintro rfl
             exact h₁ (le_antisymm hi (Fin.zero_le _))

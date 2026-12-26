@@ -32,7 +32,7 @@ This file contains the dual results to those obtained in the file
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

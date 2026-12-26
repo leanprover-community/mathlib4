@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Lie.Killing
 public import Mathlib.LinearAlgebra.Lagrange
 
-import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
@@ -41,8 +40,8 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
 ## References
 
-* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_][bourbaki1975] Chapter I. §5.4
-* [J. Humphreys, _Introduction to Lie Algebras and ..._][humphreys1972] Chapter II 4.3
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_] Chapter I. §5.4
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and ..._] Chapter II 4.3
 -/
 
 variable {R L M : Type*} [CommRing R] [CharZero R] [IsDomain R] [LieRing L] [LieAlgebra R L]
@@ -159,7 +158,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
     obtain ⟨q, hq⟩ : ∃ q : K[X], ∀ i, q.eval (μ i) = fμ i :=
       (Polynomial.exists_eval_eq_iff μ fμ).mpr <| by aesop
     refine ⟨q, v.ext fun i ↦ ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
+    rw [AlgHom.coe_toRingHom, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
   /- By general results we need only prove `trace K M (φ x * y) = ∑ i, fμ i * μ i`. -/
   suffices trace K M (φ x * y) = ∑ i, fμ i * μ i from
     ⟨y, trace_toEnd_mul_eq_zero_of_traceForm_eq_zero h y hy_range x hx, this⟩

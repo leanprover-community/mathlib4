@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle
 public import Mathlib.Geometry.Euclidean.Circumcenter
 public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Angles in circles and spheres
 
@@ -591,8 +588,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
     Cospherical ({p₁, p₂, p₃, p₄} : Set P) ∨ Collinear ℝ ({p₁, p₂, p₃, p₄} : Set P) := by
   by_cases hc : Collinear ℝ ({p₁, p₂, p₄} : Set P)
   · by_cases he : p₁ = p₄
-    · rw [he, Set.insert_eq_self.2
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))]
+    · rw [he, Set.insert_eq_self.2 (by simp)]
       by_cases hl : Collinear ℝ ({p₂, p₃, p₄} : Set P); · exact Or.inr hl
       rw [or_iff_left hl]
       let t : Affine.Triangle ℝ P := ⟨![p₂, p₃, p₄], affineIndependent_iff_not_collinear_set.2 hl⟩
@@ -604,8 +600,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
       rwa [← collinear_iff_of_two_zsmul_oangle_eq h]
     refine Or.inr ?_
     rw [Set.insert_comm p₁ p₂] at hc
-    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (Set.mem_insert _ _)
-      (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) he]
+    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (by simp) (by simp) he]
   · exact Or.inl (cospherical_of_two_zsmul_oangle_eq_of_not_collinear h hc)
 
 /-- Converse of "angles in same segment are equal" and "opposite angles of a cyclic quadrilateral

@@ -21,7 +21,7 @@ In a proper metric space, sets admitting a finite cover are precisely the relati
 
 ## References
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], Section 4.2.
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], Section 4.2.
 -/
 
 @[expose] public section
@@ -43,7 +43,7 @@ some point of `N`.
 
 This is also called an _`ε`-net_ in the literature.
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], 4.2.1. -/
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], 4.2.1. -/
 def IsCover (ε : ℝ≥0) (s N : Set X) : Prop := SetRel.IsCover {(x, y) | edist x y ≤ ε} s N
 
 @[simp] protected nonrec lemma IsCover.empty : IsCover ε ∅ N := .empty
@@ -65,7 +65,7 @@ lemma IsCover.mono_radius (hεδ : ε ≤ δ) (hε : IsCover ε s N) : IsCover �
 
 lemma IsCover.image_lipschitz {f : X → Y} {s : Set X} {N : Set X} {ε K₂ : ℝ≥0}
     (hs : IsCover ε s N) (hf : LipschitzWith K₂ f) : IsCover (K₂ * ε) (f '' s) (f '' N) := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨x₀, hx₀, hcover⟩ := hs hx
   dsimp at *
   exact ⟨f x₀, ⟨x₀, hx₀, by grind⟩, by grw [hf x x₀, hcover]⟩
@@ -96,7 +96,7 @@ alias isCover_iff_subset_iUnion_emetricClosedBall :=
 
 /-- A maximal `ε`-separated subset of a set `s` is an `ε`-cover of `s`.
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], 4.2.6. -/
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], 4.2.6. -/
 nonrec lemma IsCover.of_maximal_isSeparated (hN : Maximal (fun N ↦ N ⊆ s ∧ IsSeparated ε N) N) :
     IsCover ε s N :=
   .of_maximal_isSeparated <| by simpa [isSeparated_iff_setRelIsSeparated] using hN
@@ -174,7 +174,7 @@ lemma IsCover.isCompact_closure (hsN : IsCover ε s N) (hN : IsCompact N) :
 
 /-- A set in a proper metric space admits a finite cover iff it is relatively compact.
 
-[R. Vershynin, _High Dimensional Probability_][vershynin2018high], 4.2.3. Note that the print
+{cite "vershynin2018high"}[R. Vershynin, _High Dimensional Probability_], 4.2.3. Note that the print
 edition incorrectly claims that this holds without the `ProperSpace X` assumption. -/
 lemma isCompact_closure_iff_exists_finite_isCover (hε : ε ≠ 0) :
     IsCompact (closure s) ↔ ∃ N ⊆ s, N.Finite ∧ IsCover ε s N where

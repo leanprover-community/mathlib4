@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Triangulated.Adjunction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The triangulated equivalence `Cᵒᵖᵒᵖ ≌ C`.
 

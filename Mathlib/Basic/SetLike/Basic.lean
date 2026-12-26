@@ -35,7 +35,7 @@ an instance is automatically available when defining a `PartialOrder` as
 
 A typical subobject should be declared as:
 
-```
+```code lean
 structure MySubobject (X : Type*) [ObjectTypeclass X] where
   (carrier : Set X)
   (op_mem' : ∀ {x : X}, x ∈ carrier → sorry ∈ carrier)
@@ -70,7 +70,7 @@ end MySubobject
 
 An alternative to `SetLike` could have been an extensional `Membership` typeclass:
 
-```
+```code lean
 class ExtMembership (α : out_param <| Type u) (β : Type v) extends Membership α β where
   (ext_iff : ∀ {s t : β}, s = t ↔ ∀ (x : α), x ∈ s ↔ x ∈ t)
 ```
@@ -80,6 +80,37 @@ While this is equivalent, `SetLike` conveniently uses a carrier set projection d
 ## Tags
 
 subobjects
+-/
+
+library_note «range copy pattern» /--
+For many categories (monoids, modules, rings, ...) the set-theoretic image of a morphism `f` is
+a subobject of the codomain. When this is the case, it is useful to define the range of a morphism
+in such a way that the underlying carrier set of the range subobject is definitionally
+`Set.range f`. In particular this means that the types `↥(Set.range f)` and `↥f.range` are
+interchangeable without proof obligations.
+
+A convenient candidate definition for range which is mathematically correct is `map ⊤ f`, just as
+`Set.range` could have been defined as `f '' Set.univ`. However, this lacks the desired definitional
+convenience, in that it both does not match `Set.range`, and that it introduces a redundant `x ∈ ⊤`
+term which clutters proofs. In such a case one may resort to the `copy`
+pattern. A `copy` function converts the definitional problem for the carrier set of a subobject
+into a one-off propositional proof obligation which one discharges while writing the definition of
+the definitionally convenient range (the parameter `hs` in the example below).
+
+A good example is the case of a morphism of monoids. A convenient definition for
+`MonoidHom.mrange` would be `(⊤ : Submonoid M).map f`. However since this lacks the required
+definitional convenience, we first define `Submonoid.copy` as follows:
+```code lean
+protected def copy (S : Submonoid M) (s : Set M) (hs : s = S) : Submonoid M :=
+  { carrier  := s,
+    one_mem' := hs.symm ▸ S.one_mem',
+    mul_mem' := hs.symm ▸ S.mul_mem' }
+```
+and then finally define:
+```code lean
+def mrange (f : M →* N) : Submonoid N :=
+  ((⊤ : Submonoid M).map f).copy (Set.range f) Set.image_univ.symm
+```
 -/
 
 @[expose] public section
@@ -92,13 +123,13 @@ This has the effect of giving terms of `A` elements of type `B` (through a `Memb
 instance) and a compatible coercion to `Type*` as a subtype.
 
 Note: if `SetLike.coe` is a projection, implementers should create a simp lemma such as
-```
+```code lean
 @[simp] lemma mem_carrier {p : MySubobject X} : x ∈ p.carrier ↔ x ∈ (p : Set X) := Iff.rfl
 ```
 to normalize terms.
 
 If you declare an unbundled subclass of `SetLike`, for example:
-```
+```code lean
 class MulMemClass (S : Type*) (M : Type*) [Mul M] [SetLike S M] where
   ...
 ```

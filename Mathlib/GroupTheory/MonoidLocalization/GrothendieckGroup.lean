@@ -17,7 +17,7 @@ any commutative group `H`.
 Note that "Grothendieck group" also refers to the analogous construction in an abelian category
 obtained by formally making the last term of each short exact sequence invertible.
 
-### References
+## References
 
 * [_Grothendieck group_, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group#Grothendieck_group_of_a_commutative_monoid)
 -/

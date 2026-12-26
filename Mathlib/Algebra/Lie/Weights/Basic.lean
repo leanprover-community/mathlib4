@@ -25,20 +25,20 @@ Basic definitions and properties of the above ideas are provided in this file.
 
 ## Main definitions
 
-  * `LieModule.genWeightSpaceOf`
-  * `LieModule.genWeightSpace`
-  * `LieModule.Weight`
-  * `LieModule.posFittingCompOf`
-  * `LieModule.posFittingComp`
-  * `LieModule.iSup_ucs_eq_genWeightSpace_zero`
-  * `LieModule.iInf_lowerCentralSeries_eq_posFittingComp`
-  * `LieModule.isCompl_genWeightSpace_zero_posFittingComp`
-  * `LieModule.iSupIndep_genWeightSpace`
-  * `LieModule.iSup_genWeightSpace_eq_top`
+* `LieModule.genWeightSpaceOf`
+* `LieModule.genWeightSpace`
+* `LieModule.Weight`
+* `LieModule.posFittingCompOf`
+* `LieModule.posFittingComp`
+* `LieModule.iSup_ucs_eq_genWeightSpace_zero`
+* `LieModule.iInf_lowerCentralSeries_eq_posFittingComp`
+* `LieModule.isCompl_genWeightSpace_zero_posFittingComp`
+* `LieModule.iSupIndep_genWeightSpace`
+* `LieModule.iSup_genWeightSpace_eq_top`
 
 ## References
 
-* [N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_][bourbaki1975b]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
 
 ## Tags
 
@@ -144,7 +144,7 @@ lemma lie_mem_maxGenEigenspace_toEnd
   simp only [LieModuleHom.coe_toLinearMap, Function.comp_apply, LinearMap.coe_comp,
     TensorProduct.mapIncl, LinearMap.mem_range]
   use ⟨y, hy⟩ ⊗ₜ ⟨m, hm⟩
-  simp only [Submodule.subtype_apply, toModuleHom_apply, TensorProduct.map_tmul]
+  simp
 
 variable (M)
 
@@ -668,7 +668,7 @@ lemma disjoint_genWeightSpace {χ₁ χ₂ : L → R} (h : χ₁ ≠ χ₂) :
 
 lemma injOn_genWeightSpace :
     InjOn (fun (χ : L → R) ↦ genWeightSpace M χ) {χ | genWeightSpace M χ ≠ ⊥} := by
-  rintro χ₁ _ χ₂ hχ₂ (hχ₁₂ : genWeightSpace M χ₁ = genWeightSpace M χ₂)
+  rintro χ₁ - χ₂ hχ₂ (hχ₁₂ : genWeightSpace M χ₁ = genWeightSpace M χ₂)
   contrapose! hχ₂
   simpa [hχ₁₂] using disjoint_genWeightSpace R L M hχ₂
 

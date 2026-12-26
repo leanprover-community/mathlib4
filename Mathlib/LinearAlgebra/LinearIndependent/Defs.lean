@@ -226,12 +226,13 @@ theorem linearIndependent_iff'ₛ :
           simpa only [map_sum, Finsupp.linearCombination_single] using eq
       have (f : ι → R) : f i = (∑ j ∈ s, Finsupp.single j (f j)) i :=
         calc
-          f i = (Finsupp.lapply i : (ι →₀ R) →ₗ[R] R) (Finsupp.single i (f i)) := by
-            { rw [Finsupp.lapply_apply, Finsupp.single_eq_same] }
-          _ = ∑ j ∈ s, (Finsupp.lapply i : (ι →₀ R) →ₗ[R] R) (Finsupp.single j (f j)) :=
+          f i = (FunLike.evalLinearMap R (ι →₀ R) i) (Finsupp.single i (f i)) := by
+            { rw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same] }
+          _ = ∑ j ∈ s, (FunLike.evalLinearMap R (ι →₀ R) i) (Finsupp.single j (f j)) :=
             Eq.symm <|
               Finset.sum_eq_single i
-                (fun j _hjs hji => by rw [Finsupp.lapply_apply, Finsupp.single_eq_of_ne' hji])
+                (fun j _hjs hji => by rw [FunLike.evalLinearMap_apply,
+                  Finsupp.single_eq_of_ne' hji])
                 fun hnis => hnis.elim his
           _ = (∑ j ∈ s, Finsupp.single j (f j)) i := (map_sum ..).symm
       rw [this f, this g, h],
@@ -524,7 +525,7 @@ theorem LinearIndependent.eq_zero_of_smul_mem_span (hv : LinearIndependent R v) 
   rcases ha with ⟨l, hl, e⟩
   rw [linearIndependent_iffₛ.1 hv l (Finsupp.single i a) (by simp [e])] at hl
   by_contra hn
-  exact (notMem_of_mem_sdiff (hl <| by simp [hn])) (mem_singleton _)
+  exact (notMem_of_mem_sdiff (hl <| by simp [hn])) (mem_singleton_self _)
 
 nonrec lemma LinearIndepOn.eq_zero_of_smul_mem_span (hv : LinearIndepOn R v s) (hi : i ∈ s) (a : R)
     (ha : a • v i ∈ span R (v '' (s \ {i}))) : a = 0 :=
@@ -542,7 +543,7 @@ lemma LinearIndepOn.notMem_span (hv : LinearIndepOn R v s) (hi : i ∈ s) :
   one_ne_zero <| hv.eq_zero_of_smul_mem_span hi 1 <| by simpa [Set.compl_eq_univ_sdiff] using hi'
 
 lemma LinearIndepOn.notMem_span_of_insert (hv : LinearIndepOn R v (insert i s)) (hi : i ∉ s) :
-    v i ∉ span R (v '' s) := by simpa [hi] using hv.notMem_span <| mem_insert ..
+    v i ∉ span R (v '' s) := by simpa [hi] using hv.notMem_span <| mem_insert_self ..
 
 end repr
 
@@ -870,7 +871,7 @@ theorem linearIndependent_iff_eq_zero_of_smul_mem_span :
     LinearIndependent R v ↔ ∀ (i : ι) (a : R), a • v i ∈ span R (v '' (univ \ {i})) → a = 0 :=
   ⟨fun hv ↦ hv.eq_zero_of_smul_mem_span, fun H =>
     linearIndependent_iff.2 fun l hl => by
-      ext i; simp only [Finsupp.zero_apply]
+      ext i; simp only [zero_apply]
       by_contra hn
       refine hn (H i _ ?_)
       refine (Finsupp.mem_span_image_iff_linearCombination R).2 ⟨Finsupp.single i (l i) - l, ?_, ?_⟩

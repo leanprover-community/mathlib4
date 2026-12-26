@@ -27,8 +27,8 @@ Let `R` be a ring and let `M` and `P` be `R`-modules. Let `N` be an `R`-submodul
 
 ## References
 
-* [M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_][atiyah-macdonald]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "atiyah-macdonald"}[M. F. Atiyah and I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 

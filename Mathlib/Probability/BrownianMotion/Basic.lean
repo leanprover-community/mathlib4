@@ -122,6 +122,7 @@ lemma IsPreBrownianReal.covariance_eval (hB : IsPreBrownianReal B P) (s t : ℝ�
   · rw [covariance_eval_projectiveFamily]
   all_goals exact Measurable.aemeasurable (by fun_prop)
 
+-- TODO: make to_fun generate this lemma
 lemma IsPreBrownianReal.covariance_fun_eval (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
     cov[fun ω ↦ B s ω, fun ω ↦ B t ω; P] = min s t :=
   hB.covariance_eval s t

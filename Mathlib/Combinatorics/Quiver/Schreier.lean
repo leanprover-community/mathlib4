@@ -52,7 +52,7 @@ edges between nodes and so are implemented here as quivers.
 
 ## References
 
-* [Y. Vorobets, _Notes on the Schreier graphs of the Grigorchuk group_][Vorobets2012]
+* {cite "Vorobets2012"}[Y. Vorobets, _Notes on the Schreier graphs of the Grigorchuk group_]
 -/
 
 @[expose] public section

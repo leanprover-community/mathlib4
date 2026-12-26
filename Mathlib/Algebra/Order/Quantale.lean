@@ -16,7 +16,8 @@ import Mathlib.Tactic.Variable
 
 Quantales are the non-commutative generalization of locales/frames and as such are linked
 to point-free topology and order theory. Applications are found throughout logic,
-quantum mechanics, and computer science (see e.g. [Vickers1989] and [Mulvey1986]).
+quantum mechanics, and computer science (see e.g. {cite "Vickers1989"}[Vickers 1989];
+{cite "Mulvey1986"}[Mulvey 1986]).
 
 The most general definition of quantale occurring in literature, is that a quantale is a semigroup
 distributing over a complete sup-semilattice. By your favourite adjoint functor theorem, this
@@ -46,11 +47,11 @@ data-carrying typeclass containing these two operations, which generalises the n
 
 ## References
 
-<https://en.wikipedia.org/wiki/Residuated_lattice>
-<https://en.wikipedia.org/wiki/Quantale>
-<https://encyclopediaofmath.org/wiki/Quantale>
-<https://ncatlab.org/nlab/show/residuated+lattice>
-<https://ncatlab.org/nlab/show/quantale>
+* {url}`https://en.wikipedia.org/wiki/Quantale`
+* {url}`https://encyclopediaofmath.org/wiki/Quantale`
+* {url}`https://ncatlab.org/nlab/show/quantale`
+* {cite "Vickers1989"}[S. Vickers, _Topology via Logic_]
+* {cite "Mulvey1986"}[C. J. Mulvey, _&_]
 -/
 
 @[expose] public section

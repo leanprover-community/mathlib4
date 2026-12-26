@@ -45,7 +45,7 @@ Version for `circle`.
 
 ## References
 
-* [M. DeVos, *On a generalization of the Cauchy-Davenport theorem*][devos2016]
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
 
 ## Tags
 
@@ -192,7 +192,7 @@ lemma cauchy_davenport_of_isMulTorsionFree [DecidableEq G] [Group G] [IsMulTorsi
   simpa only [Monoid.minOrder_eq_top, min_eq_right, le_top, Nat.cast_le]
     using cauchy_davenport_minOrder_mul hs ht
 
-/-! ### $ℤ/nℤ$ -/
+/-! ### `ℤ/nℤ` -/
 
 /-- The **Cauchy-Davenport Theorem**. If `s`, `t` are nonempty sets in `ℤ/pℤ`, then the size of
 `s + t` is lower-bounded by `|s| + |t| - 1`, unless this quantity is greater than `p`. -/

@@ -6,7 +6,6 @@ Authors: Yury Kudryashov
 module
 
 public meta import Mathlib.Tactic.ToDual
-public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Action.Hom
 public import Mathlib.Algebra.Ring.Opposite
@@ -275,11 +274,11 @@ instance [Monoid M] [AddMonoid A] [DistribMulAction M A] [AddZeroClass B] :
 
 instance [Monoid M] [AddMonoid A] [DistribMulAction M A] [AddCommMonoid B] :
     DistribMulAction Mᵈᵐᵃ (A →+ B) :=
-  DFunLike.coe_injective.distribMulAction (AddMonoidHom.coeFn A B) fun _ _ ↦ rfl
+  DFunLike.coe_injective.distribMulAction (FunLike.coeAddMonoidHom (A →+ B)) fun _ _ ↦ rfl
 
 instance [Monoid M] [Monoid A] [MulDistribMulAction M A] [CommMonoid B] :
     MulDistribMulAction Mᵈᵐᵃ (A →* B) :=
-  DFunLike.coe_injective.mulDistribMulAction (MonoidHom.coeFn A B) fun _ _ ↦ rfl
+  DFunLike.coe_injective.mulDistribMulAction (FunLike.coeMonoidHom (A →* B)) fun _ _ ↦ rfl
 
 end AddMonoidHom
 

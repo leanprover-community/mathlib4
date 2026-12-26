@@ -23,7 +23,7 @@ public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
 
 ## References
 
-* [F. Diamond and J. Shurman, _A First Course in Modular Forms_][diamondshurman2005]
+* {cite "diamondshurman2005"}[F. Diamond and J. Shurman, _A First Course in Modular Forms_]
 -/
 
 @[expose] public section
@@ -64,8 +64,11 @@ lemma gammaSet_one_mem_iff (v : Fin 2 → ℤ) : v ∈ gammaSet 1 r 0 ↔ (v 0).
   simp [gammaSet, Subsingleton.eq_zero (α := Fin 2 → ZMod 1)]
 
 /-- For level `N = 1`, the gamma sets are all equivalent; this is the equivalence. -/
-def gammaSet_one_equiv (a a' : Fin 2 → ZMod 1) : gammaSet 1 r a ≃ gammaSet 1 r a' :=
+def gammaSetOneEquiv (a a' : Fin 2 → ZMod 1) : gammaSet 1 r a ≃ gammaSet 1 r a' :=
   Set.equivOfEq (gammaSet_one_const r a a')
+
+@[deprecated (since := "2026-12-21")]
+alias gammaSet_one_equiv := gammaSetOneEquiv
 
 /-- The map from `Fin 2 → ℤ` sending `![a,b]` to `a.gcd b`. -/
 abbrev finGcdMap (v : Fin 2 → ℤ) : ℕ := (v 0).gcd (v 1)
@@ -107,7 +110,7 @@ lemma gammaSet_div_gcd_to_gammaSet10_bijection (r : ℕ) [NeZero r] :
     · rw [mem_gammaSet_one, Int.isCoprime_iff_gcd_eq_one] at hx
       exact ⟨Subsingleton.eq_zero _, by simp [Int.gcd_mul_left, hx]⟩
     · ext i
-      simp_all [NeZero.ne r]
+      simp [NeZero.ne r]
 
 lemma gammaSet_eq_gcd_mul_divIntMap {r : ℕ} {v : Fin 2 → ℤ} (hv : v ∈ gammaSet 1 r 0) :
     v = r • (divIntMap r v) := by

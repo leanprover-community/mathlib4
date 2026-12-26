@@ -32,7 +32,8 @@ This module introduces _acyclic graphs_ (a.k.a. _forests_) and _trees_.
 
 The structure of the proofs for `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree`, including
 supporting lemmas about `SimpleGraph.IsBridge`, generally follows the high-level description
-for these theorems for multigraphs from [Chou1994].
+for these theorems for multigraphs from {cite "Chou1994"}[C.-T. Chou,
+_A formal theory of undirected graphs in higher-order logic_].
 
 ## Tags
 
@@ -138,7 +139,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma IsAcyclic.isTree_connectedComponent (h : G.IsAcyclic) (c : G.ConnectedComponent) :
     c.toSimpleGraph.IsTree where
   connected := c.connected_toSimpleGraph
-  isAcyclic := h.comap c.toSimpleGraph_hom <| by simp [ConnectedComponent.toSimpleGraph_hom]
+  isAcyclic := h.comap c.toSimpleGraphHom <| by simp [ConnectedComponent.toSimpleGraphHom]
 
 theorem IsAcyclic.of_card_le_two (h : ENat.card V ≤ 2) : G.IsAcyclic := by
   intro v p hp
@@ -250,10 +251,10 @@ theorem isTree_iff_existsUnique_path :
   · rintro ⟨hV, h⟩
     refine ⟨Connected.mk ?_, ?_⟩
     · intro v w
-      obtain ⟨p, _⟩ := h v w
+      obtain ⟨p, -⟩ := h v w
       exact p.reachable
     · rintro v w ⟨p, hp⟩ ⟨q, hq⟩
-      simp only [ExistsUnique.unique (h v w) hp hq]
+      simp [ExistsUnique.unique (h v w) hp hq]
 
 lemma IsTree.existsUnique_path (hG : G.IsTree) : ∀ v w, ∃! p : G.Walk v w, p.IsPath :=
   (isTree_iff_existsUnique_path.1 hG).2
@@ -395,7 +396,7 @@ lemma reachable_eq_of_maximal_isAcyclic (F : SimpleGraph V)
   let s : F.ConnectedComponent := .mk _ u
   have : v ∉ s := this ∘ s.reachable_of_mem_supp rfl
   have : ∃ d ∈ p.darts, d.fst ∈ s ∧ d.snd ∉ s := p.exists_boundary_dart s rfl this
-  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, _, hu, hv⟩
+  rcases this with ⟨⟨⟨u', v'⟩, huv⟩, -, hu, hv⟩
   have : ¬F.Reachable v' u' := mt ConnectedComponent.sound <| s.mem_supp_iff u' |>.mp hu ▸ hv
   suffices F ⊔ edge v' u' ≤ F by grind [Adj.reachable, sup_le_iff, le_iff_adj]
   refine h.le_of_ge ⟨?_, h.prop.right.sup_edge_of_not_reachable this⟩ le_sup_left

@@ -33,8 +33,8 @@ of the vanishing of `Φ.r` on `Φ.quotient`.
 
 ## References
 
-* [Bo Stenström, Rings and Modules of Quotients][stenstrom1971]
-* [Bo Stenström, _Rings of Quotients_][stenstrom1975]
+* {cite "stenstrom1971"}[Bo Stenström, Rings and Modules of Quotients]
+* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
 
 ## Tags
 

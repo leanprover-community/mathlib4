@@ -165,7 +165,7 @@ The simp set makes the following choice of normal form
   In particular `LinearMap.comp_assoc` and `LinearEquiv.coe_trans` are tagged.
 * It rewrites `(f₂ ⊗ g₂) ∘ (f₁ ⊗ g₁)` into `(f₂ ∘ f₁) ⊗ (g₂ ∘ g₁)`.
 
-## Notes
+# Notes
 
 * It is not confluent with `(ε ⊗ₘ id) ∘ₗ δ = λ⁻¹`.
   It is often useful to `trans` (or `calc`) with a term containing

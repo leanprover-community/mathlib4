@@ -26,8 +26,8 @@ of `r` determines `α` and `β` already, so we do not define contexts as a separ
 
 ## References
 
-* [Davey, Priestley _Introduction to Lattices and Order_][davey_priestley]
-* [Birkhoff, Garrett _Lattice Theory_][birkhoff1940]
+* {cite "davey_priestley"}[Davey, Priestley _Introduction to Lattices and Order_]
+* {cite "birkhoff1940"}[Birkhoff, Garrett _Lattice Theory_]
 
 ## Tags
 

@@ -78,7 +78,7 @@ lemma card_pos : 0 < Nat.card (R ⧸ Q.under R) :=
 lemma le_comap : Q ≤ Q.comap φ := by
   intro x hx
   simp_all only [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem (I := Q), H.mk_apply,
-    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, RingHom.coe_coe]
+    zero_pow_eq, ite_eq_right_iff, H.card_pos.ne', false_implies, AlgHom.coe_toRingHom]
 
 /-- A Frobenius element at `Q` restricts to the Frobenius map on `S ⧸ Q`. -/
 def restrict : S ⧸ Q →ₐ[R ⧸ Q.under R] S ⧸ Q where
@@ -103,7 +103,7 @@ lemma restrict_injective [Q.IsPrime] :
 lemma comap_eq [Q.IsPrime] : Q.comap φ = Q := by
   refine le_antisymm (fun x hx ↦ ?_) H.le_comap
   rwa [← Ideal.Quotient.eq_zero_iff_mem, ← H.restrict_injective.eq_iff, map_zero, restrict_mk,
-    Ideal.Quotient.eq_zero_iff_mem, ← RingHom.coe_coe, ← Ideal.mem_comap]
+    Ideal.Quotient.eq_zero_iff_mem, ← AlgHom.coe_toRingHom, ← Ideal.mem_comap]
 
 /-- Suppose `S` is a domain, and `φ : S →ₐ[R] S` is a Frobenius at `Q : Ideal S`.
 Let `ζ` be a `m`-th root of unity with `Q ∤ m`, then `φ` sends `ζ` to `ζ ^ q`. -/
@@ -132,7 +132,6 @@ lemma apply_of_pow_eq_one [IsDomain S] {ζ : S} {m : ℕ} (hζ : ζ ^ m = 1) (hk
     mul_one] at h₂
   rw [h₂, e]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- A Frobenius element at `Q` restricts to an automorphism of `S_Q`. -/
 noncomputable
 def localize [Q.IsPrime] : Localization.AtPrime Q →ₐ[R] Localization.AtPrime Q where
@@ -148,7 +147,6 @@ lemma localize_algebraMap [Q.IsPrime] (x : S) :
 
 open IsLocalRing nonZeroDivisors
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma isArithFrobAt_localize [Q.IsPrime] : H.localize.IsArithFrobAt (maximalIdeal _) := by
   have h : Nat.card (R ⧸ (maximalIdeal _).comap (algebraMap R (Localization.AtPrime Q))) =
       Nat.card (R ⧸ Q.under R) := by
@@ -156,7 +154,7 @@ lemma isArithFrobAt_localize [Q.IsPrime] : H.localize.IsArithFrobAt (maximalIdea
     rw [← Ideal.under_def, ← Ideal.under_under (B := S), Localization.AtPrime.under_maximalIdeal]
   intro x
   obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq Q.primeCompl x
-  simp only [localize, coe_mk, Localization.localRingHom_mk', RingHom.coe_coe, h,
+  simp only [localize, coe_mk, Localization.localRingHom_mk', AlgHom.coe_toRingHom, h,
     ← IsLocalization.mk'_pow]
   rw [← IsLocalization.mk'_sub,
     IsLocalization.AtPrime.mk'_mem_maximal_iff (Localization.AtPrime Q) Q]
@@ -208,7 +206,7 @@ lemma mul_inv_mem_inertia (H : IsArithFrobAt R σ Q) (H' : IsArithFrobAt R σ' Q
 
 lemma conj (H : IsArithFrobAt R σ Q) (τ : G) : IsArithFrobAt R (τ * σ * τ⁻¹) (τ • Q) := by
   intro x
-  have : (Q.map (MulSemiringAction.toRingEquiv G S τ : S →+* S)).under R = Q.under R := by
+  have : (Q.map (MulSemiringAction.toRingEquiv G S τ).toRingHom).under R = Q.under R := by
     rw [← Ideal.comap_symm, Ideal.under, Ideal.comap_comap]
     congr 1
     exact (MulSemiringAction.toAlgEquiv R S τ).symm.toAlgHom.comp_algebraMap
@@ -252,7 +250,7 @@ lemma exists_primesOver_isConj (P : Ideal R)
     Algebra.IsInvariant.exists_smul_of_under_eq R S G _ _ (hQ₂.over.symm.trans Q'.property.2.over)
   choose τ hτ using this
   obtain ⟨σ, hσ⟩ := exists_of_isInvariant R G Q
-  refine ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
+  exact ⟨fun Q' ↦ τ Q' * σ * (τ Q')⁻¹, fun Q' ↦ hτ Q' ▸ hσ.conj (τ Q'), fun Q₁ Q₂ ↦
     .trans (.symm (isConj_iff.mpr ⟨τ Q₁, rfl⟩)) (isConj_iff.mpr ⟨τ Q₂, rfl⟩)⟩
 
 variable (R G Q)

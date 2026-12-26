@@ -25,7 +25,7 @@ the full subcategory `t.heart`.
 
 ## References
 
-* [Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_][bbd-1982]
+* {cite "bbd-1982"}[Beilinson, Bernstein, Deligne, Gabber, _Faisceaux pervers_]
 -/
 
 @[expose] public section

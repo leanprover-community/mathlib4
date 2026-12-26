@@ -39,8 +39,8 @@ Weyl group.
 
 ## References
 
-* [N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_][bourbaki1968]
-* [M. Demazure, _SGA III, Exposé XXI, Données Radicielles_][demazure1970]
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie groups and Lie algebras. Chapters 4--6_]
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 @[expose] public section

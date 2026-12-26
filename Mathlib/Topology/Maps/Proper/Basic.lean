@@ -56,7 +56,7 @@ so don't hesitate to have a look!
 
 ## References
 
-* [N. Bourbaki, _General Topology_][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 * [Stacks: Characterizing proper maps](https://stacks.math.columbia.edu/tag/005M)
 -/
 

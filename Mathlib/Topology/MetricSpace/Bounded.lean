@@ -83,7 +83,7 @@ theorem isBounded_ball : IsBounded (ball x r) :=
 theorem eq_countable_union_of_isBounded_of_isOpen {U : Set α} (hU : IsOpen U) :
     ∃ f : ℕ → Set α, Monotone f ∧ ⋃ i, f i = U ∧ ∀ i, IsBounded (f i) ∧ IsOpen (f i) := by
   obtain rfl | ⟨x, -⟩ := U.eq_empty_or_nonempty
-  · exact ⟨fun i ↦ ∅, monotone_const, by simp_all⟩
+  · exact ⟨fun i ↦ ∅, monotone_const, by simp⟩
   refine ⟨fun i ↦ U ∩ ball x i, fun i j hij ↦ ?_, ?_, fun i ↦ ⟨?_, hU.inter isOpen_ball⟩⟩
   · exact inter_subset_inter_right _ (ball_subset_ball (Nat.cast_le.2 hij))
   · simp [← inter_iUnion]
@@ -95,7 +95,7 @@ theorem isBounded_sphere : IsBounded (sphere x r) :=
 
 /-- Given a point, a bounded subset is included in some ball around this point -/
 theorem isBounded_iff_subset_closedBall (c : α) : IsBounded s ↔ ∃ r, s ⊆ closedBall c r :=
-  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert _ _),
+  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert_self _ _),
     fun ⟨_r, hr⟩ ↦ isBounded_closedBall.subset hr⟩
 
 theorem _root_.Bornology.IsBounded.subset_closedBall (h : IsBounded s) (c : α) :
@@ -276,8 +276,8 @@ theorem disjoint_nhdsSet_cobounded {s : Set α} (hs : IsCompact s) : Disjoint (�
 theorem disjoint_cobounded_nhdsSet {s : Set α} (hs : IsCompact s) : Disjoint (cobounded α) (𝓝ˢ s) :=
   (disjoint_nhdsSet_cobounded hs).symm
 
-theorem exists_isBounded_image_of_tendsto {α β : Type*} [PseudoMetricSpace β]
-    {l : Filter α} {f : α → β} {x : β} (hf : Tendsto f l (𝓝 x)) :
+theorem exists_isBounded_image_of_tendsto {α X : Type*} [PseudoMetricSpace X]
+    {l : Filter α} {f : α → X} {x : X} (hf : Tendsto f l (𝓝 x)) :
     ∃ s ∈ l, IsBounded (f '' s) :=
   (l.basis_sets.map f).disjoint_iff_left.mp <| (disjoint_nhds_cobounded x).mono_left hf
 
@@ -337,7 +337,7 @@ theorem _root_.Bornology.IsBounded.isCompact_closure [ProperSpace α] (h : IsBou
 /-- The **Heine–Borel theorem**:
 In a proper metric space, a set is compact if and only if it is closed and bounded. -/
 @[wikidata Q253214]
-theorem isCompact_iff_isClosed_bounded {α : Type*} {s : Set α} [MetricSpace α] [ProperSpace α] :
+theorem isCompact_iff_isClosed_bounded {X : Type*} {s : Set X} [MetricSpace X] [ProperSpace X] :
     IsCompact s ↔ IsClosed s ∧ IsBounded s :=
   ⟨fun h => ⟨h.isClosed, h.isBounded⟩, fun h => isCompact_of_isClosed_isBounded h.1 h.2⟩
 
@@ -650,8 +650,8 @@ end
 
 namespace Continuous
 
-variable {α β : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
-  [PseudoMetricSpace β] [ProperSpace β]
+variable {X Y : Type*} [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X]
+  [PseudoMetricSpace Y] [ProperSpace Y]
 
 /-- A version of the **Extreme Value Theorem**: if the set where a continuous function `f`
 into a linearly ordered space takes values `≤ f x₀` is bounded for some `x₀`,
@@ -659,11 +659,11 @@ then `f` has a global minimum (under suitable topological assumptions).
 
 This is a convenient combination of `Continuous.exists_forall_le'` and
 `Metric.isCompact_of_isClosed_isBounded`. -/
-theorem exists_forall_le_of_isBounded {f : β → α} (hf : Continuous f) (x₀ : β)
-    (h : Bornology.IsBounded {x : β | f x ≤ f x₀}) :
+theorem exists_forall_le_of_isBounded {f : Y → X} (hf : Continuous f) (x₀ : Y)
+    (h : Bornology.IsBounded {x : Y | f x ≤ f x₀}) :
     ∃ x, ∀ y, f x ≤ f y := by
   refine hf.exists_forall_le' (x₀ := x₀) ?_
-  have hU : {x : β | f x₀ < f x} ∈ Filter.cocompact β := by
+  have hU : {x : Y | f x₀ < f x} ∈ Filter.cocompact Y := by
     refine Filter.mem_cocompact'.mpr ⟨_, ?_, fun ⦃_⦄ a ↦ a⟩
     simp only [Set.compl_ofPred, not_lt]
     exact Metric.isCompact_of_isClosed_isBounded (isClosed_le (by fun_prop) (by fun_prop)) h
@@ -675,10 +675,10 @@ then `f` has a global maximum (under suitable topological assumptions).
 
 This is a convenient combination of `Continuous.exists_forall_ge'` and
 `Metric.isCompact_of_isClosed_isBounded`. -/
-theorem exists_forall_ge_of_isBounded {f : β → α} (hf : Continuous f) (x₀ : β)
-    (h : Bornology.IsBounded {x : β | f x₀ ≤ f x}) :
+theorem exists_forall_ge_of_isBounded {f : Y → X} (hf : Continuous f) (x₀ : Y)
+    (h : Bornology.IsBounded {x : Y | f x₀ ≤ f x}) :
     ∃ x, ∀ y, f y ≤ f x :=
-  hf.exists_forall_le_of_isBounded (α := αᵒᵈ) x₀ h
+  hf.exists_forall_le_of_isBounded (X := Xᵒᵈ) x₀ h
 
 end Continuous
 

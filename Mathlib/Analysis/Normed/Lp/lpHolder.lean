@@ -5,7 +5,7 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 
 import Mathlib.Tactic.Positivity.Finset
@@ -29,7 +29,8 @@ leave `B` unbundled.
 open scoped lp ENNReal NNReal
 
 namespace lp
--- the material in this section could be moved to `lpSpace`, but would require some extra imports
+-- the material in this section could be moved to `LittleLp/Basic`, but would require some extra
+-- imports
 
 section NontriviallyNormedField
 
@@ -38,7 +39,6 @@ variable [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace 𝕜 (F i)]
 variable {p : ℝ≥0∞}
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- A uniformly bounded family of continuous linear maps, as a continuous linear map
 on the `lp` space. -/
 @[simps!]
@@ -254,7 +254,7 @@ noncomputable def holderL [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
 lemma norm_holderL_le [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)]
     (B : Π i, E i →L[𝕜] F i →L[𝕜] G i) {K : ℝ≥0} (hBK : ∀ i, ‖B i‖ ≤ K) :
     ‖holderL (p := p) (q := q) r B hBK‖ ≤ K :=
-  LinearMap.mkContinuous₂_norm_le _ K.property _
+  LinearMap.mkContinuous₂_norm_le _ K.val_nonneg _
 
 variable {H : Type*} [NormedAddCommGroup H] [NormedSpace 𝕜 H] [CompleteSpace H]
 

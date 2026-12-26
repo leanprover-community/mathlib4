@@ -124,13 +124,13 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     · simp [hj]
     · have : t = 0 ∨ b.repr (f (b i)) j = 0 := by
         rw [b.ext_elem_iff] at h
-        simpa [single_eq_of_ne' hj] using h j
+        simpa [single_eq_of_ne hj] using h j
       apply Or.resolve_left this
       contrapose h'
       refine ⟨?_, h'⟩
       simp only [h', zero_smul, add_zero] at h
       contrapose hj
-      apply b.linearIndependent.eq_of_smul_apply_eq_smul_apply s 0 i j hj
+      refine (b.linearIndependent.eq_of_smul_apply_eq_smul_apply s 0 i j hj ?_).symm
       simpa using h
   have h' (i j) (hij : i ≠ j) (r : R) : b.coord i (f (b i)) * r = r * b.coord j (f (b j)) := by
     -- we use that `f (b i + r • b j)` is a multiple of `b i + r • b j`
@@ -139,8 +139,8 @@ theorem exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent_of_basis
     simp only [Nat.succ_eq_add_one, Nat.reduceAdd,
       LinearIndependent.pair_iff, not_forall, not_and] at h
     obtain ⟨s, t, h, hst⟩ := h
-    simp only [b.ext_elem_iff, map_add, _root_.map_smul, coe_add, Finsupp.coe_smul,
-      Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    simp only [b.ext_elem_iff, map_add, _root_.map_smul, add_apply, smul_apply, smul_eq_mul,
+      map_zero, zero_apply] at h
     have hx : x = b i + r • b j := by
       simp only [Basis.repr_symm_apply, linearCombination_apply, x]
       rw [← add_right_cancel_iff, sum_update_add] <;>
@@ -226,6 +226,6 @@ theorem exists_eq_smul_id_of_forall_notLinearIndependent
     nth_rewrite 1 [← b.linearCombination_repr (f (b i))]
     simp [linearCombination_unique]
   obtain ⟨a, rfl⟩ := exists_mem_center_apply_eq_smul_of_forall_notLinearIndependent hV1 h
-  refine ⟨a, by simp [Subring.smul_def]⟩
+  exact ⟨a, by simp [Subring.smul_def]⟩
 
 end LinearMap

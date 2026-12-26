@@ -19,7 +19,7 @@ homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
 
 Some definitions and theorems have inspiration from multigraph
-counterparts in [Chou1994].
+counterparts in {cite "Chou1994"}[Chou 1994].
 
 ## Main definitions
 
@@ -31,6 +31,10 @@ counterparts in [Chou1994].
 * `SimpleGraph.Walk.darts`: The list of darts a walk visits in order
 * `SimpleGraph.Walk.edges`: The list of edges a walk visits in order
 * `SimpleGraph.Walk.edgeSet`: The set of edges of a walk visits
+
+## References
+
+* {cite "Chou1994"}[C.-T. Chou, _A formal theory of undirected graphs in higher-order logic_]
 
 ## Tags
 
@@ -178,7 +182,7 @@ theorem mem_support_nil_iff {u v : V} : u ∈ (nil : G.Walk v v).support ↔ u =
 
 @[simp]
 theorem end_mem_tail_support_of_ne {u v : V} (h : u ≠ v) (p : G.Walk u v) : v ∈ p.support.tail := by
-  obtain ⟨_, _, _, rfl⟩ := exists_eq_cons_of_ne h p
+  obtain ⟨-, -, -, rfl⟩ := exists_eq_cons_of_ne h p
   simp
 
 theorem support_suffix_support_cons (p : G.Walk v w) (hadj : G.Adj u v) :

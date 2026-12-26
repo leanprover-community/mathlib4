@@ -28,7 +28,7 @@ that `Mₙ(A) ≃ₐ[K] Mₘ(B)`.
 
 ## References
 
-* [Algebraic Number Theory, _J.W.S Cassels_][cassels1967algebraic]
+* {cite "cassels1967algebraic"}[Algebraic Number Theory, _J.W.S Cassels_]
 
 ## Tags
 

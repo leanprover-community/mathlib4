@@ -11,6 +11,7 @@ public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.NumberTheory.Padics.PadicNorm
 
+import Mathlib.Analysis.Normed.Field.Ultra
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
@@ -31,9 +32,9 @@ Extend to arbitrary number fields.
 
 ## References
 
-* [K. Conrad, _Ostrowski's Theorem for Q_][conradQ]
-* [K. Conrad, _Ostrowski for number fields_][conradnumbfield]
-* [J. W. S. Cassels, _Local fields_][cassels1986local]
+* {cite "conradQ"}[K. Conrad, _Ostrowski's Theorem for Q_]
+* {cite "conradnumbfield"}[K. Conrad, _Ostrowski for number fields_]
+* {cite "cassels1986local"}[J. W. S. Cassels, _Local fields_]
 
 ## Tags
 
@@ -113,7 +114,7 @@ Every bounded absolute value on `ℚ` is equivalent to a `p`-adic absolute value
 /-- The real-valued `AbsoluteValue` corresponding to the p-adic norm on `ℚ`. -/
 noncomputable def padic (p : ℕ) [Fact p.Prime] : AbsoluteValue ℚ ℝ where
   toFun x := (padicNorm p x : ℝ)
-  map_mul' := by simp only [padicNorm.mul, Rat.cast_mul, forall_const]
+  map_mul' := by simp
   nonneg' x := cast_nonneg.mpr <| padicNorm.nonneg x
   eq_zero' _ :=
     ⟨fun H ↦ padicNorm.zero_of_padicNorm_eq_zero <| cast_eq_zero.mp H,
@@ -231,14 +232,14 @@ theorem equiv_padic_of_bounded :
   refine ⟨p, ⟨inferInstance, t⁻¹, inv_pos.mpr ht, fun n ↦ ?_⟩, fun q ⟨hq, heq⟩ ↦ ?_⟩
   · rcases eq_or_ne n 0 with rfl | hn
     · simp [ht.ne']
-    · rcases Nat.exists_eq_pow_mul_and_not_dvd hn p hp.ne_one with ⟨_, m, hpm, rfl⟩
+    · rcases Nat.exists_eq_pow_mul_and_not_dvd hn p hp.ne_one with ⟨-, m, hpm, rfl⟩
       have := (padicNorm.nat_eq_one_iff m).mpr hpm
       simp_all [← rpow_natCast, ← rpow_mul, mul_comm t, mul_inv_cancel_right₀ ht.ne',
         eq_one_of_not_dvd bdd hp0 hp1 hmin hpm]
   · by_contra! hpq
     apply hq.elim.ne_one
     rw [ne_comm, ← Nat.coprime_primes hp hq.elim, hp.coprime_iff_not_dvd] at hpq
-    rcases heq with ⟨_, _, heq⟩
+    rcases heq with ⟨_, -, heq⟩
     simpa [eq_one_of_not_dvd bdd hp0 hp1 hmin hpq] using heq q
 
 end Non_archimedean
@@ -425,6 +426,13 @@ theorem equiv_real_of_unbounded : f.IsEquiv real := by
       rw [rpow_logb (by positivity) (by norm_cast; omega)
         (map_pos_of_ne_zero f (mod_cast ne_zero_of_lt h))]
     rw [hfn, ← eq_of_eq_pow oneltm h notbdd hfm hfn]
+
+/-- The restriction to `ℚ` of an archimedean absolute value on a field of characteristic zero is
+equivalent to the standard absolute value. -/
+theorem under_isEquiv_real_of_not_isNonarchimedean {K : Type*} [Field K] [CharZero K]
+    {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarchimedean v) : (v.under ℚ).IsEquiv real :=
+  equiv_real_of_unbounded fun h ↦ hv <|
+    AbsoluteValue.isNonarchimedean_iff_forall_natCast_le_one.mpr fun n ↦ by simpa using h n
 
 end Archimedean
 

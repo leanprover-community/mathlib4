@@ -125,8 +125,8 @@ theorem convexOn_Gamma : ConvexOn ℝ (Ioi 0) Gamma := by
       fun x hx => exp_log (Gamma_pos_of_pos hx)
   rw [convex_iff_isPreconnected]
   refine isPreconnected_Ioi.image _ fun x hx => ContinuousAt.continuousWithinAt ?_
-  refine (differentiableAt_Gamma fun m => ?_).continuousAt.log (Gamma_pos_of_pos hx).ne'
-  exact (neg_lt_iff_pos_add.mpr (add_pos_of_pos_of_nonneg (mem_Ioi.mp hx) (Nat.cast_nonneg m))).ne'
+  exact (differentiableAt_Gamma (ne_neg_natCast_of_pos hx)).continuousAt.log
+    (Gamma_pos_of_pos hx).ne'
 
 end Convexity
 
@@ -339,7 +339,7 @@ theorem Gamma_three_div_two_lt_one : Gamma (3 / 2) < 1 := by
     log_mul A.ne' (Gamma_pos_of_pos A).ne', ← le_sub_iff_add_le',
     log_le_iff_le_exp (Gamma_pos_of_pos A)] at this
   refine this.trans_lt (exp_lt_one_iff.mpr ?_)
-  rw [mul_comm, ← mul_div_assoc, div_sub' two_ne_zero]
+  rw [mul_comm, ← mul_div_assoc, div_sub two_ne_zero]
   refine div_neg_of_neg_of_pos ?_ two_pos
   rw [sub_neg, mul_one, ← Nat.cast_two, ← log_pow, ← exp_lt_exp, Nat.cast_two, exp_log two_pos,
       exp_log] <;>

@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 
-import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Module.BigOperators
 
 /-!

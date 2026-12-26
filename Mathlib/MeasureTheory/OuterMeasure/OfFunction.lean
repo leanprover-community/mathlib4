@@ -27,8 +27,8 @@ for all sets `t` we have `m t = m (t ∩ s) + m (t \ s)`. This forms a measurabl
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Outer_measure>
-* <https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_criterion>
+* {url}`https://en.wikipedia.org/wiki/Outer_measure`
+* {url}`https://en.wikipedia.org/wiki/Carath%C3%A9odory%27s_criterion`
 
 ## Tags
 
@@ -124,7 +124,7 @@ theorem ofFunction_le (s : Set α) : OuterMeasure.ofFunction m m_empty s ≤ m s
   iInf_le_of_le f <|
     iInf_le_of_le (subset_iUnion f 0) <|
       le_of_eq <| tsum_eq_single 0 <| by
-        rintro (_ | i)
+        rintro (- | i)
         · simp
         · simp [f, m_empty]
 

@@ -27,7 +27,7 @@ inclusions into `X` are bundled together and functorial in the index category.
 
 ## References
 
-* [P. Deligne, _Théorie de Hodge : II_][deligne_hodge2]
+* {cite "deligne_hodge2"}[P. Deligne, _Théorie de Hodge : II_]
 -/
 
 @[expose] public section

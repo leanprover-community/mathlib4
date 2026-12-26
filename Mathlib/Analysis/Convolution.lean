@@ -78,7 +78,7 @@ The following notations are localized in the scope `Convolution`:
   one of the maps is in `ℒ^p` and the other in `ℒ^q` with `1 / p + 1 / q = 1`.
   This might require a generalization of `MeasureTheory.MemLp.smul` where `smul` is generalized
   to a continuous bilinear map.
-  (see e.g. [Fremlin, _Measure Theory_ (volume 2)][fremlin_vol2], 255K)
+  (see e.g. {cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)], 255K)
 * Prove properties about the convolution if both functions are rapidly decreasing.
 * Use `@[to_additive]` everywhere (this likely requires changes in `to_additive`)
 -/
@@ -579,7 +579,11 @@ protected theorem _root_.HasCompactSupport.convolution [T2Space G] (hcf : HasCom
       ((support_convolution_subset_swap L).trans <| add_subset_add subset_closure subset_closure)
       (hcg.isCompact.add hcf).isClosed
 
-variable [BorelSpace G] [TopologicalSpace P]
+variable [TopologicalSpace P]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace G]
 
 /-- The convolution `f * g` is continuous if `f` is locally integrable and `g` is continuous and
 compactly supported. Version where `g` depends on an additional parameter in a subset `s` of
@@ -652,6 +656,10 @@ theorem _root_.HasCompactSupport.continuous_convolution_right (hcg : HasCompactS
   exact continuousOn_convolution_right_with_param_comp L
     (continuousOn_univ.2 continuous_id) hcg
     (fun p x _ hx => image_eq_zero_of_notMem_tsupport hx) hf this
+
+end OpensMeasurableSpace
+
+variable [BorelSpace G]
 
 /-- The convolution is continuous if one function is integrable and the other is bounded and
 continuous. -/
@@ -787,7 +795,7 @@ theorem dist_convolution_le' {x₀ : G} {R ε : ℝ} {z₀ : E'} (hε : 0 ≤ ε
     swap; · refine fun t => mt fun ht : f t = 0 => ?_; simp_rw [ht, L.map_zero₂]
     rw [bddAbove_def]
     refine ⟨‖z₀‖ + ε, ?_⟩
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     refine norm_le_norm_add_const_of_dist_le (hg x ?_)
     rwa [mem_ball_iff_norm, norm_sub_rev, ← mem_ball_zero_iff]
   have h2 : ∀ t, dist (L (f t) (g (x₀ - t))) (L (f t) z₀) ≤ ‖L (f t)‖ * ε := by

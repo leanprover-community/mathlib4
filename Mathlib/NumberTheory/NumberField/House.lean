@@ -16,8 +16,8 @@ the largest of the modulus of its conjugates.
 
 ## References
 
-* [D. Marcus, _Number Fields_][marcus1977number]
-* [Hua, L.-K., _Introduction to number theory_][hua1982house]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "hua1982house"}[Hua, L.-K., _Introduction to number theory_]
 
 ## Tags
 

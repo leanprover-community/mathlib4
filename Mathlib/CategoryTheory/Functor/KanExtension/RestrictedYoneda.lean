@@ -8,8 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
 public import Mathlib.CategoryTheory.RestrictedYoneda
 
-import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
-
 /-!
 # Pointwise left Kan extension along the Yoneda embedding
 
@@ -26,7 +24,7 @@ see `Presheaf.restrictedShrinkYonedaAdjunction`.
 
 ## References
 
-* [S. MacLane, I. Moerdijk, _Sheaves in Geometry and Logic_][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * https://ncatlab.org/nlab/show/Yoneda+extension
 -/
 
@@ -251,9 +249,6 @@ lemma isLeftAdjoint_of_preservesColimits (L : (C ⥤ Type w) ⥤ D)
       (shrinkYoneda.{w} ⋙ (opOpEquivalence C).congrLeft.functor.comp L)] :
     L.IsLeftAdjoint := by
   let L' := (opOpEquivalence C).congrLeft.functor ⋙ L
-  have : L'.IsLeftKanExtension (𝟙 (shrinkYoneda.{w} ⋙ L')) := by
-    rw [isLeftKanExtension_along_shrinkYoneda_iff]
-    constructor <;> infer_instance
   have := (restrictedShrinkYonedaAdjunction.{w} (𝟙 (shrinkYoneda.{w} ⋙ L'))).isLeftAdjoint
   exact Functor.isLeftAdjoint_of_iso ((opOpEquivalence C).congrLeft.invFunIdAssoc L)
 

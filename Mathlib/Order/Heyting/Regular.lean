@@ -24,7 +24,7 @@ by simply double-negating all propositions. This is practical for synthetic comp
 
 ## References
 
-* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
+* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
 -/
 
 @[expose] public section

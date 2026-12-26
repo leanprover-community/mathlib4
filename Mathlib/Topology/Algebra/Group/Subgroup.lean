@@ -47,6 +47,15 @@ theorem Subgroup.topologicalClosure_coe {s : Subgroup G} :
     (s.topologicalClosure : Set G) = _root_.closure s :=
   rfl
 
+/-- A subgroup of a topological group is dense if and only if its topological closure is the
+entire group. -/
+@[to_additive /-- An additive subgroup of a topological group is dense if and only if its
+topological closure is the entire group. -/]
+theorem Subgroup.dense_iff_topologicalClosure_eq_top {s : Subgroup G} :
+    Dense (s : Set G) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 @[to_additive]
 theorem Subgroup.le_topologicalClosure (s : Subgroup G) : s ≤ s.topologicalClosure :=
   _root_.subset_closure
@@ -90,7 +99,7 @@ theorem mul_mem_connectedComponent_one {G : Type*} [TopologicalSpace G] [MulOneC
   have hmul : g ∈ connectedComponent (g * h) := by
     apply Continuous.image_connectedComponent_subset (continuous_const_mul g)
     rw [← connectedComponent_eq hh]
-    exact ⟨(1 : G), mem_connectedComponent, by simp only [mul_one]⟩
+    exact ⟨(1 : G), mem_connectedComponent, by simp⟩
   simpa [← connectedComponent_eq hmul] using mem_connectedComponent
 
 @[to_additive]
@@ -122,13 +131,13 @@ instance Subgroup.isMulCommutative_topologicalClosure [T2Space G] (s : Subgroup 
 open scoped IsMulCommutative in
 /-- If a subgroup of a topological group is commutative, then so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_additive (attr := deprecated Subgroup.isMulCommutative_topologicalClosure
   +typeChanged (since := "2026-07-29"))
   /-- If a subgroup of an additive topological group is commutative, then so is its
 topological closure.
 
-See note [reducible non-instances]. -/]
+See {library_note}`reducible non-instances`. -/]
 abbrev Subgroup.commGroupTopologicalClosure [T2Space G] (s : Subgroup G)
     (hs : ∀ x y : s, x * y = y * x) : CommGroup s.topologicalClosure :=
   haveI : IsMulCommutative s := ⟨⟨hs⟩⟩
