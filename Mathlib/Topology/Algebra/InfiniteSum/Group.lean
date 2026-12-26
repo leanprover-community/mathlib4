@@ -76,7 +76,7 @@ theorem HasProd.update [L.LeAtTop] (hf : HasProd f a₁ L) (b : β) [DecidableEq
   by_cases h : b' = b
   · rw [h, update_self]
     simp
-  · simp only [h, update_of_ne, ite_false, Ne, one_mul, not_false_iff]
+  · simp [h, Ne]
 
 @[to_additive]
 theorem Multipliable.update [L.LeAtTop] (hf : Multipliable f L) (b : β) [DecidableEq β] (a : α) :
@@ -130,7 +130,8 @@ theorem hasProd_ite_div_hasProd [L.LeAtTop] [DecidableEq β] (hf : HasProd f a L
     rw [Function.update_apply]
   · rw [div_mul_eq_mul_div, one_mul]
 
-/-- A more general version of `Multipliable.congr`, allowing the functions to
+/--
+A more general version of `Multipliable.congr`, allowing the functions to
 disagree on a finite set.
 
 Note that this requires the target to be a group, and hence fails for products valued
@@ -200,8 +201,8 @@ variable [UniformSpace α]
 @[to_additive /-- The **Cauchy criterion** for infinite sums, also known as the
 **Cauchy convergence test** -/]
 theorem multipliable_iff_cauchySeq_finset [CommMonoid α] [CompleteSpace α] {f : β → α} :
-    Multipliable f ↔ CauchySeq fun s : Finset β ↦ ∏ b ∈ s, f b := by
-  exact cauchy_map_iff_exists_tendsto.symm
+    Multipliable f ↔ CauchySeq fun s : Finset β ↦ ∏ b ∈ s, f b :=
+  cauchy_map_iff_exists_tendsto.symm
 
 variable [CommGroup α] [IsUniformGroup α] {f g : β → α}
 
@@ -245,7 +246,7 @@ theorem cauchySeq_finset_iff_tprod_vanishing :
       rw [← prod_subtype_map_embedding fun _ _ ↦ by rfl]
       apply hs
       simp_rw [Finset.mem_map]
-      rintro _ ⟨b, -, rfl⟩
+      rintro - ⟨b, -, rfl⟩
       exact hts b.prop
     · exact tprod_eq_one_of_not_multipliable ht ▸ mem_of_mem_nhds ho
   · obtain ⟨s, hs⟩ := vanish _ he

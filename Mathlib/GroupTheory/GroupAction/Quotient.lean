@@ -18,6 +18,7 @@ public import Mathlib.GroupTheory.GroupAction.Hom
 # Properties of group actions involving quotient groups
 
 This file proves properties of group actions which use the quotient group construction, notably
+
 * the orbit-stabilizer theorem `MulAction.card_orbit_mul_card_stabilizer_eq_card_group`
 * the class formula `MulAction.selfEquivSigmaOrbitsQuotientStabilizer'`
 * Burnside's lemma `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group`,
@@ -83,8 +84,8 @@ instance quotient [QuotientAction X H] : MulAction X (G ⧸ H) where
   smul b :=
     Quotient.map' (b • ·) fun _ _ h =>
       leftRel_apply.mpr <| QuotientAction.inv_mul_mem b <| leftRel_apply.mp h
-  one_smul q := Quotient.inductionOn' q fun a => congr(Quotient.mk'' $(one_smul X a))
-  mul_smul b b' q := Quotient.inductionOn' q fun a => congr(Quotient.mk'' $(mul_smul b b' a))
+  one_smul q := Quotient.inductionOn q fun a => congr(Quotient.mk'' $(one_smul X a))
+  mul_smul b b' q := Quotient.inductionOn q fun a => congr(Quotient.mk'' $(mul_smul b b' a))
 
 variable {X}
 
@@ -93,14 +94,19 @@ theorem Quotient.smul_mk [QuotientAction X H] (b : X) (g : G) :
     (b • QuotientGroup.mk g : G ⧸ H) = QuotientGroup.mk (b • g) :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem Quotient.smul_coe [QuotientAction X H] (b : X) (g : G) :
     b • (g : G ⧸ H) = (↑(b • g) : G ⧸ H) :=
   rfl
 
+@[to_additive]
+protected theorem _root_.QuotientGroup.smul_eq_mul [H.Normal] (b : G) (g : G ⧸ H) :
+    b • g = b * g :=
+  rfl
+
 @[to_additive (attr := simp)]
 theorem Quotient.mk_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) :
-    QuotientGroup.mk (b • q.out) = b • q := by rw [← Quotient.smul_mk, QuotientGroup.out_eq']
+    QuotientGroup.mk (b • q.out) = b • q := by rw [← Quotient.smul_mk, QuotientGroup.out_eq]
 
 @[to_additive]
 theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b • q.out) = b • q := by
@@ -108,7 +114,7 @@ theorem Quotient.coe_smul_out [QuotientAction X H] (b : X) (q : G ⧸ H) : ↑(b
 
 theorem _root_.QuotientGroup.out_conj_pow_minimalPeriod_mem (g : G) (q : G ⧸ H) :
     q.out⁻¹ * g ^ Function.minimalPeriod (g • ·) q * q.out ∈ H := by
-  rw [mul_assoc, ← QuotientGroup.eq, QuotientGroup.out_eq', ← smul_eq_mul, Quotient.mk_smul_out,
+  rw [mul_assoc, ← QuotientGroup.eq, QuotientGroup.out_eq, ← smul_eq_mul, Quotient.mk_smul_out,
     eq_comm, pow_smul_eq_iff_minimalPeriod_dvd]
 
 end QuotientAction
@@ -148,17 +154,17 @@ theorem ofQuotientStabilizer_mk (g : G) : ofQuotientStabilizer G x (QuotientGrou
 
 @[to_additive]
 theorem ofQuotientStabilizer_mem_orbit (g) : ofQuotientStabilizer G x g ∈ orbit G x :=
-  Quotient.inductionOn' g fun g => ⟨g, rfl⟩
+  Quotient.inductionOn g fun g => ⟨g, rfl⟩
 
 @[to_additive]
 theorem ofQuotientStabilizer_smul (g : G) (g' : G ⧸ MulAction.stabilizer G x) :
     ofQuotientStabilizer G x (g • g') = g • ofQuotientStabilizer G x g' :=
-  Quotient.inductionOn' g' fun _ => mul_smul _ _ _
+  Quotient.inductionOn g' fun _ => mul_smul _ _ _
 
 @[to_additive]
 theorem injective_ofQuotientStabilizer : Function.Injective (ofQuotientStabilizer G x) :=
   fun y₁ y₂ =>
-  Quotient.inductionOn₂' y₁ y₂ fun g₁ g₂ (H : g₁ • x = g₂ • x) =>
+  Quotient.inductionOn₂ y₁ y₂ fun g₁ g₂ (H : g₁ • x = g₂ • x) =>
     Quotient.sound' <| by
       rw [leftRel_apply]
       change (g₁⁻¹ * g₂) • x = x
@@ -274,7 +280,7 @@ instance isPretransitive_quotient (G) [Group G] (H : Subgroup G) : IsPretransiti
   exists_smul_eq := by
     { rintro ⟨x⟩ ⟨y⟩
       refine ⟨y * x⁻¹, QuotientGroup.eq.mpr ?_⟩
-      simp only [smul_eq_mul, H.one_mem, inv_mul_cancel, inv_mul_cancel_right]}
+      simp [H.one_mem]}
 
 variable {G}
 
@@ -319,12 +325,12 @@ noncomputable def equivSubgroupOrbitsSetoidComap (H : Subgroup G) (ω : Ω) :
   left_inv := by
     simp only [LeftInverse]
     intro q
-    induction q using Quotient.inductionOn'
+    induction q using Quotient.inductionOn
     rfl
   right_inv := by
     simp only [Function.RightInverse, LeftInverse]
     intro q
-    induction q using Quotient.inductionOn'
+    induction q using Quotient.inductionOn
     rfl
 
 /-- A bijection between the orbits under the action of a subgroup `H` on `X`, and the orbits
@@ -370,13 +376,13 @@ noncomputable def equivSubgroupOrbitsQuotientGroup [IsPretransitive G X]
     rw [← @Quotient.mk''_eq_mk, Quotient.eq'', orbitRel_apply]
     exact ⟨⟨_, h⟩, by simp [mul_smul]⟩)
   left_inv := fun y ↦ by
-    cases y using Quotient.inductionOn'
+    cases y using Quotient.inductionOn
     simp only [Quotient.liftOn'_mk'']
     rw [← @Quotient.mk''_eq_mk, Quotient.eq'', orbitRel_apply]
     convert mem_orbit_self _
     rw [inv_smul_eq_iff, (exists_smul_eq G _ x).choose_spec]
   right_inv := fun g ↦ by
-    cases g using Quotient.inductionOn' with | _ g
+    cases g using Quotient.inductionOn with | _ g
     simp only [Quotient.liftOn'_mk'', QuotientGroup.mk]
     rw [Quotient.eq'', leftRel_eq]
     simp only
@@ -460,7 +466,7 @@ theorem quotientCentralizerEmbedding_apply (g : G) (x : G) :
 of commutators. -/
 noncomputable def quotientCenterEmbedding {S : Set G} (hS : closure S = ⊤) :
     G ⧸ center G ↪ S → commutatorSet G :=
-  (quotientEquivOfEq (center_eq_infi' hS)).toEmbedding.trans
+  (quotientEquivOfEq (center_eq_iInf' hS)).toEmbedding.trans
     ((quotientiInfEmbedding _).trans
       (Function.Embedding.piCongrRight fun g => quotientCentralizerEmbedding (g : G)))
 

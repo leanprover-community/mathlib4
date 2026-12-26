@@ -100,10 +100,10 @@ AI assistants Codex (OpenAI) and Claude (Anthropic).
 
 ## References
 
-* [F. Oort, J. Tate, *Group schemes of prime order*][oorttate1970]: Deligne's proof that a
+* {cite "oorttate1970"}[F. Oort, J. Tate, _Group schemes of prime order_]: Deligne's proof that a
   commutative finite locally free group scheme is killed by its order is reproduced in §1,
   and the question for possibly non-commutative group schemes is raised on p. 5.
-* [J. Tate, *Finite flat group schemes*][tate1997]: records the question as open in §3.8.
+* {cite "tate1997"}[J. Tate, _Finite flat group schemes_]: records the question as open in §3.8.
 
 ## Tags
 
@@ -190,11 +190,11 @@ instance : IsMulCommutative WitnessRing :=
   Subring.isMulCommutative_closure fun _ hx _ hy _ ↦ generators_commute hx hy
 
 /-- The element `aEnd`, as an element of `WitnessRing`. -/
-def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert _ _)⟩
+def aw : WitnessRing := ⟨aEnd, Subring.subset_closure (Set.mem_insert_self _ _)⟩
 
 /-- The element `bEnd`, as an element of `WitnessRing`. -/
 def bw : WitnessRing :=
-  ⟨bEnd, Subring.subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))⟩
+  ⟨bEnd, Subring.subset_closure (by simp)⟩
 
 @[simp] theorem aw_cube : aw ^ 3 = 0 := Subtype.ext aEnd_cube
 
@@ -369,7 +369,7 @@ equations `v²=a²v` and `u²=abu-b²v`. -/
 def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     A →ₐ[R] S :=
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   have : IsScalarTower R B S :=
     .of_algebraMap_eq fun r ↦ ((mkAlgHomB v hv).commutes r).symm
   AlgHom.restrictScalars R (QuadraticAlgebra.lift
@@ -382,13 +382,13 @@ def mkAlgHom (u v : S) (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
 theorem mkAlgHom_U {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu U = u := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact quadratic_lift_omega u _
 
 theorem mkAlgHom_V {u v : S} (hv : v ^ 2 = algebraMap R S (a ^ 2) * v)
     (hu : u ^ 2 = algebraMap R S (a * b) * u - algebraMap R S (b ^ 2) * v) :
     mkAlgHom u v hv hu V = v := by
-  let : Algebra B S := (mkAlgHomB v hv).toRingHom.toAlgebra
+  let : Algebra B S := (mkAlgHomB v hv).toAlgebra
   exact ((QuadraticAlgebra.lift _ : A →ₐ[B] S).commutes VB).trans (mkAlgHomB_VB v hv)
 
 end UniversalProperty
@@ -417,7 +417,7 @@ private theorem law_lambda_generic {S : Type*} [CommRing S]
     {a b u₁ v₁ u₂ v₂ : S}
     (ha : a ^ 3 = 0) (hb : b ^ 3 = 0) (hab : a ^ 2 * b + 2 = 0)
     (hv₁ : v₁ ^ 2 = a ^ 2 * v₁)
-    (hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
+    (_hv₂ : v₂ ^ 2 = a ^ 2 * v₂) (hu₂ : u₂ ^ 2 = a * b * u₂ - b ^ 2 * v₂) :
     letI l₁ := (1 + a * u₁) * (1 + b * v₁)
     letI l₂ := (1 + a * u₂) * (1 + b * v₂)
     letI dv := v₁ * l₂ + v₂
@@ -505,7 +505,7 @@ private theorem delta_relations :
     deltaV ^ 2 = a₁ ^ 2 * deltaV ∧
       deltaU ^ 2 = a₁ * b₁ * deltaU - b₁ ^ 2 * deltaV := by
   obtain ⟨ha₁, hb₁, hab₁, hv₁', hu₁'⟩ := mapped_relations (S := A ⊗[R] A) left
-  obtain ⟨_, _, _, hv₂', hu₂'⟩ := mapped_relations (S := A ⊗[R] A) right
+  obtain ⟨-, -, -, hv₂', hu₂'⟩ := mapped_relations (S := A ⊗[R] A) right
   simp only [right_aA, right_bA] at hv₂' hu₂'
   exact law_relations_generic ha₁ hb₁ hab₁ hv₁' hu₁' hv₂' hu₂'
 
@@ -715,7 +715,7 @@ theorem powerMap_succ_lambda (n : ℕ) :
   simp [universalPoint, powerMap]
 
 theorem four_eq_zero : (4 : A) = 0 := by
-  obtain ⟨ha, _, hab, _, _⟩ := mapped_relations (AlgHom.id R A)
+  obtain ⟨ha, -, hab, -, -⟩ := mapped_relations (AlgHom.id R A)
   change aA ^ 3 = 0 at ha
   change aA ^ 2 * bA + 2 = 0 at hab
   linear_combination -(aA ^ 2 * bA - 2) * hab + aA * bA ^ 2 * ha
@@ -770,7 +770,7 @@ theorem powerMap_four_V : powerMap 4 V = 0 := by
   have hv : V ^ 2 = aA ^ 2 * V := by
     simp [aA, map_pow]
   have hab : aA ^ 2 * bA + 2 = 0 := by
-    obtain ⟨_, _, hab, _, _⟩ := mapped_relations (AlgHom.id R A)
+    obtain ⟨-, -, hab, -, -⟩ := mapped_relations (AlgHom.id R A)
     simpa using hab
   rw [show V * (2 * bA * V) = 2 * bA * V ^ 2 by ring, hv]
   linear_combination 2 * V * hab - V * four_eq_zero
@@ -917,7 +917,7 @@ Grothendieck's question for commutative group schemes. -/
 theorem not_isCocomm : ¬Coalgebra.IsCocomm R A := by
   intro h
   have hU := congr($h.comm_comp_comul U)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     ← Bialgebra.comulAlgHom_apply (R := R), bialgebra_comulAlgHom] at hU
   rw [comul_U_formula] at hU
   simp only [map_add, Algebra.TensorProduct.includeLeft_apply,

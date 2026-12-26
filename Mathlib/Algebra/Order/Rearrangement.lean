@@ -5,9 +5,10 @@ Authors: Mantas Bakšys
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Order.Module.Defs
 public import Mathlib.Algebra.Order.Module.Synonym
-public import Mathlib.GroupTheory.Perm.Support
+public import Mathlib.GroupTheory.Perm.Support.Basic
 public import Mathlib.Order.Monotone.Monovary
 
 import Mathlib.Algebra.Order.Monoid.OrderDual
@@ -51,7 +52,6 @@ If `Monovary f g`, `Injective g` and `σ` is a permutation, then `Monovary f (g 
 
 public section
 
-
 open Equiv Equiv.Perm Finset Function OrderDual
 
 variable {ι α β : Type*} [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α]
@@ -72,7 +72,7 @@ theorem MonovaryOn.sum_smul_comp_perm_le_sum_smul (hfg : MonovaryOn f g s)
     (hσ : {x | σ x ≠ x} ⊆ s) : ∑ i ∈ s, f i • g (σ i) ≤ ∑ i ∈ s, f i • g i := by
   classical
   induction s using induction_on_max_value fun i ↦ toLex (g i, f i) generalizing σ with
-  | empty => simp only [le_rfl, Finset.sum_empty]
+  | empty => simp
   | insert a s has hamax hind => ?_
   set τ : Perm ι := σ.trans (swap a (σ a)) with hτ
   have hτs : {x | τ x ≠ x} ⊆ s := by
@@ -181,7 +181,7 @@ theorem MonovaryOn.sum_smul_comp_perm_eq_sum_smul_iff (hfg : MonovaryOn f g s)
   set τ : Perm ι := (Equiv.swap x y).trans σ
   have hτs : {x | τ x ≠ x} ⊆ s := by
     refine (set_support_mul_subset σ <| swap x y).trans (Set.union_subset hσ fun z hz ↦ ?_)
-    obtain ⟨_, rfl | rfl⟩ := swap_apply_ne_self_iff.1 hz <;> assumption
+    obtain ⟨-, rfl | rfl⟩ := swap_apply_ne_self_iff.1 hz <;> assumption
   refine ((hfg.sum_smul_comp_perm_le_sum_smul hτs).trans_lt' ?_).ne
   obtain rfl | hxy := eq_or_ne x y
   · cases lt_irrefl _ hfxy

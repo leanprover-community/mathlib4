@@ -38,7 +38,7 @@ The Stirling numbers of the second kind, represent the number of ways to partiti
 
 ## References
 
-* [Knuth, *The Art of Computer Programming*, Volume 1, §1.2.6][knuth1997]
+* {cite "knuth1997"}[Knuth, _The Art of Computer Programming_, Volume 1, §1.2.6]
 -/
 
 @[expose] public section
@@ -51,6 +51,7 @@ namespace Nat
 `Nat.stirlingFirst n k` is the (unsigned) Stirling number of the first kind,
 counting the number of permutations of `n` elements with exactly `k` disjoint cycles.
 -/
+@[oeis A132393]
 def stirlingFirst : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ + 1 => 0
@@ -97,7 +98,7 @@ theorem stirlingFirst_self (n : ℕ) : stirlingFirst n n = 1 := by
 
 theorem stirlingFirst_succ_self_left (n : ℕ) : stirlingFirst (n + 1) n = (n + 1).choose 2 := by
   induction n with
-  | zero => simp only [zero_add, stirlingFirst_succ_zero, choose_succ_self]
+  | zero => simp
   | succ n ih =>
     rw [stirlingFirst_succ_succ, ih, stirlingFirst_self, mul_one, Nat.choose_succ_succ (n + 1),
       Nat.choose_one_right]
@@ -109,11 +110,11 @@ theorem stirlingFirst_one_right (n : ℕ) : stirlingFirst (n + 1) 1 = n.factoria
     rw [stirlingFirst_succ_succ, zero_add, hn, stirlingFirst_succ_zero]
     simp [Nat.factorial_succ]
 
-
 /--
 `Nat.stirlingSecond n k` is the Stirling number of the second kind,
 counting the number of ways to partition a set of `n` elements into `k` nonempty subsets.
 -/
+@[oeis A048993]
 def stirlingSecond : ℕ → ℕ → ℕ
   | 0, 0 => 1
   | 0, _ + 1 => 0
@@ -167,7 +168,7 @@ theorem stirlingSecond_one_right (n : ℕ) : stirlingSecond (n + 1) 1 = 1 := by
 theorem stirlingSecond_succ_self_left (n : ℕ) :
     stirlingSecond (n + 1) n = (n + 1).choose 2 := by
   induction n with
-  | zero => simp only [zero_add, stirlingSecond_succ_zero, choose_succ_self]
+  | zero => simp
   | succ n ih =>
     rw [stirlingSecond_succ_succ, ih, stirlingSecond_self, mul_one,
       Nat.choose_succ_succ (n + 1), Nat.choose_one_right]

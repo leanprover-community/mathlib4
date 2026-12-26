@@ -46,10 +46,8 @@ theorem gal_mul_isSolvable {p q : F[X]} (_ : Group.IsSolvable p.Gal) (_ : Group.
   Group.isSolvable_of_isSolvable_injective (Gal.restrictProd_injective p q)
 
 theorem gal_prod_isSolvable {s : Multiset F[X]} (hs : ∀ p ∈ s, Group.IsSolvable (Gal p)) :
-    Group.IsSolvable s.prod.Gal := by
-  apply Multiset.induction_on' s
-  · exact gal_one_isSolvable
-  · intro p t hps _ ht
+    Group.IsSolvable s.prod.Gal :=
+  Multiset.induction_on' s gal_one_isSolvable fun {p} {t} hps _ ht => by
     rw [Multiset.insert_eq_cons, Multiset.prod_cons]
     exact gal_mul_isSolvable (hs p hps) ht
 
@@ -266,7 +264,7 @@ private theorem induction_rad {x : E} (hx : x ∈ solvableByRad F E) {n : ℕ} (
       rw [Multiset.mem_map] at hq
       obtain ⟨q, hq, rfl⟩ := hq
       rw [Multiset.mem_map] at hq
-      obtain ⟨q, _, rfl⟩ := hq
+      obtain ⟨q, -, rfl⟩ := hq
       rw [sub_comp, X_comp, C_comp]
       exact gal_X_pow_sub_C_isSolvable n q
 

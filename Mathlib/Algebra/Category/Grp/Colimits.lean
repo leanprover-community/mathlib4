@@ -11,12 +11,12 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Elementwise
 public import Mathlib.Data.DFinsupp.BigOperators
 public import Mathlib.Data.DFinsupp.Small
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+
 /-!
 # The category of additive commutative groups has all colimits.
 
 This file constructs colimits in the category of additive commutative groups, as
 quotients of finitely supported functions.
-
 -/
 
 @[expose] public section
@@ -68,7 +68,6 @@ lemma Quot.addMonoidHom_ext [DecidableEq J] {α : Type*} [AddMonoid α] {f g : Q
 
 variable (c : Cocone F)
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (implementation detail) Part of the universal property of the colimit cocone, but without
 assuming that `Quot F` lives in the correct universe. -/
 def Quot.desc [DecidableEq J] : Quot.{w} F →+ c.pt := by
@@ -80,9 +79,8 @@ def Quot.desc [DecidableEq J] : Quot.{w} F →+ c.pt := by
   simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, DFinsupp.sumAddHom_single]
   change (F.map _ ≫ c.ι.app _) _ - _ = 0
   rw [c.ι.naturality]
-  simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id, sub_self]
+  simp
 
-set_option backward.defeqAttrib.useBackward true in
 @[simp]
 lemma Quot.ι_desc [DecidableEq J] (j : J) (x : F.obj j) :
     Quot.desc F c (Quot.ι F j x) = c.ι.app j x := by
@@ -182,7 +180,6 @@ lemma Quot.desc_quotQuotUliftAddEquiv [DecidableEq J] (c : Cocone F) :
   erw [Quot.ι_desc]
   rfl
 
-set_option backward.defeqAttrib.useBackward true in
 /-- (implementation detail) A morphism of commutative additive groups `Quot F →+ A`
 induces a cocone on `F` as long as the universes work out.
 -/
@@ -208,21 +205,20 @@ lemma Quot.desc_toCocone_desc_app [DecidableEq J] {A : Type w} [AddCommGroup A] 
   conv_rhs => rw [← Quot.desc_toCocone_desc F c f hc]
   dsimp
 
-set_option backward.defeqAttrib.useBackward true in
 /--
 If `c` is a cocone of `F` such that `Quot.desc F c` is bijective, then `c` is a colimit
 cocone of `F`.
 -/
-noncomputable def isColimit_of_bijective_desc [DecidableEq J]
+noncomputable def isColimitOfBijectiveDesc [DecidableEq J]
      (h : Function.Bijective (Quot.desc F c)) : IsColimit c where
   desc s := AddCommGrpCat.ofHom ((Quot.desc F s).comp (AddEquiv.ofBijective
     (Quot.desc F c) h).symm.toAddMonoidHom)
   fac s j := by
     ext x
     dsimp
-    conv_lhs => erw [← Quot.ι_desc F c j x]
+    conv_lhs => rw [← Quot.ι_desc F c j x]
     rw [← AddEquiv.ofBijective_apply _ h, AddEquiv.symm_apply_apply]
-    simp only [Quot.ι_desc, Functor.const_obj_obj]
+    simp
   uniq s m hm := by
     ext x
     obtain ⟨x, rfl⟩ := h.2 x
@@ -232,7 +228,9 @@ noncomputable def isColimit_of_bijective_desc [DecidableEq J]
       rw [← eq]; rfl
     exact Quot.addMonoidHom_ext F (by simp [← hm])
 
-set_option backward.defeqAttrib.useBackward true in
+@[deprecated (since := "2026-12-21")]
+alias isColimit_of_bijective_desc := isColimitOfBijectiveDesc
+
 /-- (internal implementation) The colimit cocone of a functor `F`, implemented as a quotient of
 `DFinsupp (fun j ↦ F.obj j)`, under the assumption that said quotient is small.
 -/
@@ -256,7 +254,7 @@ theorem Quot.desc_colimitCocone [DecidableEq J] (F : J ⥤ AddCommGrpCat.{w}) [S
 -/
 noncomputable def colimitCoconeIsColimit [DecidableEq J] [Small.{w} (Quot F)] :
     IsColimit (colimitCocone F) := by
-  refine isColimit_of_bijective_desc F _ ?_
+  refine isColimitOfBijectiveDesc F _ ?_
   rw [Quot.desc_colimitCocone]
   exact Shrink.addEquiv.symm.bijective
 
@@ -273,7 +271,6 @@ instance [DecidableEq J] [Small.{w} J] : Small.{w} (Quot F) :=
 instance hasColimit [Small.{w} J] (F : J ⥤ AddCommGrpCat.{w}) : HasColimit F := by
   classical
   exact hasColimit_of_small_quot F inferInstance
-
 
 /--
 If `J` is `w`-small, then any functor `J ⥤ AddCommGrpCat.{w}` has a colimit.
@@ -301,7 +298,6 @@ refl lemma: Its LHS and RHS are not defeq at implicit transparency. Either the l
 a refl lemma or more declarations need to be implicit-reducible.
 -/
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The categorical cokernel of a morphism in `AddCommGrpCat`
 agrees with the usual group-theoretical quotient.
 -/
@@ -321,7 +317,7 @@ noncomputable def cokernelIsoQuotient {G H : AddCommGrpCat.{u}} (f : G ⟶ H) :
   inv_hom_id := by
     ext x
     dsimp only [hom_comp, hom_ofHom, hom_zero, AddMonoidHom.coe_comp, coe_mk', lift_mk,
-      Function.comp_apply, AddMonoidHom.zero_apply, id_eq, hom_id, AddMonoidHom.coe_id]
+      Function.comp_apply, zero_apply, id_eq, hom_id, AddMonoidHom.coe_id]
     exact QuotientAddGroup.induction_on (α := H) x <| cokernel.π_desc_apply f _ _
 
 end AddCommGrpCat

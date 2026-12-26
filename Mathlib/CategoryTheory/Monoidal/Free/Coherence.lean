@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2021 Markus Himmel. All rights reserved.
+Copyright (c) 2021 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -29,13 +29,12 @@ is thin.
 
 ## References
 
-* [Ilya Beylin and Peter Dybjer, Extracting a proof of coherence for monoidal categories from a
-  proof of normalization for monoids][beylin1996]
-
+* {cite "beylin1996"}[I. Beylin, P. Dybjer,
+  _Extracting a proof of coherence for monoidal categories from a proof of normalization for
+  monoids_]
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -203,7 +202,6 @@ def normalizeIsoApp' :
 @[simp] theorem normalizeIsoApp'_unit (n : NormalMonoidalObject C) :
     normalizeIsoApp' C (𝟙_ (F C)) n = ρ_ _ := rfl
 
-set_option backward.defeqAttrib.useBackward true in
 theorem normalizeIsoApp_eq :
     ∀ (X : F C) (n : N C), normalizeIsoApp C X n = normalizeIsoApp' C X n.as
   | of _, _ => rfl
@@ -235,7 +233,6 @@ def normalizeIsoAux (X : F C) : (tensorFunc C).obj X ≅ (normalize' C).obj X :=
       subst f
       dsimp
       simp)
-
 
 section
 
@@ -291,10 +288,9 @@ def normalizeIso : tensorFunc C ≅ normalize' C :=
     intro X Y f
     ext ⟨n⟩
     convert! normalize_naturality n f using 1
-    any_goals dsimp; rw [normalizeIsoApp_eq]
+    all_goals dsimp; rw [normalizeIsoApp_eq]
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- The isomorphism between an object and its normal form is natural. -/
 def fullNormalizeIso : 𝟭 (F C) ≅ fullNormalize C ⋙ inclusion :=
   NatIso.ofComponents
@@ -315,7 +311,7 @@ instance subsingleton_hom : Quiver.IsThin (F C) := fun X Y =>
     have hfg : (fullNormalize C).map f = (fullNormalize C).map g := Subsingleton.elim _ _
     have hf := NatIso.naturality_2 (fullNormalizeIso.{u} C) f
     have hg := NatIso.naturality_2 (fullNormalizeIso.{u} C) g
-    exact hf.symm.trans (Eq.trans (by simp only [Functor.comp_map, hfg]) hg)⟩
+    exact hf.symm.trans (Eq.trans (by simp [hfg]) hg)⟩
 
 section Groupoid
 

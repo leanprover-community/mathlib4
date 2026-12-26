@@ -40,7 +40,7 @@ The main statements are:
 
 ## References
 
-* [Wikipedia, *Beatty sequence*](https://en.wikipedia.org/wiki/Beatty_sequence)
+* [Wikipedia, _Beatty sequence_](https://en.wikipedia.org/wiki/Beatty_sequence)
 
 ## Tags
 

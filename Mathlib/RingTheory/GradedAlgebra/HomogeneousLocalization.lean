@@ -16,11 +16,12 @@ import Mathlib.Algebra.Group.Submonoid.Finsupp
 # Homogeneous Localization
 
 ## Notation
-- `ι` is a commutative monoid;
-- `A` is a commutative ring;
-- `σ` is a class of additive subgroups of `A`;
-- `𝒜 : ι → σ` is the grading of `A`;
-- `x : Submonoid A` is a submonoid
+
+* `ι` is a commutative monoid;
+* `A` is a commutative ring;
+* `σ` is a class of additive subgroups of `A`;
+* `𝒜 : ι → σ` is the grading of `A`;
+* `x : Submonoid A` is a submonoid
 
 ## Main definitions and results
 
@@ -55,10 +56,8 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
   `f.den_mem_deg` is a proof that `f.den ∈ 𝒜 f.deg`.
 * `HomogeneousLocalization.eq_num_div_den`: if `f : HomogeneousLocalization 𝒜 x`, then
   `f.val : Aₓ` is equal to `f.num / f.den`.
-
 * `HomogeneousLocalization.isLocalRing`: `HomogeneousLocalization 𝒜 x` is a local ring when `x` is
   the complement of some prime ideals.
-
 * `HomogeneousLocalization.map`: Let `A` and `B` be two graded rings and `g : A → B` a
   grading-preserving ring map. If `P ≤ A` and `Q ≤ B` are submonoids such that `P ≤ g⁻¹(Q)`, then
   `g` induces a ring map between the homogeneous localization of `A` at `P` and the homogeneous
@@ -66,13 +65,10 @@ circumvent this, we quotient `NumDenSameDeg 𝒜 x` by the kernel of `c ↦ c.nu
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][Har77]
-
-
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -117,7 +113,7 @@ section Neg
 variable [NegMemClass σ A] {𝒜 : ι → σ} (x : Submonoid A)
 
 instance : Neg (NumDenSameDeg 𝒜 x) where
-  neg c := ⟨c.deg, ⟨-c.num, neg_mem c.num.2⟩, c.den, c.den_mem⟩
+  neg c := ⟨c.deg, ⟨-c.num, neg_mem c.num.property⟩, c.den, c.den_mem⟩
 
 @[simp]
 theorem deg_neg (c : NumDenSameDeg 𝒜 x) : (-c).deg = c.deg :=
@@ -217,9 +213,9 @@ instance : Add (NumDenSameDeg 𝒜 x) where
   add c1 c2 :=
     { deg := c1.deg + c2.deg
       num := ⟨c1.den * c2.num + c2.den * c1.num,
-        add_mem (GradedMul.mul_mem c1.den.2 c2.num.2)
-          (add_comm c2.deg c1.deg ▸ GradedMul.mul_mem c2.den.2 c1.num.2)⟩
-      den := ⟨c1.den * c2.den, GradedMul.mul_mem c1.den.2 c2.den.2⟩
+        add_mem (GradedMul.mul_mem c1.den.property c2.num.property)
+          (add_comm c2.deg c1.deg ▸ GradedMul.mul_mem c2.den.property c1.num.property)⟩
+      den := ⟨c1.den * c2.den, GradedMul.mul_mem c1.den.property c2.den.property⟩
       den_mem := Submonoid.mul_mem _ c1.den_mem c2.den_mem }
 
 @[simp]
@@ -309,7 +305,7 @@ variable (x)
 
 @[ext]
 theorem val_injective : Function.Injective (HomogeneousLocalization.val (𝒜 := 𝒜) (x := x)) :=
-  fun a b => Quotient.recOnSubsingleton₂' a b fun _ _ h => Quotient.sound' h
+  fun a b => Quotient.recOnSubsingleton₂ a b fun _ _ h => Quotient.sound' h
 
 variable (𝒜) {x} in
 lemma subsingleton (hx : 0 ∈ x) : Subsingleton (HomogeneousLocalization 𝒜 x) :=
@@ -332,7 +328,7 @@ instance : SMul α (HomogeneousLocalization 𝒜 x) where
 
 @[simp]
 theorem val_smul (n : α) : ∀ y : HomogeneousLocalization 𝒜 x, (n • y).val = n • y.val :=
-  Quotient.ind' fun _ ↦ by rw [← mk_smul, val_mk, val_mk, Localization.smul_mk, num_smul]; rfl
+  Quotient.ind fun _ ↦ by rw [← mk_smul, val_mk, val_mk, Localization.smul_mk, num_smul]; rfl
 
 end SMul
 
@@ -373,7 +369,7 @@ instance : Neg (HomogeneousLocalization 𝒜 x) where
 
 @[simp]
 theorem val_neg {x} : ∀ y : HomogeneousLocalization 𝒜 x, (-y).val = -y.val :=
-  Quotient.ind' fun y ↦ by rw [← mk_neg, val_mk, val_mk, Localization.neg_mk]; rfl
+  Quotient.ind fun y ↦ by rw [← mk_neg, val_mk, val_mk, Localization.neg_mk]; rfl
 
 end Neg
 
@@ -441,11 +437,11 @@ theorem val_one : (1 : HomogeneousLocalization 𝒜 x).val = 1 :=
 
 @[simp]
 theorem val_add : ∀ y1 y2 : HomogeneousLocalization 𝒜 x, (y1 + y2).val = y1.val + y2.val :=
-  Quotient.ind₂' fun y1 y2 ↦ by rw [← mk_add, val_mk, val_mk, val_mk, Localization.add_mk]; rfl
+  Quotient.ind₂ fun y1 y2 ↦ by rw [← mk_add, val_mk, val_mk, val_mk, Localization.add_mk]; rfl
 
 @[simp]
 theorem val_mul : ∀ y1 y2 : HomogeneousLocalization 𝒜 x, (y1 * y2).val = y1.val * y2.val :=
-  Quotient.ind₂' fun y1 y2 ↦ by rw [← mk_mul, val_mk, val_mk, val_mk, Localization.mk_mul]; rfl
+  Quotient.ind₂ fun y1 y2 ↦ by rw [← mk_mul, val_mk, val_mk, val_mk, Localization.mk_mul]; rfl
 
 @[simp]
 theorem val_sub (y1 y2 : HomogeneousLocalization 𝒜 x) : (y1 - y2).val = y1.val - y2.val := by
@@ -453,7 +449,7 @@ theorem val_sub (y1 y2 : HomogeneousLocalization 𝒜 x) : (y1 - y2).val = y1.va
 
 @[simp]
 theorem val_pow : ∀ (y : HomogeneousLocalization 𝒜 x) (n : ℕ), (y ^ n).val = y.val ^ n :=
-  Quotient.ind' fun y n ↦ by rw [← mk_pow, val_mk, val_mk, Localization.mk_pow]; rfl
+  Quotient.ind fun y n ↦ by rw [← mk_pow, val_mk, val_mk, Localization.mk_pow]; rfl
 
 instance : NatCast (HomogeneousLocalization 𝒜 x) :=
   ⟨Nat.unaryCast⟩
@@ -503,7 +499,7 @@ def fromZeroRingHom : 𝒜 0 →+* HomogeneousLocalization 𝒜 x where
   map_one' := rfl
   map_mul' f g := by ext; simp [Localization.mk_mul]
   map_zero' := rfl
-  map_add' f g := by ext; simp [Localization.add_mk, add_comm f.1 g.1]
+  map_add' f g := by ext; simp [Localization.add_mk, add_comm f.val g.val]
 
 instance : Algebra (𝒜 0) (HomogeneousLocalization 𝒜 x) :=
   (fromZeroRingHom 𝒜 x).toAlgebra
@@ -539,10 +535,10 @@ theorem den_mem (f : HomogeneousLocalization 𝒜 x) : f.den ∈ x :=
   (Quotient.out f).den_mem
 
 theorem num_mem_deg (f : HomogeneousLocalization 𝒜 x) : f.num ∈ 𝒜 f.deg :=
-  (Quotient.out f).num.2
+  (Quotient.out f).num.property
 
 theorem den_mem_deg (f : HomogeneousLocalization 𝒜 x) : f.den ∈ 𝒜 f.deg :=
-  (Quotient.out f).den.2
+  (Quotient.out f).den.property
 
 theorem eq_num_div_den (f : HomogeneousLocalization 𝒜 x) :
     f.val = Localization.mk f.num ⟨f.den, f.den_mem⟩ :=
@@ -576,13 +572,13 @@ theorem isUnit_iff_isUnit_val (f : HomogeneousLocalization.AtPrime 𝒜 𝔭) :
   obtain ⟨b, s, rfl⟩ := IsLocalization.exists_mk'_eq 𝔭.primeCompl b
   rw [val_mk, Localization.mk_eq_mk', ← IsLocalization.mk'_mul, IsLocalization.mk'_eq_iff_eq_mul,
     one_mul, IsLocalization.eq_iff_exists (M := 𝔭.primeCompl)] at eq0
-  obtain ⟨c, hc : _ = c.1 * (f.den.1 * s.1)⟩ := eq0
-  have : f.num.1 ∉ 𝔭 := by
-    exact fun h ↦ mul_mem c.2 (mul_mem f.den_mem s.2)
-      (hc ▸ Ideal.mul_mem_left _ c.1 (Ideal.mul_mem_right b _ h))
-  refine .of_mul_eq_one (Quotient.mk'' ⟨f.1, f.3, f.2, this⟩) ?_
+  obtain ⟨c, hc : _ = c.val * (f.den.val * s.val)⟩ := eq0
+  have : f.num.val ∉ 𝔭 :=
+    fun h ↦ mul_mem c.property (mul_mem f.den_mem s.property)
+      (hc ▸ Ideal.mul_mem_left _ c.val (Ideal.mul_mem_right b _ h))
+  refine .of_mul_eq_one (Quotient.mk'' ⟨f.deg, f.den, f.num, this⟩) ?_
   rw [← mk_mul, ext_iff_val, val_mk]
-  simp [mul_comm f.den.1]
+  simp [mul_comm f.den.val]
 
 instance : Nontrivial (HomogeneousLocalization.AtPrime 𝒜 𝔭) :=
   ⟨⟨0, 1, fun r => by simp [ext_iff_val, val_zero, val_one, zero_ne_one] at r⟩⟩
@@ -671,15 +667,16 @@ induces a map from the homogeneous localization `A⁰_P` to the homogeneous loca
 def map (g : 𝒜 →+*ᵍ ℬ) (comap_le : P ≤ Q.comap g) :
     HomogeneousLocalization 𝒜 P →+* HomogeneousLocalization ℬ Q where
   toFun := Quotient.map'
-    (fun x ↦ ⟨x.1, ⟨_, map_mem g x.2.2⟩, ⟨_, map_mem g x.3.2⟩, comap_le x.4⟩)
+    (fun x ↦ ⟨x.deg, ⟨_, map_mem g x.num.property⟩, ⟨_, map_mem g x.den.property⟩,
+      comap_le x.den_mem⟩)
     fun x y (e : x.embedding = y.embedding) ↦ by
       apply_fun IsLocalization.map (Localization Q) g.toRingHom comap_le at e
       simp_rw [HomogeneousLocalization.NumDenSameDeg.embedding, Localization.mk_eq_mk',
         IsLocalization.map_mk', ← Localization.mk_eq_mk'] at e
       exact e
-  map_add' := Quotient.ind₂' fun x y ↦ by
+  map_add' := Quotient.ind₂ fun x y ↦ by
     simp only [← mk_add, Quotient.map'_mk'', num_add, map_add, map_mul, den_add]; rfl
-  map_mul' := Quotient.ind₂' fun x y ↦ by
+  map_mul' := Quotient.ind₂ fun x y ↦ by
     simp only [← mk_mul, Quotient.map'_mk'', num_mul, map_mul, den_mul]; rfl
   map_zero' := by simp only [← mk_zero (𝒜 := 𝒜), Quotient.map'_mk'', deg_zero,
     num_zero, ZeroMemClass.coe_zero, map_zero, den_zero, map_one]; rfl
@@ -696,7 +693,9 @@ abbrev mapId {P Q : Submonoid A} (h : P ≤ Q) :
   map (.id _) h
 
 lemma map_mk (g : 𝒜 →+*ᵍ ℬ) (comap_le : P ≤ Q.comap g) (x) :
-    map g comap_le (mk x) = mk ⟨x.1, ⟨_, map_mem g x.2.2⟩, ⟨_, map_mem g x.3.2⟩, comap_le x.4⟩ :=
+    map g comap_le (mk x) =
+      mk ⟨x.deg, ⟨_, map_mem g x.num.property⟩, ⟨_, map_mem g x.den.property⟩,
+        comap_le x.den_mem⟩ :=
   rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -761,7 +760,6 @@ set_option backward.isDefEq.respectTransparency.types false in
   obtain ⟨⟨i, x, s, hs⟩, rfl⟩ := x.mk_surjective
   simp [localRingHom, map_mk]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsLocalHom (localRingHom f I J hIJ) where
   map_nonunit x hx := by
     rw [← isUnit_iff_isUnit_val] at hx ⊢
@@ -806,7 +804,7 @@ set_option backward.privateInPublic.warn false in
 include hg in
 lemma range_awayMapAux_subset :
     Set.range (awayMapAux 𝒜 (f := f) ⟨_, hx⟩) ⊆ Set.range (val (𝒜 := 𝒜)) := by
-  rintro _ ⟨z, rfl⟩
+  rintro - ⟨z, rfl⟩
   obtain ⟨⟨n, ⟨a, ha⟩, ⟨b, hb'⟩, j, rfl : _ = b⟩, rfl⟩ := mk_surjective z
   use mk ⟨n+j•e,⟨a*g^j, ?_⟩, ⟨x^j, ?_⟩, j, rfl⟩
   · simp [awayMapAux_mk 𝒜 (hx := hx)]
@@ -834,7 +832,7 @@ lemma val_awayMap_eq_aux (a) : (awayMap 𝒜 hg hx a).val = awayMapAux 𝒜 ⟨_
     (h := (val_injective _).hasLeftInverse.choose_spec)
   dsimp [awayMap]
   convert_to! (e (e.symm ⟨awayMapAux 𝒜 (f := f) ⟨_, hx⟩ a,
-    range_awayMapAux_subset 𝒜 hg hx ⟨_, rfl⟩⟩)).1 = _
+    range_awayMapAux_subset 𝒜 hg hx ⟨_, rfl⟩⟩)).val = _
   rw [e.apply_symm_apply]
 
 lemma val_awayMap (a) : (awayMap 𝒜 hg hx a).val = Localization.awayLift (algebraMap A _) _
@@ -846,7 +844,7 @@ lemma awayMap_fromZeroRingHom (a) :
     awayMap 𝒜 hg hx (fromZeroRingHom 𝒜 _ a) = fromZeroRingHom 𝒜 _ a := by
   ext
   simp only [fromZeroRingHom, val_awayMap]
-  convert! IsLocalization.lift_eq _ _
+  exact IsLocalization.lift_eq _ _
 
 lemma val_awayMap_mk (n a i hi) : (awayMap 𝒜 hg hx (mk ⟨n, a, ⟨f ^ i, hi⟩, ⟨i, rfl⟩⟩)).val =
     Localization.mk (a * g ^ i) ⟨x ^ i, (Submonoid.mem_powers_iff _ _).mpr ⟨i, rfl⟩⟩ := by
@@ -920,7 +918,7 @@ theorem Away.isLocalization_mul (hd : d ≠ 0) :
     replace e := congr(val $e)
     simp only [RingHom.algebraMap_toAlgebra, awayMap_mk, val_mk,
       Localization.mk_eq_mk_iff, Localization.r_iff_exists] at e
-    obtain ⟨⟨_, k, rfl⟩, hc⟩ := e
+    obtain ⟨⟨-, k, rfl⟩, hc⟩ := e
     refine ⟨⟨_, k + m + n, rfl⟩, ?_⟩
     ext
     simp only [val_mul, val_pow, val_mk, Localization.mk_pow,
@@ -979,7 +977,7 @@ theorem Away.span_mk_prod_pow_eq_top {f : A} {d : ι} (hf : f ∈ 𝒜 d)
         exact H ▸ SetLike.prod_pow_mem_graded _ _ _ _ fun i _ ↦ hxd i
     · convert zero_mem (Submodule.span (𝒜 0) _)
       ext
-      have : (DirectSum.decompose 𝒜 (∏ i : ι', v i ^ ai i) n).1 = 0 := by
+      have : (DirectSum.decompose 𝒜 (∏ i : ι', v i ^ ai i) n).val = 0 := by
         refine DirectSum.decompose_of_mem_ne _ ?_ H
         exact SetLike.prod_pow_mem_graded _ _ _ _ fun i _ ↦ hxd i
       simp [this, Localization.mk_zero]
@@ -993,7 +991,7 @@ theorem Away.span_mk_prod_pow_eq_top {f : A} {d : ι} (hf : f ∈ 𝒜 d)
     convert Submodule.smul_mem _ r hx'
     ext
     simp [Algebra.smul_def, algebraMap_eq, fromZeroRingHom, Localization.mk_mul,
-      -decompose_mul, coe_decompose_mul_of_left_mem_zero 𝒜 r.2]
+      -decompose_mul, coe_decompose_mul_of_left_mem_zero 𝒜 r.property]
 
 variable [AddSubgroupClass σ A] {𝒜 : ℕ → σ} [GradedRing 𝒜] in
 /-- This is strictly weaker than `Away.adjoin_mk_prod_pow_eq_top`. -/
@@ -1008,7 +1006,7 @@ theorem Away.adjoin_mk_prod_pow_eq_top_of_pos {f : A} {d : ℕ} (hf : f ∈ 𝒜
   rw [← top_le_iff]
   change ⊤ ≤ (Algebra.adjoin (𝒜 0) _).toSubmodule
   rw [← HomogeneousLocalization.Away.span_mk_prod_pow_eq_top hf v hx dv hxd, Submodule.span_le]
-  rintro _ ⟨a, ai, hai, rfl⟩
+  rintro - ⟨a, ai, hai, rfl⟩
   have H₀ : (a - ∑ i : ι', dv i * (ai i / d)) • d = ∑ k : ι', (ai k % d) • dv k := by
     rw [smul_eq_mul, tsub_mul, ← smul_eq_mul, ← hai]
     conv => enter [1, 1, 2, i]; rw [← Nat.mod_add_div (ai i) d]
@@ -1083,7 +1081,7 @@ theorem Away.adjoin_mk_prod_pow_eq_top {f : A} {d : ℕ} (hf : f ∈ 𝒜 d)
     exact Algebra.subset_adjoin ⟨⟨i, by simpa [s] using hi⟩, rfl⟩
   rw [← top_le_iff, ← this]
   apply Algebra.adjoin_mono
-  rintro _ ⟨a, ai, hai : ∑ x ∈ s.attach, _ = _, h, rfl⟩
+  rintro - ⟨a, ai, hai : ∑ x ∈ s.attach, _ = _, h, rfl⟩
   refine ⟨a, fun i ↦ if hi : i ∈ s then ai ⟨i, hi⟩ else 0, ?_, ?_, ?_⟩
   · simpa [Finset.sum_attach_eq_sum_dite] using hai
   · simp [apply_dite, dite_apply, h]
@@ -1103,7 +1101,7 @@ lemma Away.finiteType (f : A) (d : ℕ) (hf : f ∈ 𝒜 d) :
   · let f' := Away.mk 𝒜 hf 1 1 (by simp [hd, GradedOne.one_mem])
     refine ⟨{f'}, Set.finite_singleton f', ?_⟩
     rw [Algebra.adjoin_le_iff]
-    rintro _ ⟨a, ai, hai, hai', rfl⟩
+    rintro - ⟨a, ai, hai, hai', rfl⟩
     obtain rfl : ai = 0 := funext <| by simpa [hd, hdx] using hai
     simp only [Finset.univ_eq_attach, Pi.zero_apply, pow_zero, Finset.prod_const_one, mem_coe]
     convert pow_mem (Algebra.self_mem_adjoin_singleton (𝒜 0) f') a using 1
@@ -1111,11 +1109,11 @@ lemma Away.finiteType (f : A) (d : ℕ) (hf : f ∈ 𝒜 d) :
     simp [f', Localization.mk_pow]
   refine ⟨_, ?_, le_rfl⟩
   let b := ∑ i, dx i
-  let s' : Set ((Fin (b + 1)) × (s → Fin (d + 1))) := { ai | ∑ i, (ai.2 i).1 * dx i = ai.1 * d }
-  let F : s' → Away 𝒜 f := fun ai ↦ Away.mk 𝒜 hf ai.1.1.1 (∏ i, i ^ (ai.1.2 i).1)
-    (by convert SetLike.prod_pow_mem_graded _ _ _ _ fun i _ ↦ hxd i; exact ai.2.symm)
+  let s' : Set ((Fin (b + 1)) × (s → Fin (d + 1))) := { ai | ∑ i, (ai.2 i).val * dx i = ai.1 * d }
+  let F : s' → Away 𝒜 f := fun ai ↦ Away.mk 𝒜 hf ai.val.1.val (∏ i, i ^ (ai.val.2 i).val)
+    (by convert SetLike.prod_pow_mem_graded _ _ _ _ fun i _ ↦ hxd i; exact ai.property.symm)
   apply (Set.finite_range F).subset
-  rintro _ ⟨a, ai, hai, hai', rfl⟩
+  rintro - ⟨a, ai, hai, hai', rfl⟩
   refine ⟨⟨⟨⟨a, ?_⟩, fun i ↦ ⟨ai i, (hai' i).trans_lt d.lt_succ_self⟩⟩, hai⟩, rfl⟩
   rw [Nat.lt_succ_iff, ← mul_le_mul_iff_of_pos_right hd, ← smul_eq_mul, ← hai, Finset.sum_mul]
   simp_rw [smul_eq_mul, mul_comm _ d]

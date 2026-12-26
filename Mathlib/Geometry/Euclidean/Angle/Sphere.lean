@@ -13,11 +13,9 @@ public import Mathlib.Geometry.Euclidean.Sphere.Tangent
 # Angles in circles and spheres
 
 This file proves results about angles in circles and spheres.
-
 -/
 
 public section
-
 
 open Module
 
@@ -175,8 +173,8 @@ theorem IsTangentAt_of_angle_eq_pi_div_two {s : Sphere P} {p q : P} (h : ∠ q p
 /-- A line through `p` is tangent to the sphere at `p` if and only if the angle between the line and
 the radius at `p` equals `π / 2`. -/
 theorem IsTangentAt_iff_angle_eq_pi_div_two {s : Sphere P} {p q : P} (hp : p ∈ s) :
-    s.IsTangentAt p line[ℝ, p, q] ↔ ∠ q p s.center = π / 2 := by
-  exact ⟨fun h ↦ IsTangentAt.angle_eq_pi_div_two h (right_mem_affineSpan_pair ℝ p q),
+    s.IsTangentAt p line[ℝ, p, q] ↔ ∠ q p s.center = π / 2 :=
+  ⟨fun h ↦ IsTangentAt.angle_eq_pi_div_two h (right_mem_affineSpan_pair ℝ p q),
     fun h ↦ IsTangentAt_of_angle_eq_pi_div_two h hp⟩
 
 end Sphere
@@ -306,8 +304,10 @@ a chord equals the inscribed angle subtending that chord", for oriented angles m
 represented here as equality of twice the angles. -/
 theorem two_zsmul_oangle_tangent_eq {s : Sphere P} {p₁ p₂ p₃ p₄ : P} (hp₁ : p₁ ∈ s) (hp₂ : p₂ ∈ s)
     (hp₃ : p₃ ∈ s) (htan : s.IsTangentAt p₁ line[ℝ, p₁, p₄]) (hp₄p₁ : p₄ ≠ p₁) (hp₃p₁ : p₃ ≠ p₁)
-    (hp₃p₂ : p₃ ≠ p₂) (hp₂p₁ : p₂ ≠ p₁) :
+    (hp₃p₂ : p₃ ≠ p₂) :
     (2 : ℤ) • ∡ p₄ p₁ p₂ = (2 : ℤ) • ∡ p₁ p₃ p₂ := by
+  rcases eq_or_ne p₂ p₁ with rfl | hp₂p₁
+  · simp
   have hcenter : s.center ≠ p₁ := (ne_center_of_mem_of_mem_of_ne hp₁ hp₃ hp₃p₁.symm).symm
   have hr : s.radius ≠ 0 := by rw [← mem_sphere.mp hp₁]; exact dist_ne_zero.mpr hcenter.symm
   have htan_chord : (2 : ℤ) • ∡ p₄ p₁ p₂ = π + (2 : ℤ) • ∡ s.center p₁ p₂ := by
@@ -588,8 +588,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
     Cospherical ({p₁, p₂, p₃, p₄} : Set P) ∨ Collinear ℝ ({p₁, p₂, p₃, p₄} : Set P) := by
   by_cases hc : Collinear ℝ ({p₁, p₂, p₄} : Set P)
   · by_cases he : p₁ = p₄
-    · rw [he, Set.insert_eq_self.2
-        (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))]
+    · rw [he, Set.insert_eq_self.2 (by simp)]
       by_cases hl : Collinear ℝ ({p₂, p₃, p₄} : Set P); · exact Or.inr hl
       rw [or_iff_left hl]
       let t : Affine.Triangle ℝ P := ⟨![p₂, p₃, p₄], affineIndependent_iff_not_collinear_set.2 hl⟩
@@ -601,8 +600,7 @@ theorem cospherical_or_collinear_of_two_zsmul_oangle_eq {p₁ p₂ p₃ p₄ : P
       rwa [← collinear_iff_of_two_zsmul_oangle_eq h]
     refine Or.inr ?_
     rw [Set.insert_comm p₁ p₂] at hc
-    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (Set.mem_insert _ _)
-      (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_singleton _))) he]
+    rwa [Set.insert_comm p₁ p₂, hc'.collinear_insert_iff_of_ne (by simp) (by simp) he]
   · exact Or.inl (cospherical_of_two_zsmul_oangle_eq_of_not_collinear h hc)
 
 /-- Converse of "angles in same segment are equal" and "opposite angles of a cyclic quadrilateral

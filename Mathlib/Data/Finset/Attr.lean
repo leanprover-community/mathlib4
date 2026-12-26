@@ -5,17 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Aesop.Frontend
+public meta import Aesop.Frontend
 
-import Aesop.Frontend.Basic
+meta import Aesop.Frontend.Basic
 import Mathlib.Init
 
-/-!
-# Aesop rule set for finsets
-
-This file defines `finsetNonempty`, an aesop rule set to prove that a given finset is nonempty.
--/
-
--- `finsetNonempty` rules try to prove that a given finset is nonempty,
--- for use in positivity extensions.
-declare_aesop_rule_sets [finsetNonempty] (default := true)
+deprecated_module "use `simp [*]` instead of `finsetNonempty`" (since := "2026-11-05")

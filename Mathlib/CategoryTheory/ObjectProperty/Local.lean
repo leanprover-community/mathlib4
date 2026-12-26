@@ -18,7 +18,6 @@ part of a Galois connection, with "dual" construction
 `ObjectProperty.isLocal : ObjectProperty C → MorphismProperty C`.)
 
 We also introduce the dual notion `W.isColocal : ObjectProperty C`.
-
 -/
 
 @[expose] public section
@@ -73,7 +72,6 @@ instance : W.isColocal.IsClosedUnderIsomorphisms where
     convert (Iso.homFromEquiv e).bijective.comp (hX g hg) using 1
     aesop
 
-set_option backward.defeqAttrib.useBackward true in
 instance (J : Type u') [Category.{v'} J] :
     W.isLocal.IsClosedUnderLimitsOfShape J where
   limitsOfShape_le := fun Z ⟨p⟩ X Y f hf ↦ by
@@ -86,7 +84,6 @@ instance (J : Type u') [Category.{v'} J] :
           (by simp [reassoc_of% h, h, p.w a]) }),
       p.isLimit.hom_ext (fun j ↦ by simp [p.isLimit.fac, h])⟩
 
-set_option backward.defeqAttrib.useBackward true in
 instance (J : Type u') [Category.{v'} J] :
     W.isColocal.IsClosedUnderColimitsOfShape J where
   colimitsOfShape_le := fun X ⟨p⟩ Y Z g hg ↦ by
@@ -128,12 +125,12 @@ lemma isColocal_iSup {ι : Sort*} (W : ι → MorphismProperty C) :
 lemma isLocal_single_iff_bijective {X Y : C} (f : X ⟶ Y) (Z : C) :
     (MorphismProperty.single f).isLocal Z ↔
       (Function.Bijective (fun (g : _ ⟶ Z) ↦ f ≫ g)) :=
-  ⟨fun h ↦ h _ ⟨⟨⟩⟩, fun h ↦ by rintro _ _ _ ⟨_⟩; exact h⟩
+  ⟨fun h ↦ h _ ⟨⟨⟩⟩, fun h ↦ by rintro _ _ _ ⟨-⟩; exact h⟩
 
 lemma isColocal_single_iff_bijective {X Y : C} (f : X ⟶ Y) (Z : C) :
     (MorphismProperty.single f).isColocal Z ↔
       (Function.Bijective (fun (g : Z ⟶ _) ↦ g ≫ f)) :=
-  ⟨fun h ↦ h _ ⟨⟨⟩⟩, fun h ↦ by rintro _ _ _ ⟨_⟩; exact h⟩
+  ⟨fun h ↦ h _ ⟨⟨⟩⟩, fun h ↦ by rintro _ _ _ ⟨-⟩; exact h⟩
 
 end MorphismProperty
 

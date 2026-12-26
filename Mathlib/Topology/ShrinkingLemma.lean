@@ -39,7 +39,8 @@ variable {ι X : Type*} [TopologicalSpace X]
 namespace ShrinkingLemma
 
 -- the trivial refinement needs `u` to be a covering
-/-- Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
+/--
+Auxiliary definition for the proof of the shrinking lemma. A partial refinement of a covering
 `⋃ i, u i` of a set `s` is a map `v : ι → Set X` and a set `carrier : Set ι` such that
 
 * `s ⊆ ⋃ i, v i`;
@@ -49,7 +50,8 @@ namespace ShrinkingLemma
 
 This type is equipped with the following partial order: `v ≤ v'` if `v.carrier ⊆ v'.carrier`
 and `v i = v' i` for `i ∈ v.carrier`. We will use Zorn's lemma to prove that this type has
-a maximal element, then show that the maximal element must have `carrier = univ`. -/
+a maximal element, then show that the maximal element must have `carrier = univ`.
+-/
 @[ext] structure PartialRefinement (u : ι → Set X) (s : Set X) (p : Set X → Prop) where
   /-- A family of sets that form a partial refinement of `u`. -/
   toFun : ι → Set X
@@ -92,7 +94,7 @@ instance : PartialOrder (PartialRefinement u s p) where
 
 /-- If two partial refinements `v₁`, `v₂` belong to a chain (hence, they are comparable)
 and `i` belongs to the carriers of both partial refinements, then `v₁ i = v₂ i`. -/
-theorem apply_eq_of_chain {c : Set (PartialRefinement u s p)} (hc : IsChain (· ≤ ·) c) {v₁ v₂}
+theorem apply_eq_of_chain {c : Set (PartialRefinement u s p)} (hc : IsLEChain c) {v₁ v₂}
     (h₁ : v₁ ∈ c) (h₂ : v₂ ∈ c) {i} (hi₁ : i ∈ v₁.carrier) (hi₂ : i ∈ v₂.carrier) :
     v₁ i = v₂ i :=
   (hc.total h₁ h₂).elim (fun hle => hle.2 _ hi₁) (fun hle => (hle.2 _ hi₂).symm)
@@ -124,13 +126,13 @@ theorem mem_find_carrier_iff {c : Set (PartialRefinement u s p)} {i : ι} (ne : 
     refine iff_of_false (h _ ne.some_mem) ?_
     simpa only [chainSupCarrier, mem_iUnion₂, not_exists]
 
-theorem find_apply_of_mem {c : Set (PartialRefinement u s p)} (hc : IsChain (· ≤ ·) c)
+theorem find_apply_of_mem {c : Set (PartialRefinement u s p)} (hc : IsLEChain c)
     (ne : c.Nonempty) {i v} (hv : v ∈ c) (hi : i ∈ carrier v) : find c ne i i = v i :=
   apply_eq_of_chain hc (find_mem _ _) hv ((mem_find_carrier_iff _).2 <| mem_iUnion₂.2 ⟨v, hv, hi⟩)
     hi
 
 /-- Least upper bound of a nonempty chain of partial refinements. -/
-def chainSup (c : Set (PartialRefinement u s p)) (hc : IsChain (· ≤ ·) c) (ne : c.Nonempty)
+def chainSup (c : Set (PartialRefinement u s p)) (hc : IsLEChain c) (ne : c.Nonempty)
     (hfin : ∀ x ∈ s, { i | x ∈ u i }.Finite) (hU : s ⊆ ⋃ i, u i) : PartialRefinement u s p where
   toFun i := find c ne i i
   carrier := chainSupCarrier c
@@ -158,7 +160,7 @@ def chainSup (c : Set (PartialRefinement u s p)) (hc : IsChain (· ≤ ·) c) (n
   apply_eq hi := (find c ne _).apply_eq (mt (mem_find_carrier_iff _).1 hi)
 
 /-- `chainSup hu c hc ne hfin hU` is an upper bound of the chain `c`. -/
-theorem le_chainSup {c : Set (PartialRefinement u s p)} (hc : IsChain (· ≤ ·) c) (ne : c.Nonempty)
+theorem le_chainSup {c : Set (PartialRefinement u s p)} (hc : IsLEChain c) (ne : c.Nonempty)
     (hfin : ∀ x ∈ s, { i | x ∈ u i }.Finite) (hU : s ⊆ ⋃ i, u i) {v} (hv : v ∈ c) :
     v ≤ chainSup c hc ne hfin hU :=
   ⟨fun _ hi => mem_biUnion hv hi, fun _ hi => (find_apply_of_mem hc _ hv hi).symm⟩
@@ -199,7 +201,7 @@ theorem exists_gt [NormalSpace X] (v : PartialRefinement u s ⊤) (hs : IsClosed
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
 
 end PartialRefinement
 
@@ -220,7 +222,7 @@ theorem exists_subset_iUnion_closure_subset (hs : IsClosed s) (uo : ∀ i, IsOpe
   have : Nonempty (PartialRefinement u s ⊤) :=
     ⟨⟨u, ∅, uo, us, False.elim, False.elim, fun _ => rfl⟩⟩
   have : ∀ c : Set (PartialRefinement u s ⊤),
-      IsChain (· ≤ ·) c → c.Nonempty → ∃ ub, ∀ v ∈ c, v ≤ ub :=
+      IsLEChain c → c.Nonempty → ∃ ub, ∀ v ∈ c, v ≤ ub :=
     fun c hc ne => ⟨.chainSup c hc ne uf us, fun v hv => PartialRefinement.le_chainSup _ _ _ _ hv⟩
   rcases zorn_le_nonempty this with ⟨v, hv⟩
   suffices ∀ i, i ∈ v.carrier from
@@ -330,7 +332,7 @@ theorem exists_gt_t2space (v : PartialRefinement u s (fun w => IsCompact (closur
     rw [update_of_ne hj.1, v.apply_eq hj.2]
   · refine ⟨subset_insert _ _, fun j hj => ?_⟩
     exact (update_of_ne (ne_of_mem_of_not_mem hj hi) _ _).symm
-  · exact fun hle => hi (hle.1 <| mem_insert _ _)
+  · exact fun hle => hi (hle.1 <| mem_insert_self _ _)
   · simp only [update_self]
     exact hvi.2.2.2
 
@@ -344,7 +346,7 @@ theorem exists_subset_iUnion_closure_subset_t2space (hs : IsCompact s) (uo : ∀
   have : Nonempty (PartialRefinement u s (fun w => IsCompact (closure w))) :=
     ⟨⟨u, ∅, uo, us, False.elim, False.elim, fun _ => rfl⟩⟩
   have : ∀ c : Set (PartialRefinement u s (fun w => IsCompact (closure w))),
-      IsChain (· ≤ ·) c → c.Nonempty → ∃ ub, ∀ v ∈ c, v ≤ ub :=
+      IsLEChain c → c.Nonempty → ∃ ub, ∀ v ∈ c, v ≤ ub :=
     fun c hc ne => ⟨.chainSup c hc ne uf us, fun v hv => PartialRefinement.le_chainSup _ _ _ _ hv⟩
   rcases zorn_le_nonempty this with ⟨v, hv⟩
   suffices ∀ i, i ∈ v.carrier from
@@ -353,7 +355,7 @@ theorem exists_subset_iUnion_closure_subset_t2space (hs : IsCompact s) (uo : ∀
     exact v.pred_of_mem (this i)
   · intro i
     by_contra hi
-    rcases exists_gt_t2space v hs i hi with ⟨v', hlt, _⟩
+    rcases exists_gt_t2space v hs i hi with ⟨v', hlt, -⟩
     exact hv.not_lt hlt
 
 /-- **Shrinking lemma**. A point-finite open cover of a compact subset of a locally compact T2 space
@@ -368,6 +370,6 @@ theorem exists_subset_iUnion_compact_subset_t2space (hs : IsCompact s) (uo : ∀
   use fun i => closure (v i)
   refine ⟨?_, ?_, hv⟩
   · exact Subset.trans hsv (iUnion_mono fun _ => subset_closure)
-  · simp only [isClosed_closure, implies_true]
+  · simp
 
 end T2LocallyCompactSpace

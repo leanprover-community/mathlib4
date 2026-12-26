@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Pointwise
 
 /-!
-
 # Submonoid of inverses
 
 Given a submonoid `N` of a monoid `M`, we define the submonoid `N.leftInv` as the submonoid of
@@ -32,7 +31,6 @@ implementation.
 
 @[expose] public section
 
-
 variable {M : Type*}
 
 namespace Submonoid
@@ -47,18 +45,12 @@ noncomputable instance [Monoid M] : Group (IsUnit.submonoid M) :=
 @[to_additive]
 noncomputable instance [CommMonoid M] : CommGroup (IsUnit.submonoid M) :=
   { (inferInstance : Group (IsUnit.submonoid M)) with
-    mul_comm := fun a b ↦ by convert mul_comm a b }
+    mul_comm := fun a b ↦ mul_comm a b }
 
 @[to_additive]
 theorem _root_.IsUnit.submonoid.coe_inv [Monoid M] (x : IsUnit.submonoid M) :
     ↑x⁻¹ = (↑x.prop.unit⁻¹ : M) :=
   rfl
-
-@[deprecated (since := "2026-05-24")]
-alias _root_.AddSubmonoid.IsUnit.Submonoid.coe_neg := IsAddUnit.addSubmonoid.coe_neg
-set_option linter.dupNamespace false in
-@[to_additive existing, deprecated (since := "2026-05-24")]
-alias IsUnit.Submonoid.coe_inv := IsUnit.submonoid.coe_inv
 
 section Monoid
 
@@ -71,7 +63,7 @@ def leftInv : Submonoid M where
   carrier := { x : M | ∃ y : S, x * y = 1 }
   one_mem' := ⟨1, mul_one 1⟩
   mul_mem' := fun {a} _b ⟨a', ha⟩ ⟨b', hb⟩ ↦
-    ⟨b' * a', by simp only [coe_mul, ← mul_assoc, mul_assoc a, hb, mul_one, ha]⟩
+    ⟨b' * a', by simp [← mul_assoc, mul_assoc a, hb, ha]⟩
 
 @[to_additive]
 theorem leftInv_leftInv_le : S.leftInv.leftInv ≤ S := by
@@ -146,7 +138,7 @@ set_option backward.isDefEq.respectTransparency false in
 is `AddEquiv` to `S`. -/]
 noncomputable def leftInvEquiv : S.leftInv ≃* S :=
   { S.fromCommLeftInv with
-    invFun := fun x ↦ ⟨↑(hS x.2).unit⁻¹, x, by simp⟩
+    invFun := fun x ↦ ⟨↑(hS x.property).unit⁻¹, x, by simp⟩
     left_inv := by
       intro x
       ext
@@ -171,7 +163,7 @@ theorem leftInvEquiv_mul (x : S.leftInv) : (S.leftInvEquiv hS x : M) * x = 1 := 
 
 @[to_additive]
 theorem mul_leftInvEquiv (x : S.leftInv) : (x : M) * S.leftInvEquiv hS x = 1 := by
-  simp only [leftInvEquiv_apply, fromCommLeftInv, mul_fromLeftInv]
+  simp [fromCommLeftInv]
 
 @[to_additive (attr := simp)]
 theorem leftInvEquiv_symm_mul (x : S) : ((S.leftInvEquiv hS).symm x : M) * x = 1 := by

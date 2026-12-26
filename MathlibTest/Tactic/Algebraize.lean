@@ -1,4 +1,11 @@
-import Mathlib.Tactic.Algebraize
+module
+
+public import Mathlib.Tactic.Algebraize
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

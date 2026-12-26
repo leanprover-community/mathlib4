@@ -15,11 +15,13 @@ public import Mathlib.Topology.Algebra.Valued.ValuationTopology
 Nontrivial nonarchimedean norms correspond to rank one valuations.
 
 ## Main Definitions
+
 * `NormedField.toValued` : the valued field structure on a nonarchimedean normed field `K`,
   determined by the norm.
 * `Valued.toNormedField` : the normed field structure determined by a rank one valuation.
 
 ## Main Results
+
 * The valuation of a normed field has rank at most one.
 
 ## Tags
@@ -28,7 +30,6 @@ norm, nonarchimedean, nontrivial, valuation, rank one
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -43,12 +44,12 @@ variable {K : Type*} [hK : NormedField K] [IsUltrametricDist K]
 namespace NormedField
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
-/-- The valuation on a nonarchimedean normed field `K` defined as `nnnorm`. -/
+/-- The valuation on a nonarchimedean normed field `K` defined as `nnNorm`. -/
 def valuation : Valuation K ℝ≥0 where
-  toFun           := nnnorm
-  map_zero'       := nnnorm_zero
-  map_one'        := nnnorm_one
-  map_mul'        := nnnorm_mul
+  toFun           := nnNorm
+  map_zero'       := nnNorm_zero
+  map_one'        := nnNorm_one
+  map_mul'        := nnNorm_mul
   map_add_le_max' := IsUltrametricDist.norm_add_le_max
 
 @[simp]
@@ -93,7 +94,7 @@ def toValued : Valued K ℝ≥0 :=
           apply lt_trans hy
           simpa [RankLeOne.hom', valuation.restrict_def] using! hxy
       · rintro ⟨ε, hε⟩
-        refine ⟨(embedding ε.1 : ℝ≥0), ?_, fun x hx ↦ hε ?_⟩
+        refine ⟨(embedding ε.val : ℝ≥0), ?_, fun x hx ↦ hε ?_⟩
         · exact NNReal.coe_pos.mpr <| embedding_unit_pos _
         · simpa [restrict_lt_iff_lt_embedding] using! (mem_ball_zero_iff.mp hx) }
 
@@ -108,7 +109,6 @@ instance {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] :
 end NormedField
 
 end
-
 
 namespace Valuation
 
@@ -160,7 +160,7 @@ def toNormedField : NormedField L :=
     norm := val.v.norm
     dist := fun x y => val.v.norm (x - y)
     dist_self := fun x => by
-      simp only [sub_self, Valuation.norm, Valuation.map_zero, hv.hom.map_zero, NNReal.coe_zero]
+      simp [Valuation.norm, Valuation.map_zero, hv.hom.map_zero]
     dist_comm := fun x y => by simp only [Valuation.norm]; rw [← neg_sub, Valuation.map_neg]
     dist_triangle := fun x y z => by
       simp only [← sub_add_sub_cancel x y z]
@@ -170,7 +170,7 @@ def toNormedField : NormedField L :=
     dist_eq := fun x y => by
       simp only [Valuation.norm]
       rw [← v.restrict.map_neg, neg_sub, sub_eq_add_neg, add_comm]
-    norm_mul := fun x y => by simp only [Valuation.norm, ← NNReal.coe_mul, map_mul]
+    norm_mul := fun x y => by simp [Valuation.norm, ← NNReal.coe_mul]
     toUniformSpace := Valued.toUniformSpace
     uniformity_dist := by
       have : Nonempty { ε : ℝ // ε > 0 } := nonempty_Ioi_subtype
@@ -289,11 +289,12 @@ def toNontriviallyNormedField : NontriviallyNormedField L := {
     obtain ⟨x, hx⟩ := Valuation.RankOne.nontrivial val.v
     rcases Valuation.val_le_one_or_val_inv_le_one val.v x with h | h
     · use x⁻¹
-      simp only [toNormedField.one_lt_norm_iff, map_inv₀, one_lt_inv₀ (zero_lt_iff.mpr hx.1),
-          lt_of_le_of_ne h hx.2]
+      rw [toNormedField.one_lt_norm_iff, map_inv₀, one_lt_inv₀ hx.1.pos]
+      exact h.lt_of_ne hx.2
     · use x
-      simp only [map_inv₀, inv_le_one₀ <| zero_lt_iff.mpr hx.1] at h
-      simp only [toNormedField.one_lt_norm_iff, lt_of_le_of_ne h hx.2.symm]
+      rw [map_inv₀, inv_le_one₀ hx.1.pos] at h
+      rw [toNormedField.one_lt_norm_iff]
+      exact h.lt_of_ne hx.2.symm
 }
 
 scoped[Valued] attribute [instance] Valued.toNontriviallyNormedField

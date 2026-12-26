@@ -16,6 +16,7 @@ This file defines the symmetric difference and bi-implication operators in (co-)
 ## Examples
 
 Some examples are
+
 * The symmetric difference of two sets is the set of elements that are in either but not both.
 * The symmetric difference on propositions is `Xor`.
 * The symmetric difference on `Bool` is `Bool.xor`.
@@ -43,7 +44,7 @@ In generalized Boolean algebras, the symmetric difference operator is:
 The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
 Proof from the Book" by John McCuan:
 
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 
 ## Tags
 
@@ -82,8 +83,6 @@ theorem symmDiff_def [Max α] [SDiff α] (a b : α) : a ∆ b = a \ b ⊔ b \ a 
 
 theorem symmDiff_eq_xor (p q : Prop) : p ∆ q = Xor p q :=
   rfl
-
-@[deprecated (since := "2026-04-27")] alias symmDiff_eq_Xor' := symmDiff_eq_xor
 
 @[simp]
 theorem bihimp_iff_iff {p q : Prop} : p ⇔ q ↔ (p ↔ q) :=
@@ -341,8 +340,10 @@ theorem symmDiff_symmDiff_cancel_left : a ∆ (a ∆ b) = b := by simp [← symm
 theorem symmDiff_symmDiff_cancel_right : b ∆ a ∆ a = b := by simp [symmDiff_assoc]
 
 @[simp]
-theorem symmDiff_symmDiff_self' : a ∆ b ∆ a = b := by
+theorem symmDiff_symmDiff_self : a ∆ b ∆ a = b := by
   rw [symmDiff_comm, symmDiff_symmDiff_cancel_left]
+
+@[deprecated (since := "2026-11-23")] alias symmDiff_symmDiff_self' := symmDiff_symmDiff_self
 
 theorem symmDiff_left_involutive (a : α) : Involutive (· ∆ a) :=
   symmDiff_symmDiff_cancel_right _
@@ -393,6 +394,16 @@ protected theorem Disjoint.symmDiff_right (ha : Disjoint a b) (hb : Disjoint a c
 theorem symmDiff_eq_iff_sdiff_eq (ha : a ≤ c) : a ∆ b = c ↔ c \ a = b := by
   rw [← symmDiff_of_le ha]
   exact ((symmDiff_right_involutive a).toPerm _).eq_symm_apply.symm.trans eq_comm
+
+theorem Disjoint.le_symmDiff_sup_symmDiff_left (h : Disjoint a b) : c ≤ a ∆ c ⊔ b ∆ c := by
+  trans c \ (a ⊓ b)
+  · rw [h.eq_bot, sdiff_bot]
+  · rw [sdiff_inf]
+    exact sup_le_sup le_sup_right le_sup_right
+
+theorem Disjoint.le_symmDiff_sup_symmDiff_right (h : Disjoint b c) : a ≤ a ∆ b ⊔ a ∆ c := by
+  simp_rw [symmDiff_comm a]
+  exact h.le_symmDiff_sup_symmDiff_left
 
 end GeneralizedBooleanAlgebra
 
@@ -564,18 +575,6 @@ theorem symmDiff_symmDiff_right' :
         rw [inf_comm, inf_assoc]
       · apply inf_left_right_swap)
 
-variable {a b c}
-
-theorem Disjoint.le_symmDiff_sup_symmDiff_left (h : Disjoint a b) : c ≤ a ∆ c ⊔ b ∆ c := by
-  trans c \ (a ⊓ b)
-  · rw [h.eq_bot, sdiff_bot]
-  · rw [sdiff_inf]
-    exact sup_le_sup le_sup_right le_sup_right
-
-theorem Disjoint.le_symmDiff_sup_symmDiff_right (h : Disjoint b c) : a ≤ a ∆ b ⊔ a ∆ c := by
-  simp_rw [symmDiff_comm a]
-  exact h.le_symmDiff_sup_symmDiff_left
-
 theorem Codisjoint.bihimp_inf_bihimp_le_left (h : Codisjoint a b) : a ⇔ c ⊓ b ⇔ c ≤ c :=
   h.dual.le_symmDiff_sup_symmDiff_left
 
@@ -585,7 +584,6 @@ theorem Codisjoint.bihimp_inf_bihimp_le_right (h : Codisjoint b c) : a ⇔ b ⊓
 end BooleanAlgebra
 
 /-! ### Prod -/
-
 
 section Prod
 
@@ -602,7 +600,6 @@ theorem symmDiff_snd [GeneralizedCoheytingAlgebra α] [GeneralizedCoheytingAlgeb
 end Prod
 
 /-! ### Pi -/
-
 
 namespace Pi
 

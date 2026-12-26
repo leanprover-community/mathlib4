@@ -14,7 +14,6 @@ import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
 /-!
-
 # Unramified morphisms
 
 An `R`-algebra `A` is formally unramified if `Ω[A⁄R]` is trivial.
@@ -32,7 +31,6 @@ under `R`-algebra homomorphisms and compositions.
 
 We show that unramified is stable under algebra isomorphisms, composition and
 localization at an element.
-
 -/
 
 public section
@@ -52,7 +50,8 @@ An `R`-algebra `A` is formally unramified if `Ω[A⁄R]` is trivial.
 
 This is equivalent to "for every `R`-algebra, every square-zero ideal
 `I : Ideal B` and `f : A →ₐ[R] B ⧸ I`, there exists at most one lift `A →ₐ[R] B`".
-See `Algebra.FormallyUnramified.iff_comp_injective`. -/
+See `Algebra.FormallyUnramified.iff_comp_injective`.
+-/
 @[mk_iff, stacks 00UM]
 class FormallyUnramified : Prop where
   subsingleton_kaehlerDifferential : Subsingleton Ω[A⁄R]
@@ -72,7 +71,7 @@ variable {B : Type w} [CommRing B] [Algebra R B] (I : Ideal B)
 theorem comp_injective [FormallyUnramified R A] (hI : I ^ 2 = ⊥) :
     Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I) := by
   intro f₁ f₂ e
-  let := f₁.toRingHom.toAlgebra
+  let := f₁.toAlgebra
   have := IsScalarTower.of_algebraMap_eq' f₁.comp_algebraMap.symm
   have :=
     ((KaehlerDifferential.linearMapEquivDerivation R A).toEquiv.trans
@@ -92,8 +91,9 @@ theorem iff_comp_injective_of_small [Small.{w} A] :
         ∀ [Algebra R B] (I : Ideal B) (_ : I ^ 2 = ⊥),
           Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I) := by
       intro B _ _ _ I hI f g e
-      simpa [DFunLike.ext_iff] using H (B := Shrink B) (I.comap (Shrink.ringEquiv _))
-        (by rw [← Ideal.map_symm, ← Ideal.map_pow, hI]; simp)
+      simpa [DFunLike.ext_iff] using
+        H (B := Shrink B) (I.comap (Shrink.ringEquiv _).toRingHom)
+        (by rw [← Ideal.map_symm, ← Ideal.map_pow, hI, Ideal.map_bot])
         (a₁ := (Shrink.algEquiv _ _).symm.toAlgHom.comp f)
         (a₂ := (Shrink.algEquiv _ _).symm.toAlgHom.comp g)
         (by simpa [DFunLike.ext_iff, Ideal.Quotient.mk_eq_mk_iff_sub_mem, Shrink.ringEquiv] using e)
@@ -109,7 +109,7 @@ theorem iff_comp_injective_of_small [Small.{w} A] :
       exact Ideal.cotangentIdeal_square _
     · ext x
       apply RingHom.kerLift_injective (TensorProduct.lmul' R (S := A)).kerSquareLift.toRingHom
-      simpa using congr($(f₁.2.trans f₂.2.symm) x)
+      simpa using congr($(f₁.property.trans f₂.property.symm) x)
 
 /-- A version without stray universes that is more easy to rewrite with. -/
 theorem iff_comp_injective :
@@ -141,7 +141,7 @@ theorem ext [FormallyUnramified R A] (hI : IsNilpotent I) {g₁ g₂ : A →ₐ[
 
 theorem lift_unique_of_ringHom [FormallyUnramified R A] {C : Type*} [Ring C]
     (f : B →+* C) (hf : IsNilpotent <| RingHom.ker f) (g₁ g₂ : A →ₐ[R] B)
-    (h : f.comp ↑g₁ = f.comp (g₂ : A →+* B)) : g₁ = g₂ :=
+    (h : f.comp g₁.toRingHom = f.comp g₂.toRingHom) : g₁ = g₂ :=
   FormallyUnramified.lift_unique _ hf _ _
     (by
       ext x
@@ -155,7 +155,7 @@ theorem ext' [FormallyUnramified R A] {C : Type*} [Ring C] (f : B →+* C)
   FormallyUnramified.lift_unique_of_ringHom f hf g₁ g₂ (RingHom.ext h)
 
 theorem lift_unique' [FormallyUnramified R A] {C : Type*} [Ring C]
-    [Algebra R C] (f : B →ₐ[R] C) (hf : IsNilpotent <| RingHom.ker (f : B →+* C))
+    [Algebra R C] (f : B →ₐ[R] C) (hf : IsNilpotent f.ker)
     (g₁ g₂ : A →ₐ[R] B) (h : f.comp g₁ = f.comp g₂) : g₁ = g₂ :=
   FormallyUnramified.ext' _ hf g₁ g₂ (AlgHom.congr_fun h)
 
@@ -220,8 +220,8 @@ theorem comp [FormallyUnramified R A] [FormallyUnramified A B] :
     FormallyUnramified.lift_unique I ⟨2, hI⟩ (f₁.comp <| IsScalarTower.toAlgHom R A B)
       (f₂.comp <| IsScalarTower.toAlgHom R A B) (by rw [← AlgHom.comp_assoc, e, AlgHom.comp_assoc])
   let := (f₁.domRestrict A).toAlgebra
-  let F₁ : B →ₐ[A] C := { f₁ with commutes' := fun r => rfl }
-  let F₂ : B →ₐ[A] C := { f₂ with commutes' := AlgHom.congr_fun e'.symm }
+  let F₁ : B →ₐ[A] C := { f₁.toRingHom with commutes' r := rfl }
+  let F₂ : B →ₐ[A] C := { f₂.toRingHom with commutes' := AlgHom.congr_fun e'.symm }
   ext1 x
   change F₁ x = F₂ x
   congr
@@ -267,7 +267,6 @@ end of_surjective
 
 section BaseChange
 
-
 variable {R : Type*} [CommRing R]
 variable {A : Type*} [CommRing A] [Algebra R A]
 variable (B : Type*) [CommRing B] [Algebra R B]
@@ -310,11 +309,13 @@ instance [FormallyUnramified R S] (M : Submonoid S) : FormallyUnramified R (Loca
   .comp _ S _
 
 set_option linter.unusedSectionVars false in
-/-- This actually does not need the localization instance, and is stated here again for
+/--
+This actually does not need the localization instance, and is stated here again for
 consistency. See `Algebra.FormallyUnramified.of_comp` instead.
 
 The intended use is for copying proofs between `Formally{Unramified, Smooth, Etale}`
-without the need to change anything (including removing redundant arguments). -/
+without the need to change anything (including removing redundant arguments).
+-/
 @[nolint unusedArguments]
 theorem localization_base [FormallyUnramified R Sₘ] : FormallyUnramified Rₘ Sₘ :=
   FormallyUnramified.of_restrictScalars R Rₘ Sₘ

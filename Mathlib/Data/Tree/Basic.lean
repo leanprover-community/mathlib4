@@ -21,11 +21,10 @@ additional data. We provide the notation `a △ b` for making a `BinaryTree Unit
 
 ## References
 
-<https://leanprover-community.github.io/archive/stream/113488-general/topic/tactic.20question.html>
+{url}`https://leanprover-community.github.io/archive/stream/113488-general/topic/tactic.20question.html`
 -/
 
 @[expose] public section
-
 
 /-- A binary tree with values stored in non-leaf nodes. -/
 inductive BinaryTree.{u} (α : Type u) : Type u

@@ -23,7 +23,6 @@ is a monadic right adjoint.
 
 @[expose] public section
 
-
 noncomputable section
 
 universe v u
@@ -40,7 +39,6 @@ open Comonad
 
 variable [HasBinaryProducts C]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- `X ⨯ -` has a comonad structure. This is sometimes called the writer comonad. -/
 @[simps!]
 def prodComonad : Comonad C where
@@ -82,7 +80,6 @@ def coalgebraEquivOver : Coalgebra (prodComonad X) ≌ Over X where
 end
 
 section
-
 
 variable [HasBinaryCoproducts C]
 

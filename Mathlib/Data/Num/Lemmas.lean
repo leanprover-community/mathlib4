@@ -220,15 +220,15 @@ theorem ofNat'_succ : ∀ {n}, ofNat' (n + 1) = ofNat' n + 1 :=
   @(Nat.binaryRec (by simp [zero_add]) fun b n ih => by
     cases b
     · erw [ofNat'_bit true n, ofNat'_bit]
-      simp only [← bit1_of_bit1, ← bit0_of_bit0, cond]
+      simp [← bit1_of_bit1, ← bit0_of_bit0, cond]
     · rw [show n.bit true + 1 = (n + 1).bit false by simp [Nat.bit, mul_add],
         ofNat'_bit, ofNat'_bit, ih]
-      simp only [cond, add_one, bit1_succ])
+      simp [cond, add_one, bit1_succ])
 
 @[simp]
 theorem add_ofNat' (m n) : Num.ofNat' (m + n) = Num.ofNat' m + Num.ofNat' n := by
   induction n
-  · simp only [Nat.add_zero, ofNat'_zero, add_zero]
+  · simp [add_zero]
   · simp only [Nat.add_succ, Nat.add_zero, ofNat'_succ, add_one, add_succ, *]
 
 @[simp, norm_cast]
@@ -325,7 +325,7 @@ lemma toNat_injective : Function.Injective (castNum : Num → ℕ) :=
 theorem to_nat_inj {m n : Num} : (m : ℕ) = n ↔ m = n := toNat_injective.eq_iff
 
 /-- This tactic tries to turn an (in)equality about `Num`s to one about `Nat`s by rewriting.
-```lean
+```code lean
 example (n : Num) (m : Num) : n ≤ n + m := by
   transfer_rw
   exact Nat.le_add_right _ _
@@ -338,7 +338,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `Num`s by transferring them to the `Nat` world and
 then trying to call `grind`.
-```lean
+```code lean
 example (n : Num) (m : Num) : n ≤ n + m := by transfer
 ```
 -/
@@ -502,7 +502,7 @@ theorem natSize_to_nat (n) : natSize n = Nat.size n := by rw [← size_eq_natSiz
 theorem natSize_pos (n) : 0 < natSize n := by cases n <;> apply Nat.succ_pos
 
 /-- This tactic tries to turn an (in)equality about `PosNum`s to one about `Nat`s by rewriting.
-```lean
+```code lean
 example (n : PosNum) (m : PosNum) : n ≤ n + m := by
   transfer_rw
   exact Nat.le_add_right _ _
@@ -515,7 +515,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `PosNum`s by transferring them to the `Nat` world
 and then trying to call `grind`.
-```lean
+```code lean
 example (n : PosNum) (m : PosNum) : n ≤ n + m := by transfer
 ```
 -/
@@ -765,13 +765,13 @@ theorem castNum_eq_bitwise {f : Num → Num → Num} {g : Bool → Bool → Bool
       cases b <;> simp
     induction m generalizing n with | one => ?_ | bit1 m IH => ?_ | bit0 m IH => ?_ <;>
     obtain - | n | n := n
-    any_goals simp only [show one = 1 from rfl, show pos 1 = 1 from rfl,
+    all_goals simp only [show one = 1 from rfl, show pos 1 = 1 from rfl,
       show PosNum.bit0 = PosNum.bit false from rfl, show PosNum.bit1 = PosNum.bit true from rfl,
       show ((1 : Num) : ℕ) = Nat.bit true 0 from rfl]
     all_goals
       repeat rw [this']
       rw [Nat.bitwise_bit gff]
-    any_goals rw [Nat.bitwise_zero, p11]; cases g true true <;> rfl
+    · rw [Nat.bitwise_zero, p11]; cases g true true <;> rfl
     any_goals rw [Nat.bitwise_zero_left, ← Bool.cond_eq_ite, this, ← bit_to_nat, p1b]
     any_goals rw [Nat.bitwise_zero_right, ← Bool.cond_eq_ite, this, ← bit_to_nat, pb1]
     all_goals
@@ -781,7 +781,7 @@ theorem castNum_eq_bitwise {f : Num → Num → Num} {g : Bool → Bool → Bool
 @[simp, norm_cast]
 theorem castNum_or : ∀ m n : Num, ↑(m ||| n) = (↑m ||| ↑n : ℕ) := by
   apply castNum_eq_bitwise fun x y => pos (PosNum.lor x y) <;>
-    (try rintro (_ | _)) <;> (try rintro (_ | _)) <;> intros <;> rfl
+    (try rintro (- | -)) <;> (try rintro (- | -)) <;> intros <;> rfl
 
 @[simp, norm_cast]
 theorem castNum_and : ∀ m n : Num, ↑(m &&& n) = (↑m &&& ↑n : ℕ) := by

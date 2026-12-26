@@ -5,11 +5,11 @@ Authors: Yongxi Lin
 -/
 module
 
-public import Mathlib.Analysis.LocallyConvex.WeakDual
 public import Mathlib.Analysis.Normed.Module.RCLike.Extend
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 import Mathlib.Analysis.Convex.Cone.Extension
+import Mathlib.Analysis.LocallyConvex.WeakDual
 
 /-!
 # Hahn-Banach theorem for polynormable spaces
@@ -20,12 +20,12 @@ it to the entire space. Note that we cannot use `LocallyConvexSpace` because an
 `IsRCLikeNormedField` has no order structure.
 
 We prove
+
 * `Module.Dual.exists_continuous_extension_of_le_seminorm`: Hahn-Banach theorem for linear
   functionals dominated by a continuous seminorm on polynormable spaces over a field satisfying
   `IsRCLikeNormedField`.
 * `StrongDual.exists_extension`: Hahn-Banach theorem for continuous linear functionals on
   polynormable spaces over fields satisfying `IsRCLikeNormedField`.
-
 -/
 
 public section
@@ -94,7 +94,7 @@ theorem StrongDual.exists_extension {𝕜} [NontriviallyNormedField 𝕜] [IsRCL
     ∃ g : StrongDual 𝕜 E, ∀ x : S, g x = f x := by
   obtain ⟨q, hq_cont, hq⟩ := Seminorm.exists_le_comp_of_isInducing (f := S.subtype)
     (p := f.toSeminorm) f.continuous.norm IsInducing.subtypeVal
-  obtain ⟨g, hg, _⟩ := Dual.exists_continuous_extension_of_le_seminorm S f.toLinearMap hq_cont hq
+  obtain ⟨g, hg, -⟩ := Dual.exists_continuous_extension_of_le_seminorm S f.toLinearMap hq_cont hq
   exact ⟨g, hg⟩
 
 variable {F : Type*} [AddCommGroup F] [TopologicalSpace F] [IsTopologicalAddGroup F] [Module 𝕜 F]

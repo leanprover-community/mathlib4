@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Normed.Group.AddTorsor
+
 /-!
 # Normed affine spaces over an inner product space
 -/
@@ -42,7 +43,8 @@ In this section, the first `left`/`right` indicates where the common argument to
 and the section refers to the argument of `inner` that ends up in the `dist`.
 
 The lemma shapes are such that the relevant argument of `inner` remains unchanged,
-and that the other `vsub` preserves the position of the unchanging argument. -/
+and that the other `vsub` preserves the position of the unchanging argument.
+-/
 
 theorem inner_vsub_vsub_left_eq_dist_sq_left_iff {a b c : P} :
     ⟪a -ᵥ b, a -ᵥ c⟫ = dist a b ^ 2 ↔ ⟪a -ᵥ b, b -ᵥ c⟫ = 0 := by
@@ -73,7 +75,7 @@ theorem dist_sq_lineMap_lineMap_of_inner_eq_zero {a b c : P} (t₁ t₂ : ℝ)
     rw [AffineMap.lineMap_apply, AffineMap.lineMap_apply, vadd_vsub_vadd_cancel_right]
   rw [dist_eq_norm_vsub V, hvec, norm_sub_sq_real, norm_smul, norm_smul,
       Real.norm_eq_abs, Real.norm_eq_abs, inner_smul_left, inner_smul_right, h_inner]
-  simp only [mul_zero, sub_zero, mul_pow, sq_abs, ← dist_eq_norm_vsub' V]
+  simp [mul_pow, ← dist_eq_norm_vsub' V]
 
 /-- Squared distance from `p` to a point on the line from `a` to `b`,
 given that `p -ᵥ a` is orthogonal to `b -ᵥ a`. -/

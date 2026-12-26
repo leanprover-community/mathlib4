@@ -45,28 +45,28 @@ open Set Filter ENNReal
 
 open scoped Topology
 
-variable {α β ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup β]
+variable {α G ι : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup G]
 
 section UnifTight
 
 /- This follows closely the `UnifIntegrable` section
 from `Mathlib/MeasureTheory/Function/UniformIntegrable.lean`. -/
 
-variable {f g : ι → α → β} {p : ℝ≥0∞}
+variable {f g : ι → α → G} {p : ℝ≥0∞}
 
 /-- A sequence of functions `f` is uniformly tight in `L^p` if for all `ε > 0`, there
 exists some measurable set `s` with finite measure such that the Lp-norm of
 `f i` restricted to `sᶜ` is smaller than `ε` for all `i`. -/
-def UnifTight {_ : MeasurableSpace α} (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
+def UnifTight {_ : MeasurableSpace α} (f : ι → α → G) (p : ℝ≥0∞) (μ : Measure α) : Prop :=
   ∀ ε > 0, ∃ s : Set α, μ s ≠ ∞ ∧ ∀ i, eLpNorm (sᶜ.indicator (f i)) p μ ≤ ε
 
 @[deprecated "This is a duplicate of the new definition of UnifTight." (since := "2026-07-24")]
-theorem unifTight_iff_ennreal {_ : MeasurableSpace α} (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) :
+theorem unifTight_iff_ennreal {_ : MeasurableSpace α} (f : ι → α → G) (p : ℝ≥0∞) (μ : Measure α) :
     UnifTight f p μ ↔ ∀ ⦃ε : ℝ≥0∞⦄, 0 < ε → ∃ s : Set α,
       μ s ≠ ∞ ∧ ∀ i, eLpNorm (sᶜ.indicator (f i)) p μ ≤ ε := by
   rfl
 
-theorem unifTight_iff_real {_ : MeasurableSpace α} (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) :
+theorem unifTight_iff_real {_ : MeasurableSpace α} (f : ι → α → G) (p : ℝ≥0∞) (μ : Measure α) :
     UnifTight f p μ ↔ ∀ (ε : ℝ), 0 < ε → ∃ s : Set α,
       μ s ≠ ∞ ∧ ∀ i, eLpNorm (sᶜ.indicator (f i)) p μ ≤ .ofReal ε := by
   refine ⟨fun hut ε hε ↦ hut (ENNReal.ofReal ε) (ofReal_pos.2 hε), fun hut ε hε ↦ ?_⟩
@@ -75,7 +75,7 @@ theorem unifTight_iff_real {_ : MeasurableSpace α} (f : ι → α → β) (p : 
   obtain ⟨s, hμs, hfε⟩ := hut ε.toReal (ε.toReal_pos hε.ne' hε_top.ne)
   exact ⟨s, hμs, fun i ↦ (hfε i).trans ofReal_toReal_le⟩
 
-theorem unifTight_iff_nnreal {_ : MeasurableSpace α} (f : ι → α → β) (p : ℝ≥0∞) (μ : Measure α) :
+theorem unifTight_iff_nnreal {_ : MeasurableSpace α} (f : ι → α → G) (p : ℝ≥0∞) (μ : Measure α) :
     UnifTight f p μ ↔ ∀ ⦃ε : NNReal⦄, 0 < ε → ∃ s : Set α,
       μ s ≠ ∞ ∧ ∀ i, eLpNorm (sᶜ.indicator (f i)) p μ ≤ ε := by
   refine ⟨fun hut ε hε ↦ hut ε (coe_pos.2 hε), fun hut ε hε ↦ ?_⟩
@@ -97,8 +97,8 @@ theorem eventually_cofinite_indicator (hf : UnifTight f p μ) {ε : ℝ≥0∞} 
   · have : t.indicator (f i) = t.indicator (sᶜ.indicator (f i)) := by
       rw [indicator_indicator, inter_eq_left.2 hts]
     rw [this]
-    have A i : MemLp (sᶜ.indicator (f i)) p μ := (hfs i).trans_lt h'ε
-    apply (eLpNorm_mono ((A i).aestronglyMeasurable.indicator htm) <|
+    have A i : eLpNorm (sᶜ.indicator (f i)) p μ < ∞ := (hfs i).trans_lt h'ε
+    apply (eLpNorm_mono ((aestronglyMeasurable_of_eLpNorm_lt_top (A i)).indicator htm) <|
       norm_indicator_le_of_subset hts _).trans ?_
     rw [indicator_indicator, inter_self]
     exact hfs i
@@ -112,7 +112,7 @@ protected theorem exists_measurableSet_indicator (hf : UnifTight f p μ)
 
 protected theorem add (hf : UnifTight f p μ) (hg : UnifTight g p μ) :
     UnifTight (f + g) p μ := fun ε hε ↦ by
-  rcases exists_Lp_half β μ p hε.ne' with ⟨η, hη_pos, hη⟩
+  rcases exists_Lp_half G μ p hε.ne' with ⟨η, hη_pos, hη⟩
   obtain ⟨s, hμs, hsm, hfs, hgs⟩ :=
     ((hf.eventually_cofinite_indicator hη_pos.ne').and
       (hg.eventually_cofinite_indicator hη_pos.ne')).exists_measurable_mem_of_smallSets
@@ -141,7 +141,7 @@ protected theorem aeeq (hf : UnifTight f p μ) (hfg : ∀ n, f n =ᵐ[μ] g n) :
   refine ⟨s, hμs, fun n ↦ ?_⟩
   have hind : sᶜ.indicator (f n) =ᵐ[μ] sᶜ.indicator (g n) := by
     filter_upwards [hfg n] with x hx
-    simp only [indicator, mem_compl_iff, hx]
+    simp [indicator, hx]
   exact (le_of_eq <| eLpNorm_congr_ae hind.symm).trans (hfε n)
 
 protected theorem comp {ι' : Type*} (g : ι' → ι) (hf : UnifTight f p μ) :
@@ -153,30 +153,30 @@ protected theorem comp {ι' : Type*} (g : ι' → ι) (hf : UnifTight f p μ) :
 end UnifTight
 
 /-- If two functions agree a.e., then one is tight iff the other is tight. -/
-theorem unifTight_congr_ae {g : ι → α → β} (hfg : ∀ n, f n =ᵐ[μ] g n) :
+theorem unifTight_congr_ae {g : ι → α → G} (hfg : ∀ n, f n =ᵐ[μ] g n) :
     UnifTight f p μ ↔ UnifTight g p μ :=
   ⟨fun h => h.aeeq hfg, fun h => h.aeeq fun i => (hfg i).symm⟩
 
 /-- A constant sequence is tight. -/
-theorem unifTight_const {g : α → β} (hp_ne_top : p ≠ ∞) (hg : MemLp g p μ) :
+theorem unifTight_const {g : α → G} (hp_ne_top : p ≠ ∞) (hg : MemLp g p μ) :
     UnifTight (fun _ : ι => g) p μ := by
   intro ε hε
-  obtain ⟨s, _, hμs, hgε⟩ := hg.exists_eLpNorm_indicator_compl_lt hp_ne_top hε.ne'
+  obtain ⟨s, -, hμs, hgε⟩ := hg.exists_eLpNorm_indicator_compl_lt hp_ne_top hε.ne'
   exact ⟨s, ne_of_lt hμs, fun _ => hgε.le⟩
 
 /-- A single function is tight. -/
 theorem unifTight_of_subsingleton [Subsingleton ι] (hp_top : p ≠ ∞)
-    {f : ι → α → β} (hf : ∀ i, MemLp (f i) p μ) : UnifTight f p μ := fun ε hε ↦ by
+    {f : ι → α → G} (hf : ∀ i, MemLp (f i) p μ) : UnifTight f p μ := fun ε hε ↦ by
   by_cases hι : Nonempty ι
   case neg => exact ⟨∅, (by simp), fun i => False.elim <| hι <| Nonempty.intro i⟩
   obtain ⟨i⟩ := hι
-  obtain ⟨s, _, hμs, hfε⟩ := (hf i).exists_eLpNorm_indicator_compl_lt hp_top hε.ne'
+  obtain ⟨s, -, hμs, hfε⟩ := (hf i).exists_eLpNorm_indicator_compl_lt hp_top hε.ne'
   refine ⟨s, ne_of_lt hμs, fun j => ?_⟩
   convert hfε.le
 
 /-- This lemma is less general than `MeasureTheory.unifTight_finite` which applies to
 all sequences indexed by a finite type. -/
-private theorem unifTight_fin (hp_top : p ≠ ∞) {n : ℕ} {f : Fin n → α → β}
+private theorem unifTight_fin (hp_top : p ≠ ∞) {n : ℕ} {f : Fin n → α → G}
     (hf : ∀ i, MemLp (f i) p μ) : UnifTight f p μ := by
   revert f
   induction n with
@@ -185,7 +185,7 @@ private theorem unifTight_fin (hp_top : p ≠ ∞) {n : ℕ} {f : Fin n → α �
     intro f hfLp ε hε
     by_cases hε_top : ε = ∞
     · exact ⟨∅, (by simp), fun _ => hε_top.symm ▸ le_top⟩
-    let g : Fin n → α → β := fun k => f k.castSucc
+    let g : Fin n → α → G := fun k => f k.castSucc
     have hgLp : ∀ i, MemLp (g i) p μ := fun i => hfLp i.castSucc
     obtain ⟨S, hmS, hμS, hFε⟩ :=
       (h hgLp).exists_measurableSet_indicator  hε.ne'
@@ -201,10 +201,10 @@ private theorem unifTight_fin (hp_top : p ≠ ∞) {n : ℕ} {f : Fin n → α �
       exact (eLpNorm_indicator_le _ hmS.compl.nullMeasurableSet).trans hfε.le
 
 /-- A finite sequence of Lp functions is uniformly tight. -/
-theorem unifTight_finite [Finite ι] (hp_top : p ≠ ∞) {f : ι → α → β}
+theorem unifTight_finite [Finite ι] (hp_top : p ≠ ∞) {f : ι → α → G}
     (hf : ∀ i, MemLp (f i) p μ) : UnifTight f p μ := fun ε hε ↦ by
   obtain ⟨n, hn⟩ := Finite.exists_equiv_fin ι
-  set g : Fin n → α → β := f ∘ hn.some.symm
+  set g : Fin n → α → G := f ∘ hn.some.symm
   have hg : ∀ i, MemLp (g i) p μ := fun _ => hf _
   obtain ⟨s, hμs, hfε⟩ := unifTight_fin hp_top hg ε hε
   refine ⟨s, hμs, fun i => ?_⟩
@@ -214,7 +214,7 @@ end UnifTight
 
 section VitaliConvergence
 
-variable {μ : Measure α} {p : ℝ≥0∞} {f : ℕ → α → β} {g : α → β}
+variable {μ : Measure α} {p : ℝ≥0∞} {f : ℕ → α → G} {g : α → G}
 
 /-! Both directions and an iff version of Vitali's convergence theorem on measure spaces
 of not necessarily finite volume. See `Thm III.6.15` of Dunford & Schwartz, Part I (1958). -/
@@ -229,7 +229,7 @@ private theorem unifTight_of_tendsto_Lp_zero (hp' : p ≠ ∞) (hf : ∀ n, MemL
   intro ε hε
   rw [ENNReal.tendsto_atTop_zero] at hf_tendsto
   obtain ⟨N, hNε⟩ := hf_tendsto ε (by simpa only [gt_iff_lt, coe_pos])
-  let F : Fin N → α → β := fun n => f n
+  let F : Fin N → α → G := fun n => f n
   have hF : ∀ n, MemLp (F n) p μ := fun n => hf n
   obtain ⟨s, hms, hμs, hFε⟩ := (unifTight_fin hp' hF).exists_measurableSet_indicator hε.ne'
   refine ⟨s, hμs.ne, fun n => ?_⟩
@@ -238,14 +238,14 @@ private theorem unifTight_of_tendsto_Lp_zero (hp' : p ≠ ∞) (hf : ∀ n, MemL
   · exact (eLpNorm_indicator_le _ hms.compl.nullMeasurableSet).trans (hNε n hn)
 
 /-- Convergence in Lp implies uniform tightness. -/
-private theorem unifTight_of_tendsto_Lp (hp' : p ≠ ∞) (hf : ∀ n, MemLp (f n) p μ)
+private theorem unifTight_of_tendsto_Lp (hp : p ≠ 0) (hp' : p ≠ ∞) (hf : ∀ n, MemLp (f n) p μ)
     (hfg : Tendsto (fun n => eLpNorm (f n - g) p μ) atTop (𝓝 0)) :
     UnifTight f p μ := by
   have hg : MemLp g p μ := by
     obtain ⟨n, hn⟩ :  ∃ x, eLpNorm (f x - g) p μ < ∞ :=
         ((tendsto_order.1 hfg).2 _ zero_lt_top).exists
     rw [show g = f n - (f n - g) by abel]
-    exact MemLp.sub (hf n) hn
+    exact MemLp.sub (hf n) ((memLp_iff_eLpNorm_of_ne_zero hp).2 hn)
   have : f = (fun _ => g) + fun n => f n - g := by ext1 n; simp
   rw [this]
   refine UnifTight.add ?_ ?_
@@ -255,7 +255,7 @@ private theorem unifTight_of_tendsto_Lp (hp' : p ≠ ∞) (hf : ∀ n, MemLp (f 
 /- Next we deal with the forward direction. -/
 
 @[deprecated "Lemma formerly used in `tendsto_Lp_of_tendsto_ae`." (since := "2026-09-15")]
-private theorem ae_tendsto_ae_congr {f f' : ℕ → α → β} {g g' : α → β}
+private theorem ae_tendsto_ae_congr {f f' : ℕ → α → G} {g g' : α → G}
     (hff' : ∀ (n : ℕ), f n =ᵐ[μ] f' n) (hgg' : g =ᵐ[μ] g')
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) :
     ∀ᵐ x ∂μ, Tendsto (fun n => f' n x) atTop (𝓝 (g' x)) := by
@@ -267,7 +267,7 @@ private theorem ae_tendsto_ae_congr {f f' : ℕ → α → β} {g g' : α → β
 /-- Forward direction of Vitali's convergence theorem, with a.e. instead of `InMeasure`
 convergence -/
 theorem tendsto_Lp_of_tendsto_ae (hp : 1 ≤ p) (hp' : p ≠ ∞)
-    {f : ℕ → α → β} {g : α → β} (haef : ∀ n, AEStronglyMeasurable (f n) μ)
+    {f : ℕ → α → G} {g : α → G} (haef : ∀ n, AEStronglyMeasurable (f n) μ)
     (hg' : MemLp g p μ) (hui : UnifIntegrable f p μ) (hut : UnifTight f p μ)
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) :
     Tendsto (fun n => eLpNorm (f n - g) p μ) atTop (𝓝 0) := by
@@ -337,11 +337,11 @@ theorem tendsto_Lp_of_tendsto_ae (hp : 1 ≤ p) (hp' : p ≠ ∞)
     _ ≤ eLpNorm (indicator Eᶜ (f n - g)) p μ + eLpNorm (indicator E (f n - g)) p μ := by
         apply eLpNorm_add_le hp
     _ ≤ (ε / 3 + ε / 3) + ε / 3 := add_le_add hfngEcε hfngEε
-    _ = ε := by simp only [add_thirds]
+    _ = ε := by simp [add_thirds]
 
 @[deprecated "Formerly invoked in the proof of `tendsto_Lp_of_tendsto_ae`." (since := "2026-09-15")]
 private theorem tendsto_Lp_of_tendsto_ae_of_meas (hp : 1 ≤ p) (hp' : p ≠ ∞)
-    {f : ℕ → α → β} {g : α → β} (hf : ∀ n, StronglyMeasurable (f n)) (_hg : StronglyMeasurable g)
+    {f : ℕ → α → G} {g : α → G} (hf : ∀ n, StronglyMeasurable (f n)) (_hg : StronglyMeasurable g)
     (hg' : MemLp g p μ) (hui : UnifIntegrable f p μ) (hut : UnifTight f p μ)
     (hfg : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 (g x))) :
     Tendsto (fun n => eLpNorm (f n - g) p μ) atTop (𝓝 0) :=
@@ -356,7 +356,7 @@ theorem tendsto_Lp_of_tendstoInMeasure (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hfg : TendstoInMeasure μ f atTop g) :
     Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0) := by
   refine tendsto_of_subseq_tendsto fun ns hns ↦ ?_
-  obtain ⟨ms, _, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε ↦ (hfg ε hε).comp hns
+  obtain ⟨ms, -, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε ↦ (hfg ε hε).comp hns
   exact ⟨ms, tendsto_Lp_of_tendsto_ae hp hp' (fun _ ↦ hf _) hg (hui.comp _) (hut.comp _) hms'⟩
 
 /-- **Vitali's convergence theorem** (non-finite measure version).
@@ -371,7 +371,7 @@ theorem tendstoInMeasure_iff_tendsto_Lp (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (fun n => (hf n).aestronglyMeasurable) hg h.2.1 h.2.2 h.1
   mpr h := ⟨tendstoInMeasure_of_tendsto_eLpNorm (lt_of_lt_of_le zero_lt_one hp).ne' h,
       unifIntegrable_of_tendsto_Lp hp hp' hf hg h,
-      unifTight_of_tendsto_Lp hp' hf h⟩
+      unifTight_of_tendsto_Lp (zero_lt_one.trans_le hp).ne' hp' hf h⟩
 
 end VitaliConvergence
 end MeasureTheory
