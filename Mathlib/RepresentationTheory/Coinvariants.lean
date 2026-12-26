@@ -63,7 +63,8 @@ instance : AddCommGroup (Coinvariants ρ) := fast_instance% inferInstanceAs <| A
 instance (priority := 1100) : Module k (Coinvariants ρ) :=
   fast_instance% inferInstanceAs <| Module k (_ ⧸ _)
 
-instance [Module.Finite k V] : Module.Finite k (Coinvariants ρ) :=
+instance [Module.Finite k ρ.asModule] : Module.Finite k (Coinvariants ρ) :=
+  have := Module.Finite.equiv ρ.asModuleEquiv
   inferInstanceAs <| Module.Finite k (V ⧸ Coinvariants.ker ρ)
 
 variable {ρ}
