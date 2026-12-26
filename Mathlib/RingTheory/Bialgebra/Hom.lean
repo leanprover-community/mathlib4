@@ -164,9 +164,7 @@ theorem coe_toCoalgHom (f : A →ₐc[R] B) : ⇑f.toCoalgHom = f :=
 
 lemma toCoalgHom_apply (f : A →ₐc[R] B) (a : A) : f.toCoalgHom a = f a := rfl
 
-@[simp, norm_cast, nolint simpNF] -- `nolint` needed while this uses `LinearMap.ofClass`
-theorem coe_toLinearMap (f : A →ₐc[R] B) : ⇑(f : A →ₗ[R] B) = f :=
-  rfl
+theorem coe_toLinearMap (f : A →ₐc[R] B) : ⇑f.toLinearMap = f := by simp
 
 /-- Turn a bialgebra homomorphism into an algebra homomorphism. -/
 @[coe]
@@ -183,7 +181,7 @@ theorem coe_toAlgHom (f : A →ₐc[R] B) : ⇑(f : A →ₐ[R] B) = f :=
   rfl
 
 theorem toAlgHom_toLinearMap (f : A →ₐc[R] B) :
-    ((f : A →ₐ[R] B) : A →ₗ[R] B) = f := by
+    (f : A →ₐ[R] B).toLinearMap = f.toLinearMap := by
   rfl
 
 variable (φ : A →ₐc[R] B)
@@ -204,8 +202,10 @@ theorem coe_toAlgHom_injective : Function.Injective ((↑) : (A →ₐc[R] B) �
   fun φ₁ φ₂ H => coe_fn_injective <|
     show ((φ₁ : A →ₐ[R] B) : A → B) = ((φ₂ : A →ₐ[R] B) : A → B) from congr_arg _ H
 
-theorem coe_linearMap_injective : Function.Injective ((↑) : (A →ₐc[R] B) → A →ₗ[R] B) :=
-  CoalgHom.linearMapOfClass_injective.comp toCoalgHom_injective
+@[deprecated (since := "2026-05-05")] alias coe_algHom_injective := coe_toAlgHom_injective
+
+theorem coe_linearMap_injective : Function.Injective (fun (f : A →ₐc[R] B) ↦ f.toLinearMap) :=
+  CoalgHom.linearMapOfClass_injective.comp coe_coalgHom_injective
 
 protected theorem congr_fun {φ₁ φ₂ : A →ₐc[R] B} (H : φ₁ = φ₂) (x : A) : φ₁ x = φ₂ x :=
   congr($H x)
