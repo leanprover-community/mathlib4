@@ -145,7 +145,6 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
   have ⟨ω, hω⟩ : ∃ ω : Ω, ∀ π : c, ∃ θ ≥ π.val, ⟨_, ω⟩ ≤ θ ∧
       θ.carrier = π.val.carrier ⊔ adjoin F S := by
     by_contra!; choose π hπ using this
-    have := finiteDimensional_adjoin (S := (S : Set E)) fun _ _ ↦ (alg.isIntegral).isIntegral _
     have ⟨π₀, hπ₀⟩ := hc.directed.finite_le π
     have ⟨θ, hθπ, hθ⟩ := hext _ π₀.property S
     rw [← adjoin_le_iff] at hθ
@@ -156,7 +155,7 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
   choose θ ge hθ eq using hω
   have : IsLEChain (Set.range θ) := by
     simp_rw [← restrictScalars_adjoin_eq_sup, restrictScalars_adjoin] at eq
-    rintro _ ⟨π₁, rfl⟩ _ ⟨π₂, rfl⟩ -
+    rintro - ⟨π₁, rfl⟩ - ⟨π₂, rfl⟩ -
     wlog h : π₁ ≤ π₂ generalizing π₁ π₂
     · exact (this _ _ <| (hc.total π₁.property π₂.property).resolve_left h).symm
     refine .inl (le_iff.mpr ⟨?_, algHom_ext_of_eq_adjoin _ (eq _) ?_⟩)
@@ -189,8 +188,6 @@ theorem nonempty_algHom_of_exist_lifts_finset [alg : Algebra.IsAlgebraic F E]
   obtain ⟨α, -, hα⟩ := exists_mem_notMem_of_lt this.lt_top
   let _ : Algebra ϕ.carrier K := ϕ.emb.toAlgebra
   let Λ := ϕ.carrier⟮α⟯ →ₐ[ϕ.carrier] K
-  have := finiteDimensional_adjoin (S := {α}) fun _ _ ↦
-    ((alg.tower_top ϕ.carrier).isIntegral).isIntegral _
   let L (σ : Λ) : Lifts F E K := ⟨ϕ.carrier⟮α⟯.restrictScalars F, σ.restrictScalars F⟩
   have hL (σ : Λ) : ϕ < L σ := lt_iff.mpr
     ⟨by simpa only [L, restrictScalars_adjoin_eq_sup, left_lt_sup, adjoin_simple_le_iff],
