@@ -12,6 +12,7 @@ on:
       - 'trying'
       # ignore branches meant for experiments
       - 'ci-dev/**'
+  workflow_dispatch: 
 
 concurrency:
   # label each workflow run; only the latest with each label will run
