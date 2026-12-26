@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Combinatorics.SimpleGraph.Finite
 public import Mathlib.Data.ZMod.Basic
 
+import Mathlib.SetTheory.Cardinal.Arithmetic
+
 /-!
 # Degree-sum formula and handshaking lemma
 
@@ -185,5 +187,32 @@ theorem enatCard_dart_eq_two_mul_encard_edgeSet : ENat.card G.Dart = 2 * G.edgeS
 @[simp]
 theorem natCard_dart_eq_two_mul_ncard_edgeSet : Nat.card G.Dart = 2 * G.edgeSet.ncard := by
   simp [Set.ncard_def, ← ENat.toNat_card, enatCard_dart_eq_two_mul_encard_edgeSet]
+
+variable {G}
+
+/-- A dart in a regular graph is determined by its initial vertex and a neighbor
+transported to the neighbor set of a fixed vertex. -/
+noncomputable def IsRegular.dartEquivProd (h : G.IsRegular) (v : V) :
+    G.Dart ≃ V × G.neighborSet v :=
+  let e : G.Dart ≃ Σ u, G.neighborSet u :=
+    { toFun := fun d ↦ ⟨d.fst, d.snd, d.adj⟩
+      invFun := fun p ↦ G.dartOfNeighborSet p.1 p.2 }
+  e.trans (Equiv.sigmaEquivProdOfEquiv fun u ↦ (h u v).some)
+
+open Cardinal
+
+/-- An infinite regular graph with an edge has as many darts as vertices. -/
+theorem IsRegular.cardinalMk_dart [Infinite V] (h : G.IsRegular) (hne : G ≠ ⊥) :
+    Cardinal.mk G.Dart = Cardinal.mk V := by
+  obtain ⟨v, w, hvw⟩ := ne_bot_iff_exists_adj.mp hne
+  rw [(h.dartEquivProd v).cardinal_eq, ← mul_def]
+  exact Cardinal.mul_eq_left (aleph0_le_mk V) (mk_set_le _) (mk_ne_zero_iff.mpr ⟨⟨w, hvw⟩⟩)
+
+/-- An infinite regular graph with an edge has as many edges as vertices. -/
+theorem IsRegular.cardinalMk_edgeSet [Infinite V] (h : G.IsRegular) (hne : G ≠ ⊥) :
+    Cardinal.mk G.edgeSet = Cardinal.mk V := by
+  rw [← natCast_mul_inj (n := 2) (by decide), Nat.cast_ofNat,
+    ← cardinalMk_dart_eq_two_mul_cardinalMk_edgeSet, h.cardinalMk_dart hne,
+    two_mul, add_mk_eq_self]
 
 end SimpleGraph

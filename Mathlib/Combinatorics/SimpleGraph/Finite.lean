@@ -27,6 +27,8 @@ finitely many neighbors.
   if `neighborSet` is finite
 * `SimpleGraph.incidenceFinset` is the `Finset` of edges containing a given vertex,
   if `incidenceSet` is finite
+* `SimpleGraph.IsRegular` means that all neighbor sets have the same cardinality,
+  which may be infinite.
 
 ## Naming conventions
 
@@ -380,6 +382,24 @@ section LocallyFinite
 abbrev LocallyFinite :=
   ∀ v : V, Fintype (G.neighborSet v)
 
+/-- A graph is regular if the neighbor sets of any two vertices are equipotent.
+The common degree need not be finite. -/
+def IsRegular : Prop :=
+  ∀ u v, Nonempty (G.neighborSet u ≃ G.neighborSet v)
+
+variable {G} in
+/-- A regular graph on a nonempty vertex type is locally finite if and only if
+some vertex has a finite neighbor set. -/
+theorem IsRegular.nonempty_locallyFinite_iff [Nonempty V] (h : G.IsRegular) :
+    Nonempty G.LocallyFinite ↔ ∃ v, (G.neighborSet v).Finite := by
+  constructor
+  · rintro ⟨hf⟩
+    obtain ⟨v⟩ := ‹Nonempty V›
+    exact ⟨v, Set.finite_def.mpr ⟨hf v⟩⟩
+  · rintro ⟨v, hv⟩
+    let _ := hv.fintype
+    exact ⟨fun w ↦ Fintype.ofEquiv _ (h v w).some⟩
+
 variable [LocallyFinite G]
 
 /-- A locally finite simple graph is regular of degree `d` if every vertex has degree `d`. -/
@@ -396,6 +416,24 @@ theorem IsRegularOfDegree.degree_eq {d : ℕ} (h : G.IsRegularOfDegree d) (v : V
 @[simp]
 theorem IsRegularOfDegree.of_isEmpty [IsEmpty V] {d : ℕ} : G.IsRegularOfDegree d :=
   IsEmpty.elim ‹_›
+
+theorem IsRegularOfDegree.isRegular {d : ℕ} (h : G.IsRegularOfDegree d) : G.IsRegular := by
+  intro u v
+  apply Fintype.card_eq.mp
+  rw [card_neighborSet_eq_degree, card_neighborSet_eq_degree, h u, h v]
+
+theorem IsRegular.isRegularOfDegree (h : G.IsRegular) (v : V) :
+    G.IsRegularOfDegree (G.degree v) := by
+  intro u
+  rw [← card_neighborSet_eq_degree, ← card_neighborSet_eq_degree]
+  exact Fintype.card_eq.mpr (h u v)
+
+theorem isRegular_iff_exists_isRegularOfDegree :
+    G.IsRegular ↔ ∃ d, G.IsRegularOfDegree d := by
+  refine ⟨fun h ↦ ?_, fun ⟨_, hd⟩ ↦ hd.isRegular⟩
+  cases isEmpty_or_nonempty V with
+  | inl hV => exact ⟨0, .of_isEmpty⟩
+  | inr hV => exact ⟨_, h.isRegularOfDegree hV.some⟩
 
 theorem IsRegularOfDegree.compl [Fintype V] [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {k : ℕ} (h : G.IsRegularOfDegree k) : Gᶜ.IsRegularOfDegree (Fintype.card V - 1 - k) := by
