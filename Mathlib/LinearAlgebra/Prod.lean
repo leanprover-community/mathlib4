@@ -209,9 +209,23 @@ theorem inl_injective : Function.Injective (inl R M M₂) := fun _ => by simp
 
 theorem inr_injective : Function.Injective (inr R M M₂) := fun _ => by simp
 
+@[simp]
+theorem range_comp_inl (f : M × M₂ →ₗ[R] M₃) :
+    range (f ∘ₗ inl R M M₂) = (Submodule.fst R M M₂).map f := by
+  rw [range_comp, range_inl]
+
+@[simp]
+theorem range_comp_inr (f : M × M₂ →ₗ[R] M₃) :
+    range (f ∘ₗ inr R M M₂) = (Submodule.snd R M M₂).map f := by
+  rw [range_comp, range_inr]
+
 /-- The coprod function `x : M × M₂ ↦ f x.1 + g x.2` is a linear map. -/
 def coprod (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) : M × M₂ →ₗ[R] M₃ :=
   f.comp (fst _ _ _) + g.comp (snd _ _ _)
+
+theorem coprod_def (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) :
+    f.coprod g = f.comp (fst _ _ _) + g.comp (snd _ _ _) :=
+  rfl
 
 @[simp]
 theorem coprod_apply (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₃) (x : M × M₂) :
@@ -543,6 +557,31 @@ theorem ker_coprod_of_disjoint_range {M₂ : Type*} [AddCommGroup M₂] [Module 
   rw [this] at h
   simpa [this] using h
 
+section AddCommGroup
+
+variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
+
+theorem map_fst_comap_coprod (f : M →ₗ[R] P) (g : N →ₗ[R] P) (q : Submodule R P) :
+    map (fst R M N) (comap (f.coprod g) q) = comap f (g.range ⊔ q) := by
+  ext m
+  suffices (∃ n, f m + g n ∈ q) ↔ ∃ n, ∃ z ∈ q, g n + z = f m by simpa [mem_sup]
+  exact ⟨fun ⟨n, hn⟩ ↦ ⟨-n, f m + g n, hn, by simp⟩,
+    fun ⟨n, z, hz, h⟩ ↦ ⟨-n, by simpa [← h] using hz⟩⟩
+
+theorem map_fst_comap (f : M × N →ₗ[R] P) (q : Submodule R P) :
+    map (fst R M N) (comap f q) = comap (f ∘ₗ inl R M N) ((Submodule.snd R M N).map f ⊔ q) := by
+  rw [← range_comp_inr, ← map_fst_comap_coprod, coprod_comp_inl_inr]
+
+theorem map_fst_ker (f : M × N →ₗ[R] P) :
+    map (fst R M N) f.ker = comap (f ∘ₗ inl R M N) ((Submodule.snd R M N).map f) := by
+  rw [ker, map_fst_comap, sup_bot_eq]
+
+theorem map_fst_ker_eq_top {f : M × N →ₗ[R] P} :
+    map (fst R M N) f.ker = ⊤ ↔ (Submodule.fst R M N).map f ≤ (Submodule.snd R M N).map f := by
+  rw [map_fst_ker, eq_top_iff, ← map_le_iff_le_comap, Submodule.map_top, range_comp_inl]
+
+end AddCommGroup
+
 /-- Given a linear map `f : E →ₗ[R] F` and a complement `C` of its kernel, we get a linear
 equivalence between `C` and `range f`. -/
 @[simps!]
@@ -673,6 +712,43 @@ theorem span_prod_eq {s : Set M} {t : Set M₂} (hs : 0 ∈ s) (ht : 0 ∈ t) :
   refine le_antisymm (span_prod_le s t) ?_
   simp [Submodule.prod_le_iff, map_span]
   grind [span_mono]
+
+section AddCommMonoid
+
+variable {R M} {N : Type*} [AddCommMonoid N] [Module R N]
+  {p : Submodule R (M × N)} {q : Submodule R M} {r : Submodule R N}
+
+theorem disjoint_prod_right (hq : Disjoint (p.map (.fst R M N)) q)
+    (hr : Disjoint (p.comap (.inr R M N)) r) : Disjoint p (q.prod r) := by
+  simp only [disjoint_def, mem_map, mem_comap, mem_prod, LinearMap.fst_apply,
+    LinearMap.inr_apply] at *
+  rintro ⟨a, b⟩ habp ⟨haq, hbr⟩
+  obtain rfl : a = 0 := hq a ⟨(a, b), habp, rfl⟩ haq
+  simp [hr b habp hbr]
+
+end AddCommMonoid
+
+section AddCommGroup
+
+variable {R M} {N : Type*} [AddCommGroup N] [Module R N]
+  {p : Submodule R (M × N)} {q : Submodule R M} {r : Submodule R N}
+
+theorem codisjoint_prod_right (hpq : Codisjoint (p.map (.fst R M N)) q)
+    (hpr : Codisjoint (p.comap (.inr R M N)) r) : Codisjoint p (q.prod r) := by
+  simp only [Submodule.codisjoint_iff_exists_add_eq, mem_map, mem_comap, mem_prod,
+    LinearMap.fst_apply, LinearMap.inr_apply] at *
+  rintro ⟨x, y⟩
+  rcases hpq x with ⟨_a, c, ⟨⟨a, b⟩, hab, rfl⟩, hcS, rfl⟩
+  rcases hpr (y - b) with ⟨d, e, hdp, heq, hde⟩
+  use (a, b) + (0, d), (c, e), add_mem hab hdp
+  simp [hcS, heq, add_assoc, hde]
+
+theorem isCompl_prod_right (hpq : IsCompl (p.map (.fst R M N)) q)
+    (hpr : IsCompl (p.comap (.inr R M N)) r) : IsCompl p (q.prod r) :=
+  ⟨disjoint_prod_right hpq.disjoint hpr.disjoint,
+    codisjoint_prod_right hpq.codisjoint hpr.codisjoint⟩
+
+end AddCommGroup
 
 end Submodule
 
