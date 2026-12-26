@@ -6,6 +6,7 @@ Authors: Johannes Hölzl, Mario Carneiro, Mitchell Lee
 module
 
 public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Group.Submonoid.Pointwise
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.ContinuousMap.Basic
 
@@ -681,6 +682,12 @@ theorem IsCompact.mul [TopologicalSpace N] [Mul N] [ContinuousMul N] {s t : Set 
   rw [← image_mul_prod]
   exact (hs.prod ht).image continuous_mul
 
+@[to_additive]
+lemma IsSigmaCompact.mul [TopologicalSpace N] [Mul N] [ContinuousMul N] {s t : Set N}
+    (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) : IsSigmaCompact (s * t) := by
+  rw [← image_mul_prod]
+  exact (hs.prod ht).image continuous_mul
+
 end Semigroup
 
 variable [TopologicalSpace M] [Monoid M]
@@ -781,6 +788,21 @@ theorem Filter.tendsto_cocompact_mul_right {a b : M} (ha : a * b = 1) :
 end SeparatelyContinuousMul
 
 variable [ContinuousMul M]
+
+@[to_additive]
+lemma IsCompact.pow {s : Set M} (hs : IsCompact s) : ∀ {n : ℕ}, IsCompact (s ^ n)
+  | 0 => by simp [← singleton_one]
+  | n + 1 => by simpa [pow_succ] using hs.pow.mul hs
+
+@[to_additive]
+lemma IsSigmaCompact.pow {s : Set M} (hs : IsSigmaCompact s) : ∀ {n : ℕ}, IsSigmaCompact (s ^ n)
+  | 0 => by simpa [← singleton_one] using isCompact_singleton.isSigmaCompact
+  | n + 1 => by simpa [pow_succ] using hs.pow.mul hs
+
+@[to_additive]
+lemma Submonoid.isSigmaCompact_closure {s : Set M} (hs : IsSigmaCompact s) :
+    IsSigmaCompact (Submonoid.closure s : Set M) := by
+  rw [coe_closure_eq_iUnion_pow]; exact isSigmaCompact_iUnion _ fun _ ↦ hs.pow
 
 @[to_additive exists_nhds_zero_quarter]
 theorem exists_nhds_one_split4 {u : Set M} (hu : u ∈ 𝓝 (1 : M)) :
