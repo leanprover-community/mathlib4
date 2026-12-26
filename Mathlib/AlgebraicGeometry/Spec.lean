@@ -58,7 +58,7 @@ def Spec.topObj (R : CommRingCat.{u}) : TopCat :=
 /-- The induced map of a ring homomorphism on the ring spectra, as a morphism of topological spaces.
 -/
 def Spec.topMap {R S : CommRingCat.{u}} (f : R ⟶ S) : Spec.topObj S ⟶ Spec.topObj R :=
-  TopCat.ofHom ⟨_, PrimeSpectrum.continuous_comap f.hom⟩
+  ⇓⟨_, PrimeSpectrum.continuous_comap f.hom⟩
 
 @[simp]
 theorem Spec.topMap_id (R : CommRingCat.{u}) : Spec.topMap (𝟙 R) = 𝟙 (Spec.topObj R) :=
@@ -94,8 +94,9 @@ def Spec.sheafedSpaceMap {R S : CommRingCat.{u}} (f : R ⟶ S) :
     Spec.sheafedSpaceObj S ⟶ Spec.sheafedSpaceObj R where
   hom.base := Spec.topMap f
   hom.c :=
-    { app := fun U => CommRingCat.ofHom <|
-        comap f.hom (unop U) ((TopologicalSpace.Opens.map (Spec.topMap f)).obj (unop U)) fun _ => id
+    { app := fun U =>
+        ⇓(comap f.hom (unop U) ((TopologicalSpace.Opens.map (Spec.topMap f)).obj (unop U))
+          fun _ => id)
       naturality := fun {_ _} _ => by ext; rfl }
 
 set_option backward.defeqAttrib.useBackward true in
@@ -161,9 +162,8 @@ theorem Spec.basicOpen_hom_ext {X : RingedSpace.{u}} {R : CommRingCat.{u}}
     {α β : X ⟶ Spec.sheafedSpaceObj R} (w : α.hom.base = β.hom.base)
     (h : ∀ r : R,
       let U := PrimeSpectrum.basicOpen r
-      ((CommRingCat.ofHom (algebraMap R _)) ≫ α.hom.c.app (op U)) ≫
-        X.presheaf.map (eqToHom (by rw [w])) =
-        CommRingCat.ofHom (algebraMap _ _) ≫ β.hom.c.app (op U)) :
+      (⇓(algebraMap R _) ≫ α.hom.c.app (op U)) ≫ X.presheaf.map (eqToHom (by rw [w])) =
+        ⇓(algebraMap _ _) ≫ β.hom.c.app (op U)) :
     α = β := by
   ext : 1
   · exact w
@@ -218,10 +218,9 @@ to the induced local ring homomorphism `Localization.localRingHom`.
 -/
 @[elementwise]
 theorem localRingHom_comp_stalkIso {R S : CommRingCat.{u}} (f : R ⟶ S) (p : PrimeSpectrum S) :
-    CommRingCat.ofHom (stalkIso R (PrimeSpectrum.comap f.hom p)).symm.toRingHom ≫
-      (CommRingCat.ofHom (Localization.localRingHom (PrimeSpectrum.comap f.hom p).asIdeal p.asIdeal
-          f.hom rfl)) ≫
-        CommRingCat.ofHom (stalkIso S p).toRingHom =
+    ⇓(stalkIso R (PrimeSpectrum.comap f.hom p)).symm.toRingHom ≫
+      ⇓(Localization.localRingHom (PrimeSpectrum.comap f.hom p).asIdeal p.asIdeal f.hom rfl) ≫
+        ⇓(stalkIso S p).toRingHom =
       (Spec.sheafedSpaceMap f).hom.stalkMap p :=
   (stalkIso R (PrimeSpectrum.comap f.hom p)).toCommRingCatIso.symm.eq_inv_comp.mp <|
     (stalkIso S p).toCommRingCatIso.symm.comp_inv_eq.mpr <| CommRingCat.hom_ext <|
@@ -273,7 +272,7 @@ open AlgebraicGeometry.LocallyRingedSpace
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The counit morphism `R ⟶ Γ(Spec R)` given by `AlgebraicGeometry.StructureSheaf.toOpen`. -/
 def toSpecΓ (R : CommRingCat.{u}) : R ⟶ Γ.obj (op (Spec.toLocallyRingedSpace.obj (op R))) :=
-  CommRingCat.ofHom (algebraMap _ _)
+  ⇓(algebraMap _ _)
 
 instance isIso_toSpecΓ (R : CommRingCat.{u}) : IsIso (toSpecΓ R) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr algebraMap_obj_top_bijective
@@ -328,7 +327,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 This is shown to be the localization at `p` in `isLocalizedModule_toPushforwardStalkAlgHom`.
 -/
 def toPushforwardStalk : S ⟶ (Spec.topMap f _* (structureSheaf S).obj).stalk p :=
-  CommRingCat.ofHom (algebraMap _ _) ≫
+  ⇓(algebraMap _ _) ≫
     @TopCat.Presheaf.germ _ _ _ _ (Spec.topMap f _* (structureSheaf S).obj) ⊤ p trivial
 
 set_option backward.isDefEq.respectTransparency false in
@@ -357,8 +356,8 @@ algebra `R ⟶ S` and some `p : Spec R`.
 -/
 @[simps!]
 def toPushforwardStalkAlgHom :
-    S →ₐ[R] (Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _* (structureSheaf S).obj).stalk p :=
-  { (StructureSheaf.toPushforwardStalk (CommRingCat.ofHom (algebraMap R S)) p).hom with
+    S →ₐ[R] (Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj).stalk p :=
+  { (StructureSheaf.toPushforwardStalk ⇓(algebraMap R S) p).hom with
     commutes' := fun _ => rfl }
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -369,13 +368,10 @@ theorem isLocalizedModule_toPushforwardStalkAlgHom_aux (y) :
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (show p ∈ U from hp)
       U.is_open'
   change PrimeSpectrum.basicOpen r ≤ U at hrU
-  replace e :=
-    ((Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _* (structureSheaf S).obj).germ_res_apply
-      (homOfLE hrU) p hpr _).trans e
-  set s' := (Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _* (structureSheaf S).obj).map
-      (homOfLE hrU).op s with h
-  replace e : ((Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _* (structureSheaf S).obj).germ _
-      p hpr) s' = y := by
+  replace e := ((Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj).germ_res_apply
+    (homOfLE hrU) p hpr _).trans e
+  set s' := (Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj).map (homOfLE hrU).op s with h
+  replace e : ((Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj).germ _ p hpr) s' = y := by
     rw [h]; exact e
   clear_value s'; clear! U
   obtain ⟨⟨s, ⟨_, n, rfl⟩⟩, hsn⟩ :=
@@ -385,11 +381,10 @@ theorem isLocalizedModule_toPushforwardStalkAlgHom_aux (y) :
   rw [Submonoid.smul_def, Algebra.smul_def, algebraMap_pushforward_stalk, toPushforwardStalk,
     CommRingCat.comp_apply, CommRingCat.comp_apply]
   iterate 2
-    erw [← (Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _*
+    erw [← (Spec.topMap ⇓(algebraMap R S) _*
       (structureSheaf S).obj).germ_res_apply (homOfLE le_top) p hpr]
   rw [← e]
-  let f := TopCat.Presheaf.germ (Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _*
-      (structureSheaf S).obj) _ p hpr
+  let f := TopCat.Presheaf.germ (Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj) _ p hpr
   rw [← map_mul, mul_comm]
   dsimp only [Subtype.coe_mk] at hsn
   rw [← map_pow (algebraMap R S)] at hsn
@@ -401,20 +396,18 @@ instance isLocalizedModule_toPushforwardStalkAlgHom :
   apply IsLocalizedModule.mkOfAlgebra
   · intro x hx; rw [algebraMap_pushforward_stalk, toPushforwardStalk_comp]
     change IsUnit ((TopCat.Presheaf.stalkFunctor CommRingCat p).map
-      (Spec.sheafedSpaceMap (CommRingCat.ofHom (algebraMap ↑R ↑S))).hom.c _)
+      (Spec.sheafedSpaceMap ⇓(algebraMap ↑R ↑S)).hom.c _)
     exact (IsLocalization.map_units ((structureSheaf R).presheaf.stalk p) ⟨x, hx⟩).map _
   · apply isLocalizedModule_toPushforwardStalkAlgHom_aux
   · intro x hx
-    rw [toPushforwardStalkAlgHom_apply,
-      ← (toPushforwardStalk (CommRingCat.ofHom (algebraMap ↑R ↑S)) p).hom.map_zero,
+    rw [toPushforwardStalkAlgHom_apply, ← (toPushforwardStalk ⇓(algebraMap ↑R ↑S) p).hom.map_zero,
       toPushforwardStalk] at hx
     rw [CommRingCat.comp_apply, map_zero] at hx
     obtain ⟨U, hpU, i₁, i₂, e⟩ := TopCat.Presheaf.germ_eq (C := CommRingCat) _ _ _ _ _ _ hx
     obtain ⟨_, ⟨r, rfl⟩, hpr, hrU⟩ :=
       PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open
         (show p ∈ U.carrier from hpU) U.is_open'
-    apply_fun (Spec.topMap (CommRingCat.ofHom (algebraMap R S)) _* (structureSheaf S).obj).map
-        (homOfLE hrU).op at e
+    apply_fun (Spec.topMap ⇓(algebraMap R S) _* (structureSheaf S).obj).map (homOfLE hrU).op at e
     have : algebraMap S ((structureSheaf S).presheaf.obj _) x = 0 := e
     have :=
       (@IsLocalization.mk'_one _ _ _ _ _ _

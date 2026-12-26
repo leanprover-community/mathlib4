@@ -98,6 +98,11 @@ variable {A B} in
 abbrev ofHom (f : ρ →ⁱL σ) : of ρ ⟶ of σ :=
   ConcreteCategory.ofHom (C := TopRep.{w} k G) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `TopRep.ofHom f` as `⇓f`. -/
+@[app_delab TopRep.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp] lemma hom_ofHom (f : ρ →ⁱL σ) : (ofHom f).hom = f := rfl
 
 @[simp] lemma ofHom_hom (f : A ⟶ B) : ofHom f.hom = f := rfl
@@ -112,7 +117,7 @@ variable {A B} in
 /-- The morphism of topological modules underlying a morphism in `TopRep k G`. -/
 abbrev Hom.toTopModuleCatHom (f : Hom A B) :
     TopModuleCat.of k A ⟶ TopModuleCat.of k B :=
-  TopModuleCat.ofHom f.hom.toContinuousLinearMap
+  ⇓f.hom.toContinuousLinearMap
 
 /-
 The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep them for `dsimp`.
@@ -248,7 +253,7 @@ abbrev invariants (X : TopRep k G) : TopModuleCat k := .of k X.ρ.invariants
 /-- The map between invariant submodules induced by a morphism of topological representations. -/
 @[implicit_reducible]
 def invariantsMap {X Y : TopRep k G} (f : X ⟶ Y) : X.invariants ⟶ Y.invariants :=
-  TopModuleCat.ofHom f.hom.mapInvariants
+  ⇓f.hom.mapInvariants
 
 @[simp]
 lemma invariantsMap_hom {X Y : TopRep k G} (f : X ⟶ Y) :
@@ -336,7 +341,7 @@ variable [Group H]
 topological `H`-representations, where `φ : H →* G` is a group homomorphism. -/
 def invariantsResMap (φ : H →* G) {X : TopRep k G} {Y : TopRep k H} (f : res φ X ⟶ Y) :
     X.invariants ⟶ Y.invariants :=
-  TopModuleCat.ofHom (f.hom.mapInvariantsOfRes φ)
+  ⇓(f.hom.mapInvariantsOfRes φ)
 
 lemma invariantsResMap_comp {X : TopRep k G} {Y Y' : TopRep k H} (φ : H →* G)
     (f : res φ X ⟶ Y) (g : Y ⟶ Y') :
@@ -351,7 +356,7 @@ lemma invariantsResMap_map_comp {X X' : TopRep k G} {Y : TopRep k H} (φ : H →
 along a group homomorphism `φ : H →* G`. -/
 def invariantsRes (φ : H →* G) (X : TopRep k G) :
     X.invariants ⟶ (X.res φ).invariants :=
-  TopModuleCat.ofHom (ContIntertwiningMap.mapInvariantsOfRes φ ContIntertwiningMap.id)
+  ⇓(ContIntertwiningMap.mapInvariantsOfRes φ ContIntertwiningMap.id)
 
 /-- The restriction maps `TopRep.invariantsRes φ` as a natural transformation
 `invariantsFunctor k G ⟶ resFunctor φ ⋙ invariantsFunctor k H`. -/

@@ -74,7 +74,7 @@ variable (G) in
 /-- If `G` is an additive group object, then `Hom(-, G)` is a presheaf of additive groups. -/]
 def yonedaGrpObj : Cᵒᵖ ⥤ GrpCat.{v} where
   obj X := ↧(unop X ⟶ G)
-  map φ := GrpCat.ofHom ((yonedaMonObj G).map φ).hom
+  map φ := ⇓((yonedaMonObj G).map φ).hom
 
 variable (G) in
 /-- If `G` is a monoid object, then `Hom(-, G)` as a presheaf of monoids is represented by `G`. -/
@@ -116,7 +116,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The yoneda embedding of `AddGrp_C` into presheaves of additive groups. -/]
 def yonedaGrp : Grp C ⥤ Cᵒᵖ ⥤ GrpCat.{v} where
   obj G := yonedaGrpObj G.X
-  map {G H} ψ := { app Y := GrpCat.ofHom ((yonedaMon.map ψ.hom).app Y).hom }
+  map {G H} ψ := { app Y := ⇓((yonedaMon.map ψ.hom).app Y).hom }
 
 #adaptation_note
 /-- `respectTransparency.types true` changes the auto-generated lemmas' signature -/

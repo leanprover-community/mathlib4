@@ -206,10 +206,10 @@ structure presheaf. -/
 @[simps obj_carrier]
 def structurePresheafInModuleCat : Presheaf (ModuleCat R) (PrimeSpectrum.Top R) where
   obj U := ↧((structureSheafInType R M).obj.obj U)
-  map i := ModuleCat.ofHom
-    { toFun := (structureSheafInType R M).obj.map i
-      map_add' _ _ := rfl
-      map_smul' _ _ := rfl }
+  map i :=
+    ⇓{ toFun := (structureSheafInType R M).obj.map i
+       map_add' _ _ := rfl
+       map_smul' _ _ := rfl }
 
 variable (R) in
 /-- The structure presheaf, valued in `CommRingCat`, constructed by dressing up the `Type`-valued
@@ -217,12 +217,12 @@ structure presheaf. -/
 @[simps obj_carrier]
 def structurePresheafInCommRingCat : Presheaf CommRingCat (PrimeSpectrum.Top R) where
   obj U := ↧((structureSheafInType R R).obj.obj U)
-  map i := CommRingCat.ofHom
-    { toFun := (structureSheafInType R R).obj.map i
-      map_add' _ _ := rfl
-      map_mul' _ _ := rfl
-      map_one' := rfl
-      map_zero' := rfl }
+  map i :=
+    ⇓{ toFun := (structureSheafInType R R).obj.map i
+       map_add' _ _ := rfl
+       map_mul' _ _ := rfl
+       map_one' := rfl
+       map_zero' := rfl }
 
 instance (U : (Opens (PrimeSpectrum.Top R))ᵒᵖ) :
     Module ((structureSheafInType R R).obj.obj U) ((structureSheafInType R M).obj.obj U) :=
@@ -540,12 +540,12 @@ variable (R) in
 the stalk of `structureSheaf R` at `x`. -/
 @[expose] public def toStalk (x : PrimeSpectrum.Top R) :
     ↧R ⟶ (structurePresheafInCommRingCat R).stalk x :=
-  CommRingCat.ofHom (algebraMap _ _) ≫ (structurePresheafInCommRingCat R).germ ⊤ x trivial
+  ⇓(algebraMap _ _) ≫ (structurePresheafInCommRingCat R).germ ⊤ x trivial
 
 @[elementwise, reassoc]
 public lemma algebraMap_germ
     (U : Opens (PrimeSpectrum.Top R)) (x : PrimeSpectrum.Top R) (hxU : x ∈ U) :
-    CommRingCat.ofHom (algebraMap R Γ(R, U)) ≫ (structurePresheafInCommRingCat R).germ U x hxU =
+    ⇓(algebraMap R Γ(R, U)) ≫ (structurePresheafInCommRingCat R).germ U x hxU =
       toStalk R x := by
   dsimp [toStalk]
   rw [← (structurePresheafInCommRingCat R).germ_res (homOfLE (le_top : U ≤ ⊤)) _ hxU]
@@ -655,8 +655,7 @@ of the structure sheaf at the point `p`. -/
 def localizationtoStalkₗ (x : PrimeSpectrum.Top R) :
     ↧(LocalizedModule x.asIdeal.primeCompl M) ⟶
       (structurePresheafInModuleCat R M).stalk x :=
-  ModuleCat.ofHom (IsLocalizedModule.lift x.asIdeal.primeCompl
-    (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M)
+  ⇓(IsLocalizedModule.lift x.asIdeal.primeCompl (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M)
     (toStalkₗ' R M x).hom fun f ↦ isUnit_toStalkₗ' x f.val f.property :)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -680,10 +679,9 @@ the section on the point corresponding to a given prime ideal. -/
 def openToLocalizationₗ (U : Opens (PrimeSpectrum.Top R)) (x : PrimeSpectrum.Top R) (hx : x ∈ U) :
     (structurePresheafInModuleCat R M).obj (op U) ⟶
       ↧(LocalizedModule x.asIdeal.primeCompl M) :=
-  ModuleCat.ofHom
-  { toFun s := s.val ⟨x, hx⟩
-    map_smul' _ _ := rfl
-    map_add' _ _ := rfl }
+  ⇓{ toFun s := s.val ⟨x, hx⟩
+     map_smul' _ _ := rfl
+     map_add' _ _ := rfl }
 
 variable (R M) in
 /-- The ring homomorphism from the stalk of the structure sheaf of `R` at a point corresponding to
@@ -705,8 +703,7 @@ theorem germ_stalkToLocalizationₗ
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toStalkₗ'_stalkToFiberRingHom (x : PrimeSpectrum.Top R) :
-    toStalkₗ' R M x ≫ stalkToLocalizationₗ R M x =
-      ModuleCat.ofHom (LocalizedModule.mkLinearMap _ _) := by
+    toStalkₗ' R M x ≫ stalkToLocalizationₗ R M x = ⇓(LocalizedModule.mkLinearMap _ _) := by
   rw [toStalkₗ', Category.assoc, germ_stalkToLocalizationₗ]; rfl
 
 open TopCat.Presheaf
@@ -887,8 +884,7 @@ open Spec (structureSheaf)
 
 @[simp]
 theorem algebraMap_self_map (U V : (Opens (PrimeSpectrum.Top R))ᵒᵖ) (i : V ⟶ U) :
-    CommRingCat.ofHom (algebraMap R _) ≫ (Spec.structureSheaf R).obj.map i =
-      CommRingCat.ofHom (algebraMap R _) :=
+    ⇓(algebraMap R _) ≫ (Spec.structureSheaf R).obj.map i = ⇓(algebraMap R _) :=
   rfl
 
 instance stalkAlgebra (p : PrimeSpectrum R) : Algebra R ((structureSheaf R).presheaf.stalk p) :=
@@ -923,8 +919,7 @@ instance to_basicOpen_epi (r : R) :
 def globalSectionsIso : ↧R ≅ (structureSheaf R).obj.obj (op ⊤) :=
   RingEquiv.toCommRingCatIso (.ofBijective _ algebraMap_obj_top_bijective)
 
-theorem globalSectionsIso_hom (R : CommRingCat) :
-    (globalSectionsIso R).hom = CommRingCat.ofHom (algebraMap _ _) :=
+theorem globalSectionsIso_hom (R : CommRingCat) : (globalSectionsIso R).hom = ⇓(algebraMap _ _) :=
   rfl
 
 set_option backward.isDefEq.respectTransparency false in

@@ -119,7 +119,7 @@ realising each open set as a topological space itself.
 -/
 def toTopCat (X : TopCat.{u}) : Opens X ⥤ TopCat where
   obj U := ↧U
-  map i := TopCat.ofHom ⟨fun x ↦ ⟨x.val, i.le x.property⟩,
+  map i := ⇓⟨fun x ↦ ⟨x.val, i.le x.property⟩,
     IsEmbedding.subtypeVal.continuous_iff.2 continuous_induced_dom⟩
 
 @[simp]
@@ -131,9 +131,8 @@ theorem toTopCat_map (X : TopCat.{u}) {U V : Opens X} {f : U ⟶ V} {x} {h} :
 -/
 @[simps! -fullyApplied]
 def inclusion' {X : TopCat.{u}} (U : Opens X) : (toTopCat X).obj U ⟶ X :=
-  TopCat.ofHom
-  { toFun := _
-    continuous_toFun := continuous_subtypeVal }
+  ⇓{ toFun := _
+     continuous_toFun := continuous_subtypeVal }
 
 @[simp]
 theorem coe_inclusion' {X : TopCat.{u}} {U : Opens X} :
@@ -146,7 +145,7 @@ theorem isOpenEmbedding {X : TopCat.{u}} (U : Opens X) : IsOpenEmbedding (inclus
 -/
 def inclusionTopIso (X : TopCat.{u}) : (toTopCat X).obj ⊤ ≅ X where
   hom := inclusion' ⊤
-  inv := TopCat.ofHom ⟨fun x => ⟨x, trivial⟩, continuous_def.2 fun _ ⟨_, hS, hSU⟩ => hSU ▸ hS⟩
+  inv := ⇓⟨fun x => ⟨x, trivial⟩, continuous_def.2 fun _ ⟨_, hS, hSU⟩ => hSU ▸ hS⟩
 
 /-- The FrameHom sending an open in `Y` to its preimage in `X`. -/
 @[simps]

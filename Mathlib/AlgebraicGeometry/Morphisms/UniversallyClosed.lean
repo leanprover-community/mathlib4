@@ -119,7 +119,7 @@ lemma compactSpace_of_universallyClosed
   let 𝒰 : X.OpenCover := X.affineCover
   let U (i : 𝒰.I₀) : X.Opens := (𝒰.f i).opensRange
   let T : Scheme := Spec (.of <| MvPolynomial 𝒰.I₀ K)
-  let q : T ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom MvPolynomial.C)
+  let q : T ⟶ Spec (.of K) := Spec.map ⇓MvPolynomial.C
   let Ti (i : 𝒰.I₀) : T.Opens := basicOpen (MvPolynomial.X i)
   let fT : pullback f q ⟶ T := pullback.snd f q
   let p : pullback f q ⟶ X := pullback.fst f q
@@ -130,7 +130,7 @@ lemma compactSpace_of_universallyClosed
       (p.continuous.isOpen_preimage _ (U i).is_open')
   let Zc : T.Opens := ⟨(fT '' Z)ᶜ, (fT.isClosedMap _ hZ).isOpen_compl⟩
   let ψ : MvPolynomial 𝒰.I₀ K →ₐ[K] K := MvPolynomial.aeval (fun _ ↦ 1)
-  let t : T := Spec.map (CommRingCat.ofHom ψ.toRingHom) default
+  let t : T := Spec.map ⇓ψ.toRingHom default
   have ht (i : 𝒰.I₀) : t ∈ Ti i := show ψ (.X i) ≠ 0 by simp [ψ]
   have htZc : t ∈ Zc := by
     intro ⟨z, hz, hzt⟩
@@ -140,7 +140,7 @@ lemma compactSpace_of_universallyClosed
   let σ : Finset 𝒰.I₀ := MvPolynomial.vars g
   let φ : MvPolynomial 𝒰.I₀ K →+* MvPolynomial 𝒰.I₀ K :=
     (MvPolynomial.aeval fun i : 𝒰.I₀ ↦ if i ∈ σ then MvPolynomial.X i else 0).toRingHom
-  let t' : T := Spec.map (CommRingCat.ofHom φ) t
+  let t' : T := Spec.map ⇓φ t
   have ht'g : t' ∈ PrimeSpectrum.basicOpen g :=
     show φ g ∉ t.asIdeal from (show φ g = g from aeval_ite_mem_eq_self g subset_rfl).symm ▸ htU'
   have h : t' ∉ fT '' Z := hU'le ht'g

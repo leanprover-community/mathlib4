@@ -68,6 +68,11 @@ abbrev Hom.hom {X Y : Preord.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Preorder X] [Preorder Y] (f : X →o Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := Preord) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Preord.ofHom f` as `⇓f`. -/
+@[app_delab Preord.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : Preord.{u}) (f : Hom X Y) :=

@@ -50,6 +50,11 @@ abbrev Hom.hom {X Y : LinOrd.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [LinearOrder X] [LinearOrder Y] (f : X →o Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := LinOrd) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `LinOrd.ofHom f` as `⇓f`. -/
+@[app_delab LinOrd.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : LinOrd.{u}) (f : Hom X Y) :=
@@ -125,7 +130,7 @@ instance : Inhabited LinOrd :=
 
 instance hasForgetToLat : HasForget₂ LinOrd Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
+  forget₂.map f := ⇓f.hom.toLatticeHom
 
 /-- Constructs an equivalence between linear orders from an order isomorphism between them. -/
 @[simps]

@@ -5,6 +5,7 @@ Authors: Dagur Asgeirsson, Adam Topaz, Adrian Marti
 -/
 module
 
+public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 public import Mathlib.CategoryTheory.Yoneda
 
 /-!
@@ -107,6 +108,11 @@ set_option backward.defeqAttrib.useBackward true in
 @[simps]
 def ofHom {P Q : ProfunctorCore.{w} C D} (f : P.Hom Q) : ofCore P ⟶ ofCore Q where
   app X := { app Y := f.app X (unop Y) }
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Profunctor.ofHom f` as `⇓f`. -/
+@[app_delab Profunctor.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
 
 /-- The identity profunctor from `C` to `C`. This is defined as the Yoneda bifunctor. -/
 @[simps! obj_obj obj_map map_app]

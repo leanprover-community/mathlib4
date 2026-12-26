@@ -730,8 +730,7 @@ open TensorProduct Algebra.TensorProduct CommRingCat RingHomClass
 over a scheme `Spec R` and the `Spec` of the tensor product `S ⊗[R] T`. -/
 noncomputable
 def pullbackSpecIso :
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap R S)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R T))) ≅ Spec (.of <| S ⊗[R] T) :=
+    pullback (Spec.map ⇓(algebraMap R S)) (Spec.map ⇓(algebraMap R T)) ≅ Spec ↧(S ⊗[R] T) :=
   letI H := IsLimit.equivIsoLimit (PullbackCone.eta _)
     (PushoutCocone.isColimitEquivIsLimitOp _ (CommRingCat.pushoutCoconeIsColimit R S T))
   limit.isoLimitCone ⟨_, isLimitPullbackConeMapOfIsLimit Scheme.Spec _ H⟩
@@ -809,9 +808,9 @@ lemma isPullback_SpecMap_pushout {A B C : CommRingCat} (f : A ⟶ B) (g : A ⟶ 
   exact IsPushout.of_hasPushout f g
 
 lemma diagonal_SpecMap :
-    pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S)) ≫
-        (pullbackSpecIso R S S).inv := by
+    pullback.diagonal (Spec.map ⇓(algebraMap R S)) =
+      Spec.map ⇓(Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) ≫
+ (pullbackSpecIso R S S).inv := by
   ext1 <;> simp only [pullback.diagonal_fst, pullback.diagonal_snd, ← Spec.map_comp, ← Spec.map_id,
     Category.assoc, pullbackSpecIso_inv_fst, pullbackSpecIso_inv_snd]
   · congr 1; ext x; change x = Algebra.TensorProduct.lmul' R (S := S) (x ⊗ₜ[R] 1); simp

@@ -101,7 +101,7 @@ lemma isClosedEmbedding_precomp_of_surjective
   simp only [Set.mem_range, Set.mem_iInter, Set.mem_ofPred_eq, Subtype.forall, RingHom.mem_ker]
   constructor
   · rintro ⟨g, rfl⟩ a ha; simp [ha]
-  · exact fun H ↦ ⟨CommRingCat.ofHom (RingHom.liftOfSurjective f.hom hf ⟨x.hom, H⟩),
+  · exact fun H ↦ ⟨⇓(.liftOfSurjective f.hom hf ⟨x.hom, H⟩),
       by ext; simp [RingHom.liftOfRightInverse_comp_apply]⟩
 
 /-- `Hom(A[Xᵢ], R)` is homeomorphic to `Hom(A, R) × Rⁱ`. -/
@@ -110,8 +110,8 @@ noncomputable
 def mvPolynomialHomeomorph (σ : Type v) (R A : CommRingCat.{max u v})
     [TopologicalSpace R] [IsTopologicalRing R] :
     (↧(MvPolynomial σ A) ⟶ R) ≃ₜ ((A ⟶ R) × (σ → R)) where
-  toFun f := ⟨CommRingCat.ofHom MvPolynomial.C ≫ f, fun i ↦ f (.X i)⟩
-  invFun fx := CommRingCat.ofHom (MvPolynomial.eval₂Hom fx.1.hom fx.2)
+  toFun f := ⟨⇓MvPolynomial.C ≫ f, fun i ↦ f (.X i)⟩
+  invFun fx := ⇓(MvPolynomial.eval₂Hom fx.1.hom fx.2)
   left_inv f := by ext <;> simp
   right_inv fx := by ext <;> simp
   continuous_toFun := by fun_prop
@@ -126,8 +126,7 @@ open Limits
 variable (R A) in
 lemma isClosedEmbedding_hom [IsTopologicalRing R] [T1Space R] :
     IsClosedEmbedding (fun f : A ⟶ R ↦ (f.hom : A → R)) := by
-  let f : ↧(MvPolynomial A (⊥_ CommRingCat)) ⟶ A :=
-    CommRingCat.ofHom (MvPolynomial.eval₂Hom (initial.to A).hom id)
+  let f : ↧(MvPolynomial A (⊥_ CommRingCat)) ⟶ A := ⇓(MvPolynomial.eval₂Hom (initial.to A).hom id)
   have : Function.Surjective f := Function.LeftInverse.surjective (g := .X) fun x ↦ by simp [f]
   convert!
     ((mvPolynomialHomeomorph A R ↧_).trans
@@ -155,16 +154,16 @@ lemma isEmbedding_pushout [IsTopologicalRing R] (φ : A ⟶ B) (ψ : A ⟶ C) :
   -- this is isomorphic to `𝔸ᴮ⁺ᶜ(R)` which `(X × Y)(R)` embeds into.
   let PB := CommRingCat.of (MvPolynomial B A)
   let PC := CommRingCat.of (MvPolynomial C A)
-  let fB : PB ⟶ B := CommRingCat.ofHom (MvPolynomial.eval₂Hom φ.hom id)
+  let fB : PB ⟶ B := ⇓(MvPolynomial.eval₂Hom φ.hom id)
   have hfB : Function.Surjective fB.hom := fun x ↦ ⟨.X x, by simp [PB, fB]⟩
-  let fC : PC ⟶ C := CommRingCat.ofHom (MvPolynomial.eval₂Hom ψ.hom id)
+  let fC : PC ⟶ C := ⇓(MvPolynomial.eval₂Hom ψ.hom id)
   have hfC : Function.Surjective fC.hom := fun x ↦ ⟨.X x, by simp [PC, fC]⟩
   have := (isEmbedding_precomp_of_surjective (R := R) fB hfB).prodMap
     (isEmbedding_precomp_of_surjective (R := R) fC hfC)
   rw [← IsEmbedding.of_comp_iff this]
   let PBC := CommRingCat.of (MvPolynomial (B ⊕ C) A)
   let fBC : PBC ⟶ pushout φ ψ :=
-    CommRingCat.ofHom (MvPolynomial.eval₂Hom (φ ≫ pushout.inl φ ψ).hom
+    ⇓(MvPolynomial.eval₂Hom (φ ≫ pushout.inl φ ψ).hom
       (Sum.elim (pushout.inl φ ψ).hom (pushout.inr φ ψ).hom))
   have hfBC : Function.Surjective fBC := by
     rw [← RingHom.range_eq_top, ← top_le_iff,

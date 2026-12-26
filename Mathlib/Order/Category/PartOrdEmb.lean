@@ -71,6 +71,11 @@ abbrev Hom.hom {X Y : PartOrdEmb.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [PartialOrder X] [PartialOrder Y] (f : X ↪o Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := PartOrdEmb) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `PartOrdEmb.ofHom f` as `⇓f`. -/
+@[app_delab PartOrdEmb.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : PartOrdEmb.{u}) (f : Hom X Y) :=
@@ -150,7 +155,7 @@ lemma hom_inv_apply {X Y : PartOrdEmb} (e : X ≅ Y) (s : Y) : e.hom (e.inv s) =
 
 instance hasForgetToPartOrd : HasForget₂ PartOrdEmb PartOrd where
   forget₂.obj X := ↧X
-  forget₂.map f := PartOrd.ofHom f.hom.toOrderHom
+  forget₂.map f := ⇓f.hom.toOrderHom
 
 /-- Constructs an equivalence between partial orders from an order isomorphism between them. -/
 @[simps]

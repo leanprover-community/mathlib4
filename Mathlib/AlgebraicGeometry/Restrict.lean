@@ -536,14 +536,13 @@ set_option backward.isDefEq.respectTransparency.types false in
 def basicOpenIsoSpecAway {R : CommRingCat.{u}} (f : R) :
     Scheme.Opens.toScheme (X := Spec R) (PrimeSpectrum.basicOpen f) ≅
       Spec (.of <| Localization.Away f) :=
-  IsOpenImmersion.isoOfRangeEq (Scheme.Opens.ι _) (Spec.map (CommRingCat.ofHom (algebraMap _ _)))
-    (by
-      simp only [Scheme.Opens.range_ι]
-      exact (PrimeSpectrum.localization_away_comap_range _ _).symm)
+  IsOpenImmersion.isoOfRangeEq (Scheme.Opens.ι _) (Spec.map ⇓(algebraMap _ _)) (by
+    simp only [Scheme.Opens.range_ι]
+    exact (PrimeSpectrum.localization_away_comap_range _ _).symm)
 
 @[reassoc (attr := simp)]
 lemma basicOpenIsoSpecAway_hom_SpecMap {R : CommRingCat.{u}} (f : R) :
-    (basicOpenIsoSpecAway f).hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R _)) =
+    (basicOpenIsoSpecAway f).hom ≫ Spec.map ⇓(algebraMap R _) =
         Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen f) := by
   simp [basicOpenIsoSpecAway]
 
@@ -552,8 +551,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma basicOpenIsoSpecAway_inv_homOfLE {R : CommRingCat.{u}} (f g x : R) (hx : x = f * g) :
     haveI : IsLocalization.Away (f * g) (Localization.Away x) := by rw [hx]; infer_instance
     (basicOpenIsoSpecAway x).inv ≫ (Spec R).homOfLE (by simp [hx, PrimeSpectrum.basicOpen_mul]) =
-      Spec.map (CommRingCat.ofHom (IsLocalization.Away.awayToAwayRight f g)) ≫
-        (basicOpenIsoSpecAway f).inv := by
+      Spec.map ⇓(IsLocalization.Away.awayToAwayRight f g) ≫ (basicOpenIsoSpecAway f).inv := by
   subst hx
   rw [← cancel_mono (Scheme.Opens.ι _)]
   simp only [basicOpenIsoSpecAway, Category.assoc, Scheme.homOfLE_ι,

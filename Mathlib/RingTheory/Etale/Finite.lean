@@ -82,7 +82,12 @@ abbrev FiniteEtale.ofHom {S T : Type v} [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] [Module.Finite R S] [Algebra.Etale R S] [Module.Finite R T]
     [Algebra.Etale R T] (f : S →ₐ[R] T) :
     FiniteEtale.of R S ⟶ FiniteEtale.of R T where
-  hom := CommAlgCat.ofHom f
+  hom := ⇓f
+
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FiniteEtale.ofHom f` as `⇓f`. -/
+@[app_delab FiniteEtale.ofHom]
+meta def FiniteEtale.delabOfHom : Delab := CategoryTheory.delabOfHom
 
 /-- Construct an isomorphism in `FiniteEtale R` from an algebra equivalence. -/
 abbrev FiniteEtale.isoMk {S T : FiniteEtale R} (e : S.obj ≃ₐ[R] T.obj) :
@@ -102,7 +107,7 @@ variable (Ω : Type w) [Field Ω] [Algebra R Ω]
 @[expose, simps]
 def FiniteEtale.baseChange : FiniteEtale.{v} R ⥤ FiniteEtale.{max w v} S where
   obj A := ↧(S ⊗[R] A)
-  map {A B} f := FiniteEtale.ofHom (Algebra.TensorProduct.map (.id _ _) f.hom.hom)
+  map {A B} f := ⇓(Algebra.TensorProduct.map (.id _ _) f.hom.hom)
 
 /-- Base change from `R` to `R` is isomorphic to the identity. -/
 @[expose]
@@ -161,7 +166,7 @@ anti-equivalent to `FintypeCat`. -/
 noncomputable def FiniteEtale.equivOfIsSepClosed (Ω : Type u) [Field Ω] [IsSepClosed Ω] :
     (FiniteEtale.{u} Ω)ᵒᵖ ≌ FintypeCat.{u} := .symm
   { functor.obj X := .op ↧(X → Ω)
-    functor.map {X Y} f := .op (FiniteEtale.ofHom <| AlgHom.pi fun i ↦ Pi.evalAlgHom _ _ (f i))
+    functor.map {X Y} f := .op ⇓(.pi fun i ↦ Pi.evalAlgHom _ _ (f i))
     inverse := FiniteEtale.finiteSpec Ω
     counitIso :=
       NatIso.ofComponents

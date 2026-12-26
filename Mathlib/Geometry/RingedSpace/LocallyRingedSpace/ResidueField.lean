@@ -48,7 +48,7 @@ instance (x : X) : Field (X.residueField x) :=
 
 /-- The residue map from the stalk to the residue field. -/
 def residue (X : LocallyRingedSpace.{u}) (x : X) : X.presheaf.stalk x ⟶ X.residueField x :=
-  CommRingCat.ofHom (IsLocalRing.residue (X.presheaf.stalk x))
+  ⇓(IsLocalRing.residue (X.presheaf.stalk x))
 
 lemma residue_surjective (x : X) : Function.Surjective (X.residue x) :=
   Ideal.Quotient.mk_surjective
@@ -100,7 +100,7 @@ variable {X Y : LocallyRingedSpace.{u}} (f : X ⟶ Y) (x : X)
 /-- If `X ⟶ Y` is a morphism of locally ringed spaces and `x` a point of `X`, we obtain
 a morphism of residue fields in the other direction. -/
 def residueFieldMap (x : X) : Y.residueField (f.base x) ⟶ X.residueField x :=
-  CommRingCat.ofHom (IsLocalRing.ResidueField.map (f.stalkMap x).hom)
+  ⇓(IsLocalRing.ResidueField.map (f.stalkMap x).hom)
 
 @[reassoc]
 lemma residue_comp_residueFieldMap_eq_stalkMap_comp_residue (x : X) :

@@ -82,7 +82,7 @@ namespace HasLimits
 def limitCone : Cone F where
   pt := ↧(Types.Small.limitCone (F ⋙ forget _)).pt
   π :=
-    { app := fun j ↦ SemiRingCat.ofHom <| limitπRingHom.{v, u} F j
+    { app j := ⇓(limitπRingHom.{v, u} F j)
       naturality _ _ f := by
         ext
         simpa using! (Types.Small.limitCone (F ⋙ forget _)).π.naturality_apply f _ }
@@ -211,8 +211,8 @@ instance :
   let c : Cone F :=
     { pt := ↧(Types.Small.limitCone (F ⋙ forget _)).pt
       π :=
-        { app := fun j => CommSemiRingCat.ofHom <| SemiRingCat.limitπRingHom.{v, u} (J := J)
-            (F ⋙ forget₂ CommSemiRingCat.{u} SemiRingCat.{u}) j
+        { app j := ⇓(SemiRingCat.limitπRingHom.{v, u} (J := J)
+            (F ⋙ forget₂ CommSemiRingCat.{u} SemiRingCat.{u}) j)
           naturality := fun _ _ f ↦ hom_ext <| congrArg SemiRingCat.Hom.hom <|
             (SemiRingCat.HasLimits.limitCone.{v, u}
             (F ⋙ forget₂ CommSemiRingCat.{u} SemiRingCat.{u})).π.naturality f } }
@@ -451,10 +451,9 @@ instance : CreatesLimit F (forget₂ CommRingCat.{u} RingCat.{u}) :=
       makesLimit :=
         IsLimit.ofFaithful (forget₂ _ RingCat.{u})
           (RingCat.limitConeIsLimit.{v, u} (F ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
-          (fun s : Cone F => CommRingCat.ofHom <|
-              (RingCat.limitConeIsLimit.{v, u}
-                (F ⋙ forget₂ CommRingCat.{u} RingCat.{u})).lift
-                ((forget₂ _ RingCat.{u}).mapCone s) |>.hom) fun _ => rfl }
+          (fun s : Cone F => ⇓((RingCat.limitConeIsLimit.{v, u}
+                                 (F ⋙ forget₂ CommRingCat.{u} RingCat.{u})).lift
+                                 ((forget₂ _ RingCat.{u}).mapCone s) |>.hom)) fun _ => rfl }
 
 /-- A choice of limit cone for a functor into `CommRingCat`.
 (Generally, you'll just want to use `limit F`.)

@@ -102,6 +102,11 @@ def AffineScheme.ofHom {X Y : Scheme} [IsAffine X] [IsAffine Y] (f : X ⟶ Y) :
     AffineScheme.of X ⟶ AffineScheme.of Y :=
   InducedCategory.homMk f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `AffineScheme.ofHom f` as `⇓f`. -/
+@[app_delab AffineScheme.ofHom]
+meta def AffineScheme.delabOfHom : Delab := CategoryTheory.delabOfHom
+
 @[simp]
 theorem essImage_Spec {X : Scheme} : Scheme.Spec.essImage X ↔ IsAffine X :=
   ⟨fun h => ⟨Functor.essImage.unit_isIso h⟩,
@@ -606,8 +611,7 @@ theorem basicOpen :
     IsAffineOpen (X.basicOpen f) := by
   rw [← hU.fromSpec_image_basicOpen, Scheme.Hom.isAffineOpen_iff_of_isOpenImmersion]
   convert!
-    isAffineOpen_opensRange
-      (Spec.map (CommRingCat.ofHom <| algebraMap Γ(X, U) (Localization.Away f)))
+    isAffineOpen_opensRange (Spec.map ⇓(algebraMap Γ(X, U) (Localization.Away f)))
   exact Opens.ext (PrimeSpectrum.localization_away_comap_range (Localization.Away f) f).symm
 
 lemma Spec_basicOpen {R : CommRingCat} (f : R) :
@@ -693,7 +697,7 @@ lemma appLE_eq_away_map {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} (hU : IsA
     letI := hU.isLocalization_basicOpen r
     letI := hV.isLocalization_basicOpen (f.appLE U V e r)
     f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) =
-        CommRingCat.ofHom (IsLocalization.Away.map _ _ (f.appLE U V e).hom r) := by
+        ⇓(IsLocalization.Away.map _ _ (f.appLE U V e).hom r) := by
   let := hU.isLocalization_basicOpen r
   let := hV.isLocalization_basicOpen (f.appLE U V e r)
   ext : 1
@@ -894,9 +898,8 @@ set_option backward.defeqAttrib.useBackward true in
 def arrowStalkMapIso (f : X ⟶ Y) {x : X} (U : Y.Opens)
       (hU : IsAffineOpen U) (V : X.Opens) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U)
       (hx : x ∈ V) :
-    Arrow.mk (f.stalkMap x) ≅ Arrow.mk (CommRingCat.ofHom <|
-      Localization.localRingHom _ _ (f.appLE U V hVU).hom
-        congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm) := by
+    Arrow.mk (f.stalkMap x) ≅ Arrow.mk ⇓(Localization.localRingHom _ _ (f.appLE U V hVU).hom
+      congr($(IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hx).asIdeal).symm) := by
   let := Y.presheaf.algebra_section_stalk ⟨f x, hVU hx⟩
   have := hU.isLocalization_stalk ⟨f x, hVU hx⟩
   let := X.presheaf.algebra_section_stalk ⟨x, hx⟩
@@ -991,16 +994,15 @@ open _root_.PrimeSpectrum in
 localization of `f` away from `r`. -/
 noncomputable def SpecMapRestrictBasicOpenIso {R S : CommRingCat} (f : R ⟶ S) (r : R) :
     Arrow.mk (Spec.map f ∣_ (PrimeSpectrum.basicOpen r)) ≅
-      Arrow.mk (Spec.map <| CommRingCat.ofHom (Localization.awayMap f.hom r)) := by
+      Arrow.mk (Spec.map ⇓(Localization.awayMap f.hom r)) := by
   refine Arrow.isoMk ?_ ?_ ?_
   · exact (Spec _).isoOfEq (comap_basicOpen _ _) ≪≫ basicOpenIsoSpecAway (f.hom r)
   · exact basicOpenIsoSpecAway r
-  · have hcomp : CommRingCat.ofHom (algebraMap R (Localization.Away r)) ≫
-        CommRingCat.ofHom (Localization.awayMap f.hom r) =
-        f ≫ CommRingCat.ofHom (algebraMap S (Localization.Away (f.hom r))) := by
+  · have hcomp : ⇓(algebraMap R (Localization.Away r)) ≫ ⇓(Localization.awayMap f.hom r) =
+        f ≫ ⇓(algebraMap S (Localization.Away (f.hom r))) := by
       ext x
       simp [Localization.awayMap, IsLocalization.Away.map]
-    rw [← cancel_mono (Spec.map (CommRingCat.ofHom (algebraMap R _)))]
+    rw [← cancel_mono (Spec.map ⇓(algebraMap R _))]
     simp only [Arrow.mk_hom, Category.assoc, ← Spec.map_comp]
     simp [hcomp]
 
@@ -1231,14 +1233,13 @@ this is the lift to `X ⟶ Spec (A ⧸ I)`. -/
 def Scheme.Hom.liftQuotient (f : X.Hom (Spec A)) (I : Ideal A)
     (hI : I ≤ RingHom.ker ((Scheme.ΓSpecIso A).inv ≫ f.appTop).hom) :
     X ⟶ Spec <| .of (A ⧸ I) :=
-  X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom
-    (Ideal.Quotient.lift _ ((Scheme.ΓSpecIso _).inv ≫ f.appTop).hom hI))
+  X.toSpecΓ ≫ Spec.map ⇓(Ideal.Quotient.lift _ ((Scheme.ΓSpecIso _).inv ≫ f.appTop).hom hI)
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[reassoc]
 lemma Scheme.Hom.liftQuotient_comp (f : X.Hom (Spec A)) (I : Ideal A)
     (hI : I ≤ RingHom.ker ((Scheme.ΓSpecIso A).inv ≫ f.appTop).hom) :
-    f.liftQuotient I hI ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk _)) = f := by
+    f.liftQuotient I hI ≫ Spec.map ⇓(Ideal.Quotient.mk _) = f := by
   rw [Scheme.Hom.liftQuotient, Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     Ideal.Quotient.lift_comp_mk]
   simp only [CommRingCat.hom_comp, CommRingCat.ofHom_comp, CommRingCat.ofHom_hom, Spec.map_comp, ←
@@ -1266,7 +1267,7 @@ def specTargetImageFactorization (f : X ⟶ Spec A) : X ⟶ Spec (specTargetImag
 /-- If `f : X ⟶ Spec A` is a morphism of schemes, the induced morphism on spectra of
 `specTargetImageRingHom f` is the inclusion of the scheme-theoretic image of `f` into `Spec A`. -/
 def specTargetImageRingHom (f : X ⟶ Spec A) : A ⟶ specTargetImage f :=
-  CommRingCat.ofHom (Ideal.Quotient.mk (specTargetImageIdeal f))
+  ⇓(Ideal.Quotient.mk (specTargetImageIdeal f))
 
 variable (f : X ⟶ Spec A)
 
@@ -1277,7 +1278,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma specTargetImageFactorization_app_injective :
     Function.Injective (specTargetImageFactorization f).appTop := by
   let φ : A ⟶ Γ(X, ⊤) := (((ΓSpec.adjunction).homEquiv X (op A)).symm f).unop
-  let φ' : specTargetImage f ⟶ Scheme.Γ.obj (op X) := CommRingCat.ofHom (RingHom.kerLift φ.hom)
+  let φ' : specTargetImage f ⟶ Scheme.Γ.obj (op X) := ⇓(.kerLift φ.hom)
   change Function.Injective ((ΓSpec.adjunction.homEquiv X _) φ'.op).appTop
   rw [ΓSpec_adjunction_homEquiv_eq]
   apply (RingHom.kerLift_injective φ.hom).comp
@@ -1303,7 +1304,7 @@ def Spec.stalkIso : (Spec R).presheaf.stalk x ≅ ↧(Localization.AtPrime x.asI
 
 @[reassoc (attr := simp)]
 lemma Spec.algebraMap_stalkIso_inv :
-    CommRingCat.ofHom (algebraMap R _) ≫ (stalkIso R x).inv =
+    ⇓(algebraMap R _) ≫ (stalkIso R x).inv =
       (Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ x trivial := by
   ext s : 2
   exact (IsLocalization.algEquiv _ ((structureSheaf R).presheaf.stalk _) _).symm.commutes s
@@ -1311,7 +1312,7 @@ lemma Spec.algebraMap_stalkIso_inv :
 @[reassoc (attr := simp)]
 lemma Spec.germ_stalkMapIso_hom :
     (Spec R).presheaf.germ ⊤ _ trivial ≫ (stalkIso R x).hom =
-      (Scheme.ΓSpecIso R).hom ≫ CommRingCat.ofHom (algebraMap R _) := by
+      (Scheme.ΓSpecIso R).hom ≫ ⇓(algebraMap R _) := by
   simp [← Iso.inv_comp_eq, ← Spec.algebraMap_stalkIso_inv_assoc]
 
 #adaptation_note
@@ -1321,8 +1322,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 @[elementwise]
 lemma Scheme.localRingHom_comp_stalkIso {R S : CommRingCat.{u}} (f : R ⟶ S) (p : PrimeSpectrum S) :
     (Spec.stalkIso R (p.comap f.hom)).hom ≫
-      (CommRingCat.ofHom <| Localization.localRingHom
-        (PrimeSpectrum.comap f.hom p).asIdeal p.asIdeal f.hom rfl) ≫
+      ⇓(Localization.localRingHom (PrimeSpectrum.comap f.hom p).asIdeal p.asIdeal f.hom rfl) ≫
       (Spec.stalkIso S p).inv = (Spec.map f).stalkMap p :=
   AlgebraicGeometry.localRingHom_comp_stalkIso f p
 
@@ -1330,7 +1330,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Given a morphism of rings `f : R ⟶ S`, the stalk map of `Spec S ⟶ Spec R` at
 a prime of `S` is isomorphic to the localized ring homomorphism. -/
 def Scheme.arrowStalkMapSpecIso {R S : CommRingCat.{u}} (f : R ⟶ S) (p : PrimeSpectrum S) :
-    Arrow.mk ((Spec.map f).stalkMap p) ≅ Arrow.mk (CommRingCat.ofHom <| Localization.localRingHom
+    Arrow.mk ((Spec.map f).stalkMap p) ≅ .mk ⇓(Localization.localRingHom
       (p.comap f.hom).asIdeal p.asIdeal f.hom rfl) := Arrow.isoMk
   (Spec.stalkIso R (p.comap f.hom))
   (Spec.stalkIso S p) <| by

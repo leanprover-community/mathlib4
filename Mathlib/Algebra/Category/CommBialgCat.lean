@@ -86,6 +86,11 @@ abbrev ofHom {X Y : Type v} {_ : CommRing X} {_ : CommRing Y} {_ : Bialgebra R X
     {_ : Bialgebra R Y} (f : X →ₐc[R] Y) : of R X ⟶ of R Y :=
   ConcreteCategory.ofHom (C := CommBialgCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommBialgCat.ofHom f` as `⇓f`. -/
+@[app_delab CommBialgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : CommBialgCat.{v} R) (f : Hom A B) := f.hom
 
@@ -127,14 +132,14 @@ instance : Bialgebra R ((forget (CommBialgCat R)).obj A) := inferInstanceAs <| B
 
 instance hasForgetToCommAlgCat : HasForget₂ (CommBialgCat.{v} R) (CommAlgCat.{v} R) where
   forget₂.obj M := .of R M
-  forget₂.map f := CommAlgCat.ofHom f.hom.toAlgHom
+  forget₂.map f := ⇓f.hom.toAlgHom
 
 @[simp] lemma forget₂_commAlgCat_obj (A : CommBialgCat.{v} R) :
     (forget₂ (CommBialgCat.{v} R) (CommAlgCat.{v} R)).obj A = .of R A := rfl
 
 @[simp] lemma forget₂_commAlgCat_map (f : A ⟶ B) :
     (forget₂ (CommBialgCat.{v} R) (CommAlgCat.{v} R)).map f =
-      CommAlgCat.ofHom f.hom.toAlgHom := rfl
+      ⇓f.hom.toAlgHom := rfl
 
 /-- Forgetting to the underlying type and then building the bundled object returns the original
 bialgebra. -/
@@ -216,11 +221,11 @@ variable (R) in
   unitIso_inv_app counitIso_hom_app counitIso_inv_app]
 def commBialgCatEquivComonCommAlgCat : CommBialgCat R ≌ (Mon (CommAlgCat R)ᵒᵖ)ᵒᵖ where
   functor.obj A := .op <| .mk <| .op <| .of R A
-  functor.map {A B} f := .op <| .mk' <| .op <| CommAlgCat.ofHom f.hom.toAlgHom
+  functor.map {A B} f := .op <| .mk' <| .op ⇓f.hom.toAlgHom
   inverse.obj A := .of R A.unop.X.unop
-  inverse.map {A B} f := CommBialgCat.ofHom <| .ofAlgHom f.unop.hom.unop.hom
+  inverse.map {A B} f := ⇓(.ofAlgHom f.unop.hom.unop.hom
     congr(($(IsMonHom.one_hom (f := f.unop.hom))).unop.hom)
-    congr(($((IsMonHom.mul_hom (f := f.unop.hom)).symm)).unop.hom)
+    congr(($((IsMonHom.mul_hom (f := f.unop.hom)).symm)).unop.hom))
   unitIso.hom := 𝟙 _
   unitIso.inv := 𝟙 _
   counitIso.hom := 𝟙 _

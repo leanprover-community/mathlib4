@@ -83,11 +83,11 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
   let := f.hom.toAlgebra
   obtain ⟨n, hn⟩ := hf
   let P := CommRingCat.of (MvPolynomial (Fin n) R)
-  let iP : R ⟶ P := CommRingCat.ofHom MvPolynomial.C
+  let iP : R ⟶ P := ⇓MvPolynomial.C
   obtain ⟨π, rfl, hπ, s, hs⟩ :
       ∃ π : P ⟶ S, iP ≫ π = f ∧ Function.Surjective π ∧ (RingHom.ker π.hom).FG := by
     obtain ⟨π, h₁, h₂⟩ := hn
-    exact ⟨CommRingCat.ofHom π, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
+    exact ⟨⇓π, by ext1; exact π.comp_algebraMap, h₁, h₂⟩
   obtain ⟨i, g', hg', hg''⟩ : ∃ (i : J) (g' : P ⟶ F.obj i),
       π ≫ g = g' ≫ c.ι.app i ∧ iP ≫ g' = α.app i := by
     choose j x h using fun i ↦ Types.jointly_surjective_of_isColimit hc' ((π ≫ g) (.X i))
@@ -95,8 +95,7 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
       have : ∃ i, ∀ a, Nonempty (j a ⟶ i) := by
         simpa using! IsFiltered.sup_objs_exists (Finset.univ.image j)
       simpa [← exists_true_iff_nonempty, Classical.skolem, -exists_const_iff] using! this
-    refine ⟨i, CommRingCat.ofHom (MvPolynomial.eval₂Hom
-      (α.app i).hom (F.map (hi _) <| x ·)), ?_, ?_⟩
+    refine ⟨i, ⇓(MvPolynomial.eval₂Hom (α.app i).hom (F.map (hi _) <| x ·)), ?_, ?_⟩
     · ext1
       apply MvPolynomial.ringHom_ext
       · simpa using! fun x ↦ congr($(hg i).hom x)
@@ -117,8 +116,7 @@ lemma RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit (hf : f.hom.Finit
     simp [show π r = 0 from hs.le (Ideal.subset_span r.property)]
   choose i' hi' hi'' using this
   obtain ⟨c'⟩ := IsFiltered.cocone_nonempty (WidePushoutShape.wideSpan i i' hi')
-  refine ⟨c'.pt, CommRingCat.ofHom (RingHom.liftOfSurjective π.hom hπ
-    ⟨(g' ≫ F.map (c'.ι.app none)).hom, ?_⟩), ?_, ?_⟩
+  refine ⟨c'.pt, ⇓(.liftOfSurjective π.hom hπ ⟨(g' ≫ F.map (c'.ι.app none)).hom, ?_⟩), ?_, ?_⟩
   · rw [← hs, Ideal.span_le]
     intro r hr
     rw [← c'.w (.init ⟨r, hr⟩)]

@@ -122,7 +122,7 @@ lemma exists_lift_of_finite_of_mono_of_epi {X Y S T : Profinite.{u}} [Finite S]
     f (by fun_prop) ((CompHausLike.mono_iff_injective f).mp inferInstance)
     f' ((epi_iff_surjective f').mp inferInstance)
     g (by fun_prop) g' (by fun_prop) (by simp [← CompHausLike.coe_comp, h_comm])
-  exact ⟨CompHausLike.ofHom _ ⟨k_fun, k_cont⟩, by ext; simp [← h₁], by ext; simp [← h₂]⟩
+  exact ⟨⇓⟨k_fun, k_cont⟩, by ext; simp [← h₁], by ext; simp [← h₂]⟩
 
 /-- Finite sets are injective objects in `Profinite`. -/
 instance injective_of_finite (S : Profinite.{u}) [Nonempty S] [Finite S] :

@@ -40,7 +40,7 @@ def CommGrpObj.ofRepresentableBy (F : Cᵒᵖ ⥤ CommGrpCat.{w})
 @[simps]
 def yonedaCommGrpGrpObj (G : CommGrp C) : (Grp C)ᵒᵖ ⥤ CommGrpCat where
   obj H := .of (unop H ⟶ G.toGrp)
-  map {H I} f := CommGrpCat.ofHom {
+  map {H I} f := ⇓{
     toFun := (f.unop ≫ ·)
     map_one' := by ext; simp [Mon.Hom.hom_one]
     map_mul' g h := by
@@ -54,7 +54,7 @@ set_option backward.isDefEq.respectTransparency false in
 def yonedaCommGrpGrp : CommGrp C ⥤ (Grp C)ᵒᵖ ⥤ CommGrpCat where
   obj := yonedaCommGrpGrpObj
   map {X₁ X₂} ψ := {
-    app Y := CommGrpCat.ofHom {
+    app Y := ⇓{
       toFun := (· ≫ ψ.hom)
       map_one' := by ext; simp
       map_mul' f g := by

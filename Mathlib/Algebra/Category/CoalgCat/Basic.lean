@@ -88,6 +88,11 @@ abbrev ofHom {X Y : Type v} [AddCommGroup X] [Module R X] [AddCommGroup Y] [Modu
     of R X ⟶ of R Y :=
   ConcreteCategory.ofHom f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CoalgCat.ofHom f` as `⇓f`. -/
+@[app_delab CoalgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 lemma Hom.toCoalgHom_injective (V W : CoalgCat.{v} R) :
     Function.Injective (Hom.toCoalgHom' : Hom V W → _) :=
   fun ⟨f⟩ ⟨g⟩ _ => by congr
@@ -108,7 +113,7 @@ lemma hom_ext {M N : CoalgCat.{v} R} (f g : M ⟶ N) (h : f.toCoalgHom = g.toCoa
 instance hasForgetToModule : HasForget₂ (CoalgCat R) (ModuleCat R) where
   forget₂ :=
     { obj := fun M => ↧M
-      map := fun f => ModuleCat.ofHom f.toCoalgHom.toLinearMap }
+      map := fun f => ⇓f.toCoalgHom.toLinearMap }
 
 @[simp]
 theorem forget₂_obj (X : CoalgCat R) :
@@ -117,7 +122,7 @@ theorem forget₂_obj (X : CoalgCat R) :
 
 @[simp]
 theorem forget₂_map (X Y : CoalgCat R) (f : X ⟶ Y) :
-    (forget₂ (CoalgCat R) (ModuleCat R)).map f = ModuleCat.ofHom (f.toCoalgHom : X →ₗ[R] Y) :=
+    (forget₂ (CoalgCat R) (ModuleCat R)).map f = ⇓f.toCoalgHom :=
   rfl
 
 end CoalgCat
@@ -134,8 +139,8 @@ variable [Coalgebra R X] [Coalgebra R Y] [Coalgebra R Z]
 `CoalgEquiv`. -/
 @[simps]
 def toCoalgIso (e : X ≃ₗc[R] Y) : CoalgCat.of R X ≅ CoalgCat.of R Y where
-  hom := CoalgCat.ofHom e.toCoalgHom
-  inv := CoalgCat.ofHom e.symm.toCoalgHom
+  hom := ⇓e.toCoalgHom
+  inv := ⇓e.symm.toCoalgHom
   hom_inv_id := Hom.ext <| DFunLike.ext _ _ e.left_inv
   inv_hom_id := Hom.ext <| DFunLike.ext _ _ e.right_inv
 

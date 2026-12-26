@@ -50,8 +50,7 @@ lemma isColimit_iff_bijective_desc [DecidableEq J] :
   · set c' : Cocone F :=
       { pt := ↧(ULift (AddCircle (1 : ℚ)))
         ι :=
-          { app j := AddCommGrpCat.ofHom (((@AddEquiv.ulift _ _).symm.toAddMonoidHom.comp χ).comp
-                       (Quot.ι F j))
+          { app j := ⇓(((@AddEquiv.ulift _ _).symm.toAddMonoidHom.comp χ).comp (Quot.ι F j))
             naturality {j j'} u := by
               ext
               dsimp

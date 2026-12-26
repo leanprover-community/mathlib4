@@ -71,6 +71,11 @@ abbrev Hom.hom (f : Hom A B) := ConcreteCategory.hom (C := CommHopfAlgCat R) f
 abbrev ofHom {_ : CommRing X} {_ : CommRing Y} {_ : HopfAlgebra R X} {_ : HopfAlgebra R Y}
     (f : X →ₐc[R] Y) : of R X ⟶ of R Y := ConcreteCategory.ofHom (C := CommHopfAlgCat R) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `CommHopfAlgCat.ofHom f` as `⇓f`. -/
+@[app_delab CommHopfAlgCat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (A B : CommHopfAlgCat.{v} R) (f : Hom A B) := f.hom
 
@@ -115,13 +120,13 @@ instance : HopfAlgebra R ((forget (CommHopfAlgCat R)).obj A) := inferInstanceAs 
 
 instance hasForgetToCommBialgCat : HasForget₂ (CommHopfAlgCat.{v} R) (CommBialgCat.{v} R) where
   forget₂.obj A := .of R A
-  forget₂.map f := CommBialgCat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 @[simp] lemma forget₂_commBialgCat_obj (A : CommHopfAlgCat.{v} R) :
     (forget₂ (CommHopfAlgCat.{v} R) (CommBialgCat.{v} R)).obj A = .of R A := rfl
 
 @[simp] lemma forget₂_commBialgCat_map (f : A ⟶ B) :
-    (forget₂ (CommHopfAlgCat.{v} R) (CommBialgCat.{v} R)).map f = CommBialgCat.ofHom f.hom := rfl
+    (forget₂ (CommHopfAlgCat.{v} R) (CommBialgCat.{v} R)).map f = ⇓f.hom := rfl
 
 /-- Forgetting to the underlying type and then building the bundled object returns the original Hopf
 algebra. -/
@@ -207,11 +212,11 @@ variable (R) in
   counitIso_hom_app counitIso_inv_app]
 def commHopfAlgCatEquivCogrpCommAlgCat : CommHopfAlgCat R ≌ (Grp (CommAlgCat R)ᵒᵖ)ᵒᵖ where
   functor.obj A := op <| .mk <| op <| .of R A
-  functor.map {A B} f := op <| .mk <| .mk' <| op <| CommAlgCat.ofHom f.hom
+  functor.map {A B} f := op <| .mk <| .mk' <| op ⇓f.hom
   inverse.obj A := .of R A.unop.X.unop
-  inverse.map {A B} f := CommHopfAlgCat.ofHom <| .ofAlgHom f.unop.hom.hom.unop.hom
+  inverse.map {A B} f := ⇓(.ofAlgHom f.unop.hom.hom.unop.hom
     congr(($(IsMonHom.one_hom (f := f.unop.hom.hom))).unop.hom)
-    congr(($((IsMonHom.mul_hom (f := f.unop.hom.hom)).symm)).unop.hom)
+    congr(($((IsMonHom.mul_hom (f := f.unop.hom.hom)).symm)).unop.hom))
   unitIso.hom := 𝟙 _
   unitIso.inv := 𝟙 _
   counitIso.hom := 𝟙 _

@@ -137,11 +137,10 @@ this is the long exact sequence
 when `n₀ + 1 = n₁` -/
 @[implicit_reducible]
 noncomputable def covariantSequence : ComposableArrows AddCommGrpCat.{w} 5 :=
-  mk₅ (AddCommGrpCat.ofHom ((mk₀ S.f).postcomp X (add_zero n₀)))
-    (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n₀)))
-    (AddCommGrpCat.ofHom (hS.extClass.postcomp X h))
-    (AddCommGrpCat.ofHom ((mk₀ S.f).postcomp X (add_zero n₁)))
-    (AddCommGrpCat.ofHom ((mk₀ S.g).postcomp X (add_zero n₁)))
+  mk₅ ⇓((mk₀ S.f).postcomp X (add_zero n₀)) ⇓((mk₀ S.g).postcomp X (add_zero n₀))
+    ⇓(hS.extClass.postcomp X h)
+    ⇓((mk₀ S.f).postcomp X (add_zero n₁))
+    ⇓((mk₀ S.g).postcomp X (add_zero n₁))
 
 lemma covariantSequence_exact :
     (covariantSequence X hS n₀ n₁ h).Exact :=
@@ -276,11 +275,10 @@ this is the long exact sequence
 when `1 + n₀ = n₁`. -/
 @[implicit_reducible]
 noncomputable def contravariantSequence : ComposableArrows AddCommGrpCat.{w} 5 :=
-  mk₅ (AddCommGrpCat.ofHom ((mk₀ S.g).precomp Y (zero_add n₀)))
-    (AddCommGrpCat.ofHom ((mk₀ S.f).precomp Y (zero_add n₀)))
-    (AddCommGrpCat.ofHom (hS.extClass.precomp Y h))
-    (AddCommGrpCat.ofHom ((mk₀ S.g).precomp Y (zero_add n₁)))
-    (AddCommGrpCat.ofHom ((mk₀ S.f).precomp Y (zero_add n₁)))
+  mk₅ ⇓((mk₀ S.g).precomp Y (zero_add n₀)) ⇓((mk₀ S.f).precomp Y (zero_add n₀))
+    ⇓(hS.extClass.precomp Y h)
+    ⇓((mk₀ S.g).precomp Y (zero_add n₁))
+    ⇓((mk₀ S.f).precomp Y (zero_add n₁))
 
 lemma contravariantSequence_exact :
     (contravariantSequence hS Y n₀ n₁ h).Exact :=

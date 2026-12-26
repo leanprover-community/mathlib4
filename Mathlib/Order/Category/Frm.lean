@@ -72,6 +72,11 @@ abbrev Hom.hom {X Y : Frm.{u}} (f : Hom X Y) :=
 abbrev ofHom {X Y : Type u} [Frame X] [Frame Y] (f : FrameHom X Y) : of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := Frm) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `Frm.ofHom f` as `⇓f`. -/
+@[app_delab Frm.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : Frm.{u}) (f : Hom X Y) :=
@@ -146,7 +151,7 @@ instance : Inhabited Frm :=
 
 instance hasForgetToLat : HasForget₂ Frm Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
+  forget₂.map f := ⇓f.hom.toLatticeHom
 
 /-- Constructs an isomorphism of frames from an order isomorphism between them. -/
 @[simps]

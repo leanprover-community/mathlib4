@@ -49,7 +49,7 @@ private def AlgCat.coconeOfIsFiltered (hc : IsColimit c) (j : J) : Cocone F wher
     ↧c.pt
   ι.app k := by
     letI : Algebra R c.pt := algebraOfIsFiltered hc j
-    refine AlgCat.ofHom { __ := (c.ι.app k).hom, commutes' r := ?_ }
+    refine ⇓{ __ := (c.ι.app k).hom, commutes' r := ?_ }
     simp [RingHom.algebraMap_toAlgebra', ← c.w (IsFiltered.leftToMax j k),
       ← c.w (IsFiltered.rightToMax j k)]
   ι.naturality k k' f := by
@@ -61,7 +61,7 @@ private def AlgCat.isColimitCoconeOfIsFiltered (hc : IsColimit c) (j : J) :
     IsColimit (AlgCat.coconeOfIsFiltered hc j) where
   desc s := by
     letI : Algebra R c.pt := algebraOfIsFiltered hc j
-    refine AlgCat.ofHom { __ := (hc.desc <| Functor.mapCocone _ s).hom, commutes' r := ?_ }
+    refine ⇓{ __ := (hc.desc <| Functor.mapCocone _ s).hom, commutes' r := ?_ }
     simp [RingHom.algebraMap_toAlgebra', ← ConcreteCategory.comp_apply]
   fac s k := by
     ext

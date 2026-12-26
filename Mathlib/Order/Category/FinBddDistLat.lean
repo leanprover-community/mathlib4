@@ -80,6 +80,11 @@ abbrev ofHom {X Y : Type u} [DistribLattice X] [BoundedOrder X] [Fintype X] [Dis
     of X ⟶ of Y :=
   ConcreteCategory.ofHom (C := FinBddDistLat) f
 
+open Lean.PrettyPrinter.Delaborator in
+/-- This prints `FinBddDistLat.ofHom f` as `⇓f`. -/
+@[app_delab FinBddDistLat.ofHom]
+meta def delabOfHom : Delab := CategoryTheory.delabOfHom
+
 variable {R} in
 /-- Use the `ConcreteCategory.hom` projection for `@[simps]` lemmas. -/
 def Hom.Simps.hom (X Y : FinBddDistLat.{u}) (f : Hom X Y) :=
@@ -156,7 +161,7 @@ instance : Inhabited FinBddDistLat :=
 
 instance hasForgetToBddDistLat : HasForget₂ FinBddDistLat BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom
+  forget₂.map f := ⇓f.hom
 
 instance hasForgetToFinPartOrd : HasForget₂ FinBddDistLat FinPartOrd where
   forget₂.obj X := ↧X

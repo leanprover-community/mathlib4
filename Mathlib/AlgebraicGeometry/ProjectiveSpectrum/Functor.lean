@@ -101,8 +101,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 @[simps! (isSimp := false)] noncomputable def sheafedSpaceMap :
     Proj.toSheafedSpace ℬ ⟶ Proj.toSheafedSpace 𝒜 where
   hom :=
-    { base := TopCat.ofHom <| comap f hf
-      c := { app U := CommRingCat.ofHom <| comapStructureSheaf f hf _ _ Set.Subset.rfl } }
+    { base := ⇓(comap f hf)
+      c := { app U := ⇓(comapStructureSheaf f hf _ _ Set.Subset.rfl) } }
 
 lemma germ_map_sectionInBasicOpen {p : ProjectiveSpectrum ℬ}
     (c : NumDenSameDeg 𝒜 (p.comap f hf).asHomogeneousIdeal.toIdeal.primeCompl) :
@@ -122,9 +122,8 @@ lemma germ_map_sectionInBasicOpen {p : ProjectiveSpectrum ℬ}
 
 set_option backward.isDefEq.respectTransparency.types false in
 @[elementwise] theorem localRingHom_comp_stalkIso (p : ProjectiveSpectrum ℬ) :
-    (stalkIso 𝒜 (ProjectiveSpectrum.comap f hf p)).hom ≫
-      CommRingCat.ofHom (localRingHom f _ _ rfl) ≫
-        (stalkIso ℬ p).inv =
+    (stalkIso 𝒜 (ProjectiveSpectrum.comap f hf p)).hom ≫ ⇓(localRingHom f _ _ rfl) ≫
+      (stalkIso ℬ p).inv =
       (sheafedSpaceMap f hf).hom.stalkMap p := by
   rw [← Iso.eq_inv_comp, Iso.comp_inv_eq]
   ext : 1
@@ -165,7 +164,7 @@ theorem ι_comp_map (s : A) : (basicOpen ℬ (f s)).ι ≫ map f hf =
 @[reassoc] lemma awayToSection_comp_appLE {i : ℕ} {s : A} (hs : s ∈ 𝒜 i) :
     awayToSection 𝒜 s ≫
       Scheme.Hom.appLE (map f hf) (basicOpen 𝒜 s) (basicOpen ℬ (f s)) (by rfl) =
-    CommRingCat.ofHom (Away.map f s : Away 𝒜 s →+* Away ℬ (f s)) ≫
+    ⇓(Away.map f s : Away 𝒜 s →+* Away ℬ (f s)) ≫
       awayToSection ℬ (f s) := by
   ext x
   obtain ⟨n, x, hx, rfl⟩ := x.mk_surjective _ hs
@@ -188,7 +187,7 @@ Spec B[f(s)⁻¹]₀ ⟶ Spec A[s⁻¹]₀
 -/
 @[reassoc] theorem awayι_comp_map {i : ℕ} (hi : 0 < i) (s : A) (hs : s ∈ 𝒜 i) :
     awayι ℬ (f s) (f.map_mem hs) hi ≫ map f hf =
-    Spec.map (CommRingCat.ofHom (Away.map f s)) ≫ awayι 𝒜 s hs hi := by
+    Spec.map ⇓(Away.map f s) ≫ awayι 𝒜 s hs hi := by
   rw [awayι, awayι, Category.assoc,
     ← Scheme.Hom.resLE_comp_ι _ (map_preimage_basicOpen f hf s).ge, ← Category.assoc,
     ← Category.assoc, cancel_mono, Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv]

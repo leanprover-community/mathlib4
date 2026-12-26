@@ -240,10 +240,10 @@ lemma isCardinalPresentable_of_hasCardinalLT_of_le (J : CardinalDirectedPoset κ
         rw [← hg, ← ConcreteCategory.comp_apply, c.w]
         rfl
       refine ⟨m,
-        ObjectProperty.homMk (PartOrdEmb.ofHom
-          { toFun := φ
-            inj' x y h := Hom.injective f (by simpa [hφ])
-            map_rel_iff' {x y} := ?_ }), ?_⟩
+        ObjectProperty.homMk
+          ⇓{ toFun := φ
+             inj' x y h := Hom.injective f (by simpa [hφ])
+             map_rel_iff' {x y} := ?_ }, ?_⟩
       · simp [← Hom.le_iff_le f, hφ]
       · dsimp
         ext x
@@ -345,7 +345,7 @@ protected lemma isCardinalPresentable_iff (h : κ ≤ κ') :
   refine ⟨fun _ ↦ ?_, fun hJ ↦ isCardinalPresentable_of_hasCardinalLT_of_le _ hJ h⟩
   obtain ⟨X, f, hf⟩ :=
     IsCardinalPresentable.exists_hom_of_isColimit κ' (isColimitCoconeWithTop J κ')
-      (ObjectProperty.homMk (PartOrdEmb.ofHom WithTop.coeOrderHom))
+      (ObjectProperty.homMk ⇓WithTop.coeOrderHom)
   replace hf : OrderEmbedding.subtype (· ∈ X.val) ∘ f = WithTop.coeOrderHom := by
     ext x
     congrm $hf x

@@ -109,7 +109,7 @@ variable (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
 in sheaf cohomology. -/
 noncomputable def δ :
     F.H' n₀ S.X₁ ⟶ F.H' n₁ S.X₄ :=
-  AddCommGrpCat.ofHom (S.shortComplex_shortExact.extClass.precomp _ (by omega))
+  ⇓(S.shortComplex_shortExact.extClass.precomp _ (by omega))
 
 open ComposableArrows
 

@@ -67,9 +67,9 @@ instance : (forget CommRingCat.{u}).IsRightAdjoint :=
 def coyoneda : Type vᵒᵖ ⥤ CommRingCat.{u} ⥤ CommRingCat.{max u v} where
   obj n :=
   { obj R := ↧(unop n → R)
-    map {R S} φ := CommRingCat.ofHom (RingHom.pi (φ.hom.comp <| Pi.evalRingHom _ ·)) }
+    map {R S} φ := ⇓(.pi (φ.hom.comp <| Pi.evalRingHom _ ·)) }
   map {m n} f :=
-  { app R := CommRingCat.ofHom (RingHom.pi (Pi.evalRingHom _ <| f.unop ·)) }
+  { app R := ⇓(.pi (Pi.evalRingHom _ <| f.unop ·)) }
 
 /-- The adjunction `Hom_{CRing}(Fun(n, R), S) ≃ Fun(n, Hom_{CRing}(R, S))`. -/
 def coyonedaAdj (R : CommRingCat.{u}) :
@@ -89,8 +89,8 @@ def coyonedaUnique {n : Type v} [Unique n] : coyoneda.obj (op n) ≅ 𝟭 CommRi
 /-- The monoid algebra functor `CommGrpCat ⥤ R-Alg` given by `G ↦ R[G]`. -/
 @[simps]
 def monoidAlgebra (R : CommRingCat.{max u v}) : CommMonCat.{v} ⥤ Under R where
-  obj G := Under.mk (CommRingCat.ofHom MonoidAlgebra.singleOneRingHom)
-  map f := Under.homMk (CommRingCat.ofHom <| MonoidAlgebra.mapDomainRingHom R f.hom)
+  obj G := Under.mk ⇓MonoidAlgebra.singleOneRingHom
+  map f := Under.homMk ⇓(MonoidAlgebra.mapDomainRingHom R f.hom)
   map_comp f g := by ext : 2; apply MonoidAlgebra.ringHom_ext <;> intro <;> simp
 
 set_option backward.defeqAttrib.useBackward true in
@@ -98,10 +98,10 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The adjunction `G ↦ R[G]` and `S ↦ Sˣ` between `CommGrpCat` and `R-Alg`. -/
 def monoidAlgebraAdj (R : CommRingCat.{u}) :
     monoidAlgebra R ⊣ Under.forget R ⋙ forget₂ _ _ where
-  unit := { app G := CommMonCat.ofHom (MonoidAlgebra.of R G) }
+  unit := { app G := ⇓(MonoidAlgebra.of R G) }
   counit :=
-  { app S := Under.homMk (CommRingCat.ofHom (MonoidAlgebra.liftNCRingHom S.hom.hom
-      (.id _) fun _ _ ↦ .all _ _)) (by ext; simp [MonoidAlgebra.liftNCRingHom]),
+  { app S := Under.homMk ⇓(MonoidAlgebra.liftNCRingHom S.hom.hom
+      (.id _) fun _ _ ↦ .all _ _) (by ext; simp [MonoidAlgebra.liftNCRingHom]),
     naturality S T f := by
       ext : 2
       apply MonoidAlgebra.ringHom_ext <;>

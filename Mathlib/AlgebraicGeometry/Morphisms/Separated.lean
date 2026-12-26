@@ -105,8 +105,7 @@ instance (f : X ⟶ Y) (U : X.Opens) (V : Y.Opens) (e) [IsSeparated f] :
 instance (R S : CommRingCat.{u}) (f : R ⟶ S) : IsSeparated (Spec.map f) := by
   constructor
   let := f.hom.toAlgebra
-  change IsClosedImmersion
-    (Limits.pullback.diagonal (Spec.map (CommRingCat.ofHom (algebraMap R S))))
+  change IsClosedImmersion (Limits.pullback.diagonal (Spec.map ⇓(algebraMap R S)))
   rw [diagonal_SpecMap, ← isClosedImmersion_apply,
     MorphismProperty.cancel_right_of_respectsIso isClosedImmersion]
   exact .spec_of_surjective _ fun x ↦ ⟨.tmul R 1 x,
