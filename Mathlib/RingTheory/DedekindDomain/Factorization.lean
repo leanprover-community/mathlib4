@@ -835,9 +835,9 @@ theorem ClassGroup.exists_mk0_eq_and_isCoprime (C : ClassGroup R) {J : Ideal R} 
     exact mk0_eq_mk0_inv_iff.mpr ⟨a, ha₀, by rw [mul_comm, ← hI]⟩
 
 /-- An induction principle for the class group. Let `Q` be a property of ideals that passes to
-divisors, and such that every class contains an ideal satisfying `Q`. Let `P` be a property of
-classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`
-satisfying `Q`, then `P` holds for every class. -/
+divisors, and such that every class contains an ideal satisfying `Q`. Let `motive` be a property
+of classes. If `motive` holds for `1`, and `motive C` implies `motive (mk0 𝔭 * C)` for every
+prime ideal `𝔭` satisfying `Q`, then `motive` holds for every class. -/
 theorem ClassGroup.induction_on_prime_of_forall_exists (Q : Ideal R → Prop)
     (hQ : ∀ ⦃I I'⦄, I ≠ ⊥ → I' ∣ I → Q I → Q I')
     (hC : ∀ C : ClassGroup R, ∃ I : (Ideal R)⁰, mk0 I = C ∧ Q I) {motive : ClassGroup R → Prop}
@@ -856,8 +856,9 @@ theorem ClassGroup.induction_on_prime_of_forall_exists (Q : Ideal R → Prop)
     exact mk0_mul _ _ (Ideal.isPrime_of_prime h𝔭) (hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
       (ih _ <| hQ (nonZeroDivisors.ne_zero hI) (by simp) hI')
 
-/-- An induction principle for the class group. Let `P` be a property of classes. If `P` holds for
-`1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭`, then `P` holds for every class. -/
+/-- An induction principle for the class group. Let `motive` be a property of classes. If `motive`
+holds for `1`, and `motive C` implies `motive (mk0 𝔭 * C)` for every prime ideal `𝔭`, then `motive`
+holds for every class. -/
 @[elab_as_elim]
 theorem ClassGroup.induction_on_prime {motive : ClassGroup R → Prop} (one : motive 1)
     (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime → motive C → motive (mk0 𝔭 * C))
@@ -866,9 +867,9 @@ theorem ClassGroup.induction_on_prime {motive : ClassGroup R → Prop} (one : mo
   ClassGroup.induction_on_prime_of_forall_exists (fun _ ↦ True) (by simp)
     (fun C ↦ by simpa using mk0_surjective C) one (by simpa only [true_imp_iff]) C
 
-/-- An induction principle for the class group. Let `J` be a nonzero ideal and let `P` be a property
-of classes. If `P` holds for `1`, and `P C` implies `P (mk0 𝔭 * C)` for every prime ideal `𝔭` not
-dividing `J`, then `P` holds for every class. -/
+/-- An induction principle for the class group. Let `J` be a nonzero ideal and let `motive` be a
+property of classes. If `motive` holds for `1`, and `motive C` implies `motive (mk0 𝔭 * C)` for
+every prime ideal `𝔭` not dividing `J`, then `motive` holds for every class. -/
 @[elab_as_elim]
 theorem ClassGroup.induction_on_not_dvd {J : Ideal R} (hJ : J ≠ ⊥) {motive : ClassGroup R → Prop}
     (one : motive 1) (mk0_mul : ∀ (𝔭 : (Ideal R)⁰) C, (𝔭 : Ideal R).IsPrime →
