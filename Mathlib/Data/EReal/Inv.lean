@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Cast.Order.Field
 
 import Mathlib.Basic.ENNReal.Inv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute value, sign, inversion and division on extended real numbers
 

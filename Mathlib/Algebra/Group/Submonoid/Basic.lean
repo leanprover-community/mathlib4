@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 public import Mathlib.Algebra.Group.Subsemigroup.Basic
 public import Mathlib.Algebra.Group.Units.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submonoids: `CompleteLattice` structure
 
@@ -156,14 +153,15 @@ theorem closure_eq_of_le (h₁ : s ⊆ S) (h₂ : S ≤ closure s) : closure s =
 
 variable (S)
 
-/-- An induction principle for closure membership. If `p` holds for `1` and all elements of `s`, and
-is preserved under multiplication, then `p` holds for all elements of the closure of `s`. -/
+/-- An induction principle for closure membership.
+If `motive` holds for `1` and all elements of `s`, and is preserved under multiplication,
+then `motive` holds for all elements of the closure of `s`. -/
 @[to_additive (attr := elab_as_elim)
-  /-- An induction principle for additive closure membership. If `p` holds for `0` and all
-  elements of `s`, and is preserved under addition, then `p` holds for all elements of the
+  /-- An induction principle for additive closure membership. If `motive` holds for `0` and all
+  elements of `s`, and is preserved under addition, then `motive` holds for all elements of the
   additive closure of `s`. -/]
 theorem closure_induction {s : Set M} {motive : (x : M) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), motive x (subset_closure h)) (one : motive 1 (one_mem _))
+    (mem : ∀ x h, motive x (subset_closure h)) (one : motive 1 (one_mem _))
     (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy)) {x}
     (hx : x ∈ closure s) : motive x hx :=
   let S : Submonoid M :=
@@ -176,7 +174,7 @@ theorem closure_induction {s : Set M} {motive : (x : M) → x ∈ closure s → 
 @[to_additive (attr := elab_as_elim)
   /-- An induction principle for additive closure membership for predicates with two arguments. -/]
 theorem closure_induction₂ {motive : (x y : M) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), motive x y (subset_closure hx) (subset_closure hy))
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
     (one_left : ∀ x hx, motive 1 x (one_mem _) hx) (one_right : ∀ x hx, motive x 1 hx (one_mem _))
     (mul_left : ∀ x y z hx hy hz,
       motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
@@ -192,12 +190,13 @@ theorem closure_induction₂ {motive : (x y : M) → x ∈ closure s → y ∈ c
   | mul _ _ _ _ h₁ h₂ => exact mul_right _ _ _ _ _ hx h₁ h₂
 
 /-- If `s` is a dense set in a monoid `M`, `Submonoid.closure s = ⊤`, then in order to prove that
-some predicate `p` holds for all `x : M` it suffices to verify `p x` for `x ∈ s`, verify `p 1`,
-and verify that `p x` and `p y` imply `p (x * y)`. -/
+some predicate `motive` holds for all `x : M` it suffices to verify `motive x` for `x ∈ s`,
+verify `motive 1`, and verify that `motive x` and `motive y` imply `motive (x * y)`. -/
 @[to_additive (attr := elab_as_elim)
   /-- If `s` is a dense set in an additive monoid `M`, `AddSubmonoid.closure s = ⊤`, then in
-  order to prove that some predicate `p` holds for all `x : M` it suffices to verify `p x` for
-  `x ∈ s`, verify `p 0`, and verify that `p x` and `p y` imply `p (x + y)`. -/]
+  order to prove that some predicate `motive` holds for all `x : M`
+  it suffices to verify `motive x` for `x ∈ s`, verify `p 0`,
+  and verify that `motive x` and `motive y` imply `motive (x + y)`. -/]
 theorem dense_induction {motive : M → Prop} (s : Set M) (closure : closure s = ⊤)
     (mem : ∀ x ∈ s, motive x) (one : motive 1) (mul : ∀ x y, motive x → motive y → motive (x * y))
     (x : M) : motive x := by
@@ -211,8 +210,8 @@ induction variable, namely `x : M`, does not reference `x`. Making `s` explicit 
 to apply the induction principle while deferring the proof of `closure s = ⊤` without creating
 metavariables, as in the following example. -/
 
-example {p : M → Prop} (s : Set M) (closure : closure s = ⊤) (mem : ∀ x ∈ s, p x)
-    (one : p 1) (mul : ∀ x y, p x → p y → p (x * y)) (x : M) : p x := by
+example {motive : M → Prop} (s : Set M) (closure : closure s = ⊤) (mem : ∀ x ∈ s, motive x)
+    (one : motive 1) (mul : ∀ x y, motive x → motive y → motive (x * y)) (x : M) : motive x := by
   induction x using dense_induction s with
   | closure => exact closure
   | mem x hx => exact mem x hx

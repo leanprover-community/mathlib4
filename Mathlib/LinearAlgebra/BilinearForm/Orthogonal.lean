@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bilinear form
 

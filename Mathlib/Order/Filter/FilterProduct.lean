@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Order.Filter.Ring
 public import Mathlib.Order.Filter.Ultrafilter.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ultraproducts
 
@@ -46,7 +43,7 @@ instance instGroupWithZero [GroupWithZero β] : GroupWithZero β* where
   __ := instMonoidWithZero
   mul_inv_cancel f := inductionOn f fun f hf ↦ coe_eq.2 <| (φ.em fun y ↦ f y = 0).elim
     (fun H ↦ (hf <| coe_eq.2 H).elim) fun H ↦ H.mono fun _ ↦ mul_inv_cancel₀
-  inv_zero := coe_eq.2 <| by simp only [Function.comp_def, inv_zero, EventuallyEq.rfl]
+  inv_zero := coe_eq.2 <| by simp [Function.comp_def]
 
 instance instDivisionSemiring [DivisionSemiring β] : DivisionSemiring β* where
   toSemiring := instSemiring

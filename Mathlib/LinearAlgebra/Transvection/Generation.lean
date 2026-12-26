@@ -13,8 +13,7 @@ import Mathlib.LinearAlgebra.Center
 /-!
 # Dilatransvections generate the special linear group
 
-We prove the theorem of [dieudonne-1955][J. Dieudonné, “Sur les générateurs
-des groupes classiques”].
+We prove the theorem of {cite "dieudonne-1955"}[Dieudonné 1955].
 
 Let `K` be a division ring and `V` be a `K`-module.
 
@@ -47,6 +46,10 @@ Let `K` be a division ring and `V` be a `K`-module.
 * In the statements above, the dilatransvection is at the right of the product;
   show that it can be inserted anywhere.
   (The point is that transvections normalize dilatransvections.)
+
+## References
+
+* {cite "dieudonne-1955"}[J. Dieudonné, _Sur les générateurs des groupes classiques_]
 -/
 
 public section
@@ -126,7 +129,7 @@ theorem fixedSubmodule_transvection_mul {f : Dual K V} {v : V}
     simp only [mem_fixedSubmodule_iff, LinearEquiv.coe_toLinearMap, mul_apply_eq_comp]
     suffices transvection hfv x = x by
       simp only [mem_fixedSubmodule_iff, LinearEquiv.coe_toLinearMap] at hx
-      simp only [hx, this]
+      simp [hx, this]
     rw [← LinearEquiv.coe_toLinearMap, ← mem_fixedSubmodule_iff]
     exact ht hx
   · -- u ∈ e.fixedSubmodule
@@ -330,7 +333,7 @@ private theorem exists_dual_of_fixedReduce_ne_smul
       ← mul_smul, mul_inv_cancel₀ hfu]
   rw [← hspan, ← le_ker_iff_map] at hf
   refine ⟨f, v, ?_, hf,
-    by simp only [_root_.map_smul, smul_eq_mul, v_def, inv_mul_cancel₀ hfu]⟩
+    by simp [v_def, inv_mul_cancel₀ hfu]⟩
   rw [← LinearIndependent.pair_smul_smul_iff (Ne.isUnit hfu).inv (Ne.isUnit hfu).inv] at hu
   simpa only [← LinearMap.map_smul, ← LinearEquiv.map_smul, ← v_def] using hu
 

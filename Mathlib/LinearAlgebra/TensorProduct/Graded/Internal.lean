@@ -12,12 +12,12 @@ public import Mathlib.Tactic.SuppressCompilation
 /-!
 # Graded tensor products over graded algebras
 
-The graded tensor product $A \hat\otimes_R B$ is imbued with a multiplication defined on homogeneous
-tensors by:
+The graded tensor product $`A \hat\otimes_R B` is imbued with a multiplication defined on
+homogeneous tensors by:
 
-$$(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')$$
+$$`(a \otimes b) \cdot (a' \otimes b') = (-1)^{\deg a' \deg b} (a \cdot a') \otimes (b \cdot b')`
 
-where $A$ and $B$ are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
+where `A` and `B` are algebras graded by `ℕ`, `ℤ`, or `ι` (or more generally, any index
 that satisfies `Module ι (Additive ℤˣ)`).
 
 ## Main results
@@ -34,13 +34,13 @@ that satisfies `Module ι (Additive ℤˣ)`).
 
 ## References
 
-* https://math.stackexchange.com/q/202718/1896
-* [_Algebra I_, Bourbaki : Chapter III, §4.7, example (2)][bourbaki1989]
+* {url}`https://math.stackexchange.com/q/202718/1896`
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
 
 ## Implementation notes
 
 We cannot put the multiplication on `A ⊗[R] B` directly as it would conflict with the existing
-multiplication defined without the $(-1)^{\deg a' \deg b}$ term. Furthermore, the ring `A` may not
+multiplication defined without the $`(-1)^{\deg a' \deg b}` term. Furthermore, the ring `A` may not
 have a unique graduation, and so we need the chosen graduation `𝒜` to appear explicitly in the
 type.
 
@@ -308,7 +308,7 @@ def lift (f : A →ₐ[R] C) (g : B →ₐ[R] C)
       ∘ₗ ((of R 𝒜 ℬ).symm : 𝒜 ᵍ⊗[R] ℬ →ₗ[R] A ⊗[R] B))
     (by
       dsimp [Algebra.TensorProduct.one_def]
-      simp only [map_one, mul_one])
+      simp)
     (by
       rw [LinearMap.map_mul_iff]
       ext a₁ : 3
@@ -344,7 +344,7 @@ def liftEquiv :
     dsimp
     rw [← map_mul, ← map_mul F, tmul_coe_mul_coe_tmul, one_mul, mul_one, AlgHom.map_smul_of_tower,
       tmul_one_mul_one_tmul, smul_smul, Int.units_mul_self, one_smul]⟩
-  left_inv fg := by ext <;> (dsimp; simp only [map_one, mul_one, one_mul])
+  left_inv fg := by ext <;> (dsimp; simp)
   right_inv F := by
     apply AlgHom.toLinearMap_injective
     ext
@@ -359,8 +359,8 @@ lemma algHom_ext ⦃f g : (𝒜 ᵍ⊗[R] ℬ) →ₐ[R] C⦄
     (hb : f.comp (includeRight 𝒜 ℬ) = g.comp (includeRight 𝒜 ℬ)) : f = g :=
   (liftEquiv 𝒜 ℬ).symm.injective <| Subtype.ext <| Prod.ext ha hb
 
-/-- The non-trivial symmetric braiding, sending $a \otimes b$ to
-$(-1)^{\deg a' \deg b} (b \otimes a)$. -/
+/-- The non-trivial symmetric braiding, sending $`a \otimes b` to
+$`(-1)^{\deg a' \deg b} (b \otimes a)`. -/
 def comm : (𝒜 ᵍ⊗[R] ℬ) ≃ₐ[R] (ℬ ᵍ⊗[R] 𝒜) :=
   AlgEquiv.ofLinearEquiv
     (auxEquiv R 𝒜 ℬ ≪≫ₗ gradedComm R _ _ ≪≫ₗ (auxEquiv R ℬ 𝒜).symm)

@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Lie.Rank
 # Existence of Cartan subalgebras
 
 In this file we prove existence of Cartan subalgebras in finite-dimensional Lie algebras,
-following [barnes1967].
+following {cite "barnes1967"}[Barnes 1967].
 
 ## Main results
 
@@ -24,7 +24,7 @@ following [barnes1967].
 
 ## References
 
-* [barnes1967]: "On Cartan subalgebras of Lie algebras" by D.W. Barnes.
+* {cite "barnes1967"}[D. W. Barnes, _On Cartan subalgebras of Lie algebras_]
 -/
 
 @[expose] public section
@@ -59,7 +59,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-We follow the proof strategy of Lemma 2 in [barnes1967].
+We follow the proof strategy of Lemma 2 in {cite "barnes1967"}[Barnes 1967].
 -/
 
 variable (R M)
@@ -81,8 +81,8 @@ This polynomial is captured in `lieCharpoly R M x y`. -/
 private noncomputable
 def lieCharpoly : Polynomial R[X] :=
   letI bL := chooseBasis R L
-  (polyCharpoly (LieHom.toLinearMap φ) bL).map <| RingHomClass.toRingHom <|
-    MvPolynomial.aeval fun i ↦ C (bL.repr y i) * X + C (bL.repr x i)
+  (polyCharpoly (LieHom.toLinearMap φ) bL).map
+    (MvPolynomial.aeval fun i ↦ C (bL.repr y i) * X + C (bL.repr x i)).toRingHom
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
@@ -103,9 +103,10 @@ lemma lieCharpoly_map_eval (r : R) :
   set b := chooseBasis R L
   have aux : (fun i ↦ (b.repr y) i * r + (b.repr x) i) = b.repr (r • y + x) := by
     ext i; simp [mul_comm r]
-  simp_rw [← coe_aeval_eq_evalRingHom, ← AlgHom.comp_toRingHom, MvPolynomial.comp_aeval,
+  simp_rw [← toRingHom_aeval_eq_evalRingHom, ← AlgHom.toRingHom_comp, MvPolynomial.comp_aeval,
     map_add, map_mul, aeval_C, Algebra.algebraMap_self, RingHom.id_apply, aeval_X, aux,
-    MvPolynomial.coe_aeval_eq_eval, polyCharpoly_map_eq_charpoly, LieHom.coe_toLinearMap, map_add]
+    MvPolynomial.toRingHom_aeval_eq_eval, polyCharpoly_map_eq_charpoly, LieHom.coe_toLinearMap,
+    map_add]
 
 set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
@@ -132,7 +133,7 @@ Given a Lie subalgebra `U` of `L`, and an element `x ∈ U` such that `U ≤ eng
 Suppose that `engel K x` is minimal amongst the Engel subalgebras `engel K y` for `y ∈ U`.
 Then `engel K x ≤ engel K y` for all `y ∈ U`.
 
-Lemma 2 in [barnes1967]. -/
+Lemma 2 in {cite "barnes1967"}[Barnes 1967]. -/
 lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
     (E : {engel K x | x ∈ U}) (hUle : U ≤ E) (hmin : IsMin E) :
     IsBot E := by
@@ -218,7 +219,7 @@ lemma engel_isBot_of_isMin (hLK : finrank K L ≤ #K) (U : LieSubalgebra K L)
       refine ⟨⟨x, self_mem_engel K x⟩, ?_, ?_⟩
       · exact Subtype.coe_ne_coe.mp hx₀
       · dsimp only [z] at hz₀
-        simp only [hz₀, map_zero, LinearMap.zero_apply]
+        simp [hz₀]
     -- If `z ≠ 0`, then `⁅α • u + x, z⁆` vanishes per axiom of Lie algebras
     refine ⟨⟨z, hUle z.property⟩, ?_, ?_⟩
     · simpa only [coe_bracket_of_module, ne_eq, Submodule.mk_eq_zero, Subtype.ext_iff] using! hz₀

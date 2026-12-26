@@ -8,11 +8,6 @@ module
 public import Mathlib.Order.BooleanAlgebra.Set
 public import Mathlib.Order.SetNotation
 
-import Mathlib.Order.Bounds.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Definitions about filters
 
@@ -111,7 +106,6 @@ protected theorem mem_sets : s ∈ f.sets ↔ s ∈ f :=
 theorem univ_mem : univ ∈ f :=
   f.univ_sets
 
-@[gcongr]
 theorem mem_of_superset {x y : Set α} (hx : x ∈ f) (hxy : x ⊆ y) : y ∈ f :=
   f.sets_of_superset hx hxy
 
@@ -175,7 +169,7 @@ def ker (f : Filter α) : Set α := ⋂₀ f.sets
 /-- The join of a filter of filters is defined by the relation `s ∈ join f ↔ {t | s ∈ t} ∈ f`. -/
 def join (f : Filter (Filter α)) : Filter α where
   sets := { s | { t : Filter α | s ∈ t } ∈ f }
-  univ_sets := by simp only [mem_ofPred_eq, univ_mem, ofPred_true]
+  univ_sets := by simp
   sets_of_superset hx xy := mem_of_superset hx fun f h => mem_of_superset h xy
   inter_sets hx hy := mem_of_superset (inter_mem hx hy) fun f ⟨h₁, h₂⟩ => inter_mem h₁ h₂
 
@@ -191,6 +185,10 @@ instance : PartialOrder (Filter α) where
 
 theorem le_def : f ≤ g ↔ ∀ x ∈ g, x ∈ f :=
   Iff.rfl
+
+@[gcongr]
+theorem mem_of_superset_of_le (h : s ∈ f) (hf : g ≤ f) (hs : s ⊆ t) : t ∈ g :=
+  hf <| mem_of_superset h hs
 
 instance instSupSet : SupSet (Filter α) where
   sSup S := join (𝓟 S)

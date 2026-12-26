@@ -12,9 +12,6 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 import Mathlib.LinearAlgebra.Matrix.Diagonal
 import Mathlib.MeasureTheory.Group.LIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lebesgue measure on the real line and on `ℝⁿ`
 
@@ -434,6 +431,16 @@ theorem map_linearMap_volume_pi_eq_smul_volume_pi {f : (ι → ℝ) →ₗ[ℝ] 
     rw [A, B]
     apply map_matrix_volume_pi_eq_smul_volume_pi
     rwa [A] at hf
+
+open scoped Pointwise in
+/-- One-dimensional **Brunn–Minkowski theorem**.
+
+See also **Cauchy-Davenport Theorem** at `cauchy_davenport_mul_of_linearOrder_isCancelMul` for a
+similar result for the counting measure. -/
+theorem volume_add_volume_le {A B : Set ℝ} (hA : A.Nonempty) (hB : B.Nonempty) :
+    volume A + volume B ≤ volume (A + B) := by
+  grw [measure_add_measure_le_measure_add_add_iSup (by simp) (by simp) (by simp) hA hB]
+  simp
 
 end Real
 

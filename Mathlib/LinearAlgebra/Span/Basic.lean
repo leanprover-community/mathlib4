@@ -18,9 +18,6 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Module.Submodule.EqLocus
 import Mathlib.Algebra.Module.Torsion.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The span of a set of vectors, as a submodule
 
@@ -248,7 +245,7 @@ theorem span_singleton_eq_span_singleton {R M : Type*} [Ring R] [IsDomain R] [Ad
       simpa only [mul_smul, one_smul]
     · rw [← hb] at hy
       apply smul_left_injective R (smul_ne_zero_iff.1 hy).2
-      simp only [mul_smul, one_smul, hb]
+      simp [mul_smul, hb]
   · rintro ⟨u, rfl⟩
     exact (span_singleton_group_smul_eq _ _ _).symm
 
@@ -440,7 +437,7 @@ lemma _root_.LinearMap.BilinMap.apply_apply_mem_of_mem_span {R M N P : Type*} [C
     (x : M) (y : N) (hx : x ∈ span R s) (hy : y ∈ span R t) :
     B x y ∈ P' := by
   induction hx, hy using span_induction₂ with
-  | mem_mem u v hu hv => exact hB u hu v hv
+  | mem u v hu hv => exact hB u hu v hv
   | zero_left v hv => simp
   | zero_right u hu => simp
   | add_left u₁ u₂ v hu₁ hu₂ hv huv₁ huv₂ => simpa using add_mem huv₁ huv₂
