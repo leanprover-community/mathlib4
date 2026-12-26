@@ -242,7 +242,7 @@ theorem condExp_ae_eq_integral_condExpKernel' [NormedAddCommGroup F] {f : Ω →
   rcases isEmpty_or_nonempty Ω with h | h
   · have : μ = 0 := Measure.eq_zero_of_isEmpty μ
     simpa [this] using! trivial
-  have hX : @Measurable Ω Ω mΩ (m ⊓ mΩ) id := measurable_id.mono le_rfl (inf_le_right : m ⊓ mΩ ≤ mΩ)
+  have hX : Measurable[mΩ, m ⊓ mΩ] id := measurable_id.mono le_rfl (inf_le_right : m ⊓ mΩ ≤ mΩ)
   simp_rw [condExpKernel_apply_eq_condDistrib]
   have h := condExp_ae_eq_integral_condDistrib_id hX hf_int
   simpa only [MeasurableSpace.comap_id, id_eq] using! h

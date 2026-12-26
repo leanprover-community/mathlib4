@@ -34,6 +34,7 @@ TODO: Implement the latter.
 @[expose] public section
 
 open Filter Set MeasurableSpace
+open scoped MeasureTheory
 
 variable {α : Type*} (m : MeasurableSpace α) {s t : Set α}
 
@@ -52,7 +53,7 @@ def eventuallyMeasurableSpace (l : Filter α) [CountableInterFilter l] : Measura
 σ-algebra `m` and σ-filter `l` if it differs from a set in `m` by a set in
 the dual ideal of `l`. -/
 def EventuallyMeasurableSet (l : Filter α) [CountableInterFilter l] (s : Set α) : Prop :=
-  @MeasurableSet _ (eventuallyMeasurableSpace m l) s
+  MeasurableSet[eventuallyMeasurableSpace m l] s
 
 variable {l : Filter α} [CountableInterFilter l]
 variable {m}
@@ -94,7 +95,7 @@ variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
 Warning: This is not always the same as being equal to some `m`-measurable function modulo `l`.
 In general it is weaker. See `Measurable.eventuallyMeasurable_of_eventuallyEq`.
 _TODO_: Add lemmas about when these are equivalent. -/
-def EventuallyMeasurable (f : α → β) : Prop := @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
+def EventuallyMeasurable (f : α → β) : Prop := Measurable[eventuallyMeasurableSpace m l] f
 
 variable {m l} {f g : α → β} {h : β → γ}
 
