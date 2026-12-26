@@ -7143,6 +7143,11 @@ public import Mathlib.RingTheory.KrullDimension.Zero
 public import Mathlib.RingTheory.Lasker
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.Length.AdjacentLemma
+public import Mathlib.RingTheory.Length.GlueLemma
+public import Mathlib.RingTheory.Length.LocalizedChain
+public import Mathlib.RingTheory.Length.LocalizedModuleLength
+public import Mathlib.RingTheory.Length.SurviveLemma
 public import Mathlib.RingTheory.LinearDisjoint
 public import Mathlib.RingTheory.LittleWedderburn
 public import Mathlib.RingTheory.LocalIso
