@@ -268,7 +268,6 @@ lemma linearIndependent_lapMatrixKerBasisAux :
 @[deprecated (since := "2026-12-21")]
 alias linearIndependent_lapMatrix_ker_basis_aux := linearIndependent_lapMatrixKerBasisAux
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma top_le_span_range_lapMatrixKerBasisAux :
     ⊤ ≤ Submodule.span ℝ (Set.range (lapMatrixKerBasisAux G)) := by
   intro x _
@@ -279,8 +278,8 @@ lemma top_le_span_range_lapMatrixKerBasisAux :
   simp only [lapMatrixKerBasisAux]
   rw [AddSubmonoid.coe_finsetSum]
   simp only [SetLike.mk_smul_mk, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_one,
-    mul_zero, sum_ite_eq, mem_univ, ↓reduceIte]
-  rfl
+    mul_zero]
+  exact Fintype.sum_ite_eq ..
 
 @[deprecated (since := "2026-12-21")]
 alias top_le_span_range_lapMatrix_ker_basis_aux := top_le_span_range_lapMatrixKerBasisAux
