@@ -11,6 +11,8 @@ public import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Tactic.Positivity
 
 /-!
+# Non-integrality of harmonic numbers
+
 The nth Harmonic number is not an integer. We formalize the proof using
 2-adic valuations. This proof is due to Kürschák.
 
