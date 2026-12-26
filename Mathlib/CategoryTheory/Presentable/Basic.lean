@@ -483,6 +483,22 @@ lemma isPresentable_of_isCardinalPresentable (κ : Cardinal.{w}) [Fact κ.IsRegu
     [IsCardinalPresentable X κ] : IsPresentable.{w} X where
   exists_cardinal := ⟨κ, inferInstance, inferInstance⟩
 
+lemma IsPresentable.exists_cardinal (X : C) [IsPresentable.{w} X] :
+    ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular), IsCardinalPresentable X κ :=
+  Functor.IsAccessible.exists_cardinal.{w} _
+
+lemma IsPresentable.exists_cardinal_of_small {ι : Type*} [Small.{w} ι] (X : ι → C)
+    [∀ i, IsPresentable.{w} (X i)] :
+    ∃ (κ : Cardinal.{w}) (_ : Fact κ.IsRegular), ∀ (i : ι), IsCardinalPresentable (X i) κ := by
+  have (i : ι) := IsPresentable.exists_cardinal.{w} (X i)
+  choose κ' _ hκ' using fun i ↦ IsPresentable.exists_cardinal.{w} (X i)
+  obtain ⟨κ, _, hκ⟩ :=
+    HasCardinalLT.exists_regular_cardinal_forall (fun x ↦ (κ' x).ord.ToType)
+  replace hκ (i : ι) : κ' i < κ := by
+    simpa [hasCardinalLT_iff_cardinal_mk_lt] using hκ i
+  have : Fact κ.IsRegular := ⟨by assumption⟩
+  exact ⟨κ, inferInstance, fun i ↦ isCardinalPresentable_of_le _ (hκ i).le⟩
+
 end
 
 section

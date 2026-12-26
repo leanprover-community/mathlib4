@@ -71,7 +71,7 @@ def ofArrowIso {X' Y' : C}
 
 /-- If `W ≤ W'`, then transfinite compositions of shape `J` of morphisms in `W`
 are also transfinite composition of shape `J` of morphisms in `W'`. -/
-@[simps toTransfiniteCompositionOfShape]
+@[simps toTransfiniteCompositionOfShape, implicit_reducible]
 def ofLE {W' : MorphismProperty C} (hW : W ≤ W') :
     W'.TransfiniteCompositionOfShape J f where
   __ := h.toTransfiniteCompositionOfShape
@@ -79,6 +79,7 @@ def ofLE {W' : MorphismProperty C} (hW : W ≤ W') :
 
 /-- If `f` is a transfinite composition of shape `J` of morphisms in `W`,
 then it is also a transfinite composition of shape `J'` of morphisms in `W` if `J' ≃o J`. -/
+@[implicit_reducible]
 def ofOrderIso {J' : Type w'} [LinearOrder J'] [OrderBot J']
     [SuccOrder J'] [WellFoundedLT J'] (e : J' ≃o J) :
     W.TransfiniteCompositionOfShape J' f where
@@ -95,7 +96,7 @@ def ofOrderIso {J' : Type w'} [LinearOrder J'] [OrderBot J']
 /-- If `f` is a transfinite composition of shape `J` of morphisms
 in `W.inverseImage F`, then `F` is a transfinite composition of shape `J`
 of morphisms in `W` provided `F` preserves suitable colimits. -/
-@[simps toTransfiniteCompositionOfShape]
+@[simps toTransfiniteCompositionOfShape, implicit_reducible]
 noncomputable def map {W : MorphismProperty D} {F : C ⥤ D}
     [PreservesWellOrderContinuousOfShape J F]
     [PreservesColimitsOfShape J F]
@@ -106,6 +107,7 @@ noncomputable def map {W : MorphismProperty D} {F : C ⥤ D}
 
 /-- A transfinite composition of shape `J` of morphisms in `W` induces a transfinite
 composition of shape `Set.Iic j` (for any `j : J`). -/
+@[implicit_reducible]
 noncomputable def iic (j : J) :
     W.TransfiniteCompositionOfShape (Set.Iic j) (h.F.map (homOfLE bot_le : ⊥ ⟶ j)) where
   __ := h.toTransfiniteCompositionOfShape.iic j
@@ -123,6 +125,7 @@ noncomputable def iic (j : J) :
 
 /-- A transfinite composition of shape `J` of morphisms in `W` induces a transfinite
 composition of shape `Set.Ici j` (for any `j : J`). -/
+@[implicit_reducible]
 noncomputable def ici (j : J) :
     W.TransfiniteCompositionOfShape (Set.Ici j) (h.incl.app j) where
   __ := h.toTransfiniteCompositionOfShape.ici j
@@ -140,7 +143,7 @@ end
 /-- If `F : ComposableArrows C n` and all maps `F.obj i.castSucc ⟶ F.obj i.succ`
 are in `W`, then `F.hom : F.left ⟶ F.right` is a transfinite composition of
 shape `Fin (n + 1)` of morphisms in `W`. -/
-@[simps!]
+@[simps!, implicit_reducible]
 def ofComposableArrows {n : ℕ} (F : ComposableArrows C n)
     (hF : ∀ (i : Fin n), W (F.map (homOfLE i.castSucc_le_succ))) :
     W.TransfiniteCompositionOfShape (Fin (n + 1)) F.hom where
@@ -158,6 +161,7 @@ def ofComposableArrows {n : ℕ} (F : ComposableArrows C n)
       exact (hj rfl).elim
 
 /-- The identity of any object is a transfinite composition of shape `Fin 1`. -/
+@[implicit_reducible]
 def id (X : C) : W.TransfiniteCompositionOfShape (Fin 1) (𝟙 X) :=
   ofComposableArrows W (.mk₀ X) (by simp)
 
@@ -165,12 +169,14 @@ variable {W}
 
 /-- If `f : X ⟶ Y` satisfies `W f`, then `f` is a transfinite composition of shape `Fin 2`
 of morphisms in `W`. -/
+@[implicit_reducible]
 def ofMem {X Y : C} (f : X ⟶ Y) (hf : W f) :
     W.TransfiniteCompositionOfShape (Fin 2) f :=
   ofComposableArrows W (.mk₁ f) (fun i ↦ by fin_cases i; assumption)
 
 /-- If `f : X ⟶ Y` and `g : Y ⟶ Z` satisfy `W f` and `W g`, then `f ≫ g` is a
 transfinite composition of shape `Fin 3` of morphisms in `W`. -/
+@[implicit_reducible]
 def ofComp {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (hf : W f) (hg : W g) :
     W.TransfiniteCompositionOfShape (Fin 3) (f ≫ g) :=
   ofComposableArrows W (.mk₂ f g) (fun i ↦ by fin_cases i <;> assumption)
@@ -393,6 +399,14 @@ instance (W : MorphismProperty D)
   le := by
     intro X Y f ⟨hf⟩
     exact W.transfiniteCompositionsOfShape_le _ _ hf.map.mem
+
+instance (W : MorphismProperty D)
+    [IsStableUnderTransfiniteComposition.{w} W]
+    (F : C ⥤ D) [PreservesColimitsOfSize.{w, w} F] :
+    IsStableUnderTransfiniteComposition.{w} (W.inverseImage F) where
+  isStableUnderTransfiniteCompositionOfShape J _ _ _ _ := by
+    have : PreservesWellOrderContinuousOfShape J F := { }
+    infer_instance
 
 namespace TransfiniteCompositionOfShape
 
