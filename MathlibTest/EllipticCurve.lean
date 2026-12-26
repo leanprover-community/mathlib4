@@ -24,7 +24,7 @@ abbrev curve : Affine (ZMod 29) := ⟨0, 0, 0, 4, 20⟩
 
 def basepoint : curve.Point :=
   .some (x := 1) (y := 5) <| by
-    rw [nonsingular_iff, equation_iff]
+    rw [nonsingular_iff_of_field, equation_iff]
     decide
 
 theorem addOrderOf_basepoint : addOrderOf basepoint = 37 := by
