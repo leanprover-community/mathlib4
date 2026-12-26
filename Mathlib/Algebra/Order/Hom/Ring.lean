@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Hom.MonoidWithZero
 public import Mathlib.Algebra.Ring.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered ring homomorphisms
 
@@ -59,6 +56,8 @@ When you extend this structure, make sure to extend `OrderRingHomClass`.
 structure OrderRingHom (α β : Type*) [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
   [Preorder β] extends α →+* β, α →o β where
 
+attribute [coe] OrderRingHom.toRingHom
+
 /-- Reinterpret an ordered ring homomorphism as a ring homomorphism. -/
 add_decl_doc OrderRingHom.toRingHom
 
@@ -95,7 +94,7 @@ variable [FunLike F α β]
 into an actual `OrderRingHom`. -/
 protected def OrderRingHom.ofClass [NonAssocSemiring α] [Preorder α] [NonAssocSemiring β]
     [Preorder β] [OrderHomClass F α β] [RingHomClass F α β] (f : F) : α →+*o β :=
-  { (f : α →+* β) with monotone' := OrderHomClass.monotone f }
+  { RingHom.ofClass f with monotone' := OrderHomClass.monotone f }
 
 @[deprecated (since := "2026-11-22")] alias OrderRingHomClass.toOrderRingHom := OrderRingHom.ofClass
 
@@ -162,8 +161,12 @@ theorem ext {f g : α →+*o β} (h : ∀ a, f a = g a) : f = g :=
   DFunLike.ext f g h
 
 @[simp]
-theorem toRingHom_eq_coe (f : α →+*o β) : f.toRingHom = f :=
+protected theorem coe_mk (f : α →+* β) (h) : ⇑(⟨f, h⟩ : α →+*o β) = f := rfl
+
+theorem toRingHom_eq_ofClass (f : α →+*o β) : f.toRingHom = .ofClass f :=
   RingHom.ext fun _ => rfl
+
+@[deprecated (since := "2026-12-09")] alias toRingHom_eq_coe := toRingHom_eq_ofClass
 
 theorem toOrderAddMonoidHom_eq_ofClass (f : α →+*o β) : f.toOrderAddMonoidHom = .ofClass f :=
   rfl
@@ -183,7 +186,7 @@ theorem toOrderMonoidWithZeroHom_eq_ofClass (f : α →+*o β) :
   toOrderMonoidWithZeroHom_eq_ofClass
 
 @[simp]
-theorem coe_toRingHom (f : α →+*o β) : ⇑(f : α →+* β) = f :=
+theorem coe_toRingHom (f : α →+*o β) : ⇑f.toRingHom = f :=
   rfl
 
 @[simp]
@@ -199,7 +202,7 @@ theorem coe_coe_orderMonoidWithZeroHom (f : α →+*o β) : ⇑(.ofClass f : α 
   rfl
 
 @[norm_cast]
-theorem toRingHom_apply (f : α →+*o β) (a : α) : (f : α →+* β) a = f a :=
+theorem toRingHom_apply (f : α →+*o β) (a : α) : f.toRingHom a = f a :=
   rfl
 
 @[deprecated OrderAddMonoidHom.coe_ofClass +typeChanged (since := "2026-11-26")]
@@ -243,7 +246,7 @@ theorem id_apply (a : α) : OrderRingHom.id α a = a :=
   rfl
 
 @[simp]
-theorem toRingHom_id : (OrderRingHom.id α : α →+* α) = RingHom.id α :=
+theorem toRingHom_id : (OrderRingHom.id α).toRingHom = RingHom.id α :=
   rfl
 
 @[simp]

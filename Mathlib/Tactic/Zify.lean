@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Int.Cast.Basic
 public import Mathlib.Order.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `zify` tactic
 

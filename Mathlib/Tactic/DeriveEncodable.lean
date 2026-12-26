@@ -9,12 +9,7 @@ public meta import Lean.Elab.Deriving.Util  -- shake: keep (???)
 public meta import Lean.Meta.Transform
 
 meta import Aesop.BuiltinRules
-import Mathlib.Data.Nat.Pairing
 import Mathlib.Logic.Encodable.Basic
-
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
 
 /-!
 # `Encodable` deriving handler
@@ -31,11 +26,11 @@ namespace Mathlib.Deriving.Encodable
 open Lean Parser.Term Elab Deriving Meta
 
 /-!
-### Theory
+## Theory
 
 The idea is that every encodable inductive type can be represented as a tree of natural numbers.
 Inspiration for this is s-expressions used in Lisp/Scheme.
-```lean
+```code lean
 inductive S : Type where
   | nat (n : ℕ)
   | cons (a b : S)
@@ -45,13 +40,13 @@ We start by constructing an equivalence `S ≃ ℕ` using the `Nat.pair` functio
 Here is an example of how this module constructs an encoding.
 
 Suppose we are given the following type:
-```lean
+```code lean
 inductive T (α : Type) where
   | a (x : α) (y : Bool) (z : T α)
   | b
 ```
 The deriving handler constructs the following declarations:
-```lean
+```code lean
 def encodableT_toS {α} [Encodable α] (x : T α) : S :=
   match x with
   | T.a a a_1 a_2 =>
@@ -91,7 +86,6 @@ private lemma nat_unpair_lt_2 {n : ℕ} (h : (Nat.unpair n).1 ≠ 0) : (Nat.unpa
   obtain ⟨⟨a, b⟩, rfl⟩ := Nat.pairEquiv.surjective n
   simp only [Nat.pairEquiv_apply, Function.uncurry_apply_pair, Nat.unpair_pair] at *
   unfold Nat.pair
-  have := Nat.le_mul_self a
   have := Nat.le_mul_self b
   split <;> lia
 
@@ -139,7 +133,7 @@ private instance : Encodable S := Encodable.ofEquiv ℕ S_equiv
 public meta section
 
 /-!
-### Implementation
+## Implementation
 -/
 
 /-!
@@ -359,7 +353,9 @@ def mkEncodableInstance (declNames : Array Name) : CommandElabM Bool := do
   for declName in declNames do
     if seen.contains declName then continue
     let indVal ← getConstInfoInduct declName
-    if indVal.isNested || indVal.isReflexive || indVal.numIndices != 0 then
+    if indVal.isNested || indVal.numIndices != 0 then
+      return false -- not supported yet
+    if ← liftTermElabM <| isReflexive indVal then
       return false -- not supported yet
     seen := seen.append (NameSet.ofList indVal.all)
     toVisit := toVisit.push indVal

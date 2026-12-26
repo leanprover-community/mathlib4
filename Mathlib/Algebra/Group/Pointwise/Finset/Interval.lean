@@ -10,9 +10,6 @@ public import Mathlib.Order.Interval.Finset.Defs
 
 import Mathlib.Algebra.Order.Group.Pointwise.Interval
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Pointwise operations on intervals
 
 This should be kept in sync with `Mathlib/Algebra/Order/Group/Pointwise/Interval.lean`.

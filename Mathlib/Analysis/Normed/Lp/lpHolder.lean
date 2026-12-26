@@ -5,13 +5,10 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Analysis.Normed.Lp.LittleLp.Basic
 public import Mathlib.Analysis.Normed.Operator.Bilinear
 
 import Mathlib.Tactic.Positivity.Finset
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Hölder's inequality for `lp` spaces
 
@@ -32,7 +29,8 @@ leave `B` unbundled.
 open scoped lp ENNReal NNReal
 
 namespace lp
--- the material in this section could be moved to `lpSpace`, but would require some extra imports
+-- the material in this section could be moved to `LittleLp/Basic`, but would require some extra
+-- imports
 
 section NontriviallyNormedField
 

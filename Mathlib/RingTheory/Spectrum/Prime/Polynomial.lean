@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prime spectrum of (multivariate) polynomials
 
@@ -160,7 +157,7 @@ lemma isOpenMap_comap_C : IsOpenMap (comap (R := R) C) := by
   obtain ⟨S, hS, rfl⟩ := isTopologicalBasis_basic_opens.open_eq_sUnion hU
   rw [Set.image_sUnion]
   apply isOpen_sUnion
-  rintro _ ⟨t, ht, rfl⟩
+  rintro - ⟨t, ht, rfl⟩
   obtain ⟨r, rfl⟩ := hS ht
   simp only [image_comap_C_basicOpen]
   exact (isClosed_zeroLocus _).isOpen_compl
@@ -223,7 +220,7 @@ lemma isOpenMap_comap_C : IsOpenMap (comap (R := R) (C (σ := σ))) := by
   obtain ⟨S, hS, rfl⟩ := isTopologicalBasis_basic_opens.open_eq_sUnion hU
   rw [Set.image_sUnion]
   apply isOpen_sUnion
-  rintro _ ⟨t, ht, rfl⟩
+  rintro - ⟨t, ht, rfl⟩
   obtain ⟨r, rfl⟩ := hS ht
   simp only [image_comap_C_basicOpen]
   exact (isClosed_zeroLocus _).isOpen_compl

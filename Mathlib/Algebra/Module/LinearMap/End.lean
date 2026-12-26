@@ -10,11 +10,6 @@ public import Mathlib.Algebra.Group.Center
 public import Mathlib.Algebra.Module.Equiv.Opposite
 public import Mathlib.Algebra.Module.Torsion.Free
 
-import Mathlib.Algebra.Group.PowIterate
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Endomorphisms of a module
 

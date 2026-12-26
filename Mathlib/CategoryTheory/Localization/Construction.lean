@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Category.Quiv
 public import Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of the localized category
 
@@ -153,7 +150,7 @@ def lift : W.Localization ⥤ D :=
   Quotient.lift (relations W) (liftToPathCategory G hG)
     (by
       rintro ⟨X⟩ ⟨Y⟩ f₁ f₂ r
-      rcases r with ⟨⟩ <;> aesop)
+      rcases r with ⟨⟩ <;> aesop (add simp ιPaths))
 
 @[simp]
 theorem fac : W.Q ⋙ lift G hG = G :=

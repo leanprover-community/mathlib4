@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.Enumerative.Schroder
 public import Mathlib.RingTheory.PowerSeries.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Schröder Numbers Power Series
 
@@ -49,7 +46,7 @@ lemma coeff_largeSchroderSeries (n : ℕ) :
 @[simp]
 lemma constantCoeff_largeSchroderSeries :
     constantCoeff largeSchroderSeries = 1 := by
-  simp only [← coeff_zero_eq_constantCoeff_apply, coeff_largeSchroderSeries, largeSchroder_zero]
+  simp [← coeff_zero_eq_constantCoeff_apply]
 
 @[simp]
 lemma coeff_X_mul_largeSchroderSeries (n : ℕ) (hn : 0 < n) :

@@ -15,9 +15,6 @@ public import Mathlib.Tactic.FunProp.Types
 
 import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `fun_prop` environment extensions storing theorems for `fun_prop`
 -/
@@ -356,7 +353,7 @@ def getTheoremFromConst (declName : Name) (prio : Nat := eval_prio default) : Me
       }
     | .fvar .. =>
       let (_,_,b') ← forallMetaTelescope info.type
-      let keys ← RefinedDiscrTree.initializeLazyEntryWithEta b'
+      let keys ← RefinedDiscrTree.computeEntriesWithEta b'
       let thm : GeneralTheorem := {
         funPropName := funPropName
         thmName := declName

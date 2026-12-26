@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.Submonoid.Defs
 
 import Mathlib.Data.List.FinRange
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additively-graded multiplicative structures
 

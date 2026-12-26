@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral elements over the ring of integers of a valuation
 
@@ -23,12 +20,12 @@ universe u v w
 
 namespace Valuation
 
-namespace Integers
+namespace IsIntegers
 
 section CommRing
 
 variable {R : Type u} {Γ₀ : Type v} [CommRing R] [LinearOrderedCommGroupWithZero Γ₀]
-variable {v : Valuation R Γ₀} {O : Type w} [CommRing O] [Algebra O R] (hv : Integers v O)
+variable {v : Valuation R Γ₀} {O : Type w} [CommRing O] [Algebra O R] (hv : IsIntegers v O)
 include hv
 
 open Polynomial
@@ -57,13 +54,31 @@ lemma isIntegral_iff_v_le_one {x : R} :
     obtain ⟨y, rfl⟩ := hv.exists_of_le_one h
     exact ⟨Polynomial.X - .C y, by monicity, by simp⟩
 
+omit hv in
+@[deprecated IsIntegers.isIntegral_iff_v_le_one +typeChanged (since := "2026-12-17")]
+lemma _root_.Valuation.Integers.isIntegral_iff_v_le_one (hv : Integers v O) {x : R} :
+    IsIntegral O x ↔ v x ≤ 1 :=
+  IsIntegers.isIntegral_iff_v_le_one hv
+
 theorem mem_of_integral {x : R} (hx : IsIntegral O x) : x ∈ v.integer :=
   hv.isIntegral_iff_v_le_one.mp hx
+
+omit hv in
+@[deprecated IsIntegers.mem_of_integral +typeChanged (since := "2026-12-17")]
+theorem _root_.Valuation.Integers.mem_of_integral (hv : Integers v O) {x : R}
+    (hx : IsIntegral O x) : x ∈ v.integer :=
+  IsIntegers.mem_of_integral hv hx
 
 protected theorem integralClosure : integralClosure O R = ⊥ :=
   bot_unique fun _ hr =>
     let ⟨x, hx⟩ := hv.exists_of_le_one (hv.mem_of_integral hr)
     Algebra.mem_bot.2 ⟨x, hx⟩
+
+omit hv in
+@[deprecated IsIntegers.integralClosure +typeChanged (since := "2026-12-17")]
+protected theorem _root_.Valuation.Integers.integralClosure (hv : Integers v O) :
+    integralClosure O R = ⊥ :=
+  IsIntegers.integralClosure hv
 
 end CommRing
 
@@ -72,20 +87,28 @@ section FractionField
 variable {K : Type u} {Γ₀ : Type v} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
 variable {v : Valuation K Γ₀} {O : Type w} [CommRing O]
 variable [Algebra O K]
-variable (hv : Integers v O)
+variable (hv : IsIntegers v O)
 
 include hv in
 theorem isIntegrallyClosed : IsIntegrallyClosed O := by
   have : IsFractionRing O K := hv.isFractionRing
   exact
-    (IsIntegrallyClosed.integralClosure_eq_bot_iff K).mp (Valuation.Integers.integralClosure hv)
+    (IsIntegrallyClosed.integralClosure_eq_bot_iff K).mp (Valuation.IsIntegers.integralClosure hv)
+
+@[deprecated IsIntegers.isIntegrallyClosed +typeChanged (since := "2026-12-17")]
+theorem _root_.Valuation.Integers.isIntegrallyClosed (hv : Integers v O) :
+    IsIntegrallyClosed O :=
+  IsIntegers.isIntegrallyClosed hv
 
 instance isIntegrallyClosed_integers (v : Valuation K Γ₀) :
     IsIntegrallyClosed v.integer :=
-  (Valuation.integer.integers v).isIntegrallyClosed
+  (Valuation.integer.isIntegers v).isIntegrallyClosed
+
+@[deprecated (since := "2026-12-17")]
+alias _root_.Valuation.Integers.isIntegrallyClosed_integers := isIntegrallyClosed_integers
 
 end FractionField
 
-end Integers
+end IsIntegers
 
 end Valuation

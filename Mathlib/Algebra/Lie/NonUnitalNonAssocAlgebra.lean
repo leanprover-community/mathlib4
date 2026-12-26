@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Algebra.Lie.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie algebras as non-unital, non-associative algebras
 
@@ -29,9 +26,9 @@ algebra and we provide some basic definitions for doing so here.
 
 ## Main definitions
 
-  * `CommutatorRing` turns a Lie ring into a `NonUnitalNonAssocRing` by turning its
-    `Bracket` (denoted `⁅ , ⁆`) into a `Mul` (denoted `*`).
-  * `LieHom.toNonUnitalAlgHom`
+* `CommutatorRing` turns a Lie ring into a `NonUnitalNonAssocRing` by turning its
+  `Bracket` (denoted `⁅ , ⁆`) into a `Mul` (denoted `*`).
+* `LieHom.toNonUnitalAlgHom`
 
 ## Tags
 

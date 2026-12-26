@@ -9,9 +9,6 @@ public import Mathlib.Topology.FiberBundle.Trivialization
 
 import Mathlib.Topology.Order.LeftRightNhds
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fiber bundles
 
@@ -851,8 +848,11 @@ theorem toTopologicalSpace_eq_generateFrom :
 
 variable (b : B) (a : F)
 
-theorem open_source' (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source :=
+theorem open_source (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source :=
   Z.toFiberPrebundle.isOpen_source (Z.localPretriv i)
+
+@[deprecated (since := "2026-11-23")]
+alias open_source' := open_source
 
 /-- Extended version of the local trivialization of a fiber bundle constructed from core,
 registering additionally in its type that it is a local bundle trivialization. It is obtained

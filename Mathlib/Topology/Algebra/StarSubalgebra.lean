@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.Subalgebra
 public import Mathlib.Topology.Algebra.Algebra
 public import Mathlib.Topology.Algebra.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological star (sub)algebras
 
@@ -79,6 +76,13 @@ theorem topologicalClosure_toSubalgebra_comm (s : StarSubalgebra R A) :
 theorem topologicalClosure_coe (s : StarSubalgebra R A) :
     (s.topologicalClosure : Set A) = closure (s : Set A) :=
   rfl
+
+/-- A star subalgebra of a topological star algebra is dense if and only if its topological closure
+is the entire algebra. -/
+theorem dense_iff_topologicalClosure_eq_top {s : StarSubalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 theorem le_topologicalClosure (s : StarSubalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
@@ -166,7 +170,7 @@ theorem _root_.StarAlgHom.ext_topologicalClosure [T2Space B] {S : StarSubalgebra
   rw [DFunLike.ext'_iff]
   have : DenseRange (Set.inclusion (le_topologicalClosure S)) := by simp [-SetLike.coe_sort_coe]
   refine Continuous.ext_on this hφ hψ ?_
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   simpa only using! congr($h x)
 
 theorem _root_.StarAlgHomClass.ext_topologicalClosure [T2Space B] {F : Type*}

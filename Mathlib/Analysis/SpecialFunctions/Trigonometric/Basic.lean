@@ -118,8 +118,8 @@ theorem exists_cos_eq_zero : 0 ∈ cos '' Icc (1 : ℝ) 2 :=
   intermediate_value_Icc' (by simp) continuousOn_cos
     ⟨le_of_lt cos_two_neg, le_of_lt cos_one_pos⟩
 
-/-- The number π = 3.14159265... Defined here using choice as twice a zero of cos in [1,2],
-from which one can derive all its properties. For explicit bounds on π,
+/-- The number `π` = 3.14159265... Defined here using choice as twice a zero of cos in `[1,2]`,
+from which one can derive all its properties. For explicit bounds on `π`,
 see `Mathlib/Analysis/Real/Pi/Bounds.lean`.
 
 Denoted `π`, once the `Real` namespace is opened. -/
@@ -1002,7 +1002,7 @@ theorem tendsto_tan_pi_div_two : Tendsto tan (𝓝[<] (π / 2)) atTop := by
   convert
     tendsto_cos_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_pos zero_lt_one
       tendsto_sin_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 theorem tendsto_sin_neg_pi_div_two : Tendsto sin (𝓝[>] (-(π / 2))) (𝓝 (-1)) := by
   convert continuous_sin.continuousWithinAt.tendsto using 2
@@ -1019,7 +1019,7 @@ theorem tendsto_tan_neg_pi_div_two : Tendsto tan (𝓝[>] (-(π / 2))) atBot := 
   convert
     tendsto_cos_neg_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_neg (by simp)
       tendsto_sin_neg_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 end Real
 
@@ -1263,9 +1263,9 @@ theorem exp_add_pi_mul_I (z : ℂ) : exp (z + π * I) = -exp z :=
 theorem exp_sub_pi_mul_I (z : ℂ) : exp (z - π * I) = -exp z :=
   exp_antiperiodic.sub_eq z
 
-/-- A supporting lemma for the **Phragmen-Lindelöf principle** in a horizontal strip. If `z : ℂ`
+/-- A supporting lemma for the *Phragmen-Lindelöf principle* in a horizontal strip. If `z : ℂ`
 belongs to a horizontal strip `|Complex.im z| ≤ b`, `b ≤ π / 2`, and `a ≤ 0`, then
-$$\left|exp^{a\left(e^{z}+e^{-z}\right)}\right| \le e^{a\cos b \exp^{|re z|}}.$$
+$$`\left|exp^{a\left(e^{z}+e^{-z}\right)}\right| \le e^{a\cos b \exp^{|re z|}}.`
 -/
 theorem norm_exp_mul_exp_add_exp_neg_le_of_abs_im_le {a b : ℝ} (ha : a ≤ 0) {z : ℂ}
     (hz : |z.im| ≤ b) (hb : b ≤ π / 2) :

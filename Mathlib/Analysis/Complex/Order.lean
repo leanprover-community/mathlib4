@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Complex.Norm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The partial order on the complex numbers
 
@@ -130,7 +127,7 @@ lemma re_eq_neg_norm {z : ℂ} : z.re = -‖z‖ ↔ z ≤ 0 := by rw [← neg_e
 
 lemma monotone_ofReal : Monotone ofReal := by
   intro x y hxy
-  simp only [real_le_real, hxy]
+  simp [hxy]
 
 end Complex
 

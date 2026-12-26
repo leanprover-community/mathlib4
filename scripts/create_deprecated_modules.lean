@@ -13,6 +13,9 @@ public meta import Lean.Meta.Tactic.TryThis
 public meta import Lean.Elab.Command
 -- a comment here to test `keepTrailing
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Create a deprecated module
 
@@ -34,7 +37,7 @@ We only use this for `git`, though.)
 This is convenient to get both the output of the function, but also for reproducing the exact
 command-line text that produced the output for better reproducibility and error reporting.
 
-*Warning*. Splitting of the input string happens at *every* space. This means that if you
+_Warning_. Splitting of the input string happens at _every_ space. This means that if you
 pass `"git commit -m 'message with spaces'`, the command will be split into
 `["git", "commit", "-m", "'message", "with", "spaces'"]`, which is not what you want.
 -/
@@ -105,7 +108,7 @@ The command `#create_deprecated_module filePath (<comment>)? (rename_to <fname>)
 generates a module deprecation.
 
 Writing
-```lean
+```
 #create_deprecated_module path/To/DeletedFile.lean "This file is no longer relevant" rename_to "Mathlib/Path/To/Rename.lean"
 ```
 checks that `path/To/DeletedFile.lean` is not currently present, but was present in `Mathlib/`
@@ -113,7 +116,7 @@ at some point.
 
 If the check is successful, then it reports on its findings, shows how the corresponding
 deprecated module should look like, using `"This file is no longer relevant"` as the (optional)
-<comment>.
+`<comment>`.
 
 If the message is not explicitly used, `#create_deprecated_module` defaults to
 `"Auto-generated deprecation"`.
@@ -123,7 +126,7 @@ If `rename_to "Mathlib/Path/To/Rename.lean"` is present, then instead of copying
 from a deleted file, it uses `import Mathlib.Path.To.Rename`.
 
 Finally, if everything looks correct, adding a final `write` actually generates the file:
-```lean
+```
 #create_deprecated_module path/To/DeletedFile.lean "This file is no longer relevant" write
 ```
 -/
@@ -192,7 +195,7 @@ def mkRenamesDict (percent : Nat := 100) : IO (Std.HashMap String String) := do
 `mkModName fname` takes as input a file path and returns the guessed module name:
 the dir-separators get converted to `.` and a trailing `.lean` gets removed, if it exists.
 
-*Note*. The input path is relative to the root of the project.  E.g., within `mathlib`, every path
+_Note_. The input path is relative to the root of the project.  E.g., within `mathlib`, every path
 effectively starts as `Mathlib/...`.
 -/
 def mkModName (fname : System.FilePath) : String :=

@@ -8,9 +8,6 @@ module
 public import Mathlib.Computability.DFA
 public import Mathlib.Data.Fintype.Powerset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nondeterministic Finite Automata
 
@@ -119,7 +116,7 @@ variable (M) in
 @[simp]
 theorem evalFrom_append (S : Set σ) (x y : List α) :
     M.evalFrom S (x ++ y) = M.evalFrom (M.evalFrom S x) y := by
-  simp only [evalFrom, List.foldl_append]
+  simp [evalFrom]
 
 variable (M) in
 @[simp]

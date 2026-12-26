@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.RingTheory.PowerBasis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Power basis for `R[x]`
 
@@ -31,9 +28,9 @@ where `d` is the degree of the minimal polynomial of `x`. -/
 noncomputable def adjoin.powerBasisAux {x : S} (hx : IsIntegral K x) :
     Basis (Fin (minpoly K x).natDegree) K (K[(x : S)]) := by
   have hST : Function.Injective (algebraMap (K[(x : S)]) S) := Subtype.coe_injective
-  have hx' : IsIntegral K (⟨x, subset_adjoin (Set.mem_singleton x)⟩ : K[(x : S)]) :=
+  have hx' : IsIntegral K (⟨x, subset_adjoin (Set.mem_singleton_self x)⟩ : K[(x : S)]) :=
     isIntegral_algebraMap_iff.mp hx
-  apply Basis.mk (v := fun i : Fin _ ↦ ⟨x, subset_adjoin (Set.mem_singleton x)⟩ ^ (i : ℕ))
+  apply Basis.mk (v := fun i : Fin _ ↦ ⟨x, subset_adjoin (Set.mem_singleton_self x)⟩ ^ (i : ℕ))
   · have : LinearIndependent K _ := linearIndependent_pow
       (⟨x, self_mem_adjoin_singleton _ _⟩ : K[x])
     rwa [← minpoly.algebraMap_eq hST] at this
@@ -54,7 +51,7 @@ a version over a more general base ring. -/
 @[simps gen dim]
 noncomputable def adjoin.powerBasis {x : S} (hx : IsIntegral K x) :
     PowerBasis K K[(x : S)] where
-  gen := ⟨x, subset_adjoin (Set.mem_singleton x)⟩
+  gen := ⟨x, subset_adjoin (Set.mem_singleton_self x)⟩
   dim := (minpoly K x).natDegree
   basis := adjoin.powerBasisAux hx
   basis_eq_pow i := by rw [adjoin.powerBasisAux, Basis.mk_apply]

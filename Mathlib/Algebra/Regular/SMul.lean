@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Group.Units.Defs
 public import Mathlib.Tactic.Convert
 public import Mathlib.Tactic.Push
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Action of regular elements on a module
 
@@ -195,7 +192,7 @@ theorem of_mul_eq_one (h : a * b = 1) : IsSMulRegular M b :=
   /-- Any multiple of an `M`-regular element is `M`-regular. -/]
 theorem pow (n : ℕ) (ra : IsSMulRegular M a) : IsSMulRegular M (a ^ n) := by
   induction n with
-  | zero => rw [pow_zero]; simp only [one]
+  | zero => rw [pow_zero]; simp
   | succ n hn =>
     rw [pow_succ']
     exact (ra.smul_iff (a ^ n)).mpr hn

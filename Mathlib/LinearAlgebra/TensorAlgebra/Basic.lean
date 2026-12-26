@@ -10,9 +10,6 @@ public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 public import Mathlib.RingTheory.Congruence.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor Algebras
 
@@ -157,7 +154,7 @@ variable {R}
 @[simp]
 theorem ι_comp_lift {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) :
     (lift R f).toLinearMap.comp (ι R) = f := by
-  convert! (lift R).symm_apply_apply f
+  exact (lift R).symm_apply_apply f
 
 @[simp]
 theorem lift_ι_apply {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) (x) :
@@ -170,7 +167,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem lift_unique {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A)
     (g : TensorAlgebra R M →ₐ[R] A) : g.toLinearMap.comp (ι R) = f ↔ g = lift R f := by
   rw [← (lift R).symm_apply_eq]
-  simp only [lift, Equiv.coe_fn_symm_mk]
+  simp [lift]
 
 -- Marking `TensorAlgebra` irreducible makes `Ring` instances inaccessible on quotients.
 -- https://leanprover.zulipchat.com/#narrow/stream/113488-general/topic/algebra.2Esemiring_to_ring.20breaks.20semimodule.20typeclass.20lookup/near/212580241
@@ -315,7 +312,7 @@ theorem ι_range_disjoint_one :
     Disjoint (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M))
       (1 : Submodule R (TensorAlgebra R M)) := by
   rw [Submodule.disjoint_def, Submodule.one_eq_range]
-  rintro _ ⟨x, hx⟩ ⟨r, rfl⟩
+  rintro - ⟨x, hx⟩ ⟨r, rfl⟩
   rw [Algebra.linearMap_apply, ι_eq_algebraMap_iff] at hx
   rw [hx.2, map_zero]
 

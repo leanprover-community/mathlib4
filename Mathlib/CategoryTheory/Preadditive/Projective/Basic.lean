@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.CategoryTheory.Limits.Preserves.Finite
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Projective objects and categories with enough projectives
@@ -139,10 +136,9 @@ instance {β : Type v} (g : β → C) [HasZeroMorphisms C] [HasBiproduct g] [∀
 
 theorem projective_iff_preservesEpimorphisms_coyoneda_obj (P : C) :
     Projective P ↔ (coyoneda.obj (op P)).PreservesEpimorphisms :=
-  ⟨fun hP =>
+  ⟨fun _ =>
     ⟨fun f _ =>
       (epi_iff_surjective _).2 fun g =>
-        have : Projective (unop (op P)) := hP
         ⟨factorThru g f, factorThru_comp _ _⟩⟩,
     fun _ =>
     ⟨fun f e _ =>

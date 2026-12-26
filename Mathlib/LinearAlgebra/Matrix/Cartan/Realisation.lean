@@ -7,14 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 import Mathlib.LinearAlgebra.Matrix.Dual
-import Mathlib.LinearAlgebra.RootSystem.Irreducible
-import Mathlib.LinearAlgebra.RootSystem.Reduced
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Realisations of Cartan Matrices
@@ -114,7 +107,7 @@ lemma exist_int_eq_pairing_of_mem_span_int {x : M} (hx : x ∈ span ℤ (range r
     {y : N} (hy : y ∈ span ℤ (range rl.sCoroot)) :
     ∃ z : ℤ, rl.pairing x y = z := by
   induction hx, hy using Submodule.span_induction₂ with
-  | mem_mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
+  | mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
   | zero_left u hu => exact ⟨0, by simp⟩
   | zero_right u hu => exact ⟨0, by simp⟩
   | add_left u₁ u₂ v _ _ _ h₁ h₂ =>
@@ -393,6 +386,10 @@ instance : Finite rl.idx := by
     rl.flip.finite_setOf_mem_weylGroup_apply_sRoot).subset ?_).to_subtype
   rintro - ⟨w, hw, i, rfl⟩
   exact ⟨⟨w, hw, i, rfl⟩, ⟨(w.2, w.1), rl.mem_flip_weyl.mpr hw, i, rfl⟩⟩
+
+instance : Fintype rl.idx := .ofFinite _
+
+instance : DecidableEq rl.idx := Classical.decEq _
 
 /-- The (co)reflection determined by a root / coroot pair. -/
 def reflectionPair {p : M × N} (hp : p ∈ rl.idx) : (M ≃ₗ[R] M) × (N ≃ₗ[R] N) :=

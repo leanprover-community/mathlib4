@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Transport
 public import Mathlib.CategoryTheory.Skeletal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoid on the skeleton of a monoidal category
 

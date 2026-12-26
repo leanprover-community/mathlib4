@@ -8,12 +8,8 @@ module
 public import Batteries.Tactic.Congr
 public import Mathlib.Control.Monad.Writer
 
-import Batteries.Data.Except
 import Mathlib.Control.Lawful
 import Mathlib.Control.Monad.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Continuation Monad

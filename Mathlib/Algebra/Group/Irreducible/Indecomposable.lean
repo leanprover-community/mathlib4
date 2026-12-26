@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 
 import Mathlib.Algebra.Order.Group.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Indecomposable elements of monoids
 -/

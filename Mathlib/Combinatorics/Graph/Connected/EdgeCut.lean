@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.Graph.Delete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Edge cuts and bridges of graphs
 

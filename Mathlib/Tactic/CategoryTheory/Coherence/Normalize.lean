@@ -9,9 +9,6 @@ public meta import Lean.Meta.AppBuilder
 public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Normalization of 2-morphisms in bicategories
 

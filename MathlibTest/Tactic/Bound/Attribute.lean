@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Tactic.Bound
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `@bound` attribute
 

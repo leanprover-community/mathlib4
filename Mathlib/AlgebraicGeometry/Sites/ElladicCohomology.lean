@@ -15,9 +15,6 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.Algebra.Category.Grp.AB
 import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ℓ`-adic cohomology of a scheme
 
@@ -39,7 +36,7 @@ definition using étale cohomology. This will show that the groups defined here 
 
 ## References
 
-- {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
+* {cite "proetale2015"}[Bhatt, Bhargav and Scholze, Peter, The pro-étale topology for schemes]
 -/
 
 @[expose] public section

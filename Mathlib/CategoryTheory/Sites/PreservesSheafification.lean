@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 public import Mathlib.CategoryTheory.Sites.Localization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Functors which preserve sheafification
 
 In this file, given a Grothendieck topology `J` on `C` and `F : A ⥤ B`,
@@ -164,8 +161,7 @@ def sheafComposeNatTrans :
   app P := (adj₂.homEquiv _ _).symm (whiskerRight (adj₁.unit.app P) F)
   naturality {P Q} f := by
     dsimp
-    erw [← adj₂.homEquiv_naturality_left_symm,
-      ← adj₂.homEquiv_naturality_right_symm]
+    rw [← adj₂.homEquiv_naturality_left_symm, ← adj₂.homEquiv_naturality_right_symm]
     congr 1
     ext X
     have := congr($(adj₁.unit.naturality f).app X)
@@ -186,8 +182,7 @@ lemma sheafComposeNatTrans_app_uniq (P : Cᵒᵖ ⥤ A)
     α = (sheafComposeNatTrans J F adj₁ adj₂).app P := by
   apply (adj₂.homEquiv _ _).injective
   dsimp [ObjectProperty.ι_obj, sheafComposeNatTrans, id_obj]
-  erw [Equiv.apply_symm_apply]
-  rw [← hα]
+  rw [Equiv.apply_symm_apply, ← hα]
   apply adj₂.homEquiv_unit
 
 lemma GrothendieckTopology.preservesSheafification_iff_of_adjunctions_of_hasSheafCompose :

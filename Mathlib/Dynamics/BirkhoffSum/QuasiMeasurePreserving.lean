@@ -8,9 +8,6 @@ module
 public import Mathlib.Dynamics.BirkhoffSum.Average
 public import Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Birkhoff sum and average for quasi-measure-preserving maps
 

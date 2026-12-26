@@ -6,11 +6,6 @@ Authors: Eric Wieser
 module
 
 public import Mathlib.Algebra.GroupWithZero.FunLike
-public import Mathlib.Algebra.GroupWithZero.Hom
-public import Mathlib.Tactic.FastInstance
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Group-with-zero instances on spaces of zero-preserving morphisms

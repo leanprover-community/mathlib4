@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.Distribution.ContDiffMapSupportedIn
 public import Mathlib.Analysis.Distribution.DerivNotation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuously differentiable functions with compact support
 
@@ -186,7 +183,7 @@ theorem coe_mk {f : E → F} {contDiff : ContDiff ℝ n f} {hasCompactSupport : 
 section AddCommGroup
 
 instance : Zero 𝓓^{n}(Ω, F) where
-  zero := ⟨0, contDiff_zero_fun, .zero, by simp only [tsupport_zero, empty_subset]⟩
+  zero := ⟨0, contDiff_zero_fun, .zero, by simp⟩
 
 instance : IsZeroApply 𝓓^{n}(Ω, F) where
 
@@ -387,16 +384,16 @@ protected noncomputable def limitCLM [Algebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 
     set K : Compacts E := ⟨tsupport f ∪ tsupport g, .union f.hasCompactSupport g.hasCompactSupport⟩
     have K_sub_Ω : (K : Set E) ⊆ Ω := union_subset f.tsupport_subset g.tsupport_subset
     let f_K : 𝓓^{n}_{K}(E, F) :=
-      .of_support_subset f.contDiff (subset_closure.trans subset_union_left)
+      .ofSupportSubset f.contDiff (subset_closure.trans subset_union_left)
     let g_K : 𝓓^{n}_{K}(E, F) :=
-      .of_support_subset g.contDiff (subset_closure.trans subset_union_right)
+      .ofSupportSubset g.contDiff (subset_closure.trans subset_union_right)
     change toFun (ofSupportedIn K_sub_Ω (f_K + g_K)) =
       toFun (ofSupportedIn K_sub_Ω f_K) + toFun (ofSupportedIn K_sub_Ω g_K)
     simp [toFun_eq_T]
   haveI toFun_smul (c : 𝕜) (f : 𝓓^{n}(Ω, F)) : toFun (c • f) = c • toFun f := by
     set K : Compacts E := ⟨tsupport f, f.hasCompactSupport⟩
     have K_sub_Ω : (K : Set E) ⊆ Ω := f.tsupport_subset
-    let f_K : 𝓓^{n}_{K}(E, F) := .of_support_subset f.contDiff subset_closure
+    let f_K : 𝓓^{n}_{K}(E, F) := .ofSupportSubset f.contDiff subset_closure
     change toFun (ofSupportedIn K_sub_Ω (c • f_K)) = c • toFun (ofSupportedIn K_sub_Ω f_K)
     simp [toFun_eq_T]
   TestFunction.mkCLM 𝕜 toFun toFun_add toFun_smul
@@ -841,6 +838,18 @@ theorem smulLeftCLM_neg {g : E → 𝕜} (hg : ContDiff ℝ n g) :
     smulLeftCLM Ω F₁ n (-g) = -smulLeftCLM Ω F₁ n g := by
   ext f x
   simp [Pi.neg_def, hg, hg.neg, neg_smul]
+
+theorem tsupport_smulLeftCLM_subset_left (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport g := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_left g f
+  · simp [smulLeftCLM, hg]
+
+theorem tsupport_smulLeftCLM_subset_right (g : E → 𝕜) (f : 𝓓^{n}(Ω, F₁)) :
+    tsupport (smulLeftCLM Ω F₁ n g f) ⊆ tsupport f := by
+  by_cases hg : ContDiff ℝ n g
+  · simpa [smulLeftCLM_apply hg] using tsupport_smul_subset_right g f
+  · simp [smulLeftCLM, hg]
 
 end smul
 

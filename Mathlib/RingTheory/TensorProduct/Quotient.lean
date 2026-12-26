@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 public import Mathlib.RingTheory.Ideal.Over
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interaction between quotients and tensor products for algebras
 
@@ -20,7 +17,7 @@ This file proves algebra analogs of the isomorphisms in
 
 ## Main results
 
-- `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`:
+* `Algebra.TensorProduct.quotIdealMapEquivTensorQuot`:
   `B ⧸ (I.map <| algebraMap A B) ≃ₐ[B] B ⊗[A] (A ⧸ I)`
 -/
 
@@ -179,7 +176,7 @@ def Algebra.tensorQuotientTensorEquiv (e : R' ⊗[R] S) :
   haveI hψφ : (ψ.restrictScalars R').comp φ =
       (Algebra.TensorProduct.includeRight.restrictScalars R').comp (Ideal.Quotient.mkₐ _ _) := by
     ext; simp [ψ, φ]
-  haveI heψ : Ideal.span {φ e} ≤ RingHom.ker (RingHomClass.toRingHom ψ) := by
+  haveI heψ : Ideal.span {φ e} ≤ ψ.ker := by
     simpa [Ideal.span_le] using congr($hψφ e)
   AlgEquiv.ofAlgHom (Algebra.TensorProduct.lift (Algebra.ofId _ _) (Ideal.quotientMapₐ _ φ
     (Ideal.map_le_iff_le_comap.mp (by

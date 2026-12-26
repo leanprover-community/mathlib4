@@ -26,6 +26,9 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Positivity.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! # Tests for the `positivity` tactic
 
 This tactic proves goals of the form `0 ≤ a` and `0 < a`.
@@ -379,7 +382,7 @@ example (_ha : 0 ≤ a) : 0 < 2 * a + 3 := by positivity
 
 end EReal
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 section Powers
 
@@ -510,7 +513,7 @@ end Norms
 -- example {G : SimpleGraph α} [DecidableRel G.adj] {s t : finset α} :
 --   0 ≤ G.edgeDensity s t := by positivity
 
-/-! ### Special functions -/
+/-! ## Special functions -/
 
 section SpecialFunctions
 
@@ -542,7 +545,7 @@ example (x : ℝ) : 0 ≤ Chebyshev.psi x := by positivity
 
 end SpecialFunctions
 
-/-! ### `sqrt` on `ℝ` and `ℝ≥0` -/
+/-! ## `sqrt` on `ℝ` and `ℝ≥0` -/
 
 section Sqrt
 

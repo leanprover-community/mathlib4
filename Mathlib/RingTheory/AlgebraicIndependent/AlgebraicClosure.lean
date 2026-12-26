@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic independence persists to the algebraic closure
 

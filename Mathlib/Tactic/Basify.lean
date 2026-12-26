@@ -10,9 +10,6 @@ public import Mathlib.Tactic.Basify.Attr
 public import Mathlib.Tactic.Cases
 public import Mathlib.Util.AtomM
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `basify` tactic
 

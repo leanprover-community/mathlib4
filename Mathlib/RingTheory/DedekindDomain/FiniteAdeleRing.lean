@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.RestrictedProduct.Units
 
 import Mathlib.RingTheory.DedekindDomain.Factorization
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The finite adèle ring of a Dedekind domain
 

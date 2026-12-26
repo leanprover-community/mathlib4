@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse of the cosh function
 

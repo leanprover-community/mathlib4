@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Tactic.CategoryTheory.Reassoc
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 set_option linter.tacticCheckInstances true

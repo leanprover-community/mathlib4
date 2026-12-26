@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Multilinear.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interactions between finitely-supported functions and multilinear maps
 

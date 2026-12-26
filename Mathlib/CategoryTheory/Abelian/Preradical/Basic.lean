@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import Mathlib.CategoryTheory.Subobject.MonoOver
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preradicals
 

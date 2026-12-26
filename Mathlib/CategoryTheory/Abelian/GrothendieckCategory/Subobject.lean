@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subobjects in Grothendieck abelian categories
 
@@ -53,7 +50,7 @@ lemma mono_of_isColimit_monoOver : Mono f := by
   let α : F ⋙ MonoOver.forget _ ⋙ Over.forget _ ⟶ (Functor.const _).obj X :=
     { app j := (F.obj j).obj.hom }
   have := NatTrans.mono_of_mono_app α
-  exact colim.map_mono' α hc (isColimitConstCocone J X) f (by simpa using hf)
+  exact colim.map_mono α hc (isColimitConstCocone J X) f (by simpa using hf)
 
 /-- If `C` is a Grothendieck abelian category, `X : C`, if `F : J ⥤ MonoOver X` is a
 functor from a filtered category `J`, the colimit of `F` (computed in `C`) gives
@@ -124,7 +121,7 @@ lemma exists_isIso_of_functor_from_monoOver
     subobjectMk_of_isColimit_eq_iSup F hc f hf] at h
   let s (j : J) : Subobject X := Subobject.mk (F.obj j).obj.hom
   have h' : Function.Surjective (fun (j : J) ↦ (⟨s j, _, rfl⟩ : Set.range s)) := by
-    rintro ⟨_, j, rfl⟩
+    rintro ⟨-, j, rfl⟩
     exact ⟨j, rfl⟩
   obtain ⟨σ, hσ⟩ := h'.hasRightInverse
   have hs : HasCardinalLT (Set.range s) κ :=

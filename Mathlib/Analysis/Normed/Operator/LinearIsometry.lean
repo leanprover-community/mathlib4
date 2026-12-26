@@ -12,11 +12,6 @@ public import Mathlib.Analysis.Normed.Group.Uniform
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.DFinsupp
 
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Semi-)linear isometries
 
@@ -173,7 +168,7 @@ theorem coe_mk (f : E →ₛₗ[σ₁₂] E₂) (hf) : ⇑(mk f hf) = f :=
   rfl
 
 theorem coe_injective : @Injective (E →ₛₗᵢ[σ₁₂] E₂) (E → E₂) (fun f => f) := by
-  rintro ⟨_⟩ ⟨_⟩
+  rintro ⟨-⟩ ⟨-⟩
   simp
 
 /-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
@@ -313,7 +308,7 @@ theorem coe_toContinuousLinearMap : ⇑f.toContinuousLinearMap = f :=
   rfl
 
 @[simp]
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] {g : α → E} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] {g : X → E} :
     Continuous (f ∘ g) ↔ Continuous g :=
   f.isometry.comp_continuous_iff
 
@@ -901,7 +896,9 @@ theorem toContinuousLinearMap_toLinearIsometry :
 
 theorem coe_coe : ⇑(e : E ≃SL[σ₁₂] E₂) = e := rfl
 
-theorem coe_coe'' : ⇑(e : E →SL[σ₁₂] E₂) = e := rfl
+theorem coe_coe' : ⇑(e : E →SL[σ₁₂] E₂) = e := rfl
+
+@[deprecated (since := "2026-11-23")] alias coe_coe'' := LinearIsometryEquiv.coe_coe'
 
 theorem map_zero : e 0 = 0 :=
   e.toLinearEquiv.map_zero
@@ -989,14 +986,14 @@ theorem image_sphere (x : E) (r : ℝ) : e '' Metric.sphere x r = Metric.sphere 
 theorem image_closedBall (x : E) (r : ℝ) : e '' Metric.closedBall x r = Metric.closedBall (e x) r :=
   e.toIsometryEquiv.image_closedBall x r
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 @[simp]
-theorem comp_continuousOn_iff {f : α → E} {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {f : X → E} {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.isometry.comp_continuousOn_iff
 
 @[simp]
-theorem comp_continuous_iff {f : α → E} : Continuous (e ∘ f) ↔ Continuous f :=
+theorem comp_continuous_iff {f : X → E} : Continuous (e ∘ f) ↔ Continuous f :=
   e.isometry.comp_continuous_iff
 
 instance completeSpace_map (p : Submodule R E) [CompleteSpace p] :

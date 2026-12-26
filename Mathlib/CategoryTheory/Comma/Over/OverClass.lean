@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Typeclasses for `S`-objects and `S`-morphisms
 

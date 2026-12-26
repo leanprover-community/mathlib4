@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Set.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order structures and monotonicity lemmas for `Set`
 -/

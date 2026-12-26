@@ -46,12 +46,12 @@ Finally We use induction to prove there is an injective map from `k[X_0,...,X_{s
 to `k[X_0,...,X_(n-1)]/I`.The case `n=0` is trivial.
 For `n+1`, if `I = 0` there is nothing to do.
 Otherwise, `hom2` induces a map `φ` by quotient kernel.
-We use the inductive hypothesis on k[X_1,...,X_n] and the kernel of `hom2` to get `s, g`.
+We use the inductive hypothesis on `k[X_1,...,X_n]` and the kernel of `hom2` to get `s, g`.
 Composing `φ` and `g` we get the desired map since both `φ` and `g` are injective and integral.
 
 ## References
 
-* <https://stacks.math.columbia.edu/tag/00OW>
+* {url}`https://stacks.math.columbia.edu/tag/00OW`
 
 ## TODO
 
@@ -185,7 +185,8 @@ variable (I : Ideal (MvPolynomial (Fin (n + 1)) k))
 /-- `hom1` is a homomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]/φ(T(I))`,
 where `φ` is the isomorphism from `k[X_0,...X_{n-1}]` to `k[X_1,...X_n][X]`. -/
 private noncomputable abbrev hom1 : MvPolynomial (Fin n) k →ₐ[MvPolynomial (Fin n) k]
-    (MvPolynomial (Fin n) k)[X] ⧸ (I.map <| varChange f).map (finSuccEquiv k n).toRingHom :=
+    (MvPolynomial (Fin n) k)[X] ⧸ (I.map (varChange f).toRingHom).map
+      (finSuccEquiv k n).toRingHom :=
   (Quotient.mkₐ (MvPolynomial (Fin n) k) (map (finSuccEquiv k n).toRingHom
     (map (varChange f).toRingHom I))).comp
   (Algebra.ofId (MvPolynomial (Fin n) k) ((MvPolynomial (Fin n) k)[X]))
@@ -205,10 +206,10 @@ private noncomputable abbrev eqv1 :
   ((I.map (varChange f).toRingHom).map (finSuccEquiv k n).toRingHom)
     (I.map (varChange f).toRingHom) (finSuccEquiv k n).symm <| by
   set g := (finSuccEquiv k n)
-  have : g.symm.toRingEquiv.toRingHom.comp g = RingHom.id _ :=
+  have : g.symm.toRingHom.comp g = RingHom.id _ :=
     g.toRingEquiv.symm_toRingHom_comp_toRingHom
   calc
-    _ = Ideal.map ((RingHom.id _).comp <| varChange f) I := by simp
+    _ = Ideal.map ((RingHom.id _).comp (varChange f)) I := by simp
     _ = (I.map (varChange f)).map (RingHom.id _) := by simp
     _ = (I.map (varChange f)).map (g.symm.toAlgHom.toRingHom.comp g.toRingHom) := by
       exact congr(Ideal.map $(this.symm) (I.map (varChange f).toRingHom))
@@ -221,15 +222,11 @@ private noncomputable abbrev eqv2 :
       MvPolynomial (Fin (n + 1)) k ⧸ I :=
   quotientEquivAlg (R₁ := k) (I.map (varChange f).toRingHom) I (varChange f).symm <| by
   calc
-    _ = I.map ((varChange f).symm.toRingHom.comp (varChange f)) := by
-      have : (varChange f).symm.toRingHom.comp (varChange f) = RingHom.id _ :=
+    _ = I.map ((varChange f).symm.toRingHom.comp (varChange f).toRingHom) := by
+      have : (varChange f).symm.toRingHom.comp (varChange f).toRingHom = RingHom.id _ :=
         RingEquiv.symm_toRingHom_comp_toRingHom _
       rw [this, Ideal.map_id]
-    _ = _ := by
-      simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
-        AlgEquiv.symm_toEquiv_eq_symm, RingEquiv.toRingHom_eq_coe, ← Ideal.map_map,
-        AlgEquiv.toRingEquiv_toRingHom]
-      rfl
+    _ = _ := by simp [← Ideal.map_map]
 
 /-- `hom2` is the composition of maps above, from `k[X_0,...X_(n-1)]` to `k[X_0,...X_n]/I`. -/
 private noncomputable def hom2 : MvPolynomial (Fin n) k →ₐ[k] MvPolynomial (Fin (n + 1)) k ⧸ I :=
@@ -260,7 +257,7 @@ theorem exists_integral_inj_algHom_of_quotient (I : Ideal (MvPolynomial (Fin n) 
     by_contra ne
     have eq := eq_C_of_isEmpty (a - b)
     have ne : (a - b).coeff 0 ≠ 0 := fun h ↦ h ▸ eq ▸ sub_ne_zero_of_ne ne <| map_zero _
-    obtain ⟨c, _, eqr⟩ := isUnit_iff_exists.mp ne.isUnit
+    obtain ⟨c, -, eqr⟩ := isUnit_iff_exists.mp ne.isUnit
     have one : c • (a - b) = 1 := by
       rw [MvPolynomial.smul_eq_C_mul, eq, ← map_mul, eqr, MvPolynomial.C_1]
     exact hi ((eq_top_iff_one I).mpr (one ▸ I.smul_of_tower_mem c hab))
@@ -272,7 +269,7 @@ theorem exists_integral_inj_algHom_of_quotient (I : Ideal (MvPolynomial (Fin n) 
     · obtain ⟨f, fi, fne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot eqi
       set ϕ := kerLiftAlg <| hom2 f I
       have := Quotient.nontrivial_iff.mpr hi
-      obtain ⟨s, _, g, injg, intg⟩ := hd (ker <| (RingHomClass.toRingHom <| hom2 f I))
+      obtain ⟨s, _, g, injg, intg⟩ := hd (hom2 f I).ker
         (ker_ne_top _)
       exact ⟨s, by lia, ϕ.comp g, (ϕ.coe_comp g) ▸ (kerLiftAlg_injective _).comp injg,
         intg.trans g.toRingHom ϕ.toRingHom (hom2_isIntegral f I fne fi).kerLift⟩
@@ -290,11 +287,10 @@ theorem exists_integral_inj_algHom_of_fg : ∃ s, ∃ g : (MvPolynomial (Fin s) 
     Function.Injective g ∧ g.IsIntegral := by
   obtain ⟨n, f, fsurj⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp fin
   set ϕ := quotientKerAlgEquivOfSurjective fsurj
-  obtain ⟨s, _, g, injg, intg⟩ := exists_integral_inj_algHom_of_quotient
-    (ker (RingHomClass.toRingHom f)) (ker_ne_top _)
+  obtain ⟨s, -, g, injg, intg⟩ := exists_integral_inj_algHom_of_quotient
+    f.ker (ker_ne_top _)
   use s, ϕ.toAlgHom.comp g
-  simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EmbeddingLike.comp_injective,
-    AlgHom.toRingHom_eq_coe]
+  simp only [AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EmbeddingLike.comp_injective]
   exact ⟨injg, intg.trans _ _ (isIntegral_of_surjective _ ϕ.surjective)⟩
 
 /-- For a finitely generated algebra `A` over a field `k`,

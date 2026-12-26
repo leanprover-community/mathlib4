@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Order.Floor.Ring
 
 import Mathlib.Algebra.ContinuedFractions.Translations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions
 
@@ -107,7 +104,7 @@ theorem stream_succ_of_int (a : ℤ) (n : ℕ) :
   induction n with
   | zero =>
     refine IntFractPair.stream_eq_none_of_fr_eq_zero (IntFractPair.stream_zero (a : K)) ?_
-    simp only [IntFractPair.of, Int.fract_intCast]
+    simp [IntFractPair.of]
   | succ n ih => exact IntFractPair.succ_nth_stream_eq_none_iff.mpr (Or.inl ih)
 
 theorem exists_succ_nth_stream_of_fr_zero {ifp_succ_n : IntFractPair K}
@@ -286,7 +283,7 @@ theorem of_s_succ (n : ℕ) : (of v).s.get? (n + 1) = (of (fract v)⁻¹).s.get?
       of_terminatedAt_n_iff_succ_nth_intFractPair_stream_eq_none, stream_succ h, ←
       of_terminatedAt_n_iff_succ_nth_intFractPair_stream_eq_none, terminatedAt_iff_s_none]
   · obtain ⟨p, hp⟩ := Option.ne_none_iff_exists'.mp h₁
-    obtain ⟨p', hp'₁, _⟩ := exists_succ_get?_stream_of_gcf_of_get?_eq_some hp
+    obtain ⟨p', hp'₁, -⟩ := exists_succ_get?_stream_of_gcf_of_get?_eq_some hp
     have Hp := get?_of_eq_some_of_succ_get?_intFractPair_stream hp'₁
     rw [← stream_succ h] at hp'₁
     rw [Hp, get?_of_eq_some_of_succ_get?_intFractPair_stream hp'₁]
@@ -304,7 +301,7 @@ are all equal to `a`.
 -/
 theorem convs'_of_int (a : ℤ) : (of (a : K)).convs' n = a := by
   induction n with
-  | zero => simp only [zeroth_conv'_eq_h, of_h_eq_floor, floor_intCast]
+  | zero => simp
   | succ =>
     rw [convs', of_h_eq_floor, floor_intCast, add_eq_left]
     exact convs'Aux_succ_none ((of_s_of_int K a).symm ▸ Stream'.Seq.get?_nil 0) _

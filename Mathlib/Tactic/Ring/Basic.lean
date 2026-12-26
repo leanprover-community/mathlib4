@@ -9,9 +9,6 @@ public meta import Mathlib.Algebra.Order.Ring.Unbundled.Rat -- for the `Ord Rat`
 public meta import Mathlib.Tactic.Ring.Common
 public import Mathlib.Tactic.Ring.Common
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `ring` tactic
 
@@ -361,12 +358,12 @@ lemma smul_eq_mul {α : Type*} [Mul α] {a a' : α} (h : a = a') (b : α) : a �
 
 theorem Nat.smul_eq_mul {n n' : ℕ} {r : R} (hr : n = r) (hn : n' = n) (a : R) : n' • a = r * a := by
   subst_vars
-  simp only [nsmul_eq_mul]
+  simp
 
 theorem Int.smul_eq_mul {R} {n n' : ℤ} {r : R} [CommRing R] (hr : n = r) (hn : n' = n) (a : R) :
     n' • a = r * a := by
   subst_vars
-  simp only [zsmul_eq_mul]
+  simp
 
 /-- Turn coefficient data into a NormNum.Result. -/
 def RatCoeff.toResult {a : Q($α)} : RatCoeff a → NormNum.Result a

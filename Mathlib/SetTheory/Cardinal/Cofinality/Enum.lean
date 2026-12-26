@@ -9,9 +9,6 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Basic
 public import Mathlib.SetTheory.Ordinal.Family
 public import Mathlib.SetTheory.Ordinal.Univ
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Enumerating a cofinal set
 
@@ -141,7 +138,7 @@ theorem enum_eq_iff {f : α → α} : Subtype.val ∘ enum s hs = f ↔ StrictMo
     rfl
 
 theorem enum_range {f : α → α} (hf : StrictMono f) :
-    enum (range f) (isCofinal_range_of_strictMono hf) = hf.orderIso := by
+    enum (range f) hf.isCofinal_range_of_wellFoundedLT = hf.orderIso := by
   ext x
   apply congrFun (enum_eq_iff.2 ⟨?_, ?_⟩)
   · exact (Subtype.val_strictMono _).comp (OrderIso.strictMono _)

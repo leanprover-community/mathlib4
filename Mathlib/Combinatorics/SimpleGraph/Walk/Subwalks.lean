@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subwalks
 
@@ -83,13 +80,13 @@ lemma isSubwalk_nil_iff {u v u'} (p : G.Walk u v) :
   cases p with
   | nil =>
     constructor
-    · rintro ⟨_ | _, _, ⟨⟩⟩
+    · rintro ⟨- | -, -, ⟨⟩⟩
       simp
-    · rintro ⟨rfl, _, _⟩
+    · rintro ⟨rfl, -, -⟩
       simp
   | cons h p =>
     constructor
-    · rintro ⟨_ | _, _, h⟩ <;> simp at h
+    · rintro ⟨- | _, _, h⟩ <;> simp at h
     · rintro ⟨rfl, rfl, ⟨⟩⟩
 
 lemma nil_isSubwalk_iff_exists {u' u v} (q : G.Walk u v) :
@@ -180,6 +177,11 @@ lemma isSubwalk_antisymm {u v} {p₁ p₂ : G.Walk u v} (h₁ : p₁.IsSubwalk p
     p₁ = p₂ := by
   rw [isSubwalk_iff_support_isInfix] at h₁ h₂
   exact ext_support <| List.infix_antisymm h₁ h₂
+
+instance : IsPartialOrder (G.Walk u v) IsSubwalk where
+  refl := isSubwalk_rfl
+  trans _ _ _ := .trans
+  antisymm _ _ := isSubwalk_antisymm
 
 @[simp]
 theorem IsSubwalk.support_subset {u v u' v' : V} {p₁ : G.Walk u v} {p₂ : G.Walk u' v'}

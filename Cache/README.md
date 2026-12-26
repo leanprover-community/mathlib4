@@ -57,6 +57,12 @@ endpoint with `MATHLIB_CACHE_GET_URL`. `get` requests
 `{endpoint}/f/{hash}.ltar`; `stage` writes the `.ltar` files flat into the
 staging directory, so the upload adds the `f/` segment.
 
+The endpoint replaces the `master` container in the read chain (see
+[Trust-ordered containers](#trust-ordered-containers)). The variable has no
+effect on the `forks` container: on a fork commit, `get` reads the endpoint
+first and then the fork cache of that commit from the public cache endpoint.
+On a fork, pass `--cache-from=master` to read only the endpoint.
+
 Example:
 
 ```bash
@@ -125,7 +131,7 @@ lake exe cache get --cache-from=master,forks
 | Variable                         | Description                        | Default                                         |
 |----------------------------------|------------------------------------|-------------------------------------------------|
 | `MATHLIB_CACHE_DIR`              | Directory for cached `.ltar` files | `$XDG_CACHE_HOME/mathlib` or `~/.cache/mathlib` |
-| `MATHLIB_CACHE_GET_URL`          | Download from this single URL as a flat namespace (see [Operating an external cache](#operating-an-external-cache)) | unset |
+| `MATHLIB_CACHE_GET_URL`          | Download the `master` cache from this single URL as a flat namespace (see [Operating an external cache](#operating-an-external-cache)) | unset |
 | `MATHLIB_USE_LAKE_CACHE`         | `1` or `true` selects `--lake-cache` for `get` and `get!`; `get-` fails. Uploads and other commands are unaffected. | unset |
 
 An empty value means unset. The upload variables are internal to mathlib CI;
@@ -354,8 +360,9 @@ security warning to stderr. This happens when:
    artifacts of whichever recent fork commit(s) it finds cached.
 2. **`--scope=` is passed** — you are reading from a specific commit's
    namespace instead of the repo's default trust chain.
-3. **`--cache-from` widens the read chain** — you are explicitly telling the tool
-   to trust containers beyond the repo default.
+3. **`--cache-from` selects a list that is not a prefix of the default read chain.**
+   On a fork, `--cache-from=master` drops the fallback and stays silent.
+   `--cache-from=forks` skips `master` and triggers a warning.
 4. **`--repo` overrides the detected git remote** — you are reading cache for a
    different repository than the Mathlib checkout's git remote.
 

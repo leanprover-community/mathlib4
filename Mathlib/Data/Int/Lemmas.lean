@@ -9,9 +9,6 @@ public import Mathlib.Data.Int.Bitwise
 public import Mathlib.Data.Int.Order.Lemmas
 public import Mathlib.Order.Interval.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Miscellaneous lemmas about the integers
 

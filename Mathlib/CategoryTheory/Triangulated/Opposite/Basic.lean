@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Shift.Pullback
 
 import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The shift on the opposite category of a pretriangulated category
 

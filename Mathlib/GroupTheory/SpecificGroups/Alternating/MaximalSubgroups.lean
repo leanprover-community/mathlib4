@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Perm.MaximalSubgroups
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Maximal subgroups of the alternating group
 
 * `alternatingGroup.isCoatom_stabilizer`: if neither `s : Set α` nor its complement is empty,
@@ -23,11 +20,11 @@ Compare with `Equiv.Perm.isCoatom_stabilizer` for the case of the permutation gr
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `alternatingGroup α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `alternatingGroup α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the _imprimitive case_.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 
@@ -53,7 +50,7 @@ theorem exists_mem_stabilizer_isThreeCycle_of_two_lt_ncard
   obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := hs
   refine ⟨swap a b * swap a c, ?_, isThreeCycle_swap_mul_swap_same hab hac hbc⟩
   rw [mem_stabilizer_set_iff_subset_smul_set s.toFinite, subset_smul_set_iff]
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   aesop
 
 theorem exists_mem_stabilizer_isThreeCycle
@@ -267,8 +264,6 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl {s : Set α}
     hB.subsingleton_of_stabilizer_lt_of_subset hB_not_le_sc hG hBs
   -- Step 4 : sᶜ ⊆ B : A block which is not a subsingleton contains `sᶜ`.
   suffices IsMultiplyPretransitive (↥(alternatingGroup α)) α (s.ncard + 1) by
-    have : ¬ B ⊆ s := fun h ↦ hB' (hB_not_le_s B hB h)
-    have : ¬ B ⊆ sᶜ := fun h ↦ hB' (hB_not_le_sc B hB h)
     apply hB.compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl
       hG.le <;> grind
   have := isMultiplyPretransitive α

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Type synonym for linear map convolutive ring and intrinsic star
 
 This files provides the type synonym `WithConv` which we will use in later files
@@ -43,7 +40,7 @@ meta def delabToConv : Delab := delabApp
 
 variable {R A B C : Type*}
 
-lemma ofConv_toConv (x : A) : ofConv (toConv x) = x := rfl
+@[simp] lemma ofConv_toConv (x : A) : ofConv (toConv x) = x := rfl
 @[simp] lemma toConv_ofConv (x : WithConv A) : toConv (ofConv x) = x := rfl
 
 lemma ofConv_surjective : Function.Surjective (@ofConv A) :=

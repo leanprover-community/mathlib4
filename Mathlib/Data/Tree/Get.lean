@@ -9,9 +9,6 @@ public import Mathlib.Data.Num.Basic
 public import Mathlib.Data.Ordering.Basic
 public import Mathlib.Data.Tree.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binary tree get operation
 

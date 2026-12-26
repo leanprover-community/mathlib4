@@ -8,9 +8,6 @@ module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.Independence.Kernel.IndepFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Independence of sets of sets and measure spaces (σ-algebras)
 

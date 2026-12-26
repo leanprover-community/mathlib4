@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Smooth.Locus
 public import Mathlib.RingTheory.Unramified.Locus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Etale locus of an algebra
 
@@ -102,17 +99,17 @@ lemma isOpen_etaleLocus : IsOpen (etaleLocus R A) := by
 lemma basicOpen_subset_etaleLocus_iff_etale {f : A} :
     ↑(PrimeSpectrum.basicOpen f) ⊆ etaleLocus R A ↔ Algebra.Etale R (Localization.Away f) := by
   rw [basicOpen_subset_etaleLocus_iff]
-  refine ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
+  exact ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
 
 lemma etaleLocus_eq_univ_iff_etale :
     etaleLocus R A = Set.univ ↔ Algebra.Etale R A := by
   rw [etaleLocus_eq_univ_iff]
-  refine ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
+  exact ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
 
 lemma exists_etale_of_isEtaleAt
     (P : Ideal A) [P.IsPrime] [IsEtaleAt R P] :
     ∃ f ∉ P, Algebra.Etale R (Localization.Away f) := by
-  obtain ⟨_, ⟨_, ⟨r, rfl⟩, rfl⟩, hpr, hr⟩ :=
+  obtain ⟨-, ⟨-, ⟨r, rfl⟩, rfl⟩, hpr, hr⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open
       (show ⟨P, ‹_›⟩ ∈ etaleLocus R A by assumption) isOpen_etaleLocus
   exact ⟨r, hpr, ⟨basicOpen_subset_etaleLocus_iff.mp hr, .of_isLocalizationAway r⟩⟩

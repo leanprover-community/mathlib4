@@ -10,16 +10,10 @@ public import Mathlib.Algebra.Group.Int.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Tactic.DeriveFintype  -- shake: keep (deriving handlers not tracked yet)
 
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Multiset.Defs
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sign type
 
-This file defines the type of signs $\{-1, 0, 1\}$ and its basic arithmetic instances.
+This file defines the type of signs $`\{-1, 0, 1\}` and its basic arithmetic instances.
 -/
 
 @[expose] public section
@@ -141,6 +135,9 @@ instance : BoundedOrder SignType where
     #adaptation_note /-- https://github.com/leanprover/lean4/pull/6053
     Added `by exact`, but don't understand why it was needed. -/
     by exact LE.of_neg
+
+@[simp] theorem bot_eq_neg_one : (⊥ : SignType) = -1 := rfl
+@[simp] theorem top_eq_one : (⊤ : SignType) = 1 := rfl
 
 instance : HasDistribNeg SignType where
   neg_neg := by rintro ⟨_⟩ <;> rfl
@@ -405,4 +402,4 @@ theorem Right.sign_neg [AddRightStrictMono α] (a : α) :
 end AddGroup
 
 theorem Int.sign_eq_sign (n : ℤ) : Int.sign n = SignType.sign n := by
-  obtain (n | _) | _ := n <;> simp [sign, negSucc_lt_zero]
+  obtain (n | -) | - := n <;> simp [sign, negSucc_lt_zero]

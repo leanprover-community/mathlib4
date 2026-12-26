@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
 import Mathlib.Geometry.Manifold.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Tangent bundles
 
 This file defines the tangent bundle as a `C^n` vector bundle.
@@ -104,7 +101,7 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E (atlas H M) where
     refine (contDiffOn_fderiv_coord_change (n := 0) i j).continuousOn.comp
       (i.val.continuousOn_extend.mono ?_) ?_
     · rw [i.val.extend_source]; exact inter_subset_left
-    exact mapsTo_iff_image_subset.2 (i.val.extend_image_source_inter j.val).subset
+    exact .of_image_subset (i.val.extend_image_source_inter j.val).subset
   coordChange_comp := by
     have : IsManifold I (0 + 1) M := by simpa
     rintro i j k x ⟨⟨hxi, hxj⟩, hxk⟩ v

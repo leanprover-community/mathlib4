@@ -167,8 +167,8 @@ abbrev AdicCompletion.transitionMap {m n : ℕ} (hmn : m ≤ n) := factorPow I M
 
 /-- The completion of a module with respect to an ideal.
 
-This is Hausdorff but not necessarily complete: a classical sufficient condition for
-completeness is that `I` be finitely generated [Stacks, 05GG]. -/
+This is Hausdorff but not necessarily complete: a classical sufficient condition for completeness is
+that `I` be finitely generated [Stacks, 05GG](https://stacks.math.columbia.edu/tag/05GG). -/
 def AdicCompletion : Type _ :=
   { f : ∀ n : ℕ, M ⧸ (I ^ n • ⊤ : Submodule R M) //
     ∀ {m n} (hmn : m ≤ n), AdicCompletion.transitionMap I M hmn (f n) = f m }
@@ -409,7 +409,7 @@ instance : IsHausdorff I (AdicCompletion I M) where
     · simp only [val_smul_apply, val_zero]
       induction x.val n using Quotient.inductionOn with | _ a
       exact SModEq.zero.2 <| smul_mem_smul hr mem_top
-    · simp only [val_add_apply, hx, val_zero_apply, hy, add_zero]
+    · simp [val_add_apply, hx, val_zero_apply, hy]
 
 @[simp]
 theorem transitionMap_comp_eval_apply {m n : ℕ} (hmn : m ≤ n) (x : AdicCompletion I M) :
@@ -519,9 +519,7 @@ theorem isAdicCauchy_iff (f : ℕ → M) :
     induction n, hmn using Nat.le_induction with
     | base => rfl
     | succ n hmn ih =>
-        trans
-        · exact ih
-        · refine SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
+        exact ih.trans <| SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
 
 /-- Construct `I`-adic Cauchy sequence from sequence satisfying the successive Cauchy condition. -/
 @[simps]
@@ -909,7 +907,7 @@ theorem le_jacobson [IsAdicComplete I R] : I ≤ Ring.jacobson R := by
     convert Ideal.sub_mem _ this (Ideal.mul_mem_left _ (1 + -(x * y)) hL) using 1
     ring
   cases n
-  · simp only [Ideal.one_eq_top, pow_zero, mem_top]
+  · simp
   · rw [← neg_sub _ (1 : R), neg_mul, mul_geom_sum, neg_sub, sub_sub, add_comm (_ ^ _), ← sub_sub,
       sub_self, zero_sub, @neg_mem_iff, mul_pow]
     exact Ideal.mul_mem_right _ (I ^ _) (Ideal.pow_mem_pow hx _)

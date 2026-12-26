@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Localization
 import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 import Mathlib.RingTheory.ChainOfDivisors
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dedekind domains and ideals
 
@@ -242,7 +239,7 @@ theorem exist_integer_multiples_notMem {J : Ideal A} (hJ : J ≠ ⊤) {ι : Type
   have hI0 : I ≠ 0 := spanFinset_ne_zero.mpr ⟨j, hjs, hjf⟩
   -- We claim the multiplier `a` we're looking for is in `I⁻¹ \ (J / I)`.
   suffices ↑J / I < I⁻¹ by
-    obtain ⟨_, a, hI, hpI⟩ := lt_iff_le_and_exists_mem_notMem.mp this
+    obtain ⟨-, a, hI, hpI⟩ := lt_iff_le_and_exists_mem_notMem.mp this
     rw [mem_inv_iff hI0] at hI
     refine ⟨a, fun i hi => ?_, ?_⟩
     -- By definition, `a ∈ I⁻¹` multiplies elements of `I` into elements of `1`,
@@ -252,7 +249,7 @@ theorem exist_integer_multiples_notMem {J : Ideal A} (hJ : J ≠ ⊤) {ι : Type
       -- And if all `a`-multiples of `I` are an element of `J`,
       -- then `a` is actually an element of `J / I`, contradiction.
       refine (mem_div_iff_of_ne_zero hI0).mpr fun y hy => Submodule.span_induction ?_ ?_ ?_ ?_ hy
-      · rintro _ ⟨i, hi, rfl⟩; exact hpI i hi
+      · rintro - ⟨i, hi, rfl⟩; exact hpI i hi
       · rw [mul_zero]; exact Submodule.zero_mem _
       · intro x y _ _ hx hy; rw [mul_add]; exact Submodule.add_mem _ hx hy
       · intro b x _ hx; rw [mul_smul_comm]; exact Submodule.smul_mem _ b hx
@@ -455,7 +452,7 @@ theorem map_prime_of_equiv {R : Type*} [CommRing R] [IsDedekindDomain R]
     (f : T ≃+* R) {I : Ideal T} (hI : Prime I) (h : I ≠ ⊥) : Prime (I.map f.toRingHom) := by
   rw [prime_iff_isPrime h] at hI
   exact (prime_iff_isPrime <|
-    (I.map_eq_bot_iff_of_injective (f := (f : T →+* R)) f.injective).not.2 h).2
+    (I.map_eq_bot_iff_of_injective (f := f.toRingHom) f.injective).not.2 h).2
     (map_isPrime_of_equiv _)
 
 end Ideal
@@ -581,13 +578,13 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism between `HeightOneSpectrum`s of isomorphic rings. -/
 @[simps]
 def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpectrum S) where
-  toFun := HeightOneSpectrum.comap e.symm e.symm.surjective
-  invFun := HeightOneSpectrum.comap e e.surjective
+  toFun := HeightOneSpectrum.comap e.symm.toRingHom e.symm.surjective
+  invFun := HeightOneSpectrum.comap e.toRingHom e.surjective
   left_inv x := by ext; simp
   right_inv x := by
     ext
     rw [← Ideal.map_comap_eq_self_of_equiv e x.asIdeal]
-    simp only [comap_asIdeal, Ideal.mem_comap, RingHom.coe_coe, Ideal.symm_apply_mem_of_equiv_iff]
+    simp
 
 theorem RingEquiv.nontrivial_heightOneSpectrum {R S : Type*} [CommRing R] [CommRing S]
     [Nontrivial (HeightOneSpectrum S)] (e : R ≃+* S) : Nontrivial (HeightOneSpectrum R) :=
@@ -658,8 +655,8 @@ variable [IsDedekindDomain R] (f : R ⧸ I ≃+* A ⧸ J)
 /-- The bijection between ideals of `R` dividing `I` and the ideals of `A` dividing `J` induced by
   an isomorphism `f : R/I ≅ A/J`. -/
 def idealFactorsEquivOfQuotEquiv : { p : Ideal R | p ∣ I } ≃o { p : Ideal A | p ∣ J } := by
-  have f_surj : Function.Surjective (f : R ⧸ I →+* A ⧸ J) := f.surjective
-  have fsym_surj : Function.Surjective (f.symm : A ⧸ J →+* R ⧸ I) := f.symm.surjective
+  have f_surj : Function.Surjective f.toRingHom := f.surjective
+  have fsym_surj : Function.Surjective f.symm.toRingHom := f.symm.surjective
   refine OrderIso.ofHomInv (idealFactorsFunOfQuotHom f_surj) (idealFactorsFunOfQuotHom fsym_surj)
     ?_ ?_
   · simpa using! idealFactorsFunOfQuotHom_comp fsym_surj f_surj
