@@ -72,7 +72,7 @@ lemma divisor_apply {f : 𝕜 → E} (hf : MeromorphicOn f U) (hz : z ∈ U) :
 
 /-- The divisor of a function `f` evaluates to zero if `f` is not meromorphic. -/
 @[simp] theorem divisor_eq_zero_of_not_meromorphicOn {f : 𝕜 → E} (hf : ¬ MeromorphicOn f U) :
-    divisor f U z = 0 := by
+    divisor f U = 0 := by
   unfold divisor
   aesop
 
