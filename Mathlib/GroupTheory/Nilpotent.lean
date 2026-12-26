@@ -97,7 +97,7 @@ def upperCentralSeriesStep : Subgroup G where
   inv_mem' {x} hx y := by
     specialize hx y⁻¹
     rw [commutatorElement_def, mul_assoc, inv_inv] at hx ⊢
-    exact Subgroup.Normal.mem_comm inferInstance hx
+    exact Subgroup.Normal.mem_comm hx
 
 @[to_additive]
 theorem mem_upperCentralSeriesStep (x : G) :
@@ -1153,7 +1153,7 @@ theorem Group.IsNilpotent.exists_normal_index_eq_of_dvd_card [IsNilpotent G] {k 
       · refine ⟨m'', Nat.eq_of_mul_eq_mul_right hp.pos ?_⟩
         grind [N.card_eq_card_quotient_mul_card_subgroup]
     use K.comap (QuotientGroup.mk' N)
-    simp [index_comap, normal_comap, hKcard]
+    simp [index_comap, Normal.comap, hKcard]
 
 /-- A finite nilpotent group has normal subgroups of every possible cardinality. -/
 theorem Group.IsNilpotent.exists_normal_card_eq_of_dvd_card [IsNilpotent G] {n : ℕ}
