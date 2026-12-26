@@ -161,7 +161,7 @@ theorem MonotoneOn.countable_not_continuousWithinAt (hf : MonotoneOn f s) :
   exact continuousWithinAt_iff_continuous_left'_right'.2 ⟨h'x xs, hx xs⟩
 
 /-- In a second countable space, the set of points where a monotone function is not continuous
-is at most countable. -/
+is at most countable. This is often known as *Froda's theorem*. -/
 theorem Monotone.countable_not_continuousAt (hf : Monotone f) :
     Set.Countable {x | ¬ContinuousAt f x} := by
   simpa [continuousWithinAt_univ] using (hf.monotoneOn univ).countable_not_continuousWithinAt
