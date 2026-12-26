@@ -19,16 +19,13 @@ as internals of other proofs.
 ## Main declarations
 
 * `Finset.mulDysonETransform`: The Dyson e-transform. Replaces `(s, t)` by
-  `(s ∪ e • t, t ∩ e⁻¹ • s)`. The additive version preserves `|s ∩ [1, m]| + |t ∩ [1, m - e]|`.
+  `(s ∪ e • t, t ∩ e⁻¹ • s)`. It preserves `|s ∩ u| + |t ∩ e⁻¹ • u|` for every finite set `u`
+  (see `Finset.mulDysonETransform.card_inter_add_card_inter`).
 * `Finset.mulETransformLeft`/`Finset.mulETransformRight`: Replace `(s, t)` by
   `(s ∩ s • e, t ∪ e⁻¹ • t)` and `(s ∪ s • e, t ∩ e⁻¹ • t)`. Preserve (together) the sum of
   the cardinalities (see `Finset.MulETransform.card`). In particular, one of the two transforms
   increases the sum of the cardinalities and the other one decreases it. See
   `le_or_lt_of_add_le_add` and around.
-
-## TODO
-
-Prove the invariance property of the Dyson e-transform.
 -/
 
 @[expose] public section
@@ -67,6 +64,17 @@ theorem mulDysonETransform.card :
   dsimp
   rw [← card_smul_finset e (_ ∩ _), smul_finset_inter, smul_inv_smul, inter_comm,
     card_union_add_card_inter, card_smul_finset]
+
+/-- The Dyson e-transform preserves `|s ∩ u| + |t ∩ e⁻¹ • u|`. -/
+@[to_additive /-- The Dyson e-transform preserves `|s ∩ u| + |t ∩ (-e +ᵥ u)|`. -/]
+theorem mulDysonETransform.card_inter_add_card_inter (u : Finset α) :
+    ((mulDysonETransform e x).1 ∩ u).card + ((mulDysonETransform e x).2 ∩ e⁻¹ • u).card =
+      (x.1 ∩ u).card + (x.2 ∩ e⁻¹ • u).card := by
+  simp only [mulDysonETransform_fst, mulDysonETransform_snd]
+  rw [← card_smul_finset e (_ ∩ _ ∩ _), ← card_smul_finset e (x.2 ∩ _)]
+  simp only [smul_finset_inter, smul_inv_smul]
+  rw [inter_comm (e • x.2) x.1, union_inter_distrib_right, inter_inter_distrib_right,
+    card_union_add_card_inter]
 
 set_option backward.defeqAttrib.useBackward true in
 @[to_additive (attr := simp)]
