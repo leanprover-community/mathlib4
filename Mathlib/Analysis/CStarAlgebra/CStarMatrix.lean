@@ -262,15 +262,15 @@ def mapₗ [Semiring R] [Semiring S] {σ : R →+* S} [AddCommMonoid A] [AddComm
   map_smul' r M := by ext; simp
 
 @[simp]
-protected theorem map_add [Add B] {M : CStarMatrix m n A} {f g : A → B} : 
+protected theorem map_add [Add B] {M : CStarMatrix m n A} {f g : A → B} :
     M.map (f + g) = M.map f + M.map g := by ext; simp
 
 @[simp]
-protected theorem map_sub [Sub B] {M : CStarMatrix m n A} {f g : A → B} : 
+protected theorem map_sub [Sub B] {M : CStarMatrix m n A} {f g : A → B} :
     M.map (f - g) = M.map f - M.map g := by ext; simp
 
 @[simp]
-protected theorem map_smul [SMul R B] {M : CStarMatrix m n A} {r : R} {f : A → B} : 
+protected theorem map_smul [SMul R B] {M : CStarMatrix m n A} {r : R} {f : A → B} :
     M.map (r • f) = r • M.map f := by ext; simp
 
 section decidable

@@ -154,7 +154,7 @@ variable (A₁) in
 /-- The identity bundled as a CP map. -/
 @[simps!]
 protected def id : A₁ →CP A₁ :=
-  { LinearMap.id with   
+  { LinearMap.id with
     map_cstarMatrix_nonneg' k M hM := by simp [hM] }
 
 /-- The composition of two CP maps, as a CP map. -/
@@ -169,7 +169,7 @@ protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃
 --@[simp]
 --lemma toLinearMap_apply {f : A₁ →CP A₂} {a : A₁} : f.toLinearMap a = f a := rfl
 
-lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) : 
+lemma comp_assoc (f : A₃ →CP A₄) (g : A₂ →CP A₃) (h : A₁ →CP A₂) :
     (f.comp g).comp h = f.comp (g.comp h) := rfl
 
 @[simp]
@@ -204,14 +204,14 @@ instance : SMul ℕ (A₁ →CP A₂) where
       change 0 ≤ M.map 0
       simp
     | succ n ih =>
-      simp only [add_nsmul, one_smul, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, 
-        LinearMap.coe_add, LinearMap.coe_smul, coe_toLinearMap, CStarMatrix.map_add, 
+      simp only [add_nsmul, one_smul, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom,
+        LinearMap.coe_add, LinearMap.coe_smul, coe_toLinearMap, CStarMatrix.map_add,
         CStarMatrix.map_smul]
-      exact add_nonneg (smul_nonneg (Nat.zero_le n) (map_cstarMatrix_nonneg f M h)) 
+      exact add_nonneg (smul_nonneg (Nat.zero_le n) (map_cstarMatrix_nonneg f M h))
         (map_cstarMatrix_nonneg f M h)
 
 @[simp]
-lemma add_toLinearMap (f g : A₁ →CP A₂) : 
+lemma add_toLinearMap (f g : A₁ →CP A₂) :
     (f + g).toLinearMap = f.toLinearMap + g.toLinearMap := rfl
 
 @[simp]
