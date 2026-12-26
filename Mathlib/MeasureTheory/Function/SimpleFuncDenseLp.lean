@@ -144,7 +144,7 @@ theorem tendsto_approxOn_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hf 
   apply tendsto_approxOn_Lp_eLpNorm' hf h₀ hp hμ
   rwa [← eLpNorm_eq_eLpNorm' hp_zero hp_ne_top hsub]
 
-theorem memLp_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
+theorem memLp_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     (hf : MemLp f p μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
     (hi₀ : MemLp (fun _ => y₀) p μ) (n : ℕ) : MemLp (approxOn f fmeas s y₀ h₀ n) p μ := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -183,7 +183,7 @@ theorem memLp_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : 
         ((approxOn f fmeas s y₀ h₀ n).aestronglyMeasurable.sub aestronglyMeasurable_const) this
     _ < ∞ := eLpNorm_add_lt_top hf' hf'
 
-theorem tendsto_approxOn_range_Lp_eLpNorm [BorelSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
+theorem tendsto_approxOn_range_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : eLpNorm f p μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
@@ -192,14 +192,14 @@ theorem tendsto_approxOn_range_Lp_eLpNorm [BorelSpace E] {f : β → E} (hp_ne_t
   · filter_upwards with x using subset_closure (by simp)
   · simpa using hf
 
-theorem memLp_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
+theorem memLp_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
     MemLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) p μ :=
   memLp_approxOn fmeas hf (y₀ := 0) (by simp) MemLp.zero n
 
-theorem tendsto_approxOn_range_Lp [BorelSpace E] {f : β → E} [hp : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞)
-    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
-    (hf : MemLp f p μ) :
+theorem tendsto_approxOn_range_Lp [OpensMeasurableSpace E] {f : β → E} [hp : Fact (1 ≤ p)]
+    (hp_ne_top : p ≠ ∞) {μ : Measure β} (fmeas : Measurable f)
+    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) :
     Tendsto
       (fun n =>
         (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
@@ -250,8 +250,9 @@ theorem tendsto_approxOn_L1_eNorm [OpensMeasurableSpace E] {f : β → E} (hf : 
 
 @[deprecated (since := "2026-11-06")] alias tendsto_approxOn_L1_enorm := tendsto_approxOn_L1_eNorm
 
-theorem integrable_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
+theorem integrable_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s)
+    [SeparableSpace s]
     (hi₀ : Integrable (fun _ => y₀) μ) (n : ℕ) : Integrable (approxOn f fmeas s y₀ h₀ n) μ := by
   rw [← memLp_one_iff_integrable] at hf hi₀ ⊢
   exact memLp_approxOn fmeas hf h₀ hi₀ n
@@ -267,8 +268,8 @@ theorem tendsto_approxOn_range_L1_eNorm [OpensMeasurableSpace E] {f : β → E} 
 @[deprecated (since := "2026-11-06")]
 alias tendsto_approxOn_range_L1_enorm := tendsto_approxOn_range_L1_eNorm
 
-theorem integrable_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    [SeparableSpace (range f ∪ {0} : Set E)] (hf : Integrable f μ) (n : ℕ) :
+theorem integrable_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)] (hf : Integrable f μ) (n : ℕ) :
     Integrable (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) μ :=
   integrable_approxOn fmeas hf _ (integrable_zero _ _ _) n
 
@@ -432,8 +433,10 @@ section Instances
 
 /-! Simple functions in Lp space form a `NormedSpace`. -/
 
-protected theorem eq' {f g : Lp.simpleFunc E p μ} : (f : α →ₘ[μ] E) = (g : α →ₘ[μ] E) → f = g :=
+protected theorem eq {f g : Lp.simpleFunc E p μ} : (f : α →ₘ[μ] E) = (g : α →ₘ[μ] E) → f = g :=
   Subtype.ext ∘ Subtype.ext
+
+@[deprecated (since := "2026-11-23")] protected alias eq' := MeasureTheory.Lp.simpleFunc.eq
 
 /-! Implementation note:  If `Lp.simpleFunc E p μ` were defined as a `𝕜`-submodule of `Lp E p μ`,
 then the next few lemmas, putting a normed `𝕜`-group structure on `Lp.simpleFunc E p μ`, would be
@@ -569,7 +572,7 @@ protected theorem memLp (f : Lp.simpleFunc E p μ) : MemLp (toSimpleFunc f) p μ
 
 theorem toLp_toSimpleFunc (f : Lp.simpleFunc E p μ) :
     toLp (toSimpleFunc f) (simpleFunc.memLp f) = f :=
-  simpleFunc.eq' (Classical.choose_spec f.property)
+  simpleFunc.eq (Classical.choose_spec f.property)
 
 theorem toSimpleFunc_toLp (f : α →ₛ E) (hfi : MemLp f p μ) : toSimpleFunc (toLp f hfi) =ᵐ[μ] f := by
   rw [← AEEqFun.mk_eq_mk]; exact Classical.choose_spec (toLp f hfi).property
