@@ -291,12 +291,12 @@ noncomputable def finitaryExtensiveTopCatAux (Z : TopCat.{u})
   have h₁ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inl) =
       f ⁻¹' Set.range Sum.inl := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro - ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
     · rintro x ⟨⟨⟩, hx⟩; exact ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   have h₂ : Set.range (TopCat.pullbackFst f (TopCat.binaryCofan ↧PUnit ↧PUnit).inr) =
       f ⁻¹' Set.range Sum.inr := by
     apply le_antisymm
-    · rintro _ ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
+    · rintro - ⟨x, rfl⟩; exact ⟨PUnit.unit, x.property.symm⟩
     · rintro x ⟨⟨⟩, hx⟩; exact ⟨⟨⟨x, PUnit.unit⟩, hx.symm⟩, rfl⟩
   refine ((TopCat.binaryCofan_isColimit_iff _).mpr ⟨?_, ?_, ?_⟩).some
   · refine ⟨(Homeomorph.prodPUnit Z).isEmbedding.comp .subtypeVal, ?_⟩
@@ -375,7 +375,7 @@ theorem finitaryExtensive_of_reflective
       · rintro ⟨⟨⟩⟩ <;> rfl
       · rintro ⟨⟨⟩⟩ ⟨j⟩ ⟨⟨rfl : _ = j⟩⟩ <;> simp
     rw [this]
-    rintro Z ⟨_ | _⟩ f <;> dsimp <;> infer_instance
+    rintro Z ⟨- | -⟩ f <;> dsimp <;> infer_instance
   refine ((FinitaryExtensive.vanKampen _ (colimit.isColimit <| pair X Y ⋙ _)).map_reflective
     adj).of_iso (IsColimit.uniqueUpToIso ?_ ?_)
   · exact isColimitOfPreserves Gl (colimit.isColimit _)
@@ -408,7 +408,7 @@ theorem finitaryExtensive_of_preserves_and_reflects (F : C ⥤ D) [FinitaryExten
   refine IsVanKampenColimit.of_iso ?_ (hc.uniqueUpToIso (coprodIsCoprod X Y)).symm
   have (i : Discrete WalkingPair) (Z : C) (f : Z ⟶ X ⨿ Y) :
     PreservesLimit (cospan f ((BinaryCofan.mk coprod.inl coprod.inr).ι.app i)) F := by
-    rcases i with ⟨_ | _⟩ <;> dsimp <;> infer_instance
+    rcases i with ⟨- | -⟩ <;> dsimp <;> infer_instance
   exact (FinitaryExtensive.vanKampen _
     (isColimitOfPreserves F (coprodIsCoprod X Y))).of_mapCocone F
 

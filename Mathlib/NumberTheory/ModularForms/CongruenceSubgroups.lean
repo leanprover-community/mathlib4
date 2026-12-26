@@ -158,7 +158,7 @@ theorem Gamma1_le_Gamma0 (N : ℕ) : Gamma1 N ≤ Gamma0 N :=
 
 theorem Gamma_le_Gamma1 (N : ℕ) : Gamma N ≤ Gamma1 N := by
   intro A hA
-  rcases Gamma_mem.mp hA with ⟨ha, _, hc, hd⟩
+  rcases Gamma_mem.mp hA with ⟨ha, -, hc, hd⟩
   exact (Gamma1_mem N A).mpr ⟨ha, hd, hc⟩
 
 theorem Gamma_le_Gamma0 (N : ℕ) : Gamma N ≤ Gamma0 N :=
