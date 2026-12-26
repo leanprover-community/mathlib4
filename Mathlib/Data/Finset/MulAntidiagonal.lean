@@ -5,9 +5,9 @@ Authors: Floris van Doorn, Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 public import Mathlib.Algebra.Order.Monoid.Defs
 public import Mathlib.Data.Set.MulAntidiagonal
-public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 /-! # Multiplication antidiagonal as a `Finset`.
 
@@ -16,7 +16,6 @@ of an element in `s` and an element in `t` that multiply to `a`,
 given that `s` and `t` are well-ordered. -/
 
 @[expose] public section
-
 
 namespace Set
 
@@ -67,7 +66,7 @@ variable {hs ht a} {u : Set α} {hu : u.IsPWO} {x : α × α}
 
 @[to_additive (attr := simp)]
 theorem mem_mulAntidiagonal : x ∈ mulAntidiagonal hs ht a ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 * x.2 = a := by
-  simp only [mulAntidiagonal, Set.Finite.mem_toFinset, Set.mem_mulAntidiagonal]
+  simp [mulAntidiagonal]
 
 @[to_additive]
 theorem mulAntidiagonal_mono_left (h : u ⊆ s) : mulAntidiagonal hu ht a ⊆ mulAntidiagonal hs ht a :=

@@ -1,17 +1,19 @@
 /-
 Copyright (c) 2025 Štěpán Holub. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Štěpán Holub
+Authors: Štěpán Holub, Daniel Liao
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Order.Lattice.Nat
-public import Mathlib.Tactic.TacticAnalysis.Declarations
+
+import Mathlib.Algebra.Order.Group.Nat
 
 /-! # Periods of words (Lists)
 
 This file defines the notion of a period of a word (list) and proves the Periodicity Lemma.
+It also provides the correspondence between periods and *repetitions* (`n`-fold
+concatenations `(replicate n l).flatten`), and a `Decidable` instance for `HasPeriod`.
 
 ## Implementation notes
 
@@ -21,7 +23,6 @@ Equivalent characterizations in terms of indices and modular arithmetic are also
 ## Tags
 
 periodicity lemma, Fine-Wilf theorem, period, periodicity
-
 -/
 
 @[expose] public section
@@ -34,12 +35,16 @@ namespace List
 /--
 `HasPeriod w p`, means that the list `w` has the period `p`,
 which can be seen in two equivalent ways:
-· The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
+* The list `w` starts again after the prefix of length `p`. That is, `w` overlaps with itself
   with offset `p`.
-· The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+* The element of `w` at index `i` is the same as the element at index `i + p`, for all `i`
+
 The definition is given in terms of the self-overlap.
 -/
 def HasPeriod (w : List α) (p : ℕ) : Prop := w <+: take p w ++ w
+
+instance [DecidableEq α] (w : List α) (p : ℕ) : Decidable (w.HasPeriod p) :=
+  inferInstanceAs <| Decidable <| w <+: w.take p ++ w
 
 /-- This is the equivalent definition of `HasPeriod w p` by indices. -/
 lemma hasPeriod_iff_getElem? {p : ℕ} {w : List α} :
@@ -50,8 +55,6 @@ lemma hasPeriod_iff_getElem? {p : ℕ} {w : List α} :
     have i1 : j < w.length := by lia
     have i2 : j + p < w.length := by lia
     have min : p < w.length := by lia
-    have : j + p - (List.take p w).length = j := by
-      simp_all [min_eq_left_of_lt]
     simp_all [getElem_append_right, IsPrefix.getElem pref, min_eq_left_of_lt]
   · intro lhs
     rw [HasPeriod]
@@ -68,8 +71,10 @@ lemma hasPeriod_zero (w : List α) : HasPeriod w 0 := by
   simp [HasPeriod]
 
 @[simp]
-lemma hasPeriod_of_length_le (w : List α) (p : ℕ) (large : w.length ≤ p) : HasPeriod w p := by
-  rw [HasPeriod]; simp_all [(take_eq_self_iff w).mpr large]
+lemma HasPeriod.of_length_le {w : List α} {p : ℕ} (large : w.length ≤ p) : HasPeriod w p := by
+  rw [HasPeriod]; simp [(take_eq_self_iff w).mpr large]
+
+@[deprecated (since := "2026-12-19")] alias hasPeriod_of_length_le := HasPeriod.of_length_le
 
 lemma hasPeriod_empty (p : ℕ) : HasPeriod ([] : List α) p := by
   simp
@@ -134,12 +139,12 @@ lemma HasPeriod.drop_prefix {w : List α} (p : ℕ) (per : HasPeriod w p) :
   rw [← prefix_append_right_inj (take p w)]
   simp_all [HasPeriod, take_append_drop]
 
-/-- If `w` has a period `p`, and we extend it to the left by its prefix whose length divides `p`,
-then the resulting word also has a period `p`. -/
+/-- If `w` has a period `p`, and we extend it to the left by its prefix whose length is a
+multiple of `p`, then the resulting word also has a period `p`. -/
 lemma HasPeriod.take_append (p n : ℕ) (w : List α) (dvd : p ∣ n)
     (len : n ≤ w.length) (per : HasPeriod w p) : HasPeriod (take n w ++ w) p := by
   rcases Nat.eq_zero_or_pos p with rfl | p_pos
-  · simp_all [HasPeriod]
+  · simp [HasPeriod]
   rcases Nat.eq_zero_or_pos n with rfl | pos
   · simp_all
   rw [hasPeriod_iff_forall_getElem?_mod]
@@ -175,13 +180,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
     (per_q : HasPeriod w q) (per_plus : HasPeriod w (k + q)) :
     HasPeriod (drop q w) k := by
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
-  simp only [length_drop, getElem?_drop]
-  intro i i_lt
-  calc
-     w[q + i]? = w[i + q]? := congrArg (getElem? w) (add_comm q i)
-     _ = w[i]? := (per_q i (by lia)).symm
-     _ = w[i + (k + q)]? := per_plus i (by lia)
-     _ = w[q + (i + k)]? := congr_arg (getElem? w) (by lia)
+  grind
 
 /-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
@@ -210,7 +209,7 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
         exact per_q.drop_of_hasPeriod_add (this ▸ per_p)
       have per_q' : HasPeriod (drop q w) q := by
         apply @HasPeriod.factor _ (take q w) (drop q w) [] q
-        all_goals simp_all
+        simp_all
       have gcd_stable : (p - q).gcd q = p.gcd q := gcd_sub_self_left (le_of_lt q_lt_p)
       have drop_len : q ≤ (drop q w).length := by
         rw [length_drop]
@@ -230,7 +229,60 @@ theorem HasPeriod.gcd {w : List α} {p q : ℕ} (per_p : HasPeriod w p) (per_q :
       · exact (gcd_stable ▸ IH).take_append (p.gcd q) q (drop q w)
           (gcd_dvd_right p q) drop_len
   termination_by (q, p)
-  decreasing_by
-    all_goals grind
+
+/-! ### Periods of repeated lists
+
+The two directions of the correspondence between periods and repetitions: the `n`-fold
+repetition `(replicate n l).flatten` has period `l.length`, and conversely a list with
+period `p` and length exactly `r * p` is the `r`-fold repetition of its length-`p` prefix.
+-/
+
+/-- If `w` has period `p` and `p` divides `w.length`, then the `n`-fold repetition of `w`
+has period `p`. -/
+lemma HasPeriod.flatten_replicate {p : ℕ} {w : List α} (hw : w.HasPeriod p)
+    (hp : p ∣ w.length) (n : ℕ) : (replicate n w).flatten.HasPeriod p := by
+  match n with
+  | 0 => simp
+  | 1 => simpa using hw
+  | n + 2 =>
+    have ih := hw.flatten_replicate hp (n + 1)
+    have htake : (replicate (n + 1) w).flatten.take w.length = w := by
+      rw [replicate_succ, flatten_cons, take_append_of_le_length le_rfl, take_length]
+    have hlen : w.length ≤ (replicate (n + 1) w).flatten.length := by
+      simpa using Nat.le_mul_of_pos_left w.length (Nat.succ_pos n)
+    have h := ih.take_append p w.length (replicate (n + 1) w).flatten hp hlen
+    rw [htake] at h
+    rwa [replicate_succ, flatten_cons]
+
+lemma hasPeriod_flatten_replicate_iff {p n : ℕ} {w : List α} (hp : p ∣ w.length)
+    (hn : n ≠ 0) :
+    (replicate n w).flatten.HasPeriod p ↔ w.HasPeriod p := by
+  refine ⟨fun h ↦ h.infix ?_, fun hw ↦ hw.flatten_replicate hp n⟩
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
+  rw [replicate_succ]
+  exact (prefix_append _ _).isInfix
+
+/-- A list with period `p` and length `r * p` is the `r`-fold repetition of its
+length-`p` prefix. -/
+lemma HasPeriod.eq_flatten_replicate {w : List α} {p r : ℕ} (hper : w.HasPeriod p)
+    (hlen : w.length = r * p) : w = (replicate r (w.take p)).flatten := by
+  induction r generalizing w with
+  | zero => simp_all
+  | succ r ih =>
+    obtain rfl | hr := r.eq_zero_or_pos
+    · simp
+      lia
+    · have hdrop_per : (w.drop p).HasPeriod p := hper.infix (drop_suffix p w).isInfix
+      have hdrop_len : (w.drop p).length = r * p := by
+        rw [length_drop, hlen, Nat.succ_mul, Nat.add_sub_cancel]
+      have hp_le : p ≤ (w.drop p).length := by
+        rw [hdrop_len]; exact Nat.le_mul_of_pos_left p hr
+      have hroot : (w.drop p).take p = w.take p := by
+        rw [prefix_iff_eq_take.mp (hper.drop_prefix p), take_take, min_eq_left hp_le]
+      calc w = w.take p ++ w.drop p := (take_append_drop p w).symm
+        _ = w.take p ++ (replicate r ((w.drop p).take p)).flatten := by
+          rw [← ih hdrop_per hdrop_len]
+        _ = w.take p ++ (replicate r (w.take p)).flatten := by rw [hroot]
+        _ = (replicate (r + 1) (w.take p)).flatten := by rw [replicate_succ, flatten_cons]
 
 end List

@@ -5,9 +5,8 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-public import Mathlib.Topology.Algebra.Module.Equiv
 public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
 /-! # Weak topologies on modules
 
@@ -31,12 +30,12 @@ bilinear form. To consider the weak topology on `E'` induced by `B'`, in practic
 type synonym `E` with an instance `TopologicalSpace E := .induced (B' · ·) Pi.topologicalSpace`.
 It would then be tempting to create theorems such as:
 
-```lean
+```code lean
 example (y : F) : Continuous (fun x : E ↦ B' x y) := sorry
 ```
 
-However, this statement contains an abuse of the the definitional equality `E := E'` since `x : E`,
-but `B'` has domain `E'`. Moreover, one might be tempted to say that `B'.IsWeak`, but this is
+However, this statement contains an abuse of the definitional equality `E := E'` since `x : E`, but
+`B'` has domain `E'`. Moreover, one might be tempted to say that `B'.IsWeak`, but this is
 impossible because the domain of `B'` is `E'`, which is equipped with the incorrect topology.
 Instead, what one should do is to first define a new bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜` by
 composing `B'` with the linear equivalence between `E` and `E'`, and then establish `B.IsWeak`.
@@ -45,9 +44,9 @@ confidence that the statements are type correct.
 
 ## Main definitions
 
-+ `LinearMap.IsWeak`: a typeclass expressing that the topology on `E` is the weak topology induced
+* `LinearMap.IsWeak`: a typeclass expressing that the topology on `E` is the weak topology induced
   by the bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`.
-+ `LinearMap.IsWeak.eval`: the evaluation map `F →ₗ[𝕜] StrongDual 𝕜 E` sending `y : F` to the
+* `LinearMap.IsWeak.eval`: the evaluation map `F →ₗ[𝕜] StrongDual 𝕜 E` sending `y : F` to the
   continuous linear functional `(B · y)`.
 
 ## Main results
@@ -60,7 +59,6 @@ We prove the following results characterizing the weak topology:
   it suffices that its compositions with pairing with `B` at all points `y : F` is continuous.
 * `LinearMap.IsWeak.tendsto_iff_forall_eval_tendsto`: Convergence in `WeakBilin B` can be
   characterized in terms of convergence of the evaluations at all points `y : F`.
-
 -/
 
 @[expose] public section
@@ -94,14 +92,14 @@ theorem coeFn_continuous : Continuous (B · ·) :=
 lemma continuous_eval (y : F) : Continuous (B · y) :=
   continuous_pi_iff.mp (coeFn_continuous B) _
 
-/-- A map `f : α → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
+/-- A map `f : X → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
 for each `y : F`. -/
-lemma continuous_of_continuous_eval {α : Type*} [TopologicalSpace α]
-    {f : α → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
+lemma continuous_of_continuous_eval {X : Type*} [TopologicalSpace X]
+    {f : X → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
     Continuous f :=
   hB.eq_induced ▸ continuous_induced_rng.mpr (continuous_pi_iff.mpr hf)
 
-lemma continuous_iff {α : Type*} [TopologicalSpace α] {f : α → E} :
+lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E} :
     Continuous f ↔ ∀ y, Continuous (fun x ↦ B (f x) y) :=
   ⟨fun _ ↦ by fun_prop, hB.continuous_of_continuous_eval⟩
 
@@ -131,12 +129,15 @@ protected theorem congr [AddCommMonoid E'] [Module 𝕜 E']
     B'.IsWeak where
   eq_induced := by
     rw [e.symm.toHomeomorph.induced_eq.symm]
-    apply congr(TopologicalSpace.induced e.symm $(hB.eq_induced)).trans
+    apply congr(TopologicalSpace.induced e.symm $hB.eq_induced).trans
     simp_rw [induced_compose, ← hBB', induced_to_pi]
     rw [f.toEquiv.iInf_congr]
     simp
 
-/-- Map `F` into the topological dual of `E` with the weak topology induced by `F` -/
+set_option fun_prop.projDefaultTransparency true in
+/-- Map `F` into the topological dual of `E` with the weak topology induced by `B`.
+If `𝕜` is a field, prefer `LinearMap.IsCompatibleDual.toStrongDual` instead. -/
+@[simps! apply_apply]
 def eval [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] : F →ₗ[𝕜] StrongDual 𝕜 E where
   toFun f := ⟨B.flip f, by fun_prop⟩
   map_add' _ _ := by ext; simp
@@ -149,7 +150,7 @@ theorem continuousAdd [ContinuousAdd 𝕜] : ContinuousAdd E where
     let t₁ : TopologicalSpace E := .induced (B · ·) Pi.topologicalSpace
     have : B.IsWeak := ⟨rfl⟩
     rw [hB.eq_induced, continuous_induced_rng]
-    simp only [Function.comp_def, map_add, add_apply]
+    simp only [Function.comp_def, map_add, LinearMap.add_apply]
     fun_prop
 
 include hB in
@@ -160,7 +161,7 @@ theorem continuousSMul [ContinuousSMul 𝕜 𝕜] : ContinuousSMul 𝕜 E where
     let t₁ : TopologicalSpace E := .induced (B · ·) Pi.topologicalSpace
     have : B.IsWeak := ⟨rfl⟩
     rw [hB.eq_induced, continuous_induced_rng]
-    simp only [Function.comp_def, map_smul, smul_apply]
+    simp only [Function.comp_def, map_smul, LinearMap.smul_apply]
     fun_prop
 
 /-- `E` is a `IsTopologicalAddGroup` when `E` is equipped with a `LinearMap.IsWeak` topology. -/
@@ -172,7 +173,7 @@ theorem isTopologicalAddGroup {𝕜 E F : Type*} [CommRing 𝕜] [TopologicalSpa
     let t₁ : TopologicalSpace E := .induced (B · ·) Pi.topologicalSpace
     have : B.IsWeak := ⟨rfl⟩
     rw [hB.eq_induced, continuous_induced_rng, continuous_pi_iff]
-    simp_rw [Function.comp_apply, map_neg, neg_apply, ← map_neg (B _)]
+    simp_rw [Function.comp_apply, map_neg, LinearMap.neg_apply, ← map_neg (B _)]
     fun_prop
 
 end LinearMap.IsWeak

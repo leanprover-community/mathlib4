@@ -127,7 +127,7 @@ theorem Ioi_subset_Ici_iff [DenselyOrdered α] : Ioi b ⊆ Ici a ↔ a ≤ b := 
   obtain ⟨c, bc, ca⟩ : ∃ c, b < c ∧ c < a := exists_between (not_le.mp ba)
   exact lt_irrefl _ (ca.trans_le (h bc))
 
-/-! ### Two infinite intervals -/
+/-! ## Two infinite intervals -/
 
 @[to_dual]
 theorem Iic_union_Ioi_of_le (h : a ≤ b) : Iic b ∪ Ioi a = univ :=
@@ -161,7 +161,7 @@ theorem Iic_union_Ioi : Iic a ∪ Ioi a = univ :=
 theorem Iio_union_Ioi : Iio a ∪ Ioi a = {a}ᶜ :=
   ext fun _ => lt_or_lt_iff_ne
 
-/-! ### A finite and an infinite interval -/
+/-! ## A finite and an infinite interval -/
 
 theorem Ioo_union_Ioi (h : c < max a b) : Ioo a b ∪ Ioi c = Ioi (min a c) := by
   grind
@@ -218,7 +218,15 @@ theorem Icc_union_Ici_eq_Ici (h : a ≤ b) : Icc a b ∪ Ici b = Ici a :=
 theorem Icc_union_Ici (h : c ≤ max a b) : Icc a b ∪ Ici c = Ici (min a c) := by
   grind
 
-/-! ### An infinite and a finite interval -/
+theorem Ioo_union_Ioi_eq_Ioi_sdiff_singleton (a_le_b : a ≤ b) :
+    Ioo a b ∪ Ioi b = Ioi a \ {b} := by
+  simp [← Ioc_union_Ioi_eq_Ioi a_le_b, union_sdiff_distrib]
+
+theorem Ico_union_Ioi_eq_Ici_sdiff_singleton (a_le_b : a ≤ b) :
+    Ico a b ∪ Ioi b = Ici a \ {b} := by
+  simp [← Icc_union_Ioi_eq_Ici a_le_b, union_sdiff_distrib]
+
+/-! ## An infinite and a finite interval -/
 
 theorem Iic_subset_Iio_union_Icc : Iic b ⊆ Iio a ∪ Icc a b := fun x hx =>
   (lt_or_ge x a).elim (fun hxa => Or.inl hxa) fun hxa => Or.inr ⟨hxa, hx⟩
@@ -280,7 +288,15 @@ theorem Iic_union_Ico_eq_Iio (h : a < b) : Iic a ∪ Ico a b = Iio b :=
   Subset.antisymm (fun _ hx => hx.elim (fun hx' => lt_of_le_of_lt hx' h) And.right)
     Iio_subset_Iic_union_Ico
 
-/-! ### Two finite intervals, `I?o` and `Ic?` -/
+theorem Iio_union_Ioo_eq_Iio_sdiff_singleton (a_le_b : a ≤ b) :
+    Iio a ∪ Ioo a b = Iio b \ {a} := by
+  simp [← Iio_union_Ico_eq_Iio a_le_b, union_sdiff_distrib]
+
+theorem Iio_union_Ioc_eq_Iic_sdiff_singleton (a_le_b : a ≤ b) :
+    Iio a ∪ Ioc a b = Iic b \ {a} := by
+  simp [← Iio_union_Icc_eq_Iic a_le_b, union_sdiff_distrib]
+
+/-! ## Two finite intervals, `I?o` and `Ic?` -/
 
 theorem Ioo_subset_Ioo_union_Ico : Ioo a c ⊆ Ioo a b ∪ Ico b c := fun x hx =>
   (lt_or_ge x b).elim (fun hxb => Or.inl ⟨hx.1, hxb⟩) fun hxb => Or.inr ⟨hxb, hx.2⟩
@@ -328,7 +344,7 @@ theorem Ioo_union_Icc_eq_Ioc (h₁ : a < b) (h₂ : b ≤ c) : Ioo a b ∪ Icc b
     (fun _ hx => hx.elim (fun hx => ⟨hx.1, hx.2.le.trans h₂⟩) fun hx => ⟨h₁.trans_le hx.1, hx.2⟩)
     Ioc_subset_Ioo_union_Icc
 
-/-! ### Two finite intervals, `I?c` and `Io?` -/
+/-! ## Two finite intervals, `I?c` and `Io?` -/
 
 @[to_dual none]
 theorem Ioo_subset_Ioc_union_Ioo : Ioo a c ⊆ Ioc a b ∪ Ioo b c := fun x hx =>
@@ -378,7 +394,7 @@ theorem Ioc_union_Ioc' (h₁ : c ≤ b) (h₂ : a ≤ d) : Ioc a b ∪ Ioc c d =
     ((min_le_left ..).trans (h₂.trans (le_max_right ..)))
     ((min_le_left ..).trans (h₁.trans (le_max_right ..)))
 
-/-! ### Two finite intervals with a common point -/
+/-! ## Two finite intervals with a common point -/
 
 @[to_dual none]
 theorem Ioo_subset_Ioc_union_Ico : Ioo a c ⊆ Ioc a b ∪ Ico b c :=
@@ -440,7 +456,23 @@ theorem Ioo_subset_Ioo_union_Ioo (h₁ : a ≤ a₁) (h₂ : c < b) (h₃ : b₁
   (lt_or_ge x b).elim (fun hxb => Or.inl ⟨lt_of_le_of_lt h₁ hx.1, hxb⟩)
     fun hxb => Or.inr ⟨lt_of_lt_of_le h₂ hxb, lt_of_lt_of_le hx.2 h₃⟩
 
-/-! ### Intersection, difference, complement -/
+theorem Ioo_union_Ioo_eq_Ioo_sdiff_singleton (a_le_b : a ≤ b) (b_le_c : b ≤ c) :
+    Ioo a b ∪ Ioo b c = Ioo a c \ {b} := by
+  grind
+
+theorem Ico_union_Ioo_eq_Ico_sdiff_singleton (a_le_b : a ≤ b) (b_le_c : b ≤ c) :
+    Ico a b ∪ Ioo b c = Ico a c \ {b} := by
+  simp [← Ico_union_Ico_eq_Ico a_le_b b_le_c, union_sdiff_distrib]
+
+theorem Ico_union_Ioc_eq_Icc_sdiff_singleton (a_le_b : a ≤ b) (b_le_c : b ≤ c) :
+    Ico a b ∪ Ioc b c = Icc a c \ {b} := by
+  simp [← Icc_union_Icc_eq_Icc a_le_b b_le_c, union_sdiff_distrib]
+
+theorem Ioo_union_Ioc_eq_Ioc_sdiff_singleton (a_le_b : a ≤ b) (b_le_c : b ≤ c) :
+    Ioo a b ∪ Ioc b c = Ioc a c \ {b} := by
+  simp [← Ioc_union_Ioc_eq_Ioc a_le_b b_le_c, union_sdiff_distrib]
+
+/-! ## Intersection, difference, complement -/
 
 @[to_dual (attr := simp)]
 theorem Ioi_inter_Ioi : Ioi a ∩ Ioi b = Ioi (a ⊔ b) :=

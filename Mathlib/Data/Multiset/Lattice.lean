@@ -17,7 +17,6 @@ via `to_dual`.
 
 @[expose] public section
 
-
 namespace Multiset
 
 variable {α : Type*}
@@ -48,7 +47,7 @@ theorem sup_singleton {a : α} : ({a} : Multiset α).sup = a := sup_bot_eq _
 
 @[to_dual (attr := simp)]
 theorem sup_add (s₁ s₂ : Multiset α) : (s₁ + s₂).sup = s₁.sup ⊔ s₂.sup :=
-  Eq.trans (by simp [sup]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [sup]) (fold_add ..)
 
 @[to_dual (attr := simp) le_inf]
 theorem sup_le {s : Multiset α} {a : α} : s.sup ≤ a ↔ ∀ b ∈ s, b ≤ a :=
@@ -84,7 +83,7 @@ theorem sup_ndinsert (a : α) (s : Multiset α) : (ndinsert a s).sup = a ⊔ s.s
 theorem nodup_sup_iff {α : Type*} [DecidableEq α] {m : Multiset (Multiset α)} :
     m.sup.Nodup ↔ ∀ a : Multiset α, a ∈ m → a.Nodup := by
   induction m using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons _ _ h => simp [h]
 
 end Multiset

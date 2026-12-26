@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
-public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
 public import Mathlib.CategoryTheory.Localization.StructuredArrow
 
 /-!
@@ -20,7 +19,6 @@ then it has a pointwise right derived functor.
 
 Note: the file `Mathlib/CategoryTheory/Functor/Derived/PointwiseLeftDerived.lean` was obtained
 by dualizing this file. These two files should be kept in sync.
-
 -/
 
 @[expose] public section
@@ -107,7 +105,6 @@ section
 
 variable {F L}
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `L : C ⥤ D` is a localization functor for `W` and `e : F ≅ L ⋙ G` is an isomorphism,
 then `e.hom` makes `G` a pointwise left Kan extension of `F` along `L` at `L.obj Y`
 for any `Y : C`. -/
@@ -141,7 +138,7 @@ def isPointwiseLeftKanExtensionAtOfIsoOfIsLocalization
   uniq s m hm := by
     have := hm (CostructuredArrow.mk (𝟙 (L.obj Y)))
     dsimp at this m hm ⊢
-    simp only [← this, map_id, comp_id, Iso.inv_hom_id_app_assoc]
+    simp [← this]
 
 /-- If `L` is a localization functor for `W` and `e : F ≅ L ⋙ G` is an isomorphism,
 then `e.hom` makes `G` a pointwise left Kan extension of `F` along `L`. -/

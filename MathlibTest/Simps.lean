@@ -1,10 +1,17 @@
-import Mathlib.Algebra.Group.Defs
-import Mathlib.Algebra.Notation.Defs
-import Mathlib.Tactic.Simps
-import Mathlib.Lean.Exception
-import Mathlib.Logic.Equiv.Defs
-import Mathlib.Data.Prod.Basic
-import Mathlib.Tactic.Common
+module
+
+public meta import Mathlib.Lean.Exception
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Notation.Defs
+public import Mathlib.Data.Prod.Basic
+public import Mathlib.Logic.Equiv.Defs
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Simps
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+@[expose] public section
 
 -- set_option trace.simps.debug true
 -- set_option trace.simps.verbose true
@@ -15,9 +22,8 @@ set_option backward.defeqAttrib.useBackward true
 open Lean Meta Elab Term Command Simps
 
 /-- Tests whether `declName` has the `@[simp]` attribute in `env`. -/
-def hasSimpAttribute (env : Environment) (declName : Name) : Bool :=
+meta def hasSimpAttribute (env : Environment) (declName : Name) : Bool :=
   simpExtension.getState env |>.lemmaNames.contains <| .decl declName
-
 
 structure Foo1 : Type where
   Projone : Nat
@@ -48,7 +54,6 @@ def Foo2.Simps.elim (α : Type _) : Foo2 α → α × α := fun x ↦ (x.elim.1,
 
 initialize_simps_projections Foo2
 
-
 /--
 trace: [simps.verbose] The projections for this structure have already been initialized by a previous invocation of `initialize_simps_projections` or `@[simps]`.
     Generated projections for Foo2:
@@ -56,7 +61,6 @@ trace: [simps.verbose] The projections for this structure have already been init
 -/
 #guard_msgs in
 initialize_simps_projections Foo2
-
 
 @[simps]
 def Foo2.foo2 : Foo2 Nat := ⟨(0, 0)⟩
@@ -85,9 +89,9 @@ run_cmd liftTermElabM do
   guard <| state.2.map (·.4) == #[true, false, true]
   guard <| state.2.map (·.5) == #[false, false, false]
 
-structure Top (α β : Type _) extends Left α, Right α β
+structure Top' (α β : Type _) extends Left α, Right α β
 
-initialize_simps_projections Top
+initialize_simps_projections Top'
 
 structure NewTop (α β : Type _) extends Right α β, Left α
 
@@ -102,7 +106,6 @@ class Something (α : Type _) where
 
 instance {α : Type _} [Something α] : Add α :=
   ⟨fun x y ↦ Something.op x y y⟩
-
 
 initialize_simps_projections Something
 
@@ -332,7 +335,6 @@ run_cmd liftTermElabM do
   guard <| env.find? `let3_snd |>.isSome
   guard <| env.find? `let4_snd |>.isSome
 
-
 namespace specify
 -- todo: error when naming arguments
 @[simps fst] def specify1 : ℕ × ℕ × ℕ := (1, 2, 3)
@@ -407,7 +409,6 @@ example {α} {b : Bool} {x} (h : (⟨3, 5⟩ : MyProd _ _) = x) : (@test α).ext
   (by intro x; simp [Equiv'.left_inv _ _]),
   (by intro x; simp [Equiv'.right_inv _ _])⟩
 
-
 example {α β γ : Type} (f : α ≃ β) (g : β ≃ γ) (x : α) {z : γ} (h : g.toFun (f.toFun x) = z) :
   (f.trans g).toFun x = z := by
   dsimp only [Equiv'.trans_toFun]
@@ -422,7 +423,6 @@ example (n : ℕ) : myNatEquiv.toFun (myNatEquiv.toFun <| myNatEquiv.invFun n) =
 
 @[simps +simpRhs] def succeed_without_simplification_possible : ℕ ≃ ℕ :=
   ⟨fun n ↦ n, fun n ↦ n, by intro n; rfl, by intro n; rfl⟩
-
 
 /- test that we don't recursively take projections of `prod` and `PProd` -/
 @[simps] def pprodEquivProd2 : PProd ℕ ℕ ≃ ℕ × ℕ :=
@@ -503,7 +503,12 @@ structure Prefunctor (C : Type u) [CategoryStruct C] (D : Type v) [CategoryStruc
   /-- The action of a (pre)functor on edges/arrows/morphisms. -/
   map : ∀ {X Y : C}, (X ⟶ Y) → (obj X ⟶ obj Y)
 
-@[simps]
+/--
+trace: [simps] Adding `IdentityPreunctor_obj` :
+      ∀ (x : Type u), IdentityPreunctor.obj x = 5
+-/
+#guard_msgs in
+@[simps?]
 def IdentityPreunctor : Prefunctor (Type u) Nat where
   obj _ := 5
   map _ := ⟨⟨rfl⟩⟩
@@ -625,7 +630,6 @@ attribute [local instance] new_bar
 example (x : ℕ) : x * - 0 ⊆ - x := by simp
 end
 
-
 end coercing
 
 namespace ManualCoercion
@@ -642,7 +646,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Equiv.Simps.invFun (e : α ≃ β) : β → α := e.symm
 
 /-- Composition of equivalences `e₁ : α ≃ β` and `e₂ : β ≃ γ`. -/
@@ -666,7 +670,7 @@ local infix:25 (priority := high) " ≃ " => FaultyManualCoercion.Equiv
 
 variable {α β γ : Sort _}
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 noncomputable def Equiv.Simps.invFun (e : α ≃ β) : β → α := Classical.choice ⟨e.invFun⟩
 
 run_cmd liftTermElabM do
@@ -692,7 +696,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Equiv.Simps.invFun (e : α ≃ β) : β → α := e.symm
 
 initialize_simps_projections Equiv
@@ -724,7 +728,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Equiv.Simps.invFun {α : Type u} {β : Type v} (e : α ≃ β) : β → α := e.symm
 
 run_cmd liftTermElabM do
@@ -753,7 +757,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 -- test: intentionally using different universe levels for Equiv.symm than for Equiv
 def Equiv.Simps.invFun {α : Sort w} {β : Sort u} (e : α ≃ β) : β → α := e.symm
 
@@ -776,7 +780,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
 
 initialize_simps_projections Equiv (toFun → apply, invFun → symm_apply)
@@ -816,7 +820,7 @@ instance : CoeFun (α ≃ β) (fun _ ↦ α → β) := ⟨Equiv.toFun⟩
 
 def Equiv.symm (e : α ≃ β) : β ≃ α := ⟨e.invFun, e.toFun⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Equiv.Simps.symm_apply (e : α ≃ β) : β → α := e.symm
 initialize_simps_projections Equiv (toFun → coe, as_prefix coe, invFun → symm_apply)
 
@@ -1138,7 +1142,6 @@ example {α : Type} (x z : α) (h : x = z) : (foo α).symm x = z := by
     P_toFun  := fun _ _ h ↦ h
     P_invFun := fun _ _ h ↦ h }
 
-
 example {α : Type} (x z : α) (h : foo.rfl x = z) : (foo2 α).toEquiv' x = z := by
   dsimp only [foo2_toEquiv']
   guard_target = foo.rfl x = z
@@ -1318,7 +1321,6 @@ class Artificial (n : Nat) where
   one : Nat
 
 initialize_simps_projections Artificial
-
 
 namespace UnderScoreDigit
 

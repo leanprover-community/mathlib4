@@ -7,10 +7,10 @@ module
 
 public import Mathlib.Control.Monad.Basic
 public import Mathlib.Control.Monad.Cont
-public import Mathlib.Control.Monad.Writer
 public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Logic.Equiv.Functor
-public import Mathlib.Control.Lawful
+
+import Mathlib.Control.Lawful
 
 /-!
 # Universe lifting for type families
@@ -26,18 +26,16 @@ to transport over to `Option.{v}`. `ULiftable` is an attempt at improving the si
 `Option.{u}` in a context that requires `Option.{v}`. It is often used in tandem with
 `ULift` but the two are purposefully decoupled.
 
-
 ## Main definitions
+
 * `ULiftable` class
 
 ## Tags
 
 universe polymorphism functor
-
 -/
 
 @[expose] public section
-
 
 universe v u₀ u₁ v₀ v₁ v₂ w w₀ w₁
 

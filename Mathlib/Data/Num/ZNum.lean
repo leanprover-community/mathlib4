@@ -6,8 +6,9 @@ Authors: Mario Carneiro
 module
 
 public import Mathlib.Algebra.Order.Ring.Cast
-public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Num.Lemmas
+
+import Mathlib.Data.Int.Cast.Lemmas
 
 /-!
 # Properties of the `ZNum` representation of integers
@@ -77,7 +78,7 @@ theorem zneg_pred (n : ZNum) : -n.pred = (-n).succ := by
 @[simp]
 theorem abs_to_nat : ∀ n, (abs n : ℕ) = Int.natAbs n
   | 0 => rfl
-  | pos p => congr_arg Int.natAbs p.to_nat_to_int
+  | pos p => congr($(p.to_nat_to_int).natAbs)
   | neg p => show Int.natAbs ((p : ℕ) : ℤ) = Int.natAbs (-p) by rw [p.to_nat_to_int, Int.natAbs_neg]
 
 @[simp]
@@ -93,12 +94,12 @@ theorem cast_to_int [AddGroupWithOne α] : ∀ n : ZNum, ((n : ℤ) : α) = n
 
 theorem bit0_of_bit0 : ∀ n : ZNum, n + n = n.bit0
   | 0 => rfl
-  | pos a => congr_arg pos a.bit0_of_bit0
-  | neg a => congr_arg neg a.bit0_of_bit0
+  | pos a => congr(pos $a.bit0_of_bit0)
+  | neg a => congr(neg $a.bit0_of_bit0)
 
 theorem bit1_of_bit1 : ∀ n : ZNum, n + n + 1 = n.bit1
   | 0 => rfl
-  | pos a => congr_arg pos a.bit1_of_bit1
+  | pos a => congr(pos $a.bit1_of_bit1)
   | neg a => show PosNum.sub' 1 (a + a) = _ by rw [PosNum.one_sub', a.bit0_of_bit0]; rfl
 
 @[simp, norm_cast]
@@ -115,7 +116,7 @@ theorem cast_bit1 [AddGroupWithOne α] : ∀ n : ZNum, (n.bit1 : α) = ((n : α)
   | neg p => by
     rw [ZNum.bit1, cast_neg, cast_neg]
     rcases e : pred' p with - | a <;>
-      have ep : p = _ := (succ'_pred' p).symm.trans (congr_arg Num.succ' e)
+      have ep : p = _ := (succ'_pred' p).symm.trans congr(Num.succ' $e)
     · conv at ep => change p = 1
       subst p
       simp
@@ -139,7 +140,7 @@ theorem zero_add (n : ZNum) : 0 + n = n := by cases n <;> rfl
 
 theorem add_one : ∀ n : ZNum, n + 1 = succ n
   | 0 => rfl
-  | pos p => congr_arg pos p.add_one
+  | pos p => congr(pos $p.add_one)
   | neg p => by cases p <;> rfl
 
 end ZNum
@@ -151,10 +152,10 @@ variable {α : Type*}
 theorem cast_to_znum : ∀ n : PosNum, (n : ZNum) = ZNum.pos n
   | 1 => rfl
   | bit0 p => by
-      have := congr_arg ZNum.bit0 (cast_to_znum p)
+      have := congr(ZNum.bit0 $(cast_to_znum p))
       rwa [← ZNum.bit0_of_bit0] at this
   | bit1 p => by
-      have := congr_arg ZNum.bit1 (cast_to_znum p)
+      have := congr(ZNum.bit1 $(cast_to_znum p))
       rwa [← ZNum.bit1_of_bit1] at this
 
 theorem cast_sub' [AddGroupWithOne α] : ∀ m n : PosNum, (sub' m n : α) = m - n
@@ -242,7 +243,7 @@ theorem mem_ofZNum' : ∀ {m : Num} {n : ZNum}, m ∈ ofZNum' n ↔ n = toZNum m
   | 0, 0 => ⟨fun _ => rfl, fun _ => rfl⟩
   | pos _, 0 => ⟨nofun, nofun⟩
   | m, ZNum.pos p =>
-    Option.some_inj.trans <| by cases m <;> constructor <;> intro h <;> try cases h <;> rfl
+    Option.some_inj.trans <| by cases m <;> constructor <;> intro h <;> cases h <;> rfl
   | m, ZNum.neg p => ⟨nofun, fun h => by cases m <;> cases h⟩
 
 theorem ofZNum'_toNat : ∀ n : ZNum, (↑) <$> ofZNum' n = Int.toNat? n
@@ -307,14 +308,14 @@ theorem cast_mul [NonAssocRing α] (m n) : ((m * n : ZNum) : α) = m * n := by
   rw [← cast_to_int, mul_to_int, Int.cast_mul, cast_to_int, cast_to_int]
 
 theorem ofInt'_neg : ∀ n : ℤ, ofInt' (-n) = -ofInt' n
-  | -[n+1] => show ofInt' (n + 1 : ℕ) = _ by simp only [ofInt', Num.zneg_toZNumNeg]
+  | -[n+1] => show ofInt' (n + 1 : ℕ) = _ by simp [ofInt', Num.zneg_toZNumNeg]
   | 0 => show Num.toZNum (Num.ofNat' 0) = -Num.toZNum (Num.ofNat' 0) by rw [Num.ofNat'_zero]; rfl
   | (n + 1 : ℕ) => show Num.toZNumNeg _ = -Num.toZNum _ by rw [Num.zneg_toZNum]
 
 theorem of_to_int' : ∀ n : ZNum, ZNum.ofInt' n = n
   | 0 => by
     dsimp [ofInt', cast_zero]
-    simp only [Num.ofNat'_zero, Num.toZNum]
+    simp [Num.toZNum]
   | pos a => by rw [cast_pos, ← PosNum.cast_to_nat, ← Num.ofInt'_toZNum, PosNum.of_to_nat]; rfl
   | neg a => by
     rw [cast_neg, ofInt'_neg, ← PosNum.cast_to_nat, ← Num.ofInt'_toZNum, PosNum.of_to_nat]; rfl
@@ -362,7 +363,7 @@ theorem cast_inj [Ring α] [PartialOrder α] [IsStrictOrderedRing α] {m n : ZNu
   rw [← cast_to_int m, ← cast_to_int n, Int.cast_inj (α := α), to_int_inj]
 
 /-- This tactic tries to turn an (in)equality about `ZNum`s to one about `Int`s by rewriting.
-```lean
+```code lean
 example (n : ZNum) (m : ZNum) : n ≤ n + m * m := by
   transfer_rw
   exact le_add_of_nonneg_right (mul_self_nonneg _)
@@ -375,7 +376,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `ZNum`s by transferring them to the `Int` world and
 then trying to call `simp`.
-```lean
+```code lean
 example (n : ZNum) (m : ZNum) : n ≤ n + m * m := by
   transfer
   exact mul_self_nonneg _
@@ -430,11 +431,8 @@ instance addMonoidWithOne : AddMonoidWithOne ZNum :=
 
 -- The next theorems are declared outside of the instance to prevent timeouts.
 
-set_option backward.privateInPublic true in
 private theorem mul_comm : ∀ (a b : ZNum), a * b = b * a := by transfer
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 instance commRing : CommRing ZNum :=
   { ZNum.addCommGroup, ZNum.addMonoidWithOne with
     mul_assoc a b c := by transfer
@@ -448,7 +446,7 @@ instance commRing : CommRing ZNum :=
     right_distrib := by
       transfer
       simp [mul_add, _root_.mul_comm]
-    mul_comm := mul_comm }
+    mul_comm := private mul_comm }
 
 instance nontrivial : Nontrivial ZNum :=
   { exists_pair_ne := ⟨0, 1, by decide⟩ }

@@ -6,9 +6,9 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Geometry.Euclidean.Projection
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-public import Mathlib.Analysis.InnerProductSpace.Affine
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Shift
+
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
 # Altitudes of a simplex
@@ -19,15 +19,12 @@ This file defines the altitudes of a simplex and their feet.
 
 * `altitude` is the line that passes through a vertex of a simplex and
   is orthogonal to the opposite face.
-
 * `altitudeFoot` is the orthogonal projection of a vertex of a simplex onto the opposite face.
-
 * `height` is the distance between a vertex of a simplex and its `altitudeFoot`.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Altitude_(triangle)>
-
+* {url}`https://en.wikipedia.org/wiki/Altitude_(triangle)`
 -/
 
 @[expose] public section
@@ -144,8 +141,7 @@ theorem affineSpan_pair_eq_altitude_iff {n : ℕ} [NeZero n] (s : Simplex ℝ P 
       p ≠ s.points i ∧
         p ∈ affineSpan ℝ (Set.range s.points) ∧
           p -ᵥ s.points i ∈ (affineSpan ℝ (s.points '' {i}ᶜ)).directionᗮ := by
-  rw [eq_iff_direction_eq_of_mem (mem_affineSpan ℝ (Set.mem_insert_of_mem _ (Set.mem_singleton _)))
-      (s.mem_altitude _),
+  rw [eq_iff_direction_eq_of_mem (mem_affineSpan ℝ (by simp)) (s.mem_altitude _),
     ← vsub_right_mem_direction_iff_mem (mem_affineSpan ℝ (Set.mem_range_self i)) p,
     direction_affineSpan, direction_affineSpan, direction_affineSpan]
   constructor
@@ -156,12 +152,11 @@ theorem affineSpan_pair_eq_altitude_iff {n : ℕ} [NeZero n] (s : Simplex ℝ P 
       have hd : finrank ℝ (s.altitude i).direction = 0 := by rw [← h, finrank_bot]
       simp at hd
     · rw [← Submodule.mem_inf, _root_.inf_comm, ← direction_altitude, ← h]
-      exact
-        vsub_mem_vectorSpan ℝ (Set.mem_insert _ _) (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+      exact vsub_mem_vectorSpan ℝ (by simp) (by simp)
   · rintro ⟨hne, h⟩
     rw [← Submodule.mem_inf, _root_.inf_comm, ← direction_altitude] at h
-    rw [vectorSpan_eq_span_vsub_set_left_ne ℝ (Set.mem_insert _ _),
-      Set.insert_sdiff_of_mem _ (Set.mem_singleton _),
+    rw [vectorSpan_eq_span_vsub_set_left_ne ℝ (Set.mem_insert_self _ _),
+      Set.insert_sdiff_of_mem _ (Set.mem_singleton_self _),
       Set.sdiff_singleton_eq_self fun h => hne (Set.mem_singleton_iff.1 h), Set.image_singleton]
     refine Submodule.eq_of_le_of_finrank_eq ?_ ?_
     · rw [Submodule.span_le]
@@ -211,7 +206,7 @@ lemma altitudeFoot_mem_affineSpan_faceOpposite {n : ℕ} [NeZero n] (s : Simplex
 
 lemma altitudeFoot_mem_affineSpan {n : ℕ} [NeZero n] (s : Simplex ℝ P n)
     (i : Fin (n + 1)) : s.altitudeFoot i ∈ affineSpan ℝ (Set.range s.points) := by
-  refine SetLike.le_def.1 (affineSpan_mono _ ?_) (s.altitudeFoot_mem_affineSpan_faceOpposite _)
+  refine mem_of_le_of_mem (affineSpan_mono _ ?_) (s.altitudeFoot_mem_affineSpan_faceOpposite _)
   simp
 
 lemma affineSpan_pair_altitudeFoot_eq_altitude
@@ -297,9 +292,6 @@ meta def evalHeight : PositivityExt where eval {u α} _ pα? e :=
     return .positive q(height_pos $s $i)
   | _, _, _ => throwError "not Simplex.height"
 
-example {n : ℕ} [NeZero n] (s : Simplex ℝ P n) (i : Fin (n + 1)) : 0 < s.height i := by
-  positivity
-
 /-- The height of a 1-dimensional simplex equals to the distance between the two vertices. -/
 @[simp] lemma height_eq_dist (s : Simplex ℝ P 1) (i : Fin 2) :
     s.height i = dist (s.points 0) (s.points 1) := by
@@ -340,13 +332,14 @@ variable [Nat.AtLeastTwo n]
 The inner product of two distinct altitudes has absolute value strictly less than the product of
 their lengths.
 
-Equivalently, neither vector is a multiple of the other; the angle between them is not 0 or π. -/
+Equivalently, neither vector is a multiple of the other; the angle between them is not 0 or π.
+-/
 lemma abs_inner_vsub_altitudeFoot_lt_mul {i j : Fin (n + 1)} (hij : i ≠ j) :
     |⟪s.points i -ᵥ s.altitudeFoot i, s.points j -ᵥ s.altitudeFoot j⟫|
       < s.height i * s.height j := by
   apply lt_of_le_of_ne
-  · convert! abs_real_inner_le_norm _ _ using 1
-    simp only [dist_eq_norm_vsub, height]
+  · convert abs_real_inner_le_norm _ _ using 1
+    simp [dist_eq_norm_vsub, height]
   · simp_rw [height, dist_eq_norm_vsub]
     rw [← Real.norm_eq_abs, ne_eq, norm_inner_eq_norm_iff (by simp) (by simp)]
     rintro ⟨r, hr, h⟩
@@ -356,7 +349,7 @@ lemma abs_inner_vsub_altitudeFoot_lt_mul {i j : Fin (n + 1)} (hij : i ≠ j) :
       ← Submodule.inf_orthogonal_eq_bot (vectorSpan ℝ (Set.range s.points))]
     refine ⟨vsub_mem_vectorSpan_of_mem_affineSpan_of_mem_affineSpan
       (mem_affineSpan _ (Set.mem_range_self _)) ?_, ?_⟩
-    · refine SetLike.le_def.1 (affineSpan_mono _ ?_) (Subtype.property _)
+    · refine mem_of_le_of_mem (affineSpan_mono _ ?_) (Subtype.property _)
       simp
     · rw [SetLike.mem_coe]
       have hk : ∃ k, k ≠ i ∧ k ≠ j := Fin.exists_ne_and_ne_of_two_lt i j
@@ -378,7 +371,7 @@ lemma abs_inner_vsub_altitudeFoot_lt_mul {i j : Fin (n + 1)} (hij : i ≠ j) :
           simp_rw [← Set.image_univ, ← Set.compl_inter]
           rw [Set.inter_singleton_eq_empty.mpr ?_, Set.compl_empty]
           simpa using hij.symm
-        convert! AffineSubspace.vectorSpan_union_of_mem_of_mem ℝ hki' hkj'
+        convert AffineSubspace.vectorSpan_union_of_mem_of_mem ℝ hki' hkj'
       rw [hs, ← Submodule.inf_orthogonal, Submodule.mem_inf]
       refine ⟨?_, ?_⟩
       · rw [h, ← direction_affineSpan]

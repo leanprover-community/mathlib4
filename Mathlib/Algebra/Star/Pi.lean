@@ -5,9 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Star.Basic
-public import Mathlib.Algebra.Notation.Pi.Defs
 public import Mathlib.Algebra.Ring.Pi
+public import Mathlib.Algebra.Star.Basic
 
 /-!
 # Basic Results about Star on Pi Types
@@ -17,7 +16,6 @@ This file provides basic results about the star on product types defined in
 -/
 
 public section
-
 
 universe u v w
 
@@ -41,7 +39,7 @@ instance [∀ i, Mul (f i)] [∀ i, StarMul (f i)] : StarMul (∀ i, f i) where
 instance [∀ i, AddMonoid (f i)] [∀ i, StarAddMonoid (f i)] : StarAddMonoid (∀ i, f i) where
   star_add _ _ := funext fun _ => star_add _ _
 
-instance [∀ i, NonUnitalSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
+instance [∀ i, NonUnitalNonAssocSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
   where star_add _ _ := funext fun _ => star_add _ _
 
 instance {R : Type w} [∀ i, SMul R (f i)] [Star R] [∀ i, Star (f i)]
@@ -60,6 +58,20 @@ lemma conj_apply {ι : Type*} {α : ι → Type*} [∀ i, CommSemiring (α i)] [
 
 end Pi
 
+namespace IsStarOrtho
+
+open scoped StarRing
+
+variable [∀ i, NonUnitalSemiring (f i)] [∀ i, StarRing (f i)]
+
+lemma pi_iff {x y : ∀ i, f i} : x ⋆⟂ y ↔ ∀ i, x i ⋆⟂ y i := by
+  aesop (add simp [isStarOrtho_iff, funext_iff])
+
+protected lemma pi {x y : ∀ i, f i} (h : ∀ i, x i ⋆⟂ y i) : x ⋆⟂ y :=
+  pi_iff.mpr h
+
+end IsStarOrtho
+
 namespace Function
 
 theorem update_star [∀ i, Star (f i)] [DecidableEq I] (h : ∀ i : I, f i) (i : I) (a : f i) :
@@ -68,6 +80,6 @@ theorem update_star [∀ i, Star (f i)] [DecidableEq I] (h : ∀ i : I, f i) (i 
 
 theorem star_sumElim {I J α : Type*} (x : I → α) (y : J → α) [Star α] :
     star (Sum.elim x y) = Sum.elim (star x) (star y) := by
-  ext x; cases x <;> simp only [Pi.star_apply, Sum.elim_inl, Sum.elim_inr]
+  ext x; cases x <;> simp
 
 end Function
