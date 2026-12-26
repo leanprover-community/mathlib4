@@ -719,4 +719,12 @@ theorem roots_mem_integralClosure {f : R[X]} (hf : f.Monic) {a : S}
     (ha : a ∈ f.aroots S) : a ∈ integralClosure R S :=
   ⟨f, hf, (eval₂_eq_eval_map _).trans <| (mem_roots (hf.map _).ne_zero).1 ha⟩
 
+theorem Polynomial.Splits.of_isIntegralClosure {A : Type*} [CommRing A] [Algebra R A] [Algebra A S]
+    [FaithfulSMul A S] [IsScalarTower R A S] [IsIntegralClosure A R S] {f : R[X]}
+    (hf : (f.map (algebraMap R S)).Splits) (hfm : f.Monic) : (f.map (algebraMap R A)).Splits := by
+  rw [IsScalarTower.algebraMap_eq R A S, ← map_map] at hf
+  refine hf.of_splits_algebraMap fun x hx ↦ ?_
+  rw [rootSet_map] at hx
+  exact IsIntegralClosure.isIntegral_iff.mp ⟨f, hfm, aeval_eq_zero_of_mem_rootSet hx⟩
+
 end IsDomain
