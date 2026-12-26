@@ -106,8 +106,7 @@ theorem IsRecurrent.union {t : Set α} (hs : s.IsRecurrent f μ) (ht : t.IsRecur
   grind
 
 theorem IsRecurrent.iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
-    (hs : ∀ i, (s i).IsRecurrent f μ) :
-    (⋃ i, s i).IsRecurrent f μ := by
+    (hs : ∀ i, (s i).IsRecurrent f μ) : (⋃ i, s i).IsRecurrent f μ := by
   simp only [isRecurrent_def] at hs ⊢
   apply (eventually_countable_forall.2 hs).mono
   grind [mem_iUnion]
@@ -131,7 +130,7 @@ theorem IsRecurrent.of_mem_ae (hf : QuasiMeasurePreserving f μ μ) (hs : s ∈ 
 
 protected theorem IsRecurrent.preimage (n : ℕ) (hf : QuasiMeasurePreserving f μ μ)
     (hs : s.IsRecurrent f μ) : (f^[n] ⁻¹' s).IsRecurrent f μ := by
-  refine ((hf.iterate n).preimage_mono_ae hs).congr EventuallyEqSet.rfl (Eq.eventuallyEqSet ?_)
+  refine ((hf.iterate n).preimage_mono_ae hs).congr .rfl (Eq.eventuallyEqSet ?_)
   rw [preimage_iUnion₂]
   refine iUnion₂_congr fun m _ ↦ ?_
   rw [← preimage_comp, ← iterate_add, add_comm, iterate_add, preimage_comp]
@@ -178,8 +177,7 @@ theorem IsRecurrent.ae_mem_imp_frequently_image_mem (hf : QuasiMeasurePreserving
   let t := ⋃ n, s ∩ ⋂ m ≥ n, f^[m] ⁻¹' sᶜ
   suffices h : μ t = 0 by rw [← h]; congr 1; ext x; simp [t]
   refine measure_iUnion_null_iff.2 fun n ↦ ?_
-  apply not_imp_not.1
-    (hs.frequently_measure_inter_ne_zero hf (t := s ∩ ⋂ m ≥ n, f^[m] ⁻¹' sᶜ) inter_subset_left)
+  apply not_imp_not.1 (hs.frequently_measure_inter_ne_zero hf inter_subset_left)
   simp only [preimage_compl, not_ne_iff, eventually_atTop]
   refine ⟨n, fun m hnm ↦ ae_eq_empty.1 (Eq.eventuallyEqSet ?_)⟩
   suffices h : (⋂ k ≥ n, (f^[k] ⁻¹' s)ᶜ) ∩ f^[m] ⁻¹' s = ∅ by simp [inter_assoc, h]
