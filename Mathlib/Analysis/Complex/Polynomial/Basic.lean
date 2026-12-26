@@ -64,10 +64,10 @@ namespace Polynomial.Gal
 
 section Rationals
 
+@[deprecated "Now an instance." (since := "2026-12-23")]
 theorem splits_ℚ_ℂ {p : ℚ[X]} : Fact ((p.map (algebraMap ℚ ℂ)).Splits) :=
-  ⟨IsAlgClosed.splits _⟩
+  inferInstance
 
-attribute [local instance] splits_ℚ_ℂ
 attribute [local ext] Complex.ext
 
 /-- The number of complex roots equals the number of real roots plus
