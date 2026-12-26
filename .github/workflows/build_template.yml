@@ -260,21 +260,24 @@ jobs:
             exit 1
           fi
 
+      # The builds below use this Lean sysroot. Its `lean` runs in a sandbox of its own, so the
+      # code of a module can change the build outputs of that module only.
+      - name: create the module sandbox
+        shell: bash
+        run: |
+          ci-tools/scripts/module_sandbox/make-sysroot.sh \
+            "${TRUSTED_LEAN_PREFIX:?trusted toolchain sysroot not set}" module-sandbox \
+            pr-branch Mathlib Archive Counterexamples Wanted
+
+      - name: check that the module sandbox works
+        run: ci-tools/scripts/module_sandbox/run-probe.sh module-sandbox pr-branch/.lake/module-sandbox-probe
+
       # Get this commit's oleans into the local cache — see the action for the steps.
       - name: Get cache
         uses: ./workflow-actions/.github/actions/get-cache
         with:
           working_directory: pr-branch
           cache_bin: ../tools-branch/.lake/build/bin/cache
-
-      - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
-        id: mk_all
-        continue-on-error: true # Allow workflow to continue, outcome checked later
-        # This runs `mk_all --check` from the `pr-branch` inside landrun
-        run: |
-          cd pr-branch
-          echo "Running mk_all --check (from pr-branch)..."
-          lake exe mk_all --check
 
       - name: begin gh-problem-match-wrap for build step
         uses: leanprover-community/gh-problem-matcher-wrap@65a654fcdf7b64ff7633bc7a558f7b46d59a27bf # 2026-06-25
@@ -295,6 +298,7 @@ jobs:
           fi
           echo "::endgroup::"
 
+          export LAKE_OVERRIDE_LEAN=true LEAN="$PWD/../module-sandbox/bin/lean"
           ../tools-branch/scripts/lake-build-with-retry.sh Mathlib
           # results of build at pr-branch/.lake/build_summary_Mathlib.json
       - name: end gh-problem-match-wrap for build step
@@ -349,6 +353,7 @@ jobs:
             continue-on-error: true
             run: |
               cd pr-branch
+              export LAKE_OVERRIDE_LEAN=true LEAN="$PWD/../module-sandbox/bin/lean"
               ../tools-branch/scripts/lake-build-with-retry.sh Archive Counterexamples Wanted
               # results of build at pr-branch/.lake/build_summary_Archive_Counterexamples_Wanted.json
 
@@ -479,6 +484,18 @@ jobs:
           path: cache-staging/
           # The `.ltar` files are already zstd-compressed; recompressing wastes CPU.
           compression-level: 0
+
+      # `mk_all` is code of the PR that can write all of `pr-branch/.lake/`, so it runs after the
+      # cache files are staged.
+      - name: update {Mathlib, Tactic, Counterexamples, Archive}.lean
+        id: mk_all
+        if: ${{ !cancelled() }}
+        continue-on-error: true # Allow workflow to continue, outcome checked later
+        # This runs `mk_all --check` from the `pr-branch` inside landrun
+        run: |
+          cd pr-branch
+          echo "Running mk_all --check (from pr-branch)..."
+          lake exe mk_all --check
 
       # Prune to this commit's `.ltar` set so the published snapshot is exactly master's
       # current cache. The local directory can also hold other `.ltar` files, such as
