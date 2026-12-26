@@ -170,7 +170,7 @@ theorem mul_edist_le (h : LipschitzWith K f) (x y : X) :
   exact ENNReal.div_le_of_le_mul' (h x y)
 
 protected theorem of_edist_le (h : ∀ x y, edist (f x) (f y) ≤ edist x y) : LipschitzWith 1 f :=
-  fun x y => by simp only [ENNReal.coe_one, one_mul, h]
+  fun x y => by simp [h]
 
 protected theorem weaken (hf : LipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') : LipschitzWith K' f :=
   fun x y => le_trans (hf x y) <| mul_left_mono (ENNReal.coe_le_coe.2 h)
@@ -199,10 +199,10 @@ protected theorem continuous (ht : LipschitzWith K t) : Continuous t :=
 
 /-- Constant functions are Lipschitz (with any constant). -/
 protected theorem const (b : Y) : LipschitzWith 0 fun _ : X => b := fun x y => by
-  simp only [edist_self, zero_le]
+  simp
 
 protected theorem const' (b : Y) {K : ℝ≥0} : LipschitzWith K fun _ : X => b := fun x y => by
-  simp only [edist_self, zero_le]
+  simp
 
 @[simp]
 lemma zero_iff {X Y : Type*} [EDist X] [TopologicalSpace Y] [WeakEMetricSpace Y] (f : X → Y) :

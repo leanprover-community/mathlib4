@@ -265,7 +265,6 @@ theorem exists_between [NoMaxOrder α] {s : Set α} (hs : IsClub s) {x : α} (hx
     ∃ l ∈ s, ∃ r ∈ s, l ≤ x ∧ x < r ∧ ∀ z ∈ s, l < z → r ≤ z := by
   have : Nonempty α := ⟨x⟩
   have := hs.nonempty.to_subtype
-  have := WellFoundedLT.toOrderBot s
   have := SuccOrder.ofLinearWellFoundedLT s
   have := hs.isCofinal.noMaxOrder
   have hbx : (⊥ : s) ≤ x := by

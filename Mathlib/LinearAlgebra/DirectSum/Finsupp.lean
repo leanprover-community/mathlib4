@@ -71,7 +71,7 @@ lemma finsuppLeft_apply_tmul_apply (p : ι →₀ M) (n : N) (i : ι) :
 theorem finsuppLeft_apply (t : (ι →₀ M) ⊗[R] N) (i : ι) :
     finsuppLeft R S M N ι t i = rTensor N (FunLike.evalLinearMap R (ι →₀ M) i) t := by
   induction t with
-  | tmul f n => simp only [finsuppLeft_apply_tmul_apply, rTensor_tmul, FunLike.evalLinearMap_apply]
+  | tmul f n => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
 @[simp]
@@ -117,9 +117,11 @@ lemma finsuppRight_symm_apply_single (i : ι) (m : M) (n : N) :
       m ⊗ₜ[R] Finsupp.single i n := by
   simp [LinearEquiv.symm_apply_eq]
 
-lemma finsuppLeft_smul' (s : S) (t : (ι →₀ M) ⊗[R] N) :
+lemma finsuppLeft_smul (s : S) (t : (ι →₀ M) ⊗[R] N) :
     finsuppLeft R S M N ι (s • t) = s • finsuppLeft R S M N ι t := by
   simp
+
+@[deprecated (since := "2026-11-23")] alias finsuppLeft_smul' := TensorProduct.finsuppLeft_smul
 
 variable (R M N ι) in
 /-- The tensor product of `ι →₀ R` and `N` is linearly equivalent to `ι →₀ N` -/

@@ -123,7 +123,7 @@ instance : Nontrivial (ValueGroup A K) where
     obtain ⟨d, hd⟩ := Quotient.exact' c
     apply_fun fun t => d⁻¹ • t at hd
     dsimp at hd
-    simp only [inv_smul_smul, smul_zero, one_ne_zero] at hd⟩
+    simp at hd⟩
 
 variable [IsDomain A] [ValuationRing A] [IsFractionRing A K]
 
@@ -447,7 +447,6 @@ lemma _root_.isFractionRing_of_exists_eq_algebraMap_or_inv_eq_algebraMap_of_inje
     (h : ∀ (x : K), ∃ a : 𝒪, x = algebraMap 𝒪 K a ∨ x⁻¹ = algebraMap 𝒪 K a)
     (hinj : Function.Injective (algebraMap 𝒪 K)) :
     IsFractionRing 𝒪 K := by
-  have : IsDomain 𝒪 := hinj.isDomain
   have := (faithfulSMul_iff_algebraMap_injective ..).2 hinj
   have := IsDomain.of_faithfulSMul 𝒪 K
   refine ⟨by simp, ?_, fun hab ↦ ⟨1, by simpa using hab⟩⟩
