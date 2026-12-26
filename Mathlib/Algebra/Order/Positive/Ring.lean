@@ -5,6 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.InjSurj
 
@@ -22,7 +23,7 @@ open Function
 
 namespace Positive
 
-variable {M R : Type*}
+variable {M N R : Type*}
 
 section AddBasic
 
@@ -128,5 +129,34 @@ instance isOrderedCancelMonoid [CommSemiring R] [LinearOrder R] [IsStrictOrdered
   le_of_mul_le_mul_left a _ _ := (mul_le_mul_iff_right₀ a.property).1
 
 end mul_comm
+
+variable [Semiring R] [PartialOrder R]
+
+section SMul
+
+variable [SMul R M]
+
+instance instSMul : SMul { x : R // 0 < x } M where
+  smul c x := c.val • x
+
+-- not `simp` since `{ x : R // 0 < x }` frequently lacks algebraic structure
+@[norm_cast]
+lemma coe_smul (a : { x : R // 0 < x }) (x : M) : (a : R) • x = a • x :=
+  rfl
+
+@[simp]
+lemma mk_smul (a) (ha) (x : M) : (⟨a, ha⟩ : { x : R // 0 < x }) • x = a • x :=
+  rfl
+
+end SMul
+
+section IsScalarTower
+
+variable [IsOrderedRing R] [SMul R M] [SMul R N] [SMul M N] [IsScalarTower R M N]
+
+instance instIsScalarTower : IsScalarTower { x : R // 0 < x } M N :=
+  SMul.comp.isScalarTower Subtype.val
+
+end IsScalarTower
 
 end Positive

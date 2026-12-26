@@ -5,6 +5,7 @@ Authors: Apurva Nakade, Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.Order.Positive.Ring
 public import Mathlib.Analysis.Convex.Cone.Closure
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
@@ -22,10 +23,6 @@ linear programs, the results from this file can be used to prove duality theorem
 
 One can turn `C : PointedCone R E` + `hC : IsClosed C` into `C : ProperCone R E` in a tactic block
 by doing `lift C to ProperCone R E using hC`.
-
-One can also turn `C : ConvexCone 𝕜 E` + `hC : Set.Nonempty C ∧ IsClosed C` into
-`C : ProperCone 𝕜 E` in a tactic block by doing `lift C to ProperCone 𝕜 E using hC`,
-assuming `𝕜` is a dense topological field.
 
 ## TODO
 
@@ -91,6 +88,7 @@ instance : PartialOrder (ProperCone R E) := .ofSetLike (ProperCone R E)
 
 lemma mem_toPointedCone : x ∈ C.toPointedCone ↔ x ∈ C := .rfl
 
+@[deprecated "use `ProperCone.toPointedCone`" (since := "2026-12-07")]
 lemma pointed_toConvexCone (C : ProperCone R E) : (C : ConvexCone R E).Pointed :=
   C.toPointedCone.pointed_toConvexCone
 
@@ -182,34 +180,21 @@ alias toPointedCone_positive := toPointedCone_nonneg
 end Nonneg
 end ProperCone
 
-/-!
-### Topological properties of convex cones
+theorem zero_mem_of_nonempty_of_isClosed {R M S : Type*} [Semiring R] [LinearOrder R]
+    [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R]
+    [DenselyOrdered R] [NoMaxOrder R] [ContinuousSMul R M]
+    [SetLike S M] [SMulMemClass S { x : R // 0 < x } M] (C : S)
+    (hne : (C : Set M).Nonempty) (hcl : IsClosed (C : Set M)) : 0 ∈ C := by
+  obtain ⟨x, hx⟩ := hne
+  have hfS : closure ((· • x : R → M) '' Set.Ioi 0) ⊆ C := by
+    rw [hcl.closure_subset_iff]
+    rintro _ ⟨_, h, rfl⟩
+    simpa using SMulMemClass.smul_mem ⟨_, h⟩ hx
+  exact hfS <| by simpa using
+    ContinuousWithinAt.mem_closure_image (f := (· • x : R → M)) (x := 0) (by fun_prop) (by simp)
 
-This section proves topological results about convex cones.
--/
+@[deprecated "type changed" (since := "2026-12-23")]
+alias ConvexCone.Pointed.of_nonempty_of_isClosed := zero_mem_of_nonempty_of_isClosed
 
-namespace ConvexCone
-variable [Semifield 𝕜] [LinearOrder 𝕜] [Module 𝕜 E]
-
-variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [DenselyOrdered 𝕜] [NoMaxOrder 𝕜]
-  [ContinuousSMul 𝕜 E] {C : ConvexCone 𝕜 E}
-
-lemma Pointed.of_nonempty_of_isClosed (hC : (C : Set E).Nonempty) (hSclos : IsClosed (C : Set E)) :
-    C.Pointed := by
-  obtain ⟨x, hx⟩ := hC
-  let f : 𝕜 → E := (· • x)
-  -- The closure of `f (0, ∞)` is a subset of `C`
-  have hfS : closure (f '' Set.Ioi 0) ⊆ C :=
-    hSclos.closure_subset_iff.2 <| by rintro - ⟨_, h, rfl⟩; exact C.smul_mem h hx
-  -- `f` is continuous at `0` from the right
-  have fc : ContinuousWithinAt f (Set.Ioi (0 : 𝕜)) 0 := by fun_prop
-  -- `0 ∈ closure f (0, ∞) ⊆ C, 0 ∈ C`
-  simpa [f, Pointed, ← SetLike.mem_coe] using hfS <| fc.mem_closure_image <| by simp
-
-variable [IsOrderedRing 𝕜]
-
-instance canLift : CanLift (ConvexCone 𝕜 E) (ProperCone 𝕜 E) (↑)
-    fun C ↦ (C : Set E).Nonempty ∧ IsClosed (C : Set E) where
-  prf C hC := ⟨⟨C.toPointedCone <| .of_nonempty_of_isClosed hC.1 hC.2, hC.2⟩, rfl⟩
-
-end ConvexCone
+@[deprecated "type changed" (since := "2026-12-07")]
+alias ConvexCone.canLift := ClosedSubmodule.instCanLiftSubmoduleToSubmoduleIsClosedCoe
