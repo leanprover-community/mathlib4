@@ -476,8 +476,8 @@ at a point `x ∈ U` where `f` is analytic and does not vanish
 is equal to `∑ y ∈ s, divisor f U y / (x - y) + logDeriv g x`,
 where `s` is any finite set containing the support of the divisor of `f`.
 -/
-theorem MeromorphicOn.extract_zeros_poles_logDeriv [CompleteSpace 𝕜] {f : 𝕜 → 𝕜}
-    (h₁f : MeromorphicOn f U) (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) {s : Finset 𝕜}
+theorem MeromorphicOn.extract_zeros_poles_logDeriv {f : 𝕜 → 𝕜} (h₁f : MeromorphicOn f U)
+    (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) {s : Finset 𝕜}
     (hs : (divisor f U).support ⊆ s) :
     ∃ g : 𝕜 → 𝕜, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
       ∀ x ∈ U, AnalyticAt 𝕜 f x → f x ≠ 0 →
