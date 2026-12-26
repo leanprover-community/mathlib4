@@ -5,9 +5,11 @@ Authors: Yury Kudryashov, Fabrizio Barroero, Christopher Hoskin
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 
-import Mathlib.Analysis.Analytic.IsolatedZeros
+import Mathlib.Analysis.Calculus.Deriv.Linear
 
 /-!
 # circleMap
@@ -298,15 +300,12 @@ theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
   fun_prop
 
 theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
-    map (circleMap c R) (codiscrete ℝ) ≤ codiscreteWithin (sphere c |R|) := by
+    Tendsto (circleMap c R) (codiscrete ℝ) (codiscreteWithin (sphere c |R|)) := by
   intro s hs
-  apply (analyticOnNhd_circleMap c R).preimage_mem_codiscreteWithin
-  · intro x hx
-    by_contra hCon
-    obtain ⟨a, ha⟩ := eventuallyConst_iff_exists_eventuallyEq.mp hCon
-    have := ha.deriv.eq_of_nhds
-    simp [hR] at this
-  · rwa [Set.image_univ, range_circleMap]
+  refine mem_codiscreteWithin_iff_forall_mem_nhdsNE.2 fun θ _ ↦ ?_
+  filter_upwards [(hasDerivAt_circleMap c R θ).tendsto_nhdsNE (by simp [hR])
+    (mem_codiscreteWithin_iff_forall_mem_nhdsNE.1 hs _ (circleMap_mem_sphere' c R θ))] with x hx
+  simpa using hx
 
 theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
     circleMap c (-r) x = circleMap c r (x + π) := by
