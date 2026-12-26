@@ -215,7 +215,7 @@ lemma exists_eq_iUnion_countablyGeneratedAtom {s : Set α} (hs : MeasurableSet s
     · refine ⟨fun n ↦ x ∈ natGeneratingSequence α n, ?_,
         mem_countablyGeneratedAtom_natGeneratingSequence x⟩
       contrapose! h
-      refine ⟨fun n ↦ x ∈ natGeneratingSequence α n, h,
+      exact ⟨fun n ↦ x ∈ natGeneratingSequence α n, h,
         mem_countablyGeneratedAtom_natGeneratingSequence x⟩
     · rintro ⟨p, hpq, hpx⟩ p' hqp' hx_mem
       have hpp' : p ≠ p' := by grind
@@ -440,7 +440,7 @@ theorem measurableEquiv_nat_bool_of_countablyGenerated [MeasurableSpace α]
     Measurable.subtype_mk <| measurable_mapNatBool _
   simp_rw +instances [← generateFrom_natGeneratingSequence α]
   apply measurable_generateFrom
-  rintro _ ⟨n, rfl⟩
+  rintro - ⟨n, rfl⟩
   rw [← Equiv.image_eq_preimage_symm _ _]
   refine ⟨{y | y n}, by measurability, ?_⟩
   rw [← Equiv.preimage_eq_iff_eq_image]

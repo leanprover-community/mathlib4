@@ -372,7 +372,7 @@ lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
   simp only [← filtration_last.{u} p, filtration, Subfunctor.iSup_obj,
     Set.mem_iUnion, Subtype.exists, exists_prop,
     Subcomplex.mem_ofSimplex_obj_iff] at hx
-  obtain ⟨i, _, ⟨s, rfl⟩⟩ := hx
+  obtain ⟨i, -, ⟨s, rfl⟩⟩ := hx
   exact congr(($(h i).app _).hom _)
 
 /-- In order to construct a morphism `Δ[p] ⊗ Δ[1] ⟶ X`, it suffices to provide

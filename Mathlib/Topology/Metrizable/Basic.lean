@@ -28,7 +28,7 @@ open scoped Uniformity
 
 namespace TopologicalSpace
 
-variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Finite ι]
+variable {ι X Y : Type*} {A : ι → Type*} [TopologicalSpace X] [TopologicalSpace Y] [Countable ι]
   [∀ i, TopologicalSpace (A i)]
 
 /-- A topological space is _pseudometrizable_ if there exists a pseudometric space structure
