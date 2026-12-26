@@ -19,13 +19,13 @@ theorem CartanMatrix.E_six_ne_transpose_mul_self {m : Type*} [Fintype m]
     (V : Matrix m (Fin 6) ℤ) : E 6 ≠ Vᵀ * V := fun hV ↦ by
   classical
   have h_sum_eq i j := by simpa [Matrix.mul_apply] using congr($hV i j)
-  have h_cases (i j) : V i j = -1 ∨ V i j = 0 ∨ V i j = 1 := by
+  have h_cases i j : V i j = -1 ∨ V i j = 0 ∨ V i j = 1 := by
     suffices -1 ≤ V i j ∧ V i j ≤ 1 by grind
     suffices V i j * V i j ≤ 2 by constructor <;> nlinarith
     simp_rw [← E_diag 6 j, h_sum_eq, ← sq]
     exact single_le_sum (f := fun i ↦ V i j ^ 2) (fun _ _ ↦ sq_nonneg _) (mem_univ i)
   set s : Fin 6 → Finset m := fun i ↦ { k | V k i ≠ 0 } with hs
-  have h_E_sub_card (i j) : E 6 i j - #(s i ∩ s j) =
+  have h_E_sub_card i j : E 6 i j - #(s i ∩ s j) =
       ∑ k, (V k i * V k j - if V k i ≠ 0 ∧ V k j ≠ 0 then 1 else 0) := by
     rw [inter_filter, inter_univ, filter_filter]
     simp [h_sum_eq]
