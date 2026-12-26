@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.GroupTheory.Perm.Sign
 
-import Mathlib.Algebra.Module.End
 import Mathlib.GroupTheory.Perm.Option
 import Mathlib.GroupTheory.Perm.Support.Finset.Card
 import Mathlib.LinearAlgebra.Matrix.RowCol

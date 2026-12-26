@@ -8,14 +8,13 @@ module
 
 import Mathlib.Init
 import Mathlib.Tactic.Linter.TextBased.UnicodeLinter
-import Std.Internal.Parsec.Basic
 import Std.Internal.Parsec.String
 
 /-!
 # Checker for well-formed title and labels
 
 This script checks if a PR title matches
-[mathlib's commit conventions](https://leanprover-community.github.io/contribute/commit.html).
+[mathlib's commit conventions](https://mathlib.org/contribute/commit.html).
 Not all checks from the commit conventions are implemented: for instance, no effort is made to
 verify whether the title or body are written in present imperative tense.
 -/
@@ -81,7 +80,7 @@ def isAbbreviation (word : String.Slice) : Bool :=
 open Mathlib.Linter.TextBased in
 /--
 Check if `title` matches the mathlib conventions for PR titles
-(documented at {url}`https://leanprover-community.github.io/contribute/commit.html`).
+(documented at {url}`https://mathlib.org/contribute/commit.html`).
 
 Not all checks are implemented: for instance, no effort is made to verify if the title or body
 are written in present imperative tense.
