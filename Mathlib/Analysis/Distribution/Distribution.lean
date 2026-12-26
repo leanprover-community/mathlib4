@@ -386,7 +386,7 @@ theorem ofFun_congr_ae {f f' : E → F} {μ : Measure E} (h : f =ᵐ[μ.restrict
     obtain ⟨h₁, h₂⟩ := forall₂_and.mp h'
     rw [← setIntegral_eq_integral_of_ae_compl_eq_zero (.of_forall h₁),
       ← setIntegral_eq_integral_of_ae_compl_eq_zero (.of_forall h₂)]
-    refine integral_congr_ae <| ae_eq_rfl.smul h
+    exact integral_congr_ae <| ae_eq_rfl.smul h
   · grind [locallyIntegrableOn_congr]
 
 @[simp]

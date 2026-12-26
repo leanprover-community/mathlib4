@@ -255,13 +255,13 @@ theorem cocompact_eq_atTop [NoMaxOrder α] [OrderBot α]
 /-- The **extreme value theorem**: a continuous function realizes its minimum on a compact set. -/
 theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x := by
-  rcases (hs.image_of_continuousOn hf).exists_isLeast (ne_s.image f) with ⟨_, ⟨x, hxs, rfl⟩, hx⟩
+  rcases (hs.image_of_continuousOn hf).exists_isLeast (ne_s.image f) with ⟨-, ⟨x, hxs, rfl⟩, hx⟩
   refine ⟨x, hxs, forall_mem_image.1 (fun _ hb => hx <| mem_image_of_mem f ?_)⟩
   rwa [(image_id' s).symm]
 
 /-- If a continuous function lies strictly above `a` on a compact set,
   it has a lower bound strictly above `a`. -/
-theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : X → α}
+theorem IsCompact.exists_forall_le [ClosedIicTopology α] [NoMaxOrder α] {f : X → α}
     {s : Set X} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, a < f b) :
     ∃ a', a < a' ∧ ∀ b ∈ s, a' ≤ f b := by
   rcases s.eq_empty_or_nonempty with (rfl | hs')
@@ -270,6 +270,9 @@ theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : 
   · obtain ⟨x, hx, hx'⟩ := hs.exists_isMinOn hs' hf
     exact ⟨f x, hf' x hx, hx'⟩
 
+@[deprecated (since := "2026-11-23")]
+alias IsCompact.exists_forall_le' := IsCompact.exists_forall_le
+
 /-- The **extreme value theorem**: a continuous function realizes its maximum on a compact set. -/
 theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set X} (hs : IsCompact s)
     (ne_s : s.Nonempty) {f : X → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x :=
@@ -277,7 +280,7 @@ theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set X} (hs : IsComp
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 larger than a value in its image away from compact sets, then it has a minimum on this set. -/
-theorem ContinuousOn.exists_isMinOn' [ClosedIicTopology α] {s : Set X} {f : X → α}
+theorem ContinuousOn.exists_isMinOn [ClosedIicTopology α] {s : Set X} {f : X → α}
     (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
     (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x₀ ≤ f x) : ∃ x ∈ s, IsMinOn f s x := by
   rcases (hasBasis_cocompact.inf_principal _).eventually_iff.1 hc with ⟨K, hK, hKf⟩
@@ -288,18 +291,21 @@ theorem ContinuousOn.exists_isMinOn' [ClosedIicTopology α] {s : Set X} {f : X �
   by_cases hyK : y ∈ K
   exacts [hxf _ (Or.inr ⟨hyK, hy⟩), (hxf _ (Or.inl rfl)).trans (hKf ⟨hyK, hy⟩)]
 
+@[deprecated (since := "2026-11-23")]
+alias ContinuousOn.exists_isMinOn' := ContinuousOn.exists_isMinOn
+
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 smaller than a value in its image away from compact sets, then it has a maximum on this set. -/
 theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set X} {f : X → α}
     (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
     (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
-  ContinuousOn.exists_isMinOn' (α := αᵒᵈ) hf hsc h₀ hc
+  ContinuousOn.exists_isMinOn (α := αᵒᵈ) hf hsc h₀ hc
 
 /-- The **extreme value theorem**: if a continuous function `f` is larger than a value in its range
 away from compact sets, then it has a global minimum. -/
 theorem Continuous.exists_forall_le' [ClosedIicTopology α] {f : X → α} (hf : Continuous f)
     (x₀ : X) (h : ∀ᶠ x in cocompact X, f x₀ ≤ f x) : ∃ x : X, ∀ y : X, f x ≤ f y :=
-  let ⟨x, _, hx⟩ := hf.continuousOn.exists_isMinOn' isClosed_univ (mem_univ x₀)
+  let ⟨x, _, hx⟩ := hf.continuousOn.exists_isMinOn isClosed_univ (mem_univ x₀)
     (by rwa [principal_univ, inf_top_eq])
   ⟨x, fun y => hx (mem_univ y)⟩
 
@@ -327,7 +333,7 @@ theorem Continuous.exists_forall_ge [ClosedIciTopology α] [Nonempty X] {f : X �
 theorem Continuous.exists_forall_le_of_hasCompactMulSupport [ClosedIicTopology α] [Nonempty X]
     [One α] {f : X → α} (hf : Continuous f) (h : HasCompactMulSupport f) :
     ∃ x : X, ∀ y : X, f x ≤ f y := by
-  obtain ⟨_, ⟨x, rfl⟩, hx⟩ := (h.isCompact_range hf).exists_isLeast (range_nonempty _)
+  obtain ⟨-, ⟨x, rfl⟩, hx⟩ := (h.isCompact_range hf).exists_isLeast (range_nonempty _)
   rw [mem_lowerBounds, forall_mem_range] at hx
   exact ⟨x, hx⟩
 
@@ -387,7 +393,7 @@ theorem IsCompact.sSup_lt_iff_of_continuous [ClosedIciTopology X] {f : Y → X} 
     fun h => ?_⟩
   obtain ⟨x, hx, h2x⟩ := hK.exists_isMaxOn h0K hf
   refine (csSup_le (h0K.image f) ?_).trans_lt (h x hx)
-  rintro _ ⟨x', hx', rfl⟩; exact h2x hx'
+  rintro - ⟨x', hx', rfl⟩; exact h2x hx'
 
 theorem IsCompact.lt_sInf_iff_of_continuous [ClosedIicTopology X] {f : Y → X} {K : Set Y}
     (hK : IsCompact K) (h0K : K.Nonempty) (hf : ContinuousOn f K) (y : X) :
@@ -522,7 +528,7 @@ theorem IsCompact.continuous_sSup {f : Z → Y → X} {K : Set Y} (hK : IsCompac
   · have h : ({x} : Set Z) ×ˢ K ⊆ ↿f ⁻¹' Iio z := by
       rintro ⟨x', y'⟩ ⟨(rfl : x' = x), hy'⟩
       exact (hy y' hy').trans_lt hz
-    obtain ⟨u, v, hu, _, hxu, hKv, huv⟩ :=
+    obtain ⟨u, v, hu, -, hxu, hKv, huv⟩ :=
       generalized_tube_lemma isCompact_singleton hK (isOpen_Iio.preimage hf) h
     refine eventually_of_mem (hu.mem_nhds (singleton_subset_iff.mp hxu)) fun x' hx' => ?_
     rw [hK.sSup_lt_iff_of_continuous h0K
