@@ -854,8 +854,7 @@ theorem comp_productMap : h.comp (productMap f g) = productMap (h.comp f) (h.com
   Algebra.TensorProduct.ext' (by simp)
 
 theorem toLinearMap_productMap_id :
-    (productMap (AlgHom.id R S) f).toLinearMap = f.toLinearMap.liftBaseChange S := by
-  rfl
+    (productMap (AlgHom.id R S) f).toLinearMap = f.toLinearMap.liftBaseChange S := rfl
 
 end
 

@@ -267,8 +267,7 @@ variable {hα : Preorder α} {hα' : MulZeroOneClass α} {hβ : Preorder β} {h�
   {hγ : Preorder γ} {hγ' : MulZeroOneClass γ}
 
 @[simp]
-theorem ofClass_eq_toMonoidWithZeroHom (f : α →*₀o β) : .ofClass f = (f : α →*₀ β) := by
-  rfl
+theorem ofClass_eq_toMonoidWithZeroHom (f : α →*₀o β) : .ofClass f = (f : α →*₀ β) := rfl
 
 @[deprecated "Use `← ofClass_eq_toMonoidWithZeroHom` instead." (since := "2026-09-15")]
 alias toMonoidWithZeroHom_eq_ofClass := ofClass_eq_toMonoidWithZeroHom

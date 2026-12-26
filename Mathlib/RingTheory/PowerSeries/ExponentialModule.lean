@@ -189,8 +189,7 @@ lemma coe_inj {f g : ExponentialModule R} : (f : R⟦X⟧) = ↑g ↔ f = g := c
 lemma coe_ext {f g : ExponentialModule R} (h : (f : R⟦X⟧) = ↑g) : f = g := coe_injective h
 
 @[simp]
-theorem coe_mk {f : R⟦X⟧} (hf : IsExponential f) : ↑(⟨ofMul f, hf⟩ : ExponentialModule R) = f := by
-  rfl
+theorem coe_mk {f : R⟦X⟧} (hf : IsExponential f) : ↑(⟨ofMul f, hf⟩ : ExponentialModule R) = f := rfl
 
 /-- The action of `A` on `ExponentialModule R` induced by the one on `Additive R⟦X⟧`. -/
 noncomputable instance : SMul A (ExponentialModule R) where
@@ -217,7 +216,7 @@ lemma constantCoeff_coe (f : ExponentialModule R) : constantCoeff (f : R⟦X⟧)
    f.prop.constantCoeff
 
 lemma coe_ofMul (f : R⟦X⟧) (hf : IsExponential f) :
-    ↑(⟨ofMul f, hf⟩ : ExponentialModule R) = f := by rfl
+    ↑(⟨ofMul f, hf⟩ : ExponentialModule R) = f := rfl
 
 noncomputable instance : Module A (ExponentialModule R) where
   one_smul  := by simp [← coe_inj]

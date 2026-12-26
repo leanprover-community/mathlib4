@@ -120,8 +120,7 @@ def quotient {ρ : Representation A G W} (ρ' : Subrepresentation ρ) :
 
 lemma quotient_apply_mk {ρ : Representation A G W} (ρ' : Subrepresentation ρ)
     (g : G) (w : W) :
-    ρ'.quotient g ⟦w⟧ = ⟦ρ g w⟧ := by
-  rfl
+    ρ'.quotient g ⟦w⟧ = ⟦ρ g w⟧ := rfl
 
 end quotient
 

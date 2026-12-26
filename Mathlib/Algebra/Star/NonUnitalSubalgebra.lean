@@ -456,8 +456,7 @@ theorem mem_range' (φ : A →⋆ₙₐ[R] B) {y : B} :
 theorem mem_range_self (φ : A →⋆ₙₐ[R] B) (x : A) : φ x ∈ φ.range := (φ.mem_range).2 ⟨x, rfl⟩
 
 @[simp, norm_cast]
-theorem coe_range (φ : A →⋆ₙₐ[R] B) : (φ.range : Set B) = Set.range (φ : A → B) := by
-  rfl
+theorem coe_range (φ : A →⋆ₙₐ[R] B) : (φ.range : Set B) = Set.range (φ : A → B) := rfl
 
 theorem range_comp (f : A →⋆ₙₐ[R] B) (g : B →⋆ₙₐ[R] C) :
     (g.comp f).range = f.range.map g :=

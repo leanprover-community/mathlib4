@@ -44,11 +44,11 @@ lemma baseChangeCompactsInside_mono {U V : Opens X} (h : U ⟶ V) :
 lemma baseChangeCompactsInside_comp {U V W : Opens X} (h : U ⟶ V) (k : V ⟶ W)
     (K : U.compactsInside) :
     baseChangeCompactsInside (h ≫ k) K = baseChangeCompactsInside k (baseChangeCompactsInside h K)
-  := by rfl
+  := rfl
 
 @[simp]
 lemma baseChangeCompactsInside_id {U : Opens X} (K : U.compactsInside) :
-  baseChangeCompactsInside (𝟙 U) K = K := by rfl
+  baseChangeCompactsInside (𝟙 U) K = K := rfl
 
 @[deprecated (since := "2026-12-04")] alias baseChangeOpenNhds_id  :=
   baseChangeCompactsInside_id
@@ -68,11 +68,11 @@ lemma baseChangeOpenNhds_mono {K L : Compacts X} (h : K ⟶ L) : Monotone <| bas
 
 @[simp]
 lemma baseChangeOpenNhds_comp {K L M : Compacts X} (h : K ⟶ L) (k : L ⟶ M) (U : M.openNhds) :
-  baseChangeOpenNhds (h ≫ k) U = baseChangeOpenNhds h (baseChangeOpenNhds k U) := by rfl
+  baseChangeOpenNhds (h ≫ k) U = baseChangeOpenNhds h (baseChangeOpenNhds k U) := rfl
 
 @[simp]
 lemma baseChangeOpenNhds_id {K : Compacts X} (U : K.openNhds) :
-  baseChangeOpenNhds (𝟙 K) U = U := by rfl
+  baseChangeOpenNhds (𝟙 K) U = U := rfl
 
 /-- The evidence that `⊥` is initial among the compact open neighbourhoods of `⊥` -/
 def isInitialBotOpensOpenNhdsBot : IsInitial (⊥ : (⊥ : Compacts X).openNhds) := .ofUniqueHom

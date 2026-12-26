@@ -59,8 +59,7 @@ def domCoprodDep' :
 @[simp]
 theorem domCoprodDep'_apply
     (a : (Π i₁, N (.inl i₁)) →ₘₛₗ[σ] N₁) (b : (Π i₂, N (.inr i₂)) →ₘₛₗ[σ] N₂) :
-    domCoprodDep' (a ⊗ₜ b) = domCoprodDep a b := by
-  rfl
+    domCoprodDep' (a ⊗ₜ b) = domCoprodDep a b := rfl
 
 end
 

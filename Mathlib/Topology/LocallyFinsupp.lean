@@ -676,7 +676,7 @@ noncomputable def restrictMonoidHom [AddCommGroup Y] {V : Set X} (h : V ⊆ U) :
 @[simp]
 lemma restrictMonoidHom_apply [AddCommGroup Y] {V : Set X} (D : locallyFinsuppWithin U Y)
     (h : V ⊆ U) :
-    restrictMonoidHom h D = D.restrict h := by rfl
+    restrictMonoidHom h D = D.restrict h := rfl
 
 /-- Restriction as an ordered group morphism -/
 noncomputable def restrictOrderMonoidHom [AddCommGroup Y] [LinearOrder Y] {V : Set X} (h : V ⊆ U) :
@@ -695,7 +695,7 @@ noncomputable def restrictOrderMonoidHom [AddCommGroup Y] [LinearOrder Y] {V : S
 @[simp]
 lemma restrictOrderMonoidHom_apply [AddCommGroup Y] [LinearOrder Y] {V : Set X}
     (D : locallyFinsuppWithin U Y) (h : V ⊆ U) :
-    restrictOrderMonoidHom h D = D.restrict h := by rfl
+    restrictOrderMonoidHom h D = D.restrict h := rfl
 
 /--
 Present a function with finite support as a finsum of singleton indicator functions.
@@ -748,7 +748,7 @@ noncomputable def restrictLatticeHom [AddCommGroup Y] [Lattice Y] {V : Set X} (h
 @[simp]
 lemma restrictLatticeHom_apply [AddCommGroup Y] [Lattice Y] {V : Set X}
     (D : locallyFinsuppWithin U Y) (h : V ⊆ U) :
-    restrictLatticeHom h D = D.restrict h := by rfl
+    restrictLatticeHom h D = D.restrict h := rfl
 /--
 Restriction commutes with taking positive parts.
 -/

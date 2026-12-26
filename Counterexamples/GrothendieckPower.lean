@@ -687,8 +687,7 @@ pointwise `n`th power map of the group scheme. -/
 def powerMap (n : ℕ) : A →ₐ[R] A :=
   (universalPoint ^ n).ofConv
 
-@[simp] theorem powerMap_zero_apply (x : A) : powerMap 0 x = algebraMap R A (counit x) := by
-  rfl
+@[simp] theorem powerMap_zero_apply (x : A) : powerMap 0 x = algebraMap R A (counit x) := rfl
 
 @[simp] theorem powerMap_one_apply (x : A) : powerMap 1 x = x :=
   congr($(pow_one universalPoint).ofConv x)

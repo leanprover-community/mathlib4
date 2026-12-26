@@ -176,12 +176,12 @@ lemma pushforwardCongr_symm {φ ψ : S ⟶ F.op ⋙ R} (e : φ = ψ) :
 @[simp]
 lemma pushforwardCongr_hom_app_app_apply {φ ψ : S ⟶ F.op ⋙ R} (e : φ = ψ)
     (M : PresheafOfModules.{v} R) (X : Cᵒᵖ) (x : ((pushforward φ).obj M).obj X) :
-    ((pushforwardCongr e).hom.app M).app X x = x := by rfl
+    ((pushforwardCongr e).hom.app M).app X x = x := rfl
 
 @[simp]
 lemma pushforwardCongr_inv_app_app_apply {φ ψ : S ⟶ F.op ⋙ R} (e : φ = ψ)
     (M : PresheafOfModules.{v} R) (X : Cᵒᵖ) (x : ((pushforward ψ).obj M).obj X) :
-    ((pushforwardCongr e).inv.app M).app X x = x := by rfl
+    ((pushforwardCongr e).inv.app M).app X x = x := rfl
 
 variable {F' : C ⥤ D}
 
@@ -208,7 +208,7 @@ noncomputable def pushforwardNatTrans (α : F' ⟶ F) :
 @[simp]
 lemma pushforwardNatTrans_app_app_apply (α : F' ⟶ F) (M : PresheafOfModules.{v} R) (X : Cᵒᵖ)
     (x : ((pushforward φ).obj M).obj X) :
-    ((pushforwardNatTrans φ α).app M).app X x = M.map (α.app X.unop).op x := by rfl
+    ((pushforwardNatTrans φ α).app M).app X x = M.map (α.app X.unop).op x := rfl
 
 /-- A natural isomorphism `α : F' ≅ F` induces an isomorphism between the pushforward
 functors, from `pushforward φ` to the pushforward along
@@ -244,7 +244,7 @@ noncomputable def pushforwardCongr₂ {ψ : S ⟶ F'.op ⋙ R} (e : F' ≅ F)
 lemma pushforwardCongr₂_hom_app_app_apply {ψ : S ⟶ F'.op ⋙ R} (e : F' ≅ F)
     (he : φ ≫ whiskerRight (NatTrans.op e.hom) R = ψ) (M : PresheafOfModules.{v} R) (X : Cᵒᵖ)
     (x : ((pushforward φ).obj M).obj X) :
-    ((pushforwardCongr₂ φ e he).hom.app M).app X x = M.map (e.hom.app X.unop).op x := by rfl
+    ((pushforwardCongr₂ φ e he).hom.app M).app X x = M.map (e.hom.app X.unop).op x := rfl
 
 end Transport
 

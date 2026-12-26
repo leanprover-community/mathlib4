@@ -263,8 +263,7 @@ instance : CommMonoid (A →ₜ* E) where
 instance : IsMulApply (A →ₜ* E) where
 
 @[to_additive (attr := deprecated mul_apply +typeChanged (since := "2026-10-26"))]
-protected theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a := by
-  rfl
+protected theorem mul_apply (f g : A →ₜ* E) (a : A) : (f * g) a = f a * g a := rfl
 
 @[to_additive]
 instance : IsPowApply ℕ (A →ₜ* E) where

@@ -146,7 +146,7 @@ noncomputable def congrMapFundamentalGroupoid' (h : SimplicialObject.Homotopy f 
 lemma congrMapFundamentalGroupoid'_hom_app_mk
     (h : SimplicialObject.Homotopy f g) (x : X _⦋0⦌) :
     (congrMapFundamentalGroupoid' h).hom.app (.mk x) =
-      homMk (Edge.ofSimplicialObjectHomotopy h x) := by rfl
+      homMk (Edge.ofSimplicialObjectHomotopy h x) := rfl
 
 /-- Two homotopic maps of simplicial sets (where the homotopy is given
 by a term in `SSet.Homotopy`) induce isomorphic functors
@@ -157,6 +157,6 @@ noncomputable def congrMapFundamentalGroupoid (h : Homotopy f g) :
 
 lemma congrMapFundamentalGroupoid_hom_app_mk (h : Homotopy f g) (x : X _⦋0⦌) :
     (congrMapFundamentalGroupoid h).hom.app (.mk x) =
-      homMk (Edge.ofSimplicialObjectHomotopy h.toSimplicialObjectHomotopy x) := by rfl
+      homMk (Edge.ofSimplicialObjectHomotopy h.toSimplicialObjectHomotopy x) := rfl
 
 end SSet

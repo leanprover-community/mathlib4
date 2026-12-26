@@ -52,8 +52,7 @@ theorem tensorUnit_ρ {g : G} : dsimp% (𝟙_ (Action V G)).ρ g = 1 := rfl
 
 @[simp]
 theorem tensor_ρ {X Y : Action V G} {g : G} :
-    dsimp% ((X ⊗ Y).ρ g).asHom = (X.ρ g).asHom ⊗ₘ (Y.ρ g).asHom := by
-  rfl
+    dsimp% ((X ⊗ Y).ρ g).asHom = (X.ρ g).asHom ⊗ₘ (Y.ρ g).asHom := rfl
 
 /-- Given an object `X` isomorphic to the tensor unit of `V`, `X` equipped with the trivial action
 is isomorphic to the tensor unit of `Action V G`. -/

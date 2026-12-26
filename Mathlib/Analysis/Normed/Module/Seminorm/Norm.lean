@@ -34,7 +34,7 @@ variable (𝕜 E)
 -- Todo: exposing this definition is questionable, but unexposing needs some work
 
 @[simp]
-theorem coe_normSeminorm : ⇑(normSeminorm 𝕜 E) = norm := by rfl
+theorem coe_normSeminorm : ⇑(normSeminorm 𝕜 E) = norm := rfl
 
 @[simp]
 theorem ball_normSeminorm : (normSeminorm 𝕜 E).ball = Metric.ball := by

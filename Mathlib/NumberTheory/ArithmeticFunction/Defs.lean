@@ -325,8 +325,7 @@ instance {S : Type*} [Semiring R] [AddCommMonoid S] [Module R S] :
 -- `ArithmeticFunction R` on `ArithmeticFunction S`
 @[deprecated smul_apply +typeChanged (since := "2026-10-29")]
 theorem smul_map {S : Type*} [Semiring R] [AddCommMonoid S] [Module R S]
-    (x : R) (f : ArithmeticFunction S) (n : ℕ) : (x • f) n = x • f n := by
-  rfl
+    (x : R) (f : ArithmeticFunction S) (n : ℕ) : (x • f) n = x • f n := rfl
 
 -- We can deduce the `Algebra` structure from the `Module` structure here due to the lack of
 -- a more natural definition of `algebraMap`.

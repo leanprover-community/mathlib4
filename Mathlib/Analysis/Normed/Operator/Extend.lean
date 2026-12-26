@@ -205,7 +205,7 @@ theorem extendOfIsometry_eq (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x‖ 
 
 theorem toContinuousLinearMap_extendOfIsometry (h_dense : DenseRange e)
     (h_norm : ∀ x, ‖f x‖ = ‖e x‖) :
-    (f.extendOfIsometry h_dense h_norm).toContinuousLinearMap = f.extendOfNorm e := by rfl
+    (f.extendOfIsometry h_dense h_norm).toContinuousLinearMap = f.extendOfNorm e := rfl
 
 theorem extendOfIsometry_unique (h_dense : DenseRange e) (h_norm : ∀ x, ‖f x‖ = ‖e x‖)
     (g : Eₗ →ₛₗᵢ[σ₁₂] F) (H : g.toLinearMap.comp e = f) :
