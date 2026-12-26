@@ -71,6 +71,11 @@ lemma ιMulti_family_eq_coe_comp {I : Type*} [LinearOrder I] (v : I → M) :
     (s : powersetCard I n) :
     ιMulti_family R n v s = ExteriorAlgebra.ιMulti_family R n v s := rfl
 
+lemma range_ιMultiFamily_eq_range {I : Type*} [LinearOrder I] (v : I → M) :
+    Set.range (ιMulti_family R n v) = Set.range fun x : Fin n ↪o I ↦ ιMulti R n (v ∘ x) := by
+  unfold ιMulti_family
+  simp [Set.range_comp']
+
 variable (M)
 /-- The image of `ExteriorAlgebra.ιMulti R n` spans the `n`th exterior power. Variant of
 `ExteriorAlgebra.ιMulti_span_fixedDegree`, useful in rewrites. -/
