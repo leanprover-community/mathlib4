@@ -22,19 +22,20 @@ by a sequence of simple functions.
 
 ## Main results
 
-* `tendsto_approxOn_Lp_eLpNorm` (Lᵖ convergence): If `E` is a `NormedAddCommGroup` and `f` is
-  measurable and `MemLp` (for `p < ∞`), then the simple functions
-  `SimpleFunc.approxOn f hf s 0 h₀ n` may be considered as elements of `Lp E p μ`, and they tend
-  in Lᵖ to `f`.
+* `tendsto_approxOn_Lp_eLpNorm` (Lᵖ convergence, for `p < ∞`): If `E` is a `NormedAddCommGroup` and
+  `f` is measurable and `MemLp`, then the simple functions `SimpleFunc.approxOn f hf s 0 h₀ n` may
+  be considered as elements of `Lp E p μ`, and they tend in Lᵖ to `f`.
+* `tendsto_approxOn_Lp_eLpNorm_of_properSpace` (Lᵖ convergence, including `p = ∞`): If `E` is a
+  `NormedAddCommGroup` and a `ProperSpace` and `f` is measurable and `MemLp f p`, then the simple
+  functions `SimpleFunc.approxOn f hf s 0 h₀ n` may be considered as elements of `Lp E p μ`, and
+  they tend in Lᵖ to `f`.
 * `Lp.simpleFunc.isDenseEmbedding`: the embedding `coeToLp` of the `Lp` simple functions into
-  `Lp` is dense.
+  `Lp` is dense (for `p < ∞`).
+* `Lp.simpleFunc.isDenseEmbedding_of_properSpace`: the embedding `coeToLp` of the `Lp E p` simple
+  functions into `Lp E p` is dense for `ProperSpace E` (including `p = ∞`).
 * `Lp.simpleFunc.induction`, `Lp.induction`, `MemLp.induction`, `Integrable.induction`: to prove
   a predicate for all elements of one of these classes of functions, it suffices to check that it
   behaves correctly on simple functions.
-
-## TODO
-
-For `E` finite-dimensional, simple functions `α →ₛ E` are dense in L^∞ -- prove this.
 
 ## Notation
 
@@ -120,8 +121,25 @@ theorem tendsto_approxOn_Lp_eLpNorm' [OpensMeasurableSpace E] {p : ℝ} {f : β 
   -- Then we apply the Dominated Convergence Theorem
   simpa using tendsto_lintegral_of_dominated_convergence _ hF_meas h_bound h_fin h_lim
 
-theorem tendsto_approxOn_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hf : Measurable f)
-    {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] (hp_ne_top : p ≠ ∞) {μ : Measure β}
+theorem tendsto_approxOn_eLpNormEssSup [OpensMeasurableSpace E] [ProperSpace E]
+    {f : β → E} (hf : Measurable f)
+    {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] {μ : Measure β}
+    (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNormEssSup (fun x => f x - y₀) μ < ∞) :
+    Tendsto (fun n => eLpNormEssSup (⇑(approxOn f hf s y₀ h₀ n) - f) μ) atTop (𝓝 0) := by
+  set C := eLpNormEssSup (fun x => f x - y₀) μ
+  set K := closure s ∩ Metric.closedEBall y₀ C
+  have hK : IsCompact K := (isCompact_closedEBall y₀ hi.ne).inter_left isClosed_closure
+  apply TendstoUniformlyOnFilter.tendsto_eLpNormEssSup_sub
+  apply (tendstoUniformlyOn_approxOn
+    hf h₀ hK.totallyBounded inter_subset_left).tendstoUniformlyOnFilter.mono_right
+  rw [le_principal_iff]
+  filter_upwards [hμ, ae_le_eLpNormEssSup (f := fun x => f x - y₀) (μ := μ)] with x hxs hxC
+  exact ⟨hxs, Metric.mem_closedEBall.mpr (by rwa [eDist_eq_eNorm_sub])⟩
+
+private theorem tendsto_approxOn_Lp_eLpNorm_aux [OpensMeasurableSpace E]
+    (hpE : p ≠ ∞ ∨ ProperSpace E)
+    {f : β → E} (hf : Measurable f)
+    {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] {μ : Measure β}
     (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNorm (fun x => f x - y₀) p μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ) atTop (𝓝 0) := by
   have hsub : AEStronglyMeasurable (fun x ↦ f x - y₀) μ :=
@@ -135,14 +153,36 @@ theorem tendsto_approxOn_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hf 
   · simp_rw [hp_zero, eLpNorm_exponent_zero
       ((approxOn f hf s y₀ h₀ _).aestronglyMeasurable.sub hf_asm)]
     exact tendsto_const_nhds
-  have hp : 0 < p.toReal := toReal_pos hp_zero hp_ne_top
-  have A n : eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ =
-      eLpNorm' (⇑(approxOn f hf s y₀ h₀ n) - f) p.toReal μ := by
-    rw [eLpNorm_eq_eLpNorm' hp_zero hp_ne_top
-      ((approxOn f hf s y₀ h₀ _).aestronglyMeasurable.sub hf_asm)]
-  simp_rw [A]
-  apply tendsto_approxOn_Lp_eLpNorm' hf h₀ hp hμ
-  rwa [← eLpNorm_eq_eLpNorm' hp_zero hp_ne_top hsub]
+  by_cases hp_top : p = ∞
+  · subst hp_top
+    have : ProperSpace E := hpE.resolve_left (· rfl)
+    have A n : eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) ∞ μ =
+        eLpNormEssSup (⇑(approxOn f hf s y₀ h₀ n) - f) μ := by
+      rw [eLpNorm_exponent_top
+        ((approxOn f hf s y₀ h₀ _).aestronglyMeasurable.sub hf_asm)]
+    simp_rw [A]
+    apply tendsto_approxOn_eLpNormEssSup hf h₀ hμ
+    rwa [← eLpNorm_exponent_top hsub]
+  · have hp : 0 < p.toReal := toReal_pos hp_zero hp_top
+    have A n : eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ =
+        eLpNorm' (⇑(approxOn f hf s y₀ h₀ n) - f) p.toReal μ := by
+      rw [eLpNorm_eq_eLpNorm' hp_zero hp_top
+        ((approxOn f hf s y₀ h₀ _).aestronglyMeasurable.sub hf_asm)]
+    simp_rw [A]
+    apply tendsto_approxOn_Lp_eLpNorm' hf h₀ hp hμ
+    rwa [← eLpNorm_eq_eLpNorm' hp_zero hp_top hsub]
+
+theorem tendsto_approxOn_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hf : Measurable f)
+    {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s] (hp_ne_top : p ≠ ∞) {μ : Measure β}
+    (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNorm (fun x => f x - y₀) p μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ) atTop (𝓝 0) :=
+  tendsto_approxOn_Lp_eLpNorm_aux (.inl hp_ne_top) hf h₀ hμ hi
+
+theorem tendsto_approxOn_Lp_eLpNorm_of_properSpace [OpensMeasurableSpace E] [ProperSpace E]
+    {f : β → E} (hf : Measurable f) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
+    {μ : Measure β} (hμ : ∀ᵐ x ∂μ, f x ∈ closure s) (hi : eLpNorm (fun x => f x - y₀) p μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ) atTop (𝓝 0) :=
+  tendsto_approxOn_Lp_eLpNorm_aux (.inr inferInstance) hf h₀ hμ hi
 
 theorem memLp_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     (hf : MemLp f p μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
@@ -183,19 +223,45 @@ theorem memLp_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
         ((approxOn f fmeas s y₀ h₀ n).aestronglyMeasurable.sub aestronglyMeasurable_const) this
     _ < ∞ := eLpNorm_add_lt_top hf' hf'
 
-theorem tendsto_approxOn_range_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
+private theorem tendsto_approxOn_range_Lp_eLpNorm_aux [OpensMeasurableSpace E] {f : β → E}
+    (hpE : p ≠ ∞ ∨ ProperSpace E)
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : eLpNorm f p μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
       atTop (𝓝 0) := by
-  refine tendsto_approxOn_Lp_eLpNorm fmeas _ hp_ne_top ?_ ?_
+  refine tendsto_approxOn_Lp_eLpNorm_aux hpE fmeas _ ?_ ?_
   · filter_upwards with x using subset_closure (by simp)
   · simpa using hf
+
+theorem tendsto_approxOn_range_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
+    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
+    (hf : eLpNorm f p μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
+      atTop (𝓝 0) :=
+  tendsto_approxOn_range_Lp_eLpNorm_aux (.inl hp_ne_top) fmeas hf
+
+theorem tendsto_approxOn_range_Lp_eLpNorm_of_properSpace [OpensMeasurableSpace E] [ProperSpace E]
+    {f : β → E} {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
+    (hf : eLpNorm f p μ < ∞) :
+    Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
+      atTop (𝓝 0) :=
+  tendsto_approxOn_range_Lp_eLpNorm_aux (.inr inferInstance) fmeas hf
 
 theorem memLp_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
     (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
     MemLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) p μ :=
   memLp_approxOn fmeas hf (y₀ := 0) (by simp) MemLp.zero n
+
+private theorem tendsto_approxOn_range_Lp_aux [OpensMeasurableSpace E]
+    {f : β → E} [hp : Fact (1 ≤ p)] (hpE : p ≠ ∞ ∨ ProperSpace E)
+    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
+    (hf : MemLp f p μ) :
+    Tendsto
+      (fun n =>
+        (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
+      atTop (𝓝 (hf.toLp f)) := by
+  simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
+    tendsto_approxOn_range_Lp_eLpNorm_aux hpE fmeas hf.eLpNorm_lt_top
 
 theorem tendsto_approxOn_range_Lp [OpensMeasurableSpace E] {f : β → E} [hp : Fact (1 ≤ p)]
     (hp_ne_top : p ≠ ∞) {μ : Measure β} (fmeas : Measurable f)
@@ -203,13 +269,21 @@ theorem tendsto_approxOn_range_Lp [OpensMeasurableSpace E] {f : β → E} [hp : 
     Tendsto
       (fun n =>
         (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
-      atTop (𝓝 (hf.toLp f)) := by
-  simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
-    tendsto_approxOn_range_Lp_eLpNorm hp_ne_top fmeas hf.eLpNorm_lt_top
+      atTop (𝓝 (hf.toLp f)) :=
+  tendsto_approxOn_range_Lp_aux (.inl hp_ne_top) fmeas hf
 
-/-- Any function in `ℒp` can be approximated by a simple function if `p < ∞`. -/
-theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt {E : Type*}
-    [NormedAddCommGroup E] {f : β → E} {μ : Measure β} (hf : MemLp f p μ) (hp_ne_top : p ≠ ∞)
+theorem tendsto_approxOn_range_Lp_of_properSpace [OpensMeasurableSpace E] [ProperSpace E]
+    {f : β → E} [hp : Fact (1 ≤ p)] {μ : Measure β} (fmeas : Measurable f)
+    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) :
+    Tendsto
+      (fun n =>
+        (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
+      atTop (𝓝 (hf.toLp f)) :=
+  tendsto_approxOn_range_Lp_aux (.inr inferInstance) fmeas hf
+
+private theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_aux {E : Type*}
+    [NormedAddCommGroup E] (hpE : p ≠ ∞ ∨ ProperSpace E)
+    {f : β → E} {μ : Measure β} (hf : MemLp f p μ)
     {ε : ℝ≥0∞} (hε : ε ≠ 0) : ∃ g : β →ₛ E, eLpNorm (f - ⇑g) p μ < ε ∧ MemLp g p μ := by
   borelize E
   let f' := hf.aestronglyMeasurable.mk f
@@ -224,10 +298,22 @@ theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt {E : Type*}
   have : SeparableSpace (range f' ∪ {0} : Set E) :=
     StronglyMeasurable.separableSpace_range_union_singleton
       hf.aestronglyMeasurable.stronglyMeasurable_mk
-  rcases ((tendsto_approxOn_range_Lp_eLpNorm hp_ne_top f'meas hf'.eLpNorm_lt_top).eventually <|
+  rcases ((tendsto_approxOn_range_Lp_eLpNorm_aux hpE f'meas hf'.eLpNorm_lt_top).eventually <|
     gt_mem_nhds hε.bot_lt).exists with ⟨n, hn⟩
   rw [← eLpNorm_neg, neg_sub] at hn
   exact ⟨_, hn, memLp_approxOn_range f'meas hf' _⟩
+
+/-- Any function in `ℒp` can be approximated by a simple function if `p < ∞`. -/
+theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt {E : Type*}
+    [NormedAddCommGroup E] {f : β → E} {μ : Measure β} (hf : MemLp f p μ) (hp_ne_top : p ≠ ∞)
+    {ε : ℝ≥0∞} (hε : ε ≠ 0) : ∃ g : β →ₛ E, eLpNorm (f - ⇑g) p μ < ε ∧ MemLp g p μ :=
+  hf.exists_simpleFunc_eLpNorm_sub_lt_aux (.inl hp_ne_top) hε
+
+/-- Any function in `ℒp` can be approximated by a simple function if its codomain is proper. -/
+theorem _root_.MeasureTheory.MemLp.exists_simpleFunc_eLpNorm_sub_lt_of_properSpace {E : Type*}
+    [NormedAddCommGroup E] [ProperSpace E] {f : β → E} {μ : Measure β} (hf : MemLp f p μ)
+    {ε : ℝ≥0∞} (hε : ε ≠ 0) : ∃ g : β →ₛ E, eLpNorm (f - ⇑g) p μ < ε ∧ MemLp g p μ :=
+  hf.exists_simpleFunc_eLpNorm_sub_lt_aux (.inr inferInstance) hε
 
 end Lp
 
@@ -690,7 +776,7 @@ lemma isUniformEmbedding : IsUniformEmbedding ((↑) : Lp.simpleFunc E p μ → 
 theorem isUniformInducing : IsUniformInducing ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
   simpleFunc.isUniformEmbedding.isUniformInducing
 
-lemma isDenseEmbedding (hp_ne_top : p ≠ ∞) :
+private lemma isDenseEmbedding_aux (hpE : p ≠ ∞ ∨ ProperSpace E) :
     IsDenseEmbedding ((↑) : Lp.simpleFunc E p μ → Lp E p μ) := by
   borelize E
   apply simpleFunc.isUniformEmbedding.isDenseEmbedding
@@ -705,8 +791,12 @@ lemma isDenseEmbedding (hp_ne_top : p ≠ ∞) :
         (SimpleFunc.approxOn f (Lp.stronglyMeasurable f).measurable (range f ∪ {0}) 0 _ n)
         (SimpleFunc.memLp_approxOn_range (Lp.stronglyMeasurable f).measurable hfi' n),
       fun n => mem_range_self _, ?_⟩
-  convert SimpleFunc.tendsto_approxOn_range_Lp hp_ne_top (Lp.stronglyMeasurable f).measurable hfi'
+  convert SimpleFunc.tendsto_approxOn_range_Lp_aux hpE (Lp.stronglyMeasurable f).measurable hfi'
   rw [toLp_coeFn f (Lp.memLp f)]
+
+lemma isDenseEmbedding (hp_ne_top : p ≠ ∞) :
+    IsDenseEmbedding ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
+  simpleFunc.isDenseEmbedding_aux (.inl hp_ne_top)
 
 protected theorem isDenseInducing (hp_ne_top : p ≠ ∞) :
     IsDenseInducing ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
@@ -718,6 +808,22 @@ protected theorem denseRange (hp_ne_top : p ≠ ∞) :
 
 protected theorem dense (hp_ne_top : p ≠ ∞) : Dense (Lp.simpleFunc E p μ : Set (Lp E p μ)) := by
   simpa only [denseRange_subtypeVal] using! simpleFunc.denseRange (E := E) (μ := μ) hp_ne_top
+
+lemma isDenseEmbedding_of_properSpace [ProperSpace E] :
+    IsDenseEmbedding ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
+  simpleFunc.isDenseEmbedding_aux (.inr inferInstance)
+
+protected theorem isDenseInducing_of_properSpace [ProperSpace E] :
+    IsDenseInducing ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
+  simpleFunc.isDenseEmbedding_of_properSpace.isDenseInducing
+
+protected theorem denseRange_of_properSpace [ProperSpace E] :
+    DenseRange ((↑) : Lp.simpleFunc E p μ → Lp E p μ) :=
+  simpleFunc.isDenseInducing_of_properSpace.dense
+
+protected theorem dense_of_properSpace [ProperSpace E] :
+    Dense (Lp.simpleFunc E p μ : Set (Lp E p μ)) := by
+  simpa only [denseRange_subtypeVal] using! simpleFunc.denseRange_of_properSpace (E := E) (μ := μ)
 
 variable [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 variable (α E 𝕜)
@@ -764,7 +870,8 @@ variable (p μ G)
 def coeSimpleFuncNonnegToLpNonneg :
     Nonneg (Lp.simpleFunc G p μ) → Nonneg (Lp G p μ) := fun g => ⟨g, g.val_nonneg⟩
 
-theorem denseRange_coeSimpleFuncNonnegToLpNonneg [hp : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞) :
+private theorem denseRange_coeSimpleFuncNonnegToLpNonneg_aux
+    [hp : Fact (1 ≤ p)] (hpG : p ≠ ∞ ∨ ProperSpace G) :
     DenseRange (coeSimpleFuncNonnegToLpNonneg p μ G) := fun g ↦ by
   borelize G
   rw [mem_closure_iff_seq_limit]
@@ -799,7 +906,7 @@ theorem denseRange_coeSimpleFuncNonnegToLpNonneg [hp : Fact (1 ≤ p)] (hp_ne_to
     exact hx_nonneg n a
   have hx_tendsto :
       Tendsto (fun n : ℕ => eLpNorm ((x n : α → G) - (g : α → G)) p μ) atTop (𝓝 0) := by
-    apply SimpleFunc.tendsto_approxOn_Lp_eLpNorm g_meas zero_mem hp_ne_top
+    apply SimpleFunc.tendsto_approxOn_Lp_eLpNorm_aux hpG g_meas zero_mem
     · have hg_nonneg : (0 : α → G) ≤ᵐ[μ] g := (Lp.coeFn_nonneg _).mpr g.val_nonneg
       refine hg_nonneg.mono fun a ha => subset_closure ?_
       simpa using ha
@@ -816,6 +923,16 @@ theorem denseRange_coeSimpleFuncNonnegToLpNonneg [hp : Fact (1 ≤ p)] (hp_ne_to
   rw [← hg_toLp]
   exact (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (fun n ↦ (x n : α → G)) hx_memLp
     (g : α → G) hg_memLp).2 hx_tendsto
+
+theorem denseRange_coeSimpleFuncNonnegToLpNonneg [hp : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞) :
+    DenseRange (coeSimpleFuncNonnegToLpNonneg p μ G) :=
+  denseRange_coeSimpleFuncNonnegToLpNonneg_aux (p := p) (μ := μ) (G := G) (.inl hp_ne_top)
+
+theorem denseRange_coeSimpleFuncNonnegToLpNonneg_of_properSpace
+    [hp : Fact (1 ≤ p)] [ProperSpace G] :
+    DenseRange (coeSimpleFuncNonnegToLpNonneg p μ G) :=
+  denseRange_coeSimpleFuncNonnegToLpNonneg_aux (p := p) (μ := μ) (G := G)
+    (.inr inferInstance)
 
 end Order
 

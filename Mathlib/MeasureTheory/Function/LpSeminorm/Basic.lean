@@ -1257,6 +1257,23 @@ lemma memLp_add_measure : MemLp f p (μ + ν) ↔ MemLp f p μ ∧ MemLp f p ν 
 
 end ENormedAddMonoid
 
+section TendstoUniformly
+
+variable {ι : Type*} {l : Filter ι} {f : ι → α → E} {g : α → E}
+
+theorem _root_.TendstoUniformlyOnFilter.tendsto_eLpNormEssSup_sub
+    (h : TendstoUniformlyOnFilter f g l (ae μ)) :
+    Tendsto (fun n ↦ eLpNormEssSup (f n - g) μ) l (𝓝 0) := by
+  rw [uniformity_basis_edist.tendstoUniformlyOnFilter_iff_of_uniformity] at h
+  refine ENNReal.tendsto_nhds_zero.mpr fun ε hε ↦ ?_
+  filter_upwards [(h ε hε).curry] with n hn
+  apply eLpNormEssSup_le_of_ae_eNorm_bound
+  filter_upwards [hn] with x hx
+  rw [Pi.sub_apply, ← eDist_eq_eNorm_sub, edist_comm]
+  exact hx.le
+
+end TendstoUniformly
+
 section MapMeasure
 
 variable {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
