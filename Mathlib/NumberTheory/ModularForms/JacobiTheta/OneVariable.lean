@@ -12,7 +12,7 @@ public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
 This file defines the one-variable Jacobi theta function
 
-$$\theta(\tau) = \sum_{n \in \mathbb{Z}} \exp (i \pi n ^ 2 \tau),$$
+$$`\theta(\tau) = \sum_{n \in \mathbb{Z}} \exp (i \pi n ^ 2 \tau),`
 
 and proves the modular transformation properties `θ (τ + 2) = θ τ` and
 `θ (-1 / τ) = (-I * τ) ^ (1 / 2) * θ τ`, using Poisson's summation formula for the latter. We also

@@ -14,7 +14,6 @@ import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
-
 # Characterization of separably generated extensions
 
 In this file we prove for finitely generated field extension `K/k`,
@@ -26,7 +25,6 @@ if `{ sᵢ } ⊆ K` is an arbitrary `k`-linearly independent set implies
   Suppose `k` has characteristic `p` and `K/k` is finitely generated.
   Suppose furthermore that if `{ sᵢ } ⊆ K` is an arbitrary `k`-linearly independent set,
   `{ sᵢᵖ } ⊆ K` is also `k`-linearly independent, then `K/k` is finite separably generated.
-
 -/
 
 @[expose] public noncomputable section
@@ -116,7 +114,7 @@ theorem coeff_toPolynomialAdjoinImageCompl_ne_zero
     dsimp only [F₀] at this
     rw [renameEquiv_apply, Finsupp.equivMapDomain_eq_mapDomain, coeff_rename_mapDomain _
       e.injective, Finsupp.mapDomain_equiv_apply, Equiv.symm_symm, Equiv.optionSubtypeNe_none,
-      ← renameEquiv_apply, H, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, eq_comm,
+      ← renameEquiv_apply, H, AddMonoidAlgebra.coeff_zero, zero_apply, eq_comm,
       ← notMem_support_iff] at this
     exact this hσ
   · apply_fun Subalgebra.val _ at H

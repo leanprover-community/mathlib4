@@ -12,7 +12,7 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 /-!
 # Arithmetic subgroups of `GL(2, ℝ)`
 
-We define a subgroup of `GL (Fin 2) ℝ` to be *arithmetic* if it is commensurable with the image
+We define a subgroup of `GL (Fin 2) ℝ` to be _arithmetic_ if it is commensurable with the image
 of `SL(2, ℤ)`.
 -/
 
