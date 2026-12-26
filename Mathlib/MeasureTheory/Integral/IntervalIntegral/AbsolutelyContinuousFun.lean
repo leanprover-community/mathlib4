@@ -83,7 +83,7 @@ lemma exists_dist_slope_lt_pairwiseDisjoint_hasSum {f f' : ℝ → F} {d b η : 
   refine ⟨u, ⟨hu₁, hu₃, ?_⟩⟩
   have : Countable u := by simp [hu₂]
   have : Pairwise (Disjoint on fun (z : u) ↦ Icc z.val.1 z.val.2) :=
-    fun z₁ z₂ hz₁z₂ ↦ hu₃ z₁.prop z₂.prop (Subtype.coe_ne_coe.mpr hz₁z₂)
+    fun z₁ z₂ hz₁z₂ ↦ hu₃ z₁.property z₂.property (Subtype.coe_ne_coe.mpr hz₁z₂)
   replace hu₄ : volume (Ioo d b \ ⋃ z ∈ u, Icc z.1 z.2) = 0 := by
     rw [measure_eq_zero_iff_ae_notMem] at hu₄ ⊢
     filter_upwards [hf, hu₄] with x hx₁ hx₂

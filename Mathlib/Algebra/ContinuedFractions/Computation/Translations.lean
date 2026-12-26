@@ -265,7 +265,7 @@ theorem of_s_of_int (a : ℤ) : (of (a : K)).s = Stream'.Seq.nil :=
     intro n
     induction n with
     | zero => rw [of_s_head_aux, stream_succ_of_int, Option.bind]
-    | succ n ih => exact (of (a : K)).s.prop ih
+    | succ n ih => exact (of (a : K)).s.property ih
   Stream'.Seq.ext fun n => (h n).trans (Stream'.Seq.get?_nil n).symm
 
 variable {K} (v)

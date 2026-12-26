@@ -134,7 +134,7 @@ variable (h₀ : κ₁ < κ₂)
 /-- The subset of `X` given by the union over all `C : Y B hB` of
 `C` and `{m B hB C _}`. -/
 def φ₀ (B : Set X) (hB : HasCardinalLT B κ₂) : Set X :=
-    ⋃ (C : Y B hB), Subtype.val '' C.val.val ∪ {m B hB C C.prop}
+    ⋃ (C : Y B hB), Subtype.val '' C.val.val ∪ {m B hB C C.property}
 
 omit [Fact κ₁.IsRegular] [Fact κ₂.IsRegular] in
 include hY' hm in
@@ -188,7 +188,7 @@ lemma hasCardinalLT_supTransfiniteIterate_φ (j : κ₁.ord.ToType) :
     refine hasCardinalLT_iUnion _ (hY _ _)
       (fun ⟨C, hC⟩ ↦ hasCardinalLT_union hκ₂.aleph0_le ?_
         (hasCardinalLT_of_finite _ _ hκ₂.aleph0_le))
-    refine (C.prop.of_le h₀.le).of_injective (fun ⟨c, hc⟩ ↦ ?_)
+    refine (C.property.of_le h₀.le).of_injective (fun ⟨c, hc⟩ ↦ ?_)
       (fun c₁ c₂ hc ↦ ?_)
     · simp only [Set.mem_image, Subtype.exists, exists_and_right, exists_eq_right] at hc
       exact ⟨⟨c, hc.choose⟩, hc.choose_spec⟩
@@ -227,7 +227,7 @@ lemma isCardinalFiltered_iUnion :
     refine isCardinalFiltered_preorder _ _ (fun K f hK ↦ ?_)
     rw [← hasCardinalLT_iff_cardinal_mk_lt] at hK
     have (k : K) : ∃ (j : κ₁.ord.ToType), (f k).val ∈ supTransfiniteIterate (φ Y m) j A := by
-      simpa only [Set.mem_iUnion] using (f k).prop
+      simpa only [Set.mem_iUnion] using (f k).property
     choose a ha using this
     obtain ⟨⟨z, hz⟩, hz'⟩ := this (IsCardinalFiltered.max a hK) (fun k ↦
       ⟨(f k).val, supTransfiniteIterate_φ_monotone Y hY' m A
@@ -256,9 +256,9 @@ public lemma exists_isCardinalFiltered_set_of_exists_cofinal (h₀ : κ₁ < κ�
   have hY'' (B : Set X) (hB : HasCardinalLT B κ₂)
       (C : SetCardinalLT κ₁ B) (hC : C ∈ Y B hB) :
     ∃ (m : X), ∀ (b : B), b ∈ C.val → b ≤ m :=
-      ⟨IsCardinalFiltered.max (fun (c : C.val) ↦ c.val.val) C.prop,
+      ⟨IsCardinalFiltered.max (fun (c : C.val) ↦ c.val.val) C.property,
         fun b hb ↦ leOfHom (IsCardinalFiltered.toMax
-          (fun (c : C.val) ↦ c.val.val) C.prop ⟨_, hb⟩)⟩
+          (fun (c : C.val) ↦ c.val.val) C.property ⟨_, hb⟩)⟩
   choose m hm using hY''
   -- The expected subset `B` is obtained as the union over
   -- all `j : κ₁.ord.ToType` of the transfinite iterations
@@ -295,7 +295,7 @@ variable [IsCardinalAccessibleCategory C κ₁]
 
 public instance (A : Subtype (IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)) :
     HasColimit (A.val.subtypeVal_monotone.functor ⋙ p.diag) := by
-  have : IsCardinalFiltered A.val κ₁ := A.prop.1
+  have : IsCardinalFiltered A.val κ₁ := A.property.1
   have := HasCardinalFilteredColimits.hasColimitsOfShape  C κ₁
   infer_instance
 
@@ -355,9 +355,9 @@ public noncomputable def colimit.map
     {A₁ A₂ : Subtype (IsCardinalFilteredAndHasCardinalLT κ₁ κ₂ J)} (hA : A₁ ≤ A₂) :
     colimit κ₁ κ₂ p A₁ ⟶ colimit κ₁ κ₂ p A₂ :=
   colimit.desc _ (Cocone.mk _
-    { app j := colimit.ι κ₁ κ₂ p A₂ j.val (hA j.prop)
+    { app j := colimit.ι κ₁ κ₂ p A₂ j.val (hA j.property)
       naturality j₁ j₂ f := by
-        simpa using! colimit.w κ₁ κ₂ p A₂ (leOfHom f) (hA j₁.prop) (hA j₂.prop) })
+        simpa using! colimit.w κ₁ κ₂ p A₂ (leOfHom f) (hA j₁.property) (hA j₂.property) })
 
 omit [Fact κ₂.IsRegular] in
 @[reassoc (attr := simp)]
@@ -471,7 +471,7 @@ public lemma isCardinalFiltered_subtype [IsCardinalFiltered J κ₁] :
   isCardinalFiltered_preorder _ _ (fun K f hK ↦ by
     rw [← hasCardinalLT_iff_cardinal_mk_lt] at hK
     obtain ⟨B, hB₁, hB₂, hB₃⟩ := hκ' (⋃ (k : K), (f k).val)
-      (hasCardinalLT_iUnion _ hK (fun k ↦ (f k).prop.2))
+      (hasCardinalLT_iUnion _ hK (fun k ↦ (f k).property.2))
     exact ⟨⟨B, hB₂, hB₃⟩, fun k ↦ (Set.subset_iUnion _ k).trans hB₁⟩)
 
 end IsCardinalFilteredAndHasCardinalLT
@@ -519,7 +519,7 @@ lemma isCardinalFilteredGenerator'
     have : (generator κ₁ κ₂ C).IsClosedUnderColimitsOfShape A.val := by
       apply ObjectProperty.isClosedUnderColimitsOfShape_colimitsCardinalClosure
       rw [hasCardinalLT_arrow_iff_of_isThin _ _ (IsRegular.aleph0_le Fact.out)]
-      exact A.prop.2
+      exact A.property.2
     exact ObjectProperty.prop_colimit _ _
       (fun ⟨a, ha⟩ ↦ ObjectProperty.le_colimitsCardinalClosure _ _ _
         (p.prop_diag_obj a))

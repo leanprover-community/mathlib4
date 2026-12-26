@@ -459,13 +459,13 @@ certain value. -/
 def leSubmodule (γ : Γ₀) : Submodule 𝓞 R where
   __ := leAddSubgroup v γ
   smul_mem' r x h := by
-    simpa [Subring.smul_def] using mul_le_of_le_one_of_le r.prop h
+    simpa [Subring.smul_def] using mul_le_of_le_one_of_le r.property h
 
 /-- The `v.integer`-submodule of `R` of elements whose valuation is less than a certain unit. -/
 def ltSubmodule (γ : Γ₀ˣ) : Submodule 𝓞 R where
   __ := ltAddSubgroup v γ
   smul_mem' r x h := by
-    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.prop h
+    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.property h
 
 lemma leSubmodule_monotone : Monotone (leSubmodule v) :=
   leAddSubgroup_monotone v
@@ -518,14 +518,14 @@ def leIdeal (γ : Γ₀) : Ideal 𝓞 where
   smul_mem' r x h :=
     -- need to specify the subgroup, it is not inferred otherwise
     (AddSubgroup.mem_addSubgroupOf (K := v.integer.toAddSubgroup)).mpr <| by
-      simpa using mul_le_of_le_one_of_le r.prop h
+      simpa using mul_le_of_le_one_of_le r.property h
 
 /-- The ideal of elements of the valuation subring whose valuation is less than a certain unit. -/
 def ltIdeal (γ : Γ₀ˣ) : Ideal 𝓞 where
   __ := AddSubgroup.addSubgroupOf (ltAddSubgroup v γ) v.integer.toAddSubgroup
   smul_mem' r x h := by
     change v ((r : R) * x) < γ -- not sure why simp can't get us to here
-    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.prop h
+    simpa [Subring.smul_def] using mul_lt_of_le_one_of_lt r.property h
 
 -- Can't use `leAddSubgroup` because `addSubgroupOf` is a dependent function
 lemma leIdeal_mono : Monotone (leIdeal v) :=
@@ -568,7 +568,7 @@ lemma leIdeal_map_algebraMap_eq_leSubmodule_min {K : Type*} [Field K] (v : Valua
   · rintro ⟨y, hy, rfl⟩
     rcases min_cases 1 γ with ⟨h, -⟩ | ⟨h, -⟩
     · rw [h]
-      exact y.prop
+      exact y.property
     · rw [h]
       exact hy
   · intro hx

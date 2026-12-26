@@ -748,7 +748,7 @@ def update (s : Seq α) (n : ℕ) (f : α → α) : Seq α where
     have (i : ℕ) : Function.update s.val n ((s.get? n).map f) i = none ↔ s.get? i = none := by
       by_cases hi : i = n <;> simp [Function.update, hi]
     simp only [IsSeq, val_eq_get, this]
-    exact @s.prop
+    exact @s.property
 
 /-- Sets the value of sequence `s` at index `n` to `a`. If the `n`th element does not exist
 (`s` terminates earlier), the sequence is left unchanged. -/

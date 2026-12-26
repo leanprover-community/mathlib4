@@ -91,7 +91,7 @@ def prefixedEquiv (s : Finset X) : prefixed s ≃ Numbering s × Numbering ↑(s
       val.right_inv n := by
         obtain hns | hsn := lt_or_ge n.val #s
         · simp [hns]
-        · simp [hsn.not_gt, hsn, mem_compl.1 <| Subtype.prop _]
+        · simp [hsn.not_gt, hsn, mem_compl.1 <| Subtype.property _]
       property := mem_prefixed.2 fun x ↦ by
         constructor
         · intro hx

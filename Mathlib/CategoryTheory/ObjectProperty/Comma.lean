@@ -50,8 +50,8 @@ instance [ObjectProperty.Small.{w} P₁] [ObjectProperty.Small.{w} P₂] [Locall
     ObjectProperty.Small.{w} (comma F₁ F₂ P₁ P₂) :=
   small_of_surjective
     (α := Σ (X₁ : Subtype P₁) (X₂ : Subtype P₂), F₁.obj X₁.val ⟶ F₂.obj X₂.val)
-    (f := fun ⟨X₁, X₂, f⟩ ↦ ⟨Comma.mk _ _ f, X₁.prop, X₂.prop⟩)
-    (fun f ↦ ⟨⟨⟨_, f.prop.1⟩, ⟨_, f.prop.2⟩, f.val.hom⟩, rfl⟩)
+    (f := fun ⟨X₁, X₂, f⟩ ↦ ⟨Comma.mk _ _ f, X₁.property, X₂.property⟩)
+    (fun f ↦ ⟨⟨⟨_, f.property.1⟩, ⟨_, f.property.2⟩, f.val.hom⟩, rfl⟩)
 
 instance [ObjectProperty.EssentiallySmall.{w} P₁]
     [ObjectProperty.EssentiallySmall.{w} P₂] [LocallySmall.{w} D] :

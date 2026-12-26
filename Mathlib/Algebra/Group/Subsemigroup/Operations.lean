@@ -211,7 +211,7 @@ theorem mem_map_of_mem (f : M →ₙ* N) {S : Subsemigroup M} {x : M} (hx : x �
 
 @[to_additive]
 theorem apply_coe_mem_map (f : M →ₙ* N) (S : Subsemigroup M) (x : S) : f x ∈ S.map f :=
-  mem_map_of_mem f x.prop
+  mem_map_of_mem f x.property
 
 @[to_additive]
 theorem map_map (g : N →ₙ* P) (f : M →ₙ* N) : (S.map f).map g = S.map (g.comp f) :=
@@ -649,7 +649,7 @@ alias prod_map_comap_prod' := MulHom.prod_map_comap_prod
   /-- The `AddHom` from the preimage of an additive subsemigroup to itself. -/]
 def subsemigroupComap (f : M →ₙ* N) (N' : Subsemigroup N) :
     N'.comap f →ₙ* N' where
-  toFun x := ⟨f x, x.prop⟩
+  toFun x := ⟨f x, x.property⟩
   map_mul' x y := Subtype.ext <| map_mul (M := M) (N := N) f x y
 
 /-- The `MulHom` from a subsemigroup to its image.
@@ -659,7 +659,7 @@ See `MulEquiv.subsemigroupMap` for a variant for `MulEquiv`s. -/
       `AddEquiv.addSubsemigroupMap` for a variant for `AddEquiv`s. -/]
 def subsemigroupMap (f : M →ₙ* N) (M' : Subsemigroup M) :
     M' →ₙ* M'.map f where
-  toFun x := ⟨f x, ⟨x, x.prop, rfl⟩⟩
+  toFun x := ⟨f x, ⟨x, x.property, rfl⟩⟩
   map_mul' x y := Subtype.ext <| map_mul (M := M) (N := N) f x y
 
 @[to_additive]
@@ -734,7 +734,7 @@ def ofLeftInverse (f : M →ₙ* N) {g : N → M} (h : Function.LeftInverse g f)
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := MulHom.mem_srange.mp x.prop
+        let ⟨x', hx'⟩ := MulHom.mem_srange.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 /-- A `MulEquiv` `φ` between two semigroups `M` and `N` induces a `MulEquiv` between

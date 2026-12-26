@@ -145,7 +145,7 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
     simp only [not_exists]
     rintro J' ⟨-, rfl⟩
     exact
-      hJ ((normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx').symm J').prop
+      hJ ((normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx').symm J').property
   -- Then we just have to compare the multiplicities, which we already proved are equal.
   have := emultiplicity_factors_map_eq_emultiplicity hI hI' hx hx' hJ
   rw [emultiplicity_eq_count_normalizedFactors, emultiplicity_eq_count_normalizedFactors,
@@ -165,9 +165,9 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
           Ideal S),
       Multiset.count_attach]
     exact Subtype.coe_injective.comp (Equiv.injective _)
-  · exact (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).prop
+  · exact (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).property
   · exact irreducible_of_normalized_factor _
-        (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).prop
+        (normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx' _).property
   · exact Polynomial.map_monic_ne_zero (minpoly.monic hx')
   · exact irreducible_of_normalized_factor _ hJ
   · rwa [← bot_eq_zero, Ne,

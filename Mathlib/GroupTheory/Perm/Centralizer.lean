@@ -128,7 +128,7 @@ alias Subgroup.Centralizer.toConjAct_smul_mem_cycleFactorsFinset :=
 def Subgroup.Centralizer.cycleFactorsFinset_mulAction :
     MulAction (centralizer {g}) g.cycleFactorsFinset where
   smul k c := ⟨MulAut.conj (k : Perm α) c.val,
-    Subgroup.Centralizer.conj_smul_mem_cycleFactorsFinset k.prop c.prop⟩
+    Subgroup.Centralizer.conj_smul_mem_cycleFactorsFinset k.property c.property⟩
   one_smul c := by
     rw [← Subtype.coe_inj]
     change MulAut.conj 1 c.val = c
@@ -149,7 +149,7 @@ def toPermHom := MulAction.toPermHom (centralizer {g}) g.cycleFactorsFinset
 
 theorem centralizer_smul_def (k : centralizer {g}) (c : g.cycleFactorsFinset) :
     k • c = ⟨k * c * k⁻¹,
-      Subgroup.Centralizer.conj_smul_mem_cycleFactorsFinset k.prop c.prop⟩ :=
+      Subgroup.Centralizer.conj_smul_mem_cycleFactorsFinset k.property c.property⟩ :=
   rfl
 
 @[simp]
@@ -225,7 +225,7 @@ namespace Basis
 
 theorem nonempty (g : Perm α) : Nonempty (Basis g) := by
   have (c : g.cycleFactorsFinset) : c.val.supportFinset.Nonempty :=
-    IsCycle.nonempty_supportFinset (mem_cycleFactorsFinset_iff.mp c.prop).1
+    IsCycle.nonempty_supportFinset (mem_cycleFactorsFinset_iff.mp c.property).1
   exact ⟨fun c ↦ (this c).choose, fun c ↦ (this c).choose_spec⟩
 
 variable (a : Basis g) (c : g.cycleFactorsFinset)
@@ -238,7 +238,7 @@ theorem mem_supportFinset_self :
 theorem injective : Function.Injective a := by
   intro c d h
   rw [← Subtype.coe_inj]
-  apply g.cycleFactorsFinset_pairwise_disjoint.eq c.prop d.prop
+  apply g.cycleFactorsFinset_pairwise_disjoint.eq c.property d.property
   simp only [Disjoint, not_forall, not_or]
   use a c
   conv_rhs => rw [h]
@@ -246,7 +246,7 @@ theorem injective : Function.Injective a := by
     and_self]
 
 theorem cycleOf_eq : g.cycleOf (a c) = c :=
-  (cycle_is_cycleOf (a.mem_supportFinset_self c) c.prop).symm
+  (cycle_is_cycleOf (a.mem_supportFinset_self c) c.property).symm
 
 theorem sameCycle {x : α} (hx : g.cycleOf x ∈ g.cycleFactorsFinset) :
     g.SameCycle (a ⟨g.cycleOf x, hx⟩) x :=
@@ -276,20 +276,20 @@ theorem mem_fixedPoints_or_exists_zpow_eq (x : α) :
 theorem ofPermHomFun_apply_of_cycleOf_mem {x : α} {c : g.cycleFactorsFinset}
     (hx : x ∈ c.val.supportFinset) {m : ℤ} (hm : (g ^ m) (a c) = x) :
     ofPermHomFun a τ x = (g ^ m) (a ((τ : Perm g.cycleFactorsFinset) c)) := by
-  have hx' : c = g.cycleOf x := cycle_is_cycleOf hx (Subtype.prop c)
-  have hx'' : g.cycleOf x ∈ g.cycleFactorsFinset := hx' ▸ c.prop
+  have hx' : c = g.cycleOf x := cycle_is_cycleOf hx (Subtype.property c)
+  have hx'' : g.cycleOf x ∈ g.cycleFactorsFinset := hx' ▸ c.property
   set n := Nat.find (a.sameCycle hx'').exists_nat_pow_eq
   have hn : (g ^ (n : ℤ)) (a c) = x := by
     rw [← Nat.find_spec (a.sameCycle hx'').exists_nat_pow_eq, zpow_natCast]
     congr
     rw [← Subtype.coe_inj, hx']
   suffices ofPermHomFun a τ x = (g ^ (n : ℤ)) (a ((τ : Perm g.cycleFactorsFinset) c)) by
-    rw [this, IsCycleOn.zpow_apply_eq_zpow_apply
-      (isCycleOn_supportFinset_of_mem_cycleFactorsFinset ((τ : Perm g.cycleFactorsFinset) c).prop)
+    rw [this, IsCycleOn.zpow_apply_eq_zpow_apply (isCycleOn_supportFinset_of_mem_cycleFactorsFinset
+      ((τ : Perm g.cycleFactorsFinset) c).property)
       (mem_supportFinset_self a ((τ : Perm g.cycleFactorsFinset) c))]
-    simp only [τ.prop c]
+    simp only [τ.property c]
     rw [← IsCycleOn.zpow_apply_eq_zpow_apply
-      (isCycleOn_supportFinset_of_mem_cycleFactorsFinset c.prop) (mem_supportFinset_self a c)]
+      (isCycleOn_supportFinset_of_mem_cycleFactorsFinset c.property) (mem_supportFinset_self a c)]
     rw [hn, hm]
   simp only [ofPermHomFun, dite_eq_left hx'']
   congr
@@ -311,17 +311,17 @@ theorem ofPermHomFun_apply_mem_supportFinset_cycle_iff {x : α} {c : g.cycleFact
     intro d hx'
     rw [Function.mem_fixedPoints_iff, ← notMem_supportFinset_iff] at hx
     apply hx
-    exact mem_cycleFactorsFinset_supportFinset_le d.prop hx'
+    exact mem_cycleFactorsFinset_supportFinset_le d.property hx'
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hd hm] --
     rw [zpow_apply_mem_supportFinset_of_mem_cycleFactorsFinset_iff]
     by_cases h : c = d
     · simp only [h, hd, mem_supportFinset_self]
     · have H : Disjoint c.val d.val :=
-        cycleFactorsFinset_pairwise_disjoint g c.prop d.prop (Subtype.coe_ne_coe.mpr h)
+        cycleFactorsFinset_pairwise_disjoint g c.property d.property (Subtype.coe_ne_coe.mpr h)
       have H' : Disjoint ((τ : Perm g.cycleFactorsFinset) c : Perm α)
         ((τ : Perm g.cycleFactorsFinset) d : Perm α) :=
-        cycleFactorsFinset_pairwise_disjoint g ((τ : Perm g.cycleFactorsFinset) c).prop
-          ((τ : Perm g.cycleFactorsFinset) d).prop (by
+        cycleFactorsFinset_pairwise_disjoint g ((τ : Perm g.cycleFactorsFinset) c).property
+          ((τ : Perm g.cycleFactorsFinset) d).property (by
           intro h'; apply h
           simpa only [Subtype.coe_inj, EmbeddingLike.apply_eq_iff_eq] using h')
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_right] at H H'
@@ -382,7 +382,7 @@ theorem ofPermHom_supportFinset :
       ← mem_supportFinset_iff]
     rintro ⟨c, -, hc⟩
     rw [Function.mem_fixedPoints_iff] at hx
-    exact mem_supportFinset_iff.mp ((mem_cycleFactorsFinset_supportFinset_le c.prop) hc) hx
+    exact mem_supportFinset_iff.mp ((mem_cycleFactorsFinset_supportFinset_le c.property) hc) hx
   · rw [ofPermHomFun_apply_of_cycleOf_mem a τ hc hm]
     conv_lhs => rw [← hm]
     rw [(g ^ m).injective.ne_iff, a.injective.ne_iff, not_iff_comm]
@@ -391,7 +391,7 @@ theorem ofPermHom_supportFinset :
       push Not
       intro d hd
       rw [← notMem_supportFinset_iff]
-      have := g.cycleFactorsFinset_pairwise_disjoint c.prop d.prop
+      have := g.cycleFactorsFinset_pairwise_disjoint c.property d.property
       rw [disjoint_iff_disjoint_supportFinset, Finset.disjoint_left] at this
       exact this (by lia -filterFacts) hc
     · simpa only [H, iff_false, not_not] using ⟨c, H, mem_supportFinset_iff.mp hc⟩
@@ -404,7 +404,7 @@ theorem card_ofPermHom_supportFinset :
   rw [ofPermHom_supportFinset, Finset.card_biUnion]
   intro c _ d _ h
   apply Equiv.Perm.Disjoint.disjoint_supportFinset
-  apply g.cycleFactorsFinset_pairwise_disjoint c.prop d.prop (Subtype.coe_ne_coe.mpr h)
+  apply g.cycleFactorsFinset_pairwise_disjoint c.property d.property (Subtype.coe_ne_coe.mpr h)
 
 @[deprecated (since := "2026-11-16")] alias card_ofPermHom_support := card_ofPermHom_supportFinset
 
@@ -432,10 +432,10 @@ theorem toCentralizer_equivariant :
   ext x
   simp only [mul_apply, toCentralizer_apply]
   by_cases hx : x ∈ c.val.supportFinset
-  · rw [(mem_cycleFactorsFinset_iff.mp c.prop).2 x hx]
+  · rw [(mem_cycleFactorsFinset_iff.mp c.property).2 x hx]
     have := ofPermHomFun_commute_zpow_apply a τ x 1
     simp only [zpow_one] at this
-    rw [this, ← (mem_cycleFactorsFinset_iff.mp ((τ : Perm g.cycleFactorsFinset) c).prop).2]
+    rw [this, ← (mem_cycleFactorsFinset_iff.mp ((τ : Perm g.cycleFactorsFinset) c).property).2]
     rw [ofPermHomFun_apply_mem_supportFinset_cycle_iff]
     exact hx
   · rw [notMem_supportFinset_iff.mp hx, eq_comm, ← notMem_supportFinset_iff,
@@ -588,8 +588,8 @@ theorem kerParam_range_eq :
     simp only [SetLike.mem_coe, mem_ker_toPermHom_iff, IsCycle.forall_commute_iff] at hp
     set v : (c : g.cycleFactorsFinset) → (Subgroup.zpowers c.val) :=
       fun c => ⟨ofSubtype
-          (p.val.subtypePerm (Classical.choose (hp c.val c.prop))),
-            Classical.choose_spec (hp c.val c.prop)⟩
+          (p.val.subtypePerm (Classical.choose (hp c.val c.property))),
+            Classical.choose_spec (hp c.val c.property)⟩
     use (u, v)
     ext x
     rw [kerParam_apply]
@@ -637,11 +637,11 @@ theorem cycleType_kerParam_apply_apply :
     cycleType (kerParam g ⟨k, v⟩) = cycleType k + ∑ c, (v c).val.cycleType := by
   let U := SetLike.coe (Finset.univ : Finset { x // x ∈ g.cycleFactorsFinset })
   have hU : U.Pairwise fun i j ↦ (v i).val.Disjoint (v j).val := fun c _ d _ h ↦ by
-    obtain ⟨m, hm⟩ := (v c).prop
-    obtain ⟨n, hn⟩ := (v d).prop
+    obtain ⟨m, hm⟩ := (v c).property
+    obtain ⟨n, hn⟩ := (v d).property
     simp only [← hm, ← hn]
     apply Disjoint.zpow_disjoint_zpow
-    apply cycleFactorsFinset_pairwise_disjoint g c.prop d.prop
+    apply cycleFactorsFinset_pairwise_disjoint g c.property d.property
     exact Subtype.coe_ne_coe.mpr h
   rw [kerParam, MonoidHom.noncommCoprod_apply, ← Prod.fst_mul_snd ⟨k, v⟩, Prod.mk_mul_mk, mul_one,
     one_mul, Finset.univ_eq_attach,

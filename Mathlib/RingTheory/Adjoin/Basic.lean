@@ -78,7 +78,7 @@ theorem adjoin_algebraMap_image_union_eq_adjoin_adjoin (s : Set S) (t : Set A) :
         (Set.union_subset_union_left _ fun _ ⟨_x, hx, hxs⟩ => hxs ▸ ⟨⟨_, subset_adjoin hx⟩, rfl⟩))
     (closure_le.2 <|
       Set.union_subset (Set.range_subset_iff.2 fun x => adjoin_mono Set.subset_union_left <|
-        Algebra.adjoin_algebraMap R A s ▸ ⟨x, x.prop, rfl⟩)
+        Algebra.adjoin_algebraMap R A s ▸ ⟨x, x.property, rfl⟩)
         (Set.Subset.trans Set.subset_union_right subset_adjoin))
 
 theorem adjoin_adjoin_of_tower (s : Set A) : adjoin S (adjoin R s : Set A) = adjoin S s := by
@@ -141,7 +141,8 @@ theorem pow_smul_mem_of_smul_subset_of_mem_adjoin [CommSemiring B] [Algebra R B]
   change x ∈ Subalgebra.toSubmodule (adjoin R s) at hx
   rw [adjoin_eq_span, Finsupp.mem_span_iff_linearCombination] at hx
   rcases hx with ⟨l, rfl : (l.sum fun (i : Submonoid.closure s) (c : R) => c • (i : B)) = x⟩
-  choose n₁ n₂ using fun x : Submonoid.closure s => Submonoid.pow_smul_mem_closure_smul r s x.prop
+  choose n₁ n₂ using fun x : Submonoid.closure s ↦
+    Submonoid.pow_smul_mem_closure_smul r s x.property
   use l.support.sup n₁
   intro n hn
   rw [Finsupp.smul_sum]

@@ -115,7 +115,7 @@ noncomputable def equivRootsOfUnity [inst_cyc : IsCyclic Mˣ] :
   toFun χ :=
     ⟨χ.toUnitHom <| Classical.choose inst_cyc.exists_generator, by
       simp [← map_pow]⟩
-  invFun ζ := ofRootOfUnity ζ.prop <| Classical.choose_spec inst_cyc.exists_generator
+  invFun ζ := ofRootOfUnity ζ.property <| Classical.choose_spec inst_cyc.exists_generator
   left_inv χ := by
     simp only [toUnitHom_eq, eq_iff <| Classical.choose_spec inst_cyc.exists_generator,
       ofRootOfUnity_spec, coe_equivToUnitHom]

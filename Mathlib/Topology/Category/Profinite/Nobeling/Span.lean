@@ -164,7 +164,7 @@ theorem GoodProducts.finsuppSum_mem_span_eval {a : I} {as : List I}
   have hmas : m.val ≤ as := by
     apply hc
     simpa only [Finset.mem_coe, Finsupp.mem_support_iff] using hm
-  refine ⟨⟨a :: m.val, ha.cons_of_le m.prop hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
+  refine ⟨⟨a :: m.val, ha.cons_of_le m.property hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
   simp [Products.eval, List.map]
 
 /-- If `s` is a finite subset of `I`, then the good products span. -/
@@ -245,6 +245,6 @@ theorem GoodProducts.span [WellFoundedLT I] (hC : IsClosed C) :
   refine Submodule.span_mono ?_ <| Submodule.apply_mem_span_image_of_mem_span (πJ C K) <|
     spanFin C K (Submodule.mem_top : f' ∈ ⊤)
   rintro l ⟨y, ⟨m, rfl⟩, rfl⟩
-  exact ⟨m.val, eval_eq_πJ C K m.val m.prop⟩
+  exact ⟨m.val, eval_eq_πJ C K m.val m.property⟩
 
 end Profinite.NobelingProof

@@ -274,7 +274,7 @@ theorem existsUnique_preimage_of_mem_integerSet {a : mixedSpace K} (ha : a ∈ i
 
 theorem ne_zero_of_mem_integerSet (a : integerSet K) : (a : mixedSpace K) ≠ 0 := by
   by_contra
-  exact a.prop.1.2 (this.symm ▸ mixedEmbedding.norm.map_zero')
+  exact a.property.1.2 (this.symm ▸ mixedEmbedding.norm.map_zero')
 
 open scoped nonZeroDivisors
 
@@ -283,15 +283,15 @@ open scoped nonZeroDivisors
 a nonzero divisors since we will use later on the isomorphism
 `Ideal.associatesNonZeroDivisorsEquivIsPrincipal`, see `integerSetEquiv`. -/
 def preimageOfMemIntegerSet (a : integerSet K) : (𝓞 K)⁰ :=
-  ⟨(mem_integerSet.mp a.prop).2.choose, mem_nonZeroDivisors_of_ne_zero (by
+  ⟨(mem_integerSet.mp a.property).2.choose, mem_nonZeroDivisors_of_ne_zero (by
   simp_rw [ne_eq, ← RingOfIntegers.coe_injective.eq_iff, ← (mixedEmbedding_injective K).eq_iff,
-    map_zero, (mem_integerSet.mp a.prop).2.choose_spec, ne_zero_of_mem_integerSet,
+    map_zero, (mem_integerSet.mp a.property).2.choose_spec, ne_zero_of_mem_integerSet,
     not_false_eq_true])⟩
 
 @[simp]
 theorem mixedEmbedding_preimageOfMemIntegerSet (a : integerSet K) :
     mixedEmbedding K (preimageOfMemIntegerSet a : 𝓞 K) = (a : mixedSpace K) := by
-  rw [preimageOfMemIntegerSet, (mem_integerSet.mp a.prop).2.choose_spec]
+  rw [preimageOfMemIntegerSet, (mem_integerSet.mp a.property).2.choose_spec]
 
 theorem preimageOfMemIntegerSet_mixedEmbedding {x : (𝓞 K)}
     (hx : mixedEmbedding K (x : 𝓞 K) ∈ integerSet K) :
@@ -382,7 +382,7 @@ theorem integerSetToAssociates_eq_iff (a b : integerSet K) :
     mixedEmbedding_preimageOfMemIntegerSet, integerSetTorsionSMul_smul_coe]
   refine ⟨fun ⟨u, h⟩ ↦  ⟨⟨unitsNonZeroDivisorsEquiv u, ?_⟩, by simpa using h⟩,
     fun ⟨⟨u, _⟩, h⟩ ↦ ⟨unitsNonZeroDivisorsEquiv.symm u, by simpa using h⟩⟩
-  exact (unit_smul_mem_iff_mem_torsion a.prop.1 _).mp (by simpa [h] using b.prop.1)
+  exact (unit_smul_mem_iff_mem_torsion a.property.1 _).mp (by simpa [h] using b.property.1)
 
 variable (K) in
 /-- The equivalence between `integerSet K` modulo `torsion K` and `Associates (𝓞 K)⁰`. -/
@@ -498,7 +498,7 @@ theorem idealSetMap_apply (a : idealSet K J) : (idealSetMap K J a : mixedSpace K
 
 theorem preimage_of_IdealSetMap (a : idealSet K J) :
     (preimageOfMemIntegerSet (idealSetMap K J a) : 𝓞 K) ∈ (J : Set (𝓞 K)) := by
-  obtain ⟨-, ⟨x, hx₁, hx₂⟩⟩ := mem_idealSet.mp a.prop
+  obtain ⟨-, ⟨x, hx₁, hx₂⟩⟩ := mem_idealSet.mp a.property
   simp_rw [idealSetMap, ← hx₂, preimageOfMemIntegerSet_mixedEmbedding]
   exact hx₁
 
@@ -510,7 +510,7 @@ def idealSetEquiv : idealSet K J ≃
     ⟨fun _ _ h ↦ (by
         simp_rw [Subtype.ext_iff, idealSetMap_apply] at h
         rwa [Subtype.ext_iff]),
-    fun ⟨a, ha₂⟩ ↦ ⟨⟨a.val, mem_idealSet.mpr ⟨a.prop.1,
+    fun ⟨a, ha₂⟩ ↦ ⟨⟨a.val, mem_idealSet.mpr ⟨a.property.1,
         ⟨preimageOfMemIntegerSet a, ha₂, mixedEmbedding_preimageOfMemIntegerSet a⟩⟩⟩, rfl⟩⟩
 
 variable {K J}
@@ -577,8 +577,9 @@ theorem card_isPrincipal_dvd_norm_le (s : ℝ) :
   · simp_rw [← intNorm_idealSetEquiv_apply, ← Nat.le_floor_iff hs]
     rw [torsionOrder, ← Nat.card_prod]
     refine Nat.card_congr <| @Equiv.ofFiberEquiv _ (γ := Finset.Iic ⌊s⌋₊) _
-      (fun I ↦ ⟨absNorm I.1.val.val, Finset.mem_Iic.mpr I.1.prop.2.2⟩)
-      (fun a ↦ ⟨intNorm (idealSetEquiv K J a.val).val, Finset.mem_Iic.mpr a.prop⟩) fun ⟨i, hi⟩ ↦ ?_
+      (fun I ↦ ⟨absNorm I.1.val.val, Finset.mem_Iic.mpr I.1.property.2.2⟩)
+      (fun a ↦ ⟨intNorm (idealSetEquiv K J a.val).val, Finset.mem_Iic.mpr a.property⟩)
+      fun ⟨i, hi⟩ ↦ ?_
     simp_rw [Subtype.mk.injEq]
     calc _ ≃ {I : {I : (Ideal (𝓞 K))⁰ // _ ∧ _ ∧ _} // absNorm I.val.val = i} × torsion K :=
         Equiv.prodSubtypeFstEquivSubtypeProd

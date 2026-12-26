@@ -217,8 +217,8 @@ product — equals the `L`-series of `n ↦ χ n * Λ n / Real.log n`.
 theorem DirichletCharacter.eulerProduct_log_eq_LSeries (hs : 1 < s.re) :
     ∑' p : Primes, -log (1 - χ p * p ^ (-s)) = LSeries (fun n ↦ χ n * Λ n / Real.log n) s := by
   have hpow_le (p : Primes) : ‖χ p * (p : ℂ) ^ (-s)‖ < 1 := by
-    grw [norm_mul, norm_le_one, norm_natCast_cpow_of_pos (mod_cast p.prop.pos), neg_re, one_mul]
-    apply rpow_lt_one_of_one_lt_of_neg (mod_cast p.prop.one_lt) (by linarith)
+    grw [norm_mul, norm_le_one, norm_natCast_cpow_of_pos (mod_cast p.property.pos), neg_re, one_mul]
+    apply rpow_lt_one_of_one_lt_of_neg (mod_cast p.property.one_lt) (by linarith)
   rw [tsum_congr (fun p ↦ (hasSum_taylorSeries_neg_log' (hpow_le p)).tsum_eq.symm),
     LSeries_def₀ (by simp)]
   let f : ℕ → ℂ := fun n ↦ χ n * Λ n / Real.log n * ((n : ℂ) ^ (-s))
@@ -226,7 +226,7 @@ theorem DirichletCharacter.eulerProduct_log_eq_LSeries (hs : 1 < s.re) :
     _ = ∑' (p : Primes) (k : ℕ), (χ (p ^ (k + 1)) * ((p ^ (k + 1) : ℕ) : ℂ) ^ (-s)) *
           Λ (p ^ (k + 1)) / Real.log (p ^ (k + 1)) := by
       refine tsum_congr fun p ↦ tsum_congr fun k ↦ ?_
-      have : Complex.log p ≠ 0 := mod_cast p.prop.log_ne_zero
+      have : Complex.log p ≠ 0 := mod_cast p.property.log_ne_zero
       simp [mul_pow, ← cpow_nat_mul, ← natCast_cpow_natCast_mul, vonMangoldt_apply_pow,
         vonMangoldt_apply_prime p.property, field]
     _ = ∑' n : {n : ℕ // IsPrimePow n}, f n := by

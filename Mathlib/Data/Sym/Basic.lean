@@ -143,7 +143,7 @@ theorem ofVector_cons (a : α) (v : List.Vector α n) :
   rfl
 
 @[simp]
-theorem card_coe : Multiset.card (s : Multiset α) = n := s.prop
+theorem card_coe : Multiset.card (s : Multiset α) = n := s.property
 
 /-- `α ∈ s` means that `a` appears as one of the factors in `s`.
 -/
@@ -299,7 +299,7 @@ theorem exists_eq_cons_of_succ (s : Sym α n.succ) : ∃ (a : α) (s' : Sym α n
   classical exact ⟨a, s.erase a ha, (cons_erase ha).symm⟩
 
 theorem eq_replicate {a : α} {n : ℕ} {s : Sym α n} : s = replicate n a ↔ ∀ b ∈ s, b = a :=
-  Subtype.ext_iff.trans <| Multiset.eq_replicate.trans <| and_iff_right s.prop
+  Subtype.ext_iff.trans <| Multiset.eq_replicate.trans <| and_iff_right s.property
 
 theorem eq_replicate_of_subsingleton [Subsingleton α] (a : α) {n : ℕ} (s : Sym α n) :
     s = replicate n a :=
@@ -425,7 +425,7 @@ theorem attach_nil : (nil : Sym α 0).attach = nil :=
 @[simp]
 theorem attach_cons (x : α) (s : Sym α n) :
     (cons x s).attach =
-      cons ⟨x, mem_cons_self _ _⟩ (s.attach.map fun x => ⟨x, mem_cons_of_mem x.prop⟩) :=
+      cons ⟨x, mem_cons_self _ _⟩ (s.attach.map fun x => ⟨x, mem_cons_of_mem x.property⟩) :=
   coe_injective <| Multiset.attach_cons _ _
 
 /-- Change the length of a `Sym` using an equality.

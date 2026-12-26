@@ -153,10 +153,10 @@ theorem closure_finite_subsets (s : Set X) :
   · rw [isTopologicalBasis.mem_closure_iff, forall_mem_image]
     rintro u ⟨hu₁, hu₂⟩ ⟨ht₁, ht₂⟩
     choose x hxU hxs using fun U : u => show (↑U ∩ s).Nonempty by
-      obtain ⟨x, hxK, hxV⟩ := ht₂ U U.prop
-      exact mem_closure_iff.mp (hKs hxK) _ (hu₂ _ U.prop) hxV
+      obtain ⟨x, hxK, hxV⟩ := ht₂ U U.property
+      exact mem_closure_iff.mp (hKs hxK) _ (hu₂ _ U.property) hxV
     have := hu₁.to_subtype
-    exact ⟨range x, ⟨range_subset_iff.mpr fun V => mem_sUnion_of_mem (hxU V) V.prop,
+    exact ⟨range x, ⟨range_subset_iff.mpr fun V => mem_sUnion_of_mem (hxU V) V.property,
       fun U hU => ⟨x ⟨U, hU⟩, mem_range_self _, hxU ⟨U, hU⟩⟩⟩,
       finite_range _, range_subset_iff.mpr hxs⟩
 

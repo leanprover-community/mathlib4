@@ -509,7 +509,7 @@ lemma Cotangent.map_surjective_of_comap_eq {P P' : Extension R S} {f : P.Hom P'}
     (h : Function.Surjective f) (eq : P'.ker.comap f.toRingHom = RingHom.ker f.toRingHom ⊔ P.ker) :
     Function.Surjective (Cotangent.map f) := fun x ↦ by
   obtain ⟨x, rfl⟩ := Cotangent.mk_surjective x
-  obtain ⟨y, y_in, hy⟩ := Ideal.exists_of_comap_eq_ker_sup _ h eq x.prop
+  obtain ⟨y, y_in, hy⟩ := Ideal.exists_of_comap_eq_ker_sup _ h eq x.property
   exact ⟨Cotangent.mk ⟨y, y_in⟩, by simp [hy]⟩
 
 lemma Cotangent.map_ker_of_surjective {P P' : Extension R S} {f : P.Hom P'}
@@ -528,7 +528,7 @@ lemma Cotangent.map_ker_of_surjective {P P' : Extension R S} {f : P.Hom P'}
       simpa [mk_eq_mk_iff_sub_mem]
     refine ⟨z, z_in, ?_, by simpa [← hyz]⟩
     rw [← eq_sub_iff_add_eq'] at hyz
-    exact hyz ▸ Ideal.sub_mem _ x.prop (Ideal.pow_le_self (show 2 ≠ 0 by lia) y_in)
+    exact hyz ▸ Ideal.sub_mem _ x.property (Ideal.pow_le_self (show 2 ≠ 0 by lia) y_in)
   · obtain ⟨x, rfl⟩ := Cotangent.mk_surjective x
     obtain ⟨y, y_in, y_in', hy⟩ : ∃ a ∈ RingHom.ker f.toRingHom, a ∈ P.ker ∧
       a - x ∈ P.ker ^ 2 := by simpa [mk_eq_mk_iff_sub_mem] using hx

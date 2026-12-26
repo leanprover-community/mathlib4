@@ -206,7 +206,7 @@ algebra.
 @[simps]
 def liftEquiv : {fg : (A →ₐ[S] C) × (B →ₐ[R] C) // ∀ x y, Commute (fg.1 x) (fg.2 y)}
     ≃ ((A ⊗[R] B) →ₐ[S] C) where
-  toFun fg := lift fg.val.1 fg.val.2 fg.prop
+  toFun fg := lift fg.val.1 fg.val.2 fg.property
   invFun f' := ⟨(f'.comp includeLeft, (f'.restrictScalars R).comp includeRight), fun _ _ =>
     ((Commute.one_right _).tmul (Commute.one_left _)).map f'⟩
   left_inv fg := by ext <;> simp

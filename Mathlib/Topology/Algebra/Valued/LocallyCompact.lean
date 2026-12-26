@@ -47,7 +47,7 @@ namespace Valued.integer
 lemma mem_iff {x : K} : x ∈ 𝒪[K] ↔ ‖x‖ ≤ 1 := by
   simp [Valuation.mem_integer_iff, ← NNReal.coe_le_coe]
 
-lemma norm_le_one (x : 𝒪[K]) : ‖x‖ ≤ 1 := mem_iff.mp x.prop
+lemma norm_le_one (x : 𝒪[K]) : ‖x‖ ≤ 1 := mem_iff.mp x.property
 
 @[simp]
 lemma norm_coe_unit (u : 𝒪[K]ˣ) : ‖((u : 𝒪[K]) : K)‖ = 1 := by
@@ -208,7 +208,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
   -- First, we need to pick a threshold element with a nontrivial valuation less than 1,
   -- which will form -- the inner closed ball of the cover, which we need to cover 0.
   intro z
-  obtain ⟨a, ha⟩ := z.val.prop
+  obtain ⟨a, ha⟩ := z.val.property
   rcases lt_or_ge 1 z with hz1 | hz1
   · rw [Set.Icc_eq_empty_of_lt]
     · exact Set.finite_empty
@@ -255,7 +255,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
   · intro i
     simp only [Set.mem_Icc, Finset.mem_coe, exists_prop, Set.mem_ofPred_eq, and_imp]
     -- we get the `c` from the cover that covers our arbitrary `i` with its set
-    obtain ⟨c, hc⟩ := i.val.prop
+    obtain ⟨c, hc⟩ := i.val.property
     intro hzi hi1
     have hj := ht (hc.trans_le hi1)
     simp only [Set.mem_iUnion, exists_prop, U] at hj

@@ -265,7 +265,7 @@ lemma mem_range_map_iff
       refine hx (Finset.sum_eq_zero (fun z hz ↦ Finsupp.single_eq_of_ne ?_))
       intro rfl
       simp only [hm, ← Finsupp.notMem_support_iff] at hy
-      exact hy z.prop
+      exact hy z.property
 
 section
 

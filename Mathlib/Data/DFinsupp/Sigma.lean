@@ -100,9 +100,9 @@ def sigmaUncurry [∀ i j, Zero (δ i j)] (f : Π₀ (i) (j), δ i j) : Π₀ i 
       (Trunc.finChoice (fun i : ↥s.val.toFinset => (f i).support')).map fun fs =>
         ⟨s.val.toFinset.attach.val.bind fun i => (fs i).val.map (Sigma.mk i.val), by
           rintro ⟨i, a⟩
-          cases s.prop i with
+          cases s.property i with
           | inl hi =>
-            cases (fs ⟨i, Multiset.mem_toFinset.mpr hi⟩).prop a with
+            cases (fs ⟨i, Multiset.mem_toFinset.mpr hi⟩).property a with
             | inl ha =>
               left; rw [Multiset.mem_bind]
               use ⟨i, Multiset.mem_toFinset.mpr hi⟩

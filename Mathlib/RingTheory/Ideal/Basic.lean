@@ -173,7 +173,7 @@ theorem span_pow_eq_top (s : Set α) (hs : span s = ⊤) (n : ℕ) :
   rcases hx with ⟨x, -, rfl⟩
   have : span ({(x : α) ^ (n + 1)} : Set α) ≤ span ((fun x : α => x ^ (n + 1)) '' s) := by
     rw [span_le, Set.singleton_subset_iff]
-    exact subset_span ⟨x, x.prop, rfl⟩
+    exact subset_span ⟨x, x.property, rfl⟩
   refine this ?_
   rw [mul_pow, mem_span_singleton]
   exact ⟨f x ^ (n + 1), mul_comm _ _⟩

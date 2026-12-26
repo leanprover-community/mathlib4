@@ -428,7 +428,8 @@ theorem conj_eq_normalizer_conj_of_mem_centralizer [Fact p.Prime] [Finite (Sylow
     exists_smul_eq (centralizer (zpowers x : Set G)) ((g • P).subtype h2) (P.subtype h1)
   simp_rw [smul_subtype, Subgroup.smul_def, smul_smul] at hh
   refine ⟨h * g, smul_eq_iff_mem_normalizer.mp (subtype_injective hh), ?_⟩
-  rw [← mul_assoc, Commute.right_comm (h.prop x (mem_zpowers x)), mul_inv_rev, inv_mul_cancel_right]
+  rw [← mul_assoc, Commute.right_comm (h.property x (mem_zpowers x)), mul_inv_rev,
+    inv_mul_cancel_right]
 
 theorem conj_eq_normalizer_conj_of_mem [Fact p.Prime] [Finite (Sylow p G)] (P : Sylow p G)
     [_hP : IsMulCommutative P] (x g : G) (hx : x ∈ P) (hy : g⁻¹ * x * g ∈ P) :
@@ -927,7 +928,7 @@ noncomputable def directProductOfNormal [Finite G]
   -- `P p` is the unique Sylow subgroup for every prime `p`
   letI P (p : ps) : Sylow p G := default
   haveI (p : ps) : Fintype (P p) := Fintype.ofFinite (P p)
-  haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.prop⟩
+  haveI (p : ps) : Fact (Nat.Prime p) := ⟨Nat.prime_of_mem_primeFactors p.property⟩
   letI (p : ps) : Unique (Sylow p G) := uniqueOfNormal (P p) (hn (P p))
   haveI hcomm : Pairwise fun p₁ p₂ : ps ↦ ∀ x y : G, x ∈ P p₁ → y ∈ P p₂ → Commute x y := by
     intro p₁ p₂ hne

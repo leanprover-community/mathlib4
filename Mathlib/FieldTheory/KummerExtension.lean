@@ -235,7 +235,7 @@ noncomputable
 def autAdjoinRootXPowSubCHom :
     rootsOfUnity n K →* (K[n√a] →ₐ[K] K[n√a]) where
   toFun η := liftAlgHom (X ^ n - C a) (Algebra.ofId _ _) (((η : Kˣ) : K) • (root _) : K[n√a]) <| by
-    have := (mem_rootsOfUnity' _ _).mp η.prop
+    have := (mem_rootsOfUnity' _ _).mp η.property
     change aeval _ _ = _
     rw [map_sub, map_pow, aeval_C, aeval_X, Algebra.smul_def, mul_pow, root_X_pow_sub_C_pow,
       AdjoinRoot.algebraMap_eq, ← map_pow, this, map_one, one_mul, sub_self]
@@ -297,7 +297,7 @@ def autAdjoinRootXPowSubCEquiv [NeZero n] :
       AdjoinRootXPowSubCEquivToRootsOfUnity]
     split_ifs with h
     · obtain rfl := not_imp_not.mp (fun hn ↦ ne_zero_of_irreducible_X_pow_sub_C' hn H) h
-      have : (η : Kˣ) = 1 := (pow_one _).symm.trans η.prop
+      have : (η : Kˣ) = 1 := (pow_one _).symm.trans η.property
       simp [this]
     · exact mul_div_cancel_right₀ _ (root_X_pow_sub_C_ne_zero' (NeZero.pos n) h)
   right_inv := by

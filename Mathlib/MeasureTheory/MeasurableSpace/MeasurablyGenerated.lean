@@ -203,7 +203,7 @@ theorem coe_empty : ↑(∅ : Subtype (MeasurableSet : Set α → Prop)) = (∅ 
 
 instance Subtype.instInsert [MeasurableSingletonClass α] :
     Insert α (Subtype (MeasurableSet : Set α → Prop)) :=
-  ⟨fun a s => ⟨insert a (s : Set α), s.prop.insert a⟩⟩
+  ⟨fun a s => ⟨insert a (s : Set α), s.property.insert a⟩⟩
 
 @[simp]
 theorem coe_insert [MeasurableSingletonClass α] (a : α)
@@ -224,14 +224,14 @@ instance Subtype.instLawfulSingleton [MeasurableSingletonClass α] :
   ⟨fun _ => Subtype.ext <| insert_empty_eq _⟩
 
 instance Subtype.instCompl : Compl (Subtype (MeasurableSet : Set α → Prop)) :=
-  ⟨fun x => ⟨xᶜ, x.prop.compl⟩⟩
+  ⟨fun x => ⟨xᶜ, x.property.compl⟩⟩
 
 @[simp]
 theorem coe_compl (s : Subtype (MeasurableSet : Set α → Prop)) : ↑sᶜ = (sᶜ : Set α) :=
   rfl
 
 instance Subtype.instUnion : Union (Subtype (MeasurableSet : Set α → Prop)) :=
-  ⟨fun x y => ⟨(x : Set α) ∪ y, x.prop.union y.prop⟩⟩
+  ⟨fun x y => ⟨(x : Set α) ∪ y, x.property.union y.property⟩⟩
 
 @[simp]
 theorem coe_union (s t : Subtype (MeasurableSet : Set α → Prop)) : ↑(s ∪ t) = (s ∪ t : Set α) :=
@@ -244,7 +244,7 @@ instance Subtype.instSup : Max (Subtype (MeasurableSet : Set α → Prop)) :=
 protected theorem sup_eq_union (s t : {s : Set α // MeasurableSet s}) : s ⊔ t = s ∪ t := rfl
 
 instance Subtype.instInter : Inter (Subtype (MeasurableSet : Set α → Prop)) :=
-  ⟨fun x y => ⟨x ∩ y, x.prop.inter y.prop⟩⟩
+  ⟨fun x y => ⟨x ∩ y, x.property.inter y.property⟩⟩
 
 @[simp]
 theorem coe_inter (s t : Subtype (MeasurableSet : Set α → Prop)) : ↑(s ∩ t) = (s ∩ t : Set α) :=
@@ -257,11 +257,11 @@ instance Subtype.instInf : Min (Subtype (MeasurableSet : Set α → Prop)) :=
 protected theorem inf_eq_inter (s t : {s : Set α // MeasurableSet s}) : s ⊓ t = s ∩ t := rfl
 
 instance Subtype.instSDiff : SDiff (Subtype (MeasurableSet : Set α → Prop)) :=
-  ⟨fun x y => ⟨x \ y, x.prop.diff y.prop⟩⟩
+  ⟨fun x y => ⟨x \ y, x.property.diff y.property⟩⟩
 
 -- TODO: Why does it complain that `x ⇨ y` is noncomputable?
 noncomputable instance Subtype.instHImp : HImp (Subtype (MeasurableSet : Set α → Prop)) where
-  himp x y := ⟨x ⇨ y, x.prop.himp y.prop⟩
+  himp x y := ⟨x ⇨ y, x.property.himp y.property⟩
 
 @[simp]
 theorem coe_sdiff (s t : Subtype (MeasurableSet : Set α → Prop)) : ↑(s \ t) = (s : Set α) \ t :=

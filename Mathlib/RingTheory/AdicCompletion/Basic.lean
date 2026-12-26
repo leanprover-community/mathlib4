@@ -699,10 +699,10 @@ theorem pow_smul_top_le_ker_eval (n : ℕ) : I ^ n • ⊤ ≤ (eval I M n).ker 
 lemma val_apply_mem_smul_top_iff {m n : ℕ} {x : AdicCompletion I M}
     (m_ge : n ≤ m) : x.val m ∈ I ^ n • (⊤ : Submodule R (M ⧸ I ^ m • ⊤)) ↔ x.val n = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · rw [← x.prop m_ge, transitionMap, Submodule.factorPow, Submodule.factor, mapQ,
+  · rw [← x.property m_ge, transitionMap, Submodule.factorPow, Submodule.factor, mapQ,
       ← LinearMap.mem_ker]
     simpa [ker_liftQ]
-  simpa [mapQ, h, ← LinearMap.mem_ker, ker_liftQ] using x.prop m_ge
+  simpa [mapQ, h, ← LinearMap.mem_ker, ker_liftQ] using x.property m_ge
 
 end AdicCompletion
 

@@ -56,8 +56,8 @@ This is `Function.Embedding.codRestrict` as an equiv. -/
 def codRestrict (α : Type*) {β : Type*} (bs : Set β) :
     { f : α ↪ β // ∀ a, f a ∈ bs } ≃
       (α ↪ bs) where
-  toFun f := (f : α ↪ β).codRestrict bs f.prop
-  invFun f := ⟨f.trans (Function.Embedding.subtype _), fun a => (f a).prop⟩
+  toFun f := (f : α ↪ β).codRestrict bs f.property
+  invFun f := ⟨f.trans (Function.Embedding.subtype _), fun a => (f a).property⟩
 
 /-- Pairs of embeddings with disjoint ranges are equivalent to a dependent sum of embeddings,
 in which the second embedding cannot take values in the range of the first. -/

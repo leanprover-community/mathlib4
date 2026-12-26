@@ -1369,8 +1369,8 @@ theorem exists_orthogonal_basis [hK : Invertible (2 : K)] {B : LinearMap.BilinFo
     simp only [Function.onFun, Fin.cons_zero, Fin.cons_succ, Function.comp_apply]
   · exact (hij rfl).elim
   · rw [← hB₂.eq]
-    exact (v' j).prop _ (Submodule.mem_span_singleton_self x)
-  · exact (v' i).prop _ (Submodule.mem_span_singleton_self x)
+    exact (v' j).property _ (Submodule.mem_span_singleton_self x)
+  · exact (v' i).property _ (Submodule.mem_span_singleton_self x)
   · exact hv₁ (ne_of_apply_ne _ hij)
 
 end BilinForm

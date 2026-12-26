@@ -336,9 +336,9 @@ This isomorphism is named to match the very similar `Zsqrtd.lift`.
 -/
 @[simps +simpRhs]
 def lift : { I' : A // I' * I' = -1 } ≃ (ℂ →ₐ[ℝ] A) where
-  toFun I' := liftAux I' I'.prop
+  toFun I' := liftAux I' I'.property
   invFun F := ⟨F I, by rw [← map_mul, I_mul_I, map_neg, map_one]⟩
-  left_inv I' := Subtype.ext <| liftAux_apply_I (I' : A) I'.prop
+  left_inv I' := Subtype.ext <| liftAux_apply_I (I' : A) I'.property
   right_inv _ := algHom_ext <| liftAux_apply_I _ _
 
 -- When applied to `Complex.I` itself, `lift` is the identity.

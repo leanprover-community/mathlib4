@@ -846,7 +846,7 @@ def ofLeftInverse' {g : S → R} {f : R →ₙ+* S} (h : Function.LeftInverse g 
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := NonUnitalRingHom.mem_range.mp x.prop
+        let ⟨x', hx'⟩ := NonUnitalRingHom.mem_range.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 @[simp]

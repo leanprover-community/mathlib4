@@ -819,7 +819,7 @@ lemma cfcₙHom_of_cfcHom_injective [ContinuousFunctionalCalculus R A p] {a : A}
   ext x
   obtain rfl | hx := eq_or_ne x 0
   · simp
-  · have := by simpa [quasispectrum_eq_spectrum_union_zero] using x.prop
+  · have := by simpa [quasispectrum_eq_spectrum_union_zero] using x.property
     replace := this.resolve_left (Subtype.val_injective.ne_iff.mpr hx)
     congrm($h ⟨x, this⟩)
 

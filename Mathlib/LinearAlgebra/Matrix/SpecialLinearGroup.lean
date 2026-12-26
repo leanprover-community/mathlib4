@@ -115,16 +115,16 @@ instance subsingleton_of_subsingleton [Subsingleton n] : Subsingleton (SpecialLi
   simp [Subsingleton.elim j i, hA, hB]
 
 instance hasInv : Inv (SpecialLinearGroup n R) :=
-  ⟨fun A => ⟨adjugate A, by rw [det_adjugate, A.prop, one_pow]⟩⟩
+  ⟨fun A => ⟨adjugate A, by rw [det_adjugate, A.property, one_pow]⟩⟩
 
 instance hasMul : Mul (SpecialLinearGroup n R) :=
-  ⟨fun A B => ⟨A * B, by rw [det_mul, A.prop, B.prop, one_mul]⟩⟩
+  ⟨fun A B => ⟨A * B, by rw [det_mul, A.property, B.property, one_mul]⟩⟩
 
 instance hasOne : One (SpecialLinearGroup n R) :=
   ⟨⟨1, det_one⟩⟩
 
 instance : Pow (SpecialLinearGroup n R) ℕ where
-  pow x n := ⟨x ^ n, (det_pow _ _).trans <| x.prop.symm ▸ one_pow _⟩
+  pow x n := ⟨x ^ n, (det_pow _ _).trans <| x.property.symm ▸ one_pow _⟩
 
 instance : Inhabited (SpecialLinearGroup n R) :=
   ⟨1⟩
@@ -237,7 +237,7 @@ variable {S T : Type*} [CommRing S] [CommRing T]
 @[simps!]
 def map (f : R →+* S) : SpecialLinearGroup n R →* SpecialLinearGroup n S where
   toFun g := .mk (f.mapMatrix ↑ₘg)
-    (by rw [← f.map_det]; simp [g.prop])
+    (by rw [← f.map_det]; simp [g.property])
   map_one' := Subtype.ext f.mapMatrix.map_one
   map_mul' x y := Subtype.ext <| f.mapMatrix.map_mul ↑ₘx ↑ₘy
 

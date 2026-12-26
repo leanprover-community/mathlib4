@@ -105,13 +105,13 @@ lemma mul_cancel_left_mem_nonZeroDivisors (hr : r ∈ R⁰) : r * x = r * y ↔ 
   mul_cancel_left_mem_nonZeroDivisorsLeft hr.1
 
 lemma mul_cancel_left_coe_nonZeroDivisors {c : R⁰} : (c : R) * x = c * y ↔ x = y :=
-  mul_cancel_left_mem_nonZeroDivisors c.prop
+  mul_cancel_left_mem_nonZeroDivisors c.property
 
 lemma mul_cancel_right_mem_nonZeroDivisors (hr : r ∈ R⁰) : x * r = y * r ↔ x = y :=
   mul_cancel_right_mem_nonZeroDivisorsRight hr.2
 
 lemma mul_cancel_right_coe_nonZeroDivisors {c : R⁰} : x * c = y * c ↔ x = y :=
-  mul_cancel_right_mem_nonZeroDivisors c.prop
+  mul_cancel_right_mem_nonZeroDivisors c.property
 
 /-- In a finite ring, an element is a unit iff it is a non-zero-divisor. -/
 lemma isUnit_iff_mem_nonZeroDivisors_of_finite [Finite R] : IsUnit a ↔ a ∈ nonZeroDivisors R := by
@@ -121,7 +121,7 @@ lemma dvd_cancel_left_mem_nonZeroDivisors (hr : r ∈ R⁰) : r * x ∣ r * y �
   (isLeftRegular_iff_mem_nonZeroDivisorsLeft.mpr hr.1).dvd_cancel_left
 
 lemma dvd_cancel_left_coe_nonZeroDivisors {c : R⁰} : c * x ∣ c * y ↔ x ∣ y :=
-  dvd_cancel_left_mem_nonZeroDivisors c.prop
+  dvd_cancel_left_mem_nonZeroDivisors c.property
 
 end Ring
 
@@ -132,6 +132,6 @@ lemma dvd_cancel_right_mem_nonZeroDivisors (hr : r ∈ R⁰) : x * r ∣ y * r �
   simp_rw [← mul_comm r, dvd_cancel_left_mem_nonZeroDivisors hr]
 
 lemma dvd_cancel_right_coe_nonZeroDivisors {c : R⁰} : x * c ∣ y * c ↔ x ∣ y :=
-  dvd_cancel_right_mem_nonZeroDivisors c.prop
+  dvd_cancel_right_mem_nonZeroDivisors c.property
 
 end CommRing

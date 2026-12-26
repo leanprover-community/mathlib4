@@ -193,8 +193,8 @@ open GradedMul in
 instance : Mul (NumDenSameDeg 𝒜 x) where
   mul p q :=
     { deg := p.deg + q.deg
-      num := ⟨p.num * q.num, mul_mem p.num.prop q.num.prop⟩
-      den := ⟨p.den * q.den, mul_mem p.den.prop q.den.prop⟩
+      num := ⟨p.num * q.num, mul_mem p.num.property q.num.property⟩
+      den := ⟨p.den * q.den, mul_mem p.den.property q.den.property⟩
       den_mem := Submonoid.mul_mem _ p.den_mem q.den_mem }
 
 @[simp]

@@ -686,7 +686,7 @@ instance {s : Cycle α} : Decidable (Nodup s) :=
   Quot.recOnSubsingleton s List.nodupDecidable
 
 instance fintypeNodupCycle [Fintype α] : Fintype { s : Cycle α // s.Nodup } :=
-  Fintype.ofSurjective (fun l : { l : List α // l.Nodup } => ⟨l.val, by simpa using l.prop⟩)
+  Fintype.ofSurjective (fun l : { l : List α // l.Nodup } => ⟨l.val, by simpa using l.property⟩)
     fun ⟨s, hs⟩ => by
     induction s using Quotient.inductionOn with | _ hs
     exact ⟨⟨_, hs⟩, by simp⟩

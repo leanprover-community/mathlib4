@@ -386,7 +386,7 @@ theorem exists_basis_of_pairing_ne_zero
       simp [Finsupp.single_eq_of_ne h, this]
     rw [← mem_ker, ← hs, Basis.coe_mk]
     apply subset_span
-    apply Or.resolve_left (Set.mem_insert_iff.mpr j.prop)
+    apply Or.resolve_left (Set.mem_insert_iff.mpr j.property)
     simp [← hi, b, Subtype.coe_inj, Ne.symm h]
 
 /-- In a vector space, given a nonzero linear form `f`,

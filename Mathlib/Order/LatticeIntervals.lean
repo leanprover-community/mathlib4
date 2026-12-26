@@ -107,7 +107,7 @@ instance [DistribLattice α] : DistribLattice (Iic a) where
 @[to_dual]
 instance orderTop [Preorder α] : OrderTop (Iic a) where
   top := ⟨a, le_refl a⟩
-  le_top x := x.prop
+  le_top x := x.property
 
 @[to_dual (attr := simp, norm_cast)]
 protected lemma coe_top [Preorder α] (a : α) : (⊤ : Iic a) = a := rfl

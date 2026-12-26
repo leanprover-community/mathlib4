@@ -416,8 +416,8 @@ protected def compl {α : Type u} {β : Type v} {s : Set α} {t : Set β} [Decid
   left_inv e := by
     ext x
     by_cases hx : x ∈ s
-    · simp only [Set.sumCompl_symm_apply_of_mem hx, ← e.prop ⟨x, hx⟩, Sum.map_inl, sumCongr_apply,
-        trans_apply, Set.sumCompl_apply_inl, Trans.trans]
+    · simp only [Set.sumCompl_symm_apply_of_mem hx, ← e.property ⟨x, hx⟩, Sum.map_inl,
+        sumCongr_apply, trans_apply, Set.sumCompl_apply_inl, Trans.trans]
     · simp only [Set.sumCompl_symm_apply_of_notMem hx, Sum.map_inr, subtypeEquiv_apply,
         Set.sumCompl_apply_inr, trans_apply, sumCongr_apply, Trans.trans]
   right_inv e :=

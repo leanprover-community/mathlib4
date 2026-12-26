@@ -211,7 +211,7 @@ def lift : { f : α → α → β // ∀ a₁ a₂, f a₁ a₂ = f a₂ a₁ } 
   toFun f :=
     Quot.lift (uncurry ↑f) <| by
       rintro _ _ ⟨⟩
-      exacts [rfl, f.prop _ _]
+      exacts [rfl, f.property _ _]
   invFun F := ⟨fun a b ↦ F s(a, b), fun _ _ => congr(F $eq_swap)⟩
   right_inv _ := funext <| Sym2.ind fun _ _ => rfl
 
@@ -297,11 +297,11 @@ def _root_.Function.Embedding.sym2Map (f : α ↪ β) : Sym2 α ↪ Sym2 β wher
   inj' := map.injective f.injective
 
 lemma lift_comp_map {g : γ → α} (f : {f : α → α → β // ∀ a₁ a₂, f a₁ a₂ = f a₂ a₁}) :
-    lift f ∘ map g = lift ⟨fun (c₁ c₂ : γ) => f.val (g c₁) (g c₂), fun _ _ => f.prop _ _⟩ :=
+    lift f ∘ map g = lift ⟨fun (c₁ c₂ : γ) ↦ f.val (g c₁) (g c₂), fun _ _ ↦ f.property ..⟩ :=
   lift.symm_apply_eq.mp rfl
 
 lemma lift_map_apply {g : γ → α} (f : {f : α → α → β // ∀ a₁ a₂, f a₁ a₂ = f a₂ a₁}) (p : Sym2 γ) :
-    lift f (map g p) = lift ⟨fun (c₁ c₂ : γ) => f.val (g c₁) (g c₂), fun _ _ => f.prop _ _⟩ p := by
+    lift f (map g p) = lift ⟨fun (c₁ c₂ : γ) ↦ f.val (g c₁) (g c₂), fun _ _ ↦ f.property ..⟩ p := by
   conv_rhs => rw [← lift_comp_map, comp_apply]
 
 section Membership
@@ -708,12 +708,12 @@ fibers of a function `f`, given that `f` agrees on elements related by `r`. -/
 @[simps]
 def _root_.Equiv.sigmaFiberFromRel (sym : Std.Symm r) {f : α → β} (hf : r ≤ Setoid.ker f) :
     fromRel sym ≃ Σ b : β, fromRel (α := { a // f a = b }) <| sym.comap (↑) where
-  toFun z := z.val.fromRelNdrec z.prop
+  toFun z := z.val.fromRelNdrec z.property
     (fun a₁ a₂ h ↦ ⟨f a₁, s(⟨a₁, rfl⟩, ⟨a₂, hf a₁ a₂ h |>.symm⟩), h⟩)
     fun a₁ a₂ h ↦ by
       rw! [hf a₁ a₂ h, eq_swap]
       rfl
-  invFun z := ⟨z.snd.val.map (↑), mem_fromRel_comap sym .. |>.mp z.snd.prop⟩
+  invFun z := ⟨z.snd.val.map (↑), mem_fromRel_comap sym .. |>.mp z.snd.property⟩
   left_inv z := by
     rcases z with ⟨⟨a₁, a₂⟩, h⟩
     rfl
@@ -772,7 +772,7 @@ variable (α) in
 /-- `fromRel`/`ToRel` induce an order isomorphism between symmetric relations and `Sym2` sets -/
 @[simps]
 def fromRelOrderIso : { r : α → α → Prop // Std.Symm r } ≃o Set (Sym2 α) where
-  toFun r := fromRel r.prop
+  toFun r := fromRel r.property
   invFun s := ⟨ToRel s, toRel_symm s⟩
   left_inv r := by simp [toRel_fromRel]
   right_inv s := by simp [fromRel_toRel]
@@ -1014,7 +1014,8 @@ unsafe instance [Repr α] : Repr (Sym2 α) where
 lemma lift_smul_lift {α R N} [SMul R N] (f : { f : α → α → R // ∀ a₁ a₂, f a₁ a₂ = f a₂ a₁ })
     (g : { g : α → α → N // ∀ a₁ a₂, g a₁ a₂ = g a₂ a₁ }) :
     lift f • lift g = lift ⟨f.val • g.val, fun _ _ => by
-      rw [Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', f.prop, g.prop]⟩ := by
+      rw [Pi.smul_apply', Pi.smul_apply', Pi.smul_apply', Pi.smul_apply',
+        f.property, g.property]⟩ := by
   ext ⟨i, j⟩
   simp
 

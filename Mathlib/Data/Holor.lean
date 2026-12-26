@@ -231,7 +231,7 @@ summing up. -/
 @[simp]
 theorem sum_unitVec_mul_slice [Semiring α] (x : Holor α (d :: ds)) :
     (∑ i ∈ (Finset.range d).attach,
-        unitVec d i ⊗ slice x i (Nat.succ_le_of_lt (Finset.mem_range.1 i.prop))) =
+        unitVec d i ⊗ slice x i (Nat.succ_le_of_lt (Finset.mem_range.1 i.property))) =
       x := by
   apply slice_eq _ _ _
   ext i hid

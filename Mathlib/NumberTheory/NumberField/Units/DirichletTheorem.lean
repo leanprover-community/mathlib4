@@ -184,7 +184,8 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
         ∀ (φ : K →+* ℂ), ‖φ x‖ ≤ Real.exp ((Fintype.card (InfinitePlace K)) * r)}.Finite by
       refine (Set.Finite.image (logEmbedding K) this).subset ?_
       rintro - ⟨⟨x, ⟨-, rfl⟩⟩, hx⟩
-      refine ⟨x, ⟨x.val.prop, (le_iff_le _ _).mp (fun w ↦ (Real.log_le_iff_le_exp ?_).mp ?_)⟩, rfl⟩
+      refine ⟨x,
+        ⟨x.val.property, (le_iff_le _ _).mp (fun w ↦ (Real.log_le_iff_le_exp ?_).mp ?_)⟩, rfl⟩
       · exact pos_iff.mpr (coe_ne_zero x)
       · rw [mem_closedBall_zero_iff] at hx
         exact (le_abs_self _).trans (log_le_of_logEmbedding_le hr hx w)
@@ -250,11 +251,11 @@ theorem seq_next {x : 𝓞 K} (hx : x ≠ 0) :
 def seq : ℕ → { x : 𝓞 K // x ≠ 0 }
   | 0 => ⟨1, by simp⟩
   | n + 1 =>
-    ⟨(seq_next K w₁ hB (seq n).prop).choose, (seq_next K w₁ hB (seq n).prop).choose_spec.1⟩
+    ⟨(seq_next K w₁ hB (seq n).property).choose, (seq_next K w₁ hB (seq n).property).choose_spec.1⟩
 
 /-- The terms of the sequence are nonzero. -/
 theorem seq_ne_zero (n : ℕ) : algebraMap (𝓞 K) K (seq K w₁ hB n) ≠ 0 :=
-  RingOfIntegers.coe_ne_zero_iff.mpr (seq K w₁ hB n).prop
+  RingOfIntegers.coe_ne_zero_iff.mpr (seq K w₁ hB n).property
 
 /-- The sequence is strictly decreasing at infinite places distinct from `w₁`. -/
 theorem seq_decreasing {n m : ℕ} (h : n < m) (w : InfinitePlace K) (hw : w ≠ w₁) :
@@ -267,10 +268,10 @@ theorem seq_decreasing {n m : ℕ} (h : n < m) (w : InfinitePlace K) (hw : w ≠
       cases eq_or_lt_of_le (Nat.le_of_lt_succ h) with
       | inl hr =>
           rw [hr]
-          exact (seq_next K w₁ hB (seq K w₁ hB m).prop).choose_spec.2.1 w hw
+          exact (seq_next K w₁ hB (seq K w₁ hB m).property).choose_spec.2.1 w hw
       | inr hr =>
           refine lt_trans ?_ (m_ih hr)
-          exact (seq_next K w₁ hB (seq K w₁ hB m).prop).choose_spec.2.1 w hw
+          exact (seq_next K w₁ hB (seq K w₁ hB m).property).choose_spec.2.1 w hw
 
 /-- The terms of the sequence have norm bounded by `B`. -/
 theorem seq_norm_le (n : ℕ) :
@@ -283,7 +284,7 @@ theorem seq_norm_le (n : ℕ) :
       simp only [ne_eq, seq, map_one, Int.natAbs_one, this]
   | succ n =>
       rw [← Nat.cast_le (α := ℚ), Nat.cast_natAbs, Int.cast_abs, Algebra.coe_norm_int]
-      exact (seq_next K w₁ hB (seq K w₁ hB n).prop).choose_spec.2.2
+      exact (seq_next K w₁ hB (seq K w₁ hB n).property).choose_spec.2.2
 
 /-- Construct a unit associated to the place `w₁`. The family, for `w₁ ≠ w₀`, formed by the
 image by the `logEmbedding` of these units is `ℝ`-linearly independent, see
@@ -337,7 +338,7 @@ theorem unitLattice_span_eq_top :
     · rw [sub_nonneg]
       exact le_abs_self _
     · rw [sum_logEmbedding_component (exists_unit K w).choose]
-      refine mul_pos_of_neg_of_neg ?_ ((exists_unit K w).choose_spec _ w.prop.symm)
+      refine mul_pos_of_neg_of_neg ?_ ((exists_unit K w).choose_spec _ w.property.symm)
       rw [mult]; split_ifs <;> norm_num
   · refine mul_neg_of_pos_of_neg ?_ ((exists_unit K w).choose_spec x ?_)
     · rw [mult]; split_ifs <;> norm_num

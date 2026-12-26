@@ -505,8 +505,8 @@ theorem mod_lcm (hn : a ≡ b [MOD n]) (hm : a ≡ b [MOD m]) : a ≡ b [MOD lcm
 theorem chineseRemainder_modEq_unique (co : n.Coprime m) {a b z}
     (hzan : z ≡ a [MOD n]) (hzbm : z ≡ b [MOD m]) : z ≡ chineseRemainder co a b [MOD n * m] := by
   simpa [Nat.Coprime.lcm_eq_mul co] using
-    mod_lcm (hzan.trans ((chineseRemainder co a b).prop.1).symm)
-      (hzbm.trans ((chineseRemainder co a b).prop.2).symm)
+    mod_lcm (hzan.trans ((chineseRemainder co a b).property.1).symm)
+      (hzbm.trans ((chineseRemainder co a b).property.2).symm)
 
 theorem modEq_and_modEq_iff_modEq_lcm {a b m n : ℕ} :
     a ≡ b [MOD m] ∧ a ≡ b [MOD n] ↔ a ≡ b [MOD lcm m n] :=

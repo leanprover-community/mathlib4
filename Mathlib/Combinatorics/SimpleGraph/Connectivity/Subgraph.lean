@@ -384,7 +384,7 @@ theorem isCycle_mapToSubgraph {v} {p : G.Walk v v} : p.mapToSubgraph.IsCycle ↔
 /-- Mapping a walk to its own subgraph and then to `G[w.support]` is the same as inducing the walk
 to its support. -/
 theorem map_mapToSubgraph_eq_induce_id {u v : V} (w : G.Walk u v) :
-    w.mapToSubgraph.map (⟨fun v ↦ ⟨v, w.mem_verts_toSubgraph.mp v.prop⟩, w.toSubgraph.adj_sub⟩ :
+    w.mapToSubgraph.map (⟨fun v ↦ ⟨v, w.mem_verts_toSubgraph.mp v.property⟩, w.toSubgraph.adj_sub⟩ :
       w.toSubgraph.coe →g G.induce {x | x ∈ w.support}) =
       w.induce {x | x ∈ w.support} (fun _ ↦ id) :=
   w.map_mapToSubgraph_eq_induce ..
@@ -699,10 +699,10 @@ protected lemma Connected.toSubgraph {H : SimpleGraph V} (h : H ≤ G) (hconn : 
 
 protected lemma Reachable.coe_subgraphMap {G' : G.Subgraph} {G'' : G'.coe.Subgraph}
     (f : G'.coe →g G) {u v : G''.verts} (hreachable : G''.coe.Reachable u v) :
-    (G''.map f).coe.Reachable ⟨f u, Set.mem_image_of_mem _ u.prop⟩
-      ⟨f v, Set.mem_image_of_mem _ v.prop⟩ :=
+    (G''.map f).coe.Reachable ⟨f u, Set.mem_image_of_mem _ u.property⟩
+      ⟨f v, Set.mem_image_of_mem _ v.property⟩ :=
   hreachable.map {
-    toFun v := (G''.map f).vert _ (Set.mem_image_of_mem f v.prop)
+    toFun v := (G''.map f).vert _ (Set.mem_image_of_mem f v.property)
     map_rel' r := Relation.map_apply.mpr (by tauto)
   }
 

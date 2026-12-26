@@ -290,7 +290,7 @@ theorem quotientEquiv_apply_mk [Fintype ι] (x : E) :
 theorem quotientEquiv.symm_apply [Fintype ι] (x : fundamentalDomain b) :
     (quotientEquiv b).symm x = Submodule.Quotient.mk ↑x := by
   rw [Equiv.symm_apply_eq, quotientEquiv_apply_mk b ↑x, Subtype.ext_iff, fractRestrict_apply]
-  exact (fract_eq_self.mpr x.prop).symm
+  exact (fract_eq_self.mpr x.property).symm
 
 end NormedLatticeField
 

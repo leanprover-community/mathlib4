@@ -66,7 +66,7 @@ lemma IsUniquelyDecodable.flatten_injective (h : IsUniquelyDecodable S) :
     Function.Injective (fun (L : {L : List (List α) // ∀ x ∈ L, x ∈ S}) => L.val.flatten) := by
   intro L₁ L₂ hflat
   apply Subtype.ext
-  exact h L₁.val L₂.val L₁.prop L₂.prop hflat
+  exact h L₁.val L₂.val L₁.property L₂.property hflat
 
 @[deprecated (since := "2026-08-16")]
 alias UniquelyDecodable.flatten_injective := IsUniquelyDecodable.flatten_injective

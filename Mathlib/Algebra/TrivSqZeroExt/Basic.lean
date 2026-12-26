@@ -1040,7 +1040,7 @@ def liftEquiv :
       (∀ x y, fg.2 x * fg.2 y = 0) ∧
       (∀ r x, fg.2 (r •> x) = fg.1 r * fg.2 x) ∧
       (∀ r x, fg.2 (x <• r) = fg.2 x * fg.1 r)} ≃ (tsze R M →ₐ[S] A) where
-  toFun fg := lift fg.val.1 fg.val.2 fg.prop.1 fg.prop.2.1 fg.prop.2.2
+  toFun fg := lift fg.val.1 fg.val.2 fg.property.1 fg.property.2.1 fg.property.2.2
   invFun F :=
     ⟨(F.comp (inlAlgHom _ _ _), F.toLinearMap ∘ₗ (inrHom _ _ |>.restrictScalars _)),
       (fun _x _y =>
@@ -1056,10 +1056,10 @@ def liftEquivOfComm :
     { f : M →ₗ[R'] A // ∀ x y, f x * f y = 0 } ≃ (tsze R' M →ₐ[R'] A) := by
   refine Equiv.trans ?_ liftEquiv
   exact {
-    toFun := fun f => ⟨(Algebra.ofId _ _, f.val), f.prop,
+    toFun := fun f => ⟨(Algebra.ofId _ _, f.val), f.property,
       fun r x => by simp [Algebra.smul_def, Algebra.ofId_apply],
       fun r x => by simp [Algebra.smul_def, Algebra.ofId_apply, Algebra.commutes]⟩
-    invFun := fun fg => ⟨fg.val.2, fg.prop.1⟩ }
+    invFun := fun fg => ⟨fg.val.2, fg.property.1⟩ }
 
 section map
 

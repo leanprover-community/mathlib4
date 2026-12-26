@@ -150,7 +150,7 @@ theorem mul_right_mem_nonZeroDivisors_eq_zero_iff (hr : r ∈ M₀⁰) : x * r =
 
 @[simp]
 theorem mul_right_coe_nonZeroDivisors_eq_zero_iff {c : M₀⁰} : x * c = 0 ↔ x = 0 :=
-  mul_right_mem_nonZeroDivisors_eq_zero_iff c.prop
+  mul_right_mem_nonZeroDivisors_eq_zero_iff c.property
 
 lemma IsUnit.mem_nonZeroDivisors (hx : IsUnit x) : x ∈ M₀⁰ :=
   ⟨fun _ ↦ hx.mul_right_eq_zero.mp, fun _ ↦ hx.mul_left_eq_zero.mp⟩
@@ -321,7 +321,7 @@ lemma mul_left_mem_nonZeroDivisors_eq_zero_iff (hr : r ∈ M₀⁰) : r * x = 0 
 
 @[simp]
 lemma mul_left_coe_nonZeroDivisors_eq_zero_iff {c : M₀⁰} : (c : M₀) * x = 0 ↔ x = 0 :=
-  mul_left_mem_nonZeroDivisors_eq_zero_iff c.prop
+  mul_left_mem_nonZeroDivisors_eq_zero_iff c.property
 
 lemma mul_mem_nonZeroDivisors : a * b ∈ M₀⁰ ↔ a ∈ M₀⁰ ∧ b ∈ M₀⁰ where
   mp h := by
@@ -334,7 +334,7 @@ lemma mul_mem_nonZeroDivisors : a * b ∈ M₀⁰ ↔ a ∈ M₀⁰ ∧ b ∈ M�
 theorem nonZeroDivisors_dvd_iff_dvd_coe {a b : M₀⁰} :
     a ∣ b ↔ (a : M₀) ∣ (b : M₀) :=
   ⟨fun ⟨c, hc⟩ ↦ by simp_rw [hc, Submonoid.coe_mul, dvd_mul_right],
-  fun ⟨c, hc⟩ ↦ ⟨⟨c, (mul_mem_nonZeroDivisors.mp (hc ▸ b.prop)).2⟩,
+  fun ⟨c, hc⟩ ↦ ⟨⟨c, (mul_mem_nonZeroDivisors.mp (hc ▸ b.property)).2⟩,
     by simp_rw [Subtype.ext_iff, Submonoid.coe_mul, hc]⟩⟩
 
 lemma prod_mem_nonZeroDivisors_of_mem_nonZeroDivisors
@@ -451,7 +451,7 @@ theorem smul_mem_nonZeroDivisors (g : G) {m : M} (hm : m ∈ nonZeroDivisors M) 
   ⟨smul_mem_nonZeroDivisorsLeft g hm.1, smul_mem_nonZeroDivisorsRight g hm.2⟩
 
 instance : SMul G M⁰ where
-  smul g m := ⟨g • m, smul_mem_nonZeroDivisors g m.prop⟩
+  smul g m := ⟨g • m, smul_mem_nonZeroDivisors g m.property⟩
 
 @[simp]
 theorem nonZeroDivisors.val_smul (g : G) (m : M⁰) :

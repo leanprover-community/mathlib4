@@ -297,7 +297,7 @@ variable (A K)
 
 lemma dual_ne_zero (hI : I ≠ 0) :
     dual A K I ≠ 0 := by
-  obtain ⟨b, hb, hb'⟩ := I.prop
+  obtain ⟨b, hb, hb'⟩ := I.property
   suffices algebraMap B L b ∈ dual A K I by
     intro e
     rw [e, mem_zero_iff, ← (algebraMap B L).map_zero,

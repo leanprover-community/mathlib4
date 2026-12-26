@@ -293,8 +293,8 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, ← AlgHom.coe_toRingHom, hx, y.prop, zero_smul, zero_smul,
-        zero_add]
+      rw [Derivation.tensorProductTo_mul, ← AlgHom.coe_toRingHom, hx, y.property, zero_smul,
+        zero_smul, zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
 theorem Derivation.liftKaehlerDifferential_apply (D : Derivation R S M) (x) :
@@ -796,7 +796,7 @@ def KaehlerDifferential.kerToTensor :
   map_add' x y := by simp [TensorProduct.tmul_add]
   map_smul' r x := by simp only [SetLike.val_smul, smul_eq_mul, Derivation.leibniz,
     TensorProduct.tmul_add, TensorProduct.tmul_smul, TensorProduct.smul_tmul', ←
-    algebraMap_eq_smul_one, RingHom.mem_ker.mp x.prop, TensorProduct.zero_tmul, add_zero,
+    algebraMap_eq_smul_one, RingHom.mem_ker.mp x.property, TensorProduct.zero_tmul, add_zero,
     RingHom.id_apply]
 
 /-- The map `I/I² → B ⊗[A] Ω[A⁄R]` where `I = ker(A → B)`. -/
@@ -860,7 +860,7 @@ theorem KaehlerDifferential.range_kerCotangentToTensor
       rw [← TensorProduct.smul_tmul, ← Algebra.algebraMap_eq_smul_one, RingHom.mem_ker.mp this,
         TensorProduct.zero_tmul]
     · have : x i ≠ 0 ∧ algebraMap A B i = c := by
-        convert i.prop
+        convert i.property
         simp_rw [Finset.mem_filter, Finsupp.mem_support_iff]
       simp [RingHom.mem_ker, ha, this.2]
 

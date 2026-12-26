@@ -214,8 +214,8 @@ theorem ciSup_subtype {p : ι → Prop} {f : Subtype p → α}
 
 @[to_dual]
 theorem cbiSup_eq_ciSup_subtype {p : ι → Prop} {f : ∀ i, p i → α}
-    (hf : BddAbove (Set.range (fun i : Subtype p ↦ f i i.prop)))
-    (hf' : sSup ∅ ≤ ⨆ (i : Subtype p), f i i.prop) :
+    (hf : BddAbove (Set.range (fun i : Subtype p ↦ f i i.property)))
+    (hf' : sSup ∅ ≤ ⨆ (i : Subtype p), f i i.property) :
     ⨆ (i) (h), f i h = ⨆ x : Subtype p, f x x.property :=
   (ciSup_subtype (f := fun x => f x.val x.property) hf hf').symm
 
@@ -254,7 +254,7 @@ lemma ciSup_image {ι ι' : Type*} {s : Set ι} {f : ι → ι'} {g : ι' → α
       have : f i ∈ f '' s := Set.mem_image_of_mem _ h
       exact ⟨⟨f i, this⟩, by simp⟩
     rw [← ht]
-    refine le_ciSup_set ?_ t.prop
+    refine le_ciSup_set ?_ t.property
     simpa [bddAbove_def] using hf
   rw [← csSup_image hg hf', ← csSup_image hf hg', ← Set.image_comp, comp_def]
 
@@ -331,9 +331,9 @@ theorem lt_ciSup_iff [Nonempty ι] {f : ι → α} (hb : BddAbove (range f)) :
 
 @[to_dual]
 theorem cbiSup_of_not_bddAbove {p : ι → Prop} {f : ∀ i, p i → α}
-    (h : ¬BddAbove (range fun i : Subtype p ↦ f i i.prop)) :
+    (h : ¬BddAbove (range fun i : Subtype p ↦ f i i.property)) :
     ⨆ (i : ι), ⨆ (h : p i), f i h = sSup ∅ :=
-  ciSup_of_not_bddAbove fun ⟨u, hu⟩ ↦ h ⟨u, fun _ ⟨x, hx⟩ ↦ hx ▸ hu ⟨x, ciSup_pos x.prop⟩⟩
+  ciSup_of_not_bddAbove fun ⟨u, hu⟩ ↦ h ⟨u, fun _ ⟨x, hx⟩ ↦ hx ▸ hu ⟨x, ciSup_pos x.property⟩⟩
 
 @[to_dual]
 theorem cbiSup_eq_of_not_forall {p : ι → Prop} {f : Subtype p → α} (hp : ¬ (∀ i, p i)) :

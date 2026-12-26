@@ -124,7 +124,7 @@ def Point (F : FormalGroup R) (σ : Type*) := {f : MvPowerSeries σ R // PowerSe
 
 instance : Add (F.Point σ) where
   add x y := ⟨F.toPowerSeries.subst ![x.val, y.val],
-    IsNilpotent_subst (by simp [hasSubst_of_constantCoeff_nilpotent, x.prop, y.prop])
+    IsNilpotent_subst (by simp [hasSubst_of_constantCoeff_nilpotent, x.property, y.property])
       (F.zero_constantCoeff ▸ IsNilpotent.zero)⟩
 
 @[simp]
@@ -328,13 +328,13 @@ theorem zero_add {f : MvPowerSeries σ R} (hf : PowerSeries.HasSubst f) :
       simp [zeroX_eq_X, PowerSeries.subst_X hf]
 
 instance : AddMonoid (F.Point σ) where
-  zero_add x := Subtype.ext (zero_add F x.prop)
-  add_zero x := Subtype.ext (add_zero F x.prop)
+  zero_add x := Subtype.ext (zero_add F x.property)
+  add_zero x := Subtype.ext (add_zero F x.property)
   nsmul := nsmulRec
-  add_assoc x y z := Subtype.ext <| F.assoc' x.prop y.prop z.prop
+  add_assoc x y z := Subtype.ext <| F.assoc' x.property y.property z.property
 
 instance [F.IsComm] : AddCommMonoid (F.Point σ) where
-  add_comm x y := Subtype.ext <| F.comm' x.prop y.prop
+  add_comm x y := Subtype.ext <| F.comm' x.property y.property
 
 end FormalGroup
 

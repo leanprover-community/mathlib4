@@ -80,7 +80,7 @@ theorem coe_of (X : Type u) [UniformSpace X] : (of X : Type u) = X :=
 
 @[simp]
 theorem hom_comp {X Y Z : UniformSpaceCat} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    (f ≫ g).hom = ⟨g ∘ f, g.hom.prop.comp f.hom.prop⟩ :=
+    (f ≫ g).hom = ⟨g ∘ f, g.hom.property.comp f.hom.property⟩ :=
   rfl
 
 @[simp]
@@ -178,7 +178,7 @@ instance hasForgetToUniformSpace : HasForget₂ CpltSepUniformSpace UniformSpace
 
 @[simp]
 theorem hom_comp {X Y Z : CpltSepUniformSpace} (f : X ⟶ Y) (g : Y ⟶ Z) :
-    ConcreteCategory.hom (f ≫ g) = ⟨g ∘ f, g.hom.hom.prop.comp f.hom.hom.prop⟩ :=
+    ConcreteCategory.hom (f ≫ g) = ⟨g ∘ f, g.hom.hom.property.comp f.hom.hom.property⟩ :=
   rfl
 
 @[simp]

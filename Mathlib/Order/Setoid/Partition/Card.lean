@@ -51,14 +51,14 @@ theorem Setoid.IsPartition.ncard_eq_finsum {α : Type*} {P : Set (Set α)}
       simp only [nonempty_subtype, Set.mem_inter_iff, forall_exists_index, and_imp]
       intro y hy hyt _ hxs hxt
       rw [← Subtype.coe_inj]
-      exact (hP.2 x).unique (hP.2 x).exists.choose_spec ⟨t.prop, hxt⟩
+      exact (hP.2 x).unique (hP.2 x).exists.choose_spec ⟨t.property, hxt⟩
     · intro t
       simp
   let f : Function.support (fun (t : P) ↦ (s ∩ (t : Set α)).ncard) → s := fun ⟨t, ht⟩ ↦
     ⟨(Set.nonempty_of_ncard_ne_zero ht).choose, (Set.nonempty_of_ncard_ne_zero ht).choose_spec.1⟩
   have hf (t : Function.support (fun (t : P) ↦ (s ∩ (t : Set α)).ncard)) :
       ↑↑t ∈ P ∧ (f t : α) ∈ (t : Set α) :=
-    ⟨(↑t : P).prop, (Set.nonempty_of_ncard_ne_zero t.prop).choose_spec.2⟩
+    ⟨(↑t : P).property, (Set.nonempty_of_ncard_ne_zero t.property).choose_spec.2⟩
   have : Finite ↑s := hs
   apply Finite.of_injective f
   intro t t' h

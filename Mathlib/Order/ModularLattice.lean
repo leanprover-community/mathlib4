@@ -221,24 +221,24 @@ theorem wellFounded_gt_exact_sequence {β γ : Type*} [Preorder β] [Preorder γ
 /-- The diamond isomorphism between the closed intervals `[a ⊓ b, a]` and `[b, a ⊔ b]` -/
 @[simps, to_dual none]
 def infIccOrderIsoIccSup (a b : α) : Icc (a ⊓ b) a ≃o Icc b (a ⊔ b) where
-  toFun x := ⟨x ⊔ b, by simp [le_sup_of_le_left x.prop.2]⟩
-  invFun x := ⟨a ⊓ x, by simp [inf_le_of_right_le x.prop.1]⟩
+  toFun x := ⟨x ⊔ b, by simp [le_sup_of_le_left x.property.2]⟩
+  invFun x := ⟨a ⊓ x, by simp [inf_le_of_right_le x.property.1]⟩
   left_inv x :=
     Subtype.ext
       (by
         change a ⊓ (↑x ⊔ b) = ↑x
-        rw [sup_comm, ← inf_sup_assoc_of_le _ x.prop.2, sup_eq_right.2 x.prop.1])
+        rw [sup_comm, ← inf_sup_assoc_of_le _ x.property.2, sup_eq_right.2 x.property.1])
   right_inv x :=
     Subtype.ext
       (by
         change a ⊓ ↑x ⊔ b = ↑x
-        rw [inf_comm, inf_sup_assoc_of_le _ x.prop.1, inf_eq_left.2 x.prop.2])
+        rw [inf_comm, inf_sup_assoc_of_le _ x.property.1, inf_eq_left.2 x.property.2])
   map_rel_iff' {x y} := by
     simp only [Subtype.mk_le_mk, Equiv.coe_fn_mk]
     rw [← Subtype.coe_le_coe]
     refine ⟨fun h => ?_, fun h => sup_le_sup_right h _⟩
-    rw [← sup_eq_right.2 x.prop.1, inf_sup_assoc_of_le _ x.prop.2, sup_comm, ←
-      sup_eq_right.2 y.prop.1, inf_sup_assoc_of_le _ y.prop.2, sup_comm b]
+    rw [← sup_eq_right.2 x.property.1, inf_sup_assoc_of_le _ x.property.2, sup_comm, ←
+      sup_eq_right.2 y.property.1, inf_sup_assoc_of_le _ y.property.2, sup_comm b]
     exact inf_le_inf_left _ h
 
 /-- The diamond isomorphism between the closed intervals `[a ⊓ b, b]` and `[a, a ⊔ b]` -/
@@ -273,11 +273,11 @@ def infIooOrderIsoIooSup (a b : α) : Ioo (a ⊓ b) a ≃o Ioo b (a ⊔ b) where
   left_inv c :=
     Subtype.ext <| by
       dsimp
-      rw [sup_comm, ← inf_sup_assoc_of_le _ c.prop.2.le, sup_eq_right.2 c.prop.1.le]
+      rw [sup_comm, ← inf_sup_assoc_of_le _ c.property.2.le, sup_eq_right.2 c.property.1.le]
   right_inv c :=
     Subtype.ext <| by
       dsimp
-      rw [inf_comm, inf_sup_assoc_of_le _ c.prop.1.le, inf_eq_left.2 c.prop.2.le]
+      rw [inf_comm, inf_sup_assoc_of_le _ c.property.1.le, inf_eq_left.2 c.property.2.le]
   map_rel_iff' := @fun c d =>
     @OrderIso.le_iff_le _ _ _ _ (infIccOrderIsoIccSup _ _) ⟨c.val, Ioo_subset_Icc_self c.property⟩
       ⟨d.val, Ioo_subset_Icc_self d.property⟩

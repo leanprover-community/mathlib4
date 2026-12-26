@@ -457,7 +457,7 @@ def spineToSimplexAux : { s : X _⦋n⦌ // X.spine _ s = p } := by
   | succ n hn =>
     refine ⟨(h n).concat (p.arrow 0) (hn (p.interval 1 n)).val ?_, ?_⟩
     · rw [p.arrow_tgt 0]
-      exact Path.congr_vertex (hn (p.interval 1 n)).prop.symm 0
+      exact Path.congr_vertex (hn (p.interval 1 n)).property.symm 0
     · ext i
       obtain rfl | ⟨i, rfl⟩ := i.eq_zero_or_eq_succ
       · dsimp
@@ -465,13 +465,13 @@ def spineToSimplexAux : { s : X _⦋n⦌ // X.spine _ s = p } := by
       · simpa [spine_arrow, ← SimplexCategory.mkOfSucc_δ_gt (j := 0) (i := i) (by simp),
           op_comp, Functor.map_comp_apply, ← SimplicialObject.δ_def, δ₀_concat,
           ← p.arrow_interval 1 n i i.succ (by grind) (by grind)] using
-            Path.congr_arrow (hn (p.interval 1 n)).prop i
+            Path.congr_arrow (hn (p.interval 1 n)).property i
 
 /-- Auxiliary definition for `StrictSegal.ofCore`. -/
 def spineToSimplex : X _⦋n⦌ := (spineToSimplexAux h p).val
 
 @[simp]
-lemma spine_spineToSimplex : X.spine n (spineToSimplex h p) = p := (spineToSimplexAux h p).prop
+lemma spine_spineToSimplex : X.spine n (spineToSimplex h p) = p := (spineToSimplexAux h p).property
 
 lemma spineToSimplex_zero (p : X.Path 0) : spineToSimplex h p = p.vertex 0 := rfl
 

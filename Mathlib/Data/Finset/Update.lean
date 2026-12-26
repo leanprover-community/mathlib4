@@ -111,7 +111,7 @@ theorem update_updateFinset {z} (hi : i ∉ s) :
   rw [update_eq_updateFinset, updateFinset_updateFinset]
 
 theorem updateFinset_congr (h : s = t) :
-    updateFinset x s y = updateFinset x t (fun i ↦ y ⟨i, h ▸ i.prop⟩) := by
+    updateFinset x s y = updateFinset x t (fun i ↦ y ⟨i, h ▸ i.property⟩) := by
   subst h; rfl
 
 theorem updateFinset_univ [Fintype ι] {y : ∀ i : Finset.univ, π i} :

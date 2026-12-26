@@ -336,7 +336,7 @@ lemma induce_bot (s : Set V) : (⊥ : SimpleGraph V).induce s = ⊥ := by
   dsimp
 
 lemma support_induce_subset_coe_preimage (s : Set V) : (G.induce s).support ⊆ (↑) ⁻¹' s :=
-  fun v _ ↦ v.prop
+  fun v _ ↦ v.property
 
 lemma support_induce_subset_coe_preimage_support (s : Set V) :
     (G.induce s).support ⊆ (↑) ⁻¹' G.support :=
@@ -371,7 +371,7 @@ theorem le_spanningCoe_top_coe {s : Set V} :
     G ≤ (⊤ : SimpleGraph s).spanningCoe ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h u v hadj ↦ ?_⟩
   · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h hv
-    exact u.prop
+    exact u.property
   · simp [hadj.ne, h hadj.mem_support_left, h hadj.mem_support_right]
 
 variable {G} in
@@ -379,7 +379,7 @@ variable {G} in
 theorem spanningCoe_induce_eq_self {s : Set V} : (G.induce s).spanningCoe = G ↔ G.support ⊆ s := by
   refine ⟨fun h v hv ↦ ?_, fun h ↦ le_antisymm (G.spanningCoe_induce_le s) fun u v hadj ↦ ?_⟩
   · obtain ⟨-, hne, u, v, hadj, rfl, rfl⟩ := support_mono h.ge hv
-    exact u.prop
+    exact u.property
   · exact ⟨hadj.ne, ⟨u, h hadj.left_mem_support⟩, ⟨v, h hadj.right_mem_support⟩, hadj, rfl, rfl⟩
 
 @[simp]
@@ -717,7 +717,7 @@ def induceCongr (s : Set V) (t : Set W) (f : G →g G') (g : G' →g G)
     simp only [Equiv.coe_fn_mk, comap_adj, Embedding.subtype_apply, Set.MapsTo.val_restrict_apply]
     constructor
     · intro hadj
-      exact hfg.left u.prop ▸ hfg.left v.prop ▸ g.map_rel hadj
+      exact hfg.left u.property ▸ hfg.left v.property ▸ g.map_rel hadj
     · exact f.map_adj
 
 @[simp]

@@ -100,7 +100,7 @@ variable {M}
 
 @[to_additive]
 theorem notMem_of_mem_ofFixingSubgroup (x : ofFixingSubgroup M s) :
-    ↑x ∉ s := x.prop
+    ↑x ∉ s := x.property
 
 @[to_additive (attr := deprecated (since := "2026-09-28"))]
 alias not_mem_of_mem_ofFixingSubgroup := notMem_of_mem_ofFixingSubgroup
@@ -109,7 +109,7 @@ alias not_mem_of_mem_ofFixingSubgroup := notMem_of_mem_ofFixingSubgroup
 theorem disjoint_val_image {t : Set (ofFixingSubgroup M s)} :
     Disjoint s (Subtype.val '' t) := by
   rw [Set.disjoint_iff]
-  rintro a ⟨hbs, ⟨b, -, rfl⟩⟩; exact (b.prop hbs).elim
+  rintro a ⟨hbs, ⟨b, -, rfl⟩⟩; exact (b.property hbs).elim
 
 variable (M s) in
 /-- The identity map of the `SubMulAction` of the `fixingSubgroup`
@@ -176,11 +176,11 @@ theorem mem_ofFixingSubgroup_insert_iff {a : α} {s : Set (ofStabilizer M a)} {x
 @[to_additive /-- The natural additive group isomorphism between fixing additive subgroups. -/]
 def fixingSubgroupInsertEquiv (a : α) (s : Set (ofStabilizer M a)) :
     fixingSubgroup M (insert a (Subtype.val '' s)) ≃* fixingSubgroup (stabilizer M a) s where
-  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.prop a (Set.mem_insert_self _ _)⟩,
+  toFun m := ⟨⟨(m : M), (mem_fixingSubgroup_iff M).mp m.property a (Set.mem_insert_self _ _)⟩,
       fun ⟨x, hx⟩ => by
         simp only [← SetLike.coe_eq_coe]
-        refine (mem_fixingSubgroup_iff M).mp m.prop _ (Set.mem_insert_of_mem a ?_)
-        exact ⟨⟨x, (SubMulAction.mem_ofStabilizer_iff  M a).mp x.prop⟩, hx, rfl⟩⟩
+        refine (mem_fixingSubgroup_iff M).mp m.property _ (Set.mem_insert_of_mem a ?_)
+        exact ⟨⟨x, (SubMulAction.mem_ofStabilizer_iff  M a).mp x.property⟩, hx, rfl⟩⟩
   map_mul' _ _ := by simp [← Subtype.coe_inj]
   invFun m := ⟨m, by simp [fixingSubgroup_of_insert]⟩
   left_inv _ := by simp
@@ -195,7 +195,7 @@ def ofFixingSubgroupInsertMap (a : α) (s : Set (ofStabilizer M a)) :
       →ₑ[fixingSubgroupInsertEquiv a s]
         ofFixingSubgroup (stabilizer M a) s where
   toFun x := by
-    choose hx hx' using (mem_ofFixingSubgroup_insert_iff.mp x.prop)
+    choose hx hx' using (mem_ofFixingSubgroup_insert_iff.mp x.property)
     exact ⟨_, hx'⟩
   map_smul' _ _ := rfl
 
@@ -325,11 +325,11 @@ to the iterated `fixingAddSubgroup`. -/]
 def fixingSubgroup_union_to_fixingSubgroup_of_fixingSubgroup :
     fixingSubgroup M (s ∪ t) →*
       fixingSubgroup (fixingSubgroup M s) (Subtype.val ⁻¹' t : Set (ofFixingSubgroup M s)) where
-  toFun m := ⟨⟨m, (mem_fixingSubgroup_union_iff.mp m.prop).1⟩, by
+  toFun m := ⟨⟨m, (mem_fixingSubgroup_union_iff.mp m.property).1⟩, by
       rintro ⟨⟨x, hx⟩, hx'⟩
       simp only [Set.mem_preimage] at hx'
       simp only [← SetLike.coe_eq_coe, SubMulAction.val_smul_of_tower]
-      exact (mem_fixingSubgroup_union_iff.mp m.prop).2 ⟨x, hx'⟩⟩
+      exact (mem_fixingSubgroup_union_iff.mp m.property).2 ⟨x, hx'⟩⟩
   map_one' := by simp
   map_mul' _ _ := by simp
 
@@ -344,10 +344,10 @@ def map_ofFixingSubgroupUnion :
     let ψ : fixingSubgroup M (s ∪ t) →
       fixingSubgroup (fixingSubgroup M s) (Subtype.val ⁻¹' t : Set (ofFixingSubgroup M s)) :=
       fun m ↦ ⟨⟨m, by
-        let hm := m.prop
+        let hm := m.property
         simp only [fixingSubgroup_union, Subgroup.mem_inf] at hm
         exact hm.left⟩, by
-      let hm := m.prop
+      let hm := m.property
       simp only [fixingSubgroup_union, Subgroup.mem_inf] at hm
       rintro ⟨⟨x, hx⟩, hx'⟩
       simp only [Set.mem_preimage] at hx'
@@ -356,8 +356,8 @@ def map_ofFixingSubgroupUnion :
     ofFixingSubgroup M (s ∪ t) →ₑ[ψ]
       ofFixingSubgroup (fixingSubgroup M s) (Subtype.val ⁻¹' t : Set (ofFixingSubgroup M s)) where
   toFun x :=
-    ⟨⟨x, fun hx => x.prop (Set.mem_union_left t hx)⟩,
-        fun hx => x.prop (by
+    ⟨⟨x, fun hx => x.property (Set.mem_union_left t hx)⟩,
+        fun hx => x.property (by
           apply Set.mem_union_right s
           simpa only [Set.mem_preimage, Subtype.coe_mk] using hx)⟩
   map_smul' := fun ⟨m, hm⟩ ⟨x, hx⟩ => by
@@ -392,7 +392,7 @@ def ofFixingSubgroupOfInclusion (hst : t ⊆ s) :
     ofFixingSubgroup M s
       →ₑ[Subgroup.inclusion (fixingSubgroup_antitone M α hst)]
         ofFixingSubgroup M t where
-  toFun y := ⟨y.val, fun h => y.prop (hst h)⟩
+  toFun y := ⟨y.val, fun h => y.property (hst h)⟩
   map_smul' _ _ := rfl
 
 @[to_additive (attr := deprecated (since := "2026-12-21"))]
@@ -482,7 +482,7 @@ noncomputable def ofFixingSubgroup.append
   apply Fin.Embedding.append (x := y.trans (subtype _)) (y := x.trans (subtype _))
   rw [Set.disjoint_iff_forall_ne]
   rintro _ ⟨j, rfl⟩ _ ⟨i, rfl⟩ H
-  apply (x i).prop
+  apply (x i).property
   simp only [trans_apply, Function.Embedding.subtype_apply] at H
   simpa [H] using Subtype.coe_prop (y j)
 

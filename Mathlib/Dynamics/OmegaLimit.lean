@@ -282,7 +282,7 @@ theorem nonempty_omegaLimit_of_isCompact_absorbing [NeBot f] {c : Set X} (hc₁ 
     all_goals exact closure_mono (image2_subset (inter_subset_inter_left _ (by simp)) Subset.rfl)
   · intro u
     have hn : (image2 ϕ (u ∩ v) s).Nonempty :=
-      Nonempty.image2 (Filter.nonempty_of_mem (inter_mem u.prop hv₁)) hs
+      Nonempty.image2 (Filter.nonempty_of_mem (inter_mem u.property hv₁)) hs
     exact hn.mono subset_closure
   · intro
     apply hc₁.of_isClosed_subset isClosed_closure

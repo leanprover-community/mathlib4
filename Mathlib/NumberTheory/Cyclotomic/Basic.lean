@@ -871,7 +871,7 @@ theorem IsCyclotomicExtension.mem_of_pow_eq_one (C : Subalgebra A B)
   have : NeZero m := ⟨h₂⟩
   obtain ⟨k, -, rfl⟩ := hη.eq_pow_of_pow_eq_one hζ
   rw [← map_pow]
-  exact Subalgebra.pow_mem _ η.prop _
+  exact Subalgebra.pow_mem _ η.property _
 
 theorem isCyclotomicExtension_iff_eq_adjoin (C : Subalgebra A B)
     (hS : ∀ n ∈ S, n ≠ 0 → ∃ r : B, IsPrimitiveRoot r n) :

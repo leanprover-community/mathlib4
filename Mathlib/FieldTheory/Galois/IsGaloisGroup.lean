@@ -167,7 +167,7 @@ theorem fixedPoints_of_isGaloisGroup [hGKL : IsGaloisGroup G K L] [hHFL : IsGalo
     FixedPoints.intermediateField H = F := by
   refine IntermediateField.ext_iff.mpr fun x ↦ ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
   · obtain ⟨a, rfl⟩ := hHFL.isInvariant.isInvariant x hx
-    exact a.prop
+    exact a.property
   · have := congr_arg (restrictScalars K) <| IsGaloisGroup.fixedPoints_eq_bot H F L
     rw [restrictScalars_bot_eq_self] at this
     rwa [← this] at hx

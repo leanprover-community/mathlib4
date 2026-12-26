@@ -266,7 +266,7 @@ theorem extend_symm (γ : Path x y) : γ.symm.extend = (γ.extend <| 1 - ·) :=
 /-- The path obtained from a map defined on `ℝ` by restriction to the unit interval. -/
 def ofLine {f : ℝ → X} (hf : ContinuousOn f I) (h₀ : f 0 = x) (h₁ : f 1 = y) : Path x y where
   toFun := f ∘ ((↑) : unitInterval → ℝ)
-  continuous_toFun := hf.comp_continuous continuous_subtypeVal Subtype.prop
+  continuous_toFun := hf.comp_continuous continuous_subtypeVal Subtype.property
   source' := h₀
   target' := h₁
 

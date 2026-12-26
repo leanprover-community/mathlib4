@@ -254,11 +254,11 @@ variable [CommSemiring R] [AddCommMonoid M] [Module R M] (s : Set R) (a : R)
 
 @[simp]
 theorem smul_torsionBy (x : torsionBy R M a) : a • x = 0 :=
-  Subtype.ext x.prop
+  Subtype.ext x.property
 
 @[simp]
 theorem smul_coe_torsionBy (x : torsionBy R M a) : a • (x : M) = 0 :=
-  x.prop
+  x.property
 
 @[simp]
 theorem mem_torsionBy_iff (x : M) : x ∈ torsionBy R M a ↔ a • x = 0 :=
@@ -796,18 +796,18 @@ variable (R M)
 
 theorem _root_.Module.isTorsionBySet_annihilator_top :
     Module.IsTorsionBySet R M (⊤ : Submodule R M).annihilator := fun x ha =>
-  mem_annihilator.mp ha.prop x mem_top
+  mem_annihilator.mp ha.property x mem_top
 
 variable {R M}
 
 theorem _root_.Submodule.annihilator_top_inter_nonZeroDivisors [Module.Finite R M]
     (hM : Module.IsTorsion R M) : ((⊤ : Submodule R M).annihilator ∩ R⁰ : Set R).Nonempty := by
   obtain ⟨S, hS⟩ := ‹Module.Finite R M›.fg_top
-  refine ⟨_, ?_, (∏ x ∈ S, (@hM x).choose : R⁰).prop⟩
+  refine ⟨_, ?_, (∏ x ∈ S, (@hM x).choose : R⁰).property⟩
   rw [Submonoid.coe_finsetProd, SetLike.mem_coe, ← hS, mem_annihilator_span]
   intro n
   let := Classical.decEq M
-  rw [← Finset.prod_erase_mul _ _ n.prop, mul_smul, ← Submonoid.smul_def, (@hM n).choose_spec,
+  rw [← Finset.prod_erase_mul _ _ n.property, mul_smul, ← Submonoid.smul_def, (@hM n).choose_spec,
     smul_zero]
 
 variable [NoZeroDivisors R] [Nontrivial R]

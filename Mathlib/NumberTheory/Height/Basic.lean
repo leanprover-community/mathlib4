@@ -417,7 +417,7 @@ lemma mulHeight_eq_mulHeight_restrict_support (x : ι → K) :
     simp only [comp_apply]
     cases i with
     | inl val => simp [e]
-    | inr val => exact notMem_support.mp <| (Set.mem_compl_iff _ _).mp val.prop
+    | inr val => exact notMem_support.mp <| (Set.mem_compl_iff _ _).mp val.property
   rw [← mulHeight_comp_equiv e, hx]
   exact mulHeight_sumElim_zero_eq ..
 
@@ -863,7 +863,7 @@ lemma mulHeight₁_sum_le {α : Type*} {s : Finset α} (hs : s.Nonempty) (x : α
   · exact prod_map_nonneg fun _ h ↦ by positivity
   · exact prod_map_le_prod_map₀ _ _ (fun _ _ ↦ by positivity) fun _ _ ↦ max_abv_sum_one_le _ hs x
   · exact finprod_le_finprod₀ (by fun_prop) (fun _ ↦ by grind) (by fun_prop) <|
-      fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.prop) _ x
+      fun v ↦ max_abv_sum_one_le_of_isNonarchimedean (isNonarchimedean _ v.property) _ x
 
 open Finset in
 /--

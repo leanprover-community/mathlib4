@@ -49,7 +49,7 @@ neighbourhood of `K` -/
 def coconeOfCompacts (P : KPresheaf A X) (K : Compacts X) :
     Cocone ((Set.subtypeVal_monotone K.compactNhds).functor.op ⋙ P) where
   pt := P.obj (op K)
-  ι.app K' := P.map <| opHomOfLE (Compacts.subset_of_mem_compactNhds K'.unop.prop)
+  ι.app K' := P.map <| opHomOfLE (Compacts.subset_of_mem_compactNhds K'.unop.property)
   ι.naturality _ _ _ := by
     dsimp
     rw [← P.map_comp, Category.comp_id]

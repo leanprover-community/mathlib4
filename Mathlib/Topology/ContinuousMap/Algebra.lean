@@ -720,14 +720,14 @@ theorem Subalgebra.SeparatesPoints.strongly {s : Subalgebra 𝕜 C(X, 𝕜)} (h 
     (s : Set C(X, 𝕜)).SeparatesPointsStrongly := fun v x y => by
   by_cases n : x = y
   · subst n
-    exact ⟨_, (v x • (1 : s) : s).prop, mul_one _, mul_one _⟩
+    exact ⟨_, (v x • (1 : s) : s).property, mul_one _, mul_one _⟩
   obtain ⟨-, ⟨f, hf, rfl⟩, hxy⟩ := h n
   replace hxy : f x - f y ≠ 0 := sub_ne_zero_of_ne hxy
   let a := v x
   let b := v y
   let f' : s :=
     ((b - a) * (f x - f y)⁻¹) • (algebraMap _ s (f x) - (⟨f, hf⟩ : s)) + algebraMap _ s a
-  refine ⟨f', f'.prop, ?_, ?_⟩
+  refine ⟨f', f'.property, ?_, ?_⟩
   · simp [a, b, f']
   · simp [a, b, f', inv_mul_cancel_right₀ hxy]
 

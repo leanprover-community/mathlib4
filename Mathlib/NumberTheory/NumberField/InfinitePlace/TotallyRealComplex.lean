@@ -182,7 +182,7 @@ instance isTotallyReal_maximalRealSubfield :
     rw [InfinitePlace.isReal_iff, ComplexEmbedding.isReal_iff]
     ext x
     rw [RingHom.star_apply, ← lift_algebraMap_apply K w.embedding]
-    exact x.prop _
+    exact x.property _
 
 theorem isTotallyReal_iff_le_maximalRealSubfield {E : Subfield K} :
     IsTotallyReal E ↔ E ≤ maximalRealSubfield K := by

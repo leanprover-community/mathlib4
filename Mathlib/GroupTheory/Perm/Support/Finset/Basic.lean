@@ -394,7 +394,7 @@ theorem supportFinset_extend_domain (f : α ≃ Subtype p) {g : Perm α} :
   · rw [extendDomain_apply_not_subtype _ _ pb]
     simp only [not_exists, false_iff, not_and, not_true]
     rintro a - rfl
-    exact pb (Subtype.prop _)
+    exact pb (Subtype.property _)
 
 @[deprecated (since := "2026-11-16")] alias support_extend_domain := supportFinset_extend_domain
 

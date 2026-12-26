@@ -34,11 +34,7 @@ variable {α β γ : Sort*} {p q : α → Prop}
 
 attribute [coe] Subtype.val
 
-/-- A version of `x.property` or `x.2` where `p` is syntactically applied to the coercion of `x`
-  instead of `x.1`. A similar result is `Subtype.mem` in `Mathlib/Data/Set/Basic.lean`. -/
--- This is a leftover from Lean 3: it is identical to `Subtype.property`, and should be deprecated.
-theorem prop (x : Subtype p) : p x :=
-  x.property
+@[deprecated (since := "2026-12-25")] alias prop := property
 
 /-- An alternative version of `Subtype.forall`. This one is useful if Lean cannot figure out `q`
   when using `Subtype.forall` from right to left. -/
@@ -143,10 +139,10 @@ theorem coind_injective {α β} {f : α → β} {p : β → Prop} (h : ∀ a, p 
 @[simps]
 def map {p : α → Prop} {q : β → Prop} (f : α → β) (h : ∀ a, p a → q (f a)) :
     Subtype p → Subtype q :=
-  fun x ↦ ⟨f x, h x x.prop⟩
+  fun x ↦ ⟨f x, h x x.property⟩
 
 theorem map_def {p : α → Prop} {q : β → Prop} (f : α → β) (h : ∀ a, p a → q (f a)) :
-    map f h = fun x ↦ ⟨f x, h x x.prop⟩ :=
+    map f h = fun x ↦ ⟨f x, h x x.property⟩ :=
   rfl
 
 theorem map_comp {p : α → Prop} {q : β → Prop} {r : γ → Prop} {x : Subtype p}
@@ -214,9 +210,9 @@ variable {α : Type*}
 
 @[simp]
 theorem coe_prop {S : Set α} (a : { a // a ∈ S }) : ↑a ∈ S :=
-  a.prop
+  a.property
 
 theorem val_prop {S : Set α} (a : { a // a ∈ S }) : a.val ∈ S :=
-  a.prop
+  a.property
 
 end Subtype

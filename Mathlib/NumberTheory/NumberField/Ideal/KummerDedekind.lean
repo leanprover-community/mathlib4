@@ -216,7 +216,7 @@ theorem primesOverSpanEquivMonicFactorsMod_symm_apply (hp : ¬ p ∣ exponent θ
         inferInstance (by simp [NeZero.ne p]) (not_dvd_exponent_iff.mp hp).eq_top θ.isIntegral).symm
         ⟨Q.map (Int.quotientSpanNatEquivZMod p).symm.toRingHom, by
           rw [← primesOverSpanEquivMonicFactorsModAux_symm_apply]
-          exact ((primesOverSpanEquivMonicFactorsModAux _).symm ⟨Q, hQ⟩).prop⟩ := rfl
+          exact ((primesOverSpanEquivMonicFactorsModAux _).symm ⟨Q, hQ⟩).property⟩ := rfl
 
 /--
 The ideal corresponding to the class of `Q ∈ ℤ[X]` modulo `p` via
@@ -236,7 +236,7 @@ theorem liesOver_primesOverSpanEquivMonicFactorsMod_symm (hp : ¬ p ∣ exponent
     (hQ : Q.map (Int.castRingHom (ZMod p)) ∈ monicFactorsMod θ p) :
     LiesOver (span {(p : (𝓞 K)), aeval θ Q}) (span {(p : ℤ)}) := by
   rw [← Ideal.primesOverSpanEquivMonicFactorsMod_symm_apply_eq_span hp hQ]
-  exact ((primesOverSpanEquivMonicFactorsMod hp).symm ⟨_, hQ⟩).prop.2
+  exact ((primesOverSpanEquivMonicFactorsMod hp).symm ⟨_, hQ⟩).property.2
 
 /--
 The residual degree of the ideal corresponding to the class of `Q ∈ ℤ[X]` modulo `p` via
@@ -288,7 +288,7 @@ theorem span_sub_intCast_mem_primesOver (hp : ¬ p ∣ exponent θ) {a : ℤ}
     span {(p : 𝓞 K), θ - a} ∈ primesOver (span {(p : ℤ)}) (𝓞 K) := by
   rw [← primesOverSpanEquivMonicFactorsMod_symm_eq_span hp ⟨_, X_sub_C_mem_monicFactorsMod ha⟩
     (by simp)]
-  exact Subtype.prop _
+  exact Subtype.property _
 
 /--
 If `p` does not divide `exponent θ` and `a` is a root of `minpoly ℤ θ` modulo `p`, then the

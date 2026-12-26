@@ -482,7 +482,7 @@ theorem FriendlyOperation.coind_comp_friend_left {op : Seq α → Seq α}
       (hd, ⟨_, fun _ ↦ opf'.val nil, op, rfl, FriendlyOperation.const, h_op⟩)
     | some (hd, opf', op') => (h_opf.unfold (some hd)).map fun (hd', opf'') =>
       (hd', ⟨_, opf''.val ∘ opf'.val, op'.val, rfl,
-        FriendlyOperation.comp opf''.prop opf'.prop, op'.prop⟩)
+        FriendlyOperation.comp opf''.property opf'.property, op'.property⟩)
   intro s
   specialize hT s
   simp only [Function.comp_apply]
@@ -525,10 +525,10 @@ theorem FriendlyOperation.coind_comp_friend_right {op : Seq α → Seq α}
   use fun hd? ↦
     match (h_opf.unfold hd?) with
     | none => (T none).map fun (hd, opf', op') =>
-      (hd, ⟨_, fun _ ↦ opf'.val nil, op', rfl, FriendlyOperation.const, op'.prop⟩)
+      (hd, ⟨_, fun _ ↦ opf'.val nil, op', rfl, FriendlyOperation.const, op'.property⟩)
     | some (hd, opf') => (T (some hd)).map fun (hd', opf'', op') =>
       (hd', ⟨_, opf''.val ∘ opf'.val, op'.val, rfl,
-        FriendlyOperation.comp opf''.prop opf'.prop, op'.prop⟩)
+        FriendlyOperation.comp opf''.property opf'.property, op'.property⟩)
   intro s
   simp only [Function.comp_apply]
   have hF := h_opf.destruct_apply_eq_unfold (s := s)

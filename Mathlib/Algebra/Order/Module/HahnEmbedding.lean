@@ -112,8 +112,8 @@ instance archimedean_stratum : Archimedean (u.stratum c) := by
   suffices ArchimedeanClass.mk a.val = ArchimedeanClass.mk b.val by
     rw [ArchimedeanClass.mk_eq_mk] at this ⊢
     exact this
-  rw [u.archimedeanClassMk_of_mem_stratum a.prop (by simpa using ha)]
-  rw [u.archimedeanClassMk_of_mem_stratum b.prop (by simpa using hb)]
+  rw [u.archimedeanClassMk_of_mem_stratum a.property (by simpa using ha)]
+  rw [u.archimedeanClassMk_of_mem_stratum b.property (by simpa using hb)]
 
 theorem iSupIndep_stratum : iSupIndep u.stratum := by
   intro c
@@ -125,7 +125,7 @@ theorem iSupIndep_stratum : iSupIndep u.stratum := by
   rw [← hab, DFinsupp.sum]
   by_cases! hnonempty : f.support.Nonempty
   · have hmem (x : FiniteArchimedeanClass M) : (f x).val ∈ u.stratum x :=
-      Set.mem_of_mem_of_subset (f x).prop (by simp)
+      Set.mem_of_mem_of_subset (f x).property (by simp)
     have hmono : StrictMonoOn (fun i ↦ ArchimedeanClass.mk (f i).val) f.support := by
       intro x hx y hy hxy
       change ArchimedeanClass.mk (f x).val < ArchimedeanClass.mk (f y).val
@@ -139,7 +139,7 @@ theorem iSupIndep_stratum : iSupIndep u.stratum := by
     contrapose! h
     have := u.archimedeanClassMk_of_mem_stratum ha h0
     rw [← val_mk h0, ← Subtype.ext_iff] at this
-    simpa [DFinsupp.notMem_support_iff, this] using (f c).prop
+    simpa [DFinsupp.notMem_support_iff, this] using (f c).property
   · rw [hnonempty]
     symm
     simpa using h0
@@ -206,7 +206,7 @@ theorem hahnCoeff_apply {x : seed.baseDomain} {f : Π₀ c, seed.stratum c}
       (seed.stratum c) (DirectSum.decompose seed.stratum' x c) = f c by
     simp [Seed.hahnCoeff, coeff', decomposeLinearEquiv_apply, this]
   have hxm {c : FiniteArchimedeanClass M} (x : seed.stratum c) : x.val ∈ seed.baseDomain := by
-    apply Set.mem_of_mem_of_subset x.prop
+    apply Set.mem_of_mem_of_subset x.property
     simpa using! le_iSup _ _
   let f' : ⨁ c, seed.stratum' c :=
     f.mapRange (fun c x ↦ (⟨⟨x.val, hxm x⟩, by simp⟩ : seed.stratum' c)) (by simp)
@@ -267,7 +267,7 @@ namespace Seed
 theorem baseEmbedding_pos {x : seed.baseEmbedding.domain} (hx : 0 < x) :
     0 < seed.baseEmbedding x := by
   -- decompose `x` to sum of `stratum`
-  have hmem : x.val ∈ seed.baseEmbedding.domain := x.prop
+  have hmem : x.val ∈ seed.baseEmbedding.domain := x.property
   simp_rw [seed.domain_baseEmbedding] at hmem
   obtain ⟨f, hf⟩ := (Submodule.mem_iSup_iff_exists_dfinsupp' _ _).mp hmem
   have hfpos : 0 < (f.sum fun _ x ↦ x.val) := by
@@ -309,15 +309,15 @@ theorem baseEmbedding_pos {x : seed.baseEmbedding.domain} (hx : 0 < x) :
   have hmono : StrictMonoOn (fun x ↦ ArchimedeanClass.mk (f x).val) f.support := by
     intro c hc d hd h
     simp only
-    rw [seed.archimedeanClassMk_of_mem_stratum (f c).prop (by simpa using! hc)]
-    rw [seed.archimedeanClassMk_of_mem_stratum (f d).prop (by simpa using! hd)]
+    rw [seed.archimedeanClassMk_of_mem_stratum (f c).property (by simpa using! hc)]
+    rw [seed.archimedeanClassMk_of_mem_stratum (f d).property (by simpa using! hd)]
     exact h
   rw [DFinsupp.sum, ArchimedeanClass.mk_sum hsupport hmono]
-  rw [seed.archimedeanClassMk_of_mem_stratum (f _).prop
+  rw [seed.archimedeanClassMk_of_mem_stratum (f _).property
     (by simpa using! f.support.min'_mem hsupport)]
   by_cases! hsupport' : (f.support.erase (f.support.min' hsupport)).Nonempty
   · rw [ArchimedeanClass.mk_sum hsupport' (hmono.mono (by simp))]
-    rw [seed.archimedeanClassMk_of_mem_stratum (f _).prop (by
+    rw [seed.archimedeanClassMk_of_mem_stratum (f _).property (by
       simpa using! (Finset.mem_erase.mp <| (f.support.erase _).min'_mem hsupport').2)]
     apply Finset.min'_lt_of_mem_erase_min' (α := FiniteArchimedeanClass M)
     apply Finset.min'_mem _ _
@@ -335,7 +335,7 @@ theorem truncLT_mem_range_baseEmbedding (x : seed.baseEmbedding.domain)
     toLex (HahnSeries.truncLTLinearMap K c (ofLex (seed.baseEmbedding x))) ∈
     LinearMap.range seed.baseEmbedding.toFun := by
   -- decompose `x` to `stratum`
-  have hmem : x.val ∈ seed.baseEmbedding.domain := x.prop
+  have hmem : x.val ∈ seed.baseEmbedding.domain := x.property
   simp_rw [seed.domain_baseEmbedding] at hmem
   obtain ⟨f, hf⟩ := (Submodule.mem_iSup_iff_exists_dfinsupp' _ _).mp hmem
   -- Truncating in the codomain is the same as truncating away some submodule
@@ -385,16 +385,16 @@ instance [IsOrderedAddMonoid R] : Inhabited (Partial seed) where
 noncomputable def toOrderAddMonoidHom : f.val.domain →+o Lex R⟦FiniteArchimedeanClass M⟧ where
   __ := f.val.toFun
   map_zero' := by simp
-  monotone' := f.prop.strictMono.monotone
+  monotone' := f.property.strictMono.monotone
 
 theorem toOrderAddMonoidHom_apply (x : f.val.domain) : f.toOrderAddMonoidHom x = f.val x := rfl
 
 theorem toOrderAddMonoidHom_injective : Function.Injective f.toOrderAddMonoidHom :=
-  f.prop.strictMono.injective
+  f.property.strictMono.injective
 
 theorem mem_domain {x : M} {c : FiniteArchimedeanClass M} (hx : x ∈ seed.stratum c) :
     x ∈ f.val.domain := by
-  apply Set.mem_of_subset_of_mem f.prop.baseEmbedding_le.1
+  apply Set.mem_of_subset_of_mem f.property.baseEmbedding_le.1
   apply seed.mem_domain_baseEmbedding hx
 
 theorem apply_of_mem_stratum {x : f.val.domain} {c : FiniteArchimedeanClass M}
@@ -402,7 +402,7 @@ theorem apply_of_mem_stratum {x : f.val.domain} {c : FiniteArchimedeanClass M}
     f.val x = toLex (HahnSeries.single c (seed.coeff c ⟨x.val, hx⟩)) := by
   have hx' : x.val ∈ seed.baseEmbedding.domain := seed.mem_domain_baseEmbedding hx
   have heq : (⟨x.val, hx'⟩ : seed.baseEmbedding.domain).val = x.val := rfl
-  rw [← f.prop.baseEmbedding_le.2 heq]
+  rw [← f.property.baseEmbedding_le.2 heq]
   let fx : Π₀ c, seed.stratum c := DFinsupp.single c ⟨x.val, hx⟩
   have hfx : x.val = fx.sum fun c ↦ (seed.stratum c).subtype := by
     simp [fx, DFinsupp.sum_single_index]
@@ -610,7 +610,7 @@ theorem archimedeanClassMk_le_of_eval_eq [IsOrderedAddMonoid R] [Archimedean R] 
     rw [ArchimedeanClass.mk_sub_comm] at hc
     simp_rw [eval, ofLex_toLex]
     apply evalCoeff_eq
-    simpa [c.prop] using! fun _ ↦ hc
+    simpa [c.property] using! fun _ ↦ hc
   have h2 : ∀ c : FiniteArchimedeanClass M, c.val < .mk (x - z.val) →
       (ofLex (f.val (z - y))).coeff c = 0 := by
     intro c hc
@@ -683,7 +683,7 @@ theorem exists_sub_mem_ball [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx :
   have hc : ArchimedeanClass.mk (y.val - x) = c := rfl
   by_contra!; apply hx
   have h := f.eval_eq_truncLT hc this
-  obtain ⟨x', hx'⟩ := LinearMap.mem_range.mp (f.prop.truncLT_mem_range y c)
+  obtain ⟨x', hx'⟩ := LinearMap.mem_range.mp (f.property.truncLT_mem_range y c)
   rw [← hx'] at h
   contrapose! h
   exact f.eval_ne h _
@@ -699,7 +699,7 @@ theorem eval_lt [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.val
   · -- All coefficients before the dictating term are the same
     intro j hj
     apply evalCoeff_eq
-    simpa [j.prop] using! fun _ ↦ hj
+    simpa [j.property] using! fun _ ↦ hj
   -- Show the dictating coefficient
   suffices f.evalCoeff x (mk (y.val - x) hxy0) < (ofLex (f.val y)).coeff (mk _ hxy0) by
     simpa [eval] using! this
@@ -727,7 +727,7 @@ theorem eval_lt [IsOrderedAddMonoid R] [Archimedean R] {x : M} (hx : x ∉ f.val
     rw [ArchimedeanClass.mk_sub_comm x z.val]
     simpa using! hz (by simpa [sub_eq_zero])
   -- Since both `y` and `z` are in the domain, we can apply `f`'s monotonicity on them
-  rw [← f.prop.strictMono.lt_iff_lt, HahnSeries.lt_iff] at hzy
+  rw [← f.property.strictMono.lt_iff_lt, HahnSeries.lt_iff] at hzy
   obtain ⟨i, hj, hi⟩ := hzy
   -- We show that the dictating coefficient of `f.val y < f.val z`
   -- is at the same position as the dictating coefficient of `f.eval x < f.val y`
@@ -760,11 +760,11 @@ theorem extendFun_strictMono [IsOrderedAddMonoid R] [Archimedean R] {x : M}
   rw [← sub_pos] at hyz
   apply lt_of_sub_pos
   rw [← LinearPMap.map_sub]
-  obtain hyzmem := (z - y).prop
+  obtain hyzmem := (z - y).property
   nth_rw 1 [extendFun, LinearPMap.domain_supSpanSingleton] at hyzmem
   -- decompose `v = a + c • x`, reducing this to eval_lt
   obtain ⟨a, ha, b, hb, hab⟩ := Submodule.mem_sup.mp hyzmem
-  have : z - y = ⟨a + b, hab.symm ▸ (z - y).prop⟩ := by simp_rw [hab]
+  have : z - y = ⟨a + b, hab.symm ▸ (z - y).property⟩ := by simp_rw [hab]
   rw [this] at ⊢ hyz
   have habpos : 0 < a + b := by exact hyz
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hb
@@ -780,13 +780,13 @@ theorem extendFun_strictMono [IsOrderedAddMonoid R] [Archimedean R] {x : M}
   by_cases hc : c = 0
   · rw [hc] at ⊢ hac
     suffices f.val 0 < f.val ⟨a, ha⟩ by simpa using! this
-    exact f.prop.strictMono (by simpa using! hac)
+    exact f.property.strictMono (by simpa using! hac)
   · exact f.eval_lt (hx' hc) ⟨a, ha⟩ hac
 
 theorem baseEmbedding_le_extendFun [IsOrderedAddMonoid R] [Archimedean R] {x : M}
     (hx : x ∉ f.val.domain) : seed.baseEmbedding ≤ f.extendFun hx := by
   rw [extendFun]
-  exact le_trans f.prop.baseEmbedding_le <| LinearPMap.left_le_sup _ _ _
+  exact le_trans f.property.baseEmbedding_le <| LinearPMap.left_le_sup _ _ _
 
 theorem truncLT_eval_mem_range_extendFun [IsOrderedAddMonoid R] [Archimedean R] {x : M}
     (hx : x ∉ f.val.domain) (c : FiniteArchimedeanClass M) :
@@ -797,10 +797,10 @@ theorem truncLT_eval_mem_range_extendFun [IsOrderedAddMonoid R] [Archimedean R] 
   · -- if `x` is not isolated within `c`, the truncation at `c` equals to truncating
     -- a nearby `y` in the domain
     obtain ⟨y, hy⟩ := h
-    obtain ⟨z, hz⟩ := LinearMap.mem_range.mp (f.prop.truncLT_mem_range y c)
-    refine ⟨⟨z.val, by simpa using Submodule.mem_sup_left z.prop⟩, ?_⟩
+    obtain ⟨z, hz⟩ := LinearMap.mem_range.mp (f.property.truncLT_mem_range y c)
+    refine ⟨⟨z.val, by simpa using Submodule.mem_sup_left z.property⟩, ?_⟩
     rw [LinearPMap.toFun_eq_coe] at hz
-    rw [LinearPMap.toFun_eq_coe, LinearPMap.supSpanSingleton_apply_mk_of_mem _ _ _ z.prop]
+    rw [LinearPMap.toFun_eq_coe, LinearPMap.supSpanSingleton_apply_mk_of_mem _ _ _ z.property]
     rw [hz, toLex_inj]
     ext d
     obtain hdc | hdc := lt_or_ge d c
@@ -834,7 +834,7 @@ theorem truncLT_mem_range_extendFun [IsOrderedAddMonoid R] [Archimedean R] {x : 
   rw [LinearPMap.supSpanSingleton_apply_mk _ _ _ _ _ ha]
   rw [ofLex_add, map_add, toLex_add, ofLex_smul, map_smul, toLex_smul]
   refine Submodule.add_mem _ ?_ (Submodule.smul_mem _ _ ?_)
-  · obtain ⟨⟨a', ha'mem⟩, ha'⟩ := LinearMap.mem_range.mp (f.prop.truncLT_mem_range ⟨a, ha⟩ c)
+  · obtain ⟨⟨a', ha'mem⟩, ha'⟩ := LinearMap.mem_range.mp (f.property.truncLT_mem_range ⟨a, ha⟩ c)
     refine LinearMap.mem_range.mpr ⟨⟨a', by simpa using Submodule.mem_sup_left ha'mem⟩, ?_⟩
     rw [← ha']
     exact LinearPMap.supSpanSingleton_apply_mk_of_mem f.val _ hx ha'mem
@@ -881,7 +881,7 @@ theorem sSupFun_strictMono [IsOrderedAddMonoid R] {c : Set (Partial seed)}
   intro x y h
   apply lt_of_sub_pos
   rw [← LinearPMap.map_sub]
-  obtain hyx := (y - x).prop
+  obtain hyx := (y - x).property
   simp_rw [sSupFun, LinearPMap.domain_sSup] at hyx
   obtain ⟨f, hmem, hf⟩ :=
     (LinearPMap.mem_domain_sSup_iff (hnonempty.image _) (hc.mono_comp (by simp))).mp hyx
@@ -889,7 +889,7 @@ theorem sSupFun_strictMono [IsOrderedAddMonoid R] {c : Set (Partial seed)}
     LinearPMap.sSup_apply _ hmem ⟨(y - x).val, hf⟩
   rw [this]
   obtain ⟨f', -, hf'⟩ := (Set.mem_image _ _ _).mp hmem
-  have hmono : StrictMono f := hf'.symm ▸ f'.prop.strictMono
+  have hmono : StrictMono f := hf'.symm ▸ f'.property.strictMono
   rw [show 0 = f 0 by simp]
   apply hmono
   rw [← Subtype.coe_lt_coe]
@@ -903,23 +903,23 @@ theorem le_sSupFun {c : Set (Partial seed)} (hc : DirectedOn (· ≤ ·) c)
 theorem baseEmbedding_le_sSupFun {c : Set (Partial seed)}
     (hnonempty : c.Nonempty) (hc : DirectedOn (· ≤ ·) c) : seed.baseEmbedding ≤ sSupFun hc := by
   obtain ⟨f, hf⟩ := hnonempty
-  exact le_trans f.prop.baseEmbedding_le (le_sSupFun hc hf)
+  exact le_trans f.property.baseEmbedding_le (le_sSupFun hc hf)
 
 theorem truncLT_mem_range_sSupFun {c : Set (Partial seed)}
     (hnonempty : c.Nonempty) (hc : DirectedOn (· ≤ ·) c) (x : (sSupFun hc).domain)
     (c : FiniteArchimedeanClass M) :
     toLex ((HahnSeries.truncLTLinearMap K c) (ofLex (sSupFun hc x))) ∈
     LinearMap.range (sSupFun hc).toFun := by
-  obtain hx := x.prop
+  obtain hx := x.property
   simp_rw [sSupFun, LinearPMap.domain_sSup] at hx
   obtain ⟨f, hmem, hf⟩ :=
     (LinearPMap.mem_domain_sSup_iff (hnonempty.image _) (hc.mono_comp (by simp))).mp hx
   obtain ⟨f', hmem', hf'⟩ := (Set.mem_image _ _ _).mp hmem
-  obtain h := (hf'.symm ▸ f'.prop.truncLT_mem_range) ⟨x, hf⟩ c
+  obtain h := (hf'.symm ▸ f'.property.truncLT_mem_range) ⟨x, hf⟩ c
   simp_rw [LinearMap.mem_range, LinearPMap.toFun_eq_coe] at ⊢ h
   obtain ⟨x', hx'⟩ := h
   have hmem' : x'.val ∈ (sSupFun hc).domain := by
-    apply Set.mem_of_mem_of_subset x'.prop
+    apply Set.mem_of_mem_of_subset x'.property
     exact hf'.symm ▸ (le_sSupFun hc hmem').1
   refine ⟨⟨x'.val, hmem'⟩, ?_⟩
   have hleft : sSupFun hc ⟨x'.val, hmem'⟩ = f x' := LinearPMap.sSup_apply _ hmem _

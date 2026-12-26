@@ -172,7 +172,7 @@ theorem LinearIsometryEquiv.reflections_generate_dim_aux [FiniteDimensional ℝ 
     have hφv : φ v ∈ Wᗮ := by
       intro w hw
       rw [← hW w hw, LinearIsometryEquiv.inner_map_map]
-      exact v.prop w hw
+      exact v.property w hw
     have hv' : (v : F) ∉ W := by
       intro h
       exact hv ((mem_left_iff_eq_zero_of_disjoint W.orthogonal_disjoint).mp h)
@@ -192,7 +192,7 @@ theorem LinearIsometryEquiv.reflections_generate_dim_aux [FiniteDimensional ℝ 
       rw [hW w hw]
       refine reflection_mem_subspace_eq_self ?_
       rw [mem_orthogonal_singleton_iff_inner_left]
-      exact Submodule.sub_mem _ v.prop hφv _ hw
+      exact Submodule.sub_mem _ v.property hφv _ hw
     -- `v` is also fixed by `φ.trans ρ`
     have H₁V : (v : F) ∈ V := by
       apply hV
@@ -296,7 +296,7 @@ theorem OrthogonalFamily.projection_directSum_coeAddHom [DecidableEq ι] {V : ι
     obtain rfl | hij := Decidable.eq_or_ne i j
     · rw [orthogonalProjectionOnto_mem_subspace_eq_self, DFinsupp.single_eq_same]
     · rw [orthogonalProjectionOnto_apply_of_mem_orthogonal, DFinsupp.single_eq_of_ne hij]
-      exact hV.isOrtho hij.symm x.prop
+      exact hV.isOrtho hij.symm x.property
   | add x y hx hy =>
     simp_rw [map_add]
     congrm $hx + $hy

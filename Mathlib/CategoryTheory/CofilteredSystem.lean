@@ -253,9 +253,9 @@ instance toEventualRanges_finite [∀ j, Finite (F.obj j)] : ∀ j, Finite (F.to
 /-- The sections of the functor `F : J ⥤ Type v` are in bijection with the sections of
 `F.toEventualRanges`. -/
 def toEventualRangesSectionsEquiv : F.toEventualRanges.sections ≃ F.sections where
-  toFun s := ⟨_, fun f => Subtype.coe_inj.2 <| s.prop f⟩
+  toFun s := ⟨_, fun f => Subtype.coe_inj.2 <| s.property f⟩
   invFun s :=
-    ⟨fun _ => ⟨_, mem_iInter₂.2 fun _ f => ⟨_, s.prop f⟩⟩, fun f => Subtype.ext <| s.prop f⟩
+    ⟨fun _ => ⟨_, mem_iInter₂.2 fun _ f => ⟨_, s.property f⟩⟩, fun f => Subtype.ext <| s.property f⟩
 
 /-- If `F` satisfies the Mittag-Leffler condition, its restriction to eventual ranges is a
 surjective functor. -/
@@ -297,8 +297,8 @@ theorem eval_section_injective_of_eventually_injective {j}
   refine fun s₀ s₁ h => Subtype.ext <| funext fun k => ?_
   obtain ⟨m, mi, mk, -⟩ := IsCofilteredOrEmpty.cone_objs i k
   dsimp at h
-  rw [← s₀.prop (mi ≫ f), ← s₁.prop (mi ≫ f)] at h
-  rw [← s₀.prop mk, ← s₁.prop mk]
+  rw [← s₀.property (mi ≫ f), ← s₁.property (mi ≫ f)] at h
+  rw [← s₀.property mk, ← s₁.property mk]
   exact congr_arg _ (Finj m (mi ≫ f) h)
 
 section FiniteCofilteredSystem
@@ -315,7 +315,7 @@ theorem eval_section_surjective_of_surjective (i : J) :
   have := F.toPreimages_nonempty_of_surjective s Fsur (singleton_nonempty x)
   obtain ⟨sec, h⟩ := nonempty_sections_of_finite_cofiltered_system (F.toPreimages s)
   refine ⟨⟨fun j => (sec j).val, fun jk => by simpa [Subtype.ext_iff] using! h jk⟩, ?_⟩
-  have := (sec i).prop
+  have := (sec i).property
   simp only [mem_iInter, mem_preimage] at this
   have := this (𝟙 i)
   rwa [map_id, id_apply] at this

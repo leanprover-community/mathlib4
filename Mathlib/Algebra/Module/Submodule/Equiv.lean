@@ -82,7 +82,8 @@ def ofSubmodule' [Module R M] [Module R₂ M₂] (f : M ≃ₛₗ[σ₁₂] M₂
 
 theorem ofSubmodule'_toLinearMap [Module R M] [Module R₂ M₂] (f : M ≃ₛₗ[σ₁₂] M₂)
     (U : Submodule R₂ M₂) :
-    (f.ofSubmodule' U).toLinearMap = (f.toLinearMap.domRestrict _).codRestrict _ Subtype.prop := by
+    (f.ofSubmodule' U).toLinearMap =
+    (f.toLinearMap.domRestrict _).codRestrict _ Subtype.property := by
   ext
   rfl
 
@@ -149,7 +150,7 @@ def ofLeftInverse [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := LinearMap.mem_range.mp x.prop
+        let ⟨x', hx'⟩ := LinearMap.mem_range.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 @[simp]

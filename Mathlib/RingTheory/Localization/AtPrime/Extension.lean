@@ -88,7 +88,7 @@ theorem exists_algebraMap_quot_eq_of_mem_quot [P.IsMaximal]
   use x * s'
   rw [← sub_eq_zero, ← map_sub, Quotient.eq_zero_iff_mem]
   have h₀ : (P.map (algebraMap S Sₚ)).IsPrime := isPrime_map_of_liesOver S p Sₚ P
-  have h₁ : s.val ∉ P := (Set.disjoint_left.mp <| disjoint_primeCompl_of_liesOver P p) s.prop
+  have h₁ : s.val ∉ P := (Set.disjoint_left.mp <| disjoint_primeCompl_of_liesOver P p) s.property
   have h₂ : algebraMap S Sₚ s ∉ Ideal.map (algebraMap S Sₚ) P := by
     rwa [← mem_comap, comap_map_eq_self_of_isMaximal _ h₀.ne_top]
   refine (h₀.mem_or_mem ?_).resolve_left h₂
@@ -124,7 +124,7 @@ theorem equivQuotientMapOfIsMaximal_symm_apply_mk [P.IsMaximal] (x : S)
   have : (Ideal.map (algebraMap S Sₚ) P).IsPrime := isPrime_map_of_liesOver S p Sₚ P
   have h₁ : Ideal.Quotient.mk P ↑s ≠ 0 :=
     Quotient.eq_zero_iff_mem.not.mpr <|
-      (Set.disjoint_left.mp <| disjoint_primeCompl_of_liesOver P p) s.prop
+      (Set.disjoint_left.mp <| disjoint_primeCompl_of_liesOver P p) s.property
   have h₂ : equivQuotientMapOfIsMaximal p Sₚ P (Ideal.Quotient.mk P ↑s) ≠ 0 := by
     rwa [RingEquiv.map_ne_zero_iff]
   rw [RingEquiv.symm_apply_eq, ← mul_left_inj' h₂, map_mul, mul_assoc, ← map_mul,
@@ -213,13 +213,13 @@ noncomputable def primesOverEquivPrimesOver (hp : p ≠ ⊥) :
   map_rel_iff' {Q Q'} := by
     refine ⟨fun h ↦ ?_, fun h ↦ map_mono h⟩
     have : Q'.val.IsMaximal :=
-      (primesOver.isPrime p Q').isMaximal (ne_bot_of_mem_primesOver hp Q'.prop)
+      (primesOver.isPrime p Q').isMaximal (ne_bot_of_mem_primesOver hp Q'.property)
     simpa [under_map_of_isMaximal S p] using le_comap_of_map_le h
   invFun Q := ⟨comap (algebraMap S Sₚ) Q.val, IsPrime.under S Q.val,
     liesOver_comap_of_liesOver p Rₚ Q.val⟩
   left_inv P := by
     have : P.val.IsMaximal := Ring.DimensionLEOne.maximalOfPrime
-      (ne_bot_of_mem_primesOver hp P.prop) (primesOver.isPrime p P)
+      (ne_bot_of_mem_primesOver hp P.property) (primesOver.isPrime p P)
     exact SetCoe.ext <| IsLocalization.AtPrime.under_map_of_isMaximal S p Sₚ P.val
   right_inv Q := SetCoe.ext <| map_under (algebraMapSubmonoid S p.primeCompl) Sₚ Q
 
@@ -236,7 +236,7 @@ theorem primesOverEquivPrimesOver_inertiaDeg_eq [p.IsMaximal] (hp : p ≠ ⊥) (
       P.val.inertiaDeg R := by
   have : NeZero p := ⟨hp⟩
   have : P.val.IsMaximal := Ring.DimensionLEOne.maximalOfPrime
-    (ne_bot_of_mem_primesOver (NeZero.ne _) P.prop) inferInstance
+    (ne_bot_of_mem_primesOver (NeZero.ne _) P.property) inferInstance
   have : (P.val.map (algebraMap S Sₚ)).LiesOver (maximalIdeal Rₚ) :=
     liesOver_map_of_liesOver p _ _ _
   exact inertiaDeg_map_eq_inertiaDeg p _ _ _

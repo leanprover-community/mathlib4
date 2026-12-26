@@ -127,7 +127,7 @@ theorem exists_across [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] [Nonem
     ∃ b : β, ∀ p ∈ f.val, cmp (Prod.fst p) a = cmp (Prod.snd p) b := by
   by_cases h : ∃ b, (a, b) ∈ f.val
   · obtain ⟨b, hb⟩ := h
-    exact ⟨b, fun p hp ↦ f.prop _ hp _ hb⟩
+    exact ⟨b, fun p hp ↦ f.property _ hp _ hb⟩
   have :
     ∀ x ∈ {p ∈ f.val | p.fst < a}.image Prod.snd,
       ∀ y ∈ {p ∈ f.val | a < p.fst}.image Prod.snd, x < y := by
@@ -136,7 +136,7 @@ theorem exists_across [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] [Nonem
     rcases hx with ⟨p, hp1, rfl⟩
     rcases hy with ⟨q, hq1, rfl⟩
     rw [Finset.mem_filter] at hp1 hq1
-    rw [← lt_iff_lt_of_cmp_eq_cmp (f.prop _ hp1.1 _ hq1.1)]
+    rw [← lt_iff_lt_of_cmp_eq_cmp (f.property _ hp1.1 _ hq1.1)]
     exact lt_trans hp1.right hq1.right
   obtain ⟨b, hb⟩ := exists_between_finsets _ _ this
   use b
@@ -183,7 +183,7 @@ def definedAtLeft [DenselyOrdered β] [NoMinOrder β] [NoMaxOrder β] [Nonempty 
     · rw [cmp_eq_cmp_symm]
       exact a_b _ qf
     · exact a_b _ pf
-    · exact f.prop _ pf _ qf
+    · exact f.property _ pf _ qf
 
 variable (α) {β}
 
@@ -236,10 +236,10 @@ theorem embedding_from_countable_to_dense [Countable α] [DenselyOrdered β] [No
   refine
     ⟨RelEmbedding.trans (OrderEmbedding.ofStrictMono (fun a ↦ (F a).val) fun a₁ a₂ ↦ ?_)
         (OrderEmbedding.subtype _)⟩
-  rcases (F a₁).prop with ⟨f, hf, ha₁⟩
-  rcases (F a₂).prop with ⟨g, hg, ha₂⟩
+  rcases (F a₁).property with ⟨f, hf, ha₁⟩
+  rcases (F a₂).property with ⟨g, hg, ha₂⟩
   rcases our_ideal.directed _ hf _ hg with ⟨m, _hm, fm, gm⟩
-  exact (lt_iff_lt_of_cmp_eq_cmp <| m.prop (a₁, _) (fm ha₁) (a₂, _) (gm ha₂)).mp
+  exact (lt_iff_lt_of_cmp_eq_cmp <| m.property (a₁, _) (fm ha₁) (a₂, _) (gm ha₂)).mp
 
 /-- Any two countable dense, nonempty linear orders without endpoints are order isomorphic. This is
 also known as **Cantor's isomorphism theorem**. -/
@@ -254,9 +254,9 @@ theorem iso_of_countable_dense [Countable α] [DenselyOrdered α] [NoMinOrder α
   let F a := funOfIdeal a our_ideal (cofinal_meets_idealOfCofinals _ to_cofinal (Sum.inl a))
   let G b := invOfIdeal b our_ideal (cofinal_meets_idealOfCofinals _ to_cofinal (Sum.inr b))
   exact ⟨OrderIso.ofCmpEqCmp (fun a ↦ (F a).val) (fun b ↦ (G b).val) fun a b ↦ by
-      rcases (F a).prop with ⟨f, hf, ha⟩
-      rcases (G b).prop with ⟨g, hg, hb⟩
+      rcases (F a).property with ⟨f, hf, ha⟩
+      rcases (G b).property with ⟨g, hg, hb⟩
       rcases our_ideal.directed _ hf _ hg with ⟨m, -, fm, gm⟩
-      exact m.prop (a, _) (fm ha) (_, b) (gm hb)⟩
+      exact m.property (a, _) (fm ha) (_, b) (gm hb)⟩
 
 end Order

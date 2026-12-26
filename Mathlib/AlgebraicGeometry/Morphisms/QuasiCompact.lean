@@ -104,7 +104,7 @@ theorem quasiCompact_iff_forall_isAffineOpen :
   intro H U hU hU'
   obtain ⟨S, hS, rfl⟩ := isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp ⟨hU', hU⟩
   simp only [Set.preimage_iUnion]
-  exact Set.Finite.isCompact_biUnion hS (fun i _ => H i i.prop)
+  exact Set.Finite.isCompact_biUnion hS (fun i _ => H i i.property)
 
 theorem isCompact_basicOpen (X : Scheme) {U : X.Opens} (hU : IsCompact (U : Set X))
     (f : Γ(X, U)) : IsCompact (X.basicOpen f : Set X) := by

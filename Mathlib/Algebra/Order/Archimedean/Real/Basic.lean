@@ -354,18 +354,18 @@ theorem iInf_Ioi_eq_iInf_rat_gt {f : ℝ → ℝ} (x : ℝ) (hf : BddBelow (f ''
       obtain ⟨r, hrx⟩ := exists_rat_gt x
       exact ⟨⟨r, hrx⟩⟩
     refine le_ciInf fun r => ?_
-    obtain ⟨y, hxy, hyr⟩ := exists_rat_btwn r.prop
+    obtain ⟨y, hxy, hyr⟩ := exists_rat_btwn r.property
     refine ciInf_set_le hf (hxy.trans ?_)
     exact mod_cast hyr
   · refine le_ciInf fun q => ?_
-    have hq := q.prop
+    have hq := q.property
     rw [mem_Ioi] at hq
     obtain ⟨y, hxy, hyq⟩ := exists_rat_btwn hq
     refine (ciInf_le ?_ ?_).trans ?_
     · refine ⟨hf.some, fun z => ?_⟩
       rintro ⟨u, rfl⟩
       suffices hfu : f u ∈ f '' Ioi x from hf.choose_spec hfu
-      exact ⟨u, u.prop, rfl⟩
+      exact ⟨u, u.property, rfl⟩
     · exact ⟨y, hxy⟩
     · refine hf_mono (le_trans ?_ hyq.le)
       norm_cast

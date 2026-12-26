@@ -54,14 +54,14 @@ theorem mem_localizationLocalizationSubmodule {x : R} :
   · rintro ⟨y, hy, -, ⟨z, hz, rfl⟩, e⟩
     exact ⟨⟨y, hy⟩, ⟨z, hz⟩, e.symm⟩
   · rintro ⟨y, z, e⟩
-    exact ⟨y, y.prop, _, ⟨z, z.prop, rfl⟩, e.symm⟩
+    exact ⟨y, y.property, _, ⟨z, z.property, rfl⟩, e.symm⟩
 
 variable (M N)
 variable [IsLocalization M S]
 
 theorem localization_localization_map_units [IsLocalization N T]
     (y : localizationLocalizationSubmodule M N) : IsUnit (algebraMap R T y) := by
-  obtain ⟨y', z, eq⟩ := mem_localizationLocalizationSubmodule.mp y.prop
+  obtain ⟨y', z, eq⟩ := mem_localizationLocalizationSubmodule.mp y.property
   rw [IsScalarTower.algebraMap_apply R S T, eq, map_mul, IsUnit.mul_iff]
   exact ⟨IsLocalization.map_units T y', (IsLocalization.map_units _ z).map (algebraMap S T)⟩
 
@@ -163,7 +163,7 @@ of `M⁻¹S` acting on `N⁻¹S`. -/
 noncomputable abbrev localizationAlgebraOfSubmonoidLe (M N : Submonoid R) (h : M ≤ N)
     [IsLocalization M S] [IsLocalization N T] : Algebra S T :=
   (@IsLocalization.lift R _ M S _ _ T _ _ (algebraMap R T)
-    (fun y => map_units T ⟨↑y, h y.prop⟩)).toAlgebra
+    (fun y => map_units T ⟨↑y, h y.property⟩)).toAlgebra
 
 /-- If `M ≤ N` are submonoids of `R`, then the natural map `M⁻¹S →+* N⁻¹S` commutes with the
 localization maps -/
@@ -196,7 +196,7 @@ theorem isLocalization_of_submonoid_le (M N : Submonoid R) (h : M ≤ N) [IsLoca
     exact (IsScalarTower.algebraMap_apply _ _ _ _).symm
   surj y := by
     obtain ⟨⟨x, s⟩, e⟩ := IsLocalization.surj N y
-    refine ⟨⟨algebraMap R S x, _, _, s.prop, rfl⟩, ?_⟩
+    refine ⟨⟨algebraMap R S x, _, _, s.property, rfl⟩, ?_⟩
     simpa [← IsScalarTower.algebraMap_apply] using! e
   exists_of_eq {x₁ x₂} := by
     obtain ⟨⟨y₁, s₁⟩, e₁⟩ := IsLocalization.surj M x₁
@@ -206,10 +206,10 @@ theorem isLocalization_of_submonoid_le (M N : Submonoid R) (h : M ≤ N) [IsLoca
     suffices algebraMap R T (y₁ * s₂) = algebraMap R T (y₂ * s₁) →
         ∃ a : N, algebraMap R S (a * (y₁ * s₂)) = algebraMap R S (a * (y₂ * s₁)) by
       have h₁ := @IsUnit.mul_left_inj T _ _ (algebraMap S T x₁) (algebraMap S T x₂)
-        (IsLocalization.map_units T ⟨(s₁ : R), h s₁.prop⟩)
+        (IsLocalization.map_units T ⟨(s₁ : R), h s₁.property⟩)
       have h₂ := @IsUnit.mul_left_inj T _ _ ((algebraMap S T x₁) * (algebraMap R T s₁))
         ((algebraMap S T x₂) * (algebraMap R T s₁))
-        (IsLocalization.map_units T ⟨(s₂ : R), h s₂.prop⟩)
+        (IsLocalization.map_units T ⟨(s₂ : R), h s₂.property⟩)
       simp only [IsScalarTower.algebraMap_apply R S T] at h₁ h₂
       simp only [IsScalarTower.algebraMap_apply R S T, map_mul, ← e₁, ← e₂, ← mul_assoc,
         mul_right_comm _ (algebraMap R S s₂),
@@ -232,10 +232,10 @@ theorem isLocalization_of_is_exists_mul_mem (M N : Submonoid R) [IsLocalization 
     exact (IsUnit.mul_iff.mp this).2
   surj z := by
     obtain ⟨⟨y, s⟩, e⟩ := IsLocalization.surj M z
-    exact ⟨⟨y, _, h s.prop⟩, e⟩
+    exact ⟨⟨y, _, h s.property⟩, e⟩
   exists_of_eq {_ _} := by
     rw [IsLocalization.eq_iff_exists M]
-    exact fun ⟨x, hx⟩ => ⟨⟨_, h x.prop⟩, hx⟩
+    exact fun ⟨x, hx⟩ => ⟨⟨_, h x.property⟩, hx⟩
 
 theorem mk'_eq_algebraMap_mk'_of_submonoid_le {M N : Submonoid R} (h : M ≤ N) [IsLocalization M S]
     [IsLocalization N T] [Algebra S T] [IsScalarTower R S T] (x : R) (y : {a : R // a ∈ M}) :

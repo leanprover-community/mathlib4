@@ -409,7 +409,7 @@ theorem Ideal.mem_iInf_smul_pow_eq_bot_iff [IsNoetherianRing R] [Module.Finite R
     | zero => simp
     | succ i hi =>
       rw [add_comm, pow_add, ← smul_smul, pow_one, ← eq]
-      exact Submodule.smul_mem_smul r.prop hi
+      exact Submodule.smul_mem_smul r.property hi
 
 theorem Ideal.iInf_pow_smul_eq_bot_of_le_jacobson [IsNoetherianRing R]
     [Module.Finite R M] (h : I ≤ Ring.jacobson R) : (⨅ i : ℕ, I ^ i • ⊤ : Submodule R M) = ⊥ := by
@@ -456,7 +456,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_isTorsionFree [IsDomain R]
   have := Ideal.mem_iInf_smul_pow_eq_bot_iff I x
   obtain ⟨r, hr⟩ := this.mp hx
   have := smul_left_injective _ hx' (hr.trans (one_smul _ x).symm)
-  exact I.eq_top_iff_one.not.mp h (this ▸ r.prop)
+  exact I.eq_top_iff_one.not.mp h (this ▸ r.property)
 
 /-- **Krull's intersection theorem** for Noetherian domains. -/
 theorem Ideal.iInf_pow_eq_bot_of_isDomain [IsNoetherianRing R] [IsDomain R] (h : I ≠ ⊤) :

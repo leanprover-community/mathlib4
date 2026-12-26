@@ -345,7 +345,7 @@ This version is stated in terms of `HasProd`. -/
 theorem eulerProduct_completely_multiplicative_hasProd {f : ℕ →*₀ F} (hsum : Summable (‖f ·‖)) :
     HasProd (fun p : Primes ↦ (1 - f p)⁻¹) (∑' n, f n) := by
   have H : (fun p : Primes ↦ (1 - f p)⁻¹) = fun p : Primes ↦ ∑' (e : ℕ), f (p ^ e) :=
-    funext <| fun p ↦ one_sub_inv_eq_geometric_of_summable_norm p.prop hsum
+    funext <| fun p ↦ one_sub_inv_eq_geometric_of_summable_norm p.property hsum
   simpa only [map_pow, H]
     using eulerProduct_hasProd f.map_one (fun {m n} _ ↦ f.map_mul m n) hsum f.map_zero
 
@@ -410,7 +410,7 @@ lemma tprod_eq_tprod_primes_mul_tprod_primes_of_mulSupport_subset_prime_powers
   rw [tprod_eq_tprod_primes_of_mulSupport_subset_prime_powers hfm hf]
   have hfs' (p : Nat.Primes) : Multipliable fun k ↦ f (p ^ (k + 1)) :=
     hfm.comp_injective (strictMono_nat_of_lt_succ
-      (pow_lt_pow_right₀ p.prop.one_lt <| lt_add_one <| · + 1)).injective
+      (pow_lt_pow_right₀ p.property.one_lt <| lt_add_one <| · + 1)).injective
   simp only [(hfs' _).tprod_eq_zero_mul, zero_add, pow_one]
   apply (Multipliable.subtype hfm _).tprod_mul
   refine (hfm.comp_injective ?_).prod (f := fun (pk : Nat.Primes × ℕ) ↦ f (pk.1 ^ (pk.2 + 2)))

@@ -96,7 +96,7 @@ theorem FactorSet.prod_eq_zero_iff [IsCancelMulZero α] [Nontrivial α] (p : Fac
   · simp
   · rw [prod_coe, Multiset.prod_eq_zero_iff, Multiset.mem_map, eq_false WithTop.coe_ne_top,
       iff_false, not_exists]
-    exact fun a => not_and_of_not_right _ a.prop.ne_zero
+    exact fun a => not_and_of_not_right _ a.property.ne_zero
 
 section count
 

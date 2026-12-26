@@ -74,7 +74,7 @@ theorem insertAt_boundary (i : N) {t₀ : I} {t}
     (H : (t₀ = 0 ∨ t₀ = 1) ∨ t ∈ boundary { j // j ≠ i }) : insertAt i ⟨t₀, t⟩ ∈ boundary N := by
   obtain H | ⟨j, H⟩ := H
   · use i; rwa [funSplitAt_symm_apply, dite_eq_left rfl]
-  · use j; rwa [funSplitAt_symm_apply, dite_eq_right j.prop, Subtype.coe_eta]
+  · use j; rwa [funSplitAt_symm_apply, dite_eq_right j.property, Subtype.coe_eta]
 
 end Cube
 

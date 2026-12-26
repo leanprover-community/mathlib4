@@ -107,7 +107,7 @@ instance : IsInvariantSubfield M (FixedPoints.subfield M F) where
   smul_mem g x hx g' := by rw [hx, hx]
 
 instance : SMulCommClass M (FixedPoints.subfield M F) F where
-  smul_comm m f f' := show m • (↑f * f') = f * m • f' by rw [smul_mul', f.prop m]
+  smul_comm m f f' := show m • (↑f * f') = f * m • f' by rw [smul_mul', f.property m]
 
 instance smulCommClass' : SMulCommClass (FixedPoints.subfield M F) M F :=
   SMulCommClass.symm _ _ _

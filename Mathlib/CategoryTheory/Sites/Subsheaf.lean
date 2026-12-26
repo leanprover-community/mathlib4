@@ -129,12 +129,12 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The lift of a presheaf morphism onto the sheafification subpresheaf. -/
 noncomputable def Subfunctor.sheafifyLift (f : G.toFunctor ⟶ F') (h : Presieve.IsSheaf J F') :
     (G.sheafify J).toFunctor ⟶ F' where
-  app _ := ↾fun s ↦ (h (G.sieveOfSection s.val) s.prop).amalgamate
+  app _ := ↾fun s ↦ (h (G.sieveOfSection s.val) s.property).amalgamate
     (_) ((G.family_of_elements_compatible s.val).map f)
   naturality := by
     intro U V i
     ext s
-    apply (h _ ((Subfunctor.sheafify J G).toFunctor.map i s).prop).isSeparatedFor.ext
+    apply (h _ ((Subfunctor.sheafify J G).toFunctor.map i s).property).isSeparatedFor.ext
     intro W j hj
     refine (Presieve.IsSheafFor.valid_glue (h _ ((G.sheafify J).toFunctor.map i s).property)
       ((G.family_of_elements_compatible _).map _) _ hj).trans ?_
@@ -150,7 +150,7 @@ noncomputable def Subfunctor.sheafifyLift (f : G.toFunctor ⟶ F') (h : Presieve
 theorem Subfunctor.to_sheafifyLift (f : G.toFunctor ⟶ F') (h : Presieve.IsSheaf J F') :
     Subfunctor.homOfLe (G.le_sheafify J) ≫ G.sheafifyLift f h = f := by
   ext U s
-  apply (h _ ((Subfunctor.homOfLe (G.le_sheafify J)).app U s).prop).isSeparatedFor.ext
+  apply (h _ ((Subfunctor.homOfLe (G.le_sheafify J)).app U s).property).isSeparatedFor.ext
   intro V i hi
   have := elementwise_of% f.naturality
   exact (Presieve.IsSheafFor.valid_glue (h _ ((homOfLe (_ : _ ≤ sheafify _ _)).app _ _).property)
@@ -161,7 +161,7 @@ theorem Subfunctor.to_sheafify_lift_unique (h : Presieve.IsSheaf J F')
     (e : Subfunctor.homOfLe (G.le_sheafify J) ≫ l₁ = Subfunctor.homOfLe (G.le_sheafify J) ≫ l₂) :
     l₁ = l₂ := by
   ext U s
-  apply (h _ s.prop).isSeparatedFor.ext
+  apply (h _ s.property).isSeparatedFor.ext
   rintro V i hi
   dsimp
   rw [← dsimp% l₁.naturality_apply, ← dsimp% l₂.naturality_apply]

@@ -554,7 +554,7 @@ def piecewise {C₁ C₂ : Set X} (h₁ : IsClosed C₁) (h₂ : IsClosed C₂) 
       · convert! hg
         ext x
         simp only [Bool.cond_false, domRestrict_apply, Subtype.coe_eta, dite_eq_right_iff]
-        exact fun hx ↦ hfg x ⟨hx, x.prop⟩
+        exact fun hx ↦ hfg x ⟨hx, x.property⟩
       · simp only [Bool.cond_true, domRestrict_dite, Subtype.coe_eta]
         exact hf
 

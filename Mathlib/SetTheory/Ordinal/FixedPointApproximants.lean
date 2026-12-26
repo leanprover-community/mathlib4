@@ -186,8 +186,8 @@ theorem exists_lfpApprox_eq_lfpApprox : ∃ a < ord <| succ #α, ∃ b < ord <| 
   have h_ninj := not_injective_limitation_set <| lfpApprox f x
   rw [Set.injOn_iff_injective, Function.not_injective_iff] at h_ninj
   let ⟨a, b, h_fab, h_nab⟩ := h_ninj
-  use a.val; apply And.intro a.prop
-  use b.val; apply And.intro b.prop
+  use a.val; apply And.intro a.property
+  use b.val; apply And.intro b.property
   apply And.intro
   · intro h_eq; rw [Subtype.coe_inj] at h_eq; exact h_nab h_eq
   · exact h_fab
@@ -221,7 +221,7 @@ theorem lfpApprox_ord_eq_lfp : lfpApprox f ⊥ (ord <| succ #α) = f.lfp := by
       simpa only [Subtype.exists, mem_fixedPoints, exists_prop, exists_eq_right'] using
         lfpApprox_ord_mem_fixedPoint f bot_le
     let ⟨x, h_x⟩ := h_fix; rw [h_x]
-    exact lfp_le_fixed f x.prop
+    exact lfp_le_fixed f x.property
 
 /-- Some approximation of the least fixed point starting from `⊥` is the least fixed point. -/
 theorem lfp_mem_range_lfpApprox : f.lfp ∈ Set.range (lfpApprox f ⊥) := by

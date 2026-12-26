@@ -730,7 +730,7 @@ theorem spanSingleton_mul_coeIdeal_eq_coeIdeal {I J : Ideal R₁} {z : K} :
     spanSingleton R₁⁰ z * (I : FractionalIdeal R₁⁰ K) = J ↔
       Ideal.span {((IsLocalization.sec R₁⁰ z).1 : R₁)} * I =
         Ideal.span {((IsLocalization.sec R₁⁰ z).2 : R₁)} * J := by
-  rw [← mk'_mul_coeIdeal_eq_coeIdeal K (IsLocalization.sec R₁⁰ z).2.prop,
+  rw [← mk'_mul_coeIdeal_eq_coeIdeal K (IsLocalization.sec R₁⁰ z).2.property,
     IsLocalization.mk'_sec K z]
 
 variable [IsDomain R₁]
@@ -991,9 +991,9 @@ set_option backward.isDefEq.respectTransparency.types false in
 noncomputable def ringEquivOfRingEquiv :
     FractionalIdeal R⁰ K ≃+* FractionalIdeal S⁰ L :=
   { toFun I := ⟨Submodule.map (semilinearEquivOfRingEquiv _ _ f).toLinearMap I.val,
-      IsFractional.mapEquiv K L f I.prop⟩
+      IsFractional.mapEquiv K L f I.property⟩
     invFun J := ⟨J.val.map (semilinearEquivOfRingEquiv _ _ f.symm).toLinearMap,
-      IsFractional.mapEquiv L K f.symm J.prop⟩
+      IsFractional.mapEquiv L K f.symm J.property⟩
     map_add' I J := by ext x; simp [← mem_coeToSubmodule]
     map_mul' I J := by
       simp only [coeToSubmodule_ext_iff, val_eq_coe, coeToSubmodule_mul, coeToSubmodule_mk]
@@ -1017,7 +1017,7 @@ noncomputable def ringEquivOfRingEquiv :
 lemma ringEquivOfRingEquiv_apply (f : R ≃+* S) (I : FractionalIdeal (nonZeroDivisors R) K) :
     ringEquivOfRingEquiv K L f I =
       ⟨Submodule.map (semilinearEquivOfRingEquiv _ _ f).toLinearMap I.val,
-        IsFractional.mapEquiv K L f I.prop⟩ := rfl
+        IsFractional.mapEquiv K L f I.property⟩ := rfl
 
 lemma ringEquivOfRingEquiv_apply_val (f : R ≃+* S) (I : FractionalIdeal R⁰ K) :
     (ringEquivOfRingEquiv K L f I).val =

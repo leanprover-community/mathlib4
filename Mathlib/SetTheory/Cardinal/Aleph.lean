@@ -138,7 +138,7 @@ theorem preOmega_max (o₁ o₂ : Ordinal) : preOmega (max o₁ o₂) = max (pre
   preOmega.monotone.map_max
 
 theorem isInitial_preOmega (o : Ordinal) : IsInitial (preOmega o) :=
-  Subtype.prop _
+  Subtype.property _
 
 theorem le_preOmega_self (o : Ordinal) : o ≤ preOmega o :=
   preOmega_strictMono.le_apply

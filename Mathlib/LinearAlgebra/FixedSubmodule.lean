@@ -105,7 +105,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- When `u : V ≃ₗ[R] V` maps a submodule `W` into itself,
 this is the induced linear equivalence of `V ⧸ W`, as a group homomorphism. -/
 def reduce (W : Submodule R V) : stabilizer (V ≃ₗ[R] V) W →* (V ⧸ W) ≃ₗ[R] (V ⧸ W) where
-  toFun u := Quotient.equiv W W u.val u.prop
+  toFun u := Quotient.equiv W W u.val u.property
   map_mul' u v := by
     ext x
     obtain ⟨y, rfl⟩ := W.mkQ_surjective x

@@ -152,9 +152,9 @@ def zipWith (f : ∀ i, β₁ i → β₂ i → β i) (hf : ∀ i, f i 0 0 = 0) 
     refine x.support'.bind fun xs => ?_
     refine y.support'.map fun ys => ?_
     refine ⟨xs + ys, fun i => ?_⟩
-    obtain h1 | (h1 : x i = 0) := xs.prop i
+    obtain h1 | (h1 : x i = 0) := xs.property i
     · grind
-    obtain h2 | (h2 : y i = 0) := ys.prop i
+    obtain h2 | (h2 : y i = 0) := ys.property i
     · grind
     grind⟩
 
@@ -282,7 +282,7 @@ section FilterAndSubtypeDomain
 def filter [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (x : Π₀ i, β i) : Π₀ i, β i :=
   ⟨fun i => if p i then x i else 0,
     x.support'.map fun xs =>
-      ⟨xs.val, fun i => (xs.prop i).imp_right fun H : x i = 0 => by simp only [H, ite_self]⟩⟩
+      ⟨xs.val, fun i => (xs.property i).imp_right fun H : x i = 0 => by simp only [H, ite_self]⟩⟩
 
 @[simp, grind =]
 theorem filter_apply [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (i : ι) (f : Π₀ i, β i) :
@@ -342,7 +342,7 @@ def subtypeDomain [∀ i, Zero (β i)] (p : ι → Prop) [DecidablePred p] (x : 
     x.support'.map fun xs =>
       ⟨(Multiset.filter p xs.val).attach.map fun j =>
           ⟨j.val, (Multiset.mem_filter.1 j.property).2⟩, fun i =>
-        (xs.prop i).imp_left fun H =>
+        (xs.property i).imp_left fun H =>
           Multiset.mem_map.2
             ⟨⟨i, Multiset.mem_filter.2 ⟨H, i.property⟩⟩, Multiset.mem_attach _ _, Subtype.eta _ _⟩⟩⟩
 
@@ -391,7 +391,7 @@ variable [∀ i, Zero (β i)]
 
 theorem finite_support (f : Π₀ i, β i) : Set.Finite { i | f i ≠ 0 } :=
   Trunc.induction_on f.support' fun xs ↦
-    xs.val.finite_toSet.subset fun i H ↦ ((xs.prop i).resolve_right H)
+    xs.val.finite_toSet.subset fun i H ↦ ((xs.property i).resolve_right H)
 
 section DecidableEq
 variable [DecidableEq ι]
@@ -557,8 +557,8 @@ end SingleAndZipWith
 
 /-- Redefine `f i` to be `0`. -/
 def erase (i : ι) (x : Π₀ i, β i) : Π₀ i, β i :=
-  ⟨fun j ↦ if j = i then 0 else x.toFun j,
-    x.support'.map fun xs ↦ ⟨xs.val, fun j ↦ (xs.prop j).imp_right (by simp only [·, ite_self])⟩⟩
+  ⟨fun j ↦ if j = i then 0 else x.toFun j, x.support'.map fun xs ↦
+    ⟨xs.val, fun j ↦ (xs.property j).imp_right (by simp only [·, ite_self])⟩⟩
 
 @[simp, grind =]
 theorem erase_apply {i j : ι} {f : Π₀ i, β i} : (f.erase i) j = if j = i then 0 else f j :=
@@ -622,7 +622,7 @@ def update : Π₀ i, β i :=
       ⟨i ::ₘ s.val, fun j => by
         rcases eq_or_ne i j with (rfl | hi)
         · simp
-        · obtain hj | (hj : f j = 0) := s.prop j
+        · obtain hj | (hj : f j = 0) := s.property j
           · exact Or.inl (Multiset.mem_cons_of_mem hj)
           · exact Or.inr ((Function.update_of_ne hi.symm b _).trans hj)⟩⟩
 
@@ -890,7 +890,7 @@ instance decidableZero [∀ (i) (x : β i), Decidable (x = 0)] (f : Π₀ i, β 
         let := Classical.propDecidable
         by_cases hs₂ : i ∈ s.val
         case pos => exact hs₁ _ hs₂
-        case neg => exact (s.prop i).resolve_left hs₂
+        case neg => exact (s.property i).resolve_left hs₂
 
 theorem support_subset_iff {s : Set ι} {f : Π₀ i, β i} : ↑f.support ⊆ s ↔ ∀ i ∉ s, f i = 0 := by
   simpa [Set.subset_def] using forall_congr' fun i => not_imp_comm
@@ -1045,7 +1045,7 @@ noncomputable def comapDomain [∀ i, Zero (β i)] (h : κ → ι) (hh : Functio
   support' :=
     f.support'.map fun s =>
       ⟨(s.val.finite_toSet.preimage hh.injOn).toFinset.val, fun x =>
-        (s.prop (h x)).imp_left fun hx => (Set.Finite.mem_toFinset _).mpr hx⟩
+        (s.property (h x)).imp_left fun hx => (Set.Finite.mem_toFinset _).mpr hx⟩
 
 @[simp]
 theorem comapDomain_apply [∀ i, Zero (β i)] (h : κ → ι) (hh : Function.Injective h) (f : Π₀ i, β i)
@@ -1081,7 +1081,7 @@ def comapDomain' [∀ i, Zero (β i)] (h : κ → ι) {h' : ι → κ} (hh' : Fu
   support' :=
     f.support'.map fun s =>
       ⟨Multiset.map h' s.val, fun x =>
-        (s.prop (h x)).imp_left fun hx => Multiset.mem_map.mpr ⟨_, hx, hh' _⟩⟩
+        (s.property (h x)).imp_left fun hx => Multiset.mem_map.mpr ⟨_, hx, hh' _⟩⟩
 
 @[simp, grind =]
 theorem comapDomain'_apply [∀ i, Zero (β i)] (h : κ → ι) {h' : ι → κ}
@@ -1142,7 +1142,7 @@ def extendWith [∀ i, Zero (α i)] (a : α none) (f : Π₀ i, α (some i)) : �
       ⟨none ::ₘ Multiset.map some s.val, fun i =>
         Option.rec (Or.inl <| Multiset.mem_cons_self _ _)
           (fun i =>
-            (s.prop i).imp_left fun h => Multiset.mem_cons_of_mem <| Multiset.mem_map_of_mem _ h)
+            (s.property i).imp_left fun h ↦ Multiset.mem_cons_of_mem <| Multiset.mem_map_of_mem _ h)
           i⟩
 
 @[simp]

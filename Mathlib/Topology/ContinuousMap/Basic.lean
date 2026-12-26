@@ -398,8 +398,8 @@ variable (A : Set (Set X)) (F : ∀ s ∈ A, C(s, Y))
 of sets in `X` which contain a neighbourhood of each point in `X` and (2) the functions `F s` agree
 pairwise on intersections, can be glued to construct a continuous map in `C(X, Y)`. -/
 noncomputable def liftCover' : C(X, Y) :=
-  let F : ∀ i : A, C(i, Y) := fun i => F i i.prop
-  liftCover ((↑) : A → Set X) F (fun i j => hF i i.prop j j.prop)
+  let F : ∀ i : A, C(i, Y) := fun i => F i i.property
+  liftCover ((↑) : A → Set X) F (fun i j => hF i i.property j j.property)
     fun x => let ⟨s, hs, hsx⟩ := hA x; ⟨⟨s, hs⟩, hsx⟩
 
 variable {A F hF hA}
@@ -503,7 +503,7 @@ theorem lift_comp : (hf.lift g h).comp f = g := by
 /-- `IsQuotientMap.lift` as an equivalence. -/
 @[simps]
 noncomputable def liftEquiv : { g : C(X, Z) // Function.FactorsThrough g f} ≃ C(Y, Z) where
-  toFun g := hf.lift g g.prop
+  toFun g := hf.lift g g.property
   invFun g := ⟨g.comp f, fun _ _ h ↦ by simp only [ContinuousMap.comp_apply]; rw [h]⟩
   left_inv := by intro; simp
   right_inv := by

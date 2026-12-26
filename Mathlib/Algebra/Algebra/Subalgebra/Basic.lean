@@ -625,7 +625,7 @@ def ofLeftInverse {g : B → A} {f : A →ₐ[R] B} (h : Function.LeftInverse g 
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := f.mem_range.mp x.prop
+        let ⟨x', hx'⟩ := f.mem_range.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 @[simp]

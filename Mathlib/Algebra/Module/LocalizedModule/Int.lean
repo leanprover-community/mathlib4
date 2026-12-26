@@ -86,12 +86,12 @@ noncomputable def commonDenom {ι : Type*} (s : Finset ι) (g : ι → M') : S :
 /-- The numerator of a fraction after clearing the denominators
 of a `Finset`-indexed family of fractions. -/
 noncomputable def integerMultiple {ι : Type*} (s : Finset ι) (g : ι → M') (i : s) : M :=
-  ((exist_integer_multiples S f s g).choose_spec i i.prop).choose
+  ((exist_integer_multiples S f s g).choose_spec i i.property).choose
 
 @[simp]
 theorem map_integerMultiple {ι : Type*} (s : Finset ι) (g : ι → M') (i : s) :
     f (integerMultiple S f s g i) = commonDenom S f s g • g i :=
-  ((exist_integer_multiples S f s g).choose_spec _ i.prop).choose_spec
+  ((exist_integer_multiples S f s g).choose_spec _ i.property).choose_spec
 
 /-- A choice of a common multiple of the denominators of a finite set of fractions. -/
 noncomputable def commonDenomOfFinset (s : Finset M') : S :=
@@ -111,7 +111,7 @@ theorem finsetIntegerMultiple_image [DecidableEq M] (s : Finset M') :
   constructor
   · rintro ⟨-, ⟨x, -, rfl⟩, rfl⟩
     rw [map_integerMultiple]
-    exact Set.mem_image_of_mem _ x.prop
+    exact Set.mem_image_of_mem _ x.property
   · rintro ⟨x, hx, rfl⟩
     exact ⟨_, ⟨⟨x, hx⟩, s.mem_attach _, rfl⟩, map_integerMultiple S f s id _⟩
 

@@ -598,7 +598,8 @@ and `Y - ∑ aᵢ·sᵢ` is a cycle. -/
   refine (H1π_eq_iff _ _).2 ?_
   simpa [← hy, mapCycles₁_hom, map_sub, Rep.hom_id (res _ _), ← mapDomain_comp,
     ← mapDomain_mapRange, hY, Function.comp_def, (QuotientGroup.eq_one_iff <| Subtype.val _).2
-    (Subtype.prop _)] using! Submodule.finsuppSum_mem _ _ _ _ fun _ _ ↦ single_one_mem_boundaries₁ _
+    (Subtype.property _)] using! Submodule.finsuppSum_mem _ _ _ _ fun _ _ ↦
+      single_one_mem_boundaries₁ _
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in

@@ -121,12 +121,12 @@ noncomputable def commonDenom {ι : Type*} (s : Finset ι) (f : ι → S) : M :=
 /-- The numerator of a fraction after clearing the denominators
 of a `Finset`-indexed family of fractions. -/
 noncomputable def integerMultiple {ι : Type*} (s : Finset ι) (f : ι → S) (i : s) : R :=
-  ((exist_integer_multiples M s f).choose_spec i i.prop).choose
+  ((exist_integer_multiples M s f).choose_spec i i.property).choose
 
 @[simp]
 theorem map_integerMultiple {ι : Type*} (s : Finset ι) (f : ι → S) (i : s) :
     algebraMap R S (integerMultiple M s f i) = commonDenom M s f • f i :=
-  ((exist_integer_multiples M s f).choose_spec _ i.prop).choose_spec
+  ((exist_integer_multiples M s f).choose_spec _ i.property).choose_spec
 
 theorem integerMultiple_injective {ι : Type*} (s : Finset ι) (f : ι → S)
     (hf : Function.Injective f) : Function.Injective (integerMultiple M s f) := by
@@ -156,7 +156,7 @@ theorem finsetIntegerMultiple_image [DecidableEq R] (s : Finset S) :
   constructor
   · rintro ⟨-, ⟨x, -, rfl⟩, rfl⟩
     rw [map_integerMultiple]
-    exact Set.mem_image_of_mem _ x.prop
+    exact Set.mem_image_of_mem _ x.property
   · rintro ⟨x, hx, rfl⟩
     exact ⟨_, ⟨⟨x, hx⟩, s.mem_attach _, rfl⟩, map_integerMultiple M s id _⟩
 

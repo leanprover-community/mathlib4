@@ -409,9 +409,9 @@ section DivisionRing
 variable {K : Type u} [DivisionRing K]
 
 instance instField : Field (center K) where
-  inv a := ⟨a⁻¹, Set.inv_mem_center a.prop⟩
+  inv a := ⟨a⁻¹, Set.inv_mem_center a.property⟩
   mul_inv_cancel _ ha := Subtype.ext <| mul_inv_cancel₀ <| Subtype.coe_injective.ne ha
-  div a b := ⟨a / b, Set.div_mem_center a.prop b.prop⟩
+  div a b := ⟨a / b, Set.div_mem_center a.property b.property⟩
   div_eq_mul_inv _ _ := Subtype.ext <| div_eq_mul_inv _ _
   inv_zero := Subtype.ext inv_zero
   -- TODO: use a nicer defeq
@@ -962,7 +962,7 @@ def ofLeftInverse {g : S → R} {f : R →+* S} (h : Function.LeftInverse g f) :
     left_inv := h
     right_inv := fun x =>
       Subtype.ext <|
-        let ⟨x', hx'⟩ := RingHom.mem_range.mp x.prop
+        let ⟨x', hx'⟩ := RingHom.mem_range.mp x.property
         show f (g x) = x by rw [← hx', h x'] }
 
 @[simp]

@@ -153,7 +153,7 @@ theorem mulAntidiagonal_congr (hp : p ∈ mulAntidiagonal n) (hq : q ∈ mulAnti
 /-- A point in the antidiagonal is determined by its first co-ordinate (subtype version of
 `Finset.antidiagonal_congr`). This lemma is used by the `ext` tactic. -/]
 theorem mulAntidiagonal_subtype_ext {p q : mulAntidiagonal n} (h : p.val.1 = q.val.1) : p = q :=
-  Subtype.ext ((mulAntidiagonal_congr p.prop q.prop).mpr h)
+  Subtype.ext ((mulAntidiagonal_congr p.property q.property).mpr h)
 
 end CancelMonoid
 

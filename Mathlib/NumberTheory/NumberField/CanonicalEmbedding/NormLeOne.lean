@@ -400,7 +400,7 @@ theorem sum_eq_zero_of_mem_span_completeFamily {x : realSpace K}
   induction hx using Submodule.span_induction with
   | mem _ h =>
       obtain ⟨w, rfl⟩ := h
-      simp_rw [completeFamily, dite_eq_right w.prop, sum_expMap_symm_apply (coe_ne_zero _),
+      simp_rw [completeFamily, dite_eq_right w.property, sum_expMap_symm_apply (coe_ne_zero _),
         Units.norm, Rat.cast_one, Real.log_one]
   | zero => simp
   | add _ _ _ _ hx hy => simp [sum_add_distrib, hx, hy]
@@ -527,7 +527,7 @@ theorem expMapBasis_apply'' (x : realSpace K) :
   rw [expMapBasis_apply', expMapBasis_apply', ite_eq_left rfl, smul_smul, ← Real.exp_add, add_zero]
   conv_rhs =>
     enter [2, w, 2, i]
-    rw [ite_eq_right i.prop]
+    rw [ite_eq_right i.property]
 
 theorem prod_expMapBasis_pow (x : realSpace K) :
     ∏ w, (expMapBasis x w) ^ w.mult = Real.exp (x w₀) ^ Module.finrank ℚ K := by
@@ -561,7 +561,7 @@ theorem logMap_expMapBasis (x : realSpace K) :
     Fintype.sum_eq_add_sum_subtype_ne _ w₀, ite_eq_left rfl, zero_smul, zero_add]
   conv_lhs =>
     enter [2, 1, 2, w, 2, i]
-    rw [ite_eq_right i.prop]
+    rw [ite_eq_right i.property]
   simp_rw [Finset.sum_apply, ← sum_fn, map_sum, Pi.smul_apply, ← Pi.smul_def, map_smul,
     completeBasis_apply_of_ne, expMap_symm_apply, normAtAllPlaces_mixedEmbedding,
     ← logEmbedding_component, logEmbedding_fundSystem, FunLike.coe_sum, FunLike.coe_smul,
@@ -726,7 +726,7 @@ theorem setLIntegral_paramSet_exp {n : ℕ} (hn : 0 < n) :
   rw [volume_pi, paramSet, Measure.restrict_pi_pi, lintegral_eq_lmarginal_univ 0,
     lmarginal_erase' _ (by fun_prop) (Finset.mem_univ w₀), ite_eq_left rfl]
   simp_rw [Function.update_self, lmarginal, lintegral_const, Measure.pi_univ, ite_eq_right
-    (Finset.ne_of_mem_erase (Subtype.prop _)), Measure.restrict_apply_univ, Real.volume_Ico,
+    (Finset.ne_of_mem_erase (Subtype.property _)), Measure.restrict_apply_univ, Real.volume_Ico,
     sub_zero, ofReal_one, prod_const_one, mul_one, mul_comm _ (n : ℝ)]
   rw [← ofReal_integral_eq_lintegral_ofReal (integrableOn_exp_mul_Iic hn _), integral_exp_mul_Iic
     hn, mul_zero, Real.exp_zero, ofReal_div_of_pos hn, ofReal_one, ofReal_natCast, one_div]

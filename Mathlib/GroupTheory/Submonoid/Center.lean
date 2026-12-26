@@ -122,7 +122,7 @@ instance decidableMemCenter (a) [Decidable <| ∀ b : M, b * a = a * b] : Decida
 
 /-- The center of a monoid acts commutatively on that monoid. -/
 instance center.smulCommClass_left : SMulCommClass (center M) M M where
-  smul_comm m x y := Commute.left_comm (m.prop.comm x) y
+  smul_comm m x y := Commute.left_comm (m.property.comm x) y
 
 /-- The center of a monoid acts commutatively on that monoid. -/
 instance center.smulCommClass_right : SMulCommClass M (center M) M :=
@@ -159,7 +159,7 @@ def unitsCenterToCenterUnits [Monoid M] : (Submonoid.center M)ˣ →* Submonoid.
       fun u ↦ Submonoid.mem_center_iff.mpr <|
         fun r ↦ Units.ext <| by
         rw [Units.val_mul, Units.coe_map, Submonoid.coe_subtype, Units.val_mul, Units.coe_map,
-          Submonoid.coe_subtype, u.val.prop.comm r]
+          Submonoid.coe_subtype, u.val.property.comm r]
 
 @[to_additive]
 theorem unitsCenterToCenterUnits_injective [Monoid M] :

@@ -544,7 +544,7 @@ theorem tendsto_nhdsWithin_inter_iff_subtype {s t : Set X} {a : X} (h : a ∈ s)
 
 theorem clusterPt_principal_subtype_iff_frequently {s t : Set X} (hst : s ⊆ t) {J : Set s} {a : s} :
     ClusterPt a (Filter.principal J) ↔ ∃ᶠ x in nhdsWithin a t, ∃ h : x ∈ s, (⟨x, h⟩ : s) ∈ J := by
-  rw [nhdsWithin_eq_map_subtypeVal (hst a.prop), Filter.frequently_map,
+  rw [nhdsWithin_eq_map_subtypeVal (hst a.property), Filter.frequently_map,
     clusterPt_principal_iff_frequently,
     Topology.IsInducing.subtypeVal.nhds_eq_comap, Filter.frequently_comap,
     Topology.IsInducing.subtypeVal.nhds_eq_comap, Filter.frequently_comap, Subtype.coe_mk]

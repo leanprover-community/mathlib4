@@ -51,7 +51,7 @@ def mk {n : ℕ} (x : X _⦋n⦌) (hx : x ∈ X.nonDegenerate n) : X.N where
   nonDegenerate := hx
 
 lemma mk_surjective (x : X.N) :
-    ∃ (n : ℕ) (y : X.nonDegenerate n), x = N.mk _ y.prop :=
+    ∃ (n : ℕ) (y : X.nonDegenerate n), x = N.mk _ y.property :=
   ⟨x.dim, ⟨_, x.nonDegenerate⟩, rfl⟩
 
 /-- Induction principle for the type `X.N` of nondegenerate simplices of
@@ -165,7 +165,7 @@ lemma subcomplex_le_iff {A B : X.Subcomplex} :
       intro hx
       simp only [Subfunctor.ofSection_le_iff, mk_simplex] at hx ⊢
       exact h _ _ hx
-  · simpa using! h (N.mk _ x.prop) (by simpa)
+  · simpa using! h (N.mk _ x.property) (by simpa)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -249,7 +249,7 @@ lemma existsUnique_n (x : X.S) : ∃! (y : X.N), y.subcomplex = x.subcomplex :=
   (Function.Injective.existsUnique_iff_exists (fun _ _ ↦ N.subcomplex_injective)).2 (by
     obtain ⟨n, x, hx, rfl⟩ := x.mk_surjective
     obtain ⟨m, f, _, y, rfl⟩ := X.exists_nonDegenerate x
-    refine ⟨N.mk _ y.prop, le_antisymm ?_ ?_⟩
+    refine ⟨N.mk _ y.property, le_antisymm ?_ ?_⟩
     · simp only [Subcomplex.ofSimplex_le_iff]
       have := isSplitEpi_of_epi f
       have : Function.Injective (X.map f.op) := by

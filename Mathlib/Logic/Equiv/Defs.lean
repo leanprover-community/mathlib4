@@ -766,7 +766,7 @@ lemma ofBijective_symm_apply_apply (f : α → β) (hf : Bijective f) (x : α) :
 /-- Bijective functions are equivalent to equivalences. -/
 @[simps]
 noncomputable def bijectiveEquiv : { f : α → β // Bijective f } ≃ (α ≃ β) where
-  toFun f := .ofBijective f f.prop
+  toFun f := .ofBijective f f.property
   invFun f := ⟨f, f.bijective⟩
   left_inv _ := rfl
   right_inv _ := by ext; rfl

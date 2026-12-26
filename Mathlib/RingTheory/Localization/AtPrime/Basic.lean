@@ -568,7 +568,7 @@ def equivQuotMaximalIdealPow (n : ℕ) : (R ⧸ p ^ n) ≃ₐ[R] Rₚ ⧸ IsLoca
       under_maximalIdeal_pow p]
   · refine Ideal.Quotient.liftₐ _
       (IsLocalization.liftAlgHom (f := Ideal.Quotient.mkₐ R (p ^ n)) fun (u : p.primeCompl) ↦
-        Ideal.Quotient.isUnit_mk_pow_of_notMem _ <| mem_primeCompl_iff.mp u.prop) fun x hx ↦ ?_
+        Ideal.Quotient.isUnit_mk_pow_of_notMem _ <| mem_primeCompl_iff.mp u.property) fun x hx ↦ ?_
     obtain ⟨a, b, rfl⟩ := IsLocalization.exists_mk'_eq p.primeCompl x
     rw [IsLocalization.mk'_mem_iff, ← Ideal.mem_under, under_maximalIdeal_pow p] at hx
     simpa [lift_mk', Quotient.eq_zero_iff_mem] using hx
@@ -611,7 +611,7 @@ theorem equivQuotMaximalIdeal_apply_mk (x : R) :
 theorem equivQuotMaximalIdeal_symm_apply_mk (x : R) (s : p.primeCompl) :
     (equivQuotMaximalIdeal p Rₚ).symm (Ideal.Quotient.mk _ (IsLocalization.mk' Rₚ x s)) =
       (Ideal.Quotient.mk p x) * (Ideal.Quotient.mk p s)⁻¹ := by
-  rw [eq_mul_inv_iff_mul_eq₀ (Ideal.Quotient.eq_zero_iff_mem.not.mpr s.prop)]
+  rw [eq_mul_inv_iff_mul_eq₀ (Ideal.Quotient.eq_zero_iff_mem.not.mpr s.property)]
   simpa only [map_mul, Ideal.quotientEquivAlgOfEq_mk] using!
     congr_arg (Ideal.quotientEquivAlgOfEq R (pow_one p))
       (equivQuotMaximalIdealPow_symm_apply_mk_mul p Rₚ 1 x s)
@@ -633,10 +633,10 @@ lemma under_map_eq_map : (Ideal.map (algebraMap R Sₚ) p).under S = pS := by
     rw [← map_mul,
       IsLocalization.eq_iff_exists (Algebra.algebraMapSubmonoid S p.primeCompl)] at hy
     obtain ⟨c, hc⟩ := hy
-    obtain ⟨α, hα, e⟩ := (c * s).prop
+    obtain ⟨α, hα, e⟩ := (c * s).property
     refine ⟨α, hα, ?_⟩
     rw [Algebra.smul_def, e, Submonoid.coe_mul, mul_assoc, mul_comm _ x, hc]
-    exact Ideal.mul_mem_left _ _ y.prop
+    exact Ideal.mul_mem_left _ _ y.property
   obtain ⟨β, γ, hγ, hβ⟩ : ∃ β γ, γ ∈ p ∧ β * α = 1 + γ := by
     obtain ⟨β, hβ⟩ := Ideal.Quotient.mk_surjective (I := p) (Ideal.Quotient.mk p α)⁻¹
     refine ⟨β, β * α - 1, ?_, ?_⟩
@@ -670,7 +670,7 @@ noncomputable def equivQuotientMapMaximalIdeal : S ⧸ pS ≃+* Sₚ ⧸ pSₚ :
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq
       (Algebra.algebraMapSubmonoid S p.primeCompl) x
-    obtain ⟨α, hα : α ∉ p, e⟩ := s.prop
+    obtain ⟨α, hα : α ∉ p, e⟩ := s.property
     obtain ⟨β, γ, hγ, hβ⟩ : ∃ β γ, γ ∈ p ∧ α * β = 1 + γ := by
       obtain ⟨β, hβ⟩ := Ideal.Quotient.mk_surjective (I := p) (Ideal.Quotient.mk p α)⁻¹
       refine ⟨β, α * β - 1, ?_, ?_⟩

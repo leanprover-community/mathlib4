@@ -57,14 +57,14 @@ lemma le_flip_dualSubmodule {N₁ N₂ : Submodule R M} :
 This is bundled as a bilinear map in `BilinForm.dualSubmoduleToDual`. -/
 noncomputable
 def dualSubmodulePairing {N : Submodule R M} (x : B.dualSubmodule N) (y : N) : R :=
-  (Submodule.mem_one.mp <| x.prop y y.prop).choose
+  (Submodule.mem_one.mp <| x.property y y.property).choose
 
 @[deprecated (since := "2026-09-17")] alias dualSubmoduleParing := dualSubmodulePairing
 
 @[simp]
 lemma dualSubmodulePairing_spec {N : Submodule R M} (x : B.dualSubmodule N) (y : N) :
     algebraMap R S (B.dualSubmodulePairing x y) = B x y :=
-  (Submodule.mem_one.mp <| x.prop y y.prop).choose_spec
+  (Submodule.mem_one.mp <| x.property y y.property).choose_spec
 
 @[deprecated (since := "2026-09-17")] alias dualSubmoduleParing_spec := dualSubmodulePairing_spec
 
