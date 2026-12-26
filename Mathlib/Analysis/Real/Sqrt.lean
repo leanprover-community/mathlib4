@@ -243,6 +243,17 @@ theorem le_sqrt (hx : 0 ≤ x) (hy : 0 ≤ y) : x ≤ √y ↔ x ^ 2 ≤ y :=
 
 theorem le_sqrt' (hx : 0 < x) : x ≤ √y ↔ x ^ 2 ≤ y :=
   le_iff_le_iff_lt_iff_lt.2 <| sqrt_lt' hx
+/-- **Subadditivity of the real square root**: `√(x + y) ≤ √x + √y`. -/
+theorem sqrt_add_le (x y : ℝ) : √(x + y) ≤ √x + √y := by
+  rcases le_total x 0 with hx | hx
+  · rw [sqrt_eq_zero_of_nonpos hx, zero_add]
+    exact sqrt_le_sqrt (by linarith)
+  · rcases le_total y 0 with hy | hy
+    · rw [sqrt_eq_zero_of_nonpos hy, add_zero]
+      exact sqrt_le_sqrt (by linarith)
+    · have h := rpow_add_le_add_rpow (p := (1 : ℝ) / 2) hx hy (by norm_num) (by norm_num)
+      simpa [sqrt_eq_rpow] using h
+
 
 theorem abs_le_sqrt (h : x ^ 2 ≤ y) : |x| ≤ √y := by
   rw [← sqrt_sq_eq_abs]; exact sqrt_le_sqrt h
