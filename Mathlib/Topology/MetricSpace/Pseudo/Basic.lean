@@ -211,7 +211,6 @@ protected lemma IsInducing.isSeparable_preimage {X : Type*} [TopologicalSpace X]
   let : UniformSpace X := TopologicalSpace.pseudoMetrizableSpaceUniformity X
   have := pseudoMetrizableSpaceUniformity_countably_generated
   have : SeparableSpace s := hs.separableSpace
-  have : SecondCountableTopology s := UniformSpace.secondCountable_of_separable _
   have : IsInducing ((mapsTo_preimage f s).restrict _ _ _) :=
     (hf.comp IsInducing.subtypeVal).codRestrict _
   have := this.secondCountableTopology

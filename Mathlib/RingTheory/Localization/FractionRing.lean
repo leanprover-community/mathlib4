@@ -332,7 +332,7 @@ variable (A K) in
 the image of `algebraMap A K` is equal to the whole field `K`. -/
 theorem closure_range_algebraMap : Subfield.closure (Set.range (algebraMap A K)) = ⊤ :=
   top_unique fun z _ ↦ by
-    obtain ⟨_, _, -, rfl⟩ := div_surjective A z
+    obtain ⟨-, -, -, rfl⟩ := div_surjective A z
     apply div_mem <;> exact Subfield.subset_closure ⟨_, rfl⟩
 
 variable {L : Type*} [Field L] {g : A →+* L} {f : K →+* L}
@@ -424,7 +424,7 @@ and an injective ring hom `g : A →+* L` where `L` is a field,
 field hom induced from `K` to `L` maps `f x / f y` to `g x / g y` for all
 `x : A, y ∈ NonZeroDivisors A`. -/
 theorem lift_mk' (hg : Injective g) (x) (y : nonZeroDivisors A) :
-    lift hg (mk' K x y) = g x / g y := by simp only [mk'_eq_div, map_div₀, lift_algebraMap]
+    lift hg (mk' K x y) = g x / g y := by simp
 
 /-- Given commutative rings `A, B` where `B` is an integral domain, with fraction rings `K`, `L`
 and an injective ring hom `j : A →+* B`, we get a ring hom
@@ -709,7 +709,7 @@ theorem fixingSubgroup_range_algebraMap :
       fixingSubgroup G (Set.range (algebraMap K L)) := by
   simp_rw [Subgroup.ext_iff, mem_fixingSubgroup_iff, Set.forall_mem_range]
   refine fun g ↦ ⟨fun h x ↦ ?_, fun h x ↦ FaithfulSMul.algebraMap_injective B L ?_⟩
-  · obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective A x
+  · obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective A x
     simp_rw [map_div₀, ← IsScalarTower.algebraMap_apply,
       IsScalarTower.algebraMap_apply A B L, smul_div₀', ← algebraMap.smul', h]
   · simp_rw [algebraMap.smul', ← IsScalarTower.algebraMap_apply,

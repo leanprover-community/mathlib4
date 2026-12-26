@@ -78,7 +78,7 @@ theorem natCard_extension : Nat.card (Extension k p n) = Nat.card k ^ n := by
 
 theorem finrank_extension : Module.finrank k (Extension k p n) = n := by
   refine Nat.pow_right_injective (Finite.one_lt_card : 2 ≤ Nat.card k) ?_
-  simp only [← Module.natCard_eq_pow_finrank, natCard_extension]
+  simp [← Module.natCard_eq_pow_finrank, natCard_extension]
 
 instance : IsSplittingField k (Extension k p n) (X ^ Nat.card k ^ n - X) := by
   have := Fintype.ofFinite (Extension k p n)
@@ -142,7 +142,7 @@ theorem exists_forall_apply_eq_pow (l : Type*) [Field l] [Algebra k l] [Finite l
     ∃ i, ∀ x, g x = x ^ Nat.card k ^ i := by
   let n := Module.finrank k l
   have : NeZero n := NeZero.of_pos Module.finrank_pos
-  obtain ⟨i, _, hi⟩ := Extension.exists_frob_pow_eq k p n <|
+  obtain ⟨i, -, hi⟩ := Extension.exists_frob_pow_eq k p n <|
     (algEquivExtension k p n l rfl).symm.trans (g.trans (algEquivExtension k p n l rfl))
   refine ⟨i, fun x ↦ ?_⟩
   simpa using (AlgEquiv.congr_arg (f := (algEquivExtension k p n l rfl).symm) <|

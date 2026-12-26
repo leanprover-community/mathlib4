@@ -250,8 +250,8 @@ theorem lift_injective_iff :
       rw [← f.lift_eq hg, ← f.lift_eq hg] at h
       exact H h
   · intro H z w h
-    obtain ⟨_, _⟩ := f.surj z
-    obtain ⟨_, _⟩ := f.surj w
+    obtain ⟨-, -⟩ := f.surj z
+    obtain ⟨-, -⟩ := f.surj w
     rw [← f.mk'_sec z, ← f.mk'_sec w]
     exact (mul_inv f.map_units).2 ((H _ _).2 <| (mul_inv hg).1 h)
 
@@ -356,7 +356,7 @@ theorem map_map {A : Type*} [CommMonoid A] {U : Submonoid A} {R} [CommMonoid R]
     k.map hl j (f.map hy k x) = f.map (fun x ↦ show l.comp g x ∈ U from hl ⟨g x, hy x⟩) j x := by
   -- Porting note: need to specify `k` explicitly
   rw [← f.map_comp_map (k := k) hy j hl]
-  simp only [MonoidHom.coe_comp, comp_apply]
+  simp
 
 @[to_additive] theorem map_injective_of_surjOn_or_injective
     (or : (S : Set M).SurjOn g T ∨ Injective k) (hg : Injective g) :
