@@ -367,6 +367,9 @@ lemma relIndex_strictPeriods_eq_regularityFactorInfty :
   𝒢.relIndex_strictPeriods.resolve_left fun hi ↦
     h (𝒢.strictPeriods_le_periods.antisymm (AddSubgroup.relIndex_eq_one.mp hi))
 
+lemma regularityFactorInfty_pos : 0 < 𝒢.regularityFactorInfty := by
+  rcases 𝒢.relIndex_strictPeriods with h | h <;> simp [regularityFactorInfty, h]
+
 lemma commensurable_strictPeriods_periods :
     𝒢.strictPeriods.Commensurable 𝒢.periods := by
   simp_rw [AddSubgroup.Commensurable, AddSubgroup.isFiniteRelIndex_iff_relIndex_ne_zero]
@@ -578,27 +581,37 @@ lemma mem_strictPeriods_conj_of_upperTriangular {G : Subgroup (GL (Fin 2) ℝ)} 
   simp only [ConjAct.smul_def, ConjAct.ofConjAct_inv, ConjAct.ofConjAct_toConjAct, inv_inv]
   rw [upperRightHom_conj_of_upperTriangular hg]
 
+/-- An upper triangular change of coordinate preserves discreteness of the strict periods. -/
+lemma discreteTopology_strictPeriods_conj_iff_of_upperTriangular {g : GL (Fin 2) ℝ}
+    (hg : g 1 0 = 0) (G : Subgroup (GL (Fin 2) ℝ)) :
+    DiscreteTopology (ConjAct.toConjAct g⁻¹ • G).strictPeriods ↔ DiscreteTopology G.strictPeriods :=
+  Homeomorph.mulLeft₀ _ (by grind [g.a_ne_zero_of_c_eq_zero hg, g.d_ne_zero_of_c_eq_zero hg])
+    |>.subtype (fun _ ↦ mem_strictPeriods_conj_of_upperTriangular hg) |>.discreteTopology_iff
+
 /-- Strict cusp widths scale inversely under an upper triangular change of coordinate. -/
 lemma strictWidthInfty_conj_of_upperTriangular (G : Subgroup (GL (Fin 2) ℝ))
-    [DiscreteTopology G.strictPeriods] {g : GL (Fin 2) ℝ} (hg : g 1 0 = 0) :
+    {g : GL (Fin 2) ℝ} (hg : g 1 0 = 0) :
     (ConjAct.toConjAct g⁻¹ • G).strictWidthInfty = G.strictWidthInfty / |g 0 0 / g 1 1| := by
-  refine strictWidthInfty_eq_of_strictPeriods_eq_zmultiples ?_
-    (div_nonneg G.strictWidthInfty_nonneg (abs_nonneg _))
-  ext
-  rw [← abs_of_nonneg G.strictWidthInfty_nonneg, ← abs_div, zmultiples_abs,
-        mem_strictPeriods_conj_of_upperTriangular hg, strictPeriods_eq_zmultiples_strictWidthInfty]
-  grind [AddSubgroup.mem_zmultiples_iff, g.a_ne_zero_of_c_eq_zero hg, g.d_ne_zero_of_c_eq_zero hg]
+  by_cases hG : DiscreteTopology G.strictPeriods
+  · refine strictWidthInfty_eq_of_strictPeriods_eq_zmultiples ?_
+      (by positivity [G.strictWidthInfty_nonneg])
+    ext
+    rw [← abs_of_nonneg G.strictWidthInfty_nonneg, ← abs_div, zmultiples_abs,
+      mem_strictPeriods_conj_of_upperTriangular hg, strictPeriods_eq_zmultiples_strictWidthInfty]
+    grind [AddSubgroup.mem_zmultiples_iff, g.a_ne_zero_of_c_eq_zero hg, g.d_ne_zero_of_c_eq_zero hg]
+  · have hconj : ¬DiscreteTopology (ConjAct.toConjAct g⁻¹ • G).strictPeriods :=
+      (discreteTopology_strictPeriods_conj_iff_of_upperTriangular hg G).not.mpr hG
+    simp only [strictWidthInfty, dite_eq_right hG, dite_eq_right hconj, zero_div]
 
 /-- Cusp widths scale inversely under an upper triangular change of coordinate. -/
 lemma widthInfty_conj_of_upperTriangular (G : Subgroup (GL (Fin 2) ℝ))
-    [DiscreteTopology G.periods] {g : GL (Fin 2) ℝ} (hg : g 1 0 = 0) :
+    {g : GL (Fin 2) ℝ} (hg : g 1 0 = 0) :
     (ConjAct.toConjAct g⁻¹ • G).widthInfty = G.widthInfty / |g 0 0 / g 1 1| := by
-  have : DiscreteTopology G.adjoinNegOne.strictPeriods := ‹_›
   simpa [widthInfty, adjoinNegOne_conj] using strictWidthInfty_conj_of_upperTriangular _ hg
 
-/-- In a discrete determinant-one group with a cusp at infinity, every element fixing
+/-- In a determinant-one group with positive cusp width at infinity, every element fixing
 infinity is a signed translation. -/
-lemma eq_upperRightHom_or_neg_of_upperTriangular {G : Subgroup (GL (Fin 2) ℝ)} [DiscreteTopology G]
+lemma eq_upperRightHom_or_neg_of_upperTriangular {G : Subgroup (GL (Fin 2) ℝ)}
     [G.HasDetOne] (hw : 0 < G.widthInfty) {g : GL (Fin 2) ℝ} (hgG : g ∈ G) (hg : g 1 0 = 0) :
     g = upperRightHom (g 0 1) ∨ g = -upperRightHom (-g 0 1) := by
   have hdet : g 0 0 * g 1 1 = 1 := by
