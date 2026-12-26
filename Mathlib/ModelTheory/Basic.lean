@@ -626,9 +626,9 @@ instance : Inhabited (M ≃[L] M) :=
 @[simp]
 theorem refl_apply (x : M) : refl L M x = x := by simp [refl]; rfl
 
-/-- Composition of first-order equivalences. -/
+/-- First-order equivalences are transitive. -/
 @[trans]
-def comp (hnp : N ≃[L] P) (hmn : M ≃[L] N) : M ≃[L] P :=
+def trans (hmn : M ≃[L] N) (hnp : N ≃[L] P) : M ≃[L] P :=
   { hmn.toEquiv.trans hnp.toEquiv with
     toFun := hnp ∘ hmn
     -- Porting note: should be done by autoparam?
@@ -636,15 +636,35 @@ def comp (hnp : N ≃[L] P) (hmn : M ≃[L] N) : M ≃[L] P :=
     -- Porting note: should be done by autoparam?
     map_rel' := by intros; rw [Function.comp_assoc, map_rel, map_rel] }
 
+/-- Composition of first-order equivalences. -/
+@[trans, deprecated trans +typeChanged (since := "2026-12-20")]
+def comp (hnp : N ≃[L] P) (hmn : M ≃[L] N) : M ≃[L] P := hmn.trans hnp
+
 @[simp]
+theorem trans_apply (f : M ≃[L] N) (g : N ≃[L] P) (x : M) : f.trans g x = g (f x) :=
+  rfl
+
+@[simp, deprecated trans_apply +typeChanged (since := "2026-12-20")]
 theorem comp_apply (g : N ≃[L] P) (f : M ≃[L] N) (x : M) : g.comp f x = g (f x) :=
   rfl
 
 @[simp]
-theorem comp_refl (g : M ≃[L] N) : g.comp (refl L M) = g :=
+theorem coe_trans (f : M ≃[L] N) (g : N ≃[L] P) : ⇑(f.trans g) = g ∘ f :=
   rfl
 
 @[simp]
+theorem trans_refl (g : M ≃[L] N) : g.trans (refl L N) = g :=
+  rfl
+
+@[simp]
+theorem refl_trans (g : M ≃[L] N) : (refl L M).trans g = g :=
+  rfl
+
+@[simp, deprecated refl_trans +typeChanged (since := "2026-12-20")]
+theorem comp_refl (g : M ≃[L] N) : g.comp (refl L M) = g :=
+  rfl
+
+@[simp, deprecated trans_refl +typeChanged (since := "2026-12-20")]
 theorem refl_comp (g : M ≃[L] N) : (refl L N).comp g = g :=
   rfl
 
@@ -657,64 +677,94 @@ theorem refl_toHom : (refl L M).toHom = Hom.id L M :=
   rfl
 
 /-- Composition of first-order homomorphisms is associative. -/
+theorem trans_assoc (f : M ≃[L] N) (g : N ≃[L] P) (h : P ≃[L] Q) :
+    (f.trans g).trans h = f.trans (g.trans h) :=
+  rfl
+
+/-- Composition of first-order homomorphisms is associative. -/
+@[deprecated trans_assoc +typeChanged (since := "2026-12-20")]
 theorem comp_assoc (f : M ≃[L] N) (g : N ≃[L] P) (h : P ≃[L] Q) :
     (h.comp g).comp f = h.comp (g.comp f) :=
   rfl
 
+@[deprecated "no replacement" (since := "2026-12-20")]
 theorem injective_comp (h : N ≃[L] P) :
     Function.Injective (h.comp : (M ≃[L] N) → (M ≃[L] P)) := by
   intro f g hfg
   ext x; exact h.injective congr($hfg x)
 
 @[simp]
+theorem trans_toHom (hmn : M ≃[L] N) (hnp : N ≃[L] P) :
+    (hmn.trans hnp).toHom = hnp.toHom.comp hmn.toHom :=
+  rfl
+
+@[simp, deprecated trans_toHom +typeChanged (since := "2026-12-20")]
 theorem comp_toHom (hnp : N ≃[L] P) (hmn : M ≃[L] N) :
     (hnp.comp hmn).toHom = hnp.toHom.comp hmn.toHom :=
   rfl
 
 @[simp]
+theorem trans_toEmbedding (hmn : M ≃[L] N) (hnp : N ≃[L] P) :
+    (hmn.trans hnp).toEmbedding = hnp.toEmbedding.comp hmn.toEmbedding :=
+  rfl
+
+@[simp, deprecated trans_toEmbedding +typeChanged (since := "2026-12-20")]
 theorem comp_toEmbedding (hnp : N ≃[L] P) (hmn : M ≃[L] N) :
     (hnp.comp hmn).toEmbedding = hnp.toEmbedding.comp hmn.toEmbedding :=
   rfl
 
 @[simp]
+theorem self_trans_symm (f : M ≃[L] N) : f.trans f.symm = refl L M := by
+  ext; rw [trans_apply, symm_apply_apply, refl_apply]
+
+@[simp]
+theorem symm_trans_self (f : M ≃[L] N) : f.symm.trans f = refl L N := by
+  ext; rw [trans_apply, apply_symm_apply, refl_apply]
+
+@[simp, deprecated symm_trans_self +typeChanged (since := "2026-12-20")]
 theorem self_comp_symm (f : M ≃[L] N) : f.comp f.symm = refl L N := by
   ext; rw [comp_apply, apply_symm_apply, refl_apply]
 
-@[simp]
+@[simp, deprecated self_trans_symm +typeChanged (since := "2026-12-20")]
 theorem symm_comp_self (f : M ≃[L] N) : f.symm.comp f = refl L M := by
   ext; rw [comp_apply, symm_apply_apply, refl_apply]
 
 @[simp]
 theorem symm_comp_self_toEmbedding (f : M ≃[L] N) :
     f.symm.toEmbedding.comp f.toEmbedding = Embedding.refl L M := by
-  rw [← comp_toEmbedding, symm_comp_self, refl_toEmbedding]
+  rw [← trans_toEmbedding, self_trans_symm, refl_toEmbedding]
 
 @[simp]
 theorem self_comp_symm_toEmbedding (f : M ≃[L] N) :
     f.toEmbedding.comp f.symm.toEmbedding = Embedding.refl L N := by
-  rw [← comp_toEmbedding, self_comp_symm, refl_toEmbedding]
+  rw [← trans_toEmbedding, symm_trans_self, refl_toEmbedding]
 
 @[simp]
 theorem symm_comp_self_toHom (f : M ≃[L] N) :
     f.symm.toHom.comp f.toHom = Hom.id L M := by
-  rw [← comp_toHom, symm_comp_self, refl_toHom]
+  rw [← trans_toHom, self_trans_symm, refl_toHom]
 
 @[simp]
 theorem self_comp_symm_toHom (f : M ≃[L] N) :
     f.toHom.comp f.symm.toHom = Hom.id L N := by
-  rw [← comp_toHom, self_comp_symm, refl_toHom]
+  rw [← trans_toHom, symm_trans_self, refl_toHom]
 
 @[simp]
+theorem symm_trans (f : M ≃[L] N) (g : N ≃[L] P) : (f.trans g).symm = g.symm.trans f.symm :=
+  rfl
+
+@[simp, deprecated symm_trans +typeChanged (since := "2026-12-20")]
 theorem comp_symm (f : M ≃[L] N) (g : N ≃[L] P) : (g.comp f).symm = f.symm.comp g.symm :=
   rfl
 
+@[deprecated "no replacement" (since := "2026-12-20")]
 theorem comp_right_injective (h : M ≃[L] N) :
     Function.Injective (fun f ↦ f.comp h : (N ≃[L] P) → (M ≃[L] P)) := by
   intro f g hfg
   convert (congr_arg (fun r : (M ≃[L] P) ↦ r.comp h.symm) hfg) <;>
     rw [comp_assoc, self_comp_symm, comp_refl]
 
-@[simp]
+@[simp, deprecated "no replacement" (since := "2026-12-20")]
 theorem comp_right_inj (h : M ≃[L] N) (f g : N ≃[L] P) : f.comp h = g.comp h ↔ f = g :=
   ⟨fun eq ↦ h.comp_right_injective eq, congr_arg (fun (r : N ≃[L] P) ↦ r.comp h)⟩
 
