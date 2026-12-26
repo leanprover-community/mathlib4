@@ -777,12 +777,7 @@ theorem _root_.Set.infinite_iff_exists_gt [Nonempty α] : s.Infinite ↔ ∀ a, 
 theorem _root_.Set.infinite_iff_exists_gt_mem (hs : s.Nonempty) :
     s.Infinite ↔ ∀ a ∈ s, ∃ b ∈ s, a < b := by
   have : Nonempty α := hs.nonempty
-  refine ⟨fun h a _ ↦ Set.infinite_iff_exists_gt.1 h a, fun h ↦ ?_⟩
-  by_contra s_fin
-  obtain ⟨a, ha⟩ := (Set.not_infinite.1 s_fin).exists_maximalFor id s hs
-  rw [maximalFor_id] at ha
-  obtain ⟨b, b_s, a_b⟩ := h a ha.prop
-  exact (not_maximal_iff_exists_gt ha.prop).2 ⟨b, a_b, b_s⟩ ha
+  exact ⟨fun h a _ ↦ s.infinite_iff_exists_gt.1 h a, fun h ↦ .of_forall_mem_exists_gt hs h⟩
 
 end LocallyFiniteOrderBot
 

@@ -81,9 +81,22 @@ theorem mono (ha : μa' ≪ μa) (hb : μb ≪ μb') (h : QuasiMeasurePreserving
     QuasiMeasurePreserving f μa' μb' :=
   (h.mono_left ha).mono_right hb
 
-theorem of_eq_ae {f : α → α} (hf : QuasiMeasurePreserving f μ μ) (h : ae μ = ae ν) :
+theorem of_eq_ae {μ' ν' : Measure α} {f : α → α} (hf : QuasiMeasurePreserving f μ ν)
+    (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ' ν' :=
+  hf.mono hμ.ge.absolutelyContinuous_of_ae hν.le.absolutelyContinuous_of_ae
+
+theorem congr_ae {μ' ν' : Measure α} {f : α → α} (hμ : ae μ = ae μ') (hν : ae ν = ae ν') :
+    QuasiMeasurePreserving f μ ν ↔ QuasiMeasurePreserving f μ' ν' :=
+  ⟨fun h ↦ h.of_eq_ae hμ hν, fun h ↦ h.of_eq_ae hμ.symm hν.symm⟩
+
+theorem congr_ae' {f : α → α} (h : ae μ = ae ν) :
+    QuasiMeasurePreserving f μ μ ↔ QuasiMeasurePreserving f ν ν :=
+  QuasiMeasurePreserving.congr_ae h h
+
+theorem of_eq_ae' {f : α → α} (hf : QuasiMeasurePreserving f μ μ) (h : ae μ = ae ν) :
     QuasiMeasurePreserving f ν ν :=
-  hf.mono h.ge.absolutelyContinuous_of_ae h.le.absolutelyContinuous_of_ae
+  (QuasiMeasurePreserving.congr_ae' h).1 hf
 
 @[fun_prop]
 protected theorem comp {g : β → γ} {f : α → β} (hg : QuasiMeasurePreserving g μb μc)

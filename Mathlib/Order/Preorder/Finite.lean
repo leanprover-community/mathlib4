@@ -90,14 +90,20 @@ variable [Preorder α] {s : Set α} {a : α}
 lemma Finite.exists_le_maximal (hs : s.Finite) (ha : a ∈ s) : ∃ b, a ≤ b ∧ Maximal (· ∈ s) b := by
   lift s to Finset α using hs; exact s.exists_le_maximal ha
 
+@[to_dual Infinite.of_forall_mem_exists_lt]
+lemma Infinite.of_forall_mem_exists_gt (hs : s.Nonempty) (h : ∀ a ∈ s, ∃ b ∈ s, a < b) :
+    s.Infinite := by
+  apply infinite_coe_iff.1
+  refine @NoMaxOrder.infinite s _ hs.coe_sort (.mk fun a ↦ ?_)
+  obtain ⟨b, hbs, hab⟩ := h a.val a.mem
+  exact ⟨⟨b, hbs⟩, hab⟩
+
 variable [Nonempty α]
 
 lemma infinite_of_forall_exists_gt (h : ∀ a, ∃ b ∈ s, a < b) : s.Infinite := by
-  inhabit α
-  let f (n : ℕ) : α := Nat.recOn n (h default).choose fun _ a ↦ (h a).choose
-  have hf : ∀ n, f n ∈ s := by rintro (_ | _) <;> exact (h _).choose_spec.1
-  exact infinite_of_injective_forall_mem
-    (strictMono_nat_of_lt_succ fun n => (h _).choose_spec.2).injective hf
+  refine .of_forall_mem_exists_gt ?_ (fun a _ ↦ h a)
+  obtain ⟨b, hb, _⟩ := h Classical.ofNonempty
+  exact ⟨b, hb⟩
 
 @[to_dual existing infinite_of_forall_exists_gt]
 lemma infinite_of_forall_exists_lt (h : ∀ a, ∃ b ∈ s, b < a) : s.Infinite :=

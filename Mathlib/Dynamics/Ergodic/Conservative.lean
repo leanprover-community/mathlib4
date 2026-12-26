@@ -63,31 +63,35 @@ def IsRecurrent (f : α → α) (μ : Measure α) (s : Set α) :=
     s ≤ᵐ[μ] ⋃ n ≠ 0, f^[n] ⁻¹' s
 
 theorem isRecurrent_def :
-    s.IsRecurrent f μ ↔ ∀ᵐ (x : α) ∂μ, x ∈ s → ∃ n ≠ 0, f^[n] x ∈ s := by
+    s.IsRecurrent f μ ↔ ∀ᵐ x ∂μ, x ∈ s → ∃ n ≠ 0, f^[n] x ∈ s := by
   simp [IsRecurrent, EventuallySubset]
 
 theorem isRecurrent_iff_ae_iUnion :
     s.IsRecurrent f μ ↔ sᶜ ∪ ⋃ n ≠ 0, f^[n] ⁻¹' s =ᵐ[μ] univ := by
-  congrm μ { x | ?_ } = 0
-  simp
+  rw [union_eventuallyEqSet_univ_iff, compl_compl, IsRecurrent]
 
 theorem isRecurrent_iff_restrict (f : α → α) (hs : NullMeasurableSet s μ) :
-    s.IsRecurrent f μ ↔ ∀ᵐ (x : α) ∂μ.restrict s, ∃ n ≠ 0, f^[n] x ∈ s := by
+    s.IsRecurrent f μ ↔ ∀ᵐ x ∂μ.restrict s, ∃ n ≠ 0, f^[n] x ∈ s := by
   rw [isRecurrent_def, ae_restrict_iff'₀ hs]
 
-theorem IsRecurrent.congr_ae {ν : Measure α} (hs : s.IsRecurrent f μ) (h : ae μ = ae ν) :
-    s.IsRecurrent f ν := by
-  rwa [IsRecurrent, ← h]
-
-theorem IsRecurrent.of_absolutelyContinuous {ν : Measure α} (hν : ν ≪ μ) (hs : s.IsRecurrent f μ) :
+@[gcongr]
+theorem IsRecurrent.of_absolutelyContinuous {ν : Measure α} (hs : s.IsRecurrent f μ) (hν : ν ≪ μ) :
     s.IsRecurrent f ν :=
   hs.filter_mono hν.ae_le
 
-theorem isRecurrent_of_null (hs : μ s = 0) : s.IsRecurrent f μ :=
+theorem IsRecurrent.of_eq_ae {ν : Measure α} (hs : s.IsRecurrent f μ) (h : ae μ = ae ν) :
+    s.IsRecurrent f ν :=
+  hs.of_absolutelyContinuous h.ge.absolutelyContinuous_of_ae
+
+theorem IsRecurrent.congr_ae {ν : Measure α} (h : ae μ = ae ν) :
+    s.IsRecurrent f μ ↔ s.IsRecurrent f ν :=
+  ⟨fun hs ↦ hs.of_eq_ae h, fun hs ↦ hs.of_eq_ae h.symm⟩
+
+theorem IsRecurrent.of_null (hs : μ s = 0) : s.IsRecurrent f μ :=
   (measure_eq_zero_iff_ae_notMem.1 hs).mono fun x _ _ ↦ by contradiction
 
 @[simp]
-theorem isRecurrent_empty : IsRecurrent f μ ∅ := isRecurrent_of_null measure_empty
+theorem isRecurrent_empty : IsRecurrent f μ ∅ := .of_null measure_empty
 
 theorem MapsTo.isRecurrent (hs : MapsTo f s s) : s.IsRecurrent f μ :=
   isRecurrent_def.2 (Eventually.of_forall fun _ x_s ↦ ⟨1, one_ne_zero, hs x_s⟩)
@@ -101,7 +105,7 @@ theorem IsRecurrent.union {t : Set α} (hs : s.IsRecurrent f μ) (ht : t.IsRecur
   filter_upwards [hs, ht] with x hsn htn hst
   grind
 
-theorem isRecurrent_iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
+theorem IsRecurrent.iUnion {ι : Type*} [Countable ι] {s : ι → Set α}
     (hs : ∀ i, (s i).IsRecurrent f μ) :
     (⋃ i, s i).IsRecurrent f μ := by
   simp only [isRecurrent_def] at hs ⊢
@@ -120,22 +124,21 @@ theorem isRecurrent_congr_set {t : Set α} (hf : QuasiMeasurePreserving f μ μ)
     exact ⟨fun hyp ↦ hyp.congr h h', fun hyp ↦ hyp.congr h.symm h'.symm⟩
   exact .countable_iUnion fun n ↦ .countable_iUnion fun _ ↦ (hf.iterate n).preimage_ae_eq h
 
-theorem isRecurrent_of_ae (hf : QuasiMeasurePreserving f μ μ) (hs : s ∈ ae μ) :
+theorem IsRecurrent.of_mem_ae (hf : QuasiMeasurePreserving f μ μ) (hs : s ∈ ae μ) :
     s.IsRecurrent f μ := by
   rw [mem_ae_iff, ← ae_eq_univ] at hs
   simp [isRecurrent_congr_set hf hs]
 
-theorem IsRecurrent.preimage (n : ℕ) (hf : QuasiMeasurePreserving f μ μ)
+protected theorem IsRecurrent.preimage (n : ℕ) (hf : QuasiMeasurePreserving f μ μ)
     (hs : s.IsRecurrent f μ) : (f^[n] ⁻¹' s).IsRecurrent f μ := by
   refine ((hf.iterate n).preimage_mono_ae hs).congr EventuallyEqSet.rfl (Eq.eventuallyEqSet ?_)
   rw [preimage_iUnion₂]
   refine iUnion₂_congr fun m _ ↦ ?_
   rw [← preimage_comp, ← iterate_add, add_comm, iterate_add, preimage_comp]
 
-theorem isRecurrent_iff_isReccurent_iUnion_preimage (s : Set α)
-    (hf : QuasiMeasurePreserving f μ μ) :
-    s.IsRecurrent f μ ↔ (⋃ n, f^[n] ⁻¹' s).IsRecurrent f μ := by
-  refine ⟨fun hs ↦ isRecurrent_iUnion fun n ↦ hs.preimage n hf, fun hs ↦ ?_⟩
+theorem isReccurent_iUnion_preimage_iff (hf : QuasiMeasurePreserving f μ μ) :
+    (⋃ n, f^[n] ⁻¹' s).IsRecurrent f μ ↔ s.IsRecurrent f μ := by
+  refine ⟨fun hs ↦ ?_, fun hs ↦ .iUnion fun n ↦ hs.preimage n hf⟩
   rw [isRecurrent_def] at hs ⊢
   filter_upwards [hs] with x hx hxs; clear hf hs
   simp only [mem_iUnion, mem_preimage, forall_exists_index] at hx
@@ -143,16 +146,16 @@ theorem isRecurrent_iff_isReccurent_iUnion_preimage (s : Set α)
   simp only [iterate_zero, id_eq, hxs, forall_const, ← iterate_add_apply] at hx
   grind
 
-theorem isRecurrent_of_ae_iUnion_preimage (hf : QuasiMeasurePreserving f μ μ)
+theorem IsRecurrent.of_ae_iUnion_preimage (hf : QuasiMeasurePreserving f μ μ)
     (hs : ⋃ n, f^[n] ⁻¹' s ∈ ae μ) : s.IsRecurrent f μ :=
-  (isRecurrent_iff_isReccurent_iUnion_preimage s hf).2 (isRecurrent_of_ae hf hs)
+  (isReccurent_iUnion_preimage_iff hf).1 (.of_mem_ae hf hs)
 
 theorem IsRecurrent.frequently_measure_inter_ne_zero {t : Set α} (hf : QuasiMeasurePreserving f μ μ)
     (hs : s.IsRecurrent f μ) (ht : t ⊆ s) (h₀ : μ t ≠ 0) :
     ∃ᶠ n in atTop, μ (t ∩ f^[n] ⁻¹' s) ≠ 0 := by
   rw [Nat.frequently_atTop_iff_infinite]
   have ht_nemp : { n | μ (t ∩ f^[n] ⁻¹' s) ≠ 0 }.Nonempty := ⟨0, by simp [inter_eq_left.2 ht, h₀]⟩
-  refine (infinite_iff_exists_gt_mem ht_nemp).2 fun n hn ↦ ?_
+  refine Infinite.of_forall_mem_exists_gt ht_nemp fun n hn ↦ ?_
   let r := t ∩ f^[n] ⁻¹' s ∩ f^[n] ⁻¹' (sᶜ ∪ ⋃ m ≠ 0, f^[m] ⁻¹' s)
   have hrμ : μ r ≠ 0 := by
     suffices h : r =ᵐ[μ] t ∩ f^[n] ⁻¹' s by rwa [measure_congr h]
@@ -205,8 +208,8 @@ theorem isRecurrent_iff_ae_sub_limsup_preimage (s : Set α) (hf : QuasiMeasurePr
       at hx ⊢
     grind [hx 1]
   constructor <;> intro h
-  · refine EventuallySubset.antisymm ?_ (hl.trans (.of_subset (iUnion₂_subset_iUnion _ _)))
-    refine .countable_iUnion' fun n ↦ ?_
+  · refine EventuallySubset.antisymm ?_ (hl.trans (.of_subset (iUnion₂_subset_iUnion ..)))
+    refine .countable_iUnion_iff.2 fun n ↦ ?_
     rw [← preimage_limsup_preimage (n := n)]
     apply (hf.iterate n).preimage_mono_ae
     filter_upwards [h.ae_mem_imp_frequently_image_mem hf] with x hx hxs
@@ -216,7 +219,6 @@ theorem isRecurrent_iff_ae_sub_limsup_preimage (s : Set α) (hf : QuasiMeasurePr
   · rw [IsRecurrent]
     refine (EventuallySubset.congr ?_ .rfl h).trans hl
     exact .of_subset (subset_iUnion_of_subset 0 (by simp))
-
 
 theorem _root_.MeasureTheory.MeasurePreserving.isRecurrent [IsFiniteMeasure μ]
     (hf : MeasurePreserving f μ μ) (hs : NullMeasurableSet s μ) : s.IsRecurrent f μ :=
@@ -283,7 +285,7 @@ theorem measureRestrict (h : Conservative f μ) (hs : MapsTo f s s) :
 theorem congr_ae {ν : Measure α} (hf : Conservative f μ) (h : ae μ = ae ν) :
     Conservative f ν :=
   hf.of_absolutelyContinuous h.ge.absolutelyContinuous_of_ae
-    (hf.toQuasiMeasurePreserving.of_eq_ae h)
+    (hf.toQuasiMeasurePreserving.of_eq_ae' h)
 
 theorem _root_.MeasureTheory.conservative_congr {ν : Measure α} (h : ae μ = ae ν) :
     Conservative f μ ↔ Conservative f ν :=
