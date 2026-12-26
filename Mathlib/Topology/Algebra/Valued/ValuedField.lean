@@ -7,10 +7,6 @@ module
 
 public import Mathlib.Topology.Algebra.ValuativeRel.Completion
 
-import Mathlib.Topology.Algebra.UniformField
-import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
-import Mathlib.Topology.Algebra.WithZeroTopology
-
 /-!
 # Valued fields and their completions
 
@@ -29,6 +25,10 @@ a completion `hat K` which is a topological field. We also prove that `K` is aut
 separated, so the map from `K` to `hat K` is injective.
 
 Then we extend the valuation given on `K` to a valuation on `hat K`.
+
+## References
+
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_]
 -/
 
 @[expose] public section
@@ -50,7 +50,7 @@ section Valued
 open Valued
 
 /-- The topology coming from a valuation on a division ring makes it a topological division ring
-[BouAC, VI.5.1 middle of Proposition 1] -/
+{cite "bourbaki1989b"}[Bourbaki 1989], VI.5.1 middle of Proposition 1 -/
 instance (priority := 100) Valued.isTopologicalDivisionRing [Valued K Γ₀] :
     IsTopologicalDivisionRing K :=
   { (by infer_instance : IsTopologicalRing K) with
@@ -224,10 +224,10 @@ theorem continuous_extension : Continuous (Valued.extension : hat K → _) := by
     have nhds_right : (fun x => x * x₀) '' V' ∈ 𝓝 x₀ := by
       have l : Function.LeftInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, mul_inv_cancel₀ h, mul_one]
+        simp [mul_assoc, mul_inv_cancel₀ h]
       have r : Function.RightInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, inv_mul_cancel₀ h, mul_one]
+        simp [mul_assoc, inv_mul_cancel₀ h]
       have c : Continuous fun x : hat K => x * x₀⁻¹ := by fun_prop
       rw [image_eq_preimage_of_inverse l r]
       rw [← mul_inv_cancel₀ h] at V'_in

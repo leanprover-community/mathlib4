@@ -17,7 +17,7 @@ of matrices and some applications.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Gershgorin_circle_theorem
+* {url}`https://en.wikipedia.org/wiki/Gershgorin_circle_theorem`
 -/
 
 public section

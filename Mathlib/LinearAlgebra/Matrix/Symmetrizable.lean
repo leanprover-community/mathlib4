@@ -12,9 +12,6 @@ import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetrizable Matrices
 

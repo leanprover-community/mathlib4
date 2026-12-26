@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -24,14 +24,14 @@ Let `R` be a (not necessary commutative) ring.
 
 It is also useful to consider the following stronger conditions:
 
-- The _rank condition_, witnessed by the type class `RankCondition R`, states that
+* The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
 
-- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
+* The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
 
-- `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
+* `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 
@@ -61,8 +61,8 @@ We keep `invariantBasisNumber_of_nontrivial_of_commRing` here since it imports f
 
 ## Counterexamples to converse results
 
-The following examples can be found in the book of Lam [lam_1999]
-(see also <https://math.stackexchange.com/questions/4711904>):
+The following examples can be found in {cite "lam1999"}[Lam 1999]
+(see also {url}`https://math.stackexchange.com/questions/4711904`):
 
 * Let `k` be a field, then the free (non-commutative) algebra `k⟨x, y⟩` satisfies
   the rank condition but not the strong rank condition.
@@ -84,13 +84,13 @@ variants) should be formalized.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Invariant_basis_number
-* https://mathoverflow.net/a/2574/
-* [Lam, T. Y. _Lectures on Modules and Rings_][lam_1999]
-* [Orzech, Morris. _Onto endomorphisms are isomorphisms_][orzech1971]
-* [Djoković, D. Ž. _Epimorphisms of modules which must be isomorphisms_][djokovic1973]
-* [Ribenboim, Paulo.
-  _Épimorphismes de modules qui sont nécessairement des isomorphismes_][ribenboim1971]
+* {url}`https://en.wikipedia.org/wiki/Invariant_basis_number`
+* {url}`https://mathoverflow.net/a/2574/`
+* {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
+* {cite "djokovic1973"}[D. Ž. Djoković, _Epimorphisms of modules which must be isomorphisms_]
+* {cite "ribenboim1971"}[P. Ribenboim,
+  _Épimorphismes de modules qui sont nécessairement des isomorphismes_]
 
 ## Tags
 

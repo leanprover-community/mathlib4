@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 
 import Mathlib.GroupTheory.Coset.Card
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of group actions involving quotient groups
 

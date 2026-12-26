@@ -61,7 +61,7 @@ trivial model with corners on a product `E × F` and the product of the trivial 
 Secondly, this file adds an elaborator `T%` to ease working with sections in a fibre bundle,
 which converts a section `s : Π x : M, V x` to a non-dependent function into the total space of the
 bundle.
-```lean
+```code lean
 -- omitted: let `V` be a fibre bundle over `M`
 
 variable {σ : Π x : M, V x} in
@@ -74,8 +74,6 @@ variable {σ : (x : E) → Trivial E E' x} in
 variable {s : E → E'} in
 #check T% s -- `(fun a ↦ TotalSpace.mk' E' a (s a)) : E → TotalSpace E' (Trivial E E')`
 ```
-
----
 
 These elaborators can be combined: `CMDiffAt[u] n (T% s) x`
 
@@ -1086,14 +1084,13 @@ namespace Manifold
 
 open Bundle PrettyPrinter Delaborator SubExpr
 
-/-- Delaborator for `fun _ => TotalSpace.mk' ..` using the `T%` elaborator. -/
-@[scoped delab lam] meta def delabLamTPercent : Delab := do
+/-- Delaborator for `fun _ ↦ TotalSpace.mk' ..` using the `T%` elaborator.
+Supports parametrised families of sections; is not 100% bug-free yet! -/
+@[delab lam] public meta def delabLamTPercent : Delab := do
   whenPPOption getPPNotation do
   let .lam n _ b _ ← getExpr | failure
   guard <| b.isAppOf ``Bundle.TotalSpace.mk'
-  let σe := b.getAppArgs[4]!.getAppFn
-  guard σe.isFVar
-  let σs ← withBindingBody n <| withNaryArg 4 <| withNaryFn delab
+  let σs ← withBindingBody n <| withNaryArg 4 <| withFn delab
   -- TODO: this always adds parentheses; find a more parsimonious way!
   `((T% $σs)) >>= annotateGoToSyntaxDef
 
@@ -1191,8 +1188,39 @@ open Bundle PrettyPrinter Delaborator SubExpr
   let ss ← withAppArg delab
   `(UniqueMDiffAt[$ss]) >>= annotateGoToSyntaxDef
 
--- TODO: add more delaborators (and tests) for
--- ContMDiff, ContMDiffOn, ContMDiffAt, ContMDiffWithinAt
+/-- Delaborator for `ContMDiffWithinAt` using the custom elaborator. -/
+@[app_delab ContMDiffWithinAt] meta def delabContMDiffWithinAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiffAt[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffAt` using the custom elaborator. -/
+@[app_delab ContMDiffAt] meta def delabContMDiffAt : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiffAt $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiffOn` using the custom elaborator. -/
+@[app_delab ContMDiffOn] meta def delabContMDiffOn : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 23 do
+  let ss ← withAppArg delab
+  let m ← withNaryArg 20 delab
+  let fs ← withNaryArg 21 delab
+  `(CMDiff[$ss] $m $fs) >>= annotateGoToSyntaxDef
+
+/-- Delaborator for `ContMDiff` using the custom elaborator. -/
+@[app_delab ContMDiff] meta def delabContMDiff : Delab := do
+  whenPPOption getPPNotation do
+  withOverApp 22 do
+  let m ← withNaryArg 20 delab
+  let fs ← withAppArg delab
+  `(CMDiff $m $fs) >>= annotateGoToSyntaxDef
 
 -- TODO: when adding more elaborators, also add the corresponding delaborators
 

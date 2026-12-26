@@ -16,9 +16,6 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.LinearAlgebra.Matrix.Vec
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Positive Definite Matrices
 
 This file defines positive (semi)definite matrices and connects the notion to positive definiteness
@@ -648,7 +645,7 @@ protected theorem inv [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : M⁻�
   have := hM.mul_mul_conjTranspose_same (B := M⁻¹) ?_
   · let _ := hM.isUnit.invertible
     simpa using this.conjTranspose
-  · simp only [Matrix.vecMul_injective_iff_isUnit, isUnit_nonsing_inv_iff, hM.isUnit]
+  · simp [Matrix.vecMul_injective_iff_isUnit, hM.isUnit]
 
 @[simp]
 theorem _root_.Matrix.posDef_inv_iff [DecidableEq n] {M : Matrix n n K} :

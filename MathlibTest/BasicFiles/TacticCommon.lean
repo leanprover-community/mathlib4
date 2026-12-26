@@ -2,6 +2,9 @@ module
 
 import Mathlib.Tactic.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Checks that some utilities are available already when importing `Mathlib.Tactic.Common`. -/
 
 #guard_msgs (substring := true) in

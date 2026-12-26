@@ -9,9 +9,6 @@ public import Mathlib.Data.Set.Subsingleton
 
 import Mathlib.Data.Set.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constant functions
 
@@ -69,6 +66,10 @@ theorem IsConst.of_subsingleton_codomain [Subsingleton β] (f : α → β) : IsC
 
 theorem IsConst.of_forall_eq {f : α → β} (b : β) (h : ∀ x, f x = b) : IsConst f :=
   fun x y ↦ (h x).trans (h y).symm
+
+theorem exists_apply_ne_of_not_isConst {f : α → β} (hf : ¬ f.IsConst) (y : β) : ∃ x, f x ≠ y := by
+  contrapose! hf
+  exact .of_forall_eq _ hf
 
 /-- A function `f : α → β` is constant on a non-empty codomain if and only if there is `b : β` so
 that `f a = b` for all `a : α`. -/
@@ -231,9 +232,18 @@ theorem isConstOn_empty (f : α → β) : IsConstOn f ∅ :=
 theorem isConstOn_singleton (f : α → β) (a : α) : IsConstOn f {a} :=
   .of_subsingleton (Set.subsingleton_singleton) f
 
+@[simp]
+theorem isConstOn_pair {f : α → β} {a b : α} : IsConstOn f {a, b} ↔ f a = f b := by
+  simp +contextual [IsConstOn]
+
 theorem IsConstOn.of_forall_eq {f : α → β} {s : Set α} (b : β) (h : ∀ x ∈ s, f x = b) :
     IsConstOn f s :=
   fun x hx y hy ↦ (h x hx).trans (h y hy).symm
+
+theorem exists_apply_ne_of_not_isConstOn {f : α → β} {s : Set α} (hf : ¬ f.IsConstOn s) (b : β) :
+    ∃ x ∈ s, f x ≠ b := by
+  contrapose! hf
+  exact .of_forall_eq _ hf
 
 /-- A function `f : α → β` to a non-empty codomain is constant on `s` if and only if there is
 `b : β` so that `f a = b` for all `a ∈ s`. -/

@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.SpanRank
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cayley-Hamilton theorem for f.g. modules.
 

@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Span
 import Mathlib.Topology.Category.Profinite.Nobeling.Successor
 import Mathlib.Topology.Category.Profinite.Nobeling.ZeroLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nöbeling's theorem
 
@@ -139,7 +136,7 @@ theorem Nobeling.isClosedEmbedding : IsClosedEmbedding (Nobeling.ι S) := by
     · refine IsClopen.isOpen ?_
       convert C.property
       ext x
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, decide_eq_true_eq]
+      simp
   · intro a b h
     by_contra hn
     obtain ⟨C, hC, hh⟩ := exists_isClopen_of_totally_separated hn

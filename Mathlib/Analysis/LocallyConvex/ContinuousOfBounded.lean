@@ -9,9 +9,6 @@ public import Mathlib.Analysis.LocallyConvex.Bounded
 
 import Mathlib.Analysis.SpecificLimits.Normed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity and Von Neumann boundedness
 

@@ -12,9 +12,6 @@ import Mathlib.MeasureTheory.Integral.Regular
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prokhorov theorem
 
@@ -210,7 +207,7 @@ lemma isCompact_setOfPred_finiteMeasure_le_of_isCompact
         ofPred_subset_ofPred, F, T]
       intro μ hμ
       rw [Measure.map_apply hf.continuous.measurable hK.measurableSet.compl]
-      refine ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
+      exact ⟨(mass_map_le hf.measurable.aemeasurable).trans hμ, by simp [f]⟩
   rw [this]
   apply IsCompact.image _ (by fun_prop)
   have : CompactSpace K := isCompact_iff_compactSpace.mp hK
@@ -604,7 +601,7 @@ lemma exists_measure_iUnion_gt_of_isCompact_closure
       ← NNReal.coe_le_coe, NNReal.coe_one] at hε hεbound
   by_contra! nh
   choose μ hμInS hcontradiction using nh
-  obtain ⟨μlim, _, sub, hsubmono, hμconverges⟩ :=
+  obtain ⟨μlim, -, sub, hsubmono, hμconverges⟩ :=
       hcomp.isSeqCompact (fun n ↦ subset_closure <| hμInS n)
   have Measurebound n : (μlim (⋃ (i ≤ n), U i) : ℝ) ≤ 1 - ε := calc
     (μlim (⋃ (i ≤ n), U i) : ℝ)

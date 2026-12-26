@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Group.Subsemigroup.Operations
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely generated monoids and groups
 
@@ -697,13 +694,10 @@ variable {G H : Type*} [Group G] [AddGroup H]
 section Subgroup
 
 /-- A subgroup of `G` is finitely generated if it is the closure of a finite subset of `G`. -/
-@[to_additive]
+@[to_additive /-- An additive subgroup of `H` is finitely generated if
+it is the closure of a finite subset of `H`. -/]
 abbrev Subgroup.FG (P : Subgroup G) : Prop :=
   IsMulFG P
-
-/-- An additive subgroup of `H` is finitely generated if it is the closure of a finite subset of
-`H`. -/
-add_decl_doc AddSubgroup.FG
 
 /-- An equivalent expression of `Subgroup.FG` in terms of `Set.Finite` instead of `Finset`. -/
 @[to_additive /-- An equivalent expression of `AddSubgroup.fg` in terms of `Set.Finite` instead of

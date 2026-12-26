@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Preimage
 public import Mathlib.Data.Rat.BigOperators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Miscellaneous definitions, lemmas, and constructions using finsupp
 
@@ -168,7 +165,7 @@ theorem equivMapDomain_single (f : α ≃ β) (a : α) (b : M) :
     equivMapDomain f (single a b) = single (f a) b := by
   classical
     ext x
-    simp only [single_apply, Equiv.symm_apply_eq, equivMapDomain_apply]
+    simp [single_apply, Equiv.symm_apply_eq]
 
 @[simp]
 theorem equivMapDomain_zero {f : α ≃ β} : equivMapDomain f (0 : α →₀ M) = (0 : β →₀ M) := by
@@ -626,7 +623,7 @@ theorem mapDomain_comapDomain_nat_add_one (l : ℕ →₀ M) :
     mapDomain (· + 1) (comapDomain.addMonoidHom (add_left_injective 1) l) = l.erase 0 := by
   refine .trans ?_ (mapDomain_comapDomain _ (add_left_injective 1) _ fun _ ↦ ?_)
   · congr; ext; simp
-  · simp_all [Nat.pos_iff_ne_zero]
+  · simp [Nat.pos_iff_ne_zero]
 
 theorem comapDomain_mapDomain (hf : Function.Injective f) (l : α →₀ M) :
     comapDomain f (mapDomain f l) hf.injOn = l := by

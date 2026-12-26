@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 
 import Mathlib.RingTheory.LocalRing.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Approximate roots and polynomials in a normed field
 

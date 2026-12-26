@@ -16,9 +16,6 @@ public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite-dimensional normed spaces over complete fields
 
@@ -171,7 +168,7 @@ theorem ContinuousLinearMap.continuous_det : Continuous fun f : E →L[𝕜] E =
       ((LinearMap.toMatrix b b).toLinearMap.comp
           (ContinuousLinearMap.coeLM 𝕜)).continuous_of_finiteDimensional
   · rw [LinearMap.det_def]
-    simpa only [h, MonoidHom.one_apply, dite_eq_right, not_false_iff] using continuous_const
+    simpa [h] using continuous_const
 
 /-- Any `K`-Lipschitz map from a subset `s` of a metric space `α` to a finite-dimensional real
 vector space `E'` can be extended to a Lipschitz map on the whole space `α`, with a slightly worse
@@ -187,13 +184,13 @@ theorem lipschitzExtensionConstant_pos (E' : Type*) [NormedAddCommGroup E'] [Nor
   rw [lipschitzExtensionConstant]
   exact zero_lt_one.trans_le (le_max_right _ _)
 
-/-- Any `K`-Lipschitz map from a subset `s` of a metric space `α` to a finite-dimensional real
-vector space `E'` can be extended to a Lipschitz map on the whole space `α`, with a slightly worse
+/-- Any `K`-Lipschitz map from a subset `s` of a metric space `X` to a finite-dimensional real
+vector space `E'` can be extended to a Lipschitz map on the whole space `X`, with a slightly worse
 constant `lipschitzExtensionConstant E' * K`. -/
-theorem LipschitzOnWith.extend_finite_dimension {α : Type*} [PseudoMetricSpace α] {E' : Type*}
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {s : Set α} {f : α → E'}
+theorem LipschitzOnWith.extend_finite_dimension {X : Type*} [PseudoMetricSpace X] {E' : Type*}
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {s : Set X} {f : X → E'}
     {K : ℝ≥0} (hf : LipschitzOnWith K f s) :
-    ∃ g : α → E', LipschitzWith (lipschitzExtensionConstant E' * K) g ∧ EqOn f g s := by
+    ∃ g : X → E', LipschitzWith (lipschitzExtensionConstant E' * K) g ∧ EqOn f g s := by
   /- This result is already known for spaces `ι → ℝ`. We use a continuous linear equiv between
     `E'` and such a space to transfer the result to `E'`. -/
   let ι : Type _ := Basis.ofVectorSpaceIndex ℝ E'
@@ -202,7 +199,7 @@ theorem LipschitzOnWith.extend_finite_dimension {α : Type*} [PseudoMetricSpace 
   have L : LipschitzOnWith (‖A.toContinuousLinearMap‖₊ * K) (A ∘ f) s :=
     LA.comp_lipschitzOnWith hf
   obtain ⟨g, hg, gs⟩ :
-    ∃ g : α → ι → ℝ, LipschitzWith (‖A.toContinuousLinearMap‖₊ * K) g ∧ EqOn (A ∘ f) g s :=
+    ∃ g : X → ι → ℝ, LipschitzWith (‖A.toContinuousLinearMap‖₊ * K) g ∧ EqOn (A ∘ f) g s :=
     L.extend_pi
   refine ⟨A.symm ∘ g, ?_, ?_⟩
   · have LAsymm : LipschitzWith ‖A.symm.toContinuousLinearMap‖₊ A.symm := by
@@ -332,7 +329,6 @@ theorem isOpen_setOfPred_affineIndependent {ι : Type*} [Finite ι] :
   · simp_rw [affineIndependent_iff_linearIndependent_vsub 𝕜 _ i₀]
     let ι' := { x // x ≠ i₀ }
     cases nonempty_fintype ι
-    have : Fintype ι' := Subtype.fintype _
     convert_to!
       IsOpen ((fun (p : ι → E) (i : ι') ↦ p i -ᵥ p i₀) ⁻¹' {p : ι' → E | LinearIndependent 𝕜 p})
     exact isOpen_setOfPred_linearIndependent.preimage (by fun_prop)
@@ -432,14 +428,8 @@ bounded by `R` and at distance at least `1`. For a version not assuming `c` and 
 theorem exists_seq_norm_le_one_le_norm_sub' {c : 𝕜} (hc : 1 < ‖c‖) {R : ℝ} (hR : ‖c‖ < R)
     (h : ¬FiniteDimensional 𝕜 E) :
     ∃ f : ℕ → E, (∀ n, ‖f n‖ ≤ R) ∧ Pairwise fun m n => 1 ≤ ‖f m - f n‖ := by
-  have : Std.Symm fun x y : E => 1 ≤ ‖x - y‖ := by
-    constructor
-    intro x y hxy
-    rw [← norm_neg]
-    simpa
-  apply
-    exists_seq_of_forall_finset_exists' (fun x : E => ‖x‖ ≤ R) fun (x : E) (y : E) => 1 ≤ ‖x - y‖
-  rintro s -
+  have : Std.Symm fun x y : E => 1 ≤ ‖x - y‖ := by simp [symm_def, norm_sub_rev]
+  refine exists_seq_of_forall_finset_exists' (‖·‖ ≤ R) (1 ≤ ‖· - ·‖) fun s _ ↦ ?_
   exact exists_norm_le_le_norm_sub_of_finset hc hR h s
 
 theorem exists_seq_norm_le_one_le_norm_sub (h : ¬FiniteDimensional 𝕜 E) :

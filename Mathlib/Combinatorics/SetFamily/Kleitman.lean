@@ -8,9 +8,6 @@ module
 public import Mathlib.Combinatorics.SetFamily.HarrisKleitman
 public import Mathlib.Combinatorics.SetFamily.Intersecting
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Kleitman's bound on the size of intersecting families
 

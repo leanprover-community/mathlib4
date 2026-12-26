@@ -9,9 +9,6 @@ public import Mathlib.Topology.Instances.Rat
 public import Mathlib.Topology.UniformSpace.AbsoluteValue
 public import Mathlib.Topology.UniformSpace.Completion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison of Cauchy reals and Bourbaki reals
 

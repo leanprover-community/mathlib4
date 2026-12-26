@@ -10,10 +10,6 @@ public import Mathlib.Topology.Homotopy.Contractible
 
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.PUnit
-import Mathlib.CategoryTheory.PUnit
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Simply connected spaces
@@ -25,9 +21,9 @@ We also define the corresponding predicate for sets.
 
 ## Main results
 
-- `simply_connected_iff_unique_homotopic` - A space is simply connected if and only if it is
+* `simply_connected_iff_unique_homotopic` - A space is simply connected if and only if it is
   nonempty and there is a unique path up to homotopy between any two points
-- `SimplyConnectedSpace.ofContractible` - A contractible space is simply connected
+* `SimplyConnectedSpace.ofContractible` - A contractible space is simply connected
 -/
 
 @[expose] public section

@@ -35,9 +35,9 @@ This file introduces the following properties of a map `f : X → Y` between top
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Open_and_closed_maps>
-* <https://en.wikipedia.org/wiki/Embedding#General_topology>
-* <https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map>
+* {url}`https://en.wikipedia.org/wiki/Open_and_closed_maps`
+* {url}`https://en.wikipedia.org/wiki/Embedding#General_topology`
+* {url}`https://en.wikipedia.org/wiki/Quotient_space_(topology)#Quotient_map`
 
 ## Tags
 
@@ -394,7 +394,7 @@ theorem range_mem_nhds (hf : IsOpenMap f) (x : X) : range f ∈ 𝓝 (f x) :=
 
 theorem mapsTo_interior (hf : IsOpenMap f) {s : Set X} {t : Set Y} (h : MapsTo f s t) :
     MapsTo f (interior s) (interior t) :=
-  mapsTo_iff_image_subset.2 <|
+  .of_image_subset <|
     interior_maximal (h.mono interior_subset Subset.rfl).image_subset (hf _ isOpen_interior)
 
 theorem image_interior_subset (hf : IsOpenMap f) (s : Set X) :

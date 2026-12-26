@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Complex.Harmonic.Analytic
 public import Mathlib.Analysis.Complex.Poisson
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Poisson Integral Formula
 

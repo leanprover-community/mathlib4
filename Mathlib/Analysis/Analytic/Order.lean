@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Vanishing Order of Analytic Functions
 
@@ -164,6 +161,19 @@ lemma apply_eq_zero_of_analyticOrderAt_ne_zero (hf : analyticOrderAt f z₀ ≠ 
 lemma apply_eq_zero_of_analyticOrderNatAt_ne_zero (hf : analyticOrderNatAt f z₀ ≠ 0) :
     f z₀ = 0 := by
   by_cases hf' : AnalyticAt 𝕜 f z₀ <;> simp_all [analyticOrderNatAt, analyticOrderAt_eq_zero]
+
+lemma analyticOrderNatAt_eq_zero :
+    analyticOrderNatAt f z₀ = 0 ↔ ¬AnalyticAt 𝕜 f z₀ ∨ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt, analyticOrderAt_eq_zero, analyticOrderAt_eq_top, or_assoc,
+    Filter.EventuallyEq]
+
+protected lemma AnalyticAt.analyticOrderNatAt_eq_zero (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt f z₀ = 0 ↔ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt_eq_zero, hf]
+
+lemma analyticOrderNatAt_pos :
+    0 < analyticOrderNatAt f z₀ ↔ AnalyticAt 𝕜 f z₀ ∧ f z₀ = 0 ∧ ¬f =ᶠ[𝓝 z₀] 0 := by
+  simp [pos_iff_ne_zero, analyticOrderNatAt_eq_zero]
 
 /-- Characterization of which natural numbers are `≤ hf.order`. Useful for avoiding case splits,
 since it applies whether or not the order is `∞`. -/

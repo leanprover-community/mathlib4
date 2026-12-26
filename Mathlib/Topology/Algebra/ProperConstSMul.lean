@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Maps.Proper.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Actions by proper maps
 

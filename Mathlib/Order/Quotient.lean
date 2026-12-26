@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Interval.Set.OrdConnected
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order instances on quotients
 

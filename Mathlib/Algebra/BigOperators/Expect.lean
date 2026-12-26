@@ -15,9 +15,6 @@ public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Group.Finset.Indicator
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Average over a finset
 
@@ -404,6 +401,7 @@ variable [Semifield M] [CharZero M] [Semifield N] [CharZero N] [Algebra M N]
 
 @[simp, norm_cast]
 lemma coe_expect (s : Finset ι) (f : ι → M) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : N) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := M →+* N)
   map_expect (algebraMap _ _) _ _
 
 end algebraMap

@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.TensorProduct.Maps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of centers and centralizers
 
@@ -93,7 +90,7 @@ lemma centralizer_coe_image_includeLeft_eq_center_tensorProduct
     simpa
   · rintro ⟨w, rfl⟩
     rw [Subalgebra.mem_centralizer_iff]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     induction w using TensorProduct.inductionOn with
     | tmul b c =>
       simp [Subalgebra.mem_centralizer_iff _ |>.1 b.property x hx]

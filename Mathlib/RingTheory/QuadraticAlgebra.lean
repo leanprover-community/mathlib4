@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 import Mathlib.Algebra.QuadraticAlgebra.NormDeterminant
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring-theoretic properties of quadratic algebras
 

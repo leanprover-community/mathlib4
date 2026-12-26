@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.MetricSpace.PiNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hausdorff–Alexandroff Theorem
 
@@ -53,7 +50,7 @@ theorem fromBinary_continuous : Continuous fromBinary :=
 
 theorem fromBinary_surjective : fromBinary.Surjective := by
   refine Subtype.coind_surjective _ ((ofDigits_SurjOn (by simp)).comp ?_)
-  simp only [Set.surjOn_univ, Homeomorph.surjective _]
+  simp [Homeomorph.surjective _]
 
 end Real
 

@@ -44,7 +44,7 @@ In generalized Boolean algebras, the symmetric difference operator is:
 The proof of associativity follows the note "Associativity of the Symmetric Difference of Sets: A
 Proof from the Book" by John McCuan:
 
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 
 ## Tags
 
@@ -340,8 +340,10 @@ theorem symmDiff_symmDiff_cancel_left : a ∆ (a ∆ b) = b := by simp [← symm
 theorem symmDiff_symmDiff_cancel_right : b ∆ a ∆ a = b := by simp [symmDiff_assoc]
 
 @[simp]
-theorem symmDiff_symmDiff_self' : a ∆ b ∆ a = b := by
+theorem symmDiff_symmDiff_self : a ∆ b ∆ a = b := by
   rw [symmDiff_comm, symmDiff_symmDiff_cancel_left]
+
+@[deprecated (since := "2026-11-23")] alias symmDiff_symmDiff_self' := symmDiff_symmDiff_self
 
 theorem symmDiff_left_involutive (a : α) : Involutive (· ∆ a) :=
   symmDiff_symmDiff_cancel_right _
@@ -392,6 +394,16 @@ protected theorem Disjoint.symmDiff_right (ha : Disjoint a b) (hb : Disjoint a c
 theorem symmDiff_eq_iff_sdiff_eq (ha : a ≤ c) : a ∆ b = c ↔ c \ a = b := by
   rw [← symmDiff_of_le ha]
   exact ((symmDiff_right_involutive a).toPerm _).eq_symm_apply.symm.trans eq_comm
+
+theorem Disjoint.le_symmDiff_sup_symmDiff_left (h : Disjoint a b) : c ≤ a ∆ c ⊔ b ∆ c := by
+  trans c \ (a ⊓ b)
+  · rw [h.eq_bot, sdiff_bot]
+  · rw [sdiff_inf]
+    exact sup_le_sup le_sup_right le_sup_right
+
+theorem Disjoint.le_symmDiff_sup_symmDiff_right (h : Disjoint b c) : a ≤ a ∆ b ⊔ a ∆ c := by
+  simp_rw [symmDiff_comm a]
+  exact h.le_symmDiff_sup_symmDiff_left
 
 end GeneralizedBooleanAlgebra
 
@@ -562,18 +574,6 @@ theorem symmDiff_symmDiff_right' :
       · congr 1
         rw [inf_comm, inf_assoc]
       · apply inf_left_right_swap)
-
-variable {a b c}
-
-theorem Disjoint.le_symmDiff_sup_symmDiff_left (h : Disjoint a b) : c ≤ a ∆ c ⊔ b ∆ c := by
-  trans c \ (a ⊓ b)
-  · rw [h.eq_bot, sdiff_bot]
-  · rw [sdiff_inf]
-    exact sup_le_sup le_sup_right le_sup_right
-
-theorem Disjoint.le_symmDiff_sup_symmDiff_right (h : Disjoint b c) : a ≤ a ∆ b ⊔ a ∆ c := by
-  simp_rw [symmDiff_comm a]
-  exact h.le_symmDiff_sup_symmDiff_left
 
 theorem Codisjoint.bihimp_inf_bihimp_le_left (h : Codisjoint a b) : a ⇔ c ⊓ b ⇔ c ≤ c :=
   h.dual.le_symmDiff_sup_symmDiff_left

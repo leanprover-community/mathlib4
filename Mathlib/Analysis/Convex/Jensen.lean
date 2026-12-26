@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Function
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Jensen's inequality and maximum principle for convex functions
 
@@ -354,7 +351,7 @@ lemma ConvexOn.bddAbove_convexHull {s t : Set E} (hst : s ⊆ t) (hf : ConvexOn 
     BddAbove (f '' s) → BddAbove (f '' convexHull 𝕜 s) := by
   rintro ⟨b, hb⟩
   refine ⟨b, ?_⟩
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨y, hy, hxy⟩ := hf.exists_ge_of_mem_convexHull hst hx
   exact hxy.trans <| hb <| mem_image_of_mem _ hy
 

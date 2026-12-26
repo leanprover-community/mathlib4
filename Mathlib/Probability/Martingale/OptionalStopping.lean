@@ -9,9 +9,6 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.Probability.Notation
 public import Mathlib.Probability.Process.HittingTime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Optional stopping theorem (fair game theorem)
 
 The optional stopping theorem states that a strongly adapted integrable process `f` is a

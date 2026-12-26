@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The good products span
 
@@ -66,7 +63,7 @@ instance : Fintype (π C (· ∈ s)) := by
   ext i
   by_cases hi : i ∈ s
   · congrm $h ⟨i, hi⟩
-  · simp only [Proj, ite_eq_right hi]
+  · simp [Proj, ite_eq_right hi]
 
 open scoped Classical in
 /-- The Kronecker delta as a locally constant map from `π C (· ∈ s)` to `ℤ`. -/
@@ -101,22 +98,21 @@ theorem list_prod_apply {I} (C : Set (I → Bool)) (x : C) (l : List (LocallyCon
   rw [← map_list_prod (FunLike.evalMonoidHom (LocallyConstant _ _) x) l,
     FunLike.evalMonoidHom_apply]
 
-set_option backward.defeqAttrib.useBackward true in
 theorem factors_prod_eq_basis_of_eq {x y : (π C fun x ↦ x ∈ s)} (h : y = x) :
     (factors C s x).prod y = 1 := by
   rw [list_prod_apply (π C (· ∈ s)) y _]
   apply List.prod_eq_one
   simp only [h, List.mem_map, FunLike.evalMonoidHom, factors]
-  rintro _ ⟨a, ⟨b, _, rfl⟩, rfl⟩
+  rintro - ⟨a, ⟨b, -, rfl⟩, rfl⟩
   dsimp
   split_ifs with hh
   · rw [e, LocallyConstant.coe_mk, ite_eq_left hh]
   · rw [sub_apply, e, LocallyConstant.coe_mk, LocallyConstant.coe_mk, ite_eq_right hh]
-    simp only [LocallyConstant.toFun_eq_coe, one_apply, sub_zero]
+    simp
 
 theorem e_mem_of_eq_true {x : (π C (· ∈ s))} {a : I} (hx : x.val a = true) :
     e (π C (· ∈ s)) a ∈ factors C s x := by
-  rcases x with ⟨_, z, hz, rfl⟩
+  rcases x with ⟨-, z, hz, rfl⟩
   simp only [factors, List.mem_map, Finset.mem_sort]
   refine ⟨a, ?_, ite_eq_left hx⟩
   aesop (add simp Proj)
@@ -126,7 +122,7 @@ theorem one_sub_e_mem_of_false {x y : (π C (· ∈ s))} {a : I} (ha : y.val a =
   simp only [factors, List.mem_map, Finset.mem_sort]
   use a
   simp only [hx]
-  rcases y with ⟨_, z, hz, rfl⟩
+  rcases y with ⟨-, z, hz, rfl⟩
   aesop (add simp Proj)
 
 theorem factors_prod_eq_basis_of_ne {x y : (π C (· ∈ s))} (h : y ≠ x) :
@@ -169,7 +165,7 @@ theorem GoodProducts.finsuppSum_mem_span_eval {a : I} {as : List I}
     apply hc
     simpa only [Finset.mem_coe, Finsupp.mem_support_iff] using hm
   refine ⟨⟨a :: m.val, ha.cons_of_le m.prop hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
-  simp only [Products.eval, List.map, List.prod_cons]
+  simp [Products.eval, List.map]
 
 /-- If `s` is a finite subset of `I`, then the good products span. -/
 theorem GoodProducts.spanFin [WellFoundedLT I] :
@@ -177,7 +173,7 @@ theorem GoodProducts.spanFin [WellFoundedLT I] :
   rw [span_iff_products]
   refine le_trans (spanFinBasis.span C s) ?_
   rw [Submodule.span_le]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   rw [← factors_prod_eq_basis]
   let l := s.sort (· ≥ ·)
   dsimp [factors]
@@ -237,7 +233,7 @@ theorem fin_comap_jointlySurjective
       continuous_projRestrict _ _⟩ := by
   obtain ⟨J, g, h⟩ := @Profinite.exists_locallyConstant (Finset I)ᵒᵖ _ _ _
     (spanCone hC.isCompact) ℤ
-    (spanCone_isLimit hC.isCompact) f
+    (spanConeIsLimit hC.isCompact) f
   exact ⟨(Opposite.unop J), g, h⟩
 
 /-- The good products span all of `LocallyConstant C ℤ` if `C` is closed. -/

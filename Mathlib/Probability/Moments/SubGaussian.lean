@@ -12,8 +12,8 @@ public import Mathlib.Probability.Moments.Tilted
 # Sub-Gaussian random variables
 
 This presentation of sub-Gaussian random variables is inspired by section 2.5 of
-[vershynin2018high]. Let `X` be a random variable. Consider the following five properties, in which
-`Kᵢ` are positive reals,
+{cite "vershynin2018high"}[Vershynin 2018]. Let `X` be a random variable. Consider the following
+five properties, in which `Kᵢ` are positive reals,
 * (i) for all `t ≥ 0`, `ℙ(|X| ≥ t) ≤ 2 * exp(-t^2 / K₁^2)`,
 * (ii) for all `p : ℕ` with `1 ≤ p`, `𝔼[|X|^p]^(1/p) ≤ K₂ sqrt(p)`,
 * (iii) for all `|t| ≤ 1/K₃`, `𝔼[exp (t^2 * X^2)] ≤ exp (K₃^2 * t^2)`,
@@ -117,8 +117,8 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* [R. Vershynin, _High-dimensional probability: An introduction with applications in data
-  science_][vershynin2018high]
+* {cite "vershynin2018high"}[R. Vershynin,
+  _High-dimensional probability: An introduction with applications in data science_]
 -/
 
 @[expose] public section

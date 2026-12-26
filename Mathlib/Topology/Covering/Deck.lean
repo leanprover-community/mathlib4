@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Actions
 public import Mathlib.Topology.Algebra.ConstMulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deck transformations
 

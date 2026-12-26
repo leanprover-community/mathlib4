@@ -10,9 +10,6 @@ public meta import Lean.Elab.Tactic.Simp
 import Lean.Elab.Tactic.Simp
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # `simp_intro` tactic -/
 
 public meta section

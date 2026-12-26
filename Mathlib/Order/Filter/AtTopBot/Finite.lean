@@ -10,9 +10,6 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 
 import Mathlib.Order.Filter.Bases.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finiteness and `Filter.atTop` and `Filter.atBot` filters
 

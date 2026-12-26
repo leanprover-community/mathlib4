@@ -9,9 +9,6 @@ public meta import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 public import Mathlib.Tactic.CategoryTheory.BicategoricalComp
 public import Mathlib.Tactic.CategoryTheory.Coherence.Datatypes
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Expressions for bicategories
 
@@ -114,7 +111,7 @@ variable {B : Type u} [Bicategory.{w, v} B] {a b c : B}
 
 theorem structuralIso_inv {f g : a ⟶ b} (η : f ≅ g) :
     η.symm.hom = η.inv := by
-  simp only [Iso.symm_hom]
+  simp
 
 theorem structuralIsoOfExpr_comp {f g h : a ⟶ b}
     (η : f ⟶ g) (η' : f ≅ g) (ih_η : η'.hom = η)

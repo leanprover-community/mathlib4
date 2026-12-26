@@ -19,7 +19,7 @@ Borel-Cantelli lemmas. With this generalization, one can easily deduce the Borel
 by choosing appropriate filtrations. This file also contains the one-sided martingale bound which
 is required to prove the generalized Borel-Cantelli.
 
-**Note**: the usual Borel-Cantelli lemmas are not in this file.
+*Note*: the usual Borel-Cantelli lemmas are not in this file.
 See `MeasureTheory.measure_limsup_atTop_eq_zero` for the first (which does not depend on
 the results here), and `ProbabilityTheory.measure_limsup_eq_one` for the second (which does).
 
@@ -189,21 +189,21 @@ theorem Submartingale.bddAbove_iff_exists_tendsto [IsFiniteMeasure μ] (hf : Sub
 ### Lévy's generalization of the Borel-Cantelli lemma
 
 Lévy's generalization of the Borel-Cantelli lemma states that: given a natural number indexed
-filtration $(\mathcal{F}_n)$, and a sequence of sets $(s_n)$ such that for all
-$n$, $s_n \in \mathcal{F}_n$, $limsup_n s_n$ is almost everywhere equal to the set for which
-$\sum_n \mathbb{P}[s_n \mid \mathcal{F}_n] = \infty$.
+filtration $`(\mathcal{F}_n)`, and a sequence of sets $`(s_n)` such that for all
+`n`, $`s_n \in \mathcal{F}_n`, $`limsup_n s_n` is almost everywhere equal to the set for which
+$`\sum_n \mathbb{P}[s_n \mid \mathcal{F}_n] = \infty`.
 
 The proof strategy follows by constructing a martingale satisfying the one-sided martingale bound.
 In particular, we define
-$$
+$$`
   f_n := \sum_{k < n} \big(\mathbf{1}_{s_{k + 1}} - \mathbb{P}[s_{k + 1} \mid \mathcal{F}_k]\big).
-$$
+`
 Then, as a martingale is both a sub- and a super-martingale, the set for which it is unbounded from
 above must agree with the set for which it is unbounded from below almost everywhere. Thus, it
-can only converge to $\pm \infty$ with probability 0. Thus, by considering
-$$
+can only converge to $`\pm \infty` with probability 0. Thus, by considering
+$$`
   \limsup_n s_n = \{\sum_n \mathbf{1}_{s_n} = \infty\}
-$$
+`
 almost everywhere, the result follows.
 -/
 
@@ -342,7 +342,7 @@ theorem tendsto_sum_indicator_atTop_iff' [IsFiniteMeasure μ] {s : ℕ → Set �
   simp_rw [process, predictablePart_process_ae_eq] at this
   simpa using this
 
-/-- **Lévy's generalization of the Borel-Cantelli lemma**: given a sequence of sets `s` and a
+/-- *Lévy's generalization of the Borel-Cantelli lemma*: given a sequence of sets `s` and a
 filtration `ℱ` such that for all `n`, `s n` is `ℱ n`-measurable, `limsup s atTop` is almost
 everywhere equal to the set for which `∑ k, ℙ(s (k + 1) | ℱ k) = ∞`. -/
 theorem ae_mem_limsup_atTop_iff (μ : Measure Ω) [IsFiniteMeasure μ] {s : ℕ → Set Ω}

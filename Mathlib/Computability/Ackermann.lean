@@ -10,9 +10,6 @@ public import Mathlib.Computability.PartrecCode
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ackermann function
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.FDeriv.Affine
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic properties of continuously-differentiable functions
 
@@ -46,50 +43,29 @@ theorem iteratedFDerivWithin_succ_const (n : ℕ) (c : F) :
     simp [iteratedFDerivWithin_succ_eq_comp_left, iteratedFDerivWithin_zero_eq_comp, comp_def]
   | succ n IH =>
     rw [iteratedFDerivWithin_succ_eq_comp_left, IH]
-    simp only [Pi.zero_def, comp_def, fderivWithin_fun_const, map_zero]
+    simp
 
-@[simp]
+@[to_fun (attr := simp) iteratedFDerivWithin_fun_zero]
 theorem iteratedFDerivWithin_zero {i : ℕ} :
     iteratedFDerivWithin 𝕜 i (0 : E → F) s = 0 := by
   cases i with
   | zero => ext; simp
   | succ i => apply iteratedFDerivWithin_succ_const
 
-@[simp]
-theorem iteratedFDerivWithin_fun_zero {i : ℕ} :
-    iteratedFDerivWithin 𝕜 i (fun (_ : E) ↦ (0 : F)) s = 0 := by
-  apply iteratedFDerivWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeriesWithin_fun_zero]
 theorem ftaylorSeriesWithin_zero :
     ftaylorSeriesWithin 𝕜 (0 : E → F) = 0 := by
   ext
   simp [ftaylorSeriesWithin]
 
-@[simp]
-theorem ftaylorSeriesWithin_fun_zero :
-    ftaylorSeriesWithin 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply ftaylorSeriesWithin_zero
-
-@[simp]
+@[to_fun (attr := simp) iteratedFDeriv_fun_zero]
 theorem iteratedFDeriv_zero {n : ℕ} :
     iteratedFDeriv 𝕜 n (0 : E → F) = 0 :=
-  funext fun x ↦ by simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_zero]
+  funext fun x ↦ by simp [← iteratedFDerivWithin_univ]
 
-@[simp]
-theorem iteratedFDeriv_fun_zero {n : ℕ} :
-    iteratedFDeriv 𝕜 n (fun (_ : E) ↦ (0 : F)) = 0 := by
-  apply iteratedFDeriv_zero
-
-@[simp]
+@[to_fun (attr := simp) ftaylorSeries_fun_zero]
 theorem ftaylorSeries_zero :
     ftaylorSeries 𝕜 (0 : E → F) = 0 := by
-  ext
-  simp [ftaylorSeries]
-
-@[simp]
-theorem ftaylorSeries_fun_zero :
-    ftaylorSeries 𝕜 (fun (_ : E) ↦ (0 : F)) = 0 := by
   ext
   simp [ftaylorSeries]
 
@@ -137,7 +113,7 @@ theorem iteratedFDerivWithin_const_of_ne {n : ℕ} (hn : n ≠ 0) (c : F) (s : S
 
 theorem iteratedFDeriv_const_of_ne {n : ℕ} (hn : n ≠ 0) (c : F) :
     (iteratedFDeriv 𝕜 n fun _ : E ↦ c) = 0 := by
-  simp only [← iteratedFDerivWithin_univ, iteratedFDerivWithin_const_of_ne hn]
+  simp [← iteratedFDerivWithin_univ, iteratedFDerivWithin_const_of_ne hn]
 
 theorem iteratedFDeriv_succ_const (n : ℕ) (c : F) :
     (iteratedFDeriv 𝕜 (n + 1) fun _ : E ↦ c) = 0 :=
@@ -336,7 +312,7 @@ theorem ContinuousLinearEquiv.comp_contDiffWithinAt_iff (e : F ≃L[𝕜] G) :
 point. -/
 theorem ContinuousLinearEquiv.comp_contDiffAt_iff (e : F ≃L[𝕜] G) :
     ContDiffAt 𝕜 n (e ∘ f) x ↔ ContDiffAt 𝕜 n f x := by
-  simp only [← contDiffWithinAt_univ, e.comp_contDiffWithinAt_iff]
+  simp [← contDiffWithinAt_univ, e.comp_contDiffWithinAt_iff]
 
 /-- Composition by continuous linear equivs on the left respects higher differentiability on
 domains. -/
@@ -347,7 +323,7 @@ theorem ContinuousLinearEquiv.comp_contDiffOn_iff (e : F ≃L[𝕜] G) :
 /-- Composition by continuous linear equivs on the left respects higher differentiability. -/
 theorem ContinuousLinearEquiv.comp_contDiff_iff (e : F ≃L[𝕜] G) :
     ContDiff 𝕜 n (e ∘ f) ↔ ContDiff 𝕜 n f := by
-  simp only [← contDiffOn_univ, e.comp_contDiffOn_iff]
+  simp [← contDiffOn_univ, e.comp_contDiffOn_iff]
 
 /-- If `f` admits a Taylor series `p` in a set `s`, and `g` is affine, then `f ∘ g` admits a Taylor
 series in `g ⁻¹' s`, whose `k`-th term at `x` is given
@@ -395,7 +371,7 @@ theorem ContDiffWithinAt.comp_continuousLinearMap {x : G} (g : G →L[𝕜] E)
     obtain ⟨u, hu, p, hp, h'p⟩ := hf
     refine ⟨g ⁻¹' u, ?_, _, hp.compContinuousLinearMap g, ?_⟩
     · refine g.continuous.continuousWithinAt.tendsto_nhdsWithin ?_ hu
-      exact (mapsTo_singleton.2 <| mem_singleton _).union_union (mapsTo_preimage _ _)
+      exact (mapsTo_singleton.2 <| mem_singleton_self _).union_union (mapsTo_preimage _ _)
     · intro i
       change AnalyticOn 𝕜 (fun x ↦
         ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ g) (p (g x) i)) (⇑g ⁻¹' u)
@@ -407,7 +383,7 @@ theorem ContDiffWithinAt.comp_continuousLinearMap {x : G} (g : G →L[𝕜] E)
     rcases hf m hm with ⟨u, hu, p, hp⟩
     refine ⟨g ⁻¹' u, ?_, _, hp.compContinuousLinearMap g⟩
     refine g.continuous.continuousWithinAt.tendsto_nhdsWithin ?_ hu
-    exact (mapsTo_singleton.2 <| mem_singleton _).union_union (mapsTo_preimage _ _)
+    exact (mapsTo_singleton.2 <| mem_singleton_self _).union_union (mapsTo_preimage _ _)
 
 /-- Composition by continuous linear maps on the right preserves `C^n` functions on domains. -/
 theorem ContDiffOn.comp_continuousLinearMap (hf : ContDiffOn 𝕜 n f s) (g : G →L[𝕜] E) :
@@ -526,7 +502,7 @@ theorem HasFTaylorSeriesUpToOn.prodMk {n : ℕ∞ω}
   constructor
   · intro x hx; rw [← hf.zero_eq x hx, ← hg.zero_eq x hx]; rfl
   · intro m hm x hx
-    convert!
+    exact
       (L m).hasFDerivAt.comp_hasFDerivWithinAt x
         ((hf.fderivWithin m hm x hx).prodMk (hg.fderivWithin m hm x hx))
   · intro m hm
