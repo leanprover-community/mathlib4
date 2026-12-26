@@ -25,7 +25,7 @@ and is stable under compositions and base-changes.
 
 ## Main result
 
-* `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs` (**Qcqs lemma**):
+* `AlgebraicGeometry.isLocalization_basicOpen_of_qcqs` (*Qcqs lemma*):
   If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
 -/
 
@@ -267,7 +267,7 @@ theorem exists_eq_pow_mul_of_isAffineOpen (X : Scheme) (U : X.Opens) (hU : IsAff
     (f : Γ(X, U)) (x : Γ(X, X.basicOpen f)) :
     ∃ (n : ℕ) (y : Γ(X, U)), y |_ X.basicOpen f = (f |_ X.basicOpen f) ^ n * x := by
   have := (hU.isLocalization_basicOpen f).toIsLocalizationMap.surj
-  obtain ⟨⟨y, _, n, rfl⟩, d⟩ := this x
+  obtain ⟨⟨y, -, n, rfl⟩, d⟩ := this x
   use n, y
   simpa [mul_comm x] using! d.symm
 
@@ -296,7 +296,7 @@ theorem exists_eq_pow_mul_of_is_compact_of_quasi_separated_space_aux (X : Scheme
       ((f |_ U₂ |_ X.basicOpen _) ^ n₂) * x |_ X.basicOpen _) :
     ∃ n : ℕ, ∀ m, n ≤ m →
       ((f |_ U₁) ^ (m + n₂) * y₁) |_ S.val = ((f |_ U₂) ^ (m + n₁) * y₂) |_ S.val := by
-  obtain ⟨⟨_, n, rfl⟩, e⟩ :=
+  obtain ⟨⟨-, n, rfl⟩, e⟩ :=
     (@IsLocalization.eq_iff_exists _ _ _ _ _ _
       (S.property.isLocalization_basicOpen (f |_ S.val))
         (((f |_ U₁) ^ n₂ * y₁) |_ S.val)
@@ -399,12 +399,12 @@ theorem exists_eq_pow_mul_of_isCompact_of_isQuasiSeparated (X : Scheme.{u}) (U :
         ← Functor.map_comp, ← op_comp, homOfLE_comp]
 
 /-- If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
-This is known as the **Qcqs lemma** in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
+This is known as the *Qcqs lemma* in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
 theorem isLocalization_basicOpen_of_qcqs {X : Scheme} {U : X.Opens} (hU : IsCompact U.carrier)
     (hU' : IsQuasiSeparated U.carrier) (f : Γ(X, U)) :
     IsLocalization.Away f (Γ(X, X.basicOpen f)) := by
   constructor; constructor
-  · rintro ⟨_, n, rfl⟩
+  · rintro ⟨-, n, rfl⟩
     simp only [map_pow, RingHom.algebraMap_toAlgebra]
     exact IsUnit.pow _ (RingedSpace.isUnit_res_basicOpen _ f)
   · intro z
@@ -448,7 +448,7 @@ lemma exists_of_res_zero_of_qcqs_of_top {X : Scheme} [CompactSpace X] [QuasiSepa
 
 set_option backward.isDefEq.respectTransparency false in
 /-- If `U` is qcqs, then `Γ(X, D(f)) ≃ Γ(X, U)_f` for every `f : Γ(X, U)`.
-This is known as the **Qcqs lemma** in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
+This is known as the *Qcqs lemma* in {cite "RisingSea"}[R. Vakil, _The rising sea_]. -/
 instance isIso_ΓSpec_adjunction_unit_app_basicOpen
     [CompactSpace X] [QuasiSeparatedSpace X] (f : Γ(X, ⊤)) :
     IsIso (X.toSpecΓ.app (PrimeSpectrum.basicOpen f)) := by

@@ -648,7 +648,7 @@ theorem exists_isSubordinate_of_locallyFinite_t2space [LocallyCompactSpace X] [T
 
 end PartitionOfUnity
 
-/-- A variation of **Urysohn's lemma**.
+/-- A variation of *Urysohn's lemma*.
 
 In a locally compact T2 space `X`, for a compact set `t` and a finite family of open sets `{s i}_i`
 such that `t ⊆ ⋃ i, s i`, there is a family of compactly supported continuous functions `{f i}_i`

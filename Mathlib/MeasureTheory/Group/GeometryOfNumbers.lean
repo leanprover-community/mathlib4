@@ -46,7 +46,7 @@ open scoped Pointwise NNReal
 
 variable {E L : Type*} [MeasurableSpace E] {μ : Measure E} {F s : Set E}
 
-/-- **Blichfeldt's Theorem**. If the volume of the set `s` is larger than the covolume of the
+/-- *Blichfeldt's Theorem*. If the volume of the set `s` is larger than the covolume of the
 countable subgroup `L` of `E`, then there exist two distinct points `x, y ∈ L` such that `(x + s)`
 and `(y + s)` are not disjoint. -/
 theorem exists_pair_mem_lattice_not_disjoint_vadd [AddGroup L] [Countable L] [AddAction L E]
@@ -59,7 +59,7 @@ theorem exists_pair_mem_lattice_not_disjoint_vadd [AddGroup L] [Countable L] [Ad
       fun _ => (hS.vadd _).inter fund.nullMeasurableSet).symm).trans_le
       (measure_mono <| Set.iUnion_subset fun _ => Set.inter_subset_right)
 
-/-- The **Minkowski Convex Body Theorem**. If `s` is a convex symmetric domain of `E` whose volume
+/-- The *Minkowski Convex Body Theorem*. If `s` is a convex symmetric domain of `E` whose volume
 is large enough compared to the covolume of a lattice `L` of `E`, then it contains a non-zero
 lattice point of `L`. -/
 theorem exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure [NormedAddCommGroup E]
@@ -74,7 +74,7 @@ theorem exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure [NormedAddC
     simpa [← mul_pow, ENNReal.inv_mul_cancel two_ne_zero ofNat_ne_top]
   obtain ⟨x, y, hxy, h⟩ :=
     exists_pair_mem_lattice_not_disjoint_vadd fund ((h_conv.smul _).nullMeasurableSet _) h_vol
-  obtain ⟨_, ⟨v, hv, rfl⟩, w, hw, hvw⟩ := Set.not_disjoint_iff.mp h
+  obtain ⟨-, ⟨v, hv, rfl⟩, w, hw, hvw⟩ := Set.not_disjoint_iff.mp h
   refine ⟨x - y, sub_ne_zero.2 hxy, ?_⟩
   rw [Set.mem_inv_smul_set_iff₀ (two_ne_zero' ℝ)] at hv hw
   simp_rw [AddSubgroup.vadd_def, vadd_eq_add, add_comm _ w, ← sub_eq_sub_iff_add_eq_add, ←
@@ -82,7 +82,7 @@ theorem exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure [NormedAddC
   rw [← hvw, ← inv_smul_smul₀ (two_ne_zero' ℝ) (_ - _), smul_sub, sub_eq_add_neg, smul_add]
   refine h_conv hw (h_symm _ hv) ?_ ?_ ?_ <;> norm_num
 
-/-- The **Minkowski Convex Body Theorem for compact domain**. If `s` is a convex compact symmetric
+/-- The *Minkowski Convex Body Theorem for compact domain*. If `s` is a convex compact symmetric
 domain of `E` whose volume is large enough compared to the covolume of a lattice `L` of `E`, then it
 contains a non-zero lattice point of `L`. Compared to
 `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, this version requires in addition
@@ -125,7 +125,7 @@ theorem exists_ne_zero_mem_lattice_of_measure_mul_two_pow_le_measure [NormedAddC
     exact le_of_lt <| (exists_seq_strictAnti_tendsto (0 : ℝ≥0)).choose_spec.1 (Nat.lt_add_one n)
   · suffices μ F * 2 ^ finrank ℝ E < μ (S n : Set E) by
       have h_symm' : ∀ x ∈ S n, -x ∈ S n := by
-        rintro _ ⟨y, hy, rfl⟩
+        rintro - ⟨y, hy, rfl⟩
         exact ⟨-y, h_symm _ hy, by simp⟩
       obtain ⟨x, hx_nz, hx_mem⟩ := exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
         fund h_symm' (S n).convex this

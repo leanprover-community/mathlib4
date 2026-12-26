@@ -148,7 +148,7 @@ lemma exists_sum_smul_dirac [Countable α] (μ : Measure α) :
     ∃ s : Set α, μ = Measure.sum (fun x : s ↦ μ (measurableAtom x) • dirac (x : α)) := by
   let measurableAtoms := measurableAtom '' (Set.univ : Set α)
   have h_nonempty (s : measurableAtoms) : Set.Nonempty s.val := by
-    obtain ⟨y, _, hy⟩ := s.property
+    obtain ⟨y, -, hy⟩ := s.property
     rw [← hy]
     exact ⟨y, mem_measurableAtom_self y⟩
   let points : measurableAtoms → α := fun s ↦ (h_nonempty s).some
@@ -287,7 +287,7 @@ lemma mutuallySingular_dirac_of_measure_eq_zero {x : α} {μ : Measure α} (hx :
     dirac x ⟂ₘ μ := by
   obtain ⟨s, hxs, hs, hμs⟩ := exists_measurable_superset_of_null hx
   refine ⟨sᶜ, hs.compl, ?_, by simp [hμs]⟩
-  simp [dirac_apply' _ hs.compl, hxs (mem_singleton x)]
+  simp [dirac_apply' _ hs.compl, hxs (mem_singleton_self x)]
 
 @[simp]
 lemma mutuallySingular_dirac_iff {x : α} {μ : Measure α} : dirac x ⟂ₘ μ ↔ μ {x} = 0 := by

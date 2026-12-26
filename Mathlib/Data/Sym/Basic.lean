@@ -242,7 +242,7 @@ def symEquivSym' {α : Type*} {n : ℕ} : Sym α n ≃ Sym' α n :=
 
 theorem cons_equiv_eq_equiv_cons (α : Type*) (n : ℕ) (a : α) (s : Sym α n) :
     (a :: symEquivSym' s) = symEquivSym' (a ::ₛ s) := by
-  rcases s with ⟨⟨l⟩, _⟩
+  rcases s with ⟨⟨l⟩, -⟩
   rfl
 
 instance instZeroSym : Zero (Sym α 0) :=
@@ -612,7 +612,7 @@ theorem decode_encode [DecidableEq α] (s : Sym (Option α) n.succ) : decode (en
   · simp [h]
   · simp only [decode, h, not_false_iff, encode_of_none_notMem, Embedding.some_apply, map_map,
       comp_apply, Option.some_get]
-    convert s.attach_map_coe
+    exact s.attach_map_coe
 
 @[simp]
 theorem encode_decode [DecidableEq α] (s : Sym (Option α) n ⊕ Sym α n.succ) :
@@ -621,7 +621,7 @@ theorem encode_decode [DecidableEq α] (s : Sym (Option α) n ⊕ Sym α n.succ)
   · simp
   · unfold SymOptionSuccEquiv.encode
     split_ifs with h
-    · obtain ⟨a, _, ha⟩ := Multiset.mem_map.mp h
+    · obtain ⟨a, -, ha⟩ := Multiset.mem_map.mp h
       exact Option.some_ne_none _ ha
     · congrm Sum.inr ?_
       refine map_injective (Option.some_injective _) _ ?_

@@ -91,7 +91,7 @@ theorem _root_.Ideal.span_singleton_generator (I : Ideal R) [I.IsPrincipal] :
 
 @[simp]
 theorem generator_mem (S : Submodule R M) [S.IsPrincipal] : generator S ∈ S := by
-  have : generator S ∈ span R {generator S} := subset_span (mem_singleton _)
+  have : generator S ∈ span R {generator S} := subset_span (mem_singleton_self _)
   convert this
   exact span_singleton_generator S |>.symm
 
@@ -471,7 +471,7 @@ theorem gcd_dvd_iff_exists (a b : R) {z} : gcd a b ∣ z ↔ ∃ x y, z = a * x 
   simp_rw [mul_comm a, mul_comm b, @eq_comm _ z, ← Ideal.mem_span_pair, ← span_gcd,
     Ideal.mem_span_singleton]
 
-/-- **Bézout's lemma** -/
+/-- *Bézout's lemma* -/
 theorem exists_gcd_eq_mul_add_mul (a b : R) : ∃ x y, gcd a b = a * x + b * y := by
   rw [← gcd_dvd_iff_exists]
 

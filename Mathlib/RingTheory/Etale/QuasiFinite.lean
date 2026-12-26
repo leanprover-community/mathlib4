@@ -97,10 +97,9 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
     ∃ r ∉ p, (Localization.awayMapₐ (Algebra.ofId R T) r).Finite := by
   have := PrimeSpectrum.isClosedMap_comap_of_isIntegral (algebraMap R S)
     (algebraMap_isIntegral_iff.mpr ‹_›) _ (PrimeSpectrum.isClosed_zeroLocus {g})
-  obtain ⟨_, ⟨_, ⟨r, rfl⟩, rfl⟩, hpr, hrg⟩ := PrimeSpectrum.isBasis_basic_opens
+  obtain ⟨-, ⟨-, ⟨r, rfl⟩, rfl⟩, hpr, hrg⟩ := PrimeSpectrum.isBasis_basic_opens
     |>.exists_subset_of_mem_open (a := ⟨p, ‹_›⟩) (ou := this.isOpen_compl) <| by
     rintro ⟨q, hq, e⟩
-    have : q.asIdeal.LiesOver p := ⟨congr(($e).asIdeal).symm⟩
     have : 1 ⊗ₜ g ∉ (PrimeSpectrum.preimageEquivFiber R S ⟨p, ‹_›⟩ ⟨q, e⟩).asIdeal :=
       fun h ↦ Ideal.IsPrime.ne_top' (Ideal.eq_top_of_isUnit_mem _ h hgp)
     rw [PrimeSpectrum.preimageEquivFiber_apply_asIdeal] at this
@@ -113,7 +112,7 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
     have h₂ : Function.Surjective (IsLocalization.Away.map (Localization.Away (algebraMap R S r))
         (Localization.Away (algebraMap R T r)) f.toRingHom (algebraMap R S r)) := by
       intro x
-      obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers (algebraMap R T r)) x
+      obtain ⟨x, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers (algebraMap R T r)) x
       suffices ∃ a k l, algebraMap R T r ^ (l + n) * f a =
           algebraMap R T r ^ (l + k) * x by
         simpa [(IsLocalization.mk'_surjective (.powers (algebraMap R S r))).exists,
@@ -135,8 +134,6 @@ lemma Localization.exists_finite_awayMapₐ_of_surjective_awayMapₐ
     refine IsLocalization.ringHom_ext (.powers r) (RingHom.ext fun x ↦ ?_)
     simp [Localization.awayMap, IsLocalization.Away.map, ← IsScalarTower.algebraMap_apply R T]
   · algebraize [(Localization.awayMapₐ (Algebra.ofId R T) r).toRingHom]
-    have := IsScalarTower.of_algebraMap_eq'
-      (Localization.awayMapₐ (Algebra.ofId R T) r).comp_algebraMap.symm
     refine RingHom.finiteType_algebraMap.mpr ?_
     exact .of_restrictScalars_finiteType R _ _
 
@@ -156,7 +153,7 @@ lemma Algebra.exists_notMem_and_isIntegral_forall_mem_of_ne_of_liesOver
   obtain ⟨s₁, hs₁q, hs₁⟩ := Ideal.exists_notMem_forall_mem_of_ne_of_liesOver (R := R) p q
   obtain ⟨s₂, hs₂q, hs₂⟩ := Algebra.ZariskisMainProperty.of_finiteType (R := R) q
   obtain ⟨s₃, hs₃⟩ := hs₂.2 (algebraMap _ _ s₁)
-  obtain ⟨s₃, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers s₂) s₃
+  obtain ⟨s₃, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers s₂) s₃
   obtain ⟨m, hm⟩ : ∃ m, ↑s₂ ^ m * ↑s₃ = ↑s₂ ^ m * (s₁ * ↑s₂ ^ n) := by
     simpa [IsLocalization.Away.map, IsLocalization.map_mk', IsLocalization.mk'_eq_iff_eq_mul,
       ← map_mul, ← map_pow, IsLocalization.eq_iff_exists (.powers s₂.val),
@@ -269,9 +266,7 @@ lemma Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq_aux
     exact Ideal.one_notMem _ this
   refine ⟨_, inferInstance, inferInstance, inferInstance, P, ‹_›, ‹_›, e, he, e₀, he₀, he₀e, P',
     inferInstance, P'.property.2, hP'q, heP', hP, fun P'' _ _ H ↦ ?_, fun P'' _ _ H ↦ ?_⟩
-  · have : (P'.val.comap φ.toRingHom).LiesOver P :=
-      inferInstanceAs ((P'.val.comap φ.toRingHom).LiesOver P)
-    apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
+  · apply Ideal.eq_of_comap_eq_comap_of_bijective_residueFieldMap hP
     simp only [Ideal.comap_comap, ← @AlgHom.toRingHom_restrictScalars R R',
       ← AlgHom.toRingHom_comp, Algebra.TensorProduct.map_restrictScalars_comp_includeRight]
     simp_rw [AlgHom.toRingHom_comp, ← Ideal.comap_comap, hP'q]
@@ -545,7 +540,7 @@ private lemma Algebra.exists_etale_completeOrthogonalIdempotents_forall_liesOver
           ⟨by simp [P.over_def p, Ideal.under, Ideal.comap_comap]⟩⟩).elim
     | succ n =>
     obtain ⟨q, hq, hq'⟩ := Set.nonempty_of_ncard_ne_zero (h.trans_ne (by simp))
-    obtain ⟨R', _, _, _, P, _, _, e, he, P', _, _, hP'q, heP', hpP, _, H⟩ :=
+    obtain ⟨R', _, _, _, P, _, _, e, he, P', _, _, hP'q, heP', hpP, -, H⟩ :=
       Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq p q
     have : (P.primesOver (R' ⊗[R] S ⧸ Ideal.span {e})).ncard < n + 1 := by
       let F := Ideal.fiberIsoOfBijectiveResidueField hpP (S := S)

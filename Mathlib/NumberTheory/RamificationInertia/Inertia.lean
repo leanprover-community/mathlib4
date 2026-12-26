@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extension
+the *inertia degree* `Ideal.inertiaDeg' p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Implementation notes
@@ -129,7 +129,6 @@ lemma inertiaDeg'_comap_eq (e : S ≃ₐ[R] S₁) (P : Ideal S₁) :
   by_cases h : P.LiesOver p
   · have : (comap e.toRingHom P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
     rw [inertiaDeg'_algebraMap, inertiaDeg'_algebraMap]
-    have : (comap e.toRingEquiv.toRingHom P).LiesOver p := comap_liesOver P p (e : S →ₐ[R] S₁)
     exact (Quotient.algEquivOfEqComap p e rfl).toLinearEquiv.finrank_eq
   · rw [inertiaDeg', dite_eq_right (fun eq => h ⟨(he.mp eq).symm⟩)]
     rw [inertiaDeg', dite_eq_right (fun eq => h ⟨eq.symm⟩)]
