@@ -11,6 +11,7 @@ public import Mathlib.Data.Int.WithZero
 public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.Valuation.Discrete.Basic
 public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 
@@ -25,8 +26,10 @@ We prove several properties of this valuation, including the existence of unifor
 
 * `IsDedekindDomain.HeightOneSpectrum.intValuation v` is the `v`-adic valuation on `R`.
 * `IsDedekindDomain.HeightOneSpectrum.valuation v` is the `v`-adic valuation on `K`.
-* `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K` defined as
-  `b` raised to negative `v`-adic valuation, for some `b` in `ℝ≥0`.
+* `IsDedekindDomain.HeightOneSpectrum.adicAbvOfBase v` is the `v`-adic absolute value on `K`
+  defined as `b` raised to negative `v`-adic valuation, for some `b` in `ℝ≥0`.
+* `IsDedekindDomain.HeightOneSpectrum.adicAbv v` is the `v`-adic absolute value on `K`
+  defined as the index of `v` raised to negative `v`-adic valuation.
 * `IsDedekindDomain.HeightOneSpectrum.unitValuation v` is the `v`-adic valuation on `Kˣ`, with
   values in `Multiplicative ℤ`.
 * `IsDedekindDomain.HeightOneSpectrum.unitValuationMod v n` is the `v`-adic valuation on `Kˣ`
@@ -647,8 +650,8 @@ lemma isNonarchimedean_adicAbvDef : IsNonarchimedean (α := K) (v.adicAbvDef hb)
   exact h_mono ((v.valuation _).map_add x y)
 
 /-- The `v`-adic absolute value on `K` defined as `b` raised to negative `v`-adic
-valuation, for some `b` in `ℝ≥0` -/
-def adicAbv : AbsoluteValue K ℝ where
+valuation, for some `b` in `ℝ≥0`. See  `adicAbv` for the specialization to `b = ‖v‖`. -/
+def adicAbvOfBase : AbsoluteValue K ℝ where
   toFun x := v.adicAbvDef hb x
   map_mul' _ _ := by simp [adicAbvDef]
   nonneg' _ := zero_le_coe
@@ -656,52 +659,114 @@ def adicAbv : AbsoluteValue K ℝ where
   add_le' _ _ := (isNonarchimedean_adicAbvDef v hb).add_le fun _ ↦ bot_le
 
 /-- The `v`-adic absolute value is nonarchimedean -/
-theorem isNonarchimedean_adicAbv : IsNonarchimedean (α := K) (v.adicAbv hb) :=
+theorem isNonarchimedean_adicAbvOfBase : IsNonarchimedean (α := K) (v.adicAbvOfBase hb) :=
   isNonarchimedean_adicAbvDef v hb
 
-theorem adicAbv_apply : v.adicAbv hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
+theorem adicAbvOfBase_apply :
+    v.adicAbvOfBase hb x = toNNReal (ne_zero_of_lt hb) (v.valuation K x) := rfl
 
-theorem adicAbv_lt_one_iff : v.adicAbv hb x < 1 ↔ v.valuation K x < 1 := by
-  simpa [adicAbv_apply] using toNNReal_lt_one_iff hb
+@[deprecated (since := "2026-12-23")] alias adicAbv_apply := adicAbvOfBase_apply
+
+theorem adicAbvOfBase_lt_one_iff : v.adicAbvOfBase hb x < 1 ↔ v.valuation K x < 1 := by
+  simpa [adicAbvOfBase_apply] using toNNReal_lt_one_iff hb
+
+@[deprecated (since := "2026-12-23")] alias adicAbv_lt_one_iff := adicAbvOfBase_lt_one_iff
 
 /-- The `v`-adic absolute value of `r / s : K` is the absolute value of `r` divided by the absolute
 value of `s`. -/
-theorem adicAbv_of_mk' {s : nonZeroDivisors R} :
-    v.adicAbv hb (IsLocalization.mk' K r s) = v.intAdicAbv hb r / v.intAdicAbv hb s := by
-  simp [adicAbv, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
+theorem adicAbvOfBase_of_mk' {s : nonZeroDivisors R} :
+    v.adicAbvOfBase hb (IsLocalization.mk' K r s) = v.intAdicAbv hb r / v.intAdicAbv hb s := by
+  simp [adicAbvOfBase, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
+
+@[deprecated (since := "2026-12-23")] alias adicAbv_of_mk' := adicAbvOfBase_of_mk'
 
 /-- The `v`-adic absolute value on `K` extends the `v`-adic absolute value on `R`. -/
-theorem adicAbv_of_algebraMap (r : R) : v.adicAbv hb (algebraMap R K r) = v.intAdicAbv hb r := by
-  simp [adicAbv, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
+theorem adicAbvOfBase_of_algebraMap (r : R) :
+    v.adicAbvOfBase hb (algebraMap R K r) = v.intAdicAbv hb r := by
+  simp [adicAbvOfBase, adicAbvDef, intAdicAbv, intAdicAbvDef, valuation_of_algebraMap]
 
-theorem adicAbv_coe_le_one : v.adicAbv hb (algebraMap R K r) ≤ 1 := by
-  rw [adicAbv_of_algebraMap]
+@[deprecated (since := "2026-12-23")] alias adicAbv_of_algebraMap := adicAbvOfBase_of_algebraMap
+
+theorem adicAbvOfBase_coe_le_one : v.adicAbvOfBase hb (algebraMap R K r) ≤ 1 := by
+  rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_le_one v hb r
 
-theorem adicAbv_coe_lt_one_iff : v.adicAbv hb (algebraMap R K r) < 1 ↔ r ∈ v.asIdeal := by
-  rw [adicAbv_of_algebraMap]
+theorem adicAbvOfBase_coe_lt_one_iff :
+    v.adicAbvOfBase hb (algebraMap R K r) < 1 ↔ r ∈ v.asIdeal := by
+  rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_lt_one_iff v hb r
 
-theorem adicAbv_coe_eq_one_iff : v.adicAbv hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
-  rw [adicAbv_of_algebraMap]
+theorem adicAbvOfBase_coe_eq_one_iff :
+    v.adicAbvOfBase hb (algebraMap R K r) = 1 ↔ r ∉ v.asIdeal := by
+  rw [adicAbvOfBase_of_algebraMap]
   exact intAdicAbv_eq_one_iff v hb r
 
 /-- An absolute value that is `1` on the `v`-adic units and takes the value `b⁻¹` at a uniformizer
 of `v` is the `v`-adic absolute value with base `b`. -/
-theorem eq_adicAbv_of_apply_uniformizer {f : AbsoluteValue K ℝ}
-    (h : ∀ x, v.adicAbv hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
+theorem eq_adicAbvOfBase_of_apply_uniformizer {f : AbsoluteValue K ℝ}
+    (h : ∀ x, v.adicAbvOfBase hb x = 1 → f x = 1) {π : R} (hπ : v.intValuation π = exp (-1))
     (hfπ : f (algebraMap R K π) = (b : ℝ)⁻¹) :
-    f = v.adicAbv hb := by
+    f = v.adicAbvOfBase hb := by
   ext x
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   have hxv : v.valuation K x ≠ 0 := (v.valuation K).ne_zero_iff.mpr hx
   have hb₀ : (0 : ℝ) < b := zero_lt_one.trans (mod_cast hb)
   have := h (x * algebraMap R K π ^ log (v.valuation K x)) <| by
-    simp [adicAbv_apply, valuation_of_algebraMap, hπ, toNNReal_neg_apply, hxv,
+    simp [adicAbvOfBase_apply, valuation_of_algebraMap, hπ, toNNReal_neg_apply, hxv,
       mul_inv_cancel₀ (zpow_pos hb₀ _).ne']
   rw [map_mul, map_zpow₀, hfπ, inv_zpow', zpow_neg, mul_inv_eq_one₀ (zpow_pos hb₀ _).ne'] at this
-  simp [this, adicAbv_apply, toNNReal_neg_apply _ hxv]
+  simp [this, adicAbvOfBase_apply, toNNReal_neg_apply _ hxv]
+
+@[deprecated (since := "2026-12-23")] alias eq_adicAbv_of_apply_uniformizer :=
+  eq_adicAbvOfBase_of_apply_uniformizer
+
+variable (K)
+
+/-- The base of the `v`-adic absolute value on `K` is the index of `v`. If `v` has infinite index,
+then `37` is arbitrarily picked as the base instead. -/
+def adicAbvBase : ℝ≥0 :=
+  if 1 < v.asIdeal.absNorm then v.asIdeal.absNorm else 37
+
+theorem one_lt_adicAbvBase : 1 < v.adicAbvBase := by
+  rw [adicAbvBase]
+  split_ifs with h <;> simp [h]
+
+/-- The `v`-adic absolute value on `K` defined as the index of `v` raised to negative `v`-adic
+valuation. If `v` has infinite index, then `37` is arbitrarily picked as the base instead. -/
+def adicAbv : AbsoluteValue K ℝ :=
+  v.adicAbvOfBase v.one_lt_adicAbvBase
+
+theorem adicAbv_eq_adicAbvOfBase (hv : 1 < (v.asIdeal.absNorm : ℝ≥0)) {x : K} :
+    adicAbv K v x = v.adicAbvOfBase hv x := by
+  simp [adicAbv, adicAbvBase, (mod_cast hv : 1 < v.asIdeal.absNorm)]
+
+theorem adicAbv_coe_le_one (x : R) : adicAbv K v (algebraMap R K x) ≤ 1 :=
+  v.adicAbvOfBase_coe_le_one v.one_lt_adicAbvBase x
+
+theorem adicAbv_coe_lt_one_iff (x : R) : adicAbv K v (algebraMap R K x) < 1 ↔ x ∈ v.asIdeal :=
+  v.adicAbvOfBase_coe_lt_one_iff v.one_lt_adicAbvBase x
+
+theorem adicAbv_coe_eq_one_iff (x : R) : adicAbv K v (algebraMap R K x) = 1 ↔ x ∉ v.asIdeal :=
+  v.adicAbvOfBase_coe_eq_one_iff v.one_lt_adicAbvBase x
+
+/-- The `v`-adic absolute value is nonarchimedean. -/
+theorem isNonarchimedean_adicAbv : IsNonarchimedean (adicAbv K v) :=
+  v.isNonarchimedean_adicAbvOfBase v.one_lt_adicAbvBase
+
+/-- The `v`-adic absolute value satisfies the ultrametric inequality. -/
+theorem adicAbv_add_le_max (x y : K) :
+    adicAbv K v (x + y) ≤ (adicAbv K v x) ⊔ (adicAbv K v y) := isNonarchimedean_adicAbv K v x y
+
+/-- The `v`-adic absolute value of a natural number is `≤ 1`. -/
+theorem adicAbv_natCast_le_one (n : ℕ) : adicAbv K v n ≤ 1 :=
+  (isNonarchimedean_adicAbv K v).apply_natCast_le_one (map_zero_le (adicAbv K v) 1)
+  (map_one (adicAbv K v))
+
+/-- The `v`-adic absolute value of an integer is `≤ 1`. -/
+theorem adicAbv_intCast_le_one (n : ℤ) : adicAbv K v n ≤ 1 :=
+  (isNonarchimedean_adicAbv K v).apply_intCast_le_one (map_zero_le (adicAbv K v) 1)
+  (map_one (adicAbv K v)) (map_neg_eq_map (adicAbv K v))
 
 end AbsoluteValue
 
