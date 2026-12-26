@@ -98,17 +98,13 @@ theorem analyticAt {d : 𝕜 → ℤ} {x : 𝕜} (h : 0 ≤ d x) :
   · apply AnalyticAt.fun_zpow (by fun_prop)
     rwa [sub_ne_zero]
 
-theorem eq_zero_iff {d : 𝕜 → ℤ} {x : 𝕜} (h : d.HasFiniteSupport) :
-    factorizedRational d x = 0 ↔ d x ≠ 0 := by
-  rw [finprod_eq_fun h, finprod_eq_zero_iff]
-  · simp [sub_eq_zero]
-  · refine h.subset ?_
-    simp +contextual [not_imp_not]
-
-theorem eq_zero_iff' {d : 𝕜 → ℤ} {x : 𝕜} :
+theorem eq_zero_iff {d : 𝕜 → ℤ} {x : 𝕜} :
     factorizedRational d x = 0 ↔ d.HasFiniteSupport ∧ d x ≠ 0 := by
   by_cases h : d.HasFiniteSupport
-  · simp [eq_zero_iff h, h]
+  · rw [finprod_eq_fun h, finprod_eq_zero_iff]
+    · simp [sub_eq_zero, h]
+    · refine h.subset ?_
+      simp +contextual [not_imp_not]
   · simp [eq_one_of_not_hasFiniteSupport, h]
 
 /--
@@ -116,7 +112,7 @@ Factorized rational functions are non-zero wherever the exponent is zero.
 -/
 theorem ne_zero {d : 𝕜 → ℤ} {x : 𝕜} (h : d x = 0) :
     factorizedRational d x ≠ 0 := by
-  simp [eq_zero_iff', h]
+  simp [eq_zero_iff, h]
 
 set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
@@ -208,11 +204,14 @@ theorem meromorphicOrderAt_ne_top {z : 𝕜} (d : 𝕜 → ℤ) :
 /--
 If `D` is a divisor, then the divisor of the factorized rational function equals `D`.
 -/
-theorem divisor {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
+theorem divisor_eq {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
     MeromorphicOn.divisor (factorizedRational D) U = D := by
   ext z
   by_cases hz : z ∈ U
   <;> simp [(meromorphicNFOn D U).meromorphicOn, hz, meromorphicOrderAt_eq D hD]
+
+@[deprecated (since := "2026-12-25")]
+protected alias divisor := divisor_eq
 
 theorem logDeriv_eq_sum {d : 𝕜 → ℤ} {s : Finset 𝕜} {x : 𝕜} (hx : d x = 0) (hs : d.support ⊆ s) :
     logDeriv (factorizedRational d) x = ∑ y ∈ s, d y / (x - y) := by
@@ -402,55 +401,59 @@ We provide analogous results for functions of the form `log ‖meromorphic‖`.
 TODO: Identify some of the terms that appear in the decomposition.
 -/
 
-theorem MeromorphicOn.extract_zeros_poles_eqOn {f : 𝕜 → E} (h₁f : MeromorphicOn f U)
+open MeromorphicOn in
+theorem MeromorphicNFOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicNFOn f U)
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
     ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
-      EqOn f (factorizedRational (divisor f U) • g) {z | z ∈ U → AnalyticAt 𝕜 f z} := by
+      ∀ z, f z = factorizedRational (divisor f U) z • g z := by
   -- Take `g` as the inverse of the Laurent polynomial defined below, converted to a meromorphic
   -- function in normal form. Then check all the properties.
   let φ := factorizedRational (divisor f U)
-  have hφ : MeromorphicOn φ U := (meromorphicNFOn (divisor f U) U).meromorphicOn
+  have hφ : MeromorphicNFOn φ U := meromorphicNFOn (divisor f U) U
   let g := toMeromorphicNFOn (φ⁻¹ • f) U
-  have hg : MeromorphicNFOn g U := by apply meromorphicNFOn_toMeromorphicNFOn
-  have hφf : MeromorphicOn (φ⁻¹ • f) U := hφ.inv.smul h₁f
-  refine ⟨g, ?_, ?_, ?_⟩
-  · -- AnalyticOnNhd 𝕜 g U
-    rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_of_toMeromorphicNFOn hφf,
-      divisor_smul hφ.inv h₁f _ h₂f, divisor_inv, Function.FactorizedRational.divisor h₃f,
+  have hφf : MeromorphicOn (φ⁻¹ • f) U := hφ.meromorphicOn.inv.smul h₁f.meromorphicOn
+  have hga : AnalyticOnNhd 𝕜 g U := by
+    have hg : MeromorphicNFOn g U := meromorphicNFOn_toMeromorphicNFOn _ _
+    rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_toMeromorphicNFOn,
+      divisor_smul hφ.meromorphicOn.inv h₁f.meromorphicOn _ h₂f, divisor_inv, divisor_eq h₃f,
       neg_add_cancel]
-    intro z hz
-    simpa [meromorphicOrderAt_inv] using meromorphicOrderAt_ne_top (divisor f U)
+    simp [φ, meromorphicOrderAt_ne_top]
+  refine ⟨g, hga, ?_, ?_⟩
   · -- ∀ u ∈ U, g u ≠ 0
     intro u hu
-    rw [← (hg hu).meromorphicOrderAt_eq_zero_iff, ← meromorphicOrderAt_congr
-        (toMeromorphicNFOn_eq_self_on_nhdsNE hφf hu).symm,
-      meromorphicOrderAt_smul (hφ u hu).inv (h₁f u hu), meromorphicOrderAt_inv,
-      meromorphicOrderAt_eq _ h₃f]
-    simp only [h₁f, hu, divisor_apply]
-    lift meromorphicOrderAt f u to ℤ using (h₂f u hu) with n hn
-    rw [WithTop.untop₀_coe, ← WithTop.LinearOrderedAddCommGroup.coe_neg, ← WithTop.coe_add]
-    simp
-  · -- EqOn f (factorizedRational (divisor f U) • g) {z | z ∈ U → AnalyticAt 𝕜 f z}
-    intro z hz
-    by_cases hfz₀ : f z = 0
-    · by_cases hzU : z ∈ U
-      · have hd : divisor f U z ≠ 0 := by
-          simpa [(hz hzU).divisor_apply h₁f hzU, analyticOrderNatAt_eq_zero, hz hzU, hfz₀,
-            ← pure_sup_nhdsNE, EventuallyEq, meromorphicOrderAt_eq_top_iff] using h₂f z hzU
-        have hφ : factorizedRational (divisor f U) z = 0 := by simp [eq_zero_iff h₃f, hd]
-        simp [*]
-      · simp [g, toMeromorphicNFOn_eq_self_on_compl hφf hzU, hfz₀]
-    · have hφz : φ z ≠ 0 := by
-        refine ne_zero ?_
-        by_cases hzU : z ∈ U
-        · rw [(hz hzU).divisor_apply h₁f hzU, Nat.cast_eq_zero, analyticOrderNatAt_eq_zero]
-          simp [hfz₀]
-        · exact (divisor f U).apply_eq_zero_of_notMem hzU
-      have : g z = (φ z)⁻¹ • f z := (toMeromorphicNFOn_apply_eq_self hφf).mpr fun hzU ↦ ?_
-      · rw [Pi.smul_apply', this, smul_inv_smul₀ hφz]
-      · refine .smul_analytic (hz hzU).meromorphicNFAt ((analyticAt ?_).inv hφz) ?_
-        · exact (hz hzU).divisor_nonneg
-        · simpa
+    rw [← hga.meromorphicNFOn hu |>.meromorphicOrderAt_eq_zero_iff,
+      meromorphicOrderAt_toMeromorphicNFOn hφf hu,
+      meromorphicOrderAt_smul (hφ.meromorphicOn u hu).inv (h₁f.meromorphicOn u hu),
+      meromorphicOrderAt_inv, meromorphicOrderAt_eq _ h₃f,
+      h₁f.meromorphicOn.divisor_apply hu, WithTop.coe_untop₀_of_ne_top (h₂f u hu),
+      LinearOrderedAddCommGroupWithTop.neg_add_cancel_of_ne_top (h₂f u hu)]
+  · -- ∀ z, toMeromorphicNFOn f U z = factorizedRational (divisor f U) z • g z
+    intro z
+    by_cases hφ₀ : φ z = 0
+    · suffices f z = 0 by simp_all [φ]
+      classical
+      simp_all [φ, eq_zero_iff, divisor_def, (h₁f _).meromorphicOrderAt_eq_zero_iff]
+    · simp only [g, φ]
+      rw [(toMeromorphicNFOn_apply_eq_self hφf).mpr, Pi.smul_apply', Pi.inv_apply,
+        smul_inv_smul₀ hφ₀]
+      · intro hzU
+        refine (hφ hzU).inv.smul (h₁f hzU) ?_
+        simp [(hφ hzU).meromorphicOrderAt_eq_zero_iff, *]
+
+/--
+If `f` is meromorphic on an open set `U`, if `f` is nowhere locally constant zero,
+and if the support of the divisor of `f` is finite,
+then there exists an analytic function `g` on `U` without zeros
+such that `f` is equal to the product of `g` and the
+factorized rational function associated with the divisor of `f`
+at all points outside `U` and all points of `U`, where `f` is in the normal form.
+-/
+theorem MeromorphicOn.extract_zeros_poles_toMeromorphicNFOn_eq {f : 𝕜 → E} (h₁f : MeromorphicOn f U)
+    (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
+    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
+      ∀ z, toMeromorphicNFOn f U z = factorizedRational (divisor f U) z • g z := by
+  simpa using (meromorphicNFOn_toMeromorphicNFOn f U).extract_zeros_poles (by simp +contextual [*])
+    (by simpa)
 
 /--
 If `f` is meromorphic on an open set `U`, if `f` is nowhere locally constant zero, and if the
@@ -462,9 +465,10 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
     ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
       f =ᶠ[codiscreteWithin U] factorizedRational (divisor f U) • g := by
-  rcases h₁f.extract_zeros_poles_eqOn h₂f h₃f with ⟨g, hga, hg₀, hfg⟩
-  refine ⟨g, hga, hg₀, hfg.eventuallyEq_of_mem ?_⟩
-  filter_upwards [analyticAt_mem_codiscreteWithin h₁f] with _ h _ using h
+  rcases h₁f.extract_zeros_poles_toMeromorphicNFOn_eq h₂f h₃f with ⟨g, hga, hg₀, hfg⟩
+  refine ⟨g, hga, hg₀, ?_⟩
+  filter_upwards [toMeromorphicNFOn_eventuallyEq_codiscreteWithin h₁f] with z hz
+    using hz.symm.trans (hfg z)
 
 /--
 In the setting of `MeromorphicOn.extract_zeros_poles`, the logarithmic derivative of `f`
@@ -478,11 +482,16 @@ theorem MeromorphicOn.extract_zeros_poles_logDeriv [CompleteSpace 𝕜] {f : �
     ∃ g : 𝕜 → 𝕜, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
       ∀ x ∈ U, AnalyticAt 𝕜 f x → f x ≠ 0 →
         logDeriv f x = ∑ y ∈ s, divisor f U y / (x - y) + logDeriv g x := by
-  rcases h₁f.extract_zeros_poles_eqOn h₂f (s.finite_toSet.subset hs) with ⟨g, hga, hg₀, hfg⟩
+  rcases h₁f.extract_zeros_poles_toMeromorphicNFOn_eq h₂f (s.finite_toSet.subset hs)
+    with ⟨g, hga, hg₀, hfg⟩
   refine ⟨g, hga, hg₀, fun x hxU hfx hfx₀ ↦ ?_⟩
   have hdx : divisor f U x = 0 := hfx.divisor_eq_zero hfx₀
-  have hfg' : f =ᶠ[𝓝 x] factorizedRational (divisor f U) * g :=
-    hfg.eventuallyEq_of_mem <| hfx.eventually_analyticAt.mono fun _ h _ ↦ h
+  have hfg' : f =ᶠ[𝓝 x] factorizedRational (divisor f U) * g := by
+    filter_upwards [eventually_nhdsWithin_iff.mp (h₁f.eventually_analyticAt hxU)] with y hfy
+    refine .trans ((toMeromorphicNFOn_apply_eq_self h₁f).mpr fun hyU ↦ ?_).symm (hfg y)
+    rcases eq_or_ne y x with rfl | hyx
+    · exact hfx.meromorphicNFAt
+    · exact (hfy ⟨hyU, hyx⟩).meromorphicNFAt
   rw [(logDeriv_congr_nhds hfg').eq_of_nhds, logDeriv_mul,
     Function.FactorizedRational.logDeriv_eq_sum hdx hs]
   · exact Function.FactorizedRational.ne_zero hdx

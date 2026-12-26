@@ -72,7 +72,7 @@ lemma divisor_apply {f : 𝕜 → E} (hf : MeromorphicOn f U) (hz : z ∈ U) :
 
 /-- The divisor of a function `f` evaluates to zero if `f` is not meromorphic. -/
 @[simp] theorem divisor_eq_zero_of_not_meromorphicOn {f : 𝕜 → E} (hf : ¬ MeromorphicOn f U) :
-    divisor f U z = 0 := by
+    divisor f U = 0 := by
   unfold divisor
   aesop
 
@@ -102,14 +102,8 @@ lemma _root_.AnalyticOnNhd.divisor_apply {f : 𝕜 → E} (hf : AnalyticOnNhd �
     divisor f U z = analyticOrderNatAt f z :=
   (hf z hz).divisor_apply hf.meromorphicOn hz
 
-/-- If `s ⊆ t` and `f` has no zeros in `t \ s`,
-then the total orders of vanishing of `f` on `s` and on `t` are equal. -/
-theorem _root_.finsum_mem_analyticOrderNatAt_eq_of_subset {f : 𝕜 → E} {s t : Set 𝕜}
-    (hst : s ⊆ t) (h : ∀ z ∈ t \ s, f z ≠ 0) :
-    ∑ᶠ z ∈ s, analyticOrderNatAt f z = ∑ᶠ z ∈ t, analyticOrderNatAt f z := by
-  refine finsum_mem_inter_support_eq' _ _ _ fun z hz ↦ ⟨(hst ·), fun hzt ↦ ?_⟩
-  by_contra hzs
-  exact hz <| analyticOrderNatAt_eq_zero.2 <| .inr <| .inl <| h z ⟨hzt, hzs⟩
+@[deprecated (since := "2026-12-25")]
+alias AnalyticOnNhd.divisor_apply := _root_.AnalyticOnNhd.divisor_apply
 
 /-- For a function analytic on a neighborhood of `U`,
 the sum of its orders of vanishing over `U` is equal to the sum of the values of its divisor. -/
