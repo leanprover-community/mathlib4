@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Cos
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 /-!
-# Enclosures of `π` for interval_dyadic_real
+# Enclosures of `π` for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.pi`.

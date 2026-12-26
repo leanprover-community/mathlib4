@@ -21,7 +21,7 @@ in an evident way.
 
 See the file `Mathlib/CategoryTheory/Monad/Algebra.lean` for a general version, as well as the
 following link.
-https://ncatlab.org/nlab/show/monad
+{url}`https://ncatlab.org/nlab/show/monad`
 
 This file proves the equivalence between the category of _compact Hausdorff topological spaces_
 and the category of algebras for the _ultrafilter monad_.
@@ -66,8 +66,8 @@ We also add wrappers around structures which already exist. Here are the main on
 
 ## References
 
-- [E. Manes, *Algebraic theories*][manes1976]
-- https://ncatlab.org/nlab/show/ultrafilter
+* {cite "manes1976"}[E. Manes, _Algebraic theories_]
+* {url}`https://ncatlab.org/nlab/show/ultrafilter`
 -/
 
 @[expose] public section
@@ -209,7 +209,7 @@ private theorem subset_cl {X : Compactum} (A : Set X) : A ⊆ cl A := fun a ha =
   ⟨X.incl a, ha, by simp⟩
 
 private theorem cl_cl {X : Compactum} (A : Set X) : cl (cl A) ⊆ cl A := by
-  rintro _ ⟨F, hF, rfl⟩
+  rintro - ⟨F, hF, rfl⟩
   -- Notation to be used in this proof.
   let fsu := Finset (Set (Ultrafilter X))
   let ssu := Set (Set (Ultrafilter X))

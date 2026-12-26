@@ -10,8 +10,6 @@ public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.Tactic.SuppressCompilation
 
-import Mathlib.RingTheory.IsTensorProduct
-
 /-!
 # The module of Kähler differentials
 
@@ -61,7 +59,7 @@ variable (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The kernel of the multiplication map `S ⊗[R] S →ₐ[R] S`. -/
 abbrev KaehlerDifferential.ideal : Ideal (S ⊗[R] S) :=
-  RingHom.ker ((TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S)
+  (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).ker
 
 variable {S}
 
@@ -97,7 +95,7 @@ theorem Derivation.tensorProductTo_mul (D : Derivation R S M) (x y : S ⊗[R] S)
     TensorProduct.lmul'_apply_tmul]
   dsimp
   rw [D.leibniz]
-  simp only [smul_smul, smul_add, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
+  simp [smul_smul, mul_comm (x * y) x₁, mul_right_comm x₁ x₂, ← mul_assoc]
 
 variable (R S)
 
@@ -107,11 +105,11 @@ theorem KaehlerDifferential.submodule_span_range_eq_ideal :
       (KaehlerDifferential.ideal R S).restrictScalars S := by
   apply le_antisymm
   · rw [Submodule.span_le]
-    rintro _ ⟨s, rfl⟩
+    rintro - ⟨s, rfl⟩
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · rintro x (hx : _ = _)
     have : x - TensorProduct.lmul' (S := S) R x ⊗ₜ[R] (1 : S) = x := by
-      rw [← RingHom.coe_coe, hx, TensorProduct.zero_tmul, sub_zero]
+      rw [← AlgHom.coe_toRingHom, hx, TensorProduct.zero_tmul, sub_zero]
     rw [← this]
     clear this hx
     refine TensorProduct.inductionOn x ?_ ?_
@@ -131,7 +129,7 @@ theorem KaehlerDifferential.span_range_eq_ideal :
       KaehlerDifferential.ideal R S := by
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro _ ⟨s, rfl⟩
+    rintro - ⟨s, rfl⟩
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal _ _
   · change (KaehlerDifferential.ideal R S).restrictScalars S ≤ (Ideal.span _).restrictScalars S
     rw [← KaehlerDifferential.submodule_span_range_eq_ideal, Ideal.span]
@@ -262,7 +260,7 @@ theorem KaehlerDifferential.span_range_derivation :
   -- TODO: this proof looks like we're reinventing `Submodule.span_le`.
   -- I'm not sure what's the RHS here though.
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     refine ⟨KaehlerDifferential.one_smul_sub_smul_one_mem_ideal R x, ?_⟩
     apply Submodule.subset_span
     exact ⟨x, KaehlerDifferential.DLinearMap_apply R S x⟩
@@ -279,7 +277,7 @@ lemma KaehlerDifferential.subsingleton_of_surjective (h : Function.Surjective (a
   suffices (⊤ : Submodule S Ω[S⁄R]) ≤ ⊥ from
     (subsingleton_iff_forall_eq 0).mpr fun y ↦ this trivial
   rw [← KaehlerDifferential.span_range_derivation, Submodule.span_le]
-  rintro _ ⟨x, rfl⟩; obtain ⟨x, rfl⟩ := h x; simp
+  rintro - ⟨x, rfl⟩; obtain ⟨x, rfl⟩ := h x; simp
 
 variable {R S}
 
@@ -295,7 +293,7 @@ def Derivation.liftKaehlerDifferential (D : Derivation R S M) : Ω[S⁄R] →ₗ
     · rintro x hx y -
       rw [RingHom.mem_ker] at hx
       dsimp
-      rw [Derivation.tensorProductTo_mul, ← RingHom.coe_coe, hx, y.prop, zero_smul, zero_smul,
+      rw [Derivation.tensorProductTo_mul, ← AlgHom.coe_toRingHom, hx, y.prop, zero_smul, zero_smul,
         zero_add]
     · intro x y ex ey; rw [map_add, ex, ey, zero_add]
 
@@ -325,7 +323,7 @@ theorem Derivation.liftKaehlerDifferential_unique (f f' : Ω[S⁄R] →ₗ[S] M)
   have : x ∈ Submodule.span S (Set.range <| KaehlerDifferential.D R S) := by
     rw [KaehlerDifferential.span_range_derivation]; trivial
   refine Submodule.span_induction ?_ ?_ ?_ ?_ this
-  · rintro _ ⟨x, rfl⟩; congrm $hf x
+  · rintro - ⟨x, rfl⟩; congrm $hf x
   · rw [map_zero, map_zero]
   · intro x y _ _ hx hy; rw [map_add, map_add, hx, hy]
   · intro a x _ e; simp [e]
@@ -367,7 +365,7 @@ def KaehlerDifferential.quotientCotangentIdealRingEquiv :
     (S ⊗ S ⧸ KaehlerDifferential.ideal R S ^ 2) ⧸ (KaehlerDifferential.ideal R S).cotangentIdeal ≃+*
       S := by
   have : Function.RightInverse (TensorProduct.includeLeft (R := R) (S := R) (A := S) (B := S))
-      (↑(TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S) : S ⊗[R] S →+* S) := by
+      (TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom := by
     intro x; rw [AlgHom.coe_toRingHom, ← AlgHom.comp_apply, TensorProduct.lmul'_comp_includeLeft]
     rfl
   refine (Ideal.quotCotangent _).trans ?_
@@ -442,10 +440,10 @@ theorem KaehlerDifferential.ideal_fg [EssFiniteType R S] :
   use (EssFiniteType.finset R S).image (fun s ↦ (1 : S) ⊗ₜ[R] s - s ⊗ₜ[R] (1 : S))
   apply le_antisymm
   · rw [Finset.coe_image, Ideal.span_le]
-    rintro _ ⟨x, _, rfl⟩
+    rintro - ⟨x, -, rfl⟩
     exact KaehlerDifferential.one_smul_sub_smul_one_mem_ideal R x
   · rw [← KaehlerDifferential.span_range_eq_ideal, Ideal.span_le]
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     let I : Ideal (S ⊗[R] S) := Ideal.span
       ((EssFiniteType.finset R S).image (fun s ↦ (1 : S) ⊗ₜ[R] s - s ⊗ₜ[R] (1 : S)))
     change _ - _ ∈ I
@@ -573,7 +571,7 @@ theorem KaehlerDifferential.kerTotal_eq :
     rw [← KaehlerDifferential.derivationQuotKerTotal_lift_comp_linearCombination]
     exact LinearMap.ker_le_ker_comp _ _
   · rw [KaehlerDifferential.kerTotal, Submodule.span_le]
-    rintro _ ((⟨⟨x, y⟩, rfl⟩ | ⟨⟨x, y⟩, rfl⟩) | ⟨x, rfl⟩) <;> simp [LinearMap.mem_ker]
+    rintro - ((⟨⟨x, y⟩, rfl⟩ | ⟨⟨x, y⟩, rfl⟩) | ⟨x, rfl⟩) <;> simp [LinearMap.mem_ker]
 
 theorem KaehlerDifferential.linearCombination_surjective :
     Function.Surjective (Finsupp.linearCombination S (KaehlerDifferential.D R S)) := by
@@ -604,7 +602,7 @@ theorem KaehlerDifferential.quotKerTotalEquiv_symm_comp_D :
     (KaehlerDifferential.quotKerTotalEquiv R S).symm.toLinearMap.compDer
         (KaehlerDifferential.D R S) =
       KaehlerDifferential.derivationQuotKerTotal R S := by
-  convert! (KaehlerDifferential.derivationQuotKerTotal R S).liftKaehlerDifferential_comp
+  exact (KaehlerDifferential.derivationQuotKerTotal R S).liftKaehlerDifferential_comp
 
 end Presentation
 
@@ -736,7 +734,7 @@ theorem KaehlerDifferential.map_surjective_of_surjective
   rw [← LinearMap.range_eq_top, _root_.eq_top_iff,
     ← @Submodule.restrictScalars_top A B, ← span_range_derivation,
     Submodule.restrictScalars_span _ _ h, Submodule.span_le]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨y, rfl⟩ := h x
   rw [← KaehlerDifferential.map_D R S A B]
   exact ⟨_, rfl⟩
@@ -760,7 +758,7 @@ theorem KaehlerDifferential.mapBaseChange_tmul (x : B) (y : Ω[A⁄R]) :
 lemma KaehlerDifferential.range_mapBaseChange :
     LinearMap.range (mapBaseChange R A B) = LinearMap.ker (map R A B B) := by
   apply le_antisymm
-  · rintro _ ⟨x, rfl⟩
+  · rintro - ⟨x, rfl⟩
     induction x with
     | tmul r s =>
       obtain ⟨x, rfl⟩ := linearCombination_surjective _ _ s
@@ -795,7 +793,7 @@ noncomputable
 def KaehlerDifferential.kerToTensor :
     RingHom.ker (algebraMap A B) →ₗ[A] B ⊗[A] Ω[A⁄R] where
   toFun x := 1 ⊗ₜ D R A x
-  map_add' x y := by simp only [Submodule.coe_add, map_add, TensorProduct.tmul_add]
+  map_add' x y := by simp [TensorProduct.tmul_add]
   map_smul' r x := by simp only [SetLike.val_smul, smul_eq_mul, Derivation.leibniz,
     TensorProduct.tmul_add, TensorProduct.tmul_smul, TensorProduct.smul_tmul', ←
     algebraMap_eq_smul_one, RingHom.mem_ker.mp x.prop, TensorProduct.zero_tmul, add_zero,
@@ -848,8 +846,8 @@ theorem KaehlerDifferential.range_kerCotangentToTensor
     simp only [LinearMap.mem_range]
     simp only [map_sum, Finsupp.linearCombination_single]
     have : ∑ i ∈ x.support with algebraMap A B i = c, x i ∈ RingHom.ker (algebraMap A B) := by
-      simpa [Finsupp.mapDomain, Finsupp.sum, Finsupp.finsetSum_apply, RingHom.mem_ker,
-        Finsupp.single_apply, ← Finset.sum_filter] using congr($hx c)
+      simpa [Finsupp.mapDomain, Finsupp.sum, sum_apply, RingHom.mem_ker, Finsupp.single_apply,
+        ← Finset.sum_filter, eq_comm] using congr($hx c)
     obtain ⟨a, ha⟩ := h c
     use ∑ i ∈ {i ∈ x.support | algebraMap A B i = c}.attach, x i • Ideal.toCotangent _ ⟨i - a, ?_⟩
     · simp only [map_sum, LinearMapClass.map_smul, kerCotangentToTensor_toCotangent, map_sub]

@@ -96,7 +96,7 @@ variable {X}
 /-- `coeff x` is the additive group homomorphism `FreeAddCommGroup X →+ ℤ`
 that sends `a` to the multiplicity of `x : X` in `a`. -/
 def coeff (x : X) : FreeAddCommGroup X →+ ℤ :=
-  (Finsupp.applyAddHom x).comp toFinsupp
+  (FunLike.evalAddMonoidHom (X →₀ ℤ) x).comp toFinsupp
 
 /-- `support a` for `a : FreeAddCommGroup X` is the finite set of `x : X`
 that occur in the formal sum `a`. -/
@@ -114,7 +114,7 @@ theorem notMem_support_iff (x : X) (a : FreeAddCommGroup X) : x ∉ a.support �
 
 @[simp]
 theorem support_zero : support (0 : FreeAddCommGroup X) = ∅ := by
-  simp only [support, Finsupp.support_zero, map_zero]
+  simp [support]
 
 @[simp]
 theorem support_of (x : X) : support (of x) = {x} := by
@@ -122,7 +122,7 @@ theorem support_of (x : X) : support (of x) = {x} := by
 
 @[simp]
 theorem support_neg (a : FreeAddCommGroup X) : support (-a) = support a := by
-  simp only [support, map_neg, Finsupp.support_neg]
+  simp [support]
 
 @[simp]
 theorem support_zsmul (k : ℤ) (h : k ≠ 0) (a : FreeAddCommGroup X) :

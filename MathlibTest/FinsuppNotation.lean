@@ -4,6 +4,9 @@ public meta import Mathlib.Data.Finsupp.Notation
 public meta import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Data.DFinsupp.Notation -- to ensure it does not interfere
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 example : (fun₀ | 1 => 3) 1 = 3 := by
   simp
 
@@ -56,7 +59,7 @@ info: fun₀
 
 end PrettyPrinter
 
-/-! ## (computable) number theory examples -/
+/-! # (computable) number theory examples -/
 
 /-- info: fun₀ | 2 => 2 | 7 => 1 -/
 #guard_msgs in

@@ -39,7 +39,7 @@ abbreviation for `WeierstrassCurve` that can be converted using `WeierstrassCurv
 
 ## References
 
-[J Silverman, _The Arithmetic of Elliptic Curves_][silverman2009]
+{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -310,23 +310,25 @@ lemma baseChange_polynomial : (W⁄B).polynomial = (W⁄A).polynomial.map (mapRi
 variable {W} in
 lemma Equation.baseChange {x y : A} (h : (W⁄A).Equation x y) : (W⁄B).Equation (f x) (f y) := by
   convert Equation.map f.toRingHom h using 1
-  rw [AlgHom.toRingHom_eq_coe, map_baseChange]
+  rw [map_baseChange]
 
 variable {f} in
 lemma baseChange_equation (hf : Function.Injective f) (x y : A) :
     (W⁄B).Equation (f x) (f y) ↔ (W⁄A).Equation x y := by
-  rw [← map_equation _ hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
+  rw [← map_equation _ hf, map_baseChange, AlgHom.coe_toRingHom]
 
-lemma baseChange_polynomialX : (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f) := by
+lemma baseChange_polynomialX :
+    (W⁄B).polynomialX = (W⁄A).polynomialX.map (mapRingHom f) := by
   rw [← map_polynomialX, map_baseChange]
 
-lemma baseChange_polynomialY : (W⁄B).polynomialY = (W⁄A).polynomialY.map (mapRingHom f) := by
+lemma baseChange_polynomialY :
+    (W⁄B).polynomialY = (W⁄A).polynomialY.map (mapRingHom f) := by
   rw [← map_polynomialY, map_baseChange]
 
 variable {f} in
 lemma baseChange_nonsingular (hf : Function.Injective f) (x y : A) :
     (W⁄B).Nonsingular (f x) (f y) ↔ (W⁄A).Nonsingular x y := by
-  rw [← map_nonsingular _ hf, AlgHom.toRingHom_eq_coe, map_baseChange, RingHom.coe_coe]
+  rw [← map_nonsingular _ hf, map_baseChange, AlgHom.coe_toRingHom]
 
 end Affine
 

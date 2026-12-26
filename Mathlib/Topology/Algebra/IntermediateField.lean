@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.Topology.Algebra.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuous actions related to intermediate fields
 
@@ -20,6 +17,14 @@ in earlier file `Mathlib/Topology/Algebra/Field.lean` as the subspace topology.
 -/
 
 public section
+
+/-- A subfield of a topological field is dense if and only if its topological closure is the entire
+field. -/
+theorem Subfield.dense_iff_topologicalClosure_eq_top {α : Type*} [Field α] [TopologicalSpace α]
+    [IsTopologicalDivisionRing α] {s : Subfield α} :
+    Dense (s : Set α) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
     [TopologicalSpace L] [IsTopologicalRing L]

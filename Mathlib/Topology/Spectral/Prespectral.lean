@@ -10,9 +10,6 @@ public import Mathlib.Topology.Sets.Compacts
 public import Mathlib.Topology.Sets.OpenCover
 public import Mathlib.Topology.Spectral.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Prespectral spaces
 
@@ -71,7 +68,7 @@ lemma PrespectralSpace.of_isInducing [PrespectralSpace Y]
     (f : X → Y) (hf : IsInducing f) (hf' : IsSpectralMap f) : PrespectralSpace X :=
   .of_isTopologicalBasis (hf.isTopologicalBasis PrespectralSpace.isTopologicalBasis) <| by
     simp only [Set.mem_image, Set.mem_ofPred_eq, forall_exists_index, and_imp]
-    rintro _ U h₁ h₂ rfl
+    rintro - U h₁ h₂ rfl
     exact hf'.isCompact_preimage_of_isOpen h₁ h₂
 
 lemma PrespectralSpace.of_isClosedEmbedding [PrespectralSpace Y]

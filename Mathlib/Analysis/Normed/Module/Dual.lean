@@ -22,7 +22,7 @@ In this file we study polar sets in the strong dual `StrongDual` of a normed spa
 
 ## References
 
-* [Conway, John B., A course in functional analysis][conway1990]
+* {cite "conway1990"}[Conway, John B., A course in functional analysis]
 
 ## Tags
 
@@ -65,16 +65,8 @@ a small scalar multiple of `x'` is in `polar 𝕜 s`. -/
 theorem smul_mem_polar {s : Set E} {x' : StrongDual 𝕜 E} {c : 𝕜} (hc : ∀ z, z ∈ s → ‖x' z‖ ≤ ‖c‖) :
     c⁻¹ • x' ∈ StrongDual.polar 𝕜 s := by
   by_cases c_zero : c = 0
-  · simp only [c_zero, inv_zero, zero_smul]
-    exact (topDualPairing 𝕜 E).flip.zero_mem_polar _
-  have eq : ∀ z, ‖c⁻¹ • x' z‖ = ‖c⁻¹‖ * ‖x' z‖ := fun z => norm_smul c⁻¹ _
-  have le : ∀ z, z ∈ s → ‖c⁻¹ • x' z‖ ≤ ‖c⁻¹‖ * ‖c‖ := by
-    intro z hzs
-    rw [eq z]
-    grw [hc z hzs]
-  have cancel : ‖c⁻¹‖ * ‖c‖ = 1 := by
-    simp only [c_zero, norm_eq_zero, Ne, not_false_iff, inv_mul_cancel₀, norm_inv]
-  rwa [cancel] at le
+  · simp [c_zero]
+  · exact (LinearMap.inv_smul_mem_polar_iff _ c_zero).mpr hc
 
 theorem polar_ball_subset_closedBall_div {c : 𝕜} (hc : 1 < ‖c‖) {r : ℝ} (hr : 0 < r) :
     StrongDual.polar 𝕜 (ball (0 : E) r) ⊆ closedBall (0 : StrongDual 𝕜 E) (‖c‖ / r) := by

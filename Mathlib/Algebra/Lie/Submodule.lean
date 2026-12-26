@@ -15,11 +15,11 @@ use it to define various important operations, notably the Lie span of a subset 
 
 ## Main definitions
 
-  * `LieSubmodule`
-  * `LieSubmodule.wellFounded_of_noetherian`
-  * `LieSubmodule.lieSpan`
-  * `LieSubmodule.map`
-  * `LieSubmodule.comap`
+* `LieSubmodule`
+* `LieSubmodule.wellFounded_of_noetherian`
+* `LieSubmodule.lieSpan`
+* `LieSubmodule.map`
+* `LieSubmodule.comap`
 
 ## Tags
 
@@ -214,7 +214,7 @@ variable {R M}
 theorem Submodule.exists_lieSubmodule_coe_eq_iff (p : Submodule R M) :
     (∃ N : LieSubmodule R L M, ↑N = p) ↔ ∀ (x : L) (m : M), m ∈ p → ⁅x, m⁆ ∈ p := by
   constructor
-  · rintro ⟨N, rfl⟩ _ _; exact N.lie_mem
+  · rintro ⟨N, rfl⟩ - -; exact N.lie_mem
   · intro h; use { p with lie_mem := @h }
 
 namespace LieSubalgebra
@@ -889,7 +889,7 @@ theorem le_ker_iff_map (M' : LieSubmodule R L M) : M' ≤ f.ker ↔ LieSubmodule
 variable (f)
 
 /-- The range of a morphism of Lie modules `f : M → N` is a Lie submodule of `N`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range : LieSubmodule R L N :=
   (LieSubmodule.map f ⊤).copy (Set.range f) Set.image_univ.symm
 
@@ -913,6 +913,10 @@ theorem map_top : LieSubmodule.map f ⊤ = f.range := by ext; simp [LieSubmodule
 
 theorem range_eq_top : f.range = ⊤ ↔ Function.Surjective f := by
   rw [SetLike.ext'_iff, coe_range, LieSubmodule.top_coe, Set.range_eq_univ]
+
+@[simp]
+theorem range_id : (LieModuleHom.id (R := R) (M := M) (L := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 /-- A morphism of Lie modules `f : M → N` whose values lie in a Lie submodule `P ⊆ N` can be
 restricted to a morphism of Lie modules `M → P`. -/

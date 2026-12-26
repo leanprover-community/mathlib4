@@ -47,7 +47,7 @@ locally closed at `0` is in fact closed, which we don't have yet
 ## Implementation notes
 
 The content of this file is essentially (variations of)
-[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023], except
+{cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1], except
 Bourbaki's proof is very specific to `𝕜 = ℝ` or `𝕜 = ℂ`, since it relies crucially on balanced
 sets being connected.
 
@@ -59,7 +59,7 @@ proof for more details.
 
 ## References
 
-* [N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1]
 -/
 
 public section

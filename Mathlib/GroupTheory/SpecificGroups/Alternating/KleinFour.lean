@@ -103,7 +103,7 @@ theorem card_two_sylow_of_card_eq_four (hα4 : Nat.card α = 4) (S : Sylow 2 (al
   rw [Sylow.card_eq_multiplicity, card_of_card_eq_four hα4]
   have : 12 = 2 ^ 2 * 3 := by simp
   rw [this, Nat.factorization_mul_apply_of_coprime (by decide), Nat.factorization_pow,
-    Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, Nat.prime_two.factorization_self,
+    FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, Nat.prime_two.factorization_self,
     Nat.factorization_eq_zero_of_not_dvd (by decide)]
   simp
 
@@ -221,7 +221,7 @@ theorem kleinFour_eq_commutator (hα4 : Nat.card α = 4) :
       suffices (⊤ : Subgroup (alternatingGroup α)) =
         Subgroup.map fc.toMonoidHom (⊤ : Subgroup (alternatingGroup α)) by
         rw [this, ← Subgroup.map_commutator]
-        refine Subgroup.mem_map_of_mem _ hk
+        exact Subgroup.mem_map_of_mem _ hk
       simp
   have hk2 := comm_le hk
   rw [← SetLike.mem_coe, coe_kleinFour_of_card_eq_four hα4,

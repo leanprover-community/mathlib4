@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Comparison morphism for the composition of right derived functors
 

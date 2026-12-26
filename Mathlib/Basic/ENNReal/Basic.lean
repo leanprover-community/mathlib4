@@ -13,6 +13,7 @@ public import Mathlib.Order.Interval.Set.WithBotTop
 
 import Mathlib.Tactic.Basify.Attr
 
+
 /-!
 # Extended non-negative reals
 
@@ -98,8 +99,8 @@ open Function Set NNReal
 
 variable {α : Type*}
 
-/-- The extended nonnegative real numbers. This is usually denoted [0, ∞],
-  and is relevant as the codomain of a measure. -/
+/-- The extended nonnegative real numbers. This is usually denoted `[0, ∞]`,
+and is relevant as the codomain of a measure. -/
 def ENNReal := WithTop ℝ≥0
 
 @[inherit_doc]
@@ -277,7 +278,7 @@ theorem ofNNReal_toNNReal (x : ℝ) : (Real.toNNReal x : ℝ≥0∞) = ENNReal.o
 
 @[simp, norm_cast, basify_op ←] theorem coe_one : ↑(1 : ℝ≥0) = (1 : ℝ≥0∞) := rfl
 
-@[simp] theorem toReal_nonneg {a : ℝ≥0∞} : 0 ≤ a.toReal := a.toNNReal.property
+@[simp] theorem toReal_nonneg {a : ℝ≥0∞} : 0 ≤ a.toReal := a.toNNReal.val_nonneg
 
 @[norm_cast] theorem coe_toNNReal_eq_toReal (z : ℝ≥0∞) : (z.toNNReal : ℝ) = z.toReal := rfl
 
@@ -426,15 +427,15 @@ theorem toNNReal_eq_toNNReal_iff (x y : ℝ≥0∞) :
 
 theorem toReal_eq_toReal_iff (x y : ℝ≥0∞) :
     x.toReal = y.toReal ↔ x = y ∨ x = 0 ∧ y = ⊤ ∨ x = ⊤ ∧ y = 0 := by
-  simp only [ENNReal.toReal, NNReal.coe_inj, toNNReal_eq_toNNReal_iff]
+  simp [ENNReal.toReal, toNNReal_eq_toNNReal_iff]
 
 theorem toNNReal_eq_toNNReal_iff' {x y : ℝ≥0∞} (hx : x ≠ ⊤) (hy : y ≠ ⊤) :
     x.toNNReal = y.toNNReal ↔ x = y := by
-  simp only [ENNReal.toNNReal_eq_toNNReal_iff x y, hx, hy, and_false, false_and, or_false]
+  simp [ENNReal.toNNReal_eq_toNNReal_iff x y, hx, hy]
 
 theorem toReal_eq_toReal_iff' {x y : ℝ≥0∞} (hx : x ≠ ⊤) (hy : y ≠ ⊤) :
     x.toReal = y.toReal ↔ x = y := by
-  simp only [ENNReal.toReal, NNReal.coe_inj, toNNReal_eq_toNNReal_iff' hx hy]
+  simp [ENNReal.toReal, toNNReal_eq_toNNReal_iff' hx hy]
 
 theorem one_lt_two : (1 : ℝ≥0∞) < 2 := Nat.one_lt_ofNat
 
@@ -494,7 +495,8 @@ noncomputable def ofNNRealHom : ℝ≥0 →+* ℝ≥0∞ where
 
 section Order
 
-theorem bot_eq_zero : (⊥ : ℝ≥0∞) = 0 := rfl
+@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-11-20")]
+protected theorem bot_eq_zero : (⊥ : ℝ≥0∞) = 0 := rfl
 
 -- `coe_lt_top` moved up
 
@@ -579,9 +581,9 @@ theorem toReal_le_coe_of_le_coe {a : ℝ≥0∞} {b : ℝ≥0} (h : a ≤ b) : a
 theorem lt_iff_exists_rat_btwn :
     a < b ↔ ∃ q : ℚ, 0 ≤ q ∧ a < Real.toNNReal q ∧ (Real.toNNReal q : ℝ≥0∞) < b :=
   ⟨fun h => by
-    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, _⟩
+    rcases lt_iff_exists_coe.1 h with ⟨p, rfl, -⟩
     rcases exists_between h with ⟨c, pc, cb⟩
-    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, _⟩
+    rcases lt_iff_exists_coe.1 cb with ⟨r, rfl, -⟩
     rcases (NNReal.lt_iff_exists_rat_btwn _ _).1 (coe_lt_coe.1 pc) with ⟨q, hq0, pq, qr⟩
     exact ⟨q, hq0, coe_lt_coe.2 pq, lt_trans (coe_lt_coe.2 qr) cb⟩,
       fun ⟨_, _, qa, qb⟩ => lt_trans qa qb⟩
@@ -635,37 +637,37 @@ theorem iUnion_Iic_natCast : ⋃ n : ℕ, Iic (n : ℝ≥0∞) = {∞}ᶜ :=
 
 @[simp]
 theorem iUnion_Ioc_natCast : ⋃ n : ℕ, Ioc a n = Ioi a \ {∞} := by
-  simp only [← Ioi_inter_Iic, ← inter_iUnion, iUnion_Iic_natCast, sdiff_eq]
+  simp [← Ioi_inter_Iic, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ioc_coe_nat := iUnion_Ioc_natCast
 
 @[simp]
 theorem iUnion_Ioo_natCast : ⋃ n : ℕ, Ioo a n = Ioi a \ {∞} := by
-  simp only [← Ioi_inter_Iio, ← inter_iUnion, iUnion_Iio_natCast, sdiff_eq]
+  simp [← Ioi_inter_Iio, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ioo_coe_nat := iUnion_Ioo_natCast
 
 @[simp]
 theorem iUnion_Icc_natCast : ⋃ n : ℕ, Icc a n = Ici a \ {∞} := by
-  simp only [← Ici_inter_Iic, ← inter_iUnion, iUnion_Iic_natCast, sdiff_eq]
+  simp [← Ici_inter_Iic, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Icc_coe_nat := iUnion_Icc_natCast
 
 @[simp]
 theorem iUnion_Ico_natCast : ⋃ n : ℕ, Ico a n = Ici a \ {∞} := by
-  simp only [← Ici_inter_Iio, ← inter_iUnion, iUnion_Iio_natCast, sdiff_eq]
+  simp [← Ici_inter_Iio, ← inter_iUnion, sdiff_eq]
 
 @[deprecated (since := "2026-10-13")] alias iUnion_Ico_coe_nat := iUnion_Ico_natCast
 
 @[simp]
 theorem iInter_Ici_natCast : ⋂ n : ℕ, Ici (n : ℝ≥0∞) = {∞} := by
-  simp only [← compl_Iio, ← compl_iUnion, iUnion_Iio_natCast, compl_compl]
+  simp [← compl_Iio, ← compl_iUnion]
 
 @[deprecated (since := "2026-10-13")] alias iInter_Ici_coe_nat := iInter_Ici_natCast
 
 @[simp]
 theorem iInter_Ioi_natCast : ⋂ n : ℕ, Ioi (n : ℝ≥0∞) = {∞} := by
-  simp only [← compl_Iic, ← compl_iUnion, iUnion_Iic_natCast, compl_compl]
+  simp [← compl_Iic, ← compl_iUnion]
 
 @[deprecated (since := "2026-10-13")] alias iInter_Ioi_coe_nat := iInter_Ioi_natCast
 

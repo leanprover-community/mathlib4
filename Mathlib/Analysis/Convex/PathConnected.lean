@@ -10,9 +10,6 @@ public import Mathlib.Topology.Connected.PathConnected
 
 import Mathlib.LinearAlgebra.Projection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Segment between 2 points as a bundled path
 
@@ -45,7 +42,7 @@ protected def segment (a b : E) : Path a b where
 @[simp]
 theorem range_segment (a b : E) : Set.range (Path.segment a b) = [a -[ℝ] b] := by
   rw [segment_eq_image_lineMap, image_eq_range]
-  simp only [← segment_apply]
+  simp [← segment_apply]
 
 @[simp]
 protected theorem segment_same (a : E) : Path.segment a a = .refl a := by ext; simp
@@ -123,17 +120,15 @@ theorem isPathConnected_compl_of_isPathConnected_compl_zero {p q : Submodule ℝ
 
 section Real
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem segment_image_Ico {x y : ℝ} (h : x < y) : (Path.segment x y) '' Ico 0 1 = Ico x y := by
   simp_rw [Path.segment_apply, ← image_image _ Subtype.val (Ico 0 1)]
-  simp only [lineMap_apply, vsub_eq_sub, smul_eq_mul, vadd_eq_add, image_subtypeVal_Ico,
+  simp only [coe_lineMap, vsub_eq_sub, smul_eq_mul, vadd_eq_add, image_subtypeVal_Ico,
     Icc.coe_zero, Icc.coe_one]
   convert! image_affine_Ico (sub_pos_of_lt h) x 0 1 using 2 <;> ring
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem segment_image_Ioc {x y : ℝ} (h : x < y) : (Path.segment x y) '' Ioc 0 1 = Ioc x y := by
   simp_rw [Path.segment_apply, ← image_image _ Subtype.val (Ioc 0 1)]
-  simp only [lineMap_apply, vsub_eq_sub, smul_eq_mul, vadd_eq_add, image_subtypeVal_Ioc,
+  simp only [coe_lineMap, vsub_eq_sub, smul_eq_mul, vadd_eq_add, image_subtypeVal_Ioc,
     Icc.coe_zero, Icc.coe_one]
   convert! image_affine_Ioc (sub_pos_of_lt h) x 0 1 using 2 <;> ring
 

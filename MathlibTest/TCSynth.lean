@@ -6,12 +6,15 @@ Authors: Johan Commelin, Kim Morrison
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Test against slow typeclass synthesis
 
 This file tests against regression in typeclass synthesis speed.
 The tests below became fast by the fix in
-https://github.com/leanprover/lean4/pull/4085
+{url}`https://github.com/leanprover/lean4/pull/4085`
 -/
 
 section

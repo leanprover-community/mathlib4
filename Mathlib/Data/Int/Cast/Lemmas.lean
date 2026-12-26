@@ -47,7 +47,7 @@ def castAddHom (α : Type*) [AddGroupWithOne α] : ℤ →+ α where
 section AddGroupWithOne
 variable [AddGroupWithOne α]
 
-@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = fun x : ℤ => (x : α) := rfl
+@[simp] lemma coe_castAddHom : ⇑(castAddHom α) = Int.cast := rfl
 
 lemma _root_.Even.intCast {n : ℤ} (h : Even n) : Even (n : α) := h.map (castAddHom α)
 
@@ -88,7 +88,7 @@ def castRingHom : ℤ →+* α where
   map_one' := cast_one
   map_mul' := cast_mul
 
-@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = fun x : ℤ ↦ (x : α) := rfl
+@[simp] lemma coe_castRingHom : ⇑(castRingHom α) = Int.cast := rfl
 
 lemma cast_commute : ∀ (n : ℤ) (a : α), Commute ↑n a
   | (n : ℕ), x => by simpa using n.cast_commute x
@@ -254,13 +254,15 @@ theorem ext_int {f g : ℤ →*₀ M} (h_neg_one : f (-1) = g (-1))
 end MonoidWithZeroHom
 
 /-- If two `MonoidWithZeroHom`s agree on `-1` and the _positive_ naturals then they are equal. -/
-theorem ext_int' [MonoidWithZero α] [FunLike F ℤ α] [MonoidWithZeroHomClass F ℤ α] {f g : F}
+theorem ext_int [MonoidWithZero α] [FunLike F ℤ α] [MonoidWithZeroHomClass F ℤ α] {f g : F}
     (h_neg_one : f (-1) = g (-1)) (h_pos : ∀ n : ℕ, 0 < n → f n = g n) : f = g :=
   (DFunLike.ext _ _) fun n =>
     haveI :=
       congr($(@MonoidWithZeroHom.ext_int _ _ (.ofClass f) (.ofClass g) h_neg_one <|
           MonoidWithZeroHom.ext_nat (h_pos _)) n)
     this
+
+@[deprecated (since := "2026-11-23")] alias ext_int' := ext_int
 
 section Group
 variable (α) [Group α] (β) [AddGroup β]
@@ -340,7 +342,7 @@ theorem eq_intCast [FunLike F ℤ α] [RingHomClass F ℤ α] (f : F) (n : ℤ) 
 
 @[simp]
 theorem map_intCast [FunLike F α β] [RingHomClass F α β] (f : F) (n : ℤ) : f n = n :=
-  eq_intCast ((f : α →+* β).comp (Int.castRingHom α)) n
+  eq_intCast ((RingHom.ofClass f).comp (Int.castRingHom α)) n
 
 namespace RingHom
 

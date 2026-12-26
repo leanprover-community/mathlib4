@@ -13,9 +13,9 @@ public import Mathlib.Basic.NNReal.Basic
 Find all functions `f`, defined on the non-negative real numbers and taking nonnegative real values,
 such that:
 
-- $f(xf(y))f(y) = f(x + y)$ for all $x, y \ge 0$,
-- $f(2) = 0$,
-- $f(x) \ne 0$ for $0 \le x < 2$.
+* `f(xf(y))f(y) = f(x + y)` for all $`x, y \ge 0`,
+* `f(2) = 0`,
+* $`f(x) \ne 0` for $`0 \le x < 2`.
 
 We formalize the assumptions on `f` in `Imo1986Q5.IsGood` predicate,
 then prove `Imo1986Q5.IsGood f ↔ f = fun x ↦ 2 / (2 - x)`.

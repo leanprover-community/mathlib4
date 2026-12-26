@@ -42,7 +42,7 @@ its valid paths to values of `α`
 ## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [_Data Types as Quotients of Polynomial Functors_][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section

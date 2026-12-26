@@ -44,6 +44,7 @@ variable {η : Type*} {ιs : η → Type*} {Ms : η → Type*}
 theorem linearIndependent_single [Semiring R] [∀ i, AddCommMonoid (Ms i)] [∀ i, Module R (Ms i)]
     [DecidableEq η] (v : ∀ j, ιs j → Ms j) (hs : ∀ i, LinearIndependent R (v i)) :
     LinearIndependent R fun ji : Σ j, ιs j ↦ Pi.single ji.1 (v ji.1 ji.2) := by
+  -- faster than `exact`
   convert! (DFinsupp.linearIndependent_single _ hs).map_injOn _ DFinsupp.injective_pi_lapply.injOn
 
 theorem linearIndependent_single_one (ι R : Type*) [Semiring R] [DecidableEq ι] :
@@ -94,8 +95,7 @@ theorem basis_repr_single [DecidableEq η] (s : ∀ j, Basis (ιs j) R (Ms j)) (
   simp only [Pi.basis, LinearEquiv.trans_apply, Finsupp.sigmaFinsuppLEquivPiFinsupp_symm_apply,
     LinearEquiv.piCongrRight]
   dsimp
-  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, Finsupp.zero_apply,
-    Finsupp.single_eq_of_ne]
+  rw [Pi.single_eq_of_ne (Ne.symm hj), map_zero, zero_apply, Finsupp.single_eq_of_ne]
   rintro ⟨⟩
   contradiction
 
@@ -123,7 +123,7 @@ noncomputable def basisFun : Basis η R (η → R) :=
 @[simp]
 theorem basisFun_apply [DecidableEq η] (i) :
     basisFun R η i = Pi.single i 1 := by
-  simp only [basisFun, Basis.coe_ofEquivFun, LinearEquiv.refl_symm, LinearEquiv.refl_apply]
+  simp [basisFun]
 
 @[simp]
 theorem basisFun_repr (x : η → R) (i : η) : (Pi.basisFun R η).repr x i = x i := by simp [basisFun]

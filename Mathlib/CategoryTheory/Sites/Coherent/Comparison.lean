@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.EffectiveEpi.Extensive
 public import Mathlib.CategoryTheory.Sites.Coherent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Connections between the regular, extensive and coherent topologies
 

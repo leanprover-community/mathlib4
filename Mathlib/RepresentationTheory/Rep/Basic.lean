@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.RepresentationTheory.Action
 public import Mathlib.RepresentationTheory.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Rep k G` is the category of `k`-linear representations of `G`.
 
@@ -105,8 +102,7 @@ The results below duplicate the `ConcreteCategory` simp lemmas, but we can keep 
 @[simp] lemma hom_id : (𝟙 A : A ⟶ A).hom = .id A.ρ := rfl
 
 /- Provided for rewriting. -/
-lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by
-  simp [Representation.IntertwiningMap.id]
+lemma id_apply (a : A) : (𝟙 A : A ⟶ A) a = a := by simp
 
 @[simp] lemma hom_comp (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).hom = g.hom.comp f.hom := rfl
 
@@ -702,7 +698,7 @@ lemma of_tensor {X Y : Type u} [AddCommGroup X] [AddCommGroup Y] [Module k X] [M
 lemma hom_hom_associator {X Y Z : Rep k G} : (α_ X Y Z).hom.hom =
     (Representation.TensorProduct.assoc X.ρ Y.ρ Z.ρ).toIntertwiningMap := by
   ext1
-  refine TensorProduct.ext_threefold fun x y z ↦ by rfl
+  exact TensorProduct.ext_threefold fun x y z ↦ by rfl
 
 @[simp]
 lemma hom_inv_associator {X Y Z : Rep k G} : (α_ X Y Z).inv.hom =

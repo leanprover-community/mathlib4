@@ -30,7 +30,7 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_norm
+* {url}`https://en.wikipedia.org/wiki/Field_norm`
 -/
 
 @[expose] public section
@@ -57,7 +57,7 @@ variable (R)
 /-- The norm of an element `s` of an `R`-algebra is the determinant of `(*) s`. -/
 @[stacks 0BIF "Norm"]
 noncomputable def norm : S →* R :=
-  LinearMap.det.comp (lmul R S).toRingHom.toMonoidHom
+  LinearMap.det.comp (lmul R S).toMonoidHom
 
 theorem norm_apply (x : S) : norm R x = LinearMap.det (lmul R S x) := rfl
 

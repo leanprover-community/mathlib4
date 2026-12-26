@@ -78,27 +78,19 @@ lemma hasGaussianLaw_prodMk (hX : IsGaussianProcess X P) {s t : T} :
   classical
   exact (hX.hasGaussianLaw {s, t}).prodMk ⟨s, by simp⟩ ⟨t, by simp⟩
 
+@[to_fun hasGaussianLaw_fun_add]
 lemma hasGaussianLaw_add (hX : IsGaussianProcess X P) {s t : T} :
     HasGaussianLaw (X s + X t) P := hX.hasGaussianLaw_prodMk.add
 
-lemma hasGaussianLaw_fun_add (hX : IsGaussianProcess X P) {s t : T} :
-    HasGaussianLaw (fun ω ↦ X s ω + X t ω) P := hX.hasGaussianLaw_add
-
+@[to_fun hasGaussianLaw_fun_sub]
 lemma hasGaussianLaw_sub (hX : IsGaussianProcess X P) {s t : T} :
     HasGaussianLaw (X s - X t) P := hX.hasGaussianLaw_prodMk.sub
 
-lemma hasGaussianLaw_fun_sub (hX : IsGaussianProcess X P) {s t : T} :
-    HasGaussianLaw (fun ω ↦ X s ω - X t ω) P := hX.hasGaussianLaw_sub
-
+@[to_fun hasGaussianLaw_fun_sum]
 lemma hasGaussianLaw_sum (hX : IsGaussianProcess X P) {I : Finset T} :
     HasGaussianLaw (∑ i ∈ I, X i) P := by
   convert (hX.hasGaussianLaw I).sum
   simp [I.sum_attach X]
-
-lemma hasGaussianLaw_fun_sum (hX : IsGaussianProcess X P) {I : Finset T} :
-    HasGaussianLaw (fun ω ↦ ∑ i ∈ I, X i ω) P := by
-  convert! hX.hasGaussianLaw_sum (I := I)
-  simp
 
 /-- The increments of a Gaussian process are Gaussian. -/
 lemma hasGaussianLaw_increments (hX : IsGaussianProcess X P) {n : ℕ} {t : Fin (n + 1) → T} :

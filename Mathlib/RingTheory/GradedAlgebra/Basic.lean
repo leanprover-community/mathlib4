@@ -172,7 +172,7 @@ abbrev GradedAlgebra :=
 available. This makes the `left_inv` condition easier to prove, and phrases the `right_inv`
 condition in a way that allows custom `@[ext]` lemmas to apply.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev GradedAlgebra.ofAlgHom [SetLike.GradedMonoid 𝒜] (decompose : A →ₐ[R] ⨁ i, 𝒜 i)
     (right_inv : (DirectSum.coeAlgHom 𝒜).comp decompose = AlgHom.id R A)
     (left_inv : ∀ i (x : 𝒜 i), decompose (x : A) = DirectSum.of (fun i => ↥(𝒜 i)) i x) :
@@ -293,7 +293,7 @@ def GradedRing.projZeroRingHom' : A →+* 𝒜 0 :=
 
 @[simp] lemma GradedRing.projZeroRingHom'_apply_coe (a : 𝒜 0) :
     GradedRing.projZeroRingHom' 𝒜 a = a := by
-  ext; simp only [coe_projZeroRingHom'_apply, projZeroRingHom_apply, decompose_coe, of_eq_same]
+  ext; simp
 
 /-- The ring homomorphism `GradedRing.projZeroRingHom' 𝒜` is surjective. -/
 lemma GradedRing.projZeroRingHom'_surjective :

@@ -66,7 +66,7 @@ structure StdSimplex (R : Type u) [LE R] [AddCommMonoid R] [One R] (X : Type v) 
   /-- The weights sum to 1. -/
   total : weights.sum (fun _ r => r) = 1
 
-/-- The weights of an element of the standard simplex` as a `Finsupp`. -/
+/-- The weights of an element of the standard simplex as a `Finsupp`. -/
 add_decl_doc StdSimplex.weights
 
 attribute [simp] StdSimplex.total StdSimplex.nonneg
@@ -82,7 +82,7 @@ variable {R : Type u} [PartialOrder R] [Semiring R] {w : StdSimplex R X} {x : X}
 @[simp] lemma weights_nonneg {w : StdSimplex R X} (i : X) : 0 ≤ w.weights i := w.nonneg i
 
 @[simp] lemma weights_ne_zero [Nontrivial R] : ∀ w : StdSimplex R X, w.weights ≠ 0 := by
-  rintro ⟨_, -, total⟩ rfl; simp at total
+  rintro ⟨-, -, total⟩ rfl; simp at total
 
 @[simp] lemma weights_pos [Nontrivial R] (w : StdSimplex R X) : 0 < w.weights :=
   w.nonneg.lt_of_ne w.weights_ne_zero.symm
@@ -238,8 +238,7 @@ lemma mem_range_map_iff
     refine ⟨{
       weights := ∑ (y : s.weights.support), .single (m y) (s.weights y)
       nonneg x := by
-        simp only [Finsupp.coe_finsetSum, Finset.sum_apply,
-          Finsupp.coe_zero, Pi.zero_apply]
+        simp only [zero_apply, Finset.univ_eq_attach, sum_apply]
         refine Finset.sum_nonneg fun y ↦ ?_
         obtain rfl | hy := eq_or_ne (m y) x <;> simp [*]
       total := by
@@ -255,14 +254,13 @@ lemma mem_range_map_iff
         Finset.sum_eq_single ⟨y, hy⟩ ?_ (by simp)]
       · simp [hm]
       · intro z hz hz'
-        simp only [hm, Finsupp.single_zero, Finsupp.coe_zero, Pi.zero_apply,
-          Finsupp.sum_single_index]
+        simp only [hm, single_zero, zero_apply, sum_single_index]
         aesop
     · rw [Finsupp.notMem_support_iff] at hy
       rw [hy]
       refine Finsupp.mapDomain_of_notMem_image_support ?_
-      simp only [Finset.univ_eq_attach, Set.mem_image, SetLike.mem_coe, Finsupp.mem_support_iff,
-        Finsupp.coe_finsetSum, Finset.sum_apply, ne_eq, not_exists, not_and]
+      simp only [Finset.univ_eq_attach, Set.mem_image, SetLike.mem_coe, mem_support_iff, sum_apply,
+        ne_eq, not_exists, not_and]
       intro x hx rfl
       refine hx (Finset.sum_eq_zero (fun z hz ↦ Finsupp.single_eq_of_ne ?_))
       intro rfl
@@ -527,7 +525,7 @@ lemma iConvexComb_id (w : StdSimplex R X) : w.iConvexComb id = w.sConvexComb := 
 
 @[simp] lemma iConvexComb_map (s : StdSimplex R I) (f : I → J) (g : J → X) :
     (s.map f).iConvexComb g = s.iConvexComb (fun i ↦ g (f i)) := by
-  simp only [iConvexComb, map_map]
+  simp [iConvexComb, map_map]
 
 @[congr] lemma iConvexComb_congr {w w' : StdSimplex R I} {f g : I → X}
     (hw : w = w') (hfg : ∀ i, w.weights i ≠ 0 → f i = g i) :
@@ -686,7 +684,7 @@ theorem convexCombPair_same {x : X} :
     convexCombPair s t hs ht h x x = x := by
   unfold convexCombPair
   convert sConvexComb_single x
-  simp only [StdSimplex.duple, StdSimplex.single, ← single_add, h]
+  simp [StdSimplex.duple, StdSimplex.single, ← single_add, h]
 
 theorem convexCombPair_symm {x y : X} :
     convexCombPair s t hs ht h x y = convexCombPair t s ht hs ((add_comm _ _).trans h) y x := by

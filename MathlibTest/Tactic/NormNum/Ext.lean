@@ -25,6 +25,9 @@ import Mathlib.Tactic.NormNum.RealSqrt
 import Mathlib.Tactic.NormNum.Irrational
 import Mathlib.Tactic.Simproc.Factors
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for `norm_num` extensions
 

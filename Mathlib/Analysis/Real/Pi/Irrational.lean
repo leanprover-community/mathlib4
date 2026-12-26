@@ -15,7 +15,8 @@ import Mathlib.Topology.Algebra.Order.Floor
 
 The main result of this file is `irrational_pi`.
 
-The proof is adapted from https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational#Cartwright's_proof.
+The proof is adapted from
+{url}`https://en.wikipedia.org/wiki/Proof_that_%CF%80_is_irrational#Cartwright's_proof`.
 
 The proof idea is as follows.
 
@@ -113,7 +114,6 @@ private lemma recursion' (n : ℕ) :
     | zero => simp [u₂']
     | succ n => ring!
   simp_rw [this, sub_mul, mul_assoc _ _ (v₂ _)]
-  have : Continuous v₂ := by fun_prop
   rw [mul_mul_mul_comm, integral_sub, mul_sub, add_sub_assoc]
   · congr 1
     simp_rw [integral_const_mul]
@@ -264,7 +264,8 @@ private lemma I_le (n : ℕ) : I n (π / 2) ≤ 2 := by
 /--
 Auxiliary for the proof that `π` is irrational.
 For any real `a`, we have that `a ^ (2n+1) / n!` tends to `0` as `n → ∞`.  This is just a
-reformulation of tendsto_pow_div_factorial_atTop, which asserts the same for `a ^ n / n!`
+reformulation of {name}`FloorSemiring.tendsto_pow_div_factorial_atTop`,
+which asserts the same for `a ^ n / n!`
 -/
 private lemma tendsto_pow_div_factorial_at_top_aux (a : ℝ) :
     Tendsto (fun n => (a : ℝ) ^ (2 * n + 1) / n !) atTop (nhds 0) := by

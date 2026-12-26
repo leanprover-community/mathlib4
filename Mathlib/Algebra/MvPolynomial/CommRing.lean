@@ -84,7 +84,7 @@ theorem notMem_support_sub_monomial_sub_monomial (d d' : σ →₀ ℕ) (c : R)
     (hdd' : d ≠ d') (hc : p.coeff d = c) :
     d ∉ (p - (monomial d c - monomial d' c)).support := by
   classical
-  simp [hdd'.symm, hc]
+  simp [hdd', hc]
 
 /-- Subtracting `monomial d c - monomial d' c` from `p`, where `c = coeff d p` and `d ≠ d'`,
 leaves the support inside `p.support.erase d ∪ {d'}`. -/
@@ -192,7 +192,7 @@ def homEquiv : (MvPolynomial σ ℤ →+* S) ≃ (σ → S) where
   toFun f := f ∘ X
   invFun f := eval₂Hom (Int.castRingHom S) f
   left_inv _ := RingHom.ext <| eval₂Hom_X _ _
-  right_inv f := funext fun x => by simp only [coe_eval₂Hom, Function.comp_apply, eval₂_X]
+  right_inv f := funext fun x => by simp
 
 end Eval
 
@@ -211,7 +211,7 @@ section TotalDegree
 
 @[simp]
 theorem totalDegree_neg (a : MvPolynomial σ R) : (-a).totalDegree = a.totalDegree := by
-  simp only [totalDegree, support_neg]
+  simp [totalDegree]
 
 theorem totalDegree_sub (a b : MvPolynomial σ R) :
     (a - b).totalDegree ≤ max a.totalDegree b.totalDegree :=

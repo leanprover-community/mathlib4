@@ -44,8 +44,8 @@ The bundled variant of `TemperedDistribution.MemSobolev` is called `BesselPotent
 
 ## References
 
-* [M. Taylor, _Partial Differential Equations 1_][taylorPDE1]
-* [W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_][mclean2000]
+* {cite "taylorPDE1"}[M. Taylor, _Partial Differential Equations 1_]
+* {cite "mclean2000"}[W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_]
 -/
 
 @[expose] public noncomputable section

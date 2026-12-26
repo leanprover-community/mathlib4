@@ -9,8 +9,6 @@ public import Mathlib.Algebra.CharZero.AddMonoidHom
 public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
-import Mathlib.Algebra.Algebra.Rat
-
 /-!
 # Number fields
 
@@ -30,9 +28,9 @@ but are independent of that choice.
 
 ## References
 
-* [D. Marcus, _Number Fields_][marcus1977number]
-* [J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_][cassels1967algebraic]
-* [P. Samuel, _Algebraic Theory of Numbers_][samuel1967]
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
+* {cite "cassels1967algebraic"}[J.W.S. Cassels, A. Fröhlich, _Algebraic Number Theory_]
+* {cite "samuel1967"}[P. Samuel, _Algebraic Theory of Numbers_]
 
 ## Tags
 
@@ -88,6 +86,7 @@ theorem of_tower [NumberField K] [NumberField L] [Algebra K L] (E : Type*) [Fiel
 
 theorem of_ringEquiv (e : K ≃+* L) [NumberField K] : NumberField L :=
   letI := CharZero.of_addMonoidHom e.toAddMonoidHom (by simp) e.injective
+  have := LinearEquivClass.rat_of_ringEquivClass (F := K ≃+* L)
   {
     to_charZero := inferInstance
     to_finiteDimensional := (.ofClass e : K ≃ₗ[ℚ] L).finiteDimensional
@@ -194,8 +193,8 @@ def mapRingHom {K L : Type*} [Field K] [Field L] (f : K →+* L) : (𝓞 K) →+
   toFun k := ⟨f k.val, map_isIntegral_int f k.property⟩
   map_zero' := by ext; simp only [map_mk, map_zero]
   map_one' := by ext; simp only [map_mk, map_one]
-  map_add' x y := by ext; simp only [map_mk, map_add]
-  map_mul' x y := by ext; simp only [map_mk, map_mul]
+  map_add' x y := by ext; simp
+  map_mul' x y := by ext; simp
 
 @[simp]
 theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 𝓞 K) :
@@ -204,7 +203,7 @@ theorem mapRingHom_apply {K L : Type*} [Field K] [Field L] (f : K →+* L) (x : 
 /-- The ring isomorphism `(𝓞 K) ≃+* (𝓞 L)` given by restricting
   a ring isomorphism `e : K ≃+* L` to `𝓞 K`. -/
 def mapRingEquiv {K L : Type*} [Field K] [Field L] (e : K ≃+* L) : (𝓞 K) ≃+* (𝓞 L) :=
-  RingEquiv.ofRingHom (mapRingHom e) (mapRingHom e.symm)
+  RingEquiv.ofRingHom (mapRingHom e.toRingHom) (mapRingHom e.symm.toRingHom)
     (RingHom.ext fun x => ext (EquivLike.right_inv e x.val))
       (RingHom.ext fun x => ext (EquivLike.left_inv e x.val))
 
@@ -230,19 +229,18 @@ namespace RingOfIntegers
 
 /-- The algebra homomorphism `(𝓞 K) →ₐ[𝓞 k] (𝓞 L)` given by restricting an algebra homomorphism
   `f : K →ₐ[k] L` to `𝓞 K`. -/
-def mapAlgHom {k K L F : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [FunLike F K L] [AlgHomClass F k K L] (f : F) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
-  toRingHom := mapRingHom f
-  commutes' x := SetCoe.ext (AlgHomClass.commutes
-    ((AlgHom.ofClass f).restrictScalars (𝓞 k)) x)
+def mapAlgHom {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (f : K →ₐ[k] L) : (𝓞 K) →ₐ[𝓞 k] (𝓞 L) where
+  toRingHom := mapRingHom f.toRingHom
+  commutes' x := SetCoe.ext ((f.restrictScalars (𝓞 k)).commutes x)
 
 /-- The isomorphism of algebras `(𝓞 K) ≃ₐ[𝓞 k] (𝓞 L)` given by restricting
   an isomorphism of algebras `e : K ≃ₐ[k] L` to `𝓞 K`. -/
-def mapAlgEquiv {k K L E : Type*} [Field k] [Field K] [Field L] [Algebra k K]
-    [Algebra k L] [EquivLike E K L] [AlgEquivClass E k K L] (e : E) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
-  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom (AlgEquiv.ofClass e).symm)
-    (AlgHom.ext fun x => ext (EquivLike.right_inv e x.val))
-      (AlgHom.ext fun x => ext (EquivLike.left_inv e x.val))
+def mapAlgEquiv {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L]
+    (e : K ≃ₐ[k] L) : (𝓞 K) ≃ₐ[𝓞 k] (𝓞 L) :=
+  AlgEquiv.ofAlgHom (mapAlgHom e) (mapAlgHom e.symm)
+    (AlgHom.ext fun x => ext (e.right_inv x.val))
+    (AlgHom.ext fun x => ext (e.left_inv x.val))
 
 instance inst_isScalarTower (k K L : Type*) [Field k] [Field K] [Field L]
     [Algebra k K] [Algebra k L] [Algebra K L] [IsScalarTower k K L] :
@@ -289,8 +287,10 @@ theorem isIntegral (x : 𝓞 K) : IsIntegral ℤ x := by
   refine ⟨P, hPm, ?_⟩
   rwa [IsScalarTower.algebraMap_eq (S := 𝓞 K), ← Polynomial.hom_eval₂, coe_eq_zero_iff] at hP
 
-instance [NumberField K] : IsFractionRing (𝓞 K) K :=
-  integralClosure.isFractionRing_of_finite_extension ℚ _
+/-- If `K` is an algebraic extension of `ℚ`, then `K` is the fraction field of `𝓞 K`. -/
+instance [CharZero K] [Algebra.IsAlgebraic ℚ K] : IsFractionRing (𝓞 K) K :=
+  have : Algebra.IsAlgebraic ℤ K := .trans ℤ ℚ K
+  integralClosure.isFractionRing_of_algebraic <| by simp
 
 instance : IsIntegralClosure (𝓞 K) ℤ K :=
   integralClosure.isIntegralClosure _ _
@@ -352,18 +352,24 @@ def restrict (f : M → K) (h : ∀ x, IsIntegral ℤ (f x)) (x : M) : 𝓞 K :=
 
 /-- Given `f : M →+ K` such that `∀ x, IsIntegral ℤ (f x)`, the corresponding function
 `M →+ 𝓞 K`. -/
-def restrict_addMonoidHom [AddZeroClass M] (f : M →+ K) (h : ∀ x, IsIntegral ℤ (f x)) :
+def restrictAddMonoidHom [AddZeroClass M] (f : M →+ K) (h : ∀ x, IsIntegral ℤ (f x)) :
     M →+ 𝓞 K where
   toFun := restrict f h
   map_zero' := by simp only [restrict, map_zero]; rfl
   map_add' x y := by simp only [restrict, map_add]; rfl
 
+@[deprecated (since := "2026-12-21")]
+alias restrict_addMonoidHom := restrictAddMonoidHom
+
 /-- Given `f : M →* K` such that `∀ x, IsIntegral ℤ (f x)`, the corresponding function
 `M →* 𝓞 K`. -/
-def restrict_monoidHom [MulOneClass M] (f : M →* K) (h : ∀ x, IsIntegral ℤ (f x)) : M →* 𝓞 K where
+def restrictMonoidHom [MulOneClass M] (f : M →* K) (h : ∀ x, IsIntegral ℤ (f x)) : M →* 𝓞 K where
   toFun := restrict f h
   map_one' := by simp only [restrict, map_one]; rfl
   map_mul' x y := by simp only [restrict, map_mul]; rfl
+
+@[deprecated (since := "2026-12-21")]
+alias restrict_monoidHom := restrictMonoidHom
 
 section extension
 
@@ -481,6 +487,6 @@ namespace AdjoinRoot
 is a number field. -/
 instance {f : Polynomial ℚ} [hf : Fact (Irreducible f)] : NumberField (AdjoinRoot f) where
   to_charZero := charZero_of_injective_algebraMap (algebraMap ℚ _).injective
-  to_finiteDimensional := by convert (AdjoinRoot.powerBasis hf.out.ne_zero).finite
+  to_finiteDimensional := (AdjoinRoot.powerBasis hf.out.ne_zero).finite
 
 end AdjoinRoot

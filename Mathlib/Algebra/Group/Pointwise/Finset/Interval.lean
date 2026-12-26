@@ -23,7 +23,7 @@ namespace Finset
 
 open scoped Pointwise
 
-/-! ### Binary pointwise operations
+/-! ## Binary pointwise operations
 
 Note that the subset operations below only cover the cases with the largest possible intervals on
 the LHS: to conclude that `Ioo a b * Ioo c d ⊆ Ioo (a * c) (c * d)`, you can use monotonicity of `*`

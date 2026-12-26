@@ -10,7 +10,7 @@ public import Mathlib.Algebra.Module.Injective
 public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
 
 /-!
-# Injective objects in the category of $R$-modules
+# Injective objects in the category of `R`-modules
 -/
 
 public section

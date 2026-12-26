@@ -69,7 +69,7 @@ instance [ts : TopologicalSpace ι] [ht : OrderTopology ι] [SecondCountableTopo
   let basis : Set (Set ι) := {s | ∃ (f g : Set ι), f ⊆ c ∧ g ⊆ c ∧ f.Finite ∧ g.Finite
       ∧ s = (⋂ a ∈ f, Ioi a) ∩ (⋂ a ∈ g, Iio a)}
   have h_basis : IsTopologicalBasis basis := isTopologicalBasis_biInter_Ioi_Iio_of_generateFrom c hc
-  rw [OrderTopology.topology_eq_generate_intervals (α := WithTop ι)]
+  rw [OrderTopology.topology_eq_generate_intervals (X := WithTop ι)]
   apply le_generateFrom_iff_subset_isOpen.2
   simp only [ofPred_subset_ofPred, forall_exists_index]
   rintro u a (rfl | rfl)
@@ -185,7 +185,7 @@ section Coe
 
 @[to_dual]
 lemma isEmbedding_coe : Topology.IsEmbedding ((↑) : ι → WithTop ι) := by
-  refine WithTop.coe_strictMono.isEmbedding_of_ordConnected (α := ι) ?_
+  refine WithTop.coe_strictMono.isEmbedding_of_ordConnected (X := ι) ?_
   rw [WithTop.range_coe]
   exact Set.ordConnected_Iio
 

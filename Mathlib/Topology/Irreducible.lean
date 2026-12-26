@@ -25,9 +25,9 @@ In informal mathematics, irreducible spaces are assumed to be nonempty.
 We formalise the predicate without that assumption as `IsPreirreducible`.
 In other words, the only difference is whether the empty space counts as irreducible.
 There are good reasons to consider the empty space to be “too simple to be simple”
-See also https://ncatlab.org/nlab/show/too+simple+to+be+simple,
+See also {url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple`,
 and in particular
-https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions.
+{url}`https://ncatlab.org/nlab/show/too+simple+to+be+simple#relationship_to_biased_definitions`.
 -/
 
 @[expose] public section
@@ -159,7 +159,7 @@ theorem isClosed_irreducibleComponent {x : X} : IsClosed (irreducibleComponent x
   isClosed_of_mem_irreducibleComponents _ (irreducibleComponent_mem_irreducibleComponents x)
 
 /-- A preirreducible space is one where there is no non-trivial pair of disjoint opens. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000039]
 class PreirreducibleSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a preirreducible space, `Set.univ` is a preirreducible set. -/
   isPreirreducible_univ : IsPreirreducible (univ : Set X)
@@ -205,7 +205,7 @@ lemma IsOpenMap.denseRange_of_isPreirreducibleSpace {U X : Type*} [TopologicalSp
 
 theorem IsPreirreducible.image (H : IsPreirreducible s) (f : X → Y) (hf : ContinuousOn f s) :
     IsPreirreducible (f '' s) := by
-  rintro u v hu hv ⟨_, ⟨⟨x, hx, rfl⟩, hxu⟩⟩ ⟨_, ⟨⟨y, hy, rfl⟩, hyv⟩⟩
+  rintro u v hu hv ⟨-, ⟨⟨x, hx, rfl⟩, hxu⟩⟩ ⟨-, ⟨⟨y, hy, rfl⟩, hyv⟩⟩
   rw [← mem_preimage] at hxu hyv
   rcases continuousOn_iff'.1 hf u hu with ⟨u', hu', u'_eq⟩
   rcases continuousOn_iff'.1 hf v hv with ⟨v', hv', v'_eq⟩
@@ -226,7 +226,7 @@ theorem IsIrreducible.image (H : IsIrreducible s) (f : X → Y) (hf : Continuous
 
 theorem Subtype.preirreducibleSpace (h : IsPreirreducible s) : PreirreducibleSpace s where
   isPreirreducible_univ := by
-    rintro _ _ ⟨u, hu, rfl⟩ ⟨v, hv, rfl⟩ ⟨⟨x, hxs⟩, -, hxu⟩ ⟨⟨y, hys⟩, -, hyv⟩
+    rintro - - ⟨u, hu, rfl⟩ ⟨v, hv, rfl⟩ ⟨⟨x, hxs⟩, -, hxu⟩ ⟨⟨y, hys⟩, -, hyv⟩
     rcases h u v hu hv ⟨x, hxs, hxu⟩ ⟨y, hys, hyv⟩ with ⟨x, hxs, ⟨hxu, hxv⟩⟩
     exact ⟨⟨x, hxs⟩, ⟨Set.mem_univ _, ⟨hxu, hxv⟩⟩⟩
 
@@ -373,7 +373,7 @@ theorem closure_sUnion_irreducibleComponents_sdiff_singleton
       exact hX.sdiff.isClosed_biUnion fun W hW ↦ isClosed_of_mem_irreducibleComponents W hW.1
     · rw [Set.inter_compl_nonempty_iff]
       exact mt (mem_of_subset_sUnion_irreducibleComponents Z hZ _ hX.sdiff Set.sdiff_subset)
-        (Set.notMem_sdiff_of_mem (Set.mem_singleton Z))
+        (Set.notMem_sdiff_of_mem (mem_singleton_self Z))
 
 /-- If `∅ ≠ U ⊆ S ⊆ t` such that `U` is open and `t` is preirreducible, then `S` is irreducible. -/
 theorem IsPreirreducible.subset_irreducible {S U : Set X} (ht : IsPreirreducible t)
@@ -415,7 +415,7 @@ lemma IsPreirreducible.preimage_of_dense_isPreirreducible_fiber
   obtain ⟨z, ⟨⟨z₁, hz₁, e₁⟩, ⟨z₂, hz₂, e₂⟩⟩, hzV, hz⟩ :=
     mem_closure_iff.mp (hf'' hzV) _ ((hf' _ hU₁).inter (hf' _ hU₂)) ⟨hz₁, hz₂⟩
   obtain ⟨z₃, hz₃, hz₃'⟩ := hz _ _ hU₁ hU₂ ⟨z₁, e₁, hz₁⟩ ⟨z₂, e₂, hz₂⟩
-  refine ⟨z₃, show f z₃ ∈ _ from (show f z₃ = z from hz₃) ▸ hzV, hz₃'⟩
+  exact ⟨z₃, show f z₃ ∈ _ from (show f z₃ = z from hz₃) ▸ hzV, hz₃'⟩
 
 lemma IsPreirreducible.preimage_of_isPreirreducible_fiber
     {V : Set Y} (hV : IsPreirreducible V)
@@ -439,7 +439,7 @@ lemma IsIrreducible.preimage_of_isPreirreducible_fiber (ht : IsIrreducible t)
 
 lemma IsIrreducible.preimage (ht : IsIrreducible t) {f : Y → X}
     (hf : IsOpenEmbedding f) (h : (t ∩ Set.range f).Nonempty) : IsIrreducible (f ⁻¹' t) := by
-  refine ht.preimage_of_isPreirreducible_fiber f hf.isOpenMap
+  exact ht.preimage_of_isPreirreducible_fiber f hf.isOpenMap
     (fun _ ↦ (subsingleton_singleton.preimage hf.injective).isPreirreducible) h
 
 lemma Topology.IsOpenEmbedding.preirreducibleSpace {f : Y → X} (hf : Topology.IsOpenEmbedding f)
@@ -468,7 +468,7 @@ lemma preimage_mem_irreducibleComponents_of_isPreirreducible_fiber
 lemma preimage_mem_irreducibleComponents (ht : t ∈ irreducibleComponents X) {f : Y → X}
     (hf : IsOpenEmbedding f) (h : (t ∩ Set.range f).Nonempty) :
     f ⁻¹' t ∈ irreducibleComponents Y := by
-  refine preimage_mem_irreducibleComponents_of_isPreirreducible_fiber ht hf.continuous hf.isOpenMap
+  exact preimage_mem_irreducibleComponents_of_isPreirreducible_fiber ht hf.continuous hf.isOpenMap
     (fun _ ↦ (subsingleton_singleton.preimage hf.injective).isPreirreducible) h
 
 lemma closure_image_preimage_of_isPreirreducible (f : Y → X) (h : IsOpenMap f) (s : Set X)

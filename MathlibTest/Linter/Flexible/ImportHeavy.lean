@@ -19,6 +19,9 @@ public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Continuous
 public import Mathlib.Topology.Instances.Nat
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.flexible true
 set_option linter.unusedVariables false
 

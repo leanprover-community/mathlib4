@@ -325,7 +325,7 @@ protected theorem «exists» {p : ℚ → Prop} : (∃ r, p r) ↔ ∃ a b : ℤ
   simpa using Rat.forall (p := (¬ p ·)).not
 
 /-!
-### Denominator as `ℕ+`
+## Denominator as `ℕ+`
 -/
 
 section PNatDen

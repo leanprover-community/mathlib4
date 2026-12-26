@@ -359,12 +359,12 @@ theorem mem_segment_add_sub [Invertible (2 : 𝕜)] (x y : E) : x ∈ [x + y -[�
 theorem left_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
     x ∈ openSegment 𝕜 x y ↔ x = y := by
   constructor
-  · rintro ⟨a, b, _, hb, hab, hx⟩
+  · rintro ⟨a, b, -, hb, hab, hx⟩
     refine smul_right_injective _ hb.ne' ((add_right_inj (a • x)).1 ?_)
     rw [hx, ← add_smul, hab, one_smul]
   · rintro rfl
     rw [openSegment_same]
-    exact mem_singleton _
+    exact mem_singleton_self _
 
 @[simp]
 theorem right_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
@@ -444,7 +444,7 @@ theorem openSegment_subset_union (x y : E) {z : E} (hz : z ∈ range (lineMap x 
 end LinearOrderedField
 
 /-!
-#### Segments in an ordered space
+## Segments in an ordered space
 
 Relates `segment`, `openSegment` and `Set.Icc`, `Set.Ico`, `Set.Ioc`, `Set.Ioo`
 -/
@@ -606,14 +606,14 @@ variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {x y : 𝕜}
 protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
     Icc x y ⊆ segment (Nonneg 𝕜) x y := by
   intro a ⟨hxa, hay⟩
-  rw [← Subtype.coe_le_coe] at hxa hay
+  rw [← Nonneg.val_le_val] at hxa hay
   rcases Icc_subset_segment ⟨hxa, hay⟩ with ⟨t₁, t₂, t₁_nonneg, t₂_nonneg, t_add, hta⟩
   refine ⟨⟨t₁, t₁_nonneg⟩, ⟨t₂, t₂_nonneg⟩, zero_le, zero_le, ?_, ?_⟩ <;>
   ext <;> simpa
 
 protected lemma segment_eq_Icc {x y : Nonneg 𝕜} (hxy : x ≤ y) :
     segment (Nonneg 𝕜) x y = Icc x y := by
-  refine subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
+  exact subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
 
 protected lemma segment_eq_uIcc {x y : Nonneg 𝕜} :
     segment (Nonneg 𝕜) x y = uIcc x y := by

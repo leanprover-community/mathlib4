@@ -6,6 +6,9 @@ module
 
 public meta import Mathlib.Data.Fin.VecNotation
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Lean
 open Lean.Meta
 open Qq

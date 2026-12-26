@@ -14,9 +14,9 @@ public import Mathlib.MeasureTheory.Integral.CircleAverage
 This file will, in the future, establish Nevanlinna's "Lemma on Logarithmic Derivatives". At
 present, it collects material that will be used in the proof.
 
-See Section VI.4 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] for a detailed
-discussion. A full formalized proof of the lemma on logarithmic derivatives is available at
-https://github.com/kebekus/ProjectVD
+See Section VI.4 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
+detailed discussion. A full formalized proof of the lemma on logarithmic derivatives is available at
+{url}`https://github.com/kebekus/ProjectVD`
 -/
 
 public section

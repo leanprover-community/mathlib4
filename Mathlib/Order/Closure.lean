@@ -42,7 +42,7 @@ place when using concrete closure operators such as `ConvexHull`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets
+* {url}`https://en.wikipedia.org/wiki/Closure_operator#Closure_operators_on_partially_ordered_sets`
 -/
 
 @[expose] public section

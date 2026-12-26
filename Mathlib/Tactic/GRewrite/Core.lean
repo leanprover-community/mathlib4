@@ -159,7 +159,7 @@ def GRewriteLemma.apply (lem : GRewriteLemma) (goal : MVarId) (symm : Bool)
   withTraceNode `Meta.grewrite (fun _ ↦ return m!"rewriting with `{lem.proof}`") do
   let (type, proof) ←
     if symm then
-      let proof ← try lem.proof.applySymm catch _ => return false
+      let proof ← try lem.proof.applySymm (synthInstances := false) catch _ => return false
       pure (← inferType proof, proof)
     else
       pure (lem.type, lem.proof)

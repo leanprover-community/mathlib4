@@ -8,7 +8,6 @@ module
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Topology.Hom.ContinuousEvalConst
 
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Topology.Algebra.Module.UniformConvergence
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 
@@ -55,7 +54,7 @@ The most important examples for such topologies are:
 
 ## References
 
-* [N. Bourbaki, _Topological Vector Spaces_][bourbaki1987]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -153,11 +152,11 @@ theorem uniformity_toTopologicalSpace_eq [UniformSpace F] [IsUniformAddGroup F] 
   rfl
 
 theorem isUniformInducing_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
-    IsUniformInducing (α := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
+    IsUniformInducing (X := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
   ⟨rfl⟩
 
 theorem isUniformEmbedding_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
-    IsUniformEmbedding (α := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
+    IsUniformEmbedding (X := E →SLᵤ[σ, 𝔖] F) (UniformOnFun.ofFun 𝔖 ∘ DFunLike.coe) :=
   ⟨isUniformInducing_coeFn .., DFunLike.coe_injective⟩
 
 theorem isEmbedding_coeFn [UniformSpace F] [IsUniformAddGroup F] (𝔖 : Set (Set E)) :
@@ -369,7 +368,7 @@ theorem isUniformInducing_postcomp
     {𝕜₃ : Type*} [NormedField 𝕜₃] [Module 𝕜₃ G]
     {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ] [UniformSpace F] [IsUniformAddGroup F]
     (g : F →SL[τ] G) (hg : IsUniformInducing g) (𝔖 : Set (Set E)) :
-    IsUniformInducing (α := E →SLᵤ[σ, 𝔖] F) (β := E →SLᵤ[ρ, 𝔖] G)
+    IsUniformInducing (X := E →SLᵤ[σ, 𝔖] F) (Y := E →SLᵤ[ρ, 𝔖] G)
       g.comp := by
   rw [← (isUniformInducing_coeFn _ _ _).of_comp_iff]
   exact (UniformOnFun.postcomp_isUniformInducing hg).comp (isUniformInducing_coeFn _ _ _)
@@ -380,7 +379,7 @@ theorem isUniformEmbedding_postcomp
     {𝕜₃ : Type*} [NormedField 𝕜₃] [Module 𝕜₃ G]
     {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ] [UniformSpace F] [IsUniformAddGroup F]
     (g : F →SL[τ] G) (hg : IsUniformEmbedding g) (𝔖 : Set (Set E)) :
-    IsUniformEmbedding (α := E →SLᵤ[σ, 𝔖] F) (β := E →SLᵤ[ρ, 𝔖] G)
+    IsUniformEmbedding (X := E →SLᵤ[σ, 𝔖] F) (Y := E →SLᵤ[ρ, 𝔖] G)
       g.comp :=
   .mk (isUniformInducing_postcomp _ g hg.isUniformInducing _) fun _ _ ↦ g.cancel_left hg.injective
 
@@ -443,7 +442,7 @@ protected theorem continuous_of_continuous_uncurry [AddCommGroup G]
   rcases RingHom.surjective τ (σ c) with ⟨d, hd⟩
   have d_ne : d ≠ 0 := by rwa [← map_ne_zero τ, hd, map_ne_zero σ]
   filter_upwards [(set_smul_mem_nhds_zero_iff d_ne).mpr hV]
-  rintro _ ⟨a, ha, rfl⟩ x hx
+  rintro - ⟨a, ha, rfl⟩ x hx
   rw [map_smulₛₗ, hd, smul_apply, ← map_smulₛₗ]
   exact @hVW ⟨_, _⟩ ⟨ha, hc hx⟩
 

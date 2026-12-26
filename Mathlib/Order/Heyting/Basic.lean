@@ -43,7 +43,7 @@ use of `to_dual none`.
 
 ## References
 
-* [Francis Borceux, _Handbook of Categorical Algebra III_][borceux-vol3]
+* {cite "borceux-vol3"}[Francis Borceux, _Handbook of Categorical Algebra III_]
 
 ## Tags
 
@@ -128,6 +128,15 @@ class CoheytingAlgebra (α : Type*) extends GeneralizedCoheytingAlgebra α, Orde
 class BiheytingAlgebra (α : Type*) extends HeytingAlgebra α, CoheytingAlgebra α where
 
 attribute [to_dual existing] BiheytingAlgebra.toHeytingAlgebra
+
+to_dual_for GeneralizedHeytingAlgebra.le_himp_iff := by
+  rw [GeneralizedCoheytingAlgebra.sdiff_le_iff, sup_comm]
+
+to_dual_for BiheytingAlgebra.toSDiff := self.toHImp
+to_dual_for BiheytingAlgebra.toHNot := self.toCompl
+to_dual_for BiheytingAlgebra.sdiff_le_iff := by
+  rw [GeneralizedHeytingAlgebra.le_himp_iff, inf_comm]
+to_dual_for BiheytingAlgebra.top_sdiff := HeytingAlgebra.himp_bot a
 
 -- See note [lower instance priority]
 attribute [instance 100] GeneralizedHeytingAlgebra.toOrderTop
@@ -413,12 +422,14 @@ theorem sup_sdiff_eq_sup (h : c ≤ a) : a ⊔ b \ c = a ⊔ b :=
 
 -- cf. `Set.union_sdiff_cancel'`
 @[to_dual none]
-theorem sup_sdiff_cancel' (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
+theorem sup_sdiff_cancel (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
   rw [sup_sdiff_eq_sup hab, sup_of_le_right hbc]
+
+@[deprecated (since := "2026-11-23")] alias sup_sdiff_cancel' := sup_sdiff_cancel
 
 @[to_dual none]
 theorem sup_sdiff_cancel_right (h : a ≤ b) : a ⊔ b \ a = b :=
-  sup_sdiff_cancel' le_rfl h
+  sup_sdiff_cancel le_rfl h
 
 @[to_dual none]
 theorem sdiff_sup_cancel (h : b ≤ a) : a \ b ⊔ b = a := by rw [sup_comm, sup_sdiff_cancel_right h]

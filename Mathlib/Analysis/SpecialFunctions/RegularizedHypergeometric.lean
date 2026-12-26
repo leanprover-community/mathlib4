@@ -18,7 +18,7 @@ The hypergeometric function is a function with parameters `a : Fin p → ℂ` an
 Note that in this file, we use the _regularized_ version of the hypergeometric function, that is
 the coefficients are divides by `∏ i, Gamma (b i)`, giving in the case of the Gaussian
 hypergeometric function the series representation
-$$\sum_j \frac{(a)^n (b)^n}{\Gamma(c + n) n!} z^ n,$$
+$$`\sum_j \frac{(a)^n (b)^n}{\Gamma(c + n) n!} z^ n,`
 where `(a)^n` denotes the rising Pochhammer symbol.
 
 This definition is valid for all values of `c`, whereas the usual hypergeometric function has a

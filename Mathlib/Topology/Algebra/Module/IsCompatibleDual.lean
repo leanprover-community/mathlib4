@@ -5,14 +5,13 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 
 /-! # Compatible duals
 
 Given a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, we say that these (that is, `B`, `E` and `F`) form a
-*compatible dual system* (`LinearMap.IsCompatibleDual`) if `B.flip` maps `F` onto the strong dual
+_compatible dual system_ (`LinearMap.IsCompatibleDual`) if `B.flip` maps `F` onto the strong dual
 of `E` (`StrongDual 𝕜 E`). In other words, for every `y : F`, `B.flip y : E →ₗ[𝕜] 𝕜` is continuous,
 and moreover every element of `StrongDual 𝕜 E` can be realized as `B.flip y` for some choice of `y`.
 

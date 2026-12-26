@@ -496,7 +496,7 @@ theorem posSemidef_vecMulVec_star_self [StarOrderedRing R] (a : n → R) :
 theorem posDef_iff_dotProduct_mulVec {M : Matrix n n R} :
     M.PosDef ↔ M.IsHermitian ∧ ∀ ⦃x⦄, x ≠ 0 → 0 < star x ⬝ᵥ (M *ᵥ x) := by
   have (x : n →₀ R) : x = 0 ↔ Finsupp.equivFunOnFinite x = 0 :=
-    ⟨fun h1 ↦ Finsupp.coe_eq_zero.mpr h1,fun h2 ↦ Finsupp.coe_eq_zero.mp h2⟩
+    ⟨fun h1 ↦ FunLike.coe_zero_iff.mpr h1, fun h2 ↦ FunLike.coe_zero_iff.mp h2⟩
   simp [PosDef, ← Finsupp.equivFunOnFinite.forall_congr_right, dotProduct, mulVec,
     Finsupp.sum_fintype, Finset.mul_sum, mul_assoc, this]
 
@@ -645,7 +645,7 @@ protected theorem inv [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : M⁻�
   have := hM.mul_mul_conjTranspose_same (B := M⁻¹) ?_
   · let _ := hM.isUnit.invertible
     simpa using this.conjTranspose
-  · simp only [Matrix.vecMul_injective_iff_isUnit, isUnit_nonsing_inv_iff, hM.isUnit]
+  · simp [Matrix.vecMul_injective_iff_isUnit, hM.isUnit]
 
 @[simp]
 theorem _root_.Matrix.posDef_inv_iff [DecidableEq n] {M : Matrix n n K} :

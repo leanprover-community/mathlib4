@@ -25,8 +25,8 @@ equivalences of categories.
 
 ## References
 
-* [Jean Giraud, _Cohomologie non abélienne_][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_][laumon-morel-bailly-2000]
+* {cite "giraud1971"}[Jean Giraud, _Cohomologie non abélienne_]
+* {cite "laumon-morel-bailly-2000"}[Gérard Laumon and Laurent Moret-Bailly, _Champs algébriques_]
 -/
 
 public section

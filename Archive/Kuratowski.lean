@@ -31,7 +31,7 @@ In another file it will be shown that the maximum can be realized in the real nu
   a set `t` is obtainable by from `s` if and only if they are in the Multiset `theFourteen s`.
 * `Topology.ClosureCompl.ncard_isObtainable_le_fourteen`:
   for an arbitrary set `s`, there are at most 14 distinct sets that can be obtained from `s` using
-  the closure and complement operations (the **Kuratowski closure-complement theorem**).
+  the closure and complement operations (the *Kuratowski closure-complement theorem*).
 
 ## Notation
 
@@ -41,8 +41,8 @@ In another file it will be shown that the maximum can be realized in the real nu
 
 ## References
 
-* https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem
-* https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf
+* {url}`https://en.wikipedia.org/wiki/Kuratowski%27s_closure-complement_problem`
+* {url}`https://web.archive.org/web/20220212062843/http://nzjm.math.auckland.ac.nz/images/6/63/The_Kuratowski_Closure-Complement_Theorem.pdf`
 -/
 
 @[expose] public section
@@ -82,7 +82,7 @@ theorem card_theFourteen (s : Set X) : (theFourteen s).card = 14 := rfl
 then it is in the multiset `theFourteen s`. -/
 theorem IsObtainable.mem_theFourteen {s t : Set X} (h : IsObtainable s t) : t ∈ theFourteen s := by
   induction h with | base => exact .head _ | closure _ mem => ?_ | complement _ mem => ?_
-  all_goals repeat obtain _ | ⟨_, mem⟩ := mem; rotate_left
+  all_goals repeat obtain - | ⟨_, mem⟩ := mem; rotate_left
   all_goals simp [theFourteen]
 
 /-- A set `t` is obtainable by from `s` if and only if they are in the Multiset `theFourteen s`. -/
@@ -90,7 +90,7 @@ theorem mem_theFourteen_iff_isObtainable {s t : Set X} :
     t ∈ theFourteen s ↔ IsObtainable s t where
   mp h := by
     repeat
-      obtain _ | ⟨_, h⟩ := h
+      obtain - | ⟨_, h⟩ := h
       rotate_left
     all_goals
       repeat
@@ -100,7 +100,7 @@ theorem mem_theFourteen_iff_isObtainable {s t : Set X} :
       exact IsObtainable.base
   mpr := (·.mem_theFourteen)
 
-/-- **Kuratowski's closure-complement theorem**: the number of obtainable sets via closure and
+/-- *Kuratowski's closure-complement theorem*: the number of obtainable sets via closure and
 complement operations from a single set `s` is at most 14. -/
 theorem ncard_isObtainable_le_fourteen (s : Set X) : {t | IsObtainable s t}.ncard ≤ 14 := by
   convert! Set.ncard_coe_finset _ ▸ (theFourteen s).toFinset_card_le

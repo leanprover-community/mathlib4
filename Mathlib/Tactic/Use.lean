@@ -192,7 +192,7 @@ than just `try trivial`).
 
 Examples:
 
-```lean
+```code lean
 example : ∃ x : Nat, x = x := by use 42
 
 example : ∃ x : Nat, ∃ y : Nat, x = y := by use 42, 42

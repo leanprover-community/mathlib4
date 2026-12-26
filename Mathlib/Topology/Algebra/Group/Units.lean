@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Monoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topological properties of units
 
@@ -83,13 +80,16 @@ set_option backward.defeqAttrib.useBackward true in
 /-- If `G` is a group with topological `⁻¹`, then it is homeomorphic to its units. -/
 @[to_additive /-- If `G` is an additive group with topological negation, then it is homeomorphic to
 its additive units. -/]
-def toUnits_homeomorph [Group G] [TopologicalSpace G] [ContinuousInv G] : G ≃ₜ Gˣ where
+def toUnitsHomeomorph [Group G] [TopologicalSpace G] [ContinuousInv G] : G ≃ₜ Gˣ where
   toEquiv := toUnits.toEquiv
   continuous_toFun := Units.continuous_iff.2 ⟨continuous_id, continuous_inv⟩
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias toUnits_homeomorph := toUnitsHomeomorph
+
 @[to_additive] theorem Units.isEmbedding_val [Group G] [TopologicalSpace G] [ContinuousInv G] :
     IsEmbedding (val : Gˣ → G) :=
-  toUnits_homeomorph.symm.isEmbedding
+  toUnitsHomeomorph.symm.isEmbedding
 
 lemma Continuous.of_coeHom_comp [Group G] [Monoid H] [TopologicalSpace G] [TopologicalSpace H]
     [ContinuousInv G] {f : G →* Hˣ} (hf : Continuous ((Units.coeHom H).comp f)) : Continuous f := by

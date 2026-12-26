@@ -65,7 +65,7 @@ end IsNonarchimedean
 end aux
 
 /-!
-### Upper bound for the height of the image under a linear map
+## Upper bound for the height of the image under a linear map
 -/
 
 variable {K : Type*} [Field K] {ι ι' : Type*} [Fintype ι] [Finite ι']
@@ -178,7 +178,7 @@ theorem logHeight_linearMap_apply_le (A : ι' × ι → K) (x : ι → K) :
 end Height
 
 /-!
-### Upper bound for the height of the image under a polynomial map
+## Upper bound for the height of the image under a polynomial map
 
 If `p : ι' → MvPolynomial ι K` is a family of homogeneous polynomials of the same degree `N`
 and `x : ι → K`, then the multiplicative height of `fun j ↦ (p j).eval x` is bounded above by
@@ -208,7 +208,7 @@ lemma IsNonarchimedean.eval_mvPolynomial_le [Finite ι] {v : AbsoluteValue K ℝ
     (hv : IsNonarchimedean v) {p : MvPolynomial ι K} {N : ℕ} (hp : p.IsHomogeneous N) (x : ι → K) :
     v (p.eval x) ≤ (⨆ s : p.support, v (p.coeff s)) * (⨆ i, v (x i)) ^ N := by
   rcases eq_or_ne p 0 with rfl | hp₀
-  · simp_all
+  · simp
   rw [eval_eq]
   obtain ⟨s, hs₁, hs₂⟩ :=
     hv.finset_image_add_of_nonempty (fun d ↦ p.coeff d * ∏ i ∈ d.support, x i ^ d i)
@@ -396,7 +396,7 @@ theorem logHeight_eval_le' {N : ℕ} {p : ι' → MvPolynomial ι K} (hp : ∀ i
 end Height
 
 /-!
-### Lower bound for the height of the image under a polynomial map
+## Lower bound for the height of the image under a polynomial map
 
 If
 
@@ -536,7 +536,7 @@ theorem logHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
 end Height
 
 /-!
-### Bounds for the height of ![x*y, x+y, 1]
+## Bounds for the height of `![x*y, x+y, 1]`
 
 We show that the multiplicative height of `![a*c, a*d + b*c, b*d]` is bounded from above and from
 below by a positive constant times the product of the multiplicative heights of `![a, b]` and
