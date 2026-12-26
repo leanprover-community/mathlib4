@@ -382,8 +382,8 @@ zeros such that `f` is equivalent, modulo equality on codiscrete sets, to the pr
 factorized rational function associated with the divisor of `f`.
 -/
 theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicOn f U)
-    (h₂f : ∀ u : U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
-    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u : U, g u ≠ 0) ∧
+    (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
+    ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
       f =ᶠ[codiscreteWithin U] factorizedRational (divisor f U) • g := by
   -- Take `g` as the inverse of the Laurent polynomial defined below, converted to a meromorphic
   -- function in normal form. Then check all the properties.
@@ -394,18 +394,18 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
   refine ⟨g, ?_, ?_, ?_⟩
   · -- AnalyticOnNhd 𝕜 g U
     rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_toMeromorphicNFOn,
-      divisor_smul hφ.inv h₁f _ (fun z hz ↦ h₂f ⟨z, hz⟩), divisor_inv,
+      divisor_smul hφ.inv h₁f _ h₂f, divisor_inv,
       Function.FactorizedRational.divisor h₃f, neg_add_cancel]
     intro z hz
     simpa [meromorphicOrderAt_inv] using meromorphicOrderAt_ne_top (divisor f U)
-  · -- ∀ (u : ↑U), g ↑u ≠ 0
-    intro ⟨u, hu⟩
+  · -- ∀ u ∈ U, g ↑u ≠ 0
+    intro u hu
     rw [← (hg hu).meromorphicOrderAt_eq_zero_iff, ← meromorphicOrderAt_congr
         (toMeromorphicNFOn_eq_self_on_nhdsNE (hφ.inv.smul h₁f) hu).symm,
       meromorphicOrderAt_smul (hφ u hu).inv (h₁f u hu), meromorphicOrderAt_inv,
       meromorphicOrderAt_eq _ h₃f]
     simp only [h₁f, hu, divisor_apply]
-    lift meromorphicOrderAt f u to ℤ using (h₂f ⟨u, hu⟩) with n hn
+    lift meromorphicOrderAt f u to ℤ using h₂f u hu with n hn
     rw [WithTop.untop₀_coe, ← WithTop.LinearOrderedAddCommGroup.coe_neg, ← WithTop.coe_add]
     simp
   · -- f =ᶠ[codiscreteWithin U] factorizedRational (divisor f U) • g
@@ -427,19 +427,19 @@ See `MeromorphicOn.extract_zeros_poles_log` for a variant where the first summan
 sum of logarithms.
 -/
 theorem MeromorphicOn.log_norm_extract_zeros_poles {f g : 𝕜 → E}
-    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u : U, g u ≠ 0)
+    {D : Function.locallyFinsuppWithin U ℤ} (hg : ∀ u ∈ U, g u ≠ 0)
     (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] (log ‖factorizedRational D ·‖) + (log ‖g ·‖) := by
   filter_upwards [h, D.eq_zero_codiscreteWithin, self_mem_codiscreteWithin U] with z hz h₂z h₃z
   simp [hz, norm_smul, log_mul (norm_ne_zero_iff.2 (FactorizedRational.ne_zero h₂z))
-    (norm_ne_zero_iff.2 (hg ⟨z, h₃z⟩))]
+    (norm_ne_zero_iff.2 (hg z h₃z))]
 
 /--
 In the setting of `MeromorphicOn.extract_zeros_poles`, the function `log ‖f‖` is equivalent, modulo
 equality on codiscrete subsets, to `∑ᶠ u, (divisor f U u * log ‖· - u‖) + log ‖g ·‖`.
 -/
 theorem MeromorphicOn.extract_zeros_poles_log {f g : 𝕜 → E} {D : Function.locallyFinsuppWithin U ℤ}
-    (hg : ∀ u : U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
+    (hg : ∀ u ∈ U, g u ≠ 0) (h : f =ᶠ[codiscreteWithin U] factorizedRational D • g) :
     (log ‖f ·‖) =ᶠ[codiscreteWithin U] ∑ᶠ u, (D u * log ‖· - u‖) + (log ‖g ·‖) :=
   (log_norm_extract_zeros_poles hg h).trans
     ((log_norm_eventuallyEq_codiscreteWithin D).add .rfl)
