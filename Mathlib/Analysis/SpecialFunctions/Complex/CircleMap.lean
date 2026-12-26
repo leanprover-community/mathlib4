@@ -307,6 +307,9 @@ theorem tendsto_circleMap_codiscrete_codiscreteWithin {c : ℂ} {R : ℝ} (hR : 
     (mem_codiscreteWithin_iff_forall_mem_nhdsNE.1 hs _ (circleMap_mem_sphere' c R θ))] with x hx
   simpa using hx
 
+@[deprecated (since := "2026-12-26")]
+alias circleMap_preimage_codiscrete := tendsto_circleMap_codiscrete_codiscreteWithin
+
 theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
     circleMap c (-r) x = circleMap c r (x + π) := by
   simp [circleMap, add_mul, Complex.exp_add]
