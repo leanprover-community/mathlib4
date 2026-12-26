@@ -139,10 +139,7 @@ public theorem StarAlgEquiv.eq_linearIsometryEquivConjStarAlgEquiv
   have surj : Function.Surjective T := fun w ↦
     ⟨f.symm (rankOne 𝕜 w z) v, by simp [← this, hT, hfz, hz]⟩
   let U : V ≃ₗᵢ[𝕜] W := .ofSurjective (T.isometryOfInner iso) surj
-  refine ⟨U, ?_⟩
-  ext A y
-  obtain ⟨x, rfl⟩ := U.surjective y
-  simpa using! this ..
+  exact ⟨U, by simpa [StarAlgEquiv.ext_iff, ContinuousLinearMap.ext_iff, U.surjective.forall]⟩
 
 variable (𝕜 V W) in
 public theorem LinearIsometryEquiv.conjStarAlgEquiv_surjective :
