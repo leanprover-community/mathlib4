@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual
+public import Mathlib.Data.List.Count
 
 /-!
 # Big operators on a list in ordered groups
@@ -34,24 +35,33 @@ lemma Forall₂.prod_le_prod [Preorder M] [MulRightMono M]
 
 @[deprecated (since := "2026-09-01")] alias Forall₂.prod_le_prod' := Forall₂.prod_le_prod
 
+/-- If `l₁` is a sublist of `l₂` and all elements of `l₂.diff l₁` are greater than or equal to one,
+then `l₁.prod ≤ l₂.prod`. -/
+@[to_additive /-- If `l₁` is a sublist of `l₂` and all elements of `l₂.diff l₁` are nonnegative,
+then `l₁.sum ≤ l₂.sum`. -/]
+lemma Sublist.prod_le_prod_of_mem_diff [BEq M] [LawfulBEq M] [Preorder M]
+    [MulRightMono M] [MulLeftMono M] {l₁ l₂ : List M} (h : l₁ <+ l₂)
+    (h₁ : ∀ a ∈ l₂.diff l₁, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod := by
+  induction h with
+  | slnil => rfl
+  | cons a h ih =>
+    simp only [prod_cons]
+    refine (ih fun x hx ↦ h₁ x ?_).trans (le_mul_of_one_le_left' (h₁ a ?_))
+    · exact (sublist_cons_self a _).diff_right.subset hx
+    · rw [← count_pos_iff, count_diff, count_cons_self]
+      exact Nat.sub_pos_of_lt <| Nat.lt_succ_of_le (h.subperm.count_le a)
+  | cons_cons a _ ih =>
+    simp only [prod_cons, diff_cons, erase_cons_head] at h₁ ⊢
+    grw [ih h₁]
+
 /-- If `l₁` is a sublist of `l₂` and all elements of `l₂` are greater than or equal to one, then
-`l₁.prod ≤ l₂.prod`. One can prove a stronger version assuming `∀ a ∈ l₂.diff l₁, 1 ≤ a` instead
-of `∀ a ∈ l₂, 1 ≤ a` but this lemma is not yet in `mathlib`. -/
+`l₁.prod ≤ l₂.prod`. See `Sublist.prod_le_prod_of_mem_diff` for a stronger version. -/
 @[to_additive /-- If `l₁` is a sublist of `l₂` and all elements of `l₂` are nonnegative,
-  then `l₁.sum ≤ l₂.sum`.
-  One can prove a stronger version assuming `∀ a ∈ l₂.diff l₁, 0 ≤ a` instead of `∀ a ∈ l₂, 0 ≤ a`
-  but this lemma is not yet in `mathlib`. -/]
+  then `l₁.sum ≤ l₂.sum`. See `Sublist.sum_le_sum_of_mem_diff` for a stronger version. -/]
 lemma Sublist.prod_le_prod [Preorder M] [MulRightMono M]
     [MulLeftMono M] {l₁ l₂ : List M} (h : l₁ <+ l₂)
     (h₁ : ∀ a ∈ l₂, (1 : M) ≤ a) : l₁.prod ≤ l₂.prod := by
-  induction h with
-  | slnil => rfl
-  | cons a _ ih =>
-    simp only [prod_cons, forall_mem_cons] at h₁ ⊢
-    exact (ih h₁.2).trans (le_mul_of_one_le_left' h₁.1)
-  | cons_cons a _ ih =>
-    simp only [prod_cons, forall_mem_cons] at h₁ ⊢
-    grw [ih h₁.2]
+  classical exact prod_le_prod_of_mem_diff h fun a ha ↦ h₁ a (diff_subset _ _ ha)
 
 @[deprecated (since := "2026-09-01")] alias Sublist.prod_le_prod' := Sublist.prod_le_prod
 
