@@ -252,7 +252,7 @@ instance instDecidableRelSameCycle [DecidableEq α] [Fintype α] (f : Perm α) :
         -- without sacrificing computability.
         let _inst (f : Perm α) : DecidableRel (SameCycle f) := Classical.decRel _
         rcases hxy.exists_pow_eq_of_mem_supportFinset_aux hx with ⟨i, hixy, hi⟩
-        refine ⟨i, lt_of_lt_of_le hixy (card_le_univ _), hi⟩
+        exact ⟨i, lt_of_lt_of_le hixy (card_le_univ _), hi⟩
       case neg =>
         have : Nonempty α := ⟨x⟩
         rw [notMem_supportFinset_iff] at hx
@@ -488,7 +488,7 @@ theorem list_cycles_perm_list_cycles {α : Type*} [Finite α] {l₁ l₂ : List 
           (nodup_of_pairwise_disjoint_cycles h₁l₂ h₂l₂)).mpr
       fun σ => ?_
   by_cases hσ : σ.IsCycle
-  · obtain _ := not_forall.mp (mt ext hσ.ne_one)
+  · obtain - := not_forall.mp (mt ext hσ.ne_one)
     rw [mem_list_cycles_iff h₁l₁ h₂l₁, mem_list_cycles_iff h₁l₂ h₂l₂, h₀]
   · exact iff_of_false (mt (h₁l₁ σ) hσ) (mt (h₁l₂ σ) hσ)
 
@@ -587,7 +587,7 @@ theorem cycleOf_mem_cycleFactorsFinset_iff {f : Perm α} {x : α} :
     cycleOf f x ∈ cycleFactorsFinset f ↔ x ∈ f.supportFinset := by
   rw [mem_cycleFactorsFinset_iff]
   constructor
-  · rintro ⟨hc, _⟩
+  · rintro ⟨hc, -⟩
     contrapose hc
     rw [notMem_supportFinset_iff, ← cycleOf_eq_one_iff] at hc
     simp [hc]
@@ -644,7 +644,7 @@ lemma disjoint_ofSubtype_noncommPiCoprod (u : Perm (Function.fixedPoints f))
     Disjoint (ofSubtype u) ((Subgroup.noncommPiCoprod f.pairwise_commute_of_mem_zpowers) v) := by
   apply Finset.noncommProd_induction
   · intro a _ b _ h
-    apply f.pairwise_commute_of_mem_zpowers h <;> simp only [Subgroup.coe_subtype, SetLike.coe_mem]
+    apply f.pairwise_commute_of_mem_zpowers h <;> simp
   · intro x y
     exact Disjoint.mul_right
   · exact disjoint_one_right _
@@ -749,7 +749,7 @@ theorem cycle_is_cycleOf {f c : Equiv.Perm α} {a : α} (ha : a ∈ c.supportFin
   let hfc := (Equiv.Perm.disjoint_mul_inv_of_mem_cycleFactorsFinset hc).symm
   let hfc2 := Perm.Disjoint.commute hfc
   rw [← Equiv.Perm.cycleOf_mul_of_apply_right_eq_self hfc2]
-  · simp only [hfc2.eq, inv_mul_cancel_right]
+  · simp [hfc2.eq]
   -- `a` is in the support of `c`, hence it is not in the support of `g c⁻¹`
   exact
     Equiv.Perm.notMem_supportFinset_iff.mp

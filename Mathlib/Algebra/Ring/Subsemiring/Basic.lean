@@ -501,18 +501,18 @@ theorem closure_addSubmonoid_closure {s : Set R} :
   refine (Submonoid.mem_closure.mp hy) H.toSubmonoid fun z hz => ?_
   exact (AddSubmonoid.mem_closure.mp hz) H.toAddSubmonoid fun w hw => J hw
 
-/-- An induction principle for closure membership. If `p` holds for `0`, `1`, and all elements
-of `s`, and is preserved under addition and multiplication, then `p` holds for all elements
+/-- An induction principle for closure membership. If `motive` holds for `0`, `1`, and all elements
+of `s`, and is preserved under addition and multiplication, then `motive` holds for all elements
 of the closure of `s`. -/
 @[elab_as_elim]
-theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_closure hx))
-    (zero : p 0 (zero_mem _)) (one : p 1 (one_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    {x} (hx : x ∈ closure s) : p x hx :=
+theorem closure_induction {s : Set R} {motive : (x : R) → x ∈ closure s → Prop}
+    (mem : ∀ x hx, motive x (subset_closure hx))
+    (zero : motive 0 (zero_mem _)) (one : motive 1 (one_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    {x} (hx : x ∈ closure s) : motive x hx :=
   let K : Subsemiring R :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, mul _ _ _ _ hpx hpy⟩
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       one_mem' := ⟨_, one⟩
@@ -521,19 +521,25 @@ theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
 
 /-- An induction principle for closure membership for predicates with two arguments. -/
 @[elab_as_elim]
-theorem closure_induction₂ {s : Set R} {p : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_closure hx) (subset_closure hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (one_left : ∀ x hx, p 1 x (one_mem _) hx) (one_right : ∀ x hx, p x 1 hx (one_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
+theorem closure_induction₂ {s : Set R} {motive : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (one_left : ∀ x hx, motive 1 x (one_mem _) hx)
+    (one_right : ∀ x hx, motive x 1 hx (one_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
     {x y : R} (hx : x ∈ closure s) (hy : y ∈ closure s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using closure_induction with
   | mem z hz => induction hx using closure_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | one => exact one_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂

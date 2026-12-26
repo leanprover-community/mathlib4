@@ -75,7 +75,7 @@ theorem monic_X_pow_add {n : ℕ} (H : degree p < n) : Monic (X ^ n + p) :=
 variable (a) in
 theorem monic_X_pow_add_C {n : ℕ} (h : n ≠ 0) : (X ^ n + C a).Monic :=
   monic_X_pow_add (lt_of_le_of_lt degree_C_le
-    (by simp only [Nat.cast_pos, Nat.pos_iff_ne_zero, ne_eq, h, not_false_eq_true]))
+    (by simp [Nat.pos_iff_ne_zero, h]))
 
 theorem monic_X_add_C (x : R) : Monic (X + C x) :=
   pow_one (X : R[X]) ▸ monic_X_pow_add_C x one_ne_zero
@@ -156,7 +156,7 @@ theorem natDegree_mul_comm (hp : p.Monic) (q : R[X]) : (p * q).natDegree = (q * 
   simpa [hp.leadingCoeff, leadingCoeff_ne_zero]
 
 theorem _root_.Polynomial.not_isUnit_X_add_C [Nontrivial R] (a : R) : ¬ IsUnit (X + C a) := by
-  rintro ⟨⟨_, g, hfg, hgf⟩, rfl⟩
+  rintro ⟨⟨-, g, hfg, hgf⟩, rfl⟩
   have h := (monic_X_add_C a).natDegree_mul' (right_ne_zero_of_mul_eq_one hfg)
   rw [hfg, natDegree_one, natDegree_X_add_C] at h
   grind
@@ -301,16 +301,13 @@ theorem monic_finprod_of_monic (α : Type*) (f : α → R[X])
 
 theorem Monic.nextCoeff_multiset_prod (t : Multiset ι) (f : ι → R[X]) (h : ∀ i ∈ t, Monic (f i)) :
     nextCoeff (t.map f).prod = (t.map fun i => nextCoeff (f i)).sum := by
-  revert h
-  refine Multiset.induction_on t ?_ fun a t ih ht => ?_
-  · simp only [Multiset.notMem_zero, forall_prop_of_true, forall_prop_of_false, Multiset.map_zero,
-      Multiset.prod_zero, Multiset.sum_zero, not_false_iff, forall_true_iff]
-    rw [← C_1]
-    rw [nextCoeff_C_eq_zero]
-  · rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
+  induction t using Multiset.induction_on with
+  | zero => simp [nextCoeff_eq_zero]
+  | cons a t ih =>
+    rw [Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons,
       Monic.nextCoeff_mul, ih]
-    exacts [fun i hi => ht i (Multiset.mem_cons_of_mem hi), ht a (Multiset.mem_cons_self _ _),
-      monic_multiset_prod_of_monic _ _ fun b bs => ht _ (Multiset.mem_cons_of_mem bs)]
+    exacts [fun i hi => h i (Multiset.mem_cons_of_mem hi), h a (Multiset.mem_cons_self _ _),
+      monic_multiset_prod_of_monic _ _ fun b bs => h _ (Multiset.mem_cons_of_mem bs)]
 
 theorem Monic.nextCoeff_prod (s : Finset ι) (f : ι → R[X]) (h : ∀ i ∈ s, Monic (f i)) :
     nextCoeff (∏ i ∈ s, f i) = ∑ i ∈ s, nextCoeff (f i) :=

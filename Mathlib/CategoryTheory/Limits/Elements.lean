@@ -69,8 +69,6 @@ lemma map_lift_mapCone (c : Cone F) :
 @[simp]
 lemma map_π_liftedConeElement (i : I) :
     dsimp% A.map (limit.π (F ⋙ π A) i) (liftedConeElement F) = (F.obj i).val := by
-  have := ConcreteCategory.congr_hom
-    (preservesLimitIso_inv_π A (F ⋙ π A) i) (liftedConeElement' F)
   simp [liftedConeElement, ← comp_apply]
 
 /-- (implementation) The constructed limit cone. -/
