@@ -809,12 +809,10 @@ theorem preimage_inr_image_inl (s : Set α) : Sum.inr ⁻¹' @Sum.inl α β '' s
   ext
   simp
 
-@[simp]
 theorem preimage_inl_image_inl (s : Set α) : Sum.inl ⁻¹' @Sum.inl α β '' s = s := by
   ext
   simp
 
-@[simp]
 theorem preimage_inr_image_inr (s : Set β) : Sum.inr ⁻¹' @Sum.inr α β '' s = s := by
   ext
   simp
