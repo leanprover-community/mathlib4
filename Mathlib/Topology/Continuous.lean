@@ -106,6 +106,25 @@ theorem continuous_iff_preimage_interior_subset_interior_preimage :
   mp h s := preimage_interior_subset_interior_preimage h
   mpr h := ⟨fun s hs ↦ subset_interior_iff_isOpen.mp <| by grw [← h, hs.interior_eq]⟩
 
+/-- A function whose direct image commutes with taking interiors is continuous. -/
+theorem Continuous.of_forall_image_interior_eq (h : ∀ s, f '' interior s = interior (f '' s)) :
+    Continuous f := by
+  have hr : IsOpen (range f) := interior_eq_iff_isOpen.mp <| by
+    simpa only [interior_univ, image_univ] using (h univ).symm
+  refine ⟨fun t ht ↦ subset_interior_iff_isOpen.mp fun x hx ↦ ?_⟩
+  -- Keep only `x` in its fiber without changing the image of the preimage of `t`.
+  let s := {y | f y ∈ t ∧ (f y = f x → y = x)}
+  have hsub : t ∩ range f ⊆ f '' s := by
+    rintro - ⟨hy, y, rfl⟩
+    by_cases he : f y = f x
+    · exact ⟨x, ⟨hx, fun _ ↦ rfl⟩, he.symm⟩
+    · exact ⟨y, ⟨hy, fun e ↦ (he e).elim⟩, rfl⟩
+  obtain ⟨y, hy, hyx⟩ : f x ∈ f '' interior s := by
+    rw [h]
+    exact interior_maximal hsub (ht.inter hr) ⟨hx, mem_range_self x⟩
+  have : y = x := (interior_subset hy).2 hyx
+  exact this ▸ interior_mono (show s ⊆ f ⁻¹' t from fun _ hz ↦ hz.1) hy
+
 @[continuity]
 theorem continuous_id : Continuous (id : X → X) :=
   continuous_def.2 fun _ => id
@@ -228,6 +247,12 @@ theorem Continuous.closure_preimage_subset (hf : Continuous f) (t : Set Y) :
     closure (f ⁻¹' t) ⊆ f ⁻¹' closure t := by
   rw [← (isClosed_closure.preimage hf).closure_eq]
   exact closure_mono (preimage_mono subset_closure)
+
+theorem continuous_iff_closure_preimage_subset_preimage_closure :
+    Continuous f ↔ ∀ t, closure (f ⁻¹' t) ⊆ f ⁻¹' closure t where
+  mp h := h.closure_preimage_subset
+  mpr h := continuous_iff_isClosed.mpr fun t ht ↦ isClosed_of_closure_subset <| by
+    simpa only [ht.closure_eq] using h t
 
 theorem Continuous.frontier_preimage_subset (hf : Continuous f) (t : Set Y) :
     frontier (f ⁻¹' t) ⊆ f ⁻¹' frontier t :=
