@@ -5,9 +5,9 @@ Authors: Sven Hardy Benson
 -/
 module
 
-public import Mathlib.GroupTheory.Perm.Cycle.Basic
-public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
 
 /-!
 # First returns of finite permutations
@@ -26,12 +26,13 @@ open Finset
 
 namespace Equiv.Perm
 
-variable {α : Type*} [Fintype α] [DecidableEq α]
+variable {α : Type*} [Fintype α]
 variable (p : Perm α) (S : Finset α)
 
-theorem exists_pos_return (x : S) :
+omit [Fintype α] in
+theorem exists_pos_return [Finite α] (x : S) :
     ∃ n : ℕ, 0 < n ∧ (p ^ n) x.val ∈ S := by
-  exact ⟨orderOf p, orderOf_pos p, by simpa [pow_orderOf_eq_one] using x.property⟩
+  exact ⟨orderOf p, orderOf_pos p, by simp [pow_orderOf_eq_one]⟩
 
 /-- The first strictly positive time at which the orbit returns to the retained set. -/
 noncomputable def firstReturnTime (x : S) : ℕ := by
@@ -56,6 +57,7 @@ theorem not_mem_of_lt_firstReturnTime (x : S) {n : ℕ} (hn : 0 < n)
     (hlt : n < p.firstReturnTime S x) : (p ^ n) x.val ∉ S :=
   fun h => (not_le_of_gt hlt) (firstReturnTime_le p S x hn h)
 
+omit [Fintype α] in
 lemma cancel_common_power {x y : α} {i j : ℕ} (hij : i ≤ j)
     (h : (p ^ i) x = (p ^ j) y) : x = (p ^ (j - i)) y := by
   apply (p ^ i).injective
