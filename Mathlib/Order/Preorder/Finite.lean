@@ -78,7 +78,7 @@ is finite rather than `s` itself. -/
 `s` is finite rather than `s` itself.-/]
 lemma Finite.exists_maximalFor' (f : ι → α) (s : Set ι) (h : (f '' s).Finite) (hs : s.Nonempty) :
     ∃ i, MaximalFor (· ∈ s) f i := by
-  obtain ⟨_, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
+  obtain ⟨-, ⟨a, ha, rfl⟩, hmax⟩ := Finite.exists_maximalFor id (f '' s) h (hs.image f)
   exact ⟨a, ha, fun a' ha' hf ↦ hmax (mem_image_of_mem f ha') hf⟩
 
 end IsTrans
@@ -102,7 +102,7 @@ variable [Nonempty α]
 
 lemma infinite_of_forall_exists_gt (h : ∀ a, ∃ b ∈ s, a < b) : s.Infinite := by
   refine .of_forall_mem_exists_gt ?_ (fun a _ ↦ h a)
-  obtain ⟨b, hb, _⟩ := h Classical.ofNonempty
+  obtain ⟨b, hb, -⟩ := h Classical.ofNonempty
   exact ⟨b, hb⟩
 
 @[to_dual existing infinite_of_forall_exists_gt]

@@ -121,7 +121,7 @@ theorem exists_measurePreserving_isProbabilityMeasure_mapClusterPt
       MapClusterPt (∫ x, g x ∂μ) F (fun n ↦ birkhoffAverage ℝ f g (u n) (x n)) := by
   -- starting from the point `x n`, the empirical measures for time `u n` must accumulate at some
   -- measure μ
-  obtain ⟨μ, _, hμ⟩ := isCompact_univ.exists_mapClusterPt
+  obtain ⟨μ, -, hμ⟩ := isCompact_univ.exists_mapClusterPt
     (u := fun n ↦ (empiricalMeasure f (x n) (u n - 1)).toProbabilityMeasure) (f := F) (by simp)
   -- μ gives us a regular measure ν, and the rest is showing ν satisfies the other properties
   obtain ⟨ν, hνreg, hνfin, hμν⟩ := (μ : Measure X).exists_regular_eq_of_compactSpace

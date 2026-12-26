@@ -154,7 +154,7 @@ theorem exists_heightOneSpectrum_eq_adicAbv :
       ← intValuation_lt_one_iff_mem, hπ]
   refine ⟨P, ⟨b, hb, P.eq_adicAbv_of_apply_uniformizer hb
     (fun _ ↦ apply_eq_one_of_adicAbv_eq_one hfna hf_nontriv hb) hπ (inv_inv _).symm⟩, ?_⟩
-  rintro Q ⟨_, hc, rfl⟩
+  rintro Q ⟨-, hc, rfl⟩
   ext x
   exact (adicAbv_coe_lt_one_iff Q hc x).symm
 
@@ -163,7 +163,7 @@ number field is equivalent to a `v`-adic absolute value attached to a unique
 `v : HeightOneSpectrum (𝓞 K)`. -/
 theorem exists_heightOneSpectrum_equiv_adicAbv :
     ∃! P : HeightOneSpectrum (𝓞 K), f ≈ adicAbv K P := by
-  obtain ⟨P, ⟨_, hb, rfl⟩, -⟩ := exists_heightOneSpectrum_eq_adicAbv hfna hf_nontriv
+  obtain ⟨P, ⟨-, hb, rfl⟩, -⟩ := exists_heightOneSpectrum_eq_adicAbv hfna hf_nontriv
   refine ⟨P, AbsoluteValue.isEquiv_iff_lt_one_iff.mpr fun _ ↦ ?_, fun Q hQ ↦ ?_⟩
   · exact (adicAbv_lt_one_iff P hb _).trans (adicAbv_lt_one_iff P _ _).symm
   · ext x
@@ -232,7 +232,7 @@ theorem exists_infinitePlace_isEquiv {v : AbsoluteValue K ℝ} (hv : ¬ IsNonarc
   let u (o : Option (InfinitePlace K)) : AbsoluteValue K ℝ := o.elim v (·.val)
   have hu (o : Option (InfinitePlace K)) : (u o).IsNontrivial := o.rec hv' (·.isNontrivial)
   have hp : Pairwise fun o o' ↦ ¬ (u o).IsEquiv (u o') := by
-    rintro (_ | w) (_ | w') hne he
+    rintro (- | w) (- | w') hne he
     exacts [hne rfl, h w' he, h w he.symm, hne congr(some $(InfinitePlace.eq_iff_isEquiv.mpr he))]
   -- `a` is large at `v` and small at all infinite places, so its powers contradict the bound `B`.
   obtain ⟨a, ha, hall⟩ := AbsoluteValue.exists_one_lt_lt_one_pi_of_not_isEquiv hu hp none

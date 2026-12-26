@@ -172,7 +172,7 @@ protected theorem weaken (hf : LipschitzWith K f) {K' : ℝ≥0} (h : K ≤ K') 
 theorem ediam_image_le (hf : LipschitzWith K f) (s : Set X) :
     Metric.ediam (f '' s) ≤ K * Metric.ediam s := by
   apply Metric.ediam_le
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact hf.edist_le_mul_of_le (Metric.edist_le_ediam_of_mem hx hy)
 
 theorem edist_lt_of_edist_lt_div (hf : LipschitzWith K f) {x y : X} {d : ℝ≥0∞}
@@ -218,7 +218,7 @@ theorem subtype_mk (hf : LipschitzWith K f) {p : Y → Prop} (hp : ∀ x, p (f x
 
 protected theorem eval {X : ι → Type u} [∀ i, PseudoEMetricSpace (X i)] [Fintype ι] (i : ι) :
     LipschitzWith 1 (Function.eval i : (∀ i, X i) → X i) :=
-  LipschitzWith.of_edist_le fun f g => by convert edist_le_pi_edist f g i
+  LipschitzWith.of_edist_le fun f g => edist_le_pi_edist f g i
 
 /-- The restriction of a `K`-Lipschitz function is `K`-Lipschitz. -/
 protected theorem restrict (hf : LipschitzWith K f) (s : Set X) :
