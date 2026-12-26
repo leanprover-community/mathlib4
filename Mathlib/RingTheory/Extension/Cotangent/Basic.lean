@@ -662,7 +662,6 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     (h : ∀ (s : Finset T), ∃ (S : Subalgebra R T),
       (s : Set T) ⊆ S ∧ Subsingleton (H1Cotangent R S)) :
     Subsingleton (H1Cotangent R T) := by
-    Subsingleton (H1Cotangent R T) := by
   refine subsingleton_of_forall_eq 0 ?_
   rintro ⟨x, hx⟩
   rcases Extension.Cotangent.mk_surjective x with ⟨y, hy⟩
@@ -673,7 +672,7 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
-    simpa [Algebra.Extension.ker_eq_comap_of_subalgebra S] using!
+    simpa [Extension.ker_eq_comap_rename_of_injective S.val Subtype.val_injective] using!
       Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
   have mapeq : Extension.Cotangent.map ((Algebra.Generators.self R S).defaultHom
