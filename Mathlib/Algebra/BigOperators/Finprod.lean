@@ -324,9 +324,12 @@ lemma Nat.cast_finprod [Finite ι] {R : Type*} [CommSemiring R] (f : ι → ℕ)
 /-- This version does not assume that `ι` is finite (compare `Nat.cast_finprod`), but instead needs
 to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
-lemma Nat.cast_finprod' {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
+lemma Nat.cast_finprod_of_charZero {R : Type*} [CommSemiring R] [CharZero R] (f : ι → ℕ) :
     (∏ᶠ (x : ι), f x : ℕ) = ∏ᶠ (x : ι), (f x : R) :=
   (Nat.castRingHom R).map_finprod_of_injective Nat.cast_injective _
+
+@[deprecated (since := "2026-12-22")]
+alias Nat.cast_finprod' := Nat.cast_finprod_of_charZero
 
 @[simp, norm_cast]
 lemma Int.cast_finprod [Finite ι] {R : Type*} [CommRing R] (f : ι → ℤ) :
@@ -336,7 +339,7 @@ lemma Int.cast_finprod [Finite ι] {R : Type*} [CommRing R] (f : ι → ℤ) :
 /-- This version does not assume that `ι` is finite (compare `Int.cast_finprod`), but instead needs
 to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
-lemma Int.cast_finprod' {R : Type*} [CommRing R] [CharZero R] (f : ι → ℤ) :
+lemma Int.cast_finprod_of_charZero {R : Type*} [CommRing R] [CharZero R] (f : ι → ℤ) :
     (∏ᶠ (x : ι), f x : ℤ) = ∏ᶠ (x : ι), (f x : R) :=
   (Int.castRingHom R).map_finprod_of_injective Int.cast_injective _
 
@@ -345,8 +348,10 @@ lemma Nat.cast_finsum [Finite ι] {M : Type*} [AddCommMonoidWithOne M]
     (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
   (Nat.castAddMonoidHom M).map_finsum_plift f (Set.toFinite _)
 
+/-- This version does not assume that `ι` is finite (compare `Nat.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
-lemma Nat.cast_finsum' {M : Type*} [AddCommMonoidWithOne M] [CharZero M]
+lemma Nat.cast_finsum_of_charZero {M : Type*} [AddCommMonoidWithOne M] [CharZero M]
     (f : ι → ℕ) : ↑(∑ᶠ x, f x : ℕ) = ∑ᶠ x, (f x : M) :=
   (Nat.castAddMonoidHom M).map_finsum_of_injective Nat.cast_injective f
 
@@ -355,8 +360,10 @@ lemma Int.cast_finsum [Finite ι] {M : Type*} [AddCommGroupWithOne M]
     (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
   (Int.castAddHom M).map_finsum_plift f (Set.toFinite _)
 
+/-- This version does not assume that `ι` is finite (compare `Int.cast_finsum`), but instead needs
+to assume characteristic zero to deal with the infinite case. -/
 @[simp, norm_cast]
-lemma Int.cast_finsum' {M : Type*} [AddCommGroupWithOne M] [CharZero M]
+lemma Int.cast_finsum_of_charZero {M : Type*} [AddCommGroupWithOne M] [CharZero M]
     (f : ι → ℤ) : ↑(∑ᶠ x, f x : ℤ) = ∑ᶠ x, (f x : M) :=
   (Int.castAddHom M).map_finsum_of_injective Int.cast_injective f
 
