@@ -333,6 +333,8 @@ def tail.aux : Option (α × WSeq α) → Computation (Option (α × WSeq α))
   | none => Computation.pure none
   | some (_, s) => destruct s
 
+-- `@pure_bind Computation ..` elaborates but breaks the trailing `simp`; keep explicit holes.
+set_option linter.style.ellipsisPlaceholders false in
 theorem destruct_tail (s : WSeq α) : destruct (tail s) = destruct s >>= tail.aux := by
   simp only [tail, destruct_flatten]; rw [← bind_pure_comp, LawfulMonad.bind_assoc]
   apply congr_arg; ext1 (_ | ⟨a, s⟩) <;> apply (@pure_bind Computation _ _ _ _ _ _).trans _ <;> simp
