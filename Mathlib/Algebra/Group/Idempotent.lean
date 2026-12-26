@@ -65,16 +65,7 @@ lemma mul (ha : IsIdempotentElem a) (hb : IsIdempotentElem b) : IsIdempotentElem
 
 end CommSemigroup
 
-section MulOneClass
-variable [MulOneClass M] {a : M}
-
-lemma one : IsIdempotentElem (1 : M) := mul_one _
-
-instance : One {a : M // IsIdempotentElem a} where one := ⟨1, one⟩
-
-@[simp, norm_cast] lemma coe_one : ↑(1 : {a : M // IsIdempotentElem a}) = (1 : M) := rfl
-
-end MulOneClass
+lemma one [MulOneClass M] : IsIdempotentElem (1 : M) := mul_one _
 
 section Monoid
 variable [Monoid M] {a : M}
@@ -120,3 +111,34 @@ lemma mul_self_mul {M : Type*} [Semigroup M] {x : M}
   mul_assoc x x y ▸ congrArg (· * y) hx.eq
 
 end IsIdempotentElem
+
+/-- `IdempotentElem` is a bundled type of idempotent elements. -/
+@[ext]
+structure IdempotentElem (M : Type*) [Mul M] where
+  /-- The underlying value of `IdempotentElem`. -/
+  val : M
+  isIdempotentElem : IsIdempotentElem val
+
+namespace IdempotentElem
+
+instance [Mul M] : CoeOut (IdempotentElem M) M where
+  coe := IdempotentElem.val
+
+attribute [coe] val
+
+initialize_simps_projections IdempotentElem (val → coe, as_prefix coe)
+
+lemma coe_injective [Mul M] : Function.Injective (val : IdempotentElem M → M) :=
+  fun _ _ ↦ IdempotentElem.ext
+
+@[simp, norm_cast]
+lemma coe_inj [Mul M] {a b : IdempotentElem M} : (a : M) = b ↔ a = b :=
+  coe_injective.eq_iff
+
+@[simps (attr := norm_cast)]
+instance [MulOneClass M] : One (IdempotentElem M) where one := ⟨1, .one⟩
+
+end IdempotentElem
+
+@[deprecated (since := "2026-12-22")]
+alias IsIdempotentElem.coe_one := IdempotentElem.coe_one
