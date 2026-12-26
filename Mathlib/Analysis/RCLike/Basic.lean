@@ -696,7 +696,7 @@ lemma norm_nnratCast (q : ℚ≥0) : ‖(q : K)‖ = q := by
   rw [← ofReal_nnratCast]; exact norm_of_nonneg q.cast_nonneg
 
 @[simp, rclike_simps, norm_cast]
-lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : K)‖₊ = q := by simp [nnNorm]; rfl
+lemma nnNorm_nnRatCast (q : ℚ≥0) : ‖(q : K)‖₊ = q := by simp [nnNorm]
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_nnratCast := nnNorm_nnRatCast
 

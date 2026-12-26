@@ -185,19 +185,16 @@ theorem qsmul_def (a : ℚ) (x : DivisibleHull M) :
 theorem zero_qsmul (x : DivisibleHull M) : (0 : ℚ) • x = 0 := by
   simp [qsmul_def]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonneg {a : ℚ} (h : 0 ≤ a) (x : DivisibleHull M) :
     a • x = (show ℚ≥0 from ⟨a, h⟩) • x := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_pos])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_of_nonpos {a : ℚ} (h : a ≤ 0) (x : DivisibleHull M) :
     a • x = -((show ℚ≥0 from ⟨-a, Left.nonneg_neg_iff.mpr h⟩) • x) := by
   have := h.eq_or_lt
   aesop (add simp [qsmul_def, abs_of_neg])
 
-set_option backward.isDefEq.respectTransparency false in
 theorem qsmul_mk (a : ℚ) (m : M) (s : ℕ+) :
     a • mk m s = mk (a.num • m) (⟨a.den, a.den_pos⟩ * s) := by
   obtain h | h := le_total 0 a
@@ -216,7 +213,7 @@ noncomputable
 instance : Module ℚ (DivisibleHull M) where
   one_smul x := by
     induction x with | mk m s
-    simp [qsmul_of_nonneg zero_le_one, nnqsmul_mk]
+    simp [qsmul_of_nonneg zero_le_one]
   zero_smul := zero_qsmul
   smul_zero a := by simp [qsmul_def]
   smul_add a x y := by simp [qsmul_def, smul_add]
@@ -338,7 +335,6 @@ end LinearOrder
 section OrderedGroup
 variable {M : Type*} [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
 
-set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℚ (DivisibleHull M) where
   smul_lt_smul_of_pos_left a ha b c h := by
     simp_rw [qsmul_of_nonneg ha.le]

@@ -58,15 +58,15 @@ theorem _root_.continuous_real_toNNReal : Continuous Real.toNNReal :=
 
 @[fun_prop]
 theorem _root_.Continuous.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
-    (h : Continuous f) (hf : ∀ x, 0 ≤ f x) : Continuous fun x ↦ NNReal.mk (f x) (hf x) :=
+    (h : Continuous f) (hf : ∀ x, 0 ≤ f x) : Continuous fun x ↦ Nonneg.mk (f x) (hf x) :=
   h.nonnegMk _
 
 theorem _root_.IsOpenMap.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
-    (h : IsOpenMap f) (hf : ∀ x, 0 ≤ f x) : IsOpenMap fun x ↦ NNReal.mk (f x) (hf x) :=
+    (h : IsOpenMap f) (hf : ∀ x, 0 ≤ f x) : IsOpenMap fun x ↦ Nonneg.mk (f x) (hf x) :=
   h.nonnegMk _
 
 theorem _root_.IsClosedMap.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → ℝ}
-    (h : IsClosedMap f) (hf : ∀ x, 0 ≤ f x) : IsClosedMap fun x ↦ NNReal.mk (f x) (hf x) :=
+    (h : IsClosedMap f) (hf : ∀ x, 0 ≤ f x) : IsClosedMap fun x ↦ Nonneg.mk (f x) (hf x) :=
   h.nonnegMk _
 
 /-- `Real.toNNReal` bundled as a continuous map for convenience. -/
@@ -171,7 +171,7 @@ theorem summable_coe {f : α → ℝ≥0} :
   · simp [Summable, HasSum, hL]
 
 theorem summable_mk {f : α → ℝ} (hf : ∀ n, 0 ≤ f n) :
-    Summable (fun n ↦ NNReal.mk (f n) (hf n)) L ↔ Summable f L :=
+    Summable (fun n ↦ Nonneg.mk (f n) (hf n)) L ↔ Summable f L :=
   Iff.symm <| summable_coe (f := fun x => ⟨f x, hf x⟩)
 
 @[norm_cast]
@@ -180,7 +180,7 @@ theorem coe_tsum {f : α → ℝ≥0} : ↑(∑'[L] a, f a) = ∑'[L] a, (f a : 
     f NNReal.continuous_coe continuous_real_toNNReal (fun x ↦ by simp)
 
 theorem coe_tsum_of_nonneg {f : α → ℝ} (hf₁ : ∀ n, 0 ≤ f n) :
-    NNReal.mk (∑'[L] n, f n) (tsum_nonneg hf₁) = ∑'[L] n, NNReal.mk (f n) (hf₁ n) :=
+    Nonneg.mk (∑'[L] n, f n) (tsum_nonneg hf₁) = ∑'[L] n, .mk (f n) (hf₁ n) :=
   NNReal.eq <| Eq.symm <| coe_tsum (f := fun x => ⟨f x, hf₁ x⟩)
 
 nonrec theorem tsum_mul_left (a : ℝ≥0) (f : α → ℝ≥0) :

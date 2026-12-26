@@ -17,6 +17,7 @@ Various results on Cauchy sequences in (pseudo-)metric spaces, including
   converges to some limit point.
 * `cauchySeq_bdd`: a Cauchy sequence on the natural numbers is bounded
 * various characterisation of Cauchy and uniformly Cauchy sequences
+* `Nonneg M` is complete if `M` is complete and its intervals `[a, +∞)` are closed
 
 ## Tags
 
@@ -161,3 +162,11 @@ lemma Metric.exists_subseq_bounded_of_cauchySeq (u : ℕ → X) (hu : CauchySeq 
   exact Filter.extraction_forall_of_eventually hu'
 
 end CauchySeq
+
+namespace Nonneg
+variable {M : Type*} [Zero M] [Preorder M] [PseudoMetricSpace M]
+
+instance [CompleteSpace M] [ClosedIciTopology M] : CompleteSpace (Nonneg M) :=
+  isUniformInducing_val.completeSpace <| by rw [range_val]; exact isClosed_Ici.isComplete
+
+end Nonneg

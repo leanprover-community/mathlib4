@@ -194,7 +194,7 @@ theorem measurable_coe_nnreal_real_iff {f : α → ℝ≥0} :
 
 @[fun_prop]
 theorem Measurable.nnreal_mk {f : α → ℝ} (hf : Measurable f) {h'f : ∀ x, 0 ≤ f x} :
-    Measurable (fun x ↦ NNReal.mk (f x) (h'f x)) :=
+    Measurable (fun x ↦ Nonneg.mk (f x) (h'f x)) :=
   measurable_coe_nnreal_real_iff.mp hf
 
 @[simp, norm_cast]

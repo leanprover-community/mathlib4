@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Algebra.Order.Nonneg
 public import Mathlib.Topology.Bornology.Real
 public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Order.MonotoneContinuity
@@ -71,28 +72,12 @@ namespace NNReal
 /-!
 Instances for the following typeclasses are defined:
 
-* `IsTopologicalSemiring ℝ≥0`
-* `ContinuousSub ℝ≥0`
 * `ContinuousInv₀ ℝ≥0` (continuity of `x⁻¹` away from `0`)
-* `ContinuousSMul ℝ≥0 α` (whenever `α` has a continuous `MulAction ℝ α`)
 
-Everything is inherited from the corresponding structures on the reals.
+The instances `IsTopologicalSemiring ℝ≥0`, `ContinuousSub ℝ≥0` and `ContinuousSMul ℝ≥0 α` come from
+`Nonneg ℝ`, see `Mathlib/Topology/Algebra/Order/Nonneg.lean`.
 -/
--- short-circuit type class inference
-instance : IsTopologicalSemiring ℝ≥0 where
-  toContinuousAdd := continuousAdd_induced toRealHom
-  toContinuousMul := continuousMul_induced toRealHom
 
-instance : ContinuousSub ℝ≥0 :=
-  ⟨((continuous_coe.fst'.sub continuous_coe.snd').max continuous_const).nonnegMk _⟩
-
-instance : ContinuousInv₀ ℝ≥0 := inferInstance
-
-variable {α : Type*}
-
-instance [TopologicalSpace α] [MulAction ℝ α] [ContinuousSMul ℝ α] :
-    ContinuousSMul ℝ≥0 α where
-  continuous_smul := continuous_induced_dom.fst'.smul continuous_snd
 
 end NNReal
 
