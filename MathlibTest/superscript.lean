@@ -18,8 +18,23 @@ local macro_rules | `($a:term$b:superscript) => `($a ^ $b)
 variable (foo : Nat)
 example : 2² = 4 := rfl
 example : 2¹⁶ = 65536 := rfl
+example : 2⁽¹⁺¹⁾ = 4 := rfl
 example (n : Nat) : n⁽²⁻¹⁾ ⁺ ⁶ /- not done yet... -/ ⁺ ᶠᵒᵒ = n ^ (7 + foo) := rfl
 example : (fun n => 2ⁿ⁺¹) 15 = 2¹⁶ := rfl
+
+/-- Check that parsing and reprinting a superscript preserves its source text. -/
+elab "check_superscript_reprint" s:superscript(term) "to" expected:str : command => do
+  let some actual := s.raw.reprint
+    | throwError "failed to reprint superscript"
+  let actual := actual.trimAscii
+  let expected := expected.getString
+  unless actual == expected do
+    throwError "expected {expected}, got {actual}"
+
+check_superscript_reprint ⁽¹⁺¹⁾ to "⁽¹⁺¹⁾"
+check_superscript_reprint ⁽¹ ⁺ ¹⁾ to "⁽¹ ⁺ ¹⁾"
+check_superscript_reprint ¹⁶ to "¹⁶"
+check_superscript_reprint ⁱᵈ to "ⁱᵈ"
 
 /--
 info: aⁱ
@@ -58,6 +73,20 @@ local macro:arg a:term:max b:subscript(term) : term => `($a $(⟨b.raw[0]⟩))
 
 example (a : Nat → Nat) (h : ∀ i, 1 ≤ (a)ᵢ) : 2 ≤ a ₀ + a ₁ :=
   Nat.add_le_add h₍₀₎ (h)₁
+
+/-- Check that parsing and reprinting a subscript preserves its source text. -/
+elab "check_subscript_reprint" s:subscript(term) "to" expected:str : command => do
+  let some actual := s.raw.reprint
+    | throwError "failed to reprint subscript"
+  let actual := actual.trimAscii
+  let expected := expected.getString
+  unless actual == expected do
+    throwError "expected {expected}, got {actual}"
+
+check_subscript_reprint ₍₁₊₁₎ to "₍₁₊₁₎"
+check_subscript_reprint ₍₁ ₊ ₁₎ to "₍₁ ₊ ₁₎"
+check_subscript_reprint ₁₆ to "₁₆"
+check_subscript_reprint ɪᴅ to "ɪᴅ"
 
 /--
 info: (a)ᵢ
