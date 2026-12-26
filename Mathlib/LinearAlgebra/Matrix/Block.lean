@@ -78,6 +78,14 @@ def IsIndecomposable (M : Matrix m m R) : Prop :=
   ∀ i j A B D (e : Fin i ⊕ Fin j ≃ m), M = (fromBlocks A B 0 D).reindex e e → i = 0 ∨ j = 0
 
 @[simp]
+theorem isIndecomposable_submatrix_equiv_iff {e : n ≃ m} :
+    (M.submatrix e e).IsIndecomposable ↔ M.IsIndecomposable := by
+  refine ⟨fun h i j A B D f hf ↦ h i j A B D (f.trans e.symm) ?_,
+    fun h i j A B D f hf ↦ h i j A B D (f.trans e) ?_⟩
+  · simp [hf, submatrix_submatrix, Function.comp_def]
+  · simpa using congr(submatrix $hf e.symm e.symm)
+
+@[simp]
 protected theorem BlockTriangular.submatrix {f : n → m} (h : M.BlockTriangular b) :
     (M.submatrix f f).BlockTriangular (b ∘ f) := fun _ _ hij => h hij
 
@@ -516,6 +524,24 @@ lemma isIndecomposable_iff_reflTransGen [Finite m] [Zero R] (M : Matrix m m R) :
     · exact ⟨false, funext hm.elim⟩
     · exact ⟨b x, funext fun y ↦ le_antisymm (key y x) (key x y)⟩
 
+open Relation in
+lemma isIndecomposable_of_injective [Finite m] [Zero R] (f : m → α) (hf : Injective f)
+    (h : ∀ i j, f j < f i → ∃ k, f k < f i ∧ M i k ≠ 0 ∧ M k i ≠ 0) :
+    M.IsIndecomposable := by
+  refine (isIndecomposable_iff_reflTransGen M).mpr fun i j ↦ ?_
+  have : Nonempty m := ⟨i⟩
+  obtain ⟨l, hl⟩ := Finite.exists_min f
+  suffices ∀ i, ReflTransGen (fun i j ↦ M i j ≠ 0) i l ∧ ReflTransGen (fun i j ↦ M i j ≠ 0) l i from
+    (this i).1.trans (this j).2
+  let _i : LinearOrder m := .lift' f hf
+  intro i
+  induction i using WellFoundedLT.induction with | ind i ih =>
+  rcases (hl i).eq_or_lt with hi | hi
+  · rw [hf hi]
+    exact ⟨.refl, .refl⟩
+  · obtain ⟨k, hk, hik, hki⟩ := h i l hi
+    exact ⟨(ih k hk).1.head hik, (ih k hk).2.tail hki⟩
+
 end LinearOrder
 
 theorem upper_two_blockTriangular [Zero R] [Preorder α] (A : Matrix m m R) (B : Matrix m n R)
@@ -627,7 +653,6 @@ theorem StrictBlockTriangular.det_eq_zero [LinearOrder α] [Nonempty m]
 
 theorem det_of_isUpperTriangular [LinearOrder m] (h : M.IsUpperTriangular) :
     M.det = ∏ i : m, M i i := by
-  have : DecidableEq R := Classical.decEq _
   simp_rw [h.det, image_id, det_toSquareBlock_id]
 
 @[deprecated (since := "2026-07-30")] alias det_of_upperTriangular := det_of_isUpperTriangular

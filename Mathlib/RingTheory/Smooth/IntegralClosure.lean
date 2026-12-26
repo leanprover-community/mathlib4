@@ -169,7 +169,6 @@ lemma TensorProduct.toIntegralClosure_bijective_of_isLocalization
         (Algebra.TensorProduct.includeRight : B →ₐ[R] S ⊗[R] B).toRingHom
     simp [← IsScalarTower.algebraMap_eq]
   let := φ.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsScalarTower (integralClosure R B) (integralClosure S (S ⊗[R] B)) (S ⊗[R] B) :=
     .of_algebraMap_eq' rfl
   have := IsLocalization.integralClosure (S := B) M (Rf := S) (Sf := S ⊗[R] B)
@@ -196,14 +195,14 @@ Suppose `y` in `B = S[X]/f` is `R`-integral, then `f' * y` is the image of some 
 lemma exists_derivative_mul_eq_and_isIntegral_coeff
     {φ : S[X] →ₐ[R] B} (hφ : Function.Surjective φ) {f : S[X]} (hf : f.Monic)
     (hf' : ∀ i, IsIntegral R (f.coeff i))
-    (hfx : RingHom.ker φ.toRingHom = .span {f}) {y : B} (hy : IsIntegral R y) :
+    (hfx : φ.ker = .span {f}) {y : B} (hy : IsIntegral R y) :
     ∃ (g : S[X]), φ f.derivative * y = φ g ∧ ∀ i, IsIntegral R (g.coeff i) := by
   cases subsingleton_or_nontrivial B
   · exact ⟨0, Subsingleton.elim _ _, by simp [isIntegral_zero]⟩
   have hfd : f.natDegree ≠ 0 := by
     rw [ne_eq, hf.natDegree_eq_zero]
     rintro rfl
-    simpa using (RingHom.ker_ne_top φ.toRingHom).symm.trans_eq hfx
+    simpa using φ.ker_ne_top.symm.trans_eq hfx
   classical
   algebraize [φ.toRingHom.comp C]
   have := (algebraMap S B).domain_nontrivial

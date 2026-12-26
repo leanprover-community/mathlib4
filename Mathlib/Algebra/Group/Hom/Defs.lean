@@ -7,11 +7,9 @@ Authors: Patrick Massot, Kevin Buzzard, Kim Morrison, Johan Commelin, Chris Hugh
 module
 
 public import Mathlib.Algebra.Group.Defs
-public import Mathlib.Algebra.Group.IsApply
+public import Mathlib.Algebra.Group.PowIterate
 
-import Mathlib.Algebra.Notation.Pi.Defs
-import Mathlib.Basic.FunLike.Basic
-import Mathlib.Logic.Function.Iterate
+import Mathlib.Tactic.FastInstance
 
 /-!
 # Monoid and group homomorphisms
@@ -1000,6 +998,7 @@ namespace End
 @[to_additive (attr := macro_inline)]
 instance instFunLike : FunLike (Monoid.End M) M M := inferInstanceAs <| FunLike (M →* M) M M
 
+variable {M} in
 @[to_additive (attr := ext)]
 theorem ext {f g : Monoid.End M} (h : ∀ x : M, f x = g x) : f = g :=
   DFunLike.ext _ _ h
@@ -1010,29 +1009,37 @@ instance instMonoidHomClass : MonoidHomClass (Monoid.End M) M M :=
 
 @[to_additive instOne]
 instance instOne : One (Monoid.End M) where one := .id _
+
+@[to_additive instIsOneApplyEqSelf]
+instance instIsOneApplyEqSelf : IsOneApplyEqSelf (Monoid.End M) where
+
 @[to_additive instMul]
 instance instMul : Mul (Monoid.End M) where mul := .comp
 
+@[to_additive instIsMulApplyEqComp]
+instance instIsMulApplyEqComp : IsMulApplyEqComp (Monoid.End M) where
+
+@[to_additive instPowNat]
+instance instPowNat : Pow (Monoid.End M) ℕ where
+  pow f n := (npowRec n f).copy f^[n] <| by induction n <;> simp [npowRec, *] <;> rfl
+
+@[to_additive instIsNPowApplyEqIterate]
+instance instIsNPowApplyEqIterate : IsNPowApplyEqIterate (Monoid.End M) where
+
 @[to_additive instMonoid]
-instance instMonoid : Monoid (Monoid.End M) where
-  mul := MonoidHom.comp
-  one := MonoidHom.id M
-  mul_assoc _ _ _ := MonoidHom.comp_assoc _ _ _
-  mul_one := MonoidHom.comp_id
-  one_mul := MonoidHom.id_comp
-  npow n f := (npowRec n f).copy f^[n] <| by induction n <;> simp [npowRec, *] <;> rfl
-  npow_succ _ _ := DFunLike.coe_injective <| Function.iterate_succ _ _
+instance instMonoid : Monoid (Monoid.End M) := fast_instance%
+  FunLike.compMonoid
 
 @[to_additive]
 instance : Inhabited (Monoid.End M) := ⟨1⟩
 
-@[to_additive (attr := simp, norm_cast) coe_pow]
+@[to_additive (attr := deprecated FunLike.coe_pow +typeChanged (since := "2026-12-02")) coe_pow]
 lemma coe_pow (f : Monoid.End M) (n : ℕ) : (↑(f ^ n) : M → M) = f^[n] := rfl
 
-@[to_additive (attr := simp) coe_one]
+@[to_additive (attr := deprecated FunLike.coe_one +typeChanged (since := "2026-12-02")) coe_one]
 theorem coe_one : ((1 : Monoid.End M) : M → M) = id := rfl
 
-@[to_additive (attr := simp) coe_mul]
+@[to_additive (attr := deprecated FunLike.coe_mul +typeChanged (since := "2026-12-02")) coe_mul]
 theorem coe_mul (f g) : ((f * g : Monoid.End M) : M → M) = f ∘ g := rfl
 
 end End
@@ -1059,9 +1066,12 @@ protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M 
 protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
 
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
-@[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
+@[to_additive /-- `0` is the additive homomorphism sending all elements to `0`. -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
   ⟨⟨fun _ => 1, fun _ _ => (one_mul 1).symm⟩⟩
+
+@[to_additive]
+instance [Mul M] [MulOneClass N] : IsOneApply (M →ₙ* N) where
 
 /-- `1` is the monoid homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive monoid homomorphism sending all elements to `0`. -/]
@@ -1102,7 +1112,7 @@ theorem one_comp [MulOne M] [MulOne N] [MulOneClass P] (f : M →* N) :
 theorem comp_one [MulOne M] [MulOneClass N] [MulOneClass P] (f : N →* P) :
     f.comp (1 : M →* N) = 1 := by
   ext
-  simp only [map_one, coe_comp, Function.comp_apply, one_apply]
+  simp
 
 /-- Group homomorphisms preserve inverse. -/
 @[to_additive /-- Additive group homomorphisms preserve negation. -/]

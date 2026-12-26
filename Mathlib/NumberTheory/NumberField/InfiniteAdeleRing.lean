@@ -8,8 +8,6 @@ module
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
 
-import Mathlib.Algebra.Group.Pi.Units
-
 /-!
 # The infinite adele ring of a number field
 
@@ -20,7 +18,7 @@ finite product of completions over its infinite places.
 
 * `NumberField.InfiniteAdeleRing` of a number field `K` is defined as the product of
   the completions of `K` over its infinite places.
-* `NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace` is the ring isomorphism between
+* `NumberField.InfiniteAdeleRing.ringEquivMixedSpace` is the ring isomorphism between
   the infinite adele ring of `K` and `ℝ ^ r₁ × ℂ ^ r₂`, where `(r₁, r₂)` is the signature of `K`.
 
 ## Main results
@@ -80,7 +78,7 @@ instance locallyCompactSpace [NumberField K] : LocallyCompactSpace K∞ :=
 open scoped Classical in
 /-- The ring isomorphism between the infinite adele ring of a number field and the
 space `ℝ ^ r₁ × ℂ ^ r₂`, where `(r₁, r₂)` is the signature of the number field. -/
-abbrev ringEquiv_mixedSpace : K∞ ≃+* mixedEmbedding.mixedSpace K :=
+abbrev ringEquivMixedSpace : K∞ ≃+* mixedEmbedding.mixedSpace K :=
   RingEquiv.trans
     (RingEquiv.piEquivPiSubtypeProd (fun (v : InfinitePlace K) => IsReal v)
       (fun (v : InfinitePlace K) => v.Completion))
@@ -92,17 +90,23 @@ abbrev ringEquiv_mixedSpace : K∞ ≃+* mixedEmbedding.mixedSpace K :=
         (RingEquiv.piCongrLeft (fun _ => ℂ) <|
           Equiv.subtypeEquivRight (fun _ => not_isReal_iff_isComplex))))
 
+@[deprecated (since := "2026-12-21")]
+alias ringEquiv_mixedSpace := ringEquivMixedSpace
+
 @[simp]
-theorem ringEquiv_mixedSpace_apply (x : K∞) :
-    ringEquiv_mixedSpace K x =
+theorem ringEquivMixedSpace_apply (x : K∞) :
+    ringEquivMixedSpace K x =
       (fun (v : {w : InfinitePlace K // IsReal w}) => extensionEmbeddingOfIsReal v.property (x v),
        fun (v : {w : InfinitePlace K // IsComplex w}) => extensionEmbedding v.val (x v)) := rfl
+
+@[deprecated (since := "2026-12-21")]
+alias ringEquiv_mixedSpace_apply := ringEquivMixedSpace_apply
 
 /-- Transfers the embedding of `x ↦ (x)ᵥ` of the number field `K` into its infinite adele
 ring to the mixed embedding `x ↦ (φᵢ(x))ᵢ` of `K` into the space `ℝ ^ r₁ × ℂ ^ r₂`, where
 `(r₁, r₂)` is the signature of `K` and `φᵢ` are the complex embeddings of `K`. -/
 theorem mixedEmbedding_eq_algebraMap_comp {x : K} :
-    mixedEmbedding K x = ringEquiv_mixedSpace K (algebraMap K K∞ x) := by
+    mixedEmbedding K x = ringEquivMixedSpace K (algebraMap K K∞ x) := by
   ext v <;> simp
 
 /--

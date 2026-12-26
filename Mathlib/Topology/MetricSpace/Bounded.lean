@@ -95,7 +95,7 @@ theorem isBounded_sphere : IsBounded (sphere x r) :=
 
 /-- Given a point, a bounded subset is included in some ball around this point -/
 theorem isBounded_iff_subset_closedBall (c : α) : IsBounded s ↔ ∃ r, s ⊆ closedBall c r :=
-  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert _ _),
+  ⟨fun h ↦ (isBounded_iff.1 (h.insert c)).imp fun _r hr _x hx ↦ hr (.inr hx) (mem_insert_self _ _),
     fun ⟨_r, hr⟩ ↦ isBounded_closedBall.subset hr⟩
 
 theorem _root_.Bornology.IsBounded.subset_closedBall (h : IsBounded s) (c : α) :

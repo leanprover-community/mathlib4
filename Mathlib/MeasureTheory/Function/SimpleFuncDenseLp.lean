@@ -184,7 +184,7 @@ theorem tendsto_approxOn_Lp_eLpNorm_of_properSpace [OpensMeasurableSpace E] [Pro
     Tendsto (fun n => eLpNorm (⇑(approxOn f hf s y₀ h₀ n) - f) p μ) atTop (𝓝 0) :=
   tendsto_approxOn_Lp_eLpNorm_aux (.inr inferInstance) hf h₀ hμ hi
 
-theorem memLp_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
+theorem memLp_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
     (hf : MemLp f p μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
     (hi₀ : MemLp (fun _ => y₀) p μ) (n : ℕ) : MemLp (approxOn f fmeas s y₀ h₀ n) p μ := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -223,7 +223,7 @@ theorem memLp_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : 
         ((approxOn f fmeas s y₀ h₀ n).aestronglyMeasurable.sub aestronglyMeasurable_const) this
     _ < ∞ := eLpNorm_add_lt_top hf' hf'
 
-private theorem tendsto_approxOn_range_Lp_eLpNorm_aux [BorelSpace E] {f : β → E}
+private theorem tendsto_approxOn_range_Lp_eLpNorm_aux [OpensMeasurableSpace E] {f : β → E}
     (hpE : p ≠ ∞ ∨ ProperSpace E)
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : eLpNorm f p μ < ∞) :
@@ -233,26 +233,26 @@ private theorem tendsto_approxOn_range_Lp_eLpNorm_aux [BorelSpace E] {f : β →
   · filter_upwards with x using subset_closure (by simp)
   · simpa using hf
 
-theorem tendsto_approxOn_range_Lp_eLpNorm [BorelSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
+theorem tendsto_approxOn_range_Lp_eLpNorm [OpensMeasurableSpace E] {f : β → E} (hp_ne_top : p ≠ ∞)
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : eLpNorm f p μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
       atTop (𝓝 0) :=
   tendsto_approxOn_range_Lp_eLpNorm_aux (.inl hp_ne_top) fmeas hf
 
-theorem tendsto_approxOn_range_Lp_eLpNorm_of_properSpace [BorelSpace E] [ProperSpace E]
+theorem tendsto_approxOn_range_Lp_eLpNorm_of_properSpace [OpensMeasurableSpace E] [ProperSpace E]
     {f : β → E} {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : eLpNorm f p μ < ∞) :
     Tendsto (fun n => eLpNorm (⇑(approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) - f) p μ)
       atTop (𝓝 0) :=
   tendsto_approxOn_range_Lp_eLpNorm_aux (.inr inferInstance) fmeas hf
 
-theorem memLp_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
+theorem memLp_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) (n : ℕ) :
     MemLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) p μ :=
   memLp_approxOn fmeas hf (y₀ := 0) (by simp) MemLp.zero n
 
-private theorem tendsto_approxOn_range_Lp_aux [BorelSpace E]
+private theorem tendsto_approxOn_range_Lp_aux [OpensMeasurableSpace E]
     {f : β → E} [hp : Fact (1 ≤ p)] (hpE : p ≠ ∞ ∨ ProperSpace E)
     {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
     (hf : MemLp f p μ) :
@@ -263,17 +263,17 @@ private theorem tendsto_approxOn_range_Lp_aux [BorelSpace E]
   simpa only [Lp.tendsto_Lp_iff_tendsto_eLpNorm''] using
     tendsto_approxOn_range_Lp_eLpNorm_aux hpE fmeas hf.eLpNorm_lt_top
 
-theorem tendsto_approxOn_range_Lp [BorelSpace E] {f : β → E} [hp : Fact (1 ≤ p)] (hp_ne_top : p ≠ ∞)
-    {μ : Measure β} (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)]
-    (hf : MemLp f p μ) :
+theorem tendsto_approxOn_range_Lp [OpensMeasurableSpace E] {f : β → E} [hp : Fact (1 ≤ p)]
+    (hp_ne_top : p ≠ ∞) {μ : Measure β} (fmeas : Measurable f)
+    [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) :
     Tendsto
       (fun n =>
         (memLp_approxOn_range fmeas hf n).toLp (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n))
       atTop (𝓝 (hf.toLp f)) :=
   tendsto_approxOn_range_Lp_aux (.inl hp_ne_top) fmeas hf
 
-theorem tendsto_approxOn_range_Lp_of_properSpace [BorelSpace E] [ProperSpace E] {f : β → E}
-    [hp : Fact (1 ≤ p)] {μ : Measure β} (fmeas : Measurable f)
+theorem tendsto_approxOn_range_Lp_of_properSpace [OpensMeasurableSpace E] [ProperSpace E]
+    {f : β → E} [hp : Fact (1 ≤ p)] {μ : Measure β} (fmeas : Measurable f)
     [SeparableSpace (range f ∪ {0} : Set E)] (hf : MemLp f p μ) :
     Tendsto
       (fun n =>
@@ -336,8 +336,9 @@ theorem tendsto_approxOn_L1_eNorm [OpensMeasurableSpace E] {f : β → E} (hf : 
 
 @[deprecated (since := "2026-11-06")] alias tendsto_approxOn_L1_enorm := tendsto_approxOn_L1_eNorm
 
-theorem integrable_approxOn [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s) [SeparableSpace s]
+theorem integrable_approxOn [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) (hf : Integrable f μ) {s : Set E} {y₀ : E} (h₀ : y₀ ∈ s)
+    [SeparableSpace s]
     (hi₀ : Integrable (fun _ => y₀) μ) (n : ℕ) : Integrable (approxOn f fmeas s y₀ h₀ n) μ := by
   rw [← memLp_one_iff_integrable] at hf hi₀ ⊢
   exact memLp_approxOn fmeas hf h₀ hi₀ n
@@ -353,8 +354,8 @@ theorem tendsto_approxOn_range_L1_eNorm [OpensMeasurableSpace E] {f : β → E} 
 @[deprecated (since := "2026-11-06")]
 alias tendsto_approxOn_range_L1_enorm := tendsto_approxOn_range_L1_eNorm
 
-theorem integrable_approxOn_range [BorelSpace E] {f : β → E} {μ : Measure β} (fmeas : Measurable f)
-    [SeparableSpace (range f ∪ {0} : Set E)] (hf : Integrable f μ) (n : ℕ) :
+theorem integrable_approxOn_range [OpensMeasurableSpace E] {f : β → E} {μ : Measure β}
+    (fmeas : Measurable f) [SeparableSpace (range f ∪ {0} : Set E)] (hf : Integrable f μ) (n : ℕ) :
     Integrable (approxOn f fmeas (range f ∪ {0}) 0 (by simp) n) μ :=
   integrable_approxOn fmeas hf _ (integrable_zero _ _ _) n
 
@@ -371,8 +372,8 @@ variable {μ : Measure α} {p : ℝ≥0∞}
 
 A simple function `f : α →ₛ E` into a normed group `E` verifies, for a measure `μ`:
 
-- `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
-- for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
+* `MemLp f ∞ μ`, since `f` is a.e.-measurable and bounded,
+* for `p < ∞`, `MemLp f p μ ↔ Integrable f μ ↔ f.FinMeasSupp μ ↔ ∀ y, y ≠ 0 → μ (f ⁻¹' {y}) < ∞`.
 -/
 
 theorem exists_forall_norm_le (f : α →ₛ F) : ∃ C, ∀ x, ‖f x‖ ≤ C :=
@@ -716,7 +717,7 @@ def indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c 
 
 @[simp]
 theorem coe_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
-    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs hμs c :=
+    (↑(indicatorConst p hs hμs c) : Lp E p μ) = indicatorConstLp p hs.nullMeasurableSet hμs c :=
   rfl
 
 theorem toSimpleFunc_indicatorConst {s : Set α} (hs : MeasurableSet s) (hμs : μ s ≠ ∞) (c : E) :
