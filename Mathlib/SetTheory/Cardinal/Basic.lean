@@ -257,6 +257,11 @@ theorem lift_iSup_le_sum {ι : Type u} [Small.{v} ι] (f : ι → Cardinal.{v}) 
   rw [lift_iSup bddAbove_of_small]
   exact ciSup_le' fun i => lift_le_sum f i
 
+theorem iSup_Iio_lift {α : Type*} [SupSet α] (a : Cardinal.{u}) (f : Cardinal.{max u v} → α) :
+    (⨆ i : Iio (lift.{v} a), f i) = ⨆ i : Iio a, f (lift.{v} i) := by
+  rw [← liftInitialSeg_toFun, ← liftInitialSeg.image_Iio, image_eq_range, iSup_range']
+  simp
+
 /-! ### Properties about the cast from `ℕ` -/
 
 theorem mk_finset_of_fintype [Fintype α] : #(Finset α) = 2 ^ Fintype.card α := by
@@ -1001,10 +1006,8 @@ def powerlt (a b : Cardinal.{u}) : Cardinal.{u} :=
 @[inherit_doc]
 infixl:80 " ^< " => powerlt
 
-theorem le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : (a ^ c) ≤ a ^< b := by
-  refine le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) ?_ ⟨c, h⟩
-  rw [← image_eq_range]
-  exact bddAbove_image.{u, u} _ bddAbove_Iio
+theorem power_le_powerlt {b c : Cardinal.{u}} (a) (h : c < b) : a ^ c ≤ a ^< b :=
+  le_ciSup (f := fun y : Iio b => a ^ (y : Cardinal)) bddAbove_of_small ⟨c, h⟩
 
 theorem powerlt_le {a b c : Cardinal.{u}} : a ^< b ≤ c ↔ ∀ x < b, a ^ x ≤ c := by
   rw [powerlt, ciSup_le_iff']
@@ -1013,13 +1016,22 @@ theorem powerlt_le {a b c : Cardinal.{u}} : a ^< b ≤ c ↔ ∀ x < b, a ^ x �
     exact bddAbove_image.{u, u} _ bddAbove_Iio
 
 theorem powerlt_le_powerlt_left {a b c : Cardinal} (h : b ≤ c) : a ^< b ≤ a ^< c :=
-  powerlt_le.2 fun _ hx => le_powerlt a <| hx.trans_le h
+  powerlt_le.2 fun _ hx => power_le_powerlt a <| hx.trans_le h
 
 theorem powerlt_mono_left (a) : Monotone fun c => a ^< c := fun _ _ => powerlt_le_powerlt_left
 
+theorem powerlt_le_powerlt_right {a b c : Cardinal} (h : a ≤ b) : a ^< c ≤ b ^< c :=
+  powerlt_le.2 fun _ hx => (power_le_power_right h).trans (power_le_powerlt _ hx)
+
+theorem powerlt_mono_right (a) : Monotone fun c => c ^< a := fun _ _ => powerlt_le_powerlt_right
+
+@[gcongr]
+theorem powerlt_le_powerlt {a b c d : Cardinal} (h₁ : a ≤ b) (h₂ : c ≤ d) : a ^< c ≤ b ^< d :=
+  (powerlt_le_powerlt_right h₁).trans (powerlt_le_powerlt_left h₂)
+
 theorem powerlt_succ {a b : Cardinal} (h : a ≠ 0) : a ^< succ b = a ^ b :=
   (powerlt_le.2 fun _ h' => power_le_power_left h <| le_of_lt_succ h').antisymm <|
-    le_powerlt a (lt_succ b)
+    power_le_powerlt a (lt_succ b)
 
 theorem powerlt_min {a b c : Cardinal} : a ^< min b c = min (a ^< b) (a ^< c) :=
   (powerlt_mono_left a).map_min
@@ -1030,12 +1042,42 @@ theorem powerlt_max {a b c : Cardinal} : a ^< max b c = max (a ^< b) (a ^< c) :=
 theorem zero_powerlt {a : Cardinal} (h : a ≠ 0) : 0 ^< a = 1 := by
   apply (powerlt_le.2 fun c _ => zero_power_le _).antisymm
   rw [← power_zero]
-  exact le_powerlt 0 (pos_iff_ne_zero.2 h)
+  exact power_le_powerlt 0 (pos_iff_ne_zero.2 h)
 
 @[simp]
 theorem powerlt_zero {a : Cardinal} : a ^< 0 = 0 := by
   convert! Cardinal.iSup_of_empty _
   exact Subtype.isEmpty_of_false fun x => mem_Iio.not.mpr not_lt_zero
+
+@[simp]
+theorem powerlt_one {a : Cardinal} : a ^< 1 = 1 := by
+  rcases eq_or_ne a 0 with rfl | h
+  · exact zero_powerlt (by simp)
+  · conv_lhs => rw [← succ_zero, powerlt_succ h, power_zero]
+
+@[simp]
+theorem powerlt_eq_zero_iff {a b : Cardinal} : a ^< b = 0 ↔ b = 0 := by
+  rcases eq_zero_or_pos b with rfl | hb
+  · simp
+  rcases eq_zero_or_pos a with rfl | ha
+  · simp [hb.ne', zero_powerlt hb.ne']
+  · simp only [hb.ne', iff_false, ← pos_iff_ne_zero]
+    rw [← Cardinal.one_le_iff_pos] at hb ⊢
+    rw [← powerlt_one]
+    exact powerlt_le_powerlt_left hb
+
+@[simp]
+theorem lift_powerlt (a b : Cardinal.{u}) : lift.{v} (a ^< b) = lift.{v} a ^< lift.{v} b := by
+  simp [powerlt, lift_iSup, iSup_Iio_lift, bddAbove_of_small]
+
+theorem le_powerlt {a b : Cardinal.{u}} (ha : 1 < a) : b ≤ a ^< b := by
+  rcases mem_range_succ_or_isSuccPrelimit b with hb | hb
+  · rcases mem_range.1 hb with ⟨b, rfl⟩
+    rw [succ_le_iff, powerlt_succ ha.ne_zero]
+    exact cantor' _ ha
+  · rw [hb.le_iff_forall_le]
+    intro c hc
+    exact (cantor' _ ha).le.trans (power_le_powerlt _ hc)
 
 /-- The cardinality of a set is an upper-bound for the amount of elements before the set's mex
 (minimum excluded value) -/
