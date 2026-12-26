@@ -52,9 +52,9 @@ theorem ENat.measurable_iff {α : Type*} [MeasurableSpace α] {f : α → ℕ∞
   refine ⟨fun hf n ↦ hf <| measurableSet_singleton _, fun h ↦ measurable_to_countable' fun n ↦ ?_⟩
   cases n with
   | top =>
-    rw [← MeasurableSet.compl_iff, ← compl_compl (f ⁻¹' {⊤}), compl_compl, ← preimage_compl,
-      ← range_natCast_eq_top_compl, ← iUnion_singleton_eq_range, preimage_iUnion]
-    exact MeasurableSet.iUnion h
+    convert MeasurableSet.compl <| .iUnion h
+    ext a
+    cases ha : f a <;> simp [ha]
   | coe n => exact h n
 
 theorem measurable_unit [MeasurableSpace α] (f : Unit → α) : Measurable f :=
