@@ -165,11 +165,11 @@ lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
   simp only [mfld_simps, IsManifold.mem_maximalAtlas_iff, StructureGroupoid.maximalAtlas,
     contDiffGroupoid, mem_groupoid_of_pregroupoid, contDiffPregroupoid,
     ← contMDiffOn_iff_contDiffOn]
-  intro e he
+  intro x
   have he' := contMDiffOn_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   have he'' := contMDiffOn_symm_of_mem_maximalAtlas (I := I) (n := n)
-    (StructureGroupoid.subset_maximalAtlas _ he)
+    (chart_mem_maximalAtlas x)
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   all_goals apply I.contMDiff.comp_contMDiffOn
   · apply he'.comp (hφ'.comp (I.contMDiffOn_symm.mono (by simp)) (by grind)) (by grind)
@@ -197,7 +197,7 @@ lemma symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     (hf' : ContMDiffOn I I n f.symm f.target) :
     ϕ.symm.trans (f.trans ϕ') ∈ contDiffGroupoid n I := by
   simpa [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.refl_symm] using
-    compatible_of_mem_maximalAtlas (subset_maximalAtlas (chartedSpaceSelf_atlas.mpr rfl))
+    compatible_of_mem_maximalAtlas (refl_mem_maximalAtlas (I := I) (n := n))
       (symm_trans_trans_mem_maximalAtlas_of_contMDiffOn hϕ hϕ' hf hf')
 
 lemma IsManifold.mem_maximalAtlas_iff_contMDiffOn [IsManifold I n M]

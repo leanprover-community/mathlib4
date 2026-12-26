@@ -41,7 +41,7 @@ instance (priority := 100) ContMDiffRing.toContMDiffMul (I : ModelWithCorners ù
 -- see Note [lower instance priority]
 instance (priority := 100) ContMDiffRing.toLieAddGroup (I : ModelWithCorners ùïú E H) (R : Type*)
     [Ring R] [TopologicalSpace R] [ChartedSpace H R] [ContMDiffRing I n R] : LieAddGroup I n R where
-  compatible := StructureGroupoid.compatible (contDiffGroupoid n I)
+  chartAt_symm_trans_chartAt_mem := (contDiffGroupoid n I).chartAt_symm_trans_chartAt_mem
   contMDiff_add := contMDiff_add I n
   contMDiff_neg := by simpa only [neg_one_mul] using contMDiff_mul_left (G := R) (a := -1)
 
