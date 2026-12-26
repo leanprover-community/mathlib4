@@ -279,6 +279,33 @@ lemma HasAffineProperty.affineAnd_le_affineAnd {P P' : MorphismProperty Scheme.{
     HasAffineProperty.eq_targetAffineLocally (P := P')]
   exact targetAffineLocally_affineAnd_le hQQ'
 
+/-- If `P` and `P'` are affine locally defined by `affineAnd Q` and `affineAnd Q'`, then `P ⊓ P'`
+is affine locally defined by `affineAnd` of the conjunction of `Q` and `Q'`. -/
+lemma HasAffineProperty.affineAnd_inf_affineAnd {P P' : MorphismProperty Scheme.{u}}
+    (hP : HasAffineProperty P (affineAnd Q)) (hP' : HasAffineProperty P' (affineAnd Q')) :
+    HasAffineProperty (P ⊓ P') (affineAnd fun f ↦ Q f ∧ Q' f) := by
+  rw [HasAffineProperty.iff]
+  refine ⟨inferInstance, ?_⟩
+  ext X Y f _
+  change _ ↔ P f ∧ P' f
+  rw [affineAnd_apply, HasAffineProperty.iff_of_isAffine (P := P), affineAnd_apply,
+    HasAffineProperty.iff_of_isAffine (P := P'), affineAnd_apply]
+  tauto
+
+/-- If `P` is affine locally defined by `affineAnd Q` and `P'` is induced by the property `Q'` of
+ring homomorphisms, then `P ⊓ P'` is affine locally defined by `affineAnd` of the conjunction of
+`Q` and `Q'`. -/
+lemma HasAffineProperty.affineAnd_inf {P P' : MorphismProperty Scheme.{u}}
+    (hP : HasAffineProperty P (affineAnd Q)) [HasRingHomProperty P' Q'] :
+    HasAffineProperty (P ⊓ P') (affineAnd fun f ↦ Q f ∧ Q' f) := by
+  rw [HasAffineProperty.iff]
+  refine ⟨inferInstance, ?_⟩
+  ext X Y f _
+  change _ ↔ P f ∧ P' f
+  rw [affineAnd_apply, HasAffineProperty.iff_of_isAffine (P := P), affineAnd_apply, and_assoc]
+  refine and_congr_right fun _ ↦ and_congr_right fun _ ↦ ?_
+  rw [HasRingHomProperty.iff_of_isAffine (P := P')]
+
 lemma HasAffineProperty.coprodDesc_affineAnd {P : MorphismProperty Scheme.{u}}
     (hP : HasAffineProperty P (affineAnd Q)) (hQi : RingHom.RespectsIso Q)
     (hQ : ∀ {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] (f : R →+* S) (g : R →+* T),
