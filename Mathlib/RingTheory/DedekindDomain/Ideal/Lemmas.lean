@@ -489,6 +489,8 @@ instance isMaximal : v.asIdeal.IsMaximal := v.isPrime.isMaximal v.ne_bot
 
 theorem prime : Prime v.asIdeal := Ideal.prime_of_isPrime v.ne_bot v.isPrime
 
+instance : NeZero v.asIdeal := ⟨v.ne_bot⟩
+
 instance : Coe (HeightOneSpectrum R) (Ideal R) where
   coe P := P.asIdeal
 
@@ -576,7 +578,7 @@ def comap (f : R →+* S) (hf : Function.Surjective f) (v : HeightOneSpectrum S)
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The isomorphism between `HeightOneSpectrum`s of isomorphic rings. -/
-@[simps]
+@[simps apply symm_apply, simps! -isSimp apply_asIdeal symm_apply_asIdeal]
 def equivOfRingEquiv (e : R ≃+* S) : (HeightOneSpectrum R) ≃ (HeightOneSpectrum S) where
   toFun := HeightOneSpectrum.comap e.symm.toRingHom e.symm.surjective
   invFun := HeightOneSpectrum.comap e.toRingHom e.surjective

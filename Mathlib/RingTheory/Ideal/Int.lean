@@ -22,25 +22,28 @@ In particular, for `I` an ideal of a ring `R` extending `ℤ`, we prove several 
 * `Int.absNorm_under_eq_sInf`: the predicate that the `absNorm (under ℤ I)` is the smallest
   positive integer in `I`.
 * `Nat.absNorm_under_prime`: If `P` is a prime ideal, then `absNorm (under ℤ P)` is a prime number.
+* `IsDedekindDomain.HeightOneSpectrum.primesEquiv`: the equivalence `HeightOneSpectrum R ≃
+  Nat.Primes`, sending `v` to `absNorm (v.asIdeal.under ℤ)`, when `R` is the integral closure of
+  `ℤ` in `ℚ`.
 -/
 
 public section
 
-theorem Int.card_ideal_quot (n : ℕ) : Nat.card (ℤ ⧸ (Ideal.span {(n : ℤ)})) = n := by
-  simp [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply]
+open Ideal
+
+theorem Int.card_ideal_quot (n : ℕ) : Nat.card (ℤ ⧸ (span {(n : ℤ)})) = n := by
+  simp [← Submodule.cardQuot_apply, ← absNorm_apply]
 
 instance Int.ideal_span_isMaximal_of_prime (p : ℕ) [Fact (Nat.Prime p)] :
-    (Ideal.span {(p : ℤ)}).IsMaximal :=
-  Ideal.Quotient.maximal_of_isField _ <|
+    (span {(p : ℤ)}).IsMaximal :=
+  Quotient.maximal_of_isField _ <|
     (Int.quotientSpanNatEquivZMod p).toMulEquiv.isField (Field.toIsField _)
 
-theorem Int.ringChar_idealQuot (n : ℕ) : ringChar (ℤ ⧸ Ideal.span {(n : ℤ)}) = n := by
+theorem Int.ringChar_idealQuot (n : ℕ) : ringChar (ℤ ⧸ span {(n : ℤ)}) = n := by
   refine ringChar.eq_iff.mpr <| (charP_iff _ _).mpr fun x ↦ ?_
-  change Ideal.Quotient.mk (Ideal.span {(n : ℤ)}) x = 0 ↔ _
-  rw [Ideal.Quotient.eq_zero_iff_mem, ← Int.cast_natCast, Ideal.mem_span_singleton,
+  change Ideal.Quotient.mk (span {(n : ℤ)}) x = 0 ↔ _
+  rw [Ideal.Quotient.eq_zero_iff_mem, ← Int.cast_natCast, mem_span_singleton,
     Int.cast_natCast, Int.natCast_dvd_natCast]
-
-open Ideal
 
 variable {R : Type*}
 
@@ -111,3 +114,47 @@ theorem Nat.absNorm_under_prime (P : Ideal R) [P.IsPrime] [NeZero P] :
     exact eq_bot_of_under_eq_bot this
 
 end CommRing
+
+namespace IsDedekindDomain.HeightOneSpectrum
+
+/-- The equivalence between height-one prime ideals of `ℤ` and prime numbers, via the absolute
+norm. -/
+@[expose]
+noncomputable def primesEquivInt : HeightOneSpectrum ℤ ≃ Nat.Primes where
+  toFun v := ⟨absNorm v.asIdeal, Nat.absNorm_under_prime v.asIdeal⟩
+  invFun p := ofPrime (prime_span_singleton_iff.mpr (Nat.prime_iff_prime_int.mp p.prop))
+  left_inv v := HeightOneSpectrum.ext (by simp)
+  right_inv p := Subtype.ext (by simp)
+
+@[simp]
+theorem primesEquivInt_apply_coe (v : HeightOneSpectrum ℤ) :
+    (primesEquivInt v : ℕ) = absNorm v.asIdeal := rfl
+
+@[simp]
+theorem primesEquivInt_symm_apply_asIdeal (p : Nat.Primes) :
+    (primesEquivInt.symm p).asIdeal = span {((p : ℕ) : ℤ)} := rfl
+
+variable [CommRing R] [Algebra R ℚ] [IsIntegralClosure R ℤ ℚ]
+
+/-- The equivalence between height-one prime ideals of `R` and prime numbers, transported from `ℤ`
+along the isomorphism `R ≃+* ℤ` given by `IsIntegralClosure.equiv`. -/
+noncomputable def primesEquiv : HeightOneSpectrum R ≃ Nat.Primes :=
+  (equivOfRingEquiv (IsIntegralClosure.equiv ℤ R ℚ ℤ).toRingEquiv).trans primesEquivInt
+
+@[simp]
+theorem primesEquiv_apply_coe (v : HeightOneSpectrum R) :
+    (primesEquiv v : ℕ) = absNorm (v.asIdeal.under ℤ) := by
+  rw [primesEquiv, Equiv.trans_apply, primesEquivInt_apply_coe, equivOfRingEquiv_apply_asIdeal]
+  exact congr_arg absNorm (by ext; simp)
+
+@[simp]
+theorem primesEquiv_symm_apply_asIdeal (p : Nat.Primes) :
+    (primesEquiv.symm p).asIdeal = span {(p : R)} := by
+  rw [primesEquiv, Equiv.symm_trans_apply, equivOfRingEquiv_symm_apply_asIdeal,
+    primesEquivInt_symm_apply_asIdeal]
+  simp [Ideal.map_span, ← map_symm]
+
+theorem primesEquiv_int : primesEquiv (R := ℤ) = primesEquivInt :=
+  Equiv.ext fun _ ↦ Subtype.ext (by simp [Ideal.under])
+
+end IsDedekindDomain.HeightOneSpectrum
