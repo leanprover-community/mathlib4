@@ -207,7 +207,7 @@ protected def norm [ℋ.HasDetPlusMinusOne] : SlashInvariantForm ℋ (k * Nat.ca
   toFun := let := Fintype.ofFinite 𝒬; ∏ q : 𝒬, quotientFunc f q
   slash_action_eq' h hh := by
     let := Fintype.ofFinite 𝒬
-    simpa [← Finset.card_univ, ModularForm.prod_slash,
+    simpa [← Finset.card_univ, ModularForm.prod_slash, Nat.card_eq_fintype_card,
       quotientFunc_smul f hh, Subgroup.HasDetPlusMinusOne.abs_det hh,
       -Matrix.GeneralLinearGroup.val_det_apply] using Equiv.prod_comp (MulAction.toPerm (_ : ℋ)) _
 
@@ -293,7 +293,7 @@ lemma trace_restrict (hGH : 𝒢 ≤ ℋ) :
   let : Fintype 𝒬 := Fintype.ofFinite _
   ext
   rw [ModularForm.coe_trace, Finset.sum_apply]
-  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex]
+  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex, Nat.card_eq_fintype_card]
 
 /-- Composite of norm and restriction maps. Formulated as an equality after coercing to functions,
 to avoid issues with type equality. -/
@@ -302,7 +302,7 @@ lemma norm_restrict (hGH : 𝒢 ≤ ℋ) [ℋ.HasDetPlusMinusOne] :
   let : Fintype 𝒬 := Fintype.ofFinite _
   ext
   rw [ModularForm.coe_norm, Finset.prod_apply]
-  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex]
+  simp [quotientFunc_restrict, Subgroup.index_eq_card, Subgroup.relIndex, Nat.card_eq_fintype_card]
 
 end norm_trace_restrict
 

@@ -42,7 +42,7 @@ theorem Group.sum_card_conj_classes_eq_card [Finite G] :
     ∑ᶠ x : ConjClasses G, x.carrier.ncard = Nat.card G := by
   classical
   cases nonempty_fintype G
-  simp [← sum_conjClasses_card_eq_card, finsum_eq_sum_of_fintype]
+  simp [Nat.card_eq_fintype_card, ← sum_conjClasses_card_eq_card, finsum_eq_sum_of_fintype]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The **class equation** for finite groups. The cardinality of a group is equal to the size
@@ -77,8 +77,8 @@ theorem Group.card_center_add_sum_card_noncenter_eq_card (G) [Group G]
     [Fintype <| noncenter G] : Fintype.card (Subgroup.center G) +
     ∑ x ∈ (noncenter G).toFinset, x.carrier.toFinset.card = Fintype.card G := by
   convert Group.nat_card_center_add_sum_card_noncenter_eq_card G using 2
-  · simp
+  · simp [Nat.card_eq_fintype_card]
   · rw [← finsum_set_coe_eq_finsum_mem (noncenter G), finsum_eq_sum_of_fintype,
       ← Finset.sum_set_coe]
     simp
-  · simp
+  · simp [Nat.card_eq_fintype_card]

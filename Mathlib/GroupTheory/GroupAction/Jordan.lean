@@ -304,7 +304,7 @@ theorem isMultiplyPretransitive_of_nontrivial {K : Type*} [Group K] [MulAction K
   suffices h2 : IsMultiplyPretransitive K α 2 by
     by_cases hn : n ≤ 2
     · apply MulAction.isMultiplyPretransitive_of_le' hn
-      simp [← hα]
+      simp [← hα, Nat.card_eq_fintype_card]
     · suffices (IsEmpty (Fin n ↪ α)) by infer_instance
       rwa [← not_nonempty_iff, Function.Embedding.nonempty_iff_card_le, Fintype.card_fin,
         ← Nat.card_eq_fintype_card, hα]

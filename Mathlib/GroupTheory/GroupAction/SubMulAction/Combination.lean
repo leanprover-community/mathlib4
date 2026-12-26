@@ -286,7 +286,7 @@ theorem isPretransitive_alternatingGroup [Fintype α] (hα : 3 ≤ Nat.card α) 
     by_cases hn' : n ≤ Nat.card α
     · apply IsPretransitive.of_surjective_map
         (mulActionHomCompl_bijective (alternatingGroup α) α _).surjective this
-      aesop
+      simp [hn', ← Nat.card_eq_fintype_card]
     · suffices Subsingleton (powersetCard α n) by infer_instance
       rw [not_le] at hn'
       rw [← Finite.card_le_one_iff_subsingleton, powersetCard.card,

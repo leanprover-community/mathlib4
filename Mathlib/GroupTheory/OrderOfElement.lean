@@ -15,6 +15,8 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.Order.Interval.Set.Infinite
 
+import Mathlib.Order.Interval.Set.Nat
+
 /-!
 # Order of an element
 
@@ -427,8 +429,8 @@ lemma Nat.Coprime.orderOf_pow (h : (orderOf y).Coprime m) : orderOf (y ^ m) = or
 lemma IsOfFinOrder.natCard_powers_le_orderOf (ha : IsOfFinOrder a) :
     Nat.card (powers a : Set G) ≤ orderOf a := by
   classical
-  simpa [ha.powers_eq_image_range_orderOf, Finset.card_range, Nat.Iio_eq_range]
-    using Finset.card_image_le (s := Finset.range (orderOf a))
+  simpa [ha.powers_eq_image_range_orderOf]
+    using Set.ncard_image_le (s := Set.Iio (orderOf a))
 
 @[to_additive]
 lemma IsOfFinOrder.finite_powers (ha : IsOfFinOrder a) : (powers a : Set G).Finite := by
@@ -955,7 +957,7 @@ theorem orderOf_le_card_univ [Fintype G] : orderOf x ≤ Fintype.card G :=
 @[to_additive]
 theorem orderOf_le_card [Finite G] : orderOf x ≤ Nat.card G := by
   obtain ⟨⟩ := nonempty_fintype G
-  simpa using orderOf_le_card_univ
+  simpa [Nat.card_eq_fintype_card] using orderOf_le_card_univ
 
 end FiniteMonoid
 

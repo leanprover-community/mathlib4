@@ -272,7 +272,7 @@ theorem leftCoset_cover_filter_finiteIndex_aux
     by_cases hfi : (H i).FiniteIndex
     · rw [← relIndex_mul_index (hD_le i.property hfi), Nat.cast_mul, mul_comm,
         mul_inv_cancel_right₀ (Nat.cast_ne_zero.mpr hfi.index_ne_zero)]
-      simpa [K, hfi] using! (ht i.val i.property hfi).1.card_left
+      simpa [K, hfi, Nat.card_eq_fintype_card] using! (ht i.val i.property hfi).1.card_left
     · rw [of_not_not (FiniteIndex.mk.mt hfi), Nat.cast_zero, inv_zero, zero_mul]
       simpa [K, hfi] using! hHD i hfi
   refine ⟨?_, ?_, ?_⟩

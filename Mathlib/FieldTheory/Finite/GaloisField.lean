@@ -167,7 +167,7 @@ theorem _root_.Polynomial.splits_X_pow_nat_card_sub_X :
     Splits (X ^ (Nat.card K) - X : K[X]) := by
   cases fintypeOrInfinite K
   · have := (IsSplittingField.splits (L := K) (X ^ (Fintype.card K) - X : K[X]))
-    simpa [Algebra.algebraMap_self, map_sub, map_pow, map_X] using this
+    simpa [Algebra.algebraMap_self, map_sub, map_pow, map_X, Nat.card_eq_fintype_card] using this
   · rw [← Polynomial.splits_neg_iff]
     simpa [Nat.card_eq_zero_of_infinite, pow_zero, neg_sub] using Splits.X_sub_C (1 : K)
 

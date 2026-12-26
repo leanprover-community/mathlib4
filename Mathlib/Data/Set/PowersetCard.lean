@@ -60,6 +60,9 @@ theorem card_eq (s : Set.powersetCard α n) : (s : Finset α).card = n := s.prop
 theorem ncard_eq (s : Set.powersetCard α n) : (s : Set α).ncard = n := by
   rw [← coe_coe, Set.ncard_coe_finset, s.prop]
 
+@[simp]
+theorem natCard_eq (s : Set.powersetCard α n) : Nat.card s = n := by simp [Nat.card_eq_finsetCard]
+
 theorem nonempty_iff : Nonempty (Set.powersetCard α n) ↔ n ≤ ENat.card α := by
   refine ⟨fun ⟨s⟩ ↦ ?_, fun h ↦ ?_⟩
   · rw [← card_eq s, ← encard_coe_eq_coe_finsetCard]
@@ -255,7 +258,7 @@ instance instInfinite [NeZero n] [Infinite α] : Infinite (powersetCard α n) :=
 protected theorem card :
     Nat.card (powersetCard α n) = (Nat.card α).choose n := by
   cases fintypeOrInfinite α
-  · simp [coe_finset]
+  · simp [coe_finset, Nat.card_eq_fintype_card]
   · rcases n with _ | n
     · simp [powersetCard]
     · rw [Nat.card_eq_zero_of_infinite (α := α), Nat.choose_zero_succ]
