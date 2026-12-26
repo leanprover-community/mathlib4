@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
 public import Mathlib.LinearAlgebra.LinearDisjoint
 public import Mathlib.LinearAlgebra.TensorProduct.Subalgebra
 public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.TensorProduct.Nontrivial
@@ -18,6 +19,7 @@ import Mathlib.Algebra.Algebra.Subalgebra.Rank
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.RingTheory.Adjoin.Dimension
 import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Linearly disjoint subalgebras
@@ -121,6 +123,10 @@ The following results are related to the equivalent characterizations in
 
 * `Subalgebra.LinearDisjoint.inf_eq_bot_of_commute`, `Subalgebra.LinearDisjoint.inf_eq_bot`:
   if `A` and `B` are linearly disjoint, under suitable technical conditions, they are disjoint.
+
+- `Subalgebra.linearDisjoint_adjoin_iff_algebraicIndependent`:
+  if `x` is algebraically independent over `R`, then `A` is linearly disjoint from `R[x]`
+  if and only if `x` is algebraically independent over `A`.
 
 The results with name containing "`of_commute`" also have corresponding specialized versions
 assuming `S` is commutative.
@@ -865,5 +871,25 @@ theorem eq_bot_of_self (H : A.LinearDisjoint A) : A = ⊥ :=
 end LinearDisjoint
 
 end FieldAndCommRing
+
+section AlgebraicIndependent
+
+variable [CommRing R] [CommRing S] [Algebra R S] {A : Subalgebra R S} {ι : Type*} {x : ι → S}
+
+open MvPolynomial in
+/-- If `x` is algebraically independent over `R`, then a subalgebra `A` is linearly disjoint from
+`R[x]` if and only if `x` is algebraically independent over `A`. -/
+theorem linearDisjoint_adjoin_iff_algebraicIndependent (hx : AlgebraicIndependent R x) :
+    A.LinearDisjoint (Algebra.adjoin R (Set.range x)) ↔ AlgebraicIndependent A x := by
+  let e : MvPolynomial ι A ≃ₐ[A] A ⊗[R] Algebra.adjoin R (Set.range x) :=
+    (algebraTensorAlgEquiv R A).symm.trans (Algebra.TensorProduct.congr .refl hx.aevalEquiv)
+  have key : aeval x = (Algebra.TensorProduct.productLeftAlgHom (Algebra.ofId A S)
+      (Algebra.adjoin R (Set.range x)).val).comp e.toAlgHom := by
+    ext; simp [e]
+  rw [linearDisjoint_iff_injective, algebraicIndependent_iff_injective_aeval, key,
+    AlgHom.coe_comp, AlgEquiv.coe_toAlgHom, EquivLike.injective_comp]
+  rfl
+
+end AlgebraicIndependent
 
 end Subalgebra
