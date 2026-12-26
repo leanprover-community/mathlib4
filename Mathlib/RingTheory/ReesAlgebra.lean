@@ -175,7 +175,6 @@ lemma tensorProduct_reesAlgebra_isNoetherian_of_fg [IsNoetherianRing (R ⧸ I)] 
     IsNoetherianRing ((R ⧸ I) ⊗[R] (reesAlgebra I.toGradedMonoid)) := by
   have : Algebra.FiniteType R (reesAlgebra I.toGradedMonoid) :=
     ⟨(reesAlgebra I.toGradedMonoid).fg_top.mpr (reesAlgebra.fg fg)⟩
-  have := this.baseChange (R ⧸ I)
   exact Algebra.FiniteType.isNoetherianRing (R ⧸ I) _
 
 lemma isNoetherianRing_reesAlgebra_quotient [IsNoetherianRing (R ⧸ I)] (fg : I.FG) :

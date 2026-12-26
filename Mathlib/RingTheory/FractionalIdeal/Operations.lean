@@ -9,7 +9,6 @@ public import Mathlib.RingTheory.FractionalIdeal.Basic
 public import Mathlib.RingTheory.Ideal.IsPrincipal
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
-import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.Field
 
@@ -28,11 +27,11 @@ Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fracti
 
 ## Main statement
 
-  * `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
+* `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
 
 ## References
 
-  * {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 
@@ -639,7 +638,7 @@ theorem isPrincipal_iff (I : FractionalIdeal S P) :
 
 theorem spanSingleton_eq_zero_iff {y : P} : spanSingleton S y = 0 ↔ y = 0 :=
   ⟨fun h =>
-    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton y),
+    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton_self y),
     fun h => by simp [h]⟩
 
 theorem spanSingleton_ne_zero_iff {y : P} : spanSingleton S y ≠ 0 ↔ y ≠ 0 :=
@@ -946,7 +945,7 @@ theorem coeToSubmodule_adjoinIntegral (hx : IsIntegral R x) :
 @[deprecated (since := "2026-11-10")] alias adjoinIntegral_coe := coeToSubmodule_adjoinIntegral
 
 theorem mem_adjoinIntegral_self (hx : IsIntegral R x) : x ∈ adjoinIntegral S x hx :=
-  Algebra.subset_adjoin (Set.mem_singleton x)
+  Algebra.subset_adjoin (mem_singleton_self x)
 
 end Adjoin
 
@@ -958,7 +957,7 @@ variable {R S : Type*} (K L : Type*) [CommRing R] [IsDomain R] [CommRing S] [IsD
   [CommRing K] [CommRing L] [Algebra R K] [Algebra S L] [IsFractionRing R K] [IsFractionRing S L]
   (f : R ≃+* S)
 
-local instance (f : R ≃+* S) : RingHomInvPair (f : R →+* S) f.symm :=
+local instance (f : R ≃+* S) : RingHomInvPair f.toRingHom f.symm.toRingHom :=
   RingHomInvPair.of_ringEquiv f
 
 /--
@@ -1029,7 +1028,6 @@ lemma ringEquivOfRingEquiv_trans {T : Type*} [CommRing T] [IsDomain T] (M : Type
     [Algebra T M] [IsFractionRing T M] (f : R ≃+* S) (g : S ≃+* T) :
     ringEquivOfRingEquiv K M (f.trans g) =
       (ringEquivOfRingEquiv K L f).trans (ringEquivOfRingEquiv L M g) := by
-  have : RingHomCompTriple f (g : S →+* T) (f.trans g : R →+* T) := ⟨rfl⟩
   ext1 I
   simp only [ringEquivOfRingEquiv, Function.comp_apply,
     semilinearEquivOfRingEquiv_comp K L f M, LinearEquiv.coe_trans,
@@ -1067,8 +1065,7 @@ lemma ringEquivOfRingEquiv_spanSingleton (x : K) :
     exact .symm (map_smulₛₗ _ r x)
   · rintro ⟨s, rfl⟩
     use f.symm s
-    simp only [Algebra.smul_def, semilinearEquivOfRingEquiv_apply, map_mul, map_eq, RingHom.coe_coe,
-      IsFractionRing.ringEquivOfRingEquiv_apply, RingEquiv.apply_symm_apply]
+    simp [Algebra.smul_def, semilinearEquivOfRingEquiv_apply]
 
 lemma ringEquivOfRingEquiv_symm_eq :
     (FractionalIdeal.ringEquivOfRingEquiv K L f).symm =
