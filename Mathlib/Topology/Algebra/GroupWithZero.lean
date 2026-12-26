@@ -5,10 +5,8 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Algebra.GroupWithZero.Units.Equiv
 public import Mathlib.Topology.Algebra.Monoid
-public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
 # Topological group with zero
@@ -36,7 +34,7 @@ as homeomorphisms.
 open Topology Filter Function
 
 /-!
-### A `DivInvMonoid` with continuous multiplication
+## A `DivInvMonoid` with continuous multiplication
 
 If `G₀` is a `DivInvMonoid` with continuous `(*)`, then `(/y)` is continuous for any `y`. In this
 section we prove lemmas that immediately follow from this fact providing `*.div_const` dot-style
@@ -44,8 +42,7 @@ operations on `Filter.Tendsto`, `ContinuousAt`, `ContinuousWithinAt`, `Continuou
 `Continuous`.
 -/
 
-
-variable {α β G₀ : Type*}
+variable {α X G₀ : Type*}
 
 section DivConst
 
@@ -90,7 +87,7 @@ variable [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀] 
   {s : Set α} {a : α}
 
 /-!
-### Continuity of `fun x ↦ x⁻¹` at a non-zero point
+## Continuity of `fun x ↦ x⁻¹` at a non-zero point
 
 We define `ContinuousInv₀` to be a `GroupWithZero` such that the operation `x ↦ x⁻¹`
 is continuous at all nonzero points. In this section we prove dot-style `*.inv₀` lemmas for
@@ -112,22 +109,23 @@ theorem Filter.Tendsto.inv₀ {a : G₀} (hf : Tendsto f l (𝓝 a)) (ha : a ≠
 
 variable [TopologicalSpace α]
 
+@[to_fun (attr := fun_prop)]
 nonrec theorem ContinuousWithinAt.inv₀ (hf : ContinuousWithinAt f s a) (ha : f a ≠ 0) :
-    ContinuousWithinAt (fun x => (f x)⁻¹) s a :=
+    ContinuousWithinAt f⁻¹ s a :=
   hf.inv₀ ha
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 nonrec theorem ContinuousAt.inv₀ (hf : ContinuousAt f a) (ha : f a ≠ 0) :
-    ContinuousAt (fun x => (f x)⁻¹) a :=
+    ContinuousAt f⁻¹ a :=
   hf.inv₀ ha
 
-@[continuity, fun_prop]
-theorem Continuous.inv₀ (hf : Continuous f) (h0 : ∀ x, f x ≠ 0) : Continuous fun x => (f x)⁻¹ :=
+@[to_fun (attr := continuity, fun_prop)]
+theorem Continuous.inv₀ (hf : Continuous f) (h0 : ∀ x, f x ≠ 0) : Continuous f⁻¹ :=
   continuous_iff_continuousAt.2 fun x => (hf.tendsto x).inv₀ (h0 x)
 
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem ContinuousOn.inv₀ (hf : ContinuousOn f s) (h0 : ∀ x ∈ s, f x ≠ 0) :
-    ContinuousOn (fun x => (f x)⁻¹) s := fun x hx => (hf x hx).inv₀ (h0 x hx)
+    ContinuousOn f⁻¹ s := fun x hx => (hf x hx).inv₀ (h0 x hx)
 
 end Inv₀
 
@@ -150,12 +148,12 @@ variable (G₀) in
 /-- If a group with zero has continuous inversion, then the inversion map restricts to an
 auto-homeomorphism on the set of nonzero elements. -/
 def Homeomorph.inv₀ : {g : G₀ // g ≠ 0} ≃ₜ {g : G₀ // g ≠ 0} where
-  toFun g := ⟨g⁻¹, inv_ne_zero g.2⟩
-  invFun g := ⟨g⁻¹, inv_ne_zero g.2⟩
+  toFun g := ⟨g⁻¹, inv_ne_zero g.property⟩
+  invFun g := ⟨g⁻¹, inv_ne_zero g.property⟩
   left_inv _ := by simp
   right_inv _ := by simp
-  continuous_toFun := continuous_induced_rng.mpr continuousOn_inv₀.restrict
-  continuous_invFun := continuous_induced_rng.mpr continuousOn_inv₀.restrict
+  continuous_toFun := continuous_induced_rng.mpr continuousOn_inv₀.domRestrict
+  continuous_invFun := continuous_induced_rng.mpr continuousOn_inv₀.domRestrict
 
 end GroupWithZero
 
@@ -171,12 +169,12 @@ lemma nhds_inv₀ (hx : x ≠ 0) : 𝓝 x⁻¹ = (𝓝 x)⁻¹ := by
 
 lemma tendsto_inv_iff₀ {l : Filter α} {f : α → G₀} (hx : x ≠ 0) :
     Tendsto (fun x ↦ (f x)⁻¹) l (𝓝 x⁻¹) ↔ Tendsto f l (𝓝 x) := by
-  simp only [nhds_inv₀ hx, ← Filter.comap_inv, tendsto_comap_iff, Function.comp_def, inv_inv]
+  simp [nhds_inv₀ hx, ← Filter.comap_inv, Function.comp_def]
 
 end NhdsInv
 
 /-!
-### Continuity of division
+## Continuity of division
 
 If `G₀` is a `GroupWithZero` with `x ↦ x⁻¹` continuous at all nonzero points and `(*)`, then
 division `(/)` is continuous at any point where the denominator is continuous.
@@ -191,6 +189,18 @@ theorem Filter.Tendsto.div {l : Filter α} {a b : G₀} (hf : Tendsto f l (𝓝 
     (hg : Tendsto g l (𝓝 b)) (hy : b ≠ 0) : Tendsto (f / g) l (𝓝 (a / b)) := by
   simpa only [div_eq_mul_inv] using! hf.mul (hg.inv₀ hy)
 
+/-- If `f → a` and `g → b` along a nontrivial filter, valued in a Hausdorff
+`GroupWithZero` with continuous multiplication and `ContinuousInv₀`, and `b ≠ 0`,
+then `f / g → 1` if and only if `a = b`. -/
+theorem tendsto_div_nhds_one_iff_eq₀
+    {l : Filter α} [l.NeBot] [T2Space G₀] {a b : G₀}
+    (hf : Tendsto f l (𝓝 a)) (hg : Tendsto g l (𝓝 b)) (hb : b ≠ 0) :
+    Tendsto (fun x ↦ f x / g x) l (𝓝 1) ↔ a = b :=
+  ⟨fun hfg => (div_eq_one_iff_eq hb).mp (tendsto_nhds_unique (hf.div hg hb) hfg),
+   fun hab => (div_eq_one_iff_eq hb).mpr hab ▸ hf.div hg hb⟩
+
+alias ⟨eq_of_tendsto_div_nhds_one₀, _⟩ := tendsto_div_nhds_one_iff_eq₀
+
 theorem Filter.tendsto_mul_iff_of_ne_zero [T1Space G₀] {f g : α → G₀} {l : Filter α} {x y : G₀}
     (hg : Tendsto g l (𝓝 y)) (hy : y ≠ 0) :
     Tendsto (fun n => f n * g n) l (𝓝 <| x * y) ↔ Tendsto f l (𝓝 x) := by
@@ -199,7 +209,7 @@ theorem Filter.tendsto_mul_iff_of_ne_zero [T1Space G₀] {f g : α → G₀} {l 
   refine Tendsto.congr' ?_ (hfg.div hg hy)
   exact (hg.eventually_ne hy).mono fun n hn => mul_div_cancel_right₀ _ hn
 
-variable [TopologicalSpace α] [TopologicalSpace β] {s : Set α} {a : α}
+variable [TopologicalSpace α] [TopologicalSpace X] {s : Set α} {a : α}
 
 nonrec theorem ContinuousWithinAt.div (hf : ContinuousWithinAt f s a)
     (hg : ContinuousWithinAt g s a) (h₀ : g a ≠ 0) : ContinuousWithinAt (f / g) s a :=
@@ -239,7 +249,7 @@ conditions, `h x (f x / g x)` is still continuous.  The condition is that if `g 
 must tend to `h a 0` when `x` tends to `a`, with no information about `y`. This is represented by
 the `⊤` filter.  Note: `tendsto_prod_top_iff` characterizes this convergence in uniform spaces.  See
 also `Filter.prod_top` and `Filter.mem_prod_top`. -/
-theorem ContinuousAt.comp_div_cases {f g : α → G₀} (h : α → G₀ → β) (hf : ContinuousAt f a)
+theorem ContinuousAt.comp_div_cases {f g : α → G₀} (h : α → G₀ → X) (hf : ContinuousAt f a)
     (hg : ContinuousAt g a) (hh : g a ≠ 0 → ContinuousAt ↿h (a, f a / g a))
     (h2h : g a = 0 → Tendsto ↿h (𝓝 a ×ˢ ⊤) (𝓝 (h a 0))) :
     ContinuousAt (fun x => h x (f x / g x)) a := by
@@ -252,7 +262,7 @@ theorem ContinuousAt.comp_div_cases {f g : α → G₀} (h : α → G₀ → β)
 
 /-- `h x (f x / g x)` is continuous under certain conditions, even if the denominator is sometimes
   `0`. See docstring of `ContinuousAt.comp_div_cases`. -/
-theorem Continuous.comp_div_cases {f g : α → G₀} (h : α → G₀ → β) (hf : Continuous f)
+theorem Continuous.comp_div_cases {f g : α → G₀} (h : α → G₀ → X) (hf : Continuous f)
     (hg : Continuous g) (hh : ∀ a, g a ≠ 0 → ContinuousAt ↿h (a, f a / g a))
     (h2h : ∀ a, g a = 0 → Tendsto ↿h (𝓝 a ×ˢ ⊤) (𝓝 (h a 0))) :
     Continuous fun x => h x (f x / g x) :=
@@ -261,8 +271,7 @@ theorem Continuous.comp_div_cases {f g : α → G₀} (h : α → G₀ → β) (
 
 end Div
 
-/-! ### Left and right multiplication as homeomorphisms -/
-
+/-! ## Left and right multiplication as homeomorphisms -/
 
 namespace Homeomorph
 

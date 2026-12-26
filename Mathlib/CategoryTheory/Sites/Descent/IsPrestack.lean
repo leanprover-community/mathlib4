@@ -8,7 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Functor.Cat
 public import Mathlib.CategoryTheory.Bicategory.LocallyDiscrete
 public import Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor
-public import Mathlib.CategoryTheory.Sites.Sheaf
 public import Mathlib.CategoryTheory.Sites.Over
 
 /-!
@@ -28,15 +27,15 @@ In this file, we use the language of pseudofunctors to formalize prestacks.
 Similar notions could also be phrased in terms of fibered categories.
 In the mathematical literature, various uses of the words "prestacks" and
 "stacks" exists. Our definitions are consistent with Giraud's definition II 1.2.1
-in *Cohomologie non abélienne*: a prestack is defined by the descent of morphisms
+in _Cohomologie non abélienne_: a prestack is defined by the descent of morphisms
 condition with respect to a Grothendieck topology, and a stack by the effectiveness
-of the descent. However, contrary to Laumon and Moret-Bailly in *Champs algébriques* 3.1,
+of the descent. However, contrary to Laumon and Moret-Bailly in _Champs algébriques_ 3.1,
 we do not require that target categories are groupoids.
 
 ## References
-* [Jean Giraud, *Cohomologie non abélienne*][giraud1971]
-* [Gérard Laumon and Laurent Moret-Bailly, *Champs algébriques*][laumon-morel-bailly-2000]
 
+* {cite "giraud1971"}[J. Giraud, _Cohomologie non abélienne_]
+* {cite "laumon-morel-bailly-2000"}[G. Laumon, L. Moret-Bailly, _Champs algébriques_]
 -/
 
 @[expose] public section
@@ -68,8 +67,6 @@ def pullHom ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.o
     (F.map g.op.toLoc).toFunctor.map φ ≫
       (F.mapComp' f₂.op.toLoc g.op.toLoc gf₂.op.toLoc (by aesop)).inv.toNatTrans.app _
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc]
 lemma map_eq_pullHom
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
@@ -82,7 +79,6 @@ lemma map_eq_pullHom
     (F.mapComp' f₂.op.toLoc g.op.toLoc gf₂.op.toLoc (by aesop)).hom.toNatTrans.app _ := by
   simp [Cat.Hom.comp_toFunctor, pullHom, ← reassoc_of% Cat.Hom₂.comp_app, ← Cat.Hom₂.comp_app]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma pullHom_id ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄
@@ -91,8 +87,6 @@ lemma pullHom_id ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ 
   simp [pullHom, mapComp'_comp_id_hom_app, mapComp'_comp_id_inv_app,
     ← reassoc_of% Cat.Hom₂.comp_app, Iso.inv_hom_id]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma pullHom_pullHom
     ⦃X₁ X₂ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄
@@ -120,8 +114,8 @@ variable (F) {S : C} (M N : F.obj (.mk (op S)))
 /-- If `F` is a pseudofunctor from `Cᵒᵖ` to `Cat`, and `M` and `N` are objects in
 `F.obj (.mk (op S))`, this is the presheaf of morphisms from `M` to `N`: it sends
 an object `T : Over S` corresponding to a morphism `p : X ⟶ S` to the type
-of morphisms $p^* M ⟶ p^* N$. -/
-@[simps]
+of morphisms $`p^* M ⟶ p^* N`. -/
+@[simps, implicit_reducible]
 def presheafHom : (Over S)ᵒᵖ ⥤ Type v' where
   obj T := (F.map (.toLoc T.unop.hom.op)).toFunctor.obj M ⟶
     (F.map (.toLoc T.unop.hom.op)).toFunctor.obj N
@@ -152,7 +146,7 @@ def overMapCompPresheafHomIso {S' : C} (q : S' ⟶ S) :
         Functor.map_comp]
       rw [F.mapComp'₀₁₃_inv_comp_mapComp'₀₂₃_hom_app_assoc _ _ _ _ _ _ rfl _ rfl,
         F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app _ _ _ _ _ _ _ _ (by
-          simp only [← Quiver.Hom.comp_toLoc, ← op_comp, Over.w_assoc])])
+          simp [← Quiver.Hom.comp_toLoc, ← op_comp])])
 
 end
 
@@ -169,7 +163,7 @@ class IsPrestack (J : GrothendieckTopology C) : Prop where
 /-- If `F` is a prestack from `Cᵒᵖ` to `Cat` relatively to a Grothendieck topology `J`,
 and `M` and `N` are two objects in `F.obj (.mk (op S))`, this is the sheaf of
 morphisms from `M` to `N`: it sends an object `T : Over S` corresponding to
-a morphism `p : X ⟶ S` to the type of morphisms $p^* M ⟶ p^* N$. -/
+a morphism `p : X ⟶ S` to the type of morphisms $`p^* M ⟶ p^* N`. -/
 @[simps]
 def sheafHom (J : GrothendieckTopology C) [F.IsPrestack J]
     {S : C} (M N : F.obj (.mk (op S))) :

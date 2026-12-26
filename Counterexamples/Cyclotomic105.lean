@@ -3,8 +3,10 @@ Copyright (c) 2021 Riccardo Brasca. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Riccardo Brasca
 -/
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.Tactic.NormNum.Prime
+module
+
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Not all coefficients of cyclotomic polynomials are -1, 0, or 1
@@ -14,9 +16,9 @@ theorem `not_forall_coeff_cyclotomic_neg_one_zero_one`. We prove this with the c
 `coeff_cyclotomic_105 : coeff (cyclotomic 105 ℤ) 7 = -2`.
 -/
 
+@[expose] public section
 
 open Nat (properDivisors)
-
 open Finset
 
 namespace Counterexample
@@ -46,13 +48,13 @@ end Computation
 open Polynomial
 
 theorem cyclotomic_3 : cyclotomic 3 ℤ = 1 + X + X ^ 2 := by
-  simp only [cyclotomic_prime, sum_range_succ, range_one, sum_singleton, pow_zero, pow_one]
+  simp [cyclotomic_prime, sum_range_succ]
 
 theorem cyclotomic_5 : cyclotomic 5 ℤ = 1 + X + X ^ 2 + X ^ 3 + X ^ 4 := by
-  simp only [cyclotomic_prime, sum_range_succ, range_one, sum_singleton, pow_zero, pow_one]
+  simp [cyclotomic_prime, sum_range_succ]
 
 theorem cyclotomic_7 : cyclotomic 7 ℤ = 1 + X + X ^ 2 + X ^ 3 + X ^ 4 + X ^ 5 + X ^ 6 := by
-  simp only [cyclotomic_prime, sum_range_succ, range_one, sum_singleton, pow_zero, pow_one]
+  simp [cyclotomic_prime, sum_range_succ]
 
 theorem cyclotomic_15 : cyclotomic 15 ℤ = 1 - X + X ^ 3 - X ^ 4 + X ^ 5 - X ^ 7 + X ^ 8 := by
   refine ((eq_cyclotomic_iff (by simp) _).2 ?_).symm
@@ -93,11 +95,11 @@ theorem cyclotomic_105 :
     ring
   repeat' norm_num
 
-theorem coeff_cyclotomic_105 : coeff (cyclotomic 105 ℤ) 7 = -2 := by
+theorem coeff_cyclotomic_105 : (cyclotomic 105 ℤ).coeff 7 = -2 := by
   simp [cyclotomic_105, coeff_X_of_ne_one, coeff_one]
 
 theorem not_forall_coeff_cyclotomic_neg_one_zero_one :
-    ¬∀ n i, coeff (cyclotomic n ℤ) i ∈ ({-1, 0, 1} : Set ℤ) := by
+    ¬∀ n i, (cyclotomic n ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by
   intro h
   specialize h 105 7
   rw [coeff_cyclotomic_105] at h

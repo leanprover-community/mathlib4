@@ -3,19 +3,21 @@ Copyright (c) 2024 Joseph Myers. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Myers
 -/
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.List.ChainOfFn
-import Mathlib.Data.List.TakeWhile
-import Mathlib.Data.Nat.Dist
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.List.ChainOfFn
+public import Mathlib.Data.List.TakeWhile
+public import Mathlib.Data.Nat.Dist
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FinCases
 
 /-!
 # IMO 2024 Q5
 
-Turbo the snail plays a game on a board with $2024$ rows and $2023$ columns. There are hidden
-monsters in $2022$ of the cells. Initially, Turbo does not know where any of the monsters are,
+Turbo the snail plays a game on a board with `2024` rows and `2023` columns. There are hidden
+monsters in `2022` of the cells. Initially, Turbo does not know where any of the monsters are,
 but he knows that there is exactly one monster in each row except the first row and the last
 row, and that each column contains at most one monster.
 
@@ -27,24 +29,25 @@ new attempt. The monsters do not move, and Turbo remembers whether or not each c
 visited contains a monster. If he reaches any cell in the last row, his attempt ends and the
 game is over.
 
-Determine the minimum value of $n$ for which Turbo has a strategy that guarantees reaching
-the last row on the $n$th attempt or earlier, regardless of the locations of the monsters.
+Determine the minimum value of `n` for which Turbo has a strategy that guarantees reaching
+the last row on the `n`th attempt or earlier, regardless of the locations of the monsters.
 
 We follow the solution from the
-[official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). To show that $n$
-is at least $3$, it is possible that the first cell Turbo encounters in the second row on his
+[official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). To show that `n`
+is at least `3`, it is possible that the first cell Turbo encounters in the second row on his
 first attempt contains a monster, and also possible that the first cell Turbo encounters in the
-third row on his second attempt contains a monster. To show that $3$ attempts suffice, the first
+third row on his second attempt contains a monster. To show that `3` attempts suffice, the first
 attempt can be used to locate the monster in the second row; if this is not at either side of
 the board, two more attempts suffice to pass behind that monster and from there go along its
 column to the last row, while if it is at one side of the board, the second attempt follows a
 zigzag path such that if it encounters a monster the third attempt can avoid all monsters.
 -/
 
+@[expose] public section
 
 namespace Imo2024Q5
 
-/-! ### Definitions for setting up the problem -/
+/-! ## Definitions for setting up the problem -/
 
 -- There are N monsters, N+1 columns and N+2 rows.
 variable {N : ℕ}
@@ -98,12 +101,12 @@ def Strategy.WinsIn (s : Strategy N) (m : MonsterData N) (k : ℕ) : Prop :=
 def Strategy.ForcesWinIn (s : Strategy N) (k : ℕ) : Prop :=
   ∀ m, s.WinsIn m k
 
-/-! ### API definitions and lemmas about `Cell` -/
+/-! ## API definitions and lemmas about `Cell` -/
 
 /-- Reflecting a cell of the board (swapping left and right sides of the board). -/
 def Cell.reflect (c : Cell N) : Cell N := (c.1, c.2.rev)
 
-/-! ### API definitions and lemmas about `MonsterData` -/
+/-! ## API definitions and lemmas about `MonsterData` -/
 
 /-- The row 1, in the form required for MonsterData. -/
 def row1 (hN : 2 ≤ N) : InteriorRow N :=
@@ -128,6 +131,7 @@ def MonsterData.reflect (m : MonsterData N) : MonsterData N where
   toFun := Fin.rev ∘ m
   inj' := fun i j hij ↦ by simpa using hij
 
+set_option backward.isDefEq.respectTransparency false in
 lemma MonsterData.reflect_reflect (m : MonsterData N) : m.reflect.reflect = m := by
   ext i
   simp [MonsterData.reflect]
@@ -149,7 +153,7 @@ lemma MonsterData.mk_mem_monsterCells_iff_of_le {m : MonsterData N} {r : Fin (N 
   simp only [monsterCells, Set.mem_range, Prod.mk.injEq]
   refine ⟨?_, ?_⟩
   · rintro ⟨r', rfl, rfl⟩
-    simp only [Subtype.coe_eta]
+    simp
   · rintro rfl
     exact ⟨⟨r, hr1, hrN⟩, rfl, rfl⟩
 
@@ -167,14 +171,14 @@ lemma MonsterData.mk_mem_monsterCells_iff {m : MonsterData N} {r : Fin (N + 2)}
   rcases h with ⟨rfl, rfl⟩
   exact ⟨hr1, hrN, rfl⟩
 
-/-! ### API definitions and lemmas about `Adjacent` -/
+/-! ## API definitions and lemmas about `Adjacent` -/
 
 lemma Adjacent.le_of_lt {x y : Cell N} (ha : Adjacent x y) {r : Fin (N + 2)} (hr : r < y.1) :
     r ≤ x.1 := by
   rw [Adjacent, Nat.dist] at ha
   lia
 
-/-! ### API definitions and lemmas about `Path` -/
+/-! ## API definitions and lemmas about `Path` -/
 
 lemma Path.exists_mem_fst_eq (p : Path N) (r : Fin (N + 2)) : ∃ c ∈ p.cells, c.1 = r := by
   let i : ℕ := p.cells.findIdx fun c ↦ r ≤ c.1
@@ -301,14 +305,14 @@ lemma Path.tail_induction {motive : Path N → Prop} (ind : ∀ p, motive p.tail
   case cons head tail hi =>
     by_cases h : (p'.cells[1]'p'.one_lt_length_cells).1 = 0
     · refine ind p' ?_
-      simp_rw [Path.tail, if_pos h, p', List.tail_cons]
+      simp_rw [Path.tail, ite_eq_left h, p', List.tail_cons]
       exact hi _ _ _ _
     · exact base p' h
 
 lemma Path.tail_findFstEq (p : Path N) {r : Fin (N + 2)} (hr : r ≠ 0) :
     p.tail.findFstEq r = p.findFstEq r := by
   by_cases h : (p.cells[1]'p.one_lt_length_cells).1 = 0
-  · simp_rw [Path.tail, if_pos h]
+  · simp_rw [Path.tail, ite_eq_left h]
     nth_rw 2 [Path.findFstEq]
     rcases p with ⟨cells, nonempty, head_first_row, last_last_row, valid_move_seq⟩
     rcases cells with ⟨⟩ | ⟨head, tail⟩
@@ -316,19 +320,19 @@ lemma Path.tail_findFstEq (p : Path N) {r : Fin (N + 2)} (hr : r ≠ 0) :
     · simp only [List.head_cons] at head_first_row
       simp only [List.find?_cons, head_first_row, hr.symm, decide_false]
       rfl
-  · simp_rw [Path.tail, if_neg h]
+  · simp_rw [Path.tail, ite_eq_right h]
 
 lemma Path.tail_firstMonster (p : Path N) (m : MonsterData N) :
     p.tail.firstMonster m = p.firstMonster m := by
   by_cases h : (p.cells[1]'p.one_lt_length_cells).1 = 0
-  · simp_rw [Path.tail, if_pos h]
+  · simp_rw [Path.tail, ite_eq_left h]
     nth_rw 2 [Path.firstMonster]
     rcases p with ⟨cells, nonempty, head_first_row, last_last_row, valid_move_seq⟩
     rcases cells with ⟨⟩ | ⟨head, tail⟩
     · simp at nonempty
     · simp only [List.head_cons] at head_first_row
       simp [m.notMem_monsterCells_of_fst_eq_zero head_first_row, firstMonster]
-  · simp_rw [Path.tail, if_neg h]
+  · simp_rw [Path.tail, ite_eq_right h]
 
 lemma Path.firstMonster_eq_of_findFstEq_mem {p : Path N} {m : MonsterData N}
     (h : p.findFstEq 1 ∈ m.monsterCells) : p.firstMonster m = some (p.findFstEq 1) := by
@@ -360,7 +364,7 @@ lemma Path.firstMonster_eq_of_findFstEq_mem {p : Path N} {m : MonsterData N}
       · simp only [List.getElem_cons_zero] at h1
         have h1' : htail.1 = 1 := by simp [Fin.ext_iff, h1]
         simp only [h1', decide_true, List.find?_cons_of_pos, Option.get_some] at h
-        simp only [h1', h, decide_true, List.find?_cons_of_pos]
+        simp [h1', h]
   case ind p ht =>
     have h1 : (1 : Fin (N + 2)) ≠ 0 := by simp
     rw [p.tail_findFstEq h1, p.tail_firstMonster m] at ht
@@ -449,6 +453,7 @@ def Path.reflect (p : Path N) : Path N where
     simp_rw [Adjacent, Nat.dist, Cell.reflect, Fin.rev] at h ⊢
     lia
 
+set_option backward.isDefEq.respectTransparency false in
 lemma Path.firstMonster_reflect (p : Path N) (m : MonsterData N) :
     p.reflect.firstMonster m.reflect = (p.firstMonster m).map Cell.reflect := by
   simp_rw [firstMonster, reflect, List.find?_map]
@@ -462,7 +467,7 @@ lemma Path.firstMonster_reflect (p : Path N) (m : MonsterData N) :
     refine ⟨i, ?_⟩
     simpa [MonsterData.reflect, Cell.reflect, Prod.ext_iff] using hi
 
-/-! ### API definitions and lemmas about `Strategy` -/
+/-! ## API definitions and lemmas about `Strategy` -/
 
 lemma Strategy.play_comp_castLE (s : Strategy N) (m : MonsterData N) {k₁ k₂ : ℕ} (hk : k₁ ≤ k₂) :
     s.play m k₂ ∘ Fin.castLE hk = s.play m k₁ := by
@@ -522,7 +527,7 @@ lemma Strategy.ForcesWinIn.mono (s : Strategy N) {k₁ k₂ : ℕ} (h : s.Forces
     (hk : k₁ ≤ k₂) : s.ForcesWinIn k₂ :=
   fun _ ↦ ((h _).mono) hk
 
-/-! ### Proof of lower bound with constructions used therein -/
+/-! ## Proof of lower bound with constructions used therein -/
 
 /-- An arbitrary choice of monster positions, which is modified to put selected monsters in
 desired places. -/
@@ -531,7 +536,8 @@ def baseMonsterData (N : ℕ) : MonsterData N where
     rw [Fin.le_def] at hrN
     rw [Nat.lt_add_one_iff]
     exact hrN⟩
-  inj' := fun ⟨⟨x, hx⟩, hx1, hxN⟩ ⟨⟨y, hy⟩, hy1, hyN⟩ h ↦ by
+  inj' := by
+    rintro ⟨⟨x, hx⟩, hx1, hxN⟩ ⟨⟨y, hy⟩, hy1, hyN⟩ h
     simp only [Fin.mk.injEq] at h
     simpa using h
 
@@ -593,7 +599,7 @@ lemma Strategy.ForcesWinIn.three_le {s : Strategy N} {k : ℕ} (hf : s.ForcesWin
   by_contra hk
   exact s.not_forcesWinIn_two hN (Strategy.ForcesWinIn.mono s hf (by lia))
 
-/-! ### Proof of upper bound and constructions used therein -/
+/-! ## Proof of upper bound and constructions used therein -/
 
 /-- The first attempt in a winning strategy, as a function: first pass along the second row to
 locate the monster there. -/
@@ -729,6 +735,7 @@ def winningStrategy (hN : 2 ≤ N) : Strategy N
   | 1 => fun r => path1 hN ((r 0).getD 0).2
   | _ + 2 => fun r => path2 hN ((r 0).getD 0).2 ((r 1).getD 0).1
 
+set_option backward.isDefEq.respectTransparency false in
 lemma path0_firstMonster_eq_apply_row1 (hN : 2 ≤ N) (m : MonsterData N) :
     (path0 hN).firstMonster m = some (1, m (row1 hN)) := by
   simp_rw [path0, Path.firstMonster, Path.ofFn]
@@ -885,7 +892,7 @@ lemma path2OfEdge0_firstMonster_eq_none_of_path1OfEdge0_firstMonster_eq_some (hN
     split_ifs at hix <;> simp [Prod.ext_iff, Fin.ext_iff] at hix <;> lia
   have hi' : (i : ℕ) ≠ 2 * N := by
     intro h
-    rw [← hix, fn1OfEdge0, dif_pos h] at hx
+    rw [← hix, fn1OfEdge0, dite_eq_left h] at hx
     have h' := MonsterData.le_N_of_mem_monsterCells hx
     simp at h'
   intro j
@@ -895,7 +902,7 @@ lemma path2OfEdge0_firstMonster_eq_none_of_path1OfEdge0_firstMonster_eq_some (hN
     refine hnm _ ?_
     simp only
     lia
-  · rw [fn2OfEdge0, dif_neg h]
+  · rw [fn2OfEdge0, dite_eq_right h]
     split_ifs with h'
     · have hx1 : 1 ≤ x.1 := by
         rw [Fin.le_def, Fin.val_one]
@@ -913,7 +920,6 @@ lemma path2OfEdge0_firstMonster_eq_none_of_path1OfEdge0_firstMonster_eq_some (hN
       simp only
       lia
 
-set_option linter.flexible false in
 lemma winningStrategy_play_one_eq_none_or_play_two_eq_none_of_edge_zero (hN : 2 ≤ N)
     {m : MonsterData N} (hc₁0 : m (row1 hN) = 0) :
     (winningStrategy hN).play m 3 ⟨1, by simp⟩ = none ∨
@@ -924,7 +930,7 @@ lemma winningStrategy_play_one_eq_none_or_play_two_eq_none_of_edge_zero (hN : 2 
   rcases h with ⟨x, hx⟩
   rw [winningStrategy_play_one] at hx
   rw [winningStrategy_play_two, ← hx, Option.getD_some]
-  rw [path1, dif_pos hc₁0] at hx
+  rw [path1, dite_eq_left hc₁0] at hx
   have h1 := Path.mem_of_firstMonster_eq_some (hx.symm)
   have hx2N : 2 ≤ (x.1 : ℕ) ∧ (x.1 : ℕ) ≤ N := by
     rw [path1OfEdge0, Path.ofFn_cells, List.mem_ofFn] at h1
@@ -936,7 +942,7 @@ lemma winningStrategy_play_one_eq_none_or_play_two_eq_none_of_edge_zero (hN : 2 
       interval_cases i <;> rw [fn1OfEdge0] at hm <;> split_ifs at hm with h
       · simp at h
         lia
-      · simp at hm
+      · simp_rw [zero_add] at hm
         exact m.notMem_monsterCells_of_fst_eq_zero rfl hm
       · simp [eqComm] at h
       · dsimp only [Nat.reduceAdd, Nat.reduceDiv, Fin.mk_one] at hm
@@ -954,10 +960,11 @@ lemma winningStrategy_play_one_eq_none_or_play_two_eq_none_of_edge_zero (hN : 2 
         simp at hc₁0
     rw [fn1OfEdge0]
     split_ifs <;> simp <;> lia
-  rw [path2, if_pos hc₁0, path2OfEdge0Def, dif_pos hx2N]
+  rw [path2, ite_eq_left hc₁0, path2OfEdge0Def, dite_eq_left hx2N]
   exact path2OfEdge0_firstMonster_eq_none_of_path1OfEdge0_firstMonster_eq_some hN hx2N.1
     hx2N.2 hc₁0 hx.symm
 
+set_option backward.isDefEq.respectTransparency false in
 lemma winningStrategy_play_one_of_edge_N (hN : 2 ≤ N) {m : MonsterData N}
     (hc₁N : (m (row1 hN) : ℕ) = N) : (winningStrategy hN).play m 3 ⟨1, by simp⟩ =
       ((winningStrategy hN).play m.reflect 3 ⟨1, by simp⟩).map Cell.reflect := by
@@ -969,9 +976,10 @@ lemma winningStrategy_play_one_of_edge_N (hN : 2 ≤ N) {m : MonsterData N}
       ← Fin.rev_last, Fin.rev_inj]
     rw [Fin.ext_iff]
     exact hc₁N
-  simp_rw [winningStrategy_play_one hN, path1, path1OfEdgeN, dif_neg hc₁0, if_pos hc₁N,
-    dif_pos hc₁r0, ← Path.firstMonster_reflect, MonsterData.reflect_reflect]
+  simp_rw [winningStrategy_play_one hN, path1, path1OfEdgeN, dite_eq_right hc₁0, ite_eq_left hc₁N,
+    dite_eq_left hc₁r0, ← Path.firstMonster_reflect, MonsterData.reflect_reflect]
 
+set_option backward.isDefEq.respectTransparency false in
 lemma winningStrategy_play_two_of_edge_N (hN : 2 ≤ N) {m : MonsterData N}
     (hc₁N : (m (row1 hN) : ℕ) = N) : (winningStrategy hN).play m 3 ⟨2, by simp⟩ =
       ((winningStrategy hN).play m.reflect 3 ⟨2, by simp⟩).map Cell.reflect := by
@@ -983,9 +991,9 @@ lemma winningStrategy_play_two_of_edge_N (hN : 2 ≤ N) {m : MonsterData N}
       ← Fin.rev_last, Fin.rev_inj]
     rw [Fin.ext_iff]
     exact hc₁N
-  simp_rw [winningStrategy_play_two hN, path1, path1OfEdgeN, path2, path2OfEdgeNDef, if_neg hc₁0,
-    dif_neg hc₁0, if_pos hc₁N, dif_pos hc₁N, if_pos hc₁r0, dif_pos hc₁r0,
-    ← Path.firstMonster_reflect, MonsterData.reflect_reflect]
+  simp_rw [winningStrategy_play_two hN, path1, path1OfEdgeN, path2, path2OfEdgeNDef,
+    ite_eq_right hc₁0, dite_eq_right hc₁0, ite_eq_left hc₁N, dite_eq_left hc₁N, ite_eq_left hc₁r0,
+    dite_eq_left hc₁r0, ← Path.firstMonster_reflect, MonsterData.reflect_reflect]
   convert! rfl using 4
   nth_rw 2 [← m.reflect_reflect]
   rw [Path.firstMonster_reflect]
@@ -994,6 +1002,7 @@ lemma winningStrategy_play_two_of_edge_N (hN : 2 ≤ N) {m : MonsterData N}
   · rcases h with ⟨x, hx⟩
     simp [hx, Cell.reflect]
 
+set_option backward.isDefEq.respectTransparency false in
 lemma winningStrategy_play_one_eq_none_or_play_two_eq_none_of_edge_N (hN : 2 ≤ N)
     {m : MonsterData N} (hc₁N : (m (row1 hN) : ℕ) = N) :
     (winningStrategy hN).play m 3 ⟨1, by simp⟩ = none ∨
@@ -1034,7 +1043,7 @@ def answer : ℕ := 3
 
 /-- The final result, combining upper and lower bounds. -/
 theorem result : IsLeast {k | ∃ s : Strategy 2022, s.ForcesWinIn k} answer := by
-  simp_rw [IsLeast, mem_lowerBounds, Set.mem_setOf, forall_exists_index]
+  simp_rw [IsLeast, mem_lowerBounds, Set.mem_ofPred, forall_exists_index]
   exact ⟨⟨winningStrategy (by simp), winningStrategy_forcesWinIn_three (by simp)⟩,
     fun k s h ↦ h.three_le (by simp)⟩
 

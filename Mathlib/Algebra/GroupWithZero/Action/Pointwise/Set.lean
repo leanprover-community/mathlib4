@@ -7,8 +7,9 @@ module
 
 public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Algebra.GroupWithZero.Action.Basic
-public import Mathlib.Algebra.GroupWithZero.Action.Units
-public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+
+import Mathlib.Algebra.GroupWithZero.Action.Units
+import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
 
 /-!
 # Pointwise operations of sets in a group with zero
@@ -25,7 +26,6 @@ pointwise subtraction
 
 assert_not_exists IsOrderedMonoid Ring
 
-open Function
 open scoped Pointwise
 
 variable {α β : Type*}
@@ -76,7 +76,7 @@ lemma Nonempty.zero_smul (ht : t.Nonempty) : (0 : Set α) • t = 0 :=
 
 /-- A nonempty set is scaled by zero to the singleton set containing 0. -/
 @[simp] lemma zero_smul_set {s : Set β} (h : s.Nonempty) : (0 : α) • s = (0 : Set β) := by
-  simp only [← image_smul, zero_smul, h.image_const, singleton_zero]
+  simp [← image_smul, h.image_const, singleton_zero]
 
 lemma zero_smul_set_subset (s : Set β) : (0 : α) • s ⊆ 0 :=
   image_subset_iff.2 fun x _ ↦ zero_smul α x
@@ -142,13 +142,13 @@ lemma preimage_smul_inv₀ (ha : a ≠ 0) (t : Set β) : (fun x ↦ a⁻¹ • x
 
 @[simp]
 lemma smul_set_subset_smul_set_iff₀ (ha : a ≠ 0) {A B : Set β} : a • A ⊆ a • B ↔ A ⊆ B :=
-  show Units.mk0 a ha • _ ⊆ _ ↔ _ from smul_set_subset_smul_set_iff
+  show Units.mk0 a ha • A ⊆ _ ↔ _ from smul_set_subset_smul_set_iff
 
 lemma smul_set_subset_iff₀ (ha : a ≠ 0) {A B : Set β} : a • A ⊆ B ↔ A ⊆ a⁻¹ • B :=
-  show Units.mk0 a ha • _ ⊆ _ ↔ _ from smul_set_subset_iff_subset_inv_smul_set
+  show Units.mk0 a ha • A ⊆ _ ↔ _ from smul_set_subset_iff_subset_inv_smul_set
 
 lemma subset_smul_set_iff₀ (ha : a ≠ 0) {A B : Set β} : A ⊆ a • B ↔ a⁻¹ • A ⊆ B :=
-  show _ ⊆ Units.mk0 a ha • _ ↔ _ from subset_smul_set_iff
+  show _ ⊆ Units.mk0 a ha • B ↔ _ from subset_smul_set_iff
 
 lemma smul_set_inter₀ (ha : a ≠ 0) : a • (s ∩ t) = a • s ∩ a • t :=
   show Units.mk0 a ha • _ = _ from smul_set_inter

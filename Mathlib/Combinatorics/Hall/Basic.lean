@@ -5,29 +5,29 @@ Authors: Alena Gusakov, Bhavik Mehta, Kyle Miller
 -/
 module
 
-public import Mathlib.Combinatorics.Hall.Finite
 public import Mathlib.CategoryTheory.CofilteredSystem
-public import Mathlib.Data.Rel
+
+import Mathlib.Combinatorics.Hall.Finite
 
 /-!
 # Hall's Marriage Theorem
 
-Given a list of finite subsets $X_1, X_2, \dots, X_n$ of some given set
-$S$, P. Hall in [Hall1935] gave a necessary and sufficient condition for
-there to be a list of distinct elements $x_1, x_2, \dots, x_n$ with
-$x_i\in X_i$ for each $i$: it is when for each $k$, the union of every
-$k$ of these subsets has at least $k$ elements.
+Given a list of finite subsets $`X_1, X_2, \dots, X_n` of some given set
+`S`, P. Hall in {cite "Hall1935"}[Hall 1935] gave a necessary and sufficient
+condition for there to be a list of distinct elements $`x_1, x_2, \dots, x_n` with
+$`x_i\in X_i` for each `i`: it is when for each `k`, the union of every
+`k` of these subsets has at least `k` elements.
 
 Rather than a list of finite subsets, one may consider indexed families
 `t : ι → Finset α` of finite subsets with `ι` a `Fintype`, and then the list
 of distinct representatives is given by an injective function `f : ι → α`
-such that `∀ i, f i ∈ t i`, called a *matching*.
+such that `∀ i, f i ∈ t i`, called a _matching_.
 This version is formalized as `Finset.all_card_le_biUnion_card_iff_exists_injective'`
 in a separate module.
 
 The theorem can be generalized to remove the constraint that `ι` be a `Fintype`.
-As observed in [Halpern1966], one may use the constrained version of the theorem
-in a compactness argument to remove this constraint.
+As observed in {cite "Halpern1966"}[Halpern 1966], one
+may use the constrained version of the theorem in a compactness argument to remove this constraint.
 The formulation of compactness we use is that inverse limits of nonempty finite sets
 are nonempty (`nonempty_sections_of_finite_inverse_system`), which uses the
 Tychonoff theorem.
@@ -42,6 +42,11 @@ The core of this module is constructing the inverse system: for every finite sub
 * `Fintype.all_card_le_filter_rel_iff_exists_injective` is in terms of a relation
   `r : α → β → Prop` on finite types, with the Hall condition given in terms of
   `finset.univ.filter`.
+
+## References
+
+* {cite "Hall1935"}[P. Hall, _On Representatives of Subsets_]
+* {cite "Halpern1966"}[J. D. Halpern, _Bases in vector spaces and the axiom of choice_]
 
 ## Tags
 
@@ -77,8 +82,8 @@ theorem hallMatchingsOn.nonempty {ι : Type u} {α : Type v} [DecidableEq α] (t
     refine ⟨Classical.indefiniteDescription _ ?_⟩
     apply (all_card_le_biUnion_card_iff_existsInjective' fun i : ι' => t i).mp
     intro s'
-    convert! h (s'.image (↑)) using 1
-    · simp only [card_image_of_injective s' Subtype.coe_injective]
+    convert h (s'.image (↑)) using 1
+    · simp [card_image_of_injective s' Subtype.coe_injective]
     · rw [image_biUnion]
 
 /-- This is the `hallMatchingsOn` sets assembled into a directed system.
@@ -103,7 +108,7 @@ instance hallMatchingsOn.finite {ι : Type u} {α : Type v} (t : ι → Finset �
     rw [funext_iff] at h
     simpa [g] using h a
 
-/-- This is the version of **Hall's Marriage Theorem** in terms of indexed
+/-- This is the version of *Hall's Marriage Theorem* in terms of indexed
 families of finite sets `t : ι → Finset α`.  It states that there is a
 set of distinct representatives if and only if every union of `k` of the
 sets has at least `k` elements.
@@ -120,10 +125,10 @@ theorem Finset.all_card_le_biUnion_card_iff_exists_injective {ι : Type u} {α :
   constructor
   · intro h
     -- Set up the functor
-    haveI : ∀ ι' : (Finset ι)ᵒᵖ, Nonempty ((hallMatchingsFunctor t).obj ι') := fun ι' =>
+    have : ∀ ι' : (Finset ι)ᵒᵖ, Nonempty ((hallMatchingsFunctor t).obj ι') := fun ι' =>
       hallMatchingsOn.nonempty t h ι'.unop
     classical
-      haveI : ∀ ι' : (Finset ι)ᵒᵖ, Finite ((hallMatchingsFunctor t).obj ι') := by
+      have : ∀ ι' : (Finset ι)ᵒᵖ, Finite ((hallMatchingsFunctor t).obj ι') := by
         intro ι'
         rw [hallMatchingsFunctor]
         infer_instance
@@ -133,12 +138,11 @@ theorem Finset.all_card_le_biUnion_card_iff_exists_injective {ι : Type u} {α :
       refine ⟨?_, ?_, ?_⟩
       · -- Build the matching function from the section
         exact fun i =>
-          (u (Opposite.op ({i} : Finset ι))).val ⟨i, by simp only [mem_singleton]⟩
+          (u (Opposite.op ({i} : Finset ι))).val ⟨i, by simp⟩
       · -- Show that it is injective
         intro i i'
         have subi : ({i} : Finset ι) ⊆ {i, i'} := by simp
         have subi' : ({i'} : Finset ι) ⊆ {i, i'} := by simp
-        rw [← Finset.le_iff_subset] at subi subi'
         simp only
         rw [← hu (CategoryTheory.homOfLE subi).op, ← hu (CategoryTheory.homOfLE subi').op]
         let uii' := u (Opposite.op ({i, i'} : Finset ι))
@@ -152,6 +156,7 @@ theorem Finset.all_card_le_biUnion_card_iff_exists_injective {ι : Type u} {α :
     apply Finset.card_le_card
     grind
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Given a relation such that the image of every singleton set is finite, then the image of every
 finite set is finite. -/
 instance {α : Type u} {β : Type v} [DecidableEq β] (R : SetRel α β)
@@ -162,7 +167,8 @@ instance {α : Type u} {β : Type v} [DecidableEq β] (R : SetRel α β)
   rw [h]
   apply FinsetCoe.fintype
 
-/-- This is a version of **Hall's Marriage Theorem** in terms of a relation
+set_option backward.isDefEq.respectTransparency.types false in
+/-- This is a version of *Hall's Marriage Theorem* in terms of a relation
 between types `α` and `β` such that `α` is finite and the image of
 each `x : α` is finite (it suffices for `β` to be finite; see
 `Fintype.all_card_le_filter_rel_iff_exists_injective`).  There is
@@ -187,7 +193,7 @@ theorem Fintype.all_card_le_rel_image_card_iff_exists_injective {α : Type u} {�
   simp only [h, h']
   apply Finset.all_card_le_biUnion_card_iff_exists_injective
 
-/-- This is a version of **Hall's Marriage Theorem** in terms of a relation to a finite type.
+/-- This is a version of *Hall's Marriage Theorem* in terms of a relation to a finite type.
 There is a transversal of the relation (an injective function `α → β` whose graph is a subrelation
 of the relation) iff every subset of `k` terms of `α` is related to at least `k` terms of `β`.
 
@@ -197,7 +203,7 @@ rather than `Rel.image`.
 theorem Fintype.all_card_le_filter_rel_iff_exists_injective {α : Type u} {β : Type v} [Fintype β]
     (r : α → β → Prop) [DecidableRel r] :
     (∀ A : Finset α, #A ≤ #{b | ∃ a ∈ A, r a b}) ↔ ∃ f : α → β, Injective f ∧ ∀ x, r x (f x) := by
-  haveI := Classical.decEq β
+  have := Classical.decEq β
   let r' a : Finset β := {b | r a b}
   have h : ∀ A : Finset α, ({b | ∃ a ∈ A, r a b} : Finset _) = A.biUnion r' := by
     intro A

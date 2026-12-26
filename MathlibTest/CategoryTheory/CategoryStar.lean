@@ -4,8 +4,6 @@ import Mathlib.CategoryTheory.Functor.Category
 
 open CategoryTheory
 
-set_option pp.mvars.anonymous false
-
 section
 
 variable (C : Type*) [Category* C]
@@ -59,14 +57,14 @@ info: foo.{v_1, u_1, u_2} (C : Type u_1) (D : Type u_2) [Category.{v_1, max u_2 
 #guard_msgs (info) in
 #check foo
 
-
-
 universe u₁ u₂
 
 variable (E : Sort (imax (u₁ + 1) (u₂ + 1))) [Category* E]
 variable (F : Sort (max (u₁ + 1) (u₂ + 1))) [Category* F]
 
+set_option linter.checkUnivs false in
 def barE := E ⥤ E
+set_option linter.checkUnivs false in
 def barF := F ⥤ F
 
 /--

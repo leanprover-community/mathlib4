@@ -5,10 +5,11 @@ Authors: Patrick Massot, Michael Rothgang, Heather Macbeth
 -/
 module
 
-public import Mathlib.Geometry.Manifold.VectorBundle.Hom
-public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import Mathlib.Topology.VectorBundle.Hom
+
+import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
 /-!
 # Covariant derivatives
@@ -25,9 +26,9 @@ a vector bundle over `M` with model fiber `F`.
 ## Main definitions and constructions
 
 * `IsCovariantDerivativeOn`: A function from sections of a vector bundle `V` over a manifold `M` to
-  sections of $Hom(TM, V)$ is a *covariant derivative* on a set `s` in `M` if it is additive and
+  sections of `Hom(TM, V)` is a _covariant derivative_ on a set `s` in `M` if it is additive and
   satisfies the Leibniz rule when applied to sections that are differentiable at a point of `s`.
-* `ContMDiffCovariantDerivativeOn`: A covariant derivative ∇ on some set is called *of class* `C^k`
+* `ContMDiffCovariantDerivativeOn`: A covariant derivative ∇ on some set is called _of class_ `C^k`
   iff, whenever `X` is a `C^k` section and `σ` a `C^{k+1}` section, the result `∇_X σ` is a `C^k`
   section. This is a class so typeclass inference can deduce this automatically.
 * `IsCovariantDerivativeOn.add_one_form`: Adding a one-form taking values in the endomorphisms of
@@ -36,7 +37,7 @@ a vector bundle over `M` with model fiber `F`.
   as a one-form taking values in the endomorphism bundle.
 * `CovariantDerivative`: a globally defined covariant derivative on a vector bundle, as a bundled
   object.
-* `ContMDiffCovariantDerivative`: A covariant derivative ∇ is called *of class* `C^k`
+* `ContMDiffCovariantDerivative`: A covariant derivative ∇ is called _of class_ `C^k`
   iff, whenever `X` is a `C^k` section and `σ` a `C^{k+1}` section, the result `∇_X σ` is a `C^k`
   section. This is a class so typeclass inference can deduce this automatically.
 * `CovariantDerivative.addOneForm`: Adding a one-form taking values in the endomorphisms of the
@@ -55,7 +56,7 @@ that point and the 1-jet of the section at that point.
 Here we ask for a map sending a global section `σ` of `V` to a global section `∇ σ` of `Hom(TM, V)`.
 So the fact that `(∇_X σ) x` depends only on `X x` is baked into the definition.
 Note also that we don’t put any differentiability restriction on `σ` and `X`, the type of
-the covariant derivative map is simply `(Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x))`.
+the covariant derivative map is simply `(Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)`.
 But the conditions on this map involve differentiability, see the definition of
 `IsCovariantDerivativeOn`.
 
@@ -82,8 +83,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
   [FiberBundle F V]
 
-/-- A function from sections of a vector bundle `V` on a manifold `M` to sections of $Hom(TM, E)$
-is a *covariant derivative* over a set `s` in `M` if it is additive and satisfies the Leibniz rule
+/-- A function from sections of a vector bundle `V` on a manifold `M` to sections of `Hom(TM, E)`
+is a _covariant derivative_ over a set `s` in `M` if it is additive and satisfies the Leibniz rule
 when applied to sections that are differentiable at a point of `s`.
 
 Caution, the argument order is nonstandard: `cov σ x (X x)` corresponds to `∇_X σ x` on paper.
@@ -172,7 +173,6 @@ lemma congr_of_eqOn
     apply Filter.eventuallyEq_of_mem hxs
     intro t ht
     simp [ψ, ht]
-  have := hcov.leibniz hσ hψ'.mdifferentiableAt
   -- Then, it's a chain of (dependent) equalities.
   calc cov σ x
     _ = cov ((ψ : M → 𝕜) • σ) x := by
@@ -387,17 +387,20 @@ lemma zero [VectorBundle 𝕜 F V] (cov : CovariantDerivative I F V) : cov 0 = 0
 
 /-- If `cov` is a covariant derivative on each set in an open cover, it is a covariant derivative.
 -/
-def of_isCovariantDerivativeOn_of_open_cover {ι : Type*} {s : ι → Set M}
+def ofIsCovariantDerivativeOnOfOpenCover {ι : Type*} {s : ι → Set M}
     {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
     (hcov : ∀ i, IsCovariantDerivativeOn F cov (s i)) (hs : ⋃ i, s i = Set.univ) :
     CovariantDerivative I F V :=
   ⟨cov, hs ▸ IsCovariantDerivativeOn.iUnion hcov⟩
 
+@[deprecated (since := "2026-07-26")]
+alias of_isCovariantDerivativeOn_of_open_cover := ofIsCovariantDerivativeOnOfOpenCover
+
 @[simp]
 lemma of_isCovariantDerivativeOn_of_open_cover_coe {ι : Type*} {s : ι → Set M}
     {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
     (hcov : ∀ i, IsCovariantDerivativeOn F cov (s i)) (hs : ⋃ i, s i = Set.univ) :
-    of_isCovariantDerivativeOn_of_open_cover hcov hs = cov := rfl
+    ofIsCovariantDerivativeOnOfOpenCover hcov hs = cov := rfl
 
 /--
 A covariant derivative ∇ is called of class `C^k` iff, whenever `X` is a `C^k` section and `σ` a
@@ -433,38 +436,50 @@ one-forms taking values in the endomorphisms of the bundle, but we don’t packa
 
 /-- An affine combination of covariant derivatives as a covariant derivative. -/
 @[simps]
-def affine_combination (cov cov' : CovariantDerivative I F V) (g : M → 𝕜) :
+def affineCombination (cov cov' : CovariantDerivative I F V) (g : M → 𝕜) :
     CovariantDerivative I F V where
   toFun := fun σ ↦ (g • (cov σ)) + (1 - g) • (cov' σ)
   isCovariantDerivativeOnUniv :=
     cov.isCovariantDerivativeOn.affine_combination cov'.isCovariantDerivativeOn _
 
+@[deprecated (since := "2026-07-26")] alias affine_combination := affineCombination
+
 /-- A finite affine combination of covariant derivatives as a covariant derivative. -/
-def finite_affine_combination {ι : Type*} {s : Finset ι}
+def finiteAffineCombination {ι : Type*} {s : Finset ι}
     (cov : ι → CovariantDerivative I F V) {f : ι → M → 𝕜} (hf : ∑ i ∈ s, f i = 1) :
     CovariantDerivative I F V where
   toFun t x := ∑ i ∈ s, (f i x) • (cov i) t x
   isCovariantDerivativeOnUniv := IsCovariantDerivativeOn.finite_affine_combination
     (fun i ↦ (cov i).isCovariantDerivativeOn) hf
 
+@[deprecated (since := "2026-07-26")] alias finite_affine_combination := finiteAffineCombination
+
 /-- An affine combination of two `C^k` connections is a `C^k` connection. -/
-lemma ContMDiffCovariantDerivative.affine_combination [IsManifold I 1 M] [VectorBundle 𝕜 F V]
+lemma ContMDiffCovariantDerivative.affineCombination [IsManifold I 1 M] [VectorBundle 𝕜 F V]
   (cov cov' : CovariantDerivative I F V)
     {f : M → 𝕜} {n : ℕ∞ω} (hf : CMDiff n f)
     (hcov : ContMDiffCovariantDerivative cov n) (hcov' : ContMDiffCovariantDerivative cov' n) :
-    ContMDiffCovariantDerivative (affine_combination cov cov' f) n where
+    ContMDiffCovariantDerivative (affineCombination cov cov' f) n where
   contMDiff :=
     ContMDiffCovariantDerivativeOn.affine_combination hf.contMDiffOn hcov.contMDiff hcov'.contMDiff
 
+@[deprecated (since := "2026-07-26")]
+alias ContMDiffCovariantDerivative.affine_combination :=
+  ContMDiffCovariantDerivative.affineCombination
+
 /-- An affine combination of finitely many `C^k` connections is a `C^k` connection. -/
-lemma ContMDiffCovariantDerivative.finite_affine_combination [IsManifold I 1 M] [VectorBundle 𝕜 F V]
+lemma ContMDiffCovariantDerivative.finiteAffineCombination [IsManifold I 1 M] [VectorBundle 𝕜 F V]
     {ι : Type*} {s : Finset ι} (cov : ι → CovariantDerivative I F V) {f : ι → M → 𝕜}
     (hf : ∑ i ∈ s, f i = 1) {n : ℕ∞ω} (hf' : ∀ i ∈ s, CMDiff n (f i))
     (hcov : ∀ i ∈ s, ContMDiffCovariantDerivative (cov i) n) :
-    ContMDiffCovariantDerivative (finite_affine_combination cov hf) n where
+    ContMDiffCovariantDerivative (finiteAffineCombination cov hf) n where
   contMDiff :=
     ContMDiffCovariantDerivativeOn.finite_affine_combination
       (fun i hi ↦ (hcov i hi).contMDiff) (fun i hi ↦ (hf' i hi).contMDiffOn)
+
+@[deprecated (since := "2026-07-26")]
+alias ContMDiffCovariantDerivative.finite_affine_combination :=
+  ContMDiffCovariantDerivative.finiteAffineCombination
 
 -- TODO: prove a version with a locally finite sum, and deduce that C^k connections always
 -- exist (using a partition of unity argument)

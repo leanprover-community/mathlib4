@@ -5,14 +5,8 @@ Authors: Simon Hudon, Patrick Massot
 -/
 module
 
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Hom.Instances
-public import Mathlib.Algebra.Group.Pi.Basic
-public import Mathlib.Algebra.Group.Torsion
 public import Mathlib.Data.Set.Piecewise
-public import Mathlib.Logic.Pairwise
-
-import Mathlib.Util.Delaborators
 
 /-!
 # Extra lemmas about products of monoids and groups
@@ -44,17 +38,16 @@ theorem Set.preimage_one {α β : Type*} [One β] (s : Set β) [Decidable ((1 : 
 
 namespace Pi
 
-@[to_additive]
-instance instIsMulTorsionFree [∀ i, Monoid (M i)] [∀ i, IsMulTorsionFree (M i)] :
-    IsMulTorsionFree (∀ i, M i) where
-  pow_left_injective n hn a b hab := by ext i; exact pow_left_injective hn <| congr_fun hab i
-
 variable {α β : Type*} [Preorder α] [Preorder β]
 
 @[to_additive] lemma one_mono [One β] : Monotone (1 : α → β) := monotone_const
 @[to_additive] lemma one_anti [One β] : Antitone (1 : α → β) := antitone_const
 
 end Pi
+
+@[to_additive]
+protected theorem Pi.isSelfInv_iff {ι : Type*} {G : ι → Type*} [∀ i, Inv (G i)] {x : ∀ i, G i} :
+    IsSelfInv x ↔ ∀ i, IsSelfInv (x i) := funext_iff
 
 namespace MulHom
 
@@ -65,69 +58,6 @@ theorem coe_mul {M N} {_ : Mul M} {_ : CommSemigroup N} (f g : M →ₙ* N) : (f
 end MulHom
 
 section MulHom
-
-variable [(i : I) → Mul (f i)]
-
-/-- A family of MulHom's `f a : γ →ₙ* β a` defines a MulHom `MulHom.pi f : γ →ₙ* Π a, β a`
-given by `MulHom.pi f x b = f b x`. -/
-@[to_additive (attr := simps)
-  /-- A family of AddHom's `f a : γ → β a` defines an AddHom `AddHom.pi f : γ → Π a, β a` given by
-  `AddHom.pi f x b = f b x`. -/]
-def MulHom.pi {γ : Type w} [Mul γ] (g : ∀ i, γ →ₙ* f i) : γ →ₙ* ∀ i, f i where
-  toFun x i := g i x
-  map_mul' x y := funext fun i => (g i).map_mul x y
-
-@[deprecated (since := "2026-05-29")] alias Pi.addHom := AddHom.pi
-@[to_additive existing (attr := deprecated MulHom.pi (since := "2026-05-29"))] alias
-  Pi.mulHom := MulHom.pi
-
-@[deprecated (since := "2026-05-29")] alias Pi.addHom_apply := AddHom.pi_apply
-@[to_additive existing (attr := deprecated MulHom.pi_apply (since := "2026-05-29"))] alias
-  Pi.mulHom_apply := MulHom.pi_apply
-
-@[to_additive]
-theorem MulHom.pi_injective {γ : Type w} [Nonempty I] [Mul γ] (g : ∀ i, γ →ₙ* f i)
-    (hg : ∀ i, Function.Injective (g i)) : Function.Injective (MulHom.pi g) := fun _ _ h =>
-  let ⟨i⟩ := ‹Nonempty I›
-  hg i ((funext_iff.mp h :) i)
-
-@[deprecated (since := "2026-05-29")] alias AddHom.injective_pi := AddHom.pi_injective
-@[to_additive existing (attr := deprecated MulHom.pi_injective (since := "2026-05-29"))] alias
-  MulHom.injective_pi := MulHom.pi_injective
-
-@[deprecated (since := "2026-05-29")] alias Pi.addHom_injective := AddHom.injective_pi
-@[to_additive existing (attr := deprecated MulHom.pi_injective (since := "2026-05-29"))] alias
-  Pi.mulHom_injective := MulHom.pi_injective
-
-variable (f)
-
-/-- Evaluation of functions into an indexed collection of semigroups at a point is a semigroup
-homomorphism.
-This is `Function.eval i` as a `MulHom`. -/
-@[to_additive (attr := simps)
-  /-- Evaluation of functions into an indexed collection of additive semigroups at a point is an
-  additive semigroup homomorphism. This is `Function.eval i` as an `AddHom`. -/]
-def Pi.evalMulHom (i : I) : (∀ i, f i) →ₙ* f i where
-  toFun g := g i
-  map_mul' _ _ := Pi.mul_apply _ _ i
-
-/-- A family of MulHom's `f i : M i →ₙ* N i` defines a MulHom
-`MulHom.piMap f : (Π i, M i) →ₙ* (Π i, N i)`
-given by `MulHom.piMap f x i = f i x`. This is `Pi.map` for `MulHom`s. -/
-@[to_additive (attr := simps!)
-  /-- A family of AddHom's `f i : M i →ₙ+ N i` defines an AddHom
-  `AddHom.piMap f : (Π i, M i) →ₙ+ (Π i, N i)`
-  given by `AddHom.piMap f x i = f i x`. This is `Pi.map` for `AddHom`s. -/]
-def MulHom.piMap [Π i, Mul (M i)] [Π i, Mul (N i)] (g : Π i, M i →ₙ* N i) :
-    (Π i, M i) →ₙ* (Π i, N i) :=
-  .pi fun i ↦ (g i).comp (Pi.evalMulHom M i)
-
-/-- `Function.const` as a `MulHom`. -/
-@[to_additive (attr := simps) /-- `Function.const` as an `AddHom`. -/]
-def Pi.constMulHom (α β : Type*) [Mul β] :
-    β →ₙ* α → β where
-  toFun := Function.const α
-  map_mul' _ _ := rfl
 
 /-- Coercion of a `MulHom` into a function is itself a `MulHom`.
 
@@ -140,93 +70,15 @@ def MulHom.coeFn (α β : Type*) [Mul α] [CommSemigroup β] :
   toFun g := g
   map_mul' _ _ := rfl
 
-/-- Semigroup homomorphism between the function spaces `I → α` and `I → β`, induced by a semigroup
-homomorphism `f` between `α` and `β`. -/
-@[to_additive (attr := simps) /-- Additive semigroup homomorphism between the function spaces
-  `I → α` and `I → β`, induced by an additive semigroup homomorphism `f` between `α` and `β` -/]
-protected def MulHom.compLeft {α β : Type*} [Mul α] [Mul β] (f : α →ₙ* β) (I : Type*) :
-    (I → α) →ₙ* I → β where
-  toFun h := f ∘ h
-  map_mul' _ _ := by ext; simp
-
 end MulHom
 
 section MonoidHom
 
-variable [(i : I) → MulOneClass (f i)]
-
-/-- A family of monoid homomorphisms `f a : γ →* β a` defines a monoid homomorphism
-`Pi.monoidHom f : γ →* Π a, β a` given by `Pi.monoidHom f x b = f b x`. -/
-@[to_additive (attr := simps)
-  /-- A family of additive monoid homomorphisms `f a : γ →+ β a` defines a monoid homomorphism
-  `Pi.addMonoidHom f : γ →+ Π a, β a` given by `Pi.addMonoidHom f x b = f b x`. -/]
-def MonoidHom.pi {γ : Type w} [MulOneClass γ] (g : ∀ i, γ →* f i) :
-    γ →* ∀ i, f i :=
-  { MulHom.pi fun i => (g i).toMulHom with
-    toFun := fun x i => g i x
-    map_one' := funext fun i => (g i).map_one }
-
-@[deprecated (since := "2026-05-29")] alias Pi.addMonoidHom := AddMonoidHom.pi
-@[to_additive existing (attr := deprecated MonoidHom.pi (since := "2026-05-29"))] alias
-  Pi.monoidHom := MonoidHom.pi
-
-@[deprecated (since := "2026-05-29")] alias Pi.addMonoidHom_apply := AddMonoidHom.pi_apply
-@[to_additive existing (attr := deprecated MonoidHom.pi_apply (since := "2026-05-29"))] alias
-  Pi.monoidHom_apply := MonoidHom.pi_apply
-
-@[to_additive]
-theorem MonoidHom.pi_injective {γ : Type w} [Nonempty I] [MulOneClass γ]
-    (g : ∀ i, γ →* f i) (hg : ∀ i, Function.Injective (g i)) :
-    Function.Injective (MonoidHom.pi g) :=
-  MulHom.pi_injective (fun i => (g i).toMulHom) hg
-
-@[deprecated (since := "2026-05-29")] alias AddMonoidHom.injective_pi := AddMonoidHom.pi_injective
-@[to_additive existing (attr := deprecated MonoidHom.pi_injective (since := "2026-05-29"))] alias
-  MonoidHom.injective_pi := MonoidHom.pi_injective
-
-@[deprecated (since := "2026-05-29")] alias Pi.addMonoidHom_injective := AddMonoidHom.pi_injective
-@[to_additive existing (attr := deprecated MonoidHom.pi_injective (since := "2026-05-29"))] alias
-  Pi.monoidHom_injective := MonoidHom.pi_injective
-
-variable (f)
-
-/-- Evaluation of functions into an indexed collection of monoids at a point is a monoid
-homomorphism.
-This is `Function.eval i` as a `MonoidHom`. -/
-@[to_additive (attr := simps) /-- Evaluation of functions into an indexed collection of additive
-monoids at a point is an additive monoid homomorphism. This is `Function.eval i` as an
-`AddMonoidHom`. -/]
-def Pi.evalMonoidHom (i : I) : (∀ i, f i) →* f i where
-  toFun g := g i
-  map_one' := Pi.one_apply i
-  map_mul' _ _ := Pi.mul_apply _ _ i
-
-@[simp, norm_cast]
-lemma Pi.coe_evalMonoidHom (i : I) : ⇑(evalMonoidHom f i) = Function.eval i := rfl
-
-/-- A family of monoid homomorphisms `f i : M i →* N i` defines a monoid homomorphism
-`MonoidHom.piMap f : (Π i, M i) →* (Π i, N i)`
-given by `MonoidHom.piMap f x i = f i x`. This is `Pi.map` for `MonoidHom`s. -/
-@[to_additive (attr := simps!)
-  /-- A family of additive monoid homomorphisms `f i : M i →+ N i` defines an additive monoid
-  homomorphism  `AddMonoidHom.piMap f : (Π i, M i) →+ (Π i, N i)`
-  given by `AddMonoidHom.piMap f x i = f i x`. This is `Pi.map` for `AddMonoidHom`s. -/]
-def MonoidHom.piMap [Π i, MulOneClass (M i)] [Π i, MulOneClass (N i)] (g : Π i, M i →* N i) :
-    (Π i, M i) →* (Π i, N i) :=
-  .pi fun i ↦ (g i).comp (Pi.evalMonoidHom M i)
-
-/-- `Function.const` as a `MonoidHom`. -/
-@[to_additive (attr := simps) /-- `Function.const` as an `AddMonoidHom`. -/]
-def Pi.constMonoidHom (α β : Type*) [MulOneClass β] : β →* α → β where
-  toFun := Function.const α
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
 /-- Coercion of a `MonoidHom` into a function is itself a `MonoidHom`.
 
 See also `MonoidHom.eval`. -/
-@[to_additive (attr := simps) /-- Coercion of an `AddMonoidHom` into a function is itself
-an `AddMonoidHom`.
+@[to_additive (attr := deprecated FunLike.coeMonoidHom +typeChanged (since := "2026-12-02"))
+/-- Coercion of an `AddMonoidHom` into a function is itself an `AddMonoidHom`.
 
 See also `AddMonoidHom.eval`. -/]
 def MonoidHom.coeFn (α β : Type*) [MulOneClass α] [CommMonoid β] : (α →* β) →* α → β where
@@ -234,16 +86,13 @@ def MonoidHom.coeFn (α β : Type*) [MulOneClass α] [CommMonoid β] : (α →* 
   map_one' := rfl
   map_mul' _ _ := rfl
 
-/-- Monoid homomorphism between the function spaces `I → α` and `I → β`, induced by a monoid
-homomorphism `f` between `α` and `β`. -/
-@[to_additive (attr := simps)
-  /-- Additive monoid homomorphism between the function spaces `I → α` and `I → β`, induced by an
-  additive monoid homomorphism `f` between `α` and `β` -/]
-protected def MonoidHom.compLeft {α β : Type*} [MulOneClass α] [MulOneClass β] (f : α →* β)
-    (I : Type*) : (I → α) →* I → β where
-  toFun h := f ∘ h
-  map_one' := by ext; simp
-  map_mul' _ _ := by ext; simp
+@[deprecated FunLike.coeAddMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma AddMonoidHom.coeFn_apply (α β : Type*) [AddZeroClass α] [AddCommMonoid β] (g : α →+ β)
+    (a : α) : coeFn α β g a = g a := rfl
+
+@[to_additive existing, deprecated FunLike.coeMonoidHom_apply +typeChanged (since := "2026-12-02")]
+lemma MonoidHom.coeFn_apply (α β : Type*) [MulOneClass α] [CommMonoid β] (g : α →* β) (a : α) :
+    coeFn α β g a = g a := rfl
 
 end MonoidHom
 
@@ -370,7 +219,7 @@ theorem Pi.mulSingle_mul_mulSingle_eq_mulSingle_mul_mulSingle {M : Type*} [CommM
     have hl := congr_fun h l
     have hm := congr_fun h m
     have hn := congr_fun h n
-    grind [mul_one, one_mul, mul_apply]
+    grind [mul_one, one_mul, Pi.mul_apply]
   · aesop (add simp [mulSingle_apply])
 
 end Single
@@ -520,7 +369,7 @@ theorem uncurry_inv [∀ a b, Inv (γ a b)] (x : ∀ a b, γ a b) :
 theorem curry_mulSingle [DecidableEq α] [∀ a, DecidableEq (β a)] [∀ a b, One (γ a b)]
     (i : Σ a, β a) (x : γ i.1 i.2) :
     Sigma.curry (Pi.mulSingle i x) = Pi.mulSingle i.1 (Pi.mulSingle i.2 x) := by
-  simp only [Pi.mulSingle, Sigma.curry_update, Sigma.curry_one, Pi.one_apply]
+  simp [Pi.mulSingle, Sigma.curry_update]
 
 @[to_additive (attr := simp)]
 theorem uncurry_mulSingle_mulSingle [DecidableEq α] [∀ a, DecidableEq (β a)] [∀ a b, One (γ a b)]

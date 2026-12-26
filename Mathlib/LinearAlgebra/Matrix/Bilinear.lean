@@ -5,10 +5,8 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Module.LinearMap.End
-public import Mathlib.Data.Matrix.Mul
-public import Mathlib.Data.Matrix.Basis
 public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.Data.Matrix.Basis
 
 /-!
 # Bundled versions of multiplication for matrices
@@ -99,14 +97,14 @@ variable [Fintype m] [Fintype n] [Semiring R] [NonUnitalSemiring A] [Module R A]
 theorem mulLeftLinearMap_mul [SMulCommClass R A A] (a : Matrix l m A) (b : Matrix m n A) :
     mulLeftLinearMap o R (a * b) = (mulLeftLinearMap o R a).comp (mulLeftLinearMap o R b) := by
   ext
-  simp only [mulLeftLinearMap_apply, LinearMap.comp_apply, Matrix.mul_assoc]
+  simp [LinearMap.comp_apply, Matrix.mul_assoc]
 
 /-- A version of `LinearMap.mulRight_mul` for matrix multiplication. -/
 @[simp]
 theorem mulRightLinearMap_mul [IsScalarTower R A A] (a : Matrix m n A) (b : Matrix n o A) :
     mulRightLinearMap l R (a * b) = (mulRightLinearMap l R b).comp (mulRightLinearMap l R a) := by
   ext
-  simp only [mulRightLinearMap_apply, LinearMap.comp_apply, Matrix.mul_assoc]
+  simp [LinearMap.comp_apply, Matrix.mul_assoc]
 
 end one_side
 
@@ -144,7 +142,7 @@ theorem mulLeftLinearMap_eq_zero_iff [Nonempty n] (a : Matrix l m A) :
   · inhabit n
     ext i j
     classical
-    replace h := DFunLike.congr_fun h (Matrix.single j (default : n) 1)
+    replace h := congr($h (Matrix.single j (default : n) 1))
     simpa using Matrix.ext_iff.2 h i default
   · rw [h]
     exact mulLeftLinearMap_zero_eq_zero _ _
@@ -177,7 +175,7 @@ theorem mulRightLinearMap_eq_zero_iff (a : Matrix m n A) [Nonempty l] :
   · inhabit l
     ext i j
     classical
-    replace h := DFunLike.congr_fun h (Matrix.single (default : l) i 1)
+    replace h := congr($h (Matrix.single (default : l) i 1))
     simpa using Matrix.ext_iff.2 h default j
   · rw [h]
     exact mulRightLinearMap_zero_eq_zero _ _

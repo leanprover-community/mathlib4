@@ -15,6 +15,7 @@ Provides a recursor for FinEnum types like `Fintype.truncRecEmptyOption`, but ca
 non-truncated data.
 
 ## TODO
+
 * recreate rest of `Mathlib/Data/Fintype/Option.lean`
 -/
 
@@ -24,7 +25,7 @@ namespace FinEnum
 universe u v
 
 /-- Inserting an `Option.none` anywhere in an enumeration yields another enumeration. -/
-@[implicit_reducible]
+@[instance_reducible]
 def insertNone (α : Type u) [FinEnum α] (i : Fin (card α + 1)) : FinEnum (Option α) where
   card := card α + 1
   equiv := equiv.optionCongr.trans <| finSuccEquiv' i |>.symm
@@ -35,7 +36,8 @@ instance instFinEnumOptionLast (α : Type u) [FinEnum α] : FinEnum (Option α) 
   insertNone α (Fin.last _)
 
 open Fin.NatCast in -- TODO: refactor the proof to avoid needing this.
-/-- A recursor principle for finite-and-enumerable types, analogous to `Nat.rec`.
+/--
+A recursor principle for finite-and-enumerable types, analogous to `Nat.rec`.
 It effectively says that every `FinEnum` is either `Empty` or `Option α`, up to an `Equiv` mediated
 by `Fin`s of equal cardinality.
 In contrast to the `Fintype` case, data can be transported along such an `Equiv`.

@@ -64,10 +64,10 @@ with morphisms `A ⟶ X` in `C` which we may consider as being
 these morphisms and sometimes introducing an auxiliary epimorphism `A' ⟶ A`.
 
 ## References
+
 * George Bergman, A note on abelian categories – translating element-chasing proofs,
   and exact embedding in abelian groups (1974)
   http://math.berkeley.edu/~gbergman/papers/unpub/elem-chase.pdf
-
 -/
 
 public section
@@ -104,7 +104,7 @@ lemma ShortComplex.exact_iff_exact_up_to_refinements :
     exact ⟨A', π, hπ, x₁, by simpa only [assoc, liftCycles_i, toCycles_i] using fac =≫ S.iCycles⟩
   · intro hS A a
     obtain ⟨A', π, hπ, x₁, fac⟩ := hS (a ≫ S.iCycles) (by simp)
-    exact ⟨A', π, hπ, x₁, by simp only [← cancel_mono S.iCycles, assoc, toCycles_i, fac]⟩
+    exact ⟨A', π, hπ, x₁, by simp [← cancel_mono S.iCycles, fac]⟩
 
 variable {S}
 
@@ -123,7 +123,6 @@ lemma ShortComplex.eq_liftCycles_homologyπ_up_to_refinements {A : C} (γ : A �
   congr 1
   rw [← cancel_mono S.iCycles, liftCycles_i]
 
-set_option backward.defeqAttrib.useBackward true in
 lemma Limits.CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements {f : X ⟶ Y}
     {c : CokernelCofork f} (hc : IsColimit c) {A : C} (y : A ⟶ Y) :
     y ≫ c.π = 0 ↔ ∃ (A' : C) (π : A' ⟶ A) (_ : Epi π) (x : A' ⟶ X), π ≫ y = x ≫ f := by
@@ -136,7 +135,6 @@ lemma Limits.CokernelCofork.IsColimit.comp_π_eq_zero_iff_up_to_refinements {f :
   · rintro ⟨A', π, hπ, x, fac⟩
     simp [← cancel_epi π, reassoc_of% fac, condition]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma ShortComplex.liftCycles_comp_homologyπ_eq_zero_iff_up_to_refinements
     {A : C} (x₂ : A ⟶ S.X₂) (hx₂ : x₂ ≫ S.g = 0) :
     S.liftCycles x₂ hx₂ ≫ S.homologyπ = 0 ↔
@@ -227,7 +225,7 @@ lemma ShortComplex.epi_homologyMap_iff_up_to_refinements (φ : S₁ ⟶ S₂) :
     simp only [reassoc_of% fac, homologyπ_naturality, liftCycles_comp_cyclesMap_assoc,
       comp_liftCycles_assoc, liftCycles_comp_homologyπ_eq_iff_up_to_refinements] at hγ
     obtain ⟨A₃, π₃, hπ₃, x₁, hx₁⟩ := hγ
-    exact ⟨A₃, π₃ ≫ π₂ ≫ π₁, inferInstance, π₃ ≫ x₂, by simp only [assoc, hx₂, comp_zero],
+    exact ⟨A₃, π₃ ≫ π₂ ≫ π₁, inferInstance, π₃ ≫ x₂, by simp [hx₂],
       x₁, by simpa only [assoc] using hx₁⟩
   · intro h A γ
     obtain ⟨A₁, π₁, hπ₁, y₂, hy₂, fac⟩ := S₂.eq_liftCycles_homologyπ_up_to_refinements γ

@@ -6,7 +6,8 @@ Authors: Leonardo de Moura, Mario Carneiro
 module
 
 public import Mathlib.Data.Set.Function
-public import Mathlib.Logic.Equiv.Defs
+
+import Batteries.Tactic.SeqFocus
 
 /-!
 # Equivalences and sets
@@ -16,7 +17,7 @@ In this file we provide lemmas linking equivalences to sets.
 Some notable definitions are:
 
 * `Equiv.ofInjective`: an injective function is (noncomputably) equivalent to its range.
-* `Equiv.setCongr`: two equal sets are equivalent as types.
+* `Set.equivOfEq`: two equal sets are equivalent as types.
 * `Equiv.Set.union`: a disjoint union of sets is equivalent to their `Sum`.
 
 This file is separate from `Equiv/Basic` such that we do not require the full lattice structure
@@ -24,7 +25,6 @@ on sets before defining what an equivalence is.
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -41,8 +41,29 @@ theorem range_eq_univ {α : Type*} {β : Type*} {E : Type*} [EquivLike E α β] 
 
 end EquivLike
 
+namespace Set
+variable {α : Type*} {s t : Set α}
+
+/--
+The subtypes corresponding to equal sets are equivalent.
+
+See also `Finset.equivOfEq`.
+-/
+@[simps! apply symm_apply]
+def equivOfEq (h : s = t) : s ≃ t := Equiv.subtypeEquivProp <| h ▸ rfl
+
+lemma strictMono_equivOfEq [Preorder α] (h : s = t) : StrictMono (equivOfEq h) := fun _ _ ↦ id
+
+@[deprecated (since := "2026-08-29")] alias _root_.Equiv.Set.congr := equivOfEq
+@[deprecated (since := "2026-08-29")] alias _root_.Equiv.Set.congr_apply := equivOfEq_apply
+@[deprecated (since := "2026-08-29")]
+alias _root_.Equiv.Set.congr_symm_apply := equivOfEq_symm_apply
+@[deprecated (since := "2026-08-29")] alias _root_.Equiv.strictMono_setCongr := strictMono_equivOfEq
+
+end Set
+
 namespace Equiv
-variable {α β : Type*}
+variable {α β γ δ : Type*}
 
 theorem range_eq_univ (e : α ≃ β) : range e = univ := EquivLike.range_eq_univ e
 
@@ -117,9 +138,12 @@ theorem preimage_eq_iff_eq_image {α β} (e : α ≃ β) (s t) : e ⁻¹' s = t 
 theorem eq_preimage_iff_image_eq {α β} (e : α ≃ β) (s t) : s = e ⁻¹' t ↔ e '' s = t :=
   Set.eq_preimage_iff_image_eq e.bijective
 
-lemma setOf_apply_symm_eq_image_setOf {α β} (e : α ≃ β) (p : α → Prop) :
+lemma setOfPred_apply_symm_eq_image_setOfPred {α β} (e : α ≃ β) (p : α → Prop) :
     {b | p (e.symm b)} = e '' {a | p a} := by
-  rw [Equiv.image_eq_preimage_symm, preimage_setOf_eq]
+  rw [Equiv.image_eq_preimage_symm, preimage_ofPred_eq]
+
+@[deprecated (since := "2026-07-09")]
+alias setOf_apply_symm_eq_image_setOf := setOfPred_apply_symm_eq_image_setOfPred
 
 @[simp]
 theorem prod_assoc_preimage {α β γ} {s : Set α} {t : Set β} {u : Set γ} :
@@ -146,13 +170,17 @@ theorem prod_assoc_symm_image {α β γ} {s : Set α} {t : Set β} {u : Set γ} 
 /-- A set `s` in `α × β` is equivalent to the sigma-type `Σ x, {y | (x, y) ∈ s}`. -/
 def setProdEquivSigma {α β : Type*} (s : Set (α × β)) :
     s ≃ Σ x : α, { y : β | (x, y) ∈ s } where
-  toFun x := ⟨x.1.1, x.1.2, by simp⟩
-  invFun x := ⟨(x.1, x.2.1), x.2.2⟩
+  toFun x := ⟨x.val.1, x.val.2, by simp⟩
+  invFun x := ⟨(x.1, x.2.val), x.2.property⟩
 
-/-- The subtypes corresponding to equal sets are equivalent. -/
-@[simps! apply symm_apply]
-def setCongr {α : Type*} {s t : Set α} (h : s = t) : s ≃ t :=
-  subtypeEquivProp <| h ▸ rfl
+/--
+If `α` is equivalent to `β`, then `Set α` is equivalent to `Set β`.
+
+See also `Equiv.finsetCongr`.
+-/
+@[simps]
+def setCongr {α β : Type*} (e : α ≃ β) : Set α ≃ Set β :=
+  ⟨fun s => e '' s, fun t => e.symm '' t, symm_image_image e, symm_image_image e.symm⟩
 
 -- We could construct this using `Equiv.Set.image e s e.injective`,
 -- but this definition provides an explicit inverse.
@@ -161,9 +189,9 @@ def setCongr {α : Type*} {s t : Set α} (h : s = t) : s ≃ t :=
 @[simps]
 def image {α β : Type*} (e : α ≃ β) (s : Set α) :
     s ≃ e '' s where
-  toFun x := ⟨e x.1, by simp⟩
+  toFun x := ⟨e x.val, by simp⟩
   invFun y :=
-    ⟨e.symm y.1, by
+    ⟨e.symm y.val, by
       rcases y with ⟨-, ⟨a, ⟨m, rfl⟩⟩⟩
       simpa using m⟩
   left_inv x := by simp
@@ -174,16 +202,16 @@ section order
 variable {α β : Type*} [Preorder α] [Preorder β] {e : α ≃ β} (s : Set α)
 
 lemma image_monotone (hs : Monotone e) : Monotone (e.image s) :=
-  hs.comp (Subtype.mono_coe _)
+  hs.comp (Subtype.val_monotone _)
 
 lemma image_antitone (hs : Antitone e) : Antitone (e.image s) :=
-  hs.comp_monotone (Subtype.mono_coe _)
+  hs.comp_monotone (Subtype.val_monotone _)
 
 lemma image_strictMono (hs : StrictMono e) : StrictMono (e.image s) :=
-  hs.comp (Subtype.strictMono_coe _)
+  hs.comp (Subtype.val_strictMono _)
 
 lemma image_strictAnti (hs : StrictAnti e) : StrictAnti (e.image s) :=
-  hs.comp_strictMono (Subtype.strictMono_coe _)
+  hs.comp_strictMono (Subtype.val_strictMono _)
 
 end order
 
@@ -193,6 +221,9 @@ namespace Set
 @[simps apply symm_apply]
 protected def univ (α) : @univ α ≃ α :=
   ⟨Subtype.val, fun a => ⟨a, trivial⟩, fun ⟨_, _⟩ => rfl, fun _ => rfl⟩
+
+@[simp]
+theorem coe_univ (α) : ⇑(Equiv.Set.univ α) = (↑) := rfl
 
 /-- An empty set is equivalent to the `Empty` type. -/
 protected def empty (α) : (∅ : Set α) ≃ Empty :=
@@ -207,12 +238,12 @@ protected def pempty (α) : (∅ : Set α) ≃ PEmpty :=
 protected def union' {α} {s t : Set α} (p : α → Prop) [DecidablePred p] (hs : ∀ x ∈ s, p x)
     (ht : ∀ x ∈ t, ¬p x) : (s ∪ t : Set α) ≃ s ⊕ t where
   toFun x :=
-    if hp : p x then Sum.inl ⟨_, x.2.resolve_right fun xt => ht _ xt hp⟩
-    else Sum.inr ⟨_, x.2.resolve_left fun xs => hp (hs _ xs)⟩
+    if hp : p x then Sum.inl ⟨_, x.property.resolve_right fun xt => ht _ xt hp⟩
+    else Sum.inr ⟨_, x.property.resolve_left fun xs => hp (hs _ xs)⟩
   invFun o :=
     match o with
-    | Sum.inl x => ⟨x, Or.inl x.2⟩
-    | Sum.inr x => ⟨x, Or.inr x.2⟩
+    | Sum.inl x => ⟨x, Or.inl x.property⟩
+    | Sum.inr x => ⟨x, Or.inr x.property⟩
   left_inv := fun ⟨x, h'⟩ => by by_cases h : p x <;> simp [h]
   right_inv o := by
     rcases o with (⟨x, h⟩ | ⟨x, h⟩) <;> [simp [hs _ h]; simp [ht _ h]]
@@ -224,11 +255,11 @@ protected def union {α} {s t : Set α} [DecidablePred fun x => x ∈ s] (H : Di
 
 theorem union_apply_left {α} {s t : Set α} [DecidablePred fun x => x ∈ s] (H : Disjoint s t)
     {a : (s ∪ t : Set α)} (ha : ↑a ∈ s) : Equiv.Set.union H a = Sum.inl ⟨a, ha⟩ :=
-  dif_pos ha
+  dite_eq_left ha
 
 theorem union_apply_right {α} {s t : Set α} [DecidablePred fun x => x ∈ s] (H : Disjoint s t)
     {a : (s ∪ t : Set α)} (ha : ↑a ∈ t) : Equiv.Set.union H a = Sum.inr ⟨a, ha⟩ :=
-  dif_neg fun h => Set.disjoint_left.mp H h ha
+  dite_eq_right fun h => Set.disjoint_left.mp H h ha
 
 @[simp]
 theorem union_symm_apply_left {α} {s t : Set α} [DecidablePred fun x => x ∈ s] (H : Disjoint s t)
@@ -242,26 +273,21 @@ theorem union_symm_apply_right {α} {s t : Set α} [DecidablePred fun x => x ∈
 
 /-- A singleton set is equivalent to a `PUnit` type. -/
 protected def singleton {α} (a : α) : ({a} : Set α) ≃ PUnit.{u} :=
-  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton _⟩, fun ⟨x, h⟩ => by
+  ⟨fun _ => PUnit.unit, fun _ => ⟨a, mem_singleton_self _⟩, fun ⟨x, h⟩ => by
     subst x
     rfl, fun ⟨⟩ => rfl⟩
-
-lemma _root_.Equiv.strictMono_setCongr {α : Type*} [Preorder α] {S T : Set α} (h : S = T) :
-    StrictMono (setCongr h) := fun _ _ ↦ id
-
-@[deprecated (since := "2026-05-24")] alias Equiv.strictMono_setCongr := Equiv.strictMono_setCongr
 
 /-- If `a ∉ s`, then `insert a s` is equivalent to `s ⊕ PUnit`. -/
 protected def insert {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) :
     (insert a s : Set α) ≃ s ⊕ PUnit.{u + 1} :=
   calc
-    (insert a s : Set α) ≃ ↥(s ∪ {a}) := Equiv.setCongr (by simp)
+    (insert a s : Set α) ≃ ↥(s ∪ {a}) := Set.equivOfEq (by simp)
     _ ≃ s ⊕ ({a} : Set α) := Equiv.Set.union <| by simpa
     _ ≃ s ⊕ PUnit.{u + 1} := sumCongr (Equiv.refl _) (Equiv.Set.singleton _)
 
 @[simp]
 theorem insert_symm_apply_inl {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s)
-    (b : s) : (Equiv.Set.insert H).symm (Sum.inl b) = ⟨b, Or.inr b.2⟩ :=
+    (b : s) : (Equiv.Set.insert H).symm (Sum.inl b) = ⟨b, Or.inr b.property⟩ :=
   rfl
 
 @[simp]
@@ -272,16 +298,18 @@ theorem insert_symm_apply_inr {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {
 @[simp]
 theorem insert_apply_left {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) :
     Equiv.Set.insert H ⟨a, Or.inl rfl⟩ = Sum.inr PUnit.unit :=
-  (Equiv.Set.insert H).apply_eq_iff_eq_symm_apply.2 rfl
+  (Equiv.Set.insert H).eq_symm_apply.1 rfl
 
 @[simp]
 theorem insert_apply_right {α} {s : Set.{u} α} [DecidablePred (· ∈ s)] {a : α} (H : a ∉ s) (b : s) :
-    Equiv.Set.insert H ⟨b, Or.inr b.2⟩ = Sum.inl b :=
-  (Equiv.Set.insert H).apply_eq_iff_eq_symm_apply.2 rfl
+    Equiv.Set.insert H ⟨b, Or.inr b.property⟩ = Sum.inl b :=
+  (Equiv.Set.insert H).eq_symm_apply.1 rfl
 
-/-- If `s : Set α` is a set with decidable membership, then `s ⊕ sᶜ` is equivalent to `α`.
+/--
+If `s : Set α` is a set with decidable membership, then `s ⊕ sᶜ` is equivalent to `α`.
 
-See also `Equiv.sumCompl`. -/
+See also `Equiv.sumCompl`.
+-/
 protected def sumCompl {α} (s : Set α) [DecidablePred (· ∈ s)] : s ⊕ (sᶜ : Set α) ≃ α :=
   Equiv.sumCompl (· ∈ s)
 
@@ -320,7 +348,7 @@ protected def sumDiffSubset {α} {s t : Set α} (h : s ⊆ t) [DecidablePred (·
   calc
     s ⊕ (t \ s : Set α) ≃ (s ∪ t \ s : Set α) :=
       (Equiv.Set.union disjoint_sdiff_self_right).symm
-    _ ≃ t := Equiv.setCongr (by simp [union_sdiff_self, union_eq_self_of_subset_left h])
+    _ ≃ t := Set.equivOfEq (by simp [union_eq_self_of_subset_left h])
 
 @[simp]
 theorem sumDiffSubset_apply_inl {α} {s t : Set α} (h : s ⊆ t) [DecidablePred (· ∈ s)] (x : s) :
@@ -333,14 +361,15 @@ theorem sumDiffSubset_apply_inr {α} {s t : Set α} (h : s ⊆ t) [DecidablePred
   rfl
 
 theorem sumDiffSubset_symm_apply_of_mem {α} {s t : Set α} (h : s ⊆ t) [DecidablePred (· ∈ s)]
-    {x : t} (hx : x.1 ∈ s) : (Equiv.Set.sumDiffSubset h).symm x = Sum.inl ⟨x, hx⟩ := by
+    {x : t} (hx : x.val ∈ s) : (Equiv.Set.sumDiffSubset h).symm x = Sum.inl ⟨x, hx⟩ := by
   apply (Equiv.Set.sumDiffSubset h).injective
   simp only [apply_symm_apply, sumDiffSubset_apply_inl, Set.inclusion_mk]
 
 theorem sumDiffSubset_symm_apply_of_notMem {α} {s t : Set α} (h : s ⊆ t) [DecidablePred (· ∈ s)]
-    {x : t} (hx : x.1 ∉ s) : (Equiv.Set.sumDiffSubset h).symm x = Sum.inr ⟨x, ⟨x.2, hx⟩⟩ := by
+    {x : t} (hx : x.val ∉ s) :
+    (Equiv.Set.sumDiffSubset h).symm x = Sum.inr ⟨x, ⟨x.property, hx⟩⟩ := by
   apply (Equiv.Set.sumDiffSubset h).injective
-  simp only [apply_symm_apply, sumDiffSubset_apply_inr, Set.inclusion_mk]
+  simp only [apply_symm_apply, sumDiffSubset_apply_inr]
 
 /-- If `s` is a set with decidable membership, then the sum of `s ∪ t` and `s ∩ t` is equivalent
 to `s ⊕ t`. -/
@@ -371,10 +400,10 @@ protected def compl {α : Type u} {β : Type v} {s : Set α} {t : Set β} [Decid
     subtypeEquiv e fun _ =>
       not_congr <|
         Iff.symm <|
-          MapsTo.mem_iff (mapsTo_iff_exists_map_subtype.2 ⟨e₀, e.2⟩)
+          MapsTo.mem_iff (mapsTo_iff_exists_map_subtype.2 ⟨e₀, e.property⟩)
             (SurjOn.mapsTo_compl
-              (surjOn_iff_exists_map_subtype.2 ⟨t, e₀, Subset.refl t, e₀.surjective, e.2⟩)
-              e.1.injective)
+              (surjOn_iff_exists_map_subtype.2 ⟨t, e₀, Subset.refl t, e₀.surjective, e.property⟩)
+              e.val.injective)
   invFun e₁ :=
     Subtype.mk
       (calc
@@ -405,14 +434,14 @@ protected def prod {α β} (s : Set α) (t : Set β) : ↥(s ×ˢ t) ≃ s × t 
 @[simps]
 protected def univPi {α : Type*} {β : α → Type*} (s : ∀ a, Set (β a)) :
     pi univ s ≃ ∀ a, s a where
-  toFun f a := ⟨(f : ∀ a, β a) a, f.2 a (mem_univ a)⟩
-  invFun f := ⟨fun a => f a, fun a _ => (f a).2⟩
+  toFun f a := ⟨(f : ∀ a, β a) a, f.property a (mem_univ a)⟩
+  invFun f := ⟨fun a => f a, fun a _ => (f a).property⟩
 
 /-- If a function `f` is injective on a set `s`, then `s` is equivalent to `f '' s`. -/
 protected noncomputable def imageOfInjOn {α β} (f : α → β) (s : Set α) (H : InjOn f s) :
     s ≃ f '' s :=
-  ⟨fun p => ⟨f p, mem_image_of_mem f p.2⟩, fun p =>
-    ⟨Classical.choose p.2, (Classical.choose_spec p.2).1⟩, fun ⟨_, h⟩ =>
+  ⟨fun p => ⟨f p, mem_image_of_mem f p.property⟩, fun p =>
+    ⟨Classical.choose p.property, (Classical.choose_spec p.property).1⟩, fun ⟨_, h⟩ =>
     Subtype.ext
       (H (Classical.choose_spec (mem_image_of_mem f h)).1 h
         (Classical.choose_spec (mem_image_of_mem f h)).2),
@@ -430,13 +459,9 @@ protected theorem image_symm_apply {α β} (f : α → β) (s : Set α) (H : Inj
 
 theorem image_symm_preimage {α β} {f : α → β} (hf : Injective f) (u s : Set α) :
     (fun x => (Set.image f s hf).symm x : f '' s → α) ⁻¹' u = Subtype.val ⁻¹' f '' u := by
-  ext ⟨b, a, has, rfl⟩
-  simp [hf.eq_iff]
-
-/-- If `α` is equivalent to `β`, then `Set α` is equivalent to `Set β`. -/
-@[simps]
-protected def congr {α β : Type*} (e : α ≃ β) : Set α ≃ Set β :=
-  ⟨fun s => e '' s, fun t => e.symm '' t, symm_image_image e, symm_image_image e.symm⟩
+  ext x
+  obtain ⟨y, rfl⟩ := (Set.image f s hf).surjective x
+  simp [hf.mem_set_image]
 
 /-- The set `{x ∈ s | t x}` is equivalent to the set of `x : s` such that `t x`. -/
 protected def sep {α : Type u} (s : Set α) (t : α → Prop) :
@@ -447,8 +472,8 @@ protected def sep {α : Type u} (s : Set α) (t : α → Prop) :
 protected def powerset {α} (S : Set α) :
     𝒫 S ≃ Set S where
   toFun := fun x : 𝒫 S => Subtype.val ⁻¹' (x : Set α)
-  invFun := fun x : Set S => ⟨Subtype.val '' x, by rintro _ ⟨a : S, _, rfl⟩; exact a.2⟩
-  left_inv x := by ext y; exact ⟨fun ⟨⟨_, _⟩, h, rfl⟩ => h, fun h => ⟨⟨_, x.2 h⟩, h, rfl⟩⟩
+  invFun := fun x : Set S => ⟨Subtype.val '' x, by rintro _ ⟨a : S, _, rfl⟩; exact a.property⟩
+  left_inv x := by ext y; exact ⟨fun ⟨⟨_, _⟩, h, rfl⟩ => h, fun h => ⟨⟨_, x.property h⟩, h, rfl⟩⟩
   right_inv x := by ext; simp
 
 /-- If `s` is a set in `range f`,
@@ -461,7 +486,7 @@ noncomputable def rangeSplittingImageEquiv {α β : Type*} (f : α → β) (s : 
     ⟨⟨f x, by simp⟩, by
       rcases x with ⟨x, ⟨y, ⟨m, rfl⟩⟩⟩
       simpa [apply_rangeSplitting f] using m⟩
-  invFun x := ⟨rangeSplitting f x, ⟨x, ⟨x.2, rfl⟩⟩⟩
+  invFun x := ⟨rangeSplitting f x, ⟨x, ⟨x.property, rfl⟩⟩⟩
   left_inv x := by
     rcases x with ⟨x, ⟨y, ⟨m, rfl⟩⟩⟩
     simp [apply_rangeSplitting f]
@@ -495,27 +520,31 @@ def rangeInr (α β : Type*) : Set.range (Sum.inr : β → α ⊕ β) ≃ β whe
 
 end Set
 
-/-- If `f : α → β` has a left-inverse when `α` is nonempty, then `α` is computably equivalent to the
+/--
+If `f : α → β` has a left-inverse when `α` is nonempty, then `α` is computably equivalent to the
 range of `f`.
 
 While awkward, the `Nonempty α` hypothesis on `f_inv` and `hf` allows this to be used when `α` is
 empty too. This hypothesis is absent on analogous definitions on stronger `Equiv`s like
 `LinearEquiv.ofLeftInverse` and `RingEquiv.ofLeftInverse` as their typeclass assumptions
-are already sufficient to ensure non-emptiness. -/
+are already sufficient to ensure non-emptiness.
+-/
 @[simps]
 def ofLeftInverse {α β : Sort _} (f : α → β) (f_inv : Nonempty α → β → α)
     (hf : ∀ h : Nonempty α, LeftInverse (f_inv h) f) :
     α ≃ range f where
   toFun a := ⟨f a, a, rfl⟩
-  invFun b := f_inv b.2.nonempty b
+  invFun b := f_inv b.property.nonempty b
   left_inv a := hf ⟨a⟩ a
   right_inv := fun ⟨b, a, ha⟩ =>
     Subtype.ext <| show f (f_inv ⟨a⟩ b) = b from Eq.trans (congr_arg f <| ha ▸ hf _ a) ha
 
-/-- If `f : α → β` has a left-inverse, then `α` is computably equivalent to the range of `f`.
+/--
+If `f : α → β` has a left-inverse, then `α` is computably equivalent to the range of `f`.
 
 Note that if `α` is empty, no such `f_inv` exists and so this definition can't be used, unlike
-the stronger but less convenient `ofLeftInverse`. -/
+the stronger but less convenient `ofLeftInverse`.
+-/
 abbrev ofLeftInverse' {α β : Sort _} (f : α → β) (f_inv : β → α) (hf : LeftInverse f_inv f) :
     α ≃ range f :=
   ofLeftInverse f (fun _ => f_inv) fun _ => hf
@@ -558,6 +587,45 @@ theorem ofLeftInverse'_eq_ofInjective {α β : Type*} (f : α → β) (f_inv : �
     (hf : LeftInverse f_inv f) : ofLeftInverse' f f_inv hf = ofInjective f hf.injective := by
   ext
   simp
+
+/-- If two functions are injective and have the same range, the corresponding equivalence between
+the domains. -/
+noncomputable def ofInjectiveRange (f : α → γ) (g : β → γ) (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) : α ≃ β :=
+  ((ofInjective f h₁).trans (Equiv.cast (congrArg _ h))).trans
+    (ofInjective g h₂).symm
+
+@[simp] lemma ofInjectiveRange_symm {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : range f = range g) :
+    (ofInjectiveRange f g h₁ h₂ h).symm = ofInjectiveRange g f h₂ h₁ h.symm := by
+  ext
+  simp [ofInjectiveRange, ← Equiv.cast_symm, Equiv.cast_apply]
+
+@[simp] lemma ofInjectiveRange_self {f : α → γ} (h : Injective f) :
+    ofInjectiveRange f f h h rfl = Equiv.refl _ := by
+  simp [ofInjectiveRange]
+
+@[simp] lemma ofInjectiveRange_trans {f₁ : α → δ} {f₂ : β → δ} {f₃ : γ → δ} (h₁ : Injective f₁)
+    (h₂ : Injective f₂) (h₃ : Injective f₃) (h₁₂ : range f₁ = range f₂)
+    (h₂₃ : range f₂ = range f₃) :
+    (ofInjectiveRange f₁ f₂ h₁ h₂ h₁₂).trans (ofInjectiveRange f₂ f₃ h₂ h₃ h₂₃) =
+      ofInjectiveRange f₁ f₃ h₁ h₃ (h₁₂.trans h₂₃) := by
+  ext
+  simp [ofInjectiveRange]
+
+lemma map_ofInjectiveRange_apply {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) (x : α) :
+    g (ofInjectiveRange f g h₁ h₂ h x) = f x := by
+  simp only [ofInjectiveRange, Equiv.coe_trans, comp_apply,
+    Equiv.ofInjective_apply, Equiv.cast_apply]
+  rw [Equiv.apply_ofInjective_symm h₂]
+  simp [h]
+
+@[simp] lemma comp_ofInjectiveRange {f : α → γ} {g : β → γ} (h₁ : Injective f) (h₂ : Injective g)
+    (h : Set.range f = Set.range g) :
+    g ∘ ofInjectiveRange f g h₁ h₂ h = f := by
+  ext
+  simp [map_ofInjectiveRange_apply]
 
 protected theorem set_forall_iff {α β} (e : α ≃ β) {p : Set α → Prop} :
     (∀ a, p a) ↔ ∀ a, p (e ⁻¹' a) :=

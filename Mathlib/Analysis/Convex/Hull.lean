@@ -6,7 +6,6 @@ Authors: Yury Kudryashov, Yaël Dillies
 module
 
 public import Mathlib.Analysis.Convex.Basic
-public import Mathlib.Order.Closure
 
 /-!
 # Convex hull
@@ -22,7 +21,6 @@ while the impact on writing code is minimal as `convexHull 𝕜 s` is automatica
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -52,6 +50,7 @@ theorem subset_convexHull : s ⊆ convexHull 𝕜 s :=
 
 theorem convex_convexHull : Convex 𝕜 (convexHull 𝕜 s) := (convexHull 𝕜).isClosed_closure s
 
+set_option backward.isDefEq.respectTransparency false in
 theorem convexHull_eq_iInter : convexHull 𝕜 s = ⋂ (t : Set E) (_ : s ⊆ t) (_ : Convex 𝕜 t), t := by
   simp [convexHull, iInter_subtype, iInter_and]
 
@@ -92,8 +91,7 @@ theorem convexHull_eq_empty : convexHull 𝕜 s = ∅ ↔ s = ∅ := by
 
 @[simp]
 theorem convexHull_nonempty_iff : (convexHull 𝕜 s).Nonempty ↔ s.Nonempty := by
-  rw [nonempty_iff_ne_empty, nonempty_iff_ne_empty, Ne, Ne]
-  exact not_congr convexHull_eq_empty
+  simp [← ne_empty_iff_nonempty]
 
 protected alias ⟨_, Set.Nonempty.convexHull⟩ := convexHull_nonempty_iff
 
@@ -121,7 +119,7 @@ theorem convexHull_zero : convexHull 𝕜 (0 : Set E) = 0 :=
 @[simp]
 theorem convexHull_pair [IsOrderedRing 𝕜] (x y : E) : convexHull 𝕜 {x, y} = segment 𝕜 x y := by
   refine (convexHull_min ?_ <| convex_segment _ _).antisymm
-    (segment_subset_convexHull (mem_insert _ _) <| subset_insert _ _ <| mem_singleton _)
+    (segment_subset_convexHull (mem_insert_self _ _) <| subset_insert _ _ <| mem_singleton_self _)
   rw [insert_subset_iff, singleton_subset_iff]
   exact ⟨left_mem_segment _ _ _, right_mem_segment _ _ _⟩
 
@@ -138,7 +136,7 @@ theorem Convex.convex_remove_iff_notMem_convexHull_remove {s : Set E} (hs : Conv
   constructor
   · rintro hsx hx
     rw [hsx.convexHull_eq] at hx
-    exact hx.2 (mem_singleton _)
+    exact hx.2 (mem_singleton_self _)
   rintro hx
   suffices h : s \ {x} = convexHull 𝕜 (s \ {x}) by
     rw [h]
