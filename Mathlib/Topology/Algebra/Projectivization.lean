@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Mathlib.Topology.Algebra.MulAction
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The quotient topology on projective space
 
@@ -54,14 +51,14 @@ theorem isQuotientMap_mk' : IsQuotientMap (mk' K : {v : V // v ≠ 0} → ℙ K 
 theorem continuous_mk' : Continuous (mk' K : {v : V // v ≠ 0} → ℙ K V) :=
   continuous_quotient_mk'
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
-theorem continuous_iff {f : ℙ K V → α} : Continuous f ↔ Continuous (f ∘ mk' K) :=
+theorem continuous_iff {f : ℙ K V → X} : Continuous f ↔ Continuous (f ∘ mk' K) :=
   isQuotientMap_mk'.continuous_iff
 
 /-- `Projectivization.mk` is continuous in the vector, as long as the vector stays nonzero. -/
 @[fun_prop]
-theorem continuous_mk {f : α → V} (hf : Continuous f) (hf₀ : ∀ x, f x ≠ 0) :
+theorem continuous_mk {f : X → V} (hf : Continuous f) (hf₀ : ∀ x, f x ≠ 0) :
     Continuous fun x ↦ mk K (f x) (hf₀ x) :=
   continuous_mk'.comp (hf.subtype_mk hf₀)
 

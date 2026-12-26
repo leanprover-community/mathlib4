@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm
 
 import Mathlib.LinearAlgebra.Isomorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective seminorm on the tensor of a finite family of normed spaces.
 
@@ -157,7 +154,7 @@ theorem norm_eval_le_injectiveSeminorm (f : ContinuousMultilinearMap 𝕜 E F) (
     rw [Set.mem_ofPred]
     existsi G, inferInstance, inferInstance
     rfl
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (hle x) (norm_nonneg f'))
+  grw [← hle x]
   simp only [Seminorm.comp_apply, coe_normSeminorm, ← toDualContinuousMultilinearMap_apply_apply]
   rw [mul_comm]
   exact ContinuousLinearMap.le_opNorm _ _
