@@ -285,7 +285,6 @@ class IsMinimal (W : WeierstrassCurve K) : Prop where
       (fun (C : VariableChange K) ↦ valuationΔAux R (C • W))
       (1 : VariableChange K)
 
-omit [IsFractionRing R K] in
 instance {W : WeierstrassCurve K} [IsMinimal R W] :
     IsIntegral R W := by simpa using IsMinimal.val_Δ_maximal.1
 

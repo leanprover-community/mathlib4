@@ -205,7 +205,7 @@ theorem isAlgebraic_algHom_iff (f : A →ₐ[R] B) (hf : Function.Injective f)
 
 section RingHom
 
-omit [Algebra R S] [Algebra S A] [IsScalarTower R S A] [Algebra R B]
+omit [Algebra R S] [Algebra S A] [Algebra R B]
 variable [Algebra S B] {FRS FAB : Type*}
 
 section

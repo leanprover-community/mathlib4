@@ -108,9 +108,7 @@ omit
   [CompactSpace G]
   [TotallyDisconnectedSpace G]
   [IsTopologicalGroup G]
-  [TopologicalSpace B]
-  [DiscreteTopology B]
-  [ContinuousSMul G B] in
+  [TopologicalSpace B] in
 lemma Ideal.Quotient.stabilizerHomSurjectiveAuxFunctor_aux
     (Q : Ideal B)
     {N N' : OpenNormalSubgroup G} (e : N ≤ N')
