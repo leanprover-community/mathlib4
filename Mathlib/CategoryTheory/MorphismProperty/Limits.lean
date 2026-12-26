@@ -457,7 +457,7 @@ lemma limitsOfShape.mk' (X₁ X₂ : J ⥤ C) (c₁ : Cone X₁) (c₂ : Cone X�
 lemma limitsOfShape_monotone {W₁ W₂ : MorphismProperty C} (h : W₁ ≤ W₂)
     (J : Type*) [Category* J] :
     W₁.limitsOfShape J ≤ W₂.limitsOfShape J := by
-  rintro _ _ _ ⟨_, _, _, _, h₁, _, f, hf⟩
+  rintro - - - ⟨_, _, _, -, h₁, -, f, hf⟩
   exact ⟨_, _, _, _, h₁, _, f, fun j ↦ h _ (hf j)⟩
 
 instance : (W.limitsOfShape J).RespectsIso :=
@@ -517,7 +517,7 @@ class IsStableUnderLimitsOfShape : Prop where
 lemma isStableUnderLimitsOfShape_iff_limitsOfShape_le :
     W.IsStableUnderLimitsOfShape J ↔ W.limitsOfShape J ≤ W := by
   constructor
-  · rintro h _ _ _ ⟨_, _, _, _, h₁, h₂, f, hf⟩
+  · rintro h - - - ⟨_, _, _, -, h₁, h₂, f, hf⟩
     exact h.condition _ _ _ _ h₁ h₂ f hf _ (by simp)
   · rintro h
     constructor
@@ -568,7 +568,7 @@ lemma colimitsOfShape.mk' (X₁ X₂ : J ⥤ C) (c₁ : Cocone X₁) (c₂ : Coc
 lemma colimitsOfShape_monotone {W₁ W₂ : MorphismProperty C} (h : W₁ ≤ W₂)
     (J : Type*) [Category* J] :
     W₁.colimitsOfShape J ≤ W₂.colimitsOfShape J := by
-  rintro _ _ _ ⟨_, _, _, _, _, h₂, f, hf⟩
+  rintro - - - ⟨_, _, -, _, -, h₂, f, hf⟩
   exact ⟨_, _, _, _, _, h₂, f, fun j ↦ h _ (hf j)⟩
 
 variable {J} in
@@ -661,7 +661,7 @@ class IsStableUnderColimitsOfShape : Prop where
 lemma isStableUnderColimitsOfShape_iff_colimitsOfShape_le :
     W.IsStableUnderColimitsOfShape J ↔ W.colimitsOfShape J ≤ W := by
   constructor
-  · rintro h _ _ _ ⟨_, _, _, _, h₁, h₂, f, hf⟩
+  · rintro h - - - ⟨_, _, -, _, h₁, h₂, f, hf⟩
     exact h.condition _ _ _ _ h₁ h₂ f hf _ (by simp)
   · rintro h
     constructor
@@ -1001,13 +1001,16 @@ theorem IsStableUnderBaseChange.universally_eq {P : MorphismProperty C}
 theorem universally_mono : Monotone (universally : MorphismProperty C → MorphismProperty C) :=
   fun _ _ h _ _ _ h₁ _ _ _ _ _ H => h _ (h₁ _ _ _ H)
 
-lemma universally_mk' (P : MorphismProperty C) [P.RespectsIso] {X Y : C} (g : X ⟶ Y)
+lemma universally_mk (P : MorphismProperty C) [P.RespectsIso] {X Y : C} (g : X ⟶ Y)
     (H : ∀ {T : C} (f : T ⟶ Y) [HasPullback f g], P (pullback.fst f g)) :
     universally P g := by
   introv X' h
   have := h.hasPullback
   rw [← h.isoPullback_hom_fst, P.cancel_left_of_respectsIso]
   exact H ..
+
+@[deprecated (since := "2026-11-23")]
+alias universally_mk' := CategoryTheory.MorphismProperty.universally_mk
 
 end Universally
 
