@@ -76,9 +76,9 @@ def cond (s : Set Ω) : Measure Ω :=
   (μ s)⁻¹ • μ.restrict s
 
 @[inherit_doc ProbabilityTheory.cond]
-scoped notation3:max μ (noWs) "[|" s "]" => ProbabilityTheory.cond μ s
+scoped notation!:max μ (noWs) "[|" s "]" => ProbabilityTheory.cond μ s
 @[inherit_doc cond]
-scoped notation3:max μ (noWs) "[" t " | " s "]" => ProbabilityTheory.cond μ s t
+scoped notation!:max μ (noWs) "[" t " | " s "]" => ProbabilityTheory.cond μ s t
 
 /-- info: μ[|s] : Measure Ω -/
 #guard_msgs in
