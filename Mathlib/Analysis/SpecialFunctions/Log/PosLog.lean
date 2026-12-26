@@ -280,3 +280,20 @@ theorem abs_posLog_mul_sub_posLog_le_posLog_add_posLog {x y : ℝ} (hx : x ≠ 0
   · grind [posLog_mul, posLog_nonneg]
 
 end Real
+
+/-! ### Positivity extension -/
+
+namespace Mathlib.Meta.Positivity
+open Lean Qq
+
+/-- Extension for the `positivity` tactic: the positive part of the logarithm is nonnegative. -/
+@[positivity Real.posLog _]
+meta def evalPosLog : PositivityExt where eval {u α} _ pα? e :=
+  match pα? with | none => pure .none | some _ => do
+  match u, α, e with
+  | 0, ~q(ℝ), ~q(Real.posLog $a) =>
+    assertInstancesCommute
+    pure (.nonnegative q(Real.posLog_nonneg (x := $a)))
+  | _, _, _ => throwError "not Real.posLog"
+
+end Mathlib.Meta.Positivity
