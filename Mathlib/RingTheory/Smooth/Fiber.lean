@@ -82,8 +82,6 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     (IsScalarTower.toAlgHom _ _ _) fun _ _ ↦ .all _ _
   algebraize [φ.toRingHom, (φ.toRingHom.comp (algebraMap P Pp)), ψ.toRingHom,
     ψ.toRingHom.comp φ.toRingHom]
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
-  have := IsScalarTower.of_algebraMap_eq' ψ.comp_algebraMap.symm
   have : IsScalarTower P S Sp := .of_algebraMap_eq' rfl
   have : IsScalarTower S Sp 𝓀[S] := .of_algebraMap_eq fun r ↦ by
     simp [RingHom.algebraMap_toAlgebra, ψ, Sp]
@@ -178,8 +176,6 @@ lemma FormallySmooth.of_formallySmooth_residueField_tensor (M : Submonoid P)
     rw [IsLocalization.mk'_mem_map_algebraMap_iff]
     exact ⟨a, ha, by simpa⟩
   algebraize [fP.toRingHom]
-  have : FormallyEtale (MvPolynomial (Fin n) R) P' := .of_isLocalization M'
-  have : FormallySmooth R P' := .comp _ (MvPolynomial (Fin n) R) _
   have : Module.Free P' Ω[P'⁄R] :=
     .of_equiv (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R (MvPolynomial (Fin n) R) P')
   exact FormallySmooth.of_formallySmooth_residueField_tensor_aux (R := R) (S := S) hf₁ hfP
@@ -200,7 +196,7 @@ lemma IsSmoothAt.of_formallySmooth_fiber
   let := Localization.AtPrime.algebraOfLiesOver p q
   let f : Sp →ₐ[S] Sq := IsLocalization.liftAlgHom (M := algebraMapSubmonoid S p.primeCompl)
         (f := Algebra.ofId _ _) (by
-      rintro ⟨_, x, hx, rfl⟩
+      rintro ⟨-, x, hx, rfl⟩
       simpa using! IsLocalization.map_units (M := q.primeCompl) Sq ⟨algebraMap _ _ x,
         by simp_all [q.over_def p]⟩)
   algebraize [f.toRingHom]
@@ -210,7 +206,7 @@ lemma IsSmoothAt.of_formallySmooth_fiber
     simp [RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq]
   have : IsLocalization (algebraMapSubmonoid Sp q.primeCompl) Sq :=
     .isLocalization_of_submonoid_le _ _ (algebraMapSubmonoid S p.primeCompl) _
-    (by rintro _ ⟨x, hx, rfl⟩; simp_all [q.over_def p])
+    (by rintro - ⟨x, hx, rfl⟩; simp_all [q.over_def p])
   have : FinitePresentation Rp Sp := by
     have : Algebra.IsPushout R Rp S Sp :=
       .symm <| Algebra.isPushout_of_isLocalization p.primeCompl _ _ _

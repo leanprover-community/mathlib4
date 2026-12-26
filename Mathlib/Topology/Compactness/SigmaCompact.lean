@@ -182,8 +182,8 @@ theorem IsSigmaCompact.isLindelof (hs : IsSigmaCompact s) : IsLindelof s := by
   exact isLindelof_iUnion fun n ↦ (hc n).isLindelof
 
 /-- A σ-compact space `X` is Lindelöf. -/
-instance (priority := 100) [SigmaCompactSpace X] : LindelofSpace X :=
-  { isLindelof_univ := isSigmaCompact_univ.isLindelof }
+instance (priority := 100) [SigmaCompactSpace X] : LindelofSpace X where
+  isLindelof_univ := isSigmaCompact_univ.isLindelof
 
 -- see Note [lower instance priority]
 instance (priority := 200) CompactSpace.sigmaCompact [CompactSpace X] : SigmaCompactSpace X :=

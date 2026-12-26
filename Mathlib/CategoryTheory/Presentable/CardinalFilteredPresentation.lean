@@ -126,7 +126,7 @@ lemma isoClosure_iff :
 include h in
 lemma presentable [LocallySmall.{w} C] (X : C) :
     IsPresentable.{w} X := by
-  obtain ⟨J, _, _, ⟨hX⟩⟩ := h.exists_colimitsOfShape X
+  obtain ⟨J, _, -, ⟨hX⟩⟩ := h.exists_colimitsOfShape X
   obtain ⟨κ', _, le, hκ'⟩ : ∃ (κ' : Cardinal.{w}) (_ : Fact κ'.IsRegular) (_ : κ ≤ κ'),
       HasCardinalLT (Arrow J) κ' := by
     obtain ⟨κ', h₁, h₂⟩ := HasCardinalLT.exists_regular_cardinal_forall.{w}
@@ -140,7 +140,7 @@ lemma presentable [LocallySmall.{w} C] (X : C) :
 include h in
 lemma isStrongGenerator : P.IsStrongGenerator :=
   IsStrongGenerator.mk_of_exists_colimitsOfShape.{w} (fun X ↦ by
-    obtain ⟨_, _, _, hX⟩ := h.exists_colimitsOfShape X
+    obtain ⟨_, _, -, hX⟩ := h.exists_colimitsOfShape X
     exact ⟨_, _, hX⟩)
 
 include h in
@@ -149,7 +149,6 @@ lemma isPresentable_eq_retractClosure :
   refine le_antisymm (fun X hX ↦ ?_) ?_
   · rw [isCardinalPresentable_iff] at hX
     obtain ⟨J, _, _, ⟨p⟩⟩ := h.exists_colimitsOfShape X
-    have := essentiallySmall_of_small_of_locallySmall.{w} J
     obtain ⟨j, f, hf⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ p.isColimit (𝟙 X)
     exact ⟨_, p.prop_diag_obj j, ⟨{ i := _, r := _, retract := hf}⟩⟩
   · simpa only [ObjectProperty.retractClosure_le_iff] using h.le_isCardinalPresentable

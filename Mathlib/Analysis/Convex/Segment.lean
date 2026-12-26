@@ -359,7 +359,7 @@ theorem mem_segment_add_sub [Invertible (2 : 𝕜)] (x y : E) : x ∈ [x + y -[�
 theorem left_mem_openSegment_iff [DenselyOrdered 𝕜] [IsTorsionFree 𝕜 E] :
     x ∈ openSegment 𝕜 x y ↔ x = y := by
   constructor
-  · rintro ⟨a, b, _, hb, hab, hx⟩
+  · rintro ⟨a, b, -, hb, hab, hx⟩
     refine smul_right_injective _ hb.ne' ((add_right_inj (a • x)).1 ?_)
     rw [hx, ← add_smul, hab, one_smul]
   · rintro rfl
@@ -613,7 +613,7 @@ protected lemma Icc_subset_segment {x y : Nonneg 𝕜} :
 
 protected lemma segment_eq_Icc {x y : Nonneg 𝕜} (hxy : x ≤ y) :
     segment (Nonneg 𝕜) x y = Icc x y := by
-  refine subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
+  exact subset_antisymm (segment_subset_Icc hxy) Nonneg.Icc_subset_segment
 
 protected lemma segment_eq_uIcc {x y : Nonneg 𝕜} :
     segment (Nonneg 𝕜) x y = uIcc x y := by
