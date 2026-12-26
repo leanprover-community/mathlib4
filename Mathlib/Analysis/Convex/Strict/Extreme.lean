@@ -5,10 +5,11 @@ Authors: Monica Omar
 -/
 module
 
-public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.Convex.StrictConvexSpace
 
 import Mathlib.Algebra.CharP.Invertible
+import Mathlib.Analysis.LocallyConvex.Separation
 
 /-! # Extreme points of (strictly convex) sets
 
@@ -18,10 +19,14 @@ This file collects some results of extreme points of (strictly convex) sets.
 
 * `disjoint_interior_extremePoints`: the interior and extreme points of a set in a
   nontrivial topological vector space are disjoint.
+* `extremePoints_subset_sdiff_interior`: the extreme points of a set `S` in a nontrivial real
+  topological vector space are contained in `S \ interior S`.
 * `StrictConvex.sdiff_interior_subset_extremePoints`:
   when `C` is a strictly convex set then `C \ interior C ⊆ extremePoints 𝕜 C`.
 * `StrictConvex.extremePoints_eq_sdiff_interior`: the extreme points of a strictly convex set `S`
-  in nontrivial normed space is exactly `S \ interior S`.
+  in a nontrivial real topological vector space are exactly `S \ interior S`.
+* `StrictConvex.exposedPoints_eq_extremePoints`: the exposed points of a strictly convex set in a
+  real topological vector space are exactly its extreme points.
 
 Corollaries of the above is that, in a nontrivial normed space, the extreme points of the
 closed ball is contained in the sphere (see `extremePoints_closedBall_subset_sphere`).
@@ -61,6 +66,40 @@ lemma StrictConvex.sdiff_interior_subset_extremePoints {𝕜 A : Type*} [Semirin
 alias StrictConvex.diff_interior_subset_extremePoints :=
   StrictConvex.sdiff_interior_subset_extremePoints
 
+/-- In a nontrivial topological `ℝ`-vector space, the extreme points of a set `S` are contained in
+`S \ interior S`. -/
+theorem extremePoints_subset_sdiff_interior {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [Nontrivial E]
+    {S : Set E} : extremePoints ℝ S ⊆ S \ interior S :=
+  subset_sdiff.mpr ⟨extremePoints_subset, (disjoint_interior_extremePoints S).symm⟩
+
+/-- In a nontrivial topological `ℝ`-vector space, the extreme points of a strictly convex set `S`
+are exactly `S \ interior S`. -/
+theorem StrictConvex.extremePoints_eq_sdiff_interior {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [Nontrivial E]
+    {S : Set E} (hS : StrictConvex ℝ S) : extremePoints ℝ S = S \ interior S :=
+  extremePoints_subset_sdiff_interior.antisymm hS.sdiff_interior_subset_extremePoints
+
+@[deprecated (since := "2026-06-03")]
+alias StrictConvex.extremePoints_eq_diff_interior := StrictConvex.extremePoints_eq_sdiff_interior
+
+/-- In a topological `ℝ`-vector space, the exposed points of a strictly convex set are exactly its
+extreme points. -/
+theorem StrictConvex.exposedPoints_eq_extremePoints {E : Type*} [AddCommGroup E] [Module ℝ E]
+    [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {S : Set E}
+    (hS : StrictConvex ℝ S) : S.exposedPoints ℝ = S.extremePoints ℝ := by
+  nontriviality E
+  refine exposedPoints_subset_extremePoints.antisymm fun x hx ↦ ?_
+  obtain ⟨f, hf⟩ := geometric_hahn_banach_open_point hS.convex.interior isOpen_interior
+    fun hi ↦ (disjoint_interior_extremePoints S).ne_of_mem hi hx rfl
+  refine ⟨hx.1, f, fun y hy ↦ ?_⟩
+  obtain rfl | hyx := eq_or_ne y x
+  · simp
+  -- the midpoint of `y` and `x` is in the interior, so `f y < f x`
+  have := hf _ <| hS hy hx.1 hyx (half_pos one_pos) (half_pos one_pos) (add_halves 1)
+  simp only [map_add, map_smul, smul_eq_mul] at this
+  constructor <;> [skip; intro] <;> linarith
+
 section Normed
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
@@ -68,16 +107,8 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 the sphere. -/
 theorem extremePoints_closedBall_subset_sphere [Nontrivial A] {x : A} {r : ℝ} :
     extremePoints ℝ (closedBall x r) ⊆ sphere x r := by
-  rw [← closedBall_sdiff_ball, subset_sdiff, ← interior_closedBall' _]
-  exact ⟨extremePoints_subset, disjoint_interior_extremePoints _ |>.symm⟩
-
-theorem StrictConvex.extremePoints_eq_sdiff_interior [Nontrivial A] {S : Set A}
-    (hS : StrictConvex ℝ S) : extremePoints ℝ S = S \ interior S :=
-  antisymm (subset_sdiff.mpr ⟨extremePoints_subset, disjoint_interior_extremePoints _ |>.symm⟩)
-    hS.sdiff_interior_subset_extremePoints
-
-@[deprecated (since := "2026-06-03")]
-alias StrictConvex.extremePoints_eq_diff_interior := StrictConvex.extremePoints_eq_sdiff_interior
+  rw [← closedBall_sdiff_ball, ← interior_closedBall' _]
+  exact extremePoints_subset_sdiff_interior
 
 /-- In a strictly convex space, the sphere is contained in the extreme points of the closed ball.
 In a nontrivial space, they are equal, see `extremePoints_closedBall_eq_sphere`. -/
@@ -87,11 +118,11 @@ lemma StrictConvexSpace.sphere_subset_extremePoints_closedBall [StrictConvexSpac
   · simp
   intro _ hx
   rw [← frontier_closedBall _ hr, frontier, closure_closedBall] at hx
-  exact (_root_.strictConvex_closedBall ℝ _ _).sdiff_interior_subset_extremePoints hx
+  exact (strictConvex_closedBall ℝ _ _).sdiff_interior_subset_extremePoints hx
 
 theorem StrictConvexSpace.extremePoints_closedBall_eq_sphere [Nontrivial A] {x : A} {r : ℝ}
     [StrictConvexSpace ℝ A] : extremePoints ℝ (closedBall x r) = sphere x r := by
-  rw [(_root_.strictConvex_closedBall ℝ x r).extremePoints_eq_sdiff_interior, interior_closedBall',
+  rw [(strictConvex_closedBall ℝ x r).extremePoints_eq_sdiff_interior, interior_closedBall',
     closedBall_sdiff_ball]
 
 end Normed
