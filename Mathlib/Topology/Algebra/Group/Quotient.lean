@@ -46,6 +46,12 @@ theorem isQuotientMap_mk (N : Subgroup G) : IsQuotientMap (mk : G → G ⧸ N) :
 theorem continuous_mk {N : Subgroup G} : Continuous (mk : G → G ⧸ N) :=
   continuous_quot_mk
 
+@[to_additive (attr := continuity, fun_prop)]
+theorem continuous_map {H : Type*} [TopologicalSpace H] [Group H] {N : Subgroup G} [N.Normal]
+    {M : Subgroup H} [M.Normal] {f : G →* H} {h : N ≤ M.comap f} (hf : Continuous f) :
+    Continuous (map N M f h) :=
+  (continuous_mk.comp hf).quotient_lift _
+
 /-- The quotient map `G → G ⧸ N` as a continuous monoid homomorphism. -/
 @[expose, to_additive QuotientTopAddGroup.mk
 /-- The quotient map `G → G ⧸ N` as a continuous additive monoid homomorphism. -/]
