@@ -174,11 +174,9 @@ theorem IsStrongLimit.univ : IsStrongLimit univ.{u, v} :=
 theorem small_iff_lift_mk_lt_univ {α : Type u} :
     Small.{v} α ↔ lift.{v + 1, u} #α < univ.{v, max u (v + 1)} := by
   rw [lt_univ']
-  constructor
-  · rintro ⟨β, e⟩
-    exact ⟨#β, lift_mk_eq.{u, _, v + 1}.2 e⟩
-  · rintro ⟨c, hc⟩
-    exact ⟨⟨c.out, lift_mk_eq.{u, _, v + 1}.1 (hc.trans (congr rfl c.mk_out.symm))⟩⟩
+  refine ⟨fun ⟨β, e⟩ ↦ ⟨#β, ?_⟩, fun ⟨c, hc⟩ ↦ ⟨c.out, ?_⟩⟩
+  · simpa [mk_liftEq]
+  · simpa [← mk_liftEq] using hc
 
 theorem small_of_lift_mk_le_lift {α : Type u} {c : Cardinal.{v}}
     (hα : lift.{v} #α ≤ lift.{u} c) : Small.{v} α := by

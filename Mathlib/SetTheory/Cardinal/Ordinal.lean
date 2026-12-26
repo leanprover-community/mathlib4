@@ -120,7 +120,7 @@ theorem card_nfpFamily_le {ι : Type v} {f : ι → Ordinal → Ordinal}
     (hf : ∀ i x, (f i x).card ≤ max c x.card) (o : Ordinal) :
     (nfpFamily f o).card ≤ max c o.card := by
   have : Small.{u} ι := small_of_lift_mk_le_lift hι
-  replace hι : #(Shrink.{u} ι) ≤ c := by rwa [← Cardinal.lift_le.{v}, Cardinal.lift_mk_shrink' ι]
+  replace hι : #(Shrink.{u} ι) ≤ c := by rwa [← Cardinal.lift_le.{v}, Cardinal.mk_shrink_liftEq ι]
   set σ := equivShrink (List ι) |>.symm
   rw [nfpFamily, ← Equiv.iSup_comp σ]
   apply card_iSup_le_sum_card (List.foldr f o <| σ ·) |>.trans <|

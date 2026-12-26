@@ -113,6 +113,7 @@ end Preorder
 section LinearOrder
 variable [LinearOrder α] [LinearOrder β] [LinearOrder γ]
 
+-- TODO: use `Cardinal.LiftEq`
 theorem lift_cof_congr_of_strictMono {f : α → β} (hf : StrictMono f) (hf' : IsCofinal (range f)) :
     lift.{v} (cof α) = lift.{u} (cof β) := by
   apply le_antisymm <;> rw [le_lift_cof_iff] <;> intro s hs
