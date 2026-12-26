@@ -301,6 +301,9 @@ def factorizationEquiv : ℕ+ ≃ { f : ℕ →₀ ℕ // ∀ p ∈ f.support, P
   left_inv := fun ⟨_, hx⟩ => PNat.eq <| prod_factorization_pow_eq_self hx.ne.symm
   right_inv := fun ⟨_, hf⟩ => Subtype.ext <| factorization_prod_pow_eq_self hf
 
+@[deprecated (since := "2026-12-26")] alias factorizationEquiv_symm_apply_coe :=
+  factorizationEquiv_symm_apply_val
+
 /-! ### Factorization and coprimes -/
 
 /-- For coprime `a` and `b`, the power of `p` in `a * b` is the sum of the powers in `a` and `b` -/
