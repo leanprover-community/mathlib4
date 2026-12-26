@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Complex.UnitDisc.HomeomorphHalfPlane
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
@@ -36,6 +37,11 @@ to the same properties of the corresponding maps to and from `ℂ`:
 In both cases, `M` is an arbitrary manifold. If `M` is a normed space, then one can use lemmas like
 `mdifferentiableAt_iff_differentiableAt` to further rewrite the statement in terms of
 differentiability in the sense of normed spaces.
+
+Finally, we define `Complex.UnitDisc.fromTangentSpace`,
+the canonical isomorphism between the tangent space at a point of the unit disc and `ℂ`,
+and use it to express manifold derivatives of maps to and from the unit disc
+in terms of derivatives of the corresponding maps to and from `ℂ`.
 -/
 
 public section
@@ -200,6 +206,133 @@ theorem mdifferentiable_coe_comp_iff :
   simp only [MDifferentiable, mdifferentiableAt_coe_comp_iff]
 
 end Codomain
+
+/-! ## Tangent space and the manifold derivative
+
+The tangent space to the unit disc at any point is canonically isomorphic to `ℂ`.
+We define this isomorphism as `Complex.UnitDisc.fromTangentSpace`,
+then use it to relate the manifold derivatives of maps to and from the unit disc
+to the derivatives of the corresponding maps to and from `ℂ`.
+-/
+
+section Tangent
+
+/-- The canonical identification between the tangent space to the unit disc at a point and `ℂ`.
+
+It is given by the derivative of the inclusion `𝔻 → ℂ`, see `Complex.UnitDisc.mvfderiv_coe`. -/
+noncomputable def fromTangentSpace (z : 𝔻) : TangentSpace 𝓘(ℂ) z ≃L[ℂ] ℂ :=
+  tangentSpaceCastModel 𝓘(ℂ) z
+
+section Codomain
+
+variable {f : M → 𝔻} {s : Set M} {x : M}
+
+theorem mvfderivWithin_coe_comp :
+    mvfderivWithin I (UnitDisc.coe ∘ f) s x =
+      (fromTangentSpace (f x)).toContinuousLinearMap ∘L mfderivWithin I 𝓘(ℂ) f s x := by
+  by_cases hf : MDifferentiableWithinAt I 𝓘(ℂ) f s x
+  · have hf' := mdifferentiableWithinAt_coe_comp_iff.mpr hf
+    rw [mvfderivWithin, mfderivWithin, mfderivWithin, ite_eq_left hf, ite_eq_left hf']
+    rfl
+  · have hf' := mt mdifferentiableWithinAt_coe_comp_iff.mp hf
+    rw [mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf',
+      mfderivWithin_zero_of_not_mdifferentiableWithinAt hf, ContinuousLinearMap.comp_zero]
+
+theorem mvfderiv_coe_comp :
+    mvfderiv I (UnitDisc.coe ∘ f) x =
+      (fromTangentSpace (f x)).toContinuousLinearMap ∘L mfderiv I 𝓘(ℂ) f x := by
+  rw [← mvfderivWithin_univ, ← mfderivWithin_univ, mvfderivWithin_coe_comp]
+
+theorem mfderivWithin_coe_comp :
+    mfderivWithin I 𝓘(ℂ) (UnitDisc.coe ∘ f) s x =
+      (NormedSpace.fromTangentSpace (𝕜 := ℂ) (f x : ℂ)).symm.toContinuousLinearMap ∘L
+        (fromTangentSpace (f x)).toContinuousLinearMap ∘L mfderivWithin I 𝓘(ℂ) f s x := by
+  rw [← mvfderivWithin_coe_comp]
+  rfl
+
+theorem mfderiv_coe_comp :
+    mfderiv I 𝓘(ℂ) (UnitDisc.coe ∘ f) x =
+      (NormedSpace.fromTangentSpace (𝕜 := ℂ) (f x : ℂ)).symm.toContinuousLinearMap ∘L
+        (fromTangentSpace (f x)).toContinuousLinearMap ∘L mfderiv I 𝓘(ℂ) f x := by
+  rw [← mvfderiv_coe_comp]
+  rfl
+
+@[simp]
+theorem mvfderivWithin_coe_comp_eq_zero_iff :
+    mvfderivWithin I (UnitDisc.coe ∘ f) s x = 0 ↔ mfderivWithin I 𝓘(ℂ) f s x = 0 := by
+  rw [mvfderivWithin_coe_comp]
+  refine ⟨fun h ↦ ContinuousLinearMap.ext fun v ↦ ?_, fun h ↦ by
+    rw [h, ContinuousLinearMap.comp_zero]⟩
+  simpa using congr($h v)
+
+@[simp]
+theorem mvfderiv_coe_comp_eq_zero_iff :
+    mvfderiv I (UnitDisc.coe ∘ f) x = 0 ↔ mfderiv I 𝓘(ℂ) f x = 0 := by
+  rw [← mvfderivWithin_univ, mvfderivWithin_coe_comp_eq_zero_iff, mfderivWithin_univ]
+
+end Codomain
+
+/-- The derivative of the inclusion `𝔻 → ℂ`
+is the canonical identification of the tangent space with `ℂ`. -/
+@[simp]
+theorem mvfderiv_coe (z : 𝔻) :
+    mvfderiv 𝓘(ℂ) UnitDisc.coe z = (fromTangentSpace z).toContinuousLinearMap := by
+  simpa using! mvfderiv_coe_comp (I := 𝓘(ℂ)) (f := id) (x := z)
+
+theorem mfderiv_coe (z : 𝔻) :
+    mfderiv 𝓘(ℂ) 𝓘(ℂ) UnitDisc.coe z =
+      (NormedSpace.fromTangentSpace (𝕜 := ℂ) (z : ℂ)).symm.toContinuousLinearMap ∘L
+        (fromTangentSpace z).toContinuousLinearMap := by
+  rw [← mvfderiv_coe]
+  rfl
+
+theorem mfderiv_ofComplex {z : ℂ} (hz : ‖z‖ < 1) :
+    mfderiv 𝓘(ℂ) 𝓘(ℂ) ofComplex z =
+      (fromTangentSpace (ofComplex z)).symm.toContinuousLinearMap ∘L
+        (NormedSpace.fromTangentSpace (𝕜 := ℂ) z).toContinuousLinearMap := by
+  have h : mvfderiv 𝓘(ℂ) (UnitDisc.coe ∘ ofComplex) z =
+      (NormedSpace.fromTangentSpace (𝕜 := ℂ) z).toContinuousLinearMap := by
+    rw [mvfderiv_eq_fderiv, (eventuallyEq_coe_comp_ofComplex hz).fderiv_eq, fderiv_id]
+    rfl
+  rw [← h, mvfderiv_coe_comp, ← ContinuousLinearMap.comp_assoc,
+    ContinuousLinearEquiv.coe_symm_comp_coe, ContinuousLinearMap.id_comp]
+
+section Domain
+
+theorem mfderiv_comp_ofComplex {f : 𝔻 → M} {z : ℂ} (hz : ‖z‖ < 1) :
+    mfderiv 𝓘(ℂ) I (f ∘ ofComplex) z =
+      mfderiv 𝓘(ℂ) I f (ofComplex z) ∘L
+        (fromTangentSpace (ofComplex z)).symm.toContinuousLinearMap ∘L
+          (NormedSpace.fromTangentSpace (𝕜 := ℂ) z).toContinuousLinearMap := by
+  rw [← mfderiv_ofComplex hz]
+  by_cases hf : MDifferentiableAt 𝓘(ℂ) I f (ofComplex z)
+  · exact mfderiv_comp z hf (mdifferentiableAt_ofComplex hz)
+  · have hf' : ¬MDifferentiableAt 𝓘(ℂ) I (f ∘ ofComplex) z := by
+      lift z to 𝔻 using hz
+      rwa [mdifferentiableAt_comp_ofComplex_iff, ← ofComplex_coe z]
+    rw [mfderiv_zero_of_not_mdifferentiableAt hf, mfderiv_zero_of_not_mdifferentiableAt hf',
+      ContinuousLinearMap.zero_comp]
+
+/-- The derivative of a map from the unit disc to a normed space,
+written in terms of the usual derivative of the corresponding map from `ℂ`. -/
+theorem mvfderiv_eq_fderiv_comp_ofComplex {f : 𝔻 → E} {z : 𝔻} :
+    mvfderiv 𝓘(ℂ) f z =
+      fderiv ℂ (f ∘ ofComplex) z ∘L (fromTangentSpace z).toContinuousLinearMap := by
+  have hf_eq : (f ∘ ofComplex) ∘ UnitDisc.coe = f := by ext; simp
+  by_cases hf : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ, E) f z
+  · have := mvfderiv_comp z (mdifferentiableAt_comp_ofComplex_iff.mpr hf) (mdifferentiable_coe z)
+    rw [hf_eq, mvfderiv_eq_fderiv, mfderiv_coe] at this
+    rw [this, ContinuousLinearMap.comp_assoc,
+      ← ContinuousLinearMap.comp_assoc _ _ (fromTangentSpace z).toContinuousLinearMap,
+      ContinuousLinearEquiv.coe_comp_coe_symm, ContinuousLinearMap.id_comp]
+  · have hf' : ¬DifferentiableAt ℂ (f ∘ ofComplex) z := by
+      rwa [← mdifferentiableAt_iff_differentiableAt, mdifferentiableAt_comp_ofComplex_iff]
+    rw [mvfderiv_zero_of_not_mdifferentiableAt hf, fderiv_zero_of_not_differentiableAt hf',
+      ContinuousLinearMap.zero_comp]
+
+end Domain
+
+end Tangent
 
 /-! ## Algebraic operations -/
 
