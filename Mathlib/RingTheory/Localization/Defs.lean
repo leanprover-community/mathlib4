@@ -788,14 +788,9 @@ theorem map_nonZeroDivisors_le [IsLocalization M S] :
 
 section MulSemiringAction
 
-variable {G A K : Type*} [Group G] [CommRing A] [MulSemiringAction G A]
-
-theorem _root_.nonZeroDivisors_le_comap_toRingHom (g : G) :
-    nonZeroDivisors A ≤ (nonZeroDivisors A).comap (MulSemiringAction.toRingHom G A g) :=
-  fun _ ↦ smul_mem_nonZeroDivisors g
-
-variable [CommRing K] [Algebra A K] [IsLocalization (nonZeroDivisors A) K] [MulSemiringAction G K]
-  [SMulDistribClass G A K]
+variable {G A K : Type*} [Group G] [CommSemiring A] [MulSemiringAction G A]
+  [CommSemiring K] [Algebra A K] [IsLocalization (nonZeroDivisors A) K]
+  [MulSemiringAction G K] [SMulDistribClass G A K]
 
 theorem map_toRingHom_apply (g : G) (x : K) :
     map K (MulSemiringAction.toRingHom G A g) (nonZeroDivisors_le_comap_toRingHom g) x = g • x :=

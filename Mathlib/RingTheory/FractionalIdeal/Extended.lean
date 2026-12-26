@@ -23,7 +23,7 @@ This file defines the extension of a fractional ideal along a ring homomorphism.
   sends a fractional ideal of `A` to a fractional ideal of `B`.
 * `FractionalIdeal.pointwiseMulSemiringAction`: an action of a group `G` on `R` by ring
   automorphisms induces an action on the fractional ideals of a fraction ring of `R`. It is an
-  instance in the `Pointwise` locale.
+  instance scoped to the `Pointwise` namespace.
 
 ## Main results
 
@@ -372,7 +372,7 @@ variable {R : Type*} [CommRing R] {G : Type*} [Group G] [MulSemiringAction G R]
 /-- The action of a group `G` on a commutative ring `R` by ring automorphisms induces an action
 on the fractional ideals of a fraction ring `K` of `R`, by extension of fractional ideals.
 
-This is available as an instance in the `Pointwise` locale. -/
+This is available as an instance scoped to the `Pointwise` namespace. -/
 @[instance_reducible]
 protected def pointwiseMulSemiringAction : MulSemiringAction G (FractionalIdeal R⁰ K) where
   smul g I := I.extended K (nonZeroDivisors_le_comap_toRingHom g)
@@ -407,6 +407,11 @@ theorem coeIdeal_smul (g : G) (I : Ideal R) :
 instance : CovariantClass G (FractionalIdeal R⁰ K) HSMul.hSMul LE.le :=
   ⟨fun _ _ _ ↦ extended_mono _ _⟩
 
+@[simp]
+theorem pointwise_smul_le_pointwise_smul_iff {g : G} {I J : FractionalIdeal R⁰ K} :
+    g • I ≤ g • J ↔ I ≤ J :=
+  ⟨fun h ↦ by simpa using smul_mono_right g⁻¹ h, fun h ↦ smul_mono_right g h⟩
+
 variable [MulSemiringAction G K] [SMulDistribClass G R K]
 
 theorem smul_mem_pointwise_smul (g : G) (x : K) (I : FractionalIdeal R⁰ K) :
@@ -417,6 +422,11 @@ theorem mem_pointwise_smul_iff_inv_smul_mem {g : G} {I : FractionalIdeal R⁰ K}
     x ∈ g • I ↔ g⁻¹ • x ∈ I :=
   ⟨fun h ↦ by simpa using smul_mem_pointwise_smul g⁻¹ _ _ h,
     fun h ↦ by simpa using smul_mem_pointwise_smul g _ _ h⟩
+
+@[simp]
+theorem smul_mem_pointwise_smul_iff {g : G} {I : FractionalIdeal R⁰ K} {x : K} :
+    g • x ∈ g • I ↔ x ∈ I := by
+  simp [mem_pointwise_smul_iff_inv_smul_mem]
 
 @[simp]
 theorem smul_spanSingleton (g : G) (x : K) :

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 public import Mathlib.Algebra.Regular.Basic
+public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.Algebra.Ring.Basic
 
 import Mathlib.Algebra.Regular.Opposite
@@ -66,6 +67,11 @@ theorem isRegular_iff_isUnit_of_finite : IsRegular r ↔ IsUnit r where
   mpr h := h.isRegular
 
 end Monoid
+
+theorem nonZeroDivisors_le_comap_toRingHom {G A : Type*} [Group G] [Semiring A]
+    [MulSemiringAction G A] (g : G) :
+    nonZeroDivisors A ≤ (nonZeroDivisors A).comap (MulSemiringAction.toRingHom G A g) :=
+  fun _ ↦ smul_mem_nonZeroDivisors g
 
 section Ring
 
