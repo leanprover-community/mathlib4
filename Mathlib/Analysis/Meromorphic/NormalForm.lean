@@ -444,7 +444,7 @@ composition with an analytic function of nonvanishing derivative, such as transl
 theorem meromorphicNFAt_comp_iff_of_deriv_ne_zero [CompleteSpace 𝕜] [CharZero 𝕜] {x : 𝕜}
     {g : 𝕜 → 𝕜} (hg : AnalyticAt 𝕜 g x) (hg' : deriv g x ≠ 0) :
     MeromorphicNFAt (f ∘ g) x ↔ MeromorphicNFAt f (g x) := by
-  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_of_deriv_ne_zero hg hg',
+  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_left_of_deriv_ne_zero hg hg',
     meromorphicAt_comp_iff_of_deriv_ne_zero hg hg',
     meromorphicOrderAt_comp_of_deriv_ne_zero hg hg']
 
