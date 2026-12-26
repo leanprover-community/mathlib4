@@ -203,11 +203,14 @@ theorem meromorphicOrderAt_ne_top {z : 𝕜} (d : 𝕜 → ℤ) :
 /--
 If `D` is a divisor, then the divisor of the factorized rational function equals `D`.
 -/
-theorem divisor {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
+theorem divisor_eq {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.support.Finite) :
     MeromorphicOn.divisor (factorizedRational D) U = D := by
   ext z
   by_cases hz : z ∈ U
   <;> simp [(meromorphicNFOn D U).meromorphicOn, hz, meromorphicOrderAt_eq D hD]
+
+@[deprecated (since := "2026-12-25")]
+protected alias divisor := divisor_eq
 
 theorem logDeriv_eq_sum {d : 𝕜 → ℤ} {s : Finset 𝕜} {x : 𝕜} (hx : d x = 0) (hs : d.support ⊆ s) :
     logDeriv (factorizedRational d) x = ∑ y ∈ s, d y / (x - y) := by
@@ -417,7 +420,7 @@ theorem MeromorphicOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicO
   · -- AnalyticOnNhd 𝕜 g U
     rw [← hg.divisor_nonneg_iff_analyticOnNhd, divisor_of_toMeromorphicNFOn (hφ.inv.smul h₁f),
       divisor_smul hφ.inv h₁f _ (fun z hz ↦ h₂f ⟨z, hz⟩), divisor_inv,
-      Function.FactorizedRational.divisor h₃f, neg_add_cancel]
+      divisor_eq h₃f, neg_add_cancel]
     intro z hz
     simpa [meromorphicOrderAt_inv] using meromorphicOrderAt_ne_top (divisor f U)
   · -- ∀ (u : ↑U), g ↑u ≠ 0
