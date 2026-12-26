@@ -63,7 +63,7 @@ theorem prime_of_lucasCheck {p a : ℕ} {factorization : List (ℕ × ℕ)}
     rcases hpow f hf with h2 | hne
     · exact absurd (ZMod.neg_one_eq_one_iff.mp (by rwa [h2, hneg] at h1)) (by lia)
     · apply hne
-      rw [powMod_def, ← ZMod.val_natCast, Nat.cast_pow, h1, ZMod.val_one'' (by lia)]
+      rw [powMod_def, ← ZMod.val_natCast, Nat.cast_pow, h1, ZMod.val_one_of_ne_one (by lia)]
 
 /-- A candidate witness of a Lucas certificate for a `p`, which is not recorded in the type. -/
 structure LucasWitness where

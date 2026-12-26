@@ -122,7 +122,8 @@ See `LinearMap.det` for a version that populates the basis non-computably.
 
 Although the `Trunc (Basis ι A M)` parameter makes it slightly more convenient to switch bases,
 there is no good way to generalize over universe parameters, so we can't fully state in `detAux`'s
-type that it does not depend on the choice of basis. Instead you can use the `detAux_def''` lemma,
+type that it does not depend on the choice of basis. Instead you can use the
+`detAux_eq_det_toMatrix` lemma,
 or avoid mentioning a basis at all using `LinearMap.det`.
 -/
 @[no_expose] def detAux : Trunc (Basis ι A M) → (M →ₗ[A] M) →* A :=
@@ -133,7 +134,7 @@ or avoid mentioning a basis at all using `LinearMap.det`.
 /--
 Unfold lemma for `detAux`.
 
-See also `detAux_def''` which allows you to vary the basis.
+See also `detAux_eq_det_toMatrix` which allows you to vary the basis.
 -/
 theorem detAux_mk (b : Basis ι A M) (f : M →ₗ[A] M) :
     LinearMap.detAux (Trunc.mk b) f = Matrix.det (LinearMap.toMatrix b b f) := (rfl)
@@ -145,7 +146,7 @@ theorem detAux_eq_det_toMatrix {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (b' : Basis ι' A M) (f : M →ₗ[A] M) :
     LinearMap.detAux tb f = Matrix.det (LinearMap.toMatrix b' b' f) := by
   induction tb using Trunc.induction_on with
-  | h b => rw [detAux_def', det_toMatrix_eq_det_toMatrix b b']
+  | h b => rw [detAux_mk, det_toMatrix_eq_det_toMatrix b b']
 
 @[deprecated (since := "2026-12-26")] alias detAux_def'' := LinearMap.detAux_eq_det_toMatrix
 
@@ -203,7 +204,7 @@ end
 theorem det_eq_det_toMatrix_of_finset [DecidableEq M] {s : Finset M} (b : Basis s A M)
     (f : M →ₗ[A] M) : LinearMap.det f = Matrix.det (LinearMap.toMatrix b b f) := by
   have : ∃ s : Finset M, Nonempty (Basis s A M) := ⟨s, ⟨b⟩⟩
-  rw [LinearMap.coe_det, dite_eq_left this, detAux_def'' _ b]
+  rw [LinearMap.coe_det, dite_eq_left this, detAux_eq_det_toMatrix _ b]
 
 @[simp]
 theorem det_toMatrix (b : Basis ι A M) (f : M →ₗ[A] M) :

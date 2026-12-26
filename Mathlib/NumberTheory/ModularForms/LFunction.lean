@@ -118,7 +118,7 @@ private lemma hasSum_Λ_of_qExpansion_isBigO {r : ℝ}
       Real.mul_rpow (Nat.cast_nonneg _) (show 0 ≤ 2 / h Γ by positivity), ← div_div]
     apply Summable.div_const
     apply summable_of_isBigO_nat (Real.summable_nat_rpow.mpr <| show r - s.re < -1 by linarith)
-    simp only [Real.rpow_sub' (Nat.cast_nonneg _) (show r - s.re ≠ 0 by linarith)]
+    simp only [Real.rpow_sub_of_sub_ne_zero (Nat.cast_nonneg _) (show r - s.re ≠ 0 by linarith)]
     apply IsBigO.mul _ (isBigO_refl _ _)
     simpa using hcoeff.norm_left
 

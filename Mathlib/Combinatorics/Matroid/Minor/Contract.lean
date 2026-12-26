@@ -607,7 +607,7 @@ lemma contract_delete_contract_delete (M : Matroid α) (C D C' D' : Set α) (h :
 and hence a less simple RHS. -/
 lemma delete_contract_delete' (M : Matroid α) (D C D' : Set α) :
     M ＼ D ／ C ＼ D' = M ／ (C \ D) ＼ (D ∪ D') := by
-  rw [delete_contract_comm', delete_delete]
+  rw [delete_contract_eq_contract_sdiff_delete, delete_delete]
 
 lemma delete_contract_delete (M : Matroid α) (D C D' : Set α) (h : Disjoint C D) :
     M ＼ D ／ C ＼ D' = M ／ C ＼ (D ∪ D') := by

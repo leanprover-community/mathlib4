@@ -99,9 +99,7 @@ theorem intValuationDef_if_neg {r : R} (hr : r ≠ 0) :
         (-(Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {r} : Ideal R)).factors : ℤ) :=
   ite_eq_right hr
 
-/-- The `v`-adic valuation of `0 : R` equals 0. -/
-theorem intValuation.map_zero' : v.intValuationDef 0 = 0 :=
-  v.intValuationDef_if_pos rfl
+@[deprecated (since := "2026-12-26")] alias intValuation.map_zero' := intValuationDef_zero
 
 /-- The `v`-adic valuation of `1 : R` equals 1. -/
 theorem intValuationDef_one : v.intValuationDef 1 = 1 := by
@@ -177,10 +175,10 @@ alias intValuation.map_add_le_max' := IsDedekindDomain.HeightOneSpectrum.intValu
 /-- The `v`-adic valuation on `R`. -/
 def intValuation : Valuation R ℤᵐ⁰ where
   toFun := v.intValuationDef
-  map_zero' := intValuation.map_zero' v
-  map_one' := intValuation.map_one' v
-  map_mul' := intValuation.map_mul' v
-  map_add_le_max' := intValuation.map_add_le_max' v
+  map_zero' := intValuationDef_zero v
+  map_one' := intValuationDef_one v
+  map_mul' := intValuationDef_mul v
+  map_add_le_max' := intValuationDef_add_le_max v
 
 theorem intValuation_apply {r : R} (v : IsDedekindDomain.HeightOneSpectrum R) :
     intValuation v r = intValuationDef v r := rfl

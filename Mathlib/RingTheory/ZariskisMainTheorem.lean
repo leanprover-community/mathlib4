@@ -642,7 +642,7 @@ lemma ZariskisMainProperty.of_finiteType_of_weaklyQuasiFiniteAt.{u, v}
     {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
     (p : Ideal S) [p.IsPrime] [Algebra.WeaklyQuasiFiniteAt R p] : ZariskisMainProperty R p := by
-  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp ‹_›
+  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial_fin.mp ‹_›
   have : Small.{u} S := small_of_surjective hf
   have := ZariskisMainProperty.of_algHom_mvPolynomial (p.comap (Shrink.algEquiv R S).toRingHom)
     ((Shrink.algEquiv R S).symm.toAlgHom.comp f)

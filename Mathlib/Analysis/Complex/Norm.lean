@@ -66,9 +66,9 @@ private theorem norm_neg_aux (z : ℂ) : ‖-z‖ = ‖z‖ := by
 instance instNormedAddCommGroup : NormedAddCommGroup ℂ :=
   AddGroupNorm.toNormedAddCommGroup
   { toFun := norm
-    map_zero' := Complex.norm_map_zero'
-    add_le' := Complex.norm_add_le'
-    neg' := Complex.norm_neg'
+    map_zero' := by exact norm_zero_aux
+    add_le' := by exact norm_add_le_aux
+    neg' := by exact norm_neg_aux
     eq_zero_of_map_eq_zero' := fun _ ↦ Complex.norm_eq_zero_iff.mp }
 
 @[deprecated (since := "2026-12-26")] protected alias norm_add_le' := _root_.norm_add_le

@@ -98,6 +98,10 @@ theorem Fin.univ_succAbove (n : ℕ) (p : Fin (n + 1)) :
     Finset.univ.image l.get = l.toFinset := by
   simp [univ_image_def]
 
+@[simp] theorem Fin.univ_image_getElem [DecidableEq α] (l : List α) :
+    Finset.univ.image (fun i : Fin l.length => l[(i : Nat)]) = l.toFinset := by
+  simp only [univ_image_def, List.ofFn_getElem]
+
 @[simp] theorem Fin.univ_image_apply_getElem [DecidableEq β] (l : List α) (f : α → β) :
     Finset.univ.image (fun i : Fin l.length => f l[(i : Nat)]) = (l.map f).toFinset := by
   simp only [univ_image_def, List.ofFn_getElem_eq_map]

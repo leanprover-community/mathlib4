@@ -99,7 +99,7 @@ lemma FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat
     [Module.FaithfullyFlat R T] [Algebra.FinitePresentation T (T ⊗[R] S)] :
     Algebra.FinitePresentation R S := by
   have : Algebra.FiniteType R S := .of_finiteType_tensorProduct_of_faithfullyFlat T
-  rw [Algebra.FiniteType.iff_quotient_mvPolynomial''] at this
+  rw [Algebra.FiniteType.iff_quotient_mvPolynomial_fin] at this
   obtain ⟨n, f, hf⟩ := this
   have : Module.FaithfullyFlat (MvPolynomial (Fin n) R) (T ⊗[R] MvPolynomial (Fin n) R) :=
     .of_linearEquiv (MvPolynomial (Fin n) R) (MvPolynomial (Fin n) R ⊗[R] T)

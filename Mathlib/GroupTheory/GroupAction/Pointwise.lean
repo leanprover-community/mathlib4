@@ -56,10 +56,10 @@ theorem Set.MapsTo.smul_setₛₗ (hst : MapsTo f s t) (c : M) : MapsTo f (c •
 theorem smul_preimage_set_subsetₛₗ (f : F) (c : M) (t : Set β) : c • f ⁻¹' t ⊆ f ⁻¹' (σ c • t) :=
   ((mapsTo_preimage f t).smul_setₛₗ c).subset_preimage
 
-/-- General version of `preimage_smul_setₛₗ`.
+/-- General version of `IsUnit.preimage_smul_setₛₗ`.
 This version assumes that the scalar multiplication by `c` is surjective
 while the scalar multiplication by `σ c` is injective. -/
-@[to_additive /-- General version of `preimage_vadd_setₛₗ`.
+@[to_additive /-- General version of `IsAddUnit.preimage_vadd_setₛₗ`.
 This version assumes that the vector addition of `c` is surjective
 while the vector addition of `σ c` is injective. -/]
 theorem preimage_smul_setₛₗ {c : M}

@@ -421,7 +421,8 @@ variable {F}
 @[simp]
 theorem finInsepDegree_bot_of_isScalarTower :
     finInsepDegree F (⊥ : IntermediateField E K) = finInsepDegree F E := by
-  simpa only [Cardinal.toNat_lift] using! congr($(lift_insepDegree_bot' F E K).toNat)
+  simpa only [Cardinal.toNat_lift] using!
+    congr($(lift_insepDegree_bot_of_isScalarTower F E K).toNat)
 
 @[deprecated (since := "2026-12-26")]
 alias finInsepDegree_bot' := IntermediateField.finInsepDegree_bot_of_isScalarTower

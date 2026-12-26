@@ -480,7 +480,7 @@ theorem mulShift_natCast_apply (ψ : AddChar R M) (n : ℕ) (x : R) : mulShift �
 /-- If `n` is a natural number, then `ψ ^ n = mulShift ψ n`. -/
 theorem pow_mulShift (ψ : AddChar R M) (n : ℕ) : ψ ^ n = mulShift ψ n := by
   ext x
-  rw [pow_apply, ← mulShift_spec']
+  rw [pow_apply, ← mulShift_natCast_apply]
 
 /-- The product of `mulShift ψ r` and `mulShift ψ s` is `mulShift ψ (r + s)`. -/
 theorem mulShift_mul (ψ : AddChar R M) (r s : R) :

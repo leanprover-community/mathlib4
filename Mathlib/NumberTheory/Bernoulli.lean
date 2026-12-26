@@ -179,7 +179,7 @@ theorem bernoulli'PowerSeries_mul_exp_sub_one :
     simpa [map_sum, Nat.factorial] using congr(algebraMap ℚ A $this)
   apply eq_inv_of_mul_eq_one_left
   rw [sum_mul]
-  convert bernoulli'_spec' n using 1
+  convert bernoulli'_spec_antidiagonal n using 1
   apply sum_congr rfl
   simp_rw [mem_antidiagonal]
   rintro ⟨i, j⟩ rfl
@@ -283,7 +283,7 @@ theorem bernoulli_spec_antidiagonal (n : ℕ) :
   have h₁ : (1, n) ∈ antidiagonal n.succ := by simp [mem_antidiagonal, add_comm]
   have h₃ : (1 + n).choose n = n + 1 := by simp [add_comm]
   -- key equation: the corresponding fact for `bernoulli'`
-  have H := bernoulli'_spec' n.succ
+  have H := bernoulli'_spec_antidiagonal n.succ
   -- massage it to match the structure of the goal, then convert piece by piece
   rw [sum_eq_add_sum_sdiff_singleton_of_mem h₁] at H ⊢
   apply add_eq_of_eq_sub'
@@ -313,7 +313,8 @@ theorem bernoulliPowerSeries_mul_exp_sub_one : bernoulliPowerSeries A * (exp A -
   have hfact : ∀ m, (m ! : ℚ) ≠ 0 := fun m => mod_cast factorial_ne_zero m
   have hite2 : ite (n.succ = 0) 1 0 = (0 : ℚ) := ite_eq_right n.succ_ne_zero
   simp only [CharP.cast_eq_zero, zero_add, inv_one, map_one, sub_self, mul_zero]
-  rw [← map_zero (algebraMap ℚ A), ← zero_div (n.succ ! : ℚ), ← hite2, ← bernoulli_spec', sum_div]
+  rw [← map_zero (algebraMap ℚ A), ← zero_div (n.succ ! : ℚ), ← hite2,
+    ← bernoulli_spec_antidiagonal, sum_div]
   refine congr_arg (algebraMap ℚ A) (sum_congr rfl fun x h => eq_div_of_mul_eq (hfact n.succ) ?_)
   rw [mem_antidiagonal] at h
   rw [← h, add_choose, cast_div_charZero (factorial_mul_factorial_dvd_factorial_add _ _)]
