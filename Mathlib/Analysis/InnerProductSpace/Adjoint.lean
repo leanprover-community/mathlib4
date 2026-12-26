@@ -942,7 +942,6 @@ lemma conjStarAlgEquiv_comp_adjoint {G : Type*} [NormedAddCommGroup G] [InnerPro
     e.conjStarAlgEquiv (T ∘L S.adjoint) = (e ∘L T) ∘L (e ∘L S).adjoint := by
   simp [adjoint_comp, conjStarAlgEquiv_apply, comp_assoc]
 
-@[simp]
 lemma adjoint_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
     (e.conjStarAlgEquiv x).adjoint = e.conjStarAlgEquiv x.adjoint :=
   (map_star e.conjStarAlgEquiv x).symm
