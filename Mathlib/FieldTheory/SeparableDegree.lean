@@ -182,7 +182,8 @@ variable {F}
 variable [Algebra E K] [IsScalarTower F E K]
 
 @[simp]
-theorem finSepDegree_bot' : finSepDegree F (⊥ : IntermediateField E K) = finSepDegree F E :=
+theorem finSepDegree_bot_of_isScalarTower :
+    finSepDegree F (⊥ : IntermediateField E K) = finSepDegree F E :=
   finSepDegree_eq_of_equiv _ _ _ ((botEquiv E K).restrictScalars F)
 
 @[simp]

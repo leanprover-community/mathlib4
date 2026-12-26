@@ -142,7 +142,7 @@ theorem iff_quotient_mvPolynomial :
 
 /-- An algebra is finitely generated if and only if it is a quotient
 of a polynomial ring whose variables are indexed by a fintype. -/
-theorem iff_quotient_freeAlgebra' : FiniteType R A ↔
+theorem iff_quotient_freeAlgebra_fintype : FiniteType R A ↔
     ∃ (ι : Type uA) (_ : Fintype ι) (f : FreeAlgebra R ι →ₐ[R] A), Surjective f := by
   constructor
   · rw [iff_quotient_freeAlgebra]
@@ -154,7 +154,7 @@ theorem iff_quotient_freeAlgebra' : FiniteType R A ↔
 
 /-- A commutative algebra is finitely generated if and only if it is a quotient
 of a polynomial ring whose variables are indexed by a fintype. -/
-theorem iff_quotient_mvPolynomial' : FiniteType R S ↔
+theorem iff_quotient_mvPolynomial_fintype : FiniteType R S ↔
     ∃ (ι : Type uS) (_ : Fintype ι) (f : MvPolynomial ι R →ₐ[R] S), Surjective f := by
   constructor
   · rw [iff_quotient_mvPolynomial]
@@ -166,7 +166,7 @@ theorem iff_quotient_mvPolynomial' : FiniteType R S ↔
 
 /-- A commutative algebra is finitely generated if and only if it is a quotient of a polynomial ring
 in `n` variables. -/
-theorem iff_quotient_mvPolynomial'' :
+theorem iff_quotient_mvPolynomial_fin :
     FiniteType R S ↔ ∃ (n : ℕ) (f : MvPolynomial (Fin n) R →ₐ[R] S), Surjective f := by
   constructor
   · rw [iff_quotient_mvPolynomial']

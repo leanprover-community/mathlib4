@@ -52,13 +52,13 @@ Explicitly, if `f/g ∈ F(t)` is a nonzero quotient of polynomials, its valuatio
 def inftyValuationDef (r : RatFunc F) : ℤᵐ⁰ :=
   if r = 0 then 0 else exp r.intDegree
 
-theorem InftyValuation.map_zero' : inftyValuationDef F 0 = 0 :=
+theorem inftyValuationDef_zero : inftyValuationDef F 0 = 0 :=
   ite_eq_left rfl
 
-theorem InftyValuation.map_one' : inftyValuationDef F 1 = 1 :=
+theorem inftyValuationDef_one : inftyValuationDef F 1 = 1 :=
   (ite_eq_right one_ne_zero).trans <| by simp
 
-theorem InftyValuation.map_mul' (x y : RatFunc F) :
+theorem inftyValuationDef_mul (x y : RatFunc F) :
     inftyValuationDef F (x * y) = inftyValuationDef F x * inftyValuationDef F y := by
   rw [inftyValuationDef, inftyValuationDef, inftyValuationDef]
   by_cases hx : x = 0
@@ -67,7 +67,7 @@ theorem InftyValuation.map_mul' (x y : RatFunc F) :
     · rw [hy, mul_zero, ite_eq_left (Eq.refl _), mul_zero]
     · simp_all [RatFunc.intDegree_mul]
 
-theorem InftyValuation.map_add_le_max' (x y : RatFunc F) :
+theorem inftyValuationDef_add_le_max (x y : RatFunc F) :
     inftyValuationDef F (x + y) ≤ max (inftyValuationDef F x) (inftyValuationDef F y) := by
   unfold inftyValuationDef
   have := @RatFunc.intDegree_add_le F

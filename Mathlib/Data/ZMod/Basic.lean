@@ -71,15 +71,15 @@ theorem val_zero : ∀ {n}, (0 : ZMod n).val = 0
   | _ + 1 => rfl
 
 @[simp]
-theorem val_one' : (1 : ZMod 0).val = 1 :=
+theorem val_one_zmod_zero : (1 : ZMod 0).val = 1 :=
   rfl
 
 @[simp]
-theorem val_neg' {n : ZMod 0} : (-n).val = n.val :=
+theorem val_neg_zmod_zero {n : ZMod 0} : (-n).val = n.val :=
   Int.natAbs_neg n
 
 @[simp]
-theorem val_mul' {m n : ZMod 0} : (m * n).val = m.val * n.val :=
+theorem val_mul_zmod_zero {m n : ZMod 0} : (m * n).val = m.val * n.val :=
   Int.natAbs_mul m n
 
 @[simp]
@@ -645,7 +645,7 @@ theorem val_one (n : ℕ) [Fact (1 < n)] : (1 : ZMod n).val = 1 := by
   rw [val_one_eq_one_mod]
   exact Nat.mod_eq_of_lt Fact.out
 
-lemma val_one'' : ∀ {n}, n ≠ 1 → (1 : ZMod n).val = 1
+lemma val_one_of_ne_one : ∀ {n}, n ≠ 1 → (1 : ZMod n).val = 1
   | 0, _ => rfl
   | 1, hn => by cases hn rfl
   | n + 2, _ =>

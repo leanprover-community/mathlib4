@@ -32,7 +32,7 @@ namespace MeasureTheory.Measure
 def count : Measure α :=
   sum dirac
 
-@[simp] lemma count_ne_zero' [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
+@[simp] lemma count_ne_zero_of_nonempty [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
 
 @[deprecated (since := "2026-11-23")] alias count_ne_zero'' := MeasureTheory.Measure.count_ne_zero'
 

@@ -39,12 +39,12 @@ instance : FloorRing ℚ :=
 /--
 This variant of `floor_def` uses the `Int.floor` (for any `FloorRing`) rather than `Rat.floor`.
 -/
-protected theorem floor_def' {q : ℚ} : ⌊q⌋ = q.num / q.den := Rat.floor_def q
+protected theorem intFloor_def {q : ℚ} : ⌊q⌋ = q.num / q.den := Rat.floor_def q
 
 /--
 This variant of `ceil_def` uses the `Int.ceil` (for any `FloorRing`) rather than `Rat.ceil`.
 -/
-protected theorem ceil_def' (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
+protected theorem intCeil_def (q : ℚ) : ⌈q⌉ = -(-q.num / ↑q.den) := by
   change -⌊-q⌋ = _
   rw [Rat.floor_def', neg_num, neg_den]
 

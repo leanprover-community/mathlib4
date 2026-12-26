@@ -117,7 +117,7 @@ lemma pointSmallEtaleFiberObjToPreimage_surjective (X : S.Etale) :
   refine ⟨Over.homMk (l ≫ X.hom.fiberι t) ?_, rfl⟩
   simp [X.hom.fiber_fac, reassoc_of% hl]
 
-lemma isConservative_pointSmallEtale
+lemma isConservativeFamilyOfPoints_pointSmallEtale
     {ι : Type*} {S : Scheme.{u}}
     {Ω : ι → Type u} [∀ i, Field (Ω i)] [∀ i, IsSepClosed (Ω i)]
     (s : ∀ i, Spec (.of (Ω i)) ⟶ S)
@@ -141,7 +141,7 @@ lemma isConservative_pointSmallEtale
     obtain ⟨W, g, ⟨Z, p, _, ⟨a⟩, rfl⟩, y, rfl⟩ := hR ⟨_, ⟨i⟩⟩ x'
     exact ⟨a, (pointSmallEtaleFiberObjToPreimage (s i) hi (y ≫ p.hom)).val, rfl⟩)
 
-lemma isConservativeFamilyOfPoints_pointSmallEtale' (S : Scheme.{u}) :
+lemma isConservativeFamilyOfPoints_pointSmallEtale_separableClosure (S : Scheme.{u}) :
     (ObjectProperty.ofObj (fun (s : S) ↦ pointSmallEtale
       ((SpecToEquivOfField (SeparableClosure (S.residueField s)) _).invFun
         ⟨s, CommRingCat.ofHom

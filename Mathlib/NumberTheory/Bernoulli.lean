@@ -97,7 +97,7 @@ theorem bernoulli'_spec (n : ℕ) :
     neg_eq_zero]
   exact Finset.sum_eq_zero (fun x hx => by rw [choose_symm (le_of_lt (mem_range.1 hx)), sub_self])
 
-theorem bernoulli'_spec' (n : ℕ) :
+theorem bernoulli'_spec_antidiagonal (n : ℕ) :
     (∑ k ∈ antidiagonal n, ((k.1 + k.2).choose k.2 : ℚ) / (k.2 + 1) * bernoulli' k.1) = 1 := by
   refine ((sum_antidiagonal_eq_sum_range_succ_mk _ n).trans ?_).trans (bernoulli'_spec n)
   refine sum_congr rfl fun x hx => ?_
@@ -272,7 +272,7 @@ theorem sum_bernoulli (n : ℕ) :
       zero_add, choose_one_right, cast_succ, bernoulli'_one]
     ring
 
-theorem bernoulli_spec' (n : ℕ) :
+theorem bernoulli_spec_antidiagonal (n : ℕ) :
     (∑ k ∈ antidiagonal n, ((k.1 + k.2).choose k.2 : ℚ) / (k.2 + 1) * bernoulli k.1) =
       if n = 0 then 1 else 0 := by
   cases n with | zero => simp | succ n =>

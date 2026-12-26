@@ -69,13 +69,14 @@ theorem HasSeparableContraction.isSeparableContraction :
     IsSeparableContraction q f hf.contraction := Classical.choose_spec hf
 
 /-- The separable degree divides the degree, in function of the exponential characteristic of F. -/
-theorem IsSeparableContraction.dvd_degree' {g} (hf : IsSeparableContraction q f g) :
+theorem IsSeparableContraction.exists_natDegree_mul_pow_eq {g} (hf : IsSeparableContraction q f g) :
     ∃ m : ℕ, g.natDegree * q ^ m = f.natDegree := by
   obtain ⟨m, rfl⟩ := hf.2
   use m
   rw [natDegree_expand]
 
-theorem HasSeparableContraction.dvd_degree' : ∃ m : ℕ, hf.degree * q ^ m = f.natDegree :=
+theorem HasSeparableContraction.exists_degree_mul_pow_eq :
+    ∃ m : ℕ, hf.degree * q ^ m = f.natDegree :=
   (Classical.choose_spec hf).dvd_degree'
 
 /-- The separable degree divides the degree. -/

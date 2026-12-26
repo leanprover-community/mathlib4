@@ -472,7 +472,7 @@ theorem inv_mulShift (ψ : AddChar R M) : ψ⁻¹ = mulShift ψ (-1) := by
   rw [inv_apply, mulShift_apply, neg_mul, one_mul]
 
 /-- If `n` is a natural number, then `mulShift ψ n x = (ψ x) ^ n`. -/
-theorem mulShift_spec' (ψ : AddChar R M) (n : ℕ) (x : R) : mulShift ψ n x = ψ x ^ n := by
+theorem mulShift_natCast_apply (ψ : AddChar R M) (n : ℕ) (x : R) : mulShift ψ n x = ψ x ^ n := by
   rw [mulShift_apply, ← nsmul_eq_mul, map_nsmul_eq_pow]
 
 /-- If `n` is a natural number, then `ψ ^ n = mulShift ψ n`. -/

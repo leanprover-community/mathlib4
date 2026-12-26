@@ -296,7 +296,7 @@ alias ContinuousOn.exists_isMinOn' := ContinuousOn.exists_isMinOn
 
 /-- The **extreme value theorem**: if a function `f` is continuous on a closed set `s` and it is
 smaller than a value in its image away from compact sets, then it has a maximum on this set. -/
-theorem ContinuousOn.exists_isMaxOn' [ClosedIciTopology α] {s : Set X} {f : X → α}
+theorem ContinuousOn.exists_isMaxOn [ClosedIciTopology α] {s : Set X} {f : X → α}
     (hf : ContinuousOn f s) (hsc : IsClosed s) {x₀ : X} (h₀ : x₀ ∈ s)
     (hc : ∀ᶠ x in cocompact X ⊓ 𝓟 s, f x ≤ f x₀) : ∃ x ∈ s, IsMaxOn f s x :=
   ContinuousOn.exists_isMinOn (α := αᵒᵈ) hf hsc h₀ hc

@@ -402,7 +402,7 @@ theorem _root_.MeasureTheory.nullMeasurable_iff_eventuallyMeasurable (f : α →
 protected theorem _root_.Measurable.nullMeasurable (h : Measurable f) : NullMeasurable f μ :=
   h.eventuallyMeasurable
 
-protected theorem NullMeasurable.measurable' (h : NullMeasurable f μ) :
+protected theorem NullMeasurable.measurable_nullMeasurableSpace (h : NullMeasurable f μ) :
     @Measurable (NullMeasurableSpace α μ) β _ _ f :=
   h
 
