@@ -246,7 +246,7 @@ protected theorem isLocalHomeomorphOn (hf : IsCoveringMapOn f s) :
   let e := (hf (f x) hx).toTrivialization
   have h := (hf (f x) hx).mem_toTrivialization_baseSet
   let he := e.mem_source.2 h
-  refine
+  exact
     ⟨e.toOpenPartialHomeomorph.trans
         { toFun := fun p => p.1
           invFun := fun p => ⟨p, x, rfl⟩
@@ -519,8 +519,6 @@ theorem IsClosedMap.isEvenlyCovered_of_openPartialHomeomorph [T2Space E] {x : X}
     (hf : IsClosedMap f) (fin : (f ⁻¹' {x}).Finite)
     (h : ∀ e ∈ f ⁻¹' {x}, ∃ φ : OpenPartialHomeomorph E X, e ∈ φ.source ∧ φ = f) :
     IsEvenlyCovered f x (f ⁻¹' {x}) := by
-  have : DiscreteTopology (f ⁻¹' {x}) :=
-    (IsDiscrete.of_openPartialHomeomorph f subset_rfl h).to_subtype
   /- for each preimage e of x, choose a homeomorphism φₑ
     from a neighborhood of e to its image -/
   choose φ hφ using fun e : f ⁻¹' {x} ↦ h e e.property

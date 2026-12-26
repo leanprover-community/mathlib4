@@ -119,7 +119,7 @@ theorem cotangentIdeal_square (I : Ideal R) : I.cotangentIdeal ^ 2 = ⊥ := by
   rw [eq_bot_iff, pow_two I.cotangentIdeal, ← smul_eq_mul]
   intro x hx
   refine Submodule.smul_induction_on hx ?_ ?_
-  · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩; apply (Submodule.Quotient.eq _).mpr _
+  · rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩; apply (Submodule.Quotient.eq _).mpr _
     rw [sub_zero, pow_two]; exact Ideal.mul_mem_mul hx hy
   · intro x y hx hy; exact add_mem hx hy
 
@@ -181,7 +181,7 @@ theorem _root_.AlgHom.ker_kerSquareLift (f : A →ₐ[R] B) :
     f.kerSquareLift.ker = f.ker.cotangentIdeal := by
   apply le_antisymm
   · intro x hx; obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x; exact ⟨x, hx, rfl⟩
-  · rintro _ ⟨x, hx, rfl⟩; exact hx
+  · rintro - ⟨x, hx, rfl⟩; exact hx
 
 instance Algebra.kerSquareLift : Algebra (R ⧸ (RingHom.ker (algebraMap R A) ^ 2)) A :=
   (Algebra.ofId R A).kerSquareLift.toAlgebra
@@ -422,7 +422,6 @@ lemma Ideal.mapCotangent_ker_of_surjective (surj : Function.Surjective (algebraM
   have eqmap := Ideal.eq_map_of_comap_eq_ker_sup _ surj eq
   refine le_antisymm (fun x hx ↦ ?_) ?_
   · rcases J.toCotangent_surjective x with ⟨x', hx'⟩
-    have : Function.Surjective (Algebra.ofId A B) := surj
     simp only [← hx', LinearMap.mem_ker, Ideal.mapCotangent_toCotangent,
       Ideal.toCotangent_eq_zero, eqmap, Algebra.ofId_apply] at hx
     rw [← Ideal.map_pow, ← Ideal.mem_comap, Ideal.comap_map_of_surjective' _ surj] at hx
