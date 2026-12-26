@@ -349,9 +349,8 @@ theorem Set.Countable.isLindelof_biUnion {s : Set ι} {f : ι → Set X} (hs : s
   choose! r hr using iSets
   use ⋃ i ∈ s, r i
   constructor
-  · refine (Countable.biUnion_iff hs).mpr ?h.left.a
-    exact fun s hs ↦ (hr s hs).1
-  · refine iUnion₂_subset ?h.right.h
+  · exact (Countable.biUnion_iff hs).mpr fun s hs ↦ (hr s hs).1
+  · refine iUnion₂_subset ?_
     intro i is
     simp only [mem_iUnion, exists_prop, iUnion_exists, biUnion_and']
     intro x hx
@@ -389,7 +388,7 @@ theorem Set.Finite.isLindelof (hs : s.Finite) : IsLindelof s :=
 theorem IsLindelof.countable_of_discrete [DiscreteTopology X] (hs : IsLindelof s) :
     s.Countable := by
   have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp [nhds_discrete]
-  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, _, hssubt⟩
+  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, -, hssubt⟩
   rw [biUnion_of_singleton] at hssubt
   exact ht.mono hssubt
 
@@ -604,7 +603,7 @@ theorem isLindelof_diagonal [LindelofSpace X] : IsLindelof (diagonal X) :=
 theorem Topology.IsInducing.isLindelof_iff {f : X → Y} (hf : IsInducing f) :
     IsLindelof s ↔ IsLindelof (f '' s) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot _ F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 
@@ -717,6 +716,12 @@ theorem HereditarilyLindelofSpace.isLindelof [HereditarilyLindelofSpace X] (s : 
   apply HereditarilyLindelofSpace.isHereditarilyLindelof_univ
   exact subset_univ s
 
+/-- Any set in a hereditarily Lindelöf space is a Lindelöf set.
+
+This is a version of `HereditarilyLindelofSpace.isLindelof` that can be used with dot notation. -/
+protected theorem Set.isLindelof [HereditarilyLindelofSpace X] (s : Set X) : IsLindelof s :=
+  HereditarilyLindelofSpace.isLindelof s
+
 theorem HereditarilyLindelofSpace.of_forall_isOpen (H : ∀ s : Set X, IsOpen s → IsLindelof s) :
     HereditarilyLindelofSpace X := by
   refine ⟨fun s _ ↦ isLindelof_of_countable_subcover fun U U_open hU ↦ ?_⟩
@@ -745,7 +750,7 @@ the union of a family of open sets is equal to the union of a countable subfamil
 theorem exists_countable_biUnion_eq_iUnion_of_isOpen {U : ι → Set X} (hU : ∀ i, IsOpen (U i)) :
     ∃ t : Set ι, t.Countable ∧ ⋃ i ∈ t, U i = ⋃ i, U i :=
   let ⟨t, htc, ht⟩ :=
-    (HereditarilyLindelofSpace.isLindelof (⋃ i, U i)).elim_countable_subcover U hU Subset.rfl
+    (⋃ i, U i).isLindelof.elim_countable_subcover U hU Subset.rfl
   ⟨t, htc, (iUnion₂_subset_iUnion _ _).antisymm ht⟩
 
 /-- In a hereditarily Lindelöf space, the union of a family of open sets indexed by `i ∈ s`
@@ -806,21 +811,14 @@ lemma IsTopologicalBasis.exists_countable_biUnion_of_isOpen [HereditarilyLindelo
   have A : ∀ x ∈ u, ∃ a ∈ t, x ∈ a ∧ a ⊆ u :=
     fun x hx ↦ ht.exists_subset_of_mem_open hx hu
   choose! a hat xa au using A
-  obtain ⟨T, T_count, hT⟩ : ∃ T : Set u, T.Countable ∧ ⋃ i ∈ T, a i = ⋃ (i : u), a i := by
-    apply exists_countable_biUnion_eq_iUnion_of_isOpen
-    rintro ⟨x, hx⟩
-    exact ht.isOpen (hat x hx)
-  refine ⟨(fun (x : u) ↦ a x) '' T, ?_, T_count.image _, ?_⟩
-  · simp only [image_subset_iff]
-    rintro ⟨x, xu⟩ -
-    exact hat x xu
-  rw [biUnion_image, hT]
-  apply Subset.antisymm
-  · intro x hx
-    simp
-    grind
-  · simp
-    grind
+  obtain ⟨T, hTu, T_count, hT⟩ : ∃ T ⊆ u, T.Countable ∧ ⋃ i ∈ T, a i = ⋃ i ∈ u, a i :=
+    exists_countable_biUnion_eq_biUnion_of_isOpen fun x hx ↦  ht.isOpen (hat x hx)
+  refine ⟨a '' T, ?_, T_count.image _, ?_⟩
+  · rw [← mapsTo_iff_image_subset]
+    exact fun x xT ↦ hat x (hTu xT)
+  · rw [biUnion_image, hT]
+    ext x
+    grind [mem_iUnion]
 
 /-- In a second countable topological space, any topological basis contains a countable subset
 which is also a topological basis. -/
@@ -909,7 +907,7 @@ theorem TopologicalSpace.countable_cover_nhds [SecondCountableTopology X] {f : X
   (since := "2026-12-25")]
 theorem TopologicalSpace.countable_cover_nhdsWithin [SecondCountableTopology X] {f : X → Set X}
     {s : Set X} (hf : ∀ x ∈ s, f x ∈ 𝓝[s] x) : ∃ t ⊆ s, t.Countable ∧ s ⊆ ⋃ x ∈ t, f x :=
-  let ⟨t, htc, hts, ht⟩ := (HereditarilyLindelofSpace.isLindelof s).elim_nhdsWithin_subcover f hf
+  let ⟨t, htc, hts, ht⟩ := s.isLindelof.elim_nhdsWithin_subcover f hf
   ⟨t, hts, htc, ht⟩
 
 @[deprecated exists_countable_biUnion_eq_iUnion_of_isOpen +typeChanged
