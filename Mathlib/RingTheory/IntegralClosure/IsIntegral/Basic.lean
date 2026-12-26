@@ -176,7 +176,6 @@ theorem RingEquiv.isIntegral_iff {R S T : Type*} [CommRing R] [Ring S] [CommRing
       ⟨fun r t s ↦ by simp only [Algebra.smul_def, map_mul, ← h, mul_assoc]; rfl⟩
     exact IsIntegral.tower_top ha
   · have h' : (algebraMap T S) = (algebraMap R S).comp φ.symm.toRingHom := by
-      have : RingHomInvPair φ.toRingHom φ.symm.toRingHom := RingHomInvPair.of_ringEquiv _
       simp [← h, RingHom.comp_assoc, RingHomCompTriple.comp_eq]
     let : Algebra T R := φ.symm.toRingHom.toAlgebra
     let : IsScalarTower T R S :=
@@ -213,7 +212,7 @@ theorem isIntegral_iff_isIntegral_closure_finite {r : B} :
   · rcases hr with ⟨p, hmp, hpr⟩
     refine ⟨_, Finset.finite_toSet _, p.restriction, monic_restriction.2 hmp, ?_⟩
     rw [← aeval_def, ← aeval_map_algebraMap R r p.restriction, map_restriction, aeval_def, hpr]
-  rcases hr with ⟨s, _, hsr⟩
+  rcases hr with ⟨s, -, hsr⟩
   exact hsr.of_subring _
 
 @[stacks 09GH]

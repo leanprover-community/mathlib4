@@ -444,12 +444,12 @@ lemma of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget [IsZariskiLocalAtTarge
     wlog hY : ∃ R, Y = Spec R generalizing X Y
     · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := P) Y.affineCover,
         IsZariskiLocalAtTarget.iff_of_openCover (P := Q) Y.affineCover]
-      refine forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
+      exact forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
     obtain ⟨S, rfl⟩ := hY
     wlog hX : ∃ R, X = Spec R generalizing X
     · rw [IsZariskiLocalAtSource.iff_of_openCover (P := P) X.affineCover,
         IsZariskiLocalAtSource.iff_of_openCover (P := Q) X.affineCover]
-      refine forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
+      exact forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
     obtain ⟨R, rfl⟩ := hX
     obtain ⟨φ, rfl⟩ : ∃ φ, Spec.map φ = f := ⟨_, Spec.map_preimage _⟩
     rw [HasRingHomProperty.Spec_iff (P := Q)]
@@ -624,7 +624,7 @@ lemma iff_exists_appLE_locally
     (RingHom.locally_stableUnderCompositionWithLocalizationAwaySource hQ)
   refine ⟨fun hf x ↦ ?_,
       fun hf ↦ (IsZariskiLocalAtSource.iff_exists_resLE (P := P)).mpr <| fun x ↦ ?_⟩
-  · obtain ⟨U, hU, hfx, _⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
+  · obtain ⟨U, hU, hfx, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
       (Opens.mem_top <| f x)
     obtain ⟨V, hV, hx, e⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ f ⁻¹ᵁ U from hfx)
@@ -720,7 +720,7 @@ lemma stalkMap_of_respectsIso
       (J : Ideal S) (_ : J.IsPrime), Q' (Localization.localRingHom _ J f rfl))
     (hf : P f) (x : X) : Q' (f.stalkMap x).hom := by
   wlog h : IsAffine X ∧ IsAffine Y generalizing X Y f
-  · obtain ⟨U, hU, hfx, _⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
+  · obtain ⟨U, hU, hfx, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
       (Opens.mem_top <| f x)
     obtain ⟨V, hV, hx, e⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ f ⁻¹ᵁ U from hfx)
