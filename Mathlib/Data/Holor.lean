@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Data.Nat.Find
+public import Mathlib.LinearAlgebra.Matrix.Defs
 
 /-!
 # Basic properties of holors
@@ -46,7 +47,7 @@ def HolorIndex (ds : List ℕ) : Type :=
 
 namespace HolorIndex
 
-variable {ds₁ ds₂ ds₃ : List ℕ}
+variable {ds ds₁ ds₂ ds₃ : List ℕ}
 
 /-- Take the first elements of a `HolorIndex`. -/
 def take : ∀ {ds₁ : List ℕ}, HolorIndex (ds₁ ++ ds₂) → HolorIndex ds₁
@@ -77,6 +78,24 @@ theorem drop_take : ∀ t : HolorIndex (ds₁ ++ ds₂ ++ ds₃), t.assocRight.d
 
 theorem drop_drop : ∀ t : HolorIndex (ds₁ ++ ds₂ ++ ds₃), t.assocRight.drop.drop = t.drop
   | ⟨is, h⟩ => Subtype.ext (by simp [assocRight, drop, cast_type, List.drop_drop])
+
+theorem length_val (is : HolorIndex ds) : is.val.length = ds.length :=
+  is.property.length_eq
+
+theorem val_lt (is : HolorIndex ds) {j : ℕ} (hj : j < ds.length) :
+    is.val[j]'(is.length_val ▸ hj) < ds[j] :=
+  is.property.get (is.length_val ▸ hj) hj
+
+/-- Get the `j`th element of a `HolorIndex` as a `Fin`. -/
+def toFin (is : HolorIndex ds) {j : ℕ} (hj : j < ds.length) : Fin (ds[j]) :=
+  ⟨is.val[j]'(is.length_val ▸ hj), is.val_lt hj⟩
+
+theorem singleton_val_lt {d : ℕ} (is : HolorIndex [d]) : is.val[0]'(by simp [length_val]) < d := by
+  simpa using is.val_lt (Nat.zero_lt_succ _)
+
+/-- Get the only element of a `HolorIndex` with one dimension as a `Fin`. -/
+def singletonToFin {n : ℕ} (is : HolorIndex [n]) : Fin n :=
+    is.toFin (Nat.zero_lt_succ _)
 
 end HolorIndex
 
@@ -124,6 +143,14 @@ instance [Mul α] : SMul α (Holor α ds) :=
 
 instance [Semiring α] : Module α (Holor α ds) :=
   inferInstanceAs <| Module α (HolorIndex ds → α)
+
+/-- Construct a Holor from a Vector. -/
+def ofVector {n : ℕ} (xs : Vector α n) : Holor α [n] :=
+    fun t ↦ xs.get t.singletonToFin
+
+/-- Construct a Holor from a Matrix. -/
+def ofMatrix {n m : ℕ} (xs : Matrix (Fin n) (Fin m) α) : Holor α [n, m] :=
+    fun t ↦ xs (t.toFin (Nat.zero_lt_succ _)) (t.toFin (Nat.one_lt_succ_succ _))
 
 /-- The tensor product of two holors. -/
 def mul [Mul α] (x : Holor α ds₁) (y : Holor α ds₂) : Holor α (ds₁ ++ ds₂) := fun t =>
