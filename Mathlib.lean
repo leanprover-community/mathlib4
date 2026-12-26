@@ -2646,6 +2646,7 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFuncto
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.GabrielPopescu
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.Opposite
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.QuasiIsoFilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
 public import Mathlib.CategoryTheory.Abelian.Images
 public import Mathlib.CategoryTheory.Abelian.Indization
