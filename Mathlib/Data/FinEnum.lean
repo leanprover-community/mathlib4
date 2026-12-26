@@ -5,19 +5,18 @@ Authors: Simon Hudon
 -/
 module
 
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.List.ProdSigma
 public import Mathlib.Data.List.Pi
 
 /-!
+# Finitely enumerable types
+
 Type class for finitely enumerable types. The property is stronger
 than `Fintype` in that it assigns each element a rank in a finite
 enumeration.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -40,14 +39,14 @@ namespace FinEnum
 variable {α : Type u} {β : α → Type v}
 
 /-- transport a `FinEnum` instance across an equivalence -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofEquiv (α) {β} [FinEnum α] (h : β ≃ α) : FinEnum β where
   card := card α
   equiv := h.trans (equiv)
   decEq := (h.trans (equiv)).decidableEq
 
 /-- create a `FinEnum` instance from an exhaustive list without duplicates -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofNodupList [DecidableEq α] (xs : List α) (h : ∀ x : α, x ∈ xs) (h' : List.Nodup xs) :
     FinEnum α where
   card := xs.length
@@ -56,7 +55,7 @@ def ofNodupList [DecidableEq α] (xs : List α) (h : ∀ x : α, x ∈ xs) (h' :
       fun i => by ext; simp [h'.idxOf_getElem]⟩
 
 /-- create a `FinEnum` instance from an exhaustive list; duplicates are removed -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofList [DecidableEq α] (xs : List α) (h : ∀ x : α, x ∈ xs) : FinEnum α :=
   ofNodupList xs.dedup (by simp [*]) (List.nodup_dedup _)
 
@@ -78,12 +77,12 @@ theorem nodup_toList [FinEnum α] : List.Nodup (toList α) := by
   simp only [toList]; apply List.Nodup.map <;> [apply Equiv.injective; apply List.nodup_finRange]
 
 /-- create a `FinEnum` instance using a surjection -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofSurjective {β} (f : β → α) [DecidableEq α] [FinEnum β] (h : Surjective f) : FinEnum α :=
   ofList ((toList β).map f) (by intro; simpa using h _)
 
 /-- create a `FinEnum` instance using an injection -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def ofInjective {α β} (f : α → β) [DecidableEq α] [FinEnum β] (h : Injective f) :
     FinEnum α :=
   ofList ((toList β).filterMap (partialInv f))
@@ -91,7 +90,7 @@ noncomputable def ofInjective {α β} (f : α → β) [DecidableEq α] [FinEnum 
       intro x
       simp only [mem_toList, true_and, List.mem_filterMap]
       use f x
-      simp only [h, Function.partialInv_left])
+      simp [h, Function.partialInv_left])
 
 instance _root_.ULift.instFinEnum [FinEnum α] : FinEnum (ULift α) :=
   ⟨card α, Equiv.ulift.trans equiv⟩
@@ -186,8 +185,12 @@ instance PSigma.finEnumPropRight {β : α → Prop} [FinEnum α] [∀ a, Decidab
 
 instance PSigma.finEnumPropProp {α : Prop} {β : α → Prop} [Decidable α] [∀ a, Decidable (β a)] :
     FinEnum (Σ' a, β a) :=
-  if h : ∃ a, β a then ofList [⟨h.fst, h.snd⟩] (by simp)
-  else ofList [] fun a => (h ⟨a.fst, a.snd⟩).elim
+  if h : ∃ a, β a then
+    let _ : Unique (Σ' a, β a) := uniqueOfSubsingleton ⟨h.1, h.2⟩
+    .ofEquiv _ (Equiv.equivPUnit.{_, 1} _)
+  else
+    let _ : IsEmpty (Σ' a, β a) := ⟨fun ⟨a, b⟩ => h ⟨a, b⟩⟩
+    .ofEquiv _ (Equiv.equivEmpty _)
 
 instance [DecidableEq α] (xs : List α) : FinEnum { x : α // x ∈ xs } := ofList xs.attach (by simp)
 
@@ -232,23 +235,23 @@ theorem card_eq_one (α : Type u) [FinEnum α] [Unique α] : card α = 1 :=
 instance [IsEmpty α] : Unique (FinEnum α) where
   default := ⟨0, Equiv.equivOfIsEmpty α (Fin 0)⟩
   uniq e := by
-    change FinEnum.mk e.1 e.2 = _
+    change FinEnum.mk e.card e.equiv = _
     congr 1
     · exact card_eq_zero
     · refine heq_of_cast_eq ?_ (Subsingleton.allEq _ _)
-      exact congrArg (α ≃ Fin ·) <| card_eq_zero
+      exact congrArg (α ≃ Fin ·) card_eq_zero
     · funext x
       exact ‹IsEmpty α›.elim x
 
 /-- An empty type has a trivial enumeration. Not registered as an instance, to make sure that there
 aren't two definitionally differing instances around. -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofIsEmpty [IsEmpty α] : FinEnum α := default
 
 instance [Unique α] : Unique (FinEnum α) where
   default := ⟨1, Equiv.ofUnique α (Fin 1)⟩
   uniq e := by
-    change FinEnum.mk e.1 e.2 = _
+    change FinEnum.mk e.card e.equiv = _
     congr 1
     · exact card_eq_one α
     · refine heq_of_cast_eq ?_ (Subsingleton.allEq _ _)
@@ -257,7 +260,7 @@ instance [Unique α] : Unique (FinEnum α) where
 
 /-- A type with unique inhabitant has a trivial enumeration. Not registered as an instance, to make
 sure that there aren't two definitionally differing instances around. -/
-@[implicit_reducible]
+@[instance_reducible]
 def ofUnique [Unique α] : FinEnum α := default
 
 instance : FinEnum UInt8 where

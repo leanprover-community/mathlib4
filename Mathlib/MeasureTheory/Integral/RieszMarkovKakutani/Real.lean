@@ -8,8 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.MeasureTheory.Integral.CompactlySupported
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Basic
-public import Mathlib.MeasureTheory.Measure.Regular
-public import Mathlib.Order.Interval.Set.Union
+
+import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import Mathlib.Order.Interval.Set.Union
 
 /-!
 # Riesz–Markov–Kakutani representation theorem for real-linear functionals
@@ -40,30 +41,75 @@ equality is proven using two inequalities by considering `Λ f` and `Λ (-f)` fo
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][Rud87]
+* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
 -/
 
 @[expose] public section
 
-open scoped ENNReal BoundedContinuousFunction
-open CompactlySupported CompactlySupportedContinuousMap Filter Function Set Topology
+open CompactlySupportedContinuousMap Filter Function Set
   TopologicalSpace MeasureTheory
+
+open scoped ENNReal BoundedContinuousFunction CompactlySupported Topology
 
 namespace RealRMK
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [MeasurableSpace X]
-  [BorelSpace X]
 variable (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ)
+
+omit [T2Space X] in
+/-- Given `f : C_c(X, ℝ)` such that `range f ⊆ [a, b]` we obtain a partition of the support of `f`
+determined by partitioning `[a, b]` into `N` pieces. -/
+lemma range_cut_partition [OpensMeasurableSpace X] (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε)
+    (N : ℕ) (hf : range f ⊆ Ioo a (a + N * ε)) : ∃ (E : Fin N → Set X), tsupport f = ⋃ j, E j ∧
+    univ.PairwiseDisjoint E ∧ (∀ n : Fin N, ∀ x ∈ E n, a + ε * n < f x ∧ f x ≤ a + ε * (n + 1)) ∧
+    ∀ n : Fin N, MeasurableSet (E n) := by
+  let b := a + N * ε
+  let y : Fin N → ℝ := fun n ↦ a + ε * (n + 1)
+  -- By definition `y n` and `y m` are separated by at least `ε`.
+  have hy {n m : Fin N} (h : n < m) : y n + ε ≤ y m := calc
+    _ ≤ a + ε * m + ε :=
+      add_le_add_three (by rfl) ((mul_le_mul_iff_of_pos_left hε).mpr (by norm_cast)) (by rfl)
+    _ = _ := by dsimp [y]; rw [mul_add, mul_one, add_assoc]
+  -- Define `E n` as the inverse image of the interval `(y n - ε, y n]`.
+  let E (n : Fin N) := (f ⁻¹' Ioc (y n - ε) (y n)) ∩ (tsupport f)
+  use E
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · -- The sets `E n` are a partition of the support of `f`.
+    have partition_aux : range f ⊆ ⋃ n, Ioc (y n - ε) (y n) := calc
+      _ ⊆ Ioc (a + (0 : ℕ) * ε) (a + N * ε) := by
+        intro _ hz
+        simpa using Ioo_subset_Ioc_self (hf hz)
+      _ ⊆ ⋃ i ∈ Finset.range N, Ioc (a + ↑i * ε) (a + ↑(i + 1) * ε) :=
+        Ioc_subset_biUnion_Ioc N (fun n ↦ a + n * ε)
+      _ ⊆ _ := by
+        intro z
+        simp only [Finset.mem_range, mem_iUnion, mem_Ioc, forall_exists_index, and_imp, y]
+        exact fun n hn _ _ ↦ ⟨⟨n, hn⟩, ⟨by linarith, by simp_all [mul_comm ε _]⟩⟩
+    simp only [E, ← iUnion_inter, ← preimage_iUnion, eq_comm (a := tsupport _), inter_eq_right]
+    exact fun x _ ↦ partition_aux (mem_range_self x)
+  · -- The sets `E n` are pairwise disjoint.
+    intro m _ n _ hmn
+    rw [Function.onFun, disjoint_left]
+    intro x hx hx'
+    rcases (by lia : m < n ∨ n < m) with hc | hc
+    · exact hx'.1.1.not_ge <| hx.1.2.trans <|le_tsub_of_add_le_right (hy hc)
+    · exact hx.1.1.not_ge <| hx'.1.2.trans <|le_tsub_of_add_le_right (hy hc)
+  · -- Upper and lower bound on `f x` follow from the definition of `E n` .
+    intro _ _ hx
+    simp only [mem_inter_iff, mem_preimage, mem_Ioc, E, y] at hx
+    constructor <;> linarith
+  · exact fun _ ↦ (f.toContinuousMap.measurable measurableSet_Ioc).inter measurableSet_closure
 
 section Construction
 
-variable [LocallyCompactSpace X]
+variable [LocallyCompactSpace X] [BorelSpace X]
 
 /-- The measure induced for `Real`-linear positive functional `Λ`, defined through `toNNRealLinear`
 and the `NNReal`-version of `rieszContent`. This is under the namespace `RealRMK`, while
 `rieszMeasure` without namespace is for `NNReal`-linear `Λ`. -/
 noncomputable def rieszMeasure := (rieszContent (toNNRealLinear Λ)).measure
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- If `f` assumes values between `0` and `1` and the support is contained in `V`, then
 `Λ f ≤ rieszMeasure V`. -/
 lemma le_rieszMeasure_tsupport_subset {f : C_c(X, ℝ)} (hf : ∀ (x : X), 0 ≤ f x ∧ f x ≤ 1)
@@ -97,59 +143,10 @@ lemma rieszMeasure_le_of_eq_one {f : C_c(X, ℝ)} (hf : ∀ x, 0 ≤ f x) {K : S
   apply csInf_le'
   rw [Set.mem_image]
   use f.nnrealPart
-  simp_rw [Set.mem_setOf_eq, nnrealPart_apply, Real.one_le_toNNReal]
+  simp_rw [Set.mem_ofPred_eq, nnrealPart_apply, Real.one_le_toNNReal]
   refine ⟨(fun x hx ↦ Eq.ge (hfK x hx)), ?_⟩
   apply NNReal.eq
   rw [toNNRealLinear_apply, show f.nnrealPart.toReal = f by ext z; simp [hf z], hp]
-
-omit [T2Space X] [LocallyCompactSpace X] in
-/-- Given `f : C_c(X, ℝ)` such that `range f ⊆ [a, b]` we obtain a partition of the support of `f`
-determined by partitioning `[a, b]` into `N` pieces. -/
-lemma range_cut_partition (f : C_c(X, ℝ)) (a : ℝ) {ε : ℝ} (hε : 0 < ε) (N : ℕ)
-    (hf : range f ⊆ Ioo a (a + N * ε)) : ∃ (E : Fin N → Set X), tsupport f = ⋃ j, E j ∧
-    univ.PairwiseDisjoint E ∧ (∀ n : Fin N, ∀ x ∈ E n, a + ε * n < f x ∧ f x ≤ a + ε * (n + 1)) ∧
-    ∀ n : Fin N, MeasurableSet (E n) := by
-  let b := a + N * ε
-  let y : Fin N → ℝ := fun n ↦ a + ε * (n + 1)
-  -- By definition `y n` and `y m` are separated by at least `ε`.
-  have hy {n m : Fin N} (h : n < m) : y n + ε ≤ y m := calc
-    _ ≤ a + ε * m + ε := by
-      exact add_le_add_three (by rfl) ((mul_le_mul_iff_of_pos_left hε).mpr (by norm_cast)) (by rfl)
-    _ = _ := by dsimp [y]; rw [mul_add, mul_one, add_assoc]
-  -- Define `E n` as the inverse image of the interval `(y n - ε, y n]`.
-  let E (n : Fin N) := (f ⁻¹' Ioc (y n - ε) (y n)) ∩ (tsupport f)
-  use E
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · -- The sets `E n` are a partition of the support of `f`.
-    have partition_aux : range f ⊆ ⋃ n, Ioc (y n - ε) (y n) := calc
-      _ ⊆ Ioc (a + (0 : ℕ) * ε) (a + N * ε) := by
-        intro _ hz
-        simpa using Ioo_subset_Ioc_self (hf hz)
-      _ ⊆ ⋃ i ∈ Finset.range N, Ioc (a + ↑i * ε) (a + ↑(i + 1) * ε) :=
-        Ioc_subset_biUnion_Ioc N (fun n ↦ a + n * ε)
-      _ ⊆ _ := by
-        intro z
-        simp only [Finset.mem_range, mem_iUnion, mem_Ioc, forall_exists_index, and_imp, y]
-        refine fun n hn _ _ ↦ ⟨⟨n, hn⟩, ⟨by linarith, by simp_all [mul_comm ε _]⟩⟩
-    simp only [E, ← iUnion_inter, ← preimage_iUnion, eq_comm (a := tsupport _), inter_eq_right]
-    exact fun x _ ↦ partition_aux (mem_range_self x)
-  · -- The sets `E n` are pairwise disjoint.
-    intro m _ n _ hmn
-    apply Disjoint.preimage
-    simp_rw [mem_preimage, mem_Ioc, disjoint_left]
-    intro x hx
-    rw [mem_setOf_eq, and_assoc] at hx
-    simp_rw [mem_setOf_eq, not_and_or, not_lt, not_le, or_assoc]
-    rcases (by lia : m < n ∨ n < m) with hc | hc
-    · left
-      exact le_trans hx.2.1 (le_tsub_of_add_le_right (hy hc))
-    · right; left
-      exact lt_of_le_of_lt (le_tsub_of_add_le_right (hy hc)) hx.1
-  · -- Upper and lower bound on `f x` follow from the definition of `E n` .
-    intro _ _ hx
-    simp only [mem_inter_iff, mem_preimage, mem_Ioc, E, y] at hx
-    constructor <;> linarith
-  · exact fun _ ↦ (f.1.measurable measurableSet_Ioc).inter measurableSet_closure
 
 omit [LocallyCompactSpace X] in
 /-- Given a set `E`, a function `f : C_c(X, ℝ)`, `0 < ε` and `∀ x ∈ E, f x < c`, there exists an
@@ -159,7 +156,7 @@ lemma exists_open_approx (f : C_c(X, ℝ)) {ε : ℝ} (hε : 0 < ε) (E : Set X)
     ∃ (V : Opens X), E ⊆ V ∧ (∀ x ∈ V, f x < c) ∧ μ.measure V ≤ μ.measure E + ENNReal.ofReal ε := by
   have hε' := ne_of_gt <| Real.toNNReal_pos.mpr hε
   obtain ⟨V₁ : Opens X, hV₁⟩ := Content.outerMeasure_exists_open μ hμ hε'
-  let V₂ : Opens X := ⟨(f ⁻¹' Iio c), IsOpen.preimage f.1.2 isOpen_Iio⟩
+  let V₂ : Opens X := ⟨(f ⁻¹' Iio c), IsOpen.preimage (by fun_prop) isOpen_Iio⟩
   use V₁ ⊓ V₂
   refine ⟨subset_inter hV₁.1 hfE, ?_, ?_⟩
   · intro x hx
@@ -167,7 +164,7 @@ lemma exists_open_approx (f : C_c(X, ℝ)) {ε : ℝ} (hε : 0 < ε) (E : Set X)
     exact fun _ a ↦ a
   · calc
       _ ≤ μ.measure V₁ := by simp [measure_mono]
-      _ = μ.outerMeasure V₁ := Content.measure_apply μ (V₁.2.measurableSet)
+      _ = μ.outerMeasure V₁ := Content.measure_apply μ (V₁.is_open'.measurableSet)
       _ ≤ μ.outerMeasure E + ε.toNNReal := hV₁.2
       _ = _ := by rw [Content.measure_apply μ hμ', ENNReal.ofNNReal_toNNReal]
 
@@ -194,8 +191,9 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
   intro ε hε
   -- Choose an interval `(a, b)` which contains the range of `f`.
   obtain ⟨a, b, hab⟩ : ∃ a b : ℝ, a < b ∧ range f ⊆ Ioo a b := by
-    obtain ⟨r, hr⟩ := (Metric.isCompact_iff_isClosed_bounded.mp
-      (HasCompactSupport.isCompact_range f.2 f.1.2)).2.subset_ball_lt 0 0
+    obtain ⟨r, hr⟩ := Metric.isCompact_iff_isClosed_bounded.mp
+      (HasCompactSupport.isCompact_range f.hasCompactSupport' (map_continuous f))
+        |>.2.subset_ball_lt 0 0
     exact ⟨-r, r, by linarith, hr.2.trans_eq (by simp [Real.ball_eq_Ioo])⟩
   -- Choose `N` positive and sufficiently large such that `ε'` is sufficiently small
   obtain ⟨N, hN, hε'⟩ := exists_nat_large (b - a) (2 * μ.real K + |a| + b) hε
@@ -216,8 +214,8 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
     apply lt_of_le_of_lt <| measure_mono h
     dsimp [μ]
     rw [rieszMeasure, ← coe_toContinuousMap, ← ContinuousMap.toFun_eq_coe,
-      Content.measure_apply _ f.2.measurableSet]
-    exact Content.outerMeasure_lt_top_of_isCompact _ f.2
+      Content.measure_apply _ f.hasCompactSupport'.measurableSet]
+    exact Content.outerMeasure_lt_top_of_isCompact _ f.hasCompactSupport'
   -- Define sets `V` which are open approximations to the sets `E`
   obtain ⟨V, hV⟩ : ∃ V : Fin N → Opens X, ∀ n, E n ⊆ (V n) ∧ (∀ x ∈ V n, f x < y n + ε') ∧
       μ (V n) ≤ μ (E n) + ENNReal.ofReal (ε' / N) := by
@@ -234,7 +232,8 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
     have : tsupport f ⊆ ⋃ n, (V n).carrier := calc
       _ = ⋃ j, E j := hE.1
       _ ⊆ _ := by gcongr with n; exact (hV n).1
-    obtain ⟨g', hg⟩ := exists_continuous_sum_one_of_isOpen_isCompact (fun n ↦ (V n).2) f.2 this
+    obtain ⟨g', hg⟩ := exists_continuous_sum_one_of_isOpen_isCompact (fun n ↦ (V n).is_open')
+      f.hasCompactSupport' this
     exact ⟨fun n ↦ ⟨g' n, hg.2.2.2 n⟩, hg⟩
   -- The proof is completed by a chain of inequalities.
   calc Λ f
@@ -285,7 +284,7 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
         _ ≤ _ := by
           rw [← ENNReal.toReal_ofReal (div_nonneg (le_of_lt hε'.1) (Nat.cast_nonneg _))]
           apply ENNReal.toReal_le_add (hV n).2.2 (hE' n)
-          · finiteness
+          finiteness
   · -- Use that `μ K ≤ Λ (∑ n, g n)`
     gcongr
     rw [← map_sum Λ g _]
@@ -293,7 +292,7 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
     apply ENNReal.toReal_le_of_le_ofReal
     · exact Λ.map_nonneg (fun x ↦ h x)
     · have h' x (hx : x ∈ K) : (∑ n, g n) x = 1 := by simp [hg.2.1 hx]
-      refine rieszMeasure_le_of_eq_one Λ h f.2 h'
+      exact rieszMeasure_le_of_eq_one Λ h f.hasCompactSupport' h'
   · -- Rearrange the sums
     have (n : Fin N) : (|a| + y n + ε') * μ.real (E n) =
         (|a| + 2 * ε') * μ.real (E n) + (y n - ε') * μ.real (E n) := by linarith
@@ -316,14 +315,14 @@ private lemma integral_riesz_aux (f : C_c(X, ℝ)) : Λ f ≤ ∫ x, f x ∂(rie
         dsimp [y]; linarith [(hE.2.2.1 n x hx).1]
       · apply Integrable.integrableOn
         dsimp [μ, rieszMeasure]
-        exact Continuous.integrable_of_hasCompactSupport f.1.2 f.2
+        exact Continuous.integrable_of_hasCompactSupport (by fun_prop) f.hasCompactSupport'
     calc
       _ ≤ ∑ n, ∫ (x : X) in E n, f x ∂μ := Finset.sum_le_sum fun i a ↦ h i
       _ = ∫ x in (⋃ n, E n), f x ∂μ := by
         refine Eq.symm <| integral_iUnion_fintype hE.2.2.2 (fun _ _ ↦ hE.2.1 trivial trivial) ?_
         dsimp [μ, rieszMeasure]
-        exact fun _ ↦
-          Integrable.integrableOn <| Continuous.integrable_of_hasCompactSupport f.1.2 f.2
+        exact fun _ ↦ Integrable.integrableOn <|
+          Continuous.integrable_of_hasCompactSupport (by fun_prop) f.hasCompactSupport'
       _ = ∫ x in tsupport f, f x ∂μ := by simp_rw [hE.1]
       _ = _ := setIntegral_tsupport
   · -- Rough bound of the sum
@@ -367,7 +366,7 @@ variable {μ ν : Measure X} [LocallyCompactSpace X]
 
 /-- Note: the assumption `IsFiniteMeasureOnCompacts μ` cannot be removed. For example, if
 `μ` is infinite on any nonempty set and `ν = 0`, then the hypotheses are satisfied. -/
-lemma measure_le_of_isCompact_of_integral [ν.OuterRegular]
+lemma measure_le_of_isCompact_of_integral [OpensMeasurableSpace X] [ν.OuterRegular]
     [IsFiniteMeasureOnCompacts ν] [IsFiniteMeasureOnCompacts μ]
     (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ ≤ ∫ x, f x ∂ν)
     ⦃K : Set X⦄ (hK : IsCompact K) : μ K ≤ ν K := by
@@ -409,8 +408,8 @@ lemma measure_le_of_isCompact_of_integral [ν.OuterRegular]
 /-- If two regular measures give the same integral for every function in `C_c(X, ℝ)`,
 then they are equal. -/
 theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
-    [μ.Regular] [ν.Regular] (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ = ∫ x, f x ∂ν) :
-    μ = ν := by
+    [OpensMeasurableSpace X] [μ.Regular] [ν.Regular]
+    (hμν : ∀ f : C_c(X, ℝ), ∫ x, f x ∂μ = ∫ x, f x ∂ν) : μ = ν := by
   apply Measure.OuterRegular.ext_isOpen
   apply Measure.InnerRegularWRT.eq_of_innerRegularWRT_of_forall_eq Measure.Regular.innerRegular
     Measure.Regular.innerRegular
@@ -421,10 +420,12 @@ theorem _root_.MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported
 
 /-- Two regular measures are equal iff they induce the same positive linear functional
 on `C_c(X, ℝ)`. -/
-theorem integralPositiveLinearMap_inj [μ.Regular] [ν.Regular] :
+theorem integralPositiveLinearMap_inj [OpensMeasurableSpace X] [μ.Regular] [ν.Regular] :
     integralPositiveLinearMap μ = integralPositiveLinearMap ν ↔ μ = ν where
   mp hμν := Measure.ext_of_integral_eq_on_compactlySupported fun f ↦ congr($hμν f)
   mpr _ := by congr
+
+variable [BorelSpace X]
 
 /-- Every regular measure is induced by a positive linear functional on `C_c(X, ℝ)`.
 That is, `RealRMK.rieszMeasure` is a surjective function onto regular measures. -/
@@ -441,6 +442,8 @@ end integralPositiveLinearMap
 
 section Compact
 
+variable [BorelSpace X]
+
 instance [CompactSpace X] (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ) : IsFiniteMeasure (rieszMeasure Λ) := by
   constructor
   let o : C_c(X, ℝ) := ⟨1, HasCompactSupport.of_compactSpace 1⟩
@@ -450,7 +453,9 @@ instance [CompactSpace X] (Λ : C_c(X, ℝ) →ₚ[ℝ] ℝ) : IsFiniteMeasure (
   _ < ⊤ := by simp
 
 /-- Given a finite measure on a compact space, there exists another finite measure which
-integrates in the same way bounded continuous functions, and is regular. -/
+integrates in the same way real bounded continuous functions, and is regular. These measures
+automatically integrate in the same way bounded continuous functions to any normed space, see
+`integral_eq_of_forall_integral_real_eq`. -/
 lemma _root_.MeasureTheory.Measure.exists_regular_eq_of_compactSpace [CompactSpace X]
     (μ : Measure X) [IsFiniteMeasure μ] :
     ∃ (ν : Measure X), ν.Regular ∧ IsFiniteMeasure ν ∧
@@ -465,6 +470,26 @@ lemma _root_.MeasureTheory.Measure.exists_regular_eq_of_compactSpace [CompactSpa
   { toFun := g
     hasCompactSupport' := HasCompactSupport.of_compactSpace _ }
   exact (integral_rieszMeasure Λ g').symm
+
+omit [T2Space X] [BorelSpace X] in
+lemma _root_.MeasureTheory.Measure.integral_eq_of_forall_integral_real_eq
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ ν : Measure X} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (h : ∀ g : X →ᵇ ℝ, ∫ x, g x ∂μ = ∫ x, g x ∂ν)
+    (f : X →ᵇ E) (hμ : AEStronglyMeasurable f μ) (hν : AEStronglyMeasurable f ν) :
+    ∫ x, f x ∂μ = ∫ x, f x ∂ν := by
+  by_cases hE : CompleteSpace E; swap
+  · simp [integral_of_not_completeSpace hE]
+  have hfμ : Integrable f μ :=
+    Integrable.of_bound hμ ‖f‖ (Eventually.of_forall fun x ↦ f.norm_coe_le_norm x)
+  have hfν : Integrable f ν :=
+    Integrable.of_bound hν ‖f‖ (Eventually.of_forall fun x ↦ f.norm_coe_le_norm x)
+  by_contra hne
+  obtain ⟨φ, hφ⟩ := SeparatingDual.exists_separating_of_ne (R := ℝ) hne
+  apply hφ
+  rw [← ContinuousLinearMap.integral_comp_comm φ hfμ,
+    ← ContinuousLinearMap.integral_comp_comm φ hfν]
+  exact h (f.comp φ φ.lipschitzWith)
 
 /-- Given a finite measure supported on a compact set, there exists another finite measure which
 integrates in the same way bounded continuous functions, and is regular. -/
@@ -481,10 +506,10 @@ lemma _root_.MeasureTheory.Measure.exists_innerRegular_eq_of_isCompact
     by infer_instance, ?_, fun g ↦ ?_⟩
   · rw [Measure.map_apply (by fun_prop) hK.measurableSet.compl]
     simp
-  convert! hν' (g.compContinuous ⟨Subtype.val, by fun_prop⟩)
+  convert hν' (g.compContinuous ⟨Subtype.val, by fun_prop⟩)
   · simp only [BoundedContinuousFunction.compContinuous_apply, ContinuousMap.coe_mk]
     rw [← integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
-    simp only [map_comap_subtype_coe hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
+    simp [map_comap_subtypeVal hK.measurableSet, μ', Measure.restrict_eq_self_of_ae_mem h]
   · rw [integral_map (φ := Subtype.val) (by fun_prop) (by fun_prop)]
     simp
 

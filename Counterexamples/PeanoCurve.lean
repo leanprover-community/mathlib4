@@ -3,14 +3,19 @@ Copyright (c) 2025 Vasilii Nesterov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Vasilii Nesterov
 -/
-import Mathlib.Analysis.Complex.Tietze
-import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
+module
+
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
 
 /-!
 # Peano curve
-This file proves the existence of a Peano curve -- continuous surjective map from the interval
+
+This file proves the existence of a Peano curve -- a continuous surjective map from the interval
 `[0, 1]` onto the square `[0, 1] × [0, 1]`.
 -/
+
+public section
 
 open scoped unitInterval
 
@@ -22,11 +27,11 @@ lemma exists_long_peano_curve :
   let g' : C(cantorSet, I × I) :=
     ⟨g ∘ cantorSetHomeomorphNatToBool, Continuous.comp hg1 (Homeomorph.continuous _)⟩
   have hg' : Function.Surjective g' := by
-    simp only [ContinuousMap.coe_mk, EquivLike.surjective_comp, g', hg2]
+    simp [g', hg2]
   -- Extend it to whole `ℝ`
   obtain ⟨f, hf⟩ := ContinuousMap.exists_restrict_eq isClosed_cantorSet g'
   use f
-  simp only [Set.surjOn_iff_surjective, ← ContinuousMap.coe_restrict, hf, hg']
+  simp [Set.surjOn_iff_surjective, ← ContinuousMap.coe_restrict, hf, hg']
 
 /-- There is a continuous surjection from the interval to the square. -/
 theorem exists_peano_curve :

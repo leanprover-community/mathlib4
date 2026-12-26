@@ -5,8 +5,8 @@ Authors: Damiano Testa
 -/
 module
 
-public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.DFinsupp.Lex
+public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.ToDFinsupp
 
 /-!
@@ -17,7 +17,6 @@ This file defines the lexicographic order on `Finsupp`.
 
 @[expose] public section
 
-
 variable {α N : Type*}
 
 namespace Finsupp
@@ -26,7 +25,8 @@ section NHasZero
 
 variable [Zero N]
 
-/-- `Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
+/--
+`Finsupp.Lex r s` is the lexicographic relation on `α →₀ N`, where `α` is ordered by `r`,
 and `N` is ordered by `s`.
 
 The type synonym `Lex (α →₀ N)` has an order given by `Finsupp.Lex (· < ·) (· < ·)`.
@@ -52,13 +52,12 @@ instance [LT α] [LT N] : LT (Lex (α →₀ N)) :=
 instance [LT α] [LT N] : LT (Colex (α →₀ N)) :=
   ⟨fun f g ↦ Finsupp.Lex (· > ·) (· < ·) (ofColex f) (ofColex g)⟩
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Lex.lt_iff [LT α] [LT N] {a b : Lex (α →₀ N)} :
     a < b ↔ ∃ i, (∀ j, j < i → a j = b j) ∧ a i < b i :=
   .rfl
 
-@[deprecated (since := "2025-11-29")]
-alias lex_lt_iff := Lex.lt_iff
-
+set_option backward.isDefEq.respectTransparency false in
 theorem Colex.lt_iff [LT α] [LT N] {a b : Colex (α →₀ N)} :
     a < b ↔ ∃ i, (∀ j, i < j → a j = b j) ∧ a i < b i :=
   .rfl
@@ -75,13 +74,12 @@ theorem lex_iff_of_unique [Unique α] [LT N] {r} [Std.Irrefl r] {x y : α →₀
     Finsupp.Lex r (· < ·) x y ↔ x default < y default :=
   Pi.lex_iff_of_unique
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Lex.lt_iff_of_unique [Unique α] [LT N] [Preorder α] {x y : Lex (α →₀ N)} :
     x < y ↔ x default < y default :=
   lex_iff_of_unique
 
-@[deprecated (since := "2025-11-29")]
-alias lex_lt_iff_of_unique := Lex.lt_iff_of_unique
-
+set_option backward.isDefEq.respectTransparency false in
 theorem Colex.lt_iff_of_unique [Unique α] [LT N] [Preorder α] {x y : Colex (α →₀ N)} :
     x < y ↔ x default < y default :=
   Lex.lt_iff_of_unique (α := αᵒᵈ)
@@ -122,13 +120,12 @@ instance Colex.linearOrder [LinearOrder N] : LinearOrder (Colex (α →₀ N)) w
   le := (· ≤ ·)
   __ := LinearOrder.lift' (toColex ∘ toDFinsupp ∘ ofColex) finsuppEquivDFinsupp.injective
 
+set_option backward.isDefEq.respectTransparency false in
 theorem Lex.le_iff_of_unique [Unique α] [PartialOrder N] {x y : Lex (α →₀ N)} :
     x ≤ y ↔ x default ≤ y default :=
   Pi.lex_le_iff_of_unique
 
-@[deprecated (since := "2025-11-29")]
-alias lex_le_iff_of_unique := Lex.le_iff_of_unique
-
+set_option backward.isDefEq.respectTransparency false in
 theorem Colex.le_iff_of_unique [Unique α] [PartialOrder N] {x y : Colex (α →₀ N)} :
     x ≤ y ↔ x default ≤ y default :=
   Lex.le_iff_of_unique (α := αᵒᵈ)
@@ -140,7 +137,7 @@ theorem Lex.single_strictAnti : StrictAnti fun (a : α) ↦ toLex (single a 1) :
   use a
   constructor
   · intro d hd
-    simp only [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
+    simp [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
   · simp [h.ne']
 
 theorem Colex.single_strictMono : StrictMono fun (a : α) ↦ toColex (single a 1) :=
@@ -173,12 +170,11 @@ section Covariants
 variable [LinearOrder α] [AddMonoid N] [LinearOrder N]
 
 /-!  We are about to sneak in a hypothesis that might appear to be too strong.
-We assume `AddLeftStrictMono` (covariant with *strict* inequality `<`) also when proving the one
-with the *weak* inequality `≤`.  This is actually necessary: addition on `Lex (α →₀ N)` may fail to
+We assume `AddLeftStrictMono` (covariant with _strict_ inequality `<`) also when proving the one
+with the _weak_ inequality `≤`.  This is actually necessary: addition on `Lex (α →₀ N)` may fail to
 be monotone, when it is "just" monotone on `N`.
 
 See `Counterexamples/ZeroDivisorsInAddMonoidAlgebras.lean` for a counterexample. -/
-
 
 section Left
 
@@ -202,6 +198,7 @@ section Right
 
 variable [AddRightStrictMono N]
 
+set_option backward.isDefEq.respectTransparency false in
 instance Lex.addRightStrictMono : AddRightStrictMono (Lex (α →₀ N)) :=
   ⟨fun f _ _ ⟨a, lta, ha⟩ ↦ ⟨a, fun j ja ↦ congr($(lta j ja) + f j), add_lt_add_left ha _⟩⟩
 

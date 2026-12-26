@@ -5,12 +5,12 @@ Authors: Mario Carneiro, Sean Leather
 -/
 module
 
-public import Batteries.Data.List.Perm
-public import Mathlib.Data.List.Pairwise
 public import Mathlib.Data.List.Nodup
-public import Mathlib.Data.List.Lookmap
-public import Mathlib.Data.Sigma.Basic
 public import Mathlib.Data.Nat.Basic
+public import Mathlib.Data.Sigma.Basic
+
+import Mathlib.Data.List.Lookmap
+import Mathlib.Data.List.Pairwise
 
 /-!
 # Utilities for lists of sigmas
@@ -22,14 +22,14 @@ If `α : Type*` and `β : α → Type*`, then we regard `s : Sigma β` as having
 
 ## Main Definitions
 
-- `List.keys` extracts the list of keys.
-- `List.NodupKeys` determines if the store has duplicate keys.
-- `List.lookup`/`lookup_all` accesses the value(s) of a particular key.
-- `List.kreplace` replaces the first value with a given key by a given value.
-- `List.kerase` removes a value.
-- `List.kinsert` inserts a value.
-- `List.kunion` computes the union of two stores.
-- `List.kextract` returns a value with a given key and the rest of the values.
+* `List.keys` extracts the list of keys.
+* `List.NodupKeys` determines if the store has duplicate keys.
+* `List.lookup`/`lookup_all` accesses the value(s) of a particular key.
+* `List.kreplace` replaces the first value with a given key by a given value.
+* `List.kerase` removes a value.
+* `List.kinsert` inserts a value.
+* `List.kunion` computes the union of two stores.
+* `List.kextract` returns a value with a given key and the rest of the values.
 -/
 
 @[expose] public section
@@ -41,7 +41,6 @@ namespace List
 variable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}
 
 /-! ### `keys` -/
-
 
 /-- List of keys from a list of key-value pairs -/
 def keys : List (Sigma β) → List α :=
@@ -79,7 +78,6 @@ theorem ne_key {a} {l : List (Sigma β)} : a ∉ l.keys ↔ ∀ s : Sigma β, s 
 
 /-! ### `NodupKeys` -/
 
-
 /-- Determines whether the store uses a key several times. -/
 @[grind]
 def NodupKeys (l : List (Sigma β)) : Prop :=
@@ -102,7 +100,7 @@ theorem nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} :
 
 theorem nodupKeys_middle {s : Sigma β} :
     (l₁ ++ s :: l₂).NodupKeys ↔ (s :: (l₁ ++ l₂)).NodupKeys := by
-  simp_all [NodupKeys, keys, nodup_middle]
+  simp [NodupKeys, keys, nodup_middle]
 
 theorem notMem_keys_of_nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} (h : NodupKeys (s :: l)) :
     s.1 ∉ l.keys := by grind
@@ -114,7 +112,7 @@ theorem nodupKeys_of_nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} (h : No
 theorem NodupKeys.eq_of_fst_eq {l : List (Sigma β)} (nd : NodupKeys l) {s s' : Sigma β} (h : s ∈ l)
     (h' : s' ∈ l) : s.1 = s'.1 → s = s' :=
   @Pairwise.forall_of_forall _ (fun s s' : Sigma β => s.1 = s'.1 → s = s') _
-    (fun _ _ H h => (H h.symm).symm) (fun _ _ _ => rfl)
+    ⟨fun _ _ H h => (H h.symm).symm⟩ (fun _ _ _ => rfl)
     ((nodupKeys_iff_pairwise.1 nd).imp fun h h' => (h h').elim) _ h _ h'
 
 theorem NodupKeys.eq_of_mk_mem {a : α} {b b' : β a} {l : List (Sigma β)} (nd : NodupKeys l)
@@ -162,11 +160,11 @@ theorem dlookup_nil (a : α) : dlookup a [] = @none (β a) :=
 
 @[simp, grind =]
 theorem dlookup_cons_eq (l) (a : α) (b : β a) : dlookup a (⟨a, b⟩ :: l) = some b :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 @[simp, grind =]
 theorem dlookup_cons_ne (l) {a} : ∀ s : Sigma β, a ≠ s.1 → dlookup a (s :: l) = dlookup a l
-  | ⟨_, _⟩, h => dif_neg h.symm
+  | ⟨_, _⟩, h => dite_eq_right h.symm
 
 @[grind =]
 theorem dlookup_isSome {a : α} {l : List (Sigma β)} : (dlookup a l).isSome ↔ a ∈ l.keys := by
@@ -202,7 +200,7 @@ theorem mem_dlookup_iff {a : α} {b : β a} {l : List (Sigma β)} (nd : l.NodupK
 theorem perm_dlookup (a : α) {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.NodupKeys) (p : l₁ ~ l₂) :
     dlookup a l₁ = dlookup a l₂ := by
   have nd₂ := (perm_nodupKeys p).mp nd₁
-  ext b; simp only [← Option.mem_def, mem_dlookup_iff nd₁, mem_dlookup_iff nd₂, p.mem_iff]
+  ext b; simp [← Option.mem_def, mem_dlookup_iff nd₁, mem_dlookup_iff nd₂, p.mem_iff]
 
 theorem lookup_ext {l₀ l₁ : List (Sigma β)} (nd₀ : l₀.NodupKeys) (nd₁ : l₁.NodupKeys)
     (h : ∀ x y, y ∈ l₀.dlookup x ↔ y ∈ l₁.dlookup x) : l₀ ~ l₁ := by
@@ -276,7 +274,6 @@ theorem sublist_dlookup {l₁ l₂ : List (Sigma β)} {a : α} {b : β a}
 
 /-! ### `lookupAll` -/
 
-
 /-- `lookup_all a l` is the list of all values in `l` corresponding to the key `a`. -/
 def lookupAll (a : α) : List (Sigma β) → List (β a)
   | [] => []
@@ -288,11 +285,11 @@ theorem lookupAll_nil (a : α) : lookupAll a [] = @nil (β a) :=
 
 @[simp]
 theorem lookupAll_cons_eq (l) (a : α) (b : β a) : lookupAll a (⟨a, b⟩ :: l) = b :: lookupAll a l :=
-  dif_pos rfl
+  dite_eq_left rfl
 
 @[simp]
 theorem lookupAll_cons_ne (l) {a} : ∀ s : Sigma β, a ≠ s.1 → lookupAll a (s :: l) = lookupAll a l
-  | ⟨_, _⟩, h => dif_neg h.symm
+  | ⟨_, _⟩, h => dite_eq_right h.symm
 
 theorem lookupAll_eq_nil {a : α} :
     ∀ {l : List (Sigma β)}, lookupAll a l = [] ↔ ∀ b : β a, Sigma.mk a b ∉ l
@@ -355,7 +352,6 @@ theorem perm_lookupAll (a : α) {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.Nodu
 
 /-! ### `kreplace` -/
 
-
 /-- Replaces the first value with key `a` by `b`. -/
 def kreplace (a : α) (b : β a) : List (Sigma β) → List (Sigma β) :=
   lookmap fun s => if a = s.1 then some ⟨a, b⟩ else none
@@ -367,7 +363,7 @@ theorem kreplace_of_forall_not (a : α) (b : β a) {l : List (Sigma β)}
 
 theorem kreplace_self {a : α} {b : β a} {l : List (Sigma β)} (nd : NodupKeys l)
     (h : Sigma.mk a b ∈ l) : kreplace a b l = l := by
-  refine (lookmap_congr ?_).trans (lookmap_id' (Option.guard fun (s : Sigma β) => a = s.1) ?_ _)
+  refine (lookmap_congr ?_).trans (lookmap_id (Option.guard fun (s : Sigma β) => a = s.1) ?_ _)
   · rintro ⟨a', b'⟩ h'
     dsimp [Option.guard]
     split_ifs
@@ -396,7 +392,6 @@ theorem Perm.kreplace {a : α} {b : β a} {l₁ l₂ : List (Sigma β)} (nd : l�
     exact (h (h_2.symm.trans h_1)).elim
 
 /-! ### `kerase` -/
-
 
 /-- Remove the first pair with the key `a`. -/
 def kerase (a : α) : List (Sigma β) → List (Sigma β) :=
@@ -547,16 +542,13 @@ theorem kerase_comm (a₁ a₂) (l : List (Sigma β)) :
       else by simp [ha₂, mt mem_keys_of_mem_keys_kerase ha₂]
     else by simp [ha₁, mt mem_keys_of_mem_keys_kerase ha₁]
 
-set_option linter.auxLemma false in
 theorem sizeOf_kerase [SizeOf (Sigma β)] (x : α)
     (xs : List (Sigma β)) : SizeOf.sizeOf (List.kerase x xs) ≤ SizeOf.sizeOf xs := by
-  simp only [SizeOf.sizeOf, _sizeOf_1]
   induction xs with
   | nil => simp
   | cons y ys => by_cases x = y.1 <;> simp [*]
 
 /-! ### `kinsert` -/
-
 
 /-- Insert the pair `⟨a, b⟩` and erase the first pair with the key `a`. -/
 def kinsert (a : α) (b : β a) (l : List (Sigma β)) : List (Sigma β) :=
@@ -579,13 +571,12 @@ theorem Perm.kinsert {a} {b : β a} {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.
 
 theorem dlookup_kinsert {a} {b : β a} (l : List (Sigma β)) :
     dlookup a (kinsert a b l) = some b := by
-  simp only [kinsert, dlookup_cons_eq]
+  simp [kinsert]
 
 theorem dlookup_kinsert_ne {a a'} {b' : β a'} {l : List (Sigma β)} (h : a ≠ a') :
     dlookup a (kinsert a' b' l) = dlookup a l := by simp [h]
 
 /-! ### `kextract` -/
-
 
 /-- Finds the first entry with a given key `a` and returns its value (as an `Option` because there
 might be no entry with key `a`) alongside with the rest of the entries. -/
@@ -609,7 +600,6 @@ theorem kextract_eq_dlookup_kerase (a : α) :
 
 /-! ### `dedupKeys` -/
 
-
 /-- Remove entries with duplicate keys from `l : List (Sigma β)`. -/
 def dedupKeys : List (Sigma β) → List (Sigma β) :=
   List.foldr (fun x => kinsert x.1 x.2) []
@@ -617,7 +607,6 @@ def dedupKeys : List (Sigma β) → List (Sigma β) :=
 theorem dedupKeys_cons {x : Sigma β} (l : List (Sigma β)) :
     dedupKeys (x :: l) = kinsert x.1 x.2 (dedupKeys l) :=
   rfl
-
 
 theorem nodupKeys_dedupKeys (l : List (Sigma β)) : NodupKeys (dedupKeys l) := by
   dsimp [dedupKeys]
@@ -647,20 +636,21 @@ theorem dlookup_dedupKeys (a : α) (l : List (Sigma β)) : dlookup a (dedupKeys 
     · rw [dedupKeys_cons, dlookup_kinsert_ne h, l_ih, dlookup_cons_ne]
       exact h
 
-set_option linter.auxLemma false in
+theorem sizeOf_cons_le_sizeOf_cons {α : Type*} [SizeOf α] {l r : List α} (a : α)
+    (h : SizeOf.sizeOf l ≤ SizeOf.sizeOf r) :
+    SizeOf.sizeOf (a :: l) ≤ SizeOf.sizeOf (a :: r) := by
+  rw [cons.sizeOf_spec, cons.sizeOf_spec]
+  exact Nat.add_le_add_iff_left.mpr h
+
 theorem sizeOf_dedupKeys [SizeOf (Sigma β)]
     (xs : List (Sigma β)) : SizeOf.sizeOf (dedupKeys xs) ≤ SizeOf.sizeOf xs := by
-  simp only [SizeOf.sizeOf, _sizeOf_1]
   induction xs with
   | nil => simp [dedupKeys]
-  | cons x xs =>
-    simp only [dedupKeys_cons, kinsert_def, Nat.add_le_add_iff_left, Sigma.eta]
-    trans
-    · apply sizeOf_kerase
-    · assumption
+  | cons x xs h =>
+    simp only [dedupKeys_cons, kinsert_def, Sigma.eta]
+    exact sizeOf_cons_le_sizeOf_cons x (le_trans (sizeOf_kerase x.fst xs.dedupKeys) h)
 
 /-! ### `kunion` -/
-
 
 /-- `kunion l₁ l₂` is the append to l₁ of l₂ after, for each key in l₁, the
 first matching pair in l₂ is erased. -/
@@ -697,7 +687,7 @@ theorem kunion_kerase {a} :
 
 theorem NodupKeys.kunion (nd₁ : l₁.NodupKeys) (nd₂ : l₂.NodupKeys) : (kunion l₁ l₂).NodupKeys := by
   induction l₁ generalizing l₂ with
-  | nil => simp only [nil_kunion, nd₂]
+  | nil => simp [nd₂]
   | cons s l₁ ih =>
     simp only [nodupKeys_cons] at nd₁
     simp [nd₁.1, nd₂, ih nd₁.2 (nd₂.kerase s.1)]

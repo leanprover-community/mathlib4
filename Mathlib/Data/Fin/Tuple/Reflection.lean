@@ -5,7 +5,6 @@ Authors: Eric Wieser
 -/
 module
 
-public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -62,7 +61,7 @@ def map (f : α → β) {m} : (Fin m → α) → Fin m → β :=
 /-- This can be used to prove
 ```lean
 example {f : α → β} (a₁ a₂ : α) : f ∘ ![a₁, a₂] = ![f a₁, f a₂] :=
-  (map_eq _ _).symm
+  (FinVec.map_eq _ _).symm
 ```
 -/
 @[simp]
@@ -79,7 +78,7 @@ def etaExpand {m} (v : Fin m → α) : Fin m → α :=
 /-- This can be used to prove
 ```lean
 example (a : Fin 2 → α) : a = ![a 0, a 1] :=
-  (etaExpand_eq _).symm
+  (FinVec.etaExpand_eq _).symm
 ```
 -/
 @[simp]
@@ -97,7 +96,7 @@ def Forall : ∀ {m} (_ : (Fin m → α) → Prop), Prop
 /-- This can be used to prove
 ```lean
 example (P : (Fin 2 → α) → Prop) : (∀ f, P f) ↔ ∀ a₀ a₁, P ![a₀, a₁] :=
-  (forall_iff _).symm
+  (FinVec.forall_iff _).symm
 ```
 -/
 @[simp]
@@ -118,7 +117,7 @@ def Exists : ∀ {m} (_ : (Fin m → α) → Prop), Prop
 /-- This can be used to prove
 ```lean
 example (P : (Fin 2 → α) → Prop) : (∃ f, P f) ↔ ∃ a₀ a₁, P ![a₀, a₁] :=
-  (exists_iff _).symm
+  (FinVec.exists_iff _).symm
 ```
 -/
 theorem exists_iff : ∀ {m} (P : (Fin m → α) → Prop), Exists P ↔ ∃ x, P x
@@ -148,14 +147,14 @@ def prod [Mul α] [One α] : ∀ {m} (_ : Fin m → α), α
 /-- This can be used to prove
 ```lean
 example [CommMonoid α] (a : Fin 3 → α) : ∏ i, a i = a 0 * a 1 * a 2 :=
-  (prod_eq _).symm
+  (FinVec.prod_eq _).symm
 ```
 -/
 @[to_additive (attr := simp)
 /-- This can be used to prove
 ```lean
 example [AddCommMonoid α] (a : Fin 3 → α) : ∑ i, a i = a 0 + a 1 + a 2 :=
-  (sum_eq _).symm
+  (FinVec.sum_eq _).symm
 ``` -/]
 theorem prod_eq [CommMonoid α] : ∀ {m} (a : Fin m → α), prod a = ∏ i, a i
   | 0, _ => rfl
@@ -169,16 +168,16 @@ example [AddCommMonoid α] (a : Fin 3 → α) : ∑ i, a i = a 0 + a 1 + a 2 :=
   (sum_eq _).symm
 
 section Meta
-open Lean Meta Qq
+open Lean Qq
 
 /-- Produce a term of the form `f 0 * f 1 * ... * f (n - 1)` and an application of `FinVec.prod_eq`
 that shows it is equal to `∏ i, f i`. -/
 meta def mkProdEqQ {u : Level} {α : Q(Type u)}
     (inst : Q(CommMonoid $α)) (n : ℕ) (f : Q(Fin $n → $α)) :
-    MetaM <| (val : Q($α)) × Q(∏ i, $f i = $val) := do
+    MetaM <| (val : Q($α)) × Q(∏ i, $f i = $val) :=
   match n with
-  | 0 => return ⟨q((1 : $α)), q(Fin.prod_univ_zero $f)⟩
-  | m + 1 =>
+  | 0 => do return ⟨q((1 : $α)), q(Fin.prod_univ_zero $f)⟩
+  | m + 1 => do
     let nezero : Q(NeZero ($m + 1)) := q(⟨Nat.succ_ne_zero _⟩)
     let val ← makeRHS (m + 1) f nezero (m + 1)
     let _ : $val =Q FinVec.prod $f := ⟨⟩
@@ -198,10 +197,10 @@ where
 that shows it is equal to `∑ i, f i`. -/
 meta def mkSumEqQ {u : Level} {α : Q(Type u)}
     (inst : Q(AddCommMonoid $α)) (n : ℕ) (f : Q(Fin $n → $α)) :
-    MetaM <| (val : Q($α)) × Q(∑ i, $f i = $val) := do
+    MetaM <| (val : Q($α)) × Q(∑ i, $f i = $val) :=
   match n with
   | 0 => return ⟨q((0 : $α)), q(Fin.sum_univ_zero $f)⟩
-  | m + 1 =>
+  | m + 1 => do
     let nezero : Q(NeZero ($m + 1)) := q(⟨Nat.succ_ne_zero _⟩)
     let val ← makeRHS (m + 1) f nezero (m + 1)
     let _ : $val =Q FinVec.sum $f := ⟨⟩
@@ -228,7 +227,7 @@ open Qq Lean FinVec
 simproc_decl prod_univ_ofNat (∏ _ : Fin _, _) := .ofQ fun u _ e => do
   match u, e with
   | .succ _, ~q(@Finset.prod (Fin $n) _ $inst (@Finset.univ _ $instF) $f) => do
-    match (generalizing := false) n.nat? with
+    match n.nat? with
     | none =>
       return .continue
     | some nVal =>

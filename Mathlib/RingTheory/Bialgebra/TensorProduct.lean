@@ -7,7 +7,6 @@ module
 
 public import Mathlib.RingTheory.Bialgebra.Equiv
 public import Mathlib.RingTheory.Coalgebra.TensorProduct
-public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Tensor products of bialgebras
@@ -15,7 +14,6 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 We define the data in the monoidal structure on the category of bialgebras - e.g. the bialgebra
 instance on a tensor product of bialgebras, and the tensor product of two `BialgHom`s as a
 `BialgHom`. This is done by combining the corresponding API for coalgebras and algebras.
-
 -/
 
 public noncomputable section
@@ -46,11 +44,11 @@ lemma comul_eq_algHom_toLinearMap :
   rfl
 
 noncomputable instance _root_.TensorProduct.instBialgebra : Bialgebra S (A ⊗[R] B) := by
-  have hcounit := congr(DFunLike.coe $(counit_eq_algHom_toLinearMap R S A B))
-  have hcomul := congr(DFunLike.coe $(comul_eq_algHom_toLinearMap R S A B))
+  have hcounit := congr($(counit_eq_algHom_toLinearMap R S A B))
+  have hcomul := congr($(comul_eq_algHom_toLinearMap R S A B))
   refine Bialgebra.mk' S (A ⊗[R] B) ?_ (fun {x y} => ?_) ?_ (fun {x y} => ?_) <;>
   simp_all only [AlgHom.toLinearMap_apply] <;>
-  simp only [map_one, map_mul]
+  simp
 
 lemma counitAlgHom_def :
     counitAlgHom (R := S) (A := A ⊗[R] B) =
@@ -70,7 +68,7 @@ variable [Semiring C] [Semiring D] [Bialgebra S C]
 
 /-- The tensor product of two bialgebra morphisms as a bialgebra morphism. -/
 @[expose] def map (f : A →ₐc[S] C) (g : B →ₐc[R] D) : A ⊗[R] B →ₐc[S] C ⊗[R] D :=
-  { Coalgebra.TensorProduct.map (f : A →ₗc[S] C) (g : B →ₗc[R] D),
+  { Coalgebra.TensorProduct.map f.toCoalgHom g.toCoalgHom,
     Algebra.TensorProduct.map (f : A →ₐ[S] C) (g : B →ₐ[R] D) with }
 
 @[simp]
@@ -80,13 +78,31 @@ theorem map_tmul (f : A →ₐc[S] C) (g : B →ₐc[R] D) (x : A) (y : B) :
 
 @[simp]
 theorem map_toCoalgHom (f : A →ₐc[S] C) (g : B →ₐc[R] D) :
-    map f g = Coalgebra.TensorProduct.map (f : A →ₗc[S] C) (g : B →ₗc[R] D) := rfl
+    (map f g).toCoalgHom = Coalgebra.TensorProduct.map f.toCoalgHom g.toCoalgHom := rfl
 
 @[simp]
 theorem map_toAlgHom (f : A →ₐc[S] C) (g : B →ₐc[R] D) :
     (map f g : A ⊗[R] B →ₐ[S] C ⊗[R] D) =
       Algebra.TensorProduct.map (f : A →ₐ[S] C) (g : B →ₐ[R] D) :=
   rfl
+
+/-- Isomorphic bialgebras have isomorphic tensor products. -/
+@[expose] def congr (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) : A ⊗[R] B ≃ₐc[S] C ⊗[R] D :=
+  .ofBialgHom (map e₁.toBialgHom e₂.toBialgHom) (map e₁.symm.toBialgHom e₂.symm.toBialgHom)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
+
+@[simp]
+lemma congr_tmul (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) (a : A) (b : B) :
+    congr e₁ e₂ (a ⊗ₜ b) = e₁ a ⊗ₜ e₂ b := rfl
+
+@[simp]
+lemma congr_symm (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
+    (congr e₁ e₂).symm = congr e₁.symm e₂.symm := rfl
+
+@[simp]
+lemma congr_toBialgHom (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
+    (congr e₁ e₂).toBialgHom = map e₁.toBialgHom e₂.toBialgHom := rfl
 
 variable (R S A C D) in
 /-- The associator for tensor products of R-bialgebras, as a bialgebra equivalence. -/
@@ -105,7 +121,7 @@ theorem assoc_symm_tmul (x : A) (y : C) (z : D) :
 
 @[simp]
 theorem assoc_toCoalgEquiv :
-    (Bialgebra.TensorProduct.assoc R S A C D : _ ≃ₗc[S] _) =
+    (Bialgebra.TensorProduct.assoc R S A C D).toCoalgEquiv =
     Coalgebra.TensorProduct.assoc R S A C D := rfl
 
 @[simp]
@@ -121,7 +137,7 @@ bialgebra equivalence. -/
 
 @[simp]
 theorem lid_toCoalgEquiv :
-    (Bialgebra.TensorProduct.lid R B : R ⊗[R] B ≃ₗc[R] B) = Coalgebra.TensorProduct.lid R B := rfl
+    (Bialgebra.TensorProduct.lid R B).toCoalgEquiv = Coalgebra.TensorProduct.lid R B := rfl
 
 @[simp]
 theorem lid_toAlgEquiv :
@@ -141,14 +157,11 @@ variable (R S A) in
 bialgebra equivalence. -/
 @[expose] protected def rid : A ⊗[R] R ≃ₐc[S] A where
   toCoalgEquiv := Coalgebra.TensorProduct.rid R S A
-  map_mul' x y := by
-    simp only [CoalgEquiv.toCoalgHom_eq_coe, CoalgHom.toLinearMap_eq_coe, AddHom.toFun_eq_coe,
-      LinearMap.coe_toAddHom, CoalgHom.coe_toLinearMap, CoalgHom.coe_coe,
-      coalgebra_rid_eq_algebra_rid_apply, map_mul]
+  map_mul' x y := by simp [coalgebra_rid_eq_algebra_rid_apply]
 
 @[simp]
 theorem rid_toCoalgEquiv :
-    (TensorProduct.rid R S A : A ⊗[R] R ≃ₗc[S] A) = Coalgebra.TensorProduct.rid R S A := rfl
+    (TensorProduct.rid R S A).toCoalgEquiv = Coalgebra.TensorProduct.rid R S A := rfl
 
 @[simp]
 theorem rid_toAlgEquiv :
@@ -171,8 +184,9 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The tensor product of `R`-bialgebras is commutative, up to bialgebra isomorphism. -/
 @[expose] def comm : A ⊗[R] B ≃ₐc[R] B ⊗[R] A :=
   .ofAlgEquiv (Algebra.TensorProduct.comm R A B) (by ext <;> simp) <| by
-    ext a <;>
-    · dsimp
+    ext a
+    all_goals
+      dsimp
       rw [← (ℛ R a).eq]
       simp [TensorProduct.tmul_sum, TensorProduct.sum_tmul, Algebra.TensorProduct.one_def]
 
@@ -246,6 +260,23 @@ def _root_.Coalgebra.Repr.mul {b : A} (ℛ₁ : Coalgebra.Repr R a ι) (ℛ₂ :
     Coalgebra.Repr R (a * b) (ι × κ) := (ℛ₁.tmul ℛ₂).induced (R := R) (mulCoalgHom R A)
 
 end Semiring
+
+@[simp]
+lemma counitAlgHom_comp_includeRight [CommSemiring A] [Semiring B] [Algebra R A] [Bialgebra R B] :
+    ((counitAlgHom A (A ⊗[R] B)).restrictScalars R).comp Algebra.TensorProduct.includeRight =
+      (Algebra.ofId R A).comp (counitAlgHom R B) := by
+  ext; simp [Algebra.algebraMap_eq_smul_one]
+
+lemma comul_includeRight [CommSemiring A] [CommSemiring B] [Bialgebra R B] [Algebra R A] :
+    (Bialgebra.comulAlgHom A (A ⊗[R] B)).toRingHom.comp
+      Algebra.TensorProduct.includeRight.toRingHom =
+      (Algebra.TensorProduct.mapRingHom (algebraMap R A)
+        (Algebra.TensorProduct.includeRight (A := A)).toRingHom
+        (Algebra.TensorProduct.includeRight (A := A)).toRingHom
+        (by simp [← IsScalarTower.algebraMap_eq])
+        (by simp [← IsScalarTower.algebraMap_eq])).comp
+        (Bialgebra.comulAlgHom R B) := by
+  ext x; simp [← (ℛ R x).eq, TensorProduct.tmul_sum]
 
 section CommSemiring
 variable [CommSemiring A] [Bialgebra R A]

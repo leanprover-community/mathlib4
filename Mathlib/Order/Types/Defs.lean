@@ -29,11 +29,9 @@ The following are notations in the `OrderType` namespace:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Order_type>
-* [Dauben, J. W., Georg Cantor: His Mathematics and Philosophy of the Infinite. Princeton,
-  NJ: Princeton University Press, 1990.][dauben_1990]
-* [Enderton, Herbert B., Elements of Set Theory. United Kingdom: Academic Press,
-  1977.][enderton_1977]
+* {url}`https://en.wikipedia.org/wiki/Order_type`
+* {cite "dauben_1990"}[J. W. Dauben, _Georg Cantor: His Mathematics and Philosophy of the Infinite_]
+* {cite "enderton_1977"}[H. B. Enderton, _Elements of Set Theory_]
 
 ## Tags
 
@@ -42,14 +40,14 @@ order type, order isomorphism, linear order
 
 public noncomputable section
 
-open Function Set Equiv Order
+open Function Equiv
 
 universe u v
 variable {α β : Type u} [LinearOrder α] [LinearOrder β] {δ : Sort v}
 
 /-- Equivalence relation on linear orders on arbitrary types in universe `u`, given by order
 isomorphism. -/
-@[implicit_reducible]
+@[instance_reducible]
 def OrderType.instSetoid : Setoid LinOrd where
   r := fun lin_ord₁ lin_ord₂ ↦ Nonempty (lin_ord₁ ≃o lin_ord₂)
   iseqv := ⟨fun _ ↦ ⟨.refl _⟩, fun ⟨e⟩ ↦ ⟨e.symm⟩, fun ⟨e₁⟩ ⟨e₂⟩ ↦ ⟨e₁.trans e₂⟩⟩
@@ -270,10 +268,10 @@ theorem lift_type_eq_iff : lift (type α) = lift (type β) ↔ Nonempty (α ≃o
   exact ⟨(ULift.orderIso.symm.trans h.some).trans ULift.orderIso⟩
 
 theorem lift_type_le_iff : lift (type α) ≤ lift (type β) ↔ Nonempty (α ↪o β) := by
- refine ⟨fun h ↦ ?_, fun ⟨h⟩ ↦ type_le_type <| (ULift.orderIso.toOrderEmbedding.trans h).trans
-   ULift.orderIso.symm.toOrderEmbedding⟩
- rw [← type_ulift, ← type_ulift, type_le_type_iff] at h
- exact ⟨(ULift.orderIso.symm.toOrderEmbedding.trans h.some).trans ULift.orderIso.toOrderEmbedding⟩
+  refine ⟨fun h ↦ ?_, fun ⟨h⟩ ↦ type_le_type <| (ULift.orderIso.toOrderEmbedding.trans h).trans
+    ULift.orderIso.symm.toOrderEmbedding⟩
+  rw [← type_ulift, ← type_ulift, type_le_type_iff] at h
+  exact ⟨(ULift.orderIso.symm.toOrderEmbedding.trans h.some).trans ULift.orderIso.toOrderEmbedding⟩
 
 /-- `ω` is the first infinite order type, defined as the order type of `ℕ`. -/
 @[expose]
@@ -285,6 +283,6 @@ recommended_spelling "omega0" for "ω" in [omega0, «termω»]
 
 @[simp]
 theorem type_nat : type ℕ = omega0 := type_congr ⟨Equiv.ulift.symm, @fun _ _ ↦ by
-  simp only [ulift_symm_apply, ULift.up_le]⟩
+  simp⟩
 
 end OrderType

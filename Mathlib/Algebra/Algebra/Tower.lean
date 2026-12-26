@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.LinearAlgebra.Span.Basic
 
-
 /-!
 # Towers of algebras
 
@@ -19,11 +18,9 @@ An algebra tower A/S/R is expressed by having instances of `Algebra A S`,
 compatibility condition `(r • s) • a = r • (s • a)`.
 
 An important definition is `toAlgHom R S A`, the canonical `R`-algebra homomorphism `S →ₐ[R] A`.
-
 -/
 
 @[expose] public section
-
 
 open scoped Pointwise
 
@@ -37,7 +34,6 @@ variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 variable [AddCommMonoid M] [Module R M] [Module A M] [Module B M]
 variable [IsScalarTower R A M] [IsScalarTower R B M] [SMulCommClass A B M]
 variable {A}
-
 
 /-- The `R`-algebra morphism `A → End (M)` corresponding to the representation of the algebra `A`
 on the `B`-module `M`.
@@ -59,7 +55,7 @@ where the diagram commutes, the action by `R` commutes with everything, and the 
 Typically this is most useful with `B = R` as `Algebra.lsmul R R A : A →ₐ[R] Module.End R M`.
 However this can be used to get the fact that left-multiplication by `A` is right `A`-linear, and
 vice versa, as
-```lean
+```code lean
 example : A →ₐ[R] Module.End Aᵐᵒᵖ A := Algebra.lsmul R Aᵐᵒᵖ A
 example : Aᵐᵒᵖ →ₐ[R] Module.End A A := Algebra.lsmul R A A
 ```
@@ -115,7 +111,7 @@ theorem of_algebraMap_eq [Algebra R A]
     (h : ∀ x, algebraMap R A x = algebraMap S A (algebraMap R S x)) : IsScalarTower R S A :=
   ⟨fun x y z => by simp_rw [Algebra.smul_def, map_mul, mul_assoc, h]⟩
 
-/-- See note [partially-applied ext lemmas]. -/
+/-- See {library_note}`partially-applied ext lemmas`. -/
 theorem of_algebraMap_eq' [Algebra R A]
     (h : algebraMap R A = (algebraMap S A).comp (algebraMap R S)) : IsScalarTower R S A :=
   of_algebraMap_eq <| RingHom.ext_iff.1 h
@@ -148,7 +144,7 @@ variable (R)
 
 @[simp]
 theorem _root_.AlgHom.comp_algebraMap_of_tower (f : A →ₐ[S] B) :
-    (f : A →+* B).comp (algebraMap R A) = algebraMap R B :=
+    f.toRingHom.comp (algebraMap R A) = algebraMap R B :=
   RingHom.ext (AlgHom.map_algebraMap f)
 
 -- conflicts with IsScalarTower.Subalgebra
@@ -158,8 +154,8 @@ instance (priority := 999) subsemiring (U : Subsemiring S) : IsScalarTower U S A
 -- Porting note (https://github.com/leanprover-community/mathlib4/issues/12096): removed @[nolint instance_priority], linter not ported yet
 instance (priority := 999) of_algHom {R A B : Type*} [CommSemiring R] [CommSemiring A]
     [CommSemiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) :
-    @IsScalarTower R A B _ f.toRingHom.toAlgebra.toSMul _ :=
-  letI := (f : A →+* B).toAlgebra
+    @IsScalarTower R A B _ f.toAlgebra.toSMul _ :=
+  letI := f.toAlgebra
   of_algebraMap_eq fun x => (f.commutes x).symm
 
 end Semiring
@@ -180,7 +176,7 @@ namespace AlgHom
 
 /-- R ⟶ S induces S-Alg ⥤ R-Alg -/
 def restrictScalars (f : A →ₐ[S] B) : A →ₐ[R] B :=
-  { (f : A →+* B) with
+  { f.toRingHom with
     commutes' := fun r => by
       rw [algebraMap_apply R S A, algebraMap_apply R S B]
       exact f.commutes (algebraMap R S r) }
@@ -191,7 +187,12 @@ theorem restrictScalars_apply (f : A →ₐ[S] B) (x : A) : f.restrictScalars R 
     (f.restrictScalars R).toLinearMap = f.toLinearMap.restrictScalars R := rfl
 
 @[simp]
-theorem coe_restrictScalars (f : A →ₐ[S] B) : (f.restrictScalars R : A →+* B) = f := rfl
+theorem toRingHom_restrictScalars (f : A →ₐ[S] B) :
+    (f.restrictScalars R).toRingHom = f.toRingHom := rfl
+
+@[deprecated toRingHom_restrictScalars +typeChanged (since := "2026-12-09")]
+theorem coe_restrictScalars (f : A →ₐ[S] B) :
+    RingHom.ofClass (f.restrictScalars R) = .ofClass f := rfl
 
 @[simp]
 theorem coe_restrictScalars' (f : A →ₐ[S] B) : (restrictScalars R f : A → B) = f := rfl
@@ -204,18 +205,26 @@ section
 
 variable {R}
 
-/-- Any `f : A →ₐ[R] B` is also an `R ⧸ I`-algebra homomorphism if the `R`-algebra structure on
-`A` and `B` factors via `R ⧸ I`. -/
-@[simps! apply]
-def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))
-    (f : A →ₐ[R] B) : A →ₐ[S] B where
-  toRingHom := f
-  commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply]
+/-- Any `f : A →ₐ[R] B` is also an `S`-algebra homomorphism if the `R`-algebra structure on
+`A` and `B` factors via a surjective ring homomorphism `R →+* S`. -/
+@[simps! apply symm_apply]
+def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
+    (A →ₐ[R] B) ≃ (A →ₐ[S] B) where
+  toFun f := { f.toRingHom with commutes' := by simp [h.forall, ← IsScalarTower.algebraMap_apply] }
+  invFun := restrictScalars R
 
 @[simp]
 lemma restrictScalars_extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))
     (f : A →ₐ[R] B) :
     (f.extendScalarsOfSurjective h).restrictScalars R = f := rfl
+
+/-- Any `f : A →ₐ[R] B` is also an `S`-algebra homomorphism if the `R`-algebra structure on
+`A` and `B` factors via a surjective ring homomorphism `R →+* S`. -/
+@[simps! apply symm_apply]
+def extendScalarsHomOfSurjective (h : Function.Surjective (algebraMap R S)) :
+    (A →ₐ[R] A) ≃* (A →ₐ[S] A) where
+  __ := extendScalarsOfSurjective h
+  map_mul' _ _ := rfl
 
 end
 
@@ -225,10 +234,10 @@ namespace AlgEquiv
 
 /-- R ⟶ S induces S-Alg ⥤ R-Alg -/
 def restrictScalars (f : A ≃ₐ[S] B) : A ≃ₐ[R] B :=
-  { (f : A ≃+* B) with
-    commutes' := fun r => by
+  .ofCommutes (f : A ≃+* B)
+    fun r => by
       rw [algebraMap_apply R S A, algebraMap_apply R S B]
-      exact f.commutes (algebraMap R S r) }
+      exact f.commutes (algebraMap R S r)
 
 theorem restrictScalars_apply (f : A ≃ₐ[S] B) (x : A) : f.restrictScalars R x = f x := rfl
 
@@ -239,36 +248,60 @@ theorem restrictScalars_apply (f : A ≃ₐ[S] B) (x : A) : f.restrictScalars R 
     (f.restrictScalars R).toLinearEquiv = f.toLinearEquiv.restrictScalars R := rfl
 
 @[simp]
-theorem coe_restrictScalars (f : A ≃ₐ[S] B) : (f.restrictScalars R : A ≃+* B) = f := rfl
+theorem toRingEquiv_restrictScalars (f : A ≃ₐ[S] B) : (f.restrictScalars R : A ≃+* B) = f := rfl
 
 @[simp]
-theorem coe_restrictScalars' (f : A ≃ₐ[S] B) : (restrictScalars R f : A → B) = f := rfl
+theorem coe_restrictScalars (f : A ≃ₐ[S] B) : (restrictScalars R f : A → B) = f := rfl
+
+@[deprecated (since := "2026-07-06")] alias coe_restrictScalars' := coe_restrictScalars
 
 theorem restrictScalars_injective :
     Function.Injective (restrictScalars R : (A ≃ₐ[S] B) → A ≃ₐ[R] B) := fun _ _ h =>
   AlgEquiv.ext (AlgEquiv.congr_fun h :)
 
+@[simp]
+lemma symm_restrictScalars (f : A ≃ₐ[S] B) :
+    (f.restrictScalars R).symm = f.symm.restrictScalars R :=
+  rfl
+
+@[deprecated "Use `symm_restrictScalars` instead." (since := "2026-07-06")]
 lemma restrictScalars_symm_apply (f : A ≃ₐ[S] B) (x : B) :
-    (f.restrictScalars R).symm x = f.symm x := rfl
+    (f.restrictScalars R).symm x = f.symm x := by
+  simp
 
-@[simp]
+@[deprecated "Use `symm_restrictScalars` instead." (since := "2026-07-06")]
 lemma coe_restrictScalars_symm (f : A ≃ₐ[S] B) :
-    ((f.restrictScalars R).symm : B ≃+* A) = f.symm := rfl
+    ((f.restrictScalars R).symm : B ≃+* A) = f.symm := by
+  simp
+
+@[deprecated "Use `symm_restrictScalars` instead." (since := "2026-07-06")]
+lemma coe_restrictScalars_symm' (f : A ≃ₐ[S] B) :
+    ((restrictScalars R f).symm : B → A) = f.symm := by
+  simp
+
+/-- `AlgEquiv.restrictScalars` as a homomorphism. -/
+def restrictScalarsHom : (A ≃ₐ[S] A) →* (A ≃ₐ[R] A) :=
+  MulSemiringAction.toAlgAut (A ≃ₐ[S] A) R A
 
 @[simp]
-lemma coe_restrictScalars_symm' (f : A ≃ₐ[S] B) :
-    ((restrictScalars R f).symm : B → A) = f.symm := rfl
+theorem restrictScalarsHom_apply (f : A ≃ₐ[S] A) : f.restrictScalarsHom R = f.restrictScalars R :=
+  rfl
+
+theorem restrictScalarsHom_injective :
+    Function.Injective (restrictScalarsHom R : (A ≃ₐ[S] A) →* (A ≃ₐ[R] A)) :=
+  restrictScalars_injective R
 
 section
 
 variable {R}
 
-/-- Any `f : A ≃ₐ[R] B` is also an `R ⧸ I`-algebra isomorphism if the `R`-algebra structure on
-`A` and `B` factors via `R ⧸ I`. -/
-def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))
-    (f : A ≃ₐ[R] B) : A ≃ₐ[S] B where
-  toRingEquiv := f
-  commutes' := (f.toAlgHom.extendScalarsOfSurjective h).commutes'
+/-- Any `f : A ≃ₐ[R] B` is also an `S`-algebra isomorphism if the `R`-algebra structure on
+`A` and `B` factors via a surjective ring homomorphism `R →+* S`. -/
+@[simps! apply symm_apply]
+def extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S)) :
+    (A ≃ₐ[R] B) ≃ A ≃ₐ[S] B where
+  toFun f := .ofCommutes f (f.toAlgHom.extendScalarsOfSurjective h).commutes'
+  invFun := AlgEquiv.restrictScalars R
 
 @[simp] lemma coe_extendScalarsOfSurjective (h : Function.Surjective (algebraMap R S))
     (f : A ≃ₐ[R] B) : ⇑(extendScalarsOfSurjective h f) = f := rfl
@@ -282,6 +315,19 @@ lemma restrictScalars_extendScalarsOfSurjective (h : Function.Surjective (algebr
 lemma extendScalarsOfSurjective_symm (h : Function.Surjective (algebraMap R S))
     (f : A ≃ₐ[R] B) :
     (f.extendScalarsOfSurjective h).symm = f.symm.extendScalarsOfSurjective h := rfl
+
+/-- Any `f : A ≃ₐ[R] B` is also an `S`-algebra isomorphism if the `R`-algebra structure on
+`A` and `B` factors via a surjective ring homomorphism `R →+* S`. -/
+@[simps! apply symm_apply]
+def extendScalarsHomOfSurjective (h : Function.Surjective ⇑(algebraMap R S)) :
+    (A ≃ₐ[R] A) ≃* (A ≃ₐ[S] A) where
+  __ := extendScalarsOfSurjective h
+  map_mul' _ _ := rfl
+
+@[simp]
+lemma toMonoidHom_symm_extendScalarsHomOfSurjective (h : Function.Surjective (algebraMap R S)) :
+    (extendScalarsHomOfSurjective h (A := A).symm : (A ≃ₐ[S] A) →* _) = restrictScalarsHom R :=
+  rfl
 
 end
 
@@ -306,7 +352,7 @@ theorem restrictScalars_span (hsur : Function.Surjective (algebraMap R A)) (X : 
 
 theorem coe_span_eq_span_of_surjective (h : Function.Surjective (algebraMap R A)) (s : Set M) :
     (Submodule.span A s : Set M) = Submodule.span R s :=
-  congr_arg ((↑) : Submodule R M → Set M) (Submodule.restrictScalars_span R A h s)
+  congr($(Submodule.restrictScalars_span R A h s))
 
 /--
 Given a commutative ring `R`, an `R`-algebra `S` and an `R`-module `M` with a scalar tower
@@ -319,7 +365,7 @@ def orderIsoOfAlgebraMapSurjective
     [Algebra R S] [Module R M] [Module S M] [IsScalarTower R S M]
     (h : Function.Surjective (algebraMap R S)) : Submodule S M ≃o Submodule R M where
   toFun N := N.restrictScalars R
-  invFun N := ⟨N.toAddSubmonoid, by simpa [h.forall] using N.2⟩
+  invFun N := ⟨N.toAddSubmonoid, by simpa [h.forall] using N.smul_mem'⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_rel_iff' := .rfl

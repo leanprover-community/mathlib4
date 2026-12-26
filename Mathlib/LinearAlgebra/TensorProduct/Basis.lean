@@ -5,10 +5,9 @@ Authors: Jakob von Raumer
 -/
 module
 
-public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
-public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
 /-!
 # Bases and dimensionality of tensor products of modules
@@ -19,10 +18,9 @@ and shows that the tensor product of free modules is again free.
 
 @[expose] public section
 
-
 noncomputable section
 
-open LinearMap Module Set Submodule
+open LinearMap Module
 
 open scoped TensorProduct
 
@@ -98,7 +96,7 @@ lemma TensorProduct.equivFinsuppOfBasisRight_apply_tmul_apply
     (m : M) (n : N) (i : κ) :
     (TensorProduct.equivFinsuppOfBasisRight 𝒞) (m ⊗ₜ n) i =
     𝒞.repr n i • m := by
-  simp only [equivFinsuppOfBasisRight_apply_tmul, Finsupp.mapRange_apply]
+  simp
 
 lemma TensorProduct.equivFinsuppOfBasisRight_symm :
     (TensorProduct.equivFinsuppOfBasisRight 𝒞).symm.toLinearMap =
@@ -140,7 +138,7 @@ lemma TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply
     (m : M) (n : N) (i : ι) :
     (TensorProduct.equivFinsuppOfBasisLeft ℬ) (m ⊗ₜ n) i =
     ℬ.repr m i • n := by
-  simp only [equivFinsuppOfBasisLeft_apply_tmul, Finsupp.mapRange_apply]
+  simp
 
 /-- Given a basis `𝒞` of `N`, `x ∈ M ⊗ N` can be written as `∑ᵢ mᵢ ⊗ 𝒞 i`. The coefficient `mᵢ`
 equals the `i`-th coordinate functional applied to the right tensor factor. -/
@@ -200,5 +198,24 @@ instance Module.Free.tensor [Module.Free S M] [Module.Free R N] : Module.Free S 
   of_basis (bM.2.tensorProduct bN.2)
 
 end CommSemiring
+
+namespace LinearMap
+
+variable {R A M N ι : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
+  [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [Module A N]
+  [IsScalarTower R A N]
+
+lemma liftBaseChange_injective_iff (l : M →ₗ[R] N) (b : Module.Basis ι R M) :
+    Function.Injective (l.liftBaseChange A) ↔ LinearIndependent A (l ∘ b) := by
+  have heq : (l.liftBaseChange A).comp (b.baseChange A).repr.symm.toLinearMap =
+      Finsupp.linearCombination A (l ∘ b) := by
+    ext i
+    simp [Function.comp_def]
+  rw [linearIndependent_iff_injective_finsuppLinearCombination, ← heq]
+  simpa only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap] using
+    (Function.Injective.of_comp_iff'
+      (l.liftBaseChange A) (b.baseChange A).repr.symm.bijective).symm
+
+end LinearMap
 
 end

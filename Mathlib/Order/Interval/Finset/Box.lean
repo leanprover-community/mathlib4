@@ -6,11 +6,12 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Disjointed
-public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Algebra.Order.Ring.Prod
 public import Mathlib.Data.Int.Interval
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Zify
+
+import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Zify
 
 /-!
 # Decomposing a locally finite ordered ring into boxes
@@ -30,8 +31,8 @@ We don't need the full ring structure, only that there is an order embedding `�
 namespace Finset
 variable {α : Type*} [Ring α] [PartialOrder α] [IsOrderedRing α] [LocallyFiniteOrder α] {n : ℕ}
 
-private lemma Icc_neg_mono : Monotone fun n : ℕ ↦ Icc (-n : α) n := by
-  refine fun m n hmn ↦ by apply Icc_subset_Icc <;> simpa using Nat.mono_cast hmn
+private lemma Icc_neg_mono : Monotone fun n : ℕ ↦ Icc (-n : α) n :=
+  fun m n hmn ↦ by apply Icc_subset_Icc <;> simpa using Nat.mono_cast hmn
 
 variable [DecidableEq α]
 
@@ -103,7 +104,7 @@ lemma card_box : ∀ {n}, n ≠ 0 → #(box n : Finset (ℤ × ℤ)) = 8 * n
   | 0 => by simp [Prod.ext_iff]
   | n + 1 => by
     simp [box_succ_eq_sdiff, Prod.le_def]
-    omega
+    lia
 
 -- TODO: Can this be generalised to locally finite archimedean ordered rings?
 lemma existsUnique_mem_box (x : ℤ × ℤ) : ∃! n : ℕ, x ∈ box n := by

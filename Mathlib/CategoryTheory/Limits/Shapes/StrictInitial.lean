@@ -5,7 +5,7 @@ Authors: Bhavik Mehta
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
 /-!
 # Strict initial objects
@@ -16,7 +16,7 @@ namely that the only function to the empty set is from itself.
 
 We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
-Strictly speaking, this says that *any* initial object must be strict, rather than that strict
+Strictly speaking, this says that _any_ initial object must be strict, rather than that strict
 initial objects exist, which turns out to be a more useful notion to formalise.
 
 If the binary product of `X` with a strict initial object exists, it is also initial.
@@ -34,11 +34,11 @@ The dual notion (strict terminal objects) occurs much less frequently in practic
 * Show Cartesian closed categories have strict initials
 
 ## References
+
 * https://ncatlab.org/nlab/show/strict+initial+object
 -/
 
 @[expose] public section
-
 
 universe v u
 
@@ -55,7 +55,7 @@ section StrictInitial
 /-- We say `C` has strict initial objects if every initial object is strict, i.e. given any morphism
 `f : A ⟶ I` where `I` is initial, then `f` is an isomorphism.
 
-Strictly speaking, this says that *any* initial object must be strict, rather than that strict
+Strictly speaking, this says that _any_ initial object must be strict, rather than that strict
 initial objects exist.
 -/
 class HasStrictInitialObjects : Prop where
@@ -71,8 +71,8 @@ theorem IsInitial.isIso_to (hI : IsInitial I) {A : C} (f : A ⟶ I) : IsIso f :=
   HasStrictInitialObjects.out f hI
 
 theorem IsInitial.strict_hom_ext (hI : IsInitial I) {A : C} (f g : A ⟶ I) : f = g := by
-  haveI := hI.isIso_to f
-  haveI := hI.isIso_to g
+  have := hI.isIso_to f
+  have := hI.isIso_to g
   exact eq_of_inv_eq_inv (hI.hom_ext (inv f) (inv g))
 
 theorem IsInitial.subsingleton_to (hI : IsInitial I) {A : C} : Subsingleton (A ⟶ I) :=
@@ -148,13 +148,18 @@ theorem initialMul_inv (X : C) [HasBinaryProduct (⊥_ C) X] : (initialMul X).in
 
 end
 
-/-- If `C` has an initial object such that every morphism *to* it is an isomorphism, then `C`
+/-- If `C` has an initial object such that every morphism _to_ it is an isomorphism, then `C`
 has strict initial objects. -/
 theorem hasStrictInitialObjects_of_initial_is_strict [HasInitial C]
     (h : ∀ (A) (f : A ⟶ ⊥_ C), IsIso f) : HasStrictInitialObjects C :=
   { out := fun {I A} f hI =>
       haveI := h A (f ≫ hI.to _)
       ⟨⟨hI.to _ ≫ inv (f ≫ hI.to (⊥_ C)), by rw [← assoc, IsIso.hom_inv_id], hI.hom_ext _ _⟩⟩ }
+
+instance [Quiver.IsThin C] : HasStrictInitialObjects C where
+  out {I A} f hI := by
+    rw [isIso_iff_of_thin]
+    exact ⟨hI.to _⟩
 
 end StrictInitial
 
@@ -163,7 +168,7 @@ section StrictTerminal
 /-- We say `C` has strict terminal objects if every terminal object is strict, i.e. given any
 morphism `f : I ⟶ A` where `I` is terminal, then `f` is an isomorphism.
 
-Strictly speaking, this says that *any* terminal object must be strict, rather than that strict
+Strictly speaking, this says that _any_ terminal object must be strict, rather than that strict
 terminal objects exist.
 -/
 class HasStrictTerminalObjects : Prop where
@@ -179,8 +184,8 @@ theorem IsTerminal.isIso_from (hI : IsTerminal I) {A : C} (f : I ⟶ A) : IsIso 
   HasStrictTerminalObjects.out f hI
 
 theorem IsTerminal.strict_hom_ext (hI : IsTerminal I) {A : C} (f g : I ⟶ A) : f = g := by
-  haveI := hI.isIso_from f
-  haveI := hI.isIso_from g
+  have := hI.isIso_from f
+  have := hI.isIso_from g
   exact eq_of_inv_eq_inv (hI.hom_ext (inv f) (inv g))
 
 /-- If `X ⟶ Y` with `Y` being a strict terminal object, then `X` is also a terminal object. -/
@@ -195,8 +200,6 @@ theorem IsTerminal.subsingleton_to (hI : IsTerminal I) {A : C} : Subsingleton (I
 
 variable {J : Type v} [SmallCategory J]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- If all but one object in a diagram is strict terminal, then the limit is isomorphic to the
 said object via `limit.π`. -/
 theorem limit_π_isIso_of_is_strict_terminal (F : J ⥤ C) [HasLimit F] (i : J)
@@ -214,7 +217,7 @@ theorem limit_π_isIso_of_is_strict_terminal (F : J ⥤ C) [HasLimit F] (i : J)
         obtain rfl : f = 𝟙 _ := Subsingleton.elim _ _
         simp
       · cases h
-        haveI : IsIso (F.map f) := (H _ h_1).isIso_from _
+        have : IsIso (F.map f) := (H _ h_1).isIso_from _
         rw [← IsIso.comp_inv_eq]
         apply (H _ h_1).hom_ext
       · cases h_1
@@ -244,13 +247,18 @@ theorem terminal.subsingleton_to {A : C} : Subsingleton (⊤_ C ⟶ A) :=
 
 end
 
-/-- If `C` has an object such that every morphism *from* it is an isomorphism, then `C`
+/-- If `C` has an object such that every morphism _from_ it is an isomorphism, then `C`
 has strict terminal objects. -/
 theorem hasStrictTerminalObjects_of_terminal_is_strict (I : C) (h : ∀ (A) (f : I ⟶ A), IsIso f) :
     HasStrictTerminalObjects C :=
   { out := fun {I' A} f hI' =>
       haveI := h A (hI'.from _ ≫ f)
       ⟨⟨inv (hI'.from I ≫ f) ≫ hI'.from I, hI'.hom_ext _ _, by rw [assoc, IsIso.inv_hom_id]⟩⟩ }
+
+instance [Quiver.IsThin C] : HasStrictTerminalObjects C where
+  out {I A} f hI := by
+    rw [CategoryTheory.isIso_iff_of_thin]
+    exact ⟨hI.from _⟩
 
 end StrictTerminal
 

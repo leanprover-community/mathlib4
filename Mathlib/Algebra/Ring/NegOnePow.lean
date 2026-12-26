@@ -5,8 +5,6 @@ Authors: Joël Riou, Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Ring.Int.Parity
-public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.ZMod.IntUnitsPower
 
 /-!
@@ -16,7 +14,6 @@ This file defines the map `negOnePow : ℤ → ℤˣ` which sends `n` to `(-1 : 
 
 The definition of `negOnePow` and some lemmas first appeared in contributions by
 Johan Commelin to the Liquid Tensor Experiment.
-
 -/
 
 @[expose] public section
@@ -27,6 +24,7 @@ assert_not_exists TwoSidedIdeal
 namespace Int
 
 /-- The map `ℤ → ℤˣ` which sends `n` to `(-1 : ℤˣ) ^ n`. -/
+@[implicit_reducible]
 def negOnePow (n : ℤ) : ℤˣ := (-1 : ℤˣ) ^ n
 
 lemma negOnePow_def (n : ℤ) : n.negOnePow = (-1 : ℤˣ) ^ n := rfl
@@ -54,7 +52,7 @@ lemma negOnePow_two_mul (n : ℤ) : (2 * n).negOnePow = 1 :=
 
 lemma negOnePow_odd (n : ℤ) (hn : Odd n) : n.negOnePow = -1 := by
   obtain ⟨k, rfl⟩ := hn
-  simp only [negOnePow_add, negOnePow_two_mul, negOnePow_one, mul_neg, mul_one]
+  simp [negOnePow_add]
 
 @[simp]
 lemma negOnePow_two_mul_add_one (n : ℤ) : (2 * n + 1).negOnePow = -1 :=
@@ -81,19 +79,18 @@ lemma negOnePow_eq_neg_one_iff (n : ℤ) : n.negOnePow = -1 ↔ Odd n := by
 theorem abs_negOnePow (n : ℤ) : |(n.negOnePow : ℤ)| = 1 := by
   rw [abs_eq_natAbs, Int.units_natAbs, Nat.cast_one]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma negOnePow_neg (n : ℤ) : (-n).negOnePow = n.negOnePow := by
   dsimp [negOnePow]
-  simp only [zpow_neg, ← inv_zpow, inv_neg, inv_one]
+  simp [← inv_zpow]
 
 @[simp]
 lemma negOnePow_abs (n : ℤ) : |n|.negOnePow = n.negOnePow := by
-  obtain h | h := abs_choice n <;> simp only [h, negOnePow_neg]
+  obtain h | h := abs_choice n <;> simp [h]
 
 lemma negOnePow_sub (n₁ n₂ : ℤ) :
     (n₁ - n₂).negOnePow = n₁.negOnePow * n₂.negOnePow := by
-  simp only [sub_eq_add_neg, negOnePow_add, negOnePow_neg]
+  simp [sub_eq_add_neg, negOnePow_add]
 
 lemma negOnePow_eq_iff (n₁ n₂ : ℤ) :
     n₁.negOnePow = n₂.negOnePow ↔ Even (n₁ - n₂) := by
@@ -114,7 +111,6 @@ lemma cast_negOnePow_natCast (R : Type*) [Ring R] (n : ℕ) : negOnePow n = (-1 
 
 lemma coe_negOnePow_natCast (n : ℕ) : negOnePow n = (-1 : ℤ) ^ n := cast_negOnePow_natCast ..
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The cast of `negOnePow n` to a ring equals `(-1) ^ n.natAbs`. -/
 @[simp]
 lemma coe_negOnePow (R : Type*) [Ring R] (n : ℤ) :

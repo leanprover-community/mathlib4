@@ -5,18 +5,16 @@ Authors: Kenny Lau
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
-public import Mathlib.Algebra.Module.Submodule.RestrictScalars
-public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
+
+import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 
 /-!
 # modular equivalence for submodule
 -/
 
 @[expose] public section
-
 
 open Submodule
 
@@ -26,8 +24,8 @@ variable {R : Type*} [Ring R]
 variable {S : Type*} [Ring S]
 variable {A : Type*} [CommRing A]
 variable {M : Type*} [AddCommGroup M] [Module R M] [Module S M] (U U₁ U₂ : Submodule R M)
-variable {x x₁ x₂ y y₁ y₂ z z₁ z₂ : M}
-variable {N : Type*} [AddCommGroup N] [Module R N] (V V₁ V₂ : Submodule R N)
+variable {x x₁ x₂ y y₁ y₂ z : M}
+variable {N : Type*} [AddCommGroup N] [Module R N] (V : Submodule R N)
 
 /-- A predicate saying two elements of a module are equivalent modulo a submodule. -/
 def SModEq (x y : M) : Prop :=
@@ -69,9 +67,6 @@ protected theorem refl (x : M) : x ≡ x [SMOD U] :=
 protected theorem rfl : x ≡ x [SMOD U] :=
   SModEq.refl _
 
-instance : Std.Refl (SModEq U) :=
-  ⟨SModEq.refl⟩
-
 @[symm]
 nonrec theorem symm (hxy : x ≡ y [SMOD U]) : y ≡ x [SMOD U] :=
   hxy.symm
@@ -82,8 +77,10 @@ theorem comm : x ≡ y [SMOD U] ↔ y ≡ x [SMOD U] := ⟨symm, symm⟩
 nonrec theorem trans (hxy : x ≡ y [SMOD U]) (hyz : y ≡ z [SMOD U]) : x ≡ z [SMOD U] :=
   hxy.trans hyz
 
-instance instTrans : Trans (SModEq U) (SModEq U) (SModEq U) where
-  trans := trans
+instance : IsEquiv M (SModEq U) where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
 
 @[gcongr]
 theorem add (hxy₁ : x₁ ≡ y₁ [SMOD U]) (hxy₂ : x₂ ≡ y₂ [SMOD U]) : x₁ + x₂ ≡ y₁ + y₂ [SMOD U] := by
@@ -93,7 +90,6 @@ theorem add (hxy₁ : x₁ ≡ y₁ [SMOD U]) (hxy₂ : x₂ ≡ y₂ [SMOD U]) 
 @[gcongr]
 theorem sum {ι} {s : Finset ι} {x y : ι → M}
     (hxy : ∀ i ∈ s, x i ≡ y i [SMOD U]) : ∑ i ∈ s, x i ≡ ∑ i ∈ s, y i [SMOD U] := by
-  classical
   induction s using Finset.cons_induction with
   | empty => simp [SModEq.rfl]
   | cons i s _ ih =>
@@ -124,7 +120,6 @@ theorem mul {I : Ideal A} {x₁ x₂ y₁ y₂ : A} (hxy₁ : x₁ ≡ y₁ [SMO
 @[gcongr]
 theorem prod {I : Ideal A} {ι} {s : Finset ι} {x y : ι → A}
     (hxy : ∀ i ∈ s, x i ≡ y i [SMOD I]) : ∏ i ∈ s, x i ≡ ∏ i ∈ s, y i [SMOD I] := by
-  classical
   induction s using Finset.cons_induction with
   | empty => simp [SModEq.rfl]
   | cons i s _ ih =>
@@ -149,7 +144,7 @@ lemma sub (hxy₁ : x₁ ≡ y₁ [SMOD U]) (hxy₂ : x₂ ≡ y₂ [SMOD U]) : 
 theorem zero : x ≡ 0 [SMOD U] ↔ x ∈ U := by rw [SModEq.def, Submodule.Quotient.eq, sub_zero]
 
 theorem _root_.sub_smodEq_zero : x - y ≡ 0 [SMOD U] ↔ x ≡ y [SMOD U] := by
-  simp only [SModEq.sub_mem, sub_zero]
+  simp [SModEq.sub_mem]
 
 theorem map (hxy : x ≡ y [SMOD U]) (f : M →ₗ[R] N) : f x ≡ f y [SMOD U.map f] :=
   (Submodule.Quotient.eq _).2 <| f.map_sub x y ▸ mem_map_of_mem <| (Submodule.Quotient.eq _).1 hxy

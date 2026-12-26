@@ -42,6 +42,9 @@ structure HasLaw (P : Measure Ω := by volume_tac) : Prop where
 
 attribute [fun_prop] HasLaw.aemeasurable
 
+lemma hasLaw_map (hX : AEMeasurable X P) : HasLaw X (P.map X) P where
+  map_eq := rfl
+
 lemma HasLaw.measure_eq (hX : HasLaw X μ P) {p : 𝓧 → Prop} (hp : MeasurableSet {x | p x}) :
     P {ω | p (X ω)} = μ {x | p x} := by
   rw [← hX.map_eq, map_apply_of_aemeasurable hX.aemeasurable hp]
@@ -83,12 +86,13 @@ lemma HasLaw.measurePreserving (h₁ : HasLaw X μ P) (h₂ : Measurable X) :
   measurable := h₂
   map_eq := h₁.map_eq
 
+@[to_fun (attr := simp)]
 protected lemma HasLaw.id : HasLaw id μ μ where
   map_eq := map_id
 
 protected lemma HasLaw.ae_iff (hX : HasLaw X μ P) {p : 𝓧 → Prop} (hp : Measurable p) :
     (∀ᵐ ω ∂P, p (X ω)) ↔ ∀ᵐ x ∂μ, p x := by
-  rw [← hX.map_eq, ae_map_iff hX.aemeasurable (measurableSet_setOf.2 hp)]
+  rw [← hX.map_eq, ae_map_iff hX.aemeasurable (measurableSet_setOfPred.2 hp)]
 
 protected theorem HasLaw.isFiniteMeasure_iff (hX : HasLaw X μ P) :
     IsFiniteMeasure P ↔ IsFiniteMeasure μ := by
@@ -127,7 +131,7 @@ lemma _root_.MeasureTheory.MeasurePreserving.fun_comp_hasLaw {𝓨 : Type*} {m�
     HasLaw (fun ω ↦ Y (X ω)) ν P :=
   hY.comp_hasLaw hX
 
-@[to_additive]
+@[to_fun (attr := to_additive) hasLaw_fun_mul]
 lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
     {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
     (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
@@ -137,11 +141,26 @@ lemma IndepFun.hasLaw_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [Measu
     · rwa [hX.map_eq]
     · rwa [hY.map_eq]
 
-@[to_additive]
-lemma IndepFun.hasLaw_fun_mul {M : Type*} [Monoid M] {mM : MeasurableSpace M} [MeasurableMul₂ M]
-    {μ ν : Measure M} [SigmaFinite μ] [SigmaFinite ν] {X Y : Ω → M}
-    (hX : HasLaw X μ P) (hY : HasLaw Y ν P) (hXY : X ⟂ᵢ[P] Y) :
-    HasLaw (fun ω ↦ X ω * Y ω) (μ ∗ₘ ν) P := hXY.hasLaw_mul hX hY
+@[to_fun memLp_fun_comp]
+lemma HasLaw.memLp_comp {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε] (hX : HasLaw X μ P)
+    {f : 𝓧 → ε} {p : ℝ≥0∞} (hf : MemLp f p μ) :
+    MemLp (f ∘ X) p P := by
+  rw [← hX.map_eq] at hf
+  exact hf.comp_of_map hX.aemeasurable
+
+lemma HasLaw.memLp [TopologicalSpace 𝓧] [ContinuousENorm 𝓧] (hX : HasLaw X μ P) {p : ℝ≥0∞}
+    (hμ : MemLp id p μ) :
+    MemLp X p P := hX.memLp_comp hμ
+
+@[to_fun integrable_fun_comp]
+lemma HasLaw.integrable_comp {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
+    (hX : HasLaw X μ P) {f : 𝓧 → ε} (hf : Integrable f μ) :
+    Integrable (f ∘ X) P :=
+  memLp_one_iff_integrable.1 (hX.memLp_comp (memLp_one_iff_integrable.2 hf))
+
+lemma HasLaw.integrable [TopologicalSpace 𝓧] [ContinuousENorm 𝓧] (hX : HasLaw X μ P)
+    (hμ : Integrable id μ) :
+    Integrable X P := hX.integrable_comp hμ
 
 lemma HasLaw.integral_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : Ω → 𝓧} (hX : HasLaw X μ P) {f : 𝓧 → E} (hf : AEStronglyMeasurable f μ) :
@@ -160,6 +179,7 @@ lemma HasLaw.integral_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← Function.id_comp X, hX.integral_comp aestronglyMeasurable_id]
   simp
 
+@[to_fun covariance_fun_comp]
 lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     cov[f ∘ X, g ∘ X; P] = cov[f, g; μ] := by
@@ -170,11 +190,6 @@ lemma HasLaw.covariance_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
     exact hg.aestronglyMeasurable
   · exact hX.aemeasurable
 
-lemma HasLaw.covariance_fun_comp (hX : HasLaw X μ P) {f g : 𝓧 → ℝ}
-    (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
-    cov[fun ω ↦ f (X ω), fun ω ↦ g (X ω); P] = cov[f, g; μ] :=
-  hX.covariance_comp hf hg
-
 lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P) :
     Var[X; P] = Var[id; μ] := by
   rw [← hX.map_eq, variance_map aemeasurable_id hX.aemeasurable, Function.id_comp]
@@ -182,6 +197,18 @@ lemma HasLaw.variance_eq {μ : Measure ℝ} {X : Ω → ℝ} (hX : HasLaw X μ P
 lemma HasPDF.hasLaw [h : HasPDF X P μ] : HasLaw X (μ.withDensity (pdf X P μ)) P where
   aemeasurable := h.aemeasurable
   map_eq := map_eq_withDensity_pdf X P μ
+
+/-- A random variable whose law has density `f` has a probability density function. -/
+lemma HasLaw.hasPDF {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : HasPDF X P μ :=
+  hasPDF_of_map_eq_withDensity hX.aemeasurable f hf hX.map_eq
+
+/-- If a random variable has law `μ.withDensity f`, its probability density function with
+respect to the σ-finite measure `μ` is almost everywhere equal to `f`. -/
+lemma HasLaw.pdf_eq [SigmaFinite μ] {f : 𝓧 → ℝ≥0∞} (hX : HasLaw X (μ.withDensity f) P)
+    (hf : AEMeasurable f μ) : pdf X P μ =ᵐ[μ] f := by
+  have : HasPDF X P μ := hX.hasPDF hf
+  exact (pdf.eq_of_map_eq_withDensity' f hf).mp hX.map_eq
 
 lemma HasLaw.ae_eq_of_smul_dirac {c : ℝ≥0∞} [MeasurableSingletonClass 𝓧] {x : 𝓧}
     (hX : HasLaw X (c • .dirac x) P) :

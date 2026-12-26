@@ -6,8 +6,8 @@ Authors: Johannes Hölzl, Mario Carneiro, Kevin Buzzard, Yury Kudryashov, Fréd�
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Submodule.Lattice
 
 /-!
 # The span of a set of vectors, as a submodule
@@ -18,14 +18,13 @@ public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 
 * We introduce the notation `R ∙ v` for the span of a singleton, `Submodule.span R {v}`.  This is
   `\span`, not the same as the scalar multiplication `•`/`\bub`.
-
 -/
 
 @[expose] public section
 
 assert_not_exists Field
 
-variable {R R₂ K M M₂ V S : Type*}
+variable {R M M₂ V S : Type*}
 
 namespace Submodule
 
@@ -37,9 +36,7 @@ section AddCommMonoid
 
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable {x : M} (p p' : Submodule R M)
-variable [Semiring R₂] {σ₁₂ : R →+* R₂}
-variable [AddCommMonoid M₂] [Module R₂ M₂]
-variable {F : Type*} [FunLike F M M₂] [SemilinearMapClass F σ₁₂ M M₂]
+variable [AddCommMonoid M₂]
 
 section
 
@@ -76,7 +73,7 @@ theorem mem_span : x ∈ span R s ↔ ∀ p : Submodule R M, s ⊆ p → x ∈ p
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_span : s ⊆ span R s := fun _ h => mem_span.2 fun _ hp => hp h
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_span_of_mem {s : Set M} {x : M} (hx : x ∈ s) : x ∈ span R s := subset_span hx
 
 theorem span_le {p} : span R s ≤ p ↔ s ⊆ p :=
@@ -132,18 +129,18 @@ theorem closure_le_toAddSubmonoid_span {s : Set M} :
 theorem span_closure {s : Set M} : span R (AddSubmonoid.closure s : Set M) = span R s :=
   le_antisymm (span_le.mpr closure_subset_span) (span_mono AddSubmonoid.subset_closure)
 
-/-- An induction principle for span membership. If `p` holds for 0 and all elements of `s`, and is
-preserved under addition and scalar multiplication, then `p` holds for all elements of the span of
-`s`. -/
+/-- An induction principle for span membership. If `motive` holds for `0` and all elements of `s`,
+and is preserved under addition and scalar multiplication,
+then `motive` holds for all elements of the span of `s`. -/
 @[elab_as_elim]
-theorem span_induction {p : (x : M) → x ∈ span R s → Prop}
-    (mem : ∀ (x) (h : x ∈ s), p x (subset_span h))
-    (zero : p 0 (Submodule.zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (Submodule.add_mem _ ‹_› ‹_›))
-    (smul : ∀ (a : R) (x hx), p x hx → p (a • x) (Submodule.smul_mem _ _ ‹_›)) {x}
-    (hx : x ∈ span R s) : p x hx := by
+theorem span_induction {motive : (x : M) → x ∈ span R s → Prop}
+    (mem : ∀ x h, motive x (subset_span h))
+    (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (smul : ∀ a x hx, motive x hx → motive (a • x) (smul_mem _ a hx))
+    {x} (hx : x ∈ span R s) : motive x hx := by
   let p : Submodule R M :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       zero_mem' := ⟨_, zero⟩
       smul_mem' := fun r ↦ fun ⟨_, hpx⟩ ↦ ⟨_, smul r _ _ hpx⟩ }
@@ -152,18 +149,21 @@ theorem span_induction {p : (x : M) → x ∈ span R s → Prop}
 /-- An induction principle for span membership. This is a version of `Submodule.span_induction`
 for binary predicates. -/
 theorem span_induction₂ {N : Type*} [AddCommMonoid N] [Module R N] {t : Set N}
-    {p : (x : M) → (y : N) → x ∈ span R s → y ∈ span R t → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ t), p x y (subset_span hx) (subset_span hy))
-    (zero_left : ∀ y hy, p 0 y (zero_mem _) hy) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (smul_left : ∀ (r : R) x y hx hy, p x y hx hy → p (r • x) y (smul_mem _ r hx) hy)
-    (smul_right : ∀ (r : R) x y hx hy, p x y hx hy → p x (r • y) hx (smul_mem _ r hy))
+    {motive : (x : M) → (y : N) → x ∈ span R s → y ∈ span R t → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_span hx) (subset_span hy))
+    (zero_left : ∀ y hy, motive 0 y (zero_mem _) hy)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (smul_left : ∀ r x y hx hy, motive x y hx hy → motive (r • x) y (smul_mem _ r hx) hy)
+    (smul_right : ∀ r x y hx hy, motive x y hx hy → motive x (r • y) hx (smul_mem _ r hy))
     {a : M} {b : N} (ha : a ∈ Submodule.span R s)
-    (hb : b ∈ Submodule.span R t) : p a b ha hb := by
+    (hb : b ∈ Submodule.span R t) : motive a b ha hb := by
   induction hb using span_induction with
   | mem z hz => induction ha using span_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
     | smul _ _ _ h => exact smul_left _ _ _ _ _ h
@@ -193,16 +193,19 @@ theorem span_eq_closure {s : Set M} : (span R s).toAddSubmonoid = closure (@univ
     exact smul_mem _ _ (subset_span hx)
 
 open AddSubmonoid in
-/-- A variant of `span_induction` that combines `∀ x ∈ s, p x` and `∀ r x, p x → p (r • x)`
-into a single condition `∀ r, ∀ x ∈ s, p (r • x)`, which can be easier to verify. -/
+/-- A variant of `span_induction` that combines
+`∀ (x : M) (hx : x ∈ span R s), motive x hx`
+and `∀ (r : R) (x : M) (hx : x ∈ span R s), motive x hx → motive (r • x) ⋯`
+into a single condition `∀ (r : R) (x : M) (h : x ∈ s), motive (r • x) ⋯`,
+which can be easier to verify. -/
 @[elab_as_elim]
-theorem closure_induction {p : (x : M) → x ∈ span R s → Prop}
-    (zero : p 0 (Submodule.zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (Submodule.add_mem _ ‹_› ‹_›))
-    (smul_mem : ∀ (r x) (h : x ∈ s), p (r • x) (Submodule.smul_mem _ _ <| subset_span h)) {x}
-    (hx : x ∈ span R s) : p x hx := by
+theorem closure_induction {motive : (x : M) → x ∈ span R s → Prop}
+    (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (smul_mem : ∀ r x h, motive (r • x) (smul_mem _ r <| subset_span h))
+    {x} (hx : x ∈ span R s) : motive x hx := by
   have key {v} : v ∈ span R s ↔ v ∈ closure (@univ R • s) := by simp [← span_eq_closure]
-  refine AddSubmonoid.closure_induction (motive := fun x hx ↦ p x (key.mpr hx))
+  refine AddSubmonoid.closure_induction (motive := fun x hx ↦ motive x (key.mpr hx))
     ?_ zero (by simpa only [key] using add) (key.mp hx)
   rintro - ⟨r, -, x, hx, rfl⟩
   exact smul_mem r x hx
@@ -214,9 +217,11 @@ theorem span_span_coe_preimage : span R (((↑) : span R s → M) ⁻¹' s) = �
       (fun _ _ _ ↦ smul_mem _ _) hx'
 
 @[simp]
-lemma span_setOf_mem_eq_top :
+lemma span_setOfPred_mem_eq_top :
     span R {x : span R s | (x : M) ∈ s} = ⊤ :=
   span_span_coe_preimage
+
+@[deprecated (since := "2026-07-09")] alias span_setOf_mem_eq_top := span_setOfPred_mem_eq_top
 
 theorem span_nat_eq_addSubmonoidClosure (s : Set M) :
     (span ℕ s).toAddSubmonoid = AddSubmonoid.closure s := by
@@ -249,7 +254,7 @@ theorem _root_.Disjoint.of_span (hst : Disjoint (span R s) (span R t)) :
 
 theorem _root_.Disjoint.of_span₀ (hst : Disjoint (span R s) (span R t)) (h0s : 0 ∉ s) :
     Disjoint s t := by
-  rw [← diff_singleton_eq_self h0s]
+  rw [← sdiff_singleton_eq_self h0s]
   exact hst.of_span
 
 section
@@ -271,7 +276,7 @@ theorem span_empty : span R (∅ : Set M) = ⊥ :=
 
 @[simp]
 theorem span_univ : span R (univ : Set M) = ⊤ :=
-  eq_top_iff.2 <| SetLike.le_def.2 <| subset_span
+  eq_top_iff.2 fun _ _ ↦ subset_span (mem_univ _)
 
 @[simp]
 theorem span_inter (S S' : Submodule R M) : span R (S ∩ S') = S ⊓ S' :=
@@ -457,12 +462,13 @@ theorem mem_span_singleton {y : M} : x ∈ R ∙ y ↔ ∃ a : R, a • y = x :=
     rintro ⟨a, y, rfl⟩; exact smul_mem _ _ (subset_span <| by simp)⟩
 
 theorem le_span_singleton_iff {s : Submodule R M} {v₀ : M} :
-    s ≤ R ∙ v₀ ↔ ∀ v ∈ s, ∃ r : R, r • v₀ = v := by simp_rw [SetLike.le_def, mem_span_singleton]
+    s ≤ R ∙ v₀ ↔ ∀ v ∈ s, ∃ r : R, r • v₀ = v := by
+  simp_rw [le_iff_mem_imp_mem, mem_span_singleton]
 
 theorem eq_span_singleton_of_surjective {s : Submodule R M}
     {f : R →ₗ[R] s} (hf : Surjective f) : s = span R {(f 1 : M)} := by
   refine le_antisymm (fun x hx ↦ mem_span_singleton.mpr ?_)
-    (span_le.mpr <| by rintro _ rfl; exact (f 1).2)
+    (span_le.mpr <| by rintro _ rfl; exact (f 1).property)
   have ⟨r, eq⟩ := hf ⟨x, hx⟩
   exact ⟨r, by rw [← coe_smul, ← map_smul, smul_eq_mul, mul_one, eq]⟩
 
@@ -488,7 +494,7 @@ theorem span_singleton_smul_le {S} [SMul S R] [SMul S M] [IsScalarTower S R M]
 theorem span_singleton_group_smul_eq {G} [Group G] [SMul G R] [MulAction G M] [IsScalarTower G R M]
     (g : G) (x : M) : R ∙ g • x = R ∙ x := by
   refine le_antisymm (span_singleton_smul_le R g x) ?_
-  convert! span_singleton_smul_le R g⁻¹ (g • x)
+  convert span_singleton_smul_le R g⁻¹ (g • x)
   exact (inv_smul_smul g x).symm
 
 variable {R}
@@ -672,11 +678,11 @@ theorem Module.isPrincipal_submodule_iff {p : Submodule R M} :
     IsPrincipal R p ↔ p.IsPrincipal := by
   simp_rw [IsPrincipal, isPrincipal_iff]
   constructor <;> rintro ⟨a, ha⟩
-  · refine ⟨a, le_antisymm (fun m hm ↦ ?_) <| (span_singleton_le_iff_mem ..).mpr a.2⟩
+  · refine ⟨a, le_antisymm (fun m hm ↦ ?_) <| (span_singleton_le_iff_mem ..).mpr a.property⟩
     have ⟨r, hr⟩ := mem_span_singleton.mp (ha ▸ (trivial : (⟨m, hm⟩ : p) ∈ ⊤))
     exact mem_span_singleton.mpr ⟨r, congr($hr)⟩
   · refine ⟨⟨a, ha ▸ mem_span_singleton_self a⟩, .symm <| top_unique fun x _ ↦ ?_⟩
-    have ⟨r, hr⟩ := mem_span_singleton.mp (ha.le x.2)
+    have ⟨r, hr⟩ := mem_span_singleton.mp (ha.le x.property)
     exact mem_span_singleton.mpr ⟨r, Subtype.ext hr⟩
 
 theorem Module.IsPrincipal.of_surjective (f : M →ₗ[R] M₂) (hf : Function.Surjective f)
@@ -692,3 +698,30 @@ theorem LinearEquiv.isPrincipal_iff (e : M ≃ₗ[R] M₂) :
     Module.IsPrincipal R M ↔ Module.IsPrincipal R M₂ where
   mp := (·.of_surjective _ e.surjective)
   mpr := (·.of_surjective _ e.symm.surjective)
+
+section NonUnitalAlgebra
+
+open Submodule
+
+variable {R A : Type*} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+  [IsScalarTower R A A] [SMulCommClass R A A]
+
+/-- In a non-unital algebra, if every element of a set `s` commutes with `x`, then every element of
+`Submodule.span R s` commutes with `x`. -/
+theorem Commute.span_left {s : Set A} {x : A} (h : ∀ y ∈ s, Commute y x) :
+    ∀ y ∈ span R s, Commute y x := by
+  intro y hy
+  induction hy using span_induction with
+  | mem _ _ => aesop
+  | zero => exact .zero_left _
+  | add _ _ _ _ h₁ h₂ => exact h₁.add_left h₂
+  | smul _ _ _ h => exact h.smul_left _
+
+/-- In a non-unital algebra, if `x` commutes with every element of a set `s`, then `x` commutes
+with every element of `Submodule.span R s`. -/
+theorem Commute.span_right {s : Set A} {x : A} (h : ∀ y ∈ s, Commute x y) :
+    ∀ y ∈ span R s, Commute x y := by
+  simp only [Commute.symm_iff (a := x)] at *
+  exact .span_left h
+
+end NonUnitalAlgebra
