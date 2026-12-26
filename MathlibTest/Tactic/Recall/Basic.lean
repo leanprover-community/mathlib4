@@ -1,6 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+import all Init.Data.List.Basic
+import all Mathlib.Analysis.Complex.Exponential
+
+@[expose] public section
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
