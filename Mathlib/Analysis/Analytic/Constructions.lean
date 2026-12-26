@@ -613,10 +613,11 @@ lemma analyticAt_mul (z : A × A) : AnalyticAt 𝕜 (fun x : A × A ↦ x.1 * x.
   analyticAt_smul z
 
 /-- Scalar multiplication of one analytic function by another. -/
+@[to_fun]
 lemma AnalyticWithinAt.smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F]
     {f : E → A} {g : E → F} {s : Set E} {z : E}
     (hf : AnalyticWithinAt 𝕜 f s z) (hg : AnalyticWithinAt 𝕜 g s z) :
-    AnalyticWithinAt 𝕜 (fun x ↦ f x • g x) s z :=
+    AnalyticWithinAt 𝕜 (f • g) s z :=
   (analyticAt_smul _).comp₂_analyticWithinAt hf hg
 
 /-- Scalar multiplication of one analytic function by another. -/
@@ -627,23 +628,25 @@ lemma AnalyticAt.smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F] 
   (analyticAt_smul _).comp₂ hf hg
 
 /-- Scalar multiplication of one analytic function by another. -/
+@[to_fun]
 lemma AnalyticOn.smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F]
     {f : E → A} {g : E → F} {s : Set E}
     (hf : AnalyticOn 𝕜 f s) (hg : AnalyticOn 𝕜 g s) :
-    AnalyticOn 𝕜 (fun x ↦ f x • g x) s :=
+    AnalyticOn 𝕜 (f • g) s :=
   fun _ m ↦ (hf _ m).smul (hg _ m)
 
 /-- Scalar multiplication of one analytic function by another. -/
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 lemma AnalyticOnNhd.smul [Module A F] [IsBoundedSMul A F] [IsScalarTower 𝕜 A F]
     {f : E → A} {g : E → F} {s : Set E} (hf : AnalyticOnNhd 𝕜 f s) (hg : AnalyticOnNhd 𝕜 g s) :
-    AnalyticOnNhd 𝕜 (fun x ↦ f x • g x) s :=
+    AnalyticOnNhd 𝕜 (f • g) s :=
   fun _ m ↦ (hf _ m).smul (hg _ m)
 
 /-- Multiplication of analytic functions (valued in a normed `𝕜`-algebra) is analytic. -/
+@[to_fun]
 lemma AnalyticWithinAt.mul {f g : E → A} {s : Set E} {z : E}
     (hf : AnalyticWithinAt 𝕜 f s z) (hg : AnalyticWithinAt 𝕜 g s z) :
-    AnalyticWithinAt 𝕜 (fun x ↦ f x * g x) s z :=
+    AnalyticWithinAt 𝕜 (f * g) s z :=
   (analyticAt_mul _).comp₂_analyticWithinAt hf hg
 
 /-- Multiplication of analytic functions (valued in a normed `𝕜`-algebra) is analytic. -/
@@ -653,16 +656,17 @@ lemma AnalyticAt.mul {f g : E → A} {z : E} (hf : AnalyticAt 𝕜 f z) (hg : An
   hf.smul hg
 
 /-- Multiplication of analytic functions (valued in a normed `𝕜`-algebra) is analytic. -/
+@[to_fun]
 lemma AnalyticOn.mul {f g : E → A} {s : Set E}
     (hf : AnalyticOn 𝕜 f s) (hg : AnalyticOn 𝕜 g s) :
-    AnalyticOn 𝕜 (fun x ↦ f x * g x) s :=
+    AnalyticOn 𝕜 (f * g) s :=
   hf.smul hg
 
 /-- Multiplication of analytic functions (valued in a normed `𝕜`-algebra) is analytic. -/
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 lemma AnalyticOnNhd.mul {f g : E → A} {s : Set E}
     (hf : AnalyticOnNhd 𝕜 f s) (hg : AnalyticOnNhd 𝕜 g s) :
-    AnalyticOnNhd 𝕜 (fun x ↦ f x * g x) s :=
+    AnalyticOnNhd 𝕜 (f * g) s :=
   hf.smul hg
 
 /-- Powers of analytic functions (into a normed `𝕜`-algebra) are analytic. -/
@@ -1083,35 +1087,73 @@ lemma AnalyticOnNhd.zpow {f : E → 𝕝} {s : Set E} {n : ℤ} (h₁f : Analyti
     AnalyticOnNhd 𝕜 (f ^ n) s :=
   fun z hz ↦ (h₁f z hz).zpow (h₂f z hz)
 
+section CancelSMul
+
+variable [Module 𝕝 F] [IsBoundedSMul 𝕝 F] [IsScalarTower 𝕜 𝕝 F]
+  {f : E → 𝕝} {g : E → F} {s : Set E} {z : E}
+
+@[to_fun analyticWithinAt_fun_smul_iff_right]
+theorem analyticWithinAt_smul_iff_right (hf : AnalyticWithinAt 𝕜 f s z) (hf₀ : f z ≠ 0) :
+    AnalyticWithinAt 𝕜 (f • g) s z ↔ AnalyticWithinAt 𝕜 g s z := by
+  refine ⟨fun hfg ↦ ?_, fun hg ↦ hf.smul hg⟩
+  refine hf.inv hf₀ |>.smul hfg |>.congr_of_eventuallyEq_insert ?_
+  filter_upwards [hf.continuousWithinAt_insert.eventually_ne hf₀] with x hx
+  simp [hx]
+
+@[to_fun analyticAt_fun_smul_iff_right]
+theorem analyticAt_smul_iff_right (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0) :
+    AnalyticAt 𝕜 (f • g) z ↔ AnalyticAt 𝕜 g z := by
+  simp only [← analyticWithinAt_univ] at *
+  exact analyticWithinAt_smul_iff_right hf hf₀
+
 /-- A function is analytic at a point iff it is analytic after scalar
 multiplication with a non-vanishing analytic function. -/
-@[to_fun analyticAt_iff_analytic_fun_smul]
-theorem analyticAt_iff_analytic_smul [Module 𝕝 F] [IsBoundedSMul 𝕝 F] [IsScalarTower 𝕜 𝕝 F]
-    {f : E → 𝕝} {g : E → F} {z : E} (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
-    AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f • g) z := by
-  constructor
-  · exact fun a ↦ h₁f.smul a
-  · intro hprod
-    rw [analyticAt_congr (g := (f⁻¹ • f) • g), smul_assoc]
-    · exact (h₁f.inv h₂f).fun_smul hprod
-    · filter_upwards [h₁f.continuousAt.preimage_mem_nhds (compl_singleton_mem_nhds_iff.2 h₂f)]
-      intro y hy
-      rw [Set.preimage_compl, Set.mem_compl_iff, Set.mem_preimage, Set.mem_singleton_iff] at hy
-      simp [hy]
+@[deprecated analyticAt_fun_smul_iff_right +typeChanged (since := "2026-12-14")]
+theorem analyticAt_iff_analytic_fun_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
+    AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (fun z ↦ f z • g z) z :=
+  analyticAt_fun_smul_iff_right h₁f h₂f |>.symm
+
+/-- A function is analytic at a point iff it is analytic after scalar
+multiplication with a non-vanishing analytic function. -/
+@[deprecated analyticAt_smul_iff_right +typeChanged (since := "2026-12-14")]
+theorem analyticAt_iff_analytic_smul (h₁f : AnalyticAt 𝕜 f z) (h₂f : f z ≠ 0) :
+    AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f • g) z :=
+  analyticAt_smul_iff_right h₁f h₂f |>.symm
+
+end CancelSMul
+
+@[to_fun analyticWithinAt_fun_mul_iff_right]
+theorem analyticWithinAt_mul_iff_right {f g : E → 𝕝} {s : Set E} {z : E}
+    (hf : AnalyticWithinAt 𝕜 f s z) (hf₀ : f z ≠ 0) :
+    AnalyticWithinAt 𝕜 (f * g) s z ↔ AnalyticWithinAt 𝕜 g s z :=
+  smul_eq_mul f g ▸ analyticWithinAt_smul_iff_right hf hf₀
+
+@[to_fun analytic_fun_mul_iff_right]
+theorem analyticAt_mul_iff_right {f g : E → 𝕝} {z : E} (hf : AnalyticAt 𝕜 f z) (hf₀ : f z ≠ 0) :
+    AnalyticAt 𝕜 (f * g) z ↔ AnalyticAt 𝕜 g z :=
+  smul_eq_mul f g ▸ analyticAt_smul_iff_right hf hf₀
+
+@[to_fun analytic_fun_mul_iff_left]
+theorem analyticAt_mul_iff_left {f g : E → 𝕝} {z : E} (hg : AnalyticAt 𝕜 g z) (hg₀ : g z ≠ 0) :
+    AnalyticAt 𝕜 (f * g) z ↔ AnalyticAt 𝕜 f z := by
+  refine ⟨fun hfg ↦ hfg.mul (hg.inv hg₀) |>.congr ?_, (·.mul hg)⟩
+  refine hg.continuousAt.eventually_ne hg₀ |>.mono fun x hx ↦ ?_
+  simp [hx]
 
 /-- A function is analytic at a point iff it is analytic after multiplication
 with a non-vanishing analytic function. -/
-@[to_fun analyticAt_iff_analytic_fun_mul]
+@[to_fun (attr := deprecated analyticAt_mul_iff_right +typeChanged (since := "2026-12-14"))
+  analyticAt_iff_analytic_fun_mul]
 theorem analyticAt_iff_analytic_mul {f g : E → 𝕝} {z : E} (h₁f : AnalyticAt 𝕜 f z)
     (h₂f : f z ≠ 0) :
-    AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f * g) z := by
-  simp_rw [← smul_eq_mul]
-  exact analyticAt_iff_analytic_smul h₁f h₂f
+    AnalyticAt 𝕜 g z ↔ AnalyticAt 𝕜 (f * g) z :=
+  analyticAt_mul_iff_right h₁f h₂f |>.symm
 
 /-- `f x / g x` is analytic away from `g x = 0` -/
+@[to_fun]
 theorem AnalyticWithinAt.div {f g : E → 𝕝} {s : Set E} {x : E}
     (fa : AnalyticWithinAt 𝕜 f s x) (ga : AnalyticWithinAt 𝕜 g s x) (g0 : g x ≠ 0) :
-    AnalyticWithinAt 𝕜 (fun x ↦ f x / g x) s x := by
+    AnalyticWithinAt 𝕜 (f / g) s x := by
   simp_rw [div_eq_mul_inv]; exact fa.mul (ga.inv g0)
 
 /-- `f x / g x` is analytic away from `g x = 0` -/
@@ -1122,16 +1164,17 @@ theorem AnalyticAt.div {f g : E → 𝕝} {x : E}
   simp_rw [div_eq_mul_inv]; exact fa.mul (ga.inv g0)
 
 /-- `f x / g x` is analytic away from `g x = 0` -/
+@[to_fun]
 theorem AnalyticOn.div {f g : E → 𝕝} {s : Set E}
     (fa : AnalyticOn 𝕜 f s) (ga : AnalyticOn 𝕜 g s) (g0 : ∀ x ∈ s, g x ≠ 0) :
-    AnalyticOn 𝕜 (fun x ↦ f x / g x) s := fun x m ↦
+    AnalyticOn 𝕜 (f / g) s := fun x m ↦
   (fa x m).div (ga x m) (g0 x m)
 
 /-- `f x / g x` is analytic away from `g x = 0` -/
-@[fun_prop]
+@[to_fun (attr := fun_prop)]
 theorem AnalyticOnNhd.div {f g : E → 𝕝} {s : Set E}
     (fa : AnalyticOnNhd 𝕜 f s) (ga : AnalyticOnNhd 𝕜 g s) (g0 : ∀ x ∈ s, g x ≠ 0) :
-    AnalyticOnNhd 𝕜 (fun x ↦ f x / g x) s := fun x m ↦
+    AnalyticOnNhd 𝕜 (f / g) s := fun x m ↦
   (fa x m).div (ga x m) (g0 x m)
 
 /-!
@@ -1142,16 +1185,9 @@ theorem AnalyticOnNhd.div {f g : E → 𝕝} {s : Set E}
 @[to_fun Finset.analyticWithinAt_fun_sum]
 theorem Finset.analyticWithinAt_sum {f : α → E → F} {c : E} {s : Set E}
     (N : Finset α) (h : ∀ n ∈ N, AnalyticWithinAt 𝕜 (f n) s c) :
-    AnalyticWithinAt 𝕜 (∑ n ∈ N, f n) s c := by
-  classical
-  induction N using Finset.induction with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact analyticWithinAt_const
-  | insert a B aB hB =>
-    simp_rw [Finset.sum_insert aB]
-    simp only [Finset.mem_insert] at h
-    exact (h a (Or.inl rfl)).add (hB fun b m ↦ h b (Or.inr m))
+    AnalyticWithinAt 𝕜 (∑ n ∈ N, f n) s c :=
+  N.sum_induction f (AnalyticWithinAt 𝕜 · s c) (fun _f _g hf hg ↦ hf.add hg)
+    analyticWithinAt_const h
 
 /-- Finite sums of analytic functions are analytic -/
 @[to_fun (attr := fun_prop) Finset.analyticAt_fun_sum]
@@ -1179,16 +1215,9 @@ theorem Finset.analyticOnNhd_sum {f : α → E → F} {s : Set E}
 @[to_fun analyticWithinAt_fun_prod]
 theorem Finset.analyticWithinAt_prod {A : Type*} [NormedCommRing A] [NormedAlgebra 𝕜 A]
     {f : α → E → A} {c : E} {s : Set E} (N : Finset α) (h : ∀ n ∈ N, AnalyticWithinAt 𝕜 (f n) s c) :
-    AnalyticWithinAt 𝕜 (∏ n ∈ N, f n) s c := by
-  classical
-  induction N using Finset.induction with
-  | empty =>
-    simp only [Finset.prod_empty]
-    exact analyticWithinAt_const
-  | insert a B aB hB =>
-    simp_rw [Finset.prod_insert aB]
-    simp only [Finset.mem_insert] at h
-    exact (h a (Or.inl rfl)).mul (hB fun b m ↦ h b (Or.inr m))
+    AnalyticWithinAt 𝕜 (∏ n ∈ N, f n) s c :=
+  N.prod_induction f (AnalyticWithinAt 𝕜 · s c) (fun _f _g hf hg ↦ hf.mul hg)
+    analyticWithinAt_const h
 
 /-- Finite products of analytic functions are analytic -/
 @[to_fun (attr := fun_prop) Finset.analyticAt_fun_prod]
