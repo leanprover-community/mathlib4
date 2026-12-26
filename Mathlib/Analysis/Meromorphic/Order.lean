@@ -422,7 +422,8 @@ theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : Meromorphic
   simpa using meromorphicOrderAt_prod fun (i : ℕ) (_ : i ∈ Finset.range n) ↦ hf
 
 /-- The order of the inverse is the negative of the order. -/
-@[to_fun (attr := simp) meromorphicOrderAt_fun_inv] theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
+@[to_fun (attr := simp) meromorphicOrderAt_fun_inv]
+theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
     meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
   by_cases hf : MeromorphicAt f x; swap
   · simp [hf]

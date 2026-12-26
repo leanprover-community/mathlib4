@@ -350,7 +350,7 @@ theorem _root_.MeromorphicOn.exists_canonicalDecomp
   let g := toMeromorphicNFOn φ (closedBall 0 R)
   have h₃g : divisor g (ball 0 R) = 0 := by
     rw [divisor_congr_codiscreteWithin
-        ((toMeromorphicNFOn_eqOn_codiscrete hφ).symm.filter_mono
+        ((toMeromorphicNFOn_eventuallyEq_codiscreteWithin hφ).filter_mono
         (codiscreteWithin_mono ball_subset_closedBall)) isOpen_ball,
       divisor_smul _ (fun x hx ↦ h₁f x (ball_subset_closedBall hx))
         (fun z _ ↦ canonicalDecomposition_aux₃ hR)
@@ -393,7 +393,7 @@ theorem _root_.MeromorphicOn.exists_canonicalDecomp
         by_contra h
         simp_all
       · rw [finprod_eq_prod_of_mulSupport_subset_of_finite _ (by aesop) η₀]
-        filter_upwards [toMeromorphicNFOn_eqOn_codiscrete hφ] using by simp_all [g]
+        filter_upwards [toMeromorphicNFOn_eventuallyEq_codiscreteWithin hφ] using by simp_all [g]
   }
 
 /--
