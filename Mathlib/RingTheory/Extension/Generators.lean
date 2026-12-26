@@ -785,7 +785,7 @@ lemma toAlgHom_ofComp_localizationAway (g : S) [IsLocalization.Away g T] :
 
 variable {ιS ιT : Type*} (GS : Algebra.Generators R S ιS) (GT : Algebra.Generators R T ιT)
 
-/-- Hom of generators obtained directly from element level. -/
+/-- Hom of generators induced by a compatible map of indices. -/
 noncomputable def homOfComm (f : ιS → ιT)
     (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) : GS.Hom GT where
   val s := MvPolynomial.X (f s)
