@@ -123,9 +123,10 @@ run_cmd
 @[to_additive] instance [Mul M] [IsCancelMul M] : IsCancelMul Mᵈᵐᵃ :=
   inferInstanceAs <| IsCancelMul Mᵐᵒᵖ
 
+-- `NonUnitalNonAssocSemiring` comes first so that the two classes extending it reuse its fields.
 run_cmd
-  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
-      ].map Lean.mkIdent do
+  for n in [``NonUnitalNonAssocSemiring, ``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring,
+      ``Ring, ``CommRing].map Lean.mkIdent do
     Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵐᵃ := inferInstanceAs <| $n Mᵐᵒᵖ))
 
 end DomMulAct
@@ -133,8 +134,8 @@ end DomMulAct
 namespace DomAddAct
 
 run_cmd
-  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
-      ].map Lean.mkIdent do
+  for n in [``NonUnitalNonAssocSemiring, ``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring,
+      ``Ring, ``CommRing].map Lean.mkIdent do
     Lean.Elab.Command.elabCommand (← `(instance [$n M] : $n Mᵈᵃᵃ := inferInstanceAs <| $n Mᵃᵒᵖ))
 
 end DomAddAct
@@ -281,13 +282,5 @@ instance [Monoid M] [Monoid A] [MulDistribMulAction M A] [CommMonoid B] :
   DFunLike.coe_injective.mulDistribMulAction (FunLike.coeMonoidHom (A →* B)) fun _ _ ↦ rfl
 
 end AddMonoidHom
-
-run_cmd
-  for n in [``NonAssocSemiring, ``NonUnitalSemiring, ``Semiring, ``Ring, ``CommRing
-      ].map Lean.mkIdent do
-    Lean.Elab.Command.elabCommand
-      (← `(instance {R : Type*} [$n R] : $n Rᵈᵐᵃ := inferInstanceAs <| $n Rᵐᵒᵖ))
-    Lean.Elab.Command.elabCommand
-      (← `(instance {R : Type*} [$n R] : $n Rᵈᵃᵃ := inferInstanceAs <| $n Rᵃᵒᵖ))
 
 end DomMulAct
