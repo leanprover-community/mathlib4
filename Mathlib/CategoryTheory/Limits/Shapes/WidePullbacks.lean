@@ -252,11 +252,11 @@ variable {X : C} (f : X ⟶ B) (fs : ∀ j : J, X ⟶ objs j) (w : ∀ j, fs j �
 
 @[to_dual (attr := reassoc) ι_desc]
 theorem lift_π (j : J) : lift f fs w ≫ π arrows j = fs _ := by
-  simp only [limit.lift_π, WidePullbackShape.mkCone_π_app]
+  simp
 
 @[to_dual (attr := reassoc) head_desc]
 theorem lift_base : lift f fs w ≫ base arrows = f := by
-  simp only [limit.lift_π, WidePullbackShape.mkCone_π_app]
+  simp
 
 @[to_dual eq_desc_of_comp_eq]
 theorem eq_lift_of_comp_eq (g : X ⟶ widePullback _ _ arrows) :
@@ -265,7 +265,7 @@ theorem eq_lift_of_comp_eq (g : X ⟶ widePullback _ _ arrows) :
   apply
     (limit.isLimit (WidePullbackShape.wideCospan B objs arrows)).uniq
       (WidePullbackShape.mkCone f fs w)
-  rintro (_ | _)
+  rintro (- | -)
   · apply h2
   · apply h1
 
@@ -279,7 +279,7 @@ theorem hom_ext (g1 g2 : X ⟶ widePullback _ _ arrows) : (∀ j : J,
     g1 ≫ π arrows j = g2 ≫ π arrows j) → g1 ≫ base arrows = g2 ≫ base arrows → g1 = g2 := by
   intro h1 h2
   apply limit.hom_ext
-  rintro (_ | _)
+  rintro (- | -)
   · apply h2
   · apply h1
 
@@ -337,7 +337,7 @@ lemma IsLimit.hom_ext {s : WidePullbackCone f} (hs : IsLimit s)
     (hπ : ∀ i, k ≫ s.π i = l ≫ s.π i) :
     k = l := by
   apply hs.hom_ext
-  rintro (_ | j)
+  rintro (- | j)
   · exact hbase
   · exact hπ j
 

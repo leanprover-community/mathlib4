@@ -19,8 +19,8 @@ with support contained in a given compact set.
 Given `n : ℕ∞` and a compact subset `K` of a normed space `E`, we consider the type of bundled
 functions `f : E → F` (where `F` is a normed vector space) such that:
 
-- `f` is `n`-times continuously differentiable: `ContDiff ℝ n f`.
-- `f` vanishes outside of a compact set: `EqOn f 0 Kᶜ`.
+* `f` is `n`-times continuously differentiable: `ContDiff ℝ n f`.
+* `f` vanishes outside of a compact set: `EqOn f 0 Kᶜ`.
 
 The main reason this exists as a bundled type is to be endowed with its natural locally convex
 topology (namely, uniform convergence of `f` and its derivatives up to order `n`).
@@ -32,18 +32,18 @@ larger space of test functions.
 
 ## Main definitions
 
-- `ContDiffMapSupportedIn E F n K`: the type of bundled `n`-times continuously differentiable
+* `ContDiffMapSupportedIn E F n K`: the type of bundled `n`-times continuously differentiable
   functions `E → F` which vanish outside of `K`.
-- `ContDiffMapSupportedIn.iteratedFDerivLM`: wrapper, as a `𝕜`-linear map, for
+* `ContDiffMapSupportedIn.iteratedFDerivLM`: wrapper, as a `𝕜`-linear map, for
   `iteratedFDeriv` from `ContDiffMapSupportedIn E F n K` to
   `ContDiffMapSupportedIn E (E [×i]→L[ℝ] F) k K`.
-- `ContDiffMapSupportedIn.topologicalSpace`, `ContDiffMapSupportedIn.uniformSpace`: the topology
+* `ContDiffMapSupportedIn.topologicalSpace`, `ContDiffMapSupportedIn.uniformSpace`: the topology
   and uniform structures on `𝓓^{n}_{K}(E, F)`, given by uniform convergence of the functions and
   all their derivatives up to order `n`.
 
 ## Main statements
 
-- `ContDiffMapSupportedIn.isTopologicalAddGroup`, `ContDiffMapSupportedIn.continuousSMul` and
+* `ContDiffMapSupportedIn.isTopologicalAddGroup`, `ContDiffMapSupportedIn.continuousSMul` and
   `ContDiffMapSupportedIn.instLocallyConvexSpace`: `𝓓^{n}_{K}(E, F)` is a locally convex
   topological vector space.
 
@@ -51,13 +51,13 @@ larger space of test functions.
 
 In the `Distributions` scope, we introduce the following notations:
 
-- `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
+* `𝓓^{n}_{K}(E, F)`: the space of `n`-times continuously differentiable functions `E → F`
   which vanish outside of `K`.
-- `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
+* `𝓓_{K}(E, F)`: the space of smooth (infinitely differentiable) functions `E → F`
   which vanish outside of `K`, i.e. `𝓓^{⊤}_{K}(E, F)`.
-- `N[𝕜; F]_{K, n, i}` (or simply `N[𝕜]_{K, n, i}`): the `𝕜`-seminorm on `𝓓^{n}_{K}(E, F)`
+* `N[𝕜; F]_{K, n, i}` (or simply `N[𝕜]_{K, n, i}`): the `𝕜`-seminorm on `𝓓^{n}_{K}(E, F)`
   given by the sup-norm of the `i`-th derivative.
-- `N[𝕜; F]_{K, i}` (or simply `N[𝕜]_{K, i}`): the `𝕜`-seminorm on `𝓓_{K}(E, F)`
+* `N[𝕜; F]_{K, i}` (or simply `N[𝕜]_{K, i}`): the `𝕜`-seminorm on `𝓓_{K}(E, F)`
   given by the sup-norm of the `i`-th derivative.
 
 ## Implementation notes
@@ -1075,7 +1075,7 @@ where finally
   case hadd | hsmul => intros; simp
   case hsmooth =>
     exact (B.bilinearRestrictScalars ℝ ℝ).isBoundedBilinearMap.contDiff.comp (φ.contDiff.prodMk hg)
-  case hsupp => simp only [φ.zero_on_compl hx, Pi.zero_apply, map_zero, zero_apply]
+  case hsupp => simp [φ.zero_on_compl hx]
   case hbound =>
     have hcont : Continuous fun x ↦ (Finset.range (k + 1)).sup' Finset.nonempty_range_add_one
         (fun i ↦ ‖iteratedFDeriv ℝ i g x‖) :=

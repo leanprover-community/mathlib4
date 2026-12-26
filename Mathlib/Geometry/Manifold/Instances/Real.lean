@@ -534,7 +534,7 @@ lemma boundary_Icc : (𝓡∂ 1).boundary (Icc x y) = {⊥, ⊤} := by
   rcases Set.eq_endpoints_or_mem_Ioo_of_mem_Icc p.property with (hp | hp | hp)
   · have : p = ⊥ := SetCoe.ext hp
     rw [this]
-    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert ⊥ {⊤})
+    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert_self ⊥ {⊤})
   · have : p = ⊤ := SetCoe.ext hp
     rw [this]
     apply iff_of_true Icc_isBoundaryPoint_top (mem_insert_of_mem ⊥ rfl)

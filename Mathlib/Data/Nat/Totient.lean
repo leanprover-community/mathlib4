@@ -56,8 +56,8 @@ theorem totient_eq_card_lt_and_coprime (n : ℕ) : φ n = Nat.card { m | m < n �
   let e : { m | m < n ∧ n.Coprime m } ≃ {x ∈ range n | n.Coprime x} :=
     { toFun := fun m => ⟨m, by simpa only [Finset.mem_filter, Finset.mem_range] using! m.property⟩
       invFun := fun m => ⟨m, by simpa only [Finset.mem_filter, Finset.mem_range] using! m.property⟩
-      left_inv := fun m => by simp only [Subtype.coe_eta]
-      right_inv := fun m => by simp only }
+      left_inv := fun m => by simp
+      right_inv := fun m => by simp }
   rw [totient_eq_card_coprime, card_congr e, card_eq_fintype_card, Fintype.card_coe]
 
 theorem totient_le (n : ℕ) : φ n ≤ n :=
@@ -133,7 +133,7 @@ theorem totient_even {n : ℕ} (hn : 2 < n) : Even n.totient := by
 theorem totient_mul {m n : ℕ} (h : m.Coprime n) : φ (m * n) = φ m * φ n :=
   if hmn0 : m * n = 0 then by
     rcases Nat.mul_eq_zero.1 hmn0 with h | h <;>
-      simp only [totient_zero, mul_zero, zero_mul, h]
+      simp [h]
   else by
     have : NeZero (m * n) := ⟨hmn0⟩
     have : NeZero m := ⟨left_ne_zero_of_mul hmn0⟩
@@ -191,7 +191,7 @@ theorem totient_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) : φ (p ^ (n +
         hp.coprime_iff_not_dvd]
       intro a ha
       constructor
-      · intro hap b h; rcases h with ⟨_, rfl⟩
+      · intro hap b h; rcases h with ⟨-, rfl⟩
         exact hap (dvd_mul_left ..)
       · rintro h ⟨b, rfl⟩
         rw [pow_succ'] at ha
@@ -250,7 +250,7 @@ theorem totient_two : φ 2 = 1 :=
 /-- Euler's totient function is only odd at `1` or `2`. -/
 theorem odd_totient_iff {n : ℕ} :
     Odd (φ n) ↔ n = 1 ∨ n = 2 := by
-  rcases n with _ | _ | _ | _ <;> simp [Nat.totient_even]
+  rcases n with - | - | - | - <;> simp [Nat.totient_even]
 
 theorem totient_eq_one_iff : ∀ {n : ℕ}, n.totient = 1 ↔ n = 1 ∨ n = 2
   | 0 => by simp

@@ -85,7 +85,7 @@ lemma isOpen_singleton_tfae_of_isNoetherian_of_isJacobsonRing
   tfae_have 1 → 2
   | h => by
     obtain ⟨y, rfl : y = x, h'⟩ := exists_isClosed_singleton_of_isJacobsonRing _ h
-      ⟨x, Set.mem_singleton x⟩
+      ⟨x, Set.mem_singleton_self x⟩
     exact ⟨h', h⟩
   tfae_have 2 → 3
   | h => ⟨h.isClosed, h.isOpen.stableUnderGeneralization⟩
@@ -101,7 +101,7 @@ lemma isOpen_singleton_tfae_of_isNoetherian_of_isJacobsonRing
       Set.mem_compl_iff, and_imp, ← specializes_iff_mem_closure, ← le_iff_specializes,
       not_imp_not]
     constructor
-    · rintro rfl _ _
+    · rintro rfl - -
       rw [stableUnderGeneralization_singleton, ← isMin_iff] at h₂
       exact h₂.eq_of_le
     · intro hp

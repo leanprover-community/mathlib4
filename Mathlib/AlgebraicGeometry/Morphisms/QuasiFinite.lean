@@ -95,7 +95,6 @@ instance {X Y Z : Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
     [LocallyQuasiFinite f] [LocallyQuasiFinite g] : LocallyQuasiFinite (f ≫ g) :=
   MorphismProperty.comp_mem _ f g ‹_› ‹_›
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := low) [IsFinite f] : LocallyQuasiFinite f := by
   rw [← isFinite_apply,
     HasAffineProperty.eq_targetAffineLocally isFinite] at ‹IsFinite f›
@@ -230,7 +229,6 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
     let g : (pullback.snd f (Y.affineCover.f i)).fiber x ⟶ f.fiber (Y.affineCover.f i x) :=
       pullback.map _ _ _ _ (pullback.fst _ _) (Spec.map ((Y.affineCover.f i).residueFieldMap _))
         (Y.affineCover.f i) (by simp [pullback.condition]) (by simp)
-    have : IsClosedImmersion g := .of_isPreimmersion _ (isClosed_discrete _)
     convert (inferInstance : LocallyQuasiFinite <| g ≫ f.fiberToSpecResidueField _) using 1
     simp [g, Hom.fiberToSpecResidueField]
   obtain ⟨R, rfl⟩ := hY
@@ -241,7 +239,6 @@ nonrec lemma LocallyQuasiFinite.of_fiberToSpecResidueField
       .of_locallyQuasiFinite (f.fiberToSpecResidueField x)
     let g : (X.affineCover.f i ≫ f).fiber x ⟶ f.fiber x :=
       pullback.map _ _ _ _ (X.affineCover.f i) (𝟙 _) (𝟙 _) (by simp) (by simp)
-    have : IsClosedImmersion g := .of_isPreimmersion _ (isClosed_discrete _)
     convert (inferInstance : LocallyQuasiFinite <| g ≫ f.fiberToSpecResidueField _)
     simp [g, Hom.fiberToSpecResidueField]
   obtain ⟨S, rfl⟩ := hX

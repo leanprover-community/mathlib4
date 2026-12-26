@@ -52,7 +52,7 @@ theorem pythagoreanTriple_comm {x y z : ℤ} : PythagoreanTriple x y z ↔ Pytha
 
 /-- The zeroth Pythagorean triple is all zeros. -/
 theorem PythagoreanTriple.zero : PythagoreanTriple 0 0 0 := by
-  simp only [PythagoreanTriple, zero_mul, zero_add]
+  simp [PythagoreanTriple]
 
 namespace PythagoreanTriple
 
@@ -151,7 +151,7 @@ theorem gcd_dvd : (Int.gcd x y : ℤ) ∣ z := by
       simpa only [PythagoreanTriple, hx, hy, add_zero, zero_eq_mul, mul_zero,
         or_self_iff] using h
     simp [h0, hz]
-  obtain ⟨k, x0, y0, _, h2, rfl, rfl⟩ :
+  obtain ⟨k, x0, y0, -, h2, rfl, rfl⟩ :
     ∃ (k : ℕ) (x0 y0 : _), 0 < k ∧ Int.gcd x0 y0 = 1 ∧ x = x0 * k ∧ y = y0 * k :=
     Int.exists_gcd_one' (Nat.pos_of_ne_zero h0)
   rw [Int.gcd_mul_right, h2, Int.natAbs_natCast, one_mul]

@@ -14,9 +14,9 @@ public import Mathlib.RingTheory.IsAdjoinRoot
 
 This file proves the Kummer-Dedekind theorem on the splitting of prime ideals in an extension of
 the ring of integers. This states the following: assume we are given
-  * A prime ideal `I` of Dedekind domain `R`
-  * An `R`-algebra `S` that is a Dedekind Domain
-  * An `α : S` that is integral over `R` with minimal polynomial `f`
+* A prime ideal `I` of Dedekind domain `R`
+* An `R`-algebra `S` that is a Dedekind Domain
+* An `α : S` that is integral over `R` with minimal polynomial `f`
 
 If the conductor `𝓒` of `x` is such that `𝓒 ∩ R` is coprime to `I` then the prime
 factorisations of `I * S` and `f mod I` have the same shape, i.e. they have the same number of
@@ -143,7 +143,7 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
   swap
   · rw [Multiset.count_eq_zero.mpr hJ, eq_comm, Multiset.count_eq_zero, Multiset.mem_map]
     simp only [not_exists]
-    rintro J' ⟨_, rfl⟩
+    rintro J' ⟨-, rfl⟩
     exact
       hJ ((normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx').symm J').prop
   -- Then we just have to compare the multiplicities, which we already proved are equal.

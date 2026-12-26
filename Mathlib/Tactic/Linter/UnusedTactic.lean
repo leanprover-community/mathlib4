@@ -33,13 +33,13 @@ Possible reason for whitelisting are
 
 ## Special cases
 
-- `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
+* `try`: the only thing `try` does is to do nothing if the inner tactic throws an error.
   So, to check that `try` was used, we check that the goals did not change.
-- `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
+* `<;>`/`all_goals`/`any_goals`: if there is exactly 1 goal, then these are redundant.
   If there are no goals, then these could in principle not be redundant,
   but we lint against such cases as well.
   We also warn if `any_goals` can be replaced with `all_goals`, or with `on_goal n =>`.
-- `t <;> [t1; t2; ...]`: padding `skip`s (to match the number of goals) are considered used.
+* `t <;> [t1; t2; ...]`: padding `skip`s (to match the number of goals) are considered used.
 
 ## Notable exclusions
 

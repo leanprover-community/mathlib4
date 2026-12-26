@@ -46,9 +46,7 @@ namespace IsIntegralHom
 
 variable {X Y Z S : Scheme.{u}}
 
-instance hasAffineProperty : HasAffineProperty isIntegralHom
-    fun X _ f _ ↦ IsAffine X ∧ RingHom.IsIntegral (f.app ⊤).hom := by
-  change HasAffineProperty isIntegralHom (affineAnd RingHom.IsIntegral)
+instance hasAffineProperty : HasAffineProperty isIntegralHom (affineAnd RingHom.IsIntegral) := by
   rw [HasAffineProperty.affineAnd_iff _ RingHom.isIntegral_respectsIso
     RingHom.isIntegral_isStableUnderBaseChange.localizationPreserves.away
     RingHom.isIntegral_ofLocalizationSpan]
@@ -92,12 +90,11 @@ lemma comp_iff {f : X ⟶ Y} {g : Y ⟶ Z} [IsIntegralHom g] :
     IsIntegralHom (f ≫ g) ↔ IsIntegralHom f :=
   ⟨fun _ ↦ .of_comp f g, fun _ ↦ inferInstance⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma SpecMap_iff {R S : CommRingCat} {φ : R ⟶ S} :
     IsIntegralHom (Spec.map φ) ↔ φ.hom.IsIntegral := by
   have := RingHom.toMorphismProperty_respectsIso_iff.mp RingHom.isIntegral_respectsIso
   rw [← isIntegralHom_apply, HasAffineProperty.iff_of_isAffine (P := isIntegralHom),
-    and_iff_right]
+    affineAnd_apply, and_iff_right]
   exacts [MorphismProperty.arrow_mk_iso_iff (RingHom.toMorphismProperty RingHom.IsIntegral)
     (arrowIsoΓSpecOfIsAffine φ).symm, inferInstance]
 
@@ -106,7 +103,7 @@ instance {U V X : Scheme.{u}} (f : U ⟶ X) (g : V ⟶ X) [IsIntegralHom f] [IsI
   refine hasAffineProperty.coprodDesc_affineAnd RingHom.isIntegral_respectsIso ?_ _ _ ‹_› ‹_›
   intros R S T _ _ _ f g _ _
   algebraize [f, g]
-  refine algebraMap_isIntegral_iff.mpr inferInstance
+  exact algebraMap_isIntegral_iff.mpr inferInstance
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance (priority := 100) (f : X ⟶ Y) [IsIntegralHom f] :

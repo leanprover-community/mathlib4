@@ -231,7 +231,7 @@ private lemma induction_structure (n : ℕ)
             comp_apply]
           use j
           simp only [update_self]
-          refine ((degree_modByMonic_lt _ hi).trans_le i_min).ne
+          exact ((degree_modByMonic_lt _ hi).trans_le i_min).ne
     -- Case II : The `e i ≠ 0` with minimal degree has non-invertible leading coefficient
     obtain ⟨i, hi, i_min⟩ :
         ∃ i, e.val i ≠ 0 ∧ ∀ j, e.val j ≠ 0 → (e.val i).degree ≤ (e.val j).degree := by
@@ -438,14 +438,14 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
       · simp only [basicOpen_eq_zeroLocus_compl, Set.compl_eq_univ_sdiff]
         congr 1
         rw [← Set.univ_subset_iff]
-        rintro x _ _ ⟨_, rfl⟩
+        rintro x - - ⟨-, rfl⟩
         exact zero_mem x.asIdeal
       · suffices Set.range f.coeff = ⋃ i < f.natDegree + 2, {f.coeff i} by
           simp [BasicConstructibleSetData.toSet, ConstructibleSetData.toSet,
             ← Set.compl_eq_univ_sdiff, eq_compl_comm (y := zeroLocus _), ← zeroLocus_iUnion₂, this]
         trans f.coeff '' (Set.Iio (f.natDegree + 2))
         · refine ((Set.image_subset_range _ _).antisymm ?_).symm
-          rintro _ ⟨i, rfl⟩
+          rintro - ⟨i, rfl⟩
           by_cases! hi : i ≤ f.natDegree
           · exact ⟨i, hi.trans_lt (by simp), rfl⟩
           · exact ⟨f.natDegree + 1, by simp, by simp [f.coeff_eq_zero_of_natDegree_lt hi]⟩
@@ -497,7 +497,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
             · refine Set.iUnion_subset fun k ↦ ?_
               simp only [update_apply, hi', modByMonic_one, c']
               split_ifs
-              · rintro _ ⟨_, rfl⟩
+              · rintro - ⟨-, rfl⟩
                 exact zero_mem _
               · exact (Set.subset_iUnion (fun i ↦ coeff(c.val i)) k).trans
                   (Set.subset_union_right.trans Submodule.subset_span)
@@ -644,7 +644,7 @@ lemma degBound_le_degBound (hk : k₁ ≤ k₂) :
   | 0, hD => by simp
   | n + 1, hD => by
     rw [degBound_succ, degBound_succ]
-    refine Nat.mul_le_mul (Nat.pow_self_mono (numBound_mono hk _ hD)) (degBound_le_degBound hk _
+    exact Nat.mul_le_mul (Nat.pow_self_mono (numBound_mono hk _ hD)) (degBound_le_degBound hk _
       fun i hi ↦ hD _ (hi.trans n.lt_succ_self))
 
 lemma numBound_mono (hk : k₁ ≤ k₂) :
@@ -842,7 +842,7 @@ lemma chevalley_mvPolynomial_mvPolynomial
       | add p q hp hq =>
         obtain ⟨q₁, q₂, hq₁, rfl⟩ := hp
         obtain ⟨q₃, q₄, hq₃, rfl⟩ := hq
-        refine ⟨q₁ + q₃, q₂ + q₄, add_mem hq₁ hq₃, by simp only [map_add, add_add_add_comm]⟩
+        exact ⟨q₁ + q₃, q₂ + q₄, add_mem hq₁ hq₃, by simp only [map_add, add_add_add_comm]⟩
       | mul_X p i hp =>
         obtain ⟨q₁, q₂, hq₁, rfl⟩ := hp
         simp only [← (commAlgEquiv R (Fin n) (Fin m)).injective.eq_iff,

@@ -280,7 +280,7 @@ lemma equiv.trans {f g h : X.PartialMap Y} : f.equiv g → g.equiv h → f.equiv
   dsimp at e₁ e₂
   simp only [restrict_domain, restrict_hom, ← X.homOfLE_homOfLE (U := W₁ ⊓ W₂) inf_le_left hW₁l,
     Category.assoc, e₁, ← X.homOfLE_homOfLE (U := W₁ ⊓ W₂) inf_le_right hW₂r, ← e₂]
-  simp only [homOfLE_homOfLE_assoc]
+  simp
 
 lemma equivalence_rel : Equivalence (@Scheme.PartialMap.equiv X Y) where
   refl := equiv.refl
@@ -300,7 +300,7 @@ lemma equiv_id_iff (f : X.PartialMap X) :
   · intro ⟨U, hU₁, hU₂, w, e⟩
     exact ⟨U, hU₁, hU₂, by simpa using homOfLE_ι X w ▸ e⟩
   · intro ⟨U, hU₁, hU₂, e⟩
-    refine ⟨U, hU₁, hU₂, le_top, by simpa using (homOfLE_ι X le_top).symm ▸ e⟩
+    exact ⟨U, hU₁, hU₂, le_top, by simpa using (homOfLE_ι X le_top).symm ▸ e⟩
 
 set_option backward.isDefEq.respectTransparency false in
 lemma equiv_of_fromSpecStalkOfMem_eq [IrreducibleSpace X]
@@ -357,8 +357,8 @@ lemma equiv_iff_of_domain_eq_of_isSeparated (sX : X ⟶ S) (sY : Y ⟶ S) [IsRed
     [IsSeparated sY] {f g : X.PartialMap Y} (hfg : f.domain = g.domain)
     [f.IsOver sX sY] [g.IsOver sX sY] : f.equiv g ↔ f = g := by
   rw [equiv_iff_of_isSeparated_of_le sX sY f.dense_domain le_rfl hfg.le]
-  obtain ⟨Uf, _, f⟩ := f
-  obtain ⟨Ug, _, g⟩ := g
+  obtain ⟨Uf, -, f⟩ := f
+  obtain ⟨Ug, -, g⟩ := g
   obtain rfl : Uf = Ug := hfg
   simp
 

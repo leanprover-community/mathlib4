@@ -374,7 +374,7 @@ theorem exists_basis_of_pairing_ne_zero
     simp only [hs, mem_ker, map_add, map_smul, smul_eq_mul]
     field
   set b := Basis.mk H₁ (by simpa using H₂)
-  set i : n := ⟨v, s.mem_insert v⟩
+  set i : n := ⟨v, s.mem_insert_self v⟩
   have hi : b i = v := by simp [b, i]
   refine ⟨n, b, i, by simp [b, i], ?_⟩
   rw [← hi]
