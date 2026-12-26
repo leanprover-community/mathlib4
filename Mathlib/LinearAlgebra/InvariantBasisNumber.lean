@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -24,14 +24,14 @@ Let `R` be a (not necessary commutative) ring.
 
 It is also useful to consider the following stronger conditions:
 
-- The _rank condition_, witnessed by the type class `RankCondition R`, states that
+* The _rank condition_, witnessed by the type class `RankCondition R`, states that
   the existence of a surjective linear map `(Fin n → R) →ₗ[R] (Fin m → R)` implies `m ≤ n`.
 
-- The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
+* The _strong rank condition_, witnessed by the type class `StrongRankCondition R`, states
   that the existence of an injective linear map `(Fin n → R) →ₗ[R] (Fin m → R)`
   implies `n ≤ m`.
 
-- `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
+* `OrzechProperty R`, defined in `Mathlib/RingTheory/OrzechProperty.lean`,
   states that for any finitely generated `R`-module `M`, any surjective homomorphism `f : N → M`
   from a submodule `N` of `M` to `M` is injective.
 

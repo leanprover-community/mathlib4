@@ -152,13 +152,13 @@ theorem IsPreconnected.biUnion_of_reflTransGen {ι : Type*} {t : Set ι} {s : ι
       ∃ p, p ⊆ t ∧ i ∈ p ∧ j ∈ p ∧ IsPreconnected (⋃ j ∈ p, s j) := fun i hi j hj h => by
     induction h with
     | refl =>
-      refine ⟨{i}, singleton_subset_iff.mpr hi, mem_singleton i, mem_singleton i, ?_⟩
+      refine ⟨{i}, singleton_subset_iff.mpr hi, mem_singleton_self i, mem_singleton_self i, ?_⟩
       rw [biUnion_singleton]
       exact H i hi
     | @tail j k _ hjk ih =>
       obtain ⟨p, hpt, hip, hjp, hp⟩ := ih hjk.2
       refine ⟨insert k p, insert_subset_iff.mpr ⟨hj, hpt⟩, mem_insert_of_mem k hip,
-        mem_insert k p, ?_⟩
+        mem_insert_self k p, ?_⟩
       rw [biUnion_insert]
       refine (H k hj).union' (hjk.1.mono ?_) hp
       rw [inter_comm]
@@ -511,7 +511,7 @@ theorem connectedComponentIn_eq_empty {F : Set X} {x : X} (h : x ∉ F) :
   dite_eq_right h
 
 theorem mem_connectedComponent {x : X} : x ∈ connectedComponent x :=
-  mem_sUnion_of_mem (mem_singleton x) ⟨isPreconnected_singleton, mem_singleton x⟩
+  mem_sUnion_of_mem (mem_singleton_self x) ⟨isPreconnected_singleton, mem_singleton_self x⟩
 
 theorem mem_connectedComponentIn {x : X} {F : Set X} (hx : x ∈ F) :
     x ∈ connectedComponentIn F x := by

@@ -208,7 +208,7 @@ theorem linearIndependent_set_iff_affineIndependent_vadd_union_singleton {s : Se
     (hs : ∀ v ∈ s, v ≠ (0 : V)) (p₁ : P) : LinearIndependent k (fun v => v : s → V) ↔
     AffineIndependent k (fun p => p : ({p₁} ∪ (fun v => v +ᵥ p₁) '' s : Set P) → P) := by
   rw [affineIndependent_set_iff_linearIndependent_vsub k
-      (Set.mem_union_left _ (Set.mem_singleton p₁))]
+      (Set.mem_union_left _ (Set.mem_singleton_self p₁))]
   have h : (fun p => (p -ᵥ p₁ : V)) '' (({p₁} ∪ (fun v => v +ᵥ p₁) '' s) \ {p₁}) = s := by
     simp_rw [Set.union_sdiff_left, Set.image_sdiff (vsub_left_injective p₁), Set.image_image,
       Set.image_singleton, vsub_self, vadd_vsub, Set.image_id']
@@ -565,7 +565,7 @@ theorem AffineIndepOn.of_comp {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
 
 /-- The image of a family of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
+theorem AffineIndependent.map {p : ι → P} (hai : AffineIndependent k p) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndependent k (f ∘ p) := by
   rcases isEmpty_or_nonempty ι with h | h
   · apply affineIndependent_of_subsingleton
@@ -576,21 +576,25 @@ theorem AffineIndependent.map' {p : ι → P} (hai : AffineIndependent k p) (f :
   have hf' : LinearMap.ker f.linear = ⊥ := by rwa [LinearMap.ker_eq_bot, f.linear_injective_iff]
   exact LinearIndependent.map' hai f.linear hf'
 
+@[deprecated (since := "2026-11-23")] alias AffineIndependent.map' := AffineIndependent.map
+
 /-- The image of a set of points in affine space, under an injective affine transformation, is
 affine-independent. -/
-theorem AffineIndepOn.map' {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
+theorem AffineIndepOn.map {s : Set ι} {p : ι → P} (hai : AffineIndepOn k p s) (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s :=
-  AffineIndependent.map' hai f hf
+  AffineIndependent.map hai f hf
+
+@[deprecated (since := "2026-11-23")] alias AffineIndepOn.map' := AffineIndepOn.map
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndependent_iff {p : ι → P} (f : P →ᵃ[k] P₂) (hf : Function.Injective f) :
     AffineIndependent k (f ∘ p) ↔ AffineIndependent k p :=
-  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map' hai f hf⟩
+  ⟨AffineIndependent.of_comp f, fun hai => AffineIndependent.map hai f hf⟩
 
 /-- Injective affine maps preserve affine independence. -/
 theorem AffineMap.affineIndepOn_iff {s : Set ι} {p : ι → P} (f : P →ᵃ[k] P₂)
     (hf : Function.Injective f) : AffineIndepOn k (f ∘ p) s ↔ AffineIndepOn k p s :=
-  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map' hai f hf⟩
+  ⟨AffineIndepOn.of_comp f, fun hai ↦ AffineIndepOn.map hai f hf⟩
 
 /-- Affine equivalences preserve affine independence of families of points. -/
 theorem AffineEquiv.affineIndependent_iff {p : ι → P} (e : P ≃ᵃ[k] P₂) :
@@ -683,7 +687,7 @@ protected theorem AffineIndependent.mem_affineSpan_iff [Nontrivial k] {p : ι �
   · intro hs
     have h :=
       AffineIndependent.exists_mem_inter_of_exists_mem_inter_affineSpan ha hs
-        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton _)))
+        (mem_affineSpan k (Set.mem_image_of_mem _ (Set.mem_singleton_self _)))
     rwa [← Set.nonempty_def, Set.inter_singleton_nonempty] at h
   · exact fun h => mem_affineSpan k (Set.mem_image_of_mem p h)
 
@@ -940,11 +944,11 @@ theorem exists_affineIndependent (s : Set P) :
     apply AffineSubspace.ext_of_direction_eq
     · have : Submodule.span k b = Submodule.span k (insert 0 b) := by simp
       simp only [direction_affineSpan, ← hb₂, Equiv.coe_vaddConst, Set.singleton_union,
-        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert p _), this]
+        vectorSpan_eq_span_vsub_set_right k (Set.mem_insert_self p _), this]
       simp [← Set.image_comp]
     · use p
       simp only [Equiv.coe_vaddConst, Set.singleton_union, Set.mem_inter_iff]
-      exact ⟨mem_affineSpan k (Set.mem_insert p _), mem_affineSpan k hp⟩
+      exact ⟨mem_affineSpan k (Set.mem_insert_self p _), mem_affineSpan k hp⟩
 
 theorem exists_affineIndepOn (s : Set P) :
     ∃ t ⊆ s, affineSpan k t = affineSpan k s ∧ AffineIndepOn k id t :=
@@ -986,7 +990,7 @@ theorem AffineIndepOn.notMem_affineSpan_iff {s : Set ι} {x : ι} {p : ι → P}
 
 theorem affineIndepOn_pair_iff {p : ι → P} {i j : ι} (hij : i ≠ j) :
     AffineIndepOn k p {i, j} ↔ p i ≠ p j := by
-  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert i _), ne_comm,
+  rw [affineIndepOn_iff_linearIndepOn_vsub (Set.mem_insert_self i _), ne_comm,
     Set.insert_sdiff_self_of_notMem (by simpa), linearIndepOn_singleton_iff, vsub_ne_zero]
 
 /-- Two points are affinely independent (as a set, so this is trivial when they are equal). -/

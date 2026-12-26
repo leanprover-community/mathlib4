@@ -322,7 +322,8 @@ theorem StrictMono.isCofinal_range_of_wellFoundedLT {f : β → β} [WellFounded
 @[deprecated (since := "2026-11-22")] alias isCofinal_range_of_strictMono :=
   StrictMono.isCofinal_range_of_wellFoundedLT
 
-@[to_dual]
+@[to_dual (attr :=
+deprecated StrictMono.isCofinal_range_of_wellFoundedLT +typeChanged (since := "2026-12-21"))]
 theorem StrictMono.not_bddAbove_range_of_wellFoundedLT {f : β → β} [WellFoundedLT β] [NoMaxOrder β]
     (hf : StrictMono f) : ¬ BddAbove (Set.range f) := by
   rintro ⟨a, ha⟩

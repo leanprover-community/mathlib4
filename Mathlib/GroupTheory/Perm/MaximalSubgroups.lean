@@ -19,11 +19,11 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `Equiv.Perm α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `Equiv.Perm α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the _imprimitive case_.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 
@@ -330,7 +330,6 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
     IsCoatom (stabilizer (Perm α) s) := by
   classical
   have h1 : sᶜ.Nonempty := ne_empty_iff_nonempty.mp (by aesop)
-  have : Fintype α := Fintype.ofFinite α
   -- To prove that `stabilizer (Perm α) s` is maximal,
   -- we need to prove that it is `≠ ⊤`
   refine ⟨stabilizer_ne_top_of_nonempty_of_nonempty_compl h0 h1, fun G hG ↦ ?_⟩

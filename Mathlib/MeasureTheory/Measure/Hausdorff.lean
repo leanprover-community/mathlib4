@@ -381,7 +381,7 @@ theorem isometryEquiv_map_mkMetric (m : ℝ≥0∞ → ℝ≥0∞) (f : X ≃ᵢ
     map f (mkMetric m) = mkMetric m := by
   rw [← isometryEquiv_comap_mkMetric _ f, map_comap_of_surjective f.surjective]
 
-theorem trim_mkMetric [MeasurableSpace X] [BorelSpace X] (m : ℝ≥0∞ → ℝ≥0∞) :
+theorem trim_mkMetric [MeasurableSpace X] [OpensMeasurableSpace X] (m : ℝ≥0∞ → ℝ≥0∞) :
     (mkMetric m : OuterMeasure X).trim = mkMetric m := by
   simp only [mkMetric, mkMetric'.eq_iSup_nat, trim_iSup]
   congr 1 with n : 1
@@ -636,7 +636,7 @@ theorem hausdorffMeasure_zero_singleton (x : X) : μH[0] ({x} : Set X) = 1 := by
       rfl
     simp only [ENNReal.rpow_zero, le_iInf_iff]
     intro t hst _
-    rcases mem_iUnion.1 (hst (mem_singleton x)) with ⟨m, hm⟩
+    rcases mem_iUnion.1 (hst (mem_singleton_self x)) with ⟨m, hm⟩
     grw [← le_tsum _ m]
     have A : (t m).Nonempty := ⟨x, hm⟩
     simp [A]

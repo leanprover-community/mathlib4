@@ -205,7 +205,7 @@ theorem sdiff_subset_compl (s t : Set α) : s \ t ⊆ tᶜ :=
   sdiff_eq_compl_inter ▸ inter_subset_left
 
 theorem union_sdiff_cancel' {s t u : Set α} (h₁ : s ⊆ t) (h₂ : t ⊆ u) : t ∪ u \ s = u :=
-  sup_sdiff_cancel' h₁ h₂
+  sup_sdiff_cancel h₁ h₂
 
 theorem union_sdiff_cancel {s t : Set α} (h : s ⊆ t) : s ∪ t \ s = t :=
   sup_sdiff_cancel_right h
@@ -448,7 +448,7 @@ lemma subset_insert_iff : s ⊆ insert a t ↔ s ⊆ t ∨ (a ∈ s ∧ s \ {a} 
   grind
 
 lemma pair_sdiff_left (hab : a ≠ b) : ({a, b} : Set α) \ {a} = {b} := by
-  rw [insert_sdiff_of_mem _ (mem_singleton a), sdiff_singleton_eq_self (by simpa)]
+  rw [insert_sdiff_of_mem _ (mem_singleton_self a), sdiff_singleton_eq_self (by simpa)]
 
 lemma pair_sdiff_right (hab : a ≠ b) : ({a, b} : Set α) \ {b} = {a} := by
   rw [pair_comm, pair_sdiff_left hab.symm]

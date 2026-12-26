@@ -625,13 +625,13 @@ theorem IsBase.dep_of_insert (hB : M.IsBase B) (heB : e ∉ B) (he : e ∈ M.E :
     M.Dep (insert e B) := hB.dep_of_ssubset (ssubset_insert heB) (insert_subset he hB.subset_ground)
 
 theorem IsBase.mem_of_insert_indep (hB : M.IsBase B) (heB : M.Indep (insert e B)) : e ∈ B :=
-  by_contra fun he ↦ (hB.dep_of_insert he (heB.subset_ground (mem_insert _ _))).not_indep heB
+  by_contra fun he ↦ (hB.dep_of_insert he (heB.subset_ground (mem_insert_self _ _))).not_indep heB
 
 /-- If the difference of two IsBases is a singleton, then they differ by an insertion/removal -/
 theorem IsBase.eq_exchange_of_sdiff_eq_singleton (hB : M.IsBase B) (hB' : M.IsBase B')
     (h : B \ B' = {e}) : ∃ f ∈ B' \ B, B' = (insert f B) \ {e} := by
-  obtain ⟨f, hf, hb⟩ := hB.exchange hB' (h.symm.subset (mem_singleton e))
-  have hne : f ≠ e := by rintro rfl; exact hf.2 (h.symm.subset (mem_singleton f)).1
+  obtain ⟨f, hf, hb⟩ := hB.exchange hB' (h.symm.subset (mem_singleton_self e))
+  have hne : f ≠ e := by rintro rfl; exact hf.2 (h.symm.subset (mem_singleton_self f)).1
   rw [insert_sdiff_singleton_comm hne] at hb
   refine ⟨f, hf, (hb.eq_of_subset_isBase hB' ?_).symm⟩
   rw [sdiff_subset_iff, insert_subset_iff, union_comm, ← sdiff_subset_iff, h,
@@ -920,7 +920,7 @@ theorem IsBasis.mem_of_insert_indep (hI : M.IsBasis I X) (he : e ∈ X) (hIe : M
 
 theorem IsBasis'.mem_of_insert_indep (hI : M.IsBasis' I X) (he : e ∈ X)
     (hIe : M.Indep (insert e I)) : e ∈ I :=
-  hI.isBasis_inter_ground.mem_of_insert_indep ⟨he, hIe.subset_ground (mem_insert _ _)⟩ hIe
+  hI.isBasis_inter_ground.mem_of_insert_indep ⟨he, hIe.subset_ground (mem_insert_self _ _)⟩ hIe
 
 theorem IsBasis.not_isBasis_of_ssubset (hI : M.IsBasis I X) (hJI : J ⊂ I) : ¬ M.IsBasis J X :=
   fun h ↦ hJI.ne (h.eq_of_subset_indep hI.indep hJI.subset hI.subset)

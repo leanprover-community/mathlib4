@@ -536,7 +536,7 @@ lemma delete_contract_eq_sdiff (M : Matroid α) (D C : Set α) : M ＼ D ／ C =
   rw [contract_eq_contract_iff, delete_ground, ← sdiff_inter_distrib_right, sdiff_eq, sdiff_eq,
     inter_assoc]
 
-/-- A version of `delete_contract_comm'` without the disjointness hypothesis,
+/-- A version of `contract_delete_comm` without the disjointness hypothesis,
 and hence a less simple RHS. -/
 lemma delete_contract_comm' (M : Matroid α) (D C : Set α) : M ＼ D ／ C = M ／ (C \ D) ＼ D := by
   rw [delete_contract_eq_sdiff, ← contract_delete_comm _ disjoint_sdiff_left]

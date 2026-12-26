@@ -62,9 +62,9 @@ variable (k) in
 def vanishingIdeal (V : Set (σ → K)) : Ideal (MvPolynomial σ k) where
   carrier := {p | ∀ x ∈ V, aeval x p = 0}
   zero_mem' _ _ := map_zero _
-  add_mem' {p q} hp hq x hx := by simp only [hq x hx, hp x hx, add_zero, map_add]
+  add_mem' {p q} hp hq x hx := by simp [hq x hx, hp x hx]
   smul_mem' p q hq x hx := by
-    simp only [hq x hx, smul_eq_mul, mul_zero, map_mul]
+    simp [hq x hx]
 
 @[simp]
 theorem mem_vanishingIdeal_iff {V : Set (σ → K)} {p : MvPolynomial σ k} :
@@ -103,11 +103,11 @@ theorem mem_vanishingIdeal_singleton_iff (x : σ → K) (p : MvPolynomial σ k) 
   ⟨fun h => h x rfl, fun hpx _ hy => hy.symm ▸ hpx⟩
 
 instance {x : σ → K} : (vanishingIdeal k {x} : Ideal (MvPolynomial σ k)).IsPrime := by
-  convert RingHom.ker_isPrime (aeval (R := k) x).toRingHom
+  convert (aeval (R := k) x).ker_isPrime
   ext; simp
 
 instance {x : σ → K} : (vanishingIdeal K {x} : Ideal (MvPolynomial σ K)).IsMaximal := by
-  convert! RingHom.ker_isMaximal_of_surjective (aeval (R := K) x).toRingHom ?_
+  convert! (aeval (R := K) x).ker_isMaximal_of_surjective ?_
   · ext; simp
   · intro z; use C z; simp
 
