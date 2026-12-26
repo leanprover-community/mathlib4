@@ -224,7 +224,6 @@ public theorem exists_add_sum_map_aroots_eq_zero {S : Type*} [Field S] [CharZero
     · simpa [u', v']
   open scoped AlgebraMonoidAlgebra in
   let A := FixedPoints.subalgebra ℚ ℚ[K] Gal(K/ℚ)
-  have : Algebra.IsIntegral A ℚ[K] := Algebra.IsInvariant.isIntegral A ℚ[K] Gal(K/ℚ)
   have : Algebra.IsIntegral A K[K] := Algebra.IsIntegral.trans ℚ[K]
   obtain ⟨f, f0, hf⟩ := (Algebra.IsIntegral.isIntegral (R := A) f).isAlgebraic
     |>.exists_ne_zero_map_algebraMap_eq_zero _ f0 hf
