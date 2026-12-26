@@ -154,7 +154,7 @@ variable {hm : m ≤ m0} [SigmaFinite (μ.trim hm)]
 
 theorem condExpIndL1_of_measurableSet_of_measure_ne_top (hs : MeasurableSet s) (hμs : μ s ≠ ∞)
     (x : G) : condExpIndL1 hm μ s x = condExpIndL1Fin hm hs.nullMeasurableSet hμs x := by
-  simp only [condExpIndL1, And.intro hs hμs, dite_eq_left, Ne, not_false_iff, and_self_iff]
+  simp [condExpIndL1, And.intro hs hμs, Ne]
 
 theorem condExpIndL1_of_measure_eq_top (hμs : μ s = ∞) (x : G) : condExpIndL1 hm μ s x = 0 := by
   simp only [condExpIndL1, hμs, not_true, Ne, dite_eq_right, not_false_iff,
@@ -162,7 +162,7 @@ theorem condExpIndL1_of_measure_eq_top (hμs : μ s = ∞) (x : G) : condExpIndL
 
 theorem condExpIndL1_of_not_measurableSet (hs : ¬MeasurableSet s) (x : G) :
     condExpIndL1 hm μ s x = 0 := by
-  simp only [condExpIndL1, hs, dite_eq_right, not_false_iff, false_and]
+  simp [condExpIndL1, hs]
 
 theorem condExpIndL1_add (x y : G) :
     condExpIndL1 hm μ s (x + y) = condExpIndL1 hm μ s x + condExpIndL1 hm μ s y := by
@@ -418,7 +418,7 @@ theorem condExpL1CLM_lpMeas (f : lpMeas F' ℝ m 1 μ) :
     condExpL1CLM F' hm μ (f : α →₁[μ] F') = ↑f := by
   let g := lpMeasToLpTrimLie F' ℝ 1 μ hm f
   have hfg : f = (lpMeasToLpTrimLie F' ℝ 1 μ hm).symm g := by
-    simp only [g, LinearIsometryEquiv.symm_apply_apply]
+    simp [g]
   rw [hfg]
   refine @Lp.induction α F' m _ 1 (μ.trim hm) _ ENNReal.coe_ne_top (fun g : α →₁[μ.trim hm] F' =>
     condExpL1CLM F' hm μ ((lpMeasToLpTrimLie F' ℝ 1 μ hm).symm g : α →₁[μ] F') =
@@ -437,9 +437,12 @@ theorem condExpL1CLM_lpMeas (f : lpMeas F' ℝ m 1 μ) :
     · refine continuous_induced_dom.comp ?_
       exact LinearIsometryEquiv.continuous _
 
-theorem condExpL1CLM_of_aestronglyMeasurable' (f : α →₁[μ] F') (hfm : AEStronglyMeasurable[m] f μ) :
+theorem condExpL1CLM_of_aestronglyMeasurable (f : α →₁[μ] F') (hfm : AEStronglyMeasurable[m] f μ) :
     condExpL1CLM F' hm μ f = f :=
   condExpL1CLM_lpMeas (⟨f, hfm⟩ : lpMeas F' ℝ m 1 μ)
+
+@[deprecated (since := "2026-11-23")]
+alias condExpL1CLM_of_aestronglyMeasurable' := MeasureTheory.condExpL1CLM_of_aestronglyMeasurable
 
 end CondExpL1CLM
 
@@ -518,12 +521,15 @@ theorem condExpL1_sub (hf : Integrable f μ) (hg : Integrable g μ) :
     condExpL1 hm μ (f - g) = condExpL1 hm μ f - condExpL1 hm μ g :=
   setToFun_sub _ hf hg
 
-theorem condExpL1_of_aestronglyMeasurable' [CompleteSpace F'] (hfm : AEStronglyMeasurable[m] f μ)
+theorem condExpL1_of_aestronglyMeasurable [CompleteSpace F'] (hfm : AEStronglyMeasurable[m] f μ)
     (hfi : Integrable f μ) : condExpL1 hm μ f =ᵐ[μ] f := by
   rw [condExpL1_eq hfi]
   refine EventuallyEq.trans ?_ (Integrable.coeFn_toL1 hfi)
-  rw [condExpL1CLM_of_aestronglyMeasurable']
+  rw [condExpL1CLM_of_aestronglyMeasurable]
   exact hfm.congr hfi.coeFn_toL1.symm
+
+@[deprecated (since := "2026-11-23")]
+alias condExpL1_of_aestronglyMeasurable' := MeasureTheory.condExpL1_of_aestronglyMeasurable
 
 theorem condExpL1_mono {E}
     [NormedAddCommGroup E] [PartialOrder E] [ClosedIciTopology E] [IsOrderedAddMonoid E]
