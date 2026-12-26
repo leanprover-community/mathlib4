@@ -20,9 +20,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 ## Main definitions
 
 * `NumberField.Units.rank`: the unit rank of the number field `K`.
-
 * `NumberField.Units.fundSystem`: a fundamental system of units of `K`.
-
 * `NumberField.Units.basisModTorsion`: a `ℤ`-basis of `(𝓞 K)ˣ ⧸ (torsion K)`
   as an additive `ℤ`-module.
 
@@ -30,7 +28,6 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-
 * `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
@@ -247,9 +244,9 @@ theorem seq_next {x : 𝓞 K} (hx : x ≠ 0) :
   exact ⟨hx', by simp⟩
 
 /-- An infinite sequence of nonzero algebraic integers of `K` satisfying the following properties:
-• `seq n` is nonzero;
-• for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
-• `∣norm (seq n)∣ ≤ B`. -/
+* `seq n` is nonzero;
+* for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
+* `∣norm (seq n)∣ ≤ B`. -/
 def seq : ℕ → { x : 𝓞 K // x ≠ 0 }
   | 0 => ⟨1, by simp⟩
   | n + 1 =>

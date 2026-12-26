@@ -20,8 +20,8 @@ This file deals with the factors of natural numbers.
 
 ## Important declarations
 
-- `Nat.primeFactorsList n`: the prime factorization of `n`
-- `Nat.primeFactorsList_unique`: uniqueness of the prime factorisation
+* `Nat.primeFactorsList n`: the prime factorization of `n`
+* `Nat.primeFactorsList_unique`: uniqueness of the prime factorisation
 -/
 
 @[expose] public section
@@ -86,7 +86,7 @@ theorem primeFactorsList_prime {p : ℕ} (hp : Nat.Prime p) : p.primeFactorsList
   rw [this, primeFactorsList]
   simp only [Eq.symm this]
   have : Nat.minFac p = p := (Nat.prime_def_minFac.mp hp).2
-  simp only [this, primeFactorsList, Nat.div_self (Nat.Prime.pos hp)]
+  simp [this, Nat.div_self (Nat.Prime.pos hp)]
 
 theorem isChain_cons_primeFactorsList {n : ℕ} :
     ∀ {a}, (∀ p, Prime p → p ∣ n → a ≤ p) → List.IsChain (· ≤ ·) (a :: primeFactorsList n) := by

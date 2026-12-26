@@ -78,7 +78,8 @@ theorem polynomial_comp_attachBound (A : Subalgebra ℝ C(X, ℝ)) (f : A) (g : 
   simp only [Polynomial.aeval_subalgebra_coe, Polynomial.aeval_continuousMap_apply]
   simp
 
-/-- Given a continuous function `f` in a subalgebra of `C(X, ℝ)`, postcomposing by a polynomial
+/--
+Given a continuous function `f` in a subalgebra of `C(X, ℝ)`, postcomposing by a polynomial
 gives another function in `A`.
 
 This lemma proves something slightly more subtle than this:
@@ -247,7 +248,7 @@ theorem sublattice_closure_eq_top (L : Set C(X, ℝ)) (nA : L.Nonempty)
   -- We rewrite into this particular form,
   -- so that simp lemmas about inequalities involving `Finset.inf'` can fire.
   rw [show ∀ a b ε : ℝ, dist a b < ε ↔ a < b + ε ∧ b - ε < a by
-        intros; simp only [← Metric.mem_ball, Real.ball_eq_Ioo, Set.mem_Ioo, and_comm]]
+        intros; simp [← Metric.mem_ball, Real.ball_eq_Ioo, and_comm]]
   constructor
   · simp only [k, Finset.inf'_lt_iff, ContinuousMap.inf'_apply]
     exact Set.exists_set_mem_of_union_eq_top _ _ xs_w z
@@ -276,7 +277,8 @@ theorem subalgebra_topologicalClosure_eq_top_of_separatesPoints (A : Subalgebra 
         (Subalgebra.separatesPoints_monotone A.le_topologicalClosure w))
   simp [L]
 
-/-- An alternative statement of the Stone-Weierstrass theorem.
+/--
+An alternative statement of the Stone-Weierstrass theorem.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
 every real-valued continuous function on `X` is a uniform limit of elements of `A`.
@@ -286,7 +288,8 @@ theorem continuousMap_mem_subalgebra_closure_of_separatesPoints (A : Subalgebra 
   rw [subalgebra_topologicalClosure_eq_top_of_separatesPoints A w]
   simp
 
-/-- An alternative statement of the Stone-Weierstrass theorem,
+/--
+An alternative statement of the Stone-Weierstrass theorem,
 for those who like their epsilons.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
@@ -302,7 +305,8 @@ theorem exists_mem_subalgebra_near_continuousMap_of_separatesPoints (A : Subalge
   rw [Metric.mem_ball, dist_eq_norm] at H
   exact ⟨⟨g, m⟩, H⟩
 
-/-- An alternative statement of the Stone-Weierstrass theorem,
+/--
+An alternative statement of the Stone-Weierstrass theorem,
 for those who like their epsilons and don't like bundled continuous functions.
 
 If `A` is a subalgebra of `C(X, ℝ)` which separates points (and `X` is compact),
@@ -439,11 +443,13 @@ section PolynomialFunctions
 open StarSubalgebra Polynomial
 open scoped Polynomial
 
-/-- Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.
+/--
+Polynomial functions in are dense in `C(s, ℝ)` when `s` is compact.
 
 See `polynomialFunctions_closure_eq_top` for the special case `s = Set.Icc a b` which does not use
 the full Stone-Weierstrass theorem. Of course, that version could be used to prove this one as
-well. -/
+well.
+-/
 theorem polynomialFunctions.topologicalClosure (s : Set ℝ)
     [CompactSpace s] : (polynomialFunctions s).topologicalClosure = ⊤ :=
   ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints _
@@ -554,7 +560,7 @@ lemma adjoin_id_eq_span_one_add (s : Set 𝕜) :
 
 lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0 : 0 ∈ s) :
     (adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ⊆
-      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker := by
   intro f hf
   induction hf using adjoin_induction with
   | mem f hf =>
@@ -568,7 +574,7 @@ lemma nonUnitalStarAlgebraAdjoin_id_subset_ker_evalStarAlgHom {s : Set 𝕜} (h0
 
 lemma ker_evalStarAlgHom_inter_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) :
     (StarAlgebra.adjoin 𝕜 {restrict s (.id 𝕜)} : Set C(s, 𝕜)) ∩
-      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker  = adjoin 𝕜 {restrict s (.id 𝕜)} := by
+      (evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker  = adjoin 𝕜 {restrict s (.id 𝕜)} := by
   ext f
   constructor
   · rintro ⟨hf₁, hf₂⟩
@@ -587,10 +593,10 @@ theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra 
     [TopologicalSpace K] [T1Space K] [TopologicalSpace A] [ContinuousSub A] [ContinuousSMul K A]
     [SetLike S A] [OneMemClass S A] [AddSubgroupClass S A]
     [SMulMemClass S K A] (φ : A →ₐ[K] K) (hφ : Continuous φ) (s : S) :
-    closure (s ∩ φ.toRingHom.ker) = closure s ∩ (φ.toRingHom.ker : Set A) := by
+    closure (s ∩ φ.ker) = closure s ∩ (φ.ker : Set A) := by
   refine subset_antisymm ?_ ?_
   · simpa [ker_eq, (isClosed_singleton.preimage hφ).closure_eq]
-      using closure_inter_subset_inter_closure s (ker φ.toRingHom : Set A)
+      using closure_inter_subset_inter_closure s (φ.ker : Set A)
   · intro x ⟨hxs, (hxφ : φ x = 0)⟩
     rw [mem_closure_iff_clusterPt, ClusterPt] at hxs
     have : Tendsto (fun y ↦ y - φ y • 1) (𝓝 x ⊓ 𝓟 s) (𝓝 x) := by
@@ -601,7 +607,7 @@ theorem AlgHom.closure_ker_inter {S K A : Type*} [CommRing K] [Ring A] [Algebra 
       ⟨sub_mem hg (SMulMemClass.smul_mem _ <| one_mem _), by simp [RingHom.mem_ker]⟩
 
 lemma ker_evalStarAlgHom_eq_closure_adjoin_id (s : Set 𝕜) (h0 : 0 ∈ s) [CompactSpace s] :
-    ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).toRingHom.ker : Set C(s, 𝕜)) =
+    ((evalStarAlgHom 𝕜 𝕜 (⟨0, h0⟩ : s)).ker : Set C(s, 𝕜)) =
       closure (adjoin 𝕜 {(restrict s (.id 𝕜))}) := by
   rw [← ker_evalStarAlgHom_inter_adjoin_id s h0,
     AlgHom.closure_ker_inter (φ := (evalStarAlgHom 𝕜 𝕜 (X := s) ⟨0, h0⟩).toAlgHom)
@@ -678,8 +684,8 @@ lemma ContinuousMapZero.nonUnitalStarAlgHom_apply_mul_eq_zero {𝕜 A : Type*}
   | zero => simp [map_zero]
   | id => exact hmul_id
   | star_id => exact hmul_star_id
-  | add _ _ h₁ h₂ => simp only [map_add, add_mul, h₁, h₂, zero_add]
-  | mul _ _ _ h => simp only [map_mul, mul_assoc, h, mul_zero]
+  | add _ _ h₁ h₂ => simp [add_mul, h₁, h₂]
+  | mul _ _ _ h => simp [mul_assoc, h]
   | smul _ _ h => rw [map_smul, smul_mul_assoc, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | φ g * a = 0}) <|
@@ -695,8 +701,8 @@ lemma ContinuousMapZero.mul_nonUnitalStarAlgHom_apply_eq_zero {𝕜 A : Type*}
   | zero => simp [map_zero]
   | id => exact hmul_id
   | star_id => exact hmul_star_id
-  | add _ _ h₁ h₂ => simp only [map_add, mul_add, h₁, h₂, zero_add]
-  | mul _ _ h _ => simp only [map_mul, ← mul_assoc, h, zero_mul]
+  | add _ _ h₁ h₂ => simp [mul_add, h₁, h₂]
+  | mul _ _ h _ => simp [← mul_assoc, h]
   | smul _ _ h => rw [map_smul, mul_smul_comm, h, smul_zero]
   | frequently f h =>
     exact h.mem_of_closed (s := {g | a * φ g = 0}) <|

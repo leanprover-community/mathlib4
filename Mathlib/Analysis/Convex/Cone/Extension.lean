@@ -34,7 +34,7 @@ open Set LinearMap
 variable {E F G : Type*}
 
 /-!
-### M. Riesz extension theorem
+## M. Riesz extension theorem
 
 Given a convex cone `s` in a vector space `E`, a submodule `p`, and a linear `f : p → ℝ`, assume
 that `f` is nonnegative on `p ∩ s` and `p + s = E`. Then there exists a globally defined linear
@@ -114,7 +114,7 @@ theorem exists_top (p : E →ₗ.[ℝ] ℝ) (hp_nonneg : ∀ x : p.domain, (x : 
     (hp_dense : ∀ y, ∃ x : p.domain, (x : E) + y ∈ s) :
     ∃ q ≥ p, q.domain = ⊤ ∧ ∀ x : q.domain, (x : E) ∈ s → 0 ≤ q x := by
   set S := { p : E →ₗ.[ℝ] ℝ | ∀ x : p.domain, (x : E) ∈ s → 0 ≤ p x }
-  have hSc : ∀ c, c ⊆ S → IsChain (· ≤ ·) c → ∀ y ∈ c, ∃ ub ∈ S, ∀ z ∈ c, z ≤ ub := by
+  have hSc : ∀ c, c ⊆ S → IsLEChain c → ∀ y ∈ c, ∃ ub ∈ S, ∀ z ∈ c, z ≤ ub := by
     intro c hcs c_chain y hy
     clear hp_nonneg hp_dense p
     have cne : c.Nonempty := ⟨y, hy⟩

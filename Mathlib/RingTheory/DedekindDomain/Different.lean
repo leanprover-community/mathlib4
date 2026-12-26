@@ -18,25 +18,25 @@ import Mathlib.RingTheory.Finiteness.Quotient
 
 ## Main definitions
 
-- `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
-- `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
-- `differentIdeal`: The different ideal of an extension of integral domains.
+* `Submodule.traceDual`: The dual `L`-sub `B`-module under the trace form.
+* `FractionalIdeal.dual`: The dual fractional ideal under the trace form.
+* `differentIdeal`: The different ideal of an extension of integral domains.
 
 ## Main results
 
-- `conductor_mul_differentIdeal`:
+* `conductor_mul_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `𝔣 * 𝔇 = (f'(x))`
     with `f` being the minimal polynomial of `x`.
-- `aeval_derivative_mem_differentIdeal`:
+* `aeval_derivative_mem_differentIdeal`:
   If `L = K[x]`, with `x` integral over `A`, then `f'(x) ∈ 𝔇`
     with `f` being the minimal polynomial of `x`.
-- `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
+* `not_dvd_differentIdeal_iff`: A prime does not divide the different ideal iff it is unramified
   (in the sense of `Algebra.IsUnramifiedAt`).
-- `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
+* `differentIdeal_eq_differentIdeal_mul_differentIdeal`: Transitivity of the different ideal.
 
 ## TODO
 
-- Show properties of the different ideal
+* Show properties of the different ideal
 -/
 
 @[expose] public section
@@ -516,13 +516,13 @@ lemma coeSubmodule_differentIdeal :
     Algebra.linearMap B L := by ext; simp
   rw [coeSubmodule, ← this]
   have H : RingHom.comp (algebraMap (FractionRing A) (FractionRing B))
-      ↑(FractionRing.algEquiv A K).symm.toRingEquiv =
-        RingHom.comp ↑(FractionRing.algEquiv B L).symm.toRingEquiv (algebraMap K L) := by
+      (FractionRing.algEquiv A K).symm.toRingEquiv.toRingHom =
+        RingHom.comp ↑(FractionRing.algEquiv B L).symm.toRingEquiv.toRingHom (algebraMap K L) := by
     apply IsLocalization.ringHom_ext A⁰
     ext
-    simp only [RingHom.coe_comp, RingHom.coe_coe,
-      AlgEquiv.coe_toRingEquiv, Function.comp_apply, AlgEquiv.commutes,
-      ← IsScalarTower.algebraMap_apply]
+    simp only [AlgEquiv.symm_toRingEquiv, RingEquiv.symm_mk, AlgEquiv.toEquiv_eq_coe,
+      AlgEquiv.symm_toEquiv_eq_symm, RingHom.coe_comp, RingEquiv.coe_toRingHom, RingEquiv.coe_mk,
+      EquivLike.coe_coe, Function.comp_apply, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
     rw [IsScalarTower.algebraMap_apply A B L, AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply]
   have : Algebra.IsSeparable (FractionRing A) (FractionRing B) :=
     Algebra.IsSeparable.of_equiv_equiv _ _ H
@@ -755,9 +755,6 @@ lemma pow_sub_one_dvd_differentIdeal_aux
 lemma pow_sub_one_dvd_differentIdeal [Algebra.IsSeparable (FractionRing A) (FractionRing B)]
     {p : Ideal A} [p.IsMaximal] (P : Ideal B) (e : ℕ) (hp : p ≠ ⊥)
     (hP : P ^ e ∣ p.map (algebraMap A B)) : P ^ (e - 1) ∣ differentIdeal A B := by
-  have : IsLocalization (algebraMapSubmonoid B A⁰) (FractionRing B) :=
-    IsIntegralClosure.isLocalization _ (FractionRing A) _ _
-  have : FiniteDimensional (FractionRing A) (FractionRing B) := .of_isLocalization A B A⁰
   exact pow_sub_one_dvd_differentIdeal_aux A (FractionRing A) (FractionRing B) _ hp hP
 
 theorem not_dvd_differentIdeal_of_intTrace_notMem
@@ -778,8 +775,6 @@ theorem not_dvd_differentIdeal_of_intTrace_notMem
       exact Ideal.mul_le_right)
   let K := FractionRing A
   let L := FractionRing B
-  have : IsLocalization (Algebra.algebraMapSubmonoid B A⁰) L :=
-    IsIntegralClosure.isLocalization _ K _ _
   have : FiniteDimensional K L := .of_isLocalization A B A⁰
   rw [Ideal.dvd_iff_le]
   intro H
@@ -947,7 +942,6 @@ theorem not_dvd_differentIdeal_iff
     (FaithfulSMul.algebraMap_injective A B)).not.mpr hp
   have := Ideal.IsPrime.isMaximal inferInstance hPbot
   let := Localization.AtPrime.algebraOfLiesOver (P.under A) P
-  have := AtPrime.isDiscreteValuationRing_of_dedekind_domain B hPbot (Localization.AtPrime P)
   constructor
   · intro H
     have : Algebra.IsSeparable (A ⧸ P.under A) (B ⧸ P) := by

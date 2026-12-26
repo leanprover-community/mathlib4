@@ -118,7 +118,8 @@ For example:
 def next (l : List α) (x : α) (h : x ∈ l) : α :=
   nextOr l x (l.get ⟨0, length_pos_of_mem h⟩)
 
-/-- Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
+/--
+Given an element `x : α` of `l : List α` such that `x ∈ l`, get the previous
 element of `l`. This works from head to tail, (including a check for last element)
 so it will match on first hit, ignoring later duplicates.
 
@@ -350,7 +351,7 @@ theorem prev_next (l : List α) (h : Nodup l) (x : α) (hx : x ∈ l) :
   · have : (n + 1 + length tl) % (length tl + 1) = n := by
       rw [length_cons] at hn
       rw [add_assoc, add_comm 1, Nat.add_mod_right, Nat.mod_eq_of_lt hn]
-    simp only [length_cons, Nat.succ_sub_succ_eq_sub, Nat.sub_zero, this]
+    simp [Nat.succ_sub_succ_eq_sub, this]
 
 theorem next_prev (l : List α) (h : Nodup l) (x : α) (hx : x ∈ l) :
     next l (prev l x hx) (prev_mem _ _ _) = x := by
@@ -787,9 +788,11 @@ is different.
 unsafe instance [Repr α] : Repr (Cycle α) :=
   ⟨fun s _ => "c[" ++ Std.Format.joinSep (s.map repr).lists.unquot.head! ", " ++ "]"⟩
 
-/-- `chain R s` means that `R` holds between adjacent elements of `s`.
+/--
+`chain R s` means that `R` holds between adjacent elements of `s`.
 
-`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a` -/
+`chain R ([a, b, c] : Cycle α) ↔ R a b ∧ R b c ∧ R c a`
+-/
 nonrec def Chain (r : α → α → Prop) (c : Cycle α) : Prop :=
   Quotient.liftOn' c
     (fun l =>

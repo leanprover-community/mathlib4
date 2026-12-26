@@ -60,6 +60,7 @@ relative to that shift is called pretriangulated if the following hold:
     X' ───> Y' ───> Z' ───> X'⟦1⟧
         f'      g'      h'
   ```
+
   where the left square commutes, and whose rows are distinguished triangles,
   there exists a morphism `c : Z ⟶ Z'` such that `(a,b,c)` is a triangle morphism.
 -/

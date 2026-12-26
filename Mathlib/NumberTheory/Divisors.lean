@@ -60,17 +60,20 @@ By convention, we set `properDivisors 0 = ∅`. -/
 @[oeis A027751 "starting from the 2nd element"]
 def properDivisors : Finset ℕ := {d ∈ Ico 1 n | d ∣ n}
 
-/-- Pairs of divisors of a natural number as a finset.
+/--
+Pairs of divisors of a natural number as a finset.
 
 `n.divisorsAntidiagonal` is the finset of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`.
 By convention, we set `Nat.divisorsAntidiagonal 0 = ∅`.
 
-O(n). -/
+O(n).
+-/
 def divisorsAntidiagonal : Finset (ℕ × ℕ) :=
   (Icc 1 n).filterMap (fun x ↦ let y := n / x; if x * y = n then some (x, y) else none)
     fun x₁ x₂ (x, y) hx₁ hx₂ ↦ by aesop
 
-/-- Pairs of divisors of a natural number, as a list.
+/--
+Pairs of divisors of a natural number, as a list.
 
 `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`, ordered
 by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
@@ -173,7 +176,6 @@ lemma sortedGT_map_snd_divisorsAntidiagonalList {n : ℕ} :
   (List.pairwise_map.mpr pairwise_divisorsAntidiagonalList_snd).sortedGT
 
 lemma nodup_divisorsAntidiagonalList {n : ℕ} : n.divisorsAntidiagonalList.Nodup :=
-  have : @Std.Irrefl (ℕ × ℕ) (·.fst < ·.fst) := ⟨by simp⟩
   pairwise_divisorsAntidiagonalList_fst.nodup
 
 /-- The `Finset` and `List` versions agree by definition. -/
@@ -193,7 +195,6 @@ lemma swap_mem_divisorsAntidiagonalList {a : ℕ × ℕ} :
 
 lemma reverse_divisorsAntidiagonalList (n : ℕ) :
     n.divisorsAntidiagonalList.reverse = n.divisorsAntidiagonalList.map .swap := by
-  have : Std.Asymm (α := ℕ × ℕ) (·.snd < ·.snd) := ⟨fun _ _ ↦ lt_asymm⟩
   refine List.Perm.eq_of_pairwise' pairwise_divisorsAntidiagonalList_snd.reverse
     (pairwise_divisorsAntidiagonalList_fst.map _ fun _ _ ↦ id) ?_
   simp [List.reverse_perm', List.perm_ext_iff_of_nodup nodup_divisorsAntidiagonalList
@@ -608,12 +609,14 @@ def divisors (z : ℤ) : Finset ℤ :=
   (s.map natCast).disjUnion (s.map negNatCast) <| by
     simp +contextual [s, disjoint_left]
 
-/-- Pairs of divisors of an integer as a finset.
+/--
+Pairs of divisors of an integer as a finset.
 
 `z.divisorsAntidiag` is the finset of pairs `(a, b) : ℤ × ℤ` such that `a * b = z`.
 By convention, we set `Int.divisorsAntidiag 0 = ∅`.
 
-O(|z|). Computed from `Nat.divisorsAntidiagonal`. -/
+O(|z|). Computed from `Nat.divisorsAntidiagonal`.
+-/
 def divisorsAntidiag : (z : ℤ) → Finset (ℤ × ℤ)
   | (n : ℕ) =>
     let s : Finset (ℕ × ℕ) := n.divisorsAntidiagonal

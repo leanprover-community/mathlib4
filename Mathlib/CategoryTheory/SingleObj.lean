@@ -32,10 +32,10 @@ An element `x : M` can be reinterpreted as an element of `End (SingleObj.star M)
 
 ## Implementation notes
 
-- `categoryStruct.comp` on `End (SingleObj.star M)` is `flip (*)`, not `(*)`. This way
+* `categoryStruct.comp` on `End (SingleObj.star M)` is `flip (*)`, not `(*)`. This way
   multiplication on `End` agrees with the multiplication on `M`.
 
-- By default, Lean puts instances into `CategoryTheory` namespace instead of
+* By default, Lean puts instances into `CategoryTheory` namespace instead of
   `CategoryTheory.SingleObj`, so we give all names explicitly.
 -/
 
@@ -144,7 +144,7 @@ def differenceFunctor (f : C → G) : C ⥤ SingleObj G where
   map {x y} _ := f y * (f x)⁻¹
   map_id := by
     intro
-    simp only [SingleObj.id_as_one, mul_inv_cancel]
+    simp [SingleObj.id_as_one]
   map_comp := by
     intros
     rw [SingleObj.comp_as_mul, ← mul_assoc, mul_left_inj, mul_assoc, inv_mul_cancel, mul_one]

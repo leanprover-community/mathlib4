@@ -17,14 +17,14 @@ In this file we define the category of `1`-hypercovers up to homotopy. This is t
 
 ## Main definitions
 
-- `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
+* `CategoryTheory.PreOneHypercover.Homotopy`: A homotopy of refinements `E ⟶ F` is a family of
   morphisms `Xᵢ ⟶ Yₐ` where `Yₐ` is a component of the cover of `X_{f(i)} ×[S] X_{g(i)}`.
-- `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
+* `CategoryTheory.GrothendieckTopology.HOneHypercover`: The category of `1`-hypercovers
   with respect to a Grothendieck topology and morphisms up to homotopy.
 
 ## Main results
 
-- `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
+* `CategoryTheory.GrothendieckTopology.HOneHypercover.isCofiltered_of_hasPullbacks`: The
   category of `1`-hypercovers up to homotopy is cofiltered if `C` has pullbacks.
 -/
 
@@ -182,7 +182,7 @@ lemma sieve₁'_cylinder (i j : Σ (i : E.I₀), F.I₁ (f.s₀ i) (g.s₀ i)) :
   · rw [sieve₁', Sieve.ofArrows, Sieve.generate_le_iff]
     rintro - - ⟨k⟩
     refine ⟨E.Y k.down, pullback.snd _ _, E.toPullback k.down, Presieve.ofArrows.mk k.down, ?_⟩
-    simp only [cylinder_Y, cylinder_f, toPullback_cylinder, pullback.condition]
+    simp [toPullback_cylinder, pullback.condition]
   · rw [sieve₁', Sieve.ofArrows, ← Sieve.pullbackArrows_comm, Sieve.generate_le_iff]
     rintro Z u ⟨W, v, ⟨k⟩⟩
     simp_rw [← pullbackSymmetry_inv_comp_fst]

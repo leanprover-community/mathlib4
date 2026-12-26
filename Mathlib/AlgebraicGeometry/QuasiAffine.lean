@@ -12,10 +12,10 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
 ## Main results
 
-- `IsQuasiAffine`:
+* `IsQuasiAffine`:
   A scheme `X` is quasi-affine if it is quasi-compact and `X ⟶ Spec Γ(X, ⊤)` is an immersion.
   This actually implies that `X ⟶ Spec Γ(X, ⊤)` is an open immersion.
-- `IsQuasiAffine.of_isImmersion`:
+* `IsQuasiAffine.of_isImmersion`:
   Any quasi-compact locally closed subscheme of a quasi-affine scheme is quasi-affine.
 -/
 
@@ -114,7 +114,6 @@ set_option backward.isDefEq.respectTransparency false in
   `Spec Γ(X, ⊤) ⟶ Spec Γ(Y, ⊤)` along the open immersion `Y ⟶ Spec Γ(Y, ⊤)`. -/
 lemma isPullback_toSpecΓ_toSpecΓ (f : X ⟶ Y) [IsAffineHom f] [Y.IsQuasiAffine] :
     IsPullback f X.toSpecΓ Y.toSpecΓ (Spec.map f.appTop) := by
-  have := QuasiCompact.compactSpace_of_compactSpace f
   have := Scheme.IsQuasiAffine.of_isAffineHom f
   have (r : Γ(Y, ⊤)) :
       IsPushout f.appTop (Y.presheaf.map (homOfLE le_top).op)

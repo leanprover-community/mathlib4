@@ -49,7 +49,8 @@ section
 variable [Semiring R] [AddCommMonoid M] [Module R M]
 variable (R M)
 
-/-- The rank of a module, defined as a term of type `Cardinal`.
+/--
+The rank of a module, defined as a term of type `Cardinal`.
 
 We define this as the supremum of the cardinalities of linearly independent subsets.
 The supremum may not be attained, see https://mathoverflow.net/a/263053.
@@ -252,7 +253,7 @@ end
 end Semiring
 
 /-- TODO: prove that nontrivial commutative semirings satisfy the strong rank condition,
-following *Free sets and free subsemimodules in a semimodule* by Yi-Jia Tan, Theorem 3.2.
+following _Free sets and free subsemimodules in a semimodule_ by Yi-Jia Tan, Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
 https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition. -/
@@ -321,7 +322,7 @@ theorem lift_rank_le_of_surjective_injective
   refine _root_.lift_rank_le_of_surjective_injective i j hi hj fun r _ ↦ ?_
   have := congr($hc r)
   simp only [RingHom.coe_comp, comp_apply] at this
-  simp only [smul_def, AddMonoidHom.coe_ofClass, map_mul, this]
+  simp [smul_def, this]
 
 /-- If `S / R` and `S' / R'` are algebras, `i : R ≃+* R'` and `j : S ≃+* S'` are
 ring isomorphisms, such that `R → R' → S'` and `R → S → S'` commute,
@@ -331,8 +332,9 @@ theorem lift_rank_eq_of_equiv_equiv (i : R ≃+* R') (j : S ≃+* S')
     lift.{v'} (Module.rank R S) = lift.{v} (Module.rank R' S') := by
   refine _root_.lift_rank_eq_of_equiv_equiv i j i.bijective fun r _ ↦ ?_
   have := congr($hc r)
-  simp only [RingEquiv.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe, comp_apply] at this
-  simp only [smul_def, RingEquiv.coe_toAddEquiv, map_mul, this]
+  simp only [RingEquiv.toRingHom_eq_ofClass, RingHom.coe_comp, RingHom.coe_ofClass, comp_apply]
+    at this
+  simp [smul_def, this]
 
 variable {S' : Type v} [Semiring S'] [Algebra R' S']
 

@@ -6,13 +6,15 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.Algebra.Module.ZLattice.Covolume
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
 public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
 public import Mathlib.NumberTheory.NumberField.EquivReindex
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.FieldTheory.Galois.IsGaloisGroup
+import Mathlib.LinearAlgebra.Matrix.Permanent
 
 /-!
 # Number field discriminant
@@ -23,9 +25,11 @@ This file defines the discriminant of a number field.
 
 * `NumberField.abs_discr_gt_two`: **Hermite-Minkowski Theorem**. A nontrivial number field has
   discriminant greater than `2`.
-
 * `NumberField.finite_of_discr_bdd`: **Hermite Theorem**. Let `N` be an integer. There are only
   finitely many number fields (in some fixed extension of `ℚ`) of discriminant bounded by `N`.
+
+* `NumberField.discr_emod_four_eq_zero_or_one`: **Stickelberger's theorem**. The discriminant of a
+  number field is congruent to `0` or `1` modulo `4`.
 
 ## Tags
 
@@ -49,11 +53,24 @@ variable (K : Type*) [Field K] [NumberField K]
 open MeasureTheory MeasureTheory.Measure ZSpan NumberField.mixedEmbedding
   NumberField.InfinitePlace ENNReal NNReal Complex
 
+/-- The discriminant of `K` is the square of the determinant of the matrix of the embeddings
+applied to an integral basis. -/
+theorem discr_eq_det_embeddingsMatrixReindex_pow_two {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Basis ι ℤ (𝓞 K)) {E : Type*} [Field E] [Algebra ℚ E] [IsAlgClosed E]
+    (e : ι ≃ (K →ₐ[ℚ] E)) :
+    (discr K : E) = (Algebra.embeddingsMatrixReindex ℚ E (fun i ↦ (b i : K)) e).det ^ 2 := by
+  rw [← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, ← discr_eq_discr K b,
+    ← map_intCast (algebraMap ℚ E), ← eq_intCast (algebraMap ℤ ℚ),
+    ← Algebra.discr_localizationLocalization ℤ ℤ⁰ K]
+  congr with i
+  exact b.localizationLocalization_apply ℚ ℤ⁰ K i
+
 theorem discr_eq_basisMatrix_det_sq [DecidableEq (K →+* ℂ)] :
     discr K = (basisMatrix K).det ^ 2 := by
-  rw [← Rat.cast_intCast, coe_discr, basisMatrix_eq_embeddingsMatrixReindex,
-    ← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, ← (equivReindex K).symm_symm,
-    Algebra.discr_reindex, eq_ratCast]
+  rw [discr_eq_det_embeddingsMatrixReindex_pow_two _
+    ((RingOfIntegers.basis K).reindex (equivReindex K).symm) (RingHom.equivRatAlgHom K ℂ)]
+  congr
+  ext; simp
 
 open scoped ComplexConjugate ComplexOrder in
 theorem sign_discr :
@@ -73,6 +90,42 @@ theorem sign_discr :
   · grind [discr_ne_zero]
   · rw [Int.sign_eq_neg_one_of_neg h, Odd.neg_one_pow]
     rwa [← Nat.not_even_iff_odd, ← this, Int.cast_nonneg_iff, not_le]
+
+/-- **Stickelberger's theorem**: the discriminant of a number field is congruent to `0` or `1`
+modulo `4`. -/
+theorem discr_emod_four_eq_zero_or_one : discr K % 4 = 0 ∨ discr K % 4 = 1 := by
+  rsuffices ⟨m, c, h⟩ : ∃ m c, discr K = m ^ 2 + 4 * c
+  · grind [Int.sq_emod_four]
+  let E := AlgebraicClosure ℚ
+  have e : Free.ChooseBasisIndex ℤ (𝓞 K) ≃ (K →ₐ[ℚ] E) :=
+    Fintype.equivOfCardEq <| by simp [← finrank_eq_card_chooseBasisIndex, RingOfIntegers.rank]
+  -- Let `M` be the matrix of the embeddings of `K` applied to an integral basis of `K`.
+  let M : Matrix _ _ (𝓞 E) :=
+    .of fun i j ↦ RingOfIntegers.mapRingHom (e j) (RingOfIntegers.basis K i)
+  have hM₀ : M.map (algebraMap (𝓞 E) E) =
+      Algebra.embeddingsMatrixReindex ℚ E (fun i ↦ (RingOfIntegers.basis K i : K)) e := by
+    ext
+    simp [M]
+  -- Then the discriminant of `K` is the square of the determinant of `M`.
+  have hM₁ : M.det ^ 2 = (discr K : 𝓞 E) := by
+    apply FaithfulSMul.algebraMap_injective (𝓞 E) E
+    rw [map_pow, RingHom.map_det, RingHom.mapMatrix_apply, hM₀,
+      ← discr_eq_det_embeddingsMatrixReindex_pow_two, map_intCast]
+  -- On the other hand, the permanent of `M` is Galois invariant, so it is an integer `m`.
+  obtain ⟨m, hm⟩ : M.permanent ∈ Set.range ((↑) : ℤ → 𝓞 E) := by
+    have hG : IsGaloisGroup Gal(E/ℚ) ℤ (𝓞 E) := .of_isFractionRing _ _ _ ℚ E
+    refine hG.isInvariant.isInvariant _ fun g ↦ ?_
+    apply FaithfulSMul.algebraMap_injective (𝓞 E) E
+    rw [algebraMap.smul', map_permanent, AlgEquiv.smul_def, hM₀, map_permanent, eq_comm,
+      ← Matrix.permanent_permute_rows (e.trans ((AlgEquiv.refl.arrowCongr g).trans e.symm))]
+    congr with _ _
+    simp
+  -- Since the determinant and the permanent are congruent modulo `2`, the result follows.
+  obtain ⟨c, hc⟩ : 4 ∣ discr K - m ^ 2 := by
+    have := dvd_sub_pow_of_dvd_sub M.two_dvd_det_sub_permanent 1
+    norm_num [hM₁, ← hm] at this
+    exact_mod_cast this
+  exact ⟨m, c, eq_add_of_sub_eq' hc⟩
 
 section rootDiscr
 
@@ -96,8 +149,8 @@ theorem _root_.NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis 
     (canonicalEmbedding.latticeBasis K).indexEquiv (Pi.basisFun ℂ _)
   let e : (index K) ≃ Module.Free.ChooseBasisIndex ℤ (𝓞 K) := (indexEquiv K).trans f.symm
   let M := (mixedEmbedding.stdBasis K).toMatrix ((latticeBasis K).reindex e.symm)
-  let N := Algebra.embeddingsMatrixReindex ℚ ℂ (integralBasis K ∘ f.symm)
-    (RingHom.equivRatAlgHom K ℂ)
+  let N := Algebra.embeddingsMatrixReindex ℚ ℂ
+    (fun i ↦ ((RingOfIntegers.basis K).reindex f i : K)) (RingHom.equivRatAlgHom K ℂ)
   suffices M.map ofRealHom = matrixToStdBasis K *
       (Matrix.reindex (indexEquiv K).symm (indexEquiv K).symm N).transpose by
     calc volume (fundamentalDomain (latticeBasis K))
@@ -114,14 +167,13 @@ theorem _root_.NumberField.mixedEmbedding.volume_fundamentalDomain_latticeBasis 
           coe_mul, ENNReal.coe_pow, ← norm_toNNReal, RCLike.norm_two, Real.toNNReal_ofNat,
           coe_inv two_ne_zero, coe_ofNat, nnNorm_pow, NNReal.sqrt_sq]
       _ = (2 : ℝ≥0∞)⁻¹ ^ Fintype.card { w // IsComplex w } * NNReal.sqrt ‖discr K‖₊ := by
-        rw [← Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two, Algebra.discr_reindex,
-          ← coe_discr, map_intCast, ← Complex.nnNorm_intCast]
+        rw [← discr_eq_det_embeddingsMatrixReindex_pow_two, ← Complex.nnNorm_intCast]
   ext : 2
   dsimp only [M]
   rw [Matrix.map_apply, Basis.toMatrix_apply, Basis.coe_reindex, Function.comp_apply,
     Equiv.symm_symm, latticeBasis_apply, ← commMap_canonical_eq_mixed, Complex.ofRealHom_eq_coe,
     stdBasis_repr_eq_matrixToStdBasis_mul K _ (fun _ => rfl)]
-  rfl
+  simp [N, e, Matrix.mul_apply, Matrix.mulVec, dotProduct]
 
 open scoped Classical in
 theorem _root_.NumberField.mixedEmbedding.covolume_integerLattice :
@@ -201,7 +253,7 @@ theorem exists_ne_zero_mem_ringOfIntegers_of_norm_le_mul_sqrt_discr :
   obtain ⟨_, h_mem, h_nz, h_nm⟩ := exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr K ↑1
   obtain ⟨a, rfl⟩ := (FractionalIdeal.mem_one_iff _).mp h_mem
   refine ⟨a, ne_zero_of_map h_nz, ?_⟩
-  simp_rw [Units.val_one, FractionalIdeal.absNorm_one, Rat.cast_one, one_mul] at h_nm
+  simp_rw [Units.val_one, map_one, Rat.cast_one, one_mul] at h_nm
   exact h_nm
 
 /--
@@ -375,7 +427,7 @@ theorem minkowskiBound_lt_boundOfDiscBdd : minkowskiBound K ↑1 < boundOfDiscBd
     simp_rw [boundOfDiscBdd, add_tsub_cancel_right, lt_add_iff_pos_right, zero_lt_one]
   refine lt_of_le_of_lt ?_ (coe_lt_coe.mpr this)
   rw [minkowskiBound, volume_fundamentalDomain_fractionalIdealLatticeBasis, boundOfDiscBdd,
-    add_tsub_cancel_right, Units.val_one, FractionalIdeal.absNorm_one, Rat.cast_one,
+    add_tsub_cancel_right, Units.val_one, map_one, Rat.cast_one,
     ENNReal.ofReal_one, one_mul, mixedEmbedding.finrank, volume_fundamentalDomain_latticeBasis,
     coe_mul, ENNReal.coe_pow, coe_ofNat, show sqrt N = (1 : ℝ≥0∞) * sqrt N by rw [one_mul]]
   gcongr
@@ -411,7 +463,6 @@ theorem finite_of_discr_bdd_of_isReal :
   -- We now need to prove that each field is generated by an element of the union of the root set
   simp_rw [Set.mem_iUnion]
   -- this is purely an optimization
-  have : CharZero K := SubsemiringClass.instCharZero K
   have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀, hw₀⟩ := hK₁
   suffices minkowskiBound K ↑1 < (convexBodyLTFactor K) * B by
@@ -459,7 +510,6 @@ theorem finite_of_discr_bdd_of_isComplex :
   -- We now need to prove that each field is generated by an element of the union of the root set
   simp_rw [Set.mem_iUnion]
   -- this is purely an optimization
-  have : CharZero K := SubsemiringClass.instCharZero K
   have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀, hw₀⟩ := hK₁
   suffices minkowskiBound K ↑1 < (convexBodyLT'Factor K) * boundOfDiscBdd N by
@@ -502,7 +552,6 @@ theorem _root_.NumberField.finite_of_discr_bdd :
     (finite_of_discr_bdd_of_isComplex A N)) ?_
   rintro ⟨K, hK₀⟩ hK₁
   -- this is purely an optimization
-  have : CharZero K := SubsemiringClass.instCharZero K
   have : NumberField K := @NumberField.mk _ _ inferInstance hK₀
   obtain ⟨w₀⟩ := (inferInstance : Nonempty (InfinitePlace K))
   by_cases hw₀ : IsReal w₀

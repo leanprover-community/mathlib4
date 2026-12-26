@@ -16,9 +16,9 @@ We use the latter characterization as a definition.
 
 Many important quotient maps are open quotient maps, including
 
-- the quotient map from a topological space to its quotient by the action of a group;
-- the quotient map from a topological group to its quotient by a normal subgroup;
-- the quotient map from a topological space to its separation quotient.
+* the quotient map from a topological space to its quotient by the action of a group;
+* the quotient map from a topological group to its quotient by a normal subgroup;
+* the quotient map from a topological space to its separation quotient.
 
 Contrary to general quotient maps,
 the category of open quotient maps is closed under `Prod.map`.
@@ -68,7 +68,7 @@ theorem continuous_comp_iff (h : IsOpenQuotientMap f) {g : Y → Z} :
 
 theorem continuousAt_comp_iff (h : IsOpenQuotientMap f) {g : Y → Z} {x : X} :
     ContinuousAt (g ∘ f) x ↔ ContinuousAt g (f x) := by
-  simp only [ContinuousAt, ← h.map_nhds_eq, tendsto_map'_iff, comp_def]
+  simp [ContinuousAt, ← h.map_nhds_eq, comp_def]
 
 theorem isOpenMap_iff (hf : IsOpenQuotientMap f) {g : Y → Z} :
     IsOpenMap g ↔ IsOpenMap (g ∘ f) :=
@@ -104,6 +104,7 @@ Given the following diagram with `f` inducing, `p` surjective,
 `q` an open quotient map, and `g` injective. Suppose the image of `A` in `B` is stable
 under the equivalence mod `q`, then the coinduced topology on `C` (from `A`)
 coincides with the induced topology (from `D`).
+
 ```
 A -f→ B
 ∣     ∣

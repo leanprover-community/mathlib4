@@ -52,7 +52,7 @@ We also show well-founded lattices are compactly generated
 
 ## References
 
-- [G. Călugăreanu, *Lattice Concepts of Module Theory*][calugareanu]
+* {cite "calugareanu"}[G. Călugăreanu, _Lattice Concepts of Module Theory_]
 
 ## Tags
 
@@ -510,7 +510,7 @@ theorem sSupIndep_iff_finite {s : Set α} :
     classical
       have h' := (h (insert a t) ?_ (t.mem_insert_self a)).eq_bot
       · rwa [Finset.coe_insert, Set.insert_sdiff_self_of_notMem] at h'
-        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (Set.mem_singleton a)
+        exact fun con => ((Set.mem_sdiff a).1 (ht con)).2 (mem_singleton_self a)
       · rw [Finset.coe_insert, Set.insert_subset_iff]
         exact ⟨ha, Set.Subset.trans ht sdiff_subset⟩⟩
 
@@ -580,6 +580,14 @@ lemma iSupIndep.disjoint_biSup_biSup {ι : Type*} [IsModularLattice α]
     Disjoint (⨆ i ∈ s, f i) (⨆ i ∈ t, f i) :=
   disjoint_biSup_of_finite_disjoint_biSup fun _ h₁ h₂ ↦
     disjoint_biSup_biSup' hf (Set.disjoint_of_subset_left h₁ hst) h₂
+
+theorem sSupIndep.disjoint_sSup_sSup [IsModularLattice α] {s t u : Set α} (hs : sSupIndep s)
+    (hts : t ⊆ s) (hus : u ⊆ s) (hdisj : Disjoint t u) :
+    Disjoint (sSup t) (sSup u) := by
+  have hsub {v : Set α} (hvs : v ⊆ s) : v ⊆ Set.range (Subtype.val (p := (· ∈ s))) :=
+    fun x hx => ⟨⟨x, hvs hx⟩, rfl⟩
+  rw [← biSup_preimage (hsub hts), ← biSup_preimage (hsub hus)]
+  exact (sSupIndep_iff s |>.mp hs).disjoint_biSup_biSup (hdisj.preimage _)
 
 lemma IsAtom.isCompactElement (ha : IsAtom a) : IsCompactElement a := by
   by_contra h
@@ -680,7 +688,7 @@ instance (priority := 100) isAtomic_of_complementedLattice [ComplementedLattice 
       rw [← Subtype.coe_le_coe, Subtype.coe_mk] at hac
       exact ⟨a, ha.of_isAtom_coe_Iic, hac.trans hcb⟩⟩
 
-/-- See [Lemma 5.1][calugareanu]. -/
+/-- See {cite "calugareanu"}[Lemma 5.1]. -/
 instance (priority := 100) isAtomistic_of_complementedLattice [ComplementedLattice α] :
     IsAtomistic α :=
   CompleteLattice.isAtomistic_iff.2 fun b =>
@@ -737,12 +745,12 @@ theorem exists_sSupIndep_disjoint_sSup_atoms (b c : α) (hbc : b ≤ c)
   rw [← disjoint_iff] at con
   have a_dis_Sup_s : Disjoint a (sSup s) := con.mono_right le_sup_right
   rw [s_max ⟨fun x hx => ?_, ?_, fun x hx => ?_⟩ Set.subset_union_left]
-  · exact Set.mem_union_right _ (Set.mem_singleton _)
+  · exact Set.mem_union_right _ (mem_singleton_self _)
   · rw [sSup_union, sSup_singleton]
     exact b_inf_Sup_s.disjoint_sup_right_of_disjoint_sup_left con.symm
   · rw [Set.mem_union, Set.mem_singleton_iff] at hx
     obtain rfl | xa := eq_or_ne x a
-    · simp only [Set.mem_singleton, Set.insert_sdiff_of_mem, Set.union_singleton]
+    · simp only [mem_singleton_self, Set.insert_sdiff_of_mem, Set.union_singleton]
       exact con.mono_right ((sSup_le_sSup Set.sdiff_subset).trans le_sup_right)
     · have h : (s ∪ {a}) \ {x} = s \ {x} ∪ {a} := by
         simp only [Set.union_singleton]
@@ -775,14 +783,14 @@ theorem exists_sSupIndep_of_sSup_atoms_eq_top (h : sSup {a : α | IsAtom a} = �
     ∃ s : Set α, sSupIndep s ∧ sSup s = ⊤ ∧ ∀ ⦃a⦄, a ∈ s → IsAtom a :=
   exists_sSupIndep_of_sSup_atoms ⊤ (by simpa)
 
-/-- See [Theorem 6.6][calugareanu]. -/
+/-- See {cite "calugareanu"}[Theorem 6.6]. -/
 theorem complementedLattice_of_sSup_atoms_eq_top (h : sSup { a : α | IsAtom a } = ⊤) :
     ComplementedLattice α where
   exists_isCompl b :=
     let ⟨s, _, hcompl, _⟩ := exists_sSupIndep_isCompl_sSup_atoms (by simpa) b
     ⟨sSup s, hcompl⟩
 
-/-- See [Theorem 6.6][calugareanu]. -/
+/-- See {cite "calugareanu"}[Theorem 6.6]. -/
 theorem complementedLattice_of_isAtomistic [IsAtomistic α] : ComplementedLattice α :=
   complementedLattice_of_sSup_atoms_eq_top sSup_atoms_eq_top
 

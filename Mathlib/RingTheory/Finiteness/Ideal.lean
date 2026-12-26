@@ -22,9 +22,11 @@ namespace Ideal
 
 variable {R : Type*} {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-/-- The image of a finitely generated ideal is finitely generated.
+/--
+The image of a finitely generated ideal is finitely generated.
 
-This is the `Ideal` version of `Submodule.FG.map`. -/
+This is the `Ideal` version of `Submodule.FG.map`.
+-/
 theorem FG.map {R S : Type*} [Semiring R] [Semiring S] {I : Ideal R} (h : I.FG) (f : R →+* S) :
     (I.map f).FG := by
   classical
@@ -62,7 +64,7 @@ theorem exists_radical_pow_le_of_fg {R : Type*} [CommSemiring R] (I : Ideal R) (
   intro J hJ hJK
   induction J, hJ using Submodule.fg_induction with
   | singleton x =>
-    obtain ⟨n, hn⟩ := hJK (subset_span (Set.mem_singleton x))
+    obtain ⟨n, hn⟩ := hJK (subset_span (Set.mem_singleton_self x))
     exact ⟨n, by rwa [← span, span_singleton_pow, span_le, Set.singleton_subset_iff]⟩
   | sup J K _ _ hJ hK =>
     obtain ⟨n, hn⟩ := hJ fun x hx => hJK <| mem_sup_left hx

@@ -211,7 +211,8 @@ namespace Functor
 
 variable {J : Type u} [Category.{v} J]
 
-/-- The sections of a functor `F : J ⥤ Type` are
+/--
+The sections of a functor `F : J ⥤ Type` are
 the choices of a point `u j : F.obj j` for each `j`,
 such that `F.map f (u j) = u j'` for every morphism `f : j ⟶ j'`.
 
@@ -443,7 +444,7 @@ instance : SplitEpiCategory (Type u) where
 theorem isSplitEpi_iff_surjective {X Y : Type u} (f : X ⟶ Y) :
     IsSplitEpi f ↔ Function.Surjective f :=
   Iff.intro (fun _ => surjective_of_epi _)
-    fun hf => (by simp only [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
+    fun hf => (by simp [(epi_iff_surjective f).mpr hf, isSplitEpi_of_epi])
 
 theorem isSplitMono_iff_injective {X Y : Type u} [Nonempty X] (f : X ⟶ Y) :
     IsSplitMono f ↔ Function.Injective f := by

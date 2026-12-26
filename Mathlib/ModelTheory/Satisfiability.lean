@@ -18,29 +18,29 @@ This file deals with the satisfiability of first-order theories, as well as equi
 
 ## Main Definitions
 
-- `FirstOrder.Language.Theory.IsSatisfiable`: `T.IsSatisfiable` indicates that `T` has a nonempty
+* `FirstOrder.Language.Theory.IsSatisfiable`: `T.IsSatisfiable` indicates that `T` has a nonempty
   model.
-- `FirstOrder.Language.Theory.IsFinitelySatisfiable`: `T.IsFinitelySatisfiable` indicates that
+* `FirstOrder.Language.Theory.IsFinitelySatisfiable`: `T.IsFinitelySatisfiable` indicates that
   every finite subset of `T` is satisfiable.
-- `FirstOrder.Language.Theory.IsComplete`: `T.IsComplete` indicates that `T` is satisfiable and
+* `FirstOrder.Language.Theory.IsComplete`: `T.IsComplete` indicates that `T` is satisfiable and
   models each sentence or its negation.
-- `Cardinal.Categorical`: A theory is `κ`-categorical if all models of size `κ` are isomorphic.
+* `Cardinal.Categorical`: A theory is `κ`-categorical if all models of size `κ` are isomorphic.
 
 ## Main Results
 
-- The Compactness Theorem, `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`,
+* The Compactness Theorem, `FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable`,
   shows that a theory is satisfiable iff it is finitely satisfiable.
-- `FirstOrder.Language.completeTheory.isComplete`: The complete theory of a structure is
+* `FirstOrder.Language.completeTheory.isComplete`: The complete theory of a structure is
   complete.
-- `FirstOrder.Language.Theory.exists_large_model_of_infinite_model` shows that any theory with an
+* `FirstOrder.Language.Theory.exists_large_model_of_infinite_model` shows that any theory with an
   infinite model has arbitrarily large models.
-- `FirstOrder.Language.Theory.exists_elementaryEmbedding_card_eq`: The Upward Löwenheim–Skolem
+* `FirstOrder.Language.Theory.exists_elementaryEmbedding_card_eq`: The Upward Löwenheim–Skolem
   Theorem: If `κ` is a cardinal greater than the cardinalities of `L` and an infinite `L`-structure
   `M`, then `M` has an elementary extension of cardinality `κ`.
 
 ## Implementation notes
 
-- Satisfiability of an `L.Theory` `T` is defined in the minimal universe containing all the symbols
+* Satisfiability of an `L.Theory` `T` is defined in the minimal universe containing all the symbols
   of `L`. By Löwenheim-Skolem, this is equivalent to satisfiability in any universe.
 -/
 
@@ -298,7 +298,7 @@ theorem models_iff_not_satisfiable (φ : L.Sentence) : T ⊨ᵇ φ ↔ ¬IsSatis
     ⟨fun h1 h2 =>
       (Sentence.realize_not _).1
         (realize_sentence_of_mem (T ∪ {Formula.not φ})
-          (Set.subset_union_right (Set.mem_singleton _)))
+          (Set.subset_union_right (Set.mem_singleton_self _)))
         (h1 (h2.some.subtheoryModel Set.subset_union_left)),
       fun h M => ?_⟩
   contrapose h

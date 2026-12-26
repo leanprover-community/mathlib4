@@ -12,7 +12,6 @@ public import Mathlib.LinearAlgebra.RootSystem.Base
 import Mathlib.Algebra.CharZero.Infinite
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.ZMatrix
 
 /-!
@@ -47,9 +46,11 @@ namespace RootPairing.Base
 variable (S : Type*) [CommRing S] [Algebra S R]
   {P : RootPairing ι R M N} [P.IsValuedIn S] (b : P.Base)
 
-/-- The Cartan matrix of a root pairing, taking values in `S`, with respect to a base `b`.
+/--
+The Cartan matrix of a root pairing, taking values in `S`, with respect to a base `b`.
 
-See also `RootPairing.Base.cartanMatrix`. -/
+See also `RootPairing.Base.cartanMatrix`.
+-/
 def cartanMatrixIn :
     Matrix b.support b.support S :=
   .of fun i j ↦ P.pairingIn S i j
@@ -125,7 +126,7 @@ variable [IsDomain R]
 lemma cartanMatrix_apply_eq_zero_iff_symm {i j : b.support} :
     b.cartanMatrix i j = 0 ↔ b.cartanMatrix j i = 0 := by
   have : Module.IsReflexive R M := .of_isPerfPair P.toLinearMap
-  simp only [cartanMatrix_apply_eq_zero_iff_pairing, P.pairing_eq_zero_iff]
+  simp [cartanMatrix_apply_eq_zero_iff_pairing, P.pairing_eq_zero_iff]
 
 variable [Finite ι]
 

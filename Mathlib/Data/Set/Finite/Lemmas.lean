@@ -14,8 +14,8 @@ import Mathlib.Data.Finset.Max
 /-!
 # Lemmas on finiteness of sets
 
-This file should contain lemmas that prove some result under the *assumption* of `Set.Finite`.
-If your proof has as *result* `Set.Finite`, then it should go to a more specific file.
+This file should contain lemmas that prove some result under the _assumption_ of `Set.Finite`.
+If your proof has as _result_ `Set.Finite`, then it should go to a more specific file.
 
 ## Tags
 
@@ -39,7 +39,7 @@ namespace Set
 theorem Finite.fin_embedding {s : Set α} (h : s.Finite) :
     ∃ (n : ℕ) (f : Fin n ↪ α), range f = s :=
   ⟨_, (Fintype.equivFin (h.toFinset : Set α)).symm.asEmbedding, by
-    simp only [Finset.coe_sort_coe, Equiv.asEmbedding_range, Finite.coe_toFinset, ofPred_mem_eq]⟩
+    simp⟩
 
 theorem Finite.fin_param {s : Set α} (h : s.Finite) :
     ∃ (n : ℕ) (f : Fin n → α), Injective f ∧ range f = s :=
