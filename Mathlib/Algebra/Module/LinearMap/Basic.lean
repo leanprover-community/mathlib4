@@ -75,6 +75,14 @@ theorem _root_.DomMulAct.coe_smul_linearMap (a : S'ᵈᵐᵃ) (f : M →ₛₗ[�
 instance [SMulCommClass S' T' M] : SMulCommClass S'ᵈᵐᵃ T'ᵈᵐᵃ (M →ₛₗ[σ₁₂] M') :=
   ⟨fun s t f ↦ ext fun m ↦ by simp_rw [DomMulAct.smul_linearMap_apply, smul_comm]⟩
 
+instance [DistribSMul S M'] [SMulCommClass R' S M'] :
+    SMulCommClass S'ᵈᵐᵃ S (M →ₛₗ[σ₁₂] M') :=
+  ⟨fun _ _ _ ↦ ext fun _ ↦ rfl⟩
+
+instance [DistribSMul S M'] [SMulCommClass R' S M'] :
+    SMulCommClass S S'ᵈᵐᵃ (M →ₛₗ[σ₁₂] M') :=
+  .symm _ _ _
+
 end SMul
 
 section Actions
