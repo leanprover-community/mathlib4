@@ -236,13 +236,13 @@ theorem algebraicIndependent_finset_map_embedding_subtype (s : Set A)
     ⟨x.val, by
       obtain ⟨x, h⟩ := x
       rw [Finset.mem_map] at h
-      obtain ⟨a, _, rfl⟩ := h
+      obtain ⟨a, -, rfl⟩ := h
       simp only [Subtype.coe_prop, Embedding.coe_subtype]⟩
   convert! AlgebraicIndependent.comp li f _
   rintro ⟨x, hx⟩ ⟨y, hy⟩
   rw [Finset.mem_map] at hx hy
-  obtain ⟨a, _, rfl⟩ := hx
-  obtain ⟨b, _, rfl⟩ := hy
+  obtain ⟨a, -, rfl⟩ := hx
+  obtain ⟨b, -, rfl⟩ := hy
   simp only [f, imp_self, Subtype.mk_eq_mk]
 
 /-- If every finite set of algebraically independent element has cardinality at most `n`,
@@ -364,9 +364,6 @@ theorem algebraicIndependent_comp_subtype {s : Set ι} :
     AlgebraicIndependent R (x ∘ (↑) : s → A) ↔
       ∀ p ∈ MvPolynomial.supported R s, aeval x p = 0 → p = 0 := by
   have : (aeval (x ∘ (↑) : s → A) : _ →ₐ[R] _) = (aeval x).comp (rename (↑)) := by ext; simp
-  have : ∀ p : MvPolynomial s R, rename ((↑) : s → ι) p = 0 ↔ p = 0 :=
-    (injective_iff_map_eq_zero' (rename ((↑) : s → ι) : MvPolynomial s R →ₐ[R] _)).1
-      (rename_injective _ Subtype.val_injective)
   simp [algebraicIndependent_iff, supported_eq_range_rename, *]
 
 theorem algebraicIndependent_subtype {s : Set A} :
@@ -396,7 +393,7 @@ theorem AlgebraicIndependent.image_of_comp {ι ι'} (s : Set ι) (f : ι → ι'
 theorem AlgebraicIndependent.image {ι} {s : Set ι} {f : ι → A}
     (hs : AlgebraicIndependent R fun x : s => f x) :
     AlgebraicIndependent R fun x : f '' s => (x : A) := by
-  convert! AlgebraicIndependent.image_of_comp s f id hs
+  exact AlgebraicIndependent.image_of_comp s f id hs
 
 theorem algebraicIndependent_iUnion_of_directed {η : Type*} [Nonempty η] {s : η → Set A}
     (hs : Directed (· ⊆ ·) s) (h : ∀ i, AlgebraicIndependent R ((↑) : s i → A)) :
@@ -473,7 +470,7 @@ theorem AlgebraicIndependent.aeval_comp_mvPolynomialOptionEquivPolynomialAdjoin
       MvPolynomial.aeval fun o : Option ι ↦ o.elim a x := by
   refine MvPolynomial.algHom_ext fun o ↦ ?_
   simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, AlgEquiv.coe_toAlgHom]
-  rcases o with _ | i
+  rcases o with - | i
   · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_none, Polynomial.aeval_X, aeval_X, Option.elim]
   · rw [hx.mvPolynomialOptionEquivPolynomialAdjoin_X_some, Polynomial.aeval_C,
       hx.algebraMap_aevalEquiv, aeval_X, aeval_X, Option.elim]

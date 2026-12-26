@@ -169,7 +169,7 @@ theorem balanced_zero : Balanced 𝕜 (0 : Set E) := fun _a _ha => (smul_zero _)
 
 theorem Balanced.image [AddCommGroup F] [Module 𝕜 F] (hs : Balanced 𝕜 s)
     (f : E →ₗ[𝕜] F) : Balanced 𝕜 (f '' s) := by
-  rintro a ha _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
+  rintro a ha - ⟨-, ⟨x, hx, rfl⟩, rfl⟩
   exact ⟨a • x, hs a ha (smul_mem_smul_set hx), by rw [map_smul]⟩
 
 end Module
@@ -188,7 +188,7 @@ alias ⟨Absorbs.eventually_nhdsNE_zero, _⟩ := absorbs_iff_eventually_nhdsNE_z
 
 theorem absorbent_iff_eventually_nhdsNE_zero :
     Absorbent 𝕜 s ↔ ∀ x : E, ∀ᶠ c : 𝕜 in 𝓝[≠] 0, c • x ∈ s :=
-  forall_congr' fun x ↦ by simp only [absorbs_iff_eventually_nhdsNE_zero, mapsTo_singleton]
+  forall_congr' fun x ↦ by simp [absorbs_iff_eventually_nhdsNE_zero]
 
 alias ⟨Absorbent.eventually_nhdsNE_zero, _⟩ := absorbent_iff_eventually_nhdsNE_zero
 
@@ -210,7 +210,7 @@ variable [NormedRing 𝕝] [Module 𝕜 𝕝] [NormSMulClass 𝕜 𝕝] [SMulWit
 theorem Balanced.smul_mono (hs : Balanced 𝕝 s) {a : 𝕝} (h : ‖a‖ ≤ ‖b‖) : a • s ⊆ b • s := by
   obtain rfl | hb := eq_or_ne b 0
   · rw [norm_zero, norm_le_zero_iff] at h
-    simp only [h, ← image_smul, zero_smul, Subset.rfl]
+    simp [h, ← image_smul]
   · calc
       a • s = b • (b⁻¹ • a) • s := by rw [smul_assoc, smul_inv_smul₀ hb]
       _ ⊆ b • s := smul_set_mono <| hs _ <| by

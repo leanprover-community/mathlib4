@@ -112,7 +112,6 @@ private theorem exists_hasStandardEtaleSurjectionOn_of_exists_adjoin_singleton_e
     (PrimeSpectrum.primesOverOrderIsoFiber R S P ⟨Q, ‹_›, ‹_›⟩).asIdeal
   have : Q'.LiesOver Q := ⟨congr($((PrimeSpectrum.primesOverOrderIsoFiber R S P).symm_apply_apply
     ⟨Q, ‹_›, ‹_›⟩).val).symm⟩
-  have : Q'.LiesOver P := .trans _ Q _
   let := Localization.AtPrime.algebraOfLiesOver Q Q'
   let := Localization.AtPrime.algebraOfLiesOver P Q'
   have : IsUnramifiedAt P.ResidueField Q' := .residueField P Q _ (Q'.over_def Q)
@@ -367,7 +366,7 @@ lemma exists_hasStandardEtaleSurjectionOn
     .ofBijective (Localization.awayMapₐ S'.val (r * f))
       (Localization.awayMap_bijective_of_dvd _ (dvd_mul_right r f) hr)
   obtain ⟨P, φ, hφ⟩ := hf.of_dvd (g := r * f) (by simp)
-  refine ⟨_, ‹Q.IsPrime›.mul_notMem hrQ hfQ,
+  exact ⟨_, ‹Q.IsPrime›.mul_notMem hrQ hfQ,
     .mk (f := r.val * f.val) (e.toAlgHom.comp φ) (e.surjective.comp hφ)⟩
 
 end IsUnramifiedAt
@@ -402,7 +401,7 @@ theorem IsSmoothAt.exists_isStandardEtale_mvPolynomial
       ((Ideal.disjoint_powers_iff_notMem_of_isPrime _).mpr hfp)
   obtain ⟨g₀, hg, H⟩ := IsEtaleAt.exists_isStandardEtale (R := (MvPolynomial (Fin n) R))
     (S := (Localization.Away f)) (p.map (algebraMap _ _))
-  obtain ⟨g, ⟨_, m, rfl⟩, hg₀⟩ := IsLocalization.exists_mk'_eq (.powers f) g₀
+  obtain ⟨g, ⟨-, m, rfl⟩, hg₀⟩ := IsLocalization.exists_mk'_eq (.powers f) g₀
   replace hg : g ∉ p := by simpa [Submonoid.mem_powers_iff, Ideal.IsPrime.mul_mem_iff_mem_or_mem,
     IsLocalization.mk'_mem_map_algebraMap_iff, mt (‹p.IsPrime›.mem_of_pow_mem _) hfp,
     ← hg₀] using hg
@@ -411,7 +410,7 @@ theorem IsSmoothAt.exists_isStandardEtale_mvPolynomial
       .mul' (Localization.Away f) _ _ _
     refine IsLocalization.Away.of_associated (r := g₀)
       ⟨(IsLocalization.Away.algebraMap_pow_isUnit f m).unit, ?_⟩
-    simp only [← hg₀, IsUnit.unit_spec, ← map_pow, mul_comm, IsLocalization.mk'_spec'_mk]
+    simp [← hg₀, ← map_pow, mul_comm]
   let e : Localization.Away g₀ ≃ₐ[S] Localization.Away (f * g) :=
     IsLocalization.algEquiv (.powers (f * g)) _ _
   let : Algebra (MvPolynomial (Fin n) R) (Localization.Away (f * g)) :=

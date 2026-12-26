@@ -178,8 +178,10 @@ theorem ofPred_eq_eq_singleton' {a : α} : { x | a = x } = {a} :=
 
 -- TODO: again, annotation needed
 -- Not `@[simp]` since `mem_singleton_iff` proves it.
-theorem mem_singleton (a : α) : a ∈ ({a} : Set α) :=
+theorem mem_singleton_self (a : α) : a ∈ ({a} : Set α) :=
   @rfl _ _
+
+@[deprecated (since := "2026-12-24")] alias mem_singleton := mem_singleton_self
 
 theorem eq_of_mem_singleton {x y : α} (h : x ∈ ({y} : Set α)) : x = y :=
   h
@@ -262,7 +264,7 @@ theorem notMem_singleton_empty {s : Set α} : s ∉ ({∅} : Set (Set α)) ↔ s
   ne_empty_iff_nonempty
 
 instance uniqueSingleton (a : α) : Unique (↥({a} : Set α)) :=
-  ⟨⟨⟨a, mem_singleton a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
+  ⟨⟨⟨a, mem_singleton_self a⟩⟩, fun ⟨_, h⟩ => Subtype.ext h⟩
 
 theorem eq_singleton_iff_unique_mem : s = {a} ↔ a ∈ s ∧ ∀ x ∈ s, x = a :=
   Subset.antisymm_iff.trans <| and_comm.trans <| and_congr_left' singleton_subset_iff

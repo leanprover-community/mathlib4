@@ -102,7 +102,7 @@ lemma isCompleteMultipartite_iff : G.IsCompleteMultipartite ↔ ∃ (ι : Type u
     (_ : ∀ i, Nonempty (V i)), Nonempty (G ≃g completeMultipartiteGraph V) := by
   constructor <;> intro h
   · exact ⟨_, _, fun _ ↦ ⟨_, h.setoid.refl _⟩, ⟨h.iso⟩⟩
-  · obtain ⟨_, _, _, ⟨e⟩⟩ := h
+  · obtain ⟨_, _, -, ⟨e⟩⟩ := h
     refine ⟨fun _ _ _ h1 h2 ↦ ?_⟩
     rw [← e.map_rel_iff] at *
     exact completeMultipartiteGraph.isCompleteMultipartite _ |>.trans _ _ _ h1 h2
@@ -508,7 +508,6 @@ theorem completeEquipartiteGraph_succ_isContained_iff :
       · simp_rw [mem_cons, forall_eq_or_imp]
         exact ⟨hs, fun p ↦ K.card_mem_parts⟩
       · rw [coe_cons]
-        have : Std.Symm G.IsCompleteBetween := by simp [symm_def, isCompleteBetween_comm]
         exact K.isCompleteBetween.insert_of_symm fun p hp _ ↦ hadj p hp |>.symm
 
 end CompleteEquipartiteSubgraph

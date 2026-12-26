@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.ClassGroup.Basic
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
+import Mathlib.GroupTheory.FiniteAbelian.Basic
+
 /-!
 # `S`-integers and `S`-units of fraction fields of Dedekind domains
 
@@ -25,6 +27,7 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * `Set.unit`: `S`-units.
 * `Set.integerSubmonoid`: the submonoid of non-zero elements of `R` that are not contained in any
   prime ideal away from `S`.
+* `Set.unitValuation`: the valuations of an `S`-unit at the primes in `S`.
 
 ## Main statements
 
@@ -32,8 +35,10 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
   localization of `R` at `Set.integerSubmonoid S`, and it is a Dedekind domain (unnamed instances).
 * `Set.unitEquivUnitsInteger`: `S`-units are units of `S`-integers.
 * `Set.integer_empty`: `∅`-integers is the usual ring of integers.
-* TODO: proof that `S`-units is the kernel of a map to a product.
-* TODO: finite generation of `S`-units and Dirichlet's `S`-unit theorem.
+* `Set.unit_empty`: The group of `∅`-units is the usual group of units.
+* `Set.unit_eq_ker`: The group of `S`-units is the kernel of a map to a product.
+* A pair of unnamed instances that say that the `S`-units are finitely generated when `S` is finite
+  and `Rˣ` is finitely generated.
 
 ## References
 
@@ -41,14 +46,18 @@ This file defines the subalgebra of `S`-integers of `K` and the subgroup of `S`-
 * {cite "cassels1967algebraic"}[J W S Cassels, A Fröhlich, _Algebraic Number Theory_]
 * {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
 
+## TODO
+
+* If `S` is finite and the class group of `R` is torsion, then the range of `Set.unitValuation` has
+  finite index, so the rank of the `S`-units is the rank of `Rˣ` plus the cardinality of `S`
+  (the rank part of Dirichlet's `S`-unit theorem).
+
 ## Tags
 
-S integer, S-integer, S unit, S-unit
+S-integer, S-unit
 -/
 
-@[expose] public section
-
-noncomputable section
+@[expose] public noncomputable section
 
 open IsDedekindDomain
 
@@ -80,6 +89,28 @@ lemma mem_integerSubmonoid_iff {r : R} :
 @[deprecated (since := "2026-12-23")]
 alias _root_.Localization.mem_submonoid_iff := mem_integerSubmonoid_iff
 
+variable {S} in
+@[gcongr]
+lemma integerSubmonoid_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) :
+    S.integerSubmonoid ≤ T.integerSubmonoid := by
+  intro x hx
+  grind [mem_integerSubmonoid_iff]
+
+variable (R) in
+lemma integerSubmonoid_univ : (univ : Set (HeightOneSpectrum R)).integerSubmonoid = R⁰ := by
+  ext
+  simp
+
+variable (R) in
+lemma integerSubmonoid_empty :
+    (∅ : Set (HeightOneSpectrum R)).integerSubmonoid = IsUnit.submonoid R := by
+  nontriviality R
+  refine Submonoid.ext fun x ↦ mem_integerSubmonoid_iff _ |>.trans <|
+    ⟨fun ⟨h, hx⟩ ↦ of_not_not fun hu ↦ ?_,
+      fun hx ↦ ⟨fun v _ ↦ v.asIdeal.notMem_of_isUnit hx, hx.mem_nonZeroDivisors⟩⟩
+  obtain ⟨m, hm, hxm⟩ := exists_max_ideal_of_mem_nonunits hu
+  exact h ⟨m, hm.isPrime, m.ne_bot_iff.mpr ⟨x, hxm, nonZeroDivisors.ne_zero hx⟩⟩ id hxm
+
 @[simp]
 lemma integerSubmonoid_compl_singleton (P : HeightOneSpectrum R) :
     integerSubmonoid {P}ᶜ = P.asIdeal.primeCompl ⊓ R⁰ := by
@@ -105,17 +136,24 @@ def integer : Subalgebra R K :=
     algebraMap_mem' := fun x v _ ↦ v.valuation_le_one x }
 
 theorem integer_eq :
-    (S.integer K).toSubring =
-      ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring :=
+    (S.integer K).toSubring = ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.toSubring :=
   SetLike.ext' <| by ext; simp
+
+theorem mem_integer_iff (x : K) : x ∈ S.integer K ↔ ∀ v ∉ S, v.valuation K x ≤ 1 := .rfl
 
 theorem integer_valuation_le_one (x : S.integer K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K x ≤ 1 :=
   x.property v hv
 
+variable {S} in
+@[gcongr]
+lemma integer_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.integer K ≤ T.integer K :=
+  fun _ hx v ↦ hx v ∘ mt (@h v)
+
 variable (R) in
 /-- If `S` is the whole set of places of `K`, then the `S`-integers are the whole of `K`. -/
-@[simp] lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
+@[simp]
+lemma integer_univ : (univ : Set (HeightOneSpectrum R)).integer K = ⊤ := by
   ext
   tauto
 
@@ -125,12 +163,9 @@ alias _root_.IsDedekindDomain.integer_univ := integer_univ
 variable (R) in
 /-- If `S` is the empty set, then the `S`-integers are the minimal `R`-subalgebra of `K` (which is
 just `R` itself, via `Algebra.botEquivOfInjective` and `IsFractionRing.injective`). -/
-@[simp] lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ := by
-  ext x
-  simp only [integer, mem_empty_iff_false, not_false_eq_true, true_implies]
-  refine ⟨HeightOneSpectrum.mem_integers_of_valuation_le_one K x, ?_⟩
-  rintro ⟨y, rfl⟩ v
-  exact v.valuation_le_one y
+@[simp]
+lemma integer_empty : (∅ : Set (HeightOneSpectrum R)).integer K = ⊥ :=
+  eq_bot_iff.mpr fun x hx ↦ HeightOneSpectrum.mem_integers_of_valuation_le_one K x (hx · id)
 
 @[deprecated (since := "2026-12-23")]
 alias _root_.IsDedekindDomain.integer_empty := integer_empty
@@ -179,7 +214,7 @@ instance [Fact (IsMulTorsion (ClassGroup R))] :
     rintro ⟨r, hr⟩
     have h₀ : algebraMap R K r ≠ 0 :=
       IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hr.2
-    refine ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
+    exact ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
         fun _ _ ↦ by simp_all [HeightOneSpectrum.valuation_of_algebraMap,
           HeightOneSpectrum.intValuation_eq_one_iff.2]⟩,
       by simp [Subtype.ext_iff, h₀], by simp [Subtype.ext_iff, h₀]⟩, rfl⟩
@@ -206,9 +241,16 @@ theorem unit_eq :
     S.unit K = ⨅ (v) (_ : v ∉ S), (v.valuation K).valuationSubring.unitGroup :=
   Subgroup.copy_eq _ _ _
 
+theorem mem_unit_iff (x : Kˣ) : x ∈ S.unit K ↔ ∀ v ∉ S, v.valuation K x = 1 := .rfl
+
 theorem unit_valuation_eq_one (x : S.unit K) {v : HeightOneSpectrum R} (hv : v ∉ S) :
     v.valuation K (x : Kˣ) = 1 :=
   x.property v hv
+
+variable {S} in
+@[gcongr]
+theorem unit_mono {T : Set (HeightOneSpectrum R)} (h : S ⊆ T) : S.unit K ≤ T.unit K :=
+  fun _ hx v ↦ hx v ∘ mt (@h v)
 
 /-- The group of `S`-units is the group of units of the ring of `S`-integers. -/
 @[simps apply_val_coe symm_apply_coe]
@@ -224,5 +266,58 @@ def unitEquivUnitsInteger : S.unit K ≃* (S.integer K)ˣ where
         Eq.ge <| by
           rw [← map_mul, Units.val_mk0, Subtype.mk_eq_mk.mp x.val_inv, map_one]⟩
   map_mul' _ _ := by ext; rfl
+
+variable (R) in
+@[simp]
+lemma unit_univ : (univ : Set (HeightOneSpectrum R)).unit K = ⊤ := by
+  ext
+  simp [mem_unit_iff]
+
+variable (R) in
+lemma unit_empty :
+    (∅ : Set (HeightOneSpectrum R)).unit K = (Units.map (algebraMap R K : R →* K)).range := by
+  ext
+  refine ⟨fun hx ↦ ?_, fun ⟨u, hu⟩ v ↦ hu ▸ by simp [v.asIdeal.notMem_of_isUnit u.isUnit]⟩
+  obtain ⟨a, ha⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (hx · id |>.le)
+  obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one K _ (inv_mem hx · id |>.le)
+  exact ⟨.mkOfMulEqOne a b <| FaithfulSMul.algebraMap_injective R K <| by simp_all, Units.ext ha⟩
+
+/-! ## Valuations on S-units -/
+
+/-- The valuations of an `S`-unit at the primes in `S`. -/
+@[simps!]
+def unitValuation : S.unit K →* S → Multiplicative ℤ :=
+  .pi fun v ↦ v.val.unitValuation.comp (S.unit K).subtype
+
+/-- The kernel of `Set.unitValuation` is the group of `∅`-units, that is, the image of `Rˣ`
+(`Set.unit_empty`). -/
+theorem ker_unitValuation :
+    (S.unitValuation K).ker = ((∅ : Set (HeightOneSpectrum R)).unit K).subgroupOf (S.unit K) := by
+  ext x
+  simpa [funext_iff, HeightOneSpectrum.unitValuation_eq_iff] using
+    ⟨fun h v _ ↦ (em _).elim (h v) (S.unit_valuation_eq_one K x), fun h v _ ↦ h v id⟩
+
+/-- The `S`-units as the kernel on `Kˣ` of all the valuations outside `S`. -/
+theorem unit_eq_ker : S.unit K = (MonoidHom.pi fun (v : ↑Sᶜ) ↦ v.val.unitValuation).ker := by
+  ext
+  simpa [funext_iff, HeightOneSpectrum.unitValuation_eq_iff] using .rfl
+
+/-! ## Finite generation of `S`-units -/
+
+variable {S K}
+
+/-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
+For the ring of integers of a number field this is the finite generation in
+**Dirichlet's S-unit theorem**. -/
+instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.unit K) :=
+  have : IsMulFG ((∅ : Set (HeightOneSpectrum R)).unit K) := unit_empty R K ▸ inferInstance
+  .of_ker_le (S.unitValuation K) <|
+    (S.ker_unitValuation K).trans_le (Subgroup.inclusion_range (unit_mono K S.empty_subset)).ge
+
+/-- The `S`-units are finitely generated when the units (of `R`) are and `S` is finite.
+For the ring of integers of a number field this is the finite generation in
+**Dirichlet's S-unit theorem**. -/
+instance [IsMulFG Rˣ] [Finite S] : IsMulFG (S.integer K)ˣ :=
+  .of_surjective (S.unitEquivUnitsInteger K) (S.unitEquivUnitsInteger K).surjective
 
 end Set

@@ -378,7 +378,7 @@ theorem wordProd_surjective : Surjective cs.wordProd := by
   apply cs.simple_induction_left w
   · use []
     rw [wordProd_nil]
-  · rintro _ i ⟨ω, rfl⟩
+  · rintro - i ⟨ω, rfl⟩
     use i :: ω
     rw [wordProd_cons]
 
@@ -435,7 +435,7 @@ lemma listTake_alternatingWord (i j : B) (p k : ℕ) (h : k < 2 * p) :
     if Even k then alternatingWord i j k else alternatingWord j i k := by
   induction k with
     | zero =>
-      simp only [take_zero, Even.zero, ↓reduceIte, alternatingWord]
+      simp [Even.zero, ↓reduceIte, alternatingWord]
     | succ k h' =>
       have hk : k < 2 * p := by lia
       apply h' at hk

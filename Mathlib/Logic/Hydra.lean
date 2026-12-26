@@ -106,7 +106,7 @@ theorem cutExpand_iff [DecidableEq α] [Std.Irrefl r] {s' s : Multiset α} :
 theorem not_cutExpand_zero [Std.Irrefl r] (s) : ¬CutExpand r s 0 := by
   classical
   rw [cutExpand_iff]
-  rintro ⟨_, _, _, ⟨⟩, _⟩
+  rintro ⟨-, -, -, ⟨⟩, -⟩
 
 lemma cutExpand_zero {x} : CutExpand r 0 {x} := ⟨0, x, nofun, add_comm 0 _⟩
 
@@ -156,7 +156,7 @@ lemma cutExpand_double_left {a a₁ a₂ b} (h₁ : r a₁ a) (h₂ : r a₂ a) 
 theorem acc_of_singleton [Std.Irrefl r] {s : Multiset α} (hs : ∀ a ∈ s, Acc (CutExpand r) {a}) :
     Acc (CutExpand r) s := by
   induction s using Multiset.induction with
-  | empty => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
+  | zero => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
   | cons a s ihs =>
     rw [← s.singleton_add a]
     rw [forall_mem_cons] at hs

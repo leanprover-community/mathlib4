@@ -114,16 +114,16 @@ noncomputable def equivRootsOfUnity [inst_cyc : IsCyclic Mˣ] :
     MulChar M R ≃* rootsOfUnity (Fintype.card Mˣ) R where
   toFun χ :=
     ⟨χ.toUnitHom <| Classical.choose inst_cyc.exists_generator, by
-      simp only [toUnitHom_eq, mem_rootsOfUnity, ← map_pow, pow_card_eq_one, map_one]⟩
+      simp [← map_pow]⟩
   invFun ζ := ofRootOfUnity ζ.prop <| Classical.choose_spec inst_cyc.exists_generator
   left_inv χ := by
     simp only [toUnitHom_eq, eq_iff <| Classical.choose_spec inst_cyc.exists_generator,
       ofRootOfUnity_spec, coe_equivToUnitHom]
   right_inv ζ := by
     ext
-    simp only [toUnitHom_eq, coe_equivToUnitHom, ofRootOfUnity_spec]
+    simp [ofRootOfUnity_spec]
   map_mul' x y := by
-    simp only [toUnitHom_eq, equivToUnitHom_mul_apply, MulMemClass.mk_mul_mk]
+    simp [equivToUnitHom_mul_apply]
 
 @[deprecated (since := "2026-12-21")]
 alias equiv_rootsOfUnity := equivRootsOfUnity
@@ -223,7 +223,7 @@ lemma apply_mem_algebraAdjoin_of_pow_eq_one {χ : MulChar F R} {n : ℕ} [NeZero
   · exact χ.map_zero ▸ Subalgebra.zero_mem _
   · obtain ⟨ζ, hζ₁, hζ₂⟩ := apply_mem_rootsOfUnity_of_pow_eq_one hχ h
     rw [mem_rootsOfUnity, Units.ext_iff, Units.val_pow_eq_pow_val] at hζ₁
-    obtain ⟨k, _, hk⟩ := IsPrimitiveRoot.eq_pow_of_pow_eq_one hμ hζ₁
+    obtain ⟨k, -, hk⟩ := IsPrimitiveRoot.eq_pow_of_pow_eq_one hμ hζ₁
     exact hζ₂ ▸ hk ▸ Subalgebra.pow_mem _ (Algebra.self_mem_adjoin_singleton ℤ μ) k
 
 /-- The values of a multiplicative character of order `n` are contained in `ℤ[μ]` when
