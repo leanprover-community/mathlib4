@@ -604,7 +604,7 @@ variable {ιS ιT : Type*} (GS : Algebra.Generators R S ιS) (GT : Algebra.Gener
 
 lemma Generators.homOfComm_cotangentSpace_map_cotangentSpaceBasis
     (f : ιS → ιT) (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) (i : ιS) :
-    (Extension.CotangentSpace.map (GS.HomOfComm GT f comm).toExtensionHom)
+    (Extension.CotangentSpace.map (GS.homOfComm GT f comm).toExtensionHom)
       (GS.cotangentSpaceBasis i) = GT.cotangentSpaceBasis (f i) := by
   simp only [cotangentSpaceBasis_apply]
   apply (Algebra.Extension.CotangentSpace.map_tmul _ _ _).trans
@@ -615,7 +615,7 @@ lemma Generators.homOfComm_cotangentSpace_map_cotangentSpaceBasis
 
 lemma Generators.homOfComm_cotangentSpace_map_eq
     (f : ιS → ιT) (comm : GT.val ∘ f = algebraMap S T ∘ GS.val) :
-    Extension.CotangentSpace.map (Generators.HomOfComm GS GT f comm).toExtensionHom =
+    Extension.CotangentSpace.map (Generators.homOfComm GS GT f comm).toExtensionHom =
     ((GT.cotangentSpaceBasis.repr.symm.restrictScalars S).comp
     ((Finsupp.mapRange.linearMap (Algebra.linearMap S T)).comp (Finsupp.lmapDomain S S f))).comp
     GS.cotangentSpaceBasis.repr.toLinearMap := by
@@ -649,7 +649,7 @@ lemma h1Cotangent_eq_comap_of_algebraMap_injective (inj : Function.Injective (al
 
 lemma Extension.ker_eq_comap_of_subalgebra (S : Subalgebra R T) :
     (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val) := by
+    (MvPolynomial.rename S.val).toRingHom := by
   have algmap_eq : (algebraMap (Generators.self R T).toExtension.Ring T).comp
     (MvPolynomial.rename S.val).toRingHom = S.val.toRingHom.comp
     (algebraMap (Generators.self R S).toExtension.Ring S) :=
@@ -673,7 +673,7 @@ lemma h1Cotangent_subsingleton_of_subalgebra
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have eqcomap : (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val) := Algebra.Extension.ker_eq_comap_of_subalgebra S
+    (MvPolynomial.rename S.val).toRingHom := Algebra.Extension.ker_eq_comap_of_subalgebra S
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
     simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
