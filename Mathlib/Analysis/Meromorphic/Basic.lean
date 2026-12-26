@@ -243,7 +243,7 @@ lemma inv {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) : MeromorphicAt f⁻¹ x
   gconvert hf using 1 with h ⟨n, g, hga, hg₀, hfg⟩
   · simp [h.fun_inv.congr_left, Pi.inv_def, Pi.zero_def]
   · refine ⟨-n, g⁻¹, hga.inv hg₀, by simpa, hfg.fun_inv.trans ?_⟩
-    simp [EventuallyEq, Algebra.smul_def, mul_comm]
+    simp [EventuallyEq, smul_inv₀]
 
 @[simp]
 lemma inv_iff {f : 𝕜 → 𝕜'} :
@@ -363,13 +363,11 @@ Iterated derivatives of meromorphic functions are meromorphic.
 -/
 @[fun_prop] theorem iterated_deriv [CompleteSpace E] {n : ℕ} {f : 𝕜 → E} {x : 𝕜}
     (h : MeromorphicAt f x) :
-    MeromorphicAt (_root_.deriv^[n] f) x := by
-  induction n with
-  | zero => exact h
-  | succ n IH => simpa only [Function.iterate_succ', Function.comp_apply] using IH.deriv
+    MeromorphicAt (deriv^[n] f) x :=
+  Function.Iterate.rec _ h (fun _ ↦ .deriv) _
 
 /-- If `f` is meromorphic at a point, then so is its logarithmic derivative. -/
-@[fun_prop] theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
+@[fun_prop] protected theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
     MeromorphicAt (logDeriv f) x := hf.deriv.div hf
 
 end MeromorphicAt
