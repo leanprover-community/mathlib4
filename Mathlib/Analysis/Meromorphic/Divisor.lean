@@ -72,7 +72,7 @@ lemma divisor_apply {f : 𝕜 → E} (hf : MeromorphicOn f U) (hz : z ∈ U) :
 
 /-- The divisor of a function `f` evaluates to zero if `f` is not meromorphic. -/
 @[simp] theorem divisor_eq_zero_of_not_meromorphicOn {f : 𝕜 → E} (hf : ¬ MeromorphicOn f U) :
-    divisor f U z = 0 := by
+    divisor f U = 0 := by
   unfold divisor
   aesop
 
@@ -435,12 +435,10 @@ lemma divisor_sub_const_of_ne {U : Set 𝕜} {z₀ x : 𝕜} (hx : x ≠ z₀) :
       ⟨(· - z₀), analyticAt_id.fun_sub analyticAt_const, by simp [sub_ne_zero_of_ne hx]⟩
   · exact Function.locallyFinsuppWithin.apply_eq_zero_of_notMem _ hu
 
-open WithTop in
 /-- The divisor of the function `z ↦ z - z₀` at `z₀` is `1`. -/
 lemma divisor_sub_const_self {z₀ : 𝕜} {U : Set 𝕜} (h : z₀ ∈ U) : divisor (· - z₀) U z₀ = 1 := by
-  rw [divisor_apply (show MeromorphicOn (· - z₀) U by fun_prop) h, ← untop₀_coe 1]
-  congr
-  exact (meromorphicOrderAt_eq_int_iff (by fun_prop)).mpr ⟨fun _ ↦ 1, analyticAt_const, by simp⟩
+  rw [divisor_apply (by fun_prop) h]
+  simp
 
 open scoped Pointwise
 

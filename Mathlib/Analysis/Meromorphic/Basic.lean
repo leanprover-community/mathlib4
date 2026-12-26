@@ -300,6 +300,36 @@ theorem eventually_analyticAt [CompleteSpace E] {f : 𝕜 → E}
     intro z hz
     simp [smul_smul, hz, sub_eq_zero]
 
+/-- If a function is both meromorphic and continuous at a point, then it is analytic there. -/
+protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x) (h' : ContinuousAt f x) :
+    AnalyticAt 𝕜 f x := by
+  rcases meromorphicAt_iff_eventuallyEq_zero_or_exists_order.mp h with (hf₀ | ⟨n, g, hga, hg₀, hfg⟩)
+  · /- If the order is infinite, then `f` vanishes on a pointed neighborhood of `x`.
+    By continuity, it also vanishes at `x`.-/
+    rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hf₀
+    simp [analyticAt_congr hf₀, Pi.zero_def, analyticAt_const]
+  · /- If the order is finite, then the order has to be nonnegative, as otherwise the norm of `f`
+    would tend to infinity at `x`. Then the local expression of `f` coming from its meromorphicity
+    shows that it coincides with an analytic function close to `x`, except maybe at `x`. By
+    continuity of `f`, the two functions also coincide at `x`. -/
+    by_cases! hn : 0 ≤ n
+    · lift n to ℕ using hn
+      norm_cast at hfg
+      rw [h'.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)] at hfg
+      exact .congr (by fun_prop) hfg.symm
+    · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
+        h'.continuousWithinAt.congr' hfg
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
+        ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop)
+          (by simp +contextual [MapsTo, sub_eq_zero])
+      refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp (by rwa [sub_self] at H₂)
+        |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
+
+theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
+    AnalyticAt 𝕜 f x ↔ ContinuousAt f x :=
+  ⟨(·.continuousAt), hf.analyticAt⟩
+
 lemma iff_eventuallyEq_zpow_smul_analyticAt {f : 𝕜 → E} : MeromorphicAt f x ↔
     ∃ (n : ℤ) (g : 𝕜 → E), AnalyticAt 𝕜 g x ∧ ∀ᶠ z in 𝓝[≠] x, f z = (z - x) ^ n • g z := by
   refine ⟨fun ⟨n, hn⟩ ↦ ⟨-n, _, ⟨hn, eventually_nhdsWithin_iff.mpr ?_⟩⟩, ?_⟩
@@ -675,25 +705,33 @@ lemma congr (h_eq : Set.EqOn f g U) (hu : IsOpen U) : MeromorphicOn g U := by
   refine fun x hx ↦ (hf x hx).congr (EventuallyEq.filter_mono ?_ nhdsWithin_le_nhds)
   exact eventually_of_mem (hu.mem_nhds hx) h_eq
 
-theorem eventually_codiscreteWithin_analyticAt
-    [CompleteSpace E] (f : 𝕜 → E) (h : MeromorphicOn f U) :
+/-- If a function is meromorphic on a set `U`, then for each point in `U`, it is analytic at nearby
+points in `U`. When the target space is complete, this can be strengthened to analyticity at all
+nearby points, see `MeromorphicAt.eventually_analyticAt`. -/
+theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) :
+    ∀ᶠ y in 𝓝[U \ {x}] x, AnalyticAt 𝕜 f y := by
+  /- At neighboring points in `U`, the function `f` is both meromorphic (by meromorphicity on `U`)
+  and continuous (thanks to the formula for a meromorphic function around the point `x`), so it is
+  analytic. -/
+  have : ∀ᶠ y in 𝓝[U \ {x}] x, ContinuousAt f y := by
+    have : U \ {x} ⊆ {x}ᶜ := by simp
+    exact nhdsWithin_mono _ this (h x hx).eventually_continuousAt
+  filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
+  exact (h y h'y.1).analyticAt hy
+
+theorem eventually_codiscreteWithin_analyticAt {f : 𝕜 → E} (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
-  rw [eventually_iff, mem_codiscreteWithin]
-  intro x hx
-  rw [disjoint_principal_right]
-  apply Filter.mem_of_superset ((h x hx).eventually_analyticAt)
-  intro x hx
-  simp [hx]
+  rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
+  exact fun _ ↦ h.eventually_analyticAt
 
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : MeromorphicOn f U) :
+theorem countable_compl_analyticAt_inter [SecondCountableTopology 𝕜] (h : MeromorphicOn f U) :
     ({z | AnalyticAt 𝕜 f z}ᶜ ∩ U).Countable := by
   apply (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete
     (isDiscrete_of_codiscreteWithin _)
-  simpa using! eventually_codiscreteWithin_analyticAt f h
+  simpa using! eventually_codiscreteWithin_analyticAt h
 
 end MeromorphicOn
 
@@ -829,8 +867,7 @@ theorem _root_.meromorphic_congr_codiscrete (h₁ : f =ᶠ[codiscrete 𝕜] g) :
 /--
 The singular set of a meromorphic function is countable.
 -/
-theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] [CompleteSpace E]
-    (h : Meromorphic f) :
+theorem countable_compl_analyticAt [SecondCountableTopology 𝕜] (h : Meromorphic f) :
     {z | AnalyticAt 𝕜 f z}ᶜ.Countable := by
   simpa using (h.meromorphicOn (s := univ)).countable_compl_analyticAt_inter
 
