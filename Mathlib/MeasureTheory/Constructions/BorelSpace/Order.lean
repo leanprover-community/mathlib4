@@ -546,9 +546,8 @@ theorem ext_of_Ioc_finite {X : Type*} [TopologicalSpace X] {m : MeasurableSpace 
     [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] (μ ν : Measure X)
     [IsFiniteMeasure μ] (hμν : μ univ = ν univ) (h : ∀ ⦃a b⦄, a < b → μ (Ioc a b) = ν (Ioc a b)) :
     μ = ν := by
-  refine
-    ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioc X))
-      (isPiSystem_Ioc (id : X → X) id) ?_ hμν
+  refine ext_of_generate_finite _ (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioc X))
+    (isPiSystem_Ioc (id : X → X) id) ?_ hμν
   rintro - ⟨a, b, hlt, rfl⟩
   exact h hlt
 
