@@ -225,6 +225,32 @@ theorem continuous_rpow_const {q : ℝ} (h : 0 ≤ q := by positivity) :
 lemma continuous_const_rpow {a : ℝ} (h : a ≠ 0 := by positivity) : Continuous (fun x : ℝ ↦ a ^ x) :=
   continuous_iff_continuousAt.mpr fun _ ↦ continuousAt_const_rpow h
 
+/-- The function `x ↦ log x / x ^ r` is continuous on the whole real line for `r < 0`.
+This relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `tendsto_log_div_rPow_nhds_zero` for the limit at zero. -/
+theorem continuous_log_div_rPow {r : ℝ} (hr : r < 0) : Continuous fun x ↦ log x / x ^ r := by
+  refine continuous_iff_continuousAt.2 fun x ↦ ?_
+  rcases lt_trichotomy x 0 with hx | rfl | hx
+  · -- We can't use `ContinuousAt.div` here, because `x ^ r = 0` if `cos (r * π) = 0`.
+    have : (fun y ↦ log y / y ^ r) =ᶠ[𝓝 x] fun y ↦ log y / exp (log y * r) / cos (r * π) :=
+      (eventually_lt_nhds hx).mono fun y hy ↦ by simp [rpow_def_of_neg hy, div_div]
+    rw [continuousAt_congr this]
+    have hlog := continuousAt_log hx.ne
+    exact (hlog.div (hlog.mul_const r).rexp (exp_ne_zero _)).div_const _
+  · simpa [ContinuousAt] using tendsto_log_div_rPow_nhds_zero hr
+  · exact (continuousAt_log hx.ne').div (continuousAt_rpow_const x r (.inl hx.ne'))
+      (rpow_pos_of_pos hx r).ne'
+
+/-- The function `x ↦ log x * x ^ r` is continuous on the whole real line for `0 < r`.
+This relies on the junk values of `Real.log x` and `x ^ r` for `x ≤ 0`.
+See also `tendsto_log_mul_rPow_nhds_zero` for the limit at zero
+and `Real.continuous_mul_log` for the case `r = 1`. -/
+theorem continuous_log_mul_rPow {r : ℝ} (hr : 0 < r) : Continuous fun x ↦ log x * x ^ r := by
+  refine continuous_iff_continuousAt.2 fun x ↦ ?_
+  obtain hx | rfl := ne_or_eq x 0
+  · exact (continuousAt_log hx).mul (continuousAt_rpow_const x r (.inl hx))
+  · simpa [ContinuousAt] using tendsto_log_mul_rPow_nhds_zero hr
+
 end Real
 
 section
