@@ -51,12 +51,12 @@ theorem opNorm_mul_le : ‖mul 𝕜 R‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
 /-- Multiplication on the left in a non-unital normed algebra `R` as a non-unital algebra
-homomorphism into the algebra of *continuous* linear maps. This is the left regular representation
+homomorphism into the algebra of _continuous_ linear maps. This is the left regular representation
 of `A` acting on itself.
 
 This has more algebraic structure than `ContinuousLinearMap.mul`, but there is no longer continuity
 bundled in the first coordinate.  An alternative viewpoint is that this upgrades
-`NonUnitalAlgHom.lmul` from a homomorphism into linear maps to a homomorphism into *continuous*
+`NonUnitalAlgHom.lmul` from a homomorphism into linear maps to a homomorphism into _continuous_
 linear maps. -/
 def _root_.NonUnitalAlgHom.Lmul : R →ₙₐ[𝕜] R →L[𝕜] R :=
   { mul 𝕜 R with
@@ -123,7 +123,7 @@ lemma opNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖ = ‖x‖ :=
 
 @[simp]
 lemma opNNNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| opNorm_mul_apply 𝕜 R x
+  Nonneg.ext <| opNorm_mul_apply 𝕜 R x
 
 /-- Multiplication in a normed algebra as a linear isometry to the space of
 continuous linear maps. -/
@@ -240,7 +240,7 @@ theorem opNorm_mul : ‖mul 𝕜 R‖ = 1 :=
 
 @[simp]
 theorem opNNNorm_mul : ‖mul 𝕜 R‖₊ = 1 :=
-  Subtype.ext <| opNorm_mul 𝕜 R
+  Nonneg.ext <| opNorm_mul 𝕜 R
 
 @[simp]
 theorem opENorm_mul : ‖mul 𝕜 R‖ₑ = 1 := by

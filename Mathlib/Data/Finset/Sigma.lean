@@ -9,9 +9,6 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Set.Sigma
 public import Mathlib.Order.CompleteLattice.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sets in a sigma type
 
@@ -113,7 +110,7 @@ theorem sup_sigma [SemilatticeSup β] [OrderBot β] :
 
 theorem inf_sigma [SemilatticeInf β] [OrderTop β] :
     (s.sigma t).inf f = s.inf fun i => (t i).inf fun b => f ⟨i, b⟩ :=
-  @sup_sigma _ _ βᵒᵈ _ _ _ _ _
+  @sup_sigma _ _ βᵒᵈ ..
 
 theorem _root_.biSup_finsetSigma [CompleteLattice β] (s : Finset ι) (t : ∀ i, Finset (α i))
     (f : Sigma α → β) : ⨆ ij ∈ s.sigma t, f ij = ⨆ (i ∈ s) (j ∈ t i), f ⟨i, j⟩ := by

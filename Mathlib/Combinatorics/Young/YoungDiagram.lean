@@ -16,13 +16,13 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 A Young diagram is a finite set of up-left justified boxes:
 
-```text
+```code text
 □□□□□
 □□□
 □□□
 □
 ```
-This Young diagram corresponds to the [5, 3, 3, 1] partition of 12.
+This Young diagram corresponds to the `[5, 3, 3, 1]` partition of 12.
 
 We represent it as a lower set in `ℕ × ℕ` in the product partial order. We write `(i, j) ∈ μ`
 to say that `(i, j)` (in matrix coordinates) is in the Young diagram `μ`.
@@ -30,7 +30,7 @@ to say that `(i, j)` (in matrix coordinates) is in the Young diagram `μ`.
 ## Main definitions
 
 - `YoungDiagram` : Young diagrams
-- `YoungDiagram.card` : the number of cells in a Young diagram (its *cardinality*)
+- `YoungDiagram.card` : the number of cells in a Young diagram (its _cardinality_)
 - `YoungDiagram.instDistribLatticeYoungDiagram` : a distributive lattice instance for Young diagrams
   ordered by containment, with `(⊥ : YoungDiagram)` the empty diagram.
 - `YoungDiagram.row` and `YoungDiagram.rowLen`: rows of a Young diagram and their lengths
@@ -48,19 +48,21 @@ Young diagram
 
 ## References
 
-<https://en.wikipedia.org/wiki/Young_tableau>
+{url}`https://en.wikipedia.org/wiki/Young_tableau`
 -/
 
 @[expose] public section
 
 open Function
 
-/-- A Young diagram is a finite collection of cells on the `ℕ × ℕ` grid such that whenever
+/--
+A Young diagram is a finite collection of cells on the `ℕ × ℕ` grid such that whenever
 a cell is present, so are all the ones above and to the left of it. Like matrices, an `(i, j)` cell
 is a cell in row `i` and column `j`, where rows are enumerated downward and columns rightward.
 
 Young diagrams are modeled as finite sets in `ℕ × ℕ` that are lower sets with respect to the
-standard order on products. -/
+standard order on products.
+-/
 @[ext]
 structure YoungDiagram where
   /-- A finite set which represents a finite collection of cells on the `ℕ × ℕ` grid. -/
@@ -242,13 +244,13 @@ end Transpose
 
 section Rows
 
-/-! ### Rows and row lengths of Young diagrams.
+/-! ## Rows and row lengths of Young diagrams.
 
 This section defines `μ.row` and `μ.rowLen`, with the following API:
-      1.  `(i, j) ∈ μ ↔ j < μ.rowLen i`
-      2.  `μ.row i = {i} ×ˢ (Finset.range (μ.rowLen i))`
-      3.  `μ.rowLen i = (μ.row i).card`
-      4.  `∀ {i1 i2}, i1 ≤ i2 → μ.rowLen i2 ≤ μ.rowLen i1`
+1. `(i, j) ∈ μ ↔ j < μ.rowLen i`
+2. `μ.row i = {i} ×ˢ (Finset.range (μ.rowLen i))`
+3. `μ.rowLen i = (μ.row i).card`
+4. `∀ {i1 i2}, i1 ≤ i2 → μ.rowLen i2 ≤ μ.rowLen i1`
 
 Note: #3 is not convenient for defining `μ.rowLen`; instead, `μ.rowLen` is defined
 as the smallest `j` such that `(i, j) ∉ μ`. -/
@@ -302,7 +304,7 @@ end Rows
 
 section Columns
 
-/-! ### Columns and column lengths of Young diagrams.
+/-! ## Columns and column lengths of Young diagrams.
 
 This section has an identical API to the rows section. -/
 
@@ -353,11 +355,11 @@ end Columns
 
 section RowLens
 
-/-! ### The list of row lengths of a Young diagram
+/-! ## The list of row lengths of a Young diagram
 
 This section defines `μ.rowLens : List ℕ`, the list of row lengths of a Young diagram `μ`.
-  1. `YoungDiagram.rowLens_sorted` : It is weakly decreasing (`List.SortedGE`).
-  2. `YoungDiagram.rowLens_pos` : It is strictly positive.
+1. `YoungDiagram.rowLens_sorted` : It is weakly decreasing (`List.SortedGE`).
+2. `YoungDiagram.pos_of_mem_rowLens` : It is strictly positive.
 -/
 
 /-- List of row lengths of a Young diagram -/
@@ -397,7 +399,7 @@ end RowLens
 
 section EquivListRowLens
 
-/-! ### Equivalence between Young diagrams and lists of natural numbers
+/-! ## Equivalence between Young diagrams and lists of natural numbers
 
 This section defines the equivalence between Young diagrams `μ` and weakly decreasing lists `w`
 of positive natural numbers, corresponding to row lengths of the diagram:

@@ -14,9 +14,6 @@ public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 public import Mathlib.RingTheory.TensorProduct.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transcendental separable extensions
 

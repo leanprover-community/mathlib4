@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
+import Mathlib.Order.Bounds.OrderIso
+
 /-!
 # Fundamental sequences
 
@@ -16,7 +18,7 @@ with cofinal range. We can generalize this notion to arbitrary ordinals by setti
 
 ## Main results
 
-- `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
+* `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
 -/
 
 public section
