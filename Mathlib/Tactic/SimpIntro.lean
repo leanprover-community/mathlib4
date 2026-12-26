@@ -7,7 +7,6 @@ module
 
 public meta import Lean.Elab.Tactic.Simp
 
-import Lean.Elab.Tactic.Simp
 import Mathlib.Init
 
 /-! # `simp_intro` tactic -/
