@@ -420,6 +420,16 @@ protected theorem symm (h : IsMaxAntichain r s) : IsMaxAntichain (flip r) s :=
 
 end IsMaxAntichain
 
+/-- An antichain is maximal if and only if every element is related, in one direction or the other,
+to some element of the antichain. -/
+theorem IsAntichain.isMaxAntichain_iff [Std.Refl r] (hs : IsAntichain r s) :
+    IsMaxAntichain r s ↔ ∀ a, ∃ b ∈ s, r b a ∨ r a b where
+  mp h _ := h.exists_rel_or_rel
+  mpr h := ⟨hs, fun t ht hst ↦ hst.antisymm fun a ha ↦ by
+    obtain ⟨b, hb, hba | hab⟩ := h a
+    · exact ht.eq (hst hb) ha hba ▸ hb
+    · exact ht.eq' (hst hb) ha hab ▸ hb⟩
+
 theorem maximal_isAntichain_iff : Maximal (IsAntichain r) s ↔ IsMaxAntichain r s where
   mp h := ⟨h.prop, fun _ ht hst ↦ hst.antisymm <| h.le_of_ge ht hst⟩
   mpr h := ⟨h.isAntichain, fun _ ht hst ↦ h.right ht hst |>.ge⟩
