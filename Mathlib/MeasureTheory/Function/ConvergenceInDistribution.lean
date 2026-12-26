@@ -150,7 +150,6 @@ theorem TendstoInDistribution.continuous_comp {F : Type*} [OpensMeasurableSpace 
           hg.aemeasurable h.aemeasurable_limit]
       rfl
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Almost sure convergence implies convergence in distribution. -/
 theorem tendstoInDistribution_of_ae_tendsto [l.IsCountablyGenerated]
     [OpensMeasurableSpace E] {X : ι → Ω' → E}
@@ -189,7 +188,6 @@ theorem TendstoInMeasure.tendstoInDistribution [PseudoEMetricSpace E] [BorelSpac
 
 variable [SeminormedAddCommGroup E] [SecondCountableTopology E] [BorelSpace E]
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- Let `X, Y` be two sequences of measurable functions such that `X n` converges in distribution
 to `Z`, and `Y n - X n` converges in probability to `0`.
 Then `Y n` converges in distribution to `Z`. -/
@@ -270,7 +268,7 @@ lemma tendstoInDistribution_of_tendstoInMeasure_sub {X : ι → Ω'' → E}
         · exact fun x hx ↦ hF_lip.norm_sub_le_of_le hx.le
       · refine setIntegral_mono h_int_sub.integrableOn integrableOn_const fun a ↦ ?_
         rw [← dist_eq_norm]
-        convert hF_bounded _ _
+        exact hF_bounded _ _
     -- The goal is now a simple computation
     _ = L * (ε / 2) * μ''.real {x | ‖Y n x - X n x‖ < ε / 2}
         + M * μ''.real {ω | ε / 2 ≤ ‖Y n ω - X n ω‖} := by

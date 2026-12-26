@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Subgraph
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Local graph operations
 
@@ -26,7 +23,6 @@ we also prove theorems about the number of edges in the modified graphs.
 -/
 
 @[expose] public section
-
 
 open Finset
 

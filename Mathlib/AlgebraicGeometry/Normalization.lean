@@ -15,8 +15,9 @@ public import Mathlib.RingTheory.Smooth.IntegralClosure
 
 Given a qcqs morphism `f : X ⟶ Y`, we define the relative normalization `f.normalization`,
 along with the maps that `f` factor into:
-- `f.toNormalization : X ⟶ f.normalization`: a dominant morphism
-- `f.fromNormalization : f.normalization ⟶ Y`: an integral morphism
+
+* `f.toNormalization : X ⟶ f.normalization`: a dominant morphism
+* `f.fromNormalization : f.normalization ⟶ Y`: an integral morphism
 
 It satisfies the universal property:
 For any factorization `X ⟶ T ⟶ Y` with `T ⟶ Y` integral,
@@ -196,13 +197,14 @@ lemma toNormalization_fromNormalization :
 
 set_option backward.isDefEq.respectTransparency false in
 instance : IsIntegralHom f.fromNormalization := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsIntegralHom) _
+  rw [← isIntegralHom_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isIntegralHom) _
     (iSup_affineOpens_eq_top _)]
   intro U
   let e := IsOpenImmersion.isoOfRangeEq (f.fromNormalization ⁻¹ᵁ U).ι (f.normalizationOpenCover.f U)
       (by simpa using congr($(f.fromNormalization_preimage U).carrier))
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom e.inv,
-    ← MorphismProperty.cancel_right_of_respectsIso @IsIntegralHom _ U.property.isoSpec.hom]
+  rw [← MorphismProperty.cancel_left_of_respectsIso isIntegralHom e.inv,
+    ← MorphismProperty.cancel_right_of_respectsIso isIntegralHom _ U.property.isoSpec.hom]
   have : (f.normalizationDiagramMap.app (.op U)).hom.IsIntegral := by
     let := (f.app U).hom.toAlgebra
     change (algebraMap Γ(Y, U) (integralClosure Γ(Y, U) Γ(X, f ⁻¹ᵁ U))).IsIntegral
@@ -226,7 +228,7 @@ def normalizationObjIso {U : Y.Opens} (hU : IsAffineOpen U) :
 set_option backward.isDefEq.respectTransparency false in
 lemma toNormalization_app_preimage (U : Y.affineOpens) :
     let := (f.app U.val).hom.toAlgebra
-    dsimp% f.toNormalization.app (f.fromNormalization ⁻¹ᵁ ↑U) =
+    f.toNormalization.app (f.fromNormalization ⁻¹ᵁ ↑U) =
       (f.normalizationObjIso U.property).hom ≫
       CommRingCat.ofHom (integralClosure ↑Γ(Y, ↑U) ↑Γ(X, f ⁻¹ᵁ ↑U)).val.toRingHom ≫
       X.presheaf.map (eqToHom (by simp [← Scheme.Hom.comp_preimage])).op := by
@@ -305,14 +307,14 @@ instance [IsIntegralHom f] : IsIso f.toNormalization := by
     (R := Γ(Y, U.val)) (A := ↑Γ(X, f ⁻¹ᵁ U.val))).toCommRingCatIso.op).hom)
 
 instance [IsAffineHom f] : IsAffineHom f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @IsAffineHom) (W' := @IsSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := isAffineHom) (W' := isSeparated) _ f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance
 
 instance : QuasiCompact f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @QuasiCompact)
-      (W' := @QuasiSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := quasiCompact)
+      (W' := quasiSeparated) _ f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance
@@ -465,7 +467,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
     have h₃ : f ⁻¹ᵁ U.val = toNormalization f ⁻¹ᵁ fromNormalization f ⁻¹ᵁ U.val := by
       simp [← Scheme.Hom.comp_preimage]
     trans Spec.map (f₀.appLE (g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁) ≫ (U.prop.preimage g).fromSpec
-    · simp only [AlgHom.toRingHom_eq_coe, comp_appLE, Spec.map_comp, Category.assoc, f₀]
+    · simp only [comp_appLE, Spec.map_comp, Category.assoc, f₀]
       rw [app_eq_appLE,
         IsAffineOpen.SpecMap_appLE_fromSpec _ _ ((U.property.preimage _).preimage _)]
       have : (toNormalization f).appLE (f₁ ⁻¹ᵁ g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁ =
@@ -479,8 +481,7 @@ lemma normalization.hom_ext (f₁ f₂ : f.normalization ⟶ T) (g : T ⟶ Y) [I
       #adaptation_note /-- Before #36613, the following simp call was not needed. -/
       simp [← Spec.map_comp_assoc, -Spec.map_comp]
       rfl
-    · simp only [AlgHom.toRingHom_eq_coe, hf₀, comp_appLE, Spec.map_comp, Category.assoc,
-        app_eq_appLE]
+    · simp only [hf₀, comp_appLE, Spec.map_comp, Category.assoc, app_eq_appLE]
       rw [IsAffineOpen.SpecMap_appLE_fromSpec _ _ ((U.property.preimage _).preimage _)]
       have : (toNormalization f).appLE (f₂ ⁻¹ᵁ g ⁻¹ᵁ U.val) (f ⁻¹ᵁ U.val) h₁'.le =
         f.normalization.presheaf.map (eqToHom h₂').op ≫
@@ -645,7 +646,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       (g.appLE U V hVU) (f.normalizationObjIso hU).hom (𝟙 _) (𝟙 _)
       (by simp [Scheme.Hom.fromNormalization_app _ hU]) (by simp) ≫
     (CommRingCat.isPushout_tensorProduct ..).flip.isoPushout.inv ≫
-    (RingEquiv.ofBijective ψ.toRingHom hψ).toCommRingCatIso.hom ≫
+    (RingEquiv.ofBijective ψ hψ).toCommRingCatIso.hom ≫
     ((pullback.snd f g).normalizationObjIso hV).inv ≫
     (pullback.snd f g).normalization.presheaf.map (eqToHom
       (by simp only [W, ← Scheme.Hom.comp_preimage, Scheme.Hom.normalizationPullback_snd])).op
@@ -668,7 +669,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
       exact Scheme.Hom.preimage_mono _ hVU
     trans (f.normalizationObjIso hU).hom ≫ CommRingCat.ofHom
-        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val.toRingHom ≫ (pullback.fst f g).appLE _ _ H
+        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val ≫ (pullback.fst f g).appLE _ _ H
     · rw [reassoc_of% Scheme.Hom.normalizationObjIso_hom_val, Scheme.Hom.appLE_comp_appLE]
     · congr 1
       ext x

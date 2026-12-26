@@ -19,12 +19,12 @@ coefficient, or vice versa, with any number of zero coefficients in between.
 
 ## Main Definitions
 
-- `Polynomial.signVariations`: The number of sign changes in a polynomial's coefficients,
+* `Polynomial.signVariations`: The number of sign changes in a polynomial's coefficients,
   where `0` coefficients are ignored.
 
 ## Main theorem
 
-- `Polynomial.roots_countP_pos_le_signVariations`. States that
+* `Polynomial.roots_countP_pos_le_signVariations`. States that
   `P.roots.countP (0 < ·) ≤ P.signVariations`, so that positive roots are counted with multiplicity.
   It's currently proved for any `CommRing` with `IsStrictOrderedRing`. There is likely some correct
   statement in terms of a (noncommutative) `Ring`, but `Polynomial.roots` is only defined for
@@ -240,7 +240,7 @@ private lemma exists_cons_of_leadingCoeff_pos (η) (h₁ : 0 < leadingCoeff P) (
 /-- If a polynomial starts with two positive coefficients, then the sign changes in the product
 `(X - η) * P` is at least the sign changes of `(X - η) * P.eraseLead`. This lemma lets us do
 induction on the degree of P when P starts with matching coefficient signs. Of course this is
-also true when the first two coefficients of P are *negative*, but we just prove the case where
+also true when the first two coefficients of P are _negative_, but we just prove the case where
 they're positive since it's cleaner and sufficient for the later use. -/
 lemma signVariations_X_sub_C_mul_eraseLead_le (h : 0 < P.leadingCoeff) (h₂ : 0 < P.nextCoeff) :
     signVariations ((X - C η) * P.eraseLead) ≤ signVariations ((X - C η) * P) := by
@@ -254,7 +254,7 @@ lemma signVariations_X_sub_C_mul_eraseLead_le (h : 0 < P.leadingCoeff) (h₂ : 0
   rw [List.destutter'_cons]
   split; swap --does SignType.sign c₀ = 1? If so, the destutter doesn't care about it.
   · rfl
-  rcases hcs : (cs.map SignType.sign).filter fun x ↦ decide (x ≠ 0) with _ | ⟨r, rs⟩
+  rcases hcs : (cs.map SignType.sign).filter fun x ↦ decide (x ≠ 0) with - | ⟨r, rs⟩
   · simp
   · rw [← List.destutter_cons', ← List.destutter_cons']
     grind [List.destutter_cons_cons]
@@ -265,7 +265,7 @@ theorem succ_signVariations_le_X_sub_C_mul (hη : 0 < η) (hP : P ≠ 0) :
     signVariations P + 1 ≤ signVariations ((X - C η) * P) := by
   -- do induction on the degree
   generalize hd : P.natDegree = d
-  induction d using Nat.strong_induction_on generalizing P with | _ d ih =>
+  induction d using Nat.strong_induction_on generalizing P with | ind d ih
   -- can assume it starts positive, otherwise negate P
   wlog h_lC : 0 < leadingCoeff P generalizing P with H
   · simpa using @H (-P) (by simpa) (by simpa) (by grind [leadingCoeff_eq_zero, leadingCoeff_neg])
@@ -273,7 +273,7 @@ theorem succ_signVariations_le_X_sub_C_mul (hη : 0 < η) (hP : P ≠ 0) :
   have h_mul : (X - C η) * P ≠ 0 := mul_ne_zero (X_sub_C_ne_zero η) hP
   have h_deg_mul : natDegree ((X - C η) * P) = natDegree P + 1 := by
     rw [natDegree_mul (X_sub_C_ne_zero η) hP, natDegree_X_sub_C, add_comm]
-  rcases d with _ | d
+  rcases d with - | d
   · --P is zero degree, therefore a constant.
     have hcQ : 0 < coeff P 0 := by grind [leadingCoeff]
     have hxcQ : coeff ((X - C η) * P) 1 = coeff P 0 := by

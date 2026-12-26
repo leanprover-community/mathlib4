@@ -67,8 +67,8 @@ namespace TopCat
 1. An index type `J`
 2. An object `U i` for each `i : J`.
 3. An object `V i j` for each `i j : J`.
-  (Note that this is `J × J → TopCat` rather than `J → J → TopCat` to connect to the
-  limits library easier.)
+   (Note that this is `J × J → TopCat` rather than `J → J → TopCat` to connect to the
+   limits library easier.)
 4. An open embedding `f i j : V i j ⟶ U i` for each `i j : ι`.
 5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
@@ -76,8 +76,8 @@ such that
 6. `f i i` is an isomorphism.
 7. `t i i` is the identity.
 8. `V i j ×[U i] V i k ⟶ V i j ⟶ V j i` factors through `V j k ×[U j] V j i ⟶ V j i` via some
-    `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
-    (This merely means that `V i j ∩ V i k ⊆ t i j ⁻¹' (V j i ∩ V j k)`.)
+   `t' : V i j ×[U i] V i k ⟶ V j k ×[U j] V j i`.
+   (This merely means that `V i j ∩ V i k ⊆ t i j ⁻¹' (V j i ∩ V j k)`.)
 9. `t' i j k ≫ t' j k i ≫ t' k i j = 𝟙 _`.
 
 We can then glue the topological spaces `U i` together by identifying `V i j` with `V j i`, such
@@ -168,7 +168,6 @@ theorem eqvGen_of_π_eq
     colimit.isoColimitCocone_ι_hom, Category.id_comp] at this
   exact Quot.eq.1 this
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem ι_eq_iff_rel (i j : D.J) (x : D.U i) (y : D.U j) :
     𝖣.ι i x = 𝖣.ι j y ↔ D.Rel ⟨i, x⟩ ⟨j, y⟩ := by
   constructor
@@ -180,7 +179,7 @@ theorem ι_eq_iff_rel (i j : D.J) (x : D.U i) (y : D.U j) :
     change InvImage D.Rel (sigmaIsoSigma.{_, u} D.U).hom _ _
     rw [← (InvImage.equivalence _ _ D.rel_equiv).eqvGen_iff]
     refine Relation.EqvGen.mono ?_ _ _ (D.eqvGen_of_π_eq h :)
-    rintro _ _ ⟨x⟩
+    rintro - - ⟨x⟩
     obtain ⟨⟨⟨i, j⟩, y⟩, rfl⟩ :=
       (ConcreteCategory.bijective_of_isIso (sigmaIsoSigma.{u, u} _).inv).2 x
     unfold InvImage MultispanIndex.fstSigmaMap MultispanIndex.sndSigmaMap
@@ -268,10 +267,10 @@ theorem ι_isOpenEmbedding (i : D.J) : IsOpenEmbedding (𝖣.ι i) :=
 4. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
 such that
-6. `V i i = U i`.
-7. `t i i` is the identity.
-8. For each `x ∈ V i j ∩ V i k`, `t i j x ∈ V j k`.
-9. `t j k (t i j x) = t i k x`.
+5. `V i i = U i`.
+6. `t i i` is the identity.
+7. For each `x ∈ V i j ∩ V i k`, `t i j x ∈ V j k`.
+8. `t j k (t i j x) = t i k x`.
 
 We can then glue the topological spaces `U i` together by identifying `V i j` with `V j i`.
 -/
@@ -294,7 +293,7 @@ structure MkCore where
 theorem MkCore.t_inv (h : MkCore) (i j : h.J) (x : h.V j i) : h.t i j ((h.t j i) x) = x := by
   have := h.cocycle j i j x ?_
   · rw [h.t_id] at this
-    convert! Subtype.ext this
+    exact Subtype.ext this
   rw [h.V_id]
   trivial
 
@@ -347,14 +346,14 @@ def mk' (h : MkCore.{u}) : TopCat.GlueData where
     exact h.cocycle i j k ⟨x, hx⟩ hx'
   f_mono _ _ := (TopCat.mono_iff_injective _).mpr fun _ _ h => Subtype.ext h
 
-variable {α : Type u} [TopologicalSpace α] {J : Type u} (U : J → Opens α)
+variable {X : Type u} [TopologicalSpace X] {J : Type u} (U : J → Opens X)
 
 /-- We may construct a glue data from a family of open sets. -/
 @[simps! toGlueData_J toGlueData_U toGlueData_V toGlueData_t toGlueData_f]
 def ofOpenSubsets : TopCat.GlueData.{u} :=
   mk'.{u}
     { J
-      U := fun i => (Opens.toTopCat ↧α).obj (U i)
+      U := fun i => (Opens.toTopCat ↧X).obj (U i)
       V := fun _ j => (Opens.map <| Opens.inclusion' _).obj (U j)
       t := fun i j => ofHom ⟨fun x => ⟨⟨x.val.val, x.property⟩, x.val.property⟩, by fun_prop⟩
       V_id := fun i => by simp
@@ -362,17 +361,17 @@ def ofOpenSubsets : TopCat.GlueData.{u} :=
       t_inter := fun _ _ _ _ hx => hx
       cocycle := fun _ _ _ _ _ => rfl }
 
-/-- The canonical map from the glue of a family of open subsets `α` into `α`.
+/-- The canonical map from the glue of a family of open subsets `X` into `X`.
 This map is an open embedding (`fromOpenSubsetsGlue_isOpenEmbedding`),
-and its range is `⋃ i, (U i : Set α)` (`range_fromOpenSubsetsGlue`).
+and its range is `⋃ i, (U i : Set X)` (`range_fromOpenSubsetsGlue`).
 -/
-def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧α :=
+def fromOpenSubsetsGlue : (ofOpenSubsets U).toGlueData.glued ⟶ ↧X :=
   Multicoequalizer.desc _ _ (fun _ => Opens.inclusion' _) (by rintro ⟨i, j⟩; ext x; rfl)
 
 @[simp, elementwise nosimp]
 theorem ι_fromOpenSubsetsGlue (i : J) :
     (ofOpenSubsets U).toGlueData.ι i ≫ fromOpenSubsetsGlue U = Opens.inclusion' _ :=
-  Multicoequalizer.π_desc _ _ _ _ _
+  Multicoequalizer.π_desc ..
 
 set_option backward.isDefEq.respectTransparency.types false in
 theorem fromOpenSubsetsGlue_injective : Function.Injective (fromOpenSubsetsGlue U) := by
@@ -389,13 +388,13 @@ theorem fromOpenSubsetsGlue_isOpenMap : IsOpenMap (fromOpenSubsetsGlue U) := by
   intro s hs
   rw [(ofOpenSubsets U).isOpen_iff] at hs
   rw [isOpen_iff_forall_mem_open]
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨i, ⟨x, hx'⟩, rfl⟩ := (ofOpenSubsets U).ι_jointly_surjective x
-  use fromOpenSubsetsGlue U '' s ∩ Set.range (@Opens.inclusion' ↧α (U i))
+  use fromOpenSubsetsGlue U '' s ∩ Set.range (@Opens.inclusion' ↧X (U i))
   use Set.inter_subset_left
   constructor
   · rw [← Set.image_preimage_eq_inter_range]
-    apply (Opens.isOpenEmbedding (X := ↧α) (U i)).isOpenMap
+    apply (Opens.isOpenEmbedding (X := ↧X) (U i)).isOpenMap
     convert! hs i using 1
     rw [← ι_fromOpenSubsetsGlue, coe_comp, Set.preimage_comp]
     congr! 1
@@ -409,20 +408,20 @@ theorem fromOpenSubsetsGlue_isOpenEmbedding : IsOpenEmbedding (fromOpenSubsetsGl
     (fromOpenSubsetsGlue_injective U) (fromOpenSubsetsGlue_isOpenMap U)
 
 set_option backward.isDefEq.respectTransparency.types false in
-theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (U i : Set α) := by
+theorem range_fromOpenSubsetsGlue : Set.range (fromOpenSubsetsGlue U) = ⋃ i, (U i : Set X) := by
   ext
   constructor
   · rintro ⟨x, rfl⟩
     obtain ⟨i, ⟨x, hx'⟩, rfl⟩ := (ofOpenSubsets U).ι_jointly_surjective x
     rw [ι_fromOpenSubsetsGlue_apply]
     exact Set.subset_iUnion _ i hx'
-  · rintro ⟨_, ⟨i, rfl⟩, hx⟩
+  · rintro ⟨-, ⟨i, rfl⟩, hx⟩
     rename_i x
     exact ⟨(ofOpenSubsets U).toGlueData.ι i ⟨x, hx⟩, ι_fromOpenSubsetsGlue_apply _ _ _⟩
 
 /-- The gluing of an open cover is homeomorphic to the original space. -/
-def openCoverGlueHomeo (h : ⋃ i, (U i : Set α) = Set.univ) :
-    (ofOpenSubsets U).toGlueData.glued ≃ₜ α :=
+def openCoverGlueHomeo (h : ⋃ i, (U i : Set X) = Set.univ) :
+    (ofOpenSubsets U).toGlueData.glued ≃ₜ X :=
   Equiv.toHomeomorphOfContinuousOpen
     (Equiv.ofBijective (fromOpenSubsetsGlue U)
       ⟨fromOpenSubsetsGlue_injective U,

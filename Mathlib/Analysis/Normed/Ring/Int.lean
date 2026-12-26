@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The integers as normed ring
 
@@ -22,7 +19,6 @@ The resulting nonnegative real number is denoted by `‖n‖₊`.
 -/
 
 public section
-
 
 namespace Int
 

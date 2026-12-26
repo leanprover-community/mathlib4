@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.ClassNumber.Finite
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
 
-import Mathlib.RingTheory.Ideal.IsPrincipal
-
 /-!
 # Class numbers of number fields
 
@@ -21,27 +19,31 @@ on the class number.
 
 ## Main definitions
 
-- `NumberField.minkowskiNormBound`: the Minkowski bound of a number field `K`, defined as
+* `NumberField.minkowskiNormBound`: the Minkowski bound of a number field `K`, defined as
   `(4 / π) ^ nrComplexPlaces K * ((finrank ℚ K)! / (finrank ℚ K) ^ (finrank ℚ K) * √|discr K|)`.
   Every class in the class group of `𝓞 K` contains an integral ideal of norm at most this bound.
   In this file we denote it by `M K`.
-- `NumberField.classNumber`: the class number of a number field is the (finite)
+* `NumberField.classNumber`: the class number of a number field is the (finite)
   cardinality of the class group of its ring of integers
-- `isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc`: let `K`
+* `isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc`: let `K`
   be a number field. To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
   `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, all ideals `P` above `p` such that
   `p ^ (span ({p}).inertiaDeg P) ≤ ⌊(M K)⌋₊` are principal. This is the standard technique to prove
-  that `𝓞 K` is principal, see [marcus1977number], discussion after Theorem 37.
-  The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
-  to deal with the finite number of primes `p` in the interval.
-- `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`: let `K`
+  that `𝓞 K` is principal, see {cite "marcus1977number"}[Marcus 1977], discussion after
+  Theorem 37. The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use
+  `fin_cases` to deal with the finite number of primes `p` in the interval.
+* `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`: let `K`
   be a number field such that `K/ℚ` is Galois. To show that `𝓞 K` is a PID it is enough to show
   that, for all (natural) primes `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, there is an ideal `P` above `p` such
   that either `⌊(M K)⌋₊ < p ^ (span ({p}).inertiaDeg P)` or `P` is principal. This is the standard
-  technique to prove that `𝓞 K` is principal in the Galois case, see [marcus1977number], discussion
-  after Theorem 37.
+  technique to prove that `𝓞 K` is principal in the Galois case, see
+  {cite "marcus1977number"}[Marcus 1977], discussion after Theorem 37.
   The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
   to deal with the finite number of primes `p` in the interval.
+
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section
@@ -54,13 +56,15 @@ variable (K : Type*) [Field K] [NumberField K]
 
 namespace NumberField
 
-/-- The Minkowski bound of a number field `K`, i.e. the real number
+/--
+The Minkowski bound of a number field `K`, i.e. the real number
 `(4 / π) ^ r₂ * (n ! / n ^ n * √|discr K|)`, where `n` is the degree of `K` over `ℚ` and `r₂` is the
 number of complex places of `K`. Every class in the class group of `𝓞 K` contains an integral ideal
 of norm at most `minkowskiNormBound K`, see `NumberField.exists_ideal_in_class_of_norm_le`.
 
 This should not be confused with `NumberField.mixedEmbedding.minkowskiBound`, the bound that appears
-in Minkowski's convex body theorem. -/
+in Minkowski's convex body theorem.
+-/
 noncomputable def minkowskiNormBound : ℝ :=
   letI r₂ := nrComplexPlaces K
   letI n := finrank ℚ K
@@ -93,7 +97,7 @@ theorem exists_ideal_in_class_of_norm_le (C : ClassGroup (𝓞 K)) :
     ∃ I : (Ideal (𝓞 K))⁰, ClassGroup.mk0 I = C ∧
       absNorm (I : Ideal (𝓞 K)) ≤ M K := by
   obtain ⟨J, hJ⟩ := ClassGroup.mk0_surjective C⁻¹
-  obtain ⟨_, ⟨a, ha, rfl⟩, h_nz, h_nm⟩ :=
+  obtain ⟨-, ⟨a, ha, rfl⟩, h_nz, h_nm⟩ :=
     exists_ne_zero_mem_ideal_of_norm_le_mul_sqrt_discr K (FractionalIdeal.mk0 K J)
   obtain ⟨I₀, hI⟩ := dvd_iff_le.mpr ((span_singleton_le_iff_mem J).mpr (by exact ha))
   have : I₀ ≠ 0 := by
@@ -142,8 +146,8 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
 `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, all ideals `P` above `p` such that
 `p ^ (span ({p}).inertiaDeg P) ≤ ⌊(M K)⌋₊` are principal. This is the standard technique to prove
-that `𝓞 K` is principal, see [marcus1977number], discussion after Theorem 37.
-If `K/ℚ` is Galois, one can use the more convenient
+that `𝓞 K` is principal, see {cite "marcus1977number"}[Marcus 1977], discussion after
+Theorem 37. If `K/ℚ` is Galois, one can use the more convenient
 `isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc`.
 
 The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
@@ -166,15 +170,11 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_I
     rcases abs_choice p with h | h <;> simp [h]
   have hple : p.natAbs ^ P.inertiaDeg ℤ ≤ ⌊(M K)⌋₊ := by
     refine le_floor ?_
-    have : P.IsMaximal := hP.isMaximal (by simpa using HP.2)
-    have : (span {p}).IsMaximal := (hpprime (.under ℤ P)).isMaximal_span_singleton
     simpa only [hspan, ← cast_pow, ← natAbs_pow_inertiaDeg p P] using hPN
   have hpabsprime := Int.prime_iff_natAbs_prime.mp (hpprime (hP.under _))
   refine h _ ?_ hpabsprime _ ⟨hP, ?_⟩ hple
   · suffices 0 < P.inertiaDeg ℤ by
       exact Finset.mem_Icc.mpr ⟨hpabsprime.one_le, le_trans (le_pow this) hple⟩
-    have := (isPrime_of_prime (prime_span_singleton_iff.mpr <|
-      hpprime (hP.under _))).isMaximal <| by simp [((hpprime (hP.under _))).ne_zero]
     exact inertiaDeg_pos ..
   · exact hspan ▸ hlies
 
@@ -182,8 +182,8 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_I
 To show that `𝓞 K` is a PID it is enough to show that, for all (natural) primes
 `p ∈ Finset.Icc 1 ⌊(M K)⌋₊`, there is an ideal `P` above `p` such that
 either `⌊(M K)⌋₊ < p ^ (span ({p}).inertiaDeg P)` or `P` is principal. This is the standard
-technique to prove that `𝓞 K` is principal in the Galois case, see [marcus1977number], discussion
-after Theorem 37.
+technique to prove that `𝓞 K` is principal in the Galois case, see
+{cite "marcus1977number"}[Marcus 1977], discussion after Theorem 37.
 
 The way this theorem should be used is to first compute `⌊(M K)⌋₊` and then to use `fin_cases`
 to deal with the finite number of primes `p` in the interval. -/
@@ -196,8 +196,6 @@ theorem isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOv
   refine isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc
     (fun p hpmem hp P ⟨hP1, hP2⟩ hple ↦ ?_)
   obtain ⟨Q, ⟨hQ1, hQ2⟩, H⟩ := h p hpmem hp
-  have := (isPrime_of_prime (prime_span_singleton_iff.mpr (prime_iff_prime_int.mp hp))).isMaximal
-    (by simp [hp.ne_zero])
   by_cases h : ⌊(M K)⌋₊ < p ^ P.inertiaDeg ℤ
   · linarith
   rw [inertiaDeg_eq_of_isGaloisGroup (span {↑p}) Q P (K ≃ₐ[ℚ] K)] at H

@@ -19,7 +19,6 @@ predicate `S`) but are not completely determined.
 
 @[expose] public section
 
-
 /-- A member of `Semiquot α` is classically a nonempty `Set α`,
   and in the VM is represented by an element of `α`; the relation
   between these is that the VM element is required to be a member
@@ -63,7 +62,7 @@ theorem nonempty (q : Semiquot α) : q.s.Nonempty :=
 
 /-- `pure a` is `a` reinterpreted as an unspecified element of `{a}`. -/
 protected def pure (a : α) : Semiquot α :=
-  mk (Set.mem_singleton a)
+  mk (Set.mem_singleton_self a)
 
 @[simp]
 theorem mem_pure' {a b : α} : a ∈ Semiquot.pure b ↔ a = b :=
@@ -136,7 +135,7 @@ theorem mem_pure {a b : α} : a ∈ (pure b : Semiquot α) ↔ a = b :=
   Set.mem_singleton_iff
 
 theorem mem_pure_self (a : α) : a ∈ (pure a : Semiquot α) :=
-  Set.mem_singleton a
+  Set.mem_singleton_self a
 
 @[simp]
 theorem pure_inj {a b : α} : (pure a : Semiquot α) = pure b ↔ a = b :=

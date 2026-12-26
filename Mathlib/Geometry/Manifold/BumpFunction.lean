@@ -9,8 +9,6 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Notation
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-!
@@ -65,7 +63,8 @@ variable (I) in
 The structure contains data required to construct a function with these properties. The function is
 available as `⇑f` or `f x`. Formal statements of the properties listed above involve some
 (pre)images under `extChartAt I f.c` and are given as lemmas in the `SmoothBumpFunction`
-namespace. -/
+namespace.
+-/
 structure SmoothBumpFunction (c : M) extends ContDiffBump (extChartAt I c c) where
   closedBall_subset : closedBall (extChartAt I c c) rOut ∩ range I ⊆ (extChartAt I c).target
 
@@ -145,7 +144,7 @@ theorem image_eq_inter_preimage_of_subset_support {s : Set M} (hs : s ⊆ suppor
   obtain ⟨hse, hsf⟩ := hs
   apply Subset.antisymm
   · refine subset_inter (subset_inter (hsf.trans ball_subset_closedBall) ?_) ?_
-    · rintro _ ⟨x, -, rfl⟩; exact mem_range_self _
+    · rintro - ⟨x, -, rfl⟩; exact mem_range_self _
     · rw [(extChartAt I c).image_eq_target_inter_inv_preimage hse]
       exact inter_subset_right
   · refine Subset.trans (inter_subset_inter_left _ f.closedBall_subset) ?_

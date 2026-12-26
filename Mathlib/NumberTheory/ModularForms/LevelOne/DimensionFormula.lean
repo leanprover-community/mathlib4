@@ -10,9 +10,6 @@ public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 import Mathlib.Algebra.Order.Floor.Semifield
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dimension formula and Sturm bound for level 1 modular forms
 
@@ -94,14 +91,6 @@ def discriminantEquiv : CuspForm 𝒮ℒ k ≃ₗ[ℂ] ModularForm 𝒮ℒ (k - 
 
 lemma discriminantEquiv_apply (f : CuspForm 𝒮ℒ k) (z : ℍ) :
     (discriminantEquiv f) z = f z / Δ z := rfl
-
-/-- Divide a cusp form by the discriminant to get a modular form of weight `k - 12`. -/
-@[deprecated discriminantEquiv +typeChanged (since := "2026-05-18")]
-def divDiscriminant (f : CuspForm 𝒮ℒ k) : ModularForm 𝒮ℒ (k - 12) := discriminantEquiv f
-
-@[deprecated discriminantEquiv_apply +typeChanged (since := "2026-05-18")]
-lemma divDiscriminant_apply (f : CuspForm 𝒮ℒ k) (z : ℍ) :
-    (divDiscriminant f) z = f z / Δ z := rfl
 
 end CuspForm
 
@@ -302,7 +291,7 @@ instance (k : ℤ) : FiniteDimensional ℂ (ModularForm 𝒮ℒ k) := by
 `k : ℕ` has q-expansion of order strictly greater than `k / 12`, then `f` is identically zero. -/
 theorem sturm_bound_levelOne_nat {k : ℕ} {f : ModularForm 𝒮ℒ (k : ℤ)}
     (h : (↑(k / 12) : ℕ∞) < (qExpansion 1 f).order) : f = 0 := by
-  induction k using Nat.strong_induction_on with | _ k ih =>
+  induction k using Nat.strong_induction_on with | ind k ih
   have h0 : (qExpansion 1 f).coeff 0 = 0 :=
     PowerSeries.coeff_of_lt_order _ ((Nat.cast_nonneg _).trans_lt h)
   suffices CuspForm.discriminantEquiv (toCuspForm f h0) = 0 by

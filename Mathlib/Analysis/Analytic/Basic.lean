@@ -43,6 +43,7 @@ See `Mathlib/Analysis/Analytic/Within.lean` for basic properties.
 * `AnalyticOn 𝕜 f s t` means `∀ x ∈ t, AnalyticWithinAt 𝕜 f s x`.
 
 We develop the basic properties of these notions, notably:
+
 * If a function admits a power series, it is continuous (see
   `HasFPowerSeriesOnBall.continuousOn` and `HasFPowerSeriesAt.continuousAt` and
   `AnalyticAt.continuousAt`).
@@ -70,6 +71,7 @@ variable {f g : E → F} {p pf : FormalMultilinearSeries 𝕜 E F} {s t : Set E}
 /-- Given a function `f : E → F` and a formal multilinear series `p`, we say that `f` has `p` as
 a power series on the ball of radius `r > 0` around `x` if `f (x + y) = ∑' pₙ yⁿ` for all `‖y‖ < r`.
 -/
+@[mk_iff]
 structure HasFPowerSeriesOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 E F) (x : E) (r : ℝ≥0∞) :
     Prop where
   r_le : r ≤ p.radius
@@ -79,6 +81,7 @@ structure HasFPowerSeriesOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 
 
 /-- Analogue of `HasFPowerSeriesOnBall` where convergence is required only on a set `s`. We also
 require convergence at `x` as the behavior of this notion is very bad otherwise. -/
+@[mk_iff]
 structure HasFPowerSeriesWithinOnBall (f : E → F) (p : FormalMultilinearSeries 𝕜 E F) (s : Set E)
     (x : E) (r : ℝ≥0∞) : Prop where
   /-- `p` converges on `ball 0 r` -/
@@ -343,7 +346,7 @@ theorem HasFPowerSeriesAt.eventually_eq_zero
     HasFPowerSeriesWithinOnBall f p univ x r ↔ HasFPowerSeriesOnBall f p x r := by
   constructor
   · intro h
-    refine ⟨h.r_le, h.r_pos, fun {y} m ↦ h.hasSum (by simp) m⟩
+    exact ⟨h.r_le, h.r_pos, fun {y} m ↦ h.hasSum (by simp) m⟩
   · intro h
     exact ⟨h.r_le, h.r_pos, fun {y} _ m => h.hasSum m⟩
 
@@ -436,6 +439,97 @@ theorem HasFPowerSeriesAt.coeff_zero (hf : HasFPowerSeriesAt f pf x) (v : Fin 0 
   let ⟨_, hrf⟩ := hf
   hrf.coeff_zero v
 
+section SubsingletonCod
+
+variable [Subsingleton F]
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinOnBall_iff_of_subsingleton_cod :
+    HasFPowerSeriesWithinOnBall f p s x r ↔ 0 < r := by
+  simp [hasFPowerSeriesWithinOnBall_iff, nontriviality]
+
+@[nontriviality]
+theorem hasFPowerSeriesOnBall_iff_of_subsingleton_cod :
+    HasFPowerSeriesOnBall f p x r ↔ 0 < r := by
+  simp [hasFPowerSeriesOnBall_iff, nontriviality]
+
+@[nontriviality]
+theorem HasFPowerSeriesWithinAt.of_subsingleton_cod : HasFPowerSeriesWithinAt f p s x :=
+  ⟨1, by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem HasFPowerSeriesAt.of_subsingleton_cod : HasFPowerSeriesAt f p x :=
+  hasFPowerSeriesWithinAt_univ.mp .of_subsingleton_cod
+
+@[nontriviality]
+theorem AnalyticWithinAt.of_subsingleton_cod : AnalyticWithinAt 𝕜 f s x :=
+  ⟨0, .of_subsingleton_cod⟩
+
+@[nontriviality]
+theorem AnalyticAt.of_subsingleton_cod : AnalyticAt 𝕜 f x :=
+  ⟨0, .of_subsingleton_cod⟩
+
+@[nontriviality]
+theorem AnalyticOn.of_subsingleton_cod : AnalyticOn 𝕜 f s := fun _ _ ↦ .of_subsingleton_cod
+
+@[nontriviality]
+theorem AnalyticOnNhd.of_subsingleton_cod : AnalyticOnNhd 𝕜 f s := fun _ _ ↦ .of_subsingleton_cod
+
+end SubsingletonCod
+
+section SubsingletonDom
+
+variable [Subsingleton E]
+
+theorem HasFPowerSeriesWithinOnBall.of_subsingleton_dom (r_pos : 0 < r) (hp0 : p 0 ![] = f x) :
+    HasFPowerSeriesWithinOnBall f p s x r where
+  r_pos
+  r_le := by simp [nontriviality]
+  hasSum := by
+    rintro y - -
+    obtain rfl : y = 0 := by subsingleton
+    convert hasSum_single 0 _
+    · simp [hp0, ← Pi.zero_def]
+    · intro n hn
+      have := NeZero.mk hn
+      exact (p n).map_zero
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinOnBall_iff_of_subsingleton_dom :
+    HasFPowerSeriesWithinOnBall f p s x r ↔ 0 < r ∧ p 0 ![] = f x := by
+  exact ⟨fun h ↦ ⟨h.r_pos, h.coeff_zero _⟩, fun h ↦ .of_subsingleton_dom h.1 h.2⟩
+
+@[nontriviality]
+theorem hasFPowerSeriesOnBall_iff_of_subsingleton_dom :
+    HasFPowerSeriesOnBall f p x r ↔ 0 < r ∧ p 0 ![] = f x := by
+  simp [← hasFPowerSeriesWithinOnBall_univ, hasFPowerSeriesWithinOnBall_iff_of_subsingleton_dom]
+
+@[nontriviality]
+theorem hasFPowerSeriesWithinAt_iff_of_subsingleton_dom :
+    HasFPowerSeriesWithinAt f p s x ↔ p 0 ![] = f x :=
+  ⟨fun h ↦ h.coeff_zero _, fun h ↦ ⟨1, by simpa [nontriviality]⟩⟩
+
+@[nontriviality]
+theorem hasFPowerSeriesAt_iff_of_subsingleton_dom :
+    HasFPowerSeriesAt f p x ↔ p 0 ![] = f x := by
+  simp [← hasFPowerSeriesWithinAt_univ, nontriviality]
+
+@[nontriviality]
+theorem AnalyticWithinAt.of_subsingleton_dom : AnalyticWithinAt 𝕜 f s x :=
+  ⟨constFormalMultilinearSeries 𝕜 E (f x), by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem AnalyticAt.of_subsingleton_dom : AnalyticAt 𝕜 f x :=
+  ⟨constFormalMultilinearSeries 𝕜 E (f x), by simp [nontriviality]⟩
+
+@[nontriviality]
+theorem AnalyticOn.of_subsingleton_dom : AnalyticOn 𝕜 f s := fun _ _ ↦ .of_subsingleton_dom
+
+@[nontriviality]
+theorem AnalyticOnNhd.of_subsingleton_dom : AnalyticOnNhd 𝕜 f s := fun _ _ ↦ .of_subsingleton_dom
+
+end SubsingletonDom
+
 /-!
 ### Analytic functions
 -/
@@ -474,7 +568,7 @@ lemma AnalyticWithinAt.congr_of_eventuallyEq_insert {f g : E → F} {s : Set E} 
     (hf : AnalyticWithinAt 𝕜 f s x) (hs : g =ᶠ[𝓝[insert x s] x] f) :
     AnalyticWithinAt 𝕜 g s x := by
   apply hf.congr_of_eventuallyEq (nhdsWithin_mono x (subset_insert x s) hs)
-  apply mem_of_mem_nhdsWithin (mem_insert x s) hs
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s) hs
 
 lemma AnalyticWithinAt.congr {f g : E → F} {s : Set E} {x : E}
     (hf : AnalyticWithinAt 𝕜 f s x) (hs : EqOn g f s) (hx : g x = f x) :
@@ -676,11 +770,13 @@ theorem HasFPowerSeriesOnBall.tendsto_partialSum_prod {y : E}
     Tendsto (fun (z : ℕ × E) ↦ p.partialSum z.1 z.2) (atTop ×ˢ 𝓝 y) (𝓝 (f (x + y))) :=
   (hf.hasFPowerSeriesWithinOnBall (s := univ)).tendsto_partialSum_prod hy (by simp)
 
-/-- If a function admits a power series expansion, then it is exponentially close to the partial
+/--
+If a function admits a power series expansion, then it is exponentially close to the partial
 sums of this power series on strict subdisks of the disk of convergence.
 
 This version provides an upper estimate that decreases both in `‖y‖` and `n`. See also
-`HasFPowerSeriesWithinOnBall.uniform_geometric_approx` for a weaker version. -/
+`HasFPowerSeriesWithinOnBall.uniform_geometric_approx` for a weaker version.
+-/
 theorem HasFPowerSeriesWithinOnBall.uniform_geometric_approx' {r' : ℝ≥0}
     (hf : HasFPowerSeriesWithinOnBall f p s x r) (h : (r' : ℝ≥0∞) < r) :
     ∃ a ∈ Ioo (0 : ℝ) 1, ∃ C > 0, ∀ y ∈ Metric.ball (0 : E) r', ∀ n, x + y ∈ insert x s →
@@ -712,11 +808,13 @@ theorem HasFPowerSeriesWithinOnBall.uniform_geometric_approx' {r' : ℝ≥0}
     _ ≤ C * a ^ n * (‖y‖ / r') ^ n := by gcongr ?_ * _; apply hp
     _ ≤ C * (a * (‖y‖ / r')) ^ n := by rw [mul_pow, mul_assoc]
 
-/-- If a function admits a power series expansion, then it is exponentially close to the partial
+/--
+If a function admits a power series expansion, then it is exponentially close to the partial
 sums of this power series on strict subdisks of the disk of convergence.
 
 This version provides an upper estimate that decreases both in `‖y‖` and `n`. See also
-`HasFPowerSeriesOnBall.uniform_geometric_approx` for a weaker version. -/
+`HasFPowerSeriesOnBall.uniform_geometric_approx` for a weaker version.
+-/
 theorem HasFPowerSeriesOnBall.uniform_geometric_approx' {r' : ℝ≥0}
     (hf : HasFPowerSeriesOnBall f p x r) (h : (r' : ℝ≥0∞) < r) :
     ∃ a ∈ Ioo (0 : ℝ) 1, ∃ C > 0, ∀ y ∈ Metric.ball (0 : E) r', ∀ n,

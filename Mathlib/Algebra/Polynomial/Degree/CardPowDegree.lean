@@ -28,7 +28,6 @@ to `q ^ degree p` (where `q ^ degree 0 = 0`) is an absolute value.
 
 @[expose] public section
 
-
 namespace Polynomial
 
 variable {Fq : Type*} [Field Fq] [Fintype Fq]
@@ -37,9 +36,11 @@ open AbsoluteValue
 
 open Polynomial
 
-/-- `cardPowDegree` is the absolute value on `𝔽_q[t]` sending `f` to `q ^ degree f`.
+/--
+`cardPowDegree` is the absolute value on `𝔽_q[t]` sending `f` to `q ^ degree f`.
 
-`cardPowDegree 0` is defined to be `0`. -/
+`cardPowDegree 0` is defined to be `0`.
+-/
 noncomputable def cardPowDegree : AbsoluteValue Fq[X] ℤ :=
   have card_pos : 0 < Fintype.card Fq := Fintype.card_pos_iff.mpr inferInstance
   have pow_pos : ∀ n, 0 < (Fintype.card Fq : ℤ) ^ n := fun n =>
@@ -67,7 +68,7 @@ noncomputable def cardPowDegree : AbsoluteValue Fq[X] ℤ :=
       by_cases hp : p = 0; · simp [hp]
       by_cases hq : q = 0; · simp [hq]
       have hpq : p * q ≠ 0 := mul_ne_zero hp hq
-      simp only [hpq, hp, hq, ite_false, Polynomial.natDegree_mul hp hq, pow_add] }
+      simp [hpq, hp, hq, Polynomial.natDegree_mul hp hq, pow_add] }
 
 theorem cardPowDegree_apply [DecidableEq Fq] (p : Fq[X]) :
     cardPowDegree p = if p = 0 then 0 else (Fintype.card Fq : ℤ) ^ natDegree p := by

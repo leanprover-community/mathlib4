@@ -39,7 +39,7 @@ the property through `turanGraph n r` using the isomorphism provided by the forw
 
 ## References
 
-* https://en.wikipedia.org/wiki/Turán%27s_theorem
+* {url}`https://en.wikipedia.org/wiki/Turán%27s_theorem`
 -/
 
 @[expose] public section
@@ -95,7 +95,7 @@ if it can accommodate such a clique. -/
 theorem not_cliqueFree_of_isTuranMaximal (hn : r ≤ card V) (hG : G.IsTuranMaximal r) :
     ¬G.CliqueFree r := by
   rintro h
-  obtain ⟨K, _, rfl⟩ := exists_subset_card_eq hn
+  obtain ⟨K, -, rfl⟩ := exists_subset_card_eq hn
   obtain ⟨a, -, b, -, hab, hGab⟩ : ∃ a ∈ K, ∃ b ∈ K, a ≠ b ∧ ¬ G.Adj a b := by
     simpa only [isNClique_iff, IsClique, Set.Pairwise, mem_coe, ne_eq, and_true, not_forall,
       exists_prop, exists_and_right] using h K
@@ -293,12 +293,14 @@ theorem isTuranMaximal_iff_nonempty_iso_turanGraph (hr : 0 < r) :
     G.IsTuranMaximal r ↔ Nonempty (G ≃g turanGraph (card V) r) :=
   ⟨fun h ↦ h.nonempty_iso_turanGraph, fun h ↦ isTuranMaximal_of_iso h.some hr⟩
 
-variable {α : Type*} [Fintype α] [Nontrivial α]
+variable {α : Type*} [Fintype α]
 
-lemma isExtremal_top_free_iff_isTuranMaximal :
+lemma isExtremal_top_free_iff_isTuranMaximal [Nonempty α] :
     G.IsExtremal (⊤ : SimpleGraph α).Free ↔ G.IsTuranMaximal (card α - 1) := by
   simp_rw [IsTuranMaximal, IsExtremal,
     Nat.sub_one_add_one Fintype.card_ne_zero, cliqueFree_card_iff_free_top]
+
+variable [Nontrivial α]
 
 lemma isExtremal_top_free_turanGraph :
     (turanGraph n (card α - 1)).IsExtremal (⊤ : SimpleGraph α).Free := by

@@ -20,9 +20,7 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 ## Main definitions
 
 * `NumberField.Units.rank`: the unit rank of the number field `K`.
-
 * `NumberField.Units.fundSystem`: a fundamental system of units of `K`.
-
 * `NumberField.Units.basisModTorsion`: a `ℤ`-basis of `(𝓞 K)ˣ ⧸ (torsion K)`
   as an additive `ℤ`-module.
 
@@ -30,7 +28,6 @@ subgroup is a free `ℤ`-module of rank `card (InfinitePlace K) - 1`.
 
 * `NumberField.Units.rank_modTorsion`: the `ℤ`-rank of `(𝓞 K)ˣ ⧸ (torsion K)` is equal to
   `card (InfinitePlace K) - 1`.
-
 * `NumberField.Units.exist_unique_eq_mul_prod`: **Dirichlet Unit Theorem**. Any unit of `𝓞 K`
   can be written uniquely as the product of a root of unity and powers of the units of the
   fundamental system `fundSystem`.
@@ -160,7 +157,7 @@ theorem log_le_of_logEmbedding_le {r : ℝ} {x : (𝓞 K)ˣ} (hr : 0 ≤ r)
     · refine (sum_le_card_nsmul univ _ _
         (fun w _ ↦ logEmbedding_component_le hr h w)).trans ?_
       rw [nsmul_eq_mul]
-      refine mul_le_mul ?_ le_rfl hr (Fintype.card (InfinitePlace K)).cast_nonneg
+      gcongr
       simp
   · have hyp := logEmbedding_component_le hr h ⟨w, hw⟩
     rw [logEmbedding_component, abs_mul, Nat.abs_cast] at hyp
@@ -186,7 +183,7 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
   · suffices {x : (𝓞 K)ˣ | IsIntegral ℤ (x : K) ∧
         ∀ (φ : K →+* ℂ), ‖φ x‖ ≤ Real.exp ((Fintype.card (InfinitePlace K)) * r)}.Finite by
       refine (Set.Finite.image (logEmbedding K) this).subset ?_
-      rintro _ ⟨⟨x, ⟨_, rfl⟩⟩, hx⟩
+      rintro - ⟨⟨x, ⟨-, rfl⟩⟩, hx⟩
       refine ⟨x, ⟨x.val.prop, (le_iff_le _ _).mp (fun w ↦ (Real.log_le_iff_le_exp ?_).mp ?_)⟩, rfl⟩
       · exact pos_iff.mpr (coe_ne_zero x)
       · rw [mem_closedBall_zero_iff] at hx
@@ -194,7 +191,7 @@ theorem unitLattice_inter_ball_finite (r : ℝ) :
     refine Set.Finite.of_finite_image ?_ (coe_injective K).injOn
     refine (Embeddings.finite_of_norm_le K ℂ
         (Real.exp ((Fintype.card (InfinitePlace K)) * r))).subset ?_
-    rintro _ ⟨x, ⟨⟨h_int, h_le⟩, rfl⟩⟩
+    rintro - ⟨x, ⟨⟨h_int, h_le⟩, rfl⟩⟩
     exact ⟨h_int, h_le⟩
 
 section span_top
@@ -247,9 +244,9 @@ theorem seq_next {x : 𝓞 K} (hx : x ≠ 0) :
   exact ⟨hx', by simp⟩
 
 /-- An infinite sequence of nonzero algebraic integers of `K` satisfying the following properties:
-• `seq n` is nonzero;
-• for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
-• `∣norm (seq n)∣ ≤ B`. -/
+* `seq n` is nonzero;
+* for `w : InfinitePlace K`, `w ≠ w₁ → w (seq n + 1) < w (seq n)`;
+* `∣norm (seq n)∣ ≤ B`. -/
 def seq : ℕ → { x : 𝓞 K // x ≠ 0 }
   | 0 => ⟨1, by simp⟩
   | n + 1 =>
@@ -329,7 +326,7 @@ theorem unitLattice_span_eq_top :
   suffices B.det v ≠ 0 by
     rw [← isUnit_iff_ne_zero, ← Basis.is_basis_iff_det] at this
     rw [← this.2]
-    refine Submodule.span_monotone fun _ ⟨w, hw⟩ ↦ ⟨(exists_unit K w).choose, trivial, hw⟩
+    exact Submodule.span_monotone fun _ ⟨w, hw⟩ ↦ ⟨(exists_unit K w).choose, trivial, hw⟩
   rw [Basis.det_apply]
   -- We use a specific lemma to prove that this determinant is nonzero
   refine det_ne_zero_of_sum_col_lt_diag (fun w ↦ ?_)
@@ -435,25 +432,10 @@ instance : Module.Free ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
 instance : Module.Finite ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) := by
   classical exact Module.Finite.equiv (logEmbeddingEquiv K).symm
 
--- Note that we prove this instance first and then deduce from it the instance
--- `Monoid.FG (𝓞 K)ˣ`, and not the other way around, due to no `Subgroup` version
--- of `Submodule.fg_of_fg_map_of_fg_inf_ker` existing.
-instance : Module.Finite ℤ (Additive (𝓞 K)ˣ) := by
-  rw [Module.finite_def]
-  refine Submodule.fg_of_fg_map_of_fg_inf_ker
-    (MonoidHom.toAdditive (QuotientGroup.mk' (torsion K))).toIntLinearMap ?_ ?_
-  · rw [Submodule.map_top, LinearMap.range_eq_top.mpr
-      (by exact QuotientGroup.mk'_surjective (torsion K)), ← Module.finite_def]
-    infer_instance
-  · rw [inf_of_le_right le_top, AddMonoidHom.coe_toIntLinearMap_ker, MonoidHom.coe_toAdditive_ker,
-      QuotientGroup.ker_mk', Submodule.fg_iff_addSubgroup_fg,
-      AddSubgroup.toIntSubmodule_toAddSubgroup, ← AddGroup.fg_iff_addSubgroup_fg]
-    have : Finite (Subgroup.toAddSubgroup (torsion K)) := (inferInstance : Finite (torsion K))
-    infer_instance
-
-instance : Monoid.FG (𝓞 K)ˣ := by
-  rw [Monoid.fg_iff_add_fg, ← AddGroup.fg_iff_addMonoid_fg, ← Module.Finite.iff_addGroup_fg]
-  infer_instance
+instance : IsMulFG (𝓞 K)ˣ :=
+  have : IsMulFG ((𝓞 K)ˣ ⧸ torsion K) :=
+    isAddFG_additive_iff.mp <| Module.Finite.iff_addGroup_fg.mp inferInstance
+  .of_subgroup_quotient (torsion K)
 
 theorem finrank_modTorsion : finrank ℤ (Additive ((𝓞 K)ˣ ⧸ (torsion K))) = rank K := by
   rw [← LinearEquiv.finrank_eq (logEmbeddingEquiv K).symm, unitLattice_rank]
@@ -500,7 +482,7 @@ theorem fun_eq_repr {x ζ : (𝓞 K)ˣ} {f : Fin (rank K) → ℤ} (hζ : ζ ∈
           rw [h, QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr hζ, one_mul,
             QuotientGroup.mk_prod, ofMul_prod]; rfl
     _ = ∑ i, (f i) • (basisModTorsion K i) := by
-          simp_rw [fundSystem, QuotientGroup.out_eq', ofMul_toMul]
+          simp_rw [fundSystem, QuotientGroup.out_eq, ofMul_toMul]
 
 /-- **Dirichlet Unit Theorem**. Any unit `x` of `𝓞 K` can be written uniquely as the product of
 a root of unity and powers of the units of the fundamental system `fundSystem`. -/
@@ -510,7 +492,7 @@ theorem exist_unique_eq_mul_prod (x : (𝓞 K)ˣ) : ∃! ζe : torsion K × (Fin
   have h_tors : ζ ∈ torsion K := by
     rw [← QuotientGroup.eq_one_iff, QuotientGroup.mk_mul, QuotientGroup.mk_inv, ← ofMul_eq_zero,
       ofMul_mul, ofMul_inv, QuotientGroup.mk_prod, ofMul_prod]
-    simp_rw [QuotientGroup.mk_zpow, ofMul_zpow, fundSystem, QuotientGroup.out_eq']
+    simp_rw [QuotientGroup.mk_zpow, ofMul_zpow, fundSystem, QuotientGroup.out_eq]
     rw [add_eq_zero_iff_eq_neg, neg_neg]
     exact ((basisModTorsion K).sum_repr (Additive.ofMul ↑x)).symm
   refine ⟨⟨⟨ζ, h_tors⟩, ((basisModTorsion K).repr (Additive.ofMul ↑x) : Fin (rank K) → ℤ)⟩, ?_, ?_⟩
@@ -527,7 +509,7 @@ theorem closure_fundSystem_sup_torsion_eq_top :
     Subgroup.closure (Set.range (fundSystem K)) ⊔ torsion K = ⊤ := by
   rw [Subgroup.eq_top_iff', sup_comm]
   intro x
-  obtain ⟨c, rfl, _⟩ := exist_unique_eq_mul_prod K x
+  obtain ⟨c, rfl, -⟩ := exist_unique_eq_mul_prod K x
   exact Subgroup.mul_mem_sup (SetLike.coe_mem c.1) <| Subgroup.prod_mem _
     fun i _ ↦ Subgroup.zpow_mem _ (Subgroup.subset_closure (Set.mem_range_self i)) _
 

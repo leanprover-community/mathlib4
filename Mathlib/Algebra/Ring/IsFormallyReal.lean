@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Artie Khovanov. All rights reserved.
+Copyright (c) 2026 Ari Iustus. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Artie Khovanov
+Authors: Ari Iustus
 -/
 module
 
@@ -13,7 +13,7 @@ import Mathlib.RingTheory.Nilpotent.Basic
 /-!
 # Formally real rings
 
-A ring `R` is *formally real* if, whenever `∑ i, x i ^ 2 = 0`, in fact `x i = 0` for all `i`.
+A ring `R` is _formally real_ if, whenever `∑ i, x i ^ 2 = 0`, in fact `x i = 0` for all `i`.
 
 We define formally real rings in an index-free manner using the inductive predicate
 `IsSumNonzeroSq`, which asserts that an element is a finite sum of squares of nonzero elements.
@@ -21,7 +21,11 @@ A ring is then formally real if `¬ IsSumNonzeroSq 0`.
 
 ## Main declaration
 
-- `IsFormallyReal`: typeclass stating that a ring is formally real.
+* `IsFormallyReal`: typeclass stating that a ring is formally real.
+
+## References
+
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section
@@ -123,7 +127,8 @@ alias of_eq_zero_of_eq_zero_of_mul_self_add := of_eq_zero_of_mul_self_add
 
 instance [Ring R] [LinearOrder R] [IsStrictOrderedRing R] : IsFormallyReal R :=
   of_eq_zero_of_mul_self_of_eq_zero_of_add mul_self_eq_zero.mp <|
-    fun hs₁ hs₂ h ↦ ((add_eq_zero_iff_of_nonneg (IsSumSq.nonneg hs₁) (IsSumSq.nonneg hs₂)).mp h).1
+    fun hs₁ hs₂ h ↦ ((add_eq_zero_iff_of_nonneg_left (IsSumSq.nonneg hs₁)
+      (IsSumSq.nonneg hs₂)).mp h).1
 
 instance [Ring R] [IsFormallyReal R] : IsReduced R := by
   rw [isReduced_iff_pow_one_lt 2 (by lia)]

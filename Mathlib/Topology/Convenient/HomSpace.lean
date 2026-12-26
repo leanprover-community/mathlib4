@@ -26,8 +26,8 @@ topological spaces `Y`, `Z` and `T`.
 
 ## References
 
-* [Martín Escardó, Jimmie Lawson and Alex Simpson, *Comparing Cartesian closed
-  categories of (core) compactly generated spaces*][escardo-lawson-simpson-2004]
+* {cite "escardo-lawson-simpson-2004"}[M. Escardó, J. Lawson, A. Simpson,
+  _Comparing Cartesian closed categories of (core) compactly generated spaces_]
 -/
 universe v v' v'' t u
 

@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false # no later step needs git credentials
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -108,16 +108,30 @@ jobs:
           SHA=$(gh api repos/leanprover-community/mathlib-ci/commits/HEAD --jq '.sha')
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
+      # This is the only mathlib-ci ref the workflow bumps. Anything that should follow mathlib-ci
+      # must be used from the get-mathlib-ci checkout (`uses: ./ci-tools/.github/actions/<name>`).
+      # A `leanprover-community/mathlib-ci/...@<sha>` pin in a workflow file can't be bumped from
+      # here: the app has no `workflows` permission, so GitHub would refuse the push.
+      # validate_mathlib_ci_paths.yml allows such pins only for the actions it lists.
       - name: Update mathlib-ci ref in get-mathlib-ci action
         if: ${{ !contains(steps.PR.outputs.pr_labels, 'ready-to-merge') }}
         id: update-mathlib-ci-ref
+        env:
+          NEW_SHA: ${{ steps.mathlib-ci-sha.outputs.sha }}
         run: |
-          sed -i "s|^\( *default: \)[0-9a-f]\{40\}|\1${{ steps.mathlib-ci-sha.outputs.sha }}|" \
-            .github/actions/get-mathlib-ci/action.yml
-          if git diff --quiet .github/actions/get-mathlib-ci/action.yml; then
+          ACTION=.github/actions/get-mathlib-ci/action.yml
+          # The pin on master, where the PR's diff starts.
+          OLD_SHA=$(sed -n 's|^ *default: \([0-9a-f]\{40\}\).*|\1|p' "$ACTION")
+          sed -i "s|^\( *default: \)[0-9a-f]\{40\}|\1${NEW_SHA}|" "$ACTION"
+          if git diff --quiet "$ACTION"; then
             echo "modified=false" >> "$GITHUB_OUTPUT"
           else
             echo "modified=true" >> "$GITHUB_OUTPUT"
+            # The PR's diff shows only the new hash: link to the mathlib-ci changes behind it.
+            if [[ "$OLD_SHA" =~ ^[0-9a-f]{40}$ && "$NEW_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              url="https://github.com/leanprover-community/mathlib-ci/compare/${OLD_SHA}...${NEW_SHA}"
+              echo "mathlib_ci_note=It also moves \`mathlib-ci\` from \`${OLD_SHA:0:7}\` to \`${NEW_SHA:0:7}\`: [these changes]($url) run in mathlib4's CI, some of them with secrets." >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Download the updated manifest and toolchain
@@ -251,7 +265,7 @@ jobs:
 
       - name: Create Pull Request
         if: ${{ steps.pr-title.outcome == 'success' }}
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           # this needs to be set, otherwise the last person who edited the `cron` line may get tagged
           author: "mathlib-update-dependencies[bot] <258990618+mathlib-update-dependencies[bot]@users.noreply.github.com>"
@@ -268,6 +282,8 @@ jobs:
           title: "${{ env.pr_title }}"
           body: |
             This PR updates the Mathlib dependencies.
+
+            ${{ steps.update-mathlib-ci-ref.outputs.mathlib_ci_note }}
 
             It is not merged automatically: a maintainer should look at what the new
             dependency revisions bring in before sending it to bors.

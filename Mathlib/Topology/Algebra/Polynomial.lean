@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Polynomial.Vieta
 
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polynomials and limits
 
@@ -38,7 +35,6 @@ Polynomial, continuity
 -/
 
 public section
-
 
 open IsAbsoluteValue Filter
 
@@ -158,7 +154,7 @@ section Roots
 
 open Polynomial NNReal
 
-variable {F K : Type*} [CommRing F] [NormedField K]
+variable {F K : Type*} [CommRing F] [SeminormedCommRing K] [IsDomain K]
 
 /-- Nonzero polynomials are nonzero away from a codiscrete set. -/
 lemma eventually_eval_ne_zero_codiscrete [IsDomain F] [TopologicalSpace F] [T1Space F]
@@ -176,6 +172,8 @@ theorem eq_one_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (hB : B < 0) (h1
     obtain ⟨z, hz⟩ := card_pos_iff_exists_mem.mp hB.pos
     exact le_trans (norm_nonneg _) (h3 z hz))
 
+variable [NormOneClass K]
+
 theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 : p.Monic)
     (h2 : Splits (p.map f)) (h3 : ∀ z ∈ (map f p).roots, ‖z‖ ≤ B) :
     ‖(map f p).coeff i‖ ≤ B ^ (p.natDegree - i) * p.natDegree.choose i := by
@@ -187,18 +185,17 @@ theorem coeff_le_of_roots_le {p : F[X]} {f : F →+* K} {B : ℝ} (i : ℕ) (h1 
   obtain hi | hi := lt_or_ge (map f p).natDegree i
   · rw [coeff_eq_zero_of_natDegree_lt hi, norm_zero]
     positivity
-  rw [coeff_eq_esymm_roots_of_splits h2 hi, (h1.map _).leadingCoeff,
-    one_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+  grw [coeff_eq_esymm_roots_of_splits h2 hi, (h1.map _).leadingCoeff,
+    one_mul, norm_mul_le, norm_pow_le, norm_neg, norm_one, one_pow, one_mul]
   apply ((norm_multiset_sum_le _).trans <| sum_le_card_nsmul _ _ fun r hr => _).trans
   · rw [Multiset.map_map, card_map, card_powersetCard, ← Splits.natDegree_eq_card_roots h2,
       Nat.choose_symm hi, mul_comm, nsmul_eq_mul]
   intro r hr
   simp_rw [Multiset.mem_map] at hr
-  obtain ⟨_, ⟨s, hs, rfl⟩, rfl⟩ := hr
+  obtain ⟨-, ⟨s, hs, rfl⟩, rfl⟩ := hr
   rw [mem_powersetCard] at hs
   lift B to ℝ≥0 using hB
-  rw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, ← nnNormHom_apply, ← MonoidHom.coe_ofClass,
-    MonoidHom.map_multiset_prod]
+  grw [← coe_nnNorm, ← NNReal.coe_pow, NNReal.coe_le_coe, Multiset.nnNorm_prod_le]
   refine (prod_le_pow_card _ B fun x hx => ?_).trans_eq (by rw [card_map, hs.2])
   obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hx
   exact h3 z (mem_of_le hs.1 hz)
@@ -222,6 +219,31 @@ theorem coeff_bdd_of_roots_le {B : ℝ} {d : ℕ} (f : F →+* K) {p : F[X]} (h1
     refine le_trans ?_ (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (le_max_right B 1)) ?_)
     · split_ifs <;> simp
     · exact mod_cast Nat.succ_le_iff.mpr (Nat.choose_pos (d.div_le_self 2))
+
+section AbsoluteValue
+
+variable {R S : Type*} [CommRing R] [IsDomain R] [CommRing S]
+  [LinearOrder S] [IsStrictOrderedRing S]
+
+theorem le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S} {p : R[X]}
+    (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ) (h : ρ ≤ abv m) :
+    abv p.leadingCoeff * (abv m - ρ) ^ p.natDegree ≤ abv (p.eval m) := by
+  rw [hsplit.eval_eq_prod_roots, map_mul, map_multiset_prod, Multiset.map_map,
+    hsplit.natDegree_eq_card_roots, ← Multiset.prod_replicate, ← Multiset.map_const]
+  gcongr
+  refine Multiset.prod_map_le_prod_map₀ _ _ (by grind) ?_
+  intro x hx
+  grind [AbsoluteValue.le_sub abv m x]
+
+theorem pow_le_abv_eval_of_roots_le (abv : AbsoluteValue R S) (m : R) {ρ : S}
+    {p : R[X]} {d : ℕ} (hsplit : p.Splits) (hroots : ∀ x ∈ p.roots, abv x ≤ ρ)
+    (hm : ρ + 1 ≤ abv m) (hlc : 1 ≤ abv p.leadingCoeff) (hd : d ≤ p.natDegree) :
+    (abv m - ρ) ^ d ≤ abv (p.eval m) := by
+  have hρ : 1 ≤ abv m - ρ := by grind
+  grw [← le_abv_eval_of_roots_le abv m hsplit hroots (by grind), ← hlc, one_mul,
+    pow_le_pow_right₀ hρ hd]
+
+end AbsoluteValue
 
 end Roots
 

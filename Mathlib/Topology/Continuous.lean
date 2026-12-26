@@ -75,9 +75,11 @@ theorem ContinuousAt.preimage_mem_nhds {t : Set Y} (h : ContinuousAt f x)
     (ht : t ∈ 𝓝 (f x)) : f ⁻¹' t ∈ 𝓝 x :=
   h ht
 
-/-- If `f x ∈ s ∈ 𝓝 (f x)` for continuous `f`, then `f y ∈ s` near `x`.
+/--
+If `f x ∈ s ∈ 𝓝 (f x)` for continuous `f`, then `f y ∈ s` near `x`.
 
-This is essentially `Filter.Tendsto.eventually_mem`, but infers in more cases when applied. -/
+This is essentially `Filter.Tendsto.eventually_mem`, but infers in more cases when applied.
+-/
 theorem ContinuousAt.eventually_mem {f : X → Y} {x : X} (hf : ContinuousAt f x) {s : Set Y}
     (hs : s ∈ 𝓝 (f x)) : ∀ᶠ y in 𝓝 x, f y ∈ s :=
   hf hs
@@ -123,7 +125,7 @@ theorem Continuous.comp' {g : Y → Z} (hg : Continuous g) (hf : Continuous f) :
 
 @[fun_prop]
 theorem Continuous.iterate {f : X → X} (h : Continuous f) (n : ℕ) : Continuous f^[n] :=
-  Nat.recOn n continuous_id fun _ ihn => ihn.comp h
+  Nat.recOn n continuous_id fun _ ihn => h.comp ihn
 
 nonrec theorem ContinuousAt.comp {g : Y → Z} (hg : ContinuousAt g (f x))
     (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x :=
@@ -133,7 +135,35 @@ nonrec theorem ContinuousAt.comp {g : Y → Z} (hg : ContinuousAt g (f x))
 theorem ContinuousAt.comp' {g : Y → Z} {x : X} (hg : ContinuousAt g (f x))
     (hf : ContinuousAt f x) : ContinuousAt (fun x => g (f x)) x := ContinuousAt.comp hg hf
 
-/-- See note [comp_of_eq lemmas] -/
+library_note «comp_of_eq lemmas» /--
+Lean's elaborator has trouble elaborating applications of lemmas that state that the composition of
+two functions satisfy some property at a point, like `ContinuousAt.comp` / `ContDiffAt.comp` and
+`ContMDiffWithinAt.comp`. The reason is that a lemma like this looks like
+`ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x`.
+Since Lean's elaborator elaborates the arguments from left-to-right, when you write `hg.comp hf`,
+the elaborator will try to figure out _both_ `f` and `g` from the type of `hg`. It tries to figure
+out `f` just from the point where `g` is continuous. For example, if `hg : ContinuousAt g (a, x)`
+then the elaborator will assign `f` to the function `Prod.mk a`, since in that case `f x = (a, x)`.
+This is undesirable in most cases where `f` is not a variable. There are some ways to work around
+this, for example by giving `f` explicitly, or to force Lean to elaborate `hf` before elaborating
+`hg`, but this is annoying.
+Another better solution is to reformulate composition lemmas to have the following shape
+`ContinuousAt g y → ContinuousAt f x → f x = y → ContinuousAt (g ∘ f) x`.
+This is even useful if the proof of `f x = y` is `rfl`.
+The reason that this works better is because the type of `hg` doesn't mention `f`.
+Only after elaborating the two `ContinuousAt` arguments, Lean will try to unify `f x` with `y`,
+which is often easy after having chosen the correct functions for `f` and `g`.
+Here is an example that shows the difference:
+```code lean
+example [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} (f : X → X → Y)
+    (hf : ContinuousAt (Function.uncurry f) (x₀, x₀)) :
+    ContinuousAt (fun x ↦ f x x) x₀ :=
+  -- hf.comp (continuousAt_id.prod continuousAt_id) -- type mismatch
+  -- hf.comp_of_eq (continuousAt_id.prod continuousAt_id) rfl -- works
+```
+-/
+
+/-- See {library_note}`comp_of_eq lemmas` -/
 theorem ContinuousAt.comp_of_eq {g : Y → Z} (hg : ContinuousAt g y)
     (hf : ContinuousAt f x) (hy : f x = y) : ContinuousAt (g ∘ f) x := by subst hy; exact hg.comp hf
 
@@ -179,7 +209,7 @@ theorem continuousAt_id' (y) : ContinuousAt (fun x : X => x) y := continuousAt_i
 
 theorem ContinuousAt.iterate {f : X → X} (hf : ContinuousAt f x) (hx : f x = x) (n : ℕ) :
     ContinuousAt f^[n] x :=
-  Nat.recOn n continuousAt_id fun _n ihn ↦ ihn.comp_of_eq hf hx
+  Nat.recOn n continuousAt_id fun _n ihn ↦ hf.comp_of_eq ihn (Function.iterate_fixed hx _)
 
 theorem continuous_iff_isClosed : Continuous f ↔ ∀ s, IsClosed s → IsClosed (f ⁻¹' s) :=
   continuous_def.trans <| compl_surjective.forall.trans <| by
@@ -253,7 +283,7 @@ theorem tendsto_lift'_closure_nhds (hf : Continuous f) (x : X) :
   (hf.tendsto x).lift'_closure hf
 
 /-!
-### Function with dense range
+## Function with dense range
 -/
 
 section DenseRange
@@ -342,46 +372,48 @@ ways to formulate the continuity of operations. Some are more convenient than ot
 Note: for the most part this note also applies to other properties
 (`Measurable`, `Differentiable`, `ContinuousOn`, ...).
 
-### The traditional way
+# The traditional way
 As an example, let's look at addition `(+) : M → M → M`. We can state that this is continuous
 in different definitionally equal ways (omitting some typing information)
+
 * `Continuous (fun p ↦ p.1 + p.2)`;
 * `Continuous (Function.uncurry (+))`;
 * `Continuous ↿(+)`. (`↿` is notation for recursively uncurrying a function)
 
 However, lemmas with this conclusion are not nice to use in practice because
 1. They confuse the elaborator. The following example fails, because of limitations in the
-  elaboration process.
-  ```
-  variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp _
+   elaboration process.
+   ```code lean
+   variable {M : Type*} [Add M] [TopologicalSpace M] [ContinuousAdd M]
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp _
 
-  -- This example used to fail, but would be accepted if you wrote is as
-  -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
-  example : Continuous (fun x : M ↦ x + x) :=
-    continuous_add.comp (continuous_id.prodMk continuous_id)
-  ```
+   -- This example used to fail, but would be accepted if you wrote is as
+   -- `continuous_add.comp (continuous_id.prodMk continuous_id :)`.
+   example : Continuous (fun x : M ↦ x + x) :=
+     continuous_add.comp (continuous_id.prodMk continuous_id)
+   ```
 
 2. If the operation has more than 2 arguments, they are impractical to use, because in your
-  application the arguments in the domain might be in a different order or associated differently.
+   application the arguments in the domain might be in a different order or associated differently.
 
-### The convenient way
+# The convenient way
 
 A much more convenient way to write continuity lemmas is like `Continuous.add`:
-```
+```code lean
 Continuous.add {f g : X → M} (hf : Continuous f) (hg : Continuous g) :
   Continuous (f + g)
 ```
 The conclusion can be `Continuous (fun x ↦ f x + g x)`, which is definitionally equal.
 This has the following advantages
+
 * It supports projection notation, so is shorter to write.
 * `Continuous.add _ _` is recognized correctly by the elaborator and gives useful new goals.
 * It works generally, since the domain is a variable.
   (Having a domain `Y × Z` would be less convenient in general.)
 
 As an example for a unary operation, we have `Continuous.neg`.
-```
+```code lean
 Continuous.neg {f : X → G} (hf : Continuous f) : Continuous (-f)
 ```
 For unary functions, the elaborator is not confused when applying the traditional lemma
@@ -389,75 +421,47 @@ For unary functions, the elaborator is not confused when applying the traditiona
 `hf.neg.neg.neg` with `continuous_neg.comp <| continuous_neg.comp <| continuous_neg.comp hf`).
 
 As a harder example, consider an operation of the following type:
-```
+```code lean
 def strans {x : F} (γ γ' : Path x x) (t₀ : I) : Path x x
 ```
 The precise definition is not important, only its type.
 The correct continuity principle for this operation is something like this:
-```
+```code lean
 {f : X → F} {γ γ' : ∀ x, Path (f x) (f x)} {t₀ s : X → I}
   (hγ : Continuous ↿γ) (hγ' : Continuous ↿γ')
   (ht : Continuous t₀) (hs : Continuous s) :
   Continuous (fun x ↦ strans (γ x) (γ' x) (t x) (s x))
 ```
-Note that *all* arguments of `strans` are indexed over `X`, even the basepoint `x`, and the last
+Note that _all_ arguments of `strans` are indexed over `X`, even the basepoint `x`, and the last
 argument `s` that arises since `Path x x` has a coercion to `I → F`. The paths `γ` and `γ'` (which
 are unary functions from `I`) become binary functions in the continuity lemma.
 
-### Summary
+# Summary
 * Make sure that your continuity lemmas are stated in the most general way, and in a convenient
   form. That means that:
-  - The conclusion has a variable `X` as domain (not something like `Y × Z`);
-  - Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
-  - All `n`-ary function arguments are replaced by `n+1`-ary functions
+  * The conclusion has a variable `X` as domain (not something like `Y × Z`);
+  * Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
+  * All `n`-ary function arguments are replaced by `n+1`-ary functions
     (`f : Y → Z` becomes `f : X → Y → Z`);
-  - All (relevant) arguments have continuity assumptions, and perhaps there are additional
+  * All (relevant) arguments have continuity assumptions, and perhaps there are additional
     assumptions needed to make the operation continuous;
-  - The function in the conclusion is fully applied.
-* These remarks are mostly about the format of the *conclusion* of a continuity lemma.
+  * The function in the conclusion is fully applied.
+* These remarks are mostly about the format of the _conclusion_ of a continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.
 
-### Functions with discontinuities
+# Functions with discontinuities
 
 In some cases, you want to work with discontinuous functions, and in certain expressions they are
 still continuous. For example, consider the fractional part of a number, `Int.fract : ℝ → ℝ`.
 In this case, you want to add conditions to when a function involving `fract` is continuous, so you
 get something like this: (assumption `hf` could be weakened, but the important thing is the shape
 of the conclusion)
-```
+```code lean
 lemma ContinuousOn.comp_fract {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → ℝ → Y} {g : X → ℝ} (hf : Continuous ↿f) (hg : Continuous g) (h : ∀ s, f s 0 = f s 1) :
     Continuous (fun x ↦ f x (fract (g x)))
 ```
 With `ContinuousAt` you can be even more precise about what to prove in case of discontinuities,
 see e.g. `ContinuousAt.comp_div_cases`.
--/
-
-library_note «comp_of_eq lemmas» /--
-Lean's elaborator has trouble elaborating applications of lemmas that state that the composition of
-two functions satisfy some property at a point, like `ContinuousAt.comp` / `ContDiffAt.comp` and
-`ContMDiffWithinAt.comp`. The reason is that a lemma like this looks like
-`ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x`.
-Since Lean's elaborator elaborates the arguments from left-to-right, when you write `hg.comp hf`,
-the elaborator will try to figure out *both* `f` and `g` from the type of `hg`. It tries to figure
-out `f` just from the point where `g` is continuous. For example, if `hg : ContinuousAt g (a, x)`
-then the elaborator will assign `f` to the function `Prod.mk a`, since in that case `f x = (a, x)`.
-This is undesirable in most cases where `f` is not a variable. There are some ways to work around
-this, for example by giving `f` explicitly, or to force Lean to elaborate `hf` before elaborating
-`hg`, but this is annoying.
-Another better solution is to reformulate composition lemmas to have the following shape
-`ContinuousAt g y → ContinuousAt f x → f x = y → ContinuousAt (g ∘ f) x`.
-This is even useful if the proof of `f x = y` is `rfl`.
-The reason that this works better is because the type of `hg` doesn't mention `f`.
-Only after elaborating the two `ContinuousAt` arguments, Lean will try to unify `f x` with `y`,
-which is often easy after having chosen the correct functions for `f` and `g`.
-Here is an example that shows the difference:
-```
-example [TopologicalSpace X] [TopologicalSpace Y] {x₀ : X} (f : X → X → Y)
-    (hf : ContinuousAt (Function.uncurry f) (x₀, x₀)) :
-    ContinuousAt (fun x ↦ f x x) x₀ :=
-  -- hf.comp (continuousAt_id.prod continuousAt_id) -- type mismatch
-  -- hf.comp_of_eq (continuousAt_id.prod continuousAt_id) rfl -- works
-```
 -/

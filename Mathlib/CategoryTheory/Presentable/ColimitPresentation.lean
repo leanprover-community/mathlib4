@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Presentable.Finite
 
 ## Main definition
 
-- `CategoryTheory.Limits.ColimitPresentation.bind`: Given a colimit presentation of `X` and
+* `CategoryTheory.Limits.ColimitPresentation.bind`: Given a colimit presentation of `X` and
   colimit presentations of the components, this is the colimit presentation over the sigma type.
 -/
 

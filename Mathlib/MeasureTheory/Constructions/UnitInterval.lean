@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The canonical measure on the unit interval
 
@@ -124,7 +121,6 @@ lemma volume_Ioc : volume (Ioc x y) = .ofReal (y - x) := by
 lemma volume_uIoc : volume (uIoc x y) = edist y x := by
   simp only [uIoc, volume_apply, image_subtypeVal_Ioc, Icc.coe_inf, Icc.coe_sup, Real.volume_Ioc,
     max_sub_min_eq_abs, edist_dist, Subtype.dist_eq, Real.dist_eq]
-
 
 @[simp]
 lemma volume_Ioo : volume (Ioo x y) = .ofReal (y - x) := by

@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
 public import Mathlib.Topology.Sheaves.Sheaf
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Coverings and sieves; from sheaves on sites and sheaves on spaces
 
@@ -24,7 +21,6 @@ induce cover-preserving functors, and that open embeddings induce continuous fun
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -97,13 +93,13 @@ theorem mem_grothendieckTopology :
     Sieve.generate (presieveOfCovering U) ∈ Opens.grothendieckTopology X (iSup U) := by
   intro x hx
   obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp hx
-  exact ⟨U i, Opens.leSupr U i, ⟨U i, 𝟙 _, Opens.leSupr U i, ⟨i, rfl⟩, Category.id_comp _⟩, hxi⟩
+  exact ⟨U i, Opens.leISup U i, ⟨U i, 𝟙 _, Opens.leISup U i, ⟨i, rfl⟩, Category.id_comp _⟩, hxi⟩
 
 /-- An index `i : ι` can be turned into a dependent pair `(V, f)`, where `V` is an open set and
 `f : V ⟶ iSup U` is a member of `presieveOfCovering U f`.
 -/
 def homOfIndex (i : ι) : Σ V, { f : V ⟶ iSup U // presieveOfCovering U f } :=
-  ⟨U i, Opens.leSupr U i, i, rfl⟩
+  ⟨U i, Opens.leISup U i, i, rfl⟩
 
 /-- By using the axiom of choice, a dependent pair `(V, f)` where `f : V ⟶ iSup U` is a member of
 `presieveOfCovering U f` can be turned into an index `i : ι`, such that `V = U i`.
@@ -127,9 +123,9 @@ theorem coverDense_iff_isBasis [Category* ι] (B : ι ⥤ Opens X) :
     B.IsCoverDense (Opens.grothendieckTopology X) ↔ Opens.IsBasis (Set.range B.obj) := by
   rw [Opens.isBasis_iff_nbhd]
   constructor
-  · intro hd U x hx; rcases hd.is_cover U x hx with ⟨V, f, ⟨i, f₁, f₂, _⟩, hV⟩
+  · intro hd U x hx; rcases hd.is_cover U x hx with ⟨V, f, ⟨i, f₁, f₂, -⟩, hV⟩
     exact ⟨B.obj i, ⟨i, rfl⟩, f₁.le hV, f₂.le⟩
-  intro hb; constructor; intro U x hx; rcases hb hx with ⟨_, ⟨i, rfl⟩, hx, hi⟩
+  intro hb; constructor; intro U x hx; rcases hb hx with ⟨-, ⟨i, rfl⟩, hx, hi⟩
   exact ⟨B.obj i, ⟨⟨hi⟩⟩, ⟨⟨i, 𝟙 _, ⟨⟨hi⟩⟩, rfl⟩⟩, hx⟩
 
 theorem coverDense_inducedFunctor {B : ι → Opens X} (h : Opens.IsBasis (Set.range B)) :
@@ -151,16 +147,15 @@ theorem Topology.IsOpenEmbedding.compatiblePreserving (hf : IsOpenEmbedding f) :
   apply compatiblePreservingOfDownwardsClosed
   intro U V i
   refine ⟨(Opens.map f).obj V, eqToIso <| Opens.ext <| Set.image_preimage_eq_of_subset fun x h ↦ ?_⟩
-  obtain ⟨_, _, rfl⟩ := i.le h
+  obtain ⟨-, -, rfl⟩ := i.le h
   exact ⟨_, rfl⟩
 
 theorem IsOpenMap.coverPreserving (hf : IsOpenMap f) :
     CoverPreserving (Opens.grothendieckTopology X) (Opens.grothendieckTopology Y) hf.functor := by
   constructor
-  rintro U S hU _ ⟨x, hx, rfl⟩
+  rintro U S hU - ⟨x, hx, rfl⟩
   obtain ⟨V, i, hV, hxV⟩ := hU x hx
   exact ⟨_, hf.functor.map i, ⟨_, i, 𝟙 _, hV, rfl⟩, Set.mem_image_of_mem f hxV⟩
-
 
 lemma Topology.IsOpenEmbedding.functor_isContinuous (h : IsOpenEmbedding f) :
     h.functor.IsContinuous (Opens.grothendieckTopology X)

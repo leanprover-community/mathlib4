@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPowerSeries.Inverse
-public import Mathlib.RingTheory.MvPowerSeries.Trunc
+public import Mathlib.RingTheory.MvPowerSeries.Rename
 
 /-!
 # Formal partial derivatives of multivariate power series
@@ -20,18 +20,18 @@ See also `PowerSeries.derivative` for the univariate setting.
 
 ## Main definitions
 
-- `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
+* `MvPowerSeries.pderiv R i`: the formal partial derivative with respect to `i`, as a derivation.
 
 ## Main results
 
-- `MvPowerSeries.coeff_pderiv`: coefficient formula
+* `MvPowerSeries.coeff_pderiv`: coefficient formula
   `coeff n (pderiv R i f) = coeff (n + single i 1) f * (n i + 1)`.
-- `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
-- `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
-- `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
+* `MvPowerSeries.pderiv_coe`: compatibility with `MvPolynomial.pderiv`.
+* `MvPowerSeries.trunc_pderiv`: truncation commutes with partial differentiation.
+* `MvPowerSeries.pderiv.ext`: a power series is determined by its constant term and its partial
   derivatives.
-- `MvPowerSeries.pderiv_pow`: power rule.
-- `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
+* `MvPowerSeries.pderiv_pow`: power rule.
+* `MvPowerSeries.pderiv_inv`, `MvPowerSeries.pderiv_inv'`: derivative of an inverse.
 -/
 
 @[expose] public section
@@ -40,7 +40,7 @@ namespace MvPowerSeries
 
 open MvPolynomial Finsupp
 
-variable {σ R : Type*}
+variable {σ τ R S : Type*}
 
 section Semiring
 
@@ -71,7 +71,7 @@ end Semiring
 
 section CommSemiring
 
-variable [CommSemiring R]
+variable [CommSemiring R] [CommSemiring S]
 
 private theorem pderivFun_coe {i : σ} (f : MvPolynomial σ R) :
     (f : MvPowerSeries σ R).pderivFun i = f.pderiv i := by
@@ -131,6 +131,11 @@ theorem coeff_pderiv {i : σ} (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
 theorem pderiv_coe {i : σ} (f : MvPolynomial σ R) :
     pderiv i (f : MvPowerSeries σ R) = MvPolynomial.pderiv i f := pderivFun_coe f
 
+theorem pderiv_map {φ : R →+* S} {f : MvPowerSeries σ R} {i : σ} :
+    pderiv i (map φ f) = map φ (pderiv i f) := by
+  ext n
+  simp [coeff_pderiv]
+
 @[simp]
 theorem pderiv_X_self {i : σ} : pderiv i (X i) = (1 : MvPowerSeries σ R) := by
   classical
@@ -143,12 +148,12 @@ theorem pderiv_X_of_ne {i j : σ} (h : j ≠ i) : pderiv i (X j) = (0 : MvPowerS
   classical
   ext n
   simpa only [coeff_pderiv, coeff_X, boole_mul, coeff_zero] using
-    ite_eq_right (ne_iff.mpr ⟨i, by grind [Finsupp.add_apply]⟩)
+    ite_eq_right (ne_iff.mpr ⟨i, by grind⟩)
 
 theorem pderiv_X [DecidableEq σ] (i j : σ) :
     pderiv i (X j) = Pi.single (M := fun _ => MvPowerSeries σ R) i 1 j := by
   by_cases h : i = j
-  · subst h; simp only [pderiv_X_self, Pi.single_eq_same]
+  · subst h; simp
   · grind [pderiv_X_of_ne]
 
 theorem trunc_pderiv [DecidableEq σ] {i : σ} (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
@@ -160,12 +165,25 @@ theorem pderiv_pow {i : σ} (g : MvPowerSeries σ R) (n : ℕ) :
     pderiv i (g ^ n) = n * g ^ (n - 1) * pderiv i g := by
   rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, mul_assoc]
 
+/-- Renaming the variables along an injective map commutes with partial differentiation. -/
+lemma pderiv_rename {f : σ → τ} (hf : Function.Injective f) [Filter.TendstoCofinite f]
+    (x : σ) (p : MvPowerSeries σ R) :
+    pderiv (f x) (rename f p) = rename f (pderiv x p) := by
+  lift f to σ ↪ τ using hf
+  ext n
+  by_cases hn : n ∈ Set.range (mapDomain f)
+  · obtain ⟨m, rfl⟩ := hn
+    simp [coeff_pderiv, ← embDomain_eq_mapDomain, ← embDomain_single, ← embDomain_add]
+  · simp_all [coeff_pderiv, coeff_rename_eq_zero, mem_range_mapDomain_iff _ f.injective]
+
 end CommSemiring
 
-/-- If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
+/--
+If `f` and `g` have the same constant term and all partial derivatives, then they are equal.
 
 The `CommRing` assumption is needed because the proof uses `smul_right_inj`, which requires
-cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice. -/
+cancellation of addition in `R`; `IsAddTorsionFree` alone does not suffice.
+-/
 theorem pderiv.ext [CommRing R] [HasUniqueDiv R] {f g : MvPowerSeries σ R}
     (hD : ∀ i, pderiv i f = pderiv i g) (hc : constantCoeff f = constantCoeff g) : f = g := by
   ext n

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -14,9 +14,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 /-!
 # Projective objects and categories with enough projectives
 
-An object `P` is called *projective* if every morphism out of `P` factors through every epimorphism.
+An object `P` is called _projective_ if every morphism out of `P` factors through every epimorphism.
 
-A category `C` *has enough projectives* if every object admits an epimorphism from some
+A category `C` _has enough projectives_ if every object admits an epimorphism from some
 projective object.
 
 `CategoryTheory.Projective.over X` picks an arbitrary such projective object, and
@@ -30,7 +30,6 @@ Given a morphism `f : X ⟶ Y`, `CategoryTheory.Projective.left f` is a projecti
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory Limits Opposite
@@ -42,7 +41,7 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C]
 
 /--
-An object `P` is called *projective* if every morphism out of `P` factors through every epimorphism.
+An object `P` is called _projective_ if every morphism out of `P` factors through every epimorphism.
 -/
 class Projective (P : C) : Prop where
   factors : ∀ {E X : C} (f : P ⟶ X) (e : E ⟶ X) [Epi e], ∃ f', f' ≫ e = f
@@ -137,10 +136,9 @@ instance {β : Type v} (g : β → C) [HasZeroMorphisms C] [HasBiproduct g] [∀
 
 theorem projective_iff_preservesEpimorphisms_coyoneda_obj (P : C) :
     Projective P ↔ (coyoneda.obj (op P)).PreservesEpimorphisms :=
-  ⟨fun hP =>
+  ⟨fun _ =>
     ⟨fun f _ =>
       (epi_iff_surjective _).2 fun g =>
-        have : Projective (unop (op P)) := hP
         ⟨factorThru g f, factorThru_comp _ _⟩⟩,
     fun _ =>
     ⟨fun f e _ =>
@@ -179,7 +177,8 @@ def syzygies : C := over (kernel f)
 
 instance : Projective (syzygies f) := inferInstanceAs (Projective (over _))
 
-/-- When `C` has enough projectives,
+/--
+When `C` has enough projectives,
 `Projective.d f : Projective.syzygies f ⟶ X` is the composition
 `π (kernel f) ≫ kernel.ι f`.
 

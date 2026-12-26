@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Logic.Embedding.Set
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalences on embeddings
 
@@ -18,7 +15,6 @@ embeddings from smaller ones.
 -/
 
 @[expose] public section
-
 
 open Function.Embedding
 
@@ -33,7 +29,7 @@ def sumEmbeddingEquivProdEmbeddingDisjoint {α β γ : Type*} :
       rintro _ ⟨a, h⟩ ⟨b, rfl⟩
       simp only at h
       have : Sum.inl a = Sum.inr b := f.injective h
-      simp only [reduceCtorEq] at this⟩
+      simp at this⟩
   invFun := fun ⟨⟨f, g⟩, disj⟩ =>
     ⟨fun x =>
       match x with

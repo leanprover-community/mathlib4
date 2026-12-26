@@ -30,6 +30,7 @@ For a group `G` acting smoothly on `M`, we define `Diffeomorph.smul`, scalar mul
 fixed `g : G` as a diffeomorphism of `M` (in analogy to `Homeomorph.smul`).
 
 See also:
+
 * `ContMDiffMul I n G` for continuous differentiability of multiplication `G × G → G` in a single
   type `G`,
 * `ContinuousSMul G M` for continuity of an action `G × M → M`,

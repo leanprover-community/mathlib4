@@ -104,7 +104,7 @@ lemma linearMap_eq_iff_of_eq_span {V : Submodule R M} (f g : V →ₗ[R] N)
     f = g ↔ ∀ (s : S), f ⟨s, by simpa only [hV] using! subset_span (by simp)⟩ =
       g ⟨s, by simpa only [hV] using! subset_span (by simp)⟩ := by
   constructor
-  · rintro rfl _
+  · rintro rfl -
     rfl
   · intro h
     subst hV
@@ -245,7 +245,7 @@ theorem span_singleton_eq_span_singleton {R M : Type*} [Ring R] [IsDomain R] [Ad
       simpa only [mul_smul, one_smul]
     · rw [← hb] at hy
       apply smul_left_injective R (smul_ne_zero_iff.1 hy).2
-      simp only [mul_smul, one_smul, hb]
+      simp [mul_smul, hb]
   · rintro ⟨u, rfl⟩
     exact (span_singleton_group_smul_eq _ _ _).symm
 
@@ -311,7 +311,7 @@ theorem iSup_toAddSubmonoid {ι : Sort*} (p : ι → Submodule R M) :
   · exact AddSubmonoid.zero_mem _
   · exact AddSubmonoid.add_mem _ hx hy
   · refine AddSubmonoid.closure_induction ?_ ?_ ?_ hx
-    · rintro x ⟨_, ⟨i, rfl⟩, hix : x ∈ p i⟩
+    · rintro x ⟨-, ⟨i, rfl⟩, hix : x ∈ p i⟩
       apply AddSubmonoid.subset_closure (Set.mem_iUnion.mpr ⟨i, _⟩)
       exact smul_mem _ r hix
     · rw [smul_zero]
@@ -437,7 +437,7 @@ lemma _root_.LinearMap.BilinMap.apply_apply_mem_of_mem_span {R M N P : Type*} [C
     (x : M) (y : N) (hx : x ∈ span R s) (hy : y ∈ span R t) :
     B x y ∈ P' := by
   induction hx, hy using span_induction₂ with
-  | mem_mem u v hu hv => exact hB u hu v hv
+  | mem u v hu hv => exact hB u hu v hv
   | zero_left v hv => simp
   | zero_right u hu => simp
   | add_left u₁ u₂ v hu₁ hu₂ hv huv₁ huv₂ => simpa using add_mem huv₁ huv₂
@@ -567,7 +567,7 @@ theorem comap_map_eq_self {f : M →ₛₗ[τ₁₂] M₂} {p : Submodule R M} (
 theorem comap_map_sup_of_comap_le {f : M →ₛₗ[τ₁₂] M₂} {p : Submodule R M} {q : Submodule R₂ M₂}
     (le : comap f q ≤ p) : comap f (map f p ⊔ q) = p := by
   refine le_antisymm (fun x h ↦ ?_) (map_le_iff_le_comap.mp le_sup_left)
-  obtain ⟨_, ⟨y, hy, rfl⟩, z, hz, eq⟩ := mem_sup.mp h
+  obtain ⟨-, ⟨y, hy, rfl⟩, z, hz, eq⟩ := mem_sup.mp h
   rw [add_comm, ← eq_sub_iff_add_eq, ← map_sub] at eq; subst eq
   simpa using p.add_mem (le hz) hy
 
@@ -612,7 +612,7 @@ lemma comap_covBy_of_surjective {f : M →ₛₗ[τ₁₂] M₂} (hf : Surjectiv
   intro N h₁ h₂
   refine h.2 (lt_map_of_comap_lt_of_surjective hf h₁) ?_
   rwa [← comap_lt_comap_iff_of_surjective hf, comap_map_eq, sup_eq_left.mpr]
-  refine (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
+  exact (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
 
 @[deprecated map_eq_range_iff +typeChanged (since := "2026-07-01")]
 lemma _root_.LinearMap.range_domRestrict_eq_range_iff {f : M →ₛₗ[τ₁₂] M₂} {S : Submodule R M} :
@@ -845,17 +845,21 @@ theorem eqOn_span_iff {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} :
     Set.EqOn f g (span R s) ↔ Set.EqOn f g s := by
   rw [← le_eqLocus, span_le]; rfl
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
 This version uses `Set.EqOn`, and the hidden argument will expand to `h : x ∈ (span R s : Set M)`.
-See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument. -/
+See `LinearMap.eqOn_span` for a version that takes `h : x ∈ span R s` as an argument.
+-/
 theorem eqOn_span' {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) :
     Set.EqOn f g (span R s : Set M) :=
   eqOn_span_iff.2 H
 
-/-- If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
+/--
+If two linear maps are equal on a set `s`, then they are equal on `Submodule.span s`.
 
-See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`. -/
+See also `LinearMap.eqOn_span'` for a version using `Set.EqOn`.
+-/
 theorem eqOn_span {s : Set M} {f g : M →ₛₗ[σ₁₂] M₂} (H : Set.EqOn f g s) ⦃x⦄ (h : x ∈ span R s) :
     f x = g x :=
   eqOn_span' H h
@@ -907,7 +911,7 @@ variable [Ring R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.IsTorsionFr
   (h : x ≠ 0)
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from `R` to the span of `x` given by $r \mapsto r \cdot x$. -/
+isomorphism from `R` to the span of `x` given by $`r \mapsto r \cdot x`. -/
 noncomputable
 def toSpanNonzeroSingleton : R ≃ₗ[R] R ∙ x :=
   LinearEquiv.trans
@@ -930,7 +934,7 @@ theorem toSpanNonzeroSingleton_one :
       (⟨x, Submodule.mem_span_singleton_self x⟩ : R ∙ x) := by simp
 
 /-- Given a nonzero element `x` of a torsion-free module `M` over a ring `R`, the natural
-isomorphism from the span of `x` to `R` given by $r \cdot x \mapsto r$. -/
+isomorphism from the span of `x` to `R` given by $`r \cdot x \mapsto r`. -/
 noncomputable
 abbrev coord : R ∙ x ≃ₗ[R] R :=
   (toSpanNonzeroSingleton R M x h).symm

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Category.TopCat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category of topological commutative rings
 
@@ -21,11 +18,9 @@ relevant forgetful functors to topological spaces and commutative rings.
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory
-
 
 /-- A bundled topological commutative ring. -/
 structure TopCommRingCat where
@@ -113,7 +108,7 @@ instance : (forget₂ TopCommRingCat.{u} TopCat.{u}).ReflectsIsomorphisms where
     let e_Ring : X ≃+* Y := { f.val, ((forget TopCat).mapIso i_Top).toEquiv with }
     -- Putting these together we obtain the isomorphism we're after:
     exact
-      ⟨⟨⟨e_Ring.symm, map_continuous i_Top.inv.hom⟩,
+      ⟨⟨⟨e_Ring.symm.toRingHom, map_continuous i_Top.inv.hom⟩,
           ⟨by
             ext x
             exact e_Ring.left_inv x, by

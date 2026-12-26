@@ -2,9 +2,12 @@ import Mathlib.Lean.Quote
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Lean Elab Term
 
-/-! ### The syntax produced by `quote` -/
+/-! # The syntax produced by `quote` -/
 
 /--
 info: 0
@@ -45,7 +48,7 @@ run_meta
   for q in [(0 : Rat), 5, -7, 7 / 2, -7 / 2, -1 / 3, -123456789012345678901234567891 / 7] do
     logInfo m!"{(quote q : Term)}"
 
-/-! ### Quoted numbers elaborate back to the same value -/
+/-! # Quoted numbers elaborate back to the same value -/
 
 /-- `quoteRat% q` evaluates the rational number `q`, quotes it,
 and elaborates the result at the expected type. -/
@@ -86,7 +89,7 @@ example : (quoteRat% -123456789012345678901234567891 / 7 : ℝ) =
     -123456789012345678901234567891 / 7 := by with_reducible rfl
 example : (quoteRat% 6 / 4 : ℝ) = 3 / 2 := by with_reducible rfl
 
-/-! ### Documented behaviour at other types -/
+/-! # Documented behaviour at other types -/
 
 -- In `ℤ`, `/` is integer division, so a quoted non-integer rational does not keep its value.
 example : (quoteRat% -7 / 2 : ℤ) = -4 := by decide
@@ -97,7 +100,7 @@ example : True := by
   fail_if_success have := (quoteInt% -7 : ℕ)
   trivial
 
-/-! ### Quoted numbers inside larger terms are bracketed correctly -/
+/-! # Quoted numbers inside larger terms are bracketed correctly -/
 
 /--
 info: x * -7

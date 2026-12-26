@@ -20,7 +20,7 @@ This notation is in the `DirectSum` locale, accessible after `open DirectSum`.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Direct_sum
+* {url}`https://en.wikipedia.org/wiki/Direct_sum`
 -/
 
 @[expose] public section
@@ -31,9 +31,11 @@ universe u v w u₁
 
 variable (ι : Type v) (β : ι → Type w)
 
-/-- `DirectSum ι β` is the direct sum of a family of additive commutative monoids `β i`.
+/--
+`DirectSum ι β` is the direct sum of a family of additive commutative monoids `β i`.
 
-Note: `open DirectSum` will enable the notation `⨁ i, β i` for `DirectSum ι β`. -/
+Note: `open DirectSum` will enable the notation `⨁ i, β i` for `DirectSum ι β`.
+-/
 @[implicit_reducible]
 def DirectSum [∀ i, AddCommMonoid (β i)] : Type _ :=
   Π₀ i, β i
@@ -89,7 +91,7 @@ instance : AddCommGroup (DirectSum ι β) :=
   inferInstanceAs (AddCommGroup (Π₀ i, β i))
 
 @[simp]
-theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
+protected theorem sub_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ - g₂) i = g₁ i - g₂ i :=
   rfl
 
 end AddCommGroup
@@ -100,15 +102,15 @@ variable [∀ i, AddCommMonoid (β i)]
   DFunLike.ext _ _ w
 
 @[simp]
-theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
+protected theorem zero_apply (i : ι) : (0 : ⨁ i, β i) i = 0 :=
   rfl
 
 @[simp]
-theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
+protected theorem add_apply (g₁ g₂ : ⨁ i, β i) (i : ι) : (g₁ + g₂) i = g₁ i + g₂ i :=
   rfl
 
 @[simp]
-theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
+protected theorem sum_apply {α} (s : Finset α) (g : α → ⨁ i, β i) (i : ι) :
     (∑ a ∈ s, g a) i = ∑ a ∈ s, g a i :=
   DFinsupp.finsetSum_apply s g i
 
@@ -200,7 +202,7 @@ theorem addHom_ext {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ
 /-- If two additive homomorphisms from `⨁ i, β i` are equal on each `of β i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext high]
 theorem addHom_ext' {γ : Type*} [AddZeroClass γ] ⦃f g : (⨁ i, β i) →+ γ⦄
     (H : ∀ i : ι, f.comp (of _ i) = g.comp (of _ i)) : f = g :=
@@ -242,10 +244,12 @@ end ToAddMonoid
 
 section FromAddMonoid
 
-/-- `fromAddMonoid φ` is the natural homomorphism from `γ` to `⨁ i, β i`
+/--
+`fromAddMonoid φ` is the natural homomorphism from `γ` to `⨁ i, β i`
 induced by a family `φ` of homomorphisms `γ → β i`.
 
-Note that this is not an isomorphism. Not every homomorphism `γ →+ ⨁ i, β i` arises in this way. -/
+Note that this is not an isomorphism. Not every homomorphism `γ →+ ⨁ i, β i` arises in this way.
+-/
 def fromAddMonoid : (⨁ i, γ →+ β i) →+ γ →+ ⨁ i, β i :=
   toAddMonoid fun i => AddMonoidHom.compHom (of β i)
 
@@ -401,10 +405,12 @@ theorem sigmaFiberAddEquiv_of [DecidableEq ι₁] (i : ι₁) (x : β i) :
 
 end SigmaFiber
 
-/-- The canonical embedding from `⨁ i, A i` to `M` where `A` is a collection of `AddSubmonoid M`
+/--
+The canonical embedding from `⨁ i, A i` to `M` where `A` is a collection of `AddSubmonoid M`
 indexed by `ι`.
 
-When `S = Submodule _ M`, this is available as a `LinearMap`, `DirectSum.coe_linearMap`. -/
+When `S = Submodule _ M`, this is available as a `LinearMap`, `DirectSum.coe_linearMap`.
+-/
 protected def coeAddMonoidHom {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S M]
     [AddSubmonoidClass S M] (A : ι → S) : (⨁ i, A i) →+ M :=
   toAddMonoid fun i => AddSubmonoidClass.subtype (A i)
@@ -430,11 +436,11 @@ theorem coe_of_apply {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S
   · rw [DirectSum.of_eq_of_ne _ _ _ h, ite_eq_right h.symm, ZeroMemClass.coe_zero,
       ZeroMemClass.coe_zero]
 
-/-- The `DirectSum` formed by a collection of additive submonoids (or subgroups, or submodules) of
+/--
+The `DirectSum` formed by a collection of additive submonoids (or subgroups, or submodules) of
 `M` is said to be internal if the canonical map `(⨁ i, A i) →+ M` is bijective.
 
 For the alternate statement in terms of independence and spanning, see
-`DirectSum.subgroup_isInternal_iff_iSupIndep_and_supr_eq_top` and
 `DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top`. -/
 def IsInternal {M S : Type*} [DecidableEq ι] [AddCommMonoid M] [SetLike S M]
     [AddSubmonoidClass S M] (A : ι → S) : Prop :=

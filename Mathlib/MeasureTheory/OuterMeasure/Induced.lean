@@ -8,8 +8,6 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
 
-import Mathlib.Basic.ENNReal.Action
-
 /-!
 # Induced Outer Measure
 
@@ -37,7 +35,6 @@ open scoped NNReal Topology ENNReal
 namespace MeasureTheory
 
 open OuterMeasure
-
 
 section Extend
 
@@ -167,11 +164,13 @@ theorem le_inducedOuterMeasure {μ : OuterMeasure α} :
     μ ≤ inducedOuterMeasure m P0 m0 ↔ ∀ (s) (hs : P s), μ s ≤ m s hs :=
   le_ofFunction.trans <| forall_congr' fun _s => le_iInf_iff
 
-/-- If `P u` is `False` for any set `u` that has nonempty intersection both with `s` and `t`, then
+/--
+If `P u` is `False` for any set `u` that has nonempty intersection both with `s` and `t`, then
 `μ (s ∪ t) = μ s + μ t`, where `μ = inducedOuterMeasure m P0 m0`.
 
 E.g., if `α` is an (e)metric space and `P u = diam u < r`, then this lemma implies that
-`μ (s ∪ t) = μ s + μ t` on any two sets such that `r ≤ edist x y` for all `x ∈ s` and `y ∈ t`. -/
+`μ (s ∪ t) = μ s + μ t` on any two sets such that `r ≤ edist x y` for all `x ∈ s` and `y ∈ t`.
+-/
 theorem inducedOuterMeasure_union_of_false_of_nonempty_inter {s t : Set α}
     (h : ∀ u, (s ∩ u).Nonempty → (t ∩ u).Nonempty → ¬P u) :
     inducedOuterMeasure m P0 m0 (s ∪ t) =
@@ -262,7 +261,6 @@ end ExtendSet
 
 /-! If `P` is `MeasurableSet` for some measurable space, then we can remove some hypotheses of the
   above lemmas. -/
-
 
 section MeasurableSpace
 
@@ -450,7 +448,7 @@ theorem trim_iSup {ι} [Countable ι] (μ : ι → OuterMeasure α) :
     trim (⨆ i, μ i) = ⨆ i, trim (μ i) := by
   simp_rw [← @iSup_plift_down _ ι]
   ext1 s
-  obtain ⟨t, _, _, hμt⟩ :=
+  obtain ⟨t, -, -, hμt⟩ :=
     exists_measurable_superset_forall_eq_trim
       (Option.elim' (⨆ i, μ (PLift.down i)) (μ ∘ PLift.down)) s
   simp only [Option.forall, Option.elim'] at hμt

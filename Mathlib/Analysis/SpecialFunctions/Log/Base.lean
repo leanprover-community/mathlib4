@@ -10,9 +10,6 @@ public import Mathlib.Data.Int.Log
 
 import Mathlib.Algebra.BigOperators.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Real logarithm base `b`
 
@@ -29,7 +26,6 @@ logarithm, continuity
 -/
 
 @[expose] public section
-
 
 open Set Filter Function
 
@@ -402,7 +398,7 @@ theorem ceil_logb_natCast {b : ℕ} {r : ℝ} (hr : 0 ≤ r) :
 
 @[norm_cast]
 theorem natFloor_logb_natCast (b : ℕ) (n : ℕ) : ⌊logb b n⌋₊ = Nat.log b n := by
-  obtain _ | _ | b := b
+  obtain - | - | b := b
   · simp [Real.logb]
   · simp [Real.logb]
   obtain rfl | hn := eq_or_ne n 0
@@ -413,7 +409,7 @@ theorem natFloor_logb_natCast (b : ℕ) (n : ℕ) : ⌊logb b n⌋₊ = Nat.log 
 
 @[norm_cast]
 theorem natCeil_logb_natCast (b : ℕ) (n : ℕ) : ⌈logb b n⌉₊ = Nat.clog b n := by
-  obtain _ | _ | b := b
+  obtain - | - | b := b
   · simp [Real.logb]
   · simp [Real.logb]
   obtain rfl | hn := eq_or_ne n 0

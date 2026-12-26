@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Sites.Point.Conservative
 
 import Mathlib.CategoryTheory.Functor.TypeValuedFlat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Points of the étale site
 
@@ -57,7 +54,6 @@ instance : IsCofiltered (Etale.forget S ⋙ coyoneda.obj (op (Over.mk s))).Eleme
   Functor.isCofiltered_elements _
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- A morphism `s : Spec (.of Ω) ⟶ S` where `Ω` is a separably closed field
 defines a point for the small étale site of `S`. -/
 @[simps]
@@ -142,7 +138,7 @@ lemma isConservative_pointSmallEtale
     rw [Subtype.ext_iff] at hx'
     simp only [Functor.id_obj, pointSmallEtaleFiberObjToPreimage_coe, Etale.forget_obj_left] at hx'
     subst hx'
-    obtain ⟨W, g, ⟨Z, p, _, ⟨a⟩, rfl⟩, y, rfl⟩ := hR ⟨_, ⟨i⟩⟩ x'
+    obtain ⟨W, g, ⟨Z, p, -, ⟨a⟩, rfl⟩, y, rfl⟩ := hR ⟨_, ⟨i⟩⟩ x'
     exact ⟨a, (pointSmallEtaleFiberObjToPreimage (s i) hi (y ≫ p.hom)).val, rfl⟩)
 
 lemma isConservativeFamilyOfPoints_pointSmallEtale' (S : Scheme.{u}) :

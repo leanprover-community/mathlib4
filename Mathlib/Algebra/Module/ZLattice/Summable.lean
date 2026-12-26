@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Module.ZLattice.Basic
 
 import Mathlib.Analysis.PSeries
-import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Convergence of `p`-series on lattices
@@ -18,9 +17,9 @@ We show that `∑ z ∈ L, ‖z - x‖ʳ` is convergent for `r < -d`.
 
 ## Main results
 
-- `ZLattice.summable_norm_rpow`: `∑ z ∈ L, ‖z‖ʳ` converges when `r < -d`.
-- `ZLattice.summable_norm_sub_rpow`: `∑ z ∈ L, ‖z - x‖ʳ` converges when `r < -d`.
-- `ZLattice.tsum_norm_rpow_le`:
+* `ZLattice.summable_norm_rpow`: `∑ z ∈ L, ‖z‖ʳ` converges when `r < -d`.
+* `ZLattice.summable_norm_sub_rpow`: `∑ z ∈ L, ‖z - x‖ʳ` converges when `r < -d`.
+* `ZLattice.tsum_norm_rpow_le`:
   `∑ z ∈ L, ‖z‖ʳ ≤ Aʳ * ∑ k : ℕ, kᵈ⁺ʳ⁻¹` for some `A > 0` depending only on `L`.
 -/
 

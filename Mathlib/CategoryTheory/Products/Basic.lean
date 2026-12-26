@@ -15,6 +15,7 @@ public import Mathlib.Data.Prod.Basic
 We define the category instance on `C × D` when `C` and `D` are categories.
 
 We define:
+
 * `sectL C Z` : the functor `C ⥤ C × D` given by `X ↦ ⟨X, Z⟩`
 * `sectR Z D` : the functor `D ⥤ C × D` given by `Y ↦ ⟨Z, Y⟩`
 * `fst`       : the functor `⟨X, Y⟩ ↦ X`
@@ -128,7 +129,7 @@ theorem isIso_prod_iff {P Q : C} {S T : D} {f : (P, S) ⟶ (Q, T)} :
     exact ⟨⟨⟨g.1, hfg₁, hgf₁⟩⟩, ⟨⟨g.2, hfg₂, hgf₂⟩⟩⟩
   · rintro ⟨⟨g₁, hfg₁, hgf₁⟩, ⟨g₂, hfg₂, hgf₂⟩⟩
     dsimp at hfg₁ hgf₁ hfg₂ hgf₂
-    refine ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
+    exact ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
 
 section
 
@@ -167,13 +168,13 @@ end
 namespace Prod
 
 /-- `sectL C Z` is the functor `C ⥤ C × D` given by `X ↦ (X, Z)`. -/
-@[simps]
+@[simps, implicit_reducible]
 def sectL (C : Type u₁) [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] (Z : D) : C ⥤ C × D where
   obj X := (X, Z)
   map f := f ×ₘ 𝟙 Z
 
 /-- `sectR Z D` is the functor `D ⥤ C × D` given by `Y ↦ (Z, Y)` . -/
-@[simps]
+@[simps, implicit_reducible]
 def sectR {C : Type u₁} [Category.{v₁} C] (Z : C) (D : Type u₂) [Category.{v₂} D] : D ⥤ C × D where
   obj X := (Z, X)
   map f := 𝟙 Z ×ₘ f

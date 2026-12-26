@@ -38,13 +38,13 @@ def optBinderIdent.name (id : TSyntax ``optBinderIdent) : Name :=
 /--
 Uses `checkColGt` to prevent
 
-```lean
+```code lean
 have h
 exact Nat
 ```
 
 From being interpreted as
-```lean
+```code lean
 have h
   exact Nat
 ```

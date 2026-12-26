@@ -53,14 +53,14 @@ theorem eq_mapIdx_digits_sum (b n : ℕ) :
   rw [← ofDigits_eq_sum_mapIdx b (digits b n), ofDigits_digits]
 
 /-!
-### Properties
+## Properties
 
 This section contains various lemmas of properties relating to `digits` and `ofDigits`.
 -/
 
 theorem length_digits (b n : ℕ) (hb : 1 < b) (hn : n ≠ 0) :
     (b.digits n).length = b.log n + 1 := by
-  induction n using Nat.strong_induction_on with | _ n IH
+  induction n using Nat.strong_induction_on with | ind n IH
   rw [digits_eq_cons_digits_div hb hn, List.length]
   by_cases h : n / b = 0
   · simp [h]
@@ -86,7 +86,7 @@ theorem lt_digits_length_iff {b k : ℕ} (hb : 1 < b) (n : ℕ) :
 
 theorem getLast_digit_ne_zero (b : ℕ) {m : ℕ} (hm : m ≠ 0) :
     (digits b m).getLast (digits_ne_nil_iff_ne_zero.mpr hm) ≠ 0 := by
-  rcases b with (_ | _ | b)
+  rcases b with (- | - | b)
   · cases m
     · cases hm rfl
     · simp
@@ -157,7 +157,7 @@ b^((number of digits in the base b representation of m) - 1)
 -/
 theorem base_pow_length_digits_le (b m : ℕ) (hb : 1 < b) :
     m ≠ 0 → b ^ (digits b m).length ≤ b * m := by
-  rcases b with (_ | _ | b) <;> simp_all [base_pow_length_digits_le']
+  rcases b with (- | - | b) <;> simp_all [base_pow_length_digits_le']
 
 open Finset
 
@@ -211,8 +211,7 @@ theorem sub_one_mul_sum_log_div_pow_eq_sub_sum_digits {p : ℕ} (n : ℕ) :
     cases n
     all_goals simp
 
-/-! ### Binary -/
-
+/-! ## Binary -/
 
 theorem digits_two_eq_bits (n : ℕ) : digits 2 n = n.bits.map fun b => cond b 1 0 := by
   simp only [Bool.cond_eq_ite]
@@ -222,13 +221,12 @@ theorem digits_two_eq_bits (n : ℕ) : digits 2 n = n.bits.map fun b => cond b 1
   | bit b n h ih =>
     rw [bits_append_bit _ _ fun hn => absurd hn h]
     cases b
-    · rw [digits_def' one_lt_two]
+    · rw [digits_def one_lt_two]
       · simpa [Nat.bit]
       · simpa [Nat.bit, pos_iff_ne_zero]
     · simpa [Nat.bit, add_comm, digits_add 2 one_lt_two 1 n, Nat.add_mul_div_left]
 
-/-! ### Modular Arithmetic -/
-
+/-! ## Modular Arithmetic -/
 
 -- This is really a theorem about polynomials.
 theorem dvd_ofDigits_sub_ofDigits {α : Type*} [CommRing α] {a b k : α} (h : k ∣ a - b)
@@ -260,13 +258,13 @@ theorem ofDigits_mod_eq_head! (b : ℕ) (l : List ℕ) : ofDigits b l % b = l.he
 
 theorem head!_digits {b n : ℕ} (h : b ≠ 1) : (Nat.digits b n).head! = n % b := by
   by_cases hb : 1 < b
-  · rcases n with _ | n
+  · rcases n with - | n
     · simp
     · nth_rw 2 [← Nat.ofDigits_digits b (n + 1)]
       rw [Nat.ofDigits_mod_eq_head! _ _]
       exact (Nat.mod_eq_of_lt (Nat.digits_lt_base hb <| List.head!_mem_self <|
           Nat.digits_ne_nil_iff_ne_zero.mpr <| Nat.succ_ne_zero n)).symm
-  · rcases n with _ | _ <;> simp_all [show b = 0 by lia]
+  · rcases n with - | - <;> simp [show b = 0 by lia]
 
 theorem ofDigits_zmodeq' (b b' : ℤ) (k : ℕ) (h : b ≡ b' [ZMOD k]) (L : List ℕ) :
     ofDigits b L ≡ ofDigits b' L [ZMOD k] := by
@@ -316,13 +314,13 @@ theorem getD_digits (n i : ℕ) {b : ℕ} (h : 2 ≤ b) : (digits b n).getD i 0 
   induction n using Nat.caseStrongRecOn generalizing i with
   | zero => simp
   | ind n IH =>
-    rcases i with _ | i
+    rcases i with - | i
     · rw [← List.head?_eq_getElem?, ← default_eq_zero, ← List.head!_eq_head?_getD,
         head!_digits (by grind)]
       simp
     · simp [IH _ (le_of_lt_succ (div_lt_self' n b)), pow_succ', Nat.div_div_eq_div_mul]
 
-/-! ### Bijection -/
+/-! ## Bijection -/
 
 open List
 
@@ -344,7 +342,7 @@ theorem length_digitsAppend {b : ℕ} (hb : 1 < b) (l : ℕ) (hn : n < b ^ l) :
 theorem lt_of_mem_digitsAppend {b : ℕ} (hb : 1 < b) (l i : ℕ)
     (hi : i ∈ digitsAppend b l n) : i < b := by
   rw [digitsAppend, mem_append, mem_replicate] at hi
-  obtain hi | ⟨_, rfl⟩ := hi
+  obtain hi | ⟨-, rfl⟩ := hi
   · exact digits_lt_base hb hi
   · linarith
 
@@ -498,13 +496,13 @@ noncomputable def consFixedLengthDigits {b : ℕ} (hb : 1 < b) (l d : ℕ) :
 
 theorem ne_empty_of_mem_consFixedLengthDigits {b : ℕ} (hb : 1 < b) {l d : ℕ} {L : List ℕ}
     (hL : L ∈ consFixedLengthDigits hb l d) : L ≠ [] := by
-  obtain ⟨_, _, rfl⟩ := Finset.mem_image.mp hL
+  obtain ⟨-, -, rfl⟩ := Finset.mem_image.mp hL
   exact cons_ne_nil d _
 
 theorem consFixedLengthDigits_head {b : ℕ} (hb : 1 < b) {l d : ℕ} {L : List ℕ}
     (hL : L ∈ consFixedLengthDigits hb l d) :
     List.head L (ne_empty_of_mem_consFixedLengthDigits hb hL) = d := by
-  obtain ⟨_, _, rfl⟩ := Finset.mem_image.mp hL
+  obtain ⟨-, -, rfl⟩ := Finset.mem_image.mp hL
   rw [head_cons]
 
 /--

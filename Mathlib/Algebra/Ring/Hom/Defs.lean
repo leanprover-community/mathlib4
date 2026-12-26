@@ -30,7 +30,6 @@ groups, we use the same structure `RingHom a β`, a.k.a. `α →+* β`, for both
 
 * There's a coercion from bundled homs to fun, and the canonical notation is to
   use the bundled hom as a function via this coercion.
-
 * There is no `SemiringHom` -- the idea is that `RingHom` is used.
   The constructor for a `RingHom` between semirings needs a proof of `map_zero`,
   `map_one` and `map_add` as well as `map_mul`; a separate constructor
@@ -50,13 +49,15 @@ open Function
 
 variable {F α β γ : Type*}
 
-/-- Bundled non-unital semiring homomorphisms `α →ₙ+* β`; use this for bundled non-unital ring
+/--
+Bundled non-unital semiring homomorphisms `α →ₙ+* β`; use this for bundled non-unital ring
 homomorphisms too.
 
 When possible, instead of parametrizing results over `(f : α →ₙ+* β)`,
 you should parametrize over `(F : Type*) [NonUnitalRingHomClass F α β] (f : F)`.
 
-When you extend this structure, make sure to extend `NonUnitalRingHomClass`. -/
+When you extend this structure, make sure to extend `NonUnitalRingHomClass`.
+-/
 structure NonUnitalRingHom (α β : Type*) [NonUnitalNonAssocSemiring α]
   [NonUnitalNonAssocSemiring β] extends α →ₙ* β, α →+ β
 
@@ -300,10 +301,12 @@ theorem cancel_left {g : β →ₙ+* γ} {f₁ f₂ : α →ₙ+* β} (hg : Inje
 
 end NonUnitalRingHom
 
-/-- Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.
+/--
+Bundled semiring homomorphisms; use this for bundled ring homomorphisms too.
 
 This extends from both `MonoidHom` and `MonoidWithZeroHom` in order to put the fields in a
-sensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`. -/
+sensible order, even though `MonoidWithZeroHom` already extends `MonoidHom`.
+-/
 @[wikidata Q1194212]
 structure RingHom (α : Type*) (β : Type*) [NonAssocSemiring α] [NonAssocSemiring β] extends
   α →* β, α →+ β, α →ₙ+* β, α →*₀ β
@@ -329,12 +332,14 @@ add_decl_doc RingHom.toNonUnitalRingHom
 
 section RingHomClass
 
-/-- `RingHomClass F α β` states that `F` is a type of (semi)ring homomorphisms.
+/--
+`RingHomClass F α β` states that `F` is a type of (semi)ring homomorphisms.
 You should extend this class when you extend `RingHom`.
 
 This extends from both `MonoidHomClass` and `MonoidWithZeroHomClass` in
 order to put the fields in a sensible order, even though
-`MonoidWithZeroHomClass` already extends `MonoidHomClass`. -/
+`MonoidWithZeroHomClass` already extends `MonoidHomClass`.
+-/
 class RingHomClass (F : Type*) (α β : outParam Type*)
     [NonAssocSemiring α] [NonAssocSemiring β] [FunLike F α β] : Prop
   extends MonoidHomClass F α β, AddMonoidHomClass F α β, MonoidWithZeroHomClass F α β
@@ -344,15 +349,11 @@ variable [FunLike F α β]
 -- See note [implicit instance arguments].
 variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β} [RingHomClass F α β]
 
-/-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual
-`RingHom`. This is declared as the default coercion from `F` to `α →+* β`. -/
-@[coe]
-def RingHomClass.toRingHom (f : F) : α →+* β :=
+/-- Turn an element of a type `F` satisfying `RingHomClass F α β` into an actual `RingHom`. -/
+def RingHom.ofClass (f : F) : α →+* β :=
   { (f : α →* β), (f : α →+ β) with }
 
-/-- Any type satisfying `RingHomClass` can be cast into `RingHom` via `RingHomClass.toRingHom`. -/
-instance : CoeTC F (α →+* β) :=
-  ⟨RingHomClass.toRingHom⟩
+@[deprecated (since := "2026-12-09")] alias RingHomClass.toRingHom := RingHom.ofClass
 
 instance (priority := 100) RingHomClass.toNonUnitalRingHomClass : NonUnitalRingHomClass F α β :=
   { ‹RingHomClass F α β› with }
@@ -365,7 +366,7 @@ section coe
 
 /-!
 Throughout this section, some `Semiring` arguments are specified with `{}` instead of `[]`.
-See note [implicit instance arguments].
+See {library_note}`implicit instance arguments`.
 -/
 
 variable {_ : NonAssocSemiring α} {_ : NonAssocSemiring β}
@@ -388,6 +389,9 @@ instance instRingHomClass : RingHomClass (α →+* β) α β where
 
 initialize_simps_projections RingHom (toFun → apply)
 
+@[simp]
+protected theorem coe_ofClass [FunLike F α β] [RingHomClass F α β] (f : F) : ⇑(ofClass f) = f := rfl
+
 theorem toFun_eq_coe (f : α →+* β) : f.toFun = f :=
   rfl
 
@@ -395,10 +399,7 @@ theorem toFun_eq_coe (f : α →+* β) : f.toFun = f :=
 theorem coe_mk (f : α →* β) (h₁ h₂) : ((⟨f, h₁, h₂⟩ : α →+* β) : α → β) = f :=
   rfl
 
-@[simp]
-theorem coe_coe {F : Type*} [FunLike F α β] [RingHomClass F α β] (f : F) :
-    ((f : α →+* β) : α → β) = f :=
-  rfl
+@[deprecated (since := "2026-12-09")] protected alias coe_coe := RingHom.coe_ofClass
 
 attribute [coe] RingHom.toMonoidWithZeroHom
 
@@ -418,6 +419,9 @@ instance coeToMonoidHom : Coe (α →+* β) (α →* β) :=
 @[simp]
 theorem toMonoidHom_eq_coe (f : α →+* β) : f.toMonoidHom = f :=
   rfl
+
+@[simp]
+protected theorem coe_toMonoidHom (f : α →+* β) : ⇑f.toMonoidHom = f := rfl
 
 @[simp]
 theorem toMonoidHom_mk (f : α →* β) (h₁ h₂) : ((⟨f, h₁, h₂⟩ : α →+* β) : α →* β) = f :=

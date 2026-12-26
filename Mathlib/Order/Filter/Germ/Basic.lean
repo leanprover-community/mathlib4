@@ -9,13 +9,6 @@ public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
 public import Mathlib.Order.Filter.Tendsto
 
-import Mathlib.Data.Int.Cast.Basic
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Germ of a function at a filter
 
@@ -206,7 +199,7 @@ theorem map_map (op₁ : γ → δ) (op₂ : β → γ) (f : Germ l β) :
 /-- Lift a binary function `β → γ → δ` to a function `Germ l β → Germ l γ → Germ l δ`. -/
 def map₂ (op : β → γ → δ) : Germ l β → Germ l γ → Germ l δ :=
   Quotient.map₂ (fun f g x => op (f x) (g x)) fun f f' Hf g g' Hg =>
-    Hg.mp <| Hf.mono fun x Hf Hg => by simp only [Hf, Hg]
+    Hg.mp <| Hf.mono fun x Hf Hg => by simp [Hf, Hg]
 
 @[simp]
 theorem map₂_coe (op : β → γ → δ) (f : α → β) (g : α → γ) :
@@ -253,9 +246,6 @@ theorem compTendsto'_coe (f : Germ l β) {lc : Filter γ} {g : γ → α} (hg : 
 theorem _root_.Filter.Tendsto.congr_germ {f g : β → γ} {l : Filter α} {l' : Filter β}
     (h : f =ᶠ[l'] g) {φ : α → β} (hφ : Tendsto φ l l') : (f ∘ φ : Germ l γ) = g ∘ φ :=
   EventuallyEq.germ_eq (h.comp_tendsto hφ)
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")] alias Filter.Tendsto.congr_germ := Filter.Tendsto.congr_germ
 
 lemma isConstant_comp_tendsto {lc : Filter γ} {g : γ → α}
     (hf : (f : Germ l β).IsConstant) (hg : Tendsto g lc l) : IsConstant (f ∘ g : Germ lc β) := by
@@ -391,16 +381,14 @@ theorem coe_smul [SMul M G] (n : M) (f : α → G) : ↑(n • f) = n • (f : G
   rfl
 
 @[to_additive (attr := simp, norm_cast)]
-theorem const_smul [SMul M G] (n : M) (a : G) : (↑(n • a) : Germ l G) = n • (↑a : Germ l G) :=
-  rfl
-
-@[to_additive (attr := simp, norm_cast)]
 theorem coe_pow [Pow G M] (f : α → G) (n : M) : ↑(f ^ n) = (f : Germ l G) ^ n :=
   rfl
 
-@[to_additive (attr := simp, norm_cast)]
+@[to_additive (attr := simp, norm_cast, to_additive) const_smul]
 theorem const_pow [Pow G M] (a : G) (n : M) : (↑(a ^ n) : Germ l G) = (↑a : Germ l G) ^ n :=
   rfl
+
+@[deprecated (since := "2026-11-16")] alias const_nsmul := const_smul
 
 -- TODO: https://github.com/leanprover-community/mathlib4/pull/7432
 @[to_additive]
@@ -486,7 +474,7 @@ instance instHasDistribNeg [Mul G] [HasDistribNeg G] : HasDistribNeg (Germ l G) 
 instance instInvOneClass [InvOneClass G] : InvOneClass (Germ l G) :=
   ⟨congr(ofFun $inv_one)⟩
 
-@[to_additive subNegMonoid]
+@[to_additive]
 instance instDivInvMonoid [DivInvMonoid G] : DivInvMonoid (Germ l G) where
   zpow z f := f ^ z
   zpow_zero' := Quotient.ind fun _ => congrArg ofFun <|
@@ -630,7 +618,7 @@ instance instMulAction [Monoid M] [MulAction M β] : MulAction M (Germ l β) whe
 
 @[to_additive]
 instance instMulAction' [Monoid M] [MulAction M β] : MulAction (Germ l M) (Germ l β) where
-  one_smul f := inductionOn f fun f => by simp only [← coe_one, ← coe_smul', one_smul]
+  one_smul f := inductionOn f fun f => by simp [← coe_one, ← coe_smul']
   mul_smul c₁ c₂ f :=
     inductionOn₃ c₁ c₂ f fun c₁ c₂ f => by
       norm_cast
@@ -642,7 +630,7 @@ instance instDistribMulAction [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     inductionOn₂ f g fun f g => by
       norm_cast
       simp [smul_add]
-  smul_zero c := by simp only [← coe_zero, ← coe_smul, smul_zero]
+  smul_zero c := by simp [← coe_zero, ← coe_smul]
 
 instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     DistribMulAction (Germ l M) (Germ l N) where
@@ -650,7 +638,7 @@ instance instDistribMulAction' [Monoid M] [AddMonoid N] [DistribMulAction M N] :
     inductionOn₃ c f g fun c f g => by
       norm_cast
       simp [smul_add]
-  smul_zero c := inductionOn c fun c => by simp only [← coe_zero, ← coe_smul', smul_zero]
+  smul_zero c := inductionOn c fun c => by simp [← coe_zero, ← coe_smul']
 
 instance instModule [Semiring R] [AddCommMonoid M] [Module R M] : Module R (Germ l M) where
   add_smul c₁ c₂ f :=
@@ -668,7 +656,7 @@ instance instModule' [Semiring R] [AddCommMonoid M] [Module R M] :
     inductionOn₃ c₁ c₂ f fun c₁ c₂ f => by
       norm_cast
       simp [add_smul]
-  zero_smul f := inductionOn f fun f => by simp only [← coe_zero, ← coe_smul', zero_smul]
+  zero_smul f := inductionOn f fun f => by simp [← coe_zero, ← coe_smul']
 
 end Module
 

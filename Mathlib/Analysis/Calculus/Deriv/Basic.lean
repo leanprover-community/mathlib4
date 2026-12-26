@@ -22,55 +22,55 @@ The theory is developed analogously to the [Fréchet
 derivatives](./fderiv.html). We first introduce predicates defined in terms
 of the corresponding predicates for Fréchet derivatives:
 
-- `HasDerivAtFilter f f' L` states that the function `f` has the
+* `HasDerivAtFilter f f' L` states that the function `f` has the
   derivative `f'` along the filter `L : Filter (𝕜 × 𝕜)`.
 
-- `HasDerivWithinAt f f' s x` states that the function `f` has the
+* `HasDerivWithinAt f f' s x` states that the function `f` has the
   derivative `f'` at the point `x` within the subset `s`.
 
-- `HasDerivAt f f' x` states that the function `f` has the derivative `f'`
+* `HasDerivAt f f' x` states that the function `f` has the derivative `f'`
   at the point `x`.
 
-- `HasStrictDerivAt f f' x` states that the function `f` has the derivative `f'`
+* `HasStrictDerivAt f f' x` states that the function `f` has the derivative `f'`
   at the point `x` in the sense of strict differentiability, i.e.,
   `f y - f z = (y - z) • f' + o (y - z)` as `y, z → x`.
 
 For the last two notions we also define a functional version:
 
-- `derivWithin f s x` is a derivative of `f` at `x` within `s`. If the
+* `derivWithin f s x` is a derivative of `f` at `x` within `s`. If the
   derivative does not exist, then `derivWithin f s x` equals zero.
 
-- `deriv f x` is a derivative of `f` at `x`. If the derivative does not
+* `deriv f x` is a derivative of `f` at `x`. If the derivative does not
   exist, then `deriv f x` equals zero.
 
 The theorems `fderivWithin_derivWithin` and `fderiv_deriv` show that the
 one-dimensional derivatives coincide with the general Fréchet derivatives.
 
 We also show the existence and compute the derivatives of:
-  - constants
-  - the identity function
-  - linear maps (in `Linear.lean`)
-  - addition (in `Add.lean`)
-  - sum of finitely many functions (in `Add.lean`)
-  - negation (in `Add.lean`)
-  - subtraction (in `Add.lean`)
-  - star (in `Star.lean`)
-  - multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
-  - multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
-  - powers of a function (in `Pow.lean` and `ZPow.lean`)
-  - inverse `x → x⁻¹` (in `Inv.lean`)
-  - division (in `Inv.lean`)
-  - composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
-  - composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
-  - inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
-  - polynomials (in `Polynomial.lean`)
+* constants
+* the identity function
+* linear maps (in `Linear.lean`)
+* addition (in `Add.lean`)
+* sum of finitely many functions (in `Add.lean`)
+* negation (in `Add.lean`)
+* subtraction (in `Add.lean`)
+* star (in `Star.lean`)
+* multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
+* multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
+* powers of a function (in `Pow.lean` and `ZPow.lean`)
+* inverse `x → x⁻¹` (in `Inv.lean`)
+* division (in `Inv.lean`)
+* composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
+* composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
+* inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
+* polynomials (in `Polynomial.lean`)
 
 For most binary operations we also define `const_op` and `op_const` theorems for the cases when
 the first or second argument is a constant. This makes writing chains of `HasDerivAt`'s easier,
 and they more frequently lead to the desired result.
 
 We set up the simplifier so that it can compute the derivative of simple functions. For instance,
-```lean
+```code lean
 example (x : ℝ) :
     deriv (fun x ↦ cos (sin x) * exp x) x = (cos (sin x) - sin (sin x) * cos x) * exp x := by
   simp; ring
@@ -109,35 +109,41 @@ variable {F : Type v} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 section
 variable [ContinuousSMul 𝕜 F]
 
-/-- `f` has the derivative `f'` along the filter `L`.
+/--
+`f` has the derivative `f'` along the filter `L`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `(x', x)` converges along the filter `L`.
 -/
 def HasDerivAtFilter (f : 𝕜 → F) (f' : F) (L : Filter (𝕜 × 𝕜)) :=
   HasFDerivAtFilter f (toSpanSingleton 𝕜 f') L
 
-/-- `f` has the derivative `f'` at the point `x` within the subset `s`.
+/--
+`f` has the derivative `f'` at the point `x` within the subset `s`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x` inside `s`.
 -/
 def HasDerivWithinAt (f : 𝕜 → F) (f' : F) (s : Set 𝕜) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝[s] x ×ˢ pure x)
 
-/-- `f` has the derivative `f'` at the point `x`.
+/--
+`f` has the derivative `f'` at the point `x`.
 
 That is, `f x' = f x + (x' - x) • f' + o(x' - x)` where `x'` converges to `x`.
 -/
 def HasDerivAt (f : 𝕜 → F) (f' : F) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝 x ×ˢ pure x)
 
-/-- `f` has the derivative `f'` at the point `x` in the sense of strict differentiability.
+/--
+`f` has the derivative `f'` at the point `x` in the sense of strict differentiability.
 
-That is, `f y - f z = (y - z) • f' + o(y - z)` as `y, z → x`. -/
+That is, `f y - f z = (y - z) • f' + o(y - z)` as `y, z → x`.
+-/
 def HasStrictDerivAt (f : 𝕜 → F) (f' : F) (x : 𝕜) :=
   HasDerivAtFilter f f' (𝓝 (x, x))
 
 end
-/-- Derivative of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
+/--
+Derivative of `f` at the point `x` within the set `s`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasDerivWithinAt f f' s x`), then
 `f x' = f x + (x' - x) • derivWithin f s x + o(x' - x)` where `x'` converges to `x` inside `s`.
@@ -145,7 +151,8 @@ If the derivative exists (i.e., `∃ f', HasDerivWithinAt f f' s x`), then
 def derivWithin (f : 𝕜 → F) (s : Set 𝕜) (x : 𝕜) :=
   fderivWithin 𝕜 f s x 1
 
-/-- Derivative of `f` at the point `x`, if it exists.  Zero otherwise.
+/--
+Derivative of `f` at the point `x`, if it exists.  Zero otherwise.
 
 If the derivative exists (i.e., `∃ f', HasDerivAt f f' x`), then
 `f x' = f x + (x' - x) • deriv f x + o(x' - x)` where `x'` converges to `x`.
@@ -244,11 +251,229 @@ theorem deriv_zero_of_not_differentiableAt (h : ¬DifferentiableAt 𝕜 f x) : d
 theorem differentiableAt_of_deriv_ne_zero (h : deriv f x ≠ 0) : DifferentiableAt 𝕜 f x :=
   not_imp_comm.1 deriv_zero_of_not_differentiableAt h
 
-variable [ContinuousAdd F] [ContinuousSMul 𝕜 F] [T2Space F]
+theorem fderivWithin_derivWithin : (fderivWithin 𝕜 f s x : 𝕜 → F) 1 = derivWithin f s x :=
+  rfl
+
+theorem fderiv_apply_one_eq_deriv : (fderiv 𝕜 f x : 𝕜 → F) 1 = deriv f x := rfl
+
+@[simp]
+theorem fderiv_eq_smul_deriv (y : 𝕜) : (fderiv 𝕜 f x : 𝕜 → F) y = y • deriv f x := by
+  rw [← fderiv_apply_one_eq_deriv, ← map_smul]
+  simp only [smul_eq_mul, mul_one]
+
+variable {s t : Set 𝕜}
+
+theorem derivWithin_congr_set' (y : 𝕜) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
+    derivWithin f s x = derivWithin f t x := by simp only [derivWithin, fderivWithin_congr_set' y h]
+
+theorem derivWithin_congr_set (h : s =ᶠ[𝓝 x] t) : derivWithin f s x = derivWithin f t x := by
+  simp only [derivWithin, fderivWithin_congr_set h]
+
+@[simp]
+theorem derivWithin_univ : derivWithin f univ = deriv f := by
+  ext
+  unfold derivWithin deriv
+  rw [fderivWithin_univ]
+
+theorem derivWithin_inter (ht : t ∈ 𝓝 x) : derivWithin f (s ∩ t) x = derivWithin f s x := by
+  unfold derivWithin
+  rw [fderivWithin_inter ht]
+
+theorem derivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : derivWithin f s x = deriv f x := by
+  simp only [derivWithin, deriv, fderivWithin_of_mem_nhds h]
+
+theorem deriv_mem_iff {f : 𝕜 → F} {s : Set F} {x : 𝕜} :
+    deriv f x ∈ s ↔
+      DifferentiableAt 𝕜 f x ∧ deriv f x ∈ s ∨ ¬DifferentiableAt 𝕜 f x ∧ (0 : F) ∈ s := by
+  by_cases hx : DifferentiableAt 𝕜 f x <;> simp [deriv_zero_of_not_differentiableAt, *]
+
+theorem derivWithin_mem_iff {f : 𝕜 → F} {t : Set 𝕜} {s : Set F} {x : 𝕜} :
+    derivWithin f t x ∈ s ↔
+      DifferentiableWithinAt 𝕜 f t x ∧ derivWithin f t x ∈ s ∨
+        ¬DifferentiableWithinAt 𝕜 f t x ∧ (0 : F) ∈ s := by
+  by_cases hx : DifferentiableWithinAt 𝕜 f t x <;>
+    simp [derivWithin_zero_of_not_differentiableWithinAt, *]
+
+theorem derivWithin_of_isOpen (hs : IsOpen s) (hx : x ∈ s) : derivWithin f s x = deriv f x :=
+  derivWithin_of_mem_nhds (hs.mem_nhds hx)
+
+variable [ContinuousSMul 𝕜 F]
+
+theorem HasStrictDerivAt.hasDerivAt (h : HasStrictDerivAt f f' x) : HasDerivAt f f' x :=
+  h.hasStrictFDerivAt.hasFDerivAt
+
+theorem hasDerivWithinAt_congr_set' {s t : Set 𝕜} (y : 𝕜) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
+    HasDerivWithinAt f f' s x ↔ HasDerivWithinAt f f' t x :=
+  hasFDerivWithinAt_congr_set' y h
+
+theorem hasDerivWithinAt_congr_set {s t : Set 𝕜} (h : s =ᶠ[𝓝 x] t) :
+    HasDerivWithinAt f f' s x ↔ HasDerivWithinAt f f' t x :=
+  hasFDerivWithinAt_congr_set h
+
+alias ⟨HasDerivWithinAt.congr_set, _⟩ := hasDerivWithinAt_congr_set
+
+@[simp]
+theorem hasDerivWithinAt_sdiff_singleton :
+    HasDerivWithinAt f f' (s \ {x}) x ↔ HasDerivWithinAt f f' s x :=
+  hasFDerivWithinAt_sdiff_singleton _
+
+@[deprecated (since := "2026-06-03")]
+alias hasDerivWithinAt_diff_singleton := hasDerivWithinAt_sdiff_singleton
+
+@[simp]
+theorem hasDerivWithinAt_Ioi_iff_Ici [PartialOrder 𝕜] :
+    HasDerivWithinAt f f' (Ioi x) x ↔ HasDerivWithinAt f f' (Ici x) x := by
+  rw [← Ici_sdiff_left, hasDerivWithinAt_sdiff_singleton]
+
+alias ⟨HasDerivWithinAt.Ici_of_Ioi, HasDerivWithinAt.Ioi_of_Ici⟩ := hasDerivWithinAt_Ioi_iff_Ici
+
+@[simp]
+theorem hasDerivWithinAt_Iio_iff_Iic [PartialOrder 𝕜] :
+    HasDerivWithinAt f f' (Iio x) x ↔ HasDerivWithinAt f f' (Iic x) x := by
+  rw [← Iic_sdiff_right, hasDerivWithinAt_sdiff_singleton]
+
+alias ⟨HasDerivWithinAt.Iic_of_Iio, HasDerivWithinAt.Iio_of_Iic⟩ := hasDerivWithinAt_Iio_iff_Iic
+
+theorem HasDerivWithinAt.Ioi_iff_Ioo [LinearOrder 𝕜] [OrderClosedTopology 𝕜] {x y : 𝕜} (h : x < y) :
+    HasDerivWithinAt f f' (Ioo x y) x ↔ HasDerivWithinAt f f' (Ioi x) x :=
+  hasFDerivWithinAt_inter (s := Ioi x) <| Iio_mem_nhds h
+
+alias ⟨HasDerivWithinAt.Ioi_of_Ioo, HasDerivWithinAt.Ioo_of_Ioi⟩ := HasDerivWithinAt.Ioi_iff_Ioo
+
+variable {L L₁ L₂ : Filter (𝕜 × 𝕜)}
+
+theorem HasDerivAtFilter.mono (h : HasDerivAtFilter f f' L₂) (hst : L₁ ≤ L₂) :
+    HasDerivAtFilter f f' L₁ :=
+  HasFDerivAtFilter.mono h hst
+
+theorem HasDerivWithinAt.mono (h : HasDerivWithinAt f f' t x) (hst : s ⊆ t) :
+    HasDerivWithinAt f f' s x :=
+  HasFDerivWithinAt.mono h hst
+
+theorem HasDerivWithinAt.mono_of_mem_nhdsWithin (h : HasDerivWithinAt f f' t x) (hst : t ∈ 𝓝[s] x) :
+    HasDerivWithinAt f f' s x :=
+  HasFDerivWithinAt.mono_of_mem_nhdsWithin h hst
+
+theorem HasDerivAt.hasDerivAtFilter (h : HasDerivAt f f' x) (hL : L ≤ 𝓝 x ×ˢ pure x) :
+    HasDerivAtFilter f f' L :=
+  HasFDerivAt.hasFDerivAtFilter h hL
+
+theorem HasDerivAt.hasDerivWithinAt (h : HasDerivAt f f' x) : HasDerivWithinAt f f' s x :=
+  HasFDerivAt.hasFDerivWithinAt h
+
+theorem HasDerivWithinAt.differentiableWithinAt (h : HasDerivWithinAt f f' s x) :
+    DifferentiableWithinAt 𝕜 f s x :=
+  HasFDerivWithinAt.differentiableWithinAt h
+
+theorem HasDerivAt.differentiableAt (h : HasDerivAt f f' x) : DifferentiableAt 𝕜 f x :=
+  HasFDerivAt.differentiableAt h
+
+@[simp]
+theorem hasDerivWithinAt_univ : HasDerivWithinAt f f' univ x ↔ HasDerivAt f f' x :=
+  hasFDerivWithinAt_univ
+
+theorem hasDerivWithinAt_inter' (h : t ∈ 𝓝[s] x) :
+    HasDerivWithinAt f f' (s ∩ t) x ↔ HasDerivWithinAt f f' s x :=
+  hasFDerivWithinAt_inter' h
+
+theorem hasDerivWithinAt_inter (h : t ∈ 𝓝 x) :
+    HasDerivWithinAt f f' (s ∩ t) x ↔ HasDerivWithinAt f f' s x :=
+  hasFDerivWithinAt_inter h
+
+theorem HasDerivWithinAt.union (hs : HasDerivWithinAt f f' s x) (ht : HasDerivWithinAt f f' t x) :
+    HasDerivWithinAt f f' (s ∪ t) x :=
+  hs.hasFDerivWithinAt.union ht.hasFDerivWithinAt
+
+theorem HasDerivWithinAt.hasDerivAt (h : HasDerivWithinAt f f' s x) (hs : s ∈ 𝓝 x) :
+    HasDerivAt f f' x :=
+  HasFDerivWithinAt.hasFDerivAt h hs
+
+theorem DifferentiableWithinAt.hasDerivWithinAt (h : DifferentiableWithinAt 𝕜 f s x) :
+    HasDerivWithinAt f (derivWithin f s x) s x :=
+  h.hasFDerivWithinAt.hasDerivWithinAt
+
+theorem DifferentiableAt.hasDerivAt (h : DifferentiableAt 𝕜 f x) : HasDerivAt f (deriv f x) x :=
+  h.hasFDerivAt.hasDerivAt
+
+@[simp]
+theorem hasDerivAt_deriv_iff : HasDerivAt f (deriv f x) x ↔ DifferentiableAt 𝕜 f x :=
+  ⟨fun h => h.differentiableAt, fun h => h.hasDerivAt⟩
+
+@[simp]
+theorem hasDerivWithinAt_derivWithin_iff :
+    HasDerivWithinAt f (derivWithin f s x) s x ↔ DifferentiableWithinAt 𝕜 f s x :=
+  ⟨fun h => h.differentiableWithinAt, fun h => h.hasDerivWithinAt⟩
+
+theorem DifferentiableOn.hasDerivAt (h : DifferentiableOn 𝕜 f s) (hs : s ∈ 𝓝 x) :
+    HasDerivAt f (deriv f x) x :=
+  (h.hasFDerivAt hs).hasDerivAt
+
+theorem toSpanSingleton_derivWithin :
+    toSpanSingleton 𝕜 (derivWithin f s x) = fderivWithin 𝕜 f s x := by simp [derivWithin]
+
+theorem toSpanSingleton_deriv : toSpanSingleton 𝕜 (deriv f x) = fderiv 𝕜 f x := by
+  simp only [deriv, ContinuousLinearMap.toSpanSingleton_apply_map_one]
+
+lemma fderiv_eq_deriv_mul {f : 𝕜 → 𝕜} {x y : 𝕜} : (fderiv 𝕜 f x : 𝕜 → 𝕜) y = (deriv f x) * y := by
+  simp [mul_comm]
+
+theorem differentiableWithinAt_Ioi_iff_Ici [PartialOrder 𝕜] :
+    DifferentiableWithinAt 𝕜 f (Ioi x) x ↔ DifferentiableWithinAt 𝕜 f (Ici x) x :=
+  ⟨fun h => h.hasDerivWithinAt.Ici_of_Ioi.differentiableWithinAt, fun h =>
+    h.hasDerivWithinAt.Ioi_of_Ici.differentiableWithinAt⟩
+
+variable [ContinuousAdd F] [T2Space F]
+variable {f₀' : F}
+
+theorem HasDerivAt.unique (h₀ : HasDerivAt f f₀' x) (h₁ : HasDerivAt f f₁' x) : f₀' = f₁' :=
+  toSpanSingleton_inj.mp <| h₀.hasFDerivAt.unique h₁
+
+theorem HasDerivAt.deriv (h : HasDerivAt f f' x) : deriv f x = f' :=
+  h.differentiableAt.hasDerivAt.unique h
+
+theorem deriv_eq {f' : 𝕜 → F} (h : ∀ x, HasDerivAt f (f' x) x) : deriv f = f' :=
+  funext fun x => (h x).deriv
 
 theorem UniqueDiffWithinAt.eq_deriv (s : Set 𝕜) (H : UniqueDiffWithinAt 𝕜 s x)
     (h : HasDerivWithinAt f f' s x) (h₁ : HasDerivWithinAt f f₁' s x) : f' = f₁' :=
   toSpanSingleton_inj.mp <| UniqueDiffWithinAt.eq H h h₁
+
+theorem HasDerivWithinAt.derivWithin (h : HasDerivWithinAt f f' s x)
+    (hxs : UniqueDiffWithinAt 𝕜 s x) : derivWithin f s x = f' :=
+  hxs.eq_deriv _ h.differentiableWithinAt.hasDerivWithinAt h
+
+-- Golfed while splitting the file
+theorem derivWithin_Ioi_eq_Ici {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E)
+    (x : ℝ) : derivWithin f (Ioi x) x = derivWithin f (Ici x) x := by
+  by_cases H : DifferentiableWithinAt ℝ f (Ioi x) x
+  · have A := H.hasDerivWithinAt.Ici_of_Ioi
+    have B := (differentiableWithinAt_Ioi_iff_Ici.1 H).hasDerivWithinAt
+    simpa using (uniqueDiffOn_Ici x).eq self_mem_Ici A B
+  · rw [derivWithin_zero_of_not_differentiableWithinAt H,
+      derivWithin_zero_of_not_differentiableWithinAt]
+    rwa [differentiableWithinAt_Ioi_iff_Ici] at H
+
+theorem DifferentiableAt.derivWithin (h : DifferentiableAt 𝕜 f x) (hxs : UniqueDiffWithinAt 𝕜 s x) :
+    derivWithin f s x = deriv f x := by
+  unfold _root_.derivWithin deriv
+  rw [h.fderivWithin hxs]
+
+theorem HasDerivWithinAt.deriv_eq_zero (hd : HasDerivWithinAt f 0 s x)
+    (H : UniqueDiffWithinAt 𝕜 s x) : deriv f x = 0 :=
+  (em' (DifferentiableAt 𝕜 f x)).elim deriv_zero_of_not_differentiableAt fun h =>
+    H.eq_deriv _ h.hasDerivAt.hasDerivWithinAt hd
+
+theorem derivWithin_of_mem_nhdsWithin (st : t ∈ 𝓝[s] x) (ht : UniqueDiffWithinAt 𝕜 s x)
+    (h : DifferentiableWithinAt 𝕜 f t x) : derivWithin f s x = derivWithin f t x :=
+  ((DifferentiableWithinAt.hasDerivWithinAt h).mono_of_mem_nhdsWithin st).derivWithin ht
+
+theorem derivWithin_subset (st : s ⊆ t) (ht : UniqueDiffWithinAt 𝕜 s x)
+    (h : DifferentiableWithinAt 𝕜 f t x) : derivWithin f s x = derivWithin f t x :=
+  ((DifferentiableWithinAt.hasDerivWithinAt h).mono st).derivWithin ht
+
+lemma deriv_eqOn {f' : 𝕜 → F} (hs : IsOpen s) (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) :
+    s.EqOn (deriv f) f' := fun x hx ↦ by
+  rw [← derivWithin_of_isOpen hs hx, (hf' _ hx).derivWithin <| hs.uniqueDiffWithinAt hx]
 
 end TVS
 
@@ -318,226 +543,15 @@ theorem HasDerivAtFilter.isTheta_sub (hf : HasDerivAtFilter f f' L) (hf' : f' �
     (fun p ↦ f p.1 - f p.2) =Θ[L] (fun p ↦ p.1 - p.2) :=
   HasFDerivAtFilter.isTheta_sub hf <| isInducing_toSpanSingleton hf'
 
-theorem HasStrictDerivAt.hasDerivAt (h : HasStrictDerivAt f f' x) : HasDerivAt f f' x :=
-  h.hasStrictFDerivAt.hasFDerivAt
-
-theorem hasDerivWithinAt_congr_set' {s t : Set 𝕜} (y : 𝕜) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    HasDerivWithinAt f f' s x ↔ HasDerivWithinAt f f' t x :=
-  hasFDerivWithinAt_congr_set' y h
-
-theorem hasDerivWithinAt_congr_set {s t : Set 𝕜} (h : s =ᶠ[𝓝 x] t) :
-    HasDerivWithinAt f f' s x ↔ HasDerivWithinAt f f' t x :=
-  hasFDerivWithinAt_congr_set h
-
-alias ⟨HasDerivWithinAt.congr_set, _⟩ := hasDerivWithinAt_congr_set
-
-@[simp]
-theorem hasDerivWithinAt_sdiff_singleton :
-    HasDerivWithinAt f f' (s \ {x}) x ↔ HasDerivWithinAt f f' s x :=
-  hasFDerivWithinAt_sdiff_singleton _
-
-@[deprecated (since := "2026-06-03")]
-alias hasDerivWithinAt_diff_singleton := hasDerivWithinAt_sdiff_singleton
-
-@[simp]
-theorem hasDerivWithinAt_Ioi_iff_Ici [PartialOrder 𝕜] :
-    HasDerivWithinAt f f' (Ioi x) x ↔ HasDerivWithinAt f f' (Ici x) x := by
-  rw [← Ici_sdiff_left, hasDerivWithinAt_sdiff_singleton]
-
-alias ⟨HasDerivWithinAt.Ici_of_Ioi, HasDerivWithinAt.Ioi_of_Ici⟩ := hasDerivWithinAt_Ioi_iff_Ici
-
-@[simp]
-theorem hasDerivWithinAt_Iio_iff_Iic [PartialOrder 𝕜] :
-    HasDerivWithinAt f f' (Iio x) x ↔ HasDerivWithinAt f f' (Iic x) x := by
-  rw [← Iic_sdiff_right, hasDerivWithinAt_sdiff_singleton]
-
-alias ⟨HasDerivWithinAt.Iic_of_Iio, HasDerivWithinAt.Iio_of_Iic⟩ := hasDerivWithinAt_Iio_iff_Iic
-
-theorem HasDerivWithinAt.Ioi_iff_Ioo [LinearOrder 𝕜] [OrderClosedTopology 𝕜] {x y : 𝕜} (h : x < y) :
-    HasDerivWithinAt f f' (Ioo x y) x ↔ HasDerivWithinAt f f' (Ioi x) x :=
-  hasFDerivWithinAt_inter (s := Ioi x) <| Iio_mem_nhds h
-
-alias ⟨HasDerivWithinAt.Ioi_of_Ioo, HasDerivWithinAt.Ioo_of_Ioi⟩ := HasDerivWithinAt.Ioi_iff_Ioo
-
 theorem hasDerivAt_iff_isLittleO_nhds_zero :
     HasDerivAt f f' x ↔ (fun h => f (x + h) - f x - h • f') =o[𝓝 0] fun h => h :=
   hasFDerivAt_iff_isLittleO_nhds_zero
 
-theorem HasDerivAtFilter.mono (h : HasDerivAtFilter f f' L₂) (hst : L₁ ≤ L₂) :
-    HasDerivAtFilter f f' L₁ :=
-  HasFDerivAtFilter.mono h hst
-
-theorem HasDerivWithinAt.mono (h : HasDerivWithinAt f f' t x) (hst : s ⊆ t) :
-    HasDerivWithinAt f f' s x :=
-  HasFDerivWithinAt.mono h hst
-
-theorem HasDerivWithinAt.mono_of_mem_nhdsWithin (h : HasDerivWithinAt f f' t x) (hst : t ∈ 𝓝[s] x) :
-    HasDerivWithinAt f f' s x :=
-  HasFDerivWithinAt.mono_of_mem_nhdsWithin h hst
-
-theorem HasDerivAt.hasDerivAtFilter (h : HasDerivAt f f' x) (hL : L ≤ 𝓝 x ×ˢ pure x) :
-    HasDerivAtFilter f f' L :=
-  HasFDerivAt.hasFDerivAtFilter h hL
-
-theorem HasDerivAt.hasDerivWithinAt (h : HasDerivAt f f' x) : HasDerivWithinAt f f' s x :=
-  HasFDerivAt.hasFDerivWithinAt h
-
-theorem HasDerivWithinAt.differentiableWithinAt (h : HasDerivWithinAt f f' s x) :
-    DifferentiableWithinAt 𝕜 f s x :=
-  HasFDerivWithinAt.differentiableWithinAt h
-
-theorem HasDerivAt.differentiableAt (h : HasDerivAt f f' x) : DifferentiableAt 𝕜 f x :=
-  HasFDerivAt.differentiableAt h
-
-@[simp]
-theorem hasDerivWithinAt_univ : HasDerivWithinAt f f' univ x ↔ HasDerivAt f f' x :=
-  hasFDerivWithinAt_univ
-
-theorem HasDerivAt.unique (h₀ : HasDerivAt f f₀' x) (h₁ : HasDerivAt f f₁' x) : f₀' = f₁' :=
-  toSpanSingleton_inj.mp <| h₀.hasFDerivAt.unique h₁
-
-theorem hasDerivWithinAt_inter' (h : t ∈ 𝓝[s] x) :
-    HasDerivWithinAt f f' (s ∩ t) x ↔ HasDerivWithinAt f f' s x :=
-  hasFDerivWithinAt_inter' h
-
-theorem hasDerivWithinAt_inter (h : t ∈ 𝓝 x) :
-    HasDerivWithinAt f f' (s ∩ t) x ↔ HasDerivWithinAt f f' s x :=
-  hasFDerivWithinAt_inter h
-
-theorem HasDerivWithinAt.union (hs : HasDerivWithinAt f f' s x) (ht : HasDerivWithinAt f f' t x) :
-    HasDerivWithinAt f f' (s ∪ t) x :=
-  hs.hasFDerivWithinAt.union ht.hasFDerivWithinAt
-
-theorem HasDerivWithinAt.hasDerivAt (h : HasDerivWithinAt f f' s x) (hs : s ∈ 𝓝 x) :
-    HasDerivAt f f' x :=
-  HasFDerivWithinAt.hasFDerivAt h hs
-
-theorem DifferentiableWithinAt.hasDerivWithinAt (h : DifferentiableWithinAt 𝕜 f s x) :
-    HasDerivWithinAt f (derivWithin f s x) s x :=
-  h.hasFDerivWithinAt.hasDerivWithinAt
-
-theorem DifferentiableAt.hasDerivAt (h : DifferentiableAt 𝕜 f x) : HasDerivAt f (deriv f x) x :=
-  h.hasFDerivAt.hasDerivAt
-
-@[simp]
-theorem hasDerivAt_deriv_iff : HasDerivAt f (deriv f x) x ↔ DifferentiableAt 𝕜 f x :=
-  ⟨fun h => h.differentiableAt, fun h => h.hasDerivAt⟩
-
-@[simp]
-theorem hasDerivWithinAt_derivWithin_iff :
-    HasDerivWithinAt f (derivWithin f s x) s x ↔ DifferentiableWithinAt 𝕜 f s x :=
-  ⟨fun h => h.differentiableWithinAt, fun h => h.hasDerivWithinAt⟩
-
-theorem DifferentiableOn.hasDerivAt (h : DifferentiableOn 𝕜 f s) (hs : s ∈ 𝓝 x) :
-    HasDerivAt f (deriv f x) x :=
-  (h.hasFDerivAt hs).hasDerivAt
-
-theorem HasDerivAt.deriv (h : HasDerivAt f f' x) : deriv f x = f' :=
-  h.differentiableAt.hasDerivAt.unique h
-
-theorem deriv_eq {f' : 𝕜 → F} (h : ∀ x, HasDerivAt f (f' x) x) : deriv f = f' :=
-  funext fun x => (h x).deriv
-
-theorem HasDerivWithinAt.derivWithin (h : HasDerivWithinAt f f' s x)
-    (hxs : UniqueDiffWithinAt 𝕜 s x) : derivWithin f s x = f' :=
-  hxs.eq_deriv _ h.differentiableWithinAt.hasDerivWithinAt h
-
-theorem fderivWithin_derivWithin : (fderivWithin 𝕜 f s x : 𝕜 → F) 1 = derivWithin f s x :=
-  rfl
-
-theorem toSpanSingleton_derivWithin :
-    toSpanSingleton 𝕜 (derivWithin f s x) = fderivWithin 𝕜 f s x := by simp [derivWithin]
-
 theorem norm_derivWithin_eq_norm_fderivWithin : ‖derivWithin f s x‖ = ‖fderivWithin 𝕜 f s x‖ := by
   simp [← toSpanSingleton_derivWithin]
 
-theorem fderiv_apply_one_eq_deriv : (fderiv 𝕜 f x : 𝕜 → F) 1 = deriv f x := rfl
-
-@[simp]
-theorem fderiv_eq_smul_deriv (y : 𝕜) : (fderiv 𝕜 f x : 𝕜 → F) y = y • deriv f x := by
-  rw [← fderiv_apply_one_eq_deriv, ← map_smul]
-  simp only [smul_eq_mul, mul_one]
-
-theorem toSpanSingleton_deriv : toSpanSingleton 𝕜 (deriv f x) = fderiv 𝕜 f x := by
-  simp only [deriv, ContinuousLinearMap.toSpanSingleton_apply_map_one]
-
-lemma fderiv_eq_deriv_mul {f : 𝕜 → 𝕜} {x y : 𝕜} : (fderiv 𝕜 f x : 𝕜 → 𝕜) y = (deriv f x) * y := by
-  simp [mul_comm]
-
 theorem norm_deriv_eq_norm_fderiv : ‖deriv f x‖ = ‖fderiv 𝕜 f x‖ := by
   simp [← toSpanSingleton_deriv]
-
-theorem DifferentiableAt.derivWithin (h : DifferentiableAt 𝕜 f x) (hxs : UniqueDiffWithinAt 𝕜 s x) :
-    derivWithin f s x = deriv f x := by
-  unfold _root_.derivWithin deriv
-  rw [h.fderivWithin hxs]
-
-theorem HasDerivWithinAt.deriv_eq_zero (hd : HasDerivWithinAt f 0 s x)
-    (H : UniqueDiffWithinAt 𝕜 s x) : deriv f x = 0 :=
-  (em' (DifferentiableAt 𝕜 f x)).elim deriv_zero_of_not_differentiableAt fun h =>
-    H.eq_deriv _ h.hasDerivAt.hasDerivWithinAt hd
-
-theorem derivWithin_of_mem_nhdsWithin (st : t ∈ 𝓝[s] x) (ht : UniqueDiffWithinAt 𝕜 s x)
-    (h : DifferentiableWithinAt 𝕜 f t x) : derivWithin f s x = derivWithin f t x :=
-  ((DifferentiableWithinAt.hasDerivWithinAt h).mono_of_mem_nhdsWithin st).derivWithin ht
-
-theorem derivWithin_subset (st : s ⊆ t) (ht : UniqueDiffWithinAt 𝕜 s x)
-    (h : DifferentiableWithinAt 𝕜 f t x) : derivWithin f s x = derivWithin f t x :=
-  ((DifferentiableWithinAt.hasDerivWithinAt h).mono st).derivWithin ht
-
-theorem derivWithin_congr_set' (y : 𝕜) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    derivWithin f s x = derivWithin f t x := by simp only [derivWithin, fderivWithin_congr_set' y h]
-
-theorem derivWithin_congr_set (h : s =ᶠ[𝓝 x] t) : derivWithin f s x = derivWithin f t x := by
-  simp only [derivWithin, fderivWithin_congr_set h]
-
-@[simp]
-theorem derivWithin_univ : derivWithin f univ = deriv f := by
-  ext
-  unfold derivWithin deriv
-  rw [fderivWithin_univ]
-
-theorem derivWithin_inter (ht : t ∈ 𝓝 x) : derivWithin f (s ∩ t) x = derivWithin f s x := by
-  unfold derivWithin
-  rw [fderivWithin_inter ht]
-
-theorem derivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : derivWithin f s x = deriv f x := by
-  simp only [derivWithin, deriv, fderivWithin_of_mem_nhds h]
-
-theorem derivWithin_of_isOpen (hs : IsOpen s) (hx : x ∈ s) : derivWithin f s x = deriv f x :=
-  derivWithin_of_mem_nhds (hs.mem_nhds hx)
-
-lemma deriv_eqOn {f' : 𝕜 → F} (hs : IsOpen s) (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) :
-    s.EqOn (deriv f) f' := fun x hx ↦ by
-  rw [← derivWithin_of_isOpen hs hx, (hf' _ hx).derivWithin <| hs.uniqueDiffWithinAt hx]
-
-theorem deriv_mem_iff {f : 𝕜 → F} {s : Set F} {x : 𝕜} :
-    deriv f x ∈ s ↔
-      DifferentiableAt 𝕜 f x ∧ deriv f x ∈ s ∨ ¬DifferentiableAt 𝕜 f x ∧ (0 : F) ∈ s := by
-  by_cases hx : DifferentiableAt 𝕜 f x <;> simp [deriv_zero_of_not_differentiableAt, *]
-
-theorem derivWithin_mem_iff {f : 𝕜 → F} {t : Set 𝕜} {s : Set F} {x : 𝕜} :
-    derivWithin f t x ∈ s ↔
-      DifferentiableWithinAt 𝕜 f t x ∧ derivWithin f t x ∈ s ∨
-        ¬DifferentiableWithinAt 𝕜 f t x ∧ (0 : F) ∈ s := by
-  by_cases hx : DifferentiableWithinAt 𝕜 f t x <;>
-    simp [derivWithin_zero_of_not_differentiableWithinAt, *]
-
-theorem differentiableWithinAt_Ioi_iff_Ici [PartialOrder 𝕜] :
-    DifferentiableWithinAt 𝕜 f (Ioi x) x ↔ DifferentiableWithinAt 𝕜 f (Ici x) x :=
-  ⟨fun h => h.hasDerivWithinAt.Ici_of_Ioi.differentiableWithinAt, fun h =>
-    h.hasDerivWithinAt.Ioi_of_Ici.differentiableWithinAt⟩
-
--- Golfed while splitting the file
-theorem derivWithin_Ioi_eq_Ici {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : ℝ → E)
-    (x : ℝ) : derivWithin f (Ioi x) x = derivWithin f (Ici x) x := by
-  by_cases H : DifferentiableWithinAt ℝ f (Ioi x) x
-  · have A := H.hasDerivWithinAt.Ici_of_Ioi
-    have B := (differentiableWithinAt_Ioi_iff_Ici.1 H).hasDerivWithinAt
-    simpa using (uniqueDiffOn_Ici x).eq self_mem_Ici A B
-  · rw [derivWithin_zero_of_not_differentiableWithinAt H,
-      derivWithin_zero_of_not_differentiableWithinAt]
-    rwa [differentiableWithinAt_Ioi_iff_Ici] at H
 
 section congr
 
@@ -844,13 +858,9 @@ theorem deriv_intCast [IntCast F] (z : ℤ) : deriv (z : 𝕜 → F) = 0 := fune
 theorem deriv_ofNat (n : ℕ) [OfNat F n] : deriv (ofNat(n) : 𝕜 → F) = 0 :=
   funext fun _ => deriv_const _ _
 
-@[simp]
-theorem derivWithin_fun_const : derivWithin (fun _ => c) s = 0 := by
+@[to_fun (attr := simp) derivWithin_fun_const]
+theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 := by
   ext; simp [derivWithin]
-
-@[simp]
-theorem derivWithin_const : derivWithin (Function.const 𝕜 c) s = 0 :=
-  derivWithin_fun_const _ _
 
 @[simp]
 theorem derivWithin_zero : derivWithin (0 : 𝕜 → F) s = 0 := derivWithin_const _ _
@@ -901,10 +911,12 @@ section MeanValue
 /-- Converse to the mean value inequality: if `f` is differentiable at `x₀` and `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. This version
 only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a neighborhood of `x`. -/
-theorem HasDerivAt.le_of_lip' {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf : HasDerivAt f f' x₀)
+theorem HasDerivAt.le_of_lip {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf : HasDerivAt f f' x₀)
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖f'‖ ≤ C := by
-  simpa using HasFDerivAt.le_of_lip' hf.hasFDerivAt hC₀ hlip
+  simpa using HasFDerivAt.le_of_lip hf.hasFDerivAt hC₀ hlip
+
+@[deprecated (since := "2026-11-23")] alias HasDerivAt.le_of_lip' := HasDerivAt.le_of_lip
 
 /-- Converse to the mean value inequality: if `f` is differentiable at `x₀` and `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. -/
@@ -921,10 +933,12 @@ theorem HasDerivAt.le_of_lipschitz {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf :
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. This version
 only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a neighborhood of `x`. -/
-theorem norm_deriv_le_of_lip' {f : 𝕜 → F} {x₀ : 𝕜}
+theorem norm_deriv_le_of_lip {f : 𝕜 → F} {x₀ : 𝕜}
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖deriv f x₀‖ ≤ C := by
-  simpa [norm_deriv_eq_norm_fderiv] using norm_fderiv_le_of_lip' 𝕜 hC₀ hlip
+  simpa [norm_deriv_eq_norm_fderiv] using norm_fderiv_le_of_lip 𝕜 hC₀ hlip
+
+@[deprecated (since := "2026-11-23")] alias norm_deriv_le_of_lip' := norm_deriv_le_of_lip
 
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`.

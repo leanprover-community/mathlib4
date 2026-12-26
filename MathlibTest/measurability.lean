@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 open MeasureTheory TopologicalSpace
 

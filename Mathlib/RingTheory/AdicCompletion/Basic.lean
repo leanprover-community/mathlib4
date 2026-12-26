@@ -20,14 +20,14 @@ with respect to an ideal `I`:
 
 ## Main definitions
 
-- `IsHausdorff I M`: this says that the intersection of `I^n M` is `0`.
-- `IsPrecomplete I M`: this says that every Cauchy sequence converges.
-- `IsAdicComplete I M`: this says that `M` is Hausdorff and precomplete.
-- `Hausdorffification I M`: this is the universal Hausdorff module with a map from `M`.
-- `AdicCompletion I M`: if `I` is finitely generated, then this is the universal complete module
+* `IsHausdorff I M`: this says that the intersection of `I^n M` is `0`.
+* `IsPrecomplete I M`: this says that every Cauchy sequence converges.
+* `IsAdicComplete I M`: this says that `M` is Hausdorff and precomplete.
+* `Hausdorffification I M`: this is the universal Hausdorff module with a map from `M`.
+* `AdicCompletion I M`: if `I` is finitely generated, then this is the universal complete module
   with a linear map `AdicCompletion.lift` from `M`. This map is injective iff `M` is Hausdorff
   and surjective iff `M` is precomplete.
-- `IsAdicComplete.lift`: if `N` is `I`-adically complete, then a compatible family of
+* `IsAdicComplete.lift`: if `N` is `I`-adically complete, then a compatible family of
   linear maps `M →ₗ[R] N ⧸ (I ^ n • ⊤)` can be lifted to a unique linear map `M →ₗ[R] N`.
   Together with `mk_lift_apply` and `eq_lift`, it gives the universal property of being
   `I`-adically complete.
@@ -167,8 +167,8 @@ abbrev AdicCompletion.transitionMap {m n : ℕ} (hmn : m ≤ n) := factorPow I M
 
 /-- The completion of a module with respect to an ideal.
 
-This is Hausdorff but not necessarily complete: a classical sufficient condition for
-completeness is that `I` be finitely generated [Stacks, 05GG]. -/
+This is Hausdorff but not necessarily complete: a classical sufficient condition for completeness is
+that `I` be finitely generated [Stacks, 05GG](https://stacks.math.columbia.edu/tag/05GG). -/
 def AdicCompletion : Type _ :=
   { f : ∀ n : ℕ, M ⧸ (I ^ n • ⊤ : Submodule R M) //
     ∀ {m n} (hmn : m ≤ n), AdicCompletion.transitionMap I M hmn (f n) = f m }
@@ -409,7 +409,7 @@ instance : IsHausdorff I (AdicCompletion I M) where
     · simp only [val_smul_apply, val_zero]
       induction x.val n using Quotient.inductionOn with | _ a
       exact SModEq.zero.2 <| smul_mem_smul hr mem_top
-    · simp only [val_add_apply, hx, val_zero_apply, hy, add_zero]
+    · simp [val_add_apply, hx, val_zero_apply, hy]
 
 @[simp]
 theorem transitionMap_comp_eval_apply {m n : ℕ} (hmn : m ≤ n) (x : AdicCompletion I M) :
@@ -519,9 +519,7 @@ theorem isAdicCauchy_iff (f : ℕ → M) :
     induction n, hmn using Nat.le_induction with
     | base => rfl
     | succ n hmn ih =>
-        trans
-        · exact ih
-        · refine SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
+        exact ih.trans <| SModEq.mono (smul_mono (Ideal.pow_le_pow_right hmn) (by rfl)) (h n)
 
 /-- Construct `I`-adic Cauchy sequence from sequence satisfying the successive Cauchy condition. -/
 @[simps]
@@ -769,6 +767,7 @@ theorem mkQ_comp_lift {f : (n : ℕ) → M →ₗ[R] N ⧸ (I ^ n • ⊤)}
 Uniqueness of the lift.
 Given a compatible family of linear maps `f n : M →ₗ[R] N ⧸ (I ^ n • ⊤)`.
 If `F : M →ₗ[R] N` makes the following diagram commute
+
 ```
   N
   | \
@@ -777,6 +776,7 @@ If `F : M →ₗ[R] N` makes the following diagram commute
   v    v
   M --> M ⧸ (I ^ n • ⊤)
 ```
+
 Then it is the map `IsAdicComplete.lift`.
 -/
 theorem eq_lift {f : (n : ℕ) → M →ₗ[R] N ⧸ (I ^ n • ⊤)}
@@ -907,7 +907,7 @@ theorem le_jacobson [IsAdicComplete I R] : I ≤ Ring.jacobson R := by
     convert Ideal.sub_mem _ this (Ideal.mul_mem_left _ (1 + -(x * y)) hL) using 1
     ring
   cases n
-  · simp only [Ideal.one_eq_top, pow_zero, mem_top]
+  · simp
   · rw [← neg_sub _ (1 : R), neg_mul, mul_geom_sum, neg_sub, sub_sub, add_comm (_ ^ _), ← sub_sub,
       sub_self, zero_sub, @neg_mem_iff, mul_pow]
     exact Ideal.mul_mem_right _ (I ^ _) (Ideal.pow_mem_pow hx _)

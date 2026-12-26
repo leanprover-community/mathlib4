@@ -19,20 +19,16 @@ This file provides some API for handling them in the context of a group action.
 
 This induces a `MulAction G (powersetCard α n)` instance. Then:
 
-* `Set.powerSetCard.mulActionHom_of_embedding`:
+* `Set.powerSetCard.mulActionHomOfEmbedding`:
   the equivariant map from `Fin n ↪ α` to `powersetCard α n`.
-
 * `Set.powersetCard.isPretransitive_of_isMultiplyPretransitive`
   shows the pretransitivity of that action if the action of `G` on `α` is `n`-pretransitive.
-
 * `Set.powersetCard.isPretransitive` shows that `Equiv.Perm α`
   acts pretransitively on `powersetCard α n`, for all `n`.
-
 * `Set.powersetCard.compl`: Given an equality `m + n = Fintype.card α`,
   the complement of an `n`-combination, as an `m`-combination.
   This map is an equivariant map with respect to a group action on `α`.
-
-* `Set.powersetCard.mulActionHom_singleton`:
+* `Set.powersetCard.mulActionHomSingleton`:
   The obvious map from `α` to `powersetCard α 1`, as an equivariant map.
 -/
 
@@ -111,25 +107,34 @@ variable (n) in
 /-- The equivariant map from embeddings of `Fin n` (aka arrangement) to combinations. -/
 @[to_additive /-- The equivariant map from embeddings of `Fin n`
   (aka arrangements) to combinations. -/]
-def mulActionHom_of_embedding : (Fin n ↪ α) →[G] powersetCard α n where
+def mulActionHomOfEmbedding : (Fin n ↪ α) →[G] powersetCard α n where
   toFun := ofFinEmb n α
   map_smul' g f := by
     rw [← Subtype.coe_inj, coe_smul, f.smul_def, val_ofFinEmb, val_ofFinEmb,
       smul_finset_def, ← map_map, map_eq_image]
     simp [toPerm]
 
-@[to_additive]
-theorem coe_mulActionHom_of_embedding (f : Fin n ↪ α) :
-    ↑((mulActionHom_of_embedding G α n).toFun f) = Finset.univ.map f :=
-  rfl
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias mulActionHom_of_embedding := mulActionHomOfEmbedding
 
 @[to_additive]
-theorem mulActionHom_of_embedding_surjective :
-    Function.Surjective (mulActionHom_of_embedding G α n) := by
+theorem coe_mulActionHomOfEmbedding (f : Fin n ↪ α) :
+    ↑((mulActionHomOfEmbedding G α n).toFun f) = Finset.univ.map f :=
+  rfl
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias coe_mulActionHom_of_embedding := coe_mulActionHomOfEmbedding
+
+@[to_additive]
+theorem mulActionHomOfEmbedding_surjective :
+    Function.Surjective (mulActionHomOfEmbedding G α n) := by
   intro ⟨s, hs⟩
   obtain ⟨f : Fin n ↪ α, hf⟩ :=
     Function.Embedding.exists_of_card_eq_finset (by rw [hs, Fintype.card_fin])
   exact ⟨f, Subtype.ext hf⟩
+
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias mulActionHom_of_embedding_surjective := mulActionHomOfEmbedding_surjective
 
 end
 
@@ -138,7 +143,7 @@ variable [DecidableEq α]
 @[to_additive isPretransitive_of_isMultiplyPretransitive']
 theorem isPretransitive_of_isMultiplyPretransitive (h : IsMultiplyPretransitive G α n) :
     IsPretransitive G (powersetCard α n) :=
-  IsPretransitive.of_surjective_map (mulActionHom_of_embedding_surjective G α) h
+  IsPretransitive.of_surjective_map (mulActionHomOfEmbedding_surjective G α) h
 
 theorem isPretransitive : IsPretransitive (Perm α) (powersetCard α n) :=
   isPretransitive_of_isMultiplyPretransitive _ (isMultiplyPretransitive α n)
@@ -151,32 +156,47 @@ variable [Fintype α] {m : ℕ} (hm : m + n = Fintype.card α)
 include hm
 
 /-- The complement of a combination, as an equivariant map. -/
-def mulActionHom_compl : powersetCard α n →[G] powersetCard α m where
+def mulActionHomCompl : powersetCard α n →[G] powersetCard α m where
   toFun := compl hm
   map_smul' g s := by ext; simp [← inv_smul_mem_iff]
 
+@[deprecated (since := "2026-12-21")]
+alias mulActionHom_compl := mulActionHomCompl
+
 variable {hm} in
-theorem coe_mulActionHom_compl {s : powersetCard α n} :
-    (mulActionHom_compl G α hm s : Finset α) = (s : Finset α)ᶜ :=
+theorem coe_mulActionHomCompl {s : powersetCard α n} :
+    (mulActionHomCompl G α hm s : Finset α) = (s : Finset α)ᶜ :=
   rfl
 
+@[deprecated (since := "2026-12-21")]
+alias coe_mulActionHom_compl := coe_mulActionHomCompl
+
 variable {hm} in
-theorem mem_mulActionHom_compl {s : powersetCard α n} {a : α} :
-    a ∈ mulActionHom_compl G α hm s ↔ a ∉ s :=
+theorem mem_mulActionHomCompl {s : powersetCard α n} {a : α} :
+    a ∈ mulActionHomCompl G α hm s ↔ a ∉ s :=
   mem_compl
 
-theorem mulActionHom_compl_mulActionHom_compl :
-    (mulActionHom_compl G α <| (n.add_comm m).trans hm).comp
-    (mulActionHom_compl G α hm) = .id G := by
-  ext s a
-  change a ∈ (mulActionHom_compl G α _).comp (mulActionHom_compl G α hm) s ↔ a ∈ s
-  simp [MulActionHom.comp_apply, mem_mulActionHom_compl]
+@[deprecated (since := "2026-12-21")]
+alias mem_mulActionHom_compl := mem_mulActionHomCompl
 
-theorem mulActionHom_compl_bijective :
-    Function.Bijective (mulActionHom_compl G α hm) :=
-  Function.bijective_iff_has_inverse.mpr ⟨mulActionHom_compl G α ((n.add_comm m).trans hm),
-    DFunLike.ext_iff.mp (mulActionHom_compl_mulActionHom_compl G α hm),
-    DFunLike.ext_iff.mp (mulActionHom_compl_mulActionHom_compl G α _)⟩
+theorem mulActionHomCompl_mulActionHomCompl :
+    (mulActionHomCompl G α <| (n.add_comm m).trans hm).comp
+    (mulActionHomCompl G α hm) = .id G := by
+  ext s a
+  change a ∈ (mulActionHomCompl G α _).comp (mulActionHomCompl G α hm) s ↔ a ∈ s
+  simp [MulActionHom.comp_apply, mem_mulActionHomCompl]
+
+@[deprecated (since := "2026-12-21")]
+alias mulActionHom_compl_mulActionHom_compl := mulActionHomCompl_mulActionHomCompl
+
+theorem mulActionHomCompl_bijective :
+    Function.Bijective (mulActionHomCompl G α hm) :=
+  Function.bijective_iff_has_inverse.mpr ⟨mulActionHomCompl G α ((n.add_comm m).trans hm),
+    DFunLike.ext_iff.mp (mulActionHomCompl_mulActionHomCompl G α hm),
+    DFunLike.ext_iff.mp (mulActionHomCompl_mulActionHomCompl G α _)⟩
+
+@[deprecated (since := "2026-12-21")]
+alias mulActionHom_compl_bijective := mulActionHomCompl_bijective
 
 end compl
 
@@ -199,30 +219,37 @@ variable (α)
 
 /-- The obvious map from a type to its 1-combinations, as an equivariant map. -/
 @[to_additive /-- The obvious map from a type to its 1-combinations, as an equivariant map. -/]
-noncomputable def mulActionHom_singleton : α →[G] powersetCard α 1 where
+noncomputable def mulActionHomSingleton : α →[G] powersetCard α 1 where
   toFun := ofSingleton
   map_smul' _ _ := rfl
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias mulActionHom_singleton := mulActionHomSingleton
+
 @[to_additive]
-theorem mulActionHom_singleton_bijective :
-    Function.Bijective (mulActionHom_singleton G α) := by
+theorem mulActionHomSingleton_bijective :
+    Function.Bijective (mulActionHomSingleton G α) := by
   refine ⟨fun a b h ↦ Finset.singleton_injective congr($(h).val), fun ⟨s, hs⟩ ↦ ?_⟩
   obtain ⟨a, rfl⟩ := card_eq_one.mp hs
   exact ⟨a, rfl⟩
 
+@[to_additive (attr := deprecated (since := "2026-12-21"))]
+alias mulActionHom_singleton_bijective := mulActionHomSingleton_bijective
+
 variable {α}
 
-/-- The action of `Equiv.Perm α` on `Set.powersetCard α n` is preprimitive
+/--
+The action of `Equiv.Perm α` on `Set.powersetCard α n` is preprimitive
 provided `0 < n < Nat.card α` and `Nat.card α ≠ 2 * n`.
 
 This is a consequence that the stabilizer of such a combination
-is a maximal subgroup. -/
+is a maximal subgroup.
+-/
 theorem isPreprimitive_perm {n : ℕ} (hn₀ : n ≠ 0) (hn : n < Nat.card α)
     (hα : Nat.card α ≠ 2 * n) :
     IsPreprimitive (Perm α) (powersetCard α n) := by
   -- The finiteness of `α` follows from the assumptions of the theorem.
   have : Finite α := Nat.finite_of_card_ne_zero (Nat.ne_zero_of_lt hn)
-  have : Fintype α := Fintype.ofFinite α
   -- The action is pretransitive.
   have : IsPretransitive (Perm α) (powersetCard α n) := powersetCard.isPretransitive
   -- The type on which the group acts is nontrivial.
@@ -243,11 +270,13 @@ theorem isPreprimitive_perm {n : ℕ} (hn₀ : n ≠ 0) (hn : n < Nat.card α)
   · rwa [ncard_eq]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If `3 ≤ Nat.card α`, then `alternatingGroup α` acts transitively on `Set.powersetCard α n`.
+/--
+If `3 ≤ Nat.card α`, then `alternatingGroup α` acts transitively on `Set.powersetCard α n`.
 
 If `Nat.card α ≤ 2`, then `alternatingGroup α` is trivial, and
 the result only holds in the trivial case where `powersetCard α n` is a subsingleton,
-that is, when `n = 0` or `Nat.card α ≤ n`. -/
+that is, when `n = 0` or `Nat.card α ≤ n`.
+-/
 theorem isPretransitive_alternatingGroup [Fintype α] (hα : 3 ≤ Nat.card α) :
     IsPretransitive (alternatingGroup α) (powersetCard α n) := by
   wlog! hn : 2 * n ≤ Nat.card α
@@ -256,7 +285,7 @@ theorem isPretransitive_alternatingGroup [Fintype α] (hα : 3 ≤ Nat.card α) 
       grind
     by_cases hn' : n ≤ Nat.card α
     · apply IsPretransitive.of_surjective_map
-        (mulActionHom_compl_bijective (alternatingGroup α) α _).surjective this
+        (mulActionHomCompl_bijective (alternatingGroup α) α _).surjective this
       aesop
     · suffices Subsingleton (powersetCard α n) by infer_instance
       rw [not_le] at hn'

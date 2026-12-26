@@ -12,11 +12,7 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.ContinuousMap.CocompactMap
 
 import Mathlib.Algebra.Group.Pointwise.Set.Card
-import Mathlib.Algebra.HierarchyDesign
 import Mathlib.GroupTheory.Complement
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Measures on Groups
@@ -33,7 +29,6 @@ We also give analogues of all these notions in the additive world.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -112,7 +107,7 @@ theorem MeasurePreserving.mul_right (μ : Measure G) [IsMulRightInvariant μ] (g
 @[to_additive]
 instance Subgroup.smulInvariantMeasure {G α : Type*} [Group G] [MulAction G α] [MeasurableSpace α]
     {μ : Measure α} [SMulInvariantMeasure G α μ] (H : Subgroup G) : SMulInvariantMeasure H α μ :=
-  ⟨fun y s hs => by convert SMulInvariantMeasure.measure_preimage_smul (μ := μ) (y : G) hs⟩
+  ⟨fun y _ hs => SMulInvariantMeasure.measure_preimage_smul (μ := μ) (y : G) hs⟩
 
 /-- An alternative way to prove that `μ` is left invariant under multiplication. -/
 @[to_additive /-- An alternative way to prove that `μ` is left invariant under addition. -/]
@@ -168,6 +163,19 @@ theorem isMulLeftInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [Measurab
   congr 2
   ext y
   simp only [comp_apply, map_mul]
+
+@[to_additive]
+theorem isMulRightInvariant_map {H : Type*} [MeasurableSpace H] [Mul H] [MeasurableMul H]
+    [IsMulRightInvariant μ] (f : G →ₙ* H) (hf : Measurable f) (h_surj : Surjective f) :
+    IsMulRightInvariant (Measure.map f μ) := by
+  refine ⟨fun h => ?_⟩
+  rw [map_map (measurable_mul_const _) hf]
+  obtain ⟨g, rfl⟩ := h_surj h
+  conv_rhs => rw [← map_mul_right_eq_self μ g]
+  rw [map_map hf (measurable_mul_const _)]
+  congr 2
+  ext y
+  simp
 
 end MeasurableMul
 

@@ -238,7 +238,7 @@ theorem maximum_concat (a : α) (l : List α) : maximum (l ++ [a]) = max (maximu
   simp only [maximum, argmax_concat, id]
   cases argmax id l
   · exact (max_eq_right bot_le).symm
-  · simp [WithBot.some_eq_coe, max_def_lt, WithBot.coe_lt_coe]
+  · simp [WithBot.optionSome_eq_some, max_def_lt, WithBot.coe_lt_coe]
 
 @[to_dual minimum_le_of_mem]
 theorem le_maximum_of_mem : a ∈ l → (maximum l : WithBot α) = m → a ≤ m :=
@@ -274,7 +274,7 @@ theorem maximum_mono {l₁ l₂ : List α} (h : l₁ ⊆ l₂) : l₁.maximum �
 set_option backward.isDefEq.respectTransparency false in
 @[to_dual]
 theorem maximum_eq_coe_iff : maximum l = m ↔ m ∈ l ∧ ∀ a ∈ l, a ≤ m := by
-  rw [maximum, ← WithBot.some_eq_coe, argmax_eq_some_iff]
+  rw [maximum, ← WithBot.optionSome_eq_some, argmax_eq_some_iff]
   simp only [id_eq, and_congr_right_iff, and_iff_left_iff_imp]
   intro _ h a hal hma
   rw [_root_.le_antisymm hma (h a hal)]
@@ -310,7 +310,7 @@ theorem le_maximum_of_length_pos_iff {b : α} (h : 0 < l.length) :
 theorem maximum_of_length_pos_mem (h : 0 < l.length) :
     maximum_of_length_pos h ∈ l := by
   apply maximum_mem
-  simp only [coe_maximum_of_length_pos]
+  simp
 
 @[to_dual minimum_of_length_pos_le_of_mem]
 theorem le_maximum_of_length_pos_of_mem (h : a ∈ l) (w : 0 < l.length) :
@@ -339,7 +339,6 @@ lemma getD_max?_eq_unbotD_maximum (l : List α) (d : α) : l.max?.getD d = l.max
     cases hz : l.max? with
     | none => simp [List.max?_eq_none_iff.mp hz] at hy
     | some z =>
-      have : Std.Antisymm (α := α) (· ≤ ·) := ⟨fun _ _ => _root_.le_antisymm⟩
       rw [List.max?_eq_some_iff] at hz
       rw [Option.getD_some]
       exact _root_.le_antisymm (hy.right _ hz.left) (hz.right _ hy.left)

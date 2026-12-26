@@ -13,7 +13,7 @@ import Mathlib.Order.Filter.Ultrafilter.Defs
 /-!
 # Subsingleton filters
 
-We say that a filter `l` is a *subsingleton* if there exists a subsingleton set `s ∈ l`.
+We say that a filter `l` is a _subsingleton_ if there exists a subsingleton set `s ∈ l`.
 Equivalently, `l` is either `⊥` or `pure a` for some `a`.
 -/
 
@@ -24,7 +24,7 @@ variable {α β : Type*} {l : Filter α}
 
 namespace Filter
 
-/-- We say that a filter is a *subsingleton* if there exists a subsingleton set
+/-- We say that a filter is a _subsingleton_ if there exists a subsingleton set
 that belongs to the filter. -/
 protected def Subsingleton (l : Filter α) : Prop := ∃ s ∈ l, Set.Subsingleton s
 
@@ -79,6 +79,9 @@ theorem subsingleton_iff_exists_singleton_mem [Nonempty α] : l.Subsingleton ↔
 
 /-- A subsingleton filter on a nonempty type is less than or equal to `pure a` for some `a`. -/
 alias ⟨Subsingleton.exists_le_pure, _⟩ := subsingleton_iff_exists_le_pure
+
+theorem Subsingleton.eq_pure {a : α} (hl : l.Subsingleton) (ha : pure a ≤ l) : l = pure a := by
+  rcases subsingleton_iff_bot_or_pure.mp hl with rfl | ⟨b, rfl⟩ <;> simp_all
 
 lemma Subsingleton.isCountablyGenerated (hl : l.Subsingleton) : IsCountablyGenerated l := by
   rcases subsingleton_iff_bot_or_pure.1 hl with rfl | ⟨x, rfl⟩

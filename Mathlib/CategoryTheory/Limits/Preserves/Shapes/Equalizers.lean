@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preserving (co)equalizers
 
@@ -22,7 +19,6 @@ the limit of the parallel pair `f,g`, as well as the dual result.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

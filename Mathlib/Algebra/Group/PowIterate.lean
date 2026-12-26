@@ -9,14 +9,14 @@ public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Algebra.Group.Monoid
 
 /-!
-
 # Powers on monoid of functions
 
 If `F` is a type of functions from `α` onto itself equipped with a monoid structure such that
 `1` is the identity and multiplication is given by composition, then natural exponentiation
 corresponds to iteration of composition.
 
-This is separated from the `Mathlib.Algebra.Group.IsApply` file to avoid importing `Monoid` there.
+This is separated from {module}`Mathlib.Algebra.Group.IsApply` to avoid importing `Monoid` there.
+See {library_note}`IsApply classes`.
 -/
 
 public section
@@ -39,3 +39,12 @@ instance [Monoid F] [IsOneApplyEqSelf F] [IsMulApplyEqComp F] : IsNPowApplyEqIte
 lemma FunLike.coe_pow_eq_iterate [NPow F] [IsNPowApplyEqIterate F] (f : F) (n : ℕ) :
     ⇑(f ^ n) = f^[n] :=
   funext <| pow_apply_eq_iterate f n
+
+/-- A `FunLike` type that satisfies `(f * g) x = f (g x)` and `1 x = x` is a monoid. -/
+protected abbrev FunLike.compMonoid [One F] [Mul F] [NPow F]
+    [IsOneApplyEqSelf F] [IsMulApplyEqComp F] [IsNPowApplyEqIterate F] : Monoid F where
+  mul_assoc _ _ _ := by apply DFunLike.ext; simp
+  one_mul _ := by apply DFunLike.ext; simp
+  mul_one _ := by apply DFunLike.ext; simp
+  npow_zero _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
+  npow_succ _ _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]

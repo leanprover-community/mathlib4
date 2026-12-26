@@ -61,15 +61,11 @@ theorem det_reflection : LinearMap.det K.reflection.toLinearMap = (-1) ^ finrank
   swap
   · rw [finrank_of_infinite_dimensional hK, pow_zero, LinearMap.det_eq_one_of_finrank_eq_zero]
     exact finrank_of_infinite_dimensional fun h ↦ hK (h.finiteDimensional_submodule _)
-  let e := K.prodEquivOfIsCompl _ K.isCompl_orthogonal
-  let b := (finBasis 𝕜 K).prod (finBasis 𝕜 Kᗮ)
-  have : LinearMap.toMatrix b b (e.symm ∘ₗ K.reflection.toLinearMap ∘ₗ e.symm.symm) =
-      Matrix.fromBlocks 1 0 0 (-1) := by
-    ext (_ | _) (_ | _) <;>
-    simp [LinearMap.toMatrix_apply, b, Matrix.one_apply, Finsupp.single_apply, e, eq_comm,
-      reflection_mem_subspace_eq_self, reflection_mem_subspace_orthogonalComplement_eq_neg]
-  rw [← LinearMap.det_conj _ e.symm, ← LinearMap.det_toMatrix b, this, Matrix.det_fromBlocks_zero₂₁,
-    Matrix.det_one, one_mul, Matrix.det_neg, Fintype.card_fin, Matrix.det_one, mul_one]
+  rw [LinearMap.det_eq_det_restrict_mul_of_isCompl K.isCompl_orthogonal
+    (mem_invtSubmodule_reflection _) (orthogonalComplement_mem_invtSubmodule_reflection _),
+    restrict_reflection_eq_id, restrict_reflection_orthogonalComplement_eq_neg_id,
+    ← neg_one_smul 𝕜, LinearMap.det_smul]
+  simp
 
 @[simp]
 theorem linearEquiv_det_reflection : K.reflection.det = (-1) ^ finrank 𝕜 Kᗮ := by
@@ -235,10 +231,10 @@ theorem LinearIsometryEquiv.reflections_generate [FiniteDimensional ℝ F] :
     Subgroup.closure (Set.range fun v : F => reflection (ℝ ∙ v)ᗮ) = ⊤ := by
   rw [Subgroup.eq_top_iff']
   intro φ
-  rcases φ.reflections_generate_dim with ⟨l, _, rfl⟩
+  rcases φ.reflections_generate_dim with ⟨l, -, rfl⟩
   apply (Subgroup.closure _).list_prod_mem
   intro x hx
-  rcases List.mem_map.mp hx with ⟨a, _, hax⟩
+  rcases List.mem_map.mp hx with ⟨a, -, hax⟩
   exact Subgroup.subset_closure ⟨a, hax⟩
 
 section OrthogonalFamily
@@ -310,7 +306,7 @@ projection provides a means to decompose the space into its submodules.
 
 The projection function is `decompose V x i = (V i).orthogonalProjection x`.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev OrthogonalFamily.decomposition
     [DecidableEq ι] [Fintype ι] {V : ι → Submodule 𝕜 E}
     [∀ i, CompleteSpace (V i)] (hV : OrthogonalFamily 𝕜 (fun i => V i) fun i => (V i).subtypeₗᵢ)
@@ -319,9 +315,8 @@ noncomputable abbrev OrthogonalFamily.decomposition
   left_inv x := by
     dsimp only
     let := fun i => Classical.decEq (V i)
-    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply]
-    -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
-    erw [DFinsupp.sumAddHom_apply]; rw [DFinsupp.sum_eq_sum_fintype]
+    rw [DirectSum.coeAddMonoidHom, DirectSum.toAddMonoid, DFinsupp.liftAddHom_apply,
+      DFinsupp.sumAddHom_apply, DFinsupp.sum_eq_sum_fintype]
     · simp_rw [Equiv.apply_symm_apply, AddSubmonoidClass.coe_subtype]
       exact hV.sum_projection_of_mem_iSup _ ((h.ge :) Submodule.mem_top)
     · intro i

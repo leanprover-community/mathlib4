@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Ideal.NatInt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Frobenius Number
 
@@ -41,7 +38,6 @@ frobenius number, chicken mcnugget, chinese remainder theorem, AddSubmonoid.clos
 -/
 
 @[expose] public section
-
 
 open Nat
 
@@ -108,7 +104,7 @@ lemma setGcd_mono (h : s ⊆ t) : setGcd t ∣ setGcd s :=
 lemma dvdNotUnit_setGcd_insert (h : ¬ setGcd s ∣ n) :
     DvdNotUnit (setGcd (insert n s)) (setGcd s) :=
   dvdNotUnit_of_dvd_of_not_dvd (setGcd_mono <| Set.subset_insert ..)
-    fun dvd ↦ h <| dvd_setGcd_iff.mp dvd _ (Set.mem_insert ..)
+    fun dvd ↦ h <| dvd_setGcd_iff.mp dvd _ (Set.mem_insert_self ..)
 
 lemma setGcd_insert_of_dvd (h : setGcd s ∣ n) : setGcd (insert n s) = setGcd s :=
   (setGcd_mono <| Set.subset_insert ..).antisymm <| dvd_setGcd_iff.mpr
@@ -196,7 +192,7 @@ instance : IsNoetherian ℕ ℕ where
     · exact Submodule.span_mono (by simp) (hn m le (setGcd_dvd_of_mem hm))
     · exact Submodule.subset_span (by simpa using .inr ⟨gt, hm⟩)
 
-theorem addSubmonoid_fg (s : AddSubmonoid ℕ) : s.FG := by
+theorem addSubmonoid_fg (s : AddSubmonoid ℕ) : IsAddFG s := by
   rw [← s.toNatSubmodule_toAddSubmonoid, ← Submodule.fg_iff_addSubmonoid_fg]
   apply IsNoetherian.noetherian
 

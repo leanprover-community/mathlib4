@@ -31,7 +31,7 @@ open Nat
 
 namespace List
 
-/-! ### sublists -/
+/-! ## sublists -/
 
 @[simp]
 theorem sublists'_nil : sublists' (@nil α) = [[]] :=
@@ -179,7 +179,7 @@ theorem map_pure_sublist_sublists (l : List α) : map pure l <+ sublists l := by
               singleton_sublist.2 <| mem_map.2 ⟨[], mem_sublists.2 (nil_sublist _), by rfl⟩).trans
           ((append_sublist_append_right _).2 ih)
 
-/-! ### sublistsLen -/
+/-! ## sublistsLen -/
 
 /-- Auxiliary function to construct the list of all sublists of a given length. Given an
 integer `n`, a list `l`, a function `f` and an auxiliary list `L`, it returns the list made of
@@ -307,7 +307,7 @@ theorem Pairwise.sublists' {R} :
     simp only [sublists'_cons, pairwise_append, pairwise_map, mem_sublists', mem_map, exists_imp,
       and_imp]
     refine ⟨H₂.sublists', H₂.sublists'.imp fun l₁ => Lex.cons l₁, ?_⟩
-    rintro l₁ sl₁ x l₂ _ rfl
+    rintro l₁ sl₁ x l₂ - rfl
     rcases l₁ with - | ⟨b, l₁⟩; · constructor
     exact Lex.rel (H₁ _ <| sl₁.subset mem_cons_self)
 

@@ -36,7 +36,6 @@ Note that this notion is especially relevant in a non-archimedean context, for i
 
 @[expose] public section
 
-
 open TopologicalSpace Function
 
 open scoped Topology
@@ -70,6 +69,10 @@ instance hasCoeSubgroup : CoeTC (OpenSubgroup G) (Subgroup G) :=
 @[to_additive]
 theorem toSubgroup_injective : Injective ((↑) : OpenSubgroup G → Subgroup G)
   | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
+
+@[to_additive (attr := simp, norm_cast)]
+theorem toSubgroup_inj {U V : OpenSubgroup G} : (U : Subgroup G) = V ↔ U = V :=
+  toSubgroup_injective.eq_iff
 
 @[to_additive]
 instance : SetLike (OpenSubgroup G) G where
@@ -133,6 +136,10 @@ theorem coe_top : ((⊤ : OpenSubgroup G) : Set G) = Set.univ :=
 @[to_additive (attr := simp, norm_cast)]
 theorem toSubgroup_top : ((⊤ : OpenSubgroup G) : Subgroup G) = ⊤ :=
   rfl
+
+@[to_additive (attr := simp, norm_cast)]
+theorem toSubgroup_eq_top {U : OpenSubgroup G} : (U : Subgroup G) = ⊤ ↔ U = ⊤ :=
+  toSubgroup_injective.eq_iff' toSubgroup_top
 
 @[to_additive (attr := simp, norm_cast)]
 theorem toOpens_top : ((⊤ : OpenSubgroup G) : Opens G) = ⊤ :=
@@ -483,18 +490,26 @@ attribute [to_additive] OpenNormalSubgroup
 
 namespace OpenNormalSubgroup
 
-variable {G : Type u} [Group G] [TopologicalSpace G]
+variable {G : Type u} [Group G] [TopologicalSpace G] {H K : OpenNormalSubgroup G}
 
 @[to_additive]
 instance (H : OpenNormalSubgroup G) : H.toSubgroup.Normal := H.isNormal'
 
 @[to_additive]
-theorem toSubgroup_injective : Function.Injective
-    (fun H ↦ H.toOpenSubgroup.toSubgroup : OpenNormalSubgroup G → Subgroup G) :=
-  fun A B h ↦ by
-  ext
-  dsimp at h
-  rw [h]
+lemma toOpenSubgroup_injective : Injective (toOpenSubgroup : OpenNormalSubgroup G → OpenSubgroup G)
+  | ⟨_, _⟩, ⟨_, _⟩, rfl => rfl
+
+@[to_additive (attr := simp)]
+lemma toOpenSubgroup_inj : H.toOpenSubgroup = K.toOpenSubgroup ↔ H = K :=
+  toOpenSubgroup_injective.eq_iff
+
+@[to_additive]
+lemma toSubgroup_injective : (fun H ↦ H.toSubgroup : OpenNormalSubgroup G → Subgroup G).Injective :=
+  OpenSubgroup.toSubgroup_injective.comp toOpenSubgroup_injective
+
+-- Not `@[simp]` since `simp` already proves it.
+@[to_additive]
+theorem toSubgroup_inj : H.toSubgroup = K.toSubgroup ↔ H = K := by simp
 
 @[to_additive]
 instance : SetLike (OpenNormalSubgroup G) G where
@@ -580,7 +595,7 @@ open Set Filter
 @[to_additive]
 lemma exist_mul_closure_nhds {W : Set G} (WClopen : IsClopen W) : ∃ T ∈ 𝓝 (1 : G), W * T ⊆ W := by
   apply WClopen.isClosed.isCompact.induction_on (p := fun S ↦ ∃ T ∈ 𝓝 (1 : G), S * T ⊆ W)
-    ⟨Set.univ, by simp only [univ_mem, empty_mul, empty_subset, and_self]⟩
+    ⟨Set.univ, by simp⟩
     (fun _ _ huv ⟨T, hT, mem⟩ ↦ ⟨T, hT, (mul_subset_mul_right huv).trans mem⟩)
     fun U V ⟨T₁, hT₁, mem1⟩ ⟨T₂, hT₂, mem2⟩ ↦ ⟨T₁ ∩ T₂, inter_mem hT₁ hT₂, by
       rw [union_mul]

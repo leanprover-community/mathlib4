@@ -26,11 +26,9 @@ able to directly write that the residue field functor preserves colimits.
 
 * `CommRingCat.FilteredColimit.isLocalRing_of_isColimit` : a filtered colimit of local rings
   via local homomorphisms is a local ring.
-
 * `CommRingCat.FilteredColimit.maximalIdeal_eq_iUnion_of_isColimit` : the maximal ideal of a
   filtered colimit of local rings via local homomorphisms is the union of the images of the
   maximal ideals.
-
 * `CommRingCat.FilteredColimit.isColimitResidueFieldCocone` : the residue field of a filtered
   colimit of local rings via local homomorphisms is the colimit of the residue fields.
 -/
@@ -183,7 +181,7 @@ variable (s : Cocone F) [s_pt : IsLocalRing s.pt] [s_ι : ∀ j, IsLocalHom (s.�
 theorem isLocalHom_desc (hc : IsColimit c) : IsLocalHom (hc.desc s).hom := by
   have : IsLocalRing c.pt := isLocalRing_of_isColimit F hc
   refine ((IsLocalRing.local_hom_tfae (hc.desc s).hom).out 1 2).mpr ?_
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   obtain ⟨j, x, hx', rfl⟩ := Set.mem_iUnion.mp ((maximalIdeal_eq_iUnion_of_isColimit F hc).le hx)
   rw [← comp_apply, hc.fac]
   exact map_nonunit (S := s.pt) (s.ι.app j).hom x hx'

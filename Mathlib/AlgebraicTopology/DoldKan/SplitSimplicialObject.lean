@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.DoldKan.Degeneracies
 public import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 public import Mathlib.AlgebraicTopology.SimplicialObject.Split
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Split simplicial objects in preadditive categories
 
@@ -23,7 +20,6 @@ when `C` is a preadditive category with finite coproducts, and get an isomorphis
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory.SimplicialObject
 
@@ -101,7 +97,7 @@ theorem comp_PInfty_eq_zero_iff {Z : C} {n : ℕ} (f : Z ⟶ X _⦋n⦌) :
     f ≫ PInfty.f n = 0 ↔ f ≫ s.πSummand (IndexSet.id (op ⦋n⦌)) = 0 := by
   constructor
   · intro h
-    rcases n with _ | n
+    rcases n with - | n
     · dsimp at h
       rw [comp_id] at h
       rw [h, zero_comp]

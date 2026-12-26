@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 public import Mathlib.CategoryTheory.Monoidal.Types.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functor categories have chosen finite products
 
@@ -29,7 +26,6 @@ variable {J C D E : Type*} [Category* J] [Category* C] [Category* D] [Category* 
 
 namespace Functor
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance cartesianMonoidalCategory : CartesianMonoidalCategory (J ⥤ C) where
   fst X Y := { app _ := CartesianMonoidalCategory.fst _ _ }
   snd X Y := { app _ := CartesianMonoidalCategory.snd _ _ }

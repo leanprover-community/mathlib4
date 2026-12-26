@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.Faces
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construction of projections for the Dold-Kan correspondence
 
@@ -30,7 +27,6 @@ in order to define `PInfty : K[X] ⟶ K[X]`.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits CategoryTheory.Preadditive
   CategoryTheory.SimplicialObject Opposite CategoryTheory.Idempotents
@@ -131,7 +127,7 @@ theorem comp_P_eq_self_iff {Y : C} {n q : ℕ} {φ : Y ⟶ X _⦋n + 1⦌} :
 
 @[reassoc (attr := simp)]
 theorem P_f_idem (q n : ℕ) : ((P q).f n : X _⦋n⦌ ⟶ _) ≫ (P q).f n = (P q).f n := by
-  rcases n with (_ | n)
+  rcases n with (- | n)
   · rw [P_f_0_eq q, comp_id]
   · exact (HigherFacesVanish.of_P q n).comp_P_eq_self
 

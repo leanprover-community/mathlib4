@@ -65,7 +65,6 @@ Gelfand transform, character space, C⋆-algebra
 
 @[expose] public section
 
-
 open WeakDual
 
 open scoped NNReal CStarAlgebra StarRing
@@ -167,7 +166,7 @@ theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A)
         use star a
         ext1 φ
         dsimp
-        simp only [map_star, RCLike.star_def] }
+        simp [map_star] }
   suffices rng = ⊤ from
     fun x => show x ∈ rng from this.symm ▸ StarSubalgebra.mem_top
   /- Because the `gelfandTransform ℂ A` is an isometry, it has closed range, and so by the
@@ -236,13 +235,13 @@ lemma norm_add (h : a ⋆⟂ b) : ‖a + b‖ = max ‖a‖ ‖b‖ := by
   · simpa using h'.mul_star_eq_zero
 
 lemma nnNorm_add (h : a ⋆⟂ b) : ‖a + b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_add
+  Nonneg.ext <| h.norm_add
 
 lemma norm_sub (h : a ⋆⟂ b) : ‖a - b‖ = max ‖a‖ ‖b‖ := by
   simpa [sub_eq_add_neg] using h.neg_right.norm_add
 
 lemma nnNorm_sub (h : a ⋆⟂ b) : ‖a - b‖₊ = max ‖a‖₊ ‖b‖₊ :=
-  Subtype.ext <| h.norm_sub
+  Nonneg.ext <| h.norm_sub
 
 open scoped Function in
 lemma nnNorm_sum {ι : Type*} {s : Finset ι} {f : ι → A}

@@ -47,13 +47,11 @@ in terms of extended charts in `contMDiffOn_iff` and `contMDiff_iff`.
 
 @[expose] public section
 
-
 open Set Function Filter ChartedSpace IsManifold
 
 open scoped Topology Manifold ContDiff
 
 /-! ### Definition of `Cⁿ` functions between manifolds -/
-
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- Prerequisite typeclasses to say that `M` is a manifold over the pair `(E, H)`
@@ -160,24 +158,28 @@ theorem contDiffWithinAtProp_id (x : H) : ContDiffWithinAtProp I I n id univ x :
   · simp only [mfld_simps]
 
 variable (I I') in
-/-- `ContMDiffWithinAt I I' n f x` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiffWithinAt I I' n f x` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable at `x : M` within the set `s`.
 
 `f` is `n` times continuously differentiable within `s` at `x` if it is continuous and it is `n`
 times continuously differentiable in this set around `x`, when read in the preferred chart at `x`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiffWithinAt (n : ℕ∞ω) (f : M → M') (s : Set M) (x : M) :=
   LiftPropWithinAt (ContDiffWithinAtProp I I' n) f s x
 
 variable (I I') in
-/-- `ContMDiffAt I I' n f x` indicates that the function `f : M → M'` between manifolds
+/--
+`ContMDiffAt I I' n f x` indicates that the function `f : M → M'` between manifolds
 is `n` times continuously differentiable at `x : M`.
 
 `f` is `n` times continuously differentiable at `x` if it is continuous and it is `n` times
 continuously differentiable around `x`, when read in the preferred chart at `x`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions. -/
+number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
+-/
 def ContMDiffAt (n : ℕ∞ω) (f : M → M') (x : M) :=
   ContMDiffWithinAt I I' n f univ x
 
@@ -572,7 +574,6 @@ theorem contMDiffOn_iff_target [IsManifold I n M] [IsManifold I' n M'] :
     simp
   · exact fun h' x y => (h' y).2 x 0
 
-
 /-- One can reformulate being `C^n` as continuity and being `C^n` in any extended chart. -/
 theorem contMDiff_iff [IsManifold I n M] [IsManifold I' n M'] :
     ContMDiff I I' n f ↔
@@ -599,7 +600,6 @@ theorem contMDiff_zero_iff :
 
 end IsManifold
 
-
 /-! ### `C^(n+1)` functions are `C^n` -/
 
 theorem ContMDiffWithinAt.of_succ (h : ContMDiffWithinAt I I' (n + 1) f s x) :
@@ -614,7 +614,6 @@ theorem ContMDiffOn.of_succ (h : ContMDiffOn I I' (n + 1) f s) : ContMDiffOn I I
 
 theorem ContMDiff.of_succ (h : ContMDiff I I' (n + 1) f) : ContMDiff I I' n f := fun x =>
   (h x).of_succ
-
 
 /-! ### `C^n` functions are continuous -/
 
@@ -765,7 +764,7 @@ theorem contMDiffWithinAt_iff_contMDiffOn_nhds
     ContMDiffWithinAt I I' n f s x ↔ ∃ u ∈ 𝓝[insert x s] x, ContMDiffOn I I' n f u := by
   -- WLOG, `x ∈ s`, otherwise we add `x` to `s`
   wlog hxs : x ∈ s generalizing s
-  · rw [← contMDiffWithinAt_insert_self, this (mem_insert _ _), insert_idem]
+  · rw [← contMDiffWithinAt_insert_self, this (mem_insert_self _ _), insert_idem]
   rw [insert_eq_of_mem hxs]
   -- The `←` implication is trivial
   refine ⟨fun h ↦ ?_, fun ⟨u, hmem, hu⟩ ↦
@@ -786,7 +785,7 @@ theorem contMDiffWithinAt_iff_contMDiffOn_nhds
   · have hv₁ : (extChartAt I x).symm '' v ⊆ (extChartAt I x).source :=
       image_subset_iff.2 fun y hy ↦ (extChartAt I x).map_target (hsub hy).1
     have hv₂ : MapsTo f ((extChartAt I x).symm '' v) (extChartAt I' (f x)).source := by
-      rintro _ ⟨y, hy, rfl⟩
+      rintro - ⟨y, hy, rfl⟩
       exact (hsub hy).2.2
     rwa [contMDiffOn_iff_of_subset_source' hv₁ hv₂, PartialEquiv.image_symm_image_of_subset_target]
     exact hsub.trans inter_subset_left
@@ -846,7 +845,7 @@ theorem contMDiffWithinAt_iff_contMDiffWithinAt_nhdsWithin
     [IsManifold I n M] [IsManifold I' n M'] (hn : n ≠ ∞) :
     ContMDiffWithinAt I I' n f s x ↔
       ∀ᶠ x' in 𝓝[insert x s] x, ContMDiffWithinAt I I' n f s x' := by
-  refine ⟨?_, fun h ↦ mem_of_mem_nhdsWithin (mem_insert x s) h⟩
+  refine ⟨?_, fun h ↦ mem_of_mem_nhdsWithin (mem_insert_self x s) h⟩
   rw [contMDiffWithinAt_iff_contMDiffOn_nhds hn]
   rintro ⟨u, hu, h⟩
   filter_upwards [hu, eventually_mem_nhdsWithin_iff.mpr hu] with x' h'x' hx'
@@ -922,7 +921,6 @@ theorem contMDiff_congr (h₁ : ∀ y, f₁ y = f y) :
   exact contMDiffOn_congr fun y _ ↦ h₁ y
 
 /-! ### Locality -/
-
 
 /-- Being `C^n` is a local property. -/
 theorem contMDiffOn_of_locally_contMDiffOn

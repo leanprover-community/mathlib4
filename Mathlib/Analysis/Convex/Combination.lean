@@ -11,9 +11,6 @@ public import Mathlib.LinearAlgebra.AffineSpace.Simplex.Basic
 
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex combinations
 
@@ -138,16 +135,12 @@ namespace Finset
 
 variable [LinearOrder R] [IsOrderedAddMonoid α] [PosSMulMono R α]
 
+@[to_dual (dont_translate := R) inf_le_centerMass]
 theorem centerMass_le_sup {s : Finset ι} {f : ι → α} {w : ι → R} (hw₀ : ∀ i ∈ s, 0 ≤ w i)
     (hw₁ : 0 < ∑ i ∈ s, w i) :
     s.centerMass w f ≤ s.sup' (nonempty_of_ne_empty <| by rintro rfl; simp at hw₁) f := by
   rw [centerMass, inv_smul_le_iff_of_pos hw₁, sum_smul]
   exact sum_le_sum fun i hi => smul_le_smul_of_nonneg_left (le_sup' _ hi) <| hw₀ i hi
-
-theorem inf_le_centerMass {s : Finset ι} {f : ι → α} {w : ι → R} (hw₀ : ∀ i ∈ s, 0 ≤ w i)
-    (hw₁ : 0 < ∑ i ∈ s, w i) :
-    s.inf' (nonempty_of_ne_empty <| by rintro rfl; simp at hw₁) f ≤ s.centerMass w f :=
-  centerMass_le_sup (α := αᵒᵈ) hw₀ hw₁
 
 end Finset
 
@@ -362,7 +355,7 @@ theorem convexHull_eq (s : Set E) : convexHull R s =
     · intro i hi
       rw [Finset.mem_disjSum] at hi
       rcases hi with (⟨j, hj, rfl⟩ | ⟨j, hj, rfl⟩) <;> apply_rules [hzx, hzy]
-  · rintro _ ⟨ι, t, w, z, hw₀, hw₁, hz, rfl⟩
+  · rintro - ⟨ι, t, w, z, hw₀, hw₁, hz, rfl⟩
     exact t.centerMass_mem_convexHull hw₀ (hw₁.symm ▸ zero_lt_one) hz
 
 /-- Universe polymorphic version of the reverse implication of `mem_convexHull_iff_exists_fintype`.
@@ -406,7 +399,7 @@ theorem Finset.convexHull_eq (s : Finset E) : convexHull R ↑s =
     · rintro i hi
       apply_rules [add_nonneg, mul_nonneg, hwx₀, hwy₀]
     · simp only [Finset.sum_add_distrib, ← mul_sum, mul_one, *]
-  · rintro _ ⟨w, hw₀, hw₁, rfl⟩
+  · rintro - ⟨w, hw₀, hw₁, rfl⟩
     exact
       s.centerMass_mem_convexHull (fun x hx => hw₀ _ hx) (hw₁.symm ▸ zero_lt_one) fun x hx => hx
 

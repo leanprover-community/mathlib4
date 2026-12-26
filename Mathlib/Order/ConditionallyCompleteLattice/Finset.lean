@@ -15,7 +15,6 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 
 public section
 
-
 open Set
 
 variable {ι α β : Type*}
@@ -26,8 +25,9 @@ variable [ConditionallyCompleteLattice α]
 
 /-- Supremum of `a i`, `i : ι`, is equal to the supremum over finite suprema of `a`. -/
 @[to_dual /-- Infimum of `a i`, `i : ι`, is equal to the infimum over finite infima of `a`. -/]
-theorem ciSup_eq_ciSup_finset [OrderBot α] [Nonempty ι] {a : ι → α} (ha : BddAbove (range a)) :
+theorem ciSup_eq_ciSup_finset [OrderBot α] {a : ι → α} (ha : BddAbove (range a)) :
     ⨆ i, a i = ⨆ F : Finset ι, F.sup a := by
+  cases isEmpty_or_nonempty ι; · simp
   refine le_antisymm ?_ ?_
   · exact ciSup_le fun i => (Finset.le_sup (by simp)).trans (le_ciSup ha.range_finsetSup {i})
   · exact ciSup_le fun F => Finset.sup_le fun i _ => le_ciSup ha i
@@ -206,7 +206,7 @@ theorem iSup_ne_top [Finite ι] [Nontrivial α] {f : ι → α} (h : ∀ x, f x 
 end CompleteLinearOrder
 
 /-!
-### Relation between `sSup` / `sInf` and `Finset.sup'` / `Finset.inf'`
+## Relation between `sSup` / `sInf` and `Finset.sup'` / `Finset.inf'`
 
 Like the `Sup` of a `ConditionallyCompleteLattice`, `Finset.sup'` also requires the set to be
 non-empty. As a result, we can translate between the two.

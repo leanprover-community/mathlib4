@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.ObjectProperty.Orthogonal
 
-import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
-import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
-
 /-!
 # Orthogonals are closed under (co)limits, quotients and subobjects
 
@@ -22,12 +19,12 @@ limits of any shape.
 These are registered as instances of `IsClosedUnderQuotients`, `IsClosedUnderColimitsOfShape`,
 `IsClosedUnderSubobjects` and `IsClosedUnderLimitsOfShape`. Closure of the orthogonals under
 extensions is shown in `Mathlib/CategoryTheory/Abelian/OrthogonalClosed.lean`; together these
-form the easy direction of [S. E. Dickson][dickson1966]'s characterisation of torsion classes,
-see `CategoryTheory.Abelian.isTorsionClass_iff`.
+form the easy direction of {cite "dickson1966"}[S. E. Dickson]'s characterisation of torsion
+classes, see `CategoryTheory.Abelian.isTorsionClass_iff`.
 
 ## References
 
-* [S. E. Dickson, *A torsion theory for Abelian categories*][dickson1966]
+* {cite "dickson1966"}[S. E. Dickson, _A torsion theory for Abelian categories_]
 -/
 
 @[expose] public section

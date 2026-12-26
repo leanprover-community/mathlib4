@@ -10,7 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 
-
 /-!
 # The category of monoids in a monoidal category.
 
@@ -30,8 +29,7 @@ Please read the documentation in `Mathlib/Tactic/Attr/Register.lean` for full de
 ## TODO
 
 * Check that `Mon MonCat ≌ CommMonCat`, via the Eckmann-Hilton argument.
-  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first,
-  available in https://github.com/leanprover-community/mathlib3/pull/3463)
+  (You'll have to hook up the Cartesian monoidal structure on `MonCat` first.)
 * More generally, check that `Mon (Mon C) ≌ CommMon C` when `C` is braided.
 * Check that `Mon TopCat ≌ [bundled topological monoids]`.
 * Check that `Mon AddCommGrpCat ≌ RingCat`.
@@ -64,7 +62,8 @@ class AddMonObj (X : C) where
   -- The heuristic is that unitors and associators "don't have much weight".
   add_assoc (X) : (add ▷ X) ≫ add = (α_ X X X).hom ≫ (X ◁ add) ≫ add := by cat_disch
 
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -243,7 +242,8 @@ structure AddMon where
   [addMon : AddMonObj X]
 
 variable (C) in
-/-- A monoid object internal to a monoidal category.
+/--
+A monoid object internal to a monoidal category.
 
 When the monoidal category is preadditive, this is also sometimes called an "algebra object".
 -/
@@ -409,7 +409,7 @@ lemma mul_associator {M N P : C} [MonObj M] [MonObj N] [MonObj P] :
   slice_rhs 3 4 => rw [← Category.id_comp μ, ← tensorHom_comp_tensorHom]
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 1 3 => rw [associator_monoidal]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 lemma mul_leftUnitor {M : C} [MonObj M] :
@@ -419,7 +419,7 @@ lemma mul_leftUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [leftUnitor_naturality]
   slice_lhs 1 3 => rw [← leftUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 @[to_additive]
 lemma mul_rightUnitor {M : C} [MonObj M] :
@@ -429,7 +429,7 @@ lemma mul_rightUnitor {M : C} [MonObj M] :
   simp only [tensorHom_id, id_tensorHom]
   slice_lhs 3 4 => rw [rightUnitor_naturality]
   slice_lhs 1 3 => rw [← rightUnitor_monoidal]
-  simp only [Category.id_comp]
+  simp
 
 namespace tensorObj
 
@@ -458,7 +458,7 @@ instance {f : X ⟶ Y} {g : Z ⟶ W} [IsMonHom f] [IsMonHom g] : IsMonHom (f ⊗
     dsimp [tensorObj.mul_def]
     slice_rhs 1 2 => rw [tensorμ_natural]
     slice_lhs 2 3 => rw [tensorHom_comp_tensorHom, mul_hom, mul_hom, ← tensorHom_comp_tensorHom]
-    simp only [Category.assoc]
+    simp
 
 @[to_additive]
 instance : IsMonHom (𝟙 X) where
@@ -745,7 +745,7 @@ end Mon
 /-!
 We next show that if `C` is symmetric, then `Mon C` is braided, and indeed symmetric.
 
-Note that `Mon C` is *not* braided in general when `C` is only braided.
+Note that `Mon C` is _not_ braided in general when `C` is only braided.
 
 The more interesting construction is the 2-category of monoids in `C`,
 bimodules between the monoids, and intertwiners between the bimodules.
@@ -780,7 +780,7 @@ lemma mul_braiding (X Y : C) [MonObj X] [MonObj Y] :
     rw [← associator_naturality_right]
   slice_lhs 1 2 =>
     rw [← tensorHom_def]
-  simp only [Category.assoc]
+  simp
 
 @[to_additive]
 instance {X Y : C} [MonObj X] [MonObj Y] : IsMonHom (β_ X Y).hom :=
@@ -849,12 +849,14 @@ open MonObj
 
 -- TODO: mapMod F A : Mod A ⥤ Mod (F.mapMon A)
 variable (F) in
-/-- A lax monoidal functor takes monoid objects to monoid objects.
+/--
+A lax monoidal functor takes monoid objects to monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `Mon C ⥤ Mon D`.
 -/
 @[to_additive (attr := simps)
-/-- A lax monoidal functor takes additive monoid objects to additive monoid objects.
+/--
+A lax monoidal functor takes additive monoid objects to additive monoid objects.
 
 That is, a lax monoidal functor `F : C ⥤ D` induces a functor `AddMon C ⥤ AddMon D`.
 -/]

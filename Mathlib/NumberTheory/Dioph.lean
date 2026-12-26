@@ -38,8 +38,8 @@ there exists `t : ℕ^β` with `p (v, t) = 0`.
 
 ## References
 
-* [M. Carneiro, _A Lean formalization of Matiyasevic's theorem_][carneiro2018matiyasevic]
-* [M. Davis, _Hilbert's tenth problem is unsolvable_][MR317916]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevic's theorem_]
+* {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
 
@@ -52,7 +52,6 @@ Matiyasevic's theorem, Hilbert's tenth problem
 -/
 
 @[expose] public section
-
 
 open Fin2 Function Nat Sum
 
@@ -67,7 +66,6 @@ universe u
 
 Note that this duplicates `MvPolynomial`.
 -/
-
 
 section Polynomials
 
@@ -238,7 +236,7 @@ def sumsq : List (Poly α) → Poly α
 
 theorem sumsq_eq_zero (x) : ∀ l, sumsq l x = 0 ↔ l.Forall fun a : Poly α => a x = 0
   | [] => eq_self_iff_true _
-  | p::ps => by simp [sumsq, add_eq_zero_iff_of_nonneg, mul_self_nonneg, sumsq_eq_zero]
+  | p::ps => by simp [sumsq, add_eq_zero_iff_of_nonneg_left, mul_self_nonneg, sumsq_eq_zero]
 
 end
 
@@ -257,7 +255,6 @@ end Poly
 end Polynomials
 
 /-! ### Diophantine sets -/
-
 
 /-- A set `S ⊆ ℕ^α` is Diophantine if there exists a polynomial on
   `α ⊕ β` such that `v ∈ S` iff there exists `t : ℕ^β` with `p (v, t) = 0`. -/
@@ -347,10 +344,10 @@ theorem union : ∀ (_ : Dioph S) (_ : Dioph S'), Dioph (S ∪ S')
                   (q ((v ⊗ t) ∘ (inl ⊗ inr ∘ inr)))).symm))
       · -- Porting note: putting everything on the same line fails
         refine inject_dummies_lem _ (some ⊗ fun _ => none) ?_ _ _
-        exact fun _ => by simp only [elim_inl]
+        exact fun _ => by simp
       · -- Porting note: putting everything on the same line fails
         refine inject_dummies_lem _ ((fun _ => none) ⊗ some) ?_ _ _
-        exact fun _ => by simp only [elim_inr]⟩
+        exact fun _ => by simp⟩
 
 /-- A partial function is Diophantine if its graph is Diophantine. -/
 def DiophPFun (f : (α → ℕ) →. ℕ) : Prop :=
@@ -361,7 +358,7 @@ def DiophFn (f : (α → ℕ) → ℕ) : Prop :=
   Dioph {v : Option α → ℕ | f (v ∘ some) = v none}
 
 theorem reindex_diophFn {f : (α → ℕ) → ℕ} (g : α → β) (d : DiophFn f) :
-    DiophFn fun v => f (v ∘ g) := by convert! reindex_dioph (Option β) (Option.map g) d
+    DiophFn fun v => f (v ∘ g) := reindex_dioph (Option β) (Option.map g) d
 
 theorem ex_dioph {S : Set (α ⊕ β → ℕ)} : Dioph S → Dioph {v | ∃ x, v ⊗ x ∈ S}
   | ⟨γ, p, pe⟩ =>
@@ -471,7 +468,7 @@ theorem diophFn_compn :
       dsimp
       -- TODO: `congr! 1; ext` should be equivalent to `congr! 1 with x` but that does not work.
       congr! 1
-      ext x; obtain _ | _ | _ := x; rfl
+      ext x; obtain - | - | - := x; rfl
   | succ n, S, d, f =>
     f.consElim fun f fl => by
         simp only [vectorAllP_cons, and_imp]
@@ -484,13 +481,13 @@ theorem diophFn_compn :
                 -- TODO: `congr! 1; ext` should be equivalent to `congr! 1 with x`
                 -- but that does not work.
                 congr! 1
-                ext x; obtain _ | _ | _ := x <;> rfl
+                ext x; obtain - | - | - := x <;> rfl
           have : Dioph {v | (v ⊗ f v::fun i : Fin2 n => fl i v) ∈ S} :=
             @diophFn_compn n {v | (v ∘ inl ⊗ f (v ∘ inl) :: v ∘ inr) ∈ S} this _ dfl
           ext this fun v => by
             dsimp
             congr! 3 with x
-            obtain _ | _ | _ := x <;> rfl
+            obtain - | - | - := x <;> rfl
 
 theorem dioph_comp {S : Set (Vector3 ℕ n)} (d : Dioph S) (f : Vector3 ((α → ℕ) → ℕ) n)
     (df : VectorAllP DiophFn f) : Dioph {v | (fun i => f i v) ∈ S} :=

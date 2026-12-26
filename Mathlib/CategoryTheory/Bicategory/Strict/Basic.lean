@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.EqToHom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict bicategories
 
@@ -27,7 +24,6 @@ identities.
 -/
 
 public section
-
 
 namespace CategoryTheory
 
@@ -72,13 +68,13 @@ variable {B}
 theorem whiskerLeft_eqToHom {a b c : B} (f : a ⟶ b) {g h : b ⟶ c} (η : g = h) :
     f ◁ eqToHom η = eqToHom congr(_ ≫ $η) := by
   cases η
-  simp only [whiskerLeft_id, eqToHom_refl]
+  simp
 
 @[simp]
 theorem eqToHom_whiskerRight {a b c : B} {f g : a ⟶ b} (η : f = g) (h : b ⟶ c) :
     eqToHom η ▷ h = eqToHom congr($η ≫ _) := by
   cases η
-  simp only [id_whiskerRight, eqToHom_refl]
+  simp
 
 end Bicategory
 

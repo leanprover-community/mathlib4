@@ -94,13 +94,15 @@ def _root_.Homeomorph.preimageImageRestrict (α : ι → Type*) [∀ i, Topologi
     exact fun _ ↦ (continuous_apply _).comp continuous_subtypeVal
   continuous_invFun := continuous_reorderRestrictProd.subtype_mk _
 
-/-- The image by `preimageImageRestrict α S s` of `s` seen as a set of
+/--
+The image by `preimageImageRestrict α S s` of `s` seen as a set of
 `Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s` is a set of
 `Sᶜ.domRestrict '' s × (Π i : S, α i)`, and the image of that set by `Prod.snd` is
 `S.domRestrict '' s`.
 
 Used in `IsCompact.isClosed_image_restrict` to prove that the restriction of a compact closed set
-in a product space to a set of coordinates is closed. -/
+in a product space to a set of coordinates is closed.
+-/
 lemma image_snd_preimageImageRestrict [∀ i, TopologicalSpace (α i)] :
     Prod.snd '' (Homeomorph.preimageImageRestrict α S s ''
         ((fun (x : Sᶜ.domRestrict ⁻¹' Sᶜ.domRestrict '' s) ↦ (x : Π j, α j)) ⁻¹' s))
@@ -110,7 +112,7 @@ lemma image_snd_preimageImageRestrict [∀ i, TopologicalSpace (α i)] :
     mem_image, mem_preimage, Subtype.exists, exists_and_left, Prod.exists, Prod.mk.injEq,
     exists_and_right, exists_eq_right, Subtype.mk.injEq, exists_prop]
   constructor
-  · rintro ⟨y, _, z, hz_mem, _, hzx⟩
+  · rintro ⟨y, -, z, hz_mem, -, hzx⟩
     exact ⟨z, hz_mem, hzx⟩
   · rintro ⟨z, hz_mem, hzx⟩
     exact ⟨Sᶜ.domRestrict z, mem_image_of_mem Sᶜ.domRestrict hz_mem, z, hz_mem,

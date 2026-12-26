@@ -16,7 +16,6 @@ We define chain homotopies, and prove that homotopic chain maps induce the same 
 
 @[expose] public section
 
-
 universe v u
 
 noncomputable section
@@ -223,7 +222,6 @@ lemmas that give a degreewise description of `hd+dh`, depending on whether we ha
 two differentials going to and from a certain degree, only one, or none.
 -/
 
-
 /-- The null homotopic map associated to a family `hom` of morphisms `C_i ⟶ D_j`.
 This is the same datum as for the field `hom` in the structure `Homotopy`. For
 this definition, we do not need the field `zero` of that structure
@@ -232,9 +230,9 @@ def nullHomotopicMap (hom : ∀ i j, C.X i ⟶ D.X j) : C ⟶ D where
   f i := dNext i hom + prevD i hom
   comm' i j hij := by
     have eq1 : prevD i hom ≫ D.d i j = 0 := by
-      simp only [prevD, AddMonoidHom.mk'_apply, assoc, d_comp_d, comp_zero]
+      simp [prevD]
     have eq2 : C.d i j ≫ dNext j hom = 0 := by
-      simp only [dNext, AddMonoidHom.mk'_apply, d_comp_d_assoc, zero_comp]
+      simp [dNext]
     rw [dNext_eq hom hij, prevD_eq hom hij, Preadditive.comp_add, Preadditive.add_comp, eq1, eq2,
       add_zero, zero_add, assoc]
 
@@ -345,7 +343,6 @@ def nullHomotopy' (h : ∀ i j, c.Rel j i → (C.X i ⟶ D.X j)) : Homotopy (nul
 the degreewise morphisms induced by the null homotopic maps constructed
 with `nullHomotopicMap` or `nullHomotopicMap'` -/
 
-
 -- Cannot be @[simp] because `k₀` and `k₂` cannot be inferred by `simp`.
 theorem nullHomotopicMap_f {k₂ k₁ k₀ : ι} (r₂₁ : c.Rel k₂ k₁) (r₁₀ : c.Rel k₁ k₀)
     (hom : ∀ i j, C.X i ⟶ D.X j) :
@@ -436,7 +433,6 @@ Hopefully this is okay in most applications, where we only need to have the exis
 homotopy.
 -/
 
-
 section MkInductive
 
 variable {P Q : ChainComplex V ℕ}
@@ -469,7 +465,8 @@ variable (e : P ⟶ Q) (zero : P.X 0 ⟶ Q.X 1) (comm_zero : e.f 0 = zero ≫ Q.
       Σ' f'' : P.X (n + 2) ⟶ Q.X (n + 3),
         e.f (n + 2) = P.d (n + 2) (n + 1) ≫ p.2.1 + f'' ≫ Q.d (n + 3) (n + 2))
 
-/-- An auxiliary construction for `mkInductive`.
+/--
+An auxiliary construction for `mkInductive`.
 
 Here we build by induction a family of diagrams,
 but don't require at the type level that these successive diagrams actually agree.
@@ -517,9 +514,10 @@ theorem mkInductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (mkInductiveAux₂ e zero comm_zero one comm_one succ i).2.1 ≫ (Q.xPrevIso h).hom =
       (P.xNextIso h).inv ≫ (mkInductiveAux₂ e zero comm_zero one comm_one succ j).1 := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkInductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkInductiveAux₂]
 
-/-- A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
+/--
+A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed chain complexes,
 working by induction.
 
 You need to provide the components of the homotopy in degrees 0 and 1,
@@ -585,7 +583,8 @@ variable (e : P ⟶ Q) (zero : P.X 1 ⟶ Q.X 0) (comm_zero : e.f 0 = P.d 0 1 ≫
       Σ' f'' : P.X (n + 3) ⟶ Q.X (n + 2),
         e.f (n + 2) = p.2.1 ≫ Q.d (n + 1) (n + 2) + P.d (n + 2) (n + 3) ≫ f'')
 
-/-- An auxiliary construction for `mkCoinductive`.
+/--
+An auxiliary construction for `mkCoinductive`.
 
 Here we build by induction a family of diagrams,
 but don't require at the type level that these successive diagrams actually agree.
@@ -633,9 +632,10 @@ theorem mkCoinductiveAux₃ (i j : ℕ) (h : i + 1 = j) :
     (P.xNextIso h).inv ≫ (mkCoinductiveAux₂ e zero comm_zero one comm_one succ i).2.1 =
       (mkCoinductiveAux₂ e zero comm_zero one comm_one succ j).1 ≫ (Q.xPrevIso h).hom := by
   subst j
-  rcases i with (_ | _ | i) <;> simp [mkCoinductiveAux₂]
+  rcases i with (- | - | i) <;> simp [mkCoinductiveAux₂]
 
-/-- A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
+/--
+A constructor for a `Homotopy e 0`, for `e` a chain map between `ℕ`-indexed cochain complexes,
 working by induction.
 
 You need to provide the components of the homotopy in degrees 0 and 1,
@@ -683,7 +683,8 @@ lemma nullHomotopicMap_f_succ (n : ℕ) :
 
 end ChainComplex
 
-/-- A homotopy equivalence between two chain complexes consists of a chain map each way,
+/--
+A homotopy equivalence between two chain complexes consists of a chain map each way,
 and homotopies from the compositions to the identity chain maps.
 
 Note that this contains data;
@@ -863,7 +864,7 @@ noncomputable def Homotopy.toShortComplex (ho : Homotopy f g) (i : ι) :
   h₀_f := by
     split_ifs with h
     · dsimp
-      simp only [assoc, d_comp_d, comp_zero]
+      simp
     · dsimp
       rw [L.shape _ _ h, comp_zero]
   g_h₃ := by

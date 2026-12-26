@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Algebra.Star.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic Results about Star on Pi Types
 
@@ -19,7 +16,6 @@ This file provides basic results about the star on product types defined in
 -/
 
 public section
-
 
 universe u v w
 
@@ -43,7 +39,7 @@ instance [∀ i, Mul (f i)] [∀ i, StarMul (f i)] : StarMul (∀ i, f i) where
 instance [∀ i, AddMonoid (f i)] [∀ i, StarAddMonoid (f i)] : StarAddMonoid (∀ i, f i) where
   star_add _ _ := funext fun _ => star_add _ _
 
-instance [∀ i, NonUnitalSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
+instance [∀ i, NonUnitalNonAssocSemiring (f i)] [∀ i, StarRing (f i)] : StarRing (∀ i, f i)
   where star_add _ _ := funext fun _ => star_add _ _
 
 instance {R : Type w} [∀ i, SMul R (f i)] [Star R] [∀ i, Star (f i)]
@@ -84,6 +80,6 @@ theorem update_star [∀ i, Star (f i)] [DecidableEq I] (h : ∀ i : I, f i) (i 
 
 theorem star_sumElim {I J α : Type*} (x : I → α) (y : J → α) [Star α] :
     star (Sum.elim x y) = Sum.elim (star x) (star y) := by
-  ext x; cases x <;> simp only [Pi.star_apply, Sum.elim_inl, Sum.elim_inr]
+  ext x; cases x <;> simp
 
 end Function

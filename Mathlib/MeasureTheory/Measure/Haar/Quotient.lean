@@ -25,7 +25,6 @@ right-invariant measure.
 
 * `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`: If `μ` satisfies
   `QuotientMeasureEqMeasurePreimage`, then `μ` is a left-invariant measure.
-
 * `MeasureTheory.leftInvariantIsQuotientMeasureEqMeasurePreimage`: If `μ` is left-invariant, and
   the action of `Γ` on `G` has finite covolume, and `μ` satisfies the right scaling condition, then
   it satisfies `QuotientMeasureEqMeasurePreimage`. This is a converse to
@@ -55,7 +54,7 @@ section
 @[to_additive /-- Measurability of the action of the additive topological group `G` on the
   left-coset space `G / Γ`. -/]
 instance QuotientGroup.measurableSMul {G : Type*} [Group G] {Γ : Subgroup G} [MeasurableSpace G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [BorelSpace (G ⧸ Γ)] :
+    [TopologicalSpace G] [IsTopologicalGroup G] [OpensMeasurableSpace G] [BorelSpace (G ⧸ Γ)] :
     MeasurableSMul G (G ⧸ Γ) where
 
 end
@@ -222,7 +221,7 @@ itself Haar. -/]
 theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
-  obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
+  obtain ⟨K⟩ := PositiveCompacts.nonempty' (X := G)
   let K' : PositiveCompacts (G ⧸ Γ) :=
     K.map π QuotientGroup.continuous_mk QuotientGroup.isOpenMap_coe
   have : IsMulLeftInvariant μ :=

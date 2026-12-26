@@ -6,6 +6,9 @@ Authors: Jovan Gerbscheid
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 The `unfold?` tactic is used interactively, so it is tricky to test directly.
 In order to test it, we use the `#unfold?` command.
@@ -78,7 +81,6 @@ info: Unfolds for Function.Injective fun x => x:
 -/
 #guard_msgs in
 #unfold? Function.Injective (fun x : Nat => x)
-
 
 variable (A B : Set Nat) (n : Nat)
 

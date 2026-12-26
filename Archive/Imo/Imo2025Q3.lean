@@ -55,7 +55,7 @@ lemma apply_dvd_pow (hf : IsBonza f) {n : ℕ} (hn : 0 < n) : f n ∣ n ^ n := b
 lemma apply_prime_eq_one_or_dvd_self_sub_apply (hf : IsBonza f) {p : ℕ} (hp : p.Prime) :
     f p = 1 ∨ (∀ b > (0 : ℕ), (p : ℤ) ∣ (b : ℤ) - ((f b) : ℤ)) := by
   have : f p ∣ p ^ p := hf.apply_dvd_pow hp.pos
-  obtain ⟨k, _, eq⟩ : ∃ k, k ≤ p ∧ f p = p ^ k := (Nat.dvd_prime_pow hp).mp this
+  obtain ⟨k, -, eq⟩ : ∃ k, k ≤ p ∧ f p = p ^ k := (Nat.dvd_prime_pow hp).mp this
   by_cases ch : k = 0
   · left
     rwa [ch, pow_zero] at eq
@@ -196,8 +196,7 @@ theorem apply_le {f : ℕ → ℕ} (hf : IsBonza f) {n : ℕ} (hn : 0 < n) : f n
       rw [hk] at apply_dvd_three_pow_sub_one
       calc
         _ ≤ 2 ^ multiplicity 2 (3 ^ n - 1) := by
-          rwa [hk, Nat.pow_le_pow_iff_right le.refl, ← multiplicity_dvd_iff_le
-            (by grind [one_lt_pow])]
+          grw [hk, (multiplicity_dvd_iff_le <| by grind).1 apply_dvd_three_pow_sub_one]
         _ = 4 * 2 ^ multiplicity 2 n := by
           have : multiplicity 2 (3 ^ n - 1) + 1 = 3 + multiplicity 2 n := by
             simpa [← factorization_def _ prime_two, ← primeFactorsList_count_eq] using

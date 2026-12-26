@@ -20,10 +20,12 @@ Definition of the sequence: `F₀ = 0`, `F₁ = 1`, and `Fₙ₊₂ = Fₙ₊₁
 
 namespace Int
 
-/-- The Fibonacci sequence for integers. This satisfies `fib 0 = 0`, `fib 1 = 1`,
+/--
+The Fibonacci sequence for integers. This satisfies `fib 0 = 0`, `fib 1 = 1`,
 `fib (n + 2) = fib n + fib (n + 1)`.
 
-This is an extension of `Nat.fib`. -/
+This is an extension of `Nat.fib`.
+-/
 @[pp_nodot, oeis A000045]
 def fib (n : ℤ) : ℤ :=
   if 0 ≤ n then n.toNat.fib else
@@ -80,10 +82,10 @@ theorem fib_add_two (n : ℤ) : fib (n + 2) = fib n + fib (n + 1) := by
 
 theorem fib_eq_fib_add_two_sub_fib_add_one (n : ℤ) :
     fib n = fib (n + 2) - fib (n + 1) := by
-  simp only [fib_add_two, add_sub_cancel_right]
+  simp [fib_add_two]
 
 theorem fib_add_one (n : ℤ) : fib (n + 1) = fib (n + 2) - fib n := by
-  simp only [fib_add_two, add_sub_cancel_left]
+  simp [fib_add_two]
 
 @[simp] theorem fib_eq_zero {n : ℤ} : fib n = 0 ↔ n = 0 := by
   obtain ⟨n, (rfl | rfl)⟩ := n.eq_nat_or_neg <;> simp [fib_neg_natCast]

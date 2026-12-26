@@ -25,7 +25,7 @@ conditions, see the file `Mathlib/Topology/Separation/Hausdorff.lean`.
   `hasSeparatingCovers_iff_separatedNhds` to witness when two `Set`s have `SeparatedNhds`.
 * `T0Space`: A T₀/Kolmogorov space is a space where, for every two points `x ≠ y`,
   there is an open set that contains one, but not the other.
-* `R0Space`: An R₀ space (sometimes called a *symmetric space*) is a topological space
+* `R0Space`: An R₀ space (sometimes called a _symmetric space_) is a topological space
   such that the `Specializes` relation is symmetric.
 * `T1Space`: A T₁/Fréchet space is a space where every singleton set is closed.
   This is equivalent to, for every pair `x ≠ y`, there existing an open set containing `x`
@@ -53,8 +53,8 @@ occasionally the literature swaps definitions for e.g. T₃ and regular.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's *General Topology*][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 @[expose] public section
@@ -70,7 +70,7 @@ section Separation
 /-- A T₀ space, also known as a Kolmogorov space, is a topological space such that for every pair
 `x ≠ y`, there is an open set containing one but not the other. We formulate the definition in terms
 of the `Inseparable` relation. -/
-@[stacks 004X "(2)"]
+@[stacks 004X "(2)", pibase topology P000001]
 class T0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- Two inseparable points in a T₀ space are equal. -/
   t0 : ∀ ⦃x y : X⦄, Inseparable x y → x = y
@@ -171,7 +171,7 @@ theorem IsClosed.exists_closed_singleton [T0Space X] [CompactSpace X] {S : Set X
     (hS : IsClosed S) (hne : S.Nonempty) : ∃ x : X, x ∈ S ∧ IsClosed ({x} : Set X) := by
   obtain ⟨V, Vsub, Vne, Vcls, hV⟩ := hS.exists_minimal_nonempty_closed_subset hne
   rcases minimal_nonempty_closed_eq_singleton Vcls Vne hV with ⟨x, rfl⟩
-  exact ⟨x, Vsub (mem_singleton x), Vcls⟩
+  exact ⟨x, Vsub (mem_singleton_self x), Vcls⟩
 
 theorem minimal_nonempty_open_subsingleton [T0Space X] {s : Set X} (hs : IsOpen s)
     (hmin : ∀ t, t ⊆ s → t.Nonempty → IsOpen t → t = s) : s.Subsingleton := by
@@ -271,11 +271,13 @@ theorem nontrivial_iff_nontrivialTopology [T0Space X] : Nontrivial X ↔ Nontriv
   rw [← not_subsingleton_iff_nontrivial, ← not_indiscrete_iff, not_iff_not]
   exact subsingleton_iff_indiscreteTopology
 
-/-- A topological space is called an R₀ space, if `Specializes` relation is symmetric.
+/--
+A topological space is called an R₀ space, if `Specializes` relation is symmetric.
 
 In other words, given two points `x y : X`,
-if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`. -/
-@[mk_iff]
+if every neighborhood of `y` contains `x`, then every neighborhood of `x` contains `y`.
+-/
+@[mk_iff, pibase topology P000135]
 class R0Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- In an R₀ space, the `Specializes` relation is symmetric. -/
   specializes_symm : Std.Symm (Specializes : X → X → Prop)
@@ -360,6 +362,7 @@ end R0Space
 /-- A T₁ space, also known as a Fréchet space, is a topological space
   where every singleton set is closed. Equivalently, for every pair
   `x ≠ y`, there is an open set containing `x` and not `y`. -/
+@[pibase topology P000002]
 class T1Space (X : Type u) [TopologicalSpace X] : Prop where
   /-- A singleton in a T₁ space is a closed set. -/
   t1 : ∀ x, IsClosed ({x} : Set X)
@@ -367,6 +370,11 @@ class T1Space (X : Type u) [TopologicalSpace X] : Prop where
 @[closedness .]
 theorem isClosed_singleton [T1Space X] {x : X} : IsClosed ({x} : Set X) :=
   T1Space.t1 x
+
+@[closedness .]
+protected theorem IsClosed.insert [T1Space X] (x : X) {s : Set X} (hs : IsClosed s) :
+    IsClosed (insert x s) :=
+  isClosed_singleton.union hs
 
 theorem isOpen_compl_singleton [T1Space X] {x : X} : IsOpen ({x}ᶜ : Set X) :=
   isClosed_singleton.isOpen_compl
@@ -626,7 +634,7 @@ theorem nhdsWithin_insert_of_ne [T1Space X] {x y : X} {s : Set X} (hxy : x ≠ y
   refine le_antisymm (Filter.le_def.2 fun t ht => ?_) (nhdsWithin_mono x <| subset_insert y s)
   obtain ⟨o, ho, hxo, host⟩ := mem_nhdsWithin.mp ht
   refine mem_nhdsWithin.mpr ⟨o \ {y}, ho.sdiff isClosed_singleton, ⟨hxo, hxy⟩, ?_⟩
-  rw [inter_insert_of_notMem <| notMem_sdiff_of_mem (mem_singleton y)]
+  rw [inter_insert_of_notMem <| notMem_sdiff_of_mem (mem_singleton_self y)]
   exact (inter_subset_inter sdiff_subset Subset.rfl).trans host
 
 /-- If `t` is a subset of `s`, except for one point,
@@ -809,7 +817,7 @@ theorem ContinuousWithinAt.eqOn_const_closure [TopologicalSpace Y] [T1Space Y]
   apply ContinuousWithinAt.eq_const_of_mem_closure (h x hx) hx ht
 
 /-- To prove a function to a `T1Space` is continuous at some point `x`, it suffices to prove that
-`f` admits *some* limit at `x`. -/
+`f` admits _some_ limit at `x`. -/
 theorem continuousAt_of_tendsto_nhds [TopologicalSpace Y] [T1Space Y] {f : X → Y} {x : X} {y : Y}
     (h : Tendsto f (𝓝 x) (𝓝 y)) : ContinuousAt f x := by
   rwa [ContinuousAt, eq_of_tendsto_nhds h]
@@ -928,14 +936,14 @@ theorem isClosedEmbedding_update {ι : Type*} {β : ι → Type*}
   apply isClosed_set_pi
   simp [forall_update_iff, hs]
 
-lemma nhdsNE_le_cofinite {α : Type*} [TopologicalSpace α] [T1Space α] (a : α) :
+lemma nhdsNE_le_cofinite {X : Type*} [TopologicalSpace X] [T1Space X] (a : X) :
     𝓝[≠] a ≤ cofinite := by
   refine le_cofinite_iff_compl_singleton_mem.mpr fun x ↦ ?_
   rcases eq_or_ne a x with rfl | hx
   exacts [self_mem_nhdsWithin, eventually_ne_nhdsWithin hx]
 
 lemma Function.update_eventuallyEq_nhdsNE
-    {α β : Type*} [TopologicalSpace α] [T1Space α] [DecidableEq α] (f : α → β) (a a' : α) (b : β) :
+    {X β : Type*} [TopologicalSpace X] [T1Space X] [DecidableEq X] (f : X → β) (a a' : X) (b : β) :
     Function.update f a b =ᶠ[𝓝[≠] a'] f :=
   (Function.update_eventuallyEq_cofinite f a b).filter_mono (nhdsNE_le_cofinite a')
 
@@ -943,9 +951,9 @@ lemma Function.update_eventuallyEq_nhdsNE
 
 section R1Space
 
-/-- A topological space is called a *preregular* (a.k.a. R₁) space,
+/-- A topological space is called a _preregular_ (a.k.a. R₁) space,
 if any two topologically distinguishable points have disjoint neighbourhoods. -/
-@[mk_iff r1Space_iff_specializes_or_disjoint_nhds]
+@[mk_iff r1Space_iff_specializes_or_disjoint_nhds, pibase topology P000134]
 class R1Space (X : Type*) [TopologicalSpace X] : Prop where
   specializes_or_disjoint_nhds (x y : X) : Specializes x y ∨ Disjoint (𝓝 x) (𝓝 y)
 
@@ -982,9 +990,11 @@ theorem r1_separation {x y : X} (h : ¬Inseparable x y) :
   obtain ⟨u, ⟨hxu, hu⟩, v, ⟨hyv, hv⟩, huv⟩ := h
   exact ⟨u, v, hu, hv, hxu, hyv, huv⟩
 
-/-- Limits are unique up to separability.
+/--
+Limits are unique up to separability.
 
-A weaker version of `tendsto_nhds_unique` for `R1Space`. -/
+A weaker version of `tendsto_nhds_unique` for `R1Space`.
+-/
 theorem tendsto_nhds_unique_inseparable {f : Y → X} {l : Filter Y} {a b : X} [NeBot l]
     (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : Inseparable a b :=
   .of_nhds_neBot <| neBot_of_le <| le_inf ha hb

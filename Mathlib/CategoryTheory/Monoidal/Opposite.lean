@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.Tactic.CategoryTheory.CancelIso
 public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal opposites
 
@@ -19,7 +16,6 @@ We write `Cᵐᵒᵖ` for the monoidal opposite of a monoidal category `C`.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
@@ -153,6 +149,17 @@ instance {X Y : Cᴹᵒᵖ} (f : X ⟶ Y) [IsIso f] : IsIso f.unmop :=
   (unmopFunctor C).map_isIso f
 
 end IsIso
+
+section
+
+variable {D : Type u₂} [Category.{v₂} D]
+
+/-- Taking both opposites of a functor into an opposite monoidal category. -/
+@[implicit_reducible, simps!]
+protected def Functor.opMop (F : C ⥤ (Dᵒᵖ)ᴹᵒᵖ) : (Cᵒᵖ)ᴹᵒᵖ ⥤ D :=
+  unmopFunctor Cᵒᵖ ⋙ (F ⋙ unmopFunctor Dᵒᵖ).leftOp
+
+end
 
 variable [MonoidalCategory.{v₁} C]
 
@@ -445,5 +452,30 @@ instance : (opOpEquivalence C).inverse.Monoidal := monoidalOpOp
 instance : (opOpEquivalence C).IsMonoidal where
   leftAdjoint_ε := by simp [opOpEquivalence]
   leftAdjoint_μ := by simp [opOpEquivalence]
+
+section
+
+variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory.{v₂} D]
+
+variable (F : C ⥤ (Dᵒᵖ)ᴹᵒᵖ) [F.Monoidal]
+
+@[simps!]
+instance Functor.opMopMonoidal : F.opMop.Monoidal :=
+  Functor.CoreMonoidal.toMonoidal <| {
+    εIso := ((Functor.Monoidal.εIso F).unmop.unop).symm
+    μIso X Y := ((Functor.Monoidal.μIso F _ _).unmop.unop).symm
+    μIso_hom_natural_left _ _ := Quiver.Hom.op_inj (Quiver.Hom.mop_inj (δ_natural_right F _ _))
+    μIso_hom_natural_right _ _ := Quiver.Hom.op_inj (Quiver.Hom.mop_inj (δ_natural_left F _ _))
+    associativity X Y Z := Quiver.Hom.op_inj (Quiver.Hom.mop_inj (by
+      have h := (OplaxMonoidal.associativity F Z.unmop.unop Y.unmop.unop X.unmop.unop).symm
+      simpa only [← Category.assoc]))
+    left_unitality X := Quiver.Hom.op_inj (Quiver.Hom.mop_inj (by
+      have h := OplaxMonoidal.right_unitality F X.unmop.unop
+      simpa only [← Category.assoc]))
+    right_unitality X := Quiver.Hom.op_inj (Quiver.Hom.mop_inj (by
+      have h := OplaxMonoidal.left_unitality F X.unmop.unop
+      simpa only [← Category.assoc])) }
+
+end
 
 end CategoryTheory

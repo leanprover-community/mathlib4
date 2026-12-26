@@ -8,9 +8,6 @@ module
 public import Mathlib.Probability.Kernel.Composition.CompProd
 public import Mathlib.Probability.Kernel.Composition.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas relating different ways to compose kernels
 
@@ -24,7 +21,6 @@ compositions/products.
 -/
 
 public section
-
 
 open MeasureTheory ProbabilityTheory
 
@@ -127,8 +123,10 @@ lemma parallelComp_comm :
   rw [parallelComp_id_left_comp_parallelComp, parallelComp_id_right_comp_parallelComp,
     comp_id, comp_id]
 
-lemma id_parallelComp_comp_parallelComp_id [IsSFiniteKernel κ] :
+lemma id_parallelComp_comp_parallelComp_id :
     Kernel.id ∥ₖ κ ∘ₖ (η ∥ₖ Kernel.id) = η ∥ₖ κ := by
+  by_cases hκ : IsSFiniteKernel κ
+  swap; · simp [hκ]
   rw [parallelComp_id_left_comp_parallelComp]
   congr
   exact comp_id κ

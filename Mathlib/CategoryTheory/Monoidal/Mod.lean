@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of module objects over a monoid object.
 -/
@@ -69,7 +66,6 @@ class ModObj (X : D) where
 
 set_option linter.translate.overwrite false in
 attribute [to_additive existing (attr := reassoc (attr := simp))] ModObj.mul_smul ModObj.one_smul
-
 
 namespace AddModObj
 

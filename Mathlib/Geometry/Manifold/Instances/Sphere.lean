@@ -33,22 +33,23 @@ charts here are obtained by composing the open partial homeomorphisms `stereogra
 isometries from `(ℝ ∙ v)ᗮ` to Euclidean space.
 
 We prove two lemmas about `C^n` maps:
+
 * `contMDiff_coe_sphere` states that the coercion map from the sphere into `E` is analytic;
-  this is a useful tool for constructing smooth maps *from* the sphere.
+  this is a useful tool for constructing smooth maps _from_ the sphere.
 * `contMDiff.codRestrict_sphere` states that a map from a manifold into the sphere is
   `C^m` if its lift to a map to `E` is `C^m`; this is a useful tool for constructing `C^m` maps
-  *to* the sphere.
+  _to_ the sphere.
 
 As an application we prove `contMDiffNegSphere`, that the antipodal map is analytic.
 
 Finally, we equip the `Circle` (defined in `Analysis.Complex.Circle` to be the sphere in `ℂ`
 centred at `0` of radius `1`) with the following structure:
+
 * a charted space with model space `EuclideanSpace ℝ (Fin 1)` (inherited from `Metric.Sphere`)
 * an analytic Lie group with model with corners `𝓡 1`
 
 We furthermore show that `Circle.exp` (defined in `Analysis.Complex.Circle` to be the natural
 map `fun t ↦ exp (t * I)` from `ℝ` to `Circle`) is analytic.
-
 
 ## Implementation notes
 
@@ -67,7 +68,6 @@ Relate the stereographic projection to the inversion of the space.
 
 @[expose] public section
 
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 noncomputable section
@@ -81,7 +81,6 @@ section StereographicProjection
 variable (v : E)
 
 /-! ### Construction of the stereographic projection -/
-
 
 /-- Stereographic projection, forward direction. This is a map from an inner product space `E` to
 the orthogonal complement of an element `v` of `E`. It is smooth away from the affine hyperplane
@@ -110,11 +109,13 @@ theorem continuousOn_stereoToFun :
   (contDiffOn_stereoToFun (n := 0)).continuousOn
 
 variable (v) in
-/-- Auxiliary function for the construction of the reverse direction of the stereographic
+/--
+Auxiliary function for the construction of the reverse direction of the stereographic
 projection.  This is a map from the orthogonal complement of a unit vector `v` in an inner product
 space `E` to `E`; we will later prove that it takes values in the unit sphere.
 
-For most purposes, use `stereoInvFun`, not `stereoInvFunAux`. -/
+For most purposes, use `stereoInvFun`, not `stereoInvFunAux`.
+-/
 def stereoInvFunAux (w : E) : E :=
   (‖w‖ ^ 2 + 4)⁻¹ • ((4 : ℝ) • w + (‖w‖ ^ 2 - 4) • v)
 
@@ -140,7 +141,7 @@ theorem hasFDerivAt_stereoInvFunAux (v : E) :
     HasFDerivAt (stereoInvFunAux v) (ContinuousLinearMap.id ℝ E) 0 := by
   have h₀ : HasFDerivAt (fun w : E => ‖w‖ ^ 2) (0 : StrongDual ℝ E) 0 := by
     convert (hasStrictFDerivAt_norm_sq (0 : E)).hasFDerivAt
-    simp only [map_zero, smul_zero]
+    simp
   have h₁ : HasFDerivAt (fun w : E => (‖w‖ ^ 2 + 4)⁻¹) (0 : StrongDual ℝ E) 0 := by
     convert! (hasFDerivAt_inv _).comp _ (h₀.add (hasFDerivAt_const 4 0)) <;> simp
   have h₂ : HasFDerivAt (fun w => (4 : ℝ) • w + (‖w‖ ^ 2 - 4) • v)
@@ -158,7 +159,7 @@ theorem hasFDerivAt_stereoInvFunAux_comp_coe (v : E) :
     HasFDerivAt (stereoInvFunAux v ∘ ((↑) : (ℝ ∙ v)ᗮ → E)) (ℝ ∙ v)ᗮ.subtypeL 0 := by
   have : HasFDerivAt (stereoInvFunAux v) (ContinuousLinearMap.id ℝ E) ((ℝ ∙ v)ᗮ.subtypeL 0) :=
     hasFDerivAt_stereoInvFunAux v
-  refine this.comp (0 : (ℝ ∙ v)ᗮ) (by apply ContinuousLinearMap.hasFDerivAt)
+  exact this.comp (0 : (ℝ ∙ v)ᗮ) (by apply ContinuousLinearMap.hasFDerivAt)
 
 theorem contDiff_stereoInvFunAux {m : ℕ∞ω} : ContDiff ℝ m (stereoInvFunAux v) := by
   have h₀ : ContDiff ℝ ω fun w : E => ‖w‖ ^ 2 := contDiff_norm_sq ℝ
@@ -214,7 +215,7 @@ theorem stereo_left_inv (hv : ‖v‖ = 1) {x : sphere (0 : E) 1} (hx : (x : E) 
     rfl
   have hvy : ⟪v, y⟫_ℝ = 0 := Submodule.mem_orthogonal_singleton_iff_inner_right.mp y.property
   have pythag : 1 = a ^ 2 + ‖y‖ ^ 2 := by
-    have hvy' : ⟪a • v, y⟫_ℝ = 0 := by simp only [inner_smul_left, hvy, mul_zero]
+    have hvy' : ⟪a • v, y⟫_ℝ = 0 := by simp [inner_smul_left, hvy]
     convert norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ hvy' using 2
     · simp [← split]
     · simp [norm_smul, hv, ← sq, sq_abs]
@@ -521,7 +522,7 @@ theorem range_mvfderiv_subtypeVal {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : 
 theorem range_mfderiv_coe_sphere {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : sphere (0 : E) 1) :
     (mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) v : TangentSpace (𝓡 n) v →L[ℝ] E).range =
       (ℝ ∙ (v : E))ᗮ := by
-  convert! range_mvfderiv_subtypeVal v
+  exact range_mvfderiv_subtypeVal v
 
 /-- Consider the differential of the inclusion of the sphere in `E` at the point `v` as a continuous
 linear map from `TangentSpace (𝓡 n) v` to `E`.  This map is injective. -/
@@ -551,7 +552,7 @@ theorem injective_mvfderiv_subtypeVal_sphere {n : ℕ} [Fact (finrank ℝ E = n 
 @[deprecated injective_mvfderiv_subtypeVal_sphere +typeChanged (since := "2026-08-02")]
 theorem mfderiv_coe_sphere_injective {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : sphere (0 : E) 1) :
     Injective (mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) v) := by
-  convert! injective_mvfderiv_subtypeVal_sphere v
+  exact injective_mvfderiv_subtypeVal_sphere v
 
 end ContMDiffManifold
 

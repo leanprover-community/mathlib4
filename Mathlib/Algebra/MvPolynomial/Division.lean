@@ -32,7 +32,6 @@ Where possible, the results in this file should be first proved in the generalit
 
 @[expose] public section
 
-
 variable {σ R : Type*} [CommSemiring R]
 
 namespace MvPolynomial
@@ -41,7 +40,6 @@ section CopiedDeclarations
 
 /-! Please ensure the declarations in this section are direct translations of `AddMonoidAlgebra`
 results. -/
-
 
 /-- Divide by `monomial 1 s`, discarding terms not divisible by this. -/
 noncomputable def divMonomial (p : MvPolynomial σ R) (s : σ →₀ ℕ) : MvPolynomial σ R :=
@@ -182,7 +180,6 @@ end XLemmas
 
 /-! ### Some results about dvd (`∣`) on `monomial` and `X` -/
 
-
 theorem monomial_dvd_monomial {r s : R} {i j : σ →₀ ℕ} :
     monomial i r ∣ monomial j s ↔ (s = 0 ∨ i ≤ j) ∧ r ∣ s := by
   constructor
@@ -225,7 +222,7 @@ theorem eq_divMonomial_single [IsLeftCancelAdd R]
     (hr : ∀ n ∈ r.support, n i = 0) :
     q = p.divMonomial (Finsupp.single i 1) := by
   ext n
-  rw [coeff_divMonomial, h, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_X_mul, left_eq_add,
+  rw [coeff_divMonomial, h, AddMonoidAlgebra.coeff_add, add_apply, coeff_X_mul, left_eq_add,
     ← notMem_support_iff]
   intro hn
   simpa using hr _ hn
@@ -283,7 +280,7 @@ theorem X_dvd_mul_iff [IsCancelMulZero R] :
       apply Finset.sum_eq_zero
       intro x hx
       simp only [Finset.mem_antidiagonal] at hx
-      simp only [← hx, Finsupp.coe_add, Pi.add_apply, Nat.add_eq_zero_iff, not_and_or] at hn
+      simp only [← hx, add_apply, Nat.add_eq_zero_iff, not_and_or] at hn
       rcases hn with hn | hn
       · rw [coeff_modMonomial_of_le, zero_mul]
         simpa [← Nat.one_le_iff_ne_zero] using hn
@@ -338,7 +335,7 @@ theorem dvd_monomial_mul_iff_exists [IsCancelMulZero R] {n : σ →₀ ℕ} :
     p ∣ monomial n 1 * q ↔ ∃ m r, m ≤ n ∧ r ∣ q ∧ p = monomial m 1 * r := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · simp only [Subsingleton.elim _ p, dvd_refl, and_self, and_true, exists_const, true_iff]
-    refine ⟨n, le_refl n⟩
+    exact ⟨n, le_refl n⟩
   suffices ∀ (d) (n : σ →₀ ℕ) (hd : n.degree = d) (p q : MvPolynomial σ R),
     p ∣ monomial n 1 * q ↔ ∃ m r, m ≤ n ∧ r ∣ q ∧ p = monomial m 1 * r from this n.degree n rfl p q
   intro d

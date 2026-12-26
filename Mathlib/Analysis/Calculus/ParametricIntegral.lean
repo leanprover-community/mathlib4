@@ -23,7 +23,6 @@ to guarantee that `f` is continuous using the dominated convergence theorem. In 
 we want to express the derivative of `f` as the integral of the derivative of `F` with respect
 to `x`.
 
-
 ## Main results
 
 As explained above, all results express the derivative of a parametric integral as the integral of
@@ -32,10 +31,10 @@ derivative, especially Fréchet derivatives vs elementary derivative of function
 variable.
 
 * `hasFDerivAt_integral_of_dominated_loc_of_lip`: this version assumes that
-  - `F x` is ae-measurable for x near `x₀`,
-  - `F x₀` is integrable,
-  - `fun x ↦ F x a` has derivative `F' a : H →L[ℝ] E` at `x₀` which is ae-measurable,
-  - `fun x ↦ F x a` is locally Lipschitz near `x₀` for almost every `a`,
+  * `F x` is ae-measurable for x near `x₀`,
+  * `F x₀` is integrable,
+  * `fun x ↦ F x a` has derivative `F' a : H →L[ℝ] E` at `x₀` which is ae-measurable,
+  * `fun x ↦ F x a` is locally Lipschitz near `x₀` for almost every `a`,
     with a Lipschitz bound which is integrable with respect to `a`.
 
   A subtle point is that the "near x₀" in the last condition has to be uniform in `a`. This is
@@ -47,9 +46,9 @@ variable.
 
 * `hasFDerivAt_integral_of_continuousOn_fderiv`: this version assumes that `F : H → α → E` is
   continuously differentiable in the first argument near `x₀` in the sense that:
-  - `F.uncurry : H × α → E` is continuous on `u ×ˢ k` for a neighbourhood `u` of `x₀`,
-  - `fun x ↦ F x a` is differentiable on `u` for each parameter `a ∈ k`,
-  - `fun (x, a) ↦ fderiv 𝕜 (fun y ↦ F y a) x` is continuous on `u ×ˢ k`.
+  * `F.uncurry : H × α → E` is continuous on `u ×ˢ k` for a neighbourhood `u` of `x₀`,
+  * `fun x ↦ F x a` is differentiable on `u` for each parameter `a ∈ k`,
+  * `fun (x, a) ↦ fderiv 𝕜 (fun y ↦ F y a) x` is continuous on `u ×ˢ k`.
 
   Here `k : Set α` is the domain of integration and is required to be compact, regarding some
   sufficiently compatible topology on `α`.
@@ -69,7 +68,6 @@ integral, derivative
 -/
 
 public section
-
 
 open TopologicalSpace MeasureTheory Filter Metric Set
 
@@ -118,7 +116,7 @@ theorem hasFDerivAt_integral_of_dominated_loc_of_lip' {F' : α → H →L[𝕜] 
     have : ∀ᵐ a ∂μ, ‖F' a‖ ≤ b a := by
       apply (h_diff.and h_lipsch).mono
       rintro a ⟨ha_diff, ha_lip⟩
-      exact ha_diff.le_of_lip' (b_nonneg a) (mem_of_superset (ball_mem_nhds _ ε_pos) ha_lip)
+      exact ha_diff.le_of_lip (b_nonneg a) (mem_of_superset (ball_mem_nhds _ ε_pos) ha_lip)
     b_int.mono' hF'_meas this
   refine ⟨hF'_int, ?_⟩
   /- Discard the trivial case where `E` is not complete, as all integrals vanish. -/
@@ -248,7 +246,7 @@ open scoped Interval in
 `F x₀` is integrable on `(a,b)`, `x ↦ F x a` is differentiable on a neighborhood of `x₀` for ae `a`
 with derivative norm uniformly bounded by an integrable function (the neighborhood is independent
 of `a`), and `F x` is ae-measurable for `x` in a possibly smaller neighborhood of `x₀`. -/
-theorem hasFDerivAt_integral_of_dominated_of_fderiv_le'' [NormedSpace ℝ H] {μ : Measure ℝ}
+theorem hasFDerivAt_integral_of_dominated_of_fderiv_le' [NormedSpace ℝ H] {μ : Measure ℝ}
     {F : H → ℝ → E} {F' : H → ℝ → H →L[ℝ] E} {a b : ℝ} {bound : ℝ → ℝ} (hs : s ∈ 𝓝 x₀)
     (hF_meas : ∀ᶠ x in 𝓝 x₀, AEStronglyMeasurable (F x) <| μ.restrict (Ι a b))
     (hF_int : IntervalIntegrable (F x₀) μ a b)
@@ -264,6 +262,10 @@ theorem hasFDerivAt_integral_of_dominated_of_fderiv_le'' [NormedSpace ℝ H] {μ
           bound_integrable.1 h_diff.1).sub
       (hasFDerivAt_integral_of_dominated_of_fderiv_le hs hF_meas.2 hF_int.2 hF'_meas.2 h_bound.2
         bound_integrable.2 h_diff.2)
+
+@[deprecated (since := "2026-11-23")]
+alias hasFDerivAt_integral_of_dominated_of_fderiv_le'' :=
+  hasFDerivAt_integral_of_dominated_of_fderiv_le'
 
 /-- A convenient special case of `hasFDerivAt_integral_of_dominated_of_fderiv_le`:
 if there exist a neighbourhood `u` of `x₀` and a compact set `k` such that `F.uncurry : H × α → E`

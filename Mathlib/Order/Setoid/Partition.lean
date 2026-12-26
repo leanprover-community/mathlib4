@@ -14,6 +14,7 @@ import Mathlib.Data.Set.Finite.Range
 
 This file comprises properties of equivalence relations viewed as partitions.
 There are two implementations of partitions here:
+
 * A collection `c : Set (Set α)` of sets is a partition of `α` if `∅ ∉ c` and each element `a : α`
   belongs to a unique set `b ∈ c`. This is expressed as `IsPartition c`
 * An indexed partition is a map `s : ι → Set α` whose image is a partition. This is
@@ -36,7 +37,6 @@ setoid, equivalence, iseqv, relation, equivalence relation, partition, equivalen
 -/
 
 @[expose] public section
-
 
 namespace Setoid
 
@@ -117,7 +117,7 @@ theorem eq_eqv_class_of_mem {c : Set (Set α)} (H : ∀ a, ∃! b ∈ c, a ∈ b
   · intro hx _s' hs' hx'
     rwa [eq_of_mem_eqv_class H hs' hx' hs hx]
   · intro hx
-    obtain ⟨b', ⟨hc, hb'⟩, _⟩ := H x
+    obtain ⟨b', ⟨hc, hb'⟩, -⟩ := H x
     rwa [eq_of_mem_eqv_class H hs hy hc (hx b' hc hb')]
 
 /-- The equivalence classes of the equivalence relation defined by a set of sets
@@ -235,7 +235,7 @@ theorem classes_mkClasses (c : Set (Set α)) (hc : IsPartition c) :
   ext s
   constructor
   · rintro ⟨y, rfl⟩
-    obtain ⟨b, ⟨hb, hy⟩, _⟩ := hc.2 y
+    obtain ⟨b, ⟨hb, hy⟩, -⟩ := hc.2 y
     rwa [← eq_eqv_class_of_mem _ hb hy]
   · exact exists_of_mem_partition hc
 
@@ -309,14 +309,16 @@ theorem Finpartition.isPartition_parts {α} (f : Finpartition (Set.univ : Set α
     Setoid.eqv_classes_of_disjoint_union (f.parts.sup_id_set_eq_sUnion.symm.trans f.sup_parts)
       f.supIndep.pairwiseDisjoint⟩
 
-/-- Constructive information associated with a partition of a type `α` indexed by another type `ι`,
+/--
+Constructive information associated with a partition of a type `α` indexed by another type `ι`,
 `s : ι → Set α`.
 
 `IndexedPartition.index` sends an element to its index, while `IndexedPartition.some` sends
 an index to an element of the corresponding set.
 
 This type is primarily useful for definitional control of `s` - if this is not needed, then
-`Setoid.ker index` by itself may be sufficient. -/
+`Setoid.ker index` by itself may be sufficient.
+-/
 structure IndexedPartition {ι α : Type*} (s : ι → Set α) where
   /-- two indexes are equal if they are equal in membership -/
   eq_of_mem : ∀ {x i j}, x ∈ s i → x ∈ s j → i = j

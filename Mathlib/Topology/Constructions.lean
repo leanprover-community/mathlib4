@@ -149,7 +149,6 @@ end
 The topology on this type synonym is inherited without change.
 -/
 
-
 section
 
 variable [TopologicalSpace X]
@@ -196,13 +195,16 @@ theorem DenseRange.quotient [Setoid X] [TopologicalSpace X] {f : Y → X} (hf : 
     DenseRange (Quotient.mk' ∘ f) :=
   Quotient.mk''_surjective.denseRange.comp hf continuous_coinduced_rng
 
-theorem continuous_map_of_le {α : Type*} [TopologicalSpace α]
-    {s t : Setoid α} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
+theorem continuous_map_of_le {X : Type*} [TopologicalSpace X]
+    {s t : Setoid X} (h : s ≤ t) : Continuous (Setoid.map_of_le h) :=
   continuous_coinduced_rng
 
-theorem continuous_map_sInf {α : Type*} [TopologicalSpace α]
-    {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) : Continuous (Setoid.map_sInf h) :=
+theorem continuous_mapSInf {X : Type*} [TopologicalSpace X]
+    {S : Set (Setoid X)} {s : Setoid X} (h : s ∈ S) : Continuous (Setoid.mapSInf h) :=
   continuous_coinduced_rng
+
+@[deprecated (since := "2026-12-21")]
+alias continuous_map_sInf := continuous_mapSInf
 
 instance {p : X → Prop} [TopologicalSpace X] [DiscreteTopology X] : DiscreteTopology (Subtype p) :=
   ⟨bot_unique fun s _ => ⟨(↑) '' s, isOpen_discrete _, preimage_image_eq _ Subtype.val_injective⟩⟩
@@ -637,18 +639,22 @@ protected lemma Topology.IsClosedEmbedding.inclusion (hst : s ⊆ t) (hs : IsClo
   toIsEmbedding := .inclusion _
   isClosed_range := by rwa [range_inclusion]
 
-/-- Let `s, t ⊆ X` be two subsets of a topological space `X`.  If `t ⊆ s` and the topology induced
+/--
+Let `s, t ⊆ X` be two subsets of a topological space `X`.  If `t ⊆ s` and the topology induced
 by `X` on `s` is discrete, then also the topology induces on `t` is discrete.
 
-(Compare `IsDiscrete.mono` which is the same thing stated without using subtypes.) -/
+(Compare `IsDiscrete.mono` which is the same thing stated without using subtypes.)
+-/
 theorem DiscreteTopology.of_subset {X : Type*} [TopologicalSpace X] {s t : Set X}
     (_ : DiscreteTopology s) (ts : t ⊆ s) : DiscreteTopology t :=
   (IsEmbedding.inclusion ts).discreteTopology
 
-/-- Let `s, t ⊆ X` be two subsets of a topological space `X`.  If `t ⊆ s` and `s` is discrete,
+/--
+Let `s, t ⊆ X` be two subsets of a topological space `X`.  If `t ⊆ s` and `s` is discrete,
 then `t` is discrete.
 
-(Compare `DiscreteTopology.of_subset` which is the same thing stated in terms of subtypes.) -/
+(Compare `DiscreteTopology.of_subset` which is the same thing stated in terms of subtypes.)
+-/
 lemma IsDiscrete.mono {t : Set X} (hs : IsDiscrete s) (hst : t ⊆ s) : IsDiscrete t :=
   ⟨.of_subset hs.to_subtype hst⟩
 
@@ -657,7 +663,7 @@ a continuous injective map is also discrete. -/
 theorem DiscreteTopology.preimage_of_continuous_injective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (s : Set Y) [DiscreteTopology s] {f : X → Y} (hc : Continuous f)
     (hinj : Function.Injective f) : DiscreteTopology (f ⁻¹' s) :=
-  DiscreteTopology.of_continuous_injective (β := s) (Continuous.restrict
+  DiscreteTopology.of_continuous_injective (Y := s) (Continuous.restrict
     (by exact fun _ x ↦ x) hc) ((MapsTo.restrict_inj _).mpr hinj.injOn)
 
 lemma Topology.IsCoinducing.restrictPreimage_of_isOpen {f : X → Y} (hf : IsCoinducing f)
@@ -1185,7 +1191,7 @@ theorem pi_generateFrom_eq {A : ι → Type*} {g : ∀ a, Set (Set (A a))} :
         { t | ∃ (s : ∀ a, Set (A a)) (i : Finset ι), (∀ a ∈ i, s a ∈ g a) ∧ t = pi (↑i) s } := by
   refine le_antisymm ?_ ?_
   · apply le_generateFrom
-    rintro _ ⟨s, i, hi, rfl⟩
+    rintro - ⟨s, i, hi, rfl⟩
     let := fun a => generateFrom (g a)
     exact isOpen_set_pi i.finite_toSet (fun a ha => GenerateOpen.basic _ (hi a ha))
   · classical

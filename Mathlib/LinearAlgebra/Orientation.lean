@@ -18,7 +18,6 @@ This file defines orientations of modules.
 * `Orientation` is a type synonym for `Module.Ray` for the case where the module is that of
   alternating maps from a module to its underlying ring.  An orientation may be associated with an
   alternating map or with a basis.
-
 * `Module.Oriented` is a type class for a choice of orientation of a module that is considered
   the positive orientation.
 
@@ -29,7 +28,7 @@ that index type is a `Fintype` and there exists a basis of the same cardinality.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Orientation_(vector_space)
+* {url}`https://en.wikipedia.org/wiki/Orientation_(vector_space)`
 -/
 
 @[expose] public section
@@ -125,7 +124,7 @@ theorem Orientation.map_of_isEmpty [IsEmpty ι] (x : Orientation R M ι) (f : M 
   ext i
   rw [AlternatingMap.compLinearMap_apply]
   congr
-  simp only [LinearEquiv.coe_toLinearMap, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 end OrderedCommSemiring
 

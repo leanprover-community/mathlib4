@@ -16,9 +16,6 @@ public import Mathlib.Data.List.Rotate
 import Mathlib.Data.List.Dedup
 import Mathlib.Data.List.Flatten
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sums and products from lists
 
@@ -152,7 +149,6 @@ lemma drop_take_succ_flatten_eq_getElem (L : List (List α)) (i : Nat) (h : i < 
     drop_take_succ_eq_cons_getElem, h, flatten_nil, flatten_cons, append_nil]
 
 end List
-
 
 namespace List
 

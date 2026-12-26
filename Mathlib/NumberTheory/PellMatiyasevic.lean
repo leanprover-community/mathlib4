@@ -14,7 +14,7 @@ import Mathlib.Data.Nat.Prime.Basic
 # Pell's equation and Matiyasevic's theorem
 
 This file solves Pell's equation, i.e. integer solutions to `x ^ 2 - d * y ^ 2 = 1`
-*in the special case that `d = a ^ 2 - 1`*.
+_in the special case that `d = a ^ 2 - 1`_.
 This is then applied to prove Matiyasevic's theorem that the power
 function is Diophantine, which is the last key ingredient in the solution to Hilbert's tenth
 problem. For the definition of Diophantine function, see `NumberTheory.Dioph`.
@@ -42,8 +42,8 @@ numbers but instead Davis' variant of using solutions to Pell's equation.
 
 ## References
 
-* [M. Carneiro, _A Lean formalization of Matiyasevič's theorem_][carneiro2018matiyasevic]
-* [M. Davis, _Hilbert's tenth problem is unsolvable_][MR317916]
+* {cite "carneiro2018matiyasevic"}[M. Carneiro, _A Lean formalization of Matiyasevič's theorem_]
+* {cite "MR317916"}[M. Davis, _Hilbert's tenth problem is unsolvable_]
 
 ## Tags
 
@@ -51,7 +51,6 @@ Pell's equation, Matiyasevic's theorem, Hilbert's tenth problem
 -/
 
 @[expose] public section
-
 
 namespace Pell
 
@@ -817,7 +816,6 @@ theorem eq_pow_of_pell_lem {a y k : ℕ} (hy0 : y ≠ 0) (hk0 : k ≠ 0) (hyk : 
     (↑(y ^ k) : ℤ) < a := Nat.cast_lt.2 hyk
     _ ≤ (a : ℤ) ^ 2 - (a - 1 : ℤ) ^ 2 - 1 := by lia
     _ ≤ (a : ℤ) ^ 2 - (a - y : ℤ) ^ 2 - 1 := by
-      have := hya.le
       gcongr <;> norm_cast <;> lia
     _ = 2 * a * y - y * y - 1 := by ring
 

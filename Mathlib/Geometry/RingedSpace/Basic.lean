@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.Geometry.RingedSpace.SheafedSpace
 
-import Mathlib.Algebra.Category.Ring.Colimits
 import Mathlib.Algebra.Category.Ring.Limits
 import Mathlib.Algebra.Order.Group.Nat
 
@@ -18,7 +17,7 @@ import Mathlib.Algebra.Order.Group.Nat
 We introduce the category of ringed spaces, as an alias for `SheafedSpace CommRingCat`.
 
 The facts collected in this file are typically stated for locally ringed spaces, but never actually
-make use of the locality of stalks. See for instance <https://stacks.math.columbia.edu/tag/01HZ>.
+make use of the locality of stalks. See for instance {url}`https://stacks.math.columbia.edu/tag/01HZ`.
 -/
 
 @[expose] public section
@@ -156,7 +155,7 @@ theorem mem_top_basicOpen (f : X.presheaf.obj (op ⊤)) (x : X) :
   mem_basicOpen X f x .intro
 
 theorem basicOpen_le {U : Opens X} (f : X.presheaf.obj (op U)) : X.basicOpen f ≤ U := by
-  rintro x ⟨h, _⟩; exact h
+  rintro x ⟨h, -⟩; exact h
 
 /-- The restriction of a section `f` to the basic open of `f` is a unit. -/
 theorem isUnit_res_basicOpen {U : Opens X} (f : X.presheaf.obj (op U)) :

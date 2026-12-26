@@ -31,11 +31,10 @@ Simplicial objects equipped with a splitting form a category
 
 ## References
 
-* [Stacks: Splitting simplicial objects] https://stacks.math.columbia.edu/tag/017O
+* [Stacks: Splitting simplicial objects](https://stacks.math.columbia.edu/tag/017O)
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -81,7 +80,7 @@ theorem ext (A₁ A₂ : IndexSet Δ) (h₁ : A₁.1 = A₂.1) (h₂ : A₁.e �
   simp only at h₁
   subst h₁
   simp only [eqToHom_refl, comp_id, IndexSet.e] at h₂
-  simp only [h₂]
+  simp [h₂]
 
 instance : Fintype (IndexSet Δ) :=
   Fintype.ofInjective
@@ -169,7 +168,6 @@ of epimorphisms `p.unop ≫ A.e`. -/
 def epiComp {Δ₁ Δ₂ : SimplexCategoryᵒᵖ} (A : IndexSet Δ₁) (p : Δ₁ ⟶ Δ₂) [Epi p.unop] :
     IndexSet Δ₂ :=
   ⟨A.1, ⟨p.unop ≫ A.e, epi_comp _ _⟩⟩
-
 
 variable {Δ' : SimplexCategoryᵒᵖ} (θ : Δ ⟶ Δ')
 
@@ -366,7 +364,7 @@ instance : Category (Split C) where
       f := fun n => Φ₁₂.f n ≫ Φ₂₃.f n
       comm := fun n => by
         dsimp
-        simp only [assoc, Split.Hom.comm_assoc, Split.Hom.comm] }
+        simp [Split.Hom.comm_assoc] }
 
 variable {C}
 

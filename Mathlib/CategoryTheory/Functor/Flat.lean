@@ -20,9 +20,9 @@ import Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit
 # Representably flat functors
 
 We define representably flat functors as functors such that the category of structured arrows
-over `X` is cofiltered for each `X`. This concept is also known as flat functors as in [Elephant]
-Remark C2.3.7, and this name is suggested by Mike Shulman in
-https://golem.ph.utexas.edu/category/2011/06/flat_functors_and_morphisms_of.html to avoid
+over `X` is cofiltered for each `X`. This concept is also known as flat functors as in
+{cite "johnstone2002"}[Johnstone 2002], Remark C2.3.7, and this name is suggested by Mike Shulman in
+{url}`https://golem.ph.utexas.edu/category/2011/06/flat_functors_and_morphisms_of.html` to avoid
 confusion with other notions of flatness (e.g. see the notion of flat type-valued
 functor in the file `Mathlib/CategoryTheory/Functor/TypeValuedFlat.lean`).
 
@@ -43,10 +43,13 @@ This definition is equivalent to left exact functors (functors that preserves fi
 * `preservesFiniteLimits_iff_lanPreservesFiniteLimits`: If `C`, `D` are small and `C` has all
   finite limits, then `F` preserves finite limits iff `Lan F.op : (Cᵒᵖ ⥤ Type*) ⥤ (Dᵒᵖ ⥤ Type*)`
   does.
+
+## References
+
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_]
 -/
 
 @[expose] public section
-
 
 universe w v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -194,7 +197,6 @@ noncomputable def lift : s.pt ⟶ F.obj c.pt :=
 theorem fac (x : J) : lift F hc s ≫ (F.mapCone c).π.app x = s.π.app x := by
   simp [lift, ← Functor.map_comp]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem uniq {K : J ⥤ C} {c : Cone K} (hc : IsLimit c) (s : Cone (K ⋙ F))
     (f₁ f₂ : s.pt ⟶ F.obj c.pt) (h₁ : ∀ j : J, f₁ ≫ (F.mapCone c).π.app j = s.π.app j)
     (h₂ : ∀ j : J, f₂ ≫ (F.mapCone c).π.app j = s.π.app j) : f₁ = f₂ := by
@@ -284,7 +286,6 @@ end HasLimit
 section SmallCategory
 
 variable {C D : Type u₁} [SmallCategory C] [SmallCategory D] (E : Type u₂) [Category.{u₁} E]
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- (Implementation)

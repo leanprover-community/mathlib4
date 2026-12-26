@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.GroupWithZero.Action.End
 public import Mathlib.Algebra.Module.End
-public import Mathlib.Algebra.Ring.Opposite
+public import Mathlib.GroupTheory.GroupAction.DomAct.Basic
 
 /-!
 # Bundled Hom instances for module and multiplicative actions
@@ -34,7 +34,7 @@ instance instModule [Semiring R] [AddMonoid A] [AddCommMonoid B] [Module R B] :
 
 end ZeroHom
 
-/-! ### Instances for `AddMonoidHom` -/
+/-! ## Instances for `AddMonoidHom` -/
 
 namespace AddMonoidHom
 
@@ -48,7 +48,7 @@ instance instDomMulActModule
     {S M M₂ : Type*} [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂] [Module S M] :
     Module Sᵈᵐᵃ (M →+ M₂) where
   add_smul s s' f := AddMonoidHom.ext fun m ↦ by
-    simp_rw [AddMonoidHom.add_apply, DomMulAct.smul_addMonoidHom_apply, ← map_add, ← add_smul]; rfl
+    simp_rw [add_apply, DomMulAct.smul_addMonoidHom_apply, ← map_add, ← add_smul]; rfl
   zero_smul _ := AddMonoidHom.ext fun _ ↦ by
     rw [DomMulAct.smul_addMonoidHom_apply]
     -- TODO there should be a simp lemma for `DomMulAct.mk.symm 0`
@@ -57,7 +57,7 @@ instance instDomMulActModule
 end AddMonoidHom
 
 /-!
-### Instances for `AddMonoid.End`
+## Instances for `AddMonoid.End`
 
 These are direct copies of the instances above.
 -/
@@ -105,7 +105,7 @@ instance applyModule [AddCommMonoid A] : Module (AddMonoid.End A) A where
 
 end AddMonoid.End
 
-/-! ### Miscellaneous morphisms -/
+/-! ## Miscellaneous morphisms -/
 
 namespace AddMonoidHom
 

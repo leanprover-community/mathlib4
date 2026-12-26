@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Measure.Regular
 
 import Mathlib.MeasureTheory.Measure.RegularityCompacts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tight sets of measures
 
@@ -79,7 +76,7 @@ theorem isTightMeasureSet_singleton_of_innerRegularWRT [OpensMeasurableSpace �
   cases lt_or_ge ε r with
   | inl hεr =>
     have hεr' : r - ε < r := ENNReal.sub_lt_self (measure_ne_top μ _) hεr.ne_bot hε.ne'
-    obtain ⟨K, _, ⟨hK_compact, hK_closed⟩, hKμ⟩ := h .univ (r - ε) hεr'
+    obtain ⟨K, -, ⟨hK_compact, hK_closed⟩, hKμ⟩ := h .univ (r - ε) hεr'
     refine ⟨K, hK_compact, ?_⟩
     simp only [mem_singleton_iff, forall_eq]
     rw [measure_compl hK_closed.measurableSet (measure_ne_top μ _), tsub_le_iff_right]
@@ -97,9 +94,9 @@ lemma isTightMeasureSet_singleton_of_innerRegular [T2Space 𝓧] [OpensMeasurabl
   exact ⟨K, hKs, ⟨hK_compact, hK_compact.isClosed⟩, hμK⟩
 
 /-- In a complete second-countable pseudo-metric space, finite measures are tight. -/
-theorem isTightMeasureSet_singleton {α : Type*} [MeasurableSpace α] [TopologicalSpace α]
-    [IsCompletelyPseudoMetrizableSpace α] [SecondCountableTopology α] [BorelSpace α]
-    {μ : Measure α} [IsFiniteMeasure μ] :
+theorem isTightMeasureSet_singleton {X : Type*} [MeasurableSpace X] [TopologicalSpace X]
+    [IsCompletelyPseudoMetrizableSpace X] [SecondCountableTopology X] [BorelSpace X]
+    {μ : Measure X} [IsFiniteMeasure μ] :
     IsTightMeasureSet {μ} :=
   isTightMeasureSet_singleton_of_innerRegularWRT
     (innerRegular_isCompact_isClosed_measurableSet_of_finite _)
@@ -150,7 +147,7 @@ lemma prodMk {m𝓨 : MeasurableSpace 𝓨} [TopologicalSpace 𝓨] {μ : Set (M
   obtain ⟨K₂, hK₂_compact, hK₂_le⟩ := hμ₂ (ε / 2) (by aesop)
   refine ⟨K₁ ×ˢ K₂, hK₁_compact.prod hK₂_compact, fun κ hκ_mem ↦ ?_⟩
   grw [compl_prod_eq_union, measure_union_le, ← ENNReal.add_halves (a := ε)]
-  apply add_le_add
+  gcongr
   · specialize hK₁_le _ <| mem_image_of_mem _ hκ_mem
     grw [Measure.fst, ← Measure.le_map_apply (by fun_prop)] at hK₁_le
     simpa [prod_univ] using hK₁_le

@@ -15,16 +15,18 @@ import Mathlib.Topology.MetricSpace.HausdorffDimension
 /-!
 # Norm determinant of a linear map
 
-Given a rectangular matrix $T$, it is common to talk about $\sqrt{det(T^{H}T)}$, where $T^{H}$ is
-the conjugate transpose of $T$, as a generalization to the determinant of a square matrix. It is the
-$m$-dimensional volume factor for linear maps $\mathbb{R}^m \to \mathbb{R}^n$. It is given various
+Given a rectangular matrix `T`, it is common to talk about $`\sqrt{det(T^{H}T)}`, where $`T^{H}` is
+the conjugate transpose of `T`, as a generalization to the determinant of a square matrix. It is the
+`m`-dimensional volume factor for linear maps $`\mathbb{R}^m \to \mathbb{R}^n`. It is given various
 names in the literature:
-* "Jacobian" (definition 3.4 of [lawrenceronald2025]), in the context of volume factor
-  for a non-linear map. However, we choose to reserve this name for the matrix consisting of
-  derivatives.
+
+* "Jacobian" (definition 3.4 of {cite "lawrenceronald2025"}[Evans–Gariepy 2025]), in the context
+  of volume factor for a non-linear map. However, we choose to reserve this name for the matrix
+  consisting of derivatives.
 * "Gram determinant", which is already used by `Matrix.gram`, and it is often referring to
-  $det(T^{H}T)$ without the square root.
-* "Nonnegative determinant" (definition 1 of [haruoyoshiohidetoki2006]).
+  $`det(T^{H}T)` without the square root.
+* "Nonnegative determinant" (definition 1 of
+  {cite "haruoyoshiohidetoki2006"}[Yanai–Takane–Ishii 2006]).
 
 Without a standardized name, we give a descriptive name `LinearMap.normDet` to reflect its
 definition and show that it is a generalization of `‖(f : LinearMap 𝕜 U U).det‖`
@@ -45,6 +47,14 @@ spaces instead of matrices, and allow the codomain to have infinite dimension.
   values.
 * `LinearMap.hausdorffMeasure_image`: `LinearMap.normDet` is the volume factor for Hausdorff
   measure.
+
+## References
+
+* {cite "lawrenceronald2025"}[L. C. Evans, R. F. Gariepy,
+  _Measure theory and fine properties of functions_]
+* {cite "haruoyoshiohidetoki2006"}[H. Yanai, Y. Takane, H. Ishii,
+  _Nonnegative determinant of a rectangular matrix: Its definition and applications to multivariate
+  analysis_]
 -/
 
 public section
@@ -269,7 +279,6 @@ theorem _root_.ContinuousLinearMap.normDet_sq [CompleteSpace V] (f : U →L[𝕜
     haveI : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
     ↑(f.normDet ^ 2) = (f.adjoint ∘L f).det := by
   have : CompleteSpace U := FiniteDimensional.completeSpace 𝕜 U
-  have : CompleteSpace f.range := FiniteDimensional.completeSpace 𝕜 f.range
   let bu := stdOrthonormalBasis 𝕜 U
   by_cases h : f.ker = ⊥
   · obtain ⟨b⟩ := (f.normDet_ne_zero_tfae.out 2 4).mp h
@@ -439,3 +448,32 @@ theorem euclideanHausdorffMeasure_image_eq_normDet_mul_volume [MeasurableSpace U
 end Real
 
 end LinearMap
+
+namespace AffineMap
+
+open MeasureTheory Measure
+
+variable {U V P Q : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MetricSpace P] [NormedAddTorsor U P] [MetricSpace Q] [NormedAddTorsor V Q]
+  [MeasurableSpace P] [BorelSpace P] [MeasurableSpace Q] [BorelSpace Q]
+
+theorem hausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μH[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μH[finrank ℝ U] s := by
+  borelize U V
+  have : f = AffineIsometryEquiv.vaddConst ℝ (f (Classical.arbitrary P)) ∘ f.linear ∘
+      (AffineIsometryEquiv.vaddConst ℝ (Classical.arbitrary P)).symm := by
+    ext x
+    simp
+  rw [this, Set.image_comp, Set.image_comp,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp),
+    LinearMap.hausdorffMeasure_image,
+    (AffineIsometryEquiv.isometry _).hausdorffMeasure_image (by simp)]
+
+theorem euclideanHausdorffMeasure_image (f : P →ᵃ[ℝ] Q) (s : Set P) :
+    μHE[finrank ℝ U] (f '' s) = ENNReal.ofReal f.linear.normDet * μHE[finrank ℝ U] s := by
+  simp_rw [euclideanHausdorffMeasure_def, smul_apply, nnreal_smul_coe_apply,
+    hausdorffMeasure_image]
+  exact mul_left_comm _ _ _
+
+end AffineMap

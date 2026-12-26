@@ -18,11 +18,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 In this file we prove that certain specific functions are strictly convex, including the following:
 
 * `Even.strictConvexOn_pow` : For an even `n : ℕ` with `2 ≤ n`, `fun x => x ^ n` is strictly convex.
-* `strictConvexOn_pow` : For `n : ℕ`, with `2 ≤ n`, `fun x => x ^ n` is strictly convex on $[0,+∞)$.
+* `strictConvexOn_pow` : For `n : ℕ`, with `2 ≤ n`, `fun x => x ^ n` is strictly convex on `[0,+∞)`.
 * `strictConvexOn_zpow` : For `m : ℤ` with `m ≠ 0, 1`, `fun x => x ^ m` is strictly convex on
-  $[0, +∞)$.
-* `strictConcaveOn_sin_Icc` : `sin` is strictly concave on $[0, π]$
-* `strictConcaveOn_cos_Icc` : `cos` is strictly concave on $[-π/2, π/2]$
+  `[0, +∞)`.
+* `strictConcaveOn_sin_Icc` : `sin` is strictly concave on `[0, π]`
+* `strictConcaveOn_cos_Icc` : `cos` is strictly concave on `[-π/2, π/2]`
 
 ## TODO
 
@@ -34,7 +34,6 @@ of these could also be switched to elementary proofs, like in
 open scoped Finset
 
 public section
-
 
 open Real Set
 
@@ -85,7 +84,7 @@ theorem int_prod_range_nonneg (m : ℤ) (n : ℕ) (hn : Even n) :
     rcases le_or_gt m k with hmk | hmk
     · have : m ≤ k + 1 := hmk.trans (lt_add_one (k : ℤ)).le
       convert mul_nonneg_of_nonpos_of_nonpos (sub_nonpos_of_le hmk) _
-      convert! sub_nonpos_of_le this
+      exact sub_nonpos_of_le this
     · exact mul_nonneg (sub_nonneg_of_le hmk.le) (sub_nonneg_of_le hmk)
 
 theorem int_prod_range_pos {m : ℤ} {n : ℕ} (hn : Even n) (hm : m ∉ Ico (0 : ℤ) n) :

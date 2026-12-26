@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The sheaf condition in terms of an equalizer of products
 
@@ -24,7 +21,6 @@ condition.
 -/
 
 @[expose] public section
-
 
 universe v' v u
 
@@ -67,11 +63,11 @@ def rightRes : piOpens F U ⟶ piInters.{v'} F U :=
 are given by the restriction maps from `U j` to `U i ⊓ U j`.
 -/
 def res : F.obj (op (iSup U)) ⟶ piOpens.{v'} F U :=
-  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leSupr U i).op
+  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leISup U i).op
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, elementwise]
-theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leSupr U i).op := by
+theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leISup U i).op := by
   rw [res, limit.lift_π, Fan.mk_π_app]
 
 /-- Copy of `limit.hom_ext`, specialized to `piOpens` for use by the `ext` tactic. -/
@@ -180,7 +176,6 @@ def IsSheafEqualizerProducts (F : Presheaf.{v', v, u} C X) : Prop :=
 The remainder of this file shows that the "equalizer products" sheaf condition is equivalent
 to the "pairwise intersections" sheaf condition.
 -/
-
 
 namespace SheafConditionPairwiseIntersections
 
@@ -314,7 +309,7 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
         rcases j with ⟨⟩
         all_goals
           dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+          simp }
   inv :=
     { hom := 𝟙 _
       w := fun j => by
@@ -322,7 +317,7 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
         rcases j with ⟨⟩
         all_goals
           dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+          simp }
 
 set_option backward.defeqAttrib.useBackward true in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
@@ -363,7 +358,7 @@ def coneEquivCounitIso :
     fun {c d} f => by
     ext
     dsimp
-    simp only [Category.comp_id, Category.id_comp]
+    simp
 
 set_option backward.defeqAttrib.useBackward true in
 /--

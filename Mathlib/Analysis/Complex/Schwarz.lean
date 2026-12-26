@@ -5,8 +5,10 @@ Authors: Yury Kudryashov
 -/
 module
 
+public import Mathlib.Analysis.Calculus.DSlope
 public import Mathlib.Analysis.Complex.AbsMax
 
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Analysis.Normed.Module.HahnBanach
 
@@ -19,22 +21,18 @@ In this file we prove several versions of the Schwarz lemma.
   on an open disk with center `c` and a positive radius `R₁`.
   If `f` sends this ball to a closed ball with center `f c` and radius `R₂`,
   then the norm of the derivative of `f` at `c` is at most the ratio `R₂ / R₁`.
-
 * `Complex.dist_le_div_mul_dist_of_mapsTo_ball`. Let `f : E → F` be a complex analytic function
   on an open ball with center `c` and radius `R₁`.
   If `f` sends this ball to a closed ball with center `f c` and radius `R₂`,
   then for any `z` in the former ball we have `dist (f z) (f c) ≤ (R₂ / R₁) * dist z c`.
-
 * `Complex.norm_deriv_le_one_of_mapsTo_ball`. If `f : ℂ → E` is complex analytic
   on an open disk with center `c` and a positive radius `R₁`,
   and it sends this disk to a closed ball with center `f c` and radius the same radius,
   then the norm of the derivative of `f` at the center of this disk is at most `1`.
-
 * `Complex.dist_le_dist_of_mapsTo_ball`. Let `f : E → F` be a complex analytic function
   on an open ball with center `c`.
   If `f` sends this ball to a closed ball with center `f c` and the same radius,
   then for any `z` in the former ball we have `dist (f z) (f c) ≤ dist z c`.
-
 * `Complex.norm_le_norm_of_mapsTo_ball`:
   Let `f : E → F` be a complex analytic on an open ball with center at the origin.
   If `f` sends this ball to the closed ball with center `0` of the same radius and `f 0 = 0`,
@@ -134,7 +132,8 @@ variable {E F : Type*}
   {R R₁ R₂ : ℝ} {f : E → F} {c z : E}
 
 open AffineMap in
-/-- Let `f : E → F` be a complex analytic map
+/--
+Let `f : E → F` be a complex analytic map
 sending an open ball of radius `R₁` to a closed ball of radius `R₂`.
 If `f w - f c = o(‖w - c‖ ^ n)`, then for any `z` in the ball in the domain,
 we have `dist (f z) (f c) ≤ R₂ * (dist z c / R₁) ^ (n + 1)`.
@@ -203,7 +202,7 @@ theorem norm_fderiv_le_div_of_mapsTo_ball (hd : DifferentiableOn ℂ f (ball c R
     (h_maps : MapsTo f (ball c R₁) (closedBall (f c) R₂)) (h₀ : 0 < R₁) :
     ‖fderiv ℂ f c‖ ≤ R₂ / R₁ := by
   have : 0 ≤ R₂ := nonempty_closedBall.mp <| h_maps.nonempty <| nonempty_ball.mpr h₀
-  refine norm_fderiv_le_of_lip' _ (by positivity) ?_
+  refine norm_fderiv_le_of_lip _ (by positivity) ?_
   filter_upwards [ball_mem_nhds _ h₀] with z hz
   simpa [dist_eq_norm_sub] using dist_le_div_mul_dist_of_mapsTo_ball hd h_maps hz
 
@@ -319,7 +318,7 @@ theorem affine_of_mapsTo_ball_of_norm_dslope_eq_div [StrictConvexSpace ℝ E]
       using norm_eqOn_of_isPreconnected_of_isMaxOn (convex_ball c R₁).isPreconnected
         isOpen_ball (g_diff.add_const (g z₀)) h_z₀ g_max.norm_add_self hz
   have : dslope f c z = dslope f c z₀ := eq_of_norm_eq_of_norm_add_eq heq <| by
-    simp only [heq, SameRay.rfl.norm_add, heq_add]
+    simp [heq, SameRay.rfl.norm_add, heq_add]
   simp [← this]
 
 /-- Equality case in the **Schwarz Lemma**: in the setup of `norm_dslope_le_div_of_mapsTo_ball`,
@@ -327,17 +326,18 @@ if there exists a point `z₀` in the ball such that `‖dslope f c z₀‖ = R�
 then the map `f` is affine with the absolute value of the slope equal to `R₂ / R₁`.
 
 This is an existence version of `affine_of_mapsTo_ball_of_norm_dslope_eq_div` above.
-
-TODO: once the deprecated alias `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div` is gone,
-rename this theorem to `affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div`.
 -/
-theorem affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div'
+theorem affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div
     [StrictConvexSpace ℝ E] (hd : DifferentiableOn ℂ f (ball c R₁))
     (h_maps : Set.MapsTo f (ball c R₁) (closedBall (f c) R₂))
     (h_z₀ : ∃ z₀ ∈ ball c R₁, ‖dslope f c z₀‖ = R₂ / R₁) :
     ∃ C : E, ‖C‖ = R₂ / R₁ ∧ Set.EqOn f (fun z => f c + (z - c) • C) (ball c R₁) :=
   let ⟨z₀, h_z₀, h_eq⟩ := h_z₀
   ⟨dslope f c z₀, h_eq, affine_of_mapsTo_ball_of_norm_dslope_eq_div hd h_maps h_z₀ h_eq⟩
+
+@[deprecated (since := "2026-11-23")]
+alias affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div' :=
+  Complex.affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div
 
 end DimOne
 

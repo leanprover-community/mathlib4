@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 import Mathlib.Topology.Order.AtTopBotIxx
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `arctan` function.
 
@@ -26,7 +23,6 @@ The result of `arctan x + arctan y` is given by `arctan_add`, `arctan_add_eq_add
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

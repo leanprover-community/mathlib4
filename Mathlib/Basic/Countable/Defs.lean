@@ -32,11 +32,11 @@ universe u v
 variable {α : Sort u} {β : Sort v}
 
 /-!
-### Definition and basic properties
+## Definition and basic properties
 -/
 
 /-- A type `α` is countable if there exists an injective map `α → ℕ`. -/
-@[mk_iff countable_iff_exists_injective, wikidata Q66707394]
+@[mk_iff countable_iff_exists_injective, wikidata Q66707394, pibase topology P000057]
 class Countable (α : Sort u) : Prop where
   /-- A type `α` is countable if there exists an injective map `α → ℕ`. -/
   exists_injective_nat' : ∃ f : α → ℕ, Injective f
@@ -75,9 +75,8 @@ instance {β : Type v} [Countable β] : Countable (ULift.{u} β) :=
   Countable.of_equiv _ Equiv.ulift.symm
 
 /-!
-### Operations on `Sort*`s
+## Operations on `Sort*`s
 -/
-
 
 instance [Countable α] : Countable (PLift α) :=
   Equiv.plift.injective.countable
@@ -116,7 +115,7 @@ instance (priority := 500) [Countable α] {s : Setoid α} : Countable (Quotient 
   inferInstanceAs <| Countable (@Quot α _)
 
 /-!
-### Uncountable types
+## Uncountable types
 -/
 
 /-- A type `α` is uncountable if it is not countable. -/

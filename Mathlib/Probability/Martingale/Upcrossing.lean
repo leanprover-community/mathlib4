@@ -14,10 +14,10 @@ import Mathlib.Tactic.AdaptationNote
 /-!
 # Doob's upcrossing estimate
 
-Given a discrete real-valued submartingale $(f_n)_{n \in \mathbb{N}}$, denoting by $U_N(a, b)$ the
-number of times $f_n$ crossed from below $a$ to above $b$ before time $N$, Doob's upcrossing
+Given a discrete real-valued submartingale $`(f_n)_{n \in \mathbb{N}}`, denoting by $`U_N(a, b)` the
+number of times $`f_n` crossed from below `a` to above `b` before time `N`, Doob's upcrossing
 estimate (also known as Doob's inequality) states that
-$$(b - a) \mathbb{E}[U_N(a, b)] \le \mathbb{E}[(f_N - a)^+].$$
+$$`(b - a) \mathbb{E}[U_N(a, b)] \le \mathbb{E}[(f_N - a)^+].`
 Doob's upcrossing estimate is an important inequality and is central in proving the martingale
 convergence theorems.
 
@@ -52,13 +52,13 @@ convergence theorems.
 
 ### References
 
-We mostly follow the proof from [Kallenberg, *Foundations of modern probability*][kallenberg2021]
+We mostly follow the proof from
+{cite "kallenberg2021"}[Kallenberg, _Foundations of modern probability_]
 -/
 
 @[expose] public section
 
-
-open TopologicalSpace Filter
+open TopologicalSpace Filter Function
 
 open scoped NNReal ENNReal MeasureTheory ProbabilityTheory Topology
 
@@ -69,42 +69,42 @@ variable {Ω ι : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
 /-!
 ## Proof outline
 
-In this section, we will denote by $U_N(a, b)$ the number of upcrossings of $(f_n)$ from below $a$
-to above $b$ before time $N$.
+In this section, we will denote by $`U_N(a, b)` the number of upcrossings of $`(f_n)` from below `a`
+to above `b` before time `N`.
 
-To define $U_N(a, b)$, we will construct two stopping times corresponding to when $(f_n)$ crosses
-below $a$ and above $b$. Namely, we define
-$$
+To define $`U_N(a, b)`, we will construct two stopping times corresponding to when $`(f_n)` crosses
+below `a` and above `b`. Namely, we define
+$$`
   \sigma_n := \inf \{n \ge \tau_n \mid f_n \le a\} \wedge N;
-$$
-$$
+`
+$$`
   \tau_{n + 1} := \inf \{n \ge \sigma_n \mid f_n \ge b\} \wedge N.
-$$
+`
 These are `lowerCrossingTime` and `upperCrossingTime` in our formalization which are defined
-using `MeasureTheory.hittingBtwn` allowing us to specify a starting and ending time.
-Then, we may simply define $U_N(a, b) := \sup \{n \mid \tau_n < N\}$.
+using `Function.hittingBtwn` allowing us to specify a starting and ending time.
+Then, we may simply define $`U_N(a, b) := \sup \{n \mid \tau_n < N\}`.
 
-Fixing $a < b \in \mathbb{R}$, we will first prove the theorem in the special case that
-$0 \le f_0$ and $a \le f_N$. In particular, we will show
-$$
+Fixing $`a < b \in \mathbb{R}`, we will first prove the theorem in the special case that
+$`0 \le f_0` and $`a \le f_N`. In particular, we will show
+$$`
   (b - a) \mathbb{E}[U_N(a, b)] \le \mathbb{E}[f_N].
-$$
+`
 This is `MeasureTheory.integral_mul_upcrossingsBefore_le_integral` in our formalization.
 
-To prove this, we use the fact that given a non-negative, bounded, predictable process $(C_n)$
-(i.e. $(C_{n + 1})$ is strongly adapted),
-$(C \bullet f)_n := \sum_{k \le n} C_{k + 1}(f_{k + 1} - f_k)$ is a submartingale if $(f_n)$ is.
+To prove this, we use the fact that given a non-negative, bounded, predictable process $`(C_n)`
+(i.e. $`(C_{n + 1})` is strongly adapted),
+$`(C \bullet f)_n := \sum_{k \le n} C_{k + 1}(f_{k + 1} - f_k)` is a submartingale if $`(f_n)` is.
 
-Define $C_n := \sum_{k \le n} \mathbf{1}_{[\sigma_k, \tau_{k + 1})}(n)$. It is easy to see that
-$(1 - C_n)$ is non-negative, bounded and predictable, and hence, given a submartingale $(f_n)$,
-$(1 - C) \bullet f$ is also a submartingale. Thus, by the submartingale property,
-$0 \le \mathbb{E}[((1 - C) \bullet f)_0] \le \mathbb{E}[((1 - C) \bullet f)_N]$ implying
-$$
+Define $`C_n := \sum_{k \le n} \mathbf{1}_{[\sigma_k, \tau_{k + 1})}(n)`. It is easy to see that
+$`(1 - C_n)` is non-negative, bounded and predictable, and hence, given a submartingale $`(f_n)`,
+$`(1 - C) \bullet f` is also a submartingale. Thus, by the submartingale property,
+$`0 \le \mathbb{E}[((1 - C) \bullet f)_0] \le \mathbb{E}[((1 - C) \bullet f)_N]` implying
+$$`
   \mathbb{E}[(C \bullet f)_N] \le \mathbb{E}[(1 \bullet f)_N] = \mathbb{E}[f_N] - \mathbb{E}[f_0].
-$$
+`
 
 Furthermore,
-$$
+$$`
 \begin{align}
     (C \bullet f)_N & =
       \sum_{n \le N} \sum_{k \le N} \mathbf{1}_{[\sigma_k, \tau_{k + 1})}(n)(f_{n + 1} - f_n)\\
@@ -114,26 +114,25 @@ $$
     & = \sum_{k \le N} (f_{\tau_{k + 1}} - f_{\sigma_k})
       \ge \sum_{k < U_N(a, b)} (b - a) = (b - a) U_N(a, b)
 \end{align}
-$$
-where the inequality follows since for all $k < U_N(a, b)$,
-$f_{\tau_{k + 1}} - f_{\sigma_k} \ge b - a$ while for all $k > U_N(a, b)$,
-$f_{\tau_{k + 1}} = f_{\sigma_k} = f_N$ and
-$f_{\tau_{U_N(a, b) + 1}} - f_{\sigma_{U_N(a, b)}} = f_N - a \ge 0$. Hence, we have
-$$
+`
+where the inequality follows since for all $`k < U_N(a, b)`,
+$`f_{\tau_{k + 1}} - f_{\sigma_k} \ge b - a` while for all $`k > U_N(a, b)`,
+$`f_{\tau_{k + 1}} = f_{\sigma_k} = f_N` and
+$`f_{\tau_{U_N(a, b) + 1}} - f_{\sigma_{U_N(a, b)}} = f_N - a \ge 0`. Hence, we have
+$$`
   (b - a) \mathbb{E}[U_N(a, b)] \le \mathbb{E}[(C \bullet f)_N]
   \le \mathbb{E}[f_N] - \mathbb{E}[f_0] \le \mathbb{E}[f_N],
-$$
+`
 as required.
 
-To obtain the general case, we simply apply the above to $((f_n - a)^+)_n$.
+To obtain the general case, we simply apply the above to $`((f_n - a)^+)_n`.
 -/
-
 
 /-- `lowerCrossingTimeAux a f c N` is the first time `f` reached below `a` after time `c` before
 time `N`. -/
 noncomputable def lowerCrossingTimeAux [Preorder ι] [InfSet ι] (a : ℝ) (f : ι → Ω → ℝ) (c N : ι) :
     Ω → ι :=
-  hittingBtwn f (Set.Iic a) c N
+  fun ω ↦ (f · ω).hittingBtwn (Set.Iic a) c N
 
 /-- `upperCrossingTime a b f N n` is the first time before time `N`, `f` reaches
 above `b` after `f` reached below `a` for the `n - 1`-th time. -/
@@ -141,13 +140,14 @@ noncomputable def upperCrossingTime [Preorder ι] [OrderBot ι] [InfSet ι] (a b
     (N : ι) : ℕ → Ω → ι
   | 0 => ⊥
   | n + 1 => fun ω =>
-    hittingBtwn f (Set.Ici b) (lowerCrossingTimeAux a f (upperCrossingTime a b f N n ω) N ω) N ω
+    (f · ω).hittingBtwn (Set.Ici b)
+      (lowerCrossingTimeAux a f (upperCrossingTime a b f N n ω) N ω) N
 
 /-- `lowerCrossingTime a b f N n` is the first time before time `N`, `f` reaches
 below `a` after `f` reached above `b` for the `n`-th time. -/
 noncomputable def lowerCrossingTime [Preorder ι] [OrderBot ι] [InfSet ι] (a b : ℝ) (f : ι → Ω → ℝ)
     (N : ι) (n : ℕ) : Ω → ι :=
-    fun ω => hittingBtwn f (Set.Iic a) (upperCrossingTime a b f N n ω) N ω
+    fun ω => (f · ω).hittingBtwn (Set.Iic a) (upperCrossingTime a b f N n ω) N
 
 section
 
@@ -159,16 +159,17 @@ theorem upperCrossingTime_zero : upperCrossingTime a b f N 0 = ⊥ :=
   rfl
 
 @[simp]
-theorem lowerCrossingTime_zero : lowerCrossingTime a b f N 0 = hittingBtwn f (Set.Iic a) ⊥ N :=
+theorem lowerCrossingTime_zero :
+    lowerCrossingTime a b f N 0 = fun ω ↦ (f · ω).hittingBtwn (Set.Iic a) ⊥ N :=
   rfl
 
 theorem upperCrossingTime_succ : upperCrossingTime a b f N (n + 1) ω =
-    hittingBtwn f (Set.Ici b)
-      (lowerCrossingTimeAux a f (upperCrossingTime a b f N n ω) N ω) N ω := by
+    (f · ω).hittingBtwn (Set.Ici b)
+      (lowerCrossingTimeAux a f (upperCrossingTime a b f N n ω) N ω) N := by
   rw [upperCrossingTime]
 
 theorem upperCrossingTime_succ_eq (ω : Ω) : upperCrossingTime a b f N (n + 1) ω =
-    hittingBtwn f (Set.Ici b) (lowerCrossingTime a b f N n ω) N ω := by
+    (f · ω).hittingBtwn (Set.Ici b) (lowerCrossingTime a b f N n ω) N := by
   simp only [upperCrossingTime_succ]
   rfl
 
@@ -182,23 +183,23 @@ variable {a b : ℝ} {f : ι → Ω → ℝ} {N : ι} {n m : ℕ} {ω : Ω}
 theorem upperCrossingTime_le : upperCrossingTime a b f N n ω ≤ N := by
   cases n
   · simp only [upperCrossingTime_zero, Pi.bot_apply, bot_le]
-  · simp only [upperCrossingTime_succ, hittingBtwn_le]
+  · simp only [upperCrossingTime_succ, Function.hittingBtwn_le]
 
 @[simp]
 theorem upperCrossingTime_zero' : upperCrossingTime a b f ⊥ n ω = ⊥ :=
   eq_bot_iff.2 upperCrossingTime_le
 
 theorem lowerCrossingTime_le : lowerCrossingTime a b f N n ω ≤ N := by
-  simp only [lowerCrossingTime, hittingBtwn_le ω]
+  simp only [lowerCrossingTime, Function.hittingBtwn_le]
 
 theorem upperCrossingTime_le_lowerCrossingTime :
     upperCrossingTime a b f N n ω ≤ lowerCrossingTime a b f N n ω := by
-  simp only [lowerCrossingTime, le_hittingBtwn upperCrossingTime_le ω]
+  simp only [lowerCrossingTime, start_le_hittingBtwn upperCrossingTime_le]
 
 theorem lowerCrossingTime_le_upperCrossingTime_succ :
     lowerCrossingTime a b f N n ω ≤ upperCrossingTime a b f N (n + 1) ω := by
   rw [upperCrossingTime_succ]
-  exact le_hittingBtwn lowerCrossingTime_le ω
+  exact start_le_hittingBtwn lowerCrossingTime_le
 
 @[gcongr]
 theorem lowerCrossingTime_mono (hnm : n ≤ m) :
@@ -221,14 +222,14 @@ variable {a b : ℝ} {f : ℕ → Ω → ℝ} {N : ℕ} {n m : ℕ} {ω : Ω}
 theorem stoppedValue_lowerCrossingTime (h : lowerCrossingTime a b f N n ω ≠ N) :
     stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N n ω : ℕ)) ω ≤ a := by
   obtain ⟨j, hj₁, hj₂⟩ :=
-    (hittingBtwn_le_iff_of_lt _ (lt_of_le_of_ne lowerCrossingTime_le h)).1 le_rfl
+    ((f · ω).hittingBtwn_le_iff_of_lt (lt_of_le_of_ne lowerCrossingTime_le h)).1 le_rfl
   exact stoppedValue_hittingBtwn_mem ⟨j, ⟨hj₁.1, le_trans hj₁.2 lowerCrossingTime_le⟩, hj₂⟩
 
 theorem stoppedValue_upperCrossingTime (h : upperCrossingTime a b f N (n + 1) ω ≠ N) :
     b ≤ stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (n + 1) ω : ℕ)) ω := by
   obtain ⟨j, hj₁, hj₂⟩ :=
-    (hittingBtwn_le_iff_of_lt _ (lt_of_le_of_ne upperCrossingTime_le h)).1 le_rfl
-  exact stoppedValue_hittingBtwn_mem ⟨j, ⟨hj₁.1, le_trans hj₁.2 (hittingBtwn_le _)⟩, hj₂⟩
+    ((f · ω).hittingBtwn_le_iff_of_lt (lt_of_le_of_ne upperCrossingTime_le h)).1 le_rfl
+  exact stoppedValue_hittingBtwn_mem ⟨j, ⟨hj₁.1, le_trans hj₁.2 upperCrossingTime_le⟩, hj₂⟩
 
 theorem upperCrossingTime_lt_lowerCrossingTime (hab : a < b)
     (hn : lowerCrossingTime a b f N (n + 1) ω ≠ N) :
@@ -275,7 +276,7 @@ theorem exists_upperCrossingTime_eq (f : ℕ → Ω → ℝ) (N : ℕ) (ω : Ω)
   by_contra! h
   have : StrictMono fun n => upperCrossingTime a b f N n ω :=
     strictMono_nat_of_lt_succ fun n => upperCrossingTime_lt_succ hab (h _)
-  obtain ⟨_, ⟨k, rfl⟩, hk⟩ :
+  obtain ⟨-, ⟨k, rfl⟩, hk⟩ :
       ∃ (m : _) (_ : m ∈ Set.range fun n => upperCrossingTime a b f N n ω), N < m :=
     ⟨upperCrossingTime a b f N (N + 1) ω, ⟨N + 1, rfl⟩,
       lt_of_lt_of_le N.lt_succ_self (StrictMono.id_le this (N + 1))⟩
@@ -301,7 +302,7 @@ theorem upperCrossingTime_bound_eq (f : ℕ → Ω → ℝ) (N : ℕ) (ω : Ω) 
       refine strictMonoOn_Iic_of_lt_succ fun m hm => upperCrossingTime_lt_succ hab ?_
       rw [Nat.lt_pred_iff] at hm
       convert Nat.find_min _ hm
-    convert StrictMonoOn.Iic_id_le hmono N (Nat.le_sub_one_of_lt hN')
+    exact StrictMonoOn.Iic_id_le hmono N (Nat.le_sub_one_of_lt hN')
   · rw [not_lt] at hN'
     exact upperCrossingTime_stabilize hN' (Nat.find_spec (exists_upperCrossingTime_eq f N ω hab))
 
@@ -454,24 +455,24 @@ theorem crossing_eq_crossing_of_lowerCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
   | zero =>
     simp only [upperCrossingTime_zero, bot_eq_zero',
       lowerCrossingTime_zero, true_and, eq_comm]
-    refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, hittingBtwn_lt_iff] at h
+    refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff] at h
     · obtain ⟨j, hj₁, hj₂⟩ := h
       exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
     · exact le_rfl
   | succ k ih =>
     specialize ih (by grw [← h, ← le_self_add]) (by grw [← h', ← le_self_add])
     have : upperCrossingTime a b f M k.succ ω = upperCrossingTime a b f N k.succ ω := by
-      rw [upperCrossingTime_succ_eq, hittingBtwn_lt_iff] at h'
+      rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h'
       · simp only [upperCrossingTime_succ_eq]
         obtain ⟨j, hj₁, hj₂⟩ := h'
         rw [eq_comm, ih.2]
-        exact hittingBtwn_eq_hittingBtwn_of_exists hNM ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
+        exact (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
       · exact le_rfl
     refine ⟨this, ?_⟩
     simp only [lowerCrossingTime, eq_comm, this, Nat.succ_eq_add_one]
-    refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-    rw [lowerCrossingTime, hittingBtwn_lt_iff _ le_rfl] at h
+    refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+    rw [lowerCrossingTime, Function.hittingBtwn_lt_iff le_rfl] at h
     obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
 
@@ -483,8 +484,8 @@ theorem crossing_eq_crossing_of_upperCrossingTime_lt {M : ℕ} (hNM : N ≤ M)
     (lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ h)).2
   refine ⟨?_, this⟩
   rw [upperCrossingTime_succ_eq, upperCrossingTime_succ_eq, eq_comm, this]
-  refine hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
-  rw [upperCrossingTime_succ_eq, hittingBtwn_lt_iff] at h
+  refine (f · ω).hittingBtwn_eq_hittingBtwn_of_exists hNM ?_
+  rw [upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff] at h
   · obtain ⟨j, hj₁, hj₂⟩ := h
     exact ⟨j, ⟨hj₁.1, hj₁.2.le⟩, hj₂⟩
   · exact le_rfl
@@ -509,9 +510,9 @@ theorem upcrossingsBefore_lt_of_exists_upcrossing (hab : a < b) {N₁ N₂ : ℕ
     (hN₁' : f N₁ ω < a) (hN₂ : N₁ ≤ N₂) (hN₂' : b < f N₂ ω) :
     upcrossingsBefore a b f N ω < upcrossingsBefore a b f (N₂ + 1) ω := by
   refine lt_of_lt_of_le (Nat.lt_succ_self _) (le_csSup (upperCrossingTime_lt_bddAbove hab) ?_)
-  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, hittingBtwn_lt_iff _ le_rfl]
+  rw [Set.mem_ofPred_eq, upperCrossingTime_succ_eq, Function.hittingBtwn_lt_iff le_rfl]
   refine ⟨N₂, ⟨?_, Nat.lt_succ_self _⟩, hN₂'.le⟩
-  rw [lowerCrossingTime, hittingBtwn_le_iff_of_lt _ (Nat.lt_succ_self _)]
+  rw [lowerCrossingTime, Function.hittingBtwn_le_iff_of_lt (Nat.lt_succ_self _)]
   refine ⟨N₁, ⟨le_trans ?_ hN₁, hN₂⟩, hN₁'.le⟩
   by_cases! hN : 0 < N
   · have : upperCrossingTime a b f N (upcrossingsBefore a b f N ω) ω < N :=
@@ -522,18 +523,22 @@ theorem upcrossingsBefore_lt_of_exists_upcrossing (hab : a < b) {N₁ N₂ : ℕ
   · rw [Nat.le_zero] at hN
     rw [hN, upcrossingsBefore_zero, upperCrossingTime_zero, Pi.bot_apply, bot_eq_zero']
 
-theorem lowerCrossingTime_lt_of_lt_upcrossingsBefore (hN : 0 < N) (hab : a < b)
-    (hn : n < upcrossingsBefore a b f N ω) : lowerCrossingTime a b f N n ω < N :=
-  lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ
+theorem lowerCrossingTime_lt_of_lt_upcrossingsBefore (hab : a < b)
+    (hn : n < upcrossingsBefore a b f N ω) : lowerCrossingTime a b f N n ω < N := by
+  rcases N.eq_zero_or_pos with rfl | hN
+  · simp at hn
+  exact lt_of_le_of_lt lowerCrossingTime_le_upperCrossingTime_succ
     (upperCrossingTime_lt_of_le_upcrossingsBefore hN hab hn)
 
-theorem le_sub_of_le_upcrossingsBefore (hN : 0 < N) (hab : a < b)
+theorem le_sub_of_le_upcrossingsBefore (hab : a < b)
     (hn : n < upcrossingsBefore a b f N ω) :
     b - a ≤ stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (n + 1) ω : ℕ)) ω -
-      stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N n ω : ℕ)) ω :=
-  sub_le_sub
+      stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N n ω : ℕ)) ω := by
+  rcases N.eq_zero_or_pos with rfl | hN
+  · simp at hn
+  exact sub_le_sub
     (stoppedValue_upperCrossingTime (upperCrossingTime_lt_of_le_upcrossingsBefore hN hab hn).ne)
-    (stoppedValue_lowerCrossingTime (lowerCrossingTime_lt_of_lt_upcrossingsBefore hN hab hn).ne)
+    (stoppedValue_lowerCrossingTime (lowerCrossingTime_lt_of_lt_upcrossingsBefore hab hn).ne)
 
 theorem sub_eq_zero_of_upcrossingsBefore_lt (hab : a < b) (hn : upcrossingsBefore a b f N ω < n) :
     stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (n + 1) ω : ℕ)) ω -
@@ -579,7 +584,7 @@ theorem mul_upcrossingsBefore_le (hf : a ≤ f N ω) (hab : a < b) :
             (stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (k + 1) ω : ℕ)) ω -
               stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N k ω : ℕ)) ω) := by
         gcongr ∑ k ∈ _, ?_ with i hi
-        refine le_sub_of_le_upcrossingsBefore hN.pos hab ?_
+        refine le_sub_of_le_upcrossingsBefore hab ?_
         rwa [Finset.mem_range] at hi
       _ ≤ ∑ k ∈ Finset.range N,
           (stoppedValue f (fun ω ↦ (upperCrossingTime a b f N (k + 1) ω : ℕ)) ω -
@@ -629,14 +634,15 @@ theorem crossing_pos_eq (hab : a < b) :
   induction n with
   | zero =>
     refine ⟨rfl, ?_⟩
-    simp +unfoldPartialApp only [lowerCrossingTime_zero, hittingBtwn,
-      Set.mem_Icc, Set.mem_Iic]
+    simp +unfoldPartialApp only [lowerCrossingTime_zero, Function.hittingBtwn_def,
+      Set.preimage, Set.mem_Icc, Set.mem_Iic]
     simp_all
   | succ k ih =>
     have : upperCrossingTime 0 (b - a) (fun n ω => (f n ω - a)⁺) N (k + 1) =
         upperCrossingTime a b f N (k + 1) := by
       ext ω
-      simp only [upperCrossingTime_succ_eq, ← ih.2, hittingBtwn, Set.mem_Ici, tsub_le_iff_right]
+      simp only [upperCrossingTime_succ_eq, ← ih.2, Function.hittingBtwn_def, Set.preimage,
+        Set.mem_Ici, tsub_le_iff_right]
       split_ifs with h₁ h₂ h₂
       · simp_rw [← sub_le_iff_le_add, hf ω]
       · refine False.elim (h₂ ?_)
@@ -646,7 +652,7 @@ theorem crossing_pos_eq (hab : a < b) :
       · rfl
     refine ⟨this, ?_⟩
     ext ω
-    simp only [lowerCrossingTime, this, hittingBtwn, Set.mem_Iic]
+    simp only [lowerCrossingTime, this, Function.hittingBtwn_def, Set.preimage, Set.mem_Iic]
     split_ifs with h₁ h₂ h₂
     · simp_rw [hf' ω]
     · refine False.elim (h₂ ?_)
@@ -669,7 +675,7 @@ theorem mul_integral_upcrossingsBefore_le_integral_pos_part_aux [IsFiniteMeasure
   simp_rw [sub_zero, ← upcrossingsBefore_pos_eq hab]
   rfl
 
-/-- **Doob's upcrossing estimate**: given a real-valued discrete submartingale `f` and real
+/-- *Doob's upcrossing estimate*: given a real-valued discrete submartingale `f` and real
 values `a` and `b`, we have `(b - a) * 𝔼[upcrossingsBefore a b f N] ≤ 𝔼[(f N - a)⁺]` where
 `upcrossingsBefore a b f N` is the number of times the process `f` crossed from below `a` to above
 `b` before the time `N`. -/
@@ -686,25 +692,24 @@ theorem Submartingale.mul_integral_upcrossingsBefore_le_integral_pos_part [IsFin
 ### Variant of the upcrossing estimate
 
 Now, we would like to prove a variant of the upcrossing estimate obtained by taking the supremum
-over $N$ of the original upcrossing estimate. Namely, we want the inequality
-$$
+over `N` of the original upcrossing estimate. Namely, we want the inequality
+$$`
   (b - a) \sup_N \mathbb{E}[U_N(a, b)] \le \sup_N \mathbb{E}[f_N].
-$$
+`
 This inequality is central for the martingale convergence theorem as it provides a uniform bound
 for the upcrossings.
 
 We note that on top of taking the supremum on both sides of the inequality, we had also used
 the monotone convergence theorem on the left-hand side to take the supremum outside of the
-integral. To do this, we need to make sure $U_N(a, b)$ is measurable and integrable. Integrability
-is easy to check as $U_N(a, b) ≤ N$ and so it suffices to show measurability. Indeed, by
+integral. To do this, we need to make sure $`U_N(a, b)` is measurable and integrable. Integrability
+is easy to check as $`U_N(a, b) ≤ N` and so it suffices to show measurability. Indeed, by
 noting that
-$$
+$$`
   U_N(a, b) = \sum_{i = 1}^N \mathbf{1}_{\{U_N(a, b) < N\}}
-$$
-$U_N(a, b)$ is measurable as $\{U_N(a, b) < N\}$ is a measurable set since $U_N(a, b)$ is a
+`
+$`U_N(a, b)` is measurable as $`\{U_N(a, b) < N\}` is a measurable set since $`U_N(a, b)` is a
 stopping time.
 -/
-
 
 theorem upcrossingsBefore_eq_sum (hab : a < b) : upcrossingsBefore a b f N ω =
     ∑ i ∈ Finset.Ico 1 (N + 1), {n | upperCrossingTime a b f N n ω < N}.indicator 1 i := by

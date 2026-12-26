@@ -16,7 +16,6 @@ Continuity and derivatives of the tangent and arctangent functions.
 
 public section
 
-
 namespace Real
 
 open Set Filter
@@ -106,11 +105,10 @@ end Real
 section
 
 /-!
-### Lemmas for derivatives of the composition of `Real.arctan` with a differentiable function
+## Lemmas for derivatives of the composition of `Real.arctan` with a differentiable function
 
 In this section we register lemmas for the derivatives of the composition of `Real.arctan` with a
 differentiable function, for standalone use and use with `simp`. -/
-
 
 open Real
 

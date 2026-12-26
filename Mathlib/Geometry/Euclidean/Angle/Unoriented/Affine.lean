@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Normed.Affine.Isometry
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Angles between points
 
@@ -24,7 +21,6 @@ This file defines unoriented angles in Euclidean affine spaces.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -156,7 +152,6 @@ nonrec theorem angle_le_pi (p₁ p₂ p₃ : P) : ∠ p₁ p₂ p₃ ≤ π :=
 /-- The angle ∠ABA at a point is `0`, unless `A = B`. -/
 theorem angle_self_of_ne (h : p ≠ p₀) : ∠ p p₀ p = 0 := angle_self <| vsub_ne_zero.2 h
 
-
 /-- If the angle ∠ABC at a point is π, the angle ∠BAC is 0. -/
 theorem angle_eq_zero_of_angle_eq_pi_left {p₁ p₂ p₃ : P} (h : ∠ p₁ p₂ p₃ = π) : ∠ p₂ p₁ p₃ = 0 := by
   unfold angle at h
@@ -179,7 +174,7 @@ theorem angle_eq_zero_of_angle_eq_pi_right {p₁ p₂ p₃ : P} (h : ∠ p₁ p�
 theorem angle_eq_angle_of_angle_eq_pi (p₁ : P) {p₂ p₃ p₄ : P} (h : ∠ p₂ p₃ p₄ = π) :
     ∠ p₁ p₂ p₃ = ∠ p₁ p₂ p₄ := by
   unfold angle at *
-  rcases angle_eq_pi_iff.1 h with ⟨_, ⟨r, ⟨hr, hpr⟩⟩⟩
+  rcases angle_eq_pi_iff.1 h with ⟨-, ⟨r, ⟨hr, hpr⟩⟩⟩
   rw [eq_comm]
   replace hpr : (-r + 1) • (p₃ -ᵥ p₂) = p₄ -ᵥ p₂ := by
     rw [add_smul, ← neg_vsub_eq_vsub_rev p₂ p₃, smul_neg, neg_smul, ← hpr]

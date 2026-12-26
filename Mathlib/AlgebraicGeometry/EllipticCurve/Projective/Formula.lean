@@ -52,7 +52,7 @@ mirrored in `Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Formula.lean`.
 
 ## References
 
-[J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+{cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -492,10 +492,12 @@ lemma isUnit_addU_of_Y_ne {P Q : Fin 3 → F} (hPz : P z ≠ 0) (hQz : Q z ≠ 0
   (addU_ne_zero_of_Y_ne hPz hQz hy).isUnit
 
 variable (W') in
-/-- The `Z`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `Z`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addZ (P Q : Fin 3 → R) : R :=
   -3 * P x ^ 2 * Q x * Q z + 3 * P x * Q x ^ 2 * P z + P y ^ 2 * Q z ^ 2 - Q y ^ 2 * P z ^ 2
     + W'.a₁ * P x * P y * Q z ^ 2 - W'.a₁ * Q x * Q y * P z ^ 2 - W'.a₂ * P x ^ 2 * Q z ^ 2
@@ -550,10 +552,12 @@ private lemma toAffine_slope_of_ne [DecidableEq F] {P Q : Fin 3 → F} (hPz : P 
   simp [field, Affine.slope_of_X_ne <| by rwa [ne_eq, ← X_eq_iff hPz hQz]]
 
 variable (W') in
-/-- The `X`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `X`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addX (P Q : Fin 3 → R) : R :=
   -P x * Q y ^ 2 * P z + Q x * P y ^ 2 * Q z - 2 * P x * P y * Q y * Q z + 2 * Q x * P y * Q y * P z
     - W'.a₁ * P x ^ 2 * Q y * Q z + W'.a₁ * Q x ^ 2 * P y * P z + W'.a₂ * P x ^ 2 * Q x * Q z
@@ -619,10 +623,12 @@ lemma addX_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P) 
     toAffine_addX_of_ne hPz hQz <| sub_ne_zero.mpr hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `-(P + Q)` for two distinct projective point
+/--
+The `Y`-coordinate of a representative of `-(P + Q)` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def negAddY (P Q : Fin 3 → R) : R :=
   -3 * P x ^ 2 * Q x * Q y + 3 * P x * Q x ^ 2 * P y - P y ^ 2 * Q y * Q z + P y * Q y ^ 2 * P z
     + W'.a₁ * P x * Q y ^ 2 * P z - W'.a₁ * Q x * P y ^ 2 * Q z - W'.a₂ * P x ^ 2 * Q y * Q z
@@ -699,10 +705,12 @@ lemma negAddY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation 
     toAffine_negAddY_of_ne hPz hQz <| sub_ne_zero.mpr hx]
 
 variable (W') in
-/-- The `Y`-coordinate of a representative of `P + Q` for two distinct projective point
+/--
+The `Y`-coordinate of a representative of `P + Q` for two distinct projective point
 representatives `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `0`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `0`.
+-/
 def addY (P Q : Fin 3 → R) : R :=
   W'.negY ![W'.addX P Q, W'.negAddY P Q, W'.addZ P Q]
 
@@ -712,7 +720,7 @@ lemma addY_smul (P Q : Fin 3 → R) (u v : R) :
   ring1
 
 lemma addY_self (P : Fin 3 → R) : W'.addY P P = 0 := by
-  simp only [addY, negY_eq, negAddY_self, addX_self, addZ_self, neg_zero, mul_zero, sub_zero]
+  simp [addY, negY_eq, negAddY_self, addX_self, addZ_self]
 
 lemma addY_of_Z_eq_zero_left [NoZeroDivisors R] {P Q : Fin 3 → R} (hP : W'.Equation P)
     (hPz : P z = 0) : W'.addY P Q = P y ^ 2 * Q z * Q y := by
@@ -750,10 +758,12 @@ lemma addY_of_Z_ne_zero [DecidableEq F] {P Q : Fin 3 → F} (hP : W.Equation P) 
     negAddY_of_Z_ne_zero hP hQ hPz hQz hx, Affine.addY]
 
 variable (W') in
-/-- The coordinates of a representative of `P + Q` for two distinct projective point representatives
+/--
+The coordinates of a representative of `P + Q` for two distinct projective point representatives
 `P` and `Q` on a Weierstrass curve.
 
-If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`. -/
+If the representatives of `P` and `Q` are equal, then this returns the value `![0, 0, 0]`.
+-/
 noncomputable def addXYZ (P Q : Fin 3 → R) : Fin 3 → R :=
   ![W'.addX P Q, W'.addY P Q, W'.addZ P Q]
 
@@ -834,7 +844,7 @@ lemma map_dblY : (W'.map f).dblY (f ∘ P) = f (W'.dblY P) := by
 
 @[simp]
 lemma map_dblXYZ : (W'.map f).dblXYZ (f ∘ P) = f ∘ dblXYZ W' P := by
-  simp only [dblXYZ, map_dblX, map_dblY, map_dblZ, comp_fin3]
+  simp [dblXYZ, comp_fin3]
 
 @[simp]
 lemma map_addU (f : F →+* K) (P Q : Fin 3 → F) : addU (f ∘ P) (f ∘ Q) = f (addU P Q) := by
@@ -863,45 +873,45 @@ lemma map_addY : (W'.map f).addY (f ∘ P) (f ∘ Q) = f (W'.addY P Q) := by
 
 @[simp]
 lemma map_addXYZ : (W'.map f).addXYZ (f ∘ P) (f ∘ Q) = f ∘ addXYZ W' P Q := by
-  simp only [addXYZ, map_addX, map_addY, map_addZ, comp_fin3]
+  simp [addXYZ, comp_fin3]
 
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
   [IsScalarTower R S B] (f : A →ₐ[S] B) (P Q : Fin 3 → A)
 
 lemma baseChange_negY : (W'⁄B).negY (f ∘ P) = f ((W'⁄A).negY P) := by
-  rw [← RingHom.coe_coe, ← map_negY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_dblU [Algebra R F] [Algebra S F] [IsScalarTower R S F] [Algebra R K] [Algebra S K]
     [IsScalarTower R S K] (f : F →ₐ[S] K) (P : Fin 3 → F) :
     (W'⁄K).dblU (f ∘ P) = f ((W'⁄F).dblU P) := by
-  rw [← RingHom.coe_coe, ← map_dblU, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblU, map_baseChange]
 
 lemma baseChange_dblZ : (W'⁄B).dblZ (f ∘ P) = f ((W'⁄A).dblZ P) := by
-  rw [← RingHom.coe_coe, ← map_dblZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblZ, map_baseChange]
 
 lemma baseChange_dblX : (W'⁄B).dblX (f ∘ P) = f ((W'⁄A).dblX P) := by
-  rw [← RingHom.coe_coe, ← map_dblX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblX, map_baseChange]
 
 lemma baseChange_negDblY : (W'⁄B).negDblY (f ∘ P) = f ((W'⁄A).negDblY P) := by
-  rw [← RingHom.coe_coe, ← map_negDblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negDblY, map_baseChange]
 
 lemma baseChange_dblY : (W'⁄B).dblY (f ∘ P) = f ((W'⁄A).dblY P) := by
-  rw [← RingHom.coe_coe, ← map_dblY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblY, map_baseChange]
 
 lemma baseChange_dblXYZ : (W'⁄B).dblXYZ (f ∘ P) = f ∘ (W'⁄A).dblXYZ P := by
-  rw [← RingHom.coe_coe, ← map_dblXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_dblXYZ, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f ∘ P) (f ∘ Q) = f ((W'⁄A).addX P Q) := by
-  rw [← RingHom.coe_coe, ← map_addX, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addX, map_baseChange]
 
 lemma baseChange_negAddY : (W'⁄B).negAddY (f ∘ P) (f ∘ Q) = f ((W'⁄A).negAddY P Q) := by
-  rw [← RingHom.coe_coe, ← map_negAddY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_negAddY, map_baseChange]
 
 lemma baseChange_addY : (W'⁄B).addY (f ∘ P) (f ∘ Q) = f ((W'⁄A).addY P Q) := by
-  rw [← RingHom.coe_coe, ← map_addY, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addY, map_baseChange]
 
 lemma baseChange_addXYZ : (W'⁄B).addXYZ (f ∘ P) (f ∘ Q) = f ∘ (W'⁄A).addXYZ P Q := by
-  rw [← RingHom.coe_coe, ← map_addXYZ, map_baseChange]
+  rw [← AlgHom.coe_toRingHom, ← map_addXYZ, map_baseChange]
 
 end Projective
 

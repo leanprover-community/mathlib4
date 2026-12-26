@@ -47,7 +47,6 @@ random variables with this distribution.
 
 @[expose] public section
 
-
 open scoped MeasureTheory NNReal ENNReal
 
 open TopologicalSpace MeasureTheory Measure ProbabilityTheory
@@ -79,7 +78,7 @@ theorem hasPDF_iff :
 theorem hasPDF_iff_of_aemeasurable (hX : AEMeasurable X ℙ) :
     HasPDF X ℙ μ ↔ (map X ℙ).HaveLebesgueDecomposition μ ∧ map X ℙ ≪ μ := by
   rw [hasPDF_iff]
-  simp only [hX, true_and]
+  simp [hX]
 
 variable (X ℙ μ) in
 theorem HasPDF.aemeasurable [HasPDF X ℙ μ] : AEMeasurable X ℙ := HasPDF.aemeasurable' μ
@@ -221,11 +220,13 @@ section
 
 variable {F : Type*} [MeasurableSpace F] {ν : Measure F} (X : Ω → E) [HasPDF X ℙ μ] {g : E → F}
 
-/-- A random variable that `HasPDF` transformed under a `QuasiMeasurePreserving`
+/--
+A random variable that `HasPDF` transformed under a `QuasiMeasurePreserving`
 map also `HasPDF` if `(map g (map X ℙ)).HaveLebesgueDecomposition μ`.
 
 `quasiMeasurePreserving_hasPDF` is more useful in the case we are working with a
-probability measure and a real-valued random variable. -/
+probability measure and a real-valued random variable.
+-/
 theorem quasiMeasurePreserving_hasPDF (hg : QuasiMeasurePreserving g μ ν)
     (hmap : (map g (map X ℙ)).HaveLebesgueDecomposition ν) : HasPDF (g ∘ X) ℙ ν := by
   have hgm : AEMeasurable g (map X ℙ) := hg.aemeasurable.mono_ac HasPDF.absolutelyContinuous
@@ -271,7 +272,7 @@ theorem hasFiniteIntegral_mul {f : ℝ → ℝ} {g : ℝ → ℝ≥0∞} (hg : p
     refine ae_eq_trans ((ae_eq_refl _).fun_mul (ae_eq_trans hg.symm ofReal_toReal_ae_eq.symm)) ?_
     simp_rw [← smul_eq_mul, eNorm_smul, smul_eq_mul]
     refine .fun_mul (ae_eq_refl _) ?_
-    simp only [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg, ae_eq_refl]
+    simp [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
   rwa [lt_top_iff_ne_top, ← lintegral_congr_ae this]
 
 end Real

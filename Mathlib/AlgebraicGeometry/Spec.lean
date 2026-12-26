@@ -9,13 +9,13 @@ public import Mathlib.AlgebraicGeometry.StructureSheaf
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
 /-!
-# $Spec$ as a functor to locally ringed spaces.
+# `Spec` as a functor to locally ringed spaces.
 
-We define the functor $Spec$ from commutative rings to locally ringed spaces.
+We define the functor `Spec` from commutative rings to locally ringed spaces.
 
 ## Implementation notes
 
-We define $Spec$ in three consecutive steps, each with more structure than the last:
+We define `Spec` in three consecutive steps, each with more structure than the last:
 
 1. `Spec.toTop`, valued in the category of topological spaces,
 2. `Spec.toSheafedSpace`, valued in the category of sheafed spaces and
@@ -30,7 +30,6 @@ The adjunction `Γ ⊣ Spec` is constructed in `Mathlib/AlgebraicGeometry/GammaS
 -/
 
 @[expose] public section
-
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 
@@ -295,7 +294,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 @[simps! hom_app inv_app]
 def LocallyRingedSpace.SpecΓIdentity : Spec.toLocallyRingedSpace.rightOp ⋙ Γ ≅ 𝟭 _ :=
   Iso.symm <| NatIso.ofComponents.{u, u, u + 1, u + 1} (fun R ↦ asIso (toSpecΓ R) :)
-    fun {X Y} f => by convert! Spec_Γ_naturality (R := X) (S := Y) f
+    fun {X Y} f => Spec_Γ_naturality (R := X) (S := Y) f
 
 end SpecΓ
 
@@ -366,7 +365,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 theorem isLocalizedModule_toPushforwardStalkAlgHom_aux (y) :
     ∃ x : S × p.asIdeal.primeCompl, x.2 • y = toPushforwardStalkAlgHom R S p x.1 := by
   obtain ⟨U, hp, s, e⟩ := TopCat.Presheaf.exists_germ_eq _ y
-  obtain ⟨_, ⟨r, rfl⟩, hpr : p ∈ PrimeSpectrum.basicOpen r, hrU : PrimeSpectrum.basicOpen r ≤ U⟩ :=
+  obtain ⟨-, ⟨r, rfl⟩, hpr : p ∈ PrimeSpectrum.basicOpen r, hrU : PrimeSpectrum.basicOpen r ≤ U⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open (show p ∈ U from hp)
       U.is_open'
   change PrimeSpectrum.basicOpen r ≤ U at hrU
@@ -379,7 +378,7 @@ theorem isLocalizedModule_toPushforwardStalkAlgHom_aux (y) :
       p hpr) s' = y := by
     rw [h]; exact e
   clear_value s'; clear! U
-  obtain ⟨⟨s, ⟨_, n, rfl⟩⟩, hsn⟩ :=
+  obtain ⟨⟨s, ⟨-, n, rfl⟩⟩, hsn⟩ :=
     @IsLocalization.surj _ _ _ _ _ _
       (StructureSheaf.IsLocalization.to_basicOpen S <| algebraMap R S r) s'
   refine ⟨⟨s, ⟨r, hpr⟩ ^ n⟩, ?_⟩

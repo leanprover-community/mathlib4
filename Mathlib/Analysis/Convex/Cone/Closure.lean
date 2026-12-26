@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Convex.Cone.Pointed
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Monoid.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Closure of cones
 
@@ -49,8 +46,6 @@ theorem closure_eq {K L : ConvexCone 𝕜 E} : K.closure = L ↔ closure (K : Se
 
 end ConvexCone
 
-
-
 namespace PointedCone
 
 variable {𝕜 : Type*} [Semiring 𝕜] [PartialOrder 𝕜] [IsOrderedRing 𝕜]
@@ -66,7 +61,7 @@ protected def closure (K : PointedCone 𝕜 E) : PointedCone 𝕜 E where
   carrier := closure ↑K
   zero_mem' := subset_closure (zero_mem K)
   smul_mem' c _ h₁ :=
-    map_mem_closure (continuous_const_smul c.val) h₁ fun _ h₂ ↦ K.smul_mem c.property h₂
+    map_mem_closure (continuous_const_smul c.val) h₁ fun _ h₂ ↦ K.smul_mem c.val_nonneg h₂
   add_mem' h₁ h₂ := map_mem_closure₂ continuous_add h₁ h₂ (fun _ ha _ hb ↦ K.add_mem ha hb)
 
 @[simp, norm_cast]

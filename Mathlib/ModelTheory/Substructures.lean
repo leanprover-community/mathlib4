@@ -19,27 +19,27 @@ substructures appearing in the algebra library.
 
 ## Main Definitions
 
-- A `FirstOrder.Language.Substructure` is defined so that `L.Substructure M` is the type of all
+* A `FirstOrder.Language.Substructure` is defined so that `L.Substructure M` is the type of all
     substructures of the `L`-structure `M`.
-- `FirstOrder.Language.Substructure.closure` is defined so that if `s : Set M`, `closure L s` is
+* `FirstOrder.Language.Substructure.closure` is defined so that if `s : Set M`, `closure L s` is
     the least substructure of `M` containing `s`.
-- `FirstOrder.Language.Substructure.comap` is defined so that `s.comap f` is the preimage of the
+* `FirstOrder.Language.Substructure.comap` is defined so that `s.comap f` is the preimage of the
     substructure `s` under the homomorphism `f`, as a substructure.
-- `FirstOrder.Language.Substructure.map` is defined so that `s.map f` is the image of the
+* `FirstOrder.Language.Substructure.map` is defined so that `s.map f` is the image of the
     substructure `s` under the homomorphism `f`, as a substructure.
-- `FirstOrder.Language.Hom.range` is defined so that `f.range` is the range of the
+* `FirstOrder.Language.Hom.range` is defined so that `f.range` is the range of the
     homomorphism `f`, as a substructure.
-- `FirstOrder.Language.Hom.domRestrict` and `FirstOrder.Language.Hom.codRestrict` restrict
+* `FirstOrder.Language.Hom.domRestrict` and `FirstOrder.Language.Hom.codRestrict` restrict
     the domain and codomain respectively of first-order homomorphisms to substructures.
-- `FirstOrder.Language.Embedding.domRestrict` and `FirstOrder.Language.Embedding.codRestrict`
+* `FirstOrder.Language.Embedding.domRestrict` and `FirstOrder.Language.Embedding.codRestrict`
     restrict the domain and codomain respectively of first-order embeddings to substructures.
-- `FirstOrder.Language.Substructure.inclusion` is the inclusion embedding between substructures.
-- `FirstOrder.Language.Substructure.PartialEquiv` is defined so that `PartialEquiv L M N` is
+* `FirstOrder.Language.Substructure.inclusion` is the inclusion embedding between substructures.
+* `FirstOrder.Language.Substructure.PartialEquiv` is defined so that `PartialEquiv L M N` is
   the type of equivalences between substructures of `M` and `N`.
 
 ## Main Results
 
-- `L.Substructure M` forms a `CompleteLattice`.
+* `L.Substructure M` forms a `CompleteLattice`.
 -/
 
 @[expose] public section
@@ -110,7 +110,7 @@ instance instSetLike : SetLike (L.Substructure M) M :=
 
 instance : PartialOrder (L.Substructure M) := .ofSetLike (L.Substructure M)
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.coe (S : L.Substructure M) : Set M :=
   S
 
@@ -275,7 +275,7 @@ theorem coe_closure_eq_range_term_realize :
   change _ = (S : Set M)
   rw [← SetLike.ext'_iff]
   refine closure_eq_of_le (fun x hx => ⟨var ⟨x, hx⟩, rfl⟩) (le_sInf fun S' hS' => ?_)
-  rintro _ ⟨t, rfl⟩
+  rintro - ⟨t, rfl⟩
   exact t.realize_mem _ fun i => hS' i.property
 
 instance small_closure [Small.{u} s] : Small.{u} (closure L s) := by
@@ -396,7 +396,7 @@ theorem mem_iSup_of_directed {ι : Type*} [hι : Nonempty ι] {S : ι → L.Subs
   refine fun hx ↦ closure_induction hx (fun _ ↦ mem_iUnion.1) (fun f v hC ↦ ?_)
   simp_rw [Set.mem_ofPred] at *
   have ⟨i, hi⟩ := hS.finite_le (fun i ↦ Classical.choose (hC i))
-  refine ⟨i, (S i).fun_mem f v (fun j ↦ hi j (Classical.choose_spec (hC j)))⟩
+  exact ⟨i, (S i).fun_mem f v (fun j ↦ hi j (Classical.choose_spec (hC j)))⟩
 
 -- This proof uses the fact that `Substructure.closure` is finitary.
 theorem mem_sSup_of_directedOn {S : Set (L.Substructure M)} (Sne : S.Nonempty)
@@ -424,7 +424,6 @@ variable {L} {M}
 /-!
 ### `comap` and `map`
 -/
-
 
 /-- The preimage of a substructure along a homomorphism is a substructure. -/
 @[simps]
@@ -793,15 +792,18 @@ theorem domRestrict_comp_codRestrict (g : N →[L] P) (f : M →[L] N) (p : L.Su
   rfl
 
 /-- The range of a first-order hom `f : M → N` is a submodule of `N`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range (f : M →[L] N) : L.Substructure N :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 
 theorem range_coe (f : M →[L] N) : (range f : Set N) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : M →[L] N} {x} : x ∈ range f ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' {f : M →[L] N} {x} : x ∈ range f ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map (f : M →[L] N) : f.range = map f ⊤ := by

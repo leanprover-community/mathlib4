@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The pairing between the tensor power of the dual and the tensor power
 
@@ -26,7 +23,6 @@ namespace TensorPower
 variable (R : Type*) (M : Type*) [CommSemiring R] [AddCommMonoid M] [Module R M]
   (n : ℕ)
 
-
 /-- The canonical multilinear map from `n` copies of the dual of the module `M`
 to the dual of `⨂[R]^n M`. -/
 noncomputable def multilinearMapToDual :
@@ -37,8 +33,8 @@ noncomputable def multilinearMapToDual :
       Function.update (fun j ↦ f j (v j)) i (φ (v i)) j := fun _ f φ i j v ↦ by
     by_cases h : j = i
     · subst h
-      simp only [Function.update_self]
-    · simp only [Function.update_of_ne h]
+      simp
+    · simp [Function.update_of_ne h]
   { toFun := fun f ↦ PiTensorProduct.lift
       (MultilinearMap.compLinearMap (MultilinearMap.mkPiRing R (Fin n) 1) f)
     map_update_add' := fun f i φ₁ φ₂ ↦ by

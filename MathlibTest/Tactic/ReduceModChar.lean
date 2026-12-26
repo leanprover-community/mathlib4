@@ -6,6 +6,9 @@ Authors: Anne Baanen
 module
 import Mathlib.Tactic.ReduceModChar
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for `reduce_mod_char` tactic
 -/

@@ -24,22 +24,22 @@ Algebras that admit such a presentation are called standard smooth. See
 
 All of these are in the `Algebra` namespace. Let `S` be an `R`-algebra.
 
-- `PreSubmersivePresentation`: A `Presentation` of `S` as `R`-algebra, equipped with an injective
+* `PreSubmersivePresentation`: A `Presentation` of `S` as `R`-algebra, equipped with an injective
   map `P.map` from `σ` to `ι`. This map is used to define the differential of a
   presubmersive presentation.
-- `PreSubmersivePresentation.mvPolynomial`: The canonical presentation of `MvPolynomial ι R`,
+* `PreSubmersivePresentation.mvPolynomial`: The canonical presentation of `MvPolynomial ι R`,
   viewed as a presubmersive presentation via the (empty) map from its relations to its generators.
 
 For a presubmersive presentation `P` of `S` over `R` we make the following definitions:
 
-- `PreSubmersivePresentation.differential`: A linear endomorphism of `σ → P.Ring` sending
+* `PreSubmersivePresentation.differential`: A linear endomorphism of `σ → P.Ring` sending
   the `j`-th standard basis vector, corresponding to the `j`-th relation, to the vector
   of partial derivatives of `P.relation j` with respect to the coordinates `P.map i` for
   `i : σ`.
-- `PreSubmersivePresentation.jacobian`: The determinant of `P.differential`.
-- `PreSubmersivePresentation.jacobiMatrix`: If `σ` has a `Fintype` instance, we may form
+* `PreSubmersivePresentation.jacobian`: The determinant of `P.differential`.
+* `PreSubmersivePresentation.jacobiMatrix`: If `σ` has a `Fintype` instance, we may form
   the matrix corresponding to `P.differential`. Its determinant is `P.jacobian`.
-- `SubmersivePresentation`: A submersive presentation is a finite, presubmersive presentation `P`
+* `SubmersivePresentation`: A submersive presentation is a finite, presubmersive presentation `P`
   with in `S` invertible Jacobian.
 
 ## Notes
@@ -366,7 +366,7 @@ private lemma jacobiMatrix_comp_₂₂_det :
   generalize P.jacobiMatrix i j = p
   induction p using MvPolynomial.induction_on with
   | C a =>
-    simp only [algHom_C, algebraMap_eq, eval₂_C]
+    simp
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp =>
     simp only [map_mul, eval₂_mul, hp]
@@ -390,7 +390,7 @@ lemma comp_jacobian_eq_jacobian_smul_jacobian [Finite σ] [Finite σ'] :
     (aeval (Q.comp P).val) (Q.comp P).jacobiMatrix.toBlocks₂₂.det = P.jacobian • Q.jacobian
   · simp only [Generators.algebraMap_apply, ← map_mul]
     congr
-    convert
+    exact
       Matrix.det_fromBlocks_zero₁₂ (Q.comp P).jacobiMatrix.toBlocks₁₁
         (Q.comp P).jacobiMatrix.toBlocks₂₁ (Q.comp P).jacobiMatrix.toBlocks₂₂
   · rw [jacobiMatrix_comp_₁₁_det, jacobiMatrix_comp_₂₂_det, mul_comm, Algebra.smul_def]

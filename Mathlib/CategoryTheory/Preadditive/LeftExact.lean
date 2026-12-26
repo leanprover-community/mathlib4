@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2022 Jakob von Raumer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Jakob von Raumer
+Authors: Julia Himmel, Jakob von Raumer
 -/
 module
 
@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Left exactness of functors between preadditive categories
@@ -28,7 +25,6 @@ preserves kernels. The dual result holds for right exact functors and cokernels.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 

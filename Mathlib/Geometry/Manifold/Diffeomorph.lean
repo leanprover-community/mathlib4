@@ -28,6 +28,7 @@ This file implements diffeomorphisms.
   model `I` and `M` with model `I.transContinuousLinearEquiv e`.
 
 This file also provides diffeomorphisms related to products and disjoint unions.
+
 * `Diffeomorph.prodCongr`: the product of two diffeomorphisms
 * `Diffeomorph.prodComm`: `M × N` is diffeomorphic to `N × M`
 * `Diffeomorph.prodAssoc`: `(M × N) × N'` is diffeomorphic to `M × (N × N')`
@@ -57,7 +58,6 @@ diffeomorphism, manifold
 
 @[expose] public section
 
-
 open scoped Manifold Topology ContDiff
 
 open Function Set
@@ -82,7 +82,6 @@ and `I'`, denoted as `M ≃ₘ^n⟮I, I'⟯ M'` (in the `Manifold` namespace). -
 structure Diffeomorph extends M ≃ M' where
   protected contMDiff_toFun : CMDiff n toEquiv
   protected contMDiff_invFun : CMDiff n toEquiv.symm
-
 
 end Defs
 
@@ -232,9 +231,11 @@ theorem symm_trans_self (h : M ≃ₘ^n⟮I, J⟯ N) : h.symm.trans h = Diffeomo
   ext h.apply_symm_apply
 
 @[simp]
-theorem symm_trans' (h₁ : M ≃ₘ^n⟮I, I'⟯ M') (h₂ : M' ≃ₘ^n⟮I', J⟯ N) :
+theorem symm_trans (h₁ : M ≃ₘ^n⟮I, I'⟯ M') (h₂ : M' ≃ₘ^n⟮I', J⟯ N) :
     (h₁.trans h₂).symm = h₂.symm.trans h₁.symm :=
   rfl
+
+@[deprecated (since := "2026-11-23")] alias symm_trans' := Diffeomorph.symm_trans
 
 @[simp]
 theorem symm_toEquiv (h : M ≃ₘ^n⟮I, J⟯ N) : h.symm.toEquiv = h.toEquiv.symm :=

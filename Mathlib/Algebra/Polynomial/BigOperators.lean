@@ -16,19 +16,18 @@ Recall that `∑` and `∏` are notation for `Finset.sum` and `Finset.prod` resp
 
 ## Main results
 
-- `Polynomial.natDegree_prod_of_monic` : the degree of a product of monic polynomials is the
+* `Polynomial.natDegree_prod_of_monic` : the degree of a product of monic polynomials is the
   product of degrees. We prove this only for `[CommSemiring R]`,
   but it ought to be true for `[Semiring R]` and `List.prod`.
-- `Polynomial.natDegree_prod` : for polynomials over an integral domain,
+* `Polynomial.natDegree_prod` : for polynomials over an integral domain,
   the degree of the product is the sum of degrees.
-- `Polynomial.leadingCoeff_prod` : for polynomials over an integral domain,
+* `Polynomial.leadingCoeff_prod` : for polynomials over an integral domain,
   the leading coefficient is the product of leading coefficients.
-- `Polynomial.prod_X_sub_C_coeff_card_pred` carries most of the content for computing
+* `Polynomial.prod_X_sub_C_coeff_card_pred` carries most of the content for computing
   the second coefficient of the characteristic polynomial.
 -/
 
 public section
-
 
 open AddMonoidAlgebra Finset
 
@@ -73,7 +72,7 @@ the sum of the leading coefficients, provided that this sum is nonzero.
 theorem leadingCoeff_sum_of_degree_eq {f : ι → S[X]} {s : Finset ι} {d}
     (hd : ∀ k ∈ s, (f k).degree = d) (hf : ∑ k ∈ s, (f k).leadingCoeff ≠ 0) :
     (∑ k ∈ s, f k).leadingCoeff = ∑ k ∈ s, (f k).leadingCoeff := by
-  obtain _ | d := d
+  obtain - | d := d
   · simp_all [WithBot.none_eq_bot]
   · replace hd k (hk : k ∈ s) : (f k).natDegree = d := natDegree_eq_of_degree_eq_some <| hd k hk
     suffices (∑ k ∈ s, f k).natDegree = d by simp_all [leadingCoeff]
@@ -146,7 +145,8 @@ theorem degree_multiset_prod_le : t.prod.degree ≤ (t.map Polynomial.degree).su
 theorem degree_prod_le : (∏ i ∈ s, f i).degree ≤ ∑ i ∈ s, (f i).degree := by
   simpa only [Multiset.map_map] using! degree_multiset_prod_le (s.val.map f)
 
-/-- The leading coefficient of a product of polynomials is equal to
+/--
+The leading coefficient of a product of polynomials is equal to
 the product of the leading coefficients, provided that this product is nonzero.
 
 See `Polynomial.leadingCoeff_multiset_prod` (without the `'`) for a version for integral domains,
@@ -154,7 +154,7 @@ where this condition is automatically satisfied.
 -/
 theorem leadingCoeff_multiset_prod' (h : (t.map leadingCoeff).prod ≠ 0) :
     t.prod.leadingCoeff = (t.map leadingCoeff).prod := by
-  induction t using Multiset.induction_on with | empty => simp | cons a t ih => ?_
+  induction t using Multiset.induction_on with | zero => simp | cons a t ih
   simp only [Multiset.map_cons, Multiset.prod_cons] at h ⊢
   rw [Polynomial.leadingCoeff_mul']
   · rw [ih]
@@ -165,7 +165,8 @@ theorem leadingCoeff_multiset_prod' (h : (t.map leadingCoeff).prod ≠ 0) :
     simp only [ne_eq]
     apply right_ne_zero_of_mul h
 
-/-- The leading coefficient of a product of polynomials is equal to
+/--
+The leading coefficient of a product of polynomials is equal to
 the product of the leading coefficients, provided that this product is nonzero.
 
 See `Polynomial.leadingCoeff_prod` (without the `'`) for a version for integral domains,
@@ -175,7 +176,8 @@ theorem leadingCoeff_prod' (h : (∏ i ∈ s, (f i).leadingCoeff) ≠ 0) :
     (∏ i ∈ s, f i).leadingCoeff = ∏ i ∈ s, (f i).leadingCoeff := by
   simpa using leadingCoeff_multiset_prod' (s.val.map f) (by simpa using h)
 
-/-- The degree of a product of polynomials is equal to
+/--
+The degree of a product of polynomials is equal to
 the sum of the degrees, provided that the product of leading coefficients is nonzero.
 
 See `Polynomial.natDegree_multiset_prod` (without the `'`) for a version for integral domains,
@@ -183,15 +185,15 @@ where this condition is automatically satisfied.
 -/
 theorem natDegree_multiset_prod' (h : (t.map fun f => leadingCoeff f).prod ≠ 0) :
     t.prod.natDegree = (t.map fun f => natDegree f).sum := by
-  revert h
-  refine Multiset.induction_on t ?_ fun a t ih ht => ?_; · simp
-  rw [Multiset.map_cons, Multiset.prod_cons] at ht ⊢
+  induction t using Multiset.induction_on with | zero => simp | cons a t ih
+  rw [Multiset.map_cons, Multiset.prod_cons] at h ⊢
   rw [Multiset.sum_cons, Polynomial.natDegree_mul', ih]
-  · apply right_ne_zero_of_mul ht
+  · apply right_ne_zero_of_mul h
   · rwa [Polynomial.leadingCoeff_multiset_prod']
-    apply right_ne_zero_of_mul ht
+    apply right_ne_zero_of_mul h
 
-/-- The degree of a product of polynomials is equal to
+/--
+The degree of a product of polynomials is equal to
 the sum of the degrees, provided that the product of leading coefficients is nonzero.
 
 See `Polynomial.natDegree_prod` (without the `'`) for a version for integral domains,
@@ -236,7 +238,7 @@ theorem coeff_prod_of_natDegree_le (f : ι → R[X]) (n : ℕ) (h : ∀ p ∈ s,
   · simpa using h
 
 theorem coeff_zero_multiset_prod : t.prod.coeff 0 = (t.map fun f => coeff f 0).prod := by
-  refine Multiset.induction_on t ?_ fun a t ht => ?_; · simp
+  induction t using Multiset.induction_on with | zero => simp | cons a t ht
   rw [Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons, Polynomial.mul_coeff_zero, ht]
 
 theorem coeff_zero_prod : (∏ i ∈ s, f i).coeff 0 = ∏ i ∈ s, (f i).coeff 0 := by
@@ -273,7 +275,7 @@ theorem multiset_prod_X_sub_C_coeff_card_pred (t : Multiset R) (ht : 0 < Multise
   · rw [natDegree_multiset_prod_of_monic]
     swap
     · simp only [Multiset.mem_map]
-      rintro _ ⟨_, _, rfl⟩
+      rintro - ⟨-, -, rfl⟩
       apply monic_X_sub_C
     simp_rw [Multiset.sum_eq_zero_iff, Multiset.mem_map]
     obtain ⟨x, hx⟩ := card_pos_iff_exists_mem.mp ht
@@ -358,7 +360,8 @@ section CommSemiring
 
 variable [CommSemiring R] [NoZeroDivisors R] (f : ι → R[X]) (t : Multiset R[X])
 
-/-- The degree of a product of polynomials is equal to
+/--
+The degree of a product of polynomials is equal to
 the sum of the degrees.
 
 See `Polynomial.natDegree_prod'` (with a `'`) for a version for commutative semirings,
@@ -376,7 +379,7 @@ theorem natDegree_multiset_prod (h : (0 : R[X]) ∉ t) :
   nontriviality R
   rw [natDegree_multiset_prod']
   simp_rw [Ne, Multiset.prod_eq_zero_iff, Multiset.mem_map, leadingCoeff_eq_zero]
-  rintro ⟨_, h, rfl⟩
+  rintro ⟨-, h, rfl⟩
   contradiction
 
 /-- The degree of a product of polynomials is equal to
@@ -392,7 +395,8 @@ theorem degree_prod [Nontrivial R] : (∏ i ∈ s, f i).degree = ∑ i ∈ s, (f
   map_prod (@degreeMonoidHom R _ _ _) _ _
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The leading coefficient of a product of polynomials is equal to
+/--
+The leading coefficient of a product of polynomials is equal to
 the product of the leading coefficients.
 
 See `Polynomial.leadingCoeff_multiset_prod'` (with a `'`) for a version for commutative semirings,
@@ -401,9 +405,10 @@ where additionally, the product of the leading coefficients must be nonzero.
 theorem leadingCoeff_multiset_prod :
     t.prod.leadingCoeff = (t.map fun f => leadingCoeff f).prod := by
   rw [← leadingCoeffHom_apply, MonoidHom.map_multiset_prod]
-  simp only [leadingCoeffHom_apply]
+  simp
 
-/-- The leading coefficient of a product of polynomials is equal to
+/--
+The leading coefficient of a product of polynomials is equal to
 the product of the leading coefficients.
 
 See `Polynomial.leadingCoeff_prod'` (with a `'`) for a version for commutative semirings,

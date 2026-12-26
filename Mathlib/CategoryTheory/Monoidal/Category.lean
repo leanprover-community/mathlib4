@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Products.Basic
 
 A monoidal category is a category equipped with a tensor product, unitors, and an associator.
 In the definition, we provide the tensor product as a pair of functions
+
 * `tensorObj : C → C → C`
 * `tensorHom : (X₁ ⟶ Y₁) → (X₂ ⟶ Y₂) → ((X₁ ⊗ X₂) ⟶ (Y₁ ⊗ Y₂))`
 
@@ -29,6 +30,7 @@ e.g. `(λ_ (𝟙_ C)).hom = (ρ_ (𝟙_ C)).hom` in `CategoryTheory.Monoidal.Coh
 ## Implementation notes
 
 In the definition of monoidal categories, we also provide the whiskering operators:
+
 * `whiskerLeft (X : C) {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) : X ⊗ Y₁ ⟶ X ⊗ Y₂`, denoted by `X ◁ f`,
 * `whiskerRight {X₁ X₂ : C} (f : X₁ ⟶ X₂) (Y : C) : X₁ ⊗ Y ⟶ X₂ ⊗ Y`, denoted by `f ▷ Y`.
 
@@ -68,8 +70,8 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 ## References
 
 * Tensor categories, Etingof, Gelaki, Nikshych, Ostrik,
-  http://www-math.mit.edu/~etingof/egnobookfinal.pdf
-* <https://stacks.math.columbia.edu/tag/0FFK>.
+  {url}`http://www-math.mit.edu/~etingof/egnobookfinal.pdf`
+* {url}`https://stacks.math.columbia.edu/tag/0FFK`.
 -/
 
 @[expose] public section
@@ -512,13 +514,13 @@ theorem dite_tensor {P : Prop} [Decidable P] {W X Y Z : C} (f : W ⟶ X) (g : P 
 theorem whiskerLeft_eqToHom (X : C) {Y Z : C} (f : Y = Z) :
     X ◁ eqToHom f = eqToHom congr(tensorObj _ $f) := by
   cases f
-  simp only [whiskerLeft_id, eqToHom_refl]
+  simp
 
 @[simp]
 theorem eqToHom_whiskerRight {X Y : C} (f : X = Y) (Z : C) :
     eqToHom f ▷ Z = eqToHom congr(tensorObj $f _) := by
   cases f
-  simp only [id_whiskerRight, eqToHom_refl]
+  simp
 
 @[reassoc]
 theorem associator_naturality_left {X X' : C} (f : X ⟶ X') (Y Z : C) :
@@ -563,7 +565,7 @@ theorem leftUnitor_inv_naturality {X Y : C} (f : X ⟶ Y) :
 @[reassoc]
 theorem id_whiskerLeft_symm {X X' : C} (f : X ⟶ X') :
     f = (λ_ X).inv ≫ 𝟙_ C ◁ f ≫ (λ_ X').hom := by
-  simp only [id_whiskerLeft, assoc, inv_hom_id, comp_id, inv_hom_id_assoc]
+  simp
 
 @[reassoc]
 theorem rightUnitor_inv_naturality {X X' : C} (f : X ⟶ X') :
@@ -890,7 +892,8 @@ theorem tensorLeftTensor_inv_app (X Y Z : C) :
 
 variable (C)
 
-/-- Tensoring on the left, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the left, as a functor from `C` into endofunctors of `C`.
 
 TODO: show this is an op-monoidal functor.
 -/
@@ -902,7 +905,8 @@ instance : (tensoringLeft C).Faithful where
     replace h := congr($h (𝟙_ C))
     simpa using h
 
-/-- Tensoring on the right, as a functor from `C` into endofunctors of `C`.
+/--
+Tensoring on the right, as a functor from `C` into endofunctors of `C`.
 
 We later show this is a monoidal functor.
 -/

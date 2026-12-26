@@ -23,6 +23,7 @@ L|        |R
  W₁' ---> W₂'
       B
 ```
+
 In this file, we obtain the lemma
 `LocalizerMorphism.isRightDerivabilityStructure_of_isLocalizedEquivalence` which shows
 that if both `L` and `R` are localized equivalences (with `R.functor` essentially surjective),
@@ -72,7 +73,7 @@ lemma isLeftDerivabilityStructure_of_isLocalizedEquivalence
   let e' := CatCommSq.iso B.functor W₁'.Q W₂'.Q F
   let iso' : CatCommSq T.functor L.functor R.functor B.functor := ⟨iso⟩
   let : CatCommSq T.functor (L.functor ⋙ W₁'.Q) (R.functor ⋙ W₂'.Q) F :=
-    CatCommSq.vComp (H₂ := B.functor) _ _ _ _ _ _
+    CatCommSq.vComp (H₂ := B.functor) ..
   have : (TwoSquare.hComp iso.inv e'.inv).GuitartExact := by
     convert
       T.guitartExact_of_isLeftDerivabilityStructure' (L.functor ⋙ W₁'.Q) (R.functor ⋙ W₂'.Q) F

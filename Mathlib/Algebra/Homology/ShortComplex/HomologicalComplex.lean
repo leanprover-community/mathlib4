@@ -11,9 +11,6 @@ public import Mathlib.Tactic.NormNum
 
 import Mathlib.Algebra.Homology.HomologicalComplexLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The short complexes attached to homological complexes
 
@@ -179,7 +176,7 @@ end
 @[reassoc (attr := simp)]
 lemma toCycles_i [K.HasHomology j] :
     K.toCycles i j ≫ K.iCycles j = K.d i j :=
-  liftCycles_i _ _ _ _ _
+  liftCycles_i ..
 
 section
 variable [K.HasHomology i]
@@ -211,7 +208,7 @@ variable [K.HasHomology i]
 lemma comp_liftCycles {A' A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) (α : A' ⟶ A) :
     α ≫ K.liftCycles k j hj hk = K.liftCycles (α ≫ k) j hj (by rw [assoc, hk, comp_zero]) := by
-  simp only [← cancel_mono (K.iCycles i), assoc, liftCycles_i]
+  simp [← cancel_mono (K.iCycles i)]
 
 @[reassoc]
 lemma liftCycles_homologyπ_eq_zero_of_boundary {A : C} (k : A ⟶ K.X i) (j : ι)
@@ -296,7 +293,7 @@ noncomputable def opcyclesIsCokernel (hi : c.prev j = i) [K.HasHomology j] :
 @[reassoc (attr := simp)]
 lemma p_fromOpcycles :
     K.pOpcycles i ≫ K.fromOpcycles i j = K.d i j :=
-  p_descOpcycles _ _ _ _ _
+  p_descOpcycles ..
 
 instance : Epi (K.pOpcycles i) :=
   inferInstanceAs (Epi (K.sc i).pOpcycles)
@@ -307,7 +304,7 @@ instance : Mono (K.homologyι i) :=
 @[reassoc (attr := simp)]
 lemma fromOpcycles_d :
     K.fromOpcycles i j ≫ K.d j k = 0 := by
-  simp only [← cancel_epi (K.pOpcycles i), p_fromOpcycles_assoc, d_comp_d, comp_zero]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 variable {i j} in
 lemma fromOpcycles_eq_zero (hij : ¬ c.Rel i j) :
@@ -321,7 +318,7 @@ lemma descOpcycles_comp {A A' : C} (k : K.X i ⟶ A) (j : ι) (hj : c.prev i = j
     (hk : K.d j i ≫ k = 0) (α : A ⟶ A') :
     K.descOpcycles k j hj hk ≫ α = K.descOpcycles (k ≫ α) j hj
       (by rw [reassoc_of% hk, zero_comp]) := by
-  simp only [← cancel_epi (K.pOpcycles i), p_descOpcycles_assoc, p_descOpcycles]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 @[reassoc]
 lemma homologyι_descOpcycles_eq_zero_of_boundary {A : C} (k : K.X i ⟶ A) (j : ι)
@@ -493,14 +490,14 @@ lemma opcyclesMap_comp_descOpcycles {A : C} (k : L.X i ⟶ A) (j : ι) (hj : c.p
     (hk : L.d j i ≫ k = 0) (φ : K ⟶ L) :
     opcyclesMap φ i ≫ L.descOpcycles k j hj hk = K.descOpcycles (φ.f i ≫ k) j hj
       (by rw [← φ.comm_assoc, hk, comp_zero]) := by
-  simp only [← cancel_epi (K.pOpcycles i), p_opcyclesMap_assoc, p_descOpcycles]
+  simp [← cancel_epi (K.pOpcycles i)]
 
 @[reassoc (attr := simp)]
 lemma liftCycles_comp_cyclesMap {A : C} (k : A ⟶ K.X i) (j : ι) (hj : c.next i = j)
     (hk : k ≫ K.d i j = 0) (φ : K ⟶ L) :
     K.liftCycles k j hj hk ≫ cyclesMap φ i = L.liftCycles (k ≫ φ.f i) j hj
       (by rw [assoc, φ.comm, reassoc_of% hk, zero_comp]) := by
-  simp only [← cancel_mono (L.iCycles i), assoc, cyclesMap_i, liftCycles_i_assoc, liftCycles_i]
+  simp [← cancel_mono (L.iCycles i)]
 
 section
 
@@ -840,7 +837,7 @@ lemma isIso_liftCycles_iff (K : CochainComplex C ℕ) {X : C} (φ : X ⟶ K.X 0)
   suffices ∀ (i : ℕ) (hx : (ComplexShape.up ℕ).next 0 = i)
     (hφ : φ ≫ K.d 0 i = 0), IsIso (K.liftCycles φ i hx hφ) ↔
       (ShortComplex.mk _ _ hφ).Exact ∧ Mono φ from this 1 (by simp) hφ
-  rintro _ rfl hφ
+  rintro - rfl hφ
   let α : ShortComplex.mk (0 : X ⟶ X) (0 : X ⟶ X) (by simp) ⟶ K.sc 0 :=
     { τ₁ := 0
       τ₂ := φ
@@ -861,7 +858,7 @@ lemma isIso_descOpcycles_iff (K : ChainComplex C ℕ) {X : C} (φ : K.X 0 ⟶ X)
   suffices ∀ (i : ℕ) (hx : (ComplexShape.down ℕ).prev 0 = i)
     (hφ : K.d i 0 ≫ φ = 0), IsIso (K.descOpcycles φ i hx hφ) ↔
       (ShortComplex.mk _ _ hφ).Exact ∧ Epi φ from this 1 (by simp) hφ
-  rintro _ rfl hφ
+  rintro - rfl hφ
   let α : K.sc 0 ⟶ ShortComplex.mk (0 : X ⟶ X) (0 : X ⟶ X) (by simp) :=
     { τ₁ := 0
       τ₂ := φ

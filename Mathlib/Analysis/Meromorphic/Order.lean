@@ -144,7 +144,7 @@ theorem meromorphicOrderAt_ne_top_iff_eventually_ne_zero {f : 𝕜 → E} (hf : 
     obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff hf).1 h
     filter_upwards [h₃g, self_mem_nhdsWithin, eventually_nhdsWithin_of_eventually_nhds
       ((h₁g.continuousAt.ne_iff_eventually_ne continuousAt_const).mp h₂g)]
-    simp_all [zpow_ne_zero, sub_ne_zero]
+    simp_all [sub_ne_zero]
   · simp_all [meromorphicOrderAt_eq_top_iff, Eventually.frequently]
 
 /-- The order of a meromorphic function `f` at `z₀` is finite iff `f` has multiplicative inverse
@@ -399,13 +399,15 @@ The order of a constant function is `⊤` if the constant is zero and `0` otherw
   simp [Semiring.toGrindSemiring_ofNat 𝕜' n]
 
 /-- The order of `(· - x) ^ n` at `x` is `n`. -/
-@[simp, to_fun] theorem meromorphicOrderAt_zpow_id_sub_const {n : ℤ} :
+@[simp, to_fun meromorphicOrderAt_fun_zpow_id_sub_const]
+theorem meromorphicOrderAt_zpow_id_sub_const {n : ℤ} :
     meromorphicOrderAt ((· - x) ^ n) x = n := by
   rw [meromorphicOrderAt_eq_int_iff (by fun_prop)]
   exact ⟨fun z ↦ 1, by fun_prop, one_ne_zero, by aesop⟩
 
 /-- The order of `(· - x) ^ n` at `x` is `n`. -/
-@[simp, to_fun] theorem meromorphicOrderAt_pow_id_sub_const {n : ℕ} :
+@[simp, to_fun meromorphicOrderAt_fun_pow_id_sub_const]
+theorem meromorphicOrderAt_pow_id_sub_const {n : ℕ} :
     meromorphicOrderAt ((· - x) ^ n) x = n := by
   convert meromorphicOrderAt_zpow_id_sub_const
   simp only [zpow_natCast]
@@ -421,27 +423,9 @@ The order of a constant function is `⊤` if the constant is zero and `0` otherw
 We establish additivity of the order under multiplication and taking powers.
 -/
 
-/-- The order of a function `f` equals the order of `-f`. -/
-theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
-    meromorphicOrderAt f x = meromorphicOrderAt (-f) x := by
-  by_cases h₁ : ¬MeromorphicAt f x
-  · aesop
-  rw [not_not] at h₁
-  by_cases h₂ : meromorphicOrderAt f x = ⊤
-  · rw [h₂, eq_comm]
-    simp_all [meromorphicOrderAt_eq_top_iff]
-  lift meromorphicOrderAt f x to ℤ using h₂ with n hn
-  rw [eq_comm, meromorphicOrderAt_eq_int_iff (by fun_prop)] at *
-  obtain ⟨g, hg⟩ := hn
-  use -g
-  simp_all
-
-/-- The order of a function `f` equals the order of `-f`. -/
-theorem meromorphicOrderAt_fun_neg {f : 𝕜 → E} :
-    meromorphicOrderAt f x = meromorphicOrderAt (fun z ↦ -f z) x := meromorphicOrderAt_neg
-
 /-- The order is additive when multiplying scalar-valued and vector-valued meromorphic functions. -/
-@[to_fun] theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
+@[to_fun meromorphicOrderAt_fun_smul]
+theorem meromorphicOrderAt_smul [NormedAlgebra 𝕜 R] [IsScalarTower 𝕜 R E]
     {f : 𝕜 → R} {g : 𝕜 → E} (hf : MeromorphicAt f x) (hg : MeromorphicAt g x) :
     meromorphicOrderAt (f • g) x = meromorphicOrderAt f x + meromorphicOrderAt g x := by
   -- Trivial cases: one of the functions vanishes around z₀
@@ -462,15 +446,25 @@ theorem meromorphicOrderAt_fun_neg {f : 𝕜 → E} :
       filter_upwards [self_mem_nhdsWithin, h₃F, h₃G] with a ha hfa hga
       simp [hfa, hga, smul_comm (F a), zpow_add₀ (sub_ne_zero.mpr ha), mul_smul]
 
+/-- The order of a function `f` equals the order of `-f`. -/
+@[to_fun (attr := simp) meromorphicOrderAt_fun_neg]
+theorem meromorphicOrderAt_neg {f : 𝕜 → E} :
+    meromorphicOrderAt (-f) x = meromorphicOrderAt f x := by
+  classical
+  by_cases hf : MeromorphicAt f x
+  · simpa [meromorphicOrderAt_const, Pi.neg_def]
+      using meromorphicOrderAt_fun_smul (.const (-1 : 𝕜) x) hf
+  · simp [hf]
+
 /-- The order is additive when multiplying meromorphic functions. -/
-@[to_fun] theorem meromorphicOrderAt_mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
+@[to_fun meromorphicOrderAt_fun_mul]
+theorem meromorphicOrderAt_mul {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x) :
     meromorphicOrderAt (f * g) x = meromorphicOrderAt f x + meromorphicOrderAt g x :=
   meromorphicOrderAt_smul hf hg
 
-/--
-The order is additive in products of meromorphic functions.
--/
+/-- The order is additive in products of meromorphic functions. -/
+@[to_fun meromorphicOrderAt_fun_prod]
 theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
     (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
     meromorphicOrderAt (∏ i ∈ s, f i) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
@@ -488,15 +482,6 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
     rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
 
 /--
-The order is additive in products of meromorphic functions.
--/
-theorem meromorphicOrderAt_fun_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'}
-    (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
-    meromorphicOrderAt (fun a ↦ ∏ i ∈ s, f i a) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
-  convert! meromorphicOrderAt_prod hf
-  exact (Finset.prod_apply _ s f).symm
-
-/--
 A finprod of functions that do not vanish locally does not vanish locally.
 -/
 lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜 → 𝕜}
@@ -508,7 +493,8 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
   simp [finprod_of_not_hasFiniteMulSupport hF]
 
 /-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
-@[to_fun] theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℕ} :
+@[to_fun meromorphicOrderAt_fun_pow]
+theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℕ} :
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
   induction n
   case zero =>
@@ -526,7 +512,8 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
       ring
 
 /-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
-@[to_fun] theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
+@[to_fun meromorphicOrderAt_fun_zpow]
+theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
   -- Trivial case: n = 0
   by_cases hn : n = 0
@@ -547,7 +534,7 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
     meromorphicOrderAt_eq_int_iff (hf.zpow n)]
   use g ^ n, h₁g.zpow h₂g
   constructor
-  · simp_all [zpow_eq_zero_iff hn]
+  · simp_all
   · filter_upwards [h₃g]
     intro y hy
     rw [Pi.pow_apply, hy, Algebra.smul_def, Algebra.smul_def, mul_zpow, ← map_zpow₀]
@@ -555,7 +542,8 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
     rw [mul_comm, zpow_mul]
 
 /-- The order of the inverse is the negative of the order. -/
-@[to_fun] theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
+@[to_fun meromorphicOrderAt_fun_inv]
+theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
     meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
   by_cases hf : MeromorphicAt f x; swap
   · have : ¬ MeromorphicAt (f⁻¹) x := by
@@ -579,7 +567,8 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
 /--
 The order of a quotient is the difference of the orders.
 -/
-@[to_fun] theorem meromorphicOrderAt_div {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
+@[to_fun meromorphicOrderAt_fun_div]
+theorem meromorphicOrderAt_div {f g : 𝕜 → 𝕜'} (hf : MeromorphicAt f x)
     (hg : MeromorphicAt g x) :
     meromorphicOrderAt (f / g) x = meromorphicOrderAt f x - meromorphicOrderAt g x := by
   rw [div_eq_mul_inv, meromorphicOrderAt_mul hf hg.inv, meromorphicOrderAt_inv, sub_eq_add_neg]
@@ -817,11 +806,13 @@ theorem meromorphicOrderAt_eq_top_of_isPreconnected (hf : MeromorphicOn f U) {y 
   contrapose h₂x with h
   exact hf.meromorphicOrderAt_ne_top_of_isPreconnected hU hy h₁x h
 
-/-- On a preconnected set, a meromorphic function that is not constantly zero has a
+/--
+On a preconnected set, a meromorphic function that is not constantly zero has a
 multiplicative inverse.
 
 A version of `meromorphicOrderAt_ne_top_iff_mul_inv_eventuallyEq` where we relax the
-equality to `=ᶠ[codiscreteWithin U]`. -/
+equality to `=ᶠ[codiscreteWithin U]`.
+-/
 theorem mul_inv_eventuallyEq {f : 𝕜 → 𝕜'} (hf : MeromorphicOn f U) (hU : IsPreconnected U)
     (h0 : ¬f =ᶠ[codiscreteWithin U] 0) :
     f * f⁻¹ =ᶠ[codiscreteWithin U] 1 := by
@@ -1077,3 +1068,27 @@ theorem meromorphicOrderAt_logDeriv_nonneg (hf : MeromorphicAt f x)
   exact (h₁g.deriv.div h₁g h₂g).meromorphicOrderAt_nonneg
 
 end deriv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow_id_sub_const := meromorphicOrderAt_fun_zpow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow_id_sub_const := meromorphicOrderAt_fun_pow_id_sub_const
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_smul := meromorphicOrderAt_fun_smul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_mul := meromorphicOrderAt_fun_mul
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_pow := meromorphicOrderAt_fun_pow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_zpow := meromorphicOrderAt_fun_zpow
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_inv := meromorphicOrderAt_fun_inv
+
+@[deprecated (since := "2026-12-19")]
+alias fun_meromorphicOrderAt_div := meromorphicOrderAt_fun_div

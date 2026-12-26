@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.Filter.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Curried Filters
 
@@ -52,7 +49,6 @@ uniform convergence, curried filters, product filters
 -/
 
 public section
-
 
 namespace Filter
 

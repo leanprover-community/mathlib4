@@ -23,7 +23,7 @@ equivalent to the epsilon numbers given by `Ordinal.epsilon`.
 
 * `IsPrincipal`: A principal (or indecomposable) ordinal under some binary operation. We include `0`
   and other typically excluded edge cases for simplicity.
-* `not_bddAbove_setOfPred_isPrincipal`: Principal ordinals (under any operation) are unbounded.
+* `isCofinal_setOfPred_isPrincipal`: Principal ordinals (under any operation) are unbounded.
 * `isPrincipal_add_iff_zero_or_omega0_opow`: The additive principal ordinals are
   `0` and the ordinal powers of `ω`.
 * `isPrincipal_mul_iff_le_two_or_omega0_opow_opow`: The multiplicative principal ordinals are
@@ -115,34 +115,30 @@ protected theorem IsPrincipal.iSup {ι} {f : ι → Ordinal} (H : ∀ i, IsPrinc
 
 end Arbitrary
 
-/-- We give an explicit construction for a principal ordinal larger or equal than `o`. -/
-private theorem isPrincipal_nfp_iSup (op : Ordinal → Ordinal → Ordinal) (o : Ordinal) :
-    IsPrincipal op (nfp (fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, succ (op y.val.1 y.val.2)) o) := by
-  intro a b ha hb
+/-- Principal ordinals under any operation are unbounded. -/
+theorem isCofinal_setOfPred_isPrincipal (op : Ordinal → Ordinal → Ordinal) :
+    IsCofinal { o | IsPrincipal op o } := by
+  refine fun o ↦ ⟨nfp (fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, op y.val.1 y.val.2 + 1) o,
+    fun a b ha hb ↦ ?_, le_nfp ..⟩
   rw [lt_nfp_iff] at *
   obtain ⟨m, ha⟩ := ha
   obtain ⟨n, hb⟩ := hb
   obtain h | h := le_total
-    ((fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, succ (op y.val.1 y.val.2))^[m] o)
-    ((fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, succ (op y.val.1 y.val.2))^[n] o)
+    ((fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, op y.val.1 y.val.2 + 1)^[m] o)
+    ((fun x ↦ ⨆ y : Set.Iio x ×ˢ Set.Iio x, op y.val.1 y.val.2 + 1)^[n] o)
   · use n + 1
-    rw [Function.iterate_succ']
-    apply (lt_succ _).trans_le
-    exact Ordinal.le_iSup (fun y : Set.Iio _ ×ˢ Set.Iio _ ↦ succ (op y.val.1 y.val.2))
-      ⟨_, Set.mk_mem_prod (ha.trans_le h) hb⟩
+    rw [Function.iterate_succ', ← add_one_le_iff]
+    exact Ordinal.le_iSup (fun y : Set.Iio _ ×ˢ _ ↦ _) ⟨_, Set.mk_mem_prod (ha.trans_le h) hb⟩
   · use m + 1
-    rw [Function.iterate_succ']
-    apply (lt_succ _).trans_le
-    exact Ordinal.le_iSup (fun y : Set.Iio _ ×ˢ Set.Iio _ ↦ succ (op y.val.1 y.val.2))
-      ⟨_, Set.mk_mem_prod ha (hb.trans_le h)⟩
+    rw [Function.iterate_succ', ← add_one_le_iff]
+    exact Ordinal.le_iSup (fun y : Set.Iio _ ×ˢ _ ↦ _) ⟨_, Set.mk_mem_prod ha (hb.trans_le h)⟩
 
-/-- Principal ordinals under any operation are unbounded. -/
+@[deprecated isCofinal_setOfPred_isPrincipal +typeChanged (since := "2026-11-26")]
 theorem not_bddAbove_setOfPred_isPrincipal (op : Ordinal → Ordinal → Ordinal) :
-    ¬ BddAbove { o | IsPrincipal op o } := by
-  rintro ⟨a, ha⟩
-  exact ((le_nfp _ _).trans (ha (isPrincipal_nfp_iSup op (succ a)))).not_gt (lt_succ a)
+    ¬ BddAbove { o | IsPrincipal op o } :=
+  (isCofinal_setOfPred_isPrincipal op).not_bddAbove
 
-@[deprecated (since := "2026-07-09")]
+@[deprecated isCofinal_setOfPred_isPrincipal +typeChanged (since := "2026-07-09")]
 alias not_bddAbove_setOf_isPrincipal := not_bddAbove_setOfPred_isPrincipal
 
 /-! ### Additive principal ordinals -/
@@ -257,7 +253,7 @@ theorem isPrincipal_add_opow_of_isPrincipal_add {a} (ha : IsPrincipal (· + ·) 
 
 theorem isPrincipal_add_mul_of_isPrincipal_add (a : Ordinal.{u}) {b : Ordinal.{u}} (hb₁ : b ≠ 1)
     (hb : IsPrincipal (· + ·) b) : IsPrincipal (· + ·) (a * b) := by
-  rcases eq_zero_or_pos a with (rfl | _)
+  rcases eq_zero_or_pos a with (rfl | -)
   · rw [zero_mul]
     exact isPrincipal_zero
   · rcases eq_zero_or_pos b with (rfl | hb₁')
@@ -346,7 +342,7 @@ theorem mul_omega0_opow_opow (a0 : 0 < a) (h : a < ω ^ ω ^ b) : a * ω ^ ω ^ 
     exact mul_omega0 a0 h
   · apply le_antisymm
     · obtain ⟨x, xb, ax⟩ :=
-        (lt_opow_of_isSuccLimit omega0_ne_zero (isSuccLimit_opow_left isSuccLimit_omega0 b0)).1 h
+        (lt_opow_of_isSuccLimit (by simp) (isSuccLimit_opow_left isSuccLimit_omega0 b0)).1 h
       grw [ax, ← opow_add, add_omega0_opow xb]
     · conv_lhs => rw [← one_mul (ω ^ _)]
       grw [one_le_iff_pos.2 a0]
@@ -428,7 +424,7 @@ theorem omega0_lt_and_isPrincipal_opow_iff : ω < o ∧ IsPrincipal (· ^ ·) o 
     refine ⟨hoω, fun a b ha hb ↦ ?_⟩
     have hom : IsPrincipal (· * ·) o := by simpa [ho] using isPrincipal_mul_omega0_opow_opow o
     have hol := isSuccLimit_of_isPrincipal_mul ((natCast_lt_omega0 2).trans hoω) hom
-    have ⟨c, hc, hac⟩ := (lt_opow_of_isSuccLimit omega0_ne_zero hol).1 (ha.trans_eq ho.symm)
+    have ⟨c, hc, hac⟩ := (lt_opow_of_isSuccLimit (by simp) hol).1 (ha.trans_eq ho.symm)
     refine (opow_le_opow_left b hac.le).trans_lt ?_
     grw [← opow_mul, ← ho, opow_lt_opow_iff_right one_lt_omega0, ← hom hc hb]
 
@@ -458,7 +454,7 @@ theorem isPrincipal_opow_iff_zero_or_two_or_omega0_or_omega0_opow_eq :
     · exact (omega0_lt_and_isPrincipal_opow_iff.2 ho).2
 
 theorem opow_omega0 (a1 : 1 < a) (h : a < ω) : a ^ ω = ω :=
-  ((opow_le_of_isSuccLimit (one_le_iff_ne_zero.1 <| le_of_lt a1) isSuccLimit_omega0).2 fun _ hb =>
+  ((opow_le_of_isSuccLimit (by simp) isSuccLimit_omega0).2 fun _ hb =>
       (isPrincipal_opow_omega0 h hb).le).antisymm
   (right_le_opow _ a1)
 

@@ -152,6 +152,7 @@ square commutes:
   v                     v
   A ------d₀₁-----> Fun(G, A)
 ```
+
 where the vertical arrows are `cochainsIso₀` and `cochainsIso₁` respectively.
 -/
 theorem comp_d₀₁_eq :
@@ -188,6 +189,7 @@ square commutes:
     v                      v
   Fun(G, A) --d₁₂--> Fun(G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₁` and `cochainsIso₂` respectively.
 -/
 theorem comp_d₁₂_eq :
@@ -218,6 +220,7 @@ square commutes:
         v                         v
   Fun(G × G, A) --d₂₃--> Fun(G × G × G, A)
 ```
+
 where the vertical arrows are `cochainsIso₂` and `cochainsIso₃` respectively.
 -/
 theorem comp_d₂₃_eq :
@@ -437,7 +440,7 @@ theorem coboundaries₁_ext {f₁ f₂ : coboundaries₁ A} (h : ∀ g : G, f₁
 
 variable (A) in
 lemma coboundaries₁_le_cocycles₁ : coboundaries₁ A ≤ cocycles₁ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₀₁_apply_mem_cocycles₁ x
 
 variable (A) in
@@ -471,7 +474,7 @@ theorem coboundaries₂_ext {f₁ f₂ : coboundaries₂ A} (h : ∀ g h : G, f�
 
 variable (A) in
 lemma coboundaries₂_le_cocycles₂ : coboundaries₂ A ≤ cocycles₂ A := by
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact d₁₂_apply_mem_cocycles₂ x
 
 variable (A) in

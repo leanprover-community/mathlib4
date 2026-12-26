@@ -30,7 +30,6 @@ choosing between `insert` and `Finset.cons`, or between `Finset.union` and `Fins
 * `Finset.filterMap` Given a function `f : α → Option β`, `s.filterMap f` is the
   image finset in `β`, filtering out `none`s.
 * `Finset.subtype`: `s.subtype p` is the finset of `Subtype p` whose elements belong to `s`.
-* `Finset.fin`:`s.fin n` is the finset of all elements of `s` less than `n`.
 -/
 
 @[expose] public section
@@ -45,7 +44,6 @@ open Function
 namespace Finset
 
 /-! ### map -/
-
 
 section Map
 
@@ -242,12 +240,11 @@ theorem empty_eq_map : ∅ = s.map f ↔ s = ∅ := by rw [eq_comm, map_eq_empty
 theorem map_nonempty : (s.map f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := s)
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected alias ⟨_, Nonempty.map⟩ := map_nonempty
 
 @[simp]
 theorem map_nontrivial : (s.map f).Nontrivial ↔ s.Nontrivial :=
-  mod_cast Set.image_nontrivial f.injective (s := s)
+  mod_cast f.injective.injOn.nontrivial_image_iff (s := s)
 
 theorem attach_map_val {s : Finset α} : s.attach.map (Embedding.subtype _) = s :=
   eq_of_veq <| by rw [map_val, attach_val]; exact Multiset.attach_map_val _
@@ -268,7 +265,6 @@ theorem range_add_one' (n : ℕ) :
   ext (⟨⟩ | ⟨n⟩) <;> simp [Nat.zero_lt_succ n]
 
 /-! ### image -/
-
 
 section Image
 
@@ -325,7 +321,6 @@ theorem _root_.Function.Injective.mem_finset_image (hf : Injective f) :
     f a ∈ s.image f ↔ a ∈ s := by
   grind
 
-
 @[simp, norm_cast]
 theorem coe_image : ↑(s.image f) = f '' ↑s :=
   Set.ext <| by simp only [mem_coe, mem_image, Set.mem_image, implies_true]
@@ -334,7 +329,6 @@ theorem coe_image : ↑(s.image f) = f '' ↑s :=
 lemma image_nonempty : (s.image f).Nonempty ↔ s.Nonempty :=
   mod_cast Set.image_nonempty (f := f) (s := (s : Set α))
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected theorem Nonempty.image (h : s.Nonempty) (f : α → β) : (s.image f).Nonempty :=
   image_nonempty.2 h
 
@@ -345,7 +339,7 @@ For the converse direction under an injectivity hypothesis see `Finset.Nontrivia
 and for the combined iff see `Finset.image_nontrivial_iff_of_injOn`. -/
 theorem nontrivial_of_image (h : (s.image f).Nontrivial) : s.Nontrivial := by
   simp only [Finset.Nontrivial, coe_image] at h ⊢
-  exact Set.nontrivial_of_image _ _ h
+  exact Set.nontrivial_of_image h
 
 /-- The image of a nontrivial finset under a function injective on the finset is nontrivial.
 For the version assuming `Function.Injective` see `Finset.map_nontrivial`, and for the combined
@@ -523,7 +517,7 @@ theorem mem_range_iff_mem_finset_range_of_mod_eq' [DecidableEq α] {f : ℕ → 
     exact ⟨i % n, Nat.mod_lt i hn, (rfl.congr hi).mp (h i)⟩
   · rintro h
     simp only [mem_image, Set.mem_range, mem_range] at *
-    rcases h with ⟨i, _, ha⟩
+    rcases h with ⟨i, -, ha⟩
     exact ⟨i, ha⟩
 
 theorem mem_range_iff_mem_finset_range_of_mod_eq [DecidableEq α] {f : ℤ → α} {a : α} {n : ℕ}
@@ -628,7 +622,6 @@ end FilterMap
 
 /-! ### Subtype -/
 
-
 section Subtype
 
 /-- Given a finset `s` and a predicate `p`, `s.subtype p` is the finset of `Subtype p` whose
@@ -674,7 +667,7 @@ theorem subtype_mem_eq_attach (s : Finset α) [DecidablePred (· ∈ s)] :
 the subtype. -/
 theorem property_of_mem_map_subtype {p : α → Prop} (s : Finset { x // p x }) {a : α}
     (h : a ∈ s.map (Embedding.subtype _)) : p a := by
-  rcases mem_map.1 h with ⟨x, _, rfl⟩
+  rcases mem_map.1 h with ⟨x, -, rfl⟩
   exact x.property
 
 /-- If a `Finset` of a subtype is converted to the main type with
@@ -690,7 +683,7 @@ subtype. -/
 theorem map_subtype_subset {t : Set α} (s : Finset t) : ↑(s.map (Embedding.subtype _)) ⊆ t := by
   intro a ha
   rw [mem_coe] at ha
-  convert property_of_mem_map_subtype s ha
+  exact property_of_mem_map_subtype s ha
 
 end Subtype
 
@@ -715,6 +708,10 @@ For the version where `s` is a set, see `subset_set_image_iff`.
 theorem subset_image_iff [DecidableEq β] {s : Finset α} {t : Finset β} {f : α → β} :
     t ⊆ s.image f ↔ ∃ s' : Finset α, s' ⊆ s ∧ s'.image f = t := by
   simp only [← coe_subset, coe_image, subset_set_image_iff]
+
+theorem subset_range_iff [DecidableEq β] {t : Finset β} {f : α → β} :
+    ↑t ⊆ Set.range f ↔ ∃ s', Finset.image f s' = t := by
+  simp [← Set.image_univ, subset_set_image_iff]
 
 /--
 A special case of `subset_image_iff`,
@@ -743,16 +740,20 @@ theorem List.toFinset_map [DecidableEq α] [DecidableEq β] (f : α → β) (l :
 
 namespace Equiv
 
-/-- A `Finset` is bijective to its image under an equivalence.
+/--
+A `Finset` is bijective to its image under an equivalence.
 
-See `Equiv.image` for the `Set` version. -/
+See `Equiv.image` for the `Set` version.
+-/
 @[simps!] def imageFinset [DecidableEq β] (e : α ≃ β) (s : Finset α) :
     s ≃ s.image e :=
   e.subtypeEquiv <| by simp
 
-/-- If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
+/--
+If `α` is equivalent to `β`, then `Finset α` is equivalent to `Finset β`.
 
-See also `Equiv.setCongr`. -/
+See also `Equiv.setCongr`.
+-/
 def finsetCongr (e : α ≃ β) : Finset α ≃ Finset β where
   toFun s := s.map e.toEmbedding
   invFun s := s.map e.symm.toEmbedding
@@ -810,9 +811,11 @@ end Equiv
 namespace Finset
 variable {s t u : Finset α}
 
-/-- The subtypes corresponding to equal finsets are equivalent.
+/--
+The subtypes corresponding to equal finsets are equivalent.
 
-See also `Set.equivOfEq`. -/
+See also `Set.equivOfEq`.
+-/
 @[simps!] def equivOfEq (h : s = t) : s ≃ t := .subtypeEquivProp <| by simp [h]
 
 @[simp] lemma equivOfEq_refl : equivOfEq (s := s) rfl = .refl _ := rfl

@@ -24,7 +24,7 @@ can extend `f` to include `a` in its domain.
 
 ## References
 
-https://en.wikipedia.org/wiki/Back-and-forth_method
+{url}`https://en.wikipedia.org/wiki/Back-and-forth_method`
 
 ## Tags
 
@@ -32,7 +32,6 @@ back and forth, dense, countable, order
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -76,8 +75,8 @@ lemma exists_orderEmbedding_insert [DenselyOrdered β] [NoMinOrder β] [NoMaxOrd
   obtain ⟨b, hb, hb'⟩ := Order.exists_between_finsets Slt Sgt (fun x hx y hy => by
     simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_attach, true_and, Subtype.exists,
       exists_and_left, Slt, Sgt] at hx hy
-    obtain ⟨_, hx, _, rfl⟩ := hx
-    obtain ⟨_, hy, _, rfl⟩ := hy
+    obtain ⟨_, hx, -, rfl⟩ := hx
+    obtain ⟨_, hy, -, rfl⟩ := hy
     exact f.strictMono (hx.trans hy))
   refine ⟨OrderEmbedding.ofStrictMono
     (fun (x : (insert a S : Finset α)) => if hx : x.val ∈ S then f ⟨x.val, hx⟩ else b) ?_, ?_⟩
@@ -117,7 +116,8 @@ instance : Inhabited (PartialIso α β) := ⟨⟨∅, fun _p h _q ↦ (Finset.no
 
 variable {α β}
 
-/-- For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
+/--
+For each `a`, we can find a `b` in the codomain, such that `a`'s relation to
 the domain of `f` is `b`'s relation to the image of `f`.
 
 Thus, if `a` is not already in `f`, then we can extend `f` by sending `a` to `b`.
@@ -256,7 +256,7 @@ theorem iso_of_countable_dense [Countable α] [DenselyOrdered α] [NoMinOrder α
   exact ⟨OrderIso.ofCmpEqCmp (fun a ↦ (F a).val) (fun b ↦ (G b).val) fun a b ↦ by
       rcases (F a).prop with ⟨f, hf, ha⟩
       rcases (G b).prop with ⟨g, hg, hb⟩
-      rcases our_ideal.directed _ hf _ hg with ⟨m, _, fm, gm⟩
+      rcases our_ideal.directed _ hf _ hg with ⟨m, -, fm, gm⟩
       exact m.prop (a, _) (fm ha) (_, b) (gm hb)⟩
 
 end Order

@@ -58,18 +58,19 @@ Provide instances of `JordanHolderLattice` for subgroups.
 
 @[expose] public section
 
-
 universe u
 
 open Set RelSeries
 
-/-- A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
+/--
+A `JordanHolderLattice` is the class for which the Jordan Hölder theorem is proved. A
 Jordan Hölder lattice is a lattice equipped with a notion of maximality, `IsMaximal`.
 
 Examples include `Subgroup G` if `G` is a group, and `Submodule R M` if `M` is an `R`-module.
 
 In the example of subgroups, `IsMaximal H K` means that `H` is a maximal normal subgroup of `K`.
-In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`. -/
+In the example of submodules, `IsMaximal M N` means that `M` is a maximal submodule of `N`.
+-/
 class JordanHolderLattice (X : Type u) [Lattice X] where
   IsMaximal : X → X → Prop
   lt_of_isMaximal : ∀ {x y}, IsMaximal x y → x < y
@@ -444,7 +445,7 @@ theorem exists_last_eq_snoc_equivalent (s : CompositionSeries X) (x : X) (hm : I
           (by simpa using isMaximal_eraseLast_last h0s)) := by
         conv_lhs => rw [eq_snoc_eraseLast h0s]
         exact Equivalent.snoc hteqv (by simpa using iso_refl)
-      refine this.trans <| Equivalent.snoc_snoc_swap
+      exact this.trans <| Equivalent.snoc_snoc_swap
         (iso_symm
             (second_iso_of_eq hm
               (sup_eq_of_isMaximal hm (isMaximal_eraseLast_last h0s) (Ne.symm hetx)) htt.symm))

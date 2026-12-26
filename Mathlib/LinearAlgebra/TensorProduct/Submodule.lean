@@ -18,13 +18,13 @@ Let `M` and `N` be `R`-submodules in `S` (`Submodule R S`). We define some linea
 induced by the multiplication in `S` (see also `LinearMap.mul'`), which are
 mainly used in the definition of linearly disjointness (`Submodule.LinearDisjoint`).
 
-- `Submodule.mulMap`: the natural `R`-linear map `M ⊗[R] N →ₗ[R] S`
+* `Submodule.mulMap`: the natural `R`-linear map `M ⊗[R] N →ₗ[R] S`
   induced by the multiplication in `S`, whose image is `M * N` (`Submodule.mulMap_range`).
 
-- `Submodule.mulMap'`: the natural map `M ⊗[R] N →ₗ[R] M * N`
+* `Submodule.mulMap'`: the natural map `M ⊗[R] N →ₗ[R] M * N`
   induced by multiplication in `S`, which is surjective (`Submodule.mulMap'_surjective`).
 
-- `Submodule.lTensorOne`, `Submodule.rTensorOne`: the natural isomorphism of `R`-modules between
+* `Submodule.lTensorOne`, `Submodule.rTensorOne`: the natural isomorphism of `R`-modules between
   `i(R) ⊗[R] N` and `N`, resp. `M ⊗[R] i(R)` and `M`, induced by multiplication in `S`,
   here `i : R → S` is the structure map. They generalize `TensorProduct.lid`
   and `TensorProduct.rid`, as `i(R)` is not necessarily isomorphic to `R`.
@@ -114,7 +114,7 @@ theorem mulMap_eq_mul'_comp_mapIncl : mulMap M N = .mul' R S ∘ₗ TensorProduc
 
 theorem mulMap_range : LinearMap.range (mulMap M N) = M * N := by
   refine le_antisymm ?_ (mul_le.2 fun m hm n hn ↦ ⟨⟨m, hm⟩ ⊗ₜ[R] ⟨n, hn⟩, rfl⟩)
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   induction x with
   | tmul a b => exact mul_mem_mul a.property b.property
   | add a b ha hb => rw [map_add]; exact add_mem ha hb

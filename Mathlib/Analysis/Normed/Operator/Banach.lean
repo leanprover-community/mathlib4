@@ -36,9 +36,11 @@ linear itself but which satisfies a bound `‖inverse x‖ ≤ C * ‖x‖`. A s
 map doesn't always have a continuous linear right inverse, but it always has a nonlinear inverse
 in this sense, by Banach's open mapping theorem. -/
 structure NonlinearRightInverse where
-  /-- The underlying function.
+  /--
+  The underlying function.
 
-  Do NOT use directly. Use the coercion instead. -/
+  Do NOT use directly. Use the coercion instead.
+  -/
   toFun : F → E
   /-- The bound `C` so that `‖inverse x‖ ≤ C * ‖x‖` for all `x`. -/
   nnNorm : ℝ≥0
@@ -78,8 +80,7 @@ noncomputable instance [RingHomInvPair σ' σ] (f : E ≃SL[σ] F) :
     Inhabited (ContinuousLinearMap.NonlinearRightInverse (f : E →SL[σ] F)) :=
   ⟨f.toNonlinearRightInverse⟩
 
-/-! ### Proof of the Banach open mapping theorem -/
-
+/-! ## Proof of the Banach open mapping theorem -/
 
 variable [CompleteSpace F]
 
@@ -109,7 +110,7 @@ theorem exists_approx_preimage_norm_le (surj : Surjective f) :
   refine ⟨(ε / 2)⁻¹ * ‖c‖ * 2 * n, by positivity, fun y => ?_⟩
   rcases eq_or_ne y 0 with rfl | hy
   · simp
-  · have hc' : 1 < ‖σ c‖ := by simp only [RingHomIsometric.norm_map, hc]
+  · have hc' : 1 < ‖σ c‖ := by simp [hc]
     rcases rescale_to_shell hc' (half_pos εpos) hy with ⟨d, hd, ydlt, -, dinv⟩
     let δ := ‖d‖ * ‖y‖ / 4
     have δpos : 0 < δ := by positivity
@@ -181,7 +182,7 @@ theorem exists_preimage_norm_le (surj : Surjective f) :
   have hnle : ∀ n : ℕ, ‖h^[n] y‖ ≤ (1 / 2) ^ n * ‖y‖ := by
     intro n
     induction n with
-    | zero => simp only [one_div, one_mul, iterate_zero_apply, pow_zero, le_rfl]
+    | zero => simp [iterate_zero_apply]
     | succ n IH =>
       rw [iterate_succ']
       apply le_trans (hle _) _
@@ -245,7 +246,7 @@ protected theorem isOpenMap (surj : Surjective f) : IsOpenMap f := by
         simp
       _ ≤ C * ‖z - y‖ := wnorm
       _ < C * (ε / C) := by
-        apply mul_lt_mul_of_pos_left _ Cpos
+        gcongr
         rwa [mem_ball, dist_eq_norm] at hz
       _ = ε := mul_div_cancel₀ _ (ne_of_gt Cpos)
   exact Set.mem_image_of_mem _ (hε this)
@@ -263,7 +264,7 @@ theorem _root_.AffineMap.isOpenMap {F : Type*} [NormedAddCommGroup F] [NormedSpa
     ContinuousLinearMap.isOpenMap { f.linear with cont := AffineMap.continuous_linear_iff.mpr hf }
       (f.linear_surjective_iff.mpr surj)
 
-/-! ### Applications of the Banach open mapping theorem -/
+/-! ## Applications of the Banach open mapping theorem -/
 
 section
 include σ'
@@ -393,13 +394,17 @@ lemma antilipschitz_of_injective_of_isClosed_range (f : E →L[𝕜] F)
 
 /-- A choice of anti-Lipschitz constant for `f : E →L[𝕜] F` injective with closed range
 (assuming `E` and `F` are Banach spaces). -/
-noncomputable def antilipschitzConstant_of_injective_of_isClosed_range (f : E →L[𝕜] F)
+noncomputable def antilipschitzConstantOfInjectiveOfIsClosedRange (f : E →L[𝕜] F)
     (hf : Injective f) (hf' : IsClosed (Set.range f)) : ℝ≥0 :=
   Classical.choose (f.antilipschitz_of_injective_of_isClosed_range hf hf')
 
+@[deprecated (since := "2026-12-21")]
+alias antilipschitzConstant_of_injective_of_isClosed_range :=
+  antilipschitzConstantOfInjectiveOfIsClosedRange
+
 lemma antilipschitz_antiLipschitzConstant_of_injective_of_isClosed_range (f : E →L[𝕜] F)
     (hf : Injective f) (hf' : IsClosed (Set.range f)) :
-    AntilipschitzWith (f.antilipschitzConstant_of_injective_of_isClosed_range hf hf') f :=
+    AntilipschitzWith (f.antilipschitzConstantOfInjectiveOfIsClosedRange hf hf') f :=
   Classical.choose_spec (f.antilipschitz_of_injective_of_isClosed_range hf hf')
 
 /-- An injective bounded linear operator between Banach spaces has closed range
@@ -414,9 +419,9 @@ lemma isClosed_range_iff_antilipschitz_of_injective (f : E →L[𝕜] F)
 this is `LinearMap.leftInverse` as a continuous linear map;
 by injectivity, the junk value of `leftInverse` never matters, and continuity of the inverse
 follows form the closed range condition. -/
-noncomputable def leftInverse_of_injective_of_isClosed_range
+noncomputable def leftInverseOfInjectiveOfIsClosedRange
     (f : E →L[𝕜] F) (hf : Injective f) (hf' : IsClosed (range f)) : f.range →L[𝕜] E :=
-  letI K := f.antilipschitzConstant_of_injective_of_isClosed_range hf hf'
+  letI K := f.antilipschitzConstantOfInjectiveOfIsClosedRange hf hf'
   letI hfK := f.antilipschitz_antiLipschitzConstant_of_injective_of_isClosed_range hf hf'
   LinearMap.mkContinuous f.rangeRestrict.leftInverse K (by
     rintro ⟨y, x, rfl⟩
@@ -425,6 +430,9 @@ noncomputable def leftInverse_of_injective_of_isClosed_range
     convert! aux
     exact f.rangeRestrict.leftInverse_apply_of_inj
       (by rw [ker_codRestrict]; exact LinearMap.ker_eq_bot.mpr hf) x)
+
+@[deprecated (since := "2026-12-21")]
+alias leftInverse_of_injective_of_isClosed_range := leftInverseOfInjectiveOfIsClosedRange
 
 end
 
@@ -470,7 +478,7 @@ lemma _root_.ContinuousLinearMap.isUnit_iff_bijective {f : E →L[𝕜] E} :
   · rintro ⟨f, rfl⟩
     exact ofUnit f |>.bijective
   · refine fun h ↦ ⟨toUnit <| .ofBijective f ?_ ?_, rfl⟩ <;>
-    simp only [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
+    simp [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
 
 end ContinuousLinearEquiv
 
@@ -496,10 +504,12 @@ theorem spectrum_eq {f : E →L[𝕜] E} :
   rw [spectrum.mem_iff, spectrum.mem_iff, ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap]
   rfl
 
-/-- Intermediate definition used to show
+/--
+Intermediate definition used to show
 `ContinuousLinearMap.closed_complemented_range_of_isCompl_of_ker_eq_bot`.
 
-This is `f.coprod G.subtypeL` as a `ContinuousLinearEquiv`. -/
+This is `f.coprod G.subtypeL` as a `ContinuousLinearEquiv`.
+-/
 noncomputable def coprodSubtypeLEquivOfIsCompl {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] (f : E →L[𝕜] F) {G : Submodule 𝕜 F}
     (h : IsCompl f.range G) [CompleteSpace G] (hker : f.ker = ⊥) : (E × G) ≃L[𝕜] F :=
@@ -637,7 +647,7 @@ lemma bijective_iff_dense_range_and_antilipschitz (f : E →SL[σ] F) :
   case eq_top => simpa [SetLike.ext'_iff] using! h.2.denseRange.closure_eq
   case anti =>
     refine ⟨_, ContinuousLinearEquiv.ofBijective f ?_ ?_ |>.antilipschitzWith⟩ <;>
-    simp only [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
+    simp [LinearMap.range_eq_top, LinearMap.ker_eq_bot, f.coe_coe, h.1, h.2]
   case surj => rwa [← f.coe_coe, ← LinearMap.range_eq_top, ← closed_range_of_antilipschitz hf]
 
 end ContinuousLinearMap

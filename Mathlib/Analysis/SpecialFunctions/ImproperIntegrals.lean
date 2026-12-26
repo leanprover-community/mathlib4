@@ -21,13 +21,12 @@ mathlib's conventions for integrals over finite intervals (see `intervalIntegral
 
 ## See also
 
-- `Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`: specific integrals over finite intervals
-- `Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean`: integral of `exp (-x ^ 2)`
-- `Mathlib/Analysis/SpecialFunctions/JapaneseBracket.lean`: integrability of `(1+‖x‖)^(-r)`.
+* `Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`: specific integrals over finite intervals
+* `Mathlib/Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean`: integral of `exp (-x ^ 2)`
+* `Mathlib/Analysis/SpecialFunctions/JapaneseBracket.lean`: integrability of `(1+‖x‖)^(-r)`.
 -/
 
 public section
-
 
 open Real Set Filter MeasureTheory intervalIntegral
 
@@ -191,7 +190,7 @@ theorem integral_Ioi_rpow_of_lt {a : ℝ} (ha : a < -1) {c : ℝ} (hc : 0 < c) :
     apply Tendsto.div_const
     simpa only [neg_neg] using tendsto_rpow_neg_atTop (by linarith : 0 < -(a + 1))
   convert integral_Ioi_of_hasDerivAt_of_tendsto' hd (integrableOn_Ioi_rpow_of_lt ha hc) ht using 1
-  simp only [neg_div, zero_div, zero_sub]
+  simp [neg_div]
 
 theorem integrableOn_Ioi_norm_cpow_of_lt {a : ℂ} (ha : a.re < -1) {c : ℝ} (hc : 0 < c) :
     IntegrableOn (fun t : ℝ ↦ ‖(t : ℂ) ^ a‖) (Ioi c) := by
@@ -317,9 +316,11 @@ theorem integrableOn_Ioi_zero_inv_mul_one_add_log_sq {b : ℝ} (hb : b ≠ 0) :
   rw [this, integrableOn_comp_log_Ioi_zero (fun u ↦ (1 + (b * u) ^ 2)⁻¹)]
   exact integrable_inv_one_add_mul_sq hb
 
-/-- The total mass of the log-Cauchy density on `Ioi 0`.
+/--
+The total mass of the log-Cauchy density on `Ioi 0`.
 
-This is not `@[simp]`: `simp` rewrites the left-hand side with `mul_inv_rev`. -/
+This is not `@[simp]`: `simp` rewrites the left-hand side with `mul_inv_rev`.
+-/
 theorem integral_Ioi_zero_inv_mul_one_add_log_sq (b : ℝ) :
     ∫ t in Ioi 0, (t * (1 + (b * log t) ^ 2))⁻¹ = π / |b| := by
   have : (fun t ↦ (t * (1 + (b * log t) ^ 2))⁻¹) = fun t ↦ t⁻¹ • (1 + (b * log t) ^ 2)⁻¹ := by

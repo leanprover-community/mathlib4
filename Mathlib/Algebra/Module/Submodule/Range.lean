@@ -54,7 +54,7 @@ variable [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃]
 section
 
 /-- The range of a linear map `f : M → M₂` is a submodule of `M₂`.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂ :=
   (map f ⊤).copy (Set.range f) Set.image_univ.symm
 
@@ -65,8 +65,12 @@ theorem range_toAddSubmonoid [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁
     (range f).toAddSubmonoid = AddMonoidHom.mrange f :=
   rfl
 
-@[simp]
 theorem mem_range [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} : x ∈ range f ↔ ∃ y, f y = x :=
+  Iff.rfl
+
+@[simp]
+theorem mem_range' [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} {x} :
+    x ∈ range f ↔ x ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem range_eq_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : range f = map f ⊤ := by
@@ -97,7 +101,7 @@ theorem range_eq_top_of_surjective [RingHomSurjective τ₁₂] (f : M →ₛₗ
 
 theorem range_add_le [RingHomSurjective τ₁₂] (f g : M →ₛₗ[τ₁₂] M₂) :
     range (f + g) ≤ range f ⊔ range g := by
-  rintro - ⟨_, rfl⟩
+  rintro - ⟨-, rfl⟩
   apply add_mem_sup
   all_goals simp only [mem_range, exists_apply_eq_apply]
 
@@ -142,17 +146,18 @@ end
 -/
 @[simps]
 def iterateRange (f : M →ₗ[R] M) : ℕ →o (Submodule R M)ᵒᵈ where
-  toFun n := LinearMap.range (f ^ n)
+  toFun n := OrderDual.toDual (LinearMap.range (f ^ n))
   monotone' := monotone_nat_of_le_succ fun | n, _, ⟨x, rfl⟩ => ⟨f x, rfl⟩
 
-set_option backward.isDefEq.respectTransparency false in
 lemma iterateRange_succ {f : M →ₗ[R] M} {n : ℕ} :
-    iterateRange f (n + 1) = (iterateRange f n).map f := by
-  simp only [iterateRange_coe, range_eq_map, ← map_comp, Module.End.iterate_succ']
+    (iterateRange f (n + 1)).ofDual = (iterateRange f n).ofDual.map f := by
+  simp [Module.End.iterate_succ', range_eq_map, ← map_comp]
 
-/-- Restrict the codomain of a linear map `f` to `f.range`.
+/--
+Restrict the codomain of a linear map `f` to `f.range`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 abbrev rangeRestrict [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : M →ₛₗ[τ₁₂] LinearMap.range f :=
   f.codRestrict (LinearMap.range f) (LinearMap.mem_range_self f)
 
@@ -172,7 +177,7 @@ theorem _root_.Submodule.map_comap_eq [RingHomSurjective τ₁₂] (f : M →ₛ
     (q : Submodule R₂ M₂) :
     map f (comap f q) = range f ⊓ q :=
   le_antisymm (le_inf map_le_range (map_comap_le _ _)) <| by
-    rintro _ ⟨⟨x, _, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
+    rintro - ⟨⟨x, -, rfl⟩, hx⟩; exact ⟨x, hx, rfl⟩
 
 theorem _root_.Submodule.map_comap_eq_self [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂}
     {q : Submodule R₂ M₂} (h : q ≤ range f) :
@@ -213,9 +218,11 @@ theorem ker_eq_range_of_comp_eq_id {M P} [AddCommGroup M] [Module R M]
   le_antisymm (fun x hx ↦ ⟨x, show x - g (f x) = x by rw [hx, map_zero, sub_zero]⟩) <|
     range_le_ker_iff.mpr <| by rw [comp_sub, comp_id, ← comp_assoc, h, id_comp, sub_self]
 
-/-- If `f : E →ₗ[R] F` has a left inverse `g`, then `range f = ker (f ∘ g - id)`.
+/--
+If `f : E →ₗ[R] F` has a left inverse `g`, then `range f = ker (f ∘ g - id)`.
 
-This is the dual version of `LinearMap.ker_eq_range_of_comp_eq_id`. -/
+This is the dual version of `LinearMap.ker_eq_range_of_comp_eq_id`.
+-/
 lemma range_eq_ker_of_leftInverse {M P} [AddCommGroup M] [Module R M]
     [AddCommGroup P] [Module R P] {f : M →ₗ[R] P} {g : P →ₗ[R] M}
     (h : LeftInverse g f) : f.range = ker ((f.comp g) - LinearMap.id) :=
@@ -357,9 +364,11 @@ theorem restrictScalars_comap [SMul R R₂] [Module R₂ M] [Module R M₂] [IsS
     [IsScalarTower R R₂ M₂] (f : M →ₗ[R₂] M₂) (M' : Submodule R₂ M₂) :
     (M'.comap f).restrictScalars R = (M'.restrictScalars R).comap (f.restrictScalars R) := rfl
 
-/-- If `N ⊆ M` then submodules of `N` are the same as submodules of `M` contained in `N`.
+/--
+If `N ⊆ M` then submodules of `N` are the same as submodules of `M` contained in `N`.
 
-See also `Submodule.mapIic`. -/
+See also `Submodule.mapIic`.
+-/
 def MapSubtype.orderIso : Submodule R p ≃o { p' : Submodule R M // p' ≤ p } where
   toFun p' := ⟨map p.subtype p', map_subtype_le p _⟩
   invFun q := comap p.subtype q

@@ -11,7 +11,6 @@ public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.Topology.Algebra.Valued.ValuedField
 
 import Mathlib.Algebra.Order.Hom.Units
-import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 
 /-!
 # Ring topologised by a valuation
@@ -29,9 +28,9 @@ fractions of a Dedekind domain with respect to a height-one prime ideal of the d
 
 ## Main definitions
 
-- `WithVal` : type synonym for a ring equipped with the topology coming from a valuation.
-- `WithVal.equiv` : the canonical ring equivalence between `WithValuation v` and `R`.
-- `Valuation.Completion` : the uniform space completion of a field `K` according to the
+* `WithVal` : type synonym for a ring equipped with the topology coming from a valuation.
+* `WithVal.equiv` : the canonical ring equivalence between `WithValuation v` and `R`.
+* `Valuation.Completion` : the uniform space completion of a field `K` according to the
   uniform structure defined by the specified valuation.
 -/
 
@@ -84,7 +83,6 @@ lemma ofVal_bijective : Function.Bijective (ofVal (v := v)) :=
 
 lemma toVal_bijective : Function.Bijective (toVal v) :=
   ⟨toVal_injective v, toVal_surjective v⟩
-
 
 instance : Zero (WithVal v) where zero := toVal _ 0
 instance : One (WithVal v) where one := toVal _ 1
@@ -164,7 +162,8 @@ def equiv : WithVal v ≃+* R where
 variable {S : Type*} [Ring S] {Λ₀ : Type*} [LinearOrderedCommGroupWithZero Λ₀] (w : Valuation S Λ₀)
 
 /-- Lift a ring hom to `WithVal`. -/
-def map (f : R →+* S) : WithVal v →+* WithVal w := (equiv w).symm.toRingHom.comp (f.comp (equiv v))
+def map (f : R →+* S) : WithVal v →+* WithVal w :=
+  (equiv w).symm.toRingHom.comp (f.comp (equiv v).toRingHom)
 
 @[simp] theorem map_id : map v v (.id R) = .id (WithVal v) := rfl
 
@@ -195,7 +194,7 @@ theorem congr_trans {T : Type*} [Ring T] (u : Valuation T Γ₀) (f : R ≃+* S)
     (congr v w f).symm x = toVal v (f.symm x.ofVal) := rfl
 
 /-- Canonical valuation on the `WithVal v` type synonym. -/
-def valuation : Valuation (WithVal v) Γ₀ := v.comap (equiv v)
+def valuation : Valuation (WithVal v) Γ₀ := v.comap (equiv v).toRingHom
 
 lemma valuation_toVal (x : R) : valuation v (toVal v x) = v x := rfl
 

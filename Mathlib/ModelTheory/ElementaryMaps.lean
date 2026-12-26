@@ -12,21 +12,20 @@ public import Mathlib.ModelTheory.Substructures
 
 ## Main Definitions
 
-- A `FirstOrder.Language.ElementaryEmbedding` is an embedding that commutes with the
+* A `FirstOrder.Language.ElementaryEmbedding` is an embedding that commutes with the
   realizations of formulas.
-- The `FirstOrder.Language.elementaryDiagram` of a structure is the set of all sentences with
+* The `FirstOrder.Language.elementaryDiagram` of a structure is the set of all sentences with
   parameters that the structure satisfies.
-- `FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram` is the canonical
+* `FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram` is the canonical
   elementary embedding of any structure into a model of its elementary diagram.
 
 ## Main Results
 
-- The Tarski-Vaught Test for embeddings: `FirstOrder.Language.Embedding.isElementary_of_exists`
+* The Tarski-Vaught Test for embeddings: `FirstOrder.Language.Embedding.isElementary_of_exists`
   gives a simple criterion for an embedding to be elementary.
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
@@ -97,7 +96,7 @@ theorem map_sentence (f : M ↪ₑ[L] N) (φ : L.Sentence) : M ⊨ φ ↔ N ⊨ 
   rw [Sentence.Realize, Sentence.Realize, ← f.map_formula, Unique.eq_default (f ∘ default)]
 
 theorem theory_model_iff (f : M ↪ₑ[L] N) (T : L.Theory) : M ⊨ T ↔ N ⊨ T := by
-  simp only [Theory.model_iff, f.map_sentence]
+  simp [f.map_sentence]
 
 theorem elementarilyEquivalent (f : M ↪ₑ[L] N) : M ≅[L] N :=
   elementarilyEquivalent_iff.2 f.map_sentence

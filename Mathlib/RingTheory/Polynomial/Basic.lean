@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Noetherian.Basic
 
 import Mathlib.Algebra.Ring.GeomSum
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ring-theoretic supplement of Algebra.Polynomial.
 
@@ -74,7 +71,7 @@ theorem degreeLE_eq_span_X_pow [DecidableEq R] {n : ℕ} :
     refine Submodule.sum_mem _ fun k hk => ?_
     have := WithBot.coe_le_coe.1 (Finset.sup_le_iff.1 hp k hk)
     rw [← C_mul_X_pow_eq_monomial, C_mul']
-    refine
+    exact
       Submodule.smul_mem _ _
         (Submodule.subset_span <|
           Finset.mem_coe.2 <|
@@ -104,7 +101,7 @@ theorem degreeLT_eq_span_X_pow [DecidableEq R] {n : ℕ} :
     refine Submodule.sum_mem _ fun k hk => ?_
     have := WithBot.coe_lt_coe.1 ((Finset.sup_lt_iff <| WithBot.bot_lt_coe n).1 hp k hk)
     rw [← C_mul_X_pow_eq_monomial, C_mul']
-    refine Submodule.smul_mem _ _ (Submodule.subset_span <| by grind)
+    exact Submodule.smul_mem _ _ (Submodule.subset_span <| by grind)
   rw [Submodule.span_le, Finset.coe_image, Set.image_subset_iff]
   intro k hk
   apply mem_degreeLT.2
@@ -196,7 +193,7 @@ theorem exists_degree_le_of_mem_span_of_finite {s : Set R[X]} (s_fin : s.Finite)
 theorem span_le_degreeLE_of_finite {s : Set R[X]} (s_fin : s.Finite) :
     ∃ n : ℕ, Submodule.span R s ≤ degreeLE R n := by
   by_cases s_emp : s.Nonempty
-  · rcases exists_degree_le_of_mem_span_of_finite s_fin s_emp with ⟨p', _, hp'max⟩
+  · rcases exists_degree_le_of_mem_span_of_finite s_fin s_emp with ⟨p', -, hp'max⟩
     exact ⟨natDegree p', fun p hp => mem_degreeLE.mpr ((hp'max _ hp).trans degree_le_natDegree)⟩
   · rw [Set.not_nonempty_iff_eq_empty] at s_emp
     rw [s_emp, Submodule.span_empty]
@@ -283,7 +280,7 @@ def restriction (p : R[X]) : Polynomial (Subring.closure (↑p.coeffs : Set R)) 
 theorem coeff_restriction {p : R[X]} {n : ℕ} : ↑((restriction p).coeff n) = p.coeff n := by
   classical
   simp only [restriction, coeff_monomial, Finsupp.single_apply, finsetSum_coeff, mem_support_iff,
-    Finset.sum_ite_eq', Ne, ite_not]
+    Finset.sum_ite_eq, Ne, ite_not]
   split_ifs with h
   · rw [h]
     rfl
@@ -462,7 +459,7 @@ theorem mem_leadingCoeff (x) : x ∈ I.leadingCoeff ↔ ∃ p ∈ I, Polynomial.
   rw [leadingCoeff, Submodule.mem_iSup_of_directed]
   · simp only [mem_leadingCoeffNth]
     constructor
-    · rintro ⟨i, p, hpI, _, rfl⟩
+    · rintro ⟨i, p, hpI, -, rfl⟩
       exact ⟨p, hpI, rfl⟩
     rintro ⟨p, hpI, rfl⟩
     exact ⟨natDegree p, p, hpI, degree_le_natDegree, rfl⟩
@@ -573,7 +570,7 @@ theorem isPrime_map_C_iff_isPrime (P : Ideal R) :
   -- `(Quotient.isDomain_iff_prime (map C P : Ideal R[X]))`
   constructor
   · intro H
-    have := comap_isPrime C (map C P)
+    have := comap_isPrime (map C P) C
     convert this using 1
     ext x
     simp only [mem_comap, mem_map_C_iff]
@@ -628,7 +625,7 @@ theorem is_fg_degreeLE [IsNoetherianRing R] (I : Ideal R[X]) (n : ℕ) :
 lemma map_C_comap_of_comap_eq_leadingCoeff (I : Ideal R[X]) (hI : comap C I = I.leadingCoeff) :
     map C (comap C I) = I := by
   refine le_antisymm map_comap_le (fun f hfI ↦ ?_)
-  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | _ _ ih
+  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | ind _ ih
   have h : C f.leadingCoeff * X ^ f.natDegree ∈ map C (comap C I) :=
     (map C (comap C I)).mul_mem_right (X ^ f.natDegree) <| mem_map_of_mem C <| by
       simpa [hI] using (I.mem_leadingCoeff f.leadingCoeff).2 ⟨f, hfI, rfl⟩
@@ -729,7 +726,7 @@ theorem prime_C_iff : Prime (C r : MvPolynomial σ R) ↔ Prime r :=
         · simp
         · simp
       rw [← rename_C ((↑) : s → σ)]
-      let f := (rename (R := R) ((↑) : s → σ)).toRingHom
+      let f := rename (R := R) ((↑) : s → σ)
       exact (((prime_C_iff_of_fintype s).2 hr).2.2 a' b' this).imp (map_dvd f) (map_dvd f)⟩⟩
 
 variable {σ}
@@ -777,10 +774,10 @@ protected theorem Polynomial.isNoetherianRing [inst : IsNoetherianRing R] : IsNo
         rw [this]
         intro p hp
         generalize hn : p.natDegree = k
-        induction k using Nat.strong_induction_on generalizing p with | _ k ih
+        induction k using Nat.strong_induction_on generalizing p with | ind k ih
         rcases le_or_gt k N with h | h
         · subst k
-          refine hs2 ⟨Polynomial.mem_degreeLE.2
+          exact hs2 ⟨Polynomial.mem_degreeLE.2
             (le_trans Polynomial.degree_le_natDegree <| WithBot.coe_le_coe.2 h), hp⟩
         · have hp0 : p ≠ 0 := by
             rintro rfl
@@ -912,7 +909,7 @@ lemma aeval_natDegree_le {R : Type*} [CommSemiring R] {m n : ℕ}
   apply (Finset.sum_le_sum _).trans this
   rintro i -
   apply Polynomial.natDegree_pow_le.trans
-  exact mul_le_mul' le_rfl (hf i)
+  grw [hf i]
 
 theorem isNoetherianRing_fin_0 [IsNoetherianRing R] :
     IsNoetherianRing (MvPolynomial (Fin 0) R) := by
@@ -972,7 +969,7 @@ theorem mem_map_C_iff {I : Ideal R} {f : MvPolynomial σ R} :
       rw [← hx.right, coeff_C]
       by_cases h : n = 0
       · simpa [h] using hx.left
-      · simp [Ne.symm h]
+      · simp [h]
     · simp
     · exact fun f g _ _ hf hg n => by simp [I.add_mem (hf n) (hg n)]
     · intro f g _ hg n
@@ -994,11 +991,12 @@ theorem ker_map (f : R →+* S) :
     Ideal.map (C : R →+* MvPolynomial σ R) (RingHom.ker f) := by
   ext
   rw [MvPolynomial.mem_map_C_iff, RingHom.mem_ker, MvPolynomial.ext_iff]
-  simp_rw [coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, RingHom.mem_ker]
+  simp_rw [coeff_map, AddMonoidAlgebra.coeff_zero, zero_apply, RingHom.mem_ker]
 
 lemma ker_mapAlgHom {S₁ S₂ σ : Type*} [CommRing S₁] [CommRing S₂] [Algebra R S₁]
     [Algebra R S₂] (f : S₁ →ₐ[R] S₂) :
-    RingHom.ker (MvPolynomial.mapAlgHom (σ := σ) f) = Ideal.map MvPolynomial.C (RingHom.ker f) :=
-  MvPolynomial.ker_map (f.toRingHom : S₁ →+* S₂)
+    (MvPolynomial.mapAlgHom (σ := σ) f).ker =
+      Ideal.map MvPolynomial.C f.ker :=
+  MvPolynomial.ker_map (f : S₁ →+* S₂)
 
 end MvPolynomial

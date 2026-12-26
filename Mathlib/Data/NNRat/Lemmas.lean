@@ -52,7 +52,7 @@ lemma toNNRat_div' (hq : 0 ≤ q) : toNNRat (p / q) = toNNRat p / toNNRat q := b
 
 end Rat
 
-/-! ### Numerator and denominator -/
+/-! ## Numerator and denominator -/
 
 namespace NNRat
 

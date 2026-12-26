@@ -18,7 +18,7 @@ which sends `Y : D` and `X : Cᵒᵖ` to a type that is equivalent to
 
 ## References
 
-* [S. MacLane, I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section

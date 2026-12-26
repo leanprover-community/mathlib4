@@ -9,9 +9,6 @@ module
 public import Mathlib.Algebra.Group.Subsemigroup.Defs
 public import Mathlib.Data.Set.Insert
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Submonoids: definition
 
@@ -156,7 +153,8 @@ initialize_simps_projections AddSubmonoid (carrier → coe, as_prefix coe)
 /-- The actual `Submonoid` obtained from an element of a `SubmonoidClass` -/
 @[to_additive (attr := simps) /-- The actual `AddSubmonoid` obtained from an element of a
 `AddSubmonoidClass` -/]
-def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) : Submonoid M :=
+protected def ofClass {S M : Type*} [Monoid M] [SetLike S M] [SubmonoidClass S M] (s : S) :
+    Submonoid M :=
   ⟨⟨s, MulMemClass.mul_mem⟩, OneMemClass.one_mem s⟩
 
 @[to_additive]
@@ -234,7 +232,7 @@ instance : Top (Submonoid M) :=
 @[to_additive /-- The trivial `AddSubmonoid` `{0}` of an `AddMonoid` `M`. -/]
 instance : Bot (Submonoid M) :=
   ⟨{  carrier := {1}
-      one_mem' := Set.mem_singleton 1
+      one_mem' := Set.mem_singleton_self 1
       mul_mem' := fun ha hb => by
         push _ ∈ _ at *
         rw [ha, hb, mul_one] }⟩

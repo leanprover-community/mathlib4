@@ -16,13 +16,13 @@ results.
 
 ## Main definitions
 
-  * `LieSubalgebra`
-  * `LieSubalgebra.incl`
-  * `LieSubalgebra.map`
-  * `LieHom.range`
-  * `LieEquiv.ofInjective`
-  * `LieEquiv.ofEq`
-  * `LieEquiv.ofSubalgebras`
+* `LieSubalgebra`
+* `LieSubalgebra.incl`
+* `LieSubalgebra.map`
+* `LieHom.range`
+* `LieEquiv.ofInjective`
+* `LieEquiv.ofEq`
+* `LieEquiv.ofSubalgebras`
 
 ## Tags
 
@@ -117,7 +117,7 @@ instance [SMul R₁ R] [Module R₁ L] [IsScalarTower R₁ R L] (L' : LieSubalge
   L'.toSubmodule.isScalarTower
 
 instance (L' : LieSubalgebra R L) [IsNoetherian R L] : IsNoetherian R L' :=
-  isNoetherian_submodule' _
+  inferInstanceAs (IsNoetherian R L'.toSubmodule)
 
 instance (L' : LieSubalgebra R L) [IsArtinian R L] : IsArtinian R L' :=
   isArtinian_submodule' _
@@ -294,9 +294,12 @@ def range : LieSubalgebra R L₂ :=
 theorem coe_range : (f.range : Set L₂) = Set.range f :=
   LinearMap.coe_range (f : L →ₗ[R] L₂)
 
-@[simp]
 theorem mem_range (x : L₂) : x ∈ f.range ↔ ∃ y : L, f y = x :=
   LinearMap.mem_range
+
+@[simp]
+theorem mem_range' (x : L₂) : x ∈ f.range ↔ x ∈ Set.range ⇑f :=
+  Iff.rfl
 
 theorem mem_range_self (x : L) : f x ∈ f.range :=
   LinearMap.mem_range_self (f : L →ₗ[R] L₂) x
@@ -335,7 +338,7 @@ end LieHom
 theorem Submodule.exists_lieSubalgebra_coe_eq_iff (p : Submodule R L) :
     (∃ K : LieSubalgebra R L, ↑K = p) ↔ ∀ x y : L, x ∈ p → y ∈ p → ⁅x, y⁆ ∈ p := by
   constructor
-  · rintro ⟨K, rfl⟩ _ _
+  · rintro ⟨K, rfl⟩ - -
     exact K.lie_mem'
   · intro h
     use { p with lie_mem' := h _ _ }
@@ -432,6 +435,10 @@ theorem top_toSubmodule : ((⊤ : LieSubalgebra R L) : Submodule R L) = ⊤ :=
 theorem mem_top (x : L) : x ∈ (⊤ : LieSubalgebra R L) :=
   mem_univ x
 
+@[simp]
+theorem _root_.LieHom.range_id : (LieHom.id (R := R) (L₁ := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 theorem _root_.LieHom.range_eq_map : f.range = map f ⊤ := by
   ext
   simp
@@ -473,10 +480,12 @@ theorem sInf_glb (S : Set (LieSubalgebra R L)) : IsGLB S (sInf S) := by
   simp only [coe_sInf]
   exact isGLB_biInf
 
-/-- The set of Lie subalgebras of a Lie algebra form a complete lattice.
+/--
+The set of Lie subalgebras of a Lie algebra form a complete lattice.
 
 We provide explicit values for the fields `bot`, `top`, `inf` to get more convenient definitions
-than we would otherwise obtain from `completeLatticeOfInf`. -/
+than we would otherwise obtain from `completeLatticeOfInf`.
+-/
 instance completeLattice : CompleteLattice (LieSubalgebra R L) :=
   { completeLatticeOfInf _ sInf_glb with
     bot := ⊥
@@ -669,7 +678,7 @@ theorem coe_lieSpan_eq_span_of_forall_lie_eq_zero
     exact subset_span
   intro x y hx hy
   induction hx, hy using span_induction₂ with
-  | mem_mem x y hx hy => simp [hs x hx y hy]
+  | mem x y hx hy => simp [hs x hx y hy]
   | zero_left y hy => simp
   | zero_right x hx => simp
   | add_left x y z _ _ _ hx hy => simp [add_mem hx hy]

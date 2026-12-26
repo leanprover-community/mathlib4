@@ -20,6 +20,7 @@ whenever `x < y`. As a corollary, a product `M × [x, y]` with a manifold `M` wi
 has boundary `M × {x, y}`.
 
 More specifically, we introduce
+
 * `modelWithCornersEuclideanHalfSpace n :
   ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n)` for the model space
   used to define `n`-dimensional real manifolds with boundary
@@ -30,6 +31,7 @@ More specifically, we introduce
 ## Notation
 
 In the scope `Manifold`, we introduce the notations
+
 * `𝓡 n` for the identity model with corners on `EuclideanSpace ℝ (Fin n)`
 * `𝓡∂ n` for `modelWithCornersEuclideanHalfSpace n`.
 
@@ -532,7 +534,7 @@ lemma boundary_Icc : (𝓡∂ 1).boundary (Icc x y) = {⊥, ⊤} := by
   rcases Set.eq_endpoints_or_mem_Ioo_of_mem_Icc p.property with (hp | hp | hp)
   · have : p = ⊥ := SetCoe.ext hp
     rw [this]
-    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert ⊥ {⊤})
+    apply iff_of_true Icc_isBoundaryPoint_bot (mem_insert_self ⊥ {⊤})
   · have : p = ⊤ := SetCoe.ext hp
     rw [this]
     apply iff_of_true Icc_isBoundaryPoint_top (mem_insert_of_mem ⊥ rfl)

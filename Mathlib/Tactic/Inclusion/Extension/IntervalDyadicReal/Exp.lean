@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
 public import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Series
 
 /-!
-# Exponential enclosures for interval_dyadic_real
+# Exponential enclosures for `interval_dyadic_real`
 
 This file defines an inclusion operation for the `interval_dyadic_real` inclusion family that
 encloses `Real.exp` of an interval.
@@ -94,21 +94,22 @@ that `|x / N| < 2 ^ (-1 - k)` to make the Taylor series converge quickly. The in
 outward after the power to drop the redundant bits for the consumers.
 
 Some relevant precision constants are chosen as follows:
-- `m = ⌊2 |x|⌋ + 1` to shrink the exponent below `1/2`.
-- `k`, the number of squarings, is an argument with default `⌊√prec⌋`, which balances the cost of
+
+* `m = ⌊2 |x|⌋ + 1` to shrink the exponent below `1/2`.
+* `k`, the number of squarings, is an argument with default `⌊√prec⌋`, which balances the cost of
   the squarings against that of the Taylor terms. `powerBits` and `taylorTerms` below are computed
   from `k`, so every `k` gives the same precision and only the cost changes. With `k = 0`, about
   `prec / 2` terms are needed.
-- `precTaylor` is the precision of `exp (x / N)` requested. The powers turn an absolute error `δ` on
+* `precTaylor` is the precision of `exp (x / N)` requested. The powers turn an absolute error `δ` on
   `exp (x / N)` into about `N * exp x * δ` on `exp x` (the derivative of the `N`-th power is
   `N * exp (x / N) ^ (N - 1)`). So `precTaylor` adds three amounts to `prec`.
-  + `powerBits` is at least `⌈ log₂ N ⌉`.
-  + `sizeBits = ⌊ 1.5x ⌋ + 1` (`1.5 > log₂ e`) which bounds the number of bits above 1 for `exp x`.
-  + a constant (`8` here) so that the powered interval is narrower than `2 ^ (-prec - 1)`.
-  Rounding it outward to the `2 ^ (-prec - 1)` grid then spans at most two grid steps, so the
-  result has width at most `2 ^ (-prec)`. It also absorbs the roundings in `squareRoundOut`, which
-  add less than four steps of `2 ^ (-precTaylor)` before the amplification.
-- `taylorTerms` terms bring the Taylor remainder below `2 ^{-precTaylor}`. Each term shrinks the
+  * `powerBits` is at least `⌈ log₂ N ⌉`.
+  * `sizeBits = ⌊ 1.5x ⌋ + 1` (`1.5 > log₂ e`) which bounds the number of bits above 1 for `exp x`.
+  * a constant (`8` here) so that the powered interval is narrower than `2 ^ (-prec - 1)`.
+    Rounding it outward to the `2 ^ (-prec - 1)` grid then spans at most two grid steps, so the
+    result has width at most `2 ^ (-prec)`. It also absorbs the roundings in `squareRoundOut`, which
+    add less than four steps of `2 ^ (-precTaylor)` before the amplification.
+* `taylorTerms` terms bring the Taylor remainder below `2 ^{-precTaylor}`. Each term shrinks the
   remainder by at least `1 + k` bits due to the `2 ^ (-1 - k)` bound on the exponent, with further
   shrinking from the factorial. It's sufficient for the number of terms `n` to satisfy
   `(1 + k) n + log₂ (n!) ≥ precTaylor + 1`, and we take a very crude bound here using
@@ -162,7 +163,7 @@ theorem exp_mem {x : ℝ} {I : Interval Dyadic} (hx : x ∈ I) (prec : ℕ) :
   have h0 : Dyadic.toReal 0 ≤ Real.exp x := by simpa [Dyadic.toReal] using (Real.exp_pos x).le
   have h0I := Interval.mem_map_singleton (0 : Dyadic) Dyadic.toReal
   rw [mem_iff_mem_map]
-  rcases I with ⟨_ | l, _ | u⟩ <;> simp only [exp]
+  rcases I with ⟨- | l, - | u⟩ <;> simp only [exp]
   · exact Interval.mem_Ici_of_le h0 h0I
   · exact Interval.mem_Icc_of_le h0I h0 (Real.exp_le_exp.mpr (hx.2 u rfl)) (expPoint_mem u prec)
   · exact Interval.mem_Ici_of_le (Real.exp_le_exp.mpr (hx.1 l rfl)) (expPoint_mem l prec)

@@ -55,7 +55,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `colimit F` for some
+/-- The property of objects that are _equal_ to `colimit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictColimitsOfShape : ObjectProperty C
   | colimit (F : J ⥤ C) [HasColimit F] (hF : ∀ j, P (F.obj j)) :
@@ -64,14 +64,14 @@ inductive strictColimitsOfShape : ObjectProperty C
 variable {P} in
 lemma strictColimitsOfShape_monotone {Q : ObjectProperty C} (h : P ≤ Q) :
     P.strictColimitsOfShape J ≤ Q.strictColimitsOfShape J := by
-  rintro _ ⟨F, hF⟩
+  rintro - ⟨F, hF⟩
   exact ⟨F, fun j ↦ h _ (hF j)⟩
 
 @[simp]
 lemma strictColimitsOfShape_bot [Nonempty J] :
     strictColimitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
   rw [eq_bot_iff]
-  rintro _ ⟨_, h⟩
+  rintro - ⟨_, h⟩
   exact h (Classical.arbitrary J)
 
 /-- A structure expressing that `X : C` is the colimit of a functor
@@ -182,7 +182,7 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasColimit (F ⋙ P.ι) }) ↦
       (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
-  rintro ⟨_, ⟨F, hF⟩⟩
+  rintro ⟨-, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 
 /-- A property of objects satisfies `P.IsClosedUnderColimitsOfShape J` if it

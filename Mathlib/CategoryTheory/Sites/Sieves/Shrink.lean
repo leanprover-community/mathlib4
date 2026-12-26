@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ShrinkYoneda
 public import Mathlib.CategoryTheory.Sites.Sieves.Presheaf
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Shrinking sieve functors
 
@@ -29,7 +26,6 @@ sieve, presheaf, universe
 -/
 
 @[expose] public section
-
 
 universe w w' v₁ u₁
 

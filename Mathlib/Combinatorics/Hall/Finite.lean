@@ -22,7 +22,7 @@ The modules are split like this since the generalized statement
 depends on the topology and category theory libraries, but the finite
 case in this module has few dependencies.
 
-A description of this formalization is in [Gusakov2021].
+A description of this formalization is in {cite "Gusakov2021"}[Gusakov–Mehta–Miller 2021].
 
 ## Main statements
 
@@ -30,13 +30,17 @@ A description of this formalization is in [Gusakov2021].
   a finite index set.  This is elsewhere generalized to
   `Finset.all_card_le_biUnion_card_iff_existsInjective`.
 
+## References
+
+* {cite "Gusakov2021"}[A. Gusakov, B. Mehta, K. A. Miller,
+  _Formalizing Hall's Marriage Theorem in Lean_]
+
 ## Tags
 
 Hall's Marriage Theorem, indexed families
 -/
 
 public section
-
 
 open Finset
 
@@ -215,7 +219,7 @@ theorem hall_hard_inductive (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) :
   cases nonempty_fintype ι
   generalize hn : Fintype.card ι = m
   induction m using Nat.strongRecOn generalizing ι with | ind n ih => _
-  rcases n with (_ | n)
+  rcases n with (- | n)
   · rw [Fintype.card_eq_zero_iff] at hn
     exact ⟨isEmptyElim, isEmptyElim, isEmptyElim⟩
   · have ih' : ∀ (ι' : Type u) [Fintype ι'] (t' : ι' → Finset α), Fintype.card ι' ≤ n →

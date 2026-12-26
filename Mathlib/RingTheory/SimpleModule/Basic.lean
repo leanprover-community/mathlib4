@@ -19,9 +19,6 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Order.CompactlyGenerated.Intervals
 import Mathlib.SetTheory.Cardinal.NatCard
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simple Modules
 
@@ -58,7 +55,6 @@ set_option doc.verso.suggestions false
 -/
 
 @[expose] public section
-
 
 variable {ι : Type*} (R S : Type*) [Ring R] [Ring S] (M : Type*) [AddCommGroup M] [Module R M]
 
@@ -416,7 +412,7 @@ theorem IsSemisimpleModule.sup {p q : Submodule R M}
   let f : Bool → Submodule R M := Bool.rec q p
   rw [show p ⊔ q = ⨆ i ∈ Set.univ, f i by rw [iSup_univ, iSup_bool_eq]]
   exact isSemisimpleModule_biSup_of_isSemisimpleModule_submodule
-    (by rintro (_ | _) _ <;> assumption)
+    (by rintro (- | -) - <;> assumption)
 
 variable (R M) in
 theorem IsSemisimpleRing.exists_linearEquiv_ideal_of_isSimpleModule [IsSemisimpleRing R]
@@ -459,7 +455,8 @@ instance [hR : IsSemisimpleRing R] [hS : IsSemisimpleRing S] : IsSemisimpleRing 
   rw [IsSemisimpleRing, ← _e₁.isSemisimpleModule_iff_of_bijective Function.bijective_id] at hR
   rw [IsSemisimpleRing, ← _e₂.isSemisimpleModule_iff_of_bijective Function.bijective_id] at hS
   rw [IsSemisimpleRing, ← Submodule.topEquiv.isSemisimpleModule_iff_of_bijective
-    (LinearEquiv.bijective _), ← LinearMap.sup_range_inl_inr]
+    (LinearEquiv.bijective _), ← Submodule.fst_sup_snd, ← LinearMap.range_inl,
+    ← LinearMap.range_inr]
   exact .sup (.range _) (.range _)
 
 theorem RingHom.isSemisimpleRing_of_surjective (f : R →+* S) (hf : Function.Surjective f)

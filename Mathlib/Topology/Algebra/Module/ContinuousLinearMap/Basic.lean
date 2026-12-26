@@ -7,7 +7,6 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo, Yury Kudryashov, Fréd
 module
 
 public import Mathlib.Algebra.Group.Action.FunLike
-public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Module.Submodule.EqLocus
 public import Mathlib.Algebra.Module.Submodule.Invariant
@@ -92,7 +91,7 @@ abbrev ContinuousLinearMapClass (F : Type*) (R : outParam Type*) [Semiring R]
     [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M] [Module R M₂] [FunLike F M M₂] :=
   ContinuousSemilinearMapClass F (RingHom.id R) M M₂
 
-/-- The *strong dual* of a topological vector space `M` over a ring `R`. This is the space of
+/-- The _strong dual_ of a topological vector space `M` over a ring `R`. This is the space of
 continuous linear functionals and is equipped with the topology of uniform convergence
 on bounded subsets. `StrongDual R M` is an abbreviation for `M →L[R] R`. -/
 abbrev StrongDual (R : Type*) [Semiring R] [TopologicalSpace R]
@@ -186,12 +185,12 @@ def toContinuousMap (f : M₁ →SL[σ₁₂] M₂) : C(M₁, M₂) := .ofClass 
 @[simp]
 lemma coe_toContinuousMap (f : M₁ →SL[σ₁₂] M₂) : ⇑f.toContinuousMap = f := rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : M₁ →SL[σ₁₂] M₂) : M₁ → M₂ :=
   h
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (h : M₁ →SL[σ₁₂] M₂) : M₁ →ₛₗ[σ₁₂] M₂ :=
   h
 
@@ -242,7 +241,7 @@ protected theorem map_smulₛₗ (f : M₁ →SL[σ₁₂] M₂) (c : R₁) (x :
   (toLinearMap _).map_smulₛₗ _ _
 
 protected theorem map_smul [Module R₁ M₂] (f : M₁ →L[R₁] M₂) (c : R₁) (x : M₁) :
-    f (c • x) = c • f x := by simp only [RingHom.id_apply, map_smulₛₗ]
+    f (c • x) = c • f x := by simp
 
 @[simp]
 theorem map_smul_of_tower {R S : Type*} [Semiring S] [SMul R M₁] [Module S M₁] [SMul R M₂]
@@ -315,12 +314,6 @@ theorem toLinearMap_smul (c : S₂) (f : M₁ →SL[σ₁₂] M₂) :
     ↑(c • f) = c • (f : M₁ →ₛₗ[σ₁₂] M₂) :=
   rfl
 
-@[deprecated (since := "2026-05-20")] protected alias smul_apply := _root_.smul_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_smul := toLinearMap_smul
-
-@[deprecated (since := "2026-05-20")] alias coe_smul' := FunLike.coe_smul
-
 instance isScalarTower [SMul S₂ T₂] [IsScalarTower S₂ T₂ M₂] :
     IsScalarTower S₂ T₂ (M₁ →SL[σ₁₂] M₂) := FunLike.isScalarTower
 
@@ -354,12 +347,6 @@ theorem default_def : (default : M₁ →SL[σ₁₂] M₂) = 0 :=
 @[simp, norm_cast]
 theorem toLinearMap_zero : ((0 : M₁ →SL[σ₁₂] M₂) : M₁ →ₛₗ[σ₁₂] M₂) = 0 :=
   rfl
-
-@[deprecated (since := "2026-05-20")] protected alias zero_apply := _root_.zero_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_zero := toLinearMap_zero
-
-@[deprecated (since := "2026-05-20")] alias coe_zero' := FunLike.coe_zero
 
 @[simp, norm_cast]
 theorem toContinuousAddMonoidHom_zero :
@@ -407,8 +394,6 @@ theorem coe_id' : ⇑(ContinuousLinearMap.id R₁ M₁) = id :=
 theorem toLinearMap_one : ((1 : M₁ →L[R₁] M₁) : M₁ →ₗ[R₁] M₁) = 1 :=
   rfl
 
-@[deprecated (since := "2026-05-20")] protected alias coe_one := toLinearMap_one
-
 @[simp] lemma mk_id : mk (.id : M₁ →ₗ[R₁] M₁) continuous_id = .id _ _ := rfl
 @[simp] lemma mk_one : mk (1 : M₁ →ₗ[R₁] M₁) continuous_id = 1 := rfl
 
@@ -419,8 +404,6 @@ theorem toContinuousAddMonoidHom_id :
 @[simp, norm_cast]
 theorem coe_eq_id {f : M₁ →L[R₁] M₁} : (f : M₁ →ₗ[R₁] M₁) = LinearMap.id ↔ f = .id _ _ := by
   rw [← coe_id, coe_inj]
-
-@[deprecated (since := "2026-05-20")] protected alias one_apply := one_apply_eq_self
 
 instance [Nontrivial M₁] : Nontrivial (M₁ →L[R₁] M₁) :=
   ⟨0, 1, fun e ↦
@@ -439,12 +422,6 @@ instance instIsAddApply : IsAddApply (M₁ →SL[σ₁₂] M₂) where
 theorem toLinearMap_add (f g : M₁ →SL[σ₁₂] M₂) : (↑(f + g) : M₁ →ₛₗ[σ₁₂] M₂) = f + g :=
   rfl
 
-@[deprecated (since := "2026-05-20")] protected alias add_apply := _root_.add_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_add := toLinearMap_add
-
-@[deprecated (since := "2026-05-20")] alias coe_add' := FunLike.coe_add
-
 @[simp, norm_cast]
 theorem toContinuousAddMonoidHom_add (f g : M₁ →SL[σ₁₂] M₂) :
     (f + g).toContinuousAddMonoidHom =
@@ -459,12 +436,6 @@ instance addCommMonoid : AddCommMonoid (M₁ →SL[σ₁₂] M₂) := fast_insta
 theorem toLinearMap_sum {ι : Type*} (t : Finset ι) (f : ι → M₁ →SL[σ₁₂] M₂) :
     ↑(∑ d ∈ t, f d) = (∑ d ∈ t, f d : M₁ →ₛₗ[σ₁₂] M₂) :=
   map_sum (AddMonoidHom.mk ⟨((↑) : (M₁ →SL[σ₁₂] M₂) → M₁ →ₛₗ[σ₁₂] M₂), rfl⟩ fun _ _ => rfl) _ _
-
-@[deprecated (since := "2026-05-20")] protected alias sum_apply := _root_.sum_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_sum := toLinearMap_sum
-
-@[deprecated (since := "2026-05-20")] alias coe_sum' := FunLike.coe_sum
 
 end Add
 
@@ -491,8 +462,6 @@ theorem toLinearMap_comp (h : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁�
 @[norm_cast]
 theorem coe_comp (h : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁₂] M₂) : ⇑(h ∘SL f) = h ∘ f :=
   rfl
-
-@[deprecated (since := "2026-05-20")] alias coe_comp' := coe_comp
 
 @[simp, norm_cast]
 theorem toContinuousAddMonoidHom_comp (h : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁₂] M₂) :
@@ -561,7 +530,7 @@ theorem finsetSum_comp {ι : Type*} {s : Finset ι}
     [ContinuousAdd M₃] (g : ι → M₂ →SL[σ₂₃] M₃)
     (f : M₁ →SL[σ₁₂] M₂) : (∑ i ∈ s, g i) ∘SL f = ∑ i ∈ s, (g i) ∘SL f := by
   ext
-  simp only [comp_apply, sum_apply]
+  simp
 
 theorem comp_assoc {R₄ : Type*} [Semiring R₄] [Module R₄ M₄] {σ₁₄ : R₁ →+* R₄} {σ₂₄ : R₂ →+* R₄}
     {σ₃₄ : R₃ →+* R₄} [RingHomCompTriple σ₁₃ σ₃₄ σ₁₄] [RingHomCompTriple σ₂₃ σ₃₄ σ₂₄]
@@ -598,12 +567,6 @@ instance : IsNPowApplyEqIterate (M₁ →L[R₁] M₁) where
     induction n generalizing x with
     | zero => rfl
     | succ n ih => rw [Function.iterate_succ_apply]; exact ih (f x)
-
-@[deprecated (since := "2026-05-20")] alias coe_mul := toLinearMap_mul
-
-@[deprecated (since := "2026-05-20")] protected alias coe_mul' := FunLike.coe_mul
-
-@[deprecated (since := "2026-05-20")] protected alias mul_apply := mul_apply_eq_comp
 
 instance monoidWithZero : MonoidWithZero (M₁ →L[R₁] M₁) :=
   fast_instance% FunLike.compMonoidWithZero
@@ -659,9 +622,11 @@ section ApplyAction
 
 variable [ContinuousAdd M₁]
 
-/-- The tautological action by `M₁ →L[R₁] M₁` on `M`.
+/--
+The tautological action by `M₁ →L[R₁] M₁` on `M`.
 
-This generalizes `Function.End.applyMulAction`. -/
+This generalizes `Function.End.applyMulAction`.
+-/
 instance applyModule : Module (M₁ →L[R₁] M₁) M₁ :=
   Module.compHom _ toLinearMapRingHom
 
@@ -851,12 +816,6 @@ instance : IsNegApply (M →SL[σ₁₂] M₂) where
 theorem toLinearMap_neg (f : M →SL[σ₁₂] M₂) : (↑(-f) : M →ₛₗ[σ₁₂] M₂) = -f :=
   rfl
 
-@[deprecated (since := "2026-05-20")] protected alias neg_apply := _root_.neg_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_neg := toLinearMap_neg
-
-@[deprecated (since := "2026-05-20")] alias coe_neg' := FunLike.coe_neg
-
 @[simp, norm_cast]
 theorem toContinuousAddMonoidHom_neg (f : M →SL[σ₁₂] M₂) :
     (-f).toContinuousAddMonoidHom = -f.toContinuousAddMonoidHom := rfl
@@ -872,18 +831,25 @@ instance addCommGroup : AddCommGroup (M →SL[σ₁₂] M₂) := fast_instance% 
 theorem toLinearMap_sub (f g : M →SL[σ₁₂] M₂) : (↑(f - g) : M →ₛₗ[σ₁₂] M₂) = f - g :=
   rfl
 
-@[deprecated (since := "2026-05-20")] protected alias sub_apply := _root_.sub_apply
-
-@[deprecated (since := "2026-05-20")] protected alias coe_sub := toLinearMap_sub
-
-@[deprecated (since := "2026-05-20")] alias coe_sub' := FunLike.coe_sub
-
 @[simp, norm_cast]
 theorem toContinuousAddMonoidHom_sub (f g : M →SL[σ₁₂] M₂) :
     (f - g).toContinuousAddMonoidHom =
       f.toContinuousAddMonoidHom - g.toContinuousAddMonoidHom := rfl
 
 end
+
+section toSpanSingleton
+
+variable [TopologicalSpace R] [IsTopologicalAddGroup M] [ContinuousSMul R M]
+
+theorem toSpanSingleton_neg (x : M) : toSpanSingleton R (-x) = -toSpanSingleton R x := by
+  ext; simp
+
+theorem toSpanSingleton_sub (x y : M) :
+    toSpanSingleton R (x - y) = toSpanSingleton R x - toSpanSingleton R y := by
+  ext; simp
+
+end toSpanSingleton
 
 @[simp]
 theorem comp_neg [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [IsTopologicalAddGroup M₂]
@@ -915,8 +881,6 @@ instance [IsTopologicalAddGroup M] : IntCast (M →L[R] M) where
   intCast z := z • (1 : M →L[R] M)
 
 instance instIsIntCastApply [IsTopologicalAddGroup M] : IsIntCastApplyEqSMul (M →L[R] M) where
-
-@[deprecated (since := "2026-05-20")] alias intCast_apply := _root_.intCast_apply_eq_smul
 
 instance ring [IsTopologicalAddGroup M] : Ring (M →L[R] M) := fast_instance% FunLike.compRing
 
@@ -1149,5 +1113,8 @@ def topDualPairing : (E →L[𝕜] 𝕜) →ₗ[𝕜] E →ₗ[𝕜] 𝕜 :=
 theorem topDualPairing_apply (v : E →L[𝕜] 𝕜)
     (x : E) : topDualPairing 𝕜 E v x = v x :=
   rfl
+
+lemma topDualPairing_injective : Function.Injective (topDualPairing 𝕜 E) :=
+  fun _ _ h ↦ ContinuousLinearMap.ext fun x ↦ congr($h x)
 
 end topDualPairing

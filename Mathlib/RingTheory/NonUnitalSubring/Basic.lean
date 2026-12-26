@@ -31,26 +31,20 @@ Notation used here:
 
 * `instance : CompleteLattice (NonUnitalSubring R)` : the complete lattice structure on the
   non-unital subrings.
-
 * `NonUnitalSubring.center` : the center of a non-unital ring `R`.
-
 * `NonUnitalSubring.closure` : non-unital subring closure of a set, i.e., the smallest
   non-unital subring that includes the set.
-
 * `NonUnitalSubring.gi` : `closure : Set M → NonUnitalSubring M` and coercion
   `coe : NonUnitalSubring M → Set M`
   form a `GaloisInsertion`.
 
 * `comap f B : NonUnitalSubring A` : the preimage of a non-unital subring `B` along the
   non-unital ring homomorphism `f`
-
 * `map f A : NonUnitalSubring B` : the image of a non-unital subring `A` along the
   non-unital ring homomorphism `f`.
 
 * `Prod A B : NonUnitalSubring (R × S)` : the product of non-unital subrings
-
 * `f.range : NonUnitalSubring B` : the range of the non-unital ring homomorphism `f`.
-
 * `eq_locus f g : NonUnitalSubring R` : given non-unital ring homomorphisms `f g : R →ₙ+* S`,
      the non-unital subring of `R` where `f x = g x`
 
@@ -68,7 +62,6 @@ non-unital subring
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -97,7 +90,6 @@ protected theorem sum_mem {R : Type*} [NonUnitalNonAssocRing R] (s : NonUnitalSu
   sum_mem h
 
 /-! ## top -/
-
 
 /-- The non-unital subring `R` of the ring `R`. -/
 instance : Top (NonUnitalSubring R) :=
@@ -140,7 +132,6 @@ variable {R : Type u} {S : Type v} {T : Type*}
   (s : NonUnitalSubring R)
 
 /-! ## comap -/
-
 
 /-- The preimage of a `NonUnitalSubring` along a ring homomorphism is a `NonUnitalSubring`. -/
 def comap {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
@@ -216,7 +207,7 @@ variable {R : Type u} {S : Type v} {T : Type*}
 /-! ## range -/
 
 /-- The range of a ring homomorphism, as a `NonUnitalSubring` of the target.
-See Note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocRing S]
     (f : R →ₙ+* S) : NonUnitalSubring S :=
   ((⊤ : NonUnitalSubring R).map f).copy (Set.range f) Set.image_univ.symm
@@ -225,11 +216,18 @@ def range {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssoc
 theorem coe_range : (f.range : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_range {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ ∃ x, f x = y :=
   Iff.rfl
 
+@[simp]
+theorem mem_range' {f : R →ₙ+* S} {y : S} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
+  Iff.rfl
+
 theorem range_eq_map (f : R →ₙ+* S) : f.range = NonUnitalSubring.map f ⊤ := by ext; simp
+
+@[simp]
+theorem range_id : (NonUnitalRingHom.id R).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem mem_range_self (f : R →ₙ+* S) (x : R) : f x ∈ f.range :=
   mem_range.mpr ⟨x, rfl⟩
@@ -252,7 +250,6 @@ section Order
 variable {R : Type u} [NonUnitalNonAssocRing R]
 
 /-! ## bot -/
-
 
 instance : Bot (NonUnitalSubring R) :=
   ⟨(0 : R →ₙ+* R).range⟩
@@ -484,18 +481,18 @@ theorem closure_eq_of_le {s : Set R} {t : NonUnitalSubring R} (h₁ : s ⊆ t) (
     closure s = t :=
   le_antisymm (closure_le.2 h₁) h₂
 
-/-- An induction principle for closure membership. If `p` holds for `0`, `1`, and all elements
-of `s`, and is preserved under addition, negation, and multiplication, then `p` holds for all
+/-- An induction principle for closure membership. If `motive` holds for `0`, `1`, and all elements
+of `s`, and is preserved under addition, negation, and multiplication, then `motive` holds for all
 elements of the closure of `s`. -/
 @[elab_as_elim]
-theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_closure hx)) (zero : p 0 (zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (neg : ∀ x hx, p x hx → p (-x) (neg_mem hx))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    {x} (hx : x ∈ closure s) : p x hx :=
+theorem closure_induction {s : Set R} {motive : (x : R) → x ∈ closure s → Prop}
+    (mem : ∀ x hx, motive x (subset_closure hx)) (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (neg : ∀ x hx, motive x hx → motive (-x) (neg_mem hx))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    {x} (hx : x ∈ closure s) : motive x hx :=
   let K : NonUnitalSubring R :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, mul _ _ _ _ hpx hpy⟩
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       neg_mem' := fun ⟨_, hpx⟩ ↦ ⟨_, neg _ _ hpx⟩
@@ -504,20 +501,25 @@ theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
 
 /-- An induction principle for closure membership, for predicates with two arguments. -/
 @[elab_as_elim]
-theorem closure_induction₂ {s : Set R} {p : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_closure hx) (subset_closure hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (neg_left : ∀ x y hx hy, p x y hx hy → p (-x) y (neg_mem hx) hy)
-    (neg_right : ∀ x y hx hy, p x y hx hy → p x (-y) hx (neg_mem hy))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
+theorem closure_induction₂ {s : Set R} {motive : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_closure hx) (subset_closure hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (neg_left : ∀ x y hx hy, motive x y hx hy → motive (-x) y (neg_mem hx) hy)
+    (neg_right : ∀ x y hx hy, motive x y hx hy → motive x (-y) hx (neg_mem hy))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
     {x y : R} (hx : x ∈ closure s) (hy : y ∈ closure s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using closure_induction with
   | mem z hz => induction hx using closure_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
@@ -742,9 +744,11 @@ variable {R : Type u} {S : Type v} [NonUnitalNonAssocRing R] [NonUnitalNonAssocR
 
 open NonUnitalSubring
 
-/-- Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
+/--
+Restriction of a ring homomorphism to its range interpreted as a `NonUnitalSubring`.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def rangeRestrict (f : R →ₙ+* S) : R →ₙ+* f.range :=
   NonUnitalRingHom.codRestrict f f.range fun x => ⟨x, rfl⟩
 

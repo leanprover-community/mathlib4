@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Shift.Basic
 public import Mathlib.Data.Int.Cast.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Differential objects in a category.
 
@@ -25,7 +22,6 @@ on differential objects.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory.Limits
 
@@ -248,7 +244,6 @@ end ConcreteCategory
 end DifferentialObject
 
 /-! The category of differential objects itself has a shift functor. -/
-
 
 namespace DifferentialObject
 

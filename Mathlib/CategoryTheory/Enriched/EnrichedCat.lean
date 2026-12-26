@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The bicategory of `V`-enriched categories
 
@@ -23,7 +20,6 @@ category `V`.
 -/
 
 @[expose] public section
-
 
 universe w v u u₁ u₂ u₃
 

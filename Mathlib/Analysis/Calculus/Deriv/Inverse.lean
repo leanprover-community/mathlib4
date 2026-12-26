@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Inverse function theorem - the easy half
 
@@ -29,7 +26,6 @@ derivative, inverse function
 -/
 
 public section
-
 
 universe u v
 

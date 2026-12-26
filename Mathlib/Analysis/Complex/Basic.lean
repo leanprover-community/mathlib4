@@ -25,21 +25,20 @@ This file registers `ℂ` as a normed field, expresses basic properties of the n
 on the real vector space structure of `ℂ`. Notably, it defines the following functions in the
 namespace `Complex`.
 
-|Name              |Type         |Description                                             |
-|------------------|-------------|--------------------------------------------------------|
-|`equivRealProdCLM`|ℂ ≃L[ℝ] ℝ × ℝ|The natural `ContinuousLinearEquiv` from `ℂ` to `ℝ × ℝ` |
-|`reCLM`           |ℂ →L[ℝ] ℝ    |Real part function as a `ContinuousLinearMap`           |
-|`imCLM`           |ℂ →L[ℝ] ℝ    |Imaginary part function as a `ContinuousLinearMap`      |
-|`ofRealCLM`       |ℝ →L[ℝ] ℂ    |Embedding of the reals as a `ContinuousLinearMap`       |
-|`ofRealLI`        |ℝ →ₗᵢ[ℝ] ℂ   |Embedding of the reals as a `LinearIsometry`            |
-|`conjCLE`         |ℂ ≃L[ℝ] ℂ    |Complex conjugation as a `ContinuousLinearEquiv`        |
-|`conjLIE`         |ℂ ≃ₗᵢ[ℝ] ℂ   |Complex conjugation as a `LinearIsometryEquiv`          |
+|Name              |Type           |Description                                             |
+|------------------|---------------|--------------------------------------------------------|
+|`equivRealProdCLM`|`ℂ ≃L[ℝ] ℝ × ℝ`|The natural `ContinuousLinearEquiv` from `ℂ` to `ℝ × ℝ` |
+|`reCLM`           |`ℂ →L[ℝ] ℝ`    |Real part function as a `ContinuousLinearMap`           |
+|`imCLM`           |`ℂ →L[ℝ] ℝ`    |Imaginary part function as a `ContinuousLinearMap`      |
+|`ofRealCLM`       |`ℝ →L[ℝ] ℂ`    |Embedding of the reals as a `ContinuousLinearMap`       |
+|`ofRealLI`        |`ℝ →ₗᵢ[ℝ] ℂ`   |Embedding of the reals as a `LinearIsometry`            |
+|`conjCLE`         |`ℂ ≃L[ℝ] ℂ`    |Complex conjugation as a `ContinuousLinearEquiv`        |
+|`conjLIE`         |`ℂ ≃ₗᵢ[ℝ] ℂ`   |Complex conjugation as a `LinearIsometryEquiv`          |
 
 We also register the fact that `ℂ` is an `RCLike` field.
 -/
 
 @[expose] public section
-
 
 assert_not_exists Absorbs
 
@@ -233,7 +232,7 @@ theorem dist_conj_comm (z w : ℂ) : dist (conj z) w = dist z (conj w) := by
   rw [← dist_conj_conj, conj_conj]
 
 theorem nnDist_conj_comm (z w : ℂ) : nnDist (conj z) w = nnDist z (conj w) :=
-  Subtype.ext <| dist_conj_comm _ _
+  Nonneg.ext <| dist_conj_comm _ _
 
 @[deprecated (since := "2026-11-07")] alias nndist_conj_comm := nnDist_conj_comm
 
@@ -253,9 +252,11 @@ theorem ringHom_eq_id_or_conj_of_continuous {f : ℂ →+* ℂ} (hf : Continuous
 /-- The complex-conjugation function from `ℂ` to itself is a continuous `ℝ`-algebra isomorphism. -/
 def conjCAE : ℂ ≃A[ℝ] ℂ := { conjAe, conjLIE.toContinuousLinearEquiv with }
 
-/-- Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
+/--
+Continuous linear equiv version of the conj function, from `ℂ` to `ℂ`.
 
-This is an abbreviation for `conjCAE` coerced to a continuous linear map. -/
+This is an abbreviation for `conjCAE` coerced to a continuous linear map.
+-/
 abbrev conjCLE : ℂ ≃L[ℝ] ℂ := conjCAE.toContinuousLinearEquiv
 
 @[simp] lemma conjLIE_toCLE : conjLIE.toContinuousLinearEquiv = conjCLE := rfl
@@ -313,7 +314,7 @@ lemma _root_.Filter.Tendsto.ofReal {α : Type*} {l : Filter α} {f : α → ℝ}
 
 /-- The only continuous ring homomorphism from `ℝ` to `ℂ` is the identity. -/
 theorem ringHom_eq_ofReal_of_continuous {f : ℝ →+* ℂ} (h : Continuous f) : f = ofRealHom := by
-  convert!
+  exact
     congr_arg AlgHom.toRingHom <|
       Subsingleton.elim (AlgHom.mk' f <| map_real_smul f h) (Algebra.ofId ℝ ℂ)
 
@@ -416,7 +417,7 @@ def _root_.RCLike.complexLinearIsometryEquiv {𝕜 : Type*} [RCLike 𝕜]
     (h : RCLike.im (RCLike.I : 𝕜) = 1) : 𝕜 ≃ₗᵢ[ℝ] ℂ where
   map_smul' _ _ := by simp [RCLike.smul_re, RCLike.smul_im, ofReal_mul]; ring
   norm_map' _ := by
-    rw [← sq_eq_sq₀ (by positivity) (by positivity), ← normSq_eq_norm_sq, ← RCLike.normSq_eq_def',
+    rw [← sq_eq_sq₀ (by positivity) (by positivity), ← normSq_eq_norm_sq, ← RCLike.normSq_eq_def,
       RCLike.normSq_apply]
     simp [normSq_add]
   __ := RCLike.complexRingEquiv h
@@ -569,7 +570,6 @@ We do not have this problem with `ofReal` and `conj`, although we repeat them an
 discoverability and to avoid the need to unify `𝕜`.
 -/
 
-
 section tsum
 
 variable {α : Type*} {L : SummationFilter α}
@@ -626,7 +626,7 @@ section slitPlane
 
 open scoped ComplexOrder
 
-/-- The *slit plane* is the complex plane with the closed negative real axis removed. -/
+/-- The _slit plane_ is the complex plane with the closed negative real axis removed. -/
 def slitPlane : Set ℂ := {z | 0 < z.re ∨ z.im ≠ 0}
 
 lemma mem_slitPlane_iff {z : ℂ} : z ∈ slitPlane ↔ 0 < z.re ∨ z.im ≠ 0 := Set.mem_ofPred
@@ -637,7 +637,7 @@ lemma mem_slitPlane_or_neg_mem_slitPlane {z : ℂ} (hz : z ≠ 0) :
   rw [mem_slitPlane_iff, mem_slitPlane_iff]
   rw [ne_eq, Complex.ext_iff] at hz
   push Not at hz
-  simp_all only [ne_eq, zero_re, zero_im, neg_re, Left.neg_pos_iff, neg_im, neg_eq_zero]
+  simp only [ne_eq, neg_re, Left.neg_pos_iff, neg_im, neg_eq_zero]
   by_contra! contra
   exact hz (le_antisymm contra.1.1 contra.2.1) contra.1.2
 
@@ -697,6 +697,30 @@ lemma subset_slitPlane_iff_of_subset_sphere {r : ℝ} {s : Set ℂ} (hs : s ⊆ 
   have : ‖z‖ = r := by simpa using hs hzs
   simpa [← this, ← norm_neg z ▸ eq_coe_norm_of_nonneg (neg_nonneg.mpr hz)]
 
+lemma mem_slitPlane_iff_neg_norm_lt_re {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
+  rw [mem_slitPlane_iff]
+  cases le_or_gt z.re 0 with
+  | inl hle =>
+    rw [neg_lt_iff_pos_add, ← neg_lt_iff_pos_add',
+      ← sq_lt_sq₀ (neg_nonneg_of_nonpos hle) (norm_nonneg z), Complex.sq_norm, normSq_apply]
+    simp [hle.not_gt, ← sq, sq_pos_iff]
+  | inr hgt =>
+    simp [hgt, (neg_nonpos_of_nonneg (norm_nonneg z)).trans_lt]
+
+lemma mem_slitPlane_iff_norm_sub_one_lt {z : ℂ} : z ∈ slitPlane ↔ ‖z - 1‖ < ‖z‖ + 1 := by
+  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_neg_norm_lt_re]
+  simp [add_sq, Complex.sq_norm, normSq_apply]
+  grind
+
+/-- The ratio `z / w` belongs to the slit plane iff `z` and `w` don't point in opposite directions,
+i.e., iff the triangle inequality `‖z - w‖ ≤ ‖z‖ + ‖w‖` is strict. -/
+lemma div_mem_slitPlane_iff_norm_sub_lt_add {z w : ℂ} :
+    z / w ∈ slitPlane ↔ ‖z - w‖ < ‖z‖ + ‖w‖ := by
+  rcases eq_or_ne w 0 with rfl | hw₀
+  · simp
+  · rw [mem_slitPlane_iff_norm_sub_one_lt, div_sub_one hw₀, norm_div]
+    simp [field]
+
 end slitPlane
 
 lemma _root_.IsCompact.reProdIm {s t : Set ℝ} (hs : IsCompact s) (ht : IsCompact t) :
@@ -704,6 +728,34 @@ lemma _root_.IsCompact.reProdIm {s t : Set ℝ} (hs : IsCompact s) (ht : IsCompa
   equivRealProdCLM.toHomeomorph.isCompact_preimage.2 (hs.prod ht)
 
 end Complex
+
+section ContinuousRealPart
+
+instance (priority := 900) ContinuousConstSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousConstSMul ℂ E] :
+    ContinuousConstSMul ℝ E :=
+  IsScalarTower.continuousConstSMul ℝ ℂ E
+
+instance (priority := 900) ContinuousSMul.complexToReal {E : Type*} [TopologicalSpace E]
+    [MulAction ℂ E] [SMul ℝ E] [IsScalarTower ℝ ℂ E] [ContinuousSMul ℂ E] :
+    ContinuousSMul ℝ E :=
+  IsScalarTower.continuousSMul ℂ
+
+open scoped ComplexStarModule
+
+variable {M : Type*} [AddCommGroup M] [StarAddMonoid M] [Module ℂ M] [StarModule ℂ M]
+  [TopologicalSpace M] [ContinuousConstSMul ℂ M] [ContinuousStar M]
+
+@[fun_prop]
+theorem continuous_realPart [ContinuousAdd M] : Continuous (ℜ : M → selfAdjoint M) :=
+  continuous_selfAdjointPart ℝ M
+
+@[fun_prop]
+theorem continuous_imaginaryPart [ContinuousSub M] : Continuous (ℑ : M → selfAdjoint M) := by
+  simp_rw [continuous_induced_rng, Function.comp_def, imaginaryPart_apply_coe]
+  fun_prop
+
+end ContinuousRealPart
 
 section realPart_imaginaryPart
 

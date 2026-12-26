@@ -30,7 +30,8 @@ import Mathlib.RingTheory.Noetherian.Nilpotent
 
 ## References
 
-* [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 -/
 
 public section
@@ -65,7 +66,7 @@ variable [IsSemiprimaryRing R]
   induction n generalizing M with
   | zero => rw [Jac.pow_zero, Ideal.one_eq_top] at hn; exact this (le_top.trans hn)
   | succ n ih => ?_
-  obtain _ | n := n
+  obtain - | n := n
   · rw [Jac.pow_one] at hn; exact this hn
   refine h1 _ (ih _ ?_) (ih _ ?_)
   · rwa [← Submodule.annihilator_top, Submodule.le_annihilator_iff, Jac.pow_succ,
@@ -138,11 +139,11 @@ theorem isArtinianRing_iff_isFiniteLength : IsArtinianRing R ↔ IsFiniteLength 
     fun h ↦ (isFiniteLength_iff_isNoetherian_isArtinian.mp h).2⟩
 
 @[stacks 00JB "A ring is Artinian if and only if it has finite length as a module over itself.
-**Any such ring is both Artinian and Noetherian.**"]
+*Any such ring is both Artinian and Noetherian.*"]
 instance [IsArtinianRing R] : IsNoetherianRing R := ((IsArtinianRing.tfae R R).out 3 2).mp ‹_›
 
 /-- A finitely generated Artinian module over a commutative ring is Noetherian. This is not
-necessarily the case over a noncommutative ring, see https://mathoverflow.net/a/61700. -/
+necessarily the case over a noncommutative ring, see {url}`https://mathoverflow.net/a/61700`. -/
 theorem isNoetherian_of_finite_isArtinian {R} [CommRing R] [Module R M]
     [Module.Finite R M] [IsArtinian R M] : IsNoetherian R M := by
   obtain ⟨s, fin, span⟩ := Submodule.fg_def.mp (Module.finite_def.mp ‹_›)

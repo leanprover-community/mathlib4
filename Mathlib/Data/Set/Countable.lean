@@ -37,7 +37,8 @@ variable {α : Type u} {β : Type v} {γ : Type w} {ι : Sort x}
 
 namespace Set
 
-/-- A set `s` is countable if the corresponding subtype is countable,
+/--
+A set `s` is countable if the corresponding subtype is countable,
 i.e., there exists an injective map `f : s → ℕ`.
 
 Note that this is an abbreviation, so `hs : Set.Countable s` in the proof context
@@ -93,7 +94,7 @@ lemma range_enumerateCountable_subset {s : Set α} (h : s.Countable) (default : 
   refine range_subset_iff.mpr (fun n ↦ ?_)
   rw [enumerateCountable]
   match @decode s (Countable.toEncodable h) n with
-  | none => exact mem_insert _ _
+  | none => exact mem_insert_self _ _
   | some val => simp
 
 lemma range_enumerateCountable_of_mem {s : Set α} (h : s.Countable) {default : α}

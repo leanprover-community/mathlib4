@@ -14,11 +14,10 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import Mathlib.RingTheory.PowerSeries.Trunc
 
-
 /-!
 # Laurent Series
 
-In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an *arbitrary*
+In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an _arbitrary_
 type with a zero. They are denoted `R⸨X⸩`.
 
 ## Main Definitions
@@ -43,6 +42,7 @@ type with a zero. They are denoted `R⸨X⸩`.
 * Basic properties of Hasse derivatives
 
 ### About the `X`-Adic valuation:
+
 * The (integral) valuation of a power series is the order of the first non-zero coefficient, see
   `LaurentSeries.intValuation_le_iff_coeff_lt_eq_zero`.
 * The valuation of a Laurent series is the order of the first non-zero coefficient, see
@@ -76,8 +76,8 @@ type with a zero. They are denoted `R⸨X⸩`.
   that it is complete and contains `K⟮X⟯` as a dense subspace. The isomorphism is the
   comparison equivalence, expressing the mathematical idea that the completion "is unique". It is
   `LaurentSeries.comparePkg`.
-* For applications to `K⟦X⟧` it is actually more handy to use the *inverse* of the above
-  equivalence: `LaurentSeries.LaurentSeriesAlgEquiv` is the *topological, algebra equivalence*
+* For applications to `K⟦X⟧` it is actually more handy to use the _inverse_ of the above
+  equivalence: `LaurentSeries.LaurentSeriesAlgEquiv` is the _topological, algebra equivalence_
   `K⸨X⸩ ≃ₐ[K] RatFuncAdicCompl K`.
 * In order to compare `K⟦X⟧` with the valuation subring in the `X`-adic completion of
   `K⟮X⟯` we consider its alias `LaurentSeries.powerSeries_as_subring` as a subring of `K⸨X⸩`,
@@ -497,7 +497,6 @@ end RatFunc
 
 namespace LaurentSeries
 
-
 open IsDedekindDomain.HeightOneSpectrum PowerSeries RatFunc WithZero
 
 instance valued : Valued K⸨X⸩ ℤᵐ⁰ := Valued.mk' ((PowerSeries.idealX K).valuation _)
@@ -897,7 +896,6 @@ theorem coe_range_dense : DenseRange ((↑) : K⟮X⟯ → K⸨X⸩) := by
   rw [uniformity_eq_comap_neg_add_nhds_zero] at hV
   obtain ⟨T, hT₀, hT₁⟩ := hV
   obtain ⟨γ, hγ⟩ := Valued.mem_nhds_zero.mp hT₀
-  have := embedding γ.val
   obtain ⟨P, hP⟩ := exists_ratFunc_val_lt f
     <| γ.map (embedding (f := ((valued K).v : K⸨X⸩ →*₀ ℤᵐ⁰)))
   use P
@@ -1215,7 +1213,7 @@ lemma algebraMap_C_mem_adicCompletionIntegers (x : K) :
       adicCompletionIntegers K⟮X⟯ (idealX K) := by
   have : HahnSeries.C x = ofPowerSeries ℤ K (PowerSeries.C x) := by
     simp [C_apply, ofPowerSeries_C]
-  simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this]
+  simp only [RingHom.comp_apply, this]
   apply LaurentSeriesRingEquiv_mem_valuationSubring
 
 instance : Algebra K ((idealX K).adicCompletionIntegers K⟮X⟯) :=

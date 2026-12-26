@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Sieves.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functoriality of presieves and sieves
 
@@ -30,7 +27,6 @@ presieve, sieve, functor, pullback, pushforward
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -192,8 +188,8 @@ variable {E : Type u₃} [Category.{v₃} E] (G : D ⥤ E)
 theorem arrows_generate_map_eq_functorPushforward {s : Presieve X} :
     (generate (s.map F)).arrows = s.functorPushforward F := by
   refine funext fun Z ↦ funext fun u ↦ propext ⟨?_, ?_⟩
-  · rintro ⟨_, _, _, ⟨hu⟩, rfl⟩; exact ⟨_, _, _, hu, rfl⟩
-  · rintro ⟨_, _, _, hu, rfl⟩; exact ⟨_, _, _, ⟨hu⟩, rfl⟩
+  · rintro ⟨-, -, -, ⟨hu⟩, rfl⟩; exact ⟨_, _, _, hu, rfl⟩
+  · rintro ⟨_, _, -, hu, rfl⟩; exact ⟨_, _, _, ⟨hu⟩, rfl⟩
 
 /--
 If `R` is a sieve, then the `CategoryTheory.Presieve.functorPullback` of `R` is actually a sieve.
@@ -431,9 +427,7 @@ lemma functorPushforward_ofObjects_le
 
 end Functor
 
-
 end Sieve
-
 
 lemma Presieve.functorPullback_arrows {X : C} (S : Sieve (F.obj X)) :
     Presieve.functorPullback F S.arrows = Sieve.functorPullback F S :=

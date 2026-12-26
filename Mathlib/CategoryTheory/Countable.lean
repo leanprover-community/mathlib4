@@ -60,7 +60,7 @@ instance : CountableCategory (ObjAsType α) where
 noncomputable def objAsTypeEquiv : ObjAsType α ≌ α :=
   (inducedFunctor (equivShrink.{0} α).symm).asEquivalence
 
-/-- A countable category `α` is equivalent to a *small* category with objects in `Type`. -/
+/-- A countable category `α` is equivalent to a _small_ category with objects in `Type`. -/
 def HomAsType := ShrinkHoms (ObjAsType α)
 
 instance : LocallySmall.{0} (ObjAsType α) where

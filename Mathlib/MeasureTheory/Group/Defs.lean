@@ -12,13 +12,13 @@ public import Mathlib.MeasureTheory.Group.Arithmetic
 
 In this file we define typeclasses for measures invariant under (scalar) multiplication.
 
-- `MeasureTheory.SMulInvariantMeasure M α μ`
+* `MeasureTheory.SMulInvariantMeasure M α μ`
   says that the measure `μ` is invariant under scalar multiplication by `c : M`;
-- `MeasureTheory.VAddInvariantMeasure M α μ` is the additive version of this typeclass;
-- `MeasureTheory.Measure.IsMulLeftInvariant μ`, `MeasureTheory.Measure.IsMulRightInvariant μ`
+* `MeasureTheory.VAddInvariantMeasure M α μ` is the additive version of this typeclass;
+* `MeasureTheory.Measure.IsMulLeftInvariant μ`, `MeasureTheory.Measure.IsMulRightInvariant μ`
   say that the measure `μ` is invariant under multiplication on the left and on the right,
   respectively.
-- `MeasureTheory.Measure.IsAddLeftInvariant μ`, `MeasureTheory.Measure.IsAddRightInvariant μ`
+* `MeasureTheory.Measure.IsAddLeftInvariant μ`, `MeasureTheory.Measure.IsAddRightInvariant μ`
   are the additive versions of these typeclasses.
 
 For basic facts about the first two typeclasses, see `Mathlib/MeasureTheory/Group/Action`.
@@ -49,7 +49,7 @@ namespace MeasureTheory
 measurable set `s : Set α` and `c : M`, the measure of its preimage under `fun x => c +ᵥ x` is equal
 to the measure of `s`. -/
 class VAddInvariantMeasure (M α : Type*) [VAdd M α] {_ : MeasurableSpace α} (μ : Measure α) :
-  Prop where
+    Prop where
   measure_preimage_vadd : ∀ (c : M) ⦃s : Set α⦄, MeasurableSet s → μ ((fun x => c +ᵥ x) ⁻¹' s) = μ s
 
 /-- A measure `μ : Measure α` is invariant under a multiplicative action of `M` on `α` if for any
@@ -57,7 +57,7 @@ measurable set `s : Set α` and `c : M`, the measure of its preimage under `fun 
 to the measure of `s`. -/
 @[to_additive, mk_iff smulInvariantMeasure_iff]
 class SMulInvariantMeasure (M α : Type*) [SMul M α] {_ : MeasurableSpace α} (μ : Measure α) :
-  Prop where
+    Prop where
   measure_preimage_smul : ∀ (c : M) ⦃s : Set α⦄, MeasurableSet s → μ ((fun x => c • x) ⁻¹' s) = μ s
 
 attribute [to_additive] smulInvariantMeasure_iff

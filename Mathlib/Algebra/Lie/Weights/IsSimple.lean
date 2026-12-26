@@ -53,7 +53,7 @@ lemma corootSubmodule_le (I : LieIdeal K L) {α : Weight K H L}
   have : (⟨a.val, a.property⟩ : H) ∈ corootSpace α := ha
   rw [mem_corootSpace] at this
   refine (Submodule.span_le.mpr ?_) this
-  rintro _ ⟨y, hy, _, -, rfl⟩
+  rintro - ⟨y, hy, -, -, rfl⟩
   exact lie_mem_left K L I y _ (hα hy)
 
 /-- The set of roots whose root space is contained in a given Lie ideal. -/
@@ -105,10 +105,12 @@ lemma rootSpan_mem_invtRootSubmodule (I : LieIdeal K L) :
     ← RootPairing.root_reflectionPerm]
   exact Submodule.subset_span ⟨_, (I.reflectionPerm_mem_rootSet_iff α β).mpr hα, rfl⟩
 
-/-- The invariant root submodule corresponding to a Lie ideal.
+/--
+The invariant root submodule corresponding to a Lie ideal.
 
 Given a Lie ideal `I`, this produces an invariant root submodule by taking the span of all
-roots whose root spaces are contained in `I`. -/
+roots whose root spaces are contained in `I`.
+-/
 noncomputable def toInvtRootSubmodule (I : LieIdeal K L) :
     (rootSystem H).invtRootSubmodule :=
   ⟨I.rootSpan, I.rootSpan_mem_invtRootSubmodule⟩
@@ -200,7 +202,7 @@ lemma mem_rootSet_of_mem_rootSpan (I : LieIdeal K L)
   have hα_nz := H.isNonZero_coe_root α
   have : I.rootSpan ≤ LinearMap.ker (Dual.eval K H (coroot (α : Weight K H L))) := by
     rw [LieIdeal.rootSpan, Submodule.span_le]
-    rintro _ ⟨γ, hγ, rfl⟩
+    rintro - ⟨γ, hγ, rfl⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, Dual.eval_apply, rootSystem_root_apply]
     exact I.rootSet_apply_coroot_eq_zero_of_notMem_rootSet hγ hα_not
   have := LinearMap.mem_ker.mp (this hα_span)
@@ -440,11 +442,13 @@ private theorem invtSubmoduleToLieIdeal_aux (hm_α : m_α ∈ sl2SubmoduleOfRoot
 
 end aux
 
-/-- Constructs a Lie ideal from an invariant submodule of the dual space of a Cartan subalgebra.
+/--
+Constructs a Lie ideal from an invariant submodule of the dual space of a Cartan subalgebra.
 
 Given a submodule `q` of the dual space `Dual K H` that is invariant under all root reflections,
 this produces a Lie ideal by taking the sum of all `sl₂` subalgebras corresponding to roots
-whose linear forms lie in `q`. -/
+whose linear forms lie in `q`.
+-/
 noncomputable def invtSubmoduleToLieIdeal (q : Submodule K (Dual K H))
     (hq : ∀ i, q ∈ End.invtSubmodule ((rootSystem H).reflection i)) : LieIdeal K L where
   __ := ⨆ α : {α : Weight K H L // ↑α ∈ q ∧ α.IsNonZero}, sl2SubmoduleOfRoot α.property.2

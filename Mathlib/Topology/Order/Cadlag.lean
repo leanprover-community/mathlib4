@@ -13,10 +13,10 @@ import Mathlib.Topology.MetricSpace.Bounded
 
 /-! # Càdlàg functions
 
-This file defines *càdlàg functions*, i.e. right-continuous functions with left limits. These
+This file defines _càdlàg functions_, i.e. right-continuous functions with left limits. These
 are for instance a common hypothesis made on stochastic processes.
 
-Using the `to_dual` machinery we also define *càglàd functions* (left-continuous with right limits).
+Using the `to_dual` machinery we also define _càglàd functions_ (left-continuous with right limits).
 -/
 
 @[expose] public section
@@ -36,8 +36,8 @@ variable [Preorder X] [TopologicalSpace Y]
 
 /- TODO: Cannot tag this with `fun_prop` because it fails when tagging a lemma
 because of `to_dual`. -/
-/-- A function `f` is *right-continuous* if for any `a`, `f x → f a` when `x → a` and `x > a`. -/
-@[to_dual /-- A function `f` is *left-continuous* if for any `a`, `f x → f a` when `x → a`
+/-- A function `f` is _right-continuous_ if for any `a`, `f x → f a` when `x → a` and `x > a`. -/
+@[to_dual /-- A function `f` is _left-continuous_ if for any `a`, `f x → f a` when `x → a`
 and `x < a`. -/]
 def IsRightContinuous (f : X → Y) :=
   ∀ a, ContinuousWithinAt f (Set.Ioi a) a
@@ -104,9 +104,9 @@ section IsRightContinuousOn
 
 variable {s t : Set X}
 
-/-- A function `f` is *right-continuous on* a set `s` if for any `a ∈ s`, `f x → f a` when
+/-- A function `f` is _right-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a` when
 `x → a` with `x ∈ s` and `x > a`. -/
-@[to_dual /-- A function `f` is *left-continuous on* a set `s` if for any `a ∈ s`, `f x → f a`
+@[to_dual /-- A function `f` is _left-continuous on_ a set `s` if for any `a ∈ s`, `f x → f a`
 when `x → a` with `x ∈ s` and `x < a`. -/]
 def IsRightContinuousOn (f : X → Y) (s : Set X) : Prop :=
   ∀ a ∈ s, ContinuousWithinAt f (s ∩ Ioi a) a
@@ -224,12 +224,12 @@ lemma IsRightContinuousOn.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul
 
 end IsRightContinuousOn
 
-/-- A function is *càglàd* if it is left-continuous and has right limits. -/
+/-- A function is _càglàd_ if it is left-continuous and has right limits. -/
 structure IsCaglad (f : X → Y) : Prop where
   isLeftContinuous : IsLeftContinuous f
   tendsto_nhdsGT : ∀ x, ∃ l, Tendsto f (𝓝[>] x) (𝓝 l)
 
-/-- A function is *càdlàg* if it is right-continuous and has left limits. -/
+/-- A function is _càdlàg_ if it is right-continuous and has left limits. -/
 @[to_dual existing]
 structure IsCadlag (f : X → Y) : Prop where
   isRightContinuous : IsRightContinuous f
@@ -270,10 +270,23 @@ lemma IsCadlag.mul [Mul Y] [ContinuousMul Y] (hf : IsCadlag f) (hg : IsCadlag g)
     IsCadlag (f * g) :=
   hf.continuous_comp₂ hg continuous_mul
 
-@[to_additive (attr := to_fun (attr := to_dual)) sub]
-lemma IsCadlag.div' [Div Y] [ContinuousDiv Y] (hf : IsCadlag f) (hg : IsCadlag g) :
+@[to_additive (attr := to_fun (attr := to_dual))]
+lemma IsCadlag.div [Div Y] [ContinuousDiv Y] (hf : IsCadlag f) (hg : IsCadlag g) :
     IsCadlag (f / g) :=
   hf.continuous_comp₂ hg continuous_div'
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.sub]
+alias IsCaglad.div' := IsCaglad.div
+
+@[to_dual existing, deprecated (since := "2026-11-23"), to_additive existing _root_.IsCadlag.sub]
+alias IsCadlag.div' := IsCadlag.div
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.IsCaglad.fun_sub]
+alias IsCaglad.fun_div' := IsCaglad.fun_div
+
+@[to_dual existing, deprecated (since := "2026-11-23"),
+  to_additive existing _root_.IsCadlag.fun_sub]
+alias IsCadlag.fun_div' := IsCadlag.fun_div
 
 @[to_fun (attr := to_dual (attr := to_additive))]
 lemma IsCadlag.const_smul {R : Type*} [SMul R Y] [ContinuousConstSMul R Y] (c : R)
@@ -318,7 +331,7 @@ lemma IsRightContinuousOn.separableSpace_image [OrderTopology X] [SecondCountabl
   refine ⟨Subtype.val ⁻¹' (f '' d), (hdc.image _).preimage Subtype.val_injective, ?_⟩
   rw [Subtype.dense_iff, Subtype.image_preimage_coe,
     Set.inter_eq_self_of_subset_right (Set.image_mono hds)]
-  rintro _ ⟨x, hxs, rfl⟩
+  rintro - ⟨x, hxs, rfl⟩
   refine closure_mono (s := f '' (d ∩ Set.Ici x)) (Set.image_mono Set.inter_subset_left) ?_
   exact ((isRightContinuousOn_iff_continuousWithinAt_inter_Ici.1 hf x hxs).mono
     (Set.inter_subset_inter_left _ hds)).mem_closure_image (hd x hxs)
@@ -345,7 +358,7 @@ lemma IsCadlag.isLocallyBounded (hf : IsCadlag f) (x : X) : ∃ t ∈ 𝓝 x, Is
     Metric.exists_isBounded_image_of_tendsto (hf.isRightContinuous x).tendsto
   refine ⟨A ∩ B, inter_mem hA hB, ?_⟩
   apply ((hAW.union hBR).union (isBounded_singleton (x := f x))).subset
-  rintro _ ⟨y, ⟨hyL, hyR⟩ , rfl⟩
+  rintro - ⟨y, ⟨hyL, hyR⟩ , rfl⟩
   rcases lt_trichotomy y x with (hlt | heq | hgt)
   · grind [hW hlt]
   · grind

@@ -18,7 +18,6 @@ In this file we prove the following theorems:
 
 * `IsGδ.setOfPred_irrational`, `dense_irrational`, `eventually_residual_irrational`: irrational
   numbers form a dense Gδ set;
-
 * `Irrational.eventually_forall_le_dist_cast_div`,
   `Irrational.eventually_forall_le_dist_cast_div_of_denom_le`;
   `Irrational.eventually_forall_le_dist_cast_rat_of_denom_le`: a sufficiently small neighborhood of
@@ -34,7 +33,6 @@ irrational, residual
 
 public section
 
-
 open Set Filter Metric
 
 open Filter Topology
@@ -44,11 +42,10 @@ protected theorem IsGδ.setOfPred_irrational : IsGδ { x | Irrational x } :=
 
 @[deprecated (since := "2026-07-09")] alias IsGδ.setOf_irrational := IsGδ.setOfPred_irrational
 
-
 theorem dense_irrational : Dense { x : ℝ | Irrational x } := by
   refine Real.isTopologicalBasis_Ioo_rat.dense_iff.2 ?_
   simp only [mem_iUnion, mem_singleton_iff, exists_prop, forall_exists_index, and_imp]
-  rintro _ a b hlt rfl _
+  rintro - a b hlt rfl -
   rw [inter_comm]
   exact exists_irrational_btwn (Rat.cast_lt.2 hlt)
 

@@ -22,6 +22,7 @@ and the integers modulo powers of `p`, `ℤ/p^nℤ`, implemented as `ZMod (p^n)`
 We show that `ℤ_[p]` has a ring homomorphism to `ℤ/p^nℤ` for each `n`.
 The case for `n = 1` is handled separately, since it is used in the general construction
 and we may want to use it without the `^1` getting in the way.
+
 * `PadicInt.toZMod`: ring homomorphism to `ℤ/pℤ`, implemented as `ZMod p`.
 * `PadicInt.toZModPow`: ring homomorphism to `ℤ/p^nℤ`, implemented as `ZMod (p^n)`.
 * `PadicInt.ker_toZMod` / `PadicInt.ker_toZModPow`: the kernels of these maps are the ideals
@@ -31,6 +32,7 @@ and we may want to use it without the `^1` getting in the way.
 We also establish the universal property of `ℤ_[p]` as a projective limit.
 Given a family of compatible ring homomorphisms `f_k : R → ℤ/p^nℤ`,
 there is a unique limit `R → ℤ_[p]`
+
 * `PadicInt.lift`: the limit function
 * `PadicInt.lift_spec` / `PadicInt.lift_unique`: the universal property
 
@@ -41,7 +43,6 @@ The constructions of the ring homomorphisms go through an auxiliary constructor
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -54,7 +55,6 @@ variable {p : ℕ} [hp_prime : Fact p.Prime]
 section RingHoms
 
 /-! ### Ring homomorphisms to `ZMod p` and `ZMod (p ^ n)` -/
-
 
 variable (p) (r : ℚ)
 
@@ -254,7 +254,7 @@ lemma zmodRepr_natCast_of_lt {n : ℕ} (hn : n < p) :
 lemma zmodRepr_natCast_ofNat {n : ℕ} (hn : ofNat(n) < p) :
     zmodRepr (ofNat(n) : ℤ_[p]) = ofNat(n) := by
   convert zmodRepr_natCast_of_lt hn
-  rcases n with _ | _ | n <;> simp
+  rcases n with - | - | n <;> simp
 
 lemma zmodRepr_units_ne_zero (x : ℤ_[p]ˣ) : x.val.zmodRepr ≠ 0 := by
   rw [ne_eq, zmodRepr_eq_zero_iff_dvd]
@@ -305,7 +305,8 @@ def toZMod : ℤ_[p] →+* ZMod p :=
       rw [← maximalIdeal_eq_span_p]
       exact zmod_congr_of_sub_mem_max_ideal)
 
-/-- `z - (toZMod z : ℤ_[p])` is contained in the maximal ideal of `ℤ_[p]`, for every `z : ℤ_[p]`.
+/--
+`z - (toZMod z : ℤ_[p])` is contained in the maximal ideal of `ℤ_[p]`, for every `z : ℤ_[p]`.
 
 The coercion from `ZMod p` to `ℤ_[p]` is `ZMod.cast`,
 which coerces `ZMod p` into arbitrary rings.
@@ -522,11 +523,9 @@ section lift
 
 /-! ### Universal property as projective limit -/
 
-
 open CauSeq PadicSeq
 
 variable {R : Type*} [NonAssocSemiring R] {p : Nat} (f : ∀ k : ℕ, R →+* ZMod (p ^ k))
-
 
 /-- Given a family of ring homs `f : Π n : ℕ, R →+* ZMod (p ^ n)`,
 `nthHom f r` is an integer-valued sequence
@@ -710,7 +709,7 @@ theorem ext_of_toZModPow {x y : ℤ_[p]} : (∀ n, toZModPow n x = toZModPow n y
   · intro h
     rw [← lift_self x, ← lift_self y]
     simp +unfoldPartialApp [lift, limNthHom, nthHom, h]
-  · rintro rfl _
+  · rintro rfl -
     rfl
 
 theorem toZModPow_eq_iff_ext {R : Type*} [NonAssocSemiring R] {g g' : R →+* ℤ_[p]} :
@@ -722,7 +721,7 @@ theorem toZModPow_eq_iff_ext {R : Type*} [NonAssocSemiring R] {g g' : R →+* �
     intro n
     change (toZModPow n).comp g x = (toZModPow n).comp g' x
     rw [hg n]
-  · rintro rfl _
+  · rintro rfl -
     rfl
 
 lemma isCauSeq_padicNorm_of_pow_dvd_sub

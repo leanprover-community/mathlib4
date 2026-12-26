@@ -20,6 +20,7 @@ we can generalize localizations to commutative monoids.
 We characterize the localization of a commutative monoid `M` at a submonoid `S` up to
 isomorphism; that is, a commutative monoid `N` is the localization of `M` at `S` iff we can find a
 monoid homomorphism `f : M →* N` satisfying 3 properties:
+
 1. For all `y ∈ S`, `f y` is a unit;
 2. For all `z : N`, there exists `(x, y) : M × S` such that `z * f y = f x`;
 3. For all `x, y : M` such that `f x = f y`, there exists `c ∈ S` such that `x * c = y * c`.
@@ -422,7 +423,7 @@ theorem hasUniqueRoots {F : Type*} [FunLike F M N] [MulHomClass F M N] {f : F}
       rw [← (hf.map_units a₂).mul_left_inj, ha, ← (hf.map_units b₂).mul_left_inj, mul_right_comm,
         hb, ← (hf.map_units c).mul_right_inj, ← map_mul, ← map_mul, ← map_mul, ← map_mul, this]
     refine pow_left_injective hn ?_
-    obtain _ | n := n
+    obtain - | n := n
     · simp
     · simp [mul_pow, pow_succ (c : M), mul_assoc, hc]
 

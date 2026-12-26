@@ -18,7 +18,7 @@ Gödel's Beta function, which is used in proving Gödel's incompleteness theorem
 
 ## Main result
 
-- `chineseRemainderOfList`: Definition of the Chinese remainder of a list
+* `chineseRemainderOfList`: Definition of the Chinese remainder of a list
 
 ## Tags
 

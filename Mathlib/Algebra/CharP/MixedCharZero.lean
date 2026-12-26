@@ -34,19 +34,19 @@ the following three cases:
 
 ## Main definitions
 
-- `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
+* `MixedCharZero` : A ring has mixed characteristic `(0, p)` if it has characteristic zero
   and there exists an ideal such that the quotient `R ⧸ I` has characteristic `p`.
 
 ## Main results
 
-- `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
+* `split_equalCharZero_mixedCharZero` : Split a statement into equal/mixed characteristic zero.
 
 This main theorem has the following three corollaries which include the positive
 characteristic case for convenience:
 
-- `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
-- `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
-- `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
+* `split_by_characteristic` : Generally consider positive char `p ≠ 0`.
+* `split_by_characteristic_domain` : In a domain we can assume that `p` is prime.
+* `split_by_characteristic_localRing` : In a local ring we can assume that `p` is a prime power.
 
 ## Implementation notes
 
@@ -58,7 +58,7 @@ equivalent conditions.
 
 ## TODO
 
-- Relate mixed characteristic in a local ring to p-adic numbers [NumberTheory.PAdics].
+* Relate mixed characteristic in a local ring to p-adic numbers `NumberTheory.PAdics`.
 -/
 
 public section
@@ -129,7 +129,7 @@ lemma reduce_to_maximal_ideal {p : ℕ} (hp : Nat.Prime p) :
         convert hr
         have r_dvd_p : r ∣ p := by
           rw [← CharP.cast_eq_zero_iff (R ⧸ M) r p]
-          convert! congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))
+          exact congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))
         symm
         apply (Nat.Prime.eq_one_or_self_of_dvd hp r r_dvd_p).resolve_left
         exact CharP.char_ne_one (R ⧸ M) r
@@ -188,7 +188,7 @@ private lemma PNat.isUnit_natCast [h : Fact (∀ I : Ideal R, I ≠ ⊤ → Char
   apply h_char_zero.cast_injective.ne n.ne_zero
   -- But `n` generates the ideal, so its image is clearly zero.
   rw [← map_natCast (Ideal.Quotient.mk _), Nat.cast_zero, Ideal.Quotient.eq_zero_iff_mem]
-  exact Ideal.subset_span (Set.mem_singleton _)
+  exact Ideal.subset_span (Set.mem_singleton_self _)
 
 @[coe]
 private noncomputable def pnatCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] : ℕ+ → Rˣ :=
@@ -211,7 +211,7 @@ private lemma pnatCast_one [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸
 private lemma pnatCast_eq_natCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] (n : ℕ+) :
     ((n : Rˣ) : R) = ↑n := by
   change ((PNat.isUnit_natCast (R := R) n).unit : R) = ↑n
-  simp only [IsUnit.unit_spec]
+  simp
 
 /-- Equal characteristic implies `ℚ`-algebra. -/
 @[instance_reducible]
@@ -322,9 +322,10 @@ theorem split_equalCharZero_mixedCharZero [CharZero R] (h_equal : Algebra ℚ R 
 
 /--
 Split any `Prop` over `R` into the three cases:
-- positive characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* positive characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → P)
     (h_equal : Algebra ℚ R → P)
@@ -339,9 +340,10 @@ theorem split_by_characteristic (h_pos : ∀ p : ℕ, p ≠ 0 → CharP R p → 
 
 /--
 In an `IsDomain R`, split any `Prop` over `R` into the three cases:
-- *prime* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_domain [IsDomain R]
     (h_pos : ∀ p : ℕ, Nat.Prime p → CharP R p → P)
@@ -353,9 +355,10 @@ theorem split_by_characteristic_domain [IsDomain R]
 
 /--
 In a local ring `R`, split any predicate over `R` into the three cases:
-- *prime power* characteristic.
-- equal characteristic zero.
-- mixed characteristic `(0, p)`.
+
+* _prime power_ characteristic.
+* equal characteristic zero.
+* mixed characteristic `(0, p)`.
 -/
 theorem split_by_characteristic_localRing [IsLocalRing R]
     (h_pos : ∀ p : ℕ, IsPrimePow p → CharP R p → P) (h_equal : Algebra ℚ R → P)

@@ -17,11 +17,13 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 This file develops the basic theory of left and right cosets.
 
 When `G` is a group and `a : G`, `s : Set G`, with  `open scoped Pointwise` we can write:
+
 * the left coset of `s` by `a` as `a • s`
 * the right coset of `s` by `a` as `MulOpposite.op a • s` (or `op a • s` with `open MulOpposite`,
   or `s <• a` with `open scoped Pointwise RightActions`)
 
 If instead `G` is an additive group, we can write (with  `open scoped Pointwise` still)
+
 * the left coset of `s` by `a` as `a +ᵥ s`
 * the right coset of `s` by `a` as `AddOpposite.op a +ᵥ s` (or `op a +ᵥ s` with `open AddOpposite`,
   or `s <+ᵥ a` with `open scoped Pointwise RightActions`)
@@ -201,8 +203,10 @@ protected theorem eq {a b : α} : (a : α ⧸ s) = b ↔ a⁻¹ * b ∈ s :=
     _ ↔ _ := by rw [leftRel_apply]
 
 @[to_additive]
-theorem out_eq' (a : α ⧸ s) : mk a.out = a :=
+theorem out_eq (a : α ⧸ s) : mk a.out = a :=
   Quotient.out_eq' a
+
+@[to_additive (attr := deprecated (since := "2026-11-23"))] alias out_eq' := QuotientGroup.out_eq
 
 variable (s)
 
@@ -264,7 +268,7 @@ theorem mk_eq_one_iff : (a : α ⧸ s) = (1 : α) ↔ a ∈ s := by
 
 @[to_additive (attr := simp)]
 theorem out_mem_iff {a : α ⧸ s} : a.out ∈ s ↔ a = (1 : α) := by
-  rw [← mk_eq_one_iff, out_eq']
+  rw [← mk_eq_one_iff, out_eq]
 
 end QuotientGroup
 

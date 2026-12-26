@@ -15,10 +15,10 @@ A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `
 
 ## Main results
 
-- `IsSimpleRing.instNontrivial`: simple rings are non-trivial.
-- `DivisionRing.isSimpleRing`: division rings are simple.
-- `RingHom.injective`: every ring homomorphism from a simple ring to a nontrivial ring is injective.
-- `IsSimpleRing.iff_injective_ringHom`: a ring is simple iff every ring homomorphism to a nontrivial
+* `IsSimpleRing.instNontrivial`: simple rings are non-trivial.
+* `DivisionRing.isSimpleRing`: division rings are simple.
+* `RingHom.injective`: every ring homomorphism from a simple ring to a nontrivial ring is injective.
+* `IsSimpleRing.iff_injective_ringHom`: a ring is simple iff every ring homomorphism to a nontrivial
   ring is injective.
 -/
 
@@ -31,7 +31,7 @@ namespace IsSimpleRing
 variable {R}
 
 instance [IsSimpleRing R] : Nontrivial R := by
-  obtain ⟨x, _, hx⟩ := exists_mem_notMem_of_lt (bot_lt_top : (⊥ : TwoSidedIdeal R) < ⊤)
+  obtain ⟨x, -, hx⟩ := exists_mem_notMem_of_lt (bot_lt_top : (⊥ : TwoSidedIdeal R) < ⊤)
   use x, 0, hx
 
 attribute [instance 200] IsSimpleRing.instNontrivial

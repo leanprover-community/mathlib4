@@ -30,11 +30,10 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 ## References
 
-* https://en.wikipedia.org/wiki/Field_norm
+* {url}`https://en.wikipedia.org/wiki/Field_norm`
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -58,7 +57,7 @@ variable (R)
 /-- The norm of an element `s` of an `R`-algebra is the determinant of `(*) s`. -/
 @[stacks 0BIF "Norm"]
 noncomputable def norm : S →* R :=
-  LinearMap.det.comp (lmul R S).toRingHom.toMonoidHom
+  LinearMap.det.comp (lmul R S).toMonoidHom
 
 theorem norm_apply (x : S) : norm R x = LinearMap.det (lmul R S x) := rfl
 
@@ -91,7 +90,8 @@ theorem norm_algebraMap_of_basis [Fintype ι] (b : Basis ι R S) (x : R) :
 
 variable [Free R S]
 
-/-- If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
+/--
+If `x` is in the base ring `R` and `S` is free over `R`, then the norm is `x ^ [S : R]`.
 
 (If `S` is not finitely generated over `R`, then `norm = 1 = x ^ 0 = x ^ (finrank R S)`.)
 -/

@@ -64,6 +64,7 @@ initialize
 
 /--
 Construct a suggestion for a tactic.
+
 * Check the passed `MessageLog` for an info message beginning with "Try this: ".
 * If found, use that as the suggestion.
 * Otherwise use the provided syntax.

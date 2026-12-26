@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Martingale.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Optional sampling theorem
 
@@ -32,7 +29,6 @@ If `τ` is a bounded stopping time and `σ` is another stopping time, then the v
 -/
 
 public section
-
 
 open scoped MeasureTheory ENNReal
 
@@ -155,7 +151,6 @@ section SubsetOfNat
 a subset of `ℕ`. `ι` is equipped with the discrete topology, which is also the order topology,
 and is a measurable space with the Borel σ-algebra. -/
 
-
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrder ι] [OrderBot ι] [TopologicalSpace ι]
   [DiscreteTopology ι] [MeasurableSpace ι] [BorelSpace ι] [MeasurableSpace E] [BorelSpace E]
   [SecondCountableTopology E] {ℱ : Filtration ι m} {τ σ : Ω → WithTop ι} {f : ι → Ω → E} {i : ι}
@@ -187,7 +182,7 @@ theorem condExp_stoppedValue_stopping_time_ae_eq_restrict_le (h : Martingale f �
       exact measurable_stoppedValue h.stronglyAdapted.isStronglyProgressive_of_discrete hτ
     · intro x hx
       simp only [hx, Set.indicator_of_notMem, not_false_iff]
-  exact condExp_of_aestronglyMeasurable' hσ.measurableSpace_le h_meas h_int
+  exact condExp_of_aestronglyMeasurable hσ.measurableSpace_le h_meas h_int
 
 /-- **Optional Sampling theorem**. If `τ` is a bounded stopping time and `σ` is another stopping
 time, then the value of a martingale `f` at the stopping time `min τ σ` is almost everywhere equal

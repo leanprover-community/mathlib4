@@ -172,7 +172,7 @@ theorem coe_coe (e : M₁ ≃SL[σ₁₂] M₂) : ⇑(e : M₁ →SL[σ₁₂] M
 
 theorem toLinearEquiv_injective :
     Function.Injective (toLinearEquiv : (M₁ ≃SL[σ₁₂] M₂) → M₁ ≃ₛₗ[σ₁₂] M₂) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]
@@ -243,11 +243,11 @@ protected theorem continuousWithinAt (e : M₁ ≃SL[σ₁₂] M₂) {s : Set M�
     ContinuousWithinAt (e : M₁ → M₂) s x :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuousOn_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁}
-    {s : Set α} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
+theorem comp_continuousOn_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁}
+    {s : Set X} : ContinuousOn (e ∘ f) s ↔ ContinuousOn f s :=
   e.toHomeomorph.comp_continuousOn_iff _ _
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : M₁ ≃SL[σ₁₂] M₂) {f : α → M₁} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : M₁ ≃SL[σ₁₂] M₂) {f : X → M₁} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 
@@ -310,12 +310,12 @@ theorem toHomeomorph_symm (e : M₁ ≃SL[σ₁₂] M₂) : e.symm.toHomeomorph 
 theorem coe_symm_toHomeomorph (e : M₁ ≃SL[σ₁₂] M₂) : ⇑e.toHomeomorph.symm = e.symm :=
   rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : M₁ ≃SL[σ₁₂] M₂) : M₁ → M₂ :=
   h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : M₁ ≃SL[σ₁₂] M₂) : M₂ → M₁ :=
   h.symm
 
@@ -563,9 +563,11 @@ variable {M₁} {R₄ : Type*} [Semiring R₄] [Module R₄ M₄] {σ₃₄ : R�
   [RingHomCompTriple σ₂₁ σ₁₄ σ₂₄] [RingHomCompTriple σ₂₄ σ₄₃ σ₂₃] [RingHomCompTriple σ₁₃ σ₃₄ σ₁₄]
 
 set_option backward.defeqAttrib.useBackward true in
-/-- The continuous linear equivalence between `ULift M₁` and `M₁`.
+/--
+The continuous linear equivalence between `ULift M₁` and `M₁`.
 
-This is a continuous version of `ULift.moduleEquiv`. -/
+This is a continuous version of `ULift.moduleEquiv`.
+-/
 def ulift : ULift M₁ ≃L[R₁] M₁ where
   __ := ULift.moduleEquiv
 
@@ -578,10 +580,10 @@ def arrowCongrEquiv (e₁₂ : M₁ ≃SL[σ₁₂] M₂) (e₄₃ : M₄ ≃SL[
   invFun f := (e₄₃.symm : M₃ →SL[σ₃₄] M₄).comp (f.comp (e₁₂ : M₁ →SL[σ₁₂] M₂))
   left_inv f :=
     ContinuousLinearMap.ext fun x => by
-      simp only [ContinuousLinearMap.comp_apply, symm_apply_apply, coe_coe]
+      simp
   right_inv f :=
     ContinuousLinearMap.ext fun x => by
-      simp only [ContinuousLinearMap.comp_apply, apply_symm_apply, coe_coe]
+      simp
 
 /-- A pair of continuous (semi)linear equivalences generates a linear equivalence between the spaces
 of continuous linear maps. See also `ContinuousLinearEquiv.arrowCongr`. -/

@@ -19,11 +19,11 @@ This file deals with prime numbers: natural numbers `p ≥ 2` whose only divisor
 
 ## Important declarations
 
-- `Nat.Prime`: the predicate that expresses that a natural number `p` is prime
-- `Nat.Primes`: the subtype of natural numbers that are prime
-- `Nat.minFac n`: the minimal prime factor of a natural number `n ≠ 1`
-- `Nat.prime_iff`: `Nat.Prime` coincides with the general definition of `Prime`
-- `Nat.irreducible_iff_nat_prime`: a non-unit natural number is
+* `Nat.Prime`: the predicate that expresses that a natural number `p` is prime
+* `Nat.Primes`: the subtype of natural numbers that are prime
+* `Nat.minFac n`: the minimal prime factor of a natural number `n ≠ 1`
+* `Nat.prime_iff`: `Nat.Prime` coincides with the general definition of `Prime`
+* `Nat.irreducible_iff_nat_prime`: a non-unit natural number is
                                   only divisible by `1` iff it is prime
 -/
 
@@ -48,18 +48,22 @@ theorem irreducible_iff_nat_prime (a : ℕ) : Irreducible a ↔ Nat.Prime a :=
 theorem not_prime_zero : ¬ Prime 0
   | h => h.ne_zero rfl
 
-/-- A copy of `not_prime_zero` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_zero` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_zero_false : Prime 0 → False :=
   not_prime_zero
 
 theorem not_prime_one : ¬ Prime 1
   | h => h.ne_one rfl
 
-/-- A copy of `not_prime_one` stated in a way that works for `aesop`.
+/--
+A copy of `not_prime_one` stated in a way that works for `aesop`.
 
-See https://github.com/leanprover-community/aesop/issues/197 for an explanation. -/
+See https://github.com/leanprover-community/aesop/issues/197 for an explanation.
+-/
 @[aesop safe destruct] theorem prime_one_false : Prime 1 → False :=
   not_prime_one
 
@@ -116,7 +120,7 @@ theorem prime_def_lt' {p : ℕ} : Prime p ↔ 2 ≤ p ∧ ∀ m, 2 ≤ m → m <
     and_congr_right fun p2 =>
       forall_congr' fun m =>
         ⟨fun h m2 l d => not_lt_of_ge m2 ((h l d).symm ▸ by decide), fun h l d => by
-          rcases m with (_ | _ | m)
+          rcases m with (- | - | m)
           · omega
           · rfl
           · exact (h (le_add_left 2 m) l).elim d⟩
@@ -137,7 +141,6 @@ theorem prime_iff_not_exists_mul_eq {p : ℕ} :
   refine and_congr_right fun hp ↦ forall_congr' fun m ↦ (forall_congr' fun h ↦ ?_).trans forall_comm
   simp_rw [Ne, forall_comm (β := _ = _), eq_comm, imp_false, not_lt]
   refine forall₂_congr fun n hp ↦ ⟨by simp_all, fun hpn ↦ ?_⟩
-  have := mul_ne_zero_iff.mp (hp ▸ show p ≠ 0 by lia)
   exact (Nat.mul_eq_right (by lia)).mp
     (hp.symm.trans (hpn.antisymm (hp ▸ Nat.le_mul_of_pos_left _ (by lia))))
 
@@ -272,7 +275,7 @@ private theorem minFac_has_prop {n : ℕ} (n1 : n ≠ 1) : minFacProp n (minFac 
   · simp [n0, minFacProp]
   have n2 : 2 ≤ n := by
     revert n0 n1
-    rcases n with (_ | _ | _) <;> simp [succ_le_succ]
+    rcases n with (- | - | -) <;> simp [succ_le_succ]
   simp only [minFac_eq]
   by_cases d2 : 2 ∣ n <;> simp only [d2, ↓reduceIte]
   · exact ⟨le_rfl, d2, fun k k2 _ => k2⟩
@@ -291,7 +294,7 @@ theorem minFac_prime {n : ℕ} (n1 : n ≠ 1) : Prime (minFac n) :=
 theorem minFac_prime_iff {n : ℕ} : Prime (minFac n) ↔ n ≠ 1 := by
   refine ⟨?_, minFac_prime⟩
   rintro h rfl
-  simp only [minFac_one, not_prime_one] at h
+  simp [not_prime_one] at h
 
 theorem minFac_le_of_dvd {n : ℕ} : ∀ {m : ℕ}, 2 ≤ m → m ∣ n → minFac n ≤ m := by
   by_cases n1 : n = 1

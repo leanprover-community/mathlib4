@@ -9,13 +9,14 @@ public import Mathlib.Combinatorics.Quiver.Subquiver
 public import Mathlib.Combinatorics.Quiver.Symmetric
 
 /-!
-## Weakly and strongly connected components
+# Weakly and strongly connected components
 
 For a quiver `V`, define the type `WeaklyConnectedComponent V` as the quotient of `V` by
 the relation which identifies `a` with `b` if there is a path from `a` to `b` in `Symmetrify V`.
 (These zigzags can be seen as a proof-relevant analogue of `EqvGen`.)
 
 We define:
+
 * `Quiver.IsStronglyConnected V`: every pair of vertices is connected by a (possibly empty) path.
 * `Quiver.IsSStronglyConnected V`: every pair of vertices is connected by a path of positive length.
 * `Quiver.StronglyConnectedComponent V`: the quotient by the equivalence relation “paths in both
@@ -111,7 +112,7 @@ lemma IsSStronglyConnected.exists_pos_cycle
 
 lemma IsSStronglyConnected.isStronglyConnected
     (h : IsSStronglyConnected V) : IsStronglyConnected V := by
-  intro i j; obtain ⟨p, _⟩ := h i j; exact ⟨p⟩
+  intro i j; obtain ⟨p, -⟩ := h i j; exact ⟨p⟩
 
 /-- Equivalence relation identifying vertices connected by directed paths in both directions. -/
 @[instance_reducible]

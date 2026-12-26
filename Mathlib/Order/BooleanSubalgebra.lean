@@ -194,9 +194,11 @@ instance instInfSet : InfSet (BooleanSubalgebra α) where
 
 instance instInhabited : Inhabited (BooleanSubalgebra α) := ⟨⊥⟩
 
-/-- The top Boolean subalgebra is isomorphic to the original Boolean algebra.
+/--
+The top Boolean subalgebra is isomorphic to the original Boolean algebra.
 
-This is the Boolean subalgebra version of `Equiv.Set.univ α`. -/
+This is the Boolean subalgebra version of `Equiv.Set.univ α`.
+-/
 def topEquiv : (⊤ : BooleanSubalgebra α) ≃o α where
   toEquiv := Equiv.Set.univ _
   map_rel_iff' := .rfl
@@ -283,19 +285,21 @@ lemma map_mono : Monotone (map f) := fun _ _ ↦ image_mono
 @[simp] lemma map_map (g : BoundedLatticeHom β γ) (f : BoundedLatticeHom α β) :
     (L.map f).map g = L.map (g.comp f) := SetLike.coe_injective <| image_image _ _ _
 
-lemma mem_map_equiv {f : α ≃o β} {a : β} : a ∈ L.map f ↔ f.symm a ∈ L := Set.mem_image_equiv
+lemma mem_map_equiv {f : α ≃o β} {a : β} :
+    a ∈ L.map f.toBoundedLatticeHom ↔ f.symm.toBoundedLatticeHom a ∈ L := Set.mem_image_equiv
 
 lemma apply_mem_map_iff (hf : Injective f) : f a ∈ L.map f ↔ a ∈ L := hf.mem_set_image
 
 lemma map_equiv_eq_comap_symm (f : α ≃o β) (L : BooleanSubalgebra α) :
-    L.map f = L.comap (f.symm : BoundedLatticeHom β α) :=
+    L.map f.toBoundedLatticeHom = L.comap f.symm.toBoundedLatticeHom :=
   SetLike.coe_injective <| f.toEquiv.image_eq_preimage_symm L
 
 lemma comap_equiv_eq_map_symm (f : β ≃o α) (L : BooleanSubalgebra α) :
-    L.comap f = L.map (f.symm : BoundedLatticeHom α β) := (map_equiv_eq_comap_symm f.symm L).symm
+    L.comap f.toBoundedLatticeHom = L.map f.symm.toBoundedLatticeHom :=
+  (map_equiv_eq_comap_symm f.symm L).symm
 
 lemma map_symm_eq_iff_eq_map {M : BooleanSubalgebra β} {e : β ≃o α} :
-    L.map ↑e.symm = M ↔ L = M.map ↑e := by
+    L.map e.symm.toBoundedLatticeHom = M ↔ L = M.map e.toBoundedLatticeHom := by
   simp_rw [← coe_inj]; exact (Equiv.eq_image_iff_symm_image_eq _ _ _).symm
 
 lemma map_le_iff_le_comap {f : BoundedLatticeHom α β} {M : BooleanSubalgebra β} :
@@ -404,7 +408,7 @@ theorem mem_closure_iff_sup_sdiff {a : α} :
   · rintro ⟨t, rfl⟩
     exact t.sup_mem _ (subset_closure bot_mem) (fun _ h _ ↦ sup_mem h) _
       fun x hx ↦ sdiff_mem (subset_closure x.1.property) (subset_closure x.2.property)
-  · rintro _ - _ - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
+  · rintro - - - - ⟨t₁, rfl⟩ ⟨t₂, rfl⟩
     exact ⟨t₁ ∪ t₂, by rw [Finset.sup_union]⟩
   rintro x - ⟨t, rfl⟩
   refine t.induction ⟨{(⟨⊤, top_mem⟩, ⟨⊥, bot_mem⟩)}, by simp⟩ fun ⟨x, y⟩ t _ ⟨tc, eq⟩ ↦ ?_

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.IsoCat
 public import Mathlib.CategoryTheory.IsomorphismClasses
 public import Mathlib.CategoryTheory.Thin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Skeleton of a category
 
@@ -58,7 +55,6 @@ definitionally on the nose which is convenient in practice.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
@@ -318,7 +314,6 @@ The constructions here are intended to be used when the category `C` is thin, ev
 some of the statements can be shown without this assumption.
 -/
 
-
 namespace ThinSkeleton
 
 /-- The thin skeleton is thin. -/
@@ -416,7 +411,7 @@ instance fromThinSkeleton_isEquivalence : (fromThinSkeleton C).IsEquivalence :=
 variable {C}
 
 theorem equiv_of_both_ways {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) : X ≈ Y :=
-  ⟨iso_of_both_ways f g⟩
+  ⟨isoOfBothWays f g⟩
 
 instance thinSkeletonPartialOrder : PartialOrder (ThinSkeleton C) :=
   { CategoryTheory.ThinSkeleton.preorder C with

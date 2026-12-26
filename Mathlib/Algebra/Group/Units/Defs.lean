@@ -24,7 +24,7 @@ See also `Prime`, `Associated`, and `Irreducible` in
 ## Notation
 
 We provide `Mˣ` as notation for `Units M`,
-resembling the notation $R^{\times}$ for the units of a ring, which is common in mathematics.
+resembling the notation $`R^{\times}` for the units of a ring, which is common in mathematics.
 
 ## TODO
 
@@ -41,11 +41,13 @@ universe u
 
 variable {α : Type u}
 
-/-- Units of a `Monoid`, bundled version. Notation: `αˣ`.
+/--
+Units of a `Monoid`, bundled version. Notation: `αˣ`.
 
 An element of a `Monoid` is a unit if it has a two-sided inverse.
 This version bundles the inverse element so that it can be computed.
-For a predicate see `IsUnit`. -/
+For a predicate see `IsUnit`.
+-/
 structure Units (α : Type u) [Monoid α] where
   /-- The underlying value in the base `Monoid`. -/
   val : α
@@ -62,7 +64,8 @@ attribute [coe] Units.val
 postfix:1024 "ˣ" => Units
 
 -- We don't provide notation for the additive version, because its use is somewhat rare.
-/-- Units of an `AddMonoid`, bundled version.
+/--
+Units of an `AddMonoid`, bundled version.
 
 An element of an `AddMonoid` is a unit if it has a two-sided additive inverse.
 This version bundles the inverse element so that it can be computed.
@@ -95,9 +98,9 @@ instance instInv : Inv αˣ :=
   ⟨fun u => ⟨u.inv, u.val, u.inv_val, u.val_inv⟩⟩
 attribute [instance] AddUnits.instNeg
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 @[to_additive
-/-- See Note [custom simps projection] -/]
+/-- See {library_note}`custom simps projection` -/]
 def Simps.val_inv (u : αˣ) : α := ↑(u⁻¹)
 
 initialize_simps_projections Units (as_prefix val, val_inv → null, inv → val_inv, as_prefix val_inv)
@@ -403,12 +406,12 @@ variable [Monoid M] {a b : M}
 
 @[to_additive IsAddUnit.exists_neg]
 lemma IsUnit.exists_right_inv (h : IsUnit a) : ∃ b, a * b = 1 := by
-  rcases h with ⟨⟨a, b, hab, _⟩, rfl⟩
+  rcases h with ⟨⟨a, b, hab, -⟩, rfl⟩
   exact ⟨b, hab⟩
 
 @[to_additive IsAddUnit.exists_neg']
 lemma IsUnit.exists_left_inv {a : M} (h : IsUnit a) : ∃ b, b * a = 1 := by
-  rcases h with ⟨⟨a, b, _, hba⟩, rfl⟩
+  rcases h with ⟨⟨a, b, -, hba⟩, rfl⟩
   exact ⟨b, hba⟩
 
 @[to_additive] lemma IsUnit.mul : IsUnit a → IsUnit b → IsUnit (a * b) := by

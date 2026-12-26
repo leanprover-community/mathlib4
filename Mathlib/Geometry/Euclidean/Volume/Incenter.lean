@@ -11,7 +11,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
 /-!
-
 # Incenters, excenters, and volumes of simplices
 
 This file explores the interaction between incenters, excenters, and volumes of simplices. It shows
@@ -28,7 +27,6 @@ be calculated using exradius.
   the dimension.
 * `Affine.Simplex.volume_eq_inradius_mul`: the volume of the simplex is the product of
   `Affine.Simplex.inradius` and the surface area, divided by the dimension.
-
 -/
 
 @[expose] public section
@@ -80,7 +78,6 @@ theorem excenterWeightsFace_restrict (S : AffineSubspace ℝ P)
     (hS : affineSpan ℝ (Set.range s.points) ≤ S) :
     haveI := Nonempty.map (AffineSubspace.inclusion hS) inferInstance
     (s.restrict S hS).excenterWeightsFace = s.excenterWeightsFace := by
-  have := Nonempty.map (AffineSubspace.inclusion hS) inferInstance
   ext
   simp [excenterWeightsFace, faceOpposite_restrict]
 

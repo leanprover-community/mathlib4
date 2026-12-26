@@ -15,9 +15,6 @@ public import Mathlib.GroupTheory.GroupAction.Defs
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Order.Setoid.Basic
 
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.Algebra.Group.Subgroup.Map
-
 /-!
 # Basic properties of group actions
 
@@ -82,8 +79,8 @@ theorem subsingleton_orbit_iff_mem_fixedPoints {a : α} :
   rw [mem_fixedPoints]
   constructor
   · exact fun h m ↦ h (mem_orbit a m) (mem_orbit_self a)
-  · rintro h _ ⟨m, rfl⟩ y ⟨p, rfl⟩
-    simp only [h]
+  · rintro h - ⟨m, rfl⟩ y ⟨p, rfl⟩
+    simp [h]
 
 @[to_additive mem_fixedPoints_iff_card_orbit_eq_one]
 theorem mem_fixedPoints_iff_card_orbit_eq_one {a : α} [Fintype (orbit M a)] :
@@ -320,13 +317,6 @@ end Stabilizer
 
 end MulAction
 
-namespace AddAction
-
-@[deprecated (since := "2026-05-26")] alias stabilizer_vadd_eq_stabilizer_map_conj :=
-  stabilizer_vadd_eq_stabilizer_map_addConj
-
-end AddAction
-
 theorem Equiv.swap_mem_stabilizer {α : Type*} [DecidableEq α] {S : Set α} {a b : α} :
     Equiv.swap a b ∈ MulAction.stabilizer (Equiv.Perm α) S ↔ (a ∈ S ↔ b ∈ S) := by
   rw [MulAction.mem_stabilizer_iff, Set.ext_iff, ← swap_inv]
@@ -337,9 +327,9 @@ namespace MulAction
 
 variable {G : Type*} [Group G] {α : Type*} [MulAction G α]
 
-/-- To prove inclusion of a *subgroup* in a stabilizer, it is enough to prove inclusions. -/
+/-- To prove inclusion of a _subgroup_ in a stabilizer, it is enough to prove inclusions. -/
 @[to_additive
-  /-- To prove inclusion of a *subgroup* in a stabilizer, it is enough to prove inclusions. -/]
+  /-- To prove inclusion of a _subgroup_ in a stabilizer, it is enough to prove inclusions. -/]
 theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     H ≤ stabilizer G s ↔ ∀ g ∈ H, g • s ⊆ s := by
   constructor
@@ -354,8 +344,8 @@ theorem le_stabilizer_iff_smul_le (s : Set α) (H : Subgroup G) :
     use g⁻¹ • x
     constructor
     · apply hyp g⁻¹ (inv_mem hg)
-      simp only [Set.smul_mem_smul_set_iff, hx]
-    · simp only [smul_inv_smul]
+      simp [hx]
+    · simp
 
 @[to_additive (attr := simp)]
 theorem stabilizer_subgroupOf (H : Subgroup G) (a : α) :

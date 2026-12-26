@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Comma.Arrow
 public import Mathlib.Order.CompleteBooleanAlgebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of morphisms
 
@@ -66,7 +63,7 @@ lemma ext (W W' : MorphismProperty C) (h : ∀ ⦃X Y : C⦄ (f : X ⟶ Y), W f 
 
 @[simp]
 lemma top_apply {X Y : C} (f : X ⟶ Y) : (⊤ : MorphismProperty C) f := by
-  simp only [top_eq]
+  simp [top_eq]
 
 lemma of_eq_top {P : MorphismProperty C} (h : P = ⊤) {X Y : C} (f : X ⟶ Y) : P f := by
   simp [h]
@@ -102,11 +99,11 @@ lemma iInf_iff {ι : Type*} (W : ι → MorphismProperty C) {X Y : C} (f : X ⟶
   simp [← sInf_range]
 
 /-- The morphism property in `Cᵒᵖ` associated to a morphism property in `C` -/
-@[simp]
+@[simp, implicit_reducible]
 def op (P : MorphismProperty C) : MorphismProperty Cᵒᵖ := fun _ _ f => P f.unop
 
 /-- The morphism property in `C` associated to a morphism property in `Cᵒᵖ` -/
-@[simp]
+@[simp, implicit_reducible]
 def unop (P : MorphismProperty Cᵒᵖ) : MorphismProperty C := fun _ _ f => P f.op
 
 theorem unop_op (P : MorphismProperty C) : P.op.unop = P :=
@@ -342,7 +339,7 @@ lemma ofHoms_homFamily (P : MorphismProperty C) : ofHoms P.homFamily = P := by
   constructor
   · intro hf
     rw [ofHoms_iff] at hf
-    obtain ⟨⟨f, hf⟩, ⟨_, _⟩⟩ := hf
+    obtain ⟨⟨f, hf⟩, ⟨-, -⟩⟩ := hf
     exact hf
   · intro hf
     exact ⟨(⟨f, hf⟩ : P.toSet)⟩
@@ -457,8 +454,6 @@ abbrev RespectsIso (P : MorphismProperty C) : Prop := P.Respects (isomorphisms C
 
 instance RespectsIso.inf (P Q : MorphismProperty C) [P.RespectsIso] [Q.RespectsIso] :
     (P ⊓ Q).RespectsIso where
-
-@[deprecated (since := "2026-05-04")] alias inf := RespectsIso.inf
 
 lemma RespectsIso.sInf {W : Set (MorphismProperty C)} (h : ∀ W' ∈ W, W'.RespectsIso) :
     (sInf W).RespectsIso where

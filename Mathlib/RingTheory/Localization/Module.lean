@@ -28,7 +28,6 @@ This file contains some results about vector spaces over the field of fractions 
 
 @[expose] public section
 
-
 open nonZeroDivisors
 
 section Localization
@@ -75,7 +74,7 @@ theorem LinearIndependent.of_isLocalizedModule_of_isRegular {ι : Type*} {v : ι
     (hv : LinearIndependent R v) (h : ∀ s : S, IsRegular (s : R)) : LinearIndependent R (f ∘ v) :=
   hv.map_injOn _ <| by
     rw [← Finsupp.range_linearCombination]
-    rintro _ ⟨_, r, rfl⟩ _ ⟨_, r', rfl⟩ eq
+    rintro - ⟨_, r, rfl⟩ - ⟨_, r', rfl⟩ eq
     congr; ext i
     have ⟨s, eq⟩ := IsLocalizedModule.exists_of_eq (S := S) eq
     simp_rw [Submonoid.smul_def, ← map_smul] at eq
@@ -161,7 +160,8 @@ theorem span_eq_top_localization_localization {v : Set A} (hv : span R v = ⊤) 
 
 namespace Module.Basis
 
-/-- If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
+/--
+If `A` has an `R`-basis, then localizing `A` at `S` has a basis over `R` localized at `S`.
 
 A suitable instance for `[Algebra A Aₛ]` is `localizationAlgebra`.
 -/
@@ -185,7 +185,6 @@ theorem localizationLocalization_span {ι : Type*} (b : Basis ι R A) :
 
 end Module.Basis
 end LocalizationLocalization
-
 
 section FractionRing
 
@@ -306,7 +305,7 @@ def LocalizedModule.map :
 lemma LocalizedModule.map_mk (f : M →ₗ[R] N) (x y) :
     map S f (.mk x y) = LocalizedModule.mk (f x) y := by
   rw [IsLocalizedModule.mk_eq_mk', IsLocalizedModule.mk_eq_mk']
-  exact IsLocalizedModule.map_mk' _ _ _ _ _ _
+  exact IsLocalizedModule.map_mk' ..
 
 @[simp]
 lemma LocalizedModule.map_id :
@@ -366,5 +365,10 @@ lemma map_bijective_iff_localizedModuleMap_bijective :
     Function.Bijective (IsLocalizedModule.map S g₁ g₂ l) ↔
       Function.Bijective (LocalizedModule.map S l) := by
   simp [LocalizedModule.coe_map_eq g₁ g₂]
+
+lemma map_eq_map_iff_localizedModule {f g : M →ₗ[R] N} :
+    map S g₁ g₂ f = map S g₁ g₂ g ↔ LocalizedModule.map S f = LocalizedModule.map S g := by
+  conv_rhs => rw [← LinearMap.restrictScalars_inj R]
+  simp [LocalizedModule.restrictScalars_map_eq _ g₁ g₂]
 
 end IsLocalizedModule

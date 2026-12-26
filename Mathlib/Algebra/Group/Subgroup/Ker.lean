@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Map
 public import Mathlib.Tactic.ApplyFun
 
-
 /-!
 # Kernel and range of group homomorphisms
 
@@ -20,19 +19,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `x` is an element of type `G`
+* `x` is an element of type `G`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
 Definitions in the file:
 
 * `MonoidHom.range f` : the range of the group homomorphism `f` is a subgroup
-
 * `MonoidHom.ker f` : the kernel of a group homomorphism `f` is the subgroup of elements `x : G`
   such that `f x = 1`
-
 * `MonoidHom.eqLocus f g` : given group homomorphisms `f`, `g`, the elements of `G` such that
   `f x = g x` form a subgroup of `G`
 
@@ -75,12 +72,20 @@ lemma subsingleton_coe_range [Subsingleton G] (f : G →* N) : (f.range : Set N)
 theorem coe_range (f : G →* N) : (f.range : Set N) = Set.range f :=
   rfl
 
-@[to_additive (attr := simp)]
+@[to_additive]
 theorem mem_range {f : G →* N} {y : N} : y ∈ f.range ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[to_additive (attr := simp)]
+theorem mem_range' {f : G →* N} {y : N} : y ∈ f.range ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 @[to_additive]
 theorem range_eq_map (f : G →* N) : f.range = (⊤ : Subgroup G).map f := by ext; simp
+
+@[to_additive (attr := simp)]
+theorem range_id : (id G).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 /-- The image of `⊤` under a group homomorphism equals its range. -/
 @[to_additive]
@@ -157,7 +162,7 @@ theorem range_eq_top_of_surjective {N} [Group N] (f : G →* N) (hf : Function.S
 
 @[to_additive (attr := simp)]
 theorem range_one : (1 : G →* N).range = ⊥ :=
-  SetLike.ext fun x => by simpa using @comm _ (· = ·) _ 1 x
+  SetLike.ext fun x => by simp
 
 @[to_additive (attr := simp)]
 theorem _root_.Subgroup.range_subtype (H : Subgroup G) : H.subtype.range = H :=
@@ -361,9 +366,17 @@ theorem ker_prod {M N : Type*} [MulOneClass M] [MulOneClass N] (f : G →* M) (g
     (f.prod g).ker = f.ker ⊓ g.ker :=
   SetLike.ext fun _ => Prod.mk_eq_one
 
+@[to_additive (attr := simp)]
+theorem ker_inl : (inl G M).ker = ⊥ := by
+  ext; simp
+
+@[to_additive (attr := simp)]
+theorem ker_inr : (inr M G).ker = ⊥ := by
+  ext; simp
+
 @[to_additive]
 theorem range_le_ker_iff (f : G →* G') (g : G' →* M) : f.range ≤ g.ker ↔ g.comp f = 1 :=
-  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h _ ⟨y, rfl⟩; congrm $h y⟩
+  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h - ⟨y, rfl⟩; congrm $h y⟩
 
 @[to_additive]
 instance (priority := 100) normal_ker (f : G →* M) : f.ker.Normal :=

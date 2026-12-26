@@ -18,11 +18,10 @@ function.
 Note: this API is designed to be useful when defining the counit of the adjunction between
 the functor which takes a set to the condensed set corresponding to locally constant maps to that
 set, and the forgetful functor from the category of condensed sets to the category of sets
-(see PR https://github.com/leanprover-community/mathlib4/pull/14027).
+(see [PR #14027](https://github.com/leanprover-community/mathlib4/pull/14027)).
 -/
 
 @[expose] public section
-
 
 open Function
 
@@ -40,7 +39,7 @@ def sigmaIsoHom : C((x : Fiber f) × x.val, S) where
 
 set_option backward.isDefEq.respectTransparency false in
 lemma sigmaIsoHom_inj : Function.Injective (sigmaIsoHom f) := by
-  rintro ⟨⟨_, _, rfl⟩, ⟨_, hx⟩⟩ ⟨⟨_, _, rfl⟩, ⟨_, hy⟩⟩ h
+  rintro ⟨⟨-, _, rfl⟩, ⟨_, hx⟩⟩ ⟨⟨-, _, rfl⟩, ⟨_, hy⟩⟩ h
   refine Sigma.subtype_ext ?_ h
   simp only [sigmaIsoHom_apply] at h
   rw [Set.mem_preimage, Set.mem_singleton_iff] at hx hy

@@ -16,8 +16,8 @@ public import Mathlib.Order.Hom.Basic
 Terms of type `Finset α` are one way of talking about finite subsets of `α` in Mathlib.
 Below, `Finset α` is defined as a structure with 2 fields:
 
-  1. `val` is a `Multiset α` of elements;
-  2. `nodup` is a proof that `val` has no duplicates.
+1. `val` is a `Multiset α` of elements;
+2. `nodup` is a proof that `val` has no duplicates.
 
 Finsets in Lean are constructive in that they have an underlying `List` that enumerates their
 elements. In particular, any function that uses the data of the underlying list cannot depend on its
@@ -26,8 +26,8 @@ worry about it explicitly.
 
 Finsets give a basic foundation for defining finite sums and products over types:
 
-  1. `∑ i ∈ (s : Finset α), f i`;
-  2. `∏ i ∈ (s : Finset α), f i`.
+1. `∑ i ∈ (s : Finset α), f i`;
+2. `∏ i ∈ (s : Finset α), f i`.
 
 Lean refers to these operations as big operators.
 More information can be found in `Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean`.
@@ -154,7 +154,6 @@ theorem coe_injective {α} : Injective ((↑) : Finset α → Set α) := fun _s 
 
 /-! ### type coercion -/
 
-
 protected theorem forall_coe {α : Type*} (s : Finset α) (p : s → Prop) :
     (∀ x : s, p x) ↔ ∀ (x : α) (h : x ∈ s), p ⟨x, h⟩ :=
   Subtype.forall
@@ -180,13 +179,9 @@ theorem coe_sort_coe (s : Finset α) : ((s : Set α) : Sort _) = s :=
 
 /-! ### Subset and strict subset relations -/
 
-
 section Subset
 
 variable {s t : Finset α}
-
-@[deprecated "This is now a syntactic identity" (since := "2026-05-24")]
-theorem subset_of_le : s ≤ t → s ⊆ t := id
 
 theorem subset_def : s ⊆ t ↔ s.val ⊆ t.val :=
   Iff.rfl
@@ -242,22 +237,6 @@ theorem Subset.antisymm_iff {s₁ s₂ : Finset α} : s₁ = s₂ ↔ s₁ ⊆ s
 
 theorem not_subset : ¬s ⊆ t ↔ ∃ x ∈ s, x ∉ t := by simp only [← coe_subset, Set.not_subset, mem_coe]
 
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_eq_subset : ((· ≤ ·) : Finset α → Finset α → Prop) = (· ⊆ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_eq_subset : ((· < ·) : Finset α → Finset α → Prop) = (· ⊂ ·) :=
-  rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem le_iff_subset {s₁ s₂ : Finset α} : s₁ ≤ s₂ ↔ s₁ ⊆ s₂ :=
-  Iff.rfl
-
-@[deprecated "This is now a syntactic equality" (since := "2026-05-24"), nolint synTaut]
-theorem lt_iff_ssubset {s₁ s₂ : Finset α} : s₁ < s₂ ↔ s₁ ⊂ s₂ :=
-  Iff.rfl
-
 @[norm_cast]
 theorem coe_ssubset {s₁ s₂ : Finset α} : (s₁ : Set α) ⊂ s₂ ↔ s₁ ⊂ s₂ := by
   simp
@@ -298,7 +277,6 @@ end Subset
 attribute [local trans] Subset.trans Superset.trans
 
 /-! ### Order embedding from `Finset α` to `Set α` -/
-
 
 /-- Coercion to `Set α` as an `OrderEmbedding`. -/
 def coeEmb : Finset α ↪o Set α :=

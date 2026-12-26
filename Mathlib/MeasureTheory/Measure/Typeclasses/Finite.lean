@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Restrict
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Classes for finite measures
 
@@ -24,7 +21,7 @@ We introduce the following typeclasses for measures:
 open scoped NNReal Topology
 open Set MeasureTheory Measure Filter Function MeasurableSpace ENNReal
 
-variable {α β δ ι : Type*}
+variable {α β X ι : Type*}
 
 namespace MeasureTheory
 
@@ -202,14 +199,14 @@ lemma tendsto_measure_biUnion_Ici_zero_of_pairwise_disjoint
     apply subset_antisymm _ (empty_subset _)
     intro x hx
     simp only [mem_iInter, mem_iUnion, exists_prop] at hx
-    obtain ⟨j, _, x_in_Es_j⟩ := hx 0
+    obtain ⟨j, -, x_in_Es_j⟩ := hx 0
     obtain ⟨k, k_gt_j, x_in_Es_k⟩ := hx (j + 1)
     have oops := (Es_disj (Nat.ne_of_lt k_gt_j)).ne_of_mem x_in_Es_j x_in_Es_k
     contradiction
   have key := tendsto_measure_iInter_atTop (μ := μ) (fun n ↦ by measurability)
     decr ⟨0, measure_ne_top _ _⟩
   simp only [nothing, measure_empty] at key
-  convert key
+  exact key
 
 open scoped symmDiff
 
@@ -278,7 +275,7 @@ theorem FiniteAtFilter.exists_mem_basis {f : Filter α} (hμ : FiniteAtFilter μ
   (hf.exists_iff fun {_s _t} hst ht => (measure_mono hst).trans_lt ht).1 hμ
 
 theorem finiteAtBot {m0 : MeasurableSpace α} (μ : Measure α) : μ.FiniteAtFilter ⊥ :=
-  ⟨∅, mem_bot, by simp only [measure_empty, zero_lt_top]⟩
+  ⟨∅, mem_bot, by simp⟩
 
 /-- `μ` has finite spanning sets in `C` if there is a countable sequence of sets in `C` that have
   finite measures. This structure is a type, which is useful if we want to record extra properties
@@ -414,7 +411,7 @@ theorem exists_pos_measure_of_cover [Countable ι] {U : ι → Set α} (hU : ⋃
   rw [← measure_univ_eq_zero, ← hU]
   exact measure_iUnion_null fun i => nonpos_iff_eq_zero.1 (H i)
 
-theorem exists_pos_preimage_ball [PseudoMetricSpace δ] (f : α → δ) (x : δ) (hμ : μ ≠ 0) :
+theorem exists_pos_preimage_ball [PseudoMetricSpace X] (f : α → X) (x : X) (hμ : μ ≠ 0) :
     ∃ n : ℕ, 0 < μ (f ⁻¹' Metric.ball x n) :=
   exists_pos_measure_of_cover (by rw [← preimage_iUnion, Metric.iUnion_ball_nat, preimage_univ]) hμ
 
@@ -538,7 +535,7 @@ theorem exists_open_superset_measure_lt_top' (h : IsCompact s)
   · rintro s t hst ⟨U, htU, hUo, hU⟩
     exact ⟨U, hst.trans htU, hUo, hU⟩
   · rintro s t ⟨U, hsU, hUo, hU⟩ ⟨V, htV, hVo, hV⟩
-    refine
+    exact
       ⟨U ∪ V, union_subset_union hsU htV, hUo.union hVo,
         (measure_union_le _ _).trans_lt <| ENNReal.add_lt_top.2 ⟨hU, hV⟩⟩
   · intro x hx
@@ -588,81 +585,79 @@ noncomputable def MeasureTheory.Measure.finiteSpanningSetsInCompact
   finite n := (isCompact_compactCovering α n).measure_lt_top
   spanning := iUnion_compactCovering α
 
-/-- A locally finite measure on a `σ`-compact topological space admits a finite spanning sequence
-of open sets. -/
--- Note: `Set` has no computational content, but Lean still attempts to compile it.
--- See https://github.com/leanprover/lean4/issues/14084.
-noncomputable def MeasureTheory.Measure.finiteSpanningSetsInOpen
-    [TopologicalSpace α] [SigmaCompactSpace α]
-    {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
-    μ.FiniteSpanningSetsIn { K | IsOpen K } where
-  set n := ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose
-  set_mem n :=
-    ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.2.1
-  finite n :=
-    ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.2.2
-  spanning :=
-    eq_univ_of_subset
-      (iUnion_mono fun n =>
-        ((isCompact_compactCovering α n).exists_open_superset_measure_lt_top μ).choose_spec.1)
-      (iUnion_compactCovering α)
-
 open TopologicalSpace
 
-/-- A locally finite measure on a second countable topological space admits a finite spanning
-sequence of open sets. -/
-@[no_expose] noncomputable def MeasureTheory.Measure.finiteSpanningSetsInOpen' [TopologicalSpace α]
-  [SecondCountableTopology α] {m : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
-  μ.FiniteSpanningSetsIn { K | IsOpen K } := by
-  suffices H : Nonempty (μ.FiniteSpanningSetsIn { K | IsOpen K }) from H.some
-  cases isEmpty_or_nonempty α
-  · exact
-      ⟨{  set := fun _ => ∅
-          set_mem := fun _ => by simp
-          finite := fun _ => by simp
-          spanning := by simp [eq_iff_true_of_subsingleton] }⟩
-  inhabit α
-  let S : Set (Set α) := { s | IsOpen s ∧ μ s < ∞ }
-  obtain ⟨T, T_count, TS, hT⟩ : ∃ T : Set (Set α), T.Countable ∧ T ⊆ S ∧ ⋃₀ T = ⋃₀ S :=
-    isOpen_sUnion_countable S fun s hs => hs.1
-  rw [μ.isTopologicalBasis_isOpen_lt_top.sUnion_eq] at hT
-  have T_ne : T.Nonempty := by
-    by_contra h'T
-    rw [not_nonempty_iff_eq_empty.1 h'T, sUnion_empty] at hT
-    simpa only [← hT] using! mem_univ (default : α)
-  obtain ⟨f, hf⟩ : ∃ f : ℕ → Set α, T = range f := T_count.exists_eq_range T_ne
-  have fS : ∀ n, f n ∈ S := by
-    intro n
-    apply TS
-    rw [hf]
-    exact mem_range_self n
-  refine
-    ⟨{  set := f
-        set_mem := fun n => (fS n).1
-        finite := fun n => (fS n).2
-        spanning := ?_ }⟩
-  refine eq_univ_of_forall fun x => ?_
-  obtain ⟨t, tT, xt⟩ : ∃ t : Set α, t ∈ range f ∧ x ∈ t := by
-    have : x ∈ ⋃₀ T := by simp only [hT, mem_univ]
-    simpa only [mem_sUnion, exists_prop, ← hf]
-  obtain ⟨n, rfl⟩ : ∃ n : ℕ, f n = t := by simpa only using! tT
-  exact mem_iUnion_of_mem _ xt
+private theorem exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ [TopologicalSpace α]
+    [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
+    ∃ U : ℕ → Set α, Monotone U ∧ (∀ n, IsOpen (U n)) ∧ (∀ n, μ (U n) < ∞) ∧
+      ⋃ n, U n = univ := by
+  obtain ⟨V, hV, hVU⟩ :
+      ∃ V : ℕ → Set α, (∀ n, IsOpen (V n) ∧ μ (V n) < ∞) ∧ ⋃ n, V n = univ := by
+    rw [exists_seq_cover_iff_countable (p := fun s ↦ IsOpen s ∧ μ s < ∞) ⟨∅, by simp⟩]
+    choose U hxU hUo hμU using μ.exists_isOpen_measure_lt_top
+    obtain ⟨t, htc, ht⟩ := LindelofSpace.elim_nhds_subcover U fun x ↦ (hUo x).mem_nhds (hxU x)
+    refine ⟨U '' t, htc.image _, forall_mem_image.2 fun x _ ↦ ⟨hUo x, hμU x⟩, ?_⟩
+    rwa [sUnion_image]
+  choose hVo hμV using hV
+  refine ⟨accumulate V, monotone_accumulate, fun n ↦ isOpen_biUnion (s := Iic n) fun n _ ↦ hVo n,
+    fun n ↦ measure_biUnion_lt_top (s := Iic n) (finite_Iic n) fun k _ ↦ hμV k, ?_⟩
+  rw [iUnion_accumulate, hVU]
+
+/-- A locally finite measure on a Lindelöf topological space (e.g., a `σ`-compact space or a second
+countable space) admits a monotone finite spanning sequence of open sets,
+see `MeasureTheory.Measure.monotone_finiteSpanningSetsInOpen` for monotonicity. -/
+@[no_expose] noncomputable def MeasureTheory.Measure.finiteSpanningSetsInOpen
+    [TopologicalSpace α] [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α)
+    [IsLocallyFiniteMeasure μ] : μ.FiniteSpanningSetsIn { K | IsOpen K } where
+  set := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose
+  set_mem := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.1
+  finite := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.2.1
+  spanning := (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.2.2.2
+
+@[gcongr]
+theorem MeasureTheory.Measure.monotone_finiteSpanningSetsInOpen [TopologicalSpace α]
+    [LindelofSpace α] {_ : MeasurableSpace α} (μ : Measure α) [IsLocallyFiniteMeasure μ] :
+    Monotone μ.finiteSpanningSetsInOpen.set :=
+  (exists_monotone_isOpen_measure_lt_top_iUnion_eq_univ μ).choose_spec.1
+
+@[deprecated (since := "2026-11-21")]
+alias MeasureTheory.Measure.finiteSpanningSetsInOpen' :=
+  MeasureTheory.Measure.finiteSpanningSetsInOpen
 
 section MeasureIxx
 
 variable [Preorder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
-  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+  {μ : Measure α} [IsFiniteMeasureOnCompacts μ] {a b : α}
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Icc_lt_top : μ (Icc a b) < ∞ :=
   isCompact_Icc.measure_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ico_lt_top : μ (Ico a b) < ∞ :=
   (measure_mono Ico_subset_Icc_self).trans_lt measure_Icc_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ioc_lt_top : μ (Ioc a b) < ∞ :=
   (measure_mono Ioc_subset_Icc_self).trans_lt measure_Icc_lt_top
 
+@[aesop (rule_sets := [finiteness]) safe apply]
 theorem measure_Ioo_lt_top : μ (Ioo a b) < ∞ :=
   (measure_mono Ioo_subset_Icc_self).trans_lt measure_Icc_lt_top
 
 end MeasureIxx
+
+section MeasureUIxx
+
+open scoped Interval
+
+variable [LinearOrder α] [TopologicalSpace α] [CompactIccSpace α] {m : MeasurableSpace α}
+  {μ : Measure α} [IsLocallyFiniteMeasure μ] {a b : α}
+
+@[aesop (rule_sets := [finiteness]) safe apply]
+theorem measure_uIcc_lt_top : μ [[a, b]] < ∞ := measure_Icc_lt_top
+
+@[aesop (rule_sets := [finiteness]) safe apply]
+theorem measure_uIoc_lt_top : μ (Ι a b) < ∞ := measure_Ioc_lt_top
+
+end MeasureUIxx

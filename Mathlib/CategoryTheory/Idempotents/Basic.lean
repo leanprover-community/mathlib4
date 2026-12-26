@@ -16,24 +16,23 @@ preadditive categories).
 
 ## Main definitions
 
-- `IsIdempotentComplete C` expresses that `C` is idempotent complete, i.e.
+* `IsIdempotentComplete C` expresses that `C` is idempotent complete, i.e.
   all idempotents in `C` split. Other characterisations of idempotent completeness are given
   by `isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent` and
   `isIdempotentComplete_iff_idempotents_have_kernels`.
-- `isIdempotentComplete_of_abelian` expresses that abelian categories are
+* `isIdempotentComplete_of_abelian` expresses that abelian categories are
   idempotent complete.
-- `isIdempotentComplete_iff_ofEquivalence` expresses that if two categories `C` and `D`
+* `isIdempotentComplete_iff_ofEquivalence` expresses that if two categories `C` and `D`
   are equivalent, then `C` is idempotent complete iff `D` is.
-- `isIdempotentComplete_iff_opposite` expresses that `Cᵒᵖ` is idempotent complete
+* `isIdempotentComplete_iff_opposite` expresses that `Cᵒᵖ` is idempotent complete
   iff `C` is.
 
 ## References
 
-* [Stacks: Karoubian categories] https://stacks.math.columbia.edu/tag/09SF
+* [Stacks: Karoubian categories](https://stacks.math.columbia.edu/tag/09SF)
 -/
 
 public section
-
 
 open CategoryTheory
 
@@ -96,7 +95,7 @@ variable {C} in
 then `𝟙 X - p` is also idempotent. -/
 theorem idem_of_id_sub_idem [Preadditive C] {X : C} (p : X ⟶ X) (hp : p ≫ p = p) :
     (𝟙 _ - p) ≫ (𝟙 _ - p) = 𝟙 _ - p := by
-  simp only [comp_sub, sub_comp, id_comp, comp_id, hp, sub_self, sub_zero]
+  simp [hp]
 
 /-- A preadditive category is pseudoabelian iff all idempotent endomorphisms have a kernel. -/
 theorem isIdempotentComplete_iff_idempotents_have_kernels [Preadditive C] :

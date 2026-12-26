@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.VectorMeasure.Variation.Defs
 
 import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Total variation distance of vector measures
 
@@ -69,7 +66,7 @@ lemma etvDist_triangle (μ ν ξ : VectorMeasure 𝓧 M) :
 
 @[simp]
 lemma etvDist_zero_right (μ : VectorMeasure 𝓧 M) : etvDist μ 0 = μ.variation Set.univ := by
-  simp only [etvDist, sub_zero]
+  simp [etvDist]
 
 @[simp]
 lemma etvDist_zero_left (ν : VectorMeasure 𝓧 M) : etvDist 0 ν = ν.variation Set.univ := by

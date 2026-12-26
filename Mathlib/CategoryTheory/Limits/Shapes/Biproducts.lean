@@ -126,7 +126,7 @@ def ext {c c' : Bicone F} (φ : c.pt ≅ c'.pt)
 
 variable (F) in
 /-- A functor `G : C ⥤ D` sends bicones over `F` to bicones over `G.obj ∘ F` functorially. -/
-@[simps]
+@[simps, implicit_reducible]
 def functoriality (G : C ⥤ D) [Functor.PreservesZeroMorphisms G] :
     Bicone F ⥤ Bicone (G.obj ∘ F) where
   obj A :=
@@ -143,7 +143,6 @@ def functoriality (G : C ⥤ D) [Functor.PreservesZeroMorphisms G] :
 
 variable (G : C ⥤ D)
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance functoriality_full [G.PreservesZeroMorphisms] [G.Full] [G.Faithful] :
     (functoriality F G).Full where
   map_surjective t :=
@@ -203,6 +202,7 @@ theorem toCocone_ι_app (B : Bicone F) (j : Discrete J) : B.toCocone.ι.app j = 
 theorem toCocone_ι_app_mk (B : Bicone F) (j : J) : B.toCocone.ι.app ⟨j⟩ = B.ι j := rfl
 
 /-- The retract of a bicone `B` given by `B.ι j` and `B.π j`. -/
+@[simps]
 def retract (B : Bicone F) (j : J) : Retract (F j) B.pt where
   i := B.ι j
   r := B.π j
@@ -629,12 +629,14 @@ instance Sigma.map_mono {f g : J → C} [HasBiproduct f] [HasBiproduct g] (p : �
     (biproduct.isoCoproduct _).hom by aesop]
   infer_instance
 
-/-- Two biproducts which differ by an equivalence in the indexing type,
+/--
+Two biproducts which differ by an equivalence in the indexing type,
 and up to isomorphism in the factors, are isomorphic.
 
 Unfortunately there are two natural ways to define each direction of this isomorphism
 (because it is true for both products and coproducts separately).
-We give the alternative definitions as lemmas below. -/
+We give the alternative definitions as lemmas below.
+-/
 @[simps]
 def biproduct.whiskerEquiv {f : J → C} {g : K → C} (e : J ≃ K) (w : ∀ j, g (e j) ≅ f j)
     [HasBiproduct f] [HasBiproduct g] : ⨁ f ≅ ⨁ g where
@@ -872,7 +874,7 @@ variable {K : Type} [Finite K] [HasFiniteBiproducts C] (f : K → C)
 
 /-- The limit cone exhibiting `⨁ Subtype.restrict pᶜ f` as the kernel of
 `biproduct.toSubtype f p` -/
-@[simps]
+@[simps, implicit_reducible]
 def kernelForkBiproductToSubtype (p : K → Prop) :
     LimitCone (parallelPair (biproduct.toSubtype f p) 0) where
   cone :=
@@ -909,7 +911,7 @@ def kernelBiproductToSubtypeIso (p : K → Prop) :
 
 /-- The colimit cocone exhibiting `⨁ Subtype.restrict pᶜ f` as the cokernel of
 `biproduct.fromSubtype f p` -/
-@[simps]
+@[simps, implicit_reducible]
 def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
     ColimitCocone (parallelPair (biproduct.fromSubtype f p) 0) where
   cocone :=
@@ -920,7 +922,7 @@ def cokernelCoforkBiproductFromSubtype (p : K → Prop) :
         simp only [Category.assoc, Pi.compl_apply, biproduct.ι_fromSubtype_assoc,
           biproduct.ι_toSubtype_assoc, comp_zero, zero_comp]
         rw [dite_eq_right]
-        · simp only [zero_comp]
+        · simp
         · exact not_not.mpr k.property)
   isColimit :=
     CokernelCofork.IsColimit.ofπ _ _ (fun {_} g _ => biproduct.fromSubtype f pᶜ ≫ g)
@@ -1050,7 +1052,7 @@ variable {C}
 
 attribute [local simp] eq_iff_true_of_subsingleton in
 /-- The limit bicone for the biproduct over an index type with exactly one term. -/
-@[simps]
+@[simps, implicit_reducible]
 def limitBiconeOfUnique [Unique J] (f : J → C) : LimitBicone f where
   bicone :=
     { pt := f default

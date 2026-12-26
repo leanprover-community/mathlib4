@@ -30,15 +30,16 @@ and `X` is a Kan complex, then the internal hom `A ⟶[SSet] X` is also a Kan co
 
 Besides abstract arguments involving parametrized adjunctions and lifting properties,
 the proof relies on two facts:
+
 * the case `i : ∂Δ[n] ⟶ Δ[n]` and `j : Λ[m, k] ⟶ Δ[m]` which was obtained
-in the file `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/UnionProd.lean`
+  in the file `Mathlib/AlgebraicTopology/SimplicialSet/AnodyneExtensions/UnionProd.lean`
 * the fact that a morphism has the right lifting property with respect to
-all monomorphisms iff it has the right lifting property with respect
-to morphisms of the form `∂Δ[n] ⟶ Δ[n]` (see `SSet.rlp_monomorphisms`
-in the file `Mathlib/AlgebraicTopology/SimplicialSet/CategoryWithFibrations.lean`),
-which follows from the fact that any monomorphism is a relative cell complex with
-basic cells of the form `∂Δ[n] ⟶ Δ[n]`, see
-the file `Mathlib/AlgebraicTopology/SimplicialSet/Skeleton.lean`).
+  all monomorphisms iff it has the right lifting property with respect
+  to morphisms of the form `∂Δ[n] ⟶ Δ[n]` (see `SSet.rlp_monomorphisms`
+  in the file `Mathlib/AlgebraicTopology/SimplicialSet/CategoryWithFibrations.lean`),
+  which follows from the fact that any monomorphism is a relative cell complex with
+  basic cells of the form `∂Δ[n] ⟶ Δ[n]`, see
+  the file `Mathlib/AlgebraicTopology/SimplicialSet/Skeleton.lean`).
 -/
 
 public section
@@ -89,7 +90,7 @@ lemma fibration_pullbackObjObjπ [Mono i] [Fibration p]
   rw [internalHomAdjunction₂.hasLiftingProperty_iff _ sq₁₃']
   suffices (MorphismProperty.monomorphisms _).rlp sq₁₃'.π from this _ inferInstance
   rw [rlp_monomorphisms]
-  rintro _ _ _ ⟨n⟩
+  rintro - - - ⟨n⟩
   rw [← internalHomAdjunction₂.hasLiftingProperty_iff
     (Subcomplex.unionProd.pushoutObjObj.{u} _ _),
     Subcomplex.unionProd.pushoutObjObj_ι]

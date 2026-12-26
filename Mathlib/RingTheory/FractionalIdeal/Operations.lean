@@ -9,7 +9,6 @@ public import Mathlib.RingTheory.FractionalIdeal.Basic
 public import Mathlib.RingTheory.Ideal.IsPrincipal
 public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 
-import Mathlib.Algebra.EuclideanDomain.Basic
 import Mathlib.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.Field
 
@@ -21,17 +20,18 @@ import Mathlib.Tactic.Field
 * `map` is the pushforward of a fractional ideal along an algebra morphism
 
 Let `K` be the localization of `R` at `R⁰ = R \ {0}` (i.e. the field of fractions).
+
 * `FractionalIdeal R⁰ K` is the type of fractional ideals in the field of fractions
 * `Div (FractionalIdeal R⁰ K)` instance:
-  the ideal quotient `I / J` (typically written $I : J$, but a `:` operator cannot be defined)
+  the ideal quotient `I / J` (typically written `I : J`, but a `:` operator cannot be defined)
 
 ## Main statement
 
-  * `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
+* `isNoetherian` states that every fractional ideal of a Noetherian integral domain is Noetherian
 
 ## References
 
-  * https://en.wikipedia.org/wiki/Fractional_ideal
+* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
 
 ## Tags
 
@@ -39,7 +39,6 @@ fractional ideal, fractional ideals, invertible ideal
 -/
 
 @[expose] public section
-
 
 open IsLocalization Pointwise nonZeroDivisors
 
@@ -277,12 +276,11 @@ end
 section IsFractionRing
 
 /-!
-### `IsFractionRing` section
+## `IsFractionRing` section
 
 This section concerns fractional ideals in the field of fractions,
 i.e. the type `FractionalIdeal R⁰ K` where `IsFractionRing R K`.
 -/
-
 
 variable {K K' : Type*} [Field K] [Field K']
 variable [Algebra R K] [IsFractionRing R K] [Algebra R K'] [IsFractionRing R K']
@@ -341,7 +339,7 @@ end IsFractionRing
 section Quotient
 
 /-!
-### `quotient` section
+## `quotient` section
 
 This section defines the ideal quotient of fractional ideals.
 
@@ -460,7 +458,7 @@ theorem div_one {I : FractionalIdeal R₁⁰ K} : I / 1 = I := by
   constructor <;> intro h
   · simpa using mem_div_iff_forall_mul_mem.mp h 1 ((algebraMap R₁ K).map_one ▸ coe_mem_one R₁⁰ 1)
   · apply mem_div_iff_forall_mul_mem.mpr
-    rintro y ⟨y', _, rfl⟩
+    rintro y ⟨y', -, rfl⟩
     convert Submodule.smul_mem _ y' h using 1
     rw [mul_comm, Algebra.linearMap_apply, ← Algebra.smul_def]
 
@@ -540,7 +538,7 @@ def spanFinset {ι : Type*} (s : Finset ι) (f : ι → K) : FractionalIdeal R�
   ⟨Submodule.span R₁ (f '' s), by
     obtain ⟨a', ha'⟩ := IsLocalization.exist_integer_multiples R₁⁰ s f
     refine ⟨a', a'.property, fun x hx => Submodule.span_induction ?_ ?_ ?_ ?_ hx⟩
-    · rintro _ ⟨i, hi, rfl⟩
+    · rintro - ⟨i, hi, rfl⟩
       exact ha' i hi
     · rw [smul_zero]
       exact IsLocalization.isInteger_zero
@@ -593,7 +591,6 @@ theorem coeToSubmodule_spanSingleton (x : P) : (spanSingleton S x : Submodule R 
 
 @[deprecated (since := "2026-11-09")] alias coe_spanSingleton := coeToSubmodule_spanSingleton
 
-
 @[deprecated "use `coe_spanSingleton`" (since := "2026-10-07")]
 theorem spanSingleton_def (x : P) :
     spanSingleton S x = ⟨span R {x}, isFractional_span_singleton x⟩ :=
@@ -606,19 +603,13 @@ theorem mem_spanSingleton {x y : P} : x ∈ spanSingleton S y ↔ ∃ z : R, z �
 theorem mem_spanSingleton_self (x : P) : x ∈ spanSingleton S x :=
   (mem_spanSingleton S).mpr ⟨1, one_smul _ _⟩
 
-set_option backward.isDefEq.respectTransparency false in
 variable (P) in
 /-- A version of `FractionalIdeal.den_mul_self_eq_num` in terms of fractional ideals. -/
 theorem den_mul_self_eq_num' (I : FractionalIdeal S P) :
     spanSingleton S (algebraMap R P I.den) * I = I.num := by
-  apply coeToSubmodule_injective
-  dsimp only
-  rw [coeToSubmodule_mul, ← smul_eq_mul, coeToSubmodule_spanSingleton, smul_eq_mul,
-    Submodule.span_singleton_mul]
-  convert! I.den_mul_self_eq_num using 1
-  ext
-  rw [mem_smul_pointwise_iff_exists, mem_smul_pointwise_iff_exists]
-  simp [smul_eq_mul, Algebra.smul_def, Submonoid.smul_def]
+  rw [← coeToSubmodule_inj, coeToSubmodule_mul, coeToSubmodule_spanSingleton,
+    Submodule.span_singleton_mul, IsScalarTower.algebraMap_smul]
+  exact I.den_mul_self_eq_num
 
 variable {S}
 
@@ -647,7 +638,7 @@ theorem isPrincipal_iff (I : FractionalIdeal S P) :
 
 theorem spanSingleton_eq_zero_iff {y : P} : spanSingleton S y = 0 ↔ y = 0 :=
   ⟨fun h =>
-    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton y),
+    span_eq_bot.mp (by simpa using congr($(h).val) : span R {y} = ⊥) y (mem_singleton_self y),
     fun h => by simp [h]⟩
 
 theorem spanSingleton_ne_zero_iff {y : P} : spanSingleton S y ≠ 0 ↔ y ≠ 0 :=
@@ -713,7 +704,7 @@ theorem mem_singleton_mul {x y : P} {I : FractionalIdeal S P} :
       obtain ⟨a, ha⟩ := (mem_spanSingleton S).mp hx'
       use a • y', Submodule.smul_mem (I : Submodule R P) a hy'
       rw [← ha, Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
-    · rintro _ _ ⟨y, hy, rfl⟩ ⟨y', hy', rfl⟩
+    · rintro - - ⟨y, hy, rfl⟩ ⟨y', hy', rfl⟩
       exact ⟨y + y', Submodule.add_mem (I : Submodule R P) hy hy', (mul_add _ _ _).symm⟩
   · rintro ⟨y', hy', rfl⟩
     exact mul_mem_mul ((mem_spanSingleton S).mpr ⟨1, one_smul _ _⟩) hy'
@@ -789,7 +780,6 @@ theorem exists_eq_spanSingleton_mul (I : FractionalIdeal R₁⁰ K) :
     rw [Algebra.linearMap_apply] at hx'
     rwa [hx', ← mul_assoc, inv_mul_cancel₀ map_a_nonzero, one_mul]
 
-
 /-- If `I` is a nonzero fractional ideal, `a ∈ R`, and `J` is an ideal of `R` such that
 `I = a⁻¹J`, then `J` is nonzero. -/
 theorem ideal_factor_ne_zero {R} [CommRing R] {K : Type*} [Field K] [Algebra R K]
@@ -828,7 +818,7 @@ theorem spanSingleton_mul_le_iff {x : P} {I J : FractionalIdeal S P} :
   constructor
   · intro h zI hzI
     exact h x ⟨1, one_smul _ _⟩ zI hzI
-  · rintro h _ ⟨z, rfl⟩ zI hzI
+  · rintro h - ⟨z, rfl⟩ zI hzI
     rw [Algebra.smul_mul_assoc]
     exact Submodule.smul_mem J.val _ (h zI hzI)
 
@@ -857,12 +847,23 @@ of the monoid of ideals of `R` at the principal ideals generated by an element o
 theorem isLocalizationMap_coeIdealHom (h : S ≤ nonZeroDivisors R) :
     Submonoid.IsLocalizationMap (Ideal.spanSubmonoid S) (coeIdealHom S P) where
   map_units := by
-    rintro ⟨_, ⟨x, rfl⟩⟩
+    rintro ⟨-, ⟨x, rfl⟩⟩
     simpa using IsUnit.map (spanSingleton S) (map_units P x)
   surj I :=
     ⟨⟨I.num, ⟨Ideal.span {(I.den : R)}, ⟨I.den, rfl⟩⟩⟩,
       by simpa [mul_comm] using den_mul_self_eq_num' S P I⟩
   exists_of_eq h_eq := ⟨1, by simpa using coeIdeal_injective' h h_eq⟩
+
+variable (S P) in
+/-- If `S ≤ R⁰`, the monoid of fractional ideals of `R` with respect to `S` is the localization
+of the monoid of ideals of `R` at the principal ideals spanned by elements of `S`. -/
+def localizationMap (h : S ≤ nonZeroDivisors R) :
+    (Ideal.spanSubmonoid S).LocalizationMap (FractionalIdeal S P) :=
+  ⟨coeIdealHom S P, isLocalizationMap_coeIdealHom S P h⟩
+
+@[simp]
+theorem localizationMap_apply (h : S ≤ nonZeroDivisors R) (I : Ideal R) :
+    localizationMap S P h I = (I : FractionalIdeal S P) := rfl
 
 -- To get `HasUniqueRoots (Ideal R)` for a Dedekind domain `R`, one needs to import
 -- `Mathlib.Algebra.GroupWithZero.Torsion`.
@@ -914,7 +915,7 @@ theorem isNoetherian_spanSingleton_inv_to_map_mul (x : R₁) {I : FractionalIdea
 
 /-- Every fractional ideal of a Noetherian integral domain is Noetherian. -/
 theorem isNoetherian [IsNoetherianRing R₁] (I : FractionalIdeal R₁⁰ K) : IsNoetherian R₁ I := by
-  obtain ⟨d, J, _, rfl⟩ := exists_eq_spanSingleton_mul I
+  obtain ⟨d, J, -, rfl⟩ := exists_eq_spanSingleton_mul I
   apply isNoetherian_spanSingleton_inv_to_map_mul
   apply isNoetherian_coeIdeal
 
@@ -944,7 +945,7 @@ theorem coeToSubmodule_adjoinIntegral (hx : IsIntegral R x) :
 @[deprecated (since := "2026-11-10")] alias adjoinIntegral_coe := coeToSubmodule_adjoinIntegral
 
 theorem mem_adjoinIntegral_self (hx : IsIntegral R x) : x ∈ adjoinIntegral S x hx :=
-  Algebra.subset_adjoin (Set.mem_singleton x)
+  Algebra.subset_adjoin (mem_singleton_self x)
 
 end Adjoin
 
@@ -956,14 +957,16 @@ variable {R S : Type*} (K L : Type*) [CommRing R] [IsDomain R] [CommRing S] [IsD
   [CommRing K] [CommRing L] [Algebra R K] [Algebra S L] [IsFractionRing R K] [IsFractionRing S L]
   (f : R ≃+* S)
 
-local instance (f : R ≃+* S) : RingHomInvPair (f : R →+* S) f.symm :=
+local instance (f : R ≃+* S) : RingHomInvPair f.toRingHom f.symm.toRingHom :=
   RingHomInvPair.of_ringEquiv f
 
-/-- If `f : R ≃+* S` is a ring isomorphism and `I : Submodule R K` is fractional with respect to
+/--
+If `f : R ≃+* S` is a ring isomorphism and `I : Submodule R K` is fractional with respect to
 `R⁰`, then `I.map (IsFractionRing.semilinearEquivOfRingEquiv K L f).toLinearMap`
 is fractional with respect to `S⁰`.
 
-Do not confuse with `IsFractional.map`. -/
+Do not confuse with `IsFractional.map`.
+-/
 theorem _root_.IsFractional.mapEquiv {I : Submodule R K} (hI : IsFractional R⁰ I) :
     IsFractional S⁰ (I.map (semilinearEquivOfRingEquiv K L f).toLinearMap) := by
   simp only [IsFractional, mem_nonZeroDivisors_iff_ne_zero, ne_eq, Submodule.mem_map,
@@ -1025,7 +1028,6 @@ lemma ringEquivOfRingEquiv_trans {T : Type*} [CommRing T] [IsDomain T] (M : Type
     [Algebra T M] [IsFractionRing T M] (f : R ≃+* S) (g : S ≃+* T) :
     ringEquivOfRingEquiv K M (f.trans g) =
       (ringEquivOfRingEquiv K L f).trans (ringEquivOfRingEquiv L M g) := by
-  have : RingHomCompTriple f (g : S →+* T) (f.trans g : R →+* T) := ⟨rfl⟩
   ext1 I
   simp only [ringEquivOfRingEquiv, Function.comp_apply,
     semilinearEquivOfRingEquiv_comp K L f M, LinearEquiv.coe_trans,
@@ -1063,8 +1065,7 @@ lemma ringEquivOfRingEquiv_spanSingleton (x : K) :
     exact .symm (map_smulₛₗ _ r x)
   · rintro ⟨s, rfl⟩
     use f.symm s
-    simp only [Algebra.smul_def, semilinearEquivOfRingEquiv_apply, map_mul, map_eq, RingHom.coe_coe,
-      IsFractionRing.ringEquivOfRingEquiv_apply, RingEquiv.apply_symm_apply]
+    simp [Algebra.smul_def, semilinearEquivOfRingEquiv_apply]
 
 lemma ringEquivOfRingEquiv_symm_eq :
     (FractionalIdeal.ringEquivOfRingEquiv K L f).symm =

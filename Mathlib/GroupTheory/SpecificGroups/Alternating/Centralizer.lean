@@ -15,7 +15,6 @@ in `alternatingGroup α`.
 
 * `AlternatingGroup.card_of_cycleType_mul_eq m` and `AlternatingGroup.card_of_cycleType m`
   compute the number of even permutations of given cycle type.
-
 * `Equiv.Perm.OnCycleFactors.odd_of_centralizer_le_alternatingGroup` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then all members of the `g.cycleType` are odd.
 
@@ -25,7 +24,6 @@ in `alternatingGroup α`.
 
 * `Equiv.Perm.count_le_one_of_centralizer_le_alternating` :
   if `Subgroup.centralizer {g} ≤ alternatingGroup α`, then `g.cycleType` has no repetitions.
-
 * `Equiv.Perm.centralizer_le_alternating_iff` :
   the previous three conditions are necessary and sufficient
   for having `Subgroup.centralizer {g} ≤ alternatingGroup α`.
@@ -157,7 +155,7 @@ theorem count_le_one_of_centralizer_le_alternating
   by_contra! ⟨c, hc, d, hd, hm, hm'⟩
   let τ : Equiv.Perm g.cycleFactorsFinset := Equiv.swap ⟨c, hc⟩ ⟨d, hd⟩
   obtain ⟨a⟩ := Equiv.Perm.Basis.nonempty g
-  have hτ : τ ∈ range_toPermHom' g := fun x ↦ by
+  have hτ : τ ∈ rangeToPermHom' g := fun x ↦ by
     by_cases hx : x = ⟨c, hc⟩
     · rw [hx, Equiv.swap_apply_left]; exact hm.symm
     by_cases hx' : x = ⟨d, hd⟩
@@ -169,7 +167,7 @@ theorem count_le_one_of_centralizer_le_alternating
     rw [← hsign_k, h (toCentralizer a ⟨τ, hτ⟩).prop]
   /- to prove that `hsign_k : sign k = -1` below,
   we could prove that it is the product of the transpositions with disjoint supports
-  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.support.card,
+  [(g ^ n) (a c), (g ^ n) (a d)], for 0 ≤ n < c.supportFinset.card,
   which are in odd number by `odd_of_centralizer_le_alternatingGroup`,
   but it will be sufficient to observe that `k ^ 2 = 1`
   (which implies that `k.cycleType` is of the form (2,2,…))
@@ -185,19 +183,19 @@ theorem count_le_one_of_centralizer_le_alternating
     even_two, Even.mul_left, Even.neg_pow, one_pow, one_mul]
   apply Odd.neg_one_pow
   apply odd_of_centralizer_le_alternatingGroup h
-  have : (k : Perm α).cycleType.card * 2 = (k : Perm α).support.card := by
+  have : (k : Perm α).cycleType.card * 2 = (k : Perm α).supportFinset.card := by
     rw [← sum_cycleType, hk_cT]
     simp
-  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).support.card := by
+  have that : Multiset.card (k : Perm α).cycleType = (c : Perm α).supportFinset.card := by
     rw [← Nat.mul_left_inj (a := 2) (by simp), this]
-    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_support]
+    simp only [hk, toCentralizer, MonoidHom.coe_mk, OneHom.coe_mk, card_ofPermHom_supportFinset]
     have H : (⟨c, hc⟩ : g.cycleFactorsFinset) ≠ ⟨d, hd⟩ := Subtype.coe_ne_coe.mp hm'
-    simp only [τ, support_swap H]
-    rw [Finset.sum_insert (by simp only [mem_singleton, H, not_false_eq_true]),
+    simp only [τ, supportFinset_swap H]
+    rw [Finset.sum_insert (by simp [H]),
       Finset.sum_singleton, hm, mul_two]
   rw [that]
   simp only [cycleType_def, Multiset.mem_map]
-  exact ⟨c, hc, by simp only [Function.comp_apply]⟩
+  exact ⟨c, hc, by simp⟩
 
 theorem OnCycleFactors.kerParam_range_eq_centralizer_of_count_le_one
     (h_count : ∀ i, g.cycleType.count i ≤ 1) :
@@ -230,7 +228,7 @@ theorem centralizer_le_alternating_iff :
     rw [mem_alternatingGroup, sign_kerParam_apply_apply (g := g) y uv]
     convert mul_one _
     · apply Finset.prod_eq_one
-      rintro ⟨c, hc⟩ _
+      rintro ⟨c, hc⟩ -
       obtain ⟨k, hk⟩ := (uv _).prop
       rw [← hk, map_zpow]
       convert one_zpow k
@@ -242,7 +240,7 @@ theorem centralizer_le_alternating_iff :
         exact hc.left
     · suffices y = 1 by simp [this]
       have := card_fixedPoints g
-      exact card_support_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
+      exact card_supportFinset_le_one.mp <| le_trans (Finset.card_le_univ _) (by lia)
 
 namespace IsThreeCycle
 
@@ -272,7 +270,7 @@ theorem alternatingGroup.commutator_perm_le :
     commutator (Perm α) ≤ alternatingGroup α := by
   simp only [commutator_eq_closure, closure_le, Set.subset_def, mem_commutatorSet_iff,
     SetLike.mem_coe, mem_alternatingGroup, forall_exists_index]
-  rintro _ p q rfl
+  rintro - p q rfl
   simp [map_commutatorElement, commutatorElement_eq_one_iff_commute, Commute.all]
 
 /-- If `n ≥ 5`, then the alternating group on `n` letters is perfect -/

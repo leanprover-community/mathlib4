@@ -27,12 +27,11 @@ left with angle less than `π`.
 
 ## References
 
-* https://planetmath.org/proofofabelslimittheorem
-* https://en.wikipedia.org/wiki/Abel%27s_theorem
+* {url}`https://planetmath.org/proofofabelslimittheorem`
+* {url}`https://en.wikipedia.org/wiki/Abel%27s_theorem`
 -/
 
 @[expose] public section
-
 
 open Filter Finset
 
@@ -113,7 +112,7 @@ lemma stolzCone_subset_stolzSet_aux {s : ℝ} (hs : 0 < s) :
 
 lemma nhdsWithin_stolzCone_le_nhdsWithin_stolzSet {s : ℝ} (hs : 0 < s) :
     ∃ M, 𝓝[stolzCone s] 1 ≤ 𝓝[stolzSet M] 1 := by
-  obtain ⟨M, ε, _, hε, H⟩ := stolzCone_subset_stolzSet_aux hs
+  obtain ⟨M, ε, -, hε, H⟩ := stolzCone_subset_stolzSet_aux hs
   use M
   rw [nhdsWithin_le_iff, mem_nhdsWithin]
   refine ⟨{w | 1 - ε < w.re}, isOpen_lt continuous_const continuous_re, ?_, H⟩

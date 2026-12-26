@@ -43,7 +43,8 @@ identify to `f.right`.
 
 ## References
 
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 universe w
@@ -272,7 +273,6 @@ private lemma J.exists_hom'
         dsimp% j.hom.w, dsimp% CostructuredArrow.w g₂])
   exact ⟨j₂, a, by cat_disch⟩
 
-
 private lemma J.exists_hom {j j' : J κ f} (g₁ : j.fst ⟶ j'.fst) (g₂ : j.snd ⟶ j'.snd) :
     ∃ (j'' : J κ f) (a : j ⟶ j'') (b : j' ⟶ j''),
       g₁.left.hom ≫ b.left.hom.left = a.left.hom.left ∧
@@ -294,7 +294,7 @@ private lemma exists_of_j₁_of_j₂' (j₁ : J₁ κ f) (j₂ : J₂ κ f) :
     (F₁.map j₁.hom ≫ f.hom)
   dsimp at ha
   simp only [Category.id_comp] at ha
-  obtain ⟨j₂', b, c, _⟩ := IsFilteredOrEmpty.cocone_objs j₂ k
+  obtain ⟨j₂', b, c, -⟩ := IsFilteredOrEmpty.cocone_objs j₂ k
   refine ⟨j₂', b, a ≫ F₂.map c.left.hom, ?_⟩
   simp [← ha, ← Functor.map_comp, dsimp% CostructuredArrow.w c]
 
@@ -305,12 +305,12 @@ private lemma exists_of_j₁_of_j₂ (j₁ : J₁ κ f) (j₂ : J₂ κ f) :
 
 private lemma exists_of_j₁ (j₁ : J₁ κ f) :
     ∃ (j : J κ f), Nonempty (j₁ ⟶ j.fst) := by
-  obtain ⟨j, a, _⟩ := exists_of_j₁_of_j₂ j₁ (Classical.arbitrary _)
+  obtain ⟨j, a, -⟩ := exists_of_j₁_of_j₂ j₁ (Classical.arbitrary _)
   exact ⟨j, ⟨a⟩⟩
 
 private lemma exists_of_j₂ [IsCardinalAccessibleCategory C₁ κ] (j₂ : J₂ κ f) :
     ∃ (j : J κ f), Nonempty (j₂ ⟶ j.snd) := by
-  obtain ⟨j, _, ⟨a⟩⟩ := exists_of_j₁_of_j₂ (Classical.arbitrary _) j₂
+  obtain ⟨j, -, ⟨a⟩⟩ := exists_of_j₁_of_j₂ (Classical.arbitrary _) j₂
   exact ⟨j, ⟨a⟩⟩
 
 end
@@ -360,7 +360,7 @@ private instance : IsCardinalFiltered (J κ f) κ := by
     refine ⟨J.mk j₁ l (c ≫ F₂.map g.left.hom) ?_, fun i ↦ ⟨?_⟩⟩
     · dsimp
       rw [h₁, Category.assoc, ← Functor.map_comp, dsimp% CostructuredArrow.w g]
-    · refine J.homMk (a₁ i) (a₂ i ≫ b ≫ g) (by simp [← fac i, reassoc_of% h₂])
+    · exact J.homMk (a₁ i) (a₂ i ≫ b ≫ g) (by simp [← fac i, reassoc_of% h₂])
   · /- Given a family of morphisms `g : ι → (j ⟶ k)` between two objects of `J κ f`,
     where `ι` is of cardinality `< κ`, we need to find an object `l'` and a morphism
     `c : k ⟶ l'` such that all the compositions `g i ≫ c` are equal. -/

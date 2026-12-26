@@ -67,9 +67,11 @@ lemma traceForm_isSymm : LinearMap.IsSymm (traceForm R L M) := ⟨LieModule.trac
 @[simp] lemma traceForm_flip : LinearMap.flip (traceForm R L M) = traceForm R L M :=
   Eq.symm <| LinearMap.ext₂ <| traceForm_comm R L M
 
-/-- The trace form of a Lie module is compatible with the action of the Lie algebra.
+/--
+The trace form of a Lie module is compatible with the action of the Lie algebra.
 
-See also `LieModule.traceForm_apply_lie_apply'`. -/
+See also `LieModule.traceForm_apply_lie_apply'`.
+-/
 lemma traceForm_apply_lie_apply (x y z : L) :
     traceForm R L M ⁅x, y⁆ z = traceForm R L M x ⁅y, z⁆ := by
   calc traceForm R L M ⁅x, y⁆ z
@@ -225,13 +227,10 @@ lemma trace_toEnd_eq_zero_of_mem_lcs
     rw [lowerCentralSeries_succ, ← LieSubmodule.mem_toSubmodule,
       LieSubmodule.lieIdeal_oper_eq_linear_span'] at hx
     simpa using hx
-  refine Submodule.span_induction (p := fun x _ ↦ trace R _ (toEnd R L M x) = 0)
-    ?_ ?_ (fun u v _ _ hu hv ↦ ?_) (fun t u _ hu ↦ ?_) hx
-  · intro y ⟨u, v, huv⟩
-    simp [← huv]
-  · simp
-  · simp [hu, hv]
-  · simp [hu]
+  rw [← LieHom.coe_toLinearMap, ← LinearMap.comp_apply, ← LinearMap.mem_ker]
+  revert x hx
+  rw [← IsMemLE.le_iff_mem_imp_mem, Submodule.span_le, Set.ofPred_subset]
+  simp
 
 @[simp]
 lemma traceForm_lieSubalgebra_mk_left (L' : LieSubalgebra R L) {x : L} (hx : x ∈ L') (y : L') :
@@ -368,9 +367,11 @@ end LieSubmodule
 
 section LieAlgebra
 
-/-- A finite, free (as an `R`-module) Lie algebra `L` carries a bilinear form on `L`.
+/--
+A finite, free (as an `R`-module) Lie algebra `L` carries a bilinear form on `L`.
 
-This is a specialisation of `LieModule.traceForm` to the adjoint representation of `L`. -/
+This is a specialisation of `LieModule.traceForm` to the adjoint representation of `L`.
+-/
 noncomputable abbrev killingForm : LinearMap.BilinForm R L := LieModule.traceForm R L L
 
 open LieAlgebra in

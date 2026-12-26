@@ -22,19 +22,17 @@ It is a finite field with `p ^ n` elements.
 
 ## Main Results
 
-- `GaloisField.algEquivGaloisField`: Any finite field is isomorphic to some Galois field
-- `FiniteField.algEquivOfCardEq`: Uniqueness of finite fields : algebra isomorphism
-- `FiniteField.ringEquivOfCardEq`: Uniqueness of finite fields : ring isomorphism
-- `card_algHom_of_finrank_dvd`: if `[K:F] ∣ [L:F]` then `#(K →ₐ[F] L) = [K:F]`
-- `nonempty_algHom_iff_finrank_dvd`: `(K →ₐ[F] L)` is nonempty iff `[K:F] ∣ [L:F]`. This and the
+* `GaloisField.algEquivGaloisField`: Any finite field is isomorphic to some Galois field
+* `FiniteField.algEquivOfCardEq`: Uniqueness of finite fields : algebra isomorphism
+* `FiniteField.ringEquivOfCardEq`: Uniqueness of finite fields : ring isomorphism
+* `card_algHom_of_finrank_dvd`: if `[K:F] ∣ [L:F]` then `#(K →ₐ[F] L) = [K:F]`
+* `nonempty_algHom_iff_finrank_dvd`: `(K →ₐ[F] L)` is nonempty iff `[K:F] ∣ [L:F]`. This and the
   above result helps to classify the category of finite fields.
 -/
 
 @[expose] public section
 
-
 noncomputable section
-
 
 open Polynomial Finset
 
@@ -49,7 +47,7 @@ instance FiniteField.isSplittingField_sub (K F : Type*) [Field K] [Fintype K]
   adjoin_rootSet' := by
     classical
     trans Algebra.adjoin F ((roots (X ^ Fintype.card K - X : K[X])).toFinset : Set K)
-    · simp only [rootSet, aroots, Polynomial.map_pow, map_X, Polynomial.map_sub]
+    · simp [rootSet, aroots]
     · rw [FiniteField.roots_X_pow_card_sub_X, val_toFinset, coe_univ, Algebra.adjoin_univ]
 
 theorem galois_poly_separable {K : Type*} [CommRing K] (p q : ℕ) [CharP K p] (h : p ∣ q) :

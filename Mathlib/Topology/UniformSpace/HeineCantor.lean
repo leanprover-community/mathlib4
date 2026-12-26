@@ -30,7 +30,7 @@ open Filter UniformSpace Set
 
 open scoped Uniformity Topology
 
-variable {α β γ : Type*} [UniformSpace α] [UniformSpace β]
+variable {X β Y : Type*} [UniformSpace X] [UniformSpace β]
 
 /-!
 ### Heine-Cantor theorem
@@ -38,16 +38,16 @@ variable {α β γ : Type*} [UniformSpace α] [UniformSpace β]
 
 /-- Heine-Cantor: a continuous function on a compact uniform space is uniformly
 continuous. -/
-theorem CompactSpace.uniformContinuous_of_continuous [CompactSpace α] {f : α → β}
+theorem CompactSpace.uniformContinuous_of_continuous [CompactSpace X] {f : X → β}
     (h : Continuous f) : UniformContinuous f :=
-  calc map (Prod.map f f) (𝓤 α)
-    = map (Prod.map f f) (𝓝ˢ (diagonal α)) := by rw [nhdsSet_diagonal_eq_uniformity]
+  calc map (Prod.map f f) (𝓤 X)
+    = map (Prod.map f f) (𝓝ˢ (diagonal X)) := by rw [nhdsSet_diagonal_eq_uniformity]
   _ ≤ 𝓝ˢ (diagonal β) := (h.prodMap h).tendsto_nhdsSet mapsTo_prodMap_diagonal
   _ ≤ 𝓤 β := nhdsSet_diagonal_le_uniformity
 
 /-- Heine-Cantor: a continuous function on a compact set of a uniform space is uniformly
 continuous. -/
-theorem IsCompact.uniformContinuousOn_of_continuous {s : Set α} {f : α → β} (hs : IsCompact s)
+theorem IsCompact.uniformContinuousOn_of_continuous {s : Set X} {f : X → β} (hs : IsCompact s)
     (hf : ContinuousOn f s) : UniformContinuousOn f s := by
   rw [uniformContinuousOn_iff_restrict]
   rw [isCompact_iff_compactSpace] at hs
@@ -58,14 +58,14 @@ theorem IsCompact.uniformContinuousOn_of_continuous {s : Set α} {f : α → β}
 "uniformly continuous at the set `s`", i.e. `f x` is close to `f y` whenever `x ∈ s` and `y` is
 close to `x` (even if `y` is not itself in `s`, so this is a stronger assertion than
 `UniformContinuousOn s`). -/
-theorem IsCompact.uniformContinuousAt_of_continuousAt {r : Set (β × β)} {s : Set α}
-    (hs : IsCompact s) (f : α → β) (hf : ∀ a ∈ s, ContinuousAt f a) (hr : r ∈ 𝓤 β) :
-    { x : α × α | x.1 ∈ s → (f x.1, f x.2) ∈ r } ∈ 𝓤 α := by
+theorem IsCompact.uniformContinuousAt_of_continuousAt {r : Set (β × β)} {s : Set X}
+    (hs : IsCompact s) (f : X → β) (hf : ∀ a ∈ s, ContinuousAt f a) (hr : r ∈ 𝓤 β) :
+    { x : X × X | x.1 ∈ s → (f x.1, f x.2) ∈ r } ∈ 𝓤 X := by
   obtain ⟨t, ht, htsymm, htr⟩ := comp_symm_mem_uniformity_sets hr
   choose U hU T hT hb using fun a ha =>
     exists_mem_nhds_ball_subset_of_mem_nhds ((hf a ha).preimage_mem_nhds <| mem_nhds_left _ ht)
   obtain ⟨fs, hsU⟩ := hs.elim_nhds_subcover' U hU
-  have hTinv (a : s) : SetRel.inv (T a a.property) ∈ 𝓤 α := symm_le_uniformity (hT a a.property)
+  have hTinv (a : s) : SetRel.inv (T a a.property) ∈ 𝓤 X := symm_le_uniformity (hT a a.property)
   apply mem_of_superset ((biInter_finset_mem fs).2 fun a _ => hTinv a)
   rintro ⟨a₁, a₂⟩ h h₁
   obtain ⟨a, ha, haU⟩ := Set.mem_iUnion₂.1 (hsU h₁)
@@ -73,8 +73,8 @@ theorem IsCompact.uniformContinuousAt_of_continuousAt {r : Set (β × β)} {s : 
   refine ⟨f a, SetRel.symm t <| hb _ _ _ haU ?_, hb _ _ _ haU ?_⟩
   exacts [refl_mem_uniformity (hT a a.property), mem_iInter₂.1 h a ha]
 
-theorem Continuous.uniformContinuous_of_tendsto_cocompact {f : α → β} {x : β}
-    (h_cont : Continuous f) (hx : Tendsto f (cocompact α) (𝓝 x)) : UniformContinuous f :=
+theorem Continuous.uniformContinuous_of_tendsto_cocompact {f : X → β} {x : β}
+    (h_cont : Continuous f) (hx : Tendsto f (cocompact X) (𝓝 x)) : UniformContinuous f :=
   uniformContinuous_def.2 fun r hr => by
     obtain ⟨t, ht, htsymm, htr⟩ := comp_symm_mem_uniformity_sets hr
     obtain ⟨s, hs, hst⟩ := mem_cocompact.1 (hx <| mem_nhds_left _ ht)
@@ -90,14 +90,14 @@ theorem Continuous.uniformContinuous_of_tendsto_cocompact {f : α → β} {x : �
     exact ⟨x, SetRel.symm t <| hst h₁, hst h₂⟩
 
 @[to_additive]
-theorem HasCompactMulSupport.uniformContinuous_of_continuous {f : α → β} [One β]
+theorem HasCompactMulSupport.uniformContinuous_of_continuous {f : X → β} [One β]
     (h1 : HasCompactMulSupport f) (h2 : Continuous f) : UniformContinuous f :=
   h2.uniformContinuous_of_tendsto_cocompact h1.is_one_at_infty
 
-/-- A family of functions `α → β → γ` tends uniformly to its value at `x` if `α` is locally compact,
+/-- A family of functions `X → β → Y` tends uniformly to its value at `x` if `X` is locally compact,
 `β` is compact and `f` is continuous on `U × (univ : Set β)` for some neighborhood `U` of `x`. -/
-theorem ContinuousOn.tendstoUniformly [LocallyCompactSpace α] [CompactSpace β] [UniformSpace γ]
-    {f : α → β → γ} {x : α} {U : Set α} (hxU : U ∈ 𝓝 x) (h : ContinuousOn ↿f (U ×ˢ univ)) :
+theorem ContinuousOn.tendstoUniformly [LocallyCompactSpace X] [CompactSpace β] [UniformSpace Y]
+    {f : X → β → Y} {x : X} {U : Set X} (hxU : U ∈ 𝓝 x) (h : ContinuousOn ↿f (U ×ˢ univ)) :
     TendstoUniformly f (f x) (𝓝 x) := by
   rcases LocallyCompactSpace.local_compact_nhds _ _ hxU with ⟨K, hxK, hKU, hK⟩
   have : UniformContinuousOn ↿f (K ×ˢ univ) :=
@@ -105,21 +105,21 @@ theorem ContinuousOn.tendstoUniformly [LocallyCompactSpace α] [CompactSpace β]
       (h.mono <| prod_mono hKU Subset.rfl)
   exact this.tendstoUniformly hxK
 
-/-- A continuous family of functions `α → β → γ` tends uniformly to its value at `x`
-if `α` is weakly locally compact and `β` is compact. -/
-theorem Continuous.tendstoUniformly [WeaklyLocallyCompactSpace α] [CompactSpace β] [UniformSpace γ]
-    (f : α → β → γ) (h : Continuous ↿f) (x : α) : TendstoUniformly f (f x) (𝓝 x) :=
+/-- A continuous family of functions `X → β → Y` tends uniformly to its value at `x`
+if `X` is weakly locally compact and `β` is compact. -/
+theorem Continuous.tendstoUniformly [WeaklyLocallyCompactSpace X] [CompactSpace β] [UniformSpace Y]
+    (f : X → β → Y) (h : Continuous ↿f) (x : X) : TendstoUniformly f (f x) (𝓝 x) :=
   let ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
   have : UniformContinuousOn ↿f (K ×ˢ univ) :=
     IsCompact.uniformContinuousOn_of_continuous (hK.prod isCompact_univ) h.continuousOn
   this.tendstoUniformly hxK
 
-/-- In a product space `α × β`, assume that a function `f` is continuous on `s × k` where `k` is
+/-- In a product space `X × Y`, assume that a function `f` is continuous on `s × k` where `k` is
 compact. Then, along the fiber above any `q ∈ s`, `f` is transversely uniformly continuous, i.e.,
 if `p ∈ s` is close enough to `q`, then `f p x` is uniformly close to `f q x` for all `x ∈ k`. -/
 lemma IsCompact.mem_uniformity_of_prod
-    {α β E : Type*} [TopologicalSpace α] [TopologicalSpace β] [UniformSpace E]
-    {f : α → β → E} {s : Set α} {k : Set β} {q : α} {u : Set (E × E)}
+    {X Y E : Type*} [TopologicalSpace X] [TopologicalSpace Y] [UniformSpace E]
+    {f : X → Y → E} {s : Set X} {k : Set Y} {q : X} {u : Set (E × E)}
     (hk : IsCompact k) (hf : ContinuousOn f.uncurry (s ×ˢ k)) (hq : q ∈ s) (hu : u ∈ 𝓤 E) :
     ∃ v ∈ 𝓝[s] q, ∀ p ∈ v, ∀ x ∈ k, (f p x, f q x) ∈ u := by
   apply hk.induction_on (p := fun t ↦ ∃ v ∈ 𝓝[s] q, ∀ p ∈ v, ∀ x ∈ t, (f p x, f q x) ∈ u)
@@ -145,7 +145,7 @@ section UniformConvergence
 
 /-- An equicontinuous family of functions defined on a compact uniform space is automatically
 uniformly equicontinuous. -/
-theorem CompactSpace.uniformEquicontinuous_of_equicontinuous {ι : Type*} {F : ι → β → α}
+theorem CompactSpace.uniformEquicontinuous_of_equicontinuous {ι : Type*} {F : ι → β → X}
     [CompactSpace β] (h : Equicontinuous F) : UniformEquicontinuous F := by
   rw [equicontinuous_iff_continuous] at h
   rw [uniformEquicontinuous_iff_uniformContinuous]

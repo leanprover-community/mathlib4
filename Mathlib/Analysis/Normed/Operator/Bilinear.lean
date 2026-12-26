@@ -180,7 +180,7 @@ private lemma exists_eq_flip_toLinearMap (f : E' →SL[σ₁₃] F' →SL[σ₂�
   let : SeminormedAddCommGroup G' := IsNormableSpace.toSeminormedAddCommGroup 𝕜₃ G'
   let : NormedSpace 𝕜₃ G' := IsNormableSpace.toNormedSpace 𝕜₃ G'
   exact ⟨LinearMap.mkContinuous₂ f.toLinearMap₁₂.flip
-    ‖f‖ fun y x => (f.le_opNorm₂ x y).trans_eq <| by simp only [mul_right_comm], fun a b ↦ rfl⟩
+    ‖f‖ fun y x => (f.le_opNorm₂ x y).trans_eq <| by simp [mul_right_comm], fun a b ↦ rfl⟩
 
 /-- Flip the order of arguments of a continuous bilinear map.
 For a version bundled as `LinearIsometryEquiv`, see `ContinuousLinearMap.flipL`. -/
@@ -311,7 +311,7 @@ variable (σ₁₂ σ₂₃ E F G E' F' G')
 Do not use: use instead the version `compSL` which outputs a continuous semibilinear map. -/
 def compSLₗ : (F' →SL[σ₂₃] G') →ₗ[𝕜₃] (E' →SL[σ₁₂] F') →ₛₗ[σ₂₃] E' →SL[σ₁₃] G' :=
   LinearMap.mk₂'ₛₗ (RingHom.id 𝕜₃) σ₂₃ comp add_comp smul_comp comp_add
-    fun c f g => by ext; simp only [map_smulₛₗ, comp_apply, smul_apply]
+    fun c f g => by ext; simp
 
 private lemma exists_eq_compSLₗ :
     ∃ g : (F' →SL[σ₂₃] G') →L[𝕜₃] (E' →SL[σ₁₂] F') →SL[σ₂₃] E' →SL[σ₁₃] G',
@@ -357,7 +357,7 @@ def compL : (Fₗ' →L[𝕜] Gₗ') →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜]
   compSL E' Fₗ' Gₗ' (RingHom.id 𝕜) (RingHom.id 𝕜)
 
 theorem norm_compL_le : ‖compL 𝕜 E Fₗ Gₗ‖ ≤ 1 :=
-  norm_compSL_le _ _ _ _ _
+  norm_compSL_le ..
 
 @[simp]
 theorem compL_apply (f : Fₗ' →L[𝕜] Gₗ') (g : E' →L[𝕜] Fₗ') : compL 𝕜 E' Fₗ' Gₗ' f g = f.comp g :=
@@ -505,30 +505,26 @@ section Restrict
 
 namespace ContinuousLinearMap
 
-variable {𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
-  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace 𝕜' E] [IsScalarTower 𝕜 𝕜' E]
-  [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
-  [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [NormedSpace 𝕜' G] [IsScalarTower 𝕜 𝕜' G]
+variable {𝕜' 𝕝 𝕝' : Type*}
+  [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜']
+  [NontriviallyNormedField 𝕝] [NontriviallyNormedField 𝕝']
+  [NormedAlgebra 𝕜 𝕜'] [NormedAlgebra 𝕝 𝕝'] [NormedAlgebra 𝕝' 𝕜'] [NormedAlgebra 𝕝 𝕜]
+  [NormedAlgebra 𝕝 𝕜']
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕝 E]
+  [NormedSpace 𝕜' F] [NormedSpace 𝕝' F]
+  [NormedSpace 𝕜 G] [NormedSpace 𝕜' G] [NormedSpace 𝕝 G] [NormedSpace 𝕝' G]
+  [IsScalarTower 𝕝 𝕜 E] [IsScalarTower 𝕝' 𝕜' F] [IsScalarTower 𝕜 𝕜' G] [IsScalarTower 𝕝 𝕝' G]
+  [IsScalarTower 𝕝 𝕜 G] [IsScalarTower 𝕝 𝕜' G] [IsScalarTower 𝕝' 𝕜' G]
+
+variable (B : E →L[𝕜] F →L[𝕜'] G) (x : E) (y : F)
 
 variable (𝕜) in
-/-- Convenience function for restricting the linearity of a bilinear map. -/
-def bilinearRestrictScalars (B : E →L[𝕜'] F →L[𝕜'] G) : E →L[𝕜] F →L[𝕜] G :=
-  (restrictScalarsL 𝕜' F G 𝕜 𝕜).comp (B.restrictScalars 𝕜)
-
-variable (B : E →L[𝕜'] F →L[𝕜'] G) (x : E) (y : F)
-
-theorem bilinearRestrictScalars_eq_restrictScalarsL_comp_restrictScalars :
-    B.bilinearRestrictScalars 𝕜 = (restrictScalarsL 𝕜' F G 𝕜 𝕜).comp (B.restrictScalars 𝕜) := rfl
-
-theorem bilinearRestrictScalars_eq_restrictScalars_restrictScalarsL_comp :
-    B.bilinearRestrictScalars 𝕜 = restrictScalars 𝕜 ((restrictScalarsL 𝕜' F G 𝕜 𝕜').comp B) := rfl
-
-variable (𝕜) in
-@[simp]
-theorem bilinearRestrictScalars_apply_apply : (B.bilinearRestrictScalars 𝕜) x y = B x y := rfl
+@[deprecated bilinearRestrictScalars_apply +typeChanged (since := "2026-11-24")]
+theorem bilinearRestrictScalars_apply_apply : (B.bilinearRestrictScalars 𝕝 𝕝') x y = B x y := rfl
 
 @[simp]
-theorem norm_bilinearRestrictScalars : ‖B.bilinearRestrictScalars 𝕜‖ = ‖B‖ := rfl
+theorem norm_bilinearRestrictScalars : ‖B.bilinearRestrictScalars 𝕝 𝕝'‖ = ‖B‖ := rfl
 
 end ContinuousLinearMap
 

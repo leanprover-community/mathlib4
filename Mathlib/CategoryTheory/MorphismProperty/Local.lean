@@ -18,15 +18,15 @@ precoverage in a category `C` and `P` be a morphism property on `C` that respect
 
 We say that
 
-- `P` is local at the target if for every `f : X ⟶ Y`, `P` holds for `f` if and only if it holds
+* `P` is local at the target if for every `f : X ⟶ Y`, `P` holds for `f` if and only if it holds
   for the restrictions of `f` to `Uᵢ` for a
   `K`-cover `{Uᵢ}` of `Y`.
-- `P` is local at the source if for every `f : X ⟶ Y`, `P` holds for `f` if and only if it holds
+* `P` is local at the source if for every `f : X ⟶ Y`, `P` holds for `f` if and only if it holds
   for the restrictions of `f` to `Uᵢ` for a `K`-cover `{Uᵢ}` of `X`.
 
 ## TODO
 
-- Define source and target local closure of a morphism property.
+* Define source and target local closure of a morphism property.
 -/
 
 public section
@@ -123,7 +123,7 @@ lemma of_isPullback {X' : C} (i : 𝒰.I₀) {fst : X' ⟶ X} {snd : X' ⟶ 𝒰
 
 lemma of_zeroHypercover [K.HasPullbacks] (h : ∀ (i : 𝒰.I₀), P (pullback.snd f (𝒰.f i))) :
     P f :=
-  of_forall_pullbackSnd 𝒰.mem₀ (by rintro _ _ _ ⟨i⟩; exact h _)
+  of_forall_pullbackSnd 𝒰.mem₀ (by rintro - - - ⟨i⟩; exact h _)
 
 lemma iff_of_zeroHypercover [K.HasPullbacks] : P f ↔ ∀ i, P (pullback.snd f (𝒰.f i)) :=
   ⟨fun hf _ ↦ pullbackSnd 𝒰.mem₀ ⟨_⟩ hf, fun h ↦ of_zeroHypercover _ h⟩

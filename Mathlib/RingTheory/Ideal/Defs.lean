@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ideals over a ring
 
@@ -27,7 +24,6 @@ Support right ideals, and two-sided ideals over non-commutative rings.
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -162,6 +158,11 @@ theorem mem_inertia {σ : G} : σ ∈ I.inertia G ↔ ∀ x, σ • x - x ∈ I 
 variable {I G} in
 theorem coe_mem_inertia {H : Subgroup G} {σ : H} : ↑σ ∈ I.inertia G ↔ σ ∈ I.inertia H :=
   I.toAddSubgroup.coe_mem_inertia
+
+variable {I J} in
+@[gcongr]
+lemma inertia_mono (h : I ≤ J) : I.inertia G ≤ J.inertia G :=
+  AddSubgroup.inertia_mono G h
 
 variable {I G} in
 @[simp]

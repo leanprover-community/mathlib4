@@ -88,7 +88,7 @@ variable [DivisionSemiring α] [TopologicalSpace α] [IsTopologicalSemiring α]
     {f : ι → α} {a a₁ a₂ : α}
 
 theorem HasSum.div_const (h : HasSum f a L) (b : α) : HasSum (fun i ↦ f i / b) (a / b) L := by
-  simp only [div_eq_mul_inv, h.mul_right b⁻¹]
+  simp [div_eq_mul_inv, h.mul_right b⁻¹]
 
 theorem Summable.div_const (h : Summable f L) (b : α) : Summable (fun i ↦ f i / b) L :=
   (h.hasSum.div_const _).summable
@@ -162,7 +162,6 @@ We first establish results about arbitrary index types, `ι` and `κ`, and then 
 #### Arbitrary index types
 -/
 
-
 section tsum_mul_tsum
 
 variable [TopologicalSpace α] [T3Space α] [NonUnitalNonAssocSemiring α] [IsTopologicalSemiring α]
@@ -201,7 +200,6 @@ where the `n`-th term is a sum over all pairs `(k, l)` such that `k+l=n`, which 
 `Finset` `Finset.antidiagonal n`.
 This in fact allows us to generalize to any type satisfying `[Finset.HasAntidiagonal A]`
 -/
-
 
 section CauchyProduct
 
@@ -304,9 +302,11 @@ theorem hasProd_one_add_of_hasSum_prod {a : α} (h : HasSum (∏ i ∈ ·, f i) 
   simp_rw [HasProd, prod_one_add]
   exact h.comp tendsto_finset_powerset_atTop_atTop
 
-/-- `∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
+/--
+`∏' i : ι, (1 + f i)` is convergent if `∑' s : Finset ι, ∏ i ∈ s, f i` is convergent.
 
-For complete normed ring, see also `multipliable_one_add_of_summable`. -/
+For complete normed ring, see also `multipliable_one_add_of_summable`.
+-/
 theorem multipliable_one_add_of_summable_prod (h : Summable (∏ i ∈ ·, f i)) :
     Multipliable (1 + f ·) := by
   obtain ⟨a, h⟩ := h

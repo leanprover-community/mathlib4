@@ -28,7 +28,7 @@ basic lemmas about construction and elementary calculations are found there.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings>
+* {url}`https://en.wikipedia.org/wiki/Sesquilinear_form#Over_arbitrary_rings`
 
 ## Tags
 
@@ -44,7 +44,6 @@ variable {R R₁ R₂ R₃ M M₁ M₂ M₃ Mₗ₁ Mₗ₁' Mₗ₂ Mₗ₂' K 
 namespace LinearMap
 
 /-! ### Orthogonal vectors -/
-
 
 section CommRing
 
@@ -309,74 +308,105 @@ section AdjointPair
 
 section AddCommMonoid
 
-variable [CommSemiring R]
-variable [AddCommMonoid M] [Module R M]
-variable [AddCommMonoid M₁] [Module R M₁]
-variable [AddCommMonoid M₂] [Module R M₂]
-variable [AddCommMonoid M₃] [Module R M₃]
-variable {I : R →+* R}
-variable {B : M →ₗ[R] M →ₛₗ[I] M₃} {B' : M₁ →ₗ[R] M₁ →ₛₗ[I] M₃} {B'' : M₂ →ₗ[R] M₂ →ₛₗ[I] M₃}
-variable {f f' : M →ₗ[R] M₁} {g g' : M₁ →ₗ[R] M}
-variable (B B' f g)
+variable {R₁ R₂ R₃ S₁ S₂ S₃ T₁ T₂ : Type*}
+variable [Semiring R₁] [Semiring R₂] [Semiring R₃]
+variable [Semiring S₁] [Semiring S₂] [Semiring S₃]
+variable [Semiring T₁] [Semiring T₂]
+variable {M N M' N' M'' N'' P : Type*}
+variable [AddCommMonoid M] [Module R₁ M] [AddCommMonoid N] [Module S₁ N]
+variable [AddCommMonoid M'] [Module R₂ M'] [AddCommMonoid N'] [Module S₂ N']
+variable [AddCommMonoid M''] [Module R₃ M''] [AddCommMonoid N''] [Module S₃ N'']
+variable [AddCommMonoid P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
+variable {σ₁ : R₁ →+* T₁} {σ₂ : S₁ →+* T₂}
+variable {ρ₁ : R₂ →+* T₁} {ρ₂ : S₂ →+* T₂}
+variable {π₁ : R₃ →+* T₁} {π₂ : S₃ →+* T₂}
 
-/-- Given a pair of modules equipped with bilinear maps, this is the condition for a pair of
-maps between them to be mutually adjoint. -/
-def IsAdjointPair (f : M → M₁) (g : M₁ → M) :=
+variable (B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P) (B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P)
+  {B'' : M'' →ₛₗ[π₁] N'' →ₛₗ[π₂] P}
+
+/-- `f : M → M'` and `g : N' → N` are mutually adjoint w.r.t. the pairings `B` and `B'`. -/
+def IsAdjointPair (f : M → M') (g : N' → N) :=
   ∀ x y, B' (f x) y = B x (g y)
 
-variable {B B' f g}
+variable {B B'}
 
-theorem isAdjointPair_iff_comp_eq_compl₂ : IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g := by
-  constructor <;> intro h
-  · ext x y
-    rw [comp_apply, compl₂_apply]
-    exact h x y
-  · intro _ _
-    rw [← compl₂_apply, ← comp_apply, h]
+theorem isAdjointPair_iff_comp_eq_compl₂
+    {α : R₁ →+* R₂} {β : S₂ →+* S₁}
+    [RingHomCompTriple α ρ₁ σ₁] [RingHomCompTriple β σ₂ ρ₂]
+    {f : M →ₛₗ[α] M'} {g : N' →ₛₗ[β] N} :
+    IsAdjointPair B B' f g ↔ B'.comp f = B.compl₂ g :=
+  ⟨fun h ↦ ext fun x ↦ ext (h x), fun h x y ↦ congr($h x y)⟩
 
 theorem isAdjointPair_zero : IsAdjointPair B B' 0 0 := fun _ _ ↦ by
   simp only [Pi.zero_apply, map_zero, LinearMap.zero_apply]
 
-theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : M → M) :=
+theorem isAdjointPair_id : IsAdjointPair B B (_root_.id : M → M) (_root_.id : N → N) :=
   fun _ _ ↦ rfl
 
-theorem isAdjointPair_one : IsAdjointPair B B (1 : Module.End R M) (1 : Module.End R M) :=
+theorem isAdjointPair_one :
+    IsAdjointPair B B (1 : Module.End R₁ M) (1 : Module.End S₁ N) :=
   isAdjointPair_id
 
-theorem IsAdjointPair.add {f f' : M → M₁} {g g' : M₁ → M} (h : IsAdjointPair B B' f g)
-    (h' : IsAdjointPair B B' f' g') :
+theorem IsAdjointPair.add {f f' : M → M'} {g g' : N' → N}
+    (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' f' g') :
     IsAdjointPair B B' (f + f') (g + g') := fun x _ ↦ by
   rw [Pi.add_apply, Pi.add_apply, B'.map_add₂, (B x).map_add, h, h']
 
-theorem IsAdjointPair.comp {f : M → M₁} {g : M₁ → M} {f' : M₁ → M₂} {g' : M₂ → M₁}
+theorem IsAdjointPair.comp {f : M → M'} {g : N' → N} {f' : M' → M''} {g' : N'' → N'}
     (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B' B'' f' g') :
     IsAdjointPair B B'' (f' ∘ f) (g ∘ g') := fun _ _ ↦ by
   rw [Function.comp_def, Function.comp_def, h', h]
 
-theorem IsAdjointPair.mul {f g f' g' : Module.End R M} (h : IsAdjointPair B B f g)
-    (h' : IsAdjointPair B B f' g') : IsAdjointPair B B (f * f') (g' * g) :=
-  h'.comp h
-
-end AddCommMonoid
+theorem IsAdjointPair.mul {f f' : Module.End R₁ M} {g g' : Module.End S₁ N}
+    (h : IsAdjointPair B B f g) (h' : IsAdjointPair B B f' g') :
+    IsAdjointPair B B (f * f') (g' * g) := h'.comp h
 
 section AddCommGroup
 
-variable [CommRing R]
-variable [AddCommGroup M] [Module R M]
-variable [AddCommGroup M₁] [Module R M₁]
-variable [AddCommGroup M₂] [Module R M₂]
-variable {B : M →ₗ[R] M →ₗ[R] M₂} {B' : M₁ →ₗ[R] M₁ →ₗ[R] M₂}
-variable {f f' : M → M₁} {g g' : M₁ → M}
+variable {M' N P : Type*}
+variable [AddCommGroup N] [Module S₁ N]
+variable [AddCommGroup M'] [Module R₂ M']
+variable [AddCommGroup P] [Module T₁ P] [Module T₂ P] [SMulCommClass T₂ T₁ P]
+
+variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
+variable {f f' : M → M'} {g g' : N' → N}
 
 theorem IsAdjointPair.sub (h : IsAdjointPair B B' f g) (h' : IsAdjointPair B B' f' g') :
     IsAdjointPair B B' (f - f') (g - g') := fun x _ ↦ by
   rw [Pi.sub_apply, Pi.sub_apply, B'.map_sub₂, (B x).map_sub, h, h']
 
-theorem IsAdjointPair.smul (c : R) (h : IsAdjointPair B B' f g) :
-    IsAdjointPair B B' (c • f) (c • g) := fun _ _ ↦ by
-  simp [h _]
-
 end AddCommGroup
+
+section Module
+
+variable {T : Type*} [Semiring T] [Module T P] [SMulCommClass T T P]
+
+section RingHom
+
+variable {σ₁ : R₁ →+* T} {σ₂ : S₁ →+* T} {ρ₁ : R₂ →+* T} {ρ₂ : S₂ →+* T}
+variable {B : M →ₛₗ[σ₁] N →ₛₗ[σ₂] P} {B' : M' →ₛₗ[ρ₁] N' →ₛₗ[ρ₂] P}
+
+theorem IsAdjointPair.smulₛₗ (κ : R₂ →+* S₁) [RingHomCompTriple κ σ₂ ρ₁]
+    {f : M → M'} {g : N' → N} (c : R₂) (h : IsAdjointPair B B' f g) :
+    IsAdjointPair B B' (c • f) (κ c • g) := fun x y ↦ by
+  rw [Pi.smul_apply, Pi.smul_apply, map_smulₛₗ B', LinearMap.smul_apply,
+    map_smulₛₗ (B x), h x y, RingHomCompTriple.comp_apply]
+
+end RingHom
+
+variable {R : Type*} [Semiring R]
+variable [Module R M] [Module R M'] [Module R N] [Module R N']
+variable {ρ : R →+* T}
+variable {B : M →ₛₗ[ρ] N →ₛₗ[ρ] P} {B' : M' →ₛₗ[ρ] N' →ₛₗ[ρ] P}
+
+theorem IsAdjointPair.smul {f : M → M'} {g : N' → N} (c : R)
+    (h : IsAdjointPair B B' f g) :
+    IsAdjointPair B B' (c • f) (c • g) :=
+  h.smulₛₗ (.id R) c
+
+end Module
+
+end AddCommMonoid
 
 section OrthogonalMap
 
@@ -652,6 +682,29 @@ alias eval_separatingRight := SeparatingRight.eval
 
 end SMulCommClass
 
+section AddCommGroup
+
+variable {S₁ S₂ : Type*} [Semiring S₁] [Semiring S₂] [Semiring R₁] [Semiring R₂]
+  [AddCommMonoid M] [Module S₁ M] [Module S₂ M] [SMulCommClass S₂ S₁ M]
+  {I₁ : R₁ →+* S₁} {I₂ : R₂ →+* S₂}
+
+theorem separatingLeft_iff_injective [AddCommGroup M₁] [Module R₁ M₁] [AddCommMonoid M₂]
+    [Module R₂ M₂] {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M} :
+    B.SeparatingLeft ↔ Function.Injective B := by
+  rw [separatingLeft_iff_linear_nontrivial, injective_iff_map_eq_zero]
+
+attribute [local instance] SMulCommClass.symm in
+theorem separatingRight_iff_flip_injective [AddCommMonoid M₁] [Module R₁ M₁] [AddCommGroup M₂]
+    [Module R₂ M₂] {B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M} :
+    B.SeparatingRight ↔ Function.Injective B.flip := by
+  rw [← flip_separatingLeft, separatingLeft_iff_injective]
+
+alias ⟨SeparatingLeft.injective, _⟩ := separatingLeft_iff_injective
+
+alias ⟨SeparatingRight.flip_injective, _⟩ := separatingRight_iff_flip_injective
+
+end AddCommGroup
+
 section CommRing
 
 variable [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M₁] [Module R M₁]
@@ -739,7 +792,7 @@ theorem IsOrthoᵢ.separatingLeft_of_not_isOrtho_basis_self {B : M →ₗ[R] M �
   obtain ⟨vi, rfl⟩ := v.repr.symm.surjective m
   rw [LinearEquiv.map_eq_zero_iff]
   ext i
-  rw [Finsupp.zero_apply]
+  rw [zero_apply]
   specialize hB (v i)
   simp_rw [Basis.repr_symm_apply, Finsupp.linearCombination_apply, Finsupp.sum, map_sum₂,
            map_smulₛₗ₂] at hB

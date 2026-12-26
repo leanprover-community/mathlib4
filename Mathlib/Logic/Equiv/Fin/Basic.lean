@@ -22,7 +22,7 @@ universe u
 variable {m n : ℕ}
 
 /-!
-### Miscellaneous
+## Miscellaneous
 
 This is currently not very sorted. PRs welcome!
 -/
@@ -317,7 +317,7 @@ theorem finAddFlip_apply_natAdd (k : Fin n) (m : ℕ) :
 theorem finAddFlip_apply_mk_left {k : ℕ} (h : k < m) (hk : k < m + n := Nat.lt_add_right n h)
     (hnk : n + k < n + m := Nat.add_lt_add_left h n) :
     finAddFlip (⟨k, hk⟩ : Fin (m + n)) = ⟨n + k, hnk⟩ := by
-  convert! finAddFlip_apply_castAdd ⟨k, h⟩ n
+  exact finAddFlip_apply_castAdd ⟨k, h⟩ n
 
 @[simp]
 theorem finAddFlip_apply_mk_right {k : ℕ} (h₁ : m ≤ k) (h₂ : k < m + n) :
@@ -385,10 +385,12 @@ def Int.divModEquiv (n : ℕ) [NeZero n] : ℤ ≃ ℤ × Fin n where
       ediv_eq_zero_of_lt h1 h2, natMod, add_mul_emod_self_right, emod_eq_of_lt h1 h2, toNat_natCast]
     exact ⟨q.zero_add, Fin.val_cast_of_lt hrn⟩
 
-/-- Promote a `Fin n` into a larger `Fin m`, as a subtype where the underlying
+/--
+Promote a `Fin n` into a larger `Fin m`, as a subtype where the underlying
 values are retained.
 
-This is the `Equiv` version of `Fin.castLE`. -/
+This is the `Equiv` version of `Fin.castLE`.
+-/
 @[simps apply symm_apply]
 def Fin.castLEquiv {n m : ℕ} (h : n ≤ m) : Fin n ≃ { i : Fin m // (i : ℕ) < n } where
   toFun i := ⟨Fin.castLE h i, by simp⟩

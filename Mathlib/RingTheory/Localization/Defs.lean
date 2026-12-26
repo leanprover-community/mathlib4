@@ -25,6 +25,7 @@ ring homomorphism `f : R →+* S` satisfying 3 properties:
 
 In the following, let `R, P` be commutative rings, `S, Q` be `R`- and `P`-algebras
 and `M, T` be submonoids of `R` and `P` respectively, e.g.:
+
 ```
 variable (R S P Q : Type*) [CommRing R] [CommRing S] [CommRing P] [CommRing Q]
 variable [Algebra R S] [Algebra P Q] (M : Submonoid R) (T : Submonoid P)
@@ -532,12 +533,12 @@ variable (M)
 section
 include M
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem monoidHom_ext {P : Type*} [Monoid P] ⦃j k : S →* P⦄
     (h : j.comp (algebraMap R S : R →* S) = k.comp (algebraMap R S)) : j = k :=
   (toLocalizationMap M S).epic_of_localizationMap h
 
-/-- See note [partially-applied ext lemmas] -/
+/-- See {library_note}`partially-applied ext lemmas` -/
 theorem ringHom_ext {P : Type*} [Semiring P] ⦃j k : S →+* P⦄
     (h : j.comp (algebraMap R S) = k.comp (algebraMap R S)) :
     j = k :=
@@ -593,12 +594,14 @@ section
 
 variable (Q)
 
-/-- Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
+/--
+Map a homomorphism `g : R →+* P` to `S →+* Q`, where `S` and `Q` are
 localizations of `R` and `P` at `M` and `T` respectively,
 such that `g(M) ⊆ T`.
 
 We send `z : S` to `algebraMap P Q (g x) * (algebraMap P Q (g y))⁻¹`, where
-`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`. -/
+`(x, y) : R × M` are such that `z = f x * (f y)⁻¹`.
+-/
 noncomputable def map (g : R →+* P) (hy : M ≤ T.comap g) : S →+* Q :=
   lift (M := M) (g := (algebraMap P Q).comp g) fun y => map_units _ ⟨g y, hy y.property⟩
 
@@ -670,9 +673,9 @@ noncomputable def ringEquivOfRingEquiv (h : R ≃+* P) (H : M.map h.toMonoidHom 
     congr
     ext
     apply h.symm_apply_apply
-  { map Q (h : R →+* P) (M.le_comap_of_map_le (le_of_eq H)) with
-    toFun := map Q (h : R →+* P) (M.le_comap_of_map_le (le_of_eq H))
-    invFun := map S (h.symm : P →+* R) (T.le_comap_of_map_le (le_of_eq H'))
+  { map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H)) with
+    toFun := map Q h.toRingHom (M.le_comap_of_map_le (le_of_eq H))
+    invFun := map S h.symm.toRingHom (T.le_comap_of_map_le (le_of_eq H'))
     left_inv := fun x => by
       rw [map_map, map_unique _ (RingHom.id _), RingHom.id_apply]
       simp
@@ -683,8 +686,8 @@ noncomputable def ringEquivOfRingEquiv (h : R ≃+* P) (H : M.map h.toMonoidHom 
 end
 
 theorem ringEquivOfRingEquiv_eq_map {j : R ≃+* P} (H : M.map j.toMonoidHom = T) :
-    (ringEquivOfRingEquiv S Q j H : S →+* Q) =
-      map Q (j : R →+* P) (M.le_comap_of_map_le (le_of_eq H)) :=
+    (ringEquivOfRingEquiv S Q j H).toRingHom =
+      map Q j.toRingHom (M.le_comap_of_map_le (le_of_eq H)) :=
   rfl
 
 theorem ringEquivOfRingEquiv_eq {j : R ≃+* P} (H : M.map j.toMonoidHom = T) (x) :
@@ -732,7 +735,7 @@ theorem isLocalization_of_base_ringEquiv [IsLocalization M S] (h : R ≃+* P) :
     IsLocalization (M.map h) S := by
   let : Algebra P S := ((algebraMap R S).comp h.symm.toRingHom).toAlgebra
   constructor; constructor
-  · rintro ⟨_, ⟨y, hy, rfl⟩⟩
+  · rintro ⟨-, ⟨y, hy, rfl⟩⟩
     convert IsLocalization.map_units S ⟨y, hy⟩
     dsimp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
     exact congr_arg _ (h.symm_apply_apply _)

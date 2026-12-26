@@ -22,7 +22,6 @@ Also defined are:
 * the notion of normality of subgroupoids and its stability under intersection and preimage;
 * compatibility of the above with `CategoryTheory.Groupoid.vertexGroup`.
 
-
 ## Main definitions
 
 Given a type `C` with associated `groupoid C` instance.
@@ -33,7 +32,7 @@ Given a type `C` with associated `groupoid C` instance.
 * `CategoryTheory.Subgroupoid.comap` is the "preimage" map of subgroupoids along a functor.
 * `CategoryTheory.Subgroupoid.map` is the "image" map of subgroupoids along a functor _injective on
   objects_.
-* `CategoryTheory.Subgroupoid.vertexSubgroup` is the subgroup of the *vertex group* at a given
+* `CategoryTheory.Subgroupoid.vertexSubgroup` is the subgroup of the _vertex group_ at a given
   vertex `v`, assuming `v` is contained in the `CategoryTheory.Subgroupoid` (meaning, by definition,
   that the arrow `𝟙 v` is contained in the subgroupoid).
 
@@ -55,7 +54,6 @@ category theory, groupoid, subgroupoid
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -451,7 +449,7 @@ theorem galoisConnection_map_comap (hφ : Function.Injective φ.obj) :
     GaloisConnection (map φ hφ) (comap φ) := by
   rintro S T; simp_rw [le_iff]; constructor
   · exact fun h c d f fS => h (Map.Arrows.im f fS)
-  · rintro h _ _ g ⟨a, gφS⟩
+  · rintro h - - g ⟨a, gφS⟩
     exact h gφS
 
 theorem map_mono (hφ : Function.Injective φ.obj) (S T : Subgroupoid C) :
@@ -518,7 +516,7 @@ theorem isNormal_map (hφ : Function.Injective φ.obj) (hφ' : im φ hφ = ⊤) 
       obtain ⟨c', rfl⟩ := this
       have : g ∈ (im φ hφ).arrows (φ.obj c) (φ.obj c') := by rw [hφ']; trivial
       rw [mem_im_iff] at this
-      obtain ⟨b, b', f, hb, hb', _, hf⟩ := this; cases hφ hb; cases hφ hb'
+      obtain ⟨b, b', f, hb, hb', -, hf⟩ := this; cases hφ hb; cases hφ hb'
       change Map.Arrows φ hφ S (φ.obj c') (φ.obj c') _
       simp only [eqToHom_refl, Category.comp_id, Category.id_comp, inv_eq_inv]
       suffices Map.Arrows φ hφ S (φ.obj c') (φ.obj c') (φ.map <| Groupoid.inv f ≫ γ ≫ f) by

@@ -20,10 +20,10 @@ it the operator norm, and this norm makes `CStarMatrix n n A` a C⋆-algebra.
 
 ## Main declarations
 
-+ `CStarMatrix m n A`: the type copy
-+ `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
+* `CStarMatrix m n A`: the type copy
+* `CStarMatrix.instNonUnitalCStarAlgebra`: square matrices with entries in a non-unital C⋆-algebra
     form a non-unital C⋆-algebra
-+ `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
+* `CStarMatrix.instCStarAlgebra`: square matrices with entries in a unital C⋆-algebra form a
     unital C⋆-algebra
 
 ## Implementation notes
@@ -367,7 +367,7 @@ instance instRing [Fintype n] [DecidableEq n] [Ring A] : Ring (CStarMatrix n n A
   inferInstanceAs <| Ring (Matrix n n A)
 
 /-- `ofMatrix` bundled as a ring equivalence. -/
-def ofMatrixRingEquiv [Fintype n] [Semiring A] :
+def ofMatrixRingEquiv [Fintype n] [AddCommMonoid A] [Mul A] :
     Matrix n n A ≃+* CStarMatrix n n A :=
   { ofMatrix with
     map_mul' := fun _ _ => rfl
@@ -380,13 +380,14 @@ instance instAlgebra [Fintype n] [DecidableEq n] [CommSemiring R] [Semiring A] [
     Algebra R (CStarMatrix n n A) := inferInstanceAs <| Algebra R (Matrix n n A)
 
 /-- `ofMatrix` bundled as a star algebra equivalence. -/
-def ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [Semiring A] [StarRing A] :
+def ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [NonUnitalNonAssocSemiring A] [StarRing A] :
     Matrix n n A ≃⋆ₐ[ℂ] CStarMatrix n n A :=
   { ofMatrixRingEquiv with
     map_star' := fun _ => rfl
     map_smul' := fun _ _ => rfl }
 
-lemma ofMatrix_eq_ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [Semiring A] [StarRing A] :
+lemma ofMatrix_eq_ofMatrixStarAlgEquiv [Fintype n] [SMul ℂ A] [NonUnitalNonAssocSemiring A]
+    [StarRing A] :
     (ofMatrix : Matrix n n A → CStarMatrix n n A)
       = (ofMatrixStarAlgEquiv : Matrix n n A → CStarMatrix n n A) := rfl
 
@@ -510,8 +511,6 @@ lemma toCLM_apply_eq_sum {M : CStarMatrix m n A} {v : C⋆ᵐᵒᵈ(A, m → A)}
     toCLM M v = (WithCStarModule.equiv _ _).symm (fun j => ∑ i, v i * M i j) := by
   ext i
   simp [toCLM_apply, Matrix.vecMul, dotProduct]
-
-
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Interpret a `CStarMatrix m n A` as a continuous linear map acting on `C⋆ᵐᵒᵈ (n → A)`. This
@@ -740,7 +739,6 @@ instance instCompleteSpace : CompleteSpace (CStarMatrix m n A) :=
 instance instT2Space : T2Space (CStarMatrix m n A) := inferInstanceAs <| T2Space (Matrix m n A)
 instance instT3Space : T3Space (CStarMatrix m n A) := inferInstanceAs <| T3Space (Matrix m n A)
 
-
 instance instIsTopologicalAddGroup : IsTopologicalAddGroup (CStarMatrix m n A) :=
   inferInstanceAs <| IsTopologicalAddGroup (Matrix m n A)
 
@@ -845,6 +843,30 @@ lemma ofMatrix_eq_ofMatrixL :
     (ofMatrix : Matrix m n A → CStarMatrix m n A)
       = (ofMatrixL : Matrix m n A → CStarMatrix m n A) := rfl
 
+instance instProperSpace [Fintype m] [Fintype n] [PartialOrder A] [StarOrderedRing A]
+    [ProperSpace A] : ProperSpace (CStarMatrix m n A) :=
+  open scoped Matrix.Norms.Elementwise in
+  let e : CStarMatrix m n A ≃L[ℂ] Matrix m n A := ofMatrixL.symm
+  e.toContinuousLinearMap.lipschitzWith.properSpace e.toHomeomorph.isProperMap
+
 end
 
 end CStarMatrix
+
+namespace Matrix
+
+variable {n A : Type*} [Fintype n] [DecidableEq n] [CStarAlgebra A] [ProperSpace A]
+
+/-- The unitary group of `n × n` matrices over a proper C⋆-algebra is compact.
+See `Matrix.isCompact_unitary` for the version for `RCLike` (which also covers `ℝ`). -/
+protected lemma isCompact_unitary_of_cstarAlgebra :
+    IsCompact (unitary (Matrix n n A) : Set (Matrix n n A)) :=
+  let := CStarAlgebra.spectralOrder A
+  let := CStarAlgebra.spectralOrderedRing A
+  CStarMatrix.ofMatrixL.toHomeomorph.isCompact_preimage.mpr <|
+    isCompact_unitary (E := CStarMatrix n n A)
+
+instance instCompactSpaceUnitaryOfCStarAlgebra : CompactSpace (unitary (Matrix n n A)) :=
+  isCompact_iff_compactSpace.mp Matrix.isCompact_unitary_of_cstarAlgebra
+
+end Matrix

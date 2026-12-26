@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Ring.PUnit
 # Category instances for `Semiring`, `Ring`, `CommSemiring`, and `CommRing`.
 
 We introduce the bundled categories:
+
 * `SemiRingCat`
 * `RingCat`
 * `CommSemiRingCat`
@@ -173,8 +174,8 @@ instance hasForgetToAddCommMonCat : HasForget₂ SemiRingCat AddCommMonCat where
 @[simps]
 def _root_.RingEquiv.toSemiRingCatIso {R S : Type u} [Semiring R] [Semiring S] (e : R ≃+* S) :
     of R ≅ of S where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toRingHom
+  inv := ofHom e.symm.toRingHom
 
 instance forgetReflectIsos : (forget SemiRingCat).ReflectsIsomorphisms where
   reflects {X Y} f _ := by
@@ -303,7 +304,8 @@ lemma hom_inv_apply {R S : RingCat} (e : R ≅ S) (s : S) : e.hom (e.inv s) = s 
 instance : Inhabited RingCat :=
   ⟨of PUnit⟩
 
-/-- This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
+/--
+This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
 
 An example where this is needed is in applying
 `PresheafOfModules.Sheafify.app_eq_of_isLocallyInjective`.
@@ -340,8 +342,8 @@ instance hasForgetToAddCommGrp : HasForget₂ RingCat AddCommGrpCat where
 @[simps]
 def _root_.RingEquiv.toRingCatIso {R S : Type u} [Ring R] [Ring S] (e : R ≃+* S) :
     of R ≅ of S where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toRingHom
+  inv := ofHom e.symm.toRingHom
 
 instance forgetReflectIsos : (forget RingCat).ReflectsIsomorphisms where
   reflects {X Y} f _ := by
@@ -503,8 +505,8 @@ instance hasForgetToCommMonCat : HasForget₂ CommSemiRingCat CommMonCat where
 def _root_.RingEquiv.toCommSemiRingCatIso
     {R S : Type u} [CommSemiring R] [CommSemiring S] (e : R ≃+* S) :
     of R ≅ of S where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toRingHom
+  inv := ofHom e.symm.toRingHom
 
 instance forgetReflectIsos : (forget CommSemiRingCat).ReflectsIsomorphisms where
   reflects {X Y} f _ := by
@@ -633,7 +635,8 @@ lemma hom_inv_apply {R S : CommRingCat} (e : R ≅ S) (s : S) : e.hom (e.inv s) 
 instance : Inhabited CommRingCat :=
   ⟨of PUnit⟩
 
-/-- This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
+/--
+This unification hint helps with problems of the form `(forget ?C).obj R =?= carrier R'`.
 
 An example where this is needed is in applying `TopCat.Presheaf.restrictOpen` to commutative rings.
 -/
@@ -680,8 +683,8 @@ instance : HasForget₂ CommRingCat CommMonCat where
 def _root_.RingEquiv.toCommRingCatIso
     {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) :
     of R ≅ of S where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toRingHom
+  inv := ofHom e.symm.toRingHom
 
 instance forgetReflectIsos : (forget CommRingCat).ReflectsIsomorphisms where
   reflects {X Y} f _ := by
@@ -710,17 +713,33 @@ def commSemiRingCatIsoToRingEquiv {R S : CommSemiRingCat.{u}} (e : R ≅ S) : R 
 def commRingCatIsoToRingEquiv {R S : CommRingCat.{u}} (e : R ≅ S) : R ≃+* S :=
   RingEquiv.ofRingHom e.hom.hom e.inv.hom (by ext; simp) (by ext; simp)
 
-@[simp] lemma semiRingCatIsoToRingEquiv_toRingHom {R S : SemiRingCat.{u}} (e : R ≅ S) :
-    (e.semiRingCatIsoToRingEquiv : R →+* S) = e.hom.hom := rfl
+@[simp] lemma toRingHom_semiRingCatIsoToRingEquiv {R S : SemiRingCat.{u}} (e : R ≅ S) :
+    e.semiRingCatIsoToRingEquiv.toRingHom = e.hom.hom := rfl
 
-@[simp] lemma ringCatIsoToRingEquiv_toRingHom {R S : RingCat.{u}} (e : R ≅ S) :
-    (e.ringCatIsoToRingEquiv : R →+* S) = e.hom.hom := rfl
+@[deprecated toRingHom_semiRingCatIsoToRingEquiv +typeChanged (since := "2026-12-09")]
+lemma semiRingCatIsoToRingEquiv_toRingHom {R S : SemiRingCat.{u}} (e : R ≅ S) :
+    RingHom.ofClass e.semiRingCatIsoToRingEquiv = e.hom.hom := rfl
 
-@[simp] lemma commSemiRingCatIsoToRingEquiv_toRingHom {R S : CommSemiRingCat.{u}} (e : R ≅ S) :
-    (e.commSemiRingCatIsoToRingEquiv : R →+* S) = e.hom.hom := rfl
+@[simp] lemma toRingHom_ringCatIsoToRingEquiv {R S : RingCat.{u}} (e : R ≅ S) :
+    e.ringCatIsoToRingEquiv.toRingHom = e.hom.hom := rfl
 
-@[simp] lemma commRingCatIsoToRingEquiv_toRingHom {R S : CommRingCat.{u}} (e : R ≅ S) :
-    (e.commRingCatIsoToRingEquiv : R →+* S) = e.hom.hom := rfl
+@[deprecated toRingHom_ringCatIsoToRingEquiv +typeChanged (since := "2026-12-09")]
+lemma ringCatIsoToRingEquiv_toRingHom {R S : RingCat.{u}} (e : R ≅ S) :
+    RingHom.ofClass e.ringCatIsoToRingEquiv = e.hom.hom := rfl
+
+@[simp] lemma toRingHom_commSemiRingCatIsoToRingEquiv {R S : CommSemiRingCat.{u}} (e : R ≅ S) :
+    e.commSemiRingCatIsoToRingEquiv.toRingHom = e.hom.hom := rfl
+
+@[deprecated toRingHom_commSemiRingCatIsoToRingEquiv +typeChanged (since := "2026-12-09")]
+lemma commSemiRingCatIsoToRingEquiv_toRingHom {R S : CommSemiRingCat.{u}} (e : R ≅ S) :
+    RingHom.ofClass e.commSemiRingCatIsoToRingEquiv = e.hom.hom := rfl
+
+@[simp] lemma toRingHom_commRingCatIsoToRingEquiv {R S : CommRingCat.{u}} (e : R ≅ S) :
+    e.commRingCatIsoToRingEquiv.toRingHom = e.hom.hom := rfl
+
+@[deprecated toRingHom_commRingCatIsoToRingEquiv +typeChanged (since := "2026-12-09")]
+lemma commRingCatIsoToRingEquiv_toRingHom {R S : CommRingCat.{u}} (e : R ≅ S) :
+    RingHom.ofClass e.commRingCatIsoToRingEquiv = e.hom.hom := rfl
 
 end CategoryTheory.Iso
 

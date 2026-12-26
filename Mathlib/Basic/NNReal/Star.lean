@@ -8,9 +8,6 @@ module
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.Basic.Real.Star
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The non-negative real numbers are a \*-ring, with the trivial \*-structure
 -/
@@ -27,7 +24,7 @@ instance : TrivialStar ℝ≥0 where
   star_trivial _ := rfl
 
 instance : StarModule ℝ≥0 ℝ where
-  star_smul := by simp only [star_trivial, forall_const]
+  star_smul := by simp
 
 instance {E : Type*} [AddCommMonoid E] [Star E] [Module ℝ E] [StarModule ℝ E] :
     StarModule ℝ≥0 E where

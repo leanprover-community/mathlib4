@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Mathlib.LinearAlgebra.Span.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Finsupp`s supported on a given submodule
 
@@ -48,10 +45,7 @@ def supported (s : Set α) : Submodule R (α →₀ M) where
     classical
     refine Subset.trans (Subset.trans (Finset.coe_subset.2 support_add) ?_) (union_subset hp hq)
     rw [Finset.coe_union]
-  zero_mem' := by
-    simp only [subset_def, Finset.mem_coe, Set.mem_ofPred_eq, mem_support_iff, zero_apply]
-    intro h ha
-    exact (ha rfl).elim
+  zero_mem' := by simp
   smul_mem' _ _ hp := Subset.trans (Finset.coe_subset.2 support_smul) hp
 
 variable {M}
@@ -208,7 +202,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 
 @[simp] theorem supportedEquivFinsupp_symm_apply_coe (s : Set α) [DecidablePred (· ∈ s)]
     (f : s →₀ M) : (supportedEquivFinsupp (R := R) s).symm f = f.extendDomain := by
-  convert! restrictSupportEquiv_symm_apply_coe ..
+  exact restrictSupportEquiv_symm_apply_coe ..
 
 @[simp] theorem supportedEquivFinsupp_symm_single (s : Set α) (i : s) (a : M) :
     ((supportedEquivFinsupp (R := R) s).symm (single i a) : α →₀ M) = single ↑i a := by

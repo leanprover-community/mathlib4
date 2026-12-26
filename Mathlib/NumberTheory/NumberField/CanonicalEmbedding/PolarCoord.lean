@@ -26,23 +26,18 @@ mixed space with enough symmetries, see `volume_eq_two_pi_pow_mul_integral` and
 * `mixedEmbedding.polarCoord`: the polar coordinate change of variables between the mixed
   space `ℝ^r₁ × ℂ^r₂` and `ℝ^r₁ × (ℝ × ℝ)^r₂` defined as the identity on the first component and
   mapping `(zᵢ)ᵢ` to `(‖zᵢ‖, Arg zᵢ)ᵢ` on the second component.
-
 * `mixedEmbedding.integral_comp_polarCoord_symm`: the change of variables formula for
   `mixedEmbedding.polarCoord`
-
 * `mixedEmbedding.polarSpaceCoord`: the polar coordinate change of variables between the mixed
   space `ℝ^r₁ × ℂ^r₂` and the polar space `ℝ^(r₁ + r₂) × ℝ^r₂` defined by sending `x` to
   `x w` or `‖x w‖` depending on whether `w` is real or complex for the first component, and
   to `Arg (x w)`, `w` complex, for the second component.
-
 * `mixedEmbedding.integral_comp_polarSpaceCoord_symm`: the change of variables formula for
   `mixedEmbedding.polarSpaceCoord`
-
 * `mixedEmbedding.volume_eq_two_pi_pow_mul_integral`: if the measurable set `A` of the mixed space
   is norm-stable at complex places in the sense that
   `normAtComplexPlaces⁻¹ (normAtComplexPlaces '' A) = A`, then its volume can be computed via an
   integral over `normAtComplexPlaces '' A`.
-
 * `mixedEmbedding.volume_eq_two_pow_mul_two_pi_pow_mul_integral`: if the measurable set `A` of the
   mixed space is norm-stable in the sense that `normAtAllPlaces⁻¹ (normAtAllPlaces '' A) = A`,
   then its volume can be computed via an integral over `normAtAllPlaces '' A`.
@@ -419,7 +414,7 @@ private theorem volume_eq_two_pow_mul_two_pi_pow_mul_integral_aux
     · rw [← hA, Set.mem_preimage, normAtAllPlaces_normAtAllPlaces]
       exact Set.mem_image_of_mem normAtAllPlaces ha
     · intro w
-      refine lt_of_le_of_ne' (normAtPlace_nonneg _ _) (Set.mem_iInter.mp ha₂ w)
+      exact lt_of_le_of_ne' (normAtPlace_nonneg _ _) (Set.mem_iInter.mp ha₂ w)
     · rw [normAtComplexPlaces_normAtAllPlaces]
   · rintro ⟨a, ⟨ha₁, ha₂⟩, rfl⟩
     refine ⟨⟨a, ha₁, funext fun w ↦ ?_⟩, Set.mem_iInter.mpr fun w ↦ ?_⟩

@@ -13,20 +13,21 @@ public import Mathlib.RingTheory.Unramified.Field
 
 ## Main results
 
-- `Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`:
+* `Algebra.FormallyUnramified.iff_map_maximalIdeal_eq`:
   Let `R` be a local ring, `A` be a local `R`-algebra essentially of finite type.
   Then `A/R` is unramified if and only if `κA/κR` is separable, and `m_R S = m_S`.
-- `Algebra.isUnramifiedAt_iff_map_eq`:
+* `Algebra.isUnramifiedAt_iff_map_eq`:
   Let `A` be an essentially of finite type `R`-algebra, `q` be a prime over `p`.
   Then `A` is unramified at `p` if and only if `κ(q)/κ(p)` is separable, and `pS_q = qS_q`.
 
 Let `S` be an `R` algebra, `p` be a prime of `R`, and suppose `q` is the unique prime of `S`
 lying over `R`, then
-- `Localization.localRingHom_injective_of_primesOver_eq_singleton`:
+
+* `Localization.localRingHom_injective_of_primesOver_eq_singleton`:
   If `R ⊆ S` is integral, then `R_p → S_q` is injective.
-- `Localization.localRingHom_surjective_of_primesOver_eq_singleton`:
+* `Localization.localRingHom_surjective_of_primesOver_eq_singleton`:
   Suppose `S` is `R`-finite and unramified at `q`. If `κ(p) = κ(q)` then `R_p → S_q` is surjective.
-- `Localization.exists_awayMap_bijective_of_residueField_surjective`:
+* `Localization.exists_awayMap_bijective_of_residueField_surjective`:
   Suppose `R ⊆ S` is finite and unramified at `q`.
   If `κ(p) = κ(q)` then there exists `r ∉ p` such that `R[1/f] = S[1/f]`.
 -/
@@ -63,6 +64,9 @@ instance [FormallyUnramified R S] :
     Algebra.IsSeparable (ResidueField R) (ResidueField S) :=
   FormallyUnramified.isSeparable _ _
 
+-- This option can be removed once https://github.com/leanprover/lean4/issues/13408 is fixed:
+-- the expected types of the `inferInstanceAs` below mention the local `let mR`, and without the
+-- option the auxiliary definitions created for them are rejected by the kernel.
 set_option backward.inferInstanceAs.wrap.data false in
 lemma FormallyUnramified.isField_quotient_map_maximalIdeal [FormallyUnramified R S] :
     IsField (S ⧸ (maximalIdeal R).map (algebraMap R S)) := by
@@ -219,7 +223,7 @@ lemma localRingHom_surjective_of_primesOver_eq_singleton
     IsScalarTower.algebraMap_apply _ (Localization.AtPrime q), ResidueField.algebraMap_eq,
     ← sub_eq_zero, ← map_sub, residue_eq_zero_iff] at ha
   rw [← sub_sub_self (algebraMap _ _ a) x]
-  refine sub_mem (Submodule.mem_sup_left ⟨_, rfl⟩) (Submodule.mem_sup_right ha)
+  exact sub_mem (Submodule.mem_sup_left ⟨_, rfl⟩) (Submodule.mem_sup_right ha)
 
 omit hq in
 lemma exists_awayMap_injective_of_localRingHom_injective
@@ -248,9 +252,9 @@ lemma exists_awayMap_injective_of_localRingHom_injective
   obtain ⟨x, _, rfl⟩ := IsLocalization.exists_mk'_eq (.powers r') x
   simp only [awayMap, IsLocalization.Away.map, IsLocalization.map_mk',
     IsLocalization.mk'_eq_zero_iff] at hx
-  obtain ⟨⟨_, n, rfl⟩, hn⟩ := hx
+  obtain ⟨⟨-, n, rfl⟩, hn⟩ := hx
   simp only [← map_pow, ← map_mul] at hn
-  obtain ⟨⟨_, k, rfl⟩, hk⟩ :=
+  obtain ⟨⟨-, k, rfl⟩, hk⟩ :=
     (IsLocalization.map_eq_zero_iff (.powers (∏ i, m i).val) _ _).mp (H hn)
   refine (IsLocalization.mk'_eq_zero_iff _ _).mpr ⟨⟨_, k + n, rfl⟩, ?_⟩
   dsimp only at hk ⊢
@@ -288,7 +292,7 @@ lemma exists_awayMap_bijective_of_localRingHom_bijective
     rw [hr', ← Finset.prod_erase_mul s b hxs, map_mul, map_mul, map_mul]
     ring_nf
   intro x
-  obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers (algebraMap R S r')) x
+  obtain ⟨x, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers (algebraMap R S r')) x
   obtain ⟨y, hy : awayMap _ _ _ = _⟩ := H ⟨x, rfl⟩
   dsimp at hy
   refine ⟨y * Localization.Away.invSelf _ ^ n, ?_⟩

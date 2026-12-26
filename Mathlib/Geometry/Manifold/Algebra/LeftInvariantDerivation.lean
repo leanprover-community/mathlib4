@@ -29,7 +29,6 @@ therefore be favored to construct a theory of Lie groups in suitable generality.
 
 @[expose] public section
 
-
 noncomputable section
 
 open scoped LieGroup Manifold Derivation ContDiff
@@ -38,7 +37,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (G : Type*)
   [TopologicalSpace G] [ChartedSpace H G] [Monoid G] [ContMDiffMul I ∞ G] (g h : G)
 
-/-- Left-invariant global derivations.
+/--
+Left-invariant global derivations.
 
 A global derivation is left-invariant if it is equal to its pullback along left multiplication by
 an arbitrary element of `G`.
@@ -108,7 +108,7 @@ theorem leibniz : X (f * f') = f • X f' + f' • X f :=
   X.leibniz' _ _
 
 instance : Zero (LeftInvariantDerivation I G) :=
-  ⟨⟨0, fun g => by simp only [map_zero]⟩⟩
+  ⟨⟨0, fun g => by simp⟩⟩
 
 instance : Inhabited (LeftInvariantDerivation I G) :=
   ⟨0⟩
@@ -116,7 +116,7 @@ instance : Inhabited (LeftInvariantDerivation I G) :=
 instance : Add (LeftInvariantDerivation I G) where
   add X Y :=
     ⟨X + Y, fun g => by
-      simp only [map_add, left_invariant']⟩
+      simp [left_invariant']⟩
 
 instance : Neg (LeftInvariantDerivation I G) where
   neg X := ⟨-X, fun g => by simp [left_invariant']⟩

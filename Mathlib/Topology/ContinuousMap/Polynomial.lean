@@ -25,7 +25,6 @@ public import Mathlib.Topology.UnitInterval
 
 @[expose] public section
 
-
 variable {R : Type*}
 
 open Polynomial
@@ -47,7 +46,8 @@ open ContinuousMap in
 lemma toContinuousMap_X_eq_id : X.toContinuousMap = .id R := by
   ext; simp
 
-/-- A polynomial as a continuous function,
+/--
+A polynomial as a continuous function,
 with domain restricted to some subset of the semiring of coefficients.
 
 (This is particularly useful when restricting to compact sets, e.g. `[0,1]`.)
@@ -61,17 +61,16 @@ lemma toContinuousMapOn_X_eq_restrict_id (s : Set R) :
     X.toContinuousMapOn s = restrict s (.id R) := by
   ext; simp
 
-
 -- TODO some lemmas about when `toContinuousMapOn` is injective?
 end
 
 section
 
-variable {α : Type*} [TopologicalSpace α] [CommSemiring R] [TopologicalSpace R]
+variable {Y : Type*} [TopologicalSpace Y] [CommSemiring R] [TopologicalSpace R]
   [IsTopologicalSemiring R]
 
 @[simp]
-theorem aeval_continuousMap_apply (g : R[X]) (f : C(α, R)) (x : α) :
+theorem aeval_continuousMap_apply (g : R[X]) (f : C(Y, R)) (x : Y) :
     ((Polynomial.aeval f) g) x = g.eval (f x) := by
   refine Polynomial.induction_on' g ?_ ?_
   · intro p q hp hq
@@ -217,7 +216,7 @@ theorem polynomialFunctions.eq_adjoin_X (s : Set R) :
   · rw [map_add]
     exact add_mem hf hg
   · rw [pow_succ, ← mul_assoc, map_mul]
-    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton _)
+    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton_self _)
 
 theorem polynomialFunctions.le_equalizer {A : Type*} [Semiring A] [Algebra R A] (s : Set R)
     (φ ψ : C(s, R) →ₐ[R] A)

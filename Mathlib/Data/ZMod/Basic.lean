@@ -17,14 +17,12 @@ public import Mathlib.Tactic.FinCases
 
 Definition of the integers mod n, and the field structure on the integers mod p.
 
-
 ## Definitions
 
 * `ZMod n`, which is for integers modulo a nat `n : ℕ`
-
 * `val a` is defined as a natural number:
-  - for `a : ZMod 0` it is the absolute value of `a`
-  - for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+  * for `a : ZMod 0` it is the absolute value of `a`
+  * for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 * A coercion `cast` is defined from `ZMod n` into any ring.
   This is a ring hom if the ring has characteristic dividing `n`
@@ -48,8 +46,8 @@ def finEquiv : ∀ (n : ℕ) [NeZero n], Fin n ≃+* ZMod n
 instance charZero : CharZero (ZMod 0) := inferInstanceAs (CharZero ℤ)
 
 /-- `val a` is a natural number defined as:
-  - for `a : ZMod 0` it is the absolute value of `a`
-  - for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
+* for `a : ZMod 0` it is the absolute value of `a`
+* for `a : ZMod n` with `0 < n` it is the least natural number in the equivalence class
 
 See `ZMod.valMinAbs` for a variant that takes values in the integers.
 -/
@@ -100,12 +98,14 @@ lemma val_ofNat_of_lt {n a : ℕ} [a.AtLeastTwo] (han : a < n) : (ofNat(a) : ZMo
   val_natCast_of_lt han
 
 set_option backward.isDefEq.respectTransparency false in
-theorem val_unit' {n : ZMod 0} : IsUnit n ↔ n.val = 1 := by
+theorem val_unit {n : ZMod 0} : IsUnit n ↔ n.val = 1 := by
   simp only [val]
   rw [Int.isUnit_iff, Int.natAbs_eq_iff, Nat.cast_one]
 
+@[deprecated (since := "2026-11-23")] alias val_unit' := ZMod.val_unit
+
 lemma eq_one_of_isUnit_natCast {n : ℕ} (h : IsUnit (n : ZMod 0)) : n = 1 := by
-  rw [← Nat.mod_zero n, ← val_natCast, val_unit'.mp h]
+  rw [← Nat.mod_zero n, ← val_natCast, val_unit.mp h]
 
 instance charP (n : ℕ) : CharP (ZMod n) n where
   cast_eq_zero_iff := by
@@ -169,7 +169,6 @@ See `ZMod.castHom` for a bundled version. -/
 def cast : ∀ {n : ℕ}, ZMod n → R
   | 0 => Int.cast
   | _ + 1 => fun i => i.val
-
 
 @[simp]
 theorem cast_zero : (cast (0 : ZMod n) : R) = 0 := by
@@ -285,7 +284,6 @@ section CharDvd
 
 /-! If the characteristic of `R` divides `n`, then `cast` is a homomorphism. -/
 
-
 variable {m : ℕ} [CharP R m]
 
 @[simp]
@@ -323,7 +321,8 @@ theorem cast_mul (h : m ∣ n) (a b : ZMod n) : (cast (a * b : ZMod n) : R) = ca
     @CharP.cast_eq_zero_iff R _ m]
   exact h.trans (Nat.dvd_sub_mod _)
 
-/-- The canonical ring homomorphism from `ZMod n` to a ring of characteristic dividing `n`.
+/--
+The canonical ring homomorphism from `ZMod n` to a ring of characteristic dividing `n`.
 
 See also `ZMod.lift` for a generalized version working in `AddGroup`s.
 -/
@@ -367,7 +366,6 @@ section CharEq
 
 /-! Some specialised simp lemmas which apply when `R` has characteristic `n`. -/
 
-
 variable [CharP R n]
 
 theorem cast_one' : (cast (1 : ZMod n) : R) = 1 := by simp
@@ -410,10 +408,12 @@ of characteristic `n` and cardinality `n`. -/
 noncomputable def ringEquiv [Fintype R] (h : Fintype.card R = n) : ZMod n ≃+* R :=
   RingEquiv.ofBijective _ (ZMod.castHom_bijective R h)
 
-/-- The unique ring isomorphism between `ZMod p` and a ring `R` of cardinality a prime `p`.
+/--
+The unique ring isomorphism between `ZMod p` and a ring `R` of cardinality a prime `p`.
 
 If you need any property of this isomorphism, first of all use `ringEquivOfPrime_eq_ringEquiv`
-below (after `have : CharP R p := ...`) and deduce it by the results about `ZMod.ringEquiv`. -/
+below (after `have : CharP R p := ...`) and deduce it by the results about `ZMod.ringEquiv`.
+-/
 noncomputable def ringEquivOfPrime [Fintype R] {p : ℕ} (hp : p.Prime) (hR : Fintype.card R = p) :
     ZMod p ≃+* R :=
   have : Nontrivial R := Fintype.one_lt_card_iff_nontrivial.1 (hR ▸ hp.one_lt)
@@ -594,6 +594,11 @@ theorem intCast_eq_iff (p : ℕ) (n : ℤ) (z : ZMod p) [NeZero p] :
 theorem intCast_mod (a : ℤ) (b : ℕ) : ((a % b : ℤ) : ZMod b) = (a : ZMod b) := by
   rw [ZMod.intCast_eq_intCast_iff]
   apply Int.mod_modEq
+
+@[simp]
+theorem natCast_natMod (n : ℕ) [NeZero n] (a : ℤ) : ((a.natMod n : ℕ) : ZMod n) = a := by
+  have : (n : ℤ) ≠ 0 := by aesop
+  rw [Int.natMod, ← Int.cast_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ this), intCast_mod]
 
 theorem ker_intCastAddHom (n : ℕ) :
     (Int.castAddHom (ZMod n)).ker = AddSubgroup.zmultiples (n : ℤ) := by
@@ -929,7 +934,7 @@ def chineseRemainder {m n : ℕ} (h : m.Coprime n) : ZMod (m * n) ≃+* ZMod m �
 
 lemma subsingleton_iff {n : ℕ} : Subsingleton (ZMod n) ↔ n = 1 := by
   constructor
-  · obtain (_ | _ | n) := n
+  · obtain (- | - | n) := n
     · simpa [ZMod] using not_subsingleton _
     · simp [ZMod]
     · simpa [ZMod] using not_subsingleton _
@@ -1034,7 +1039,7 @@ theorem neg_val {n : ℕ} [NeZero n] (a : ZMod n) : (-a).val = if a = 0 then 0 e
   exact Nat.sub_lt (NeZero.pos n) (val_pos.mpr h)
 
 theorem val_neg_of_ne_zero {n : ℕ} [nz : NeZero n] (a : ZMod n) [na : NeZero a] :
-    (-a).val = n - a.val := by simp_all [neg_val a, na.out]
+    (-a).val = n - a.val := by simp [neg_val a, na.out]
 
 theorem val_sub {n : ℕ} [NeZero n] {a b : ZMod n} (h : b.val ≤ a.val) :
     (a - b).val = a.val - b.val := by
@@ -1112,7 +1117,7 @@ instance subsingleton_ringHom [Semiring R] : Subsingleton (ZMod n →+* R) :=
 
 instance subsingleton_ringEquiv [Semiring R] : Subsingleton (ZMod n ≃+* R) :=
   ⟨fun f g => by
-    rw [RingEquiv.toRingHom_inj_iff]
+    rw [← RingEquiv.toRingHom_inj]
     apply RingHom.ext_zmod _ _⟩
 
 set_option backward.isDefEq.respectTransparency false in

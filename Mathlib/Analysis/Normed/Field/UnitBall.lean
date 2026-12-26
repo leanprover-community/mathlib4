@@ -19,13 +19,12 @@ from `NonUnitalSeminormedRing` to `NormedField`.
 
 @[expose] public section
 
-
 open Set Metric
 
 variable {𝕜 : Type*}
 
 /-!
-### Algebraic structures on `Metric.ball 0 1`
+## Algebraic structures on `Metric.ball 0 1`
 -/
 
 /-- Unit ball in a non-unital seminormed ring as a bundled `Subsemigroup`. -/
@@ -89,7 +88,7 @@ instance Metric.unitBall.instIsCancelMulZero [NonUnitalSeminormedRing 𝕜]
     [IsCancelMulZero 𝕜] : IsCancelMulZero (ball (0 : 𝕜) 1) where
 
 /-!
-### Algebraic instances for `Metric.closedBall 0 1`
+## Algebraic instances for `Metric.closedBall 0 1`
 -/
 
 /-- Closed unit ball in a non-unital seminormed ring as a bundled `Subsemigroup`. -/
@@ -98,6 +97,10 @@ def Subsemigroup.unitClosedBall (𝕜 : Type*) [NonUnitalSeminormedRing 𝕜] : 
   mul_mem' hx hy := by
     rw [mem_closedBall_zero_iff] at *
     exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) hx).trans hy)
+
+@[simp] lemma Subsemigroup.mem_unitClosedBall [NonUnitalSeminormedRing 𝕜] {x : 𝕜} :
+    x ∈ Subsemigroup.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
+  simp [Subsemigroup.unitClosedBall]
 
 instance Metric.unitClosedBall.instSemigroup [NonUnitalSeminormedRing 𝕜] :
     Semigroup (closedBall (0 : 𝕜) 1) :=
@@ -136,13 +139,11 @@ instance Metric.unitClosedBall.instSemigroupWithZero [NonUnitalSeminormedRing �
   mul_zero _ := Subtype.ext <| mul_zero _
 
 /-- Closed unit ball in a seminormed ring as a bundled `Submonoid`. -/
-def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 :=
-  { Subsemigroup.unitClosedBall 𝕜 with
-    carrier := closedBall 0 1
-    one_mem' := mem_closedBall_zero_iff.2 norm_one.le }
+def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 where
+  __ := Subsemigroup.unitClosedBall 𝕜
+  one_mem' := by simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-@[simp] lemma Submonoid.mem_unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
+@[simp] lemma Submonoid.mem_unitClosedBall [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
     x ∈ Submonoid.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
   simp [Submonoid.unitClosedBall]
 
@@ -177,7 +178,7 @@ instance Metric.unitClosedBall.instIsCancelMulZero [SeminormedRing 𝕜] [IsCanc
   Subtype.val_injective.isCancelMulZero _ rfl fun _ _ ↦ rfl
 
 /-!
-### Algebraic instances on the unit sphere
+## Algebraic instances on the unit sphere
 -/
 
 /-- Unit sphere in a seminormed ring (with strictly multiplicative norm) as a bundled

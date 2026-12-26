@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.PUnit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Discrete PUnit` has limits and colimits
 
@@ -20,7 +17,6 @@ are (co)limit (co)cones. We also show that such (co)cones exist, and that `Discr
 -/
 
 @[expose] public section
-
 
 universe v' v
 

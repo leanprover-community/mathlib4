@@ -16,9 +16,10 @@ of ring homs. For `P` a property of ring homs, we have two ways of defining a pr
 morphisms:
 
 Let `f : X ⟶ Y`,
-- `targetAffineLocally (affineAnd P)`: the preimage of an affine open `U = Spec A` is affine
+
+* `targetAffineLocally (affineAnd P)`: the preimage of an affine open `U = Spec A` is affine
   (`= Spec B`) and `A ⟶ B` satisfies `P`. (in `Mathlib/AlgebraicGeometry/Morphisms/AffineAnd.lean`)
-- `affineLocally P`: For each pair of affine open `U = Spec A ⊆ X` and `V = Spec B ⊆ f ⁻¹' U`,
+* `affineLocally P`: For each pair of affine open `U = Spec A ⊆ X` and `V = Spec B ⊆ f ⁻¹' U`,
   the ring hom `A ⟶ B` satisfies `P`.
 
 For these notions to be well defined, we require `P` be a sufficient local property. For the former,
@@ -36,19 +37,20 @@ We also provide the following interface:
 and for `f : Spec B ⟶ Spec A`, it is equivalent to the ring hom property `Q` on `Γ(f)`.
 
 For `HasRingHomProperty P Q` and `f : X ⟶ Y`, we provide these API lemmas:
-- `AlgebraicGeometry.HasRingHomProperty.iff_appLE`:
+
+* `AlgebraicGeometry.HasRingHomProperty.iff_appLE`:
     `P f` if and only if `Q (f.appLE U V _)` for all affine `U : Opens Y` and `V : Opens X`.
-- `AlgebraicGeometry.HasRingHomProperty.iff_of_source_openCover`:
+* `AlgebraicGeometry.HasRingHomProperty.iff_of_source_openCover`:
     If `Y` is affine, `P f ↔ ∀ i, Q ((𝒰.map i ≫ f).appTop)` for an affine open cover `𝒰` of `X`.
-- `AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine`:
+* `AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine`:
     If `X` and `Y` are affine, then `P f ↔ Q (f.appTop)`.
-- `AlgebraicGeometry.HasRingHomProperty.Spec_iff`:
+* `AlgebraicGeometry.HasRingHomProperty.Spec_iff`:
     `P (Spec.map φ) ↔ Q φ`
-- `AlgebraicGeometry.HasRingHomProperty.iff_of_iSup_eq_top`:
+* `AlgebraicGeometry.HasRingHomProperty.iff_of_iSup_eq_top`:
     If `Y` is affine, `P f ↔ ∀ i, Q (f.appLE ⊤ (U i) _)` for a family `U` of affine opens of `X`.
-- `AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion`:
+* `AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion`:
     If `f` is an open immersion then `P f`.
-- `AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange`:
+* `AlgebraicGeometry.HasRingHomProperty.isStableUnderBaseChange`:
     If `Q` is stable under base change, then so is `P`.
 
 We also provide the instances `P.IsMultiplicative`, `P.IsStableUnderComposition`,
@@ -442,12 +444,12 @@ lemma of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget [IsZariskiLocalAtTarge
     wlog hY : ∃ R, Y = Spec R generalizing X Y
     · rw [IsZariskiLocalAtTarget.iff_of_openCover (P := P) Y.affineCover,
         IsZariskiLocalAtTarget.iff_of_openCover (P := Q) Y.affineCover]
-      refine forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
+      exact forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
     obtain ⟨S, rfl⟩ := hY
     wlog hX : ∃ R, X = Spec R generalizing X
     · rw [IsZariskiLocalAtSource.iff_of_openCover (P := P) X.affineCover,
         IsZariskiLocalAtSource.iff_of_openCover (P := Q) X.affineCover]
-      refine forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
+      exact forall_congr' fun _ ↦ this _ ⟨_, rfl⟩
     obtain ⟨R, rfl⟩ := hX
     obtain ⟨φ, rfl⟩ : ∃ φ, Spec.map φ = f := ⟨_, Spec.map_preimage _⟩
     rw [HasRingHomProperty.Spec_iff (P := Q)]
@@ -622,7 +624,7 @@ lemma iff_exists_appLE_locally
     (RingHom.locally_stableUnderCompositionWithLocalizationAwaySource hQ)
   refine ⟨fun hf x ↦ ?_,
       fun hf ↦ (IsZariskiLocalAtSource.iff_exists_resLE (P := P)).mpr <| fun x ↦ ?_⟩
-  · obtain ⟨U, hU, hfx, _⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
+  · obtain ⟨U, hU, hfx, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
       (Opens.mem_top <| f x)
     obtain ⟨V, hV, hx, e⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ f ⁻¹ᵁ U from hfx)
@@ -718,7 +720,7 @@ lemma stalkMap_of_respectsIso
       (J : Ideal S) (_ : J.IsPrime), Q' (Localization.localRingHom _ J f rfl))
     (hf : P f) (x : X) : Q' (f.stalkMap x).hom := by
   wlog h : IsAffine X ∧ IsAffine Y generalizing X Y f
-  · obtain ⟨U, hU, hfx, _⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
+  · obtain ⟨U, hU, hfx, -⟩ := Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
       (Opens.mem_top <| f x)
     obtain ⟨V, hV, hx, e⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
       (show x ∈ f ⁻¹ᵁ U from hfx)

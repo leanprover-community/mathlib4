@@ -25,12 +25,14 @@ order...
 ## Implementation notes
 
 Maximal elements don't have a sensible successor. Thus the naïve typeclass
+
 ```lean
 class NaiveSuccOrder (α : Type*) [Preorder α] where
   (succ : α → α)
   (succ_le_iff : ∀ {a b}, succ a ≤ b ↔ a < b)
   (lt_succ_iff : ∀ {a b}, a < succ b ↔ a ≤ b)
 ```
+
 can't apply to an `OrderTop` because plugging in `a = b = ⊤` into either of `succ_le_iff` and
 `lt_succ_iff` yields `⊤ < ⊤` (or more generally `m < m` for a maximal element `m`).
 The solution taken here is to remove the implications `≤ → <` and instead require that `a < succ a`
@@ -676,7 +678,7 @@ theorem succ_pred [NoMinOrder α] (a : α) : succ (pred a) = a :=
 theorem pred_succ_iterate_of_not_isMax (i : α) (n : ℕ) (hin : ¬IsMax (succ^[n - 1] i)) :
     pred^[n] (succ^[n] i) = i := by
   induction n with
-  | zero => simp only [Function.iterate_zero, id]
+  | zero => simp [id]
   | succ n hn =>
     rw [Nat.succ_sub_succ_eq_sub, Nat.sub_zero] at hin
     have h_not_max : ¬IsMax (succ^[n - 1] i) := by
@@ -705,6 +707,7 @@ Adding a greatest/least element to a `SuccOrder` or to a `PredOrder`.
 
 As far as successors and predecessors are concerned, there are four ways to add a bottom or top
 element to an order:
+
 * Adding a `⊤` to an `OrderTop`: Preserves `succ` and `pred`.
 * Adding a `⊤` to a `NoMaxOrder`: Preserves `succ`. Never preserves `pred`.
 * Adding a `⊥` to an `OrderBot`: Preserves `succ` and `pred`.

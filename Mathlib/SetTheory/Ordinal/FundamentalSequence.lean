@@ -7,6 +7,8 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
+import Mathlib.Order.Bounds.OrderIso
+
 /-!
 # Fundamental sequences
 
@@ -16,10 +18,10 @@ with cofinal range. We can generalize this notion to arbitrary ordinals by setti
 
 ## Main results
 
-- `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
+* `Ordinal.exists_isFundamentalSeq`: every ordinal has a fundamental sequence.
 -/
 
-@[expose] public section
+public section
 
 universe u
 
@@ -45,14 +47,10 @@ namespace IsFundamentalSeq
 variable {f : Iio a → Iio o} {g : Iio b → Iio a}
 
 theorem iSup_add_one_eq (hf : IsFundamentalSeq f) : ⨆ i, (f i).val + 1 = o := by
-  apply le_antisymm
-  · simp_rw [Ordinal.iSup_le_iff, add_one_le_iff]
-    exact fun i ↦ (f i).property
-  · refine le_of_forall_lt fun b hb ↦ ?_
-    obtain ⟨_, ⟨c, rfl⟩, hc : b ≤ _⟩ := hf.isCofinal_range ⟨b, hb⟩
-    apply hc.trans_lt
-    rw [← add_one_le_iff]
-    apply Ordinal.le_iSup
+  refine (iSup_add_one_le fun i ↦ (f i).property).antisymm (le_of_forall_lt fun b hb ↦ ?_)
+  obtain ⟨_, ⟨c, rfl⟩, hc : b ≤ _⟩ := hf.isCofinal_range ⟨b, hb⟩
+  grw [hc, ← add_one_le_iff]
+  apply Ordinal.le_iSup
 
 theorem ord_cof (hf : IsFundamentalSeq f) : o.cof.ord = a := by
   apply hf.le_ord_cof.antisymm'
@@ -79,7 +77,7 @@ protected theorem zero (f : Iio 0 → Iio 0) : IsFundamentalSeq f where
 
 /-- The length one sequence `(o)` is a fundamental sequence for `o + 1`. -/
 protected theorem add_one (o : Ordinal) :
-    @IsFundamentalSeq 1 (o + 1) fun _ ↦ ⟨o, mem_Iio.2 <| lt_add_one o⟩ where
+    @IsFundamentalSeq 1 (o + 1) fun _ ↦ ⟨o, lt_add_one o⟩ where
   strictMono _ := by simp
   le_ord_cof := by simp
   isCofinal_range := by simp [IsTop]
@@ -90,21 +88,20 @@ protected theorem comp (hf : IsFundamentalSeq f) (hg : IsFundamentalSeq g) :
   le_ord_cof := by rw [hf.ord_cof, ← hg.ord_cof]; exact a.ord_cof_le
   isCofinal_range := by
     rw [range_comp]
-    exact hg.isCofinal_range.image hf.strictMono.monotone hf.isCofinal_range
+    exact hg.isCofinal_range.image_of_monotone hf.strictMono.monotone hf.isCofinal_range
 
 /-- If `f` is a fundamental sequence for a limit ordinal `o` and `g` is normal, then `g ∘ f` is a
 fundamental sequence for `g o`. -/
 theorem comp_isNormal {g : Ordinal → Ordinal}
     (hg : IsNormal g) (hf : IsFundamentalSeq f) (ho : IsSuccLimit o) :
-    IsFundamentalSeq fun i ↦
-      ⟨g (f i), mem_Iio.2 <| hg.strictMono.imp <| mem_Iio.1 (f i).property⟩ where
+    IsFundamentalSeq fun i ↦ ⟨g (f i), hg.strictMono.imp (f i).property⟩ where
   strictMono := hg.strictMono.comp hf.strictMono
   le_ord_cof := by rw [cof_map_of_isNormal hg ho, hf.ord_cof]
   isCofinal_range := by
     rintro ⟨b, hb⟩
     rw [mem_Iio, hg.lt_iff_exists_lt ho] at hb
     obtain ⟨c, hc, hc'⟩ := hb
-    obtain ⟨_, ⟨d, rfl⟩, hd⟩ := hf.isCofinal_range ⟨c, hc⟩
+    obtain ⟨-, ⟨d, rfl⟩, hd⟩ := hf.isCofinal_range ⟨c, hc⟩
     refine ⟨⟨_, hg.strictMono (f d).property⟩, ?_, hc'.le.trans (hg.monotone hd)⟩
     simp
 
@@ -118,7 +115,7 @@ theorem exists_isFundamentalSeq (ha : o.cof.ord = a) : ∃ f : Iio a → Iio o, 
   let g := (Set.orderIsoOfEq _ _ (congrArg _ hs'.symm)).trans <|
     .ofRelIsoLT (enum (α := s) (· < ·))
   refine ⟨fun i ↦ g i, le_rfl, fun _ ↦ by simp, ?_⟩
-  rw [range_comp', OrderIso.map_isCofinal_iff, range_comp', g.range_eq]
+  rw [range_comp', OrderIso.isCofinal_image, range_comp']
   simpa
 
 end Ordinal

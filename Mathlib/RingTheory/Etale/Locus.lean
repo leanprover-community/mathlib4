@@ -14,12 +14,13 @@ public import Mathlib.RingTheory.Unramified.Locus
 ## Main results
 
 Let `A` be a `R`-algebra.
-- `Algebra.etaleLocus` : The set of primes of `A` where it is étale over `R`.
-- `Algebra.basicOpen_subset_etaleLocus_iff` :
+
+* `Algebra.etaleLocus` : The set of primes of `A` where it is étale over `R`.
+* `Algebra.basicOpen_subset_etaleLocus_iff` :
   `D(f)` is contained in the etale locus if and only if `A_f` is formally etale over `R`.
-- `Algebra.etaleLocus_eq_univ_iff` :
+* `Algebra.etaleLocus_eq_univ_iff` :
   The etale locus is the whole spectrum if and only if `A` is formally etale over `R`.
-- `Algebra.isOpen_etaleLocus` :
+* `Algebra.isOpen_etaleLocus` :
   If `A` is of finite type over `R`, then the etale locus is open.
 -/
 
@@ -98,17 +99,17 @@ lemma isOpen_etaleLocus : IsOpen (etaleLocus R A) := by
 lemma basicOpen_subset_etaleLocus_iff_etale {f : A} :
     ↑(PrimeSpectrum.basicOpen f) ⊆ etaleLocus R A ↔ Algebra.Etale R (Localization.Away f) := by
   rw [basicOpen_subset_etaleLocus_iff]
-  refine ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
+  exact ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
 
 lemma etaleLocus_eq_univ_iff_etale :
     etaleLocus R A = Set.univ ↔ Algebra.Etale R A := by
   rw [etaleLocus_eq_univ_iff]
-  refine ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
+  exact ⟨fun H ↦ ⟨H, inferInstance⟩, fun _ ↦ inferInstance⟩
 
 lemma exists_etale_of_isEtaleAt
     (P : Ideal A) [P.IsPrime] [IsEtaleAt R P] :
     ∃ f ∉ P, Algebra.Etale R (Localization.Away f) := by
-  obtain ⟨_, ⟨_, ⟨r, rfl⟩, rfl⟩, hpr, hr⟩ :=
+  obtain ⟨-, ⟨-, ⟨r, rfl⟩, rfl⟩, hpr, hr⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open
       (show ⟨P, ‹_›⟩ ∈ etaleLocus R A by assumption) isOpen_etaleLocus
   exact ⟨r, hpr, ⟨basicOpen_subset_etaleLocus_iff.mp hr, .of_isLocalizationAway r⟩⟩

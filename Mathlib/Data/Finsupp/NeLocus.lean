@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Finsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Locus of unequal values of finitely supported functions
 
@@ -25,7 +22,6 @@ In the case in which `N` is an additive group, `Finsupp.neLocus f g` coincides w
 -/
 
 @[expose] public section
-
 
 variable {α M N P : Type*}
 
@@ -59,7 +55,7 @@ theorem coe_neLocus : ↑(f.neLocus g) = { x | f x ≠ g x } := by
 theorem neLocus_eq_empty {f g : α →₀ N} : f.neLocus g = ∅ ↔ f = g :=
   ⟨fun h =>
     ext fun a => not_not.mp (mem_neLocus.not.mp (Finset.eq_empty_iff_forall_notMem.mp h a)),
-    fun h => h ▸ by simp only [neLocus, Ne, not_true, Finset.filter_false]⟩
+    fun h => h ▸ by simp [neLocus, Ne]⟩
 
 @[simp]
 theorem nonempty_neLocus_iff {f g : α →₀ N} : (f.neLocus g).Nonempty ↔ f ≠ g := by
@@ -71,7 +67,7 @@ theorem neLocus_comm : f.neLocus g = g.neLocus f := by
 @[simp]
 theorem neLocus_zero_right : f.neLocus 0 = f.support := by
   ext
-  rw [mem_neLocus, mem_support_iff, coe_zero, Pi.zero_apply]
+  rw [mem_neLocus, mem_support_iff, zero_apply]
 
 @[simp]
 theorem neLocus_zero_left : (0 : α →₀ N).neLocus f = f.support :=
@@ -134,7 +130,7 @@ theorem neLocus_eq_support_sub : f.neLocus g = (f - g).support := by
 
 @[simp]
 theorem neLocus_sub_left : neLocus (f - g₁) (f - g₂) = neLocus g₁ g₂ := by
-  simp only [sub_eq_add_neg, neLocus_add_left, neLocus_neg_neg]
+  simp [sub_eq_add_neg]
 
 @[simp]
 theorem neLocus_sub_right : neLocus (f₁ - g) (f₂ - g) = neLocus f₁ f₂ := by

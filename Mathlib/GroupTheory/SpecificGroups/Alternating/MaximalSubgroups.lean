@@ -20,17 +20,17 @@ Compare with `Equiv.Perm.isCoatom_stabilizer` for the case of the permutation gr
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `alternatingGroup α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `alternatingGroup α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the *imprimitive case*.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 
-The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
-*A classification of the maximal subgroups of the finite
-alternating and symmetric groups*, 1987][LiebeckPraegerSaxl-1987].
+The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
+_A classification of the maximal subgroups of the finite
+alternating and symmetric groups_, 1987].
 -/
 
 public section
@@ -50,7 +50,7 @@ theorem exists_mem_stabilizer_isThreeCycle_of_two_lt_ncard
   obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := hs
   refine ⟨swap a b * swap a c, ?_, isThreeCycle_swap_mul_swap_same hab hac hbc⟩
   rw [mem_stabilizer_set_iff_subset_smul_set s.toFinite, subset_smul_set_iff]
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   aesop
 
 theorem exists_mem_stabilizer_isThreeCycle
@@ -79,7 +79,7 @@ namespace alternatingGroup
 theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     Function.Surjective (toPerm : stabilizer (alternatingGroup α) s → Perm s) := by
   classical
-  have : ∃ k : Perm α, IsSwap k ∧ _root_.Disjoint s k.support := by
+  have : ∃ k : Perm α, IsSwap k ∧ _root_.Disjoint s k.supportFinset := by
     obtain ⟨a, ha, b, hb, hab⟩ := hs
     use Equiv.swap a b
     rw [swap_isSwap_iff]; aesop
@@ -90,7 +90,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     simp only [mem_smul_set]
     rintro ⟨x, hx, rfl⟩
     convert hx
-    rw [Perm.smul_def, ← Perm.notMem_support]
+    rw [Perm.smul_def, ← Perm.notMem_supportFinset_iff]
     exact (Set.disjoint_left.mp hk_support) hx
   intro g
   rcases Int.units_eq_one_or (sign g) with hsg | hsg
@@ -105,7 +105,7 @@ theorem stabilizer.surjective_toPerm {s : Set α} (hs : sᶜ.Nontrivial) :
     · ext x
       suffices k x = x by simp [this]
       rw [Set.disjoint_left] at hk_support
-      rw [← notMem_support]
+      rw [← notMem_supportFinset_iff]
       exact hk_support x.prop
 
 /-- In the alternating group, the stabilizer of a set acts
@@ -264,8 +264,6 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl {s : Set α}
     hB.subsingleton_of_stabilizer_lt_of_subset hB_not_le_sc hG hBs
   -- Step 4 : sᶜ ⊆ B : A block which is not a subsingleton contains `sᶜ`.
   suffices IsMultiplyPretransitive (↥(alternatingGroup α)) α (s.ncard + 1) by
-    have : ¬ B ⊆ s := fun h ↦ hB' (hB_not_le_s B hB h)
-    have : ¬ B ⊆ sᶜ := fun h ↦ hB' (hB_not_le_sc B hB h)
     apply hB.compl_subset_of_stabilizer_le_of_not_subset_of_not_subset_compl
       hG.le <;> grind
   have := isMultiplyPretransitive α
@@ -284,10 +282,12 @@ theorem isCoatom_stabilizer_singleton (h3 : 3 ≤ Nat.card α)
     alternatingGroup.isPreprimitive_of_three_le_card α h3
   apply IsPreprimitive.isCoatom_stabilizer_of_isPreprimitive
 
-/-- `MulAction.stabilizer (alternatingGroup α) s` is a maximal subgroup of `alternatingGroup α`,
+/--
+`MulAction.stabilizer (alternatingGroup α) s` is a maximal subgroup of `alternatingGroup α`,
 provided `s ≠ ∅`, `sᶜ ≠ ∅` and `Nat.card α ≠ 2 * s.ncard`.
 
-This is the intransitive case of the O'Nan–Scott classification. -/
+This is the intransitive case of the O'Nan–Scott classification.
+-/
 theorem isCoatom_stabilizer {s : Set α}
     (h0 : s.Nonempty) (h1 : sᶜ.Nonempty) (hs : Nat.card α ≠ 2 * ncard s) :
     IsCoatom (stabilizer (alternatingGroup α) s) := by

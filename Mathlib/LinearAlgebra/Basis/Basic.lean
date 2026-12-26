@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on bases
 
@@ -83,7 +80,7 @@ theorem _root_.Submodule.eq_top_iff_forall_basis_mem {p : Submodule R M} :
 
 theorem index_nonempty (b : Basis ι R M) [Nontrivial M] : Nonempty ι := by
   obtain ⟨x, y, ne⟩ : ∃ x y : M, x ≠ y := Nontrivial.exists_pair_ne
-  obtain ⟨i, _⟩ := not_forall.mp (mt b.ext_elem_iff.2 ne)
+  obtain ⟨i, -⟩ := not_forall.mp (mt b.ext_elem_iff.2 ne)
   exact ⟨i⟩
 
 protected theorem linearIndependent : LinearIndependent R b :=
@@ -160,8 +157,8 @@ theorem mk_coord_apply_ne {i j : ι} (h : j ≠ i) : (Basis.mk hli hsp).coord i 
 theorem mk_coord_apply [DecidableEq ι] {i j : ι} :
     (Basis.mk hli hsp).coord i (v j) = if j = i then 1 else 0 := by
   rcases eq_or_ne j i with h | h
-  · simp only [h, ite_true, mk_coord_apply_eq i]
-  · simp only [h, ite_false, mk_coord_apply_ne h]
+  · simp [h, mk_coord_apply_eq i]
+  · simp [h, mk_coord_apply_ne h]
 
 end Coord
 
@@ -314,8 +311,8 @@ theorem basis_singleton_iff {R M : Type*} [Ring R] [IsDomain R] [AddCommGroup M]
         right_inv := fun y => ?_
         map_add' := fun y z => ?_
         map_smul' := fun c y => ?_ }⟩
-    · simp [Finsupp.add_apply, add_smul]
-    · simp only [Finsupp.coe_smul, Pi.smul_apply, RingHom.id_apply]
+    · simp [add_smul]
+    · simp only [smul_apply, RingHom.id_apply]
       rw [← smul_assoc]
     · refine smul_left_injective _ nz ?_
       simp only [Finsupp.single_eq_same]

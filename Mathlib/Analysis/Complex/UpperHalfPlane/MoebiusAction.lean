@@ -6,6 +6,7 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.FinTwo
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
 /-!
@@ -167,9 +168,9 @@ theorem mul_smul' (g h : GL (Fin 2) ℝ) (z : ℍ) :
     rw [moebius_im]
     exact div_ne_zero (mul_ne_zero h.det_ne_zero hu) (normSq_denom_ne_zero _ hu)
   rw [div_eq_div_iff (denom_ne_zero_of_im _ hu) (denom_ne_zero_of_im _ hu'),
-    denom, mul_div, div_add' _ _ _ (denom_ne_zero_of_im _ hu), mul_div]
+    denom, mul_div, div_add _ _ _ (denom_ne_zero_of_im _ hu), mul_div]
   conv_rhs => rw [num]
-  rw [mul_div, div_add' _ _ _ (denom_ne_zero_of_im _ hu), div_mul_eq_mul_div]
+  rw [mul_div, div_add _ _ _ (denom_ne_zero_of_im _ hu), div_mul_eq_mul_div]
   congr 1
   simp only [num, denom, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_succ,
     Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, Fin.succ_zero_eq_one,
@@ -296,7 +297,7 @@ theorem specialLinearGroup_apply {R : Type*} [CommRing R] [Algebra R ℝ] (g : S
       (coe_specialLinearGroup_apply g z ▸ (g • z).im_pos) := by
   ext; simp [coe_specialLinearGroup_apply]
 
-/-! these next few lemmas are *not* flagged `@simp` because of the constructors on the RHS;
+/-! these next few lemmas are _not_ flagged `@simp` because of the constructors on the RHS;
 instead we use the versions with coercions to `ℂ` as simp lemmas instead. -/
 
 theorem modular_S_smul (z : ℍ) :
@@ -354,7 +355,7 @@ lemma toSL2R_apply (z : ℍ) : z.toSL2R =
   suffices z.re / √z.im + √z.im * Complex.I = z * (↑√z.im)⁻¹ by
     rw [coe_specialLinearGroup_apply, div_eq_iff (mod_cast denom_ne_zero z.toSL2R .I)]
     simpa [add_comm]
-  rw [div_add' (hc := this), mul_right_comm, ← Complex.ofReal_mul, ← Real.sqrt_mul z.im_pos.le,
+  rw [div_add (hc := this), mul_right_comm, ← Complex.ofReal_mul, ← Real.sqrt_mul z.im_pos.le,
     Real.sqrt_mul_self z.im_pos.le, re_add_im, div_eq_mul_inv]
 
 /-- `SL(2, ℝ)` acts transitively on the upper half-plane. -/
@@ -391,6 +392,11 @@ lemma denom_J_mul (g : GL (Fin 2) ℝ) (τ : ℂ) : denom (J * g) τ = denom g �
   simp [denom, vecMul, vecHead, vecTail]
 
 end J
+
+lemma upperRightHom_smul (r : ℝ) (τ : ℍ) :
+    GeneralLinearGroup.upperRightHom r • τ = r +ᵥ τ := by
+  ext
+  simp [coe_smul, coe_vadd, σ, num, denom, add_comm]
 
 end UpperHalfPlane
 

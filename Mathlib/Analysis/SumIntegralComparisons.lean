@@ -45,6 +45,7 @@ These are used to prove a version of the integral test for antitone functions.
   between a sum and its partial sums in terms of an integral.
 * `AntitoneOn.integrableOn_Ioi_zero_of_summable` and `AntitoneOn.integral_le_tsum`, the converse to
   the integral test.
+
 ## Tags
 
 analysis, comparison, asymptotics
@@ -98,7 +99,7 @@ theorem AntitoneOn.integral_le_sum_of_integrableOn (hf : AntitoneOn f (Ico x₀ 
     rw [Finset.mem_range, ← Nat.add_one_le_iff] at hi
     have := hii _ hi
     rify at hi this ⊢
-    refine integral_mono_on_of_le_Ioo (by simp) this (by simp) fun _ _ ↦ by apply hf <;> grind
+    exact integral_mono_on_of_le_Ioo (by simp) this (by simp) fun _ _ ↦ by apply hf <;> grind
   _ = _ := by simp
 
 theorem AntitoneOn.integral_le_sum (hf : AntitoneOn f (Icc x₀ (x₀ + a))) :

@@ -18,7 +18,6 @@ and the `SemilatticeSup (Subobject X)` instance when `[HasImages C] [HasBinaryCo
 
 @[expose] public section
 
-
 universe w v₁ v₂ u₁ u₂
 
 noncomputable section
@@ -52,7 +51,7 @@ theorem top_arrow (X : C) : (⊤ : MonoOver X).arrow = 𝟙 X :=
 
 /-- `map f` sends `⊤ : MonoOver X` to `⟨X, f⟩ : MonoOver Y`. -/
 def mapTop (f : X ⟶ Y) [Mono f] : (map f).obj ⊤ ≅ mk f :=
-  iso_of_both_ways (homMk (𝟙 _) rfl) (homMk (𝟙 _) (by simp [id_comp f]))
+  isoOfBothWays (homMk (𝟙 _) rfl) (homMk (𝟙 _) (by simp [id_comp f]))
 
 section
 
@@ -61,7 +60,7 @@ variable [HasPullbacks C]
 /-- The pullback of the top object in `MonoOver Y`
 is (isomorphic to) the top object in `MonoOver X`. -/
 def pullbackTop (f : X ⟶ Y) : (pullback f).obj ⊤ ≅ ⊤ :=
-  iso_of_both_ways (leTop _)
+  isoOfBothWays (leTop _)
     (homMk (pullback.lift f (𝟙 _) (by simp)) (pullback.lift_snd _ _ _))
 
 /-- There is a morphism from `⊤ : MonoOver A` to the pullback of a monomorphism along itself;
@@ -72,7 +71,7 @@ def topLEPullbackSelf {A B : C} (f : A ⟶ B) [Mono f] :
 
 /-- The pullback of a monomorphism along itself is isomorphic to the top object. -/
 def pullbackSelf {A B : C} (f : A ⟶ B) [Mono f] : (pullback f).obj (mk f) ≅ ⊤ :=
-  iso_of_both_ways (leTop _) (topLEPullbackSelf _)
+  isoOfBothWays (leTop _) (topLEPullbackSelf _)
 
 end
 
@@ -98,7 +97,7 @@ def botLE {X : C} (f : MonoOver X) : ⊥ ⟶ f :=
 
 /-- `map f` sends `⊥ : MonoOver X` to `⊥ : MonoOver Y`. -/
 def mapBot (f : X ⟶ Y) [Mono f] : (map f).obj ⊥ ≅ ⊥ :=
-  iso_of_both_ways (homMk (initial.to _)) (homMk (𝟙 _))
+  isoOfBothWays (homMk (initial.to _)) (homMk (𝟙 _))
 
 end Bot
 
@@ -127,7 +126,8 @@ section Inf
 
 variable [HasPullbacks C]
 
-/-- When `[HasPullbacks C]`, `MonoOver A` has "intersections", functorial in both arguments.
+/--
+When `[HasPullbacks C]`, `MonoOver A` has "intersections", functorial in both arguments.
 
 As `MonoOver A` is only a preorder, this doesn't satisfy the axioms of `SemilatticeInf`,
 but we reuse all the names from `SemilatticeInf` because they will be used to construct
@@ -213,7 +213,7 @@ theorem top_eq_id (B : C) : (⊤ : Subobject B) = Subobject.mk (𝟙 B) :=
 
 theorem underlyingIso_top_hom {B : C} : (underlyingIso (𝟙 B)).hom = (⊤ : Subobject B).arrow := by
   convert! underlyingIso_hom_comp_eq_mk (𝟙 B)
-  simp only [comp_id]
+  simp
 
 instance top_arrow_isIso {B : C} : IsIso (⊤ : Subobject B).arrow := by
   rw [← underlyingIso_top_hom]
@@ -312,7 +312,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem bot_factors_iff_zero {A B : C} (f : A ⟶ B) : (⊥ : Subobject B).Factors f ↔ f = 0 :=
   ⟨by
     rintro ⟨h, rfl⟩
-    simp only [MonoOver.bot_arrow_eq_zero, MonoOver.bot_left, comp_zero],
+    simp,
    by
     rintro rfl
     exact ⟨0, by simp⟩⟩
@@ -421,7 +421,7 @@ theorem finset_inf_arrow_factors {I : Type*} {B : C} (s : Finset I) (P : I → S
   classical
   revert i m
   induction s using Finset.induction_on with
-  | empty => rintro _ ⟨⟩
+  | empty => rintro - ⟨⟩
   | insert _ _ _ ih =>
     intro _ m
     rw [Finset.inf_insert]
@@ -524,9 +524,9 @@ def supIsImage {A : C} (f g : Subobject A) :
   lift F := by
     refine (f ⊔ g).ofLEMk F.m (sup_le ?_ ?_)
     · refine le_mk_of_comm (coprod.inl ≫ F.e) ?_
-      simp only [assoc, MonoFactorisation.fac, coprod.inl_desc]
+      simp
     · refine le_mk_of_comm (coprod.inr ≫ F.e) ?_
-      simp only [assoc, MonoFactorisation.fac, coprod.inr_desc]
+      simp
 
 /-- If `C` has binary coproducts, then `f ⊔ g ≅ image (f ⨿ g ⟶ A)`. -/
 @[simps!]
@@ -541,7 +541,7 @@ theorem finset_sup_factors {I : Type*} {A B : C} {s : Finset I} {P : I → Subob
   classical
   revert h
   induction s using Finset.induction_on with
-  | empty => rintro ⟨_, ⟨⟨⟩, _⟩⟩
+  | empty => rintro ⟨-, ⟨⟨⟩, -⟩⟩
   | insert _ _ _ ih =>
     rintro ⟨j, ⟨m, h⟩⟩
     simp only [Finset.sup_insert]
@@ -725,7 +725,7 @@ end CompleteLattice
 lemma subsingleton_of_isInitial {X : C} (hX : IsInitial X) : Subsingleton (Subobject X) := by
   suffices ∀ (S : Subobject X), S = .mk (𝟙 _) from ⟨by simp [this]⟩
   intro S
-  obtain ⟨A, i, _, rfl⟩ := S.mk_surjective
+  obtain ⟨A, i, -, rfl⟩ := S.mk_surjective
   have fac : hX.to A ≫ i = 𝟙 X := hX.hom_ext _ _
   let e : A ≅ X :=
     { hom := i

@@ -31,11 +31,15 @@ a variant of the hyperplane separation theorem.
 
 While `Convex R` is a predicate on sets, `ConvexCone R M` is a bundled convex cone.
 
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+
 ## References
 
-* https://en.wikipedia.org/wiki/Convex_cone
-* [Stephen P. Boyd and Lieven Vandenberghe, *Convex Optimization*][boydVandenberghe2004]
-* [Emo Welzl and Bernd Gärtner, *Cone Programming*][welzl_garter]
+* {url}`https://en.wikipedia.org/wiki/Convex_cone`
+* {cite "boydVandenberghe2004"}[S. P. Boyd, L. Vandenberghe, _Convex Optimization_]
+* {cite "welzl_garter"}[E. Welzl, B. Gärtner, _Cone Programming_]
 -/
 
 @[expose] public section
@@ -53,11 +57,17 @@ section Definitions
 variable [Semiring R] [PartialOrder R]
 
 variable (R M) in
-/-- A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
-and `x, y ∈ s`. -/
+/--
+A convex cone is a subset `s` of an `R`-module such that `a • x + b • y ∈ s` whenever `a, b > 0`
+and `x, y ∈ s`.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
+-/
 @[wikidata Q2256541]
 structure ConvexCone [AddCommMonoid M] [SMul R M] where
-  /-- The **carrier set** underlying this cone: the set of points contained in it -/
+  /-- The *carrier set* underlying this cone: the set of points contained in it -/
   carrier : Set M
   smul_mem' : ∀ ⦃c : R⦄, 0 < c → ∀ ⦃x : M⦄, x ∈ carrier → c • x ∈ carrier
   add_mem' : ∀ ⦃x⦄ (_ : x ∈ carrier) ⦃y⦄ (_ : y ∈ carrier), x + y ∈ carrier
@@ -264,7 +274,6 @@ end LinearOrderedField
 
 /-! ### Convex cones with extra properties -/
 
-
 section OrderedSemiring
 
 variable [Semiring R] [PartialOrder R]
@@ -307,7 +316,7 @@ theorem Salient.anti (h : C₂ ≤ C₁) : C₁.Salient → C₂.Salient :=
 
 /-- A flat cone is always pointed (contains `0`). -/
 theorem Flat.pointed (hC : C.Flat) : C.Pointed := by
-  obtain ⟨x, hx, _, hxneg⟩ := hC
+  obtain ⟨x, hx, -, hxneg⟩ := hC
   rw [Pointed, ← add_neg_cancel x]
   exact add_mem hx hxneg
 
@@ -431,13 +440,13 @@ theorem IsReproducing.of_span_eq_top {R : Type*} {M : Type*} [Ring R] [LinearOrd
   let S : Submodule R M := {
     carrier := (C : Set M) - (C : Set M)
     add_mem' := by
-      rintro _ _ ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
+      rintro - - ⟨y₁, hy₁, z₁, hz₁, rfl⟩ ⟨y₂, hy₂, z₂, hz₂, rfl⟩
       exact ⟨y₁ + y₂, C.add_mem hy₁ hy₂, z₁ + z₂, C.add_mem hz₁ hz₂, add_sub_add_comm ..⟩
     zero_mem' := by
       obtain ⟨c, hc⟩ := hne
       exact ⟨c, hc, c, hc, sub_self c⟩
     smul_mem' := by
-      rintro r _ ⟨y, hy, z, hz, rfl⟩
+      rintro r - ⟨y, hy, z, hz, rfl⟩
       simp only [Set.mem_sub, SetLike.mem_coe]
       rcases lt_trichotomy r 0 with hr | rfl | hr
       · -- r < 0: use (-r) • z - (-r) • y = r • (y - z)
@@ -494,7 +503,7 @@ lemma disjoint_hull_left_of_convex (hs : Convex 𝕜 s) : Disjoint (hull 𝕜 s)
   mp := by rw [← disjoint_coe]; exact .mono_left subset_hull
   mpr := by
     simp_rw [← disjoint_coe, disjoint_left, SetLike.mem_coe, mem_hull_of_convex hs]
-    rintro hsC _ ⟨r, hr, y, hy, rfl⟩
+    rintro hsC - ⟨r, hr, y, hy, rfl⟩
     exact (C.smul_mem_iff hr).not.mpr (hsC hy)
 
 lemma disjoint_hull_right_of_convex (hs : Convex 𝕜 s) : Disjoint C (hull 𝕜 s) ↔ Disjoint ↑C s := by
@@ -506,7 +515,6 @@ end ConvexCone
 namespace Submodule
 
 /-! ### Submodules are cones -/
-
 
 section OrderedSemiring
 
@@ -545,73 +553,95 @@ end OrderedSemiring
 
 end Submodule
 
-/-! ### Positive cone of an ordered module -/
+/-! ### Nonnegative and positive cones of an ordered module -/
 
 namespace ConvexCone
 
-section PositiveCone
+section Nonneg
 variable [Semiring R] [PartialOrder R] [AddCommMonoid M] [PartialOrder M] [IsOrderedAddMonoid M]
   [Module R M] [PosSMulMono R M] {x : M}
 
 variable (R M) in
-/-- The positive cone is the convex cone formed by the set of nonnegative elements in an ordered
-module. -/
-def positive : ConvexCone R M where
+/-- The convex cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with `PointedCone.nonneg` and other
+cone types. -/
+def nonneg : ConvexCone R M where
   carrier := Set.Ici 0
   smul_mem' _ hc _ (hx : _ ≤ _) := smul_nonneg hc.le hx
   add_mem' _ (hx : _ ≤ _) _ (hy : _ ≤ _) := add_nonneg hx hy
 
-@[simp] lemma mem_positive : x ∈ positive R M ↔ 0 ≤ x := .rfl
+@[simp] lemma mem_nonneg : x ∈ nonneg R M ↔ 0 ≤ x := .rfl
 
 variable (R M) in
 @[simp]
-theorem coe_positive : ↑(positive R M) = Set.Ici (0 : M) :=
+theorem coe_nonneg : ↑(nonneg R M) = Set.Ici (0 : M) :=
   rfl
 
-/-- The positive cone of an ordered module is always salient. -/
-lemma salient_positive {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
-    [Module R G] [PosSMulMono R G] : Salient (positive R G) :=
+/-- The nonnegative cone of an ordered module is always salient. -/
+lemma salient_nonneg {G : Type*} [AddCommGroup G] [PartialOrder G] [IsOrderedAddMonoid G]
+    [Module R G] [PosSMulMono R G] : Salient (nonneg R G) :=
   fun x hx_nonneg hx_ne_zero hx_nonpos ↦ lt_irrefl (0 : G) <| by
     simpa using add_pos_of_nonneg_of_pos hx_nonpos <| hx_nonneg.lt_of_ne' hx_ne_zero
 
-/-- The positive cone of an ordered module is always pointed. -/
-theorem pointed_positive : Pointed (positive R M) :=
+/-- The nonnegative cone of an ordered module is always pointed. -/
+theorem pointed_nonneg : Pointed (nonneg R M) :=
   le_refl 0
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias pointed_positive := pointed_nonneg
 
-section StrictlyPositiveCone
+end Nonneg
+
+section Positive
 variable [Semiring R] [PartialOrder R] [AddCommGroup M] [PartialOrder M] [IsOrderedAddMonoid M]
   [Module R M] [PosSMulStrictMono R M] {x : M}
 
 variable (R M) in
-/-- The cone of strictly positive elements.
-
-Note that this naming diverges from the mathlib convention of `pos` and `nonneg` due to "positive
-cone" (`ConvexCone.positive`) being established terminology for the non-negative elements. -/
-def strictlyPositive : ConvexCone R M where
+/--
+The cone of strictly positive elements. This is also known as _strictly positive cone_ in the
+literature.
+-/
+def positive : ConvexCone R M where
   carrier := Set.Ioi 0
   smul_mem' _ hc _ (hx : _ < _) := smul_pos hc hx
   add_mem' _ hx _ hy := add_pos hx hy
 
+@[deprecated (since := "2026-12-08")]
+alias strictlyPositive := positive
+
 @[simp]
-lemma mem_strictlyPositive : x ∈ strictlyPositive R M ↔ 0 < x := .rfl
+lemma mem_positive : x ∈ positive R M ↔ 0 < x := .rfl
+
+@[deprecated (since := "2026-12-08")]
+alias mem_strictlyPositive := mem_positive
 
 variable (R M) in
 @[simp]
-theorem coe_strictlyPositive : ↑(strictlyPositive R M) = Set.Ioi (0 : M) :=
+theorem coe_positive : ↑(positive R M) = Set.Ioi (0 : M) :=
   rfl
 
-lemma strictlyPositive_le_positive : strictlyPositive R M ≤ positive R M := fun _ => le_of_lt
+@[deprecated (since := "2026-12-08")]
+alias coe_strictlyPositive := coe_positive
 
-/-- The strictly positive cone of an ordered module is always salient. -/
-theorem salient_strictlyPositive : Salient (strictlyPositive R M) :=
-  salient_positive.anti strictlyPositive_le_positive
+lemma positive_le_nonneg : positive R M ≤ nonneg R M := fun _ => le_of_lt
 
-/-- The strictly positive cone of an ordered module is always blunt. -/
-theorem blunt_strictlyPositive : Blunt (strictlyPositive R M) :=
+@[deprecated (since := "2026-12-08")]
+alias strictlyPositive_le_positive := positive_le_nonneg
+
+/-- The positive cone of an ordered module is always salient. -/
+theorem salient_positive : Salient (positive R M) :=
+  salient_nonneg.anti positive_le_nonneg
+
+@[deprecated (since := "2026-12-08")]
+alias salient_strictlyPositive := salient_positive
+
+/-- The positive cone of an ordered module is always blunt. -/
+theorem blunt_positive : Blunt (positive R M) :=
   lt_irrefl 0
 
-end StrictlyPositiveCone
+@[deprecated (since := "2026-12-08")]
+alias blunt_strictlyPositive := blunt_positive
+
+end Positive
 
 end ConvexCone

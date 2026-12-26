@@ -12,10 +12,6 @@ public import Mathlib.Analysis.Normed.Ring.WithAbs
 public import Mathlib.FieldTheory.Separable
 
 import Mathlib.Analysis.Normed.Field.Instances
-import Mathlib.Analysis.Normed.Field.Lemmas
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.UniformField
-import Mathlib.Topology.MetricSpace.Completion
 
 /-!
 # WithAbs for fields
@@ -98,7 +94,7 @@ theorem isometry_map : Isometry (WithAbs.map v w (algebraMap K L)) := by
 end WithAbs
 
 /-!
-### The completion of a field at an absolute value.
+## The completion of a field at an absolute value.
 -/
 
 namespace AbsoluteValue
@@ -143,11 +139,11 @@ variable {v}
 
 /-- The ring homomorphism from `v.Completion` to `UniformSpace.Completion (WithAbs v)`. -/
 noncomputable def toCompletion : v.Completion →+* UniformSpace.Completion (WithAbs v) :=
-  equiv v
+  (equiv v).toRingHom
 
 /-- The ring homomorphism from `UniformSpace.Completion (WithAbs v)` to `v.Completion`. -/
 noncomputable def ofCompletion : UniformSpace.Completion (WithAbs v) →+* v.Completion :=
-  (equiv v).symm
+  (equiv v).symm.toRingHom
 
 @[simp]
 theorem equiv_apply (x : v.Completion) : equiv v x = x.toCompletion := by

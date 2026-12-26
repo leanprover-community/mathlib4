@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Category.BddDistLat
 public import Mathlib.Order.Heyting.Hom
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Heyting algebras
 
@@ -18,7 +15,6 @@ This file defines `HeytAlg`, the category of Heyting algebras.
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -152,13 +148,13 @@ instance : Inhabited HeytAlg :=
 @[simps]
 instance hasForgetToLat : HasForget₂ HeytAlg BddDistLat where
   forget₂.obj X := ↧X
-  forget₂.map f := BddDistLat.ofHom f.hom
+  forget₂.map f := BddDistLat.ofHom f.hom.toBoundedLatticeHom
 
 /-- Constructs an isomorphism of Heyting algebras from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : HeytAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toHeytingHom
+  inv := ofHom e.symm.toHeytingHom
   hom_inv_id := by ext; exact e.symm_apply_apply _
   inv_hom_id := by ext; exact e.apply_symm_apply _
 

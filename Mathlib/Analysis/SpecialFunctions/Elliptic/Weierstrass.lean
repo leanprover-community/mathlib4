@@ -11,6 +11,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 
 import Mathlib.Analysis.Analytic.Binomial
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
@@ -20,26 +21,26 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 ## Main definitions and results
 
-- `PeriodPair.weierstrassP`: The Weierstrass `℘`-function associated to a pair of periods.
-- `PeriodPair.hasSumLocallyUniformly_weierstrassP`:
+* `PeriodPair.weierstrassP`: The Weierstrass `℘`-function associated to a pair of periods.
+* `PeriodPair.hasSumLocallyUniformly_weierstrassP`:
   The summands of `℘` sums to `℘` locally uniformly.
-- `PeriodPair.differentiableOn_weierstrassP`: `℘` is differentiable away from the lattice points.
-- `PeriodPair.weierstrassP_add_coe`: The Weierstrass `℘`-function is periodic.
-- `PeriodPair.weierstrassP_neg`: The Weierstrass `℘`-function is even.
+* `PeriodPair.differentiableOn_weierstrassP`: `℘` is differentiable away from the lattice points.
+* `PeriodPair.weierstrassP_add_coe`: The Weierstrass `℘`-function is periodic.
+* `PeriodPair.weierstrassP_neg`: The Weierstrass `℘`-function is even.
 
-- `PeriodPair.derivWeierstrassP`:
+* `PeriodPair.derivWeierstrassP`:
   The derivative of the Weierstrass `℘`-function associated to a pair of periods.
-- `PeriodPair.hasSumLocallyUniformly_derivWeierstrassP`:
+* `PeriodPair.hasSumLocallyUniformly_derivWeierstrassP`:
   The summands of `℘'` sums to `℘'` locally uniformly.
-- `PeriodPair.differentiableOn_derivWeierstrassP`:
+* `PeriodPair.differentiableOn_derivWeierstrassP`:
   `℘'` is differentiable away from the lattice points.
-- `PeriodPair.derivWeierstrassP_add_coe`: `℘'` is periodic.
-- `PeriodPair.weierstrassP_neg`: `℘'` is odd.
-- `PeriodPair.deriv_weierstrassP`: `deriv ℘ = ℘'`. This is true globally because of junk values.
-- `PeriodPair.analyticOnNhd_weierstrassP`: `℘` is analytic away from the lattice points.
-- `PeriodPair.meromorphic_weierstrassP`: `℘` is meromorphic on the whole plane.
-- `PeriodPair.order_weierstrassP`: `℘` has a pole of order 2 at each of the lattice points.
-- `PeriodPair.derivWeierstrassP_sq` : `℘'(z)² = 4 ℘(z)³ - g₂ ℘(z) - g₃`
+* `PeriodPair.derivWeierstrassP_add_coe`: `℘'` is periodic.
+* `PeriodPair.weierstrassP_neg`: `℘'` is odd.
+* `PeriodPair.deriv_weierstrassP`: `deriv ℘ = ℘'`. This is true globally because of junk values.
+* `PeriodPair.analyticOnNhd_weierstrassP`: `℘` is analytic away from the lattice points.
+* `PeriodPair.meromorphic_weierstrassP`: `℘` is meromorphic on the whole plane.
+* `PeriodPair.order_weierstrassP`: `℘` has a pole of order 2 at each of the lattice points.
+* `PeriodPair.derivWeierstrassP_sq` : `℘'(z)² = 4 ℘(z)³ - g₂ ℘(z) - g₃`
 
 ## tags
 
@@ -126,7 +127,7 @@ lemma isClosed_lattice : IsClosed (X := ℂ) L.lattice :=
 
 lemma isClosed_of_subset_lattice {s : Set ℂ} (hs : s ⊆ L.lattice) : IsClosed s := by
   convert
-    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (α := L.lattice) ((↑) ⁻¹' s))
+    L.isClosed_lattice.isClosedMap_subtypeVal _ (isClosed_discrete (X := L.lattice) ((↑) ⁻¹' s))
   convert Set.image_preimage_eq_inter_range.symm using 1
   simpa
 
@@ -228,7 +229,7 @@ lemma hasSumLocallyUniformly_weierstrassPExcept (l₀ : ℂ) :
   refine L.hasSumLocallyUniformly_aux (u := (10 * · * ‖·‖ ^ (-3 : ℝ))) _
     (fun _ _ ↦ (ZLattice.summable_norm_rpow _ _ (by simp; norm_num)).mul_left _) fun r hr ↦
     Filter.eventually_atTop.mpr ⟨2 * r, ?_⟩
-  rintro _ h s hs l rfl
+  rintro - h s hs l rfl
   split_ifs
   · simpa using! show 0 ≤ 10 * r * (‖↑l‖ ^ 3)⁻¹ by positivity
   · exact weierstrassP_bound r hr s hs l h
@@ -344,7 +345,7 @@ lemma hasSumLocallyUniformly_derivWeierstrassPExcept (l₀ : ℂ) :
   refine L.hasSumLocallyUniformly_aux (u := fun _ ↦ (16 * ‖·‖ ^ (-3 : ℝ))) _
     (fun _ _ ↦ (ZLattice.summable_norm_rpow _ _ (by simp; norm_num)).mul_left _) fun r hr ↦
     Filter.eventually_atTop.mpr ⟨2 * r, ?_⟩
-  rintro _ h s hs l rfl
+  rintro - h s hs l rfl
   split_ifs
   · simp
   have : s ≠ ↑l := by rintro rfl; exfalso; linarith
@@ -448,7 +449,7 @@ private lemma weierstrassPExcept_add_coe_aux
   · refine (L.differentiableOn_weierstrassPExcept l₀).comp (f := (· + l.val)) (by fun_prop) ?_
     rintro x h₁ ⟨h₂ : x + l ∈ _, h₃ : x + l ≠ l₀⟩
     exact h₁ ⟨by simpa using sub_mem h₂ l.property, by rintro rfl; simp at h₃⟩
-  · refine .add (L.differentiableOn_weierstrassPExcept _) (by simp)
+  · exact .add (L.differentiableOn_weierstrassPExcept _) (by simp)
   · intro x hx
     simp only [deriv_add_const', deriv_comp_add_const]
     rw [L.eqOn_deriv_weierstrassPExcept_derivWeierstrassPExcept,
@@ -489,7 +490,7 @@ lemma weierstrassP_add_coe (z : ℂ) (l : L.lattice) : ℘[L] (z + l) = ℘[L] z
       neg_mem' {z} hz := funext fun i ↦ by conv_lhs => rw [← hz]; simp }
   have : L.lattice ≤ G.toIntSubmodule := by
     rw [lattice, Submodule.span_le]
-    rintro _ (rfl | rfl)
+    rintro - (rfl | rfl)
     · ext i
       exact L.weierstrassP_add_coe_aux _ ⟨_, L.ω₁_mem_lattice⟩ L.ω₁_div_two_notMem_lattice
     · ext i
@@ -881,7 +882,7 @@ lemma summable_weierstrassPSummand (z x : ℂ)
     (hx : ∀ l : L.lattice, ‖z - x‖ < ‖l - x‖) :
     Summable (Function.uncurry fun b c ↦ L.weierstrassPSummand x b c * (z - x) ^ b) := by
   simp_rw [← L.weierstrassPExceptSummand_of_notMem _ L.ω₁_div_two_notMem_lattice]
-  refine L.summable_weierstrassPExceptSummand _ z x fun l hl ↦ hx l
+  exact L.summable_weierstrassPExceptSummand _ z x fun l hl ↦ hx l
 
 lemma weierstrassPSeries_hasSum (z x : ℂ) (hx : ∀ l : L.lattice, ‖z - x‖ < ‖l - x‖) :
     HasSum (fun i ↦ (L.weierstrassPSeries x).coeff i * (z - x) ^ i) (℘[L] z) := by
@@ -910,7 +911,6 @@ lemma meromorphic_weierstrassP : Meromorphic ℘[L] := by
   intro x
   by_cases hx : x ∈ L.lattice
   · simp_rw [← funext <| L.weierstrassPExcept_add ⟨x, hx⟩]
-    have := (analyticOnNhd_weierstrassPExcept L x x (by simp)).meromorphicAt
     fun_prop
   · exact (L.analyticOnNhd_weierstrassP x hx).meromorphicAt
 

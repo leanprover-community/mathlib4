@@ -17,9 +17,9 @@ completion of any module is a module over the adic completion of the ring.
 
 ## Main definitions
 
-- `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
+* `evalₐ`: the canonical algebra map from the adic completion to `R ⧸ I ^ n`.
 
-- `AdicCompletion.liftRingHom`: given a compatible family of ring maps
+* `AdicCompletion.liftRingHom`: given a compatible family of ring maps
   `R →+* S ⧸ I ^ n`, the lift ring map `R →+* AdicCompletion I S`.
 
 ## Implementation notes
@@ -124,10 +124,12 @@ theorem val_one (n : ℕ) : (1 : AdicCompletion I R).val n = 1 :=
 theorem val_mul (n : ℕ) (x y : AdicCompletion I R) : (x * y).val n = x.val n * y.val n :=
   rfl
 
-/-- The canonical algebra map from the adic completion to `R ⧸ I ^ n`.
+/--
+The canonical algebra map from the adic completion to `R ⧸ I ^ n`.
 
 This is `AdicCompletion.eval` postcomposed with the algebra isomorphism
-`R ⧸ (I ^ n • ⊤) ≃ₐ[R] R ⧸ I ^ n`. -/
+`R ⧸ (I ^ n • ⊤) ≃ₐ[R] R ⧸ I ^ n`.
+-/
 def evalₐ (n : ℕ) : AdicCompletion I R →ₐ[R] R ⧸ I ^ n :=
   have h : (I ^ n • ⊤ : Ideal R) = I ^ n := by ext x; simp
   AlgHom.comp
@@ -388,7 +390,7 @@ theorem evalₐ_liftRingHom (n : ℕ) (x : R) :
 
 @[simp]
 theorem evalₐ_comp_liftRingHom (n : ℕ) :
-    (evalₐ I n : _ →+* _).comp (liftRingHom I f hf) = f n := by
+    (evalₐ I n).toRingHom.comp (liftRingHom I f hf) = f n := by
   ext; simp
 
 section
@@ -401,8 +403,7 @@ def liftAlgHom (f : (n : ℕ) → A →ₐ[R] S ⧸ I ^ n)
       (Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right hle)).comp (f n) = f m) :
     A →ₐ[R] AdicCompletion I S where
   __ := liftRingHom I (fun n ↦ (f n).toRingHom) <| fun hle ↦ by ext x; congrm $(hf hle) x
-  commutes' r := ext_evalₐ fun n ↦ by
-    simp [evalₐ_liftRingHom _ _ <| fun hle ↦ by ext x; congrm $(hf hle) x]
+  commutes' r := ext_evalₐ fun n ↦ by simp
 
 variable (f : (n : ℕ) → A →ₐ[R] S ⧸ I ^ n)
   (hf : ∀ {m n : ℕ} (hle : m ≤ n),
@@ -472,9 +473,9 @@ variable {A : Type*} [CommRing A] [Algebra R A] [Algebra R S]
 /-- The canonical projection from the `I`-adic completion of `S` to `S ⧸ I`. Defined
 in terms of a surjective map `S →ₐ[R] A`. -/
 noncomputable def kerProj {f : S →ₐ[R] A} (hf : Function.Surjective f) :
-    AdicCompletion (RingHom.ker f) S →ₐ[R] A :=
+    AdicCompletion f.ker S →ₐ[R] A :=
   (Ideal.quotientKerAlgEquivOfSurjective hf).toAlgHom.comp <|
-    (AdicCompletion.evalOneₐ <| RingHom.ker f).restrictScalars R
+    (AdicCompletion.evalOneₐ f.ker).restrictScalars R
 
 @[simp]
 lemma kerProj_of {f : S →ₐ[R] A} (hf : Function.Surjective f) (x : S) :

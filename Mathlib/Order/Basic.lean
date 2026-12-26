@@ -15,22 +15,20 @@ public import Mathlib.Tactic.Inhabit
 public import Mathlib.Tactic.SimpRw
 public import Mathlib.Tactic.Spread
 
-import Mathlib.Order.Notation
-
 /-!
 # Basic definitions about `≤` and `<`
 
 This file proves basic results about orders, provides extensive dot notation, defines useful order
 classes and allows to transfer order instances.
 
-### Transferring orders
+## Transferring orders
 
-- `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
+* `Order.Preimage`, `Preorder.lift`: Transfers a (pre)order on `β` to an order on `α`
   using a function `f : α → β`.
-- `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
+* `PartialOrder.lift`, `LinearOrder.lift`: Transfers a partial (resp., linear) order on `β` to a
   partial (resp., linear) order on `α` using an injective function `f`.
 
-### Extra class
+## Extra class
 
 * `DenselyOrdered`: An order with no gap, i.e. for any two elements `a < b` there exists `c` such
   that `a < c < b`.
@@ -49,7 +47,7 @@ provide many aliases to dot notation-less lemmas. For example, `le_trans` is ali
 
 ## TODO
 
-- expand module docs
+* expand module docs
 
 ## Tags
 
@@ -58,12 +56,11 @@ preorder, order, partial order, poset, linear order, chain
 
 @[expose] public section
 
-
 open Function
 
 variable {ι α β : Type*} {π : ι → Type*}
 
-/-! ### Bare relations -/
+/-! ## Bare relations -/
 
 attribute [ext] LE
 
@@ -103,7 +100,7 @@ def Order.Preimage (f : α → β) (s : β → β → Prop) (x y : α) : Prop :=
 instance Order.Preimage.decidable (f : α → β) (s : β → β → Prop) [H : DecidableRel s] :
     DecidableRel (f ⁻¹'o s) := fun _ _ ↦ H _ _
 
-/-! ### Preorders -/
+/-! ## Preorders -/
 
 section Preorder
 
@@ -197,7 +194,7 @@ end Mathlib.Tactic.GCongr
 
 end Preorder
 
-/-! ### Partial order -/
+/-! ## Partial order -/
 
 section PartialOrder
 
@@ -248,8 +245,9 @@ protected theorem Decidable.eq_iff_le_not_lt [DecidableLE α] : a = b ↔ a ≤ 
     h₁.antisymm <| Decidable.byContradiction fun h₃ ↦ h₂ (h₁.lt_of_not_ge h₃)⟩
 
 @[to_dual eq_iff_ge_not_gt]
-theorem eq_iff_le_not_lt : a = b ↔ a ≤ b ∧ ¬a < b := open scoped Classical in
-  Decidable.eq_iff_le_not_lt
+theorem eq_iff_le_not_lt : a = b ↔ a ≤ b ∧ ¬a < b := by
+  classical
+  exact Decidable.eq_iff_le_not_lt
 
 -- See Note [decidable namespace]
 @[to_dual eq_or_lt_of_le']
@@ -281,8 +279,9 @@ protected theorem Decidable.ne_iff_lt_iff_le [DecidableEq α] : (a ≠ b ↔ a <
   ⟨fun h ↦ Decidable.byCases le_of_eq (le_of_lt ∘ h.mp), fun h ↦ ⟨lt_of_le_of_ne h, ne_of_lt⟩⟩
 
 @[to_dual (attr := simp) ne_iff_gt_iff_ge]
-theorem ne_iff_lt_iff_le : (a ≠ b ↔ a < b) ↔ a ≤ b := open scoped Classical in
-  Decidable.ne_iff_lt_iff_le
+theorem ne_iff_lt_iff_le : (a ≠ b ↔ a < b) ↔ a ≤ b := by
+  classical
+  exact Decidable.ne_iff_lt_iff_le
 
 /-- To prove commutativity of a binary operation `○`, we only to check `a ○ b ≤ b ○ a` for all `a`,
 `b`. -/
@@ -382,7 +381,7 @@ lemma eq_iff_eq_of_lt_iff_lt_of_gt_iff_gt {x y x' y' : α}
     (ltc : x < y ↔ x' < y') (gtc : y < x ↔ y' < x') :
     x = y ↔ x' = y' := by grind
 
-/-! #### `min`/`max` recursors -/
+/-! ### `min`/`max` recursors -/
 
 section MinMaxRec
 variable {p : α → Prop}
@@ -397,16 +396,16 @@ lemma min_rec' (p : α → Prop) (ha : p a) (hb : p b) : p (min a b) :=
 
 @[to_dual max_def_lt']
 lemma min_def_lt (a b : α) : min a b = if a < b then a else b := by
-  rw [min_comm, min_def, ← ite_not]; simp only [not_le]
+  rw [min_comm, min_def, ← ite_not]; simp
 
 @[to_dual min_def_lt']
 lemma max_def_lt (a b : α) : max a b = if a < b then b else a := by
-  rw [max_comm, max_def, ← ite_not]; simp only [not_le]
+  rw [max_comm, max_def, ← ite_not]; simp
 
 end MinMaxRec
 end LinearOrder
 
-/-! ### Implications -/
+/-! ## Implications -/
 
 @[to_dual self]
 lemma lt_imp_lt_of_le_imp_le {β} [LinearOrder α] [Preorder β] {a b : α} {c d : β}
@@ -447,7 +446,7 @@ theorem map_le_of_gt_imp_le_of_ge [PartialOrder α] [Preorder β] {x y : α}
     {f : α → β} (h : y < x → f x ≤ f y) (hxy : y ≤ x) : f x ≤ f y :=
   hxy.eq_or_lt.elim (fun heq ↦ heq ▸ le_rfl) h
 
-/-! ### Extensionality lemmas -/
+/-! ## Extensionality lemmas -/
 
 @[ext]
 lemma Preorder.toLE_injective : Function.Injective (@Preorder.toLE α) :=
@@ -513,8 +512,7 @@ lemma LinearOrder.ext {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; x �
 lemma LinearOrder.ext_lt {A B : LinearOrder α} (H : ∀ x y : α, (haveI := A; x < y) ↔ x < y) :
     A = B := LinearOrder.toPartialOrder_injective (PartialOrder.ext_lt H)
 
-/-! ### `Compl` -/
-
+/-! ## `Compl` -/
 
 instance Prop.instCompl : Compl Prop :=
   ⟨Not⟩
@@ -548,7 +546,7 @@ instance Ne.instIsEquiv_compl : IsEquiv α (· ≠ ·)ᶜ := by
   convert! eq_isEquiv α
   simp [compl]
 
-/-! ### Order instances on the function space -/
+/-! ## Order instances on the function space -/
 
 instance Pi.preorder [∀ i, Preorder (π i)] : Preorder (∀ i, π i) where
   __ := (inferInstance : LE (∀ i, π i))
@@ -671,11 +669,11 @@ theorem const_lt_const : const β a < const β b ↔ a < b := by simpa [Pi.lt_de
 
 end Function
 
-/-! ### Pullbacks of order instances -/
+/-! ## Pullbacks of order instances -/
 
 /-- Pull back a `Preorder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_dual self]
 abbrev Function.Injective.preorder [Preorder β] [LE α] [LT α] (f : α → β)
     (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) (lt : ∀ {x y}, f x < f y ↔ x < y) :
@@ -687,7 +685,7 @@ abbrev Function.Injective.preorder [Preorder β] [LE α] [LT α] (f : α → β)
 
 /-- Pull back a `PartialOrder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_dual self]
 abbrev Function.Injective.partialOrder [PartialOrder β] [LE α] [LT α] (f : α → β)
     (hf : Function.Injective f)
@@ -698,7 +696,7 @@ abbrev Function.Injective.partialOrder [PartialOrder β] [LE α] [LT α] (f : α
 
 /-- Pull back a `LinearOrder` instance along an injective function.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] [Min α] [Ord α]
     [DecidableEq α] [DecidableLE α] [DecidableLT α] (f : α → β)
     (hf : Function.Injective f) (le : ∀ {x y}, f x ≤ f y ↔ x ≤ y) (lt : ∀ {x y}, f x < f y ↔ x < y)
@@ -709,7 +707,7 @@ abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] 
   toDecidableLE := ‹_›
   toDecidableEq := ‹_›
   toDecidableLT := ‹_›
-  le_total _ _ := by simp only [← le, le_total]
+  le_total _ _ := by simp [← le, le_total]
   min_def _ _ := by simp_rw [← hf.eq_iff, ← le, apply_ite f, ← min_def, min]
   max_def _ _ := by simp_rw [← hf.eq_iff, ← le, apply_ite f, ← max_def, max]
   compare_eq_compareOfLessAndEq _ _ := by
@@ -717,7 +715,7 @@ abbrev Function.Injective.linearOrder [LinearOrder β] [LE α] [LT α] [Max α] 
       hf.eq_iff]
 
 /-!
-### Lifts of order instances
+## Lifts of order instances
 
 Unlike the constructions above, these construct new data fields.
 They should be avoided if the types already define any order or decidability instances.
@@ -727,7 +725,7 @@ They should be avoided if the types already define any order or decidability ins
 
 See also `Function.Injective.preorder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev Preorder.lift [Preorder β] (f : α → β) : Preorder α :=
   letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩
   letI _instLT : LT α := ⟨fun a b ↦ f a < f b⟩
@@ -738,7 +736,7 @@ function `f : α → β`.
 
 See also `Function.Injective.partialOrder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev PartialOrder.lift [PartialOrder β] (f : α → β) (inj : Injective f) : PartialOrder α :=
   letI _instLE : LE α := ⟨fun a b ↦ f a ≤ f b⟩
   letI _instLT : LT α := ⟨fun a b ↦ f a < f b⟩
@@ -756,7 +754,8 @@ theorem compare_of_injective_eq_compareOfLessAndEq (a b : α) [LinearOrder β]
     contradiction
   · grind
 
-/-- Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
+/--
+Transfer a `LinearOrder` on `β` to a `LinearOrder` on `α` using an injective
 function `f : α → β`. This version takes `[Max α]` and `[Min α]` as arguments, then uses
 them for `max` and `min` fields. See `LinearOrder.lift'` for a version that autogenerates `min` and
 `max` fields, and `LinearOrder.liftWithOrd` for one that does not auto-generate `compare`
@@ -764,7 +763,7 @@ fields.
 
 See also `Function.Injective.linearOrder` when only the proof fields need to be transferred.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[to_dual self (reorder := 4 5, hsup hinf)]
 abbrev LinearOrder.lift [LinearOrder β] [Max α] [Min α] (f : α → β) (inj : Injective f)
     (hsup : ∀ x y, f (x ⊔ y) = max (f x) (f y)) (hinf : ∀ x y, f (x ⊓ y) = min (f x) (f y)) :
@@ -781,7 +780,7 @@ abbrev LinearOrder.lift [LinearOrder β] [Max α] [Min α] (f : α → β) (inj 
 function `f : α → β`. This version autogenerates `min` and `max` fields. See `LinearOrder.lift`
 for a version that takes `[Max α]` and `[Min α]`, then uses them as `max` and `min`. See
 `LinearOrder.liftWithOrd'` for a version which does not auto-generate `compare` fields.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev LinearOrder.lift' [LinearOrder β] (f : α → β) (inj : Injective f) : LinearOrder α :=
   @LinearOrder.lift α β _ ⟨fun x y ↦ if f x ≤ f y then y else x⟩
     ⟨fun x y ↦ if f x ≤ f y then x else y⟩ f inj
@@ -793,7 +792,7 @@ function `f : α → β`. This version takes `[Max α]` and `[Min α]` as argume
 them for `max` and `min` fields. It also takes `[Ord α]` as an argument and uses them for `compare`
 fields. See `LinearOrder.lift` for a version that autogenerates `compare` fields, and
 `LinearOrder.liftWithOrd'` for one that auto-generates `min` and `max` fields.
-fields. See note [reducible non-instances]. -/
+fields. See {library_note}`reducible non-instances`. -/
 @[to_dual self (reorder := 4 5, hsup hinf)]
 abbrev LinearOrder.liftWithOrd [LinearOrder β] [Max α] [Min α] [Ord α] (f : α → β)
     (inj : Injective f) (hsup : ∀ x y, f (x ⊔ y) = max (f x) (f y))
@@ -810,7 +809,7 @@ abbrev LinearOrder.liftWithOrd [LinearOrder β] [Max α] [Min α] [Ord α] (f : 
 function `f : α → β`. This version auto-generates `min` and `max` fields. It also takes `[Ord α]`
 as an argument and uses them for `compare` fields. See `LinearOrder.lift` for a version that
 autogenerates `compare` fields, and `LinearOrder.liftWithOrd` for one that doesn't auto-generate
-`min` and `max` fields. fields. See note [reducible non-instances]. -/
+`min` and `max` fields. fields. See {library_note}`reducible non-instances`. -/
 abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
     (inj : Injective f)
     (compare_f : ∀ a b : α, compare a b = compare (f a) (f b)) : LinearOrder α :=
@@ -820,8 +819,7 @@ abbrev LinearOrder.liftWithOrd' [LinearOrder β] [Ord α] (f : α → β)
     (fun _ _ ↦ (apply_ite f _ _ _).trans (min_def _ _).symm)
     compare_f
 
-/-! ### Subtype of an order -/
-
+/-! ## Subtype of an order -/
 
 namespace Subtype
 
@@ -868,12 +866,11 @@ instance instLinearOrder [LinearOrder α] (p : α → Prop) : LinearOrder (Subty
 end Subtype
 
 /-!
-### Pointwise order on `α × β`
+## Pointwise order on `α × β`
 
 The lexicographic order is defined in `Order.Prod.Lex.Basic`, and the instances are available via
 the type synonym `α ×ₗ β = α × β`.
 -/
-
 
 namespace Prod
 section LE
@@ -971,7 +968,7 @@ instance instPartialOrder (α β : Type*) [PartialOrder α] [PartialOrder β] :
 
 end Prod
 
-/-! ### Additional order classes -/
+/-! ## Additional order classes -/
 
 /-- An order is dense if there is an element between any pair of distinct comparable elements. -/
 class DenselyOrdered (α : Type*) [LT α] : Prop where
@@ -984,7 +981,6 @@ to_dual_for DenselyOrdered.mk := ⟨by simpa [and_comm] using forall_comm.mp den
 @[to_dual exists_between']
 theorem exists_between [LT α] [DenselyOrdered α] {a₁ a₂ : α} : a₁ < a₂ → ∃ a, a₁ < a ∧ a < a₂ :=
   DenselyOrdered.dense _ _
-
 
 /-- Any ordered subsingleton is densely ordered. Not an instance to avoid a heavy subsingleton
 typeclass search. -/

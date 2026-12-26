@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -29,6 +29,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;
@@ -56,7 +57,6 @@ See the files `CategoryTheory.Generator.Presheaf` and `CategoryTheory.Generator.
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ u₁ u₂
 
@@ -487,7 +487,7 @@ theorem eq_of_le_of_isDetecting {𝒢 : ObjectProperty C} (h𝒢 : 𝒢.IsDetect
   refine h𝒢 _ fun G hG f => ?_
   have : P.Factors (f ≫ Q.arrow) := h₂ _ hG ((factors_iff _ _).2 ⟨_, rfl⟩)
   refine ⟨factorThru _ _ this, ?_, fun g (hg : g ≫ _ = f) => ?_⟩
-  · simp only [← cancel_mono Q.arrow, Category.assoc, ofLE_arrow, factorThru_arrow]
+  · simp [← cancel_mono Q.arrow]
   · simp only [← cancel_mono (Subobject.ofLE _ _ h₁), ← cancel_mono Q.arrow, hg, Category.assoc,
       ofLE_arrow, factorThru_arrow]
 
@@ -734,7 +734,7 @@ theorem isSeparator_coprod (G H : C) [HasBinaryCoproduct G H] :
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isSeparator_coprod_of_isSeparator_left (G H : C) [HasBinaryCoproduct G H]
     (hG : IsSeparator G) : IsSeparator (G ⨿ H) :=
@@ -780,7 +780,7 @@ theorem isCoseparator_prod (G H : C) [HasBinaryProduct G H] :
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isCoseparator_prod_of_isCoseparator_left (G H : C) [HasBinaryProduct G H]
     (hG : IsCoseparator G) : IsCoseparator (G ⨯ H) :=

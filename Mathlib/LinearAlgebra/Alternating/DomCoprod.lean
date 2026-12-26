@@ -18,6 +18,11 @@ public import Mathlib.LinearAlgebra.Multilinear.TensorProduct
 In this file we define `AlternatingMap.domCoprod`
 to be the exterior product of two alternating maps,
 taking values in the tensor product of the codomains of the original maps.
+
+## References
+
+* {cite "Gallier2011Notes"}[J. Gallier, J. Quaintance,
+  _Notes on Differential Geometry and Lie Groups_]
 -/
 
 @[expose] public section
@@ -113,20 +118,21 @@ theorem domCoprod.summand_eq_zero_of_smul_invariant (a : Mᵢ [⋀^ιa]→ₗ[R'
 
 /-- Like `MultilinearMap.domCoprod`, but ensures the result is also alternating.
 
-Note that this is usually defined (for instance, as used in Proposition 22.24 in [Gallier2011Notes])
-over integer indices `ιa = Fin n` and `ιb = Fin m`, as
-$$
+Note that this is usually defined (for instance, as used in Proposition 22.24 in
+{cite "Gallier2011Notes"}[Gallier–Quaintance 2011]) over integer indices `ιa = Fin n` and
+`ιb = Fin m`, as $$`
 (f \wedge g)(u_1, \ldots, u_{m+n}) =
   \sum_{\operatorname{shuffle}(m, n)} \operatorname{sign}(\sigma)
     f(u_{\sigma(1)}, \ldots, u_{\sigma(m)}) g(u_{\sigma(m+1)}, \ldots, u_{\sigma(m+n)}),
-$$
-where $\operatorname{shuffle}(m, n)$ consists of all permutations of $[1, m+n]$ such that
-$\sigma(1) < \cdots < \sigma(m)$ and $\sigma(m+1) < \cdots < \sigma(m+n)$.
+`
+where $`\operatorname{shuffle}(m, n)` consists of all permutations of `[1, m+n]` such that
+$`\sigma(1) < \cdots < \sigma(m)` and $`\sigma(m+1) < \cdots < \sigma(m+n)`.
 
 Here, we generalize this by replacing:
+
 * the product in the sum with a tensor product
-* the filtering of $[1, m+n]$ to shuffles with an isomorphic quotient
-* the additions in the subscripts of $\sigma$ with an index of type `Sum`
+* the filtering of `[1, m+n]` to shuffles with an isomorphic quotient
+* the additions in the subscripts of $`\sigma` with an index of type `Sum`
 
 The specialized version can be obtained by combining this definition with `finSumFinEquiv` and
 `LinearMap.mul'`.
@@ -223,7 +229,7 @@ theorem MultilinearMap.domCoprod_alternatization [DecidableEq ιa] [DecidableEq 
       simp [QuotientGroup.leftRel_apply, f, Quotient.eq]
     _ = ∑ τ ∈ {τ | τ⁻¹ ∈ f.range}, sign (σ * τ) • domDomCongr (σ * τ) (a.domCoprod b) := by
       conv_lhs => rw [← Finset.map_univ_equiv (Equiv.mulLeft σ), Finset.filter_map, Finset.sum_map]
-      simp [-MonoidHom.mem_range]
+      simp [-MonoidHom.mem_range']
     _ = ∑ τ, sign (σ * f τ) • domDomCongr (σ * f τ) (a.domCoprod b) := by
       simp_rw [f, Subgroup.inv_mem_iff, MonoidHom.mem_range, Finset.univ_filter_exists,
         Finset.sum_image sumCongrHom_injective.injOn]
