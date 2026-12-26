@@ -15,7 +15,6 @@ import Mathlib.Data.Int.Basic
 
 public section
 
-
 open Nat
 
 namespace Int

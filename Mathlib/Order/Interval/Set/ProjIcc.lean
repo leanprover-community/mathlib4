@@ -30,7 +30,6 @@ We also prove some trivial properties of these maps.
 
 @[expose] public section
 
-
 variable {α β : Type*} [LinearOrder α]
 
 open Function
@@ -92,10 +91,8 @@ theorem projIcc_eq_left (h : a < b) : projIcc a b h.le x = ⟨a, left_mem_Icc.mp
 theorem projIcc_eq_right (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x := by
   simp [projIcc, Subtype.ext_iff, max_min_distrib_left, h.le, h.not_ge]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem projIci_of_mem (hx : x ∈ Ici a) : projIci a x = ⟨x, hx⟩ := by simpa [projIci]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem projIic_of_mem (hx : x ∈ Iic b) : projIic b x = ⟨x, hx⟩ := by simpa [projIic]
 
 theorem projIcc_of_mem (hx : x ∈ Icc a b) : projIcc a b h x = ⟨x, hx⟩ := by
@@ -112,12 +109,14 @@ theorem projIcc_val (x : Icc a b) : projIcc a b h x = x := by
   cases x
   apply projIcc_of_mem
 
-theorem projIci_surjOn : SurjOn (projIci a) (Ici a) univ := fun x _ => ⟨x, x.2, projIci_coe x⟩
+theorem projIci_surjOn : SurjOn (projIci a) (Ici a) univ := fun x _ =>
+  ⟨x, x.property, projIci_coe x⟩
 
-theorem projIic_surjOn : SurjOn (projIic b) (Iic b) univ := fun x _ => ⟨x, x.2, projIic_coe x⟩
+theorem projIic_surjOn : SurjOn (projIic b) (Iic b) univ := fun x _ =>
+  ⟨x, x.property, projIic_coe x⟩
 
 theorem projIcc_surjOn : SurjOn (projIcc a b h) (Icc a b) univ := fun x _ =>
-  ⟨x, x.2, projIcc_val h x⟩
+  ⟨x, x.property, projIcc_val h x⟩
 
 theorem projIci_surjective : Surjective (projIci a) := fun x => ⟨x, projIci_coe x⟩
 
@@ -174,15 +173,15 @@ theorem IccExtend_apply (h : a ≤ b) (f : Icc a b → β) (x : α) :
 
 @[simp]
 theorem range_IciExtend (f : Ici a → β) : range (IciExtend f) = range f := by
-  simp only [IciExtend, range_comp f, range_projIci, image_univ]
+  simp [IciExtend, range_comp f]
 
 @[simp]
 theorem range_IicExtend (f : Iic b → β) : range (IicExtend f) = range f := by
-  simp only [IicExtend, range_comp f, range_projIic, image_univ]
+  simp [IicExtend, range_comp f]
 
 @[simp]
 theorem IccExtend_range (f : Icc a b → β) : range (IccExtend h f) = range f := by
-  simp only [IccExtend, range_comp f, range_projIcc, image_univ]
+  simp [IccExtend, range_comp f]
 
 theorem IciExtend_of_le (f : Ici a → β) (hx : x ≤ a) : IciExtend f x = f ⟨a, le_rfl⟩ :=
   congr(f $(projIci_of_le hx))
@@ -235,8 +234,8 @@ theorem IicExtend_coe (f : Iic b → β) (x : Iic b) : IicExtend f x = f x :=
 theorem IccExtend_val (f : Icc a b → β) (x : Icc a b) : IccExtend h f x = f x :=
   congr(f $(projIcc_val h x))
 
-/-- If `f : α → β` is a constant both on $(-∞, a]$ and on $[b, +∞)$, then the extension of this
-function from $[a, b]$ to the whole line is equal to the original function. -/
+/-- If `f : α → β` is a constant both on `(-∞, a]` and on `[b, +∞)`, then the extension of this
+function from `[a, b]` to the whole line is equal to the original function. -/
 theorem IccExtend_eq_self (f : α → β) (ha : ∀ x < a, f x = f a) (hb : ∀ x, b < x → f x = f b) :
     IccExtend h (f ∘ (↑)) = f := by
   ext x

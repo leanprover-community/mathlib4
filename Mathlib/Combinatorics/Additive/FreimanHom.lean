@@ -54,7 +54,7 @@ an `AddMonoid`/`Monoid` instead of the `AddMonoid`/`Monoid` itself.
 
 ## References
 
-[Yufei Zhao, *18.225: Graph Theory and Additive Combinatorics*](https://yufeizhao.com/gtac/)
+[Yufei Zhao, _18.225: Graph Theory and Additive Combinatorics_](https://yufeizhao.com/gtac/)
 
 ## TODO
 
@@ -268,7 +268,7 @@ lemma isMulFreimanIso_two :
 @[to_additive]
 lemma isMulFreimanHom_const {b : β} (hb : b ∈ B) : IsMulFreimanHom n A B fun _ ↦ b where
   mapsTo _ _ := hb
-  map_prod_eq_map_prod s t _ _ hs ht _ := by simp only [map_const', hs, prod_replicate, ht]
+  map_prod_eq_map_prod s t _ _ hs ht _ := by simp [hs, ht]
 
 @[to_additive (attr := simp)]
 lemma isMulFreimanHom_zero_iff : IsMulFreimanHom 0 A B f ↔ MapsTo f A B :=
@@ -311,12 +311,6 @@ lemma isMulFreimanIso_empty : IsMulFreimanIso n (∅ : Set α) (∅ : Set β) f 
   | n + 1 => IsMulFreimanHom.mk hfAB fun s t hsA htA hs ht h => by
     rw [← map_multiset_ne_zero_prod _ (by grind [Multiset.card_eq_zero]),
         h, map_multiset_ne_zero_prod _ (by grind [Multiset.card_eq_zero])]
-
-@[deprecated (since := "2026-04-29")]
-alias MonoidHomClass.isMulFreimanHom := MulHomClass.isMulFreimanHom
-
-@[deprecated (since := "2026-04-29")]
-alias AddMonoidHomClass.isAddFreimanHom := AddHomClass.isAddFreimanHom
 
 @[to_additive] lemma MulEquivClass.isMulFreimanIso [EquivLike F α β] [MulEquivClass F α β] (f : F)
     (hfAB : BijOn f A B) : IsMulFreimanIso n A B f where

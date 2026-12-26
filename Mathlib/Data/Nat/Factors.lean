@@ -6,11 +6,12 @@ Authors: Leonardo de Moura, Jeremy Avigad, Mario Carneiro
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.List
-public import Mathlib.Data.List.Perm.Subperm
 public import Mathlib.Data.List.Prime
 public import Mathlib.Data.List.Sort
 public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Data.Nat.Prime.Basic
+
+import Mathlib.Data.List.Perm.Subperm
 
 /-!
 # Prime numbers
@@ -19,9 +20,8 @@ This file deals with the factors of natural numbers.
 
 ## Important declarations
 
-- `Nat.primeFactorsList n`: the prime factorization of `n`
-- `Nat.primeFactorsList_unique`: uniqueness of the prime factorisation
-
+* `Nat.primeFactorsList n`: the prime factorization of `n`
+* `Nat.primeFactorsList_unique`: uniqueness of the prime factorisation
 -/
 
 @[expose] public section
@@ -35,6 +35,7 @@ open Nat
 namespace Nat
 
 /-- `primeFactorsList n` is the prime factorization of `n`, listed in increasing order. -/
+@[oeis A027746 "starting from the 2nd element"]
 def primeFactorsList : ℕ → List ℕ
   | 0 => []
   | 1 => []
@@ -85,7 +86,7 @@ theorem primeFactorsList_prime {p : ℕ} (hp : Nat.Prime p) : p.primeFactorsList
   rw [this, primeFactorsList]
   simp only [Eq.symm this]
   have : Nat.minFac p = p := (Nat.prime_def_minFac.mp hp).2
-  simp only [this, primeFactorsList, Nat.div_self (Nat.Prime.pos hp)]
+  simp [this, Nat.div_self (Nat.Prime.pos hp)]
 
 theorem isChain_cons_primeFactorsList {n : ℕ} :
     ∀ {a}, (∀ p, Prime p → p ∣ n → a ≤ p) → List.IsChain (· ≤ ·) (a :: primeFactorsList n) := by

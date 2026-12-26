@@ -13,14 +13,13 @@ public import Mathlib.MeasureTheory.Measure.Regular
 /-!
 # Measures invariant under group actions
 
-A measure `μ : Measure α` is said to be *invariant* under an action of a group `G` if scalar
+A measure `μ : Measure α` is said to be _invariant_ under an action of a group `G` if scalar
 multiplication by `c : G` is a measure-preserving map for all `c`. In this file we define a
 typeclass for measures invariant under action of an (additive or multiplicative) group and prove
 some basic properties of such measures.
 -/
 
 public section
-
 
 open scoped ENNReal NNReal Pointwise Topology symmDiff
 open MeasureTheory.Measure Set Function Filter
@@ -65,7 +64,7 @@ variable {m : MeasurableSpace α} [SMul G α]
 @[to_additive
 /-- See also `measure_preimage_smul_of_nullMeasurableSet` and `measure_preimage_smul`. -/]
 theorem measure_preimage_smul_le (c : G) (s : Set α) : μ ((c • ·) ⁻¹' s) ≤ μ s :=
-  (outerMeasure_le_iff (m := .map (c • ·) μ.1)).2
+  (outerMeasure_le_iff (m := .map (c • ·) μ.toOuterMeasure)).2
     (fun _s hs ↦ (SMulInvariantMeasure.measure_preimage_smul _ hs).le) _
 
 /-- See also `smul_ae`. -/
@@ -161,7 +160,7 @@ theorem eventuallyEmptyOrUniv_smul_set_ae (c : G) {s : Set α} :
 
 @[to_additive (attr := simp)]
 theorem smul_set_ae_le (c : G) {s t : Set α} : c • s ≤ᵐ[μ] c • t ↔ s ≤ᵐ[μ] t := by
-  simp only [ae_le_set, ← smul_set_sdiff, measure_smul_eq_zero_iff]
+  simp only [ae_subset, ← smul_set_sdiff, measure_smul_eq_zero_iff]
 
 @[to_additive (attr := simp)]
 theorem smul_set_ae_eq (c : G) {s t : Set α} : c • s =ᵐ[μ] c • t ↔ s =ᵐ[μ] t := by
@@ -238,21 +237,39 @@ variable (G) {m : MeasurableSpace α} [Group G] [MulAction G α] (μ : Measure �
 variable [MeasurableConstSMul G α] in
 /-- Equivalent definitions of a measure invariant under a multiplicative action of a group.
 
-0. `SMulInvariantMeasure G α μ`;
+1. `SMulInvariantMeasure G α μ`;
 
-1. for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under scalar
+2. for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under scalar
   multiplication by `c` is equal to the measure of `s`;
 
-2. for every `c : G` and a measurable set `s`, the measure of the image `c • s` of `s` under
+3. for every `c : G` and a measurable set `s`, the measure of the image `c • s` of `s` under
   scalar multiplication by `c` is equal to the measure of `s`;
 
-3. property 1 for any set, including non-measurable ones;
+4. property 1 for any set, including non-measurable ones;
+
+5. property 2 for any set, including non-measurable ones;
+
+6. for any `c : G`, scalar multiplication by `c` maps `μ` to `μ`;
+
+7. for any `c : G`, scalar multiplication by `c` is a measure-preserving map. -/
+@[to_additive
+/-- Equivalent definitions of a measure invariant under an additive action of a group.
+
+1. `VAddInvariantMeasure G α μ`;
+
+2. for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
+   vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
+
+3. for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
+   vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
+
 4. property 2 for any set, including non-measurable ones;
 
-5. for any `c : G`, scalar multiplication by `c` maps `μ` to `μ`;
+5. property 3 for any set, including non-measurable ones;
 
-6. for any `c : G`, scalar multiplication by `c` is a measure-preserving map. -/
-@[to_additive]
+6. for any `c : G`, vector addition of `c` maps `μ` to `μ`;
+
+7. for any `c : G`, vector addition of `c` is a measure-preserving map. -/]
 theorem smulInvariantMeasure_tfae :
     List.TFAE
       [SMulInvariantMeasure G α μ,
@@ -262,7 +279,7 @@ theorem smulInvariantMeasure_tfae :
         ∀ (c : G) (s), μ (c • s) = μ s,
         ∀ c : G, Measure.map (c • ·) μ = μ,
         ∀ c : G, MeasurePreserving (c • ·) μ μ] := by
-  tfae_have 1 ↔ 2 := ⟨fun h => h.1, fun h => ⟨h⟩⟩
+  tfae_have 1 ↔ 2 := ⟨fun h => h.measure_preimage_smul, fun h => ⟨h⟩⟩
   tfae_have 1 → 6 := fun h c => (measurePreserving_smul c μ).map_eq
   tfae_have 6 → 7 := fun H c => ⟨measurable_const_smul c, H c⟩
   tfae_have 7 → 4 := fun H c => (H c).measure_preimage_emb (measurableEmbedding_const_smul c)
@@ -276,23 +293,6 @@ theorem smulInvariantMeasure_tfae :
     rw [preimage_smul]
     exact H c⁻¹ s hs
   tfae_finish
-
-/-- Equivalent definitions of a measure invariant under an additive action of a group.
-
-- 0: `VAddInvariantMeasure G α μ`;
-
-- 1: for every `c : G` and a measurable set `s`, the measure of the preimage of `s` under
-     vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
-
-- 2: for every `c : G` and a measurable set `s`, the measure of the image `c +ᵥ s` of `s` under
-     vector addition `(c +ᵥ ·)` is equal to the measure of `s`;
-
-- 3, 4: properties 2, 3 for any set, including non-measurable ones;
-
-- 5: for any `c : G`, vector addition of `c` maps `μ` to `μ`;
-
-- 6: for any `c : G`, vector addition of `c` is a measure-preserving map. -/
-add_decl_doc vaddInvariantMeasure_tfae
 
 variable {G}
 variable [SMulInvariantMeasure G α μ]
@@ -314,7 +314,10 @@ include G in
 /-- If measure `μ` is invariant under a group action and is nonzero on a compact set `K`, then it is
 positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0` instead of
 `μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_smulInvariant_of_ne_zero`. -/
-@[to_additive]
+@[to_additive
+/-- If measure `μ` is invariant under an additive group action and is nonzero on a compact set `K`,
+then it is positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0`
+instead of `μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_vaddInvariant_of_ne_zero`. -/]
 theorem measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero (hK : IsCompact K) (hμK : μ K ≠ 0)
     (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U :=
   let ⟨t, ht⟩ := hK.exists_finite_cover_smul G hU hne
@@ -322,11 +325,6 @@ theorem measure_isOpen_pos_of_smulInvariant_of_compact_ne_zero (hK : IsCompact K
     hμK <|
       measure_mono_null ht <|
         (measure_biUnion_null_iff t.countable_toSet).2 fun _ _ => by rwa [measure_smul]
-
-/-- If measure `μ` is invariant under an additive group action and is nonzero on a compact set `K`,
-then it is positive on any nonempty open set. In case of a regular measure, one can assume `μ ≠ 0`
-instead of `μ K ≠ 0`, see `MeasureTheory.measure_isOpen_pos_of_vaddInvariant_of_ne_zero`. -/
-add_decl_doc measure_isOpen_pos_of_vaddInvariant_of_compact_ne_zero
 
 include G
 
@@ -356,7 +354,7 @@ theorem measure_pos_iff_nonempty_of_smulInvariant (hμ : μ ≠ 0) (hU : IsOpen 
 theorem measure_eq_zero_iff_eq_empty_of_smulInvariant (hμ : μ ≠ 0) (hU : IsOpen U) :
     μ U = 0 ↔ U = ∅ := by
   rw [← not_iff_not, ← Ne, ← pos_iff_ne_zero,
-    measure_pos_iff_nonempty_of_smulInvariant G hμ hU, nonempty_iff_ne_empty]
+    measure_pos_iff_nonempty_of_smulInvariant G hμ hU, ← ne_empty_iff_nonempty]
 
 end IsMinimal
 

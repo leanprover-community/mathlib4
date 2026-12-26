@@ -64,6 +64,7 @@ theorem digitsAux_def (b : ℕ) (h : 2 ≤ b) (n : ℕ) (w : 0 < n) :
 of a natural number `n` in a specified base `b`.
 
 In any base, we have `ofDigits b L = L.foldr (fun x y ↦ x + b * y) 0`.
+
 * For any `2 ≤ b`, we have `l < b` for any `l ∈ digits b n`,
   and the last digit is not zero.
   This uniquely specifies the behaviour of `digits b`.
@@ -110,11 +111,13 @@ lemma digits_of_two_le_of_pos {b : ℕ} (hb : 2 ≤ b) (hn : 0 < n) :
     Nat.digits b n = n % b :: Nat.digits b (n / b) := by
   rw [Nat.eq_add_of_sub_eq hb rfl, Nat.eq_add_of_sub_eq hn rfl, Nat.digits_add_two_add_one]
 
-theorem digits_def' :
+theorem digits_def :
     ∀ {b : ℕ} (_ : 1 < b) {n : ℕ} (_ : 0 < n), digits b n = (n % b) :: digits b (n / b)
   | 0, h => absurd h (by decide)
   | 1, h => absurd h (by decide)
   | b + 2, _ => digitsAux_def _ (by simp) _
+
+@[deprecated (since := "2026-11-23")] alias digits_def' := Nat.digits_def
 
 @[simp]
 theorem digits_of_lt (b x : ℕ) (hx : x ≠ 0) (hxb : x < b) : digits b x = [x] := by
@@ -225,7 +228,7 @@ theorem digits_ofDigits (b : ℕ) (h : 1 < b) (L : List ℕ) (w₁ : ∀ l ∈ L
         exact List.mem_cons_of_mem _ m
       · intro h
         rw [List.getLast_cons h] at w₂
-        convert w₂
+        exact w₂
     · exact w₁ d List.mem_cons_self
     · by_cases h' : L = []
       · rcases h' with rfl
@@ -268,7 +271,6 @@ theorem ofDigits_one (L : List ℕ) : ofDigits 1 L = L.sum := by
 This section contains various lemmas of properties relating to `digits` and `ofDigits`.
 -/
 
-
 theorem digits_eq_nil_iff_eq_zero {b n : ℕ} : digits b n = [] ↔ n = 0 := by
   constructor
   · intro h
@@ -283,7 +285,7 @@ theorem digits_ne_nil_iff_ne_zero {b n : ℕ} : digits b n ≠ [] ↔ n ≠ 0 :=
 
 theorem digits_eq_cons_digits_div {b n : ℕ} (h : 1 < b) (w : n ≠ 0) :
     digits b n = (n % b) :: digits b (n / b) :=
-  digits_def' h (Nat.pos_of_ne_zero w)
+  digits_def h (Nat.pos_of_ne_zero w)
 
 theorem digits_getLast {b : ℕ} (m : ℕ) (h : 1 < b) (p q) :
     (digits b m).getLast p = (digits b (m / b)).getLast q := by
@@ -390,7 +392,7 @@ theorem lt_base_pow_length_digits {b m : ℕ} (hb : 1 < b) : m < b ^ (digits b m
 
 theorem digits_base_mul {b m : ℕ} (hb : 1 < b) (hm : 0 < m) :
     b.digits (b * m) = 0 :: b.digits m := by
-  rw [digits_def' hb (by positivity)]
+  rw [digits_def hb (by positivity)]
   simp [mul_div_right m (by positivity)]
 
 theorem digits_base_pow_mul {b k m : ℕ} (hb : 1 < b) (hm : 0 < m) :

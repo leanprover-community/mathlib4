@@ -10,9 +10,7 @@ public import Mathlib.RingTheory.Polynomial.Chebyshev
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.MeasureTheory.Integral.IntegrableOn
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Topology.Algebra.Polynomial
 
@@ -36,7 +34,6 @@ Chebyshev T polynomials are orthogonal with respect to `√(1 - x ^ 2)⁻¹`.
 
 * Prove that Chebyshev U polynomials are orthogonal with respect to `√(1 - x ^ 2)`
 * Bundle Chebyshev T polynomials into a HilbertBasis for MeasureTheory.Lp ℝ 2 measureT
-
 -/
 public section
 
@@ -73,7 +70,7 @@ theorem integrable_measureT {f : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc (-1)
   rw [measureT, restrict_withDensity (by measurability),
     integrable_withDensity_iff (by fun_prop) (by simp)]
   unfold IntegrableOn at this
-  convert! this
+  exact this
 
 open Set in
 theorem integral_measureT_eq_integral_cos {f : ℝ → ℝ} :

@@ -14,7 +14,6 @@ public import Mathlib.RingTheory.Coalgebra.TensorProduct
 We define the data in the monoidal structure on the category of bialgebras - e.g. the bialgebra
 instance on a tensor product of bialgebras, and the tensor product of two `BialgHom`s as a
 `BialgHom`. This is done by combining the corresponding API for coalgebras and algebras.
-
 -/
 
 public noncomputable section
@@ -49,7 +48,7 @@ noncomputable instance _root_.TensorProduct.instBialgebra : Bialgebra S (A ⊗[R
   have hcomul := congr($(comul_eq_algHom_toLinearMap R S A B))
   refine Bialgebra.mk' S (A ⊗[R] B) ?_ (fun {x y} => ?_) ?_ (fun {x y} => ?_) <;>
   simp_all only [AlgHom.toLinearMap_apply] <;>
-  simp only [map_one, map_mul]
+  simp
 
 lemma counitAlgHom_def :
     counitAlgHom (R := S) (A := A ⊗[R] B) =
@@ -69,7 +68,7 @@ variable [Semiring C] [Semiring D] [Bialgebra S C]
 
 /-- The tensor product of two bialgebra morphisms as a bialgebra morphism. -/
 @[expose] def map (f : A →ₐc[S] C) (g : B →ₐc[R] D) : A ⊗[R] B →ₐc[S] C ⊗[R] D :=
-  { Coalgebra.TensorProduct.map (f : A →ₗc[S] C) (g : B →ₗc[R] D),
+  { Coalgebra.TensorProduct.map f.toCoalgHom g.toCoalgHom,
     Algebra.TensorProduct.map (f : A →ₐ[S] C) (g : B →ₐ[R] D) with }
 
 @[simp]
@@ -79,13 +78,31 @@ theorem map_tmul (f : A →ₐc[S] C) (g : B →ₐc[R] D) (x : A) (y : B) :
 
 @[simp]
 theorem map_toCoalgHom (f : A →ₐc[S] C) (g : B →ₐc[R] D) :
-    map f g = Coalgebra.TensorProduct.map (f : A →ₗc[S] C) (g : B →ₗc[R] D) := rfl
+    (map f g).toCoalgHom = Coalgebra.TensorProduct.map f.toCoalgHom g.toCoalgHom := rfl
 
 @[simp]
 theorem map_toAlgHom (f : A →ₐc[S] C) (g : B →ₐc[R] D) :
     (map f g : A ⊗[R] B →ₐ[S] C ⊗[R] D) =
       Algebra.TensorProduct.map (f : A →ₐ[S] C) (g : B →ₐ[R] D) :=
   rfl
+
+/-- Isomorphic bialgebras have isomorphic tensor products. -/
+@[expose] def congr (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) : A ⊗[R] B ≃ₐc[S] C ⊗[R] D :=
+  .ofBialgHom (map e₁.toBialgHom e₂.toBialgHom) (map e₁.symm.toBialgHom e₂.symm.toBialgHom)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
+    (by ext x; induction x using TensorProduct.inductionOn <;> simp_all)
+
+@[simp]
+lemma congr_tmul (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) (a : A) (b : B) :
+    congr e₁ e₂ (a ⊗ₜ b) = e₁ a ⊗ₜ e₂ b := rfl
+
+@[simp]
+lemma congr_symm (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
+    (congr e₁ e₂).symm = congr e₁.symm e₂.symm := rfl
+
+@[simp]
+lemma congr_toBialgHom (e₁ : A ≃ₐc[S] C) (e₂ : B ≃ₐc[R] D) :
+    (congr e₁ e₂).toBialgHom = map e₁.toBialgHom e₂.toBialgHom := rfl
 
 variable (R S A C D) in
 /-- The associator for tensor products of R-bialgebras, as a bialgebra equivalence. -/
@@ -104,7 +121,7 @@ theorem assoc_symm_tmul (x : A) (y : C) (z : D) :
 
 @[simp]
 theorem assoc_toCoalgEquiv :
-    (Bialgebra.TensorProduct.assoc R S A C D : _ ≃ₗc[S] _) =
+    (Bialgebra.TensorProduct.assoc R S A C D).toCoalgEquiv =
     Coalgebra.TensorProduct.assoc R S A C D := rfl
 
 @[simp]
@@ -120,7 +137,7 @@ bialgebra equivalence. -/
 
 @[simp]
 theorem lid_toCoalgEquiv :
-    (Bialgebra.TensorProduct.lid R B : R ⊗[R] B ≃ₗc[R] B) = Coalgebra.TensorProduct.lid R B := rfl
+    (Bialgebra.TensorProduct.lid R B).toCoalgEquiv = Coalgebra.TensorProduct.lid R B := rfl
 
 @[simp]
 theorem lid_toAlgEquiv :
@@ -144,7 +161,7 @@ bialgebra equivalence. -/
 
 @[simp]
 theorem rid_toCoalgEquiv :
-    (TensorProduct.rid R S A : A ⊗[R] R ≃ₗc[S] A) = Coalgebra.TensorProduct.rid R S A := rfl
+    (TensorProduct.rid R S A).toCoalgEquiv = Coalgebra.TensorProduct.rid R S A := rfl
 
 @[simp]
 theorem rid_toAlgEquiv :
@@ -167,8 +184,9 @@ set_option backward.defeqAttrib.useBackward true in
 /-- The tensor product of `R`-bialgebras is commutative, up to bialgebra isomorphism. -/
 @[expose] def comm : A ⊗[R] B ≃ₐc[R] B ⊗[R] A :=
   .ofAlgEquiv (Algebra.TensorProduct.comm R A B) (by ext <;> simp) <| by
-    ext a <;>
-    · dsimp
+    ext a
+    all_goals
+      dsimp
       rw [← (ℛ R a).eq]
       simp [TensorProduct.tmul_sum, TensorProduct.sum_tmul, Algebra.TensorProduct.one_def]
 
@@ -250,14 +268,14 @@ lemma counitAlgHom_comp_includeRight [CommSemiring A] [Semiring B] [Algebra R A]
   ext; simp [Algebra.algebraMap_eq_smul_one]
 
 lemma comul_includeRight [CommSemiring A] [CommSemiring B] [Bialgebra R B] [Algebra R A] :
-    (RingHomClass.toRingHom (Bialgebra.comulAlgHom A (A ⊗[R] B))).comp
-      (RingHomClass.toRingHom Algebra.TensorProduct.includeRight) =
+    (Bialgebra.comulAlgHom A (A ⊗[R] B)).toRingHom.comp
+      Algebra.TensorProduct.includeRight.toRingHom =
       (Algebra.TensorProduct.mapRingHom (algebraMap R A)
-        (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (A := A)))
-        (RingHomClass.toRingHom (Algebra.TensorProduct.includeRight (A := A)))
+        (Algebra.TensorProduct.includeRight (A := A)).toRingHom
+        (Algebra.TensorProduct.includeRight (A := A)).toRingHom
         (by simp [← IsScalarTower.algebraMap_eq])
         (by simp [← IsScalarTower.algebraMap_eq])).comp
-        (RingHomClass.toRingHom (Bialgebra.comulAlgHom R B)) := by
+        (Bialgebra.comulAlgHom R B) := by
   ext x; simp [← (ℛ R x).eq, TensorProduct.tmul_sum]
 
 section CommSemiring

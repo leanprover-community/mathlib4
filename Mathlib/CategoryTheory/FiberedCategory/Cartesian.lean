@@ -23,7 +23,7 @@ the sense of SGA 1 VI 5.1. This means that for any morphism `φ' : a' ⟶ b` lyi
 a unique morphism `τ : a' ⟶ a` lying over `𝟙 R`, such that `φ' = τ ≫ φ`.
 
 `IsStronglyCartesian p f φ` expresses that `φ` is a strongly Cartesian morphism lying over `f` with
-respect to `p`, see <https://stacks.math.columbia.edu/tag/02XK>.
+respect to `p`, see {url}`https://stacks.math.columbia.edu/tag/02XK`.
 
 ## Implementation
 
@@ -34,7 +34,8 @@ difference between the two is that the latter is more flexible with respect to n
 equalities.
 
 ## References
-* [A. Grothendieck, M. Raynaud, *SGA 1*](https://arxiv.org/abs/math/0206203)
+
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 * [Stacks: Fibred Categories](https://stacks.math.columbia.edu/tag/02XJ)
 -/
 
@@ -122,18 +123,18 @@ protected lemma ext (φ : a ⟶ b) [IsCartesian p f φ] {a' : 𝒳} (ψ ψ' : a'
 lemma map_self : IsCartesian.map p f φ φ = 𝟙 a := by
   subst_hom_lift p f φ; symm
   apply map_uniq
-  simp only [id_comp]
+  simp
 
 instance of_comp_iso {b' : 𝒳} (φ' : b ≅ b') [IsHomLift p (𝟙 S) φ'.hom] :
     IsCartesian p f (φ ≫ φ'.hom) where
   universal_property := by
     intro c ψ hψ
     use IsCartesian.map p f φ (ψ ≫ φ'.inv)
-    refine ⟨⟨inferInstance, by simp only [fac_assoc, assoc, Iso.inv_hom_id, comp_id]⟩, ?_⟩
+    refine ⟨⟨inferInstance, by simp⟩, ?_⟩
     rintro τ ⟨hτ₁, hτ₂⟩
     apply map_uniq
     rw [Iso.eq_comp_inv]
-    simp only [assoc, hτ₂]
+    simp [hτ₂]
 
 /-- The canonical isomorphism between the domains of two Cartesian arrows
 lying over the same object. -/
@@ -144,11 +145,11 @@ noncomputable def domainUniqueUpToIso {a' : 𝒳} (φ' : a' ⟶ b) [IsCartesian 
   hom_inv_id := by
     subst_hom_lift p f φ'
     apply IsCartesian.ext p (p.map φ') φ'
-    simp only [assoc, fac, id_comp]
+    simp
   inv_hom_id := by
     subst_hom_lift p f φ
     apply IsCartesian.ext p (p.map φ) φ
-    simp only [assoc, fac, id_comp]
+    simp
 
 instance domainUniqueUpToIso_inv_isHomLift {a' : 𝒳} (φ' : a' ⟶ b) [IsCartesian p f φ'] :
     IsHomLift p (𝟙 R) (domainUniqueUpToIso p f φ φ').hom :=
@@ -168,7 +169,7 @@ instance of_iso_comp {a' : 𝒳} (φ' : a' ≅ a) [IsHomLift p (𝟙 R) φ'.hom]
     rintro τ ⟨hτ₁, hτ₂⟩
     rw [Iso.eq_comp_inv]
     apply map_uniq
-    simp only [assoc, hτ₂]
+    simp [hτ₂]
 
 end IsCartesian
 
@@ -178,10 +179,12 @@ section
 
 variable {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) (φ : a ⟶ b) [IsStronglyCartesian p f φ]
 
-/-- The universal property of a strongly Cartesian morphism.
+/--
+The universal property of a strongly Cartesian morphism.
 
 This lemma is more flexible with respect to non-definitional equalities than the field
-`universal_property'` of `IsStronglyCartesian`. -/
+`universal_property'` of `IsStronglyCartesian`.
+-/
 lemma universal_property {R' : 𝒮} {a' : 𝒳} (g : R' ⟶ R) (f' : R' ⟶ S) (hf' : f' = g ≫ f)
     (φ' : a' ⟶ b) [IsHomLift p f' φ'] : ∃! χ : a' ⟶ a, IsHomLift p g χ ∧ χ ≫ φ = φ' := by
   subst_hom_lift p f' φ'; clear a b R S
@@ -246,7 +249,7 @@ protected lemma ext (φ : a ⟶ b) [IsStronglyCartesian p f φ] {R' : 𝒮} {a' 
 lemma map_self : map p f φ (id_comp f).symm φ = 𝟙 a := by
   subst_hom_lift p f φ; symm
   apply map_uniq
-  simp only [id_comp]
+  simp
 
 /-- When its possible to compare the two, the composition of two `IsStronglyCartesian.map` will also
 be given by a `IsStronglyCartesian.map`. In other words, given diagrams
@@ -280,7 +283,7 @@ lemma map_comp_map {R' R'' : 𝒮} {a' a'' : 𝒳} {f' : R' ⟶ S} {f'' : R'' �
     map p f' φ' H' φ'' ≫ map p f φ H φ' =
       map p f φ (show f'' = (g' ≫ g) ≫ f by rwa [assoc, ← H]) φ'' := by
   apply map_uniq p f φ
-  simp only [assoc, fac]
+  simp
 
 end
 
@@ -306,7 +309,7 @@ instance comp [IsStronglyCartesian p f φ] [IsStronglyCartesian p g ψ] :
     · intro π' ⟨hπ'₁, hπ'₂⟩
       apply map_uniq
       apply map_uniq
-      simp only [assoc, hπ'₂]
+      simp [hπ'₂]
 
 /-- Given two commutative squares
 ```
@@ -363,7 +366,7 @@ lemma isIso_of_base_isIso (φ : a ⟶ b) [IsStronglyCartesian p f φ] [IsIso f] 
     rw [← IsIso.hom_inv_id (p.map φ)]
     apply IsHomLift.comp
   apply IsStronglyCartesian.ext p (p.map φ) φ (𝟙 (p.obj a))
-  simp only [assoc, inv_hom, comp_id, id_comp]
+  simp [inv_hom]
 
 end
 

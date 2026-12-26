@@ -31,11 +31,11 @@ In an integral domain `S`, we show that `ascPochhammer S n` is zero iff
 ## TODO
 
 There is lots more in this direction:
+
 * q-factorials, q-binomials, q-Pochhammer.
 -/
 
 @[expose] public section
-
 
 universe u v
 
@@ -218,18 +218,17 @@ theorem factorial_mul_ascPochhammer (S : Type*) [Semiring S] (r n : ℕ) :
     (r ! : S) * (ascPochhammer S n).eval (r + 1 : S) = (r + n)! := by
   rw_mod_cast [ascPochhammer_nat_eq_ascFactorial, Nat.factorial_mul_ascFactorial]
 
-theorem ascPochhammer_nat_eval_succ (r : ℕ) :
-    ∀ n : ℕ, n * (ascPochhammer ℕ r).eval (n + 1) = (n + r) * (ascPochhammer ℕ r).eval n
-  | 0 => by
-    by_cases h : r = 0
-    · simp only [h, zero_mul, zero_add]
-    · simp only [ascPochhammer_eval_zero, zero_mul, ite_eq_right h, mul_zero]
-  | k + 1 => by simp only [ascPochhammer_nat_eq_ascFactorial, Nat.succ_ascFactorial, add_right_comm]
+variable {S} in
+theorem ascPochhammer_eval_succ (r : ℕ) (n : S) :
+    n * (ascPochhammer S r).eval (n + 1) = (ascPochhammer S r).eval n * (n + r) := by
+  induction r with
+  | zero => simp
+  | succ r ih => grind [ascPochhammer_succ_eval]
 
-theorem ascPochhammer_eval_succ (r n : ℕ) :
-    (n : S) * (ascPochhammer S r).eval (n + 1 : S) =
-    (n + r) * (ascPochhammer S r).eval (n : S) :=
-  mod_cast congr(Nat.cast $(ascPochhammer_nat_eval_succ r n))
+@[deprecated ascPochhammer_eval_succ +typeChanged (since := "2026-08-16")]
+theorem ascPochhammer_nat_eval_succ (r : ℕ) (n : ℕ) :
+    n * (ascPochhammer ℕ r).eval (n + 1) = (n + r) * (ascPochhammer ℕ r).eval n := by
+  simp [ascPochhammer_eval_succ, mul_comm]
 
 namespace Nat
 variable (a b : ℕ)
@@ -304,7 +303,7 @@ end
 theorem descPochhammer_eval_cast (n : ℕ) (k : ℤ) :
     (((descPochhammer ℤ n).eval k : ℤ) : R) = ((descPochhammer R n).eval k : R) := by
   rw [← descPochhammer_map (algebraMap ℤ R), eval_map, ← eq_intCast (algebraMap ℤ R)]
-  simp only [algebraMap_int_eq, eq_intCast, eval₂_at_intCast, Int.cast_id]
+  simp
 
 theorem descPochhammer_eval_zero {n : ℕ} :
     (descPochhammer R n).eval 0 = if n = 0 then 1 else 0 := by
@@ -390,7 +389,7 @@ theorem ascPochhammer_eval_neg_eq_descPochhammer (r : R) : ∀ (k : ℕ),
     (ascPochhammer R k).eval (-r) = (-1) ^ k * (descPochhammer R k).eval r
   | 0 => by
     rw [ascPochhammer_zero, descPochhammer_zero]
-    simp only [eval_one, pow_zero, mul_one]
+    simp
   | (k + 1) => by
     rw [ascPochhammer_succ_right, mul_add, eval_add, eval_mul_X, ← Nat.cast_comm, eval_natCast_mul,
       Nat.cast_comm, ← mul_add, ascPochhammer_eval_neg_eq_descPochhammer r k, mul_assoc,
@@ -417,7 +416,7 @@ theorem descPochhammer_int_eq_ascFactorial (a b : ℕ) :
 variable {R}
 
 /-- The Pochhammer polynomial of degree `n` has roots at `0`, `-1`, ..., `-(n - 1)`. -/
-theorem ascPochhammer_eval_neg_coe_nat_of_lt {n k : ℕ} (h : k < n) :
+theorem ascPochhammer_eval_neg_natCast_of_lt {n k : ℕ} (h : k < n) :
     (ascPochhammer R n).eval (-(k : R)) = 0 := by
   induction n with
   | zero => contradiction
@@ -428,14 +427,17 @@ theorem ascPochhammer_eval_neg_coe_nat_of_lt {n k : ℕ} (h : k < n) :
     · simp
     · lia
 
-/-- Over an integral domain, the Pochhammer polynomial of degree `n` has roots *only* at
+@[deprecated (since := "2026-10-13")]
+alias ascPochhammer_eval_neg_coe_nat_of_lt := ascPochhammer_eval_neg_natCast_of_lt
+
+/-- Over an integral domain, the Pochhammer polynomial of degree `n` has roots _only_ at
 `0`, `-1`, ..., `-(n - 1)`. -/
 @[simp]
 theorem ascPochhammer_eval_eq_zero_iff [IsDomain R]
     (n : ℕ) (r : R) : (ascPochhammer R n).eval r = 0 ↔ ∃ k < n, k = -r := by
   refine ⟨fun zero' ↦ ?_, fun hrn ↦ ?_⟩
   · induction n with
-    | zero => simp only [ascPochhammer_zero, Polynomial.eval_one, one_ne_zero] at zero'
+    | zero => simp at zero'
     | succ n ih =>
       rw [ascPochhammer_succ_eval, mul_eq_zero] at zero'
       cases zero' with
@@ -445,15 +447,18 @@ theorem ascPochhammer_eval_eq_zero_iff [IsDomain R]
       | inr h =>
         exact ⟨n, lt_add_one n, eq_neg_of_add_eq_zero_right h⟩
   · obtain ⟨rn, hrn, rnn⟩ := hrn
-    convert ascPochhammer_eval_neg_coe_nat_of_lt hrn
+    convert ascPochhammer_eval_neg_natCast_of_lt hrn
     simp [rnn]
 
 /-- `descPochhammer R n` is `0` for `0, 1, …, n-1`. -/
-theorem descPochhammer_eval_coe_nat_of_lt {k n : ℕ} (h : k < n) :
+theorem descPochhammer_eval_natCast_of_lt {k n : ℕ} (h : k < n) :
     (descPochhammer R n).eval (k : R) = 0 := by
   rw [descPochhammer_eval_eq_ascPochhammer, sub_add_eq_add_sub,
     ← Nat.cast_add_one, ← neg_sub, ← Nat.cast_sub h]
-  exact ascPochhammer_eval_neg_coe_nat_of_lt (Nat.sub_lt_of_pos_le k.succ_pos h)
+  exact ascPochhammer_eval_neg_natCast_of_lt (Nat.sub_lt_of_pos_le k.succ_pos h)
+
+@[deprecated (since := "2026-10-13")]
+alias descPochhammer_eval_coe_nat_of_lt := descPochhammer_eval_natCast_of_lt
 
 lemma descPochhammer_eval_eq_prod_range {R : Type*} [CommRing R] (n : ℕ) (r : R) :
     (descPochhammer R n).eval r = ∏ j ∈ Finset.range n, (r - j) := by

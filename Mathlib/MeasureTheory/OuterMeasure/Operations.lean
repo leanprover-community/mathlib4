@@ -5,6 +5,8 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.GroupWithZero.Action.FunLike
 public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Order.Group.Indicator
 public import Mathlib.MeasureTheory.OuterMeasure.Basic
@@ -18,12 +20,11 @@ We also show that outer measures on a type `α` form a complete lattice.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Outer_measure>
+* {url}`https://en.wikipedia.org/wiki/Outer_measure`
 
 ## Tags
 
 outer measure
-
 -/
 
 @[expose] public section
@@ -62,7 +63,7 @@ instance instAdd : Add (OuterMeasure α) :=
         calc
           m₁ (⋃ i, s i) + m₂ (⋃ i, s i) ≤ (∑' i, m₁ (s i)) + ∑' i, m₂ (s i) :=
             add_le_add (measure_iUnion_le s) (measure_iUnion_le s)
-          _ = _ := ENNReal.tsum_add.symm }⟩
+          _ = _ := tsum_add.symm }⟩
 
 instance : IsAddApply (OuterMeasure α) where
 
@@ -154,7 +155,7 @@ instance instSupSet : SupSet (OuterMeasure α) :=
           calc
             m (⋃ i, f i) ≤ ∑' i : ℕ, m (f i) := measure_iUnion_le _
             _ ≤ ∑' i, ⨆ m ∈ ms, (m : OuterMeasure α) (f i) :=
-               ENNReal.tsum_le_tsum fun i => by apply le_iSup₂ m hm
+              tsum_le_tsum fun i => by apply le_iSup₂ m hm
              }⟩
 
 instance instCompleteLattice : CompleteLattice (OuterMeasure α) :=
@@ -187,9 +188,11 @@ theorem smul_iSup {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ �
 end Supremum
 
 @[mono, gcongr]
-theorem mono'' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
+theorem mono' {m₁ m₂ : OuterMeasure α} {s₁ s₂ : Set α} (hm : m₁ ≤ m₂) (hs : s₁ ⊆ s₂) :
     m₁ s₁ ≤ m₂ s₂ :=
   (hm s₁).trans (m₂.mono hs)
+
+@[deprecated (since := "2026-11-23")] alias mono'' := MeasureTheory.OuterMeasure.mono'
 
 /-- The pushforward of `m` along `f`. The outer measure on `s` is defined to be `m (f ⁻¹' s)`. -/
 def map {β} (f : α → β) : OuterMeasure α →ₗ[ℝ≥0∞] OuterMeasure β where
@@ -236,7 +239,7 @@ def dirac (a : α) : OuterMeasure α where
   mono {_ _} h := by grw [h]
   iUnion_nat s _ := calc
     indicator (⋃ n, s n) 1 a = ⨆ n, indicator (s n) 1 a := indicator_iUnion_apply rfl _ _ _
-    _ ≤ ∑' n, indicator (s n) 1 a := iSup_le ENNReal.le_tsum
+    _ ≤ ∑' n, indicator (s n) 1 a := iSup_le (le_tsum _)
 
 @[simp]
 theorem dirac_apply (a : α) (s : Set α) : dirac a s = indicator s (fun _ => 1) a :=
@@ -246,9 +249,9 @@ theorem dirac_apply (a : α) (s : Set α) : dirac a s = indicator s (fun _ => 1)
 def sum {ι} (f : ι → OuterMeasure α) : OuterMeasure α where
   measureOf s := ∑' i, f i s
   empty := by simp
-  mono {_ _} h := ENNReal.tsum_le_tsum fun _ => measure_mono h
+  mono {_ _} h := tsum_le_tsum fun _ => measure_mono h
   iUnion_nat s _ := by
-    rw [ENNReal.tsum_comm]; exact ENNReal.tsum_le_tsum fun i => measure_iUnion_le _
+    rw [tsum_comm]; exact tsum_le_tsum fun i => measure_iUnion_le _
 
 @[simp]
 theorem sum_apply {ι} (f : ι → OuterMeasure α) (s : Set α) : sum f s = ∑' i, f i s :=

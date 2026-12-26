@@ -22,13 +22,11 @@ triangle unnecessarily.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Pythagorean_theorem
-* https://en.wikipedia.org/wiki/Geometric_mean_theorem
-
+* {url}`https://en.wikipedia.org/wiki/Pythagorean_theorem`
+* {url}`https://en.wikipedia.org/wiki/Geometric_mean_theorem`
 -/
 
 public section
-
 
 open scoped EuclideanGeometry
 
@@ -47,9 +45,12 @@ theorem norm_add_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
   exact inner_eq_zero_iff_angle_eq_pi_div_two x y
 
 /-- Pythagorean theorem, vector angle form. -/
-theorem norm_add_sq_eq_norm_sq_add_norm_sq' (x y : V) (h : angle x y = π / 2) :
+theorem norm_add_sq_eq_norm_sq_add_norm_sq (x y : V) (h : angle x y = π / 2) :
     ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
   (norm_add_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two x y).2 h
+
+@[deprecated (since := "2026-11-23")]
+alias norm_add_sq_eq_norm_sq_add_norm_sq' := InnerProductGeometry.norm_add_sq_eq_norm_sq_add_norm_sq
 
 /-- Pythagorean theorem, subtracting vectors, if-and-only-if vector angle form. -/
 theorem norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
@@ -58,9 +59,12 @@ theorem norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
   exact inner_eq_zero_iff_angle_eq_pi_div_two x y
 
 /-- Pythagorean theorem, subtracting vectors, vector angle form. -/
-theorem norm_sub_sq_eq_norm_sq_add_norm_sq' (x y : V) (h : angle x y = π / 2) :
+theorem norm_sub_sq_eq_norm_sq_add_norm_sq (x y : V) (h : angle x y = π / 2) :
     ‖x - y‖ * ‖x - y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
   (norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two x y).2 h
+
+@[deprecated (since := "2026-11-23")]
+alias norm_sub_sq_eq_norm_sq_add_norm_sq' := InnerProductGeometry.norm_sub_sq_eq_norm_sq_add_norm_sq
 
 /-- An angle in a right-angled triangle expressed using `arccos`. -/
 theorem angle_add_eq_arccos_of_inner_eq_zero {x y : V} (h : ⟪x, y⟫ = 0) :
@@ -153,7 +157,8 @@ theorem cos_angle_add_mul_norm_of_inner_eq_zero {x y : V} (h : ⟪x, y⟫ = 0) :
   by_cases hxy : ‖x + y‖ = 0
   · have h' := norm_add_sq_eq_norm_sq_add_norm_sq_real h
     rw [hxy, zero_mul, eq_comm,
-      add_eq_zero_iff_of_nonneg (mul_self_nonneg ‖x‖) (mul_self_nonneg ‖y‖), mul_self_eq_zero] at h'
+      add_eq_zero_iff_of_nonneg_left (mul_self_nonneg ‖x‖) (mul_self_nonneg ‖y‖),
+      mul_self_eq_zero] at h'
     simp [h'.1]
   · exact div_mul_cancel₀ _ hxy
 

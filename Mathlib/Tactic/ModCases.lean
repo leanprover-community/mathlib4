@@ -5,7 +5,7 @@ Authors: Mario Carneiro, Heather Macbeth
 -/
 module
 
-public import Batteries.Lean.Expr
+public meta import Batteries.Lean.Expr
 public import Mathlib.Data.Int.ModEq
 public import Mathlib.Tactic.HaveI
 
@@ -119,7 +119,6 @@ The actual mathematical content of the proof is here.
     refine ⟨Nat.zero_le _, ?_, ?_⟩
     · exact Nat.mod_lt _ (Nat.le_of_ble_eq_true hn)
     · rw [Nat.ModEq, Nat.mod_mod]
-
 
 /--
 The end point is that once we have reduced to `∃ m, n ≤ m < n ∧ a ≡ m (mod n)`

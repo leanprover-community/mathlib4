@@ -15,10 +15,10 @@ In this file we prove the primitive element theorem.
 
 ## Main results
 
-- `Field.exists_primitive_element`: a finite separable extension `E / F` has a primitive element,
+* `Field.exists_primitive_element`: a finite separable extension `E / F` has a primitive element,
   i.e. there is an `α : E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`.
 
-- `Field.exists_primitive_element_iff_finite_intermediateField`: a finite extension `E / F` has a
+* `Field.exists_primitive_element_iff_finite_intermediateField`: a finite extension `E / F` has a
   primitive element if and only if there exist only finitely many intermediate fields between `E`
   and `F`.
 
@@ -32,8 +32,7 @@ requires more unfolding without much obvious benefit.
 ## Tags
 
 primitive element, separable field extension, separable extension, intermediate field, adjoin,
-exists_adjoin_simple_eq_top
-
+`exists_adjoin_simple_eq_top`
 -/
 
 @[expose] public section
@@ -50,8 +49,7 @@ variable (F : Type*) [Field F] (E : Type*) [Field E] [Algebra F E]
 
 /-! ### Primitive element theorem for finite fields -/
 
-
-/-- **Primitive element theorem** assuming E is finite. -/
+/-- *Primitive element theorem* assuming E is finite. -/
 @[stacks 09HY "second part"]
 theorem exists_primitive_element_of_finite_top [Finite E] : ∃ α : E, F⟮α⟯ = ⊤ := by
   obtain ⟨α, hα⟩ := @IsCyclic.exists_generator Eˣ _ _
@@ -74,7 +72,6 @@ theorem exists_primitive_element_of_finite_bot [Finite F] [FiniteDimensional F E
 end PrimitiveElementFinite
 
 /-! ### Primitive element theorem for infinite fields -/
-
 
 section PrimitiveElementInf
 
@@ -117,7 +114,7 @@ theorem primitive_element_inf_aux [Algebra.IsSeparable F E] : ∃ γ : E, F⟮α
         exact F⟮γ⟯.sub_mem (mem_adjoin_simple_self F γ) (F⟮γ⟯.toSubalgebra.smul_mem β_in_Fγ c)
       rintro x (rfl | rfl) <;> assumption
     · rw [adjoin_simple_le_iff]
-      have α_in_Fαβ : α ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert α {β})
+      have α_in_Fαβ : α ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert_self α {β})
       have β_in_Fαβ : β ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert_of_mem α rfl)
       exact F⟮α, β⟯.add_mem α_in_Fαβ (F⟮α, β⟯.smul_mem β_in_Fαβ)
   classical
@@ -161,7 +158,7 @@ theorem primitive_element_inf_aux [Algebra.IsSeparable F E] : ∃ γ : E, F⟮α
   rw [← eq_X_sub_C_of_separable_of_root_eq h_sep h_root h_splits h_roots]
   trans EuclideanDomain.gcd (?_ : E[X]) (?_ : E[X])
   · dsimp only [γ]
-    convert (gcd_map (algebraMap F⟮γ⟯ E)).symm
+    exact (gcd_map (algebraMap F⟮γ⟯ E)).symm
   · simp only [map_comp, Polynomial.map_map, ← IsScalarTower.algebraMap_eq, Polynomial.map_sub,
       map_C, AdjoinSimple.algebraMap_gen, Polynomial.map_mul, map_X]
     congr
@@ -190,7 +187,7 @@ private theorem primitive_element_inf_aux_of_finite_intermediateField
       apply add_sub_cancel_right
     rintro x (rfl | rfl) <;> assumption
   · rw [adjoin_simple_le_iff]
-    have α_in_Fαβ : α ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert α {β})
+    have α_in_Fαβ : α ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert_self α {β})
     have β_in_Fαβ : β ∈ F⟮α, β⟯ := subset_adjoin F {α, β} (Set.mem_insert_of_mem α rfl)
     exact F⟮α, β⟯.add_mem α_in_Fαβ (F⟮α, β⟯.smul_mem β_in_Fαβ)
 
@@ -203,7 +200,7 @@ section SeparableAssumption
 
 variable [FiniteDimensional F E] [Algebra.IsSeparable F E]
 
-/-- **Primitive element theorem**: a finite separable field extension `E` of `F` has a
+/-- *Primitive element theorem*: a finite separable field extension `E` of `F` has a
   primitive element, i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`. -/
 @[stacks 030N "The moreover part"]
 theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by
@@ -218,10 +215,12 @@ theorem exists_primitive_element : ∃ α : E, F⟮α⟯ = ⊤ := by
       exact ⟨γ, hγ.symm⟩
   · exact exists_primitive_element_of_finite_bot F E
 
-/-- Alternative phrasing of primitive element theorem:
+/--
+Alternative phrasing of primitive element theorem:
 a finite separable field extension has a basis `1, α, α^2, ..., α^n`.
 
-See also `exists_primitive_element`. -/
+See also `exists_primitive_element`.
+-/
 noncomputable def powerBasisOfFiniteOfSeparable : PowerBasis F E :=
   let α := (exists_primitive_element F E).choose
   let pb := adjoin.powerBasis (Algebra.IsSeparable.isIntegral F α)
@@ -242,14 +241,14 @@ theorem isAlgebraic_of_adjoin_eq_adjoin {α : E} {m n : ℕ} (hneq : m ≠ n)
     simp only [pow_zero, adjoin_one] at heq
     obtain ⟨y, h⟩ := mem_bot.1 (heq.symm ▸ mem_adjoin_simple_self F (α ^ n))
     refine ⟨X ^ n - C y, X_pow_sub_C_ne_zero hmn y, ?_⟩
-    simp only [map_sub, map_pow, aeval_X, aeval_C, h, sub_self]
+    simp [h]
   obtain ⟨r, s, h⟩ := (mem_adjoin_simple_iff F _).1 (heq ▸ mem_adjoin_simple_self F (α ^ m))
   by_cases hzero : aeval (α ^ n) s = 0
   · simp only [hzero, div_zero, pow_eq_zero_iff hm] at h
     exact h.symm ▸ isAlgebraic_zero
   replace hm : 0 < m := Nat.pos_of_ne_zero hm
   rw [eq_div_iff hzero, ← sub_eq_zero] at h
-  replace hzero : s ≠ 0 := by rintro rfl; simp only [map_zero, not_true_eq_false] at hzero
+  replace hzero : s ≠ 0 := by rintro rfl; simp at hzero
   let f : F[X] := X ^ m * expand F n s - expand F n r
   refine ⟨f, ?_, ?_⟩
   · have : f.coeff (n * s.natDegree + m) ≠ 0 := by
@@ -261,8 +260,8 @@ theorem isAlgebraic_of_adjoin_eq_adjoin {α : E} {m n : ℕ} (hneq : m ≠ n)
         coeff_expand hn r, hndvd, ite_false, sub_zero]
       exact leadingCoeff_ne_zero.2 hzero
     intro h
-    simp only [h, coeff_zero, ne_eq, not_true_eq_false] at this
-  · simp only [f, map_sub, map_mul, map_pow, aeval_X, expand_aeval, h]
+    simp [h] at this
+  · simp [f, h]
 
 theorem isAlgebraic_of_finite_intermediateField
     [Finite (IntermediateField F E)] : Algebra.IsAlgebraic F E := ⟨fun α ↦
@@ -273,13 +272,13 @@ theorem FiniteDimensional.of_finite_intermediateField
     [Finite (IntermediateField F E)] : FiniteDimensional F E := by
   let IF := { K : IntermediateField F E // ∃ x, K = F⟮x⟯ }
   have := isAlgebraic_of_finite_intermediateField F E
-  have : ∀ K : IF, FiniteDimensional F K.1 := fun ⟨_, x, rfl⟩ ↦ adjoin.finiteDimensional
+  have : ∀ K : IF, FiniteDimensional F K.val := fun ⟨_, x, rfl⟩ ↦ adjoin.finiteDimensional
     (Algebra.IsIntegral.isIntegral _)
-  have hfin := finiteDimensional_iSup_of_finite (t := fun K : IF ↦ K.1)
-  have htop : ⨆ K : IF, K.1 = ⊤ := le_top.antisymm fun x _ ↦
-    le_iSup (fun K : IF ↦ K.1) ⟨F⟮x⟯, x, rfl⟩ <| mem_adjoin_simple_self F x
+  have hfin := finiteDimensional_iSup_of_finite (t := fun K : IF ↦ K.val)
+  have htop : ⨆ K : IF, K.val = ⊤ := le_top.antisymm fun x _ ↦
+    le_iSup (fun K : IF ↦ K.val) ⟨F⟮x⟯, x, rfl⟩ <| mem_adjoin_simple_self F x
   rw [htop] at hfin
-  exact topEquiv.toLinearEquiv.finiteDimensional
+  exact (topEquiv (F := F) (E := E)).toLinearEquiv.finiteDimensional
 
 theorem exists_primitive_element_of_finite_intermediateField
     [Finite (IntermediateField F E)] (K : IntermediateField F E) : ∃ α : E, F⟮α⟯ = K := by
@@ -299,7 +298,7 @@ theorem FiniteDimensional.of_exists_primitive_element [Algebra.IsAlgebraic F E]
   obtain ⟨α, hprim⟩ := h
   have hfin := adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := F) α)
   rw [hprim] at hfin
-  exact topEquiv.toLinearEquiv.finiteDimensional
+  exact (topEquiv (F := F) (E := E)).toLinearEquiv.finiteDimensional
 
 -- A finite simple extension has only finitely many intermediate fields
 theorem finite_intermediateField_of_exists_primitive_element [Algebra.IsAlgebraic F E]
@@ -326,7 +325,7 @@ theorem finite_intermediateField_of_exists_primitive_element [Algebra.IsAlgebrai
   -- Therefore there are only finitely many intermediate fields
   exact Finite.of_injective g hinj
 
-/-- **Steinitz theorem**: an algebraic extension `E` of `F` has a
+/-- *Steinitz theorem*: an algebraic extension `E` of `F` has a
   primitive element (i.e. there is an `α ∈ E` such that `F⟮α⟯ = (⊤ : Subalgebra F E)`)
   if and only if there exist only finitely many intermediate fields between `E` and `F`. -/
 @[stacks 030N "Equivalence of (1) & (2)"]
@@ -399,8 +398,9 @@ theorem primitive_element_iff_algHom_eq_of_eval (α : E)
     fun h ↦ eq_of_le_of_finrank_eq' le_top ?_⟩
   let : Algebra F⟮α⟯ A := (φ.comp F⟮α⟯.val).toAlgebra
   rw [IntermediateField.finrank_top, ← AlgHom.card_of_splits _ _ A, Fintype.card_eq_one_iff]
-  · exact ⟨{ __ := φ, commutes' := fun _ ↦ rfl }, fun ψ ↦ AlgHom.restrictScalars_injective F <|
-      Eq.symm <| h _ (ψ.commutes <| AdjoinSimple.gen F α).symm⟩
+  · exact ⟨{ φ.toRingHom with commutes' := fun _ ↦ rfl }, fun ψ ↦
+      AlgHom.restrictScalars_injective F <|
+        Eq.symm <| h _ (ψ.commutes <| AdjoinSimple.gen F α).symm⟩
   · exact fun x ↦ (IsIntegral.of_finite F x).minpoly_splits_tower_top (hA x)
 
 end Field
