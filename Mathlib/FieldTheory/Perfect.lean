@@ -53,7 +53,7 @@ variable (M : Type*) (p q : ℕ) [CommMonoid M] [PerfectRing M p] [PerfectRing M
 
 namespace PerfectRing
 
-instance one : PerfectRing M 1 :=
+instance one (M : Type*) [Monoid M] : PerfectRing M 1 :=
   ⟨by simpa using! bijective_id⟩
 
 instance mul : PerfectRing M (p * q) :=
@@ -89,6 +89,22 @@ theorem powMulEquiv_pow (n : ℕ) : powMulEquiv M (p ^ n) = powMulEquiv M p ^ n 
     rw [pow_succ']
 
 end Monoid
+
+section SubringBot
+
+instance (R : Type*) (p : ℕ) [Semiring R] [ExpChar R p] : PerfectRing (⊥ : Subsemiring R) p where
+  bijective_frobenius := by
+    refine congr(Function.Bijective $(funext ?_)).mpr bijective_id
+    intro ⟨_, ⟨n, rfl⟩⟩
+    simp [natCast_pow_expChar p]
+
+instance (R : Type*) (p : ℕ) [Ring R] [ExpChar R p] : PerfectRing (⊥ : Subring R) p where
+  bijective_frobenius := by
+    refine congr(Function.Bijective $(funext ?_)).mpr bijective_id
+    intro ⟨_, ⟨n, rfl⟩⟩
+    simp [intCast_pow_expChar p]
+
+end SubringBot
 
 section CommSemiring
 variable (R : Type*) (p m n : ℕ) [CommSemiring R] [ExpChar R p]
