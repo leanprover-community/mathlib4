@@ -37,6 +37,9 @@ point where `f` is not real-differentiable both return the junk value `0`.
 * `Complex.wirtingerDeriv_add`, `Complex.wirtingerDeriv_sub`, `Complex.wirtingerDeriv_neg`,
   `Complex.wirtingerDeriv_const_smul` and their `wirtingerDerivBar` versions: both Wirtinger
   derivatives are linear on real-differentiable functions.
+* `Complex.wirtingerDeriv_star`, `Complex.wirtingerDerivBar_star`: when `E` has a `star`
+  operation, taking `star` of `f` swaps the two derivatives and applies `star` to them, e.g.
+  `wirtingerDeriv (star f) z = star (wirtingerDerivBar f z)`.
 * `Complex.wirtingerDeriv_scomp`, `Complex.wirtingerDerivBar_scomp`: the Wirtinger chain rules
   for `g ∘ f` with `f : ℂ → ℂ` and `g : ℂ → E`, e.g.
   `wirtingerDeriv (g ∘ f) z = wirtingerDeriv f z • wirtingerDeriv g (f z) +
@@ -49,9 +52,11 @@ The results above hold for any complex normed space `E`. For complex-valued func
 
 * `Complex.wirtingerDeriv_id`, `Complex.wirtingerDerivBar_id`: the Wirtinger derivatives of the
   identity are `1` and `0`.
-* `Complex.wirtingerDeriv_conj`, `Complex.wirtingerDerivBar_conj`: conjugating `f` swaps the two
-  derivatives and conjugates them, e.g.
-  `wirtingerDeriv (fun w ↦ conj (f w)) z = conj (wirtingerDerivBar f z)`.
+* `Complex.wirtingerDeriv_conj_comp`, `Complex.wirtingerDerivBar_conj_comp`: the `star` rules
+  written with complex conjugation, e.g.
+  `wirtingerDeriv (conj ∘ f) z = conj (wirtingerDerivBar f z)`.
+* `Complex.wirtingerDeriv_conj`, `Complex.wirtingerDerivBar_conj`: the Wirtinger derivatives of
+  complex conjugation are `0` and `1`.
 * `Complex.wirtingerDeriv_mul`, `Complex.wirtingerDerivBar_mul`: the Leibniz product rules for
   two complex-valued functions.
 * `Complex.wirtingerDeriv_comp`, `Complex.wirtingerDerivBar_comp`: the Wirtinger chain rules for
@@ -181,6 +186,29 @@ theorem wirtingerDerivBar_const_smul {R : Type*} [Monoid R] [DistribMulAction R 
     wirtingerDerivBar (c • f) z = c • wirtingerDerivBar f z := by
   simp only [wirtingerDerivBar, fderiv_const_smul hf, smul_apply, smul_add, smul_comm (_ : ℂ) c]
 
+private theorem fderiv_star_apply [StarAddMonoid E] [StarModule ℂ E] [ContinuousStar E]
+    (f : ℂ → E) (z v : ℂ) :
+    fderiv ℝ (fun w ↦ star (f w)) z v = star (fderiv ℝ f z v) := by
+  have heq : (fun w ↦ star (f w)) = ⇑(starL' ℝ : E ≃L[ℝ] E) ∘ f := rfl
+  rw [heq, ContinuousLinearEquiv.comp_fderiv, ContinuousLinearMap.comp_apply,
+    ContinuousLinearEquiv.coe_coe, starL'_apply]
+
+/-- Taking `star` swaps the Wirtinger derivatives:
+`wirtingerDeriv (star f) z = star (wirtingerDerivBar f z)`. -/
+@[to_fun wirtingerDeriv_fun_star]
+theorem wirtingerDeriv_star [StarAddMonoid E] [StarModule ℂ E] [ContinuousStar E]
+    (f : ℂ → E) (z : ℂ) : wirtingerDeriv (star f) z = star (wirtingerDerivBar f z) := by
+  simp only [wirtingerDeriv, wirtingerDerivBar, Pi.star_def, fderiv_star_apply, star_smul,
+    star_add, star_def, map_div₀, map_one, map_ofNat, conj_I, neg_smul, sub_eq_add_neg]
+
+/-- Taking `star` swaps the Wirtinger derivatives:
+`wirtingerDerivBar (star f) z = star (wirtingerDeriv f z)`. -/
+@[to_fun wirtingerDerivBar_fun_star]
+theorem wirtingerDerivBar_star [StarAddMonoid E] [StarModule ℂ E] [ContinuousStar E]
+    (f : ℂ → E) (z : ℂ) : wirtingerDerivBar (star f) z = star (wirtingerDeriv f z) := by
+  simp only [wirtingerDeriv, wirtingerDerivBar, Pi.star_def, fderiv_star_apply, star_smul,
+    star_sub, star_def, map_div₀, map_one, map_ofNat, conj_I, neg_smul, sub_neg_eq_add]
+
 /-- **Holomorphic characterization, pointwise.** A real-differentiable function is
 complex-differentiable at `z` iff its antiholomorphic Wirtinger derivative vanishes there. -/
 theorem differentiableAt_complex_iff_wirtingerDerivBar_eq_zero (hf : DifferentiableAt ℝ f z) :
@@ -281,29 +309,27 @@ theorem wirtingerDerivBar_id (z : ℂ) : wirtingerDerivBar id z = 0 := by
   simp only [wirtingerDerivBar, fderiv_id, ContinuousLinearMap.coe_id', id, smul_eq_mul]
   linear_combination (1 / 2 : ℂ) * I_mul_I
 
-private theorem fderiv_conj_apply (f : ℂ → ℂ) (z v : ℂ) :
-    (fderiv ℝ (fun w ↦ conj (f w)) z) v = conj ((fderiv ℝ f z) v) := by
-  have heq : (fun w ↦ conj (f w)) = ⇑conjCLE ∘ f := by
-    funext w
-    simp [Function.comp]
-  rw [heq, ContinuousLinearEquiv.comp_fderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe, conjCLE_apply]
+/-- Conjugation swaps the Wirtinger derivatives:
+`wirtingerDeriv (conj ∘ f) z = conj (wirtingerDerivBar f z)`. -/
+@[to_fun wirtingerDeriv_fun_conj_comp]
+theorem wirtingerDeriv_conj_comp (f : ℂ → ℂ) (z : ℂ) :
+    wirtingerDeriv (conj ∘ f) z = conj (wirtingerDerivBar f z) :=
+  wirtingerDeriv_star f z
 
 /-- Conjugation swaps the Wirtinger derivatives:
-`wirtingerDeriv (fun w ↦ conj (f w)) z = conj (wirtingerDerivBar f z)`. -/
-theorem wirtingerDeriv_conj (f : ℂ → ℂ) (z : ℂ) :
-    wirtingerDeriv (fun w ↦ conj (f w)) z = conj (wirtingerDerivBar f z) := by
-  simp only [wirtingerDeriv, wirtingerDerivBar, fderiv_conj_apply, smul_eq_mul, map_mul, map_add,
-    conj_I, map_div₀, map_one, map_ofNat]
-  ring
+`wirtingerDerivBar (conj ∘ f) z = conj (wirtingerDeriv f z)`. -/
+@[to_fun wirtingerDerivBar_fun_conj_comp]
+theorem wirtingerDerivBar_conj_comp (f : ℂ → ℂ) (z : ℂ) :
+    wirtingerDerivBar (conj ∘ f) z = conj (wirtingerDeriv f z) :=
+  wirtingerDerivBar_star f z
 
-/-- Conjugation swaps the Wirtinger derivatives:
-`wirtingerDerivBar (fun w ↦ conj (f w)) z = conj (wirtingerDeriv f z)`. -/
-theorem wirtingerDerivBar_conj (f : ℂ → ℂ) (z : ℂ) :
-    wirtingerDerivBar (fun w ↦ conj (f w)) z = conj (wirtingerDeriv f z) := by
-  simp only [wirtingerDerivBar, wirtingerDeriv, fderiv_conj_apply, smul_eq_mul, map_mul, map_sub,
-    conj_I, map_div₀, map_one, map_ofNat]
-  ring
+/-- The holomorphic Wirtinger derivative of complex conjugation vanishes. -/
+theorem wirtingerDeriv_conj (z : ℂ) : wirtingerDeriv conj z = 0 := by
+  simpa only [id_eq, wirtingerDerivBar_id, map_zero] using wirtingerDeriv_fun_conj_comp id z
+
+/-- The antiholomorphic Wirtinger derivative of complex conjugation is `1`. -/
+theorem wirtingerDerivBar_conj (z : ℂ) : wirtingerDerivBar conj z = 1 := by
+  simpa only [id_eq, wirtingerDeriv_id, map_one] using wirtingerDerivBar_fun_conj_comp id z
 
 /-- Leibniz product rule for `wirtingerDeriv`, for two complex-valued functions. -/
 @[to_fun wirtingerDeriv_fun_mul]
