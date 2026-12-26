@@ -17,6 +17,7 @@ This file provides some properties about sesquilinear forms `M →ₗ⋆[R] M �
 public section
 
 open Module LinearMap
+open scoped Matrix
 
 variable {R M n : Type*} [CommSemiring R] [StarRing R] [AddCommMonoid M] [Module R M]
   [Fintype n] [DecidableEq n]
@@ -52,6 +53,11 @@ lemma star_dotProduct_toMatrix₂_mulVec (x y : n → R) :
 lemma apply_eq_star_dotProduct_toMatrix₂_mulVec (x y : M) :
     B x y = star (b.repr x) ⬝ᵥ (toMatrix₂ b b B).mulVec (b.repr y) :=
   apply_eq_dotProduct_toMatrix₂_mulVec b b B x y
+
+lemma LinearMap.conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix {m : Type*} [Fintype m]
+    [DecidableEq m] (c : Basis m R M) (B : M →ₗ⋆[R] M →ₗ[R] R) :
+    (b.toMatrix c)ᴴ * toMatrix₂ b b B * b.toMatrix c = toMatrix₂ c c B :=
+  B.transpose_map_basisToMatrix_mul_toMatrix₂_mul_map_basisToMatrix b b c c
 
 variable {R : Type*} [CommRing R] [StarRing R] [PartialOrder R] [Module R M]
   {B : M →ₗ⋆[R] M →ₗ[R] R} (b : Basis n R M)

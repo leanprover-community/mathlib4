@@ -5,6 +5,7 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
+public import Mathlib.LinearAlgebra.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.LinearAlgebra.Matrix.Nonsingular
@@ -110,6 +111,11 @@ noncomputable def toLinearEquiv [DecidableEq n] (A : Matrix n n R) (hA : IsUnit 
   right_inv x := by
     simp_rw [← LinearMap.comp_apply, ← Matrix.toLin_mul b b b, Matrix.mul_nonsing_inv _ hA,
       toLin_one, LinearMap.id_apply]
+
+lemma _root_.Module.Basis.toMatrix_map_toLinearEquiv [DecidableEq n] (P : Matrix n n R)
+    (hP : IsUnit P.det) : b.toMatrix (b.map (P.toLinearEquiv b hP)) = P := by
+  ext
+  simp [Basis.toMatrix_apply, Finsupp.single_apply]
 
 theorem ker_toLin_eq_bot [DecidableEq n] (A : Matrix n n R) (hA : IsUnit A.det) :
     LinearMap.ker (toLin b b A) = ⊥ :=
