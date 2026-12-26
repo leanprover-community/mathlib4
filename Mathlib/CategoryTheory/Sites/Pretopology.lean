@@ -281,7 +281,7 @@ end Pretopology
 
 /-- If `J` is a precoverage that has isomorphisms and is stable under composition and
 base change, it defines a pretopology. -/
-@[simps toPrecoverage]
+@[simps toPrecoverage, implicit_reducible]
 def Precoverage.toPretopology [Limits.HasPullbacks C] (J : Precoverage C) [J.HasIsos]
     [J.IsStableUnderBaseChange] [J.IsStableUnderComposition] : Pretopology C where
   __ := J
