@@ -224,10 +224,10 @@ theorem continuous_extension : Continuous (Valued.extension : hat K → _) := by
     have nhds_right : (fun x => x * x₀) '' V' ∈ 𝓝 x₀ := by
       have l : Function.LeftInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, mul_inv_cancel₀ h, mul_one]
+        simp [mul_assoc, mul_inv_cancel₀ h]
       have r : Function.RightInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, inv_mul_cancel₀ h, mul_one]
+        simp [mul_assoc, inv_mul_cancel₀ h]
       have c : Continuous fun x : hat K => x * x₀⁻¹ := by fun_prop
       rw [image_eq_preimage_of_inverse l r]
       rw [← mul_inv_cancel₀ h] at V'_in

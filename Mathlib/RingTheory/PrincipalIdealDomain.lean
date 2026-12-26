@@ -91,7 +91,7 @@ theorem _root_.Ideal.span_singleton_generator (I : Ideal R) [I.IsPrincipal] :
 
 @[simp]
 theorem generator_mem (S : Submodule R M) [S.IsPrincipal] : generator S ∈ S := by
-  have : generator S ∈ span R {generator S} := subset_span (mem_singleton _)
+  have : generator S ∈ span R {generator S} := subset_span (mem_singleton_self _)
   convert this
   exact span_singleton_generator S |>.symm
 
@@ -107,7 +107,7 @@ theorem generator_bot : generator (⊥ : Submodule R M) = 0 :=
   (eq_bot_iff_generator_eq_zero ⊥).mp rfl
 
 protected lemma fg {S : Submodule R M} (h : S.IsPrincipal) : S.FG :=
-  ⟨{h.generator}, by simp only [Finset.coe_singleton, span_singleton_generator]⟩
+  ⟨{h.generator}, by simp [span_singleton_generator]⟩
 
 -- See note [lower instance priority]
 instance (priority := 100) _root_.PrincipalIdealRing.isNoetherianRing [IsPrincipalIdealRing R] :
@@ -131,7 +131,7 @@ theorem associated_generator_span_self [IsDomain R] (r : R) :
   exact Ideal.span_singleton_generator _
 
 theorem mem_iff_generator_dvd (S : Ideal R) [S.IsPrincipal] {x : R} : x ∈ S ↔ generator S ∣ x :=
-  (mem_iff_eq_smul_generator S).trans (exists_congr fun a => by simp only [mul_comm, smul_eq_mul])
+  (mem_iff_eq_smul_generator S).trans (exists_congr fun a => by simp [mul_comm])
 
 theorem prime_generator_of_isPrime (S : Ideal R) [S.IsPrincipal] [is_prime : S.IsPrime]
     (ne_bot : S ≠ ⊥) : Prime (generator S) :=
@@ -406,7 +406,7 @@ theorem Ideal.IsPrincipal.of_comap (f : R →+* S) (hf : Function.Surjective f) 
 theorem IsPrincipalIdealRing.of_surjective [FunLike F R S] [RingHomClass F R S]
     [IsPrincipalIdealRing R] (f : F)
     (hf : Function.Surjective f) : IsPrincipalIdealRing S :=
-  ⟨fun I => Ideal.IsPrincipal.of_comap (RingHomClass.toRingHom f) hf I⟩
+  ⟨fun I => Ideal.IsPrincipal.of_comap (.ofClass f) hf I⟩
 
 theorem isPrincipalIdealRing_prod_iff :
     IsPrincipalIdealRing (R × S) ↔ IsPrincipalIdealRing R ∧ IsPrincipalIdealRing S where
@@ -531,7 +531,7 @@ If you want the existence of a maximal non-principal ideal see
 `Ideal.exists_maximal_not_isPrincipal`.
 -/
 theorem nonPrincipals_zorn (hR : ¬IsPrincipalIdealRing R) (c : Set (Ideal R))
-    (hs : c ⊆ nonPrincipals R) (hchain : IsChain (· ≤ ·) c) :
+    (hs : c ⊆ nonPrincipals R) (hchain : IsLEChain c) :
     ∃ I ∈ nonPrincipals R, ∀ J ∈ c, J ≤ I := by
   by_cases H : c.Nonempty
   · obtain ⟨K, hKmem⟩ := Set.nonempty_def.1 H

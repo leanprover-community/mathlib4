@@ -262,13 +262,13 @@ lemma isMulFreimanIso_two :
 @[to_additive] lemma IsMulFreimanIso.subset (hA : A₁ ⊆ A₂) (hf : IsMulFreimanIso n A₂ B₂ f)
     (hf' : BijOn f A₁ B₁) : IsMulFreimanIso n A₁ B₁ f where
   bijOn := hf'
-  map_prod_eq_map_prod s t hsA htA hs ht := by
-    refine hf.map_prod_eq_map_prod (fun a ha ↦ hA (hsA ha)) (fun a ha ↦ hA (htA ha)) hs ht
+  map_prod_eq_map_prod _ _ hsA htA hs ht := hf.map_prod_eq_map_prod (fun _ ha ↦ hA (hsA ha))
+    (fun _ ha ↦ hA (htA ha)) hs ht
 
 @[to_additive]
 lemma isMulFreimanHom_const {b : β} (hb : b ∈ B) : IsMulFreimanHom n A B fun _ ↦ b where
   mapsTo _ _ := hb
-  map_prod_eq_map_prod s t _ _ hs ht _ := by simp only [map_const', hs, prod_replicate, ht]
+  map_prod_eq_map_prod s t _ _ hs ht _ := by simp [hs, ht]
 
 @[to_additive (attr := simp)]
 lemma isMulFreimanHom_zero_iff : IsMulFreimanHom 0 A B f ↔ MapsTo f A B :=
@@ -457,7 +457,7 @@ The first `k` elements of `Fin (n + 1)` are `m`-Freiman isomorphic to the first 
 assuming there is no wrap-around. -/
 lemma isAddFreimanIso_Iio (hm : m ≠ 0) (hkmn : m * k ≤ n) :
     IsAddFreimanIso m (Iio (k : Fin (n + 1))) (Iio k) val := by
-  obtain _ | k := k
+  obtain - | k := k
   · simp
   have hkmn' : m * k ≤ n := (Nat.mul_le_mul_left _ k.le_succ).trans hkmn
   convert isAddFreimanIso_Iic hm hkmn' using 1 <;> ext x

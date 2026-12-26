@@ -170,7 +170,7 @@ theorem disjoint_partial_infs_eventually_top (f : ℕ → Submodule R M)
   -- A little off-by-one cleanup first:
   rsuffices ⟨n, w⟩ : ∃ n : ℕ, ∀ m, n ≤ m → OrderDual.toDual f (m + 1) = ⊤
   · use n + 1
-    rintro (_ | m) p
+    rintro (- | m) p
     · cases p
     · apply w
       exact Nat.succ_le_succ_iff.mp p
@@ -293,7 +293,7 @@ theorem eventually_codisjoint_ker_pow_range_pow (f : Module.End R M) :
   simp_rw [← hn _ hm, Submodule.eq_top_iff', Submodule.mem_sup]
   intro x
   rsuffices ⟨y, hy⟩ : ∃ y, (f ^ m) ((f ^ n) y) = (f ^ m) x
-  · exact ⟨x - (f ^ n) y, by simp only [mem_ker, map_sub, hy, sub_self], (f ^ n) y, by simp⟩
+  · exact ⟨x - (f ^ n) y, by simp [hy], (f ^ n) y, by simp⟩
   simp_rw [pow_apply_eq_iterate, ← iterate_add_apply, ← pow_apply_eq_iterate, ← mem_range,
     ← hn _ (n.le_add_left m), hn _ hm]
   exact LinearMap.mem_range_self (f ^ m) x
@@ -411,7 +411,7 @@ theorem Function.Surjective.isArtinianRing {R} [Semiring R] {S} [Semiring S] {F}
     [FunLike F R S] [RingHomClass F R S]
     {f : F} (hf : Function.Surjective f) [H : IsArtinianRing R] : IsArtinianRing S := by
   rw [isArtinianRing_iff] at H ⊢
-  exact (Ideal.orderEmbeddingOfSurjective f hf).wellFounded H
+  exact (Ideal.orderEmbeddingOfSurjective (.ofClass f) hf).wellFounded H
 
 instance isArtinianRing_rangeS {R} [Semiring R] {S} [Semiring S] (f : R →+* S) [IsArtinianRing R] :
     IsArtinianRing f.rangeS :=

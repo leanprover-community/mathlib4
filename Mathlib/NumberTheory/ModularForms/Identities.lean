@@ -53,12 +53,12 @@ theorem slash_action_generators {f : ℍ → ℂ} {Γ : Subgroup (GL (Fin 2) ℝ
     (∀ γ ∈ Γ, f ∣[k] γ = f) ↔ (∀ γ ∈ s, f ∣[k] γ = f) := by
   constructor <;> intro h γ hγ
   · exact h γ (hΓ ▸ Subgroup.mem_closure_of_mem hγ)
-  · apply Subgroup.closure_induction (p := fun γ _ ↦ f ∣[k] γ = f) h (by simp)
-    · simp +contextual [SlashAction.slash_mul]
-    · intro x hx hf
-      rw [← hf, ← SlashAction.slash_mul]
-      simp [hf]
-    · simpa [← hΓ]
+  · rw [hΓ] at hγ
+    induction hγ using Subgroup.closure_induction with
+    | mem x hx => exact h x hx
+    | one => simp
+    | mul x y hx hy ihx ihy => simp [SlashAction.slash_mul, ihx, ihy]
+    | inv x hx hf => rw [← hf, ← SlashAction.slash_mul, hf, mul_inv_cancel, SlashAction.slash_one]
 
 end Generators
 

@@ -141,7 +141,7 @@ protected theorem aeeq (hf : UnifTight f p μ) (hfg : ∀ n, f n =ᵐ[μ] g n) :
   refine ⟨s, hμs, fun n ↦ ?_⟩
   have hind : sᶜ.indicator (f n) =ᵐ[μ] sᶜ.indicator (g n) := by
     filter_upwards [hfg n] with x hx
-    simp only [indicator, mem_compl_iff, hx]
+    simp [indicator, hx]
   exact (le_of_eq <| eLpNorm_congr_ae hind.symm).trans (hfε n)
 
 protected theorem comp {ι' : Type*} (g : ι' → ι) (hf : UnifTight f p μ) :
@@ -161,7 +161,7 @@ theorem unifTight_congr_ae {g : ι → α → G} (hfg : ∀ n, f n =ᵐ[μ] g n)
 theorem unifTight_const {g : α → G} (hp_ne_top : p ≠ ∞) (hg : MemLp g p μ) :
     UnifTight (fun _ : ι => g) p μ := by
   intro ε hε
-  obtain ⟨s, _, hμs, hgε⟩ := hg.exists_eLpNorm_indicator_compl_lt hp_ne_top hε.ne'
+  obtain ⟨s, -, hμs, hgε⟩ := hg.exists_eLpNorm_indicator_compl_lt hp_ne_top hε.ne'
   exact ⟨s, ne_of_lt hμs, fun _ => hgε.le⟩
 
 /-- A single function is tight. -/
@@ -170,7 +170,7 @@ theorem unifTight_of_subsingleton [Subsingleton ι] (hp_top : p ≠ ∞)
   by_cases hι : Nonempty ι
   case neg => exact ⟨∅, (by simp), fun i => False.elim <| hι <| Nonempty.intro i⟩
   obtain ⟨i⟩ := hι
-  obtain ⟨s, _, hμs, hfε⟩ := (hf i).exists_eLpNorm_indicator_compl_lt hp_top hε.ne'
+  obtain ⟨s, -, hμs, hfε⟩ := (hf i).exists_eLpNorm_indicator_compl_lt hp_top hε.ne'
   refine ⟨s, ne_of_lt hμs, fun j => ?_⟩
   convert hfε.le
 
@@ -337,7 +337,7 @@ theorem tendsto_Lp_of_tendsto_ae (hp : 1 ≤ p) (hp' : p ≠ ∞)
     _ ≤ eLpNorm (indicator Eᶜ (f n - g)) p μ + eLpNorm (indicator E (f n - g)) p μ := by
         apply eLpNorm_add_le hp
     _ ≤ (ε / 3 + ε / 3) + ε / 3 := add_le_add hfngEcε hfngEε
-    _ = ε := by simp only [add_thirds]
+    _ = ε := by simp [add_thirds]
 
 @[deprecated "Formerly invoked in the proof of `tendsto_Lp_of_tendsto_ae`." (since := "2026-09-15")]
 private theorem tendsto_Lp_of_tendsto_ae_of_meas (hp : 1 ≤ p) (hp' : p ≠ ∞)
@@ -356,7 +356,7 @@ theorem tendsto_Lp_of_tendstoInMeasure (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hfg : TendstoInMeasure μ f atTop g) :
     Tendsto (fun n ↦ eLpNorm (f n - g) p μ) atTop (𝓝 0) := by
   refine tendsto_of_subseq_tendsto fun ns hns ↦ ?_
-  obtain ⟨ms, _, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε ↦ (hfg ε hε).comp hns
+  obtain ⟨ms, -, hms'⟩ := TendstoInMeasure.exists_seq_tendsto_ae fun ε hε ↦ (hfg ε hε).comp hns
   exact ⟨ms, tendsto_Lp_of_tendsto_ae hp hp' (fun _ ↦ hf _) hg (hui.comp _) (hut.comp _) hms'⟩
 
 /-- **Vitali's convergence theorem** (non-finite measure version).

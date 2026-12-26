@@ -348,7 +348,7 @@ theorem HasStrictDerivAt.sub (hf : HasStrictDerivAt f f' x) (hg : HasStrictDeriv
 theorem derivWithin_sub (hf : DifferentiableWithinAt 𝕜 f s x)
     (hg : DifferentiableWithinAt 𝕜 g s x) :
     derivWithin (f - g) s x = derivWithin f s x - derivWithin g s x := by
-  simp only [sub_eq_add_neg, derivWithin_add hf hg.neg, derivWithin.neg]
+  simp [sub_eq_add_neg, derivWithin_add hf hg.neg, derivWithin.neg]
 
 @[to_fun (attr := simp) deriv_fun_sub]
 theorem deriv_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :

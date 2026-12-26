@@ -121,7 +121,7 @@ instance coe_ringHom : CoeOut (DPMorphism hI hJ) (A →+* B) := ⟨DPMorphism.to
 
 variable {hI hJ}
 
-lemma isDPMorphism (f : DPMorphism hI hJ) : IsDPMorphism hI hJ f.toRingHom :=
+lemma isDPMorphism (f : DPMorphism hI hJ) : IsDPMorphism hI hJ f :=
   ⟨f.ideal_comp, f.dpow_comp⟩
 
 /-- A constructor for `DPMorphism` from a ring homomorphism `f : A →+* B` satisfying
@@ -176,7 +176,7 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 def id : DPMorphism hI hI where
   toRingHom     := RingHom.id A
   ideal_comp    := by simp
-  dpow_comp _ _ := by simp only [RingHom.id_apply]
+  dpow_comp _ _ := by simp
 
 instance : Inhabited (DPMorphism hI hI) := ⟨DPMorphism.id hI⟩
 

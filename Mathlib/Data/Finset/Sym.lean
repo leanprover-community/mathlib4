@@ -234,7 +234,7 @@ theorem sym_eq_empty : s.sym n = ∅ ↔ n ≠ 0 ∧ s = ∅ := by
   cases n
   · simp
   · refine ⟨fun h ↦ ⟨Nat.succ_ne_zero _, eq_empty_of_sym_eq_empty h⟩, ?_⟩
-    rintro ⟨_, rfl⟩
+    rintro ⟨-, rfl⟩
     exact sym_empty _
 
 @[simp]

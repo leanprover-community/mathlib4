@@ -37,7 +37,7 @@ theorem measurable_to_countable [MeasurableSpace α] [Countable α] [MeasurableS
   by_cases hyf : y ∈ range f
   · rcases hyf with ⟨y, rfl⟩
     apply h
-  · simp only [preimage_singleton_eq_empty.2 hyf, MeasurableSet.empty]
+  · simp [preimage_singleton_eq_empty.2 hyf]
 
 theorem measurable_to_countable' [MeasurableSpace α] [Countable α] [MeasurableSpace β] {f : β → α}
     (h : ∀ x, MeasurableSet (f ⁻¹' {x})) : Measurable f :=
@@ -261,12 +261,12 @@ alias Measurable.subtype_val := Measurable.subtypeVal
 @[fun_prop]
 theorem Measurable.subtype_mk {p : β → Prop} {f : α → β} (hf : Measurable f) {h : ∀ x, p (f x)} :
     Measurable fun x => (⟨f x, h x⟩ : Subtype p) := fun t ⟨s, hs⟩ =>
-  hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+  hs.2 ▸ by simp [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]
 lemma Measurable.nonnegMk {M : Type*} [Zero M] [LE M] {mM : MeasurableSpace M} {f : α → M}
     (hf : Measurable f) (h : ∀ x, 0 ≤ f x) : Measurable fun x => (⟨f x, h x⟩ : Nonneg M) :=
-  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp only [← preimage_comp, Function.comp_def, hf hs.1]
+  fun t ⟨s, hs⟩ ↦ hs.2 ▸ by simp [← preimage_comp, Function.comp_def, hf hs.1]
 
 @[fun_prop]
 lemma Measurable.posMk {M : Type*} [Zero M] [LT M] {mM : MeasurableSpace M} {f : α → M}
@@ -317,6 +317,7 @@ theorem measurable_of_restrict_of_restrict_compl {f : α → β} {s : Set α} (h
     (h₁ : Measurable (s.domRestrict f)) (h₂ : Measurable (sᶜ.domRestrict f)) : Measurable f :=
   measurable_of_measurable_union_cover s sᶜ hs hs.compl (union_compl_self s).ge h₁ h₂
 
+@[fun_prop]
 protected theorem Measurable.dite [∀ x, Decidable (x ∈ s)] {f : s → β} (hf : Measurable f)
     {g : (sᶜ : Set α) → β} (hg : Measurable g) (hs : MeasurableSet s) :
     Measurable fun x => if hx : x ∈ s then f ⟨x, hx⟩ else g ⟨x, hx⟩ :=

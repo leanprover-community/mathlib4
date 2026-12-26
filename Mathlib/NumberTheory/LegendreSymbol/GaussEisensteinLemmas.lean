@@ -12,8 +12,12 @@ import Mathlib.Data.Nat.Prime.Factorial
 /-!
 # Lemmas of Gauss and Eisenstein
 
-This file contains the Lemmas of Gauss and Eisenstein on the Legendre symbol.
-The main results are `ZMod.gauss_lemma` and `ZMod.eisenstein_lemma`.
+This file contains the lemmas of Gauss and Eisenstein on the Legendre symbol.
+
+## Main statements
+
+* `ZMod.gauss_lemma`: Gauss's lemma on the Legendre symbol.
+* `ZMod.eisenstein_lemma`: Eisenstein's lemma on the Legendre symbol.
 -/
 
 public section

@@ -539,12 +539,12 @@ def snoc (p : ∀ i : Fin n, α i.castSucc) (x : α (last n)) (i : Fin (n + 1)) 
 theorem init_snoc : init (snoc p x) = p := by
   ext i
   simp only [init, snoc, val_castSucc, is_lt, dite_true]
-  convert! cast_eq rfl (p i)
+  exact cast_eq rfl (p i)
 
 @[simp]
 theorem snoc_castSucc : snoc p x i.castSucc = p i := by
   simp only [snoc, val_castSucc, is_lt, dite_true]
-  convert! cast_eq rfl (p i)
+  exact cast_eq rfl (p i)
 
 @[simp]
 theorem snoc_apply_zero [NeZero n] : snoc p x 0 = p 0 := snoc_castSucc x p 0
@@ -968,7 +968,7 @@ theorem insertNth_zero (x : α 0) (p : ∀ j : Fin n, α (succAbove 0 j)) :
       cons x fun j ↦ _root_.cast congr(α ($succAbove_zero j)) (p j) := by
   refine insertNth_eq_iff.2 ⟨by simp, ?_⟩
   ext j
-  convert! (cons_succ x p j).symm
+  exact (cons_succ x p j).symm
 
 @[simp]
 theorem insertNth_zero' (x : β) (p : Fin n → β) : @insertNth _ (fun _ ↦ β) 0 x p = cons x p := by
@@ -1120,7 +1120,7 @@ theorem removeNth_removeNth_heq_swap {α : Fin (n + 2) → Sort*} (m : ∀ i, α
       (i.predAbove j).removeNth ((j.succAbove i).removeNth m) := by
   apply Function.hfunext rfl
   simp only [heq_iff_eq]
-  rintro k _ rfl
+  rintro k - rfl
   unfold removeNth
   apply congr_arg_heq
   rw [succAbove_succAbove_succAbove_predAbove]

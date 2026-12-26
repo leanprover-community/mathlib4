@@ -86,11 +86,50 @@ variable {ι j : Type*}
 variable {s : ι → (x : M) → V x} in
 #check T% s
 
--- Note: pre-existing bug in the delaborator, should be `T% (s i)`!
-/-- info: (T% s) i : TotalSpace (ι → (x : M) → V x) (Trivial ι (ι → (x : M) → V x)) -/
+section
+
+variable {s : ι → (x : M) → V x} {i : ι} in
+/-- info: (T% (s i)) : M → TotalSpace F V -/
 #guard_msgs in
+#check T% (s i)
+
+-- The output of T% may be confusing, but the logic is correct.
+-- The real issue is the user writing this in the first place.
 variable {s : ι → ι → (x : M) → V x} {i : ι} in
-#check T% s i
+/-- info: (T% (s i)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
+#guard_msgs in
+#check T% (s i)
+
+variable {s : ι → ι → (x : M) → V x} {i j : ι} in
+/-- info: (T% (s i j)) : M → TotalSpace F V -/
+#guard_msgs in
+#check T% (s i j)
+
+variable {s : ι → ι → (x : M) → V x} {i : ι}
+/-- info: (T% (s i i)) : M → TotalSpace F V -/
+#guard_msgs in
+#check (T% (s i i))
+
+-- TODO: delaborator output is confusing and wrong!
+variable {s : ι → ι → (x : M) → V x} {i : ι} in
+/-- info: (T% (s i)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
+#guard_msgs in
+#check T% (fun i ↦ s i i)
+
+variable {ι' : Type*}
+
+-- TODO: delaborator output is confusing and wrong!
+variable {s : ι → ι' → ι' → (x : M) → V x} {i : ι} {i₀ : ι'}
+/-- info: (T% (s i i₀)) : ι → TotalSpace ((x : M) → V x) (Trivial ι ((x : M) → V x)) -/
+#guard_msgs in
+#check (T% (fun i ↦ s i i₀ i₀))
+
+variable {s : ι → ι' → ι' → (x : M) → V x} {i : ι} {i₀ : ι'}
+/-- info: (T% (s i i₀ i₀)) : M → TotalSpace F V -/
+#guard_msgs in
+#check (T% (s i i₀ i₀))
+
+end
 
 variable {X : ι → Π x : M, TangentSpace I x} {i : ι}
 

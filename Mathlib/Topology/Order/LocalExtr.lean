@@ -135,7 +135,7 @@ theorem IsLocalExtrOn.isLocalExtr (hf : IsLocalExtrOn f s a) (hs : s ∈ 𝓝 a)
 
 @[to_dual]
 lemma isLocalMinOn_univ_iff : IsLocalMinOn f univ a ↔ IsLocalMin f a := by
-  simp only [IsLocalMinOn, IsLocalMin, nhdsWithin_univ]
+  simp [IsLocalMinOn, IsLocalMin]
 
 lemma isLocalExtrOn_univ_iff : IsLocalExtrOn f univ a ↔ IsLocalExtr f a :=
   isLocalMinOn_univ_iff.or isLocalMaxOn_univ_iff

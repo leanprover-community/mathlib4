@@ -57,9 +57,11 @@ def Coinvariants := V ⧸ Coinvariants.ker ρ
 
 namespace Coinvariants
 
-instance : AddCommGroup (Coinvariants ρ) := inferInstanceAs <| AddCommGroup (_ ⧸ _)
+instance : AddCommGroup (Coinvariants ρ) := fast_instance% inferInstanceAs <| AddCommGroup (_ ⧸ _)
 
-instance : Module k (Coinvariants ρ) := inferInstanceAs <| Module k (_ ⧸ _)
+/-- This is a local fix for issue #47740.-/
+instance (priority := 1100) : Module k (Coinvariants ρ) :=
+  fast_instance% inferInstanceAs <| Module k (_ ⧸ _)
 
 instance [Module.Finite k V] : Module.Finite k (Coinvariants ρ) :=
   inferInstanceAs <| Module.Finite k (V ⧸ Coinvariants.ker ρ)

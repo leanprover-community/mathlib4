@@ -487,8 +487,8 @@ def Mathlib.TacticAnalysis.tryAtEachStepFromStrings
 
 Reads from environment variables:
 
-- `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
-- `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
+* `TRY_AT_EACH_STEP_TACTIC`: Tactic syntax to try (e.g., "grind") - required
+* `TRY_AT_EACH_STEP_LABEL`: Human-readable label for output (optional, defaults to tactic)
 
 If `TRY_AT_EACH_STEP_TACTIC` is missing, this linter does nothing.
 

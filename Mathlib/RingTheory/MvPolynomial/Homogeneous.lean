@@ -412,7 +412,7 @@ lemma exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux
     simp only [map_zero]
     rw [← Nat.sub_ne_zero_iff_lt] at hi
     exact hi.symm
-  simp_rw [eval_eq_eval_mv_eval', eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
+  simp_rw [eval_eq_eval_mv_eval, eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
     eval_zero, one_pow, mul_one, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero aux, zero_add]
   contrapose hFn
   ext d
@@ -475,7 +475,7 @@ lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial
     obtain ⟨r₀, hr₀⟩ : ∃ r₀, Polynomial.eval r₀ φ ≠ 0 :=
       φ.exists_eval_ne_zero_of_natDegree_lt_card hφ₀ hφR
     use Fin.cons r₀ r
-    rwa [eval_eq_eval_mv_eval']
+    rwa [eval_eq_eval_mv_eval]
 
 /-- See `MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero`
 for a version that assumes `Infinite R`. -/
@@ -549,12 +549,12 @@ theorem homogeneousComponent_mem :
 theorem coeff_homogeneousComponent (d : σ →₀ ℕ) :
     (homogeneousComponent n φ).coeff d = if d.degree = n then φ.coeff d else 0 := by
   rw [degree_eq_weight_one]
-  convert! coeff_weightedHomogeneousComponent n φ d
+  exact coeff_weightedHomogeneousComponent n φ d
 
 theorem homogeneousComponent_apply :
     homogeneousComponent n φ = ∑ d ∈ φ.support with d.degree = n, monomial d (φ.coeff d) := by
   simp_rw [degree_eq_weight_one]
-  convert! weightedHomogeneousComponent_apply n φ
+  exact weightedHomogeneousComponent_apply n φ
 
 theorem homogeneousComponent_isHomogeneous : (homogeneousComponent n φ).IsHomogeneous n :=
   weightedHomogeneousComponent_isWeightedHomogeneous n φ
@@ -609,6 +609,52 @@ lemma rename_homogeneousComponent {τ : Type*} {φ : σ → τ} (n : ℕ) (p : M
       homogeneousComponent_of_mem (isHomogeneous_monomial c (Finsupp.degree_mapDomain φ d))]
     split_ifs <;> simp [rename_monomial]
   | add p q hp hq => simp [map_add, hp, hq]
+
+@[aesop simp]
+lemma homogeneousComponent_monomial (m : σ →₀ ℕ) (c : R) (n : ℕ) :
+    (monomial m c).homogeneousComponent n = if m.degree = n then monomial m c else 0 := by
+  simp_rw [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl), eq_comm]
+
+lemma homogeneousComponent_mul_eq_of_totalDegree_le {f g : MvPolynomial σ R} {n m : ℕ}
+    (hn : f.totalDegree ≤ n) (hm : g.totalDegree ≤ m) :
+    (f * g).homogeneousComponent (n + m) = f.homogeneousComponent n * g.homogeneousComponent m := by
+  rw [f.as_sum, g.as_sum]
+  simp only [map_sum, Finset.sum_mul_sum, homogeneousComponent_monomial, monomial_mul_monomial]
+  refine Finset.sum_congr rfl fun i hi ↦ ?_
+  refine Finset.sum_congr rfl fun j hj ↦ ?_
+  rw [ite_zero_mul_ite_zero, monomial_mul_monomial]
+  have : i.degree ≤ n := le_trans (le_totalDegree hi) hn
+  have : j.degree ≤ m := le_trans (le_totalDegree hj) hm
+  grind
+
+lemma homogeneousComponent_pow_eq_of_totalDegree_le {f : MvPolynomial σ R} {n : ℕ}
+    (hn : f.totalDegree ≤ n) (k : ℕ) :
+    (f ^ k).homogeneousComponent (k * n) = f.homogeneousComponent n ^ k := by
+  induction k with
+  | zero => simp
+  | succ k hk =>
+    rw [add_mul, one_mul, pow_succ, pow_succ, ← hk]
+    refine homogeneousComponent_mul_eq_of_totalDegree_le ?_ hn
+    exact (totalDegree_pow _ _).trans (by gcongr)
+
+lemma homogeneousComponent_ne_zero {f : MvPolynomial σ R} {d : σ →₀ ℕ} (hd : d ∈ f.support) {n : ℕ}
+    (hn : d.degree = n) : f.homogeneousComponent n ≠ 0 := by
+  rw [ne_zero_iff]
+  use d
+  simpa [coeff_homogeneousComponent, hn] using hd
+
+lemma homogeneousComponent_totalDegree_ne_zero {f : MvPolynomial σ R} (h : f ≠ 0) :
+    f.homogeneousComponent f.totalDegree ≠ 0 := by
+  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h) Finsupp.degree
+  exact homogeneousComponent_ne_zero hd1 hd2.symm
+
+@[simp]
+lemma totalDegree_homogeneousComponent_totalDegree (f : MvPolynomial σ R) :
+    (f.homogeneousComponent f.totalDegree).totalDegree = f.totalDegree := by
+  obtain rfl | h := eq_or_ne f 0
+  · simp
+  · exact homogeneousComponent_isHomogeneous f.totalDegree f |>.totalDegree
+      (homogeneousComponent_totalDegree_ne_zero h)
 
 end HomogeneousComponent
 

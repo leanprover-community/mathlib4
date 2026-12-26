@@ -1005,7 +1005,7 @@ theorem MDifferentiableWithinAt.congr_of_eventuallyEq_of_mem
 
 theorem MDifferentiableWithinAt.congr_of_eventuallyEq_insert
     (h : MDiffAt[s] f x) (h₁ : f₁ =ᶠ[𝓝[insert x s] x] f) : MDiffAt[s] f₁ x :=
-  (h.insert.congr_of_eventuallyEq_of_mem h₁ (mem_insert x s)).of_insert
+  (h.insert.congr_of_eventuallyEq_of_mem h₁ (mem_insert_self x s)).of_insert
 
 theorem Filter.EventuallyEq.mdifferentiableWithinAt_iff (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) :
     MDiffAt[s] f x ↔ MDiffAt[s] f₁ x :=
