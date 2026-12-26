@@ -149,7 +149,7 @@ in `(a, b)` is the number of sign variations of the Sturm sequence of `p` and `p
 the number at `b`. -/
 theorem card_roots_Ioo_eq_sturmSignVariations_sub {a b : ℝ} {p : ℝ[X]} (hab : a < b)
     (hpa : p.eval a ≠ 0) (hpb : p.eval b ≠ 0) :
-    #{x ∈ p.roots.toFinset | x ∈ Ioo a b} =
+    #{x ∈ p.roots.toFinset | a < x ∧ x < b} =
       sturmSignVariations p (derivative p) (sign ∘ eval a) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
   simpa [tarskiQueryOn] using tarskiQueryOn_Ioo_eq_sturmSignVariations_sub 1 hab hpa hpb
@@ -197,7 +197,7 @@ theorem tarskiQueryOn_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (q :
 sign variations of the Sturm sequence of `p` and `p'` at `a` minus the number at `+∞`. The sign of
 an entry `s` at `+∞` is that of `s.leadingCoeff`. -/
 theorem card_roots_Ioi_eq_sturmSignVariations_sub {a : ℝ} {p : ℝ[X]} (hpa : p.eval a ≠ 0) :
-    #{x ∈ p.roots.toFinset | x ∈ Ioi a} =
+    #{x ∈ p.roots.toFinset | a < x} =
       sturmSignVariations p (derivative p) (sign ∘ eval a) -
         sturmSignVariations p (derivative p) (sign ∘ leadingCoeff) := by
   simpa [tarskiQueryOn] using tarskiQueryOn_Ioi_eq_sturmSignVariations_sub 1 hpa
@@ -225,7 +225,7 @@ theorem tarskiQueryOn_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (q :
 sign variations of the Sturm sequence of `p` and `p'` at `-∞` minus the number at `b`. The sign of
 an entry `s` at `-∞` is that of `(-1) ^ s.natDegree * s.leadingCoeff`. -/
 theorem card_roots_Iio_eq_sturmSignVariations_sub {b : ℝ} {p : ℝ[X]} (hpb : p.eval b ≠ 0) :
-    #{x ∈ p.roots.toFinset | x ∈ Iio b} =
+    #{x ∈ p.roots.toFinset | x < b} =
       sturmSignVariations p (derivative p) (fun s => sign ((-1) ^ s.natDegree * s.leadingCoeff)) -
         sturmSignVariations p (derivative p) (sign ∘ eval b) := by
   simpa [tarskiQueryOn] using tarskiQueryOn_Iio_eq_sturmSignVariations_sub 1 hpb
