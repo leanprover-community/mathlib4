@@ -266,7 +266,6 @@ theorem not_isField_of_isSquare_discr [NeZero (2 : K)] {a b : K}
 not a square. -/
 theorem isField_iff_not_isSquare_discr [NeZero (2 : K)] {a b : K} :
     IsField (QuadraticAlgebra K a b) ↔ ¬ IsSquare (discr a b) := by
-  let : Invertible (2 : K) := invertibleOfNonzero two_ne_zero
   refine ⟨fun hfield h ↦ not_isField_of_isSquare_discr h hfield, fun h ↦ ?_⟩
   have : Fact (¬ IsSquare (discr a b)) := ⟨h⟩
   exact Field.toIsField (QuadraticAlgebra K a b)

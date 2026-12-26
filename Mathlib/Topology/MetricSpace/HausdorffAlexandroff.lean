@@ -78,8 +78,6 @@ of the Cantor set. -/
 theorem exists_nat_bool_continuous_surjective_of_compact (X : Type*) [Nonempty X] [MetricSpace X]
     [CompactSpace X] : ∃ f : (ℕ → Bool) → X, Continuous f ∧ Function.Surjective f := by
   -- `X` is homeomorphic to a closed subset `KH` of the Hilbert cube.
-  let : TopologicalSpace.SeparableSpace X :=
-    TopologicalSpace.SecondCountableTopology.to_separableSpace
   obtain ⟨emb, h_emb⟩ := Metric.PiNatEmbed.exists_embedding_to_hilbert_cube (X := X)
   let KH : Set (ℕ → unitInterval) := Set.range emb
   let g : X ≃ₜ KH := h_emb.toHomeomorph

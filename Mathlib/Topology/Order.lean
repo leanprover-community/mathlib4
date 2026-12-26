@@ -419,7 +419,6 @@ theorem isOpen_induced_iff [t : TopologicalSpace Y] {s : Set X} {f : X → Y} :
 
 theorem isClosed_induced_iff [t : TopologicalSpace Y] {s : Set X} {f : X → Y} :
     IsClosed[t.induced f] s ↔ ∃ t, IsClosed t ∧ f ⁻¹' t = s := by
-  let := t.induced f
   simp only [← isOpen_compl_iff, isOpen_induced_iff]
   exact compl_surjective.exists.trans (by simp only [preimage_compl, compl_inj_iff])
 
@@ -880,7 +879,6 @@ theorem continuous_id_of_le {t t' : TopologicalSpace X} (h : t ≤ t') : Continu
 -- 𝓝 in the induced topology
 theorem mem_nhds_induced [T : TopologicalSpace X] (f : Y → X) (a : Y) (s : Set Y) :
     s ∈ @nhds Y (TopologicalSpace.induced f T) a ↔ ∃ u ∈ 𝓝 (f a), f ⁻¹' u ⊆ s := by
-  let := T.induced f
   simp_rw [mem_nhds_iff, isOpen_induced_iff]
   constructor
   · rintro ⟨u, usub, ⟨v, openv, rfl⟩, au⟩
