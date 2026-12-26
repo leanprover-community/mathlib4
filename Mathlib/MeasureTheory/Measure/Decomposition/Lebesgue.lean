@@ -225,7 +225,7 @@ lemma absolutelyContinuous_withDensity_rnDeriv [HaveLebesgueDecomposition ν μ]
     μ ≪ μ.withDensity (ν.rnDeriv μ) := by
   rw [haveLebesgueDecomposition_add ν μ] at hμν
   refine AbsolutelyContinuous.mk (fun s _ hνs ↦ ?_)
-  obtain ⟨t, _, ht1, ht2⟩ := mutuallySingular_singularPart ν μ
+  obtain ⟨t, -, ht1, ht2⟩ := mutuallySingular_singularPart ν μ
   rw [← inter_union_compl s, ← nonpos_iff_eq_zero]
   refine (measure_union_le (s ∩ t) (s ∩ tᶜ)).trans ?_
   simp only [nonpos_iff_eq_zero, add_eq_zero]
@@ -917,7 +917,7 @@ theorem haveLebesgueDecomposition_of_finiteMeasure [IsFiniteMeasure μ] [IsFinit
         specialize hE₃ A hA
         rw [lintegral_add_left measurable_const, lintegral_const, restrict_apply_univ]
         rw [Measure.sub_apply (hA.inter hE₁) hle, withDensity_apply _ (hA.inter hE₁)] at hE₃
-        refine add_le_of_le_tsub_right_of_le (hξle _ (hA.inter hE₁)) hE₃
+        exact add_le_of_le_tsub_right_of_le (hξle _ (hA.inter hE₁)) hE₃
       -- from this, we can show `ξ + ε * E.indicator` is a function in `measurableLE` with
       -- integral greater than `ξ`
       have hξε : (ξ + E.indicator fun _ ↦ (ε : ℝ≥0∞)) ∈ measurableLE ν μ := by

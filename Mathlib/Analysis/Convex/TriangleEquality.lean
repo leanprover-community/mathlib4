@@ -95,7 +95,7 @@ theorem norm_sum_eq_iff_exists_smul :
   · rcases eq_or_ne (v i) 0 with hv | hv
     · simp [hv]
     · rw [← normalize_eq_of_pairwise_sameRay h hi hv, NormedSpace.norm_smul_normalize]
-  · rintro ⟨c, hvc⟩ i hi j hj _
+  · rintro ⟨c, hvc⟩ i hi j hj -
     rw [Function.onFun, hvc i hi, hvc j hj]
     exact (SameRay.sameRay_nonneg_smul_left c (norm_nonneg _)).nonneg_smul_right (norm_nonneg _)
 
