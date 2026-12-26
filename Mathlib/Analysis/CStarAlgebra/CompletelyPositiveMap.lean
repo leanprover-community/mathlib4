@@ -113,7 +113,8 @@ lemma map_cstarMatrix_nonneg {n : Type*} [Fintype n] [CompletelyPositiveMapClass
   rw [← mapₗ_reindexₐ] at hmain
   simpa [reindexₐ_symm] using map_nonneg (reindexₐ ℂ A₂ e).symm hmain
 
-@[deprecated (since := "2026-12-26")] alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg :=
+@[deprecated (since := "2026-12-26")] 
+alias _root_.CompletelyPositiveMap.map_cstarMatrix_nonneg :=
   CompletelyPositiveMapClass.map_cstarMatrix_nonneg
 
 end CompletelyPositiveMapClass
@@ -162,7 +163,6 @@ protected def id : A₁ →CP A₁ :=
   { LinearMap.id with
     map_cstarMatrix_nonneg' k M hM := by simp [hM] }
 
-open CompletelyPositiveMapClass in
 /-- The composition of two CP maps, as a CP map. -/
 @[simps!]
 protected def comp (f : A₂ →CP A₃) (g : A₁ →CP A₂) : A₁ →CP A₃ :=
