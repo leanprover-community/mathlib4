@@ -15,9 +15,6 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The convolution algebra `L¹(G)`
 
@@ -36,6 +33,9 @@ multiplication is the convolution `(f * g)(x) = ∫ f(y) g(-y + x) dμ(y)`.
 We use a type synonym because the pointwise `Star` on `Lp 𝕜 1 μ` is not the involution of the
 convolution algebra. The product is defined as the `Lp 𝕜 1 μ`-valued integral
 `∫ y, f y • τ_y g ∂μ`, where `τ_y g = (x ↦ g (-y + x))`.
+
+We use `g(-y + x)`, whereas `MeasureTheory.convolution` uses `g(x - y)`. The two agree when `G` is
+commutative, which is why `MeasureTheory.L1Conv.coeFn_mul` assumes commutativity.
 
 ## TODO
 
