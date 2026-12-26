@@ -312,6 +312,14 @@ theorem existsUnique_iff_card_one {α} [Fintype α] (p : α → Prop) [Decidable
 nonrec theorem two_lt_card_iff : 2 < card α ↔ ∃ a b c : α, a ≠ b ∧ a ≠ c ∧ b ≠ c := by
   simp_rw [← Finset.card_univ, two_lt_card_iff, mem_univ, true_and]
 
+/-- If `α` has at least three elements, then for any `a b : α` (not necessarily distinct) there is
+some `c : α` distinct from both. -/
+theorem exists_ne_ne_of_three_le_card (h : 3 ≤ card α) (a b : α) : ∃ c, c ≠ a ∧ c ≠ b := by
+  classical
+  obtain ⟨c, -, hc⟩ := exists_mem_notMem_of_card_lt_card (s := {a, b}) (t := univ) <|
+    card_le_two.trans_lt (by rw [Finset.card_univ]; omega)
+  exact ⟨c, by simpa [not_or] using hc⟩
+
 theorem card_of_bijective {f : α → β} (hf : Bijective f) : card α = card β :=
   card_congr (Equiv.ofBijective f hf)
 
