@@ -206,4 +206,96 @@ theorem exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant
 
 end KrylovBogolyubov
 
+/-- If a continuous map is uniquely ergodic on a compact space, then the Birkhoff averages of a
+continuous function converge uniformly to the average against the invariant measure. -/
+theorem tendstoUniformly_birkhoffAverage [TopologicalSpace X] [BorelSpace X] [T2Space X]
+    [CompactSpace X] {f : X → X} (hf : Continuous f) (μ : Measure X)
+    (h : ∀ (ν : Measure X), MeasurePreserving f ν ν → Measure.Regular ν →
+      IsProbabilityMeasure ν → ν = μ)
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {g : X → E} (hg : Continuous g) :
+    TendstoUniformly (birkhoffAverage ℝ f g) (fun _ ↦ ∫ y, g y ∂μ) atTop := by
+  /- If the convergence were not uniform, then taking a suitable sequence `y n` in `X` and suitable
+  times `u n`, one could find a sequence of Birkhoff sums converging to another limit. But
+  a subsequence of empirical measures based at `y n` with length `u n` converges to an invariant
+  measure, which has to be `μ` by uniqueness. This is a contradiction.
+  The machinery to extract a converging subsequence is already done in the lemma
+  `exists_measurePreserving_isProbabilityMeasure_mapClusterPt`, which is also used in the proof
+  of Krylov-Bogolyubov theorem. -/
+  contrapose! h
+  simp only [Metric.tendstoUniformly_iff, gt_iff_lt, eventually_atTop, not_forall,
+    not_exists, not_lt, exists_prop] at h
+  rcases h with ⟨ε, εpos, hε⟩
+  choose u le_u y hy using hε
+  have : Tendsto u atTop atTop := tendsto_atTop_mono le_u tendsto_id
+  rcases exists_measurePreserving_isProbabilityMeasure_mapClusterPt hf (u := u) y this hg
+    with ⟨ν, hν₁, hν₂, hν₃, hgν⟩
+  refine ⟨ν, hν₁, hν₂, hν₃, ?_⟩
+  rintro rfl
+  rcases (mapClusterPt_iff_ultrafilter.mp hgν) with ⟨U, hUl, hUμ⟩
+  have : ε ≤ dist (∫ (y : X), g y ∂ν) (∫ (y : X), g y ∂ν) := by
+    apply le_of_tendsto_of_tendsto' (b := (U : Filter ℕ)) tendsto_const_nhds ?_ hy
+    exact Tendsto.dist tendsto_const_nhds hUμ
+  simp at this
+  linarith
+
+/-- If a continuous map is uniquely ergodic on a compact set, then the Birkhoff averages of a
+continuous function converge uniformly to the average against the invariant measure. -/
+theorem tendstoUniformlyOn_birkhoffAverage [TopologicalSpace X] [BorelSpace X] [T2Space X]
+    {K : Set X} (hcomp : IsCompact K)
+    {f : X → X} (hfcont : ContinuousOn f K) (hfmap : Set.MapsTo f K K)
+    (μ : Measure X) (hfmeas : Measurable f) -- TODO: relax hfmeas
+    (h : ∀ (ν : Measure X), MeasurePreserving f ν ν
+      → Measure.Regular ν → IsProbabilityMeasure ν → Measure.support ν ⊆ K → ν = μ)
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    {g : X → E} (hg : ContinuousOn g K) :
+    TendstoUniformlyOn (birkhoffAverage ℝ f g) (fun _ ↦ ∫ y, g y ∂μ) atTop K := by
+  /- This is a restatement of `tendstoUniformly_birkhoffAverage` on the compact subtype `K`. -/
+  rcases Set.eq_empty_or_nonempty K with rfl | hKne
+  · simp
+  rw [tendstoUniformlyOn_iff_restrict]
+  have : CompactSpace K := isCompact_iff_compactSpace.mp hcomp
+  let ι : K → X := Subtype.val
+  have ιrange : K = Set.range ι := by simp [ι]
+  let fK : K → K := hfmap.restrict f K K
+  have hfKcont : Continuous fK := hfcont.mapsToRestrict hfmap
+  let μK : Measure K := μ.comap ι
+  have hsemi : Function.Semiconj ι fK f := fun x ↦ rfl
+  -- transfer the average from the whole space to `K`
+  have I : ∫ y, g (ι y) ∂μK = ∫ x, g x ∂μ := by
+    simp only [μK]
+    rw [integral_subtype_comap hcomp.measurableSet]
+    rcases exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant hcomp hKne
+      hfcont hfmap hfmeas with ⟨μ', h1, h2, h3, h4⟩
+    rw [← h μ' h1 h2 h3 h4]
+    apply setIntegral_eq_integral_of_ae_compl_eq_zero
+    filter_upwards [Measure.support_mem_ae_of_regular] with x hx h'x using (h'x (h4 hx)).elim
+  rw [← I]
+  -- show that the induced map on `K` is uniquely ergodic
+  have hK (ν : Measure K) (hνmap : MeasurePreserving fK ν ν)
+      (hνreg : Measure.Regular ν) (hνprob : IsProbabilityMeasure ν) : ν = μK := by
+    have H : ν.map ι = μ := by
+      apply h
+      · exact MeasurePreserving.of_semiconj (f := ι)
+          (Measurable.measurePreserving measurable_subtypeVal ν) hνmap hsemi hfmeas
+      · have : (ν.map ι).InnerRegular :=
+          Measure.InnerRegular.map_of_continuous continuous_subtypeVal
+        infer_instance
+      · infer_instance
+      · refine Measure.support_subset_of_isClosed hcomp.isClosed ?_
+        simp_rw [ιrange]
+        apply MeasureTheory.ae_map_mem_range ?_ (by fun_prop)
+        rw [← ιrange]
+        exact hcomp.measurableSet
+    have : MeasurableEmbedding ι := MeasurableEmbedding.subtypeVal hcomp.measurableSet
+    simp [μK, ← H, this.comap_map]
+  -- use unique ergodicity on `K` to obtain uniform convergence there
+  have L : TendstoUniformly (birkhoffAverage ℝ fK (g ∘ ι)) (fun _ ↦ ∫ y, g (ι y) ∂μK) atTop := by
+    apply tendstoUniformly_birkhoffAverage hfKcont μK hK
+    rw [← continuousOn_univ]
+    exact hg.comp (by fun_prop) (by simp [ι])
+  convert! L with n
+  ext x
+  simp [hsemi.birkhoffAverage_comp (R := ℝ), ι]
+
 end MeasureTheory
