@@ -174,4 +174,51 @@ theorem etvDist_eq_lintegral_eNorm_rnDeriv_add_singularPart :
 alias etvDist_eq_lintegral_enorm_rnDeriv_add_singularPart :=
   etvDist_eq_lintegral_eNorm_rnDeriv_add_singularPart
 
+/-- On a finite space with measurable singletons, the total variation distance is the
+sum of absolute differences of the singleton masses. This is the unhalved normalization. -/
+lemma tvDist_eq_sum_abs_measureReal_singleton [Fintype 𝓧] [MeasurableSingletonClass 𝓧] :
+    tvDist μ ν = ∑ a, |μ.real {a} - ν.real {a}| := by
+  classical
+  have hsingle (a : 𝓧) :
+      tvDist (μ.restrict {a}) (ν.restrict {a}) = |μ.real {a} - ν.real {a}| := by
+    rcases le_total (μ {a}) (ν {a}) with h | h
+    · have hle : μ.restrict {a} ≤ ν.restrict {a} := by
+        rw [Measure.restrict_singleton, Measure.restrict_singleton]
+        intro s
+        simp only [smul_apply, smul_eq_mul]
+        gcongr
+      rw [tvDist_of_le hle]
+      simp only [Measure.real, Measure.restrict_apply_univ]
+      rw [abs_of_nonpos (sub_nonpos.mpr (ENNReal.toReal_mono (measure_ne_top ν _) h))]
+      ring
+    · have hle : ν.restrict {a} ≤ μ.restrict {a} := by
+        rw [Measure.restrict_singleton, Measure.restrict_singleton]
+        intro s
+        simp only [smul_apply, smul_eq_mul]
+        gcongr
+      rw [tvDist_of_ge hle]
+      simp only [Measure.real, Measure.restrict_apply_univ]
+      rw [abs_of_nonneg (sub_nonneg.mpr (ENNReal.toReal_mono (measure_ne_top μ _) h))]
+  have hfin (s : Finset 𝓧) :
+      tvDist (μ.restrict (↑s : Set 𝓧)) (ν.restrict (↑s : Set 𝓧)) =
+        ∑ a ∈ s, |μ.real {a} - ν.real {a}| := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+      have h₁ : ({a} : Set 𝓧) ∩ ↑(insert a s) = {a} := by
+        ext x
+        simp
+      have h₂ : ({a} : Set 𝓧)ᶜ ∩ ↑(insert a s) = ↑s := by
+        ext x
+        simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_singleton_iff,
+          Finset.mem_coe, Finset.mem_insert]
+        grind
+      have h := tvDist_restrict_add_compl
+        (μ := μ.restrict (↑(insert a s) : Set 𝓧))
+        (ν := ν.restrict (↑(insert a s) : Set 𝓧)) (measurableSet_singleton a)
+      simp only [Measure.restrict_restrict (measurableSet_singleton a),
+        Measure.restrict_restrict (measurableSet_singleton a).compl, h₁, h₂] at h
+      rw [← h, hsingle, ih, Finset.sum_insert ha]
+  simpa using hfin (Finset.univ : Finset 𝓧)
+
 end MeasureTheory
