@@ -900,7 +900,7 @@ lemma conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
     e.conjStarAlgEquiv x = e ∘L x ∘L e.symm := rfl
 
 @[simp]
-lemma coe_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
+lemma toLinearMap_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
     (e.conjStarAlgEquiv x : K →ₗ[𝕜] K) = e.toLinearEquiv.conj x :=
   rfl
 
