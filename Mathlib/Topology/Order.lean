@@ -237,6 +237,18 @@ theorem closure.mono (h : t₁ ≤ t₂) : closure[t₁] s ⊆ closure[t₂] s :
 theorem isOpen_implies_isOpen_iff : (∀ s, IsOpen[t₁] s → IsOpen[t₂] s) ↔ t₂ ≤ t₁ :=
   Iff.rfl
 
+theorem nhds_mono {t₁ t₂ : TopologicalSpace X} {a : X} (h : t₁ ≤ t₂) :
+    @nhds X t₁ a ≤ @nhds X t₂ a :=
+  le_nhds_iff.2 fun s ha hs => @IsOpen.mem_nhds X t₁ a s (hs.mono h) ha
+
+theorem le_of_nhds_le_nhds (h : ∀ x, @nhds X t₁ x ≤ @nhds X t₂ x) : t₁ ≤ t₂ := fun s => by
+  rw [@isOpen_iff_mem_nhds _ t₁, @isOpen_iff_mem_nhds _ t₂]
+  exact fun hs a ha => h _ (hs _ ha)
+
+theorem le_iff_nhds {X : Type*} (t t' : TopologicalSpace X) :
+    t ≤ t' ↔ ∀ x, @nhds X t x ≤ @nhds X t' x :=
+  ⟨fun h _ => nhds_mono h, le_of_nhds_le_nhds⟩
+
 section nontriviality
 
 /--
@@ -245,16 +257,25 @@ that is that its topology equals the indiscrete topology `⊤`.
 
 This can also go by the name "trivial topology" or "codiscrete topology".
 -/
-@[mk_iff, pibase topology P000129]
+@[pibase topology P000129]
 class IndiscreteTopology (X) [TopologicalSpace X] where
   eq_top (X) : ‹TopologicalSpace X› = ⊤
 
 instance : @IndiscreteTopology X ⊤ := @IndiscreteTopology.mk _ ⊤ rfl
 
+theorem indiscreteTopology_iff_eq_top : IndiscreteTopology X ↔ ‹TopologicalSpace X› = ⊤ :=
+  ⟨@IndiscreteTopology.eq_top _ _, IndiscreteTopology.mk⟩
+
+@[deprecated (since := "2026-12-26")] alias indiscreteTopology_iff := indiscreteTopology_iff_eq_top
+
 /-- A topological space is nontrivial if it is not the indiscrete topology. -/
-@[mk_iff]
 class NontrivialTopology (X) [TopologicalSpace X] where
   ne_top (X) : ‹TopologicalSpace X› ≠ ⊤
+
+theorem nontrivialTopology_iff_ne_top : NontrivialTopology X ↔ ‹TopologicalSpace X› ≠ ⊤ :=
+  ⟨@NontrivialTopology.ne_top _ _, NontrivialTopology.mk⟩
+
+@[deprecated (since := "2026-12-26")] alias nontrivialTopology_iff := nontrivialTopology_iff_ne_top
 
 theorem TopologicalSpace.indiscrete_or_nontrivial (X) [TopologicalSpace X] :
     IndiscreteTopology X ∨ NontrivialTopology X :=
@@ -305,6 +326,39 @@ theorem continuous_of_indiscreteTopology {β} [TopologicalSpace β] [IndiscreteT
     {f : X → β} : Continuous f where
   isOpen_preimage := by simp [IndiscreteTopology.isOpen_iff]
 
+theorem nhds_indiscrete [TopologicalSpace X] [IndiscreteTopology X] (a : X) :
+    nhds a = ⊤ := by
+  rw [← top_le_iff, le_nhds_iff]
+  simp [IndiscreteTopology.isOpen_iff, or_imp]
+
+@[deprecated (since := "2026-12-26")]
+alias IndiscreteTopology.nhds_eq := nhds_indiscrete
+
+theorem nhds_top {a : X} : @nhds X ⊤ a = ⊤ :=
+  letI : TopologicalSpace X := ⊤; nhds_indiscrete _
+
+theorem indiscreteTopology_iff_nhds [TopologicalSpace X] :
+    IndiscreteTopology X ↔ ∀ a : X, nhds a = ⊤ := by
+  refine ⟨@nhds_indiscrete _ _, fun h => ⟨?_⟩⟩
+  rw [← top_le_iff, le_iff_nhds]
+  simp [h]
+
+theorem indiscreteTopology_of_le {t₁ t₂ : TopologicalSpace X} (h : t₁ ≤ t₂)
+    (ht₁ : @IndiscreteTopology X t₁) : @IndiscreteTopology X t₂ := by
+  rw [indiscreteTopology_iff_eq_top, ← top_le_iff] at ht₁ ⊢
+  exact ht₁.trans h
+
+theorem IndiscreteTopology.of_continuous_surjective
+    {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [IndiscreteTopology X] {f : X → Y}
+    (hc : Continuous f) (hsurj : Surjective f) : IndiscreteTopology Y :=
+  indiscreteTopology_iff_nhds.2 (hsurj.forall.2 fun x => top_le_iff.1 <|
+    hc.continuousAt.trans' (by simp [nhds_indiscrete, hsurj.range_eq]))
+
+theorem nontrivialTopology_of_le {t₁ t₂ : TopologicalSpace X} (h : t₁ ≤ t₂)
+    (ht₂ : @NontrivialTopology X t₂) : @NontrivialTopology X t₁ := by
+  rw [nontrivialTopology_iff_ne_top, ← lt_top_iff_ne_top] at ht₂ ⊢
+  exact h.trans_lt ht₂
+
 /-- A topological space is discrete if every set is open, that is,
   its topology equals the discrete topology `⊥`. -/
 @[pibase topology P000052]
@@ -353,12 +407,11 @@ theorem mem_nhds_discrete {x : X} {s : Set X} :
 
 end DiscreteTopology
 
-theorem le_of_nhds_le_nhds (h : ∀ x, @nhds X t₁ x ≤ @nhds X t₂ x) : t₁ ≤ t₂ := fun s => by
-  rw [@isOpen_iff_mem_nhds _ t₁, @isOpen_iff_mem_nhds _ t₂]
-  exact fun hs a ha => h _ (hs _ ha)
-
 theorem eq_bot_of_singletons_open {t : TopologicalSpace X} (h : ∀ x, IsOpen[t] {x}) : t = ⊥ :=
   bot_unique fun s _ => biUnion_of_singleton s ▸ isOpen_biUnion fun x _ => h x
+
+theorem discreteTopology_iff_eq_bot : @DiscreteTopology X t ↔ t = ⊥ :=
+  ⟨@DiscreteTopology.eq_bot X t, DiscreteTopology.mk⟩
 
 theorem discreteTopology_iff_forall_isOpen [TopologicalSpace X] :
     DiscreteTopology X ↔ ∀ s : Set X, IsOpen s :=
@@ -372,11 +425,6 @@ theorem discreteTopology_iff_forall_isClosed [TopologicalSpace X] :
 theorem discreteTopology_iff_isOpen_singleton [TopologicalSpace X] :
     DiscreteTopology X ↔ (∀ a : X, IsOpen ({a} : Set X)) :=
   ⟨fun _ _ ↦ isOpen_discrete _, fun h ↦ ⟨eq_bot_of_singletons_open h⟩⟩
-
-theorem DiscreteTopology.of_finite_of_isClosed_singleton [TopologicalSpace X] [Finite X]
-    (h : ∀ a : X, IsClosed {a}) : DiscreteTopology X :=
-  discreteTopology_iff_forall_isClosed.mpr fun s ↦
-    s.iUnion_of_singleton_coe ▸ isClosed_iUnion_of_finite fun _ ↦ h _
 
 theorem discreteTopology_iff_singleton_mem_nhds [TopologicalSpace X] :
     DiscreteTopology X ↔ ∀ x : X, {x} ∈ 𝓝 x := by
@@ -395,11 +443,16 @@ theorem discreteTopology_iff_nhds_ne [TopologicalSpace X] :
     DiscreteTopology X ↔ ∀ x : X, 𝓝[≠] x = ⊥ := by
   simp only [discreteTopology_iff_singleton_mem_nhds, nhdsWithin, inf_principal_eq_bot, compl_compl]
 
+theorem discreteTopology_of_le {t₁ t₂ : TopologicalSpace X} (h : t₁ ≤ t₂)
+    (ht₂ : @DiscreteTopology X t₂) : @DiscreteTopology X t₁ := by
+  rw [discreteTopology_iff_eq_bot, ← le_bot_iff] at ht₂ ⊢
+  exact h.trans ht₂
+
 /--
 If the codomain of a continuous injective function has discrete topology,
 then so does the domain.
 
-See also `Embedding.discreteTopology` for an important special case.
+See also `Topology.IsEmbedding.discreteTopology` for an important special case.
 -/
 theorem DiscreteTopology.of_continuous_injective
     {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [DiscreteTopology Y] {f : X → Y}
@@ -599,7 +652,7 @@ instance : IndiscreteTopology (WithTopology X ⊤) where
 
 protected theorem WithTopology.nontrivialTopology_iff {t : TopologicalSpace X} :
     NontrivialTopology (WithTopology X t) ↔ t ≠ ⊤ := by
-  simp_rw [nontrivialTopology_iff, topology_eq_induced, ne_eq, not_iff_not]
+  simp_rw [nontrivialTopology_iff_ne_top, topology_eq_induced, ne_eq, not_iff_not]
   constructor
   · intro h
     simpa [induced_compose, comp_def, induced_fun_id] using congr(induced (toTopology t) $h)
@@ -669,14 +722,6 @@ theorem gc_nhds (a : X) : GaloisConnection (nhdsAdjoint a) fun t => @nhds X t a 
   rw [le_nhds_iff]
   exact ⟨fun H s hs has => H _ has hs, fun H s has hs => H _ hs has⟩
 
-theorem nhds_mono {t₁ t₂ : TopologicalSpace X} {a : X} (h : t₁ ≤ t₂) :
-    @nhds X t₁ a ≤ @nhds X t₂ a :=
-  (gc_nhds a).monotone_u h
-
-theorem le_iff_nhds {X : Type*} (t t' : TopologicalSpace X) :
-    t ≤ t' ↔ ∀ x, @nhds X t x ≤ @nhds X t' x :=
-  ⟨fun h _ => nhds_mono h, le_of_nhds_le_nhds⟩
-
 theorem isOpen_singleton_nhdsAdjoint {α : Type*} {a b : α} (f : Filter α) (hb : b ≠ a) :
     IsOpen[nhdsAdjoint a f] {b} := fun h ↦
   absurd h hb.symm
@@ -720,21 +765,13 @@ theorem nhds_inf {t₁ t₂ : TopologicalSpace X} {a : X} :
     @nhds X (t₁ ⊓ t₂) a = @nhds X t₁ a ⊓ @nhds X t₂ a :=
   (gc_nhds a).u_inf (b₁ := t₁)
 
-theorem nhds_top {a : X} : @nhds X ⊤ a = ⊤ :=
-  (gc_nhds a).u_top
-
 theorem isOpen_sup {t₁ t₂ : TopologicalSpace X} {s : Set X} :
     IsOpen[t₁ ⊔ t₂] s ↔ IsOpen[t₁] s ∧ IsOpen[t₂] s :=
   Iff.rfl
 
-theorem IndiscreteTopology.nhds_eq [TopologicalSpace X] [IndiscreteTopology X] (a : X) :
-    nhds a = ⊤ := by
-  cases IndiscreteTopology.eq_top X
-  exact nhds_top
-
 theorem clusterPt_of_indiscreteTopology [TopologicalSpace X] [IndiscreteTopology X]
     {x : X} {f : Filter X} [f.NeBot] : ClusterPt x f := by
-  simpa [ClusterPt, IndiscreteTopology.nhds_eq]
+  simpa [ClusterPt, nhds_indiscrete]
 
 /--
 In the indiscrete topology no points are separable.
@@ -744,7 +781,7 @@ The corresponding `bot` lemma is handled more generally by `inseparable_iff_eq`.
 @[simp]
 theorem Inseparable.all [TopologicalSpace X] [IndiscreteTopology X] (x y : X) :
     Inseparable x y :=
-  (IndiscreteTopology.nhds_eq _).trans (IndiscreteTopology.nhds_eq _).symm
+  (nhds_indiscrete _).trans (nhds_indiscrete _).symm
 
 theorem IndiscreteTopology.of_forall_inseparable [TopologicalSpace X]
     (h : ∀ x y : X, Inseparable x y) : IndiscreteTopology X where

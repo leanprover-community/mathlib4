@@ -848,6 +848,12 @@ instance (priority := low) [DiscreteTopology X] : T1Space X where t1 _ := isClos
 instance Finite.instDiscreteTopology [T1Space X] [Finite X] : DiscreteTopology X :=
   discreteTopology_iff_forall_isClosed.mpr (·.toFinite.isClosed)
 
+@[deprecated Finite.instDiscreteTopology +typeChanged (since := "2026-12-26")]
+theorem DiscreteTopology.of_finite_of_isClosed_singleton [Finite X]
+    (h : ∀ a : X, IsClosed {a}) : DiscreteTopology X :=
+  discreteTopology_iff_forall_isClosed.mpr fun s ↦
+    s.iUnion_of_singleton_coe ▸ isClosed_iUnion_of_finite fun _ ↦ h _
+
 lemma Set.Finite.isDiscrete [T1Space X] {s : Set X} (hs : s.Finite) : IsDiscrete s :=
   ⟨@Finite.instDiscreteTopology _ _ _ hs.to_subtype⟩
 
