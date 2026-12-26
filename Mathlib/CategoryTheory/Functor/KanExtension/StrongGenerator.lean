@@ -16,7 +16,7 @@ public import Mathlib.CategoryTheory.Generator.StrongGenerator
 * https://ncatlab.org/nlab/show/dense+subcategory
 -/
 
-@[expose] public section
+public section
 
 universe w v₁ v₂ u₁ u₂
 

@@ -73,7 +73,7 @@ are algebraic numbers that are not all zero.
 * {cite "jacobson1974"}[N. Jacobson, _Basic Algebra I_], 4.12
 -/
 
-@[expose] public section
+public section
 
 open scoped Nat
 

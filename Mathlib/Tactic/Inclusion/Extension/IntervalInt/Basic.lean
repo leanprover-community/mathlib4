@@ -13,7 +13,7 @@ public import Mathlib.Tactic.Inclusion.Extension.IntervalInt.BinarySplit
 This file defines basic operations for the `interval_int` inclusion family.
 -/
 
-@[expose] public section
+public section
 
 open Lean Qq
 

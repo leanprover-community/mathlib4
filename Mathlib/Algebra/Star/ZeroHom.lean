@@ -13,7 +13,7 @@ public import Mathlib.Algebra.Star.Pi
 # Star instances on `ZeroHom`
 -/
 
-@[expose] public section
+public section
 
 namespace ZeroHom
 

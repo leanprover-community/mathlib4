@@ -12,7 +12,7 @@ public import Mathlib.Algebra.Ring.FunLike
 # Ring instances on spaces of zero-preserving morphisms
 -/
 
-@[expose] public section
+public section
 
 namespace ZeroHom
 

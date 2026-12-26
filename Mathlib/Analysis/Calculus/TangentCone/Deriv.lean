@@ -15,7 +15,7 @@ of curves.
 TODO: Hannah Scholz is working on the converse.
 -/
 
-@[expose] public section
+public section
 
 open Filter Set Topology NNReal
 

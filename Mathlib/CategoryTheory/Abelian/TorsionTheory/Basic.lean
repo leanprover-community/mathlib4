@@ -47,7 +47,7 @@ and its objects _torsion-free objects_.
 torsion theory, torsion class, torsion-free class, orthogonal
 -/
 
-@[expose] public section
+public section
 
 universe w
 

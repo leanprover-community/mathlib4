@@ -47,7 +47,7 @@ distributive lattice.
 * {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra III_]
 -/
 
-@[expose] public section
+public section
 
 open Function Set
 

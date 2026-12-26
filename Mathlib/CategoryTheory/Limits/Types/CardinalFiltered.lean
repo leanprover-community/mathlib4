@@ -14,7 +14,7 @@ any family of elements of size < κ in the colimit can be lifted to a common sta
 diagram, and that a κ-small family in the diagram that collapses to the same element in the colimit
 can be equalized at some stage of the diagram. -/
 
-@[expose] public section
+public section
 
 open CategoryTheory Limits ConcreteCategory
 

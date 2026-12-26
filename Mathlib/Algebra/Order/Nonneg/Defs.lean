@@ -31,7 +31,7 @@ is expected to have type `0 ≤ x`. If we used `Ici 0`, then it would be expecte
 Similar problems arise when doing cases on an element.
 -/
 
-@[expose] public section
+public section
 
 variable {α : Type*}
 
