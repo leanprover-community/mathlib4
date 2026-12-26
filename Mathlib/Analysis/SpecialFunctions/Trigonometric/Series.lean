@@ -5,6 +5,7 @@ Authors: Eric Wieser, Yaël Dillies
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 
@@ -135,6 +136,59 @@ theorem Real.abs_sin_sub_sum_range_le {r : ℝ} (hr : |r| ≤ 1) (n : ℕ) :
       alternating_series_error_bound _ this h n
   refine antitone_nat_of_succ_le fun m ↦ ?_
   bound [Nat.factorial_pos, @Nat.factorial_le, Nat.mono_cast (α := ℝ)]
+
+open Complex in
+/-- A bound on the Taylor remainder of `Complex.cos` at every order, for `‖z‖ ≤ 1`.
+
+The constant is not sharp. For real arguments `Real.abs_cos_sub_sum_range_le` gives the bound
+without the last factor, which fails for complex arguments. -/
+theorem Complex.norm_cos_sub_sum_range_le {z : ℂ} (hz : ‖z‖ ≤ 1) {n : ℕ} (hn : 0 < n) :
+    ‖cos z - ∑ m ∈ Finset.range n, (-1) ^ m * z ^ (2 * m) / (2 * m)!‖ ≤
+      ‖z‖ ^ (2 * n) / (2 * n)! * ((2 * n + 1) / (2 * n)) := by
+  have e : ∑ m ∈ Finset.range n, (-1) ^ m * z ^ (2 * m) / (2 * m)! =
+      (∑ k ∈ Finset.range (2 * n), (z * I) ^ k / k ! +
+        ∑ k ∈ Finset.range (2 * n), (-z * I) ^ k / k !) / 2 := by
+    simp only [← Finset.sum_add_distrib, ← Finset.sum_range_two_mul_ite_even n, Finset.sum_div]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    have hI (a : ℕ) : I ^ (2 * a) = (-1) ^ a := by rw [pow_mul, I_sq]
+    rcases k.even_or_odd' with ⟨a, rfl | rfl⟩ <;> simp [mul_pow, pow_succ, hI] <;> field_simp
+    grind [I_mul_I]
+  calc
+    _ = ‖(exp (z * I) - ∑ k ∈ Finset.range (2 * n), (z * I) ^ k / k !) +
+          (exp (-z * I) - ∑ k ∈ Finset.range (2 * n), (-z * I) ^ k / k !)‖ / 2 := by
+      simp [cos, e, ← sub_div, add_sub_add_comm]
+    _ ≤ _ := by
+      grw [norm_add_le, exp_bound (by simpa) (by lia), exp_bound (by simpa) (by lia)]
+      norm_num
+      grind [le_of_eq]
+
+open Complex in
+/-- A bound on the Taylor remainder of `Complex.sin` at every order, for `‖z‖ ≤ 1`.
+
+The constant is not sharp. For real arguments `Real.abs_sin_sub_sum_range_le` gives the bound
+without the last factor, which fails for complex arguments. -/
+theorem Complex.norm_sin_sub_sum_range_le {z : ℂ} (hz : ‖z‖ ≤ 1) (n : ℕ) :
+    ‖sin z - ∑ m ∈ Finset.range n, (-1) ^ m * z ^ (2 * m + 1) / (2 * m + 1)!‖ ≤
+      ‖z‖ ^ (2 * n + 1) / (2 * n + 1)! * ((2 * n + 2) / (2 * n + 1)) := by
+  have e : ∑ m ∈ Finset.range n, (-1) ^ m * z ^ (2 * m + 1) / (2 * m + 1)! =
+      (∑ k ∈ Finset.range (2 * n + 1), (-z * I) ^ k / (k ! : ℂ) -
+        ∑ k ∈ Finset.range (2 * n + 1), (z * I) ^ k / k !) * I / 2 := by
+    simp_rw [← Finset.sum_sub_distrib, ← sub_div, ← Finset.sum_range_two_mul_ite_even n,
+      Finset.sum_mul, Finset.sum_div, Finset.sum_range_succ', pow_zero, sub_self,
+      zero_div, zero_mul, zero_div, add_zero]
+    refine Finset.sum_congr rfl fun k _ ↦ ?_
+    have hI (a : ℕ) : I ^ (2 * a) = (-1) ^ a := by rw [pow_mul, I_sq]
+    rcases k.even_or_odd' with ⟨a, rfl | rfl⟩ <;> simp [mul_pow, pow_succ, hI]
+    field_simp
+    grind [I_mul_I]
+  calc
+    _ = ‖(exp (-z * I) - ∑ k ∈ Finset.range (2 * n + 1), (-z * I) ^ k / k !) -
+          (exp (z * I) - ∑ k ∈ Finset.range (2 * n + 1), (z * I) ^ k / k !)‖ / 2 := by
+      simp [sin, e, ← sub_div, ← sub_mul, sub_sub_sub_comm]
+    _ ≤ _ := by
+      grw [norm_sub_le, exp_bound (by simpa) (by simp), exp_bound (by simpa) (by simp)]
+      norm_num
+      grind [le_of_eq]
 
 end SinCos
 
