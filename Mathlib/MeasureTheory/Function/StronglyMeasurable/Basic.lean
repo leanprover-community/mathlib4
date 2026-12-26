@@ -764,7 +764,7 @@ theorem _root_.Continuous.stronglyMeasurable_of_mulSupport_subset_isLindelof
   borelize β
   rw [stronglyMeasurable_iff_measurable_separable]
   refine ⟨hf.measurable, ((hk.image hf).insert 1).isSeparable.mono ?_⟩
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   by_cases hx : f x = 1
   · exact .inl hx
   · exact .inr ⟨x, h'f hx, rfl⟩
