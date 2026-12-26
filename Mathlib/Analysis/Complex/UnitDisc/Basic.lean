@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.NatPowAssoc
 public import Mathlib.Algebra.Group.PNatPowAssoc
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Normed.Module.Ball.Action
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 
 /-!
 # Poincaré disc
@@ -66,6 +67,11 @@ theorem coe_inj {z w : 𝔻} : (z : ℂ) = w ↔ z = w := Subtype.val_inj
 
 @[fun_prop]
 theorem isEmbedding_coe : Topology.IsEmbedding ((↑) : 𝔻 → ℂ) := .subtypeVal
+
+theorem isOpenEmbedding_coe : Topology.IsOpenEmbedding ((↑) : 𝔻 → ℂ) :=
+  isOpen_ball.isOpenEmbedding_subtypeVal
+
+theorem range_coe : range ((↑) : 𝔻 → ℂ) = ball 0 1 := Subtype.range_coe
 
 @[fun_prop]
 theorem continuous_coe : Continuous ((↑) : 𝔻 → ℂ) := isEmbedding_coe.continuous
@@ -252,6 +258,28 @@ instance : InvolutiveStar 𝔻 where
 
 instance : StarMul 𝔻 where
   star_mul z w := coe_injective <| by simp [mul_comm]
+
+section ofComplex
+
+/-- A section `ℂ → 𝔻` of the natural inclusion map, bundled as an `OpenPartialHomeomorph`. -/
+def ofComplex : OpenPartialHomeomorph ℂ 𝔻 := (isOpenEmbedding_coe.toOpenPartialHomeomorph _).symm
+
+@[simp]
+theorem ofComplex_coe (z : 𝔻) : ofComplex (z : ℂ) = z :=
+  isOpenEmbedding_coe.toOpenPartialHomeomorph_left_inv ..
+
+theorem ofComplex_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ofComplex z = mk z hz :=
+  ofComplex_coe (mk z hz)
+
+theorem coe_ofComplex {z : ℂ} (hz : ‖z‖ < 1) : (ofComplex z : ℂ) = z := by
+  rw [ofComplex_of_norm_lt_one hz, coe_mk]
+
+theorem eventuallyEq_coe_comp_ofComplex {z : ℂ} (hz : ‖z‖ < 1) :
+    UnitDisc.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
+  filter_upwards [isOpen_ball.mem_nhds (mem_ball_zero_iff.mpr hz)] with w hw
+  exact coe_ofComplex (mem_ball_zero_iff.mp hw)
+
+end ofComplex
 
 end UnitDisc
 
