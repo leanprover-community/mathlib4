@@ -330,6 +330,10 @@ theorem Submodule.exists_le_ker_of_lt_top (p : Submodule K V) (hp : p < ⊤) :
   rcases exists_le_ker_of_notMem hpv with ⟨f, hfv, hpf⟩
   exact ⟨f, ne_of_apply_ne (· v) hfv, hpf⟩
 
+theorem Submodule.exists_le_ker_of_ne_top (p : Submodule K V) (hp : p ≠ ⊤) :
+    ∃ (f : V →ₗ[K] K), f ≠ 0 ∧ p ≤ ker f :=
+  p.exists_le_ker_of_lt_top hp.lt_top
+
 theorem quotient_prod_linearEquiv (p : Submodule K V) : Nonempty (((V ⧸ p) × p) ≃ₗ[K] V) :=
   let ⟨q, hq⟩ := p.exists_isCompl
   Nonempty.intro <|
