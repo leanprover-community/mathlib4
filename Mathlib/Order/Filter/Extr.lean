@@ -620,19 +620,27 @@ theorem Filter.EventuallyLE.isMaxFilter {α β : Type*} [Preorder β] {f g : α 
   exact le_trans hgf hf
 
 @[to_dual]
-theorem IsMaxFilter.congr {α β : Type*} [Preorder β] {f g : α → β} {a : α} {l : Filter α}
-    (h : IsMaxFilter f l a) (heq : f =ᶠ[l] g) (hfga : f a = g a) : IsMaxFilter g l a :=
-  heq.symm.le.isMaxFilter hfga h
+theorem IsMaxFilter.congr {α β : Type*} [Preorder β] {f g : α → β} {a b : α} {l : Filter α}
+    (h : IsMaxFilter f l a) (heq : f =ᶠ[l] g) (hfgb : f a = g b) : IsMaxFilter g l b :=
+  (h.and heq).mono fun _ ⟨hx, hx'⟩ ↦ hx' ▸ hfgb ▸ hx
+
+@[to_dual]
+theorem IsMaxOn.congr {α β : Type*} [Preorder β] {f g : α → β} {a b : α} {s : Set α}
+    (h : IsMaxOn f s a) (heq : Set.EqOn f g s) (hfgb : f a = g b) : IsMaxOn g s b :=
+  IsMaxFilter.congr h (eventuallyEq_principal.mpr heq) hfgb
 
 @[to_dual]
 theorem Filter.EventuallyEq.isMaxFilter_iff {α β : Type*} [Preorder β] {f g : α → β} {a : α}
     {l : Filter α} (heq : f =ᶠ[l] g) (hfga : f a = g a) : IsMaxFilter f l a ↔ IsMaxFilter g l a :=
   ⟨fun h => h.congr heq hfga, fun h => h.congr heq.symm hfga.symm⟩
 
-theorem IsExtrFilter.congr {α β : Type*} [Preorder β] {f g : α → β} {a : α} {l : Filter α}
-    (h : IsExtrFilter f l a) (heq : f =ᶠ[l] g) (hfga : f a = g a) : IsExtrFilter g l a := by
-  rw [IsExtrFilter] at *
-  rwa [← heq.isMaxFilter_iff hfga, ← heq.isMinFilter_iff hfga]
+theorem IsExtrFilter.congr {α β : Type*} [Preorder β] {f g : α → β} {a b : α} {l : Filter α}
+    (h : IsExtrFilter f l a) (heq : f =ᶠ[l] g) (hfgb : f a = g b) : IsExtrFilter g l b :=
+  h.elim (fun h ↦ (h.congr heq hfgb).isExtrFilter) fun h ↦ (h.congr heq hfgb).isExtrFilter
+
+theorem IsExtrOn.congr {α β : Type*} [Preorder β] {f g : α → β} {a b : α} {s : Set α}
+    (h : IsExtrOn f s a) (heq : Set.EqOn f g s) (hfgb : f a = g b) : IsExtrOn g s b :=
+  IsExtrFilter.congr h (eventuallyEq_principal.mpr heq) hfgb
 
 theorem Filter.EventuallyEq.isExtrFilter_iff {α β : Type*} [Preorder β] {f g : α → β} {a : α}
     {l : Filter α} (heq : f =ᶠ[l] g) (hfga : f a = g a) : IsExtrFilter f l a ↔ IsExtrFilter g l a :=
