@@ -18,7 +18,7 @@ open Matrix Pi Finset
 theorem CartanMatrix.E_six_ne_transpose_mul_self {m : Type*} [Fintype m]
     (V : Matrix m (Fin 6) ℤ) : E 6 ≠ Vᵀ * V := fun hV ↦ by
   classical
-  have h_sum_eq i k := by simpa [Matrix.mul_apply] using congr($hV i k)
+  have h_sum_eq i j := by simpa [Matrix.mul_apply] using congr($hV i j)
   have h_cases (i j) : V i j = -1 ∨ V i j = 0 ∨ V i j = 1 := by
     suffices -1 ≤ V i j ∧ V i j ≤ 1 by grind
     suffices V i j * V i j ≤ 2 by constructor <;> nlinarith
@@ -51,8 +51,7 @@ theorem CartanMatrix.E_six_ne_transpose_mul_self {m : Type*} [Fintype m]
   have hsij : s i = s j := calc
     s i = s i ∩ s j := (eq_of_subset_of_card_le inter_subset_left (by grind [h_s_card i])).symm
     _ = s j := eq_of_subset_of_card_le inter_subset_right (by grind [h_s_card j])
-  rw [Int.sub_emod, ← h k i, ← h k j, hsij, sub_self, Int.zero_emod] at hk
-  exact zero_ne_one hk
+  grind
 
 /- Note: when we change the partial order instance on matrices, change the following to
 something like:
