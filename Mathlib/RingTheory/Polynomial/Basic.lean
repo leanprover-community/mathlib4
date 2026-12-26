@@ -265,6 +265,14 @@ section Ring
 
 variable [Ring R]
 
+/-- The only constant in a maximal ideal over a field is `0`. -/
+theorem eq_zero_of_C_mem_of_isMaximal (hR : IsField R) (I : Ideal R[X]) [hI : I.IsMaximal]
+    (x : R) (hx : C x ∈ I) : x = 0 := by
+  refine Classical.by_contradiction fun hx0 => hI.ne_top ((Ideal.eq_top_iff_one I).2 ?_)
+  obtain ⟨y, hy⟩ := hR.mul_inv_cancel hx0
+  convert I.mul_mem_left (C y) hx
+  rw [← C.map_mul, hR.mul_comm y x, hy, map_one]
+
 /-- Given a polynomial, return the polynomial whose coefficients are in
 the ring closure of the original coefficients. -/
 def restriction (p : R[X]) : Polynomial (Subring.closure (↑p.coeffs : Set R)) :=
@@ -333,6 +341,102 @@ theorem eval₂_restriction {p : R[X]} :
 
 end Ring
 
+section CommSemiring
+
+variable [CommSemiring R]
+
+/-- If every coefficient of a polynomial is in an ideal `I`, then so is the polynomial itself -/
+theorem mem_ideal_of_coeff_mem_ideal (I : Ideal R[X]) (p : R[X])
+    (hp : ∀ n : ℕ, p.coeff n ∈ I.comap (C : R →+* R[X])) : p ∈ I :=
+  sum_C_mul_X_pow_eq p ▸ Submodule.sum_mem I fun n _ => I.mul_mem_right _ (hp n)
+
+/-- The push-forward of an ideal `I` of `R` to `R[X]` via inclusion
+is exactly the set of polynomials whose coefficients are in `I` -/
+theorem mem_map_C_iff {I : Ideal R} {f : R[X]} :
+    f ∈ (Ideal.map (C : R →+* R[X]) I : Ideal R[X]) ↔ ∀ n : ℕ, f.coeff n ∈ I := by
+  constructor
+  · intro hf
+    refine Submodule.span_induction ?_ ?_ ?_ ?_ hf
+    · intro f hf n
+      obtain ⟨x, hx⟩ := (Set.mem_image _ _ _).mp hf
+      rw [← hx.right, coeff_C]
+      by_cases h : n = 0
+      · simpa [h] using hx.left
+      · simp [h]
+    · simp
+    · exact fun f g _ _ hf hg n => by simp [I.add_mem (hf n) (hg n)]
+    · intro f g _ hg n
+      rw [smul_eq_mul, coeff_mul]
+      exact I.sum_mem fun c _ => I.mul_mem_left (f.coeff c.fst) (hg c.snd)
+  · intro hf
+    rw [← sum_monomial_eq f]
+    refine (I.map C : Ideal R[X]).sum_mem fun n _ => ?_
+    simp only [← C_mul_X_pow_eq_monomial]
+    rw [mul_comm]
+    exact (I.map C : Ideal R[X]).mul_mem_left _ (Ideal.mem_map_of_mem _ (hf n))
+
+end CommSemiring
+
+section CommRing
+
+variable [CommRing R]
+
+/-- `P.R[X]` is a prime ideal of `R[X]` if and only if `P` is a prime ideal of `R`. -/
+theorem isPrime_map_C_iff_isPrime (P : Ideal R) :
+    (P.map (C : R →+* R[X])).IsPrime ↔ P.IsPrime := by
+  -- Note: the following proof avoids quotient rings
+  -- It can be golfed substantially by using something like
+  -- `(Quotient.isDomain_iff_prime (map C P : Ideal R[X]))`
+  constructor
+  · intro H
+    have := Ideal.comap_isPrime (P.map C) C
+    convert this using 1
+    ext x
+    simp only [Ideal.mem_comap, mem_map_C_iff]
+    constructor
+    · rintro h (- | n)
+      · rwa [coeff_C_zero]
+      · simp only [coeff_C_of_ne_zero (Nat.succ_ne_zero _), Submodule.zero_mem]
+    · intro h
+      simpa only [coeff_C_zero] using h 0
+  · intro h
+    constructor
+    · rw [Ne, Ideal.eq_top_iff_one, mem_map_C_iff, not_forall]
+      use 0
+      rw [AddMonoidAlgebra.coeff_one_zero, ← Ideal.eq_top_iff_one]
+      exact h.ne_top'
+    · intro f g
+      simp only [mem_map_C_iff]
+      contrapose!
+      rintro ⟨hf, hg⟩
+      classical
+        let m := Nat.find hf
+        let n := Nat.find hg
+        refine ⟨m + n, ?_⟩
+        rw [coeff_mul, ← Finset.insert_erase ((Finset.mem_antidiagonal (a := (m, n))).mpr rfl),
+          Finset.sum_insert (Finset.notMem_erase _ _), (P.add_mem_iff_left _).not]
+        · apply mt h.mem_or_mem'
+          rw [not_or]
+          exact ⟨Nat.find_spec hf, Nat.find_spec hg⟩
+        apply P.sum_mem
+        rintro ⟨i, j⟩ hij
+        rw [Finset.mem_erase, Finset.mem_antidiagonal] at hij
+        simp only [Ne, Prod.mk_inj, not_and_or] at hij
+        obtain hi | hj : i < m ∨ j < n := by
+          lia
+        · rw [mul_comm]
+          apply P.mul_mem_left
+          exact Classical.not_not.1 (Nat.find_min hf hi)
+        · apply P.mul_mem_left
+          exact Classical.not_not.1 (Nat.find_min hg hj)
+
+/-- If `P` is a prime ideal of `R`, then `P.R[x]` is a prime ideal of `R[x]`. -/
+instance isPrime_map_C_of_isPrime {P : Ideal R} [P.IsPrime] :
+    (P.map (C : R →+* R[X])).IsPrime :=
+  (isPrime_map_C_iff_isPrime P).mpr ‹_›
+
+end CommRing
+
 end Polynomial
 
 namespace Ideal
@@ -380,39 +484,14 @@ section CommSemiring
 
 variable [CommSemiring R] [Semiring S]
 
-/-- If every coefficient of a polynomial is in an ideal `I`, then so is the polynomial itself -/
-theorem polynomial_mem_ideal_of_coeff_mem_ideal (I : Ideal R[X]) (p : R[X])
-    (hp : ∀ n : ℕ, p.coeff n ∈ I.comap (C : R →+* R[X])) : p ∈ I :=
-  sum_C_mul_X_pow_eq p ▸ Submodule.sum_mem I fun n _ => I.mul_mem_right _ (hp n)
+@[deprecated (since := "2026-12-17")]
+alias polynomial_mem_ideal_of_coeff_mem_ideal := Polynomial.mem_ideal_of_coeff_mem_ideal
 
-/-- The push-forward of an ideal `I` of `R` to `R[X]` via inclusion
-is exactly the set of polynomials whose coefficients are in `I` -/
-theorem mem_map_C_iff {I : Ideal R} {f : R[X]} :
-    f ∈ (Ideal.map (C : R →+* R[X]) I : Ideal R[X]) ↔ ∀ n : ℕ, f.coeff n ∈ I := by
-  constructor
-  · intro hf
-    refine Submodule.span_induction ?_ ?_ ?_ ?_ hf
-    · intro f hf n
-      obtain ⟨x, hx⟩ := (Set.mem_image _ _ _).mp hf
-      rw [← hx.right, coeff_C]
-      by_cases h : n = 0
-      · simpa [h] using hx.left
-      · simp [h]
-    · simp
-    · exact fun f g _ _ hf hg n => by simp [I.add_mem (hf n) (hg n)]
-    · intro f g _ hg n
-      rw [smul_eq_mul, coeff_mul]
-      exact I.sum_mem fun c _ => I.mul_mem_left (f.coeff c.fst) (hg c.snd)
-  · intro hf
-    rw [← sum_monomial_eq f]
-    refine (I.map C : Ideal R[X]).sum_mem fun n _ => ?_
-    simp only [← C_mul_X_pow_eq_monomial]
-    rw [mul_comm]
-    exact (I.map C : Ideal R[X]).mul_mem_left _ (mem_map_of_mem _ (hf n))
+@[deprecated (since := "2026-12-17")] alias mem_map_C_iff := Polynomial.mem_map_C_iff
 
 theorem _root_.Polynomial.ker_mapRingHom (f : R →+* S) :
     RingHom.ker (Polynomial.mapRingHom f) = (RingHom.ker f).map (C : R →+* R[X]) := by
-  ext; simp [mem_map_C_iff, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
+  ext; simp [Polynomial.mem_map_C_iff, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
 
 variable (I : Ideal R[X])
 
@@ -480,7 +559,7 @@ lemma map_C_leadingCoeff (p : Ideal R) : (map C p).leadingCoeff = p := by
   constructor
   · intro hx
     rcases ((map C p).mem_leadingCoeff x).1 hx with ⟨f, hf, rfl⟩
-    exact p.mem_map_C_iff.1 hf f.natDegree
+    exact Polynomial.mem_map_C_iff.1 hf f.natDegree
   · intro hx
     exact ((map C p).mem_leadingCoeff x).2 ⟨C x, mem_map_of_mem C hx, leadingCoeff_C x⟩
 
@@ -548,13 +627,8 @@ theorem _root_.Polynomial.not_isField : ¬IsField R[X] := by
 @[deprecated (since := "2026-08-01")]
 alias polynomial_not_isField := Polynomial.not_isField
 
-/-- The only constant in a maximal ideal over a field is `0`. -/
-theorem eq_zero_of_constant_mem_of_maximal (hR : IsField R) (I : Ideal R[X]) [hI : I.IsMaximal]
-    (x : R) (hx : C x ∈ I) : x = 0 := by
-  refine Classical.by_contradiction fun hx0 => hI.ne_top ((eq_top_iff_one I).2 ?_)
-  obtain ⟨y, hy⟩ := hR.mul_inv_cancel hx0
-  convert I.mul_mem_left (C y) hx
-  rw [← C.map_mul, hR.mul_comm y x, hy, map_one]
+@[deprecated (since := "2026-12-23")]
+alias eq_zero_of_constant_mem_of_maximal := Polynomial.eq_zero_of_C_mem_of_isMaximal
 
 end Ring
 
@@ -562,59 +636,11 @@ section CommRing
 
 variable [CommRing R]
 
-/-- If `P` is a prime ideal of `R`, then `P.R[x]` is a prime ideal of `R[x]`. -/
-theorem isPrime_map_C_iff_isPrime (P : Ideal R) :
-    IsPrime (map (C : R →+* R[X]) P : Ideal R[X]) ↔ IsPrime P := by
-  -- Note: the following proof avoids quotient rings
-  -- It can be golfed substantially by using something like
-  -- `(Quotient.isDomain_iff_prime (map C P : Ideal R[X]))`
-  constructor
-  · intro H
-    have := comap_isPrime (map C P) C
-    convert this using 1
-    ext x
-    simp only [mem_comap, mem_map_C_iff]
-    constructor
-    · rintro h (- | n)
-      · rwa [coeff_C_zero]
-      · simp only [coeff_C_of_ne_zero (Nat.succ_ne_zero _), Submodule.zero_mem]
-    · intro h
-      simpa only [coeff_C_zero] using h 0
-  · intro h
-    constructor
-    · rw [Ne, eq_top_iff_one, mem_map_C_iff, not_forall]
-      use 0
-      rw [AddMonoidAlgebra.coeff_one_zero, ← eq_top_iff_one]
-      exact h.ne_top'
-    · intro f g
-      simp only [mem_map_C_iff]
-      contrapose!
-      rintro ⟨hf, hg⟩
-      classical
-        let m := Nat.find hf
-        let n := Nat.find hg
-        refine ⟨m + n, ?_⟩
-        rw [coeff_mul, ← Finset.insert_erase ((Finset.mem_antidiagonal (a := (m, n))).mpr rfl),
-          Finset.sum_insert (Finset.notMem_erase _ _), (P.add_mem_iff_left _).not]
-        · apply mt h.mem_or_mem'
-          rw [not_or]
-          exact ⟨Nat.find_spec hf, Nat.find_spec hg⟩
-        apply P.sum_mem
-        rintro ⟨i, j⟩ hij
-        rw [Finset.mem_erase, Finset.mem_antidiagonal] at hij
-        simp only [Ne, Prod.mk_inj, not_and_or] at hij
-        obtain hi | hj : i < m ∨ j < n := by
-          lia
-        · rw [mul_comm]
-          apply P.mul_mem_left
-          exact Classical.not_not.1 (Nat.find_min hf hi)
-        · apply P.mul_mem_left
-          exact Classical.not_not.1 (Nat.find_min hg hj)
+@[deprecated (since := "2026-12-17")]
+alias isPrime_map_C_iff_isPrime := Polynomial.isPrime_map_C_iff_isPrime
 
-/-- If `P` is a prime ideal of `R`, then `P.R[x]` is a prime ideal of `R[x]`. -/
-instance isPrime_map_C_of_isPrime {P : Ideal R} [IsPrime P] :
-    IsPrime (map (C : R →+* R[X]) P : Ideal R[X]) :=
-  (isPrime_map_C_iff_isPrime P).mpr ‹_›
+@[deprecated (since := "2026-12-17")]
+alias isPrime_map_C_of_isPrime := Polynomial.isPrime_map_C_of_isPrime
 
 theorem is_fg_degreeLE [IsNoetherianRing R] (I : Ideal R[X]) (n : ℕ) :
     Submodule.FG (I.degreeLE n) :=

@@ -342,7 +342,7 @@ private lemma not_isStronglyTranscendental_of_weaklyQuasiFiniteAt_of_isIntegrall
   refine hQ.ne (Algebra.WeaklyQuasiFiniteAt.eq_of_le_of_under_eq (R := R) hQ.le ?_)
   rw [← Ideal.under_under (B := R[X]), ← e]
   ext
-  simp [Ideal.mem_map_C_iff, coeff_C, apply_ite]
+  simp [Polynomial.mem_map_C_iff, coeff_C, apply_ite]
 
 /--
 This asks for an explicit `K = Frac(R)`, `L = Frac(S)`,
@@ -484,7 +484,8 @@ private lemma ZariskisMainProperty.of_adjoin_eq_top
     rwa [← AlgHom.range_eq_top, ← Algebra.adjoin_singleton_eq_range_aeval]
   have ⟨f, (hf : aeval x f = 0), hfp⟩ := not_le_iff_exists_mem_notMem.mp
     (Polynomial.not_ker_le_map_C_of_surjective_of_weaklyQuasiFiniteAt _ H₀ p)
-  obtain ⟨n, hfn⟩ : ∃ x, algebraMap R S (f.coeff x) ∉ p := by simpa [Ideal.mem_map_C_iff] using! hfp
+  obtain ⟨n, hfn⟩ : ∃ x, algebraMap R S (f.coeff x) ∉ p := by
+    simpa [Polynomial.mem_map_C_iff] using! hfp
   clear hfp
   induction hm : f.natDegree using Nat.strong_induction_on generalizing f n with | ind m IH
   obtain (_ | m) := m

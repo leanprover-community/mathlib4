@@ -74,8 +74,11 @@ section CommSemiring
 variable {R A} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
 @[simp]
-theorem aeval_coe (S : Subalgebra R A) (x : S) (p : R[X]) : aeval (x : A) p = aeval x p :=
+theorem polynomial_aeval_coe (S : Subalgebra R A) (x : S) (p : R[X]) :
+    aeval (x : A) p = aeval x p :=
   aeval_algebraMap_apply A x p
+
+@[deprecated (since := "2026-12-17")] alias aeval_coe := polynomial_aeval_coe
 
 end CommSemiring
 
