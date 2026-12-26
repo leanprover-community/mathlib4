@@ -20,9 +20,9 @@ public section
 
 open Set
 
-/-- **Zorn's lemma**: A partial order is coatomic if every nonempty chain `c`, `⊤ ∉ c`, has an upper
+/-- *Zorn's lemma*: A partial order is coatomic if every nonempty chain `c`, `⊤ ∉ c`, has an upper
 bound not equal to `⊤`. -/
-@[to_dual /-- **Zorn's lemma**: A partial order is atomic if every nonempty chain `c`, `⊥ ∉ c`, has
+@[to_dual /-- *Zorn's lemma*: A partial order is atomic if every nonempty chain `c`, `⊥ ∉ c`, has
 a lower bound not equal to `⊥`. -/]
 theorem IsCoatomic.of_isChain_bounded {α : Type*} [PartialOrder α] [OrderTop α]
     (h : ∀ c : Set α, IsLEChain c → c.Nonempty → ⊤ ∉ c → ∃ x ≠ ⊤, x ∈ upperBounds c) :

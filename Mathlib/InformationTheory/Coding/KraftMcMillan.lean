@@ -138,7 +138,7 @@ private lemma kraft_mcmillan_inequality_aux {S : Finset (List α)} [Fintype α] 
 
 open Filter
 
-/-- **Kraft-McMillan Inequality**: If `S` is a finite uniquely decodable code,
+/-- *Kraft-McMillan Inequality*: If `S` is a finite uniquely decodable code,
 then `Σ D^{-|w|} ≤ 1`. -/
 public theorem IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one
     {S : Finset (List α)} [Fintype α] [Nonempty α]

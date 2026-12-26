@@ -13,7 +13,7 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 /-!
 # Symmetric linear maps in an inner product space
 
-This file defines and proves basic theorems about symmetric **not necessarily bounded** operators
+This file defines and proves basic theorems about symmetric *not necessarily bounded* operators
 on an inner product space, i.e linear maps `T : E → E` such that `∀ x y, ⟪T x, y⟫ = ⟪x, T y⟫`.
 
 In comparison to `IsSelfAdjoint`, this definition works for non-continuous linear maps, and
@@ -248,7 +248,7 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 namespace LinearMap
 
-/-- The **Hellinger--Toeplitz theorem**: if a symmetric operator is defined on a complete space,
+/-- The *Hellinger--Toeplitz theorem*: if a symmetric operator is defined on a complete space,
   then it is automatically continuous. -/
 theorem IsSymmetric.continuous [CompleteSpace E] {T : E →ₗ[𝕜] E} (hT : IsSymmetric T) :
     Continuous T := by

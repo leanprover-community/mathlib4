@@ -28,7 +28,7 @@ namespace TopologicalSpace.IsCompletelyMetrizableSpace
 
 variable {X : Type*} [TopologicalSpace X] [T6Space X]
 
-/-- **Alexandrov's theorem**: a subspace of a T6 space which is completely
+/-- *Alexandrov's theorem*: a subspace of a T6 space which is completely
 metrizable for the subspace topology is a `Gδ` set. -/
 theorem isGδ {s : Set X} (hs : IsCompletelyMetrizableSpace s) : IsGδ s := by
   let := upgradeIsCompletelyMetrizable s

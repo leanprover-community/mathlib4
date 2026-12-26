@@ -18,7 +18,7 @@ In particular, we show that the spectrum of a unitary element is contained in th
 `ℂ`, the spectrum of a selfadjoint element is real, the spectral radius of a selfadjoint element
 or normal element is its norm, among others.
 
-An essential feature of C⋆-algebras is **spectral permanence**. This is the property that the
+An essential feature of C⋆-algebras is *spectral permanence*. This is the property that the
 spectrum of an element in a closed subalgebra is the same as the spectrum of the element in the
 whole algebra. For Banach algebras more generally, and even for Banach ⋆-algebras, this fails.
 
@@ -47,7 +47,7 @@ we can still establish a form of spectral permanence.
 * `IsSelfAdjoint.mem_spectrum_eq_re`: Any element of the spectrum of a selfadjoint element is real.
 * `StarSubalgebra.coe_isUnit`: for `x : S` in a C⋆-Subalgebra `S` of `A`, then `↑x : A` is a Unit
   if and only if `x` is a unit.
-* `StarSubalgebra.spectrum_eq`: **spectral permanence** for `x : S`, where `S` is a C⋆-Subalgebra
+* `StarSubalgebra.spectrum_eq`: *spectral permanence* for `x : S`, where `S` is a C⋆-Subalgebra
   of `A`, `spectrum ℂ x = spectrum ℂ (x : A)`.
 
 ## TODO
@@ -252,7 +252,7 @@ lemma coe_isUnit {a : S} : IsUnit (a : A) ↔ IsUnit a := by
 lemma mem_spectrum_iff {a : S} {z : ℂ} : z ∈ spectrum ℂ a ↔ z ∈ spectrum ℂ (a : A) :=
   not_iff_not.mpr S.coe_isUnit.symm
 
-/-- **Spectral permanence.** The spectrum of an element is invariant of the (closed)
+/-- *Spectral permanence.* The spectrum of an element is invariant of the (closed)
 `StarSubalgebra` in which it is contained. -/
 lemma spectrum_eq {a : S} : spectrum ℂ a = spectrum ℂ (a : A) :=
   Set.ext fun _ ↦ S.mem_spectrum_iff

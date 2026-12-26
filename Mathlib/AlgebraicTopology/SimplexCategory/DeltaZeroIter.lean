@@ -167,7 +167,7 @@ lemma σ₀Iter_succ (i : ℕ) {n m : ℕ} (h : n + (i + 1) = m) :
   rw [dsimp% ConcreteCategory.comp_apply (σ₀Iter i) (σ 0)]
   by_cases! hk : k.val ≤ i
   · rw [σ₀Iter_coe_eq_of_lt .., coe_σ]
-    #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/14727 (replacing
+    #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/14727` (replacing
     grind's `ToInt` machinery with homomorphism-based translation), the `= Fin.le_def` hints
     were not needed. `grind` has both instances it needs — `Fin.predAbove_of_le_castSucc` as
     `∀ h, (σ₀Iter i _) k ≤ Fin.castSucc 0 → predAbove 0 … = ….castPred _`, and

@@ -21,7 +21,7 @@ Given a finite type `R`-algebra `S`, and `p` a prime of `S` such that `S` is qua
 then there exists a `f ∉ p` such that `S[1/f]` is isomorphic to `R'[1/f]` where `R'` is the integral
 closure of `R` in `S`.
 
-We follow https://stacks.math.columbia.edu/tag/00PI and proceed in the following steps
+We follow {url}`https://stacks.math.columbia.edu/tag/00PI` and proceed in the following steps
 
 1. `Algebra.ZariskisMainProperty.of_adjoin_eq_top`:
    The case where `S = R[X]/I`.
@@ -655,7 +655,7 @@ lemma ZariskisMainProperty.of_finiteType_of_weaklyQuasiFiniteAt.{u, v}
     using hm.map (Shrink.algEquiv R S).toAlgHom⟩
 
 /--
-The algebraic version of **Zariski's Main Theorem**:
+The algebraic version of *Zariski's Main Theorem*:
 Given a finite type `R`-algebra `S` that is quasi-finite at a prime `p`,
 there exists a `f ∉ p` such that `S[1/f]` is isomorphic to `R'[1/f]` where `R'` is the integral
 closure of `R` in `S`.

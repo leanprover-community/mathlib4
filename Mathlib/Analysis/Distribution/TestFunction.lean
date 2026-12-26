@@ -259,7 +259,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [t : TopologicalSpace V]
 variable (Ω F n) in
 /-- The "original topology" on `𝓓^{n}(Ω, F)`, defined as the supremum over all compacts `K ⊆ Ω` of
 the topology on `𝓓^{n}_{K}(E, F)`. In other words, this topology makes `𝓓^{n}(Ω, F)` the inductive
-limit of the `𝓓^{n}_{K}(E, F)`s **in the category of topological spaces**.
+limit of the `𝓓^{n}_{K}(E, F)`s *in the category of topological spaces*.
 
 Note that this has no reason to be a locally convex (or even vector space) topology. For this
 reason, we actually endow `𝓓^{n}(Ω, F)` with another topology, namely the finest locally convex
@@ -271,7 +271,7 @@ noncomputable def originalTop : TopologicalSpace 𝓓^{n}(Ω, F) :=
 
 variable (Ω F n) in
 /-- The canonical LF topology on `𝓓^{n}(Ω, F)`. This makes `𝓓^{n}(Ω, F)` the inductive
-limit of the `𝓓^{n}_{K}(E, F)`s **in the category of locally convex topological vector spaces**
+limit of the `𝓓^{n}_{K}(E, F)`s *in the category of locally convex topological vector spaces*
 (over ℝ). See `TestFunction.continuous_iff_continuous_comp` for the corresponding universal
 property.
 
@@ -335,7 +335,7 @@ noncomputable def ofSupportedInCLM [SMulCommClass ℝ 𝕜 F] {K : Compacts E}
     (ofSupportedInCLM 𝕜 K_sub_Ω : 𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)) = ofSupportedIn K_sub_Ω :=
   rfl
 
-/-- The **universal property** of the topology on `𝓓^{n}(Ω, F)`: a **linear** map from
+/-- The *universal property* of the topology on `𝓓^{n}(Ω, F)`: a *linear* map from
 `𝓓^{n}(Ω, F)` to a locally convex topological vector space is continuous if and only if its
 precomposition with the inclusion `ofSupportedIn K_sub_Ω : 𝓓^{n}_{K}(E, F) → 𝓓^{n}(Ω, F)` is
 continuous for every compact `K ⊆ Ω`. -/

@@ -84,7 +84,7 @@ lemma SnakeLemma.eq_of_eq (x : K₃)
   exact ⟨_, rfl⟩
 
 /--
-**Snake Lemma**
+*Snake Lemma*
 Suppose we have an exact commutative diagram
 ```
                 K₃

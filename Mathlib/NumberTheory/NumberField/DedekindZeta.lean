@@ -21,7 +21,7 @@ In this file, we define and prove results about the Dedekind zeta function of a 
   It has a junk value of `0` outside the half-plane of convergence `1 < re s`.
 * `NumberField.dedekindZetaResidue`: the value of the residue at `s = 1` of the Dedekind
   zeta function.
-* `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`: **Dirichlet class number formula**
+* `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`: *Dirichlet class number formula*
   computation of the residue of the Dedekind zeta function at `s = 1`, see Chap. 7 of
   {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 
@@ -89,7 +89,7 @@ theorem dedekindZetaResidue_ne_zero : dedekindZetaResidue K ≠ 0 :=
 alias dedekindZeta_residue_ne_zero := dedekindZetaResidue_ne_zero
 
 /--
-**Dirichlet class number formula**
+*Dirichlet class number formula*
 -/
 theorem tendsto_sub_one_mul_dedekindZeta_nhdsGT :
     Tendsto (fun s : ℝ ↦ (s - 1) * dedekindZeta K s) (𝓝[>] 1) (𝓝 (dedekindZetaResidue K)) := by

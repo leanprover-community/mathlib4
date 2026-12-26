@@ -185,11 +185,11 @@ theorem Step.diamond :
 theorem Step.to_red : Step L₁ L₂ → Red L₁ L₂ :=
   ReflTransGen.single
 
-/-- **Church-Rosser theorem** for word reduction: If `w1 w2 w3` are words such that `w1` reduces
+/-- *Church-Rosser theorem* for word reduction: If `w1 w2 w3` are words such that `w1` reduces
 to `w2` and `w3` respectively, then there is a word `w4` such that `w2` and `w3` reduce to `w4`
 respectively. This is also known as Newman's diamond lemma. -/
 @[to_additive
-  /-- **Church-Rosser theorem** for word reduction: If `w1 w2 w3` are words such that `w1` reduces
+  /-- *Church-Rosser theorem* for word reduction: If `w1 w2 w3` are words such that `w1` reduces
   to `w2` and `w3` respectively, then there is a word `w4` such that `w2` and `w3` reduce to `w4`
   respectively. This is also known as Newman's diamond lemma. -/]
 theorem church_rosser : Red L₁ L₂ → Red L₁ L₃ → Join Red L₂ L₃ :=

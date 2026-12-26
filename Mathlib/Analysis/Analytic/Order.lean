@@ -426,7 +426,7 @@ lemma analyticOrderAt_iterated_deriv {𝕜 : Type*} {E : Type*} [NontriviallyNor
       (n := n - n'.succ) horder)
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eq_sum_add_pow_mul` for a version asserting global equality rather than
@@ -450,7 +450,7 @@ lemma AnalyticAt.exists_eventuallyEq_sum_add_pow_mul [CharZero 𝕜] [CompleteSp
     simp [ite_div, Finset.sum_ite_eq_of_mem _ _ _ (Finset.mem_range.mpr hi)]
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eventuallyEq_sum_add_pow_mul` for a version asserting equality on a

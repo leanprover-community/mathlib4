@@ -46,7 +46,7 @@ provides a tautological morphism `B i ⟶ functorObj f πX`
 
 ## References
 
-* https://ncatlab.org/nlab/show/small+object+argument
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section

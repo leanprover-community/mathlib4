@@ -59,7 +59,7 @@ There is an identity 1-morphism `𝟙 a : a ⟶ a`, with specified left and righ
 isomorphisms `λ_ f : 𝟙 a ≫ f ≅ f` and `ρ_ f : f ≫ 𝟙 a ≅ f`.
 These associators and unitors satisfy the pentagon and triangle equations.
 
-See https://ncatlab.org/nlab/show/bicategory.
+See {url}`https://ncatlab.org/nlab/show/bicategory`.
 -/
 class Bicategory (B : Type u) extends CategoryStruct.{v} B where
   /-- The category structure on the collection of 1-morphisms -/

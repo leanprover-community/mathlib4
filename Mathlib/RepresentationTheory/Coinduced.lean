@@ -295,7 +295,7 @@ def resCoindHomEquiv (B : Rep.{max w t} k H) (A : Rep.{max w t} k G) :
   left_inv x := by ext; simp
   right_inv z := by ext; simp [resCoindToHom, hom_comm_apply z]
 
-#adaptation_note /-- After https://github.com/leanprover/lean4/pull/12179
+#adaptation_note /-- After {url}`https://github.com/leanprover/lean4/pull/12179`
 the simpNF linter complains about `@[simps! counit_app_hom_hom unit_app_hom_hom]`,
 but removing it seems to be harmless. -/
 variable (k) in

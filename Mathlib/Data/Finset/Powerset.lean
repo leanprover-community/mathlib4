@@ -95,7 +95,7 @@ theorem powerset_image {β : Type*} [DecidableEq β] {f : α → β} :
     (s.image f).powerset = s.powerset.image (·.image f) :=
   ext fun a => ⟨fun _ => mem_image.mpr ⟨{ x ∈ s | f x ∈ a}, by grind⟩, by grind⟩
 
-/-- **Number of Subsets of a Set** -/
+/-- *Number of Subsets of a Set* -/
 @[simp]
 theorem card_powerset (s : Finset α) : card (powerset s) = 2 ^ card s :=
   (card_pmap _ _ _).trans (Multiset.card_powerset s.val)
@@ -204,7 +204,7 @@ theorem powersetCard_mono {n} {s t : Finset α} (h : s ⊆ t) : powersetCard n s
   fun _u h' => mem_powersetCard.2 <|
     And.imp (fun h₂ => Subset.trans h₂ h) id (mem_powersetCard.1 h')
 
-/-- **Formula for the Number of Combinations** -/
+/-- *Formula for the Number of Combinations* -/
 @[simp]
 theorem card_powersetCard (n : ℕ) (s : Finset α) :
     card (powersetCard n s) = Nat.choose (card s) n :=

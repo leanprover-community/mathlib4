@@ -167,34 +167,34 @@ theorem IsLocalMinOn.fderivWithin_eq_zero (h : IsLocalMinOn f s a)
     h.hasFDerivWithinAt_eq_zero hf.hasFDerivWithinAt hy hy'
   else by rw [fderivWithin_zero_of_not_differentiableWithinAt hf]; rfl
 
-/-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.hasFDerivAt_eq_zero (h : IsLocalMin f a) (hf : HasFDerivAt f f' a) : f' = 0 := by
   ext y
   apply (h.isLocalMinOn univ).hasFDerivWithinAt_eq_zero hf.hasFDerivWithinAt <;>
       rw [posTangentConeAt_univ] <;>
     apply mem_univ
 
-/-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.fderiv_eq_zero (h : IsLocalMin f a) : fderiv ℝ f a = 0 := by
   classical
   exact if hf : DifferentiableAt ℝ f a then h.hasFDerivAt_eq_zero hf.hasFDerivAt
   else fderiv_zero_of_not_differentiableAt hf
 
-/-- **Fermat's Theorem**: the derivative of a function at a local maximum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local maximum equals zero. -/
 theorem IsLocalMax.hasFDerivAt_eq_zero (h : IsLocalMax f a) (hf : HasFDerivAt f f' a) : f' = 0 :=
   neg_eq_zero.1 <| h.neg.hasFDerivAt_eq_zero hf.neg
 
-/-- **Fermat's Theorem**: the derivative of a function at a local maximum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local maximum equals zero. -/
 theorem IsLocalMax.fderiv_eq_zero (h : IsLocalMax f a) : fderiv ℝ f a = 0 := by
   classical
   exact if hf : DifferentiableAt ℝ f a then h.hasFDerivAt_eq_zero hf.hasFDerivAt
   else fderiv_zero_of_not_differentiableAt hf
 
-/-- **Fermat's Theorem**: the derivative of a function at a local extremum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local extremum equals zero. -/
 theorem IsLocalExtr.hasFDerivAt_eq_zero (h : IsLocalExtr f a) : HasFDerivAt f f' a → f' = 0 :=
   h.elim IsLocalMin.hasFDerivAt_eq_zero IsLocalMax.hasFDerivAt_eq_zero
 
-/-- **Fermat's Theorem**: the derivative of a function at a local extremum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local extremum equals zero. -/
 theorem IsLocalExtr.fderiv_eq_zero (h : IsLocalExtr f a) : fderiv ℝ f a = 0 :=
   h.elim IsLocalMin.fderiv_eq_zero IsLocalMax.fderiv_eq_zero
 
@@ -230,31 +230,31 @@ lemma one_mem_posTangentConeAt_iff_frequently :
     frequently_nhdsWithin_iff, inter_comm]
   simp_rw [mem_inter_iff]
 
-/-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.hasDerivAt_eq_zero (h : IsLocalMin f a) (hf : HasDerivAt f f' a) : f' = 0 := by
   simpa using congr($(h.hasFDerivAt_eq_zero (hasDerivAt_iff_hasFDerivAt.1 hf)) 1)
 
-/-- **Fermat's Theorem**: the derivative of a function at a local minimum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local minimum equals zero. -/
 theorem IsLocalMin.deriv_eq_zero (h : IsLocalMin f a) : deriv f a = 0 := by
   classical
   exact if hf : DifferentiableAt ℝ f a then h.hasDerivAt_eq_zero hf.hasDerivAt
   else deriv_zero_of_not_differentiableAt hf
 
-/-- **Fermat's Theorem**: the derivative of a function at a local maximum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local maximum equals zero. -/
 theorem IsLocalMax.hasDerivAt_eq_zero (h : IsLocalMax f a) (hf : HasDerivAt f f' a) : f' = 0 :=
   neg_eq_zero.1 <| h.neg.hasDerivAt_eq_zero hf.neg
 
-/-- **Fermat's Theorem**: the derivative of a function at a local maximum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local maximum equals zero. -/
 theorem IsLocalMax.deriv_eq_zero (h : IsLocalMax f a) : deriv f a = 0 := by
   classical
   exact if hf : DifferentiableAt ℝ f a then h.hasDerivAt_eq_zero hf.hasDerivAt
   else deriv_zero_of_not_differentiableAt hf
 
-/-- **Fermat's Theorem**: the derivative of a function at a local extremum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local extremum equals zero. -/
 theorem IsLocalExtr.hasDerivAt_eq_zero (h : IsLocalExtr f a) : HasDerivAt f f' a → f' = 0 :=
   h.elim IsLocalMin.hasDerivAt_eq_zero IsLocalMax.hasDerivAt_eq_zero
 
-/-- **Fermat's Theorem**: the derivative of a function at a local extremum equals zero. -/
+/-- *Fermat's Theorem*: the derivative of a function at a local extremum equals zero. -/
 theorem IsLocalExtr.deriv_eq_zero (h : IsLocalExtr f a) : deriv f a = 0 :=
   h.elim IsLocalMin.deriv_eq_zero IsLocalMax.deriv_eq_zero
 

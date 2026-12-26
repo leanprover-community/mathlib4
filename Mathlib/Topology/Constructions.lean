@@ -266,7 +266,7 @@ section IsDiscrete
 
 variable {X : Type*} [TopologicalSpace X] {s : Set X}
 
-/-- A subset `s` is **discrete** if the corresponding subtype (with the subspace topology) is a
+/-- A subset `s` is *discrete* if the corresponding subtype (with the subspace topology) is a
 discrete space. -/
 structure IsDiscrete (s : Set X) : Prop where
   to_subtype : DiscreteTopology ↥s

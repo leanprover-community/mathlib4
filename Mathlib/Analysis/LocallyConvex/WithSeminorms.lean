@@ -288,7 +288,7 @@ structure WithSeminorms (p : SeminormFamily 𝕜 E ι) [topology : TopologicalSp
   topology_eq_withSeminorms : topology = p.moduleFilterBasis.topology
 
 variable (𝕜 E) in
-/-- A topological vector space `E` is **normable** over `𝕜` if its topology is induced by
+/-- A topological vector space `E` is *normable* over `𝕜` if its topology is induced by
 _some_ `𝕜`-seminorm. Note that this does not imply that the space is Hausdorff.
 To endow such a space with a normed space structure with the same topology, use:
 ```
@@ -300,7 +300,7 @@ class IsNormableSpace [topology : TopologicalSpace E] where
   withSeminorms' : ∃ (p : Seminorm 𝕜 E), WithSeminorms (fun (_ : Unit) ↦ p)
 
 variable (𝕜 E) in
-/-- A topological vector space `E` is **polynormable** over `𝕜` if its topology is induced by
+/-- A topological vector space `E` is *polynormable* over `𝕜` if its topology is induced by
 _some_ family of `𝕜`-seminorms. Equivalently, its topology is induced by _all_ its continuous
 seminorm.
 

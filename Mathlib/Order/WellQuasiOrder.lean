@@ -81,7 +81,7 @@ theorem WellQuasiOrdered.prod [IsPreorder α r] (hr : WellQuasiOrdered r) (hs : 
   obtain ⟨m, n, h, hf⟩ := hs (Prod.snd ∘ f ∘ g)
   exact ⟨g m, g n, g.strictMono h, h₁ _ _ h.le, hf⟩
 
-/-- A version of **Dickson's lemma**: the Pi type `∀ i : ι, α i` is well-quasi-ordered when `ι` is
+/-- A version of *Dickson's lemma*: the Pi type `∀ i : ι, α i` is well-quasi-ordered when `ι` is
 finite and each `σ i` is well-quasi-ordered. See `Set.PartiallyWellOrderedOn.pi` for the finite
 product of well-quasi-ordered sets and `Pi.wellQuasiOrderedLE` when the relation is `≤`. -/
 theorem WellQuasiOrdered.pi {ι : Type*} {α : ι → Type*} [Finite ι] {r : ∀ i, (α i → α i → Prop)}
@@ -211,7 +211,7 @@ instance [h : WellFoundedLT α] : WellQuasiOrderedLE α :=
 
 end LinearOrder
 
-/-- A version of **Dickson's lemma**. See `Set.IsPWO.pi` for the finite product of
+/-- A version of *Dickson's lemma*. See `Set.IsPWO.pi` for the finite product of
 well-quasi-ordered sets. -/
 instance Pi.wellQuasiOrderedLE {ι : Type*} {α : ι → Type*} [∀ i, Preorder (α i)]
     [h : ∀ i, WellQuasiOrderedLE (α i)] [Finite ι] : WellQuasiOrderedLE (∀ i, α i) :=

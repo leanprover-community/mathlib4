@@ -73,7 +73,7 @@ variable (R : Type*) [CommRing R]
 A ring of characteristic zero is of "mixed characteristic `(0, p)`" if there exists an ideal
 such that the quotient `R ⧸ I` has characteristic `p`.
 
-**Remark:** For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
+*Remark:* For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
 as `R ⧸ ⊥ ≅ R` has by definition always characteristic zero.
 One could require `(I ≠ ⊥)` in the definition, but then `MixedChar R 0` would mean something
 like `ℤ`-algebra of extension degree `≥ 1` and would be completely independent from

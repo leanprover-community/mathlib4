@@ -84,7 +84,7 @@ theorem nonempty_linearEquiv_of_isSimpleModule (M N) [AddCommGroup M] [Module R 
   obtain ⟨e⟩ := (isIsotypic R R).isIsotypicOfType M N ⊤
   exact ⟨Submodule.topEquiv.symm.trans e⟩
 
-/-- The **Wedderburn–Artin Theorem**: an Artinian simple ring is isomorphic to a matrix
+/-- The *Wedderburn–Artin Theorem*: an Artinian simple ring is isomorphic to a matrix
 ring over the opposite of the endomorphism ring of its simple module. -/
 theorem exists_ringEquiv_matrix_end_mulOpposite :
     ∃ (n : ℕ) (_ : NeZero n) (I : Ideal R) (_ : IsSimpleModule R I),
@@ -93,7 +93,7 @@ theorem exists_ringEquiv_matrix_end_mulOpposite :
   refine ⟨n, hn, S, hS, ⟨.trans (.opOp R) <| .trans (.op ?_) (.symm .mopMatrix)⟩⟩
   exact .trans (.moduleEndSelf R) <| .trans e.conjRingEquiv (endVecRingEquivMatrixEnd ..)
 
-/-- The **Wedderburn–Artin Theorem**: an Artinian simple ring is isomorphic to a matrix
+/-- The *Wedderburn–Artin Theorem*: an Artinian simple ring is isomorphic to a matrix
 ring over a division ring. -/
 theorem exists_ringEquiv_matrix_divisionRing :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D),
@@ -101,7 +101,7 @@ theorem exists_ringEquiv_matrix_divisionRing :
   have ⟨n, hn, I, _, ⟨e⟩⟩ := exists_ringEquiv_matrix_end_mulOpposite R
   classical exact ⟨n, hn, _, _, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: an Artinian simple algebra is isomorphic
+/-- The *Wedderburn–Artin Theorem*, algebra form: an Artinian simple algebra is isomorphic
 to a matrix algebra over the opposite of the endomorphism algebra of its simple module. -/
 theorem exists_algEquiv_matrix_end_mulOpposite :
     ∃ (n : ℕ) (_ : NeZero n) (I : Ideal R) (_ : IsSimpleModule R I),
@@ -110,7 +110,7 @@ theorem exists_algEquiv_matrix_end_mulOpposite :
   refine ⟨n, hn, S, hS, ⟨.trans (.opOp R₀ R) <| .trans (.op ?_) (.symm .mopMatrix)⟩⟩
   exact .trans (.moduleEndSelf R₀) <| .trans (e.conjAlgEquiv R₀) (endVecAlgEquivMatrixEnd ..)
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: an Artinian simple algebra is isomorphic
+/-- The *Wedderburn–Artin Theorem*, algebra form: an Artinian simple algebra is isomorphic
 to a matrix algebra over a division algebra. -/
 theorem exists_algEquiv_matrix_divisionRing :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D) (_ : Algebra R₀ D),
@@ -118,7 +118,7 @@ theorem exists_algEquiv_matrix_divisionRing :
   have ⟨n, hn, I, _, ⟨e⟩⟩ := exists_algEquiv_matrix_end_mulOpposite R₀ R
   classical exact ⟨n, hn, _, _, _, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form, finite case: a finite Artinian simple algebra is
+/-- The *Wedderburn–Artin Theorem*, algebra form, finite case: a finite Artinian simple algebra is
 isomorphic to a matrix algebra over a finite division algebra. -/
 theorem exists_algEquiv_matrix_divisionRing_finite [Module.Finite R₀ R] :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D) (_ : Algebra R₀ D)
@@ -178,7 +178,7 @@ namespace IsSemisimpleRing
 
 variable (R) [IsSemisimpleRing R]
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: a semisimple algebra is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*, algebra form: a semisimple algebra is isomorphic to a
 product of matrix algebras over the opposite of the endomorphism algebras of its simple modules. -/
 theorem exists_algEquiv_pi_matrix_end_mulOpposite :
     ∃ (n : ℕ) (S : Fin n → Ideal R) (d : Fin n → ℕ),
@@ -188,7 +188,7 @@ theorem exists_algEquiv_pi_matrix_end_mulOpposite :
   ⟨n, S, d, hS, hd, ⟨.trans (.opOp R₀ R) <| .trans (.op <| .trans (.moduleEndSelf R₀) e) <|
     .trans (.piMulOpposite _ _) (.piCongrRight fun _ ↦ .symm .mopMatrix)⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: a semisimple algebra is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*, algebra form: a semisimple algebra is isomorphic to a
 product of matrix algebras over division algebras. -/
 theorem exists_algEquiv_pi_matrix_divisionRing :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i))
@@ -198,7 +198,7 @@ theorem exists_algEquiv_pi_matrix_divisionRing :
   classical exact ⟨n, _, d, inferInstance, inferInstance, hd, ⟨e⟩⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Wedderburn–Artin Theorem**, algebra form, finite case: a finite semisimple algebra is
+/-- The *Wedderburn–Artin Theorem*, algebra form, finite case: a finite semisimple algebra is
 isomorphic to a product of matrix algebras over finite division algebras. -/
 theorem exists_algEquiv_pi_matrix_divisionRing_finite [Module.Finite R₀ R] :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i))
@@ -211,7 +211,7 @@ theorem exists_algEquiv_pi_matrix_divisionRing_finite [Module.Finite R₀ R] :
     .proj (φ := fun i ↦ Matrix (Fin (d i)) (Fin (d i)) _) i
   exact .of_surjective l fun x ↦ ⟨fun j _ _ ↦ Function.update (fun _ ↦ 0) i x j, by simp [l]⟩
 
-/-- The **Wedderburn–Artin Theorem**: a semisimple ring is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*: a semisimple ring is isomorphic to a
 product of matrix rings over the opposite of the endomorphism rings of its simple modules. -/
 theorem exists_ringEquiv_pi_matrix_end_mulOpposite :
     ∃ (n : ℕ) (D : Fin n → Ideal R) (d : Fin n → ℕ),
@@ -220,7 +220,7 @@ theorem exists_ringEquiv_pi_matrix_end_mulOpposite :
   have ⟨n, S, d, hS, hd, ⟨e⟩⟩ := exists_algEquiv_pi_matrix_end_mulOpposite ℕ R
   ⟨n, S, d, hS, hd, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**: a semisimple ring is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*: a semisimple ring is isomorphic to a
 product of matrix rings over division rings. -/
 theorem exists_ringEquiv_pi_matrix_divisionRing :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i)),

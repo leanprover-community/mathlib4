@@ -200,7 +200,7 @@ theorem circleAverage_re_herglotzRieszKernel_mul_log₀ {w ρ : ℂ} {R : ℝ} (
   exact circleAverage_poissonKernel_smul_log₀ hρ hw
 
 /--
-Analogue of the **Poisson Integral Formula** for the circle average function `log ‖· - ρ‖` along the
+Analogue of the *Poisson Integral Formula* for the circle average function `log ‖· - ρ‖` along the
 circle with radius `‖ρ‖`.
 
 * See `InnerProductSpace.HarmonicContOnCl.circleAverage_poissonKernel_smul` in the file
@@ -406,7 +406,7 @@ private lemma MeromorphicOn.log_norm_meromorphicTrailingCoeffAt₀ (h₁w : w �
   ring
 
 /--
-**The Poisson–Jensen Formula.** If `f` is meromorphic on `closedBall c R` and has vanishing order at
+*The Poisson–Jensen Formula.* If `f` is meromorphic on `closedBall c R` and has vanishing order at
 an interior point `w ∈ ball c R`, then the logarithm of the norm of the trailing coefficient of `f`
 at `w` equals the Poisson integral of `log ‖f ·‖` at `w`, corrected by a finite sum over the divisor
 of `f`.
@@ -443,7 +443,7 @@ theorem MeromorphicOn.log_norm_meromorphicTrailingCoeffAt (h₁w : w ∈ ball c 
 -/
 
 /--
-**Jensen's Formula**: If `f : ℂ → ℂ` is meromorphic on the closed ball with center `c` and radius
+*Jensen's Formula*: If `f : ℂ → ℂ` is meromorphic on the closed ball with center `c` and radius
 `R`, then the `circleAverage (log ‖f ·‖) c R` equals `log ‖meromorphicTrailingCoeffAt f c‖` plus a
 correction term that accounts for the zeros and poles of `f` within the ball.
 
@@ -518,7 +518,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
     filter_upwards [this] with z hz
     simp_all
 
-/-- **Jensen's Formula** specialized to the case that `f` is analytic and `f c ≠ 0`. -/
+/-- *Jensen's Formula* specialized to the case that `f` is analytic and `f c ≠ 0`. -/
 theorem AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → ℂ}
     (h₁f : AnalyticOnNhd ℂ f (closedBall c |R|))
     (h₂f : f c ≠ 0) :
@@ -532,7 +532,7 @@ theorem AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
   simp
 
 /--
-**Jensen's Inequality**: Estimates the number of zeros of `f` in a ball of radius `r`
+*Jensen's Inequality*: Estimates the number of zeros of `f` in a ball of radius `r`
 given that `f` is analytic and bounded by `M` on a larger ball of radius `R`.
 -/
 theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (r_pos : 0 < |r|)

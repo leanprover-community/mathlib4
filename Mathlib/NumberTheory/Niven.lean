@@ -101,7 +101,7 @@ end Real
 
 end IsIntegral
 
-/-- **Niven's theorem**: The only rational values of `cos` that occur at rational multiples of π
+/-- *Niven's theorem*: The only rational values of `cos` that occur at rational multiples of π
 are `{-1, -1/2, 0, 1/2, 1}`. -/
 theorem niven (hθ : ∃ r : ℚ, θ = r * π) (hcos : ∃ q : ℚ, cos θ = q) :
     cos θ ∈ ({-1, -1 / 2, 0, 1 / 2, 1} : Set ℝ) := by

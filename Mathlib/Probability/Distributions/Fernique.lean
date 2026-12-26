@@ -577,7 +577,7 @@ lemma exists_integrable_exp_sq_of_map_rotation_eq_self_of_isProbabilityMeasure
     simp only [one_mul]
     gcongr
 
-/-- **Fernique's theorem** for finite measures whose product is invariant by rotation: there exists
+/-- *Fernique's theorem* for finite measures whose product is invariant by rotation: there exists
 `C > 0` such that the function `x ↦ exp (C * ‖x‖ ^ 2)` is integrable. -/
 theorem exists_integrable_exp_sq_of_map_rotation_eq_self [IsFiniteMeasure μ]
     (h_rot : (μ.prod μ).map (ContinuousLinearMap.rotation (-(π / 4))) = μ.prod μ) :

@@ -25,7 +25,7 @@ details on related constructions.
 ## TODO
 
 Define the submonoid of right inverses and two-sided inverses.
-See the comments of https://github.com/leanprover-community/mathlib4/pull/10679 for a possible
+See the comments of {url}`https://github.com/leanprover-community/mathlib4/pull/10679` for a possible
 implementation.
 -/
 

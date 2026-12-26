@@ -78,7 +78,7 @@ theorem abs_logHeight_addSubMap_sub_two_mul_logHeight_le :
   have hC₂ := fun x ↦ h _ <| addSubMapCoeff_condition W x
   refine ⟨max C₁ (-C₂), fun x ↦ abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩ <;> grind
 
-/-- The **approximate parallelogram law** for the naïve height on an elliptic curve. -/
+/-- The *approximate parallelogram law* for the naïve height on an elliptic curve. -/
 theorem approx_parallelogram_law [DecidableEq F] :
     ∃ C, ∀ (P Q : W.Point),
       |(P + Q).naiveHeight + (P - Q).naiveHeight - 2 * (P.naiveHeight + Q.naiveHeight)| ≤ C := by

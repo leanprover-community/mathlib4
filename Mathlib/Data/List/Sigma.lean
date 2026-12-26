@@ -228,7 +228,7 @@ theorem dlookup_map₂ {γ δ : α → Type*} {l : List (Σ a, γ a)} {f : ∀ a
 #adaptation_note /-- Before leanprover/lean4#13166
 the grind proof here worked, but after changes to the canonicalizer it now times out.
 Changes to grind attributes in Batteries in
-https://github.com/leanprover-community/batteries/pull/1744
+{url}`https://github.com/leanprover-community/batteries/pull/1744`
 may allow restoring the original proof:
 ```
   induction l with

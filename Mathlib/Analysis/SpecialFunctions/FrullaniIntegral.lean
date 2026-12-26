@@ -12,7 +12,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 /-!
 # Frullani's integral
 
-This file proves **Frullani's integral**: if `f : ℝ → E` is locally integrable on `(0, ∞)` with
+This file proves *Frullani's integral*: if `f : ℝ → E` is locally integrable on `(0, ∞)` with
 `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`, and `0 < a` and `0 < b`, then
 `∫ x in Ioi 0, x⁻¹ • (f (a * x) - f (b * x)) = log (b / a) • (L - R)`
 (`Frullani.integral_Ioi_eq`), provided the integrand is integrable on `(0, ∞)`.
@@ -173,7 +173,7 @@ lemma tendsto_integral_inv_smul_atTop (hf : LocallyIntegrableOn f (Ioi 0)) (ha :
   rw [dist_eq_norm] at hdist
   exact le_of_lt hdist
 
-/-- **Frullani's integral**, limit form, for functions valued in a complete normed space.
+/-- *Frullani's integral*, limit form, for functions valued in a complete normed space.
 If `f` is locally integrable on `(0, ∞)` with `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`,
 and `0 < a` and `0 < b`, then `∫ x in ε..r, x⁻¹ • (f (a * x) - f (b * x)) → log (b / a) • (L - R)`
 as `ε → 0⁺` and `r → +∞`. -/
@@ -208,7 +208,7 @@ theorem tendsto_intervalIntegral (hf : LocallyIntegrableOn f (Ioi 0)) (ha : 0 < 
   exact ((tendsto_integral_inv_smul_nhdsWithin hf ha hb hL).comp tendsto_fst).sub
     ((tendsto_integral_inv_smul_atTop hf ha hb hR).comp tendsto_snd)
 
-/-- **Frullani's integral** for functions valued in a complete normed space.
+/-- *Frullani's integral* for functions valued in a complete normed space.
 If `f` is locally integrable on `(0, ∞)` with `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`,
 `0 < a` and `0 < b`, and `x ↦ x⁻¹ • (f (a * x) - f (b * x))` is integrable on `(0, ∞)`, then
 `∫ x in Ioi 0, x⁻¹ • (f (a * x) - f (b * x)) = log (b / a) • (L - R)`. -/

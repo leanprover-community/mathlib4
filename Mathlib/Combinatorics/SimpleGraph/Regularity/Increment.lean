@@ -48,7 +48,7 @@ local notation3 "m" => (card α / stepBound #P.parts : ℕ)
 
 namespace SzemerediRegularity
 
-/-- The **increment partition** in Szemerédi's Regularity Lemma.
+/-- The *increment partition* in Szemerédi's Regularity Lemma.
 
 If an equipartition is _not_ uniform, then the increment partition is a (much bigger) equipartition
 with a slightly higher energy. This is helpful since the energy is bounded by a constant (see

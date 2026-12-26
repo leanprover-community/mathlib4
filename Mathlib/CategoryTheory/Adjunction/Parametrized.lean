@@ -32,7 +32,7 @@ left adjoints).
 
 ## References
 
-* https://ncatlab.org/nlab/show/two-variable+adjunction
+* {url}`https://ncatlab.org/nlab/show/two-variable+adjunction`
 -/
 
 @[expose] public section

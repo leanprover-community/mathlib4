@@ -41,7 +41,7 @@ general, but simple for functors to single object categories.
 
 ## References
 
-https://ncatlab.org/nlab/show/Nielsen-Schreier+theorem
+{url}`https://ncatlab.org/nlab/show/Nielsen-Schreier+theorem`
 
 ## Tags
 

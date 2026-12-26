@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 /-!
 # Cartan's criteria
 
-The two **Cartan criteria** characterise solvability and semisimplicity of finite-dimensional
+The two *Cartan criteria* characterise solvability and semisimplicity of finite-dimensional
 Lie algebras over fields of characteristic zero in terms of the Killing form: solvability
 via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
@@ -25,11 +25,11 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 * `LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero`: over a field of characteristic zero,
   if a finite-dimensional representation `M` of `L` has trivial trace form, then `M` is nilpotent
   as a `⁅L, L⁆`-module.
-* `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero`: **Cartan's criterion for solvability**:
+* `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero`: *Cartan's criterion for solvability*:
   if the Killing form of a Lie algebra `L` vanishes on `L × ⁅L, L⁆`, then `L` is solvable.
 * `LieAlgebra.killingCompl_top_le_radical`: the Killing radical of a finite-dimensional Lie algebra
   is contained in the solvable radical.
-* `LieAlgebra.HasTrivialRadical.instIsKilling`: **Cartan's criterion for semisimplicity**: if a
+* `LieAlgebra.HasTrivialRadical.instIsKilling`: *Cartan's criterion for semisimplicity*: if a
   finite-dimensional Lie algebra has trivial solvable radical, then its Killing form is
   non-degenerate.
 
@@ -230,7 +230,7 @@ public theorem LieIdeal.isSolvable_of_killingForm_apply_lie_eq_zero (I : LieIdea
 
 namespace LieAlgebra
 
-/-- **Cartan's criterion for solvability**: if the Killing form of `L` vanishes on `L × ⁅L, L⁆`,
+/-- *Cartan's criterion for solvability*: if the Killing form of `L` vanishes on `L × ⁅L, L⁆`,
 then `L` is solvable. -/
 public lemma isSolvable_of_killingForm_apply_lie_eq_zero
     (h : ∀ x, ∀ y ∈ derivedSeries R L 1, killingForm R L x y = 0) :
@@ -251,7 +251,7 @@ public lemma killingCompl_top_le_radical :
   rw [LieModule.traceForm_comm]
   exact (LieIdeal.mem_killingCompl R L ⊤).mp hx y (LieSubmodule.mem_top y)
 
-/-- **Cartan's criterion for semisimplicity**: if a finite-dimensional Lie algebra has trivial
+/-- *Cartan's criterion for semisimplicity*: if a finite-dimensional Lie algebra has trivial
 solvable radical, then its Killing form is non-degenerate.
 
 See also `LieAlgebra.hasTrivialRadical_iff_isKilling`. -/

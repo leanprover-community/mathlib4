@@ -191,7 +191,7 @@ lemma Scheme.Hom.exists_mem_and_isIso_morphismRestrict_toNormalization
 
 set_option backward.isDefEq.respectTransparency.types false in
 /--
-**Zariski's main theorem**
+*Zariski's main theorem*
 
 Recall that any qcqs morphism `f : X ⟶ Y` factors through the relative normalization via
 `f.toNormalization : X ⟶ f.normalization` (a dominant morphism) and

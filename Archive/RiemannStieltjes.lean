@@ -21,9 +21,9 @@ The notation here is deliberately chosen to mimic the notation `∫ x in a..b, f
 The bilinear pairing `B` covers the three main variants of
 Stieltjes integration that appear in practice:
 
-* **`f` scalar, `g` vector-valued** (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
-* **`f` vector-valued, `g` scalar** (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
-* **`f` and `g` both real or both complex** (`B = .mul ℝ E`): no dedicated shorthand; use the
+* *`f` scalar, `g` vector-valued* (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
+* *`f` vector-valued, `g` scalar* (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
+* *`f` and `g` both real or both complex* (`B = .mul ℝ E`): no dedicated shorthand; use the
   general `∫ˢ x in a..b, f x ∂[B; g]`.
 
 The `.` here can be removed if `ContinuousLinearMap` is open.
@@ -60,7 +60,7 @@ was conducted.
 ## Usage
 
 Some very basic API is provided in this file.  More extensive API may be found at
-https://github.com/leanprover-community/mathlib-at-ICERM26/tree/stieltjes .  However, unless
+{url}`https://github.com/leanprover-community/mathlib-at-ICERM26/tree/stieltjes` .  However, unless
 one is specifically interested in the Riemann aspect of integration theory, it is recommended that
 one instead use the more general integration API already in
 Mathlib, specifically `MeasureTheory.Integral.Bochner` (for
@@ -243,7 +243,7 @@ def RiemannIntegrable := StieltjesIntegrable a b (lsmul ℝ ℝ).flip f id
 /-- `riemannIntegral a b f`, with notation `∫ʳ x in a..b, f x`, is defined to equal
 `∫ˢ x in a..b, f x ∂<•id`.  Use `unfold riemannIntegral` or similar to access the Stieltjes integral
 API.  One could relate `riemannIntegral` to `intervalIntegral` under suitable hypotheses on `f`; see
-https://github.com/leanprover-community/mathlib-at-ICERM26/blob/stieltjes/Mathlib/Analysis/BoxIntegral/Stieltjes/Measure.lean
+{url}`https://github.com/leanprover-community/mathlib-at-ICERM26/blob/stieltjes/Mathlib/Analysis/BoxIntegral/Stieltjes/Measure.lean`
 -/
 noncomputable def riemannIntegral : E := ∫ˢ x in a..b, f x ∂<•id
 

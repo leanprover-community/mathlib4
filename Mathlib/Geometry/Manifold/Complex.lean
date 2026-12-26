@@ -50,7 +50,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℂ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I 1 M]
 
-/-- **Maximum modulus principle**: if `f : M → F` is complex differentiable in a neighborhood of `c`
+/-- *Maximum modulus principle*: if `f : M → F` is complex differentiable in a neighborhood of `c`
 and the norm `‖f z‖` has a local maximum at `c`, then `‖f z‖` is locally constant in a neighborhood
 of `c`. This is a manifold version of `Complex.norm_eventually_eq_of_isLocalMax`. -/
 theorem Complex.norm_eventually_eq_of_mdifferentiableAt_of_isLocalMax {f : M → F} {c : M}
@@ -82,7 +82,7 @@ theorem Complex.norm_eventually_eq_of_mdifferentiableAt_of_isLocalMax {f : M →
 
 namespace MDifferentiableOn
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space. Let `f : E → F` be a function that is complex differentiable on `U`. Suppose
 that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then `‖f x‖ = ‖f c‖` for all `x ∈ U`. -/
 theorem norm_eqOn_of_isPreconnected_of_isMaxOn {f : M → F} {U : Set M} {c : M}
@@ -105,7 +105,7 @@ theorem norm_eqOn_of_isPreconnected_of_isMaxOn {f : M → F} {U : Set M} {c : M}
   have hUVW : U ⊆ V ∪ W := fun x hx => (eq_or_ne ‖f x‖ ‖f c‖).imp (.intro hx) (.intro hx)
   exact hc.subset_left_of_subset_union hVo hWo hdVW hUVW hVne
 
-/-- **Maximum modulus principle** on a connected set. Let `U` be a (pre)connected open set in a
+/-- *Maximum modulus principle* on a connected set. Let `U` be a (pre)connected open set in a
 complex normed space.  Let `f : E → F` be a function that is complex differentiable on `U`. Suppose
 that `‖f x‖` takes its maximum value on `U` at `c ∈ U`. Then `f x = f c` for all `x ∈ U`.
 

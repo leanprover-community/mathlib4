@@ -209,7 +209,7 @@ lemma ProbabilityMeasure.tendsto_of_tendsto_charFun
     exact fun v hv ↦ DFunLike.ne_iff.mpr ⟨v, inner_self_ne_zero.mpr hv⟩
   · exact fun g ↦ tendsto_charPoly_of_tendsto_charFun h
 
-/-- The **Lévy convergence theorem**: the weak convergence of probability measures is equivalent
+/-- The *Lévy convergence theorem*: the weak convergence of probability measures is equivalent
 to the pointwise convergence of their characteristic functions. -/
 theorem ProbabilityMeasure.tendsto_iff_tendsto_charFun :
     Tendsto μ atTop (𝓝 μ₀) ↔

@@ -27,7 +27,7 @@ all `x ∈ ℚ>₀`.
 ## Solution
 
 We provide a direct translation of the solution found in
-https://www.imo-official.org/problems/IMO2013SL.pdf
+{url}`https://www.imo-official.org/problems/IMO2013SL.pdf`
 -/
 
 public section

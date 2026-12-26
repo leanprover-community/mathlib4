@@ -179,7 +179,7 @@ end Integral
 
 variable {X : Ω → ℝ}
 
-/-- **Expectation of a binomial random variable**.
+/-- *Expectation of a binomial random variable*.
 
 The expectation of a binomial random variable with parameters `n` and `p` is `pn`. -/
 theorem integral_of_hasLaw_binomial (hX : HasLaw X Bin(ℝ, n, p) P) : P[X] = p.val * n := by

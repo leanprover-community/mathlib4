@@ -15,7 +15,7 @@ This file defines Følner sequences and filters for measurable spaces acted on b
 ## Definitions
 
 * `IsFoelner G μ l F` : Consider a group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action, the measure `μ`,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action, the measure `μ`,
   and a filter `l` on the indexing type `ι`, if:
   1. Eventually, as `i` tends to `l`, the set `F i` is measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`.
@@ -67,7 +67,7 @@ variable {ι : Type*} {l : Filter ι} {u : Ultrafilter ι} {F : ι → Set X}
 variable (G : Type*) {X : Type*} [MeasurableSpace X] (μ : Measure X) [AddGroup G] [AddAction G X]
          {ι : Type*} (l : Filter ι) (F : ι → Set X) in
 /-- Consider an additive group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g +ᵥ F i) ∆ F i) / μ (F i)` tends to `0`. -/
@@ -80,7 +80,7 @@ structure IsAddFoelner : Prop where
 
 variable (G μ l F) in
 /-- Consider a group `G` acting on a measure space `X`.
-  A sequence of sets `F : ι → Set X` is **Følner** with respect to the `G`-action,
+  A sequence of sets `F : ι → Set X` is *Følner* with respect to the `G`-action,
   the measure `μ`, and a filter `l` on the indexing type `ι`, if:
   1. Each `s` in `l` is eventually measurable with finite non-zero measure,
   2. For all `g : G`, `μ ((g • F i) ∆ F i) / μ (F i)` tends to `0`. -/

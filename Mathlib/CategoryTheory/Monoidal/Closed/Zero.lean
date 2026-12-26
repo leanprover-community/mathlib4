@@ -15,7 +15,7 @@ object and one morphism.
 
 ## References
 
-* https://mathoverflow.net/a/136480
+* {url}`https://mathoverflow.net/a/136480`
 -/
 
 @[expose] public section

@@ -21,7 +21,7 @@ In this file we construct the algebraic closure of a field
   $`X_{f,1}, \dots, X_{f,\deg f}` corresponding to roots of monic irreducible
   polynomials `f` with coefficients in `k`, and quotienting out by a maximal
   ideal containing every $`f - \prod_i (X - X_{f,i})`. The proof follows
-  https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosureshorter.pdf.
+  {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosureshorter.pdf`.
 
 ## Tags
 

@@ -661,7 +661,7 @@ deriving instance SMul A, Field, Algebra A, IsScalarTower A K for CyclotomicFiel
 
 instance algebra : Algebra K (CyclotomicField n K) := inferInstance
 
-/-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` https://github.com/leanprover-community/mathlib4/issues/10906 -/
+/-- Ensure there are no diamonds when `A = ℤ` but there are `reducible_and_instances` {url}`https://github.com/leanprover-community/mathlib4/issues/10906` -/
 example : Ring.toIntAlgebra (CyclotomicField n ℚ) = CyclotomicField.instAlgebra _ _ _ := rfl
 
 instance [CharZero K] : CharZero (CyclotomicField n K) :=

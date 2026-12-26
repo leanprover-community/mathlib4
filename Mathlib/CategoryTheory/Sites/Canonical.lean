@@ -28,10 +28,10 @@ equivalently it is subcanonical iff every representable presheaf is a sheaf.
 
 ## References
 
-* https://ncatlab.org/nlab/show/canonical+topology
-* https://ncatlab.org/nlab/show/subcanonical+coverage
-* https://stacks.math.columbia.edu/tag/00Z9
-* https://math.stackexchange.com/a/358709/
+* {url}`https://ncatlab.org/nlab/show/canonical+topology`
+* {url}`https://ncatlab.org/nlab/show/subcanonical+coverage`
+* {url}`https://stacks.math.columbia.edu/tag/00Z9`
+* {url}`https://math.stackexchange.com/a/358709/`
 -/
 
 @[expose] public section

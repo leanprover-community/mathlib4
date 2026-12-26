@@ -253,7 +253,7 @@ lemma valuation_isEquiv_adic_of_valuation_X_le_one (hle : v X ≤ 1) :
     ∃ (u : HeightOneSpectrum K[X]), v.IsEquiv (u.valuation _) :=
   ⟨_, valuation_isEquiv_valuationIdeal_adic_of_valuation_X_le_one hle⟩
 
-/-- **Ostrowski's Theorem** for `K(X)` with `K` any field:
+/-- *Ostrowski's Theorem* for `K(X)` with `K` any field:
 A valuation trivial on `K` is equivalent either to the valuation at infinity or to
 the `p`-adic valuation for a unique maximal ideal `p` of `K[X]`. -/
 theorem valuation_isEquiv_infty_or_adic [DecidableEq (RatFunc K)] :

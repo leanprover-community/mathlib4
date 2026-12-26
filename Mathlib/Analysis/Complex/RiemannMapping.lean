@@ -15,7 +15,7 @@ import Mathlib.Analysis.Complex.BranchLogRoot
 # Riemann mapping theorem
 
 This file contains partial results towards Riemann Mapping Theorem.
-A complete proof is available at https://github.com/leanprover-community/mathlib4/pull/33505,
+A complete proof is available at {url}`https://github.com/leanprover-community/mathlib4/pull/33505`,
 though it may fail to compile with the latest Mathlib.
 
 It is being brought up to Mathlib code standards and merged in a series of smaller PRs.

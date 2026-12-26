@@ -14,7 +14,7 @@ import Mathlib.Init
 /-!
 # Backwards compatibility shim for `generalize`.
 
-In https://github.com/leanprover/lean4/pull/3575 the transparency setting for `generalize` was
+In {url}`https://github.com/leanprover/lean4/pull/3575` the transparency setting for `generalize` was
 changed to `instances`. This file provides a shim for the old setting, so that users who
 haven't updated their code yet can still use `generalize` with the old setting.
 

@@ -250,7 +250,7 @@ theorem inf_himp_self (a b : α) : a ⊓ (a ⇨ b) = a ⊓ b :=
 @[to_dual (attr := simp)]
 theorem himp_inf_self (a b : α) : (a ⇨ b) ⊓ a = b ⊓ a := by rw [inf_comm, inf_himp_self, inf_comm]
 
-/-- The **deduction theorem** in the Heyting algebra model of intuitionistic logic:
+/-- The *deduction theorem* in the Heyting algebra model of intuitionistic logic:
 an implication holds iff the conclusion follows from the hypothesis. -/
 @[to_dual (attr := simp)]
 theorem himp_eq_top_iff : a ⇨ b = ⊤ ↔ a ≤ b := by rw [← top_le_iff, le_himp_iff, top_inf_eq]

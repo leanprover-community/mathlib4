@@ -39,7 +39,7 @@ See `CommGroup.fg_of_descent` / `AddCommGroup.fg_of_descent` and
 `CommGroup.fg_of_descent'` / `AddCommGroup.fg_of_descent'`.
 
 This last version is one of the main ingredients of the standard proof of the
-**Mordell-Weil Theorem**. It allows to reduce the statement to showing that `G / 2 • G` is finite
+*Mordell-Weil Theorem*. It allows to reduce the statement to showing that `G / 2 • G` is finite
 (where `G` is the Mordell-Weil group).
 
 We also provide versions that prove that the torsion subgroup is finite under weaker assumptions.

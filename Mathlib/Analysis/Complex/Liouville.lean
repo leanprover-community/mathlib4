@@ -38,7 +38,7 @@ local postfix:100 "̂" => UniformSpace.Completion
 
 namespace Complex
 
-/-- **Cauchy's estimate for derivatives**:  If `f` is complex differentiable on an open disc of
+/-- *Cauchy's estimate for derivatives*:  If `f` is complex differentiable on an open disc of
 radius `R > 0`, is continuous on its closure, and its values on the boundary circle of this disc
 are bounded from above by `C`, then the norm of its `n`-th derivative at the center is at most
 `n.factorial * C / R ^ n`. -/
@@ -69,7 +69,7 @@ private theorem norm_deriv_le_aux [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : �
     ‖deriv f c‖ ≤ C / R := by
   simpa using norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 1 hR hf hC
 
-/-- **Cauchy's estimate for the first order derivative**: If `f` is complex differentiable on an
+/-- *Cauchy's estimate for the first order derivative*: If `f` is complex differentiable on an
 open disc of radius `R > 0`, is continuous on its closure, and its values on the boundary circle
 of this disc are bounded from above by `C`, then the norm of its derivative at the center is at
 most `C / R`. Note that this theorem does not require the completeness of the codomain of `f`. In
@@ -111,7 +111,7 @@ namespace Differentiable
 
 open Complex
 
-/-- **Liouville's theorem**: a complex differentiable bounded function `f : E → F` is a constant. -/
+/-- *Liouville's theorem*: a complex differentiable bounded function `f : E → F` is a constant. -/
 theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f) (hb : IsBounded (range f))
     (z w : E) : f z = f w := by
   set g : ℂ → F := f ∘ fun t : ℂ => t • (w - z) + z
@@ -120,12 +120,12 @@ theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f) (hb 
   exacts [hf.comp ((differentiable_id.smul_const (w - z)).add_const z),
     hb.subset (range_comp_subset_range _ _)]
 
-/-- **Liouville's theorem**: a complex differentiable bounded function is a constant. -/
+/-- *Liouville's theorem*: a complex differentiable bounded function is a constant. -/
 theorem exists_const_forall_eq_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, ∀ z, f z = c :=
   ⟨f 0, fun _ => hf.apply_eq_apply_of_bounded hb _ _⟩
 
-/-- **Liouville's theorem**: a complex differentiable bounded function is a constant. -/
+/-- *Liouville's theorem*: a complex differentiable bounded function is a constant. -/
 theorem exists_eq_const_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, f = const E c :=
   (hf.exists_const_forall_eq_of_bounded hb).imp fun _ => funext
@@ -147,7 +147,7 @@ theorem eq_const_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
   exact tendsto_nhds_unique_of_forall hb tendsto_const_nhds (by simp [hc'])
 
 /--
-**Liouville's theorem**, asymptotic version: a complex differentiable function that is `O(1)` along
+*Liouville's theorem*, asymptotic version: a complex differentiable function that is `O(1)` along
 the cocompact filter is constant.
 -/
 theorem isConst_of_isBigO_one {f : E → F} (hf : Differentiable ℂ f)
@@ -164,7 +164,7 @@ theorem apply_eq_of_tendsto_cocompact [Nontrivial E] {f : E → F} (hf : Differe
   congr($(hf.eq_const_of_tendsto_cocompact hb) x)
 
 /--
-**Corollary of Liouville's theorem for functions with polynomial growth**: an entire function
+*Corollary of Liouville's theorem for functions with polynomial growth*: an entire function
 `f : ℂ → ℂ` that is `O(z ^ n)` along `cobounded` is a polynomial of degree at most `n`.
 -/
 theorem exists_eq_polynomial_eval_of_isBigO_pow {n : ℕ} {f : ℂ → ℂ}
@@ -193,7 +193,7 @@ theorem exists_eq_polynomial_eval_of_isBigO_pow {n : ℕ} {f : ℂ → ℂ}
       grind [sub_smul_dslope f 0 z, smul_eq_mul, eval_add, eval_mul, eval_X, eval_C]
 
 /--
-**Liouville's theorem for functions with polynomial growth**: an entire function `f : ℂ → ℂ` is
+*Liouville's theorem for functions with polynomial growth*: an entire function `f : ℂ → ℂ` is
 `O(z ^ n)` along `cobounded` if and only if it is a polynomial of degree at most `n`.
 -/
 theorem isBigO_pow_iff_exists_eq_polynomial_eval {n : ℕ} {f : ℂ → ℂ} (hf : Differentiable ℂ f) :

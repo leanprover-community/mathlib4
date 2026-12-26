@@ -67,7 +67,7 @@ lemma cmem_asymm : A ᶜ∈ B → B ᶜ∉ A := asymm_of ZFClass.CMem
 
 lemma cmem_irrefl : A ᶜ∉ A := irrefl_of _ _
 
-/-- **There is no universal set.**
+/-- *There is no universal set.*
 
 This is stated as `univ ᶜ∉ univ`, meaning that `univ` (the class of all sets) is proper
 (does not belong to the class of all sets). -/
@@ -310,7 +310,7 @@ theorem mem_asymm {x y : Class} : x ∈ y → y ∉ x :=
 theorem mem_irrefl (x : Class) : x ∉ x :=
   irrefl_of (· ∈ ·) x
 
-/-- **There is no universal set.**
+/-- *There is no universal set.*
 This is stated as `univ ∉ univ`, meaning that `univ` (the class of all sets) is proper (does not
 belong to the class of all sets). -/
 @[deprecated ZFClass.univ_notCMem_univ +typeChanged (since := "2026-09-25")]

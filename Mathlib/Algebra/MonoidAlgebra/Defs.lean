@@ -45,8 +45,8 @@ depends on which of the two namespaces is open.
 ## TODO
 
 Use `coeff`/`ofCoeff` more widely. See
-https://github.com/leanprover-community/mathlib4/pull/36746
-https://github.com/leanprover-community/mathlib4/pull/25273
+{url}`https://github.com/leanprover-community/mathlib4/pull/36746`
+{url}`https://github.com/leanprover-community/mathlib4/pull/25273`
 -/
 
 assert_not_exists NonUnitalAlgHom AlgEquiv

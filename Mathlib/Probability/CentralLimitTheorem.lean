@@ -79,7 +79,7 @@ lemma tendsto_charFun_inv_sqrt_mul_pow {X : Ω → ℝ}
 
 variable [IsProbabilityMeasure P']
 
-/-- **Central Limit Theorem:** Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
+/-- *Central Limit Theorem:* Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
 independent, identically distributed, centered and with variance `1` and a random variable
 `Y : Ω' → ℝ` following `gaussianReal 0 1`, the sequence
 `n ↦ (√n)⁻¹ * ∑ k ∈ Finset.range n, X k` converges to `Y` in distribution. -/
@@ -96,7 +96,7 @@ theorem tendstoInDistribution_inv_sqrt_mul_sum (hY : HasLaw Y (gaussianReal 0 1)
     simpa [charFun_inv_sqrt_mul_sum hindep hident, charFun_gaussianReal, neg_div] using
       tendsto_charFun_inv_sqrt_mul_pow (hident 0).aemeasurable_fst h0 h1 t
 
-/-- **Central Limit Theorem:** Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
+/-- *Central Limit Theorem:* Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
 independent, identically distributed with mean `μ` and non-zero variance `v`, and a random variable
 `Y : Ω' → ℝ` following `gaussianReal 0 1`, the sequence
 `n ↦ (√(n * v)⁻¹ * (∑ k ∈ Finset.range n, X k ω - n * μ)` converges to `Y` in distribution. -/
@@ -123,7 +123,7 @@ private theorem tendstoInDistribution_inv_sqrt_mul_var_mul_sum_sub
   · exact hindep.comp (fun _ x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
   · convert! fun n ↦ (hident n).comp (u := fun x ↦ (x - P[X 0]) / √Var[X 0; P]) (by fun_prop)
 
-/-- **Central Limit Theorem:** Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
+/-- *Central Limit Theorem:* Given a sequence of random variables `X : ℕ → Ω → ℝ` that are
 independent, identically distributed with mean `μ` and variance `v`, and a random variable
 `Y : Ω' → ℝ` following `gaussianReal 0 v`, the sequence
 `n ↦ (√n)⁻¹ * (∑ k ∈ Finset.range n, X k ω - n * μ)` converges to `Y` in distribution. -/
@@ -168,7 +168,7 @@ variable {Ω Ω' : Type*} {mΩ : MeasurableSpace Ω} {mΩ' : MeasurableSpace Ω'
   {ι : Type*} [Fintype ι] [DecidableEq ι]
   {X : ℕ → Ω → EuclideanSpace ℝ ι} {Y : Ω' → EuclideanSpace ℝ ι}
 
-/-- **Multivariate Central Limit Theorem:** Given a sequence of random variables
+/-- *Multivariate Central Limit Theorem:* Given a sequence of random variables
 `X : ℕ → Ω → EuclideanSpace ℝ ι` that are independent, identically distributed, square-integrable,
 and with mean `μ` and covariance matrix `S`, and a random variable `Y : Ω' → EuclideanSpace ℝ ι`
 following `multivariateGaussian 0 S`, the sequence
@@ -201,7 +201,7 @@ theorem tendstoInDistribution_inv_sqrt_smul_sum_sub
       (hindep.comp (fun _ x ↦ ⟪t, x⟫) (by fun_prop))
       (fun i ↦ (hident i).comp (by fun_prop))
 
-/-- **Multivariate Central Limit Theorem:** Given a sequence of random variables
+/-- *Multivariate Central Limit Theorem:* Given a sequence of random variables
 `X : ℕ → Ω → EuclideanSpace ℝ ι` that are independent, identically distributed, centered,
 square-integrable and with covariance matrix `S`, and a random variable
 `Y : Ω' → EuclideanSpace ℝ ι` following `multivariateGaussian 0 S`, the sequence
@@ -214,7 +214,7 @@ theorem tendstoInDistribution_inv_sqrt_smul_sum
       (fun _ ↦ P) P' := by
   simpa [hmean] using tendstoInDistribution_inv_sqrt_smul_sum_sub hY hcov hX hindep hident
 
-/-- **Multivariate Central Limit Theorem:** Given a sequence of random variables
+/-- *Multivariate Central Limit Theorem:* Given a sequence of random variables
 `X : ℕ → Ω → EuclideanSpace ℝ ι` that are independent, identically distributed, centered and with
 an identity covariance matrix, and a random variable `Y : Ω' → EuclideanSpace ℝ ι` following
 `stdGaussian (EuclideanSpace ℝ ι)`, the sequence `n ↦ (√n)⁻¹ • ∑ k ∈ Finset.range n, X k`

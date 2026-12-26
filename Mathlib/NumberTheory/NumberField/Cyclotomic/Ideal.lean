@@ -94,7 +94,7 @@ theorem inertiaDeg_span_zeta_sub_one : inertiaDeg (span {hζ.toInteger - 1}) ℤ
     absNorm_span_zeta_sub_one]
 
 #adaptation_note
-/-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of
+/-- After {url}`https://github.com/leanprover-community/mathlib4/pull/45954` (generalization of
 `AlgEquiv` to non-unital),
 `attribute [-instance] ZSMul.toSMul` is necessary, otherwise we get instance diamonds. -/
 attribute [-instance] ZSMul.toSMul in
