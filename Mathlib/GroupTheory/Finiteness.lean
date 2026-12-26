@@ -8,6 +8,7 @@ module
 public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import Mathlib.Algebra.Group.Submonoid.BigOperators
+public import Mathlib.Algebra.Group.Submonoid.Finite
 public import Mathlib.Algebra.Group.Subsemigroup.Operations
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
@@ -187,6 +188,14 @@ instance [IsMulFG M] [IsMulFG M'] : IsMulFG (M × M') := by
   use (S ∪ {1}) ×ˢ (S' ∪ {1})
   simp [Submonoid.closure_prod, hS, hS']
 
+open FreeMonoid in
+@[to_additive]
+instance (α : Type*) [Finite α] : IsMulFG (FreeMonoid α) :=
+  isMulFG_iff_finite.mpr ⟨Set.range of, Set.finite_range of, closure_range_of⟩
+
+instance : IsAddFG ℕ :=
+  AddMonoid.isAddFG_iff.mpr ⟨{1}, by simp⟩
+
 section
 
 open Submonoid
@@ -243,6 +252,14 @@ theorem exists_finite_of_isMulFG [IsMulFG G] : ∃ S : Set G, S.Finite ∧ Subgr
 @[to_additive]
 instance [IsMulFG G] : IsMulFG f.range :=
   .of_surjective f.rangeRestrict (f.rangeRestrict_surjective)
+
+open FreeGroup in
+@[to_additive]
+instance (α : Type*) [Finite α] : IsMulFG (FreeGroup α) :=
+  isMulFG_iff_finite.mpr ⟨Set.range of, Set.finite_range of, closure_range_of α⟩
+
+instance : IsAddFG ℤ :=
+  AddGroup.isAddFG_iff.mpr ⟨{1}, by simp⟩
 
 end Group
 
@@ -363,6 +380,14 @@ instance [IsMulFG P] [IsMulFG P'] : IsMulFG (P.prod P') :=
   .of_surjective (P.prodEquiv P').symm (P.prodEquiv P').symm.surjective
 
 @[to_additive]
+instance {ι : Type*} [Finite ι] {M : ι → Type*} [∀ i, MulOneClass (M i)]
+    (P : ∀ i, Submonoid (M i)) [∀ i, IsMulFG (P i)] : IsMulFG (pi Set.univ P) := by
+  choose t ht htP using fun i ↦ exists_finite_of_isMulFG (P i)
+  refine isMulFG_iff_finite.mpr
+    ⟨Set.univ.pi (fun i ↦ insert 1 (t i)), .pi fun i ↦ (ht i).insert 1, ?_⟩
+  simp_rw [Submonoid.closure_pi fun i ↦ Set.mem_insert 1 (t i), closure_insert_one, htP]
+
+@[to_additive]
 instance (s : Set M) [Finite s] : IsMulFG (Submonoid.closure s) :=
   isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
 
@@ -370,6 +395,11 @@ instance (s : Set M) [Finite s] : IsMulFG (Submonoid.closure s) :=
 instance {M : Type*} [Monoid M] (x : M) : IsMulFG (Submonoid.powers x) := by
   rw [Submonoid.powers_eq_closure]
   infer_instance
+
+@[to_additive]
+theorem isMulFG_of_map_injective (hf : Function.Injective f) [IsMulFG (P.map f)] : IsMulFG P :=
+  (isMulFG_congr (MulEquiv.ofBijective (f.submonoidMap P)
+    ⟨f.submonoidMap_injective hf P, f.submonoidMap_surjective P⟩)).mpr ‹_›
 
 end Submonoid
 
@@ -446,6 +476,11 @@ instance [IsMulFG H] [IsMulFG H'] : IsMulFG (H.prod H') :=
   .of_surjective (H.prodEquiv H').symm (H.prodEquiv H').symm.surjective
 
 @[to_additive]
+instance {ι : Type*} [Finite ι] {M : ι → Type*} [∀ i, Group (M i)]
+    (H : ∀ i, Subgroup (M i)) [∀ i, IsMulFG (H i)] : IsMulFG (pi Set.univ H) :=
+  inferInstanceAs (IsMulFG (Submonoid.pi Set.univ fun i ↦ (H i).toSubmonoid))
+
+@[to_additive]
 instance (s : Set G) [Finite s] : IsMulFG (Subgroup.closure s) :=
   isMulFG_iff_finite.mpr ⟨s, s.toFinite, rfl⟩
 
@@ -453,6 +488,15 @@ instance (s : Set G) [Finite s] : IsMulFG (Subgroup.closure s) :=
 instance (g : G) : IsMulFG (Subgroup.zpowers g) := by
   rw [Subgroup.zpowers_eq_closure]
   infer_instance
+
+@[to_additive]
+theorem isMulFG_of_map_injective (hf : Function.Injective f) [IsMulFG (H.map f)] : IsMulFG H :=
+  (isMulFG_congr (MulEquiv.ofBijective (f.subgroupMap H)
+    ⟨f.subgroupMap_injective H hf, f.subgroupMap_surjective H⟩)).mpr ‹_›
+
+@[to_additive]
+instance [IsMulFG G] [H.Normal] : IsMulFG (G ⧸ H) :=
+  .of_surjective (QuotientGroup.mk' H) (QuotientGroup.mk'_surjective H)
 
 end Subgroup
 
@@ -566,13 +610,7 @@ variable {ι : Type*} [Finite ι] {M : ι → Type*} [∀ i, Monoid (M i)] {P : 
 @[to_additive
 /-- Finite product of finitely generated additive submonoids is finitely generated. -/]
 theorem Submonoid.FG.pi (hP : ∀ i, (P i).FG) : (pi Set.univ P).FG := by
-  classical
-  have := Fintype.ofFinite ι
-  simp_rw [FG, isMulFG_iff] at *
-  choose s hs using hP
-  refine ⟨Finset.univ.biUnion fun i => (s i).image (MonoidHom.mulSingle M i), ?_⟩
-  simp_rw [Finset.coe_biUnion, Finset.coe_univ, Set.biUnion_univ, closure_iUnion, Finset.coe_image,
-    ← MonoidHom.map_mclosure, hs, iSup_map_mulSingle]
+  infer_instance
 
 end Pi
 
@@ -631,15 +669,7 @@ theorem Submonoid.FG.map {M' : Type*} [Monoid M'] {P : Submonoid M} (h : P.FG) (
 @[to_additive]
 theorem Submonoid.FG.map_injective {M' : Type*} [Monoid M'] {P : Submonoid M} (e : M →* M')
     (he : Function.Injective e) (h : (P.map e).FG) : P.FG := by
-  rw [FG, isMulFG_iff] at h ⊢
-  obtain ⟨s, hs⟩ := h
-  use s.preimage e he.injOn
-  apply Submonoid.map_injective_of_injective he
-  rw [← hs, MonoidHom.map_mclosure e, Finset.coe_preimage]
-  congr
-  rw [Set.image_preimage_eq_iff, ← MonoidHom.coe_mrange e, ← Submonoid.closure_le, hs,
-      MonoidHom.mrange_eq_map e]
-  exact Submonoid.monotone_map le_top
+  exact isMulFG_of_map_injective e he
 
 @[to_additive (attr := simp)]
 theorem Monoid.fg_iff_submonoid_fg (N : Submonoid M) : Monoid.FG N ↔ N.FG := by
@@ -649,11 +679,6 @@ theorem Monoid.fg_iff_submonoid_fg (N : Submonoid M) : Monoid.FG N ↔ N.FG := b
 theorem Monoid.fg_of_surjective {M' : Type*} [Monoid M'] [Monoid.FG M] (f : M →* M')
     (hf : Function.Surjective f) : Monoid.FG M' := by
   exact IsMulFG.of_surjective f hf
-
-open FreeMonoid in
-@[to_additive]
-instance (α : Type*) [Finite α] : Monoid.FG (FreeMonoid α) :=
-  Monoid.fg_iff.mpr ⟨Set.range of, closure_range_of, Set.finite_range of⟩
 
 /-- A monoid is finitely generated iff there exists a surjective homomorphism from a `FreeMonoid`
 on finitely many generators. -/
@@ -753,15 +778,13 @@ theorem Subgroup.FG.iSup {ι : Sort*} [Finite ι] (P : ι → Subgroup G) (hP : 
 /-- The product of two finitely generated additive subgroups is finitely generated. -/]
 theorem Subgroup.FG.prod {G' : Type*} [Group G'] {P : Subgroup G} {Q : Subgroup G'}
     (hP : P.FG) (hQ : Q.FG) : (P.prod Q).FG := by
-  rw [fg_iff_submonoid_fg] at *
-  exact hP.prod hQ
+  infer_instance
 
 /-- Finite product of finitely generated subgroups is finitely generated. -/
 @[to_additive /-- Finite product of finitely generated additive subgroups is finitely generated. -/]
 theorem Subgroup.FG.pi {ι : Type*} [Finite ι] {G : ι → Type*} [∀ i, Group (G i)]
     {P : ∀ i, Subgroup (G i)} (hP : ∀ i, (P i).FG) : (pi Set.univ P).FG := by
-  simp_rw [fg_iff_submonoid_fg] at *
-  exact .pi hP
+  infer_instance
 
 end Subgroup
 
@@ -814,11 +837,6 @@ theorem Group.fg_of_surjective {G' : Type*} [Group G'] [hG : Group.FG G] {f : G 
     (hf : Function.Surjective f) : Group.FG G' :=
   IsMulFG.of_surjective f hf
 
-open FreeGroup in
-@[to_additive]
-instance (α : Type*) [Finite α] : Group.FG (FreeGroup α) :=
-  Group.fg_iff.mpr ⟨Set.range of, closure_range_of α, Set.finite_range of⟩
-
 /-- A group is finitely generated iff there exists a surjective homomorphism from a `FreeGroup`
 on finitely many generators. -/
 @[to_additive /-- An additive group is finitely generated iff there exists a surjective homomorphism
@@ -848,28 +866,6 @@ theorem Group.fg_iff_exists_freeGroup_hom_surjective_finite :
     exact Group.fg_of_surjective hφ
 
 end Group
-
-section QuotientGroup
-
-@[to_additive]
-instance QuotientGroup.fg [Group.FG G] (N : Subgroup G) [Subgroup.Normal N] : Group.FG <| G ⧸ N :=
-  Group.fg_of_surjective <| QuotientGroup.mk'_surjective N
-
-end QuotientGroup
-
-namespace AddMonoid
-
-instance : FG ℕ :=
-  isAddFG_iff.mpr ⟨{1}, by simp⟩
-
-end AddMonoid
-
-namespace AddGroup
-
-instance : FG ℤ :=
-  isAddFG_iff.mpr ⟨{1}, by simp⟩
-
-end AddGroup
 
 section WellQuasiOrderedLE
 
