@@ -216,9 +216,9 @@ lemma mem_hull_finset {s : Finset E} : x ∈ hull R (s : Set E) ↔
   rw [mem_span_finset]
   constructor
   · rintro ⟨c, hc, rfl⟩
-    exact ⟨Subtype.val ∘ c, (support_comp_subset rfl _).trans hc, fun y ↦ (c y).2, rfl⟩
+    exact ⟨Nonneg.val ∘ c, (support_comp_subset rfl _).trans hc, fun y ↦ (c y).val_nonneg, rfl⟩
   · rintro ⟨c, hc, hc₀, rfl⟩
-    exact ⟨fun y ↦ ⟨c y, hc₀ y⟩, fun y hy ↦ hc fun h ↦ hy (Subtype.ext h), rfl⟩
+    exact ⟨fun y ↦ ⟨c y, hc₀ y⟩, fun y hy ↦ hc fun h ↦ hy (Nonneg.ext h), rfl⟩
 
 /- Note that the character `∙` U+2219 used below is different from the scalar multiplication
 character `•` U+2022. This is the same character as used in `R ∙ x` for `Submodule.span {x}`. -/
