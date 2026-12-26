@@ -34,8 +34,6 @@ This file introduces:
   `infEDist x s = 0`
 * `IsCompact.exists_infEDist_eq_edist`: if `s` is compact and non-empty, there exists a point `y`
   which attains this edistance
-* `IsOpen.exists_iUnion_isClosed`: every open set `U` can be written as the increasing union
-  of countably many closed subsets of `U`
 * `hausdorffEDist_closure`: replacing a set by its closure does not change the Hausdorff edistance
 * `hausdorffEDist_zero_iff_closure_eq_closure`: two sets have Hausdorff edistance zero
   iff their closures coincide
@@ -203,30 +201,6 @@ theorem infEDist_image (hΦ : Isometry Φ) : infEDist (Φ x) (Φ '' t) = infEDis
 theorem infEDist_smul {M} [SMul M α] [IsIsometricSMul M α] (c : M) (x : α) (s : Set α) :
     infEDist (c • x) (c • s) = infEDist x s :=
   infEDist_image (isometry_smul _ _)
-
-theorem _root_.IsOpen.exists_iUnion_isClosed {U : Set α} (hU : IsOpen U) :
-    ∃ F : ℕ → Set α, (∀ n, IsClosed (F n)) ∧ (∀ n, F n ⊆ U) ∧ ⋃ n, F n = U ∧ Monotone F := by
-  obtain ⟨a, a_pos, a_lt_one⟩ : ∃ a : ℝ≥0∞, 0 < a ∧ a < 1 := exists_between zero_lt_one
-  let F := fun n : ℕ => (fun x => infEDist x Uᶜ) ⁻¹' Ici (a ^ n)
-  have F_subset : ∀ n, F n ⊆ U := fun n x hx ↦ by
-    by_contra h
-    have : infEDist x Uᶜ ≠ 0 := ((ENNReal.pow_pos a_pos _).trans_le hx).ne'
-    exact this (infEDist_zero_of_mem h)
-  refine ⟨F, fun n => IsClosed.preimage continuous_infEDist isClosed_Ici, F_subset, ?_, ?_⟩
-  · show ⋃ n, F n = U
-    refine Subset.antisymm (by simp only [iUnion_subset_iff, F_subset, forall_const]) fun x hx => ?_
-    have : x ∉ Uᶜ := by simpa using hx
-    rw [mem_iff_infEDist_zero_of_closed hU.isClosed_compl] at this
-    have B : 0 < infEDist x Uᶜ := by simpa [pos_iff_ne_zero] using this
-    have : Filter.Tendsto (fun n => a ^ n) atTop (𝓝 0) :=
-      ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one a_lt_one
-    rcases ((tendsto_order.1 this).2 _ B).exists with ⟨n, hn⟩
-    simp only [mem_iUnion]
-    exact ⟨n, hn.le⟩
-  show Monotone F
-  intro m n hmn x hx
-  simp only [F, mem_Ici, mem_preimage] at hx ⊢
-  apply le_trans (pow_le_pow_right_of_le_one a_lt_one.le hmn) hx
 
 theorem _root_.IsCompact.exists_infEDist_eq_edist (hs : IsCompact s) (hne : s.Nonempty) (x : α) :
     ∃ y ∈ s, infEDist x s = edist x y := by

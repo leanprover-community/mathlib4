@@ -98,6 +98,9 @@ variable (X)
 /--
 A topological space `X` is said to be perfect if its universe is a perfect set.
 Equivalently, this means that `𝓝[≠] x ≠ ⊥` for every point `x : X`.
+
+Some authors (e.g., Engelking) use the term _perfect space_ for a space in which every closed set
+is a Gδ set. In Mathlib, this notion is called `GDeltaSpace`.
 -/
 @[mk_iff perfectSpace_def]
 class PerfectSpace : Prop where
