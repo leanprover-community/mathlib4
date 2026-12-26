@@ -59,7 +59,7 @@ theorem borel_eq_generateFrom_Iio : borel X = .generateFrom (range Iio) := by
     let : MeasurableSpace X := MeasurableSpace.generateFrom (range Iio)
     have H : ∀ a : X, MeasurableSet (Iio a) := fun a => GenerateMeasurable.basic _ ⟨_, rfl⟩
     refine generateFrom_le ?_
-    rintro _ ⟨a, rfl | rfl⟩
+    rintro - ⟨a, rfl | rfl⟩
     · rcases em (∃ b, a ⋖ b) with ⟨b, hb⟩ | hcovBy
       · rw [hb.Ioi_eq, ← compl_Iio]
         exact (H _).compl
@@ -373,7 +373,7 @@ theorem generateFrom_Icc_mem_le_borel {X : Type*} [TopologicalSpace X] [LinearOr
       ≤ borel X := by
   apply generateFrom_le
   borelize X
-  rintro _ ⟨a, -, b, -, -, rfl⟩
+  rintro - ⟨a, -, b, -, -, rfl⟩
   exact measurableSet_Icc
 
 theorem Dense.borel_eq_generateFrom_Icc_mem_aux {X : Type*} [TopologicalSpace X] [LinearOrder X]
@@ -434,7 +434,7 @@ theorem generateFrom_Ico_mem_le_borel {X : Type*} [TopologicalSpace X] [LinearOr
       ≤ borel X := by
   apply generateFrom_le
   borelize X
-  rintro _ ⟨a, -, b, -, -, rfl⟩
+  rintro - ⟨a, -, b, -, -, rfl⟩
   exact measurableSet_Ico
 
 theorem Dense.borel_eq_generateFrom_Ico_mem_aux {X : Type*} [TopologicalSpace X] [LinearOrder X]
@@ -558,7 +558,7 @@ theorem ext_of_Ico' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
     [SecondCountableTopology X] [LinearOrder X] [OrderTopology X] [BorelSpace X] [NoMaxOrder X]
     (μ ν : Measure X) (hμ : ∀ ⦃a b⦄, a < b → μ (Ico a b) ≠ ∞)
     (h : ∀ ⦃a b⦄, a < b → μ (Ico a b) = ν (Ico a b)) : μ = ν := by
-  rcases exists_countable_dense_bot_top X with ⟨s, hsc, hsd, hsb, _⟩
+  rcases exists_countable_dense_bot_top X with ⟨s, hsc, hsd, hsb, -⟩
   have : (⋃ (l ∈ s) (u ∈ s) (_ : l < u), {Ico l u} : Set (Set X)).Countable :=
     hsc.biUnion fun l _ => hsc.biUnion fun u _ => countable_iUnion fun _ => countable_singleton _
   simp only [← ofPred_eq_eq_singleton, ← ofPred_exists] at this
@@ -566,15 +566,15 @@ theorem ext_of_Ico' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
     Measure.ext_of_generateFrom_of_cover_subset
       (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ico X)) (isPiSystem_Ico id id) ?_ this
       ?_ ?_ ?_
-  · rintro _ ⟨l, -, u, -, h, rfl⟩
+  · rintro - ⟨l, -, u, -, h, rfl⟩
     exact ⟨l, u, h, rfl⟩
   · refine sUnion_eq_univ_iff.2 fun x => ?_
     rcases hsd.exists_le' hsb x with ⟨l, hls, hlx⟩
     rcases hsd.exists_gt x with ⟨u, hus, hxu⟩
     exact ⟨_, ⟨l, hls, u, hus, hlx.trans_lt hxu, rfl⟩, hlx, hxu⟩
-  · rintro _ ⟨l, -, u, -, hlt, rfl⟩
+  · rintro - ⟨l, -, u, -, hlt, rfl⟩
     exact hμ hlt
-  · rintro _ ⟨l, u, hlt, rfl⟩
+  · rintro - ⟨l, u, hlt, rfl⟩
     exact h hlt
 
 /-- Two measures which are finite on closed-open intervals are equal if they agree on all
@@ -639,15 +639,15 @@ theorem ext_of_Icc' {X : Type*} [TopologicalSpace X] {m : MeasurableSpace X}
     Measure.ext_of_generateFrom_of_cover_subset
       (BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Icc X)) (isPiSystem_Icc id id) ?_ this
       ?_ ?_ ?_
-  · rintro _ ⟨l, -, u, -, h, rfl⟩
+  · rintro - ⟨l, -, u, -, h, rfl⟩
     exact ⟨l, u, h, rfl⟩
   · refine sUnion_eq_univ_iff.2 fun x => ?_
     rcases hsd.exists_le' hsb x with ⟨l, hls, hlx⟩
     rcases hsd.exists_ge' hst x with ⟨u, hus, hxu⟩
     exact ⟨_, ⟨l, hls, u, hus, hlx.trans hxu, rfl⟩, hlx, hxu⟩
-  · rintro _ ⟨l, -, u, -, hlt, rfl⟩
+  · rintro - ⟨l, -, u, -, hlt, rfl⟩
     exact hμ hlt
-  · rintro _ ⟨l, u, hlt, rfl⟩
+  · rintro - ⟨l, u, hlt, rfl⟩
     exact h hlt
 
 /-- Two measures which are finite on closed intervals are equal if they agree on all
@@ -730,7 +730,7 @@ variable [LinearOrder X] [OrderTopology X] [SecondCountableTopology X]
 theorem measurable_of_Iio {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Iio x)) : Measurable f := by
   convert measurable_generateFrom (α := δ) _
   · exact BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Iio _)
-  · rintro _ ⟨x, rfl⟩; exact hf x
+  · rintro - ⟨x, rfl⟩; exact hf x
 
 theorem nullMeasurable_of_Iio {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Iio x) μ) : NullMeasurable f μ :=
@@ -743,7 +743,7 @@ theorem UpperSemicontinuous.measurable [TopologicalSpace δ] [OpensMeasurableSpa
 theorem measurable_of_Ioi {f : δ → X} (hf : ∀ x, MeasurableSet (f ⁻¹' Ioi x)) : Measurable f := by
   convert measurable_generateFrom (α := δ) _
   · exact BorelSpace.measurable_eq.trans (borel_eq_generateFrom_Ioi _)
-  · rintro _ ⟨x, rfl⟩; exact hf x
+  · rintro - ⟨x, rfl⟩; exact hf x
 
 theorem nullMeasurable_of_Ioi {μ : Measure δ} {f : δ → X}
     (hf : ∀ x, NullMeasurableSet (f ⁻¹' Ioi x) μ) : NullMeasurable f μ :=
@@ -809,7 +809,7 @@ theorem Measurable.isLUB {ι} [Countable ι] {f : ι → δ → X} {g : δ → X
   change ∀ b, IsLUB (range fun i => f i b) (g b) at hg
   rw [‹BorelSpace X›.measurable_eq, borel_eq_generateFrom_Ioi X]
   apply measurable_generateFrom
-  rintro _ ⟨a, rfl⟩
+  rintro - ⟨a, rfl⟩
   simp_rw [Set.preimage, mem_Ioi, lt_isLUB_iff (hg _), exists_range_iff, ofPred_exists]
   exact MeasurableSet.iUnion fun i => hf i (isOpen_lt' _).measurableSet
 
