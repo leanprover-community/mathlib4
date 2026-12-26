@@ -46,7 +46,8 @@ are not injective. Letting `m` be large enough concludes.
 ## References
 
 * {cite "Shepp1982"}[L. A. Shepp, _The XYZ conjecture and the FKG inequality_]
-* {cite "Fishburn1984"}[P. C. Fishburn, _A correlational inequality for linear extensions of a poset_]
+* {cite "Fishburn1984"}[P. C. Fishburn,
+  _A correlational inequality for linear extensions of a poset_]
 -/
 
 public section
