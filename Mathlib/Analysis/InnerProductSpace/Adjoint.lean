@@ -921,7 +921,7 @@ lemma conjStarAlgEquiv_symm_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) (f : H �
   e.conjStarAlgEquiv.symm_apply_apply f
 
 @[simp]
-theorem conjStarAlgEquiv_refl : conjStarAlgEquiv (.refl 𝕜 H) = .refl _ _ := rfl
+theorem conjStarAlgEquiv_refl : conjStarAlgEquiv (.refl 𝕜 H) = .refl 𝕜 (H →L[𝕜] H) := rfl
 
 @[simp]
 lemma conjStarAlgEquiv_id (e : H ≃ₗᵢ[𝕜] K) :
