@@ -637,7 +637,7 @@ lemma Generators.defaultHom_cotangentSpace_map_injective_of_injective
     (self R S).cotangentSpaceBasis.repr.injective
 
 variable (R S T) in
-lemma h1Cotangent_eq_comap_of_algebraMap_injective (inj : Function.Injective (algebraMap S T)) :
+lemma ker_cotangentComplex_self_eq_comap (inj : Function.Injective (algebraMap S T)) :
     (Generators.self R S).toExtension.cotangentComplex.ker = Submodule.comap
       (Extension.Cotangent.map ((Algebra.Generators.self R S).defaultHom
         (Algebra.Generators.self R T)).toExtensionHom)
@@ -684,7 +684,7 @@ lemma subsingleton_h1Cotangent_of_forall_finset
     rw [Generators.homOfComm_toExtensionHom_toAlgHom _ _ _ (by ext; simp)]
     rfl
   have z'mem : z' ∈ (Generators.self R S).toExtension.cotangentComplex.ker := by
-    simpa [h1Cotangent_eq_comap_of_algebraMap_injective R S T Subtype.val_injective,
+    simpa [ker_cotangentComplex_self_eq_comap R S T Subtype.val_injective,
       Submodule.mem_comap, mapeq] using hx
   have : z' = 0 := congr_arg Subtype.val (hS.elim ⟨z', z'mem⟩ 0)
   exact Subtype.ext (by simp [← mapeq, this])
