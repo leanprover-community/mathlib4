@@ -619,7 +619,7 @@ lemma Module.Basis.traceDual_powerBasis_eq (pb : PowerBasis K L) (i) :
     pb.adjoin_gen_eq_top (r := j) (pb.finrank.symm ▸ j.prop)).coeff i)
   simp only [Polynomial.map_smul, map_div₀, map_pow, AlgHom.coe_toRingHom,
     AddMonoidAlgebra.coeff_sum, AddMonoidAlgebra.coeff_smul, sum_apply, smul_apply, coeff_map,
-    smul_eq_mul, coeff_X_pow, ← Fin.ext_iff, @eq_comm _ i] at this
+    smul_eq_mul, coeff_X_pow_apply, ← Fin.ext_iff, @eq_comm _ i] at this
   rw [PowerBasis.coe_basis]
   simp only [traceForm_apply, MonoidWithZeroHom.map_ite_one_zero]
   rw [← this, trace_eq_sum_embeddings (E := AlgebraicClosure K)]
