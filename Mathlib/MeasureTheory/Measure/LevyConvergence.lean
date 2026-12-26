@@ -179,7 +179,7 @@ lemma ProbabilityMeasure.tendsto_of_tight_of_separatesPoints (𝕜 : Type*) [RCL
     (hμ : ∀ g ∈ A, Tendsto (fun n ↦ ∫ x, g x ∂(μ n)) 𝓕 (𝓝 (∫ x, g x ∂μ₀))) :
     Tendsto μ 𝓕 (𝓝 μ₀) := by
   let := TopologicalSpace.upgradeIsCompletelyMetrizable E
-  obtain rfl | _ := 𝓕.eq_or_neBot
+  obtain rfl | - := 𝓕.eq_or_neBot
   · simp
   refine (Filter.tendsto_iff_ultrafilter _ _ _).2 fun U hU ↦ ?_
   have h_compact : IsCompact (closure {μ n | n}) :=
@@ -209,7 +209,7 @@ lemma ProbabilityMeasure.tendsto_of_tendsto_charFun
     exact fun v hv ↦ DFunLike.ne_iff.mpr ⟨v, inner_self_ne_zero.mpr hv⟩
   · exact fun g ↦ tendsto_charPoly_of_tendsto_charFun h
 
-/-- The **Lévy convergence theorem**: the weak convergence of probability measures is equivalent
+/-- The *Lévy convergence theorem*: the weak convergence of probability measures is equivalent
 to the pointwise convergence of their characteristic functions. -/
 theorem ProbabilityMeasure.tendsto_iff_tendsto_charFun :
     Tendsto μ atTop (𝓝 μ₀) ↔

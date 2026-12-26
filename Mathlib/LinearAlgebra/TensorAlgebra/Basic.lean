@@ -154,7 +154,7 @@ variable {R}
 @[simp]
 theorem ι_comp_lift {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) :
     (lift R f).toLinearMap.comp (ι R) = f := by
-  convert! (lift R).symm_apply_apply f
+  exact (lift R).symm_apply_apply f
 
 @[simp]
 theorem lift_ι_apply {A : Type*} [Semiring A] [Algebra R A] (f : M →ₗ[R] A) (x) :
@@ -312,7 +312,7 @@ theorem ι_range_disjoint_one :
     Disjoint (LinearMap.range (ι R : M →ₗ[R] TensorAlgebra R M))
       (1 : Submodule R (TensorAlgebra R M)) := by
   rw [Submodule.disjoint_def, Submodule.one_eq_range]
-  rintro _ ⟨x, hx⟩ ⟨r, rfl⟩
+  rintro - ⟨x, hx⟩ ⟨r, rfl⟩
   rw [Algebra.linearMap_apply, ι_eq_algebraMap_iff] at hx
   rw [hx.2, map_zero]
 

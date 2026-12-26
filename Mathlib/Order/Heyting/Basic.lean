@@ -250,7 +250,7 @@ theorem inf_himp_self (a b : α) : a ⊓ (a ⇨ b) = a ⊓ b :=
 @[to_dual (attr := simp)]
 theorem himp_inf_self (a b : α) : (a ⇨ b) ⊓ a = b ⊓ a := by rw [inf_comm, inf_himp_self, inf_comm]
 
-/-- The **deduction theorem** in the Heyting algebra model of intuitionistic logic:
+/-- The *deduction theorem* in the Heyting algebra model of intuitionistic logic:
 an implication holds iff the conclusion follows from the hypothesis. -/
 @[to_dual (attr := simp)]
 theorem himp_eq_top_iff : a ⇨ b = ⊤ ↔ a ≤ b := by rw [← top_le_iff, le_himp_iff, top_inf_eq]
@@ -422,12 +422,14 @@ theorem sup_sdiff_eq_sup (h : c ≤ a) : a ⊔ b \ c = a ⊔ b :=
 
 -- cf. `Set.union_sdiff_cancel'`
 @[to_dual none]
-theorem sup_sdiff_cancel' (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
+theorem sup_sdiff_cancel (hab : a ≤ b) (hbc : b ≤ c) : b ⊔ c \ a = c := by
   rw [sup_sdiff_eq_sup hab, sup_of_le_right hbc]
+
+@[deprecated (since := "2026-11-23")] alias sup_sdiff_cancel' := sup_sdiff_cancel
 
 @[to_dual none]
 theorem sup_sdiff_cancel_right (h : a ≤ b) : a ⊔ b \ a = b :=
-  sup_sdiff_cancel' le_rfl h
+  sup_sdiff_cancel le_rfl h
 
 @[to_dual none]
 theorem sdiff_sup_cancel (h : b ≤ a) : a \ b ⊔ b = a := by rw [sup_comm, sup_sdiff_cancel_right h]

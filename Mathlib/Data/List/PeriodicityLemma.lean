@@ -182,7 +182,7 @@ lemma HasPeriod.drop_of_hasPeriod_add {q k : ℕ} {w : List α}
   rw [hasPeriod_iff_getElem?] at per_plus per_q ⊢
   grind
 
-/-- The **Periodicity Lemma**, also known as the **Fine and Wilf theorem**, shows that
+/-- The *Periodicity Lemma*, also known as the *Fine and Wilf theorem*, shows that
 if word `w` of length at least `p + q - gcd p q` has two periods `p` and `q`,
 then it has a period `gcd p q`.
 The proof is similar to the Euclidean algorithm for computing `gcd`.
