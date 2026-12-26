@@ -3906,6 +3906,10 @@ Q7782346:
 
 Q7782348:
   title: Theorem of three moments
+  authors: inho6019-star (project direction; formalization with GPT-6.2 Astra)
+  date: "2026-12-23"
+  url: https://github.com/inho6019-star/clapeyron-three-moment-lean/blob/53507131b84931e5f3973005f95f70301a18265e/ClapeyronThreeMoment.lean#L134-L146
+  comment: "Classical Euler-Bernoulli beams with spanwise constant rigidity; includes support displacements, continuous distributed loads, and finitely many transverse point loads."
 
 Q7795825:
   title: Thompson transitivity theorem
