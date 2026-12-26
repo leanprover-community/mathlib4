@@ -985,8 +985,8 @@ set_option backward.isDefEq.respectTransparency false in
 `x ∈ s' ↔ e x ∈ s`. -/
 @[simps!]
 def restrict {R : Type u} {S : Type v} [NonAssocSemiring R] [NonAssocSemiring S]
-    {σR : Type*} {σS : Type*} [SetLike σR R] [SetLike σS S] [SubsemiringClass σR R]
-    [SubsemiringClass σS S] (e : R ≃+* S) (s' : σR) (s : σS) (h : ∀ x, x ∈ s' ↔ e x ∈ s) :
+    {σR : Type*} {σS : Type*} [SetLike σR R] [SetLike σS S] [SubsemiringClass σR]
+    [SubsemiringClass σS] (e : R ≃+* S) (s' : σR) (s : σS) (h : ∀ x, x ∈ s' ↔ e x ∈ s) :
     s' ≃+* s where
   __ := e.toRingHom.restrict _ _ fun _ ↦ (h _).1
   invFun := e.symm.toRingHom.restrict _ _ fun y hy ↦ by

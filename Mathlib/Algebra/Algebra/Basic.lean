@@ -94,7 +94,7 @@ end ULift
 
 section SubsemiringAlgebra
 
-variable {C : Type*} [SetLike C R] [SubsemiringClass C R]
+variable {C : Type*} [SetLike C R] [SubsemiringClass C]
 
 /-- Algebra over a subsemiring. This builds upon `Subsemiring.module`. -/
 instance (priority := 900) ofSubsemiring (S : C) : Algebra S A where
