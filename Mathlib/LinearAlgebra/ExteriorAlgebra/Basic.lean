@@ -225,15 +225,12 @@ lemma ιInv_ι (x : M) : ιInv (ι R x) = x :=
   ι_leftInverse x
 
 @[simp]
-lemma ιInv_one : ιInv (1 : ExteriorAlgebra R M) = 0 := by
-  let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
-  --`TrivSqZeroExt.snd_one` need these
-  have : IsCentralScalar R M := ⟨fun r m => rfl⟩
-  simp [ιInv]
+lemma ιInv_algebraMap (r : R) : ιInv (algebraMap R (ExteriorAlgebra R M) r) = 0 := by
+  simp [ιInv, TrivSqZeroExt.algebraMap_eq_inl]
 
 @[simp]
-lemma ιInv_algebraMap (r : R) : ιInv (algebraMap R (ExteriorAlgebra R M) r) = 0 := by
-  rw [Algebra.algebraMap_eq_smul_one, map_smul, ιInv_one, smul_zero]
+lemma ιInv_one : ιInv (1 : ExteriorAlgebra R M) = 0 := by
+  simpa using ιInv_algebraMap (M := M) (1 : R)
 
 variable (R) in
 @[simp]
