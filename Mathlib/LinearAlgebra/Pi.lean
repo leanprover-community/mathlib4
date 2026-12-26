@@ -432,27 +432,75 @@ theorem piCongrRight_trans (e : (i : ι) → φ i ≃ₗ[R] ψ i) (f : (i : ι) 
     (piCongrRight e).trans (piCongrRight f) = piCongrRight fun i => (e i).trans (f i) :=
   rfl
 
-variable (R φ)
+section piCongrLeft
 
+variable {ι ι' : Type*} {M : ι → Type*} {M' : ι' → Type*} (e : ι ≃ ι') [∀ i, AddCommMonoid (M i)]
+  [∀ i, Module R (M i)] [∀ i', AddCommMonoid (M' i')] [∀ i', Module R (M' i')]
+
+variable (R M) in
 /--
 Transport dependent functions through an equivalence of the base space.
 
 This is `Equiv.piCongrLeft'` as a `LinearEquiv`.
 -/
-@[simps +simpRhs]
-def piCongrLeft' (e : ι ≃ ι') : ((i' : ι) → φ i') ≃ₗ[R] (i : ι') → φ <| e.symm i :=
-  { Equiv.piCongrLeft' φ e with
-    map_add' := fun _ _ => rfl
-    map_smul' := fun _ _ => rfl }
+def piCongrLeft' : ((i : ι) →  M i) ≃ₗ[R] ((i' : ι') → M (e.symm i')) where
+  __ := Equiv.piCongrLeft' M e
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
 
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, smul, zero}` lemmas are applied
+to `LinearEquiv.piCongrLeft' R M e` first (since `Equiv.piCongrLeft' M e` isn't a homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft'_apply (x : (Π i, M i)) : piCongrLeft' R M e x = Equiv.piCongrLeft' M e x := rfl
+
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, smul, zero}` lemmas are applied
+to `(LinearEquiv.piCongrLeft' R M e).symm` first (since `(Equiv.piCongrLeft' M e).symm` isn't a
+homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft'_symm_apply (x : Π i', M (e.symm i')) :
+    (piCongrLeft' R M e).symm x = (Equiv.piCongrLeft' M e).symm x := rfl
+
+/--
+In the non-dependent case we can move the `.symm` inwards.
+-/
+@[simp]
+theorem piCongrLeft'_symm {M : Type*} [AddCommMonoid M] [Module R M] :
+    (piCongrLeft' R (fun _ ↦ M) e).symm = piCongrLeft' R (fun _ ↦ M) e.symm := by
+  ext; simp
+
+variable (R M') in
 /--
 Transporting dependent functions through an equivalence of the base,
 expressed as a "simplification".
 
 This is `Equiv.piCongrLeft` as a `LinearEquiv`
 -/
-def piCongrLeft (e : ι' ≃ ι) : ((i' : ι') → φ (e i')) ≃ₗ[R] (i : ι) → φ i :=
-  (piCongrLeft' R φ e.symm).symm
+def piCongrLeft : ((i : ι) → M' (e i)) ≃ₗ[R] (i' : ι') → M' i' := (piCongrLeft' R M' e.symm).symm
+
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, smul, zero}` lemmas are applied
+to `LinearEquiv.piCongrLeft R M e` first (since `Equiv.piCongrLeft M e` isn't a homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft_apply (x : (Π i, M' (e i))) :
+    piCongrLeft R M' e x = Equiv.piCongrLeft M' e x := rfl
+
+/--
+This lemma has `simp` priority `low` to ensure generic `map_{add, smul, zero}` lemmas are applied
+to `(LinearEquiv.piCongrLeft R M e).symm` first (since `(Equiv.piCongrLeft M e).symm` isn't a
+homomorphism).
+-/
+@[simp low]
+lemma piCongrLeft_symm_apply (x : Π i', M' i') :
+    (piCongrLeft R M' e).symm x = (Equiv.piCongrLeft M' e).symm x := rfl
+
+end piCongrLeft
+
+variable (R φ)
 
 /-- `Equiv.piCurry` as a `LinearEquiv`. -/
 def piCurry {ι : Type*} {κ : ι → Type*} (α : ∀ i, κ i → Type*)
