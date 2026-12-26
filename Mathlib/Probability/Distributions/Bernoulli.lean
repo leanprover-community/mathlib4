@@ -6,6 +6,7 @@ Authors: Etienne Marion, David Ledvinka
 module
 
 public import Mathlib.Probability.HasLaw
+public import Mathlib.Probability.Moments.Basic
 
 /-!
 # Bernoulli distribution
@@ -232,6 +233,23 @@ theorem hasLaw_indicator_one_bernoulliMeasure [IsProbabilityMeasure P] {M : Type
     [MeasurableSpace M] {s : Set Ω} (hs : NullMeasurableSet s P) :
     HasLaw (s.indicator (1 : Ω → M)) Ber(1, 0, ⟨P.real s, by simp⟩) P :=
   hasLaw_indicator_bernoulliMeasure 1 hs
+
+/-- The moment-generating function of a Bernoulli random variable. -/
+theorem mgf_bernoulliMeasure {Y : Ω → ℝ} (hY : HasLaw Y Ber(1, 0, p) P) (t : ℝ) :
+    mgf Y P t = 1 - p + p * Real.exp t := by
+  unfold mgf
+  change ∫ x, ((fun y ↦ Real.exp (t * y)) ∘ Y) x ∂P = _
+  rw [hY.integral_comp (by fun_prop)]
+  rw [integral_bernoulliMeasure]
+  simp
+  ring
+
+/-- The moment-generating function of a Bernoulli random variable is bounded by
+`exp (p * (exp t - 1))`. -/
+theorem mgf_bernoulliMeasure_le {Y : Ω → ℝ} (hY : HasLaw Y Ber(1, 0, p) P) (t : ℝ) :
+    mgf Y P t ≤ Real.exp (p * (Real.exp t - 1)) := by
+  rw [mgf_bernoulliMeasure hY]
+  grind [Real.add_one_le_exp]
 
 end HasLaw
 

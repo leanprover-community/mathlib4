@@ -6742,6 +6742,7 @@ public import Mathlib.Probability.Martingale.OptionalSampling
 public import Mathlib.Probability.Martingale.OptionalStopping
 public import Mathlib.Probability.Martingale.Upcrossing
 public import Mathlib.Probability.Moments.Basic
+public import Mathlib.Probability.Moments.Chernoff
 public import Mathlib.Probability.Moments.ComplexMGF
 public import Mathlib.Probability.Moments.Covariance
 public import Mathlib.Probability.Moments.CovarianceBilin
