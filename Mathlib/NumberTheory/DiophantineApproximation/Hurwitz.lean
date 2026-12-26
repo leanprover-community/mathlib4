@@ -5,6 +5,7 @@ Authors: Yuanxia Xu
 -/
 module
 
+public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.NumberTheory.Real.Irrational
 
 import Mathlib.Tactic.LinearCombination
@@ -18,11 +19,11 @@ $$`\left|\xi - \frac{x}{y}\right| < \frac{1}{\sqrt{5}\,y^2} \,.`
 
 This strengthens the corresponding `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`
 (Dirichlet's Theorem) with constant `1` proved in
-`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $`\sqrt 5` is
-best possible, with the golden ratio being a counterexample for larger constants.
+`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. We also prove that the constant
+$`\sqrt 5` is best possible, with the golden ratio being a counterexample for larger constants.
 
 The proof avoids continued fractions entirely, instead using _Farey brackets_, which are pairs of
-rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with `qr - ps = 1`. We can show that at least one of
+rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with $`qr - ps = 1`. We can show that at least one of
 $`\frac{p}{q}`, $`\frac{r}{s}` and the mediant $`\frac{p+r}{q+s}` satisfies the bound, and by
 repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
 
@@ -36,7 +37,10 @@ repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
 ## Main statements
 
 * `Real.infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational`, which states that
-  for irrational `ξ` the set `{q : ℚ | |ξ - q| < 1/(√5 * q.den^2)}` is infinite.
+  for irrational `ξ` the set `{t : ℚ | |ξ - t| < 1/(√5 * t.den^2)}` is infinite.
+
+* `Real.finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt`, which states that for
+  all `A > √5` the set `{t : ℚ | |φ - t| < 1/(A * t.den^2)}` is finite.
 
 ## Implementation notes
 
@@ -57,7 +61,8 @@ Intermediate lemmas are stated in the division-free form `|y*ξ - x| * y * √5 
 
 ## Tags
 
-Diophantine approximation, Hurwitz's theorem, Farey sequence, Stern-Brocot tree, mediant
+Diophantine approximation, Hurwitz's theorem, Farey sequence, Stern-Brocot tree, mediant,
+golden ratio
 -/
 
 public section
@@ -68,9 +73,9 @@ variable {ξ : ℝ}
 
 namespace Hurwitz
 
-/-- `IsFarey ξ p q r s` means `p/q < ξ < r/s` with `q * r - p * s = 1`. The determinant/
-unimodularity condition ensures the mediant `(p + r) / (q + s)` creates a valid interval
-with each endpoint. -/
+/-- `IsFarey ξ p q r s` means `p/q < ξ < r/s` with `q * r - p * s = 1`. The
+determinant/unimodularity condition ensures the mediant `(p + r) / (q + s)`
+creates a valid interval with each endpoint. -/
 structure IsFarey (ξ : ℝ) (p q r s : ℤ) : Prop where
   /-- Left denominator is positive. -/
   q_pos : 0 < q
@@ -218,8 +223,8 @@ private theorem abs_sub_lt_of_mem {p q r s : ℤ} (h : IsFarey ξ p q r s) {z : 
   rw [abs_sub_lt_iff, ← sub_eq_one_div_mul h.q_pos h.s_pos h.det]
   exact ⟨by linarith [h.right], by linarith [h.left]⟩
 
-/-- If `IsFarey ξ p q r s`, then at least one of `p/q`, `r/s`, and the mediant
-`(p + r)/(q + s)` satisfies the Hurwitz bound. -/
+/-- If `IsFarey ξ p q r s`, then at least one of `p/q`, `r/s`, and the mediant `(p + r)/(q + s)`
+satisfies the Hurwitz bound. -/
 theorem isGoodApprox_or (hξ : Irrational ξ) {p q r s : ℤ} (h : IsFarey ξ p q r s) :
     IsGoodApprox ξ p q ∨ IsGoodApprox ξ r s ∨ IsGoodApprox ξ (p + r) (q + s) := by
   by_contra hcon
@@ -355,10 +360,99 @@ theorem infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational (hξ 
       Hurwitz.exists_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_and_lt_of_irrational hξ 0
     use t', hgood'
   refine Or.resolve_left (Set.finite_or_infinite _) fun h => ?_
-  obtain ⟨t₀, _, ht₀⟩ :=
-    Set.exists_min_image _ (fun t : ℚ => |ξ - (t : ℝ)|) h hne
+  obtain ⟨t₀, _, ht₀⟩ := Set.exists_min_image _ (fun t : ℚ => |ξ - (t : ℝ)|) h hne
   obtain ⟨t, ht_good, hbetter⟩ :=
     Hurwitz.exists_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_and_lt_of_irrational hξ t₀
   exact lt_irrefl _ (lt_of_le_of_lt (ht₀ t ht_good) hbetter)
+
+/-! ### Optimality of √5 -/
+
+open scoped goldenRatio
+
+namespace Hurwitz
+
+private lemma sq_sub_sqrt_five_mul_eq {p q : ℤ} :
+    (q * φ - p) ^ 2 - √5 * q * (q * φ - p) = p ^ 2 - p * q - q ^ 2 := by
+  linear_combination (-(q ^ 2) / 4) * sq_sqrt_five
+
+private lemma sq_sub_mul_sub_sq_ne_zero {p q : ℤ} (hq : q ≠ 0) :
+    p ^ 2 - p * q - q ^ 2 ≠ 0 := by
+  intro h
+  have hqR : (q : ℝ) ≠ 0 := mod_cast hq
+  refine Nat.prime_five.irrational_sqrt ⟨|(2 * p - q) / q|, ?_⟩
+  push_cast
+  rw [← Real.sqrt_sq_eq_abs]
+  congr
+  have h1 : ((2 * p - (q : ℝ)) / q) ^ 2 = 5 := by
+    rw [div_pow, div_eq_iff (pow_ne_zero 2 hqR)]
+    exact_mod_cast (show (2 * p - q) ^ 2 = 5 * q ^ 2 by linarith)
+  rw [h1]
+
+private lemma sq_mul_lt_one {p q : ℤ} {A : ℝ} (hq : 0 < q) (hA : 0 < A)
+    (h : |(q : ℝ) * φ - p| * q * A < 1) :
+    (q : ℝ) ^ 2 * A * (A - √5) < 1 := by
+  have hqR : 0 < (q : ℝ) := mod_cast hq
+  have hpos : 0 < A ^ 2 * q ^ 2 := by positivity
+  set e : ℝ := q * φ - p
+  have hone : (1 : ℝ) ≤ |e ^ 2 - √5 * q * e| := by
+    rw [sq_sub_sqrt_five_mul_eq]
+    exact_mod_cast Int.one_le_abs (sq_sub_mul_sub_sq_ne_zero hq.ne')
+  have h1 : |e ^ 2 - √5 * q * e| * (A ^ 2 * q ^ 2) < 1 + √5 * A * q ^ 2 := by
+    have habs : |e ^ 2 - √5 * q * e| ≤ |e| ^ 2 + √5 * q * |e| := by
+      calc |e ^ 2 - √5 * q * e| ≤ |e ^ 2| + |√5 * q * e| := abs_sub _ _
+        _ = |e| ^ 2 + √5 * q * |e| := by
+          rw [abs_pow, abs_mul, abs_of_nonneg (mul_nonneg (sqrt_nonneg 5) hqR.le)]
+    nlinarith [show 0 ≤ |e| * q * A by positivity, show 0 ≤ √5 * A * q ^ 2 by positivity]
+  nlinarith
+
+private lemma finite_setOf_den_le_abs_le (N : ℕ) (M : ℝ) :
+    {t : ℚ | t.den ≤ N ∧ |(t : ℝ)| ≤ M}.Finite := by
+  set k : ℤ := ⌈M * N⌉
+  refine (((Set.finite_Icc (-k) k).prod (Set.finite_Iic N)).image
+    fun x : ℤ × ℕ ↦ (x.1 : ℚ) / x.2).subset ?_
+  rintro t ⟨hden, habs⟩
+  refine ⟨(t.num, t.den), ⟨?_, hden⟩, Rat.num_div_den t⟩
+  rw [Set.mem_Icc, ← abs_le]
+  suffices |(t.num : ℝ)| ≤ k by exact_mod_cast this
+  calc |(t.num : ℝ)| = |(t : ℝ) * t.den| := by congr; exact_mod_cast (Rat.mul_den_eq_num t).symm
+    _ = |(t : ℝ)| * t.den := by rw [abs_mul, Nat.abs_cast]
+    _ ≤ M * N := mul_le_mul habs (mod_cast hden) (Nat.cast_nonneg _) ((abs_nonneg _).trans habs)
+    _ ≤ k := Int.le_ceil _
+
+end Hurwitz
+
+/-- Given any `A > √5`, there are finitely many rationals `t` satisfying
+`|φ - t| < 1 / (A * (t.den : ℝ) ^ 2)`.
+
+Using the irrationality of the golden ratio, this shows there exists an irrational `ξ` for which
+there are only finitely many 'good' approximations satisfying `|ξ - t| < 1 / (A * (t.den : ℝ) ^ 2)`,
+so Hurwitz's Theorem contains the largest possible constant.-/
+theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A : ℝ} (hA : √5 < A) :
+    {t : ℚ | |φ - t| < 1 / (A * (t.den : ℝ) ^ 2)}.Finite := by
+  refine (Hurwitz.finite_setOf_den_le_abs_le ⌊1 / (A * (A - √5))⌋₊ 3).subset ?_
+  rintro t ht
+  have hA1 : 1 ≤ A := by nlinarith [Hurwitz.sq_sqrt_five, Real.sqrt_nonneg 5]
+  -- have hAA : 0 < A * (A - √5) := by positivity
+  have hAq : 0 < A * t.den ^ 2 := by positivity
+  have happrox : |t.den * φ - t.num| * t.den * A < 1 := by
+    calc |t.den * φ - t.num| * t.den * A = |t.den * (φ - t)| * t.den * A :=
+        by rw [Rat.cast_def]; field_simp
+      _ = t.den * |φ - t| * t.den * A := by rw [abs_mul, Nat.abs_cast]
+      _ = |φ - t| * (A * t.den ^ 2) := by ring
+      _ < 1 := (lt_div_iff₀ hAq).mp ht
+  have hden := Hurwitz.sq_mul_lt_one (mod_cast t.den_pos) ((Real.sqrt_nonneg 5).trans_lt hA)
+      (mod_cast happrox)
+  push_cast at hden
+  refine ⟨Nat.le_floor ?_, ?_⟩
+  · rw [le_div_iff₀ (show 0 < A * (A - √5) by positivity), ← mul_assoc]
+    refine le_trans ?_ hden.le
+    gcongr
+    exact le_self_pow₀ (mod_cast t.den_pos) two_ne_zero
+  · have hle : 1 ≤ A * t.den ^ 2 :=
+      one_le_mul_of_one_le_of_one_le hA1 (one_le_pow₀ (mod_cast t.den_pos))
+    have hlt : |φ - t| < 1 := ht.trans_le ((div_le_one hAq).mpr hle)
+    rw [abs_lt] at hlt
+    rw [abs_le]
+    constructor <;> linarith [goldenRatio_pos, goldenRatio_lt_two]
 
 end Real
