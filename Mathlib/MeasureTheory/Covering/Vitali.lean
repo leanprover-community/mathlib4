@@ -358,7 +358,7 @@ theorem exists_disjoint_covering_ae
     intro x ⟨hxs, hx⟩
     obtain ⟨n, hn⟩ := exists_nat_ge (C x)
     obtain ⟨k, hk⟩ : ∃ k, x ∈ U.set k := by simpa [← U.spanning] using mem_univ x
-    refine mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
+    exact mem_iUnion.2 ⟨max n k, ⟨⟨hxs, μ.monotone_finiteSpanningSetsInOpen
       (le_max_right _ _) hk⟩, hn.trans (Nat.cast_le.2 (le_max_left _ _))⟩, hx⟩
   refine measure_mono_null this (measure_iUnion_null fun n ↦ ?_)
   -- the measure of the uncovered part of `s n` is at most `1 / m` for any `m ≥ n`.

@@ -214,7 +214,7 @@ instance [Fact (IsMulTorsion (ClassGroup R))] :
     rintro ⟨r, hr⟩
     have h₀ : algebraMap R K r ≠ 0 :=
       IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hr.2
-    refine ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
+    exact ⟨⟨⟨_, fun v _ ↦ v.valuation_le_one r⟩, ⟨(algebraMap R K r)⁻¹,
         fun _ _ ↦ by simp_all [HeightOneSpectrum.valuation_of_algebraMap,
           HeightOneSpectrum.intValuation_eq_one_iff.2]⟩,
       by simp [Subtype.ext_iff, h₀], by simp [Subtype.ext_iff, h₀]⟩, rfl⟩

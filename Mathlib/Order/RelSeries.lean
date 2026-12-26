@@ -295,7 +295,7 @@ def append (p q : RelSeries r) (connect : p.last ~[r] q.head) : RelSeries r wher
       lt_trichotomy i (Fin.castLE (by lia) (Fin.last _ : Fin (p.length + 1)))
     · convert p.step ⟨i.val, hi⟩ <;> convert! Fin.append_left p q _ <;> rfl
     · convert connect
-      · convert! Fin.append_left p q _
+      · exact Fin.append_left p q _
       · convert! Fin.append_right p q _; rfl
     · set x := _; set y := _
       change Fin.append p q x ~[r] Fin.append p q y
@@ -323,7 +323,7 @@ lemma append_apply_left (p q : RelSeries r) (connect : p.last ~[r] q.head)
         = p i := by
   delta append
   simp only [Function.comp_apply]
-  convert! Fin.append_left _ _ _
+  exact Fin.append_left _ _ _
 
 set_option backward.defeqAttrib.useBackward true in
 lemma append_apply_right (p q : RelSeries r) (connect : p.last ~[r] q.head)
@@ -767,7 +767,7 @@ lemma SetRel.not_finiteDimensional_iff [Nonempty α] :
   constructor
   · intro H n
     induction n with
-    | zero => refine ⟨⟨0, ![_root_.Nonempty.some ‹_›], by simp⟩, by simp⟩
+    | zero => exact ⟨⟨0, ![_root_.Nonempty.some ‹_›], by simp⟩, by simp⟩
     | succ n IH =>
       obtain ⟨l, hl⟩ := IH
       obtain ⟨l', hl'⟩ := H l
