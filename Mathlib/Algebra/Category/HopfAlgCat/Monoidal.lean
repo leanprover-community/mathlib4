@@ -49,11 +49,11 @@ noncomputable def MonoidalCategory.inducingFunctorData :
   whiskerRight_eq _ _ := by ext; rfl
   tensorHom_eq _ _ := by ext; rfl
   εIso := Iso.refl _
-  associator_eq _ _ _ := BialgCat.Hom.ext <| BialgHom.coe_linearMap_injective <|
+  associator_eq _ _ _ := BialgCat.Hom.ext <| BialgHom.toLinearMap_injective <|
     TensorProduct.ext <| TensorProduct.ext (by ext; rfl)
-  leftUnitor_eq _ := BialgCat.Hom.ext <| BialgHom.coe_linearMap_injective <|
+  leftUnitor_eq _ := BialgCat.Hom.ext <| BialgHom.toLinearMap_injective <|
     TensorProduct.ext (by ext; rfl)
-  rightUnitor_eq _ := BialgCat.Hom.ext <| BialgHom.coe_linearMap_injective <|
+  rightUnitor_eq _ := BialgCat.Hom.ext <| BialgHom.toLinearMap_injective <|
     TensorProduct.ext (by ext; rfl)
 
 noncomputable instance instMonoidalCategory : MonoidalCategory (HopfAlgCat R) :=

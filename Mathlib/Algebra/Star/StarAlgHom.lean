@@ -341,7 +341,7 @@ initialize_simps_projections StarAlgHom (toFun → apply)
 
 attribute [coe] StarAlgHom.toAlgHom
 
-instance : Coe (A →⋆ₐ[R] B) (A →ₐ[R] B) :=
+instance : CoeOut (A →⋆ₐ[R] B) (A →ₐ[R] B) :=
   ⟨toAlgHom⟩
 
 @[simp]
@@ -635,6 +635,8 @@ add_decl_doc StarAlgEquiv.toStarRingEquiv
 the star operation. -/
 add_decl_doc StarAlgEquiv.toAlgEquiv
 
+attribute [coe] StarAlgEquiv.toAlgEquiv
+
 @[deprecated "These classes are now identitcal." (since := "2026-11-13")]
 alias NonUnitalAlgEquivClass := AlgEquivClass
 
@@ -808,6 +810,8 @@ section AlgEquiv
 variable {R A B C : Type*} [Add A] [Mul A] [SMul R A]
     [Add B] [Mul B] [SMul R B] [Star A] [Star B]
     [Add C] [Mul C] [SMul R C] [Star C]
+
+instance : CoeOut (A ≃⋆ₐ[R] B) (A ≃ₐ[R] B) := ⟨StarAlgEquiv.toAlgEquiv⟩
 
 theorem toAlgEquiv_symm (f : A ≃⋆ₐ[R] B) : f.symm.toAlgEquiv = f.toAlgEquiv.symm := rfl
 

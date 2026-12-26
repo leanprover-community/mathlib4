@@ -237,7 +237,7 @@ def mulCoalgHom : A ⊗[R] A →ₗc[R] A where
     simp [← (ℛ R a).eq, ← (ℛ R b).eq, TensorProduct.sum_tmul]
     simp [TensorProduct.tmul_sum, Finset.sum_mul_sum]
 
--- TODO: Generate this using `simps` once the coercion from `LinearMapClass` is gone.
+-- TODO: Generate this using `simps` once it gives the right name
 @[simp]
 lemma toLinearMap_mulCoalgHom : mulCoalgHom R A = LinearMap.mul' R A := rfl
 

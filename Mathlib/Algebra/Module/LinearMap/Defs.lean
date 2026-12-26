@@ -151,21 +151,16 @@ instance (priority := 100) distribMulActionSemiHomClass
   { SemilinearMapClass.toAddHomClass with
     map_smulₛₗ := fun f c x ↦ by rw [map_smulₛₗ] }
 
-variable {F} (f : F) [FunLike F M M₃] [SemilinearMapClass F σ M M₃]
+variable {F} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] (f : F)
 
 theorem map_smul_inv {σ' : S →+* R} [RingHomInvPair σ σ'] (c : S) (x : M) :
     c • f x = f (σ' c • x) := by simp [map_smulₛₗ _]
 
 /-- Reinterpret an element of a type of semilinear maps as a semilinear map. -/
-@[coe]
 protected def _root_.LinearMap.ofClass : M →ₛₗ[σ] M₃ where
   toFun := f
   map_add' := map_add f
   map_smul' := map_smulₛₗ f
-
-/-- Reinterpret an element of a type of semilinear maps as a semilinear map. -/
-instance instCoeToSemilinearMap : CoeHead F (M →ₛₗ[σ] M₃) where
-  coe f := LinearMap.ofClass f
 
 end SemilinearMapClass
 
@@ -199,7 +194,7 @@ instance semilinearMapClass : SemilinearMapClass (M →ₛₗ[σ] M₃) σ M M�
   map_add f := f.map_add'
   map_smulₛₗ := LinearMap.map_smul'
 
-@[simp, norm_cast]
+@[simp]
 lemma coe_ofClass {F : Type*} [FunLike F M M₃] [SemilinearMapClass F σ M M₃] {f : F} :
     ⇑(LinearMap.ofClass f) = f :=
   rfl
@@ -370,7 +365,7 @@ theorem map_smul_of_tower [CompatibleSMul M M₂ R S] (fₗ : M →ₗ[S] M₂) 
 theorem _root_.LinearMapClass.map_smul_of_tower {F : Type*} [CompatibleSMul M M₂ R S]
     [FunLike F M M₂] [LinearMapClass F S M M₂] (fₗ : F) (c : R) (x : M) :
     fₗ (c • x) = c • fₗ x :=
-  LinearMap.CompatibleSMul.map_smul (fₗ : M →ₗ[S] M₂) c x
+  LinearMap.CompatibleSMul.map_smul (.ofClass fₗ) c x
 
 variable (R R) in
 theorem isScalarTower_of_injective [SMul R S] [CompatibleSMul M M₂ R S] [IsScalarTower R S M₂]
@@ -627,8 +622,14 @@ instance : SemilinearMapClass (M →ₑ+[σ.toMonoidHom] M₂) σ M M₂ where
 /-- A `DistribMulActionHom` between two modules is a linear map. -/
 instance : LinearMapClass (M →+[R] M₃) R M M₃ where
 
-@[simp, nolint simpNF] -- `nolint` needed while this uses `LinearMap.ofClass`
-theorem coe_toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : ((f : M →ₛₗ[σ] M₂) : M → M₂) = f :=
+/-- Reinterpret a `DistribMulAction` as a `LinearMap`. -/
+@[coe]
+def toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : M →ₛₗ[σ] M₂ := .ofClass f
+
+instance : CoeOut (M →ₑ+[σ.toMonoidHom] M₂) (M →ₛₗ[σ] M₂) := ⟨toLinearMap⟩
+
+@[simp]
+theorem coe_toLinearMap (f : M →ₑ+[σ.toMonoidHom] M₂) : ⇑f.toLinearMap = f :=
   rfl
 
 theorem toLinearMap_injective {f g : M →ₑ+[σ.toMonoidHom] M₂}

@@ -144,7 +144,11 @@ theorem coe_toCoalgHom : ⇑e.toCoalgHom = e := rfl
 theorem coe_toLinearEquiv : ⇑(e : A ≃ₗ[R] B) = e :=
   rfl
 
-theorem toLinearEquiv_toLinearMap : ((e : A ≃ₗ[R] B) : A →ₗ[R] B) = e.toCoalgHom :=
+theorem toLinearMap_toCoalgHom : e.toCoalgHom = ((e : A ≃ₗ[R] B) : A →ₗ[R] B) :=
+  rfl
+
+@[deprecated toLinearMap_toCoalgHom +typeChanged (since := "2026-12-23")]
+theorem toLinearEquiv_toLinearMap : ((e : A ≃ₗ[R] B) : A →ₗ[R] B) = .ofClass e.toCoalgHom :=
   rfl
 
 section
@@ -172,9 +176,9 @@ def symm (e : A ≃ₗc[R] B) : B ≃ₗc[R] A :=
       change (TensorProduct.congr (e : A ≃ₗ[R] B) (e : A ≃ₗ[R] B)).symm.toLinearMap ∘ₗ comul
         = comul ∘ₗ (e : A ≃ₗ[R] B).symm
       rw [LinearEquiv.toLinearMap_symm_comp_eq]
-      simp only [TensorProduct.congr, CoalgHom.toLinearMap_eq_ofClass,
-        LinearEquiv.toLinearMap_ofLinearMap, ← LinearMap.comp_assoc, CoalgHomClass.map_comp_comul]
-      rw [← toLinearEquiv_toLinearMap, LinearEquiv.comp_symm_cancel_right] }
+      simp only [TensorProduct.congr, LinearEquiv.toLinearMap_ofLinearMap, ← LinearMap.comp_assoc,
+        CoalgHom.map_comp_comul]
+      rw [toLinearMap_toCoalgHom, LinearEquiv.comp_symm_cancel_right] }
 
 /-- See {library_note}`custom simps projection` -/
 def Simps.apply {R : Type*} [CommSemiring R] {α β : Type*}
@@ -212,8 +216,12 @@ theorem coe_symm_toLinearEquiv (e : A ≃ₗc[R] B) :
     ⇑(e : A ≃ₗ[R] B).symm = e.symm := rfl
 
 @[simp]
-theorem symm_toCoalgHom (e : A ≃ₗc[R] B) :
+theorem toCoalgHom_symm (e : A ≃ₗc[R] B) :
     (e.symm.toCoalgHom : B →ₗ[R] A) = (e : A ≃ₗ[R] B).symm := rfl
+
+@[deprecated toCoalgHom_symm +typeChanged (since := "2026-12-23")]
+theorem symm_toCoalgHom (e : A ≃ₗc[R] B) :
+    LinearMap.ofClass e.symm.toCoalgHom = (e : A ≃ₗ[R] B).symm := rfl
 
 @[simp]
 theorem symm_apply_apply (e : A ≃ₗc[R] B) (x) :
