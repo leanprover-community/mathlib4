@@ -258,6 +258,13 @@ theorem isMatching_iff_forall_degree [∀ v, Fintype (M.neighborSet v)] :
     M.IsMatching ↔ ∀ v : V, v ∈ M.verts → M.degree v = 1 := by
   simp only [degree_eq_one_iff_existsUnique_adj, IsMatching]
 
+/-- A subgraph is a matching exactly when it is 1-regular on its own vertex set. -/
+theorem isRegularOfDegree_coe_one [M.coe.LocallyFinite] :
+    M.coe.IsRegularOfDegree 1 ↔ M.IsMatching := by
+  simp only [IsRegularOfDegree, SimpleGraph.degree_eq_one_iff_existsUnique_adj]
+  exact (forall_congr' fun v : M.verts ↦ (coeNeighborSetEquiv v).existsUnique_subtype_congr).trans
+    Subtype.forall
+
 theorem IsMatching.even_card [Fintype M.verts] (h : M.IsMatching) : Even M.verts.toFinset.card := by
   classical
   rw [isMatching_iff_forall_degree] at h
