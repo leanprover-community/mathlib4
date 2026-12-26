@@ -129,24 +129,34 @@ theorem length_eq_four {l : List α} : l.length = 4 ↔ ∃ a b c d, l = [a, b, 
 
 /-! ## set-theoretic notation of lists -/
 
+@[deprecated List.singleton +typeChanged (since := "2026-12-25")]
 instance instSingletonList : Singleton α (List α) := ⟨fun x => [x]⟩
 
+@[deprecated List.insert +typeChanged (since := "2026-12-25")]
 instance [DecidableEq α] : Insert α (List α) := ⟨List.insert⟩
 
+@[deprecated List.insert_nil +typeChanged (since := "2026-12-25")]
 instance [DecidableEq α] : LawfulSingleton α (List α) :=
-  { insert_empty_eq := fun x =>
-      show (if x ∈ ([] : List α) then [] else [x]) = [x] from ite_eq_right not_mem_nil }
+  { insert_empty_eq := insert_nil }
 
+@[deprecated "Use `[x]` instead of `{x}`" +typeChanged (since := "2026-12-25")]
 theorem singleton_eq (x : α) : ({x} : List α) = [x] :=
   rfl
 
+@[deprecated insert_of_not_mem +typeChanged (since := "2026-12-25")]
 theorem insert_neg [DecidableEq α] {x : α} {l : List α} (h : x ∉ l) :
     Insert.insert x l = x :: l :=
   insert_of_not_mem h
 
+@[deprecated insert_of_mem +typeChanged (since := "2026-12-25")]
 theorem insert_pos [DecidableEq α] {x : α} {l : List α} (h : x ∈ l) : Insert.insert x l = l :=
   insert_of_mem h
 
+theorem insert_singleton [BEq α] [LawfulBEq α] {x y : α} (h : x ≠ y) :
+    List.insert x [y] = [x, y] :=
+  insert_of_not_mem <| by simpa
+
+@[deprecated insert_singleton +typeChanged (since := "2026-12-25")]
 theorem doubleton_eq [DecidableEq α] {x y : α} (h : x ≠ y) : ({x, y} : List α) = [x, y] := by
   rw [insert_neg, singleton_eq]
   rwa [singleton_eq, mem_singleton]
