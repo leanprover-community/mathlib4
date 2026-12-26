@@ -437,7 +437,7 @@ lemma _root_.LinearMap.BilinMap.apply_apply_mem_of_mem_span {R M N P : Type*} [C
     (x : M) (y : N) (hx : x ∈ span R s) (hy : y ∈ span R t) :
     B x y ∈ P' := by
   induction hx, hy using span_induction₂ with
-  | mem_mem u v hu hv => exact hB u hu v hv
+  | mem u v hu hv => exact hB u hu v hv
   | zero_left v hv => simp
   | zero_right u hu => simp
   | add_left u₁ u₂ v hu₁ hu₂ hv huv₁ huv₂ => simpa using add_mem huv₁ huv₂
@@ -612,7 +612,7 @@ lemma comap_covBy_of_surjective {f : M →ₛₗ[τ₁₂] M₂} (hf : Surjectiv
   intro N h₁ h₂
   refine h.2 (lt_map_of_comap_lt_of_surjective hf h₁) ?_
   rwa [← comap_lt_comap_iff_of_surjective hf, comap_map_eq, sup_eq_left.mpr]
-  refine (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
+  exact (LinearMap.ker_le_comap (f : M →ₛₗ[τ₁₂] M₂)).trans h₁.le
 
 @[deprecated map_eq_range_iff +typeChanged (since := "2026-07-01")]
 lemma _root_.LinearMap.range_domRestrict_eq_range_iff {f : M →ₛₗ[τ₁₂] M₂} {S : Submodule R M} :

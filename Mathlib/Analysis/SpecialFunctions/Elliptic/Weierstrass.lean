@@ -449,7 +449,7 @@ private lemma weierstrassPExcept_add_coe_aux
   · refine (L.differentiableOn_weierstrassPExcept l₀).comp (f := (· + l.val)) (by fun_prop) ?_
     rintro x h₁ ⟨h₂ : x + l ∈ _, h₃ : x + l ≠ l₀⟩
     exact h₁ ⟨by simpa using sub_mem h₂ l.property, by rintro rfl; simp at h₃⟩
-  · refine .add (L.differentiableOn_weierstrassPExcept _) (by simp)
+  · exact .add (L.differentiableOn_weierstrassPExcept _) (by simp)
   · intro x hx
     simp only [deriv_add_const', deriv_comp_add_const]
     rw [L.eqOn_deriv_weierstrassPExcept_derivWeierstrassPExcept,
@@ -882,7 +882,7 @@ lemma summable_weierstrassPSummand (z x : ℂ)
     (hx : ∀ l : L.lattice, ‖z - x‖ < ‖l - x‖) :
     Summable (Function.uncurry fun b c ↦ L.weierstrassPSummand x b c * (z - x) ^ b) := by
   simp_rw [← L.weierstrassPExceptSummand_of_notMem _ L.ω₁_div_two_notMem_lattice]
-  refine L.summable_weierstrassPExceptSummand _ z x fun l hl ↦ hx l
+  exact L.summable_weierstrassPExceptSummand _ z x fun l hl ↦ hx l
 
 lemma weierstrassPSeries_hasSum (z x : ℂ) (hx : ∀ l : L.lattice, ‖z - x‖ < ‖l - x‖) :
     HasSum (fun i ↦ (L.weierstrassPSeries x).coeff i * (z - x) ^ i) (℘[L] z) := by

@@ -373,7 +373,7 @@ theorem IsCycle.zpowersEquivSupportFinset_symm_apply {σ : Perm α} (hσ : IsCyc
 
 protected theorem IsCycle.orderOf (hf : IsCycle f) : orderOf f = #f.supportFinset := by
   rw [← Fintype.card_zpowers, ← Fintype.card_coe]
-  convert Fintype.card_congr (IsCycle.zpowersEquivSupportFinset hf)
+  exact Fintype.card_congr (IsCycle.zpowersEquivSupportFinset hf)
 
 theorem isCycle_swap_mul_aux₁ {α : Type*} [DecidableEq α] :
     ∀ (n : ℕ) {b x : α} {f : Perm α} (_ : (swap x (f x) * f) b ≠ b) (_ : (f ^ n) (f x) = b),

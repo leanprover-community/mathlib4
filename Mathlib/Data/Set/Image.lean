@@ -572,7 +572,7 @@ theorem powerset_insert (s : Set α) (a : α) : 𝒫 insert a s = 𝒫 s ∪ ins
   · intro h
     by_cases hs : a ∈ t
     · right
-      refine ⟨t \ {a}, by grind⟩
+      exact ⟨t \ {a}, by grind⟩
     · grind
   · grind
 
@@ -1420,8 +1420,10 @@ section Sigma
 
 variable {α : Type*} {β : α → Type*} {i j : α} {s : Set (β i)}
 
-lemma sigma_mk_preimage_image' (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
+lemma sigma_mk_preimage_image (h : i ≠ j) : Sigma.mk j ⁻¹' Sigma.mk i '' s = ∅ := by
   simp [image, h]
+
+@[deprecated (since := "2026-11-23")] alias sigma_mk_preimage_image' := sigma_mk_preimage_image
 
 lemma sigma_mk_preimage_image_eq_self : Sigma.mk i ⁻¹' Sigma.mk i '' s = s := by
   simp [image]

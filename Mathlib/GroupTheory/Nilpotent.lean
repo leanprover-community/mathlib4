@@ -1139,7 +1139,7 @@ theorem Group.IsNilpotent.exists_normal_index_eq_of_dvd_card [IsNilpotent G] {k 
   induction hm : Nat.card G using Nat.strong_induction_on generalizing k G with | ind m ih
   have ⟨m', hmul⟩ := hdvd
   by_cases hm1 : m' = 1
-  · refine ⟨⊥, by simp [hmul, hm1], normal_bot⟩
+  · exact ⟨⊥, by simp [hmul, hm1], normal_bot⟩
   · obtain ⟨p, hp, m'', rfl⟩ : ∃ p, p.Prime ∧ p ∣ m' := m'.ne_one_iff_exists_prime_dvd.mp hm1
     obtain ⟨N, hNcard, hN⟩ : ∃ N : Subgroup G, Nat.card N = p ∧ N.Normal := by
       suffices ∃ (H : Subgroup G), Nat.card H = p ^ 1 ∧ H ≤ center G by

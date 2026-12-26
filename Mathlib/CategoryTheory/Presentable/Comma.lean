@@ -360,7 +360,7 @@ private instance : IsCardinalFiltered (J κ f) κ := by
     refine ⟨J.mk j₁ l (c ≫ F₂.map g.left.hom) ?_, fun i ↦ ⟨?_⟩⟩
     · dsimp
       rw [h₁, Category.assoc, ← Functor.map_comp, dsimp% CostructuredArrow.w g]
-    · refine J.homMk (a₁ i) (a₂ i ≫ b ≫ g) (by simp [← fac i, reassoc_of% h₂])
+    · exact J.homMk (a₁ i) (a₂ i ≫ b ≫ g) (by simp [← fac i, reassoc_of% h₂])
   · /- Given a family of morphisms `g : ι → (j ⟶ k)` between two objects of `J κ f`,
     where `ι` is of cardinality `< κ`, we need to find an object `l'` and a morphism
     `c : k ⟶ l'` such that all the compositions `g i ≫ c` are equal. -/
