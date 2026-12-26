@@ -216,6 +216,100 @@ def tryNormNum (post := false) (e : Expr) : SimpM Simp.Step := do
   catch _ =>
     return .continue
 
+section simprocs
+
+/-- Expose a `norm_num` extension as a simproc.
+
+Note that the resulting simproc will recursively normalize subexpressions using `norm_num`
+extensions before returning, since the wrapped `NormNumExt.eval` calls `derive` on subexpressions.
+(As such, it returns `.done` on success.)
+
+This safely reverts the `MetaM` state if the `norm_num` extension fails, in which case the
+simproc returns `.continue`.
+
+The extension's `pre` and `post` fields are not consulted here: they select the phases in which
+`norm_num_simproc` registers the simproc. -/
+def NormNumExt.toSimproc (ext : NormNumExt) : Simp.Simproc := fun e => do
+  let eval : MetaM (Option Simp.Result) := observing? do
+    let ⟨_, _, e⟩ ← inferTypeQ' e
+    let r ← withReducibleAndInstances <| ext.eval e
+    r.toSimpResult
+  let some r ← eval | return .continue
+  return .done r
+
+/-- Declare a `norm_num` extension and register it as a simproc in the given simproc sets:
+```
+norm_num_simproc [simp, seval] evalNatFib (Nat.fib _) where
+  eval {_ _} e := ...
+```
+This declares `evalNatFib : Simp.Simproc` and `evalNatFib.normNumExt : NormNumExt`, registers
+the extension under `@[norm_num Nat.fib _]`, and registers the simproc under `[simp, seval]`.
+Registering in `seval` makes the procedure available to `grind`.
+
+If omitted, the simproc sets default to `[simp]`.
+
+`simp` is *not* included in the simproc sets by default if any simproc sets are provided
+explicitly. For example, `norm_num_simproc [seval]` will only register the simproc for `seval`.
+
+Likewise, `norm_num_simproc []` registers a `norm_num` extension and produces a
+user-accessible simproc (available through e.g. `simp only [evalNatFib]`) but does not activate it
+in any simproc set. Note that the `norm_num` extension will be activated in `norm_num` in all cases.
+
+A `local` or `scoped` modifier applies to both the `norm_num` registration and the selected simproc
+sets.
+
+The extension's `pre` and `post` fields (both `true` by default) choose the phases of `simp` in
+which the simproc is registered, as they do for `norm_num`: `pre := false` registers it only as a
+`post` simproc, and `post := false` only as a `pre` (`↓`) simproc. Setting both to `false` is an
+error, since the simproc would never run.
+
+Both declarations are generated as `public meta`, so the command does not need to be used inside a
+`public meta section`. -/
+syntax (docComment)? Parser.Term.attrKind "norm_num_simproc" (" [" ident,* "]")? ident
+  " (" term ")" Parser.Command.declVal : command
+
+open Command in
+elab_rules : command
+  | `($[$doc?:docComment]? $kind:attrKind norm_num_simproc%$tk
+      $[[$sets:ident,*]]? $name:ident ($pat:term) $val:declVal) => withRef tk do
+    let extName := mkIdentFrom name (name.getId ++ `normNumExt)
+    elabCommand <| ← `(/-- The extension underlying the companion simproc. -/
+      public meta def%$tk $extName : NormNumExt $val:declVal)
+    -- Apply this outside the definition's namespace so `scoped` uses the user's namespace.
+    elabCommand <| ← `(attribute%$tk [$kind norm_num $pat] $extName)
+    let extDecl ← liftCoreM <| realizeGlobalConstNoOverload extName
+    let ext ← liftCoreM do
+      IO.ofExcept <| unsafe (← getEnv).evalConstCheck NormNumExt (← getOptions) ``NormNumExt extDecl
+    unless ext.pre || ext.post do
+      throwErrorAt name "`norm_num_simproc` needs an extension with `pre := true` or \
+        `post := true`, since otherwise the simproc would never run."
+    let simprocDeclVal ← withRef val `(Parser.Command.declVal| := NormNumExt.toSimproc $extName)
+    elabCommand <| ← `($[$doc?:docComment]? public meta def%$tk $name : Simp.Simproc
+      $simprocDeclVal:declVal)
+    elabCommand <| ← `(simproc_pattern%%$tk $pat => $name)
+    let sets := sets.elim #[mkIdentFrom tk `simp] (·.getElems)
+    -- One registration per phase the extension runs in: `↓` for `pre`, nothing for `post`.
+    let phases := (if ext.pre then #[true] else #[]) ++ (if ext.post then #[false] else #[])
+    -- The following is patterned off of the private `mkAttributeCmds` in `Init.Simproc`.
+    for id in sets do
+      withRef id do
+        let (attrName, attrKey) :=
+          if id.getId == `simp then (`simprocAttr, "simproc")
+          else if id.getId == `seval then (`sevalprocAttr, "sevalproc")
+          else
+            let procAttr := id.getId.appendAfter "_proc"
+            (`Parser.Attr ++ procAttr, procAttr.toString)
+        let hadErrors := (← get).messages.hasErrors
+        for pre in phases do
+          let pre? : Option Syntax ← if pre then some <$> `(Parser.Tactic.simpPre| ↓) else pure none
+          let attr : TSyntax `attr :=
+            ⟨mkNode attrName #[mkAtomFrom id attrKey, mkOptionalNode pre?]⟩
+          elabCommand <| ← `(attribute [$kind $attr] $name)
+          -- Report an unknown simproc set once, rather than once per phase.
+          if !hadErrors && (← get).messages.hasErrors then break
+
+end simprocs
+
 /-- A `Methods` implementation which calls `norm_num`. -/
 def methods (simprocs : Simp.SimprocsArray := #[]) (useSimp := true) : Simp.Methods :=
   if useSimp then {
