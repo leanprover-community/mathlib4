@@ -19,6 +19,7 @@ from the identity functor to the double right dual functor (`X ↦ Xᘁᘁ`).
 * `PivotalCategory`: a right rigid monoidal category equipped with a monoidal natural isomorphism
   from the identity functor to the double right dual functor.
 * `pivotalExactPairing X`: an exact pairing between `Xᘁ` and `X` in a pivotal category.
+* `PivotalCategory.leftRigidCategory`: the left rigid structure induced by the pivotal structure.
 * `leftDualIsoRightDual X`: an isomorphism `ᘁX ≅ Xᘁ` in a pivotal category.
 * `dualFunctorIso`: a natural isomorphism between the left and right dual functors in a
   pivotal category.
@@ -29,13 +30,11 @@ rigid category, monoidal category, pivotal category
 
 -/
 
-@[expose] public section
+public section
 
 open CategoryTheory MonoidalCategory
 
 universe v u
-
-section
 
 namespace CategoryTheory
 
@@ -59,8 +58,8 @@ lemma rightAdjointMate_rightAdjointMate {X Y : C} (f : X ⟶ Y) :
   rw [← cancel_mono (PivotalCategory.pivotalIso.inv.app Y)]
   simpa using PivotalCategory.pivotalIso.inv.naturality f
 
-/-- In a pivotal category, `X` is a left dual of its right dual `Xᘁ`. -/
-@[implicit_reducible]
+/-- In a pivotal category, the right dual of `X` is also a left dual of `X`. -/
+@[implicit_reducible, expose]
 def pivotalExactPairing (X : C) : ExactPairing Xᘁ X :=
   let : ExactPairing Xᘁ ((doubleRightDualFunctor C).obj X) := HasRightDual.exact
   exactPairingCongrRight (PivotalCategory.pivotalIso.app X)
@@ -73,7 +72,14 @@ lemma pivotalExactPairing_evaluation (X : C) :
     letI := pivotalExactPairing X
     ε_ Xᘁ X = (PivotalCategory.pivotalIso.app X).hom ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ := rfl
 
+/-- The left rigid structure on a pivotal category obtained by taking `Xᘁ` as the left dual
+of `X`. -/
+@[instance_reducible, expose]
+def PivotalCategory.leftRigidCategory : LeftRigidCategory C where
+  leftDual X := (pivotalExactPairing X).hasLeftDual
+
 /-- In a pivotal category, left and right duals are isomorphic. -/
+@[expose]
 def leftDualIsoRightDual (X : C) [HasLeftDual X] : (ᘁX) ≅ Xᘁ :=
   leftDualIso HasLeftDual.exact (pivotalExactPairing X)
 
@@ -91,8 +97,7 @@ lemma pivotal_adjointMate {X Y : C} (f : X ⟶ Y) :
 lemma leftDualIsoRightDual_hom_naturality {X Y : C} [HasLeftDual X] [HasLeftDual Y]
     (f : X ⟶ Y) :
     (ᘁf) ≫ (leftDualIsoRightDual X).hom = (leftDualIsoRightDual Y).hom ≫ fᘁ := by
-  simp [leftDualIsoRightDual, leftDualIso, ← @comp_leftAdjointMate, ← pivotal_adjointMate f,
-    ← @comp_leftAdjointMate]
+  simp [leftDualIsoRightDual, leftDualIso, ← @comp_leftAdjointMate, ← pivotal_adjointMate f]
 
 @[reassoc]
 lemma leftDualIsoRightDual_inv_naturality {X Y : C} [HasLeftDual X] [HasLeftDual Y]
@@ -101,7 +106,7 @@ lemma leftDualIsoRightDual_inv_naturality {X Y : C} [HasLeftDual X] [HasLeftDual
   simp [← cancel_mono (leftDualIsoRightDual X).hom, leftDualIsoRightDual_hom_naturality]
 
 /-- The left and right dual functors are isomorphic. -/
-@[simps!]
+@[simps!, expose]
 def dualFunctorIso [LeftRigidCategory C] :
     leftDualFunctor C ≅ rightDualFunctor C :=
   NatIso.ofComponents

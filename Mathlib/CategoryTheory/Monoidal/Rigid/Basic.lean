@@ -558,21 +558,16 @@ theorem tensorRightHomEquiv_symm_coevaluation_comp_whiskerRight {Y Y' Z : C} [Ex
     _ = _ := by
       rw [evaluation_coevaluation'']; monoidal
 
-lemma tensorLeftHomEquiv_whiskerLeft_comp_evaluation_of_exactPairing
-    {X Y Y' : C} [ExactPairing Y Y'] (f : X ⟶ Y) :
-    (tensorLeftHomEquiv _ _ _ _) (Y' ◁ f ≫ ε_ _ _) = f ≫ (ρ_ _).inv :=
-  calc
-    _ = 𝟙 _ ⊗≫ (η_ Y Y' ▷ X ≫ (Y ⊗ Y') ◁ f) ⊗≫ Y ◁ ε_ Y Y' := by
-      dsimp [tensorLeftHomEquiv]; monoidal
-    _ = f ⊗≫ (η_ Y Y' ▷ Y ⊗≫ Y ◁ ε_ Y Y') := by
-      rw [← whisker_exchange]; monoidal
-    _ = _ := by
-      rw [evaluation_coevaluation'']; monoidal
-
 @[simp]
 theorem tensorLeftHomEquiv_whiskerLeft_comp_evaluation {Y Z : C} [HasLeftDual Z] (f : Y ⟶ ᘁZ) :
     (tensorLeftHomEquiv _ _ _ _) (Z ◁ f ≫ ε_ _ _) = f ≫ (ρ_ _).inv :=
-  tensorLeftHomEquiv_whiskerLeft_comp_evaluation_of_exactPairing f
+  calc
+    _ = 𝟙 _ ⊗≫ (η_ (ᘁZ : C) Z ▷ Y ≫ ((ᘁZ) ⊗ Z) ◁ f) ⊗≫ (ᘁZ) ◁ ε_ (ᘁZ) Z := by
+      dsimp [tensorLeftHomEquiv]; monoidal
+    _ = f ⊗≫ (η_ (ᘁZ) Z ▷ (ᘁZ) ⊗≫ (ᘁZ) ◁ ε_ (ᘁZ) Z) := by
+      rw [← whisker_exchange]; monoidal
+    _ = _ := by
+      rw [evaluation_coevaluation'']; monoidal
 
 @[simp]
 theorem tensorLeftHomEquiv_whiskerRight_comp_evaluation {X Y : C} [HasLeftDual X] [HasLeftDual Y]
@@ -621,25 +616,6 @@ theorem rightAdjointMate_comp_evaluation {X Y : C} [HasRightDual X] [HasRightDua
     (fᘁ ▷ X) ≫ ε_ X (Xᘁ) = ((Yᘁ) ◁ f) ≫ ε_ Y (Yᘁ) := by
   apply_fun tensorRightHomEquiv _ X (Xᘁ) _
   simp
-
-lemma leftAdjointMate_rightAdjointMate {X Y : C}
-    [HasRightDual X] [HasRightDual Y] (f : X ⟶ Y) :
-    (ᘁ(fᘁ)) = f := by
-  rw [← cancel_mono (ρ_ Y).inv]
-  have h : _ ≫ ε_ Y Yᘁ = _ :=
-    (leftAdjointMate_comp_evaluation (fᘁ)).trans (rightAdjointMate_comp_evaluation f)
-  simpa only [tensorLeftHomEquiv_whiskerLeft_comp_evaluation_of_exactPairing] using
-    congrArg (tensorLeftHomEquiv X Y (Yᘁ) (𝟙_ C)) h
-
-lemma rightAdjointMate_leftAdjointMate {X Y : C}
-    [HasLeftDual X] [HasLeftDual Y] (f : X ⟶ Y) :
-    (ᘁf)ᘁ = f := by
-  rw [← cancel_epi (ρ_ X).hom]
-  have h : η_ (ᘁX) X ≫ (ᘁX) ◁ rightAdjointMate (leftAdjointMate f) = _ :=
-    (coevaluation_comp_rightAdjointMate (leftAdjointMate f)).trans
-      (coevaluation_comp_leftAdjointMate f)
-  simpa only [tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft] using
-    congrArg (tensorLeftHomEquiv (𝟙_ C) (ᘁX) X Y).symm h
 
 namespace ExactPairing
 
@@ -740,6 +716,18 @@ lemma rightMate_rightUnitor {X X' : C} (pX : ExactPairing X X') :
   monoidal
 
 end ExactPairing
+
+lemma leftAdjointMate_rightAdjointMate {X Y : C}
+    [HasRightDual X] [HasRightDual Y] (f : X ⟶ Y) :
+    (ᘁ(fᘁ)) = f := by
+  apply (HasRightDual.exact (X := X)).leftHom_ext
+  exact (coevaluation_comp_leftAdjointMate (fᘁ)).trans (coevaluation_comp_rightAdjointMate f)
+
+lemma rightAdjointMate_leftAdjointMate {X Y : C}
+    [HasLeftDual X] [HasLeftDual Y] (f : X ⟶ Y) :
+    (ᘁf)ᘁ = f := by
+  apply (HasLeftDual.exact (Y := Y)).rightHom_ext
+  exact (rightAdjointMate_comp_evaluation (ᘁf)).trans (leftAdjointMate_comp_evaluation f)
 
 /-- Transport an exact pairing across an isomorphism in the first argument. -/
 @[instance_reducible]
