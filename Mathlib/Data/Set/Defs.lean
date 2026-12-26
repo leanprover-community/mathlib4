@@ -7,10 +7,6 @@ module
 
 public import Batteries.Util.ExtendedBinder
 public import Mathlib.Tactic.SetNotationForOrder
-public import Mathlib.Tactic.ToDual
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Sets

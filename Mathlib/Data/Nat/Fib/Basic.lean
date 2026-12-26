@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.GCD.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Zify
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fibonacci numbers
 
@@ -133,7 +130,7 @@ lemma le_fib_add_one : ∀ n, n ≤ fib n + 1
 theorem fib_coprime_fib_succ (n : ℕ) : Nat.Coprime (fib n) (fib (n + 1)) := by
   induction n with
   | zero => simp
-  | succ n ih => simp only [fib_add_two, coprime_add_self_right, Coprime, ih.symm]
+  | succ n ih => simp [fib_add_two, Coprime, ih.symm]
 
 /-- See {url}`https://proofwiki.org/wiki/Fibonacci_Number_in_terms_of_Smaller_Fibonacci_Numbers` -/
 theorem fib_add (m n : ℕ) : fib (m + n + 1) = fib m * fib n + fib (m + 1) * fib (n + 1) := by

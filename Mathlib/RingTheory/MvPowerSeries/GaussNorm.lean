@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.Algebra.Group.UniqueProds.Basic
 import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Gauss norm for multivariate power series
 
@@ -251,7 +248,7 @@ lemma gaussNorm_of_c_eq_zero (vNonneg : ∀ a, v a ≥ 0) (f : MvPowerSeries σ 
 lemma gaussNorm_map {S : Type*} [Semiring S] (w : S → ℝ) (φ : R →+* S)
     (hφ : ∀ a, w (φ a) = v a) (f : MvPowerSeries σ R) :
     gaussNorm w c (map φ f) = gaussNorm v c f := by
-  simp only [gaussNorm, coeff_map, hφ]
+  simp [gaussNorm, hφ]
 
 end Semiring
 
@@ -285,7 +282,7 @@ lemma Finset.Nonempty.map_sum_le_sup'_map
     g (∑ i ∈ s, f i) ≤ s.sup' hs fun x ↦ g (f x) := by
   simp only [Finset.le_sup'_iff]
   induction hs using Finset.Nonempty.cons_induction with
-  | singleton j => simp only [Finset.mem_singleton, Finset.sum_singleton, exists_eq_left, le_refl]
+  | singleton j => simp
   | cons j s hj _ IH =>
       simp only [Finset.sum_cons, Finset.mem_cons, exists_eq_or_imp]
       refine (le_total (g (∑ i ∈ s, f i)) (g (f j))).imp ?_ ?_ <;> intro h

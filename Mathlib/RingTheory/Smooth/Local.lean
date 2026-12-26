@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import Mathlib.RingTheory.LocalRing.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Formally smooth local algebras
 -/
@@ -81,7 +78,6 @@ theorem FormallySmooth.iff_injective_cotangentComplexBaseChange
     Algebra.FormallySmooth R S ↔ Function.Injective (cotangentComplexBaseChange R S P K) := by
   let f : ResidueField S →ₐ[S] K := Ideal.Quotient.liftₐ _ (Algebra.ofId _ _) h₃
   let := f.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   have : IsScalarTower P (ResidueField S) K := .to₁₃₄ _ S _ _
   rw [FormallySmooth.iff_injective_cotangentComplexBaseChange_residueField P h₁ h₂,
     ← Module.FaithfullyFlat.lTensor_injective_iff_injective _ K]

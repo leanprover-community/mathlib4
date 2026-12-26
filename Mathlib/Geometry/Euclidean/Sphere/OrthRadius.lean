@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Spaces orthogonal to the radius vector in spheres.
 
@@ -201,7 +198,7 @@ lemma inter_orthRadius_eq_singleton_iff {s : Sphere P} {p q : P} :
     (s ∩ s.orthRadius p : Set P) = {q} ↔ q = p ∧ dist p s.center = s.radius := by
   constructor
   · intro h
-    have hq : q ∈ (s ∩ s.orthRadius p : Set P) := h ▸ Set.mem_singleton _
+    have hq : q ∈ (s ∩ s.orthRadius p : Set P) := h ▸ Set.mem_singleton_self _
     have h' (q' : P) : q' ∈ (s ∩ s.orthRadius p : Set P) ↔ q' = q := by simp [h]
     have hr : 0 ≤ s.radius := radius_nonneg_of_mem hq.1
     simp_rw [mem_inter_orthRadius_iff_vsub_mem_and_norm_sq hr] at h'

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Algebra.Star.Pointwise
 public import Mathlib.Analysis.Convex.Hull
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extreme sets
 
@@ -167,7 +164,8 @@ theorem extremePoints_empty : (∅ : Set E).extremePoints 𝕜 = ∅ :=
 
 @[simp]
 theorem extremePoints_singleton : ({x} : Set E).extremePoints 𝕜 = {x} :=
-  extremePoints_subset.antisymm <| singleton_subset_iff.2 ⟨mem_singleton x, fun _ hx₁ _ _ _ ↦ hx₁⟩
+  extremePoints_subset.antisymm <| singleton_subset_iff.2
+    ⟨mem_singleton_self x, fun _ hx₁ _ _ _ ↦ hx₁⟩
 
 theorem inter_extremePoints_subset_extremePoints_of_subset (hBA : B ⊆ A) :
     B ∩ A.extremePoints 𝕜 ⊆ B.extremePoints 𝕜 :=

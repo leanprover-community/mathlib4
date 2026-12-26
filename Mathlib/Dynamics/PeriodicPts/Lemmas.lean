@@ -12,9 +12,6 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Data.PNat.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extra lemmas about periodic points
 -/

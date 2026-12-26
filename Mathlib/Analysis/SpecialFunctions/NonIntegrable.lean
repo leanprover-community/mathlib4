@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Non-integrable functions
 
@@ -201,7 +198,7 @@ theorem intervalIntegrable_sub_inv_iff {a b c : ℝ} :
 @[simp]
 theorem intervalIntegrable_inv_iff {a b : ℝ} :
     IntervalIntegrable (fun x => x⁻¹) volume a b ↔ a = b ∨ (0 : ℝ) ∉ [[a, b]] := by
-  simp only [← intervalIntegrable_sub_inv_iff, sub_zero]
+  simp [← intervalIntegrable_sub_inv_iff]
 
 /-- The function `fun x ↦ x⁻¹` is not integrable on any interval `[a, +∞)`. -/
 theorem not_integrableOn_Ici_inv {a : ℝ} :

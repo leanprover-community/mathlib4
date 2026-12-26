@@ -11,9 +11,6 @@ public import Mathlib.Topology.Category.Profinite.Nobeling.Basic
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Topology.Category.Profinite.CofilteredLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The good products span
 
@@ -66,7 +63,7 @@ instance : Fintype (π C (· ∈ s)) := by
   ext i
   by_cases hi : i ∈ s
   · congrm $h ⟨i, hi⟩
-  · simp only [Proj, ite_eq_right hi]
+  · simp [Proj, ite_eq_right hi]
 
 open scoped Classical in
 /-- The Kronecker delta as a locally constant map from `π C (· ∈ s)` to `ℤ`. -/
@@ -111,7 +108,7 @@ theorem factors_prod_eq_basis_of_eq {x y : (π C fun x ↦ x ∈ s)} (h : y = x)
   split_ifs with hh
   · rw [e, LocallyConstant.coe_mk, ite_eq_left hh]
   · rw [sub_apply, e, LocallyConstant.coe_mk, LocallyConstant.coe_mk, ite_eq_right hh]
-    simp only [LocallyConstant.toFun_eq_coe, one_apply, sub_zero]
+    simp
 
 theorem e_mem_of_eq_true {x : (π C (· ∈ s))} {a : I} (hx : x.val a = true) :
     e (π C (· ∈ s)) a ∈ factors C s x := by
@@ -168,7 +165,7 @@ theorem GoodProducts.finsuppSum_mem_span_eval {a : I} {as : List I}
     apply hc
     simpa only [Finset.mem_coe, Finsupp.mem_support_iff] using hm
   refine ⟨⟨a :: m.val, ha.cons_of_le m.prop hmas⟩, ⟨List.cons_le_cons a hmas, ?_⟩⟩
-  simp only [Products.eval, List.map, List.prod_cons]
+  simp [Products.eval, List.map]
 
 /-- If `s` is a finite subset of `I`, then the good products span. -/
 theorem GoodProducts.spanFin [WellFoundedLT I] :
@@ -236,7 +233,7 @@ theorem fin_comap_jointlySurjective
       continuous_projRestrict _ _⟩ := by
   obtain ⟨J, g, h⟩ := @Profinite.exists_locallyConstant (Finset I)ᵒᵖ _ _ _
     (spanCone hC.isCompact) ℤ
-    (spanCone_isLimit hC.isCompact) f
+    (spanConeIsLimit hC.isCompact) f
   exact ⟨(Opposite.unop J), g, h⟩
 
 /-- The good products span all of `LocallyConstant C ℤ` if `C` is closed. -/

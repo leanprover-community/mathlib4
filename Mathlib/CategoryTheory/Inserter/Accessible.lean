@@ -15,9 +15,6 @@ import Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc
 import Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Inserter categories are accessible
 
 In this file, we show that categories of inserters are accessible in good situations.
@@ -34,7 +31,7 @@ We follow the proof from this reference.
 
 ## References
 
-- {cite "positselski2024"}[L. Positselski, _Notes On Limits of Accessible Categories_]
+* {cite "positselski2024"}[L. Positselski, _Notes On Limits of Accessible Categories_]
 
 ## TODOs
 
@@ -155,7 +152,7 @@ equipped with a structure map to `E`.
 This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξₖ)` for all
 `j < k ≤ i`, such that
 
-- the square
+* the square
   ```
     F(ξⱼ) --> F(E)
   ψⱼᵢ |        |
@@ -163,7 +160,7 @@ This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξ�
     G(ξᵢ) --> G(E)
   ```
   commutes for all `j < i`;
-- the triangle
+* the triangle
   ```
           ψⱼₖ
     F(ξⱼ) --> G(ξₖ)
@@ -173,7 +170,7 @@ This assignment is equipped with a structure map `ψⱼₖ : F(ξⱼ) ⟶ G(ξ�
         G(ξₗ)
   ```
   commutes for all `j ≤ k < l ≤ i`;
-- the triangle
+* the triangle
   ```
           ψⱼₖ
     F(ξⱼ) --> G(ξₖ)
@@ -291,7 +288,6 @@ lemma exists_succ_of_hasCardinalLT [IsCardinalAccessibleCategory K κ]
   let ξ₁ := b.ξ.obj (iic% i i)
   -- First, we summon a diagram to write E.obj as a κ-filtered colimits of κ-presentable objects.
   let O₀ := isCardinalPresentable K κ -- for shorter notations
-  have : IsFiltered (CostructuredArrow O₀.ι E.obj) := isFiltered_of_isCardinalFiltered _ κ
   let hcolimT := O₀.ι.denseAt E.obj -- E.obj ≅ colim_ξ T_ξ
   have (X : K) : Limits.PreservesColimitsOfShape (CostructuredArrow O₀.ι X) G :=
     G.preservesColimitsOfShape_of_isCardinalAccessible_of_essentiallySmall κ _
@@ -1015,7 +1011,6 @@ lemma exists_seg_of_pentagon
       v₀ ≫ (S.functor.obj ⊥).hom = v := by
   let O₀ := isCardinalPresentable K κ -- shorthand to make things a bit more compact
   -- First, we summon a diagram to write T as a κ-filtered colimits of κ-filtered objects.
-  have : IsFiltered (CostructuredArrow O₀.ι E.obj) := isFiltered_of_isCardinalFiltered _ κ
   let hcolimT := O₀.ι.denseAt E.obj -- E.obj ≅ colim_ξ T_ξ
   have (X : K) : PreservesColimitsOfShape (CostructuredArrow O₀.ι X) G :=
     G.preservesColimitsOfShape_of_isCardinalAccessible_of_essentiallySmall κ _

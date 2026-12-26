@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases of submodules
 -/
@@ -173,7 +170,7 @@ noncomputable def restrictScalars : Basis ι R (span R (Set.range b)) :=
 
 @[simp]
 theorem restrictScalars_apply (i : ι) : (b.restrictScalars R i : M) = b i := by
-  simp only [Basis.restrictScalars, Basis.span_apply]
+  simp [Basis.restrictScalars]
 
 @[simp]
 theorem restrictScalars_repr_apply (m : span R (Set.range b)) (i : ι) :

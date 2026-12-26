@@ -9,11 +9,6 @@ public import Mathlib.CategoryTheory.Localization.Triangulated
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive
 
-import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Triangulated subcategories
 
 In this file, given a pretriangulated category `C` and `P : ObjectProperty C`,
@@ -494,7 +489,7 @@ instance : P.trW.RespectsIso where
     refine ⟨Z, g, h ≫ inv e⟦1⟧', isomorphic_distinguished _ mem _ ?_, mem'⟩
     refine Triangle.isoMk _ _ (asIso e) (Iso.refl _) (Iso.refl _) (by simp) (by simp) ?_
     dsimp
-    simp only [Functor.map_inv, assoc, IsIso.inv_hom_id, comp_id, id_comp]
+    simp
   postcomp {X Y Y'} e (he : IsIso e) := by
     rintro f ⟨Z, g, h, mem, mem'⟩
     refine ⟨Z, inv e ≫ g, h, isomorphic_distinguished _ mem _ ?_, mem'⟩

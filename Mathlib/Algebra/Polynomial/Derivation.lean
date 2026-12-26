@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Derivation.Basic
 
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivations of univariate polynomials
 
@@ -56,7 +53,7 @@ theorem C_smul_derivation_apply (D : Derivation R R[X] A) (a : R) (f : R[X]) :
 @[ext]
 theorem derivation_ext {D₁ D₂ : Derivation R R[X] A} (h : D₁ X = D₂ X) : D₁ = D₂ :=
   Derivation.ext fun f => Derivation.eqOn_adjoin (Set.eqOn_singleton.2 h) <| by
-    simp only [adjoin_X, Algebra.coe_top, Set.mem_univ]
+    simp
 
 variable [IsScalarTower R (Polynomial R) A]
 variable (R)

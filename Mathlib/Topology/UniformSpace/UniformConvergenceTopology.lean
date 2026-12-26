@@ -9,9 +9,6 @@ public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.UniformSpace.Equiv
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology and uniform structure of uniform convergence
 
@@ -1214,7 +1211,8 @@ end UniformOnFun
 namespace UniformFun
 
 instance {α β : Type*} [UniformSpace β] [CompleteSpace β] : CompleteSpace (α →ᵤ β) :=
-  (UniformOnFun.uniformEquivUniformFun β {univ} (mem_singleton _)).completeSpace_iff.1 inferInstance
+  (UniformOnFun.uniformEquivUniformFun β {univ} (mem_singleton_self _)).completeSpace_iff.1
+    inferInstance
 
 end UniformFun
 
