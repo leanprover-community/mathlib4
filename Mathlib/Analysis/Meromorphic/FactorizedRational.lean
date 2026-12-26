@@ -402,6 +402,24 @@ TODO: Identify some of the terms that appear in the decomposition.
 -/
 
 open MeromorphicOn in
+/-- Let `f : 𝕜 → E` be a function that is meromorphic in normal form on `U`.
+Suppose that `f` has finitely many zeros and poles in `U`.
+Then `f` can be represented as `factorizedRational (divisor f U) • g`,
+where `g` is analytic at each point of `U`.
+
+This version assumes that `f` is in normal form and concludes equality everywhere on `𝕜`.
+See also:
+
+: `MeromorphicOn.extract_zeros_poles_toMeromorphicNFOn_eq`
+
+  a similar theorem that works for a meromorphic function not necessary in normal form,
+  with `toMeromorphicNFOn` in the conclusion.
+
+: `MeromorphicOn.extract_zeros_poles`
+
+  a version of the previous theorem that does not use `toMeromorphicNFOn`,
+  but it claims equality on a codiscrete subset within `U` only.
+-/
 theorem MeromorphicNFOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : MeromorphicNFOn f U)
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
     ∃ g : 𝕜 → E, AnalyticOnNhd 𝕜 g U ∧ (∀ u ∈ U, g u ≠ 0) ∧
@@ -444,9 +462,8 @@ theorem MeromorphicNFOn.extract_zeros_poles {f : 𝕜 → E} (h₁f : Meromorphi
 If `f` is meromorphic on an open set `U`, if `f` is nowhere locally constant zero,
 and if the support of the divisor of `f` is finite,
 then there exists an analytic function `g` on `U` without zeros
-such that `f` is equal to the product of `g` and the
-factorized rational function associated with the divisor of `f`
-at all points outside `U` and all points of `U`, where `f` is in the normal form.
+such that `toMeromorphicNFOn f U` is equal to the product of `g` and the
+factorized rational function associated with the divisor of `f`.
 -/
 theorem MeromorphicOn.extract_zeros_poles_toMeromorphicNFOn_eq {f : 𝕜 → E} (h₁f : MeromorphicOn f U)
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) (h₃f : (divisor f U).support.Finite) :
