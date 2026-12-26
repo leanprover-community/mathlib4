@@ -120,7 +120,7 @@ abbrev normedAlgebraReal [CompleteSpace 𝔸] : NormedAlgebra ℝ 𝔸 where
       exact norm_smul_le a x
 
 /-- A complete normed `ℚ`-algebra carries a unique `NormedAlgebra ℝ` structure. -/
-noncomputable instance [CompleteSpace 𝔸] : Unique (NormedAlgebra ℝ 𝔸) where
+instance [CompleteSpace 𝔸] : Unique (NormedAlgebra ℝ 𝔸) where
   default := normedAlgebraReal 𝔸
   uniq _ := Subsingleton.elim _ _
 

@@ -598,13 +598,13 @@ lemma Spec.preimage_surjective {R S : CommRingCat} :
 
 /-- A version of `AlgebraicGeometry.Spec.homEquiv` for concrete `RingHom`. -/
 @[simps! apply symm_apply]
-noncomputable def Spec.homEquivRingHom {R S : Type u} [CommRing R] [CommRing S] :
+def Spec.homEquivRingHom {R S : Type u} [CommRing R] [CommRing S] :
     (Spec ↧S ⟶ Spec ↧R) ≃ (R →+* S) :=
   homEquiv.trans <| CategoryTheory.ConcreteCategory.homEquiv.trans <| .refl _
 
 /-- The bijection between the set of scheme morphisms `Spec B ⟶ Spec A` commuting with their scheme
 morphisms to `Spec R` and the set of concrete algebra homomorphisms `A →ₐ[R] B`. -/
-noncomputable def Spec.homEquivAlgHom {R : Type u} [CommRing R] {A B : Type u} [CommRing A]
+def Spec.homEquivAlgHom {R : Type u} [CommRing R] {A B : Type u} [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] :
     {f : Spec ↧B ⟶ Spec ↧A // f ≫ Spec.algebraMap R A = Spec.algebraMap R B} ≃
       (A →ₐ[R] B) :=

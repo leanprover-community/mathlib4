@@ -79,7 +79,7 @@ instance instIsLeftCancelAdd [IsLeftCancelAdd M] : IsLeftCancelAdd (ι →₀ M)
 
 /-- When ι is finite and M is an AddMonoid,
   then Finsupp.equivFunOnFinite gives an AddEquiv -/
-noncomputable def addEquivFunOnFinite {ι : Type*} [Finite ι] :
+def addEquivFunOnFinite {ι : Type*} [Finite ι] :
     (ι →₀ M) ≃+ (ι → M) where
   __ := Finsupp.equivFunOnFinite
   map_add' _ _ := rfl
@@ -87,7 +87,7 @@ noncomputable def addEquivFunOnFinite {ι : Type*} [Finite ι] :
 /-- If `M` is the trivial monoid, then the monoid of finitely supported functions `ι →₀ M`
 is isomorphic to `M`. -/
 @[simps! apply symm_apply]
-noncomputable def uniqueAddEquiv (i : ι) [Subsingleton ι] : (ι →₀ M) ≃+ M where
+def uniqueAddEquiv (i : ι) [Subsingleton ι] : (ι →₀ M) ≃+ M where
   toEquiv := uniqueEquiv i
   map_add' _ _ := rfl
 
@@ -115,7 +115,7 @@ lemma applyAddHom_apply (a : ι) (g : ι →₀ M) : (applyAddHom a) g = g a := 
 
 /-- Coercion from a `Finsupp` to a function type is an `AddMonoidHom`. -/
 @[deprecated FunLike.coeAddMonoidHom +typeChanged (since := "2026-12-11")]
-noncomputable def coeFnAddHom : (ι →₀ M) →+ ι → M where
+def coeFnAddHom : (ι →₀ M) →+ ι → M where
   toFun := (⇑)
   map_zero' := coe_zero
   map_add' := coe_add

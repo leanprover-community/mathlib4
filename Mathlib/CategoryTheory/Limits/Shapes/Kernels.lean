@@ -901,7 +901,7 @@ variable [HasKernels C]
 
 /-- The kernel of an arrow is natural. -/
 @[to_dual (attr := simps, implicit_reducible) coker /-- The cokernel of an arrow is natural. -/]
-noncomputable def ker : Arrow C ⥤ C where
+def ker : Arrow C ⥤ C where
   obj f := kernel f.hom
   map {f g} u := kernel.lift _ (kernel.ι _ ≫ u.left) (by simp)
 

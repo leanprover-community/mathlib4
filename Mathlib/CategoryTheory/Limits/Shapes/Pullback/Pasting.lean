@@ -328,7 +328,7 @@ instance : HasPullback (f' ≫ f) g :=
 
 /-- The canonical isomorphism `W ×[X] (X ×[Z] Y) ≅ W ×[Z] Y` -/
 @[to_dual /-- The canonical isomorphism `W ⨿[X] (X ⨿[Z] Y) ≅ W ⨿[Z] Y` -/]
-noncomputable def pullbackRightPullbackFstIso :
+def pullbackRightPullbackFstIso :
     pullback f' (pullback.fst f g) ≅ pullback (f' ≫ f) g :=
   IsLimit.conePointUniqueUpToIso
     (pasteHorizIsPullback rfl (pullback.isLimit f g) (pullback.isLimit f' (pullback.fst f g)))

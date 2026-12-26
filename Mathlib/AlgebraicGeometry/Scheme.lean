@@ -301,7 +301,7 @@ def forgetToTop : Scheme ⥤ TopCat :=
   Scheme.forgetToLocallyRingedSpace ⋙ LocallyRingedSpace.forgetToTop
 
 /-- An isomorphism of schemes induces a homeomorphism of the underlying topological spaces. -/
-noncomputable def homeoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : X ≃ₜ Y :=
+def homeoOfIso {X Y : Scheme.{u}} (e : X ≅ Y) : X ≃ₜ Y :=
   TopCat.homeoOfIso (forgetToTop.mapIso e)
 
 @[simp]
@@ -321,7 +321,7 @@ lemma homeoOfIso_apply {X Y : Scheme} (e : X ≅ Y) (x : X) :
 alias _root_.CategoryTheory.Iso.schemeIsoToHomeo := homeoOfIso
 
 /-- An isomorphism of schemes induces a homeomorphism of the underlying topological spaces. -/
-noncomputable def Hom.homeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso (C := Scheme) f] :
+def Hom.homeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso (C := Scheme) f] :
     X ≃ₜ Y :=
   (asIso f).schemeIsoToHomeo
 
@@ -484,7 +484,7 @@ theorem Spec.map_comp {R S T : CommRingCat} (f : R ⟶ S) (g : S ⟶ T) :
   Scheme.Hom.ext' <| Spec.locallyRingedSpaceMap_comp f g
 
 /-- The map of `Spec` functors induced by an `algebraMap`. -/
-protected noncomputable abbrev Spec.algebraMap (R : Type u) [CommRing R] (A : Type u) [CommRing A]
+protected abbrev Spec.algebraMap (R : Type u) [CommRing R] (A : Type u) [CommRing A]
     [Algebra R A] : Spec ↧A ⟶ Spec ↧R :=
   map <| CommRingCat.ofHom <| algebraMap R A
 
@@ -984,7 +984,7 @@ lemma germ_stalkMap_apply (U : Y.Opens) (x : X) (hx : f x ∈ U) (y) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- If `x = y`, the stalk maps are isomorphic. -/
-noncomputable def arrowStalkMapIsoOfEq {x y : X}
+def arrowStalkMapIsoOfEq {x y : X}
     (h : x = y) : Arrow.mk (f.stalkMap x) ≅ Arrow.mk (f.stalkMap y) :=
   Arrow.isoMk (Y.presheaf.stalkCongr <| (Inseparable.of_eq h).map f.continuous)
       (X.presheaf.stalkCongr <| Inseparable.of_eq h) <| by

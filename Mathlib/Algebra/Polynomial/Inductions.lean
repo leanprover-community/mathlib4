@@ -74,7 +74,6 @@ theorem divX_X_pow : divX (X ^ n : R[X]) = if (n = 0) then 0 else X ^ (n - 1) :=
     simp [coeff_X_pow]
 
 /-- `divX` as an additive homomorphism. -/
-noncomputable
 def divXHom : R[X] →+ R[X] :=
   { toFun := divX
     map_zero' := divX_zero
@@ -140,7 +139,7 @@ with appropriate restrictions on each term.
 See `recOnHorner_const` for a variant with a constant base case.
 -/
 @[elab_as_elim]
-noncomputable def recOnHorner {M : R[X] → Sort*} (p : R[X]) (M0 : M 0)
+def recOnHorner {M : R[X] → Sort*} (p : R[X]) (M0 : M 0)
     (MC : ∀ (p : R[X]) a, coeff p 0 = 0 → a ≠ 0 → M p → M (p + C a))
     (MX : ∀ p, p ≠ 0 → M p → M (p * X)) : M p :=
   letI := Classical.decEq R

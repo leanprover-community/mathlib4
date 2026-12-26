@@ -481,7 +481,7 @@ end Extend
 
 /-- The indicator function of a clopen set, as a bounded continuous function. -/
 @[simps]
-noncomputable def indicator (s : Set X) (hs : IsClopen s) : BoundedContinuousFunction X ℝ where
+def indicator (s : Set X) (hs : IsClopen s) : BoundedContinuousFunction X ℝ where
   toFun := s.indicator 1
   continuous_toFun := continuous_indicator (by simp [hs]) continuous_const.continuousOn
   map_bounded' := ⟨1, fun x y ↦ by by_cases hx : x ∈ s <;> by_cases hy : y ∈ s <;> simp [hx, hy]⟩

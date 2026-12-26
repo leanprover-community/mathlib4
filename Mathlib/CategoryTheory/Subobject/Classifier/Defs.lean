@@ -204,7 +204,7 @@ instance truthIsSplitMono : IsSplitMono (truth C) :=
   Subobject.Classifier.isTerminalΩ₀.isSplitMono_from _
 
 /-- `truth C` is a regular monomorphism (because it is split). -/
-noncomputable def truthIsRegularMono : RegularMono (truth C) :=
+def truthIsRegularMono : RegularMono (truth C) :=
   RegularMono.ofIsSplitMono (truth C)
 
 instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩

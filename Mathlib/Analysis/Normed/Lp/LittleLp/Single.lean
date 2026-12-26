@@ -103,7 +103,7 @@ def lsingle (p) (i : α) : E i →ₗ[𝕜] lp E p where
 
 /-- The basis for `ℓ⁰(α, 𝕜)` given by `lp.single`. -/
 @[simps repr_apply]
-noncomputable def zeroBasis : Module.Basis α 𝕜 ℓ⁰(α, 𝕜) where
+def zeroBasis : Module.Basis α 𝕜 ℓ⁰(α, 𝕜) where
   repr :=
     { toFun x := .ofSupportFinite ⇑x <| memℓp_zero_iff.mp x.memℓp
       invFun x := ⟨⇑x, memℓp_zero_iff.mpr x.hasFiniteSupport⟩

@@ -136,7 +136,7 @@ def diracHom : G →* D(G, R) where
 @[simp] lemma diracHom_apply (x : G) : diracHom x = dirac R x := (rfl)
 
 /-- Measures form a `R`-algebra. -/
-noncomputable instance : Algebra R D(G, R) := Algebra.ofModule
+instance : Algebra R D(G, R) := Algebra.ofModule
   (by intros; ext; simp [mul_apply]) (by intros; ext; simp [mul_apply])
 
 /-- The canonical homomorphism from the monoid algebra `R[G]` to `D(G, R)`. -/
@@ -184,7 +184,7 @@ order of the two integration variables. The Fubini theorem we use
 variable [CommMonoid G] [ContinuousMul G]
   [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] [T0Space R]
 
-noncomputable instance : CommRing D(G, R) where
+instance : CommRing D(G, R) where
   mul_comm μ ν := by
     ext
     simp [mul_apply, convolveFunRight, ContinuousMap.comp, Function.comp_def,

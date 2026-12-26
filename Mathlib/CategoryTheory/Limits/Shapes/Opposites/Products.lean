@@ -94,7 +94,7 @@ set_option backward.defeqAttrib.useBackward true in
 /-- If a `Cofan` is colimit, then its opposite is limit. -/
 -- noncomputability is just for performance (compilation takes a while)
 @[to_dual /-- If a `Fan` is limit, then its opposite is colimit. -/]
-noncomputable def Cofan.IsColimit.op {c : Cofan Z} (hc : IsColimit c) : IsLimit c.op := by
+def Cofan.IsColimit.op {c : Cofan Z} (hc : IsColimit c) : IsLimit c.op := by
   let e : Discrete.functor (Opposite.op <| Z ·) ≅ (Discrete.opposite α).inverse ⋙
     (Discrete.functor Z).op := Discrete.natIso (fun _ ↦ Iso.refl _)
   refine IsLimit.ofIsoLimit ((IsLimit.postcomposeInvEquiv e _).invFun

@@ -116,7 +116,7 @@ open inhomogeneousCochains Rep
 /-- Given a `k`-linear `G`-representation `A`, this is the complex of inhomogeneous cochains
 $$`0 \to \mathrm{Fun}(G^0, A) \to \mathrm{Fun}(G^1, A) \to \mathrm{Fun}(G^2, A) \to \dots`
 which calculates the group cohomology of `A`. -/
-noncomputable abbrev inhomogeneousCochains : CochainComplex (ModuleCat k) ℕ :=
+abbrev inhomogeneousCochains : CochainComplex (ModuleCat k) ℕ :=
   CochainComplex.of (fun n => ↧((Fin n → G) → A))
     (fun n => inhomogeneousCochains.d A n) fun n => by
     rw [d_eq, d_eq]

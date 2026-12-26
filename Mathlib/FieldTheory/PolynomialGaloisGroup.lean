@@ -149,7 +149,7 @@ def rootsEquivRootsAux [Fact ((p.map (algebraMap F E)).Splits)] :
 
 /-- A bijection between `rootSet p E` and `rootSet p E'` when `p` splits in both `E` and `E'`.
 This bijection is Galois-equivariant, see `smul_rootsEquivRoots`. -/
-noncomputable def rootsEquivRoots [Fact (map (algebraMap F E) p).Splits]
+def rootsEquivRoots [Fact (map (algebraMap F E) p).Splits]
     [Fact (map (algebraMap F E') p).Splits] : p.rootSet E ≃ p.rootSet E' :=
   (rootsEquivRootsAux p E).symm.trans (rootsEquivRootsAux p E')
 

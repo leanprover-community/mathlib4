@@ -665,19 +665,19 @@ abbrev ToType (o : Ordinal.{u}) : Type u :=
 instance (o : Ordinal) : WellFoundedRelation o.ToType :=
   WellFoundedLT.toWellFoundedRelation
 
-noncomputable instance (o : Ordinal) : SuccOrder o.ToType :=
+instance (o : Ordinal) : SuccOrder o.ToType :=
   .ofLinearWellFoundedLT _
 
 /-- The order isomorphism between ordinals less than `o` and `o.ToType`. -/
-noncomputable def ToType.mk {o : Ordinal} : Set.Iio o ≃o o.ToType :=
+def ToType.mk {o : Ordinal} : Set.Iio o ≃o o.ToType :=
   orderIsoShrink (Iio o)
 
 /-- Convert an element of `o.ToType` to the corresponding element of `Iio o`. -/
-noncomputable abbrev ToType.toOrd {o : Ordinal} (α : o.ToType) : Set.Iio o := ToType.mk.symm α
+abbrev ToType.toOrd {o : Ordinal} (α : o.ToType) : Set.Iio o := ToType.mk.symm α
 
-noncomputable instance (o : Ordinal) : Coe o.ToType (Set.Iio o) where
+instance (o : Ordinal) : Coe o.ToType (Set.Iio o) where
   coe := ToType.toOrd
-noncomputable instance (o : Ordinal) : CoeOut o.ToType Ordinal where
+instance (o : Ordinal) : CoeOut o.ToType Ordinal where
   coe x := x.toOrd
 
 @[simp]

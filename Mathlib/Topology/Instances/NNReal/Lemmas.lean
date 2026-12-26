@@ -71,7 +71,7 @@ theorem _root_.IsClosedMap.nnRealMk {X : Type*} [TopologicalSpace X] {f : X → 
 
 /-- `Real.toNNReal` bundled as a continuous map for convenience. -/
 @[simps -fullyApplied]
-noncomputable def _root_.ContinuousMap.realToNNReal : C(ℝ, ℝ≥0) :=
+def _root_.ContinuousMap.realToNNReal : C(ℝ, ℝ≥0) :=
   .mk Real.toNNReal continuous_real_toNNReal
 
 @[simp]

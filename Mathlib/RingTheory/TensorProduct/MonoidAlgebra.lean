@@ -164,7 +164,7 @@ as algebras. -/
 @[to_additive (dont_translate := R)
 /-- The tensor product of two additive monoid algebras is the additive monoid algebra of their
 product, as algebras. -/]
-noncomputable def tensorAlgEquiv : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N] :=
+def tensorAlgEquiv : R[M] ⊗[R] R[N] ≃ₐ[R] R[M × N] :=
   .symm <| .ofLinearEquiv (tensorEquiv R).symm fun x y ↦ by
     induction x using induction_linear with
     | zero => simp

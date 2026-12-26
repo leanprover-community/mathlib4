@@ -671,7 +671,7 @@ end Fubini
 variable (α) in
 /-- The functor `(f : α → C) ↦ ∏ᶜ f`. -/
 @[to_dual (attr := simps, implicit_reducible) /-- The functor `(f : α → C) ↦ ∐ f`. -/]
-noncomputable def Pi.functor [HasProductsOfShape α C] : (α → C) ⥤ C where
+def Pi.functor [HasProductsOfShape α C] : (α → C) ⥤ C where
   obj f := ∏ᶜ f
   map {f g} t := Pi.map t
 
@@ -708,7 +708,7 @@ to the constant functor with value `∏ᶜ X`. -/
 @[to_dual (attr := simps!) constCompSigmaIsoConst
 /-- The `∐` functor composed with the pointwise constant functor `Π i, I i ⥤ (α → C)` is isomorphic
 to the constant functor with value `∐ X`. -/]
-noncomputable def Pi.constCompPiIsoConst [HasProductsOfShape α C] {I : α → Type*}
+def Pi.constCompPiIsoConst [HasProductsOfShape α C] {I : α → Type*}
     [∀ i, Category* (I i)] (X : α → C) :
     Functor.pi (fun i ↦ (Functor.const (I i)).obj (X i)) ⋙ Pi.functor α ≅
       (Functor.const _).obj (∏ᶜ X) :=

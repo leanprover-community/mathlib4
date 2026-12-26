@@ -58,7 +58,7 @@ open IntermediateField in
 /-- A commuting square of two fields and their algebraic closures induces a continuous homomorphism
 of their absolute Galois groups. -/
 @[simps!]
-noncomputable def absoluteGaloisGroup.mapOfAlgebra : G_K L →ₜ* G_K K :=
+def absoluteGaloisGroup.mapOfAlgebra : G_K L →ₜ* G_K K :=
   letI F : G_K L →* G_K K := (AlgEquiv.restrictNormalHom _).comp (AlgEquiv.restrictScalarsHom K)
   { __ := F
     continuous_toFun := by
@@ -86,7 +86,7 @@ variable {K L} in
 /-- An embedding of fields induces a continuous homomorphism of absolute Galois groups.
 Note that this depends on an arbitrary choice of embedding of the algebraic closures. -/
 @[simps!]
-noncomputable def absoluteGaloisGroup.map (f : K →+* L) : G_K L →ₜ* G_K K :=
+def absoluteGaloisGroup.map (f : K →+* L) : G_K L →ₜ* G_K K :=
   letI : Algebra K L := f.toAlgebra
   letI g : AlgebraicClosure K →ₐ[K] AlgebraicClosure L := IsAlgClosed.lift
   letI : Algebra (AlgebraicClosure K) (AlgebraicClosure L) := g.toAlgebra

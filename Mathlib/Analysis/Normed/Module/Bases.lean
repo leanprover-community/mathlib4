@@ -215,7 +215,7 @@ namespace UnconditionalSchauderBasis
 variable (b : UnconditionalSchauderBasis β 𝕜 X)
 
 /-- The basis constant for unconditional bases (supremum over all finite sets) as `eNorm`. -/
-noncomputable def enormProjBound : ℝ≥0∞ := ⨆ A : Finset β, ‖b.proj A‖ₑ
+def enormProjBound : ℝ≥0∞ := ⨆ A : Finset β, ‖b.proj A‖ₑ
 
 /-- The `eNorm` of any projection is bounded by the basis constant. -/
 theorem eNorm_proj_le_enormProjBound (A : Finset β) : ‖b.proj A‖ₑ ≤ b.enormProjBound :=
@@ -249,7 +249,7 @@ theorem exists_norm_proj_le [CompleteSpace X] : ∃ C : ℝ, ∀ A : Finset β, 
 /-- The basis constant for unconditional bases (supremum over all finite sets) as `nnNorm`.
     It requires completeness to guarantee that the supremum is finite,
     see lemma `bddAbove_range_nnNorm_proj` below. -/
-noncomputable def nnNormProjBound : ℝ≥0 := ⨆ A : Finset β, ‖b.proj A‖₊
+def nnNormProjBound : ℝ≥0 := ⨆ A : Finset β, ‖b.proj A‖₊
 
 @[deprecated (since := "2026-10-31")] alias nnnormProjBound := nnNormProjBound
 
@@ -339,7 +339,7 @@ theorem exists_norm_proj_le [CompleteSpace X] : ∃ C : ℝ, ∀ n : ℕ, ‖b.p
   exact ⟨M, Set.forall_mem_range.mp hM⟩
 
 /-- The basis constant for Schauder bases (supremum over projections) as `eNorm`. -/
-noncomputable def enormProjBound : ℝ≥0∞ := ⨆ n, ‖b.proj n‖ₑ
+def enormProjBound : ℝ≥0∞ := ⨆ n, ‖b.proj n‖ₑ
 
 /-- The eNorm of any projection is bounded by the basis constant. -/
 theorem eNorm_proj_le_enormProjBound (n : ℕ) : ‖b.proj n‖ₑ ≤ b.enormProjBound :=
@@ -351,7 +351,7 @@ alias enorm_proj_le_enormProjBound := eNorm_proj_le_enormProjBound
 /-- The basis constant for Schauder bases (supremum over projections) as `nnNorm`.
     Requires completeness to guarantee the supremum is finite,
     see lemma `bddAbove_range_nnNorm_proj` below. -/
-noncomputable def nnNormProjBound : ℝ≥0 := ⨆ n, ‖b.proj n‖₊
+def nnNormProjBound : ℝ≥0 := ⨆ n, ‖b.proj n‖₊
 
 @[deprecated (since := "2026-10-31")] alias nnnormProjBound := nnNormProjBound
 

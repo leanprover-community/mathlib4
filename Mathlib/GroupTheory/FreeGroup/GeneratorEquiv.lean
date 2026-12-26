@@ -21,7 +21,7 @@ variable {α β G H : Type*}
 open IsFreeGroup Module
 
 /-- `A` is a basis of the ℤ-module `FreeAddCommGroup A`. -/
-noncomputable def FreeAddCommGroup.basis (α : Type*) : Basis α ℤ (FreeAddCommGroup α) :=
+def FreeAddCommGroup.basis (α : Type*) : Basis α ℤ (FreeAddCommGroup α) :=
   ⟨(FreeAddCommGroup.equivFinsupp α).toIntLinearEquiv⟩
 
 /-- Isomorphic free abelian groups (as modules) have equivalent bases. -/

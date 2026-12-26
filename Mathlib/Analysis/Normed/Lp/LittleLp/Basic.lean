@@ -356,7 +356,7 @@ variable [NormedRing 𝕜] [Module 𝕜 E] [IsBoundedSMul 𝕜 E] [CompleteSpace
 variable (α 𝕜 E) in
 /-- Summation (i.e., `tsum`) in `ℓ¹(α, E)` as a continuous linear map. -/
 @[simps!]
-noncomputable def tsumCLM : ℓ¹(α, E) →L[𝕜] E :=
+def tsumCLM : ℓ¹(α, E) →L[𝕜] E :=
   LinearMap.mkContinuous
     { toFun f := ∑' i, f i
       map_add' f g := by

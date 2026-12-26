@@ -991,7 +991,7 @@ variable (C)
 
 /-- A category with strong epi mono factorisations admits functorial epi/mono factorizations. -/
 @[simps, implicit_reducible]
-noncomputable def functorialEpiMonoFactorizationData :
+def functorialEpiMonoFactorizationData :
     FunctorialFactorizationData (epimorphisms C) (monomorphisms C) where
   Z := im
   i := { app := fun f => factorThruImage f.hom }

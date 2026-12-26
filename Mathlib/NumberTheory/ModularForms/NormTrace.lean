@@ -40,7 +40,7 @@ variable (f g) in
 /-- Translating a `SlashInvariantForm` by `g : GL (Fin 2) ℝ`, to obtain a new
 `SlashInvariantForm` of level `g⁻¹ 𝒢 g`. -/
 @[simps -fullyApplied]
-noncomputable def SlashInvariantForm.translate [SlashInvariantFormClass F 𝒢 k] :
+def SlashInvariantForm.translate [SlashInvariantFormClass F 𝒢 k] :
     SlashInvariantForm (toConjAct g⁻¹ • 𝒢) k where
   toFun := f ∣[k] g
   slash_action_eq' j hj := by
@@ -50,7 +50,7 @@ noncomputable def SlashInvariantForm.translate [SlashInvariantFormClass F 𝒢 k
 variable (f g) in
 /-- Translating a `ModularForm` by `GL(2, ℝ)`, to obtain a new `ModularForm`. -/
 @[simps! -fullyApplied]
-noncomputable def ModularForm.translate [ModularFormClass F 𝒢 k] :
+def ModularForm.translate [ModularFormClass F 𝒢 k] :
     ModularForm (toConjAct g⁻¹ • 𝒢) k where
   __ := SlashInvariantForm.translate f g
   bdd_at_cusps' {c} hc γ hγ := by
@@ -63,7 +63,7 @@ noncomputable def ModularForm.translate [ModularFormClass F 𝒢 k] :
 variable (f g) in
 /-- Translating a `CuspForm` by `SL(2, ℤ)`, to obtain a new `CuspForm`. -/
 @[simps! -fullyApplied]
-noncomputable def CuspForm.translate [CuspFormClass F 𝒢 k] :
+def CuspForm.translate [CuspFormClass F 𝒢 k] :
     CuspForm (toConjAct g⁻¹ • 𝒢) k where
   __ := ModularForm.translate f g
   zero_at_cusps' {c} hc γ hγ := by
