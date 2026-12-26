@@ -976,14 +976,6 @@ theorem conjStarAlgEquiv_ext_iff (f g : H ≃ₗᵢ[𝕜] K) :
   · exact ⟨⟨y, by simp [Unitary.mem_iff, this, mul_comm y]⟩, fun x ↦ congr($hfg x)⟩
   · exact ⟨1, fun x ↦ by simp [by simpa using congr($this x)]⟩
 
-@[simp]
-theorem norm_conjStarAlgEquiv_apply (e : H ≃ₗᵢ[𝕜] K) (x : H →L[𝕜] H) :
-    ‖e.conjStarAlgEquiv x‖ = ‖x‖ := by
-  simp [conjStarAlgEquiv_apply, -toContinuousLinearEquiv_symm]
-
-theorem isometry_conjStarAlgEquiv (e : H ≃ₗᵢ[𝕜] K) : Isometry e.conjStarAlgEquiv :=
-  AddMonoidHomClass.isometry_of_norm _ (norm_conjStarAlgEquiv_apply e)
-
 end LinearIsometryEquiv
 end linearIsometryEquiv
 
