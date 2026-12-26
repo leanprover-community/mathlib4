@@ -113,9 +113,12 @@ noncomputable def D : (KaehlerDifferential f).Derivation f :=
 differential map `B → KaehlerDifferential f`. -/
 noncomputable abbrev d (b : B) : KaehlerDifferential f := (D f).d b
 
+/- TODO: this is a temporary fix to remove
+`set_option backward.isDefEq.respectTransparency false in` `ext` below. It should be removed
+once the file is properly fixed. -/
 theorem span_range_derivation :
     Submodule.span B (Set.range (KaehlerDifferential.D f).d) = ⊤ :=
-  letI := f.hom.toAlgebra
+  let := f.hom.toAlgebra
   _root_.KaehlerDifferential.span_range_derivation A B
 
 @[ext]
