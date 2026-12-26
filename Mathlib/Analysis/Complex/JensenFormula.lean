@@ -460,7 +460,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
   by_cases h₂f : ∀ u ∈ CB, meromorphicOrderAt f u ≠ ⊤
   · have h₃f := (divisor f CB).finiteSupport (isCompact_closedBall c |R|)
     -- Extract zeros & poles and compute
-    obtain ⟨g, h₁g, h₂g, h₃g⟩ := h₁f.extract_zeros_poles (by simp_all) h₃f
+    obtain ⟨g, h₁g, h₂g, h₃g⟩ := h₁f.extract_zeros_poles h₂f h₃f
     calc circleAverage (log ‖f ·‖) c R
     _ = circleAverage ((log ‖factorizedRational (divisor f CB) ·‖) + (log ‖g ·‖)) c R := by
       have h₄g := log_norm_extract_zeros_poles h₂g h₃g
@@ -473,7 +473,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
     _ = ∑ᶠ u, divisor f CB u * log R + log ‖g c‖ := by
       simp only [circleAverage_log_norm_factorizedRational, add_right_inj]
       rw [h₁g.circleAverage_log_norm_of_ne_zero]
-      exact fun u hu ↦ h₂g ⟨u, hu⟩
+      exact fun u hu ↦ h₂g u hu
     _ = ∑ᶠ u, divisor f CB u * log R
       + (log ‖meromorphicTrailingCoeffAt f c‖ - ∑ᶠ u, divisor f CB u * log ‖c - u‖) := by
       have t₀ : c ∈ CB := by simp [CB]
@@ -484,7 +484,7 @@ theorem MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
         use ball c |R|
         simpa [hR] using! fun _ ⟨h, _⟩ ↦ ball_subset_closedBall h
       simp [MeromorphicOn.log_norm_meromorphicTrailingCoeffAt_extract_zeros_poles h₃f t₀ t₁
-        (h₁f c t₀) (h₁g c t₀) (h₂g ⟨c, t₀⟩) h₃g]
+        (h₁f c t₀) (h₁g c t₀) (h₂g c t₀) h₃g]
     _ = ∑ᶠ u, divisor f CB u * log R - ∑ᶠ u, divisor f CB u * log ‖c - u‖
       + log ‖meromorphicTrailingCoeffAt f c‖ := by
       ring
