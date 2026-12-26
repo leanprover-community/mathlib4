@@ -145,7 +145,7 @@ lemma Measure.IsDiscrete.exists_countable_bind (f : α → Measure β) [∀ a, (
     simp only [mem_iUnion] at hx
     obtain ⟨a, -, hx⟩ := hx
     exact hDm a x hx
-  have hE := measurableSet_of_countable_of_singleton (hC.biUnion fun a _ ↦ hD a) hpts
+  have hE := (hC.biUnion fun a _ ↦ hD a).measurableSet_of_singleton hpts
   refine ⟨_, hC.biUnion fun a _ ↦ hD a, hpts, ?_⟩
   rw [bind_apply hE.compl (aemeasurable_of_countable hC hCm hμ f)]
   have h0 : (fun a ↦ f a (⋃ a ∈ C, D a)ᶜ) =ᵐ[μ] 0 :=

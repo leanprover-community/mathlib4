@@ -124,6 +124,9 @@ end DiracAndCount
 
 section DiscreteMeasure
 
+/-- The integral of an a.e.-measurable function with respect to a discrete measure is the weighted
+sum of its values. See `lintegral_discrete` for a version without measurability of `f`, assuming
+null measurable points. -/
 lemma lintegral_discrete₀ {ι : Type*} {p : ι → ℝ≥0∞} {x : ι → α} {f : α → ℝ≥0∞}
     (hf : AEMeasurable f (discrete p x)) :
     ∫⁻ a, f a ∂discrete p x = ∑' i, p i * f (x i) := by
