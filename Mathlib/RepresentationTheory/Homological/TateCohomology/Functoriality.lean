@@ -61,7 +61,7 @@ lemma cochainsMap_congr {e1 e2 : G ≃* H} {φ : M ⟶ res e1 N} {ψ : M ⟶ res
 
 lemma cochainsMap_comp {Q : Type u} [Group Q] [Fintype Q] {P : Rep R Q}
     (e1 : G ≃* H) (e2 : H ≃* Q) (φ : M ⟶ res e1 N) (ψ : N ⟶ res e2 P) :
-    cochainsMap (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom).map ψ) =
+    cochainsMap (e1.trans e2) (φ ≫ (resMap e1.toMonoidHom ψ)) =
       cochainsMap e1 φ ≫ cochainsMap e2 ψ := by
   simp [cochainsMap, CochainComplex.ConnectData.map_comp_map, ← chainsMap_comp,
     ← groupCohomology.cochainsMap_comp, MulEquiv.symm_trans, resMap, ← Rep.ofHom_comp,
@@ -80,7 +80,7 @@ noncomputable def map (e : G ≃* H) (φ : M ⟶ res e N) (n : ℤ) :
 
 lemma map_comp {Q : Type u} [Group Q] [Fintype Q] {P : Rep R Q}
     (e1 : G ≃* H) (e2 : H ≃* Q) (φ : M ⟶ res e1 N) (ψ : N ⟶ res e2 P) (n : ℤ) :
-    map (e1.trans e2) (φ ≫ (resFunctor e1.toMonoidHom).map ψ) n =
+    map (e1.trans e2) (φ ≫ (resMap e1.toMonoidHom ψ)) n =
       map e1 φ n ≫ map e2 ψ n := by
   rw [map, cochainsMap_comp, HomologicalComplex.homologyMap_comp]
 
