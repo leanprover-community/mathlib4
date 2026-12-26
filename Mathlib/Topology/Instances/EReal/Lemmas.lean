@@ -49,6 +49,7 @@ theorem tendsto_coe {α : Type*} {f : Filter α} {m : α → ℝ} {a : ℝ} :
     Tendsto (fun a => (m a : EReal)) f (𝓝 ↑a) ↔ Tendsto m f (𝓝 a) :=
   isEmbedding_coe.tendsto_nhds_iff.symm
 
+@[fun_prop]
 theorem _root_.continuous_coe_real_ereal : Continuous ((↑) : ℝ → EReal) :=
   isEmbedding_coe.continuous
 
@@ -427,6 +428,7 @@ theorem continuousAt_add_bot_bot : ContinuousAt (fun p : EReal × EReal => p.1 +
 
 /-- The addition on `EReal` is continuous except where it doesn't make sense (i.e., at `(⊥, ⊤)`
 and at `(⊤, ⊥)`). -/
+@[fun_prop]
 theorem continuousAt_add {p : EReal × EReal} (h : p.1 ≠ ⊤ ∨ p.2 ≠ ⊥) (h' : p.1 ≠ ⊥ ∨ p.2 ≠ ⊤) :
     ContinuousAt (fun p : EReal × EReal => p.1 + p.2) p := by
   rcases p with ⟨x, y⟩
@@ -440,6 +442,36 @@ theorem continuousAt_add {p : EReal × EReal} (h : p.1 ≠ ⊤ ∨ p.2 ≠ ⊥) 
   · simp at h
   · exact continuousAt_add_top_coe _
   · exact continuousAt_add_top_top
+
+section ContinuousAdd
+
+variable {X : Type*} [TopologicalSpace X] {s : Set X} {x : X} {f g : X → EReal}
+
+@[fun_prop]
+theorem _root_.ContinuousAt.ereal_add (hf : ContinuousAt f x) (hg : ContinuousAt g x)
+    (h : f x ≠ ⊤ ∨ g x ≠ ⊥) (h' : f x ≠ ⊥ ∨ g x ≠ ⊤) :
+    ContinuousAt (fun y ↦ f y + g y) x :=
+  (continuousAt_add h h').comp₂ hf hg
+
+@[fun_prop]
+theorem _root_.ContinuousWithinAt.ereal_add (hf : ContinuousWithinAt f s x)
+    (hg : ContinuousWithinAt g s x) (h : f x ≠ ⊤ ∨ g x ≠ ⊥) (h' : f x ≠ ⊥ ∨ g x ≠ ⊤) :
+    ContinuousWithinAt (fun y ↦ f y + g y) s x :=
+  (continuousAt_add h h').comp₂_continuousWithinAt hf hg
+
+@[fun_prop]
+theorem _root_.ContinuousOn.ereal_add (hf : ContinuousOn f s) (hg : ContinuousOn g s)
+    (h : ∀ x ∈ s, f x ≠ ⊤ ∨ g x ≠ ⊥) (h' : ∀ x ∈ s, f x ≠ ⊥ ∨ g x ≠ ⊤) :
+    ContinuousOn (fun x ↦ f x + g x) s :=
+  fun x hx ↦ (hf x hx).ereal_add (hg x hx) (h x hx) (h' x hx)
+
+@[fun_prop]
+theorem _root_.Continuous.ereal_add (hf : Continuous f) (hg : Continuous g)
+    (h : ∀ x, f x ≠ ⊤ ∨ g x ≠ ⊥) (h' : ∀ x, f x ≠ ⊥ ∨ g x ≠ ⊤) :
+    Continuous fun x ↦ f x + g x :=
+  continuous_iff_continuousAt.2 fun x ↦ hf.continuousAt.ereal_add hg.continuousAt (h x) (h' x)
+
+end ContinuousAdd
 
 lemma lowerSemicontinuous_add : LowerSemicontinuous fun p : EReal × EReal ↦ p.1 + p.2 := by
   intro x y
