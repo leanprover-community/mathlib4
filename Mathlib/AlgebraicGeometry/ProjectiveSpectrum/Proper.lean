@@ -31,6 +31,7 @@ variable (𝒜 : ℕ → σ)
 variable [GradedRing 𝒜]
 
 open Scheme CategoryTheory Limits pullback HomogeneousLocalization
+open scoped SetLike.GradeZero
 
 section IsSeparated
 
