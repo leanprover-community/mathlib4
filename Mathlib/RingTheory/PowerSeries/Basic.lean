@@ -589,6 +589,12 @@ theorem coeff_rescale (f : R⟦X⟧) (a : R) (n : ℕ) :
   coeff_mk n (fun n ↦ a ^ n * coeff n f)
 
 @[simp]
+theorem constantCoeff_rescale (f : R⟦X⟧) (a : R) :
+    constantCoeff (rescale a f) = constantCoeff f := by
+  rw [← coeff_zero_eq_constantCoeff, coeff_rescale]
+  simp
+
+@[simp]
 theorem rescale_zero : rescale 0 = (C (R := R)).comp constantCoeff := by
   ext x n
   simp only [Function.comp_apply, RingHom.coe_comp, rescale, RingHom.coe_mk,
