@@ -1075,10 +1075,9 @@ protected theorem R1Space.iInf {ι X : Type*} {t : ι → TopologicalSpace X}
 
 protected theorem R1Space.inf {X : Type*} {t₁ t₂ : TopologicalSpace X}
     (h₁ : @R1Space X t₁) (h₂ : @R1Space X t₂) : @R1Space X (t₁ ⊓ t₂) := by
-  rw [inf_eq_iInf]
-  apply R1Space.iInf
-  rw [Bool.forall_bool, cond_false, cond_true]
-  exact ⟨h₂, h₁⟩
+  rw [← sInf_pair]
+  apply R1Space.sInf
+  simp [h₁, h₂]
 
 instance [TopologicalSpace Y] [R1Space Y] : R1Space (X × Y) :=
   .inf (.induced _) (.induced _)

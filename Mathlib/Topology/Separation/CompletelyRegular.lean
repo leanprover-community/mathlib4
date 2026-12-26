@@ -160,6 +160,12 @@ lemma completelyRegularSpace_inf {X : Type*} {t₁ t₂ : TopologicalSpace X}
   rw [Bool.forall_bool, cond_false, cond_true]
   exact ⟨ht₂, ht₁⟩
 
+lemma completelyRegularSpace_sInf {X : Type*} {T : Set (TopologicalSpace X)}
+    (h : ∀ t ∈ T, @CompletelyRegularSpace X t) :
+    @CompletelyRegularSpace X (sInf T) := by
+  rw [sInf_eq_iInf']
+  exact completelyRegularSpace_iInf fun t ↦ h t t.2
+
 instance {ι : Type*} {X : ι → Type*} [t : Π (i : ι), TopologicalSpace (X i)]
     [ht : Π (i : ι), CompletelyRegularSpace (X i)] : CompletelyRegularSpace (Π i, X i) :=
   completelyRegularSpace_iInf (fun i => completelyRegularSpace_induced (ht i) _)
