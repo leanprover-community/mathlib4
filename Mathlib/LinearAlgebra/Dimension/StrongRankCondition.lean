@@ -107,7 +107,7 @@ then for any finite basis `b : Basis ι R M`,
 and any finite spanning set `w : Set M`,
 the cardinality of `ι` is bounded by the cardinality of `w`.
 -/
-theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
+theorem Module.Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M} [Fintype w]
     (s : span R w = ⊤) : Fintype.card ι ≤ Fintype.card w := by
   -- We construct a surjective linear map `(w → R) →ₗ[R] (ι → R)`,
   -- by expressing a linear combination in `w` as a linear combination in `ι`.
@@ -117,6 +117,8 @@ theorem Basis.le_span'' {ι : Type*} [Fintype ι] (b : Basis ι R M) {w : Set M}
     · apply LinearEquiv.surjective
     rw [← LinearMap.range_eq_top, Finsupp.range_linearCombination]
     simpa using s
+
+@[deprecated (since := "2026-12-14")] alias Basis.le_span'' := Module.Basis.le_span''
 
 /--
 Another auxiliary lemma for `Basis.le_span`, which does not require assuming the basis is finite,
@@ -128,7 +130,7 @@ theorem basis_le_span' {ι : Type*} (b : Basis ι R M) {w : Set M} [Fintype w] (
   cases nonempty_fintype ι
   rw [Cardinal.mk_fintype ι]
   simp only [Nat.cast_le]
-  exact Basis.le_span'' b s
+  exact b.le_span'' s
 
 -- Note that if `R` satisfies the strong rank condition,
 -- this also follows from `linearIndependent_le_span` below.
@@ -290,12 +292,6 @@ theorem linearIndependent_le_span'' {ι : Type v} {v : ι → M} (i : LinearInde
                Span.finsupp_linearCombination_repr] at h
     exact i h
 
-/-- Let `R` satisfy the strong rank condition. If `m` elements of a free rank `n` `R`-module are
-linearly independent, then `m ≤ n`. -/
-theorem Basis.card_le_card_of_linearIndependent_aux {R : Type*} [Semiring R] [StrongRankCondition R]
-    (n : ℕ) {m : ℕ} (v : Fin m → Fin n → R) : LinearIndependent R v → m ≤ n := fun h => by
-  simpa using linearIndependent_le_basis (Pi.basisFun R (Fin n)) v h
-
 -- When the basis is not infinite this need not be true!
 /-- Over any ring `R` satisfying the strong rank condition,
 if `b` is an infinite basis for a module `M`,
@@ -362,6 +358,13 @@ theorem mk_eq_rank'.{m} (v : Basis ι R M) :
   Cardinal.lift_umax_eq.{w, v, m}.mpr v.mk_eq_rank
 
 end Module.Basis
+
+/-- Let `R` satisfy the strong rank condition. If `m` elements of a free rank `n` `R`-module are
+linearly independent, then `m ≤ n`. -/
+@[deprecated Module.Basis.card_le_card_of_linearIndependent +typeChanged (since := "2026-12-14")]
+theorem Basis.card_le_card_of_linearIndependent_aux {R : Type*} [Semiring R] [StrongRankCondition R]
+    (n : ℕ) {m : ℕ} (v : Fin m → Fin n → R) : LinearIndependent R v → m ≤ n := fun h => by
+  simpa using linearIndependent_le_basis (Pi.basisFun R (Fin n)) v h
 
 theorem rank_span {v : ι → M} (hv : LinearIndependent R v) :
     Module.rank R ↑(span R (range v)) = #(range v) := by
