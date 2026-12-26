@@ -278,35 +278,41 @@ variable {α ι ι' : Type*} [Finite ι] [Finite ι'] [ConditionallyCompleteLatt
 lemma le_ciSup_of_le {a : α} {f : ι → α} (c : ι) (h : a ≤ f c) : a ≤ iSup f :=
   _root_.le_ciSup_of_le (bddAbove_range f) c h
 
+@[to_dual existing le_ciSup_of_le]
 lemma ciInf_le_of_le {a : α} {f : ι → α} (c : ι) (h : f c ≤ a) : iInf f ≤ a :=
   _root_.ciInf_le_of_le (bddBelow_range f) c h
 
 lemma ciSup_mono {f g : ι → α} (H : ∀ (x : ι), f x ≤ g x) : iSup f ≤ iSup g :=
   _root_.ciSup_mono (bddAbove_range g) H
 
+@[to_dual existing]
 lemma ciInf_mono {f g : ι → α} (H : ∀ (x : ι), f x ≤ g x) : iInf f ≤ iInf g :=
   _root_.ciInf_mono (bddBelow_range f) H
 
+@[to_dual ciInf_le]
 lemma le_ciSup (f : ι → α) (i : ι) : f i ≤ ⨆ j, f j :=
   le_ciSup_of_le i le_rfl
 
-lemma ciInf_le (f : ι → α) (i : ι) : ⨅ j, f j ≤ f i :=
-  le_ciSup (α := αᵒᵈ) f i
+@[to_dual le_of_le_ciInf]
+lemma le_of_ciSup_le {a : α} {f : ι → α} (h : ⨆ i, f i ≤ a) (i : ι) : f i ≤ a :=
+  (le_ciSup f i).trans h
 
+@[to_dual lt_of_lt_ciInf]
+lemma lt_of_ciSup_lt {a : α} {f : ι → α} (h : ⨆ i, f i < a) (i : ι) : f i < a :=
+  (le_ciSup f i).trans_lt h
+
+@[to_dual]
 lemma ciSup_sup [Nonempty ι] {f : ι → α} {a : α} :
     (⨆ i, f i) ⊔ a = ⨆ i, f i ⊔ a := by
   refine le_antisymm (sup_le ?_ ?_) <| ciSup_le fun i ↦ sup_le_sup_right (le_ciSup f i) a
   · exact ciSup_le fun i ↦ le_ciSup_of_le i le_sup_left
   · exact le_ciSup_of_le (Classical.arbitrary ι) le_sup_right
 
-lemma ciInf_inf [Nonempty ι] {f : ι → α} {a : α} :
-    (⨅ i, f i) ⊓ a = ⨅ i, f i ⊓ a :=
-  ciSup_sup (α := αᵒᵈ) ..
-
 lemma ciSup_prod (f : ι × ι' → α) :
     ⨆ a, f a = ⨆ i, ⨆ i', f (i, i') :=
   _root_.ciSup_prod (bddAbove_range f)
 
+@[to_dual existing]
 lemma ciInf_prod (f : ι × ι' → α) :
     ⨅ a, f a = ⨅ i, ⨅ i', f (i, i') :=
   ciSup_prod (α := αᵒᵈ) f
@@ -316,8 +322,13 @@ end CCL
 section CCLO
 
 variable {α β ι : Type*} [ConditionallyCompleteLinearOrder α] [ConditionallyCompleteLattice β]
-  [Finite ι] [Nonempty ι]
+  [Finite ι]
 
+section Nonempty
+
+variable [Nonempty ι]
+
+@[to_dual]
 lemma map_iSup_of_monotoneOn {s : Set α} {f : ι → α} {g : α → β} (hg : MonotoneOn g s)
     (hs : ∀ i, f i ∈ s) :
     g (⨆ i, f i) = ⨆ i, g (f i) := by
@@ -326,36 +337,21 @@ lemma map_iSup_of_monotoneOn {s : Set α} {f : ι → α} {g : α → β} (hg : 
   exact le_antisymm (le_ciSup_of_le j le_rfl) <|
     ciSup_le fun i ↦ hg (hs i) (hs j) (hj ▸ le_ciSup f i)
 
-lemma map_iInf_of_monotoneOn {s : Set α} {f : ι → α} {g : α → β} (hg : MonotoneOn g s)
-    (hs : ∀ i, f i ∈ s) :
-    g (⨅ i, f i) = ⨅ i, g (f i) :=
-  map_iSup_of_monotoneOn (α := αᵒᵈ) (β := βᵒᵈ) (fun _ hi _ hj h ↦ hg hj hi h) hs
-
+@[to_dual]
 lemma map_iSup_of_antitoneOn {s : Set α} {f : ι → α} {g : α → β} (hg : AntitoneOn g s)
     (hs : ∀ i, f i ∈ s) :
     g (⨆ i, f i) = ⨅ i, g (f i) :=
   map_iSup_of_monotoneOn (β := βᵒᵈ) hg hs
 
-lemma map_iInf_of_antitoneOn {s : Set α} {f : ι → α} {g : α → β} (hg : AntitoneOn g s)
-    (hs : ∀ i, f i ∈ s) :
-    g (⨅ i, f i) = ⨆ i, g (f i) :=
-  map_iInf_of_monotoneOn (β := βᵒᵈ) hg hs
-
+@[to_dual]
 lemma map_iSup_of_monotone (f : ι → α) {g : α → β} (hg : Monotone g) :
     g (⨆ i, f i) = ⨆ i, g (f i) :=
   map_iSup_of_monotoneOn (monotoneOn_univ.mpr hg) (fun i ↦ Set.mem_univ (f i))
 
-lemma map_iInf_of_monotone (f : ι → α) {g : α → β} (hg : Monotone g) :
-    g (⨅ i, f i) = ⨅ i, g (f i) :=
-  map_iSup_of_monotone (α := αᵒᵈ) (β := βᵒᵈ) f fun _ _ h ↦ hg h
-
+@[to_dual]
 lemma map_iSup_of_antitone (f : ι → α) {g : α → β} (hg : Antitone g) :
     g (⨆ i, f i) = ⨅ i, g (f i) :=
   map_iSup_of_monotone (β := βᵒᵈ) f hg
-
-lemma map_iInf_of_antitone (f : ι → α) {g : α → β} (hg : Antitone g) :
-    g (⨅ i, f i) = ⨆ i, g (f i) :=
-  map_iInf_of_monotone (β := βᵒᵈ) f hg
 
 @[to_dual ciInf_le_iff]
 theorem le_ciSup_iff {a : α} {f : ι → α} : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
@@ -364,6 +360,26 @@ theorem le_ciSup_iff {a : α} {f : ι → α} : a ≤ ⨆ i, f i ↔ ∃ x, a �
 @[to_dual lt_ciInf_iff]
 theorem ciSup_lt_iff {a : α} {f : ι → α} : ⨆ i, f i < a ↔ ∀ x, f x < a := by
   simpa using (Finite.isGreatest_ciSup f).lt_iff
+
+end Nonempty
+
+section OrderBot
+
+variable [OrderBot α]
+
+@[to_dual ciInf_le_iff_of_ne_top]
+theorem le_ciSup_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : a ≤ ⨆ i, f i ↔ ∃ x, a ≤ f x := by
+  cases isEmpty_or_nonempty ι
+  · simp [ha]
+  · simp [le_ciSup_iff]
+
+@[to_dual lt_ciInf_iff_of_ne_top]
+theorem ciSup_lt_iff_of_ne_bot {a : α} {f : ι → α} (ha : a ≠ ⊥) : ⨆ i, f i < a ↔ ∀ x, f x < a := by
+  cases isEmpty_or_nonempty ι
+  · simp [ha.bot_lt]
+  · simp [ciSup_lt_iff]
+
+end OrderBot
 
 end CCLO
 
