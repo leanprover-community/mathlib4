@@ -437,7 +437,7 @@ lemma _root_.LinearMap.BilinMap.apply_apply_mem_of_mem_span {R M N P : Type*} [C
     (x : M) (y : N) (hx : x ∈ span R s) (hy : y ∈ span R t) :
     B x y ∈ P' := by
   induction hx, hy using span_induction₂ with
-  | mem_mem u v hu hv => exact hB u hu v hv
+  | mem u v hu hv => exact hB u hu v hv
   | zero_left v hv => simp
   | zero_right u hu => simp
   | add_left u₁ u₂ v hu₁ hu₂ hv huv₁ huv₂ => simpa using add_mem huv₁ huv₂

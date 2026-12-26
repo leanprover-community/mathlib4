@@ -155,7 +155,6 @@ theorem radius_eq_top_of_forall_image_add_eq_zero (n : ℕ) (hn : ∀ m, p (m + 
 
 @[nontriviality]
 theorem radius_of_subsingleton_cod [Subsingleton F] : p.radius = ∞ :=
-  have : ∀ n, Subsingleton (E [×n]→L[𝕜] F) := fun _ ↦ DFunLike.subsingleton_cod
   p.radius_eq_top_of_eventually_eq_zero <| .of_forall fun _ ↦ Subsingleton.elim _ _
 
 @[nontriviality]

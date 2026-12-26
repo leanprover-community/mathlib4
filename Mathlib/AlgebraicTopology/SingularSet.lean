@@ -91,9 +91,6 @@ instance : SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv :=
 lemma sSetTopAdj_unit_app_app_down (S : SSet.{u}) (m : SimplexCategoryᵒᵖ) (a : S.obj m) :
     ((sSetTopAdj.{u}.unit.app S).app m a).down =
       SSet.toTopSimplex.inv.app _ ≫ SSet.toTop.map (SSet.yonedaEquiv.symm a) := by
-  have : SSet.toTop.IsLeftKanExtension (uliftYoneda.{u}.leftKanExtensionUnit
-      SimplexCategory.toTop.{u}) :=
-    inferInstanceAs (SSet.toTop.{u}.IsLeftKanExtension SSet.toTopSimplex.inv)
   exact ULift.up_injective (Presheaf.restrictedULiftYonedaAdjunction_unit_app_app.{0}
     ((uliftYoneda.{u}.leftKanExtensionUnit SimplexCategory.toTop.{u})) S a)
 
