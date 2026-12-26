@@ -183,7 +183,7 @@ theorem kerLift_range_eq : MonoidHom.mrange (kerLift f) = MonoidHom.mrange f :=
 
 variable (c)
 
-/-- The **first isomorphism theorem for monoids**. -/
+/-- The *first isomorphism theorem for monoids*. -/
 @[to_additive /-- The first isomorphism theorem for `AddMonoid`s. -/]
 noncomputable def quotientKerEquivRange (f : M →* P) : (ker f).Quotient ≃* MonoidHom.mrange f :=
   { Equiv.ofBijective
@@ -246,13 +246,13 @@ lemma comapQuotientEquivOfSurj_symm_mk' (c : Con M) (f : N ≃* M) (x : N) :
       (comapQuotientEquivOfSurj c (f : N →* M) f.surjective)) ⟦f x⟧) = ↑x :=
   (MulEquiv.symm_apply_eq (@comapQuotientEquivOfSurj M N _ _ c f _)).mpr rfl
 
-/-- The **second isomorphism theorem for monoids**. -/
+/-- The *second isomorphism theorem for monoids*. -/
 @[to_additive /-- The second isomorphism theorem for `AddMonoid`s. -/]
 noncomputable def comapQuotientEquiv (f : N →* M) :
     (comap f f.map_mul c).Quotient ≃* MonoidHom.mrange (c.mk'.comp f) :=
   (Con.congr (.refl _) comap_eq).trans <| quotientKerEquivRange <| c.mk'.comp f
 
-/-- The **third isomorphism theorem for monoids**. -/
+/-- The *third isomorphism theorem for monoids*. -/
 @[to_additive /-- The third isomorphism theorem for `AddMonoid`s. -/]
 def quotientQuotientEquivQuotient (c d : Con M) (h : c ≤ d) :
     (ker (c.map d h)).Quotient ≃* d.Quotient :=

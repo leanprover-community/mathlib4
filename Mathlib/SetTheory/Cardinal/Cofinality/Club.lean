@@ -10,11 +10,11 @@ public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
 /-!
 # Club sets and stationary sets
 
-A subset of a well-ordered type `α` is called a **club set** when it is closed in the order topology
+A subset of a well-ordered type `α` is called a *club set* when it is closed in the order topology
 and cofinal. If `α` has no maximum, then an equivalent condition is that `α` is closed and
 unbounded; hence the name.
 
-A **stationary set** is a set which intersects all club sets.
+A *stationary set* is a set which intersects all club sets.
 
 ## Implementation notes
 
@@ -411,7 +411,7 @@ theorem isStationary_union_iff (hα : cof α ≠ ℵ₀) :
     IsStationary (s ∪ t) ↔ IsStationary s ∨ IsStationary t := by
   simpa using isStationary_sUnion_iff_of_countable (s := {s, t}) hα
 
-/-- **Fodor's lemma**, or the **pressing down lemma**: if `α` has the order type of an uncountable
+/-- *Fodor's lemma*, or the *pressing down lemma*: if `α` has the order type of an uncountable
 regular cardinal, `s` is a stationary set, and `f : α → α` is a regressive function on `s`, there
 exists some stationary subset of `s` on which `f` is constant. -/
 @[wikidata Q1119050]

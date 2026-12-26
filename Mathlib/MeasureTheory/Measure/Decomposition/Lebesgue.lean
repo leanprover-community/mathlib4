@@ -954,7 +954,7 @@ attribute [local instance] haveLebesgueDecomposition_of_finiteMeasure
 
 -- see Note [lower instance priority]
 variable (μ ν) in
-/-- **The Lebesgue decomposition theorem**:
+/-- *The Lebesgue decomposition theorem*:
 Any s-finite measure `μ` has Lebesgue decomposition with respect to any σ-finite measure `ν`.
 That is to say, there exist a measure `ξ` and a measurable function `f`,
 such that `ξ` is mutually singular with respect to `ν` and `μ = ξ + ν.withDensity f` -/
