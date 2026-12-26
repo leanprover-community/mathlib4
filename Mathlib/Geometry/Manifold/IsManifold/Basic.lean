@@ -1083,6 +1083,27 @@ variable (M) in
 @[wikidata Q746550]
 abbrev TangentBundle := Bundle.TotalSpace E (TangentSpace I : M → Type _)
 
+variable
+  {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type*} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H')
+  {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
+
+/-- The canonical isomorphism between the tangent space to a product and the product of tangent
+  spaces. -/
+def equivTangentSpaceProd (p : M × M')
+    : TangentSpace (I.prod I') p ≃L[𝕜] TangentSpace I p.1 × TangentSpace I' p.2 :=
+  ContinuousLinearEquiv.refl ..
+
+variable (M M') in
+/-- The canonical isomorphism from the tangent bundle of a product to the product of the tangent
+bundles. -/
+@[simps] def equivTangentBundleProd :
+    TangentBundle (I.prod I') (M × M') ≃ (TangentBundle I M) × (TangentBundle I' M') where
+      toFun p := (⟨p.proj.1, ((equivTangentSpaceProd I I' p.proj) p.snd).1⟩,
+                  ⟨p.proj.2, ((equivTangentSpaceProd I I' p.proj) p.snd).2⟩)
+      invFun p := ⟨(p.1.proj, p.2.proj),
+                   (equivTangentSpaceProd I I' (p.1.proj, p.2.proj)).symm (p.1.snd, p.2.snd)⟩
+
 end TangentSpace
 
 section Real
