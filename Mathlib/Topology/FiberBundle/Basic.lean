@@ -406,6 +406,164 @@ theorem FiberBundle.exists_trivialization_Icc_subset [ConditionallyCompleteLinea
 
 end FiberBundle
 
+section Prebundle
+
+/-! ### Prebundle construction for constructing fiber bundles -/
+
+variable (F)
+variable (E : B → Type*) [TopologicalSpace B] [TopologicalSpace F]
+  [∀ x, TopologicalSpace (E x)]
+
+/-- This structure permits to define a fiber bundle when trivializations are given as local
+equivalences but there is not yet a topology on the total space. The total space is hence given a
+topology in such a way that there is a fiber bundle structure for which the partial equivalences
+are also open partial homeomorphisms and hence local trivializations. -/
+structure FiberPrebundle where
+  pretrivializationAtlas : Set (Pretrivialization F (π F E))
+  pretrivializationAt : B → Pretrivialization F (π F E)
+  mem_base_pretrivializationAt : ∀ x : B, x ∈ (pretrivializationAt x).baseSet
+  pretrivialization_mem_atlas : ∀ x : B, pretrivializationAt x ∈ pretrivializationAtlas
+  continuous_trivChange : ∀ e, e ∈ pretrivializationAtlas → ∀ e', e' ∈ pretrivializationAtlas →
+    ContinuousOn (e ∘ e'.toPartialEquiv.symm) (e'.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source)
+  totalSpaceMk_isInducing : ∀ b : B, IsInducing (pretrivializationAt b ∘ TotalSpace.mk b)
+
+namespace FiberPrebundle
+
+variable {F E}
+variable (a : FiberPrebundle F E) {e : Pretrivialization F (π F E)}
+
+/-- Topology on the total space that will make the prebundle into a bundle. -/
+@[instance_reducible]
+def totalSpaceTopology (a : FiberPrebundle F E) : TopologicalSpace (TotalSpace F E) :=
+  ⨆ (e : Pretrivialization F (π F E)) (_ : e ∈ a.pretrivializationAtlas),
+    coinduced e.setSymm instTopologicalSpaceSubtype
+
+theorem continuous_symm_of_mem_pretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
+    @ContinuousOn _ _ _ a.totalSpaceTopology e.toPartialEquiv.symm e.target := by
+  refine fun z H U h => preimage_nhdsWithin_coinduced H (le_def.1 (nhds_mono ?_) U h)
+  exact le_iSup₂ (α := TopologicalSpace (TotalSpace F E)) e he
+
+theorem isOpen_source (e : Pretrivialization F (π F E)) :
+    IsOpen[a.totalSpaceTopology] e.source := by
+  refine isOpen_iSup_iff.mpr fun e' => isOpen_iSup_iff.mpr fun _ => ?_
+  refine isOpen_coinduced.mpr (isOpen_induced_iff.mpr ⟨e.target, e.open_target, ?_⟩)
+  ext ⟨x, hx⟩
+  simp only [mem_preimage, Pretrivialization.setSymm, domRestrict, e.mem_target, e.mem_source,
+    e'.proj_symm_apply hx]
+
+theorem isOpen_target_of_mem_pretrivializationAtlas_inter (e e' : Pretrivialization F (π F E))
+    (he' : e' ∈ a.pretrivializationAtlas) :
+    IsOpen (e'.toPartialEquiv.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source) := by
+  let := a.totalSpaceTopology
+  obtain ⟨u, hu1, hu2⟩ := continuousOn_iff'.mp (a.continuous_symm_of_mem_pretrivializationAtlas he')
+    e.source (a.isOpen_source e)
+  rw [inter_comm, hu2]
+  exact hu1.inter e'.open_target
+
+/-- Promotion from a `Pretrivialization` to a `Trivialization`. -/
+def trivializationOfMemPretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
+    @Trivialization B F _ _ _ a.totalSpaceTopology (π F E) :=
+  let _ := a.totalSpaceTopology
+  { e with
+    open_source := a.isOpen_source e,
+    continuousOn_toFun := by
+      refine continuousOn_iff'.mpr fun s hs => ⟨e ⁻¹' s ∩ e.source,
+        isOpen_iSup_iff.mpr fun e' => ?_, by rw [inter_assoc, inter_self]; rfl⟩
+      refine isOpen_iSup_iff.mpr fun he' => ?_
+      rw [isOpen_coinduced, isOpen_induced_iff]
+      obtain ⟨u, hu1, hu2⟩ := continuousOn_iff'.mp (a.continuous_trivChange _ he _ he') s hs
+      have hu3 := congr((fun x : e'.target => (x : B × F)) ⁻¹' $hu2)
+      simp only [Subtype.coe_preimage_self, preimage_inter, univ_inter] at hu3
+      refine ⟨u ∩ e'.toPartialEquiv.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source, ?_, by
+        simp only [preimage_inter, inter_univ, Subtype.coe_preimage_self, hu3.symm]; rfl⟩
+      rw [inter_assoc]
+      exact hu1.inter (a.isOpen_target_of_mem_pretrivializationAtlas_inter e e' he')
+    continuousOn_invFun := a.continuous_symm_of_mem_pretrivializationAtlas he }
+
+theorem mem_pretrivializationAt_source (b : B) (x : E b) :
+    ⟨b, x⟩ ∈ (a.pretrivializationAt b).source := by
+  simp only [(a.pretrivializationAt b).source_eq, mem_preimage]
+  exact a.mem_base_pretrivializationAt b
+
+@[simp]
+theorem totalSpaceMk_preimage_source (b : B) :
+    TotalSpace.mk b ⁻¹' (a.pretrivializationAt b).source = univ :=
+  eq_univ_of_forall (a.mem_pretrivializationAt_source b)
+
+@[continuity]
+theorem continuous_totalSpaceMk (b : B) :
+    Continuous[_, a.totalSpaceTopology] (TotalSpace.mk b) := by
+  let := a.totalSpaceTopology
+  let e := a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)
+  rw [e.toOpenPartialHomeomorph.continuous_iff_continuous_comp_left
+      (a.totalSpaceMk_preimage_source b)]
+  exact continuous_iff_le_induced.2 (a.totalSpaceMk_isInducing b).eq_induced.le
+
+theorem inducing_totalSpaceMk_of_inducing_comp (b : B)
+    (h : IsInducing (a.pretrivializationAt b ∘ TotalSpace.mk b)) :
+    @IsInducing _ _ _ a.totalSpaceTopology (TotalSpace.mk b) := by
+  let := a.totalSpaceTopology
+  rw [← domRestrict_comp_codRestrict (a.mem_pretrivializationAt_source b)] at h
+  apply IsInducing.of_codRestrict (a.mem_pretrivializationAt_source b)
+  refine h.of_comp ?_ (continuousOn_iff_continuous_domRestrict.mp
+    (a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)).continuousOn)
+  exact (a.continuous_totalSpaceMk b).codRestrict (a.mem_pretrivializationAt_source b)
+
+/-- Make a `FiberBundle` from a `FiberPrebundle`.  Concretely this means
+that, given a `FiberPrebundle` structure for a sigma-type `E` -- which consists of a
+number of "pretrivializations" identifying parts of `E` with product spaces `U × F` -- one
+establishes that for the topology constructed on the sigma-type using
+`FiberPrebundle.totalSpaceTopology`, these "pretrivializations" are actually
+"trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
+@[instance_reducible]
+def toFiberBundle : @FiberBundle B F _ _ E a.totalSpaceTopology _ :=
+  let _ := a.totalSpaceTopology
+  { totalSpaceMk_isInducing' := fun b ↦ a.inducing_totalSpaceMk_of_inducing_comp b
+      (a.totalSpaceMk_isInducing b)
+    trivializationAtlas' :=
+      { e | ∃ (e₀ : _) (he₀ : e₀ ∈ a.pretrivializationAtlas),
+        e = a.trivializationOfMemPretrivializationAtlas he₀ },
+    trivializationAt' := fun x ↦
+      a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas x),
+    mem_baseSet_trivializationAt' := a.mem_base_pretrivializationAt
+    trivialization_mem_atlas' := fun x ↦ ⟨_, a.pretrivialization_mem_atlas x, rfl⟩ }
+
+theorem continuous_proj : @Continuous _ _ a.totalSpaceTopology _ (π F E) := by
+  let := a.totalSpaceTopology
+  let := a.toFiberBundle
+  exact FiberBundle.continuous_proj F E
+
+instance {e₀} (he₀ : e₀ ∈ a.pretrivializationAtlas) :
+    (letI := a.totalSpaceTopology; letI := a.toFiberBundle
+      MemTrivializationAtlas (a.trivializationOfMemPretrivializationAtlas he₀)) :=
+  letI := a.totalSpaceTopology; letI := a.toFiberBundle; ⟨e₀, he₀, rfl⟩
+
+/-- For a fiber bundle `E` over `B` constructed using the `FiberPrebundle` mechanism,
+continuity of a function `TotalSpace F E → X` on an open set `s` can be checked by precomposing at
+each point with the pretrivialization used for the construction at that point. -/
+theorem continuousOn_of_comp_right {X : Type*} [TopologicalSpace X] {f : TotalSpace F E → X}
+    {s : Set B} (hs : IsOpen s) (hf : ∀ b ∈ s,
+      ContinuousOn (f ∘ (a.pretrivializationAt b).toPartialEquiv.symm)
+        ((s ∩ (a.pretrivializationAt b).baseSet) ×ˢ (Set.univ : Set F))) :
+    @ContinuousOn _ _ a.totalSpaceTopology _ f (π F E ⁻¹' s) := by
+  let := a.totalSpaceTopology
+  intro z hz
+  let e : Trivialization F (π F E) :=
+    a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas z.proj)
+  refine (e.continuousAt_of_comp_right ?_
+    ((hf z.proj hz).continuousAt (IsOpen.mem_nhds ?_ ?_))).continuousWithinAt
+  · exact a.mem_base_pretrivializationAt z.proj
+  · exact (hs.inter (a.pretrivializationAt z.proj).open_baseSet).prod isOpen_univ
+  refine ⟨?_, mem_univ _⟩
+  rw [e.coe_fst]
+  · exact ⟨hz, a.mem_base_pretrivializationAt z.proj⟩
+  · rw [e.mem_source]
+    exact a.mem_base_pretrivializationAt z.proj
+
+end FiberPrebundle
+
+end Prebundle
+
 /-! ### Core construction for constructing fiber bundles -/
 
 /-- Core data defining a locally trivial bundle with fiber `F` over a topological
@@ -740,159 +898,9 @@ nonrec theorem isOpenMap_proj : IsOpenMap Z.proj :=
 
 end FiberBundleCore
 
-/-! ### Prebundle construction for constructing fiber bundles -/
-
 variable (F)
 variable (E : B → Type*) [TopologicalSpace B] [TopologicalSpace F]
   [∀ x, TopologicalSpace (E x)]
-
-/-- This structure permits to define a fiber bundle when trivializations are given as local
-equivalences but there is not yet a topology on the total space. The total space is hence given a
-topology in such a way that there is a fiber bundle structure for which the partial equivalences
-are also open partial homeomorphisms and hence local trivializations. -/
-structure FiberPrebundle where
-  pretrivializationAtlas : Set (Pretrivialization F (π F E))
-  pretrivializationAt : B → Pretrivialization F (π F E)
-  mem_base_pretrivializationAt : ∀ x : B, x ∈ (pretrivializationAt x).baseSet
-  pretrivialization_mem_atlas : ∀ x : B, pretrivializationAt x ∈ pretrivializationAtlas
-  continuous_trivChange : ∀ e, e ∈ pretrivializationAtlas → ∀ e', e' ∈ pretrivializationAtlas →
-    ContinuousOn (e ∘ e'.toPartialEquiv.symm) (e'.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source)
-  totalSpaceMk_isInducing : ∀ b : B, IsInducing (pretrivializationAt b ∘ TotalSpace.mk b)
-
-namespace FiberPrebundle
-
-variable {F E}
-variable (a : FiberPrebundle F E) {e : Pretrivialization F (π F E)}
-
-/-- Topology on the total space that will make the prebundle into a bundle. -/
-@[instance_reducible]
-def totalSpaceTopology (a : FiberPrebundle F E) : TopologicalSpace (TotalSpace F E) :=
-  ⨆ (e : Pretrivialization F (π F E)) (_ : e ∈ a.pretrivializationAtlas),
-    coinduced e.setSymm instTopologicalSpaceSubtype
-
-theorem continuous_symm_of_mem_pretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
-    @ContinuousOn _ _ _ a.totalSpaceTopology e.toPartialEquiv.symm e.target := by
-  refine fun z H U h => preimage_nhdsWithin_coinduced H (le_def.1 (nhds_mono ?_) U h)
-  exact le_iSup₂ (α := TopologicalSpace (TotalSpace F E)) e he
-
-theorem isOpen_source (e : Pretrivialization F (π F E)) :
-    IsOpen[a.totalSpaceTopology] e.source := by
-  refine isOpen_iSup_iff.mpr fun e' => isOpen_iSup_iff.mpr fun _ => ?_
-  refine isOpen_coinduced.mpr (isOpen_induced_iff.mpr ⟨e.target, e.open_target, ?_⟩)
-  ext ⟨x, hx⟩
-  simp only [mem_preimage, Pretrivialization.setSymm, domRestrict, e.mem_target, e.mem_source,
-    e'.proj_symm_apply hx]
-
-theorem isOpen_target_of_mem_pretrivializationAtlas_inter (e e' : Pretrivialization F (π F E))
-    (he' : e' ∈ a.pretrivializationAtlas) :
-    IsOpen (e'.toPartialEquiv.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source) := by
-  let := a.totalSpaceTopology
-  obtain ⟨u, hu1, hu2⟩ := continuousOn_iff'.mp (a.continuous_symm_of_mem_pretrivializationAtlas he')
-    e.source (a.isOpen_source e)
-  rw [inter_comm, hu2]
-  exact hu1.inter e'.open_target
-
-/-- Promotion from a `Pretrivialization` to a `Trivialization`. -/
-def trivializationOfMemPretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
-    @Trivialization B F _ _ _ a.totalSpaceTopology (π F E) :=
-  let _ := a.totalSpaceTopology
-  { e with
-    open_source := a.isOpen_source e,
-    continuousOn_toFun := by
-      refine continuousOn_iff'.mpr fun s hs => ⟨e ⁻¹' s ∩ e.source,
-        isOpen_iSup_iff.mpr fun e' => ?_, by rw [inter_assoc, inter_self]; rfl⟩
-      refine isOpen_iSup_iff.mpr fun he' => ?_
-      rw [isOpen_coinduced, isOpen_induced_iff]
-      obtain ⟨u, hu1, hu2⟩ := continuousOn_iff'.mp (a.continuous_trivChange _ he _ he') s hs
-      have hu3 := congr((fun x : e'.target => (x : B × F)) ⁻¹' $hu2)
-      simp only [Subtype.coe_preimage_self, preimage_inter, univ_inter] at hu3
-      refine ⟨u ∩ e'.toPartialEquiv.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source, ?_, by
-        simp only [preimage_inter, inter_univ, Subtype.coe_preimage_self, hu3.symm]; rfl⟩
-      rw [inter_assoc]
-      exact hu1.inter (a.isOpen_target_of_mem_pretrivializationAtlas_inter e e' he')
-    continuousOn_invFun := a.continuous_symm_of_mem_pretrivializationAtlas he }
-
-theorem mem_pretrivializationAt_source (b : B) (x : E b) :
-    ⟨b, x⟩ ∈ (a.pretrivializationAt b).source := by
-  simp only [(a.pretrivializationAt b).source_eq, mem_preimage]
-  exact a.mem_base_pretrivializationAt b
-
-@[simp]
-theorem totalSpaceMk_preimage_source (b : B) :
-    TotalSpace.mk b ⁻¹' (a.pretrivializationAt b).source = univ :=
-  eq_univ_of_forall (a.mem_pretrivializationAt_source b)
-
-@[continuity]
-theorem continuous_totalSpaceMk (b : B) :
-    Continuous[_, a.totalSpaceTopology] (TotalSpace.mk b) := by
-  let := a.totalSpaceTopology
-  let e := a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)
-  rw [e.toOpenPartialHomeomorph.continuous_iff_continuous_comp_left
-      (a.totalSpaceMk_preimage_source b)]
-  exact continuous_iff_le_induced.2 (a.totalSpaceMk_isInducing b).eq_induced.le
-
-theorem inducing_totalSpaceMk_of_inducing_comp (b : B)
-    (h : IsInducing (a.pretrivializationAt b ∘ TotalSpace.mk b)) :
-    @IsInducing _ _ _ a.totalSpaceTopology (TotalSpace.mk b) := by
-  let := a.totalSpaceTopology
-  rw [← domRestrict_comp_codRestrict (a.mem_pretrivializationAt_source b)] at h
-  apply IsInducing.of_codRestrict (a.mem_pretrivializationAt_source b)
-  refine h.of_comp ?_ (continuousOn_iff_continuous_domRestrict.mp
-    (a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)).continuousOn)
-  exact (a.continuous_totalSpaceMk b).codRestrict (a.mem_pretrivializationAt_source b)
-
-/-- Make a `FiberBundle` from a `FiberPrebundle`.  Concretely this means
-that, given a `FiberPrebundle` structure for a sigma-type `E` -- which consists of a
-number of "pretrivializations" identifying parts of `E` with product spaces `U × F` -- one
-establishes that for the topology constructed on the sigma-type using
-`FiberPrebundle.totalSpaceTopology`, these "pretrivializations" are actually
-"trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
-@[instance_reducible]
-def toFiberBundle : @FiberBundle B F _ _ E a.totalSpaceTopology _ :=
-  let _ := a.totalSpaceTopology
-  { totalSpaceMk_isInducing' := fun b ↦ a.inducing_totalSpaceMk_of_inducing_comp b
-      (a.totalSpaceMk_isInducing b)
-    trivializationAtlas' :=
-      { e | ∃ (e₀ : _) (he₀ : e₀ ∈ a.pretrivializationAtlas),
-        e = a.trivializationOfMemPretrivializationAtlas he₀ },
-    trivializationAt' := fun x ↦
-      a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas x),
-    mem_baseSet_trivializationAt' := a.mem_base_pretrivializationAt
-    trivialization_mem_atlas' := fun x ↦ ⟨_, a.pretrivialization_mem_atlas x, rfl⟩ }
-
-theorem continuous_proj : @Continuous _ _ a.totalSpaceTopology _ (π F E) := by
-  let := a.totalSpaceTopology
-  let := a.toFiberBundle
-  exact FiberBundle.continuous_proj F E
-
-instance {e₀} (he₀ : e₀ ∈ a.pretrivializationAtlas) :
-    (letI := a.totalSpaceTopology; letI := a.toFiberBundle
-      MemTrivializationAtlas (a.trivializationOfMemPretrivializationAtlas he₀)) :=
-  letI := a.totalSpaceTopology; letI := a.toFiberBundle; ⟨e₀, he₀, rfl⟩
-
-/-- For a fiber bundle `E` over `B` constructed using the `FiberPrebundle` mechanism,
-continuity of a function `TotalSpace F E → X` on an open set `s` can be checked by precomposing at
-each point with the pretrivialization used for the construction at that point. -/
-theorem continuousOn_of_comp_right {X : Type*} [TopologicalSpace X] {f : TotalSpace F E → X}
-    {s : Set B} (hs : IsOpen s) (hf : ∀ b ∈ s,
-      ContinuousOn (f ∘ (a.pretrivializationAt b).toPartialEquiv.symm)
-        ((s ∩ (a.pretrivializationAt b).baseSet) ×ˢ (Set.univ : Set F))) :
-    @ContinuousOn _ _ a.totalSpaceTopology _ f (π F E ⁻¹' s) := by
-  let := a.totalSpaceTopology
-  intro z hz
-  let e : Trivialization F (π F E) :=
-    a.trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas z.proj)
-  refine (e.continuousAt_of_comp_right ?_
-    ((hf z.proj hz).continuousAt (IsOpen.mem_nhds ?_ ?_))).continuousWithinAt
-  · exact a.mem_base_pretrivializationAt z.proj
-  · exact (hs.inter (a.pretrivializationAt z.proj).open_baseSet).prod isOpen_univ
-  refine ⟨?_, mem_univ _⟩
-  rw [e.coe_fst]
-  · exact ⟨hz, a.mem_base_pretrivializationAt z.proj⟩
-  · rw [e.mem_source]
-    exact a.mem_base_pretrivializationAt z.proj
-
-end FiberPrebundle
 
 namespace FiberBundle
 section extend
