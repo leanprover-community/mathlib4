@@ -53,10 +53,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory 
 
 lemma rightAdjointMate_rightAdjointMate {X Y : C} (f : X ⟶ Y) :
     fᘁᘁ = (PivotalCategory.pivotalIso.app X).inv ≫ f ≫
-      (PivotalCategory.pivotalIso.app Y).hom := by
-  change (doubleRightDualFunctor C).map f = _
-  rw [← cancel_mono (PivotalCategory.pivotalIso.inv.app Y)]
-  simpa using PivotalCategory.pivotalIso.inv.naturality f
+      (PivotalCategory.pivotalIso.app Y).hom :=
+  (PivotalCategory.pivotalIso.app X).eq_inv_comp.2
+    (PivotalCategory.pivotalIso.hom.naturality f).symm
 
 /-- In a pivotal category, the right dual of `X` is also a left dual of `X`. -/
 @[implicit_reducible, expose]
@@ -65,11 +64,11 @@ def pivotalExactPairing (X : C) : ExactPairing Xᘁ X :=
   exactPairingCongrRight (PivotalCategory.pivotalIso.app X)
 
 lemma pivotalExactPairing_coevaluation (X : C) :
-    letI := pivotalExactPairing X
+    let := pivotalExactPairing X
     η_ Xᘁ X = η_ Xᘁ Xᘁᘁ ≫ Xᘁ ◁ (PivotalCategory.pivotalIso.app X).inv := rfl
 
 lemma pivotalExactPairing_evaluation (X : C) :
-    letI := pivotalExactPairing X
+    let := pivotalExactPairing X
     ε_ Xᘁ X = (PivotalCategory.pivotalIso.app X).hom ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ := rfl
 
 /-- The left rigid structure on a pivotal category obtained by taking `Xᘁ` as the left dual
@@ -84,12 +83,11 @@ def leftDualIsoRightDual (X : C) [HasLeftDual X] : (ᘁX) ≅ Xᘁ :=
   leftDualIso HasLeftDual.exact (pivotalExactPairing X)
 
 lemma pivotal_adjointMate {X Y : C} (f : X ⟶ Y) :
-    letI : HasLeftDual X := (pivotalExactPairing X).hasLeftDual
-    letI : HasLeftDual Y := (pivotalExactPairing Y).hasLeftDual
+    let : HasLeftDual X := (pivotalExactPairing X).hasLeftDual
+    let : HasLeftDual Y := (pivotalExactPairing Y).hasLeftDual
   (ᘁf) = fᘁ := by
-  unfold ExactPairing.hasLeftDual
   rw [← leftAdjointMate_rightAdjointMate (fᘁ), rightAdjointMate_rightAdjointMate]
-  dsimp only [leftAdjointMate]
+  dsimp only [ExactPairing.hasLeftDual, leftAdjointMate]
   rw [pivotalExactPairing_coevaluation, pivotalExactPairing_evaluation]
   monoidal
 
@@ -97,7 +95,7 @@ lemma pivotal_adjointMate {X Y : C} (f : X ⟶ Y) :
 lemma leftDualIsoRightDual_hom_naturality {X Y : C} [HasLeftDual X] [HasLeftDual Y]
     (f : X ⟶ Y) :
     (ᘁf) ≫ (leftDualIsoRightDual X).hom = (leftDualIsoRightDual Y).hom ≫ fᘁ := by
-  simp [leftDualIsoRightDual, leftDualIso, ← @comp_leftAdjointMate, ← pivotal_adjointMate f]
+  simp [leftDualIsoRightDual, leftDualIso, ← comp_leftAdjointMate, ← pivotal_adjointMate f]
 
 @[reassoc]
 lemma leftDualIsoRightDual_inv_naturality {X Y : C} [HasLeftDual X] [HasLeftDual Y]
