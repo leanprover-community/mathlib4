@@ -210,6 +210,14 @@ variable {X : Type*} [PseudoMetricSpace X] {m : MeasurableSpace X} (μ : Measure
 theorem measure_ball_pos (x : X) {r : ℝ} (hr : 0 < r) : 0 < μ (ball x r) :=
   isOpen_ball.measure_pos μ (nonempty_ball.2 hr)
 
+@[simp]
+theorem measure_ball_pos_iff {x : X} {r : ℝ} : 0 < μ (ball x r) ↔ 0 < r :=
+  (isOpen_ball.measure_pos_iff μ).trans nonempty_ball
+
+@[simp]
+theorem measure_ball_eq_zero_iff {x : X} {r : ℝ} : μ (ball x r) = 0 ↔ r ≤ 0 := by
+  rw [← nonpos_iff_eq_zero, ← not_lt, measure_ball_pos_iff, not_lt]
+
 /-- See also `Metric.measure_closedBall_pos_iff`. -/
 theorem measure_closedBall_pos (x : X) {r : ℝ} (hr : 0 < r) : 0 < μ (closedBall x r) :=
   (measure_ball_pos μ x hr).trans_le (measure_mono ball_subset_closedBall)
@@ -221,6 +229,12 @@ theorem measure_closedBall_pos (x : X) {r : ℝ} (hr : 0 < r) : 0 < μ (closedBa
   contrapose! h
   rw [(subsingleton_closedBall x h).measure_zero μ]
 
+@[simp]
+theorem measure_closedBall_eq_zero_iff {X : Type*} [MetricSpace X] {m : MeasurableSpace X}
+    (μ : Measure X) [IsOpenPosMeasure μ] [NullSingletonClass μ] {x : X} {r : ℝ} :
+    μ (closedBall x r) = 0 ↔ r ≤ 0 := by
+  rw [← nonpos_iff_eq_zero, ← not_lt, measure_closedBall_pos_iff, not_lt]
+
 end Metric
 
 namespace Metric
@@ -231,8 +245,33 @@ variable {X : Type*} [PseudoEMetricSpace X] {m : MeasurableSpace X} (μ : Measur
 theorem measure_eball_pos (x : X) {r : ℝ≥0∞} (hr : r ≠ 0) : 0 < μ (eball x r) :=
   isOpen_eball.measure_pos μ ⟨x, mem_eball_self hr.bot_lt⟩
 
+@[simp]
+theorem measure_eball_pos_iff {x : X} {r : ℝ≥0∞} : 0 < μ (eball x r) ↔ 0 < r := by
+  refine ⟨fun h ↦ ?_, fun h ↦ measure_eball_pos μ x h.ne'⟩
+  contrapose! h
+  simp [nonpos_iff_eq_zero.1 h]
+
+@[simp]
+theorem measure_eball_eq_zero_iff {x : X} {r : ℝ≥0∞} : μ (eball x r) = 0 ↔ r = 0 := by
+  rw [← nonpos_iff_eq_zero, ← not_lt, measure_eball_pos_iff, not_lt, nonpos_iff_eq_zero]
+
+/-- See also `Metric.measure_closedEBall_pos_iff`. -/
 theorem measure_closedEBall_pos (x : X) {r : ℝ≥0∞} (hr : r ≠ 0) : 0 < μ (closedEBall x r) :=
   (measure_eball_pos μ x hr).trans_le (measure_mono eball_subset_closedEBall)
+
+@[simp]
+theorem measure_closedEBall_pos_iff {X : Type*} [EMetricSpace X] {m : MeasurableSpace X}
+    (μ : Measure X) [IsOpenPosMeasure μ] [NullSingletonClass μ] {x : X} {r : ℝ≥0∞} :
+    0 < μ (closedEBall x r) ↔ 0 < r := by
+  refine ⟨fun h ↦ ?_, fun h ↦ measure_closedEBall_pos μ x h.ne'⟩
+  contrapose! h
+  simp [nonpos_iff_eq_zero.1 h]
+
+@[simp]
+theorem measure_closedEBall_eq_zero_iff {X : Type*} [EMetricSpace X] {m : MeasurableSpace X}
+    (μ : Measure X) [IsOpenPosMeasure μ] [NullSingletonClass μ] {x : X} {r : ℝ≥0∞} :
+    μ (closedEBall x r) = 0 ↔ r = 0 := by
+  rw [← nonpos_iff_eq_zero, ← not_lt, measure_closedEBall_pos_iff, not_lt, nonpos_iff_eq_zero]
 
 end Metric
 
