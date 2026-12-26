@@ -331,7 +331,7 @@ theorem eventually_injective [Nonempty J] [Finite F.sections] :
     fun i f => ((Fintype.bijective_iff_surjective_and_card _).2
       ⟨Fsur f, le_antisymm ?_ (Fintype.card_le_of_surjective _ <| Fsur f)⟩).1⟩
   rw [← Nat.sub_le_sub_iff_left (card_le i)]
-  apply fn.argmin_le
+  exact fn.apply_argmin_le (by simp) _
 
 end FiniteCofilteredSystem
 
