@@ -36,11 +36,8 @@ exact pairings and duals.
 
 ## TODO
 
-* Show that `X ⊗ Y` and `Yᘁ ⊗ Xᘁ` form an exact pairing.
-* Show that the left adjoint mate of the right adjoint mate of a morphism is the morphism itself.
 * Simplify constructions in the case where a symmetry or braiding is present.
 * Show that `ᘁ` gives an equivalence of categories `C ≅ (Cᵒᵖ)ᴹᵒᵖ`.
-* Define pivotal categories (rigid categories equipped with a natural isomorphism `ᘁᘁ ≅ 𝟙 C`).
 
 ## Notes
 
@@ -719,6 +716,18 @@ lemma rightMate_rightUnitor {X X' : C} (pX : ExactPairing X X') :
   monoidal
 
 end ExactPairing
+
+lemma leftAdjointMate_rightAdjointMate {X Y : C}
+    [HasRightDual X] [HasRightDual Y] (f : X ⟶ Y) :
+    (ᘁ(fᘁ)) = f :=
+  leftHom_ext HasRightDual.exact
+    ((coevaluation_comp_leftAdjointMate (fᘁ)).trans (coevaluation_comp_rightAdjointMate f))
+
+lemma rightAdjointMate_leftAdjointMate {X Y : C}
+    [HasLeftDual X] [HasLeftDual Y] (f : X ⟶ Y) :
+    (ᘁf)ᘁ = f :=
+  rightHom_ext HasLeftDual.exact
+    ((rightAdjointMate_comp_evaluation (ᘁf)).trans (leftAdjointMate_comp_evaluation f))
 
 /-- Transport an exact pairing across an isomorphism in the first argument. -/
 @[instance_reducible]
