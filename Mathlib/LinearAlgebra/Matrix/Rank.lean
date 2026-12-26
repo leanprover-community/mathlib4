@@ -15,6 +15,7 @@ public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import Mathlib.LinearAlgebra.Matrix.Nonsingular
 
 /-!
 # Rank of matrices
@@ -240,16 +241,34 @@ theorem rank_of_isUnit [Fintype n] [DecidableEq n] [CommSemiring R] [StrongRankC
   obtain ⟨A, rfl⟩ := h
   exact rank_unit A
 
-theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
-    [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+theorem rank_of_nonsingular {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
+    [DecidableEq m] {A : Matrix m m R} (hA : A.Nonsingular) :
     A.rank = Fintype.card m := by
   rw [← finrank_range_mulVecLin,
-    LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors hA),
+    LinearMap.finrank_range_of_inj (mulVec_injective_of_det_mem_nonZeroDivisors
+    (nonsingular_iff_det_mem_nonZeroDivisors.mp hA)),
     Module.finrank_eq_card_basis (Pi.basisFun R m)]
+
+@[deprecated rank_of_nonsingular +typeChanged (since := "2026-12-17")]
+theorem rank_of_det_mem_nonZeroDivisors {R : Type*} [CommRing R] [Nontrivial R] [Fintype m]
+    [DecidableEq m] {A : Matrix m m R} (hA : A.det ∈ nonZeroDivisors R) :
+    A.rank = Fintype.card m :=
+  rank_of_nonsingular (nonsingular_iff_det_mem_nonZeroDivisors.mpr hA)
+
+theorem cRank_of_nonsingular [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
+    {A : Matrix m m R} (hA : A.Nonsingular) :
+    A.cRank = Fintype.card m := by
+  have hlt : A.cRank < ℵ₀ := (cRank_le_card_height A).trans_lt natCast_lt_aleph0
+  rw [← cast_toNat_of_lt_aleph0 hlt, cRank_toNat_eq_rank, rank_of_nonsingular hA]
+
+theorem eRank_of_nonsingular [CommRing R] [Nontrivial R] [Fintype m] [DecidableEq m]
+    {A : Matrix m m R} (hA : A.Nonsingular) :
+    A.eRank = ENat.card m := by
+  simp [← toENat_cRank, cRank_of_nonsingular hA, ENat.card_eq_coe_fintype_card]
 
 theorem rank_of_det_ne_zero {R : Type*} [CommRing R] [IsDomain R] [Fintype m] [DecidableEq m]
     {A : Matrix m m R} (h : A.det ≠ 0) : A.rank = Fintype.card m :=
-  rank_of_det_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero h)
+  rank_of_nonsingular (nonsingular_iff_det_ne_zero.mpr h)
 
 lemma rank_smul_of_mem_nonZeroDivisors {R : Type*} [CommRing R] [Finite n] {c : R}
     (B : Matrix m n R) (hc : c ∈ nonZeroDivisors R) : (c • B).rank = B.rank := by
@@ -304,15 +323,35 @@ lemma rank_mul_eq_right_of_isUnit_det {R : Type*} [CommRing R] [Fintype m] [Fini
 
 lemma rank_mul_eq_right_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
     [Finite n] [LinearOrder m] (A : Matrix m m R) (B : Matrix m n R)
-    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank := by
-  have hdet : A.det ≠ 0 := by simpa [det_of_isLowerTriangular A hA, Finset.prod_ne_zero_iff]
-  exact rank_mul_eq_right_of_det_ne_zero A B hdet
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
 
 lemma rank_mul_eq_right_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype m]
     [LinearOrder m] [Finite n] (A : Matrix m m R) (B : Matrix m n R)
     (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (A * B).rank = B.rank :=
-  have hdet : A.det ≠ 0 := by simpa [det_of_isUpperTriangular hA, Finset.prod_ne_zero_iff]
-  rank_mul_eq_right_of_det_ne_zero A B hdet
+  rank_mul_eq_right_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_left_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+lemma rank_mul_eq_left_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Fintype n]
+    [LinearOrder n] (A : Matrix n n R) (B : Matrix m n R)
+    (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) : (B * A).rank = B.rank :=
+  rank_mul_eq_left_of_det_ne_zero _ _ (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isLowerTriangular {R : Type*} [CommRing R] [IsDomain R] [Finite m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsLowerTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Nat.card m := by
+  have := Fintype.ofFinite m
+  simpa [Nat.card_eq_fintype_card] using rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
+
+theorem rank_of_isUpperTriangular {R : Type*} [CommRing R] [IsDomain R] [Finite m]
+    [LinearOrder m] {A : Matrix m m R} (hA : A.IsUpperTriangular) (hd : ∀ i, A.diag i ≠ 0) :
+    A.rank = Nat.card m := by
+  have := Fintype.ofFinite m
+  simpa [Nat.card_eq_fintype_card] using rank_of_det_ne_zero (hA.det_ne_zero_iff.mpr hd)
 
 theorem rank_submatrix_le [Semiring R]
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) (h : A.eRank ≠ ⊤) :
@@ -328,6 +367,74 @@ theorem rank_submatrix_le_of_finite_height [Semiring R] [StrongRankCondition R] 
     (A : Matrix m n R) (r : m₀ → m) (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank :=
   rank_submatrix_le A r c <|
     ne_top_of_le_ne_top ENat.card_lt_top_of_finite.ne A.eRank_le_card_height
+
+theorem card_le_rank_of_nonsingular_submatrix [CommRing R] [Nontrivial R]
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).Nonsingular) : Fintype.card l ≤ A.rank :=
+  (rank_of_nonsingular h).ge.trans (rank_submatrix_le_of_finite_width ..)
+
+theorem card_le_cRank_of_nonsingular_submatrix [CommRing R] [Nontrivial R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).Nonsingular) : Fintype.card l ≤ A.cRank := by
+  simpa [cRank_of_nonsingular h] using (lift_cRank_submatrix_le A r c)
+
+theorem card_le_eRank_of_nonsingular_submatrix [CommRing R] [Nontrivial R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).Nonsingular) : ENat.card l ≤ A.eRank :=
+  (eRank_of_nonsingular h).ge.trans (eRank_submatrix_le ..)
+
+theorem card_le_rank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Finite n] [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.rank :=
+  (rank_of_det_ne_zero h).ge.trans (rank_submatrix_le_of_finite_width ..)
+
+theorem card_le_cRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : Fintype.card l ≤ A.cRank :=
+  A.card_le_cRank_of_nonsingular_submatrix (nonsingular_iff_det_ne_zero.mpr h)
+
+theorem card_le_eRank_of_det_submatrix_ne_zero [CommRing R] [IsDomain R]
+    [Fintype l] [DecidableEq l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (h : (A.submatrix r c).det ≠ 0) : ENat.card l ≤ A.eRank :=
+  A.card_le_eRank_of_nonsingular_submatrix (nonsingular_iff_det_ne_zero.mpr h)
+
+theorem card_le_rank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite n]
+    [Finite l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Nat.card l ≤ A.rank :=
+  (rank_of_isLowerTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
+
+theorem card_le_rank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite n]
+    [Finite l] [LinearOrder l] (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Nat.card l ≤ A.rank :=
+  (rank_of_isUpperTriangular htri hdiag).ge.trans (rank_submatrix_le_of_finite_width ..)
+
+theorem card_le_cRank_of_isLowerTriangular [CommRing R] [IsDomain R] [Fintype l] [LinearOrder l]
+    (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    Fintype.card l ≤ A.cRank :=
+  A.card_le_cRank_of_det_submatrix_ne_zero (htri.det_ne_zero_iff.mpr hdiag)
+
+theorem card_le_eRank_of_isLowerTriangular [CommRing R] [IsDomain R] [Finite l] [LinearOrder l]
+    (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsLowerTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    ENat.card l ≤ A.eRank := by
+  have := Fintype.ofFinite l
+  exact A.card_le_eRank_of_det_submatrix_ne_zero (htri.det_ne_zero_iff.mpr hdiag)
+
+theorem card_le_cRank_of_isUpperTriangular [CommRing R] [IsDomain R] [Fintype l] [LinearOrder l]
+    (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    (Fintype.card l : Cardinal) ≤ A.cRank :=
+  A.card_le_cRank_of_det_submatrix_ne_zero (htri.det_ne_zero_iff.mpr hdiag)
+
+theorem card_le_eRank_of_isUpperTriangular [CommRing R] [IsDomain R] [Finite l] [LinearOrder l]
+    (A : Matrix m n R) {r : l → m} {c : l → n}
+    (htri : (A.submatrix r c).IsUpperTriangular) (hdiag : ∀ k, A (r k) (c k) ≠ 0) :
+    ENat.card l ≤ A.eRank := by
+  have := Fintype.ofFinite l
+  exact A.card_le_eRank_of_det_submatrix_ne_zero (htri.det_ne_zero_iff.mpr hdiag)
 
 @[simp]
 theorem lift_cRank_submatrix {n : Type un} [Semiring R] (A : Matrix m n R) (em : m₀ ≃ m)
