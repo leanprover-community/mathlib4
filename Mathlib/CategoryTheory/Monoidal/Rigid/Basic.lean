@@ -719,15 +719,15 @@ end ExactPairing
 
 lemma leftAdjointMate_rightAdjointMate {X Y : C}
     [HasRightDual X] [HasRightDual Y] (f : X ⟶ Y) :
-    (ᘁ(fᘁ)) = f := by
-  apply (HasRightDual.exact (X := X)).leftHom_ext
-  exact (coevaluation_comp_leftAdjointMate (fᘁ)).trans (coevaluation_comp_rightAdjointMate f)
+    (ᘁ(fᘁ)) = f :=
+  leftHom_ext HasRightDual.exact
+    ((coevaluation_comp_leftAdjointMate (fᘁ)).trans (coevaluation_comp_rightAdjointMate f))
 
 lemma rightAdjointMate_leftAdjointMate {X Y : C}
     [HasLeftDual X] [HasLeftDual Y] (f : X ⟶ Y) :
-    (ᘁf)ᘁ = f := by
-  apply (HasLeftDual.exact (Y := Y)).rightHom_ext
-  exact (rightAdjointMate_comp_evaluation (ᘁf)).trans (leftAdjointMate_comp_evaluation f)
+    (ᘁf)ᘁ = f :=
+  rightHom_ext HasLeftDual.exact
+    ((rightAdjointMate_comp_evaluation (ᘁf)).trans (leftAdjointMate_comp_evaluation f))
 
 /-- Transport an exact pairing across an isomorphism in the first argument. -/
 @[instance_reducible]
