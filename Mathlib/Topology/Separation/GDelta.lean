@@ -19,6 +19,13 @@ public import Mathlib.Topology.Separation.Regular
 
 Note that `mathlib` adopts the modern convention that `m ≤ n` if and only if `T_m → T_n`, but
 occasionally the literature swaps definitions for e.g. T₃ and regular.
+
+## Main results
+
+* `HereditarilyLindelofSpace.of_forall_isClosed_isGδ`: a Lindelöf space in which every closed
+  set is Gδ is hereditarily Lindelöf.
+* `PerfectlyNormalSpace.hereditarilyLindelofSpace`: a perfectly normal Lindelöf space is
+  hereditarily Lindelöf.
 -/
 
 public section
@@ -56,6 +63,14 @@ protected theorem IsGδ.singleton [FirstCountableTopology X] [T1Space X] (x : X)
 theorem Set.Finite.isGδ [FirstCountableTopology X] {s : Set X} [T1Space X] (hs : s.Finite) :
     IsGδ s :=
   Finite.induction_on _ hs .empty fun _ _ ↦ .union (.singleton _)
+
+/-- A Lindelöf space in which every closed set is Gδ is hereditarily Lindelöf. -/
+theorem HereditarilyLindelofSpace.of_forall_isClosed_isGδ [LindelofSpace X]
+    (h : ∀ s : Set X, IsClosed s → IsGδ s) : HereditarilyLindelofSpace X := by
+  refine HereditarilyLindelofSpace.of_forall_isOpen fun s hs ↦ ?_
+  obtain ⟨U, hU, h_eq⟩ := (h sᶜ hs.isClosed_compl).eq_iInter_nat
+  rw [← compl_compl s, h_eq, compl_iInter]
+  exact isLindelof_iUnion fun n ↦ (hU n).isClosed_compl.isLindelof
 
 section PerfectlyNormal
 
@@ -106,6 +121,11 @@ instance (priority := 100) PerfectlyNormalSpace.toCompletelyNormalSpace
 /-- In a perfectly normal space, all closed sets are Gδ. -/
 theorem IsClosed.isGδ [PerfectlyNormalSpace X] {s : Set X} (hs : IsClosed s) : IsGδ s :=
   PerfectlyNormalSpace.closed_gdelta hs
+
+/-- A perfectly normal Lindelöf space is hereditarily Lindelöf. -/
+theorem PerfectlyNormalSpace.hereditarilyLindelofSpace [PerfectlyNormalSpace X] [LindelofSpace X] :
+    HereditarilyLindelofSpace X :=
+  .of_forall_isClosed_isGδ fun _ hs ↦ hs.isGδ
 
 instance (priority := 100) [PerfectlyNormalSpace X] : R0Space X where
   specializes_symm.symm x y hxy := by
