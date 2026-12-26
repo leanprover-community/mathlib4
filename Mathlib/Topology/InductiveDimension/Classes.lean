@@ -177,7 +177,7 @@ instance [DiscreteTopology X] : ZeroDimensionalSpace X := by
 
 instance [IndiscreteTopology X] : ZeroDimensionalSpace X := by
   refine ZeroDimensionalSpace.of_hasBasis fun x ↦ ?_
-  rw [IndiscreteTopology.nhds_eq]
+  rw [nhds_indiscrete]
   exact ⟨_, _, _, fun _ _ ↦ isClopen_univ, Filter.hasBasis_top⟩
 
 section CompactSpace
