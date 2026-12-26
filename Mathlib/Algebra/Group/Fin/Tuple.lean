@@ -38,6 +38,10 @@ lemma insertNth_div_same [∀ j, Group (α j)] (i : Fin (n + 1)) (x y : α i)
     (p : ∀ j, α (i.succAbove j)) : i.insertNth x p / i.insertNth y p = Pi.mulSingle i (x / y) := by
   simp_rw [← insertNth_div, ← insertNth_one_right, Pi.div_def, div_self', Pi.one_def]
 
+@[to_additive]
+lemma tail_smul {M : Type*} [∀ i, SMul M (α i)] (a : M) (x : ∀ i, α i) :
+    tail (a • x) = a • tail x := rfl
+
 end Fin
 
 namespace Matrix

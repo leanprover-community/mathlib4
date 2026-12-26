@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Topology.Basic
 public import Mathlib.CategoryTheory.Action.Basic
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.RepresentationTheory.Continuous.Basic
+public import Mathlib.RepresentationTheory.Rep.Basic
 
 /-!
 # Topological representations
@@ -239,6 +240,26 @@ instance : (fromActionTopModFunc (k := k) (G := G)).IsEquivalence :=
   TopRepEquivActionTop (k := k) (G := G).isEquivalence_inverse
 
 end equivAction
+
+section
+
+variable (k G) in
+/-- The forgetful functor from topological representations to representations, which forgets the
+topology on the underlying module. -/
+@[implicit_reducible, simps obj map]
+def forgetToRep : TopRep k G ⥤ Rep k G where
+  obj X := .of X.ρ.toRepresentation
+  map f := Rep.ofHom f.hom.toIntertwiningMap
+
+instance : HasForget₂ (TopRep k G) (Rep k G) where forget₂ := forgetToRep k G
+
+@[simp] lemma forget₂_map_hom_apply {X Y : TopRep k G} (f : X ⟶ Y) (x : X) :
+    ((forget₂ (TopRep k G) (Rep k G)).map f).hom x = f.hom x := rfl
+
+@[simp] lemma forget₂_obj_ρ_apply (X : TopRep k G) (g : G) (x : X) :
+    ((forget₂ (TopRep k G) (Rep k G)).obj X).ρ g x = X.ρ g x := rfl
+
+end
 
 variable {G : Type v} [Group G]
 
