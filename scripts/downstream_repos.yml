@@ -237,3 +237,8 @@
     build: make.yml
     release-tag: create-release.yml
     update: upgrade.yml
+- github: https://github.com/Wangzhonghan311/sniep5
+  default_branch: main
+  name: A finite algebraic criterion for SNIEP₅
+  workflows:
+    build: lean_ci.yml
