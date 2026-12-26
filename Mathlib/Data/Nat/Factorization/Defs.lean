@@ -16,7 +16,7 @@ import Batteries.Data.List.Count
 # Prime factorizations
 
 `n.factorization` is the finitely supported function `ℕ →₀ ℕ`
-mapping each prime factor of `n` to its multiplicity in `n`.  For example, since 2000 = 2^4 * 5^3,
+mapping each prime factor of `n` to its multiplicity in `n`.  For example, since `2000 = 2^4 * 5^3`,
 
 * `factorization 2000 2` is 4
 * `factorization 2000 5` is 3
@@ -25,7 +25,7 @@ mapping each prime factor of `n` to its multiplicity in `n`.  For example, since
 ## TODO
 
 * As discussed in this Zulip thread:
-  https://leanprover.zulipchat.com/#narrow/stream/217875/topic/Multiplicity.20in.20the.20naturals
+  {url}`https://leanprover.zulipchat.com/#narrow/stream/217875/topic/Multiplicity.20in.20the.20naturals`
   We have lots of disparate ways of talking about the multiplicity of a prime
   in a natural number, including `factors.count`, `padicValNat`, `multiplicity`,
   and the material in `Data/PNat/Factors`.  Move some of this material to this file,
@@ -92,7 +92,7 @@ theorem multiplicity_eq_factorization {n p : ℕ} (pp : p.Prime) :
     multiplicity p n = n.factorization p := by
   rw [factorization_def n pp]
 
-/-! ### Basic facts about factorization -/
+/-! ## Basic facts about factorization -/
 
 @[simp]
 theorem prod_factorization_pow_eq_self {n : ℕ} (hn : n ≠ 0) : n.factorization.prod (· ^ ·) = n := by
@@ -152,8 +152,7 @@ theorem factorization_eq_zero_of_remainder {p r : ℕ} (i : ℕ) (hr : ¬p ∣ r
 theorem factorization_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
     (a * b).factorization = a.factorization + b.factorization := by
   ext p
-  simp only [Finsupp.add_apply, ← primeFactorsList_count_eq,
-    perm_iff_count.mp (perm_primeFactorsList_mul ha hb) p, count_append]
+  simp [← primeFactorsList_count_eq, perm_iff_count.mp (perm_primeFactorsList_mul ha hb) p]
 
 theorem factorization_le_iff_dvd {d n : ℕ} (hd : d ≠ 0) (hn : n ≠ 0) :
     d.factorization ≤ n.factorization ↔ d ∣ n := by
@@ -314,14 +313,14 @@ theorem factorization_mul_apply_of_coprime {p a b : ℕ} (hab : Coprime a b) :
 theorem factorization_mul_of_coprime {a b : ℕ} (hab : Coprime a b) :
     (a * b).factorization = a.factorization + b.factorization := by
   ext q
-  rw [Finsupp.add_apply, factorization_mul_apply_of_coprime hab]
+  rw [add_apply, factorization_mul_apply_of_coprime hab]
 
 /-! ### Generalisation of the "even part" and "odd part" of a natural number -/
 
 /-- We introduce the notations `ordProj[p] n` for the largest power of the prime `p` that
 divides `n` and `ordCompl[p] n` for the complementary part. The `ord` naming comes from
-the $p$-adic order/valuation of a number, and `proj` and `compl` are for the projection and
-complementary projection. The term `n.factorization p` is the $p$-adic order itself.
+the `p`-adic order/valuation of a number, and `proj` and `compl` are for the projection and
+complementary projection. The term `n.factorization p` is the `p`-adic order itself.
 For example, `ordProj[2] n` is the even part of `n` and `ordCompl[2] n` is the odd part. -/
 notation "ordProj[" p "] " n:arg => p ^ Nat.factorization n p
 
@@ -340,7 +339,7 @@ lemma ordProj_dvd_ordProj_iff_dvd (ha : a ≠ 0) (hb : b ≠ 0) :
     (∀ p : ℕ, ordProj[p] a ∣ ordProj[p] b) ↔ a ∣ b := by
   rw [← factorization_le_iff_dvd ha hb, Finsupp.le_def]
   congr! 1 with p
-  obtain _ | _ | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
+  obtain - | - | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
 
 /-! ### Factorization LCM definitions -/
 

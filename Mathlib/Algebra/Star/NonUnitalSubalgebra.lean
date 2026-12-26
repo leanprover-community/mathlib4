@@ -336,7 +336,7 @@ theorem toSubring_subtype {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [
 
 /-- Transport a non-unital star subalgebra via a non-unital star algebra homomorphism. -/
 def map (f : A →⋆ₙₐ[R] B) (S : NonUnitalStarSubalgebra R A) : NonUnitalStarSubalgebra R B where
-  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map (f : A →ₙₐ[R] B)
+  toNonUnitalSubalgebra := S.toNonUnitalSubalgebra.map f
   star_mem' := by rintro _ ⟨a, ha, rfl⟩; exact ⟨star a, star_mem (s := S) ha, map_star f a⟩
 
 @[gcongr]
@@ -690,19 +690,20 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton x)
+  NonUnitalAlgebra.subset_adjoin R <| Set.mem_union_left _ (Set.mem_singleton_self x)
 
 theorem star_self_mem_adjoin_singleton (x : A) : star x ∈ adjoin R ({x} : Set A) :=
   star_mem <| self_mem_adjoin_singleton R x
 
 @[elab_as_elim]
-lemma adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x : A) (hx : x ∈ s), p x (subset_adjoin R s hx))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (zero : p 0 (zero_mem _)) (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (smul : ∀ (r : R) x hx, p x hx → p (r • x) (SMulMemClass.smul_mem r hx))
-    (star : ∀ x hx, p x hx → p (star x) (star_mem hx))
-    {a : A} (ha : a ∈ adjoin R s) : p a ha := by
+lemma adjoin_induction {s : Set A} {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x hx, motive x (subset_adjoin R s hx))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (zero : motive 0 (zero_mem _))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (smul : ∀ r x hx, motive x hx → motive (r • x) (SMulMemClass.smul_mem r hx))
+    (star : ∀ x hx, motive x hx → motive (star x) (star_mem hx))
+    {a : A} (ha : a ∈ adjoin R s) : motive a ha := by
   refine NonUnitalAlgebra.adjoin_induction (fun x hx ↦ ?_) add zero mul smul ha
   push _ ∈ _ at hx
   obtain (hx | hx) := hx
@@ -870,8 +871,11 @@ theorem eq_top_iff {S : NonUnitalStarSubalgebra R A} : S = ⊤ ↔ ∀ x : A, x 
     fun h => by ext x; exact ⟨fun _ => mem_top, fun _ => h x⟩⟩
 
 @[simp]
-theorem range_id : NonUnitalStarAlgHom.range (NonUnitalStarAlgHom.id R A) = ⊤ :=
+theorem _root_.NonUnitalStarAlgHom.range_id : (NonUnitalStarAlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.NonUnitalStarAlgHom.range_id
 
 @[simp]
 theorem map_bot [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B] (f : A →⋆ₙₐ[R] B) :
@@ -889,10 +893,12 @@ def toTop : A →⋆ₙₐ[R] (⊤ : NonUnitalStarSubalgebra R A) :=
 
 end StarSubAlgebraA
 
-theorem range_eq_top [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
-    (f : A →⋆ₙₐ[R] B) : NonUnitalStarAlgHom.range f = (⊤ : NonUnitalStarSubalgebra R B) ↔
-      Function.Surjective f :=
+theorem _root_.NonUnitalStarAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
+    [StarModule R B] (f : A →⋆ₙₐ[R] B) : f.range = ⊤ ↔ Function.Surjective f :=
   NonUnitalStarAlgebra.eq_top_iff
+
+@[deprecated (since := "2026-12-18")]
+alias range_eq_top := _root_.NonUnitalStarAlgHom.range_eq_top
 
 @[simp]
 theorem map_top [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] (f : A →⋆ₙₐ[R] B) :
@@ -929,8 +935,8 @@ theorem inclusion_injective {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) :
 
 @[simp]
 theorem inclusion_self {S : NonUnitalStarSubalgebra R A} :
-    inclusion (le_refl S) = NonUnitalAlgHom.id R S :=
-  NonUnitalAlgHom.ext fun _x => Subtype.ext rfl
+    inclusion (le_refl S) = .id R S :=
+  NonUnitalStarAlgHom.ext fun _x => Subtype.ext rfl
 
 @[simp]
 theorem inclusion_mk {S T : NonUnitalStarSubalgebra R A} (h : S ≤ T) (x : A) (hx : x ∈ S) :

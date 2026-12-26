@@ -191,7 +191,7 @@ namespace MeasurableEquiv
 variable [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
 
 theorem toEquiv_injective : Injective (toEquiv : α ≃ᵐ β → α ≃ β) := by
-  rintro ⟨e₁, _, _⟩ ⟨e₂, _, _⟩ (rfl : e₁ = e₂)
+  rintro ⟨e₁, -, -⟩ ⟨e₂, -, -⟩ (rfl : e₁ = e₂)
   rfl
 
 @[macro_inline]
@@ -238,11 +238,11 @@ def symm (ab : α ≃ᵐ β) : β ≃ᵐ α where
 theorem coe_toEquiv_symm (e : α ≃ᵐ β) : (e.toEquiv.symm : β → α) = e.symm :=
   rfl
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-  because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+  in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : α ≃ᵐ β) : α → β := h
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : α ≃ᵐ β) : β → α := h.symm
 
 initialize_simps_projections MeasurableEquiv (toFun → apply, invFun → symm_apply)
@@ -693,7 +693,7 @@ theorem iff_comap_eq :
       measurable := by rw [← hf.2.1]; exact comap_measurable f
       measurableSet_image' := by
         rw [← hf.2.1]
-        rintro _ ⟨s, hs, rfl⟩
+        rintro - ⟨s, hs, rfl⟩
         simpa only [image_preimage_eq_inter_range] using hs.inter hf.2.2 }⟩
 
 /-- A set is equivalent to its image under a function `f` as measurable spaces,

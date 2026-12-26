@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.LinearAlgebra.Basis.Submodule
 public import Mathlib.RingTheory.Ideal.Span
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The basis of ideals
 
@@ -74,9 +71,9 @@ theorem span_repr_eq_range_applyₗ {ι R M : Type*} [CommSemiring R] [AddCommMo
     (b : Basis ι R M) {v : M} :
     Ideal.span (.range <| b.repr v) = LinearMap.range (LinearMap.applyₗ v) := by
   refine le_antisymm (Ideal.span_le.mpr ?_) ?_
-  · rintro _ ⟨i, rfl⟩
+  · rintro - ⟨i, rfl⟩
     exact ⟨b.coord i, rfl⟩
-  · rintro _ ⟨f, rfl⟩
+  · rintro - ⟨f, rfl⟩
     simpa [← congr_arg f <| b.linearCombination_repr v, Finsupp.linearCombination_apply,
       map_finsuppSum] using Submodule.finsuppSum_mem R _ _ _ fun i _ ↦
         Ideal.span _ |>.mul_mem_right (f _) Ideal.mem_span_range_self

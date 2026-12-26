@@ -26,7 +26,7 @@ public section
 open scoped Manifold
 open Set
 
-/-! ### Unique derivative sets in manifolds -/
+/-! ## Unique derivative sets in manifolds -/
 
 section UniqueMDiff
 
@@ -48,10 +48,10 @@ theorem UniqueMDiffWithinAt.image_denseRange (hs : UniqueMDiffAt[s] x)
   /- Rewrite in coordinates, apply `HasFDerivWithinAt.uniqueDiffWithinAt`. -/
   have := hs.inter' <| hf.1 (extChartAt_source_mem_nhds (I := I') (f x))
   refine (((hf.2.mono ?sub1).uniqueDiffWithinAt this hd).mono ?sub2).congr_pt ?pt
-  case pt => simp only [mfld_simps]
+  case pt => simp [mfld_simps]
   case sub1 => mfld_set_tac
   case sub2 =>
-    rintro _ ⟨y, ⟨⟨hys, hfy⟩, -⟩, rfl⟩
+    rintro - ⟨y, ⟨⟨hys, hfy⟩, -⟩, rfl⟩
     exact ⟨⟨_, hys, ((extChartAt I' (f x)).left_inv hfy).symm⟩, mem_range_self _⟩
 
 /-- If `s` has the unique differential property, `f` is differentiable on `s` and its derivative

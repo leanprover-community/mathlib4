@@ -273,6 +273,10 @@ section submoduleOf
 def submoduleOf (p q : Submodule R M) : Submodule R q :=
   Submodule.comap q.subtype p
 
+@[simp] lemma mem_submoduleOf {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
+    {p q : Submodule R M} {x : q} : x ∈ p.submoduleOf q ↔ (x : M) ∈ p :=
+  Iff.rfl
+
 theorem map_subtype_submoduleOf (p q : Submodule R M) :
     map q.subtype (p.submoduleOf q) = p ⊓ q := by
   ext; simp [submoduleOf]
@@ -634,7 +638,7 @@ theorem map_smul_le_map [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] 
   grw [map_le_iff_le_comap, ← comap_le_comap_smul (map f p) f c, ← map_le_iff_le_comap]
 
 /-- Given modules `N`, `N₂` over a commutative semiring, together with submodules `p ⊆ N`, `q ⊆ N₂`,
-the set of maps $\{f ∈ Hom(N, N₂) | f(p) ⊆ q \}$ is a submodule of `Hom(N, N₂)`. -/
+the set of maps $`\{f ∈ Hom(N, N₂) | f(p) ⊆ q \}` is a submodule of `Hom(N, N₂)`. -/
 def compatibleMaps : Submodule S (N →ₗ[S] N₂) where
   carrier := { fₗ | pₗ ≤ comap fₗ qₗ }
   zero_mem' := by simp
@@ -723,7 +727,7 @@ theorem map_codRestrict [RingHomSurjective σ₂₁] (p : Submodule R M) (f : M�
 
 theorem comap_codRestrict (p : Submodule R M) (f : M₂ →ₛₗ[σ₂₁] M) (hf p') :
     comap (codRestrict p f hf) p' = comap f (map p.subtype p') :=
-  Submodule.ext fun x => ⟨fun h => ⟨⟨_, hf x⟩, h, rfl⟩, by rintro ⟨⟨_, _⟩, h, ⟨⟩⟩; exact h⟩
+  Submodule.ext fun x => ⟨fun h => ⟨⟨_, hf x⟩, h, rfl⟩, by rintro ⟨⟨-, _⟩, h, ⟨⟩⟩; exact h⟩
 
 theorem map_domRestrict [RingHomSurjective σ₂₁] (p : Submodule R₂ M₂) (f : M₂ →ₛₗ[σ₂₁] M) (p') :
     map (domRestrict f p) p' = map f (map p.subtype p') :=
@@ -733,13 +737,11 @@ theorem comap_domRestrict (p : Submodule R₂ M₂) (f : M₂ →ₛₗ[σ₂₁
     comap (domRestrict f p) p' = comap p.subtype (comap f p') :=
   comap_comp p.subtype f p'
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem map_restrict [RingHomSurjective σ₂₁] {p : Submodule R₂ M₂} {q : Submodule R M}
     {f : M₂ →ₛₗ[σ₂₁] M} (h : ∀ x ∈ p, f x ∈ q) (p') :
     map (f.restrict h) p' = comap q.subtype (map f (map p.subtype p')) := by
   rw [restrict_eq_codRestrict_domRestrict, map_codRestrict, map_domRestrict]
 
-set_option backward.isDefEq.respectTransparency.types false in
 theorem comap_restrict {p : Submodule R₂ M₂} {q : Submodule R M} {f : M₂ →ₛₗ[σ₂₁] M}
     (h : ∀ x ∈ p, f x ∈ q) (p') :
     comap (f.restrict h) p' = comap p.subtype (comap f (map q.subtype p')) := by

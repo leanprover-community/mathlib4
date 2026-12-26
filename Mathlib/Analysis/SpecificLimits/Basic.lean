@@ -170,7 +170,7 @@ theorem Filter.Tendsto.num_atTop_iff_den_atTop {α K : Type*}
     Tendsto f l atTop ↔ Tendsto g l atTop :=
   ⟨fun hf ↦ hf.den ha hlim, fun hg ↦ hg.num ha hlim⟩
 
-/-! ### Powers -/
+/-! ## Powers -/
 
 theorem tendsto_add_one_pow_atTop_atTop_of_pos
     [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [Archimedean α] {r : α}
@@ -222,9 +222,9 @@ theorem tendsto_pow_atTop_nhdsWithin_zero_of_lt_one {𝕜 : Type*}
     ⟨tendsto_pow_atTop_nhds_zero_of_lt_one h₁.le h₂,
       tendsto_principal.2 <| Eventually.of_forall fun _ ↦ pow_pos h₁ _⟩
 
-theorem uniformity_basis_dist_pow_of_lt_one {α : Type*} [PseudoMetricSpace α] {r : ℝ} (h₀ : 0 < r)
+theorem uniformity_basis_dist_pow_of_lt_one {X : Type*} [PseudoMetricSpace X] {r : ℝ} (h₀ : 0 < r)
     (h₁ : r < 1) :
-    (uniformity α).HasBasis (fun _ : ℕ ↦ True) fun k ↦ { p : α × α | dist p.1 p.2 < r ^ k } :=
+    (uniformity X).HasBasis (fun _ : ℕ ↦ True) fun k ↦ { p : X × X | dist p.1 p.2 < r ^ k } :=
   Metric.mk_uniformity_basis (fun _ _ ↦ pow_pos h₀ _) fun _ ε0 ↦
     (exists_pow_lt_of_lt_one ε0 h₁).imp fun _ hk ↦ ⟨trivial, hk.le⟩
 
@@ -309,7 +309,7 @@ lemma ENNReal.eq_zero_of_le_mul_pow {x r : ℝ≥0∞} {ε : ℝ≥0} (hr : r < 
   rw [← mul_zero (M₀ := ℝ≥0∞) (a := ε)]
   exact Tendsto.const_mul (tendsto_pow_atTop_nhds_zero_of_lt_one hr) (Or.inr coe_ne_top)
 
-/-! ### Geometric series -/
+/-! ## Geometric series -/
 
 section Geometric
 
@@ -409,7 +409,7 @@ theorem ENNReal.tsum_geometric (r : ℝ≥0∞) : ∑' n : ℕ, r ^ n = (1 - r)�
       _ ≤ ∑ i ∈ range n, r ^ i := by gcongr; apply one_le_pow₀ hr
 
 theorem ENNReal.tsum_geometric_add_one (r : ℝ≥0∞) : ∑' n : ℕ, r ^ (n + 1) = r * (1 - r)⁻¹ := by
-  simp only [_root_.pow_succ', ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
+  simp [_root_.pow_succ', ENNReal.tsum_mul_left]
 
 lemma ENNReal.tsum_two_zpow_neg_add_one :
     ∑' m : ℕ, 2 ^ (-1 - m : ℤ) = (1 : ℝ≥0∞) := by
@@ -434,7 +434,7 @@ lemma tsum_geometric_encode_lt_top {r : ℝ≥0∞} (hr : r < 1) {ι : Type*} [E
 end Geometric
 
 /-!
-### Sequences with geometrically decaying distance in metric spaces
+## Sequences with geometrically decaying distance in metric spaces
 
 In this paragraph, we discuss sequences in metric spaces or emetric spaces for which the distance
 between two consecutive terms decays geometrically. We show that such sequences are Cauchy
@@ -461,7 +461,7 @@ include hu in
 theorem edist_le_of_edist_le_geometric_of_tendsto {a : α} (ha : Tendsto f atTop (𝓝 a)) (n : ℕ) :
     edist (f n) a ≤ C * r ^ n / (1 - r) := by
   convert edist_le_tsum_of_edist_le_of_tendsto _ hu ha _
-  simp only [pow_add, ENNReal.tsum_mul_left, ENNReal.tsum_geometric, div_eq_mul_inv, mul_assoc]
+  simp [pow_add, ENNReal.tsum_mul_left, div_eq_mul_inv, mul_assoc]
 
 include hu in
 /-- If `edist (f n) (f (n+1))` is bounded by `C * r^n`, then the distance from
@@ -512,7 +512,7 @@ include hr hu
 
 /-- If `dist (f n) (f (n+1))` is bounded by `C * r^n`, `r < 1`, then `f` is a Cauchy sequence. -/
 theorem aux_hasSum_of_le_geometric : HasSum (fun n : ℕ ↦ C * r ^ n) (C / (1 - r)) := by
-  rcases sign_cases_of_C_mul_pow_nonneg fun n ↦ dist_nonneg.trans (hu n) with (rfl | ⟨_, r₀⟩)
+  rcases sign_cases_of_C_mul_pow_nonneg fun n ↦ dist_nonneg.trans (hu n) with (rfl | ⟨-, r₀⟩)
   · simp [hasSum_zero]
   · refine HasSum.mul_left C ?_
     simpa using hasSum_geometric_of_lt_one r₀ hr
@@ -567,7 +567,7 @@ theorem dist_le_of_le_geometric_two_of_tendsto {a : α} (ha : Tendsto f atTop (�
 
 end LeGeometric
 
-/-! ### Summability tests based on comparison with geometric series -/
+/-! ## Summability tests based on comparison with geometric series -/
 
 /-- A series whose terms are bounded by the terms of a converging geometric series converges. -/
 theorem summable_one_div_pow_of_le {m : ℝ} {f : ℕ → ℕ} (hm : 1 < m) (fi : ∀ i, i ≤ f i) :
@@ -579,7 +579,7 @@ theorem summable_one_div_pow_of_le {m : ℝ} {f : ℕ → ℕ} (hm : 1 < m) (fi 
   refine (one_div_le_one_div ?_ ?_).mpr (pow_right_mono₀ hm.le (fi a)) <;>
     exact pow_pos (zero_lt_one.trans hm) _
 
-/-! ### Positive sequences with small sums on countable types -/
+/-! ## Positive sequences with small sums on countable types -/
 
 /-- For any positive `ε`, define on an encodable type a positive sequence with sum less than `ε` -/
 def posSumOfEncodable {ε : ℝ} (hε : 0 < ε) (ι) [Encodable ι] :
@@ -635,7 +635,7 @@ namespace ENNReal
 theorem exists_pos_sum_of_countable {ε : ℝ≥0∞} (hε : ε ≠ 0) (ι) [Countable ι] :
     ∃ ε' : ι → ℝ≥0, (∀ i, 0 < ε' i) ∧ (∑' i, (ε' i : ℝ≥0∞)) < ε := by
   rcases exists_between (pos_iff_ne_zero.2 hε) with ⟨r, h0r, hrε⟩
-  rcases lt_iff_exists_coe.1 hrε with ⟨x, rfl, _⟩
+  rcases lt_iff_exists_coe.1 hrε with ⟨x, rfl, -⟩
   rcases NNReal.exists_pos_sum_of_countable (coe_pos.1 h0r).ne' ι with ⟨ε', hp, c, hc, hcr⟩
   exact ⟨ε', hp, (ENNReal.tsum_coe_eq hc).symm ▸ lt_trans (coe_lt_coe.2 hcr) hrε⟩
 
@@ -658,7 +658,7 @@ theorem exists_pos_tsum_mul_lt_of_countable {ε : ℝ≥0∞} (hε : ε ≠ 0) {
 end ENNReal
 
 /-!
-### Factorial
+## Factorial
 -/
 
 theorem factorial_tendsto_atTop : Tendsto Nat.factorial atTop atTop :=
@@ -688,7 +688,7 @@ theorem tendsto_factorial_div_pow_self_atTop :
         lia)
 
 /-!
-### Ceil and floor
+## Ceil and floor
 -/
 
 section
@@ -702,7 +702,7 @@ lemma tendsto_nat_ceil_atTop {α : Type*}
     [Semiring α] [LinearOrder α] [FloorSemiring α] :
     Tendsto (fun x : α ↦ ⌈x⌉₊) atTop atTop := by
   refine Nat.ceil_mono.tendsto_atTop_atTop (fun x ↦ ⟨x, ?_⟩)
-  simp only [Nat.ceil_natCast, le_refl]
+  simp
 
 lemma tendsto_nat_floor_mul_atTop {α : Type _}
     [Semifield α] [LinearOrder α] [IsStrictOrderedRing α] [FloorSemiring α]

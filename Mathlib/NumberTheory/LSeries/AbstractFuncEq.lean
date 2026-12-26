@@ -13,7 +13,7 @@ public import Mathlib.Analysis.MellinTransform
 This file formalises a general version of an argument used to prove functional equations for
 zeta and L-functions.
 
-### FE-pairs
+## FE-pairs
 
 We define a _weak FE-pair_ to be a pair of functions `f, g` on the reals which are locally
 integrable on `(0, ∞)`, have the form "constant" + "rapidly decaying term" at `∞`, and satisfy a
@@ -36,7 +36,7 @@ respectively both have meromorphic continuation and satisfy a functional equatio
 The poles (and their residues) are explicitly given in terms of `f₀` and `g₀`; in particular, if
 `(f, g)` are a strong FE-pair, then the Mellin transforms of `f` and `g` are entire functions.
 
-### Main definitions and results
+## Main definitions and results
 
 See the sections _Main theorems on weak FE-pairs_ and
 _Main theorems on strong FE-pairs_ below.

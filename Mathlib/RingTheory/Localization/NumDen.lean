@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Localization.Integer
 
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Numerator and denominator in a localization
 
@@ -44,7 +41,7 @@ theorem exists_reduced_fraction (x : K) :
   obtain ⟨a', b', c', no_factor, rfl, rfl⟩ :=
     UniqueFactorizationMonoid.exists_reduced_factors' a b
       (mem_nonZeroDivisors_iff_ne_zero.mp b_nonzero)
-  obtain ⟨_, b'_nonzero⟩ := mul_mem_nonZeroDivisors.mp b_nonzero
+  obtain ⟨-, b'_nonzero⟩ := mul_mem_nonZeroDivisors.mp b_nonzero
   refine ⟨a', ⟨b', b'_nonzero⟩, no_factor, ?_⟩
   refine mul_left_cancel₀ (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b_nonzero) ?_
   simp only [map_mul, Algebra.smul_def] at *
@@ -118,7 +115,7 @@ theorem isUnit_den_iff (x : K) : IsUnit (den A x : A) ↔ IsLocalization.IsInteg
     apply_fun algebraMap A K
     · simp only [map_mul, h]
       rw [mul_comm, ← div_eq_iff]
-      · simp only [mk'_num_den']
+      · simp
       simp
     exact FaithfulSMul.algebraMap_injective A K
 
@@ -148,7 +145,7 @@ theorem num_den_unique (x : K) (n : A) (d : nonZeroDivisors A) (pr : IsRelPrime 
     Associated (num A x) n ∧ Associated (den A x : A) d := by
   rw [← IsFractionRing.mk'_num_den A x, IsLocalization.mk'_eq_iff_eq',
     (FaithfulSMul.algebraMap_injective _ _).eq_iff] at h
-  refine ⟨associated_of_dvd_dvd
+  exact ⟨associated_of_dvd_dvd
       ((num_den_reduced A x).dvd_of_dvd_mul_right <| h ▸ dvd_mul_right _ _)
       (pr.dvd_of_dvd_mul_right <| h ▸ dvd_mul_right _ _),
     associated_of_dvd_dvd

@@ -117,7 +117,7 @@ alias minimal_iff_forall_diff_singleton := minimal_iff_forall_erase
 
 end minimal
 
-/-! ### Interaction with big lattice/set operations -/
+/-! ## Interaction with big lattice/set operations -/
 
 section Lattice
 

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2023 Markus Himmel. All rights reserved.
+Copyright (c) 2023 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -13,7 +13,11 @@ public import Mathlib.CategoryTheory.Filtered.Basic
 A consequence of this is that if `C` is filtered and finally small, then `C` is also
 "finally filtered-small", i.e., there is a final functor from a small filtered category to `C`.
 This is occasionally useful, for example in the proof of the recognition theorem for ind-objects
-(Proposition 6.1.5 in [Kashiwara2006]).
+(Proposition 6.1.5 in {cite "Kashiwara2006"}[Kashiwara–Schapira 2006]).
+
+## References
+
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_]
 -/
 
 @[expose] public section

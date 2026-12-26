@@ -1,5 +1,8 @@
 import Mathlib.Util.AliasIn
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Tests for the `@[alias_in]` attribute without the module system -/
 
 @[alias_in Baz] def Foo.Bar.baz : Nat := 1

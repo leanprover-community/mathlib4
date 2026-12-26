@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.ExtendFrom
 public import Mathlib.Topology.Order.DenselyOrdered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about `extendFrom` in an order topology.
 -/
@@ -21,12 +18,12 @@ open Filter Set
 
 open scoped Topology
 
-variable {α β : Type*} [TopologicalSpace α] [LinearOrder α] [DenselyOrdered α] [OrderTopology α]
-  [TopologicalSpace β] {f : α → β} {a b : α} {la lb : β}
+variable {X Y : Type*} [TopologicalSpace X] [LinearOrder X] [DenselyOrdered X] [OrderTopology X]
+  [TopologicalSpace Y] {f : X → Y} {a b : X} {la lb : Y}
 
 section RegularSpace
 
-variable [RegularSpace β]
+variable [RegularSpace Y]
 
 theorem continuousOn_Icc_extendFrom_Ioo
     (hf : ContinuousOn f (Ioo a b)) (ha : Tendsto f (𝓝[>] a) (𝓝 la))
@@ -74,14 +71,14 @@ end RegularSpace
 
 section T2Space
 
-variable [T2Space β]
+variable [T2Space Y]
 
 @[to_dual eq_lim_at_right_extendFrom_Ioo]
 theorem eq_lim_at_left_extendFrom_Ioo (hab : a < b)
     (ha : Tendsto f (𝓝[>] a) (𝓝 la)) : extendFrom (Ioo a b) f a = la := by
   apply extendFrom_eq
   · rw [closure_Ioo hab.ne]
-    simp only [le_of_lt hab, left_mem_Icc]
+    simp [le_of_lt hab]
   · simpa [hab]
 
 theorem eq_lim_at_left_extendFrom_uIoo (hab : a ≠ b)

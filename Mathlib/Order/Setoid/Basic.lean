@@ -238,9 +238,12 @@ def map_of_le {s t : Setoid α} (h : s ≤ t) : Quotient s → Quotient t :=
 
 /-- The map from the quotient of the infimum of a set of setoids into the quotient
 by an element of this set. -/
-def map_sInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
+def mapSInf {S : Set (Setoid α)} {s : Setoid α} (h : s ∈ S) :
     Quotient (sInf S) → Quotient s :=
   Setoid.map_of_le fun _ _ a ↦ a s h
+
+@[deprecated (since := "2026-12-21")]
+alias map_sInf := mapSInf
 
 /-- The quotient by the trivial equivalence relation is equivalent to the original space. -/
 def quotientTrivialEquiv (s : Setoid α) (h : ∀ ⦃x y⦄, s x y → x = y) : Quotient s ≃ α where
@@ -432,7 +435,7 @@ def map (r : Setoid α) (f : α → β) : Setoid β :=
 
 theorem coe_map_of_ker_le (r : Setoid α) (f : α → β) (hf : ker f ≤ r) :
     ⇑(map r f) = Relation.Map r f f ⊔ (· = ·) := by
-  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro _ _ rfl; exact .refl _))
+  refine le_antisymm ?_ (sup_le Relation.EqvGen.rel (by rintro - - rfl; exact .refl _))
   rintro _ _ hxy
   induction hxy with
   | rel _ _ hab => exact .inl hab
@@ -460,7 +463,7 @@ theorem mapOfSurjective_eq_map (h : ker f ≤ r) (hf : Surjective f) :
 /-- Given a function `f : α → β`, an equivalence relation `r` on `β` induces an equivalence
 relation on `α` defined by '`x ≈ y` iff `f(x)` is related to `f(y)` by `r`'.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev comap (f : α → β) (r : Setoid β) : Setoid α :=
   ⟨r on f, r.iseqv.comap _⟩
 

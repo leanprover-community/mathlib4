@@ -45,8 +45,8 @@ private theorem aestronglyMeasurable_deriv_circleMap_smul {f : ℂ → E}
   have : Continuous (deriv (circleMap c R) ·) := by simp only [deriv_circleMap]; fun_prop
   exact this.aestronglyMeasurable.smul hf
 
-private theorem lipschitzOnWith_deriv_circleMap_smul {α : Type*} [PseudoEMetricSpace α]
-    {t : Set α} {g : α → E} {θ b : ℝ} (hg : LipschitzOnWith ‖b‖₊ g t) :
+private theorem lipschitzOnWith_deriv_circleMap_smul {X : Type*} [PseudoEMetricSpace X]
+    {t : Set X} {g : X → E} {θ b : ℝ} (hg : LipschitzOnWith ‖b‖₊ g t) :
     LipschitzOnWith ‖|R| * b‖₊ (fun x ↦ deriv (circleMap c R) θ • g x) t := by
   have := (lipschitzWith_smul (deriv (circleMap c R) θ)).comp_lipschitzOnWith hg
   simpa

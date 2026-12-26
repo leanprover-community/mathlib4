@@ -145,10 +145,10 @@ variable [One M] [Semigroup M] (m n : ℕ) (hn : n ≠ 0) (a : M) (ha : 1 * a = 
 include hn ha
 
 @[to_additive] theorem npowRec_add : npowRec (m + n) a = npowRec m a * npowRec n a := by
-  obtain _ | n := n; · exact (hn rfl).elim
+  obtain - | n := n; · exact (hn rfl).elim
   induction n with
-  | zero => simp only [npowRec, ha]
-  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp only [npowRec, mul_assoc]
+  | zero => simp [npowRec, ha]
+  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp [npowRec, mul_assoc]
 
 @[to_additive] theorem npowRec_succ : npowRec (n + 1) a = a * npowRec n a := by
   rw [Nat.add_comm, npowRec_add 1 n hn a ha, npowRec, npowRec, ha]
@@ -207,7 +207,7 @@ analysis](https://hal.inria.fr/hal-02463336).
 -/
 
 /-!
-### Design note on `AddMonoid` and `Monoid`
+## Design note on `AddMonoid` and `Monoid`
 
 An `AddMonoid` has a natural `ℕ`-action, defined by `n • a = a + ... + a`, that we want to declare
 as an instance as it makes it possible to use the language of linear algebra. However, there are
@@ -218,12 +218,31 @@ goes for linear maps, tensor products, and so on (and even for `ℕ` itself).
 
 To solve this issue, we embed an `ℕ`-action in the definition of an `AddMonoid` (which is by
 default equal to the naive action `a + ... + a`, but can be adjusted when needed), and declare
-a `SMul ℕ α` instance using this action. See Note [forgetful inheritance] for more
+a `SMul ℕ α` instance using this action. See {library_note}`forgetful inheritance` for more
 explanations on this pattern.
 
 For example, when we define `Polynomial R`, then we declare the `ℕ`-action to be by multiplication
 on each coefficient (using the `ℕ`-action on `R` that comes from the fact that `R` is
-an `AddMonoid`). In this way, the two natural `SMul ℕ (Polynomial ℕ)` instances are defeq.
+an `AddMonoid`). In this way, the two natural `SMul ℕ (Polynomial ℕ)` instances are defeq. This can
+be tested by writing
+```
+example : (inferInstance : AddMonoid (Polynomial ℕ)).toNSMul =
+    @NSMul.ofSMul (Polynomial ℕ) Polynomial.smulZeroClass.toSMul := by
+  with_implicit rfl
+```
+The comparison here is made using `with_implicit`, since instances are compared at implicit
+transparency. For other types, `Polynomial.smulZeroClass.toSMul` should be replaced by the generic
+`SMul` instance that gives `SMul ℕ` as a special case.
+
+When `inferInstanceAs` is used for defining the instances of a type, the `AddMonoid` instance should
+be defined after the `SMul` instance, otherwise, the two `SMul ℕ` instances will not be defeq at
+implicit transparency. In particular, when a `Module` instance is defined using `inferInstanceAs`, a
+`SMul` instance should be defined first, then `AddCommMonoid` (which extends `AddMonoid`), then
+finally the `Module` instance.
+
+Note that `@[no_expose]` should not be used for the `AddMonoid` instance of a type, especially when
+there is a generic `SMul` instance, as the defeq between the two `SMul ℕ` instances coming from
+them will not hold in downstream modules, even if it holds in the module defining these instances.
 
 The tactic `to_additive` transfers definitions and results from multiplicative monoids to additive
 monoids. To work, it has to map fields to fields. This means that we should also add corresponding
@@ -568,7 +587,7 @@ alias IsMulTorsionFree.pow_left_injective := eq_of_pow_eq_pow_of_commute
 
 /--
 An additive monoid has unique divisibility if scalar multiplication by every non-zero element
-`n : ℕ` is injective. This is the uniqueness counterpart to `DivisibleBy` which asserts existence.
+`n : ℕ` is injective. This is the uniqueness counterpart to `IsDivisibleBy` which asserts existence.
 
 `HasUniqueDiv` is stronger than `IsAddTorsionFree` for general additive monoids, but equivalent to
 it for commutative ones. Prefer using `HasUniqueDiv` for commutative additive monoids, so that
@@ -585,7 +604,7 @@ export HasUniqueDiv (nsmul_right_injective)
 
 /--
 A monoid has unique roots if exponentiation by every non-zero element `n : ℕ` is injective.
-This is the uniqueness counterpart to `RootableBy` which asserts existence.
+This is the uniqueness counterpart to `IsRootableBy` which asserts existence.
 
 `HasUniqueRoots` is stronger than `IsMulTorsionFree` for general monoids, but equivalent to it for
 commutative ones. Prefer using `HasUniqueRoots` for commutative monoids, so that typeclass-search

@@ -84,7 +84,7 @@ protected def symm (h : X ≃ₜ Y) : Y ≃ₜ X where
 theorem symm_bijective : Function.Bijective (Homeomorph.symm : (X ≃ₜ Y) → Y ≃ₜ X) :=
   Function.bijective_iff_has_inverse.mpr ⟨_, symm_symm, symm_symm⟩
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.symm_apply (h : X ≃ₜ Y) : Y → X :=
   h.symm
 
@@ -233,14 +233,14 @@ lemma image_compl (h : X ≃ₜ Y) (s : Set X) : h '' (sᶜ) = (h '' s)ᶜ :=
   h.toEquiv.image_compl s
 
 lemma isInducing (h : X ≃ₜ Y) : IsInducing h :=
-  .of_comp h.continuous h.symm.continuous <| by simp only [symm_comp_self, IsInducing.id]
+  .of_comp h.continuous h.symm.continuous <| by simp [IsInducing.id]
 
 theorem induced_eq (h : X ≃ₜ Y) : TopologicalSpace.induced h ‹_› = ‹_› :=
   h.isInducing.eq_induced.symm
 
 theorem isQuotientMap (h : X ≃ₜ Y) : IsQuotientMap h :=
   IsQuotientMap.of_comp h.symm.continuous h.continuous <| by
-    simp only [self_comp_symm, IsQuotientMap.id]
+    simp [IsQuotientMap.id]
 
 theorem coinduced_eq (h : X ≃ₜ Y) : TopologicalSpace.coinduced h ‹_› = ‹_› :=
   h.isQuotientMap.isCoinducing.eq_coinduced.symm
@@ -282,7 +282,7 @@ protected theorem isOpenQuotientMap (h : X ≃ₜ Y) : IsOpenQuotientMap h :=
 
 @[simp]
 theorem isClosed_preimage (h : X ≃ₜ Y) {s : Set Y} : IsClosed (h ⁻¹' s) ↔ IsClosed s := by
-  simp only [← isOpen_compl_iff, ← preimage_compl, isOpen_preimage]
+  simp [← isOpen_compl_iff, ← preimage_compl]
 
 @[simp]
 theorem isClosed_image (h : X ≃ₜ Y) {s : Set X} : IsClosed (h '' s) ↔ IsClosed s := by
@@ -497,12 +497,12 @@ class HomeomorphClass (F : Type*) (A B : outParam Type*)
 
 namespace Homeomorph
 
-variable {F α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [EquivLike F α β]
+variable {F X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [EquivLike F X Y]
 
-/-- Turn an element of a type `F` satisfying `HomeomorphClass F α β` into an actual
+/-- Turn an element of a type `F` satisfying `HomeomorphClass F X Y` into an actual
 `Homeomorph`. -/
-protected def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
-  { (f : α ≃ β) with
+protected def ofClass [h : HomeomorphClass F X Y] (f : F) : X ≃ₜ Y :=
+  { (f : X ≃ Y) with
     continuous_toFun := h.map_continuous f
     continuous_invFun := h.inv_continuous f }
 
@@ -510,31 +510,31 @@ protected def ofClass [h : HomeomorphClass F α β] (f : F) : α ≃ₜ β :=
 alias _root_.HomeomorphClass.toHomeomorph := Homeomorph.ofClass
 
 @[simp]
-protected theorem coe_ofClass [h : HomeomorphClass F α β] (f : F) : ⇑(Homeomorph.ofClass f) = ⇑f :=
+protected theorem coe_ofClass [h : HomeomorphClass F X Y] (f : F) : ⇑(Homeomorph.ofClass f) = ⇑f :=
   rfl
 
 @[deprecated (since := "2026-10-15")]
 protected alias _root_.HomeomorphClass.coe_coe := Homeomorph.coe_ofClass
 
-theorem ofClass_injective [HomeomorphClass F α β] :
-    Function.Injective (Homeomorph.ofClass : F → α ≃ₜ β) :=
+theorem ofClass_injective [HomeomorphClass F X Y] :
+    Function.Injective (Homeomorph.ofClass : F → X ≃ₜ Y) :=
   fun _ _ e ↦ DFunLike.ext _ _ fun a ↦ congr($e a)
 
 @[deprecated (since := "2026-10-16")]
 alias _root_.HomeomorphClass.toHomeomorph_injective := ofClass_injective
 
-instance [HomeomorphClass F α β] : ContinuousMapClass F α β where
+instance [HomeomorphClass F X Y] : ContinuousMapClass F X Y where
   map_continuous f := HomeomorphClass.map_continuous f
 
-instance : HomeomorphClass (α ≃ₜ β) α β where
+instance : HomeomorphClass (X ≃ₜ Y) X Y where
   map_continuous e := e.continuous_toFun
   inv_continuous e := e.continuous_invFun
 
-/-- Reinterpret a homeomorphism `α ≃ₜ β` as a continuous map `C(α, β)`. -/
-def toContinuousMap (f : α ≃ₜ β) : C(α, β) := .ofClass f
+/-- Reinterpret a homeomorphism `X ≃ₜ Y` as a continuous map `C(X, Y)`. -/
+def toContinuousMap (f : X ≃ₜ Y) : C(X, Y) := .ofClass f
 
 @[simp]
-lemma coe_toContinuousMap (f : α ≃ₜ β) : ⇑f.toContinuousMap = f := rfl
+lemma coe_toContinuousMap (f : X ≃ₜ Y) : ⇑f.toContinuousMap = f := rfl
 
 end Homeomorph
 

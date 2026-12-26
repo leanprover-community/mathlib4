@@ -34,7 +34,7 @@ See the doc-strings for more details.
 ## TODO
 
 * Currently, `compute_degree` does not deal correctly with some edge cases.  For instance,
-  ```lean
+  ```code lean
   example [Semiring R] : natDegree (C 0 : R[X]) = 0 := by
     compute_degree
   --  ⊢ 0 ≠ 0

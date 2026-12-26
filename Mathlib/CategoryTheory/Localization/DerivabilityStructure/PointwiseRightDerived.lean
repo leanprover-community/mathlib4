@@ -29,7 +29,7 @@ right derived functor of `F` with respect to `W₂` exists.
 
 ## References
 
-* [Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_][KahnMaltsiniotis2008]
+* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

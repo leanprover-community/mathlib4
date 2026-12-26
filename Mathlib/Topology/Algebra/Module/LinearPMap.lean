@@ -35,7 +35,7 @@ underlying spaces are normed.
 
 ## References
 
-* [J. Weidmann, _Linear Operators in Hilbert Spaces_][weidmann_linear]
+* {cite "weidmann_linear"}[J. Weidmann, _Linear Operators in Hilbert Spaces_]
 
 ## Tags
 

@@ -13,9 +13,6 @@ public import Mathlib.Order.Fin.Finset
 import Mathlib.Order.Fin.SuccAboveOrderIso
 import Mathlib.Order.Preorder.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The standard simplex
 
@@ -186,7 +183,6 @@ lemma _root_.SSet.yonedaEquiv_const {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv (const x : Δ[0] ⟶ X) = x := by
   simp [yonedaEquiv, uliftYonedaEquiv]
 
-@[simp]
 lemma _root_.SSet.yonedaEquiv_symm_zero {X : SSet.{u}} (x : X _⦋0⦌) :
     yonedaEquiv.symm x = const x := by
   apply yonedaEquiv.injective
@@ -280,7 +276,7 @@ def triangle {n : ℕ} (a b c : Fin (n + 1)) (hab : a ≤ b) (hbc : b ≤ c) : �
   rw [Fin.monotone_iff_le_succ]
   simp only [unop_op, len_mk, Fin.forall_fin_two]
   dsimp
-  simp only [*, true_and]
+  simp [*]
 
 lemma coe_triangle_down_toOrderHom {n : ℕ} (a b c : Fin (n + 1)) (hab : a ≤ b) (hbc : b ≤ c) :
     ↑(triangle a b c hab hbc).down.toOrderHom = ![a, b, c] :=
@@ -341,11 +337,13 @@ lemma yonedaEquiv_symm_naturality_left {X : SSet} {m n : SimplexCategory}
     stdSimplex.map f ≫ yonedaEquiv.symm g = yonedaEquiv.symm (X.map f.op g) := by
   rw [yonedaEquiv.eq_symm_apply, ← yonedaEquiv_naturality, yonedaEquiv.apply_symm_apply]
 
+@[reassoc]
 lemma stdSimplex.δ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n + 1⦌) (i : Fin (n + 2)) :
     stdSimplex.δ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.δ i x) :=
   yonedaEquiv_symm_naturality_left ..
 
+@[reassoc]
 lemma stdSimplex.σ_comp_yonedaEquiv_symm
     {X : SSet.{u}} {n : ℕ} (x : X _⦋n⦌) (i : Fin (n + 1)) :
     stdSimplex.σ i ≫ yonedaEquiv.symm x = yonedaEquiv.symm (X.σ i x) :=
@@ -704,7 +702,7 @@ between `Fin (d + 1)` and the corresponding subset of `Fin (n + 1)` of cardinali
       apply h
       obtain h'' | h'' := (monotone_apply x.val h'.le).lt_or_eq
       · assumption
-      · simp only [this h'', lt_self_iff_false] at h'
+      · simp [this h''] at h'
     · intro h
       exact monotone_apply _ h
 
@@ -746,7 +744,7 @@ lemma hasDimensionLT_face {n : ℕ} (S : Finset (Fin (n + 1)))
     (d : ℕ) (hd : S.card ≤ d) :
     HasDimensionLT (face.{u} S) d := by
   generalize hm : S.card = m
-  obtain _ | m := m
+  obtain - | m := m
   · obtain rfl : S = ∅ := by rwa [← Finset.card_eq_zero]
     rw [face_empty]
     infer_instance
@@ -809,8 +807,7 @@ def opIso (n : SimplexCategory) :
     ext g
     refine stdSimplex.ext _ _ (fun i ↦ ?_)
     dsimp
-    rw [stdSimplex.opObjEquiv_apply, op_map]
-    erw [Equiv.apply_symm_apply]
+    rw [stdSimplex.opObjEquiv_apply, op_map, Equiv.apply_symm_apply]
     dsimp
     rw [map_rev_map_op_apply]
     aesop)

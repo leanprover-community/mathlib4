@@ -151,6 +151,8 @@ elab (name := induction') "induction' " tgts:(Parser.Tactic.elimTarget,+)
           (generalized := fvarIds) (toClear := targetFVarIds) (toTag := toTag)
         setGoals <| (subgoals ++ result.others).toList ++ gs
 
+deprecated_syntax induction' "use `induction` instead" (since := "2026-12-18")
+
 /--
 `cases' x`, where the variable `x` has inductive type `t`, splits the main goal,
 producing one goal for each constructor of `t`, in which `x` is replaced by that constructor
@@ -210,5 +212,7 @@ elab (name := cases') "cases' " tgts:(Parser.Tactic.elimTarget,+) usingArg:((" u
       let subgoals ← ElimApp.evalNames elimInfo result.alts withArg
          (numEqs := targets.size) (toClear := targetsNew) (toTag := toTag)
       setGoals <| subgoals.toList ++ gs
+
+deprecated_syntax cases' "use `obtain`, `rcases` or `cases` instead" (since := "2026-12-18")
 
 end Mathlib.Tactic

@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.CharP.Defs
 public import Mathlib.Algebra.Order.Ring.Synonym
 
-import Mathlib.Algebra.CharZero.Defs
-
 /-!
 # Characteristic of the order type synonyms
 
@@ -20,7 +18,7 @@ public section
 
 variable {R : Type*}
 
-/-! ### Order dual -/
+/-! ## Order dual -/
 
 namespace OrderDual
 
@@ -37,7 +35,7 @@ theorem ringChar_eq [NonAssocSemiring R] : ringChar Rᵒᵈ = ringChar R :=
 
 end OrderDual
 
-/-! ### Lexicographical order -/
+/-! ## Lexicographical order -/
 
 namespace Lex
 

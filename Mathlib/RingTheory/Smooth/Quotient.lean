@@ -11,8 +11,9 @@ public import Mathlib.RingTheory.RingHom.Smooth
 /-!
 # Some lemmas about formally smooth under quotient
 
-In this file, we formalize the result [Stacks 031L] : For flat ring homomorphism `f : R →+* S`,
-`I` an ideal of `R` which is square zero, if `R ⧸ I →+* S ⧸ IS` is formally smooth, so is `f`.
+In this file, we formalize the result [Stacks 031L](https://stacks.math.columbia.edu/tag/031L) : For
+flat ring homomorphism `f : R →+* S`, `I` an ideal of `R` which is square zero, if
+`R ⧸ I →+* S ⧸ IS` is formally smooth, so is `f`.
 -/
 
 public section

@@ -19,7 +19,11 @@ import Mathlib.LinearAlgebra.LinearIndependent.Algebra
 ## Main statements
 
 * `IsLocalizedModule.lift_rank_eq`: `rank_Rₚ Mₚ = rank R M`.
-* `rank_quotient_add_rank_of_isDomain`: The **rank-nullity theorem** for commutative domains.
+* `rank_quotient_add_rank_of_isDomain`: The *rank-nullity theorem* for commutative domains.
+
+## References
+
+* {cite "cohn_1995"}[P. M. Cohn, _Skew Fields: Theory of General Division Rings_]
 -/
 
 public section
@@ -45,7 +49,7 @@ include f
 lemma IsLocalizedModule.lift_rank_eq :
     Cardinal.lift.{uM} (Module.rank R N) = Cardinal.lift.{uN} (Module.rank R M) := by
   cases subsingleton_or_nontrivial R
-  · simp only [rank_subsingleton, lift_one]
+  · simp
   apply le_antisymm <;>
     rw [Module.rank_def, lift_iSup bddAbove_of_small] <;>
     apply ciSup_le' <;>
@@ -65,7 +69,7 @@ lemma IsLocalizedModule.rank_eq {N : Type uM} [AddCommGroup N] [Module R N] (f :
 
 lemma IsLocalization.rank_eq : Module.rank S N = Module.rank R N := by
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R S).codomain_trivial; simp only [rank_subsingleton]
+  · have := (algebraMap R S).codomain_trivial; simp
   have inj := IsLocalization.injective S hp
   apply le_antisymm <;> (rw [Module.rank_def]; apply ciSup_le'; intro ⟨s, hs⟩)
   · have := (faithfulSMul_iff_algebraMap_injective R S).mpr inj
@@ -171,7 +175,7 @@ theorem exists_set_linearIndependent_of_isDomain [IsDomain R] :
     IsLocalization.rank_eq (FractionRing R) R⁰ le_rfl,
     IsLocalizedModule.lift_rank_eq R⁰ (LocalizedModule.mkLinearMap R⁰ M) le_rfl]
 
-/-- The **rank-nullity theorem** for commutative domains. Also see `rank_quotient_add_rank`. -/
+/-- The *rank-nullity theorem* for commutative domains. Also see `rank_quotient_add_rank`. -/
 theorem rank_quotient_add_rank_of_isDomain [IsDomain R] (M' : Submodule R M) :
     Module.rank R (M ⧸ M') + Module.rank R M' = Module.rank R M := by
   apply lift_injective.{max uR uM}
@@ -240,7 +244,7 @@ theorem lift_rank_eq :
   have inj := FaithfulSMul.algebraMap_injective R T
   have := inj.noZeroDivisors _ (map_zero _) (map_mul _)
   cases subsingleton_or_nontrivial R
-  · have := (algebraMap R T).codomain_trivial; simp only [rank_subsingleton, lift_one]
+  · have := (algebraMap R T).codomain_trivial; simp
   have := (isDomain_iff_noZeroDivisors_and_nontrivial T).mpr
     ⟨‹_›, (FaithfulSMul.algebraMap_injective R T).nontrivial⟩
   let FR := FractionRing R
@@ -251,7 +255,7 @@ theorem lift_rank_eq :
   let _ : Algebra FT (FR ⊗[R] FT) := Algebra.TensorProduct.rightAlgebra
   let _ := isLocalizedModule_iff_isLocalization.mp this |>.atUnits _ _ ?_ |>.symm.isField
     (Field.toIsField FT) |>.toField
-  on_goal 2 => rintro _ ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
+  on_goal 2 => rintro - ⟨_, mem, rfl⟩; exact (map_ne_zero_of_mem_nonZeroDivisors _ inj mem).isUnit
   have := bc.comp_iff.2 ((isLocalizedModule_iff_isBaseChange T⁰ FT g).1 inferInstance)
   rw [← lift_inj.{_, max uT uP}, lift_lift, lift_lift, ← lift_lift.{max uT uP, uM},
     ← IsLocalizedModule.lift_rank_eq T⁰ g le_rfl, lift_lift, ← lift_lift.{uM},
@@ -275,7 +279,7 @@ section Ring
 variable {R} [Ring R] [IsDomain R]
 
 /-- A domain that is not (left) Ore is of infinite rank.
-See [cohn_1995] Proposition 1.3.6 -/
+See {cite "cohn_1995"}[Cohn 1995], Proposition 1.3.6 -/
 lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R⁰)) :
     ℵ₀ ≤ Module.rank R R := by
   rw [← not_nonempty_iff, OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors] at hS
@@ -303,7 +307,7 @@ lemma aleph0_le_rank_of_isEmpty_oreSet (hS : IsEmpty (OreLocalization.OreSet R�
     have := mul_right_cancel₀ (mem_nonZeroDivisors_iff_ne_zero.mp (s ^ x).prop) hg
     exact (h _ ⟨(g 0), mem_nonZeroDivisors_iff_ne_zero.mpr (by simpa)⟩ this.symm).elim
 
--- TODO: Upgrade this to an iff. See [lam_1999] Exercise 10.21
+-- TODO: Upgrade this to an iff. See [lam1999] Exercise 10.21
 lemma nonempty_oreSet_of_strongRankCondition [StrongRankCondition R] :
     Nonempty (OreLocalization.OreSet R⁰) := by
   by_contra! h

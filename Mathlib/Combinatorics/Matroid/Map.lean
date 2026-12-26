@@ -70,18 +70,20 @@ we define `mapEmbedding` and `mapEquiv` separately from `map`.
 ## Notes
 
 For finite matroids, both maps and comaps are a special case of a construction of
-Perfect [perfect1969matroid] in which a matroid structure can be transported across an arbitrary
-bipartite graph that may not correspond to a function at all (See [oxley2011], Theorem 11.2.12).
-It would have been nice to use this more general construction as a basis for the definition
-of both `Matroid.map` and `Matroid.comap`.
+Perfect ({cite "perfect1969matroid"}[Perfect 1969]) in which a
+matroid structure can be transported across an arbitrary bipartite graph that may not correspond to
+a function at all (See {cite "oxley2011"}[Oxley 2011], Theorem 11.2.12). It would have
+been nice to use this more general construction as a basis for the definition of both `Matroid.map`
+and `Matroid.comap`.
 
 Unfortunately, we can't do this, because the construction doesn't extend to infinite matroids.
 Specifically, if `M₁` and `M₂` are matroids on the same type `α`,
 and `f` is the natural function from `α ⊕ α` to `α`,
 then the images under `f` of the independent sets of the direct sum `M₁ ⊕ M₂` are
 the independent sets of a matroid if and only if the union of `M₁` and `M₂` is a matroid,
-and unions do not exist for some pairs of infinite matroids: see [aignerhorev2012infinite].
-For this reason, `Matroid.map` requires injectivity to be well-defined in general.
+and unions do not exist for some pairs of infinite matroids: see
+{cite "aignerhorev2012infinite"}[Aigner-Horev–Carmesin–Fröhlich 2012]. For
+this reason, `Matroid.map` requires injectivity to be well-defined in general.
 
 ## TODO
 
@@ -90,9 +92,10 @@ For this reason, `Matroid.map` requires injectivity to be well-defined in genera
 
 ## References
 
-* [E. Aigner-Horev, J. Carmesin, J. Fröhlich, Infinite Matroid Union][aignerhorev2012infinite]
-* [H. Perfect, Independence Spaces and Combinatorial Problems][perfect1969matroid]
-* [J. Oxley, Matroid Theory][oxley2011]
+* {cite "aignerhorev2012infinite"}[E. Aigner-Horev, J. Carmesin, J.-O. Fröhlich,
+  _Infinite Matroid Union_]
+* {cite "perfect1969matroid"}[H. Perfect, _Independence Spaces and Combinatorial Problems_]
+* {cite "oxley2011"}[J. Oxley, _Matroid Theory_]
 -/
 
 @[expose] public section
@@ -397,7 +400,7 @@ lemma map_image_isBase_iff {hf} {B : Set α} (hB : B ⊆ M.E) :
 lemma IsBasis.map {X : Set α} (hIX : M.IsBasis I X) {f : α → β} (hf) :
     (M.map f hf).IsBasis (f '' I) (f '' X) := by
   refine (hIX.indep.map f hf).isBasis_of_forall_insert (image_mono hIX.subset) ?_
-  rintro _ ⟨⟨e, he, rfl⟩, he'⟩
+  rintro - ⟨⟨e, he, rfl⟩, he'⟩
   have hss := insert_subset (hIX.subset_ground he) hIX.indep.subset_ground
   rw [← not_indep_iff (by simpa using image_mono hss)]
   simp only [map_indep_iff, not_exists, not_and]

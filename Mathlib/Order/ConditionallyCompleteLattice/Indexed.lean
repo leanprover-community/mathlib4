@@ -262,14 +262,14 @@ lemma ciSup_image {ι ι' : Type*} {s : Set ι} {f : ι → ι'} {g : ι' → α
 theorem le_ciSup_ciSup_eq_left {b : β} {f : ∀ x : β, x = b → α} :
     f b rfl ≤ ⨆ x, ⨆ h : x = b, f x h := by
   refine le_ciSup₂ (f := f) ⟨f b rfl, ?_⟩ b rfl
-  rintro a ⟨_, ⟨b, rfl⟩, ⟨rfl, rfl⟩⟩
+  rintro a ⟨-, ⟨b, rfl⟩, ⟨rfl, rfl⟩⟩
   rfl
 
 @[to_dual ciInf_ciInf_eq_right_le]
 theorem le_ciSup_ciSup_eq_right {b : β} {f : ∀ x : β, b = x → α} :
     f b rfl ≤ ⨆ x, ⨆ h : b = x, f x h := by
   refine le_ciSup₂ ⟨f b rfl, ?_⟩ b rfl
-  rintro a ⟨_, ⟨b, rfl⟩, ⟨rfl, rfl⟩⟩
+  rintro a ⟨-, ⟨b, rfl⟩, ⟨rfl, rfl⟩⟩
   rfl
 
 /-- Note that equality need not hold: consider `ι := Bool, p := (·), α := ℤ, f := fun _ ↦ -1`,
@@ -279,7 +279,7 @@ theorem ciSup_exists_le {p : ι → Prop} {f : Exists p → α} : ⨆ ih, f ih �
   by_cases! h : Exists p
   · have : Nonempty <| Exists p := ⟨h⟩
     refine ciSup_le fun ⟨i, hi⟩ ↦ le_ciSup₂ (f := fun _ _ ↦ _) ⟨f ⟨i, hi⟩, ?_⟩ i hi
-    rintro _ ⟨_, ⟨j, rfl⟩, ⟨hj, rfl⟩⟩
+    rintro - ⟨-, ⟨j, rfl⟩, ⟨hj, rfl⟩⟩
     rfl
   · cases isEmpty_or_nonempty ι <;>
       simp [h, iSup_of_empty', ciSup_const]
@@ -374,7 +374,7 @@ lemma ciInf_eq_iff [Nonempty ι] (f : ι → α) (n : α) :
 end ConditionallyCompleteLinearOrder
 
 /-!
-### Lemmas about a conditionally complete linear order with bottom element
+## Lemmas about a conditionally complete linear order with bottom element
 
 In this case we have `Sup ∅ = ⊥`, so we can drop some `Nonempty`/`Set.Nonempty` assumptions.
 -/
@@ -390,8 +390,10 @@ theorem ciSup_of_empty [IsEmpty ι] (f : ι → α) : ⨆ i, f i = ⊥ := iSup_o
 theorem ciSup_false (f : False → α) : ⨆ i, f i = ⊥ :=
   iSup_of_empty f
 
-theorem le_ciSup_iff' {s : ι → α} {a : α} (h : BddAbove (range s)) :
+theorem le_ciSup_iff {s : ι → α} {a : α} (h : BddAbove (range s)) :
     a ≤ iSup s ↔ ∀ b, (∀ i, s i ≤ b) → a ≤ b := by simp [iSup, h, le_csSup_iff', upperBounds]
+
+@[deprecated (since := "2026-11-23")] alias le_ciSup_iff' := le_ciSup_iff
 
 theorem le_ciInf_iff' [Nonempty ι] {f : ι → α} {a : α} : a ≤ iInf f ↔ ∀ i, a ≤ f i :=
   le_ciInf_iff (OrderBot.bddBelow _)

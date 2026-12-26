@@ -24,7 +24,7 @@ lattice factors through it.
 
 * Make the `to_dual` tactic work so that some lemmas are created automatically, eg
   `DedekindCut.le_principal_iff` from `DedekindCut.principal_le_iff`.
-  See [https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3328958630]
+  See {url}`https://github.com/leanprover-community/mathlib4/pull/37939#discussion_r3328958630`
 
 ## Tags
 
@@ -38,7 +38,7 @@ open Concept Set
 variable {α β : Type*}
 
 variable (α) in
-/-- The **Dedekind-MacNeille completion** of a partial order is the smallest complete lattice that
+/-- The *Dedekind-MacNeille completion* of a partial order is the smallest complete lattice that
 contains it. We define here the type of Dedekind cuts of `α` as the `Concept` lattice of the `≤`
 relation of `α`.
 
@@ -105,13 +105,13 @@ theorem lowerBounds_right (A : DedekindCut α) : lowerBounds A.right = A.left :=
 
 theorem image_left_subset_lowerBounds {f : α → β} (hf : Monotone f)
     (A : DedekindCut α) : f '' A.left ⊆ lowerBounds (f '' A.right) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact hf <| rel_extent_intent hx hy
 
 @[to_dual existing]
 theorem image_right_subset_upperBounds {f : α → β} (hf : Monotone f)
     (A : DedekindCut α) : f '' A.right ⊆ upperBounds (f '' A.left) := by
-  rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
+  rintro - ⟨x, hx, rfl⟩ - ⟨y, hy, rfl⟩
   exact hf <| rel_extent_intent hy hx
 
 /-- Convert an element into its Dedekind cut (`Iic a`, `Ici a`). This map is order-preserving,
@@ -195,7 +195,7 @@ theorem principal_sSup_left (A : DedekindCut α) : principal (sSup A.left) = A :
 /-- Any order embedding `β ↪o α` into a complete lattice `α` factors through `DedekindCut β`.
 
 This map is defined so that `factorEmbedding f A = sSup (f '' A.left)`. Although the construction
-`factorEmbedding f A = sInf (f '' A.right)` would also work, these do **not** in general give equal
+`factorEmbedding f A = sInf (f '' A.right)` would also work, these do *not* in general give equal
 embeddings. -/
 def factorEmbedding (f : β ↪o α) : DedekindCut β ↪o α :=
   .ofMapLEIff (fun A ↦ sSup (f '' A.left)) <| by
@@ -226,7 +226,7 @@ theorem principalEmbedding_trans_factorEmbedding (f : β ↪o α) :
 
 /-- `DedekindCut.principal` as an `OrderIso`.
 
-This provides the second half of the **fundamental theorem of concept lattices**: every complete
+This provides the second half of the *fundamental theorem of concept lattices*: every complete
 lattice is isomorphic to a concept lattice (its own Dedekind completion).
 
 See `Concept.instCompleteLattice` for the first half. -/

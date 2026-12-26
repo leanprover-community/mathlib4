@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Convex.Extreme
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Faces of pointed cones
 
@@ -159,7 +156,7 @@ protected theorem map (f : M →ₗ[R] N) (hf : Function.Injective f) (hF : F.Is
     (F.map f).IsFaceOf (C.map f) where
   le := map_mono hF.le
   mem_of_smul_add_mem := by
-    rintro _ _ a ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩ ha ⟨z, hz₁, hz₂⟩
+    rintro - - a ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩ ha ⟨z, hz₁, hz₂⟩
     dsimp at hz₂
     rw [← map_smul, ← map_add] at hz₂
     exact ⟨x, hF.mem_of_smul_add_mem hx hy ha (hf hz₂ ▸ hz₁), rfl⟩

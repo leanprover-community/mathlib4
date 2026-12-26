@@ -6,7 +6,6 @@ Authors: Alexander Bentkamp, Mohanad Ahmed
 module
 
 public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-!
 # Spectrum of positive (semi)definite matrices

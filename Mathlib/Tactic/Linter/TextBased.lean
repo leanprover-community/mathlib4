@@ -49,7 +49,7 @@ inductive StyleError where
   /-- The bare string "Adaptation note" (or variants thereof):
   instead, the `#adaptation_note` command should be used. -/
   | adaptationNote
-  /-- A line ends with windows line endings (\r\n) instead of unix ones (\n). -/
+  /-- A line ends with windows line endings (`\r\n`) instead of unix ones (`\n`). -/
   | windowsLineEnding
   /-- A line contains a space before a semicolon -/
   | semicolon
@@ -551,7 +551,7 @@ Also verify that module names contain no forbidden characters such as `*`, `?` (
 `!` (forbidden on Nix OS), `.` (might result from confusion with a module name)
 or `'` (causes shell escaping issues in scripts).
 
-Source: https://learn.microsoft.com/en-gb/windows/win32/fileio/naming-a-file.
+Source: {url}`https://learn.microsoft.com/en-gb/windows/win32/fileio/naming-a-file`.
 Return the number of module names violating this rule.
 -/
 public def modulesOSForbidden (opts : LinterOptions) (modules : Array Lean.Name) : IO Nat := do

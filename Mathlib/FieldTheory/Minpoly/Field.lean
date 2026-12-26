@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Minimal polynomials on an algebra over a field
 
@@ -69,7 +66,7 @@ See also `minpoly.isIntegrallyClosed_dvd` which relaxes the assumptions on `A` i
 stronger assumptions on `B`. -/
 theorem dvd {p : A[X]} (hp : Polynomial.aeval x p = 0) : minpoly A x ∣ p := by
   by_cases hp0 : p = 0
-  · simp only [hp0, dvd_zero]
+  · simp [hp0]
   have hx : IsIntegral A x := IsAlgebraic.isIntegral ⟨p, hp0, hp⟩
   rw [← modByMonic_eq_zero_iff_dvd (monic hx)]
   by_contra hnz
@@ -127,9 +124,9 @@ theorem map_algebraMap {F E A : Type*} [Field F] [Field E] [CommRing A]
 stronger assumptions on `B`. -/
 @[simp]
 lemma ker_aeval_eq_span_minpoly :
-    RingHom.ker (RingHomClass.toRingHom <| Polynomial.aeval x) = A[X] ∙ minpoly A x := by
+    (Polynomial.aeval x).ker = A[X] ∙ minpoly A x := by
   ext p
-  simp_rw [RingHom.mem_ker, RingHom.coe_coe, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
+  simp_rw [RingHom.mem_ker, AlgHom.coe_toRingHom, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
     dvd_iff_exists_eq_mul_left, smul_eq_mul, eq_comm (a := p)]
 
 variable {A x}
@@ -204,14 +201,14 @@ theorem neg {B : Type*} [Ring B] [Algebra A B] (x : B) :
       have H := minpoly.min A x qmo.neg_one_pow_natDegree_mul_comp_neg_X this
       simp_all
   · rw [minpoly.eq_zero hx, minpoly.eq_zero, zero_comp]
-    · simp only [natDegree_zero, pow_zero, mul_zero]
+    · simp
     · exact IsIntegral.neg_iff.not.mpr hx
 
 theorem map_eq_of_equiv_equiv {R S T : Type*} [CommRing R] [IsDomain R] [Ring S] [Ring T]
     [IsDomain S] [IsDomain T] [Algebra R S] [Algebra A T] [Algebra.IsIntegral R S]
     {f : R ≃+* A} {g : S ≃+* T}
-    (hcomp : (algebraMap A T).comp f = (g : S →+* T).comp (algebraMap R S)) (x : S) :
-    map f (minpoly R x) = minpoly A (g x) := by
+    (hcomp : (algebraMap A T).comp f.toRingHom = g.toRingHom.comp (algebraMap R S)) (x : S) :
+    map f.toRingHom (minpoly R x) = minpoly A (g x) := by
   refine minpoly.eq_of_irreducible_of_monic ?_ ?_ ?_
   · rw [← mapEquiv_apply, MulEquiv.irreducible_iff]
     exact minpoly.irreducible (Algebra.IsIntegral.isIntegral x)

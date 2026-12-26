@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Being an isomorphism is local at the target
 -/
@@ -27,7 +24,7 @@ lemma isIso_iff_isOpenImmersion_and_surjective {X Y : Scheme.{u}} (f : X ⟶ Y) 
   rw [surjective_iff, ← TopCat.epi_iff_surjective, isIso_iff_isOpenImmersion_and_epi_base]
 
 lemma isomorphisms_eq_isOpenImmersion_inf_surjective :
-    isomorphisms Scheme = (@IsOpenImmersion ⊓ @Surjective : MorphismProperty Scheme) := by
+    isomorphisms Scheme = @IsOpenImmersion ⊓ surjective := by
   ext
   rw [isomorphisms.iff, isIso_iff_isOpenImmersion_and_surjective]
   rfl

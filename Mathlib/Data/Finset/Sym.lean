@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Multiset.Sym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric powers of a finset
 
@@ -237,7 +234,7 @@ theorem sym_eq_empty : s.sym n = ∅ ↔ n ≠ 0 ∧ s = ∅ := by
   cases n
   · simp
   · refine ⟨fun h ↦ ⟨Nat.succ_ne_zero _, eq_empty_of_sym_eq_empty h⟩, ?_⟩
-    rintro ⟨_, rfl⟩
+    rintro ⟨-, rfl⟩
     exact sym_empty _
 
 @[simp]

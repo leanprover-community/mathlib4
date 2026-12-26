@@ -6,6 +6,9 @@ Authors: Lenny Taelman
 module
 import Mathlib.Tactic.TautoSet
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 variable {α : Type} {A B C D E : Set α}
 
 example (h : B ∪ C ⊆ A ∪ A) : B ⊆ A := by tauto_set

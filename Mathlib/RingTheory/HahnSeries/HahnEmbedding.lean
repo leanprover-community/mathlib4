@@ -21,7 +21,7 @@ Archimedean classes of the group. The theorem is stated as `hahnEmbedding_isOrde
 
 ## References
 
-* [A. H. Clifford, _Note on Hahn’s theorem on ordered Abelian groups._][clifford1954]
+* {cite "clifford1954"}[A. H. Clifford, _Note on Hahn’s theorem on ordered Abelian groups._]
 -/
 
 public section

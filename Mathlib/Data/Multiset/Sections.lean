@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Multiset.Bind
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sections of a multiset
 -/
@@ -59,7 +56,7 @@ theorem sections_add (s t : Multiset (Multiset α)) :
 theorem mem_sections {s : Multiset (Multiset α)} :
     ∀ {a}, a ∈ Sections s ↔ s.Rel (fun s a => a ∈ s) a := by
   induction s using Multiset.induction_on with
-  | empty => simp
+  | zero => simp
   | cons _ _ ih => simp [ih, rel_cons_left, eq_comm]
 
 theorem card_sections {s : Multiset (Multiset α)} : card (Sections s) = prod (s.map card) :=

@@ -29,7 +29,7 @@ section Monoid
 variable [Monoid G] [ContinuousMul G]
 
 /-!
-### Convolution of a measure and a function
+## Convolution of a measure and a function
 
 When `G` has a continuous multiplication law, we can define the convolution of a measure with a
 function.
@@ -88,7 +88,7 @@ section LocallyCompact
 variable [LocallyCompactSpace G]
 
 /-!
-### Convolution of two measures
+## Convolution of two measures
 -/
 @[simps! (isSimp := false)]
 instance : Mul D(G, R) where

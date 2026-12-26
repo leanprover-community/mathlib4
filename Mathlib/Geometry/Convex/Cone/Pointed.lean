@@ -17,6 +17,10 @@ A _pointed cone_ is defined to be a submodule of a module where the scalars are 
 nonnegative. This is equivalent to saying that, as a set, a pointed cone is a convex cone which
 contains `0`. This is a bundled version of `ConvexCone.Pointed`. We choose the submodule definition
 as it allows us to use the `Module` API to work with convex cones.
+
+We plan to change the definition of `ConvexCone` to a submodule over the non-negative scalars,
+which is the current definition of `PointedCone`. Usages of `ConvexCone` are being deprecated
+in favour of `PointedCone` in advance of a rename, and no new ones should be added.
 -/
 
 @[expose] public section
@@ -147,7 +151,7 @@ def _root_.ConvexCone.toPointedCone (C : ConvexCone R E) (hC : C.Pointed) : Poin
       convert hC
       simp [← hzero]
     · apply ConvexCone.smul_mem
-      · convert hpos
+      · exact hpos
       · exact hx
 
 @[simp]
@@ -201,8 +205,8 @@ lemma mem_hull_set {s : Set E} : x ∈ hull R s ↔
   rw [mem_span_set]
   constructor
   · rintro ⟨c, hc, rfl⟩
-    exact ⟨⟨c.support, Subtype.val ∘ c, by simp [← Subtype.val_inj]⟩, hc,
-      fun y ↦ (c y).property, rfl⟩
+    exact ⟨⟨c.support, Nonneg.val ∘ c, by simp [← Nonneg.val_inj]⟩, hc,
+      fun y ↦ (c y).val_nonneg, rfl⟩
   · rintro ⟨c, hc, hc₀, rfl⟩
     exact ⟨⟨c.support, fun y ↦ ⟨c y, hc₀ _⟩, by simp⟩, hc, rfl⟩
 
@@ -223,7 +227,7 @@ meta def hull.unexpander : Lean.PrettyPrinter.Unexpander
 lemma mem_hull_singleton {x y : E} :
     y ∈ R ∙₊ x ↔ ∃ r : R, 0 ≤ r ∧ r • x = y := by
   rw [mem_span_singleton]
-  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.val, r.property, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
+  exact ⟨fun ⟨r, hr⟩ ↦ ⟨r.val, r.val_nonneg, hr⟩, fun ⟨r, hr0, hr⟩ ↦ ⟨⟨r, hr0⟩, hr⟩⟩
 
 theorem le_hull_singleton_iff {C : PointedCone R E} {x : E} :
     C ≤ R ∙₊ x ↔ ∀ y ∈ C, ∃ r : R, 0 ≤ r ∧ r • x = y := by
@@ -295,28 +299,40 @@ theorem mem_comap {f : E →ₗ[R] F} {C : PointedCone R F} {x : E} : x ∈ C.co
 
 end Maps
 
-section PositiveCone
+section Nonneg
 
 variable (R E)
 variable [Semiring R] [PartialOrder R] [IsOrderedRing R]
 variable [AddCommMonoid E] [PartialOrder E] [IsOrderedAddMonoid E] [Module R E] [PosSMulMono R E]
 
-/-- The positive cone is the pointed cone formed by the set of nonnegative elements in an ordered
-module. -/
+/-- The pointed cone of nonnegative elements in an ordered module. This is also known as *positive
+cone* in the literature, but we use `nonneg` for consistency with other cone types. -/
 @[simps!]
-def positive : PointedCone R E where
+def nonneg : PointedCone R E where
   __ := AddSubmonoid.nonneg E
-  smul_mem' c _ hx := by simpa using smul_nonneg c.property hx
+  smul_mem' c _ hx := by simpa using smul_nonneg c.val_nonneg hx
+
+@[deprecated (since := "2026-12-08")]
+alias positive := nonneg
+
+@[deprecated (since := "2026-12-08")]
+alias coe_positive := coe_nonneg
 
 @[simp]
-theorem mem_positive {x : E} : x ∈ positive R E ↔ 0 ≤ x :=
+theorem mem_nonneg {x : E} : x ∈ nonneg R E ↔ 0 ≤ x :=
   Iff.rfl
 
+@[deprecated (since := "2026-12-08")]
+alias mem_positive := mem_nonneg
+
 @[simp, norm_cast]
-theorem toConvexCone_positive : ↑(positive R E) = ConvexCone.positive R E :=
+theorem toConvexCone_nonneg : ↑(nonneg R E) = ConvexCone.nonneg R E :=
   rfl
 
-end PositiveCone
+@[deprecated (since := "2026-12-08")]
+alias toConvexCone_positive := toConvexCone_nonneg
+
+end Nonneg
 
 section AddCommGroup
 

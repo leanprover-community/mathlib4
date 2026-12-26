@@ -38,29 +38,29 @@ section Uniformity
 
 open scoped Uniformity
 
-variable {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetricSpace β]
-variable {K₁ K₂ : ℝ≥0} {f : α → β}
+variable {X Y : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+variable {K₁ K₂ : ℝ≥0} {f : X → Y}
 
 /--
-If `f : α → β` is bilipschitz, then the pullback of the uniformity on `β` through `f` agrees
-with the uniformity on `α`.
+If `f : X → Y` is bilipschitz, then the pullback of the uniformity on `Y` through `f` agrees
+with the uniformity on `X`.
 
 This can be used to provide the replacement equality when applying
 `PseudoMetricSpace.replaceUniformity`, which can be useful when following the forgetful inheritance
 pattern when creating type synonyms.
 
-Important Note: if `α` is some synonym of a type `β` (at default transparency), and `f : α ≃ β` is
+Important Note: if `X` is some synonym of a type `Y` (at default transparency), and `f : X ≃ Y` is
 some bilipschitz equivalence, then instead of writing:
 ```
-instance : UniformSpace α := inferInstanceAs (UniformSpace β)
+instance : UniformSpace X := inferInstanceAs (UniformSpace Y)
 ```
 Users should instead write something like:
 ```
-instance : UniformSpace α := (inferInstance : UniformSpace β).comap f
+instance : UniformSpace X := (inferInstance : UniformSpace Y).comap f
 ```
-in order to avoid abuse of the definitional equality `α := β`. -/
+in order to avoid abuse of the definitional equality `X := Y`. -/
 lemma uniformity_eq_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f) :
-    𝓤[(inferInstance : UniformSpace β).comap f] = 𝓤 α :=
+    𝓤[(inferInstance : UniformSpace Y).comap f] = 𝓤 X :=
   hf₁.isUniformInducing hf₂.uniformContinuous |>.comap_uniformity
 
 end Uniformity
@@ -69,34 +69,34 @@ section Bornology
 
 open Bornology Filter
 
-variable {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-variable {K₁ K₂ : ℝ≥0} {f : α → β}
+variable {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+variable {K₁ K₂ : ℝ≥0} {f : X → Y}
 
-/-- If `f : α → β` is bilipschitz, then the pullback of the bornology on `β` through `f` agrees
-with the bornology on `α`. -/
+/-- If `f : X → Y` is bilipschitz, then the pullback of the bornology on `Y` through `f` agrees
+with the bornology on `X`. -/
 lemma bornology_eq_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f) :
-    @cobounded _ (induced f) = cobounded α :=
+    @cobounded _ (induced f) = cobounded X :=
   le_antisymm hf₂.comap_cobounded_le hf₁.tendsto_cobounded.le_comap
 
-/-- If `f : α → β` is bilipschitz, then the pullback of the bornology on `β` through `f` agrees
-with the bornology on `α`.
+/-- If `f : X → Y` is bilipschitz, then the pullback of the bornology on `Y` through `f` agrees
+with the bornology on `X`.
 
 This can be used to provide the replacement equality when applying
 `PseudoMetricSpace.replaceBornology`, which can be useful when following the forgetful inheritance
 pattern when creating type synonyms.
 
-Important Note: if `α` is some synonym of a type `β` (at default transparency), and `f : α ≃ β` is
+Important Note: if `X` is some synonym of a type `Y` (at default transparency), and `f : X ≃ Y` is
 some bilipschitz equivalence, then instead of writing:
 ```
-instance : Bornology α := inferInstanceAs (Bornology β)
+instance : Bornology X := inferInstanceAs (Bornology Y)
 ```
 Users should instead write something like:
 ```
-instance : Bornology α := Bornology.induced (f : α → β)
+instance : Bornology X := Bornology.induced (f : X → Y)
 ```
-in order to avoid abuse of the definitional equality `α := β`. -/
+in order to avoid abuse of the definitional equality `X := Y`. -/
 lemma isBounded_iff_of_bilipschitz (hf₁ : AntilipschitzWith K₁ f) (hf₂ : LipschitzWith K₂ f)
-    (s : Set α) : @IsBounded _ (induced f) s ↔ Bornology.IsBounded s :=
+    (s : Set X) : @IsBounded _ (induced f) s ↔ Bornology.IsBounded s :=
   Filter.ext_iff.1 (bornology_eq_of_bilipschitz hf₁ hf₂) (sᶜ)
 
 end Bornology

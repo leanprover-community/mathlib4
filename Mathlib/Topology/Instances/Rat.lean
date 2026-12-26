@@ -8,13 +8,13 @@ module
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.Module.Rat
 public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.Algebra.Order.Nonneg
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Instances.Nat
 
-import Mathlib.Algebra.Order.Ring.NNRat
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Topology on the rational numbers
@@ -112,9 +112,6 @@ end Rat
 
 namespace NNRat
 
-instance : MetricSpace ℚ≥0 :=
-  inferInstanceAs <| MetricSpace (Subtype _)
-
 set_option linter.style.whitespace false in -- linter false positive
 @[simp ←, push_cast]
 lemma dist_eq (p q : ℚ≥0) : dist p q = dist (p : ℚ) (q : ℚ) := rfl
@@ -125,13 +122,6 @@ lemma nnDist_eq (p q : ℚ≥0) : nnDist p q = nnDist (p : ℚ) (q : ℚ) := rfl
 
 @[deprecated (since := "2026-11-07")] alias nndist_eq := nnDist_eq
 
-instance : IsTopologicalSemiring ℚ≥0 where
-  toContinuousAdd := continuousAdd_induced Nonneg.coeRingHom
-  toContinuousMul := continuousMul_induced Nonneg.coeRingHom
-
-instance : ContinuousSub ℚ≥0 := ⟨Continuous.subtype_mk (by fun_prop) _⟩
-
-instance : OrderTopology ℚ≥0 := orderTopology_of_ordConnected (t := Set.Ici 0)
 instance : ContinuousInv₀ ℚ≥0 := inferInstance
 
 -- Special case of `IsBoundedSMul.continuousSMul` but this shortcut instance reduces dependencies
@@ -145,6 +135,6 @@ instance {R : Type*} [TopologicalSpace R] [MulAction ℚ R] [MulAction ℚ≥0 R
     fun_prop
 
 instance : ContinuousSMul ℚ≥0 NNReal where
-  continuous_smul := Continuous.subtype_mk (by fun_prop) _
+  continuous_smul := Continuous.nonnegMk (by fun_prop) _
 
 end NNRat

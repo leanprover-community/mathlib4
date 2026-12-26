@@ -21,7 +21,7 @@ open Nat
 
 namespace Int
 
-/-! #### Units -/
+/-! ## Units -/
 
 variable {u v : ℤ}
 

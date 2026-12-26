@@ -9,9 +9,6 @@ public import Mathlib.Data.PNat.Prime
 
 import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euclidean algorithm for ℕ
 
@@ -145,7 +142,7 @@ theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   let ⟨wp, x, y, zp, ap, bp⟩ := u
   constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
     simp only [← coe_inj, mul_coe, mk_coe] at *
-  · simp_all [← h]; ring
+  · simp [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,
       Nat.add_right_cancel_iff] at h
     rw [← h]; ring
@@ -241,7 +238,7 @@ theorem start_v (a b : ℕ+) : (start a b).v = ⟨a, b⟩ := by
   have := b.pos
   #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
   we need to re-enable model-based theory combination in `lia` for this to go through. -/
-  lia +mbtc
+  lia +mbtc -filterFacts
 
 /-- `finish` happens when the reducing process ends. -/
 def finish : XgcdType :=
@@ -446,7 +443,7 @@ theorem gcd_props :
   grind
 
 theorem gcd_eq : gcdD a b = gcd a b := by
-  rcases gcd_props a b with ⟨_, h₁, h₂, _, _, h₅, _⟩
+  rcases gcd_props a b with ⟨-, h₁, h₂, -, -, h₅, -⟩
   apply dvd_antisymm
   · apply dvd_gcd
     · exact Dvd.intro (gcdA' a b) (h₁.trans (mul_comm _ _)).symm

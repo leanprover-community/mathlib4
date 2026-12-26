@@ -47,7 +47,7 @@ coercing from continuous linear maps to linear maps often needs type ascriptions
 
 ## References
 
-* [N. Bourbaki, _Théories Spectrales_, Chapitre 3][bourbaki2023]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre 3]
 
 ## Tags
 

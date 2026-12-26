@@ -200,7 +200,7 @@ alias ⟨IsPath.eq_of_nil, _⟩ := isPath_nil
 @[simp]
 theorem isPath_singleton {a : Option α} : M.IsPath s t [a] ↔ t ∈ M.step s a where
   mp := by
-    rintro (_ | ⟨_, _, _, _, _, _, ⟨⟩⟩)
+    rintro (- | ⟨_, _, _, _, -, _, ⟨⟩⟩)
     assumption
   mpr := by tauto
 
@@ -214,7 +214,7 @@ theorem isPath_append {x y : List (Option α)} :
       rw [List.nil_append]
       tauto
     | cons x a ih =>
-      rintro (_ | ⟨t, _, _, _, _, _, h⟩)
+      rintro (- | ⟨t, _, _, _, -, _, h⟩)
       apply ih at h
       tauto
   mpr := by
@@ -273,7 +273,7 @@ theorem mem_evalFrom_iff_exists_path {s₁ s₂ : σ} {x : List α} :
         List.reduceOption_eq_nil_iff]
       intro ⟨_, ⟨x', _, rfl, _, n, rfl⟩, h⟩
       rw [isPath_append] at h
-      obtain ⟨t, _, _ | u⟩ := h
+      obtain ⟨t, _, - | u⟩ := h
       use t
       rw [mem_εClosure_iff_exists, ih]
       simp_rw [mem_εClosure_iff_exists_path]
@@ -293,7 +293,7 @@ theorem mem_accepts_iff_exists_path {x : List α} :
     have := M.mem_evalFrom_iff_exists.mpr ⟨_, hs₁, M.mem_evalFrom_iff_exists_path.mpr ⟨_, h⟩⟩
     exact ⟨s₂, hs₂, this⟩
 
-/-! ### Conversions between `εNFA` and `NFA` -/
+/-! ## Conversions between `εNFA` and `NFA` -/
 
 /-- `M.toNFA` is an `NFA` constructed from an `εNFA` `M`. -/
 def toNFA : NFA α σ where
@@ -351,7 +351,7 @@ theorem toεNFA_correct (M : NFA α σ) : M.toεNFA.accepts = M.accepts := by
 
 end NFA
 
-/-! ### Regex-like operations -/
+/-! ## Regex-like operations -/
 
 namespace εNFA
 

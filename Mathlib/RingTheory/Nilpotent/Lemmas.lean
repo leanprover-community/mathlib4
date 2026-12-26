@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Radical.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent elements
 
@@ -133,7 +130,6 @@ section
 
 variable {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
     {hp : MapsTo f p p} {hq : MapsTo f q q} (h : p ≤ q) (hf : IsNilpotent (f.restrict hq)) :
     IsNilpotent (f.restrict hp) := by
@@ -146,7 +142,6 @@ lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
   ext
   congrm $(hn).val
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent.restrict
     {f : M →ₗ[R] M} {p : Submodule R M} (hf : MapsTo f p p) (hnil : IsNilpotent f) :
     IsNilpotent (f.restrict hf) := by

@@ -64,7 +64,7 @@ private theorem HasFDerivAtFilter.of_comp_aux (hf_emb : Topology.IsEmbedding f')
     simp +contextual
 
 /-!
-### Left inverse
+## Left inverse
 
 In this section, we prove that `g` has derivative `f'⁻¹ ∘ h'`
 whenever `h = f ∘ g` has derivative `h'` and `f'⁻¹` is a left inverse to `f'`.
@@ -107,7 +107,7 @@ theorem HasStrictFDerivAt.of_comp_of_leftInverse
     (hcomp.prodMap_nhds hcomp) hf'symm
 
 /-!
-### Embedding
+## Embedding
 
 In this section we show that `g` has derivative `g'`
 provided that `h = f ∘ g` has derivative `f' ∘ g'`, where `f'` is a topological embedding.
@@ -150,7 +150,7 @@ theorem HasStrictFDerivAt.of_comp_of_isEmbedding
 end OfComp
 
 /-!
-### Local left inverse (equivalence)
+## Local left inverse (equivalence)
 -/
 
 section LeftInverse

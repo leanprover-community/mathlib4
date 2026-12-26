@@ -248,6 +248,10 @@ instance pointwiseCentralScalar [DistribMulAction αᵐᵒᵖ M] [SMulCommClass 
     [IsCentralScalar α M] : IsCentralScalar α (Submodule R M) :=
   ⟨fun _a S => (congr_arg fun f : Module.End R M => S.map f) <| LinearMap.ext <| op_smul_eq_smul _⟩
 
+instance {β : Type*} [Monoid β] [DistribMulAction β M] [SMulCommClass β R M] [SMul α β]
+    [IsScalarTower α β M] : IsScalarTower α β (Submodule R M) where
+  smul_assoc _ _ _ := SetLike.coe_injective <| by simp
+
 @[simp]
 theorem smul_le_self_of_tower {α : Type*} [Monoid α] [SMul α R] [DistribMulAction α M]
     [SMulCommClass α R M] [IsScalarTower α R M] (a : α) (S : Submodule R M) : a • S ≤ S := by
@@ -429,8 +433,8 @@ lemma set_smul_inductionOn {motive : (x : M) → (_ : x ∈ s • N) → Prop}
 
 lemma singleton_set_smul [SMulCommClass S R M] (r : S) : ({r} : Set S) • N = r • N := by
   apply set_smul_eq_of_le
-  · rintro _ m rfl hm; exact ⟨m, hm, rfl⟩
-  · rintro _ ⟨m, hm, rfl⟩
+  · rintro - m rfl hm; exact ⟨m, hm, rfl⟩
+  · rintro - ⟨m, hm, rfl⟩
     rw [mem_set_smul_def, Submodule.mem_sInf]
     intro _ hp; exact hp rfl hm
 

@@ -302,7 +302,7 @@ if `b` is an infinite basis for a module `M`,
 then every maximal linearly independent set has the same cardinality as `b`.
 
 This proof (along with some of the lemmas above) comes from
-[Les familles libres maximales d'un module ont-elles le meme cardinal?][lazarus1973]
+{cite "lazarus1973"}[Les familles libres maximales d'un module ont-elles le meme cardinal?]
 -/
 theorem maximal_linearIndependent_eq_infinite_basis {ι : Type w} (b : Basis ι R M) [Infinite ι]
     {κ : Type w} (v : κ → M) (i : LinearIndependent R v) (m : i.Maximal) : #κ = #ι := by
@@ -422,7 +422,7 @@ theorem rank_pos_iff_of_free [Module.Free R M] :
   refine ⟨fun h ↦ ?_, fun _ ↦ rank_pos_of_free⟩
   rw [← not_subsingleton_iff_nontrivial]
   intro h'
-  simp only [rank_subsingleton', lt_self_iff_false] at h
+  simp at h
 
 theorem rank_zero_iff_of_free [Module.Free R M] :
     Module.rank R M = 0 ↔ Subsingleton M := by

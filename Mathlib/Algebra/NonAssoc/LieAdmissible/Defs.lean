@@ -37,8 +37,8 @@ documentation of `Algebra`.
 
 ## References
 
-[Munthe-Kaas, H.Z., Lundervold, A. **On Post-Lie Algebras, Lie–Butcher Series and Moving
-Frames.**][munthe-kaas_lundervold_2013]
+* {cite "munthe-kaas_lundervold_2013"}[H. Z. Munthe-Kaas, A. Lundervold,
+  _On Post-Lie Algebras, Lie–Butcher Series and Moving Frames_]
 -/
 
 public section
@@ -138,7 +138,7 @@ namespace Ring
 variable [Ring L]
 
 /-- Every ring is Lie-admissible.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev instLieAdmissibleRing : LieAdmissibleRing L where
   assoc_def := by
     suffices ∀ a b c : L, associator a b c = 0 by simp
@@ -152,7 +152,7 @@ variable [Ring L] [Algebra R L]
 attribute [local instance] Ring.instLieAdmissibleRing
 
 /-- Every algebra is Lie-admissible.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 abbrev instLieAdmissibleAlgebra : LieAdmissibleAlgebra R L where
   smul_comm := by simp
 

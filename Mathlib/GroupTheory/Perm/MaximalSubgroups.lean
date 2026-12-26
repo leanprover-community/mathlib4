@@ -19,17 +19,17 @@ public import Mathlib.GroupTheory.GroupAction.Jordan
 
 ## TODO
 
-  * Application to primitivity of the action
-    of `Equiv.Perm α` on finite combinations of `α`.
+* Application to primitivity of the action
+  of `Equiv.Perm α` on finite combinations of `α`.
 
-  * Formalize the other cases of the classification.
-    The next one should be the _imprimitive case_.
+* Formalize the other cases of the classification.
+  The next one should be the _imprimitive case_.
 
 ## References
 
-The argument is taken from [M. Liebeck, C. Praeger, J. Saxl,
+The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
 _A classification of the maximal subgroups of the finite
-alternating and symmetric groups_, 1987][LiebeckPraegerSaxl-1987].
+alternating and symmetric groups_, 1987].
 -/
 
 public section
@@ -87,7 +87,7 @@ theorem IsPretransitive.of_partition
       rw [mul_smul, hgab, hk]
   contrapose! hM
   rw [eq_top_iff, le_stabilizer_iff_smul_le]
-  rintro g _ b ⟨a, ha, hgab⟩
+  rintro g - b ⟨a, ha, hgab⟩
   by_contra hb
   exact hM a b g ha (Set.mem_compl hb) hgab
 
@@ -115,7 +115,7 @@ theorem swap_mem_stabilizer [DecidableEq α]
     rw [mem_stabilizer_iff]
     apply Set.Subset.antisymm this
     exact Set.subset_smul_set_iff.mpr this
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   by_cases h : x ∈ ({a, b} : Set α)
   · aesop
   · have := swap_apply_of_ne_of_ne (a := a) (b := b) (x := x)
@@ -263,14 +263,13 @@ lemma subsingleton_of_stabilizer_lt_of_subset {B : Set α}
     rcases this with hB' | hB'
     · -- trivial case
       rw [← inter_eq_self_of_subset_right hBs, ← Subtype.image_preimage_val]
-      apply Set.Subsingleton.image hB'
+      exact Set.Subsingleton.image _ hB'
     · -- `Subtype.val ⁻¹' B = s`
       have hBs' : B = s := Set.Subset.antisymm hBs (by simp_all)
       subst hBs'
       obtain ⟨g', hg', hg's⟩ := exists_mem_notMem_of_lt hG
       have h := (isBlock_iff_smul_eq_or_disjoint.mp hB ⟨g', hg'⟩).resolve_left hg's
-      suffices (g' • B).Subsingleton by
-        exact subsingleton_of_image (MulAction.injective g') B this
+      apply subsingleton_of_image (MulAction.injective g').injOn
       apply hB_not_le_sc (⟨g', hg'⟩ • B) (hB.translate _)
       exact Disjoint.subset_compl_right h
   -- `IsTrivialBlock (Subtype.val ⁻¹' B : Set s)`
@@ -331,7 +330,6 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
     IsCoatom (stabilizer (Perm α) s) := by
   classical
   have h1 : sᶜ.Nonempty := ne_empty_iff_nonempty.mp (by aesop)
-  have : Fintype α := Fintype.ofFinite α
   -- To prove that `stabilizer (Perm α) s` is maximal,
   -- we need to prove that it is `≠ ⊤`
   refine ⟨stabilizer_ne_top_of_nonempty_of_nonempty_compl h0 h1, fun G hG ↦ ?_⟩
@@ -376,7 +374,8 @@ theorem isCoatom_stabilizer_of_ncard_lt_ncard_compl
   have hB_not_le_sc (B : Set α) (hB : IsBlock G B) (hBsc : B ⊆ sᶜ) :
       B.Subsingleton :=
     -- uses Step 1
-    hB.subsingleton_of_ssubset_of_stabilizer_Perm_le (hBsc.ssubset_of_ne (by lia)) hG'.le
+    hB.subsingleton_of_ssubset_of_stabilizer_Perm_le
+      (hBsc.ssubset_of_ne (by lia -filterFacts)) hG'.le
   -- Step 3 : A block contained in `s` is a subsingleton
   have hB_not_le_s (B : Set α) (hB : IsBlock G B) (hBs : B ⊆ s) : B.Subsingleton :=
     have := isPreprimitive_stabilizer_subgroup hG.le

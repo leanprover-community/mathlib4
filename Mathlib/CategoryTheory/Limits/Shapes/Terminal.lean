@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Initial and terminal objects in a category.
 
@@ -202,10 +199,9 @@ variable {D : Type u₂} [Category.{v₂} D] (G : C ⥤ D)
 /-- The comparison morphism from the image of a terminal object to the terminal object in the target
 category.
 This is an isomorphism iff `G` preserves terminal objects, see
-`CategoryTheory.Limits.PreservesTerminal.ofIsoComparison`.
+`CategoryTheory.Limits.PreservesTerminal.of_iso_comparison`.
 -/
 @[to_dual
--- TODO: Show this is an isomorphism if and only if `G` preserves initial objects.
 /--
 The comparison morphism from the initial object in the target category to the image of the initial
 object.

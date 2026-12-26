@@ -5,17 +5,11 @@ Authors: Yury Kudryashov
 -/
 module
 
-import Mathlib.Algebra.Order.Algebra
-import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.Complex.BranchLogRoot
-import Mathlib.Analysis.Complex.Order
-import Mathlib.CategoryTheory.Category.Init
-import Mathlib.Data.EReal.Inv
-import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 /-!
 # Riemann mapping theorem
@@ -96,7 +90,7 @@ theorem exists_injective_not_dense_image_deriv_ne_zero {U : Set ℂ} (hUo : IsOp
     -- because `f a = - f b` implies `a = (f a) ^ 2 = (- f b) ^ 2 = b`, hence `f a = f b = 0`,
     -- which is impossible.
     filter_upwards [this]
-    rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
+    rintro - ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
     obtain rfl : a = b := by
       rw [← hf_inv b, hab]
       simp [hf_inv a]

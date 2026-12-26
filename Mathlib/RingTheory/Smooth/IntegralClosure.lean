@@ -169,7 +169,6 @@ lemma TensorProduct.toIntegralClosure_bijective_of_isLocalization
         (Algebra.TensorProduct.includeRight : B →ₐ[R] S ⊗[R] B).toRingHom
     simp [← IsScalarTower.algebraMap_eq]
   let := φ.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
   have : IsScalarTower (integralClosure R B) (integralClosure S (S ⊗[R] B)) (S ⊗[R] B) :=
     .of_algebraMap_eq' rfl
   have := IsLocalization.integralClosure (S := B) M (Rf := S) (Sf := S ⊗[R] B)
@@ -196,20 +195,20 @@ Suppose `y` in `B = S[X]/f` is `R`-integral, then `f' * y` is the image of some 
 lemma exists_derivative_mul_eq_and_isIntegral_coeff
     {φ : S[X] →ₐ[R] B} (hφ : Function.Surjective φ) {f : S[X]} (hf : f.Monic)
     (hf' : ∀ i, IsIntegral R (f.coeff i))
-    (hfx : RingHom.ker φ.toRingHom = .span {f}) {y : B} (hy : IsIntegral R y) :
+    (hfx : φ.ker = .span {f}) {y : B} (hy : IsIntegral R y) :
     ∃ (g : S[X]), φ f.derivative * y = φ g ∧ ∀ i, IsIntegral R (g.coeff i) := by
   cases subsingleton_or_nontrivial B
   · exact ⟨0, Subsingleton.elim _ _, by simp [isIntegral_zero]⟩
   have hfd : f.natDegree ≠ 0 := by
     rw [ne_eq, hf.natDegree_eq_zero]
     rintro rfl
-    simpa using (RingHom.ker_ne_top φ.toRingHom).symm.trans_eq hfx
+    simpa using φ.ker_ne_top.symm.trans_eq hfx
   classical
   algebraize [φ.toRingHom.comp C]
   have := (algebraMap S B).domain_nontrivial
   obtain ⟨y, rfl⟩ := hφ y
   -- Consider the universal extension `S'` of `S` that splits `f`, so that `f = ∏ᵢ X - aᵢ`.
-  obtain ⟨S', _, _, _, _, _, hS'⟩ := hf.exists_splits_map
+  obtain ⟨S', _, _, -, _, _, hS'⟩ := hf.exists_splits_map
   obtain ⟨m, hm⟩ := Polynomial.splits_iff_exists_multiset.mp hS'
   simp only [hf.map _, Monic.leadingCoeff, map_one, one_mul] at hm
   algebraize [(algebraMap S S').comp (algebraMap R S)]
@@ -290,7 +289,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
     algebraize [(e.symm.toAlgHom.comp (IsScalarTower.toAlgHom R (AdjoinRoot 𝓟.f) _)).toRingHom]
     have := IsLocalization.isLocalization_of_algEquiv (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g))
       (.ofCommutes e.symm.toRingEquiv (by simp [RingHom.algebraMap_toAlgebra]))
-    obtain ⟨⟨_, m, rfl⟩, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
+    obtain ⟨⟨-, m, rfl⟩, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
       (R := AdjoinRoot 𝓟.f) (.powers (.mk _ 𝓟.g)) _ hx
     replace hm := fun k : ℕ ↦ (isIntegral_algebraMap (x := AdjoinRoot.mk 𝓟.f 𝓟.g ^ k)).mul hm
     simp only [Submonoid.smul_def, ← @IsScalarTower.algebraMap_smul (AdjoinRoot 𝓟.f) S,
@@ -306,7 +305,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
   let e := 𝓟'.equivRing.trans 𝓟'.equivAwayAdjoinRoot
   obtain ⟨a, rfl⟩ := (Algebra.TensorProduct.comm _ _ _).surjective a
   obtain ⟨a, rfl⟩ := e.symm.surjective a
-  obtain ⟨a, ⟨_, m, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq
+  obtain ⟨a, ⟨-, m, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq
     (R := AdjoinRoot 𝓟'.f) (.powers (.mk _ 𝓟'.g)) a
   have hfg : IsIntegral R (AdjoinRoot.mk 𝓟'.f 𝓟'.g) := by
     have := 𝓟.monic_f.finite_adjoinRoot
@@ -335,7 +334,7 @@ theorem mem_adjoin_map_integralClosure_of_isStandardEtale [Algebra.IsStandardEta
       AlgEquiv.apply_symm_apply] at this
     rw [H, pow_add, map_mul, mul_assoc, IsLocalization.mk'_spec'_mk, ← map_mul] at this
     obtain ⟨k, hk⟩ := IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_algebraMap hfg this
-    refine ⟨k + n, by convert! hk using 1; ring_nf⟩
+    exact ⟨k + n, by convert! hk using 1; ring_nf⟩
   -- We now use the key lemma `exists_derivative_mul_eq_and_isIntegral_coeff` to get a `y : B[X]`
   -- with `R`-integral coefficients such that `f' * gᵏ * a = y` in `S ⊗[R] B`.
   obtain ⟨y, hy, hRy⟩ := exists_derivative_mul_eq_and_isIntegral_coeff
@@ -371,8 +370,8 @@ private theorem TensorProduct.toIntegralClosure_bijective_of_isStandardEtale
   intro ⟨x, hx⟩
   simp only [toIntegralClosure, Subtype.ext_iff, AlgHom.coe_codRestrict, ← AlgHom.mem_range]
   refine Algebra.adjoin_le ?_ (mem_adjoin_map_integralClosure_of_isStandardEtale x hx)
-  rintro _ ⟨y, hy : IsIntegral _ _, rfl⟩
-  refine ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
+  rintro - ⟨y, hy : IsIntegral _ _, rfl⟩
+  exact ⟨1 ⊗ₜ ⟨y, hy⟩, by simp⟩
 
 end IsStandardEtale
 

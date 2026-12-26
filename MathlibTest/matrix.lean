@@ -19,6 +19,9 @@ meta import Mathlib.Data.Fin.VecNotation
 meta import Mathlib.Data.Matrix.Basic
 meta import Qq
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Qq
 
 namespace Matrix
