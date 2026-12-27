@@ -48,7 +48,7 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 * {cite "BerthelotOgus-1978"}[P. Berthelot, A. Ogus, _Notes on crystalline cohomology_]
 
 * {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des modules_]
-* {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances dividées_]
+* {cite "Roby-1965"}[N. Roby, _Les algèbres à puissances divisées_]
 
 ## Discussion
 
