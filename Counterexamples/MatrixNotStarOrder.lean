@@ -57,7 +57,7 @@ theorem CartanMatrix.E_six_ne_transpose_mul_self {m : Type*} [Fintype m]
 something like:
 `∃ A : Matrix (Fin 6) (Fin 6) ℤ, A.PosSemidef ∧ A ∉ AddSubmonoid.starOrder _` -/
 open scoped MatrixOrder in
-lemma Matrix.not_starOrderedRing_fin_six_int_of_loewnerOrder :
+lemma not_starOrderedRing_matrix_fin_six_int_of_loewnerOrder :
     ¬ StarOrderedRing (Matrix (Fin 6) (Fin 6) ℤ) := by
   intro
   apply StarOrderedRing.nonneg_iff (x := CartanMatrix.E 6).not.mpr
