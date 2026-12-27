@@ -31,12 +31,10 @@ called the _index of imprimitivity_; a quiver is _aperiodic_ when it equals `1`.
 
 ## Main statements
 
-* `Quiver.period_dvd_of_mem_cycleLengths` and `Quiver.dvd_period`: `period i` is the greatest
-  common divisor of the cycle lengths at `i`.
+* `Quiver.dvd_period_iff`: `period i` is the greatest common divisor of the cycle lengths at `i`.
 * `Quiver.eventually_mem_cycleLengths`: `period i = 1` if and only if every sufficiently large
   natural number is a cycle length at `i`.
-* `Quiver.period_eq_of_isSStronglyConnected`: in a strongly connected quiver all vertices have
-  the same period.
+* `Quiver.period_congr`: in a strongly connected quiver all vertices have the same period.
 * `Quiver.exists_isCyclicPartition`: a strongly connected quiver admits a cyclic partition into
   `imprimitivityIndex V` classes.
 
@@ -97,10 +95,6 @@ lemma period_dvd_of_mem_cycleLengths (hk : k ∈ cycleLengths i) : period i ∣ 
 lengths. -/
 lemma dvd_period_iff : m ∣ period i ↔ ∀ k ∈ cycleLengths i, m ∣ k := Nat.dvd_setGcd_iff
 
-/-- Universal property: every common divisor of the cycle lengths divides the period. This is what
-makes `period` the _greatest_ common divisor. -/
-lemma dvd_period (hm : ∀ k ∈ cycleLengths i, m ∣ k) : m ∣ period i := dvd_period_iff.2 hm
-
 @[simp] lemma period_eq_zero : period i = 0 ↔ cycleLengths i = ⊥ := by
   rw [period, Nat.setGcd_eq_zero_iff, AddSubmonoid.eq_bot_iff_forall]
   rfl
@@ -112,7 +106,7 @@ lemma dvd_period (hm : ∀ k ∈ cycleLengths i, m ∣ k) : m ∣ period i := dv
 exists. -/
 lemma le_period (hm : ∀ k ∈ cycleLengths i, m ∣ k) (h : ∃ k ∈ cycleLengths i, k ≠ 0) :
     m ≤ period i :=
-  Nat.le_of_dvd (period_pos.2 h) (dvd_period hm)
+  Nat.le_of_dvd (period_pos.2 h) (dvd_period_iff.2 hm)
 
 /-! ## Aperiodicity is cofinite -/
 
@@ -127,8 +121,8 @@ theorem eventually_mem_cycleLengths : (∀ᶠ n in atTop, n ∈ cycleLengths i) 
 
 /-! ## Strongly connected quivers -/
 
-/-- Half of `period_eq_of_isSStronglyConnected`: a round trip `i ⟶ j ⟶ i` transports every cycle
-at `j` to a cycle at `i`, so `period i` divides every cycle length at `j`. -/
+/-- Half of `period_congr`: a round trip `i ⟶ j ⟶ i` transports every cycle at `j` to a cycle at
+`i`, so `period i` divides every cycle length at `j`. -/
 private lemma period_dvd_of_round_trip (p : Path i j) (q : Path j i) (hk : k ∈ cycleLengths j) :
     period i ∣ k := by
   obtain ⟨c, rfl⟩ := hk
@@ -138,20 +132,19 @@ private lemma period_dvd_of_round_trip (p : Path i j) (q : Path j i) (hk : k ∈
   exact (Nat.dvd_add_right h1).1 h2
 
 /-- In a strongly connected quiver the period is the same at every vertex. -/
-theorem period_eq_of_isSStronglyConnected (hsc : IsSStronglyConnected V) (i j : V) :
+theorem period_congr (hsc : IsSStronglyConnected V) (i j : V) :
     period i = period j := by
   obtain ⟨p, -⟩ := hsc i j
   obtain ⟨q, -⟩ := hsc j i
   exact Nat.dvd_antisymm
-    (dvd_period fun _ hk ↦ period_dvd_of_round_trip p q hk)
-    (dvd_period fun _ hk ↦ period_dvd_of_round_trip q p hk)
+    (dvd_period_iff.2 fun _ hk ↦ period_dvd_of_round_trip p q hk)
+    (dvd_period_iff.2 fun _ hk ↦ period_dvd_of_round_trip q p hk)
 
 variable (V) in
 /-- The index of imprimitivity of a quiver: the common period of its vertices.
 
-This is only meaningful for strongly connected quivers (see
-`period_eq_of_isSStronglyConnected`). Otherwise different vertices may have different periods,
-and this is the junk value `period (Classical.arbitrary V)`. -/
+This is only meaningful for strongly connected quivers (see `period_congr`). Otherwise different
+vertices may have different periods, and this is the junk value `period (Classical.arbitrary V)`. -/
 noncomputable def imprimitivityIndex [Nonempty V] : ℕ := period (Classical.arbitrary V)
 
 variable (V) in
@@ -165,7 +158,7 @@ lemma imprimitivityIndex_pos [Nonempty V] (hsc : IsSStronglyConnected V) :
 
 lemma imprimitivityIndex_dvd [Nonempty V] (hsc : IsSStronglyConnected V)
     (hk : k ∈ cycleLengths i) : imprimitivityIndex V ∣ k := by
-  rw [imprimitivityIndex, period_eq_of_isSStronglyConnected hsc _ i]
+  rw [imprimitivityIndex, period_congr hsc _ i]
   exact period_dvd_of_mem_cycleLengths hk
 
 /-! ## Cyclic partitions -/
