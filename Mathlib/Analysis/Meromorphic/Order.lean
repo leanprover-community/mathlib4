@@ -1058,12 +1058,23 @@ theorem meromorphicOrderAt_deriv_eq_top (h : meromorphicOrderAt f x = ⊤) :
   filter_upwards [(show f =ᶠ[𝓝[≠] x] 0 from h).nhdsNE_deriv] with z hz using by simpa using hz
 
 /-- Where a meromorphic function has nonnegative order, so does its derivative. -/
-theorem meromorphicOrderAt_deriv_nonneg [CompleteSpace E] (hf : MeromorphicAt f x)
+theorem meromorphicOrderAt_deriv_nonneg (hf : MeromorphicAt f x)
     (h : 0 ≤ meromorphicOrderAt f x) :
     0 ≤ meromorphicOrderAt (deriv f) x := by
   obtain ⟨g, hg, hfg⟩ := hf.meromorphicOrderAt_nonneg_iff.1 h
   rw [meromorphicOrderAt_congr hfg.nhdsNE_deriv]
-  exact hg.deriv.meromorphicOrderAt_nonneg
+  by_contra! hneg
+  -- A pole of `deriv g` would make `deriv g` unbounded near `x`.
+  have h₁ := tendsto_cobounded_of_meromorphicOrderAt_neg hneg
+  -- But `g` is strictly differentiable at `x`, hence Lipschitz near `x`, so `deriv g` is bounded.
+  obtain ⟨K, s, hs, hK⟩ := hg.hasStrictFDerivAt.exists_lipschitzOnWith
+  have h₂ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ Metric.closedBall (0 : E) K := by
+    filter_upwards [eventually_nhdsWithin_of_eventually_nhds (eventually_mem_nhds_iff.2 hs)]
+      with z hz
+    simpa using norm_deriv_le_of_lipschitzOn hz hK
+  have h₃ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ (Metric.closedBall (0 : E) K)ᶜ :=
+    h₁.eventually (Bornology.isBounded_def.1 Metric.isBounded_closedBall)
+  exact (h₂.and h₃).exists.elim fun z hz ↦ hz.2 hz.1
 
 variable [CompleteSpace 𝕜] {f : 𝕜 → 𝕜}
 
