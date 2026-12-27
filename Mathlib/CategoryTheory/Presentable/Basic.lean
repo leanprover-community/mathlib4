@@ -23,7 +23,9 @@ if the functor `Hom(X, _)` (i.e. `coyoneda.obj (op X)`) is `κ`-accessible.
 Similarly as for accessible functors, we define a type class `IsPresentable`.
 
 ## References
-* [Adámek, J. and Rosický, J., *Locally presentable and accessible categories*][Adamek_Rosicky_1994]
+
+* {cite "Adamek_Rosicky_1994"}[J. Adámek, J. Rosický,
+  _Locally presentable and accessible categories_]
 -/
 
 @[expose] public section
@@ -130,9 +132,8 @@ instance {E : Type u₃} [Category.{v₃} E] (F : C ⥤ D) (G : D ⥤ E) [IsAcce
   have := isCardinalAccessible_of_le G (by simp : κG ≤ κF ⊔ κG)
   exact isAccessible_of_isCardinalAccessible (F ⋙ G) (κF ⊔ κG)
 
-instance (A : C) : IsAccessible.{w} ((Functor.const C).obj A) := by
-  have : Fact Cardinal.aleph0.IsRegular := Cardinal.fact_isRegular_aleph0
-  exact ⟨Cardinal.aleph0, inferInstance, inferInstance⟩
+instance (A : C) : IsAccessible.{w} ((Functor.const C).obj A) :=
+  ⟨Cardinal.aleph0, inferInstance, inferInstance⟩
 
 end
 
@@ -402,7 +403,9 @@ and a commutative square
  v          v
 F(j₀) --> colim F
 ```
+
 where X₁ is κ-presentable, there exists an index j₁ and a commutative diagram
+
 ```
   X₀ -------------> X₁
   |                 |  \
@@ -444,7 +447,7 @@ lemma IsCardinalPresentable.exists_commSq_of_isColimit
   have := isFiltered_of_isCardinalFiltered J κ
   obtain ⟨j₁, l', hl'⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hc₁ l
   obtain ⟨j₂, r', hr'⟩ := IsCardinalPresentable.exists_hom_of_isColimit κ hc₂ r
-  obtain ⟨j₃, a, b, _⟩ := IsFilteredOrEmpty.cocone_objs j₁ j₂
+  obtain ⟨j₃, a, b, -⟩ := IsFilteredOrEmpty.cocone_objs j₁ j₂
   obtain ⟨j₄, c, hc⟩ := IsCardinalPresentable.exists_eq_of_isColimit' κ
     hc₂ (t ≫ r' ≫ Y.map b) (l' ≫ X.map a ≫ f.app j₃) (by
       simp [dsimp% hr', sq.w, ← dsimp% hf', reassoc_of% dsimp% hl'])

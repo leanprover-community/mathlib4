@@ -5,7 +5,6 @@ Authors: Andrew Yang, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Sites.CompatibleSheafification
 public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
 /-!
@@ -13,19 +12,18 @@ public import Mathlib.CategoryTheory.Sites.LocallyInjective
 
 ## Main definitions
 
-- `IsLocallySurjective` : A morphism of presheaves valued in a concrete category is locally
+* `IsLocallySurjective` : A morphism of presheaves valued in a concrete category is locally
   surjective with respect to a Grothendieck topology if every section in the target is locally
   in the set-theoretic image, i.e. the image sheaf coincides with the target.
 
 ## Main results
 
-- `Presheaf.isLocallySurjective_toSheafify`: `toSheafify` is locally surjective.
-- `Sheaf.isLocallySurjective_iff_epi`: a morphism of sheaves of types is locally
+* `Presheaf.isLocallySurjective_toSheafify`: `toSheafify` is locally surjective.
+* `Sheaf.isLocallySurjective_iff_epi`: a morphism of sheaves of types is locally
   surjective iff it is epi.
 -/
 
 @[expose] public section
-
 
 universe w v u v' u' w'
 
@@ -220,7 +218,7 @@ lemma isLocallySurjective_of_isLocallySurjective_of_isLocallyInjective
       equalizerSieve (f₁.app _ (localPreimage (f₁ ≫ f₂) (f₂.app _ x) f hf)) (F₂.map f.op x)
     refine J.superset_covering ?_ (J.transitive (imageSieve_mem J (f₁ ≫ f₂) (f₂.app _ x))
       (Sieve.bind S.arrows T) ?_)
-    · rintro Y _ ⟨Z, a, g, hg, ha, rfl⟩
+    · rintro Y - ⟨Z, a, g, hg, ha, rfl⟩
       exact ⟨F₁.map a.op (localPreimage (f₁ ≫ f₂) _ _ hg), by simpa using! ha⟩
     · intro Y f hf
       apply J.superset_covering (Sieve.le_pullback_bind _ _ _ hf)
@@ -288,12 +286,12 @@ instance isLocallySurjective_toPlus (P : Cᵒᵖ ⥤ Type (max u v)) :
     IsLocallySurjective J (J.toPlus P) where
   imageSieve_mem x := by
     obtain ⟨S, x, rfl⟩ := exists_rep x
-    refine J.superset_covering (fun Y f hf => ⟨x.1 ⟨Y, f, hf⟩, ?_⟩) S.2
+    refine J.superset_covering (fun Y f hf => ⟨x.val ⟨Y, f, hf⟩, ?_⟩) S.property
     rw [toPlus_eq_mk, res_mk_eq_mk_pullback, eq_mk_iff_exists]
     refine ⟨S.pullback f, homOfLE le_top, 𝟙 _, ?_⟩
     ext ⟨Z, g, hg⟩
     simpa using!
-      x.2 { fst.hf := hf, snd.hf := S.1.downward_closed hf g, r.g₁ := g, r.g₂ := 𝟙 Z, .. }
+      x.property { fst.hf := hf, snd.hf := S.val.downward_closed hf g, r.g₁ := g, r.g₂ := 𝟙 Z, .. }
 
 set_option backward.isDefEq.respectTransparency false in
 instance isLocallySurjective_toSheafify (P : Cᵒᵖ ⥤ Type (max u v)) :
@@ -429,7 +427,7 @@ lemma imageSieve_cofanIsColimitDesc_shrinkYoneda_map
         ((Cofan.IsColimit.fac hc (fun i ↦ shrinkYoneda.{w}.map (f i))) i) (op V))
           (shrinkYonedaObjObjEquiv.symm a)).symm
     · exact (shrinkYoneda_obj_map_shrinkYonedaObjObjEquiv_symm v.op g).symm
-  · rintro ⟨_, a, _, ⟨i⟩, fac⟩
+  · rintro ⟨-, a, -, ⟨i⟩, fac⟩
     refine ⟨(c.inj i).app (op V) (shrinkYonedaObjObjEquiv.symm a),
       (ConcreteCategory.congr_hom (NatTrans.congr_app
       ((Cofan.IsColimit.fac hc (fun i ↦ shrinkYoneda.{w}.map (f i))) i) (op V))

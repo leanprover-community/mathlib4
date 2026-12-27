@@ -59,7 +59,7 @@ protected theorem add_smul (y z : R[S⁻¹]) (x : X[S⁻¹]) :
   simp only [smul_eq_mul, one_smul, Submonoid.smul_def, mul_add, Submonoid.coe_mul] at hb hc ⊢
   rw [mul_assoc, hb, mul_assoc, ← mul_assoc _ ra, hc, ← mul_assoc, ← add_mul]
   rw [OreLocalization.smul_cancel']
-  simp only [add_smul, ← mul_assoc, smul_smul]
+  simp [add_smul, ← mul_assoc, smul_smul]
 
 end Module
 
@@ -153,7 +153,7 @@ def universalHom : R[S⁻¹] →+* T :=
       have h₃' := Subtype.coe_eq_of_eq_mk h₃
       rw [← Units.val_mul, ← mul_inv_rev, ← fS.map_mul, h₃']
       rw [Units.inv_mul_eq_iff_eq_mul, Units.eq_mul_inv_iff_mul_eq, ← hf, ← hf]
-      simp only [map_mul] }
+      simp }
 
 theorem universalHom_apply {r : R} {s : S} :
     universalHom f fS hf (r /ₒ s) = ((fS s)⁻¹ : Units T) * f r :=
@@ -196,7 +196,7 @@ theorem numeratorHom_inj (hS : S ≤ nonZeroDivisorsLeft R) :
   rcases h with ⟨u, v, h₁, h₂⟩
   simp only [S.coe_one, mul_one, Submonoid.smul_def, smul_eq_mul] at h₁ h₂
   rw [← h₂, ← sub_eq_zero, ← mul_sub] at h₁
-  exact (sub_eq_zero.mp (hS u.2 _ h₁)).symm
+  exact (sub_eq_zero.mp (hS u.property _ h₁)).symm
 
 end Ring
 

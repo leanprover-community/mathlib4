@@ -40,11 +40,9 @@ gives the q-expansion with a Riemann zeta factor, which we simplify using the fo
 public section
 
 open Set Metric TopologicalSpace Function Filter Complex ArithmeticFunction
-  ModularForm EisensteinSeries
+  ModularForm EisensteinSeries UpperHalfPlane
 
 open scoped Real Nat ArithmeticFunction.sigma Topology
-
-open UpperHalfPlane hiding I
 
 local notation "ℍₒ" => upperHalfPlaneSet
 
@@ -152,7 +150,7 @@ private lemma iteratedDerivWithin_tsum_exp_aux_eq {k : ℕ} (hk : 1 ≤ k) (z : 
     rw [iteratedDerivWithin_const_sub hk, iteratedDerivWithin_fun_neg,
       iteratedDerivWithin_const_mul (by simpa using z.coe_im_pos)
         (isOpen_upperHalfPlaneSet.uniqueDiffOn)]
-    · simp only [iteratedDerivWithin_tsum_cexp_eq, neg_mul]
+    · simp [iteratedDerivWithin_tsum_cexp_eq]
     · exact (contDiffOn_tsum_cexp k).contDiffWithinAt (by simpa using z.coe_im_pos)
   have h : -(2 * π * I * (2 * π * I) ^ k) * ∑' (n : ℕ), n ^ k * cexp (2 * π * I * z) ^ n =
         -(2 * π * I) * ∑' n : ℕ, (2 * π * I * n) ^ k * cexp (2 * π * I * z) ^ n := by
@@ -245,7 +243,7 @@ lemma tsum_eisSummand_eq_tsum_sigma_mul_cexp_pow {k : ℕ} (hk : 3 ≤ k) (hk2 :
 lemma eisSummand_of_gammaSet_eq_divIntMap (k : ℤ) (z : ℍ) {n : ℕ} (v : gammaSet 1 n 0) :
     eisSummand k v z = ((n : ℂ) ^ k)⁻¹ * eisSummand k (divIntMap n v) z := by
   simp_rw [eisSummand]
-  nth_rw 1 2 [gammaSet_eq_gcd_mul_divIntMap v.2]
+  nth_rw 1 2 [gammaSet_eq_gcd_mul_divIntMap v.property]
   simp [← mul_inv, ← mul_zpow, mul_add, mul_assoc]
 
 lemma tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries {k : ℕ} (hk : 3 ≤ k) (z : ℍ) :

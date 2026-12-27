@@ -25,22 +25,22 @@ There are a few competing definitions of the exterior derivative of a differenti
 that differ from each other by a normalization factor.
 We use the following one:
 
-$$
+$$`
 dω(x; v_0, \dots, v_n) = \sum_{i=0}^n (-1)^i D_x ω(x; v_0, \dots, \widehat{v_i}, \dots, v_n) · v_i
-$$
+`
 
-where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDeriv_apply`.
+where $`\widehat{v_i}` means that we omit this element of the tuple, see `extDeriv_apply`.
 
 ## TODO
 
-- Introduce notation for:
-  - an unbundled `n`-form on a normed space;
-  - a bundled `C^r`-smooth `n`-form on a normed space;
-  - same for manifolds (not defined yet).
-- Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
-  - Discuss the future API and the use cases that need to be covered on Zulip.
-  - Introduce new types & notation, copy the API.
-- Add shorter and more readable definitions (or abbreviations?)
+* Introduce notation for:
+  * an unbundled `n`-form on a normed space;
+  * a bundled `C^r`-smooth `n`-form on a normed space;
+  * same for manifolds (not defined yet).
+* Introduce bundled `C^r`-smooth `n`-forms on normed spaces and manifolds.
+  * Discuss the future API and the use cases that need to be covered on Zulip.
+  * Introduce new types & notation, copy the API.
+* Add shorter and more readable definitions (or abbreviations?)
   for `0`-forms (`constOfIsEmpty`) and `1`-forms (`ofSubsingleton`),
   sync with the API for `ContinuousMultilinearMap`.
 -/
@@ -64,11 +64,11 @@ There are a few competing definitions of the exterior derivative of a differenti
 that differ from each other by a normalization factor.
 We use the following one:
 
-$$
+$$`
 dω(x; v_0, \dots, v_n) = \sum_{i=0}^n (-1)^i D_x ω(x; v_0, \dots, \widehat{v_i}, \dots, v_n) · v_i
-$$
+`
 
-where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDeriv_apply`.
+where $`\widehat{v_i}` means that we omit this element of the tuple, see `extDeriv_apply`.
 -/
 noncomputable def extDeriv (ω : E → E [⋀^Fin n]→L[𝕜] F) (x : E) : E [⋀^Fin (n + 1)]→L[𝕜] F :=
   .alternatizeUncurryFin (fderiv 𝕜 ω x)
@@ -79,11 +79,11 @@ There are a few competing definitions of the exterior derivative of a differenti
 that differ from each other by a normalization factor.
 We use the following one:
 
-$$
+$$`
 dω(x; v_0, \dots, v_n) = \sum_{i=0}^n (-1)^i D_x ω(x; v_0, \dots, \widehat{v_i}, \dots, v_n) · v_i
-$$
+`
 
-where $\widehat{v_i}$ means that we omit this element of the tuple, see `extDerivWithin_apply`.
+where $`\widehat{v_i}` means that we omit this element of the tuple, see `extDerivWithin_apply`.
 -/
 noncomputable def extDerivWithin (ω : E → E [⋀^Fin n]→L[𝕜] F) (s : Set E) (x : E) :
     E [⋀^Fin (n + 1)]→L[𝕜] F :=
@@ -157,7 +157,7 @@ theorem Filter.EventuallyEq.extDerivWithin_eq_of_mem (hs : ω₁ =ᶠ[𝓝[s] x]
 theorem Filter.EventuallyEq.extDerivWithin_eq_of_insert (hs : ω₁ =ᶠ[𝓝[insert x s] x] ω₂) :
     extDerivWithin ω₁ s x = extDerivWithin ω₂ s x := by
   apply Filter.EventuallyEq.extDerivWithin_eq (nhdsWithin_mono _ (subset_insert x s) hs)
-  exact (mem_of_mem_nhdsWithin (mem_insert x s) hs :)
+  exact (mem_of_mem_nhdsWithin (mem_insert_self x s) hs :)
 
 theorem Filter.EventuallyEq.extDerivWithin' (hs : ω₁ =ᶠ[𝓝[s] x] ω₂) (ht : t ⊆ s) :
     extDerivWithin ω₁ t =ᶠ[𝓝[s] x] extDerivWithin ω₂ t :=

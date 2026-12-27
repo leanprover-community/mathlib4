@@ -5,7 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.KanExtension.Dense
 public import Mathlib.CategoryTheory.Presentable.Finite
 public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
 
@@ -32,7 +31,7 @@ variable (C κ) in
 lemma isCardinalFilteredGenerator_isCardinalPresentable
     [IsCardinalAccessibleCategory C κ] :
     (isCardinalPresentable C κ).IsCardinalFilteredGenerator κ := by
-  obtain ⟨P, _, hP⟩ := HasCardinalFilteredGenerator.exists_generator C κ
+  obtain ⟨P, -, hP⟩ := HasCardinalFilteredGenerator.exists_generator C κ
   refine hP.of_le_isoClosure ?_ le_rfl
   rw [ObjectProperty.isoClosure_eq_self]
   exact hP.le_isCardinalPresentable

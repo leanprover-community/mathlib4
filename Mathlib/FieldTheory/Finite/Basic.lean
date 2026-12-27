@@ -30,10 +30,10 @@ cyclic group, as well as the fact that every finite integral domain is a field
 
 1. `Fintype.card_units`: The unit group of a finite field has cardinality `q - 1`.
 2. `sum_pow_units`: The sum of `x^i`, where `x` ranges over the units of `K`, is
-  - `q-1` if `q-1 ∣ i`
-  - `0`   otherwise
+   * `-1` if `q-1 ∣ i`
+   * `0`   otherwise
 3. `FiniteField.card`: The cardinality `q` is a power of the characteristic of `K`.
-  See `FiniteField.card'` for a variant.
+   See `FiniteField.card'` for a variant.
 
 ## Notation
 
@@ -48,7 +48,6 @@ diamonds, as `Fintype` carries data.
 -/
 
 @[expose] public section
-
 
 variable {K : Type*} {R : Type*}
 
@@ -85,7 +84,7 @@ theorem exists_root_sum_quadratic [Fintype R] {f g : R[X]} (hf2 : degree f = 2) 
     (univ.image fun x : R => eval x (-g)) by
     simp only [disjoint_left, mem_image] at this
     push Not at this
-    rcases this with ⟨x, ⟨a, _, ha⟩, ⟨b, _, hb⟩⟩
+    rcases this with ⟨x, ⟨a, -, ha⟩, ⟨b, -, hb⟩⟩
     exact ⟨a, b, by rw [ha, ← hb, eval_neg, neg_add_cancel]⟩
   fun hd : Disjoint _ _ =>
   lt_irrefl (2 * #((univ.image fun x : R => eval x f) ∪ univ.image fun x : R => eval x (-g))) <|
@@ -193,7 +192,7 @@ theorem sum_subgroup_pow_eq_zero [CommRing K] [NoZeroDivisors K]
       (fun x : ↥G => (((x : Kˣ) : K) * ((a : Kˣ) : K)) ^ k)
         = (fun x : ↥G => ((x : Kˣ) : K) ^ k) ∘ fun x : ↥G => x * a := by
       funext x
-      simp only [Function.comp_apply, Subgroup.coe_mul, Units.val_mul]
+      simp
     rw [as_comp, ← Multiset.map_map]
     congr
     rw [eq_comm]
@@ -268,9 +267,10 @@ theorem card' : ∃ (p : ℕ), CharP K p ∧ ∃ (n : ℕ+), Nat.Prime p ∧ Fin
   ⟨p, hc, @FiniteField.card K _ _ p hc⟩
 
 lemma isPrimePow_card : IsPrimePow (Fintype.card K) := by
-  obtain ⟨p, _, n, hp, hn⟩ := card' K
-  exact ⟨p, n, Nat.prime_iff.mp hp, n.prop, hn.symm⟩
+  obtain ⟨p, -, n, hp, hn⟩ := card' K
+  exact ⟨p, n, Nat.prime_iff.mp hp, n.pos, hn.symm⟩
 
+@[deprecated Nat.cast_card_eq_zero +typeChanged (since := "2026-12-02")]
 theorem cast_card_eq_zero : (q : K) = 0 := by
   simp
 
@@ -286,7 +286,7 @@ theorem forall_pow_eq_one_iff (i : ℕ) : (∀ x : Kˣ, x ^ i = 1) ↔ q - 1 ∣
     rw [← pow_mul, mul_comm, pow_mul, h, one_pow]
 
 /-- The sum of `x ^ i` as `x` ranges over the units of a finite field of cardinality `q`
-is equal to `0` unless `(q - 1) ∣ i`, in which case the sum is `q - 1`. -/
+is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
 theorem sum_pow_units [DecidableEq K] (i : ℕ) :
     (∑ x : Kˣ, (x ^ i : K)) = if q - 1 ∣ i then -1 else 0 := by
   let φ : Kˣ →* K :=
@@ -301,28 +301,34 @@ theorem sum_pow_units [DecidableEq K] (i : ℕ) :
           split_ifs; swap
           · exact Nat.cast_zero
           · rw [Fintype.card_units, Nat.cast_sub,
-              cast_card_eq_zero, Nat.cast_one, zero_sub]
+              Nat.cast_card_eq_zero K, Nat.cast_one, zero_sub]
             show 1 ≤ q; exact Fintype.card_pos_iff.mpr ⟨0⟩
         rw [← forall_pow_eq_one_iff, DFunLike.ext_iff]
         apply forall_congr'; intro x; simp [φ, Units.ext_iff]
 
-/-- The sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
-is equal to `0` if `i < q - 1`. -/
-theorem sum_pow_lt_card_sub_one (i : ℕ) (h : i < q - 1) : ∑ x : K, x ^ i = 0 := by
-  by_cases hi : i = 0
-  · simp only [hi, nsmul_one, sum_const, pow_zero, card_univ, cast_card_eq_zero]
+/-- For `i ≠ 0`, the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
+is equal to `-1` if `q - 1 ∣ i`, and to `0` otherwise. -/
+theorem sum_pow_of_ne_zero (i : ℕ) (hi : i ≠ 0) :
+    ∑ x : K, x ^ i = if q - 1 ∣ i then -1 else 0 := by
   classical
-    have hiq : ¬q - 1 ∣ i := by contrapose! h; exact Nat.le_of_dvd (Nat.pos_of_ne_zero hi) h
-    let φ : Kˣ ↪ K := ⟨fun x ↦ x, Units.val_injective⟩
-    have : univ.map φ = univ \ {0} := by
-      ext x
-      simpa only [mem_map, mem_univ, Function.Embedding.coeFn_mk, true_and, mem_sdiff,
-        mem_singleton, φ] using! isUnit_iff_ne_zero
-    calc
-      ∑ x : K, x ^ i = ∑ x ∈ univ \ {(0 : K)}, x ^ i := by
-        rw [← sum_sdiff ({0} : Finset K).subset_univ, sum_singleton, zero_pow hi, add_zero]
-      _ = ∑ x : Kˣ, (x ^ i : K) := by simp [φ, ← this, univ.sum_map φ]
-      _ = 0 := by rw [sum_pow_units K i, ite_eq_right]; exact hiq
+  rw [Fintype.sum_eq_sum_compl_add 0, zero_pow hi, add_zero, Fintype.sum_compl_zero, sum_pow_units]
+
+/-- If `i < q - 1`, then the sum of `x ^ i` as `x` ranges over a finite field of cardinality `q`
+is equal to `0`. -/
+theorem sum_pow_lt_card_sub_one (i : ℕ) (h : i < q - 1) : ∑ x : K, x ^ i = 0 := by
+  obtain rfl | hi := eq_or_ne i 0
+  · simp
+  simp [sum_pow_of_ne_zero K _ hi, Nat.not_dvd_of_pos_of_lt (by lia) h]
+
+/-- The sum of `x` as `x` ranges over a finite field of cardinality `q`
+is equal to `1` if `q = 2`, and to `0` otherwise. -/
+theorem sum_univ_id_eq_ite :
+    ∑ x : K, x = if q = 2 then 1 else 0 := by
+  rw [show ∑ x : K, x = ∑ x : K, x ^ 1 by simp, sum_pow_of_ne_zero K 1 one_ne_zero]
+  simp only [Nat.dvd_one, Nat.pred_eq_succ_iff, zero_add]
+  split_ifs with hq
+  · rw [neg_eq_iff_add_eq_zero, one_add_one_eq_two, ← Nat.cast_ofNat, ← hq, Nat.cast_card_eq_zero K]
+  · rfl
 
 section frobenius
 
@@ -394,14 +400,15 @@ theorem orderOf_frobeniusAlgEquivOfAlgebraic :
   simpa [orderOf_eq_iff Module.finrank_pos, DFunLike.ext_iff] using! orderOf_frobeniusAlgHom K L
 
 theorem bijective_frobeniusAlgHom_pow :
-    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgHom K L ^ n.1 :=
+    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgHom K L ^ n.val :=
   let e := (finCongr <| orderOf_frobeniusAlgHom K L).symm.trans <|
     finEquivPowers (orderOf_pos_iff.mp <| orderOf_frobeniusAlgHom K L ▸ Module.finrank_pos)
   (Subtype.val_injective.comp e.injective).bijective_of_nat_card_le
     ((card_algHom_le_finrank K L L).trans_eq <| by simp)
 
 theorem bijective_frobeniusAlgEquivOfAlgebraic_pow :
-    Function.Bijective fun n : Fin (Module.finrank K L) ↦ frobeniusAlgEquivOfAlgebraic K L ^ n.1 :=
+    Function.Bijective fun n : Fin (Module.finrank K L) ↦
+      frobeniusAlgEquivOfAlgebraic K L ^ n.val :=
   ((Algebra.IsAlgebraic.algEquivEquivAlgHom K L).bijective.of_comp_iff' _).mp <| by
     simpa only [Function.comp_def, map_pow] using! bijective_frobeniusAlgHom_pow K L
 
@@ -463,9 +470,6 @@ theorem Polynomial.expand_card (f : K[X]) : expand K q f = f ^ q := by
   rw [hn, ← map_iterateFrobenius_expand, iterateFrobenius_eq_pow,
     frobenius_pow hn, RingHom.one_def, map_id]
 
-@[deprecated (since := "2026-05-11")]
-alias expand_card := Polynomial.expand_card
-
 end FiniteField
 
 namespace ZMod
@@ -518,7 +522,7 @@ open scoped Nat
 
 open ZMod
 
-/-- The **Fermat-Euler totient theorem**. `Nat.ModEq.pow_totient` is an alternative statement
+/-- The *Fermat-Euler totient theorem*. `Nat.ModEq.pow_totient` is an alternative statement
   of the same theorem. -/
 @[simp]
 theorem ZMod.pow_totient {n : ℕ} (x : (ZMod n)ˣ) : x ^ φ n = 1 := by
@@ -526,7 +530,7 @@ theorem ZMod.pow_totient {n : ℕ} (x : (ZMod n)ˣ) : x ^ φ n = 1 := by
   · rw [Nat.totient_zero, pow_zero]
   · rw [← card_units_eq_totient, pow_card_eq_one]
 
-/-- The **Fermat-Euler totient theorem**. `ZMod.pow_totient` is an alternative statement
+/-- The *Fermat-Euler totient theorem*. `ZMod.pow_totient` is an alternative statement
   of the same theorem. -/
 theorem Nat.ModEq.pow_totient {x n : ℕ} (h : Nat.Coprime x n) : x ^ φ n ≡ 1 [MOD n] := by
   rw [← ZMod.natCast_eq_natCast_iff]
@@ -571,11 +575,11 @@ theorem frobenius_zmod (p : ℕ) [Fact p.Prime] : frobenius (ZMod p) p = RingHom
 theorem card_units (p : ℕ) [Fact p.Prime] : Fintype.card (ZMod p)ˣ = p - 1 := by
   rw [Fintype.card_units, card]
 
-/-- **Fermat's Little Theorem**: for every unit `a` of `ZMod p`, we have `a ^ (p - 1) = 1`. -/
+/-- *Fermat's Little Theorem*: for every unit `a` of `ZMod p`, we have `a ^ (p - 1) = 1`. -/
 theorem units_pow_card_sub_one_eq_one (p : ℕ) [Fact p.Prime] (a : (ZMod p)ˣ) : a ^ (p - 1) = 1 := by
   rw [← card_units p, pow_card_eq_one]
 
-/-- **Fermat's Little Theorem**: for all nonzero `a : ZMod p`, we have `a ^ (p - 1) = 1`. -/
+/-- *Fermat's Little Theorem*: for all nonzero `a : ZMod p`, we have `a ^ (p - 1) = 1`. -/
 theorem pow_card_sub_one_eq_one {a : ZMod p} (ha : a ≠ 0) :
     a ^ (p - 1) = 1 := by
   have h := FiniteField.pow_card_sub_one_eq_one a ha
@@ -603,7 +607,7 @@ theorem expand_card (f : Polynomial (ZMod p)) :
 
 end ZMod
 
-/-- **Fermat's Little Theorem**: for all `a : ℤ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `a : ℤ` coprime to `p`, we have
 `a ^ (p - 1) ≡ 1 [ZMOD p]`. -/
 theorem Int.ModEq.pow_card_sub_one_eq_one {p : ℕ} (hp : Nat.Prime p) {n : ℤ} (hpn : IsCoprime n p) :
     n ^ (p - 1) ≡ 1 [ZMOD p] := by
@@ -633,14 +637,14 @@ theorem Int.ModEq.pow_eq_pow {p x y : ℕ} (hp : Nat.Prime p) (h : p - 1 ∣ x -
     grw [← pow_sub_mul_pow n hxy, ← h, pow_mul, Int.ModEq.pow_card_sub_one_eq_one hp hn.symm,
       one_pow, one_mul]
 
-/-- **Fermat's Little Theorem**: for all `n : ℕ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `n : ℕ` coprime to `p`, we have
 `n ^ (p - 1) ≡ 1 [MOD p]`. -/
 theorem Nat.ModEq.pow_card_sub_one_eq_one {p : ℕ} (hp : p.Prime) {n : ℕ} (hpn : n.Coprime p) :
     n ^ (p - 1) ≡ 1 [MOD p] := by
   rw [← Int.natCast_modEq_iff, Nat.cast_pow, Nat.cast_one]
   exact Int.ModEq.pow_card_sub_one_eq_one hp (isCoprime_iff_coprime.mpr hpn)
 
-/-- **Fermat's Little Theorem**: for all `n : ℕ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `n : ℕ` coprime to `p`, we have
 `(n ^ (p - 1) - 1) % p = 0`. -/
 theorem Nat.pow_card_sub_one_sub_one_mod_card {p : ℕ} (hp : p.Prime) {n : ℕ} (hpn : n.Coprime p) :
     (n ^ (p - 1) - 1) % p = 0 :=
@@ -756,7 +760,7 @@ theorem Polynomial.roots_X_pow_char_sub_X :
   have := Subfield.fintypeBot F p
   have : (univ : Finset (⊥ : Subfield F)).image Subtype.val = primeSubfieldFinset F p := by
     ext; simp
-  simpa [Subfield.roots_X_pow_char_sub_X_bot, ← image_val_of_injOn Set.injOn_subtype_val, this]
+  simpa [Subfield.roots_X_pow_char_sub_X_bot, ← image_val_of_injOn Set.injOn_subtypeVal, this]
     using (splits_X_pow_char_sub_X (⊥ : Subfield F) p).roots_map (⊥ : Subfield F).subtype
 
 @[deprecated Polynomial.splits_X_pow_char_sub_X +typeChanged (since := "2026-11-15")]
@@ -781,7 +785,7 @@ variable [Finite F]
 /-- In a finite field of characteristic `2`, all elements are squares. -/
 theorem isSquare_of_char_two (hF : ringChar F = 2) (a : F) : IsSquare a :=
   have : CharP F 2 := ringChar.of_eq hF
-  isSquare_of_charTwo' a
+  isSquare_of_charTwo a
 
 /-- In a finite field of odd characteristic, not every element is a square. -/
 theorem exists_nonsquare (hF : ringChar F ≠ 2) : ∃ a : F, ¬IsSquare a := by

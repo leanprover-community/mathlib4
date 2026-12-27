@@ -27,7 +27,6 @@ For the bicategory `Cat`, the definitions in this file are provided in
 `Mathlib/CategoryTheory/Adjunction/Mates.lean`, where you can find more detailed documentation
 about mates.
 
-
 ## Implementation
 
 The correspondence between mates is obtained by combining
@@ -382,7 +381,8 @@ variable {c d : B}
 variable {l₁ l₂ : c ⟶ d} {r₁ r₂ : d ⟶ c}
 variable (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂)
 
-/-- Given two adjunctions `l₁ ⊣ r₁` and `l₂ ⊣ r₂` both between objects `c`, `d`, there is a
+/--
+Given two adjunctions `l₁ ⊣ r₁` and `l₂ ⊣ r₂` both between objects `c`, `d`, there is a
 bijection between 2-morphisms `l₂ ⟶ l₁` and 2-morphisms `r₁ ⟶ r₂`. This is
 defined as a special case of `mateEquiv`, where the two "vertical" 1-morphisms are identities.
 This bijection is `conjugateEquiv`; the image of a 2-morphism under it is called its conjugate.
@@ -550,7 +550,7 @@ theorem conjugateEquiv_symm_comp (α : r₁ ⟶ r₂) (β : r₂ ⟶ r₃) :
     (conjugateEquiv adj₂ adj₃).symm β ≫ (conjugateEquiv adj₁ adj₂).symm α =
       (conjugateEquiv adj₁ adj₃).symm (α ≫ β) := by
   rw [Equiv.eq_symm_apply, ← conjugateEquiv_comp _ adj₂]
-  simp only [Equiv.apply_symm_apply]
+  simp
 
 theorem conjugateEquiv_comm {α : l₂ ⟶ l₁} {β : l₁ ⟶ l₂} (βα : β ≫ α = 𝟙 _) :
     conjugateEquiv adj₁ adj₂ α ≫ conjugateEquiv adj₂ adj₁ β = 𝟙 _ := by
@@ -622,10 +622,10 @@ def conjugateIsoEquiv : (l₂ ≅ l₁) ≃ (r₁ ≅ r₂) where
         rw [conjugateEquiv_symm_comp, Iso.hom_inv_id, conjugateEquiv_symm_id] }
   left_inv := by
     intro α
-    simp only [Equiv.symm_apply_apply]
+    simp
   right_inv := by
     intro α
-    simp only [Equiv.apply_symm_apply]
+    simp
 
 end ConjugateIsomorphism
 
@@ -643,6 +643,7 @@ variable (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂) (adj₃ : f₁ ⊣ u�
       c --→ d             c ←-- d             c ←-- d
          l₂                  r₂                  r₂
 ```
+
 In this case the iterated mate equals the conjugate of the original 2-morphism and is thus an
 isomorphism if and only if the original 2-morphism is. This explains why some Beck-Chevalley
 2-morphisms are isomorphisms.
@@ -658,7 +659,7 @@ theorem iterated_mateEquiv_conjugateEquiv_symm (α : u₂ ≫ r₁ ⟶ r₂ ≫ 
     (mateEquiv adj₁ adj₂).symm ((mateEquiv adj₄ adj₃).symm α) =
       (conjugateEquiv (adj₁.comp adj₄) (adj₃.comp adj₂)).symm α := by
   rw [Equiv.eq_symm_apply, ← iterated_mateEquiv_conjugateEquiv]
-  simp only [Equiv.apply_symm_apply]
+  simp
 
 end IteratedMateEquiv
 

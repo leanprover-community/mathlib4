@@ -162,6 +162,19 @@ lemma apply_eq_zero_of_analyticOrderNatAt_ne_zero (hf : analyticOrderNatAt f z�
     f z₀ = 0 := by
   by_cases hf' : AnalyticAt 𝕜 f z₀ <;> simp_all [analyticOrderNatAt, analyticOrderAt_eq_zero]
 
+lemma analyticOrderNatAt_eq_zero :
+    analyticOrderNatAt f z₀ = 0 ↔ ¬AnalyticAt 𝕜 f z₀ ∨ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt, analyticOrderAt_eq_zero, analyticOrderAt_eq_top, or_assoc,
+    Filter.EventuallyEq]
+
+protected lemma AnalyticAt.analyticOrderNatAt_eq_zero (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt f z₀ = 0 ↔ f z₀ ≠ 0 ∨ f =ᶠ[𝓝 z₀] 0 := by
+  simp [analyticOrderNatAt_eq_zero, hf]
+
+lemma analyticOrderNatAt_pos :
+    0 < analyticOrderNatAt f z₀ ↔ AnalyticAt 𝕜 f z₀ ∧ f z₀ = 0 ∧ ¬f =ᶠ[𝓝 z₀] 0 := by
+  simp [pos_iff_ne_zero, analyticOrderNatAt_eq_zero]
+
 /-- Characterization of which natural numbers are `≤ hf.order`. Useful for avoiding case splits,
 since it applies whether or not the order is `∞`. -/
 lemma natCast_le_analyticOrderAt (hf : AnalyticAt 𝕜 f z₀) {n : ℕ} :
@@ -413,7 +426,7 @@ lemma analyticOrderAt_iterated_deriv {𝕜 : Type*} {E : Type*} [NontriviallyNor
       (n := n - n'.succ) horder)
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eq_sum_add_pow_mul` for a version asserting global equality rather than
@@ -437,7 +450,7 @@ lemma AnalyticAt.exists_eventuallyEq_sum_add_pow_mul [CharZero 𝕜] [CompleteSp
     simp [ite_div, Finset.sum_ite_eq_of_mem _ _ _ (Finset.mem_range.mpr hi)]
 
 attribute [local simp] Nat.factorial_ne_zero in
-/-- A version of **Taylor's theorem** for analytic functions in one variable, with the error
+/-- A version of *Taylor's theorem* for analytic functions in one variable, with the error
 term of the form `z ^ n` times a function analytic at 0.
 
 (See `AnalyticAt.exists_eventuallyEq_sum_add_pow_mul` for a version asserting equality on a
@@ -662,7 +675,7 @@ theorem isClopen_setOfPred_analyticOrderAt_eq_top (hf : AnalyticOnNhd 𝕜 f U) 
   constructor
   · rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
     intro z hz
-    rcases (hf z.1 z.2).eventually_eq_zero_or_eventually_ne_zero with h | h
+    rcases (hf z.val z.property).eventually_eq_zero_or_eventually_ne_zero with h | h
     · -- Case: f is locally zero in a punctured neighborhood of z
       rw [← analyticOrderAt_eq_top] at h
       tauto
@@ -674,7 +687,8 @@ theorem isClopen_setOfPred_analyticOrderAt_eq_top (hf : AnalyticOnNhd 𝕜 f U) 
         push _ ∈ _
         by_cases h₁w : w = z
         · rwa [h₁w]
-        · rw [(hf _ w.2).analyticOrderAt_eq_zero.2 ((h₁t' w hw) (Subtype.coe_ne_coe.mpr h₁w))]
+        · rw [(hf _ w.property).analyticOrderAt_eq_zero.2
+            ((h₁t' w hw) (Subtype.coe_ne_coe.mpr h₁w))]
           exact ENat.zero_ne_top
       · exact ⟨isOpen_induced h₂t', h₃t'⟩
   · apply isOpen_iff_forall_mem_open.mpr

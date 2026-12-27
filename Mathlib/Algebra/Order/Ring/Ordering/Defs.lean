@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
@@ -17,14 +17,14 @@ as predicates on `Subsemiring R`.
 ## Definitions
 
 * `IsOrdering`: an ordering is a subsemiring `O` such that `O ∪ -O = R` and
-the support `O ∩ -O` of `O` forms a prime ideal.
+  the support `O ∩ -O` of `O` forms a prime ideal.
 * `IsPreordering`: a preordering is a subsemiring that contains all squares, but not `-1`.
 
 All orderings are preorderings.
 
 ## References
 
-- [*An introduction to real algebra*, T.Y. Lam][lam_1984]
+* {cite "lam_1984"}[T. Y. Lam, _An introduction to real algebra_]
 -/
 
 @[expose] public section
@@ -207,7 +207,7 @@ theorem copy_eq (P : RingPreordering R) (S : Set R) (hS : S = P) : P.copy S hS =
 end copy
 
 /-!
-#### Support
+## Support
 -/
 
 section supportAddSubgroup
@@ -282,6 +282,7 @@ end support
 
 /--
 An ordering `O` on a ring `R` is a preordering such that
+
 1. `O` contains either `x` or `-x` for each `x` in `R` and
 2. the support of `O` is a prime ideal.
 -/

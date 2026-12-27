@@ -12,9 +12,9 @@ public import Mathlib.NumberTheory.LSeries.Dirichlet
 # The Euler Product for the Riemann Zeta Function and Dirichlet L-Series
 
 The first main result of this file is the Euler Product formula for the Riemann ζ function
-$$\prod_p \frac{1}{1 - p^{-s}}
-   = \lim_{n \to \infty} \prod_{p < n} \frac{1}{1 - p^{-s}} = \zeta(s)$$
-for $s$ with real part $> 1$ ($p$ runs through the primes).
+$$`\prod_p \frac{1}{1 - p^{-s}}
+   = \lim_{n \to \infty} \prod_{p < n} \frac{1}{1 - p^{-s}} = \zeta(s)`
+for `s` with real part `> 1` (`p` runs through the primes).
 `riemannZeta_eulerProduct` is the second equality above. There are versions
 `riemannZeta_eulerProduct_hasProd` and `riemannZeta_eulerProduct_tprod` in terms of `HasProd`
 and `tprod`, respectively.
@@ -160,7 +160,7 @@ theorem riemannZeta_eulerProduct_exp_log {s : ℂ} (hs : 1 < s.re) :
   LSeries_one_eq_riemannZeta hs ▸ ArithmeticFunction.LSeries_zeta_eulerProduct_exp_log hs
 
 /-!
-### Changing the level of a Dirichlet `L`-series
+## Changing the level of a Dirichlet `L`-series
 -/
 
 /-- If `χ` is a Dirichlet character and its level `M` divides `N`, then we obtain the L-series
@@ -228,7 +228,7 @@ theorem DirichletCharacter.eulerProduct_log_eq_LSeries (hs : 1 < s.re) :
       refine tsum_congr fun p ↦ tsum_congr fun k ↦ ?_
       have : Complex.log p ≠ 0 := mod_cast p.prop.log_ne_zero
       simp [mul_pow, ← cpow_nat_mul, ← natCast_cpow_natCast_mul, vonMangoldt_apply_pow,
-        vonMangoldt_apply_prime p.2, field]
+        vonMangoldt_apply_prime p.property, field]
     _ = ∑' n : {n : ℕ // IsPrimePow n}, f n := by
       rw [← tsum_primes_pow_eq]
       · exact tsum_congr fun p ↦ tsum_congr fun k ↦ (by unfold f; simp; ring)

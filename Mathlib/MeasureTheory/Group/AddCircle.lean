@@ -14,7 +14,7 @@ import Mathlib.MeasureTheory.Group.AEStabilizer
 
 The file is a place to collect measure-theoretic results about the additive circle.
 
-## Main definitions:
+## Main definitions
 
 * `AddCircle.closedBall_ae_eq_ball`: open and closed balls in the additive circle are almost
   equal
@@ -23,7 +23,6 @@ The file is a place to collect measure-theoretic results about the additive circ
 -/
 
 public section
-
 
 open Set Filter MeasureTheory MeasureTheory.Measure Metric
 

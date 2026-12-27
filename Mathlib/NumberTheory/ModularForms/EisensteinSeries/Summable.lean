@@ -206,8 +206,8 @@ lemma summable_one_div_norm_rpow {k : ℝ} (hk : 2 < k) :
     refine ⟨fun n ↦ (hasSum_fintype (β := box (α := ℤ × ℤ) n) _).summable, ?_⟩
     suffices Summable fun n : ℕ ↦ ∑' (_ : box (α := ℤ × ℤ) n), (n : ℝ) ^ (-k) by
       refine this.congr fun n ↦ tsum_congr fun p ↦ ?_
-      simp only [← Int.mem_box.mp p.2, Nat.cast_max, norm_eq_max_natAbs, Matrix.cons_val_zero,
-        Matrix.cons_val_one]
+      simp only [← Int.mem_box.mp p.property, Nat.cast_max, norm_eq_max_natAbs,
+        Matrix.cons_val_zero, Matrix.cons_val_one]
     simp only [tsum_fintype, univ_eq_attach, sum_const, card_attach, nsmul_eq_mul]
     apply ((Real.summable_nat_rpow.mpr (by linarith : 1 - k < -1)).mul_left
       8).of_norm_bounded_eventually_nat
@@ -271,8 +271,8 @@ private lemma aux_isBigO_linear (z : ℍ) (a b : ℤ) :
   simp [abs_of_pos (r_pos _)]
 
 lemma isLittleO_const_left_of_properSpace_of_discreteTopology
-    {α : Type*} (a : α) [NormedAddCommGroup α] [DiscreteTopology α]
-    [ProperSpace α] : (fun _ : α ↦ a) =o[cofinite] (‖·‖) := by
+    {E : Type*} (a : E) [NormedAddCommGroup E] [DiscreteTopology E]
+    [ProperSpace E] : (fun _ : E ↦ a) =o[cofinite] (‖·‖) := by
   simpa [isLittleO_const_left, Function.comp_def] using
     .inr <| tendsto_norm_comp_cofinite_atTop_of_isClosedEmbedding IsClosedEmbedding.id
 

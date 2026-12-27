@@ -22,6 +22,7 @@ Yoneda lemma is also expressed as a natural isomorphism
 `yonedaLemma : yonedaPairing C ≅ yonedaEvaluation C`.
 
 ## References
+
 * [Stacks: Opposite Categories and the Yoneda Lemma](https://stacks.math.columbia.edu/tag/001L)
 -/
 
@@ -275,10 +276,12 @@ end Coyoneda
 
 namespace Functor
 
-/-- The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
+/--
+The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
 
 In the situation where `F` factors through a concrete category, it may be more convenient to use
-the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`. -/
+the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`.
+-/
 structure RepresentableBy (F : Cᵒᵖ ⥤ Type v) (Y : C) where
   /-- the natural bijection `(X ⟶ Y) ≃ F.obj (op X)`. -/
   homEquiv {X : C} : (X ⟶ Y) ≃ F.obj (op X)
@@ -1121,7 +1124,7 @@ lemma isIso_of_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y)
     IsIso f := by
   obtain ⟨g, hg : f ≫ g = 𝟙 X⟩ := (hf X).2 (𝟙 X)
   refine ⟨g, hg, (hf _).1 ?_⟩
-  simp only [Category.comp_id, ← Category.assoc, hg, Category.id_comp]
+  simp [← Category.assoc, hg]
 
 lemma isIso_iff_coyoneda_map_bijective {X Y : C} (f : X ⟶ Y) :
     IsIso f ↔ (∀ (T : C), Function.Bijective (fun (x : Y ⟶ T) => f ≫ x)) := by
@@ -1248,7 +1251,7 @@ functor. -/
 def Functor.sectionsEquivHom (F : C ⥤ Type u₂) (X : Type u₂) [Unique X] :
     F.sections ≃ ((const _).obj X ⟶ F) where
   toFun s :=
-    { app j := ↾fun _ ↦ s.1 j
+    { app j := ↾fun _ ↦ s.val j
       naturality _ _ _ := by ext x; simp }
   invFun τ := by
     refine ⟨fun j ↦ τ.app _ (default : X), fun φ ↦ ?_⟩

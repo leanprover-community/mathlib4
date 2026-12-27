@@ -25,7 +25,6 @@ right-invariant measure.
 
 * `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`: If `μ` satisfies
   `QuotientMeasureEqMeasurePreimage`, then `μ` is a left-invariant measure.
-
 * `MeasureTheory.leftInvariantIsQuotientMeasureEqMeasurePreimage`: If `μ` is left-invariant, and
   the action of `Γ` on `G` has finite covolume, and `μ` satisfies the right scaling condition, then
   it satisfies `QuotientMeasureEqMeasurePreimage`. This is a converse to
@@ -40,7 +39,7 @@ is equipped with a sigma-finite Haar measure.
   `MeasureTheory.QuotientMeasureEqMeasurePreimage.mulInvariantMeasure_quotient`.
 
 Note that a group `G` with Haar measure that is both left and right invariant is called
-**unimodular**.
+*unimodular*.
 -/
 
 public section
@@ -55,7 +54,7 @@ section
 @[to_additive /-- Measurability of the action of the additive topological group `G` on the
   left-coset space `G / Γ`. -/]
 instance QuotientGroup.measurableSMul {G : Type*} [Group G] {Γ : Subgroup G} [MeasurableSpace G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G] [BorelSpace (G ⧸ Γ)] :
+    [TopologicalSpace G] [IsTopologicalGroup G] [OpensMeasurableSpace G] [BorelSpace (G ⧸ Γ)] :
     MeasurableSMul G (G ⧸ Γ) where
 
 end
@@ -222,7 +221,7 @@ itself Haar. -/]
 theorem MeasureTheory.QuotientMeasureEqMeasurePreimage.haarMeasure_quotient [LocallyCompactSpace G]
     [QuotientMeasureEqMeasurePreimage ν μ] [i : HasFundamentalDomain Γ.op G ν]
     [IsFiniteMeasure μ] : IsHaarMeasure μ := by
-  obtain ⟨K⟩ := PositiveCompacts.nonempty' (α := G)
+  obtain ⟨K⟩ := PositiveCompacts.nonempty' (X := G)
   let K' : PositiveCompacts (G ⧸ Γ) :=
     K.map π QuotientGroup.continuous_mk QuotientGroup.isOpenMap_coe
   have : IsMulLeftInvariant μ :=
@@ -364,15 +363,15 @@ lemma _root_.MeasureTheory.IsFundamentalDomain.absolutelyContinuous_map
     ext g
     rw [Set.mem_smul_set_iff_inv_smul_mem, mem_preimage, mem_preimage]
     congr! 1
-    convert QuotientGroup.mk_mul_of_mem g (γ⁻¹).2 using 1
+    convert QuotientGroup.mk_mul_of_mem g (γ⁻¹).property using 1
   exact MeasurableSet.preimage s_meas meas_π
 
 attribute [-instance] Quotient.instMeasurableSpace
 
-/-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the
+/-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the
   integral of a function `f` on `G` with respect to a right-invariant measure `μ` is equal to the
   integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/
-@[to_additive /-- This is a simple version of the **Unfolding Trick**: Given a subgroup `Γ` of an
+@[to_additive /-- This is a simple version of the *Unfolding Trick*: Given a subgroup `Γ` of an
   additive group `G`, the integral of a function `f` on `G` with respect to a right-invariant
   measure `μ` is equal to the integral over the quotient `G ⧸ Γ` of the automorphization of `f`. -/]
 lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddCommGroup E]
@@ -391,7 +390,7 @@ lemma QuotientGroup.integral_eq_integral_automorphize {E : Type*} [NormedAddComm
     exact ne_of_lt hf₁.2
 
 -- we can't use `to_additive`, because it tries to translate `*` into `+`
-/-- This is the **Unfolding Trick**: Given a subgroup `Γ` of a group `G`, the integral of a
+/-- This is the *Unfolding Trick*: Given a subgroup `Γ` of a group `G`, the integral of a
   function `f` on `G` times the lift to `G` of a function `g` on the quotient `G ⧸ Γ` with respect
   to a right-invariant measure `μ` on `G`, is equal to the integral over the quotient of the
   automorphization of `f` times `g`. -/
@@ -433,7 +432,7 @@ include h𝓕
 
 local notation "μ_𝓕" => Measure.map (@QuotientAddGroup.mk G' _ Γ') (μ'.restrict 𝓕')
 
-/-- This is the **Unfolding Trick**: Given an additive subgroup `Γ'` of an additive group `G'`, the
+/-- This is the *Unfolding Trick*: Given an additive subgroup `Γ'` of an additive group `G'`, the
   integral of a function `f` on `G'` times the lift to `G'` of a function `g` on the quotient
   `G' ⧸ Γ'` with respect to a right-invariant measure `μ` on `G'`, is equal to the integral over
   the quotient of the automorphization of `f` times `g`. -/

@@ -80,7 +80,6 @@ when `i ≤ j`. -/
 def restrictionLT : Set.Iio i ⥤ C :=
   (Set.principalSegIioIicOfLE hi).monotone.functor ⋙ F
 
-
 @[simp]
 lemma restrictionLT_obj (k : J) (hk : k < i) :
     (restrictionLT F hi).obj ⟨k, hk⟩ = F.obj ⟨k, hk.le.trans hi⟩ := rfl
@@ -97,6 +96,7 @@ def coconeOfLE : Cocone (restrictionLT F hi) :=
 
 /-- The functor `Set.Iic i ⥤ C` obtained by "restriction" of `F : Set.Iic j ⥤ C`
 when `i ≤ j`. -/
+@[implicit_reducible]
 def restrictionLE : Set.Iic i ⥤ C :=
   (Set.initialSegIicIicOfLE hi).monotone.functor ⋙ F
 
@@ -147,7 +147,7 @@ def toSuccArrow (X : C) : Arrow C := Arrow.mk (Φ.toSucc X)
 lemma prop_iff {X Y : C} (f : X ⟶ Y) :
     Φ.prop f ↔ Arrow.mk f = Φ.toSuccArrow X := by
   constructor
-  · rintro ⟨_⟩
+  · rintro ⟨-⟩
     rfl
   · intro h
     rw [← Φ.prop.arrow_mk_mem_toSet_iff, h]
@@ -349,7 +349,7 @@ lemma ext (h : ∀ (k₁ k₂ : K) (h₁₂ : k₁ ≤ k₂) (h₂ : k₂ ≤ x)
     MapEq F G k₁ k₂ h₁₂ h₂) :
     F = G := by
   apply Arrow.functor_ext
-  rintro ⟨k₁, _⟩ ⟨k₂, h₂⟩ f
+  rintro ⟨k₁, -⟩ ⟨k₂, h₂⟩ f
   apply h
 
 end subsingleton
@@ -397,7 +397,7 @@ instance subsingleton : Subsingleton (Φ.Iteration j) where
         simp only [MapEq, ← arrowMap_restrictionLE _ h₄.le _ _ _ (by rfl), this]
       · obtain rfl : j = k₂ := le_antisymm (by simpa using h₄) h₃
         have : restrictionLT iter₁.F le_rfl = restrictionLT iter₂.F le_rfl :=
-          Arrow.functor_ext (fun _ l _ ↦ this _ _ _ _ l.2)
+          Arrow.functor_ext (fun _ l _ ↦ this _ _ _ _ l.property)
         by_cases h₅ : k₁ < j
         · dsimp [MapEq]
           simp_rw [arrowMap_limit _ _ h₁ _ _ h₅, this]

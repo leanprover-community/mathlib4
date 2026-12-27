@@ -94,7 +94,7 @@ lemma z_mem_Icc_one_succ : T.z ∈ Icc 1 k := T.swap.y_mem_Icc_one_succ
 
 instance : Fintype (Triple k) :=
   .ofSurjective (fun (t : {t : Icc 1 (k + 1) × Icc 1 k × Icc 1 k //
-    t.1.1 * t.1.1 + 4 * t.2.1 * t.2.2 = 4 * k + 1}) ↦ ⟨_, _, _, t.2⟩) <| fun T ↦ by
+    t.1.val * t.1.val + 4 * t.2.1 * t.2.2 = 4 * k + 1}) ↦ ⟨_, _, _, t.property⟩) <| fun T ↦ by
     use ⟨(⟨_, T.x_mem_Icc_one_succ⟩, ⟨_, T.y_mem_Icc_one_succ⟩, ⟨_, T.z_mem_Icc_one_succ⟩), T.eqn⟩
 
 /-- The complicated involution, defined piecewise according to how `x` compares with
@@ -133,7 +133,7 @@ end Zagier
 
 open Zagier.Triple
 
-/-- **Fermat's theorem on sums of two squares** (Wiedijk #20).
+/-- *Fermat's theorem on sums of two squares* (Wiedijk #20).
 Every prime congruent to 1 mod 4 is the sum of two squares, proved using Zagier's involutions. -/
 theorem Nat.Prime.sq_add_sq' {p : ℕ} [h : Fact p.Prime] (hp : p % 4 = 1) :
     ∃ a b, a ^ 2 + b ^ 2 = p := by

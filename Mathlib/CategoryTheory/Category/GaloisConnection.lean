@@ -16,7 +16,6 @@ public import Mathlib.CategoryTheory.Category.Preorder
 
 @[expose] public section
 
-
 universe u v
 
 section

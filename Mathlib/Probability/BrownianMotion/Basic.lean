@@ -65,7 +65,7 @@ section IsPreBrownianReal
 
 /-! ### Pre-Brownian motion -/
 
-/-- A stochastic process is called **pre-Brownian** if its finite-dimensional laws are those
+/-- A stochastic process is called *pre-Brownian* if its finite-dimensional laws are those
 of the Brownian motion, see `projectiveFamily`.
 
 Note: we name the constructor `mk'` so as to define later `IsPreBrownianReal.mk`, which to
@@ -102,7 +102,7 @@ lemma IsPreBrownianReal.eval_zero_ae_eq_zero (hB : IsPreBrownianReal B P) :
   exact this.ae_eq_of_dirac
 
 lemma IsPreBrownianReal.hasLaw_sub (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
-    HasLaw (B s - B t) (gaussianReal 0 (nndist s.1 t.1)) P :=
+    HasLaw (B s - B t) (gaussianReal 0 (nnDist s.val t.val)) P :=
   (measurePreserving_eval_sub_eval_projectiveFamily
     {s, t} ⟨s, by simp⟩ ⟨t, by simp⟩).hasLaw.comp (hB.hasLaw _)
 
@@ -122,6 +122,7 @@ lemma IsPreBrownianReal.covariance_eval (hB : IsPreBrownianReal B P) (s t : ℝ�
   · rw [covariance_eval_projectiveFamily]
   all_goals exact Measurable.aemeasurable (by fun_prop)
 
+-- TODO: make to_fun generate this lemma
 lemma IsPreBrownianReal.covariance_fun_eval (hB : IsPreBrownianReal B P) (s t : ℝ≥0) :
     cov[fun ω ↦ B s ω, fun ω ↦ B t ω; P] = min s t :=
   hB.covariance_eval s t
@@ -155,7 +156,7 @@ theorem IsGaussianProcess.isPreBrownianReal_of_covariance (h1 : IsGaussianProces
       rw [PiLp.coe_symm_continuousLinearEquiv, covarianceBilin_apply_pi, covarianceBilin_apply_pi]
       · congrm ∑ i, ∑ j, _ * ?_
         rw [covariance_eval_projectiveFamily, covariance_map]
-        · wlog hij : i.1 ≤ j.1 generalizing i j
+        · wlog hij : i.val ≤ j.val generalizing i j
           · rw [covariance_comm, this j i (by grind), min_comm]
           rw [min_eq_left hij]
           exact h3 i j hij
@@ -227,7 +228,7 @@ lemma IsPreBrownianReal.smul (hB : IsPreBrownianReal B P) {c : ℝ≥0} (hc : c 
     · simp [field]
     · exact mul_le_mul_right hst c
 
-/-- **Weak Markov property**: If `B` is a pre-Brownian motion, then
+/-- *Weak Markov property*: If `B` is a pre-Brownian motion, then
 `t ↦ B (t₀ + t) - B t₀` is a pre-Brownian motion which is independent from `(B t, t ≤ t₀)`.
 This is the proof that it is pre-Brownian,
 see `IsPreBrownianReal.indepFun_shift` for independence. -/
@@ -245,7 +246,7 @@ lemma IsPreBrownianReal.shift (hB : IsPreBrownianReal B P) (t₀ : ℝ≥0) :
     any_goals exact (hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two
     exact hB.isGaussianProcess.hasGaussianLaw_sub.memLp_two
 
-/-- **Weak Markov property**: If `B` is a pre-Brownian motion, then
+/-- *Weak Markov property*: If `B` is a pre-Brownian motion, then
 `B (t₀ + t) - B t₀` is a pre-Brownian motion which is independent from `(B t, t ≤ t₀)`.
 This is the proof of independence, see `IsPreBrownianReal.shift` for the proof
 that it is pre-Brownian. -/
@@ -296,7 +297,7 @@ section IsBrownianReal
 
 variable {B X : ℝ≥0 → Ω → ℝ}
 
-/-- A stochastic process is called **Brownian** if its finite-dimensional laws are those
+/-- A stochastic process is called *Brownian* if its finite-dimensional laws are those
 of the Brownian motion, see `IsPreBrownianReal`, and if it has almost-surely continuous paths. -/
 structure IsBrownianReal (X : ℝ≥0 → Ω → ℝ) (P : Measure Ω := by volume_tac) : Prop
     extends IsPreBrownianReal X P where
