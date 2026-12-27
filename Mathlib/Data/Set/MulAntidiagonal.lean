@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Order.WellFoundedSet
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Multiplication antidiagonal -/
 
 @[expose] public section

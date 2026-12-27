@@ -52,7 +52,7 @@ instance Sym.hasCoe (α : Type*) (n : ℕ) : CoeOut (Sym α n) (Multiset α) :=
 
 /-- This is the `List.Perm` setoid lifted to `Vector`.
 
-See note [reducible non-instances].
+See {library_note}`reducible non-instances`.
 -/
 abbrev List.Vector.Perm.isSetoid (α : Type*) (n : ℕ) : Setoid (Vector α n) :=
   (List.isSetoid α).comap Subtype.val
@@ -242,7 +242,7 @@ def symEquivSym' {α : Type*} {n : ℕ} : Sym α n ≃ Sym' α n :=
 
 theorem cons_equiv_eq_equiv_cons (α : Type*) (n : ℕ) (a : α) (s : Sym α n) :
     (a :: symEquivSym' s) = symEquivSym' (a ::ₛ s) := by
-  rcases s with ⟨⟨l⟩, _⟩
+  rcases s with ⟨⟨l⟩, -⟩
   rfl
 
 instance instZeroSym : Zero (Sym α 0) :=
@@ -350,11 +350,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Note: `Sym.map_id` is not simp-normal, as simp ends up unfolding `id` with `Sym.map_congr` -/
 @[simp]
 theorem map_id' {α : Type*} {n : ℕ} (s : Sym α n) : Sym.map (fun x : α => x) s = s := by
-  ext; simp only [map, Multiset.map_id', ← val_eq_coe]
+  ext; simp [map, ← val_eq_coe]
 
 set_option backward.isDefEq.respectTransparency false in
 theorem map_id {α : Type*} {n : ℕ} (s : Sym α n) : Sym.map id s = s := by
-  ext; simp only [map, id_eq, Multiset.map_id', ← val_eq_coe]
+  ext; simp [map, ← val_eq_coe]
 
 @[simp]
 theorem map_map {α β γ : Type*} {n : ℕ} (g : β → γ) (f : α → β) (s : Sym α n) :
@@ -612,7 +612,7 @@ theorem decode_encode [DecidableEq α] (s : Sym (Option α) n.succ) : decode (en
   · simp [h]
   · simp only [decode, h, not_false_iff, encode_of_none_notMem, Embedding.some_apply, map_map,
       comp_apply, Option.some_get]
-    convert s.attach_map_coe
+    exact s.attach_map_coe
 
 @[simp]
 theorem encode_decode [DecidableEq α] (s : Sym (Option α) n ⊕ Sym α n.succ) :
@@ -621,7 +621,7 @@ theorem encode_decode [DecidableEq α] (s : Sym (Option α) n ⊕ Sym α n.succ)
   · simp
   · unfold SymOptionSuccEquiv.encode
     split_ifs with h
-    · obtain ⟨a, _, ha⟩ := Multiset.mem_map.mp h
+    · obtain ⟨a, -, ha⟩ := Multiset.mem_map.mp h
       exact Option.some_ne_none _ ha
     · congrm Sum.inr ?_
       refine map_injective (Option.some_injective _) _ ?_

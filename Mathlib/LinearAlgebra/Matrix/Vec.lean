@@ -8,10 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Hadamard
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-! # Vectorization of matrices
 
 This file defines `Matrix.vec A`, the vectorization of a matrix `A`,
@@ -20,7 +16,7 @@ formed by stacking the columns of A into a single large column vector.
 Since mathlib indices matrices by arbitrary types rather than `Fin n`,
 the result of `Matrix.vec` on `A : Matrix m n R` is indexed by `n × m`.
 The `Fin (n * m)` interpretation can be restored by composing with `finProdFinEquiv.symm`:
-```lean
+```code lean
 -- ![1, 2, 3, 4]
 #eval vec !![1, 3; 2, 4] ∘ finProdFinEquiv.symm
 ```
@@ -29,9 +25,9 @@ While it may seem more natural to index by `m × n`, keeping the indices in the 
 this would amount to stacking the rows into one long row, and goes against the literature.
 If you want this function, you can write `Matrix.vec Aᵀ` instead.
 
-### References
+## References
 
-* [Wikipedia](https://en.wikipedia.org/wiki/Vectorization_(mathematics))
+* [Wikipedia](https://en.wikipedia.org/wiki/Vectorization_\(mathematics\))
 -/
 
 @[expose] public section

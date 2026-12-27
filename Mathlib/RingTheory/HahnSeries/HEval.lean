@@ -46,9 +46,11 @@ variable [AddCommMonoid Γ] [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] [Comm
 
 variable [CommRing V] [Algebra R V]
 
-/-- A summable family given by scalar multiples of powers of a positive order Hahn series.
+/--
+A summable family given by scalar multiples of powers of a positive order Hahn series.
 
-The scalar multiples are given by the coefficients of a power series. -/
+The scalar multiples are given by the coefficients of a power series.
+-/
 abbrev powerSeriesFamily (x : V⟦Γ⟧) (f : PowerSeries R) : SummableFamily Γ V ℕ :=
   smulFamily (fun n => f.coeff n) (powers x)
 

@@ -333,13 +333,15 @@ theorem IsProj.trace {p : Submodule R M} {f : M →ₗ[R] M} (h : IsProj p f) [M
   rw [h.eq_conj_prodMap, trace_conj', trace_prodMap', trace_id, map_zero, add_zero]
 
 open LinearMap in
-/-- An idempotent endomorphism of a module over a characteristic-zero commutative ring
+/--
+An idempotent endomorphism of a module over a characteristic-zero commutative ring
 with vanishing trace is the zero map, provided its range and kernel are finite and free.
 
 The `Module.Free` and `Module.Finite` instance arguments on `range e` and `ker e` are
 automatic over a field, and more generally over any principal ideal domain `R` for which
 `M` itself is finite and free (submodules of finite free modules over a PID are finite
-and free). -/
+and free).
+-/
 theorem IsIdempotentElem.trace_eq_zero_iff {R : Type*} [CommRing R] [CharZero R]
     {M : Type*} [AddCommGroup M] [Module R M]
     {e : M →ₗ[R] M} (he : IsIdempotentElem e)
@@ -396,7 +398,6 @@ lemma Module.Free.bijective_algebraMap_of_finrank_eq_one {R S : Type*} [CommRing
     [Algebra R S] [Nontrivial R] [Free R S] (h : finrank R S = 1) :
     Function.Bijective (algebraMap R S) := by
   have : Module.Finite R S := finite_of_finrank_pos (by grind)
-  have : Free R (Module.End R S) := .of_equiv (dualTensorHomEquiv R S S)
   let f : S →ₐ[R] (S →ₗ[R] S) := Algebra.lmul R S
   have h1 : LinearMap.trace R S ∘ₗ f ∘ₗ Algebra.linearMap R S = LinearMap.id := by ext; simp [h]
   let b : Basis (Unit × Unit) R (End R S) :=

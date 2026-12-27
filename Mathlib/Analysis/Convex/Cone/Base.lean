@@ -16,7 +16,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 /-!
 # Bases of cones
 
-A *base* of a cone `C` is a convex set `B ⊆ C` such that every nonzero element of `C` is a
+A _base_ of a cone `C` is a convex set `B ⊆ C` such that every nonzero element of `C` is a
 positive multiple of exactly one element of `B`. We do not define bases in general. Instead we
 study the sets `↑C ∩ f ⁻¹' {1}` cut out by a linear functional `f`, which are bases of `C`
 exactly when `f` is positive on the nonzero elements of `C`.
@@ -113,7 +113,7 @@ positive on the nonzero elements of the cone is bounded below by a positive mult
 norm. -/
 theorem ProperCone.exists_pos_forall_mul_norm_le (C : ProperCone ℝ E) {f : StrongDual ℝ E}
     (hf : ∀ x ∈ C, x ≠ 0 → 0 < f x) : ∃ c : ℝ, 0 < c ∧ ∀ x ∈ C, c * ‖x‖ ≤ f x := by
-  obtain ⟨c, hc, hle⟩ := ((isCompact_sphere (0 : E) 1).inter_left C.isClosed).exists_forall_le'
+  obtain ⟨c, hc, hle⟩ := ((isCompact_sphere (0 : E) 1).inter_left C.isClosed).exists_forall_le
     f.continuous.continuousOn (a := 0) fun y hy ↦ hf y hy.1 (ne_of_mem_sphere hy.2 one_ne_zero)
   refine ⟨c, hc, fun x hx ↦ ?_⟩
   obtain rfl | hx0 := eq_or_ne x 0

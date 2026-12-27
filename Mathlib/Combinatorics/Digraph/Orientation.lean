@@ -16,16 +16,16 @@ the edge orientations of `Digraph`.
 
 ## Main Definitions
 
-- `Digraph.toSimpleGraphInclusive`: Converts a `Digraph` to a `SimpleGraph` by creating an
+* `Digraph.toSimpleGraphInclusive`: Converts a `Digraph` to a `SimpleGraph` by creating an
   undirected edge if either orientation exists in the digraph.
-- `Digraph.toSimpleGraphStrict`: Converts a `Digraph` to a `SimpleGraph` by creating an undirected
+* `Digraph.toSimpleGraphStrict`: Converts a `Digraph` to a `SimpleGraph` by creating an undirected
   edge only if both orientations exist in the digraph.
 
 ## TODO
 
-- Show that there is an isomorphism between loopless complete digraphs and oriented graphs.
-- Define more ways to orient a `SimpleGraph`.
-- Provide lemmas on how `toSimpleGraphInclusive` and `toSimpleGraphStrict` relate to other lattice
+* Show that there is an isomorphism between loopless complete digraphs and oriented graphs.
+* Define more ways to orient a `SimpleGraph`.
+* Provide lemmas on how `toSimpleGraphInclusive` and `toSimpleGraphStrict` relate to other lattice
   structures on `SimpleGraph`s and `Digraph`s.
 
 ## Tags

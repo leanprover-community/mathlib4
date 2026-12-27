@@ -17,7 +17,7 @@ This file contains some results on cardinality of Ore localizations.
 
 ## TODO
 
-- Prove or disprove `OreLocalization.cardinalMk_le_lift_cardinalMk_of_commute`
+* Prove or disprove `OreLocalization.cardinalMk_le_lift_cardinalMk_of_commute`
   with `Commute` assumption removed.
 -/
 

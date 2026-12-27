@@ -18,6 +18,7 @@ homomorphism `f : α →o β` is a function `α → β` along with a proof that 
 ## Main definitions
 
 In this file we define the following bundled monotone maps:
+
 * `OrderHom α β` a.k.a. `α →o β`: Preorder homomorphism.
   An `OrderHom α β` is a function `f : α → β` such that `a₁ ≤ a₂ → f a₁ ≤ f a₂`
 * `OrderEmbedding α β` a.k.a. `α ↪o β`: Relation embedding.
@@ -145,7 +146,7 @@ export OrderIsoClass (map_le_map_iff)
 attribute [simp] map_le_map_iff
 
 /-- Turn an element of a type `F` satisfying `OrderIsoClass F α β` into an actual `OrderIso`. -/
-def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
+protected def OrderIso.ofClass [LE α] [LE β] [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
     α ≃o β :=
   { EquivLike.toEquiv f with map_rel_iff' := map_le_map_iff f }
 
@@ -167,7 +168,7 @@ protected theorem monotone (f : F) : Monotone f := fun _ _ => map_rel f
 protected theorem mono (f : F) : Monotone f := fun _ _ => map_rel f
 
 /-- Turn an element of a type `F` satisfying `OrderHomClass F α β` into an actual `OrderHom`. -/
-def _root_.OrderHom.ofClass (f : F) : α →o β where
+protected def _root_.OrderHom.ofClass (f : F) : α →o β where
   toFun := f
   monotone' := OrderHomClass.monotone f
 
@@ -202,7 +203,7 @@ theorem map_lt_map_iff (f : F) {a b : α} : f a < f b ↔ a < b :=
 @[to_dual (attr := simp) lt_map_inv_iff]
 theorem map_inv_lt_iff (f : F) {a : α} {b : β} : EquivLike.inv f b < a ↔ b < f a := by
   rw [← map_lt_map_iff f]
-  simp only [EquivLike.apply_inv_apply]
+  simp
 
 @[to_dual self]
 theorem map_inv_lt_map_inv_iff (f : F) {a b : β} :
@@ -225,7 +226,7 @@ instance : OrderHomClass (α →o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [FunLike F α β] [OrderHomClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderHom.ofClass f) = f := rfl
 
 @[simp] theorem coe_mk (f : α → β) (hf : Monotone f) : ⇑(mk f hf) = f := rfl
 
@@ -235,7 +236,7 @@ protected theorem monotone (f : α →o β) : Monotone f :=
 protected theorem mono (f : α →o β) : Monotone f :=
   f.monotone
 
-/-- See Note [custom simps projection]. We give this manually so that we use `toFun` as the
+/-- See {library_note}`custom simps projection`. We give this manually so that we use `toFun` as the
 projection directly instead. -/
 def Simps.coe (f : α →o β) : α → β := f
 
@@ -788,7 +789,7 @@ instance : OrderIsoClass (α ≃o β) α β where
 
 @[simp]
 protected theorem coe_ofClass [EquivLike F α β] [OrderIsoClass F α β] (f : F) :
-    ⇑(ofClass f) = f := rfl
+    ⇑(OrderIso.ofClass f) = f := rfl
 
 @[simp]
 theorem toFun_eq_coe {f : α ≃o β} : f.toFun = f :=

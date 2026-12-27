@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Subscheme associated to an ideal sheaf
 
@@ -75,8 +72,7 @@ lemma ker_glueDataObjι_appTop (U : X.affineOpens) :
   rw [← Ideal.mk_ker (I := I.ideal _)]
   change RingHom.ker (Spec.map φ ≫ _).appTop.hom = (RingHom.ker φ.hom).comap _
   rw [← RingHom.ker_equiv_comp _ (Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv, RingHom.comap_ker,
-    RingEquiv.toRingHom_eq_coe, Iso.commRingCatIsoToRingEquiv_toRingHom, ← CommRingCat.hom_comp,
-    ← CommRingCat.hom_comp]
+    Iso.toRingHom_commRingCatIsoToRingEquiv, ← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
   congr 2
   simp only [Scheme.Hom.comp_app, TopologicalSpace.Opens.map_top, Category.assoc,
     Scheme.ΓSpecIso_naturality, Scheme.Opens.topIso_hom]
@@ -335,7 +331,7 @@ def gluedTo : I.glueData.glued ⟶ X :=
 @[reassoc (attr := simp)]
 private lemma ι_gluedTo (U : X.affineOpens) :
     I.glueData.ι U ≫ I.gluedTo = I.glueDataObjι U ≫ U.val.ι :=
-  Multicoequalizer.π_desc _ _ _ _ _
+  Multicoequalizer.π_desc ..
 
 set_option backward.isDefEq.respectTransparency.types false in
 set_option backward.defeqAttrib.useBackward true in
@@ -398,7 +394,7 @@ lemma range_gluedTo : Set.range I.gluedTo = I.support := by
     rw [ι_gluedTo]
     exact ((I.range_glueDataObjι_ι_eq_support_inter ix).le ⟨_, rfl⟩).1
   · intro x hx
-    obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+    obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     obtain ⟨y, rfl⟩ := (I.range_glueDataObjι_ι_eq_support_inter ⟨U, hU⟩).ge ⟨hx, hxU⟩
     rw [← ι_gluedTo]
@@ -433,13 +429,13 @@ private lemma glueDataObjIso_hom_restrict (U : X.affineOpens) :
     (I.glueDataObjIso U).hom ≫ I.gluedTo ∣_ ↑U = I.glueDataObjι U := by
   rw [← cancel_mono U.val.ι]; simp
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance : IsPreimmersion I.gluedTo := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsPreimmersion)
-    _ (iSup_affineOpens_eq_top X)]
+  rw [← isPreimmersion_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isPreimmersion) _
+      (iSup_affineOpens_eq_top X)]
   intro U
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsPreimmersion (I.glueDataObjIso U).hom,
-    glueDataObjIso_hom_restrict]
+  rw [← MorphismProperty.cancel_left_of_respectsIso isPreimmersion (I.glueDataObjIso U).hom,
+    glueDataObjIso_hom_restrict, isPreimmersion_apply]
   infer_instance
 
 private instance : QuasiCompact I.gluedTo :=
@@ -677,7 +673,7 @@ lemma ideal_ker_le_ker_ΓSpecIso_inv_comp :
     rw [Hom.comp_appLE, Opens.ι_app]
     exact Hom.map_appLE _ _ (homOfLE le_top).op
   rw [← he]
-  refine (IdealSheafData.ideal_ofIdeals_le _ _).trans_eq
+  exact (IdealSheafData.ideal_ofIdeals_le _ _).trans_eq
     (RingHom.ker_equiv_comp _ e.commRingCatIsoToRingEquiv).symm
 
 set_option backward.defeqAttrib.useBackward true in
@@ -758,7 +754,7 @@ lemma Hom.stalkFunctor_toImage_injective [QuasiCompact f] (x) :
     Function.Injective ((TopCat.Presheaf.stalkFunctor _ x).map f.toImage.c) := by
   apply TopCat.Presheaf.stalkFunctor_map_injective_of_isBasis
     (hB := (Y.isBasis_affineOpens.of_isInducing f.imageι.isEmbedding.isInducing))
-  rintro _ ⟨U, hU, rfl⟩
+  rintro - ⟨U, hU, rfl⟩
   exact f.toImage_app_injective ⟨U, hU⟩
 
 set_option backward.defeqAttrib.useBackward true in
