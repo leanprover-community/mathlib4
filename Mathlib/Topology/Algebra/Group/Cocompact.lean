@@ -84,7 +84,7 @@ variable {G X : Type*} [AddGroup G] [TopologicalSpace G] [TopologicalSpace X] {H
 /-- A continuous function that is periodic with respect to every element of a cocompact subgroup
 has compact range. -/
 theorem IsCocompact.isCompact_range_of_periodic [H.IsCocompact] {f : G → X} (hf : Continuous f)
-  (hper : ∀ h ∈ H, f.Periodic h) : IsCompact (Set.range f) := by
+    (hper : ∀ h ∈ H, f.Periodic h) : IsCompact (Set.range f) := by
   refine Set.range_quotient_lift (s := QuotientAddGroup.leftRel H) _ ▸
     isCompact_range (hf.quotient_lift fun a b hab ↦ ?_)
   simpa using (hper _ (QuotientAddGroup.leftRel_apply.mp hab) a).symm
