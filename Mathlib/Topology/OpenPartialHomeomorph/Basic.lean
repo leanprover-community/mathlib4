@@ -27,20 +27,37 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 namespace OpenPartialHomeomorph
 
-/-- The identity on the whole space as an open partial homeomorphism. -/
-@[simps! -isSimp source target, instance_reducible]
+/-- The identity on the whole space as an open partial homeomorphism.
+
+The source and the target are `TopologicalSpace.univSet`, not `Set.univ`, so that the product of two
+identity maps is the identity map by definition. -/
+@[instance_reducible]
 protected def refl (X : Type*) [TopologicalSpace X] : OpenPartialHomeomorph X X where
   toPartialHomeomorph := .refl X
-  open_source := isOpen_univ
-  open_target := isOpen_univ
+  open_source := (PartialHomeomorph.refl_source X).symm ▸ isOpen_univ
+  open_target := (PartialHomeomorph.refl_target X).symm ▸ isOpen_univ
 
 @[simp, mfld_simps]
 theorem refl_apply (X : Type*) [TopologicalSpace X] : ⇑(OpenPartialHomeomorph.refl X) = id :=
   rfl
 
+theorem refl_source (X : Type*) [TopologicalSpace X] :
+    (OpenPartialHomeomorph.refl X).source = univ :=
+  PartialHomeomorph.refl_source X
+
+theorem refl_target (X : Type*) [TopologicalSpace X] :
+    (OpenPartialHomeomorph.refl X).target = univ :=
+  PartialHomeomorph.refl_target X
+
+theorem mem_refl_source (x : X) : x ∈ (OpenPartialHomeomorph.refl X).source := by
+  simp [refl_source]
+
+theorem mem_refl_target (x : X) : x ∈ (OpenPartialHomeomorph.refl X).target := by
+  simp [refl_target]
+
 @[simp, mfld_simps]
 theorem refl_partialEquiv : (OpenPartialHomeomorph.refl X).toPartialEquiv = PartialEquiv.refl X :=
-  rfl
+  PartialHomeomorph.refl_partialEquiv
 
 @[simp, mfld_simps]
 theorem refl_symm : (OpenPartialHomeomorph.refl X).symm = OpenPartialHomeomorph.refl X :=

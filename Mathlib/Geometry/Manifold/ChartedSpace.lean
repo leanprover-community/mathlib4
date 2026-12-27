@@ -341,7 +341,7 @@ def ChartedSpace.empty (H : Type*) [TopologicalSpace H]
 /-- Any space is a `ChartedSpace` modelled over itself, by just using the identity chart. -/
 instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H where
   chartAt _ := OpenPartialHomeomorph.refl H
-  mem_chart_source x := mem_univ x
+  mem_chart_source x := mem_refl_source x
 
 /-- In the model space, `chartAt` is always the identity. -/
 @[simp, mfld_simps]
@@ -395,9 +395,9 @@ registered as a charted space over itself, using the only chart `id`, in `charte
 can also define a product of charted space `M` and `M'` (with model space `H × H'`) by taking the
 products of the charts. Now, on `H × H'`, there are two charted space structures with model space
 `H × H'` itself, the one coming from `chartedSpaceSelf`, and the one coming from the product of
-the two `chartedSpaceSelf` on each component. They are equal, but not defeq (because the product
-of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient of renaming `H × H'`
-solves this problem. -/
+the two `chartedSpaceSelf` on each component. They used not to be defeq (because the product
+of `id` and `id` was not defeq to `id`), so we renamed `H × H'` to avoid the diamond. Now they agree
+at instance transparency, see `chartedSpaceSelf_prod`, but the type tags are still in use. -/
 
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
 see {library_note}`Manifold type tags`. -/
@@ -463,10 +463,7 @@ theorem prodChartedSpace_chartAt :
     chartAt (ModelProd H H') x = (chartAt H x.fst).prod (chartAt H' x.snd) :=
   rfl
 
-theorem chartedSpaceSelf_prod : prodChartedSpace H H H' H' = chartedSpaceSelf (H × H') := by
-  ext1
-  ext1
-  simp only [prodChartedSpace_chartAt, chartAt_self_eq, refl_prod_refl]
+theorem chartedSpaceSelf_prod : prodChartedSpace H H H' H' = chartedSpaceSelf (H × H') :=
   rfl
 
 end prodChartedSpace

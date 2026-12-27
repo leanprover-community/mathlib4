@@ -68,7 +68,8 @@ theorem Complex.norm_eventually_eq_of_mdifferentiableAt_of_isLocalMax {f : M →
     have hys : e.symm y ∈ (chartAt H c).source := by
       rw [← extChartAt_source I c]
       exact (extChartAt I c).map_target hyt
-    have hfy : f (e.symm y) ∈ (chartAt F (0 : F)).source := mem_univ _
+    have hfy : f (e.symm y) ∈ (chartAt F (0 : F)).source :=
+      OpenPartialHomeomorph.mem_refl_source _
     rw [mdifferentiableAt_iff_of_mem_source hys hfy, hI, differentiableWithinAt_univ,
       e.right_inv hyt] at hy₂
     exact hy₂.2

@@ -45,8 +45,9 @@ variable [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [Topolo
 
 namespace PartialHomeomorph
 
-example : (PartialHomeomorph.refl X).toPartialEquiv = .refl X := by
+example : (PartialHomeomorph.refl X).source = TopologicalSpace.univSet := by
   with_reducible_and_instances rfl
+example : (PartialHomeomorph.refl X).toPartialEquiv = .refl X := by simp
 example : (PartialHomeomorph.refl X).symm = .refl X := by with_reducible_and_instances rfl
 example (e : PartialHomeomorph X Y) : e.symm.symm = e := by with_reducible_and_instances rfl
 
@@ -54,8 +55,9 @@ end PartialHomeomorph
 
 namespace OpenPartialHomeomorph
 
-example : (OpenPartialHomeomorph.refl X).toPartialEquiv = .refl X := by
+example : (OpenPartialHomeomorph.refl X).source = TopologicalSpace.univSet := by
   with_reducible_and_instances rfl
+example : (OpenPartialHomeomorph.refl X).toPartialEquiv = .refl X := by simp
 example : (OpenPartialHomeomorph.refl X).symm = .refl X := by with_reducible_and_instances rfl
 
 variable (e : OpenPartialHomeomorph X X') (e' : OpenPartialHomeomorph Y Y')

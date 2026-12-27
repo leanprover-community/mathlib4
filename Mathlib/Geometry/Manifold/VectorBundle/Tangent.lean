@@ -205,8 +205,8 @@ protected theorem chartAt (p : TM) :
 theorem chartAt_toPartialEquiv (p : TM) :
     (chartAt (ModelProd H E) p).toPartialEquiv =
       (tangentBundleCore I M).toFiberBundleCore.localTrivAsPartialEquiv p.proj ≫
-        (chartAt H p.proj).toPartialEquiv.prod (PartialEquiv.refl E) :=
-  rfl
+        (chartAt H p.proj).toPartialEquiv.prod (PartialEquiv.refl E) := by
+  rw [← OpenPartialHomeomorph.refl_partialEquiv]; rfl
 
 theorem trivializationAt_eq_localTriv (x : M) :
     trivializationAt E (TangentSpace I) x =
@@ -303,13 +303,13 @@ theorem coordChange_model_space (b b' x : F) :
 theorem symmL_model_space (b b' : F) :
     (trivializationAt F (TangentSpace 𝓘(𝕜, F)) b).symmL 𝕜 b' = (1 : F →L[𝕜] F) := by
   rw [TangentBundle.symmL_trivializationAt_eq_core, coordChange_model_space]
-  apply mem_univ
+  exact OpenPartialHomeomorph.mem_refl_source b'
 
 @[simp high, mfld_simps]
 theorem continuousLinearMapAt_model_space (b b' : F) :
     (trivializationAt F (TangentSpace 𝓘(𝕜, F)) b).continuousLinearMapAt 𝕜 b' = (1 : F →L[𝕜] F) := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core, coordChange_model_space]
-  apply mem_univ
+  exact OpenPartialHomeomorph.mem_refl_source b'
 
 end TangentBundle
 
@@ -401,7 +401,7 @@ theorem tangentBundle_model_space_coe_chartAt_symm (p : TangentBundle I H) :
 theorem tangentBundleCore_coordChange_model_space (x x' z : H) :
     (tangentBundleCore I H).coordChange x x' z =
     ContinuousLinearMap.id 𝕜 E := by
-  ext v; exact (tangentBundleCore I H).coordChange_self z z (mem_univ _) v
+  ext v; exact (tangentBundleCore I H).coordChange_self z z (mem_chart_source H z) v
 
 set_option backward.isDefEq.respectTransparency false in
 variable (I) in
@@ -464,9 +464,7 @@ lemma contMDiff_snd_tangentBundle_modelSpace :
     ContMDiff I.tangent 𝓘(𝕜, E) n (fun (p : TangentBundle I H) ↦ p.snd) := by
   change CMDiff n ((id Prod.snd : ModelProd H E → E) ∘ (tangentBundleModelSpaceHomeomorph I))
   apply ContMDiff.comp (I' := I.prod 𝓘(𝕜, E))
-  · convert! contMDiff_snd
-    rw [chartedSpaceSelf_prod]
-    rfl
+  · exact contMDiff_snd
   · exact contMDiff_tangentBundleModelSpaceHomeomorph
 
 /-- A vector field on a vector space is `C^n` in the manifold sense iff it is `C^n` in the vector
@@ -512,7 +510,7 @@ variable {N : Type*}
 /-- The map `inCoordinates` for the tangent bundle is trivial on the model spaces -/
 theorem inCoordinates_tangent_bundle_core_model_space (x₀ x : H) (y₀ y : H') (ϕ : E →L[𝕜] E') :
     inCoordinates E (TangentSpace I) E' (TangentSpace I') x₀ x y₀ y ϕ = ϕ := by
-  erw [VectorBundleCore.inCoordinates_eq] <;> try trivial
+  erw [VectorBundleCore.inCoordinates_eq] <;> try exact OpenPartialHomeomorph.mem_refl_source _
   simp_rw [tangentBundleCore_indexAt, tangentBundleCore_coordChange_model_space,
     ContinuousLinearMap.id_comp, ContinuousLinearMap.comp_id]
 

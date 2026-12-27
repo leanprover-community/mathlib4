@@ -96,7 +96,9 @@ theorem measurable_polarCoordReal_symm :
   exact .of_eval fun _ ↦ continuous_polarCoord_symm.measurable.comp (measurable_pi_apply _)
 
 theorem polarCoordReal_source :
-    (polarCoordReal K).source = Set.univ ×ˢ (Set.univ.pi fun _ ↦ polarCoord.source) := rfl
+    (polarCoordReal K).source = Set.univ ×ˢ (Set.univ.pi fun _ ↦ polarCoord.source) := by
+  rw [polarCoordReal, OpenPartialHomeomorph.prod_source, OpenPartialHomeomorph.refl_source]
+  rfl
 
 private theorem abs_of_mem_polarCoordReal_target {x : realMixedSpace K}
     (hx : x ∈ (polarCoordReal K).target) (w : {w // IsComplex w}) :

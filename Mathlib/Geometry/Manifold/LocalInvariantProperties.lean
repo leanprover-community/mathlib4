@@ -481,7 +481,8 @@ theorem liftPropOn_of_liftProp (mono : ∀ ⦃s x t⦄ ⦃f : H → H'⦄, t ⊆
 
 theorem liftPropAt_of_mem_maximalAtlas (hG : G.LocalInvariantProp G Q)
     (hQ : ∀ y, Q id univ y) (he : e ∈ maximalAtlas M G) (hx : x ∈ e.source) : LiftPropAt Q e x := by
-  simp_rw [LiftPropAt, hG.liftPropWithinAt_indep_chart he hx G.id_mem_maximalAtlas (mem_univ _),
+  simp_rw [LiftPropAt, hG.liftPropWithinAt_indep_chart he hx G.id_mem_maximalAtlas
+      (OpenPartialHomeomorph.mem_refl_source _),
     (e.continuousAt hx).continuousWithinAt, true_and]
   exact hG.congr' (e.eventually_right_inverse' hx) (hQ _)
 
@@ -496,7 +497,8 @@ theorem liftPropAt_symm_of_mem_maximalAtlas {x : H}
     (hx : x ∈ e.target) : LiftPropAt Q e.symm x := by
   suffices h : Q (e ∘ e.symm) univ x by
     have : e.symm x ∈ e.source := by simp only [hx, mfld_simps]
-    rw [LiftPropAt, hG.liftPropWithinAt_indep_chart G.id_mem_maximalAtlas (mem_univ _) he this]
+    rw [LiftPropAt, hG.liftPropWithinAt_indep_chart G.id_mem_maximalAtlas
+      (OpenPartialHomeomorph.mem_refl_source _) he this]
     refine ⟨(e.symm.continuousAt hx).continuousWithinAt, ?_⟩
     simp only [h, mfld_simps]
   exact hG.congr' (e.eventually_right_inverse hx) (hQ x)

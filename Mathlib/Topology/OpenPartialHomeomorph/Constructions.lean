@@ -100,7 +100,7 @@ theorem prod_symm (eX : OpenPartialHomeomorph X X') (eY : OpenPartialHomeomorph 
 @[simp]
 theorem refl_prod_refl : (OpenPartialHomeomorph.refl X).prod (OpenPartialHomeomorph.refl Y) =
     OpenPartialHomeomorph.refl (X × Y) :=
-  OpenPartialHomeomorph.ext _ _ (fun _ => rfl) (fun _ => rfl) univ_prod_univ
+  rfl
 
 @[simp, mfld_simps]
 theorem prod_trans (e : OpenPartialHomeomorph X Y) (f : OpenPartialHomeomorph Y Z)
