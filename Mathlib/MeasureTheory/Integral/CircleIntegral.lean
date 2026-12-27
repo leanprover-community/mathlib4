@@ -14,9 +14,6 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral over a circle in `ℂ`
 
@@ -344,6 +341,17 @@ theorem circleIntegrable_congr {c : ℂ} {R : ℝ} {f₁ f₂ : ℂ → E}
   intervalIntegrable_congr fun x _ ↦ hf (circleMap_mem_sphere' c R x)
 
 /--
+Circle integrability can be checked after shifting the angle: a function `f` is circle integrable if
+and only if `θ ↦ f (circleMap c R (θ + η))` is interval integrable over one period, for any angle
+`η`. See `Real.circleAverage_eq_integral_add` for the analogous statement about circle averages.
+-/
+theorem circleIntegrable_iff_intervalIntegrable_add {f : ℂ → E} {c : ℂ} {R : ℝ} (η : ℝ) :
+    CircleIntegrable f c R ↔
+      IntervalIntegrable (fun θ ↦ f (circleMap c R (θ + η))) volume 0 (2 * π) := by
+  rw [IntervalIntegrable.comp_add_right_iff (f := fun θ ↦ f (circleMap c R θ)), zero_add, add_comm]
+  simpa using! ((periodic_circleMap c R).comp f).intervalIntegrable_iff (t₁ := 0) (t₂ := η)
+
+/--
 Circle integrability is invariant when taking negative radius.
 -/
 @[simp] theorem circleIntegrable_neg_radius {c : ℂ} {R : ℝ} {f : ℂ → E} :
@@ -562,7 +570,7 @@ theorem norm_integral_lt_of_norm_le_const_of_lt {f : ℂ → E} {c : ℂ} {R C :
     (hc : ContinuousOn f (sphere c R)) (hf : ∀ z ∈ sphere c R, ‖f z‖ ≤ C)
     (hlt : ∃ z ∈ sphere c R, ‖f z‖ < C) : ‖∮ z in C(c, R), f z‖ < 2 * π * R * C := by
   rw [← _root_.abs_of_pos hR, ← image_circleMap_Ioc] at hlt
-  rcases hlt with ⟨_, ⟨θ₀, hmem, rfl⟩, hlt⟩
+  rcases hlt with ⟨-, ⟨θ₀, hmem, rfl⟩, hlt⟩
   calc
     ‖∮ z in C(c, R), f z‖ ≤ ∫ θ in 0..2 * π, ‖deriv (circleMap c R) θ • f (circleMap c R θ)‖ :=
       intervalIntegral.norm_integral_le_integral_norm Real.two_pi_pos.le
@@ -714,7 +722,7 @@ theorem hasSum_two_pi_I_cauchyPowerSeries_integral {f : ℂ → E} {c : ℂ} {R 
   refine intervalIntegral.hasSum_integral_of_dominated_convergence
       (fun n θ => ‖f (circleMap c R θ)‖ * (‖w‖ / R) ^ n) (fun n => ?_) (fun n => ?_) ?_ ?_ ?_
   · simp only [deriv_circleMap]
-    apply_rules [AEStronglyMeasurable.smul, hf.def'.1] <;> apply Measurable.aestronglyMeasurable
+    apply_rules [AEStronglyMeasurable.smul, hf.def.1] <;> apply Measurable.aestronglyMeasurable
     · fun_prop
     · fun_prop
     · fun_prop

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 import Mathlib.Analysis.SpecificLimits.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of minimizers (Hilbert projection theorem)
 
@@ -33,7 +30,7 @@ open RCLike Real Filter InnerProductSpace
 
 open scoped Topology
 
-/-- **Existence of minimizers**, aka the **Hilbert projection theorem**.
+/-- *Existence of minimizers*, aka the *Hilbert projection theorem*.
 
 Let `u` be a point in a real inner product space, and let `K` be a nonempty complete convex subset.
 Then there exists a (unique) `v` in `K` that minimizes the distance `‖u - v‖` to `u`. -/

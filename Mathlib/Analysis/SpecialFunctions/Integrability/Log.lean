@@ -6,16 +6,12 @@ Authors: Stefan Kebekus
 module
 
 public import Mathlib.Analysis.Meromorphic.FactorizedRational
-public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Integrability of Functions Prominently Involving the Logarithm

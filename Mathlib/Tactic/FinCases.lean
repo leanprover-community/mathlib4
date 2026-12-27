@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.Core
 public meta import Mathlib.Tactic.ToDual
 public import Mathlib.Data.Fintype.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `fin_cases` tactic.
 

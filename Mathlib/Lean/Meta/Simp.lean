@@ -9,9 +9,6 @@ public import Lean.Elab.Tactic.Simp
 public import Lean.Meta.DiscrTree
 public import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Helper functions for using the simplifier.
 

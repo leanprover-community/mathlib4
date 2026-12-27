@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Bialgebra.Primitive
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Primitive elements in a Hopf algebra
 

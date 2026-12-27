@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.ClusterPt
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Continuity in topological spaces
 
@@ -128,7 +125,7 @@ theorem Continuous.comp' {g : Y → Z} (hg : Continuous g) (hf : Continuous f) :
 
 @[fun_prop]
 theorem Continuous.iterate {f : X → X} (h : Continuous f) (n : ℕ) : Continuous f^[n] :=
-  Nat.recOn n continuous_id fun _ ihn => ihn.comp h
+  Nat.recOn n continuous_id fun _ ihn => h.comp ihn
 
 nonrec theorem ContinuousAt.comp {g : Y → Z} (hg : ContinuousAt g (f x))
     (hf : ContinuousAt f x) : ContinuousAt (g ∘ f) x :=
@@ -212,7 +209,7 @@ theorem continuousAt_id' (y) : ContinuousAt (fun x : X => x) y := continuousAt_i
 
 theorem ContinuousAt.iterate {f : X → X} (hf : ContinuousAt f x) (hx : f x = x) (n : ℕ) :
     ContinuousAt f^[n] x :=
-  Nat.recOn n continuousAt_id fun _n ihn ↦ ihn.comp_of_eq hf hx
+  Nat.recOn n continuousAt_id fun _n ihn ↦ hf.comp_of_eq ihn (Function.iterate_fixed hx _)
 
 theorem continuous_iff_isClosed : Continuous f ↔ ∀ s, IsClosed s → IsClosed (f ⁻¹' s) :=
   continuous_def.trans <| compl_surjective.forall.trans <| by
@@ -442,13 +439,13 @@ are unary functions from `I`) become binary functions in the continuity lemma.
 # Summary
 * Make sure that your continuity lemmas are stated in the most general way, and in a convenient
   form. That means that:
-  - The conclusion has a variable `X` as domain (not something like `Y × Z`);
-  - Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
-  - All `n`-ary function arguments are replaced by `n+1`-ary functions
+  * The conclusion has a variable `X` as domain (not something like `Y × Z`);
+  * Wherever possible, all point arguments `c : Y` are replaced by functions `c : X → Y`;
+  * All `n`-ary function arguments are replaced by `n+1`-ary functions
     (`f : Y → Z` becomes `f : X → Y → Z`);
-  - All (relevant) arguments have continuity assumptions, and perhaps there are additional
+  * All (relevant) arguments have continuity assumptions, and perhaps there are additional
     assumptions needed to make the operation continuous;
-  - The function in the conclusion is fully applied.
+  * The function in the conclusion is fully applied.
 * These remarks are mostly about the format of the _conclusion_ of a continuity lemma.
   In assumptions it's fine to state that a function with more than 1 argument is continuous using
   `↿` or `Function.uncurry`.

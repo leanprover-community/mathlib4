@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Homology.Double
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
 public import Mathlib.CategoryTheory.Generator.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Generators of the category of homological complexes
 
@@ -51,7 +48,7 @@ lemma isSeparating_separatingFamily :
   intro K L f g h
   ext j
   apply hX
-  rintro _ ⟨a⟩ p
+  rintro - ⟨a⟩ p
   have H := evalCompCoyonedaCorepresentable c (X a) j
   apply H.homEquiv.symm.injective
   simpa only [H.homEquiv_symm_comp] using! h _

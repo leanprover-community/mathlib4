@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Spectral theory of Hermitian matrices
 
 This file proves the spectral theorem for matrices. The proof of the spectral theorem is based on
@@ -140,7 +137,7 @@ theorem conjStarAlgAut_star_eigenvectorUnitary :
   apply PiLp.ext fun j ↦ ?_
   simp only [PiLp.smul_apply, PiLp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-/-- **Diagonalization theorem**, **spectral theorem** for matrices; A Hermitian matrix can be
+/-- *Diagonalization theorem*, *spectral theorem* for matrices; A Hermitian matrix can be
 diagonalized by a change of basis. For the spectral theorem on linear maps, see
 `LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply`. -/
 theorem spectral_theorem :

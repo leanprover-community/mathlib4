@@ -23,7 +23,7 @@ Any one-dimensional isocrystal is isomorphic to `φ(p^m • x) : K(p,k) → K(p,
 
 This file proves this one-dimensional case of the classification theorem.
 The construction is described in Dupuis, Lewis, and Macbeth,
-[Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022].
+{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
 
 ## Main declarations
 
@@ -46,9 +46,11 @@ This file introduces notation in the scope `Isocrystal`.
 
 ## References
 
-* [Formalized functional analysis via semilinear maps][dupuis-lewis-macbeth2022]
-* [Theory of commutative formal groups over fields of finite characteristic][manin1963]
-* <https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf>
+* {cite "dupuis-lewis-macbeth2022"}[F. Dupuis, R. Y. Lewis, H. Macbeth,
+  _Formalized functional analysis with semilinear maps_]
+* {cite "manin1963"}[J. I. Manin,
+  _Theory of commutative formal groups over fields of finite characteristic_]
+* {url}`https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf`
 -/
 
 @[expose] public section
@@ -80,16 +82,16 @@ def FractionRing.frobenius : K(p, k) ≃+* K(p, k) :=
 /-- The Frobenius automorphism of `k` induces an endomorphism of `K`. For notation purposes.
 Notation `φ(p, k)` in the `Isocrystal` namespace. -/
 def FractionRing.frobeniusRingHom : K(p, k) →+* K(p, k) :=
-  FractionRing.frobenius p k
+  (FractionRing.frobenius p k).toRingHom
 
 @[inherit_doc]
 scoped[Isocrystal] notation "φ(" p ", " k ")" => WittVector.FractionRing.frobeniusRingHom p k
 
-instance inv_pair₁ : RingHomInvPair φ(p, k) (FractionRing.frobenius p k).symm :=
+instance inv_pair₁ : RingHomInvPair φ(p, k) (FractionRing.frobenius p k).symm.toRingHom :=
   RingHomInvPair.of_ringEquiv (FractionRing.frobenius p k)
 
-instance inv_pair₂ : RingHomInvPair ((FractionRing.frobenius p k).symm : K(p, k) →+* K(p, k))
-    (FractionRing.frobenius p k) :=
+instance inv_pair₂ : RingHomInvPair (FractionRing.frobenius p k).symm.toRingHom
+    (FractionRing.frobenius p k).toRingHom :=
   RingHomInvPair.of_ringEquiv (FractionRing.frobenius p k).symm
 
 /-- The Frobenius automorphism of `k`, as a linear map -/
@@ -188,9 +190,9 @@ theorem isocrystal_classification (k : Type*) [Field k] [IsAlgClosed k] [CharP k
     refine ⟨a, ?_, ha.symm⟩
     intro ha'
     apply this
-    simp only [← ha, ha', zero_smul]
+    simp [← ha, ha']
   obtain ⟨b, hb, m, hmb⟩ := WittVector.exists_frobenius_solution_fractionRing p ha
-  replace hmb : φ(p, k) b * a = (p : K(p, k)) ^ m * b := by convert! hmb
+  replace hmb : φ(p, k) b * a = (p : K(p, k)) ^ m * b := hmb
   use m
   let F₀ : StandardOneDimIsocrystal p k m →ₗ[K(p, k)] V := LinearMap.toSpanSingleton K(p, k) V x
   let F : StandardOneDimIsocrystal p k m ≃ₗ[K(p, k)] V := by

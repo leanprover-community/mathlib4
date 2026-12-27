@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 
 import Mathlib.Algebra.CharZero.Infinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Dirichlet density of a set of prime ideals
 

@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Common
 public import Mathlib.Tactic.CrossRefAttribute
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factorial and variants
 
@@ -114,7 +111,7 @@ theorem factorial_eq_one : n ! = 1 ↔ n ≤ 1 := by
   · intro h
     rw [← not_lt, ← one_lt_factorial, h]
     apply lt_irrefl
-  · rintro (_ | _ | _) <;> rfl
+  · rintro (- | - | -) <;> rfl
 
 theorem factorial_inj (hn : 1 < n) : n ! = m ! ↔ n = m := by
   refine ⟨fun h => ?_, congr_arg _⟩
@@ -248,8 +245,8 @@ theorem ascFactorial_mul_ascFactorial (n l k : ℕ) :
   cases n with
   | zero =>
     cases l
-    · simp only [ascFactorial_zero, Nat.add_zero, Nat.one_mul, Nat.zero_add]
-    · simp only [Nat.add_right_comm, zero_ascFactorial, Nat.zero_add, Nat.zero_mul]
+    · simp
+    · simp [Nat.add_right_comm, zero_ascFactorial]
   | succ n' =>
     apply Nat.mul_left_cancel (factorial_pos n')
     simp only [Nat.add_assoc, ← Nat.mul_assoc, factorial_mul_ascFactorial]
@@ -365,7 +362,7 @@ theorem descFactorial_self : ∀ n : ℕ, n.descFactorial n = n !
 
 @[simp]
 theorem descFactorial_eq_zero_iff_lt {n : ℕ} : ∀ {k : ℕ}, n.descFactorial k = 0 ↔ n < k
-  | 0 => by simp only [descFactorial_zero, Nat.one_ne_zero, Nat.not_lt_zero]
+  | 0 => by simp
   | succ k => by
     rw [descFactorial_succ, mul_eq_zero, descFactorial_eq_zero_iff_lt, Nat.lt_succ_iff,
       Nat.sub_eq_zero_iff_le, Nat.lt_iff_le_and_ne, or_iff_left_iff_imp, and_imp]
@@ -483,7 +480,7 @@ lemma factorial_two_mul_le (n : ℕ) : (2 * n)! ≤ (2 * n) ^ n * n ! := by
   exact Nat.mul_le_mul_right _ (ascFactorial_le_pow_add _ _)
 
 lemma two_pow_mul_factorial_le_factorial_two_mul (n : ℕ) : 2 ^ n * n ! ≤ (2 * n)! := by
-  obtain _ | n := n
+  obtain - | n := n
   · simp
   rw [Nat.mul_comm, Nat.two_mul]
   calc

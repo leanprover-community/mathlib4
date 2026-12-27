@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 import Mathlib.GroupTheory.QuotientGroup.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homology and exactness of short complexes of abelian groups
 
@@ -68,7 +65,7 @@ def abLeftHomologyData : S.LeftHomologyData where
   wπ := by
     ext (x : S.X₁)
     dsimp
-    rw [QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
+    rw [zero_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
     apply exists_apply_eq_apply
   hπ := AddCommGrpCat.cokernelIsColimit (AddCommGrpCat.ofHom S.abToCycles)
 
@@ -126,7 +123,7 @@ lemma ab_exact_iff_function_exact :
   · intro h
     refine ⟨h, ?_⟩
     rintro ⟨x₁, rfl⟩
-    simp only [ab_zero_apply]
+    simp
   · tauto
 
 variable {S}
@@ -138,7 +135,7 @@ lemma ab_exact_iff_range_eq_ker : S.Exact ↔ S.f.hom.range = S.g.hom.ker := by
   constructor
   · intro h
     refine le_antisymm ?_ h
-    rintro _ ⟨x₁, rfl⟩
+    rintro - ⟨x₁, rfl⟩
     rw [AddMonoidHom.mem_ker, ← ConcreteCategory.comp_apply, S.zero]
     rfl
   · intro h

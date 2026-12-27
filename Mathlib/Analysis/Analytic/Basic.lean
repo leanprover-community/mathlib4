@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Analytic.ConvergenceRadius
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Analytic functions
 
@@ -349,7 +346,7 @@ theorem HasFPowerSeriesAt.eventually_eq_zero
     HasFPowerSeriesWithinOnBall f p univ x r ↔ HasFPowerSeriesOnBall f p x r := by
   constructor
   · intro h
-    refine ⟨h.r_le, h.r_pos, fun {y} m ↦ h.hasSum (by simp) m⟩
+    exact ⟨h.r_le, h.r_pos, fun {y} m ↦ h.hasSum (by simp) m⟩
   · intro h
     exact ⟨h.r_le, h.r_pos, fun {y} _ m => h.hasSum m⟩
 
@@ -500,7 +497,7 @@ theorem HasFPowerSeriesWithinOnBall.of_subsingleton_dom (r_pos : 0 < r) (hp0 : p
 @[nontriviality]
 theorem hasFPowerSeriesWithinOnBall_iff_of_subsingleton_dom :
     HasFPowerSeriesWithinOnBall f p s x r ↔ 0 < r ∧ p 0 ![] = f x := by
-  refine ⟨fun h ↦ ⟨h.r_pos, h.coeff_zero _⟩, fun h ↦ .of_subsingleton_dom h.1 h.2⟩
+  exact ⟨fun h ↦ ⟨h.r_pos, h.coeff_zero _⟩, fun h ↦ .of_subsingleton_dom h.1 h.2⟩
 
 @[nontriviality]
 theorem hasFPowerSeriesOnBall_iff_of_subsingleton_dom :
@@ -571,7 +568,7 @@ lemma AnalyticWithinAt.congr_of_eventuallyEq_insert {f g : E → F} {s : Set E} 
     (hf : AnalyticWithinAt 𝕜 f s x) (hs : g =ᶠ[𝓝[insert x s] x] f) :
     AnalyticWithinAt 𝕜 g s x := by
   apply hf.congr_of_eventuallyEq (nhdsWithin_mono x (subset_insert x s) hs)
-  apply mem_of_mem_nhdsWithin (mem_insert x s) hs
+  apply mem_of_mem_nhdsWithin (mem_insert_self x s) hs
 
 lemma AnalyticWithinAt.congr {f g : E → F} {s : Set E} {x : E}
     (hf : AnalyticWithinAt 𝕜 f s x) (hs : EqOn g f s) (hx : g x = f x) :

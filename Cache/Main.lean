@@ -12,6 +12,9 @@ import Cache.Query
 import Cache.Lake
 import Cache.Warning
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 public section
 
 /-- The known container names, interpolated into the help text so the list

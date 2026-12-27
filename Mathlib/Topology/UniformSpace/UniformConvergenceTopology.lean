@@ -9,9 +9,6 @@ public import Mathlib.Topology.Coherent
 public import Mathlib.Topology.UniformSpace.Equiv
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Topology and uniform structure of uniform convergence
 
@@ -760,7 +757,7 @@ theorem isUniformEmbedding_toFun_finite :
     IsUniformEmbedding (toFun _ : (α →ᵤ[{s | s.Finite}] β) → (α → β)) := by
   refine ⟨⟨?_⟩, Function.injective_id⟩
   simp_rw [Pi.uniformity, comap_iInf, comap_comap]
-  refine HasBasis.ext (HasBasis.iInf' fun i ↦ (basis_sets _).comap _)
+  exact HasBasis.ext (HasBasis.iInf' fun i ↦ (basis_sets _).comap _)
     (UniformOnFun.hasBasis_uniformity α β _ ⟨∅, finite_empty⟩
       (directedOn_of_sup_mem fun _ _ ↦ .union))
     (fun ⟨S, U⟩ ⟨hS, hU⟩ ↦ ⟨⟨S, ⋂ x ∈ S, U x⟩, ⟨⟨hS, biInter_mem hS |>.mpr hU⟩,
@@ -1214,7 +1211,8 @@ end UniformOnFun
 namespace UniformFun
 
 instance {α β : Type*} [UniformSpace β] [CompleteSpace β] : CompleteSpace (α →ᵤ β) :=
-  (UniformOnFun.uniformEquivUniformFun β {univ} (mem_singleton _)).completeSpace_iff.1 inferInstance
+  (UniformOnFun.uniformEquivUniformFun β {univ} (mem_singleton_self _)).completeSpace_iff.1
+    inferInstance
 
 end UniformFun
 
@@ -1246,20 +1244,20 @@ theorem UniformContinuousOn.comp_tendstoUniformly_eventually
   let F' : ι → α → β := fun i x => if i ∈ s' then F i x else f x
   have hF : F =ᶠ[p] F' := by
     rw [eventuallyEq_iff_exists_mem]
-    refine ⟨s', hs', fun y hy => by grind⟩
+    exact ⟨s', hs', fun y hy => by grind⟩
   have h' : TendstoUniformly F' f p := by
     rwa [tendstoUniformly_congr hF] at h
   apply (tendstoUniformly_congr _).mpr
     (UniformContinuousOn.comp_tendstoUniformly (by grind) hf hg h')
   rw [eventuallyEq_iff_exists_mem]
-  refine ⟨s', hs', fun i hi => by grind⟩
+  exact ⟨s', hs', fun i hi => by grind⟩
 
 theorem UniformContinuousOn.comp_tendstoUniformlyOn_eventually {t : Set α}
     (hF : ∀ᶠ i in p, ∀ x ∈ t, F i x ∈ s) (hf : ∀ x ∈ t, f x ∈ s)
     {g : β → γ} (hg : UniformContinuousOn g s) (h : TendstoUniformlyOn F f p t) :
     TendstoUniformlyOn (fun i x ↦ g (F i x)) (fun x => g (f x)) p t := by
   rw [tendstoUniformlyOn_iff_restrict]
-  apply UniformContinuousOn.comp_tendstoUniformly_eventually (by simpa using hF)
+  exact UniformContinuousOn.comp_tendstoUniformly_eventually (by simpa using hF)
      (by simpa using hf) hg (tendstoUniformlyOn_iff_restrict.mp h)
 
 end UniformComposition

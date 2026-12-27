@@ -11,9 +11,6 @@ public import Mathlib.Geometry.Euclidean.SignedDist
 public import Mathlib.Geometry.Euclidean.Sphere.Basic
 public import Mathlib.Tactic.Positivity.Finset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Incenters and excenters of simplices.
 

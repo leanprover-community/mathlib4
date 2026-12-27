@@ -11,9 +11,6 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # One-dimensional derivatives
 
@@ -25,48 +22,48 @@ The theory is developed analogously to the [Fréchet
 derivatives](./fderiv.html). We first introduce predicates defined in terms
 of the corresponding predicates for Fréchet derivatives:
 
-- `HasDerivAtFilter f f' L` states that the function `f` has the
+* `HasDerivAtFilter f f' L` states that the function `f` has the
   derivative `f'` along the filter `L : Filter (𝕜 × 𝕜)`.
 
-- `HasDerivWithinAt f f' s x` states that the function `f` has the
+* `HasDerivWithinAt f f' s x` states that the function `f` has the
   derivative `f'` at the point `x` within the subset `s`.
 
-- `HasDerivAt f f' x` states that the function `f` has the derivative `f'`
+* `HasDerivAt f f' x` states that the function `f` has the derivative `f'`
   at the point `x`.
 
-- `HasStrictDerivAt f f' x` states that the function `f` has the derivative `f'`
+* `HasStrictDerivAt f f' x` states that the function `f` has the derivative `f'`
   at the point `x` in the sense of strict differentiability, i.e.,
   `f y - f z = (y - z) • f' + o (y - z)` as `y, z → x`.
 
 For the last two notions we also define a functional version:
 
-- `derivWithin f s x` is a derivative of `f` at `x` within `s`. If the
+* `derivWithin f s x` is a derivative of `f` at `x` within `s`. If the
   derivative does not exist, then `derivWithin f s x` equals zero.
 
-- `deriv f x` is a derivative of `f` at `x`. If the derivative does not
+* `deriv f x` is a derivative of `f` at `x`. If the derivative does not
   exist, then `deriv f x` equals zero.
 
 The theorems `fderivWithin_derivWithin` and `fderiv_deriv` show that the
 one-dimensional derivatives coincide with the general Fréchet derivatives.
 
 We also show the existence and compute the derivatives of:
-  - constants
-  - the identity function
-  - linear maps (in `Linear.lean`)
-  - addition (in `Add.lean`)
-  - sum of finitely many functions (in `Add.lean`)
-  - negation (in `Add.lean`)
-  - subtraction (in `Add.lean`)
-  - star (in `Star.lean`)
-  - multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
-  - multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
-  - powers of a function (in `Pow.lean` and `ZPow.lean`)
-  - inverse `x → x⁻¹` (in `Inv.lean`)
-  - division (in `Inv.lean`)
-  - composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
-  - composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
-  - inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
-  - polynomials (in `Polynomial.lean`)
+* constants
+* the identity function
+* linear maps (in `Linear.lean`)
+* addition (in `Add.lean`)
+* sum of finitely many functions (in `Add.lean`)
+* negation (in `Add.lean`)
+* subtraction (in `Add.lean`)
+* star (in `Star.lean`)
+* multiplication of two functions in `𝕜 → 𝕜` (in `Mul.lean`)
+* multiplication of a function in `𝕜 → 𝕜` and of a function in `𝕜 → E` (in `Mul.lean`)
+* powers of a function (in `Pow.lean` and `ZPow.lean`)
+* inverse `x → x⁻¹` (in `Inv.lean`)
+* division (in `Inv.lean`)
+* composition of a function in `𝕜 → F` with a function in `𝕜 → 𝕜` (in `Comp.lean`)
+* composition of a function in `F → E` with a function in `𝕜 → F` (in `Comp.lean`)
+* inverse function (assuming that it exists; the inverse function theorem is in `Inverse.lean`)
+* polynomials (in `Polynomial.lean`)
 
 For most binary operations we also define `const_op` and `op_const` theorems for the cases when
 the first or second argument is a constant. This makes writing chains of `HasDerivAt`'s easier,
@@ -914,10 +911,12 @@ section MeanValue
 /-- Converse to the mean value inequality: if `f` is differentiable at `x₀` and `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. This version
 only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a neighborhood of `x`. -/
-theorem HasDerivAt.le_of_lip' {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf : HasDerivAt f f' x₀)
+theorem HasDerivAt.le_of_lip {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf : HasDerivAt f f' x₀)
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖f'‖ ≤ C := by
-  simpa using HasFDerivAt.le_of_lip' hf.hasFDerivAt hC₀ hlip
+  simpa using HasFDerivAt.le_of_lip hf.hasFDerivAt hC₀ hlip
+
+@[deprecated (since := "2026-11-23")] alias HasDerivAt.le_of_lip' := HasDerivAt.le_of_lip
 
 /-- Converse to the mean value inequality: if `f` is differentiable at `x₀` and `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. -/
@@ -934,10 +933,12 @@ theorem HasDerivAt.le_of_lipschitz {f : 𝕜 → F} {f' : F} {x₀ : 𝕜} (hf :
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`. This version
 only assumes that `‖f x - f x₀‖ ≤ C * ‖x - x₀‖` in a neighborhood of `x`. -/
-theorem norm_deriv_le_of_lip' {f : 𝕜 → F} {x₀ : 𝕜}
+theorem norm_deriv_le_of_lip {f : 𝕜 → F} {x₀ : 𝕜}
     {C : ℝ} (hC₀ : 0 ≤ C) (hlip : ∀ᶠ x in 𝓝 x₀, ‖f x - f x₀‖ ≤ C * ‖x - x₀‖) :
     ‖deriv f x₀‖ ≤ C := by
-  simpa [norm_deriv_eq_norm_fderiv] using norm_fderiv_le_of_lip' 𝕜 hC₀ hlip
+  simpa [norm_deriv_eq_norm_fderiv] using norm_fderiv_le_of_lip 𝕜 hC₀ hlip
+
+@[deprecated (since := "2026-11-23")] alias norm_deriv_le_of_lip' := norm_deriv_le_of_lip
 
 /-- Converse to the mean value inequality: if `f` is `C`-lipschitz
 on a neighborhood of `x₀` then its derivative at `x₀` has norm bounded by `C`.

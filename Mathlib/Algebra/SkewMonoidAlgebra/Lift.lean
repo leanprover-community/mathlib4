@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Module.BigOperators
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about different kinds of "lifts" to `SkewMonoidAlgebra`.
 -/
@@ -33,7 +30,7 @@ variable {A B : Type*} [Semiring A] [Algebra k A] [Semiring B] [Algebra k B]
 def liftNCAlgHom [MulSemiringAction G A] [SMulCommClass G k A] (f : A →ₐ[k] B)
     (g : G →* B) (h_comm : ∀ {x y}, (f (y • x)) * g y = (g y) * (f x)) :
     SkewMonoidAlgebra A G →ₐ[k] B where
-  __ := liftNCRingHom (f : A →+* B) g h_comm
+  __ := liftNCRingHom f g h_comm
   commutes' := by simp [liftNCRingHom]
 
 /- Hypotheses needed for `k`-algebra homomorphism from `SkewMonoidAlgebra k G`-/

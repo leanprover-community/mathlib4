@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 import Mathlib.Analysis.Convex.Slope
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convexity of functions and derivatives
 
@@ -243,7 +240,7 @@ lemma convexOn_of_hasDerivWithinAt2_nonneg {D : Set ℝ} (hD : Convex ℝ D) {f 
     exact fun x hx ↦ (hf'' _ hx).differentiableWithinAt
   · rintro x hx
     convert hf''₀ _ hx
-    dsimp
+    dsimp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
     rw [deriv_eqOn isOpen_interior (fun y hy ↦ ?_) hx]
     exact (hf'' _ hy).congr this <| by rw [this hy]
 
@@ -259,7 +256,7 @@ lemma concaveOn_of_hasDerivWithinAt2_nonpos {D : Set ℝ} (hD : Convex ℝ D) {f
     exact fun x hx ↦ (hf'' _ hx).differentiableWithinAt
   · rintro x hx
     convert hf''₀ _ hx
-    dsimp
+    dsimp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
     rw [deriv_eqOn isOpen_interior (fun y hy ↦ ?_) hx]
     exact (hf'' _ hy).congr this <| by rw [this hy]
 
@@ -504,7 +501,7 @@ lemma monotoneOn_rightDeriv (hfc : ConvexOn ℝ S f) :
     rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.2
     exact ⟨z, habs ⟨hxab.1.trans hxz, hzb⟩, hxz⟩
-  · rintro _ ⟨z, ⟨hzs, hyz : y < z⟩, rfl⟩
+  · rintro - ⟨z, ⟨hzs, hyz : y < z⟩, rfl⟩
     rw [slope_comm]
     exact slope_mono hfc (interior_subset hys) ⟨interior_subset hxs, hxy.ne⟩ ⟨hzs, hyz.ne'⟩
       (hxy.trans hyz).le
@@ -524,7 +521,7 @@ lemma monotoneOn_leftDeriv (hfc : ConvexOn ℝ S f) :
     rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.1
     exact ⟨z, habs ⟨hxz, hzb.trans hxab.2⟩, hzb⟩
-  · rintro _ ⟨z, ⟨hzs, hyz : z < x⟩, rfl⟩
+  · rintro - ⟨z, ⟨hzs, hyz : z < x⟩, rfl⟩
     exact slope_mono hfc (interior_subset hxs) ⟨hzs, hyz.ne⟩ ⟨interior_subset hys, hxy.ne'⟩
       (hyz.trans hxy).le
 
@@ -539,12 +536,12 @@ lemma leftDeriv_le_rightDeriv_of_mem_interior (hfc : ConvexOn ℝ S f) (hxs : x 
   · rw [image_nonempty]
     obtain ⟨z, haz, hzx⟩ := exists_between hxab.1
     exact ⟨z, habs ⟨haz, hzx.trans hxab.2⟩, hzx⟩
-  rintro _ ⟨z, ⟨hzs, hzx⟩, rfl⟩
+  rintro - ⟨z, ⟨hzs, hzx⟩, rfl⟩
   refine le_csInf ?_ ?_
   · rw [image_nonempty]
     obtain ⟨z, hxz, hzb⟩ := exists_between hxab.2
     exact ⟨z, habs ⟨hxab.1.trans hxz, hzb⟩, hxz⟩
-  rintro _ ⟨y, ⟨hys, hxy⟩, rfl⟩
+  rintro - ⟨y, ⟨hys, hxy⟩, rfl⟩
   exact slope_mono hfc (interior_subset hxs) ⟨hzs, hzx.ne⟩ ⟨hys, hxy.ne'⟩ (hzx.trans hxy).le
 
 end Interior

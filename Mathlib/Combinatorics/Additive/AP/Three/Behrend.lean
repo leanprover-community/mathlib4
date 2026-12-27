@@ -12,9 +12,6 @@ public import Mathlib.Combinatorics.Additive.AP.Three.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Combinatorics.Pigeonhole
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Behrend's bound on Roth numbers
 
@@ -221,7 +218,7 @@ theorem card_sphere_le_rothNumberNat (n d k : ℕ) :
   apply threeAPFree_image_sphere.le_rothNumberNat _ _ (card_image_of_injOn _)
   · simp only [mem_image, and_imp, forall_exists_index,
       sphere, mem_filter]
-    rintro _ x hx _ rfl
+    rintro - x hx - rfl
     exact (map_le_of_mem_box hx).trans_lt sum_lt
   apply map_injOn.mono fun x => ?_
   simp only [mem_coe, sphere, mem_filter, mem_box, and_imp, two_mul]
@@ -321,7 +318,7 @@ theorem div_lt_floor {x : ℝ} (hx : 2 / (1 - 2 / exp 1) ≤ x) : x / exp 1 < (�
   have : 0 < 1 - 2 / exp 1 := by
     rw [sub_pos, div_lt_one (exp_pos _)]
     exact exp_one_gt_two
-  rwa [le_sub_comm, div_eq_mul_one_div x, div_eq_mul_one_div x, ← mul_sub, div_sub', ←
+  rwa [le_sub_comm, div_eq_mul_one_div x, div_eq_mul_one_div x, ← mul_sub, div_sub, ←
     div_eq_mul_one_div, mul_div_assoc', one_le_div, ← div_le_iff₀ this]
   · exact zero_lt_two
   · exact two_ne_zero

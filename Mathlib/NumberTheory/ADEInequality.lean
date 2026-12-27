@@ -12,9 +12,6 @@ import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.FinCases
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The inequality `p⁻¹ + q⁻¹ + r⁻¹ > 1`
 
@@ -26,7 +23,7 @@ in the classification of Dynkin diagrams, root systems, and semisimple Lie algeb
 
 -/
 
-/-- The **ADE Inequality**. -/
+/-- The *ADE Inequality*. -/
 public lemma Rat.one_lt_one_div_add_one_div_add_one_div_iff
     (p q r : ℕ) (hp : 0 < p) (hpq : p ≤ q) (hqr : q ≤ r) :
     (1 : ℚ) < 1 / p + 1 / q + 1 / r ↔

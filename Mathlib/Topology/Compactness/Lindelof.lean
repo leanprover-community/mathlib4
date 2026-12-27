@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.CountableInter
 public import Mathlib.Topology.Compactness.SigmaCompact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lindelöf sets and Lindelöf spaces
 
@@ -326,9 +323,8 @@ theorem Set.Countable.isLindelof_biUnion {s : Set ι} {f : ι → Set X} (hs : s
   choose! r hr using iSets
   use ⋃ i ∈ s, r i
   constructor
-  · refine (Countable.biUnion_iff hs).mpr ?h.left.a
-    exact fun s hs ↦ (hr s hs).1
-  · refine iUnion₂_subset ?h.right.h
+  · exact (Countable.biUnion_iff hs).mpr fun s hs ↦ (hr s hs).1
+  · refine iUnion₂_subset ?_
     intro i is
     simp only [mem_iUnion, exists_prop, iUnion_exists, biUnion_and']
     intro x hx
@@ -366,7 +362,7 @@ theorem Set.Finite.isLindelof (hs : s.Finite) : IsLindelof s :=
 theorem IsLindelof.countable_of_discrete [DiscreteTopology X] (hs : IsLindelof s) :
     s.Countable := by
   have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp [nhds_discrete]
-  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, _, hssubt⟩
+  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, -, hssubt⟩
   rw [biUnion_of_singleton] at hssubt
   exact ht.mono hssubt
 
@@ -606,7 +602,7 @@ theorem isLindelof_diagonal [LindelofSpace X] : IsLindelof (diagonal X) :=
 theorem Topology.IsInducing.isLindelof_iff {f : X → Y} (hf : IsInducing f) :
     IsLindelof s ↔ IsLindelof (f '' s) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot _ F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 

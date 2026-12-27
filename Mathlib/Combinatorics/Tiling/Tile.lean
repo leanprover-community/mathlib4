@@ -54,10 +54,10 @@ be used with the theory here.
 
 ## References
 
-* [Branko Grünbaum and G. C. Shephard, _Tilings and Patterns_][GrunbaumShephard1987]
-* [Chaim Goodman-Strauss, _Open Questions in Tiling_][GoodmanStrauss2000]
-* [Rachel Greenfeld and Terence Tao, _A counterexample to the periodic tiling
-  conjecture_][GreenfeldTao2024]
+* {cite "GrunbaumShephard1987"}[B. Grünbaum, G. C. Shephard, _Tilings and Patterns_]
+* {cite "GoodmanStrauss2000"}[C. Goodman-Strauss, _Open Questions in Tiling_]
+* {cite "GreenfeldTao2024"}[R. Greenfeld, T. Tao,
+  _A counterexample to the periodic tiling conjecture_]
 -/
 
 @[expose] public section
@@ -178,7 +178,7 @@ lemma ext_iff_of_preimage {pt₁ pt₂ : PlacedTile ps} :
       (Quotient.mk _) ⁻¹' {pt₁.groupElts} = (Quotient.mk _) ⁻¹' {pt₂.groupElts} := by
   refine ⟨fun h ↦ ?_, fun ⟨hi, hq⟩ ↦ ?_⟩
   · subst h
-    simp only [and_self]
+    simp
   · rcases pt₁ with ⟨i₁, g₁⟩
     rcases pt₂ with ⟨i₂, g₂⟩
     dsimp only at hi

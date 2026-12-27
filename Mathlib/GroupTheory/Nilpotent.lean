@@ -12,9 +12,6 @@ public import Mathlib.GroupTheory.Sylow
 import Mathlib.GroupTheory.IndexNormal
 import Mathlib.GroupTheory.QuotientGroup.Simple
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent groups
 
@@ -211,7 +208,7 @@ variable (G) in
 theorem commutator_upperCentralSeries_top_le (n : ℕ) :
     ⁅upperCentralSeries G (n + 1), ⊤⁆ ≤ upperCentralSeries G n := by
   apply closure_le _ |>.mpr
-  rintro _ ⟨h, hh, g, _, rfl⟩
+  rintro - ⟨h, hh, g, -, rfl⟩
   exact mem_upperCentralSeries_succ_iff.mp hh g
 
 @[to_additive (attr := simp)]
@@ -576,7 +573,7 @@ theorem upperCentralSeries.map {H : Type*} [Group H] {f : G →* H} (h : Functio
   induction n with
   | zero => simp
   | succ d hd =>
-    rintro _ ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
+    rintro - ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
     rcases h y' with ⟨y, rfl⟩
     simpa using! hd (mem_map_of_mem f (hx y))
 
@@ -1142,7 +1139,7 @@ theorem Group.IsNilpotent.exists_normal_index_eq_of_dvd_card [IsNilpotent G] {k 
   induction hm : Nat.card G using Nat.strong_induction_on generalizing k G with | ind m ih
   have ⟨m', hmul⟩ := hdvd
   by_cases hm1 : m' = 1
-  · refine ⟨⊥, by simp [hmul, hm1], normal_bot⟩
+  · exact ⟨⊥, by simp [hmul, hm1], normal_bot⟩
   · obtain ⟨p, hp, m'', rfl⟩ : ∃ p, p.Prime ∧ p ∣ m' := m'.ne_one_iff_exists_prime_dvd.mp hm1
     obtain ⟨N, hNcard, hN⟩ : ∃ N : Subgroup G, Nat.card N = p ∧ N.Normal := by
       suffices ∃ (H : Subgroup G), Nat.card H = p ^ 1 ∧ H ≤ center G by

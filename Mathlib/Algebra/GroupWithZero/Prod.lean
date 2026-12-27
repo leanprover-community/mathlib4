@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Algebra.GroupWithZero.WithZero
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Products of monoids with zero, groups with zero
 

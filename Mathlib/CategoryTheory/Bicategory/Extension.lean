@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Bicategory.Basic
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extensions and lifts in bicategories
 
@@ -29,8 +26,8 @@ is an alias for `Comma.right`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/lifts+and+extensions
-* https://ncatlab.org/nlab/show/Kan+extension
+* {url}`https://ncatlab.org/nlab/show/lifts+and+extensions`
+* {url}`https://ncatlab.org/nlab/show/Kan+extension`
 -/
 
 @[expose] public section

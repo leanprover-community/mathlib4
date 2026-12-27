@@ -7,9 +7,6 @@ module
 
 import Mathlib.Data.Nat.Notation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The maximal power of one natural number dividing another
 

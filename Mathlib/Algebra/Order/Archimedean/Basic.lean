@@ -10,12 +10,8 @@ public import Mathlib.Data.Rat.Cast.Lemmas
 public import Mathlib.Data.Rat.Floor
 
 import Mathlib.Algebra.Order.Group.Basic
-import Mathlib.Algebra.Order.Monoid.Units
 import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Order.Int.LeastGreatest
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Archimedean groups and fields
@@ -471,9 +467,6 @@ instance Nonneg.instMulArchimedean [CommSemiring R] [PartialOrder R] [IsStrictOr
     MulArchimedean (Nonneg R) :=
   ⟨fun x _ hy ↦ (pow_unbounded_of_one_lt x hy).imp fun _ h ↦ h.le⟩
 
-instance : Archimedean NNRat := Nonneg.instArchimedean
-instance : MulArchimedean NNRat := Nonneg.instMulArchimedean
-
 /-- A linear ordered archimedean ring is a floor ring. This is not an `instance` because in some
 cases we have a computable `floor` function. -/
 @[instance_reducible]
@@ -502,7 +495,7 @@ instance WithBot.instArchimedean (M) [AddCommMonoid M] [PartialOrder M] [Archime
   | bot => exact absurd hxy bot_le.not_gt
   | coe y =>
     cases x with
-    | bot => refine ⟨0, bot_le⟩
+    | bot => exact ⟨0, bot_le⟩
     | coe x => simpa [← WithBot.coe_nsmul] using (Archimedean.arch x (by simpa using hxy))
 
 instance WithZero.instMulArchimedean (M) [CommMonoid M] [PartialOrder M] [MulArchimedean M] :
@@ -513,5 +506,5 @@ instance WithZero.instMulArchimedean (M) [CommMonoid M] [PartialOrder M] [MulArc
   | zero => cases hxy.pos.false
   | coe y =>
     cases x with
-    | zero => refine ⟨0, zero_le⟩
+    | zero => exact ⟨0, zero_le⟩
     | coe x => simpa [← WithZero.coe_pow] using (MulArchimedean.arch x (by simpa using hxy))

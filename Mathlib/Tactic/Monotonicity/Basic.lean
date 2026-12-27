@@ -8,9 +8,6 @@ module
 public meta import Lean.Elab.Tactic.SolveByElim
 public import Mathlib.Tactic.Monotonicity.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Monotonicity tactic
 
 The tactic `mono` applies monotonicity rules (collected through the library by being tagged

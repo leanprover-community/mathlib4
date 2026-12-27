@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.Simps
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The `cat_nf` simp set
 
@@ -31,9 +28,9 @@ Definitional unfolding theorems for functors, natural transformations and other 
 structures usually belong to this simp set.
 
 The standard practices for normalizing expressions in category theory are
-- Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
-- Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
-- Functor-like behaviors are applied. For instance, functorial projections are applied,
+* Compositions are right-associated, i.e. `f ≫ g ≫ h` is the normal form of `(f ≫ g) ≫ h`.
+* Identities are removed: `𝟙 _ ≫ f` and `f ≫ 𝟙 _` both normalize to `f`.
+* Functor-like behaviors are applied. For instance, functorial projections are applied,
   which means that eg `φ.app x ≫ ψ.app x` is the normal form of `(φ ≫ ψ).app x`.
 
 To keep this simp set confluent and predictable, please do not tag commutative diagrams with
@@ -79,14 +76,9 @@ syntax (name := catNfS) "cat_nfs" "!"? "?"? simpsArgsRest : attr
 
 @[inherit_doc catNfS]
 macro_rules
-  | `(attr| cat_nfs $[$r]*) => do
-    `(attr| simps $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ? $[$r]*) => do
-    `(attr| simps ? $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ! $[$r]*) => do
-    `(attr| simps ! $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
-  | `(attr| cat_nfs ! ? $[$r]*) => do
-    `(attr| simps ! ? $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ r)*)
+  | `(attr| cat_nfs $[!%$bang]? $[?%$qm]? $[$c:simpsConfigItem]* $[$ids:ident]*) => do
+    `(attr| simps $[!%$bang]? $[?%$qm]?
+        $(#[← `(simpsConfigItem| (attr := cat_nf))] ++ c):simpsConfigItem* $ids:ident*)
 
 @[inherit_doc catNfS] macro "cat_nfs!" r:simpsArgsRest : attr => `(attr| cat_nfs ! $r)
 @[inherit_doc catNfS] macro "cat_nfs?" r:simpsArgsRest : attr => `(attr| cat_nfs ? $r)

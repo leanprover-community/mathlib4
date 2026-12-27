@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Defs
 
 import Mathlib.Algebra.HierarchyDesign
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Commutative structures from unbundled commutativity
 

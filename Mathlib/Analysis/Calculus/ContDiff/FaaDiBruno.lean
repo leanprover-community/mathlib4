@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 
 import Mathlib.Analysis.Analytic.Within
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Faa di Bruno formula
 

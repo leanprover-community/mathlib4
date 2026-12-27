@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.TransferInstance
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Data.Finsupp.Weight
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Homogeneous lexicographic monomial ordering
 
 * `MonomialOrder.degLex`: a variant of the lexicographic ordering that first compares degrees.
@@ -141,7 +138,7 @@ theorem le_iff {x y : DegLex (α →₀ ℕ)} :
   · simp [h]
   · by_cases k : (ofDegLex x).degree < (ofDegLex y).degree
     · simp [k]
-    · simp only [h, k, false_or]
+    · simp [h, k]
 
 instance : IsOrderedCancelAddMonoid (DegLex (α →₀ ℕ)) where
   le_of_add_le_add_left a b c h := by

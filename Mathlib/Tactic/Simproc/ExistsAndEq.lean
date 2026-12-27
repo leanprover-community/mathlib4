@@ -10,9 +10,6 @@ public import Mathlib.Init
 
 meta import Qq.Typ
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Simprocs for `∃ a', ... ∧ a' = a ∧ ...` and `∀ a', ... → a' = a → ...`
 

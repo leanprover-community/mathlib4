@@ -22,43 +22,48 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 ## Main definition
 
-- `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
+* `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
   To show that `M` is invertible, it suffices to provide an arbitrary `R`-module `N`
   and an isomorphism `N ⊗[R] M ≃ₗ[R] R`, see `Module.Invertible.right`.
 
-- `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
+* `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
 
 ## Main results
 
-- An invertible module is finite and projective (provided as instances).
+* An invertible module is finite and projective (provided as instances).
 
-- `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
+* `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
   the ring, i.e. its class is trivial in the Picard group.
 
-- `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
+* `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
   `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at the last two spots.
-  See Theorem 2.4 in [RobertsSingh1993] or Exercise I.3.7(iv) and Proposition I.3.5 in [Weibel2013].
+  See Theorem 2.4 in {cite "RobertsSingh1993"}[Roberts–Singh 1993] or Exercise I.3.7(iv) and
+  Proposition I.3.5 in {cite "Weibel2013"}[Weibel 2013].
 
 ## References
 
-- https://qchu.wordpress.com/2014/10/19/the-picard-groups/
-- https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring
-- https://mathoverflow.net/questions/375725/picard-group-vs-class-group
-- [Weibel2013], https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf
-- [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
+* {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
+* {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
+  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+* {cite "BorgerJun2024"}[J. Borger, J. Jun, _Facets of module theory over semirings_]
 
 ## TODO
 
 Show:
 
-- Invertible modules over a commutative ring have the same cardinality as the ring.
+* Invertible modules over a commutative ring have the same cardinality as the ring.
 
-- Establish other characterizations of invertible modules, e.g. they are modules that
+* Establish other characterizations of invertible modules, e.g. they are modules that
   become free of rank one when localized at every prime ideal.
   See [Stacks: Finite projective modules](https://stacks.math.columbia.edu/tag/00NX).
-- Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
+* Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
   constant finite rank to locally free sheaves on `Spec R`.
-- Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
+* Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
 -/
 
 @[expose] public section
@@ -369,7 +374,7 @@ instance (L) [AddCommMonoid L] [Module R L] [Module A L] [IsScalarTower R A L]
   .congr (AlgebraTensorModule.cancelBaseChange R A A L M)
 
 /-- An invertible module over a commutative semiring is Zariski-locally free of rank 1.
-Theorem 10.7 in [BorgerJun2024].
+Theorem 10.7 in {cite "BorgerJun2024"}[Borger–Jun 2024].
 
 More precisely, there is a finite set of elements of `R` that generate the unit ideal,
 and localizing `M` at any one of them yields a free module.
@@ -387,7 +392,7 @@ theorem exists_finset_free_localization :
   · simpa [Ideal.eq_top_iff_one, (LinearEquiv.symm_apply_eq _).mp hS, linearEquiv]
       using Ideal.sum_mem _ fun i hi ↦ Ideal.subset_span (Finset.mem_image_of_mem _ hi)
   -- Part 2: After localizing at any f(m), the module becomes free
-  obtain ⟨⟨f, m⟩, _, rfl⟩ := Finset.mem_image.mp hr
+  obtain ⟨⟨f, m⟩, -, rfl⟩ := Finset.mem_image.mp hr
   -- Extend f to a R_{f(m)}-linear functional f' on the localized module
   let f' : Dual (Localization.Away (f m)) (LocalizedModule.Away (f m) M) :=
     .extendScalarsOfIsLocalization (.powers (f m)) _ <| IsLocalizedModule.map
@@ -725,7 +730,7 @@ open CommRing Pic
 
 variable (R A) in
 /-- The group homomorphism from the invertible submodules in a faithful algebra over `R` to
-the Picard group of `R`. See Lemma 2.2 in [RobertsSingh1993]. -/
+the Picard group of `R`. See Lemma 2.2 in {cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 @[simps] noncomputable def unitsToPic : (Submodule R A)ˣ →* Pic R where
   toFun I := Pic.mk R I
   map_one' := mk_eq_one_iff.mpr
@@ -909,7 +914,7 @@ example [IsDomain R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 
 /-- Every invertible module over a Noetherian ring is isomorphic to an ideal.
-See https://mathoverflow.net/a/499611. -/
+See {url}`https://mathoverflow.net/a/499611`. -/
 example [IsNoetherianRing R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 

@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Connected.TotallyDisconnected
 
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Hausdorff
-
 /-!
 # Regular, normal, T₃, T₄ and T₅ spaces
 
@@ -55,9 +52,9 @@ If the space is also Lindelöf:
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* <https://en.wikipedia.org/wiki/Normal_space>
-* [Willard's _General Topology_][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {url}`https://en.wikipedia.org/wiki/Normal_space`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 public section
@@ -542,7 +539,7 @@ theorem exists_mem_nhdsSet_isClosed_subset [NormalSpace X] {u s : Set X} (h : s 
 
 theorem closed_nhdsSet_basis [NormalSpace X] (u : Set X) (hu : IsClosed u) : (𝓝ˢ u).HasBasis
     (fun s : Set X ↦ s ∈ 𝓝ˢ u ∧ IsClosed s) id := by
-  refine hasBasis_self.2 fun _ ht ↦ exists_mem_nhdsSet_isClosed_subset ht hu
+  exact hasBasis_self.2 fun _ ht ↦ exists_mem_nhdsSet_isClosed_subset ht hu
 
 theorem lift'_nhdsSet_closure [NormalSpace X] (u : Set X) (hu : IsClosed u) :
     (𝓝ˢ u).lift' closure = 𝓝ˢ u :=
@@ -611,7 +608,7 @@ instance (priority := 100) NormalSpace.of_compactSpace_r1Space [CompactSpace X] 
   normal _s _t hs ht := .of_isCompact_isCompact_isClosed hs.isCompact ht.isCompact ht
 
 /-- A regular topological space with a Lindelöf topology is a normal space. A consequence of e.g.
-Corollaries 20.8 and 20.10 of [Willard's _General Topology_][zbMATH02107988] (without the
+Corollaries 20.8 and 20.10 of {cite "willard2004"}[Willard's _General Topology_] (without the
 assumption of Hausdorff). -/
 instance (priority := 100) NormalSpace.of_regularSpace_lindelofSpace
     [RegularSpace X] [LindelofSpace X] : NormalSpace X where
@@ -877,7 +874,7 @@ instance ConnectedComponents.t2 [T2Space X] [CompactSpace X] : T2Space (Connecte
   obtain ⟨U, V, hU, ha, hb, rfl⟩ : ∃ (U : Set X) (V : Set (ConnectedComponents X)),
       IsClopen U ∧ connectedComponent a ∩ U = ∅ ∧ connectedComponent b ⊆ U ∧ (↑) ⁻¹' V = U := by
     obtain ⟨fin_a, ha⟩ :=
-      (isClosed_connectedComponent (α := X)).isCompact.elim_finite_subfamily_closed
+      (isClosed_connectedComponent (X := X)).isCompact.elim_finite_subfamily_closed
         _ (fun s : { s : Set X // IsClopen s ∧ b ∈ s } => s.property.1.1) h
     -- This clopen and its complement will separate the connected components of `a` and `b`
     set U : Set X := ⋂ (i : { s // IsClopen s ∧ b ∈ s }) (_ : i ∈ fin_a), i

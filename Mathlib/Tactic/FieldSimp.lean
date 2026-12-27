@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Ineq
 public import Mathlib.Util.AtomM.Recurse
 public import Mathlib.Util.SynthesizeUsing
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `field_simp` tactic
 

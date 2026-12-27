@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas for tuples `Fin m → α`
 

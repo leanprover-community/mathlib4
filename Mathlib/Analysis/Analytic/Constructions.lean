@@ -12,9 +12,6 @@ public import Mathlib.Analysis.Normed.Ring.Units
 
 import Mathlib.Analysis.Normed.Operator.Mul
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Various ways to combine analytic functions
 

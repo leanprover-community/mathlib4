@@ -11,9 +11,6 @@ public meta import Lean.Elab.PreDefinition.Main
 public meta import Mathlib.Tactic.ToAdditive
 public import Mathlib.Control.Traversable.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Deriving handler for `Traversable` instances
 
