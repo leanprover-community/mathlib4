@@ -85,6 +85,18 @@ lemma isSigmaCompact_biUnion {s : Set ι} {S : ι → Set X} (hc : Set.Countable
   rw [biUnion_eq_iUnion]
   exact isSigmaCompact_iUnion _ (fun ⟨i', hi'⟩ ↦ hcomp i' hi')
 
+protected lemma IsSigmaCompact.union (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) :
+    IsSigmaCompact (s ∪ t) := by
+  rw [union_eq_iUnion]
+  exact isSigmaCompact_iUnion _ <| by simp [hs, ht]
+
+protected lemma IsSigmaCompact.prod {t : Set Y} (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) :
+    IsSigmaCompact (s ×ˢ t) := by
+  obtain ⟨K, hK, rfl⟩ := hs
+  obtain ⟨L, hL, rfl⟩ := ht
+  rw [← iUnion_prod]
+  exact isSigmaCompact_iUnion_of_isCompact _ fun i ↦ (hK i.1).prod (hL i.2)
+
 /-- A closed subset of a σ-compact set is σ-compact. -/
 lemma IsSigmaCompact.of_isClosed_subset {s t : Set X} (ht : IsSigmaCompact t)
     (hs : IsClosed s) (h : s ⊆ t) : IsSigmaCompact s := by
