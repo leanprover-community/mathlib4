@@ -32,12 +32,14 @@ as the definition itself, or as a field of it, like the `hom` of an isomorphism.
 A generalized projection is a function `p : ∀ params (x : S) extras, R`. The `params` are found by
 unifying `S` with the type of the definition (or of the field) at hand, and the `extras` become
 arguments of the generated lemma. Generalized projections are looked up by the type `S`, up to
-reducible unfolding, so a projection registered for `PullbackCone f g` also applies to a
-definition of type `Cone (cospan f g)`. Generalized projections registered for a parent `A` of a
-structure `S` also apply to terms `x : S`, as functions of `x.toA`: this supports declaring a class
-`FooStruct` with the data, then generalized projections of it (and notation for them), then the
-class `Foo extends FooStruct` with axioms stated with them. A generalized projection registered for
-`S` takes precedence over one with the same name registered for a parent of `S`.
+unfolding of reducible and `@[implicit_reducible]` definitions, so a projection registered for
+`PullbackCone f g` also applies to a definition of type `Cone (cospan f g)`, and one registered for
+`coequalizer f g ⟶ W` to a morphism `A.X ⟶ W`, for an `@[implicit_reducible]` definition `A` of a
+bundled object with `A.X := coequalizer f g`. Generalized projections registered for a parent `A`
+of a structure `S` also apply to terms `x : S`, as functions of `x.toA`: this supports declaring a
+class `FooStruct` with the data, then generalized projections of it (and notation for them), then
+the class `Foo extends FooStruct` with axioms stated with them. A generalized projection registered
+for `S` takes precedence over one with the same name registered for a parent of `S`.
 
 `@[simps_proj]` on a declaration `p` registers:
 * `p` itself, by default. Its *self argument* `x` is the last argument whose type depends
@@ -541,8 +543,11 @@ partial def addLemmas (c : Ctx) (n : Node) : MetaM (Array Name) := do
     c.eqns.set (← (← c.eqns.get).addConst nm.toName)
     record true
     return #[nm.toName]
-  -- the generalized projections
-  let gensAll ← if n.toApply.isEmpty && !n.eta && n.depth < maxDepth then genProjsFor tgt
+  -- the generalized projections. After a direct one, the type is computed from the structure
+  -- projected from, like `W ⟶ (BinaryFan.mk a b).pt` for `BinaryFan.IsLimit.lift`, rather than
+  -- given by the declaration, so `@[implicit_reducible]` definitions in it are not unfolded
+  let implicit := !(n.self? matches some (_, _, .direct))
+  let gensAll ← if n.toApply.isEmpty && !n.eta && n.depth < maxDepth then genProjsFor tgt implicit
     else pure #[]
   -- projections that don't recurse state a universal property of the object itself, which after
   -- a generalized projection would be redundant
