@@ -35,13 +35,12 @@ def inducePrefunctor : Prefunctor S V where
 namespace Path
 
 /-- A path in `V` whose vertices stay in `S` induces a path in the induced quiver on `S`. -/
-def induce {i j : V} (p : Path i j) (hp : ∀ k, k ∈ p.vertices → k ∈ S) :
-    letI : Quiver S := Quiver.induce S
-    Path (V := S) ⟨i, hp i (start_mem_vertices p)⟩ ⟨j, hp j (end_mem_vertices p)⟩ := by
-  letI : Quiver S := Quiver.induce S
-  induction p with
-  | nil => exact Path.nil
-  | cons p' e ih => exact Path.cons (ih fun k hk ↦ hp k ((mem_vertices_cons p' e).2 (.inl hk))) e
+protected def induce {i j : V} (p : Path i j) (hp : ∀ k, k ∈ p.vertices → k ∈ S) :
+    Path (V := S) ⟨i, hp i (start_mem_vertices p)⟩ ⟨j, hp j (end_mem_vertices p)⟩ :=
+  match j, p, hp with
+  | _, .nil, _ => .nil
+  | _, .cons p e, hp =>
+    .cons (Path.induce p fun k hk ↦ hp k ((mem_vertices_cons p e).2 (.inl hk))) e
 
 end Path
 
