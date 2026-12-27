@@ -507,7 +507,7 @@ namespace LinearMap
 variable [CompleteSpace E]
 variable {T : E →ₗ[𝕜] E}
 
-/-- The **Hellinger--Toeplitz theorem**: Construct a self-adjoint operator from an everywhere
+/-- The *Hellinger--Toeplitz theorem*: Construct a self-adjoint operator from an everywhere
   defined symmetric operator. -/
 def IsSymmetric.toSelfAdjoint (hT : IsSymmetric T) : selfAdjoint (E →L[𝕜] E) :=
   ⟨⟨T, hT.continuous⟩, ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr hT⟩
