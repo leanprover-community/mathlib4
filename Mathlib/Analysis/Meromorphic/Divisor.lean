@@ -514,30 +514,59 @@ theorem negPart_divisor_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
   · simp [hz]
 
 /--
+Zero divisor of the derivative, pointwise: away from the points where `f - a` has order zero, the
+zero divisor of `deriv f` is obtained from the zero divisor of `f - a` by decreasing every positive
+multiplicity by one. In particular, an `a`-point of `f` of multiplicity `m` is a zero of `deriv f`
+of multiplicity `m - 1`.
+-/
+theorem posPart_divisor_sub_truncate_apply_eq_divisor_deriv [CompleteSpace E] [CharZero 𝕜]
+    {f : 𝕜 → E} {a : E} (hf : MeromorphicOn f U) (h : meromorphicOrderAt (f · - a) z ≠ 0) :
+    ((divisor (f · - a) U)⁺ - ((divisor (f · - a) U)⁺).truncate₁) z = (divisor (deriv f) U)⁺ z := by
+  by_cases hz : z ∈ U
+  · simp only [locallyFinsuppWithin.coe_sub, Pi.sub_apply, locallyFinsuppWithin.posPart_apply,
+      locallyFinsuppWithin.truncate_apply, divisor_apply hf.deriv hz,
+      divisor_apply (show MeromorphicOn (f · - a) U by fun_prop) hz]
+    rw [← deriv_sub_const_fun (f := f) a]
+    cases hn : meromorphicOrderAt (f · - a) z with
+    | top =>
+      -- `f` is locally constant around `z`: both sides vanish.
+      rw [meromorphicOrderAt_deriv_eq_top hn]
+      simp
+    | coe n =>
+      -- Order `n ≠ 0` at `z`: there, `deriv f` has order `n - 1`.
+      have hn₀ : n ≠ 0 := by simpa [hn] using h
+      rw [meromorphicOrderAt_deriv_eq_sub_one (mod_cast hn₀) hn]
+      simp only [WithTop.untop₀_coe, posPart_def]
+      omega
+  · simp [hz]
+
+/--
 Zero divisor of the derivative, one target: an `a`-point of `f` of multiplicity `m` is a zero of
 `deriv f` of multiplicity `m - 1`.
+
+In contrast to `negPart_divisor_deriv`, this statement involves a target value `a`. Neither the
+poles of `f - a` nor the derivative `deriv f` depend on `a`, but the zeros of `f - a` do. The zero
+divisor of `deriv f` therefore bounds the multiple `a`-points of `f` for every single value `a`. See
+`sum_posPart_divisor_sub_truncate_le_divisor_deriv` for a version that takes finitely many values
+into account simultaneously.
+
+The inequality is strict in general: for `b ≠ a`, every `b`-point of `f` of multiplicity at least
+two is a zero of `deriv f` that does not contribute to the left-hand side. These are the only points
+where the two sides differ, see `posPart_divisor_sub_truncate_apply_eq_divisor_deriv`.
 -/
 theorem posPart_divisor_sub_truncate_le_divisor_deriv [CompleteSpace E] [CharZero 𝕜]
     {f : 𝕜 → E} {a : E} (hf : MeromorphicOn f U) :
     (divisor (f · - a) U)⁺ - ((divisor (f · - a) U)⁺).truncate₁ ≤ (divisor (deriv f) U)⁺ := by
-  have hfa : MeromorphicOn (f · - a) U := by fun_prop
-  have hderiv : deriv (f · - a) = deriv f := funext fun z ↦ deriv_sub_const a
   rw [locallyFinsuppWithin.le_def]
   intro z
-  by_cases hz : z ∈ U
-  · simp only [locallyFinsuppWithin.coe_sub, Pi.sub_apply, locallyFinsuppWithin.posPart_apply,
-      locallyFinsuppWithin.truncate_apply, divisor_apply hfa hz, divisor_apply hf.deriv hz]
-    cases hn : meromorphicOrderAt (f · - a) z with
-    | top => simp
-    | coe n =>
-      obtain h | h := le_or_gt n 0
-      · -- No `a`-point at `z`: the left-hand side vanishes.
-        simp [posPart_eq_zero.2 h]
-      · -- An `a`-point of multiplicity `n` is a zero of `deriv f` of multiplicity `n - 1`.
-        rw [← hderiv, meromorphicOrderAt_deriv_eq_sub_one (mod_cast h.ne') hn]
-        simp only [WithTop.untop₀_coe, posPart_def]
-        omega
-  · simp [hz]
+  by_cases h : meromorphicOrderAt (f · - a) z = 0
+  · -- Order zero at `z`: the left-hand side vanishes.
+    have : divisor (f · - a) U z = 0 := by
+      by_cases hz : z ∈ U
+      · simp [divisor_apply (show MeromorphicOn (f · - a) U by fun_prop) hz, h]
+      · simp [hz]
+    simp [this, posPart_nonneg]
+  · exact (posPart_divisor_sub_truncate_apply_eq_divisor_deriv hf h).le
 
 /--
 Zero divisor of the derivative, several targets: multiple `a`-points of `f`, for `a` in a finite set
