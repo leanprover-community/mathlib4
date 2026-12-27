@@ -1117,14 +1117,18 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Algebra.Order.Monoid.Units
 public import Mathlib.Algebra.Order.Monoid.WithTop
 public import Mathlib.Algebra.Order.Monovary
+public import Mathlib.Algebra.Order.Nonneg.Add
 public import Mathlib.Algebra.Order.Nonneg.Basic
 public import Mathlib.Algebra.Order.Nonneg.CompleteLattice
 public import Mathlib.Algebra.Order.Nonneg.Defs
 public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Algebra.Order.Nonneg.Floor
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
 public import Mathlib.Algebra.Order.Nonneg.Interval
 public import Mathlib.Algebra.Order.Nonneg.Lattice
 public import Mathlib.Algebra.Order.Nonneg.Module
+public import Mathlib.Algebra.Order.Nonneg.Mul
+public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.Algebra.Order.PUnit
 public import Mathlib.Algebra.Order.Pi
@@ -2421,6 +2425,7 @@ public import Mathlib.Analysis.Polynomial.CauchyBound
 public import Mathlib.Analysis.Polynomial.CauchyIndex
 public import Mathlib.Analysis.Polynomial.Factorization
 public import Mathlib.Analysis.Polynomial.Fourier
+public import Mathlib.Analysis.Polynomial.Irreducible
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import Mathlib.Analysis.Polynomial.Norm
 public import Mathlib.Analysis.Polynomial.Order
@@ -2496,6 +2501,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 public import Mathlib.Analysis.SpecialFunctions.Integrability.Log
 public import Mathlib.Analysis.SpecialFunctions.Integrability.PosLog
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.CircleAverageRpow
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Log
 public import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
@@ -4831,6 +4837,7 @@ public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
 public import Mathlib.Geometry.Convex.ConvexSpace.Prod
 public import Mathlib.Geometry.Convex.ConvexSpace.ToSSet
 public import Mathlib.Geometry.Convex.ConvexSpace.Topology
+public import Mathlib.Geometry.Convex.ConvexSpace.WithTop
 public import Mathlib.Geometry.Convex.Hull
 public import Mathlib.Geometry.Convex.Parallelepiped
 public import Mathlib.Geometry.Convex.Polytope.Basic
