@@ -53,10 +53,10 @@ compact set `C`. -/
 theorem exists_isCompact_mul_eq_univ_of_isCocompact [SeparatelyContinuousMul G]
     [WeaklyLocallyCompactSpace G] [H.IsCocompact] :
     ∃ C : Set G, IsCompact C ∧ C * (H : Set G) = Set.univ := by
-  obtain ⟨C, hC, hCH⟩ :=
-    (QuotientGroup.isOpenQuotientMap_mk (N := H)).exists_isCompact_subset_image isCompact_univ
+  obtain ⟨C, hC, hCH⟩ := (QuotientGroup.isOpenMap_coe (N := H)).exists_isCompact_image_eq_univ
+    QuotientGroup.mk_surjective
   refine ⟨C, hC, Set.eq_univ_of_forall fun g ↦ ?_⟩
-  obtain ⟨c, hc, hcg⟩ := hCH (Set.mem_univ (QuotientGroup.mk g))
+  obtain ⟨c, hc, hcg⟩ := hCH.ge (Set.mem_univ (QuotientGroup.mk g))
   exact ⟨c, hc, c⁻¹ * g, QuotientGroup.eq.mp hcg, mul_inv_cancel_left c g⟩
 
 @[to_additive]
@@ -65,6 +65,15 @@ theorem isCocompact_iff_exists_isCompact_mul_eq_univ [SeparatelyContinuousMul G]
     H.IsCocompact ↔ ∃ C : Set G, IsCompact C ∧ C * (H : Set G) = Set.univ :=
   ⟨fun _ ↦ H.exists_isCompact_mul_eq_univ_of_isCocompact,
     fun ⟨_, hC, h⟩ ↦ IsCocompact.of_isCompact_mul_eq_univ H hC h⟩
+
+open QuotientGroup in
+@[to_additive isCocompact_prod]
+instance isCocompact_prod {G' : Type*} [Group G'] [TopologicalSpace G'] [SeparatelyContinuousMul G]
+    [SeparatelyContinuousMul G'] (K : Subgroup G') [H.IsCocompact] [K.IsCocompact] :
+    (H.prod K).IsCocompact :=
+  (QuotientGroup.prodEquiv H K).symm.surjective.compactSpace <|
+    isOpenQuotientMap_mk.prodMap isOpenQuotientMap_mk |>.isQuotientMap.continuous_iff.mpr
+      continuous_mk
 
 end Subgroup
 
