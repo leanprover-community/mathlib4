@@ -243,6 +243,94 @@ namespace IsQuotientCoveringMap
     IsLocalHomeomorph f :=
   h.isCoveringMap.isLocalHomeomorph
 
+section Subgroup
+
+variable {f G} (hf : IsQuotientCoveringMap f G) (K : Subgroup G)
+include hf
+
+/-- If `f` is a quotient covering map by `G`, then any quotient map by the action of a subgroup
+`K` of `G` is a quotient covering map by `K`. -/
+@[to_additive] theorem of_subgroup {Y : Type*} [TopologicalSpace Y] {p : E → Y} (hp : IsQuotientMap p)
+    (hpK : ∀ {e₁ e₂}, p e₁ = p e₂ ↔ e₁ ∈ MulAction.orbit K e₂) :
+IsQuotientCoveringMap p K where
+  __ := hp
+  continuous_const_smul k := hf.continuous_const_smul (k : G)
+  apply_eq_iff_mem_orbit := hpK
+  disjoint e :=
+    have ⟨U, hU, disj⟩ := hf.disjoint e
+    ⟨U, hU, fun k hk ↦ Subtype.ext (disj k hk)⟩
+
+/-- If `f` is a quotient covering map by `G`, then `E → E/K` is a quotient covering map by `K`
+for every subgroup `K` of `G`. -/
+@[to_additive] theorem quotientMk_subgroup : IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel K E)) K :=
+  hf.of_subgroup K isQuotientMap_quotient_mk' Quotient.eq''
+
+omit hf in
+/-- If `q ∘ p` is a quotient covering map by `G` and `p` is a quotient covering map by a subgroup
+`K` of `G`, then `q` is a covering map. If `U` is an open set whose translates by `G` are pairwise
+disjoint, then the sheets of `q` over the image of `U` are the sets `p (g • U)`, indexed by the
+right cosets `K g`. -/
+@[to_additive] theorem isCoveringMap_of_comp {Y : Type*} [TopologicalSpace Y] {p : E → Y} {q : Y → X}
+    {K : Subgroup G} (hqp : IsQuotientCoveringMap (q ∘ p) G) (hp : IsQuotientCoveringMap p K) :
+    IsCoveringMap q := by
+  have := hqp.toContinuousConstSMul
+  have hq : IsOpenQuotientMap q := hp.isOpenQuotientMap.of_comp_iff.mp hqp.isOpenQuotientMap
+  let ι := Quotient (QuotientGroup.rightRel K)
+  let : TopologicalSpace ι := ⊥
+  have : DiscreteTopology ι := ⟨rfl⟩
+  refine IsFiberBundle.isCoveringMap (F := ι) fun x ↦ ?_
+  obtain ⟨e, rfl⟩ := hqp.surjective x
+  obtain ⟨U₀, hU₀, disj⟩ := hqp.disjoint e
+  obtain ⟨U, hUU₀, hU, heU⟩ := mem_nhds_iff.mp hU₀
+  -- the translates of `U` are pairwise disjoint
+  have eq_of_smul_eq {g g' : G} {a b : E} (ha : a ∈ U) (hb : b ∈ U) (h : g • a = g' • b) :
+      g = g' :=
+    (inv_mul_eq_one.mp <| disj (g'⁻¹ * g) ⟨b, ⟨a, hUU₀ ha, by simp [mul_smul, h]⟩, hUU₀ hb⟩).symm
+  let W (c : ι) : Set Y := p '' ((c.out • ·) '' U)
+  have hW c : IsOpen (W c) := hp.isOpenQuotientMap.isOpenMap _ (isOpenMap_smul c.out U hU)
+  have surj c : (W c).SurjOn q (q ∘ p '' U) := by
+    rintro _ ⟨a, ha, rfl⟩
+    exact ⟨_, ⟨_, ⟨a, ha, rfl⟩, rfl⟩, hqp.map_smul c.out⟩
+  have : Nonempty ι := ⟨Quotient.mk _ 1⟩
+  have : Nonempty (X → Y) := ⟨fun _ ↦ p e⟩
+  refine ⟨(hqp.isOpenQuotientMap.isOpenMap U hU).trivializationDiscrete W _
+    (fun c V hV ↦ ⟨fun h ↦ (h.preimage hq.continuous).inter (hW c), fun h ↦ ?_⟩)
+    (fun c ↦ ?_) surj (fun c c' hc ↦ ?_) ?_, e, heU, rfl⟩
+  · -- `V` is the image of `q ⁻¹' V ∩ W c` under the open map `q`
+    simpa [Set.image_preimage_inter, Set.inter_eq_left.mpr (hV.trans (surj c))]
+      using hq.isOpenMap _ h
+  · -- `q` is injective on each sheet
+    rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩ _ ⟨_, ⟨b, hb, rfl⟩, rfl⟩ h
+    obtain ⟨g, hg⟩ := hqp.apply_eq_iff_mem_orbit.mp h
+    simp only [← mul_smul] at hg
+    have := eq_of_smul_eq hb ha hg
+    simp_all
+  · -- distinct sheets are disjoint
+    refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩ ⟨_, ⟨b, hb, rfl⟩, h⟩
+    obtain ⟨k, hk⟩ := hp.apply_eq_iff_mem_orbit.mp h
+    have hk : (k : G) * c.out = c'.out := eq_of_smul_eq ha hb (by simpa [mul_smul] using! hk)
+    refine hc ?_
+    rw [← c.out_eq, ← c'.out_eq]
+    exact Quotient.sound (QuotientGroup.rightRel_apply.mpr (by simp [← hk]))
+  · -- the sheets cover the preimage of the image of `U`
+    rintro y ⟨a, ha, h⟩
+    obtain ⟨e', rfl⟩ := hp.surjective y
+    obtain ⟨g, rfl⟩ := hqp.apply_eq_iff_mem_orbit.mp h.symm
+    let c : ι := Quotient.mk _ g
+    have hc : c.out * g⁻¹ ∈ K := QuotientGroup.rightRel_apply.mp (Quotient.exact c.out_eq.symm)
+    exact Set.mem_iUnion.mpr ⟨c, _, ⟨a, ha, rfl⟩,
+      hp.apply_eq_iff_mem_orbit.mpr ⟨⟨_, hc⟩, by simp [Subgroup.smul_def, mul_smul]⟩⟩
+
+/-- If `f : E → X` is a quotient covering map by `G`, then the induced map `E/K → X` is a covering
+map for every subgroup `K` of `G`. -/
+@[to_additive] theorem isCoveringMap_quotientLift :
+    IsCoveringMap (Quotient.lift f fun _ _ h ↦
+      hf.apply_eq_iff_mem_orbit.mpr (MulAction.orbitRel_subgroup_le K h)) :=
+  isCoveringMap_of_comp (p := Quotient.mk (MulAction.orbitRel K E)) hf (hf.quotientMk_subgroup K)
+
+end Subgroup
+
 end IsQuotientCoveringMap
 
 namespace Topology.IsQuotientMap
