@@ -253,6 +253,20 @@ theorem map_id : map p (.id 𝕜) (mem_zmultiples p) = .id (AddCircle p) :=
   QuotientAddGroup.map_id _
 
 @[simp]
+theorem map_map {𝕜'' : Type*} [AddCommGroup 𝕜''] {r : 𝕜''} (f : 𝕜 →+ 𝕜') (g : 𝕜' →+ 𝕜'')
+    (hf : f p ∈ zmultiples q) (hg : g q ∈ zmultiples r) (x : AddCircle p) :
+    map q g hg (map p f hf x) =
+      map p (g.comp f) (mem_comap.1 <| zmultiples_le.2 (mem_comap.2 hg) hf) x :=
+  QuotientAddGroup.map_map ..
+
+@[simp]
+theorem map_comp_map {𝕜'' : Type*} [AddCommGroup 𝕜''] {r : 𝕜''} (f : 𝕜 →+ 𝕜') (g : 𝕜' →+ 𝕜'')
+    (hf : f p ∈ zmultiples q) (hg : g q ∈ zmultiples r) :
+    (map q g hg).comp (map p f hf) =
+      map p (g.comp f) (mem_comap.1 <| zmultiples_le.2 (mem_comap.2 hg) hf) :=
+  QuotientAddGroup.map_comp_map ..
+
+@[simp]
 theorem map_coe (f : 𝕜 →+ 𝕜') (h : f p ∈ zmultiples q) (x : 𝕜) :
     map p f h x = (f x : AddCircle q) :=
   rfl
