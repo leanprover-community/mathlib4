@@ -16,7 +16,7 @@ fields. In particular, if `a` is an element of a `𝕜`-algebra `A` where `𝕜`
 `p : 𝕜[X]` is a polynomial, then the spectrum of `Polynomial.aeval a p` contains the image of the
 spectrum of `a` under `(fun k ↦ Polynomial.eval k p)`. When `𝕜` is algebraically closed,
 these are in fact equal (assuming either that the spectrum of `a` is nonempty or the polynomial
-has positive degree), which is the **spectral mapping theorem**.
+has positive degree), which is the *spectral mapping theorem*.
 
 In addition, this file contains the fact that every element of a finite-dimensional nontrivial
 algebra over an algebraically closed field has nonempty spectrum. In particular, this is used in
@@ -26,7 +26,7 @@ eigenvalue.
 ## Main statements
 
 * `spectrum.subset_polynomial_aeval`, `spectrum.map_polynomial_aeval_of_degree_pos`,
-  `spectrum.map_polynomial_aeval_of_nonempty`: variations on the **spectral mapping theorem**.
+  `spectrum.map_polynomial_aeval_of_nonempty`: variations on the *spectral mapping theorem*.
 * `spectrum.nonempty_of_isAlgClosed_of_finiteDimensional`: the spectrum is nonempty for any
   element of a nontrivial finite-dimensional algebra over an algebraically closed field.
 
@@ -79,7 +79,7 @@ open Polynomial
 because it holds over any field, whereas `spectrum.map_polynomial_aeval_of_degree_pos` and
 `spectrum.map_polynomial_aeval_of_nonempty` need the field to be algebraically closed. -/
 theorem subset_polynomial_aeval (a : A) (p : 𝕜[X]) : (eval · p) '' σ a ⊆ σ (aeval a p) := by
-  rintro _ ⟨k, hk, rfl⟩
+  rintro - ⟨k, hk, rfl⟩
   let q := C (eval k p) - p
   have hroot : IsRoot q k := by simp only [q, eval_C, eval_sub, sub_self, IsRoot.def]
   rw [← mul_div_eq_iff_isRoot, ← neg_mul_neg, neg_sub] at hroot
@@ -152,7 +152,7 @@ theorem nonempty_of_isAlgClosed_of_finiteDimensional [IsAlgClosed 𝕜] [Nontriv
   obtain ⟨p, ⟨h_mon, h_eval_p⟩⟩ := isIntegral_of_noetherian (IsNoetherian.iff_fg.2 I) a
   have nu : ¬IsUnit (aeval a p) := by rw [← aeval_def] at h_eval_p; rw [h_eval_p]; simp
   rw [(IsAlgClosed.splits p).eq_prod_roots_of_monic h_mon] at nu
-  obtain ⟨k, hk, _⟩ := exists_mem_of_not_isUnit_aeval_prod nu
+  obtain ⟨k, hk, -⟩ := exists_mem_of_not_isUnit_aeval_prod nu
   exact ⟨k, hk⟩
 
 end ScalarField

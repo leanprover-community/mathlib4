@@ -368,13 +368,13 @@ theorem exists_fixed_point_of_surjective {α β : Type*} (f : α → α → β)
   let ⟨a, ha⟩ := hf fun a => g (f a a)
   ⟨f a a, (congr_fun ha a).symm⟩
 
-/-- **Cantor's diagonal argument** implies that there are no surjective functions from `α`
+/-- *Cantor's diagonal argument* implies that there are no surjective functions from `α`
 to `Set α`. -/
 theorem cantor_surjective {α} (f : α → Set α) : ¬Surjective f := fun hf ↦
   let ⟨a, ha⟩ := hf {a | a ∉ f a}
   iff_not_self <| .of_eq <| congrArg (a ∈ ·) ha
 
-/-- **Cantor's diagonal argument** implies that there are no injective functions from `Set α`
+/-- *Cantor's diagonal argument* implies that there are no injective functions from `Set α`
 to `α`. -/
 theorem cantor_injective {α : Type*} (f : Set α → α) : ¬Injective f
   | i => cantor_surjective (fun a ↦ {b | ∀ U, a = f U → b ∈ U}) <|

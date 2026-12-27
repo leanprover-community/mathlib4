@@ -18,7 +18,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 # Gelfand's formula and other results on the spectrum in complex Banach algebras
 
 This file contains results on the spectrum of elements in a complex Banach algebra, including
-**Gelfand's formula** and the **Gelfand-Mazur theorem** and the fact that every element in a
+*Gelfand's formula* and the *Gelfand-Mazur theorem* and the fact that every element in a
 complex Banach algebra has nonempty spectrum.
 
 ## Main results
@@ -31,7 +31,7 @@ complex Banach algebra has nonempty spectrum.
   `mul_left_iterate_norm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
   spectral radius in non-unital Banach algebras over `ℂ`.
 * `Complex.nonempty_spectrum`: the spectrum of any element in a complex Banach algebra is nonempty.
-* `NormedRing.algEquivComplexOfComplete`: **Gelfand-Mazur theorem** For a complex
+* `NormedRing.algEquivComplexOfComplete`: *Gelfand-Mazur theorem* For a complex
   Banach division algebra, the natural `algebraMap ℂ A` is an algebra isomorphism whose inverse
   is given by selecting the (unique) element of `spectrum ℂ a`
 
@@ -156,7 +156,7 @@ theorem limsup_mul_left_iterate_eNorm_pow_one_div_le_spectralRadius (a : A) :
     simp [unitization_eNorm_inr]
   · simp [-unitizationAlgEquiv_symm_apply, e]
 
-/-- **Gelfand's formula**: Given an element `a : A` of a non-unital complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a non-unital complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1))`. -/
 theorem mul_left_iterate_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ)) atTop
@@ -165,7 +165,7 @@ theorem mul_left_iterate_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     (spectralRadius_le_liminf_mul_left_iterate_eNorm_rpow_one_div ℂ a)
     (limsup_mul_left_iterate_eNorm_pow_one_div_le_spectralRadius a)
 
-/-- **Gelfand's formula**: Given an element `a : A` of a non-unital complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a non-unital complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖(a * ·)^[n] a‖ ^ (1 / (n + 1))`. -/
 theorem mul_left_iterate_norm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ ↦ ENNReal.ofReal (‖(a * ·)^[n] a‖ ^ (1 / (n + 1) : ℝ))) atTop
@@ -179,7 +179,7 @@ section Complex
 
 variable [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ₑ ^ (1 / n)`. -/
 theorem pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
     Tendsto (fun n : ℕ => ‖a ^ n‖ₑ ^ (1 / n : ℝ)) atTop (𝓝 (spectralRadius ℂ a)) := by
@@ -202,7 +202,7 @@ alias gelfand_formula := pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius
 protected alias spectrum.gelfand_formula :=
   spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`.
 
 This is the same as `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius` but for `norm`
@@ -218,7 +218,7 @@ theorem pow_norm_pow_one_div_tendsto_nhds_spectralRadius (a : A) :
 protected alias spectrum.pow_norm_pow_one_div_tendsto_nhds_spectralRadius :=
   pow_norm_pow_one_div_tendsto_nhds_spectralRadius
 
-/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+/-- *Gelfand's formula*: Given an element `a : A` of a complex Banach algebra, the
 `spectralRadius` of `a` is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
 theorem spectralRadius_eq_gelfandRadius (a : A) :
     spectralRadius ℂ a = ENNReal.ofReal (gelfandRadius a) :=
@@ -275,7 +275,7 @@ protected alias spectrum.spectralRadius_lt_of_forall_lt :=
 
 open Polynomial in
 omit [Nontrivial A] in
-/-- The **spectral mapping theorem** for polynomials in a Banach algebra over `ℂ`. -/
+/-- The *spectral mapping theorem* for polynomials in a Banach algebra over `ℂ`. -/
 theorem spectrum.map_polynomial_aeval (a : A) (p : ℂ[X]) :
     spectrum ℂ (aeval a p) = (fun k => eval k p) '' spectrum ℂ a := by
   nontriviality A
@@ -299,7 +299,7 @@ theorem algebraMap_eq_of_mem_spectrum (hA : ∀ {a : A}, IsUnit a ↔ a ≠ 0) {
 @[deprecated (since := "2026-12-17")]
 alias spectrum.algebraMap_eq_of_mem := algebraMap_eq_of_mem_spectrum
 
-/-- **Gelfand-Mazur theorem**: For a complex Banach division algebra, the natural `algebraMap ℂ A`
+/-- *Gelfand-Mazur theorem*: For a complex Banach division algebra, the natural `algebraMap ℂ A`
 is an algebra isomorphism whose inverse is given by selecting the (unique) element of
 `spectrum ℂ a`. In addition, `algebraMap_isometry` guarantees this map is an isometry.
 

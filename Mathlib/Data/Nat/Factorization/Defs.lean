@@ -298,8 +298,11 @@ def factorizationEquiv : ℕ+ ≃ { f : ℕ →₀ ℕ // ∀ p ∈ f.support, P
   toFun := fun ⟨n, _⟩ => ⟨n.factorization, fun _ => prime_of_mem_primeFactors⟩
   invFun := fun ⟨f, hf⟩ =>
     ⟨f.prod _, prod_pow_pos_of_zero_notMem_support fun H => not_prime_zero (hf 0 H)⟩
-  left_inv := fun ⟨_, hx⟩ => Subtype.ext <| prod_factorization_pow_eq_self hx.ne.symm
+  left_inv := fun ⟨_, hx⟩ => PNat.eq <| prod_factorization_pow_eq_self hx.ne.symm
   right_inv := fun ⟨_, hf⟩ => Subtype.ext <| factorization_prod_pow_eq_self hf
+
+@[deprecated (since := "2026-12-26")] alias factorizationEquiv_symm_apply_coe :=
+  factorizationEquiv_symm_apply_val
 
 /-! ### Factorization and coprimes -/
 
@@ -339,7 +342,7 @@ lemma ordProj_dvd_ordProj_iff_dvd (ha : a ≠ 0) (hb : b ≠ 0) :
     (∀ p : ℕ, ordProj[p] a ∣ ordProj[p] b) ↔ a ∣ b := by
   rw [← factorization_le_iff_dvd ha hb, Finsupp.le_def]
   congr! 1 with p
-  obtain _ | _ | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
+  obtain - | - | p := p <;> simp [Nat.pow_dvd_pow_iff_le_right]
 
 /-! ### Factorization LCM definitions -/
 

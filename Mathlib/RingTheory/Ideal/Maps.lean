@@ -48,7 +48,7 @@ def comap (I : Ideal S) : Ideal R where
   add_mem' {x y} hx hy := by
     simp only [Set.mem_preimage, SetLike.mem_coe, map_add f] at hx hy ⊢
     exact add_mem hx hy
-  zero_mem' := by simp only [Set.mem_preimage, map_zero, SetLike.mem_coe, Submodule.zero_mem]
+  zero_mem' := by simp
   smul_mem' c x hx := by
     simp only [smul_eq_mul, Set.mem_preimage, map_mul, SetLike.mem_coe] at *
     exact mul_mem_left I _ hx
@@ -184,7 +184,7 @@ lemma map_mapₐ {R A B C : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [
 
 theorem map_span (s : Set R) : map f (span s) = span (f '' s) := by
   refine (Submodule.span_eq_of_le _ ?_ ?_).symm
-  · rintro _ ⟨x, hx, rfl⟩; exact mem_map_of_mem f (subset_span hx)
+  · rintro - ⟨x, hx, rfl⟩; exact mem_map_of_mem f (subset_span hx)
   · rw [map_le_iff_le_comap, span_le, coe_comap, ← Set.image_subset_iff]
     exact subset_span
 
@@ -660,7 +660,7 @@ protected theorem map_mul {R} [Semiring R]
         show (f (r * s)) ∈ map f I * map f J by
           rw [map_mul]; exact mul_mem_mul (mem_map_of_mem f hri) (mem_map_of_mem f hsj))
     (span_mul_span (↑f '' ↑I) (↑f '' ↑J) ▸ (span_le.2 <| by
-      rintro _ ⟨_, ⟨r, hri, rfl⟩, _, ⟨s, hsj, rfl⟩, rfl⟩
+      rintro - ⟨-, ⟨r, hri, rfl⟩, -, ⟨s, hsj, rfl⟩, rfl⟩
       simp_rw [← map_mul]; exact mem_map_of_mem f (mul_mem_mul hri hsj)))
 
 /-- The pushforward `Ideal.map` as a (semi)ring homomorphism. -/
@@ -668,7 +668,7 @@ protected theorem map_mul {R} [Semiring R]
 def mapHom : Ideal R →+* Ideal S where
   toFun := map f
   map_mul' := Ideal.map_mul f
-  map_one' := by simp only [one_eq_top, Ideal.map_top f]
+  map_one' := by simp [Ideal.map_top f]
   map_add' I J := by simp [Ideal.map_sup]
   map_zero' := Ideal.map_bot
 
@@ -906,7 +906,7 @@ lemma Module.annihilator_eq_bot {R M} [Ring R] [AddCommGroup M] [Module R M] :
   refine ⟨fun H ↦ ⟨fun {r s} H' ↦ ?_⟩, fun ⟨H⟩ {a} ha ↦ ?_⟩
   · rw [← sub_eq_zero]
     exact H (Module.mem_annihilator (r := r - s).mpr
-      (by simp only [sub_smul, H', sub_self, implies_true]))
+      (by simp [sub_smul, H']))
   · exact @H a 0 (by simp [Module.mem_annihilator.mp ha])
 
 theorem Module.annihilator_eq_top_iff : annihilator R M = ⊤ ↔ Subsingleton M :=
@@ -1188,7 +1188,7 @@ def liftOfRightInverseAux (hf : Function.RightInverse f_inv f) (g : A →+* C)
       rw [← map_mul g, ← sub_eq_zero, ← map_sub g, ← mem_ker]
       apply hg
       rw [mem_ker, map_sub f, sub_eq_zero, map_mul f]
-      simp only [hf _] }
+      simp [hf _] }
 
 @[simp]
 theorem liftOfRightInverseAux_comp_apply (hf : Function.RightInverse f_inv f) (g : A →+* C)
@@ -1221,7 +1221,7 @@ def liftOfRightInverse (hf : Function.RightInverse f_inv f) :
   invFun φ := ⟨φ.comp f, fun x hx => mem_ker.mpr <| by simp [mem_ker.mp hx]⟩
   left_inv g := by
     ext
-    simp only [comp_apply, liftOfRightInverseAux_comp_apply]
+    simp [comp_apply]
   right_inv φ := by
     ext b
     simp [liftOfRightInverseAux, hf b]

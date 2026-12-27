@@ -192,7 +192,7 @@ def succ {j : J} (e : d.Extension val₀ j) (hj : ¬IsMax j) :
         map_comp, comp_apply, d.map_succ, ← e.map_succ i hij,
         ← homOfLE_comp (Order.succ_le_of_lt hij) (Order.le_succ j), op_comp,
         map_comp, comp_apply, d.map_succ]
-    · simp only [homOfLE_refl, op_id, map_id, id_apply, d.map_succ]
+    · simp [d.map_succ]
   map_limit i hi hij := by
     obtain hij | rfl := hij.lt_or_eq
     · have hij' : i ≤ j := (Order.lt_succ_iff_of_not_isMax hj).mp hij
@@ -328,7 +328,6 @@ lemma surjective' (t : J) (ht : ¬ Order.IsSuccLimit t) :
   let d' : F'.WellOrderInductionData := d.restrictIci t ht
   intro u
   obtain ⟨s, hs⟩ := d'.surjective u
-  have : (Set.Ici t).subtypeVal_monotone.functor.op.Initial := Functor.initial_op_of_final _
   let e : F.sections ≃ F'.sections := Equiv.ofBijective _ <|
     (Set.Ici t).subtypeVal_monotone.functor.op.bijective_sectionsPrecomp F
   use ⟨e.symm s, by simp⟩
