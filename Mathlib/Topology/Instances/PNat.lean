@@ -21,16 +21,19 @@ open Metric
 
 namespace PNat
 
-instance : MetricSpace ℕ+ := inferInstanceAs (MetricSpace { n : ℕ // 0 < n })
+instance : MetricSpace ℕ+ := .induced PNat.val coe_injective inferInstance
 
 theorem dist_eq (x y : ℕ+) : dist x y = |(↑x : ℝ) - ↑y| := rfl
 
 @[simp, norm_cast]
 theorem dist_coe (x y : ℕ+) : dist (↑x : ℕ) (↑y : ℕ) = dist x y := rfl
 
-theorem isUniformEmbedding_coe : IsUniformEmbedding ((↑) : ℕ+ → ℕ) := isUniformEmbedding_subtypeVal
+theorem isUniformEmbedding_val : IsUniformEmbedding ((↑) : ℕ+ → ℕ) :=
+  isUniformEmbedding_comap coe_injective
 
-instance : DiscreteTopology ℕ+ := inferInstanceAs (DiscreteTopology { n : ℕ // 0 < n })
+@[deprecated (since := "2026-12-14")] alias isUniformEmbedding_coe := isUniformEmbedding_val
+
+instance : DiscreteTopology ℕ+ := isUniformEmbedding_val.isEmbedding.discreteTopology
 
 instance : ProperSpace ℕ+ where
   isCompact_closedBall n r := by

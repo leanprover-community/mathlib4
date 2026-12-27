@@ -293,7 +293,7 @@ theorem log_mem_logPos {x : ℝ} {I : Interval Dyadic}
     · simp
   unfold logPos
   rw [mem_iff_mem_map] at hx ⊢
-  rcases I with ⟨_ | ⟨lb⟩, _ | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
+  rcases I with ⟨- | ⟨lb⟩, - | ⟨ub⟩⟩ <;> simp only [Interval.map, WithBot.map_bot, WithTop.map_top,
     Interval.mem_def, bot_le, true_and, le_top, and_true]
   exacts [hub <| mem_Iic_coe x ub |>.mp hx, hlb <| mem_Ici_coe x lb |>.mp hx,
     ⟨hlb <| mem_mk_coe x lb ub |>.mp hx |>.left, hub <| mem_mk_coe x lb ub |>.mp hx |>.right⟩]

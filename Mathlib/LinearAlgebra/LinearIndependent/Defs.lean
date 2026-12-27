@@ -525,7 +525,7 @@ theorem LinearIndependent.eq_zero_of_smul_mem_span (hv : LinearIndependent R v) 
   rcases ha with ⟨l, hl, e⟩
   rw [linearIndependent_iffₛ.1 hv l (Finsupp.single i a) (by simp [e])] at hl
   by_contra hn
-  exact (notMem_of_mem_sdiff (hl <| by simp [hn])) (mem_singleton _)
+  exact (notMem_of_mem_sdiff (hl <| by simp [hn])) (mem_singleton_self _)
 
 nonrec lemma LinearIndepOn.eq_zero_of_smul_mem_span (hv : LinearIndepOn R v s) (hi : i ∈ s) (a : R)
     (ha : a • v i ∈ span R (v '' (s \ {i}))) : a = 0 :=
@@ -543,7 +543,7 @@ lemma LinearIndepOn.notMem_span (hv : LinearIndepOn R v s) (hi : i ∈ s) :
   one_ne_zero <| hv.eq_zero_of_smul_mem_span hi 1 <| by simpa [Set.compl_eq_univ_sdiff] using hi'
 
 lemma LinearIndepOn.notMem_span_of_insert (hv : LinearIndepOn R v (insert i s)) (hi : i ∉ s) :
-    v i ∉ span R (v '' s) := by simpa [hi] using hv.notMem_span <| mem_insert ..
+    v i ∉ span R (v '' s) := by simpa [hi] using hv.notMem_span <| mem_insert_self ..
 
 end repr
 
