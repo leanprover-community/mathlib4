@@ -162,7 +162,7 @@ theorem exists_measurePreserving_isProbabilityMeasure_mapClusterPt
   rw [show u n - 1 + 1 = u n by grind]
   exact birkhoffAverage_apply_congr_ring NNReal ℝ f g (u n) (x n)
 
-/-- **Krylov-Bogolyubov theorem**: there exists a regular, invariant, Borel probability measure,
+/-- *Krylov-Bogolyubov theorem*: there exists a regular, invariant, Borel probability measure,
 for a continuous function on a nonempty, compact, Hausdorff space. -/
 theorem exists_measurePreserving_probabilityMeasure
     [TopologicalSpace X] [BorelSpace X] [T2Space X]
@@ -173,7 +173,7 @@ theorem exists_measurePreserving_probabilityMeasure
     tendsto_id (g := fun (x : X) ↦ (0 : ℝ)) (by fun_prop) with ⟨μ, h1, h2, h3, h4⟩
   exact ⟨μ, h1, h2, h3⟩
 
-/-- **Krylov-Bogolyubov theorem** for forward invariant compact sets. -/
+/-- *Krylov-Bogolyubov theorem* for forward invariant compact sets. -/
 theorem exists_measurePreserving_probabilityMeasure_of_compact_forwardInvariant
     [TopologicalSpace X] [BorelSpace X] [T2Space X]
     {K : Set X} (hcomp : IsCompact K) (hnonempty : K.Nonempty)
