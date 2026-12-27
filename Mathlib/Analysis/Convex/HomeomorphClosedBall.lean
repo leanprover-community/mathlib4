@@ -19,14 +19,14 @@ determined up to homeomorphism by the dimension of its affine span.
 
 ## Main results
 
-* `ConvexBody.nonempty_homeomorph`: two convex bodies in finite-dimensional real normed spaces are
-  homeomorphic if their affine spans have the same dimension.
+* `ConvexBody.nonempty_homeomorph_of_finrank_eq`: two convex bodies in finite-dimensional real
+  normed spaces are homeomorphic if their affine spans have the same dimension.
 
 As special cases, closed balls are models for these homeomorphism types:
 
-* `ConvexBody.nonempty_homeomorph_closedBall`: a convex body `K` in a finite-dimensional real
-  normed space is homeomorphic to the closed unit ball of any finite-dimensional real normed space
-  `F` with `finrank ℝ F = finrank ℝ (vectorSpan ℝ K)`.
+* `ConvexBody.nonempty_homeomorph_closedBall_of_finrank_eq`: a convex body `K` in a
+  finite-dimensional real normed space is homeomorphic to the closed unit ball of any
+  finite-dimensional real normed space `F` with `finrank ℝ F = finrank ℝ (vectorSpan ℝ K)`.
 * `nonempty_homeomorph_closedBall_of_finrank_eq`: the closed unit balls of two finite-dimensional
   real normed spaces of the same dimension are homeomorphic.
 * `Convex.nonempty_homeomorph_closedBall`: in a real normed space `E`, possibly
@@ -80,7 +80,7 @@ private theorem exists_homeomorph_direction (K : ConvexBody E) :
 
 /-- Two convex bodies in finite-dimensional real normed spaces are homeomorphic as soon as their
 affine spans have the same dimension. -/
-theorem nonempty_homeomorph (K : ConvexBody E) (L : ConvexBody F)
+theorem nonempty_homeomorph_of_finrank_eq (K : ConvexBody E) (L : ConvexBody F)
     (h : finrank ℝ (vectorSpan ℝ (K : Set E)) = finrank ℝ (vectorSpan ℝ (L : Set F))) :
     Nonempty (K ≃ₜ L) := by
   obtain ⟨K', hK', ⟨e₁⟩⟩ := K.exists_homeomorph_direction
@@ -107,10 +107,11 @@ theorem finrank_vectorSpan_unitClosedBall :
 
 /-- A convex body `K` in a finite-dimensional real normed space is homeomorphic to the closed unit
 ball of any finite-dimensional real normed space `F` whose dimension is that of `vectorSpan ℝ K`. -/
-theorem nonempty_homeomorph_closedBall (K : ConvexBody E)
+theorem nonempty_homeomorph_closedBall_of_finrank_eq (K : ConvexBody E)
     (h : finrank ℝ (vectorSpan ℝ (K : Set E)) = finrank ℝ F) :
     Nonempty (K ≃ₜ closedBall (0 : F) 1) :=
-  K.nonempty_homeomorph unitClosedBall (h.trans finrank_vectorSpan_unitClosedBall.symm)
+  K.nonempty_homeomorph_of_finrank_eq unitClosedBall
+    (h.trans finrank_vectorSpan_unitClosedBall.symm)
 
 end ConvexBody
 
@@ -119,7 +120,7 @@ homeomorphic. -/
 theorem nonempty_homeomorph_closedBall_of_finrank_eq [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] (h : finrank ℝ E = finrank ℝ F) :
     Nonempty (closedBall (0 : E) 1 ≃ₜ closedBall (0 : F) 1) :=
-  ConvexBody.unitClosedBall.nonempty_homeomorph_closedBall
+  ConvexBody.unitClosedBall.nonempty_homeomorph_closedBall_of_finrank_eq
     (ConvexBody.finrank_vectorSpan_unitClosedBall.trans h)
 
 /-- A closed bounded convex set with nonempty interior in a real normed space `E` is homeomorphic
