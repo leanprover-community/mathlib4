@@ -27,6 +27,7 @@ the equivalence with `Fin (Fintype.card α)`, and pigeonhole principles.
 ## Instances
 
 Instances for `Fintype` for
+
 * `{x // p x}` are in this file as `Fintype.subtype`
 * `Option α` are in `Data.Fintype.Option`
 * `α × β` are in `Data.Fintype.Prod`
@@ -119,7 +120,8 @@ end Finset
 namespace Mathlib.Meta
 open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Delaborator SubExpr
 
-/-- Elaborate set builder notation for `Finset`.
+/--
+Elaborate set builder notation for `Finset`.
 
 * `{x | p x}` is elaborated as `Finset.filter (fun x ↦ p x) Finset.univ` if the expected type is
   `Finset ?α`.
@@ -131,6 +133,7 @@ open Lean Elab Term Meta Batteries.ExtendedBinder Parser.Term PrettyPrinter.Dela
   `Finset ?α`.
 
 See also
+
 * `Data.Set.Defs` for the `Set` builder notation elaborator that this elaborator partly overrides.
 * `Data.Finset.Basic` for the `Finset` builder notation elaborator partly overriding this one for
   syntax of the form `{x ∈ s | p x}`.

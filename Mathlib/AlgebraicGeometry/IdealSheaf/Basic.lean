@@ -13,7 +13,8 @@ public import Mathlib.AlgebraicGeometry.Properties
 
 We define ideal sheaves of schemes and provide various constructors for it.
 
-## Main definition
+## Main definitions
+
 * `AlgebraicGeometry.Scheme.IdealSheafData`: A structure that contains the data to uniquely define
   an ideal sheaf, consisting of
   1. an ideal `I(U) ≤ Γ(X, U)` for every affine open `U`
@@ -27,6 +28,7 @@ We define ideal sheaves of schemes and provide various constructors for it.
 * `AlgebraicGeometry.Scheme.Hom.ker`: The kernel of a morphism.
 
 ## Main results
+
 * `AlgebraicGeometry.Scheme.IdealSheafData.gc`:
   `support` and `vanishingIdeal` forms a Galois connection.
 * `AlgebraicGeometry.Scheme.Hom.support_ker`: The support of a kernel of a quasi-compact morphism
@@ -53,6 +55,7 @@ variable {X : Scheme.{u}}
 
 /--
 A structure that contains the data to uniquely define an ideal sheaf, consisting of
+
 1. an ideal `I(U) ≤ Γ(X, U)` for every affine open `U`
 2. a proof that `I(D(f)) = I(U)_f` for every affine open `U` and every section `f : Γ(X, U)`
 3. a subset of `X` equal to the support.
@@ -226,7 +229,7 @@ lemma map_ideal {U V : X.affineOpens} (h : U ≤ V) :
   apply_fun Ideal.map (X.presheaf.germ (X.basicOpen g) x (hfg ▸ hxf)).hom at this
   simp only [Ideal.map_map, ← CommRingCat.hom_comp, affineBasicOpen_coe, X.presheaf.germ_res]
     at this ⊢
-  simp only [homOfLE_leOfHom, TopCat.Presheaf.germ_res', this]
+  simp only [TopCat.Presheaf.germ_res', this]
 
 /-- A form of `map_ideal` that is easier to rewrite with. -/
 lemma map_ideal' {U V : X.affineOpens} (h : Opposite.op V.val ⟶ .op U.val) :
@@ -253,7 +256,7 @@ lemma le_of_iSup_eq_top {I J : X.IdealSheafData} {ι : Type*}
   have inst := V.property.isLocalization_basicOpen
   refine Submodule.le_of_isLocalized_span _ this (fun i ↦ Γ(X, X.basicOpen i.val))
     (fun i ↦ Algebra.linearMap Γ(X, V.val) Γ(X, X.basicOpen i.val)) ?_
-  rintro ⟨_, j, rfl⟩
+  rintro ⟨-, j, rfl⟩
   simp only [← Submodule.restrictScalars_localized' Γ(X, X.basicOpen (r j)),
     Ideal.localized'_eq_map, RingHom.algebraMap_toAlgebra]
   erw [I.map_ideal (U := ⟨_, V.property.basicOpen _⟩) (X.basicOpen_le (r j)),
@@ -295,7 +298,7 @@ lemma zeroLocus_inter_subset_supportSet (I : IdealSheafData X) (U : X.affineOpen
   have := (I.map_ideal (U := X.affineBasicOpen f) (hfg.trans_le (X.basicOpen_le g))).le
     (Ideal.mem_map_of_mem _ hfU)
   rw [← I.map_ideal_basicOpen] at this
-  obtain ⟨⟨s', ⟨_, n, rfl⟩⟩, hs'⟩ :=
+  obtain ⟨⟨s', ⟨-, n, rfl⟩⟩, hs'⟩ :=
     (IsLocalization.mem_map_algebraMap_iff (.powers f) Γ(X, X.basicOpen f)).mp this
   apply_fun (x ∈ X.basicOpen ·) at hs'
   refine hx s' s'.property ?_
@@ -613,7 +616,7 @@ lemma le_support_iff_le_vanishingIdeal {I : X.IdealSheafData} {Z : Closeds X} :
   simp only [le_def, vanishingIdeal_ideal, ← PrimeSpectrum.subset_zeroLocus_iff_le_vanishingIdeal]
   trans ∀ U : X.affineOpens, (Z : Set X) ∩ U ⊆ I.support ∩ U
   · refine ⟨fun H U x hx ↦ ⟨H hx.1, hx.2⟩, fun H x hx ↦ ?_⟩
-    obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+    obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     exact (H ⟨U, hU⟩ ⟨hx, hxU⟩).1
   refine forall_congr' fun U ↦ ?_
@@ -711,11 +714,11 @@ lemma Hom.ker_apply (f : X.Hom Y) [QuasiCompact f] (U : Y.affineOpens) :
     exact Ideal.ker_le_comap _ hx
   · intro x hx
     have := U.property.isLocalization_basicOpen s
-    obtain ⟨x, ⟨_, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers s) x
-    refine (IsLocalization.mk'_mem_map_algebraMap_iff _ _ _ _ _).mpr ?_
+    obtain ⟨x, ⟨-, n, rfl⟩, rfl⟩ := IsLocalization.exists_mk'_eq (.powers s) x
+    refine (IsLocalization.mk'_mem_map_algebraMap_iff ..).mpr ?_
     suffices ∃ (V : X.Opens) (hV : V = X.basicOpen ((f.app U).hom s)),
         letI := hV.trans_le (X.basicOpen_le _); ((f.app U).hom x |_ V) = 0 by
-      obtain ⟨_, rfl, H⟩ := this
+      obtain ⟨-, rfl, H⟩ := this
       obtain ⟨n, hn⟩ := exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isCompact
         X (U := f ⁻¹ᵁ U)
         (QuasiCompact.isCompact_preimage (f := f) _ U.val.is_open' U.property.isCompact)
@@ -751,15 +754,15 @@ lemma ker_of_isAffine {X Y : Scheme} (f : X ⟶ Y) [IsAffine Y] :
     f.ker = ofIdealTop (RingHom.ker f.appTop.hom) := by
   refine (le_of_isAffine ((f.ideal_ker_le _).trans (by simp))).antisymm
     (le_ofIdeals_iff.mpr fun U ↦ ?_)
-  simp only [ofIdealTop_ideal, homOfLE_leOfHom, Ideal.map_le_iff_le_comap, RingHom.comap_ker,
-    ← CommRingCat.hom_comp, f.naturality]
+  simp only [ofIdealTop_ideal, Ideal.map_le_iff_le_comap, RingHom.comap_ker, ← CommRingCat.hom_comp,
+    f.naturality]
   intro x
   simp +contextual
 
 lemma Hom.range_subset_ker_support (f : X ⟶ Y) :
     Set.range f ⊆ f.ker.support := by
-  rintro _ ⟨x, rfl⟩
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+  rintro - ⟨x, rfl⟩
+  obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   refine ((coe_support_inter f.ker ⟨U, hU⟩).ge ⟨?_, hxU⟩).1
   simp only [Scheme.mem_zeroLocus_iff, SetLike.mem_coe]
@@ -781,11 +784,11 @@ lemma Hom.iInf_ker_openCover_map_comp_apply
   apply X.IsSheaf.section_ext
   rintro x hxU
   obtain ⟨i, x, rfl⟩ := 𝒰.exists_eq x
-  simp only [homOfLE_leOfHom, map_zero, exists_and_left]
+  simp only [map_zero, exists_and_left]
   refine ⟨𝒰.f i ''ᵁ 𝒰.f i ⁻¹ᵁ f ⁻¹ᵁ U.val, ⟨_, hxU, rfl⟩,
     Set.image_preimage_subset (𝒰.f i) (f ⁻¹ᵁ U), ?_⟩
   apply ((𝒰.f i).appIso _).commRingCatIsoToRingEquiv.injective
-  rw [map_zero, ← RingEquiv.coe_toRingHom, Iso.commRingCatIsoToRingEquiv_toRingHom,
+  rw [map_zero, ← RingEquiv.coe_toRingHom, Iso.toRingHom_commRingCatIsoToRingEquiv,
     Scheme.Hom.appIso_hom']
   simp only [homOfLE_leOfHom, Scheme.Hom.app_eq_appLE, ← RingHom.comp_apply,
     ← CommRingCat.hom_comp, Scheme.Hom.appLE_map, Scheme.Hom.appLE_comp_appLE]
@@ -807,7 +810,7 @@ lemma Hom.iUnion_support_ker_openCover_map_comp
   suffices ∀ U : Y.affineOpens,
       (⋃ i, (𝒰.f i ≫ f).ker.support) ∩ U = (f.ker.support ∩ U : Set Y) by
     ext x
-    obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+    obtain ⟨-, ⟨U, hU, rfl⟩, hxU, -⟩ :=
       Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
     simpa [hxU] using congr(x ∈ $(this ⟨U, hU⟩))
   intro U
@@ -871,7 +874,7 @@ lemma Hom.support_ker (f : X ⟶ Y) [QuasiCompact f] :
     · intro x hx
       have inst : CompactSpace X := HasAffineProperty.iff_of_isAffine.mp ‹QuasiCompact f›
       let 𝒰 := X.affineCover.finiteSubcover
-      obtain ⟨_, ⟨i, rfl⟩, hx⟩ := (f.iUnion_support_ker_openCover_map_comp 𝒰).ge hx
+      obtain ⟨-, ⟨i, rfl⟩, hx⟩ := (f.iUnion_support_ker_openCover_map_comp 𝒰).ge hx
       have inst : QuasiCompact (𝒰.f i ≫ f) := HasAffineProperty.iff_of_isAffine.mpr
         (inferInstanceAs <| CompactSpace (Spec _))
       exact closure_mono (Set.range_comp_subset_range _ _) (this S (𝒰.f i ≫ f) ⟨_, rfl⟩ hx)
@@ -898,7 +901,7 @@ variable (X) in
 @[simp]
 lemma ker_toSpecΓ [CompactSpace X] : X.toSpecΓ.ker = ⊥ := by
   apply IdealSheafData.ext_of_isAffine
-  simpa using! RingHom.ker_coe_equiv (ΓSpecIso Γ(X, ⊤)).commRingCatIsoToRingEquiv
+  simpa using! RingEquiv.ker_toRingHom (ΓSpecIso Γ(X, ⊤)).commRingCatIsoToRingEquiv
 
 end ker
 

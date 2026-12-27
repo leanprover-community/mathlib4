@@ -12,8 +12,6 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Order.Nat
 
-import Mathlib.Algebra.Group.Commute.Basic
-
 /-!
 # Casts for Rational Numbers
 
@@ -118,7 +116,6 @@ theorem cast_intCast (n : ℤ) : ((n : ℚ) : α) = n :=
 @[simp, norm_cast]
 theorem cast_natCast (n : ℕ) : ((n : ℚ) : α) = n := by
   rw [← Int.cast_natCast, cast_intCast, Int.cast_natCast]
-
 
 @[simp, norm_cast] lemma cast_ofNat (n : ℕ) [n.AtLeastTwo] :
     ((ofNat(n) : ℚ) : α) = (ofNat(n) : α) := by
@@ -236,7 +233,7 @@ lemma ext_nnrat' (h : ∀ n : ℕ, f n = g n) : f = g :=
 
 /-- If monoid with zero homs `f` and `g` from `ℚ≥0` agree on the naturals then they are equal.
 
-See note [partially-applied ext lemmas] for why `comp` is used here. -/
+See {library_note}`partially-applied ext lemmas` for why `comp` is used here. -/
 @[ext]
 lemma ext_nnrat {f g : ℚ≥0 →*₀ M₀} (h : f.comp (Nat.castRingHom ℚ≥0) =
     g.comp (Nat.castRingHom ℚ≥0 : ℕ →*₀ ℚ≥0)) : f = g :=
@@ -263,7 +260,7 @@ theorem ext_rat' (h : ∀ m : ℤ, f m = g m) : f = g :=
 
 /-- If monoid with zero homs `f` and `g` from `ℚ` agree on the integers then they are equal.
 
-See note [partially-applied ext lemmas] for why `comp` is used here. -/
+See {library_note}`partially-applied ext lemmas` for why `comp` is used here. -/
 @[ext]
 theorem ext_rat {f g : ℚ →*₀ M₀}
     (h : f.comp (Int.castRingHom ℚ) = g.comp (Int.castRingHom ℚ : ℤ →*₀ ℚ)) : f = g :=
@@ -278,7 +275,7 @@ theorem ext_rat_on_pnat (same_on_neg_one : f (-1) = g (-1))
       show
         (.ofClass f : ℚ →*₀ M₀).comp (Int.castRingHom ℚ) =
           (.ofClass g : ℚ →*₀ M₀).comp (Int.castRingHom ℚ)
-        from ext_int' (by simpa) (by simpa)
+        from ext_int (by simpa) (by simpa)
 
 end Rat
 end MonoidWithZeroHomClass
@@ -289,7 +286,8 @@ theorem RingHom.ext_rat {R : Type*} [Semiring R] [FunLike F ℚ R] [RingHomClass
     f = g :=
   MonoidWithZeroHomClass.ext_rat' <|
     RingHom.congr_fun <|
-      ((f : ℚ →+* R).comp (Int.castRingHom ℚ)).ext_int ((g : ℚ →+* R).comp (Int.castRingHom ℚ))
+      ((RingHom.ofClass f).comp (Int.castRingHom ℚ)).ext_int
+      ((RingHom.ofClass g).comp (Int.castRingHom ℚ))
 
 instance NNRat.subsingleton_ringHom {R : Type*} [Semiring R] : Subsingleton (ℚ≥0 →+* R) where
   allEq f g := MonoidWithZeroHomClass.ext_nnrat' <| by simp

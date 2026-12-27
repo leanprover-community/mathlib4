@@ -18,21 +18,21 @@ import Mathlib.Algebra.Field.Basic
 We show the equivalence of two computations of convergents (recurrence relation (`convs`) vs.
 direct evaluation (`convs'`)) for generalized continued fractions
 (`GenContFract`s) on linear ordered fields. We follow the proof from
-[hardy2008introduction], Chapter 10. Here's a sketch:
+{cite "hardy2008introduction"}[Hardy–Wright 2008], Chapter 10. Here's a sketch:
 
 Let `c` be a continued fraction `[h; (a₀, b₀), (a₁, b₁), (a₂, b₂),...]`, visually:
-$$
+$$`
   c = h + \dfrac{a_0}
                 {b_0 + \dfrac{a_1}
                              {b_1 + \dfrac{a_2}
                                           {b_2 + \dfrac{a_3}
                                                        {b_3 + \dots}}}}
-$$
+`
 One can compute the convergents of `c` in two ways:
 1. Directly evaluating the fraction described by `c` up to a given `n` (`convs'`)
 2. Using the recurrence (`convs`):
-  - `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and
-  - `B₋₁ = 0,  B₀ = 1,  Bₙ = bₙ₋₁ * Bₙ₋₁ + aₙ₋₁ * Bₙ₋₂`.
+  * `A₋₁ = 1,  A₀ = h,  Aₙ = bₙ₋₁ * Aₙ₋₁ + aₙ₋₁ * Aₙ₋₂`, and
+  * `B₋₁ = 0,  B₀ = 1,  Bₙ = bₙ₋₁ * Bₙ₋₁ + aₙ₋₁ * Bₙ₋₂`.
 
 To show the equivalence of the computations in the main theorem of this file
 `convs_eq_convs'`, we proceed by induction. The case `n = 0` is trivial.
@@ -51,14 +51,15 @@ The corresponding lemma in this file is `succ_nth_conv_eq_squashGCF_nth_conv`.
 
 ## Main Theorems
 
-- `GenContFract.convs_eq_convs'` shows the equivalence under a strict positivity restriction
+* `GenContFract.convs_eq_convs'` shows the equivalence under a strict positivity restriction
   on the sequence.
-- `ContFract.convs_eq_convs'` shows the equivalence for regular continued fractions.
+* `ContFract.convs_eq_convs'` shows the equivalence for regular continued fractions.
 
 ## References
 
-- https://en.wikipedia.org/wiki/Generalized_continued_fraction
-- [*Hardy, GH and Wright, EM and Heath-Brown, Roger and Silverman, Joseph*][hardy2008introduction]
+* {url}`https://en.wikipedia.org/wiki/Generalized_continued_fraction`
+* {cite "hardy2008introduction"}[G. H. Hardy, E. M. Wright, R. Heath-Brown, J. Silverman,
+  _An Introduction to the Theory of Numbers_]
 
 ## Tags
 
@@ -66,7 +67,6 @@ fractions, recurrence, equivalence
 -/
 
 @[expose] public section
-
 
 variable {K : Type*} {n : ℕ}
 
@@ -78,10 +78,9 @@ section Squash
 
 /-!
 We will show the equivalence of the computations by induction. To make the induction work, we need
-to be able to *squash* the nth and (n + 1)th value of a sequence. This squashing itself and the
+to be able to _squash_ the nth and (n + 1)th value of a sequence. This squashing itself and the
 lemmas about it are not very interesting. As a reader, you hence might want to skip this section.
 -/
-
 
 section WithDivisionRing
 
@@ -102,12 +101,11 @@ def squashSeq (s : Stream'.Seq <| Pair K) (n : ℕ) : Stream'.Seq (Pair K) :=
 
 /-! We now prove some simple lemmas about the squashed sequence -/
 
-
 /-- If the sequence already terminated at position `n + 1`, nothing gets squashed. -/
 theorem squashSeq_eq_self_of_terminated (terminatedAt_succ_n : s.TerminatedAt (n + 1)) :
     squashSeq s n = s := by
   change s.get? (n + 1) = none at terminatedAt_succ_n
-  cases s_nth_eq : s.get? n <;> simp only [*, squashSeq]
+  cases s_nth_eq : s.get? n <;> simp [*, squashSeq]
 
 /-- If the sequence has not terminated before position `n + 1`, the value at `n + 1` gets
 squashed into position `n`. -/
@@ -132,7 +130,7 @@ theorem squashSeq_succ_n_tail_eq_squashSeq_tail_n :
   cases s_succ_succ_nth_eq : s.get? (n + 2) with
   | none =>
     cases s_succ_nth_eq : s.get? (n + 1) <;>
-      simp only [squashSeq, Stream'.Seq.get?_tail, s_succ_nth_eq, s_succ_succ_nth_eq]
+      simp [squashSeq, s_succ_nth_eq, s_succ_succ_nth_eq]
   | some gp_succ_succ_n =>
     obtain ⟨gp_succ_n, s_succ_nth_eq⟩ : ∃ gp_succ_n, s.get? (n + 1) = some gp_succ_n :=
       s.ge_stable (n + 1).le_succ s_succ_succ_nth_eq
@@ -174,10 +172,9 @@ theorem succ_succ_nth_conv'Aux_eq_succ_nth_conv'Aux_squashSeq :
 
 /-! Let us now lift the squashing operation to gcfs. -/
 
-
 /-- Given a gcf `g = [h; (a₀, b₀), (a₁, b₁), ...]`, we have
-- `squashGCF g 0 = [h + a₀ / b₀; (a₁, b₁), ...]`,
-- `squashGCF g (n + 1) = ⟨g.h, squashSeq g.s n⟩`
+* `squashGCF g 0 = [h + a₀ / b₀; (a₁, b₁), ...]`,
+* `squashGCF g (n + 1) = ⟨g.h, squashSeq g.s n⟩`
 -/
 def squashGCF (g : GenContFract K) : ℕ → GenContFract K
   | 0 =>
@@ -189,14 +186,13 @@ def squashGCF (g : GenContFract K) : ℕ → GenContFract K
 /-! Again, we derive some simple lemmas that are not really of interest. This time for the
 squashed gcf. -/
 
-
 /-- If the gcf already terminated at position `n`, nothing gets squashed. -/
 theorem squashGCF_eq_self_of_terminated (terminatedAt_n : TerminatedAt g n) :
     squashGCF g n = g := by
   cases n with
   | zero =>
     change g.s.get? 0 = none at terminatedAt_n
-    simp only [squashGCF, terminatedAt_n]
+    simp [squashGCF, terminatedAt_n]
   | succ =>
     cases g
     simp only [squashGCF, mk.injEq, true_and]
@@ -205,7 +201,7 @@ theorem squashGCF_eq_self_of_terminated (terminatedAt_n : TerminatedAt g n) :
 /-- The values before the squashed position stay the same. -/
 theorem squashGCF_nth_of_lt {m : ℕ} (m_lt_n : m < n) :
     (squashGCF g (n + 1)).s.get? m = g.s.get? m := by
-  simp only [squashGCF, squashSeq_nth_of_lt m_lt_n]
+  simp [squashGCF, squashSeq_nth_of_lt m_lt_n]
 
 /-- `convs'` returns the same value for a gcf and the corresponding squashed gcf at the
 squashed position. -/
@@ -251,7 +247,7 @@ theorem succ_nth_conv_eq_squashGCF_nth_conv [Field K]
     g.convs (n + 1) = (squashGCF g n).convs n := by
   rcases Decidable.em (g.TerminatedAt n) with terminatedAt_n | not_terminatedAt_n
   · have : squashGCF g n = g := squashGCF_eq_self_of_terminated terminatedAt_n
-    simp only [this, convs_stable_of_terminated n.le_succ terminatedAt_n]
+    simp [this, convs_stable_of_terminated n.le_succ terminatedAt_n]
   · obtain ⟨⟨a, b⟩, s_nth_eq⟩ : ∃ gp_n, g.s.get? n = some gp_n :=
       Option.ne_none_iff_exists'.mp not_terminatedAt_n
     have b_ne_zero : b ≠ 0 := nth_partDen_ne_zero (partDen_eq_s_b s_nth_eq)
@@ -310,7 +306,8 @@ theorem succ_nth_conv_eq_squashGCF_nth_conv [Field K]
 
 end Squash
 
-/-- Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
+/--
+Shows that the recurrence relation (`convs`) and direct evaluation (`convs'`) of the
 generalized continued fraction coincide at position `n` if the sequence of fractions contains
 strictly positive values only.
 Requiring positivity of all values is just one possible condition to obtain this result.

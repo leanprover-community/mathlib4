@@ -22,7 +22,6 @@ This file characterises sheaves for the regular topology.
 * `equalizerCondition_iff_isSheaf`: In a preregular category with pullbacks, the sheaves for the
   regular topology are precisely the presheaves satisfying an equaliser condition with respect to
   effective epimorphisms.
-
 * `isSheaf_of_projective`: In a preregular category in which every object is projective, every
   presheaf is a sheaf for the regular topology.
 -/
@@ -37,7 +36,7 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
 
 open Opposite Presieve CategoryTheory.Functor
 
-/-- A presieve is *regular* if it consists of a single effective epimorphism. -/
+/-- A presieve is _regular_ if it consists of a single effective epimorphism. -/
 class Presieve.regular {X : C} (R : Presieve X) : Prop where
   /-- `R` consists of a single epimorphism. -/
   single_epi : ∃ (Y : C) (f : Y ⟶ X), R = Presieve.ofArrows (fun (_ : Unit) ↦ Y)
@@ -208,13 +207,11 @@ theorem parallelPair_pullback_initial {X B : C} (π : X ⟶ B)
     refine ⟨Quiver.Hom.op (ObjectProperty.homMk (Over.homMk ij)), ?_, ?_⟩
     all_goals congr; aesop
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /--
 Given a limiting pullback cone, the fork in `SingleEqualizerCondition` is limiting iff the diagram
 in `Presheaf.isSheaf_iff_isLimit_coverage` is limiting.
 -/
-noncomputable def isLimit_forkOfι_equiv (P : Cᵒᵖ ⥤ D) {X B : C} (π : X ⟶ B)
+noncomputable def isLimitForkOfιEquiv (P : Cᵒᵖ ⥤ D) {X B : C} (π : X ⟶ B)
     (c : PullbackCone π π) (hc : IsLimit c) :
     IsLimit (Fork.ofι (P.map π.op) (equalizerCondition_w P c)) ≃
     IsLimit (P.mapCone (Sieve.ofArrows (fun (_ : Unit) ↦ X) fun _ ↦ π).arrows.cocone.op) := by
@@ -233,15 +230,18 @@ noncomputable def isLimit_forkOfι_equiv (P : Cᵒᵖ ⥤ D) {X B : C} (π : X �
   rintro ⟨_ | _⟩
   all_goals aesop
 
+@[deprecated (since := "2026-12-21")]
+alias isLimit_forkOfι_equiv := isLimitForkOfιEquiv
+
 lemma equalizerConditionMap_iff_nonempty_isLimit (P : Cᵒᵖ ⥤ D) ⦃X B : C⦄ (π : X ⟶ B)
     [HasPullback π π] : SingleEqualizerCondition P π ↔
       Nonempty (IsLimit (P.mapCone
         (Sieve.ofArrows (fun (_ : Unit) => X) (fun _ => π)).arrows.cocone.op)) := by
   constructor
   · intro h
-    exact ⟨isLimit_forkOfι_equiv _ _ _ (pullbackIsPullback π π) (h _ (pullbackIsPullback π π)).some⟩
+    exact ⟨isLimitForkOfιEquiv _ _ _ (pullbackIsPullback π π) (h _ (pullbackIsPullback π π)).some⟩
   · intro ⟨h⟩
-    exact fun c hc ↦ ⟨(isLimit_forkOfι_equiv _ _ _ hc).symm h⟩
+    exact fun c hc ↦ ⟨(isLimitForkOfιEquiv _ _ _ hc).symm h⟩
 
 lemma equalizerCondition_iff_isSheaf (F : Cᵒᵖ ⥤ D) [Preregular C]
     [∀ {Y X : C} (f : Y ⟶ X) [EffectiveEpi f], HasPullback f f] :
@@ -249,7 +249,7 @@ lemma equalizerCondition_iff_isSheaf (F : Cᵒᵖ ⥤ D) [Preregular C]
   dsimp [regularTopology]
   rw [Presheaf.isSheaf_iff_isLimit_coverage]
   constructor
-  · rintro hF X _ ⟨Y, f, rfl, _⟩
+  · rintro hF X - ⟨Y, f, rfl, _⟩
     exact (equalizerConditionMap_iff_nonempty_isLimit F f).1 (hF f)
   · intro hF Y X f _
     exact (equalizerConditionMap_iff_nonempty_isLimit F f).2 (hF _ ⟨_, f, rfl, inferInstance⟩)

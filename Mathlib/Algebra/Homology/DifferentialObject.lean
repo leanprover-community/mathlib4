@@ -41,7 +41,6 @@ abbrev objEqToHom {i j : β} (h : i = j) :
     X.obj i ⟶ X.obj j :=
   eqToHom congr(X.obj $h)
 
-@[simp]
 theorem objEqToHom_refl (i : β) : X.objEqToHom (refl i) = 𝟙 _ :=
   rfl
 
@@ -84,7 +83,7 @@ def dgoToHomologicalComplex :
     { X := fun i => X.obj i
       d := fun i j =>
         if h : i + b = j then X.d i ≫ X.objEqToHom (show i + (1 : ℤ) • b = j by simp [h]) else 0
-      shape := fun i j w => by dsimp at w; convert dite_eq_right w
+      shape := fun i j w => by dsimp at w; exact dite_eq_right w
       d_comp_d' := fun i j k hij hjk => by
         dsimp at hij hjk; subst hij hjk
         simp [objEqToHom_d_assoc] }

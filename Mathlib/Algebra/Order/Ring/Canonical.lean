@@ -15,7 +15,6 @@ public import Mathlib.Algebra.Ring.Parity
 
 public section
 
-
 open Function
 
 universe u

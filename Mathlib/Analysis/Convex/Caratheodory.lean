@@ -27,16 +27,16 @@ in `𝕜ᵈ` is the union of the convex hulls of the `(d + 1)`-tuples in `s`.
 
 * `convexHull_eq_union`: Carathéodory's convexity theorem
 
-## Implementation details
+## Implementation notes
 
 This theorem was formalized as part of the Sphere Eversion project.
 
 ## Tags
+
 convex hull, caratheodory
 -/
 
 @[expose] public section
-
 
 open Set Finset
 
@@ -74,7 +74,7 @@ theorem mem_convexHull_erase [DecidableEq E] {t : Finset E} (h : ¬AffineIndepen
         conv_rhs => rw [← insert_erase hi₀, sum_insert (notMem_erase i₀ t), hk, zero_add]
       _ = ∑ e ∈ t, (f e - f i₀ / g i₀ * g e) := rfl
       _ = 1 := by rw [sum_sub_distrib, fsum, ← mul_sum, gsum, mul_zero, sub_zero]
-  refine ⟨⟨i₀, hi₀⟩, k, ?_, by convert ksum, ?_⟩
+  refine ⟨⟨i₀, hi₀⟩, k, ?_, ksum, ?_⟩
   · simp only [k, and_imp, sub_nonneg, mem_erase, Ne]
     intro e _ het
     by_cases hes : e ∈ s
@@ -101,7 +101,7 @@ end Caratheodory
 
 variable {s : Set E}
 
-/-- **Carathéodory's convexity theorem** -/
+/-- *Carathéodory's convexity theorem* -/
 theorem convexHull_eq_union : convexHull 𝕜 s =
     ⋃ (t : Finset E) (_ : ↑t ⊆ s) (_ : AffineIndependent 𝕜 ((↑) : t → E)), convexHull 𝕜 ↑t := by
   classical
