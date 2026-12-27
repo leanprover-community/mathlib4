@@ -8798,3 +8798,4 @@ public import Mathlib.Util.TransImports
 public import Mathlib.Util.VersoRoles
 public import Mathlib.Util.WhatsNew
 public import Mathlib.Util.WithWeakNamespace
+import Mathlib.MeasureTheory.Measure.MeasurableSelection
