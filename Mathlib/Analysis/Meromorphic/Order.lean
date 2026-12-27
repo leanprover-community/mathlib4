@@ -1077,6 +1077,21 @@ theorem meromorphicOrderAt_deriv_eq_top (h : meromorphicOrderAt f x = ⊤) :
   rw [meromorphicOrderAt_eq_top_iff] at h ⊢
   filter_upwards [(show f =ᶠ[𝓝[≠] x] 0 from h).nhdsNE_deriv] with z hz using by simpa using hz
 
+/--
+Differentiation lowers the meromorphic order by one, at every point where the order is nonzero.
+This includes points of infinite order, where both sides equal `⊤`. See
+`meromorphicOrderAt_deriv_eq_sub_one` for a version that also holds in positive characteristic, and
+`meromorphicOrderAt_deriv_nonneg` for points of order zero.
+-/
+theorem meromorphicOrderAt_deriv_add_one [CompleteSpace E] [CharZero 𝕜]
+    (h : meromorphicOrderAt f x ≠ 0) :
+    meromorphicOrderAt (deriv f) x + 1 = meromorphicOrderAt f x := by
+  cases hn : meromorphicOrderAt f x with
+  | top => simp [meromorphicOrderAt_deriv_eq_top hn]
+  | coe n =>
+    rw [meromorphicOrderAt_deriv_eq_sub_one (mod_cast by simpa [hn] using h) hn]
+    exact mod_cast sub_add_cancel n 1
+
 /-- Where a meromorphic function has nonnegative order, so does its derivative. -/
 theorem meromorphicOrderAt_deriv_nonneg (hf : MeromorphicAt f x)
     (h : 0 ≤ meromorphicOrderAt f x) :
