@@ -132,7 +132,7 @@ theorem fib_coprime_fib_succ (n : ℕ) : Nat.Coprime (fib n) (fib (n + 1)) := by
   | zero => simp
   | succ n ih => simp [fib_add_two, Coprime, ih.symm]
 
-/-- See {url}`https://proofwiki.org/wiki/Fibonacci_Number_in_terms_of_Smaller_Fibonacci_Numbers` -/
+/-- See {url}`https://proofwiki.org/wiki/Honsberger%27s_Identity` -/
 theorem fib_add (m n : ℕ) : fib (m + n + 1) = fib m * fib n + fib (m + 1) * fib (n + 1) := by
   induction n generalizing m with
   | zero => simp

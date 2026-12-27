@@ -66,7 +66,7 @@ inner product space, Hilbert space, norm
   proof of the Lax–Milgram theorem_]
 
 The Coq code is available at the following address:
-{url}`http://www.lri.fr/~sboldo/elfic/index.html`
+{url}`https://lipn.univ-paris13.fr/coq-num-analysis/`
 -/
 
 @[expose] public section
