@@ -38,7 +38,7 @@ a category, a morphism of sheaves is an isomorphism if and only if all of its st
 isomorphisms.
 
 See also the definition of "algebraic structures" in the stacks project:
-https://stacks.math.columbia.edu/tag/007L
+{url}`https://stacks.math.columbia.edu/tag/007L`
 
 TODO(@joelriou): refactor the definitions in this file so as to make them
 particular cases of general constructions for points of sites from
