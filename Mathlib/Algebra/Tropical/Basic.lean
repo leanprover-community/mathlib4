@@ -35,7 +35,7 @@ where a type synonym is created with some barebones API, and quickly made irredu
 Algebraic structures are provided with as few typeclass assumptions as possible, even though
 most references rely on `Semiring (MinTropical R)` for building up the whole theory.
 
-## References
+## References followed
 
 * {cite "speyerSturmfels2009"}[D. Speyer, B. Sturmfels, _Tropical Mathematics_]
 * [MATh.en.JEANS: Tropical Mathematics](https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf)
