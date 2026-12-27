@@ -193,7 +193,7 @@ theorem setIntegral_indicator (ht : MeasurableSet t) :
     ∫ x in s, t.indicator f x ∂μ = ∫ x in s ∩ t, f x ∂μ := by
   rw [integral_indicator ht, Measure.restrict_restrict ht, Set.inter_comm]
 
-/-- **Inclusion-exclusion principle** for the integral of a function over a union.
+/-- *Inclusion-exclusion principle* for the integral of a function over a union.
 
 The integral of a function `f` over the union of the `s i` over `i ∈ t` is the alternating sum of
 the integrals of `f` over the intersections of the `s i`. -/
@@ -239,7 +239,7 @@ theorem setIntegral_one_eq_measureReal {X : Type*} {m : MeasurableSpace X}
     {μ : Measure X} {s : Set X} :
     ∫ _ in s, (1 : ℝ) ∂μ = μ.real s := by simp
 
-/-- **Inclusion-exclusion principle** for the measure of a union of sets of finite measure.
+/-- *Inclusion-exclusion principle* for the measure of a union of sets of finite measure.
 
 The measure of the union of the `s i` over `i ∈ t` is the alternating sum of the measures of the
 intersections of the `s i`. -/

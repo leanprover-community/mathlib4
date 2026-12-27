@@ -280,7 +280,7 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for semirings**. -/
+/-- The *first isomorphism theorem for semirings*. -/
 noncomputable def quotientKerEquivRangeS (f : M →+* P) :
     (ker f).Quotient ≃+* f.rangeS where
   __ := RingHom.codRestrict (kerLift f) _ _
@@ -343,7 +343,7 @@ set_option backward.isDefEq.respectTransparency false in
   rw [comapQuotientEquivOfSurj_mk]
   rfl
 
-/-- The **second isomorphism theorem for semirings**. -/
+/-- The *second isomorphism theorem for semirings*. -/
 noncomputable def comapQuotientEquivRangeS (f : N →+* M)
     {d : RingCon N} (hcd : d = comap c f) :
     d.Quotient ≃+* RingHom.rangeS (c.mk'.comp f) :=
@@ -360,7 +360,7 @@ noncomputable def comapQuotientEquivRangeS (f : N →+* M)
       (⟨f x, RingHom.mem_rangeS_self (c.mk'.comp f) x ⟩) = x := by
   simp [RingEquiv.symm_apply_eq]
 
-/-- The **third isomorphism theorem for (semi-)rings**. -/
+/-- The *third isomorphism theorem for (semi-)rings*. -/
 def quotientQuotientEquivQuotient (c d : RingCon M) (h : c ≤ d) :
     (RingCon.ker (c.map d h)).Quotient ≃+* d.Quotient :=
   { Setoid.quotientQuotientEquivQuotient c.toSetoid d.toSetoid h with
@@ -412,12 +412,12 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for rings**. -/
+/-- The *first isomorphism theorem for rings*. -/
 noncomputable def quotientKerEquivRange (f : M →+* P) :
     (ker f).Quotient ≃+* f.range :=
   quotientKerEquivRangeS f
 
-/-- The **second isomorphism theorem for rings**. -/
+/-- The *second isomorphism theorem for rings*. -/
 noncomputable def comapQuotientEquivRange (f : N →+* M) {d : RingCon N} (hcd : d = c.comap f) :
     d.Quotient ≃+* RingHom.range (c.mk'.comp f) :=
   c.comapQuotientEquivRangeS f hcd
@@ -567,7 +567,7 @@ on the quotient by `f`'s kernel has the same image as `f`. -/
 
 variable (c)
 
-/-- The **first isomorphism theorem for algebra morphisms**. -/
+/-- The *first isomorphism theorem for algebra morphisms*. -/
 noncomputable def quotientKerEquivRangeₐ (f : M →ₐ[R] P) :
     (ker f.toRingHom).Quotient ≃ₐ[R] f.range where
   __ := AlgHom.codRestrict (kerLiftₐ f) _ _
@@ -586,7 +586,7 @@ theorem quotientKerEquivRangeₐ_comp_mkₐ (φ : M →ₐ[R] N) :
     ((quotientKerEquivRangeₐ φ).toAlgHom.comp ((ker φ.toRingHom).mkₐ R)) = φ.rangeRestrict :=
   rfl
 
-/-- The **second isomorphism theorem for algebras**. -/
+/-- The *second isomorphism theorem for algebras*. -/
 noncomputable def comapQuotientEquivRangeₐ (f : N →ₐ[R] M) {d : RingCon N} (h : d = comap c f) :
     d.Quotient ≃ₐ[R] AlgHom.range ((c.mkₐ _).comp f) :=
   (RingCon.congrₐ R .refl (h.trans comap_eq)).trans <| quotientKerEquivRangeₐ ((c.mkₐ _).comp f)
@@ -607,7 +607,7 @@ theorem comapQuotientEquivRangeₐ_mk (f : N →ₐ[R] M) {d : RingCon N} (h : d
 
 variable (R)
 
-/-- The **third isomorphism theorem for algebras**. -/
+/-- The *third isomorphism theorem for algebras*. -/
 def quotientQuotientEquivQuotientₐ {c d : RingCon M} (h : c ≤ d) :
     (RingCon.ker (factorₐ R h).toRingHom).Quotient ≃ₐ[R] d.Quotient :=
   .ofCommutes (quotientQuotientEquivQuotient c d h) fun _ ↦ by rfl

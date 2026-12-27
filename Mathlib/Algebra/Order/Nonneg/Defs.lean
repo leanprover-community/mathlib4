@@ -1,22 +1,20 @@
 /-
 Copyright (c) 2026 Yaël Dillies. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yaël Dillies
+Authors: Yaël Dillies, Jireh Loreaux
 -/
 module
 
-public meta import Lean.PrettyPrinter.Delaborator.Builtins
-public import Mathlib.Logic.Function.Defs
-public import Mathlib.Tactic.Ext
+public import Mathlib.Init
 
 /-!
-# The type of nonnegative elements
+# The types of nonnegative and positive elements
 
 This file defines the type `Nonneg α` of nonnegative elements of a type `α` equipped with a zero
-and a `≤`.
+and a `≤`, and the type `Pos α` of positive elements of a type `α` equipped with a zero and a `<`.
 
-The order and algebraic structures on `Nonneg α` are set up in
-`Mathlib/Algebra/Order/Nonneg/Basic.lean`.
+The order and algebraic structures on `Nonneg α` and `Pos α` are set up in the other files of
+`Mathlib/Algebra/Order/Nonneg/`.
 
 ## Implementation notes
 
@@ -47,11 +45,6 @@ namespace Nonneg
 
 @[deprecated (since := "2026-12-12")] protected alias property := val_nonneg
 
-open Lean.PrettyPrinter.Delaborator in
-/-- This prevents `mk x hx` being printed as `{ val := x, val_nonneg := hx }`
-by `delabStructureInstance`. -/
-@[app_delab mk] meta def delabMk : Delab := delabApp
-
 attribute [coe] val
 
 variable [Zero α] [LE α] {a b : Nonneg α} {x : α}
@@ -76,3 +69,41 @@ protected lemma «exists» {p : Nonneg α → Prop} : (∃ a, p a) ↔ ∃ x hx,
   ⟨fun ⟨⟨_, hx⟩, h⟩ ↦ ⟨_, hx, h⟩, fun ⟨_, hx, h⟩ ↦ ⟨⟨_, hx⟩, h⟩⟩
 
 end Nonneg
+
+/-- The type of positive elements of `α`. -/
+@[ext]
+structure Pos (α : Type*) [Zero α] [LT α] where
+  /-- The underlying element. -/
+  val : α
+  /-- The underlying element is positive. -/
+  val_pos : 0 < val
+deriving DecidableEq
+
+namespace Pos
+
+@[deprecated (since := "2026-12-23")] protected alias property := val_pos
+
+attribute [coe] val
+
+variable [Zero α] [LT α] {a b : Pos α} {x : α}
+
+instance : CoeOut (Pos α) α := ⟨val⟩
+
+@[simp, norm_cast] lemma val_mk (hx : 0 < x) : ((⟨x, hx⟩ : Pos α) : α) = x := rfl
+
+@[simp] lemma mk_val (a : Pos α) : (⟨a.val, a.val_pos⟩ : Pos α) = a := rfl
+
+lemma val_injective : Function.Injective (val : Pos α → α) := fun _ _ ↦ Pos.ext
+
+@[simp, norm_cast] lemma val_inj : (a : α) = b ↔ a = b :=
+  ⟨fun h ↦ val_injective h, congrArg val⟩
+
+@[norm_cast] lemma val_ne_val : (a : α) ≠ b ↔ a ≠ b := not_congr val_inj
+
+protected lemma «forall» {p : Pos α → Prop} : (∀ a, p a) ↔ ∀ x hx, p ⟨x, hx⟩ :=
+  ⟨fun h _ _ ↦ h _, fun h ⟨_, hx⟩ ↦ h _ hx⟩
+
+protected lemma «exists» {p : Pos α → Prop} : (∃ a, p a) ↔ ∃ x hx, p ⟨x, hx⟩ :=
+  ⟨fun ⟨⟨_, hx⟩, h⟩ ↦ ⟨_, hx, h⟩, fun ⟨_, hx, h⟩ ↦ ⟨⟨_, hx⟩, h⟩⟩
+
+end Pos
