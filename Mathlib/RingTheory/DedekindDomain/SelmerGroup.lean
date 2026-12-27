@@ -53,7 +53,7 @@ cohomological definition will be provided when possible.
 
 ## References
 
-* {url}`https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/number_field/selmer_group.html`
+* [SageMath documentation: p-Selmer groups of number fields](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/number_field/selmer_group.html)
 
 ## Tags
 

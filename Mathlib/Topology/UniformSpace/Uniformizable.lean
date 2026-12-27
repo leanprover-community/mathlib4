@@ -30,7 +30,7 @@ Urysohn's lemma is reused in the proof of `UniformSpace.completelyRegularSpace`.
 
 ## References
 
-* {url}`https://www.math.wm.edu/~vinroot/PadicGroups/519probset1.pdf`
+* [_Math 519 – Problem Set 1_](https://www.math.wm.edu/~vinroot/PadicGroups/519probset1.pdf)
 -/
 
 variable {X : Type*}

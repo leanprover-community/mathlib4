@@ -22,7 +22,7 @@ This file provides `Bitraversable` instances for concrete bifunctors:
 
 ## References
 
-* Hackage: {url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
+* [Hackage: Data.Bitraversable](https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html)
 
 ## Tags
 

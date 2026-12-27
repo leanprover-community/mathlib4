@@ -38,7 +38,7 @@ in `Mathlib/Algebra/Polynomial/Taylor.lean`.
 
 ## References
 
-* {url}`https://math.fontein.de/2009/08/12/the-hasse-derivative/`
+* [F. Fontein, _The Hasse derivative_](https://math.fontein.de/2009/08/12/the-hasse-derivative/)
 -/
 
 @[expose] public section

@@ -20,7 +20,7 @@ The main result is the isomorphism `equiv : G ≃* Aut (forget k G)`.
 
 ## References
 
-* {url}`https://math.leidenuniv.nl/scripties/1bachCommelin.pdf`
+* [J. M. Commelin, _Tannaka Duality for Finite Groups_](https://math.leidenuniv.nl/scripties/1bachCommelin.pdf)
 -/
 
 @[expose] public section

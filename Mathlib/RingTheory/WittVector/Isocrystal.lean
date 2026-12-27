@@ -50,7 +50,7 @@ This file introduces notation in the scope `Isocrystal`.
   _Formalized functional analysis with semilinear maps_]
 * {cite "manin1963"}[J. I. Manin,
   _Theory of commutative formal groups over fields of finite characteristic_]
-* {url}`https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf`
+* [J. Lurie, _Lecture 26: Isocrystals_](https://www.math.ias.edu/~lurie/205notes/Lecture26-Isocrystals.pdf)
 -/
 
 @[expose] public section

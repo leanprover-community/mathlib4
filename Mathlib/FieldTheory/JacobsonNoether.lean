@@ -47,7 +47,7 @@ separate variables constrained by certain relations.
 
 ## References
 
-* {url}`https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/`
+* [Abstract Algebra (blog): The Jacobson-Noether theorem](https://ysharifi.wordpress.com/2011/09/30/the-jacobson-noether-theorem/)
 -/
 
 public section

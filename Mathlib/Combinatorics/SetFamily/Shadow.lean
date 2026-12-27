@@ -35,8 +35,8 @@ are finsets, and `𝒜, ℬ : Finset (Finset α)` are finset families.
 
 ## References
 
-* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
-* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
+* [B. Mehta, _Part III – Combinatorics_](https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf)
+* [S. Das, _Shifting shadows: the Kruskal–Katona Theorem_](http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf)
 
 ## Tags
 
