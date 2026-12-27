@@ -29,12 +29,12 @@ This file contains the definitions and basic results around (stable) `I`-filtrat
   `F.Stable` iff `F.submodule.FG`.
 * `Ideal.Filtration.Stable.of_le`: In a finite module over a Noetherian ring,
   if `F' ≤ F`, then `F.Stable → F'.Stable`.
-* `Ideal.exists_pow_inf_eq_pow_smul`: **Artin-Rees lemma**.
+* `Ideal.exists_pow_inf_eq_pow_smul`: *Artin-Rees lemma*.
   given `N ≤ M`, there exists a `k` such that `IⁿM ⊓ N = Iⁿ⁻ᵏ(IᵏM ⊓ N)` for all `n ≥ k`.
 * `Ideal.iInf_pow_eq_bot_of_isLocalRing`:
-  **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian local rings.
+  *Krull's intersection theorem* (`⨅ i, I ^ i = ⊥`) for Noetherian local rings.
 * `Ideal.iInf_pow_eq_bot_of_isDomain`:
-  **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian domains.
+  *Krull's intersection theorem* (`⨅ i, I ^ i = ⊥`) for Noetherian domains.
 -/
 
 @[expose] public section
@@ -383,7 +383,7 @@ end Ideal.Filtration
 
 variable (I)
 
-/-- **Artin-Rees lemma** -/
+/-- *Artin-Rees lemma* -/
 theorem Ideal.exists_pow_inf_eq_pow_smul [IsNoetherianRing R] [Module.Finite R M]
     (N : Submodule R M) : ∃ k : ℕ, ∀ n ≥ k, I ^ n • ⊤ ⊓ N = I ^ (n - k) • (I ^ k • ⊤ ⊓ N) :=
   ((I.stableFiltration_stable ⊤).inter_right (I.trivialFiltration N)).exists_pow_smul_eq_of_ge
@@ -426,7 +426,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_isLocalRing [IsNoetherianRing R] [IsLocalR
   Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _
     ((le_maximalIdeal h).trans (ringJacobson_eq_maximalIdeal R).ge)
 
-/-- **Krull's intersection theorem** for Noetherian local rings. -/
+/-- *Krull's intersection theorem* for Noetherian local rings. -/
 theorem Ideal.iInf_pow_eq_bot_of_isLocalRing [IsNoetherianRing R] [IsLocalRing R] (h : I ≠ ⊤) :
     ⨅ i : ℕ, I ^ i = ⊥ := by
   convert! I.iInf_pow_smul_eq_bot_of_isLocalRing (M := R) h
@@ -458,7 +458,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_isTorsionFree [IsDomain R]
   have := smul_left_injective _ hx' (hr.trans (one_smul _ x).symm)
   exact I.eq_top_iff_one.not.mp h (this ▸ r.prop)
 
-/-- **Krull's intersection theorem** for Noetherian domains. -/
+/-- *Krull's intersection theorem* for Noetherian domains. -/
 theorem Ideal.iInf_pow_eq_bot_of_isDomain [IsNoetherianRing R] [IsDomain R] (h : I ≠ ⊤) :
     ⨅ i : ℕ, I ^ i = ⊥ := by
   convert! I.iInf_pow_smul_eq_bot_of_isTorsionFree (M := R) h

@@ -275,7 +275,7 @@ theorem parallelogram_law {x y : E} : ⟪x + y, x + y⟫ + ⟪x - y, x - y⟫ = 
   simp only [inner_add_add_self, inner_sub_sub_self]
   ring
 
-/-- **Cauchy–Schwarz inequality**. -/
+/-- *Cauchy–Schwarz inequality*. -/
 @[wikidata Q190546]
 theorem inner_mul_inner_self_le (x y : E) : ‖⟪x, y⟫‖ * ‖⟪y, x⟫‖ ≤ re ⟪x, x⟫ * re ⟪y, y⟫ :=
   letI : PreInnerProductSpace.Core 𝕜 E := PreInnerProductSpace.toCore
