@@ -54,19 +54,6 @@ theorem IsOpenQuotientMap.weaklyLocallyCompactSpace [WeaklyLocallyCompactSpace X
     rcases exists_compact_mem_nhds x with ⟨K, hKc, hKx⟩
     exact ⟨f '' K, hKc.image hf.continuous, hf.isOpenMap.image_mem_nhds hKx⟩
 
-/-- Along an open quotient map out of a weakly locally compact space, every compact set is
-covered by the image of a compact set. -/
-theorem IsOpenQuotientMap.exists_isCompact_subset_image [WeaklyLocallyCompactSpace X] {f : X → Y}
-    (hf : IsOpenQuotientMap f) {K : Set Y} (hK : IsCompact K) :
-    ∃ K', IsCompact K' ∧ K ⊆ f '' K' := by
-  choose s hs hsx using exists_compact_mem_nhds (X := X)
-  obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun x ↦ interior (f '' s x)) (fun _ ↦ isOpen_interior)
-    fun y _ ↦ hf.surjective.forall.mpr (fun x ↦ mem_iUnion.2
-      ⟨x, mem_interior_iff_mem_nhds.mpr (hf.isOpenMap.image_mem_nhds (hsx x))⟩) y
-  refine ⟨⋃ x ∈ t, s x, t.isCompact_biUnion fun x _ ↦ hs x, ht.trans ?_⟩
-  rw [image_iUnion₂]
-  exact iUnion₂_mono fun _ _ ↦ interior_subset
-
 /-- In a weakly locally compact space,
 every compact set is contained in the interior of a compact set. -/
 theorem exists_compact_superset [WeaklyLocallyCompactSpace X] {K : Set X} (hK : IsCompact K) :
@@ -75,6 +62,28 @@ theorem exists_compact_superset [WeaklyLocallyCompactSpace X] {K : Set X} (hK : 
   rcases hK.elim_nhds_subcover _ fun x _ ↦ interior_mem_nhds.2 (hmem x) with ⟨I, -, hIK⟩
   refine ⟨⋃ x ∈ I, s x, I.isCompact_biUnion fun _ _ ↦ hc _, hIK.trans ?_⟩
   exact iUnion₂_subset fun x hx ↦ interior_mono <| subset_iUnion₂ (s := fun x _ ↦ s x) x hx
+
+/-- Along an open map out of a weakly locally compact space, every compact set in the range is
+covered by the image of a compact set. -/
+theorem IsOpenMap.exists_isCompact_subset_image [WeaklyLocallyCompactSpace X] {f : X → Y}
+    (hf : IsOpenMap f) {K : Set Y} (hK : IsCompact K) (hKf : K ⊆ range f) :
+    ∃ K', IsCompact K' ∧ K ⊆ f '' K' := by
+  choose s hs hsx using exists_compact_mem_nhds (X := X)
+  have : K ⊆ ⋃ x, interior (f '' s x) := fun y hy ↦ by
+    obtain ⟨x, rfl⟩ := hKf hy
+    exact mem_iUnion.mpr ⟨x, mem_interior_iff_mem_nhds.mpr (hf.image_mem_nhds (hsx x))⟩
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover _ (fun _ ↦ isOpen_interior) this
+  refine ⟨⋃ x ∈ t, s x, t.isCompact_biUnion fun x _ ↦ hs x, ht.trans ?_⟩
+  rw [image_iUnion₂]
+  exact iUnion₂_mono fun _ _ ↦ interior_subset
+
+/-- A surjective open map from a weakly locally compact space onto a compact space maps some
+compact set onto the whole space. -/
+theorem IsOpenMap.exists_isCompact_image_eq_univ [WeaklyLocallyCompactSpace X] [CompactSpace Y]
+    {f : X → Y} (hf : IsOpenMap f) (hsurj : Function.Surjective f) :
+    ∃ K, IsCompact K ∧ f '' K = univ := by
+  obtain ⟨K, hK, hsub⟩ := hf.exists_isCompact_subset_image isCompact_univ hsurj.range_eq.ge
+  exact ⟨K, hK, univ_subset_iff.mp hsub⟩
 
 /-- In a weakly locally compact space,
 the filters `𝓝 x` and `cocompact X` are disjoint for all `X`. -/
