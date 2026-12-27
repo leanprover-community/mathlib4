@@ -243,7 +243,7 @@ lemma inv {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) : MeromorphicAt f⁻¹ x
   gconvert hf using 1 with h ⟨n, g, hga, hg₀, hfg⟩
   · simp [h.fun_inv.congr_left, Pi.inv_def, Pi.zero_def]
   · refine ⟨-n, g⁻¹, hga.inv hg₀, by simpa, hfg.fun_inv.trans ?_⟩
-    simp [EventuallyEq, Algebra.smul_def, mul_comm]
+    simp [EventuallyEq, smul_inv₀]
 
 @[simp]
 lemma inv_iff {f : 𝕜 → 𝕜'} :
@@ -319,11 +319,9 @@ protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x)
       exact .congr (by fun_prop) hfg.symm
     · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
         h'.continuousWithinAt.congr' hfg
-      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
-        ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop)
-          (by simp +contextual [MapsTo, sub_eq_zero])
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] 0) := by simp [Tendsto]
       refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
-      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp (by rwa [sub_self] at H₂)
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp H₂
         |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
 
 theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
@@ -363,13 +361,11 @@ Iterated derivatives of meromorphic functions are meromorphic.
 -/
 @[fun_prop] theorem iterated_deriv [CompleteSpace E] {n : ℕ} {f : 𝕜 → E} {x : 𝕜}
     (h : MeromorphicAt f x) :
-    MeromorphicAt (_root_.deriv^[n] f) x := by
-  induction n with
-  | zero => exact h
-  | succ n IH => simpa only [Function.iterate_succ', Function.comp_apply] using IH.deriv
+    MeromorphicAt (deriv^[n] f) x :=
+  Function.Iterate.rec _ h (fun _ ↦ .deriv) _
 
 /-- If `f` is meromorphic at a point, then so is its logarithmic derivative. -/
-@[fun_prop] theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
+@[fun_prop] protected theorem logDeriv [CompleteSpace 𝕜'] {f : 𝕜 → 𝕜'} (hf : MeromorphicAt f x) :
     MeromorphicAt (logDeriv f) x := hf.deriv.div hf
 
 end MeromorphicAt
@@ -528,6 +524,7 @@ lemma const (e : E) {U : Set 𝕜} : MeromorphicOn (fun _ ↦ e) U :=
 section arithmetic
 
 include hf in
+@[gcongr]
 lemma mono_set {V : Set 𝕜} (hv : V ⊆ U) : MeromorphicOn f V := fun x hx ↦ hf x (hv hx)
 
 include hf hg in
@@ -719,7 +716,7 @@ theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) 
   filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
   exact (h y h'y.1).analyticAt hy
 
-theorem eventually_codiscreteWithin_analyticAt {f : 𝕜 → E} (h : MeromorphicOn f U) :
+theorem eventually_codiscreteWithin_analyticAt (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
   rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
   exact fun _ ↦ h.eventually_analyticAt

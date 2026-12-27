@@ -452,7 +452,7 @@ theorem exists_last_eq_snoc_equivalent (s : CompositionSeries X) (x : X) (hm : I
         (second_iso_of_eq (isMaximal_eraseLast_last h0s)
             (sup_eq_of_isMaximal (isMaximal_eraseLast_last h0s) hm hetx) (by rw [inf_comm, htt]))
 
-/-- The **Jordan-Hölder** theorem, stated for any `JordanHolderLattice`.
+/-- The *Jordan-Hölder* theorem, stated for any `JordanHolderLattice`.
 If two composition series start and finish at the same place, they are equivalent. -/
 theorem jordan_holder (s₁ s₂ : CompositionSeries X)
     (hb : s₁.head = s₂.head) (ht : s₁.last = s₂.last) :

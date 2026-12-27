@@ -194,7 +194,7 @@ theorem subtype_injective {P Q : Sylow p G} {hP : P ≤ N} {hQ : Q ≤ N}
 
 end Sylow
 
-/-- A generalization of **Sylow's first theorem**.
+/-- A generalization of *Sylow's first theorem*.
   Every `p`-subgroup is contained in a Sylow `p`-subgroup. -/
 theorem IsPGroup.exists_le_sylow {P : Subgroup G} (hP : IsPGroup p P) : ∃ Q : Sylow p G, P ≤ Q :=
   Exists.elim
@@ -343,7 +343,7 @@ theorem IsPGroup.sylow_mem_fixedPoints_iff {P : Subgroup G} (hP : IsPGroup p P) 
     Q ∈ fixedPoints P (Sylow p G) ↔ P ≤ Q := by
   rw [P.sylow_mem_fixedPoints_iff, ← inf_eq_left, hP.inf_normalizer_sylow, inf_eq_left]
 
-/-- A generalization of **Sylow's second theorem**.
+/-- A generalization of *Sylow's second theorem*.
   If the number of Sylow `p`-subgroups is finite, then all Sylow `p`-subgroups are conjugate. -/
 instance Sylow.isPretransitive_of_finite [hp : Fact p.Prime] [Finite (Sylow p G)] :
     IsPretransitive G (Sylow p G) :=
@@ -371,7 +371,7 @@ instance Sylow.isPretransitive_of_finite [hp : Fact p.Prime] [Finite (Sylow p G)
 
 variable (p) (G)
 
-/-- A generalization of **Sylow's third theorem**.
+/-- A generalization of *Sylow's third theorem*.
   If the number of Sylow `p`-subgroups is finite, then it is congruent to `1` modulo `p`. -/
 theorem card_sylow_modEq_one [Fact p.Prime] [Finite (Sylow p G)] :
     Nat.card (Sylow p G) ≡ 1 [MOD p] := by
@@ -530,7 +530,7 @@ theorem mapSurjective_surjective (p : ℕ) [Fact p.Prime] :
 end mapSurjective
 
 set_option backward.isDefEq.respectTransparency false in
-/-- **Frattini's Argument**: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
+/-- *Frattini's Argument*: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
   of `N`, then `N_G(P) ⊔ N = G`. -/
 theorem normalizer_sup_eq_top {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Normal]
     [Finite (Sylow p N)] (P : Sylow p N) :
@@ -546,7 +546,7 @@ theorem normalizer_sup_eq_top {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Norma
   rw [map_map, ← congr(map N.subtype $hn), map_map]
   rfl
 
-/-- **Frattini's Argument**: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
+/-- *Frattini's Argument*: If `N` is a normal subgroup of `G`, and if `P` is a Sylow `p`-subgroup
   of `N`, then `N_G(P) ⊔ N = G`. -/
 theorem normalizer_sup_eq_top' {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Normal]
     [Finite (Sylow p N)] (P : Sylow p G) (hP : P ≤ N) : normalizer P ⊔ N = ⊤ := by
@@ -719,7 +719,7 @@ theorem exists_subgroup_card_pow_prime_le {p : ℕ} (hp : p.Prime) {n : ℕ}
     ∃ K : Subgroup G, Nat.card K = p ^ n ∧ K ≤ H := by
   grind [exists_subgroup_card_pow_prime_le_le hp (by simp) hH bot_le]
 
-/-- A generalisation of **Sylow's first theorem**. If `p ^ n` divides
+/-- A generalisation of *Sylow's first theorem*. If `p ^ n` divides
   the cardinality of `G`, then there is a subgroup of cardinality `p ^ n` -/
 theorem exists_subgroup_card_pow_prime [Finite G] (p : ℕ) {n : ℕ} [Fact p.Prime]
     (hdvd : p ^ n ∣ Nat.card G) : ∃ K : Subgroup G, Nat.card K = p ^ n :=
@@ -727,7 +727,7 @@ theorem exists_subgroup_card_pow_prime [Finite G] (p : ℕ) {n : ℕ} [Fact p.Pr
     (by rw [card_bot, pow_zero]) n.zero_le
   ⟨K, hK.1⟩
 
-/-- A corollary of **Sylow's first theorem**. If `p ^ n` divides the order of `G`, then any chain
+/-- A corollary of *Sylow's first theorem*. If `p ^ n` divides the order of `G`, then any chain
 of subgroups whose orders divide `p ^ n` can be completed to a tower of subgroups of orders
 `p ^ 0, …, p ^ n`. -/
 theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
@@ -776,14 +776,14 @@ theorem exists_orderEmbedding_of_isChain [Finite G] {p n : ℕ} (hp : p.Prime)
       · simp [(hf' x).1, (hf' x).2.trans hTH]
       · simp [hTcard, hTH]
 
-/-- A corollary of **Sylow's first theorem**. If `p ^ n` divides the order of the group, then
+/-- A corollary of *Sylow's first theorem*. If `p ^ n` divides the order of the group, then
 there is a tower of subgroups of orders `p ^ 0, …, p ^ n`. -/
 theorem exists_orderEmbedding [Finite G] {p n : ℕ} (hp : p.Prime) (h : p ^ n ∣ Nat.card G) :
     ∃ f : Fin (n + 1) ↪o Subgroup G, ∀ k, Nat.card (f k) = p ^ k.val := by
   obtain ⟨f, -, hcard⟩ := exists_orderEmbedding_of_isChain hp h IsChain.empty (by simp)
   exact ⟨f, hcard⟩
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group of size at least `p ^ n`
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group of size at least `p ^ n`
 then there is a subgroup of cardinality `p ^ n`. -/
 lemma exists_subgroup_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : IsPGroup p G)
     (hn : p ^ n ≤ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p ^ n := by
@@ -794,7 +794,7 @@ lemma exists_subgroup_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : 
   rw [hm] at hn ⊢
   exact pow_dvd_pow _ <| (Nat.pow_le_pow_iff_right hp.one_lt).1 hn
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group and `H` a subgroup of size at
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group and `H` a subgroup of size at
 least `p ^ n` then there is a subgroup of `H` of cardinality `p ^ n`. -/
 lemma exists_subgroup_le_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h : IsPGroup p G)
     {H : Subgroup G} (hn : p ^ n ≤ Nat.card H) : ∃ H' ≤ H, Nat.card H' = p ^ n := by
@@ -804,7 +804,7 @@ lemma exists_subgroup_le_card_pow_prime_of_le_card {n p : ℕ} (hp : p.Prime) (h
   let e : H' ≃* H'.map H.subtype := H'.equivMapOfInjective (Subgroup.subtype H) H.subtype_injective
   exact Nat.card_congr e.symm.toEquiv
 
-/-- A special case of **Sylow's first theorem**. If `G` is a `p`-group and `H` a subgroup of size at
+/-- A special case of *Sylow's first theorem*. If `G` is a `p`-group and `H` a subgroup of size at
 least `k` then there is a subgroup of `H` of cardinality between `k / p` and `k`. -/
 lemma exists_subgroup_le_card_le {k p : ℕ} (hp : p.Prime) (h : IsPGroup p G) {H : Subgroup G}
     (hk : k ≤ Nat.card H) (hk₀ : k ≠ 0) : ∃ H' ≤ H, Nat.card H' ≤ k ∧ k < p * Nat.card H' := by
