@@ -326,7 +326,7 @@ theorem add_point (f : α → E) {s : Set α} {x : α} (hx : x ∈ s) (u : ℕ �
           · grind [Finset.sum_congr]
           · have A : N - 1 + 1 = N := Nat.succ_pred_eq_of_pos Npos
             have : Finset.Ico (N - 1) N = {N - 1} := by rw [← Nat.Ico_succ_singleton, A]
-            simp only [this, A, Finset.sum_singleton]
+            simp [this, A]
         · grind [Finset.sum_congr]
       _ = (∑ i ∈ Finset.Ico 0 (N - 1), edist (f (w (i + 1))) (f (w i))) +
               edist (f (w (N + 1))) (f (w (N - 1))) +
@@ -562,7 +562,7 @@ theorem comp_inter_Icc_eq_of_monotoneOn (f : α → E) {t : Set β} (φ : β →
   rcases le_total x y with (h | h)
   · convert comp_eq_of_monotoneOn f φ (hφ.mono Set.inter_subset_left)
     apply le_antisymm
-    · rintro _ ⟨⟨u, us, rfl⟩, vφx, vφy⟩
+    · rintro - ⟨⟨u, us, rfl⟩, vφx, vφy⟩
       rcases le_total x u with (xu | ux)
       · rcases le_total u y with (uy | yu)
         · exact ⟨u, ⟨us, ⟨xu, uy⟩⟩, rfl⟩
@@ -570,7 +570,7 @@ theorem comp_inter_Icc_eq_of_monotoneOn (f : α → E) {t : Set β} (φ : β →
           exact ⟨y, ⟨hy, ⟨h, le_rfl⟩⟩, rfl⟩
       · rw [← le_antisymm vφx (hφ us hx ux)]
         exact ⟨x, ⟨hx, ⟨le_rfl, h⟩⟩, rfl⟩
-    · rintro _ ⟨u, ⟨⟨hu, xu, uy⟩, rfl⟩⟩
+    · rintro - ⟨u, ⟨⟨hu, xu, uy⟩, rfl⟩⟩
       exact ⟨⟨u, hu, rfl⟩, ⟨hφ hx hu xu, hφ hu hy uy⟩⟩
   · rw [eVariationOn.subsingleton, eVariationOn.subsingleton]
     exacts [(Set.subsingleton_Icc_of_ge (hφ hy hx h)).anti Set.inter_subset_right,
@@ -594,7 +594,7 @@ open OrderDual
 @[simp] theorem comp_ofDual (f : α → E) (s : Set α) :
     eVariationOn (f ∘ ofDual) (ofDual ⁻¹' s) = eVariationOn f s := by
   convert comp_eq_of_antitoneOn f ofDual fun _ _ _ _ => id
-  simp only [Equiv.image_preimage]
+  simp
 
 protected lemma _root_.BoundedVariationOn.ofDual
     {f : α → E} {s : Set α} (hf : BoundedVariationOn f s) :

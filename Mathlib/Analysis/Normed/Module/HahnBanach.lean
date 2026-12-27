@@ -37,7 +37,7 @@ section RCLike
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] {E : Type*}
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **Hahn-Banach theorem** for continuous linear functions over `𝕜`
+/-- *Hahn-Banach theorem* for continuous linear functions over `𝕜`
 satisfying `IsRCLikeNormedField 𝕜`. -/
 @[wikidata Q866116]
 theorem exists_extension_norm_eq (p : Subspace 𝕜 E) (f : StrongDual 𝕜 p) :

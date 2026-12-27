@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Group.Pi.Lemmas
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finsupp.Single
 
-import Mathlib.Algebra.Group.Pi.Torsion
-
 /-!
 # Additive monoid structure on `ι →₀ M`
 -/

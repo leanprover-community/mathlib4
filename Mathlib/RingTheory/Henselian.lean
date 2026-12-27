@@ -117,7 +117,7 @@ instance (R : Type*) [CommRing R] [hR : HenselianLocalRing R] :
     rw [h₂]
     exact not_isUnit_zero
 
-/-- **Hensel's lemma** for a ring that is Henselian at an ideal `I`: a simple root modulo `I` of an
+/-- *Hensel's lemma* for a ring that is Henselian at an ideal `I`: a simple root modulo `I` of an
 arbitrary polynomial lifts to a root in `R`.
 
 Contrary to `HenselianRing.is_henselian`, the polynomial `f` is not assumed to be monic. -/
@@ -167,7 +167,7 @@ theorem HenselianRing.exists_isRoot {R : Type*} [CommRing R] {I : Ideal R} [Hens
   rw [IsRoot.def, ← hG, mul_eq_zero_of_right]
   simpa [← eval₂_id, ← eval₂_reflect_eq_zero_iff _ (⅟t) (N + 1) G N.le_succ]
 
-/-- **Hensel's lemma** for a Henselian local ring: a simple root in the residue field of an
+/-- *Hensel's lemma* for a Henselian local ring: a simple root in the residue field of an
 arbitrary polynomial lifts to a root in `R`.
 
 Contrary to `HenselianLocalRing.is_henselian`, the polynomial `f` is not assumed to be monic. -/

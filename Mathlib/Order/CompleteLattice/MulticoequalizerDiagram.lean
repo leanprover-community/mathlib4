@@ -7,7 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer
 public import Mathlib.Order.Hom.CompleteLattice
-public import Mathlib.Order.Hom.Lattice
 
 import Mathlib.Tactic.SetLike
 

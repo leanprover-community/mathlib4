@@ -40,17 +40,17 @@ the colors.
 
 ## TODO
 
-  * Gather material from:
-    * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
-    * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
+* Gather material from:
+  * {url}`https://github.com/leanprover-community/mathlib/blob/simple_graph_matching/src/combinatorics/simple_graph/coloring.lean`
+  * {url}`https://github.com/kmill/lean-graphcoloring/blob/master/src/graph.lean`
 
-  * Trees
+* Trees
 
-  * Planar graphs
+* Planar graphs
 
-  * Chromatic polynomials
+* Chromatic polynomials
 
-  * develop API for partial colorings, likely as colorings of subgraphs (`H.coe.Coloring α`)
+* develop API for partial colorings, likely as colorings of subgraphs (`H.coe.Coloring α`)
 -/
 
 @[expose] public section
