@@ -86,7 +86,7 @@ theorem dist_sq_lineMap_of_inner_eq_zero {a b p : P} (t : ℝ)
   simp only [AffineMap.lineMap_apply_one, one_pow, one_mul] at h
   rwa [dist_comm a p] at h
 
-/-- **Pythagorean theorem**: if `p -ᵥ a` is orthogonal to `b -ᵥ a`, then
+/-- *Pythagorean theorem*: if `p -ᵥ a` is orthogonal to `b -ᵥ a`, then
 `dist p b ^ 2 = dist p a ^ 2 + dist a b ^ 2`. -/
 theorem dist_sq_of_inner_eq_zero {a b p : P}
     (h_inner : ⟪p -ᵥ a, b -ᵥ a⟫ = 0) :

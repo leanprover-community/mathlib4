@@ -149,7 +149,7 @@ end Profinite
 
 open Profinite NobelingProof
 
-/-- **Nöbeling's theorem**. The `ℤ`-module `LocallyConstant S ℤ` is free for every
+/-- *Nöbeling's theorem*. The `ℤ`-module `LocallyConstant S ℤ` is free for every
 `S : Profinite`. -/
 instance LocallyConstant.freeOfProfinite (S : Profinite.{u}) :
     Module.Free ℤ (LocallyConstant S ℤ) := by

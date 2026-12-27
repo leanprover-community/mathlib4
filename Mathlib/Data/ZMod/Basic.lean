@@ -884,7 +884,7 @@ def unitsEquivCoprime {n : ℕ} [NeZero n] : (ZMod n)ˣ ≃ { x : ZMod n // Nat.
   right_inv := fun ⟨_, _⟩ => by simp
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Chinese remainder theorem**. For a pair of coprime natural numbers, `m` and `n`,
+/-- The *Chinese remainder theorem*. For a pair of coprime natural numbers, `m` and `n`,
   the rings `ZMod (m * n)` and `ZMod m × ZMod n` are isomorphic.
 
 See `Ideal.quotientInfRingEquivPiQuotient` for the Chinese remainder theorem for ideals in any
@@ -934,7 +934,7 @@ def chineseRemainder {m n : ℕ} (h : m.Coprime n) : ZMod (m * n) ≃+* ZMod m �
 
 lemma subsingleton_iff {n : ℕ} : Subsingleton (ZMod n) ↔ n = 1 := by
   constructor
-  · obtain (_ | _ | n) := n
+  · obtain (- | - | n) := n
     · simpa [ZMod] using not_subsingleton _
     · simp [ZMod]
     · simpa [ZMod] using not_subsingleton _

@@ -40,7 +40,7 @@ section ruzsaSzemerediNumber
 variable [DecidableEq α] [DecidableEq β] [Fintype α] [Fintype β] {G : SimpleGraph α}
 
 variable (α) in
-/-- The **Ruzsa-Szemerédi number** of a fintype is the maximum number of edges a locally linear
+/-- The *Ruzsa-Szemerédi number* of a fintype is the maximum number of edges a locally linear
 graph on that type can have.
 
 In other words, `ruzsaSzemerediNumber α` is the maximum number of edges a graph on `α` can have such
@@ -73,7 +73,7 @@ lemma SimpleGraph.LocallyLinear.le_ruzsaSzemerediNumber [DecidableRel G.Adj]
 lemma ruzsaSzemerediNumber_mono (f : α ↪ β) : ruzsaSzemerediNumber α ≤ ruzsaSzemerediNumber β := by
   classical
   refine findGreatest_mono ?_ (choose_mono _ <| Fintype.card_le_of_embedding f)
-  rintro n ⟨G, _, rfl, hG⟩
+  rintro n ⟨G, -, rfl, hG⟩
   refine ⟨G.map f, inferInstance, ?_, hG.map _⟩
   rw [← card_map ⟨map f, Finset.map_injective _⟩, ← cliqueFinset_map G f]
   decide
@@ -81,7 +81,7 @@ lemma ruzsaSzemerediNumber_mono (f : α ↪ β) : ruzsaSzemerediNumber α ≤ ru
 lemma ruzsaSzemerediNumber_congr (e : α ≃ β) : ruzsaSzemerediNumber α = ruzsaSzemerediNumber β :=
   (ruzsaSzemerediNumber_mono (e : α ↪ β)).antisymm <| ruzsaSzemerediNumber_mono e.symm
 
-/-- The `n`-th **Ruzsa-Szemerédi number** is the maximum number of edges a locally linear graph on
+/-- The `n`-th *Ruzsa-Szemerédi number* is the maximum number of edges a locally linear graph on
 `n` vertices can have.
 
 In other words, `ruzsaSzemerediNumberNat n` is the maximum number of edges a graph on `n` vertices
@@ -138,7 +138,7 @@ private lemma noAccidental (hs : ThreeAPFree (s : Set α)) :
     NoAccidental (triangleIndices s : Finset (α × α × α)) where
   eq_or_eq_or_eq := by
     simp only [mem_triangleIndices, Prod.mk_inj, forall_exists_index, and_imp]
-    rintro _ _ _ _ _ _ d a ha rfl rfl rfl b' b hb rfl rfl h₁ d' c hc rfl h₂ rfl
+    rintro _ _ - - - - d a ha rfl rfl rfl b' b hb rfl rfl h₁ d' c hc rfl h₂ rfl
     have : a + c = b + b := by linear_combination h₁.symm - h₂.symm
     obtain rfl := hs ha hb hc this
     simp_all
@@ -197,7 +197,7 @@ lemma rothNumberNat_le_ruzsaSzemerediNumberNat (n : ℕ) :
       simp_rw [← ruzsaSzemerediNumberNat_card, Fintype.card_sum, α, Fintype.card_fin]
       ring_nf
 
-/-- Lower bound on the **Ruzsa-Szemerédi problem** in terms of 3AP-free sets.
+/-- Lower bound on the *Ruzsa-Szemerédi problem* in terms of 3AP-free sets.
 
 If there exists a 3AP-free subset of `[1, ..., (n - 3) / 6]` of size `m`, then there exists a graph
 with `n` vertices and `(n / 3 - 2) * m` edges such that each edge belongs to exactly one triangle.
@@ -222,7 +222,7 @@ theorem rothNumberNat_le_ruzsaSzemerediNumberNat' :
     · norm_cast
       exact rothNumberNat_le_ruzsaSzemerediNumberNat _
 
-/-- Explicit lower bound on the **Ruzsa-Szemerédi problem**.
+/-- Explicit lower bound on the *Ruzsa-Szemerédi problem*.
 
 There exists a graph with `n` vertices and
 `(n / 3 - 2) * (n - 3) / 6 * exp (-4 * √(log ((n - 3) / 6)))` edges such that each edge belongs
@@ -239,7 +239,7 @@ theorem ruzsaSzemerediNumberNat_lower_bound (n : ℕ) :
 
 open Asymptotics Filter
 
-/-- Asymptotic lower bound on the **Ruzsa-Szemerédi problem**.
+/-- Asymptotic lower bound on the *Ruzsa-Szemerédi problem*.
 
 There exists a graph with `n` vertices and `Ω((n ^ 2 * exp (-4 * √(log n))))` edges such that
 each edge belongs to exactly one triangle. -/
