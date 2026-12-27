@@ -384,38 +384,27 @@ lemma chartedSpace_of_discreteTopology_chartAt [TopologicalSpace M] [Topological
 
 section Products
 
-library_note «Manifold type tags» /-- For technical reasons we introduce two type tags:
-
-* `ModelProd H H'` is the same as `H × H'`;
-* `ModelPi H` is the same as `∀ i, H i`, where `H : ι → Type*` and `ι` is a finite type.
-
-In both cases the reason is the same, so we explain it only in the case of the product. A charted
-space `M` with model `H` is a set of charts from `M` to `H` covering the space. Every space is
-registered as a charted space over itself, using the only chart `id`, in `chartedSpaceSelf`. You
-can also define a product of charted space `M` and `M'` (with model space `H × H'`) by taking the
-products of the charts. Now, on `H × H'`, there are two charted space structures with model space
-`H × H'` itself, the one coming from `chartedSpaceSelf`, and the one coming from the product of
-the two `chartedSpaceSelf` on each component. They used not to be defeq (because the product
-of `id` and `id` was not defeq to `id`), so we renamed `H × H'` to avoid the diamond. Now they agree
-at instance transparency, see `chartedSpaceSelf_prod`, but the type tags are still in use. -/
-
-/-- Same thing as `H × H'`. We introduce it for technical reasons,
-see {library_note}`Manifold type tags`. -/
-@[implicit_reducible]
+/-- Same thing as `H × H'`. It was used to avoid a diamond: a product `H × H'` is a charted space
+over itself with the identity chart, and with the product of the identity charts. Now these two
+structures agree by definition. -/
+@[implicit_reducible, deprecated "Use `H × H'` instead." (since := "2026-12-27")]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
-/-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see {library_note}`Manifold type tags`. -/
-@[implicit_reducible]
+/-- Same thing as `∀ i, H i`. It was used to avoid a diamond: a finite product `∀ i, H i` is a
+charted space over itself with the identity chart, and with the product of the identity charts.
+Now these two structures agree by definition. -/
+@[implicit_reducible, deprecated "Use `∀ i, H i` instead." (since := "2026-12-27")]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i
 
 section
 
+set_option linter.deprecated false in
 instance modelProdInhabited [Inhabited H] [Inhabited H'] : Inhabited (ModelProd H H') :=
   inferInstanceAs <| Inhabited (H × H')
 
+set_option linter.deprecated false in
 instance (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalSpace H'] :
     TopologicalSpace (ModelProd H H') :=
   inferInstanceAs <| TopologicalSpace (H × H')
@@ -423,9 +412,8 @@ instance (H : Type*) [TopologicalSpace H] (H' : Type*) [TopologicalSpace H'] :
 -- Next lemma shows up often when dealing with derivatives, so we register it as simp lemma.
 @[simp, mfld_simps]
 theorem modelProd_range_prod_id {H : Type*} {H' : Type*} {α : Type*} (f : H → α) :
-    (range fun p : ModelProd H H' ↦ (f p.1, p.2)) = range f ×ˢ (univ : Set H') := by
+    (range fun p : H × H' ↦ (f p.1, p.2)) = range f ×ˢ (univ : Set H') := by
   rw [prod_range_univ_eq]
-  rfl
 
 end
 
@@ -433,9 +421,11 @@ section
 
 variable {ι : Type*} {Hi : ι → Type*}
 
+set_option linter.deprecated false in
 instance modelPiInhabited [∀ i, Inhabited (Hi i)] : Inhabited (ModelPi Hi) :=
   inferInstanceAs <| Inhabited (∀ i, Hi i)
 
+set_option linter.deprecated false in
 instance [∀ i, TopologicalSpace (Hi i)] : TopologicalSpace (ModelPi Hi) :=
   inferInstanceAs <| TopologicalSpace (∀ i, Hi i)
 
@@ -445,13 +435,14 @@ end
 construction of the atlas of product maps. -/
 instance prodChartedSpace (H : Type*) [TopologicalSpace H] (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] (H' : Type*) [TopologicalSpace H'] (M' : Type*) [TopologicalSpace M']
-    [ChartedSpace H' M'] : ChartedSpace (ModelProd H H') (M × M') where
+    [ChartedSpace H' M'] : ChartedSpace (H × H') (M × M') where
   chartAt x := (chartAt H x.1).prod (chartAt H' x.2)
   mem_chart_source x := ⟨mem_chart_source H x.1, mem_chart_source H' x.2⟩
 
 section prodChartedSpace
 
-@[ext]
+set_option linter.deprecated false in
+@[deprecated Prod.ext +typeChanged (since := "2026-12-27")]
 theorem ModelProd.ext {x y : ModelProd H H'} (h₁ : x.1 = y.1) (h₂ : x.2 = y.2) : x = y :=
   Prod.ext h₁ h₂
 
@@ -460,7 +451,7 @@ variable [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [Topologic
 
 @[simp, mfld_simps]
 theorem prodChartedSpace_chartAt :
-    chartAt (ModelProd H H') x = (chartAt H x.fst).prod (chartAt H' x.snd) :=
+    chartAt (H × H') x = (chartAt H x.fst).prod (chartAt H' x.snd) :=
   rfl
 
 theorem chartedSpaceSelf_prod : prodChartedSpace H H H' H' = chartedSpaceSelf (H × H') :=
@@ -472,7 +463,7 @@ end prodChartedSpace
 canonical construction of the atlas of finite product maps. -/
 instance piChartedSpace {ι : Type*} [Finite ι] (H : ι → Type*) [∀ i, TopologicalSpace (H i)]
     (M : ι → Type*) [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace (H i) (M i)] :
-    ChartedSpace (ModelPi H) (∀ i, M i) where
+    ChartedSpace (∀ i, H i) (∀ i, M i) where
   chartAt f := OpenPartialHomeomorph.pi fun i ↦ chartAt (H i) (f i)
   mem_chart_source f i _ := mem_chart_source (H i) (f i)
 
@@ -480,7 +471,7 @@ instance piChartedSpace {ι : Type*} [Finite ι] (H : ι → Type*) [∀ i, Topo
 theorem piChartedSpace_chartAt {ι : Type*} [Finite ι] (H : ι → Type*)
     [∀ i, TopologicalSpace (H i)] (M : ι → Type*) [∀ i, TopologicalSpace (M i)]
     [∀ i, ChartedSpace (H i) (M i)] (f : ∀ i, M i) :
-    chartAt (H := ModelPi H) f = OpenPartialHomeomorph.pi fun i ↦ chartAt (H i) (f i) :=
+    chartAt (H := ∀ i, H i) f = OpenPartialHomeomorph.pi fun i ↦ chartAt (H i) (f i) :=
   rfl
 
 end Products

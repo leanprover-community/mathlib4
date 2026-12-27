@@ -291,7 +291,7 @@ variable {g : E × E → M} in
 #guard_msgs in
 #check MDifferentiable ((𝓘(ℝ, E)).prod (𝓘(ℝ, E))) I g
 
--- Note: information about the model with corners is omitted even in ambiguous situations.
+-- Note: the notation does not show which of these two expressions for the model is used.
 variable {g : E × E → E × E}
 /-- info: MDiff g : Prop -/
 #guard_msgs in

@@ -196,14 +196,14 @@ instance TangentSpace.vectorBundle : VectorBundle 𝕜 E (TangentSpace I : M →
 namespace TangentBundle
 
 protected theorem chartAt (p : TM) :
-    chartAt (ModelProd H E) p =
+    chartAt (H × E) p =
       ((tangentBundleCore I M).toFiberBundleCore.localTriv
         p.proj).toOpenPartialHomeomorph ≫ₕ
         (chartAt H p.proj).prod (OpenPartialHomeomorph.refl E) :=
   rfl
 
 theorem chartAt_toPartialEquiv (p : TM) :
-    (chartAt (ModelProd H E) p).toPartialEquiv =
+    (chartAt (H × E) p).toPartialEquiv =
       (tangentBundleCore I M).toFiberBundleCore.localTrivAsPartialEquiv p.proj ≫
         (chartAt H p.proj).toPartialEquiv.prod (PartialEquiv.refl E) := by
   rw [← OpenPartialHomeomorph.refl_partialEquiv]; rfl
@@ -242,27 +242,21 @@ theorem trivializationAt_fst (x : M) (z : TM) :
 
 @[simp, mfld_simps]
 theorem mem_chart_source_iff (p q : TM) :
-    p ∈ (chartAt (ModelProd H E) q).source ↔ p.proj ∈ (chartAt H q.proj).source := by
+    p ∈ (chartAt (H × E) q).source ↔ p.proj ∈ (chartAt H q.proj).source := by
   simp only [FiberBundle.chartedSpace_chartAt, mfld_simps]
 
 @[simp, mfld_simps]
 theorem mem_chart_target_iff (p : H × E) (q : TM) :
-    p ∈ (chartAt (ModelProd H E) q).target ↔ p.1 ∈ (chartAt H q.proj).target := by
-  /- porting note: was
-  simp +contextual only [FiberBundle.chartedSpace_chartAt,
-    and_iff_left_iff_imp, mfld_simps]
-  -/
-  simp only [FiberBundle.chartedSpace_chartAt, mfld_simps]
-  rw [PartialEquiv.prod_symm]
-  simp +contextual only [and_iff_left_iff_imp, mfld_simps]
+    p ∈ (chartAt (H × E) q).target ↔ p.1 ∈ (chartAt H q.proj).target := by
+  simp +contextual only [FiberBundle.chartedSpace_chartAt, and_iff_left_iff_imp, mfld_simps]
 
 @[simp, mfld_simps]
-theorem coe_chartAt_fst (p q : TM) : ((chartAt (ModelProd H E) q) p).1 = chartAt H q.proj p.proj :=
+theorem coe_chartAt_fst (p q : TM) : ((chartAt (H × E) q) p).1 = chartAt H q.proj p.proj :=
   rfl
 
 @[simp, mfld_simps]
 theorem coe_chartAt_symm_fst (p : H × E) (q : TM) :
-    ((chartAt (ModelProd H E) q).symm p).proj = ((chartAt H q.proj).symm : H → M) p.1 :=
+    ((chartAt (H × E) q).symm p).proj = ((chartAt H q.proj).symm : H → M) p.1 :=
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
@@ -373,7 +367,7 @@ set_option backward.isDefEq.respectTransparency false in
 between a product type and a sigma type, a.k.a. `TotalSpace.toProd`. -/
 @[simp, mfld_simps]
 theorem tangentBundle_model_space_chartAt (p : TangentBundle I H) :
-    (chartAt (ModelProd H E) p).toPartialEquiv = (TotalSpace.toProd H E).toPartialEquiv := by
+    (chartAt (H × E) p).toPartialEquiv = (TotalSpace.toProd H E).toPartialEquiv := by
   ext x : 1
   · ext; · rfl
     exact (tangentBundleCore I H).coordChange_self x.proj x.proj
@@ -388,12 +382,12 @@ theorem tangentBundle_model_space_chartAt (p : TangentBundle I H) :
 
 @[simp, mfld_simps]
 theorem tangentBundle_model_space_coe_chartAt (p : TangentBundle I H) :
-    ⇑(chartAt (ModelProd H E) p) = TotalSpace.toProd H E := by
+    ⇑(chartAt (H × E) p) = TotalSpace.toProd H E := by
   rw [← OpenPartialHomeomorph.coe_toPartialEquiv, tangentBundle_model_space_chartAt]; rfl
 
 @[simp, mfld_simps]
 theorem tangentBundle_model_space_coe_chartAt_symm (p : TangentBundle I H) :
-    ((chartAt (ModelProd H E) p).symm : ModelProd H E → TangentBundle I H) =
+    ((chartAt (H × E) p).symm : H × E → TangentBundle I H) =
       (TotalSpace.toProd H E).symm := by
   rw [← OpenPartialHomeomorph.coe_toPartialEquiv, OpenPartialHomeomorph.symm_toPartialEquiv,
     tangentBundle_model_space_chartAt]; rfl
@@ -407,62 +401,62 @@ set_option backward.isDefEq.respectTransparency false in
 variable (I) in
 /-- The canonical identification between the tangent bundle to the model space and the product,
 as a homeomorphism. For the diffeomorphism version, see `tangentBundleModelSpaceDiffeomorph`. -/
-def tangentBundleModelSpaceHomeomorph : TangentBundle I H ≃ₜ ModelProd H E :=
+def tangentBundleModelSpaceHomeomorph : TangentBundle I H ≃ₜ H × E :=
   { TotalSpace.toProd H E with
     continuous_toFun := by
       let p : TangentBundle I H := ⟨I.symm (0 : E), (0 : E)⟩
-      have : Continuous (chartAt (ModelProd H E) p) := by
+      have : Continuous (chartAt (H × E) p) := by
         rw [← continuousOn_univ]
-        convert (chartAt (ModelProd H E) p).continuousOn
+        convert (chartAt (H × E) p).continuousOn
         simp only [mfld_simps]
       simpa only [mfld_simps] using this
     continuous_invFun := by
       let p : TangentBundle I H := ⟨I.symm (0 : E), (0 : E)⟩
-      have : Continuous (chartAt (ModelProd H E) p).symm := by
+      have : Continuous (chartAt (H × E) p).symm := by
         rw [← continuousOn_univ]
-        convert (chartAt (ModelProd H E) p).symm.continuousOn
+        convert (chartAt (H × E) p).symm.continuousOn
         simp only [mfld_simps]
       simpa only [mfld_simps] using this }
 
 @[simp, mfld_simps]
 theorem tangentBundleModelSpaceHomeomorph_coe :
-    (tangentBundleModelSpaceHomeomorph I : TangentBundle I H → ModelProd H E) =
+    (tangentBundleModelSpaceHomeomorph I : TangentBundle I H → H × E) =
       TotalSpace.toProd H E :=
   rfl
 
 @[simp, mfld_simps]
 theorem tangentBundleModelSpaceHomeomorph_coe_symm :
-    ((tangentBundleModelSpaceHomeomorph I).symm : ModelProd H E → TangentBundle I H) =
+    ((tangentBundleModelSpaceHomeomorph I).symm : H × E → TangentBundle I H) =
       (TotalSpace.toProd H E).symm :=
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiff_tangentBundleModelSpaceHomeomorph :
     ContMDiff I.tangent (I.prod 𝓘(𝕜, E)) n
-    (tangentBundleModelSpaceHomeomorph I : TangentBundle I H → ModelProd H E) := by
+    (tangentBundleModelSpaceHomeomorph I : TangentBundle I H → H × E) := by
   apply contMDiff_iff.2 ⟨Homeomorph.continuous _, fun x y ↦ ?_⟩
   apply contDiffOn_id.congr
   simp only [mfld_simps, mem_range, TotalSpace.toProd, Equiv.coe_fn_symm_mk, forall_exists_index,
     Prod.forall, Prod.mk.injEq]
   rintro a b x rfl
-  simp [PartialEquiv.prod]
+  simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem contMDiff_tangentBundleModelSpaceHomeomorph_symm :
     ContMDiff I.tangent I.tangent n
-    ((tangentBundleModelSpaceHomeomorph I).symm : ModelProd H E → TangentBundle I H) := by
+    ((tangentBundleModelSpaceHomeomorph I).symm : H × E → TangentBundle I H) := by
   apply contMDiff_iff.2 ⟨Homeomorph.continuous _, fun x y ↦ ?_⟩
   apply contDiffOn_id.congr
   simp only [mfld_simps, mem_range, TotalSpace.toProd, Equiv.coe_fn_symm_mk, forall_exists_index,
     Prod.forall, Prod.mk.injEq]
   rintro a b x rfl
-  simpa [PartialEquiv.prod] using ⟨rfl, rfl⟩
+  simp
 
 variable (H I) in
 /-- In the tangent bundle to the model space, the second projection is `C^n`. -/
 lemma contMDiff_snd_tangentBundle_modelSpace :
     ContMDiff I.tangent 𝓘(𝕜, E) n (fun (p : TangentBundle I H) ↦ p.snd) := by
-  change CMDiff n ((id Prod.snd : ModelProd H E → E) ∘ (tangentBundleModelSpaceHomeomorph I))
+  change CMDiff n ((id Prod.snd : H × E → E) ∘ (tangentBundleModelSpaceHomeomorph I))
   apply ContMDiff.comp (I' := I.prod 𝓘(𝕜, E))
   · exact contMDiff_snd
   · exact contMDiff_tangentBundleModelSpaceHomeomorph

@@ -33,8 +33,8 @@ library_note «Design choices about smooth algebraic structures» /--
    `IsManifold`; (b) the multiplication is `C^n` at `(a, b)` in the charts
    `extChartAt I a`, `extChartAt I b`, `extChartAt I (a * b)`.
 
-2. Because of `ModelProd` we can't assume, e.g., that a `LieGroup` is modelled on `𝓘(𝕜, E)`. So,
-   we formulate the definitions and lemmas for any model.
+2. We don't assume, e.g., that a `LieGroup` is modelled on `𝓘(𝕜, E)`. We formulate the definitions
+   and lemmas for any model.
 
 3. While smoothness of an operation implies its continuity, lemmas like
    `continuousMul_of_contMDiffMul` can't be instances because otherwise Lean would have to search
@@ -451,7 +451,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 instance instContMDiffAddSelf : ContMDiffAdd 𝓘(𝕜, E) n E := by
   constructor
-  rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
   exact contDiff_add.contMDiff
 
 end

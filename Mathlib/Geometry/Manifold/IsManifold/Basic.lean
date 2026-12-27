@@ -208,7 +208,9 @@ attribute [simp, mfld_simps] ModelWithCorners.source_eq
 /-- A vector space is a model with corners, denoted as `𝓘(𝕜, E)` within the `Manifold` namespace. -/
 def modelWithCornersSelf (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*)
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] : ModelWithCorners 𝕜 E E :=
-  ModelWithCorners.ofTargetUniv 𝕜 (PartialEquiv.refl E) rfl rfl continuous_id continuous_id
+  ModelWithCorners.ofTargetUniv 𝕜 (OpenPartialHomeomorph.refl E).toPartialEquiv
+    (OpenPartialHomeomorph.refl_source E) (OpenPartialHomeomorph.refl_target E)
+    continuous_id continuous_id
 
 @[inherit_doc] scoped[Manifold] notation "𝓘(" 𝕜 ", " E ")" => modelWithCornersSelf 𝕜 E
 
@@ -470,7 +472,7 @@ variable (𝕜 E)
 /-- In the trivial model with corners, the associated `PartialEquiv` is the identity. -/
 @[simp, mfld_simps]
 theorem modelWithCornersSelf_partialEquiv : 𝓘(𝕜, E).toPartialEquiv = PartialEquiv.refl E :=
-  rfl
+  OpenPartialHomeomorph.refl_partialEquiv
 
 @[simp, mfld_simps]
 theorem modelWithCornersSelf_coe : (𝓘(𝕜, E) : E → E) = id :=
@@ -487,23 +489,21 @@ end
 section ModelWithCornersProd
 
 /-- Given two model_with_corners `I` on `(E, H)` and `I'` on `(E', H')`, we define the model with
-corners `I.prod I'` on `(E × E', ModelProd H H')`. This appears in particular for the manifold
+corners `I.prod I'` on `(E × E', H × H')`. This appears in particular for the manifold
 structure on the tangent bundle to a manifold modelled on `(E, H)`: it will be modelled on
-`(E × E, H × E)`. See {library_note}`Manifold type tags` for explanation about `ModelProd H H'`
-vs `H × H'`. -/
+`(E × E, H × E)`. -/
 @[simps -isSimp]
 def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type w} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) {E' : Type v'} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type w'} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H') :
-    ModelWithCorners 𝕜 (E × E') (ModelProd H H') :=
+    ModelWithCorners 𝕜 (E × E') (H × H') :=
   { I.toPartialEquiv.prod I'.toPartialEquiv with
     toFun := fun x => (I x.1, I' x.2)
     invFun := fun x => (I.symm x.1, I'.symm x.2)
-    source := { x | x.1 ∈ I.source ∧ x.2 ∈ I'.source }
     source_eq := by simp [mfld_simps]
     convex_range' := by
-      have : range (fun (x : ModelProd H H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
+      have : range (fun (x : H × H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
       rw [this, Set.range_prodMap]
       split_ifs with h
       · let := h.rclike
@@ -511,18 +511,17 @@ def ModelWithCorners.prod {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Ty
         exact I.convex_range.prod I'.convex_range
       · simp [range_eq_univ_of_not_isRCLikeNormedField, h]
     nonempty_interior' := by
-      have : range (fun (x : ModelProd H H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
+      have : range (fun (x : H × H') ↦ (I x.1, I' x.2)) = range (Prod.map I I') := rfl
       simp [this, interior_prod_eq, nonempty_interior]
     continuous_toFun := I.continuous_toFun.prodMap I'.continuous_toFun
     continuous_invFun := I.continuous_invFun.prodMap I'.continuous_invFun }
 
 /-- Given a finite family of `ModelWithCorners` `I i` on `(E i, H i)`, we define the model with
-corners `pi I` on `(Π i, E i, ModelPi H)`. See {library_note}`Manifold type tags` for explanation
-about `ModelPi H`. -/
+corners `pi I` on `(Π i, E i, Π i, H i)`. -/
 def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Type v} [Fintype ι]
     {E : ι → Type w} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] {H : ι → Type u'}
     [∀ i, TopologicalSpace (H i)] (I : ∀ i, ModelWithCorners 𝕜 (E i) (H i)) :
-    ModelWithCorners 𝕜 (∀ i, E i) (ModelPi H) where
+    ModelWithCorners 𝕜 (∀ i, E i) (∀ i, H i) where
   toPartialEquiv := PartialEquiv.pi fun i => (I i).toPartialEquiv
   source_eq := by simp [mfld_simps]
   convex_range' := by
@@ -542,7 +541,7 @@ def ModelWithCorners.pi {𝕜 : Type u} [NontriviallyNormedField 𝕜] {ι : Typ
 as the model to tangent bundles. -/
 abbrev ModelWithCorners.tangent {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type w} [TopologicalSpace H]
-    (I : ModelWithCorners 𝕜 E H) : ModelWithCorners 𝕜 (E × E) (ModelProd H E) :=
+    (I : ModelWithCorners 𝕜 E H) : ModelWithCorners 𝕜 (E × E) (H × E) :=
   I.prod 𝓘(𝕜, E)
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
@@ -568,10 +567,15 @@ theorem modelWithCorners_prod_coe_symm (I : ModelWithCorners 𝕜 E H)
     ((I.prod I').symm : _ × _ → _ × _) = Prod.map I.symm I'.symm :=
   rfl
 
-/-- This lemma should be erased, or at least burn in hell, as it uses bad defeq: the left model
-with corners is for `E times F`, the right one for `ModelProd E F`, and there's a good reason
-we are distinguishing them. -/
-theorem modelWithCornersSelf_prod : 𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F) := by ext1 <;> simp
+/-- The trivial model with corners on `E × F` is the product of the trivial models by definition.
+This works because `𝓘(𝕜, E)` uses `TopologicalSpace.univSet` as its source and target. -/
+theorem modelWithCornersSelf_prod : 𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F) := rfl
+
+/-- The trivial model with corners on a finite product is the product of the trivial models by
+definition. -/
+theorem modelWithCornersSelf_pi {ι : Type*} [Fintype ι] {E : ι → Type*}
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace 𝕜 (E i)] :
+    𝓘(𝕜, ∀ i, E i) = .pi fun i ↦ 𝓘(𝕜, E i) := rfl
 
 theorem ModelWithCorners.range_prod : range (I.prod J) = range I ×ˢ range J := by
   simp_rw [← ModelWithCorners.target_eq]; rfl

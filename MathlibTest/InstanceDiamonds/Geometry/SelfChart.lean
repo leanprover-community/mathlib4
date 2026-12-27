@@ -1,6 +1,6 @@
 module
 
-import Mathlib.Geometry.Manifold.ChartedSpace
+import Mathlib.Geometry.Manifold.IsManifold.Basic
 
 /-! # Product of self charts is the self chart of the product
 
@@ -38,3 +38,25 @@ example : prodChartedSpace H H (∀ i, A i) (∀ i, A i) = chartedSpaceSelf (H �
   with_reducible_and_instances rfl
 
 end ChartedSpace
+
+section ModelWithCorners
+
+open scoped Manifold
+
+variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {ι : Type*} [Fintype ι] {A : ι → Type*} [∀ i, NormedAddCommGroup (A i)]
+  [∀ i, NormedSpace 𝕜 (A i)]
+
+example : 𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F) := rfl
+
+example : 𝓘(𝕜, ∀ i, A i) = .pi fun i ↦ 𝓘(𝕜, A i) := rfl
+
+-- The charted space structures agree with topologies that come from norms, too.
+example : prodChartedSpace E E F F = chartedSpaceSelf (E × F) := by
+  with_reducible_and_instances rfl
+
+example : piChartedSpace A A = chartedSpaceSelf (∀ i, A i) := by
+  with_reducible_and_instances rfl
+
+end ModelWithCorners

@@ -69,21 +69,21 @@ variable [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)] [∀ x, Topolo
 /-- Let `B` be a charted space modelled on `HB`.  Then a fiber bundle `E` over a base `B` with model
 fiber `F` is naturally a charted space modelled on `HB.prod F`: the chart at `x` is the preferred
 trivialization at `x.proj` followed by the preferred chart of `B` at `x.proj`. -/
-instance FiberBundle.chartedSpace : ChartedSpace (ModelProd HB F) (TotalSpace F E) where
+instance FiberBundle.chartedSpace : ChartedSpace (HB × F) (TotalSpace F E) where
   chartAt x := (trivializationAt F E x.proj).toOpenPartialHomeomorph ≫ₕ
     (chartAt HB x.proj).prod (OpenPartialHomeomorph.refl F)
   mem_chart_source x := by
     simp [Trivialization.mem_source, mem_baseSet_trivializationAt F E]
 
 theorem FiberBundle.chartedSpace_chartAt (x : TotalSpace F E) :
-    chartAt (ModelProd HB F) x =
+    chartAt (HB × F) x =
       (trivializationAt F E x.proj).toOpenPartialHomeomorph ≫ₕ
         (chartAt HB x.proj).prod (OpenPartialHomeomorph.refl F) :=
   rfl
 
-theorem FiberBundle.chartedSpace_chartAt_symm_fst (x : TotalSpace F E) (y : ModelProd HB F)
-    (hy : y ∈ (chartAt (ModelProd HB F) x).target) :
-    ((chartAt (ModelProd HB F) x).symm y).proj = (chartAt HB x.proj).symm y.1 := by
+theorem FiberBundle.chartedSpace_chartAt_symm_fst (x : TotalSpace F E) (y : HB × F)
+    (hy : y ∈ (chartAt (HB × F) x).target) :
+    ((chartAt (HB × F) x).symm y).proj = (chartAt HB x.proj).symm y.1 := by
   simp only [FiberBundle.chartedSpace_chartAt, mfld_simps] at hy ⊢
   exact (trivializationAt F E x.proj).proj_symm_apply hy.2
 
@@ -106,8 +106,6 @@ protected theorem FiberBundle.extChartAt (x : TotalSpace F E) :
         (extChartAt IB x.proj).prod (PartialEquiv.refl F) := by
   simp_rw [extChartAt, FiberBundle.chartedSpace_chartAt, OpenPartialHomeomorph.extend]
   simp only [PartialEquiv.trans_assoc, mfld_simps]
-  -- Porting note: should not be needed
-  rw [PartialEquiv.prod_trans, PartialEquiv.refl_trans]
 
 protected theorem FiberBundle.extChartAt_target (x : TotalSpace F E) :
     (extChartAt (IB.prod 𝓘(𝕜, F)) x).target =
@@ -154,7 +152,7 @@ theorem contMDiffWithinAt_totalSpace_iff {f : M → TotalSpace F E} {s : Set M} 
   intro hf
   simp_rw +instances [modelWithCornersSelf_prod, FiberBundle.extChartAt, Function.comp_def,
     PartialEquiv.trans_apply, PartialEquiv.prod_coe, PartialEquiv.refl_coe,
-    extChartAt_self_apply, modelWithCornersSelf_coe, Function.id_def, ← chartedSpaceSelf_prod]
+    extChartAt_self_apply, modelWithCornersSelf_coe, Function.id_def]
   refine (contMDiffWithinAt_prod_iff _).trans (and_congr ?_ Iff.rfl)
   have h1 : (fun x => (f x).proj) ⁻¹' (trivializationAt F E (f x₀).proj).baseSet ∈ 𝓝[s] x₀ :=
     ((FiberBundle.continuous_proj F E).continuousWithinAt.comp hf (mapsTo_image f s))

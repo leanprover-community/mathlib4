@@ -585,7 +585,7 @@ instance BoundarylessManifold.prod [BoundarylessManifold I M] [BoundarylessManif
   apply Boundaryless.of_boundary_eq_empty
   simp only [boundary_prod, Boundaryless.boundary_eq_empty, union_empty_iff]
   -- These are simp lemmas, but `simp` does not apply them on its own:
-  -- presumably because of the distinction between `Prod` and `ModelProd`
+  -- `boundary_prod` uses `Set.prod`, not `×ˢ`.
   exact ⟨Set.prod_empty, Set.empty_prod⟩
 
 end prod

@@ -66,7 +66,7 @@ theorem contMDiffOn_continuousAlternatingMapCoordChange [CharZero 𝕜]
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
 @[simp] theorem chartAt_continuousAlternatingMap (y₀ y : AE₁E₂) :
-    chartAt (ModelProd HB (F₁ [⋀^ι]→L[𝕜] F₂)) y₀ y =
+    chartAt (HB × (F₁ [⋀^ι]→L[𝕜] F₂)) y₀ y =
       (chartAt HB y₀.proj y.proj, inCoordinates F₁ F₂ y₀.proj y.proj y₀.proj y.proj y.snd) := by
   rw [FiberBundle.chartedSpace_chartAt, trans_apply, OpenPartialHomeomorph.prod_apply,
     Trivialization.coe_coe, OpenPartialHomeomorph.refl_apply, Function.id_def,
