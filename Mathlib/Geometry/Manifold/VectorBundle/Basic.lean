@@ -13,16 +13,15 @@ public import Mathlib.Topology.VectorBundle.Constructions
 
 This file defines `C^n` vector bundles over a manifold.
 
-Let `E` be a topological vector bundle, with model fiber `F` and base space `B`.  We consider `E` as
-carrying a charted space structure given by its trivializations -- these are charts to `B × F`.
-Then, by "composition", if `B` is itself a charted space over `H` (e.g. a smooth manifold), then `E`
-is also a charted space over `H × F`.
+Let `E` be a topological vector bundle, with model fiber `F` and base space `B`.  If `B` is a
+charted space over `H` (e.g. a smooth manifold), then `E` is a charted space over `H × F`: its
+charts are trivializations of `E`, which take values in `B × F`, followed by charts of `B`.
 
 Now, we define `ContMDiffVectorBundle` as the `Prop` of having `C^n` transition functions.
 Recall the structure groupoid `contMDiffFiberwiseLinear` on `B × F` consisting of `C^n`, fiberwise
 linear open partial homeomorphisms.  We show that our definition of "`C^n` vector bundle" implies
-`HasGroupoid` for this groupoid, and show (by a "composition" of `HasGroupoid` instances) that
-this means that a `C^n` vector bundle is a `C^n` manifold.
+that the transition maps between trivializations belong to this groupoid, and that a `C^n` vector
+bundle is a `C^n` manifold.
 
 Since `ContMDiffVectorBundle` is a mixin, it should be easy to make variants and for many such
 variants to coexist -- vector bundles can be `C^n` vector bundles over several different base
@@ -30,17 +29,15 @@ fields, etc.
 
 ## Main definitions and constructions
 
-* `FiberBundle.chartedSpace`: A fiber bundle `E` over a base `B` with model fiber `F` is naturally
-  a charted space modelled on `B × F`.
-* `FiberBundle.chartedSpace'`: Let `B` be a charted space modelled on `HB`.  Then a fiber bundle
+* `FiberBundle.chartedSpace`: Let `B` be a charted space modelled on `HB`.  Then a fiber bundle
   `E` over a base `B` with model fiber `F` is naturally a charted space modelled on `HB.prod F`.
 * `ContMDiffVectorBundle`: Mixin class stating that a (topological) `VectorBundle` is `C^n`, in the
   sense of having `C^n` transition functions, where the smoothness index `n`
   belongs to `ℕ∞ω` (notation for `WithTop ℕ∞` in the `ContDiff` scope).
-* `ContMDiffFiberwiseLinear.hasGroupoid`: For a `C^n` vector bundle `E` over `B` with fiber
-  modelled on `F`, the change-of-co-ordinates between two trivializations `e`, `e'` for `E`,
-  considered as charts to `B × F`, is `C^n` and fiberwise linear, in the sense of belonging to the
-  structure groupoid `contMDiffFiberwiseLinear`.
+* `Bundle.Trivialization.symm_trans_mem_contMDiffFiberwiseLinear`: For a `C^n` vector bundle `E`
+  over `B` with fiber modelled on `F`, the change-of-co-ordinates between two trivializations `e`,
+  `e'` for `E` is `C^n` and fiberwise linear, in the sense of belonging to the structure groupoid
+  `contMDiffFiberwiseLinear`.
 * `Bundle.TotalSpace.isManifold`: A `C^n` vector bundle is naturally a `C^n` manifold.
 * `VectorBundleCore.instContMDiffVectorBundle`: If a (topological) `VectorBundleCore` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorBundleCore.IsContMDiff`),
@@ -69,35 +66,20 @@ section
 variable [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)]
   {HB : Type*} [TopologicalSpace HB] [TopologicalSpace B] [ChartedSpace HB B] [FiberBundle F E]
 
-/-- A fiber bundle `E` over a base `B` with model fiber `F` is naturally a charted space modelled on
-`B × F`. -/
-instance FiberBundle.chartedSpace' : ChartedSpace (B × F) (TotalSpace F E) where
-  chartAt x := (trivializationAt F E x.proj).toOpenPartialHomeomorph
-  mem_chart_source x :=
-    (trivializationAt F E x.proj).mem_source.mpr (mem_baseSet_trivializationAt F E x.proj)
-
-theorem FiberBundle.chartedSpace'_chartAt (x : TotalSpace F E) :
-    chartAt (B × F) x = (trivializationAt F E x.proj).toOpenPartialHomeomorph :=
-  rfl
-
-/- Porting note: In Lean 3, the next instance was inside a section with locally reducible
-`ModelProd` and it used `ModelProd B F` as the intermediate space. Using `B × F` in the middle
-gives the same instance.
--/
---attribute [local reducible] ModelProd
-
 /-- Let `B` be a charted space modelled on `HB`.  Then a fiber bundle `E` over a base `B` with model
-fiber `F` is naturally a charted space modelled on `HB.prod F`. -/
-instance FiberBundle.chartedSpace : ChartedSpace (ModelProd HB F) (TotalSpace F E) :=
-  ChartedSpace.comp _ (B × F) _
+fiber `F` is naturally a charted space modelled on `HB.prod F`: the chart at `x` is the preferred
+trivialization at `x.proj` followed by the preferred chart of `B` at `x.proj`. -/
+instance FiberBundle.chartedSpace : ChartedSpace (ModelProd HB F) (TotalSpace F E) where
+  chartAt x := (trivializationAt F E x.proj).toOpenPartialHomeomorph ≫ₕ
+    (chartAt HB x.proj).prod (OpenPartialHomeomorph.refl F)
+  mem_chart_source x := by
+    simp [Trivialization.mem_source, mem_baseSet_trivializationAt F E]
 
 theorem FiberBundle.chartedSpace_chartAt (x : TotalSpace F E) :
     chartAt (ModelProd HB F) x =
       (trivializationAt F E x.proj).toOpenPartialHomeomorph ≫ₕ
-        (chartAt HB x.proj).prod (OpenPartialHomeomorph.refl F) := by
-  dsimp only [chartAt_comp, prodChartedSpace_chartAt, FiberBundle.chartedSpace'_chartAt,
-    chartAt_self_eq]
-  rw [Trivialization.coe_coe, Trivialization.coe_fst' _ (mem_baseSet_trivializationAt F E x.proj)]
+        (chartAt HB x.proj).prod (OpenPartialHomeomorph.refl F) :=
+  rfl
 
 theorem FiberBundle.chartedSpace_chartAt_symm_fst (x : TotalSpace F E) (y : ModelProd HB F)
     (hy : y ∈ (chartAt (ModelProd HB F) x).target) :
@@ -137,14 +119,21 @@ protected theorem FiberBundle.extChartAt_target (x : TotalSpace F E) :
 theorem FiberBundle.writtenInExtChartAt_trivializationAt {x : TotalSpace F E} {y}
     (hy : y ∈ (extChartAt (IB.prod 𝓘(𝕜, F)) x).target) :
     writtenInExtChartAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) x
-      (trivializationAt F E x.proj) y = y :=
-  writtenInExtChartAt_chartAt_comp _ hy
+      (trivializationAt F E x.proj) y = y := by
+  rw [writtenInExtChartAt, extChartAt_prod,
+    Trivialization.coe_fst' _ (mem_baseSet_trivializationAt F E x.proj)]
+  exact (extChartAt (IB.prod 𝓘(𝕜, F)) x).right_inv hy
 
 theorem FiberBundle.writtenInExtChartAt_trivializationAt_symm {x : TotalSpace F E} {y}
     (hy : y ∈ (extChartAt (IB.prod 𝓘(𝕜, F)) x).target) :
     writtenInExtChartAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) (trivializationAt F E x.proj x)
-      (trivializationAt F E x.proj).toOpenPartialHomeomorph.symm y = y :=
-  writtenInExtChartAt_chartAt_symm_comp _ hy
+      (trivializationAt F E x.proj).toOpenPartialHomeomorph.symm y = y := by
+  have hx : (trivializationAt F E x.proj).toOpenPartialHomeomorph.symm
+      (trivializationAt F E x.proj x) = x :=
+    (trivializationAt F E x.proj).left_inv mem_trivializationAt_proj_source
+  rw [writtenInExtChartAt, hx, extChartAt_prod,
+    Trivialization.coe_fst' _ (mem_baseSet_trivializationAt F E x.proj)]
+  exact (extChartAt (IB.prod 𝓘(𝕜, F)) x).right_inv hy
 
 /-! ### Regularity of maps in/out fiber bundles
 
@@ -449,46 +438,43 @@ theorem Bundle.Trivialization.contMDiffAt_snd_comp_iff₂ {f : M → TotalSpace 
 
 end ContMDiffCoordChange
 
-variable [IsManifold IB n B] in
 /-- For a `C^n` vector bundle `E` over `B` with fiber modelled on `F`, the change-of-co-ordinates
-between two trivializations `e`, `e'` for `E`, considered as charts to `B × F`, is `C^n` and
-fiberwise linear. -/
-instance ContMDiffFiberwiseLinear.hasGroupoid :
-    HasGroupoid (TotalSpace F E) (contMDiffFiberwiseLinear B F IB n) where
-  chartAt_symm_trans_chartAt_mem := by
-    intro x x'
-    rw [FiberBundle.chartedSpace'_chartAt, FiberBundle.chartedSpace'_chartAt]
-    set e := trivializationAt F E x.proj with he
-    set e' := trivializationAt F E x'.proj with he'
-    have : MemTrivializationAtlas e := by rw [he]; infer_instance
-    have : MemTrivializationAtlas e' := by rw [he']; infer_instance
-    rw [mem_contMDiffFiberwiseLinear_iff]
-    refine ⟨_, _, e.open_baseSet.inter e'.open_baseSet, contMDiffOn_coordChangeL e e',
-      contMDiffOn_symm_coordChangeL e e', ?_⟩
-    refine OpenPartialHomeomorph.eqOnSourceSetoid.symm ⟨?_, ?_⟩
-    · simp only [FiberwiseLinear.openPartialHomeomorph, trans_toPartialEquiv, symm_toPartialEquiv,
-        e.symm_trans_source_eq e']
-    · rintro ⟨b, v⟩ hb
-      exact (e.apply_symm_apply_eq_coordChangeL e' hb.1 v).symm
+between two trivializations `e`, `e'` for `E`, considered as open partial homeomorphisms to `B × F`,
+is `C^n` and fiberwise linear. -/
+theorem Bundle.Trivialization.symm_trans_mem_contMDiffFiberwiseLinear
+    (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e'] :
+    e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph ∈
+      contMDiffFiberwiseLinear B F IB n := by
+  rw [mem_contMDiffFiberwiseLinear_iff]
+  refine ⟨_, _, e.open_baseSet.inter e'.open_baseSet, contMDiffOn_coordChangeL e e',
+    contMDiffOn_symm_coordChangeL e e', ?_⟩
+  refine OpenPartialHomeomorph.eqOnSourceSetoid.symm ⟨?_, ?_⟩
+  · simp only [FiberwiseLinear.openPartialHomeomorph, trans_toPartialEquiv, symm_toPartialEquiv,
+      e.symm_trans_source_eq e']
+  · rintro ⟨b, v⟩ hb
+    exact (e.apply_symm_apply_eq_coordChangeL e' hb.1 v).symm
 
 variable [IsManifold IB n B] in
 /-- A `C^n` vector bundle `E` is naturally a `C^n` manifold. -/
 instance Bundle.TotalSpace.isManifold :
-    IsManifold (IB.prod 𝓘(𝕜, F)) n (TotalSpace F E) := by
-  refine isManifold_iff_hasGroupoid.2 <|
-    StructureGroupoid.HasGroupoid.comp (contMDiffFiberwiseLinear B F IB n) ?_
-  intro e he
-  rw [mem_contMDiffFiberwiseLinear_iff] at he
-  obtain ⟨φ, U, hU, hφ, h2φ, heφ⟩ := he
-  rw [isLocalStructomorphOn_contDiffGroupoid_iff]
-  refine ⟨ContMDiffOn.congr ?_ (EqOnSource.eqOn heφ),
-      ContMDiffOn.congr ?_ (EqOnSource.eqOn (EqOnSource.symm' heφ))⟩
-  · rw [EqOnSource.source_eq heφ]
-    apply contMDiffOn_fst.prodMk
-    exact (hφ.comp contMDiffOn_fst <| prod_subset_preimage_fst _ _).clm_apply contMDiffOn_snd
-  · rw [EqOnSource.target_eq heφ]
-    apply contMDiffOn_fst.prodMk
-    exact (h2φ.comp contMDiffOn_fst <| prod_subset_preimage_fst _ _).clm_apply contMDiffOn_snd
+    IsManifold (IB.prod 𝓘(𝕜, F)) n (TotalSpace F E) :=
+  isManifold_iff_hasGroupoid.2 <| .mk fun x y ↦ by
+    have key (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e]
+        [MemTrivializationAtlas e'] :
+        ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
+          (e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph)
+          (e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph).source := by
+      refine (e.contMDiffOn_symm_trans IB e').mono fun p hp ↦ ?_
+      simp only [trans_toPartialEquiv, symm_toPartialEquiv, e.symm_trans_source_eq e'] at hp
+      exact ⟨e.mem_target.2 hp.1.1, e'.mem_target.2 hp.1.2⟩
+    rw [FiberBundle.chartedSpace_chartAt, FiberBundle.chartedSpace_chartAt,
+      trans_symm_eq_symm_trans_symm, trans_assoc,
+      ← trans_assoc _ _ (OpenPartialHomeomorph.prod _ _)]
+    exact symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn (I := IB.prod 𝓘(𝕜, F))
+      (IsManifold.chart_mem_maximalAtlas (x.proj, (0 : F)))
+      (IsManifold.chart_mem_maximalAtlas (y.proj, (0 : F)))
+      (key (trivializationAt F E x.proj) (trivializationAt F E y.proj))
+      (key (trivializationAt F E y.proj) (trivializationAt F E x.proj))
 
 section
 
