@@ -1334,7 +1334,6 @@ def splitSupport (l : (Σ i, αs i) →₀ M) : Finset ι :=
   haveI := Classical.decEq ι
   l.support.image Sigma.fst
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mem_splitSupport_iff_ne_zero (i : ι) : i ∈ splitSupport l ↔ split l i ≠ 0 := by
   classical rw [splitSupport, mem_image, Ne, ← support_eq_empty, ← Ne,
     Finset.ne_empty_iff_nonempty, split, comapDomain, Finset.Nonempty]
@@ -1355,7 +1354,6 @@ def splitComp [Zero N] (g : ∀ i, (αs i →₀ M) → N) (hg : ∀ i x, x = 0 
     intro i
     rw [mem_splitSupport_iff_ne_zero, not_iff_not, hg]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem sigma_support : l.support = l.splitSupport.sigma fun i => (l.split i).support := by
   simp_rw [Finset.ext_iff, splitSupport, split, comapDomain, Sigma.forall, mem_sigma, mem_image,
     mem_preimage]
@@ -1367,7 +1365,6 @@ theorem sigma_sum [AddCommMonoid N] (f : (Σ i : ι, αs i) → M → N) :
 
 variable {η : Type*} [Fintype η] {ιs : η → Type*} [Zero α]
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 On a `Fintype η`, `Finsupp.split` is an equivalence between `(Σ (j : η), ιs j) →₀ α`
 and `Π j, (ιs j →₀ α)`.

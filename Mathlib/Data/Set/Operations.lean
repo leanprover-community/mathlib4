@@ -307,6 +307,7 @@ def restrictPreimage (t : Set β) (f : α → β) : f ⁻¹' t → t :=
   (Set.mapsTo_preimage f t).restrict _ _ _
 
 /-- `f` is injective on `s` if the restriction of `f` to `s` is injective. -/
+@[implicit_reducible]
 def InjOn (f : α → β) (s : Set α) : Prop :=
   ∀ ⦃x₁ : α⦄, x₁ ∈ s → ∀ ⦃x₂ : α⦄, x₂ ∈ s → f x₁ = f x₂ → x₁ = x₂
 
