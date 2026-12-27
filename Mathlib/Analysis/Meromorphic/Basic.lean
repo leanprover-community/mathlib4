@@ -319,11 +319,9 @@ protected theorem analyticAt {f : 𝕜 → E} {x : 𝕜} (h : MeromorphicAt f x)
       exact .congr (by fun_prop) hfg.symm
     · have H₁ : Tendsto ((· - x) ^ n • g) (𝓝[≠] x) (𝓝 (f x)) :=
         h'.continuousWithinAt.congr' hfg
-      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
-        ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop)
-          (by simp +contextual [MapsTo, sub_eq_zero])
+      have H₂ : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] 0) := by simp [Tendsto]
       refine H₁.not_tendsto (disjoint_nhds_cobounded (f x)) ?_ |>.elim
-      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp (by rwa [sub_self] at H₂)
+      exact tendsto_zpow_nhdsNE_zero_cobounded hn |>.comp H₂
         |>.cobounded_smul_nhds hga.continuousAt.continuousWithinAt hg₀
 
 theorem analyticAt_iff {f : 𝕜 → E} {x : 𝕜} (hf : MeromorphicAt f x) :
@@ -718,7 +716,7 @@ theorem eventually_analyticAt {x : 𝕜} (h : MeromorphicOn f U) (hx : x ∈ U) 
   filter_upwards [this, self_mem_nhdsWithin] with y hy h'y
   exact (h y h'y.1).analyticAt hy
 
-theorem eventually_codiscreteWithin_analyticAt {f : 𝕜 → E} (h : MeromorphicOn f U) :
+theorem eventually_codiscreteWithin_analyticAt (h : MeromorphicOn f U) :
     ∀ᶠ (y : 𝕜) in codiscreteWithin U, AnalyticAt 𝕜 f y := by
   rw [eventually_iff, mem_codiscreteWithin_iff_forall_mem_nhdsWithin]
   exact fun _ ↦ h.eventually_analyticAt
