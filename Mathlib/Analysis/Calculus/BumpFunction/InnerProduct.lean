@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Smooth bump functions in inner product spaces
 
@@ -35,7 +32,7 @@ norm smooth away from zero but we do not have a typeclass for this. -/
 noncomputable def ContDiffBumpBase.ofInnerProductSpace : ContDiffBumpBase E where
   toFun R x := smoothTransition ((R - ‖x‖) / (R - 1))
   mem_Icc _ _ := ⟨smoothTransition.nonneg _, smoothTransition.le_one _⟩
-  symmetric _ _ := by simp only [norm_neg]
+  symmetric _ _ := by simp
   smooth := by
     rintro ⟨R, x⟩ ⟨hR : 1 < R, -⟩
     apply ContDiffAt.contDiffWithinAt

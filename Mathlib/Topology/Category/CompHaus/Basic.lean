@@ -19,7 +19,7 @@ The type of compact Hausdorff spaces is denoted `CompHaus`, and it is endowed wi
 instance making it a full subcategory of `TopCat`.
 The fully faithful functor `CompHaus ⥤ TopCat` is denoted `compHausToTop`.
 
-**Note:** The file `Mathlib/Topology/Category/Compactum.lean` provides the equivalence between
+*Note:* The file `Mathlib/Topology/Category/Compactum.lean` provides the equivalence between
 `Compactum`, which is defined as the category of algebras for the ultrafilter monad, and `CompHaus`.
 `CompactumToCompHaus` is the functor from `Compactum` to `CompHaus` which is proven to be an
 equivalence of categories in `CompactumToCompHaus.isEquivalence`.
@@ -209,7 +209,7 @@ theorem epi_iff_surjective {X Y : CompHaus.{u}} (f : X ⟶ Y) : Epi f ↔ Functi
       simp [g, h, Z, hφ0 (Set.mem_range_self x)]
     apply_fun fun e => (e y).down.val at H
     dsimp [g, h, Z] at H
-    simp only [hφ1 (Set.mem_singleton y), Pi.one_apply] at H
+    simp only [hφ1 (Set.mem_singleton_self y), Pi.one_apply] at H
     exact zero_ne_one H
   · rw [← CategoryTheory.ofHom_epi_iff_surjective]
     apply (forget CompHaus).epi_of_epi_map

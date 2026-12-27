@@ -16,7 +16,7 @@ In this file we show that being a finitely presented algebra is local.
 
 ## Main results
 
-- `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
+* `Algebra.FinitePresentation.of_span_eq_top_target`: finite presentation is local on the
   (algebraic) target
 -/
 
@@ -117,7 +117,7 @@ lemma of_span_eq_top_target (s : Set S) (hs : Ideal.span (s : Set S) = ⊤)
     obtain ⟨r, hr, hrr⟩ := this
     simp only [f']
     rw [← hrr, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
-    simp_rw +instances [RingHom.coe_coe]
+    simp_rw +instances [AlgHom.coe_toRingHom]
     rw [hg']
     apply h
   exact of_span_eq_top_target_aux f' hf' t ht Ht

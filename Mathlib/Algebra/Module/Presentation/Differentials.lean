@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Module.Presentation.Basic
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentation of the module of differentials
 
@@ -86,7 +83,7 @@ lemma hom₁_single (r : σ) :
 
 #adaptation_note
 /--
-After https://github.com/leanprover/lean4/pull/14624:
+After {url}`https://github.com/leanprover/lean4/pull/14624`:
 
 We had to use the `instanceSearchTypes` backward compatibility flag to make an instance search
 succeed. Concretely, the following instance cannot be synthesized:
@@ -132,7 +129,7 @@ lemma surjective_hom₁ : Function.Surjective (hom₁ pres) := by
   rw [← top_le_iff, ← h₁, LinearMap.range_eq_map, ← h₂]
   dsimp
   rw [Submodule.map_span_le]
-  rintro _ ⟨r, rfl⟩
+  rintro - ⟨r, rfl⟩
   simp only [LinearMap.mem_range]
   refine ⟨Finsupp.single r 1, ?_⟩
   simp only [LinearMap.coe_mk, AddHom.coe_mk, hom₁_single, φ]

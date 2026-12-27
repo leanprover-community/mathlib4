@@ -18,9 +18,7 @@ Let `G` be a group acting on a type `α`.
   complement of `s` is primitive.
 
 * `MulAction.is_zero_preprimitive` : any action is 0-primitive
-
 * `MulAction.is_one_preprimitive_iff` : an action is 1-primitive if and only if it is primitive
-
 * `MulAction.isMultiplyPreprimitive_ofStabilizer`: if an action is `n + 1`-primitive,
   then the action of `stabilizer G a` on the complement of `{a}` is `n`-primitive.
 
@@ -72,7 +70,7 @@ theorem isPreprimitive_fixingSubgroup_insert_iff {a : α} {t : Set (ofStabilizer
       IsPreprimitive (fixingSubgroup (stabilizer G a) t)
         (ofFixingSubgroup (stabilizer G a) t) :=
   isPreprimitive_congr (fixingSubgroupInsertEquiv a t).surjective
-    ofFixingSubgroup_insert_map_bijective
+    ofFixingSubgroupInsertMap_bijective
 
 end Preprimitive
 
@@ -149,7 +147,7 @@ theorem isMultiplyPreprimitive_ofStabilizer
       apply IsMultiplyPreprimitive.isPreprimitive_ofFixingSubgroup M n.succ
       rw [Set.encard_insert_of_notMem, Subtype.coe_injective.encard_image, hs, Nat.cast_succ]
       aesop
-    exact IsPreprimitive.of_surjective ofFixingSubgroup_insert_map_bijective.surjective
+    exact IsPreprimitive.of_surjective ofFixingSubgroupInsertMap_bijective.surjective
 
 /-- A pretransitive action is `n.succ-`preprimitive
 iff the action of stabilizers is `n`-preprimitive. -/

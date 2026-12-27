@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 
 import Mathlib.RepresentationTheory.Submodule
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducible root pairings
 
@@ -118,7 +115,7 @@ lemma invtRootSubmodule.eq_span_root {K : Type*} [Field K] [NeZero (2 : K)]
     intro k
     by_cases hk : P.root k ∈ Q
     · refine LinearMap.mem_ker.mp (span_le.mpr ?_ ht)
-      rintro _ ⟨j, hj, rfl⟩
+      rintro - ⟨j, hj, rfl⟩
       rw [SetLike.mem_coe, LinearMap.mem_ker, P.root_coroot'_eq_pairing, P.pairing_eq_zero_iff',
         ← P.root_coroot'_eq_pairing]
       exact LinearMap.mem_ker.mp (invtRootSubmodule.le_ker_coroot' q hj hk)
@@ -291,6 +288,7 @@ lemma span_root_image_eq_top_of_forall_orthogonal (s : Set ι)
 
 /-
 Note that this actually holds for `RootPairing` provided we:
+
 * assume `RootPairing.IsBalanced`,
 * replace the assumption `q ≠ ⊥` with `¬ Disjoint P.rootSpan q`,
 * replace the conclusion `q = ⊤` with `P.rootSpan ≤ q`.

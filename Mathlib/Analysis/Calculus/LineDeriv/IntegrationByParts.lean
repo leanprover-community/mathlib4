@@ -39,7 +39,7 @@ A standard set of assumptions for integration by parts in a finite-dimensional r
 space (without boundary term) is that the functions tend to zero at infinity and have integrable
 derivatives. In this file, we instead assume that the functions are integrable and have integrable
 derivatives. These sets of assumptions are not directly comparable (an integrable function with
-integrable derivative does *not* have to tend to zero at infinity). The one we use is geared
+integrable derivative does _not_ have to tend to zero at infinity). The one we use is geared
 towards applications to Fourier transforms.
 
 TODO: prove similar theorems assuming that the functions tend to zero at infinity and have
@@ -107,7 +107,7 @@ lemma integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable_aux2
 
 variable [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
 
-/-- **Integration by parts for line derivatives**
+/-- *Integration by parts for line derivatives*
 Version with a general bilinear form `B`.
 If `B f g` is integrable, as well as `B f' g` and `B f g'` where `f'` and `g'` are derivatives
 of `f` and `g` in a given direction `v`, then `∫ B f g' = - ∫ B f' g`. -/
@@ -172,7 +172,7 @@ theorem integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable
     · simp
     · simp [← hL]
 
-/-- **Integration by parts for Fréchet derivatives**
+/-- *Integration by parts for Fréchet derivatives*
 Version with a general bilinear form `B`.
 If `B f g` is integrable, as well as `B f' g` and `B f g'` where `f'` and `g'` are derivatives
 of `f` and `g` in a given direction `v`, then `∫ B f g' = - ∫ B f' g`. -/
@@ -188,7 +188,7 @@ theorem integral_bilinear_hasFDerivAt_right_eq_neg_left_of_integrable
   integral_bilinear_hasLineDerivAt_right_eq_neg_left_of_integrable hf'g hfg' hfg
     (hf · · |>.hasLineDerivAt v) (hg · · |>.hasLineDerivAt v)
 
-/-- **Integration by parts for Fréchet derivatives**
+/-- *Integration by parts for Fréchet derivatives*
 Version with a general bilinear form `B`.
 If `B f g` is integrable, as well as `B f' g` and `B f g'` where `f'` and `g'` are the derivatives
 of `f` and `g` in a given direction `v`, then `∫ B f g' = - ∫ B f' g`. -/
@@ -206,7 +206,7 @@ theorem integral_bilinear_fderiv_right_eq_neg_left_of_integrable
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedSpace 𝕜 G]
 
-/-- **Integration by parts for Fréchet derivatives**
+/-- *Integration by parts for Fréchet derivatives*
 Version with a scalar function: `∫ f • g' = - ∫ f' • g` when `f • g'` and `f' • g` and `f • g`
 are integrable, where `f'` and `g'` are the derivatives of `f` and `g` in a given direction `v`. -/
 theorem integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable
@@ -220,7 +220,7 @@ theorem integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable
   integral_bilinear_fderiv_right_eq_neg_left_of_integrable
     (B := ContinuousLinearMap.lsmul ℝ 𝕜) hf'g hfg' hfg hf hg
 
-/-- **Integration by parts for Fréchet derivatives**
+/-- *Integration by parts for Fréchet derivatives*
 Version with two scalar functions: `∫ f * g' = - ∫ f' * g` when `f * g'` and `f' * g` and `f * g`
 are integrable, where `f'` and `g'` are the derivatives of `f` and `g` in a given direction `v`. -/
 theorem integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
