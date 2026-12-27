@@ -31,9 +31,10 @@ Hermitian forms, one of which is positive definite, can be diagonalized simultan
 
 ## Implementation notes
 
-Conjugating by the inverse of `CFC.sqrt A` turns `A` into the identity. The resulting congruence
-of `B` is again Hermitian, so `Matrix.IsHermitian.spectral_theorem` diagonalizes it by a unitary
-matrix, and the two changes of basis compose.
+Write `A = S * S` with `S` self-adjoint and invertible. Conjugating by the inverse of `S` turns `A`
+into the identity. The resulting congruence of `B` is again Hermitian, so
+`Matrix.IsHermitian.spectral_theorem` diagonalizes it by a unitary matrix, and the two changes of
+basis compose.
 -/
 
 @[expose] public section
@@ -50,40 +51,32 @@ is Hermitian, then some matrix `P` satisfies `Pᴴ * A * P = 1` and takes `B` to
 with real entries by congruence. -/
 theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA : A.PosDef)
     (hB : B.IsHermitian) :
-    ∃ P : Matrix n n 𝕜, Pᴴ * A * P = 1 ∧
-      ∃ d : n → ℝ, Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d) := by
-  -- The square root of `A` is positive definite, hence invertible, and conjugating by its
-  -- inverse turns `A` into the identity.
-  set S : Matrix n n 𝕜 := CFC.sqrt A
-  have hS : S.PosDef := isStrictlyPositive_iff_posDef.mp <| by cfc_tac
-  have hdetS : IsUnit S.det := isUnit_iff_isUnit_det _ |>.mp hS.isUnit
-  have hSS : S * S = A := CFC.sqrt_mul_sqrt_self A hA.posSemidef.nonneg
+    ∃ (P : Matrix n n 𝕜) (d : n → ℝ), Pᴴ * A * P = 1 ∧
+      Pᴴ * B * P = diagonal (RCLike.ofReal ∘ d) := by
+  -- Write `A = S * S` with `S` self-adjoint and invertible. Conjugating by the inverse of `S`
+  -- turns `A` into the identity.
+  have ⟨S, hSU, hSA, hSS⟩ :=
+    CStarAlgebra.isStrictlyPositive_iff_exists_isUnit_and_isSelfAdjoint_and_eq_mul_self.mp
+      hA.isStrictlyPositive
+  have : Invertible S := hSU.invertible
   set W : Matrix n n 𝕜 := S⁻¹ with hWdef
-  have hWh : Wᴴ = W := by rw [hWdef, conjTranspose_nonsing_inv, hS.1]
-  have hWA : W * A * Wᴴ = 1 := by
-    rw [hWh, hWdef, ← hSS]
-    calc S⁻¹ * (S * S) * S⁻¹ = S⁻¹ * S * (S * S⁻¹) := by simp only [mul_assoc]
-      _ = 1 := by rw [nonsing_inv_mul S hdetS, mul_nonsing_inv S hdetS, mul_one]
+  have hWA : W * A * Wᴴ = 1 := calc
+    W * A * Wᴴ = S⁻¹ * S * (S * S⁻¹) := by simp [hWdef, hSA.isHermitian.inv.eq, hSS]
+    _ = 1 := by simp
   -- The congruence of `B` is Hermitian, so the spectral theorem diagonalizes it.
   have hC : (W * B * Wᴴ).IsHermitian := isHermitian_mul_mul_conjTranspose W hB
-  have hspec := hC.spectral_theorem
   set V : Matrix n n 𝕜 := ↑(hC.eigenvectorUnitary)
-  rw [conjStarAlgAut_apply, star_eq_conjTranspose] at hspec
-  have hV1 : Vᴴ * V = 1 := by
-    rw [← star_eq_conjTranspose]
-    exact Unitary.coe_star_mul_self hC.eigenvectorUnitary
+  have hV1 : Vᴴ * V = 1 := by simp [← star_eq_conjTranspose, V]
   -- `P = Wᴴ * V` diagonalizes both forms at once.
-  refine ⟨Wᴴ * V, ?_, hC.eigenvalues, ?_⟩
-  · calc (Wᴴ * V)ᴴ * A * (Wᴴ * V) = Vᴴ * (W * A * Wᴴ) * V := by
-          simp only [conjTranspose_mul, conjTranspose_conjTranspose, mul_assoc]
-      _ = 1 := by rw [hWA, mul_one, hV1]
-  · calc (Wᴴ * V)ᴴ * B * (Wᴴ * V) = Vᴴ * (W * B * Wᴴ) * V := by
-          simp only [conjTranspose_mul, conjTranspose_conjTranspose, mul_assoc]
-      _ = Vᴴ * (V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * Vᴴ) * V :=
-          congr(Vᴴ * $hspec * V)
-      _ = Vᴴ * V * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * (Vᴴ * V) := by
-          simp only [mul_assoc]
-      _ = diagonal (RCLike.ofReal ∘ hC.eigenvalues) := by rw [hV1, one_mul, mul_one]
+  refine ⟨Wᴴ * V, hC.eigenvalues, ?_, ?_⟩
+  · calc
+      (Wᴴ * V)ᴴ * A * (Wᴴ * V) = Vᴴ * (W * A * Wᴴ) * V := by simp [mul_assoc]
+      _ = 1 := by simp [hWA, hV1]
+  · calc
+      (Wᴴ * V)ᴴ * B * (Wᴴ * V) = Vᴴ * (W * B * Wᴴ) * V := by simp [mul_assoc]
+      _ = (Vᴴ * V) * diagonal (RCLike.ofReal ∘ hC.eigenvalues) * (Vᴴ * V) := by
+        simpa [← mul_assoc, star_eq_conjTranspose] using congr(Vᴴ * $hC.spectral_theorem * V)
+      _ = diagonal (RCLike.ofReal ∘ hC.eigenvalues) := by simp [hV1]
 
 /-- The columns of a simultaneous diagonalizer solve the generalized eigenvalue problem: if
 `Pᴴ * A * P = 1` and `Pᴴ * B * P` is the diagonal matrix `D`, then `B * P = A * P * D`. -/
@@ -126,17 +119,17 @@ Hermitian sesquilinear forms and `A` is positive definite, then some basis is or
 and orthogonal for `B`. -/
 theorem exists_basis_simultaneous_diagonalization {A B : E →ₗ⋆[𝕜] E →ₗ[𝕜] 𝕜}
     (b : Basis n 𝕜 E) (hA : A.IsSymm) (hA_pos : ∀ x, x ≠ 0 → 0 < A x x) (hB : B.IsSymm) :
-    ∃ c : Basis n 𝕜 E, toMatrix₂ c c A = 1 ∧
-      ∃ d : n → ℝ, toMatrix₂ c c B = diagonal (RCLike.ofReal ∘ d) := by
+    ∃ (c : Basis n 𝕜 E) (d : n → ℝ), toMatrix₂ c c A = 1 ∧
+      toMatrix₂ c c B = diagonal (RCLike.ofReal ∘ d) := by
   have hA' : (toMatrix₂ b b A).PosDef := by
     refine posDef_iff_dotProduct_mulVec.mpr
       ⟨(A.isSymm_iff_isHermitian_toMatrix b).mp hA, fun x hx ↦ ?_⟩
     rw [star_dotProduct_toMatrix₂_mulVec]
     exact hA_pos _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
-  obtain ⟨P, hPA, d, hPB⟩ :=
+  obtain ⟨P, d, hPA, hPB⟩ :=
     hA'.exists_simultaneous_diagonalization ((B.isSymm_iff_isHermitian_toMatrix b).mp hB)
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
-  refine ⟨b.map (P.toLinearEquiv b hP), ?_, d, ?_⟩
+  refine ⟨b.map (P.toLinearEquiv b hP), d, ?_, ?_⟩
   · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
       b.toMatrix_map_toLinearEquiv, hPA]
   · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
