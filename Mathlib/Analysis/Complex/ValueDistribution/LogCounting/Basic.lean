@@ -519,6 +519,50 @@ counting function for the poles.
     logCounting (f - fun _ ↦ a₀) ⊤ = logCounting f ⊤ := by
   simpa [sub_eq_add_neg] using! logCounting_add_const hf
 
+open Function.locallyFinsuppWithin in
+/--
+The zeros and poles of a meromorphic function `f` in the open ball `ball 0 ρ`, counted with
+multiplicity, are bounded by the total mass of the divisor `|D|` in the closed ball, where `D` is
+the divisor of `f` on the whole space.
+-/
+theorem finsum_abs_divisor_ball_le_finsum_toClosedBall {ρ : ℝ} (hf : Meromorphic f) :
+    ∑ᶠ z, (|divisor f (ball 0 ρ) z| : ℝ) ≤ ∑ᶠ z, (toClosedBall ρ |divisor f univ| z : ℝ) := by
+  refine finsum_le_finsum ?_ ?_ fun z ↦ ?_
+  · exact hf.meromorphicOn.divisor_ball_support_finite.subset fun z hz ↦ by simpa using hz
+  · exact (finiteSupport (toClosedBall ρ |divisor f univ|) (isCompact_closedBall 0 |ρ|)).subset
+      fun z hz ↦ by simpa using hz
+  · rw [← hf.meromorphicOn.divisor_restrict (subset_univ _), toClosedBall_apply,
+      locallyFinsuppWithin.restrict_apply, locallyFinsuppWithin.restrict_apply]
+    split_ifs with h₁ h₂
+    · simp
+    · exact absurd
+        (ball_subset_closedBall.trans (closedBall_subset_closedBall (le_abs_self ρ)) h₁) h₂
+    · simp
+    · simp
+
+open Function.locallyFinsuppWithin in
+/--
+The zeros and poles of a meromorphic function `f` in `ball 0 ρ`, counted with multiplicity and
+weighted by `log (R / ρ)`, are bounded by the logarithmic counting functions of `f` for the values
+`0` and `⊤` at any larger radius `R`. This is
+`Function.locallyFinsuppWithin.sum_toClosedBall_le_logCounting`, applied to the divisor `|D|`, where
+`D` is the divisor of `f` on the plane.
+-/
+theorem finsum_abs_divisor_ball_mul_log_le [NormedSpace ℂ E] {f : ℂ → E} {ρ R : ℝ}
+    (hf : Meromorphic f) (hρ : 1 ≤ ρ) (hρR : ρ < R) :
+    (∑ᶠ z, (|divisor f (ball 0 ρ) z| : ℝ)) * log (R / ρ)
+      ≤ logCounting f 0 R + logCounting f ⊤ R := by
+  have hlog₀ : 0 ≤ log (R / ρ) := log_nonneg ((one_le_div₀ (by linarith)).2 hρR.le)
+  calc (∑ᶠ z, (|divisor f (ball 0 ρ) z| : ℝ)) * log (R / ρ)
+      ≤ (∑ᶠ z, (toClosedBall ρ |divisor f univ| z : ℝ)) * log (R / ρ) := by
+        gcongr
+        exact finsum_abs_divisor_ball_le_finsum_toClosedBall hf
+    _ ≤ locallyFinsuppWithin.logCounting |divisor f univ| R :=
+        sum_toClosedBall_le_logCounting (abs_nonneg _) hρ hρR
+    _ = logCounting f 0 R + logCounting f ⊤ R := by
+        rw [← posPart_add_negPart (divisor f univ), map_add, logCounting_zero, logCounting_top]
+        rfl
+
 /-!
 ## Behaviour under Arithmetic Operations
 -/

@@ -279,6 +279,19 @@ theorem circleAverage_mono {c : ℂ} {R : ℝ} {f₁ f₂ : ℂ → ℝ} (hf₁ 
   exact fun x _ ↦ by simp [h (circleMap c R x)]
 
 /--
+Circle averages respect inequalities that hold away from a discrete subset of the circle. Compare
+`circleAverage_mono`, which requires the inequality everywhere on the circle.
+-/
+theorem circleAverage_mono_codiscreteWithin {f₁ f₂ : ℂ → ℝ} (hf₁ : CircleIntegrable f₁ c R)
+    (hf₂ : CircleIntegrable f₂ c R) (h : f₁ ≤ᶠ[codiscreteWithin (sphere c |R|)] f₂) (hR : R ≠ 0) :
+    circleAverage f₁ c R ≤ circleAverage f₂ c R := by
+  rw [circleAverage_def, circleAverage_def, smul_eq_mul, smul_eq_mul]
+  gcongr
+  exact intervalIntegral.integral_mono_ae_restrict (by positivity) hf₁ hf₂
+    (ae_restrict_le_codiscreteWithin measurableSet_Icc
+      (codiscreteWithin_mono (subset_univ _) (circleMap_preimage_codiscrete hR h)))
+
+/--
 If `f x` is smaller than `a` on for every point of the circle, then the circle average of `f` is
 smaller than `a`.
 -/

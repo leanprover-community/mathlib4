@@ -527,6 +527,7 @@ variable [AddCommGroup Y]
 
 @[simp] lemma posPart_apply (a : locallyFinsuppWithin U Y) (x : X) : a⁺ x = (a x)⁺ := rfl
 @[simp] lemma negPart_apply (a : locallyFinsuppWithin U Y) (x : X) : a⁻ x = (a x)⁻ := rfl
+@[simp] lemma abs_apply (a : locallyFinsuppWithin U Y) (x : X) : |a| x = |a x| := rfl
 
 end Lattice
 

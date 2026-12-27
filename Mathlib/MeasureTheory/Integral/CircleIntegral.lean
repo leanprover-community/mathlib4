@@ -199,6 +199,13 @@ namespace CircleIntegrable
 variable {f g : ℂ → E} {c : ℂ} {R : ℝ}
 
 /--
+Analogue of `IntervalIntegrable.norm`: If `f` is circle integrable, then so is `‖f ·‖`.
+-/
+@[fun_prop]
+protected theorem norm (hf : CircleIntegrable f c R) : CircleIntegrable (‖f ·‖) c R :=
+  IntervalIntegrable.norm hf
+
+/--
 Analogue of `IntervalIntegrable.abs`: If a real-valued function `f` is circle integrable, then so is
 `|f|`.
 -/
@@ -729,7 +736,7 @@ theorem hasSum_two_pi_I_cauchyPowerSeries_integral {f : ℂ → E} {c : ℂ} {R 
   · simp [norm_smul, abs_of_pos hR, mul_left_comm R, inv_mul_cancel_left₀ hR.ne', mul_comm ‖_‖]
   · exact Eventually.of_forall fun _ _ => (summable_geometric_of_lt_one hwR.1 hwR.2).mul_left _
   · simpa only [tsum_mul_left, tsum_geometric_of_lt_one hwR.1 hwR.2] using
-      hf.norm.mul_continuousOn continuousOn_const
+      (IntervalIntegrable.norm hf).mul_continuousOn continuousOn_const
   · refine Eventually.of_forall fun θ _ => HasSum.const_smul _ ?_
     simp only [smul_smul]
     refine HasSum.smul_const ?_ _

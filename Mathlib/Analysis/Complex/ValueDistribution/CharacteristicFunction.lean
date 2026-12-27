@@ -107,6 +107,20 @@ theorem characteristic_nonneg {r : ℝ} (hr : 1 ≤ r) :
   add_nonneg (proximity_nonneg r) (logCounting_nonneg hr)
 
 /--
+For `1 ≤ r`, the proximity function is bounded by the characteristic function.
+-/
+theorem proximity_le_characteristic {r : ℝ} (hr : 1 ≤ r) :
+    proximity f a r ≤ characteristic f a r :=
+  le_add_of_nonneg_right (logCounting_nonneg hr)
+
+/--
+The logarithmic counting function is bounded by the characteristic function.
+-/
+theorem logCounting_le_characteristic {r : ℝ} :
+    logCounting f a r ≤ characteristic f a r :=
+  le_add_of_nonneg_left (proximity_nonneg r)
+
+/--
 The characteristic function is asymptotically non-negative.
 -/
 theorem characteristic_eventually_nonneg :
