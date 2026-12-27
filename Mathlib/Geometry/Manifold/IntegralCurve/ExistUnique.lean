@@ -109,10 +109,8 @@ theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
   rw [← tangentCoordChange_self (I := I) (x := xₜ) (z := xₜ) (v := v xₜ) hft2,
     ← tangentCoordChange_comp (x := x₀) ⟨⟨hft2, hft1⟩, hft2⟩]
   apply HasFDerivAt.comp_hasDerivAt _ _ h
-  apply HasFDerivWithinAt.hasFDerivAt (s := range I) _ <|
-    mem_nhds_iff.mpr ⟨interior (extChartAt I x₀).target,
-      subset_trans interior_subset (extChartAt_target_subset_range ..),
-      isOpen_interior, hf3⟩
+  apply HasFDerivWithinAt.hasFDerivAt (s := (extChartAt I x₀).target) _ <|
+    mem_interior_iff_mem_nhds.1 hf3
   rw [← (extChartAt I x₀).right_inv hf3']
   exact hasFDerivWithinAt_tangentCoordChange ⟨hft1, hft2⟩
 

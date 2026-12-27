@@ -106,6 +106,7 @@ theorem UniqueMDiffOn.uniqueDiffOn_target_inter (hs : UniqueMDiff[s]) (x : M) :
   (hs.uniqueMDiffOn_target_inter x).uniqueDiffOn
 
 variable [IsManifold I 1 M] in
+@[deprecated UniqueMDiffOn.uniqueDiffOn_target_inter +typeChanged (since := "2026-12-27")]
 theorem UniqueMDiffOn.uniqueDiffWithinAt_range_inter (hs : UniqueMDiff[s]) (x : M) (y : E)
     (hy : y ∈ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s) :
     UniqueDiffWithinAt 𝕜 (range I ∩ (extChartAt I x).symm ⁻¹' s) y := by

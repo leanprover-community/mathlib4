@@ -170,6 +170,10 @@ theorem extend_target_eventuallyEqSet {y : M} (hy : y ∈ f.source) :
 @[deprecated (since := "2026-08-14")]
 alias extend_target_eventuallyEq := extend_target_eventuallyEqSet
 
+theorem uniqueDiffOn_extend_target : UniqueDiffOn 𝕜 (f.extend I).target := by
+  rw [extend_target]
+  exact I.uniqueDiffOn_preimage f.open_target
+
 theorem continuousAt_extend_symm' {x : E} (h : x ∈ (f.extend I).target) :
     ContinuousAt (f.extend I).symm x :=
   (f.continuousAt_symm h.2).comp I.continuous_symm.continuousAt
@@ -322,15 +326,13 @@ lemma _root_.OpenPartialHomeomorph.extend_image_source_inter :
 
 lemma extendCoordChange_source_mem_nhdsWithin {x : E}
     (hx : x ∈ (I.extendCoordChange e e').source) :
-    (I.extendCoordChange e e').source ∈ 𝓝[range I] x := by
-  rw [I.extendCoordChange_source] at hx ⊢
-  obtain ⟨x, hx, rfl⟩ := hx
-  refine I.image_mem_nhdsWithin ?_
-  exact (OpenPartialHomeomorph.open_source _).mem_nhds hx
+    (I.extendCoordChange e e').source ∈ 𝓝[(e.extend I).target] x :=
+  inter_mem self_mem_nhdsWithin <| (e.continuousOn_extend_symm x hx.1).preimage_mem_nhdsWithin <|
+    e'.isOpen_extend_source.mem_nhds hx.2
 
 lemma extendCoordChange_source_mem_nhdsWithin' {x : M} (hxe : x ∈ e.source)
     (hxe' : x ∈ e'.source) :
-    (I.extendCoordChange e e').source ∈ 𝓝[range I] e.extend I x := by
+    (I.extendCoordChange e e').source ∈ 𝓝[(e.extend I).target] e.extend I x := by
   apply extendCoordChange_source_mem_nhdsWithin
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
@@ -353,15 +355,13 @@ lemma contDiffOn_extendCoordChange (he : e ∈ maximalAtlas I n M) (he' : e' ∈
 
 lemma contDiffWithinAt_extendCoordChange (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {x : E} (hx : x ∈ (I.extendCoordChange e e').source) :
-    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (range I) x := by
-  apply (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin
-  rw [I.extendCoordChange_source] at hx ⊢
-  obtain ⟨z, hz, rfl⟩ := hx
-  exact I.image_mem_nhdsWithin ((OpenPartialHomeomorph.open_source _).mem_nhds hz)
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target x :=
+  (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin hx
 
 lemma contDiffWithinAt_extendCoordChange' (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {x : M} (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
-    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (range I) (e.extend I x) := by
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target (e.extend I x) := by
   refine I.contDiffWithinAt_extendCoordChange he he' ?_
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
@@ -424,9 +424,8 @@ theorem extChartAt_target (x : M) :
     (extChartAt I x).target = I.symm ⁻¹' (chartAt H x).target ∩ range I :=
   extend_target _
 
-theorem uniqueDiffOn_extChartAt_target (x : M) : UniqueDiffOn 𝕜 (extChartAt I x).target := by
-  rw [extChartAt_target]
-  exact I.uniqueDiffOn_preimage (chartAt H x).open_target
+theorem uniqueDiffOn_extChartAt_target (x : M) : UniqueDiffOn 𝕜 (extChartAt I x).target :=
+  uniqueDiffOn_extend_target _
 
 theorem uniqueDiffWithinAt_extChartAt_target (x : M) :
     UniqueDiffWithinAt 𝕜 (extChartAt I x).target (extChartAt I x x) :=
@@ -797,7 +796,7 @@ theorem contDiffOn_ext_coord_change [IsManifold I n M] (x x' : M) :
 
 theorem contDiffWithinAt_ext_coord_change [IsManifold I n M] (x x' : M) {y : E}
     (hy : y ∈ ((extChartAt I x').symm ≫ extChartAt I x).source) :
-    ContDiffWithinAt 𝕜 n (extChartAt I x ∘ (extChartAt I x').symm) (range I) y :=
+    ContDiffWithinAt 𝕜 n (extChartAt I x ∘ (extChartAt I x').symm) (extChartAt I x').target y :=
   I.contDiffWithinAt_extendCoordChange (chart_mem_maximalAtlas x') (chart_mem_maximalAtlas x) hy
 
 variable (I I') in

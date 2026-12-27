@@ -54,18 +54,19 @@ theorem uniqueMDiffWithinAt_univ : UniqueMDiffAt[(univ : Set M)] x := by
 
 variable {I}
 
+theorem uniqueMDiffWithinAt_iff {s : Set M} {x : M} :
+    UniqueMDiffAt[s] x ↔
+      UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
+        ((extChartAt I x) x) :=
+  Iff.rfl
+
+@[deprecated uniqueMDiffWithinAt_iff +typeChanged (since := "2026-12-27")]
 theorem uniqueMDiffWithinAt_iff_inter_range {s : Set M} {x : M} :
     UniqueMDiffAt[s] x ↔
       UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ range I)
         ((extChartAt I x) x) :=
   uniqueDiffWithinAt_congr <|
     nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
-
-theorem uniqueMDiffWithinAt_iff {s : Set M} {x : M} :
-    UniqueMDiffAt[s] x ↔
-      UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
-        ((extChartAt I x) x) :=
-  Iff.rfl
 
 nonrec theorem UniqueMDiffWithinAt.mono_nhds {s t : Set M} {x : M} (hs : UniqueMDiffAt[s] x)
     (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x := by

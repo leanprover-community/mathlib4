@@ -498,14 +498,30 @@ lemma contMDiff_equivTangentBundleProd_symm :
   product is the product of the derivatives), and writing down things.
   -/
   rintro ⟨a, b⟩
-  have U w w' : UniqueDiffWithinAt 𝕜 (Set.range (Prod.map I I')) (I w, I' w') := by
-    simp only [range_prodMap]
-    apply UniqueDiffWithinAt.prod
-    · exact ModelWithCorners.uniqueDiffWithinAt_image I
-    · exact ModelWithCorners.uniqueDiffWithinAt_image I'
+  -- near `(a, b)`, the map read in the target chart is the product of the maps
+  -- `TM → TM` and `TM' → TM'` read in the target charts
+  have key (p : TangentBundle I M × TangentBundle I' M') (h₁ : p.1.proj ∈ (chartAt H a.proj).source)
+      (h₂ : p.2.proj ∈ (chartAt H' b.proj).source) :
+      (trivializationAt (E × E') (TangentSpace (I.prod I')) (a.proj, b.proj)
+          ((equivTangentBundleProd I M I' M').symm p)).2 =
+        ((trivializationAt E (TangentSpace I) a.proj p.1).2,
+          (trivializationAt E' (TangentSpace I') b.proj p.2).2) := by
+    have H₁ := hasFDerivWithinAt_tangentCoordChange (I := I) (x := p.1.proj) (y := a.proj)
+      ⟨mem_extChartAt_source _, by rwa [extChartAt_source]⟩
+    have H₂ := hasFDerivWithinAt_tangentCoordChange (I := I') (x := p.2.proj) (y := b.proj)
+      ⟨mem_extChartAt_source _, by rwa [extChartAt_source]⟩
+    have := ((H₁.mono (fst_image_prod_subset _ _)).prodMap (p := (_, _))
+      (H₂.mono (snd_image_prod_subset _ _))).fderivWithin <|
+      (uniqueDiffWithinAt_extChartAt_target p.1.proj).prod
+        (uniqueDiffWithinAt_extChartAt_target p.2.proj)
+    change fderivWithin 𝕜 (extChartAt (I.prod I') (a.proj, b.proj) ∘
+        (extChartAt (I.prod I') (p.1.proj, p.2.proj)).symm)
+      (extChartAt (I.prod I') (p.1.proj, p.2.proj)).target
+      (extChartAt (I.prod I') (p.1.proj, p.2.proj) (p.1.proj, p.2.proj)) (p.1.snd, p.2.snd) = _
+    rw [extChartAt_prod, extChartAt_prod]
+    exact congr($this (p.1.snd, p.2.snd))
+  have hsource := chart_source_mem_nhds (ModelProd (ModelProd H E) (ModelProd H' E')) (a, b)
   rw [contMDiffAt_totalSpace_iff]
-  simp only [equivTangentBundleProd, TangentBundle.trivializationAt_apply, mfld_simps,
-    Equiv.coe_fn_symm_mk]
   refine ⟨?_, (contMDiffAt_prod_module_iff _).2 ⟨?_, ?_⟩⟩
   · exact (contMDiffAt_proj (TangentSpace I)).prodMap (contMDiffAt_proj (TangentSpace I'))
   · /- check that the composition with the first projection in the target chart is smooth.
@@ -514,78 +530,20 @@ lemma contMDiff_equivTangentBundleProd_symm :
     have smooth_pM : CMDiffAt n (Prod.fst : TangentBundle I M × TangentBundle I' M' → _) (a, b) :=
       contMDiffAt_fst
     apply (contMDiffAt_totalSpace_iff.1 smooth_pM).2.congr_of_eventuallyEq
-    filter_upwards [chart_source_mem_nhds (ModelProd (ModelProd H E) (ModelProd H' E')) (a, b)]
-      with p hp
-    -- now we have to check that the original map coincides locally with `pM` read in target chart.
+    filter_upwards [hsource] with p hp
     simp only [prodChartedSpace_chartAt, OpenPartialHomeomorph.prod_toPartialHomeomorph,
       PartialEquiv.prod_source, mem_prod, TangentBundle.mem_chart_source_iff] at hp
-    let φ (x : E) := I ((chartAt H a.proj) ((chartAt H p.1.proj).symm (I.symm x)))
-    have D0 : DifferentiableWithinAt 𝕜 φ (Set.range I) (I ((chartAt H p.1.proj) p.1.proj)) := by
-      apply ContDiffWithinAt.differentiableWithinAt _ one_ne_zero
-      apply contDiffWithinAt_ext_coord_change
-      simp [hp.1]
-    have D (w : TangentBundle I' M') :
-        DifferentiableWithinAt 𝕜 (φ ∘ (Prod.fst : E × E' → E)) (Set.range (Prod.map ↑I ↑I'))
-        (I ((chartAt H p.1.proj) p.1.proj), I' ((chartAt H' w.proj) w.proj)) :=
-      DifferentiableWithinAt.comp (t := Set.range I) _ (by exact D0)
-        differentiableWithinAt_fst (by simp [mapsTo_fst_prod])
-    simp only [comp_def, comp_apply]
-    rw [DifferentiableWithinAt.fderivWithin_prodMk (by exact D _) ?_ (U _ _)]; swap
-    · let φ' (x : E') := I' ((chartAt H' b.proj) ((chartAt H' p.2.proj).symm (I'.symm x)))
-      have D0' : DifferentiableWithinAt 𝕜 φ' (Set.range I')
-          (I' ((chartAt H' p.2.proj) p.2.proj)) := by
-        apply ContDiffWithinAt.differentiableWithinAt _ one_ne_zero
-        apply contDiffWithinAt_ext_coord_change
-        simp [hp.2]
-      have D' : DifferentiableWithinAt 𝕜 (φ' ∘ Prod.snd) (Set.range (Prod.map I I'))
-          (I ((chartAt H p.1.proj) p.1.proj), I' ((chartAt H' p.2.proj) p.2.proj)) :=
-        DifferentiableWithinAt.comp (t := Set.range I') _ (by exact D0')
-          differentiableWithinAt_snd (by simp [mapsTo_snd_prod])
-      exact D'
-    simp only [TangentBundle.trivializationAt_apply, mfld_simps]
-    change fderivWithin 𝕜 (φ ∘ Prod.fst) _ _ _ = fderivWithin 𝕜 φ _ _ _
-    rw [range_prodMap] at U
-    rw [fderivWithin_comp _ (by exact D0) differentiableWithinAt_fst mapsTo_fst_prod (U _ _)]
-    simp [fderivWithin_fst, U]
+    exact congr(($(key p hp.1 hp.2)).1)
   · /- check that the composition with the second projection in the target chart is smooth.
     For this, we check that it coincides locally with the projection `pM' : TM × TM' → TM'` read in
     the target chart, which is obviously smooth. -/
     have smooth_pM' : CMDiffAt n (Prod.snd : TangentBundle I M × TangentBundle I' M' → _) (a, b) :=
       contMDiffAt_snd
     apply (contMDiffAt_totalSpace_iff.1 smooth_pM').2.congr_of_eventuallyEq
-    filter_upwards [chart_source_mem_nhds (ModelProd (ModelProd H E) (ModelProd H' E')) (a, b)]
-      with p hp
-    -- now we have to check that the original map coincides locally with `pM'` read in target chart.
+    filter_upwards [hsource] with p hp
     simp only [prodChartedSpace_chartAt, OpenPartialHomeomorph.prod_toPartialHomeomorph,
       PartialEquiv.prod_source, mem_prod, TangentBundle.mem_chart_source_iff] at hp
-    let φ (x : E') := I' ((chartAt H' b.proj) ((chartAt H' p.2.proj).symm (I'.symm x)))
-    have D0 : DifferentiableWithinAt 𝕜 φ (Set.range I') (I' ((chartAt H' p.2.proj) p.2.proj)) := by
-      apply ContDiffWithinAt.differentiableWithinAt _ one_ne_zero
-      apply contDiffWithinAt_ext_coord_change
-      simp [hp.2]
-    have D (w : TangentBundle I M) :
-        DifferentiableWithinAt 𝕜 (φ ∘ (Prod.snd : E × E' → E')) (Set.range (Prod.map ↑I ↑I'))
-        (I ((chartAt H w.proj) w.proj), I' ((chartAt H' p.2.proj) p.2.proj)) :=
-      DifferentiableWithinAt.comp (t := Set.range I') _ (by exact D0)
-        differentiableWithinAt_snd (by simp [mapsTo_snd_prod])
-    simp only [comp_def, comp_apply]
-    rw [DifferentiableWithinAt.fderivWithin_prodMk ?_ (by exact D _) (U _ _)]; swap
-    · let φ' (x : E) := I ((chartAt H a.proj) ((chartAt H p.1.proj).symm (I.symm x)))
-      have D0' : DifferentiableWithinAt 𝕜 φ' (Set.range I)
-          (I ((chartAt H p.1.proj) p.1.proj)) := by
-        apply ContDiffWithinAt.differentiableWithinAt _ one_ne_zero
-        apply contDiffWithinAt_ext_coord_change
-        simp [hp.1]
-      have D' : DifferentiableWithinAt 𝕜 (φ' ∘ Prod.fst) (Set.range (Prod.map I I'))
-          (I ((chartAt H p.1.proj) p.1.proj), I' ((chartAt H' p.2.proj) p.2.proj)) :=
-        DifferentiableWithinAt.comp (t := Set.range I) _ (by exact D0')
-          differentiableWithinAt_fst (by simp [mapsTo_fst_prod])
-      exact D'
-    simp only [TangentBundle.trivializationAt_apply, mfld_simps]
-    change fderivWithin 𝕜 (φ ∘ Prod.snd) _ _ _ = fderivWithin 𝕜 φ _ _ _
-    rw [range_prodMap] at U
-    rw [fderivWithin_comp _ (by exact D0) differentiableWithinAt_snd mapsTo_snd_prod (U _ _)]
-    simp [fderivWithin_snd, U]
+    exact congr(($(key p hp.1 hp.2)).2)
 
 end EquivTangentBundleProd
 

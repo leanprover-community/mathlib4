@@ -59,15 +59,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω} {E : Type*
 the maximal atlas is `C^n` on its source. -/
 theorem contDiffOn_fderiv_coord_change {e e' : OpenPartialHomeomorph M H}
     (he : e ∈ maximalAtlas I (n + 1) M) (he' : e' ∈ maximalAtlas I (n + 1) M) :
-    ContDiffOn 𝕜 n (fderivWithin 𝕜 (e'.extend I ∘ (e.extend I).symm) (range I))
-      ((e.extend I).symm ≫ e'.extend I).source := by
-  have h : ((e.extend I).symm ≫ e'.extend I).source ⊆ range I := by
-    refine I.extendCoordChange_source.trans_subset ?_; apply image_subset_range
-  intro x hx
-  refine (ContDiffWithinAt.fderivWithin_right ?_ I.uniqueDiffOn le_rfl
-    <| h hx).mono h
-  refine (I.contDiffOn_extendCoordChange he he' x hx).mono_of_mem_nhdsWithin ?_
-  exact I.extendCoordChange_source_mem_nhdsWithin hx
+    ContDiffOn 𝕜 n (fderivWithin 𝕜 (e'.extend I ∘ (e.extend I).symm) (e.extend I).target)
+      ((e.extend I).symm ≫ e'.extend I).source := fun _x hx ↦
+  ((I.contDiffWithinAt_extendCoordChange he he' hx).fderivWithin_right
+    e.uniqueDiffOn_extend_target le_rfl hx.1).mono inter_subset_left
 
 omit [ChartedSpace H M] in
 /-- For a point in the source of a chart, the derivative of a function within the target of the
@@ -105,38 +100,38 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
     fderivWithin 𝕜 ((chartAt H j).extend I ∘ ((chartAt H i).extend I).symm)
       ((chartAt H i).extend I).target ((chartAt H i).extend I x)
   coordChange_self i x hx v := by
-    rw [fderivWithin_extend_target_eq_range hx, Filter.EventuallyEq.fderivWithin_eq,
-      fderivWithin_fun_id, ContinuousLinearMap.id_apply]
-    · exact I.uniqueDiffWithinAt_image
-    · filter_upwards [(chartAt H i).extend_target_mem_nhdsWithin hx] with y hy
-      exact ((chartAt H i).extend I).right_inv hy
-    · simp_rw [Function.comp_apply, (chartAt H i).extend_left_inv hx]
+    have hx' := ((chartAt H i).extend I).map_source (by rwa [(chartAt H i).extend_source])
+    refine congr($(fderivWithin_congr' (fun y hy ↦ ((chartAt H i).extend I).right_inv hy) hx') v)
+      |>.trans ?_
+    rw [fderivWithin_fun_id ((chartAt H i).uniqueDiffOn_extend_target _ hx'),
+      ContinuousLinearMap.id_apply]
   continuousOn_coordChange i j := by
     have : IsManifold I (0 + 1) M := by simpa
-    refine ((contDiffOn_fderiv_coord_change (n := 0) (chart_mem_maximalAtlas i)
+    refine (contDiffOn_fderiv_coord_change (n := 0) (chart_mem_maximalAtlas i)
       (chart_mem_maximalAtlas j)).continuousOn.comp
-      ((chartAt H i).continuousOn_extend.mono ?_) ?_).congr
-      fun x hx ↦ fderivWithin_extend_target_eq_range hx.1 _
+      ((chartAt H i).continuousOn_extend.mono ?_) ?_
     · rw [(chartAt H i).extend_source]; exact inter_subset_left
     exact .of_image_subset ((chartAt H i).extend_image_source_inter (chartAt H j)).subset
   coordChange_comp := by
-    have : IsManifold I (0 + 1) M := by simpa
     rintro i j k x ⟨⟨hxi, hxj⟩, hxk⟩ v
-    rw [fderivWithin_extend_target_eq_range hxi, fderivWithin_extend_target_eq_range hxj,
-      fderivWithin_extend_target_eq_range hxi, fderivWithin_fderivWithin,
-      Filter.EventuallyEq.fderivWithin_eq]
-    · have := (chartAt H i).extend_preimage_mem_nhds (I := I) hxi
-        ((chartAt H j).extend_source_mem_nhds (I := I) hxj)
-      filter_upwards [nhdsWithin_le_nhds this] with y hy
-      simp_rw [Function.comp_apply, ((chartAt H j).extend I).left_inv hy]
-    · simp_rw [Function.comp_apply, (chartAt H i).extend_left_inv hxi,
-        (chartAt H j).extend_left_inv hxj]
+    -- The coordinate change from `i` to `j` maps its source `s` to the target of the chart at `j`,
+    -- so we use `s` instead of the target of the chart at `i`.
+    set s := (I.extendCoordChange (chartAt H i) (chartAt H j)).source
+    have hxs : (chartAt H i).extend I x ∈ s := by simp [s, hxi, hxj]
+    have hs (f : E → E) : fderivWithin 𝕜 f ((chartAt H i).extend I).target
+        ((chartAt H i).extend I x) = fderivWithin 𝕜 f s ((chartAt H i).extend I x) :=
+      fderivWithin_congr_set <| nhdsWithin_eq_iff_eventuallyEqSet.1 <| le_antisymm
+        (nhdsWithin_le_iff.2 <| I.extendCoordChange_source_mem_nhdsWithin hxs)
+        (nhdsWithin_mono _ inter_subset_left)
+    rw [hs, hs, fderivWithin_fderivWithin]
+    · refine congr($(fderivWithin_congr' (fun y hy ↦ ?_) hxs) v)
+      exact congrArg _ (((chartAt H j).extend I).left_inv hy.2)
     · exact (I.contDiffWithinAt_extendCoordChange' (chart_mem_maximalAtlas j)
         (chart_mem_maximalAtlas k) hxj hxk).differentiableWithinAt one_ne_zero
-    · exact (I.contDiffWithinAt_extendCoordChange' (chart_mem_maximalAtlas i)
-        (chart_mem_maximalAtlas j) hxi hxj).differentiableWithinAt one_ne_zero
-    · intro x _; exact mem_range_self _
-    · exact I.uniqueDiffWithinAt_image
+    · exact (I.contDiffOn_extendCoordChange (chart_mem_maximalAtlas i)
+        (chart_mem_maximalAtlas j)).differentiableOn one_ne_zero _ hxs
+    · exact fun y hy ↦ ((chartAt H j).extend I).map_source hy.2
+    · exact I.uniqueDiffOn_extendCoordChange_source _ hxs
     · rw [Function.comp_apply, (chartAt H i).extend_left_inv hxi]
 
 /-- `simp`-normal form is `tangentBundleCore_localTriv_baseSet`. -/
@@ -190,8 +185,7 @@ lemma tangentCoordChange_comp {w x y z : M} {v : E}
 lemma hasFDerivWithinAt_tangentCoordChange {x y z : M}
     (h : z ∈ (extChartAt I x).source ∩ (extChartAt I y).source) :
     HasFDerivWithinAt ((extChartAt I y) ∘ (extChartAt I x).symm) (tangentCoordChange I x y z)
-      (range I) (extChartAt I x z) := by
-  rw [tangentCoordChange_eq_range h.1]
+      (extChartAt I x).target (extChartAt I x z) := by
   have h' : extChartAt I x z ∈ ((extChartAt I x).symm ≫ (extChartAt I y)).source := by
     rw [PartialEquiv.trans_source'', PartialEquiv.symm_symm, PartialEquiv.symm_target]
     exact mem_image_of_mem _ h
@@ -257,8 +251,7 @@ theorem trivializationAt_baseSet (x : M) :
 theorem trivializationAt_apply (x : M) (z : TM) :
     trivializationAt E (TangentSpace I) x z =
       (z.proj, fderivWithin 𝕜 ((chartAt H x).extend I ∘ ((chartAt H z.proj).extend I).symm)
-        (range I) ((chartAt H z.proj).extend I z.proj) z.snd) := by
-  rw [← fderivWithin_extend_target_eq_range (mem_chart_source H z.proj)]
+        ((chartAt H z.proj).extend I).target ((chartAt H z.proj).extend I z.proj) z.snd) :=
   rfl
 
 @[simp, mfld_simps]
@@ -350,11 +343,8 @@ lemma tangentBundleCore.isContMDiff [h : IsManifold I (n + 1) M] :
   · refine ((contDiffOn_fderiv_coord_change (I := I) (chart_mem_maximalAtlas i)
       (chart_mem_maximalAtlas j)).congr fun x hx => ?_).mono ?_
     · rw [PartialEquiv.trans_source'] at hx
-      have hx' : ((chartAt H i).extend I).symm x ∈ (chartAt H i).source := by
-        rw [← (chartAt H i).extend_source (I := I)]
-        exact ((chartAt H i).extend I).map_target hx.1
       rw [Function.comp_apply, tangentBundleCore_coordChange,
-        fderivWithin_extend_target_eq_range hx', ((chartAt H i).extend I).right_inv hx.1]
+        ((chartAt H i).extend I).right_inv hx.1]
     · exact ((chartAt H i).extend_image_source_inter (chartAt H j)).subset
   · apply inter_subset_left
 
