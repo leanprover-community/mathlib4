@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import Mathlib.Analysis.Complex.Schwarz
 public import Mathlib.Analysis.Complex.UnitDisc.Manifold
+public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.SimpleRing.Principal
@@ -23,6 +24,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Complex.Hurwitz
+import Mathlib.Analysis.Complex.InjOn
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.UniformSpace.Ascoli
 
@@ -32,10 +34,17 @@ import Mathlib.Topology.UniformSpace.Ascoli
 This file contains a proof of the *Riemann mapping theorem*:
 if `U` is an open simply connected domain in `ℂ`, and it is not the whole plane,
 then it is biholomorphically equivalent to the unit disc.
+
+## Main results
+
+* `Complex.exists_bijOn_unitBall_map_eq_zero`: there exists a function `f : ℂ → ℂ`
+  that is analytic on `U` and maps it bijectively onto the unit disc.
+* `Complex.exists_diffeomorph_unitDisc_map_eq_zero`: a version for `U : Opens ℂ`
+  that gives an analytic diffeomorphism between `U` and `Complex.UnitDisc`.
 -/
 
-open Set Metric Function Filter
-open scoped Manifold MatrixGroups Pointwise Topology Uniformity
+open Set Metric Function Filter TopologicalSpace
+open scoped ContDiff Manifold MatrixGroups Pointwise Topology Uniformity
 
 namespace Complex
 
@@ -458,6 +467,35 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
     UnitDisc.mdifferentiableOn_iff_differentiableOn_coe_comp.mp hdg, ?_, by simpa [F] using hg₀⟩
   rw [← norm_pos_iff]
   exact (norm_nonneg _).trans_lt hg_lt
+
+/-- *Riemann mapping theorem*, diffeomorphism version:
+if `U` is an open simply connected subset of `ℂ` which is not the whole plane and `x₀ ∈ U`,
+then there exists an analytic diffeomorphism between `U` and the unit disc that sends `x₀` to zero.
+
+See also `exists_bijOn_unitBall_map_eq_zero` for a version about functions `ℂ → ℂ`. -/
+theorem exists_diffeomorph_unitDisc_map_eq_zero {U : Opens ℂ} [SimplyConnectedSpace U]
+    (hU : U ≠ ⊤) (x₀ : U) : ∃ Φ : U ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯ UnitDisc, Φ x₀ = 0 := by
+  obtain ⟨f, hfa, hbij, hf₀⟩ := exists_bijOn_unitBall_map_eq_zero U.isOpen
+    (show IsSimplyConnected (U : Set ℂ) from ‹_›) (by simpa using hU) x₀.property
+  have hfd : DifferentiableOn ℂ f U := hfa.differentiableOn
+  have hw (w : UnitDisc) : (w : ℂ) ∈ ball (0 : ℂ) 1 := by simpa using w.norm_lt_one
+  have hright : RightInvOn (invFunOn f U) f (ball 0 1) := hbij.surjOn.rightInvOn_invFunOn
+  have hmaps : MapsTo (invFunOn f U) (ball 0 1) U := hbij.surjOn.mapsTo_invFunOn
+  set F : U → UnitDisc := fun x ↦ .mk (f x) (by simpa using hbij.mapsTo x.property)
+  refine ⟨{
+    toFun := F
+    invFun w := ⟨invFunOn f U w, hmaps (hw w)⟩
+    left_inv x := Subtype.ext <| by simpa [F] using hbij.injOn.leftInvOn_invFunOn x.property
+    right_inv w := UnitDisc.coe_injective <| by simpa [F] using hright (hw w)
+    contMDiff_toFun := UnitDisc.contMDiff_coe_comp_iff.mp fun x ↦ contMDiffAt_subtype_iff.mpr
+      (hfd.analyticAt (U.isOpen.mem_nhds x.property)).contDiffAt.contMDiffAt
+    contMDiff_invFun w := ?_ }, ?_⟩
+  · refine (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff _ _ _).mp ?_
+    have := hfd.analyticAt_invFunOn U.isOpen hbij.injOn (hmaps (hw w))
+    rw [hright (hw w)] at this
+    exact this.contDiffAt.contMDiffAt.comp w (UnitDisc.contMDiff_coe w)
+  · change F x₀ = 0
+    simp [F, hf₀]
 
 end
 
