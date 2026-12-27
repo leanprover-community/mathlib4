@@ -69,7 +69,7 @@ theorem uniqueMDiffWithinAt_iff {s : Set M} {x : M} :
 
 nonrec theorem UniqueMDiffWithinAt.mono_nhds {s t : Set M} {x : M} (hs : UniqueMDiffAt[s] x)
     (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x := by
-  rw [uniqueMDiffWithinAt_iff_inter_range] at hs ⊢
+  rw [uniqueMDiffWithinAt_iff] at hs ⊢
   exact hs.mono_nhds <| by simpa only [← map_extChartAt_nhdsWithin] using Filter.map_mono ht
 
 theorem UniqueMDiffWithinAt.mono_of_mem_nhdsWithin {s t : Set M} {x : M}
@@ -193,10 +193,8 @@ theorem mdifferentiableWithinAt_iff_target_inter' :
             (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source))
           (extChartAt I x x) := by
   rw [mdifferentiableWithinAt_iff]
-  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds <|
-    (nhdsWithin_eq_iff_eventuallyEqSet.2
-      extChartAt_symm_preimage_inter_target_eventuallyEqSet).trans
-      hc.nhdsWithin_extChartAt_symm_preimage_inter_range
+  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds
+    hc.nhdsWithin_extChartAt_symm_preimage_inter_target
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in the corresponding extended chart in the target. -/

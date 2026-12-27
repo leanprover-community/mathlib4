@@ -274,7 +274,7 @@ theorem nhds_basis_tsupport :
   have :
     (𝓝 c).HasBasis (fun _ : SmoothBumpFunction I c => True) fun f =>
       (extChartAt I c).symm '' (closedBall (extChartAt I c c) f.rOut ∩ range I) := by
-    rw [← map_extChartAt_symm_nhdsWithin_range (I := I) c]
+    rw [← map_extChartAt_symm_nhdsWithin_target (I := I) c, nhdsWithin_extChartAt_target_eq]
     exact nhdsWithin_range_basis.map _
   exact this.to_hasBasis' (fun f _ => ⟨f, trivial, f.tsupport_subset_symm_image_closedBall⟩)
     fun f _ => f.tsupport_mem_nhds

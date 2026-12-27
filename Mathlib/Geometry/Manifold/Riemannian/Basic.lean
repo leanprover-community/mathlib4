@@ -341,7 +341,7 @@ lemma eventually_riemannianEDist_le_edist_extChartAt (x : M) :
   -- pull this set inside `M`: this is the set where we will get the estimate.
   have A : (extChartAt I x) ⁻¹' (ball (extChartAt I x x) r ∩ range I) ∈ 𝓝 x := by
     apply extChartAt_preimage_mem_nhds_of_mem_nhdsWithin (by simp)
-    rw [inter_comm]
+    rw [nhdsWithin_extChartAt_target_eq, inter_comm]
     exact inter_mem_nhdsWithin _ (ball_mem_nhds _ r_pos)
   -- consider `y` in this good set. Let `η` be the segment in the extended chart, and
   -- `γ` its composition with `(extChartAt x).symm`.

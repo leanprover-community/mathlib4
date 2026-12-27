@@ -375,8 +375,7 @@ theorem OpenPartialHomeomorph.contMDiffWithinAt_writtenInExtend_iff {y : M}
   rw [contMDiffWithinAt_iff_of_mem_maximalAtlas hφ hψ hy hgy]
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun h ↦ ?_⟩
   · rw [← φ.continuousWithinAt_writtenInExtend_iff (I := I) (I' := J) hy hgy hmaps]
-    exact (continuousWithinAt_congr_set <| .inter .rfl (φ.extend_target_eventuallyEqSet hy)).1
-      h.continuousWithinAt
+    exact h.continuousWithinAt
   · rwa [← contMDiffWithinAt_iff_contDiffWithinAt]
   · rw [contMDiffWithinAt_iff_contDiffWithinAt]
     exact h.2

@@ -282,8 +282,7 @@ theorem contMDiffWithinAt_iff' :
           (extChartAt I x x) := by
   rw [contMDiffWithinAt_iff]
   exact and_congr_right fun hc => contDiffWithinAt_congr_set
-    (extChartAt_symm_preimage_inter_target_eventuallyEqSet.trans
-      hc.extChartAt_symm_preimage_inter_range_eventuallyEqSet)
+    hc.extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
 /-- One can reformulate being `Cⁿ` within a set at a point as continuity within this set at this
 point, and being `Cⁿ` in the corresponding extended chart in the target. -/
@@ -826,7 +825,7 @@ theorem contMDiffWithinAt_iff_contMDiffOn_nhds
   -- Then `(extChartAt I x).symm '' v` is the neighborhood we are looking for.
   refine ⟨(extChartAt I x).symm '' v, ?_, ?_⟩
   · rw [← map_extChartAt_symm_nhdsWithin (I := I),
-      h.continuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_range (I := I) (I' := I')]
+      h.continuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_target (I := I) (I' := I')]
     exact image_mem_map hmem
   · have hv₁ : (extChartAt I x).symm '' v ⊆ (extChartAt I x).source :=
       image_subset_iff.2 fun y hy ↦ (extChartAt I x).map_target (hsub hy).1
