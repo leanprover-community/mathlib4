@@ -16,7 +16,7 @@ import Mathlib.Analysis.LocallyConvex.Separation
 /-!
 # Affine diameters of compact convex sets
 
-An *affine diameter* of a compact convex set `K` with nonempty interior is a segment `[x, y]` with
+An _affine diameter_ of a compact convex set `K` with nonempty interior is a segment `[x, y]` with
 `x, y ∈ K` such that `K` has two distinct parallel supporting hyperplanes, one through `x` and one
 through `y`. We state this using a nonzero continuous linear functional `f` that attains its
 maximum on `K` at `x` and its minimum on `K` at `y`. The hyperplanes are then the level sets
@@ -32,7 +32,7 @@ they are distinct because `f` is not constant on a set with nonempty interior.
 
 ## References
 
-* [V. Soltan, *Affine diameters of convex bodies—a survey*][soltan2005]
+* {cite "soltan2005"}[V. Soltan, _Affine diameters of convex bodies—a survey_]
 -/
 
 public section
