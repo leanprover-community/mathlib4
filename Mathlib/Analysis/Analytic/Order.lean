@@ -390,6 +390,21 @@ theorem AnalyticAt.analyticOrderNatAt_sub_eq_one_iff (hf : AnalyticAt 𝕜 f z�
     analyticOrderNatAt (f · - f z₀) z₀ = 1 ↔ deriv f z₀ ≠ 0 := by
   simp [(hf.fun_sub analyticAt_const).analyticOrderNatAt_eq_one_iff]
 
+theorem AnalyticAt.analyticOrderNatAt_sub_le_one_iff (hf : AnalyticAt 𝕜 f z₀)
+    (hf_top : analyticOrderAt (f · - f z₀) z₀ ≠ ⊤) :
+    analyticOrderNatAt (f · - f z₀) z₀ ≤ 1 ↔ deriv f z₀ ≠ 0 := by
+  refine ⟨fun h ↦ ?_, fun h ↦ (hf.analyticOrderNatAt_sub_eq_one_iff.mpr h).le⟩
+  rw [Nat.le_one_iff_eq_zero_or_eq_one, hf.analyticOrderNatAt_sub_eq_one_iff] at h
+  simpa [analyticOrderNatAt, hf_top, (hf.fun_sub analyticAt_const).analyticOrderAt_eq_zero] using h
+
+theorem AnalyticAt.analyticOrderAt_sub_le_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderAt (f · - f z₀) z₀ ≤ 1 ↔ deriv f z₀ ≠ 0 := by
+  refine ⟨fun h ↦ ?_, fun h ↦ (hf.analyticOrderAt_sub_eq_one_iff.mpr h).le⟩
+  rw [← hf.analyticOrderNatAt_sub_le_one_iff, analyticOrderNatAt]
+  · exact ENat.toNat_le_of_le_natCast h
+  · grw [h]
+    exact ENat.one_ne_top
+
 @[deprecated AnalyticAt.analyticOrderAt_sub_eq_one_iff +typeChanged (since := "2026-12-26")]
 theorem AnalyticAt.analyticOrderAt_sub_eq_one_of_deriv_ne_zero {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
     (hf' : deriv f x ≠ 0) : analyticOrderAt (f · - f x) x = 1 :=

@@ -34,20 +34,16 @@ variable {f : ℂ → ℂ} {U : Set ℂ} {z : ℂ}
 then its derivative at `z` is not zero. -/
 theorem AnalyticAt.deriv_ne_zero_of_injOn (hf : AnalyticAt ℂ f z) (hU : U ∈ 𝓝 z)
     (hinj : InjOn f U) : deriv f z ≠ 0 := by
-  have hord : analyticOrderAt (f · - f z) z ≠ ⊤ := by
-    rw [ne_eq, analyticOrderAt_eq_top]
-    intro h
-    obtain ⟨w, ⟨hw, hwU⟩, hne⟩ := (((h.and hU).filter_mono nhdsWithin_le_nhds).and
-      (eventually_mem_nhdsWithin (a := z) (s := {z}ᶜ))).exists
-    exact hne (hinj hwU (mem_of_mem_nhds hU) (sub_eq_zero.mp hw))
-  obtain ⟨V, hV, hVf⟩ := hf.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt
-  obtain ⟨y, hfin, hy, -⟩ := (hVf (V ∩ U) (inter_mem hV hU) inter_subset_left).exists
-  have hle : analyticOrderAt (f · - f z) z ≤ 1 := by
-    rw [← Nat.cast_analyticOrderNatAt hord, ← hy, Nat.cast_le_one, ncard_le_one hfin]
+  rw [← hf.analyticOrderNatAt_sub_le_one_iff]
+  · obtain ⟨V, hV, hVf⟩ := hf.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt
+    obtain ⟨y, hfin, hy, -⟩ := (hVf (V ∩ U) (inter_mem hV hU) inter_subset_left).exists
+    rw [← hy, ncard_le_one hfin]
     exact fun a ha b hb ↦ hinj ha.1.2 hb.1.2 (ha.2.trans hb.2.symm)
-  rw [← hf.deriv.analyticOrderAt_eq_zero, ← nonpos_iff_eq_zero,
-    ← ENat.add_le_add_iff_right ENat.one_ne_top, hf.analyticOrderAt_deriv_add_one, zero_add]
-  exact hle
+  · intro hord
+    simp only [analyticOrderAt_eq_top, sub_eq_zero] at hord
+    obtain ⟨w, hwz, hfwz, hwU⟩ : ∃ w ≠ z, f w = f z ∧ w ∈ U :=
+      (hord.and <| eventually_mem_set.mpr hU).exists_ne
+    exact absurd (hinj hwU (mem_of_mem_nhds hU) hfwz) hwz
 
 /-- If `f` is analytic at `z` and is injective on a neighborhood `U` of `z`,
 then its inverse is analytic at `f z`. -/
@@ -67,5 +63,11 @@ then its inverse is analytic at `f z` for all `z ∈ U`. -/
 theorem DifferentiableOn.analyticAt_invFunOn (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
     (hinj : InjOn f U) (hz : z ∈ U) : AnalyticAt ℂ (invFunOn f U) (f z) :=
   (hf.analyticAt (hU.mem_nhds hz)).analyticAt_invFunOn (hU.mem_nhds hz) hinj
+
+/-- If `f` is complex differentiable and injective on an open set `U`,
+then its inverse is analytic at `f z` for all `z ∈ U`. -/
+theorem DifferentiableOn.analyticOnNhd_invFunOn (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
+    (hinj : InjOn f U) : AnalyticOnNhd ℂ (invFunOn f U) (f '' U) :=
+  forall_mem_image.mpr fun _ ↦ hf.analyticAt_invFunOn hU hinj
 
 end
