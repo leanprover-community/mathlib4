@@ -330,7 +330,7 @@ lemma LocallyIntegrable.integrableOn_of_isBounded {X : Type*} [MeasurableSpace X
   hf.integrableOn_isCompact hs.isCompact_closure |>.mono_set subset_closure
 
 lemma LocallyIntegrable.integrableOn_ball {X : Type*} [MeasurableSpace X]
-    [PseudoMetricSpace X] [ProperSpace X] {f : X → E} {μ : Measure X}
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
     (hf : LocallyIntegrable f μ) {x : X} {r : ℝ} : IntegrableOn f (Metric.ball x r) μ :=
   hf.integrableOn_of_isBounded Metric.isBounded_ball
 
