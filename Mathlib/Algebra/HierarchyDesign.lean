@@ -56,8 +56,7 @@ Instead it is intended as a developer's guide, for contributors wanting to exten
 and an account of the design choices.
 See https://arxiv.org/abs/1910.09336 for an overview of mathlib as a whole,
 with some attention to the algebraic hierarchy and
-https://leanprover-community.github.io/mathlib-overview.html
-for a summary of what is in mathlib today.)
+https://mathlib.org/mathlib-overview.html for a summary of what is in mathlib today.)
 
 ## Instances
 

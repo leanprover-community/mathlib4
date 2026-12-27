@@ -55,7 +55,7 @@ section Sequence
 
 variable {α : Type*} [PartialOrder α] [IsStronglyAtomic α] {b : α}
 
-/-- **Kőnig's infinity lemma** : if each element in a strongly atomic order
+/-- *Kőnig's infinity lemma* : if each element in a strongly atomic order
 is covered by only finitely many others, and `b` is an element with infinitely many things above it,
 then there is a sequence starting with `b` in which each element is covered by the next. -/
 theorem exists_seq_covby_of_forall_covby_finite (hfin : ∀ (a : α), {x | a ⋖ x}.Finite)

@@ -216,16 +216,16 @@ public theorem exists_subalgebra_fg [Smooth A B] :
       A₀.FG ∧ Smooth A₀ B₀ ∧ Nonempty (B ≃ₐ[A] A ⊗[A₀] B₀) := by
   let P := Presentation.ofFinitePresentation A B
   let f : P.Ring →ₐ[A] B := IsScalarTower.toAlgHom _ _ _
-  have hkerf : f.toRingHom.ker = Ideal.span (.range P.relation) :=
+  have hkerf : f.ker = Ideal.span (.range P.relation) :=
     P.span_range_relation_eq_ker.symm
-  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ f.toRingHom.ker ^ 2), hsig⟩ :=
+  obtain ⟨(σ : B →ₐ[A] MvPolynomial _ A ⧸ f.ker ^ 2), hsig⟩ :=
     (FormallySmooth.iff_split_surjection f P.algebraMap_surjective).mp inferInstance
   have (i : _) := Ideal.Quotient.mk_surjective (σ <| P.val i)
   choose h hh using this
   have hdiag : (Ideal.Quotient.mkₐ _ _).comp (aeval h) = σ.comp (aeval P.val) :=
     algHom_ext (by simp [hh])
   have (j : _) :
-      Ideal.Quotient.mk (f.toRingHom.ker ^ 2) (aeval h (P.relation j)) = 0 := by
+      Ideal.Quotient.mk (f.ker ^ 2) (aeval h (P.relation j)) = 0 := by
     suffices ho : σ (aeval P.val (P.relation j)) = 0 by
       convert ho
       congrm $hdiag _
