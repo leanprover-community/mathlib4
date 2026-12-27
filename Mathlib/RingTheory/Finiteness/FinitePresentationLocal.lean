@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 
 import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Algebra.FinitePresentation` is local
 
@@ -120,7 +117,7 @@ lemma of_span_eq_top_target (s : Set S) (hs : Ideal.span (s : Set S) = ⊤)
     obtain ⟨r, hr, hrr⟩ := this
     simp only [f']
     rw [← hrr, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
-    simp_rw +instances [RingHom.coe_coe]
+    simp_rw +instances [AlgHom.coe_toRingHom]
     rw [hg']
     apply h
   exact of_span_eq_top_target_aux f' hf' t ht Ht

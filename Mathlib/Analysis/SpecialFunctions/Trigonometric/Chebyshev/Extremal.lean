@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Tactic.Positivity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chebyshev polynomials over the reals: some extremal properties
 

@@ -9,9 +9,6 @@ public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Order.GameAdd
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Termination of a hydra game
 
@@ -29,7 +26,7 @@ valid "moves" of the game are modelled by the relation `CutExpand r` on `Multise
 `CutExpand r s' s` is true iff `s'` is obtained by removing one head `a ∈ s` and
 adding back an arbitrary multiset `t` of heads such that all `a' ∈ t` satisfy `r a' a`.
 
-We follow the proof by Peter LeFanu Lumsdaine at https://mathoverflow.net/a/229084/3332.
+We follow the proof by Peter LeFanu Lumsdaine at {url}`https://mathoverflow.net/a/229084/3332`.
 
 TODO: formalize the relations corresponding to more powerful (e.g. Kirby–Paris and Buchholz)
 hydras, and prove their well-foundedness.
@@ -109,7 +106,7 @@ theorem cutExpand_iff [DecidableEq α] [Std.Irrefl r] {s' s : Multiset α} :
 theorem not_cutExpand_zero [Std.Irrefl r] (s) : ¬CutExpand r s 0 := by
   classical
   rw [cutExpand_iff]
-  rintro ⟨_, _, _, ⟨⟩, _⟩
+  rintro ⟨-, -, -, ⟨⟩, -⟩
 
 lemma cutExpand_zero {x} : CutExpand r 0 {x} := ⟨0, x, nofun, add_comm 0 _⟩
 
@@ -159,7 +156,7 @@ lemma cutExpand_double_left {a a₁ a₂ b} (h₁ : r a₁ a) (h₂ : r a₂ a) 
 theorem acc_of_singleton [Std.Irrefl r] {s : Multiset α} (hs : ∀ a ∈ s, Acc (CutExpand r) {a}) :
     Acc (CutExpand r) s := by
   induction s using Multiset.induction with
-  | empty => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
+  | zero => exact Acc.intro 0 fun s h ↦ (not_cutExpand_zero s h).elim
   | cons a s ihs =>
     rw [← s.singleton_add a]
     rw [forall_mem_cons] at hs

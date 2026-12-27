@@ -8,9 +8,6 @@ module
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.FieldTheory.SeparableClosure
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois Extensions
 
@@ -18,25 +15,25 @@ In this file we define Galois extensions as extensions which are both separable 
 
 ## Main definitions
 
-- `IsGalois F E` where `E` is an extension of `F`
-- `fixedField H` where `H : Subgroup Gal(E/F)`
-- `fixingSubgroup K` where `K : IntermediateField F E`
-- `intermediateFieldEquivSubgroup` where `E/F` is finite dimensional and Galois
+* `IsGalois F E` where `E` is an extension of `F`
+* `fixedField H` where `H : Subgroup Gal(E/F)`
+* `fixingSubgroup K` where `K : IntermediateField F E`
+* `intermediateFieldEquivSubgroup` where `E/F` is finite dimensional and Galois
 
 ## Main results
 
-- `IntermediateField.fixingSubgroup_fixedField` : If `E/F` is finite dimensional (but not
+* `IntermediateField.fixingSubgroup_fixedField` : If `E/F` is finite dimensional (but not
   necessarily Galois) then `fixingSubgroup (fixedField H) = H`
-- `IsGalois.fixedField_fixingSubgroup`: If `E/F` is finite dimensional and Galois
+* `IsGalois.fixedField_fixingSubgroup`: If `E/F` is finite dimensional and Galois
   then `fixedField (fixingSubgroup K) = K`
 
 Together, these two results prove the Galois correspondence.
 
-- `IsGalois.tfae` : Equivalent characterizations of a Galois extension of finite degree
+* `IsGalois.tfae` : Equivalent characterizations of a Galois extension of finite degree
 
 ## Additional results
 
-- Instances for `Algebra.IsQuadraticExtension`: a quadratic extension is Galois (if separable)
+* Instances for `Algebra.IsQuadraticExtension`: a quadratic extension is Galois (if separable)
   with cyclic and thus abelian Galois group.
 -/
 
@@ -180,7 +177,7 @@ instance isGalois_bot : IsGalois F (⊥ : IntermediateField F E) :=
 
 theorem IsGalois.of_equiv_equiv {M N : Type*} [Field N] [Field M] [Algebra M N]
     [h : IsGalois F E] {f : F ≃+* M} {g : E ≃+* N}
-    (hcomp : (algebraMap M N).comp f = (g : E →+* N).comp (algebraMap F E)) :
+    (hcomp : (algebraMap M N).comp f.toRingHom = g.toRingHom.comp (algebraMap F E)) :
     IsGalois M N :=
   isGalois_iff.mpr ⟨Algebra.IsSeparable.of_equiv_equiv f g hcomp, Normal.of_equiv_equiv hcomp⟩
 
@@ -543,10 +540,10 @@ theorem of_separable_splitting_field_aux [hFE : FiniteDimensional F E] [sp : p.I
       IsScalarTower.algebraMap_eq]
     exact (Polynomial.mem_roots (Polynomial.map_ne_zero h1)).mp hx
   let key_equiv : (K⟮x⟯.restrictScalars F →ₐ[F] E) ≃
-      Σ f : K →ₐ[F] E, @AlgHom K K⟮x⟯ E _ _ _ _ (RingHom.toAlgebra f) := by
+      Σ f : K →ₐ[F] E, @AlgHom K K⟮x⟯ E _ _ _ _ f.toRingHom.toAlgebra := by
     change (K⟮x⟯ →ₐ[F] E) ≃ Σ f : K →ₐ[F] E, _
     exact algHomEquivSigma
-  have : ∀ f : K →ₐ[F] E, Finite (@AlgHom K K⟮x⟯ E _ _ _ _ (RingHom.toAlgebra f)) := fun f => by
+  have : ∀ f : K →ₐ[F] E, Finite (@AlgHom K K⟮x⟯ E _ _ _ _ f.toRingHom.toAlgebra) := fun f => by
     have := Finite.of_equiv _ key_equiv
     apply Finite.of_injective (Sigma.mk f) fun _ _ H => eq_of_heq (Sigma.ext_iff.mp H).2
   have : FiniteDimensional F K := FiniteDimensional.left F K E
@@ -554,7 +551,7 @@ theorem of_separable_splitting_field_aux [hFE : FiniteDimensional F E] [sp : p.I
     Nat.card_eq_fintype_card]
   apply Finset.sum_const_nat
   intro f _
-  rw [← @IntermediateField.card_algHom_adjoin_integral K _ E _ _ x E _ (RingHom.toAlgebra f) h]
+  rw [← @IntermediateField.card_algHom_adjoin_integral K _ E _ _ x E _ f.toRingHom.toAlgebra h]
   · exact Polynomial.Separable.of_dvd ((Polynomial.separable_map (algebraMap F K)).mpr hp) h2
   · apply sp.splits.of_dvd (Polynomial.map_ne_zero h1)
     rwa [← f.comp_algebraMap, ← p.map_map, RingHom.algebraMap_toAlgebra, Polynomial.map_dvd_map']
@@ -695,7 +692,7 @@ theorem map_fixingSubgroup [Normal F E] :
     apply_fun _ using (algebraMap E E').injective
     rw [AlgEquiv.restrictNormal_commutes]
     exact h _ ⟨x, hx, rfl⟩
-  · rintro h _ ⟨x, hx, rfl⟩
+  · rintro h - ⟨x, hx, rfl⟩
     replace h := congr(algebraMap E E' $(show f.restrictNormal E x = x from h x hx))
     rwa [AlgEquiv.restrictNormal_commutes] at h
 

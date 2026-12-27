@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Row- and Column-stochastic matrices
 

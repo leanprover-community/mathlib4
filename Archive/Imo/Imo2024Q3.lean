@@ -14,20 +14,20 @@ public import Mathlib.Tactic.ApplyFun
 /-!
 # IMO 2024 Q3
 
-Let $a_1, a_2, a_3, \ldots$ be an infinite sequence of positive integers, and let $N$ be a
-positive integer. Suppose that, for each $n > N$, $a_n$ is equal to the number of times
-$a_{n-1}$ appears in the list $a_1, a_2, \ldots, a_{n-1}$.
+Let $`a_1, a_2, a_3, \ldots` be an infinite sequence of positive integers, and let `N` be a
+positive integer. Suppose that, for each `n > N`, $`a_n` is equal to the number of times
+$`a_{n-1}` appears in the list $`a_1, a_2, \ldots, a_{n-1}`.
 
-Prove that at least one of the sequences $a_1, a_3, a_5, \ldots$ and $a_2, a_4, a_6, \ldots$
+Prove that at least one of the sequences $`a_1, a_3, a_5, \ldots` and $`a_2, a_4, a_6, \ldots`
 is eventually periodic.
 
 We follow Solution 1 from the
 [official solutions](https://www.imo2024.uk/s/IMO2024-solutions-updated.pdf). We show that
-the positive integers up to some positive integer $k$ (referred to as small numbers) all appear
+the positive integers up to some positive integer `k` (referred to as small numbers) all appear
 infinitely often in the given sequence while all larger positive integers appear only finitely
 often and then that the sequence eventually alternates between small numbers and larger integers.
 A further detailed analysis of the eventual behavior of the sequence ends up showing that the
-sequence of small numbers is eventually periodic with period at most $k$ (in fact exactly $k$).
+sequence of small numbers is eventually periodic with period at most `k` (in fact exactly `k`).
 -/
 
 @[expose] public section
@@ -117,7 +117,7 @@ lemma apply_add_one_eq_card {n : ℕ} (h : N ≤ n) :
 
 @[simp] lemma nth_apply_eq_zero (n : ℕ) : Nat.nth (a · = 0) n = 0 := by
   convert! Nat.nth_false _ with i
-  simp only [(hc.pos i).ne']
+  simp [(hc.pos i).ne']
 
 lemma nth_apply_add_one_eq {n : ℕ} (h : N ≤ n) : Nat.nth (a · = a n) (a (n + 1) - 1) = n := by
   rw [hc.apply_add_one_eq_card h]
@@ -173,7 +173,7 @@ lemma exists_infinite_setOfPred_apply_eq : ∃ m, {i | a i = m}.Infinite := by
     simp only [Set.mem_singleton_iff, Set.rangeFactorization, Subtype.ext_iff] at hn
     exact ⟨↑n, hn⟩
   have hinj : Set.InjOn (fun i ↦ Nat.nth (a · = i) 0 + 1) (Set.range a \ Set.Ico 0 (M a N)) := by
-    rintro _ ⟨⟨_, rfl⟩, hi⟩ _ ⟨⟨_, rfl⟩, hj⟩ h
+    rintro - ⟨⟨_, rfl⟩, hi⟩ - ⟨⟨_, rfl⟩, hj⟩ h
     simp only [Set.mem_Ico, zero_le, true_and, not_lt] at hi hj
     simp only [add_left_inj] at h
     convert! congr(a $h) using 1 <;> simp [apply_nth_zero]
@@ -181,7 +181,7 @@ lemma exists_infinite_setOfPred_apply_eq : ∃ m, {i | a i = m}.Infinite := by
   simp only [Set.mem_sdiff, Set.mem_range, Set.mem_Ico, zero_le, true_and, not_lt] at hi
   rcases hi with ⟨⟨_, rfl⟩, hi⟩
   exact hc.apply_nth_add_one_eq toFinset_card_pos
-    (N_lt_of_M_le_apply (a := a) (by simp only [apply_nth_zero, hi])).le
+    (N_lt_of_M_le_apply (a := a) (by simp [apply_nth_zero, hi])).le
 
 @[deprecated (since := "2026-07-09")]
 alias exists_infinite_setOf_apply_eq := exists_infinite_setOfPred_apply_eq
@@ -380,7 +380,7 @@ lemma k_pos : 0 < k a := by
 
 lemma small_one : Small a 1 := by
   by_contra hns
-  simp only [Small, not_le, Nat.lt_one_iff, hc.k_pos.ne'] at hns
+  simp [Small, hc.k_pos.ne'] at hns
 
 lemma infinite_setOfPred_apply_eq_one : {i | a i = 1}.Infinite :=
   (hc.infinite_setOfPred_apply_eq_iff_small (by decide)).mpr hc.small_one
@@ -469,7 +469,7 @@ include hc
 lemma nth_sup_k_le_N'aux_of_small {j : ℕ} (h : Small a j) :
     Nat.nth (a · = j) (k a) ≤ N'aux a N :=
   match j with
-  | 0 => by simp only [hc.nth_apply_eq_zero, zero_le]
+  | 0 => by simp [hc.nth_apply_eq_zero]
   | j + 1 => ((Nat.nth_le_nth
       ((hc.infinite_setOfPred_apply_eq_iff_small (Nat.zero_lt_succ j)).mpr h)).2
       le_sup_left).trans (nth_sup_k_N_add_one_le_N'aux_of_small h)
@@ -477,7 +477,7 @@ lemma nth_sup_k_le_N'aux_of_small {j : ℕ} (h : Small a j) :
 lemma nth_sup_N_add_one_le_N'aux_of_small {j : ℕ} (h : Small a j) :
     Nat.nth (a · = j) (N + 1) ≤ N'aux a N :=
   match j with
-  | 0 => by simp only [hc.nth_apply_eq_zero, zero_le]
+  | 0 => by simp [hc.nth_apply_eq_zero]
   | j + 1 => ((Nat.nth_le_nth
       ((hc.infinite_setOfPred_apply_eq_iff_small (Nat.zero_lt_succ j)).mpr h)).2
       le_sup_right).trans (nth_sup_k_N_add_one_le_N'aux_of_small h)
@@ -612,7 +612,7 @@ lemma setOfPred_apply_eq_of_apply_big_of_N'_le {i : ℕ} (h : Big a (a i)) (hN' 
   refine (Finset.eq_of_subset_of_card_le hs (hck.trans ?_)).symm
   have hs : #((Finset.Icc 1 (k a)).image (fun t ↦ Nat.nth (a · = t) (a i - 1) + 1)) = k a := by
     convert! Finset.card_image_of_injOn fun t ht u hu htu ↦ ?_
-    · simp only [Nat.card_Icc, add_tsub_cancel_right]
+    · simp
     · simp only [add_left_inj] at htu
       simp only [Finset.coe_Icc, Set.mem_Icc] at ht hu
       rw [← Small, ← hc.infinite_setOfPred_apply_eq_iff_small (by lia)] at ht hu

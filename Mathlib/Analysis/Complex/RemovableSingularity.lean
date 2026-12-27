@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Complex.CauchyIntegral
 
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Removable singularity theorem
 

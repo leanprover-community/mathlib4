@@ -14,9 +14,6 @@ public import Mathlib.Data.Finset.Range
 public import Mathlib.Data.Finset.SDiff
 public import Mathlib.Data.Fintype.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Image and map operations on finite sets
 
 This file provides the finite analog of `Set.image`, along with some other similar functions.
@@ -520,7 +517,7 @@ theorem mem_range_iff_mem_finset_range_of_mod_eq' [DecidableEq α] {f : ℕ → 
     exact ⟨i % n, Nat.mod_lt i hn, (rfl.congr hi).mp (h i)⟩
   · rintro h
     simp only [mem_image, Set.mem_range, mem_range] at *
-    rcases h with ⟨i, _, ha⟩
+    rcases h with ⟨i, -, ha⟩
     exact ⟨i, ha⟩
 
 theorem mem_range_iff_mem_finset_range_of_mod_eq [DecidableEq α] {f : ℤ → α} {a : α} {n : ℕ}
@@ -670,7 +667,7 @@ theorem subtype_mem_eq_attach (s : Finset α) [DecidablePred (· ∈ s)] :
 the subtype. -/
 theorem property_of_mem_map_subtype {p : α → Prop} (s : Finset { x // p x }) {a : α}
     (h : a ∈ s.map (Embedding.subtype _)) : p a := by
-  rcases mem_map.1 h with ⟨x, _, rfl⟩
+  rcases mem_map.1 h with ⟨x, -, rfl⟩
   exact x.property
 
 /-- If a `Finset` of a subtype is converted to the main type with
@@ -686,7 +683,7 @@ subtype. -/
 theorem map_subtype_subset {t : Set α} (s : Finset t) : ↑(s.map (Embedding.subtype _)) ⊆ t := by
   intro a ha
   rw [mem_coe] at ha
-  convert property_of_mem_map_subtype s ha
+  exact property_of_mem_map_subtype s ha
 
 end Subtype
 

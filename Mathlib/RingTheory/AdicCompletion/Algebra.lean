@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Algebra.Pi
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.AdicCompletion.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebra instance on adic completion
 
@@ -393,7 +390,7 @@ theorem evalₐ_liftRingHom (n : ℕ) (x : R) :
 
 @[simp]
 theorem evalₐ_comp_liftRingHom (n : ℕ) :
-    (evalₐ I n : _ →+* _).comp (liftRingHom I f hf) = f n := by
+    (evalₐ I n).toRingHom.comp (liftRingHom I f hf) = f n := by
   ext; simp
 
 section
@@ -405,7 +402,7 @@ def liftAlgHom (f : (n : ℕ) → A →ₐ[R] S ⧸ I ^ n)
     (hf : ∀ {m n : ℕ} (hle : m ≤ n),
       (Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right hle)).comp (f n) = f m) :
     A →ₐ[R] AdicCompletion I S where
-  __ := liftRingHom I (fun n ↦ (f n)) <| fun hle ↦ by ext x; congrm $(hf hle) x
+  __ := liftRingHom I (fun n ↦ (f n).toRingHom) <| fun hle ↦ by ext x; congrm $(hf hle) x
   commutes' r := ext_evalₐ fun n ↦ by simp
 
 variable (f : (n : ℕ) → A →ₐ[R] S ⧸ I ^ n)
@@ -476,9 +473,9 @@ variable {A : Type*} [CommRing A] [Algebra R A] [Algebra R S]
 /-- The canonical projection from the `I`-adic completion of `S` to `S ⧸ I`. Defined
 in terms of a surjective map `S →ₐ[R] A`. -/
 noncomputable def kerProj {f : S →ₐ[R] A} (hf : Function.Surjective f) :
-    AdicCompletion (RingHom.ker (f : S →+* A)) S →ₐ[R] A :=
+    AdicCompletion f.ker S →ₐ[R] A :=
   (Ideal.quotientKerAlgEquivOfSurjective hf).toAlgHom.comp <|
-    (AdicCompletion.evalOneₐ <| RingHom.ker (f : S →+* A)).restrictScalars R
+    (AdicCompletion.evalOneₐ f.ker).restrictScalars R
 
 @[simp]
 lemma kerProj_of {f : S →ₐ[R] A} (hf : Function.Surjective f) (x : S) :

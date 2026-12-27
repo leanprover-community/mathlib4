@@ -9,16 +9,13 @@ public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Shift.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangles
 
 This file contains the definition of triangles in an additive category with an additive shift.
 It also defines morphisms between these triangles.
 
-TODO: generalise this to n-angles in n-angulated categories as in https://arxiv.org/abs/1006.4592
+TODO: generalise this to n-angles in n-angulated categories as in {url}`https://arxiv.org/abs/1006.4592`
 -/
 
 @[expose] public section

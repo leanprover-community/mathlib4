@@ -10,9 +10,6 @@ public import Mathlib.Probability.Martingale.BorelCantelli
 
 import Mathlib.Probability.ConditionalExpectation
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The second Borel-Cantelli lemma
 
@@ -25,7 +22,7 @@ filtration.
 
 * `ProbabilityTheory.measure_limsup_eq_one`: the second Borel-Cantelli lemma.
 
-**Note**: for the _first Borel-Cantelli lemma_, which holds in general measure spaces (not only
+*Note*: for the _first Borel-Cantelli lemma_, which holds in general measure spaces (not only
 in probability spaces), see `MeasureTheory.measure_limsup_atTop_eq_zero`.
 -/
 
@@ -40,8 +37,8 @@ variable {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure Ω}
 
 section BorelCantelli
 
-variable {ι β : Type*} [LinearOrder ι] [mβ : MeasurableSpace β] [NormedAddCommGroup β]
-  [BorelSpace β] {f : ι → Ω → β} {i j : ι} {s : ι → Set Ω}
+variable {ι E : Type*} [LinearOrder ι] [mβ : MeasurableSpace E] [NormedAddCommGroup E]
+  [BorelSpace E] {f : ι → Ω → E} {i j : ι} {s : ι → Set Ω}
 
 theorem iIndepFun.indep_comap_natural_of_lt (hf : ∀ i, StronglyMeasurable (f i))
     (hfi : iIndepFun f μ) (hij : i < j) :
@@ -50,8 +47,8 @@ theorem iIndepFun.indep_comap_natural_of_lt (hf : ∀ i, StronglyMeasurable (f i
       (⨆ k ∈ {k | k ≤ i}, MeasurableSpace.comap (f k) mβ) μ by rwa [iSup_singleton] at this
   exact indep_iSup_of_disjoint (fun k => (hf k).measurable.comap_le) hfi (by simpa)
 
-theorem iIndepFun.condExp_natural_ae_eq_of_lt [SecondCountableTopology β] [CompleteSpace β]
-    [NormedSpace ℝ β] (hf : ∀ i, StronglyMeasurable (f i)) (hfi : iIndepFun f μ)
+theorem iIndepFun.condExp_natural_ae_eq_of_lt [SecondCountableTopology E] [CompleteSpace E]
+    [NormedSpace ℝ E] (hf : ∀ i, StronglyMeasurable (f i)) (hfi : iIndepFun f μ)
     (hij : i < j) : μ[f j | Filtration.natural f hf i] =ᵐ[μ] fun _ => μ[f j] := by
   have : IsProbabilityMeasure μ := hfi.isProbabilityMeasure
   exact condExp_indep_eq (hf j).measurable.comap_le (Filtration.le _ _)
@@ -67,7 +64,7 @@ theorem iIndepSet.condExp_indicator_filtrationOfSet_ae_eq (hsm : ∀ n, Measurab
 
 open Filter
 
-/-- **The second Borel-Cantelli lemma**: Given a sequence of independent sets `(sₙ)` such that
+/-- *The second Borel-Cantelli lemma*: Given a sequence of independent sets `(sₙ)` such that
 `∑ n, μ sₙ = ∞`, `limsup sₙ` has measure 1. -/
 theorem measure_limsup_eq_one {s : ℕ → Set Ω} (hsm : ∀ n, MeasurableSet (s n)) (hs : iIndepSet s μ)
     (hs' : (∑' n, μ (s n)) = ∞) : μ (limsup s atTop) = 1 := by

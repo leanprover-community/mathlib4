@@ -14,23 +14,23 @@ import Mathlib.Algebra.SkewMonoidAlgebra.Support
 
 Given a ring `R` and an endomorphism `φ` on `R` the skew polynomials over `R`
 are polynomials
-$$\sum_{i= 0}^n a_iX^n, n\geq 0, a_i\in R$$
+$$`\sum_{i= 0}^n a_iX^n, n\geq 0, a_i\in R`
 where the addition is the usual addition of polynomials
-$$\sum_{i= 0}^n a_iX^n + \sum_{i= 0}^n b_iX^n= \sum_{i= 0}^n (a_i + b_i)X^n.$$
+$$`\sum_{i= 0}^n a_iX^n + \sum_{i= 0}^n b_iX^n= \sum_{i= 0}^n (a_i + b_i)X^n.`
 The multiplication, however, is determined by
-$$Xa = \varphi (a)X$$
+$$`Xa = \varphi (a)X`
 by extending it to all polynomials in the obvious way.
 
 Skew polynomials are represented as `SkewMonoidAlgebra R (Multiplicative ℕ)`,
 where `R` is usually at least a Semiring. In this file, we define `SkewPolynomial`
 and provide basic instances.
 
-**Note**: To register the endomorphism `φ` see notation below.
+*Note*: To register the endomorphism `φ` see notation below.
 
 ## Notation
 
 The endomorphism `φ` is implemented using some action of `Multiplicative ℕ` on `R`.
-From this action, `φ` is an `abbrev` denoting $(\text{ofAdd } 1) \cdot a := \varphi(a)$.
+From this action, `φ` is an `abbrev` denoting $`(\text{ofAdd } 1) \cdot a := \varphi(a)`.
 
 Users that want to work with a specific map `φ` should introduce an action of
 `Multiplicative ℕ` on `R`. Specifying that this action is a `MulSemiringAction` amounts
@@ -67,20 +67,23 @@ uses an acting `AddMonoid M` and so we need to use `Multiplicative ℕ` for the 
 
 For associativity to hold, there should be an instance of
 `MulSemiringAction (Multiplicative ℕ) R` present in the context.
-For example, in the context of $\mathbb{F}_q$-linear polynomials, this can be the
-$q$-th Frobenius endomorphism - so $\varphi(a) = a^q$.
+For example, in the context of $`\mathbb{F}_q`-linear polynomials, this can be the
+`q`-th Frobenius endomorphism - so $`\varphi(a) = a^q`.
 
 ## References
 
-The definition is inspired by Chapter 3 of [Papikian2023].
+The definition is inspired by Chapter 3 of {cite "Papikian2023"}[Papikian 2023].
+
+* {cite "Papikian2023"}[M. Papikian, _Drinfeld Modules_]
+* {cite "ore33"}[O. Ore, _Theory of Non-Commutative Polynomials_]
 
 ## Tags
 
 Skew Polynomials, Twisted Polynomials.
 
-Note that [ore33] proposes a more general definition of skew polynomial ring, where the
-multiplication is determined by  $Xa = \varphi (a)X + δ (a)$, where `φ` is as above and
-`δ` is a derivation.
+Note that {cite "ore33"}[Ore 1933] proposes a more general
+definition of skew polynomial ring, where the multiplication is determined by
+$`Xa = \varphi (a)X + δ (a)`, where `φ` is as above and `δ` is a derivation.
 -/
 
 @[expose] public section
@@ -115,7 +118,7 @@ def support (p : SkewPolynomial R) : Finset ℕ :=
   can relate them using the following lemma. -/
 lemma support_eq_skewMonoidAlgebra_support (p : SkewPolynomial R) :
     p.support = Finset.map (Multiplicative.toAdd (α := ℕ)) (SkewMonoidAlgebra.support p) := by
-  simp only [support]
+  simp [support]
 
 @[simp] lemma support_zero : (0 : SkewPolynomial R).support = ∅ := rfl
 
@@ -298,7 +301,7 @@ variable [MulSemiringAction (Multiplicative ℕ) R]
 
 lemma monomial_one_right_eq_X_pow (n : ℕ) : monomial n (1 : R) = X ^ n := by
   induction n with
-  | zero      => simp only [monomial_zero_left, ← CRingHom_eq_C, map_one, pow_zero]
+  | zero      => simp [← CRingHom_eq_C]
   | succ n ih =>
     rw [pow_succ', ← ih, ← monomial_one_one_eq_X, monomial_mul_monomial]
     simp [add_comm]
@@ -310,7 +313,7 @@ lemma X_mul : X * p = sum p (fun a b ↦ monomial a (φ b)) * X := by
 
 lemma X_pow_mul {n : ℕ} : X ^ n * p = sum p (fun (a : ℕ) b ↦ monomial a (φ^[n] b)) * X ^ n := by
   induction n generalizing p with
-  | zero      => simp only [pow_zero, one_mul, Function.iterate_zero, id_eq, sum_monomial, mul_one]
+  | zero      => simp
   | succ n ih =>
     conv_lhs => rw [pow_succ]
     rw [mul_assoc, X_mul, ← mul_assoc, ih, mul_assoc, ← pow_succ, sum_sum_index (by simp) (by simp)]
@@ -495,7 +498,7 @@ variable {a b : R}
 lemma X_pow_eq_monomial (n) [MulSemiringAction (Multiplicative ℕ) R] :
     X ^ n = monomial n (1 : R) := by
   induction n with
-  | zero      => simp only [pow_zero, monomial_zero_left, ← CRingHom_eq_C, map_one]
+  | zero      => simp [← CRingHom_eq_C]
   | succ n hn =>
     rw [pow_succ', hn, X, monomial_mul_monomial]
     simp [add_comm]
@@ -503,7 +506,7 @@ lemma X_pow_eq_monomial (n) [MulSemiringAction (Multiplicative ℕ) R] :
 lemma smul_X_eq_monomial {n} [MulSemiringAction (Multiplicative ℕ) R] :
     a • X ^ n = monomial n (a : R) := by
   rw [eq_comm]
-  calc monomial n a = monomial n (a * 1) := by simp only [mul_one]
+  calc monomial n a = monomial n (a * 1) := by simp
     _ = monomial n (a • 1) := by simp [mul_one, smul_eq_mul]
     _ = a • monomial n 1 := (SkewMonoidAlgebra.smul_single _ _ _).symm
     _ = a • X ^ n  := by rw [X_pow_eq_monomial]
@@ -599,7 +602,7 @@ variable [Ring R] {a b : R}
 
 @[simp] lemma sum_sub {S : Type*} [Ring S] (p : SkewPolynomial R) (f g : ℕ → R → S) :
     (p.sum fun n x ↦ f n x - g n x) = p.sum f - p.sum g := by
-  simp only [sub_eq_add_neg, sum_add, sum_neg]
+  simp [sub_eq_add_neg]
 
 instance instRing [MulSemiringAction (Multiplicative ℕ) R] : Ring (SkewPolynomial R) :=
   SkewMonoidAlgebra.instRing

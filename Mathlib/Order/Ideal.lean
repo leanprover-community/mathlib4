@@ -8,14 +8,10 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Order.Atoms
-public import Mathlib.Order.Cofinal
 public import Mathlib.Order.UpperLower.Principal
 
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Order.ZornAtoms
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Order ideals, cofinal sets, and the Rasiowa–Sikorski lemma
@@ -41,9 +37,9 @@ structure, such as a bottom element, a top element, or a join-semilattice struct
 
 ## References
 
-- {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
-- {url}`https://en.wikipedia.org/wiki/Cofinal_(mathematics)`
-- {url}`https://en.wikipedia.org/wiki/Rasiowa%E2%80%93Sikorski_lemma`
+* {url}`https://en.wikipedia.org/wiki/Ideal_(order_theory)`
+* {url}`https://en.wikipedia.org/wiki/Cofinal_(mathematics)`
+* {url}`https://en.wikipedia.org/wiki/Rasiowa%E2%80%93Sikorski_lemma`
 
 Note that for the Rasiowa–Sikorski lemma, Wikipedia uses the opposite ordering on `P`,
 in line with most presentations of forcing.
@@ -62,9 +58,9 @@ namespace Order
 variable {P : Type*}
 
 /-- An ideal on an order `P` is a subset of `P` that is
-  * nonempty
-  * upward directed (any pair of elements in the ideal has an upper bound in the ideal)
-  * downward closed (any element less than an element of the ideal is in the ideal). -/
+* nonempty
+* upward directed (any pair of elements in the ideal has an upper bound in the ideal)
+* downward closed (any element less than an element of the ideal is in the ideal). -/
 structure Ideal (P) [LE P] extends LowerSet P where
   /-- The ideal is nonempty. -/
   nonempty' : carrier.Nonempty
@@ -76,9 +72,9 @@ structure Ideal (P) [LE P] extends LowerSet P where
 initialize_simps_projections Ideal (+toLowerSet, -carrier)
 
 /-- A subset of a preorder `P` is an ideal if it is
-  * nonempty
-  * upward directed (any pair of elements in the ideal has an upper bound in the ideal)
-  * downward closed (any element less than an element of the ideal is in the ideal). -/
+* nonempty
+* upward directed (any pair of elements in the ideal has an upper bound in the ideal)
+* downward closed (any element less than an element of the ideal is in the ideal). -/
 @[mk_iff]
 structure IsIdeal {P} [LE P] (I : Set P) : Prop where
   /-- The ideal is downward closed. -/

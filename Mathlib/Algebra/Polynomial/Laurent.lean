@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 
 import Mathlib.Algebra.Polynomial.Inductions
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Laurent polynomials
 
 We introduce Laurent polynomials over a semiring `R`.  Mathematically, they are expressions of the

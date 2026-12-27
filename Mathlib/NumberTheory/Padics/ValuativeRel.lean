@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 
 import Mathlib.RingTheory.Valuation.RankOne
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # p-adic numbers with a valuative relation
 
@@ -79,7 +76,7 @@ lemma valuation_le_one_iff_norm_le_one {x : ℚ_[p]} :
     ValuativeRel.valuation ℚ_[p] x ≤ 1 ↔ ‖x‖ ≤ 1 :=
   (Valuation.vle_one_iff _).symm.trans vle_one_iff_norm_le_one
 
-lemma integers : Valuation.Integers (ValuativeRel.valuation ℚ_[p]) ℤ_[p] where
+lemma integers : Valuation.IsIntegers (ValuativeRel.valuation ℚ_[p]) ℤ_[p] where
   hom_inj _ _ := PadicInt.ext
   map_le_one x := valuation_le_one_iff_norm_le_one.mpr x.property
   exists_of_le_one {r} hr := ⟨⟨r, valuation_le_one_iff_norm_le_one.mp hr⟩, rfl⟩

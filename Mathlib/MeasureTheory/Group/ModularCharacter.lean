@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Modular character of a locally compact group
 

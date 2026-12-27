@@ -8,9 +8,6 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Homotopy.Equiv
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Statement of the generalized Poincaré conjecture
 

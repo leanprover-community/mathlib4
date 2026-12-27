@@ -10,12 +10,6 @@ public meta import Qq
 public import Mathlib.Data.List.Pairwise  -- shake: keep (dependency of Qq output)
 public import Mathlib.Util.AtomM
 
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.ExtendDoc
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Following Are Equivalent (TFAE)
 

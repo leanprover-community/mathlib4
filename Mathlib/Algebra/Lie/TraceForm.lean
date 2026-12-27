@@ -14,9 +14,6 @@ public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 import Mathlib.Algebra.DirectSum.LinearMap
 import Mathlib.LinearAlgebra.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The trace and Killing forms of a Lie algebra.
 
@@ -230,13 +227,10 @@ lemma trace_toEnd_eq_zero_of_mem_lcs
     rw [lowerCentralSeries_succ, ← LieSubmodule.mem_toSubmodule,
       LieSubmodule.lieIdeal_oper_eq_linear_span'] at hx
     simpa using hx
-  refine Submodule.span_induction (p := fun x _ ↦ trace R _ (toEnd R L M x) = 0)
-    ?_ ?_ (fun u v _ _ hu hv ↦ ?_) (fun t u _ hu ↦ ?_) hx
-  · intro y ⟨u, v, huv⟩
-    simp [← huv]
-  · simp
-  · simp [hu, hv]
-  · simp [hu]
+  rw [← LieHom.coe_toLinearMap, ← LinearMap.comp_apply, ← LinearMap.mem_ker]
+  revert x hx
+  rw [← IsMemLE.le_iff_mem_imp_mem, Submodule.span_le, Set.ofPred_subset]
+  simp
 
 @[simp]
 lemma traceForm_lieSubalgebra_mk_left (L' : LieSubalgebra R L) {x : L} (hx : x ∈ L') (y : L') :

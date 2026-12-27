@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Mean value inequalities
 

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Continuous linear maps with a continuous left/right inverse
 
 This file defines continuous linear maps which admit a continuous left/right inverse.
@@ -257,7 +254,7 @@ lemma of_injective_of_isClosed_range_of_closedComplement_range {f : E →L[R] F}
     rw [ker_codRestrict]; exact LinearMap.ker_eq_bot.mpr hf
   -- We compose the continuous inverse of `f : E → range f` with the projection `p : F → range f`.
   obtain ⟨p, hp⟩ := hf''
-  refine ⟨(f.leftInverse_of_injective_of_isClosed_range hf hf').comp p, fun x ↦ ?_⟩
+  refine ⟨(f.leftInverseOfInjectiveOfIsClosedRange hf hf').comp p, fun x ↦ ?_⟩
   simpa [hp ⟨f x, by simp⟩] using! f.rangeRestrict.leftInverse_apply_of_inj this x
 
 end

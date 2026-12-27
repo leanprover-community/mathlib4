@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered monoid and group homomorphisms
 
@@ -52,7 +49,7 @@ they can be inferred from the type it is faster to use this method than to use t
 This file used to define typeclasses for order-preserving (additive) monoid homomorphisms:
 `OrderAddMonoidHomClass`, `OrderMonoidHomClass`, and `OrderMonoidWithZeroHomClass`.
 
-In https://github.com/leanprover-community/mathlib4/pull/10544 we migrated from these typeclasses
+In {url}`https://github.com/leanprover-community/mathlib4/pull/10544` we migrated from these typeclasses
 to assumptions like `[FunLike F M N] [MonoidHomClass F M N] [OrderHomClass F M N]`,
 making some definitions and lemmas irrelevant.
 

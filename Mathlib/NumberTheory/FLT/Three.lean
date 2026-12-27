@@ -12,9 +12,6 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Three
 import Mathlib.Algebra.Ring.Divisibility.Lemmas
 import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fermat Last Theorem in the case `n = 3`
 
@@ -758,7 +755,6 @@ set_option backward.isDefEq.respectTransparency false in
 public theorem fermatLastTheoremThree : FermatLastTheoremFor 3 := by
   let K := CyclotomicField 3 ℚ
   let hζ := IsCyclotomicExtension.zeta_spec 3 ℚ K
-  have : NumberField K := IsCyclotomicExtension.numberField {3} ℚ _
   apply FermatLastTheoremForThree_of_FermatLastTheoremThreeGen hζ
   intro a b c u hc ha hb hcdvd coprime H
   let S' : FermatLastTheoremForThreeGen.Solution' hζ :=

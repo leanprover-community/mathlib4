@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 import Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bi-Cartesian squares
 
@@ -289,8 +286,9 @@ namespace BicartesianSq
 
 variable {W X Y Z : C} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z}
 
-omit [HasZeroObject C] [HasZeroMorphisms C] in
 section
+
+omit [HasZeroObject C] [HasZeroMorphisms C]
 
 theorem of_isPullback_isPushout (p₁ : IsPullback f g h i) (p₂ : IsPushout f g h i) :
     BicartesianSq f g h i :=
@@ -346,7 +344,7 @@ is a bi-Cartesian square.
 @[simp]
 theorem of_has_biproduct₁ [HasBinaryBiproduct X Y] :
     BicartesianSq biprod.fst biprod.snd (0 : X ⟶ 0) (0 : Y ⟶ 0) := by
-  convert of_is_biproduct₁ (BinaryBiproduct.isBilimit X Y)
+  exact of_is_biproduct₁ (BinaryBiproduct.isBilimit X Y)
 
 /--
 ```
@@ -363,7 +361,7 @@ is a bi-Cartesian square.
 @[simp]
 theorem of_has_biproduct₂ [HasBinaryBiproduct X Y] :
     BicartesianSq (0 : 0 ⟶ X) (0 : 0 ⟶ Y) biprod.inl biprod.inr := by
-  convert of_is_biproduct₂ (BinaryBiproduct.isBilimit X Y)
+  exact of_is_biproduct₂ (BinaryBiproduct.isBilimit X Y)
 
 end BicartesianSq
 end CategoryTheory

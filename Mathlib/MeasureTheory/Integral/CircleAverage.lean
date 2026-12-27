@@ -8,11 +8,7 @@ module
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalAverage
 
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Circle Averages

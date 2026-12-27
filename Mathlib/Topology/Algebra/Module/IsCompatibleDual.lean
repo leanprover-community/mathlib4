@@ -5,12 +5,8 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-! # Compatible duals
 

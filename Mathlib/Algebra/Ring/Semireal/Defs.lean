@@ -1,14 +1,11 @@
 /-
 Copyright (c) 2024 Florent Schaffhauser. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Florent Schaffhauser, Artie Khovanov
+Authors: Florent Schaffhauser, Ari Iustus
 -/
 module
 
 public import Mathlib.Algebra.Ring.SumsOfSquares
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Semireal rings
@@ -20,7 +17,7 @@ not.
 
 ## Main declaration
 
-- `IsSemireal`: typeclass stating that a ring is semireal.
+* `IsSemireal`: typeclass stating that a ring is semireal.
 
 ## References
 

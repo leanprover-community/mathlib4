@@ -9,9 +9,6 @@ public import Mathlib.NumberTheory.LSeries.Basic
 
 import Mathlib.Algebra.BigOperators.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linearity of the L-series of `f` as a function of `f`
 

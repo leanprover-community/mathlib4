@@ -17,9 +17,6 @@ import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Calculus.DSlope
 import Mathlib.Analysis.Real.Cardinality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cauchy integral formula
 
@@ -495,7 +492,7 @@ theorem circleIntegral_sub_inv_smul_of_differentiable_on_off_countable_aux {R : 
   have hcF : ContinuousOn F (closedBall c R) :=
     (continuousOn_dslope <| closedBall_mem_nhds_of_mem hw.1).2 ⟨hc, hd _ hw⟩
   have hdF : ∀ z ∈ ball (c : ℂ) R \ insert w s, DifferentiableAt ℂ F z := fun z hz =>
-    (differentiableAt_dslope_of_ne (ne_of_mem_of_not_mem (mem_insert _ _) hz.2).symm).2
+    (differentiableAt_dslope_of_ne (ne_of_mem_of_not_mem (mem_insert_self _ _) hz.2).symm).2
       (hd _ (sdiff_subset_sdiff_right (subset_insert _ _) hz))
   have HI := circleIntegral_eq_zero_of_differentiable_on_off_countable hR.le hws hcF hdF
   have hne : ∀ z ∈ sphere c R, z ≠ w := fun z hz => ne_of_mem_of_not_mem hz (ne_of_lt hw.1)
@@ -742,6 +739,10 @@ protected theorem _root_.DifferentiableOn.contDiffOn {s : Set ℂ} {f : ℂ → 
 theorem _root_.DifferentiableOn.deriv {s : Set ℂ} {f : ℂ → E} (hd : DifferentiableOn ℂ f s)
     (hs : IsOpen s) : DifferentiableOn ℂ (deriv f) s :=
   (hd.analyticOnNhd hs).deriv.differentiableOn
+
+theorem _root_.DifferentiableOn.logDeriv {s : Set ℂ} {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f s)
+    (hs : IsOpen s) (hf₀ : ∀ x ∈ s, f x ≠ 0) : DifferentiableOn ℂ (logDeriv f) s :=
+  hd.deriv hs |>.div hd hf₀
 
 /-- A complex differentiable function `f : ℂ → E` is analytic at every point. -/
 protected theorem _root_.Differentiable.analyticAt {f : ℂ → E} (hf : Differentiable ℂ f) (z : ℂ) :

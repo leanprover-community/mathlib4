@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Ordinal.Exponential
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.Finsupp.AList
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cantor Normal Form
 
@@ -181,7 +178,7 @@ theorem support_coeff (b o : Ordinal) :
   rw [coeff, lookupFinsupp_support, filter_eq_self.2]
   · simp [List.keys]
   · simp_rw [mem_map]
-    rintro _ ⟨a, ⟨ha, rfl⟩⟩
+    rintro - ⟨a, ⟨ha, rfl⟩⟩
     apply decide_eq_true
     simpa using (snd_pos ha).ne'
 
@@ -293,7 +290,7 @@ theorem eval_single_add (b : Ordinal) {e x : Ordinal} {f : Ordinal →₀ Ordina
   | zero => simp
   | single_add e' y f hf hy =>
     obtain rfl | he' := (h e' (by simp [hy])).eq_or_lt
-    · simp only [← add_assoc, ← single_add, eval_single_add' _ hf, mul_add]
+    · simp [← add_assoc, ← single_add, eval_single_add' _ hf, mul_add]
     · rw [eval_single_add']
       refine fun a ha ↦ (h a ha).lt_of_ne ?_
       rintro rfl
