@@ -68,15 +68,15 @@ variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 
 set_option backward.defeqAttrib.useBackward true in
 theorem continuousOn_continuousLinearMapCoordChange [RingHomIsometric σ]
-    [VectorBundle 𝕜₁ F₁ E₁] [VectorBundle 𝕜₂ F₂ E₂]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁'] [MemTrivializationAtlas e₂]
-    [MemTrivializationAtlas e₂'] :
-    ContinuousOn (continuousLinearMapCoordChange σ e₁ e₁' e₂ e₂')
-      (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) := by
+    [VectorBundle 𝕜₁ F₁ E₁] [VectorBundle 𝕜₂ F₂ E₂] (b₀ b₁ : B) :
+    ContinuousOn (continuousLinearMapCoordChange σ (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁))
+      ((trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)) := by
   have h₁ := (compSL F₁ F₂ F₂ σ (RingHom.id 𝕜₂)).continuous
   have h₂ := (ContinuousLinearMap.flip (compSL F₁ F₁ F₂ (RingHom.id 𝕜₁) σ)).continuous
-  have h₃ := continuousOn_coordChange 𝕜₁ e₁' e₁
-  have h₄ := continuousOn_coordChange 𝕜₂ e₂ e₂'
+  have h₃ := continuousOn_coordChange 𝕜₁ F₁ E₁ b₁ b₀
+  have h₄ := continuousOn_coordChange 𝕜₂ F₂ E₂ b₀ b₁
   refine ((h₁.comp_continuousOn (h₄.mono ?_)).clm_comp (h₂.comp_continuousOn (h₃.mono ?_))).congr ?_
   · mfld_set_tac
   · mfld_set_tac
@@ -175,24 +175,21 @@ set_option backward.defeqAttrib.useBackward true in
 on the total space is yet provided). -/
 def Bundle.ContinuousLinearMap.vectorPrebundle :
     VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
-  pretrivializationAtlas :=
-    {e | ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
-      (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
-        e = Pretrivialization.continuousLinearMap σ e₁ e₂}
+  pretrivializationAtlas := Set.range fun x ↦
+    Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
   pretrivialization_linear' := by
-    rintro _ ⟨e₁, he₁, e₂, he₂, rfl⟩
+    rintro _ ⟨x, rfl⟩
     infer_instance
   pretrivializationAt x :=
     Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
   mem_base_pretrivializationAt x :=
     ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x :=
-    ⟨trivializationAt F₁ E₁ x, trivializationAt F₂ E₂ x, inferInstance, inferInstance, rfl⟩
+  pretrivialization_mem_atlas x := Set.mem_range_self x
   exists_coordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    exact ⟨continuousLinearMapCoordChange σ e₁ e₁' e₂ e₂',
-      continuousOn_continuousLinearMapCoordChange,
-      continuousLinearMapCoordChange_apply σ e₁ e₁' e₂ e₂'⟩
+    rintro _ ⟨b₀, rfl⟩ _ ⟨b₁, rfl⟩
+    exact ⟨continuousLinearMapCoordChange σ _ _ _ _,
+      continuousOn_continuousLinearMapCoordChange b₀ b₁,
+      continuousLinearMapCoordChange_apply σ _ _ _ _⟩
   totalSpaceMk_isInducing := by
     intro b
     let L₁ : E₁ b ≃L[𝕜₁] F₁ :=
@@ -226,38 +223,14 @@ instance Bundle.ContinuousLinearMap.vectorBundle :
     VectorBundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) :=
   (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).toVectorBundle
 
-variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂] {F₁ E₁ F₂ E₂}
+variable {F₁ E₁ F₂ E₂}
 
-/-- Given trivializations `e₁`, `e₂` in the atlas for vector bundles `E₁`, `E₂` over a base `B`,
-the induced trivialization for the continuous `σ`-semilinear maps from `E₁` to `E₂`,
-whose base set is `e₁.baseSet ∩ e₂.baseSet`. -/
-def Bundle.Trivialization.continuousLinearMap :
-    Trivialization (F₁ →SL[σ] F₂) (π (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :=
-  VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
-
-instance Bundle.ContinuousLinearMap.memTrivializationAtlas :
-    MemTrivializationAtlas
-      (e₁.continuousLinearMap σ e₂ :
-        Trivialization (F₁ →SL[σ] F₂) (π (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x))) where
-  out := ⟨_, ⟨e₁, e₂, by infer_instance, by infer_instance, rfl⟩, rfl⟩
-
-variable {e₁ e₂}
-
-@[simp]
-theorem Bundle.Trivialization.baseSet_continuousLinearMap :
-    (e₁.continuousLinearMap σ e₂).baseSet = e₁.baseSet ∩ e₂.baseSet :=
-  rfl
-
-theorem Bundle.Trivialization.continuousLinearMap_apply
-    (p : TotalSpace (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :
-    e₁.continuousLinearMap σ e₂ p =
-      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜₂ p.proj : _ →L[𝕜₂] _).comp
-        (p.snd.comp (e₁.symmL 𝕜₁ p.proj : F₁ →L[𝕜₁] E₁ p.proj) : F₁ →SL[σ] E₂ p.proj)⟩ :=
-  rfl
-
+/-- The preferred trivialization of the bundle of continuous `σ`-semilinear maps is given by
+`Bundle.Pretrivialization.continuousLinearMap`. -/
 theorem hom_trivializationAt (x₀ : B) :
-    trivializationAt (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) x₀ =
-    (trivializationAt F₁ E₁ x₀).continuousLinearMap σ (trivializationAt F₂ E₂ x₀) := rfl
+    (trivializationAt (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) x₀).toPretrivialization =
+      Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x₀)
+        (trivializationAt F₂ E₂ x₀) := rfl
 
 theorem hom_trivializationAt_apply (x₀ : B)
     (x : TotalSpace (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :
@@ -522,7 +495,9 @@ theorem inCoordinates_apply_eq₂
     (trivializationAt F₃ E₃ x₀).linearMapAt 𝕜 x
       (ϕ ((trivializationAt F₁ E₁ x₀).symm x v) ((trivializationAt F₂ E₂ x₀).symm x w)) := by
   rw [inCoordinates_eq h₁x (by simp [h₂x, h₃x])]
-  simp [hom_trivializationAt, Trivialization.continuousLinearMap_apply, h₂x]
+  change (trivializationAt (F₂ →L[𝕜] F₃) (fun x ↦ E₂ x →L[𝕜] E₃ x) x₀
+    ⟨x, ϕ ((trivializationAt F₁ E₁ x₀).symm x v)⟩).2 w = _
+  simp [hom_trivializationAt_apply, inCoordinates, h₂x]
 
 end TwoVariables
 

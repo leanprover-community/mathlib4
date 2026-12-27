@@ -371,26 +371,26 @@ variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module
 
 /-- The space `Bundle.TotalSpace F E` (for `E : B → Type*` such that each `E x` is a topological
 vector space) has a topological vector space structure with fiber `F` (denoted with
-`VectorBundle R F E`) if around every point there is a fiber bundle trivialization which is linear
-in the fibers. -/
+`VectorBundle R F E`) if the preferred trivializations `trivializationAt F E b` are linear in the
+fibers and the coordinate changes between them are continuous as functions to `F →L[R] F`. -/
 class VectorBundle : Prop where
-  trivialization_linear' : ∀ (e : Trivialization F (π F E)) [MemTrivializationAtlas e], e.IsLinear R
-  continuousOn_coordChange' :
-    ∀ (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e'],
-      ContinuousOn (fun b => Trivialization.coordChangeL R e e' b : B → F →L[R] F)
-        (e.baseSet ∩ e'.baseSet)
+  trivialization_linear' : ∀ b : B, (trivializationAt F E b).IsLinear R
+  continuousOn_coordChange' : ∀ b₀ b₁ : B,
+    ContinuousOn (fun b => Trivialization.coordChangeL R (trivializationAt F E b₀)
+        (trivializationAt F E b₁) b : B → F →L[R] F)
+      ((trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet)
+
+instance (priority := 100) trivialization_linear [VectorBundle R F E] (b : B) :
+    (trivializationAt F E b).IsLinear R :=
+  VectorBundle.trivialization_linear' b
+
+theorem continuousOn_coordChange [VectorBundle R F E] (b₀ b₁ : B) :
+    ContinuousOn (fun b => Trivialization.coordChangeL R (trivializationAt F E b₀)
+        (trivializationAt F E b₁) b : B → F →L[R] F)
+      ((trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet) :=
+  VectorBundle.continuousOn_coordChange' b₀ b₁
 
 variable {F E}
-
-instance (priority := 100) trivialization_linear [VectorBundle R F E] (e : Trivialization F (π F E))
-    [MemTrivializationAtlas e] : e.IsLinear R :=
-  VectorBundle.trivialization_linear' e
-
-theorem continuousOn_coordChange [VectorBundle R F E] (e e' : Trivialization F (π F E))
-    [MemTrivializationAtlas e] [MemTrivializationAtlas e'] :
-    ContinuousOn (fun b => Trivialization.coordChangeL R e e' b : B → F →L[R] F)
-      (e.baseSet ∩ e'.baseSet) :=
-  VectorBundle.continuousOn_coordChange' e e'
 
 namespace Bundle.Trivialization
 
@@ -680,11 +680,11 @@ establishes that for the topology constructed on the sigma-type using
 "trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
 theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle
-  { trivialization_linear' := by
-      rintro - ⟨e, he, rfl⟩
-      apply linear_trivializationOfMemPretrivializationAtlas
-    continuousOn_coordChange' := by
-      rintro - - ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+  { trivialization_linear' b :=
+      a.linear_trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)
+    continuousOn_coordChange' b₀ b₁ := by
+      have he := a.pretrivialization_mem_atlas b₀
+      have he' := a.pretrivialization_mem_atlas b₁
       refine (a.continuousOn_coordChange he he').congr fun b hb ↦ ?_
       ext v
       have h₁ := a.linear_trivializationOfMemPretrivializationAtlas he
