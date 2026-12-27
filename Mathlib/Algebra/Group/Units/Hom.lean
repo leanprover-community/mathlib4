@@ -119,6 +119,14 @@ theorem coeHom_apply (x : Mˣ) : coeHom M x = ↑x := rfl
 @[to_additive]
 theorem coeHom_injective : Function.Injective (coeHom M) := Units.val_injective
 
+@[to_additive]
+instance [IsMulTorsionFree M] : IsMulTorsionFree Mˣ :=
+  coeHom_injective.isMulTorsionFree _
+
+@[to_additive]
+instance [HasUniqueRoots M] : HasUniqueRoots Mˣ :=
+  coeHom_injective.hasUniqueRoots _
+
 section DivisionMonoid
 
 variable {α : Type*} [DivisionMonoid α]
@@ -142,7 +150,7 @@ this map is a monoid homomorphism too. -/
 def liftRight (f : M →* N) (g : M → Nˣ) (h : ∀ x, ↑(g x) = f x) : M →* Nˣ where
   toFun := g
   map_one' := by ext; rw [h 1]; exact f.map_one
-  map_mul' x y := Units.ext <| by simp only [h, val_mul, f.map_mul]
+  map_mul' x y := Units.ext <| by simp [h, f.map_mul]
 
 @[to_additive (attr := simp)]
 theorem coe_liftRight {f : M →* N} {g : M → Nˣ} (h : ∀ x, ↑(g x) = f x) (x) :
@@ -263,8 +271,8 @@ variable {G R S T F : Type*}
 
 variable [Monoid R] [Monoid S] [Monoid T] [FunLike F R S]
 
-/-- A map `f` between monoids is *local* if any `a` in the domain is a unit
-  whenever `f a` is a unit. See `IsLocalRing.local_hom_TFAE` for other equivalent
+/-- A map `f` between monoids is _local_ if any `a` in the domain is a unit
+  whenever `f a` is a unit. See `IsLocalRing.local_hom_tfae` for other equivalent
   definitions in the local ring case - from where this concept originates, but it is useful in
   other contexts, so we allow this generalisation in mathlib. -/
 class IsLocalHom (f : F) : Prop where

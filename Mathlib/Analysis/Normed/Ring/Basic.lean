@@ -43,7 +43,7 @@ class NonUnitalSeminormedRing (α : Type*) extends Norm α, NonUnitalRing α,
   /-- The norm is submultiplicative. -/
   protected norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalSeminormedRing.toNonUnitalRing
 
 /-- A seminormed ring is a ring endowed with a seminorm which satisfies the inequality
@@ -54,10 +54,10 @@ class SeminormedRing (α : Type*) extends Norm α, Ring α, PseudoMetricSpace α
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] SeminormedRing.toRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A seminormed ring is a non-unital seminormed ring. -/
 instance (priority := 100) SeminormedRing.toNonUnitalSeminormedRing [β : SeminormedRing α] :
     NonUnitalSeminormedRing α :=
@@ -71,10 +71,10 @@ class NonUnitalNormedRing (α : Type*) extends Norm α, NonUnitalRing α, Metric
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalNormedRing.toNonUnitalRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A non-unital normed ring is a non-unital seminormed ring. -/
 instance (priority := 100) NonUnitalNormedRing.toNonUnitalSeminormedRing
     [β : NonUnitalNormedRing α] : NonUnitalSeminormedRing α :=
@@ -87,15 +87,15 @@ class NormedRing (α : Type*) extends Norm α, Ring α, MetricSpace α where
   /-- The norm is submultiplicative. -/
   norm_mul_le : ∀ a b, norm (a * b) ≤ norm a * norm b
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NormedRing.toRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed ring is a seminormed ring. -/
 instance (priority := 100) NormedRing.toSeminormedRing [β : NormedRing α] : SeminormedRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed ring is a non-unital normed ring. -/
 instance (priority := 100) NormedRing.toNonUnitalNormedRing [β : NormedRing α] :
     NonUnitalNormedRing α :=
@@ -106,17 +106,17 @@ seminorm which satisfies the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NonUnitalSeminormedCommRing (α : Type*)
     extends NonUnitalSeminormedRing α, NonUnitalCommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalSeminormedCommRing.toNonUnitalCommRing
 
 /-- A non-unital normed commutative ring is a non-unital commutative ring endowed with a
 norm which satisfies the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NonUnitalNormedCommRing (α : Type*) extends NonUnitalNormedRing α, NonUnitalCommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NonUnitalNormedCommRing.toNonUnitalCommRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A non-unital normed commutative ring is a non-unital seminormed commutative ring. -/
 instance (priority := 100) NonUnitalNormedCommRing.toNonUnitalSeminormedCommRing
     [β : NonUnitalNormedCommRing α] : NonUnitalSeminormedCommRing α :=
@@ -126,29 +126,29 @@ instance (priority := 100) NonUnitalNormedCommRing.toNonUnitalSeminormedCommRing
 the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class SeminormedCommRing (α : Type*) extends SeminormedRing α, CommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] SeminormedCommRing.toCommRing
 
 /-- A normed commutative ring is a commutative ring endowed with a norm which satisfies
 the inequality `‖x y‖ ≤ ‖x‖ ‖y‖`. -/
 class NormedCommRing (α : Type*) extends NormedRing α, CommRing α where
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 attribute [instance 10] NormedCommRing.toCommRing
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A seminormed commutative ring is a non-unital seminormed commutative ring. -/
 instance (priority := 100) SeminormedCommRing.toNonUnitalSeminormedCommRing
     [β : SeminormedCommRing α] : NonUnitalSeminormedCommRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed commutative ring is a non-unital normed commutative ring. -/
 instance (priority := 100) NormedCommRing.toNonUnitalNormedCommRing
     [β : NormedCommRing α] : NonUnitalNormedCommRing α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 /-- A normed commutative ring is a seminormed commutative ring. -/
 instance (priority := 100) NormedCommRing.toSeminormedCommRing [β : NormedCommRing α] :
     SeminormedCommRing α :=
@@ -173,8 +173,11 @@ attribute [simp] norm_one
 section SeminormedAddCommGroup
 variable [SeminormedAddCommGroup G] [One G] [NormOneClass G]
 
-@[simp] lemma nnnorm_one : ‖(1 : G)‖₊ = 1 := NNReal.eq norm_one
-@[simp] lemma enorm_one : ‖(1 : G)‖ₑ = 1 := by simp [enorm]
+@[simp] lemma nnNorm_one : ‖(1 : G)‖₊ = 1 := NNReal.eq norm_one
+@[simp] lemma eNorm_one : ‖(1 : G)‖ₑ = 1 := by simp [eNorm]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_one := nnNorm_one
+@[deprecated (since := "2026-11-06")] alias enorm_one := eNorm_one
 
 theorem NormOneClass.nontrivial : Nontrivial G :=
   nontrivial_of_ne 0 1 <| ne_of_apply_ne norm <| by simp
@@ -183,12 +186,12 @@ end SeminormedAddCommGroup
 
 end NormOneClass
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 instance (priority := 100) NonUnitalNormedRing.toNormedAddCommGroup [β : NonUnitalNormedRing α] :
     NormedAddCommGroup α :=
   { β with }
 
--- see Note [lower instance priority]
+-- see {library_note}`lower instance priority`
 instance (priority := 100) NonUnitalSeminormedRing.toSeminormedAddCommGroup
     [NonUnitalSeminormedRing α] : SeminormedAddCommGroup α :=
   { ‹NonUnitalSeminormedRing α› with }
@@ -218,25 +221,33 @@ variable [NonUnitalSeminormedRing α] {a a₁ a₂ b c : α}
 theorem norm_mul_le (a b : α) : ‖a * b‖ ≤ ‖a‖ * ‖b‖ :=
   NonUnitalSeminormedRing.norm_mul_le a b
 
-theorem nnnorm_mul_le (a b : α) : ‖a * b‖₊ ≤ ‖a‖₊ * ‖b‖₊ := norm_mul_le a b
+theorem nnNorm_mul_le (a b : α) : ‖a * b‖₊ ≤ ‖a‖₊ * ‖b‖₊ := norm_mul_le a b
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_mul_le := nnNorm_mul_le
 
 lemma norm_mul_le_of_le {r₁ r₂ : ℝ} (h₁ : ‖a₁‖ ≤ r₁) (h₂ : ‖a₂‖ ≤ r₂) : ‖a₁ * a₂‖ ≤ r₁ * r₂ :=
   (norm_mul_le ..).trans <| mul_le_mul h₁ h₂ (norm_nonneg _) ((norm_nonneg _).trans h₁)
 
-lemma nnnorm_mul_le_of_le {r₁ r₂ : ℝ≥0} (h₁ : ‖a₁‖₊ ≤ r₁) (h₂ : ‖a₂‖₊ ≤ r₂) :
-    ‖a₁ * a₂‖₊ ≤ r₁ * r₂ := (nnnorm_mul_le ..).trans <| mul_le_mul' h₁ h₂
+lemma nnNorm_mul_le_of_le {r₁ r₂ : ℝ≥0} (h₁ : ‖a₁‖₊ ≤ r₁) (h₂ : ‖a₂‖₊ ≤ r₂) :
+    ‖a₁ * a₂‖₊ ≤ r₁ * r₂ := (nnNorm_mul_le ..).trans <| mul_le_mul' h₁ h₂
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_mul_le_of_le := nnNorm_mul_le_of_le
 
 lemma norm_mul₃_le : ‖a * b * c‖ ≤ ‖a‖ * ‖b‖ * ‖c‖ := norm_mul_le_of_le (norm_mul_le ..) le_rfl
 
-lemma nnnorm_mul₃_le : ‖a * b * c‖₊ ≤ ‖a‖₊ * ‖b‖₊ * ‖c‖₊ :=
-  nnnorm_mul_le_of_le (norm_mul_le ..) le_rfl
+lemma nnNorm_mul₃_le : ‖a * b * c‖₊ ≤ ‖a‖₊ * ‖b‖₊ * ‖c‖₊ :=
+  nnNorm_mul_le_of_le (norm_mul_le ..) le_rfl
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_mul₃_le := nnNorm_mul₃_le
 
 theorem one_le_norm_one (β) [NormedRing β] [Nontrivial β] : 1 ≤ ‖(1 : β)‖ :=
   (le_mul_iff_one_le_left <| norm_pos_iff.mpr (one_ne_zero : (1 : β) ≠ 0)).mp
     (by simpa only [mul_one] using norm_mul_le (1 : β) 1)
 
-theorem one_le_nnnorm_one (β) [NormedRing β] [Nontrivial β] : 1 ≤ ‖(1 : β)‖₊ :=
+theorem one_le_nnNorm_one (β) [NormedRing β] [Nontrivial β] : 1 ≤ ‖(1 : β)‖₊ :=
   one_le_norm_one β
+
+@[deprecated (since := "2026-10-31")] alias one_le_nnnorm_one := one_le_nnNorm_one
 
 /-- In a seminormed ring, the left-multiplication `AddMonoidHom` is bounded. -/
 theorem mulLeft_bound (x : α) : ∀ y : α, ‖AddMonoidHom.mulLeft x y‖ ≤ ‖x‖ * ‖y‖ :=
@@ -254,7 +265,7 @@ instance NonUnitalSubring.nonUnitalSeminormedRing {E : Type*}
     NonUnitalSeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toNonUnitalRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A non-unital subalgebra of a non-unital seminormed ring is also a non-unital seminormed ring,
 with the restriction of the norm. -/
@@ -314,7 +325,7 @@ instance Subring.seminormedRing {E : Type*} [SeminormedRing E] (s : Subring E) :
     SeminormedRing s :=
   fast_instance%
   { s.seminormedAddCommGroup, s.toRing with
-    norm_mul_le a b := norm_mul_le a.1 b.1 }
+    norm_mul_le a b := norm_mul_le a.val b.val }
 
 /-- A subalgebra of a seminormed ring is also a seminormed ring, with the restriction of the
 norm. -/
@@ -344,37 +355,61 @@ theorem List.norm_prod_le' : ∀ {l : List α}, l ≠ [] → ‖l.prod‖ ≤ (l
   | [a], _ => by simp
   | a::b::l, _ => by
     rw [List.map_cons, List.prod_cons, List.prod_cons (a := ‖a‖)]
-    refine le_trans (norm_mul_le _ _) (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-    exact List.norm_prod_le' (List.cons_ne_nil b l)
+    grw [norm_mul_le, List.norm_prod_le' (List.cons_ne_nil b l)]
 
-theorem List.nnnorm_prod_le' {l : List α} (hl : l ≠ []) : ‖l.prod‖₊ ≤ (l.map nnnorm).prod :=
+theorem List.nnNorm_prod_le' {l : List α} (hl : l ≠ []) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
   (List.norm_prod_le' hl).trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
+
+@[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le' := List.nnNorm_prod_le'
 
 theorem List.norm_prod_le [NormOneClass α] : ∀ l : List α, ‖l.prod‖ ≤ (l.map norm).prod
   | [] => by simp
   | a::l => List.norm_prod_le' (List.cons_ne_nil a l)
 
-theorem List.nnnorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ ≤ (l.map nnnorm).prod :=
+theorem List.nnNorm_prod_le [NormOneClass α] (l : List α) : ‖l.prod‖₊ ≤ (l.map nnNorm).prod :=
   l.norm_prod_le.trans_eq <| by simp [NNReal.coe_list_prod, List.map_map]
 
-theorem Finset.norm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
-    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  have : l.map f ≠ [] := by simpa using! hs
-  simpa using! List.norm_prod_le' this
+@[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_le := List.nnNorm_prod_le
 
-theorem Finset.nnnorm_prod_le' {α : Type*} [NormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+lemma Multiset.norm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le' (by simpa using hm)
+
+lemma Multiset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] {m : Multiset α} (hm : m ≠ 0) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  (m.norm_prod_le' hm).trans_eq <| by simp [NNReal.coe_multiset_prod]
+
+lemma Multiset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖ ≤ (m.map norm).prod := by
+  rcases m with ⟨l⟩
+  simpa using List.norm_prod_le l
+
+lemma Multiset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (m : Multiset α) :
+    ‖m.prod‖₊ ≤ (m.map nnNorm).prod :=
+  m.norm_prod_le.trans_eq <| by simp [NNReal.coe_multiset_prod]
+
+theorem Finset.norm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
+    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le' (by simpa using hs)
+
+theorem Finset.nnNorm_prod_le' {α : Type*} [SeminormedCommRing α] (s : Finset ι) (hs : s.Nonempty)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le' hs f).trans_eq <| by simp [NNReal.coe_prod]
 
-theorem Finset.norm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
-    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
-  rcases s with ⟨⟨l⟩, hl⟩
-  simpa using! (l.map f).norm_prod_le
+@[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le' := Finset.nnNorm_prod_le'
 
-theorem Finset.nnnorm_prod_le {α : Type*} [NormedCommRing α] [NormOneClass α] (s : Finset ι)
+theorem Finset.norm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
+    (f : ι → α) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
+  rcases s with ⟨m, hm⟩
+  simpa using (m.map f).norm_prod_le
+
+theorem Finset.nnNorm_prod_le {α : Type*} [SeminormedCommRing α] [NormOneClass α] (s : Finset ι)
     (f : ι → α) : ‖∏ i ∈ s, f i‖₊ ≤ ∏ i ∈ s, ‖f i‖₊ :=
   (s.norm_prod_le f).trans_eq <| by simp [NNReal.coe_prod]
+
+@[deprecated (since := "2026-10-31")] alias Finset.nnnorm_prod_le := Finset.nnNorm_prod_le
 
 lemma norm_natAbs (z : ℤ) :
     ‖(z.natAbs : α)‖ = ‖(z : α)‖ := by
@@ -382,35 +417,43 @@ lemma norm_natAbs (z : ℤ) :
   · rw [← Int.cast_natCast, ← hz]
   · rw [← Int.cast_natCast, ← norm_neg, ← Int.cast_neg, ← hz]
 
-lemma nnnorm_natAbs (z : ℤ) :
+lemma nnNorm_natAbs (z : ℤ) :
     ‖(z.natAbs : α)‖₊ = ‖(z : α)‖₊ := by
   simp [← NNReal.coe_inj, -Nat.cast_natAbs, norm_natAbs]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_natAbs := nnNorm_natAbs
 
 @[simp] lemma norm_intCast_abs (z : ℤ) :
     ‖((|z| : ℤ) : α)‖ = ‖(z : α)‖ := by
   simp [← norm_natAbs]
 
-@[simp] lemma nnnorm_intCast_abs (z : ℤ) :
+@[simp] lemma nnNorm_intCast_abs (z : ℤ) :
     ‖((|z| : ℤ) : α)‖₊ = ‖(z : α)‖₊ := by
-  simp [← nnnorm_natAbs]
+  simp [← nnNorm_natAbs]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_intCast_abs := nnNorm_intCast_abs
 
 /-- If `α` is a seminormed ring, then `‖a ^ n‖₊ ≤ ‖a‖₊ ^ n` for `n > 0`.
-See also `nnnorm_pow_le`. -/
-theorem nnnorm_pow_le' (a : α) : ∀ {n : ℕ}, 0 < n → ‖a ^ n‖₊ ≤ ‖a‖₊ ^ n
-  | 1, _ => by simp only [pow_one, le_rfl]
+See also `nnNorm_pow_le`. -/
+theorem nnNorm_pow_le' (a : α) : ∀ {n : ℕ}, 0 < n → ‖a ^ n‖₊ ≤ ‖a‖₊ ^ n
+  | 1, _ => by simp
   | n + 2, _ => by
     simpa only [pow_succ' _ (n + 1)] using
-      le_trans (nnnorm_mul_le _ _) (mul_le_mul_right (nnnorm_pow_le' a n.succ_pos) _)
+      le_trans (nnNorm_mul_le _ _) (mul_le_mul_right (nnNorm_pow_le' a n.succ_pos) _)
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_pow_le' := nnNorm_pow_le'
 
 /-- If `α` is a seminormed ring with `‖1‖₊ = 1`, then `‖a ^ n‖₊ ≤ ‖a‖₊ ^ n`.
-See also `nnnorm_pow_le'`. -/
-theorem nnnorm_pow_le [NormOneClass α] (a : α) (n : ℕ) : ‖a ^ n‖₊ ≤ ‖a‖₊ ^ n :=
+See also `nnNorm_pow_le'`. -/
+theorem nnNorm_pow_le [NormOneClass α] (a : α) (n : ℕ) : ‖a ^ n‖₊ ≤ ‖a‖₊ ^ n :=
   Nat.recOn n (by simp)
-    fun k _hk => nnnorm_pow_le' a k.succ_pos
+    fun k _hk => nnNorm_pow_le' a k.succ_pos
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_pow_le := nnNorm_pow_le
 
 /-- If `α` is a seminormed ring, then `‖a ^ n‖ ≤ ‖a‖ ^ n` for `n > 0`. See also `norm_pow_le`. -/
 theorem norm_pow_le' (a : α) {n : ℕ} (h : 0 < n) : ‖a ^ n‖ ≤ ‖a‖ ^ n := by
-  simpa only [NNReal.coe_pow, coe_nnnorm] using NNReal.coe_mono (nnnorm_pow_le' a h)
+  simpa only [NNReal.coe_pow, coe_nnNorm] using NNReal.coe_mono (nnNorm_pow_le' a h)
 
 /-- If `α` is a seminormed ring with `‖1‖ = 1`, then `‖a ^ n‖ ≤ ‖a‖ ^ n`.
 See also `norm_pow_le'`. -/
@@ -427,12 +470,16 @@ theorem norm_neg_pow (a : α) (n : ℕ) : ‖(-a) ^ n‖ = ‖a ^ n‖ := by
   split_ifs <;> simp
 
 @[simp]
-theorem nnnorm_neg_pow (a : α) (n : ℕ) : ‖(-a) ^ n‖₊ = ‖a ^ n‖₊ := by
-  simp [nnnorm]
+theorem nnNorm_neg_pow (a : α) (n : ℕ) : ‖(-a) ^ n‖₊ = ‖a ^ n‖₊ := by
+  simp [nnNorm]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_neg_pow := nnNorm_neg_pow
 
 @[simp]
-theorem enorm_neg_pow (a : α) (n : ℕ) : ‖(-a) ^ n‖ₑ = ‖a ^ n‖ₑ := by
-  simp [enorm]
+theorem eNorm_neg_pow (a : α) (n : ℕ) : ‖(-a) ^ n‖ₑ = ‖a ^ n‖ₑ := by
+  simp [eNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_neg_pow := eNorm_neg_pow
 
 instance ULift.seminormedRing : SeminormedRing (ULift α) :=
   { ULift.nonUnitalSeminormedRing, ULift.ring with }
@@ -463,11 +510,15 @@ lemma norm_sub_mul_le' (hb : ‖b‖ ≤ 1) : ‖c - a * b‖ ≤ ‖1 - a‖ + 
 
 /-- This inequality is particularly useful when `c = 1` and `‖a‖ = ‖b‖ = 1` as it then shows that
 chord length is a metric on the unit complex numbers. -/
-lemma nnnorm_sub_mul_le (ha : ‖a‖₊ ≤ 1) : ‖c - a * b‖₊ ≤ ‖c - a‖₊ + ‖1 - b‖₊ := norm_sub_mul_le ha
+lemma nnNorm_sub_mul_le (ha : ‖a‖₊ ≤ 1) : ‖c - a * b‖₊ ≤ ‖c - a‖₊ + ‖1 - b‖₊ := norm_sub_mul_le ha
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_sub_mul_le := nnNorm_sub_mul_le
 
 /-- This inequality is particularly useful when `c = 1` and `‖a‖ = ‖b‖ = 1` as it then shows that
 chord length is a metric on the unit complex numbers. -/
-lemma nnnorm_sub_mul_le' (hb : ‖b‖₊ ≤ 1) : ‖c - a * b‖₊ ≤ ‖1 - a‖₊ + ‖c - b‖₊ := norm_sub_mul_le' hb
+lemma nnNorm_sub_mul_le' (hb : ‖b‖₊ ≤ 1) : ‖c - a * b‖₊ ≤ ‖1 - a‖₊ + ‖c - b‖₊ := norm_sub_mul_le' hb
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_sub_mul_le' := nnNorm_sub_mul_le'
 
 lemma norm_commutator_units_sub_one_le (a b : αˣ) :
     ‖(a * b * a⁻¹ * b⁻¹).val - 1‖ ≤ 2 * ‖a⁻¹.val‖ * ‖b⁻¹.val‖ * ‖a.val - 1‖ * ‖b.val - 1‖ :=
@@ -482,12 +533,15 @@ lemma norm_commutator_units_sub_one_le (a b : αˣ) :
       gcongr <;> exact norm_mul_le ..
     _ = 2 * ‖a⁻¹.val‖ * ‖b⁻¹.val‖ * ‖a.val - 1‖ * ‖b.val - 1‖ := by ring
 
-lemma nnnorm_commutator_units_sub_one_le (a b : αˣ) :
+lemma nnNorm_commutator_units_sub_one_le (a b : αˣ) :
     ‖(a * b * a⁻¹ * b⁻¹).val - 1‖₊ ≤ 2 * ‖a⁻¹.val‖₊ * ‖b⁻¹.val‖₊ * ‖a.val - 1‖₊ * ‖b.val - 1‖₊ := by
   simpa using! norm_commutator_units_sub_one_le a b
 
-/-- A homomorphism `f` between semi_normed_rings is bounded if there exists a positive
-  constant `C` such that for all `x` in `α`, `norm (f x) ≤ C * norm x`. -/
+@[deprecated (since := "2026-10-31")]
+alias nnnorm_commutator_units_sub_one_le := nnNorm_commutator_units_sub_one_le
+
+/-- A homomorphism `f` between semi-normed rings is bounded if there exists a positive
+constant `C` such that for all `x` in `α`, `norm (f x) ≤ C * norm x`. -/
 def RingHom.IsBounded {α : Type*} [SeminormedRing α] {β : Type*} [SeminormedRing β]
     (f : α →+* β) : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ x : α, norm (f x) ≤ C * norm x
@@ -520,8 +574,10 @@ variable [NormedRing α]
 theorem Units.norm_pos [Nontrivial α] (x : αˣ) : 0 < ‖(x : α)‖ :=
   norm_pos_iff.mpr (Units.ne_zero x)
 
-theorem Units.nnnorm_pos [Nontrivial α] (x : αˣ) : 0 < ‖(x : α)‖₊ :=
+theorem Units.nnNorm_pos [Nontrivial α] (x : αˣ) : 0 < ‖(x : α)‖₊ :=
   x.norm_pos
+
+@[deprecated (since := "2026-10-31")] alias Units.nnnorm_pos := Units.nnNorm_pos
 
 instance ULift.normedRing : NormedRing (ULift α) :=
   { ULift.seminormedRing, ULift.normedAddCommGroup with }
@@ -649,11 +705,11 @@ instance MulOpposite.instNormedCommRing : NormedCommRing αᵐᵒᵖ where
   __ := instNormedRing
   __ := instSeminormedCommRing
 
-/-- The restriction of a power-multiplicative function to a subalgebra is power-multiplicative. -/
+@[deprecated "Use `IsPowMul.comp` instead." (since := "2026-11-18")]
 theorem IsPowMul.restriction {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     (A : Subalgebra R S) {f : S → ℝ} (hf_pm : IsPowMul f) :
-    IsPowMul fun x : A => f x.val := fun x n hn => by
-  simpa using hf_pm (↑x) hn
+    IsPowMul fun x : A => f x.val :=
+  hf_pm.comp (.ofHom A.val)
 
 end NormedCommRing
 
@@ -666,14 +722,17 @@ open NNReal
 
 theorem norm_eq (x : ℝ≥0) : ‖(x : ℝ)‖ = x := by rw [Real.norm_eq_abs, x.abs_eq]
 
-@[simp] lemma nnnorm_eq (x : ℝ≥0) : ‖(x : ℝ)‖₊ = x := by ext; simp [nnnorm]
-@[simp] lemma enorm_eq (x : ℝ≥0) : ‖(x : ℝ)‖ₑ = x := by simp [enorm]
+@[simp] lemma nnNorm_eq (x : ℝ≥0) : ‖(x : ℝ)‖₊ = x := by ext; simp [nnNorm]
+@[simp] lemma eNorm_eq (x : ℝ≥0) : ‖(x : ℝ)‖ₑ = x := by simp [eNorm]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_eq := nnNorm_eq
+@[deprecated (since := "2026-11-06")] alias enorm_eq := eNorm_eq
 
 end NNReal
 
 /-- A restatement of `MetricSpace.tendsto_atTop` in terms of the norm. -/
 theorem NormedAddCommGroup.tendsto_atTop [Nonempty α] [Preorder α] [IsDirectedOrder α]
-    {β : Type*} [SeminormedAddCommGroup β] {f : α → β} {b : β} :
+    {E : Type*} [SeminormedAddCommGroup E] {f : α → E} {b : E} :
     Tendsto f atTop (𝓝 b) ↔ ∀ ε, 0 < ε → ∃ N, ∀ n, N ≤ n → ‖f n - b‖ < ε :=
   (atTop_basis.tendsto_iff Metric.nhds_basis_ball).trans (by simp [dist_eq_norm])
 
@@ -681,7 +740,7 @@ theorem NormedAddCommGroup.tendsto_atTop [Nonempty α] [Preorder α] [IsDirected
 uses `∃ N, ∀ n > N, ...` rather than `∃ N, ∀ n ≥ N, ...`
 -/
 theorem NormedAddCommGroup.tendsto_atTop' [Nonempty α] [Preorder α] [IsDirectedOrder α]
-    [NoMaxOrder α] {β : Type*} [SeminormedAddCommGroup β] {f : α → β} {b : β} :
+    [NoMaxOrder α] {E : Type*} [SeminormedAddCommGroup E] {f : α → E} {b : E} :
     Tendsto f atTop (𝓝 b) ↔ ∀ ε, 0 < ε → ∃ N, ∀ n, N < n → ‖f n - b‖ < ε :=
   (atTop_basis_Ioi.tendsto_iff Metric.nhds_basis_ball).trans (by simp [dist_eq_norm])
 
@@ -698,14 +757,19 @@ class RingHomIsometric [Semiring R₁] [Semiring R₂] [Norm R₁] [Norm R₂] (
 attribute [simp] RingHomIsometric.norm_map
 
 @[simp]
-theorem RingHomIsometric.nnnorm_map [SeminormedRing R₁] [SeminormedRing R₂] (σ : R₁ →+* R₂)
+theorem RingHomIsometric.nnNorm_map [SeminormedRing R₁] [SeminormedRing R₂] (σ : R₁ →+* R₂)
     [RingHomIsometric σ] (x : R₁) : ‖σ x‖₊ = ‖x‖₊ :=
   NNReal.eq norm_map
 
+@[deprecated (since := "2026-10-31")]
+alias RingHomIsometric.nnnorm_map := RingHomIsometric.nnNorm_map
+
 @[simp]
-theorem RingHomIsometric.enorm_map [SeminormedRing R₁] [SeminormedRing R₂] (σ : R₁ →+* R₂)
+theorem RingHomIsometric.eNorm_map [SeminormedRing R₁] [SeminormedRing R₂] (σ : R₁ →+* R₂)
     [RingHomIsometric σ] (x : R₁) : ‖σ x‖ₑ = ‖x‖ₑ :=
-  congrArg ENNReal.ofNNReal <| nnnorm_map σ x
+  congrArg ENNReal.ofNNReal <| nnNorm_map σ x
+
+@[deprecated (since := "2026-11-06")] alias RingHomIsometric.enorm_map := RingHomIsometric.eNorm_map
 
 variable [SeminormedRing R₁]
 
@@ -731,11 +795,29 @@ section SeminormedAddCommGroup
 
 variable [SeminormedAddCommGroup α] [Mul α] [NormMulClass α] (a b : α)
 
-@[simp] lemma nnnorm_mul : ‖a * b‖₊ = ‖a‖₊ * ‖b‖₊ := NNReal.eq <| norm_mul a b
+@[simp] lemma nnNorm_mul : ‖a * b‖₊ = ‖a‖₊ * ‖b‖₊ := NNReal.eq <| norm_mul a b
 
-@[simp] lemma enorm_mul : ‖a * b‖ₑ = ‖a‖ₑ * ‖b‖ₑ := by simp [enorm]
+@[deprecated (since := "2026-10-31")] alias nnnorm_mul := nnNorm_mul
+
+@[simp] lemma eNorm_mul : ‖a * b‖ₑ = ‖a‖ₑ * ‖b‖ₑ := by simp [eNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_mul := eNorm_mul
 
 end SeminormedAddCommGroup
+
+section NonUnitalSeminormedRing
+
+variable [NonUnitalSeminormedRing α] [NormMulClass α] (a b c : α)
+
+@[simp]
+lemma dist_mul_left₀ : dist (a * b) (a * c) = ‖a‖ * dist b c := by
+  simp [dist_eq_norm, ← mul_sub]
+
+@[simp]
+lemma dist_mul_right₀ : dist (a * c) (b * c) = dist a b * ‖c‖ := by
+  simp [dist_eq_norm, ← sub_mul]
+
+end NonUnitalSeminormedRing
 
 section SeminormedRing
 
@@ -749,29 +831,38 @@ def normHom : α →*₀ ℝ where
   map_one' := norm_one
   map_mul' := norm_mul
 
-/-- `nnnorm` as a `MonoidWithZeroHom`. -/
+/-- `nnNorm` as a `MonoidWithZeroHom`. -/
 @[simps]
-def nnnormHom : α →*₀ ℝ≥0 where
+def nnNormHom : α →*₀ ℝ≥0 where
   toFun := (‖·‖₊)
-  map_zero' := nnnorm_zero
-  map_one' := nnnorm_one
-  map_mul' := nnnorm_mul
+  map_zero' := nnNorm_zero
+  map_one' := nnNorm_one
+  map_mul' := nnNorm_mul
+
+@[deprecated (since := "2026-10-31")] alias nnnormHom := nnNormHom
+@[deprecated (since := "2026-10-31")] alias nnnormHom_apply := nnNormHom_apply
 
 @[simp]
 theorem norm_pow (a : α) : ∀ n : ℕ, ‖a ^ n‖ = ‖a‖ ^ n :=
   (normHom.toMonoidHom : α →* ℝ).map_pow a
 
 @[simp]
-theorem nnnorm_pow (a : α) (n : ℕ) : ‖a ^ n‖₊ = ‖a‖₊ ^ n :=
-  (nnnormHom.toMonoidHom : α →* ℝ≥0).map_pow a n
+theorem nnNorm_pow (a : α) (n : ℕ) : ‖a ^ n‖₊ = ‖a‖₊ ^ n :=
+  (nnNormHom.toMonoidHom : α →* ℝ≥0).map_pow a n
 
-@[simp] lemma enorm_pow (a : α) (n : ℕ) : ‖a ^ n‖ₑ = ‖a‖ₑ ^ n := by simp [enorm]
+@[deprecated (since := "2026-10-31")] alias nnnorm_pow := nnNorm_pow
+
+@[simp] lemma eNorm_pow (a : α) (n : ℕ) : ‖a ^ n‖ₑ = ‖a‖ₑ ^ n := by simp [eNorm]
+
+@[deprecated (since := "2026-11-06")] alias enorm_pow := eNorm_pow
 
 protected theorem List.norm_prod (l : List α) : ‖l.prod‖ = (l.map norm).prod :=
   map_list_prod (normHom.toMonoidHom : α →* ℝ) _
 
-protected theorem List.nnnorm_prod (l : List α) : ‖l.prod‖₊ = (l.map nnnorm).prod :=
-  map_list_prod (nnnormHom.toMonoidHom : α →* ℝ≥0) _
+protected theorem List.nnNorm_prod (l : List α) : ‖l.prod‖₊ = (l.map nnNorm).prod :=
+  map_list_prod (nnNormHom.toMonoidHom : α →* ℝ≥0) _
+
+@[deprecated (since := "2026-10-31")] protected alias List.nnnorm_prod := List.nnNorm_prod
 
 @[simp]
 theorem List.norm_prod_map (l : List β) (f : β → α) :
@@ -779,9 +870,11 @@ theorem List.norm_prod_map (l : List β) (f : β → α) :
   aesop (add simp List.norm_prod)
 
 @[simp]
-theorem List.nnnorm_prod_map (l : List β) (f : β → α) :
+theorem List.nnNorm_prod_map (l : List β) (f : β → α) :
     ‖(l.map f).prod‖₊ = (l.map (‖f ·‖₊)).prod := by
-  aesop (add simp List.nnnorm_prod)
+  aesop (add simp List.nnNorm_prod)
+
+@[deprecated (since := "2026-10-31")] alias List.nnnorm_prod_map := List.nnNorm_prod_map
 
 end SeminormedRing
 
@@ -794,14 +887,18 @@ theorem norm_prod (s : Finset β) (f : β → α) : ‖∏ b ∈ s, f b‖ = ∏
   map_prod normHom.toMonoidHom f s
 
 @[simp]
-theorem nnnorm_prod (s : Finset β) (f : β → α) : ‖∏ b ∈ s, f b‖₊ = ∏ b ∈ s, ‖f b‖₊ :=
-  map_prod nnnormHom.toMonoidHom f s
+theorem nnNorm_prod (s : Finset β) (f : β → α) : ‖∏ b ∈ s, f b‖₊ = ∏ b ∈ s, ‖f b‖₊ :=
+  map_prod nnNormHom.toMonoidHom f s
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_prod := nnNorm_prod
 
 protected theorem Multiset.norm_prod (s : Multiset α) : ‖s.prod‖ = (s.map norm).prod :=
   map_multiset_prod (normHom.toMonoidHom : α →* ℝ) _
 
-protected theorem Multiset.nnnorm_prod (s : Multiset α) : ‖s.prod‖₊ = (s.map nnnorm).prod :=
-  map_multiset_prod (nnnormHom.toMonoidHom : α →* ℝ≥0) _
+protected theorem Multiset.nnNorm_prod (s : Multiset α) : ‖s.prod‖₊ = (s.map nnNorm).prod :=
+  map_multiset_prod (nnNormHom.toMonoidHom : α →* ℝ≥0) _
+
+@[deprecated (since := "2026-10-31")] protected alias Multiset.nnnorm_prod := Multiset.nnNorm_prod
 
 @[simp]
 theorem Multiset.norm_prod_map (s : Multiset β) (f : β → α) :
@@ -809,9 +906,11 @@ theorem Multiset.norm_prod_map (s : Multiset β) (f : β → α) :
   simp [Multiset.norm_prod]
 
 @[simp]
-theorem Multiset.nnnorm_prod_map (s : Multiset β) (f : β → α) :
+theorem Multiset.nnNorm_prod_map (s : Multiset β) (f : β → α) :
     ‖(s.map f).prod‖₊ = (s.map (‖f ·‖₊)).prod := by
-  simp [Multiset.nnnorm_prod]
+  simp [Multiset.nnNorm_prod]
+
+@[deprecated (since := "2026-10-31")] alias Multiset.nnnorm_prod_map := Multiset.nnNorm_prod_map
 
 end SeminormedCommRing
 
@@ -844,7 +943,7 @@ end NormedRing
 
 end NormMulClass
 
-/-! ### Induced normed structures -/
+/-! ## Induced normed structures -/
 
 section Induced
 
@@ -853,7 +952,7 @@ variable {F : Type*} (R S : Type*) [FunLike F R S]
 /-- A non-unital ring homomorphism from a `NonUnitalRing` to a `NonUnitalSeminormedRing`
 induces a `NonUnitalSeminormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NonUnitalSeminormedRing.induced [NonUnitalRing R] [NonUnitalSeminormedRing S]
     [NonUnitalRingHomClass F R S] (f : F) : NonUnitalSeminormedRing R := fast_instance%
   { SeminormedAddCommGroup.induced R S f, ‹NonUnitalRing R› with
@@ -862,7 +961,7 @@ abbrev NonUnitalSeminormedRing.induced [NonUnitalRing R] [NonUnitalSeminormedRin
 /-- An injective non-unital ring homomorphism from a `NonUnitalRing` to a
 `NonUnitalNormedRing` induces a `NonUnitalNormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NonUnitalNormedRing.induced [NonUnitalRing R] [NonUnitalNormedRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) :
     NonUnitalNormedRing R := fast_instance%
@@ -871,7 +970,7 @@ abbrev NonUnitalNormedRing.induced [NonUnitalRing R] [NonUnitalNormedRing S]
 /-- A non-unital ring homomorphism from a `Ring` to a `SeminormedRing` induces a
 `SeminormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev SeminormedRing.induced [Ring R] [SeminormedRing S] [NonUnitalRingHomClass F R S] (f : F) :
     SeminormedRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, SeminormedAddCommGroup.induced R S f, ‹Ring R› with }
@@ -879,7 +978,7 @@ abbrev SeminormedRing.induced [Ring R] [SeminormedRing S] [NonUnitalRingHomClass
 /-- An injective non-unital ring homomorphism from a `Ring` to a `NormedRing` induces a
 `NormedRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedRing.induced [Ring R] [NormedRing S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, NormedAddCommGroup.induced R S f hf, ‹Ring R› with }
@@ -887,7 +986,7 @@ abbrev NormedRing.induced [Ring R] [NormedRing S] [NonUnitalRingHomClass F R S] 
 /-- A non-unital ring homomorphism from a `NonUnitalCommRing` to a `NonUnitalSeminormedCommRing`
 induces a `NonUnitalSeminormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NonUnitalSeminormedCommRing.induced [NonUnitalCommRing R] [NonUnitalSeminormedCommRing S]
     [NonUnitalRingHomClass F R S] (f : F) : NonUnitalSeminormedCommRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, ‹NonUnitalCommRing R› with }
@@ -895,7 +994,7 @@ abbrev NonUnitalSeminormedCommRing.induced [NonUnitalCommRing R] [NonUnitalSemin
 /-- An injective non-unital ring homomorphism from a `NonUnitalCommRing` to a
 `NonUnitalNormedCommRing` induces a `NonUnitalNormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NonUnitalNormedCommRing.induced [NonUnitalCommRing R] [NonUnitalNormedCommRing S]
     [NonUnitalRingHomClass F R S] (f : F) (hf : Function.Injective f) :
     NonUnitalNormedCommRing R := fast_instance%
@@ -903,7 +1002,7 @@ abbrev NonUnitalNormedCommRing.induced [NonUnitalCommRing R] [NonUnitalNormedCom
 /-- A non-unital ring homomorphism from a `CommRing` to a `SeminormedRing` induces a
 `SeminormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev SeminormedCommRing.induced [CommRing R] [SeminormedRing S] [NonUnitalRingHomClass F R S]
     (f : F) : SeminormedCommRing R := fast_instance%
   { NonUnitalSeminormedRing.induced R S f, SeminormedAddCommGroup.induced R S f, ‹CommRing R› with }
@@ -911,7 +1010,7 @@ abbrev SeminormedCommRing.induced [CommRing R] [SeminormedRing S] [NonUnitalRing
 /-- An injective non-unital ring homomorphism from a `CommRing` to a `NormedRing` induces a
 `NormedCommRing` structure on the domain.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev NormedCommRing.induced [CommRing R] [NormedRing S] [NonUnitalRingHomClass F R S] (f : F)
     (hf : Function.Injective f) : NormedCommRing R := fast_instance%
   { SeminormedCommRing.induced R S f, NormedAddCommGroup.induced R S f hf with }
@@ -1068,38 +1167,46 @@ end Real
 section IsUnital
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital seminormed ring is a seminormed ring.
+/--
+A unital non-unital seminormed ring is a seminormed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedRing {A : Type*} [NonUnitalSeminormedRing A]
     [IsUnital A] : SeminormedRing A where
   __ := ‹NonUnitalSeminormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toSeminormedRing in
-/-- A unital non-unital seminormed commutative ring is a seminormed commutative ring.
+/--
+A unital non-unital seminormed commutative ring is a seminormed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toSeminormedCommRing {A : Type*} [NonUnitalSeminormedCommRing A]
     [IsUnital A] : SeminormedCommRing A where
 
 attribute [local instance] IsUnital.toMulOneClass in
-/-- A unital non-unital normed ring is a normed ring.
+/--
+A unital non-unital normed ring is a normed ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedRing {A : Type*} [NonUnitalNormedRing A] [IsUnital A] :
     NormedRing A where
   __ := ‹NonUnitalNormedRing A›
   __ := toSemiring
 
 attribute [local instance] IsUnital.toNormedRing in
-/-- A unital non-unital normed commutative ring is a normed commutative ring.
+/--
+A unital non-unital normed commutative ring is a normed commutative ring.
 
 This constructor is primarily intended to be used within proofs since it creates bad definitional
-equalities. -/
+equalities.
+-/
 noncomputable abbrev IsUnital.toNormedCommRing {A : Type*} [NonUnitalNormedCommRing A]
     [IsUnital A] : NormedCommRing A where
 

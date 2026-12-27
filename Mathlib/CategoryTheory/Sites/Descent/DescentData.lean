@@ -27,9 +27,9 @@ to `R` is respectively fully faithful or an equivalence. We show that
 satisfies `F.IsPrestackFor R.arrows` for all covering sieves `R`.
 
 ## TODO (@joelriou, @chrisflav)
+
 * Introduce multiple variants of `DescentData` (when `C` has pullbacks,
   when `F` also has a covariant functoriality, etc.).
-
 -/
 
 set_option backward.defeqAttrib.useBackward true
@@ -125,7 +125,6 @@ lemma id_hom (D : F.DescentData f) (i : ι) : Hom.hom (𝟙 D) i = 𝟙 _ := rfl
 lemma comp_hom {D₁ D₂ D₃ : F.DescentData f} (φ : D₁ ⟶ D₂) (φ' : D₂ ⟶ D₃) (i : ι) :
     (φ ≫ φ').hom i = φ.hom i ≫ φ'.hom i := rfl
 
-set_option backward.defeqAttrib.useBackward true in
 /-- Given a family of morphisms `f : X i ⟶ S`, and `M : F.obj (.mk (op S))`,
 this is the object in `F.DescentData f` that is obtained by pulling back `M`
 over the `X i`. -/
@@ -233,7 +232,6 @@ def pullFunctorObj (D : F.DescentData f) :
 
 variable (F)
 
-set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Given a family of morphisms `f : X i ⟶ S` and `f' : X' j ⟶ S'`, and suitable
 commutative diagrams `p' j ≫ f (α j) = f' j ≫ p`, this is the
@@ -258,6 +256,7 @@ def pullFunctor : F.DescentData f ⥤ F.DescentData f' where
 /-- Given families of morphisms `f : X i ⟶ S` and `f' : X' j ⟶ S'`, suitable
 commutative diagrams `w j : p' j ≫ f (α j) = f' j ≫ p`, this is the natural
 isomorphism between the descent data relative to `f'` that are obtained either:
+
 * by considering the obvious descent data relative to `f` given by an object `M : F.obj (op S)`,
   followed by the application of `pullFunctor F w : F.DescentData f ⥤ F.DescentData f'`;
 * by considering the obvious descent data relative to `f'` given by pulling
@@ -401,11 +400,11 @@ lemma exists_equivalence_of_sieve_eq
     ∃ (e : F.DescentData f ≌ F.DescentData f'),
       Nonempty (F.toDescentData f ⋙ e.functor ≅ F.toDescentData f') := by
   have h₁ (i' : ι') : ∃ (i : ι) (g' : X' i' ⟶ X i), g' ≫ f i = f' i' := by
-    obtain ⟨_, _, _, ⟨i⟩, fac⟩ : Sieve.ofArrows X f (f' i') := by
+    obtain ⟨-, _, -, ⟨i⟩, fac⟩ : Sieve.ofArrows X f (f' i') := by
       rw [h]; apply Sieve.ofArrows_mk
     exact ⟨i, _, fac⟩
   have h₂ (i : ι) : ∃ (i' : ι') (g : X i ⟶ X' i'), g ≫ f' i' = f i := by
-    obtain ⟨_, _, _, ⟨i'⟩, fac⟩ : Sieve.ofArrows X' f' (f i) := by
+    obtain ⟨-, _, -, ⟨i'⟩, fac⟩ : Sieve.ofArrows X' f' (f i) := by
       rw [← h]; apply Sieve.ofArrows_mk
     exact ⟨i', _, fac⟩
   choose α p' w using h₁
@@ -567,7 +566,7 @@ lemma isPrestackFor_iff_isSheafFor {S : C} (R : Sieve S) :
     obtain ⟨X, g, rfl⟩ := Over.mk_surjective X
     obtain rfl : f = Over.homMk g := by ext; simpa using Over.w f
     exact Presieve.ofArrows.mk (ι := R.arrows.category) ⟨Over.mk g, hf⟩
-  · rintro _ _ ⟨_, h⟩
+  · rintro - - ⟨-, h⟩
     exact h
 
 lemma isPrestackFor_iff_isSheafFor' {S : C} (R : Sieve S) :
@@ -592,13 +591,16 @@ lemma isPrestackFor_iff_isSheafFor' {S : C} (R : Sieve S) :
     simpa [fac] using R.downward_closed h d.left
 
 variable {F} in
-lemma IsPrestackFor.isSheafFor'
+lemma IsPrestackFor.isSheafFor
     {S₀ : C} (S : Over S₀) {R : Sieve S} (hF : F.IsPrestackFor (Sieve.overEquiv _ R).arrows)
     (M N : F.obj (.mk (op S₀))) :
     Presieve.IsSheafFor (F.presheafHom M N) R.arrows := by
   rw [isPrestackFor_iff_isSheafFor'] at hF
   obtain ⟨S, a, rfl⟩ := S.mk_surjective
   simpa using hF M N a
+
+@[deprecated (since := "2026-11-23")]
+alias IsPrestackFor.isSheafFor' := CategoryTheory.Pseudofunctor.IsPrestackFor.isSheafFor
 
 variable {J : GrothendieckTopology C}
 
@@ -631,7 +633,7 @@ lemma IsPrestack.of_isPrestackFor
     rw [isSheaf_iff_isSheaf_of_type]
     intro U S hS
     obtain ⟨U, u, rfl⟩ := Over.mk_surjective U
-    apply (hF _ _ hS).isSheafFor'
+    apply (hF _ _ hS).isSheafFor
 
 end Pseudofunctor
 

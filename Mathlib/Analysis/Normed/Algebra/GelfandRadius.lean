@@ -5,9 +5,9 @@ Authors: Thomas Browning
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.DenselyOrdered
 public import Mathlib.Analysis.Subadditive
 
+import Mathlib.Algebra.Order.Group.DenselyOrdered
 import Mathlib.Data.Fintype.Order
 
 /-!
@@ -25,7 +25,6 @@ and proves basic properties.
 * `tendsto_gelfandRadius`: the sequence `‖a ^ k‖ ^ (1 / k)` converges to `gelfandRadius`.
 * `gelfandRadius_add_le`: `gelfandRadius` is subadditive.
 * `gelfandRadius_mul_le`: `gelfandRadius` is submultiplicative.
-
 -/
 
 public section
@@ -40,10 +39,12 @@ section SeminormedRing
 
 variable [NormedField 𝕜] [SeminormedRing A] [SeminormedRing B] [NormedAlgebra 𝕜 A]
 
-/-- The limit `‖a ^ k‖ ^ (1 / k)` of an element `a` in a normed ring.
+/--
+The limit `‖a ^ k‖ ^ (1 / k)` of an element `a` in a normed ring.
 We use `k : ℕ+` to ease the eventual generalization to `NonUnitalSeminormedRing`.
 
-This definition is not exposed. Use `tendsto_gelfandRadius` instead. -/
+This definition is not exposed. Use `tendsto_gelfandRadius` instead.
+-/
 noncomputable def gelfandRadius (a : A) : ℝ :=
   atTop.limUnder fun k : ℕ+ ↦ ‖a ^ (k : ℕ)‖ ^ (k : ℝ)⁻¹
 

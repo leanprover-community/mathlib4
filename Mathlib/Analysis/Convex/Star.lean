@@ -27,7 +27,7 @@ Note that this has nothing to do with star rings, `Star` and co.
 
 ## Implementation notes
 
-Instead of saying that a set is star-convex, we say a set is star-convex *at a point*. This has the
+Instead of saying that a set is star-convex, we say a set is star-convex _at a point_. This has the
 advantage of allowing us to talk about convexity as being "everywhere star-convexity" and of making
 the union of star-convex sets be star-convex.
 
@@ -44,7 +44,6 @@ Replace with `Convexity.IsStarConvexSet`.
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -91,7 +90,7 @@ theorem starConvex_iff_pointwise_add_subset :
     StarConvex 𝕜 x s ↔ ∀ ⦃a b : 𝕜⦄, 0 ≤ a → 0 ≤ b → a + b = 1 → a • {x} + b • s ⊆ s := by
   refine
     ⟨?_, fun h y hy a b ha hb hab =>
-      h ha hb hab (add_mem_add (smul_mem_smul_set <| mem_singleton _) ⟨_, hy, rfl⟩)⟩
+      h ha hb hab (add_mem_add (smul_mem_smul_set <| mem_singleton_self _) ⟨_, hy, rfl⟩)⟩
   rintro hA a b ha hb hab w ⟨au, ⟨u, rfl : u = x, rfl⟩, bv, ⟨v, hv, rfl⟩, rfl⟩
   exact hA hv ha hb hab
 
@@ -133,7 +132,7 @@ theorem starConvex_iUnion₂ {ι : Sort*} {κ : ι → Sort*} {s : (i : ι) → 
 theorem starConvex_sUnion {S : Set (Set E)} (hS : ∀ s ∈ S, StarConvex 𝕜 x s) :
     StarConvex 𝕜 x (⋃₀ S) := by
   rw [sUnion_eq_iUnion]
-  exact starConvex_iUnion fun s => hS _ s.2
+  exact starConvex_iUnion fun s => hS _ s.property
 
 theorem StarConvex.prod {y : F} {s : Set E} {t : Set F} (hs : StarConvex 𝕜 x s)
     (ht : StarConvex 𝕜 y t) : StarConvex 𝕜 (x, y) (s ×ˢ t) := fun _ hy _ _ ha hb hab =>
@@ -187,12 +186,12 @@ theorem starConvex_iff_openSegment_subset [ZeroLEOneClass 𝕜] (hx : x ∈ s) :
     forall₂_congr fun _ hy => (openSegment_subset_iff_segment_subset hx hy).symm
 
 theorem starConvex_singleton (x : E) : StarConvex 𝕜 x {x} := by
-  rintro y (rfl : y = x) a b _ _ hab
+  rintro y (rfl : y = x) a b - - hab
   exact Convex.combo_self hab _
 
 theorem StarConvex.linear_image (hs : StarConvex 𝕜 x s) (f : E →ₗ[𝕜] F) :
     StarConvex 𝕜 (f x) (f '' s) := by
-  rintro _ ⟨y, hy, rfl⟩ a b ha hb hab
+  rintro - ⟨y, hy, rfl⟩ a b ha hb hab
   exact ⟨a • x + b • y, hs hy ha hb hab, by rw [f.map_add, f.map_smul, f.map_smul]⟩
 
 theorem StarConvex.is_linear_image (hs : StarConvex 𝕜 x s) {f : E → F} (hf : IsLinearMap 𝕜 f) :
@@ -412,7 +411,7 @@ end AddCommGroup
 end LinearOrderedField
 
 /-!
-#### Star-convex sets in an ordered space
+## Star-convex sets in an ordered space
 
 Relates `starConvex` and `Set.ordConnected`.
 -/

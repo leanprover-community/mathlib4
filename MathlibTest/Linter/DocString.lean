@@ -1,5 +1,7 @@
-import Mathlib.Tactic.AdaptationNote
-import Mathlib.Tactic.Linter.DocString
+module
+
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Linter.DocString
 
 /-! # Tests for the `docstring` linter -/
 
@@ -143,7 +145,6 @@ def extractAttrs (stx : TSyntax ``Command.declModifiers) :
     return atts
   | _ => return #[]
 end
-
 
 /-! ## Tests for Verso-compatible docstrings -/
 

@@ -5,11 +5,11 @@ Authors: Antoine Chambert-Loir
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.DualNumber
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
 public import Mathlib.Algebra.Star.Unitary
 
+import Mathlib.Algebra.Algebra.Rat  -- shake: keep (used in `example` only)
 import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -18,29 +18,30 @@ import Mathlib.Tactic.FieldSimp
 Let `R` be a commutative ring. We define:
 
 * `QuadraticAlgebra.star`: the quadratic involution
-
 * `QuadraticAlgebra.norm`: the norm
-
 * `QuadraticAlgebra.trace`: the trace, as an `R`-linear map
-
 * `QuadraticAlgebra.changeGenerator` and `QuadraticAlgebra.changeGeneratorEquiv`: the `R`-algebra
   map, respectively isomorphism (when `u` is a unit), induced by the change of generator
   `ω ↦ u • ω + k`
 
 * `QuadraticAlgebra.mapRingHom`: the ring homomorphism induced by a ring homomorphism `R →+* S`
-
 * `QuadraticAlgebra.baseChange`: the `R`-algebra homomorphism induced by a base change `R → S`
 
 We prove:
 
 * `QuadraticAlgebra.isUnit_iff_norm_isUnit`:
   `w : QuadraticAlgebra R a b` is a unit iff `w.norm` is a unit in `R`.
-
 * `QuadraticAlgebra.norm_mem_nonZeroDivisors_iff`:
   `w : QuadraticAlgebra R a b` isn't a zero divisor iff
   `w.norm` isn't a zero divisor in `R`.
 
-* If `K` is a field, and `∀ r, r ^ 2 ≠ a + b * r`, then `QuadraticAlgebra K a b` is a field.
+## Implementation notes
+
+If `K` is a field, then `QuadraticAlgebra K a b` is a field if and only if `X ^ 2 - b * X - a` has
+no root in `K`. The `Field` instance takes this condition as `[Fact (∀ r, r ^ 2 ≠ a + b * r)]`,
+which is inferred from `[Fact (¬ IsSquare a)]` when `b = 0`. (In
+`Mathlib/Algebra/QuadraticAlgebra/Discriminant.lean`, it is also inferred from
+`[Fact (¬ IsSquare (discr a b))]` when `2 ≠ 0` in `K`.)
 -/
 
 @[expose] public section
@@ -234,8 +235,7 @@ theorem mul_star (x y : R) :
   ext <;> simp <;> ring
 
 instance : StarRing (QuadraticAlgebra R a b) where
-  star_involutive _ := by
-    refine QuadraticAlgebra.ext (by simp) (neg_neg _)
+  star_involutive _ := QuadraticAlgebra.ext (by simp) (neg_neg _)
   star_mul a b := by ext <;>
     simp only [re_star, re_mul, im_mul, im_star, mul_neg, neg_mul, neg_neg] <;> ring
   star_add _ _ := QuadraticAlgebra.ext (by simp only [re_star, re_add, im_add]; ring) (neg_add _ _)
@@ -244,6 +244,17 @@ instance : StarRing (QuadraticAlgebra R a b) where
 theorem sub_star (z : QuadraticAlgebra R a b) :
     z - star z = z.im • (ω - star ω) := by
   ext <;> simp <;> ring
+
+/-- Conjugation as an `R`-algebra automorphism of `QuadraticAlgebra R a b`. -/
+def starAlgEquiv : QuadraticAlgebra R a b ≃ₐ[R] QuadraticAlgebra R a b where
+  __ := starRingAut
+  map_smul' _ _ := by ext <;> simp [mul_add, mul_left_comm]
+
+@[simp]
+theorem starAlgEquiv_apply (z : QuadraticAlgebra R a b) : starAlgEquiv z = star z := rfl
+
+@[simp]
+theorem starAlgEquiv_symm_apply (z : QuadraticAlgebra R a b) : starAlgEquiv.symm z = star z := rfl
 
 end star
 
@@ -268,8 +279,17 @@ theorem norm_zero : norm (0 : QuadraticAlgebra R a b) = 0 := by simp [norm]
 theorem norm_one : norm (1 : QuadraticAlgebra R a b) = 1 := by simp [norm]
 
 @[simp]
+theorem norm_omega : norm (ω : QuadraticAlgebra R a b) = -a := by simp [norm]
+
+@[simp]
 theorem norm_algebraMap (r : R) : norm (algebraMap R (QuadraticAlgebra R a b) r) = r ^ 2 := by
   simp [norm_def, pow_two]
+
+@[simp]
+theorem norm_smul {S : Type*} [Monoid S] [DistribMulAction S R] [IsScalarTower S R R]
+    (s : S) (z : QuadraticAlgebra R a b) :
+    norm (s • z) = s ^ 2 • norm z := by
+  simp [norm_def, mul_smul_comm, smul_sub, pow_two, mul_smul, smul_mul_assoc]
 
 @[simp]
 theorem norm_natCast (n : ℕ) : norm (n : QuadraticAlgebra R a b) = n ^ 2 := by
@@ -561,8 +581,12 @@ def baseChange :
     commutes' _ := by ext <;> simp [Algebra.algebraMap_eq_smul_one] }
 
 @[simp]
+theorem toRingHom_baseChange :
+    (baseChange S a b).toRingHom = mapRingHom (algebraMap R S) a b := rfl
+
+@[deprecated toRingHom_baseChange +typeChanged (since := "2026-12-09")]
 theorem coe_baseChange :
-    baseChange S a b = mapRingHom (algebraMap R S) a b := rfl
+    RingHom.ofClass (baseChange S a b) = mapRingHom (algebraMap R S) a b := rfl
 
 /-- The `QuadraticAlgebra R a b`-algebra structure on the base change of `QuadraticAlgebra R a b`
 along `R → S`. This is not an instance, since for `R = S` it clashes with `Algebra.id`. -/
@@ -576,6 +600,25 @@ theorem baseChange_injective [FaithfulSMul R S] :
   mapRingHom_injective _ a b (FaithfulSMul.algebraMap_injective R S)
 
 end baseChange
+
+section dualNumber
+
+open scoped DualNumber
+
+variable [CommRing R]
+
+variable (R) in
+/-- `QuadraticAlgebra R 0 0` is the algebra of dual numbers, with `ω` the nilpotent `ε`. -/
+@[simps!]
+def algEquivDualNumber :
+    QuadraticAlgebra R 0 0 ≃ₐ[R] DualNumber R :=
+  AlgEquiv.ofAlgHom (lift ⟨ε, by simp⟩)
+    (DualNumber.lift ⟨(Algebra.ofId R _, ω), by ext <;> simp,
+      fun _ ↦ Commute.all _ _⟩)
+    (by apply DualNumber.algHom_ext; simp)
+    (by apply algHom_ext; simp)
+
+end dualNumber
 
 section field
 

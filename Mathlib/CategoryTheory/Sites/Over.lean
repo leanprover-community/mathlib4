@@ -17,7 +17,6 @@ for all `Y : Over X`. Then, as it is stated in SGA 4 III 5.2.1, a sieve of `Y : 
 is covering for `J.over X` if and only if the corresponding sieve of `Y.left`
 is covering for `J`. As a result, the forgetful functor
 `Over.forget X : Over X ⥤ X` is both cover-preserving and cover-lifting.
-
 -/
 
 @[expose] public section
@@ -549,8 +548,6 @@ lemma over_toGrothendieck_eq_toGrothendieck_comap_forget (X : C) :
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 instance {X : C} (f : Over X) :
     f.iteratedSliceEquiv.inverse.IsDenseSubsite (J.over _) ((J.over _).over _) where
   functorPushforward_mem_iff := by

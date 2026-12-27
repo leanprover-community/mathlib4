@@ -23,7 +23,6 @@ more properties or data for the morphisms `F.obj j ⟶ F.obj (Order.succ j)`
 which appear in the transfinite composition.
 See `MorphismProperty.TransfiniteCompositionOfShape` in the
 file `MorphismProperty.TransfiniteComposition`.
-
 -/
 
 @[expose] public section
@@ -53,7 +52,6 @@ structure TransfiniteCompositionOfShape [SuccOrder J] [WellFoundedLT J] where
   /-- the colimit of `F` identifies to `Y` -/
   isColimit : IsColimit (Cocone.mk Y incl)
   fac : isoBot.inv ≫ incl.app ⊥ = f := by cat_disch
-
 
 initialize_simps_projections TransfiniteCompositionOfShape (-isColimit)
 
@@ -86,7 +84,6 @@ def ofComposableArrows {n : ℕ} (G : ComposableArrows C n) :
   isColimit := colimitOfDiagramTerminal (Fin.isTerminalLast n) G
   fac := Category.id_comp _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- If `f` is a transfinite composition of shape `J`, then it is
 also a transfinite composition of shape `J'` if `J' ≃o J`. -/
 @[simps]
@@ -112,7 +109,6 @@ noncomputable def map (F : C ⥤ D) [PreservesWellOrderContinuousOfShape J F]
       (Cocone.ext (Iso.refl _))
   fac := by simp [← Functor.map_comp]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A transfinite composition of shape `J` induces a transfinite composition
 of shape `Set.Iic j` for any `j : J`. -/
 @[simps]
@@ -121,25 +117,24 @@ noncomputable def iic (j : J) :
   F := (Set.initialSegIic j).monotone.functor ⋙ c.F
   isoBot := Iso.refl _
   incl :=
-    { app i := c.F.map (homOfLE i.2)
+    { app i := c.F.map (homOfLE i.property)
       naturality i i' φ := by
         dsimp
         rw [← Functor.map_comp, Category.comp_id]
         rfl }
   isColimit := colimitOfDiagramTerminal isTerminalTop _
 
-set_option backward.defeqAttrib.useBackward true in
 /-- A transfinite composition of shape `J` induces a transfinite composition
 of shape `Set.Ici j` for any `j : J`. -/
 @[simps]
 noncomputable def ici (j : J) :
     TransfiniteCompositionOfShape (Set.Ici j) (c.incl.app j) where
-  F := (Subtype.mono_coe (· ∈ Set.Ici j)).functor ⋙ c.F
+  F := (Subtype.val_monotone (· ∈ Set.Ici j)).functor ⋙ c.F
   isWellOrderContinuous := Functor.IsWellOrderContinuous.restriction_setIci _
   isoBot := Iso.refl _
   incl := Functor.whiskerLeft _ c.incl
   isColimit := (Functor.Final.isColimitWhiskerEquiv
-    (Subtype.mono_coe (· ∈ Set.Ici j)).functor _).2 c.isColimit
+    (Subtype.val_monotone (· ∈ Set.Ici j)).functor _).invFun c.isColimit
 
 end TransfiniteCompositionOfShape
 

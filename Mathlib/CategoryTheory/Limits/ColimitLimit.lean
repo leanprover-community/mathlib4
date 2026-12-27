@@ -17,7 +17,7 @@ In this file, we introduce morphisms which allow to study the commutation of lim
 with colimits.
 
 In the case of an uncurried functor `F : J × K ⥤ C` there is always a
-morphism $\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)$ (see `colimitLimitToLimitColimit`).
+morphism $`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)` (see `colimitLimitToLimitColimit`).
 While it is not usually an isomorphism, with additional hypotheses on `J` and `K` it may be,
 in which case we say that "colimits commute with limits".
 
@@ -32,12 +32,12 @@ The prototypical example, proved in `CategoryTheory.Limits.FilteredColimitCommut
 is that when `C = Type`, filtered colimits commute with finite limits.
 
 ## References
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1], Section 2.13
+
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_], Section 2.13
 * [Stacks: Filtered colimits](https://stacks.math.columbia.edu/tag/002W)
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v u₁ u₂ u
 
@@ -65,9 +65,8 @@ theorem map_id_right_eq_curry_swap_map {j j' : J} {f : j ⟶ j'} {k : K} :
 variable [HasLimitsOfShape J C]
 variable [HasColimitsOfShape K C]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The universal morphism
-$\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)$.
+$`\colim_k \lim_j F(j,k) → \lim_j \colim_k F(j, k)`.
 -/
 noncomputable def colimitLimitToLimitColimit :
     colimit (curry.obj (Prod.swap K J ⋙ F) ⋙ lim) ⟶ limit (curry.obj F ⋙ colim) :=
@@ -107,7 +106,6 @@ theorem ι_colimitLimitToLimitColimit_π (j) (k) :
   dsimp [colimitLimitToLimitColimit]
   simp
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The map `colimit_limit_to_limit_colimit` realized as a map of cones. -/
 @[simps]
 noncomputable def colimitLimitToLimitColimitCone (G : J ⥤ K ⥤ C) [HasLimit G] :
