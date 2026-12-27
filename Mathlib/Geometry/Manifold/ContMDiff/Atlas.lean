@@ -237,8 +237,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorp
   -- Since `f` is a local structomorph, it is locally equal to some transferred element `e` of
   -- the `contDiffGroupoid`.
   obtain
-    ⟨e, he, he' : EqOn (c' ∘ f ∘ c.symm) e (c.symm ⁻¹' f.source ∩ e.source), hex :
-      c x ∈ e.source⟩ :=
+    ⟨e, he, he' : EqOn (c' ∘ f ∘ c.symm) e (c.target ∩ c.symm ⁻¹' f.source ∩ e.source),
+      hex : c x ∈ e.source⟩ :=
     hxf (by simp only [hx, mfld_simps])
   -- We choose a convenient set `s` in `M`.
   let s : Set M := (f.trans c').source ∩ ((c.trans e).trans c'.symm).source
@@ -260,7 +260,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorp
     simp only [s, mfld_simps] at hy
     have hy₁ : f y ∈ c'.source := by simp only [hy, mfld_simps]
     have hy₂ : y ∈ c.source := by simp only [hy, mfld_simps]
-    have hy₃ : c y ∈ c.symm ⁻¹' f.source ∩ e.source := by simp only [hy, mfld_simps]
+    have hy₃ : c y ∈ c.target ∩ c.symm ⁻¹' f.source ∩ e.source := by simp only [hy, mfld_simps]
     calc
       f y = c'.symm (c' (f y)) := by rw [c'.left_inv hy₁]
       _ = c'.symm (c' (f (c.symm (c y)))) := by rw [c.left_inv hy₂]
@@ -293,7 +293,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
             EqOn (c' ∘ f ∘ c.symm) e e.source ∧ c x ∈ e.source := by
       have h1 : c' = chartAt H (f x) := by simp only [x, c', f.right_inv hX]
       have h2 : c' ∘ f ∘ c.symm = ⇑(c.symm ≫ₕ f ≫ₕ c') := rfl
-      have hcx : c x ∈ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
+      have hcx : c x ∈ c.target ∩ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
       rw [h2]
       rw [← h1, h2, OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff'] at hxf
       · exact hxf hcx
@@ -305,7 +305,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       dsimp only [Function.comp_def]
       have hfX : f.symm X ∈ c.source := by simp only [c, x, mfld_simps]
       rw [c.left_inv hfX, f.right_inv hX]
-    have h3e : EqOn (c ∘ f.symm ∘ c'.symm) e.symm (c'.symm ⁻¹' f.target ∩ e.target) := by
+    have h3e : EqOn (c ∘ f.symm ∘ c'.symm) e.symm
+        (c'.target ∩ c'.symm ⁻¹' f.target ∩ e.target) := by
       have h1 : EqOn (c.symm ≫ₕ f ≫ₕ c').symm e.symm (e.target ∩ e.target) := by
         apply EqOn.symm
         refine e.isImage_source_target.symm_eqOn_of_inter_eq_of_eqOn ?_ ?_
@@ -328,7 +329,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     refine ⟨(h₁ x hx).continuousWithinAt, ?_⟩
     let c := chartAt H x
     let c' := chartAt H (f x)
-    rintro (hx' : c x ∈ c.symm ⁻¹' f.source)
+    rintro (hx' : c x ∈ c.target ∩ c.symm ⁻¹' f.source)
     -- propose `(c.symm.trans f).trans c'` as a candidate for a local structomorphism of `H`
     refine ⟨(c.symm.trans f).trans c', ⟨?_, ?_⟩, (?_ : EqOn (c' ∘ f ∘ c.symm) _ _), ?_⟩
     · -- regularity of the candidate local structomorphism in the forward direction
@@ -362,7 +363,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       · dsimp [c, c']; mfld_set_tac
     -- now check the candidate local structomorphism agrees with `f` where it is supposed to
     · simp only [mfld_simps]; apply eqOn_refl
-    · simp only [c, c', hx', mfld_simps]
+    · simp only [c, c', hx, mfld_simps]
 
 end IsLocalStructomorph
 

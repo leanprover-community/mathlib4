@@ -116,11 +116,8 @@ theorem contDiffWithinAt_localInvariantProp_of_le (n m : ℕ∞ω) (hmn : m ≤ 
     rw [this] at h
     have : I (e x) ∈ I.symm ⁻¹' e.target ∩ range I := by simp only [hx, mfld_simps]
     have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
-    convert (h.comp_inter _ (this.of_le hmn)).mono_of_mem_nhdsWithin _ using 1
+    convert (h.comp_inter _ (this.of_le hmn)).mono _ using 1
     · ext y; simp only [mfld_simps]
-    refine mem_nhdsWithin.mpr
-      ⟨I.symm ⁻¹' e.target, e.open_target.preimage I.continuous_symm, by
-        simp_rw [mem_preimage, I.left_inv, e.mapsTo hx], ?_⟩
     mfld_set_tac
   congr_of_forall {s x f g} h hx hf := by
     apply hf.congr
@@ -189,8 +186,11 @@ This lemma makes it possible to use the theory of local invariant properties. -/
 theorem contMDiffWithinAt_iff_liftPropWithinAt :
     ContMDiffWithinAt I I' n f s x ↔ LiftPropWithinAt (ContDiffWithinAtProp I I' n) f s x := by
   rw [liftPropWithinAt_iff']
-  exact and_congr_right fun _ ↦ contDiffWithinAt_congr_set
-    extChartAt_symm_preimage_inter_target_eventuallyEqSet
+  have : (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target =
+      I.symm ⁻¹' ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s) ∩ range I := by
+    mfld_set_tac
+  rw [ContMDiffWithinAt, this]
+  rfl
 
 variable (I I') in
 /--

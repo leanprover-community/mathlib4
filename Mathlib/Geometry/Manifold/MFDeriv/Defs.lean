@@ -174,13 +174,8 @@ theorem differentiableWithinAt_localInvariantProp :
       rw [this] at h
       have : I (e x) ∈ I.symm ⁻¹' e.target ∩ Set.range I := by simp only [hx, mfld_simps]
       have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
-      convert (h.comp' _ (this.differentiableWithinAt one_ne_zero)).mono_of_mem_nhdsWithin _
-        using 1
+      convert (h.comp' _ (this.differentiableWithinAt one_ne_zero)).mono _ using 1
       · ext y; simp only [mfld_simps]
-      refine
-        mem_nhdsWithin.mpr
-          ⟨I.symm ⁻¹' e.target, e.open_target.preimage I.continuous_symm, by
-            simp_rw [Set.mem_preimage, I.left_inv, e.mapsTo hx], ?_⟩
       mfld_set_tac
     congr_of_forall := by
       intro s x f g h hx hf
@@ -246,8 +241,11 @@ theorem mdifferentiableWithinAt_iff_liftPropWithinAt {f : M → M'} {s : Set M} 
     MDifferentiableWithinAt I I' f s x ↔
       LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x := by
   rw [liftPropWithinAt_iff']
-  exact and_congr_right fun _ ↦ differentiableWithinAt_congr_nhds <|
-    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
+  have : (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target =
+      I.symm ⁻¹' ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s) ∩ range I := by
+    mfld_set_tac
+  rw [MDifferentiableWithinAt, this]
+  rfl
 
 theorem MDifferentiableWithinAt.continuousWithinAt {f : M → M'} {s : Set M} {x : M}
     (hf : MDifferentiableWithinAt I I' f s x) :
