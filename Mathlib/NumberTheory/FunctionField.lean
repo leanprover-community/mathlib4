@@ -157,7 +157,7 @@ theorem FiniteDimensional.adjoin_algebraMap_X :
 
 theorem Algebra.IsAlgebraic.adjoin_algebraMap_X :
     Algebra.IsAlgebraic F⟮algebraMap _ K (X : F⟮X⟯)⟯ K :=
-  .tower_top (K := F⟮(X : F⟮X⟯)⟯) _
+  .tower_top F⟮(X : F⟮X⟯)⟯
 
 variable {y : K}
 

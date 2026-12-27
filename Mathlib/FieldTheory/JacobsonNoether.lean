@@ -196,7 +196,7 @@ theorem exists_separable_and_not_isCentral' {L D : Type*} [Field L] [DivisionRin
     rw [IsScalarTower.algebraMap_apply L (center D)]
     congr
     exact (equiv.apply_symm_apply x).symm
-  have _ : Algebra.IsAlgebraic (center D) D := .tower_top (K := L) _
+  have _ : Algebra.IsAlgebraic (center D) D := .tower_top L
   obtain ⟨x, hxd, hx⟩ := exists_separable_and_not_isCentral D ntrivial
   exact ⟨x, ⟨by rwa [← Subalgebra.center_toSubring L, hcenter] at hxd, IsSeparable.tower_top _ hx⟩⟩
 

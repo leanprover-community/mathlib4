@@ -174,7 +174,7 @@ theorem IsTotallyReal.maximalRealSubfield_eq_top [IsTotallyReal K] :
 variable [CharZero K] [Algebra.IsAlgebraic ℚ K]
 
 local instance (k : Subfield K) : Algebra.IsAlgebraic k K :=
-  Algebra.IsAlgebraic.tower_top k (K := ℚ) (A := K)
+  .tower_top ℚ
 
 instance isTotallyReal_maximalRealSubfield :
     IsTotallyReal (maximalRealSubfield K) where
@@ -189,8 +189,7 @@ theorem isTotallyReal_iff_le_maximalRealSubfield {E : Subfield K} :
   refine ⟨fun h ↦ h.le_maximalRealSubfield, fun h ↦ ?_⟩
   let _ : Algebra E (maximalRealSubfield K) := RingHom.toAlgebra <| Subfield.inclusion h
   have : IsScalarTower E (maximalRealSubfield K) K := IsScalarTower.of_algebraMap_eq' rfl
-  have : Algebra.IsAlgebraic E (maximalRealSubfield K) :=
-      Algebra.IsAlgebraic.tower_bot E (maximalRealSubfield K) K
+  have : Algebra.IsAlgebraic E (maximalRealSubfield K) := .tower_bot K
   exact IsTotallyReal.of_algebra _ (maximalRealSubfield K)
 
 theorem maximalRealSubfield_eq_top_iff_isTotallyReal :

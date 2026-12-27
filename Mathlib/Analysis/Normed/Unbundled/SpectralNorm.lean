@@ -817,7 +817,7 @@ def normedAlgebra' (E L : Type*) [Field L] [Algebra K L] [Algebra.IsAlgebraic K 
     @NormedAlgebra E L _ (seminormedRing K L) :=
   letI _ := normedField K L
   letI _ := normedAlgebra K L
-  letI _ := Algebra.IsAlgebraic.tower_bot K E L
+  haveI : Algebra.IsAlgebraic K E := .tower_bot L
   { (inferInstance : Algebra E L) with
     norm_smul_le _ _ := by
       apply le_of_eq
