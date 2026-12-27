@@ -1098,9 +1098,11 @@ Q925854:
 
 Q927051:
   title: Riemann mapping theorem
-  authors: Vincent Beffara
+  decl: Complex.exists_bijOn_unitBall_map_eq_zero
+  authors: Vincent Beffara (RMT4), Yury Kudryashov (Mathlib)
   url: https://github.com/vbeffara/RMT4
   date: 2024
+  comment: "`url` points to an earlier formalisation outside of Mathlib, `date` refers to it as well."
 
 Q928813:
   title: Menger's theorem

@@ -196,7 +196,7 @@ a branch `g` of the square root of `a • f`, and `b : SL(2, ℝ)` that sends `g
 Then `F = b • g` works, because `f = k ∘ F`, where `k w = a⁻¹ • (b⁻¹ • w) ^ 2`
 is a non-injective self-map of the unit disc that fixes zero,
 hence `‖deriv k 0‖ < 1` by the Schwarz lemma. -/
-theorem exist_map_unitDisc_injOn_norm_deriv_gt {U : Set ℂ} (hUo : IsOpen U)
+theorem exists_map_unitDisc_injOn_norm_deriv_gt {U : Set ℂ} (hUo : IsOpen U)
     (hUc : IsSimplyConnected U) {x : ℂ} (hx : x ∈ U) {f : ℂ → UnitDisc}
     (hdf : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ) f U) (hf₀ : f x = 0) (hf_inj : InjOn f U)
     (hdf₀ : mfderiv 𝓘(ℂ) 𝓘(ℂ) f x ≠ 0) (hsurj : ¬SurjOn f U univ) :
@@ -330,7 +330,7 @@ theorem equicontinuousAt_of_forall_norm_le {ι E F : Type*}
 open scoped UniformConvergence in
 /-- *Riemann mapping theorem*:
 if `U` is an open simply connected subset of `ℂ` which is not the whole plane and `x₀ ∈ U`,
-then there exists a function `f : ℂ → ℂ` that is complex differentiable on `U`,
+then there exists a function `f : ℂ → ℂ` that is analytic on `U`,
 maps `U` bijectively onto the open unit disc, and sends `x₀` to zero.
 
 The map `f` is found by maximizing `‖deriv f x₀‖`
@@ -340,7 +340,7 @@ and the maximum is attained by the Arzelà-Ascoli theorem and Hurwitz's theorem.
 Finally, step 4 implies that the maximizer is surjective. -/
 theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : IsSimplyConnected U)
     (hU : U ≠ univ) {x₀ : ℂ} (hx₀ : x₀ ∈ U) :
-    ∃ f : ℂ → ℂ, DifferentiableOn ℂ f U ∧ BijOn f U (ball 0 1) ∧ f x₀ = 0 := by
+    ∃ f : ℂ → ℂ, AnalyticOn ℂ f U ∧ BijOn f U (ball 0 1) ∧ f x₀ = 0 := by
   set 𝔖 : Set (Set ℂ) := {K | K ⊆ U ∧ IsCompact K}
   have h𝔖K : ∀ K ∈ 𝔖, IsCompact K := fun _ ↦ And.right
   set F : (ℂ →ᵤ[𝔖] ℂ) → (ℂ → ℂ) := fun f ↦ UniformOnFun.toFun _ f
@@ -427,7 +427,7 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
     rw [hC.eventuallyEq_of_mem (hUo.mem_nhds hx₀) |>.deriv_eq] at hdf₀_x₀
     unfold const at hdf₀_x₀
     simp at hdf₀_x₀
-  refine ⟨F f₀, hf₀_diff, ⟨hf₀_mapsTo, hf₀_inj, ?_⟩, hf₀_x₀⟩
+  refine ⟨F f₀, hf₀_diff.analyticOn hUo, ⟨hf₀_mapsTo, hf₀_inj, ?_⟩, hf₀_x₀⟩
   by_contra hsurj
   clear hf₀_mem
   rw [isMaxOn_iff] at hf₀_max
@@ -448,7 +448,7 @@ theorem exists_bijOn_unitBall_map_eq_zero {U : Set ℂ} (hUo : IsOpen U) (hUc : 
   lift F f₀ to ℂ → UnitDisc using hf₀_lt with f hf
   replace hsurj : ¬SurjOn f U univ := by
     simpa [SurjOn, eq_univ_iff_forall, subset_def, UnitDisc.exists, ← UnitDisc.coe_inj] using hsurj
-  rcases exist_map_unitDisc_injOn_norm_deriv_gt hUo hUc hx₀
+  rcases exists_map_unitDisc_injOn_norm_deriv_gt hUo hUc hx₀
     (UnitDisc.mdifferentiableOn_iff_differentiableOn_coe_comp.mpr hf₀_diff)
     (by simpa using hf₀_x₀) (by simpa [InjOn] using hf₀_inj)
     (mt UnitDisc.mfderiv_eq_zero_iff_deriv_coe_comp.mp <| norm_pos_iff.mp hdf₀_x₀) hsurj with
