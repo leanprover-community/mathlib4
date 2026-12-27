@@ -327,7 +327,7 @@ instance : IsStrictOrderedModule ℚ≥0 (DivisibleHull M) where
     exact (nsmul_right_strictMono (by simpa using ha.ne.symm)).lt_iff_lt.mpr h
   smul_lt_smul_of_pos_right a ha b c h := by
     induction a with | mk m s
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe, PNat.mk_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe]
     refine smul_lt_smul_of_pos_right ?_ ?_
     · convert mul_lt_mul_of_pos_right (NNRat.lt_def.mp h) (show 0 < s.val by simp) using 1 <;> ring
     · rw [← mk_zero 1, mk_lt_mk] at ha

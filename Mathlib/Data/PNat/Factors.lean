@@ -108,7 +108,7 @@ instance coeMultisetPNatNat : Coe (Multiset ℕ+) (Multiset ℕ) :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem coePNat_nat (v : PrimeMultiset) : ((v : Multiset ℕ+) : Multiset ℕ) = (v : Multiset ℕ) := by
-  change (v.map ((↑) : Nat.Primes → ℕ+)).map PNat.val = v.map Subtype.val
+  change (v.map ((↑) : Nat.Primes → ℕ+)).map Pos.val = v.map Subtype.val
   rw [Multiset.map_map]
   rfl
 
@@ -157,7 +157,7 @@ theorem to_ofPNatMultiset (v : Multiset ℕ+) (h) : (ofPNatMultiset v h : Multis
   dsimp [ofPNatMultiset, toPNatMultiset]
   have : (fun (p : ℕ+) (h : p.Prime) => ((↑) : Nat.Primes → ℕ+) ⟨p, h⟩) = fun p _ => id p := by
     funext p h
-    apply PNat.eq
+    apply Pos.ext
     rfl
   rw [Multiset.map_pmap, this, Multiset.pmap_eq_map, Multiset.map_id]
 
@@ -228,7 +228,7 @@ def factorMultiset (n : ℕ+) : PrimeMultiset :=
 /-- The product of the factors is the original number -/
 @[simp]
 theorem prod_factorMultiset (n : ℕ+) : (factorMultiset n).prod = n :=
-  eq <| by
+  Pos.ext <| by
     dsimp [factorMultiset]
     rw [PrimeMultiset.prod_ofNatList]
     exact Nat.prod_primeFactorsList n.ne_zero

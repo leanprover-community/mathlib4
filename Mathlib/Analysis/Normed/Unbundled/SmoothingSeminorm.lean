@@ -154,7 +154,7 @@ theorem tendsto_smoothingFun_of_ne_zero (hμ1 : μ 1 ≤ 1) {x : R} (hx : μ x �
   have hn0 : 0 < n := lt_of_lt_of_le (lt_of_lt_of_le (PNat.pos m1) (le_max_left (m1 : ℕ) m2)) hn
   rw [Real.dist_eq, abs_lt]
   have hL_le : L ≤ smoothingSeminormSeq μ x n := by
-    rw [← PNat.mk_coe n hn0]
+    rw [← Pos.val_mk (α := ℕ) hn0]
     apply ciInf_le (smoothingSeminormSeq_bddBelow μ x)
   refine ⟨lt_of_lt_of_le (neg_lt_zero.mpr hε) (sub_nonneg.mpr hL_le), ?_⟩
   -- It is enough to show that `smoothingSeminormSeq μ x n < L + ε`, that is,
@@ -513,7 +513,7 @@ theorem isNonarchimedean_smoothingFun (hμ1 : μ 1 ≤ 1) (hna : IsNonarchimedea
     `μ ((x + y) ^ ψ N) ^ (1 / ψ N) ≤ μ (x ^ mu (ψ N)) ^ (1 / ψ N) * μ (y ^ nu ψ N) ^ (1 / ψ N)`. -/
   apply (ciInf_le (smoothingSeminormSeq_bddBelow μ _)
     ⟨ψ N, (hψ_mono.lt_iff_lt.mpr N.pos).pos⟩).trans (hN.le.trans' _)
-  simpa [PNat.mk_coe, hnu, ← mul_rpow (apply_nonneg μ _) (apply_nonneg μ _)] using
+  simpa [hnu, ← mul_rpow (apply_nonneg μ _) (apply_nonneg μ _)] using
     mu_property μ hn (ψ N)
 
 end IsNonarchimedean

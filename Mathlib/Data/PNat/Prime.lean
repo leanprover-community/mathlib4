@@ -83,7 +83,7 @@ theorem lcm_dvd {m n k : ℕ+} (hm : m ∣ k) (hn : n ∣ k) : lcm m n ∣ k :=
   dvd_iff.2 (@Nat.lcm_dvd (m : ℕ) (n : ℕ) (k : ℕ) (dvd_iff.1 hm) (dvd_iff.1 hn))
 
 theorem gcd_mul_lcm (n m : ℕ+) : gcd n m * lcm n m = n * m :=
-  PNat.eq (Nat.gcd_mul_lcm (n : ℕ) (m : ℕ))
+  Pos.ext (Nat.gcd_mul_lcm (n : ℕ) (m : ℕ))
 
 -- TODO: this is an iff, and should be moved to an earlier file.
 theorem eq_one_of_lt_two {n : ℕ+} : n < 2 → n = 1 := by
@@ -173,7 +173,7 @@ theorem Coprime.mul_right {k m n : ℕ+} : k.Coprime m → k.Coprime n → k.Cop
   apply Nat.Coprime.mul_right
 
 theorem gcd_comm {m n : ℕ+} : m.gcd n = n.gcd m := by
-  apply eq
+  apply Pos.ext
   simp only [gcd_coe]
   apply Nat.gcd_comm
 
@@ -187,7 +187,7 @@ theorem gcd_eq_right_iff_dvd {m n : ℕ+} : n.gcd m = m ↔ m ∣ n := by
 
 theorem Coprime.gcd_mul_left_cancel (m : ℕ+) {n k : ℕ+} :
     k.Coprime n → (k * m).gcd n = m.gcd n := by
-  intro h; apply eq; simp only [gcd_coe, mul_coe]
+  intro h; apply Pos.ext; simp only [gcd_coe, mul_coe]
   apply Nat.Coprime.gcd_mul_left_cancel; simpa
 
 theorem Coprime.gcd_mul_right_cancel (m : ℕ+) {n k : ℕ+} :
@@ -253,7 +253,7 @@ theorem Coprime.factor_eq_gcd_right_right {a b m n : ℕ+} (cop : m.Coprime n) (
 
 theorem Coprime.gcd_mul (k : ℕ+) {m n : ℕ+} (h : m.Coprime n) :
     k.gcd (m * n) = k.gcd m * k.gcd n := by
-  rw [← coprime_coe] at h; apply eq
+  rw [← coprime_coe] at h; apply Pos.ext
   simp only [gcd_coe, mul_coe]; apply Nat.Coprime.gcd_mul k h
 
 theorem Coprime.pow {m n : ℕ+} (k l : ℕ) (h : m.Coprime n) : (m ^ k : ℕ).Coprime (n ^ l) := by

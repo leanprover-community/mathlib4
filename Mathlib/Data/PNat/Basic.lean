@@ -25,10 +25,6 @@ that `Data.PNat.Defs` can have very few imports.
 
 @[expose] public section
 
-deriving instance Add, Mul, Distrib, AddLeftCancelSemigroup, AddRightCancelSemigroup,
-  AddCommSemigroup, CommMonoid, IsOrderedCancelMonoid, WellFoundedLT, AddLeftMono,
-  AddLeftStrictMono, AddLeftReflectLE, AddLeftReflectLT for PNat
-
 namespace PNat
 
 instance instCancelCommMonoid : CancelCommMonoid ℕ+ where
@@ -110,7 +106,7 @@ similar structures on `ℕ`. Most of these behave in a completely
 obvious way, but there are a few things to be said about
 subtraction, division and powers.
 -/
-@[simp, norm_cast, basify_simp ←]
+@[norm_cast, basify_simp ←]
 theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Pos.val_inj
 
@@ -203,7 +199,7 @@ theorem mul_coe (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
 
 /-- `PNat.coe` promoted to a `MonoidHom`. -/
 def coeMonoidHom : ℕ+ →* ℕ where
-  toFun := Coe.coe
+  toFun := (↑)
   map_one' := one_coe
   map_mul' := mul_coe
 
@@ -217,9 +213,7 @@ theorem lt_add_left (n m : ℕ+) : n < m + n :=
 theorem lt_add_right (n m : ℕ+) : n < n + m :=
   (lt_add_left n m).trans_eq (add_comm _ _)
 
-@[simp, norm_cast]
-theorem pow_coe (m : ℕ+) (n : ℕ) : ↑(m ^ n) = (m : ℕ) ^ n :=
-  rfl
+@[deprecated (since := "2026-12-26")] alias pow_coe := Pos.val_pow
 
 theorem add_one (a : ℕ+) : a + 1 = succPNat a := rfl
 
@@ -253,7 +247,7 @@ theorem le_sub_one_of_lt {a b : ℕ+} (hab : a < b) : a ≤ b - (1 : ℕ+) := by
 
 theorem add_sub_of_lt {a b : ℕ+} : a < b → a + (b - a) = b :=
   fun h =>
-    PNat.eq <| by
+    Pos.ext <| by
       rw [add_coe, sub_coe, ite_eq_left h]
       exact add_tsub_cancel_of_le h.le
 
@@ -319,13 +313,13 @@ theorem dvd_iff {k m : ℕ+} : k ∣ m ↔ (k : ℕ) ∣ (m : ℕ) := by
       rintro rfl
       simp at h
     use ⟨n.succ, n.succ_pos⟩
-    rw [← coe_inj, h, mul_coe, mk_coe]
+    rw [← coe_inj, h, mul_coe, Pos.val_mk]
 
 theorem dvd_iff' {k m : ℕ+} : k ∣ m ↔ mod m k = k := by
   rw [dvd_iff]
   rw [Nat.dvd_iff_mod_eq_zero]; constructor
   · intro h
-    apply PNat.eq
+    apply Pos.ext
     rw [mod_coe, ite_eq_left h]
   · intro h
     by_cases h' : (m : ℕ) % (k : ℕ) = 0
@@ -341,7 +335,7 @@ theorem le_of_dvd {m n : ℕ+} : m ∣ n → m ≤ n := by
   apply (mod_le n m).left
 
 theorem mul_div_exact {m k : ℕ+} (h : k ∣ m) : k * divExact m k = m := by
-  apply PNat.eq; rw [mul_coe]
+  apply Pos.ext; rw [mul_coe]
   change (k : ℕ) * (div m k).succ = m
   rw [← div_add_mod m k, dvd_iff'.mp h, Nat.mul_succ]
 

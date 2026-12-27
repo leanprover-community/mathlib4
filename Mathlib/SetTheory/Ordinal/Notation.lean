@@ -206,7 +206,7 @@ theorem eq_of_cmp_eq : ∀ {o₁ o₂}, cmp o₁ o₂ = Ordering.eq → o₁ = o
     revert h; cases h₂ : _root_.cmp (n₁ : ℕ) n₂ <;> intro h <;> try cases h
     obtain rfl := eq_of_cmp_eq h
     rw [_root_.cmp, cmpUsing_eq_eq, not_lt, not_lt, ← le_antisymm_iff] at h₂
-    obtain rfl := PNat.eq h₂
+    obtain rfl := Pos.ext h₂
     simp
 
 @[deprecated "deprecated without replacement" (since := "2026-12-19")]
@@ -374,7 +374,7 @@ theorem cmp_compares : ∀ (a b : ONote) [NF a] [NF b], (cmp a b).Compares a b
       rw [ite_eq_iff] at nhr
       rcases nhr with nhr | nhr
       · cases nhr; contradiction
-      obtain rfl := PNat.eq (nhl.eq_of_not_lt nhr.left)
+      obtain rfl := Pos.ext (nhl.eq_of_not_lt nhr.left)
       have IHa := @cmp_compares _ _ h₁.snd h₂.snd
       revert IHa; cases cmp a₁ a₂ <;> intro IHa <;> dsimp at IHa
       case lt => exact oadd_lt_oadd_3 IHa
@@ -573,8 +573,8 @@ theorem repr_sub : ∀ (o₁ o₂) [NF o₁] [NF o₂], repr (o₁ - o₂) = rep
             (Ordinal.sub_eq_zero_iff_le.2 <|
                 le_of_lt <|
                   oadd_lt_oadd_2 h₁ <|
-                    lt_of_le_of_ne (tsub_eq_zero_iff_le.1 mn) (mt PNat.eq en)).symm
-      · simp only [Nat.succPNat, Nat.succ_eq_add_one, repr, PNat.mk_coe, ← succ_eq_add_one]
+                    lt_of_le_of_ne (tsub_eq_zero_iff_le.1 mn) (mt Pos.ext en)).symm
+      · simp only [Nat.succPNat, Nat.succ_eq_add_one, repr, ← succ_eq_add_one]
         rw [(tsub_eq_iff_eq_add_of_le <| le_of_lt <| Nat.lt_of_sub_eq_succ mn).1 mn, add_comm,
           Nat.cast_add, mul_add, add_assoc, add_sub_add_cancel]
         refine

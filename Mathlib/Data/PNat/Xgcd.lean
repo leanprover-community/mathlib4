@@ -140,8 +140,8 @@ set_option backward.isDefEq.respectTransparency false in
 theorem isSpecial_iff : u.IsSpecial ↔ u.IsSpecial' := by
   dsimp [IsSpecial, IsSpecial']
   let ⟨wp, x, y, zp, ap, bp⟩ := u
-  constructor <;> intro h <;> simp only [w, succPNat, succ_eq_add_one, z] at * <;>
-    simp only [← coe_inj, mul_coe, mk_coe] at *
+  constructor <;> intro h <;> simp only [w, succPNat, Nat.succ_eq_add_one, z] at * <;>
+    simp only [← coe_inj, mul_coe] at *
   · simp [← h]; ring
   · simp only [Nat.mul_add, Nat.add_mul, one_mul, mul_one, ← Nat.add_assoc,
       Nat.add_right_cancel_iff] at h
@@ -425,9 +425,9 @@ theorem gcd_props :
   have ha'' : (a : ℕ) = a' * d := congr($(hv).fst).symm
   have hb'' : (b : ℕ) = b' * d := congr($(hv).snd).symm
   constructor
-  · exact eq ha''
+  · exact Pos.ext ha''
   constructor
-  · exact eq hb''
+  · exact Pos.ext hb''
   have hza' : (z * a' : ℕ) = x * b' + 1 := by
     rw [ha', hb', mul_add, mul_add, mul_comm (z : ℕ), hdet']
     ring
@@ -435,10 +435,10 @@ theorem gcd_props :
     rw [ha', hb', mul_add, mul_add, hdet']
     ring
   constructor
-  · apply eq
+  · apply Pos.ext
     rw [succPNat_coe, Nat.succ_eq_add_one, mul_coe, hza']
   constructor
-  · apply eq
+  · apply Pos.ext
     rw [succPNat_coe, Nat.succ_eq_add_one, mul_coe, hwb']
   grind
 
