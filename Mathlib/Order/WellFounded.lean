@@ -355,21 +355,21 @@ namespace Function
 
 variable {f : α → β} {s : Set α} {a b : α}
 
-section Preorder
+section LE
 
-variable [Preorder β]
+variable [LE β]
 
 variable (f s) in
 /-- `HasArgminOn f s` means that `f` attains a minimal value on `s`, i.e., there exists `a ∈ s`
-such that `f b < f a` holds for no `b ∈ s`.
+such that for all `b ∈ s`, `f b ≤ f a` implies `f a ≤ f b`, see `MinimalFor`.
 
-If `<` on `β` is well-founded, then this is equivalent to `s.Nonempty`,
+If `β` is a preorder with well-founded `<`, then this is equivalent to `s.Nonempty`,
 see `Function.hasArgminOn_iff_nonempty`. -/
 @[to_dual
 /-- `HasArgmaxOn f s` means that `f` attains a maximal value on `s`, i.e., there exists `a ∈ s`
-such that `f a < f b` holds for no `b ∈ s`.
+such that for all `b ∈ s`, `f a ≤ f b` implies `f b ≤ f a`, see `MaximalFor`.
 
-If `>` on `β` is well-founded, then this is equivalent to `s.Nonempty`,
+If `β` is a preorder with well-founded `>`, then this is equivalent to `s.Nonempty`,
 see `Function.hasArgmaxOn_iff_nonempty`. -/]
 def HasArgminOn : Prop := ∃ a, MinimalFor (· ∈ s) f a
 
@@ -390,37 +390,28 @@ theorem not_hasArgminOn_empty : ¬HasArgminOn f ∅ := fun h ↦ h.nonempty.ne_e
 
 @[to_dual (attr := simp)]
 theorem hasArgminOn_singleton : HasArgminOn f {a} :=
-  .of_forall_le rfl <| by simp
-
-@[to_dual (attr := simp)]
-theorem hasArgminOn_iff_nonempty [WellFoundedLT β] : HasArgminOn f s ↔ s.Nonempty where
-  mp := HasArgminOn.nonempty
-  mpr hs := ⟨_, (InvImage.wf f wellFounded_lt).min_mem s hs, fun _ hb ↦
-    not_lt_iff_le_imp_ge.mp <| (InvImage.wf f wellFounded_lt).not_lt_min s hb⟩
-
-@[to_dual]
-alias ⟨_, _root_.Set.Nonempty.hasArgminOn⟩ := hasArgminOn_iff_nonempty
+  ⟨a, rfl, by simp⟩
 
 variable [Nonempty α]
 
 variable (f s) in
 /-- Given a function `f : α → β` and a set `s : Set α`, `Function.argminOn f s` is an element `a`
-of `s` such that `f b < f a` holds for no `b ∈ s`, provided that such an element exists
+of `s` such that `MinimalFor (· ∈ s) f a`, provided that such an element exists
 (see `Function.HasArgminOn`). Otherwise, it is an arbitrary element of `s`
 if `s` is nonempty, and an arbitrary element of `α` if `s = ∅`.
 
-If `<` on `β` is well-founded, then such an element exists for any nonempty `s`,
+If `β` is a preorder with well-founded `<`, then such an element exists for any nonempty `s`,
 see `Function.hasArgminOn_iff_nonempty`.
 
 See also `Set.Finite.exists_minimalFor` and related lemmas for the case when `α` or `s` is finite.
 -/
 @[to_dual
 /-- Given a function `f : α → β` and a set `s : Set α`, `Function.argmaxOn f s` is an element `a`
-of `s` such that `f a < f b` holds for no `b ∈ s`, provided that such an element exists
+of `s` such that `MaximalFor (· ∈ s) f a`, provided that such an element exists
 (see `Function.HasArgmaxOn`). Otherwise, it is an arbitrary element of `s`
 if `s` is nonempty, and an arbitrary element of `α` if `s = ∅`.
 
-If `>` on `β` is well-founded, then such an element exists for any nonempty `s`,
+If `β` is a preorder with well-founded `>`, then such an element exists for any nonempty `s`,
 see `Function.hasArgmaxOn_iff_nonempty`.
 
 See also `Set.Finite.exists_maximalFor` and related lemmas for the case when `α` or `s` is finite.
@@ -431,19 +422,19 @@ noncomputable def argminOn : α :=
   else if hs : s.Nonempty then hs.some else Classical.arbitrary α
 
 variable (f) in
-/-- Given a function `f : α → β`, `Function.argmin f` is an element `a` such that `f b < f a`
-holds for no `b`, provided that such an element exists. Otherwise, it is an arbitrary element
-of `α`.
+/-- Given a function `f : α → β`, `Function.argmin f` is an element `a` such that `f b ≤ f a`
+implies `f a ≤ f b` for all `b`, provided that such an element exists. Otherwise, it is an arbitrary
+element of `α`.
 
-If `<` on `β` is well-founded, then such an element always exists.
+If `β` is a preorder with well-founded `<`, then such an element always exists.
 
 See also `Set.Finite.exists_minimalFor` and related lemmas for the case when `α` is finite. -/
 @[to_dual
-/-- Given a function `f : α → β`, `Function.argmax f` is an element `a` such that `f a < f b`
-holds for no `b`, provided that such an element exists. Otherwise, it is an arbitrary element
-of `α`.
+/-- Given a function `f : α → β`, `Function.argmax f` is an element `a` such that `f a ≤ f b`
+implies `f b ≤ f a` for all `b`, provided that such an element exists. Otherwise, it is an arbitrary
+element of `α`.
 
-If `>` on `β` is well-founded, then such an element always exists.
+If `β` is a preorder with well-founded `>`, then such an element always exists.
 
 See also `Set.Finite.exists_maximalFor` and related lemmas for the case when `α` is finite. -/]
 noncomputable def argmin : α := argminOn f .univ
@@ -468,6 +459,23 @@ theorem argminOn_mem (hs : s.Nonempty) : argminOn f s ∈ s := by
 @[to_dual (attr := simp)]
 theorem argminOn_mem_iff : argminOn f s ∈ s ↔ s.Nonempty :=
   ⟨(⟨_, ·⟩), argminOn_mem⟩
+
+end LE
+
+section Preorder
+
+variable [Preorder β]
+
+@[to_dual (attr := simp)]
+theorem hasArgminOn_iff_nonempty [WellFoundedLT β] : HasArgminOn f s ↔ s.Nonempty where
+  mp := HasArgminOn.nonempty
+  mpr hs := ⟨_, (InvImage.wf f wellFounded_lt).min_mem s hs, fun _ hb ↦
+    not_lt_iff_le_imp_ge.mp <| (InvImage.wf f wellFounded_lt).not_lt_min s hb⟩
+
+@[to_dual]
+alias ⟨_, _root_.Set.Nonempty.hasArgminOn⟩ := hasArgminOn_iff_nonempty
+
+variable [Nonempty α]
 
 @[to_dual not_apply_argmaxOn_lt]
 theorem not_lt_apply_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
