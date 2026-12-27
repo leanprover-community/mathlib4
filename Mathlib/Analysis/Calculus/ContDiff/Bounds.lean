@@ -10,9 +10,6 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 
 import Mathlib.Data.Nat.Choose.Cast
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bounds on higher derivatives
 

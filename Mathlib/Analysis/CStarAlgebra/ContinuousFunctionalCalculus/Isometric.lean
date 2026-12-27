@@ -24,7 +24,7 @@ public section
 local notation "σ" => spectrum
 local notation "σₙ" => quasispectrum
 
-/-! ### Isometric continuous functional calculus for unital algebras -/
+/-! ## Isometric continuous functional calculus for unital algebras -/
 section Unital
 
 /-- An extension of the `ContinuousFunctionalCalculus` requiring that `cfcHom` is an isometry. -/
@@ -61,11 +61,11 @@ variable [IsometricContinuousFunctionalCalculus 𝕜 A p]
 
 lemma norm_cfcHom (a : A) (f : C(σ 𝕜 a, 𝕜)) (ha : p a := by cfc_tac) :
     ‖cfcHom (show p a from ha) f‖ = ‖f‖ := by
-  refine isometry_cfcHom a |>.norm_map_of_map_zero (map_zero _) f
+  exact isometry_cfcHom a |>.norm_map_of_map_zero (map_zero _) f
 
 lemma nnNorm_cfcHom (a : A) (f : C(σ 𝕜 a, 𝕜)) (ha : p a := by cfc_tac) :
     ‖cfcHom (show p a from ha) f‖₊ = ‖f‖₊ :=
-  Subtype.ext <| norm_cfcHom a f ha
+  Nonneg.ext <| norm_cfcHom a f ha
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_cfcHom := nnNorm_cfcHom
 
@@ -138,14 +138,14 @@ open NNReal
 
 lemma nnNorm_cfc_le {f : 𝕜 → 𝕜} {a : A} (c : ℝ≥0) (h : ∀ x ∈ σ 𝕜 a, ‖f x‖₊ ≤ c) :
     ‖cfc f a‖₊ ≤ c :=
-  norm_cfc_le c.property h
+  norm_cfc_le c.val_nonneg h
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_cfc_le := nnNorm_cfc_le
 
 lemma nnNorm_cfc_le_iff (f : 𝕜 → 𝕜) (a : A) (c : ℝ≥0)
     (hf : ContinuousOn f (σ 𝕜 a) := by cfc_cont_tac)
     (ha : p a := by cfc_tac) : ‖cfc f a‖₊ ≤ c ↔ ∀ x ∈ σ 𝕜 a, ‖f x‖₊ ≤ c :=
-  norm_cfc_le_iff f a c.property
+  norm_cfc_le_iff f a c.val_nonneg
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_cfc_le_iff := nnNorm_cfc_le_iff
 
@@ -236,7 +236,7 @@ end SpectrumRestricts
 
 end Unital
 
-/-! ### Isometric continuous functional calculus for non-unital algebras -/
+/-! ## Isometric continuous functional calculus for non-unital algebras -/
 
 section NonUnital
 
@@ -282,11 +282,11 @@ open scoped ContinuousMapZero NonUnitalContinuousFunctionalCalculus
 
 lemma norm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cfc_tac) :
     ‖cfcₙHom (show p a from ha) f‖ = ‖f‖ := by
-  refine isometry_cfcₙHom a |>.norm_map_of_map_zero (map_zero _) f
+  exact isometry_cfcₙHom a |>.norm_map_of_map_zero (map_zero _) f
 
 lemma nnNorm_cfcₙHom (a : A) (f : C(σₙ 𝕜 a, 𝕜)₀) (ha : p a := by cfc_tac) :
     ‖cfcₙHom (show p a from ha) f‖₊ = ‖f‖₊ :=
-  Subtype.ext <| norm_cfcₙHom a f ha
+  Nonneg.ext <| norm_cfcₙHom a f ha
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_cfcₙHom := nnNorm_cfcₙHom
 
@@ -411,7 +411,7 @@ lemma _root_.norm_cfcₙ_pow (a : A) (n : ℕ) (hn : n ≠ 0) (ha : p a := by cf
   refine le_antisymm (norm_cfcₙ_le fun x hx ↦ ?_) ?_
   · grw [norm_pow, norm_quasispectrum_le a hx]
   have ⟨⟨x, hx, hx'⟩, h₂⟩ := isGreatest_norm_quasispectrum (𝕜 := 𝕜) a ha
-  simp only [← hx', ← norm_pow, norm_apply_le_norm_cfcₙ (· ^ n) a hx]
+  simp [← hx', ← norm_pow, norm_apply_le_norm_cfcₙ (· ^ n) a hx]
 
 /- Replace this with a version of `CFC.norm_pow` for `PNat` powers when we have those
 for general semigroups. -/
@@ -467,12 +467,21 @@ end QuasispectrumRestricts
 
 end NonUnital
 
-/-! ### Instances of isometric continuous functional calculi
+/-! ## Instances of isometric continuous functional calculi
 
 The instances for `ℝ` and `ℂ` can be found in
 `Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean`, as those require an actual
 `CStarAlgebra` instance on `A`, whereas the one for `ℝ≥0` is simply inherited from an existing
 instance for `ℝ`.
+
+When `A` has a non-unital continuous functional calculus, the `Unitization 𝕜 A` (for
+`𝕜 := ℝ` or `𝕜 := ℂ`) has an isometric continuous functional calculus. This is useful for arguments
+involving the continuous functional calculus where we need to pass to the unitization, but we wish
+to remain agnostic about real or complex C⋆-algebras.
+
+In fact, whenever a complete Banach ⋆-`𝕜`-algebra with the C⋆-property has a continuous functional
+calculus it is automatically isometric. We don't record this as an instance because it would
+create a type class loop, thereby slowing down failing searches.
 -/
 
 section Instances
@@ -504,9 +513,53 @@ instance Nonneg.instNonUnitalIsometricContinuousFunctionalCalculus :
 
 end NonUnital
 
+section CStarRing
+
+variable {𝕜 A : Type*} [RCLike 𝕜] {p : A → Prop}
+
+theorem IsometricContinuousFunctionalCalculus.of_cStarRing [NormedRing A] [StarRing A]
+    [CStarRing A] [CompleteSpace A] [NormedAlgebra 𝕜 A] [ContinuousFunctionalCalculus 𝕜 A p] :
+    IsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcHom ha : C(σ 𝕜 a, 𝕜) →⋆ₐ[𝕜] A) (cfcHom_continuous ha) f) ?_
+    rw [f.norm_le (by positivity)]
+    exact fun r ↦ spectrum.norm_le_norm_of_mem <| cfcHom_map_spectrum ha f ▸ ⟨r, rfl⟩
+
+open ContinuousMapZero in
+theorem NonUnitalIsometricContinuousFunctionalCalculus.of_cStarRing [NonUnitalNormedRing A]
+    [StarRing A] [CStarRing A] [CompleteSpace A] [NormedSpace 𝕜 A] [IsScalarTower 𝕜 A A]
+    [SMulCommClass 𝕜 A A] [NonUnitalContinuousFunctionalCalculus 𝕜 A p] :
+    NonUnitalIsometricContinuousFunctionalCalculus 𝕜 A p where
+  isometric a ha := by
+    refine AddMonoidHomClass.isometry_of_norm _ fun f ↦ le_antisymm
+      (NonUnitalStarAlgHom.norm_apply_le_of_continuous (𝕜 := 𝕜)
+        (cfcₙHom ha : C(σₙ 𝕜 a, 𝕜)₀ →⋆ₙₐ[𝕜] A) (cfcₙHom_continuous ha) f) ?_
+    rw [ContinuousMapZero.norm_def, f.toContinuousMap.norm_le (by positivity)]
+    exact fun r ↦ quasispectrum.norm_le_norm_of_mem <| cfcₙHom_map_quasispectrum ha f ▸ ⟨r, rfl⟩
+
+end CStarRing
+
+section Unitization
+
+variable {A : Type*} [NonUnitalNormedRing A] [StarRing A] [CStarRing A] [CompleteSpace A]
+
+instance [NormedSpace ℂ A] [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [StarModule ℂ A]
+    [NonUnitalContinuousFunctionalCalculus ℂ A IsStarNormal] :
+    IsometricContinuousFunctionalCalculus ℂ (Unitization ℂ A) IsStarNormal :=
+  .of_cStarRing
+
+instance [NormedSpace ℝ A] [IsScalarTower ℝ A A] [SMulCommClass ℝ A A] [StarModule ℝ A]
+    [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] :
+    IsometricContinuousFunctionalCalculus ℝ (Unitization ℝ A) IsSelfAdjoint :=
+  .of_cStarRing
+
+end Unitization
+
 end Instances
 
-/-! ### Properties specific to `ℝ≥0` -/
+/-! ## Properties specific to `ℝ≥0` -/
 
 section NNReal
 
@@ -524,7 +577,7 @@ lemma IsGreatest.nnNorm_cfc_nnreal [Nontrivial A] (f : ℝ≥0 → ℝ≥0) (a :
   obtain ⟨-, ha'⟩ := nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts.mp ha
   rw [← SpectrumRestricts] at ha'
   convert IsGreatest.nnNorm_cfc (fun x : ℝ ↦ (f x.toNNReal : ℝ)) a ?hf_cont
-  case hf_cont => exact continuous_subtypeVal.comp_continuousOn <|
+  case hf_cont => exact NNReal.continuous_coe.comp_continuousOn <|
     ContinuousOn.comp ‹_› continuous_real_toNNReal.continuousOn <| ha'.image ▸ Set.mapsTo_image ..
   simp [Set.image_image, ← ha'.image]
 
@@ -612,7 +665,7 @@ lemma IsGreatest.nnNorm_cfcₙ_nnreal (f : ℝ≥0 → ℝ≥0) (a : A)
   rw [cfcₙ_nnreal_eq_real ..]
   obtain ⟨-, ha'⟩ := nonneg_iff_isSelfAdjoint_and_quasispectrumRestricts.mp ha
   convert IsGreatest.nnNorm_cfcₙ (fun x : ℝ ↦ (f x.toNNReal : ℝ)) a ?hf_cont (by simpa)
-  case hf_cont => exact continuous_subtypeVal.comp_continuousOn <|
+  case hf_cont => exact NNReal.continuous_coe.comp_continuousOn <|
     ContinuousOn.comp ‹_› continuous_real_toNNReal.continuousOn <| ha'.image ▸ Set.mapsTo_image ..
   simp [Set.image_image, ← ha'.image]
 
@@ -686,7 +739,7 @@ end NonUnital
 
 end NNReal
 
-/-! ### Non-unital instance for unital algebras -/
+/-! ## Non-unital instance for unital algebras -/
 
 namespace IsometricContinuousFunctionalCalculus
 

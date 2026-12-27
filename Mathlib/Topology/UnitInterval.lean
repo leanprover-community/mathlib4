@@ -6,6 +6,7 @@ Authors: Patrick Massot, Kim Morrison
 module
 
 public import Mathlib.Algebra.Order.Interval.Set.Instances
+public import Mathlib.Order.CompleteLatticeIntervals
 public import Mathlib.Order.Interval.Set.ProjIcc
 public import Mathlib.Topology.Algebra.Ring.Real
 
@@ -24,7 +25,7 @@ noncomputable section
 
 open Set Int Set.Icc
 
-/-! ### The unit interval -/
+/-! ## The unit interval -/
 
 /-- The unit interval `[0,1]` in ℝ. -/
 abbrev unitInterval : Set ℝ :=
@@ -162,7 +163,7 @@ theorem symm_le_comm {i j : I} : σ i ≤ j ↔ σ j ≤ i := by
 
 @[simp]
 theorem symm_lt_symm {i j : I} : σ i < σ j ↔ j < i := by
-  simp only [symm, Subtype.mk_lt_mk, sub_lt_sub_iff_left, Subtype.coe_lt_coe]
+  simp [symm]
 
 theorem lt_symm_comm {i j : I} : i < σ j ↔ j < σ i := by
   rw [← symm_lt_symm, symm_symm]

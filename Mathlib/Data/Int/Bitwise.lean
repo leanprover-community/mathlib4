@@ -13,9 +13,6 @@ import Mathlib.Data.Nat.Size
 
 import all Init.Data.Nat.Bitwise.Basic  -- for unfolding `Nat.bitwise`
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bitwise operations on integers
 

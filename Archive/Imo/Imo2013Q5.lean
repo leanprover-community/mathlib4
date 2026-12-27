@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Ring.Regular
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2013 Q5
 
@@ -52,7 +49,7 @@ theorem le_of_all_pow_lt_succ {x y : ℝ} (hx : 1 < x) (hy : 1 < y)
     calc
       (x - y) * (n : ℝ) = (n : ℝ) * (x - y) := by ring
       _ = (∑ _i ∈ Finset.range n, (1 : ℝ)) * (x - y) := by
-        simp only [mul_one, Finset.sum_const, nsmul_eq_mul, Finset.card_range]
+        simp
       _ ≤ (∑ i ∈ Finset.range n, x ^ i * y ^ (n - 1 - i)) * (x - y) := by
         gcongr with i hi; apply hterm i hi
       _ = x ^ n - y ^ n := geom_sum₂_mul x y n

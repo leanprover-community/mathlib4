@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict initial objects
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Shift.Twist
 
 import Mathlib.CategoryTheory.Linear.LinearFunctor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Commutation with shifts of functors in two variables
 
@@ -72,7 +69,7 @@ noncomputable def CommShift₂Setup.int [Preadditive D] [HasShift D ℤ]
     rw [← zpow_add, ← zpow_add]
     #adaptation_note /-- After https://github.com/leanprover/lean4/pull/13593
     we need to re-enable model-based theory combination in `lia` for this to go through. -/
-    lia +mbtc
+    lia +mbtc -filterFacts
   commShift _ _ := ⟨by cat_disch⟩
   ε p q := (-1) ^ (p * q)
 

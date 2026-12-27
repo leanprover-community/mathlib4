@@ -25,7 +25,7 @@ Compare with `Matrix.invertibleOfFromBlocks₁₁Invertible`.
   block triangular matrix.
 * `Matrix.isUnit_fromBlocks_zero₂₁`, `Matrix.isUnit_fromBlocks_zero₁₂`: invertibility of a
   block triangular matrix.
-* `Matrix.det_one_add_mul_comm`: the **Weinstein–Aronszajn identity**.
+* `Matrix.det_one_add_mul_comm`: the *Weinstein–Aronszajn identity*.
 -/
 
 @[expose] public section
@@ -67,7 +67,7 @@ theorem fromBlocks_eq_of_invertible₂₂ (A : Matrix l m α) (B : Matrix l n α
 
 section Triangular
 
-/-! #### Block triangular matrices -/
+/-! ## Block triangular matrices -/
 
 /-- An upper-block-triangular matrix is invertible if its diagonal is. -/
 @[instance_reducible]
@@ -219,11 +219,11 @@ theorem inv_fromBlocks_zero₁₂_of_isUnit_iff (A : Matrix m m α) (C : Matrix 
 
 end Triangular
 
-/-! ### 2×2 block matrices -/
+/-! ## 2×2 block matrices -/
 
 section Block
 
-/-! #### General 2×2 block matrices -/
+/-! ### General 2×2 block matrices -/
 
 /-- A block matrix is invertible if the bottom right corner and the corresponding Schur complement
 is. -/
@@ -358,7 +358,7 @@ theorem isUnit_fromBlocks_iff_of_invertible₁₁ {A : Matrix m m α} {B : Matri
 
 end Block
 
-/-! ### Lemmas about `Matrix.det` -/
+/-! ## Lemmas about `Matrix.det` -/
 
 section Det
 
@@ -393,7 +393,7 @@ theorem det_fromBlocks_one₂₂ (A : Matrix m m α) (B : Matrix m n α) (C : Ma
   have : Invertible (1 : Matrix n n α) := invertibleOne
   rw [det_fromBlocks₂₂, invOf_one, Matrix.mul_one, det_one, one_mul]
 
-/-- The **Weinstein–Aronszajn identity**. Note the `1` on the LHS is of shape m×m, while the `1` on
+/-- The *Weinstein–Aronszajn identity*. Note the `1` on the LHS is of shape m×m, while the `1` on
 the RHS is of shape n×n. -/
 theorem det_one_add_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
     det (1 + A * B) = det (1 + B * A) :=
@@ -402,7 +402,7 @@ theorem det_one_add_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
       rw [det_fromBlocks_one₂₂, Matrix.neg_mul, sub_neg_eq_add]
     _ = det (1 + B * A) := by rw [det_fromBlocks_one₁₁, Matrix.mul_neg, sub_neg_eq_add]
 
-/-- Alternate statement of the **Weinstein–Aronszajn identity** -/
+/-- Alternate statement of the *Weinstein–Aronszajn identity* -/
 theorem det_mul_add_one_comm (A : Matrix m n α) (B : Matrix n m α) :
     det (A * B + 1) = det (B * A + 1) := by rw [add_comm, det_one_add_mul_comm, add_comm]
 
@@ -411,13 +411,13 @@ theorem det_one_sub_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
   rw [sub_eq_add_neg, ← Matrix.neg_mul, det_one_add_mul_comm, Matrix.mul_neg, ← sub_eq_add_neg]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A special case of the **Matrix determinant lemma** for when `A = I`. -/
+/-- A special case of the *Matrix determinant lemma* for when `A = I`. -/
 theorem det_one_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι] (u v : m → α) :
     det (1 + replicateCol ι u * replicateRow ι v) = 1 + v ⬝ᵥ u := by
   rw [det_one_add_mul_comm, det_unique, Pi.add_apply, Pi.add_apply, Matrix.one_apply_eq,
     Matrix.replicateRow_mul_replicateCol_apply]
 
-/-- The **Matrix determinant lemma**. See `Matrix.det_add_vecMulVec`
+/-- The *Matrix determinant lemma*. See `Matrix.det_add_vecMulVec`
 for a version that does not assume `hA : IsUnit A.det`. -/
 theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
     {A : Matrix m m α} (hA : IsUnit A.det) (u v : m → α) :
@@ -427,7 +427,7 @@ theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
   rwa [← Matrix.mul_nonsing_inv_cancel_left A (replicateCol ι u * replicateRow ι v),
     ← Matrix.mul_add, det_mul, ← Matrix.mul_assoc, det_one_add_mul_comm, ← Matrix.mul_assoc]
 
-/-- The **Matrix determinant lemma**, without assuming that `A` is invertible.
+/-- The *Matrix determinant lemma*, without assuming that `A` is invertible.
 See `Matrix.det_add_replicateCol_mul_replicateRow` for a version using `A⁻¹`. -/
 theorem det_add_vecMulVec (A : Matrix m m α) (u v : m → α) :
     (A + vecMulVec u v).det = A.det + v ⬝ᵥ A.adjugate *ᵥ u := by
@@ -436,7 +436,7 @@ theorem det_add_vecMulVec (A : Matrix m m α) (u v : m → α) :
     ← mulVec_transpose, adjugate_transpose, ← cramer_eq_adjugate_mulVec]
   simp [dotProduct, cramer_transpose_apply]
 
-/-- A generalization of the **Matrix determinant lemma** -/
+/-- A generalization of the *Matrix determinant lemma* -/
 theorem det_add_mul {A : Matrix m m α} (U : Matrix m n α)
     (V : Matrix n m α) (hA : IsUnit A.det) :
     (A + U * V).det = A.det * (1 + V * A⁻¹ * U).det := by

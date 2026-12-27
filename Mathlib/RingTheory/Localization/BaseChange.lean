@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localized Module
 
@@ -159,6 +156,16 @@ theorem bijective_linearMap_mul' : Function.Bijective (LinearMap.mul' R A) :=
 
 end IsLocalization
 
+lemma IsLocalizedModule.map_tensorProductMk_eq_lTensor {N : Type*} [AddCommMonoid N] [Module R N]
+    {f : M →ₗ[R] N} :
+    map S (TensorProduct.mk R A M 1) (TensorProduct.mk R A N 1) f = f.lTensor A := by
+  ext a x
+  simp only [AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_self, curry_apply,
+    LinearMap.lTensor_tmul]
+  rw [tmul_eq_smul_one_tmul, ← mk_apply,
+    (IsLocalization.linearMap_compatibleSMul S A _ _).map_smul, map_apply]
+  simp [smul_tmul']
+
 variable (T B : Type*) [CommSemiring T] [CommSemiring B]
   [Algebra R T] [Algebra T B] [Algebra R B] [Algebra A B] [IsScalarTower R T B]
   [IsScalarTower R A B]
@@ -223,11 +230,11 @@ instance {α} [IsLocalizedModule S f] :
   apply (finsuppRight R R (Localization S) M α).injective
   ext b
   apply e.injective
-  suffices (if a = b then f m else 0) = e (1 ⊗ₜ[R] if a = b then m else 0) by
+  suffices (if b = a then f m else 0) = e (1 ⊗ₜ[R] if b = a then m else 0) by
     simpa [e', Finsupp.single_apply, -EmbeddingLike.apply_eq_iff_eq, apply_ite]
   split_ifs with h
   · simp [e]
-  · simp only [tmul_zero, map_zero]
+  · simp
 
 open Finsupp in
 theorem IsLocalizedModule.map_linearCombination {α : Type*} {v : α → M} [IsLocalizedModule S f] :

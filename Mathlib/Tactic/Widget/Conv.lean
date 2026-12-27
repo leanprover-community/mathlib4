@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Widget.SelectPanelUtils
 import ProofWidgets.Component.Basic
 import ProofWidgets.Component.OfRpcMethod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Conv widget
 
 This is a slightly improved version of one of the examples that used to be
@@ -152,7 +149,7 @@ where
     | _ =>
       if let some n := n then do -- found the argument (it is `acc[n]`)
         let bis : Array BinderInfo :=
-          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).map (·.bInfo)
+          (← PrettyPrinter.Delaborator.getParamKinds expr acc.toArray).2.map (·.bInfo)
         if bis[n]? == some .default then -- explicit argument
           -- find the number of explicit arguments between the head and this arg (inclusive)
           arg ((bis.take n).count .default + 1)

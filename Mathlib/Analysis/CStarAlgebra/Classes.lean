@@ -83,7 +83,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [NonUnitalCStarAlgebra A] [IsMulCommutative A] :
     NonUnitalCommCStarAlgebra A where
 
@@ -94,7 +94,7 @@ subobjects in a noncommutative ambient type. As such this is only available insi
 `IsMulCommutative` scope so as to avoid deleterious effects to type class synthesis for bundled
 commutativity.
 
-See note [commutative subobjects]. -/
+See {library_note}`commutative subobjects`. -/
 scoped instance (priority := 50) {A : Type*} [CStarAlgebra A] [IsMulCommutative A] :
     CommCStarAlgebra A where
 

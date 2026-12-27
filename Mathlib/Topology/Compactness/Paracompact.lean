@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Separation.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Paracompact topological spaces
 
@@ -58,6 +55,7 @@ finite refinement. We use the same universe for all types in the definition to a
 class like `ParacompactSpace.{u v}`. Due to lemma `precise_refinement` below, every open covering
 `s : α → Set X` indexed on `α : Type v` has a _precise_ locally finite refinement, i.e., a locally
 finite refinement `t : α → Set X` indexed on the same type such that each `∀ i, t i ⊆ s i`. -/
+@[pibase topology P000030]
 class ParacompactSpace (X : Type v) [TopologicalSpace X] : Prop where
   /-- Every open cover of a paracompact space assumes a locally finite refinement. -/
   locallyFinite_refinement :
@@ -297,7 +295,7 @@ instance (priority := 100) paracompact_of_locallyCompact_sigmaCompact [WeaklyLoc
     ⟨β, c, t, hto, htc, htf⟩
   exact ⟨β, t, fun x ↦ (hto x).1.2, htc, htf, fun b ↦ ⟨i <| c b, (hto b).2⟩⟩
 
-/-- **Dieudonné's theorem**: a paracompact R₁ space is normal.
+/-- *Dieudonné's theorem*: a paracompact R₁ space is normal.
 Formalization is based on the proof
 at [ncatlab](https://ncatlab.org/nlab/show/paracompact+Hausdorff+spaces+are+normal). -/
 instance (priority := 100) NormalSpace.of_paracompactSpace_r1Space

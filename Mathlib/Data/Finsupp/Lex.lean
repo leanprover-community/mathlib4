@@ -9,9 +9,6 @@ public import Mathlib.Data.DFinsupp.Lex
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.ToDFinsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lexicographic order on finitely supported functions
 
@@ -140,7 +137,7 @@ theorem Lex.single_strictAnti : StrictAnti fun (a : α) ↦ toLex (single a 1) :
   use a
   constructor
   · intro d hd
-    simp only [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
+    simp [Finsupp.single_eq_of_ne hd.ne, Finsupp.single_eq_of_ne (hd.trans h).ne]
   · simp [h.ne']
 
 theorem Colex.single_strictMono : StrictMono fun (a : α) ↦ toColex (single a 1) :=

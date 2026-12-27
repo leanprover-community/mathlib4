@@ -30,7 +30,7 @@ open scoped LSeries.notation
 open Complex LSeries
 
 /-!
-### Dirichlet convolution of two functions
+## Dirichlet convolution of two functions
 -/
 
 open Nat
@@ -92,7 +92,7 @@ lemma convolution_map_zero {R : Type*} [Semiring R] (f g : ℕ → R) : (f ⍟ g
   simp [convolution_def]
 
 /-!
-### Multiplication of L-series
+## Multiplication of L-series
 -/
 
 /-- We give an expression of the `LSeries.term` of the convolution of two functions
@@ -125,7 +125,7 @@ lemma term_convolution' (f g : ℕ → ℂ) (s : ℂ) :
       ext
       simp
     have : ∀ p : (fun p : ℕ × ℕ ↦ p.1 * p.2) ⁻¹' {0}, term f s p.val.1 * term g s p.val.2 = 0 := by
-      rintro ⟨⟨_, _⟩, hp⟩
+      rintro ⟨⟨-, -⟩, hp⟩
       rcases hS ▸ hp with ⟨rfl, -⟩ | ⟨-, rfl⟩ <;> simp
     simp [this]
   -- now `n ≠ 0`
@@ -176,7 +176,7 @@ lemma LSeries.abscissaOfAbsConv_convolution_le (f g : ℕ → ℂ) :
 namespace ArithmeticFunction
 
 /-!
-### Versions for arithmetic functions
+## Versions for arithmetic functions
 -/
 
 /-- The L-series of the (convolution) product of two `ℂ`-valued arithmetic functions `f` and `g`

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Hom.ContinuousEvalConst
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bundled maps with evaluation continuous in both variables
 

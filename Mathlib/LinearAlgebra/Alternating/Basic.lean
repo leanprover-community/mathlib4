@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Multilinear.Basis
 
 import Mathlib.Algebra.Group.Action.FunLike
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Alternating Maps
 
@@ -655,7 +652,6 @@ theorem map_update_update [DecidableEq ι] {i j : ι} (hij : i ≠ j) (m : M) :
   f.map_eq_zero_of_eq _
     (by rw [Function.update_self, Function.update_of_ne hij, Function.update_self]) hij
 
-/-- If two arguments are scalar multiples, the alternating map vanishes. -/
 theorem map_eq_zero_of_eq_smul {i j : ι} (hij : i ≠ j) {a b : R} {x : M}
     (hi : v i = a • x) (hj : v j = b • x) : f v = 0 := by
   classical
@@ -814,7 +810,7 @@ theorem map_linearDependent {K M N : Type*} [Ring K] [IsDomain K] [AddCommGroup 
   rw [h, f.map_update_neg, f.map_update_sum, neg_eq_zero]
   apply Finset.sum_eq_zero
   intro j hj
-  obtain ⟨hij, _⟩ := Finset.mem_erase.mp hj
+  obtain ⟨hij, -⟩ := Finset.mem_erase.mp hj
   rw [f.map_update_smul, f.map_update_self _ hij.symm, smul_zero]
 
 section Fin

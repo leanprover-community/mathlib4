@@ -199,7 +199,7 @@ end ApproxGluing
 section Sum
 
 /-!
-### Metric on `X ⊕ Y`
+## Metric on `X ⊕ Y`
 
 A particular case of the previous construction is when one uses basepoints in `X` and `Y` and one
 glues only along the basepoints, putting them at distance 1. We give a direct definition of
@@ -509,7 +509,7 @@ end Gluing --section
 section InductiveLimit
 
 /-!
-### Inductive limit of metric spaces
+## Inductive limit of metric spaces
 
 In this section, we define the inductive limit of
 
@@ -625,8 +625,8 @@ theorem dense_iUnion_range_toInductiveLimit
     (I : ∀ (n : ℕ), Isometry (f n)) :
     Dense (⋃ i, range (toInductiveLimit I i)) := by
   refine dense_univ.mono ?_
-  rintro ⟨n, x⟩ _
-  refine mem_iUnion.2 ⟨n, mem_range.2 ⟨x, rfl⟩⟩
+  rintro ⟨n, x⟩ -
+  exact mem_iUnion.2 ⟨n, mem_range.2 ⟨x, rfl⟩⟩
 
 theorem separableSpaceInductiveLimit_of_separableSpace
     {X : ℕ → Type u} [(n : ℕ) → MetricSpace (X n)]

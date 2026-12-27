@@ -8,11 +8,7 @@ module
 public meta import Aesop
 public meta import Mathlib.Tactic.Bound.Attribute
 public meta import Mathlib.Tactic.NormNum.Core
-public import Mathlib.Tactic.Bound.Attribute
 public import Mathlib.Tactic.Linarith.Frontend
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The `bound` tactic

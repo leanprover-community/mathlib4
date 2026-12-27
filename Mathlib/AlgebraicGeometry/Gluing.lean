@@ -71,8 +71,8 @@ namespace Scheme
 1. An index type `J`
 2. A scheme `U i` for each `i : J`.
 3. A scheme `V i j` for each `i j : J`.
-  (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
-  limits library easier.)
+   (Note that this is `J × J → Scheme` rather than `J → J → Scheme` to connect to the
+   limits library easier.)
 4. An open immersion `f i j : V i j ⟶ U i` for each `i j : ι`.
 5. A transition map `t i j : V i j ⟶ V j i` for each `i j : ι`.
 
@@ -482,7 +482,7 @@ lemma hom_ext_of_forall {X Y : Scheme} (f g : X ⟶ Y)
     I₀ := X, X i := (U i), f i := (U i).ι,
     mem₀ := by
       rw [presieve₀_mem_precoverage_iff]
-      refine ⟨fun x ↦ ⟨x, by simpa using hxU x⟩, inferInstance⟩ }
+      exact ⟨fun x ↦ ⟨x, by simpa using hxU x⟩, inferInstance⟩ }
   exact 𝒰.hom_ext _ _ hU
 
 set_option backward.defeqAttrib.useBackward true in

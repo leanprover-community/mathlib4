@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Sheaves.SheafOfFunctions
 public import Mathlib.Topology.Sheaves.Stalks
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Functions satisfying a local predicate form a sheaf.
 
@@ -166,7 +163,7 @@ namespace PrelocalPredicate
 
 theorem sheafifyOf {T : X → Type*} {P : PrelocalPredicate T} {U : Opens X}
     {f : ∀ x : U, T x} (h : P.pred f) : P.sheafify.pred f := fun x ↦
-  ⟨U, x.property, 𝟙 _, by convert h⟩
+  ⟨U, x.property, 𝟙 _, h⟩
 
 /-- For a unary operation (e.g. `x ↦ -x`) defined at each stalk, if a prelocal predicate is closed
 under the operation on each open set (possibly by refinement), then the sheafified predicate is
