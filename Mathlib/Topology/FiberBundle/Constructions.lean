@@ -336,47 +336,111 @@ section
 
 universe u v w₁ w₂ U
 
-variable {B : Type u} (F : Type v) (E : B → Type w₁) {B' : Type w₂} (f : B' → B)
+variable {B : Type u} (F : Type v) (E : B → Type w₁) {B' : Type w₂}
 
-instance [∀ x : B, TopologicalSpace (E x)] : ∀ x : B', TopologicalSpace ((f *ᵖ E) x) :=
+instance [∀ x : B, TopologicalSpace (E x)] (f : B' → B) : ∀ x : B', TopologicalSpace ((f *ᵖ E) x) :=
   inferInstanceAs (∀ x, TopologicalSpace (E (f x)))
 
-variable [TopologicalSpace B'] [TopologicalSpace (TotalSpace F E)]
+variable [TopologicalSpace B'] [TopologicalSpace B] [TopologicalSpace F] [∀ x, Nonempty (E x)]
+  {K : Type U} [FunLike K B' B] [ContinuousMapClass K B' B]
+
+namespace Bundle.Pretrivialization
+
+variable {F E}
+
+/-- A pretrivialization can be pulled back to a pretrivialization on the pullback bundle. -/
+noncomputable def pullback (e : Pretrivialization F (π F E)) (f : K) :
+    Pretrivialization F (π F ((f : B' → B) *ᵖ E)) where
+  toFun z := (z.proj, (e (Pullback.lift f z)).2)
+  invFun y := TotalSpace.mk' F y.1 (e.symm (f y.1) y.2)
+  source := Pullback.lift f ⁻¹' e.source
+  baseSet := f ⁻¹' e.baseSet
+  target := (f ⁻¹' e.baseSet) ×ˢ univ
+  map_source' _ h := ⟨e.mem_source.1 h, mem_univ _⟩
+  map_target' _ h := e.mem_source.2 h.1
+  left_inv' := fun ⟨x, v⟩ h ↦
+    congrArg (TotalSpace.mk' F x) (e.symm_apply_apply_mk (b := f x) (e.mem_source.1 h) v)
+  right_inv' p h := Prod.ext rfl congr($(e.apply_mk_symm h.1 p.2).2)
+  open_target := ((map_continuous f).isOpen_preimage _ e.open_baseSet).prod isOpen_univ
+  open_baseSet := (map_continuous f).isOpen_preimage _ e.open_baseSet
+  source_eq := by
+    rw [e.source_eq]
+    rfl
+  target_eq := rfl
+  proj_toFun _ _ := rfl
+
+theorem continuousOn_pullback_comp_symm {e e' : Pretrivialization F (π F E)}
+    (h : ContinuousOn (e ∘ e'.toPartialEquiv.symm)
+      (e'.target ∩ e'.toPartialEquiv.symm ⁻¹' e.source)) (f : K) :
+    ContinuousOn (e.pullback f ∘ (e'.pullback f).toPartialEquiv.symm)
+      ((e'.pullback f).target ∩ (e'.pullback f).toPartialEquiv.symm ⁻¹' (e.pullback f).source) := by
+  rw [target_inter_preimage_symm_source_eq] at h ⊢
+  refine (continuousOn_fst.prodMk <| continuous_snd.comp_continuousOn <|
+    h.comp ((map_continuous f).prodMap continuous_id).continuousOn fun p hp ↦ hp).congr
+      fun p hp ↦ ?_
+  change (p.1, (e ⟨f p.1, e'.symm (f p.1) p.2⟩).2) = _
+  rw [e'.mk_symm hp.1.2]
+  rfl
+
+end Bundle.Pretrivialization
+
+variable [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
+
+/-- The pullback of a fiber bundle under a continuous map, as a fiber prebundle. -/
+noncomputable def Pullback.fiberPrebundle (f : K) : FiberPrebundle F ((f : B' → B) *ᵖ E) where
+  pretrivializationAt x := (trivializationAt F E (f x)).toPretrivialization.pullback f
+  mem_base_pretrivializationAt x := mem_baseSet_trivializationAt F E (f x)
+  continuous_trivChange x₀ x₁ := Pretrivialization.continuousOn_pullback_comp_symm
+    (e := (trivializationAt F E (f x₀)).toPretrivialization)
+    (e' := (trivializationAt F E (f x₁)).toPretrivialization)
+    ((trivializationAt F E (f x₁)).toOpenPartialHomeomorph.symm.trans
+      (trivializationAt F E (f x₀)).toOpenPartialHomeomorph).continuousOn f
+  totalSpaceMk_isInducing x :=
+    isInducing_const_prod.2 (FiberBundle.homeomorphAt F E (f x)).isInducing
+
+/-- The topology on the total space of a pullback bundle. It is the coarsest topology for which both
+the projections to the base and the map to the original bundle are continuous,
+see `Pullback.TotalSpace.topologicalSpace_eq_inf`. -/
+noncomputable instance Pullback.TotalSpace.topologicalSpace (f : K) :
+    TopologicalSpace (TotalSpace F ((f : B' → B) *ᵖ E)) :=
+  (Pullback.fiberPrebundle F E f).totalSpaceTopology
+
+theorem inducing_pullbackTotalSpaceEmbedding (f : K) :
+    IsInducing (@pullbackTotalSpaceEmbedding B F E B' f) := by
+  refine isInducing_iff_nhds.2 fun x ↦ ?_
+  have hx := mem_baseSet_trivializationAt F E (f x.proj)
+  have hf : Filter.comap (π F ((f : B' → B) *ᵖ E)) (𝓝 x.proj) ≤
+      Filter.comap (f ∘ π F ((f : B' → B) *ᵖ E)) (𝓝 (f x.proj)) := by
+    rw [← Filter.comap_comap]
+    exact Filter.comap_mono (map_continuous f).continuousAt.le_comap
+  rw [pullbackTotalSpaceEmbedding, nhds_prod_eq, Filter.prod_eq_inf, Filter.comap_inf,
+    Filter.comap_comap, Filter.comap_comap,
+    (trivializationAt F E (f x.proj)).nhds_eq_inf_comap ((Trivialization.mem_source _).2 hx),
+    ((Pullback.fiberPrebundle F E f).trivializationAt x.proj).nhds_eq_inf_comap
+      ((Trivialization.mem_source _).2 hx),
+    Filter.comap_inf, Filter.comap_comap, Filter.comap_comap, ← inf_assoc]
+  exact congrArg (· ⊓ _) (inf_eq_left.2 hf).symm
 
 /-- The topology on the total space of a pullback bundle is the coarsest topology for which both
 the projections to the base and the map to the original bundle are continuous. -/
-@[no_expose]
-instance Pullback.TotalSpace.topologicalSpace : TopologicalSpace (TotalSpace F (f *ᵖ E)) :=
-  induced TotalSpace.proj ‹TopologicalSpace B'› ⊓
-    induced (Pullback.lift f) ‹TopologicalSpace (TotalSpace F E)›
-
-theorem Pullback.continuous_proj (f : B' → B) : Continuous (π F (f *ᵖ E)) := by
-  rw [continuous_iff_le_induced, Pullback.TotalSpace.topologicalSpace]
-  exact inf_le_left
-
-theorem Pullback.continuous_lift (f : B' → B) : Continuous (@Pullback.lift B F E B' f) := by
-  rw [continuous_iff_le_induced, Pullback.TotalSpace.topologicalSpace]
-  exact inf_le_right
-
-theorem inducing_pullbackTotalSpaceEmbedding (f : B' → B) :
-    IsInducing (@pullbackTotalSpaceEmbedding B F E B' f) := by
-  constructor
-  simp_rw [instTopologicalSpaceProd, induced_inf, induced_compose,
-    Pullback.TotalSpace.topologicalSpace]
+theorem Pullback.TotalSpace.topologicalSpace_eq_inf (f : K) :
+    Pullback.TotalSpace.topologicalSpace F E f =
+      induced TotalSpace.proj ‹_› ⊓ induced (Pullback.lift f) ‹_› := by
+  rw [(inducing_pullbackTotalSpaceEmbedding F E f).eq_induced, instTopologicalSpaceProd,
+    induced_inf, induced_compose, induced_compose]
   rfl
 
-section FiberBundle
+theorem Pullback.continuous_proj (f : K) : Continuous (π F ((f : B' → B) *ᵖ E)) :=
+  continuous_fst.comp (inducing_pullbackTotalSpaceEmbedding F E f).continuous
 
-variable [TopologicalSpace F] [TopologicalSpace B]
+theorem Pullback.continuous_lift (f : K) : Continuous (@Pullback.lift B F E B' f) :=
+  continuous_snd.comp (inducing_pullbackTotalSpaceEmbedding F E f).continuous
 
-theorem Pullback.continuous_totalSpaceMk [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
-    {f : B' → B} {x : B'} : Continuous (@TotalSpace.mk _ F (f *ᵖ E) x) := by
-  simp only [continuous_iff_le_induced, Pullback.TotalSpace.topologicalSpace, induced_compose,
-    induced_inf, Function.comp_def, induced_const, top_inf_eq]
-  exact (FiberBundle.totalSpaceMk_isInducing F E (f x)).eq_induced.le
+theorem Pullback.continuous_totalSpaceMk {f : K} {x : B'} :
+    Continuous (@TotalSpace.mk _ F ((f : B' → B) *ᵖ E) x) :=
+  (Pullback.fiberPrebundle F E f).continuous_totalSpaceMk x
 
 variable {E F}
-variable [∀ _b, Nonempty (E _b)] {K : Type U} [FunLike K B' B] [ContinuousMapClass K B' B]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- A fiber bundle trivialization can be pulled back to a trivialization on the pullback bundle. -/
@@ -421,14 +485,12 @@ noncomputable def Bundle.Trivialization.pullback (e : Trivialization F (π F E))
   proj_toFun _ _ := rfl
 
 @[simps]
-noncomputable instance FiberBundle.pullback [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
-    (f : K) : FiberBundle F ((f : B' → B) *ᵖ E) where
+noncomputable instance FiberBundle.pullback (f : K) :
+    FiberBundle F ((f : B' → B) *ᵖ E) where
   totalSpaceMk_isInducing' x :=
     (totalSpaceMk_isInducing F E (f x)).of_comp (Pullback.continuous_totalSpaceMk F E)
       (Pullback.continuous_lift F E f)
   trivializationAt' x := (trivializationAt F E (f x)).pullback f
   mem_baseSet_trivializationAt' x := mem_baseSet_trivializationAt F E (f x)
-
-end FiberBundle
 
 end
