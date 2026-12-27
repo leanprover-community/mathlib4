@@ -6,8 +6,8 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.RCLike.TangentCone
 public import Mathlib.Data.Bundle
+public import Mathlib.Geometry.Manifold.ChartTarget
 public import Mathlib.Geometry.Manifold.HasGroupoid
 
 /-!
@@ -300,22 +300,6 @@ theorem range_eq_univ_of_not_isRCLikeNormedField (h : ¬ IsRCLikeNormedField �
     range I = univ := by
   simpa [h] using I.convex_range'
 
-/-- If a set is `ℝ`-convex for some normed space structure, then it is `ℝ`-convex for the
-normed space structure coming from an `IsRCLikeNormedField 𝕜`. Useful when constructing model
-spaces to avoid diamond issues when populating the field `convex_range'`. -/
-lemma _root_.Convex.convex_isRCLikeNormedField [NormedSpace ℝ E] [h : IsRCLikeNormedField 𝕜]
-    {s : Set E} (hs : Convex ℝ s) :
-    letI := h.rclike
-    letI := NormedSpace.restrictScalars ℝ 𝕜 E
-    Convex ℝ s := by
-  let := h.rclike
-  let := NormedSpace.restrictScalars ℝ 𝕜 E
-  simp only [Convex, StarConvex] at hs ⊢
-  intro u hu v hv a b ha hb hab
-  convert hs hu hv ha hb hab using 2
-  · rw [← @algebraMap_smul (R := ℝ) (A := 𝕜), ← @algebraMap_smul (R := ℝ) (A := 𝕜)]
-  · rw [← @algebraMap_smul (R := ℝ) (A := 𝕜), ← @algebraMap_smul (R := ℝ) (A := 𝕜)]
-
 /-- Construct a model with corners over `ℝ` from a continuous partial equiv with convex range. -/
 def ofConvexRange
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
@@ -398,6 +382,25 @@ theorem isClosedEmbedding : IsClosedEmbedding I :=
 theorem isClosed_range : IsClosed (range I) :=
   I.isClosedEmbedding.isClosed_range
 
+/-- The range of a model with corners satisfies `IsModelRange`.
+See `isModelRange_iff_exists_range_eq` for the converse. -/
+theorem isModelRange_range : IsModelRange 𝕜 (range I) where
+  isClosed := I.isClosed_range
+  nonempty_interior := I.nonempty_interior
+  convex' := I.convex_range'
+
+/-- The image of an open set under a model with corners can be the target of a chart. -/
+theorem isChartTarget_image {s : Set H} (hs : IsOpen s) : IsChartTarget 𝕜 (I '' s) := by
+  rw [I.image_eq, inter_comm]
+  exact I.isModelRange_range.isChartTarget_inter (hs.preimage I.continuous_symm)
+
+/-- A relatively open subset of the range of a model with corners can be the target of a chart.
+This is a version of `ModelWithCorners.isChartTarget_image` in the form used for targets of extended
+charts. -/
+theorem isChartTarget_preimage_inter_range {s : Set H} (hs : IsOpen s) :
+    IsChartTarget 𝕜 (I.symm ⁻¹' s ∩ range I) :=
+  I.image_eq s ▸ I.isChartTarget_image hs
+
 theorem range_eq_closure_interior : range I = closure (interior (range I)) :=
   Subset.antisymm I.range_subset_closure_interior I.isClosed_range.closure_interior_subset
 
@@ -462,6 +465,29 @@ protected theorem t1Space (M : Type*) [TopologicalSpace M] [ChartedSpace H M] : 
   exact ChartedSpace.t1Space H M
 
 end ModelWithCorners
+
+/-- The predicate `IsModelRange` describes precisely the ranges of models with corners. -/
+theorem isModelRange_iff_exists_range_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {C : Set E} :
+    IsModelRange 𝕜 C ↔ ∃ I : ModelWithCorners 𝕜 E C, range I = C := by
+  refine ⟨fun hC ↦ ?_, fun ⟨I, hI⟩ ↦ hI ▸ I.isModelRange_range⟩
+  obtain ⟨r, hr, hrC, hr_eq⟩ := hC.exists_continuous_retraction
+  refine ⟨{
+    toFun := (↑)
+    invFun x := ⟨r x, hrC x⟩
+    source := univ
+    target := C
+    map_source' x _ := x.property
+    map_target' _ _ := mem_univ _
+    left_inv' x _ := Subtype.ext (hr_eq x x.property)
+    right_inv' x hx := hr_eq x hx
+    source_eq := rfl
+    convex_range' := ?_
+    nonempty_interior' := ?_
+    continuous_toFun := continuous_subtypeVal
+    continuous_invFun := hr.subtype_mk _ }, Subtype.range_coe⟩
+  · simpa using hC.convex'
+  · simpa using hC.nonempty_interior
 
 section
 
