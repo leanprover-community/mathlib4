@@ -61,12 +61,6 @@ open scoped Matrix MatrixOrder Topology
 
 section BuresWasserstein
 
-/-- The trace of a `2 × 2` block matrix equals the sum of the traces of its diagonal blocks. -/
-private lemma trace_fromBlocks_aux {m n : Type*} [Fintype m] [Fintype n]
-    (A : Matrix m m ℝ) (B : Matrix m n ℝ) (C : Matrix n m ℝ) (D : Matrix n n ℝ) :
-    (fromBlocks A B C D).trace = A.trace + D.trace := by
-  simp only [trace, diag_apply, Fintype.sum_sum_type, fromBlocks_apply₁₁, fromBlocks_apply₂₂]
-
 /-- Embedding a positive semidefinite matrix `B` in the top-left corner of a zero-padded `2 × 2`
 block matrix yields a positive semidefinite matrix. -/
 private lemma posSemidef_fromBlocks_zero {n : Type*} [Finite n]
@@ -85,6 +79,17 @@ private lemma posSemidef_fromBlocks_zero {n : Type*} [Finite n]
 
 variable {n : Type*} [Fintype n]
 
+/-- Non-unital continuous functional calculus on real square matrices over `ℝ` without requiring
+`[DecidableEq n]` in the type. -/
+lemma instNonUnitalContinuousFunctionalCalculusReal :
+    NonUnitalContinuousFunctionalCalculus ℝ (Matrix n n ℝ) IsSelfAdjoint := by
+  classical exact inferInstance
+
+scoped[MatrixOrder] attribute [instance]
+  Matrix.instNonUnitalContinuousFunctionalCalculusReal
+
+open scoped MatrixOrder
+
 /-- The Bures–Wasserstein squared distance between two real square matrices `A` and `B`, defined
 via the continuous functional calculus square root `CFC.sqrt` as
 `A.trace + B.trace - 2 * (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace`.
@@ -93,13 +98,11 @@ This definition is intended for positive semidefinite matrices `A` and `B`; for 
 semidefinite inputs it returns a junk value (as `CFC.sqrt` defaults to `0` outside the positive
 semidefinite cone). -/
 noncomputable def buresSq (A B : Matrix n n ℝ) : ℝ :=
-  open scoped Classical in
   A.trace + B.trace - 2 * (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace
 
 /-- The continuous functional calculus square root of a positive definite real matrix is positive
 definite. -/
-private lemma posDef_sqrt {A : Matrix n n ℝ} (hA : A.PosDef) :
-    (open scoped Classical in CFC.sqrt A).PosDef := by
+private lemma posDef_sqrt {A : Matrix n n ℝ} (hA : A.PosDef) : (CFC.sqrt A).PosDef := by
   classical
   have hunit : IsUnit (CFC.sqrt A) :=
     (CFC.isUnit_sqrt_iff A hA.posSemidef.nonneg).mpr hA.isUnit
@@ -110,7 +113,7 @@ definite and `fromBlocks A C Cᵀ B` is positive semidefinite, then
 `C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace`. -/
 private lemma trace_le_trace_sqrt_mul_sqrt_posDef {A B C : Matrix n n ℝ}
     (hA : A.PosDef) (hB : B.PosDef) (hBlock : (fromBlocks A C Cᵀ B).PosSemidef) :
-    C.trace ≤ (open scoped Classical in CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
+    C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
   classical
   set S : Matrix n n ℝ := CFC.sqrt B
   have hS : S.PosDef := posDef_sqrt hB
@@ -165,7 +168,7 @@ private lemma trace_le_trace_sqrt_mul_sqrt_posDef {A B C : Matrix n n ℝ}
     simp only [mul_zero, zero_mul, add_zero, add_mul, neg_mul, mul_neg, neg_zero]
     congr 1
     abel
-  rw [hX_mul, trace_fromBlocks_aux, trace_zero n ℝ, add_zero] at htr_nonneg
+  rw [hX_mul, trace_fromBlocks, trace_zero n ℝ, add_zero] at htr_nonneg
   have htr₁ : (Q⁻¹ * A * Q⁻¹).trace = M.trace := by
     calc (Q⁻¹ * A * Q⁻¹).trace
         = (Q⁻¹ * Q⁻¹ * A).trace := trace_mul_cycle Q⁻¹ A Q⁻¹
@@ -198,7 +201,7 @@ private lemma exists_optimal_cross_posDef {A B : Matrix n n ℝ}
     (hA : A.PosDef) (hB : B.PosDef) :
     ∃ C : Matrix n n ℝ,
       (fromBlocks A C Cᵀ B).PosSemidef ∧
-      C.trace = (open scoped Classical in CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
+      C.trace = (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
   classical
   set S : Matrix n n ℝ := CFC.sqrt B
   have hS : S.PosDef := posDef_sqrt hB
@@ -324,7 +327,7 @@ positive semidefinite (including singular or rank-deficient `A, B`),
 `C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace`. -/
 theorem PosSemidef.trace_le_trace_sqrt_mul_sqrt {A B C : Matrix n n ℝ}
     (hBlock : (fromBlocks A C Cᵀ B).PosSemidef) :
-    C.trace ≤ (open scoped Classical in CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
+    C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
   classical
   have hA : A.PosSemidef := by
     have h1 := hBlock.submatrix (Sum.inl : n → n ⊕ n)
@@ -381,7 +384,7 @@ private lemma buresSq_nonneg_posDef {A B : Matrix n n ℝ} (hA : A.PosDef) (hB :
     simp only [mul_zero, zero_mul, add_zero, neg_mul, mul_neg, one_mul, mul_one, neg_zero]
     congr 1
     abel
-  rw [hZ_mul, trace_fromBlocks_aux, trace_zero n ℝ, add_zero, trace_add, trace_sub, trace_sub,
+  rw [hZ_mul, trace_fromBlocks, trace_zero n ℝ, add_zero, trace_add, trace_sub, trace_sub,
     trace_transpose] at hZ_nonneg
   unfold buresSq
   linarith
@@ -431,8 +434,8 @@ lemma buresSq_self {A : Matrix n n ℝ} (hA : A.PosSemidef) : buresSq A A = 0 :=
 `(CFC.sqrt (CFC.sqrt A * B * CFC.sqrt A)).trace`. -/
 lemma trace_sqrt_mul_sqrt_comm {A B : Matrix n n ℝ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) :
-    (open scoped Classical in CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace =
-      (open scoped Classical in CFC.sqrt (CFC.sqrt A * B * CFC.sqrt A)).trace := by
+    (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace =
+      (CFC.sqrt (CFC.sqrt A * B * CFC.sqrt A)).trace := by
   classical
   have hle : ∀ {X Y : Matrix n n ℝ}, X.PosSemidef → Y.PosSemidef →
       (CFC.sqrt (CFC.sqrt Y * X * CFC.sqrt Y)).trace ≤
