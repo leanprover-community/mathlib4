@@ -157,7 +157,7 @@ theorem meromorphicTrailingCoeffAt_const {x : 𝕜} {e : 𝕜} :
   by_cases he : e = 0
   · rw [he]
     apply MeromorphicAt.meromorphicTrailingCoeffAt_of_order_eq_top
-    simp [meromorphicOrderAt_eq_top_iff, Pi.zero_def]
+    simp
   · exact analyticAt_const.meromorphicTrailingCoeffAt_of_ne_zero he
 
 /--
