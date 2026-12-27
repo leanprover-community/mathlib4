@@ -277,7 +277,7 @@ theorem finprod_heightOneSpectrum_factorization {I : Ideal R} (hI : I ≠ 0) :
   ext
   simp only [Finset.mem_image, (hasFiniteMulSupport I).mem_toFinset, mem_mulSupport,
     maxPowDividing_ne_one_iff, Multiset.mem_toFinset]
-  refine ⟨fun ⟨v, hv, h⟩ ↦ h ▸ hv, fun h ↦ ⟨⟨_, isPrime_of_prime (prime_of_normalized_factor _ h),
+  exact ⟨fun ⟨v, hv, h⟩ ↦ h ▸ hv, fun h ↦ ⟨⟨_, isPrime_of_prime (prime_of_normalized_factor _ h),
     ne_zero_of_mem_normalizedFactors h⟩, h, rfl⟩⟩
 
 /-- For every nonzero ideal `I` of `v`, `v^(val_v(I) + 1)` does not divide `∏_v v^(val_v(I))`. -/

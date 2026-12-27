@@ -18,7 +18,7 @@ public import Mathlib.Tactic.FunProp.FunctionData
 /-!
 # Tactic `fun_prop` for proving function properties like `Continuous f`, `Differentiable ℝ f`, ...
 
-**Basic use:**
+*Basic use:*
 Using the `fun_prop` tactic should be as simple as:
 ```code lean
 example : Continuous (fun x : ℝ ↦ x * sin x) := by fun_prop
@@ -36,7 +36,7 @@ example (y : ℝ) (hy : y ≠ 0) : ContinuousAt (fun x => x * (Real.log x) ^ 2 -
 ```
 Note that `fun_prop` discharges hypotheses from the local context automatically.
 
-**Basic debugging:**
+*Basic debugging:*
 The most common issue is that a function is missing the appropriate theorem. For example:
 ```code lean
 import Mathlib.Analysis.Complex.Trigonometric
@@ -58,7 +58,7 @@ set_option trace.Meta.Tactic.fun_prop true
 ```
 This will display the trace of how `fun_prop` steps through the whole expression.
 
-**Basic setup for a new function property:**
+*Basic setup for a new function property:*
 
 To set up `fun_prop` for a new function property, you have to:
 

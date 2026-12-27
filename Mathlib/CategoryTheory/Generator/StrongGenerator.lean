@@ -130,7 +130,7 @@ lemma isStrongGenerator_iff_exists_extremalEpi
         (p : c.pt ⟶ X), ExtremalEpi p := by
   refine ⟨fun hP X ↦ ?_, fun hP ↦ .mk_of_exists_extremalEpi hP⟩
   have := hasCoproductsOfShape_of_small.{w} C (CostructuredArrow P.ι X)
-  refine ⟨_, fun j ↦ ((equivShrink.{w} (CostructuredArrow P.ι X)).symm j).left.obj,
+  exact ⟨_, fun j ↦ ((equivShrink.{w} (CostructuredArrow P.ι X)).symm j).left.obj,
     fun j ↦ ((equivShrink.{w} _).symm j).left.property, _,
     (coproductIsCoproduct (P.coproductFromFamily X)).whiskerEquivalence
     (Discrete.equivalence (equivShrink.{w} _)).symm, _, hP.extremalEpi_coproductFrom X⟩
