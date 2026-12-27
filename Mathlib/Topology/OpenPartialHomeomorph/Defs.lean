@@ -70,7 +70,7 @@ instance : CoeFun (OpenPartialHomeomorph X Y) fun _ => X → Y :=
   ⟨fun e => e.toFun'⟩
 
 /-- The inverse of an open partial homeomorphism -/
-@[symm]
+@[symm, instance_reducible]
 protected def symm : OpenPartialHomeomorph Y X where
   toPartialHomeomorph := e.toPartialHomeomorph.symm
   open_source := e.open_target
