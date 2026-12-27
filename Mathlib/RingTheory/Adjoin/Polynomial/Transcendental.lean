@@ -54,8 +54,13 @@ between `R[X]` and `R[s]` given by sending `X` to `s`. -/
     exact ⟨r, by ext; simp⟩
 
 @[simp]
+theorem toRingHom_algEquivOfTranscendental (h : Transcendental R s) :
+    (algEquivOfTranscendental R s h).toRingHom = (aeval (R := R) (A := R[s]) s).toRingHom :=
+  rfl
+
+@[deprecated toRingHom_algEquivOfTranscendental +typeChanged (since := "2026-12-09")]
 theorem algEquivOfTranscendental_coe (h : Transcendental R s) :
-    (algEquivOfTranscendental R s h : R[X] →+* R[s]) = aeval (R := R) (A := R[s]) s :=
+    RingHom.ofClass (algEquivOfTranscendental R s h) = .ofClass (aeval (R := R) (A := R[s]) s) :=
   rfl
 
 @[simp]
@@ -83,7 +88,8 @@ open Ideal Polynomial
 
 variable {T : Type*} [CommRing T] [Algebra R T] {p : R[X]}
 
-/-- If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
+/--
+If `s : S` is transcendental over `R`, we get an `R`-algebra homomorphism given by
 evaluation at some element `c`.
 
 For the more general case where `s` is not nec. transcendental see `Algebra.adjoin.liftSingleton`.

@@ -45,7 +45,7 @@ set_option linter.unusedDecidableInType false
 open Option Nat Function
 
 /-- Constructively countable type. Made from an explicit injection `encode : α → ℕ` and a partial
-inverse `decode : ℕ → Option α`. Note that finite types *are* countable. See `Denumerable` if you
+inverse `decode : ℕ → Option α`. Note that finite types _are_ countable. See `Denumerable` if you
 wish to enforce infiniteness. -/
 class Encodable (α : Type*) where
   /-- Encoding from Type α to ℕ -/
@@ -400,7 +400,7 @@ end Encodable
 theorem nonempty_encodable (α : Type*) [Countable α] : Nonempty (Encodable α) :=
   ⟨Encodable.ofCountable _⟩
 
-instance : Countable ℕ+ := by delta PNat; infer_instance
+instance : Countable ℕ+ := PNat.coe_injective.countable
 
 -- short-circuit instance search
 section ULower

@@ -3,6 +3,9 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.Ring.Defs
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Preliminary tests for `grind` using Mathlib typeclasses.
 

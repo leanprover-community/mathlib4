@@ -21,8 +21,8 @@ import Mathlib.Analysis.PSeriesComplex
   `Λ₀(s) = Λ(s) + 1 / s + 1 / (1 - s)` wherever the RHS is defined.
 
 Note that mathematically `ζ(s)` is undefined at `s = 1`, while `Λ(s)` is undefined at both `s = 0`
-and `s = 1`. Our construction assigns some values at these points; exact formulae involving the
-Euler-Mascheroni constant will follow in a subsequent PR.
+and `s = 1`. Our construction assigns some values at these points; for exact formulae involving the
+Euler-Mascheroni constant see `riemannZeta_one`, `completedRiemannZeta_one` and related theorems.
 
 ## Main results
 
@@ -33,13 +33,13 @@ Euler-Mascheroni constant will follow in a subsequent PR.
 * `zeta_eq_tsum_one_div_nat_add_one_cpow` : for `1 < re s`, we have
   `ζ(s) = ∑' (n : ℕ), 1 / (n + 1) ^ s`.
 * `completedRiemannZeta₀_one_sub`, `completedRiemannZeta_one_sub`, and `riemannZeta_one_sub` :
-  functional equation relating values at `s` and `1 - s`
+  functional equation relating values at `s` and `1 - s`.
 
 For special-value formulae expressing `ζ (2 * k)` and `ζ (1 - 2 * k)` in terms of Bernoulli numbers
 see `Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean`. For computation of the constant term as
 `s → 1`, see `Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean`.
 
-## Outline of proofs:
+## Outline of proofs
 
 These results are mostly special cases of more general results for even Hurwitz zeta functions
 proved in `Mathlib/NumberTheory/LSeries/HurwitzZetaEven.lean`.
@@ -178,7 +178,7 @@ theorem riemannZeta_one_sub {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) (hs' : s ≠ 
     riemannZeta (1 - s) = 2 * (2 * π) ^ (-s) * Gamma s * cos (π * s / 2) * riemannZeta s := by
   rw [riemannZeta, hurwitzZetaEven_one_sub 0 hs (Or.inr hs'), cosZeta_zero, hurwitzZetaEven_zero]
 
-/-- A formal statement of the **Riemann hypothesis**. See
+/-- A formal statement of the *Riemann hypothesis*. See
 [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
 for a construction of a term of type `RiemannHypothesis`. -/
 @[wikidata Q205966]

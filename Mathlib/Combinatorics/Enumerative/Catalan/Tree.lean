@@ -10,6 +10,8 @@ public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
+# Counting binary trees with Catalan numbers
+
 ## Main results
 
 * `treesOfNumNodesEq_card_eq_catalan`: The number of binary trees with `n` internal nodes
@@ -39,7 +41,7 @@ def treesOfNumNodesEq : ℕ → Finset (BinaryTree Unit)
     · simp_wf; have := fst_le ijh.property; lia
     · simp_wf; have := snd_le ijh.property; lia
 
-/-- **Alias** of `BinaryTree.treesOfNumNodesEq`. -/
+/-- *Alias* of `BinaryTree.treesOfNumNodesEq`. -/
 @[deprecated BinaryTree.treesOfNumNodesEq (since := "2026-06-07")]
 abbrev _root_.Tree.treesOfNumNodesEq : ℕ → Finset (Tree Unit) :=
   BinaryTree.treesOfNumNodesEq

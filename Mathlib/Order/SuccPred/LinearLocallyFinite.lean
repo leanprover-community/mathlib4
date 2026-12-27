@@ -18,6 +18,7 @@ import Mathlib.Logic.Encodable.Basic
 # Linear locally finite orders
 
 We prove that a `LinearOrder` which is a `LocallyFiniteOrder` also verifies
+
 * `SuccOrder`
 * `PredOrder`
 * `IsSuccArchimedean`
@@ -35,6 +36,7 @@ Furthermore, we show that there is an `OrderIso` between such an order and a sub
 ## Main results
 
 Results about linear locally finite orders:
+
 * `LinearLocallyFiniteOrder.SuccOrder`: a linear locally finite order has a successor function.
 * `LinearLocallyFiniteOrder.PredOrder`: a linear locally finite order has a predecessor
   function.
@@ -45,6 +47,7 @@ Results about linear locally finite orders:
 * `countable_of_linear_succ_pred_arch` : a succ-archimedean linear order is countable.
 
 About `toZ`:
+
 * `orderIsoRangeToZOfLinearSuccPredArch`: `toZ` defines an `OrderIso` between `ι` and its
   range.
 * `orderIsoNatOfLinearSuccPredArch`: if the order has a bot but no top, `toZ` defines an
@@ -74,7 +77,7 @@ instance (priority := 100) isPredArchimedean_of_isSuccArchimedean [IsSuccArchime
     refine ⟨n, ?_⟩
     rw [← hn_eq]
     cases n with
-    | zero => simp only [Function.iterate_zero, id]
+    | zero => simp [id]
     | succ n =>
       rw [pred_succ_iterate_of_not_isMax]
       rw [Nat.succ_sub_succ_eq_sub, tsub_zero]
@@ -244,7 +247,7 @@ theorem toZ_neg (hi : i < i0) : toZ i0 i < 0 := by
   · by_contra h
     have h_eq := iterate_pred_toZ i hi
     rw [← h_eq, h] at hi
-    simp only [neg_zero, Int.toNat_zero, Function.iterate_zero, id, lt_self_iff_false] at hi
+    simp [id] at hi
 
 theorem toZ_iterate_succ_le (n : ℕ) : toZ i0 (succ^[n] i0) ≤ n := by
   rw [toZ_of_ge (le_succ_iterate _ _)]
@@ -310,18 +313,9 @@ theorem injective_toZ : Function.Injective (toZ i0) :=
 theorem toZ_le_toZ {i j : ι} : toZ i0 i ≤ toZ i0 j ↔ i ≤ j :=
   toZ_strictMono.le_iff_le
 
-@[deprecated (since := "2026-05-07")]
-alias toZ_le_iff := toZ_le_toZ
-
-@[deprecated toZ_le_toZ +typeChanged (since := "2026-05-06")]
-alias ⟨le_of_toZ_le, toZ_mono⟩ := toZ_le_toZ
-
 @[simp]
 theorem toZ_lt_toZ {i j : ι} : toZ i0 i < toZ i0 j ↔ i < j :=
   toZ_strictMono.lt_iff_lt
-
-@[deprecated (since := "2026-05-07")]
-alias toZ_lt_iff := toZ_lt_toZ
 
 @[simp]
 theorem toZ_inj {i j : ι} : toZ i0 i = toZ i0 j ↔ i = j :=
@@ -371,7 +365,7 @@ noncomputable def orderIsoIntOfLinearSuccPredArch [NoMaxOrder ι] [NoMinOrder ι
       exact Int.toNat_of_nonneg hn
     · simp_rw [ite_eq_right (not_le.mpr hn)]
       rw [toZ_iterate_pred]
-      simp only [hn.le, Int.toNat_of_nonneg, Int.neg_nonneg_of_nonpos, Int.neg_neg]
+      simp [hn.le]
   map_rel_iff' := by simp
 
 /-- If the order has a bot but no top, `toZ` defines an `OrderIso` between `ι` and `ℕ`. -/
@@ -410,7 +404,7 @@ def orderIsoRangeOfLinearSuccPredArch [OrderBot ι] [OrderTop ι] :
       rw [hn_max]
       exact Nat.lt_succ_iff.mp (Finset.mem_range.mp n.prop)
     · rw [toZ_iterate_succ_of_not_isMax _ hn_max]
-      simp only [Int.toNat_natCast, le_refl]
+      simp
   map_rel_iff' := by
     intro i j
     simp only [Equiv.coe_fn_mk, Subtype.mk_le_mk, Int.toNat_le]

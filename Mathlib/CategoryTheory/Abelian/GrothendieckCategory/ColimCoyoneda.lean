@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 
 import Mathlib.CategoryTheory.Abelian.FunctorCategory
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Morphisms to a colimit in a Grothendieck abelian category
 
@@ -76,7 +73,7 @@ def g : (Functor.const _).obj X ⟶ Under.forget j₀ ⋙ Y where
   app t := y ≫ Y.map t.hom
   naturality t₁ t₂ f := by
     dsimp
-    simp only [Category.id_comp, Category.assoc, ← Functor.map_comp, Under.w]
+    simp [← Functor.map_comp]
 
 /-- The obvious morphism `colimit (kernel (g y)) ⟶ X` (which is an epimorphism
 if `J` is filtered, see `epi_f`). -/

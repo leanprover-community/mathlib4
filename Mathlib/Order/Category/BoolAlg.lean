@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Category.HeytAlg
 public import Mathlib.Order.Hom.CompleteLattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of Boolean algebras
 
@@ -173,8 +170,8 @@ end
 /-- Constructs an equivalence between Boolean algebras from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : BoolAlg.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toBoundedLatticeHom
+  inv := ofHom e.symm.toBoundedLatticeHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]
@@ -201,4 +198,5 @@ theorem boolAlg_dual_comp_forget_to_bddDistLat :
 @[simps]
 def typeToBoolAlgOp : Type u ⥤ BoolAlgᵒᵖ where
   obj X := op ↧(Set X)
-  map {X Y} f := Quiver.Hom.op (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f))
+  map {X Y} f := Quiver.Hom.op
+    (BoolAlg.ofHom (CompleteLatticeHom.setPreimage f).toBoundedLatticeHom)

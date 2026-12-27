@@ -12,9 +12,6 @@ public import Mathlib.Data.Nat.Choose.Sum
 
 import Mathlib.Algebra.MonoidAlgebra.Support
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of univariate polynomials
 
@@ -260,7 +257,7 @@ theorem coeff_monomial_zero_mul (p : R[X]) (d : ℕ) (r : R) :
   coeff_monomial_mul p 0 d r
 
 theorem mul_X_pow_eq_zero {p : R[X]} {n : ℕ} (H : p * X ^ n = 0) : p = 0 := by
-  simp_all only [← coeff_eq_zero, Finsupp.ext_iff, Finsupp.coe_zero, Pi.zero_apply]
+  simp_all only [← coeff_eq_zero, Finsupp.ext_iff, zero_apply]
   exact fun k ↦ by simpa using H (k + n)
 
 theorem isRegular_X_pow (n : ℕ) : IsRegular (X ^ n : R[X]) := by
@@ -311,7 +308,7 @@ theorem C_dvd_iff_dvd_coeff (r : R) (φ : R[X]) : C r ∣ φ ↔ ∀ i, r ∣ φ
       use ψ
       ext i
       simp only [c', ψ, coeff_C_mul, mem_support_iff, coeff_monomial, finsetSum_coeff,
-        Finsupp.single_apply, Finset.sum_ite_eq']
+        Finsupp.single_apply, Finset.sum_ite_eq]
       split_ifs with hi
       · rw [hc]
       · rw [Classical.not_not] at hi
