@@ -23,6 +23,10 @@ but not necessarily additive categories, as is assumed in some sources.
 
 TODO: generalise this to n-angulated categories as in
 {cite "geissKellerOppermann2013"}[Geiss–Keller–Oppermann 2013]
+
+## References
+
+* {cite "geissKellerOppermann2013"}[C. Geiss, B. Keller, S. Oppermann, _n-angulated categories_]
 -/
 
 @[expose] public section

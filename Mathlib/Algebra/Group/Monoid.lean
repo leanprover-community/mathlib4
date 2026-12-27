@@ -17,6 +17,12 @@ public import Mathlib.Tactic.Push.Attr
 This file defines additive and multiplicative algebraic structures with a distinguished zero or one,
 up to and including monoids. Structures that do not require an identity are defined in
 `Mathlib.Algebra.Group.Semigroup`.
+
+## References
+
+* {cite "affeldtEtAl2020"}[R. Affeldt, C. Cohen, M. Kerjean, A. Mahboubi, D. Rouhling, K. Sakaguchi,
+  _Competing Inheritance Paths in Dependent Type Theory: A Case Study in Functional Analysis_]
+* {cite "tringali2022"}[S. Tringali, _An Abstract Factorization Theorem and Some Applications_]
 -/
 
 @[expose] public section

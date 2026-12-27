@@ -18,6 +18,11 @@ import Mathlib.RingTheory.Polynomial.Subring
 # # Integral closure as a characteristic predicate
 
 We prove basic properties of `IsIntegralClosure`.
+
+## References
+
+* {cite "letzter2017"}[E. S. Letzter, _On graded characterizations of finite dimensionality for
+  algebraic algebras_]
 -/
 
 @[expose] public section

@@ -17,6 +17,10 @@ It also defines morphisms between these triangles.
 
 TODO: generalise this to n-angles in n-angulated categories as in
 {cite "geissKellerOppermann2013"}[Geiss–Keller–Oppermann 2013]
+
+## References
+
+* {cite "geissKellerOppermann2013"}[C. Geiss, B. Keller, S. Oppermann, _n-angulated categories_]
 -/
 
 @[expose] public section

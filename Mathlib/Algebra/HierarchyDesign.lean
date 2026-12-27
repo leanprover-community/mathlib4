@@ -20,6 +20,10 @@ refer to files/types that currently only exist in mathlib3.
 
 Add sections about algebra-order and algebra-topology mixins and interactions with
 normed typeclasses.
+
+## References
+
+* {cite "mathlib2020"}[The mathlib Community, _The Lean Mathematical Library_]
 -/
 
 @[expose] public section

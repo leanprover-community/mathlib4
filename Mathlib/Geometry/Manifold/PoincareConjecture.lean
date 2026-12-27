@@ -19,6 +19,11 @@ now live in `Wanted/Geometry/Manifold/PoincareConjecture.lean`.
 The mathlib notation `≃ₕ` stands for a homotopy equivalence, `≃ₜ` stands for a homeomorphism,
 and `≃ₘ⟮𝓡 n, 𝓡 n⟯` stands for a diffeomorphism, where `𝓡 n` is the `n`-dimensional Euclidean
 space viewed as a model space.
+
+## References
+
+* {cite "wangXu2017"}[G. Wang, Z. Xu, _The triviality of the 61-stem in the stable homotopy groups
+  of spheres_]
 -/
 
 @[expose] public section
