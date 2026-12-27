@@ -19,7 +19,10 @@ of Value Distribution Theory is classically stated.
 
 The theorems `ValueDistribution.logCounting_deriv_top` and
 `ValueDistribution.sum_logCounting_sub_truncatedLogCounting_le` relate the counting functions of the
-derivative `deriv f` to the counting functions and truncated counting functions of `f`.
+derivative `deriv f` to the counting functions and truncated counting functions of `f`. The theorems
+`ValueDistribution.logCounting_iterate_deriv_top` and
+`ValueDistribution.truncatedLogCounting_iterate_deriv_top` describe the counting functions for the
+poles of the iterated derivatives `deriv^[k] f`.
 -/
 
 @[expose] public section
@@ -162,6 +165,47 @@ theorem logCounting_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphi
     logCounting (deriv f) ⊤ = logCounting f ⊤ + truncatedLogCounting f ⊤ := by
   rw [logCounting_top, logCounting_top, truncatedLogCounting_top,
     hf.meromorphicOn.negPart_divisor_deriv, map_add]
+
+/--
+The poles of `deriv^[k] f` are exactly the poles of `f`, each with multiplicity increased by `k`:
+the counting function for the poles of `deriv^[k] f` is the sum of the counting function and `k`
+times the truncated counting function for the poles of `f`.
+-/
+theorem logCounting_iterate_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f)
+    (k : ℕ) :
+    logCounting (deriv^[k] f) ⊤ = logCounting f ⊤ + k • truncatedLogCounting f ⊤ := by
+  rw [logCounting_top, logCounting_top, truncatedLogCounting_top,
+    hf.meromorphicOn.negPart_divisor_iterate_deriv, map_add, map_nsmul]
+
+/--
+For `1 ≤ r`, the counting function for the poles of `deriv^[k] f` is bounded above by `k + 1` times
+the counting function for the poles of `f`.
+-/
+theorem logCounting_iterate_deriv_top_le [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f)
+    (k : ℕ) {r : ℝ} (hr : 1 ≤ r) :
+    logCounting (deriv^[k] f) ⊤ r ≤ (k + 1) * logCounting f ⊤ r := by
+  rw [logCounting_iterate_deriv_top hf, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
+  have := mul_le_mul_of_nonneg_left (truncatedLogCounting_le (f := f) (a := ⊤) hr)
+    (Nat.cast_nonneg k)
+  linarith
+
+/--
+Iterated differentiation does not change the set of poles: the truncated counting functions for the
+poles of `deriv^[k] f` and of `f` agree.
+-/
+theorem truncatedLogCounting_iterate_deriv_top [CompleteSpace E] [CharZero 𝕜]
+    (hf : Meromorphic f) (k : ℕ) :
+    truncatedLogCounting (deriv^[k] f) ⊤ = truncatedLogCounting f ⊤ := by
+  rw [truncatedLogCounting_top, truncatedLogCounting_top,
+    hf.meromorphicOn.truncate_negPart_divisor_iterate_deriv]
+
+/--
+Differentiation does not change the set of poles: the truncated counting functions for the poles of
+`deriv f` and of `f` agree.
+-/
+theorem truncatedLogCounting_deriv_top [CompleteSpace E] [CharZero 𝕜] (hf : Meromorphic f) :
+    truncatedLogCounting (deriv f) ⊤ = truncatedLogCounting f ⊤ :=
+  truncatedLogCounting_iterate_deriv_top hf 1
 
 /--
 The `a`-points of `f`, for `a` in a finite set `s` and counted with multiplicity beyond the first,

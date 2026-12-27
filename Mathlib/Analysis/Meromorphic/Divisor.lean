@@ -628,6 +628,38 @@ theorem negPart_divisor_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
   · simp [hz]
 
 /--
+Pole divisor of the iterated derivative: the poles of `deriv^[k] f` are exactly the poles of `f`,
+with multiplicity increased by exactly `k`.
+-/
+theorem negPart_divisor_iterate_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
+    (hf : MeromorphicOn f U) (k : ℕ) :
+    (divisor (deriv^[k] f) U)⁻ = (divisor f U)⁻ + k • ((divisor f U)⁻).truncate₁ := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [iterate_succ_apply', negPart_divisor_deriv hf.iterated_deriv, ih,
+      locallyFinsuppWithin.truncate_add_nsmul_truncate (by positivity), succ_nsmul, add_assoc]
+
+/--
+Iterated differentiation does not change the set of poles: the truncated pole divisors of
+`deriv^[k] f` and of `f` agree.
+-/
+theorem truncate_negPart_divisor_iterate_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
+    (hf : MeromorphicOn f U) (k : ℕ) :
+    ((divisor (deriv^[k] f) U)⁻).truncate₁ = ((divisor f U)⁻).truncate₁ := by
+  rw [negPart_divisor_iterate_deriv hf,
+    locallyFinsuppWithin.truncate_add_nsmul_truncate (by positivity)]
+
+/--
+Differentiation does not change the set of poles: the truncated pole divisors of `deriv f` and of
+`f` agree.
+-/
+theorem truncate_negPart_divisor_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
+    (hf : MeromorphicOn f U) :
+    ((divisor (deriv f) U)⁻).truncate₁ = ((divisor f U)⁻).truncate₁ :=
+  truncate_negPart_divisor_iterate_deriv hf 1
+
+/--
 Zero divisor of the derivative, pointwise: away from the points where `f - a` has order zero, the
 zero divisor of `deriv f` is obtained from the zero divisor of `f - a` by decreasing every positive
 multiplicity by one. In particular, an `a`-point of `f` of multiplicity `m` is a zero of `deriv f`
