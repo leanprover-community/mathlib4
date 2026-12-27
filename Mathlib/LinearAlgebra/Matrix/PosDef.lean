@@ -793,8 +793,8 @@ end QuadraticForm
 section starOrder
 universe u
 
-protected lemma Matrix.mem_starOrder_iff {n : Type u} {R : Type*} [Fintype n] [Semiring R]
-    [StarRing R] {A : Matrix n n R} :
+protected lemma Matrix.mem_starOrder_iff {n : Type u} {R : Type*} [Fintype n]
+    [NonUnitalSemiring R] [StarRing R] {A : Matrix n n R} :
     A ∈ AddSubmonoid.starOrder (Matrix n n R) ↔
       ∃ (m : Type u) (_ : Fintype m) (B : Matrix m n R), A = Bᴴ * B := by
   rw [AddSubmonoid.mem_starOrder_iff]
