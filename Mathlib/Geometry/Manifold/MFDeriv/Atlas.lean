@@ -104,27 +104,58 @@ lemma mdifferentiableAt_symm_of_mem_maximalAtlas
     MDiffAt e.symm x :=
   contMDiffAt_symm_of_mem_maximalAtlas h hx |>.mdifferentiableAt one_ne_zero
 
+theorem mdifferentiableOn_of_mem_maximalAtlas (h : e ∈ IsManifold.maximalAtlas I 1 M) :
+    MDiff[e.source] e :=
+  fun _x hx => (mdifferentiableAt_of_mem_maximalAtlas h hx).mdifferentiableWithinAt
+
+theorem mdifferentiableOn_symm_of_mem_maximalAtlas (h : e ∈ IsManifold.maximalAtlas I 1 M) :
+    MDiff[e.target] e.symm :=
+  fun _x hx => (mdifferentiableAt_symm_of_mem_maximalAtlas h hx).mdifferentiableWithinAt
+
+theorem mdifferentiable_of_mem_maximalAtlas (h : e ∈ IsManifold.maximalAtlas I 1 M) :
+    e.MDifferentiable I I :=
+  ⟨mdifferentiableOn_of_mem_maximalAtlas h, mdifferentiableOn_symm_of_mem_maximalAtlas h⟩
+
 variable [IsManifold I 1 M] [IsManifold I' 1 M'] [IsManifold I'' 1 M'']
 
+theorem mdifferentiableAt_chart {x y : M} (hy : y ∈ (chartAt H x).source) :
+    MDiffAt (chartAt H x) y :=
+  mdifferentiableAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hy
+
+theorem mdifferentiableOn_chart (x : M) : MDiff[(chartAt H x).source] (chartAt H x) :=
+  mdifferentiableOn_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x)
+
+theorem mdifferentiableAt_chart_symm {x : M} {y : H} (hy : y ∈ (chartAt H x).target) :
+    MDiffAt (chartAt H x).symm y :=
+  mdifferentiableAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hy
+
+theorem mdifferentiableOn_chart_symm (x : M) :
+    MDiff[(chartAt H x).target] (chartAt H x).symm :=
+  mdifferentiableOn_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x)
+
+theorem mdifferentiable_chart (x : M) : (chartAt H x).MDifferentiable I I :=
+  mdifferentiable_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x)
+
+@[deprecated mdifferentiableAt_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem mdifferentiableAt_atlas (h : e ∈ atlas H M) {x : M} (hx : x ∈ e.source) : MDiffAt e x :=
-  contMDiffAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx
-    |>.mdifferentiableAt one_ne_zero
+  mdifferentiableAt_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx
 
+@[deprecated mdifferentiableOn_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem mdifferentiableOn_atlas (h : e ∈ atlas H M) : MDiff[e.source] e :=
-  fun _x hx => (mdifferentiableAt_atlas h hx).mdifferentiableWithinAt
+  mdifferentiableOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h)
 
+@[deprecated mdifferentiableAt_symm_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem mdifferentiableAt_atlas_symm (h : e ∈ atlas H M) {x : H} (hx : x ∈ e.target) :
     MDiffAt e.symm x :=
   mdifferentiableAt_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h) hx
 
+@[deprecated mdifferentiableOn_symm_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem mdifferentiableOn_atlas_symm (h : e ∈ atlas H M) : MDiff[e.target] e.symm :=
-  fun _x hx => (mdifferentiableAt_atlas_symm h hx).mdifferentiableWithinAt
+  mdifferentiableOn_symm_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h)
 
+@[deprecated mdifferentiable_of_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
 theorem mdifferentiable_of_mem_atlas (h : e ∈ atlas H M) : e.MDifferentiable I I :=
-  ⟨mdifferentiableOn_atlas h, mdifferentiableOn_atlas_symm h⟩
-
-theorem mdifferentiable_chart (x : M) : (chartAt H x).MDifferentiable I I :=
-  mdifferentiable_of_mem_atlas (chart_mem_atlas _ _)
+  mdifferentiable_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas h)
 
 end Charts
 
@@ -453,7 +484,7 @@ lemma mfderiv_extChartAt_self :
   rw [← TangentBundle.continuousLinearMapAt_trivializationAt (by simp),
     TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (by simp)]
   ext v
-  simpa using! (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v
+  simpa using! (tangentBundleCore I M).coordChange_self x x (mem_chart_source H x) v
 
 set_option backward.isDefEq.respectTransparency false in
 -- TODO: should there be a version for `extChartAt`?
