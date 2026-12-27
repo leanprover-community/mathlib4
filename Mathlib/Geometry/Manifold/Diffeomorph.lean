@@ -454,12 +454,11 @@ namespace ContinuousLinearEquiv
 variable (e : E ≃L[𝕜] F)
 
 instance instIsManifoldtransContinuousLinearEquiv [IsManifold I n M] :
-    IsManifold (I.transContinuousLinearEquiv e) n M := by
-  refine isManifold_of_contDiffOn (I.transContinuousLinearEquiv e) n M fun x y => ?_
-  have h := ((contDiffGroupoid n I).chartAt_symm_trans_chartAt_mem x y).1
-  refine e.contDiff.comp_contDiffOn (h.comp e.symm.contDiff.contDiffOn ?_)
-  simp [preimage_comp, range_comp, mapsTo_iff_subset_preimage,
-    ContinuousLinearEquiv.image_eq_preimage_symm]
+    IsManifold (I.transContinuousLinearEquiv e) n M where
+  contDiffOn_extChartAt_comp_symm x y := by
+    refine e.contDiff.comp_contDiffOn <| (IsManifold.contDiffOn_extChartAt_comp_symm x y).comp
+      e.symm.contDiff.contDiffOn fun z hz ↦ ?_
+    simpa [range_comp, ContinuousLinearEquiv.image_eq_preimage_symm] using hz
 
 variable (I M)
 

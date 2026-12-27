@@ -144,9 +144,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target_self (x : M) :
       (extChartAt I x x) := by
   rw [contMDiffWithinAt_iff_target]
   constructor
-  · apply ContinuousAt.continuousWithinAt
-    apply ContinuousAt.comp _ I.continuousAt_symm
-    exact (chartAt H x).symm.continuousAt (by simp)
+  · exact continuousOn_extChartAt_symm x _ (mem_extChartAt_target x)
   · apply contMDiffWithinAt_id.congr_of_mem (fun y hy ↦ ?_) (by simp)
     convert! PartialEquiv.right_inv (extChartAt I x) hy
     simp

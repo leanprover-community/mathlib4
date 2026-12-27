@@ -600,31 +600,19 @@ open Topology
 
 lemma interiorPoint_inl (x : M) (hx : I.IsInteriorPoint x) :
     I.IsInteriorPoint (.inl x : M ⊕ M') := by
-  rw [I.isInteriorPoint_iff, extChartAt, ChartedSpace.sum_chartAt_inl]
-  dsimp
-  rw [Sum.inl_injective.extend_apply (chartAt H x)]
-  simpa [I.isInteriorPoint_iff, extChartAt] using hx
+  rwa [I.isInteriorPoint_iff, extChartAt_inl_apply, extChartAt_inl_target, ← I.isInteriorPoint_iff]
 
 lemma boundaryPoint_inl (x : M) (hx : I.IsBoundaryPoint x) :
     I.IsBoundaryPoint (.inl x : M ⊕ M') := by
-  rw [I.isBoundaryPoint_iff, extChartAt, ChartedSpace.sum_chartAt_inl]
-  dsimp
-  rw [Sum.inl_injective.extend_apply (chartAt H x)]
-  simpa [I.isBoundaryPoint_iff, extChartAt] using hx
+  rwa [I.isBoundaryPoint_iff, extChartAt_inl_apply]
 
 lemma interiorPoint_inr (x : M') (hx : I.IsInteriorPoint x) :
     I.IsInteriorPoint (.inr x : M ⊕ M') := by
-  rw [I.isInteriorPoint_iff, extChartAt, ChartedSpace.sum_chartAt_inr]
-  dsimp
-  rw [Sum.inr_injective.extend_apply (chartAt H x)]
-  simpa [I.isInteriorPoint_iff, extChartAt] using hx
+  rwa [I.isInteriorPoint_iff, extChartAt_inr_apply, extChartAt_inr_target, ← I.isInteriorPoint_iff]
 
 lemma boundaryPoint_inr (x : M') (hx : I.IsBoundaryPoint x) :
     I.IsBoundaryPoint (.inr x : M ⊕ M') := by
-  rw [I.isBoundaryPoint_iff, extChartAt, ChartedSpace.sum_chartAt_inr]
-  dsimp
-  rw [Sum.inr_injective.extend_apply (chartAt H x)]
-  simpa [I.isBoundaryPoint_iff, extChartAt] using hx
+  rwa [I.isBoundaryPoint_iff, extChartAt_inr_apply]
 
 -- Converse to the previous direction: if `x` were not an interior point,
 -- it had to be a boundary point, hence `p` were a boundary point also, contradiction.

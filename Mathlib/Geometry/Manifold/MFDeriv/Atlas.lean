@@ -363,17 +363,17 @@ section extChartAt
 
 variable [IsManifold I 1 M] {s : Set M} {x y : M} {z : E}
 
-theorem hasMFDerivAt_extChartAt (h : y ∈ (chartAt H x).source) :
-    HasMFDerivAt% (extChartAt I x) y (mfderiv% (chartAt H x) y :) :=
-  I.hasMFDerivAt.comp y ((mdifferentiable_chart x).mdifferentiableAt h).hasMFDerivAt
-
-theorem hasMFDerivWithinAt_extChartAt (h : y ∈ (chartAt H x).source) :
-    HasMFDerivAt[s] (extChartAt I x) y (mfderiv% (chartAt H x) y :) :=
-  (hasMFDerivAt_extChartAt h).hasMFDerivWithinAt
-
 theorem mdifferentiableAt_extChartAt (h : y ∈ (chartAt H x).source) :
     MDiffAt (extChartAt I x) y :=
-  (hasMFDerivAt_extChartAt h).mdifferentiableAt
+  (contMDiffAt_extChartAt' h).mdifferentiableAt one_ne_zero
+
+theorem hasMFDerivAt_extChartAt (h : y ∈ (chartAt H x).source) :
+    HasMFDerivAt% (extChartAt I x) y (mfderiv% (extChartAt I x) y) :=
+  (mdifferentiableAt_extChartAt h).hasMFDerivAt
+
+theorem hasMFDerivWithinAt_extChartAt (h : y ∈ (chartAt H x).source) :
+    HasMFDerivAt[s] (extChartAt I x) y (mfderiv% (extChartAt I x) y) :=
+  (hasMFDerivAt_extChartAt h).hasMFDerivWithinAt
 
 theorem mdifferentiableOn_extChartAt : MDiff[(chartAt H x).source] (extChartAt I x) :=
   fun _y hy ↦ (hasMFDerivWithinAt_extChartAt hy).mdifferentiableWithinAt

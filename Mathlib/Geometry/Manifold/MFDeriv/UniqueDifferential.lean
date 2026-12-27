@@ -96,7 +96,7 @@ theorem UniqueMDiffOn.uniqueMDiffOn_target_inter (hs : UniqueMDiff[s]) (x : M) :
   rw [← PartialEquiv.image_source_inter_eq', inter_comm, extChartAt_source]
   exact (hs.inter (chartAt H x).open_source).image_denseRange'
     (fun y hy ↦ hasMFDerivWithinAt_extChartAt hy.2)
-    fun y hy ↦ ((mdifferentiable_chart _).mfderiv_surjective hy.2).denseRange
+    fun y hy ↦ (isInvertible_mfderiv_extChartAt (by simpa using hy.2)).surjective.denseRange
 
 variable [IsManifold I 1 M] in
 /-- If a set in a manifold has the unique derivative property, then its pullback by any extended

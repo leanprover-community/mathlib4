@@ -386,7 +386,6 @@ namespace TangentBundle
 
 open Bundle
 
-set_option backward.isDefEq.respectTransparency false in
 /--
 The derivative of the zero section of the tangent bundle maps `⟨x, v⟩` to `⟨⟨x, 0⟩, ⟨v, 0⟩⟩`.
 
@@ -407,32 +406,21 @@ theorem tangentMap_tangentBundle_pure [Is : IsManifold I 1 M]
     (p : TangentBundle I M) :
     tangentMap% (zeroSection (B := M) E (TangentSpace I)) p = ⟨⟨p.proj, 0⟩, ⟨p.snd, 0⟩⟩ := by
   rcases p with ⟨x, v⟩
-  have N : I.symm ⁻¹' (chartAt H x).target ∈ 𝓝 (I ((chartAt H x) x)) := by
-    apply IsOpen.mem_nhds
-    · apply (OpenPartialHomeomorph.open_target _).preimage I.continuous_invFun
-    · simp [mfld_simps]
-  have A : MDiffAt (fun x ↦ TotalSpace.mk' E (x : M) (0 : TangentSpace I x)) x :=
-    haveI : CMDiff 1 (zeroSection E (TangentSpace I : M → Type _)) :=
-      Bundle.contMDiff_zeroSection 𝕜 (TangentSpace I : M → Type _)
-    this.mdifferentiableAt one_ne_zero
-  have B : fderivWithin 𝕜 (fun x' : E ↦ (x', (0 : E))) (Set.range I) (I ((chartAt H x) x)) v
-      = (v, 0) := by
-    rw [fderivWithin_eq_fderiv, DifferentiableAt.fderiv_prodMk]
-    · simp
-    · exact differentiableAt_fun_id
-    · exact differentiableAt_const _
-    · exact ModelWithCorners.uniqueDiffWithinAt_image I
-    · exact differentiableAt_id.prodMk (differentiableAt_const _)
-  simp +unfoldPartialApp only [Bundle.zeroSection, tangentMap, mfderiv, A,
-    ite_eq_left, chartAt, FiberBundle.chartedSpace_chartAt, TangentBundle.trivializationAt_apply,
-    Function.comp_def, map_zero, mfld_simps]
-  rw [← fderivWithin_inter N] at B
-  rw [← B]
-  congr 1
-  refine fderivWithin_congr (fun y hy ↦ ?_) ?_
-  · simp only [mfld_simps] at hy
-    simp [hy, mfld_simps]
-  · simp [mfld_simps]
+  have H : HasMFDerivAt I I.tangent (zeroSection E (TangentSpace I : M → Type _)) x
+      (ContinuousLinearMap.inl 𝕜 E E) := by
+    refine hasMFDerivAt_iff.2 ⟨(contMDiff_zeroSection (IB := I) (n := 0) 𝕜
+      (TangentSpace I : M → Type _)).continuous.continuousAt, ?_⟩
+    refine (ContinuousLinearMap.inl 𝕜 E E).hasFDerivWithinAt.congr' (fun y hy ↦ ?_)
+      (mem_extChartAt_target x)
+    have hy' : (extChartAt I x).symm y ∈ (trivializationAt E (TangentSpace I) x).baseSet := by
+      rw [TangentBundle.trivializationAt_baseSet, ← extChartAt_source I]
+      exact (extChartAt I x).map_target hy
+    rw [writtenInExtChartAt, FiberBundle.extChartAt]
+    exact congr((extChartAt I x).prod (PartialEquiv.refl E)
+      $((trivializationAt E (TangentSpace I) x).zeroSection 𝕜 hy')).trans <|
+        Prod.ext ((extChartAt I x).right_inv hy) rfl
+  rw [tangentMap, H.mfderiv]
+  rfl
 
 end TangentBundle
 

@@ -443,39 +443,43 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] {n : WithTop ℕ
 
 open Topology
 
-lemma ContMDiff.inl : ContMDiff I I n (@Sum.inl M M') := by
-  intro x
-  rw [contMDiffAt_iff]
-  refine ⟨continuous_inl.continuousAt, ?_⟩
-  -- In extended charts, .inl equals the identity (on the chart sources).
-  apply contDiffWithinAt_id.congr_of_eventuallyEq; swap
-  · simp [ChartedSpace.sum_chartAt_inl, Sum.inl_injective.extend_apply (chartAt _ x)]
-  set C := chartAt H x with hC
-  filter_upwards [self_mem_nhdsWithin] with y hy
-  rw [extChartAt_target] at hy
-  simp [extChartAt, sum_chartAt_inl, ← hC, Sum.inl_injective.extend_apply C, C.right_inv hy.1,
-    I.right_inv hy.2]
-
-lemma ContMDiff.inr : ContMDiff I I n (@Sum.inr M M') := by
-  intro x
-  rw [contMDiffAt_iff]
-  refine ⟨continuous_inr.continuousAt, ?_⟩
-  -- In extended charts, .inl equals the identity (on the chart sources).
-  apply contDiffWithinAt_id.congr_of_eventuallyEq; swap
-  · simp only [mfld_simps, sum_chartAt_inr]
-    congr
-    apply Sum.inr_injective.extend_apply (chartAt _ x)
-  set C := chartAt H x with hC
-  filter_upwards [self_mem_nhdsWithin] with y hy
-  rw [extChartAt_target] at hy
-  simp [extChartAt, sum_chartAt_inr, ← hC, Sum.inr_injective.extend_apply C, C.right_inv hy.1,
-    I.right_inv hy.2]
-
 lemma extChartAt_inl_apply {x y : M} :
     (extChartAt I (.inl x : M ⊕ M')) (Sum.inl y) = (extChartAt I x) y := by simp
 
 lemma extChartAt_inr_apply {x y : M'} :
     (extChartAt I (.inr x : M ⊕ M')) (Sum.inr y) = (extChartAt I x) y := by simp
+
+lemma extChartAt_inl_symm (x : M) :
+    ⇑(extChartAt I (.inl x : M ⊕ M')).symm = Sum.inl ∘ (extChartAt I x).symm := by
+  simp [extChartAt, ChartedSpace.sum_chartAt_inl, Function.comp_assoc]
+
+lemma extChartAt_inr_symm (x : M') :
+    ⇑(extChartAt I (.inr x : M ⊕ M')).symm = Sum.inr ∘ (extChartAt I x).symm := by
+  simp [extChartAt, ChartedSpace.sum_chartAt_inr, Function.comp_assoc]
+
+lemma extChartAt_inl_target (x : M) :
+    (extChartAt I (.inl x : M ⊕ M')).target = (extChartAt I x).target := by
+  simp [extChartAt, ChartedSpace.sum_chartAt_inl]
+
+lemma extChartAt_inr_target (x : M') :
+    (extChartAt I (.inr x : M ⊕ M')).target = (extChartAt I x).target := by
+  simp [extChartAt, ChartedSpace.sum_chartAt_inr]
+
+lemma ContMDiff.inl : ContMDiff I I n (@Sum.inl M M') := by
+  intro x
+  rw [contMDiffAt_iff]
+  refine ⟨continuous_inl.continuousAt, ?_⟩
+  -- In extended charts, .inl equals the identity (on the chart sources).
+  refine contDiffWithinAt_id.congr_of_mem (fun y hy ↦ ?_) (mem_extChartAt_target x)
+  rw [comp_apply, comp_apply, extChartAt_inl_apply, (extChartAt I x).right_inv hy, id]
+
+lemma ContMDiff.inr : ContMDiff I I n (@Sum.inr M M') := by
+  intro x
+  rw [contMDiffAt_iff]
+  refine ⟨continuous_inr.continuousAt, ?_⟩
+  -- In extended charts, .inr equals the identity (on the chart sources).
+  refine contDiffWithinAt_id.congr_of_mem (fun y hy ↦ ?_) (mem_extChartAt_target x)
+  rw [comp_apply, comp_apply, extChartAt_inr_apply, (extChartAt I x).right_inv hy, id]
 
 lemma ContMDiff.sumElim {f : M → N} {g : M' → N}
     (hf : ContMDiff I J n f) (hg : ContMDiff I J n g) : ContMDiff I J n (Sum.elim f g) := by
@@ -485,38 +489,12 @@ lemma ContMDiff.sumElim {f : M → N} {g : M' → N}
   cases p with
   | inl x =>
     -- In charts around x : M, the map f ⊔ g looks like f.
-    -- This is how they both look like in extended charts.
-    have : ContDiffWithinAt 𝕜 n ((extChartAt J (f x)) ∘ f ∘ (extChartAt I x).symm)
-        (extChartAt I (.inl x : M ⊕ M')).target
-        ((extChartAt I (.inl x : M ⊕ M')) (Sum.inl x)) := by
-      let hf' := hf x
-      rw [contMDiffAt_iff] at hf'
-      rw [extChartAt_inl_apply]
-      simpa [ChartedSpace.sum_chartAt_inl] using hf'.2
-    apply this.congr_of_eventuallyEq
-    · simp only [extChartAt, Sum.elim_inl, ChartedSpace.sum_chartAt_inl]
-      filter_upwards with a
-      congr
-    · -- They agree at the image of x.
-      simp only [extChartAt, ChartedSpace.sum_chartAt_inl, Sum.elim_inl]
-      congr
+    simpa only [extChartAt_inl_symm, extChartAt_inl_target, extChartAt_inl_apply, Sum.elim_inl,
+      ← comp_assoc _ Sum.inl, Sum.elim_comp_inl] using (contMDiffAt_iff.1 (hf x)).2
   | inr x =>
-    -- In charts around x : M, the map f ⊔ g looks like g.
-    -- This is how they both look like in extended charts.
-    have : ContDiffWithinAt 𝕜 n ((extChartAt J (g x)) ∘ g ∘ (extChartAt I x).symm)
-        (extChartAt I (.inr x : M ⊕ M')).target
-        ((extChartAt I (.inr x : M ⊕ M')) (Sum.inr x)) := by
-      let hg' := hg x
-      rw [contMDiffAt_iff] at hg'
-      rw [extChartAt_inr_apply]
-      simpa [ChartedSpace.sum_chartAt_inr] using hg'.2
-    apply this.congr_of_eventuallyEq
-    · simp only [extChartAt, Sum.elim_inr, ChartedSpace.sum_chartAt_inr]
-      filter_upwards with a
-      congr
-    · -- They agree at the image of x.
-      simp only [extChartAt, ChartedSpace.sum_chartAt_inr, Sum.elim_inr]
-      congr
+    -- In charts around x : M', the map f ⊔ g looks like g.
+    simpa only [extChartAt_inr_symm, extChartAt_inr_target, extChartAt_inr_apply, Sum.elim_inr,
+      ← comp_assoc _ Sum.inr, Sum.elim_comp_inr] using (contMDiffAt_iff.1 (hg x)).2
 
 lemma ContMDiff.sumMap {f : M → N} {g : M' → N'}
     (hf : ContMDiff I J n f) (hg : ContMDiff I J n g) : ContMDiff I J n (Sum.map f g) :=

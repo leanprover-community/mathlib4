@@ -411,8 +411,8 @@ lemma of_opens [IsManifold I n M] (s : TopologicalSpace.Opens M) (y : s) :
     IsImmersionAtOfComplement PUnit I I n (Subtype.val : s → M) y := by
   apply mk_of_continuousAt_of_extChartAt (by fun_prop) (.prodUnique 𝕜 E _)
   intro x hx
-  suffices I ((chartAt H y) ((chartAt H y).symm (I.symm x))) = x by simpa +contextual
-  simp_all
+  suffices extChartAt I y ((extChartAt I y).symm x) = x by simpa +contextual
+  exact (extChartAt I y).right_inv hx
 
 /-- Every `ModelWithCorners 𝕜 E H` is an immersion when viewed as a map `H → E`. -/
 protected lemma _root_.ModelWithCorners.isImmersionAtOfComplement {n : ℕ} {x : H} :
@@ -862,8 +862,7 @@ protected lemma id [IsManifold I n M] : IsImmersionOfComplement PUnit I I n (@id
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt continuousAt_id (.prodUnique ..)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /- The inclusion of an open subset `s` of a smooth manifold `M` is an immersion. -/
@@ -892,8 +891,7 @@ lemma sumInl {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt (by fun_prop) (.prodUnique ..)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /-- Given `C^n` manifolds `M` and `N` over the same model `I`,

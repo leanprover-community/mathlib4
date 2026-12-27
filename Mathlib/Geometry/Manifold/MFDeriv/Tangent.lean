@@ -28,9 +28,37 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I' : ModelWithCorners 𝕜 E' H'} {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I' 1 M']
 
+/-- The derivative of the extended chart at a base point is the extended chart of the tangent
+bundle, composed with the identification between the tangent bundle of the model space and the
+product space. -/
+theorem tangentMap_extChartAt {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.proj).source) :
+    tangentMap% (extChartAt I p.proj) q =
+      (TotalSpace.toProd E E).symm (extChartAt I.tangent p q) := by
+  dsimp only [tangentMap]
+  rw [(mdifferentiableAt_extChartAt h).mfderiv]
+  rfl
+
+/-- The derivative of the inverse of the extended chart at a base point is the inverse of the
+extended chart of the tangent bundle, composed with the identification between the tangent bundle of
+the model space and the product space. -/
+theorem tangentMapWithin_extChartAt_symm {p : TangentBundle I M} {q : TangentBundle 𝓘(𝕜, E) E}
+    (h : q.proj ∈ (extChartAt I p.proj).target) :
+    tangentMapWithin 𝓘(𝕜, E) I (extChartAt I p.proj).symm (extChartAt I p.proj).target q =
+      (extChartAt I.tangent p).symm (TotalSpace.toProd E E q) := by
+  have key := tangentCoordChange_def (I := I) (x := p.proj)
+    (y := (extChartAt I p.proj).symm q.proj) (z := (extChartAt I p.proj).symm q.proj)
+  rw [(extChartAt I p.proj).right_inv h] at key
+  dsimp only [tangentMapWithin]
+  rw [(mdifferentiableWithinAt_extChartAt_symm h).mfderivWithin, extChartAt_model_space_eq_id]
+  simp only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_symm,
+    PartialEquiv.refl_coe, PartialEquiv.refl_target, preimage_id, inter_univ, Function.comp_id]
+  exact congr_arg (fun L : E →L[𝕜] E ↦
+    (⟨(extChartAt I p.proj).symm q.proj, L q.snd⟩ : TangentBundle I M)) key.symm
+
 /-- The derivative of the chart at a base point is the chart of the tangent bundle, composed with
 the identification between the tangent bundle of the model space and the product space.
 This abuses the defeq between the tangent bundle to `H` and the bundle with constant fiber `E`. -/
+@[deprecated tangentMap_extChartAt +typeChanged (since := "2026-12-27")]
 theorem tangentMap_chart {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.proj).source) :
     tangentMap% (chartAt H p.proj) q =
       (TotalSpace.toProd _ _).symm
@@ -43,6 +71,7 @@ theorem tangentMap_chart {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.
 tangent bundle, composed with the identification between the tangent bundle of the model space and
 the product space.
 This abuses the defeq between the tangent bundle to `H` and the bundle with constant fiber `E`. -/
+@[deprecated tangentMapWithin_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
     (h : q.proj ∈ (chartAt H p.proj).target) :
     tangentMap% (chartAt H p.proj).symm q =
@@ -56,6 +85,12 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
   exact congr_arg (fun L : E →L[𝕜] E ↦
     (⟨(chartAt H p.proj).symm q.proj, L q.snd⟩ : TangentBundle I M)) this.symm
 
+lemma mfderiv_extChartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
+    mfderiv% (extChartAt I y) x = tangentCoordChange I x y x := by
+  rw [(mdifferentiableAt_extChartAt hsrc).mfderiv]
+  rfl
+
+@[deprecated mfderiv_extChartAt_eq_tangentCoordChange +typeChanged (since := "2026-12-27")]
 lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
     mfderiv% (chartAt H y) x = tangentCoordChange I x y x := by
   have := mdifferentiableAt_chart (I := I) hsrc

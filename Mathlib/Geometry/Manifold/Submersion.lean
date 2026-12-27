@@ -619,8 +619,7 @@ protected lemma id [IsManifold I n M] : IsSubmersionOfComplement PUnit I I n (@i
     (chartAt H x) (chartAt H x) (mem_chart_source H x) (mem_chart_source H x)
     (chart_mem_maximalAtlas x) (chart_mem_maximalAtlas x)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /-- A `C^n` submersion is `C^n` -/

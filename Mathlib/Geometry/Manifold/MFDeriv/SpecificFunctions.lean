@@ -701,30 +701,17 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] {p : M ⊕ M'}
 
 /-- In extended charts at `p`, `Sum.swap` looks like the identity near `p`. -/
 lemma writtenInExtChartAt_sumSwap_eventuallyEq_id :
-    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[(extChartAt I p).target] (I <| chartAt H p p)] id := by
+    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[(extChartAt I p).target] (extChartAt I p p)] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
   cases p with
-    | inl x =>
-      have : EqOn (writtenInExtChartAt I I (Sum.inl x) (@Sum.swap M M')) id
-          (I.symm ⁻¹' (chartAt H x).target ∩ range I) := by
-        intro y hy
-        simp only [writtenInExtChartAt, extChartAt, Sum.swap_inl,
-          ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
-        dsimp
-        rw [Sum.inr_injective.extend_apply, (chartAt H x).right_inv (by grind)]
-        exact I.right_inv (by grind)
-      refine Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun y hy ↦ this ?_
-      simpa [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, and_comm] using hy
-    | inr x =>
-      have : EqOn (writtenInExtChartAt I I (Sum.inr x) (@Sum.swap M M')) id
-          (I.symm ⁻¹' (chartAt H x).target ∩ range I) := by
-        intro y hy
-        simp only [writtenInExtChartAt, extChartAt, Sum.swap_inr,
-          ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
-        dsimp
-        rw [Sum.inl_injective.extend_apply, (chartAt H x).right_inv (by grind)]
-        exact I.right_inv (by grind)
-      refine Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun y hy ↦ this ?_
-      simpa [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, and_comm] using hy
+  | inl x =>
+    rw [extChartAt_inl_target] at hy
+    simp only [writtenInExtChartAt, extChartAt_inl_symm, Function.comp_apply, Sum.swap_inl,
+      extChartAt_inr_apply, (extChartAt I x).right_inv hy, id]
+  | inr x =>
+    rw [extChartAt_inr_target] at hy
+    simp only [writtenInExtChartAt, extChartAt_inr_symm, Function.comp_apply, Sum.swap_inr,
+      extChartAt_inl_apply, (extChartAt I x).right_inv hy, id]
 
 theorem hasMFDerivAt_sumSwap :
     HasMFDerivAt% (@Sum.swap M M') p (ContinuousLinearMap.id 𝕜 (TangentSpace% p)) := by
@@ -750,21 +737,15 @@ lemma writtenInExtChartAt_sumInl_eventuallyEq_id :
     (writtenInExtChartAt I I q (@Sum.inl M M'))
       =ᶠ[𝓝[(extChartAt I q).target] (extChartAt I q q)] id := by
   filter_upwards [self_mem_nhdsWithin] with y hy
-  rw [extChartAt_target] at hy
-  rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
-  simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inl,
-    Sum.inl_injective.extend_apply <| chartAt H q,
-    (chartAt H q).right_inv (by simpa [Set.mem_preimage, I.left_inv] using hyT)]
+  simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_inl_apply,
+    (extChartAt I q).right_inv hy, id]
 
 lemma writtenInExtChartAt_sumInr_eventuallyEq_id :
     (writtenInExtChartAt I I q' (@Sum.inr M M'))
       =ᶠ[𝓝[(extChartAt I q').target] (extChartAt I q' q')] id := by
   filter_upwards [self_mem_nhdsWithin] with y hy
-  rw [extChartAt_target] at hy
-  rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
-  simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inr,
-    Sum.inr_injective.extend_apply <| chartAt H q',
-    (chartAt H q').right_inv (by simpa [Set.mem_preimage, I.left_inv] using hyT)]
+  simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_inr_apply,
+    (extChartAt I q').right_inv hy, id]
 
 theorem hasMFDerivWithinAt_inl :
     HasMFDerivAt[s] (@Sum.inl M M') q (ContinuousLinearMap.id 𝕜 (TangentSpace% q)) := by
