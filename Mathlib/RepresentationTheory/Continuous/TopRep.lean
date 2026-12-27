@@ -22,6 +22,9 @@ group homomorphism `φ : H →* G` (acting on morphisms by `TopRep.resMap φ`), 
 `TopRep.invariantsResMap φ f` between invariant submodules induced by a morphism
 `f : res φ X ⟶ Y`, and the natural transformation `TopRep.invariantsResNatTrans φ` given by the
 restriction maps `TopRep.invariantsRes φ`.
+
+The category `TopRep k G` has colimits, constructed from colimits of the underlying
+topological modules.
 -/
 
 @[expose] public section
@@ -384,5 +387,176 @@ lemma invariantsResMap_comp_map_comp {K : Type*} [Group K] (φ : H →* G) (ψ :
       invariantsResMap φ f ≫ invariantsResMap ψ g := rfl
 
 end invariantsResMap
+
+open CategoryTheory
+
+variable (k : Type u) (G : Type v) [Ring k] [TopologicalSpace k] [Monoid G]
+
+/-- The forgetful functor from topological representations to topological modules. -/
+@[implicit_reducible, simps obj map]
+def forgetTopModule : TopRep.{w} k G ⥤ TopModuleCat.{w} k where
+  obj A := TopModuleCat.of k A
+  map f := f.toTopModuleCatHom
+
+instance : HasForget₂ (TopRep.{w} k G) (TopModuleCat.{w} k) where
+    forget₂ := forgetTopModule k G
+
+@[simp] lemma forget₂_obj (A : TopRep.{w} k G) :
+    (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)).obj A = TopModuleCat.of k A := rfl
+
+@[simp] lemma forget₂_map {A B : TopRep.{w} k G} (f : A ⟶ B) :
+    (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)).map f = f.toTopModuleCatHom := rfl
+
+
+open Limits
+open CategoryTheory Functor
+
+variable {J : Type w} [Category J] (F : J ⥤ TopRep.{w} k G)
+
+/-- The action of an element of `G` on the underlying diagram of topological modules. -/
+def diagramAction (g : G) : F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)) ⟶
+    F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)) where
+  app j := TopModuleCat.ofHom ((F.obj j).ρ g)
+  naturality := by
+    intro i j f
+    ext x
+    exact ((F.map f).hom.isIntertwining g x).symm
+
+@[simp] lemma diagramAction_one : diagramAction k G F 1 = 𝟙 _ := by
+  ext
+  simp [diagramAction, ContinuousLinearMap.one_def]
+
+@[simp] lemma diagramAction_mul (g h : G) :
+    diagramAction k G F (g * h) = diagramAction k G F h ≫ diagramAction k G F g := by
+  ext; simp [diagramAction, map_mul]
+
+noncomputable section
+
+/-- The endomorphism induced on the colimit by the action of an element of `G`. -/
+def colimitAction (g : G) : colimit (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) ⟶
+  colimit (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) :=
+    colim.map (diagramAction k G F g)
+
+@[simp] lemma colimitAction_one : colimitAction k G F 1 = 𝟙 _ := by
+  rw [colimitAction, diagramAction_one, colim.map_id]
+  dsimp only [colim_obj]
+
+lemma colimitAction_mul (g h : G) : colimitAction k G F (g * h) =
+  colimitAction k G F h ≫ colimitAction k G F g := by
+  unfold colimitAction
+  rw [diagramAction_mul, colim.map_comp]
+
+@[simp] lemma colimit_ι_action (j : J) (g : G) :
+    colimit.ι (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) j ≫ colimitAction k G F g =
+      (diagramAction k G F g).app j ≫
+        colimit.ι (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) j := by
+  simp [colimitAction]
+
+/-- The continuous representation on the colimit of the underlying diagram. -/
+def colimitRepresentation :
+    ContRepresentation k G
+      (colimit (F := F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) : TopModuleCat k) where
+  toMonoidHom.toFun g := (colimitAction k G F g).hom
+  toMonoidHom.map_one' := by
+    simp [ContinuousLinearMap.one_def]
+  toMonoidHom.map_mul' := by
+    intro g h
+    ext x
+    simp [colimitAction_mul]
+
+lemma colimitRepresentation_apply (g : G) :
+    colimitRepresentation k G F g = (colimitAction k G F g).hom := by
+  rw [← ContRepresentation.toMonoidHom_apply]
+  simp [colimitRepresentation]
+
+@[simp] lemma colimitRepresentation_apply_apply (g : G)
+    (x : (colimit (F := F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) : TopModuleCat k)) :
+    colimitRepresentation k G F g x = (colim.map (diagramAction k G F g)) x := rfl
+
+/-- The candidate colimit object of a diagram in `TopRep`. -/
+@[reducible] def colimitObj : TopRep k G := TopRep.of (colimitRepresentation k G F)
+
+/-- The canonical map from a diagram object to the candidate colimit. -/
+def colimitι (j : J) : F.obj j ⟶ colimitObj k G F :=
+  TopRep.ofHom ⟨(colimit.ι (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) j).hom, fun g => by
+    simpa [-colimit_ι_action, diagramAction, colimitRepresentation_apply] using
+      congr($(colimit_ι_action k G F j g).hom).symm⟩
+
+@[simp] lemma colimitι_apply (j : J) (x : F.obj j) :
+    (colimitι k G F j).hom x =
+      colimit.ι (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) j x := rfl
+
+/-- The cocone induced by the colimit of the underlying topological modules. -/
+@[implicit_reducible] def colimitCocone : Cocone F where
+  pt := colimitObj k G F
+  ι.app j := colimitι k G F j
+  ι.naturality i j f := by
+    ext x
+    simpa [colimitι_apply k G F] using
+      congr($(colimit.w (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) f) x)
+
+lemma colimitDesc_action (s : Cocone F) (g : G) :
+    colimitAction k G F g ≫
+      colimit.desc _ (((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).mapCocone s) =
+      colimit.desc _ (((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).mapCocone s) ≫
+        TopModuleCat.ofHom (s.pt.ρ g) := by
+  apply colimit.hom_ext
+  intro j
+  rw [← Category.assoc, colimit_ι_action, Category.assoc, colimit.ι_desc,
+    ← Category.assoc, colimit.ι_desc]
+  ext x
+  exact (s.ι.app j).hom.isIntertwining g x
+
+/-- The morphism from the candidate colimit to any cocone point. -/
+def colimitDesc (s : Cocone F) : colimitObj k G F ⟶ s.pt :=
+  TopRep.ofHom
+    ⟨(colimit.desc _ (((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).mapCocone s)).hom,
+    fun g => by
+      simpa [colimitRepresentation_apply] using
+        congr($(colimitDesc_action k G F s g).hom)⟩
+
+@[simp] lemma colimitDesc_apply (s : Cocone F) (x : colimitObj k G F) :
+    (colimitDesc k G F s).hom x =
+      colimit.desc (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)))
+        (((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).mapCocone s) x := rfl
+
+@[simp] lemma colimitι_desc (s : Cocone F) (j : J) :
+    colimitι k G F j ≫ colimitDesc k G F s = s.ι.app j := by
+  ext x
+  simp [colimitι_apply k G F, colimitDesc_apply k G F]
+
+@[simp] lemma forgetTopModule_map_colimitι (j : J) :
+    (colimitι k G F j).toTopModuleCatHom =
+      colimit.ι (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))) j := rfl
+
+@[simp] lemma forgetTopModule_map_colimitDesc (s : Cocone F) :
+    (colimitDesc k G F s).toTopModuleCatHom =
+      colimit.desc (F ⋙ (forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k)))
+        (((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).mapCocone s) := rfl
+
+@[simp] lemma colimitCocone_ι_app (j : J) :
+    (colimitCocone k G F).ι.app j = colimitι k G F j := rfl
+
+/-- The constructed cocone is colimiting. -/
+def colimitCoconeIsColimit : IsColimit (colimitCocone k G F) where
+  desc s := colimitDesc k G F s
+  fac s j := by
+    rw [colimitCocone_ι_app]
+    exact colimitι_desc k G F s j
+  uniq s m hm := by
+    apply ((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).map_injective
+    apply colimit.hom_ext
+    intro j
+    have hj := congr(((forget₂ (TopRep.{w} k G) (TopModuleCat.{w} k))).map $(hm j))
+    rw [Functor.map_comp, colimitCocone_ι_app] at hj
+    simpa using hj
+
+instance : HasColimit F := ⟨_, colimitCoconeIsColimit k G F⟩
+
+instance : HasColimitsOfShape J (TopRep.{w} k G) where
+
+instance : HasColimitsOfSize.{w, w} (TopRep.{w} k G) where
+
+end
 
 end TopRep
