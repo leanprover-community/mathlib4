@@ -23,7 +23,7 @@ of divisors and of meromorphic functions to subsets of their domain of definitio
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {U : Set 𝕜} {z : 𝕜}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-open Filter Metric
+open Filter Function Metric
 
 open scoped Topology
 
@@ -489,7 +489,6 @@ theorem divisor_sphere_comp_sub_const_eq_divisor_sphere {c : 𝕜} {R : ℝ} {f 
 ## Divisor of the Derivative
 -/
 
-open Function in
 /--
 Pole divisor of the derivative: the poles of `deriv f` are exactly the poles of `f`, with
 multiplicity increased by exactly one.
@@ -514,7 +513,6 @@ theorem negPart_divisor_deriv [CompleteSpace E] [CharZero 𝕜] {f : 𝕜 → E}
       omega
   · simp [hz]
 
-open Function in
 /--
 Zero divisor of the derivative, one target: an `a`-point of `f` of multiplicity `m` is a zero of
 `deriv f` of multiplicity `m - 1`.
@@ -541,7 +539,6 @@ theorem posPart_divisor_sub_truncate_le_divisor_deriv [CompleteSpace E] [CharZer
         omega
   · simp [hz]
 
-open Function in
 /--
 Zero divisor of the derivative, several targets: multiple `a`-points of `f`, for `a` in a finite set
 `s`, are zeros of `deriv f`, since at most one target is attained at any given point.
