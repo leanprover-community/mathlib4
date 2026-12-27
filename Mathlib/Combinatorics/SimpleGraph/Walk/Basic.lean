@@ -13,7 +13,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 In a simple graph, a _walk_ is a finite sequence of adjacent vertices, and can be
 thought of equally well as a sequence of directed edges.
 
-**Warning:** graph theorists mean something different by "path" than
+*Warning:* graph theorists mean something different by "path" than
 do homotopy theorists.  A "walk" in graph theory is a "path" in
 homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."
@@ -182,7 +182,7 @@ theorem mem_support_nil_iff {u v : V} : u ∈ (nil : G.Walk v v).support ↔ u =
 
 @[simp]
 theorem end_mem_tail_support_of_ne {u v : V} (h : u ≠ v) (p : G.Walk u v) : v ∈ p.support.tail := by
-  obtain ⟨_, _, _, rfl⟩ := exists_eq_cons_of_ne h p
+  obtain ⟨-, -, -, rfl⟩ := exists_eq_cons_of_ne h p
   simp
 
 theorem support_suffix_support_cons (p : G.Walk v w) (hadj : G.Adj u v) :

@@ -25,7 +25,7 @@ import Mathlib.CategoryTheory.Adjunction.Limits
 
 ## References
 
-* https://ncatlab.org/nlab/show/van+Kampen+colimit
+* {url}`https://ncatlab.org/nlab/show/van+Kampen+colimit`
 * {cite "adhesive2004"}[Stephen Lack and Paweł Sobociński, Adhesive Categories]
 -/
 
@@ -81,7 +81,7 @@ theorem IsInitial.isVanKampenColimit [HasStrictInitialObjects C] {X : C} (h : Is
   have : F' = Functor.empty C := by apply Functor.hext <;> rintro ⟨⟨⟩⟩
   subst this
   have := h.isIso_to f
-  refine ⟨by rintro _ ⟨⟨⟩⟩,
+  exact ⟨by rintro - ⟨⟨⟩⟩,
     fun _ => ⟨IsColimit.ofIsoColimit h (Cocone.ext (asIso f).symm <| by rintro ⟨⟨⟩⟩)⟩⟩
 
 section Functor
