@@ -277,6 +277,23 @@ theorem negPart_divisor_add_le_add {f₁ f₂ : 𝕜 → E} {U : Set 𝕜} (hf�
       simp
 
 /--
+If the pole divisors of finitely many meromorphic functions are all bounded by a divisor `D ≥ 0`,
+then so is the pole divisor of their sum. Finite-sum version of `negPart_divisor_add_le_max`.
+-/
+theorem negPart_divisor_sum_le {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → E}
+    {D : Function.locallyFinsuppWithin U ℤ} (hD : 0 ≤ D) (hf : ∀ i ∈ s, MeromorphicOn (f i) U)
+    (h : ∀ i ∈ s, (divisor (f i) U)⁻ ≤ D) :
+    (divisor (∑ i ∈ s, f i) U)⁻ ≤ D := by
+  classical
+  induction s using Finset.induction with
+  | empty => simpa [Pi.zero_def] using hD
+  | insert a s ha ih =>
+    rw [Finset.forall_mem_insert] at hf h
+    rw [Finset.sum_insert ha]
+    exact (negPart_divisor_add_le_max hf.left (.sum hf.right)).trans
+      (sup_le h.left (ih hf.right h.right))
+
+/--
 If orders are finite, the divisor of the scalar product of two meromorphic functions is the sum of
 the divisors.
 
@@ -322,6 +339,39 @@ theorem divisor_mul {f₁ f₂ : 𝕜 → 𝕜} (h₁f₁ : MeromorphicOn f₁ U
     (h₁f₂ : MeromorphicOn f₂ U) (h₂f₁ : ∀ z ∈ U, meromorphicOrderAt f₁ z ≠ ⊤)
     (h₂f₂ : ∀ z ∈ U, meromorphicOrderAt f₂ z ≠ ⊤) :
     divisor (f₁ * f₂) U = divisor f₁ U + divisor f₂ U := divisor_smul h₁f₁ h₁f₂ h₂f₁ h₂f₂
+
+/--
+The pole divisor of the scalar product `f₁ • f₂` is smaller than or equal to the sum of the pole
+divisors of `f₁` and `f₂`, respectively. Unlike `divisor_smul`, this requires no assumption on the
+finiteness of orders.
+-/
+@[to_fun negPart_divisor_fun_smul_le]
+theorem negPart_divisor_smul_le {f₁ : 𝕜 → 𝕜} {f₂ : 𝕜 → E} (hf₁ : MeromorphicOn f₁ U)
+    (hf₂ : MeromorphicOn f₂ U) :
+    (divisor (f₁ • f₂) U)⁻ ≤ (divisor f₁ U)⁻ + (divisor f₂ U)⁻ := by
+  intro z
+  by_cases! hz : z ∉ U
+  · simp [hz]
+  simp only [Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_add,
+    Pi.add_apply, divisor_apply (hf₁.smul hf₂) hz, divisor_apply hf₁ hz, divisor_apply hf₂ hz,
+    meromorphicOrderAt_smul (hf₁ z hz) (hf₂ z hz)]
+  by_cases h₁ : meromorphicOrderAt f₁ z = ⊤
+  · simp [h₁]
+  by_cases h₂ : meromorphicOrderAt f₂ z = ⊤
+  · simp [h₂]
+  rw [WithTop.untop₀_add h₁ h₂]
+  grind [negPart_def]
+
+/--
+The pole divisor of the product `f₁ * f₂` is smaller than or equal to the sum of the pole divisors
+of `f₁` and `f₂`, respectively. Unlike `divisor_mul`, this requires no assumption on the finiteness
+of orders.
+-/
+@[to_fun negPart_divisor_fun_mul_le]
+theorem negPart_divisor_mul_le {f₁ f₂ : 𝕜 → 𝕜} (hf₁ : MeromorphicOn f₁ U)
+    (hf₂ : MeromorphicOn f₂ U) :
+    (divisor (f₁ * f₂) U)⁻ ≤ (divisor f₁ U)⁻ + (divisor f₂ U)⁻ :=
+  negPart_divisor_smul_le hf₁ hf₂
 
 open Finset in
 /--
@@ -490,152 +540,63 @@ theorem divisor_sphere_comp_sub_const_eq_divisor_sphere {c : 𝕜} {R : ℝ} {f 
 
 open Finset in
 /--
+**Pole divisor of a polynomial expression**: the pole divisor of `Σ_{j≤d} a j * f ^ j` is bounded by
+the sum of the pole divisors of the coefficients plus `d` times the pole divisor of `f`. Note the
+factor `d` (and not `Σ_{j≤d} j`).
+-/
+theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 → 𝕜} {d : ℕ}
+    (hf : MeromorphicOn f U) (ha : ∀ j ≤ d, MeromorphicOn (a j) U) :
+    (divisor (∑ j ∈ range (d + 1), a j * f ^ j) U)⁻
+      ≤ ∑ j ∈ range (d + 1), (divisor (a j) U)⁻ + d • (divisor f U)⁻ := by
+  have ha' (j) (hj : j ∈ range (d + 1)) : MeromorphicOn (a j) U := ha j (mem_range_succ_iff.mp hj)
+  refine negPart_divisor_sum_le (by positivity)
+    (fun j hj ↦ (ha' j hj).mul (hf.pow j)) fun j hj ↦ ?_
+  calc
+    (divisor (a j * f ^ j) U)⁻
+    _ ≤ (divisor (a j) U)⁻ + (divisor (f ^ j) U)⁻ := negPart_divisor_mul_le (ha' j hj) (hf.pow j)
+    _ = (divisor (a j) U)⁻ + j • (divisor f U)⁻ := by simp [divisor_pow hf]
+    _ ≤ ∑ j ∈ range (d + 1), (divisor (a j) U)⁻ + d • (divisor f U)⁻ := by
+      gcongr
+      · exact single_le_sum (f := fun j ↦ (divisor (a j) U)⁻) (fun _ _ ↦ by positivity) hj
+      · grind
+
+open Finset in
+/--
 **Pole divisor of a monic polynomial in `f`**: `d` times the pole divisor of `f` is bounded by the
 pole divisor of `f ^ d + Σ_{j<d} a j * f ^ j` plus `d` times the sum of the pole divisors of the
-coefficients. At a pole of order `k` of `f`, either the monic expression has a pole of order at
-least `d k`, or the leading term is cancelled and some coefficient has a pole of order at least `k`.
+coefficients.
+
+The proof writes `f ^ d` as the difference of the monic expression and its lower-order part
+`Σ_{j<d} a j * f ^ j`, whose pole divisor is controlled by `negPart_divisor_sum_mul_pow_le`. At
+every point, the pole order of `f ^ d` is therefore bounded either by the pole order of the monic
+expression, or by the pole order of the lower-order part; in the latter case, the pole order of `f`
+is bounded by the sum of the pole orders of the coefficients.
 -/
 theorem nsmul_negPart_divisor_le_of_monic_eq {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 → 𝕜} {d : ℕ}
     (hf : MeromorphicOn f U) (ha : ∀ j < d, MeromorphicOn (a j) U) :
     d • (divisor f U)⁻
       ≤ (divisor (f ^ d + ∑ j ∈ range d, a j * f ^ j) U)⁻
         + d • ∑ j ∈ range d, (divisor (a j) U)⁻ := by
-  have hh : MeromorphicOn (f ^ d + ∑ j ∈ range d, a j * f ^ j) U := by
-    fun_prop (disch := grind only [= mem_range])
-  rw [Function.locallyFinsuppWithin.le_def]
+  cases d with | zero => simp | succ d =>
+  set g := ∑ j ∈ range (d + 1), a j * f ^ j
+  have hg : MeromorphicOn g U := .sum fun j hj ↦ (ha j (by grind)).mul (hf.pow j)
+  have key := calc
+    (d + 1) • (divisor f U)⁻
+    _ = (divisor (f ^ (d + 1) + g + (-1 : 𝕜) • g) U)⁻ := by simp [divisor_pow hf]
+    _ ≤ max (divisor (f ^ (d + 1) + g) U)⁻ (divisor ((-1 : 𝕜) • g) U)⁻ :=
+      negPart_divisor_add_le_max (by fun_prop) (by fun_prop)
+    _ ≤ max (divisor (f ^ (d + 1) + g) U)⁻
+        (∑ j ∈ range (d + 1), (divisor (a j) U)⁻ + d • (divisor f U)⁻) := by
+      gcongr
+      rw [divisor_const_smul (by simp)]
+      exact negPart_divisor_sum_mul_pow_le hf fun j hj ↦ ha j (by grind)
   intro z
-  by_cases! hz : z ∉ U
-  · simp [hz]
-  have hdiv : ∑ j ∈ range d, (divisor (a j) U z)⁻
-      = ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ :=
-    sum_congr rfl fun j hj ↦ by rw [divisor_apply (ha j (mem_range.1 hj)) hz]
-  simp only [Function.locallyFinsuppWithin.coe_nsmul, Pi.smul_apply,
-    Function.locallyFinsuppWithin.coe_add, Pi.add_apply,
-    Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
-    Finset.sum_apply, divisor_apply hf hz, divisor_apply hh hz, hdiv]
-  simp only [nsmul_eq_mul]
-  have hdpos : 0 ≤ (d : ℤ) * ∑ j ∈ range d, ((meromorphicOrderAt (a j) z).untop₀)⁻ := by
-    positivity
-  have hh₀ : 0 ≤ ((meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z).untop₀)⁻ := by
-    positivity
-  cases hn : meromorphicOrderAt f z with
-  | top =>
-    simp only [WithTop.untop₀_top, negPart_zero, mul_zero]
-    positivity
-  | coe n =>
-  obtain h0 | h0 := le_or_gt 0 n
-  · -- No pole of `f` at `z`: the left-hand side vanishes.
-    simp only [WithTop.untop₀_coe, negPart_eq_zero.2 h0, mul_zero]
-    positivity
-  -- Pole of order `-n` at `z`.
-  simp only [WithTop.untop₀_coe, negPart_eq_neg.2 h0.le]
-  by_cases! hm :
-    meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z ≤ ((d * n : ℤ) : WithTop ℤ)
-  · -- Case 1: the monic expression has a pole of order at least `d * (-n)`.
-    have hne : meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z ≠ ⊤ :=
-      ne_top_of_le_ne_top WithTop.coe_ne_top hm
-    lift meromorphicOrderAt (f ^ d + ∑ j ∈ range d, a j * f ^ j) z to ℤ using hne with m hm'
-    rw [WithTop.coe_le_coe] at hm
-    have hdn : (d : ℤ) * n ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) h0.le
-    rw [WithTop.untop₀_coe, negPart_eq_neg.2 (hm.trans hdn)]
-    linarith
-  · -- Case 2: the leading term is cancelled, so some coefficient has a pole of order `≥ -n`.
-    obtain ⟨j, hj, hle⟩ :=
-      exists_meromorphicOrderAt_le_of_monic_lt (hf z hz) (fun j hj ↦ ha j hj z hz) hn hm
-    have hsingle := single_le_sum (f := fun i ↦ ((meromorphicOrderAt (a i) z).untop₀)⁻)
-      (fun _ _ ↦ negPart_nonneg _) (mem_range.2 hj)
-    have hne : meromorphicOrderAt (a j) z ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hle
-    lift meromorphicOrderAt (a j) z to ℤ using hne with m hm'
-    rw [WithTop.coe_le_coe] at hle
-    have hjd : (j : ℤ) < d := by exact_mod_cast hj
-    have hm0 : m ≤ 0 := hle.trans (mul_nonpos_of_nonneg_of_nonpos (by positivity) h0.le)
-    have hmn : -n ≤ -m := by nlinarith
-    simp only [WithTop.untop₀_coe, negPart_eq_neg.2 hm0] at hsingle
-    have : (d : ℤ) * -n ≤ (d : ℤ) * ∑ i ∈ range d, ((meromorphicOrderAt (a i) z).untop₀)⁻ := by
-      grw [hmn, hsingle]
-    linarith
-
-/-- In `WithTop ℤ`, every element is bounded below by minus the negative part of its
-`untop₀`. -/
-private lemma neg_negPart_untop₀_le (y : WithTop ℤ) : ((-(y.untop₀)⁻ : ℤ) : WithTop ℤ) ≤ y := by
-  cases y with
-  | top => exact le_top
-  | coe k => exact WithTop.coe_le_coe.2 (by simpa using neg_le.1 (neg_le_negPart k))
-
-open Finset in
-/--
-**Pole divisor of a polynomial expression**: the pole divisor of `Σ_{j≤d} a j * f ^ j` is bounded by
-the sum of the pole divisors of the coefficients plus `d` times the pole divisor of `f`. Note the
-factor `d` (and not `Σ_{j≤d} j`).
--/
-theorem negPart_divisor_sum_mul_pow_le {f : 𝕜 → 𝕜} {a : ℕ → 𝕜 → 𝕜} {d : ℕ}
-    (hf : MeromorphicOn f U) (ha : ∀ j, MeromorphicOn (a j) U) :
-    (divisor (∑ j ∈ range (d + 1), a j * f ^ j) U)⁻
-      ≤ ∑ j ∈ range (d + 1), (divisor (a j) U)⁻ + d • (divisor f U)⁻ := by
-  have hh : MeromorphicOn (∑ j ∈ range (d + 1), a j * f ^ j) U :=
-    MeromorphicOn.sum fun j _ ↦ (ha j).mul (hf.pow j)
-  rw [Function.locallyFinsuppWithin.le_def]
-  intro z
-  by_cases hz : z ∈ U
-  swap
-  · simp [hz]
-  have hdiv : ∀ j, divisor (a j) U z = (meromorphicOrderAt (a j) z).untop₀ :=
-    fun j ↦ divisor_apply (ha j) hz
-  simp only [Function.locallyFinsuppWithin.coe_nsmul, Pi.smul_apply,
-    Function.locallyFinsuppWithin.coe_add, Pi.add_apply,
-    Function.locallyFinsuppWithin.negPart_apply, Function.locallyFinsuppWithin.coe_sum,
-    Finset.sum_apply, divisor_apply hf hz, divisor_apply hh hz, hdiv]
-  simp only [nsmul_eq_mul]
-  have hsum₀ : 0 ≤ ∑ j ∈ range (d + 1), ((meromorphicOrderAt (a j) z).untop₀)⁻ := by
-    positivity
-  have hdX : 0 ≤ (d : ℤ) * ((meromorphicOrderAt f z).untop₀)⁻ := by
-    positivity
-  -- Every term `a j * f ^ j` has order at least `N := -(Σ (ord a j)⁻ + d (ord f)⁻)`.
-  set N : ℤ := -(∑ j ∈ range (d + 1), ((meromorphicOrderAt (a j) z).untop₀)⁻
-    + d * ((meromorphicOrderAt f z).untop₀)⁻) with hN
-  have hterms : ∀ j ∈ range (d + 1), MeromorphicAt (a j * f ^ j) z :=
-    fun j _ ↦ (ha j z hz).mul ((hf z hz).pow j)
-  have hterm : ∀ j ∈ range (d + 1), (N : WithTop ℤ) ≤ meromorphicOrderAt (a j * f ^ j) z := by
-    intro j hj
-    have hjd : (j : ℤ) ≤ d := by exact_mod_cast Nat.lt_succ_iff.1 (mem_range.1 hj)
-    have hsingle := single_le_sum (f := fun i ↦ ((meromorphicOrderAt (a i) z).untop₀)⁻)
-      (fun _ _ ↦ negPart_nonneg _) hj
-    rw [meromorphicOrderAt_mul (ha j z hz) ((hf z hz).pow j), meromorphicOrderAt_pow (hf z hz)]
-    cases hm : meromorphicOrderAt (a j) z with
-    | top => simp
-    | coe m =>
-    simp only [hm, WithTop.untop₀_coe] at hsingle
-    have h₁ := neg_negPart_untop₀_le (m : WithTop ℤ)
-    rw [WithTop.untop₀_coe, WithTop.coe_le_coe] at h₁
-    cases hn : meromorphicOrderAt f z with
-    | top =>
-      obtain rfl | hj0 := j.eq_zero_or_pos
-      · simp only [Nat.cast_zero, zero_mul, add_zero, WithTop.coe_le_coe]
-        linarith
-      · rw [WithTop.mul_top (mod_cast hj0.ne')]
-        simp
-    | coe n =>
-    simp only [hn, WithTop.untop₀_coe] at hN hdX
-    rw [← WithTop.coe_natCast, ← WithTop.coe_mul, ← WithTop.coe_add, WithTop.coe_le_coe]
-    have h₂ := neg_negPart_untop₀_le (n : WithTop ℤ)
-    rw [WithTop.untop₀_coe, WithTop.coe_le_coe] at h₂
-    have hn₀ : 0 ≤ n⁻ := by positivity
-    have h₃ : -(j : ℤ) * n⁻ ≤ j * n := by nlinarith
-    have h₄ : -(d : ℤ) * n⁻ ≤ -(j : ℤ) * n⁻ := by nlinarith
-    linarith
-  have hsum : (N : WithTop ℤ) ≤ meromorphicOrderAt (∑ j ∈ range (d + 1), a j * f ^ j) z :=
-    le_meromorphicOrderAt_sum hterms hterm
-  cases hs : meromorphicOrderAt (∑ j ∈ range (d + 1), a j * f ^ j) z with
-  | top =>
-    simp only [WithTop.untop₀_top, negPart_zero]
-    linarith
-  | coe s =>
-    rw [hs, WithTop.coe_le_coe] at hsum
-    rw [WithTop.untop₀_coe]
-    rcases le_or_gt 0 s with h | h
-    · simp only [negPart_eq_zero.2 h]
-      linarith
-    · simp only [negPart_eq_neg.2 h.le]
-      linarith
+  suffices (d + 1) • (divisor f U z)⁻ ≤ (divisor (f ^ (d + 1) + g) U z)⁻ +
+      (d + 1) • ∑ j ∈ range (d + 1), (divisor (a j) U z)⁻ by simpa
+  obtain hz | hz : (d + 1) • (divisor f U z)⁻ ≤ (divisor (f ^ (d + 1) + g) U z)⁻ ∨
+      (divisor f U z)⁻ ≤ ∑ j ∈ range (d + 1), (divisor (a j) U z)⁻ := by
+    simpa [succ_nsmul', one_add_mul, add_comm (d : ℤ)] using key z
+  · exact le_add_of_le_of_nonneg hz (by positivity)
+  · exact le_add_of_nonneg_of_le (by positivity) (by gcongr)
 
 end MeromorphicOn
