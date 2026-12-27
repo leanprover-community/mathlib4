@@ -258,6 +258,9 @@ theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s :
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
 
+theorem LocallyIntegrable.norm {f : X → E} (hf : LocallyIntegrable f μ) :
+    LocallyIntegrable (fun x ↦ ‖f x‖) μ := fun x ↦ (hf x).norm
+
 theorem LocallyIntegrable.mono_eNorm (hf : LocallyIntegrable f μ) {g : X → ε'}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ ‖f x‖ₑ) :
     LocallyIntegrable g μ := by
@@ -320,6 +323,16 @@ theorem locallyIntegrableOn_iff_locallyIntegrable_restrict [OpensMeasurableSpace
 theorem LocallyIntegrable.integrableOn_isCompact [PseudoMetrizableSpace ε]
     {k : Set X} (hf : LocallyIntegrable f μ) (hk : IsCompact k) : IntegrableOn f k μ :=
   (hf.locallyIntegrableOn k).integrableOn_isCompact hk
+
+lemma LocallyIntegrable.integrableOn_of_isBounded {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] {f : X → E} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {s : Set X} (hs : Bornology.IsBounded s) : IntegrableOn f s μ :=
+  hf.integrableOn_isCompact hs.isCompact_closure |>.mono_set subset_closure
+
+lemma LocallyIntegrable.integrableOn_ball {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] {f : X → E} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {x : X} {r : ℝ} : IntegrableOn f (Metric.ball x r) μ :=
+  hf.integrableOn_of_isBounded Metric.isBounded_ball
 
 /-- If a function is locally integrable, then it is integrable on an open neighborhood of any
 compact set. -/
