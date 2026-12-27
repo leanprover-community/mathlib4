@@ -32,11 +32,14 @@ then it is in the conic hull of a strict subset of `t`. -/
 theorem mem_hull_erase [DecidableEq E] {t : Finset E} (h : ¬LinearIndepOn 𝕜 id (t : Set E))
     (hx : x ∈ hull 𝕜 (t : Set E)) : ∃ y ∈ t, x ∈ hull 𝕜 (t.erase y : Set E) := by
   obtain ⟨f, -, fpos, rfl⟩ := mem_hull_finset.mp hx
-  obtain ⟨g, gcombo, i, hi, hgi⟩ : ∃ g : E → 𝕜, ∑ e ∈ t, g e • e = 0 ∧ ∃ i ∈ t, 0 < g i := by
-    obtain ⟨g, gcombo, i, hi, hgi⟩ := not_linearIndepOn_finset_iff.mp h
-    rcases hgi.lt_or_gt with hgi | hgi
-    · exact ⟨-g, by simpa [neg_smul, sum_neg_distrib] using gcombo, i, hi, neg_pos.mpr hgi⟩
-    · exact ⟨g, gcombo, i, hi, hgi⟩
+  obtain ⟨g, gcombo, hg⟩ : ∃ g : E → 𝕜, ∑ e ∈ t, g e • e = 0 ∧ ∃ i ∈ t, g i ≠ 0 :=
+    not_linearIndepOn_finset_iff.mp h
+  wlog hg' : ∃ i ∈ t, 0 < g i generalizing g
+  · obtain ⟨i, hi, hgi⟩ := hg
+    push Not at hg'
+    exact this (-g) (by simpa [neg_smul, sum_neg_distrib] using gcombo) ⟨i, hi, by simpa⟩
+      ⟨i, hi, neg_pos.mpr ((hg' i hi).lt_of_ne hgi)⟩
+  obtain ⟨i, hi, hgi⟩ := hg'
   let s : Finset E := {z ∈ t | 0 < g z}
   obtain ⟨i₀, mem, w⟩ := exists_min_image s (fun z ↦ f z / g z) ⟨i, mem_filter.mpr ⟨hi, hgi⟩⟩
   obtain ⟨hi₀, hg⟩ := mem_filter.mp mem
@@ -75,7 +78,7 @@ theorem hull_eq_union :
 
 /-- A point in the conic hull of `s` can be represented as a positive span of linearly
 independent vectors. A more explicit version of `hull_eq_union`. -/
-theorem eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) : ∃ (ι : Type) (_ : Fintype ι),
+theorem exists_eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) : ∃ (ι : Type) (_ : Fintype ι),
     ∃ (z : ι → E) (w : ι → 𝕜),
       Set.range z ⊆ s ∧ LinearIndependent 𝕜 z ∧ (∀ i, 0 < w i) ∧ ∑ i, w i • z i = x := by
   rw [← SetLike.mem_coe, hull_eq_union] at hx
