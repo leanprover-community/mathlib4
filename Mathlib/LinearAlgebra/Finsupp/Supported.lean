@@ -45,10 +45,7 @@ def supported (s : Set α) : Submodule R (α →₀ M) where
     classical
     refine Subset.trans (Subset.trans (Finset.coe_subset.2 support_add) ?_) (union_subset hp hq)
     rw [Finset.coe_union]
-  zero_mem' := by
-    simp only [subset_def, Finset.mem_coe, Set.mem_ofPred_eq, mem_support_iff, zero_apply]
-    intro h ha
-    exact (ha rfl).elim
+  zero_mem' := by simp
   smul_mem' _ _ hp := Subset.trans (Finset.coe_subset.2 support_smul) hp
 
 variable {M}
@@ -69,7 +66,7 @@ theorem single_mem_supported {s : Set α} {a : α} (b : M) (h : a ∈ s) :
 
 theorem supported_eq_span_single (s : Set α) :
     supported R R s = span R ((fun i => single i 1) '' s) := by
-  refine (span_eq_of_le _ ?_ (IsConcreteLE.le_iff.2 fun l hl => ?_)).symm
+  refine (span_eq_of_le _ ?_ (le_iff_mem_imp_mem.2 fun l hl => ?_)).symm
   · rintro _ ⟨_, hp, rfl⟩
     exact single_mem_supported R 1 hp
   · rw [← l.sum_single]
@@ -205,7 +202,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 
 @[simp] theorem supportedEquivFinsupp_symm_apply_coe (s : Set α) [DecidablePred (· ∈ s)]
     (f : s →₀ M) : (supportedEquivFinsupp (R := R) s).symm f = f.extendDomain := by
-  convert! restrictSupportEquiv_symm_apply_coe ..
+  exact restrictSupportEquiv_symm_apply_coe ..
 
 @[simp] theorem supportedEquivFinsupp_symm_single (s : Set α) (i : s) (a : M) :
     ((supportedEquivFinsupp (R := R) s).symm (single i a) : α →₀ M) = single ↑i a := by

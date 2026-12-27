@@ -39,7 +39,6 @@ it is always a subgroup, and if the `n`th cyclotomic polynomial is irreducible, 
 
 @[expose] public section
 
-
 variable {n : ℕ} [NeZero n] (K : Type*) [Field K] {L : Type*} {μ : L}
 
 open Polynomial IsCyclotomicExtension
@@ -91,7 +90,7 @@ noncomputable def autEquivPow (h : Irreducible (cyclotomic n K)) : Gal(L/K) ≃*
       apply (hζ.powerBasis K).algHom_ext
       simp only [AlgEquiv.coe_toAlgHom]
       rw [PowerBasis.equivOfMinpoly_gen]
-      simp only [IsPrimitiveRoot.powerBasis_gen, IsPrimitiveRoot.autToPow_spec]
+      simp
     right_inv := fun x => by
       simp only [MonoidHom.toFun_eq_coe]
       generalize_proofs _ h

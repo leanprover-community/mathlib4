@@ -21,7 +21,6 @@ when `C` is a preadditive category with finite coproducts, and get an isomorphis
 
 @[expose] public section
 
-
 namespace CategoryTheory.SimplicialObject
 
 open AlgebraicTopology Limits Category Preadditive Idempotents Opposite DoldKan Simplicial
@@ -98,7 +97,7 @@ theorem comp_PInfty_eq_zero_iff {Z : C} {n : ℕ} (f : Z ⟶ X _⦋n⦌) :
     f ≫ PInfty.f n = 0 ↔ f ≫ s.πSummand (IndexSet.id (op ⦋n⦌)) = 0 := by
   constructor
   · intro h
-    rcases n with _ | n
+    rcases n with - | n
     · dsimp at h
       rw [comp_id] at h
       rw [h, zero_comp]

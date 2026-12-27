@@ -18,23 +18,28 @@ The logarithmic counting function of a meromorphic function `f` is a logarithmic
 measure of the number of times the function `f` takes a given value `a` within the disk `∣z∣ ≤ r`,
 taking multiplicities into account.
 
-See Section VI.1 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation*][MR3156076] for a detailed discussion.
+See Section VI.1 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 
-## Implementation Notes
+## Implementation notes
 
-- This file defines the logarithmic counting function first for functions with locally finite
+* This file defines the logarithmic counting function first for functions with locally finite
   support on `𝕜` and then specializes to the setting where the function with locally finite support
   is the pole or zero-divisor of a meromorphic function.
 
-- Even though value distribution theory is best developed for meromorphic functions on the complex
+* Even though value distribution theory is best developed for meromorphic functions on the complex
   plane (and therefore placed in the complex analysis section of Mathlib), we introduce the
   logarithmic counting function for arbitrary normed fields.
 
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
+
 ## TODO
 
-- Discuss the logarithmic counting function for rational functions, add a forward reference to the
+* Discuss the logarithmic counting function for rational functions, add a forward reference to the
   upcoming converse, formulated in terms of the Nevanlinna height.
 -/
 
@@ -244,7 +249,7 @@ theorem logCounting_eventuallyLE {E : Type*} [NormedAddCommGroup E] [ProperSpace
   filter_upwards [eventually_ge_atTop 1] using fun _ hr ↦ logCounting_le h hr
 
 /--
-**Counting estimate**: for a nonnegative function `D` on `ℂ` with locally finite support and for
+*Counting estimate*: for a nonnegative function `D` on `ℂ` with locally finite support and for
 radii `1 ≤ ρ < r`, the total mass of `D` on the closed ball of radius `ρ`, weighted by
 `log (r / ρ)`, is bounded by the logarithmic counting function of `D` at radius `r`.
 -/
@@ -295,9 +300,9 @@ theorem sum_toClosedBall_le_logCounting {D : Function.locallyFinsupp ℂ ℤ} {�
       rw [ite_eq_left rfl, toClosedBall_eval_within _ (by simp),
         toClosedBall_eval_within _ (by simp)]
       simp only [norm_zero, inv_zero, mul_zero, log_zero, mul_zero, zero_add]
-      apply mul_le_mul_of_nonneg_left _ (mod_cast hD' 0)
-      apply Real.log_le_log (by positivity)
-      exact div_le_self hr₀.le hρ
+      gcongr
+      · exact mod_cast hD 0
+      · exact div_le_self hr₀.le hρ
     · rw [ite_eq_right hz0, add_zero]
       by_cases hzρ : z ∈ closedBall (0 : ℂ) |ρ|
       · have hz_norm : ‖z‖ ≤ ρ := by rwa [mem_closedBall_zero_iff, habsρ] at hzρ
@@ -305,11 +310,9 @@ theorem sum_toClosedBall_le_logCounting {D : Function.locallyFinsupp ℂ ℤ} {�
         have : z ∈ closedBall 0 |r| := by
           rw [mem_closedBall_zero_iff, habsr]
           exact hz_norm.trans hρr.le
-        rw [toClosedBall_eval_within _ hzρ, toClosedBall_eval_within _ this]
-        apply mul_le_mul_of_nonneg_left _ (mod_cast hD' z)
-        rw [div_eq_mul_inv]
-        apply Real.log_le_log (by positivity)
+        rw [toClosedBall_eval_within _ hzρ, toClosedBall_eval_within _ this, ← div_eq_mul_inv]
         gcongr
+        exact mod_cast hD z
       · rw [locallyFinsuppWithin.apply_eq_zero_of_notMem _ hzρ, Int.cast_zero, zero_mul]
         by_cases hzr : D.toClosedBall r z = 0
         · simp [hzr]
@@ -580,9 +583,9 @@ an inequality between functions. This could be interpreted as claiming that the 
 ALL values of `r`, which is not true. For a counterexample, take `f₁ : z → z` and `f₂ : z → z⁻¹`.
 Then,
 
-- `logCounting f₁ 0 = log`
-- `logCounting f₂ 0 = 0`
-- `logCounting (f₁ * f₂) 0 = 0`
+* `logCounting f₁ 0 = log`
+* `logCounting f₂ 0 = 0`
+* `logCounting (f₁ * f₂) 0 = 0`
 
 But `log r` is negative for small `r`.
 -/

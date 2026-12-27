@@ -12,9 +12,6 @@ import Mathlib.Algebra.Order.Group.Nat
 import Mathlib.Algebra.Order.Monoid.NatCast
 import Mathlib.Algebra.Ring.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # List of Booleans
 
@@ -25,7 +22,6 @@ the number of `false`s by at most one. We provide several versions of these stat
 -/
 
 public section
-
 
 namespace List
 

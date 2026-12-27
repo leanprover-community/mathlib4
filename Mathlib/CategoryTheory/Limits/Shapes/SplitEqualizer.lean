@@ -29,7 +29,6 @@ Everything about split equalizers is dualized to split coequalizers.
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 universe v v₂ u u₂
@@ -39,7 +38,8 @@ variable {D : Type u₂} [Category.{v₂} D]
 variable (G : C ⥤ D)
 variable {X Y : C} (f g : X ⟶ Y)
 
-/-- A split equalizer diagram consists of morphisms
+/--
+A split equalizer diagram consists of morphisms
 
 ```
       ι   f
@@ -76,14 +76,18 @@ structure IsSplitEqualizer {W : C} (ι : W ⟶ X) where
 
 /-- A split coequalizer diagram consists of morphisms
 
+```
       f   π
     X ⇉ Y → Z
       g
+```
 
 satisfying `f ≫ π = g ≫ π` together with morphisms
 
+```
       t   s
     X ← Y ← Z
+```
 
 satisfying `s ≫ π = 𝟙 Z`, `t ≫ g = 𝟙 Y` and `t ≫ f = π ≫ s`.
 

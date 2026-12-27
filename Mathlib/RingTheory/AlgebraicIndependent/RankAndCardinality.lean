@@ -22,6 +22,7 @@ This file concerns the cardinality of a transcendence basis.
 * [Stacks: Transcendence](https://stacks.math.columbia.edu/tag/030D)
 
 ## Tags
+
 transcendence basis, transcendence degree, transcendence
 -/
 
@@ -74,7 +75,7 @@ theorem IntermediateField.rank_sup_le
   · exact rank_sup_le_of_isAlgebraic A B (Or.inr hB)
   rw [← Algebra.transcendental_iff_not_isAlgebraic] at hA hB
   have : Algebra.Transcendental F ↥(A ⊔ B) := .ringHom_of_comp_eq (RingHom.id F)
-    (inclusion le_sup_left) Function.surjective_id (inclusion_injective _) rfl
+    (inclusion le_sup_left).toRingHom Function.surjective_id (inclusion_injective _) rfl
   have := Algebra.Transcendental.infinite F A
   have := Algebra.Transcendental.infinite F B
   simp_rw [Algebra.Transcendental.rank_eq_cardinalMk]

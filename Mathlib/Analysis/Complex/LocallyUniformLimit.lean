@@ -25,7 +25,6 @@ subset of the complex plane.
 
 @[expose] public section
 
-
 open Set Metric Filter Complex
 
 open scoped Real Topology
@@ -138,7 +137,7 @@ theorem _root_.TendstoLocallyUniformlyOn.differentiableOn [φ.NeBot]
     (hU : IsOpen U) : DifferentiableOn ℂ f U := by
   rintro x hx
   obtain ⟨K, ⟨hKx, hK⟩, hKU⟩ := (compact_basis_nhds x).mem_iff.mp (hU.mem_nhds hx)
-  obtain ⟨δ, _, _, h1⟩ := exists_cthickening_tendstoUniformlyOn hf hF hK hU hKU
+  obtain ⟨δ, -, -, h1⟩ := exists_cthickening_tendstoUniformlyOn hf hF hK hU hKU
   have h2 : interior K ⊆ U := interior_subset.trans hKU
   have h3 : ∀ᶠ n in φ, DifferentiableOn ℂ (F n) (interior K) := by
     filter_upwards [hF] with n h using h.mono h2
@@ -195,6 +194,18 @@ theorem hasSum_deriv_of_summable_norm {u : ι → ℝ} (hu : Summable u)
 end Tsums
 
 section LogDeriv
+
+protected theorem _root_.TendstoLocallyUniformlyOn.logDeriv {F : ι → ℂ → ℂ} {f : ℂ → ℂ}
+    (hf : TendstoLocallyUniformlyOn F f φ U)
+    (hF : ∀ᶠ n in φ, DifferentiableOn ℂ (F n) U) (hU : IsOpen U) (hf₀ : ∀ x ∈ U, f x ≠ 0) :
+    TendstoLocallyUniformlyOn (logDeriv ∘ F) (logDeriv f) φ U := by
+  rcases φ.eq_or_neBot with rfl | hne
+  · simp
+  have hf' := hf.deriv hF hU
+  refine hf'.div₀ hf (hf'.continuousOn ?_) (hf.continuousOn ?_) hf₀ <;>
+    refine (hF.mono fun i hi ↦ ?_).frequently
+  · exact hi.deriv hU |>.continuousOn
+  · exact hi.continuousOn
 
 /-- The logarithmic derivative of a sequence of functions converging locally uniformly to a
 function is the logarithmic derivative of the limit function. -/

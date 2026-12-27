@@ -100,12 +100,14 @@ lemma ContinuousLinearMap.toSpanSingleton_one_eq_algebraMapCLM :
 
 end
 
-/-- If `R` is a discrete topological ring, then any topological ring `S` which is an `R`-algebra
+/--
+If `R` is a discrete topological ring, then any topological ring `S` which is an `R`-algebra
 is also a topological `R`-algebra.
 
 NB: This could be an instance but the signature makes it very expensive in search.
 See https://github.com/leanprover-community/mathlib4/pull/15339
-for the regressions caused by making this an instance. -/
+for the regressions caused by making this an instance.
+-/
 theorem DiscreteTopology.instContinuousSMul [IsTopologicalSemiring A] [DiscreteTopology R] :
     ContinuousSMul R A := continuousSMul_of_algebraMap _ _ continuous_of_discreteTopology
 
@@ -162,7 +164,7 @@ instance : Coe (A →A[R] B) (A →ₐ[R] B) where coe := toAlgHom
 
 @[simp, norm_cast]
 theorem coe_inj {f g : A →A[R] B} : (f : A →ₐ[R] B) = g ↔ f = g := by
-  cases f; cases g; simp only [mk.injEq]
+  cases f; cases g; simp
 
 theorem coe_mk (f : A →ₐ[R] B) (h) : (mk f h : A →ₐ[R] B) = f := rfl
 
@@ -183,11 +185,11 @@ protected theorem uniformContinuous {E₁ E₂ : Type*} [UniformSpace E₁] [Uni
     [IsUniformAddGroup E₂] (f : E₁ →A[R] E₂) : UniformContinuous f :=
   uniformContinuous_addMonoidHom_of_continuous f.continuous
 
-/-- See Note [custom simps projection]. We need to specify this projection explicitly in this case,
-because it is a composition of multiple projections. -/
+/-- See {library_note}`custom simps projection`. We need to specify this projection explicitly
+in this case, because it is a composition of multiple projections. -/
 def Simps.apply (h : A →A[R] B) : A → B := h
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.coe (h : A →A[R] B) : A →ₐ[R] B := h
 
 initialize_simps_projections ContinuousAlgHom (toFun → apply, toAlgHom → coe)
@@ -200,9 +202,7 @@ definitional equalities. -/
 def copy (f : A →A[R] B) (f' : A → B) (h : f' = ⇑f) : A →A[R] B where
   toAlgHom := {
     toRingHom := (f : A →A[R] B).toRingHom.copy f' h
-    commutes' := fun r => by
-      simp only [AlgHom.toRingHom_eq_coe, h, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe,
-        MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass, RingHom.coe_copy, AlgHomClass.commutes f r] }
+    commutes' := fun r => by simp [h, AlgHomClass.commutes f r] }
   cont := show Continuous f' from h.symm ▸ f.continuous
 
 @[simp]
@@ -465,7 +465,6 @@ def prodMap {D : Type*} [Semiring D] [TopologicalSpace D] [Algebra R D] (f₁ : 
     (f₂ : C →A[R] D) : A × C →A[R] B × D :=
   (f₁.comp (fst R A C)).prod (f₂.comp (snd R A C))
 
-
 @[simp, norm_cast]
 theorem coe_prodMap {D : Type*} [Semiring D] [TopologicalSpace D] [Algebra R D] (f₁ : A →A[R] B)
     (f₂ : C →A[R] D) :
@@ -525,7 +524,11 @@ def _root_.Subalgebra.valA (p : Subalgebra R A) : p →A[R] A where
   toAlgHom := p.val
 
 @[simp, norm_cast]
-theorem _root_.Subalgebra.coe_valA (p : Subalgebra R A) : p.valA = p.subtype :=
+theorem _root_.Subalgebra.toRingHom_valA (p : Subalgebra R A) : p.valA.toRingHom = p.subtype :=
+  rfl
+
+@[deprecated Subalgebra.toRingHom_valA +typeChanged (since := "2026-12-09")]
+theorem _root_.Subalgebra.coe_valA (p : Subalgebra R A) : RingHom.ofClass p.valA = p.subtype :=
   rfl
 
 @[simp]
@@ -545,7 +548,6 @@ end subalgebra
 
 section Ring
 
-
 variable {S : Type*} [Ring S] [TopologicalSpace S] [Algebra R S] {B : Type*} [Ring B]
   [TopologicalSpace B] [Algebra R B]
 
@@ -554,7 +556,6 @@ protected theorem map_neg (f : S →A[R] B) (x : S) : f (-x) = -f x := map_neg f
 protected theorem map_sub (f : S →A[R] B) (x y : S) : f (x - y) = f x - f y := map_sub f x y
 
 end Ring
-
 
 section RestrictScalars
 
@@ -596,11 +597,18 @@ instance [IsSemitopologicalSemiring A] (s : Subalgebra R A) : IsSemitopologicalS
 
 variable [IsSemitopologicalSemiring A]
 
+/-- A subalgebra of a topological algebra is dense if and only if its topological closure is the
+entire algebra. -/
+theorem Subalgebra.dense_iff_topologicalClosure_eq_top {s : Subalgebra R A} :
+    Dense (s : Set A) ↔ s.topologicalClosure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
+
 theorem Subalgebra.le_topologicalClosure (s : Subalgebra R A) : s ≤ s.topologicalClosure :=
   subset_closure
 
 theorem Subalgebra.isClosed_topologicalClosure (s : Subalgebra R A) :
-    IsClosed (s.topologicalClosure : Set A) := by convert! @isClosed_closure A _ s
+    IsClosed (s.topologicalClosure : Set A) := @isClosed_closure A _ s
 
 theorem Subalgebra.topologicalClosure_minimal {s t : Subalgebra R A} (h : s ≤ t)
     (ht : IsClosed (t : Set A)) : s.topologicalClosure ≤ t :=
@@ -624,7 +632,7 @@ instance Subalgebra.isMulCommutative_topologicalClosure [T2Space A] (s : Subalge
 open scoped IsMulCommutative in
 /-- If a subalgebra of a topological algebra is commutative, then so is its topological closure.
 
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subalgebra.commSemiringTopologicalClosure [T2Space A] (s : Subalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : CommSemiring s.topologicalClosure :=
@@ -704,7 +712,7 @@ variable [Algebra R A] [IsSemitopologicalRing A]
 
 open scoped IsMulCommutative in
 /-- If a subalgebra of a topological algebra is commutative, then so is its topological closure.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[deprecated isMulCommutative_topologicalClosure +typeChanged (since := "2026-07-29")]
 abbrev Subalgebra.commRingTopologicalClosure [T2Space A] (s : Subalgebra R A)
     (hs : ∀ x y : s, x * y = y * x) : CommRing s.topologicalClosure :=

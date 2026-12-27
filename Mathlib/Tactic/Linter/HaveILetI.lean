@@ -29,6 +29,7 @@ This linter flags every use of the `haveI` or `letI` tactic whose main goal is a
 proposition.
 
 TODO:
+
 * also lint the term-mode `haveI`/`letI`
 -/
 

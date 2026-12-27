@@ -33,7 +33,6 @@ worth reconsidering namespacing the definitions here.
 
 @[expose] public section
 
-
 open Function Set Filter Topology
 
 variable {X α α' β γ δ M R : Type*}
@@ -206,10 +205,10 @@ section CompactSupport
 variable [TopologicalSpace α] [TopologicalSpace α'] [One β] [One γ] [One δ]
   {g : β → γ} {f : α → β} {f₂ : α → γ} {m : β → γ → δ}
 
-/-- A function `f` *has compact multiplicative support* or is *compactly supported* if the closure
+/-- A function `f` _has compact multiplicative support_ or is _compactly supported_ if the closure
 of the multiplicative support of `f` is compact. In a T₂ space this is equivalent to `f` being equal
 to `1` outside a compact set. -/
-@[to_additive /-- A function `f` *has compact support* or is *compactly supported* if the closure of
+@[to_additive /-- A function `f` _has compact support_ or is _compactly supported_ if the closure of
 the support of `f` is compact. In a T₂ space this is equivalent to `f` being equal to `0` outside a
 compact set. -/]
 def HasCompactMulSupport (f : α → β) : Prop :=
@@ -245,6 +244,11 @@ theorem intro' (hK : IsCompact K) (h'K : IsClosed K) (hfK : ∀ x, x ∉ K → f
 theorem of_mulSupport_subset_isCompact [R1Space α] (hK : IsCompact K) (h : mulSupport f ⊆ K) :
     HasCompactMulSupport f :=
   hK.closure_of_subset h
+
+@[to_additive]
+theorem _root_.hasCompactMulSupport_mulIndicator {s : Set α} (hs : IsCompact (closure s)) :
+    HasCompactMulSupport (s.mulIndicator f) :=
+  hs.of_isClosed_subset isClosed_closure (closure_mono mulSupport_mulIndicator_subset)
 
 @[to_additive]
 theorem isCompact (hf : HasCompactMulSupport f) : IsCompact (mulTSupport f) := hf
@@ -388,8 +392,8 @@ theorem HasCompactMulSupport.mul (hf : HasCompactMulSupport f) (hf' : HasCompact
     HasCompactMulSupport (f * f') := hf.comp₂_left hf' (mul_one 1)
 
 @[to_additive, simp]
-protected lemma HasCompactMulSupport.one {α β : Type*} [TopologicalSpace α] [One β] :
-    HasCompactMulSupport (1 : α → β) := by
+protected lemma HasCompactMulSupport.one {X β : Type*} [TopologicalSpace X] [One β] :
+    HasCompactMulSupport (1 : X → β) := by
   simp [HasCompactMulSupport]
 
 variable (α β) in
@@ -406,10 +410,10 @@ theorem HasCompactMulSupport.mem_submonoid_iff {f : α → β} :
   Iff.rfl
 
 @[to_additive]
-theorem HasCompactMulSupport.list_prod {α β : Type*} [TopologicalSpace α] [Monoid β]
-    {l : List (α → β)} (hl : ∀ f ∈ l, HasCompactMulSupport f) :
+theorem HasCompactMulSupport.list_prod {X β : Type*} [TopologicalSpace X] [Monoid β]
+    {l : List (X → β)} (hl : ∀ f ∈ l, HasCompactMulSupport f) :
     HasCompactMulSupport l.prod :=
-  list_prod_mem (S := HasCompactMulSupport.submonoid α β) hl
+  list_prod_mem (S := HasCompactMulSupport.submonoid X β) hl
 
 end Monoid
 
@@ -434,14 +438,14 @@ end CommMonoid
 section DivisionMonoid
 
 @[to_additive]
-protected lemma HasCompactMulSupport.inv {α β : Type*} [TopologicalSpace α] [DivisionMonoid β]
-    {f : α → β} (hf : HasCompactMulSupport f) :
+protected lemma HasCompactMulSupport.inv {X β : Type*} [TopologicalSpace X] [DivisionMonoid β]
+    {f : X → β} (hf : HasCompactMulSupport f) :
     HasCompactMulSupport (f⁻¹) := by
   simpa only [HasCompactMulSupport, mulTSupport, mulSupport_inv] using hf
 
 @[to_additive]
-theorem HasCompactSupport.div {α β : Type*} [TopologicalSpace α] [DivisionMonoid β]
-    {f f' : α → β} (hf : HasCompactMulSupport f) (hf' : HasCompactMulSupport f') :
+theorem HasCompactSupport.div {X β : Type*} [TopologicalSpace X] [DivisionMonoid β]
+    {f f' : X → β} (hf : HasCompactMulSupport f) (hf' : HasCompactMulSupport f') :
     HasCompactMulSupport (f / f') :=
   div_eq_mul_inv f f' ▸ hf.mul hf'.inv
 

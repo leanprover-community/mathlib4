@@ -25,14 +25,14 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R]
 
-/-- For a commutative ring $R$, evaluating a polynomial at an element $x \in R$ induces an
-isomorphism of $R$-algebras $R[X] / \langle X - x \rangle \cong R$. -/
+/-- For a commutative ring `R`, evaluating a polynomial at an element $`x \in R` induces an
+isomorphism of `R`-algebras $`R[X] / \langle X - x \rangle \cong R`. -/
 def quotientSpanXSubCAlgEquiv (x : R) :
     (R[X] ⧸ Ideal.span ({X - C x} : Set R[X])) ≃ₐ[R] R :=
   let e := RingHom.quotientKerEquivOfRightInverse (fun x => by
     exact eval_C : Function.RightInverse (fun a : R => (C a : R[X])) (@aeval R R _ _ _ x))
   (Ideal.quotientEquivAlgOfEq R (ker_evalRingHom x).symm).trans
-    { e with commutes' := fun r => e.apply_symm_apply r }
+    (.ofCommutes e fun r ↦ e.apply_symm_apply r)
 
 @[simp]
 theorem quotientSpanXSubCAlgEquiv_mk (x : R) (p : R[X]) :
@@ -44,8 +44,8 @@ theorem quotientSpanXSubCAlgEquiv_symm_apply (x : R) (y : R) :
     (quotientSpanXSubCAlgEquiv x).symm y = algebraMap R _ y :=
   rfl
 
-/-- For a commutative ring $R$, evaluating a polynomial at an element $y \in R$ induces an
-isomorphism of $R$-algebras $R[X] / \langle x, X - y \rangle \cong R / \langle x \rangle$. -/
+/-- For a commutative ring `R`, evaluating a polynomial at an element $`y \in R` induces an
+isomorphism of `R`-algebras $`R[X] / \langle x, X - y \rangle \cong R / \langle x \rangle`. -/
 def quotientSpanCXSubCAlgEquiv (x y : R) :
     (R[X] ⧸ (Ideal.span {C x, X - C y} : Ideal R[X])) ≃ₐ[R] R ⧸ (Ideal.span {x} : Ideal R) :=
   (Ideal.quotientEquivAlgOfEq R (J := _ ⊔ Ideal.span {C x}) <| by
@@ -53,14 +53,21 @@ def quotientSpanCXSubCAlgEquiv (x y : R) :
     (DoubleQuot.quotQuotEquivQuotSupₐ R _ _).symm.trans <|
       (Ideal.quotientEquivAlg _ _ (quotientSpanXSubCAlgEquiv y) rfl).trans <|
         Ideal.quotientEquivAlgOfEq R <| by
-          simp only [Ideal.map_span, Set.image_singleton]; congr 2; exact eval_C
+          calc
+            _ = Ideal.map (quotientSpanXSubCAlgEquiv y).toRingHom
+                (Ideal.map (Ideal.Quotient.mk _) (Ideal.span {C x})) := by
+              -- `simp` fails to close the goal
+              rfl
+            _ = _ := by
+              simp only [Ideal.map_span, Set.image_singleton]
+              congr 2; exact eval_C
 
-/-- For a commutative ring $R$, evaluating a polynomial at elements $y(X) \in R[X]$ and $x \in R$
-induces an isomorphism of $R$-algebras $R[X, Y] / \langle X - x, Y - y(X) \rangle \cong R$. -/
+/-- For a commutative ring `R`, evaluating a polynomial at elements $`y(X) \in R[X]` and $`x \in R`
+induces an isomorphism of `R`-algebras $`R[X, Y] / \langle X - x, Y - y(X) \rangle \cong R`. -/
 def quotientSpanCXSubCXSubCAlgEquiv {x : R} {y : R[X]} :
-    @AlgEquiv R (R[X][X] ⧸ (Ideal.span {C (X - C x), X - C y} : Ideal <| R[X][X])) R _ _ _
-      (Ideal.Quotient.algebra R) _ :=
-((quotientSpanCXSubCAlgEquiv (X - C x) y).restrictScalars R).trans <| quotientSpanXSubCAlgEquiv x
+    @AlgEquiv R (R[X][X] ⧸ (Ideal.span {C (X - C x), X - C y} : Ideal <| R[X][X])) R _ _
+      _ _ (Ideal.Quotient.algebra R).toSMul _ :=
+  ((quotientSpanCXSubCAlgEquiv (X - C x) y).restrictScalars R).trans <| quotientSpanXSubCAlgEquiv x
 
 lemma modByMonic_eq_zero_iff_quotient_eq_zero (p q : R[X]) (hq : q.Monic) :
     p %ₘ q = 0 ↔ (p : R[X] ⧸ Ideal.span {q}) = 0 := by
@@ -271,6 +278,18 @@ def quotientEquivQuotientMvPolynomial (I : Ideal R) :
       (eval₂Hom (C.comp (Ideal.Quotient.mk I)) X) fun _ ha => eval₂_C_mk_eq_zero ha
     left_inv := quotientEquivQuotientMvPolynomial_rightInverse I
     right_inv := quotientEquivQuotientMvPolynomial_leftInverse I }
+
+@[simp]
+theorem isPrime_map_C_iff_isPrime (I : Ideal R) :
+    (I.map (C : R →+* MvPolynomial σ R)).IsPrime ↔ I.IsPrime := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ ?_⟩
+  · convert (I.map C).comap_isPrime (C : R →+* MvPolynomial σ R)
+    exact Ideal.ext fun x ↦ ⟨I.mem_map_of_mem _, (by simpa using mem_map_C_iff.1 · 0)⟩
+  · rw [← I.mk_ker, ← ker_map]
+    exact RingHom.ker_isPrime _
+
+instance {I : Ideal R} [I.IsPrime] : (I.map (C : R →+* MvPolynomial σ R)).IsPrime :=
+  (isPrime_map_C_iff_isPrime I).mpr ‹_›
 
 end MvPolynomial
 

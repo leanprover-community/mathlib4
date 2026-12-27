@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Subsingleton
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 
 /-!

@@ -6,6 +6,7 @@ Authors: Bolton Bailey
 module
 
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Set.Lattice.Bounded
 public import Mathlib.Order.BourbakiWitt
 public import Mathlib.Order.UpperLower.Relative
 
@@ -38,7 +39,6 @@ name `Geometry.SimplicialComplex` using affine combinations in another file.
 -/
 
 @[expose] public section
-
 
 open Finset Set
 
@@ -81,8 +81,8 @@ instance : LE (PreAbstractSimplicialComplex ι) where
 instance : LT (PreAbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsConcreteLE (PreAbstractSimplicialComplex ι) (Finset ι) where
-  le_iff := .rfl
+instance : IsMemLE (PreAbstractSimplicialComplex ι) (Finset ι) where
+  le_iff_mem_imp_mem := .rfl
 
 instance : PartialOrder (PreAbstractSimplicialComplex ι) :=
   PartialOrder.lift (fun K => K.faces) (fun _ _ => PreAbstractSimplicialComplex.ext)
@@ -146,7 +146,6 @@ def map {α β : Type*} [DecidableEq β] (K : PreAbstractSimplicialComplex α) (
 
 end PreAbstractSimplicialComplex
 
-
 /--
 An `AbstractSimplicialComplex` is a `PreAbstractSimplicialComplex` which contains all singletons.
 -/
@@ -205,8 +204,8 @@ instance : LE (AbstractSimplicialComplex ι) where
 instance : LT (AbstractSimplicialComplex ι) where
   lt K L := K.faces ⊂ L.faces
 
-instance : IsConcreteLE (AbstractSimplicialComplex ι) (Finset ι) where
-  le_iff := .rfl
+instance : IsMemLE (AbstractSimplicialComplex ι) (Finset ι) where
+  le_iff_mem_imp_mem := .rfl
 
 instance : PartialOrder (AbstractSimplicialComplex ι) :=
   PartialOrder.lift (fun K => K.faces) (fun _ _ => AbstractSimplicialComplex.ext)

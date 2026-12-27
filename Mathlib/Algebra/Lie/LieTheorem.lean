@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Lie.Weights.Basic
 
 import Mathlib.RingTheory.Finiteness.Nilpotent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lie's theorem for Solvable Lie algebras.
 
@@ -28,10 +25,12 @@ section
 
 /-
 The following variables generalize the setting where:
+
 - `R` is a principal ideal domain of characteristic zero,
 - `L` is a Lie algebra over `R`,
 - `V` is a Lie algebra module over `L`
 - `A` is a Lie ideal of `L`.
+
 Besides generalizing, it also make the proof of `lie_stable` syntactically smoother.
 -/
 variable {R L A V : Type*} [CommRing R]
@@ -99,7 +98,7 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
       set U := ⨆ k : ℕ, U' k
       suffices Submodule.map (T χ w) U ≤ U from this <| Submodule.mem_map_of_mem hx
       rw [Submodule.map_iSup, iSup_le_iff]
-      rintro (_ | i)
+      rintro (- | i)
       · simp [U']
       · exact (T_apply_succ w i).trans (le_iSup _ _) }
   have hzU (x : V) (hx : x ∈ U) : (π z) x ∈ U := by
@@ -130,8 +129,7 @@ private lemma weightSpaceOfIsLieTower_aux (z : L) (v : V) (hv : v ∈ weightSpac
     apply iSup_le
     intro i x hx
     simp only [Module.End.mem_maxGenEigenspace, zero_smul, sub_zero]
-    induction i using Nat.strong_induction_on generalizing x
-    next i ih =>
+    induction i using Nat.strong_induction_on generalizing x with | ind i ih
     obtain rfl | hi := eq_or_ne i 0
     · simp_all [U']
     obtain ⟨j, hj, hj'⟩ := key i hi
@@ -172,7 +170,7 @@ theorem exists_nontrivial_weightSpace_of_lieIdeal [LieModule.IsTriangularizable 
     (A : LieIdeal k L) (hA : IsCoatom A.toSubmodule)
     (χ₀ : Module.Dual k A) [Nontrivial (weightSpace V χ₀)] :
     ∃ (χ : Module.Dual k L), Nontrivial (weightSpace V χ) := by
-  obtain ⟨z, -, hz⟩ := IsConcreteLE.exists_of_lt (hA.lt_top)
+  obtain ⟨z, -, hz⟩ := exists_mem_notMem_of_lt (hA.lt_top)
   let e : (k ∙ z) ≃ₗ[k] k := (LinearEquiv.toSpanNonzeroSingleton k L z <| by aesop).symm
   have he : ∀ x, e x • z = x := by simp [e]
   have hA : IsCompl A.toSubmodule (k ∙ z) := isCompl_span_singleton_of_isCoatom_of_notMem hA hz
@@ -233,7 +231,7 @@ decreasing_by
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- **Lie's theorem**: Lie modules of solvable Lie algebras over fields of characteristic 0
+/-- *Lie's theorem*: Lie modules of solvable Lie algebras over fields of characteristic 0
 have a common eigenvector for the action of all elements of the Lie algebra.
 
 See `LieModule.exists_nontrivial_weightSpace_of_isNilpotent` for the variant that
