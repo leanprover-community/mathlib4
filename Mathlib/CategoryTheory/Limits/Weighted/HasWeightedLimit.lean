@@ -5,8 +5,10 @@ Authors: Joël Riou, Yun Liu, Christian Merten, Robin Carlier
 -/
 module
 
+public import Mathlib.CategoryTheory.Adjunction.Parametrized
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.HasLimits
+public import Mathlib.CategoryTheory.Limits.Shapes.Products
 
 /-!
 # Weighted limits
@@ -194,6 +196,50 @@ lemma weightedLimObjObj.hom_ext {Z : C} {f g : Z ⟶ W.weightedLimObjObj F}
     f = g :=
   (W.isLimitWeightedLimCone F).hom_ext h
 
+section
+
+variable {W F} [HasCoproducts.{w} C] {X : C}
+
+/-- If `C` has coproducts, this bifunctor `(J ⥤ Type w) ⥤ C ⥤ (J ⥤ C)` sends
+`W : J ⥤ Type w` and `X : C` to the functor `J ⥤ C` which sends `j : J` to
+the coproduct of copies of `X` indexed by `W.obj j`.
+When suitable limits exists in `C`, this is the parametrized left adjoint
+bifunctor to the weighted limit bifunctor `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`,
+see `Functor.weightedLimHomEquiv`, `Functor.weightedLimObjAdj`. and `weightedLimAdj₂`. -/
+noncomputable abbrev weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ (J ⥤ C) :=
+  (sigmaConst.{w} ⋙ Functor.whiskeringRight _ _ _).flip
+
+/-- If `W : J ⥤ Type w`, `X : C` and `F : J ⥤ Type w`, this is the bijection
+`((weightedLimLeftAdj.obj W).obj X ⟶ F) ≃ (X ⟶ W.weightedLimObjObj F)` which is
+part of the adjunction `Functor.weightedLimObjAdj` and the parametrized
+adjuncton `weightedLimAdj₂`. -/
+@[no_expose]
+noncomputable def weightedLimHomEquiv :
+    ((weightedLimLeftAdj.obj W).obj X ⟶ F) ≃ (X ⟶ W.weightedLimObjObj F) where
+  toFun f :=
+    (W.isLimitWeightedLimCone F).lift
+      (fun j y ↦ Sigma.ι (fun (_ : W.obj j) ↦ X) y ≫ f.app j)
+      (fun _ _ _ g ↦ by simp [← f.naturality g])
+  invFun x := { app j := Sigma.desc (fun y ↦ x ≫ W.weightedLimObjObjπ F y) }
+  left_inv := by cat_disch
+  right_inv := by cat_disch
+
+@[reassoc (attr := simp)]
+lemma weightedLimHomEquiv_apply_π
+    (f : (weightedLimLeftAdj.obj W).obj X ⟶ F) ⦃j : J⦄ (y : W.obj j) :
+    dsimp% weightedLimHomEquiv f ≫ W.weightedLimObjObjπ F y =
+      Sigma.ι (fun _ : W.obj j ↦ X) y ≫ f.app j := by
+  simp [weightedLimHomEquiv]
+
+@[reassoc (attr := simp)]
+lemma ι_weightedLimHomEquiv_symm_apply_app
+    (x : X ⟶ W.weightedLimObjObj F) ⦃j : J⦄ (y : W.obj j) :
+    dsimp% Sigma.ι (fun _ : W.obj j ↦ X) y ≫ (weightedLimHomEquiv.symm x).app j =
+      x ≫ W.weightedLimObjObjπ F y := by
+  simp [weightedLimHomEquiv]
+
+end
+
 /-- Functoriality of the weighted limits with fixed weight `W : J ⥤ Type w`
 with respect to the functor in `J ⥤ C`. -/
 @[no_expose]
@@ -267,7 +313,7 @@ abbrev HasWeightedLimObj : Prop :=
 
 variable [W.HasWeightedLimObj C]
 
-/-- Weighted limits for a fixed weight `W : J ⥤p Type w`, as a functor `(J ⥤ C) ⥤ C`. -/
+/-- Weighted limits for a fixed weight `W : J ⥤ Type w`, as a functor `(J ⥤ C) ⥤ C`. -/
 @[implicit_reducible, simps]
 noncomputable def weightedLimObj : (J ⥤ C) ⥤ C where
   obj F := W.weightedLimObjObj F
@@ -275,6 +321,37 @@ noncomputable def weightedLimObj : (J ⥤ C) ⥤ C where
 
 instance (j : Jᵒᵖ) : HasWeightedLimObj (coyoneda.obj j) C :=
   fun F ↦ (WeightedCone.isLimitCoyoneda F j.unop).hasWeightedLimit
+
+section
+
+variable [HasCoproducts.{w} C]
+
+/-- If `C` has coproducts and suitable limits, and `W : J ⥤ Type w`, the
+functor `weightedLimLeftAdj.obj W : C ⥤ J ⥤ C` is a left adjoint to
+`W.weightedLimObj : (J ⥤ C) ⥤ C`.-/
+noncomputable def weightedLimObjAdj :
+    (weightedLimLeftAdj (C := C)).obj W ⊣ W.weightedLimObj :=
+  Adjunction.mkOfHomEquiv { homEquiv _ _ := weightedLimHomEquiv }
+
+@[simp]
+lemma weightedLimObjAdj_homEquiv_apply
+    {X : C} {F : J ⥤ C} (f : (weightedLimLeftAdj.obj W).obj X ⟶ F) :
+    dsimp% W.weightedLimObjAdj.homEquiv _ _ f = weightedLimHomEquiv f := by
+  simp [weightedLimObjAdj]
+
+@[simp]
+lemma weightedLimObjAdj_homEquiv_symm_apply
+    {X : C} {F : J ⥤ C} (f : X ⟶ W.weightedLimObjObj F) :
+    dsimp% (W.weightedLimObjAdj.homEquiv _ _).symm f = weightedLimHomEquiv.symm f := by
+  simp [weightedLimObjAdj]
+
+instance : ((weightedLimLeftAdj (C := C)).obj W).IsLeftAdjoint :=
+  W.weightedLimObjAdj.isLeftAdjoint
+
+instance : (W.weightedLimObj (C := C)).IsRightAdjoint :=
+  W.weightedLimObjAdj.isRightAdjoint
+
+end
 
 end
 
@@ -382,6 +459,19 @@ lemma WeightedCone.IsLimit.iso_inv_π {j : J} (x : W.obj j) :
   IsLimit.conePointUniqueUpToIso_inv_comp (limit.isLimit _) hc (Functor.elementsMk _ _ x)
 
 end
+
+/-- If `C` has coproducts and suitable limits, this is parametrized adjunction
+between `Functor.weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ J ⥤ C`
+and `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`. It is induced by
+adjunction `Functor.weightedLimObjAdj` for any `W : J ⥤ Type w`. -/
+@[simps -isSimp]
+noncomputable def weightedLimAdj₂
+    [HasCoproducts.{w} C] [∀ (W : J ⥤ Type w), W.HasWeightedLimObj C] :
+    Functor.weightedLimLeftAdj (J := J) (C := C) ⊣₂ weightedLim where
+  adj W := W.weightedLimObjAdj
+  unit_whiskerRight_map := by
+    dsimp [Functor.weightedLimObjAdj]
+    cat_disch
 
 /-- Let `j : J`, the weighted limit functor with weight `coyoneda.obj (op j) : J ⥤ Type _`
 identifies to the evaluation functor `(J ⥤ C) ⥤ C` at `j`. -/
