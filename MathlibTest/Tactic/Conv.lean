@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Conv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-- Testing nested `conv in ... => ...` -/
 example (a b c : Nat) : a + b + c = c + a + b := by
   conv =>

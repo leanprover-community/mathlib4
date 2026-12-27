@@ -6,9 +6,10 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.MeasureTheory.Covering.VitaliFamily
-public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
+
+import Mathlib.MeasureTheory.Function.AEMeasurableOrder
 
 /-!
 # Differentiation of measures
@@ -29,6 +30,7 @@ by `Besicovitch.vitaliFamily` (for balls) or by `Vitali.vitaliFamily` (for doubl
 
 Specific applications to Lebesgue density points and the Lebesgue differentiation theorem are also
 derived:
+
 * `VitaliFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
   then `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
 * `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
@@ -71,7 +73,7 @@ make no sense. However, the measure is not globally zero if the space is big eno
 
 ## References
 
-* [Herbert Federer, Geometric Measure Theory, Chapter 2.9][Federer1996]
+* {cite "Federer1996"}[Herbert Federer, Geometric Measure Theory, Chapter 2.9]
 -/
 
 @[expose] public section
@@ -80,26 +82,26 @@ open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
 
 open scoped Filter ENNReal MeasureTheory NNReal Topology
 
-variable {α : Type*} [PseudoMetricSpace α] {m0 : MeasurableSpace α} {μ : Measure α}
+variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
   (v : VitaliFamily μ)
   {E : Type*} [NormedAddCommGroup E]
 
 namespace VitaliFamily
 
 /-- The limit along a Vitali family of `ρ a / μ a` where it makes sense, and garbage otherwise.
-Do *not* use this definition: it is only a temporary device to show that this ratio tends almost
+Do _not_ use this definition: it is only a temporary device to show that this ratio tends almost
 everywhere to the Radon-Nikodym derivative. -/
-noncomputable def limRatio (ρ : Measure α) (x : α) : ℝ≥0∞ :=
+noncomputable def limRatio (ρ : Measure X) (x : X) : ℝ≥0∞ :=
   limUnder (v.filterAt x) fun a => ρ a / μ a
 
 /-- For almost every point `x`, sufficiently small sets in a Vitali family around `x` have positive
 measure. (This is a nontrivial result, following from the covering property of Vitali families). -/
-theorem ae_eventually_measure_pos [SecondCountableTopology α] :
+theorem ae_eventually_measure_pos [SecondCountableTopology X] :
     ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, 0 < μ a := by
   set s := {x | ¬∀ᶠ a in v.filterAt x, 0 < μ a} with hs
   simp -zeta only [not_lt, not_eventually, nonpos_iff_eq_zero] at hs
   change μ s = 0
-  let f : α → Set (Set α) := fun _ => {a | μ a = 0}
+  let f : X → Set (Set X) := fun _ => {a | μ a = 0}
   have h : v.FineSubfamilyOn f s := by
     intro x hx ε εpos
     rw [hs] at hx
@@ -109,25 +111,25 @@ theorem ae_eventually_measure_pos [SecondCountableTopology α] :
   refine le_antisymm ?_ bot_le
   calc
     μ s ≤ ∑' x : h.index, μ (h.covering x) := h.measure_le_tsum
-    _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.2
+    _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.property
     _ = 0 := by simp only [tsum_zero]
 
 /-- For every point `x`, sufficiently small sets in a Vitali family around `x` have finite measure.
 (This is a trivial result, following from the fact that the measure is locally finite). -/
-theorem eventually_measure_lt_top [IsLocallyFiniteMeasure μ] (x : α) :
+theorem eventually_measure_lt_top [IsLocallyFiniteMeasure μ] (x : X) :
     ∀ᶠ a in v.filterAt x, μ a < ∞ :=
   (μ.finiteAt_nhds x).eventually.filter_mono inf_le_left
 
 /-- If two measures `ρ` and `ν` have, at every point of a set `s`, arbitrarily small sets in a
 Vitali family satisfying `ρ a ≤ ν a`, then `ρ s ≤ ν s` if `ρ ≪ μ`. -/
-theorem measure_le_of_frequently_le [SecondCountableTopology α] [BorelSpace α] {ρ : Measure α}
-    (ν : Measure α) [IsLocallyFiniteMeasure ν] (hρ : ρ ≪ μ) (s : Set α)
+theorem measure_le_of_frequently_le [SecondCountableTopology X] [BorelSpace X] {ρ : Measure X}
+    (ν : Measure X) [IsLocallyFiniteMeasure ν] (hρ : ρ ≪ μ) (s : Set X)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s := by
   -- this follows from a covering argument using the sets satisfying `ρ a ≤ ν a`.
   apply le_of_forall_pos_le_add fun ε hε ↦ ?_
-  obtain ⟨U, sU, U_open, νU⟩ : ∃ (U : Set α), s ⊆ U ∧ IsOpen U ∧ ν U ≤ ν s + ε :=
+  obtain ⟨U, sU, U_open, νU⟩ : ∃ (U : Set X), s ⊆ U ∧ IsOpen U ∧ ν U ≤ ν s + ε :=
     exists_isOpen_le_add s ν hε.ne'
-  let f : α → Set (Set α) := fun _ => {a | ρ a ≤ ν a ∧ a ⊆ U}
+  let f : X → Set (Set X) := fun _ => {a | ρ a ≤ ν a ∧ a ⊆ U}
   have h : v.FineSubfamilyOn f s := by
     apply v.fineSubfamilyOn_of_frequently f s fun x hx => ?_
     have :=
@@ -135,18 +137,18 @@ theorem measure_le_of_frequently_le [SecondCountableTopology α] [BorelSpace α]
         ((v.eventually_filterAt_mem_setsAt x).and
           (v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))))
     apply Frequently.mono this
-    rintro a ⟨ρa, _, aU⟩
+    rintro a ⟨ρa, -, aU⟩
     exact ⟨ρa, aU⟩
   have : Countable h.index := h.index_countable
   calc
     ρ s ≤ ∑' x : h.index, ρ (h.covering x) := h.measure_le_tsum_of_absolutelyContinuous hρ
-    _ ≤ ∑' x : h.index, ν (h.covering x) := ENNReal.tsum_le_tsum fun x => (h.covering_mem x.2).1
+    _ ≤ ∑' x : h.index, ν (h.covering x) := tsum_le_tsum fun x => (h.covering_mem x.property).1
     _ = ν (⋃ x : h.index, h.covering x) := by
-      rw [measure_iUnion h.covering_disjoint_subtype fun i => h.measurableSet_u i.2]
-    _ ≤ ν U := (measure_mono (iUnion_subset fun i => (h.covering_mem i.2).2))
+      rw [measure_iUnion h.covering_disjoint_subtype fun i => h.measurableSet_u i.property]
+    _ ≤ ν U := (measure_mono (iUnion_subset fun i => (h.covering_mem i.property).2))
     _ ≤ ν s + ε := νU
 
-theorem eventually_filterAt_integrableOn (x : α) {f : α → E} (hf : LocallyIntegrable f μ) :
+theorem eventually_filterAt_integrableOn (x : X) {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᶠ a in v.filterAt x, IntegrableOn f a μ := by
   rcases hf x with ⟨w, w_nhds, hw⟩
   filter_upwards [v.eventually_filterAt_subset_of_nhds w_nhds] with a ha
@@ -154,7 +156,7 @@ theorem eventually_filterAt_integrableOn (x : α) {f : α → E} (hf : LocallyIn
 
 section
 
-variable [SecondCountableTopology α] [BorelSpace α] [IsLocallyFiniteMeasure μ] {ρ : Measure α}
+variable [SecondCountableTopology X] [BorelSpace X] [IsLocallyFiniteMeasure μ] {ρ : Measure X}
   [IsLocallyFiniteMeasure ρ]
 
 /-- If a measure `ρ` is singular with respect to `μ`, then for `μ` almost every `x`, the ratio
@@ -169,7 +171,7 @@ theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
       rwa [ENNReal.top_mul hs.ne']
     set s := {x | ¬∀ᶠ a in v.filterAt x, ρ a < ε * μ a} with hs
     change μ s = 0
-    obtain ⟨o, _, ρo, μo⟩ : ∃ o : Set α, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
+    obtain ⟨o, -, ρo, μo⟩ : ∃ o : Set X, MeasurableSet o ∧ ρ o = 0 ∧ μ oᶜ = 0 := hρ
     apply le_antisymm _ bot_le
     calc
       μ s ≤ μ (s ∩ o ∪ oᶜ) := by
@@ -179,7 +181,7 @@ theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
       _ ≤ μ (s ∩ o) + μ oᶜ := measure_union_le _ _
       _ = μ (s ∩ o) := by rw [μo, add_zero]
       _ = ε⁻¹ * (ε • μ) (s ∩ o) := by
-        rw [μ.smul_apply, smul_eq_mul, ← mul_assoc, ENNReal.inv_mul_cancel hε.ne' hε'.ne, one_mul]
+        rw [smul_apply, smul_eq_mul, ← mul_assoc, ENNReal.inv_mul_cancel hε.ne' hε'.ne, one_mul]
       _ ≤ ε⁻¹ * ρ (s ∩ o) := by
         gcongr _ * ?_
         refine v.measure_le_of_frequently_le ρ smul_absolutelyContinuous _ ?_
@@ -212,12 +214,12 @@ include hρ
 /-- A set of points `s` satisfying both `ρ a ≤ c * μ a` and `ρ a ≥ d * μ a` at arbitrarily small
 sets in a Vitali family has measure `0` if `c < d`. Indeed, the first inequality should imply
 that `ρ s ≤ c * μ s`, and the second one that `ρ s ≥ d * μ s`, a contradiction if `0 < μ s`. -/
-theorem null_of_frequently_le_of_frequently_ge {c d : ℝ≥0∞} (hcd : c < d) (s : Set α)
+theorem null_of_frequently_le_of_frequently_ge {c d : ℝ≥0∞} (hcd : c < d) (s : Set X)
     (hc : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ c * μ a)
     (hd : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, d * μ a ≤ ρ a) : μ s = 0 := by
   have := μ.isLocallyFiniteMeasure_smul hcd.ne_top
   apply measure_null_of_locally_null s fun x _ => ?_
-  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set α, x ∈ o ∧ IsOpen o ∧ μ o < ∞ :=
+  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set X, x ∈ o ∧ IsOpen o ∧ μ o < ∞ :=
     Measure.exists_isOpen_measure_lt_top μ x
   refine ⟨s ∩ o, inter_mem_nhdsWithin _ (o_open.mem_nhds xo), ?_⟩
   let s' := s ∩ o
@@ -285,7 +287,7 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
     (called `s` below, of full measure). Otherwise, the argument goes through.
     -/
   let s := {x | ∃ c, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 c)}
-  let o : ℕ → Set α := spanningSets (ρ + μ)
+  let o : ℕ → Set X := spanningSets (ρ + μ)
   let u n := s ∩ {x | v.limRatio ρ x < p} ∩ o n
   let w n := s ∩ {x | q < v.limRatio ρ x} ∩ o n
   -- the supersets are obtained by restricting to the set `s` where the limit is well defined, to
@@ -293,8 +295,9 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
   -- `n`.
   refine
     ⟨toMeasurable μ sᶜ ∪ ⋃ n, toMeasurable (ρ + μ) (u n),
-      toMeasurable μ sᶜ ∪ ⋃ n, toMeasurable (ρ + μ) (w n), by measurability, by measurability,
-      ?_, ?_, ?_⟩
+      toMeasurable μ sᶜ ∪ ⋃ n, toMeasurable (ρ + μ) (w n), ?_, ?_, ?_, ?_, ?_⟩
+  · simp [MeasurableSet.iUnion]
+  · simp [MeasurableSet.iUnion]
   · intro x hx
     by_cases h : x ∈ s
     · refine Or.inr (mem_iUnion.2 ⟨spanningSetsIndex (ρ + μ) x, ?_⟩)
@@ -329,7 +332,7 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
       _ = μ (⋃ (m) (n), toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) := by
         have : μ sᶜ = 0 := v.ae_tendsto_div hρ; rw [measure_toMeasurable, this, zero_add]
       _ ≤ ∑' (m) (n), μ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) :=
-        ((measure_iUnion_le _).trans (ENNReal.tsum_le_tsum fun m => measure_iUnion_le _))
+        ((measure_iUnion_le _).trans (tsum_le_tsum fun m => measure_iUnion_le _))
       _ = 0 := by simp only [H, tsum_zero]
   -- now starts the nontrivial part of the argument. We fix `m` and `n`, and show that the
   -- measurable supersets of `u m` and `w n` have zero measure intersection by using the lemmas
@@ -352,14 +355,13 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
         measure_toMeasurable_add_inter_left (measurableSet_toMeasurable _ _) I
       _ ≤ (p • μ) (u m ∩ toMeasurable (ρ + μ) (w n)) := by
         refine v.measure_le_of_frequently_le (p • μ) hρ _ fun x hx => ?_
-        have L : Tendsto (fun a : Set α => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatio ρ x)) :=
+        have L : Tendsto (fun a : Set X => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatio ρ x)) :=
           tendsto_nhds_limUnder hx.1.1.1
-        have I : ∀ᶠ b : Set α in v.filterAt x, ρ b / μ b < p := (tendsto_order.1 L).2 _ hx.1.1.2
+        have I : ∀ᶠ b : Set X in v.filterAt x, ρ b / μ b < p := (tendsto_order.1 L).2 _ hx.1.1.2
         apply I.frequently.mono fun a ha ↦ ?_
         exact (ENNReal.div_le_iff_le_mul (.inr hpq.lt_top.ne) (.inr ha.bot_lt.ne')).1 ha.le
       _ = p * μ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) := by
-        simp only [μ.smul_apply, smul_eq_mul,
-          measure_toMeasurable_add_inter_right (measurableSet_toMeasurable _ _) I]
+        simp [measure_toMeasurable_add_inter_right (measurableSet_toMeasurable _ _) I]
   have B :
     q * μ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) ≤
       ρ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) :=
@@ -369,12 +371,12 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
         conv_rhs => rw [inter_comm]
         rw [inter_comm, measure_toMeasurable_add_inter_right (measurableSet_toMeasurable _ _) J]
       _ ≤ ρ (toMeasurable (ρ + μ) (u m) ∩ w n) := by
-        rw [← smul_eq_mul, ← μ.smul_apply]
+        rw [← smul_eq_mul, ← smul_apply]
         refine v.measure_le_of_frequently_le _ (.smul_left .rfl _) _ ?_
         intro x hx
-        have L : Tendsto (fun a : Set α => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatio ρ x)) :=
+        have L : Tendsto (fun a : Set X => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatio ρ x)) :=
           tendsto_nhds_limUnder hx.2.1.1
-        have I : ∀ᶠ b : Set α in v.filterAt x, q < ρ b / μ b := (tendsto_order.1 L).1 _ hx.2.1.2
+        have I : ∀ᶠ b : Set X in v.filterAt x, q < ρ b / μ b := (tendsto_order.1 L).1 _ hx.2.1.2
         apply I.frequently.mono fun a ha ↦ ?_
         exact ENNReal.mul_le_of_le_div ha.le
       _ = ρ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) := by
@@ -390,7 +392,7 @@ theorem exists_measurable_supersets_limRatio {p q : ℝ≥0∞} (hpq : p < q) :
     _ < q * μ (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) := by
       gcongr
       suffices H : (ρ + μ) (toMeasurable (ρ + μ) (u m) ∩ toMeasurable (ρ + μ) (w n)) ≠ ∞ by
-        simp only [not_or, ENNReal.add_eq_top, Pi.add_apply, Ne, coe_add] at H
+        simp only [Ne, add_apply, ENNReal.add_eq_top, not_or] at H
         exact H.2
       apply (lt_of_le_of_lt (measure_mono inter_subset_left) _).ne
       rw [measure_toMeasurable]
@@ -402,9 +404,9 @@ theorem aemeasurable_limRatio : AEMeasurable (v.limRatio ρ) μ := by
   apply ENNReal.aemeasurable_of_exist_almost_disjoint_supersets _ _ fun p q hpq ↦ ?_
   exact v.exists_measurable_supersets_limRatio hρ hpq
 
-/-- A measurable version of `v.limRatio ρ`. Do *not* use this definition: it is only a temporary
+/-- A measurable version of `v.limRatio ρ`. Do _not_ use this definition: it is only a temporary
 device to show that `v.limRatio` is almost everywhere equal to the Radon-Nikodym derivative. -/
-noncomputable def limRatioMeas : α → ℝ≥0∞ :=
+noncomputable def limRatioMeas : X → ℝ≥0∞ :=
   (v.aemeasurable_limRatio hρ).mk _
 
 theorem limRatioMeas_measurable : Measurable (v.limRatioMeas hρ) :=
@@ -419,13 +421,13 @@ theorem ae_tendsto_limRatioMeas :
 /-- If, for all `x` in a set `s`, one has frequently `ρ a / μ a < p`, then `ρ s ≤ p * μ s`, as
 proved in `measure_le_of_frequently_le`. Since `ρ a / μ a` tends almost everywhere to
 `v.limRatioMeas hρ x`, the same property holds for sets `s` on which `v.limRatioMeas hρ < p`. -/
-theorem measure_le_mul_of_subset_limRatioMeas_lt {p : ℝ≥0∞} {s : Set α}
+theorem measure_le_mul_of_subset_limRatioMeas_lt {p : ℝ≥0∞} {s : Set X}
     (h : s ⊆ {x | v.limRatioMeas hρ x < p}) : ρ s ≤ p * μ s := by
   rcases eq_top_or_lt_top p with rfl | hp
   · rcases eq_zero_or_pos (μ s) with hs | hs
     · rw [hρ hs]; exact bot_le
     · rw [ENNReal.top_mul hs.ne']; exact le_top
-  let t := {x : α | Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatioMeas hρ x))}
+  let t := {x : X | Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatioMeas hρ x))}
   have A : μ tᶜ = 0 := v.ae_tendsto_limRatioMeas hρ
   suffices H : ρ (s ∩ t) ≤ (p • μ) (s ∩ t) by calc
     ρ s = ρ (s ∩ t ∪ s ∩ tᶜ) := by rw [inter_union_compl]
@@ -435,16 +437,16 @@ theorem measure_le_mul_of_subset_limRatioMeas_lt {p : ℝ≥0∞} {s : Set α}
     _ ≤ p * μ s := by gcongr; apply inter_subset_left
   have := μ.isLocallyFiniteMeasure_smul hp.ne
   refine v.measure_le_of_frequently_le (p • μ) hρ _ fun x hx => ?_
-  have I : ∀ᶠ b : Set α in v.filterAt x, ρ b / μ b < p := (tendsto_order.1 hx.2).2 _ (h hx.1)
+  have I : ∀ᶠ b : Set X in v.filterAt x, ρ b / μ b < p := (tendsto_order.1 hx.2).2 _ (h hx.1)
   apply I.frequently.mono fun a ha ↦ ?_
   exact (ENNReal.div_le_iff_le_mul (.inr hp.ne) (.inr ha.bot_lt.ne')).1 ha.le
 
 /-- If, for all `x` in a set `s`, one has frequently `q < ρ a / μ a`, then `q * μ s ≤ ρ s`, as
 proved in `measure_le_of_frequently_le`. Since `ρ a / μ a` tends almost everywhere to
 `v.limRatioMeas hρ x`, the same property holds for sets `s` on which `q < v.limRatioMeas hρ`. -/
-theorem mul_measure_le_of_subset_lt_limRatioMeas {q : ℝ≥0∞} {s : Set α}
+theorem mul_measure_le_of_subset_lt_limRatioMeas {q : ℝ≥0∞} {s : Set X}
     (h : s ⊆ {x | q < v.limRatioMeas hρ x}) : q * μ s ≤ ρ s := by
-  let t := {x : α | Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatioMeas hρ x))}
+  let t := {x : X | Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (v.limRatioMeas hρ x))}
   have A : μ tᶜ = 0 := v.ae_tendsto_limRatioMeas hρ
   suffices H : (q • μ) (s ∩ t) ≤ ρ (s ∩ t) by calc
     (q • μ) s = (q • μ) (s ∩ t ∪ s ∩ tᶜ) := by rw [inter_union_compl]
@@ -460,9 +462,9 @@ theorem mul_measure_le_of_subset_lt_limRatioMeas {q : ℝ≥0∞} {s : Set α}
 /-- The points with `v.limRatioMeas hρ x = ∞` have measure `0` for `μ`. -/
 theorem measure_limRatioMeas_top : μ {x | v.limRatioMeas hρ x = ∞} = 0 := by
   refine measure_null_of_locally_null _ fun x _ => ?_
-  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set α, x ∈ o ∧ IsOpen o ∧ ρ o < ∞ :=
+  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set X, x ∈ o ∧ IsOpen o ∧ ρ o < ∞ :=
     Measure.exists_isOpen_measure_lt_top ρ x
-  let s := {x : α | v.limRatioMeas hρ x = ∞} ∩ o
+  let s := {x : X | v.limRatioMeas hρ x = ∞} ∩ o
   refine ⟨s, inter_mem_nhdsWithin _ (o_open.mem_nhds xo), le_antisymm ?_ bot_le⟩
   have ρs : ρ s ≠ ∞ := measure_ne_top_of_subset inter_subset_right μo.ne
   have A : Tendsto (fun q ↦ ρ s / q) (𝓝[Ioo 0 ∞] ∞) (𝓝 (ρ s / ∞)) :=
@@ -478,9 +480,9 @@ theorem measure_limRatioMeas_top : μ {x | v.limRatioMeas hρ x = ∞} = 0 := by
 /-- The points with `v.limRatioMeas hρ x = 0` have measure `0` for `ρ`. -/
 theorem measure_limRatioMeas_zero : ρ (v.limRatioMeas hρ ⁻¹' {0}) = 0 := by
   refine measure_null_of_locally_null _ fun x _ => ?_
-  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set α, x ∈ o ∧ IsOpen o ∧ μ o < ∞ :=
+  obtain ⟨o, xo, o_open, μo⟩ : ∃ o : Set X, x ∈ o ∧ IsOpen o ∧ μ o < ∞ :=
     Measure.exists_isOpen_measure_lt_top μ x
-  let s := {x : α | v.limRatioMeas hρ x = 0} ∩ o
+  let s := {x : X | v.limRatioMeas hρ x = 0} ∩ o
   refine ⟨s, inter_mem_nhdsWithin _ (o_open.mem_nhds xo), le_antisymm ?_ bot_le⟩
   have μs : μ s ≠ ∞ := measure_ne_top_of_subset inter_subset_right μo.ne
   have A : Tendsto (fun q ↦ q * μ s) (𝓝[Ioi 0] 0) (𝓝 (0 * μ s)) :=
@@ -493,7 +495,7 @@ theorem measure_limRatioMeas_zero : ρ (v.limRatioMeas hρ ⁻¹' {0}) = 0 := by
 
 /-- As an intermediate step to show that `μ.withDensity (v.limRatioMeas hρ) = ρ`, we show here
 that `μ.withDensity (v.limRatioMeas hρ) ≤ t^2 ρ` for any `t > 1`. -/
-theorem withDensity_le_mul {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
+theorem withDensity_le_mul {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
     (ht' : t ≠ ∞) :
     μ.withDensity (v.limRatioMeas hρ) s ≤ t ^ 2 * ρ s := by
   /- We cut `s` into the sets where `v.limRatioMeas hρ = 0`, where `v.limRatioMeas hρ = ∞`, and
@@ -554,13 +556,13 @@ theorem withDensity_le_mul {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} 
     _ ≤
         (t ^ 2 • ρ) (s ∩ f ⁻¹' {0}) + (t ^ 2 • ρ :) (s ∩ f ⁻¹' {∞}) +
           ∑' n : ℤ, (t ^ 2 • ρ :) (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) :=
-      (add_le_add (add_le_add A B) (ENNReal.tsum_le_tsum C))
+      (add_le_add (add_le_add A B) (tsum_le_tsum C))
     _ = (t ^ 2 • ρ) s :=
       (measure_eq_measure_preimage_add_measure_tsum_Ico_zpow (t ^ 2 • ρ) f_meas hs ht ht').symm
 
 /-- As an intermediate step to show that `μ.withDensity (v.limRatioMeas hρ) = ρ`, we show here
 that `ρ ≤ t μ.withDensity (v.limRatioMeas hρ)` for any `t > 1`. -/
-theorem le_mul_withDensity {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
+theorem le_mul_withDensity {s : Set X} (hs : MeasurableSet s) {t : ℝ≥0∞} (ht : 1 < t)
     (ht' : t ≠ ∞) :
     ρ s ≤ t * μ.withDensity (v.limRatioMeas hρ) s := by
   /- We cut `s` into the sets where `v.limRatioMeas hρ = 0`, where `v.limRatioMeas hρ = ∞`, and
@@ -586,7 +588,7 @@ theorem le_mul_withDensity {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} 
     intro n
     let I := Ico (t ^ n) (t ^ (n + 1))
     have M : MeasurableSet (s ∩ f ⁻¹' I) := hs.inter (f_meas measurableSet_Ico)
-    simp only [ν.smul_apply, smul_eq_mul, ν, I, M, withDensity_apply]
+    simp only [smul_apply, M, withDensity_apply, smul_eq_mul, ge_iff_le, ν, I]
     calc
       ρ (s ∩ f ⁻¹' I) ≤ t ^ (n + 1) * μ (s ∩ f ⁻¹' I) := by
         apply v.measure_le_mul_of_subset_limRatioMeas_lt hρ
@@ -607,7 +609,7 @@ theorem le_mul_withDensity {s : Set α} (hs : MeasurableSet s) {t : ℝ≥0∞} 
     _ ≤
         (t • ν) (s ∩ f ⁻¹' {0}) + (t • ν) (s ∩ f ⁻¹' {∞}) +
           ∑' n : ℤ, (t • ν) (s ∩ f ⁻¹' Ico (t ^ n) (t ^ (n + 1))) :=
-      (add_le_add (add_le_add A B) (ENNReal.tsum_le_tsum C))
+      (add_le_add (add_le_add A B) (tsum_le_tsum C))
     _ = (t • ν) s :=
       (measure_eq_measure_preimage_add_measure_tsum_Ico_zpow (t • ν) f_meas hs ht ht').symm
 
@@ -630,7 +632,8 @@ theorem withDensity_limRatioMeas_eq : μ.withDensity (v.limRatioMeas hρ) = ρ :
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact v.le_mul_withDensity hρ hs hx.1 hx.2.ne
 
-/-- Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
+/--
+Weak version of the main theorem on differentiation of measures: given a Vitali family `v`
 for a locally finite measure `μ`, and another locally finite measure `ρ`, then for `μ`-almost
 every `x` the ratio `ρ a / μ a` converges, when `a` shrinks to `x` along the Vitali family,
 towards the Radon-Nikodym derivative of `ρ` with respect to `μ`.
@@ -665,20 +668,19 @@ theorem ae_tendsto_rnDeriv :
   have C : ∀ᵐ x ∂μ, Tendsto (fun a => t a / μ a) (v.filterAt x) (𝓝 (t.rnDeriv μ x)) :=
     v.ae_tendsto_rnDeriv_of_absolutelyContinuous (withDensity_absolutelyContinuous _ _)
   filter_upwards [A, B, C] with _ Ax Bx Cx
-  convert! Ax.add Cx using 1
+  convert Ax.add Cx using 1
   · ext1 a
     conv_lhs => rw [eq_add]
-    simp only [Pi.add_apply, coe_add, ENNReal.add_div]
+    simp [ENNReal.add_div]
   · simp only [Bx, zero_add]
 
 /-! ### Lebesgue density points -/
-
 
 /-- Given a measurable set `s`, then `μ (s ∩ a) / μ a` converges when `a` shrinks to a typical
 point `x` along a Vitali family. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`. This shows that
 almost every point of `s` is a Lebesgue density point for `s`. A version for non-measurable sets
 holds, but it only gives the first conclusion, see `ae_tendsto_measure_inter_div`. -/
-theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set α} (hs : MeasurableSet s) :
+theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set X} (hs : MeasurableSet s) :
     ∀ᵐ x ∂μ, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 (s.indicator 1 x)) := by
   have : IsLocallyFiniteMeasure (μ.restrict s) :=
     isLocallyFiniteMeasure_of_le restrict_le_self
@@ -690,7 +692,7 @@ theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set α} (hs : Measura
 typical point of `s` along a Vitali family. This shows that almost every point of `s` is a
 Lebesgue density point for `s`. A stronger version for measurable sets is given
 in `ae_tendsto_measure_inter_div_of_measurableSet`. -/
-theorem ae_tendsto_measure_inter_div (s : Set α) :
+theorem ae_tendsto_measure_inter_div (s : Set X) :
     ∀ᵐ x ∂μ.restrict s, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 1) := by
   let t := toMeasurable μ s
   have A :
@@ -707,11 +709,11 @@ theorem ae_tendsto_measure_inter_div (s : Set α) :
   apply hx.congr' _
   filter_upwards [v.eventually_filterAt_measurableSet x] with _ ha
   congr 1
-  exact measure_toMeasurable_inter_of_sFinite ha _
+  exact measure_toMeasurable_inter_of_sfinite ha _
 
 /-! ### Lebesgue differentiation theorem -/
 
-theorem ae_tendsto_lintegral_div' {f : α → ℝ≥0∞} (hf : Measurable f) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+theorem ae_tendsto_lintegral_div' {f : X → ℝ≥0∞} (hf : Measurable f) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) := by
   let ρ := μ.withDensity f
   have : IsFiniteMeasure ρ := isFiniteMeasure_withDensity h'f
@@ -721,21 +723,21 @@ theorem ae_tendsto_lintegral_div' {f : α → ℝ≥0∞} (hf : Measurable f) (h
   filter_upwards [v.eventually_filterAt_measurableSet x] with a ha
   rw [← withDensity_apply f ha]
 
-theorem ae_tendsto_lintegral_div {f : α → ℝ≥0∞} (hf : AEMeasurable f μ) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+theorem ae_tendsto_lintegral_div {f : X → ℝ≥0∞} (hf : AEMeasurable f μ) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) := by
   have A : (∫⁻ y, hf.mk f y ∂μ) ≠ ∞ := by
-    convert! h'f using 1
+    convert h'f using 1
     apply lintegral_congr_ae
     exact hf.ae_eq_mk.symm
   filter_upwards [v.ae_tendsto_lintegral_div' hf.measurable_mk A, hf.ae_eq_mk] with x hx h'x
   rw [h'x]
-  convert! hx using 1
+  convert hx using 1
   ext1 a
   congr 1
   apply lintegral_congr_ae
   exact ae_restrict_of_ae hf.ae_eq_mk
 
-theorem ae_tendsto_lintegral_enorm_sub_div'_of_integrable {f : α → E} (hf : Integrable f μ)
+theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : Integrable f μ)
     (h'f : StronglyMeasurable f) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
   /- For every `c`, then `(∫⁻ y in a, ‖f y - c‖ₑ ∂μ) / μ a` tends almost everywhere to `‖f x - c‖`.
@@ -744,27 +746,27 @@ theorem ae_tendsto_lintegral_enorm_sub_div'_of_integrable {f : α → E} (hf : I
     A minor technical inconvenience is that constants are not integrable, so to apply previous
     lemmas we need to replace `c` with the restriction of `c` to a finite measure set `A n` in the
     above sketch. -/
-  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen' μ
+  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen μ
   rcases h'f.isSeparable_range with ⟨t, t_count, ht⟩
   have main :
     ∀ᵐ x ∂μ,
-      ∀ᵉ (n : ℕ) (c ∈ t),
+      ∀ n : ℕ, ∀ c ∈ t,
         Tendsto (fun a => (∫⁻ y in a, ‖f y - (A.set n).indicator (fun _ => c) y‖ₑ ∂μ) / μ a)
           (v.filterAt x) (𝓝 ‖f x - (A.set n).indicator (fun _ => c) x‖ₑ) := by
     simp_rw [ae_all_iff, ae_ball_iff t_count]
     intro n c _
     apply ae_tendsto_lintegral_div'
-    · refine (h'f.sub ?_).enorm
+    · refine (h'f.sub ?_).eNorm
       exact stronglyMeasurable_const.indicator (IsOpen.measurableSet (A.set_mem n))
     · apply ne_of_lt
       calc
-        ∫⁻ y, ‖f y - (A.set n).indicator (fun _ : α => c) y‖ₑ ∂μ
-          ≤ ∫⁻ y, ‖f y‖ₑ + ‖(A.set n).indicator (fun _ : α => c) y‖ₑ ∂μ :=
-          lintegral_mono fun x ↦ enorm_sub_le
-        _ = ∫⁻ y, ‖f y‖ₑ ∂μ + ∫⁻ y, ‖(A.set n).indicator (fun _ : α => c) y‖ₑ ∂μ :=
-          lintegral_add_left h'f.enorm _
+        ∫⁻ y, ‖f y - (A.set n).indicator (fun _ : X => c) y‖ₑ ∂μ
+          ≤ ∫⁻ y, ‖f y‖ₑ + ‖(A.set n).indicator (fun _ : X => c) y‖ₑ ∂μ :=
+          lintegral_mono fun x ↦ eNorm_sub_le
+        _ = ∫⁻ y, ‖f y‖ₑ ∂μ + ∫⁻ y, ‖(A.set n).indicator (fun _ : X => c) y‖ₑ ∂μ :=
+          lintegral_add_left h'f.eNorm _
         _ < ∞ + ∞ :=
-          haveI I : Integrable ((A.set n).indicator fun _ : α => c) μ := by
+          haveI I : Integrable ((A.set n).indicator fun _ : X => c) μ := by
             simp only [integrable_indicator_iff (IsOpen.measurableSet (A.set_mem n)),
               integrableOn_const_iff (C := c), A.finite n, or_true]
           ENNReal.add_lt_add hf.2 I.2
@@ -782,7 +784,7 @@ theorem ae_tendsto_lintegral_enorm_sub_div'_of_integrable {f : α → E} (hf : I
     simp only [ha hy, indicator_of_mem]
   apply ENNReal.tendsto_nhds_zero.2 fun ε εpos => ?_
   obtain ⟨c, ct, xc⟩ : ∃ c ∈ t, ‖f x - c‖ₑ < ε / 2 := by
-    simp_rw [← edist_eq_enorm_sub]
+    simp_rw [← eDist_eq_eNorm_sub]
     have : f x ∈ closure t := ht (mem_range_self _)
     exact EMetric.mem_closure_iff.1 this (ε / 2) (ENNReal.half_pos (ne_of_gt εpos))
   filter_upwards [(tendsto_order.1 (M c ct)).2 (ε / 2) xc, h'x, v.eventually_measure_lt_top x] with
@@ -791,7 +793,7 @@ theorem ae_tendsto_lintegral_enorm_sub_div'_of_integrable {f : α → E} (hf : I
   calc
     (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) ≤ ∫⁻ y in a, ‖f y - c‖ₑ + ‖f x - c‖ₑ ∂μ := by
       apply lintegral_mono fun x => ?_
-      simpa only [← edist_eq_enorm_sub] using edist_triangle_right _ _ _
+      simpa only [← eDist_eq_eNorm_sub] using edist_triangle_right _ _ _
     _ = (∫⁻ y in a, ‖f y - c‖ₑ ∂μ) + ∫⁻ _ in a, ‖f x - c‖ₑ ∂μ :=
       (lintegral_add_right _ measurable_const)
     _ ≤ ε / 2 * μ a + ε / 2 * μ a := by
@@ -802,10 +804,14 @@ theorem ae_tendsto_lintegral_enorm_sub_div'_of_integrable {f : α → E} (hf : I
         gcongr
     _ = ε * μ a := by rw [← add_mul, ENNReal.add_halves]
 
-theorem ae_tendsto_lintegral_enorm_sub_div_of_integrable {f : α → E} (hf : Integrable f μ) :
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div'_of_integrable :=
+  ae_tendsto_lintegral_eNorm_sub_div'_of_integrable
+
+theorem ae_tendsto_lintegral_eNorm_sub_div_of_integrable {f : X → E} (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
   have I : Integrable (hf.1.mk f) μ := hf.congr hf.1.ae_eq_mk
-  filter_upwards [v.ae_tendsto_lintegral_enorm_sub_div'_of_integrable I hf.1.stronglyMeasurable_mk,
+  filter_upwards [v.ae_tendsto_lintegral_eNorm_sub_div'_of_integrable I hf.1.stronglyMeasurable_mk,
     hf.1.ae_eq_mk] with x hx h'x
   apply hx.congr _
   intro a
@@ -815,13 +821,17 @@ theorem ae_tendsto_lintegral_enorm_sub_div_of_integrable {f : α → E} (hf : In
   filter_upwards [hf.1.ae_eq_mk] with y hy
   rw [hy, h'x]
 
-theorem ae_tendsto_lintegral_enorm_sub_div {f : α → E} (hf : LocallyIntegrable f μ) :
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div_of_integrable :=
+  ae_tendsto_lintegral_eNorm_sub_div_of_integrable
+
+theorem ae_tendsto_lintegral_eNorm_sub_div {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
   rcases hf.exists_nat_integrableOn with ⟨u, u_open, u_univ, hu⟩
   have (n : ℕ) : ∀ᵐ x ∂μ,
       Tendsto (fun a => (∫⁻ y in a, ‖(u n).indicator f y - (u n).indicator f x‖ₑ ∂μ) / μ a)
       (v.filterAt x) (𝓝 0) := by
-    apply ae_tendsto_lintegral_enorm_sub_div_of_integrable
+    apply ae_tendsto_lintegral_eNorm_sub_div_of_integrable
     exact (integrable_indicator_iff (u_open n).measurableSet).2 (hu n)
   filter_upwards [ae_all_iff.2 this] with x hx
   obtain ⟨n, hn⟩ : ∃ n, x ∈ u n := by simpa only [← u_univ, mem_iUnion] using mem_univ x
@@ -832,11 +842,14 @@ theorem ae_tendsto_lintegral_enorm_sub_div {f : α → E} (hf : LocallyIntegrabl
   refine setLIntegral_congr_fun h'a (fun y hy ↦ ?_)
   rw [indicator_of_mem (ha hy) f, indicator_of_mem hn f]
 
-/-- *Lebesgue differentiation theorem*: for almost every point `x`, the
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div := ae_tendsto_lintegral_eNorm_sub_div
+
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family. -/
-theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ) :
+theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, ‖f y - f x‖ ∂μ) (v.filterAt x) (𝓝 0) := by
-  filter_upwards [v.ae_tendsto_lintegral_enorm_sub_div hf] with x hx
+  filter_upwards [v.ae_tendsto_lintegral_eNorm_sub_div hf] with x hx
   have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hx
   simp only [ENNReal.toReal_zero] at this
   apply Tendsto.congr' _ this
@@ -844,15 +857,15 @@ theorem ae_tendsto_average_norm_sub {f : α → E} (hf : LocallyIntegrable f μ)
     with a h'a h''a
   simp only [Function.comp_apply, ENNReal.toReal_div, setAverage_eq, div_eq_inv_mul]
   have A : IntegrableOn (fun y => (‖f y - f x‖₊ : ℝ)) a μ := by
-    simp_rw [coe_nnnorm]
+    simp_rw [coe_nnNorm]
     exact (h''a.sub (integrableOn_const h'a.ne)).norm
-  dsimp [enorm]
+  dsimp [eNorm]
   rw [lintegral_coe_eq_integral _ A, ENNReal.toReal_ofReal (by positivity)]
-  simp only [coe_nnnorm, measureReal_def]
+  simp only [coe_nnNorm, measureReal_def]
 
-/-- *Lebesgue differentiation theorem*: for almost every point `x`, the
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `f` on `a` tends to `f x` as `a` shrinks to `x` along a Vitali family. -/
-theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : α → E}
+theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
     (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, f y ∂μ) (v.filterAt x) (𝓝 (f x)) := by
   filter_upwards [v.ae_tendsto_average_norm_sub hf, v.ae_eventually_measure_pos] with x hx h'x

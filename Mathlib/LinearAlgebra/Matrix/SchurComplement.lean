@@ -5,7 +5,6 @@ Authors: Alexander Bentkamp, Eric Wieser, Jeremy Avigad, Johan Commelin
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Invertible
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! # 2×2 block matrices and the Schur complement
@@ -26,12 +25,10 @@ Compare with `Matrix.invertibleOfFromBlocks₁₁Invertible`.
   block triangular matrix.
 * `Matrix.isUnit_fromBlocks_zero₂₁`, `Matrix.isUnit_fromBlocks_zero₁₂`: invertibility of a
   block triangular matrix.
-* `Matrix.det_one_add_mul_comm`: the **Weinstein–Aronszajn identity**.
-
+* `Matrix.det_one_add_mul_comm`: the *Weinstein–Aronszajn identity*.
 -/
 
 @[expose] public section
-
 
 variable {l m n α : Type*}
 
@@ -70,8 +67,7 @@ theorem fromBlocks_eq_of_invertible₂₂ (A : Matrix l m α) (B : Matrix l n α
 
 section Triangular
 
-/-! #### Block triangular matrices -/
-
+/-! ## Block triangular matrices -/
 
 /-- An upper-block-triangular matrix is invertible if its diagonal is. -/
 @[instance_reducible]
@@ -97,13 +93,13 @@ theorem invOf_fromBlocks_zero₂₁_eq (A : Matrix m m α) (B : Matrix m n α) (
     [Invertible A] [Invertible D] [Invertible (fromBlocks A B 0 D)] :
     ⅟(fromBlocks A B 0 D) = fromBlocks (⅟A) (-(⅟A * B * ⅟D)) 0 (⅟D) := by
   let := fromBlocksZero₂₁Invertible A B D
-  convert! (rfl : ⅟(fromBlocks A B 0 D) = _)
+  convert (rfl : ⅟(fromBlocks A B 0 D) = _)
 
 theorem invOf_fromBlocks_zero₁₂_eq (A : Matrix m m α) (C : Matrix n m α) (D : Matrix n n α)
     [Invertible A] [Invertible D] [Invertible (fromBlocks A 0 C D)] :
     ⅟(fromBlocks A 0 C D) = fromBlocks (⅟A) 0 (-(⅟D * C * ⅟A)) (⅟D) := by
   let := fromBlocksZero₁₂Invertible A C D
-  convert! (rfl : ⅟(fromBlocks A 0 C D) = _)
+  convert (rfl : ⅟(fromBlocks A 0 C D) = _)
 
 /-- Both diagonal entries of an invertible upper-block-triangular matrix are invertible (by reading
 off the diagonal entries of the inverse). -/
@@ -165,18 +161,22 @@ def fromBlocksZero₁₂InvertibleEquiv (A : Matrix m m α) (C : Matrix n m α) 
   left_inv _ := Subsingleton.elim _ _
   right_inv _ := Subsingleton.elim _ _
 
-/-- An upper block-triangular matrix is invertible iff both elements of its diagonal are.
+/--
+An upper block-triangular matrix is invertible iff both elements of its diagonal are.
 
-This is a propositional form of `Matrix.fromBlocksZero₂₁InvertibleEquiv`. -/
+This is a propositional form of `Matrix.fromBlocksZero₂₁InvertibleEquiv`.
+-/
 @[simp]
 theorem isUnit_fromBlocks_zero₂₁ {A : Matrix m m α} {B : Matrix m n α} {D : Matrix n n α} :
     IsUnit (fromBlocks A B 0 D) ↔ IsUnit A ∧ IsUnit D := by
   simp only [← nonempty_invertible_iff_isUnit, ← nonempty_prod,
     (fromBlocksZero₂₁InvertibleEquiv _ _ _).nonempty_congr]
 
-/-- A lower block-triangular matrix is invertible iff both elements of its diagonal are.
+/--
+A lower block-triangular matrix is invertible iff both elements of its diagonal are.
 
-This is a propositional form of `Matrix.fromBlocksZero₁₂InvertibleEquiv` forms an `iff`. -/
+This is a propositional form of `Matrix.fromBlocksZero₁₂InvertibleEquiv` forms an `iff`.
+-/
 @[simp]
 theorem isUnit_fromBlocks_zero₁₂ {A : Matrix m m α} {C : Matrix n m α} {D : Matrix n n α} :
     IsUnit (fromBlocks A 0 C D) ↔ IsUnit A ∧ IsUnit D := by
@@ -219,13 +219,11 @@ theorem inv_fromBlocks_zero₁₂_of_isUnit_iff (A : Matrix m m α) (C : Matrix 
 
 end Triangular
 
-/-! ### 2×2 block matrices -/
-
+/-! ## 2×2 block matrices -/
 
 section Block
 
-/-! #### General 2×2 block matrices -/
-
+/-! ### General 2×2 block matrices -/
 
 /-- A block matrix is invertible if the bottom right corner and the corresponding Schur complement
 is. -/
@@ -234,7 +232,7 @@ def fromBlocks₂₂Invertible (A : Matrix m m α) (B : Matrix m n α) (C : Matr
     (D : Matrix n n α) [Invertible D] [Invertible (A - B * ⅟D * C)] :
     Invertible (fromBlocks A B C D) := by
   -- factor `fromBlocks` via `fromBlocks_eq_of_invertible₂₂`, and state the inverse we expect
-  convert!
+  convert
     Invertible.copy' _ _
       (fromBlocks (⅟(A - B * ⅟D * C)) (-(⅟(A - B * ⅟D * C) * B * ⅟D))
         (-(⅟D * C * ⅟(A - B * ⅟D * C))) (⅟D + ⅟D * C * ⅟(A - B * ⅟D * C) * B * ⅟D))
@@ -290,7 +288,7 @@ theorem invOf_fromBlocks₁₁_eq (A : Matrix m m α) (B : Matrix m n α) (C : M
       fromBlocks (⅟A + ⅟A * B * ⅟(D - C * ⅟A * B) * C * ⅟A) (-(⅟A * B * ⅟(D - C * ⅟A * B)))
         (-(⅟(D - C * ⅟A * B) * C * ⅟A)) (⅟(D - C * ⅟A * B)) := by
   let := fromBlocks₁₁Invertible A B C D
-  convert! (rfl : ⅟(fromBlocks A B C D) = _)
+  convert (rfl : ⅟(fromBlocks A B C D) = _)
 
 /-- If a block matrix is invertible and so is its bottom left element, then so is the corresponding
 Schur complement. -/
@@ -360,8 +358,7 @@ theorem isUnit_fromBlocks_iff_of_invertible₁₁ {A : Matrix m m α} {B : Matri
 
 end Block
 
-/-! ### Lemmas about `Matrix.det` -/
-
+/-! ## Lemmas about `Matrix.det` -/
 
 section Det
 
@@ -396,7 +393,7 @@ theorem det_fromBlocks_one₂₂ (A : Matrix m m α) (B : Matrix m n α) (C : Ma
   have : Invertible (1 : Matrix n n α) := invertibleOne
   rw [det_fromBlocks₂₂, invOf_one, Matrix.mul_one, det_one, one_mul]
 
-/-- The **Weinstein–Aronszajn identity**. Note the `1` on the LHS is of shape m×m, while the `1` on
+/-- The *Weinstein–Aronszajn identity*. Note the `1` on the LHS is of shape m×m, while the `1` on
 the RHS is of shape n×n. -/
 theorem det_one_add_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
     det (1 + A * B) = det (1 + B * A) :=
@@ -405,7 +402,7 @@ theorem det_one_add_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
       rw [det_fromBlocks_one₂₂, Matrix.neg_mul, sub_neg_eq_add]
     _ = det (1 + B * A) := by rw [det_fromBlocks_one₁₁, Matrix.mul_neg, sub_neg_eq_add]
 
-/-- Alternate statement of the **Weinstein–Aronszajn identity** -/
+/-- Alternate statement of the *Weinstein–Aronszajn identity* -/
 theorem det_mul_add_one_comm (A : Matrix m n α) (B : Matrix n m α) :
     det (A * B + 1) = det (B * A + 1) := by rw [add_comm, det_one_add_mul_comm, add_comm]
 
@@ -414,13 +411,13 @@ theorem det_one_sub_mul_comm (A : Matrix m n α) (B : Matrix n m α) :
   rw [sub_eq_add_neg, ← Matrix.neg_mul, det_one_add_mul_comm, Matrix.mul_neg, ← sub_eq_add_neg]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A special case of the **Matrix determinant lemma** for when `A = I`. -/
+/-- A special case of the *Matrix determinant lemma* for when `A = I`. -/
 theorem det_one_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι] (u v : m → α) :
     det (1 + replicateCol ι u * replicateRow ι v) = 1 + v ⬝ᵥ u := by
   rw [det_one_add_mul_comm, det_unique, Pi.add_apply, Pi.add_apply, Matrix.one_apply_eq,
     Matrix.replicateRow_mul_replicateCol_apply]
 
-/-- The **Matrix determinant lemma**
+/-- The *Matrix determinant lemma*
 
 TODO: show the more general version without `hA : IsUnit A.det` as
 `(A + replicateCol u * replicateRow v).det = A.det + v ⬝ᵥ (adjugate A) *ᵥ u`.
@@ -433,7 +430,7 @@ theorem det_add_replicateCol_mul_replicateRow {ι : Type*} [Unique ι]
   rwa [← Matrix.mul_nonsing_inv_cancel_left A (replicateCol ι u * replicateRow ι v),
     ← Matrix.mul_add, det_mul, ← Matrix.mul_assoc, det_one_add_mul_comm, ← Matrix.mul_assoc]
 
-/-- A generalization of the **Matrix determinant lemma** -/
+/-- A generalization of the *Matrix determinant lemma* -/
 theorem det_add_mul {A : Matrix m m α} (U : Matrix m n α)
     (V : Matrix n m α) (hA : IsUnit A.det) :
     (A + U * V).det = A.det * (1 + V * A⁻¹ * U).det := by

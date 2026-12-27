@@ -5,11 +5,11 @@ Authors: Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Algebra.Order.ToIntervalMod
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent
-public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
 import Mathlib.Algebra.Order.Interval.Set.Group
+import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
 # Akra-Bazzi theorem: the polynomial growth condition
@@ -25,7 +25,6 @@ Our definition requires that the condition hold for any `b ∈ (0,1)`. This is e
 it only for `b = 1 / 2` (or any other particular value in `(0, 1)`). While this could, in principle,
 make it harder to prove that a particular function grows polynomially, this issue does not seem to
 arise in practice.
-
 -/
 
 @[expose] public section
@@ -64,7 +63,7 @@ variable {f : ℝ → ℝ}
 
 lemma eventually_atTop_le {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, f u ≤ c * f x := by
-  obtain ⟨c₁, _, c₂, hc₂, h⟩ := hf b hb
+  obtain ⟨c₁, -, c₂, hc₂, h⟩ := hf b hb
   refine ⟨c₂, hc₂, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).2
@@ -76,7 +75,7 @@ lemma eventually_atTop_le_nat {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPoly
 
 lemma eventually_atTop_ge {b : ℝ} (hb : b ∈ Set.Ioo 0 1) (hf : GrowsPolynomially f) :
     ∃ c > 0, ∀ᶠ x in atTop, ∀ u ∈ Set.Icc (b * x) x, c * f x ≤ f u := by
-  obtain ⟨c₁, hc₁, c₂, _, h⟩ := hf b hb
+  obtain ⟨c₁, hc₁, c₂, -, h⟩ := hf b hb
   refine ⟨c₁, hc₁, ?_⟩
   filter_upwards [h]
   exact fun _ H u hu => (H u hu).1
@@ -140,7 +139,7 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
     rw [← rpow_intCast, logb_rpow (by simp) (by simp), ← neg_le_neg_iff]
     simp only [Int.cast_sub, Int.cast_neg, Int.cast_natCast, Int.cast_one, neg_sub, sub_neg_eq_add]
     calc -logb 2 (x / x₀) ≤ ⌈-logb 2 (x / x₀)⌉₊ := Nat.le_ceil (-logb 2 (x / x₀))
-         _ ≤ _ := by rw [add_comm]; exact_mod_cast Nat.ceil_le_floor_add_one _
+         _ ≤ _ := by rw [add_comm]; exact mod_cast Nat.ceil_le_floor_add_one _
   case ub =>
     rw [← div_le_iff₀ x₀_pos]
     refine (logb_le_logb (b := 2) (by simp) (by positivity)
@@ -152,11 +151,11 @@ lemma eventually_zero_of_frequently_zero (hf : GrowsPolynomially f) (hf' : ∃�
       refine logb_nonpos (by simp) (by positivity) ?_
       rw [div_le_one x₀_pos]
       exact le_of_max_le_left hx₀_ge
-    exact_mod_cast Nat.floor_le this
+    exact mod_cast Nat.floor_le this
 
 lemma eventually_atTop_nonneg_or_nonpos (hf : GrowsPolynomially f) :
     (∀ᶠ x in atTop, 0 ≤ f x) ∨ (∀ᶠ x in atTop, f x ≤ 0) := by
-  obtain ⟨c₁, _, c₂, _, h⟩ := hf (1 / 2) (by norm_num)
+  obtain ⟨c₁, -, c₂, -, h⟩ := hf (1 / 2) (by norm_num)
   match lt_trichotomy c₁ c₂ with
   | .inl hlt => -- c₁ < c₂
     left
@@ -335,7 +334,7 @@ protected lemma GrowsPolynomially.add {f g : ℝ → ℝ} (hf : GrowsPolynomiall
   have hf := hf b hb
   have hg := hg b hb
   obtain ⟨c₁, hc₁_mem, c₂, hc₂_mem, hf⟩ := hf
-  obtain ⟨c₃, hc₃_mem, c₄, _, hg⟩ := hg
+  obtain ⟨c₃, hc₃_mem, c₄, -, hg⟩ := hg
   refine ⟨min c₁ c₃, by change 0 < min c₁ c₃; positivity, ?_⟩
   refine ⟨max c₂ c₄, by change 0 < max c₂ c₄; positivity, ?_⟩
   filter_upwards [hf, hg,

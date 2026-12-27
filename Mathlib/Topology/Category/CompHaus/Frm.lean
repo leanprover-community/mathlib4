@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Order.Category.Frm
 public import Mathlib.Topology.Category.CompHaus.Basic
-public import Mathlib.Topology.Sets.Opens
 
 /-! # The forgetful functor from `TopCatᵒᵖ` to `Frm` -/
 
@@ -26,5 +25,5 @@ def topCatOpToFrm : TopCatᵒᵖ ⥤ Frm where
 -- Note, `CompHaus` is too strong. We only need `T0Space`.
 instance CompHausOpToFrame.faithful : (compHausToTop.op ⋙ topCatOpToFrm.{u}).Faithful :=
   ⟨fun {X _ _ _} h =>  Quiver.Hom.unop_inj <| ConcreteCategory.ext <|
-    Opens.comap_injective (β := (unop X).toTop) <| FrameHom.ext <|
+    Opens.comap_injective (Y := (unop X).toTop) <| FrameHom.ext <|
       CategoryTheory.congr_fun h⟩

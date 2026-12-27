@@ -5,7 +5,6 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Order.Category.Frm
 public import Mathlib.Topology.Category.CompHaus.Frm
 
 /-!
@@ -16,11 +15,9 @@ This file defines `Locale`, the category of locales. This is the opposite of the
 
 @[expose] public section
 
-
 universe u
 
 open CategoryTheory Opposite Order TopologicalSpace
-
 
 /-- The category of locales. -/
 def Locale :=

@@ -8,14 +8,15 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 /-!
-
 # Dual submodule with respect to a bilinear form.
 
 ## Main definitions and results
-- `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
-- `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
+
+* `BilinForm.dualSubmodule`: The dual submodule with respect to a bilinear form.
+* `BilinForm.dualSubmodule_span_of_basis`: The dual of a lattice is spanned by the dual basis.
 
 ## TODO
+
 Properly develop the material in the context of lattices.
 -/
 
@@ -39,7 +40,7 @@ def dualSubmodule (N : Submodule R M) : Submodule R M where
   add_mem' {a b} ha hb y hy := by simpa using add_mem (ha y hy) (hb y hy)
   zero_mem' y _ := by rw [B.zero_left]; exact zero_mem _
   smul_mem' r a ha y hy := by
-    convert! (1 : Submodule R S).smul_mem r (ha y hy)
+    convert (1 : Submodule R S).smul_mem r (ha y hy)
     rw [← IsScalarTower.algebraMap_smul S r a]
     simp only [algebraMap_smul, map_smul_of_tower, LinearMap.smul_apply]
 
@@ -108,7 +109,7 @@ lemma dualSubmodule_span_of_basis {ι} [Finite ι] [DecidableEq ι]
     apply Submodule.smul_mem
     exact Submodule.subset_span ⟨_, rfl⟩
   · rw [Submodule.span_le]
-    rintro _ ⟨i, rfl⟩ y hy
+    rintro - ⟨i, rfl⟩ y hy
     obtain ⟨f, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hy
     simp only [map_sum]
     apply sum_mem

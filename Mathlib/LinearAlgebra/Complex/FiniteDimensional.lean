@@ -5,11 +5,11 @@ Authors: Alexander Bentkamp, Sébastien Gouëzel, Eric Wieser
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Analysis.Complex.Cardinality
 public import Mathlib.LinearAlgebra.Complex.Module
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Order.Interval.Set.Infinite
+
+import Mathlib.Order.Interval.Set.Infinite
 
 /-!
 # Complex number as a finite-dimensional vector space over `ℝ`
@@ -52,7 +52,7 @@ theorem rank_real_of_complex (E : Type*) [AddCommGroup E] [Module ℂ E] :
     Module.rank ℝ E = 2 * Module.rank ℂ E :=
   Cardinal.lift_inj.{_, 0}.1 <| by
     rw [← lift_rank_mul_lift_rank ℝ ℂ E, Complex.rank_real_complex']
-    simp only [Cardinal.lift_id']
+    simp
 
 theorem finrank_real_of_complex (E : Type*) [AddCommGroup E] [Module ℂ E] :
     Module.finrank ℝ E = 2 * Module.finrank ℂ E := by

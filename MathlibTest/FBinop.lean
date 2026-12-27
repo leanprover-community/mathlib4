@@ -1,8 +1,11 @@
 module
-import Mathlib.Tactic.FBinop
-import Mathlib.Data.Set.Prod
+import Mathlib.Basic.SetLike.Basic
 import Mathlib.Data.Finset.Prod
-import Mathlib.Data.SetLike.Basic
+import Mathlib.Data.Set.Prod
+import Mathlib.Tactic.FBinop
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 private axiom test_sorry : ∀ {α}, α
 universe u v w

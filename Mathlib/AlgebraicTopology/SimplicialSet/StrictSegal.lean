@@ -5,7 +5,6 @@ Authors: Mario Carneiro, Emily Riehl, Joël Riou, Johan Commelin, Nick Ward
 -/
 module
 
-public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import Mathlib.AlgebraicTopology.SimplicialSet.Path
 
 /-!
@@ -22,7 +21,6 @@ the nerve of its homotopy category.
 
 `StrictSegal` simplicial sets have an important property of being 2-coskeletal which is proven
 in `Mathlib/AlgebraicTopology/SimplicialSet/Coskeletal.lean`.
-
 -/
 
 @[expose] public section
@@ -82,7 +80,7 @@ lemma IsStrictSegal.hom_ext {Y : SSet.Truncated.{u} (n + 1)} [Y.IsStrictSegal]
     {f g : X ⟶ Y} (h : ∀ (x : X _⦋1⦌ₙ₊₁), f.app _ x = g.app _ x) : f = g := by
   ext ⟨⟨m, hm⟩⟩ x
   induction m using SimplexCategory.rec with | _ m
-  obtain _ | m := m
+  obtain - | m := m
   · have fac := δ_comp_σ_self (i := (0 : Fin 1))
     dsimp at fac
     simpa [← NatTrans.naturality_apply,
@@ -168,7 +166,7 @@ theorem spineToSimplex_interval (f : Path X m) (j l : ℕ) (hjl : j + l ≤ m) :
   apply sx.spineInjective l
   dsimp only [spineEquiv, Equiv.coe_fn_mk]
   rw [spine_spineToSimplex_apply]
-  convert! spine_map_subinterval X m h j l hjl <| sx.spineToSimplex m h f
+  convert spine_map_subinterval X m h j l hjl <| sx.spineToSimplex m h f
   exact sx.spine_spineToSimplex_apply m h f |>.symm
 
 theorem spineToSimplex_edge (f : Path X m) (j l : ℕ) (hjl : j + l ≤ m) :

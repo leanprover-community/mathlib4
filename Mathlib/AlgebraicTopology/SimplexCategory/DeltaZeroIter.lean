@@ -12,7 +12,6 @@ public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 
 This file introduces morphisms `δ₀Iter i` and `σ₀Iter i` in the simplex category:
 they are obtained as the `i`th iteration of `δ 0` or `σ 0`.
-
 -/
 
 @[expose] public section
@@ -107,7 +106,7 @@ lemma δ₀Iter_σ' (i : ℕ) {n m : ℕ} (j : Fin (m + 1))
     obtain rfl : j = j' := by lia
     simp
   | succ i hi =>
-    obtain _ | m := m
+    obtain - | m := m
     · grind
     · obtain ⟨j, rfl⟩ := j.eq_succ_of_ne_zero
         (by rintro rfl; dsimp at hj'; lia)
@@ -174,7 +173,7 @@ lemma σ₀Iter_succ (i : ℕ) {n m : ℕ} (h : n + (i + 1) = m) :
     `∀ h, (σ₀Iter i _) k ≤ Fin.castSucc 0 → predAbove 0 … = ….castPred _`, and
     `σ₀Iter_coe_eq_of_lt` giving `↑((σ₀Iter i _) k) = 0` — but will not derive the
     `Fin`-level antecedent `(σ₀Iter i _) k ≤ Fin.castSucc 0` from those `val` facts. Note
-    `= Fin.lt_def` does *not* help here, and neither does `(splitImp := true)`. -/
+    `= Fin.lt_def` does _not_ help here, and neither does `(splitImp := true)`. -/
     obtain hk | rfl := hk.lt_or_eq
     · grind [Fin.predAbove_of_le_castSucc, Fin.coe_castPred, σ₀Iter_coe_eq_of_lt, = Fin.le_def]
     · grind [Fin.predAbove_of_le_castSucc, Fin.coe_castPred, σ₀Iter_coe_eq_of_ge, tsub_self,

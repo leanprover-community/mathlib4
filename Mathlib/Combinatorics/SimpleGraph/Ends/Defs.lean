@@ -5,9 +5,10 @@ Authors: Anand Rao, Rémi Bottinelli
 -/
 module
 
-public import Mathlib.Basic.Finite.Set
 public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+import Mathlib.Basic.Finite.Set
 
 /-!
 # Ends
@@ -17,7 +18,6 @@ assigning, to each finite set of vertices, the connected components of its compl
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -177,7 +177,7 @@ theorem hom_eq_iff_not_disjoint (C : G.ComponentCompl L) (h : K ⊆ L) (D : G.Co
     refine C.ind fun x xnL => ?_
     exact ⟨x, ⟨xnL, rfl⟩, ⟨fun xK => xnL (h xK), rfl⟩⟩
   · refine C.ind fun x xnL => ?_
-    rintro ⟨x, ⟨_, e₁⟩, _, rfl⟩
+    rintro ⟨x, ⟨_, e₁⟩, -, rfl⟩
     rw [← e₁]
     rfl
 

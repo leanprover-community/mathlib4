@@ -6,8 +6,9 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.Algebra.Basic
-public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Algebra.Polynomial.EraseLead
+
+import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # Denominators of evaluation of polynomials at ratios
@@ -19,7 +20,6 @@ the image of the homomorphism `i`.
 -/
 
 @[expose] public section
-
 
 open Polynomial
 
@@ -43,7 +43,7 @@ def DenomsClearable (a b : R) (N : ℕ) (f : R[X]) (i : R →+* K) : Prop :=
 
 theorem denomsClearable_zero (N : ℕ) (a : R) (bu : bi * i b = 1) : DenomsClearable a b N 0 i :=
   ⟨0, bi, bu, by
-    simp only [eval_zero, map_zero, mul_zero, Polynomial.map_zero]⟩
+    simp⟩
 
 theorem denomsClearable_C_mul_X_pow {N : ℕ} (a : R) (bu : bi * i b = 1) {n : ℕ} (r : R)
     (nN : n ≤ N) : DenomsClearable a b N (C r * X ^ n) i := by

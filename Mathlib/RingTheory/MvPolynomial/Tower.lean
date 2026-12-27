@@ -5,8 +5,9 @@ Authors: Yuyang Zhao
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.MvPolynomial.Eval
+
+import Mathlib.Algebra.Algebra.Subalgebra.Tower
 
 /-!
 # Algebra towers for multivariate polynomial
@@ -21,7 +22,6 @@ When you update this file, you can also try to make a corresponding update in
 -/
 
 public section
-
 
 variable (R A B : Type*) {σ : Type*}
 
@@ -80,7 +80,7 @@ variable {R A} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
 @[simp]
 theorem mvPolynomial_aeval_coe (S : Subalgebra R A) (x : σ → S) (p : MvPolynomial σ R) :
-    aeval (fun i => (x i : A)) p = aeval x p := by convert! aeval_algebraMap_apply A x p
+    aeval (fun i => (x i : A)) p = aeval x p := aeval_algebraMap_apply A x p
 
 end CommSemiring
 

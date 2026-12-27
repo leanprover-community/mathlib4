@@ -19,6 +19,8 @@ public import Mathlib.GroupTheory.Submonoid.Center
 public import Mathlib.GroupTheory.Subsemigroup.Centralizer
 public import Mathlib.RingTheory.NonUnitalSubsemiring.Defs
 
+import Mathlib.Order.CompleteLattice.Finset
+
 /-!
 # Bundled non-unital subsemirings
 
@@ -27,7 +29,6 @@ We define the `CompleteLattice` structure, and non-unital subsemiring
 -/
 
 @[expose] public section
-
 
 universe u v w
 
@@ -132,7 +133,7 @@ open NonUnitalSubsemiring
 variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T] (f : R →ₙ+* S)
 
 /-- The range of a non-unital ring homomorphism is a non-unital subsemiring.
-See note [range copy pattern]. -/
+See {library_note}`range copy pattern`. -/
 def srange : NonUnitalSubsemiring S :=
   ((⊤ : NonUnitalSubsemiring R).map (f : R →ₙ+* S)).copy (Set.range f) Set.image_univ.symm
 
@@ -140,8 +141,11 @@ def srange : NonUnitalSubsemiring S :=
 theorem coe_srange : (srange f : Set S) = Set.range f :=
   rfl
 
-@[simp]
 theorem mem_srange {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ ∃ x, f x = y :=
+  Iff.rfl
+
+@[simp]
+theorem mem_srange' {f : R →ₙ+* S} {y : S} : y ∈ srange f ↔ y ∈ Set.range ⇑f :=
   Iff.rfl
 
 theorem srange_eq_map : srange f = (⊤ : NonUnitalSubsemiring R).map f := by
@@ -236,9 +240,11 @@ instance center.instNonUnitalCommSemiring : NonUnitalCommSemiring (center R) :=
   { Subsemigroup.center.commSemigroup,
     NonUnitalSubsemiringClass.toNonUnitalNonAssocSemiring (center R) with }
 
-/-- A point-free means of proving membership in the center, for a non-associative ring.
+/--
+A point-free means of proving membership in the center, for a non-associative ring.
 
-This can be helpful when working with types that have ext lemmas for `R →+ R`. -/
+This can be helpful when working with types that have ext lemmas for `R →+ R`.
+-/
 lemma _root_.Set.mem_center_iff_addMonoidHom (a : R) :
     a ∈ Set.center R ↔
       AddMonoidHom.mulLeft a = .mulRight a ∧
@@ -351,7 +357,7 @@ theorem mem_closure {x : R} {s : Set R} :
 @[simp, aesop safe 20 (rule_sets := [SetLike])]
 theorem subset_closure {s : Set R} : s ⊆ closure s := fun _ hx => mem_closure.2 fun _ hS => hS hx
 
-@[aesop 80% (rule_sets := [SetLike])]
+@[aesop 80% (rule_sets := [SetLike]), membership .]
 theorem mem_closure_of_mem {s : Set R} {x : R} (hx : x ∈ s) : x ∈ closure s := subset_closure hx
 
 theorem notMem_of_notMem_closure {s : Set R} {P : R} (hP : P ∉ closure s) : P ∉ s := fun h =>
@@ -384,15 +390,6 @@ theorem isMulCommutative_closure {R : Type*} [NonUnitalSemiring R] {s : Set R}
   .of_setLike_mul_comm fun _ h₁ _ h₂ ↦
     Set.centralizer_centralizer_comm_of_comm hcomm _ (this h₁) _ (this h₂)
 
-open scoped IsMulCommutative in
-/-- If all the elements of a set `s` commute, then `closure s` is a non-unital commutative
-semiring. -/
-@[deprecated isMulCommutative_closure +typeChanged (since := "2026-03-11")]
-abbrev closureNonUnitalCommSemiringOfComm {R : Type*} [NonUnitalSemiring R] {s : Set R}
-    (hcomm : s.Pairwise Commute) : NonUnitalCommSemiring (closure s) :=
-  have := isMulCommutative_closure hcomm
-  inferInstance
-
 instance instIsMulCommutative_closure {S R : Type*} [NonUnitalSemiring R]
     [SetLike S R] [MulMemClass S R] (s : S) [IsMulCommutative s] :
     IsMulCommutative (closure (s : Set R)) :=
@@ -402,7 +399,7 @@ variable [NonUnitalNonAssocSemiring S]
 
 theorem mem_map_equiv {f : R ≃+* S} {K : NonUnitalSubsemiring R} {x : S} :
     x ∈ K.map (f : R →ₙ+* S) ↔ f.symm x ∈ K := by
-  convert! @Set.mem_image_equiv _ _ (↑K) f.toEquiv x
+  exact @Set.mem_image_equiv _ _ (↑K) f.toEquiv x
 
 theorem map_equiv_eq_comap_symm (f : R ≃+* S) (K : NonUnitalSubsemiring R) :
     K.map (f : R →ₙ+* S) = K.comap f.symm :=
@@ -473,17 +470,17 @@ theorem closure_addSubmonoid_closure {s : Set R} :
   refine (Subsemigroup.mem_closure.mp hy) H.toSubsemigroup fun z hz => ?_
   exact (AddSubmonoid.mem_closure.mp hz) H.toAddSubmonoid fun w hw => J hw
 
-/-- An induction principle for closure membership. If `p` holds for `0`, `1`, and all elements
-of `s`, and is preserved under addition and multiplication, then `p` holds for all elements
+/-- An induction principle for closure membership. If `motive` holds for `0`, `1`, and all elements
+of `s`, and is preserved under addition and multiplication, then `motive` holds for all elements
 of the closure of `s`. -/
 @[elab_as_elim]
-theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_closure hx)) (zero : p 0 (zero_mem _))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    {x} (hx : x ∈ closure s) : p x hx :=
+theorem closure_induction {s : Set R} {motive : (x : R) → x ∈ closure s → Prop}
+    (mem : ∀ x hx, motive x (subset_closure hx)) (zero : motive 0 (zero_mem _))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    {x} (hx : x ∈ closure s) : motive x hx :=
   let K : NonUnitalSubsemiring R :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, mul _ _ _ _ hpx hpy⟩
       add_mem' := fun ⟨_, hpx⟩ ⟨_, hpy⟩ ↦ ⟨_, add _ _ _ _ hpx hpy⟩
       zero_mem' := ⟨_, zero⟩ }
@@ -491,18 +488,23 @@ theorem closure_induction {s : Set R} {p : (x : R) → x ∈ closure s → Prop}
 
 /-- An induction principle for closure membership for predicates with two arguments. -/
 @[elab_as_elim]
-theorem closure_induction₂ {s : Set R} {p : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
-    (mem_mem : ∀ (x) (hx : x ∈ s) (y) (hy : y ∈ s), p x y (subset_closure hx) (subset_closure hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
+theorem closure_induction₂ {s : Set R} {motive : (x y : R) → x ∈ closure s → y ∈ closure s → Prop}
+    (mem : ∀ x hx y hy, motive x y (subset_closure hx) (subset_closure hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+    (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
     {x y : R} (hx : x ∈ closure s) (hy : y ∈ closure s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using closure_induction with
   | mem z hz => induction hx using closure_induction with
-    | mem _ h => exact mem_mem _ h _ hz
+    | mem _ h => exact mem _ h _ hz
     | zero => exact zero_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
@@ -649,6 +651,11 @@ theorem coe_sSup_of_directedOn {S : Set (NonUnitalSubsemiring R)} (Sne : S.Nonem
     (hS : DirectedOn (· ≤ ·) S) : (↑(sSup S) : Set R) = ⋃ s ∈ S, ↑s :=
   Set.ext fun x => by simp [mem_sSup_of_directedOn Sne hS]
 
+theorem coe_iSup_eq_iUnion_finset_coe_biSup {ι : Type*} (S : ι → NonUnitalSubsemiring R) :
+    ((⨆ i, S i : NonUnitalSubsemiring R) : Set R) =
+      ⋃ s : Finset ι, (⨆ i ∈ s, S i : NonUnitalSubsemiring R) := by
+  rw [iSup_eq_iSup_finset, coe_iSup_of_directed <| Monotone.directed_le fun _ _ ↦ biSup_mono]
+
 theorem isMulCommutative_iSup {ι : Sort*} [Nonempty ι]
     {S : ι → NonUnitalSubsemiring R} [hS : ∀ i, IsMulCommutative (S i)]
     (dir : Directed (· ≤ ·) S) : IsMulCommutative (⨆ i, S i : NonUnitalSubsemiring R) := by
@@ -677,10 +684,12 @@ variable [NonUnitalNonAssocSemiring S] [NonUnitalNonAssocSemiring T]
 
 open NonUnitalSubsemiringClass NonUnitalSubsemiring
 
-/-- Restriction of a non-unital ring homomorphism to its range interpreted as a
+/--
+Restriction of a non-unital ring homomorphism to its range interpreted as a
 non-unital subsemiring.
 
-This is the bundled version of `Set.rangeFactorization`. -/
+This is the bundled version of `Set.rangeFactorization`.
+-/
 def srangeRestrict (f : R →ₙ+* S) : R →ₙ+* srange f :=
   codRestrict f (srange f) (mem_srange_self f)
 

@@ -6,7 +6,8 @@ Authors: Fox Thomson
 module
 
 public import Mathlib.Computability.Language
-public import Mathlib.Tactic.AdaptationNote
+
+import Mathlib.Tactic.AdaptationNote
 
 /-!
 # Regular Expressions
@@ -90,7 +91,8 @@ theorem plus_def (P Q : RegularExpression α) : plus P Q = P + Q :=
 theorem comp_def (P Q : RegularExpression α) : comp P Q = P * Q :=
   rfl
 
-/-- `matches' P` provides a language which contains all strings that `P` matches.
+/--
+`matches' P` provides a language which contains all strings that `P` matches.
 
 Not named `matches` since that is a reserved word.
 -/
@@ -187,7 +189,7 @@ theorem one_rmatch_iff (x : List α) : rmatch 1 x ↔ x = [] := by
   induction x <;> simp [rmatch, matchEpsilon, *]
 
 theorem char_rmatch_iff (a : α) (x : List α) : rmatch (char a) x ↔ x = [a] := by
-  rcases x with - | ⟨_, x⟩
+  rcases x with - | ⟨-, x⟩
   · exact of_decide_eq_true rfl
   · rcases x with - | ⟨head, tail⟩
     · rw [rmatch, deriv, List.singleton_inj]
@@ -237,7 +239,7 @@ theorem mul_rmatch_iff (P Q : RegularExpression α) (x : List α) :
           rw [List.cons_append, List.cons_eq_cons] at h
           refine ⟨t, u, h.2, ?_, hQ⟩
           rw [rmatch] at hP
-          convert! hP
+          convert hP
           exact h.1
     · rw [ih]
       constructor <;> rintro ⟨t, u, h, hP, hQ⟩
@@ -247,7 +249,7 @@ theorem mul_rmatch_iff (P Q : RegularExpression α) (x : List α) :
         · rw [List.cons_append, List.cons_eq_cons] at h
           refine ⟨t, u, h.2, ?_, hQ⟩
           rw [rmatch] at hP
-          convert! hP
+          convert hP
           exact h.1
 
 theorem star_rmatch_iff (P : RegularExpression α) :
@@ -289,7 +291,7 @@ theorem star_rmatch_iff (P : RegularExpression α) :
           refine ⟨t, U.flatten, hsum.2, ?_, ?_⟩
           · specialize helem (b :: t) (by simp)
             rw [rmatch] at helem
-            convert! helem.2
+            convert helem.2
             exact hsum.1
           · grind
   termination_by t => (P, t.length)

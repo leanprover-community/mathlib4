@@ -5,8 +5,6 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.RingTheory.Extension.Cotangent.Basic
-public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 public import Mathlib.RingTheory.Extension.Cotangent.LocalizationAway
 
 /-!
@@ -21,7 +19,7 @@ free on the images of the relations of `P'`.
 
 ## References
 
-- https://stacks.math.columbia.edu/tag/07CF
+* https://stacks.math.columbia.edu/tag/07CF
 -/
 
 open scoped Pointwise
@@ -63,10 +61,12 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The map `R[X₁, ..., Xₙ] → S` factors via `T`, because the `bᵢ` are in `I`. -/
 def hom : D.T →ₐ[R] S := Ideal.Quotient.liftₐ _ (aeval P.val) <| by
-  simp_rw [← RingHom.mem_ker, ← IsConcreteLE.le_iff, Ideal.span_le, Set.range_subset_iff]
+  rw [← AlgHom.coe_toRingHom (aeval P.val)]
+  simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le, Set.range_subset_iff]
   intro i
   simpa only [Generators.toExtension_Ring, Generators.toExtension_commRing, Function.comp_apply,
-    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply] using (D.f _).property
+    SetLike.mem_coe, RingHom.mem_ker, ← P.algebraMap_apply, AlgHom.coe_toRingHom]
+    using (D.f _).property
 
 instance : Algebra D.T S := D.hom.toAlgebra
 
@@ -89,7 +89,7 @@ set_option backward.isDefEq.respectTransparency false in
 instance : IsLocalization.Away D.gbar S := by
   refine .of_surjective_of_isScalarTower (n := 1) ?_ ?_ _ ?_ (by simpa using! D.hg)
   · refine .of_comp (g := algebraMap P.Ring D.T) ?_
-    convert! P.algebraMap_surjective
+    convert P.algebraMap_surjective
     ext x
     exact (IsScalarTower.algebraMap_apply _ D.T S x).symm
   · simp [T, Ideal.Quotient.mk_surjective]
@@ -141,11 +141,11 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 lemma tensorCotangentHom_tmul (x : D.presLeft.toExtension.ker) :
     D.tensorCotangentHom (1 ⊗ₜ[D.T] Extension.Cotangent.mk x) =
-      .mk ⟨x.val, D.ker_presLeft_le x.2⟩ := by
+      .mk ⟨x.val, D.ker_presLeft_le x.property⟩ := by
   simp_rw +instances [tensorCotangentHom, LinearMap.liftBaseChange_tmul, one_smul, presLeft,
     Extension.Cotangent.map_mk, Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom,
-    toAlgHom_fhom, AlgHom.toRingHom_eq_coe, AlgHom.id_toRingHom, toExtension_Ring,
-    toExtension_commRing, toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
+    toAlgHom_fhom, AlgHom.toRingHom_id, toExtension_Ring, toExtension_commRing,
+    toExtension_algebra₂, Presentation.naive_toGenerators, RingHom.id_apply]
 
 /-- The backwards direction of the isomorphism `S ⊗[T] J/J² ≃ₗ[S] I/I²`. -/
 def tensorCotangentInv : P.toExtension.Cotangent →ₗ[S] S ⊗[D.T] D.presLeft.toExtension.Cotangent :=
@@ -315,7 +315,7 @@ lemma basis_apply [Nontrivial S] (r : Unit ⊕ σ) :
   · rw [basis_inr, cotangentEquivProd_symm_apply, cotangentCompLocalizationAwayEquiv_symm_inl,
       basisLeft, Module.Basis.map_apply, tensorCotangentEquiv_symm_apply,
       LinearMap.liftBaseChange_tmul, one_smul, Extension.Cotangent.map_mk]
-    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom, AlgHom.toRingHom_eq_coe]
+    simp only [Extension.Hom.toAlgHom_apply, Hom.toExtensionHom_toRingHom]
     congr! 2 with x
     simp [pres, Presentation.comp_relation_inr, kerGen, presLeft, Generators.toComp_toAlgHom]
     rfl
@@ -380,7 +380,7 @@ public lemma exists_presentation_of_basis_cotangent [Algebra.FinitePresentation 
   have hJfg : P.ker.FG := by
     rw [P.ker_eq_ker_aeval_val]
     apply FinitePresentation.ker_fG_of_surjective
-    convert! P.algebraMap_surjective
+    convert P.algebraMap_surjective
     simp [P.algebraMap_eq]
   have hJ : J ≤ P.ker := by simp [J, Ideal.span_le, Set.range_subset_iff]
   suffices hJ : P.ker ≤ J ⊔ P.ker • P.ker by

@@ -1,4 +1,11 @@
-import Mathlib.Tactic.CategoryTheory.Reassoc
+module
+
+public import Mathlib.Tactic.CategoryTheory.Reassoc
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+@[expose] public section
 
 set_option linter.tacticCheckInstances true
 
@@ -14,7 +21,6 @@ variable {C : Type u} [Category.{v} C]
 @[reassoc]
 lemma clean_lem {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : X ⟶ Z) (w : f ≫ g = h) :
     f ≫ g = h := w
-
 
 /-! a semireducible alias used for `.implicit`-ill-typed equation -/
 

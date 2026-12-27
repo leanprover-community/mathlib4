@@ -5,9 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
-public import Mathlib.CategoryTheory.Sites.LocallySurjective
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 
 /-!
 # Change of sheaf of rings
@@ -15,7 +14,6 @@ public import Mathlib.CategoryTheory.Sites.LocallySurjective
 In this file, we define the restriction of scalars functor
 `restrictScalars α : SheafOfModules.{v} R' ⥤ SheafOfModules.{v} R`
 attached to a morphism of sheaves of rings `α : R ⟶ R'`.
-
 -/
 
 @[expose] public section

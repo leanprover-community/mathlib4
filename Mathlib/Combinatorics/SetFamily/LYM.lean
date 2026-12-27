@@ -5,12 +5,15 @@ Authors: Bhavik Mehta, Alena Gusakov, Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Field.Rat
-public import Mathlib.Algebra.Order.Ring.NNRat
-public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Combinatorics.SetFamily.Shadow
-public import Mathlib.Data.Nat.Cast.Order.Ring
+
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Order.Nonneg.Ring
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import Mathlib.Data.NNRat.Defs
+import Mathlib.Data.Nat.Cast.Order.Ring
 
 /-!
 # Lubell-Yamamoto-Meshalkin inequality and Sperner's theorem
@@ -61,7 +64,7 @@ namespace Finset
 section LocalLYM
 variable [DecidableEq α] [Fintype α] {𝒜 : Finset (Finset α)} {r : ℕ}
 
-/-- The downward **local LYM inequality**, with cancelled denominators. `𝒜` takes up less of `α^(r)`
+/-- The downward *local LYM inequality*, with cancelled denominators. `𝒜` takes up less of `α^(r)`
 (the finsets of card `r`) than `∂𝒜` takes up of `α^(r - 1)`. -/
 theorem local_lubell_yamamoto_meshalkin_inequality_mul (h𝒜 : (𝒜 : Set (Finset α)).Sized r) :
     #𝒜 * r ≤ #(∂ 𝒜) * (Fintype.card α - r + 1) := by
@@ -88,7 +91,7 @@ theorem local_lubell_yamamoto_meshalkin_inequality_mul (h𝒜 : (𝒜 : Set (Fin
 @[inherit_doc local_lubell_yamamoto_meshalkin_inequality_mul]
 alias card_mul_le_card_shadow_mul := local_lubell_yamamoto_meshalkin_inequality_mul
 
-/-- The downward **local LYM inequality**. `𝒜` takes up less of `α^(r)` (the finsets of card `r`)
+/-- The downward *local LYM inequality*. `𝒜` takes up less of `α^(r)` (the finsets of card `r`)
 than `∂𝒜` takes up of `α^(r - 1)`. -/
 theorem local_lubell_yamamoto_meshalkin_inequality_div (hr : r ≠ 0)
     (h𝒜 : (𝒜 : Set (Finset α)).Sized r) : (#𝒜 : 𝕜) / (Fintype.card α).choose r
@@ -102,7 +105,7 @@ theorem local_lubell_yamamoto_meshalkin_inequality_div (hr : r ≠ 0)
     · exact (hr rfl).elim
     rw [tsub_add_eq_add_tsub hr', add_tsub_add_eq_tsub_right] at h𝒜
     apply le_of_mul_le_mul_right _ (pos_iff_ne_zero.2 hr)
-    convert! Nat.mul_le_mul_right ((Fintype.card α).choose r) h𝒜 using 1
+    convert Nat.mul_le_mul_right ((Fintype.card α).choose r) h𝒜 using 1
     · simpa [mul_assoc, Nat.choose_succ_right_eq] using Or.inl (mul_comm _ _)
     · simp only [mul_assoc, choose_succ_right_eq, mul_eq_mul_left_iff]
       exact Or.inl (mul_comm _ _)
@@ -165,7 +168,7 @@ theorem IsAntichain.disjoint_slice_shadow_falling {m n : ℕ}
     (h𝒜 : IsAntichain (· ⊆ ·) (𝒜 : Set (Finset α))) : Disjoint (𝒜 # m) (∂ (falling n 𝒜)) :=
   disjoint_right.2 fun s h₁ h₂ => by
     simp_rw [mem_shadow_iff, mem_falling] at h₁
-    obtain ⟨s, ⟨⟨t, ht, hst⟩, _⟩, a, ha, rfl⟩ := h₁
+    obtain ⟨s, ⟨⟨t, ht, hst⟩, -⟩, a, ha, rfl⟩ := h₁
     refine h𝒜 (slice_subset h₂) ht ?_ ((erase_subset _ _).trans hst)
     rintro rfl
     exact notMem_erase _ _ (hst ha)
@@ -194,7 +197,7 @@ end Falling
 
 variable [Fintype α] {𝒜 : Finset (Finset α)}
 
-/-- The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
+/-- The *Lubell-Yamamoto-Meshalkin inequality*, also known as the *LYM inequality*.
 
 If `𝒜` is an antichain, then the sum of the proportion of elements it takes from each layer is less
 than `1`. -/
@@ -213,7 +216,7 @@ theorem lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
 @[inherit_doc lubell_yamamoto_meshalkin_inequality_sum_card_div_choose]
 alias sum_card_slice_div_choose_le_one := lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
 
-/-- The **Lubell-Yamamoto-Meshalkin inequality**, also known as the **LYM inequality**.
+/-- The *Lubell-Yamamoto-Meshalkin inequality*, also known as the *LYM inequality*.
 
 If `𝒜` is an antichain, then the sum of `(#α.choose #s)⁻¹` over `s ∈ 𝒜` is less than `1`. -/
 theorem lubell_yamamoto_meshalkin_inequality_sum_inv_choose
@@ -229,7 +232,7 @@ theorem lubell_yamamoto_meshalkin_inequality_sum_inv_choose
 
 /-! ### Sperner's theorem -/
 
-/-- **Sperner's theorem**. The size of an antichain in `Finset α` is bounded by the size of the
+/-- *Sperner's theorem*. The size of an antichain in `Finset α` is bounded by the size of the
 maximal layer in `Finset α`. This precisely means that `Finset α` is a Sperner order. -/
 theorem _root_.IsAntichain.sperner (h𝒜 : IsAntichain (· ⊆ ·) (SetLike.coe 𝒜)) :
     #𝒜 ≤ (Fintype.card α).choose (Fintype.card α / 2) := by

@@ -5,6 +5,7 @@ Authors: Alex Kontorovich, Heather Macbeth, Marc Masdeu
 -/
 module
 
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
 public import Mathlib.Analysis.Complex.Basic
 
 /-!
@@ -38,7 +39,7 @@ attribute [coe] UpperHalfPlane.coe
 instance : CoeOut ℍ ℂ := ⟨UpperHalfPlane.coe⟩
 
 /-- Define `I := √-1` as an element of the upper half plane. -/
-def I : ℍ := ⟨Complex.I, by simp⟩
+protected def I : ℍ := ⟨Complex.I, by simp⟩
 
 /-- Define the cube root of unity `ρ := (-1 + √-3) / 2` as an element of the upper half plane. -/
 def ρ : ℍ := ⟨⟨-1 / 2, Real.sqrt 3 / 2⟩, by positivity⟩
@@ -59,7 +60,7 @@ instance canLift : CanLift ℂ ℍ ((↑) : ℍ → ℂ) fun z => 0 < z.im where
   prf z hz := ⟨⟨z, hz⟩, rfl⟩
 
 protected theorem «forall» {P : ℍ → Prop} : (∀ z, P z) ↔ ∀ z hz, P ⟨z, hz⟩ :=
-  ⟨fun h z hz ↦ h ⟨z, hz⟩, fun h z ↦ h z.1 z.2⟩
+  ⟨fun h z hz ↦ h ⟨z, hz⟩, fun h z ↦ h z.coe z.coe_im_pos⟩
 
 protected theorem «exists» {P : ℍ → Prop} : (∃ z, P z) ↔ ∃ z hz, P ⟨z, hz⟩ :=
   ⟨fun ⟨⟨z, hz⟩, hP⟩ ↦ ⟨z, hz, hP⟩, fun ⟨z, hz, hP⟩ ↦ ⟨⟨z, hz⟩, hP⟩⟩
@@ -96,17 +97,17 @@ theorem coe_mk (z : ℂ) (h : 0 < z.im) : (mk z h : ℂ) = z :=
   rfl
 
 @[simp]
-theorem mk_coe (z : ℍ) (h : 0 < (z : ℂ).im := z.2) : mk z h = z :=
+theorem mk_coe (z : ℍ) (h : 0 < (z : ℂ).im := z.coe_im_pos) : mk z h = z :=
   rfl
 
 @[simp]
-lemma I_im : I.im = 1 := Complex.I_im
+lemma I_im : (.I : ℍ).im = 1 := Complex.I_im
 
 @[simp]
-lemma I_re : I.re = 0 := Complex.I_re
+lemma I_re : (.I : ℍ).re = 0 := Complex.I_re
 
 @[simp, norm_cast]
-lemma coe_I : I = Complex.I := rfl
+lemma coe_I : (.I : ℍ) = Complex.I := rfl
 
 theorem re_add_im (z : ℍ) : (z.re + z.im * Complex.I : ℂ) = z :=
   Complex.re_add_im z
@@ -148,8 +149,7 @@ meta def evalUpperHalfPlaneIm : PositivityExt where eval {u α} _zα pα? e :=
 
 /-- Extension for the `positivity` tactic: `UpperHalfPlane.coe`. -/
 @[positivity UpperHalfPlane.coe _]
-meta def evalUpperHalfPlaneCoe : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalUpperHalfPlaneCoe : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℂ), ~q(UpperHalfPlane.coe $a) =>
     assertInstancesCommute
@@ -182,12 +182,12 @@ lemma ne_natCast (z : ℍ) (n : ℕ) : (z : ℂ) ≠ n := mod_cast ne_intCast z 
 
 section PosRealAction
 
-instance posRealAction : MulAction {x : ℝ // 0 < x} ℍ where
-  smul x z := mk ((x : ℝ) • (z : ℂ)) <| by simpa using mul_pos x.2 z.im_pos
+instance posRealAction : MulAction (Pos ℝ) ℍ where
+  smul x z := mk ((x : ℝ) • (z : ℂ)) <| by simpa using mul_pos x.val_pos z.im_pos
   one_smul _ := UpperHalfPlane.ext <| one_smul _ _
   mul_smul x y z := UpperHalfPlane.ext <| mul_smul (x : ℝ) y (z : ℂ)
 
-variable (x : {x : ℝ // 0 < x}) (z : ℍ)
+variable (x : Pos ℝ) (z : ℍ)
 
 @[simp]
 theorem coe_pos_real_smul : ↑(x • z) = (x : ℝ) • (z : ℂ) :=
@@ -202,7 +202,7 @@ theorem pos_real_re : (x • z).re = x * z.re :=
   Complex.smul_re _ _
 
 theorem pos_real_smul_injective (z : ℍ) :
-    Function.Injective fun x : {x : ℝ // 0 < x} ↦ x • z := by
+    Function.Injective fun x : Pos ℝ ↦ x • z := by
   rintro ⟨x, hx⟩ ⟨y, hy⟩ h
   simp_all [UpperHalfPlane.ext_iff, ne_zero]
 
@@ -237,7 +237,7 @@ protected theorem vadd_left_injective (z : ℍ) : Function.Injective fun x : ℝ
   simp [Function.Injective]
 
 instance : Infinite ℍ :=
-  .of_injective _ <| UpperHalfPlane.vadd_left_injective I
+  .of_injective _ <| UpperHalfPlane.vadd_left_injective .I
 
 instance : Nontrivial ℍ := inferInstance
 

@@ -5,8 +5,8 @@ Authors: Robin Carlier
 -/
 module
 
-public import Mathlib.CategoryTheory.Join.Basic
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
+public import Mathlib.CategoryTheory.Join.Basic
 
 /-!
 # Pseudofunctoriality of categorical joins
@@ -14,7 +14,6 @@ public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 In this file, we promote the join construction to two pseudofunctors
 `Join.pseudofunctorLeft` and `Join.pseudofunctorRight`, expressing its pseudofunctoriality in
 each variable.
-
 -/
 
 @[expose] public section
@@ -30,7 +29,6 @@ open CategoryTheory.Functor
 
 section
 variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* D]
-
 
 variable (A) in
 /-- The structural isomorphism for composition of `pseudofunctorRight`. -/

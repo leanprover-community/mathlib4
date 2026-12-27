@@ -46,7 +46,6 @@ sin, cos, tan, angle
 
 @[expose] public section
 
-
 noncomputable section
 
 open Filter Set
@@ -119,12 +118,12 @@ theorem exists_cos_eq_zero : 0 ∈ cos '' Icc (1 : ℝ) 2 :=
   intermediate_value_Icc' (by simp) continuousOn_cos
     ⟨le_of_lt cos_two_neg, le_of_lt cos_one_pos⟩
 
-/-- The number π = 3.14159265... Defined here using choice as twice a zero of cos in [1,2],
-from which one can derive all its properties. For explicit bounds on π,
+/-- The number `π` = 3.14159265... Defined here using choice as twice a zero of cos in `[1,2]`,
+from which one can derive all its properties. For explicit bounds on `π`,
 see `Mathlib/Analysis/Real/Pi/Bounds.lean`.
 
 Denoted `π`, once the `Real` namespace is opened. -/
-@[wikidata Q167]
+@[wikidata Q167, oeis A000796 "decimal expansion"]
 protected noncomputable def pi : ℝ :=
   2 * Classical.choose exists_cos_eq_zero
 
@@ -989,38 +988,38 @@ theorem tan_int_mul_pi_sub (x : ℝ) (n : ℤ) : tan (n * π - x) = -tan x :=
   tan_neg x ▸ tan_periodic.int_mul_sub_eq n
 
 theorem tendsto_sin_pi_div_two : Tendsto sin (𝓝[<] (π / 2)) (𝓝 1) := by
-  convert! continuous_sin.continuousWithinAt.tendsto
+  convert continuous_sin.continuousWithinAt.tendsto
   simp
 
 theorem tendsto_cos_pi_div_two : Tendsto cos (𝓝[<] (π / 2)) (𝓝[>] 0) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-  · convert! continuous_cos.continuousWithinAt.tendsto
+  · convert continuous_cos.continuousWithinAt.tendsto
     simp
   · filter_upwards [Ioo_mem_nhdsLT (neg_lt_self pi_div_two_pos)] with x hx
     exact cos_pos_of_mem_Ioo hx
 
 theorem tendsto_tan_pi_div_two : Tendsto tan (𝓝[<] (π / 2)) atTop := by
-  convert!
+  convert
     tendsto_cos_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_pos zero_lt_one
       tendsto_sin_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 theorem tendsto_sin_neg_pi_div_two : Tendsto sin (𝓝[>] (-(π / 2))) (𝓝 (-1)) := by
-  convert! continuous_sin.continuousWithinAt.tendsto using 2
+  convert continuous_sin.continuousWithinAt.tendsto using 2
   simp
 
 theorem tendsto_cos_neg_pi_div_two : Tendsto cos (𝓝[>] (-(π / 2))) (𝓝[>] 0) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
-  · convert! continuous_cos.continuousWithinAt.tendsto
+  · convert continuous_cos.continuousWithinAt.tendsto
     simp
   · filter_upwards [Ioo_mem_nhdsGT (neg_lt_self pi_div_two_pos)] with x hx
     exact cos_pos_of_mem_Ioo hx
 
 theorem tendsto_tan_neg_pi_div_two : Tendsto tan (𝓝[>] (-(π / 2))) atBot := by
-  convert!
+  convert
     tendsto_cos_neg_pi_div_two.inv_tendsto_nhdsGT_zero.atTop_mul_neg (by simp)
       tendsto_sin_neg_pi_div_two using 1
-  simp only [Pi.inv_apply, ← div_eq_inv_mul, ← tan_eq_sin_div_cos]
+  simp [← div_eq_inv_mul, ← tan_eq_sin_div_cos]
 
 end Real
 
@@ -1264,9 +1263,9 @@ theorem exp_add_pi_mul_I (z : ℂ) : exp (z + π * I) = -exp z :=
 theorem exp_sub_pi_mul_I (z : ℂ) : exp (z - π * I) = -exp z :=
   exp_antiperiodic.sub_eq z
 
-/-- A supporting lemma for the **Phragmen-Lindelöf principle** in a horizontal strip. If `z : ℂ`
+/-- A supporting lemma for the *Phragmen-Lindelöf principle* in a horizontal strip. If `z : ℂ`
 belongs to a horizontal strip `|Complex.im z| ≤ b`, `b ≤ π / 2`, and `a ≤ 0`, then
-$$\left|exp^{a\left(e^{z}+e^{-z}\right)}\right| \le e^{a\cos b \exp^{|re z|}}.$$
+$$`\left|exp^{a\left(e^{z}+e^{-z}\right)}\right| \le e^{a\cos b \exp^{|re z|}}.`
 -/
 theorem norm_exp_mul_exp_add_exp_neg_le_of_abs_im_le {a b : ℝ} (ha : a ≤ 0) {z : ℂ}
     (hz : |z.im| ≤ b) (hb : b ≤ π / 2) :
@@ -1290,7 +1289,7 @@ theorem sinh_add_pi_mul_I (z : ℂ) : sinh (z + π * I) = -sinh z :=
   sinh_antiperiodic z
 
 theorem sinh_periodic : Function.Periodic sinh (2 * π * I) := by
-  convert! sinh_antiperiodic.periodic_two_mul using 1
+  convert sinh_antiperiodic.periodic_two_mul using 1
   ring
 
 @[simp]
@@ -1305,7 +1304,7 @@ theorem cosh_add_pi_mul_I (z : ℂ) : cosh (z + π * I) = -cosh z :=
   cosh_antiperiodic z
 
 theorem cosh_periodic : Function.Periodic cosh (2 * π * I) := by
-  convert! cosh_antiperiodic.periodic_two_mul using 1
+  convert cosh_antiperiodic.periodic_two_mul using 1
   ring
 
 @[simp]

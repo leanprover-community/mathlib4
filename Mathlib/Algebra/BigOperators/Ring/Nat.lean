@@ -5,9 +5,10 @@ Authors: Pim Otte
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 public import Mathlib.Data.Set.Finite.Lattice
 public import Mathlib.SetTheory.Cardinal.Finite
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
 
 /-!
 # Big operators on a finset in the natural numbers
@@ -32,7 +33,7 @@ lemma even_sum_iff_even_card_odd {s : Finset ι} (f : ι → ℕ) :
 
 lemma odd_sum_iff_odd_card_odd {s : Finset ι} (f : ι → ℕ) :
     Odd (∑ i ∈ s, f i) ↔ Odd #{x ∈ s | Odd (f x)} := by
-  simp only [← Nat.not_even_iff_odd, even_sum_iff_even_card_odd]
+  simp [← Nat.not_even_iff_odd, even_sum_iff_even_card_odd]
 
 theorem card_preimage_eq_sum_card_image_eq {M : Type*} {f : ι → M} {s : Finset M}
     (hb : ∀ b ∈ s, Set.Finite {a | f a = b}) :

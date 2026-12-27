@@ -8,44 +8,42 @@ module
 public import Mathlib.FieldTheory.Perfect
 
 /-!
-
 # The perfect closure of a characteristic `p` ring
 
 ## Main definitions
 
-- `PerfectClosure`: the perfect closure of a characteristic `p` ring, which is the smallest
+* `PerfectClosure`: the perfect closure of a characteristic `p` ring, which is the smallest
   extension that makes frobenius surjective.
 
-- `PerfectClosure.mk K p (n, x)`: for `n : ℕ` and `x : K` this is `x ^ (p ^ -n)` viewed as
+* `PerfectClosure.mk K p (n, x)`: for `n : ℕ` and `x : K` this is `x ^ (p ^ -n)` viewed as
   an element of `PerfectClosure K p`. Every element of `PerfectClosure K p` is of this form
   (`PerfectClosure.mk_surjective`).
 
-- `PerfectClosure.of`: the structure map from `K` to `PerfectClosure K p`.
+* `PerfectClosure.of`: the structure map from `K` to `PerfectClosure K p`.
 
-- `PerfectClosure.lift`: given a ring `K` of characteristic `p` and a perfect ring `L` of the same
+* `PerfectClosure.lift`: given a ring `K` of characteristic `p` and a perfect ring `L` of the same
   characteristic, any homomorphism `K →+* L` can be lifted to `PerfectClosure K p`.
 
 ## Main results
 
-- `PerfectClosure.induction_on`: to prove a result for all elements of the perfect closure, one only
+* `PerfectClosure.induction_on`: to prove a result for all elements of the perfect closure, one only
   needs to prove it for all elements of the form `x ^ (p ^ -n)`.
 
-- `PerfectClosure.mk_mul_mk`, `PerfectClosure.one_def`, `PerfectClosure.mk_add_mk`,
+* `PerfectClosure.mk_mul_mk`, `PerfectClosure.one_def`, `PerfectClosure.mk_add_mk`,
   `PerfectClosure.neg_mk`, `PerfectClosure.zero_def`, `PerfectClosure.mk_zero_zero`,
   `PerfectClosure.mk_zero`, `PerfectClosure.mk_inv`, `PerfectClosure.mk_pow`:
   how to do multiplication, addition, etc. on elements of form `x ^ (p ^ -n)`.
 
-- `PerfectClosure.mk_eq_iff`: when does `x ^ (p ^ -n)` equal.
+* `PerfectClosure.mk_eq_iff`: when does `x ^ (p ^ -n)` equal.
 
-- `PerfectClosure.eq_iff`: same as `PerfectClosure.mk_eq_iff` but with additional assumption that
+* `PerfectClosure.eq_iff`: same as `PerfectClosure.mk_eq_iff` but with additional assumption that
   `K` being reduced, hence gives a simpler criterion.
 
-- `PerfectClosure.instPerfectRing`: `PerfectClosure K p` is a perfect ring.
+* `PerfectClosure.instPerfectRing`: `PerfectClosure K p` is a perfect ring.
 
 ## Tags
 
 perfect ring, perfect closure
-
 -/
 
 @[expose] public section
@@ -164,15 +162,15 @@ instance instCommMonoid : CommMonoid (PerfectClosure K p) :=
     one_mul := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp only [iterate_map_one, iterate_zero_apply, one_mul, zero_add]))
+          simp [iterate_zero_apply]))
     mul_one := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp only [iterate_map_one, iterate_zero_apply, mul_one, add_zero]))
+          simp [iterate_zero_apply]))
     mul_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ =>
-          congr(Quot.mk _ $(by simp only [add_comm, mul_comm])) }
+          congr(Quot.mk _ $(by simp [add_comm, mul_comm])) }
 
 theorem one_def : (1 : PerfectClosure K p) = mk K p (0, 1) :=
   rfl
@@ -254,7 +252,7 @@ theorem R.sound (m n : ℕ) (x y : K) (H : (frobenius K p)^[m] x = y) :
     mk K p (n, x) = mk K p (m + n, y) := by
   subst H
   induction m with
-  | zero => simp only [zero_add, iterate_zero_apply]
+  | zero => simp [iterate_zero_apply]
   | succ m ih =>
     rw [ih, Nat.succ_add, iterate_succ']
     apply Quot.sound
@@ -268,22 +266,22 @@ instance instAddCommGroup : AddCommGroup (PerfectClosure K p) :=
         Quot.inductionOn f fun ⟨n, y⟩ =>
           Quot.inductionOn g fun ⟨s, z⟩ => by
             apply congr_arg (Quot.mk _)
-            simp only [iterate_map_add, ← iterate_add_apply, add_assoc, add_comm s _]
+            simp [← iterate_add_apply, add_assoc, add_comm s _]
     zero_add := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp only [iterate_map_zero, iterate_zero_apply, zero_add]))
+          simp [iterate_zero_apply]))
     add_zero := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ =>
         congr(Quot.mk _ $(by
-          simp only [iterate_map_zero, iterate_zero_apply, add_zero]))
+          simp [iterate_zero_apply]))
     sub_eq_add_neg := fun _ _ => rfl
     neg_add_cancel := fun e =>
       Quot.inductionOn e fun ⟨n, x⟩ => by
-        simp only [quot_mk_eq_mk, neg_mk, mk_add_mk, iterate_map_neg, neg_add_cancel, mk_zero_right]
+        simp
     add_comm := fun e f =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
-        Quot.inductionOn f fun ⟨n, y⟩ => congr(Quot.mk _ $(by simp only [add_comm]))
+        Quot.inductionOn f fun ⟨n, y⟩ => congr(Quot.mk _ $(by simp [add_comm]))
     nsmul := nsmulRec
     zsmul := zsmulRec }
 
@@ -293,11 +291,11 @@ instance instCommRing : CommRing (PerfectClosure K p) :=
     zero_mul := fun a => by
       refine Quot.inductionOn a fun ⟨m, x⟩ => ?_
       rw [zero_def, quot_mk_eq_mk, mk_mul_mk]
-      simp only [zero_add, iterate_zero, id_eq, iterate_map_zero, zero_mul, mk_zero_right]
+      simp
     mul_zero := fun a => by
       refine Quot.inductionOn a fun ⟨m, x⟩ => ?_
       rw [zero_def, quot_mk_eq_mk, mk_mul_mk]
-      simp only [iterate_zero, id_eq, iterate_map_zero, mul_zero, mk_zero_right]
+      simp
     left_distrib := fun e f g =>
       Quot.inductionOn e fun ⟨m, x⟩ =>
         Quot.inductionOn f fun ⟨n, y⟩ =>
@@ -322,7 +320,7 @@ theorem mk_eq_iff (x y : ℕ × K) :
   · intro H
     replace H := Quot.eqvGen_exact H
     induction H with
-    | rel x y H => obtain ⟨n, x⟩ := H; exact ⟨0, rfl⟩
+    | rel x y H => obtain ⟨n, x⟩ := H; exact ⟨0, Function.iterate_succ_apply _ _ _⟩
     | refl H => exact ⟨0, rfl⟩
     | symm x y H ih => obtain ⟨w, ih⟩ := ih; exact ⟨w, ih.symm⟩
     | trans x y z H1 H2 ih1 ih2 =>
@@ -332,7 +330,7 @@ theorem mk_eq_iff (x y : ℕ × K) :
       rw [← add_assoc, iterate_add_apply, ih1]
       rw [← iterate_add_apply, add_comm, iterate_add_apply, ih2]
       rw [← iterate_add_apply]
-      simp only [add_comm, add_left_comm]
+      simp [add_comm, add_left_comm]
   intro H
   obtain ⟨m, x⟩ := x
   obtain ⟨n, y⟩ := y

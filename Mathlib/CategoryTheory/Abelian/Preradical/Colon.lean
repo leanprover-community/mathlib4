@@ -5,15 +5,16 @@ Authors: Blake Farman
 -/
 module
 
-public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
-public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.CategoryTheory.Abelian.Preradical.Basic
+
+import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 
 /-!
 # The colon construction on preradicals
 
-Given preradicals `Φ` and `Ψ` on an abelian category `C`, this file defines their **colon** `Φ : Ψ`
+Given preradicals `Φ` and `Ψ` on an abelian category `C`, this file defines their *colon* `Φ : Ψ`
 in the sense of Stenström.  Following Stenström, one can realize the colon object `r : s` evaluated
 at `X : C` as the pullback of `X ⟶ X / r X` along `s (X / r X) ⟶ X / r X`. We encode this
 categorically by constructing `Φ : Ψ` as a pullback in the category of endofunctors of the canonical
@@ -28,12 +29,12 @@ projection `Φ.π : 𝟭 C ⟶ Φ.quotient` along
 ## Main results
 
 * `isIso_toColon_iff` : The morphism `toColon Φ Ψ` is an isomorphism if and only if `Ψ` kills
-quotients in the sense that `Φ.quotient ⋙ Ψ.r` is the zero object.
+  quotients in the sense that `Φ.quotient ⋙ Ψ.r` is the zero object.
 
 ## References
 
-* [Bo Stenström, Rings and Modules of Quotients][stenstrom1971]
-* [Bo Stenström, *Rings of Quotients*][stenstrom1975]
+* {cite "stenstrom1971"}[Bo Stenström, Rings and Modules of Quotients]
+* {cite "stenstrom1975"}[Bo Stenström, _Rings of Quotients_]
 
 ## Tags
 
@@ -77,7 +78,6 @@ noncomputable def shortComplex : ShortComplex (C ⥤ C) where
   f := Φ.ι
   g := Φ.π
 
-set_option backward.defeqAttrib.useBackward true in
 instance : Mono Φ.shortComplex.f := by dsimp; infer_instance
 instance : Epi Φ.shortComplex.g := by dsimp; infer_instance
 

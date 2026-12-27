@@ -5,15 +5,14 @@ Authors: María Inés de Frutos-Fernández, Filippo A. E. Nuccio
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Units
-public import Mathlib.Algebra.Order.GroupWithZero.WithZero
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Basic.Real.Embedding
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Sym.Sym2
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity
+
+import Mathlib.Basic.Real.Embedding
 
 /-!
 # Rank one valuations
@@ -21,6 +20,7 @@ public import Mathlib.Tactic.Positivity
 We define rank one valuations.
 
 ## Main Definitions
+
 * `RankOne` : A valuation has rank one if it is nontrivial and its image (defined as
   `MonoidWithZeroHom.valueGroup₀ v`) is contained in `ℝ≥0`. Note that this class includes the data
   of an inclusion morphism `MonoidWithZeroHom.valueGroup₀ v → ℝ≥0`.
@@ -153,7 +153,7 @@ theorem exists_val_lt {γ : ℝ≥0} (hγ : γ ≠ 0) : ∃ x ≠ 0, RankOne.hom
     by_contra h0
     rw [dite_eq_left (by simp [h0]), eq_comm] at hk
     simp at hk
-  · convert! h
+  · convert h
     simp only [restrict_RankOne_hom_eq, coe_comp, Function.comp_apply, ← hk]
     congr 1
     exact (embedding_restrict₀ k).symm
@@ -169,16 +169,19 @@ variable {K : Type*} [DivisionRing K] (v : Valuation K Γ₀) [RankLeOne v]
 /-- If a valuation has rank at most one and is non trivial,
 then it has rank one -/
 @[instance_reducible]
-def rankOne_of_exists (H : ∃ x ≠ 0, v x ≠ 1) : RankOne v where
+def rankOneOfExists (H : ∃ x ≠ 0, v x ≠ 1) : RankOne v where
   exists_val_nontrivial := by
     by_contra! H'
     obtain ⟨x, hx, hx'⟩ := H
     exact hx' (H' x ((ne_zero_iff v).mpr hx))
 
+@[deprecated (since := "2026-12-21")]
+alias rankOne_of_exists := rankOneOfExists
+
 /-- If a valuation has rank at most one and is non trivial,
 then it has rank one -/
 @[instance_reducible]
-def rankOne_of_nontrivial (H : Nontrivial v.ValueGroup₀ˣ) : RankOne v where
+def rankOneOfNontrivial (H : Nontrivial v.ValueGroup₀ˣ) : RankOne v where
   exists_val_nontrivial := by
     by_contra! H'
     rw [nontrivial_iff_exists_ne 1] at H
@@ -198,11 +201,14 @@ def rankOne_of_nontrivial (H : Nontrivial v.ValueGroup₀ˣ) : RankOne v where
       simp [← hk, h] at hx
     exact h1 (H' k h0)
 
+@[deprecated (since := "2026-12-21")]
+alias rankOne_of_nontrivial := rankOneOfNontrivial
+
 theorem exists_val_lt {K : Type*} [DivisionRing K] (v : Valuation K Γ₀) [RankLeOne v] :
     Subsingleton (v.ValueGroup₀ˣ) ∨
       ∀ {γ : ℝ≥0} (_ : γ ≠ 0), ∃ (x : K), x ≠ 0 ∧ (RankLeOne.hom' v) (v.restrict x) < γ := by
   simp only [ne_eq, or_iff_not_imp_left, not_subsingleton_iff_nontrivial]
-  exact fun H ↦ (rankOne_of_nontrivial v H).exists_val_lt
+  exact fun H ↦ (rankOneOfNontrivial v H).exists_val_lt
 
 end RankLeOne
 
