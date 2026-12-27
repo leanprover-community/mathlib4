@@ -237,6 +237,10 @@ lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := by
 /-- The relation `≤` on `α` is symmetric. -/
 abbrev IsSymmOrder (α : Type*) [LE α] := Std.Symm (‹LE α›.le)
 
+/-- The partial order `≤` on `α` is discrete. -/
+@[deprecated IsSymmOrder +typeChanged (since := "2026-12-27")]
+abbrev IsDiscreteOrder (α : Type*) [PartialOrder α] := IsSymmOrder
+
 section IsSymmOrder
 
 to_dual_insert_cast_fun IsSymmOrder :=
