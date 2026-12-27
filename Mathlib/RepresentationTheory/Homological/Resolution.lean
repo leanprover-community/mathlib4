@@ -323,9 +323,6 @@ def standardResolution : ProjectiveResolution (Rep.trivial k G k) where
   complex := standardComplex k G
   π := εToSingle₀ k G
 
-@[deprecated (since := "2025-06-06")]
-alias groupCohomology.projectiveResolution := Rep.standardResolution
-
 instance {k G : Type u} [CommRing k] [Monoid G] : HasExt.{u} (Rep.{u} k G) :=
   hasExt_of_enoughProjectives _
 
