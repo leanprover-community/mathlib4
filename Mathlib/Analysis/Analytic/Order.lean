@@ -270,6 +270,13 @@ lemma analyticOrderAt_add_of_ne (hfg : analyticOrderAt f z₀ ≠ analyticOrderA
   · simpa [hfg.le] using analyticOrderAt_add_eq_left_of_lt hfg
   · simpa [hgf.le] using analyticOrderAt_add_eq_right_of_lt hgf
 
+/-- The analytic order of the function `(· - c)` at `x` is one if `x = c`. -/
+@[simp] theorem analyticOrderAt_id_sub_const_self {c : 𝕜} :
+    analyticOrderAt (· - c) c = 1 := by
+  rw [← Nat.cast_one, AnalyticAt.analyticOrderAt_eq_natCast (by fun_prop)]
+  use fun _ ↦ 1, by fun_prop
+  simp
+
 lemma analyticOrderAt_smul_eq_top_of_left {f : 𝕜 → 𝕜} (hf : analyticOrderAt f z₀ = ⊤) :
      analyticOrderAt (f • g) z₀ = ⊤ := by
   rw [analyticOrderAt_eq_top, eventually_nhds_iff] at *
@@ -352,34 +359,60 @@ theorem AnalyticAt.analyticOrderAt_deriv_add_one {x : 𝕜} (hf : AnalyticAt �
       natCast_le_analyticOrderAt (by fun_prop)]
     exact ⟨deriv F, hFa.deriv, by simp⟩
 
-theorem AnalyticAt.analyticOrderAt_sub_eq_one_of_deriv_ne_zero {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
-    (hf' : deriv f x ≠ 0) : analyticOrderAt (f · - f x) x = 1 := by
-  generalize h : analyticOrderAt (f · - f x) x = r
-  cases r with
-  | top =>
-    simp_rw [analyticOrderAt_eq_top, sub_eq_zero] at h
-    refine (hf' ?_).elim
-    rw [EventuallyEq.deriv_eq h, deriv_const]
-  | coe r =>
-    norm_cast
-    obtain ⟨F, hFa, hFne, hfF⟩ := (analyticOrderAt_eq_natCast (by fun_prop)).mp h
-    apply eq_of_ge_of_le
-    · by_contra! hr
-      have := hfF.self_of_nhds
-      simp_all
-    · contrapose! hf'
-      simp_rw [sub_eq_iff_eq_add] at hfF
-      rw [EventuallyEq.deriv_eq hfF, deriv_add_const, deriv_fun_smul (by fun_prop) (by fun_prop),
-        deriv_fun_pow (by fun_prop), sub_self, zero_pow (by lia), zero_pow (by lia),
-        mul_zero, zero_mul, zero_smul, zero_smul, add_zero]
+/-- Two ways of saying that an analytic function has a simple zero at a point are equivalent:
+a function has analytic order `1` iff `f z₀ = 0` and `f' z₀ ≠ 0`,
+`analyticOrderAt` version. -/
+lemma AnalyticAt.analyticOrderAt_eq_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderAt f z₀ = 1 ↔ f z₀ = 0 ∧ deriv f z₀ ≠ 0 := by
+  obtain hf₀ | hf₁ : analyticOrderAt f z₀ = 0 ∨ (1 : ℕ) ≤ analyticOrderAt f z₀ := by
+    simpa using lt_or_ge (analyticOrderAt f z₀) 1
+  · simp [hf₀, hf.analyticOrderAt_eq_zero.mp hf₀]
+  · rcases natCast_le_analyticOrderAt hf |>.mp hf₁ with ⟨g, hga, hfg⟩
+    rw [analyticOrderAt_congr hfg, analyticOrderAt_fun_smul (by fun_prop) hga,
+      hfg.self_of_nhds, EventuallyEq.deriv_eq hfg]
+    simp [deriv_fun_smul, hga.differentiableAt, hga.analyticOrderAt_eq_zero]
 
-/-- At a zero with nonvanishing derivative, the analytic order is 1.
-This is a variant of `analyticOrderAt_sub_eq_one_of_deriv_ne_zero` with `f z₀ = 0`
-replacing the subtraction. -/
+/-- Two ways of saying that an analytic function has a simple zero at a point are equivalent:
+a function has analytic order `1` iff `f z₀ = 0` and `f' z₀ ≠ 0`,
+`analyticOrderNatAt` version. -/
+lemma AnalyticAt.analyticOrderNatAt_eq_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt f z₀ = 1 ↔ f z₀ = 0 ∧ deriv f z₀ ≠ 0 := by
+  rw [← hf.analyticOrderAt_eq_one_iff, analyticOrderNatAt, ENat.toNat_eq_iff (by positivity),
+    Nat.cast_one]
+
+theorem AnalyticAt.analyticOrderAt_sub_eq_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderAt (f · - f z₀) z₀ = 1 ↔ deriv f z₀ ≠ 0 := by
+  simp [(hf.fun_sub analyticAt_const).analyticOrderAt_eq_one_iff]
+
+theorem AnalyticAt.analyticOrderNatAt_sub_eq_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderNatAt (f · - f z₀) z₀ = 1 ↔ deriv f z₀ ≠ 0 := by
+  simp [(hf.fun_sub analyticAt_const).analyticOrderNatAt_eq_one_iff]
+
+theorem AnalyticAt.analyticOrderNatAt_sub_le_one_iff (hf : AnalyticAt 𝕜 f z₀)
+    (hf_top : analyticOrderAt (f · - f z₀) z₀ ≠ ⊤) :
+    analyticOrderNatAt (f · - f z₀) z₀ ≤ 1 ↔ deriv f z₀ ≠ 0 := by
+  refine ⟨fun h ↦ ?_, fun h ↦ (hf.analyticOrderNatAt_sub_eq_one_iff.mpr h).le⟩
+  rw [Nat.le_one_iff_eq_zero_or_eq_one, hf.analyticOrderNatAt_sub_eq_one_iff] at h
+  simpa [analyticOrderNatAt, hf_top, (hf.fun_sub analyticAt_const).analyticOrderAt_eq_zero] using h
+
+theorem AnalyticAt.analyticOrderAt_sub_le_one_iff (hf : AnalyticAt 𝕜 f z₀) :
+    analyticOrderAt (f · - f z₀) z₀ ≤ 1 ↔ deriv f z₀ ≠ 0 := by
+  refine ⟨fun h ↦ ?_, fun h ↦ (hf.analyticOrderAt_sub_eq_one_iff.mpr h).le⟩
+  rw [← hf.analyticOrderNatAt_sub_le_one_iff, analyticOrderNatAt]
+  · exact ENat.toNat_le_of_le_natCast h
+  · grw [h]
+    exact ENat.one_ne_top
+
+@[deprecated AnalyticAt.analyticOrderAt_sub_eq_one_iff +typeChanged (since := "2026-12-26")]
+theorem AnalyticAt.analyticOrderAt_sub_eq_one_of_deriv_ne_zero {x : 𝕜} (hf : AnalyticAt 𝕜 f x)
+    (hf' : deriv f x ≠ 0) : analyticOrderAt (f · - f x) x = 1 :=
+  hf.analyticOrderAt_sub_eq_one_iff.mpr hf'
+
+@[deprecated AnalyticAt.analyticOrderAt_eq_one_iff +typeChanged (since := "2026-12-26")]
 theorem AnalyticAt.analyticOrderAt_eq_one_of_zero_deriv_ne_zero {x : 𝕜}
     (hf : AnalyticAt 𝕜 f x) (hfx : f x = 0) (hf' : deriv f x ≠ 0) :
-    analyticOrderAt f x = 1 := by
-  simpa [hfx] using hf.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hf'
+    analyticOrderAt f x = 1 :=
+  hf.analyticOrderAt_eq_one_iff.mpr ⟨hfx, hf'⟩
 
 lemma natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero [CharZero 𝕜] [CompleteSpace E]
     (hf : AnalyticAt 𝕜 f z₀) :
@@ -540,12 +573,6 @@ lemma analyticOrderAt_centeredMonomial {z₀ : 𝕜} {n : ℕ} :
   rw [AnalyticAt.analyticOrderAt_eq_natCast (by fun_prop)]
   exact ⟨1, by simp [Pi.one_def, analyticAt_const]⟩
 
-/-- The analytic order of the function `(· - c)` at `x` is one if `x = c`. -/
-@[simp] theorem analyticOrderAt_id_sub_const_self {c : 𝕜} :
-    analyticOrderAt (· - c) c = 1 := by
-  have := analyticOrderAt_centeredMonomial (n := 1) (z₀ := c)
-  simp_all [pow_one]
-
 /-- The analytic order of the function `(· - c)` at `x` is zero if `x ≠ c`. -/
 @[simp] theorem analyticOrderAt_id_sub_const_of_ne {c x : 𝕜} (h : x ≠ c) :
     analyticOrderAt (· - c) x = 0 := by
@@ -655,7 +682,7 @@ lemma analyticOrderAt_comp_of_deriv_ne_zero (hg : AnalyticAt 𝕜 g z₀) (hg' :
     [CompleteSpace 𝕜] [CharZero 𝕜] :
     analyticOrderAt (f ∘ g) z₀ = analyticOrderAt f (g z₀) := by
   by_cases hf : AnalyticAt 𝕜 f (g z₀)
-  · simp [hf.analyticOrderAt_comp hg, hg.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hg']
+  · simp [hf.analyticOrderAt_comp hg, hg.analyticOrderAt_sub_eq_one_iff.mpr hg']
   · rw [analyticOrderAt_of_not_analyticAt hf, analyticOrderAt_of_not_analyticAt]
     rwa [analyticAt_comp_iff_of_deriv_ne_zero hg hg']
 

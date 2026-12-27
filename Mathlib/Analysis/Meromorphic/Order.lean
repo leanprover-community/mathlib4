@@ -944,9 +944,9 @@ lemma meromorphicOrderAt_comp_of_deriv_ne_zero (hg : AnalyticAt 𝕜 g x) (hg' :
     [CompleteSpace 𝕜] [CharZero 𝕜] :
     meromorphicOrderAt (f ∘ g) x = meromorphicOrderAt f (g x) := by
   by_cases hf : MeromorphicAt f (g x)
-  · have hgo : analyticOrderAt _ x = 1 := hg.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hg'
-    rw [hf.meromorphicOrderAt_comp hg, hgo] <;>
-    simp [eventuallyConst_iff_analyticOrderAt_sub_eq_top, hgo]
+  · rw [← hg.analyticOrderAt_sub_eq_one_iff] at hg'
+    rw [hf.meromorphicOrderAt_comp hg, hg'] <;>
+    simp [eventuallyConst_iff_analyticOrderAt_sub_eq_top, hg']
   · rw [meromorphicOrderAt_of_not_meromorphicAt hf, meromorphicOrderAt_of_not_meromorphicAt]
     rwa [meromorphicAt_comp_iff_of_deriv_ne_zero hg hg']
 
