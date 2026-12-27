@@ -208,7 +208,7 @@ section Prod
 theorem MDifferentiableWithinAt.prodMk {f : M → M'} {g : M → M''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDiffAt[s] (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` within `s` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg` within `s`. -/
@@ -231,7 +231,7 @@ lemma mfderiv_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDi
 
 theorem MDifferentiableAt.prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDiffAt (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg`. -/
@@ -244,12 +244,12 @@ theorem HasMFDerivAt.prodMk {f : M → M'} {g : M → M''}
 theorem MDifferentiableWithinAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDifferentiableWithinAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) s x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDifferentiableAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableOn.prodMk {f : M → M'} {g : M → M''} (hf : MDiff[s] f) (hg : MDiff[s] g) :
     MDiff[s] (fun x ↦ (f x, g x)) := fun x hx ↦ (hf x hx).prodMk (hg x hx)

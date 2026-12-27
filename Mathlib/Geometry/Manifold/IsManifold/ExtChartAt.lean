@@ -605,6 +605,13 @@ theorem extChartAt_target_eventuallyEqSet {x : M} :
 @[deprecated (since := "2026-08-14")]
 alias extChartAt_target_eventuallyEq := extChartAt_target_eventuallyEqSet
 
+/-- The part of the target of an extended chart that corresponds to a set `s` coincides with the
+preimage of `s` within `range I` near the image of the base point. -/
+theorem extChartAt_symm_preimage_inter_target_eventuallyEqSet {x : M} :
+    ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target : Set E) =ᶠ[𝓝 (extChartAt I x x)]
+      ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E) :=
+  .inter .rfl extChartAt_target_eventuallyEqSet
+
 theorem continuousAt_extChartAt_symm'' {x : M} {y : E} (h : y ∈ (extChartAt I x).target) :
     ContinuousAt (extChartAt I x).symm y :=
   continuousAt_extend_symm' _ h
