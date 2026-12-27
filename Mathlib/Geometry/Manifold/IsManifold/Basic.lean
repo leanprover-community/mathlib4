@@ -793,7 +793,7 @@ instance : ClosedUnderRestriction (contDiffGroupoid n I) :=
   (closedUnderRestriction_iff_id_le _).mpr
     (by
       rw [StructureGroupoid.le_iff]
-      rintro e ⟨s, -, hes⟩
+      rintro e ⟨s, hes⟩
       apply (contDiffGroupoid n I).mem_of_eqOnSource' _ _ _ hes
       exact ofSet_mem_contDiffGroupoid s)
 

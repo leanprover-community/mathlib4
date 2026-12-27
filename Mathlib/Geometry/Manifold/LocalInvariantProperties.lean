@@ -643,7 +643,7 @@ theorem isLocalStructomorphWithinAt_localInvariantProp [ClosedUnderRestriction G
           nhdsWithin_mono _ inter_subset_left hex⟩
       · rintro h hx
         rcases h ⟨hx, hux⟩ with ⟨e, heG, hef, hex⟩
-        refine ⟨e.restr u, closedUnderRestriction' heG hu, ?_, ?_⟩
+        refine ⟨e.restr u, closedUnderRestriction' heG u, ?_, ?_⟩
         · rintro y ⟨hys, hye, hyu⟩
           exact hef ⟨⟨hys, hyu⟩, hye⟩
         · rw [nhdsWithin_inter_of_mem' (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hux))] at hex
@@ -687,7 +687,7 @@ theorem _root_.OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff {G : Struct
   constructor
   · intro hf h2x
     obtain ⟨e, he, hfe, hxe⟩ := hf h2x
-    refine ⟨e.restr f.source, closedUnderRestriction' he f.open_source, inter_subset_right,
+    refine ⟨e.restr f.source, closedUnderRestriction' he _, inter_subset_right,
       hfe.mono (inter_subset_inter_right _ inter_subset_left), inter_mem hxe ?_⟩
     exact mem_nhdsWithin_of_mem_nhds <|
       f.open_source.mem_nhds <| hx.resolve_right (not_not.mpr h2x)
@@ -752,15 +752,13 @@ theorem HasGroupoid.comp
       simp_rw [← OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_assoc] at hφ
       simp_rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.trans_assoc]
-      have hs : IsOpen (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').source :=
-        (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').open_source
       have hsub : (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').source ⊆
           f.target ∩ f.symm ⁻¹' (e.symm ≫ₕ e').source := by mfld_set_tac
-      refine ⟨_, hs.inter ht, ⟨by simp only [hx, mfld_simps], hxt⟩, ?_⟩
-      refine G₁.mem_of_eqOnSource (closedUnderRestriction' hφG₁ (hs.inter ht)) ⟨?_, ?_⟩
+      refine ⟨t, ht, hxt, G₁.mem_of_eqOnSource (closedUnderRestriction' hφG₁
+        ((f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').source ∩ t)) ⟨?_, ?_⟩⟩
       · ext y
-        exact ⟨fun hy ↦ ⟨htφ ⟨hy.2.2, hsub hy.1⟩, hy.2⟩, fun hy ↦ ⟨hy.2.1, hy.2⟩⟩
-      · exact fun y hy ↦ hφ ⟨hsub hy.1, htφ ⟨hy.2.2, hsub hy.1⟩⟩ }
+        exact ⟨fun hy ↦ ⟨htφ ⟨hy.2, hsub hy.1⟩, hy⟩, fun hy ↦ hy.2⟩
+      · exact fun y hy ↦ hφ ⟨hsub hy.1, htφ ⟨hy.2, hsub hy.1⟩⟩ }
 
 end LocalStructomorph
 

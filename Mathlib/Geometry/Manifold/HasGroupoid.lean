@@ -195,7 +195,7 @@ private theorem restr_mem_maximalAtlas_aux1 [ClosedUnderRestriction G]
     rw [isOpen_image_iff_of_subset_source _ inter_subset_left]
     exact e.open_source.inter hs
   have : ((e.restr (e.source ∩ s)).symm ≫ₕ e').toPartialHomeomorph ∈ G := by
-    apply G.mem_of_eqOnSource (closedUnderRestriction' he' isOpen_interior)
+    apply G.mem_of_eqOnSource (closedUnderRestriction' he' _)
     exact (e.restr_symm_trans (e.open_source.inter hs) hs'' inter_subset_left).toPartialHomeomorph
   refine G.mem_of_eqOnSource this (EqOnSource.toPartialHomeomorph ?_)
   exact EqOnSource.trans' (Setoid.symm e.restr_inter_source).symm' (eqOnSource_refl e')
@@ -205,7 +205,7 @@ private theorem restr_mem_maximalAtlas_aux2 [ClosedUnderRestriction G]
     {e e' : OpenPartialHomeomorph M H} (he' : (e'.symm ≫ₕ e).toPartialHomeomorph ∈ G)
     {s : Set M} (hs : IsOpen s) :
     (e'.symm ≫ₕ e.restr s).toPartialHomeomorph ∈ G :=
-  G.mem_of_eqOnSource (closedUnderRestriction' he' isOpen_interior)
+  G.mem_of_eqOnSource (closedUnderRestriction' he' _)
     (e.symm_trans_restr e' hs).toPartialHomeomorph
 
 /-- If a structure groupoid `G` is closed under restriction, for any chart `e` in the maximal atlas,
@@ -223,7 +223,7 @@ theorem StructureGroupoid.trans_restricted {e e' : OpenPartialHomeomorph M H}
     [ClosedUnderRestriction G] {s : Opens M} (hs : Nonempty s) :
     ((e.subtypeRestr hs).symm ≫ₕ e'.subtypeRestr hs).toPartialHomeomorph ∈ G :=
   G.mem_of_eqOnSource
-    (closedUnderRestriction' (G.compatible_of_mem_maximalAtlas he he') isOpen_interior)
+    (closedUnderRestriction' (G.compatible_of_mem_maximalAtlas he he') _)
     (e.subtypeRestr_symm_trans_subtypeRestr hs e').toPartialHomeomorph
 
 end MaximalAtlas
@@ -274,7 +274,7 @@ theorem singleton_hasGroupoid (h : e.source = Set.univ) (G : StructureGroupoid H
       change (e.symm ≫ₕ e).toPartialHomeomorph ∈ G
       refine G.mem_of_eqOnSource ?_ e.symm_trans_self.toPartialHomeomorph
       have hle : idRestrGroupoid ≤ G := (closedUnderRestriction_iff_id_le G).mp (by assumption)
-      exact StructureGroupoid.le_iff.mp hle _ (idRestrGroupoid_mem e.open_target) }
+      exact StructureGroupoid.le_iff.mp hle _ (idRestrGroupoid_mem e.target) }
 
 end OpenPartialHomeomorph
 
@@ -337,7 +337,7 @@ protected instance instHasGroupoid [ClosedUnderRestriction G] : HasGroupoid s G 
     refine G.mem_of_eqOnSource ?_
       (subtypeRestr_symm_trans_subtypeRestr (s := s) _ (chartAt H x)
         (chartAt H x')).toPartialHomeomorph
-    exact closedUnderRestriction' (G.chartAt_symm_trans_chartAt_mem _ _) isOpen_interior
+    exact closedUnderRestriction' (G.chartAt_symm_trans_chartAt_mem _ _) _
 
 theorem chartAt_subtypeVal_symm_eventuallyEq (U : Opens M) {x : U} :
     (chartAt H x.val).symm =ᶠ[𝓝 (chartAt H x.val x.val)] Subtype.val ∘ (chartAt H x).symm := by

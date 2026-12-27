@@ -368,56 +368,54 @@ instance : CompleteLattice (StructureGroupoid H) :=
     inf_le_left := fun _ _ _ ↦ And.left
     inf_le_right := fun _ _ _ ↦ And.right }
 
-/-- A groupoid is closed under restriction if it contains all restrictions of its element local
-homeomorphisms to open subsets of the source. -/
+/-- A groupoid is closed under restriction if it contains all restrictions of its elements to
+subsets of the source. The subsets don't have to be open. -/
 class ClosedUnderRestriction (G : StructureGroupoid H) : Prop where
   closedUnderRestriction :
-    ∀ {e : PartialHomeomorph H H}, e ∈ G → ∀ s : Set H, IsOpen s → e.restr s ∈ G
+    ∀ {e : PartialHomeomorph H H}, e ∈ G → ∀ s : Set H, e.restr s ∈ G
 
 theorem closedUnderRestriction' {G : StructureGroupoid H} [ClosedUnderRestriction G]
-    {e : PartialHomeomorph H H} (he : e ∈ G) {s : Set H} (hs : IsOpen s) : e.restr s ∈ G :=
-  ClosedUnderRestriction.closedUnderRestriction he s hs
+    {e : PartialHomeomorph H H} (he : e ∈ G) (s : Set H) : e.restr s ∈ G :=
+  ClosedUnderRestriction.closedUnderRestriction he s
 
 lemma StructureGroupoid.restr_mem_of_eqOn {G : StructureGroupoid H} [ClosedUnderRestriction G]
-    {e e' : PartialHomeomorph H H} (he : e ∈ G) (he' : IsOpen e'.source) {s : Set H}
-    (hs : IsOpen s) (heq : EqOn e e' s) (hsub : e'.source ∩ s ⊆ e.source) : e'.restr s ∈ G :=
-  G.mem_of_eqOnSource (closedUnderRestriction' he (he'.inter hs))
+    {e e' : PartialHomeomorph H H} (he : e ∈ G) {s : Set H} (heq : EqOn e e' s)
+    (hsub : e'.source ∩ s ⊆ e.source) : e'.restr s ∈ G :=
+  G.mem_of_eqOnSource (closedUnderRestriction' he (e'.source ∩ s))
     ⟨(inter_eq_right.2 hsub).symm, fun _ hx ↦ (heq hx.2).symm⟩
 
 /-- The trivial restriction-closed groupoid, containing only partial homeomorphisms equivalent
-to the restriction of the identity to the various open subsets. -/
+to the restriction of the identity to the various subsets. -/
 def idRestrGroupoid : StructureGroupoid H where
-  members := { e | ∃ (s : Set H) (_ : IsOpen s), e ≈ PartialHomeomorph.ofSet s }
+  members := { e | ∃ s : Set H, e ≈ PartialHomeomorph.ofSet s }
   trans' := by
-    rintro e e' ⟨s, hs, hse⟩ ⟨s', hs', hse'⟩
-    refine ⟨s ∩ s', hs.inter hs', ?_⟩
+    rintro e e' ⟨s, hse⟩ ⟨s', hse'⟩
+    refine ⟨s ∩ s', ?_⟩
     have := PartialHomeomorph.EqOnSource.trans' hse hse'
     rwa [PartialHomeomorph.ofSet_trans_ofSet] at this
   symm' := by
-    rintro e ⟨s, hs, hse⟩
-    refine ⟨s, hs, ?_⟩
+    rintro e ⟨s, hse⟩
+    refine ⟨s, ?_⟩
     rw [← ofSet_symm]
     exact PartialHomeomorph.EqOnSource.symm' hse
-  id_mem' := ⟨univ, isOpen_univ, eqOnSource_refl _⟩
+  id_mem' := ⟨univ, eqOnSource_refl _⟩
   locality' := by
     intro e h
-    refine ⟨e.source, isOpen_iff_mem_nhds.2 fun x hx ↦ ?_, rfl, fun x hx ↦ ?_⟩ <;>
-      obtain ⟨s, hs, hxs, s', hs', hes'⟩ := h x hx
-    · have hss' : e.source ∩ s = s' := EqOnSource.source_eq hes'
-      exact Filter.mem_of_superset ((hss' ▸ hs').mem_nhds ⟨hx, hxs⟩) inter_subset_left
-    · exact EqOnSource.eqOn hes' ⟨hx, hxs⟩
+    refine ⟨e.source, rfl, fun x hx ↦ ?_⟩
+    obtain ⟨s, -, hxs, s', hes'⟩ := h x hx
+    exact EqOnSource.eqOn hes' ⟨hx, hxs⟩
   mem_of_eqOnSource' := by
-    rintro e e' ⟨s, hs, hse⟩ hee'
-    exact ⟨s, hs, Setoid.trans hee' hse⟩
+    rintro e e' ⟨s, hse⟩ hee'
+    exact ⟨s, Setoid.trans hee' hse⟩
 
-theorem idRestrGroupoid_mem {s : Set H} (hs : IsOpen s) : ofSet s ∈ @idRestrGroupoid H _ :=
-  ⟨s, hs, refl _⟩
+theorem idRestrGroupoid_mem (s : Set H) : ofSet s ∈ @idRestrGroupoid H _ :=
+  ⟨s, refl _⟩
 
 /-- The trivial restriction-closed groupoid is indeed `ClosedUnderRestriction`. -/
 instance closedUnderRestriction_idRestrGroupoid : ClosedUnderRestriction (@idRestrGroupoid H _) :=
   ⟨by
-    rintro e ⟨s', hs', he⟩ s hs
-    use s' ∩ s, hs'.inter hs
+    rintro e ⟨s', he⟩ s
+    use s' ∩ s
     refine Setoid.trans (PartialHomeomorph.EqOnSource.restr he s) ?_
     exact ⟨rfl, fun _ _ ↦ rfl⟩⟩
 
@@ -428,17 +426,17 @@ theorem closedUnderRestriction_iff_id_le (G : StructureGroupoid H) :
   constructor
   · intro _i
     rw [StructureGroupoid.le_iff]
-    rintro e ⟨s, hs, hes⟩
+    rintro e ⟨s, hes⟩
     refine G.mem_of_eqOnSource ?_ hes
     rw [← trans_refl (ofSet s), ofSet_trans]
-    exact closedUnderRestriction' G.id_mem hs
+    exact closedUnderRestriction' G.id_mem s
   · intro h
     constructor
-    intro e he s hs
+    intro e he s
     rw [← ofSet_trans (e : PartialHomeomorph H H) s]
     refine G.trans ?_ he
     apply StructureGroupoid.le_iff.mp h
-    exact idRestrGroupoid_mem hs
+    exact idRestrGroupoid_mem s
 
 /-- The groupoid of all partial homeomorphisms on a topological space `H`
 is closed under restriction. -/
