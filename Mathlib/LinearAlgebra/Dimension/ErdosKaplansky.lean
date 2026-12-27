@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 /-!
 # Erdős-Kaplansky theorem
 
-* `rank_dual_eq_card_dual_of_aleph0_le_rank`: The **Erdős-Kaplansky Theorem** which says that
+* `rank_dual_eq_card_dual_of_aleph0_le_rank`: The *Erdős-Kaplansky Theorem* which says that
   the dimension of an infinite-dimensional dual space over a division ring has dimension
   equal to its cardinality.
 -/
@@ -96,7 +96,7 @@ theorem rank_fun_infinite {ι : Type v} [hι : Infinite ι] : Module.rank K (ι 
       lift_umax.{u, v}, lift_id'.{u, v}, bK.mk_eq_rank'', eq_comm, max_eq_left]
   exact key.2
 
-/-- The **Erdős-Kaplansky Theorem**: the dual of an infinite-dimensional vector space
+/-- The *Erdős-Kaplansky Theorem*: the dual of an infinite-dimensional vector space
   over a division ring has dimension equal to its cardinality. -/
 theorem rank_dual_eq_card_dual_of_aleph0_le_rank' {V : Type*} [AddCommGroup V] [Module K V]
     (h : ℵ₀ ≤ Module.rank K V) : Module.rank Kᵐᵒᵖ (V →ₗ[K] K) = #(V →ₗ[K] K) := by
@@ -107,7 +107,7 @@ theorem rank_dual_eq_card_dual_of_aleph0_le_rank' {V : Type*} [AddCommGroup V] [
   rw [e.rank_eq, e.toEquiv.cardinal_eq]
   apply rank_fun_infinite
 
-/-- The **Erdős-Kaplansky Theorem** over a field. -/
+/-- The *Erdős-Kaplansky Theorem* over a field. -/
 theorem rank_dual_eq_card_dual_of_aleph0_le_rank {K V} [Field K] [AddCommGroup V] [Module K V]
     (h : ℵ₀ ≤ Module.rank K V) : Module.rank K (V →ₗ[K] K) = #(V →ₗ[K] K) := by
   obtain ⟨⟨ι, b⟩⟩ := Module.Free.exists_basis (R := K) (M := V)

@@ -13,7 +13,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Dart
 In a simple graph, a _walk_ is a finite sequence of adjacent vertices, and can be
 thought of equally well as a sequence of directed edges.
 
-**Warning:** graph theorists mean something different by "path" than
+*Warning:* graph theorists mean something different by "path" than
 do homotopy theorists.  A "walk" in graph theory is a "path" in
 homotopy theory.  Another warning: some graph theorists use "path" and
 "simple path" for "walk" and "path."

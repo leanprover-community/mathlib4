@@ -288,7 +288,7 @@ lemma apply_eq_zero_of_mem_orthogonal_span_kerFun {ι : Type*} {x : ι → X} {f
     exact inner_right_of_mem_orthogonal (subset_span (Set.mem_range_self (i, f (x i)))) hf
 
 variable {H} in
-/-- **Representer theorem** (generalized / Schölkopf–Herbrich–Smola, vector-valued form).
+/-- *Representer theorem* (generalized / Schölkopf–Herbrich–Smola, vector-valued form).
 For data points `x i`, an objective `L` that
 sees `f` only through its values `(f (x i))ᵢ`, and a regularizer `Ω` that is strictly increasing
 on `[0, ∞)`, every minimizer of `f ↦ L (f ∘ x) + Ω ‖f‖` over the reproducing kernel Hilbert
