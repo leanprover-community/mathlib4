@@ -68,7 +68,7 @@ theorem meromorphicNFAt_iff_meromorphicAt_and :
     intro hf₀
     classical
     simp [meromorphicOrderAt_congr hf₀, continuousAt_iff_punctured_nhds, Pi.zero_def,
-      tendsto_congr' hf₀, tendsto_const_nhds.tendsto_iff_eq, meromorphicOrderAt_const]
+      tendsto_congr' hf₀, tendsto_const_nhds.tendsto_iff_eq]
   · rw [← nhdsNE_sup_pure, eventuallyEq_sup, eventuallyEq_pure, and_congr_right_iff]
     intro hfg
     rcases eq_or_ne n 0 with rfl | hn
