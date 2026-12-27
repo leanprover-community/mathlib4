@@ -14,11 +14,11 @@ public import Mathlib.Order.DirectedInverseSystem
 
 ## Main results
 
-- `Field.Emb.cardinal_eq_two_pow_rank` : if `E/F` is an algebraic separable field extension
+* `Field.Emb.cardinal_eq_two_pow_rank` : if `E/F` is an algebraic separable field extension
   of infinite degree, then `#(Field.Emb F E) = 2 ^ Module.rank F E`.
   This is in contrast to the case of finite degree, where `#(Field.Emb F E) = Module.rank F E`.
 
-- `Field.Emb.cardinal_eq_two_pow_sepDegree`: more generally, if `E/F` is an algebraic
+* `Field.Emb.cardinal_eq_two_pow_sepDegree`: more generally, if `E/F` is an algebraic
   extension of infinite separable degree, then `#(Field.Emb F E) = 2 ^ Field.sepDegree F E`.
 
 ## Sketch of the proof
@@ -153,12 +153,12 @@ theorem strictMono_leastExt : StrictMono φ := fun i j h ↦ by
 
 theorem adjoin_image_leastExt (i : ι) : E⟮<i⟯ = adjoin F (b '' Iio (φ i)) := by
   refine le_antisymm (adjoin.mono _ _ _ ?_) (adjoin_le_iff.mpr ?_)
-  · rw [image_comp]; apply image_mono; rintro _ ⟨j, hj, rfl⟩; exact strictMono_leastExt hj
-  · rintro _ ⟨j, hj, rfl⟩; contrapose hj; exact ((isLeast_leastExt i).2 hj).not_gt
+  · rw [image_comp]; apply image_mono; rintro - ⟨j, hj, rfl⟩; exact strictMono_leastExt hj
+  · rintro - ⟨j, hj, rfl⟩; contrapose hj; exact ((isLeast_leastExt i).2 hj).not_gt
 
 theorem iSup_adjoin_eq_top : ⨆ i : ι, E⟮<i⟯ = ⊤ := by
   simp_rw [adjoin_image_leastExt, eq_top_iff, ← adjoin_basis_eq_top, adjoin_le_iff]
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   refine le_iSup (α := IntermediateField F E) _ (i⁺) (subset_adjoin _ _ ⟨i, ?_, rfl⟩)
   exact (lt_succ i).trans_le strictMono_leastExt.le_apply
 
@@ -186,8 +186,7 @@ theorem succEquiv_coherence (i : ι) (f) : (succEquiv i f).1 =
 instance (i : ι) : FiniteDimensional (E⟮<i⟯) (E⟮<i⟯⟮b (φ i)⟯) :=
   adjoin.finiteDimensional ((Algebra.IsAlgebraic.tower_top (K := F) _).isAlgebraic _).isIntegral
 
-theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ :=
-  lt_aleph0_of_finite _
+theorem deg_lt_aleph0 (i : ι) : #(X i) < ℵ₀ := by simp
 
 open WithTop in
 /-- Extend the family `E⟮<i⟯, i : ι` by adjoining a top element. -/
@@ -248,7 +247,7 @@ section Lim
 variable {i : WithTop (Module.rank F E).ord.ToType} -- WithTop ι doesn't work
 
 theorem directed_filtration : Directed (· ≤ ·) fun j : Iio i ↦ filtration j.val :=
-  (filtration.monotone.comp <| Subtype.mono_coe _).directed_le
+  (filtration.monotone.comp <| Subtype.val_monotone _).directed_le
 
 variable (hi : IsSuccPrelimit i)
 include hi
@@ -259,7 +258,7 @@ theorem iSup_filtration : ⨆ j : Iio i, filtration j = filtration i := by
   · rw [← range_coe, iSup_range']; exact iSup_adjoin_eq_top
   refine (iSup_le fun j ↦ filtration.monotone (mem_Iio.1 j.property).le).antisymm
     (adjoin_le_iff.2 ?_)
-  rintro _ ⟨j, hj, rfl⟩
+  rintro - ⟨j, hj, rfl⟩
   refine le_iSup (α := IntermediateField F E) _ ⟨j⁺, ?_⟩ (subset_adjoin F _ ?_)
   exacts [⟨j, lt_succ j, rfl⟩, hi.succ_lt (coe_lt_coe.mpr hj)]
 

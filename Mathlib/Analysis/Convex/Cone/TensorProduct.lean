@@ -39,9 +39,10 @@ to avoid explicit topology assumptions on `Module.Dual`.
 
 The proof relies on the following result:
 
-* **Bipolar theorem** (`ProperCone.dual_dual_flip`): The double dual of a closed cone is itself.
+* *Bipolar theorem* (`ProperCone.dual_dual_flip`): The double dual of a closed cone is itself.
 
 This requires:
+
 * Hahn-Banach separation, which is available because a finite-dimensional Hausdorff real topological
   vector space is locally convex
 * a continuous perfect pairing between the space and its dual
@@ -57,7 +58,7 @@ This requires:
 
 ## References
 
-* [Aubrun et al. *Entangleability of cones*][aubrunEntangleabilityCones2021]
+* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
 -/
 
 public section
@@ -149,7 +150,7 @@ theorem minTensorProduct_eq_max_iff_of_simplicial_left (C₁ : PointedCone ℝ E
     -- `b i ⊗ₜ l`.
     let T : E ⊗[ℝ] F →ₗ[ℝ] F := (TensorProduct.lid ℝ F).toLinearMap ∘ₗ (b.coord i).rTensor F
     have hT : minTensorProduct (hull ℝ s) C₂.toPointedCone ≤
-        (LinearMap.ker T).restrictScalars {c : ℝ // 0 ≤ c} := by
+        (LinearMap.ker T).restrictScalars (Nonneg ℝ) := by
       refine Submodule.span_le.mpr ?_
       rintro _ ⟨x, hx, y, -, rfl⟩
       simp [T, hb i his x (hull_le_span ℝ s hx)]

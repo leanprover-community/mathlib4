@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2018 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Kim Morrison, Markus Himmel
+Authors: Kim Morrison, Julia Himmel
 -/
 module
 
@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 
 This file defines (co)equalizers as special cases of (co)limits.
 
-An equalizer is the categorical generalization of the subobject ${a ∈ A | f(a) = g(a)}$ known
+An equalizer is the categorical generalization of the subobject $`{a ∈ A | f(a) = g(a)}` known
 from abelian groups or modules. It is a limit cone over the diagram formed by `f` and `g`.
 
 A coequalizer is the dual concept.
@@ -42,7 +42,7 @@ general limits can be used.
 
 ## References
 
-* [F. Borceux, *Handbook of Categorical Algebra 1*][borceux-vol1]
+* {cite "borceux-vol1"}[F. Borceux, _Handbook of Categorical Algebra 1_]
 -/
 
 @[expose] public section
@@ -204,6 +204,7 @@ def parallelPairObj (X Y : C) (x : WalkingParallelPair) : C :=
 variable [Category.{v} C]
 
 /-- Implementation of `parallelPair`, do not use directly. -/
+@[implicit_reducible]
 def parallelPairHom (f g : X ⟶ Y) {x y : WalkingParallelPair} (h : x ⟶ y) :
     parallelPairObj X Y x ⟶ parallelPairObj X Y y :=
   match h with
@@ -471,7 +472,7 @@ This is a special case of `IsColimit.homIso'`, often useful to construct adjunct
 -/]
 def Fork.IsLimit.homIso {X Y : C} {f g : X ⟶ Y} {t : Fork f g} (ht : IsLimit t) (Z : C) :
     (Z ⟶ t.pt) ≃ { h : Z ⟶ X // h ≫ f = h ≫ g } where
-  toFun k := ⟨k ≫ t.ι, by simp only [Category.assoc, t.condition]⟩
+  toFun k := ⟨k ≫ t.ι, by simp [t.condition]⟩
   invFun h := (Fork.IsLimit.lift' ht _ h.prop).val
   left_inv _ := Fork.IsLimit.hom_ext ht (Fork.IsLimit.lift' _ _ _).prop
   right_inv _ := Subtype.ext (Fork.IsLimit.lift' ht _ _).prop
@@ -540,7 +541,7 @@ def Fork.mkHom {s t : Fork f g} (k : s.pt ⟶ t.pt) (w : k ≫ t.ι = s.ι) : s 
     · simp only [Fork.app_one_eq_ι_comp_left, ← Category.assoc]
       congr
 
-@[reassoc (attr := simp)]
+@[to_dual (attr := reassoc (attr := simp)) π_comp_hom]
 theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι := by
   cases s; cases t; cases f; aesop
 
@@ -548,11 +549,24 @@ theorem Fork.hom_comp_ι {s t : Fork f g} (f : s ⟶ t) : f.hom ≫ t.ι = s.ι 
 it suffices to give an isomorphism between the cone points
 and check that it commutes with the `ι` morphisms.
 -/
-@[simps, to_dual none] -- TODO: use `to_dual_for` instead
+@[simps]
 def Fork.ext {s t : Fork f g} (i : s.pt ≅ t.pt) (w : i.hom ≫ t.ι = s.ι := by cat_disch) :
     s ≅ t where
   hom := Fork.mkHom i.hom w
   inv := Fork.mkHom i.inv (by rw [← w, Iso.inv_hom_id_assoc])
+
+/-- To construct an isomorphism between coforks,
+it suffices to give an isomorphism between the cocone points
+and check that it commutes with the `π` morphisms.
+-/
+@[simps]
+def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
+    s ≅ t where
+  hom := Cofork.mkHom i.hom w
+  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
+
+to_dual_for Fork.ext := Cofork.ext i (by simp [← w])
+to_dual_for Cofork.ext := Fork.ext i (by simp [← w])
 
 /-- Two forks of the form `ofι` are isomorphic whenever their `ι`'s are equal. -/
 @[to_dual CoforkOfπ.ext
@@ -570,6 +584,7 @@ def Fork.isoForkOfι (c : Fork f g) : c ≅ Fork.ofι c.ι c.condition :=
 If `f, g : X ⟶ Y` and `f', g : X' ⟶ Y'` pairwise form a commutative square with isomorphisms
 `X ≅ X'` and `Y ≅ Y'`, the categories of forks are equivalent.
 -/
+@[implicit_reducible]
 def Fork.equivOfIsos {X Y : C} {f g : X ⟶ Y} {X' Y' : C}
     {f' g' : X' ⟶ Y'} (e₀ : X ≅ X') (e₁ : Y ≅ Y')
     (comm₁ : e₀.hom ≫ f' = f ≫ e₁.hom := by cat_disch)
@@ -621,22 +636,8 @@ def Fork.isLimitOfIsos {X' Y' : C} (c : Fork f g) (hc : IsLimit c)
     (comm₃ : e.hom ≫ c'.ι = c.ι ≫ e₀.hom := by cat_disch) : IsLimit c' :=
   (Fork.isLimitEquivOfIsos c c' e₀ e₁ e) hc
 
-@[reassoc (attr := simp)]
-theorem Cofork.π_comp_hom {s t : Cofork f g} (f : s ⟶ t) : s.π ≫ f.hom = t.π := by
-  cases s; cases t; cases f; aesop
-
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom := Cofork.π_comp_hom
 @[deprecated (since := "2026-09-25")] alias Fork.π_comp_hom_assoc := Cofork.π_comp_hom_assoc
-
-/-- To construct an isomorphism between coforks,
-it suffices to give an isomorphism between the cocone points
-and check that it commutes with the `π` morphisms.
--/
-@[simps]
-def Cofork.ext {s t : Cofork f g} (i : s.pt ≅ t.pt) (w : s.π ≫ i.hom = t.π := by cat_disch) :
-    s ≅ t where
-  hom := Cofork.mkHom i.hom w
-  inv := Cofork.mkHom i.inv (by rw [Iso.comp_inv_eq, w])
 
 /--
 Given two coforks with isomorphic components in such a way that the natural diagrams commute, then
@@ -861,6 +862,7 @@ variable {f g : X ⟶ Y} {Z : C} (h : Z ⟶ X)
 /--
 Given a fork `s` on morphisms `f, g : X ⟶ Y` and a pullback cone `c` on `s.ι : s.pt ⟶ X` and a
 morphism `h : Z ⟶ X`, the projection `c.snd : c.pt ⟶ Z` induces a fork on `h ≫ f` and `h ≫ g`.
+
 ```
 c.pt → Z
 |      |
@@ -978,7 +980,7 @@ variable {C} [IsSplitMono f]
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`.
 Here we build the cone, and show in `isSplitMonoEqualizes` that it is a limit cone.
 -/
-@[to_dual (attr := simps (rhsMd := default))
+@[to_dual (attr := simps (rhsMd := default), implicit_reducible)
 /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`.
 Here we build the cocone, and show in `isSplitEpiCoequalizes` that it is a colimit cocone.
 -/]
@@ -989,7 +991,6 @@ noncomputable def coneOfIsSplitMono : Fork (𝟙 Y) (retraction f ≫ f) :=
 theorem coneOfIsSplitMono_ι : (coneOfIsSplitMono f).ι = f :=
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A split mono `f` equalizes `(retraction f ≫ f)` and `(𝟙 Y)`. -/
 @[to_dual /-- A split epi `f` coequalizes `(f ≫ section_ f)` and `(𝟙 X)`. -/]
 noncomputable def isSplitMonoEqualizes {X Y : C} (f : X ⟶ Y) [IsSplitMono f] :

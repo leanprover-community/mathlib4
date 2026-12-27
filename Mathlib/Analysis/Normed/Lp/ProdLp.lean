@@ -15,9 +15,7 @@ Given two metric spaces, one can put the max distance on their product, but ther
 a whole family of natural distances, indexed by a parameter `p : ℝ≥0∞`, that also induce
 the product topology. We define them in this file. For `0 < p < ∞`, the distance on `α × β`
 is given by
-$$
-d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.
-$$
+$$`  d(x, y) = \left(d(x_1, y_1)^p + d(x_2, y_2)^p\right)^{1/p}.  `
 For `p = ∞` the distance is the supremum of the distances and `p = 0` the distance is the
 cardinality of the elements that are not equal.
 
@@ -34,7 +32,6 @@ statements for the coordinate functions, for instance.
 
 If you wish to endow a type synonym of `α × β` with the `L^p` distance, you can use
 `pseudoMetricSpaceToProd` and the declarations below that one.
-
 
 ## Implementation notes
 
@@ -158,7 +155,6 @@ assuming `[Fact (1 ≤ p)]` or metric properties of the spaces `α` and `β`. Th
 the rewrite lemmas for each of three cases `p = 0`, `p = ∞` and `0 < p.toReal`.
 -/
 
-
 section EDist
 
 variable [EDist α] [EDist β]
@@ -169,7 +165,7 @@ separate from `WithLp.instProdPseudoEMetric` since the latter requires the type 
 
 Registering this separately allows for a future emetric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdEDist : EDist (WithLp p (α × β)) where
   edist f g :=
     if _hp : p = 0 then
@@ -185,7 +181,7 @@ variable {p α β}
 theorem prod_edist_eq_card (f g : WithLp 0 (α × β)) :
     edist f g =
       (if edist f.fst g.fst = 0 then 0 else 1) + (if edist f.snd g.snd = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_edist_eq_add (hp : 0 < p.toReal) (f g : WithLp p (α × β)) :
     edist f g = (edist f.fst g.fst ^ p.toReal + edist f.snd g.snd ^ p.toReal) ^ (1 / p.toReal) :=
@@ -202,10 +198,12 @@ section EDistProp
 variable {α β}
 variable [PseudoEMetricSpace α] [PseudoEMetricSpace β]
 
-/-- The distance from one point to itself is always zero.
+/--
+The distance from one point to itself is always zero.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   rcases p.trichotomy with (rfl | rfl | h)
   · classical
@@ -214,10 +212,12 @@ theorem prod_edist_self (f : WithLp p (α × β)) : edist f f = 0 := by
   · simp [prod_edist_eq_add h, ENNReal.zero_rpow_of_pos h,
       ENNReal.zero_rpow_of_pos (inv_pos.2 h)]
 
-/-- The distance is symmetric.
+/--
+The distance is symmetric.
 
 This holds independent of `p` and does not require `[Fact (1 ≤ p)]`. We keep it separate
-from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`. -/
+from `WithLp.instProdPseudoEMetricSpace` so it can be used also for `p < 1`.
+-/
 theorem prod_edist_comm (f g : WithLp p (α × β)) : edist f g = edist g f := by
   rcases p.trichotomy with (rfl | rfl | h)
   · simp only [prod_edist_eq_card, edist_comm]
@@ -236,7 +236,7 @@ separate from `WithLp.instProdPseudoMetricSpace` since the latter requires the t
 
 Registering this separately allows for a future metric-like structure on `WithLp p (α × β)` for
 `p < 1` satisfying a relaxed triangle inequality. The terminology for this varies throughout the
-literature, but it is sometimes called a *quasi-metric* or *semi-metric*. -/
+literature, but it is sometimes called a _quasi-metric_ or _semi-metric_. -/
 instance instProdDist : Dist (WithLp p (α × β)) where
   dist f g :=
     if _hp : p = 0 then
@@ -250,7 +250,7 @@ variable {p α β}
 
 theorem prod_dist_eq_card (f g : WithLp 0 (α × β)) : dist f g =
     (if dist f.fst g.fst = 0 then 0 else 1) + (if dist f.snd g.snd = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_dist_eq_add (hp : 0 < p.toReal) (f g : WithLp p (α × β)) :
     dist f g = (dist f.fst g.fst ^ p.toReal + dist f.snd g.snd ^ p.toReal) ^ (1 / p.toReal) :=
@@ -271,7 +271,7 @@ separate from `WithLp.instProdSeminormedAddCommGroup` since the latter requires 
 hypothesis `[Fact (1 ≤ p)]` in order to prove the triangle inequality.
 
 Registering this separately allows for a future norm-like structure on `WithLp p (α × β)` for
-`p < 1` satisfying a relaxed triangle inequality. These are called *quasi-norms*. -/
+`p < 1` satisfying a relaxed triangle inequality. These are called _quasi-norms_. -/
 instance instProdNorm : Norm (WithLp p (α × β)) where
   norm f :=
     if _hp : p = 0 then
@@ -286,7 +286,7 @@ variable {p α β}
 @[simp]
 theorem prod_norm_eq_card (f : WithLp 0 (α × β)) :
     ‖f‖ = (if ‖f.fst‖ = 0 then 0 else 1) + (if ‖f.snd‖ = 0 then 0 else 1) := by
-  convert! ite_eq_left rfl
+  exact ite_eq_left rfl
 
 theorem prod_norm_eq_sup (f : WithLp ∞ (α × β)) : ‖f‖ = ‖f.fst‖ ⊔ ‖f.snd‖ := rfl
 
@@ -311,14 +311,13 @@ antiLipschitz.
 
 We only register this emetric space structure as a temporary instance, as the true instance (to be
 registered later) will have as uniformity exactly the product uniformity, instead of the one coming
-from the edistance (which is equal to it, but not defeq). See Note [forgetful inheritance]
+from the edistance (which is equal to it, but not defeq). See {library_note}`forgetful inheritance`
 explaining why having definitionally the right uniformity is often important.
 
 TODO: the results about uniformity and bornology should be using the tools in
 `Mathlib.Topology.MetricSpace.Bilipschitz`, so that they can be inlined in the next section and
 the only remaining results are about `Lipschitz` and `Antilipschitz`.
 -/
-
 
 variable [hp : Fact (1 ≤ p)]
 
@@ -367,7 +366,8 @@ theorem prod_sup_edist_ne_top_aux [PseudoMetricSpace α] [PseudoMetricSpace β]
 
 variable (α β)
 
-/-- Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
+/--
+Endowing the space `WithLp p (α × β)` with the `L^p` pseudometric structure. This definition is
 not satisfactory, as it does not register the fact that the topology, the uniform structure, and the
 bornology coincide with the product ones. Therefore, we do not register it as an instance. Using
 this as a temporary pseudoemetric space instance, we will show that the uniform structure is equal
@@ -375,7 +375,7 @@ this as a temporary pseudoemetric space instance, we will show that the uniform 
 structure and the bornology by the product ones using this pseudometric space,
 `PseudoMetricSpace.replaceUniformity`, and `PseudoMetricSpace.replaceBornology`.
 
-See note [reducible non-instances] -/
+See {library_note}`reducible non-instances` -/
 abbrev prodPseudoMetricAux [PseudoMetricSpace α] [PseudoMetricSpace β] :
     PseudoMetricSpace (WithLp p (α × β)) :=
   PseudoEMetricSpace.toPseudoMetricSpaceOfDist dist
@@ -961,7 +961,6 @@ def prodEquivₗᵢ : WithLp ∞ (α × β) ≃ₗᵢ[𝕜] α × β where
   map_smul' _c _f := rfl
   norm_map' x := prod_norm_toLp (ofLp x)
 
-
 end IsBoundedSMul
 
 instance instProdNormSMulClass [SeminormedRing 𝕜] [Module 𝕜 α] [Module 𝕜 β]
@@ -997,13 +996,12 @@ lemma idemFst_apply (x : WithLp p (α × β)) : idemFst x = toLp p (x.fst, 0) :=
 
 lemma idemSnd_apply (x : WithLp p (α × β)) : idemSnd x = toLp p (0, x.snd) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma idemFst_add_idemSnd :
-    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoidHom.ext
+    idemFst + idemSnd = (1 : AddMonoid.End (WithLp p (α × β))) := AddMonoid.End.ext
   fun x => by
-    rw [AddMonoidHom.add_apply, idemFst_apply, idemSnd_apply, AddMonoid.End.coe_one, id_eq,
-      ← toLp_add, Prod.mk_add_mk, zero_add, add_zero]
+    rw [add_apply, idemFst_apply, idemSnd_apply, one_apply_eq_self, ← toLp_add,
+      Prod.mk_add_mk, zero_add, add_zero]
     rfl
 
 lemma idemFst_compl : (1 : AddMonoid.End (WithLp p (α × β))) - idemFst = idemSnd := by

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Fin.Fin2
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tuples of types, and their categorical structure.
 
@@ -55,8 +52,9 @@ def Arrow (α : TypeVec.{u} n) (β : TypeVec.{v} n) :=
 @[inherit_doc] scoped[MvFunctor] infixl:40 " ⟹ " => TypeVec.Arrow
 open scoped MvFunctor
 
-variable {α : TypeVec.{u} n} {β : TypeVec.{v} n} {γ : TypeVec.{w} n} {δ : TypeVec.{x} n} in
 section
+
+variable {α : TypeVec.{u} n} {β : TypeVec.{v} n} {γ : TypeVec.{w} n} {δ : TypeVec.{x} n}
 
 /-- Extensionality for arrows -/
 @[ext]
@@ -69,7 +67,6 @@ instance Arrow.inhabited (α β : TypeVec n) [∀ i, Inhabited (β i)] : Inhabit
 
 /-- identity of arrow composition -/
 def id {α : TypeVec n} : α ⟹ α := fun _ x => x
-
 
 /-- arrow composition in the category of `TypeVec` -/
 def comp (g : β ⟹ γ) (f : α ⟹ β)
@@ -317,7 +314,6 @@ def typevecCasesCons₂ (n : ℕ) (t t' : Type*) (v v' : TypeVec n)
   rw [← split_dropFun_lastFun fs]
   apply F
 
-
 theorem typevecCasesNil₂_appendFun {β : Fin2.elim0 ⟹ Fin2.elim0 → Sort*} (f : β nilFun) :
     typevecCasesNil₂ f nilFun = f :=
   rfl
@@ -453,19 +449,18 @@ def prod.mk : ∀ {n} {α β : TypeVec.{u} n} (i : Fin2 n), α i → β i → (�
 
 end
 
-
 @[simp]
 theorem prod_fst_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.fst i (prod.mk i a b) = a := by
   induction i with
-  | fz => simp_all only [prod.fst, prod.mk]
+  | fz => simp [prod.fst, prod.mk]
   | fs _ i_ih => apply i_ih
 
 @[simp]
 theorem prod_snd_mk {α β : TypeVec n} (i : Fin2 n) (a : α i) (b : β i) :
     TypeVec.prod.snd i (prod.mk i a b) = b := by
   induction i with
-  | fz => simp_all [prod.snd, prod.mk]
+  | fz => simp [prod.snd, prod.mk]
   | fs _ i_ih => apply i_ih
 
 /-- `prod` is functorial -/
@@ -473,8 +468,6 @@ protected def prod.map : ∀ {n} {α α' β β' : TypeVec.{u} n}, α ⟹ β → 
   | succ _, α, α', β, β', x, y, Fin2.fs _, a =>
     @prod.map _ (drop α) (drop α') (drop β) (drop β') (dropFun x) (dropFun y) _ a
   | succ _, _, _, _, _, x, y, Fin2.fz, a => (x _ a.1, y _ a.2)
-
-
 
 @[inherit_doc] scoped[MvFunctor] infixl:45 " ⊗' " => TypeVec.prod.map
 
@@ -561,7 +554,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem diag_sub_val {n} {α : TypeVec.{u} n} : subtypeVal (repeatEq α) ⊚ diagSub = prod.diag := by
   ext i x
   induction i with
-  | fz => simp only [comp, subtypeVal, diagSub, prod.diag]
+  | fz => simp [comp, subtypeVal, diagSub, prod.diag]
   | fs _ i_ih => apply @i_ih (drop α)
 
 theorem prod_id : ∀ {n} {α β : TypeVec.{u} n}, (id ⊗' id) = (id : α ⊗ β ⟹ _) := by

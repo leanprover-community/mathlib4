@@ -63,22 +63,24 @@ theorem toSphere_apply_aux (s : Set (sphere (0 : E) 1)) (r : Ioi (0 : ℝ)) :
 
 variable [BorelSpace E]
 
-theorem toSphere_apply' {s : Set (sphere (0 : E) 1)} (hs : MeasurableSet s) :
+theorem toSphere_apply {s : Set (sphere (0 : E) 1)} (hs : MeasurableSet s) :
     μ.toSphere s = dim E * μ (Ioo (0 : ℝ) 1 • ((↑) '' s)) := by
   rw [toSphere, smul_apply, fst_apply hs, restrict_apply (measurable_fst hs),
     ((MeasurableEmbedding.subtypeVal (measurableSet_singleton _).compl).comp
       (Homeomorph.measurableEmbedding _)).comap_apply,
     image_comp, Homeomorph.image_symm, univ_prod, ← Set.prod_eq, nsmul_eq_mul, toSphere_apply_aux]
 
+@[deprecated (since := "2026-11-23")] alias toSphere_apply' := MeasureTheory.Measure.toSphere_apply
+
 theorem toSphere_apply_univ' : μ.toSphere univ = dim E * μ (ball 0 1 \ {0}) := by
-  rw [μ.toSphere_apply' .univ, image_univ, Subtype.range_coe, Ioo_smul_sphere_zero] <;> simp
+  rw [μ.toSphere_apply .univ, image_univ, Subtype.range_coe, Ioo_smul_sphere_zero] <;> simp
 
 instance toSphere.instIsOpenPosMeasure [FiniteDimensional ℝ E] [μ.IsOpenPosMeasure] :
     μ.toSphere.IsOpenPosMeasure where
   open_pos := by
     nontriviality E using not_nonempty_iff_eq_empty
     rintro U hUo hU
-    rw [μ.toSphere_apply' hUo.measurableSet]
+    rw [μ.toSphere_apply hUo.measurableSet]
     apply mul_ne_zero (by simp [Module.finrank_pos.ne'])
     exact isOpen_Ioo.smul_sphere one_ne_zero (by simp) hUo |>.measure_ne_zero _ (by simpa)
 
@@ -127,15 +129,18 @@ lemma volumeIoiPow_apply_Iio (n : ℕ) (x : Ioi (0 : ℝ)) :
 
 /-- The intervals `(0, k + 1)` have finite measure `MeasureTheory.Measure.volumeIoiPow _`
 and cover the whole open ray `(0, +∞)`. -/
-def finiteSpanningSetsIn_volumeIoiPow_range_Iio (n : ℕ) :
+def finiteSpanningSetsInVolumeIoiPowRangeIio (n : ℕ) :
     FiniteSpanningSetsIn (volumeIoiPow n) (range Iio) where
   set k := Iio ⟨k + 1, mem_Ioi.2 k.cast_add_one_pos⟩
   set_mem _ := mem_range_self _
   finite k := by simp [volumeIoiPow_apply_Iio]
   spanning := iUnion_eq_univ_iff.2 fun x ↦ ⟨⌊x.val⌋₊, Nat.lt_floor_add_one x.val⟩
 
+@[deprecated (since := "2026-12-21")]
+alias finiteSpanningSetsIn_volumeIoiPow_range_Iio := finiteSpanningSetsInVolumeIoiPowRangeIio
+
 instance (n : ℕ) : SigmaFinite (volumeIoiPow n) :=
-  (finiteSpanningSetsIn_volumeIoiPow_range_Iio n).sigmaFinite
+  (finiteSpanningSetsInVolumeIoiPowRangeIio n).sigmaFinite
 
 /-- The homeomorphism `homeomorphUnitSphereProd E` sends an additive Haar measure `μ`
 to the product of `μ.toSphere` and `MeasureTheory.Measure.volumeIoiPow (dim E - 1)`,
@@ -148,12 +153,12 @@ theorem measurePreserving_homeomorphUnitSphereProd :
   refine prod_eq_generateFrom generateFrom_measurableSet
     ((borel_eq_generateFrom_Iio _).symm.trans BorelSpace.measurable_eq.symm)
     isPiSystem_measurableSet isPiSystem_Iio
-    μ.toSphere.toFiniteSpanningSetsIn (finiteSpanningSetsIn_volumeIoiPow_range_Iio _)
+    μ.toSphere.toFiniteSpanningSetsIn (finiteSpanningSetsInVolumeIoiPowRangeIio _)
     fun s hs ↦ forall_mem_range.2 fun r ↦ ?_
   have : Ioo (0 : ℝ) r = r.val • Ioo (0 : ℝ) 1 := by
     simp [LinearOrderedField.smul_Ioo r.property.out]
   have hpos : 0 < dim E := Module.finrank_pos
-  rw [(Homeomorph.measurableEmbedding _).map_apply, toSphere_apply' _ hs, volumeIoiPow_apply_Iio,
+  rw [(Homeomorph.measurableEmbedding _).map_apply, toSphere_apply _ hs, volumeIoiPow_apply_Iio,
     comap_subtypeVal_apply (measurableSet_singleton _).compl, toSphere_apply_aux, this,
     smul_assoc, μ.addHaar_smul_of_nonneg r.property.out.le, Nat.sub_add_cancel hpos,
     Nat.cast_pred hpos, sub_add_cancel, mul_right_comm, ← ENNReal.ofReal_natCast,
@@ -227,7 +232,7 @@ theorem toSphereBallBound_mul_measure_unitBall_le_toSphere_ball {ε : ℝ}
         using this (ε := min ε 2) (by simp [hε]) (by simp)
     · gcongr
       simp
-  rw [μ.toSphere_apply' measurableSet_ball, Subtype.image_ball, ofPred_mem_eq]
+  rw [μ.toSphere_apply measurableSet_ball, Subtype.image_ball, ofPred_mem_eq]
   grw [← ball_subset_sector_of_small_epsilon] <;> try assumption
   · have hdim : Module.finrank ℝ E ≠ 0 := Module.finrank_pos.ne'
     have : min (ENNReal.ofReal ε) 2 = ENNReal.ofReal ε := by simpa
@@ -235,13 +240,15 @@ theorem toSphereBallBound_mul_measure_unitBall_le_toSphere_ball {ε : ℝ}
       toSphereBallBound, mul_assoc, ENNReal.ofNNReal_toNNReal, this, hdim, hε]
   · simp
 
-/-- A ball of radius `ε` on the unit sphere in a real normed space
+/--
+A ball of radius `ε` on the unit sphere in a real normed space
 has measure at least `toSphereBallBound n ε * μ (ball 0 1)`,
 where `n` is the dimension of the space,
 `toSphereBallBound n ε` is a lower estimate that depends only on the dimension and `ε`,
 which is positive for positive `n` and `ε`.
 
-This is a version stated in terms `MeasureTheory.Measure.real`. -/
+This is a version stated in terms `MeasureTheory.Measure.real`.
+-/
 theorem toSphereBallBound_mul_measureReal_unitBall_le_toSphere_ball
     {ε : ℝ} (hε : 0 < ε) (x : sphere (0 : E) 1) :
     toSphereBallBound (Module.finrank ℝ E) ε * μ.real (ball 0 1) ≤
@@ -292,7 +299,7 @@ lemma integrableOn_fun_norm_addHaar {f : ℝ → F} {r : ℝ} :
       intro x hx
       simp only [support_indicator, mem_inter_iff, mem_Ioo, Function.mem_support, ne_eq,
         smul_eq_zero, pow_eq_zero_iff', not_or, not_and, Decidable.not_not] at hx
-      refine mem_Ioi.mpr hx.1.1
+      exact mem_Ioi.mpr hx.1.1
     _ ↔ IntegrableOn (fun y ↦ y ^ (Module.finrank ℝ E - 1) • f y) (Ioo 0 r) volume := by
       rw [← integrable_indicator_iff measurableSet_Ioo, ← integrableOn_univ]
 

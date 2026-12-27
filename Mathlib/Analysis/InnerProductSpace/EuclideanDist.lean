@@ -9,9 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Euclidean distance on a finite-dimensional space
 
@@ -25,7 +22,6 @@ distance. This way we hide the usage of `toEuclidean` behind an API.
 -/
 
 @[expose] public section
-
 
 open scoped Topology
 

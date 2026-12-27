@@ -34,7 +34,7 @@ to cycles and `X.descOpcycles` for morphisms from opcycles.
 
 ## References
 
-* [Jean-Louis Verdier, *Des catégories dérivées des catégories abéliennes*, II.4][verdier1996]
+* {cite "verdier1996"}[J.-L. Verdier, _Des catégories dérivées des catégories abéliennes_], II.4
 -/
 
 @[expose] public section
@@ -221,7 +221,7 @@ lemma cyclesMap_comp (α : mk₂ f g ⟶ mk₂ f' g') (α' : mk₂ f' g' ⟶ mk�
     X.cyclesMap_i f' g' f'' g'' α' _ n rfl,
     X.cyclesMap_i_assoc f g f' g' α _ n rfl,
     ← Functor.map_comp]
-  exact (X.cyclesMap_i _ _ _ _ _ _ _).symm
+  exact (X.cyclesMap_i ..).symm
 
 /-- The functoriality of `X.opcycles` with respect to morphisms in
 `ComposableArrows ι 2`. -/
@@ -233,7 +233,7 @@ noncomputable def opcyclesMap (α : mk₂ f g ⟶ mk₂ f' g') (n : ℤ) :
       rw [← X.δ_naturality_assoc f g f' g'
         (homMk₁ (α.app 0) (α.app 1) (naturality' α 0 1))
         (homMk₁ (α.app 1) (α.app 2) (naturality' α 1 2)) _ _,
-        δ_pOpcycles _ _ _ _ _, comp_zero])
+        δ_pOpcycles .., comp_zero])
 
 @[reassoc]
 lemma p_opcyclesMap (α : mk₂ f g ⟶ mk₂ f' g') (β : mk₁ f ⟶ mk₁ f') (n : ℤ)
@@ -455,7 +455,7 @@ noncomputable def δToCycles (hn₁ : n₀ + 1 = n₁ := by lia) :
 lemma δToCycles_iCycles (hn₁ : n₀ + 1 = n₁) :
     X.δToCycles f₁ f₂ f₃ n₀ n₁ hn₁ ≫ X.iCycles f₁ f₂ n₁ =
       X.δ f₂ f₃ n₀ n₁ hn₁ := by
-  simp only [δToCycles, liftCycles_i]
+  simp [δToCycles]
 
 @[reassoc (attr := simp)]
 lemma δ_toCycles (hn₁ : n₀ + 1 = n₁ := by lia) :
@@ -476,7 +476,7 @@ noncomputable def δFromOpcycles (hn₁ : n₀ + 1 = n₁ := by lia) :
 lemma pOpcycles_δFromOpcycles (hn₁ : n₀ + 1 = n₁) :
     X.pOpcycles f₂ f₃ n₀ ≫ X.δFromOpcycles f₁ f₂ f₃ n₀ n₁ hn₁ =
       X.δ f₁ f₂ n₀ n₁ hn₁ := by
-  simp only [δFromOpcycles, p_descOpcycles]
+  simp [δFromOpcycles]
 
 @[reassoc (attr := simp)]
 lemma fromOpcycles_δ (hn₁ : n₀ + 1 = n₁ := by lia) :

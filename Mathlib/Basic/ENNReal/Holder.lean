@@ -11,7 +11,7 @@ public import Mathlib.Basic.ENNReal.Inv
 
 This file defines a new class: `ENNReal.HolderTriple` which takes arguments `p q r : ℝ≥0∞`,
 with `r` marked as a `semiOutParam`, and states that `p⁻¹ + q⁻¹ = r⁻¹`. This is exactly the
-condition for which **Hölder's inequality** is valid (see `MeasureTheory.MemLp.smul`).
+condition for which *Hölder's inequality* is valid (see `MeasureTheory.MemLp.smul`).
 This allows us to declare a heterogeneous scalar multiplication (`HSMul`) instance on
 `MeasureTheory.Lp` spaces.
 
@@ -28,10 +28,10 @@ public section
 namespace ENNReal
 
 /-- A class stating that `p q r : ℝ≥0∞` satisfy `p⁻¹ + q⁻¹ = r⁻¹`.
-This is exactly the condition for which **Hölder's inequality** is valid
+This is exactly the condition for which *Hölder's inequality* is valid
 (see `MeasureTheory.MemLp.smul`).
 
-When `r := 1`, one generally says that `p q` are **Hölder conjugate**.
+When `r := 1`, one generally says that `p q` are *Hölder conjugate*.
 
 This class exists so that we can define a heterogeneous scalar multiplication
 on `MeasureTheory.Lp`, and this is why `r` must be marked as a
@@ -48,7 +48,7 @@ abbrev HolderConjugate (p q : ℝ≥0∞) := HolderTriple p q 1
 lemma holderConjugate_iff {p q : ℝ≥0∞} : HolderConjugate p q ↔ p⁻¹ + q⁻¹ = 1 := by
   simp [holderTriple_iff]
 
-/-! ### Hölder triples -/
+/-! ## Hölder triples -/
 
 namespace HolderTriple
 
@@ -67,6 +67,9 @@ instance instInfty (p : ℝ≥0∞) : HolderTriple p ∞ p where
 
 instance instZero (p : ℝ≥0∞) : HolderTriple p 0 0 where
   inv_add_inv_eq_inv := by simp
+
+lemma zero_iff {p q : ℝ≥0∞} : HolderTriple p q 0 ↔ p = 0 ∨ q = 0 := by
+  simp [holderTriple_iff]
 
 variable (p q r : ℝ≥0∞) [HolderTriple p q r]
 
@@ -121,7 +124,7 @@ lemma holderConjugate_div_div (hr₀ : r ≠ 0) (hr : r ≠ ∞) : HolderConjuga
 
 end HolderTriple
 
-/-! ### Hölder conjugates -/
+/-! ## Hölder conjugates -/
 
 namespace HolderConjugate
 
@@ -175,7 +178,7 @@ lemma lt_top_iff_one_lt : p < ∞ ↔ 1 < q := by
 
 lemma sub_one_mul_inv (hp : p ≠ ⊤) : (p - 1) * p⁻¹ = q⁻¹ := by
   have := pos p q |>.ne'
-  rw [ENNReal.sub_mul (by simp_all), ENNReal.mul_inv_cancel this (by lia)]
+  rw [ENNReal.sub_mul (by simp_all), ENNReal.mul_inv_cancel this (by lia -filterFacts)]
   simp [one_sub_inv p q]
 
 end HolderConjugate

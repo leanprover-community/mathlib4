@@ -64,7 +64,6 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 * `Z.proj`        : projection from `Z.TotalSpace` to `B`. It is continuous.
 * `Z.localTriv i` : for `i : ι`, bundle trivialization above the set `Z.baseSet i`, which is an
                     open set in `B`.
-
 * `FiberPrebundle F E` : structure registering a cover of prebundle trivializations
   and requiring that the relative transition maps are open partial homeomorphisms.
 * `FiberPrebundle.totalSpaceTopology a` : natural topology of the total space, making
@@ -74,7 +73,7 @@ Let `Z : FiberBundleCore ι B F`. Then we define
 
 ### Data vs mixins
 
-For both fiber and vector bundles, one faces a choice: should the definition state the *existence*
+For both fiber and vector bundles, one faces a choice: should the definition state the _existence_
 of local trivializations (a propositional typeclass), or specify a fixed atlas of trivializations (a
 typeclass containing data)?
 
@@ -129,6 +128,7 @@ For the practical implementation, it turns out to be more convenient to avoid co
 gluing and quotienting construction above, and to declare above each `x` that the fiber is `F`,
 but thinking that it corresponds to the `F` coming from the choice of one trivialization around `x`.
 This has several practical advantages:
+
 * without any work, one gets a topological space structure on the fiber. And if `F` has more
   structure it is inherited for free by the fiber.
 * In the case of the tangent bundle of manifolds, this implies that on vector spaces the derivative
@@ -168,7 +168,6 @@ Fiber bundle, topological bundle, structure group
 -/
 
 @[expose] public section
-
 
 variable {ι B F X : Type*} [TopologicalSpace X]
 
@@ -558,13 +557,15 @@ instance toTopologicalSpace : TopologicalSpace (Bundle.TotalSpace F Z.Fiber) :=
 
 variable (b : B) (a : F)
 
-theorem open_source' (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source := by
+theorem open_source (i : ι) : IsOpen (Z.localTrivAsPartialEquiv i).source := by
   apply TopologicalSpace.GenerateOpen.basic
   simp only [exists_prop, mem_iUnion, mem_singleton_iff]
   refine ⟨i, Z.baseSet i ×ˢ univ, (Z.isOpen_baseSet i).prod isOpen_univ, ?_⟩
   ext p
   simp only [localTrivAsPartialEquiv_apply, prodMk_mem_set_prod_eq, mem_inter_iff, and_self_iff,
     mem_localTrivAsPartialEquiv_source, and_true, mem_univ, mem_preimage]
+
+@[deprecated (since := "2026-11-23")] alias open_source' := FiberBundleCore.open_source
 
 /-- Extended version of the local trivialization of a fiber bundle constructed from core,
 registering additionally in its type that it is a local bundle trivialization. -/
@@ -576,10 +577,10 @@ def localTriv (i : ι) : Trivialization F Z.proj where
   proj_toFun p _ := by
     simp only [mfld_simps]
     rfl
-  open_source := Z.open_source' i
+  open_source := Z.open_source i
   open_target := (Z.isOpen_baseSet i).prod isOpen_univ
   continuousOn_toFun := by
-    rw [continuousOn_open_iff (Z.open_source' i)]
+    rw [continuousOn_open_iff (Z.open_source i)]
     intro s s_open
     apply TopologicalSpace.GenerateOpen.basic
     simp only [exists_prop, mem_iUnion, mem_singleton_iff]
@@ -771,7 +772,7 @@ def totalSpaceTopology (a : FiberPrebundle F E) : TopologicalSpace (TotalSpace F
 
 theorem continuous_symm_of_mem_pretrivializationAtlas (he : e ∈ a.pretrivializationAtlas) :
     @ContinuousOn _ _ _ a.totalSpaceTopology e.toPartialEquiv.symm e.target := by
-  refine fun z H U h => preimage_nhdsWithin_coinduced' H (le_def.1 (nhds_mono ?_) U h)
+  refine fun z H U h => preimage_nhdsWithin_coinduced H (le_def.1 (nhds_mono ?_) U h)
   exact le_iSup₂ (α := TopologicalSpace (TotalSpace F E)) e he
 
 theorem isOpen_source (e : Pretrivialization F (π F E)) :

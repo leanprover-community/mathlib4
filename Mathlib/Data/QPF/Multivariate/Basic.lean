@@ -16,7 +16,7 @@ for defining inductive and coinductive types, their quotients and nesting.
 The idea is based on building ever larger functors. For instance, we can define
 a list using a shape functor:
 
-```lean
+```code lean
 inductive ListShape (a b : Type)
   | nil : ListShape
   | cons : a -> b -> ListShape
@@ -26,20 +26,20 @@ This shape can itself be decomposed as a sum of products which are themselves
 QPFs. It follows that the shape is a QPF and we can take its fixed point
 and create the list itself:
 
-```lean
+```code lean
 def List (a : Type) := fix ListShape a -- not the actual notation
 ```
 
 We can continue and define the quotient on permutation of lists and create
 the multiset type:
 
-```lean
+```code lean
 def Multiset (a : Type) := QPF.quot List.perm List a -- not the actual notion
 ```
 
 And `Multiset` is also a QPF. We can then create a novel data type (for Lean):
 
-```lean
+```code lean
 inductive Tree (a : Type)
   | node : a -> Multiset Tree -> Tree
 ```
@@ -48,7 +48,7 @@ An unordered tree. This is currently not supported by Lean because it nests
 an inductive type inside of a quotient. We can go further and define
 unordered, possibly infinite trees:
 
-```lean
+```code lean
 coinductive Tree' (a : Type)
 | node : a -> Multiset Tree' -> Tree'
 ```
@@ -77,9 +77,9 @@ set_option linter.style.longLine false in
 /-!
 ## References
 
-[Jeremy Avigad, Mario M. Carneiro and Simon Hudon, *Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+{cite "avigad-carneiro-hudon2019"}[J. Avigad, M. M. Carneiro, S. Hudon,
+_Data Types as Quotients of Polynomial Functors_]
 -/
-
 
 universe u
 
@@ -103,7 +103,6 @@ open MvFunctor (LiftP LiftR)
 /-!
 ### Show that every MvQPF is a lawful MvFunctor.
 -/
-
 
 protected theorem id_map {α : TypeVec n} (x : F α) : TypeVec.id <$$> x = x := by
   rw [← abs_repr x, ← abs_map]
@@ -186,7 +185,7 @@ theorem has_good_supp_iff {α : TypeVec n} (x : F α) :
     exact (mem_supp x _ u).mp hh _ _ hu
   rintro ⟨a, f, xeq, h⟩ p; rw [liftP_iff]; constructor
   · rintro ⟨a', f', xeq', h'⟩ i u usuppx
-    rcases (mem_supp x _ u).mp (@usuppx) a' f' xeq'.symm with ⟨i, _, f'ieq⟩
+    rcases (mem_supp x _ u).mp (@usuppx) a' f' xeq'.symm with ⟨i, -, f'ieq⟩
     rw [← f'ieq]
     apply h'
   intro h'
@@ -224,7 +223,7 @@ theorem liftP_iff_of_isUniform (h : q.IsUniform) {α : TypeVec n} (x : F α) (p 
   obtain ⟨a, f⟩ := repr x; constructor
   · rintro ⟨a', f', abseq, hf⟩ u
     rw [supp_eq_of_isUniform h, h _ _ _ _ abseq]
-    rintro b ⟨i, _, hi⟩
+    rintro b ⟨i, -, hi⟩
     rw [← hi]
     apply hf
   intro h'

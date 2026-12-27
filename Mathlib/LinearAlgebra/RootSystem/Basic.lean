@@ -68,21 +68,32 @@ set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 /-- The bijection on the indexing set induced by reflection. -/
 @[simps]
-protected def equiv_of_mapsTo :
+protected def equivOfMapsTo :
     ι ≃ ι where
   toFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   invFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   left_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
   right_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
 
+@[deprecated (since := "2026-12-21")]
+protected alias equiv_of_mapsTo := RootPairing.equivOfMapsTo
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_apply := equivOfMapsTo_apply
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_symm_apply := equivOfMapsTo_symm_apply
+
 end reflectionPerm
 
 variable (P : RootPairing ι R M N) [Finite ι]
 
-/-- Even though the roots may not span, coroots are distinguished by their pairing with the
+/--
+Even though the roots may not span, coroots are distinguished by their pairing with the
 roots. The proof depends crucially on the fact that there are finitely-many roots.
 
-Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of SGA 3 XXI. -/
+Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of SGA 3 XXI.
+-/
 lemma injOn_dualMap_subtype_span_root_coroot [HasUniqueDiv M] :
     InjOn ((span R (range P.root)).subtype.dualMap ∘ₗ P.toLinearMap.flip) (range P.coroot) := by
   have := injOn_dualMap_subtype_span_range_range (finite_range P.root)
@@ -90,10 +101,12 @@ lemma injOn_dualMap_subtype_span_root_coroot [HasUniqueDiv M] :
   rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩ hij
   exact P.flip.toPerfPair.injective <| this (mem_range_self i) (mem_range_self j) hij
 
-/-- In characteristic zero over an integral domain, the correspondence between roots and coroots is
+/--
+In characteristic zero over an integral domain, the correspondence between roots and coroots is
 unique.
 
-Formally, the point is that the hypothesis `hc` depends only on the range of the coroot mappings. -/
+Formally, the point is that the hypothesis `hc` depends only on the range of the coroot mappings.
+-/
 @[ext]
 protected lemma ext [CharZero R] [IsDomain R]
     {P₁ P₂ : RootPairing ι R M N}
@@ -107,7 +120,7 @@ protected lemma ext [CharZero R] [IsDomain R]
     refine P₁.root.injective ?_
     conv_rhs => rw [hr]
     simp only [root_reflectionPerm, reflection_apply, coroot']
-    simp only [hr, he, hc']
+    simp [hr, he, hc']
   suffices P₁.coroot = P₂.coroot by
     obtain ⟨p₁⟩ := P₁; obtain ⟨p₂⟩ := P₂
     #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
@@ -181,13 +194,13 @@ def mk' [CharZero R] [IsDomain R]
   root := root
   coroot := coroot
   root_coroot_two := hp
-  reflectionPerm i := RootPairing.equiv_of_mapsTo p root coroot i hr hp
+  reflectionPerm i := RootPairing.equivOfMapsTo p root coroot i hr hp
   reflectionPerm_root i j := by
     simp [(exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec, preReflection_apply]
   reflectionPerm_coroot i j := by
     have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
 
 variable [P.IsRootSystem]
 
@@ -264,9 +277,9 @@ def mk'' :
     RootPairing ι k M N :=
   .mk' p root coroot hp hs <| by
     rintro i - ⟨j, rfl⟩
-    use RootPairing.equiv_of_mapsTo p root coroot i hs hp j
+    use RootPairing.equivOfMapsTo p root coroot i hs hp j
     refine (coroot_eq_coreflection_of_root_eq_of_span_eq_top p root coroot hp hs hsp ?_)
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
 
 variable {p root coroot hp hs hsp} in
 lemma isRootSystem_mk'' (h_int : ∀ i j, ∃ z : ℤ, z = p (root i) (coroot j)) :

@@ -17,16 +17,16 @@ import Mathlib.RingTheory.Smooth.Local
 
 ## Main results
 
-- `Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`:
+* `Algebra.FormallySmooth.of_formallySmooth_residueField_tensor`:
   Let `(R, m, k)` be a local ring, `S` be a local `R`-algebra that is flat,
   essentially of finite presentation, and `k ⊗[R] S` is `k`-formally smooth.
   Then `S` is `R`-formally smooth.
-- `Algebra.mem_smoothLocus_of_formallySmooth_fiber`:
+* `Algebra.mem_smoothLocus_of_formallySmooth_fiber`:
   Let `S` be a flat and finitely presented `R`-algebra, and `q` be a prime of `S` lying over `p`.
   If `κ(p) ⊗[R] S` is `κ(p)`-smooth, then `S` is smooth at `q`.
-- `Algebra.Smooth.of_formallySmooth_fiber`:
+* `Algebra.Smooth.of_formallySmooth_fiber`:
   Flat and finitely presented and smooth fibers imply smooth.
-- `Algebra.Etale.of_formallyUnramified_of_flat`:
+* `Algebra.Etale.of_formallyUnramified_of_flat`:
   Flat and finitely presented and (formally) unramified implies etale.
 
 ## Note
@@ -82,8 +82,6 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     (IsScalarTower.toAlgHom _ _ _) fun _ _ ↦ .all _ _
   algebraize [φ.toRingHom, (φ.toRingHom.comp (algebraMap P Pp)), ψ.toRingHom,
     ψ.toRingHom.comp φ.toRingHom]
-  have := IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm
-  have := IsScalarTower.of_algebraMap_eq' ψ.comp_algebraMap.symm
   have : IsScalarTower P S Sp := .of_algebraMap_eq' rfl
   have : IsScalarTower S Sp 𝓀[S] := .of_algebraMap_eq fun r ↦ by
     simp [RingHom.algebraMap_toAlgebra, ψ, Sp]
@@ -94,14 +92,15 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     (KaehlerDifferential.tensorKaehlerEquiv R 𝓀[R] P Pp).symm
   have : Module.Free Pp Ω[Pp⁄𝓀[R]] := .of_equiv e₀.symm
   have : Module.Finite Pp Ω[Pp⁄𝓀[R]] := .of_surjective e₀.symm.toLinearMap e₀.symm.surjective
-  let e₁ : RingHom.ker φ ≃ₗ[Pp] Pp ⊗[P] RingHom.ker (algebraMap P S) :=
+  let e₁ : φ.ker ≃ₗ[Pp] Pp ⊗[P] RingHom.ker (algebraMap P S) :=
     kerTensorProductMapIdToAlgHomEquiv _ _ _ _ h₁
   have h₁' : Function.Surjective φ := LinearMap.lTensor_surjective _ h₁
-  have h₂' : (RingHom.ker φ).FG := by
-    suffices Module.Finite Pp (RingHom.ker φ) from (Submodule.fg_top _).mp this.fg_top
+  have h₂' : φ.ker.FG := by
+    suffices Module.Finite Pp φ.ker from
+      (Submodule.fg_top _).mp this.fg_top
     have : Module.Finite P (RingHom.ker (algebraMap P S)) := ⟨(Submodule.fg_top _).mpr h₂⟩
     exact .equiv e₁.symm
-  have h₃ : 𝓂[Sp] ≤ RingHom.ker ψ := by
+  have h₃ : 𝓂[Sp] ≤ ψ.ker := by
     intro x hx
     obtain ⟨x, rfl⟩ := TensorProduct.mk_surjective _ _ _ (by exact residue_surjective) x
     have : ¬IsUnit x := fun h ↦ hx <| h.map TensorProduct.includeRight
@@ -121,7 +120,7 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
     (AlgebraTensorModule.congr (.refl 𝓀[S] _) e₀).restrictScalars S ≪≫ₗ
       (AlgebraTensorModule.cancelBaseChange P Pp Sp 𝓀[S] Ω[P⁄R]).restrictScalars S
   -- and `K ⊗[k ⊗ᵣ S] (k ⊗ᵣ I) = K ⊗[k ⊗ᵣ P] ((k ⊗ᵣ P) ⊗[P] S) = K ⊗[P] S`.
-  let eₗ : 𝓀[S] ⊗[Pp] RingHom.ker φ ≃ₗ[S] 𝓀[S] ⊗[P] RingHom.ker (algebraMap P S) :=
+  let eₗ : 𝓀[S] ⊗[Pp] φ.ker ≃ₗ[S] 𝓀[S] ⊗[P] RingHom.ker (algebraMap P S) :=
     (AlgebraTensorModule.congr (.refl 𝓀[S] 𝓀[S]) e₁).restrictScalars S ≪≫ₗ
       (AlgebraTensorModule.cancelBaseChange P Pp Sp 𝓀[S] _).restrictScalars S
   -- It remains to check that the two maps are equal under the identifications above.
@@ -129,7 +128,7 @@ private lemma FormallySmooth.of_formallySmooth_residueField_tensor_aux
   ext x
   dsimp
   induction x with
-  | add x y _ _ => simp only [LinearEquiv.map_add, LinearMap.map_add, *]
+  | add x y _ _ => simp [LinearEquiv.map_add, LinearMap.map_add, *]
   | tmul x y =>
   dsimp [eₗ, eᵣ, e₁, KaehlerDifferential.cotangentComplexBaseChange,
     TensorProduct.one_def, Pp, smul_tmul']
@@ -165,7 +164,7 @@ lemma FormallySmooth.of_formallySmooth_residueField_tensor (M : Submonoid P)
     obtain ⟨s, rfl⟩ := hf₀ s
     refine ⟨IsLocalization.mk' (M := M') _ x ⟨s, hs⟩, ?_⟩
     simp [fP, IsLocalization.lift_mk', Units.mul_inv_eq_iff_eq_mul, IsUnit.liftRight]
-  have hfP : (RingHom.ker fP).FG := by
+  have hfP : fP.ker.FG := by
     have := Algebra.FinitePresentation.ker_fG_of_surjective _ hf₀
     convert this.map (algebraMap _ P')
     refine le_antisymm ?_ (Ideal.map_le_iff_le_comap.mpr fun x hx ↦ by simp_all [fP])
@@ -177,8 +176,6 @@ lemma FormallySmooth.of_formallySmooth_residueField_tensor (M : Submonoid P)
     rw [IsLocalization.mk'_mem_map_algebraMap_iff]
     exact ⟨a, ha, by simpa⟩
   algebraize [fP.toRingHom]
-  have : FormallyEtale (MvPolynomial (Fin n) R) P' := .of_isLocalization M'
-  have : FormallySmooth R P' := .comp _ (MvPolynomial (Fin n) R) _
   have : Module.Free P' Ω[P'⁄R] :=
     .of_equiv (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R (MvPolynomial (Fin n) R) P')
   exact FormallySmooth.of_formallySmooth_residueField_tensor_aux (R := R) (S := S) hf₁ hfP
@@ -199,17 +196,17 @@ lemma IsSmoothAt.of_formallySmooth_fiber
   let := Localization.AtPrime.algebraOfLiesOver p q
   let f : Sp →ₐ[S] Sq := IsLocalization.liftAlgHom (M := algebraMapSubmonoid S p.primeCompl)
         (f := Algebra.ofId _ _) (by
-      rintro ⟨_, x, hx, rfl⟩
+      rintro ⟨-, x, hx, rfl⟩
       simpa using! IsLocalization.map_units (M := q.primeCompl) Sq ⟨algebraMap _ _ x,
         by simp_all [q.over_def p]⟩)
   algebraize [f.toRingHom]
   have : IsScalarTower R Sp Sq := .to₁₃₄ _ S _ _
   have : IsScalarTower Rp Sp Sq := .of_algebraMap_eq' <| by
     apply IsLocalization.ringHom_ext p.primeCompl
-    simp only [RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq]
+    simp [RingHom.comp_assoc, ← IsScalarTower.algebraMap_eq]
   have : IsLocalization (algebraMapSubmonoid Sp q.primeCompl) Sq :=
     .isLocalization_of_submonoid_le _ _ (algebraMapSubmonoid S p.primeCompl) _
-    (by rintro _ ⟨x, hx, rfl⟩; simp_all [q.over_def p])
+    (by rintro - ⟨x, hx, rfl⟩; simp_all [q.over_def p])
   have : FinitePresentation Rp Sp := by
     have : Algebra.IsPushout R Rp S Sp :=
       .symm <| Algebra.isPushout_of_isLocalization p.primeCompl _ _ _

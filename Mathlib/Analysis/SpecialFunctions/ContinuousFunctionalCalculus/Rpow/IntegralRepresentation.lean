@@ -27,12 +27,12 @@ to `rpow`. These results can be found in
 
 ## Main declarations
 
-+ `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
-+ `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
-+ `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
+* `rpowIntegrand₀₁ p t x := t ^ p * (t⁻¹ - (t + x)⁻¹)`
+* `rpowIntegrand₁₂ p t x := t ^ (p - 1) * (x * t⁻¹ + t * (t + x)⁻¹ - 1)`
+* `exists_measure_rpow_eq_integral_rpowIntegrand₀₁` and
   `exists_measure_rpow_eq_integral_rpowIntegrand₁₂`: there exists a measure on `ℝ` such that
   `x ^ p = ∫ t, rpowIntegrand₀₁ p t x ∂μ` (resp `x ^ p = ∫ t, rpowIntegrand₁₂ p t x ∂μ`)
-+ `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
+* `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₀₁` and
   `CFC.exists_measure_nnrpow_eq_integral_cfcₙ_rpowIntegrand₁₂`: the corresponding statements where
   `x ^ p` is defined via the CFC.
 
@@ -44,12 +44,12 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## TODO
 
-+ Give analogous representations for the range `Ioo (-1) 0`.
+* Give analogous representations for the range `Ioo (-1) 0`.
 
 ## References
 
-+ [carlen2010] Eric A. Carlen, "Trace inequalities and quantum entropies: An introductory course"
-  (see Lemma 2.8)
+* {cite "carlen2010"}[E. A. Carlen,
+  _Trace inequalities and quantum entropies: An introductory course_] (see Lemma 2.8)
 -/
 
 @[expose] public section
@@ -107,7 +107,7 @@ lemma rpowIntegrand₀₁_eq_pow_div (hp : p ∈ Ioo 0 1) (ht : 0 ≤ t) (hx : 0
     calc _ = (t : ℝ) ^ p * (t⁻¹ - (t + x)⁻¹) := rfl
       _ = (t : ℝ) ^ p * ((t + x - t) / (t * (t + x))) := by
           simp only [inv_eq_one_div]
-          rw [div_sub_div _ _ (by lia) (by lia)]
+          rw [div_sub_div _ _ (by lia -filterFacts) (by lia -filterFacts)]
           simp
       _ = t ^ p / t * x / (t + x) := by simp [field]
       _ = t ^ (p - 1) * x / (t + x) := by congr; exact (Real.rpow_sub_one ht' p).symm
@@ -339,7 +339,7 @@ lemma integral_rpowIntegrand₀₁_one_pos (hp : p ∈ Ioo 0 1) :
 /-- The integral representation of the function `x ↦ x^p` (where `p ∈ (0, 1)`) . -/
 lemma rpow_eq_const_mul_integral (hp : p ∈ Ioo 0 1) (hx : 0 ≤ x) :
     x ^ p = (∫ t in Ioi 0, rpowIntegrand₀₁ p t 1)⁻¹ * ∫ t in Ioi 0, rpowIntegrand₀₁ p t x := by
-  rcases eq_or_lt_of_le' hx with hx_zero | _
+  rcases eq_or_lt_of_le' hx with hx_zero | -
   case inl =>
     push _ ∈ _ at hp
     simp [hx_zero, Real.zero_rpow (by linarith)]

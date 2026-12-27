@@ -72,7 +72,6 @@ the rationals. Hence we define `LinearOrderedField.cutMap β : α → Set β` wh
 "rationals in `β`" that are less than `a`.
 -/
 
-
 section CutMap
 
 variable [Field α] [LinearOrder α]
@@ -126,7 +125,7 @@ theorem cutMap_add (a b : α) : cutMap β (a + b) = cutMap β a + cutMap β b :=
     norm_cast
     rw [coe_mem_cutMap_iff]
     exact mod_cast sub_lt_comm.mp hq₁q
-  · rintro _ ⟨_, ⟨qa, ha, rfl⟩, _, ⟨qb, hb, rfl⟩, rfl⟩
+  · rintro - ⟨-, ⟨qa, ha, rfl⟩, -, ⟨qb, hb, rfl⟩, rfl⟩
     -- After https://github.com/leanprover/lean4/pull/2734, `norm_cast` needs help with beta reduction.
     refine ⟨qa + qb, ?_, by beta_reduce; norm_cast⟩
     rw [mem_ofPred_eq, cast_add]
@@ -145,7 +144,6 @@ open LinearOrderedField
 
 `LinearOrderedField.cutMap` spits out a `Set β`. To get something in `β`, we now take the supremum.
 -/
-
 
 section InducedMap
 
@@ -264,7 +262,7 @@ def inducedOrderRingHom : α →+*o β :=
         · convert this (-x) (neg_pos.2 h) using 1
           · rw [neg_mul, mul_neg, neg_neg]
           · simp_rw [map_neg, neg_mul, mul_neg, neg_neg]
-        · simp only [mul_zero, map_zero]
+        · simp
         · exact this x h
         -- prove that the (Sup of rationals less than x) ^ 2 is the Sup of the set of rationals less
         -- than (x ^ 2) by showing it is an upper bound and any smaller number is not an upper bound
@@ -286,7 +284,8 @@ def inducedOrderRingIso : β ≃+*o γ :=
       refine ⟨fun h => ?_, fun h => inducedMap_mono _ _ h⟩
       convert inducedMap_mono γ β h
       all_goals
-        rw [inducedOrderRingHom, AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
+        rw [inducedOrderRingHom, OrderRingHom.coe_mk,
+          AddMonoidHom.coe_fn_mkRingHomOfMulSelfOfTwoNeZero, inducedAddHom]
         dsimp
         rw [inducedMap_inv_self β γ _] }
 

@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Positivity
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.Field
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hasse derivative of polynomials
 
@@ -45,7 +42,6 @@ https://math.fontein.de/2009/08/12/the-hasse-derivative/
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -109,12 +105,11 @@ theorem hasseDeriv_monomial (n : ℕ) (r : R) :
     hasseDeriv k (monomial n r) = monomial (n - k) (↑(n.choose k) * r) := by
   ext i
   simp only [hasseDeriv_coeff, coeff_monomial, Finsupp.single_apply]
-  by_cases hnik : n = i + k
+  by_cases! hnik : n = i + k
   · grind
-  · rw [ite_eq_right hnik, mul_zero]
+  · rw [ite_eq_right hnik.symm, mul_zero]
     by_cases! hkn : k ≤ n
-    · rw [← tsub_eq_iff_eq_add_of_le hkn] at hnik
-      rw [ite_eq_right hnik]
+    · rw [ite_eq_right (by lia)]
     · rw [Nat.choose_eq_zero_of_lt hkn, Nat.cast_zero, zero_mul, ite_self]
 
 theorem hasseDeriv_C (r : R) (hk : 0 < k) : hasseDeriv k (C r) = 0 := by
@@ -219,11 +214,11 @@ theorem hasseDeriv_mul (f g : R[X]) :
   change
     (compHom (D k)).comp Φ f g =
       ∑ ij ∈ antidiagonal k, ((compHom.comp ((compHom Φ) (D ij.1))).flip (D ij.2) f) g
-  simp only [← finsetSum_apply]
+  simp only [← sum_apply]
   congr 2
   clear f g
   ext m r n s : 4
-  simp only [Φ, D, finsetSum_apply, coe_mulLeft, coe_comp, flip_apply, Function.comp_apply,
+  simp only [Φ, D, sum_apply, coe_mulLeft, coe_comp, flip_apply, Function.comp_apply,
              hasseDeriv_monomial, LinearMap.toAddMonoidHom_coe, compHom_apply_apply,
              coe_mul, monomial_mul_monomial]
   have aux :

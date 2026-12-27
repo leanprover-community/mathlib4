@@ -50,11 +50,10 @@ value of `j`.
 
 ## References
 
-* [Th. Motzkin, *The Euclidean algorithm*][MR32592]
-* [J.-J. Hiblot, *Des anneaux euclidiens dont le plus petit algorithme n'est pas à valeurs
-  finies*][MR399081]
-* [M. Nagata, *On Euclid algorithm*][MR541021]
-
+* {cite "motzkin1949"}[Th. Motzkin, _The Euclidean algorithm_]
+* {cite "hiblot1975"}[J.-J. Hiblot, _Des anneaux euclidiens dont le plus petit algorithme
+  n'est pas à valeurs finies_]
+* {cite "nagata1978"}[M. Nagata, _On Euclid algorithm_]
 
 ## Tags
 

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.ZMod.UnitsCyclic
 
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Carmichael function
 
@@ -53,8 +50,6 @@ def carmichael : ArithmeticFunction ℕ where
     | 0 => 0
     | n + 1 => Nat.find <| ExponentExists.of_finite (G := (ZMod (n + 1))ˣ)
   map_zero' := rfl
-
-@[deprecated (since := "2026-05-06")] alias Carmichael := carmichael
 
 @[inherit_doc]
 scoped[ArithmeticFunction.carmichael] notation "λ" => ArithmeticFunction.carmichael

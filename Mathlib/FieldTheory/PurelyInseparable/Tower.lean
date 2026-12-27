@@ -15,25 +15,25 @@ This file contains results related to `Field.sepDegree`, `Field.insepDegree` and
 
 ## Main results
 
-- `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`: the separable degrees satisfy the
-  tower law: $[E:F]_s [K:E]_s = [K:F]_s$.
+* `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`: the separable degrees satisfy the
+  tower law: $`[E:F]_s [K:E]_s = [K:F]_s`.
 
-- `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`:
+* `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`:
   `Field.finInsepDegree_mul_finInsepDegree_of_isAlgebraic`: the inseparable degrees satisfy the
-  tower law: $[E:F]_i [K:E]_i = [K:F]_i$.
+  tower law: $`[E:F]_i [K:E]_i = [K:F]_i`.
 
-- `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable`,
+* `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable`,
   `IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInseparable'`:
   if `K / E / F` is a field extension tower, such that `E / F` is purely inseparable, then
   for any subset `S` of `K` such that `F(S) / F` is algebraic, the `E(S) / E` and `F(S) / F` have
   the same separable degree. In particular, if `S` is an intermediate field of `K / F` such that
   `S / F` is algebraic, the `E(S) / E` and `S / F` have the same separable degree.
 
-- `minpoly.map_eq_of_isSeparable_of_isPurelyInseparable`: if `K / E / F` is a field extension tower,
+* `minpoly.map_eq_of_isSeparable_of_isPurelyInseparable`: if `K / E / F` is a field extension tower,
   such that `E / F` is purely inseparable, then for any element `x` of `K` separable over `F`,
   it has the same minimal polynomials over `F` and over `E`.
 
-- `Polynomial.Separable.map_irreducible_of_isPurelyInseparable`: if `E / F` is purely inseparable,
+* `Polynomial.Separable.map_irreducible_of_isPurelyInseparable`: if `E / F` is purely inseparable,
   `f` is a separable irreducible polynomial over `F`, then it is also irreducible over `E`.
 
 ## Tags
@@ -114,7 +114,7 @@ lemma sepDegree_eq_of_isPurelyInseparable_of_isSeparable
   rwa [separableClosure.adjoin_eq_of_isAlgebraic_of_isSeparable K, rank_top'] at h
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is separable,
-then $[E:F] [K:E]_s = [K:F]_s$.
+then $`[E:F] [K:E]_s = [K:F]_s`.
 It is a special case of `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`, and is an
 intermediate result used to prove it. -/
 lemma lift_rank_mul_lift_sepDegree_of_isSeparable [Algebra.IsSeparable F E] :
@@ -130,7 +130,7 @@ lemma rank_mul_sepDegree_of_isSeparable (K : Type v) [Field K] [Algebra F K]
   simpa only [Cardinal.lift_id] using lift_rank_mul_lift_sepDegree_of_isSeparable F E K
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is separable,
-then $[K:F]_i = [K:E]_i$.
+then $`[K:F]_i = [K:E]_i`.
 It is a special case of `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`, and is an
 intermediate result used to prove it. -/
 lemma insepDegree_eq_of_isSeparable [Algebra.IsSeparable F E] :
@@ -139,7 +139,7 @@ lemma insepDegree_eq_of_isSeparable [Algebra.IsSeparable F E] :
   rfl
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is purely inseparable,
-then $[K:F]_s = [K:E]_s$.
+then $`[K:F]_s = [K:E]_s`.
 It is a special case of `Field.lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic`, and is an
 intermediate result used to prove it. -/
 lemma sepDegree_eq_of_isPurelyInseparable [IsPurelyInseparable F E] :
@@ -152,7 +152,7 @@ lemma sepDegree_eq_of_isPurelyInseparable [IsPurelyInseparable F E] :
     (IsScalarTower.toAlgHom F (separableClosure E K) K) |>.symm.toLinearEquiv.rank_eq
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is purely inseparable,
-then $[E:F] [K:E]_i = [K:F]_i$.
+then $`[E:F] [K:E]_i = [K:F]_i`.
 It is a special case of `Field.lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic`, and is an
 intermediate result used to prove it. -/
 lemma lift_rank_mul_lift_insepDegree_of_isPurelyInseparable [IsPurelyInseparable F E] :
@@ -169,7 +169,7 @@ lemma rank_mul_insepDegree_of_isPurelyInseparable (K : Type v) [Field K] [Algebr
   simpa only [Cardinal.lift_id] using lift_rank_mul_lift_insepDegree_of_isPurelyInseparable F E K
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is algebraic, then their
-separable degrees satisfy the tower law: $[E:F]_s [K:E]_s = [K:F]_s$. -/
+separable degrees satisfy the tower law: $`[E:F]_s [K:E]_s = [K:F]_s`. -/
 theorem lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic [Algebra.IsAlgebraic F E] :
     Cardinal.lift.{w} (sepDegree F E) * Cardinal.lift.{v} (sepDegree E K) =
     Cardinal.lift.{v} (sepDegree F K) := by
@@ -184,7 +184,7 @@ theorem sepDegree_mul_sepDegree_of_isAlgebraic (K : Type v) [Field K] [Algebra F
   simpa only [Cardinal.lift_id] using lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic F E K
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is algebraic, then their
-inseparable degrees satisfy the tower law: $[E:F]_i [K:E]_i = [K:F]_i$. -/
+inseparable degrees satisfy the tower law: $`[E:F]_i [K:E]_i = [K:F]_i`. -/
 theorem lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic [Algebra.IsAlgebraic F E] :
     Cardinal.lift.{w} (insepDegree F E) * Cardinal.lift.{v} (insepDegree E K) =
     Cardinal.lift.{v} (insepDegree F K) := by
@@ -199,7 +199,7 @@ theorem insepDegree_mul_insepDegree_of_isAlgebraic (K : Type v) [Field K] [Algeb
   simpa only [Cardinal.lift_id] using lift_insepDegree_mul_lift_insepDegree_of_isAlgebraic F E K
 
 /-- If `K / E / F` is a field extension tower, such that `E / F` is algebraic, then their
-inseparable degrees, as natural numbers, satisfy the tower law: $[E:F]_i [K:E]_i = [K:F]_i$. -/
+inseparable degrees, as natural numbers, satisfy the tower law: $`[E:F]_i [K:E]_i = [K:F]_i`. -/
 @[stacks 09HK "Part 2, `finInsepDegree` variant"]
 theorem finInsepDegree_mul_finInsepDegree_of_isAlgebraic [Algebra.IsAlgebraic F E] :
     finInsepDegree F E * finInsepDegree E K = finInsepDegree F K := by
@@ -237,7 +237,7 @@ theorem IntermediateField.sepDegree_adjoin_eq_of_isAlgebraic_of_isPurelyInsepara
     obtain ⟨n, z, hz⟩ := IsPurelyInseparable.pow_mem F q y
     refine ⟨n, algebraMap F M z, ?_⟩
     rw [← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply F E K, hz, ← hy, map_pow,
-      AlgHom.toRingHom_eq_coe, IsScalarTower.coe_toAlgHom]
+      IsScalarTower.toRingHom_toAlgHom]
   have h := lift_sepDegree_mul_lift_sepDegree_of_isAlgebraic F E L
   rw [IsPurelyInseparable.sepDegree_eq_one F E, Cardinal.lift_one, one_mul] at h
   rw [Cardinal.lift_injective h, ← sepDegree_mul_sepDegree_of_isAlgebraic F M L,
@@ -268,7 +268,6 @@ theorem minpoly.map_eq_of_isSeparable_of_isPurelyInseparable (x : K)
   have hsep' := IsSeparable.tower_top E hsep
   have := (isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep
   have := (isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep'
-  have := Algebra.IsSeparable.isAlgebraic F F⟮x⟯
   rw [Polynomial.natDegree_map, ← adjoin.finrank hi, ← adjoin.finrank hi',
     ← finSepDegree_eq_finrank_of_isSeparable F _, ← finSepDegree_eq_finrank_of_isSeparable E _,
     finSepDegree_eq, finSepDegree_eq,

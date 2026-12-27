@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 public import Mathlib.Topology.ContinuousMap.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Category instance for topological spaces
 
@@ -177,8 +174,8 @@ def trivial : Type u ⥤ TopCat.{u} where
 /-- Any homeomorphisms induces an isomorphism in `Top`. -/
 @[simps]
 def isoOfHomeo {X Y : TopCat.{u}} (f : X ≃ₜ Y) : X ≅ Y where
-  hom := ofHom f
-  inv := ofHom f.symm
+  hom := ofHom f.toContinuousMap
+  inv := ofHom f.symm.toContinuousMap
 
 /-- Any isomorphism in `Top` induces a homeomorphism. -/
 @[simps]
