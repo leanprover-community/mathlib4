@@ -112,7 +112,7 @@ which is bounded by `(M ^ n + c ^ n) / M ^ (n - 1) = M * (1 + (c / M) ^ n)`, whe
 ## References
 
 * {cite "ostrowski1916"}[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung
-  ψ(x)⋅ψ(x)=ψ(xy)_]
+  φ(x)⋅φ(y)=φ(xy)_]
 -/
 
 @[expose] public section
