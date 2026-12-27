@@ -263,8 +263,8 @@ theorem map_injective_iff {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} :
 
 theorem map_injective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Injective f)
     (hq : q ∈ zmultiples (f p)) : Injective (map p f h) := by
-  rw [map_injective_iff]
-  grw [zmultiples_le.2 hq, ← AddMonoidHom.map_zmultiples, comap_map_eq_self_of_injective hf]
+  grw [map_injective_iff, zmultiples_le.2 hq, ← AddMonoidHom.map_zmultiples,
+    comap_map_eq_self_of_injective hf]
 
 theorem map_surjective {f : 𝕜 →+ 𝕜'} {h : f p ∈ zmultiples q} (hf : Surjective f) :
     Surjective (map p f h) := by
