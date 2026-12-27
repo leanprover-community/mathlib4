@@ -476,7 +476,7 @@ theorem IsMulFG.of_ker_le {H : Subgroup G} (f : G →* G') (h : f.ker ≤ H) [Is
   classical
   obtain ⟨t, ht⟩ := exists_of_isMulFG f.range
   obtain ⟨s, rfl⟩ := Finset.subset_range_iff.mp (ht ▸ subset_closure)
-  grw [Finset.coe_image, ← map_closure, map_eq_range_iff, h] at ht
+  grw [Finset.coe_image, ← Subgroup.map_closure, map_eq_range_iff, h] at ht
   exact isMulFG_top_iff.mp (ht.eq_top ▸ inferInstance)
 
 @[to_additive]
