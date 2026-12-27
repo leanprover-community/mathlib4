@@ -22,7 +22,7 @@ public section
 
 assert_not_exists Finset
 
-variable {R S M : Type*}
+variable {R S M N : Type*}
 
 local notation3 "R≥0" => Nonneg R
 
@@ -104,16 +104,16 @@ section SMul
 
 variable [SMul R M]
 
-instance instSMul : SMul { x : R // 0 < x } M where
+instance instSMul : SMul (Pos R) M where
   smul c x := c.val • x
 
--- not `simp` since `{ x : R // 0 < x }` frequently lacks algebraic structure
+-- not `simp` since `Pos R` frequently lacks algebraic structure
 @[norm_cast]
-lemma coe_smul (a : { x : R // 0 < x }) (x : M) : (a : R) • x = a • x :=
+lemma coe_smul (a : (Pos R)) (x : M) : (a : R) • x = a • x :=
   rfl
 
 @[simp]
-lemma mk_smul (a) (ha) (x : M) : (⟨a, ha⟩ : { x : R // 0 < x }) • x = a • x :=
+lemma mk_smul (a) (ha) (x : M) : (⟨a, ha⟩ : (Pos R)) • x = a • x :=
   rfl
 
 end SMul
@@ -122,8 +122,8 @@ section IsScalarTower
 
 variable [IsOrderedRing R] [SMul R M] [SMul R N] [SMul M N] [IsScalarTower R M N]
 
-instance instIsScalarTower : IsScalarTower { x : R // 0 < x } M N :=
-  SMul.comp.isScalarTower Subtype.val
+instance instIsScalarTower : IsScalarTower (Pos R) M N :=
+  SMul.comp.isScalarTower Pos.val
 
 end IsScalarTower
 end Pos

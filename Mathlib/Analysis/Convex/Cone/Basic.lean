@@ -5,7 +5,7 @@ Authors: Apurva Nakade, Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.Order.Positive.Ring
+public import Mathlib.Algebra.Order.Nonneg.Module
 public import Mathlib.Analysis.Convex.Cone.Closure
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
