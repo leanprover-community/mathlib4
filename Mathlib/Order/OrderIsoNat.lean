@@ -234,7 +234,7 @@ theorem IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT [Preorder α] [WellFo
 alias IsChain.finite_of_wellFoundedLT_of_wellFoundedGT :=
   IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT
 
-/-- The **monotone chain condition**: a preorder is co-well-founded iff every increasing sequence
+/-- The *monotone chain condition*: a preorder is co-well-founded iff every increasing sequence
 contains two non-increasing indices.
 
 See `wellFoundedGT_iff_monotone_chain_condition` for a stronger version on partial orders. -/
@@ -252,7 +252,7 @@ theorem WellFoundedGT.monotone_chain_condition' [Preorder α] [h : WellFoundedGT
     ∃ n, ∀ m, n ≤ m → ¬a n < a m :=
   wellFoundedGT_iff_monotone_chain_condition'.1 h a
 
-/-- A stronger version of the **monotone chain** condition for partial orders.
+/-- A stronger version of the *monotone chain* condition for partial orders.
 
 See `wellFoundedGT_iff_monotone_chain_condition'` for a version on preorders. -/
 theorem wellFoundedGT_iff_monotone_chain_condition [PartialOrder α] :
@@ -266,7 +266,7 @@ theorem WellFoundedGT.monotone_chain_condition [PartialOrder α] [h : WellFounde
     ∃ n, ∀ m, n ≤ m → a n = a m :=
   wellFoundedGT_iff_monotone_chain_condition.1 h a
 
-/-- The **antitone chain** condition: an antitone sequence in a partially-ordered type with
+/-- The *antitone chain* condition: an antitone sequence in a partially-ordered type with
 well-founded `<` is eventually constant.
 
 This is the dual of `WellFoundedGT.monotone_chain_condition`. It is provided for convenience,
