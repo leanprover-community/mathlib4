@@ -444,7 +444,7 @@ lemma riemannZeta_one_ne_zero : riemannZeta 1 ≠ 0 := by
     exact (lt_trans Real.exp_one_lt_d9 (by norm_num)).trans_le
       <| mul_le_mul_of_nonneg_left Real.two_le_pi (by simp)
 
-/-- **Conjugation symmetry of the Riemann zeta function**: `ζ (conj s) = conj (ζ s)`.
+/-- *Conjugation symmetry of the Riemann zeta function*: `ζ (conj s) = conj (ζ s)`.
 
 Since `ζ` has real Dirichlet coefficients, `conj (ζ (conj z)) = ζ z` holds termwise for
 `1 < re z`, and the identity principle propagates this to all `s ≠ 1`; the junk value `ζ 1` is
@@ -476,7 +476,7 @@ theorem riemannZeta_conj (s : ℂ) : riemannZeta (conj s) = conj (riemannZeta s)
           ((isOpen_lt continuous_const continuous_re).mem_nhds (by simp)) hgz)
     simpa using congrArg (starRingEnd ℂ) (heq hs)
 
-/-- **Conjugation symmetry of the completed zeta function** for `0 < re s`, where the
+/-- *Conjugation symmetry of the completed zeta function* for `0 < re s`, where the
 relation `Λ s = ζ s * Γ_ℝ s` is available. -/
 private theorem completedRiemannZeta_conj_of_re_pos {s : ℂ} (hs : 0 < s.re) :
     completedRiemannZeta (conj s) = conj (completedRiemannZeta s) := by
@@ -490,7 +490,7 @@ private theorem completedRiemannZeta_conj_of_re_pos {s : ℂ} (hs : 0 < s.re) :
 -- TODO: prove the analogous conjugation symmetry for `completedHurwitzZetaEven`,
 -- `completedHurwitzZetaOdd` and `DirichletCharacter.completedLFunction`, and deduce this
 -- lemma as a special case.
-/-- **Conjugation symmetry of the completed zeta function**: `Λ (conj s) = conj (Λ s)`.
+/-- *Conjugation symmetry of the completed zeta function*: `Λ (conj s) = conj (Λ s)`.
 
 For `0 < re s` this is `riemannZeta_conj` together with `Gammaℝ_conj`; the remaining
 half-plane follows from the functional equation `completedRiemannZeta_one_sub`. -/

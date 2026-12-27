@@ -114,7 +114,7 @@ lemma radical_le_ker_polarBilin : Q.radical ≤ Q.polarBilin.ker := by
 
 variable (Q) in
 /--
-A quadratic map is said to be **nondegenerate** if its radical is 0,
+A quadratic map is said to be *nondegenerate* if its radical is 0,
 and the radical of its associated polar form has rank ≤ 1.
 (The second condition is automatic if 2 is invertible in `R`, but not in general.)
 

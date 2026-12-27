@@ -129,7 +129,7 @@ theorem sup_toSubsemiring (S T : Subalgebra R A) :
   simp_rw [sup_def, adjoin_toSubsemiring, Subalgebra.coe_toSubsemiring]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact Set.mem_union_left _ (algebraMap_mem S x)
 
 @[simp, norm_cast]
@@ -161,7 +161,7 @@ theorem sSup_toSubsemiring (S : Set (Subalgebra R A)) (hS : S.Nonempty) :
   rw [h, sSup_image, ← Subsemiring.closure_sUnion, sSup_def, adjoin_toSubsemiring]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨y, hy⟩ := hS
   simp only [Set.mem_sUnion, Set.mem_image, exists_exists_and_eq_and, SetLike.mem_coe]
   exact ⟨y, hy, algebraMap_mem y x⟩
@@ -251,6 +251,10 @@ theorem eq_top_iff {S : Subalgebra R A} : S = ⊤ ↔ ∀ x : A, x ∈ S :=
 theorem _root_.AlgHom.range_eq_top (f : A →ₐ[R] B) :
     f.range = (⊤ : Subalgebra R B) ↔ Function.Surjective f :=
   Algebra.eq_top_iff
+
+@[simp]
+theorem _root_.AlgEquiv.range_eq_top (e : A ≃ₐ[R] B) : (e : A →ₐ[R] B).range = ⊤ :=
+  (AlgHom.range_eq_top _).mpr e.surjective
 
 @[simp]
 theorem range_ofId : (Algebra.ofId R A).range = ⊥ := rfl
@@ -433,7 +437,7 @@ def saturation (s : Subalgebra R S) (M : Submonoid S) (H : M ≤ s.toSubmonoid) 
   carrier := { x | ∃ m ∈ M, m * x ∈ s }
   mul_mem' := by
     intro a b ⟨m, hm, ha⟩ ⟨n, hn, hb⟩
-    refine ⟨_, mul_mem hm hn, mul_mul_mul_comm m n a b ▸ mul_mem ha hb⟩
+    exact ⟨_, mul_mem hm hn, mul_mul_mul_comm m n a b ▸ mul_mem ha hb⟩
   add_mem' := by
     intro a b ⟨m, hm, ha⟩ ⟨n, hn, hb⟩
     refine ⟨_, mul_mem hn hm, ?_⟩
