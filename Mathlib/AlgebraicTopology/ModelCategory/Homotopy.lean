@@ -24,7 +24,7 @@ then any weak equivalence `X ⟶ Y` is a homotopy equivalence.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, section I.1]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §I.1
 -/
 
 @[expose] public section

@@ -72,9 +72,9 @@ This file provides a unified structure `GeneralSchauderBasis` that captures both
 
 ## References
 
-* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_].
-* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_].
-* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_].
+* {cite "Albiac_Kalton_2016"}[F. Albiac, N. J. Kalton, _Topics in Banach Space Theory_]
+* {cite "Singer_1970"}[I. Singer, _Bases in Banach spaces_]
+* {cite "MartiJurg1969"}[J. T. Marti, _Introduction to the theory of bases_]
 -/
 
 @[expose] public section

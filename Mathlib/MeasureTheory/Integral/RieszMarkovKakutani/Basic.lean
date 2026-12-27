@@ -25,7 +25,7 @@ literature.
 
 ## References
 
-* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
 -/
 
 @[expose] public section

@@ -26,7 +26,7 @@ We do not include compactness in the definition, so a Priestley space is to be d
 ## References
 
 * [Wikipedia, _Priestley space_](https://en.wikipedia.org/wiki/Priestley_space)
-* {cite "davey_priestley"}[Davey, Priestley _Introduction to Lattices and Order_]
+* {cite "davey_priestley"}[B. A. Davey, H. A. Priestley, _Introduction to Lattices and Order_]
 -/
 
 public section

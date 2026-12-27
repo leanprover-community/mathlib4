@@ -26,7 +26,8 @@ However, when the cone is also generating, its generators linearly span the modu
 
 ## References
 
-* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
+* {cite "aubrunEntangleabilityCones2021"}[G. Aubrun, L. Lami, C. Palazuelos, M. Plávala,
+  _Entangleability of cones_]
 -/
 
 @[expose] public section

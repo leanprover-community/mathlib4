@@ -39,7 +39,7 @@ characterized as an intersection, this is `balancedCore_eq_iInter`.
 
 ## References
 
-* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
+* {cite "bourbaki1987"}[N. Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 

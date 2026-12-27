@@ -47,7 +47,7 @@ Let `C` refer to a category with a terminal object.
 
 ## References
 
-* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section

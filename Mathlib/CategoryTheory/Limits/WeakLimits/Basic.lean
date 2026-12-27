@@ -27,7 +27,7 @@ if it has weak kernels.
 
 ## References
 
-* {cite "freyd1966repabelian"}[Peter J Freyd, _Representations in Abelian categories_, p. 99]
+* {cite "freyd1966repabelian"}[P. J. Freyd, _Representations in Abelian categories_], p. 99
 -/
 
 @[expose] public section

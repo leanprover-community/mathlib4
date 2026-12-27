@@ -59,7 +59,7 @@ proof for more details.
 
 ## References
 
-* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_, Chapitre III, § 5, n° 1, lemme 1]
+* {cite "bourbaki2023"}[N. Bourbaki, _Théories Spectrales_], Chapitre III, § 5, n° 1, lemme 1
 -/
 
 public section

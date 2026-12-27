@@ -23,7 +23,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 ## References
 
 * {cite "hyman1973"}[H. Bass, _Unitary algebraic K-theory_]
-* {cite "serre1965"}[J.-P. Serre, _Complex semisimple Lie algebras_]
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section
