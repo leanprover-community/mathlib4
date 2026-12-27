@@ -25,7 +25,7 @@ Here, we defined the notion of distinguished triangles in `Cᵒᵖ`, such that
 in `Cᵒᵖ`. In other words, if `X ⟶ Y ⟶ Z ⟶ X⟦1⟧` is a distinguished triangle in `C`,
 then the triangle `op Z ⟶ op Y ⟶ op X ⟶ (op Z)⟦1⟧` that is deduced _without introducing signs_
 shall be a distinguished triangle in `Cᵒᵖ`. This is equivalent to the definition
-in {cite "verdier1996"}[Verdier's thesis, p. 96] which would require that the triangle
+in {cite "verdier1996"}[Verdier's thesis], p. 96, which would require that the triangle
 `(op X)⟦-1⟧ ⟶ op Z ⟶ op Y ⟶ op X` (without signs) is _antidistinguished_.
 
 In the file `Mathlib.Triangulated.Opposite.Triangulated`, we show that `Cᵒᵖ` is

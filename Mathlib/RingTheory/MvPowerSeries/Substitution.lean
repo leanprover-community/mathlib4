@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.Nilpotent.Basic
 /-! # Substitutions in multivariate power series
 
 Here we define the substitution of power series into other power series.
-We follow {cite "bourbaki1981"}[Bourbaki, Algebra II, chap. 4, §4, n° 3]
+We follow {cite "bourbaki1981"}[Bourbaki, _Algebra II_], Chapter 4, §4, n°3,
 who present substitution of power series as an application of evaluation.
 
 For an `R`-algebra `S`, `f : MvPowerSeries σ R` and `a : σ → MvPowerSeries τ S`,

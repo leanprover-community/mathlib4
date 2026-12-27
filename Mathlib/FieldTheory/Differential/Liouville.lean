@@ -15,7 +15,7 @@ import Mathlib.FieldTheory.Galois.Basic
 # Liouville's theorem
 
 A proof of Liouville's theorem. Follows
-{cite "Rosenlicht_1972"}[Rosenlicht, M. Integration in finite terms].
+{cite "Rosenlicht_1972"}[M. Rosenlicht, _Integration in finite terms_].
 
 ## Liouville field extension
 

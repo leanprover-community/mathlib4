@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 # Geck's construction of a Lie algebra associated to a root system
 
 This file contains an implementation of Geck's construction of a semisimple Lie algebra from a
-reduced crystallographic root system. It follows {cite "Geck2017"}[Geck] quite closely.
+reduced crystallographic root system. It follows {cite "Geck2017"}[Geck 2017] quite closely.
 
 ## Main definitions and statements
 

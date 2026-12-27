@@ -165,7 +165,7 @@ end IsBridge
 section IsBond
 
 /-- A bond of a graph is a minimal nonempty edge-cut; see
-{cite "diestel2025"}[Diestel, _Graph Theory_, Section 1.9]. -/
+{cite "diestel2025"}[Diestel, _Graph Theory_], Section 1.9. -/
 @[expose]
 def IsBond (G : Graph α β) (F : Set β) : Prop := Minimal (fun F ↦ G.IsEdgeCut F ∧ F.Nonempty) F
 

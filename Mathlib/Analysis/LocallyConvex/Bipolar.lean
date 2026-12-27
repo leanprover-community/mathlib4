@@ -50,7 +50,7 @@ open IsCompatibleDual in
 exactly the maps `(B · y)` for `y : F`. Then the bipolar of a nonempty set `s : Set E` coincides
 with its closed absolutely convex hull.
 
-{cite "conway1990"}[Conway, _A course in functional analysis_, Chapter V. 1.8] -/
+{cite "conway1990"}[Conway, _A course in functional analysis_], Chapter V, 1.8 -/
 theorem flip_polar_polar [B.IsCompatibleDual] {s : Set E}
     (hs : s.Nonempty) : B.flip.polar (B.polar s) = closedAbsConvexHull 𝕜 s := by
   have := hs.to_subtype

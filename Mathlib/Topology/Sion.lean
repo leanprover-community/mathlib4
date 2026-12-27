@@ -29,7 +29,7 @@ The classical case of the theorem assumes that `f` is continuous,
 As a particular case, one get the von Neumann theorem where
 `f` is bilinear and `E`, `F` are finite dimensional.
 
-We follow the proof of {cite "Komiya-1988"}[Komiya (1988)].
+We follow the proof of {cite "Komiya-1988"}[Komiya 1988].
 
 ## Remark on implementation
 

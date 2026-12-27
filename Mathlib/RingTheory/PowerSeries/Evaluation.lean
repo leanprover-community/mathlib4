@@ -95,7 +95,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
   simp only [hasEval_iff] at hx ⊢
   exact hx.mul_right _
 
-/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra II_], Chapter 4, §4, n°3, Prop. 4 (i) (a & b). -/
 theorem HasEval.map (hφ : Continuous φ) {a : R} (ha : HasEval a) :
     HasEval (φ a) := by
   simp only [hasEval_iff] at ha ⊢

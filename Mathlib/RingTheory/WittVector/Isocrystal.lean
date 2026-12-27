@@ -23,7 +23,7 @@ Any one-dimensional isocrystal is isomorphic to `φ(p^m • x) : K(p,k) → K(p,
 
 This file proves this one-dimensional case of the classification theorem.
 The construction is described in Dupuis, Lewis, and Macbeth,
-{cite "dupuis-lewis-macbeth2022"}[Formalized functional analysis via semilinear maps].
+{cite "dupuis-lewis-macbeth2022"}[_Formalized functional analysis with semilinear maps_].
 
 ## Main declarations
 

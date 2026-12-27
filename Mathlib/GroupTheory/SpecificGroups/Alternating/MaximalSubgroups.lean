@@ -30,7 +30,7 @@ Compare with `Equiv.Perm.isCoatom_stabilizer` for the case of the permutation gr
 
 The argument is taken from {cite "LiebeckPraegerSaxl-1987"}[M. Liebeck, C. Praeger, J. Saxl,
 _A classification of the maximal subgroups of the finite
-alternating and symmetric groups_, 1987].
+alternating and symmetric groups_].
 -/
 
 public section

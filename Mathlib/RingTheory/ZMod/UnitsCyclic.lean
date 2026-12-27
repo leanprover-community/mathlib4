@@ -47,7 +47,7 @@ The case of prime numbers is also an instance:
   (`ZMod.isCyclic_units_two_pow_quotient_neg_one`).
 
 The proofs mostly follow {cite "IrelandRosen1990"}[Ireland and Rosen,
-  _A classical introduction to modern number theory_, chapter 4].
+  _A classical introduction to modern number theory_], Chapter 4.
 
 ## References
 

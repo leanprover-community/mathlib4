@@ -74,7 +74,7 @@ variable (T)
 
 set_option linter.translate.warnInvalid false in
 /-- The Kleisli category on a monad `T`.
-cf Definition 5.2.9 in {cite "riehl2017"}[Riehl]. -/
+cf Definition 5.2.9 in {cite "riehl2017"}[Riehl 2017]. -/
 @[to_dual (attr := simps!) /-- The co-Kleisli category on a comonad `T`. -/]
 instance category : Category (Kleisli T) where
   Hom X Y := Hom X Y
@@ -116,7 +116,7 @@ def fromKleisli : Kleisli T ⥤ C where
     simp [← T.μ.naturality_assoc g.of, T.assoc]
 
 /-- The Kleisli adjunction which gives rise to the monad `(T, η_ T, μ_ T)`.
-cf Lemma 5.2.11 of {cite "riehl2017"}[Riehl]. -/
+cf Lemma 5.2.11 of {cite "riehl2017"}[Riehl 2017]. -/
 def adj : toKleisli T ⊣ fromKleisli T :=
   Adjunction.mkOfHomEquiv
     { homEquiv X Y := { toFun f := f.of, invFun f := .mk f }

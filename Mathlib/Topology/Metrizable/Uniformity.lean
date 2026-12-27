@@ -13,7 +13,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 
 In this file we prove that a uniform space with countably generated uniformity filter is
 pseudometrizable: there exists a `PseudoMetricSpace` structure that generates the same uniformity.
-The proof follows {cite "melikhov2011"}[Sergey Melikhov, Metrizable uniform spaces].
+The proof follows {cite "melikhov2011"}[Sergey Melikhov, _Metrizable uniform spaces_].
 
 ## Main definitions
 

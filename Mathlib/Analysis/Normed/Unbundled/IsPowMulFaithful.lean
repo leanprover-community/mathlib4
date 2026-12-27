@@ -12,13 +12,13 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 /-!
 # Equivalent power-multiplicative norms
 
-In this file, we prove {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1]: if `R` is a normed
+In this file, we prove {cite "bosch-guntzer-remmert"}[BGR], Proposition 3.1.5/1: if `R` is a normed
 commutative ring and `f₁` and `f₂` are two power-multiplicative `R`-algebra norms on `S`, then if
 `f₁` and `f₂` are equivalent on every subring `R[y]` for `y : S`, it follows that `f₁ = f₂`.
 
 ## Main Results
 
-* `eq_of_powMul_faithful` : the proof of {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1].
+* `eq_of_powMul_faithful` : the proof of {cite "bosch-guntzer-remmert"}[BGR], Proposition 3.1.5/1.
 
 ## References
 
@@ -82,7 +82,7 @@ variable {R S : Type*} [NormedCommRing R] [CommRing S] [Algebra R S]
 
 /-- If `R` is a normed commutative ring and `f₁` and `f₂` are two power-multiplicative `R`-algebra
   norms on `S`, then if `f₁` and `f₂` are equivalent on every subring `R[y]` for `y : S`, it
-  follows that `f₁ = f₂` {cite "bosch-guntzer-remmert"}[BGR, Proposition 3.1.5/1]. -/
+  follows that `f₁ = f₂` {cite "bosch-guntzer-remmert"}[BGR], Proposition 3.1.5/1. -/
 theorem eq_of_powMul_faithful (f₁ : AlgebraNorm R S) (hf₁_pm : IsPowMul f₁) (f₂ : AlgebraNorm R S)
     (hf₂_pm : IsPowMul f₂)
     (h_eq : ∀ y : S, ∃ (C₁ C₂ : ℝ) (_ : 0 < C₁) (_ : 0 < C₂),

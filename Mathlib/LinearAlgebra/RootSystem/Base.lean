@@ -25,10 +25,10 @@ This file contains a theory of bases for root pairings / systems.
 
 For reduced root pairings `RootSystem.Base` is equivalent to the usual definition appearing in the
 informal literature (e.g., it follows from
-{cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §8, Proposition 7)] that
-`RootSystem.Base` is equivalent to both
-{cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §8, Definition 5)] and
-{cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_ (Ch. VI, §1.5)]
+{cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], Chapter V, §8, Proposition 7,
+that `RootSystem.Base` is equivalent to both
+{cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], Chapter V, §8, Definition 5, and
+{cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_], Chapter VI, §1.5,
 for reduced pairings). However for non-reduced root pairings, it is
 more restrictive because it includes axioms on coroots as well as on roots. For example by
 `RootPairing.Base.eq_one_or_neg_one_of_mem_support_of_smul_mem` it is clear that the 1-dimensional

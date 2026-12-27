@@ -279,9 +279,9 @@ lemma measurableSet_isProbabilityMeasure :
   apply isProbabilityMeasure_iff
 
 /-- The monoidal product is a measurable function from the product of probability spaces over
-`α` and `β` into the type of probability spaces over `α × β`. Lemma 4.1 of {cite "fritz2020"}[A
+`α` and `β` into the type of probability spaces over `α × β`. Lemma 4.1 of {cite "fritz2020"}[_A
 synthetic approach to Markov kernels, conditional independence and theorems on sufficient
-statistics]. -/
+statistics_]. -/
 theorem measurable_fun_prod {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] :
     Measurable (fun (μ : ProbabilityMeasure α × ProbabilityMeasure β)
       ↦ μ.1.toMeasure.prod μ.2.toMeasure) := by

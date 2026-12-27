@@ -192,7 +192,8 @@ theorem quartic_depressed_eq_zero_iff
       simp [(by norm_num : (2 : K) * 2 = 4), or_assoc, or_comm]
 
 /-- *The Solution of Quartic*.
-  The roots of a quartic polynomial when `q` is nonzero. See {cite "zwillinger2003"}[Zwillinger].
+  The roots of a quartic polynomial when `q` is nonzero.
+  See {cite "zwillinger2003"}[Zwillinger 2003].
   Here, `u` needs to satisfy the cubic resolvent. An explicit expression of `u` is possible using
   the cubic formula, but would be too long. -/
 theorem quartic_eq_zero_iff (ha : a ≠ 0)
