@@ -5,7 +5,6 @@ Authors: David Kurniadi Angdinata
 -/
 module
 
-public import Mathlib.GroupTheory.QuotientGroup.UnitsModPow
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 
 /-!
@@ -61,13 +60,11 @@ cohomological definition will be provided when possible.
 class group, selmer group, unit group
 -/
 
-@[expose] public section
+@[expose] public noncomputable section
 
 local notation K "/" n => Units.ModPow K n
 
 namespace IsDedekindDomain
-
-noncomputable section
 
 open WithZero
 
@@ -160,7 +157,5 @@ theorem fromUnitLift_injective [Fact <| 0 < n] :
   exact Function.Injective.comp (QuotientGroup.kerLift_injective _) (MulEquiv.injective _)
 
 end selmerGroup
-
-end
 
 end IsDedekindDomain

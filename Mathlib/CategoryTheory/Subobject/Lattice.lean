@@ -213,7 +213,7 @@ theorem top_eq_id (B : C) : (⊤ : Subobject B) = Subobject.mk (𝟙 B) :=
 
 theorem underlyingIso_top_hom {B : C} : (underlyingIso (𝟙 B)).hom = (⊤ : Subobject B).arrow := by
   convert! underlyingIso_hom_comp_eq_mk (𝟙 B)
-  simp only [comp_id]
+  simp
 
 instance top_arrow_isIso {B : C} : IsIso (⊤ : Subobject B).arrow := by
   rw [← underlyingIso_top_hom]
@@ -312,7 +312,7 @@ set_option backward.isDefEq.respectTransparency false in
 theorem bot_factors_iff_zero {A B : C} (f : A ⟶ B) : (⊥ : Subobject B).Factors f ↔ f = 0 :=
   ⟨by
     rintro ⟨h, rfl⟩
-    simp only [MonoOver.bot_arrow_eq_zero, MonoOver.bot_left, comp_zero],
+    simp,
    by
     rintro rfl
     exact ⟨0, by simp⟩⟩
@@ -421,7 +421,7 @@ theorem finset_inf_arrow_factors {I : Type*} {B : C} (s : Finset I) (P : I → S
   classical
   revert i m
   induction s using Finset.induction_on with
-  | empty => rintro _ ⟨⟩
+  | empty => rintro - ⟨⟩
   | insert _ _ _ ih =>
     intro _ m
     rw [Finset.inf_insert]
@@ -524,9 +524,9 @@ def supIsImage {A : C} (f g : Subobject A) :
   lift F := by
     refine (f ⊔ g).ofLEMk F.m (sup_le ?_ ?_)
     · refine le_mk_of_comm (coprod.inl ≫ F.e) ?_
-      simp only [assoc, MonoFactorisation.fac, coprod.inl_desc]
+      simp
     · refine le_mk_of_comm (coprod.inr ≫ F.e) ?_
-      simp only [assoc, MonoFactorisation.fac, coprod.inr_desc]
+      simp
 
 /-- If `C` has binary coproducts, then `f ⊔ g ≅ image (f ⨿ g ⟶ A)`. -/
 @[simps!]
@@ -541,7 +541,7 @@ theorem finset_sup_factors {I : Type*} {A B : C} {s : Finset I} {P : I → Subob
   classical
   revert h
   induction s using Finset.induction_on with
-  | empty => rintro ⟨_, ⟨⟨⟩, _⟩⟩
+  | empty => rintro ⟨-, ⟨⟨⟩, -⟩⟩
   | insert _ _ _ ih =>
     rintro ⟨j, ⟨m, h⟩⟩
     simp only [Finset.sup_insert]
@@ -725,7 +725,7 @@ end CompleteLattice
 lemma subsingleton_of_isInitial {X : C} (hX : IsInitial X) : Subsingleton (Subobject X) := by
   suffices ∀ (S : Subobject X), S = .mk (𝟙 _) from ⟨by simp [this]⟩
   intro S
-  obtain ⟨A, i, _, rfl⟩ := S.mk_surjective
+  obtain ⟨A, i, -, rfl⟩ := S.mk_surjective
   have fac : hX.to A ≫ i = 𝟙 X := hX.hom_ext _ _
   let e : A ≅ X :=
     { hom := i
