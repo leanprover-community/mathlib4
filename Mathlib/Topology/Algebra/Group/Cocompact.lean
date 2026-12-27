@@ -34,17 +34,17 @@ namespace Subgroup
 `G ⧸ H` is compact. -/]
 abbrev IsCocompact (H : Subgroup G) : Prop := CompactSpace (G ⧸ H)
 
-variable (H : Subgroup G)
-
 /-- If `C * H = G` for some compact set `C`, then `H` is cocompact. -/
 @[to_additive /-- If `C + H = G` for some compact set `C`, then `H` is cocompact. -/]
-theorem IsCocompact.of_isCompact_mul_eq_univ {C : Set G} (hC : IsCompact C)
+theorem IsCocompact.of_isCompact_mul_eq_univ {H : Subgroup G} {C : Set G} (hC : IsCompact C)
     (h : C * (H : Set G) = Set.univ) : H.IsCocompact where
   isCompact_univ := by
     refine (Set.eq_univ_of_forall fun x ↦ ?_) ▸ hC.image QuotientGroup.continuous_mk
     obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
     obtain ⟨c, hc, h, hh, rfl⟩ := h ▸ Set.mem_univ g
     exact ⟨c, hc, (QuotientGroup.mk_mul_of_mem c hh).symm⟩
+
+variable (H : Subgroup G)
 
 /-- In a weakly locally compact group, a cocompact subgroup `H` satisfies `C * H = G` for some
 compact set `C`. -/
@@ -64,7 +64,7 @@ theorem isCocompact_iff_exists_isCompact_mul_eq_univ [SeparatelyContinuousMul G]
     [WeaklyLocallyCompactSpace G] :
     H.IsCocompact ↔ ∃ C : Set G, IsCompact C ∧ C * (H : Set G) = Set.univ :=
   ⟨fun _ ↦ H.exists_isCompact_mul_eq_univ_of_isCocompact,
-    fun ⟨_, hC, h⟩ ↦ IsCocompact.of_isCompact_mul_eq_univ H hC h⟩
+    fun ⟨_, hC, h⟩ ↦ IsCocompact.of_isCompact_mul_eq_univ hC h⟩
 
 open QuotientGroup in
 @[to_additive isCocompact_prod]
