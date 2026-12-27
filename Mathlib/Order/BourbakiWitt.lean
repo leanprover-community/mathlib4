@@ -22,7 +22,9 @@ This file proves the Bourbaki-Witt Theorem.
 
 ## References
 
-The proof used can be found in {cite "lang2002"}[S. Lang, _Algebra_].
+The proof used can be found in {cite "lang2002"}[Lang 2002]
+
+* {cite "lang2002"}[S. Lang, _Algebra_]
 -/
 
 public section
