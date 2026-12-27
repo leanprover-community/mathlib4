@@ -61,9 +61,9 @@ def mlieBracketWithin (V W : Π (x : M), TangentSpace I x) (s : Set M) (x₀ : M
     TangentSpace I x₀ :=
   mpullback I 𝓘(𝕜, E) (extChartAt I x₀)
     (lieBracketWithin 𝕜
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (range I))
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (range I))
-      ((extChartAt I x₀).symm ⁻¹' s ∩ range I)) x₀
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (extChartAt I x₀).target)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (extChartAt I x₀).target)
+      ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target)) x₀
 
 variable (I I') in
 /-- The Lie bracket of two vector fields in a manifold. -/
@@ -74,16 +74,16 @@ lemma mlieBracketWithin_def :
     mlieBracketWithin I V W s = fun x₀ ↦
     mpullback I 𝓘(𝕜, E) (extChartAt I x₀)
     (lieBracketWithin 𝕜
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (range I))
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (range I))
-      ((extChartAt I x₀).symm ⁻¹' s ∩ range I)) x₀ := (rfl)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (extChartAt I x₀).target)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (extChartAt I x₀).target)
+      ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target)) x₀ := (rfl)
 
 lemma mlieBracketWithin_apply :
     mlieBracketWithin I V W s x₀ = (mfderiv% (extChartAt I x₀) x₀).inverse
     ((lieBracketWithin 𝕜
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (range I))
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (range I))
-      ((extChartAt I x₀).symm ⁻¹' s ∩ range I)) ((extChartAt I x₀ x₀))) := (rfl)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm V (extChartAt I x₀).target)
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm W (extChartAt I x₀).target)
+      ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target)) ((extChartAt I x₀ x₀))) := (rfl)
 
 set_option backward.isDefEq.respectTransparency false in
 lemma mlieBracketWithin_eq_lieBracketWithin {V W : Π (x : E), TangentSpace 𝓘(𝕜, E) x} {s : Set E} :
@@ -222,9 +222,9 @@ theorem mlieBracketWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     mlieBracketWithin I V W s x = mlieBracketWithin I V W t x := by
   simp only [mlieBracketWithin_apply]
   congr 1
-  suffices A : ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E)
+  suffices A : ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target : Set E)
     =ᶠ[𝓝[{(extChartAt I x) x}ᶜ] (extChartAt I x x)]
-      ((extChartAt I x).symm ⁻¹' t ∩ range I : Set E) by
+      ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target : Set E) by
     apply lieBracketWithin_congr_set' _ A
   exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
 
@@ -354,13 +354,14 @@ variable [IsManifold I 2 M]
 lemma _root_.MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_vectorField
     [CompleteSpace E]
     (hV : MDiffAt[s] (fun x ↦ (V x : TangentBundle I M)) x) :
-    DifferentiableWithinAt 𝕜 (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I))
-      ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
+    DifferentiableWithinAt 𝕜
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target)
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) := by
   apply MDifferentiableWithinAt.differentiableWithinAt
   have := MDifferentiableWithinAt.mpullbackWithin_vectorField_inter_of_eq hV
-    (contMDiffWithinAt_extChartAt_symm_range x (mem_extChartAt_target x))
-    (isInvertible_mfderivWithin_extChartAt_symm (mem_extChartAt_target x)) (mem_range_self _)
-    I.uniqueMDiffOn le_rfl (extChartAt_to_inv x).symm
+    (contMDiffWithinAt_extChartAt_symm_target x (mem_extChartAt_target x))
+    (isInvertible_mfderivWithin_extChartAt_symm (mem_extChartAt_target x)) (mem_extChartAt_target x)
+    (uniqueDiffOn_extChartAt_target x).uniqueMDiffOn le_rfl (extChartAt_to_inv x).symm
   rw [inter_comm]
   exact (contMDiff_snd_tangentBundle_modelSpace E 𝓘(𝕜, E)).contMDiffAt.mdifferentiableAt one_ne_zero
     |>.comp_mdifferentiableWithinAt _ this
@@ -368,7 +369,7 @@ lemma _root_.MDifferentiableWithinAt.differentiableWithinAt_mpullbackWithin_vect
 set_option backward.isDefEq.respectTransparency false in
 lemma mfderiv_extChartAt_inverse_comp_mfderivWithin_extChartAT_symm (Y : TangentSpace I x) :
     letI φ := extChartAt I x
-    ((mfderiv% φ x).inverse.comp ((mfderiv[range I] φ.symm (φ x)).inverse) Y) = Y := by
+    ((mfderiv% φ x).inverse.comp ((mfderiv[φ.target] φ.symm (φ x)).inverse) Y) = Y := by
   set φ := extChartAt I x
   trans (ContinuousLinearMap.id 𝕜 _) Y; swap; · simp
   rw [extChartAt_to_inv x, ← ContinuousLinearMap.IsInvertible.inverse_comp_of_left,
@@ -381,7 +382,7 @@ variable (x W) in
 private lemma mfderiv_extChart_inverse_comp_aux :
     letI φ := extChartAt I x
     (mfderiv% φ x).inverse.comp
-      ((mfderiv[range I] φ.symm (φ x)).inverse) (W (φ.symm (φ x))) = W x := by
+      ((mfderiv[φ.target] φ.symm (φ x)).inverse) (W (φ.symm (φ x))) = W x := by
   rw [mfderiv_extChartAt_inverse_comp_mfderivWithin_extChartAT_symm, extChartAt_to_inv]
 
 #adaptation_note
@@ -429,13 +430,14 @@ set_option backward.isDefEq.respectTransparency false in
 the derivative of a scalar function equals the scalar multiplication by the manifold derivative. -/
 lemma mpullback_mfderivWithin_apply_smul {f : M → 𝕜}
     (hf : MDiffAt[s] f x) :
-    let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
-    let W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (range I)
-    letI s' : Set E := (extChartAt I x).symm ⁻¹' s ∩ range I
+    let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target
+    let W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (extChartAt I x).target
+    letI s' : Set E := (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target
     mpullback I 𝓘(𝕜, E) (extChartAt I x)
         (fun x₀ ↦ (fderivWithin 𝕜 (f ∘ (extChartAt I x).symm) s' x₀) (V' x₀) • W' x₀) x =
       (mfderiv[s] f x) (V x) • W x := by
-  simp only [mpullback, hf.mfderivWithin, map_smul, ← mfderiv_extChart_inverse_comp_aux x W,
+  simp only [mpullback, mfderivWithin, hf, ite_eq_left, map_smul,
+    ← mfderiv_extChart_inverse_comp_aux x W,
     mpullbackWithin]
   congr 2
   rw [extChartAt_to_inv]
@@ -455,10 +457,10 @@ lemma mlieBracketWithin_smul_right {f : M → 𝕜} (hf : MDiffAt[s] f x)
       d[s] f x (V x) • (W x) + (f x) • mlieBracketWithin I V W s x := by
   simp only [mlieBracketWithin, mpullbackWithin_smul]
   -- Simplify local notation a bit.
-  set V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
-  set W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (range I)
+  set V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target
+  set W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (extChartAt I x).target
   set f' := f ∘ (extChartAt I x).symm
-  set s' := (extChartAt I x).symm ⁻¹' s ∩ range I
+  set s' := (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target
   -- We begin by rewriting using `lieBracketWithin_smul_right`.
   -- We need the coercion since on the nose `B` is a map `E → E`,
   -- whereas we need a map between tangent spaces.
@@ -469,7 +471,7 @@ lemma mlieBracketWithin_smul_right {f : M → 𝕜} (hf : MDiffAt[s] f x)
     congr
     exact lieBracketWithin_smul_right (V := V') hf.differentiableWithinAt_comp_extChartAt_symm
       hW.differentiableWithinAt_mpullbackWithin_vectorField
-        (uniqueMDiffWithinAt_iff_inter_range.1 hs)
+        (uniqueMDiffWithinAt_iff.1 hs)
   -- We prove the equality of each summand separately.
   rw [← Pi.add_def, mpullback_add_apply]; congr
   · simpa only [A] using! mpullback_mfderivWithin_apply_smul hf
@@ -541,7 +543,7 @@ lemma mlieBracketWithin_add_left
   rw [← map_add, mpullbackWithin_add, lieBracketWithin_add_left]
   · exact hV.differentiableWithinAt_mpullbackWithin_vectorField
   · exact hV₁.differentiableWithinAt_mpullbackWithin_vectorField
-  · exact uniqueMDiffWithinAt_iff_inter_range.1 hs
+  · exact uniqueMDiffWithinAt_iff.1 hs
 
 lemma mlieBracket_add_left (hV : MDiffAt (T% V) x) (hV₁ : MDiffAt (T% V₁) x) :
     mlieBracket I (V + V₁) W x = mlieBracket I V W x + mlieBracket I V₁ W x := by
@@ -572,7 +574,7 @@ theorem mlieBracketWithin_of_mem_nhdsWithin (st : t ∈ 𝓝[s] x) (hs : UniqueM
     · apply nhdsWithin_mono _ inter_subset_left <|
         (continuousAt_extChartAt_symm x).continuousWithinAt.preimage_mem_nhdsWithin'' st (by simp)
     · exact nhdsWithin_mono _ inter_subset_right self_mem_nhdsWithin
-  · exact uniqueMDiffWithinAt_iff_inter_range.1 hs
+  · exact uniqueMDiffWithinAt_iff.1 hs
   · exact hV.differentiableWithinAt_mpullbackWithin_vectorField
   · exact hW.differentiableWithinAt_mpullbackWithin_vectorField
 
@@ -611,7 +613,7 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
     (hu : UniqueMDiff[s]) (hf : CMDiff[s] 2 f) (hx₀ : x₀ ∈ s)
     (ht : t ⊆ (extChartAt I' (f x₀)).source) (hst : MapsTo f s t)
     (hsymm : IsSymmSndFDerivWithinAt 𝕜 ((extChartAt I' (f x₀)) ∘ f ∘ (extChartAt I x₀).symm)
-      ((extChartAt I x₀).symm ⁻¹' s ∩ range I) (extChartAt I x₀ x₀)) :
+      ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀)) :
     mpullbackWithin I I' f (mlieBracketWithin I' V W t) s x₀ =
       mlieBracketWithin I (mpullbackWithin I I' f V s) (mpullbackWithin I I' f W s) s x₀ := by
   have A : (extChartAt I x₀).symm (extChartAt I x₀ x₀) = x₀ := by simp
@@ -626,7 +628,7 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
   rw [← mfderiv_comp_mfderivWithin _ (mdifferentiableAt_extChartAt
     (ChartedSpace.mem_chart_source (f x₀))) h'f (hu x₀ hx₀)]
   rw [eq_comm, (isInvertible_mfderiv_extChartAt (mem_extChartAt_source x₀)).inverse_apply_eq]
-  have : (mfderiv[range I] (extChartAt I x₀).symm (extChartAt I x₀ x₀)).inverse =
+  have : (mfderiv[(extChartAt I x₀).target] (extChartAt I x₀).symm (extChartAt I x₀ x₀)).inverse =
       mfderiv% (extChartAt I x₀) x₀ := by
     apply ContinuousLinearMap.inverse_eq
     · convert
@@ -637,11 +639,12 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
         extChartAt I x₀ x₀) (by simp)
   rw [← this, ← ContinuousLinearMap.IsInvertible.inverse_comp_apply_of_right]; swap
   · exact isInvertible_mfderivWithin_extChartAt_symm (mem_extChartAt_target x₀)
-  have : mfderiv[range I] (extChartAt I x₀).symm (extChartAt I x₀ x₀) =
-      mfderiv[(extChartAt I x₀).symm ⁻¹' s ∩ range I] (extChartAt I x₀).symm (extChartAt I x₀ x₀) :=
+  have : mfderiv[(extChartAt I x₀).target] (extChartAt I x₀).symm (extChartAt I x₀ x₀) =
+      mfderiv[(extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target]
+        (extChartAt I x₀).symm (extChartAt I x₀ x₀) :=
     (MDifferentiableWithinAt.mfderivWithin_mono
       (mdifferentiableWithinAt_extChartAt_symm (mem_extChartAt_target x₀))
-      (UniqueDiffWithinAt.uniqueMDiffWithinAt (uniqueMDiffWithinAt_iff_inter_range.1 (hu x₀ hx₀)))
+      (UniqueDiffWithinAt.uniqueMDiffWithinAt (uniqueMDiffWithinAt_iff.1 (hu x₀ hx₀)))
       inter_subset_right).symm
   rw [this]; clear this
   rw [← mfderivWithin_comp_of_eq]; rotate_left
@@ -651,10 +654,12 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
       inter_subset_right
   · exact inter_subset_left
   · exact UniqueDiffWithinAt.uniqueMDiffWithinAt
-      (uniqueMDiffWithinAt_iff_inter_range.1 (hu x₀ hx₀))
+      (uniqueMDiffWithinAt_iff.1 (hu x₀ hx₀))
   · simp
-  set V' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm V (range I') with hV'
-  set W' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm W (range I') with hW'
+  set V' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm V
+    (extChartAt I' (f x₀)).target with hV'
+  set W' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm W
+    (extChartAt I' (f x₀)).target with hW'
   set F := ((extChartAt I' (f x₀)) ∘ f) ∘ ↑(extChartAt I x₀).symm with hF
   have hFx₀ : extChartAt I' (f x₀) (f x₀) = F (extChartAt I x₀ x₀) := by simp [F]
   rw [hFx₀, ← mpullbackWithin_apply]
@@ -662,21 +667,20 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
   -- vector fields `V'` and `W'` in `E'`.
   have P (Y : (x : M') → TangentSpace I' x) :
       (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm (mpullbackWithin I I' f Y s)
-      (range I)) =ᶠ[𝓝[(extChartAt I x₀).symm ⁻¹' s ∩ range I] (extChartAt I x₀ x₀)]
+      (extChartAt I x₀).target)
+      =ᶠ[𝓝[(extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target] (extChartAt I x₀ x₀)]
         mpullbackWithin 𝓘(𝕜, E) 𝓘(𝕜, E') F
-          (mpullbackWithin 𝓘(𝕜, E') I' ((extChartAt I' (f x₀)).symm) Y (range I'))
-          ((extChartAt I x₀).symm ⁻¹' s ∩ range I) := by
-    have : (extChartAt I x₀).target
-        ∈ 𝓝[(extChartAt I x₀).symm ⁻¹' s ∩ range I] (extChartAt I x₀ x₀) :=
-      nhdsWithin_mono _ inter_subset_right (extChartAt_target_mem_nhdsWithin x₀)
-    filter_upwards [self_mem_nhdsWithin, this] with y hy h'''y
+          (mpullbackWithin 𝓘(𝕜, E') I' ((extChartAt I' (f x₀)).symm) Y
+            (extChartAt I' (f x₀)).target)
+          ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target) := by
+    filter_upwards [self_mem_nhdsWithin] with y hy
+    have h'''y : y ∈ (extChartAt I x₀).target := hy.2
     have h'y : f ((extChartAt I x₀).symm y) ∈ (extChartAt I' (f x₀)).source := ht (hst hy.1)
     have h''y : f ((extChartAt I x₀).symm y) ∈ (chartAt H' (f x₀)).source := by simpa using h'y
-    have huy : UniqueMDiffAt[(extChartAt I x₀).symm ⁻¹' s ∩ range I] y := by
+    have huy : UniqueMDiffAt[(extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target] y := by
       apply UniqueDiffWithinAt.uniqueMDiffWithinAt
       rw [inter_comm]
-      apply hu.uniqueDiffWithinAt_range_inter
-      exact ⟨h'''y, hy.1⟩
+      exact hu.uniqueDiffOn_target_inter x₀ y ⟨h'''y, hy.1⟩
     simp only [mpullbackWithin_apply, hF, comp_apply]
     rw [mfderivWithin_comp (I' := I) (u := s)]; rotate_left
     · apply (mdifferentiableAt_extChartAt h''y).comp_mdifferentiableWithinAt (I' := I')
@@ -696,7 +700,7 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
         = (extChartAt I' (f x₀)).symm ((extChartAt I' (f x₀)) (f ((extChartAt I x₀).symm y))) :=
       (PartialEquiv.left_inv (extChartAt I' (f x₀)) h'y).symm
     congr 2
-    have : (mfderiv[range I'] ((extChartAt I' (f x₀)).symm)
+    have : (mfderiv[(extChartAt I' (f x₀)).target] ((extChartAt I' (f x₀)).symm)
         (extChartAt I' (f x₀) (f ((extChartAt I x₀).symm y)))) ∘L
         (mfderiv% (extChartAt I' (f x₀)) (f ((extChartAt I x₀).symm y))) =
         ContinuousLinearMap.id _ _ := by
@@ -719,7 +723,7 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
     apply ContMDiffAt.comp_contMDiffWithinAt (I' := I')
     · exact contMDiffAt_extChartAt' (by simp)
     apply ContMDiffWithinAt.comp_of_eq (I' := I) (hf _ hx₀) _ _ A
-    · exact (contMDiffWithinAt_extChartAt_symm_range _ (mem_extChartAt_target x₀)).mono
+    · exact (contMDiffWithinAt_extChartAt_symm_target _ (mem_extChartAt_target x₀)).mono
         inter_subset_right
     · exact (mapsTo_preimage _ _).mono_left inter_subset_left
   · rw [← hFx₀]
@@ -730,15 +734,10 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
     exact UniqueMDiffOn.uniqueDiffOn_target_inter hu x₀
   · simp [hx₀]
   · intro z hz
-    simp only [comp_apply, mem_inter_iff, mem_preimage, mem_range, F]
-    refine ⟨?_, mem_range_self _⟩
-    convert hst hz.1
-    exact PartialEquiv.left_inv (extChartAt I' (f x₀)) (ht (hst hz.1))
-  · rw [← nhdsWithin_eq_iff_eventuallyEqSet]
-    apply le_antisymm
-    · exact nhdsWithin_mono _ (inter_subset_inter_right _ (extChartAt_target_subset_range x₀))
-    · rw [nhdsWithin_le_iff, nhdsWithin_inter]
-      exact Filter.inter_mem_inf self_mem_nhdsWithin (extChartAt_target_mem_nhdsWithin x₀)
+    have h := ht (hst hz.1)
+    refine ⟨?_, (extChartAt I' (f x₀)).map_source h⟩
+    simpa only [F, comp_apply, mem_preimage, (extChartAt I' (f x₀)).left_inv h] using hst hz.1
+  · exact .rfl
 
 set_option backward.isDefEq.respectTransparency false in
 /- The Lie bracket of vector fields on manifolds is well defined, i.e., it is invariant under
@@ -749,7 +748,7 @@ lemma mpullbackWithin_mlieBracketWithin_of_isSymmSndFDerivWithinAt
     (hu : UniqueMDiff[s]) (hf : CMDiffAt[s] 2 f x₀) (hx₀ : x₀ ∈ s)
     (hst : f ⁻¹' t ∈ 𝓝[s] x₀)
     (hsymm : IsSymmSndFDerivWithinAt 𝕜 ((extChartAt I' (f x₀)) ∘ f ∘ (extChartAt I x₀).symm)
-      ((extChartAt I x₀).symm ⁻¹' s ∩ range I) (extChartAt I x₀ x₀)) :
+      ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀)) :
     mpullbackWithin I I' f (mlieBracketWithin I' V W t) s x₀ =
       mlieBracketWithin I (mpullbackWithin I I' f V s) (mpullbackWithin I I' f W s) s x₀ := by
   have A : (extChartAt I x₀).symm (extChartAt I x₀ x₀) = x₀ := by simp
@@ -838,15 +837,9 @@ lemma mpullbackWithin_mlieBracketWithin'
     mpullbackWithin I I' f (mlieBracketWithin I' V W t) s x₀ =
       mlieBracketWithin I (mpullbackWithin I I' f V s) (mpullbackWithin I I' f W s) s x₀ := by
   have B : ContDiffWithinAt 𝕜 n ((extChartAt I' (f x₀)) ∘ f ∘ (extChartAt I x₀).symm)
-      ((extChartAt I x₀).symm ⁻¹' u ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀) := by
-    apply (contMDiffWithinAt_iff.1 hf).2.congr_set
-    exact EventuallyEqSet.inter (by rfl) extChartAt_target_eventuallyEqSet.symm
+      ((extChartAt I x₀).symm ⁻¹' u ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀) := hf.2
   apply mpullbackWithin_mlieBracketWithin_of_isSymmSndFDerivWithinAt hV hW hs
     ((hf.mono hsu).of_le (le_minSmoothness.trans hn)) hx₀ hst
-  have : ((extChartAt I x₀).symm ⁻¹' s ∩ (extChartAt I x₀).target : Set E)
-      =ᶠ[𝓝 (extChartAt I x₀ x₀)] (extChartAt I x₀).symm ⁻¹' s ∩ range I :=
-    EventuallyEqSet.inter (by rfl) extChartAt_target_eventuallyEqSet
-  apply IsSymmSndFDerivWithinAt.congr_set _ this
   have : IsSymmSndFDerivWithinAt 𝕜 ((extChartAt I' (f x₀)) ∘ f ∘ (extChartAt I x₀).symm)
       ((extChartAt I x₀).symm ⁻¹' u ∩ (extChartAt I x₀).target) (extChartAt I x₀ x₀) := by
     apply ContDiffWithinAt.isSymmSndFDerivWithinAt (n := minSmoothness 𝕜 2) _ le_rfl
@@ -942,8 +935,8 @@ protected lemma _root_.ContMDiffWithinAt.mlieBracketWithin_vectorField
       nhdsWithin_le_nhds (extChartAt_source_mem_nhds (I := I) x)] with y hy h'y
     exact ⟨(extChartAt I x).map_source h'y,
       by simpa only [mem_preimage, (extChartAt I x).left_inv h'y] using hy⟩
-  let U' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (range I)
-  let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
+  let U' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (extChartAt I x).target
+  let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target
   have A : ContDiffWithinAt 𝕜 m' (lieBracketWithin 𝕜 U' V'
       ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s))
       ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s) (extChartAt I x x) :=
@@ -1038,9 +1031,9 @@ theorem leibniz_identity_mlieBracketWithin_apply
       by simpa only [mem_preimage, (extChartAt I x).left_inv hy.2] using hy.1⟩
   -- write everything as pullbacks of vector fields in `E` (denoted with primes), for which
   -- the identity can be checked via direct calculation.
-  let U' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (range I)
-  let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)
-  let W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (range I)
+  let U' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm U (extChartAt I x).target
+  let V' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target
+  let W' := mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm W (extChartAt I x).target
   -- register basic facts on the pullbacks in the vector space
   have J0U : CMDiffAt[(extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s] (minSmoothness 𝕜 2)
       (T% U') (extChartAt I x x) :=

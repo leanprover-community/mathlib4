@@ -152,13 +152,14 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
     apply UniqueMDiffOn.uniqueDiffOn_target_inter h'u
     refine ⟨PartialEquiv.map_source _ h2, ?_⟩
     rwa [mem_preimage, PartialEquiv.left_inv _ h2]
-  have A : mfderiv[range I] ((extChartAt I (g x₀)).symm) ((extChartAt I (g x₀)) (g x))
+  have A : mfderiv[(extChartAt I (g x₀)).target] ((extChartAt I (g x₀)).symm)
+        ((extChartAt I (g x₀)) (g x))
       = mfderiv[(extChartAt I (g x₀)).target ∩ (extChartAt I (g x₀)).symm ⁻¹' u]
         ((extChartAt I (g x₀)).symm) ((extChartAt I (g x₀)) (g x)) := by
     apply (MDifferentiableWithinAt.mfderivWithin_mono _ h3 _).symm
     · apply mdifferentiableWithinAt_extChartAt_symm
       exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
-    · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+    · exact inter_subset_left
   rw [inTangentCoordinates_eq_mfderiv_comp_abuse, A,
     ← mfderivWithin_comp_of_eq, ← mfderiv_comp_mfderivWithin_of_eq]
   · exact mfderivWithin_eq_fderivWithin
@@ -167,13 +168,13 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
     · convert hx.mdifferentiableWithinAt one_ne_zero
       exact PartialEquiv.left_inv (extChartAt I (g x₀)) h2
     · apply (mdifferentiableWithinAt_extChartAt_symm _).mono
-      · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+      · exact inter_subset_left
       · exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
   · exact h3
   · simp only [Function.comp_def, PartialEquiv.left_inv (extChartAt I (g x₀)) h2]
   · exact hx.mdifferentiableWithinAt one_ne_zero
   · apply (mdifferentiableWithinAt_extChartAt_symm _).mono
-    · exact inter_subset_left.trans (extChartAt_target_subset_range (g x₀))
+    · exact inter_subset_left
     · exact PartialEquiv.map_source (extChartAt I (g x₀)) h2
   · exact inter_subset_right
   · exact h3

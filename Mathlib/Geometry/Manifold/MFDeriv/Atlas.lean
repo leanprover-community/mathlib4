@@ -263,18 +263,15 @@ theorem OpenPartialHomeomorph.mdifferentiableOn_extend (he : e ∈ maximalAtlas 
 
 variable {z : E}
 
-theorem mdifferentiableWithinAt_extend_symm
-    (he : e ∈ maximalAtlas I 1 M) (h : z ∈ (e.extend I).target) :
-    MDiffAt[range I] (e.extend I).symm z := by
-  have Z : MDiffAt[range ↑I] I.symm z :=
-    I.mdifferentiableWithinAt_symm (e.extend_target_subset_range h)
-  apply MDifferentiableAt.comp_mdifferentiableWithinAt _ _ Z
-  exact mdifferentiableAt_symm_of_mem_maximalAtlas he (by simp_all)
-
 theorem mdifferentiableOn_extend_symm (he : e ∈ maximalAtlas I 1 M) :
     MDiff[(e.extend I).target] (e.extend I).symm := by
-  intro y hy
-  exact mdifferentiableWithinAt_extend_symm he hy |>.mono (e.extend_target_subset_range)
+  rw [e.extend_target']
+  exact (contMDiffOn_extend_symm he).mdifferentiableOn one_ne_zero
+
+theorem mdifferentiableWithinAt_extend_symm
+    (he : e ∈ maximalAtlas I 1 M) (h : z ∈ (e.extend I).target) :
+    MDiffAt[(e.extend I).target] (e.extend I).symm z :=
+  mdifferentiableOn_extend_symm he z h
 
 /-- The composition of the derivative of an extended chart `e.extend I` with the derivative of its
 inverse `(e.extend I).symm` gives the identity.
@@ -282,10 +279,9 @@ Version where the basepoint belongs to `(e.extend I).target`. -/
 lemma mfderiv_extend_comp_mfderivWithin_extend_symm
     {y : E} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).target) :
     (mfderiv% (e.extend I) ((e.extend I).symm y)) ∘L
-      (mfderiv[range I] (e.extend I).symm y) = ContinuousLinearMap.id _ _ := by
-  have U : UniqueMDiffAt[range I] y := by
-    apply I.uniqueMDiffOn
-    apply e.extend_target_subset_range hy
+      (mfderiv[(e.extend I).target] (e.extend I).symm y) = ContinuousLinearMap.id _ _ := by
+  have U : UniqueMDiffAt[(e.extend I).target] y :=
+    e.isChartTarget_extend_target.uniqueDiffOn.uniqueMDiffOn y hy
   have h'y : (e.extend I).symm y ∈ e.source := PartialEquiv.map_target _ (by simp_all)
   rw [← mfderiv_comp_mfderivWithin]; rotate_left
   · exact e.mdifferentiableAt_extend he h'y
@@ -293,17 +289,15 @@ lemma mfderiv_extend_comp_mfderivWithin_extend_symm
   · exact U
   rw [← mfderivWithin_id U]
   apply Filter.EventuallyEq.mfderivWithin_eq
-  · have : (e.extend I) ((e.extend I).symm y) = y := (e.extend I).right_inv hy
-    filter_upwards [this ▸ e.extend_target_mem_nhdsWithin h'y (I := I)] with z hz
-    simp_all
-  · simp_all
+  · filter_upwards [self_mem_nhdsWithin] with z hz using (e.extend I).right_inv hz
+  · exact (e.extend I).right_inv hy
 
 /-- The composition of the derivative of an extended chart `e.extend I` with the derivative of its
 inverse `(e.extend I).symm` gives the identity.
 Version where the basepoint belongs to `(e.extend).source`. -/
 lemma mfderiv_extend_comp_mfderivWithin_extend_symm'
     {y : M} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).source) :
-    (mfderiv% (e.extend I) y) ∘L (mfderiv[range I] (e.extend I).symm (e.extend I y))
+    (mfderiv% (e.extend I) y) ∘L (mfderiv[(e.extend I).target] (e.extend I).symm (e.extend I y))
     = ContinuousLinearMap.id _ _ := by
   convert! mfderiv_extend_comp_mfderivWithin_extend_symm he ((e.extend I).map_source hy)
   rw [(e.extend I).left_inv hy]
@@ -313,7 +307,7 @@ derivative of `e.extend I` gives the identity.
 Version where the basepoint belongs to `(extChartAt I x).target`. -/
 lemma mfderivWithin_extend_symm_comp_mfderiv_extend
     {y : E} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).target) :
-    (mfderiv[range I] (e.extend I).symm y) ∘L
+    (mfderiv[(e.extend I).target] (e.extend I).symm y) ∘L
       (mfderiv% (e.extend I) ((e.extend I).symm y))
       = ContinuousLinearMap.id _ _ := by
   have h'y : (e.extend I).symm y ∈ e.source := by simp_all
@@ -327,8 +321,7 @@ lemma mfderivWithin_extend_symm_comp_mfderiv_extend
   rw [this, ← mfderivWithin_comp_of_eq]; rotate_left
   · exact mdifferentiableWithinAt_extend_symm he hy
   · exact (e.mdifferentiableAt_extend he h'y).mdifferentiableWithinAt
-  · intro z hz
-    exact e.extend_target_subset_range ((e.extend I).map_source hz)
+  · exact (e.extend I).mapsTo
   · exact U'
   · exact (e.extend I).right_inv hy
   rw [← mfderivWithin_id U']
@@ -342,7 +335,7 @@ derivative of `e.extend I` gives the identity.
 Version where the basepoint belongs to `e.source`. -/
 lemma mfderivWithin_extend_symm_comp_mfderiv_extend'
     {y : M} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ e.source) :
-    (mfderiv[range I] (e.extend I).symm (e.extend I y)) ∘L (mfderiv% (e.extend I) y)
+    (mfderiv[(e.extend I).target] (e.extend I).symm (e.extend I y)) ∘L (mfderiv% (e.extend I) y)
       = ContinuousLinearMap.id _ _ := by
   convert mfderivWithin_extend_symm_comp_mfderiv_extend he
     ((e.extend I).map_source (by simpa using hy))
@@ -350,7 +343,7 @@ lemma mfderivWithin_extend_symm_comp_mfderiv_extend'
 
 lemma isInvertible_mfderivWithin_extend_symm
     {y : E} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).target) :
-    (mfderiv[range I] (e.extend I).symm y).IsInvertible :=
+    (mfderiv[(e.extend I).target] (e.extend I).symm y).IsInvertible :=
   ContinuousLinearMap.IsInvertible.of_inverse
     (mfderivWithin_extend_symm_comp_mfderiv_extend he hy)
     (mfderiv_extend_comp_mfderivWithin_extend_symm he hy)
@@ -385,7 +378,7 @@ theorem mdifferentiableOn_extChartAt : MDiff[(chartAt H x).source] (extChartAt I
   fun _y hy ↦ (hasMFDerivWithinAt_extChartAt hy).mdifferentiableWithinAt
 
 theorem mdifferentiableWithinAt_extChartAt_symm (h : z ∈ (extChartAt I x).target) :
-    MDiffAt[range I] (extChartAt I x).symm z :=
+    MDiffAt[(extChartAt I x).target] (extChartAt I x).symm z :=
   mdifferentiableWithinAt_extend_symm (IsManifold.chart_mem_maximalAtlas x) h
 
 theorem mdifferentiableOn_extChartAt_symm :
@@ -398,7 +391,7 @@ Version where the basepoint belongs to `(extChartAt I x).target`. -/
 lemma mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm {x : M}
     {y : E} (hy : y ∈ (extChartAt I x).target) :
     (mfderiv% (extChartAt I x) ((extChartAt I x).symm y)) ∘L
-      (mfderiv[range I] (extChartAt I x).symm y) = ContinuousLinearMap.id _ _ :=
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm y) = ContinuousLinearMap.id _ _ :=
   mfderiv_extend_comp_mfderivWithin_extend_symm (IsManifold.chart_mem_maximalAtlas x) hy
 
 /-- The composition of the derivative of `extChartAt` with the derivative of the inverse of
@@ -406,7 +399,8 @@ lemma mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm {x : M}
 Version where the basepoint belongs to `(extChartAt I x).source`. -/
 lemma mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm' {x : M}
     {y : M} (hy : y ∈ (extChartAt I x).source) :
-    (mfderiv% (extChartAt I x) y) ∘L (mfderiv[range I] (extChartAt I x).symm (extChartAt I x y))
+    (mfderiv% (extChartAt I x) y) ∘L
+      (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x y))
     = ContinuousLinearMap.id _ _ :=
   mfderiv_extend_comp_mfderivWithin_extend_symm' (IsManifold.chart_mem_maximalAtlas x) hy
 
@@ -415,7 +409,7 @@ lemma mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm' {x : M}
 Version where the basepoint belongs to `(extChartAt I x).target`. -/
 lemma mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt
     {y : E} (hy : y ∈ (extChartAt I x).target) :
-    (mfderiv[range I] (extChartAt I x).symm y) ∘L
+    (mfderiv[(extChartAt I x).target] (extChartAt I x).symm y) ∘L
       (mfderiv% (extChartAt I x) ((extChartAt I x).symm y))
       = ContinuousLinearMap.id _ _ :=
   mfderivWithin_extend_symm_comp_mfderiv_extend (IsManifold.chart_mem_maximalAtlas x) hy
@@ -425,14 +419,15 @@ lemma mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt
 Version where the basepoint belongs to `(extChartAt I x).source`. -/
 lemma mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt'
     {y : M} (hy : y ∈ (extChartAt I x).source) :
-    (mfderiv[range I] (extChartAt I x).symm (extChartAt I x y)) ∘L (mfderiv% (extChartAt I x) y)
+    (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x y)) ∘L
+      (mfderiv% (extChartAt I x) y)
       = ContinuousLinearMap.id _ _ := by
   have : y = (extChartAt I x).symm (extChartAt I x y) := ((extChartAt I x).left_inv hy).symm
   convert mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt ((extChartAt I x).map_source hy)
   rw [(extChartAt I x).left_inv (by simpa using hy)]
 
 lemma isInvertible_mfderivWithin_extChartAt_symm {y : E} (hy : y ∈ (extChartAt I x).target) :
-    (mfderiv[range I] (extChartAt I x).symm y).IsInvertible :=
+    (mfderiv[(extChartAt I x).target] (extChartAt I x).symm y).IsInvertible :=
   isInvertible_mfderivWithin_extend_symm (IsManifold.chart_mem_maximalAtlas x) hy
 
 lemma isInvertible_mfderiv_extChartAt {y : M} (hy : y ∈ (extChartAt I x).source) :
@@ -457,24 +452,31 @@ Use with care as this abuses the defeq `TangentSpace 𝓘(𝕜, E) y = E` for `y
 theorem TangentBundle.symmL_trivializationAt
     {x₀ x : M} (hx : x ∈ (chartAt H x₀).source) :
     (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 x =
-      mfderiv[range I] (extChartAt I x₀).symm (extChartAt I x₀ x) := by
-  have : MDiffAt[range I] ((chartAt H x₀).symm ∘ I.symm) (I (chartAt H x₀ x)) := by
-    simpa using mdifferentiableWithinAt_extChartAt_symm (by simp [hx])
+      mfderiv[(extChartAt I x₀).target] (extChartAt I x₀).symm (extChartAt I x₀ x) := by
+  have := mdifferentiableWithinAt_extChartAt_symm (I := I) (x := x₀) (z := extChartAt I x₀ x)
+    (by simp [hx])
+  have key := tangentCoordChange_def (I := I) (x := x₀) (y := x) (z := x)
+  simp only [mfld_simps] at this key
   simp only [hx, mfderivWithin, this, mfld_simps]
-  exact tangentCoordChange_eq_range (by simpa using hx)
+  exact key
 
 omit [IsManifold I 1 M] in
 /-- The `fderivWithin` of the round-trip composition `(extChartAt I x) ∘ (extChartAt I x).symm`
-at the chart point in `range I` equals the identity. -/
+at the chart point in the target of the chart equals the identity. -/
+lemma fderivWithin_extChartAt_comp_extChartAt_symm_target :
+    fderivWithin 𝕜 ((extChartAt I x) ∘ (extChartAt I x).symm) (extChartAt I x).target
+      (extChartAt I x x) = ContinuousLinearMap.id 𝕜 _ := by
+  rw [fderivWithin_congr' (extChartAt I x).rightInvOn.eqOn (mem_extChartAt_target x)]
+  exact fderivWithin_id (uniqueDiffWithinAt_extChartAt_target x)
+
+omit [IsManifold I 1 M] in
+@[deprecated fderivWithin_extChartAt_comp_extChartAt_symm_target +typeChanged
+  (since := "2026-12-27")]
 lemma fderivWithin_extChartAt_comp_extChartAt_symm_range :
     fderivWithin 𝕜 ((extChartAt I x) ∘ (extChartAt I x).symm) (range I) (extChartAt I x x) =
       ContinuousLinearMap.id 𝕜 _ := by
-  set φ := extChartAt I x
-  have eq_nhd : ((extChartAt I x) ∘ (extChartAt I x).symm) =ᶠ[𝓝[range I] (extChartAt I x x)] id :=
-    Filter.eventuallyEq_of_mem (extChartAt_target_mem_nhdsWithin x)
-      (fun _ ↦ (extChartAt I x).right_inv)
-  rw [eq_nhd.fderivWithin_eq (by simp)]
-  exact fderivWithin_id <| I.uniqueDiffOn.uniqueDiffWithinAt (mem_range_self _)
+  rw [← fderivWithin_congr_set extChartAt_target_eventuallyEqSet]
+  exact fderivWithin_extChartAt_comp_extChartAt_symm_target
 
 /-- The manifold derivative of `extChartAt` at the basepoint is the identity. -/
 lemma mfderiv_extChartAt_self :
@@ -486,21 +488,29 @@ lemma mfderiv_extChartAt_self :
 
 set_option backward.isDefEq.respectTransparency false in
 -- TODO: should there be a version for `extChartAt`?
-/-- The manifold derivative within `range I` of `(extChartAt I x).symm` at the chart point is
+/-- The manifold derivative of `(extChartAt I x).symm` within its source at the chart point is
 the identity. -/
-lemma mfderivWithin_range_extChartAt_symm :
-    mfderiv[range I] (extChartAt I x).symm (extChartAt I x x) = ContinuousLinearMap.id 𝕜 _ := by
+lemma mfderivWithin_target_extChartAt_symm :
+    mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x x) =
+      ContinuousLinearMap.id 𝕜 _ := by
   have hcomp := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' (I := I)
     (mem_extChartAt_source x)
   rw [mfderiv_extChartAt_self, ContinuousLinearMap.comp_id] at hcomp
   simpa using! hcomp
 
 set_option backward.isDefEq.respectTransparency false in
+@[deprecated mfderivWithin_target_extChartAt_symm +typeChanged (since := "2026-12-27")]
+lemma mfderivWithin_range_extChartAt_symm :
+    mfderiv[range I] (extChartAt I x).symm (extChartAt I x x) = ContinuousLinearMap.id 𝕜 _ := by
+  rw [← mfderivWithin_congr_set extChartAt_target_eventuallyEqSet]
+  exact mfderivWithin_target_extChartAt_symm
+
+set_option backward.isDefEq.respectTransparency false in
 /-- The inverse of the derivative of `(extChartAt I x).symm` at the chart point,
 applied to a tangent vector, gives back the tangent vector. -/
 lemma mfderivWithin_extChartAt_symm_inverse_apply (v : TangentSpace I x) :
-    (mfderiv[range I] (extChartAt I x).symm (extChartAt I x x)).inverse v = v := by
-  rw [mfderivWithin_range_extChartAt_symm, ContinuousLinearMap.inverse_id]
+    (mfderiv[(extChartAt I x).target] (extChartAt I x).symm (extChartAt I x x)).inverse v = v := by
+  rw [mfderivWithin_target_extChartAt_symm, ContinuousLinearMap.inverse_id]
   exact ContinuousLinearMap.id_apply ..
 
 end extChartAt

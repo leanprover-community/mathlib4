@@ -78,11 +78,11 @@ lemma inTangentCoordinates_eq_mfderiv_comp
     (hx : f x ∈ (chartAt H (f x₀)).source) (hy : g x ∈ (chartAt H' (g x₀)).source) :
     inTangentCoordinates I I' f g ϕ x₀ x =
       mvfderiv I' (extChartAt I' (g x₀)) (g x) ∘L (ϕ x) ∘L
-      (mfderiv[range I] (extChartAt I (f x₀)).symm (extChartAt I (f x₀) (f x))
+      (mfderiv[(extChartAt I (f x₀)).target] (extChartAt I (f x₀)).symm (extChartAt I (f x₀) (f x))
         ∘L (NormedSpace.fromTangentSpace
           (extChartAt I (f x₀) (f x))).symm.toContinuousLinearMap) := by
   rw [inTangentCoordinates_eq f g ϕ hx hy, tangentBundleCore_coordChange,
-    tangentBundleCore_coordChange, fderivWithin_extend_target_eq_range hx]
+    tangentBundleCore_coordChange]
   congr
   · have : MDiffAt (extChartAt I' (g x₀)) (g x) := mdifferentiableAt_extChartAt hy
     simp_all [mvfderiv, mfderiv]
@@ -105,7 +105,8 @@ lemma inTangentCoordinates_eq_mfderiv_comp_abuse
     (hx : f x ∈ (chartAt H (f x₀)).source) (hy : g x ∈ (chartAt H' (g x₀)).source) :
     inTangentCoordinates I I' f g ϕ x₀ x =
       mfderiv% (extChartAt I' (g x₀)) (g x) ∘L (ϕ x) ∘L
-      mfderiv[range I] (extChartAt I (f x₀)).symm (extChartAt I (f x₀) (f x)) :=
+      mfderiv[(extChartAt I (f x₀)).target] (extChartAt I (f x₀)).symm
+        (extChartAt I (f x₀) (f x)) :=
   inTangentCoordinates_eq_mfderiv_comp hx hy
 
 open Bundle

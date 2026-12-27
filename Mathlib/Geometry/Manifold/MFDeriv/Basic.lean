@@ -852,27 +852,22 @@ lemma tangentMap_snd {X : TangentSpace% x} : (tangentMap% f X).snd = (mfderiv% f
 /-- If two sets coincide locally around `x`, except maybe at a point `y`, then their
 preimage under `extChartAt x` coincide locally, except maybe at `extChartAt I x x`. -/
 theorem preimage_extChartAt_eventuallyEqSet_compl_singleton (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    (extChartAt I x).symm ⁻¹' s ∩ range I =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
-    ((extChartAt I x).symm ⁻¹' t ∩ range I : Set E) := by
+    (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target
+      =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
+    ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target : Set E) := by
   have : T1Space M := I.t1Space M
   obtain ⟨u, u_mem, hu⟩ : ∃ u ∈ 𝓝 x, u ∩ {x}ᶜ ⊆ {y | y ∈ s ↔ y ∈ t} :=
     mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (nhdsWithin_compl_singleton_le x y h)
   rw [← extChartAt_to_inv (I := I) x] at u_mem
-  have B : (extChartAt I x).target ∪ (range I)ᶜ ∈ 𝓝 (extChartAt I x x) := by
-    rw [← nhdsWithin_univ, ← union_compl_self (range I), nhdsWithin_union]
-    apply Filter.union_mem_sup (extChartAt_target_mem_nhdsWithin x) self_mem_nhdsWithin
   apply mem_nhdsWithin_iff_exists_mem_nhds_inter.2
-    ⟨_, Filter.inter_mem ((continuousAt_extChartAt_symm x).preimage_mem_nhds u_mem) B, ?_⟩
+    ⟨_, (continuousAt_extChartAt_symm x).preimage_mem_nhds u_mem, ?_⟩
   rintro z ⟨hz, h'z⟩
-  simp only [mem_ofPred_eq]
-  by_cases hIz : z ∈ range I
-  · simp only [mem_inter_iff, mem_preimage, mem_union, mem_compl_iff, hIz, not_true_eq_false,
-      or_false, and_true] at hz ⊢
-    apply hu ⟨hz.1, ?_⟩
-    push _ ∈ _ at h'z ⊢
-    rw [eq_comm, (extChartAt I x).eq_symm_apply (by simp) hz.2]
-    exact Ne.symm h'z
-  · simp [hIz]
+  simp only [mem_ofPred_eq, mem_inter_iff, and_congr_left_iff]
+  intro hzt
+  apply hu ⟨hz, ?_⟩
+  push _ ∈ _ at h'z ⊢
+  rw [eq_comm, (extChartAt I x).eq_symm_apply (by simp) hzt]
+  exact Ne.symm h'z
 
 @[deprecated (since := "2026-08-14")]
 alias preimage_extChartAt_eventuallyEq_compl_singleton :=
@@ -885,7 +880,7 @@ derivative within one or the other. -/
 theorem hasMFDerivWithinAt_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     HasMFDerivAt[s] f x f' ↔ HasMFDerivAt[t] f x f' := by
   have : T1Space M := I.t1Space M
-  simp only [hasMFDerivWithinAt_iff]
+  simp only [HasMFDerivWithinAt]
   refine and_congr ?_ ?_
   · exact continuousWithinAt_congr_set' _ h
   · apply hasFDerivWithinAt_congr_set' (extChartAt I x x)
@@ -911,8 +906,8 @@ are the same. -/
 theorem mfderivWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     mfderiv[s] f x = mfderiv[t] f x := by
   by_cases hx : MDiffAt[s] f x
-  · rw [hx.mfderivWithin, ((mdifferentiableWithinAt_congr_set' y h).1 hx).mfderivWithin,
-      fderivWithin_congr_set' (extChartAt I x x)]
+  · simp only [mfderivWithin, hx, (mdifferentiableWithinAt_congr_set' y h).1 hx, ite_eq_left]
+    rw [fderivWithin_congr_set' (extChartAt I x x)]
     exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
   · simp [mfderivWithin, hx, ← mdifferentiableWithinAt_congr_set' y h]
 
