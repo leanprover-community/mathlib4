@@ -547,7 +547,8 @@ theorem contMDiffOn_iff [IsManifold I n M] [IsManifold I' n M'] :
       ⟨hcont x hx, hdiff x (f x) (extChartAt I x x) (by simp only [hx, mfld_simps])⟩
 
 /-- zero-smoothness on a set is equivalent to continuity on this set. -/
-theorem contMDiffOn_zero_iff : ContMDiffOn I I' 0 f s ↔ ContinuousOn f s := by
+theorem contMDiffOn_zero_iff [VectChartedSpace I M] [VectChartedSpace I' M'] :
+    ContMDiffOn I I' 0 f s ↔ ContinuousOn f s := by
   rw [contMDiffOn_iff]
   refine ⟨fun h ↦ h.1, fun h ↦ ⟨h, ?_⟩⟩
   intro x y
@@ -596,7 +597,7 @@ theorem contMDiff_iff_target [IsManifold I n M] [IsManifold I' n M'] :
   simp [continuousOn_univ]
 
 /-- zero-smoothness is equivalent to continuity. -/
-theorem contMDiff_zero_iff :
+theorem contMDiff_zero_iff [VectChartedSpace I M] [VectChartedSpace I' M'] :
     ContMDiff I I' 0 f ↔ Continuous f := by
   rw [← contMDiffOn_univ, ← continuousOn_univ, contMDiffOn_zero_iff]
 

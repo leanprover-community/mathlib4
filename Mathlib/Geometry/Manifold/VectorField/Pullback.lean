@@ -213,7 +213,8 @@ lemma mpullback_eq_pullback {f : E → E'} {V : E' → E'} :
     mpullback 𝓘(𝕜, E) 𝓘(𝕜, E') f V = pullback 𝕜 f V := by
   simp [← mpullbackWithin_univ, ← pullbackWithin_univ, mpullbackWithin_eq_pullbackWithin]
 
-@[simp] lemma mpullback_id {V : Π (x : M), TangentSpace I x} : mpullback I I id V = V := by
+@[simp] lemma mpullback_id [VectChartedSpace I M]
+    {V : Π (x : M), TangentSpace I x} : mpullback I I id V = V := by
   ext x
   simp [mpullback]
 

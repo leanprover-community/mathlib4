@@ -47,7 +47,7 @@ variable
   {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H'' M'']
   {f f₁ : M → M'} {x : M} {s t : Set M} {g : M' → M''} {u : Set M'}
 
-theorem uniqueMDiffWithinAt_univ : UniqueMDiffAt[(univ : Set M)] x := by
+theorem uniqueMDiffWithinAt_univ [VectChartedSpace I M] : UniqueMDiffAt[(univ : Set M)] x := by
   unfold UniqueMDiffWithinAt
   simp only [preimage_univ, univ_inter]
   exact uniqueDiffWithinAt_extChartAt_target x
@@ -89,16 +89,17 @@ theorem UniqueMDiffWithinAt.inter (hs : UniqueMDiffAt[s] x) (ht : t ∈ 𝓝 x) 
     UniqueMDiffAt[s ∩ t] x :=
   hs.inter' (nhdsWithin_le_nhds ht)
 
-theorem IsOpen.uniqueMDiffWithinAt (hs : IsOpen s) (xs : x ∈ s) : UniqueMDiffAt[s] x :=
+theorem IsOpen.uniqueMDiffWithinAt [VectChartedSpace I M]
+    (hs : IsOpen s) (xs : x ∈ s) : UniqueMDiffAt[s] x :=
   (uniqueMDiffWithinAt_univ I).mono_of_mem_nhdsWithin <| nhdsWithin_le_nhds <| hs.mem_nhds xs
 
 theorem UniqueMDiffOn.inter (hs : UniqueMDiff[s]) (ht : IsOpen t) : UniqueMDiff[s ∩ t] :=
   fun _x hx => UniqueMDiffWithinAt.inter (hs _ hx.1) (ht.mem_nhds hx.2)
 
-theorem IsOpen.uniqueMDiffOn (hs : IsOpen s) : UniqueMDiff[s] :=
+theorem IsOpen.uniqueMDiffOn [VectChartedSpace I M] (hs : IsOpen s) : UniqueMDiff[s] :=
   fun _x hx => hs.uniqueMDiffWithinAt hx
 
-theorem uniqueMDiffOn_univ : UniqueMDiff[(univ : Set M)] :=
+theorem uniqueMDiffOn_univ [VectChartedSpace I M] : UniqueMDiff[(univ : Set M)] :=
   isOpen_univ.uniqueMDiffOn
 
 nonrec theorem UniqueMDiffWithinAt.prod {x : M} {y : M'} {s : Set M} {t : Set M'}
@@ -595,7 +596,8 @@ theorem HasMFDerivAt.mdifferentiableAt (h : HasMFDerivAt% f x f') : MDiffAt f x 
 theorem hasMFDerivWithinAt_univ : HasMFDerivAt[univ] f x f' ↔ HasMFDerivAt% f x f' := by
   simp only [HasMFDerivWithinAt, HasMFDerivAt, continuousWithinAt_univ, mfld_simps]
 
-theorem hasMFDerivAt_unique (h₀ : HasMFDerivAt% f x f₀') (h₁ : HasMFDerivAt% f x f₁') :
+theorem hasMFDerivAt_unique [VectChartedSpace I M]
+    (h₀ : HasMFDerivAt% f x f₀') (h₁ : HasMFDerivAt% f x f₁') :
     f₀' = f₁' := by
   rw [← hasMFDerivWithinAt_univ] at h₀ h₁
   exact (uniqueMDiffWithinAt_univ I).eq h₀ h₁
@@ -690,7 +692,8 @@ protected theorem MDifferentiableAt.mfderiv_abuse (h : MDiffAt f x) :
         ((extChartAt I x) x) :=
   h.mfderiv
 
-protected theorem HasMFDerivAt.mfderiv (h : HasMFDerivAt% f x f') : mfderiv% f x = f' :=
+protected theorem HasMFDerivAt.mfderiv [VectChartedSpace I M]
+    (h : HasMFDerivAt% f x f') : mfderiv% f x = f' :=
   (hasMFDerivAt_unique h h.mdifferentiableAt.hasMFDerivAt).symm
 
 protected theorem HasMFDerivWithinAt.mfderivWithin (h : HasMFDerivAt[s] f x f')
@@ -1252,21 +1255,23 @@ theorem mfderiv_comp_mfderivWithin_of_eq {x : M} {y : M'} (hg : MDiffAt g y)
     mfderiv[s] (g ∘ f) x = (mfderiv% g y).comp (mfderiv[s] f x) := by
   subst hy; exact mfderiv_comp_mfderivWithin x hg hf hxs
 
-theorem mfderiv_comp (hg : MDiffAt g (f x)) (hf : MDiffAt f x) :
+theorem mfderiv_comp [VectChartedSpace I M] (hg : MDiffAt g (f x)) (hf : MDiffAt f x) :
     mfderiv% (g ∘ f) x = (mfderiv% g (f x)).comp (mfderiv% f x) := by
   apply HasMFDerivAt.mfderiv
   exact HasMFDerivAt.comp x hg.hasMFDerivAt hf.hasMFDerivAt
 
-theorem mfderiv_comp_of_eq {x : M} {y : M'} (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) :
+theorem mfderiv_comp_of_eq [VectChartedSpace I M]
+    {x : M} {y : M'} (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) :
     mfderiv% (g ∘ f) x = (mfderiv% g (f x)).comp (mfderiv% f x) := by
   subst hy; exact mfderiv_comp x hg hf
 
-theorem mfderiv_comp_apply (hg : MDiffAt g (f x)) (hf : MDiffAt f x) (v : TangentSpace% x) :
+theorem mfderiv_comp_apply [VectChartedSpace I M]
+    (hg : MDiffAt g (f x)) (hf : MDiffAt f x) (v : TangentSpace% x) :
     mfderiv% (g ∘ f) x v = (mfderiv% g (f x)) ((mfderiv% f x) v) := by
   rw [mfderiv_comp _ hg hf]
   rfl
 
-theorem mfderiv_comp_apply_of_eq
+theorem mfderiv_comp_apply_of_eq [VectChartedSpace I M]
     {y : M'} (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) (v : TangentSpace% x) :
     mfderiv% (g ∘ f) x v = (mfderiv% g y) ((mfderiv% f x) v) := by
   subst hy; exact mfderiv_comp_apply _ hg hf v
@@ -1290,13 +1295,14 @@ theorem tangentMapWithin_comp_at (p : TangentBundle I M) (hg : MDiffAt[u] g (f p
   rw [mfderivWithin_comp p.proj hg hf h hps]
   rfl
 
-theorem tangentMap_comp_at (p : TangentBundle I M) (hg : MDiffAt g (f p.proj))
+theorem tangentMap_comp_at [VectChartedSpace I M]
+    (p : TangentBundle I M) (hg : MDiffAt g (f p.proj))
     (hf : MDiffAt f p.proj) :
     tangentMap% (g ∘ f) p = tangentMap% g (tangentMap% f p) := by
   simp only [tangentMap, mfld_simps]
   rw [mfderiv_comp p.proj hg hf]
   rfl
 
-theorem tangentMap_comp (hg : MDiff g) (hf : MDiff f) :
+theorem tangentMap_comp [VectChartedSpace I M] (hg : MDiff g) (hf : MDiff f) :
     tangentMap% (g ∘ f) = tangentMap% g ∘ tangentMap% f := by
   ext p : 1; exact tangentMap_comp_at _ (hg _) (hf _)

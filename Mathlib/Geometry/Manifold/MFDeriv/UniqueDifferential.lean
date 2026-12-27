@@ -71,7 +71,8 @@ theorem UniqueMDiffOn.image_denseRange (hs : UniqueMDiff[s]) {f : M → M'}
     UniqueMDiff[f '' s] :=
   hs.image_denseRange' (fun x hx ↦ (hf x hx).hasMFDerivWithinAt) hd
 
-protected theorem UniqueMDiffWithinAt.preimage_openPartialHomeomorph
+protected theorem UniqueMDiffWithinAt.preimage_openPartialHomeomorph [VectChartedSpace I M]
+    [VectChartedSpace I' M']
     (hs : UniqueMDiffAt[s] x) {e : OpenPartialHomeomorph M M'} (he : e.MDifferentiable I I')
     (hx : x ∈ e.source) : UniqueMDiffAt[e.target ∩ e.symm ⁻¹' s] (e x) := by
   rw [← e.image_source_inter_eq', inter_comm]
@@ -81,7 +82,8 @@ protected theorem UniqueMDiffWithinAt.preimage_openPartialHomeomorph
 
 /-- If a set has the unique differential property, then its image under a local
 diffeomorphism also has the unique differential property. -/
-theorem UniqueMDiffOn.uniqueMDiffOn_preimage (hs : UniqueMDiff[s])
+theorem UniqueMDiffOn.uniqueMDiffOn_preimage [VectChartedSpace I M] [VectChartedSpace I' M']
+    (hs : UniqueMDiff[s])
     {e : OpenPartialHomeomorph M M'} (he : e.MDifferentiable I I') :
     UniqueMDiff[e.target ∩ e.symm ⁻¹' s] := fun _x hx ↦
   e.right_inv hx.1 ▸ (hs _ hx.2).preimage_openPartialHomeomorph he (e.map_target hx.1)

@@ -453,7 +453,8 @@ bundles. -/
   toFun p := (⟨p.proj.1, p.snd.1⟩, ⟨p.proj.2, p.snd.2⟩)
   invFun p := ⟨(p.1.proj, p.2.proj), (p.1.snd, p.2.snd)⟩
 
-lemma equivTangentBundleProd_eq_tangentMap_prod_tangentMap :
+lemma equivTangentBundleProd_eq_tangentMap_prod_tangentMap [VectChartedSpace I M]
+    [VectChartedSpace I' M'] :
     equivTangentBundleProd I M I' M' = fun (p : TangentBundle (I.prod I') (M × M')) ↦
       (tangentMap% (@Prod.fst M M') p, tangentMap% (@Prod.snd M M') p) := by
   simp only [tangentMap_prodFst, tangentMap_prodSnd]; rfl

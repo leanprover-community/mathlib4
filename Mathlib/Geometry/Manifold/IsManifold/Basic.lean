@@ -42,6 +42,9 @@ but add these assumptions later as needed. (Quite a few results still do not req
   a type class saying that the charted space `M`, modelled on the space `H`, has `C^n` changes of
   coordinates with respect to the model with corners `I` on `(𝕜, E, H)`. It is equivalent to
   `HasGroupoid M (contDiffGroupoid n I)`, see `isManifold_iff_hasGroupoid`.
+* `VectChartedSpace I M` :
+  a type class saying that the targets of the preferred extended charts are sets that are allowed as
+  targets of charts on a manifold with corners, see `IsChartTarget`. It is a part of `IsManifold`.
 * `extChartAt I x`:
   the preferred chart at `x`, extended to a `PartialEquiv` with values in `E`. Most of the API is in
   the file `Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean`.
@@ -891,6 +894,58 @@ section IsManifold
 
 /-! ### `C^n` manifolds (possibly with boundary or corners) -/
 
+/-- Typeclass saying that the targets of the preferred extended charts of `M` can be targets of
+charts on a manifold with boundary or corners, see `IsChartTarget`. In particular, they are sets of
+unique differentiability, so derivatives of functions on `M` are well defined.
+
+This class doesn't depend on a smoothness exponent. `IsManifold I n M` extends it.
+A lemma that needs only the condition on targets should assume `VectChartedSpace I M`.
+
+At the moment, any charted space satisfies this condition, see `instVectChartedSpace`. -/
+class VectChartedSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+    (I : ModelWithCorners 𝕜 E H) (M : Type*)
+    [TopologicalSpace M] [ChartedSpace H M] : Prop where
+  /-- The targets of the preferred extended charts can be targets of charts on a manifold
+  with boundary or corners, see `IsChartTarget`. -/
+  isChartTarget_extChartAt_target (x : M) : IsChartTarget 𝕜 (extChartAt I x).target
+
+/-- The charts of a charted space have open targets in `H`, so the targets of the extended charts
+satisfy `IsChartTarget` for any model with corners.
+
+The priority is lower than the default, so that Lean uses instances for specific spaces first. -/
+instance (priority := 500) instVectChartedSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] :
+    VectChartedSpace I M where
+  isChartTarget_extChartAt_target x := (chartAt H x).isChartTarget_extend_target
+
+namespace VectChartedSpace
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+instance prod {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
+    [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type*} [TopologicalSpace M']
+    [ChartedSpace H' M'] [VectChartedSpace I M] [VectChartedSpace I' M'] :
+    VectChartedSpace (I.prod I') (M × M') where
+  isChartTarget_extChartAt_target x := by
+    rw [extChartAt_prod, PartialEquiv.prod_target]
+    exact (isChartTarget_extChartAt_target x.1).prod (isChartTarget_extChartAt_target x.2)
+
+instance disjointUnion {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
+    [VectChartedSpace I M] [VectChartedSpace I M'] : VectChartedSpace I (M ⊕ M') where
+  isChartTarget_extChartAt_target
+    | .inl x => by
+      simpa [extChartAt, ChartedSpace.sum_chartAt_inl] using
+        isChartTarget_extChartAt_target (I := I) x
+    | .inr x => by
+      simpa [extChartAt, ChartedSpace.sum_chartAt_inr] using
+        isChartTarget_extChartAt_target (I := I) x
+
+end VectChartedSpace
+
 /-- Typeclass defining manifolds with respect to a model with corners, over a
 field `𝕜`. This definition includes the model with corners `I` (which might allow boundary, corners,
 or not, so this class covers both manifolds with boundary and manifolds without boundary), and
@@ -901,17 +956,15 @@ This is equivalent to `HasGroupoid M (contDiffGroupoid n I)`, see `isManifold_if
 class IsManifold {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] : Prop where
+    [TopologicalSpace M] [ChartedSpace H M] : Prop extends VectChartedSpace I M where
   /-- The transition maps between the preferred extended charts are `C^n`.
   See also `contDiffOn_ext_coord_change`. -/
   contDiffOn_extChartAt_comp_symm (x y : M) :
     ContDiffOn 𝕜 n (extChartAt I y ∘ (extChartAt I x).symm)
       ((extChartAt I x).symm ≫ extChartAt I y).source
-  /-- The targets of the preferred extended charts can be targets of charts on a manifold
-  with boundary or corners, see `IsChartTarget`.
-  This is true for any model with corners, so there is no need to prove this field. -/
-  isChartTarget_extChartAt_target (x : M) : IsChartTarget 𝕜 (extChartAt I x).target :=
-    (chartAt H x).isChartTarget_extend_target
+
+-- Avoid search for `IsManifold I ?n M` with unknown `?n`, unless other instances fail.
+attribute [instance 100] IsManifold.toVectChartedSpace
 
 /-- A charted space is a `C^n` manifold iff the changes of coordinates between its preferred charts
 belong to `contDiffGroupoid n I`. This is true for manifolds with boundary and corners too. -/
@@ -997,12 +1050,9 @@ instance {a : ℕ∞ω} [IsManifold I ω M] :
     IsManifold I a M :=
   IsManifold.of_le le_top
 
-instance : IsManifold I 0 M := by
-  suffices HasGroupoid M (contDiffGroupoid 0 I) from mk' I 0 M
-  constructor
-  intro x y
-  rw [contDiffGroupoid_zero_eq]
-  trivial
+instance [VectChartedSpace I M] : IsManifold I 0 M where
+  contDiffOn_extChartAt_comp_symm x y :=
+    (symm_trans_mem_contDiffGroupoid_iff.1 <| by rw [contDiffGroupoid_zero_eq]; trivial).1
 
 instance [IsManifold I 2 M] :
     IsManifold I 1 M :=

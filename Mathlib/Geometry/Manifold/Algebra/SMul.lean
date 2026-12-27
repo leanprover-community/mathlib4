@@ -128,7 +128,8 @@ instance [SMul G M] {n : ℕ∞ω} [ContMDiffSMul I I' ω G M] : ContMDiffSMul I
   .of_le le_top
 
 @[to_additive]
-instance [SMul G M] [ContinuousSMul G M] : ContMDiffSMul I I' 0 G M :=
+instance [VectChartedSpace I G] [VectChartedSpace I' M]
+    [SMul G M] [ContinuousSMul G M] : ContMDiffSMul I I' 0 G M :=
   ⟨contMDiff_zero_iff.2 continuous_smul⟩
 
 @[to_additive]
@@ -253,7 +254,7 @@ instance [ContMDiffConstSMul I ω Γ M] : ContMDiffConstSMul I n Γ M :=
   .of_le le_top
 
 @[to_additive]
-instance [ContinuousConstSMul Γ M] : ContMDiffConstSMul I 0 Γ M :=
+instance [VectChartedSpace I M] [ContinuousConstSMul Γ M] : ContMDiffConstSMul I 0 Γ M :=
   ⟨fun γ ↦ contMDiff_zero_iff.2 (continuous_const_smul γ)⟩
 
 @[to_additive]

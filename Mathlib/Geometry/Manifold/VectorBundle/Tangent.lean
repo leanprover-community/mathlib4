@@ -352,17 +352,20 @@ lemma TangentBundle.contMDiffVectorBundle [h : IsManifold I (n + 1) M] :
   have : (tangentBundleCore I M).IsContMDiff I n := tangentBundleCore.isContMDiff
   exact (tangentBundleCore I M).instContMDiffVectorBundle
 
+set_option linter.overlappingInstances false in -- the linter ignores `omit`
 omit [IsManifold I 1 M] in
 instance [h : IsManifold I ∞ M] :
     ContMDiffVectorBundle ∞ E (TangentSpace I : M → Type _) I := by
   have : IsManifold I (∞ + 1) M := h
   exact TangentBundle.contMDiffVectorBundle
 
+set_option linter.overlappingInstances false in -- the linter ignores `omit`
 omit [IsManifold I 1 M] in
 instance [IsManifold I ω M] :
     ContMDiffVectorBundle ω E (TangentSpace I : M → Type _) I :=
   TangentBundle.contMDiffVectorBundle
 
+set_option linter.overlappingInstances false in -- the linter ignores `omit`
 omit [IsManifold I 1 M] in
 instance [h : IsManifold I 2 M] :
     ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I := by

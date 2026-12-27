@@ -557,10 +557,11 @@ theorem extChartAt_target (x : M) :
     (extChartAt I x).target = I.symm ⁻¹' (chartAt H x).target ∩ range I :=
   extend_target _
 
-theorem uniqueDiffOn_extChartAt_target (x : M) : UniqueDiffOn 𝕜 (extChartAt I x).target :=
-  uniqueDiffOn_extend_target _
+theorem uniqueDiffOn_extChartAt_target [VectChartedSpace I M] (x : M) :
+    UniqueDiffOn 𝕜 (extChartAt I x).target :=
+  (VectChartedSpace.isChartTarget_extChartAt_target x).uniqueDiffOn
 
-theorem uniqueDiffWithinAt_extChartAt_target (x : M) :
+theorem uniqueDiffWithinAt_extChartAt_target [VectChartedSpace I M] (x : M) :
     UniqueDiffWithinAt 𝕜 (extChartAt I x).target (extChartAt I x x) :=
   uniqueDiffOn_extChartAt_target x _ <| mem_extChartAt_target x
 

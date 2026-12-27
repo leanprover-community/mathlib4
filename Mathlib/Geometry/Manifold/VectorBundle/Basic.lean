@@ -311,7 +311,7 @@ instance {a : ℕ∞ω} [ContMDiffVectorBundle ω F E IB] : ContMDiffVectorBundl
 instance [ContMDiffVectorBundle 2 F E IB] : ContMDiffVectorBundle 1 F E IB :=
   ContMDiffVectorBundle.of_le one_le_two
 
-instance : ContMDiffVectorBundle 0 F E IB := by
+instance [VectChartedSpace IB B] : ContMDiffVectorBundle 0 F E IB := by
   constructor
   intro e e' he he'
   rw [contMDiffOn_zero_iff]

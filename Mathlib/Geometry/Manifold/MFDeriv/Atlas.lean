@@ -176,7 +176,7 @@ protected theorem mdifferentiableAt {x : M} (hx : x ∈ e.source) : MDiffAt e x 
 theorem mdifferentiableAt_symm {x : M'} (hx : x ∈ e.target) : MDiffAt e.symm x :=
   (he.2 x hx).mdifferentiableAt (e.open_target.mem_nhds hx)
 
-theorem symm_comp_deriv {x : M} (hx : x ∈ e.source) :
+theorem symm_comp_deriv [VectChartedSpace I M] {x : M} (hx : x ∈ e.source) :
     (mfderiv% e.symm (e x)).comp (mfderiv% e x) =
       ContinuousLinearMap.id 𝕜 (TangentSpace I x) := by
   have : mfderiv% (e.symm ∘ e) x = (mfderiv% e.symm (e x)).comp (mfderiv% e x) :=
@@ -188,14 +188,15 @@ theorem symm_comp_deriv {x : M} (hx : x ∈ e.source) :
   have : e.source ∈ 𝓝 x := e.open_source.mem_nhds hx
   exact Filter.mem_of_superset this (by mfld_set_tac)
 
-theorem comp_symm_deriv {x : M'} (hx : x ∈ e.target) :
+theorem comp_symm_deriv [VectChartedSpace I' M'] {x : M'} (hx : x ∈ e.target) :
     (mfderiv% e (e.symm x)).comp (mfderiv% e.symm x) =
       ContinuousLinearMap.id 𝕜 (TangentSpace I' x) :=
   he.symm.symm_comp_deriv hx
 
 /-- The derivative of a differentiable open partial homeomorphism, as a continuous linear
 equivalence between the tangent spaces at `x` and `e x`. -/
-protected def mfderiv (he : e.MDifferentiable I I') {x : M} (hx : x ∈ e.source) :
+protected def mfderiv [VectChartedSpace I M] [VectChartedSpace I' M']
+    (he : e.MDifferentiable I I') {x : M} (hx : x ∈ e.source) :
     TangentSpace I x ≃L[𝕜] TangentSpace I' (e x) :=
   { mfderiv% e x with
     invFun := mfderiv% e.symm (e x)
@@ -213,22 +214,28 @@ protected def mfderiv (he : e.MDifferentiable I I') {x : M} (hx : x ∈ e.source
       rw [e.left_inv hx]
       rfl }
 
-theorem mfderiv_bijective {x : M} (hx : x ∈ e.source) : Function.Bijective (mfderiv% e x) :=
+theorem mfderiv_bijective [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : Function.Bijective (mfderiv% e x) :=
   (he.mfderiv hx).bijective
 
-theorem mfderiv_injective {x : M} (hx : x ∈ e.source) : Function.Injective (mfderiv% e x) :=
+theorem mfderiv_injective [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : Function.Injective (mfderiv% e x) :=
   (he.mfderiv hx).injective
 
-theorem mfderiv_surjective {x : M} (hx : x ∈ e.source) : Function.Surjective (mfderiv% e x) :=
+theorem mfderiv_surjective [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : Function.Surjective (mfderiv% e x) :=
   (he.mfderiv hx).surjective
 
-theorem ker_mfderiv_eq_bot {x : M} (hx : x ∈ e.source) : (mfderiv% e x).ker = ⊥ :=
+theorem ker_mfderiv_eq_bot [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : (mfderiv% e x).ker = ⊥ :=
   (he.mfderiv hx).toLinearEquiv.ker
 
-theorem range_mfderiv_eq_top {x : M} (hx : x ∈ e.source) : (mfderiv% e x).range = ⊤ :=
+theorem range_mfderiv_eq_top [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : (mfderiv% e x).range = ⊤ :=
   (he.mfderiv hx).toLinearEquiv.range
 
-theorem range_mfderiv_eq_univ {x : M} (hx : x ∈ e.source) : range (mfderiv% e x) = univ :=
+theorem range_mfderiv_eq_univ [VectChartedSpace I M] [VectChartedSpace I' M']
+    {x : M} (hx : x ∈ e.source) : range (mfderiv% e x) = univ :=
   (he.mfderiv_surjective hx).range_eq
 
 theorem trans (he' : e'.MDifferentiable I' I'') : (e.trans e').MDifferentiable I I'' := by
@@ -306,7 +313,7 @@ lemma mfderiv_extend_comp_mfderivWithin_extend_symm'
 /-- The composition of the derivative of the inverse of an extended chart `e.extend I` with the
 derivative of `e.extend I` gives the identity.
 Version where the basepoint belongs to `(extChartAt I x).target`. -/
-lemma mfderivWithin_extend_symm_comp_mfderiv_extend
+lemma mfderivWithin_extend_symm_comp_mfderiv_extend [VectChartedSpace I M]
     {y : E} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).target) :
     (mfderiv[(e.extend I).target] (e.extend I).symm y) ∘L
       (mfderiv% (e.extend I) ((e.extend I).symm y))
@@ -334,7 +341,7 @@ lemma mfderivWithin_extend_symm_comp_mfderiv_extend
 /-- The composition of the derivative of the inverse of an extended chart `e.extend I` with the
 derivative of `e.extend I` gives the identity.
 Version where the basepoint belongs to `e.source`. -/
-lemma mfderivWithin_extend_symm_comp_mfderiv_extend'
+lemma mfderivWithin_extend_symm_comp_mfderiv_extend' [VectChartedSpace I M]
     {y : M} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ e.source) :
     (mfderiv[(e.extend I).target] (e.extend I).symm (e.extend I y)) ∘L (mfderiv% (e.extend I) y)
       = ContinuousLinearMap.id _ _ := by
@@ -342,14 +349,15 @@ lemma mfderivWithin_extend_symm_comp_mfderiv_extend'
     ((e.extend I).map_source (by simpa using hy))
   rw [(e.extend I).left_inv (by simpa using hy)]
 
-lemma isInvertible_mfderivWithin_extend_symm
+lemma isInvertible_mfderivWithin_extend_symm [VectChartedSpace I M]
     {y : E} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ (e.extend I).target) :
     (mfderiv[(e.extend I).target] (e.extend I).symm y).IsInvertible :=
   ContinuousLinearMap.IsInvertible.of_inverse
     (mfderivWithin_extend_symm_comp_mfderiv_extend he hy)
     (mfderiv_extend_comp_mfderivWithin_extend_symm he hy)
 
-lemma isInvertible_mfderiv_extend {y : M} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ e.source) :
+lemma isInvertible_mfderiv_extend [VectChartedSpace I M]
+    {y : M} (he : e ∈ maximalAtlas I 1 M) (hy : y ∈ e.source) :
     (mfderiv% (e.extend I) y).IsInvertible := by
   have h'y : e.extend I y ∈ (e.extend I).target := (e.extend I).map_source (by simpa using hy)
   have Z := ContinuousLinearMap.IsInvertible.of_inverse
@@ -464,7 +472,7 @@ theorem TangentBundle.symmL_trivializationAt
 omit [IsManifold I 1 M] in
 /-- The `fderivWithin` of the round-trip composition `(extChartAt I x) ∘ (extChartAt I x).symm`
 at the chart point in the target of the chart equals the identity. -/
-lemma fderivWithin_extChartAt_comp_extChartAt_symm_target :
+lemma fderivWithin_extChartAt_comp_extChartAt_symm_target [VectChartedSpace I M] :
     fderivWithin 𝕜 ((extChartAt I x) ∘ (extChartAt I x).symm) (extChartAt I x).target
       (extChartAt I x x) = ContinuousLinearMap.id 𝕜 _ := by
   rw [fderivWithin_congr' (extChartAt I x).rightInvOn.eqOn (mem_extChartAt_target x)]
@@ -473,7 +481,7 @@ lemma fderivWithin_extChartAt_comp_extChartAt_symm_target :
 omit [IsManifold I 1 M] in
 @[deprecated fderivWithin_extChartAt_comp_extChartAt_symm_target +typeChanged
   (since := "2026-12-27")]
-lemma fderivWithin_extChartAt_comp_extChartAt_symm_range :
+lemma fderivWithin_extChartAt_comp_extChartAt_symm_range [VectChartedSpace I M] :
     fderivWithin 𝕜 ((extChartAt I x) ∘ (extChartAt I x).symm) (range I) (extChartAt I x x) =
       ContinuousLinearMap.id 𝕜 _ := by
   rw [← fderivWithin_congr_set extChartAt_target_eventuallyEqSet]

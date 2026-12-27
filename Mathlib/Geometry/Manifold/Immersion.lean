@@ -535,7 +535,8 @@ lemma comp_diffeomorph
     · simpa using contMDiffOn_symm_of_mem_maximalAtlas h.codChart_mem_maximalAtlas
 
 /-- If `f` is an immersion at `x`, then `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
     IsDiffImmersionAt I J f x := by
   have hn' : 1 ≤ n := ENat.one_le_iff_ne_zero_withTop.mpr hn
   suffices IsDiffImmersionAt I 𝓘(𝕜, E'') ((h.codChart.extend J) ∘ f) x by
@@ -562,7 +563,8 @@ lemma isDiffImmersionAt (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 
       (by simp [h.mem_domChart_source])
 
 /-- An immersion at `x` has injective differential. -/
-lemma mfderiv_injective (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionAtOfComplement F I J n f x) (hn : n ≠ 0) :
     Injective (mfderiv% f x) :=
   (h.isDiffImmersionAt hn).mfderiv_injective
 
@@ -769,11 +771,13 @@ lemma comp_diffeomorph
   exact h.isImmersionAtOfComplement_complement.comp_diffeomorph Φ
 
 /-- If `f` is an immersion at `x`, then `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : IsDiffImmersionAt I J f x :=
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : IsDiffImmersionAt I J f x :=
   h.isImmersionAtOfComplement_complement.isDiffImmersionAt hn
 
 /-- An immersion at `x` has injective differential. -/
-lemma mfderiv_injective (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionAt I J n f x) (hn : n ≠ 0) : Injective (mfderiv% f x) :=
     h.isImmersionAtOfComplement_complement.mfderiv_injective hn
 
 end IsImmersionAt
@@ -916,12 +920,14 @@ lemma _root_.ContMDiff.iff_comp_isImmersionOfComplement {f : M → N} {φ : N �
   exact ⟨h.continuousAt, h' x⟩
 
 /-- If `f` is an immersion, each differential `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
+lemma isDiffImmersionAt [VectChartedSpace I M]
+    (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
     IsDiffImmersionAt I J f x :=
   (h x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma mfderiv_injective (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective [VectChartedSpace I M]
+    (h : IsImmersionOfComplement F I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
   (h x).mfderiv_injective hn
 
@@ -1012,12 +1018,12 @@ lemma comp_diffeomorph {N' : Type*} [TopologicalSpace N'] [ChartedSpace G N'] [I
   exact h.isImmersionOfComplement_complement.comp_diffeomorph Φ
 
 /-- If `f` is an immersion, each differential `mfderiv f x` has a continuous left inverse. -/
-lemma isDiffImmersionAt (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
+lemma isDiffImmersionAt [VectChartedSpace I M] (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
     IsDiffImmersionAt I J f x :=
   (h.isImmersionOfComplement_complement x).isDiffImmersionAt hn
 
 /-- An immersion has injective differential at each point. -/
-lemma mfderiv_injective (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
+lemma mfderiv_injective [VectChartedSpace I M] (h : IsImmersion I J n f) (hn : n ≠ 0) (x : M) :
     Injective (mfderiv% f x) :=
   (h.isImmersionOfComplement_complement x).mfderiv_injective hn
 
