@@ -183,7 +183,7 @@ end ProperCone
 theorem zero_mem_of_nonempty_of_isClosed {R M S : Type*} [Semiring R] [LinearOrder R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [OrderTopology R]
     [DenselyOrdered R] [NoMaxOrder R] [ContinuousSMul R M]
-    [SetLike S M] [SMulMemClass S { x : R // 0 < x } M] (C : S)
+    [SetLike S M] [SMulMemClass S (Pos R) M] (C : S)
     (hne : (C : Set M).Nonempty) (hcl : IsClosed (C : Set M)) : 0 ∈ C := by
   obtain ⟨x, hx⟩ := hne
   have hfS : closure ((· • x : R → M) '' Set.Ioi 0) ⊆ C := by
