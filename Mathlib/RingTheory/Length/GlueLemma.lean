@@ -16,6 +16,7 @@ public import Mathlib.RingTheory.Length.AdjacentLemma
 variable (R : Type) [CommRing R]
 variable (M : Type) [AddCommGroup M] [Module R M]
 
+/-- The ideal of scalars sending a given element into a submodule. -/
 def glueIdeal (P : Submodule R M) (x : M) : Ideal R where
   carrier := {a | a • x ∈ P}
   zero_mem' := by

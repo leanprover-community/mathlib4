@@ -19,12 +19,14 @@ noncomputable section
 variable (R : Type) [CommRing R]
 variable (M : Type) [AddCommGroup M] [Module R M]
 
+/-- The localization of a submodule at a maximal ideal. -/
 def localizeSubmodule (m : MaximalSpectrum R) :=
   Submodule.localized'
     (Localization m.asIdeal.primeCompl)
     m.asIdeal.primeCompl
     (LocalizedModule.mkLinearMap m.asIdeal.primeCompl M)
 
+/-- The contraction of a localized submodule to the original module. -/
 def contractSubmodule (m : MaximalSpectrum R)
     (N : Submodule
       (Localization m.asIdeal.primeCompl)

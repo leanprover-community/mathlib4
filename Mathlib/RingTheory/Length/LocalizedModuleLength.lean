@@ -24,6 +24,7 @@ variable (R : Type) [CommRing R]
 variable (M : Type) [AddCommGroup M] [Module R M]
 
 open Classical in
+/-- The strict links of a chain that remain strict after localization. -/
 def survivingLinks
     (m : MaximalSpectrum R)
     (s : CompositionSeries (Submodule R M)) :
@@ -45,6 +46,7 @@ theorem each_link_survives_uniquely
       (s.step i)
 
 open Classical in
+/-- The maximal ideal at which a given strict link survives. -/
 def survivingIdeal
     (s : CompositionSeries (Submodule R M))
     (i : Fin s.length) : MaximalSpectrum R :=

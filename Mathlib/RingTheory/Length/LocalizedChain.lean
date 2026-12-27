@@ -21,6 +21,7 @@ variable (R : Type) [CommRing R]
 variable (M : Type) [AddCommGroup M] [Module R M]
 
 open Classical in
+/-- The localization of an element of a submodule chain. -/
 def localizeChainElement
     (m : MaximalSpectrum R)
     (s : CompositionSeries (Submodule R M))
@@ -28,6 +29,7 @@ def localizeChainElement
   localizeSubmodule R M m (s.toFun i)
 
 open Classical in
+/-- The chain obtained by localizing its submodules. -/
 def localizeChain
     (m : MaximalSpectrum R)
     (s : CompositionSeries (Submodule R M)) :=
