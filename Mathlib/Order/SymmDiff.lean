@@ -573,6 +573,8 @@ theorem symmDiff_symmDiff_right' :
         rw [inf_comm, inf_assoc]
       · apply inf_left_right_swap)
 
+variable {a b c}
+
 theorem Codisjoint.bihimp_inf_bihimp_le_left (h : Codisjoint a b) : a ⇔ c ⊓ b ⇔ c ≤ c :=
   h.dual.le_symmDiff_sup_symmDiff_left
 
