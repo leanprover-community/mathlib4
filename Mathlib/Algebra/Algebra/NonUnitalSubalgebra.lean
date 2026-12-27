@@ -621,14 +621,15 @@ lemma adjoin_eq (s : NonUnitalSubalgebra R A) : adjoin R (s : Set A) = s :=
 /-- If some predicate holds for all `x ∈ (s : Set A)` and this predicate is closed under the
 `algebraMap`, addition, multiplication and star operations, then it holds for `a ∈ adjoin R s`. -/
 @[elab_as_elim]
-theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_adjoin R hx))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy)) (zero : p 0 (zero_mem _))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (smul : ∀ r x hx, p x hx → p (r • x) (SMulMemClass.smul_mem r hx))
-    {x} (hx : x ∈ adjoin R s) : p x hx :=
+theorem adjoin_induction {s : Set A} {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x hx, motive x (subset_adjoin R hx))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (zero : motive 0 (zero_mem _))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (smul : ∀ r x hx, motive x hx → motive (r • x) (SMulMemClass.smul_mem r hx))
+    {x} (hx : x ∈ adjoin R s) : motive x hx :=
   let S : NonUnitalSubalgebra R A :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := (Exists.elim · fun _ ha ↦ (Exists.elim · fun _ hb ↦ ⟨_, mul _ _ _ _ ha hb⟩))
       add_mem' := (Exists.elim · fun _ ha ↦ (Exists.elim · fun _ hb ↦ ⟨_, add _ _ _ _ ha hb⟩))
       smul_mem' := fun r ↦ (Exists.elim · fun _ hb ↦ ⟨_, smul r _ _ hb⟩)
@@ -636,21 +637,28 @@ theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
   adjoin_le (S := S) (fun y hy ↦ ⟨subset_adjoin R hy, mem y hy⟩) hx |>.elim fun _ ↦ id
 
 @[elab_as_elim]
-theorem adjoin_induction₂ {s : Set A} {p : ∀ x y, x ∈ adjoin R s → y ∈ adjoin R s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_adjoin R hx) (subset_adjoin R hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
-    (smul_left : ∀ r x y hx hy, p x y hx hy → p (r • x) y (SMulMemClass.smul_mem r hx) hy)
-    (smul_right : ∀ r x y hx hy, p x y hx hy → p x (r • y) hx (SMulMemClass.smul_mem r hy))
+theorem adjoin_induction₂ {s : Set A} {motive : ∀ x y, x ∈ adjoin R s → y ∈ adjoin R s → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_adjoin R hx) (subset_adjoin R hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+      (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
+    (smul_left : ∀ r x y hx hy,
+      motive x y hx hy → motive (r • x) y (SMulMemClass.smul_mem r hx) hy)
+    (smul_right : ∀ r x y hx hy,
+      motive x y hx hy → motive x (r • y) hx (SMulMemClass.smul_mem r hy))
     {x y : A} (hx : x ∈ adjoin R s) (hy : y ∈ adjoin R s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using adjoin_induction with
   | mem z hz =>
     induction hx using adjoin_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂

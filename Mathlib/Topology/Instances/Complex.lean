@@ -38,7 +38,7 @@ theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set
     refine subset_trans this ?_
     rw [← IsClosed.closure_eq hc]
     apply closure_mono
-    rintro _ ⟨_, rfl⟩
+    rintro - ⟨-, rfl⟩
     simp
   nth_rw 1 [range_comp]
   refine subset_trans ?_ (image_closure_subset_closure_image continuous_ofReal)

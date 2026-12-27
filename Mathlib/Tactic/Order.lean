@@ -29,21 +29,21 @@ Below, we describe the algorithm for each type of order. All algorithms begin wi
    set of facts.
 
 ### Preorder
-3. **Preprocessing**.
+3. *Preprocessing*.
    We replace some facts as follows:
    * Replace `x < y` with two equivalent facts: `x ≤ y` and `¬(y ≤ x)`.
    * Replace `x = y` with `x ≤ y` and `y ≤ x`.
    * Remove `x ≠ y`.
 
    Note that the last two operations weaken the set of facts.
-4. **Building the `≤`-graph**.
+4. *Building the `≤`-graph*.
    We construct a graph where vertices correspond to atoms, and an edge `(x, y)` exists if the fact
    `x ≤ y` is present in our set of facts. We call this graph a `≤`-graph.
-5. **Growing the `≤`-graph with `≮`-facts**.
+5. *Growing the `≤`-graph with `≮`-facts*.
    In preorders, `¬(x < y)` is equivalent to `(x ≤ y) → (y ≤ x)`. Thus, if `y` is reachable from `x`
    in the `≤`-graph, we can derive the new fact `y ≤ x`. At this step, we add such edges to the
    graph while possible.
-6. **Finding contradictions using `≰`-facts**.
+6. *Finding contradictions using `≰`-facts*.
    For each fact `¬(x ≤ y)`, we check if `y` is reachable from `x` in the `≤`-graph. If so, we
    derive the desired contradiction.
 
@@ -84,14 +84,14 @@ fact in `T'` is satisfied:
   which would have caused an edge `(y, x)` to be added at step 5, leading to a contradiction.
 
 ### Partial Order
-3. **Preprocessing**.
+3. *Preprocessing*.
    We replace some facts as follows:
    * Replace `x < y` with `x ≤ y` and `x ≠ y`.
    * Replace `x = y` with `x ≤ y` and `y ≤ x`.
    * Replace `¬(x ≤ y)` with `x ≠ y` and `¬(x < y)`.
-4. **Building the `≤`-graph**: Same as for preorders.
-5. **Growing the `≤`-graph with `≮`-facts**: Same as for preorders.
-6. **Finding contradictions using `≠`-facts**.
+4. *Building the `≤`-graph*: Same as for preorders.
+5. *Growing the `≤`-graph with `≮`-facts*: Same as for preorders.
+6. *Finding contradictions using `≠`-facts*.
    We identify strongly connected components in the `≤`-graph using a standard algorithm. For each
    fact `x ≠ y`, we check whether `x` and `y` belong to the same component. If they do, then `x = y`
    is provable, contradicting `x ≠ y`.
@@ -112,14 +112,14 @@ we verify that each fact in `T'` is satisfied:
   would have merged them into the same component at step 5.
 
 ### Linear Order
-3. **Preprocessing**.
+3. *Preprocessing*.
    We replace some facts as follows:
    * Replace `x < y` with `x ≤ y` and `x ≠ y`.
    * Replace `x = y` with `x ≤ y` and `y ≤ x`.
    * Replace `¬(x ≤ y)` with `x ≠ y` and `y ≤ x`.
    * Replace `¬(x < y)` with `y ≤ x`.
-4. **Building the `≤`-graph**: Same as for preorders.
-5. **Finding contradictions using `≠`-facts**: Same as for partial orders.
+4. *Building the `≤`-graph*: Same as for preorders.
+5. *Finding contradictions using `≠`-facts*: Same as for partial orders.
 
 Note that the algorithm for linear orders is simply the algorithm for partial orders with an
 additional preprocessing step. It also skips the growing step because there is no `≮`-facts.
