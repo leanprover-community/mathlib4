@@ -204,16 +204,6 @@ end FenchelConjugate
 
 section FenchelMoreau
 
-/-- Decomposition of a continuous linear functional `L : E × ℝ →L[ℝ] ℝ` into its horizontal and
-vertical components. -/
-private lemma apply_prod_eq {E : Type*} [AddCommMonoid E] [Module ℝ E] [TopologicalSpace E]
-    (L : E × ℝ →L[ℝ] ℝ) (x : E) (t : ℝ) :
-    L (x, t) = L.comp (.inl ℝ E ℝ) x + t * L (0, 1) := by
-  have h : (x, t) = (x, (0 : ℝ)) + t • ((0 : E), (1 : ℝ)) := by
-    rw [Prod.smul_mk, Prod.mk_add_mk, smul_zero, add_zero, smul_eq_mul, mul_one, zero_add]
-  rw [h, map_add, map_smul, smul_eq_mul, ContinuousLinearMap.comp_apply,
-    ContinuousLinearMap.inl_apply]
-
 /-- A strict separating functional `L` between `(x, a)` and `realEpigraph f` with positive vertical
 slope `0 < L (0, 1)` yields a dual vector `l : E →L[ℝ] ℝ` with
 `fenchelConjugate f l ≤ ((l x - a : ℝ) : EReal)`. -/
@@ -225,6 +215,9 @@ private lemma exists_conjugate_le_of_sep_pos
     ∃ l : E →L[ℝ] ℝ, fenchelConjugate f l ≤ ((l x - a : ℝ) : EReal) := by
   set α : ℝ := L (0, 1)
   set u : E →L[ℝ] ℝ := L.comp (.inl ℝ E ℝ)
+  have hL (y : E) (t : ℝ) : L (y, t) = u y + t * α := by
+    rw [← L.comp_inl_add_comp_inr (y, t)]
+    simpa [u, α, smul_eq_mul] using congrArg (u y + ·) ((L.comp (.inr ℝ E ℝ)).map_smul t 1)
   refine ⟨(-α⁻¹) • u, fenchelConjugate_le_iff.mpr fun y ↦ ?_⟩
   cases hfy : f y with
   | bot => exact absurd hfy (hbot y)
@@ -236,8 +229,7 @@ private lemma exists_conjugate_le_of_sep_pos
       rw [mem_realEpigraph_iff]
       exact hfy.le
     have hlt : L (x, a) < L (y, t) := hLx.trans (hLepi (y, t) hyt_mem)
-    rw [apply_prod_eq L x a, apply_prod_eq L y t] at hlt
-    change u x + a * α < u y + t * α at hlt
+    rw [hL x a, hL y t] at hlt
     have hmul : α⁻¹ * (u x + a * α) < α⁻¹ * (u y + t * α) :=
       mul_lt_mul_of_pos_left hlt (inv_pos.mpr hα)
     have h1 : α⁻¹ * (u x + a * α) = α⁻¹ * u x + a := by
@@ -271,7 +263,11 @@ lemma exists_conjugate_le_of_lt_of_lt_top
     rw [← hfx, EReal.coe_lt_coe_iff] at ha
     exact ha
   have hlt : L (x, a) < L (x, r) := hLx.trans (hLepi (x, r) hxr_mem)
-  rw [apply_prod_eq L x a, apply_prod_eq L x r] at hlt
+  have hL (t : ℝ) : L (x, t) = L.comp (.inl ℝ E ℝ) x + t * L (0, 1) := by
+    rw [← L.comp_inl_add_comp_inr (x, t)]
+    simpa [smul_eq_mul] using
+      congrArg (L.comp (.inl ℝ E ℝ) x + ·) ((L.comp (.inr ℝ E ℝ)).map_smul t 1)
+  rw [hL a, hL r] at hlt
   have hα : 0 < L (0, 1) := lt_of_not_ge fun hle ↦ by
     have hprod : (r - a) * L (0, 1) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (sub_pos.mpr har).le hle
@@ -302,6 +298,9 @@ theorem fenchelBiconjugate_eq
     have hfx₀ : (r₀ : EReal) = f x₀ := EReal.coe_toReal hx₀.ne (hbot x₀)
     set α : ℝ := L (0, 1)
     set u : E →L[ℝ] ℝ := L.comp (.inl ℝ E ℝ)
+    have hL (y : E) (t : ℝ) : L (y, t) = u y + t * α := by
+      rw [← L.comp_inl_add_comp_inr (y, t)]
+      simpa [u, α, smul_eq_mul] using congrArg (u y + ·) ((L.comp (.inr ℝ E ℝ)).map_smul t 1)
     have hα_nonneg : 0 ≤ α := le_of_not_gt fun hα_neg ↦ by
       have hpos : 0 < -α := neg_pos.mpr hα_neg
       set t : ℝ := max 0 ((u x₀ + r₀ * α - b) / (-α)) + 1
@@ -312,8 +311,7 @@ theorem fenchelBiconjugate_eq
         rw [mem_realEpigraph_iff, ← hfx₀, EReal.coe_le_coe_iff]
         linarith
       have hgt : b < L (x₀, r₀ + t) := hLepi (x₀, r₀ + t) hmem
-      rw [apply_prod_eq L x₀ (r₀ + t)] at hgt
-      change b < u x₀ + (r₀ + t) * α at hgt
+      rw [hL x₀ (r₀ + t)] at hgt
       have hmul : u x₀ + r₀ * α - b < t * (-α) := (div_lt_iff₀ hpos).mp ht_gt
       rw [add_mul] at hgt
       rw [mul_neg] at hmul
@@ -334,10 +332,8 @@ theorem fenchelBiconjugate_eq
       set c₀ : ℝ := l₀ x₀ - (r₀ - 1)
       have hux_lt : u x < b := by
         have h := hLx
-        rw [apply_prod_eq L x a] at h
-        have h' : u x + a * α < b := h
-        rw [hα0, mul_zero, add_zero] at h'
-        exact h'
+        rw [hL x a, hα0, mul_zero, add_zero] at h
+        exact h
       set t : ℝ := max 0 ((a + c₀ - l₀ x) / (b - u x))
       have ht_nonneg : 0 ≤ t := le_max_left _ _
       have ht_ge : a + c₀ - l₀ x ≤ t * (b - u x) :=
@@ -357,10 +353,8 @@ theorem fenchelBiconjugate_eq
             exact hfy.le
           have hby : b < u y := by
             have h := hLepi (y, r) hy_mem
-            rw [apply_prod_eq L y r] at h
-            have h' : b < u y + r * α := h
-            rw [hα0, mul_zero, add_zero] at h'
-            exact h'
+            rw [hL y r, hα0, mul_zero, add_zero] at h
+            exact h
           have htb : t * b ≤ t * u y := mul_le_mul_of_nonneg_left hby.le ht_nonneg
           have hl₀_y : l₀ y - r ≤ c₀ := by
             have h := (le_fenchelConjugate f l₀ y).trans hl₀
@@ -544,14 +538,15 @@ theorem exists_mem_fenchelSubdiff_of_eventually_le
     geometric_hahn_banach_of_nonempty_interior_point hconv hx_not_int h_int_ne
   set α : ℝ := L (0, 1)
   set u : E →L[ℝ] ℝ := L.comp (.inl ℝ E ℝ)
+  have hL (y : E) (t : ℝ) : L (y, t) = u y + t * α := by
+    rw [← L.comp_inl_add_comp_inr (y, t)]
+    simpa [u, α, smul_eq_mul] using congrArg (u y + ·) ((L.comp (.inr ℝ E ℝ)).map_smul t 1)
   have hα_nonpos : α ≤ 0 := by
     have hmem : (x, r + 1) ∈ realEpigraph f := by
       rw [mem_realEpigraph_iff, ← hfx, EReal.coe_le_coe_iff]
       linarith
     have hle : L (x, r + 1) ≤ L (x, r) := hLmax (x, r + 1) hmem
-    rw [apply_prod_eq L x (r + 1), apply_prod_eq L x r] at hle
-    change u x + (r + 1) * α ≤ u x + r * α at hle
-    rw [add_mul, one_mul] at hle
+    rw [hL x (r + 1), hL x r, add_mul, one_mul] at hle
     linarith
   have hα_neg : α < 0 := lt_of_le_of_ne hα_nonpos fun hα0 ↦ hLne <| by
     have hu_zero : ∀ z : E, u z = 0 := by
@@ -572,8 +567,7 @@ theorem exists_mem_fenchelSubdiff_of_eventually_le
         linarith
       have hle_of_mem : ∀ y ∈ U, u y ≤ u x := fun y hy ↦ by
         have hle := hLmax (y, M) (hUM y hy)
-        rw [apply_prod_eq L y M, apply_prod_eq L x r] at hle
-        change u y + M * α ≤ u x + r * α at hle
+        rw [hL y M, hL x r] at hle
         simp only [hα0, mul_zero, add_zero] at hle
         exact hle
       have h1 : u (x + (δ / 2) • z) ≤ u x := hle_of_mem _ (hball hpos_mem)
@@ -586,9 +580,7 @@ theorem exists_mem_fenchelSubdiff_of_eventually_le
       have hzero : (δ / 2) * u z = 0 := le_antisymm h1' h2'
       exact (mul_eq_zero.mp hzero).resolve_left (half_pos hδ).ne'
     refine ContinuousLinearMap.ext fun ⟨y, t⟩ ↦ ?_
-    rw [zero_apply, apply_prod_eq L y t]
-    change u y + t * α = 0
-    rw [hu_zero y, hα0, mul_zero, add_zero]
+    rw [zero_apply, hL y t, hu_zero y, hα0, mul_zero, add_zero]
   refine ⟨(-α)⁻¹ • u, fun y ↦ ?_⟩
   cases hfy : f y with
   | bot => exact absurd hfy (hbot y)
@@ -598,8 +590,7 @@ theorem exists_mem_fenchelSubdiff_of_eventually_le
       rw [mem_realEpigraph_iff]
       exact hfy.le
     have hle : L (y, t) ≤ L (x, r) := hLmax (y, t) hyt_mem
-    rw [apply_prod_eq L y t, apply_prod_eq L x r] at hle
-    change u y + t * α ≤ u x + r * α at hle
+    rw [hL y t, hL x r] at hle
     rw [← hfx, ← EReal.coe_add, EReal.coe_le_coe_iff]
     simp only [smul_apply, smul_eq_mul, map_sub]
     have hinv : (-α)⁻¹ * (u y - u x) ≤ t - r := by
