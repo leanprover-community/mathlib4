@@ -73,7 +73,7 @@ constant zero, then its zero set is discrete within its domain of meromorphicity
 theorem _root_.MeromorphicOn.codiscreteWithin_setOfPred_ne_zero (h₁f : MeromorphicOn f U)
     (h₂f : ∀ u ∈ U, meromorphicOrderAt f u ≠ ⊤) :
     ∀ᶠ x in codiscreteWithin U, f x ≠ 0 := by
-  filter_upwards [h₁f.analyticAt_mem_codiscreteWithin,
+  filter_upwards [h₁f.eventually_codiscreteWithin_analyticAt,
     h₁f.codiscreteWithin_setOfPred_meromorphicOrderAt_eq_zero_or_top] with x h₁x h₂x
   have := h₂f x h₂x.1
   simp_all [← h₁x.analyticOrderAt_eq_zero, h₁x.meromorphicOrderAt_eq]

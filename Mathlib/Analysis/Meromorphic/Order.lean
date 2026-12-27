@@ -176,9 +176,8 @@ lemma tendsto_cobounded_of_meromorphicOrderAt_neg (ho : meromorphicOrderAt f x <
   have m_neg : m < 0 := by simpa [← hm] using ho
   rcases (meromorphicOrderAt_eq_int_iff hf).1 hm.symm with ⟨g, g_an, gx, hg⟩
   rw [tendsto_congr' hg]
-  have : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] (x - x)) :=
-    ContinuousWithinAt.tendsto_nhdsWithin (by fun_prop) (by simp [MapsTo, sub_eq_zero])
-  exact tendsto_zpow_nhdsNE_zero_cobounded m_neg |>.comp (by rwa [sub_self] at this)
+  have : Tendsto (· - x) (𝓝[≠] x) (𝓝[≠] 0) := by simp [Tendsto]
+  exact tendsto_zpow_nhdsNE_zero_cobounded m_neg |>.comp this
     |>.cobounded_smul_nhds g_an.continuousAt.continuousWithinAt gx
 
 /-- If the order of a meromorphic function is zero, then this function converges to a nonzero
@@ -735,6 +734,7 @@ theorem eventually_analyticAt_or_mem_compl (h : MeromorphicOn f U) (hx : x ∈ U
   · filter_upwards [self_mem_nhdsWithin] with y hy using Or.inr hy
 
 /-- Meromorphic functions on `U` are analytic on `U`, outside of a discrete subset. -/
+@[deprecated eventually_codiscreteWithin_analyticAt +typeChanged (since := "2026-12-26")]
 theorem analyticAt_mem_codiscreteWithin (hf : MeromorphicOn f U) :
     { x | AnalyticAt 𝕜 f x } ∈ Filter.codiscreteWithin U :=
   eventually_codiscreteWithin_analyticAt hf
