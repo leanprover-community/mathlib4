@@ -36,14 +36,12 @@ not circle integrable (compare `circleIntegrable_sub_inv_iff`), and the circle a
 needs a discharger for the hypothesis `-1 < p`, as in `fun_prop (disch := norm_num)`.
 -/
 
-@[expose] public section
-
 open intervalIntegral MeasureTheory Real Set
 
 variable {a c : ℂ} {r p θ : ℝ}
 
 -- Pointwise majorization of the rotated integrand, by the chord bound and Jordan's inequality.
-private lemma norm_circleMap_sub_rpow_le (hr : 0 < r) (hp : p ≤ 0) (hθ : θ ∈ Ioo 0 (2 * π)) :
+lemma norm_circleMap_sub_rpow_le (hr : 0 < r) (hp : p ≤ 0) (hθ : θ ∈ Ioo 0 (2 * π)) :
     ‖circleMap c r (θ + (a - c).arg) - a‖ ^ p ≤ (r / π * min θ (2 * π - θ)) ^ p := by
   have hmin : 0 < min θ (2 * π - θ) := lt_min hθ.1 (sub_pos.2 hθ.2)
   -- The chord bound
@@ -64,23 +62,23 @@ private lemma norm_circleMap_sub_rpow_le (hr : 0 < r) (hp : p ≤ 0) (hθ : θ �
     exact jordan (by linarith [hθ.2]) (by linarith)
 
 -- On the left half of the interval, the majorant is a power function.
-private lemma majorant_eqOn :
+lemma majorant_eqOn :
     EqOn (fun θ ↦ (r / π * min θ (2 * π - θ)) ^ p) (fun θ ↦ (r / π * θ) ^ p) (Icc 0 π) :=
   fun θ hθ ↦ by simp only [min_eq_left (by linarith [hθ.2] : θ ≤ 2 * π - θ)]
 
-private lemma intervalIntegrable_majorant_left (hr : 0 < r) (hp : -1 < p) :
+lemma intervalIntegrable_majorant_left (hr : 0 < r) (hp : -1 < p) :
     IntervalIntegrable (fun θ ↦ (r / π * min θ (2 * π - θ)) ^ p) volume 0 π := by
   rw [intervalIntegrable_congr (majorant_eqOn.mono (uIoc_of_le pi_pos.le ▸ Ioc_subset_Icc_self))]
   simpa [div_div_cancel₀ hr.ne'] using
     (intervalIntegrable_rpow' hp (a := 0) (b := r)).comp_mul_left (c := r / π)
 
 -- The majorant is symmetric about `π`: the substitution `θ ↦ 2 * π - θ` swaps the two halves.
-private lemma intervalIntegrable_majorant_right (hr : 0 < r) (hp : -1 < p) :
+lemma intervalIntegrable_majorant_right (hr : 0 < r) (hp : -1 < p) :
     IntervalIntegrable (fun θ ↦ (r / π * min θ (2 * π - θ)) ^ p) volume π (2 * π) := by
   simpa [min_comm, two_mul] using
     ((intervalIntegrable_majorant_left hr hp).comp_sub_left (2 * π)).symm
 
-private lemma integral_majorant (hr : 0 < r) (hp : -1 < p) :
+lemma integral_majorant (hr : 0 < r) (hp : -1 < p) :
     ∫ θ in 0..2 * π, (r / π * min θ (2 * π - θ)) ^ p = 2 * π * (r ^ p / (p + 1)) := by
   -- On `[0, π]`, the substitution `x = r / π * θ` computes the integral
   have h₁ : ∫ θ in 0..π, (r / π * min θ (2 * π - θ)) ^ p = π * (r ^ p / (p + 1)) := by
@@ -96,6 +94,8 @@ private lemma integral_majorant (hr : 0 < r) (hp : -1 < p) :
   rw [← integral_add_adjacent_intervals (intervalIntegrable_majorant_left hr hp)
     (intervalIntegrable_majorant_right hr hp), h₁, h₂]
   ring
+
+public section
 
 /-!
 ## Main Results
