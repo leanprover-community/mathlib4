@@ -40,7 +40,7 @@ and also universe-polymorphic (the ring and module can be in different universes
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Projective_module`
+* [Wikipedia: Projective module](https://en.wikipedia.org/wiki/Projective_module)
 
 ## Tags
 

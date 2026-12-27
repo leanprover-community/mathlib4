@@ -36,8 +36,8 @@ We prove the following theorems:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Hyperplane_separation_theorem`
-* {url}`https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation`
+* [Wikipedia: Hyperplane separation theorem](https://en.wikipedia.org/wiki/Hyperplane_separation_theorem)
+* [Wikipedia: Farkas' lemma § Geometric interpretation](https://en.wikipedia.org/wiki/Farkas%27_lemma#Geometric_interpretation)
 -/
 
 @[expose] public section

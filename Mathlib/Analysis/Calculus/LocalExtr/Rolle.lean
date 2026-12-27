@@ -36,7 +36,7 @@ We prove four versions of this theorem.
 
 ## References
 
-* [Rolle's Theorem](https://en.wikipedia.org/wiki/Rolle's_theorem);
+* [Wikipedia: Rolle's theorem](https://en.wikipedia.org/wiki/Rolle's_theorem)
 
 ## Tags
 

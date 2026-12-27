@@ -37,7 +37,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.KernelPair
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/adhesive+category`
+* [nLab: Adhesive category](https://ncatlab.org/nlab/show/adhesive+category)
 * {cite "adhesive2004"}[S. Lack, P. Sobociński, _Adhesive categories_]
 -/
 

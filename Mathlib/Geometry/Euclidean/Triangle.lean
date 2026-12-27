@@ -31,10 +31,10 @@ unnecessarily.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Law_of_cosines`
-* {url}`https://en.wikipedia.org/wiki/Pons_asinorum`
-* {url}`https://en.wikipedia.org/wiki/Sum_of_angles_of_a_triangle`
-* {url}`https://en.wikipedia.org/wiki/Law_of_sines`
+* [Wikipedia: Law of cosines](https://en.wikipedia.org/wiki/Law_of_cosines)
+* [Wikipedia: Pons asinorum](https://en.wikipedia.org/wiki/Pons_asinorum)
+* [Wikipedia: Sum of angles of a triangle](https://en.wikipedia.org/wiki/Sum_of_angles_of_a_triangle)
+* [Wikipedia: Law of sines](https://en.wikipedia.org/wiki/Law_of_sines)
 -/
 
 public section

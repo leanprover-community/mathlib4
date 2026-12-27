@@ -21,7 +21,7 @@ When these coproducts are finite, we say that the sheaf is of finite presentatio
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/01BD`
+* [Stacks: Quasi-coherent modules](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
 @[expose] public section

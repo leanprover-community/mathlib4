@@ -27,7 +27,7 @@ As more results accumulate, please consider splitting this file.
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/0073`
+* [Stacks: Tag 0073](https://stacks.math.columbia.edu/tag/0073)
 -/
 
 @[expose] public section

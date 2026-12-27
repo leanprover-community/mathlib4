@@ -26,8 +26,8 @@ is an alias for `Comma.right`.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/lifts+and+extensions`
-* {url}`https://ncatlab.org/nlab/show/Kan+extension`
+* [nLab: Lifts and extensions](https://ncatlab.org/nlab/show/lifts+and+extensions)
+* [nLab: Kan extension](https://ncatlab.org/nlab/show/Kan+extension)
 -/
 
 @[expose] public section

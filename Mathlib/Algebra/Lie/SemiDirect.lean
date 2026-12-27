@@ -21,7 +21,7 @@ forms an extension of `L`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Lie_algebra_extension#By_semidirect_sum`
+* [Wikipedia: Lie algebra extension § By semidirect sum](https://en.wikipedia.org/wiki/Lie_algebra_extension#By_semidirect_sum)
 -/
 
 @[expose] public section

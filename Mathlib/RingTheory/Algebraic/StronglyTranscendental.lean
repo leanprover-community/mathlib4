@@ -17,7 +17,7 @@ This is a relatively niche notion, but is useful for proving Zariski's main theo
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/00PZ`
+* [Stacks: Tag 00PZ](https://stacks.math.columbia.edu/tag/00PZ)
 -/
 
 @[expose] public section

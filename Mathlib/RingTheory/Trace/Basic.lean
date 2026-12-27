@@ -40,7 +40,7 @@ the roots of the minimal polynomial of `s` over `R`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Field_trace`
+* [Wikipedia: Field trace](https://en.wikipedia.org/wiki/Field_trace)
 -/
 
 @[expose] public section

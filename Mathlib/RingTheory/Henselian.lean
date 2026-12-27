@@ -44,7 +44,7 @@ In this case the first condition is automatic, and in the second condition we ma
 
 ## References
 
-{url}`https://stacks.math.columbia.edu/tag/04GE`
+* [Stacks: Henselian local rings](https://stacks.math.columbia.edu/tag/04GE)
 
 ## TODO
 

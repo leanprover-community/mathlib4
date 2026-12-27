@@ -32,8 +32,8 @@ inconvenient to carry around this condition we define `QuaternionGroup` also for
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Dicyclic_group`
-* {url}`https://en.wikipedia.org/wiki/Quaternion_group`
+* [Wikipedia: Dicyclic group](https://en.wikipedia.org/wiki/Dicyclic_group)
+* [Wikipedia: Quaternion group](https://en.wikipedia.org/wiki/Quaternion_group)
 
 ## TODO
 

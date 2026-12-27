@@ -52,7 +52,7 @@ and `ExactPairing X Y` is in bijection with adjunctions compatible with this rig
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/rigid+monoidal+category`
+* [nLab: Rigid monoidal category](https://ncatlab.org/nlab/show/rigid+monoidal+category)
 
 ## Tags
 

@@ -27,7 +27,7 @@ The proof and motivation are described in the paper
 
 * {url}`http://www.math.uconn.edu/~kconrad/blurbs/gradnumthy/hensel.pdf`
 * {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
-* {url}`https://en.wikipedia.org/wiki/Hensel%27s_lemma`
+* [Wikipedia: Hensel's lemma](https://en.wikipedia.org/wiki/Hensel%27s_lemma)
 
 ## Tags
 

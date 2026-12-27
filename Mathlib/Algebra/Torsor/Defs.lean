@@ -40,8 +40,8 @@ such examples.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Principal_homogeneous_space`
-* {url}`https://en.wikipedia.org/wiki/Affine_space`
+* [Wikipedia: Principal homogeneous space](https://en.wikipedia.org/wiki/Principal_homogeneous_space)
+* [Wikipedia: Affine space](https://en.wikipedia.org/wiki/Affine_space)
 -/
 
 @[expose] public section

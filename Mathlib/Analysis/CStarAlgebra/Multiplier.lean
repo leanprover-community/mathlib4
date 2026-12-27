@@ -41,7 +41,7 @@ separately.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Multiplier_algebra`
+* [Wikipedia: Multiplier algebra](https://en.wikipedia.org/wiki/Multiplier_algebra)
 
 ## TODO
 

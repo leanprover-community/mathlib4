@@ -50,7 +50,7 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 * {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
 * {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
-* {url}`https://en.wikipedia.org/wiki/P-adic_number`
+* [Wikipedia: P-adic number](https://en.wikipedia.org/wiki/P-adic_number)
 
 ## Tags
 

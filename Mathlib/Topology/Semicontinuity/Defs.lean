@@ -56,8 +56,8 @@ We also define variants of these two notions for `On`/`At`/`WithinAt`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
-* {url}`https://en.wikipedia.org/wiki/Hemicontinuity`
+* [Wikipedia: Semi-continuity](https://en.wikipedia.org/wiki/Semi-continuity)
+* [Wikipedia: Hemicontinuity](https://en.wikipedia.org/wiki/Hemicontinuity)
 -/
 
 @[expose] public section

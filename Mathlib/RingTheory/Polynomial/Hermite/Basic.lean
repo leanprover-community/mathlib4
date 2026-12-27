@@ -35,7 +35,7 @@ This file defines `Polynomial.hermite n`, the `n`th probabilists' Hermite polyno
 
 ## References
 
-* [Hermite Polynomials](https://en.wikipedia.org/wiki/Hermite_polynomials)
+* [Wikipedia: Hermite polynomials](https://en.wikipedia.org/wiki/Hermite_polynomials)
 -/
 
 @[expose] public section

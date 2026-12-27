@@ -37,7 +37,7 @@ sheaves of types is (see TODOs).
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/local+site`
+* [nLab: Local site](https://ncatlab.org/nlab/show/local+site)
 
 ## TODO
 

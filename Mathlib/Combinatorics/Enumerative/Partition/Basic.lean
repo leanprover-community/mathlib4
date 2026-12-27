@@ -36,7 +36,7 @@ Partition
 
 ## References
 
-{url}`https://en.wikipedia.org/wiki/Partition_(number_theory)`
+* [Wikipedia: Partition (number theory)](https://en.wikipedia.org/wiki/Partition_\(number_theory\))
 -/
 
 @[expose] public section

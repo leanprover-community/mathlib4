@@ -48,8 +48,8 @@ ones for lower semicontinuous functions using `OrderDual`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Closed_convex_function`
-* {url}`https://en.wikipedia.org/wiki/Semi-continuity`
+* [Wikipedia: Closed convex function](https://en.wikipedia.org/wiki/Closed_convex_function)
+* [Wikipedia: Semi-continuity](https://en.wikipedia.org/wiki/Semi-continuity)
 
 In terms of the semicontinuity `SemicontinuousAt r` of a relation `r : X → β → Prop`:
 

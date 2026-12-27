@@ -23,7 +23,7 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 ## References
 
-{url}`https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits#preservation_by_functor_categories_and_localizations`
+* [nLab: Commutativity of limits and colimits § Preservation by functor categories and localizations](https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits#preservation_by_functor_categories_and_localizations)
 -/
 
 @[expose] public section

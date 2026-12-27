@@ -28,9 +28,9 @@ equivalently it is subcanonical iff every representable presheaf is a sheaf.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/canonical+topology`
-* {url}`https://ncatlab.org/nlab/show/subcanonical+coverage`
-* {url}`https://stacks.math.columbia.edu/tag/00Z9`
+* [nLab: Canonical topology](https://ncatlab.org/nlab/show/canonical+topology)
+* [nLab: Subcanonical coverage](https://ncatlab.org/nlab/show/subcanonical+coverage)
+* [Stacks: Tag 00Z9](https://stacks.math.columbia.edu/tag/00Z9)
 * {url}`https://math.stackexchange.com/a/358709/`
 -/
 

@@ -25,8 +25,8 @@ This file defines cubic polynomials over a semiring and their discriminants over
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cubic_equation`
-* {url}`https://en.wikipedia.org/wiki/Discriminant`
+* [Wikipedia: Cubic equation](https://en.wikipedia.org/wiki/Cubic_equation)
+* [Wikipedia: Discriminant](https://en.wikipedia.org/wiki/Discriminant)
 
 ## Tags
 

@@ -19,7 +19,7 @@ We also introduce `coend F` as multicoequalizers of
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/end`
+* [nLab: End](https://ncatlab.org/nlab/show/end)
 -/
 
 @[expose] public section

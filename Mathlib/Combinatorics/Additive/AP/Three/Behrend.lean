@@ -39,7 +39,7 @@ integer points on that sphere and map them onto `ℕ` in a way that preserves ar
 * [Bryan Gillespie, _Behrend’s Construction_](http://www.epsilonsmall.com/resources/behrends-construction/behrend.pdf)
 * {cite "behrend1946"}[F. A. Behrend, _On sets of integers which contain no three terms in
   arithmetical progression_]
-* [Wikipedia, _Salem-Spencer set_](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* [Wikipedia: Salem–Spencer set](https://en.wikipedia.org/wiki/Salem–Spencer_set)
 
 ## Tags
 

@@ -61,7 +61,7 @@ the file `Mathlib/MeasureTheory/Measure/Haar/Unique.lean`.
   * Note: step 9, page 8 contains a mistake: the last defined `μ` does not extend the `μ` on compact
     sets, see Halmos (1950) p. 233, bottom of the page. This makes some other steps (like step 11)
     invalid.
-* {url}`https://en.wikipedia.org/wiki/Haar_measure`
+* [Wikipedia: Haar measure](https://en.wikipedia.org/wiki/Haar_measure)
 -/
 
 @[expose] public section

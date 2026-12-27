@@ -49,7 +49,7 @@ making the localization a field.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Fractional_ideal`
+* [Wikipedia: Fractional ideal](https://en.wikipedia.org/wiki/Fractional_ideal)
 
 ## Tags
 

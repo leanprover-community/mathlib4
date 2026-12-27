@@ -23,7 +23,7 @@ convention, but implicitly shows the monotonicity in `pentagonal_lt_pentagonal_n
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Pentagonal_number`
+* [Wikipedia: Pentagonal number](https://en.wikipedia.org/wiki/Pentagonal_number)
 -/
 
 public section

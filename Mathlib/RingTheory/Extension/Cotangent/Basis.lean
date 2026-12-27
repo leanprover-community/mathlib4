@@ -19,7 +19,7 @@ free on the images of the relations of `P'`.
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/07CF`
+* [Stacks: Tag 07CF](https://stacks.math.columbia.edu/tag/07CF)
 -/
 
 open scoped Pointwise

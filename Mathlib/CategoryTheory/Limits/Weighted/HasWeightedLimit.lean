@@ -18,7 +18,7 @@ the `W`-weighted limit of `J` is the limit of the functor
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/weighted+limit`
+* [nLab: Weighted limit](https://ncatlab.org/nlab/show/weighted+limit)
 -/
 
 @[expose] public section

@@ -36,8 +36,8 @@ as well as a Hausdorff `WeaklyLocallyCompactSpace`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Compactly_generated_space`
-* {url}`https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf`
+* [Wikipedia: Compactly generated space](https://en.wikipedia.org/wiki/Compactly_generated_space)
+* [N. P. Strickland, _The category of CGWH spaces_](https://ncatlab.org/nlab/files/StricklandCGHWSpaces.pdf)
 
 ## Tags
 

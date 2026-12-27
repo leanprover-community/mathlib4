@@ -25,7 +25,7 @@ reference point.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Trilinear_coordinates`
+* [Wikipedia: Trilinear coordinates](https://en.wikipedia.org/wiki/Trilinear_coordinates)
 -/
 
 @[expose] public section

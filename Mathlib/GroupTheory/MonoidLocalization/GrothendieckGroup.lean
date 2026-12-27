@@ -19,7 +19,7 @@ obtained by formally making the last term of each short exact sequence invertibl
 
 ## References
 
-* [_Grothendieck group_, Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_group#Grothendieck_group_of_a_commutative_monoid)
+* [Wikipedia: Grothendieck group § Grothendieck group of a commutative monoid](https://en.wikipedia.org/wiki/Grothendieck_group#Grothendieck_group_of_a_commutative_monoid)
 -/
 
 @[expose] public section

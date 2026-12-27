@@ -15,8 +15,7 @@ This defines `TwoP`, the category of two-pointed types.
 
 ## References
 
-* [nLab,
-  _coalgebra of the real interval_](https://ncatlab.org/nlab/show/coalgebra+of+the+real+interval)
+* [nLab: Coalgebra of the real interval](https://ncatlab.org/nlab/show/coalgebra+of+the+real+interval)
 -/
 
 @[expose] public section

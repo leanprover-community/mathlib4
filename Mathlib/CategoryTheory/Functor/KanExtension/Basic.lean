@@ -29,7 +29,7 @@ are obtained as `leftKanExtension L F` and `rightKanExtension L F`.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/Kan+extension`
+* [nLab: Kan extension](https://ncatlab.org/nlab/show/Kan+extension)
 -/
 
 @[expose] public section
