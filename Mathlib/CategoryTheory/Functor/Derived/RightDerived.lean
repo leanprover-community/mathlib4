@@ -32,7 +32,7 @@ along the localization functor `L`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/derived+functor
+* [nLab: Derived functor](https://ncatlab.org/nlab/show/derived+functor)
 -/
 
 @[expose] public section

@@ -22,9 +22,9 @@ both pullback and pushforward functors.
 
 ## References
 
-* https://ncatlab.org/nlab/show/2-category+of+adjunctions
-* https://ncatlab.org/nlab/show/transformation+of+adjoints
-* https://ncatlab.org/nlab/show/mate
+* [nLab: 2-category of adjunctions](https://ncatlab.org/nlab/show/2-category+of+adjunctions)
+* [nLab: Transformation of adjoints](https://ncatlab.org/nlab/show/transformation+of+adjoints)
+* [nLab: Mate](https://ncatlab.org/nlab/show/mate)
 -/
 
 @[expose] public section

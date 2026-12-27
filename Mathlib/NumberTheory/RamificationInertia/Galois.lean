@@ -39,7 +39,7 @@ Assume `B / A` is a finite extension of Dedekind domains, `K` is the fraction ri
 
 ## References
 
-* {cite "Neukirch1992"}[J Neukirch, _Algebraic Number Theory_]
+* {cite "Neukirch1992"}[J. Neukirch, _Algebraic Number Theory_]
 -/
 
 @[expose] public section

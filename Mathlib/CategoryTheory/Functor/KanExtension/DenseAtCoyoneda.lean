@@ -16,7 +16,7 @@ are dualised here for the co-Yoneda embedding.
 
 ## References
 
-* https://ncatlab.org/nlab/show/dense+subcategory
+* [nLab: Dense subcategory](https://ncatlab.org/nlab/show/dense+subcategory)
 -/
 
 @[expose] public section

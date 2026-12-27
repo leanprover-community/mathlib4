@@ -30,7 +30,7 @@ See also `Algebra.trace`, which is defined similarly as the trace of
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Field_norm`
+* [Wikipedia: Field norm](https://en.wikipedia.org/wiki/Field_norm)
 -/
 
 @[expose] public section

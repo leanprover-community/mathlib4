@@ -43,8 +43,8 @@ topology are defined elsewhere; see `Analysis.Normed.Affine.AddTorsor` and
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Affine_space`
-* {url}`https://en.wikipedia.org/wiki/Principal_homogeneous_space`
+* [Wikipedia: Affine space](https://en.wikipedia.org/wiki/Affine_space)
+* [Wikipedia: Principal homogeneous space](https://en.wikipedia.org/wiki/Principal_homogeneous_space)
 -/
 
 @[expose] public section

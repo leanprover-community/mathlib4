@@ -29,8 +29,8 @@ stones towards proving that the canonical functor
 
 ## References
 
-* [Kerodon Tag 04FQ](https://kerodon.net/tag/04FQ)
-* [Kerodon Tag 04FT](https://kerodon.net/tag/04FT)
+* [Kerodon: Tag 04FQ](https://kerodon.net/tag/04FQ)
+* [Kerodon: Tag 04FT](https://kerodon.net/tag/04FT)
 
 ## TODO
 

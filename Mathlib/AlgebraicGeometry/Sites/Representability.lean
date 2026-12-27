@@ -29,7 +29,7 @@ locally representable.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/01JJ
+* [Stacks: Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
 @[expose] public section

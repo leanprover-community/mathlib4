@@ -82,7 +82,7 @@ The implementation strategy is identical to the one for immersions. See the impl
 
 ## References
 
-* {cite "schmeding2023"}[Alexander Schmeding, _An introduction to infinite-dimensional differential
+* {cite "schmeding2023"}[A. Schmeding, _An introduction to infinite-dimensional differential
   geometry_]
 * {cite "roigdomingues1992"}[J. Margalef-Roig, E. Outerelo Dominguez, _Differential topology_],
   which uses a slightly different definition of submersions

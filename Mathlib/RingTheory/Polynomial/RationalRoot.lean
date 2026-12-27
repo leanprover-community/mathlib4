@@ -23,7 +23,7 @@ Finally, we use this to show unique factorization domains are integrally closed.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Rational_root_theorem`
+* [Wikipedia: Rational root theorem](https://en.wikipedia.org/wiki/Rational_root_theorem)
 -/
 
 public section

@@ -37,7 +37,7 @@ in favour of `PointedCone` in advance of a rename, and no new ones should be add
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Convex_cone`
+* [Wikipedia: Convex cone](https://en.wikipedia.org/wiki/Convex_cone)
 * {cite "boydVandenberghe2004"}[S. P. Boyd, L. Vandenberghe, _Convex Optimization_]
 * {cite "gartnerMatousek"}[B. Gärtner, J. Matoušek, _Cone Programming_]
 -/

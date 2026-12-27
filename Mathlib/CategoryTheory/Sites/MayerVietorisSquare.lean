@@ -48,7 +48,7 @@ that it is indeed satisfied by sheaves.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/08GL
+* [Stacks: Induction principle](https://stacks.math.columbia.edu/tag/08GL)
 -/
 
 @[expose] public section

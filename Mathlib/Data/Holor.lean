@@ -30,7 +30,7 @@ Based on the tensor library found in {url}`https://www.isa-afp.org/entries/Deep_
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Tensor_rank_decomposition`
+* [Wikipedia: Tensor rank decomposition](https://en.wikipedia.org/wiki/Tensor_rank_decomposition)
 -/
 
 @[expose] public section

@@ -30,7 +30,7 @@ related to pentagonal numbers. We then show that this function is equal to both 
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Euler_function`
+* [Wikipedia: Euler function](https://en.wikipedia.org/wiki/Euler_function)
 -/
 
 open Filter Finset

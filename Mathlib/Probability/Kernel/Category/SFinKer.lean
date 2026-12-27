@@ -23,8 +23,8 @@ The category of measurable spaces with s-finite kernels is a copy-discard catego
 
 ## References
 
-* {cite "fritz2020"}[A synthetic approach to
-  Markov kernels, conditional independence and theorems on sufficient statistics]
+* {cite "fritz2020"}[T. Fritz, _A synthetic approach to Markov kernels, conditional independence and
+  theorems on sufficient statistics_]
 -/
 
 public section

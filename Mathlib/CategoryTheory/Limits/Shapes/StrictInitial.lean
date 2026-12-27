@@ -35,7 +35,7 @@ The dual notion (strict terminal objects) occurs much less frequently in practic
 
 ## References
 
-* https://ncatlab.org/nlab/show/strict+initial+object
+* [nLab: Strict initial object](https://ncatlab.org/nlab/show/strict+initial+object)
 -/
 
 @[expose] public section

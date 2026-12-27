@@ -28,8 +28,8 @@ See `Mathlib/AlgebraicTopology/DoldKan/Equivalence.lean`.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/0194
-* https://ncatlab.org/nlab/show/Moore+complex
+* [Stacks: Simplicial objects and chain complexes](https://stacks.math.columbia.edu/tag/0194)
+* [nLab: Moore complex](https://ncatlab.org/nlab/show/Moore+complex)
 -/
 
 @[expose] public section

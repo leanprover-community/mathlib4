@@ -52,8 +52,8 @@ If the space is also Lindelöf:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
-* {url}`https://en.wikipedia.org/wiki/Normal_space`
+* [Wikipedia: Separation axiom](https://en.wikipedia.org/wiki/Separation_axiom)
+* [Wikipedia: Normal space](https://en.wikipedia.org/wiki/Normal_space)
 * {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 

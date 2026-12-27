@@ -45,7 +45,7 @@ Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
 
 ## References
 
-* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section

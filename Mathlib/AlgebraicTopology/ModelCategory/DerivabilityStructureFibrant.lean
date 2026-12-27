@@ -17,7 +17,7 @@ Corollaire 10.10 in {cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsini
 
 ## References
 
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 universe v u

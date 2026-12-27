@@ -53,8 +53,8 @@ Please try to keep them in sync.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/adjoint+triangle+theorem`
-* {url}`https://ncatlab.org/nlab/show/adjoint+lifting+theorem`
+* [nLab: Adjoint triangle theorem](https://ncatlab.org/nlab/show/adjoint+triangle+theorem)
+* [nLab: Adjoint lifting theorem](https://ncatlab.org/nlab/show/adjoint+lifting+theorem)
 * {cite "johnstone1975"}[P. T. Johnstone, _Adjoint lifting theorems for categories of algebras_]
 * {cite "power1988"}[A. J. Power, _A unified approach to the lifting of adjoints_]
 -/

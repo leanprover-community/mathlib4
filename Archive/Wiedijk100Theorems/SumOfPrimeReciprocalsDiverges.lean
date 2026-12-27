@@ -38,7 +38,7 @@ The formalization follows Erdős's proof by upper and lower estimates.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes`
+* [Wikipedia: Divergence of the sum of the reciprocals of the primes](https://en.wikipedia.org/wiki/Divergence_of_the_sum_of_the_reciprocals_of_the_primes)
 -/
 
 @[expose] public section

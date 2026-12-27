@@ -44,8 +44,8 @@ where morphisms consist again of `β : b ⟶ b'` and `φ : f ⟶ (G.map (op β))
 
 See also `CategoryTheory.Functor.Elements` for the category of elements of a functor `F : C ⥤ Type`.
 
-* https://stacks.math.columbia.edu/tag/02XV
-* https://ncatlab.org/nlab/show/Grothendieck+construction
+* [Stacks: Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
+* [nLab: Grothendieck construction](https://ncatlab.org/nlab/show/Grothendieck+construction)
 -/
 
 @[expose] public section

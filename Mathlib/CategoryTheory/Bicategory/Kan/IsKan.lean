@@ -39,7 +39,7 @@ in the namespace `StructuredArrow.IsUniversal`.
 
 ## References
 
-https://ncatlab.org/nlab/show/Kan+extension
+* [nLab: Kan extension](https://ncatlab.org/nlab/show/Kan+extension)
 -/
 
 @[expose] public section

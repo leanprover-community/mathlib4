@@ -97,9 +97,9 @@ polynomials of elliptic curves, omitting a factor of the bivariate `2`-division 
 
 ## References
 
-* {cite "stange2011"}[K Stange, _Elliptic Nets and Elliptic Curves_]
-* {cite "ward1948"}[M Ward, _Memoir on Elliptic Divisibility Sequences_]
-* {cite "xu2026"}[J Xu, _On Elliptic Sequences over Commutative Rings_]
+* {cite "stange2011"}[K. E. Stange, _Elliptic Nets and Elliptic Curves_]
+* {cite "ward1948"}[M. Ward, _Memoir on Elliptic Divisibility Sequences_]
+* {cite "xu2026"}[J. Xu, _On Elliptic Sequences over Commutative Rings_]
 
 ## Tags
 

@@ -43,9 +43,9 @@ derived functors.
 
 ## References
 
-* https://ncatlab.org/nlab/show/exact+square
-* {cite "Guitart1980"}[René Guitart, _Relations et carrés exacts_]
-* {cite "KahnMaltsiniotis2008"}[Bruno Kahn and Georges Maltsiniotis, _Structures de dérivabilité_]
+* [nLab: Exact square](https://ncatlab.org/nlab/show/exact+square)
+* {cite "Guitart1980"}[R. Guitart, _Relations et carrés exacts_]
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
 -/
 
 @[expose] public section

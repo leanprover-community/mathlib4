@@ -32,8 +32,8 @@ in the lemma `Cylinder.exists_very_good`.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
-* https://ncatlab.org/nlab/show/cylinder+object
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
+* [nLab: Cylinder object](https://ncatlab.org/nlab/show/cylinder+object)
 -/
 
 @[expose] public section

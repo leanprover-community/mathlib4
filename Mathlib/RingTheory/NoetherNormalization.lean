@@ -51,7 +51,7 @@ Composing `φ` and `g` we get the desired map since both `φ` and `g` are inject
 
 ## References
 
-* {url}`https://stacks.math.columbia.edu/tag/00OW`
+* [Stacks: Noether normalization](https://stacks.math.columbia.edu/tag/00OW)
 
 ## TODO
 

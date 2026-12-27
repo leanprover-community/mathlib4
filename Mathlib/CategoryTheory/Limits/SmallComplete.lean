@@ -20,7 +20,7 @@ we instead show that the homsets are subsingleton.
 
 ## References
 
-* {url}`https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic`
+* [nLab: Complete small category § In classical logic](https://ncatlab.org/nlab/show/complete+small+category#in_classical_logic)
 
 ## Tags
 

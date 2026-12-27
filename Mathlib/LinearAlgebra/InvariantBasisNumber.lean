@@ -84,7 +84,7 @@ variants) should be formalized.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Invariant_basis_number`
+* [Wikipedia: Invariant basis number](https://en.wikipedia.org/wiki/Invariant_basis_number)
 * {url}`https://mathoverflow.net/a/2574/`
 * {cite "lam1999"}[T. Y. Lam, _Lectures on Modules and Rings_]
 * {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]

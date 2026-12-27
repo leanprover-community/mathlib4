@@ -48,7 +48,7 @@ arbitrary commutative rings.
 
 ## References
 
-* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative algebra, Chapters 1–7_]
+* {cite "bourbaki1989b"}[N. Bourbaki, _Commutative Algebra_]
 -/
 
 public section

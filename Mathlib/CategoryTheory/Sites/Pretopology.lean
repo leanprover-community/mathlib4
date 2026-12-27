@@ -27,9 +27,9 @@ coverage, pretopology, site
 
 ## References
 
-* [nLab, _Grothendieck pretopology_](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
+* [nLab: Grothendieck pretopology](https://ncatlab.org/nlab/show/Grothendieck+pretopology)
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
-* [Stacks, _00VG_](https://stacks.math.columbia.edu/tag/00VG)
+* [Stacks: Sites](https://stacks.math.columbia.edu/tag/00VG)
 -/
 
 @[expose] public section

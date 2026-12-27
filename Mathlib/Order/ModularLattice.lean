@@ -45,8 +45,8 @@ We define (semi)modularity typeclasses as Prop-valued mixins.
 
 ## References
 
-* {cite "stern2009"}[Manfred Stern, _Semimodular lattices. Theory and applications_]
-* [Wikipedia, Modular Lattice](https://en.wikipedia.org/wiki/Modular_lattice)
+* {cite "stern2009"}[M. Stern, _Semimodular lattices. Theory and applications_]
+* [Wikipedia: Modular lattice](https://en.wikipedia.org/wiki/Modular_lattice)
 
 ## TODO
 

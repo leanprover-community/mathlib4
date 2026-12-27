@@ -36,7 +36,7 @@ to monoid objects.
 
 ## References
 
-See {url}`https://stacks.math.columbia.edu/tag/0FFL`.
+* [Stacks: Tag 0FFL](https://stacks.math.columbia.edu/tag/0FFL)
 -/
 
 @[expose] public section

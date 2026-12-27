@@ -28,7 +28,7 @@ category of simplicial sets in such a way that morphisms in
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, _Homotopical algebra_, II §1]
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_], §II.1
 -/
 
 @[expose] public section

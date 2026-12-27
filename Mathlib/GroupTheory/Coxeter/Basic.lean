@@ -61,7 +61,7 @@ reflections unless necessary; instead, we state our results in terms of `B` wher
 
 ## References
 
-* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_] chapter IV
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_], Chapter IV
   pages 4--5, 13--15
 * [J. Baez, _Coxeter and Dynkin Diagrams_](https://math.ucr.edu/home/baez/twf_dynkin.pdf)
 

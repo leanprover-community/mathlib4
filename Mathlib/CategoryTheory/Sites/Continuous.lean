@@ -43,7 +43,7 @@ category).
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/00WU
+* [Stacks: Continuous functors](https://stacks.math.columbia.edu/tag/00WU)
 -/
 
 @[expose] public section

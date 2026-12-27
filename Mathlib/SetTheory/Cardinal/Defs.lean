@@ -44,7 +44,7 @@ We define cardinal numbers as a quotient of types under the equivalence relation
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Cardinal_number`
+* [Wikipedia: Cardinal number](https://en.wikipedia.org/wiki/Cardinal_number)
 
 ## Tags
 

@@ -19,8 +19,8 @@ which is defined in the file `Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.le
 ## References
 
 * {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
-* {url}`https://ncatlab.org/nlab/show/dense+sub-site`
-* {url}`https://ncatlab.org/nlab/show/comparison+lemma`
+* [nLab: Dense sub-site](https://ncatlab.org/nlab/show/dense+sub-site)
+* [nLab: Comparison lemma](https://ncatlab.org/nlab/show/comparison+lemma)
 -/
 
 public section

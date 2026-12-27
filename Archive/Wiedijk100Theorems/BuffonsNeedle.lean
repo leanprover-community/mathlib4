@@ -60,7 +60,7 @@ then use it to deduce `buffon_short` in the case `l ≤ d`.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Buffon%27s_needle_problem`
+* [Wikipedia: Buffon's needle problem](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem)
 * {url}`https://www.math.leidenuniv.nl/~hfinkeln/seminarium/stelling_van_Buffon.pdf`
 * {url}`https://www.isa-afp.org/entries/Buffons_Needle.html`
 -/

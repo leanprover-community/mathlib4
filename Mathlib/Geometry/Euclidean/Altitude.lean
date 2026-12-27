@@ -24,7 +24,7 @@ This file defines the altitudes of a simplex and their feet.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Altitude_(triangle)`
+* [Wikipedia: Altitude (triangle)](https://en.wikipedia.org/wiki/Altitude_\(triangle\))
 -/
 
 @[expose] public section

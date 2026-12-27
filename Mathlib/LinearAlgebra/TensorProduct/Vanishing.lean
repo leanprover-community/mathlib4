@@ -49,7 +49,7 @@ is injective for every submodule $`M' \subseteq M`.
 
 ## References
 
-* {cite "altman2021term"}[A. Altman, S. Kleiman, _A term of commutative algebra_] (Lemma 8.16)
+* {cite "altman2021term"}[A. Altman, S. Kleiman, _A term of commutative algebra_], Lemma 8.16
 
 ## TODO
 

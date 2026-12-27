@@ -35,7 +35,7 @@ a monoidal structure.
 
 ## References
 
-* [nLab page: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
+* [nLab: Day convolution](https://ncatlab.org/nlab/show/Day+convolution)
 
 ## TODO (@robin-carlier)
 

@@ -23,7 +23,7 @@ for all `n : ℕ`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/Delta-generated+topological+space
+* [nLab: Delta-generated topological space](https://ncatlab.org/nlab/show/Delta-generated+topological+space)
 -/
 
 @[expose] public section

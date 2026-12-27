@@ -46,8 +46,8 @@ This file does not import `MeasureTheory.MeasurableSpace.Basic`, but only `Measu
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Measure_(mathematics)`
-* {url}`https://en.wikipedia.org/wiki/Almost_everywhere`
+* [Wikipedia: Measure (mathematics)](https://en.wikipedia.org/wiki/Measure_\(mathematics\))
+* [Wikipedia: Almost everywhere](https://en.wikipedia.org/wiki/Almost_everywhere)
 
 ## Tags
 

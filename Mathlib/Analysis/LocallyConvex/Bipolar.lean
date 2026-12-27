@@ -23,7 +23,7 @@ import Mathlib.Analysis.Normed.Module.Dual
 
 ## References
 
-* {cite "conway1990"}[Conway, _A course in functional analysis_]
+* {cite "conway1990"}[J. B. Conway, _A course in functional analysis_]
 
 ## Tags
 

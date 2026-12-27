@@ -57,7 +57,7 @@ results for general rings are instead stated about `Ring.inverse`:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Matrix_exponential`
+* [Wikipedia: Matrix exponential](https://en.wikipedia.org/wiki/Matrix_exponential)
 -/
 
 public section

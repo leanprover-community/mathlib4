@@ -41,7 +41,7 @@ The existence of eigenvalues over an algebraically closed field
 ## References
 
 * {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
-* {url}`https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors`
+* [Wikipedia: Eigenvalues and eigenvectors](https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors)
 
 ## Tags
 

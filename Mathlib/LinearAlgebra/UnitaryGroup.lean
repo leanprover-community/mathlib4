@@ -31,7 +31,7 @@ We also define the orthogonal group `Matrix.orthogonalGroup n R`, where `R` is a
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Unitary_group`
+* [Wikipedia: Unitary group](https://en.wikipedia.org/wiki/Unitary_group)
 
 ## Tags
 

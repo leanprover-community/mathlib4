@@ -68,8 +68,8 @@ has some further discussion.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Quadratic_form`
-* {url}`https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms`
+* [Wikipedia: Quadratic form](https://en.wikipedia.org/wiki/Quadratic_form)
+* [Wikipedia: Discriminant § Quadratic forms](https://en.wikipedia.org/wiki/Discriminant#Quadratic_forms)
 * {cite "izhakian2016"}[Z. Izhakian, M. Knebusch, L. Rowen, _Supertropical quadratic forms I_]
 
 ## Tags

@@ -27,7 +27,7 @@ Ext into `M`.  One can, of course, take the collection to simply be the integral
 * {cite "hochsterunpublished"}[M. Hochster, _Local cohomology_]
   {url}`https://dept.math.lsa.umich.edu/~hochster/615W22/lcc.pdf`
 * {cite "hartshorne61"}[R. Hartshorne, _Local cohomology: A seminar given by A. Grothendieck_]
-* {cite "brodmannsharp13"}[M. Brodmann and R. Sharp, _Local cohomology: An algebraic introduction
+* {cite "brodmannsharp13"}[M. P. Brodmann, R. Y. Sharp, _Local cohomology: An algebraic introduction
   with geometric applications_]
 * {cite "iyengaretal07"}[S. B. Iyengar, G. J. Leuschke, A. Leykin, C. Miller, E. Miller, A. K.
   Singh, U. Walther, _Twenty-four hours of local cohomology_]

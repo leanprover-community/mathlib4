@@ -38,7 +38,7 @@ In this file we use the following type variables:
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Bilinear_form`
+* [Wikipedia: Bilinear form](https://en.wikipedia.org/wiki/Bilinear_form)
 
 ## Tags
 

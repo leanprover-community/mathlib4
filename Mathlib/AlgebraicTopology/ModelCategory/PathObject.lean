@@ -33,8 +33,8 @@ in the lemma `PathObject.exists_very_good`.
 
 ## References
 
-* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
-* https://ncatlab.org/nlab/show/path+space+object
+* {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
+* [nLab: Path space object](https://ncatlab.org/nlab/show/path+space+object)
 -/
 
 @[expose] public section

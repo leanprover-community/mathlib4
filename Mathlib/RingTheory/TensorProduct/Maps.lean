@@ -24,7 +24,7 @@ This file provides results about maps between tensor products of `R`-algebras.
 
 ## References
 
-* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_] (§II.4)
+* {cite "Kassel1995"}[C. Kassel, _Quantum Groups_], §II.4
 -/
 
 @[expose] public section
@@ -414,7 +414,7 @@ section
 omit [Algebra S A] [IsScalarTower R S A]
 
 #adaptation_note
-/-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
+/-- After {url}`https://github.com/leanprover-community/mathlib4/pull/45954` (generalization of `AlgEquiv`
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/
@@ -432,7 +432,7 @@ lemma commRight_tmul (s : S) (a : A) : commRight R S A (s ⊗ₜ a) = a ⊗ₜ s
 
 variable {S A} in
 #adaptation_note
-/-- After https://github.com/leanprover-community/mathlib4/pull/45954 (generalization of `AlgEquiv`
+/-- After {url}`https://github.com/leanprover-community/mathlib4/pull/45954` (generalization of `AlgEquiv`
 to nonunital),
 `attribute [-instance] leftHasSMul` is necessary because the `rightAlgebra` instance
 is not compatible with `leftHasSMul`.  -/

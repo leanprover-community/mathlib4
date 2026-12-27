@@ -15,8 +15,8 @@ property of being corner-free.
 
 ## References
 
-* {cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
-* [Wikipedia, _Corners theorem_](https://en.wikipedia.org/wiki/Corners_theorem)
+* {cite "srl_itp"}[Y. Dillies, B. Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
+* [Wikipedia: Corners theorem](https://en.wikipedia.org/wiki/Corners_theorem)
 -/
 
 @[expose] public section
