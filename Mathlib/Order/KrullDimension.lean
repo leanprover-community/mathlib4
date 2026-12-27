@@ -64,7 +64,7 @@ namespace Order
 section definitions
 
 /--
-The **Krull dimension** of a preorder `α` is the supremum of the rightmost index of all relation
+The *Krull dimension* of a preorder `α` is the supremum of the rightmost index of all relation
 series of `α` ordered by `<`. If there is no series `a₀ < a₁ < ... < aₙ` in `α`, then its Krull
 dimension is defined to be negative infinity; if the length of all series `a₀ < a₁ < ... < aₙ` is
 unbounded, its Krull dimension is defined to be positive infinity.
@@ -73,7 +73,7 @@ noncomputable def krullDim (α : Type*) [Preorder α] : WithBot ℕ∞ :=
   ⨆ (p : LTSeries α), p.length
 
 /--
-The **height** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *height* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and ending below or at `a`. In other words, it is
 the largest `n` such that there's a series `a₀ < a₁ < ... < aₙ = a` (or `∞` if there is
 no largest `n`).
@@ -82,7 +82,7 @@ noncomputable def height {α : Type*} [Preorder α] (a : α) : ℕ∞ :=
   ⨆ (p : LTSeries α) (_ : p.last ≤ a), p.length
 
 /--
-The **coheight** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *coheight* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and beginning with `a`. In other words, it is
 the largest `n` such that there's a series `a = a₀ < a₁ < ... < aₙ` (or `∞` if there is
 no largest `n`).
@@ -112,7 +112,7 @@ variable [Preorder α] [Preorder β]
 @[simp] lemma coheight_ofDual (x : αᵒᵈ) : coheight (OrderDual.ofDual x) = height x := rfl
 
 /--
-The **coheight** of an element `a` in a preorder `α` is the supremum of the rightmost index of all
+The *coheight* of an element `a` in a preorder `α` is the supremum of the rightmost index of all
 relation series of `α` ordered by `<` and beginning with `a`.
 
 This is not the definition of `coheight`. The definition of `coheight` is via the `height` in the
@@ -618,7 +618,7 @@ lemma krullDim_nonpos_iff_forall_isMax : krullDim α ≤ 0 ↔ ∀ x : α, IsMax
   simp only [krullDim, iSup_le_iff, isMax_iff_forall_not_lt]
   refine ⟨fun H x y h ↦ (H ⟨1, ![x, y],
     fun i ↦ by obtain rfl := Subsingleton.elim i 0; simpa⟩).not_gt (by simp), ?_⟩
-  rintro H ⟨_ | n, l, h⟩
+  rintro H ⟨- | n, l, h⟩
   · simp
   · cases H (l 0) (l 1) (h 0)
 
@@ -630,7 +630,7 @@ lemma krullDim_le_one_iff : krullDim α ≤ 1 ↔ ∀ x : α, IsMin x ∨ IsMax 
   simp_rw [isMax_iff_forall_not_lt, isMin_iff_forall_not_lt, krullDim, iSup_le_iff]
   contrapose!
   constructor
-  · rintro ⟨⟨_ | _ | n, l, hl⟩, hl'⟩
+  · rintro ⟨⟨- | - | n, l, hl⟩, hl'⟩
     iterate 2 · cases hl'.not_ge (by simp)
     exact ⟨l 1, ⟨l 0, hl 0⟩, l 2, hl 1⟩
   · rintro ⟨x, ⟨y, hxy⟩, z, hzx⟩
