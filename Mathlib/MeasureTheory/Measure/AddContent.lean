@@ -292,7 +292,7 @@ lemma addContent_mono (hC : IsSetSemiring C) (hs : s ∈ C) (ht : t ∈ C)
   have h := sum_addContent_le_of_subset (m := m) hC (I := {s}) ?_ ?_ ht ?_
   · simpa only [sum_singleton] using h
   · rwa [singleton_subset_set_iff]
-  · simp only [coe_singleton, pairwiseDisjoint_singleton]
+  · simp
   · simp [hst]
 
 lemma addContent_le_sum_of_subset_sUnion {m : AddContent G C} (hC : IsSetSemiring C)
@@ -336,13 +336,13 @@ theorem addContent_iUnion_eq_tsum_of_disjoint_of_addContent_iUnion_le {m : AddCo
   refine sum_addContent_le_of_subset hC (I := I.image f) ?_ ?_ hf_Union ?_
   · simp only [coe_image, Set.image_subset_iff]
     refine (subset_preimage_image f I).trans (preimage_mono ?_)
-    rintro i ⟨j, _, rfl⟩
+    rintro i ⟨j, -, rfl⟩
     exact hf j
   · simp only [coe_image]
     intro s hs t ht hst
     rw [Set.mem_image] at hs ht
-    obtain ⟨i, _, rfl⟩ := hs
-    obtain ⟨j, _, rfl⟩ := ht
+    obtain ⟨i, -, rfl⟩ := hs
+    obtain ⟨j, -, rfl⟩ := ht
     have hij : i ≠ j := by intro h_eq; rw [h_eq] at hst; exact hst rfl
     exact hf_disj hij
   · simp only [Finset.mem_image, forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
@@ -528,7 +528,7 @@ def IsSetRing.addContentOfUnion (m : Set α → G) (hC : IsSetRing C) (m_empty :
   empty' := m_empty
   sUnion' I h_ss h_dis h_mem := by
     induction I using Finset.induction with
-    | empty => simp only [Finset.coe_empty, Set.sUnion_empty, Finset.sum_empty, m_empty]
+    | empty => simp [m_empty]
     | insert s I hsI h =>
       rw [Finset.coe_insert] at *
       rw [Set.insert_subset_iff] at h_ss

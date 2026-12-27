@@ -61,12 +61,12 @@ theorem smeval_eq_sum : p.smeval x = p.sum (smulPow x) := (rfl)
 
 @[simp]
 theorem smeval_C : (C r).smeval x = r • x ^ 0 := by
-  simp only [smeval_eq_sum, smulPow, zero_smul, sum_C_index]
+  simp [smeval_eq_sum, smulPow]
 
 @[simp]
 theorem smeval_monomial (n : ℕ) :
     (monomial n r).smeval x = r • x ^ n := by
-  simp only [smeval_eq_sum, smulPow, zero_smul, sum_monomial_index]
+  simp [smeval_eq_sum, smulPow]
 
 theorem eval_eq_smeval : p.eval r = p.smeval r := by
   rw [eval_eq_sum, smeval_eq_sum]
@@ -77,7 +77,7 @@ theorem eval₂_smulOneHom_eq_smeval (R : Type*) [Semiring R] {S : Type*} [Semir
     p.eval₂ RingHom.smulOneHom x = p.smeval x := by
   rw [smeval_eq_sum, eval₂_eq_sum]
   congr 1 with e a
-  simp only [RingHom.smulOneHom_apply, smul_one_mul, smulPow]
+  simp [smulPow]
 
 variable (R)
 
@@ -93,12 +93,12 @@ theorem smeval_one : (1 : R[X]).smeval x = 1 • x ^ 0 := by
 @[simp]
 theorem smeval_X :
     (X : R[X]).smeval x = x ^ 1 := by
-  simp only [smeval_eq_sum, smulPow, zero_smul, sum_X_index, one_smul]
+  simp [smeval_eq_sum, smulPow]
 
 @[simp]
 theorem smeval_X_pow {n : ℕ} :
     (X ^ n : R[X]).smeval x = x ^ n := by
-  simp only [smeval_eq_sum, smulPow, X_pow_eq_monomial, zero_smul, sum_monomial_index, one_smul]
+  simp [smeval_eq_sum, smulPow, X_pow_eq_monomial]
 
 end MulActionWithZero
 

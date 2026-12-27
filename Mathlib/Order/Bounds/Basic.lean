@@ -147,7 +147,7 @@ protected lemma IsCofinalFor.mono_right (htu : t ⊆ u) (hst : IsCofinalFor s t)
 @[to_dual]
 lemma DirectedOn.isCofinalFor_fst_image_prod_snd_image {β : Type*} [Preorder β] {s : Set (α × β)}
     (hs : DirectedOn (· ≤ ·) s) : IsCofinalFor ((Prod.fst '' s) ×ˢ (Prod.snd '' s)) s := by
-  rintro ⟨_, _⟩ ⟨⟨x, hx, rfl⟩, y, hy, rfl⟩
+  rintro ⟨-, -⟩ ⟨⟨x, hx, rfl⟩, y, hy, rfl⟩
   obtain ⟨z, hz, hxz, hyz⟩ := hs _ hx _ hy
   exact ⟨z, hz, hxz.1, hyz.2⟩
 
@@ -655,7 +655,7 @@ end
 
 @[to_dual (attr := simp)]
 theorem isGreatest_singleton : IsGreatest {a} a :=
-  ⟨mem_singleton a, fun _ hx => le_of_eq <| eq_of_mem_singleton hx⟩
+  ⟨mem_singleton_self a, fun _ hx => le_of_eq <| eq_of_mem_singleton hx⟩
 
 @[to_dual (attr := simp)]
 theorem isLUB_singleton : IsLUB {a} a :=
@@ -1179,7 +1179,7 @@ def SemilatticeSup.ofIsLUB [PartialOrder α] (sup : α → α → α)
     SemilatticeSup α where
   sup := sup
   le_sup_left a b := (isLUB_pair a b).1 (mem_insert_self _ _)
-  le_sup_right a b := (isLUB_pair a b).1 (mem_insert_of_mem _ (mem_singleton _))
+  le_sup_right a b := (isLUB_pair a b).1 (mem_insert_of_mem _ (mem_singleton_self _))
   sup_le a b _ hac hbc := (isLUB_pair a b).2 (forall_insert_of_forall (forall_eq.mpr hbc) hac)
 
 /-- An alternative constructor for `Lattice` using `IsLUB` and `IsGLB`. -/

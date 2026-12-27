@@ -255,7 +255,7 @@ theorem prod_prod (s : Set α) (t : Set β) : μ.prod ν (s ×ˢ t) = μ s * ν 
 @[simp]
 theorem _root_.MeasureTheory.measureReal_prod_prod (s : Set α) (t : Set β) :
     (μ.prod ν).real (s ×ˢ t) = μ.real s * ν.real t := by
-  simp only [measureReal_def, prod_prod, ENNReal.toReal_mul]
+  simp [measureReal_def]
 
 @[simp] lemma map_fst_prod : Measure.map Prod.fst (μ.prod ν) = (ν univ) • μ := by
   ext s hs
@@ -602,7 +602,7 @@ theorem prod_eq_generateFrom {μ : Measure α} {ν : Measure β} {C : Set (Set �
     (h3C.prod h3D).ext
       (generateFrom_eq_prod hC hD h3C.isCountablySpanning h3D.isCountablySpanning).symm
       (h2C.prod h2D) ?_
-  rintro _ ⟨s, hs, t, ht, rfl⟩
+  rintro - ⟨s, hs, t, ht, rfl⟩
   have := h3D.sigmaFinite
   rw [h₁ s hs t ht, prod_prod]
 
@@ -781,7 +781,7 @@ theorem prodAssoc_prod [SFinite τ] :
         (sfiniteSeq μ p.1.1).prod ((sfiniteSeq ν p.1.2).prod (sfiniteSeq τ p.2))) := by
     ext s hs
     rw [Measure.sum_apply _ hs, Measure.sum_apply _ hs, ← (Equiv.prodAssoc _ _ _).tsum_eq]
-    simp only [Equiv.prodAssoc_apply]
+    simp
   rw [← sum_sfiniteSeq μ, ← sum_sfiniteSeq ν, ← sum_sfiniteSeq τ, prod_sum, prod_sum,
     map_sum MeasurableEquiv.prodAssoc.measurable.aemeasurable, prod_sum, prod_sum, this]
   congr
@@ -790,7 +790,7 @@ theorem prodAssoc_prod [SFinite τ] :
     isPiSystem_measurableSet isPiSystem_prod ((sfiniteSeq μ i.1.1)).toFiniteSpanningSetsIn
     ((sfiniteSeq ν i.1.2).toFiniteSpanningSetsIn.prod (sfiniteSeq τ i.2).toFiniteSpanningSetsIn)
       ?_).symm
-  rintro s hs _ ⟨t, ht, u, hu, rfl⟩; rw [mem_ofPred_eq] at hs ht hu
+  rintro s hs - ⟨t, ht, u, hu, rfl⟩; rw [mem_ofPred_eq] at hs ht hu
   simp_rw [map_apply (MeasurableEquiv.measurable _) (hs.prod (ht.prod hu)),
     MeasurableEquiv.prodAssoc, MeasurableEquiv.coe_mk, Equiv.prod_assoc_preimage, prod_prod,
     mul_assoc]
@@ -1036,7 +1036,7 @@ theorem lintegral_prod_swap [SFinite μ] [SFinite ν] (f : α × β → ℝ≥0�
     ∫⁻ z, f z.swap ∂ν.prod μ = ∫⁻ z, f z ∂μ.prod ν :=
   measurePreserving_swap.lintegral_comp_emb MeasurableEquiv.prodComm.measurableEmbedding f
 
-/-- **Tonelli's Theorem**: For `ℝ≥0∞`-valued almost everywhere measurable functions on `α × β`,
+/-- *Tonelli's Theorem*: For `ℝ≥0∞`-valued almost everywhere measurable functions on `α × β`,
   the integral of `f` is equal to the iterated integral. -/
 theorem lintegral_prod [SFinite ν] (f : α × β → ℝ≥0∞) (hf : AEMeasurable f (μ.prod ν)) :
     ∫⁻ z, f z ∂μ.prod ν = ∫⁻ x, ∫⁻ y, f (x, y) ∂ν ∂μ := by
@@ -1056,7 +1056,7 @@ theorem lintegral_prod_le (f : α × β → ℝ≥0∞) :
 
 variable [SFinite ν]
 
-/-- **Tonelli's Theorem for set integrals**: For `ℝ≥0∞`-valued almost everywhere measurable
+/-- *Tonelli's Theorem for set integrals*: For `ℝ≥0∞`-valued almost everywhere measurable
 functions on `s ×ˢ t`, the integral of `f` on `s ×ˢ t` is equal to the iterated integral on `s`
 and `t` respectively. -/
 theorem setLIntegral_prod [SFinite μ] {s : Set α} {t : Set β} (f : α × β → ℝ≥0∞)
@@ -1090,13 +1090,13 @@ theorem setLIntegral_prod_symm [SFinite μ] {s : Set α} {t : Set β} (f : α ×
     convert hf
     rw [← Measure.prod_restrict, Measure.prod_swap, Measure.prod_restrict]
 
-/-- The reversed version of **Tonelli's Theorem**. In this version `f` is in curried form, which
+/-- The reversed version of *Tonelli's Theorem*. In this version `f` is in curried form, which
 makes it easier for the elaborator to figure out `f` automatically. -/
 theorem lintegral_lintegral ⦃f : α → β → ℝ≥0∞⦄ (hf : AEMeasurable (uncurry f) (μ.prod ν)) :
     ∫⁻ x, ∫⁻ y, f x y ∂ν ∂μ = ∫⁻ z, f z.1 z.2 ∂μ.prod ν :=
   (lintegral_prod _ hf).symm
 
-/-- The reversed version of **Tonelli's Theorem** (symmetric version). In this version `f` is in
+/-- The reversed version of *Tonelli's Theorem* (symmetric version). In this version `f` is in
 curried form, which makes it easier for the elaborator to figure out `f` automatically. -/
 theorem lintegral_lintegral_symm [SFinite μ] ⦃f : α → β → ℝ≥0∞⦄
     (hf : AEMeasurable (uncurry f) (μ.prod ν)) :

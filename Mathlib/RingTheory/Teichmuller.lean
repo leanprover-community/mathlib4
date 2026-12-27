@@ -33,7 +33,7 @@ noncomputable def teichmullerAux (x : Perfection (R ⧸ I) p) : ℕ → R
 
 theorem teichmullerAux_sModEq (x : Perfection (R ⧸ I) p) (m : ℕ) :
     teichmullerAux x m ≡ teichmullerAux x (m + 1) [SMOD I ^ m] := by
-  obtain _ | m := m
+  obtain - | m := m
   · simp
   symm
   rw [teichmullerAux, pow_succ' p, pow_mul]
@@ -52,7 +52,7 @@ theorem exists_teichmullerFun (x : Perfection (R ⧸ I) p) :
     ∃ y : R, ∀ n, teichmullerAux x n ≡ y [SMOD I ^ n • (⊤ : Ideal R)] :=
   IsPrecomplete.prec' _ (teichmullerCauchy x).property
 
-/-- Given an `I`-adically **pre**complete ring `R`, where `p ∈ I`, this is the underlying function
+/-- Given an `I`-adically *pre*complete ring `R`, where `p ∈ I`, this is the underlying function
 of the Teichmüller map. It is defined as the limit of `p^n`-th powers of arbitrary lifts in `R` of
 the `n`-th component from the perfection of `R ⧸ I`.
 
