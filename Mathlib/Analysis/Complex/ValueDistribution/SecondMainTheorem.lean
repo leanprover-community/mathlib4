@@ -18,6 +18,10 @@ present, it collects material that will be used in the proof.
 See Section VI.4 of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a
 detailed discussion. A full formalized proof of the second main theorem is available at
 {url}`https://github.com/kebekus/ProjectVD`
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 public section

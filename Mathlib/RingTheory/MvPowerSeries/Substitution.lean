@@ -57,6 +57,10 @@ as it is discrete.
 * `MvPowerSeries.IsNilpotent_subst` asserts that the constant coefficient
   of a legit substitution is nilpotent; prove that the converse holds when
   the kernel of `algebraMap R S` is a nil ideal.
+
+## References
+
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
 -/
 
 @[expose] public section

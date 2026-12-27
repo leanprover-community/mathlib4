@@ -28,6 +28,10 @@ In this file, we define and prove results about the Dedekind zeta function of a 
 ## TODO
 
 Generalize the construction of the Dedekind zeta function.
+
+## References
+
+* {cite "marcus1977number"}[D. Marcus, _Number Fields_]
 -/
 
 @[expose] public section

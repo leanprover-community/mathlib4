@@ -26,7 +26,7 @@ This statement directly applies to the cases when the codomain is a (semi)normed
 or, more generally, has a topology defined by a family of seminorms.
 
 Our proof follows {cite "beals2004"}[Richard Beals' _Analysis, an introduction_], §7D.
-The original proof, due to [Bernstein](bernstein1912) in 1912, is probabilistic,
+The original proof, due to {cite "bernstein1912"}[Bernstein] in 1912, is probabilistic,
 and relies on Bernoulli's theorem,
 which gives bounds for how quickly the observed frequencies in a
 Bernoulli trial approach the underlying probability.
@@ -50,6 +50,12 @@ but can also be given a probabilistic account.
 
 This result proves Weierstrass' theorem that polynomials are dense in `C([0,1], ℝ)`,
 although we defer an abstract statement of this until later.
+
+## References
+
+* {cite "beals2004"}[R. Beals, _Analysis. An introduction_]
+* {cite "bernstein1912"}[S. Bernstein, _Démonstration du théorème de Weierstrass fondée sur le
+  calcul des probabilités_]
 -/
 
 @[expose] public section

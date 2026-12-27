@@ -81,6 +81,7 @@ to compute some kernels.
 ## References
 
 * {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_]
+* {cite "Grillet-1969b"}[P.-A. Grillet, _The tensor product of commutative semigroups_]
 -/
 
 @[expose] public section

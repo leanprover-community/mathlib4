@@ -29,6 +29,10 @@ In the file `Mathlib/CategoryTheory/Monad/Adjunction.lean`, we prove that in fac
 an isomorphism `L ⋙ R ≅ 𝟭 C`, then the unit is an isomorphism, and similarly for the counit.
 See `CategoryTheory.Adjunction.isIso_unit_of_iso` and
 `CategoryTheory.Adjunction.isIso_counit_of_iso`.
+
+## References
+
+* {cite "riehl2017"}[E. Riehl, _Category Theory in Context_]
 -/
 
 @[expose] public section

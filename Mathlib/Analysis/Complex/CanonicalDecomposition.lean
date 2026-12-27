@@ -26,6 +26,10 @@ poles on the boundary of the ball into account.
 
 See Page 160f of {cite "lang1987"}[Lang, _Introduction to Complex Hyperbolic Spaces_] for a detailed
 discussion.
+
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
 -/
 
 @[expose] public section

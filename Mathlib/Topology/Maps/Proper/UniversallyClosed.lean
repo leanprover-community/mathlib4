@@ -11,6 +11,10 @@ public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # A map is proper iff it is continuous and universally closed
+
+## References
+
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 public section

@@ -27,6 +27,11 @@ called “Fundamental Inequality”.
 * Once we have FTC, prove an inequality for a function satisfying `‖f' x‖ ≤ K x * ‖f x‖ + ε`,
   or more generally `liminf_{y→x+0} (f y - f x)/(y - x) ≤ K x * f x + ε` with any sign
   of `K x` and `f x`.
+
+## References
+
+* {cite "HubbardWest-ode"}[J. H. Hubbard, B. H. West, _Differential Equations: A Dynamical Systems
+  Approach_]
 -/
 
 @[expose] public section

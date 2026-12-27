@@ -22,6 +22,10 @@ carrying a uniformly locally doubling measure.
   {cite "cassels1950"}[J.W.S. Cassels, _Some metrical theorems in Diophantine approximation. I_].
 * `blimsup_thickening_mul_ae_eq`: a variant of `blimsup_cthickening_mul_ae_eq` for thickenings
   rather than closed thickenings.
+
+## References
+
+* {cite "cassels1950"}[J. W. S. Cassels, _Some metrical theorems in Diophantine approximation. I_]
 -/
 
 public section

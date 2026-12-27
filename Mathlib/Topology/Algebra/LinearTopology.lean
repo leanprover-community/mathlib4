@@ -75,6 +75,11 @@ n° 3.
   This makes `IsLinearTopology.mk_of_hasBasis` un-applicable to `TwoSidedIdeal` (and probably other
   types), thus we provide `IsLinearTopology.mk_of_hasBasis'` as an alternative not relying on
   typeclass inference.
+
+## References
+
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
+* {cite "kaplansky_topological_1947"}[I. Kaplansky, _Topological Rings_]
 -/
 
 public section

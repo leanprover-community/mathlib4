@@ -9,6 +9,10 @@ public import Mathlib.LinearAlgebra.RootSystem.Finite.G2
 
 /-!
 # Supporting lemmas for Geck's construction of a Lie algebra associated to a root system
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
 -/
 
 public section

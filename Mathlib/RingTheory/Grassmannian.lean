@@ -50,6 +50,11 @@ to `G(n - k, V; F)` and also to `G(k, V →ₗ[F] F; F)`, where `n` is the dimen
   will correspond to an affine open chart in the Grassmannian.
 * Grassmannians for schemes and quasi-coherent sheaf of modules.
 * Representability of `Module.Grassmannian.functor R M k`.
+
+## References
+
+* {cite "grothendieck-1971"}[A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I. Le
+  langage des schémas_]
 -/
 
 public section

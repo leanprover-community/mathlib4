@@ -25,6 +25,10 @@ and define some algebraic structures on it.
 The canonical way of writing an element `r` of `R` in `QuadraticAlgebra R a b` is
 `QuadraticAlgebra.C r` (or `algebraMap R _ r` when `R` is a commutative ring), rather than `⟨r, 0⟩`.
 
+## References
+
+* {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_]
+
 ## Tags
 
 Quadratic algebra, quadratic extension

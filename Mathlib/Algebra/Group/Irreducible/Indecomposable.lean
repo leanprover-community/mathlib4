@@ -12,6 +12,10 @@ import Mathlib.Algebra.Order.Group.Defs
 
 /-!
 # Indecomposable elements of monoids
+
+## References
+
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_]
 -/
 
 @[expose] public section

@@ -20,6 +20,10 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 * `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
   all of these express that some object is finitely generated _as an algebra_ over some base ring.
+
+## References
+
+* {cite "orzech1971"}[M. Orzech, _Onto endomorphisms are isomorphisms_]
 -/
 
 @[expose] public section

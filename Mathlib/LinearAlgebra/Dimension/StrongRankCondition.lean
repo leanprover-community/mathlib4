@@ -41,6 +41,11 @@ For modules over rings with invariant basis number
 
 * `Algebra.IsQuadraticExtension`: An extension of rings `R ⊆ S` is quadratic if `S` is a
   free `R`-algebra of rank `2`.
+
+## References
+
+* {cite "lazarus1973"}[M. Lazarus, _Les familles libres maximales d'un module ont-elles le meme
+  cardinal?_]
 -/
 
 @[expose] public section

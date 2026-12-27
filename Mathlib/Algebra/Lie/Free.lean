@@ -44,6 +44,10 @@ However with this definition there does not seem to be an easy proof that the re
 property holds, and I don't know of a proof that avoids invoking the Poincaré–Birkhoff–Witt theorem.
 A related MathOverflow question is [this one](https://mathoverflow.net/questions/396680/).
 
+## References
+
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+
 ## Tags
 
 lie algebra, free algebra, non-unital, non-associative, universal property, forgetful functor,

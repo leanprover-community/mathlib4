@@ -138,6 +138,10 @@ results in a two-sided derivatives for `x ∈ Set.Ioo a b` and one-sided derivat
 Other instances could be added when needed (in that case, one also needs to add instances for
 `Filter.IsMeasurablyGenerated` and `Filter.TendstoIxxClass`).
 
+## References
+
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
+
 ## Tags
 
 integral, fundamental theorem of calculus, FTC-1, FTC-2
