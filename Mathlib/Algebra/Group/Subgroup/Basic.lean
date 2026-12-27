@@ -37,6 +37,9 @@ Definitions in the file:
 * `Subgroup.prod H K` : the product of subgroups `H`, `K` of groups `G`, `N` respectively, `H × K`
   is a subgroup of `G × N`
 
+* `Subgroup.normalPeriods f` : the largest normal subgroup under which the function `f : G → α` is
+  invariant
+
 ## Implementation notes
 
 Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined as
@@ -842,6 +845,34 @@ theorem normalCore_eq_iInf_comap_conj (H : Subgroup G) :
     H.normalCore = ⨅ g : G, H.comap (MulAut.conj g) := by
   rw [← (Equiv.inv G).iInf_comp, normalCore_eq_iInf_map_conj]
   simp [MulAut.inv_def, map_equiv_eq_comap_symm]
+
+variable {α : Type*} {f : G → α} {x : G}
+
+/-- The normal subgroup of normal periods of a function `f`:  on a group, i.e. `x` belongs to it
+iff `f (a * x * b) = f (a * b)` for all `a` and `b`. -/
+@[to_additive
+/-- The normal subgroup of normal periods of a function `f`:  on a group, i.e. `x` belongs to it
+iff `f (a + x + b) = f (a + b)` for all `a` and `b`. -/]
+def normalPeriods {α : Type*} (f : G → α) : Subgroup G where
+  carrier := {x | ∀ a b, f (a * x * b) = f (a * b)}
+  one_mem' := by simp
+  mul_mem' {x y} hx hy a b := by rw [← mul_assoc, hy, hx]
+  inv_mem' {x} hx a b := by simpa using (hx (a * x⁻¹) b).symm
+
+@[to_additive]
+lemma mem_normalPeriods : x ∈ normalPeriods f ↔ ∀ a b, f (a * x * b) = f (a * b) := .rfl
+
+@[to_additive]
+instance normal_normalPeriods : (normalPeriods f).Normal where
+  conj_mem x hx y a b := by simpa [mul_assoc] using hx (a * y) (y⁻¹ * b)
+
+@[to_additive]
+lemma map_mul_eq_left_of_mem_normalPeriods (hx : x ∈ normalPeriods f) (a : G) :
+    f (a * x) = f a := by simpa using hx a 1
+
+@[to_additive]
+lemma map_mul_eq_right_of_mem_normalPeriods (hx : x ∈ normalPeriods f) (b : G) :
+    f (x * b) = f b := by simpa using hx 1 b
 
 end Subgroup
 
