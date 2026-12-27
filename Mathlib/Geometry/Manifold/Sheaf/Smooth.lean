@@ -11,8 +11,6 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Sheaves.Functors
 
-import Mathlib.Algebra.Category.Ring.Colimits
-
 /-! # The sheaf of smooth functions on a manifold
 
 The sheaf of `𝕜`-smooth functions from a manifold `M` to a manifold `N` can be defined as a sheaf of

@@ -12,9 +12,7 @@ public meta import Mathlib.Tactic.NormNum.Basic
 public import Mathlib.LinearAlgebra.Matrix.Echelon.Decomposition  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Determinant.Echelon.Reflection  -- shake: keep (Qq dependency)
 public import Mathlib.Tactic.Echelon.Bareiss
-public import Mathlib.Tactic.Echelon.Cert
 public import Mathlib.Tactic.Matrix.Swaps  -- shake: keep (Qq dependency)
-public import Mathlib.Tactic.NormNum.Basic
 
 /-!
 # Determinants of matrix literals by echelon decomposition

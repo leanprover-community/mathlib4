@@ -8,8 +8,6 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Order.Interval.Set.OrderEmbedding
 
-import Mathlib.Order.SetNotation
-
 /-!
 # Order-connected sets
 

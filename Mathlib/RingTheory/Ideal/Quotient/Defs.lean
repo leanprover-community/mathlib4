@@ -59,7 +59,7 @@ protected def ringCon (I : Ideal R) [I.IsTwoSided] : RingCon R where
     rw [Submodule.quotientRel_def] at h₁ h₂ ⊢
     exact mul_sub_mul_mem I h₁ h₂
 
-/-- **Quotient ring**: the quotient of a ring by a two-sided ideal is a ring. -/
+/-- *Quotient ring*: the quotient of a ring by a two-sided ideal is a ring. -/
 @[wikidata Q619436]
 instance ring (I : Ideal R) [I.IsTwoSided] : Ring (R ⧸ I) :=
   inferInstanceAs <| Ring (Quotient.ringCon I).Quotient
@@ -161,7 +161,7 @@ theorem lift_surjective_of_surjective {f : R →+* S} (H : ∀ a : R, a ∈ I �
   intro y
   obtain ⟨x, rfl⟩ := hf y
   use Ideal.Quotient.mk I x
-  simp only [Ideal.Quotient.lift_mk]
+  simp
 
 variable {S T U : Ideal R} [S.IsTwoSided] [T.IsTwoSided] [U.IsTwoSided]
 

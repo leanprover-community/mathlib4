@@ -81,7 +81,7 @@ lemma isSemisimple_restrict_iff (p) (hp : p ∈ invtSubmodule f) :
     IsSemisimple (LinearMap.restrict f hp) ↔
     ∀ q ∈ f.invtSubmodule, q ≤ p → ∃ r ≤ p, r ∈ f.invtSubmodule ∧ Disjoint q r ∧ q ⊔ r = p := by
   let e : Submodule R[X] (AEval' (f.restrict hp)) ≃o Iic (AEval.mapSubmodule R M f ⟨p, hp⟩) :=
-    (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp).trans
+    (Submodule.orderIsoMapComap <| AEval.restrictEquivMapSubmodule f p hp).trans
       (Submodule.mapIic _)
   simp_rw [IsSemisimple, isSemisimpleModule_iff, e.complementedLattice_iff, disjoint_iff,
     ← (OrderIso.Iic _ _).complementedLattice_iff, Iic.complementedLattice_iff, Subtype.forall,
@@ -130,12 +130,10 @@ protected lemma _root_.LinearEquiv.isSemisimple_iff {M₂ : Type*} [AddCommGroup
 lemma eq_zero_of_isNilpotent_isSemisimple (hn : IsNilpotent f) (hs : f.IsSemisimple) : f = 0 := by
   have ⟨n, h0⟩ := hn
   rw [← aeval_X (R := R) f]; rw [← aeval_X_pow (R := R) f] at h0
-  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
-  -- anymore
-  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
+  rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker,
+    ← AEval.annihilator_eq_ker_aeval (M := M) f] at h0 ⊢
   exact hs.annihilator_isRadical _ _ ⟨n, h0⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
     (hn : IsNilpotent f) (hs : IsFinitelySemisimple f) : f = 0 := by
   have (p) (hp₁ : p ∈ f.invtSubmodule) (hp₂ : Module.Finite R p) : f.restrict hp₁ = 0 := by
@@ -156,8 +154,7 @@ lemma eq_zero_of_isNilpotent_of_isFinitelySemisimple
     let g : ℕ → M := fun i ↦ (f ^ i) x
     have hg : {(f ^ i) x | (i : ℕ) (_ : i ≤ k)} = g '' Iic k := by ext; simp [g]
     exact Module.Finite.span_of_finite _ <| hg ▸ toFinite (g '' Iic k)
-  simpa [LinearMap.restrict_apply, Subtype.ext_iff] using
-    congr($(this p hp₁ hp₂) ⟨x, Submodule.subset_span ⟨0, k.zero_le, rfl⟩⟩)
+  exact congr($(this p hp₁ hp₂) ⟨x, Submodule.subset_span ⟨0, k.zero_le, rfl⟩⟩)
 
 @[simp]
 lemma isSemisimple_sub_algebraMap_iff {μ : R} :
@@ -172,7 +169,7 @@ lemma IsSemisimple.restrict {p : Submodule R M} (hp : p ∈ f.invtSubmodule) (hf
   rw [IsSemisimple] at hf ⊢
   let e : Submodule R[X] (AEval' (LinearMap.restrict f hp)) ≃o
       Iic (AEval.mapSubmodule R M f ⟨p, hp⟩) :=
-    (Submodule.orderIsoMapComap <| AEval.restrict_equiv_mapSubmodule f p hp).trans <|
+    (Submodule.orderIsoMapComap <| AEval.restrictEquivMapSubmodule f p hp).trans <|
       Submodule.mapIic _
   exact (isSemisimpleModule_iff ..).mpr (e.complementedLattice_iff.mpr inferInstance)
 
@@ -222,9 +219,7 @@ lemma IsSemisimple_smul (t : K) (h : f.IsSemisimple) :
 
 theorem isSemisimple_of_squarefree_aeval_eq_zero {p : K[X]}
     (hp : Squarefree p) (hpf : aeval f p = 0) : f.IsSemisimple := by
-  -- TODO: this can be a `rw` as soon as `RingHomClass.toRingHom` is not an automatic coercion
-  -- anymore
-  erw [← RingHom.coe_coe, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M),
+  rw [← AlgHom.coe_toRingHom, ← RingHom.mem_ker, ← AEval.annihilator_eq_ker_aeval (M := M),
     mem_annihilator, ← IsTorsionBy, ← isTorsionBySet_singleton_iff,
     isTorsionBySet_iff_is_torsion_by_span] at hpf
   let R := K[X] ⧸ Ideal.span {p}
@@ -300,8 +295,8 @@ theorem IsSemisimple.of_mem_adjoin_pair {a : End K M} (ha : a ∈ K[f, g]) :
   · rintro ⟨p⟩; exact p.induction_on (fun k ↦ by simp [R, commute_algebraMap_left])
       (fun p q hp hq ↦ by simpa [R] using! hp.add_left hq)
       fun n k ↦ by simpa [R, pow_succ, ← mul_assoc _ _ X] using! (·.mul_left comm)
-  · simpa only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, eval₂AlgHom_apply,
-      eval₂_map, AlgHom.comp_algebraMap_of_tower] using! minpoly.aeval K g
+  · simpa only [RingHom.mem_ker, AlgHom.coe_toRingHom, eval₂AlgHom_apply, eval₂_map,
+      AlgHom.comp_algebraMap_of_tower] using! minpoly.aeval K g
   have : K[f, g] ≤ φ.range := adjoin_le fun x ↦ by
     rintro (hx | hx) <;> rw [hx]
     · exact ⟨AdjoinRoot.of _ (AdjoinRoot.root _), (eval₂_C _ _).trans (aeval_X f)⟩

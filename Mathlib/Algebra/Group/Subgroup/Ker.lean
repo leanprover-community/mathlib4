@@ -83,6 +83,10 @@ theorem mem_range' {f : G →* N} {y : N} : y ∈ f.range ↔ y ∈ Set.range �
 @[to_additive]
 theorem range_eq_map (f : G →* N) : f.range = (⊤ : Subgroup G).map f := by ext; simp
 
+@[to_additive (attr := simp)]
+theorem range_id : (id G).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
+
 /-- The image of `⊤` under a group homomorphism equals its range. -/
 @[to_additive]
 theorem _root_.Subgroup.map_top (f : G →* N) : (⊤ : Subgroup G).map f = f.range :=
@@ -372,7 +376,7 @@ theorem ker_inr : (inr M G).ker = ⊥ := by
 
 @[to_additive]
 theorem range_le_ker_iff (f : G →* G') (g : G' →* M) : f.range ≤ g.ker ↔ g.comp f = 1 :=
-  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h _ ⟨y, rfl⟩; congrm $h y⟩
+  ⟨fun h => ext fun x => h ⟨x, rfl⟩, by rintro h - ⟨y, rfl⟩; congrm $h y⟩
 
 @[to_additive]
 instance (priority := 100) normal_ker (f : G →* M) : f.ker.Normal :=

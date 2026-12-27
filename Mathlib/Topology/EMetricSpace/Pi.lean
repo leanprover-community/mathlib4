@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Topology.EMetricSpace.Basic
 
-import Mathlib.Topology.UniformSpace.Pi
-
 /-!
 # Indexed product of extended metric spaces
 -/

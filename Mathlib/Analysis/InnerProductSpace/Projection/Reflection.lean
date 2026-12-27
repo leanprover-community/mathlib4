@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 
-import Mathlib.Analysis.Normed.Group.RadialFunction
-
 /-!
 # Reflection
 
@@ -57,7 +55,7 @@ def reflection : E ≃ₗᵢ[𝕜] E :=
       convert norm_sub_eq_norm_add this
       · dsimp [reflectionLinearEquiv, v, w]
         abel
-      · simp only [v, add_sub_cancel] }
+      · simp [v] }
 
 variable {K}
 

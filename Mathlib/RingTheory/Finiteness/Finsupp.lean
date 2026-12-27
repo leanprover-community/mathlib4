@@ -148,7 +148,7 @@ theorem fg_ker_comp (f : M →ₗ[R] N) (g : N →ₗ[R] P)
   · rwa [inf_of_le_right (show (LinearMap.ker f) ≤
       (LinearMap.ker g).comap f from comap_mono bot_le)]
 
-/-- If $M → N → P → 0$ is exact and $M$ and $P$ are finitely generated then so is $N$.
+/-- If `M → N → P → 0` is exact and `M` and `P` are finitely generated then so is `N`.
 
 This is the `Module.Finite` version of `Submodule.fg_of_fg_map_of_fg_inf_ker`. -/
 @[stacks 0519 "(1)"]
