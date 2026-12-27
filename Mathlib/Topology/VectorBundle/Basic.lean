@@ -20,9 +20,9 @@ topological vector space over `R`.
 To have a vector bundle structure on `Bundle.TotalSpace F E`, one should additionally have the
 following properties:
 
-* The bundle trivializations in the trivialization atlas should be continuous linear equivs in the
-  fibers;
-* For any two trivializations `e`, `e'` in the atlas the transition function considered as a map
+* The preferred bundle trivializations `trivializationAt F E b` should be continuous linear equivs
+  in the fibers;
+* For any two preferred trivializations `e`, `e'` the transition function considered as a map
   from `B` into `F →L[R] F` is continuous on `e.baseSet ∩ e'.baseSet` with respect to the operator
   norm topology on `F →L[R] F`.
 
@@ -570,19 +570,17 @@ which the partial equivalences are also open partial homeomorphisms and hence ve
 trivializations. The topology on the fibers is induced from the one on the total space.
 
 The field `exists_coordChange` is stated as an existential statement (instead of 3 separate
-fields), since it depends on propositional information (namely `e e' ∈ pretrivializationAtlas`).
-This makes it inconvenient to explicitly define a `coordChange` function when constructing a
-`VectorPrebundle`.
+fields). This makes it inconvenient to explicitly define a `coordChange` function when constructing
+a `VectorPrebundle`.
 -/
 structure VectorPrebundle where
-  pretrivializationAtlas : Set (Pretrivialization F (π F E))
-  pretrivialization_linear' : ∀ e, e ∈ pretrivializationAtlas → e.IsLinear R
   pretrivializationAt : B → Pretrivialization F (π F E)
+  pretrivialization_linear' : ∀ b : B, (pretrivializationAt b).IsLinear R
   mem_base_pretrivializationAt : ∀ x : B, x ∈ (pretrivializationAt x).baseSet
-  pretrivialization_mem_atlas : ∀ x : B, pretrivializationAt x ∈ pretrivializationAtlas
-  exists_coordChange : ∀ e ∈ pretrivializationAtlas, ∀ e' ∈ pretrivializationAtlas,
-    ∃ f : B → F →L[R] F, ContinuousOn f (e.baseSet ∩ e'.baseSet) ∧
-      ∀ b ∈ e.baseSet ∩ e'.baseSet, ∀ v : F, f b v = (e' ⟨b, e.symm b v⟩).2
+  exists_coordChange : ∀ b₀ b₁ : B, ∃ f : B → F →L[R] F,
+    ContinuousOn f ((pretrivializationAt b₀).baseSet ∩ (pretrivializationAt b₁).baseSet) ∧
+      ∀ b ∈ (pretrivializationAt b₀).baseSet ∩ (pretrivializationAt b₁).baseSet, ∀ v : F,
+        f b v = (pretrivializationAt b₁ ⟨b, (pretrivializationAt b₀).symm b v⟩).2
   totalSpaceMk_isInducing : ∀ b : B, IsInducing (pretrivializationAt b ∘ .mk b)
 
 namespace VectorPrebundle
@@ -591,63 +589,91 @@ variable {R E F}
 
 /-- A randomly chosen coordinate change on a `VectorPrebundle`, given by
   the field `exists_coordChange`. -/
-def coordChange (a : VectorPrebundle R F E) {e e' : Pretrivialization F (π F E)}
-    (he : e ∈ a.pretrivializationAtlas) (he' : e' ∈ a.pretrivializationAtlas) (b : B) : F →L[R] F :=
-  Classical.choose (a.exists_coordChange e he e' he') b
+def coordChange (a : VectorPrebundle R F E) (b₀ b₁ b : B) : F →L[R] F :=
+  Classical.choose (a.exists_coordChange b₀ b₁) b
 
-theorem continuousOn_coordChange (a : VectorPrebundle R F E) {e e' : Pretrivialization F (π F E)}
-    (he : e ∈ a.pretrivializationAtlas) (he' : e' ∈ a.pretrivializationAtlas) :
-    ContinuousOn (a.coordChange he he') (e.baseSet ∩ e'.baseSet) :=
-  (Classical.choose_spec (a.exists_coordChange e he e' he')).1
+theorem continuousOn_coordChange (a : VectorPrebundle R F E) (b₀ b₁ : B) :
+    ContinuousOn (a.coordChange b₀ b₁)
+      ((a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) :=
+  (Classical.choose_spec (a.exists_coordChange b₀ b₁)).1
 
-theorem coordChange_apply (a : VectorPrebundle R F E) {e e' : Pretrivialization F (π F E)}
-    (he : e ∈ a.pretrivializationAtlas) (he' : e' ∈ a.pretrivializationAtlas) {b : B}
-    (hb : b ∈ e.baseSet ∩ e'.baseSet) (v : F) :
-    a.coordChange he he' b v = (e' ⟨b, e.symm b v⟩).2 :=
-  (Classical.choose_spec (a.exists_coordChange e he e' he')).2 b hb v
+theorem coordChange_apply (a : VectorPrebundle R F E) {b₀ b₁ b : B}
+    (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
+    a.coordChange b₀ b₁ b v =
+      (a.pretrivializationAt b₁ ⟨b, (a.pretrivializationAt b₀).symm b v⟩).2 :=
+  (Classical.choose_spec (a.exists_coordChange b₀ b₁)).2 b hb v
 
-theorem mk_coordChange (a : VectorPrebundle R F E) {e e' : Pretrivialization F (π F E)}
-    (he : e ∈ a.pretrivializationAtlas) (he' : e' ∈ a.pretrivializationAtlas) {b : B}
-    (hb : b ∈ e.baseSet ∩ e'.baseSet) (v : F) :
-    (b, a.coordChange he he' b v) = e' ⟨b, e.symm b v⟩ := by
+theorem mk_coordChange (a : VectorPrebundle R F E) {b₀ b₁ b : B}
+    (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
+    (b, a.coordChange b₀ b₁ b v) =
+      a.pretrivializationAt b₁ ⟨b, (a.pretrivializationAt b₀).symm b v⟩ := by
   ext
-  · rw [e.mk_symm hb.1 v, e'.coe_fst', e.proj_symm_apply' hb.1]
-    rw [e.proj_symm_apply' hb.1]
+  · rw [Pretrivialization.mk_symm _ hb.1 v, Pretrivialization.coe_fst',
+      Pretrivialization.proj_symm_apply' _ hb.1]
+    rw [Pretrivialization.proj_symm_apply' _ hb.1]
     exact hb.2
-  · exact a.coordChange_apply he he' hb v
+  · exact a.coordChange_apply hb v
 
 /-- Natural identification of `VectorPrebundle` as a `FiberPrebundle`. -/
 def toFiberPrebundle (a : VectorPrebundle R F E) : FiberPrebundle F E :=
   { a with
-    continuous_trivChange := fun e he e' he' ↦ by
-      have : ContinuousOn (fun x : B × F ↦ a.coordChange he' he x.1 x.2)
-          ((e'.baseSet ∩ e.baseSet) ×ˢ univ) :=
+    continuous_trivChange := fun b₀ b₁ ↦ by
+      have : ContinuousOn (fun x : B × F ↦ a.coordChange b₁ b₀ x.1 x.2)
+          (((a.pretrivializationAt b₁).baseSet ∩ (a.pretrivializationAt b₀).baseSet) ×ˢ univ) :=
         isBoundedBilinearMap_apply.continuous.comp_continuousOn
-          ((a.continuousOn_coordChange he' he).prodMap continuousOn_id)
-      rw [e.target_inter_preimage_symm_source_eq e', inter_comm]
+          ((a.continuousOn_coordChange b₁ b₀).prodMap continuousOn_id)
+      rw [Pretrivialization.target_inter_preimage_symm_source_eq, inter_comm]
       refine (continuousOn_fst.prodMk this).congr ?_
       rintro ⟨b, f⟩ ⟨hb, -⟩
       dsimp only [Function.comp_def, Prod.map]
-      rw [a.mk_coordChange _ _ hb, e'.mk_symm hb.1] }
+      rw [a.mk_coordChange hb, Pretrivialization.mk_symm _ hb.1] }
 
 /-- Topology on the total space that will make the prebundle into a bundle. -/
 @[instance_reducible]
 def totalSpaceTopology (a : VectorPrebundle R F E) : TopologicalSpace (TotalSpace F E) :=
   a.toFiberPrebundle.totalSpaceTopology
 
-/-- Promotion from a `Pretrivialization` in the `pretrivializationAtlas` of a
-`VectorPrebundle` to a `Trivialization`. -/
+/-- Promotion from the `Pretrivialization` `a.pretrivializationAt b` of a `VectorPrebundle`
+to a `Trivialization`. -/
+protected def trivializationAt (a : VectorPrebundle R F E) (b : B) :
+    @Trivialization B F _ _ _ a.totalSpaceTopology (π F E) :=
+  a.toFiberPrebundle.trivializationAt b
+
+theorem linear_trivializationAt (a : VectorPrebundle R F E) (b : B) :
+    letI := a.totalSpaceTopology
+    (a.trivializationAt b).IsLinear R :=
+  letI := a.totalSpaceTopology
+  { linear := (a.pretrivialization_linear' b).linear }
+
+/-- The set of all pretrivializations `a.pretrivializationAt b`. -/
+@[deprecated "Use the family of pretrivializations `a.pretrivializationAt` instead."
+  (since := "2026-12-27")]
+def pretrivializationAtlas (a : VectorPrebundle R F E) : Set (Pretrivialization F (π F E)) :=
+  range a.pretrivializationAt
+
+@[deprecated "Use the family of pretrivializations `a.pretrivializationAt` instead."
+  (since := "2026-12-27")]
+theorem pretrivialization_mem_atlas (a : VectorPrebundle R F E) (b : B) :
+    a.pretrivializationAt b ∈ a.pretrivializationAtlas :=
+  mem_range_self b
+
+/-- Promotion from a `Pretrivialization` to a `Trivialization`. -/
+@[deprecated "Use `VectorPrebundle.trivializationAt` or `FiberPrebundle.toTrivialization`."
+  (since := "2026-12-27")]
 def trivializationOfMemPretrivializationAtlas (a : VectorPrebundle R F E)
     {e : Pretrivialization F (π F E)} (he : e ∈ a.pretrivializationAtlas) :
     @Trivialization B F _ _ _ a.totalSpaceTopology (π F E) :=
   a.toFiberPrebundle.trivializationOfMemPretrivializationAtlas he
 
+@[deprecated "Use `VectorPrebundle.linear_trivializationAt`." (since := "2026-12-27")]
 theorem linear_trivializationOfMemPretrivializationAtlas (a : VectorPrebundle R F E)
     {e : Pretrivialization F (π F E)} (he : e ∈ a.pretrivializationAtlas) :
     letI := a.totalSpaceTopology
     Trivialization.IsLinear R (trivializationOfMemPretrivializationAtlas a he) :=
   letI := a.totalSpaceTopology
-  { linear := (a.pretrivialization_linear' e he).linear }
+  { linear := by
+      obtain ⟨b, rfl⟩ := he
+      exact (a.pretrivialization_linear' b).linear }
 
 variable (a : VectorPrebundle R F E)
 
@@ -680,17 +706,14 @@ establishes that for the topology constructed on the sigma-type using
 "trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
 theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle :=
   letI := a.totalSpaceTopology; letI := a.toFiberBundle
-  { trivialization_linear' b :=
-      a.linear_trivializationOfMemPretrivializationAtlas (a.pretrivialization_mem_atlas b)
+  { trivialization_linear' := a.linear_trivializationAt
     continuousOn_coordChange' b₀ b₁ := by
-      have he := a.pretrivialization_mem_atlas b₀
-      have he' := a.pretrivialization_mem_atlas b₁
-      refine (a.continuousOn_coordChange he he').congr fun b hb ↦ ?_
+      refine (a.continuousOn_coordChange b₀ b₁).congr fun b hb ↦ ?_
       ext v
-      have h₁ := a.linear_trivializationOfMemPretrivializationAtlas he
-      have h₂ := a.linear_trivializationOfMemPretrivializationAtlas he'
-      rw [trivializationOfMemPretrivializationAtlas] at h₁ h₂
-      rw [a.coordChange_apply he he' hb v, ContinuousLinearEquiv.coe_coe,
+      have h₁ := a.linear_trivializationAt b₀
+      have h₂ := a.linear_trivializationAt b₁
+      rw [VectorPrebundle.trivializationAt] at h₁ h₂
+      rw [a.coordChange_apply hb v, ContinuousLinearEquiv.coe_coe,
         Trivialization.coordChangeL_apply]
       exacts [rfl, hb] }
 
@@ -807,26 +830,16 @@ theorem localPretriv_coordChange (i j : ι) {b : B} (hb : b ∈ Z.baseSet i ∩ 
 instance localPretriv.isLinear (i : ι) : (Z.localPretriv i).IsLinear R where
   linear b _ := (Z.coordChange (Z.indexAt b) i b : F →ₗ[R] F).isLinear
 
-/-- The vector prebundle defined by a vector bundle core. Its pretrivializations are
-`Z.localPretriv i`, `i : ι`. -/
+/-- The vector prebundle defined by a vector bundle core. Its pretrivialization at `b` is
+`Z.localPretriv (Z.indexAt b)`. -/
 def toVectorPrebundle : VectorPrebundle R F Z.Fiber where
-  pretrivializationAtlas := range Z.localPretriv
-  pretrivialization_linear' := by
-    rintro - ⟨i, rfl⟩
-    infer_instance
   pretrivializationAt b := Z.localPretriv (Z.indexAt b)
+  pretrivialization_linear' _ := inferInstance
   mem_base_pretrivializationAt := Z.mem_baseSet_at
-  pretrivialization_mem_atlas _ := mem_range_self _
-  exists_coordChange := by
-    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
-    exact ⟨Z.coordChange i j, Z.continuousOn_coordChange i j,
-      fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
+  exists_coordChange b₀ b₁ :=
+    ⟨Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁), Z.continuousOn_coordChange _ _,
+      fun _ hb v ↦ (Z.localPretriv_coordChange _ _ hb v).symm⟩
   totalSpaceMk_isInducing := Z.toFiberBundleCore.toFiberPrebundle.totalSpaceMk_isInducing
-
-@[simp]
-theorem toVectorPrebundle_pretrivializationAtlas :
-    Z.toVectorPrebundle.pretrivializationAtlas = range Z.localPretriv :=
-  rfl
 
 @[simp]
 theorem toVectorPrebundle_pretrivializationAt (b : B) :
@@ -952,17 +965,6 @@ protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt 
 
 instance vectorBundle : VectorBundle R F Z.Fiber :=
   Z.toVectorPrebundle.toVectorBundle
-
-theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
-    e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e :=
-  Z.toFiberBundleCore.mem_trivializationAtlas_iff e
-
-theorem localTriv_mem_trivializationAtlas (i : ι) :
-    Z.localTriv i ∈ trivializationAtlas F Z.Fiber :=
-  Z.toFiberBundleCore.localTriv_mem_trivializationAtlas i
-
-instance memTrivializationAtlas_localTriv (i : ι) : MemTrivializationAtlas (Z.localTriv i) :=
-  ⟨Z.localTriv_mem_trivializationAtlas i⟩
 
 /-- The projection on the base of a vector bundle created from core is continuous -/
 @[continuity]

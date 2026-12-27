@@ -73,15 +73,16 @@ set_option backward.isDefEq.respectTransparency false in
 
 /-- Fiber bundle instance on the trivial bundle. -/
 @[simps] instance fiberBundle : FiberBundle F (Bundle.Trivial B F) where
-  trivializationAtlas' := {trivialization B F}
   trivializationAt' _ := trivialization B F
   mem_baseSet_trivializationAt' := mem_univ
-  trivialization_mem_atlas' _ := mem_singleton_self _
   totalSpaceMk_isInducing' _ := (homeomorphProd B F).symm.isInducing.comp
     (isInducing_const_prod.2 .id)
 
+@[deprecated "Preferred trivializations of the trivial bundle are equal to `trivialization B F`
+  by definition." (since := "2026-12-27")]
 theorem eq_trivialization (e : Trivialization F (π F (Bundle.Trivial B F)))
-    [i : MemTrivializationAtlas e] : e = trivialization B F := i.out
+    [i : MemTrivializationAtlas e] : e = trivialization B F :=
+  i.out.elim fun _ h ↦ h.symm
 
 end Trivial
 
@@ -228,20 +229,9 @@ variable [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)] [∀ x : B, TopologicalSp
   totalSpaceMk_isInducing' b := by
     rw [← (Prod.isInducing_diag F₁ E₁ F₂ E₂).of_comp_iff]
     exact (totalSpaceMk_isInducing F₁ E₁ b).prodMap (totalSpaceMk_isInducing F₂ E₂ b)
-  trivializationAtlas' := { e |
-    ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
-      (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
-      e = Trivialization.prod e₁ e₂ }
   trivializationAt' b := (trivializationAt F₁ E₁ b).prod (trivializationAt F₂ E₂ b)
   mem_baseSet_trivializationAt' b :=
     ⟨mem_baseSet_trivializationAt F₁ E₁ b, mem_baseSet_trivializationAt F₂ E₂ b⟩
-  trivialization_mem_atlas' b :=
-    ⟨trivializationAt F₁ E₁ b, trivializationAt F₂ E₂ b, inferInstance, inferInstance, rfl⟩
-
-instance {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂ (π F₂ E₂)}
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₂] :
-    MemTrivializationAtlas (e₁.prod e₂ : Trivialization (F₁ × F₂) (π (F₁ × F₂) (E₁ ×ᵇ E₂))) where
-  out := ⟨e₁, e₂, inferInstance, inferInstance, rfl⟩
 
 end Prod
 
@@ -343,11 +333,8 @@ noncomputable instance FiberBundle.pullback [∀ x, TopologicalSpace (E x)] [Fib
   totalSpaceMk_isInducing' x :=
     (totalSpaceMk_isInducing F E (f x)).of_comp (Pullback.continuous_totalSpaceMk F E)
       (Pullback.continuous_lift F E f)
-  trivializationAtlas' :=
-    { ef | ∃ (e : Trivialization F (π F E)) (_ : MemTrivializationAtlas e), ef = e.pullback f }
   trivializationAt' x := (trivializationAt F E (f x)).pullback f
   mem_baseSet_trivializationAt' x := mem_baseSet_trivializationAt F E (f x)
-  trivialization_mem_atlas' x := ⟨trivializationAt F E (f x), inferInstance, rfl⟩
 
 end FiberBundle
 

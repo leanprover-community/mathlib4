@@ -175,18 +175,13 @@ set_option backward.defeqAttrib.useBackward true in
 on the total space is yet provided). -/
 def Bundle.ContinuousLinearMap.vectorPrebundle :
     VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
-  pretrivializationAtlas := Set.range fun x ↦
-    Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  pretrivialization_linear' := by
-    rintro _ ⟨x, rfl⟩
-    infer_instance
+  pretrivialization_linear' _ := inferInstance
   pretrivializationAt x :=
     Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
   mem_base_pretrivializationAt x :=
     ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x := Set.mem_range_self x
   exists_coordChange := by
-    rintro _ ⟨b₀, rfl⟩ _ ⟨b₁, rfl⟩
+    intro b₀ b₁
     exact ⟨continuousLinearMapCoordChange σ _ _ _ _,
       continuousOn_continuousLinearMapCoordChange b₀ b₁,
       continuousLinearMapCoordChange_apply σ _ _ _ _⟩

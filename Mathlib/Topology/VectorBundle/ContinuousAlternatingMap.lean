@@ -261,18 +261,13 @@ variable (𝕜 ι F₁ E₁ F₂ E₂) in
 on the total space is yet provided). -/
 def vectorPrebundle :
     VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
-  pretrivializationAtlas := Set.range fun x ↦ Pretrivialization.continuousAlternatingMap 𝕜 ι
-    (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  pretrivialization_linear' := by
-    rintro _ ⟨x, rfl⟩
-    infer_instance
+  pretrivialization_linear' _ := inferInstance
   pretrivializationAt x := Pretrivialization.continuousAlternatingMap 𝕜 ι
     (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
   mem_base_pretrivializationAt x :=
     ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x := Set.mem_range_self x
   exists_coordChange := by
-    rintro _ ⟨b₀, rfl⟩ _ ⟨b₁, rfl⟩
+    intro b₀ b₁
     exact ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
       continuousOn_continuousAlternatingMapCoordChange b₀ b₁,
       continuousAlternatingMapCoordChange_apply⟩
