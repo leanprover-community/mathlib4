@@ -364,7 +364,7 @@ private def liftAux (f : X → A) : FreeAlgebra R X →ₐ[R] A where
 of `f` to a morphism of `R`-algebras `FreeAlgebra R X → A`. -/
 @[no_expose]
 def lift : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A) where
-  toFun := private liftAux R
+  toFun := liftAux R
   invFun F := F ∘ ι R
   left_inv _ := rfl
   right_inv F := by
