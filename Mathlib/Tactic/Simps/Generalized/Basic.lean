@@ -453,19 +453,66 @@ def instGenProj (g : GenProj) (tgt : Expr) : MetaM (Option Expr) := do
 def specificity (keys : Array DiscrTree.Key) : Nat :=
   keys.foldl (fun n k => if k matches .star then n else n + 1) 0
 
-/-- The generalized projections registered for the type `tgt` itself (up to reducible
-unfolding), each with the result of `instGenProj`.
+/-- One step of unfolding of `e` at `.implicit` transparency, or `none` if there is none. -/
+def implicitStep? (e : Expr) : MetaM (Option Expr) := withImplicit do
+  let e' ← whnfCore e
+  if e' != e then return some e'
+  let some e' ← unfoldDefinition? e | return none
+  return some (← whnfCore e')
+
+/-- The maximal number of unfolding steps in `typeReducts`. -/
+def maxReducts : Nat := 16
+
+/-- The type `tgt`, followed by its successive unfoldings at `.implicit` transparency: at each
+step, all the arguments of `tgt` that are terms (not types, instances or proofs) are unfolded by
+one step, and so is its head, if it is a definition.
+
+Discrimination trees only see through reducible definitions, so these are what generalized
+projections and η-rules are looked up with. For an `@[implicit_reducible]` definition `A` of a
+bundled object with `A.X := coequalizer f g`, the unfoldings of `A.X ⟶ W` include
+`coequalizer f g ⟶ W`. -/
+partial def typeReducts (tgt : Expr) : MetaM (Array Expr) := do
+  go #[] (← instantiateMVars tgt)
+where
+  /-- `typeReducts`, with the unfoldings found so far `acc`. -/
+  go (acc : Array Expr) (t : Expr) : MetaM (Array Expr) := do
+    let acc := acc.push t
+    if acc.size > maxReducts then return acc
+    let fn := t.getAppFn
+    let .const c _ := fn | return acc
+    if !(← isProjectionFn c) then
+      if let some t' ← implicitStep? t then return ← go acc t'
+    let args := t.getAppArgs
+    let info ← getFunInfoNArgs fn args.size
+    let mut args' := args
+    for h : i in [:args.size] do
+      let a := args[i]
+      if (info.paramInfo[i]?.any (·.isInstImplicit)) || (← isType a) || (← isProof a) then continue
+      if let some a' ← implicitStep? a then args' := args'.set! i a'
+    if args' == args then return acc
+    go acc (mkAppN fn args')
+
+/-- The generalized projections registered for the type `tgt` itself (up to unfolding of reducible
+and `@[implicit_reducible]` definitions, see `typeReducts`), each with the result of `instGenProj`.
+Those that apply after less unfolding take precedence over others with the same name. If
+`implicit` is false, only reducible definitions are unfolded.
 
 Of the generalized projections with the same name, only the most specific ones are used: for
 instance, a projection registered for `W ⟶ kernel f` takes precedence over one registered for
 `W ⟶ equalizer f g`, which `kernel f` unfolds to. -/
-def ownGenProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
-  let cands ← withReducible <| (projExt.getState (← getEnv)).1.getMatch tgt
-  let gens ← cands.filterMapM fun g => do
-    let some f ← instGenProj g tgt | return none
-    return some (g, f)
-  return gens.filter fun (g, _) =>
-    gens.all fun (g', _) => g'.name != g.name || specificity g'.keys ≤ specificity g.keys
+def ownGenProjsFor (tgt : Expr) (implicit := true) : MetaM (Array (GenProj × Expr)) := do
+  let mut res := #[]
+  for t in ← if implicit then typeReducts tgt else pure #[tgt] do
+    let cands ← withReducible <| (projExt.getState (← getEnv)).1.getMatch t
+    let gens ← cands.filterMapM fun g => do
+      if res.any fun (g', _) => g'.name == g.name || g'.declName == g.declName then return none
+      -- `tgt` rather than `t` if possible, so that the lemma is stated with the types as written
+      if let some f ← withImplicit <| instGenProj g tgt then return some (g, f)
+      let some f ← instGenProj g t | return none
+      return some (g, f)
+    res := res ++ gens.filter fun (g, _) =>
+      gens.all fun (g', _) => g'.name != g.name || specificity g'.keys ≤ specificity g.keys
+  return res
 
 /-- The ancestors of the structure `tgt`, each once, as a function of a term of type `tgt` to the
 corresponding term of the ancestor: `fun x ↦ x.toB.toA`, say. These are made of the projection
@@ -497,14 +544,16 @@ ancestors (see `parentsOf`), which apply to the corresponding parent `x.toA` of 
 
 Of the generalized projections with the same name, only the most specific ones are used (see
 `ownGenProjsFor`), and one registered for `tgt` takes precedence over one registered for a parent
-of `tgt`, and one for a nearer ancestor over one for a farther one. -/
-def genProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
-  let mut gens ← ownGenProjsFor tgt
+of `tgt`, and one for a nearer ancestor over one for a farther one. If `implicit` is false, only
+reducible definitions are unfolded to find them. -/
+def genProjsFor (tgt : Expr) (implicit := true) : MetaM (Array (GenProj × Expr)) := do
+  let mut gens ← ownGenProjsFor tgt implicit
   for toParent in ← parentsOf tgt do
     let fromParent ← forallBoundedTelescope (← inferType toParent) (some 1) fun xs parent => do
       let some x := xs[0]? | return #[]
       let px := toParent.beta #[x]
-      (← ownGenProjsFor parent).mapM fun (g, f) => return (g, ← mkLambdaFVars #[x] (f.beta #[px]))
+      (← ownGenProjsFor parent implicit).mapM fun (g, f) =>
+        return (g, ← mkLambdaFVars #[x] (f.beta #[px]))
     -- the nearest ancestors first
     for (g, f) in fromParent do
       unless gens.any fun (g', _) => g'.name == g.name || g'.declName == g.declName do
@@ -515,9 +564,14 @@ def genProjsFor (tgt : Expr) : MetaM (Array (GenProj × Expr)) := do
 several: returns `x'` and a proof of `x = x'`. -/
 def applyEta? (x : Expr) : MetaM (Option (Expr × Expr)) := do
   let tgt ← inferType x
-  let rules ← withReducible <| (etaExt.getState (← getEnv)).1.getMatch tgt
-  -- the most specific rule first (e.g. the one for `kernel f` rather than `equalizer f g`)
-  for rule in rules.qsort (specificity ·.keys > specificity ·.keys) do
+  -- the rules that apply after the least unfolding first (see `typeReducts`), and then the most
+  -- specific rule first (e.g. the one for `kernel f` rather than `equalizer f g`)
+  let mut rules := #[]
+  for t in ← typeReducts tgt do
+    let new ← withReducible <| (etaExt.getState (← getEnv)).1.getMatch t
+    let new := new.filter fun r => !rules.contains r
+    rules := rules ++ new.qsort (specificity ·.keys > specificity ·.keys)
+  for rule in rules do
     let info ← getConstInfo rule.declName
     let lvls ← mkFreshLevelMVarsFor info
     let (xs, bis, concl) ← forallMetaTelescope (info.instantiateTypeLevelParams lvls)
