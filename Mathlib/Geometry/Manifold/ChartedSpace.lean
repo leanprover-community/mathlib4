@@ -252,7 +252,7 @@ theorem ChartedSpace.locallyCompactSpace [LocallyCompactSpace H] : LocallyCompac
     exact ((compact_basis_nhds (chartAt H x x)).hasBasis_self_subset
       (chart_target_mem_nhds H x)).map _
   refine .of_hasBasis this ?_
-  rintro x s ⟨_, h₂, h₃⟩
+  rintro x s ⟨-, h₂, h₃⟩
   exact h₂.image_of_continuousOn ((chartAt H x).continuousOn_symm.mono h₃)
 
 /-- If a topological space admits an atlas with locally connected charts, then the space itself is
@@ -648,8 +648,8 @@ protected def openPartialHomeomorph (x : M) :
     @OpenPartialHomeomorph M H c.toTopologicalSpace _ :=
   { __ := c.toTopologicalSpace
     __ := c.chartAt x
-    open_source := by convert c.open_source' x
-    open_target := by convert c.open_target x
+    open_source := c.open_source' x
+    open_target := c.open_target x
     continuousOn_toFun := by
       let : TopologicalSpace M := c.toTopologicalSpace
       rw [continuousOn_open_iff (c.open_source' x)]

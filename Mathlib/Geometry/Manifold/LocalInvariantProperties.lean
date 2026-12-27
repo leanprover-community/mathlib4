@@ -653,7 +653,7 @@ theorem _root_.OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff {G : Struct
     · rw [f.open_source.interior_eq]
       exact Or.resolve_right hx (not_not.mpr h2x)
   · intro hf hx
-    obtain ⟨e, he, _, hfe, hxe⟩ := hf hx
+    obtain ⟨e, he, -, hfe, hxe⟩ := hf hx
     exact ⟨e, he, hfe, hxe⟩
 
 /-- A slight reformulation of `IsLocalStructomorphWithinAt` when `f` is an open partial homeomorph
