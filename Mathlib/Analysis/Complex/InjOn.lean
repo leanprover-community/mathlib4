@@ -85,7 +85,7 @@ public section
 /-- If `f` is complex differentiable and injective on an open set `U`,
 then its derivative does not vanish on `U`. -/
 theorem DifferentiableOn.deriv_ne_zero_of_injOn (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
-    (hinj : InjOn f U) (hz : z ∈ U) : _root_.deriv f z ≠ 0 :=
+    (hinj : InjOn f U) (hz : z ∈ U) : deriv f z ≠ 0 :=
   (deriv_ne_zero_and_analyticAt_invFunOn hU hf hinj z hz).1
 
 /-- If `f` is complex differentiable and injective on an open set `U`,
