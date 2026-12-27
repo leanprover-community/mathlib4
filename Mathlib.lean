@@ -8660,6 +8660,7 @@ public import Mathlib.Topology.Semicontinuity.Michael
 public import Mathlib.Topology.SeparatedMap
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Separation.Cardinality
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Topology.Separation.CountableSeparatingOn
