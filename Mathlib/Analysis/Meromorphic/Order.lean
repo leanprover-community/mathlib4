@@ -434,8 +434,7 @@ theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
   by_cases h₂f : meromorphicOrderAt f x = ⊤
   · rw [h₂f]
     rw [meromorphicOrderAt_eq_top_iff] at h₂f
-    simp [meromorphicOrderAt_congr h₂f.fun_inv, Pi.inv_def, Pi.zero_def,
-      meromorphicOrderAt_eq_top_iff]
+    simp [meromorphicOrderAt_congr h₂f.fun_inv, Pi.inv_def]
   lift meromorphicOrderAt f x to ℤ using h₂f with a ha
   rw [← WithTop.LinearOrderedAddCommGroup.coe_neg, meromorphicOrderAt_eq_int_iff hf.inv]
   obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 ha.symm
