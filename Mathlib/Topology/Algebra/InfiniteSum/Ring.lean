@@ -88,7 +88,7 @@ variable [DivisionSemiring α] [TopologicalSpace α] [IsTopologicalSemiring α]
     {f : ι → α} {a a₁ a₂ : α}
 
 theorem HasSum.div_const (h : HasSum f a L) (b : α) : HasSum (fun i ↦ f i / b) (a / b) L := by
-  simp only [div_eq_mul_inv, h.mul_right b⁻¹]
+  simp [div_eq_mul_inv, h.mul_right b⁻¹]
 
 theorem Summable.div_const (h : Summable f L) (b : α) : Summable (fun i ↦ f i / b) L :=
   (h.hasSum.div_const _).summable
@@ -223,7 +223,7 @@ theorem summable_sum_mul_antidiagonal_of_summable_mul
   conv => enter [1, _]; rw [← Finset.sum_finset_coe, ← tsum_fintype (L := .unconditional _)]
   exact h.sigma' fun n ↦ (hasSum_fintype _).summable
 
-/-- The **Cauchy product formula** for the product of two infinite sums indexed by `ℕ`, expressed
+/-- The *Cauchy product formula* for the product of two infinite sums indexed by `ℕ`, expressed
 by summing on `Finset.HasAntidiagonal.antidiagonal`.
 
 See also `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm` if `f` and `g` are absolutely
@@ -248,7 +248,7 @@ theorem summable_sum_mul_range_of_summable_mul (h : Summable fun x : ℕ × ℕ 
   simp_rw [← Nat.sum_antidiagonal_eq_sum_range_succ fun k l ↦ f k * g l]
   exact summable_sum_mul_antidiagonal_of_summable_mul h
 
-/-- The **Cauchy product formula** for the product of two infinite sums indexed by `ℕ`, expressed
+/-- The *Cauchy product formula* for the product of two infinite sums indexed by `ℕ`, expressed
 by summing on `Finset.range`.
 
 See also `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm` if `f` and `g` are absolutely summable.

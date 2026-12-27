@@ -8,8 +8,10 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Star.Basic
 
+import Mathlib.Algebra.Order.Nonneg.Ring
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Algebra.Order.Ring.NNRat
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Data.NNRat.Defs
 
 /-!
 # Star ordered ring structures on `ℚ` and `ℚ≥0`
@@ -53,7 +55,7 @@ namespace Rat
   · have (x : ℚ) : ∃ y : ℚ≥0, y ^ n = x ^ n := ⟨x.nnabs, by simp [hn.pow_abs]⟩
     simp [subset_antisymm_iff, range_subset_iff, this]
   · ext
-    simp [NNRat.addSubmonoid_closure_range_pow hn₀, NNRat.exists]
+    simp [NNRat.addSubmonoid_closure_range_pow hn₀, Nonneg.exists]
 
 @[simp]
 lemma addSubmonoid_closure_range_mul_self : closure (range fun x : ℚ ↦ x * x) = nonneg _ := by

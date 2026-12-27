@@ -20,7 +20,7 @@ Thus we'd like authors of IMO pull requests to keep in mind the following points
   (because reviewers are motivated more by wanting to teach you how to write good code,
   rather than personal enthusiasm for the material).
 * It is essential to read the
-  [style guide](https://leanprover-community.github.io/contribute/style.html)
+  [style guide](https://mathlib.org/contribute/style.html)
   carefully, and try to follow it very closely.
 * Please document your solution thoroughly.
   Remember everything in `/Archive/` should be an exemplar of good mathlib style.
