@@ -107,7 +107,7 @@ lemma exist_int_eq_pairing_of_mem_span_int {x : M} (hx : x ∈ span ℤ (range r
     {y : N} (hy : y ∈ span ℤ (range rl.sCoroot)) :
     ∃ z : ℤ, rl.pairing x y = z := by
   induction hx, hy using Submodule.span_induction₂ with
-  | mem_mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
+  | mem u v hu hv => obtain ⟨i, rfl⟩ := hu; obtain ⟨j, rfl⟩ := hv; simp
   | zero_left u hu => exact ⟨0, by simp⟩
   | zero_right u hu => exact ⟨0, by simp⟩
   | add_left u₁ u₂ v _ _ _ h₁ h₂ =>
