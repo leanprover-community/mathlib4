@@ -716,11 +716,11 @@ theorem contDiffGroupoid_le (h : m ≤ n) : contDiffGroupoid n I ≤ contDiffGro
   exact ContDiffOn.of_le hfs h
 
 /-- The groupoid of `0`-times continuously differentiable maps is just the groupoid of all
-open partial homeomorphisms -/
+partial homeomorphisms -/
 theorem contDiffGroupoid_zero_eq : contDiffGroupoid 0 I = continuousGroupoid H := by
   apply le_antisymm le_top
   intro u _
-  -- we have to check that every open partial homeomorphism belongs to `contDiffGroupoid 0 I`,
+  -- we have to check that every partial homeomorphism belongs to `contDiffGroupoid 0 I`,
   -- by unfolding its definition
   change u ∈ contDiffGroupoid 0 I
   rw [contDiffGroupoid, mem_groupoid_of_pregroupoid, contDiffPregroupoid]
@@ -734,7 +734,7 @@ theorem contDiffGroupoid_zero_eq : contDiffGroupoid 0 I = continuousGroupoid H :
 -- FIXME: does this generalise to other groupoids? The argument is not specific
 -- to C^n functions, but uses something about the groupoid's property that is not easy to abstract.
 /-- Any change of coordinates with empty source belongs to `contDiffGroupoid`. -/
-lemma ContDiffGroupoid.mem_of_source_eq_empty (f : OpenPartialHomeomorph H H)
+lemma ContDiffGroupoid.mem_of_source_eq_empty (f : PartialHomeomorph H H)
     (hf : f.source = ∅) : f ∈ contDiffGroupoid n I := by
   constructor
   · intro x ⟨hx, _⟩
@@ -746,14 +746,14 @@ lemma ContDiffGroupoid.mem_of_source_eq_empty (f : OpenPartialHomeomorph H H)
 
 include I in
 /-- Any change of coordinates with empty source belongs to `continuousGroupoid`. -/
-lemma ContinuousGroupoid.mem_of_source_eq_empty (f : OpenPartialHomeomorph H H)
+lemma ContinuousGroupoid.mem_of_source_eq_empty (f : PartialHomeomorph H H)
     (hf : f.source = ∅) : f ∈ continuousGroupoid H := by
   rw [← contDiffGroupoid_zero_eq (I := I)]
   exact ContDiffGroupoid.mem_of_source_eq_empty f hf
 
-/-- An identity open partial homeomorphism belongs to the `C^n` groupoid. -/
-theorem ofSet_mem_contDiffGroupoid {s : Set H} (hs : IsOpen s) :
-    OpenPartialHomeomorph.ofSet s hs ∈ contDiffGroupoid n I := by
+/-- The identity partial homeomorphism on a set belongs to the `C^n` groupoid. -/
+theorem ofSet_mem_contDiffGroupoid (s : Set H) :
+    PartialHomeomorph.ofSet s ∈ contDiffGroupoid n I := by
   rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
   suffices h : ContDiffOn 𝕜 n (I ∘ I.symm) (I.symm ⁻¹' s ∩ range I) by
     simp [h, contDiffPregroupoid]
@@ -763,22 +763,22 @@ theorem ofSet_mem_contDiffGroupoid {s : Set H} (hs : IsOpen s) :
 /-- The composition of an open partial homeomorphism from `H` to `M` and its inverse belongs to
 the `C^n` groupoid. -/
 theorem symm_trans_mem_contDiffGroupoid (e : OpenPartialHomeomorph M H) :
-    e.symm.trans e ∈ contDiffGroupoid n I :=
+    (e.symm.trans e).toPartialHomeomorph ∈ contDiffGroupoid n I :=
   haveI : e.symm.trans e ≈ OpenPartialHomeomorph.ofSet e.target e.open_target :=
     OpenPartialHomeomorph.symm_trans_self _
-  StructureGroupoid.mem_of_eqOnSource _ (ofSet_mem_contDiffGroupoid e.open_target) this
+  StructureGroupoid.mem_of_eqOnSource _ (ofSet_mem_contDiffGroupoid e.target)
+    this.toPartialHomeomorph
 
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
 
-/-- The product of two `C^n` open partial homeomorphisms is `C^n`. -/
+/-- The product of two `C^n` partial homeomorphisms is `C^n`. -/
 theorem contDiffGroupoid_prod {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
-    {e : OpenPartialHomeomorph H H} {e' : OpenPartialHomeomorph H' H'}
+    {e : PartialHomeomorph H H} {e' : PartialHomeomorph H' H'}
     (he : e ∈ contDiffGroupoid n I) (he' : e' ∈ contDiffGroupoid n I') :
     e.prod e' ∈ contDiffGroupoid n (I.prod I') := by
   obtain ⟨he, he_symm⟩ := he
   obtain ⟨he', he'_symm⟩ := he'
-  constructor <;> simp only [OpenPartialHomeomorph.prod_toPartialHomeomorph,
-    contDiffPregroupoid]
+  constructor <;> simp only [contDiffPregroupoid]
   · have h3 := ContDiffOn.prodMap he he'
     rw [← I.image_eq, ← I'.image_eq, prod_image_image_eq] at h3
     rw [← (I.prod I').image_eq]
@@ -793,9 +793,9 @@ instance : ClosedUnderRestriction (contDiffGroupoid n I) :=
   (closedUnderRestriction_iff_id_le _).mpr
     (by
       rw [StructureGroupoid.le_iff]
-      rintro e ⟨s, hs, hes⟩
+      rintro e ⟨s, -, hes⟩
       apply (contDiffGroupoid n I).mem_of_eqOnSource' _ _ _ hes
-      exact ofSet_mem_contDiffGroupoid hs)
+      exact ofSet_mem_contDiffGroupoid s)
 
 end contDiffGroupoid
 
@@ -869,7 +869,7 @@ end ModelWithCorners
 /-- A transition map belongs to `contDiffGroupoid n I` iff the corresponding change of extended
 charts is `C^n` in both directions. -/
 theorem symm_trans_mem_contDiffGroupoid_iff {e e' : OpenPartialHomeomorph M H} :
-    e.symm ≫ₕ e' ∈ contDiffGroupoid n I ↔
+    (e.symm ≫ₕ e').toPartialHomeomorph ∈ contDiffGroupoid n I ↔
       ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source ∧
       ContDiffOn 𝕜 n (I.extendCoordChange e' e) (I.extendCoordChange e' e).source := by
   rw [I.extendCoordChange_source, I.extendCoordChange_source, I.image_eq, I.image_eq]
@@ -1093,7 +1093,7 @@ theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n 
 
 theorem compatible_of_mem_maximalAtlas {e e' : OpenPartialHomeomorph M H}
     (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
-    e.symm.trans e' ∈ contDiffGroupoid n I :=
+    (e.symm.trans e').toPartialHomeomorph ∈ contDiffGroupoid n I :=
   StructureGroupoid.compatible_of_mem_maximalAtlas
     (mem_maximalAtlas_iff.1 he) (mem_maximalAtlas_iff.1 he')
 

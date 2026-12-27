@@ -34,14 +34,14 @@ therefore two different ingredients in a charted space:
 We separate these two parts in the definition: the charted space structure is just the set of
 charts, and then the different smoothness requirements (smooth manifold, orientable manifold,
 contact manifold, and so on) are additional properties of these charts. These properties are
-formalized through the notion of structure groupoid, i.e., a set of open partial homeomorphisms
+formalized through the notion of structure groupoid, i.e., a set of partial homeomorphisms
 stable under composition and inverse, to which the change of coordinates should belong.
 
 ## Main definitions
 
-* `StructureGroupoid H` : a subset of open partial homeomorphisms of `H` stable under composition,
+* `StructureGroupoid H` : a subset of partial homeomorphisms of `H` stable under composition,
   inverse and restriction (ex: partial diffeomorphisms).
-* `continuousGroupoid H` : the groupoid of all open partial homeomorphisms of `H`.
+* `continuousGroupoid H` : the groupoid of all partial homeomorphisms of `H`.
 * `ChartedSpace H M` : charted space structure on `M` modelled on `H`, given by a chart `chartAt x`
   (an open partial homeomorphism from `M` to `H`) at each point `x`, with `x` in its source.
   This is a type class.

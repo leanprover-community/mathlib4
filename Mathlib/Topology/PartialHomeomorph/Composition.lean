@@ -5,7 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Topology.PartialHomeomorph.Basic
+public import Mathlib.Topology.PartialHomeomorph.IsImage
 
 /-!
 # Partial homeomorphisms: composition
@@ -99,6 +99,18 @@ theorem trans_refl : e.trans (PartialHomeomorph.refl Y) = e :=
 @[simp]
 theorem refl_trans : (PartialHomeomorph.refl X).trans e = e :=
   toPartialEquiv_injective e.toPartialEquiv.refl_trans
+
+theorem ofSet_trans (s : Set X) : (ofSet s).trans e = e.restr s :=
+  PartialHomeomorph.ext _ _ (fun _ ↦ rfl) (fun _ ↦ rfl) <| inter_comm _ _
+
+@[simp]
+theorem ofSet_trans_ofSet (s s' : Set X) : (ofSet s).trans (ofSet s') = ofSet (s ∩ s') :=
+  PartialHomeomorph.ext _ _ (fun _ ↦ rfl) (fun _ ↦ rfl) rfl
+
+/-- Composition of partial homeomorphisms respects equivalence. -/
+theorem EqOnSource.trans' {e e' : PartialHomeomorph X Y} {f f' : PartialHomeomorph Y Z}
+    (he : e ≈ e') (hf : f ≈ f') : e.trans f ≈ e'.trans f' :=
+  PartialEquiv.EqOnSource.trans' he hf
 
 /-- Postcompose a partial homeomorphism with a homeomorphism.
 We modify the source and target to have better definitional behavior. -/

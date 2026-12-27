@@ -443,12 +443,12 @@ between two trivializations `e`, `e'` for `E`, considered as open partial homeom
 is `C^n` and fiberwise linear. -/
 theorem Bundle.Trivialization.symm_trans_mem_contMDiffFiberwiseLinear
     (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e'] :
-    e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph ∈
+    (e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph).toPartialHomeomorph ∈
       contMDiffFiberwiseLinear B F IB n := by
   rw [mem_contMDiffFiberwiseLinear_iff]
   refine ⟨_, _, e.open_baseSet.inter e'.open_baseSet, contMDiffOn_coordChangeL e e',
     contMDiffOn_symm_coordChangeL e e', ?_⟩
-  refine OpenPartialHomeomorph.eqOnSourceSetoid.symm ⟨?_, ?_⟩
+  refine PartialHomeomorph.eqOnSourceSetoid.symm ⟨?_, ?_⟩
   · simp only [FiberwiseLinear.openPartialHomeomorph, trans_toPartialEquiv, symm_toPartialEquiv,
       e.symm_trans_source_eq e']
   · rintro ⟨b, v⟩ hb

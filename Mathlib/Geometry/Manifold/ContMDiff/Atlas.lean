@@ -165,7 +165,7 @@ theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
 
 /-- An element of `contDiffGroupoid n I` is `C^n`. -/
 theorem contMDiffOn_of_mem_contDiffGroupoid {e' : OpenPartialHomeomorph H H}
-    (h : e' ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
+    (h : e'.toPartialHomeomorph ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
   contMDiffOn_of_mem_maximalAtlas <| IsManifold.mem_maximalAtlas_iff.2 <|
     (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
 
@@ -206,7 +206,7 @@ lemma symm_trans_trans_mem_contDiffGroupoid_of_contMDiffOn
     {ϕ ϕ' : OpenPartialHomeomorph M H} (hϕ : ϕ ∈ maximalAtlas I n M) (hϕ' : ϕ' ∈ maximalAtlas I n M)
     {f : OpenPartialHomeomorph M M} (hf : ContMDiffOn I I n f f.source)
     (hf' : ContMDiffOn I I n f.symm f.target) :
-    ϕ.symm.trans (f.trans ϕ') ∈ contDiffGroupoid n I := by
+    (ϕ.symm.trans (f.trans ϕ')).toPartialHomeomorph ∈ contDiffGroupoid n I := by
   simpa [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.refl_symm] using
     compatible_of_mem_maximalAtlas (refl_mem_maximalAtlas (I := I) (n := n))
       (symm_trans_trans_mem_maximalAtlas_of_contMDiffOn hϕ hϕ' hf hf')
@@ -288,7 +288,7 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     refine ⟨(f.symm.continuousAt hX).continuousWithinAt, fun h2x => ?_⟩
     obtain ⟨e, he, h2e, hef, hex⟩ :
       ∃ e : OpenPartialHomeomorph H H,
-        e ∈ contDiffGroupoid n I ∧
+        e.toPartialHomeomorph ∈ contDiffGroupoid n I ∧
           e.source ⊆ (c.symm ≫ₕ f ≫ₕ c').source ∧
             EqOn (c' ∘ f ∘ c.symm) e e.source ∧ c x ∈ e.source := by
       have h1 : c' = chartAt H (f x) := by simp only [x, c', f.right_inv hX]

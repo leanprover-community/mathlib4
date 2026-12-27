@@ -47,6 +47,6 @@ def conformalGroupoid : StructureGroupoid X :=
   conformalPregroupoid.groupoid
 
 theorem mem_conformalGroupoid_iff {e : OpenPartialHomeomorph X X} :
-    e ∈ conformalGroupoid ↔
+    e.toPartialHomeomorph ∈ conformalGroupoid ↔
       (∀ x ∈ e.source, ConformalAt e x) ∧ ∀ x ∈ e.target, ConformalAt e.symm x :=
   and_congr (and_iff_right e.open_source) (and_iff_right e.open_target)
