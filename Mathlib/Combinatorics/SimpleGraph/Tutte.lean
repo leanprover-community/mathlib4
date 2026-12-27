@@ -312,7 +312,7 @@ lemma exists_isTutteViolator (h : ∀ (M : G.Subgraph), ¬M.IsPerfectMatching)
       hxb hnadjxb (fun hadj ↦ hc.2 hadj) (by lia -filterFacts) hcnex hc.1 hbnec hG1 hG2
     exact hMatchingFree Mcon hMcon
 
-/-- **Tutte's theorem**
+/-- *Tutte's theorem*
 
 A graph has a perfect matching if and only if: For every subset `u` of vertices, removing this
 subset induces at most `u.ncard` components of odd size. This is formally stated using the

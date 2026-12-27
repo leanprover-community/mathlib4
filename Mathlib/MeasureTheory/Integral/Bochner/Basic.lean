@@ -571,9 +571,10 @@ theorem SimpleFunc.integral_eq_sum [CompleteSpace E] (f : α →ₛ E) (hfi : In
     ∫ x, f x ∂μ = ∑ x ∈ f.range, μ.real (f ⁻¹' {x}) • x := by
   rw [← f.integral_eq_integral hfi, SimpleFunc.integral, ← SimpleFunc.integral_eq]; rfl
 
-theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
-    {f : α → E} {s : Set E} [SeparableSpace s] (hfi : Integrable f μ) (hfm : Measurable f)
-    (hs : ∀ᵐ x ∂μ, f x ∈ closure s) {y₀ : E} (h₀ : y₀ ∈ s) (h₀i : Integrable (fun _ => y₀) μ) :
+theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpace E]
+    [OpensMeasurableSpace E] {f : α → E} {s : Set E} [SeparableSpace s] (hfi : Integrable f μ)
+    (hfm : Measurable f) (hs : ∀ᵐ x ∂μ, f x ∈ closure s) {y₀ : E} (h₀ : y₀ ∈ s)
+    (h₀i : Integrable (fun _ => y₀) μ) :
     Tendsto (fun n => (SimpleFunc.approxOn f hfm s y₀ h₀ n).integral μ)
       atTop (𝓝 <| ∫ x, f x ∂μ) := by
   have hfi' := SimpleFunc.integrable_approxOn hfm hfi h₀ h₀i
@@ -582,7 +583,7 @@ theorem tendsto_integral_approxOn_of_measurable [CompleteSpace E] [MeasurableSpa
     hfi hfm hs h₀ h₀i
 
 theorem tendsto_integral_approxOn_of_measurable_of_range_subset
-    [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
+    [CompleteSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
     {f : α → E} (fmeas : Measurable f) (hf : Integrable f μ) (s : Set E) [SeparableSpace s]
     (hs : range f ∪ {0} ⊆ s) :
     Tendsto (fun n => (SimpleFunc.approxOn f fmeas s 0 (hs <| by simp) n).integral μ) atTop
@@ -1181,7 +1182,7 @@ lemma withDensity_real_apply_eq_integral {f : α → ℝ≥0∞} {s : Set α}
   rw [withDensity_real_apply₀ f hs, ← integral_toReal hf]
   rwa [ae_restrict_iff'₀ hs]
 
-/-- **Markov's inequality** also known as **Chebyshev's first inequality**. -/
+/-- *Markov's inequality* also known as *Chebyshev's first inequality*. -/
 theorem mul_meas_ge_le_integral_of_nonneg {f : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f)
     (hf_int : Integrable f μ) (ε : ℝ) : ε * μ.real { x | ε ≤ f x } ≤ ∫ x, f x ∂μ := by
   rcases eq_top_or_lt_top (μ {x | ε ≤ f x}) with hμ | hμ

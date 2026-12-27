@@ -98,7 +98,7 @@ lemma Unitary.norm_sub_one_lt_two_iff {u : A} (hu : u ∈ unitary A) :
     norm_num at this
   · contrapose!
     obtain ⟨x, hx⟩ := spectrum.isCompact (𝕜 := ℂ) u |>.image continuous_re |>.exists_isLeast <|
-      (spectrum.nonempty _).image _
+      (Complex.nonempty_spectrum _).image _
     rw [norm_sub_one_sq_eq hu hx]
     obtain ⟨z, hz, rfl⟩ := hx.1
     intro key

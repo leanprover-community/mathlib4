@@ -5,7 +5,6 @@ Authors: Sébastien Gouëzel, Mario Carneiro, Yury Kudryashov, Heather Macbeth
 -/
 module
 
-public import Mathlib.Algebra.Algebra.FunLike
 public import Mathlib.Algebra.Module.MinimalAxioms
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Order.Lattice

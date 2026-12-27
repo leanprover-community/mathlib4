@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Group.Nat.Hom
 public import Mathlib.Algebra.Ring.Hom.Defs
 public import Mathlib.Algebra.Ring.Nat
 
-import Mathlib.Data.Nat.Cast.Pi
-
 /-!
 # Cast of natural numbers (additional theorems)
 
@@ -118,7 +116,7 @@ variable {A F : Type*} [MulZeroOneClass A] [FunLike F ℕ A]
 theorem ext_nat'' [ZeroHomClass F ℕ A] (f g : F) (h_pos : ∀ {n : ℕ}, 0 < n → f n = g n) :
     f = g := by
   apply DFunLike.ext
-  rintro (_ | n)
+  rintro (- | n)
   · simp
   · exact h_pos n.succ_pos
 
@@ -157,7 +155,7 @@ theorem ext_nat [FunLike F ℕ R] [RingHomClass F ℕ R] (f g : F) : f = g :=
 theorem NeZero.nat_of_neZero {R S} [NonAssocSemiring R] [NonAssocSemiring S]
     {F} [FunLike F R S] [RingHomClass F R S] (f : F)
     {n : ℕ} [hn : NeZero (n : S)] : NeZero (n : R) :=
-  .of_map (f := f) (neZero := by simp only [map_natCast, hn])
+  .of_map (f := f) (neZero := by simp [hn])
 
 end RingHomClass
 

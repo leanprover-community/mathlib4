@@ -270,17 +270,15 @@ theorem continuous_const_smul_iff (c : G) : (Continuous fun x => c • f x) ↔ 
 set_option backward.defeqAttrib.useBackward true in
 /-- The homeomorphism given by scalar multiplication by a given element of a group `Γ` acting on
   `T` is a homeomorphism from `T` to itself. -/
-@[to_additive (attr := simps!)]
+@[to_additive (attr := simps!)
+/-- The homeomorphism given by affine addition of an element of an additive group `Γ` acting on
+`T` is a homeomorphism from `T` to itself. -/]
 def Homeomorph.smul (γ : G) : α ≃ₜ α where
   toEquiv := MulAction.toPerm γ
 
 @[to_additive]
 lemma Homeomorph.smul_symm {g : G} : (Homeomorph.smul (α := α) g).symm = Homeomorph.smul g⁻¹ :=
   Homeomorph.ext_iff.mpr <| smul_symm_apply g
-
-/-- The homeomorphism given by affine-addition by an element of an additive group `Γ` acting on
-  `T` is a homeomorphism from `T` to itself. -/
-add_decl_doc Homeomorph.vadd
 
 @[to_additive]
 theorem isHomeomorph_smul (c : G) : IsHomeomorph fun x : α ↦ c • x :=
@@ -586,7 +584,7 @@ variable [T2Space T] [LocallyCompactSpace T] [ContinuousConstSMul Γ T] (x : T)
   choose u v hu hv u_v_disjoint using fun γ : Γ₀ ↦ t2_separation_nhds γ.property.2
   refine ⟨V ∩ ⋂ γ : Γ₀, (γ.val • ·) ⁻¹' u γ ∩ v γ, inter_mem V_nhd (iInter_mem.mpr fun γ ↦
     inter_mem ((continuous_const_smul _).continuousAt <| hu γ) (hv γ)), fun γ hγ ↦ ?_⟩
-  obtain ⟨_, ⟨z, hz, rfl⟩, hγz⟩ := hγ
+  obtain ⟨-, ⟨z, hz, rfl⟩, hγz⟩ := hγ
   by_contra h
   rw [mem_inter_iff, mem_iInter] at hz hγz
   let γ : Γ₀ := ⟨γ, ⟨_, ⟨z, hz.1, rfl⟩, hγz.1⟩, h⟩

@@ -100,7 +100,7 @@ theorem of_ringEquiv [hA : Ring.DimensionLEOne A] (e : R ≃+* A) : Ring.Dimensi
   maximalOfPrime {P} hP_ne hP_prime := by
     rw [← Ideal.map_comap_eq_self_of_equiv e.symm P,
       Ideal.isMaximal_map_iff_of_bijective _ e.symm.bijective]
-    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime (e.symm : A →+* R))
+    apply Ring.DimensionLEOne.maximalOfPrime ?_ (P.comap_isPrime e.symm.toRingHom)
     rwa [comap_symm, ne_eq, Ideal.map_eq_bot_iff_of_injective]
     exact e.injective
 

@@ -16,13 +16,13 @@ results.
 
 ## Main definitions
 
-  * `LieSubalgebra`
-  * `LieSubalgebra.incl`
-  * `LieSubalgebra.map`
-  * `LieHom.range`
-  * `LieEquiv.ofInjective`
-  * `LieEquiv.ofEq`
-  * `LieEquiv.ofSubalgebras`
+* `LieSubalgebra`
+* `LieSubalgebra.incl`
+* `LieSubalgebra.map`
+* `LieHom.range`
+* `LieEquiv.ofInjective`
+* `LieEquiv.ofEq`
+* `LieEquiv.ofSubalgebras`
 
 ## Tags
 
@@ -117,7 +117,7 @@ instance [SMul R₁ R] [Module R₁ L] [IsScalarTower R₁ R L] (L' : LieSubalge
   L'.toSubmodule.isScalarTower
 
 instance (L' : LieSubalgebra R L) [IsNoetherian R L] : IsNoetherian R L' :=
-  isNoetherian_submodule' _
+  inferInstanceAs (IsNoetherian R L'.toSubmodule)
 
 instance (L' : LieSubalgebra R L) [IsArtinian R L] : IsArtinian R L' :=
   isArtinian_submodule' _
@@ -338,7 +338,7 @@ end LieHom
 theorem Submodule.exists_lieSubalgebra_coe_eq_iff (p : Submodule R L) :
     (∃ K : LieSubalgebra R L, ↑K = p) ↔ ∀ x y : L, x ∈ p → y ∈ p → ⁅x, y⁆ ∈ p := by
   constructor
-  · rintro ⟨K, rfl⟩ _ _
+  · rintro ⟨K, rfl⟩ - -
     exact K.lie_mem'
   · intro h
     use { p with lie_mem' := h _ _ }
@@ -434,6 +434,10 @@ theorem top_toSubmodule : ((⊤ : LieSubalgebra R L) : Submodule R L) = ⊤ :=
 @[simp]
 theorem mem_top (x : L) : x ∈ (⊤ : LieSubalgebra R L) :=
   mem_univ x
+
+@[simp]
+theorem _root_.LieHom.range_id : (LieHom.id (R := R) (L₁ := L)).range = ⊤ :=
+  SetLike.coe_injective Set.range_id
 
 theorem _root_.LieHom.range_eq_map : f.range = map f ⊤ := by
   ext
@@ -674,7 +678,7 @@ theorem coe_lieSpan_eq_span_of_forall_lie_eq_zero
     exact subset_span
   intro x y hx hy
   induction hx, hy using span_induction₂ with
-  | mem_mem x y hx hy => simp [hs x hx y hy]
+  | mem x y hx hy => simp [hs x hx y hy]
   | zero_left y hy => simp
   | zero_right x hx => simp
   | add_left x y z _ _ _ hx hy => simp [add_mem hx hy]
