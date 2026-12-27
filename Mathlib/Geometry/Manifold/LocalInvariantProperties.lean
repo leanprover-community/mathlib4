@@ -66,12 +66,12 @@ variable (G : StructureGroupoid H) (G' : StructureGroupoid H')
 to charted spaces admitting these groupoids will inherit the good behavior. -/
 structure LocalInvariantProp (P : (H → H') → Set H → H → Prop) : Prop where
   is_local : ∀ {s x u} {f : H → H'}, IsOpen u → x ∈ u → (P f s x ↔ P f (s ∩ u) x)
-  right_invariance' : ∀ {s x f} {e : OpenPartialHomeomorph H H},
-    e.toPartialHomeomorph ∈ G → x ∈ e.source → P f s x →
+  right_invariance' : ∀ {s x f} {e : PartialHomeomorph H H},
+    e ∈ G → x ∈ e.source → P f s x →
       P (f ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x)
   congr_of_forall : ∀ {s x} {f g : H → H'}, (∀ y ∈ s, f y = g y) → f x = g x → P f s x → P g s x
-  left_invariance' : ∀ {s x f} {e' : OpenPartialHomeomorph H' H'},
-    e'.toPartialHomeomorph ∈ G' → s ⊆ f ⁻¹' e'.source → f x ∈ e'.source → P f s x →
+  left_invariance' : ∀ {s x f} {e' : PartialHomeomorph H' H'},
+    e' ∈ G' → s ⊆ f ⁻¹' e'.source → f x ∈ e'.source → P f s x →
       P (e' ∘ f) s x
 
 variable {G G'} {P : (H → H') → Set H → H → Prop}
@@ -115,35 +115,34 @@ theorem congr_set_fun {s t : Set H} {x : H} {f g : H → H'} (hu : s =ᶠ[𝓝 x
     P f s x ↔ P g t x := by
   rw [hG.congr_iff h, hG.congr_set hu]
 
-theorem left_invariance {s : Set H} {x : H} {f : H → H'} {e' : OpenPartialHomeomorph H' H'}
-    (he' : e'.toPartialHomeomorph ∈ G') (hfs : ContinuousWithinAt f s x)
-    (hxe' : f x ∈ e'.source) :
+/-- If `e' ∈ G'` is defined on the image of a neighborhood of `x` within `s`, then `P` is invariant
+under postcomposition with `e'`. The source of `e'` doesn't have to be open. -/
+theorem left_invariance {s : Set H} {x : H} {f : H → H'} {e' : PartialHomeomorph H' H'}
+    (he' : e' ∈ G') (hfs : f ⁻¹' e'.source ∈ 𝓝[s] x) (hxe' : f x ∈ e'.source) :
     P (e' ∘ f) s x ↔ P f s x := by
-  have h2f := hfs.preimage_mem_nhdsWithin (e'.open_source.mem_nhds hxe')
-  have h3f :=
-    ((e'.continuousAt hxe').comp_continuousWithinAt hfs).preimage_mem_nhdsWithin <|
-      e'.symm.open_source.mem_nhds <| e'.mapsTo hxe'
+  have h3f : e' ∘ f ⁻¹' e'.target ∈ 𝓝[s] x := mem_of_superset hfs fun _ ↦ e'.map_source
   constructor
   · intro h
     rw [hG.is_local_nhds h3f] at h
     have h2 := hG.left_invariance' (G'.symm he') inter_subset_right (e'.mapsTo hxe') h
-    rw [← hG.is_local_nhds h3f] at h2
+    replace h2 := (hG.is_local_nhds h3f).2 h2
     refine hG.congr_nhdsWithin ?_ (e'.left_inv hxe') h2
-    exact eventually_of_mem h2f fun x' ↦ e'.left_inv
-  · simp_rw [hG.is_local_nhds h2f]
+    exact eventually_of_mem hfs fun x' ↦ e'.left_inv
+  · rw [hG.is_local_nhds hfs, hG.is_local_nhds (f := e' ∘ f) hfs]
     exact hG.left_invariance' he' inter_subset_right hxe'
 
-theorem right_invariance {s : Set H} {x : H} {f : H → H'} {e : OpenPartialHomeomorph H H}
-    (he : e.toPartialHomeomorph ∈ G) (hxe : x ∈ e.source) :
+/-- If the source of `e ∈ G` is a neighborhood of `x` within `s`, then `P` is invariant under
+precomposition with `e.symm`. The source of `e` doesn't have to be open. -/
+theorem right_invariance {s : Set H} {x : H} {f : H → H'} {e : PartialHomeomorph H H}
+    (he : e ∈ G) (hes : e.source ∈ 𝓝[s] x) (hxe : x ∈ e.source) :
     P (f ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x) ↔ P f s x := by
   refine ⟨fun h ↦ ?_, hG.right_invariance' he hxe⟩
   have := hG.right_invariance' (e := e.symm) (G.symm he) (e.mapsTo hxe) h
-  rw [e.symm_symm, e.left_inv hxe] at this
-  refine hG.congr ?_ ((hG.congr_set ?_).mp this)
-  · refine eventually_of_mem (e.open_source.mem_nhds hxe) fun x' hx' ↦ ?_
-    simp_rw [Function.comp_apply, e.left_inv hx']
-  · refine eventually_of_mem (e.open_source.mem_nhds hxe) fun x' hx' ↦ ?_
-    simp [e.left_inv hx', e.mapsTo hx', hx']
+  rw [e.symm_symm, e.left_inv hxe, e.symm_target, e.source_inter_preimage_target_inter,
+    e.source_inter_preimage_inv_preimage, inter_comm] at this
+  rw [hG.is_local_nhds hes]
+  exact hG.congr_of_forall (fun y hy ↦ congrArg f (e.left_inv hy.2)) (congrArg f (e.left_inv hxe))
+    this
 
 end LocalInvariantProp
 
@@ -261,9 +260,14 @@ theorem liftPropWithinAt_indep_chart_source_aux (g : M → H')
     P (g ∘ (chartAt H x).symm) ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s)
         (chartAt H x x) ↔
       P (g ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x) := by
-  rw [← hG.right_invariance (compatible_of_mem_maximalAtlas_right (x := x) he)]; swap
-  · simp [xe]
-  simp only [OpenPartialHomeomorph.trans_apply, mem_chart_source, OpenPartialHomeomorph.left_inv]
+  have hes : ((chartAt H x).symm ≫ₕ e).toPartialHomeomorph.source ∈
+      𝓝[(chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s] (chartAt H x x) :=
+    mem_nhdsWithin_of_mem_nhds <| ((chartAt H x).symm ≫ₕ e).open_source.mem_nhds (by simp [xe])
+  rw [← hG.right_invariance (compatible_of_mem_maximalAtlas_right (x := x) he) hes
+    (mem_of_mem_nhds <| ((chartAt H x).symm ≫ₕ e).open_source.mem_nhds (by simp [xe]))]
+  simp only [OpenPartialHomeomorph.coe_toPartialHomeomorph,
+    OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
+    OpenPartialHomeomorph.trans_apply, mem_chart_source, OpenPartialHomeomorph.left_inv]
   apply hG.congr_set_fun
   · refine (eventually_of_mem ?_ fun y (hy : y ∈ e.symm ⁻¹' (chartAt H x).source) ↦ ?_).set_eq
     · refine (e.symm.continuousAt <| e.mapsTo xe).preimage_mem_nhds
@@ -278,9 +282,11 @@ theorem liftPropWithinAt_indep_chart_target_aux2 (g : H → M') {x : H} {s : Set
     (hf : f ∈ G'.maximalAtlas M')
     (xf : g x ∈ f.source) (hgs : ContinuousWithinAt g s x) :
     P ((chartAt H' (g x)) ∘ g) s x ↔ P (f ∘ g) s x := by
-  have hcont : ContinuousWithinAt ((chartAt H' (g x)) ∘ g) s x :=
-    ((chartAt H' (g x)).continuousAt (by simp)).comp_continuousWithinAt hgs
-  rw [← hG.left_invariance (compatible_of_mem_maximalAtlas_right (x := g x) hf) hcont
+  have hfs : chartAt H' (g x) ∘ g ⁻¹' ((chartAt H' (g x)).symm ≫ₕ f).source ∈ 𝓝[s] x := by
+    filter_upwards [hgs (chart_source_mem_nhds H' (g x)), hgs (f.open_source.mem_nhds xf)]
+      with y hy hyf
+    simp_all [mfld_simps]
+  rw [← hG.left_invariance (compatible_of_mem_maximalAtlas_right (x := g x) hf) hfs
       (by simp [xf, mfld_simps])]
   refine hG.congr_iff_nhdsWithin ?_ (by simp)
   exact (hgs.eventually <| (chartAt H' (g x)).eventually_left_inverse
@@ -617,10 +623,12 @@ open OpenPartialHomeomorph
 
 /-- A function from a model space `H` to itself is a local structomorphism, with respect to a
 structure groupoid `G` for `H`, relative to a set `s` in `H`, if for all points `x` in the set, the
-function agrees with a `G`-structomorphism on `s` in a neighbourhood of `x`. -/
+function agrees with a `G`-structomorphism on `s` in a neighbourhood of `x`.
+
+The `G`-structomorphism has to be defined only on a neighborhood of `x` within `s`. In particular,
+this definition doesn't say that `f` is open near `x`. -/
 def IsLocalStructomorphWithinAt (f : H → H) (s : Set H) (x : H) : Prop :=
-  x ∈ s → ∃ e : OpenPartialHomeomorph H H,
-    e.toPartialHomeomorph ∈ G ∧ EqOn f e.toFun (s ∩ e.source) ∧ x ∈ e.source
+  x ∈ s → ∃ e : PartialHomeomorph H H, e ∈ G ∧ EqOn f e (s ∩ e.source) ∧ e.source ∈ 𝓝[s] x
 
 /-- For a groupoid `G` which is `ClosedUnderRestriction`, being a local structomorphism is a local
 invariant property. -/
@@ -631,24 +639,28 @@ theorem isLocalStructomorphWithinAt_localInvariantProp [ClosedUnderRestriction G
       constructor
       · rintro h hx
         rcases h hx.1 with ⟨e, heG, hef, hex⟩
-        have : s ∩ u ∩ e.source ⊆ s ∩ e.source := by mfld_set_tac
-        exact ⟨e, heG, hef.mono this, hex⟩
+        exact ⟨e, heG, hef.mono (by gcongr; exact inter_subset_left),
+          nhdsWithin_mono _ inter_subset_left hex⟩
       · rintro h hx
         rcases h ⟨hx, hux⟩ with ⟨e, heG, hef, hex⟩
-        refine ⟨e.restr (interior u), ?_, ?_, ?_⟩
-        · exact closedUnderRestriction' heG isOpen_interior
-        · have : s ∩ u ∩ e.source = s ∩ (e.source ∩ u) := by mfld_set_tac
-          simpa only [this, interior_interior, hu.interior_eq, mfld_simps] using hef
-        · simp only [*, hu.interior_eq, mfld_simps]
+        refine ⟨e.restr u, closedUnderRestriction' heG hu, ?_, ?_⟩
+        · rintro y ⟨hys, hye, hyu⟩
+          exact hef ⟨⟨hys, hyu⟩, hye⟩
+        · rw [nhdsWithin_inter_of_mem' (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hux))] at hex
+          exact inter_mem hex (mem_nhdsWithin_of_mem_nhds (hu.mem_nhds hux))
     right_invariance' := by
-      intro s x f e' he'G he'x h hx
-      have hxs : x ∈ s := by simpa only [e'.left_inv he'x, mfld_simps] using hx.2
+      rintro s x f e' he'G he'x h ⟨-, hx⟩
+      have hxs : x ∈ s := by simpa only [mem_preimage, e'.left_inv he'x] using hx
       rcases h hxs with ⟨e, heG, hef, hex⟩
       refine ⟨e'.symm.trans e, G.trans (G.symm he'G) heG, ?_, ?_⟩
-      · intro y hy
-        simp only [mfld_simps] at hy
-        simp only [hef ⟨hy.1.2, hy.2.2⟩, mfld_simps]
-      · simp only [hex, he'x, mfld_simps]
+      · rintro y ⟨⟨-, hys⟩, -, hye⟩
+        exact hef ⟨hys, hye⟩
+      · have : Tendsto e'.symm (𝓝[e'.target ∩ e'.symm ⁻¹' s] (e' x)) (𝓝[s] x) := by
+          have := (e'.continuousOn_symm _ (e'.map_source he'x)).mono
+            (inter_subset_left (t := e'.symm ⁻¹' s))
+          rw [ContinuousWithinAt, e'.left_inv he'x] at this
+          exact tendsto_nhdsWithin_iff.2 ⟨this, eventually_mem_nhdsWithin.mono fun _ hy ↦ hy.2⟩
+        exact inter_mem (mem_of_superset self_mem_nhdsWithin inter_subset_left) (this hex)
     congr_of_forall := by
       intro s x f g hfgs _ h hx
       rcases h hx with ⟨e, heG, hef, hex⟩
@@ -656,13 +668,13 @@ theorem isLocalStructomorphWithinAt_localInvariantProp [ClosedUnderRestriction G
       intro y hy
       rw [← hef hy, hfgs y hy.1]
     left_invariance' := by
-      intro s x f e' he'G _ hfx h hx
+      intro s x f e' he'G hs hfx h hx
       rcases h hx with ⟨e, heG, hef, hex⟩
       refine ⟨e.trans e', G.trans heG he'G, ?_, ?_⟩
-      · intro y hy
-        simp only [mfld_simps] at hy
-        simp only [hef ⟨hy.1, hy.2.1⟩, mfld_simps]
-      · simpa only [hex, hef ⟨hx, hex⟩, mfld_simps] using hfx }
+      · rintro y ⟨hys, hye, -⟩
+        exact congrArg e' (hef ⟨hys, hye⟩)
+      · filter_upwards [hex, self_mem_nhdsWithin] with y hye hys
+        exact ⟨hye, show e y ∈ e'.source from hef ⟨hys, hye⟩ ▸ hs hys⟩ }
 
 /-- A slight reformulation of `IsLocalStructomorphWithinAt` when `f` is an open partial homeomorph.
   This gives us an `e` that is defined on a subset of `f.source`. -/
@@ -670,19 +682,15 @@ theorem _root_.OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff {G : Struct
     [ClosedUnderRestriction G] (f : OpenPartialHomeomorph H H) {s : Set H} {x : H}
     (hx : x ∈ f.source ∪ sᶜ) :
     G.IsLocalStructomorphWithinAt (⇑f) s x ↔
-      x ∈ s → ∃ e : OpenPartialHomeomorph H H,
-      e.toPartialHomeomorph ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) (s ∩ e.source) ∧
-        x ∈ e.source := by
+      x ∈ s → ∃ e : PartialHomeomorph H H,
+      e ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) (s ∩ e.source) ∧ e.source ∈ 𝓝[s] x := by
   constructor
   · intro hf h2x
     obtain ⟨e, he, hfe, hxe⟩ := hf h2x
-    refine ⟨e.restr f.source, closedUnderRestriction' he isOpen_interior, ?_, ?_, hxe, ?_⟩
-    · simp_rw [OpenPartialHomeomorph.restr_source]
-      exact inter_subset_right.trans interior_subset
-    · intro x' hx'
-      exact hfe ⟨hx'.1, hx'.2.1⟩
-    · rw [f.open_source.interior_eq]
-      exact Or.resolve_right hx (not_not.mpr h2x)
+    refine ⟨e.restr f.source, closedUnderRestriction' he f.open_source, inter_subset_right,
+      hfe.mono (inter_subset_inter_right _ inter_subset_left), inter_mem hxe ?_⟩
+    exact mem_nhdsWithin_of_mem_nhds <|
+      f.open_source.mem_nhds <| hx.resolve_right (not_not.mpr h2x)
   · intro hf hx
     obtain ⟨e, he, -, hfe, hxe⟩ := hf hx
     exact ⟨e, he, hfe, hxe⟩
@@ -693,20 +701,21 @@ theorem _root_.OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff' {G : Struc
     [ClosedUnderRestriction G] (f : OpenPartialHomeomorph H H) {s : Set H} {x : H}
     (hs : f.source ⊆ s) (hx : x ∈ f.source ∪ sᶜ) :
     G.IsLocalStructomorphWithinAt (⇑f) s x ↔
-      x ∈ s → ∃ e : OpenPartialHomeomorph H H,
-      e.toPartialHomeomorph ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) e.source ∧ x ∈ e.source := by
+      x ∈ s → ∃ e : PartialHomeomorph H H,
+      e ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) e.source ∧ e.source ∈ 𝓝 x := by
   rw [f.isLocalStructomorphWithinAt_iff hx]
-  refine imp_congr_right fun _ ↦ exists_congr fun e ↦ and_congr_right fun _ ↦ ?_
+  refine forall_congr' fun hxs ↦ exists_congr fun e ↦ and_congr_right fun _ ↦ ?_
   refine and_congr_right fun h2e ↦ ?_
-  rw [inter_eq_right.mpr (h2e.trans hs)]
+  rw [inter_eq_right.mpr (h2e.trans hs), nhdsWithin_eq_nhds.2]
+  exact mem_of_superset (f.open_source.mem_nhds <| hx.resolve_right (not_not.mpr hxs)) hs
 
 /-- A slight reformulation of `IsLocalStructomorphWithinAt` when `f` is an open partial homeomorph
 and the set we're considering is `f.source`. -/
 theorem _root_.OpenPartialHomeomorph.isLocalStructomorphWithinAt_source_iff
     {G : StructureGroupoid H} [ClosedUnderRestriction G] (f : OpenPartialHomeomorph H H) {x : H} :
     G.IsLocalStructomorphWithinAt (⇑f) f.source x ↔
-      x ∈ f.source → ∃ e : OpenPartialHomeomorph H H,
-      e.toPartialHomeomorph ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) e.source ∧ x ∈ e.source :=
+      x ∈ f.source → ∃ e : PartialHomeomorph H H,
+      e ∈ G ∧ e.source ⊆ f.source ∧ EqOn f (⇑e) e.source ∧ e.source ∈ 𝓝 x :=
   haveI : x ∈ f.source ∪ f.sourceᶜ := by simp_rw [union_compl_self, mem_univ]
   f.isLocalStructomorphWithinAt_iff' Subset.rfl this
 
@@ -739,18 +748,19 @@ theorem HasGroupoid.comp
       obtain ⟨φ, hφG₁, hφ, hφ_dom⟩ := LocalInvariantProp.liftPropOn_indep_chart
         (isLocalStructomorphWithinAt_localInvariantProp G₁) hf hf'
         (H _ hee') hxs' hxs
+      obtain ⟨t, ht, hxt, htφ⟩ := mem_nhdsWithin.1 hφ_dom
       simp_rw [← OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_assoc] at hφ
       simp_rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.trans_assoc]
       have hs : IsOpen (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').source :=
         (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').open_source
-      refine ⟨_, hs.inter φ.open_source, ?_, ?_⟩
-      · simp only [hx, hφ_dom, mfld_simps]
-      · rw [← toPartialHomeomorph_restr' _ (hs.inter φ.open_source),
-          OpenPartialHomeomorph.restr_source_inter]
-        refine G₁.mem_of_eqOnSource (closedUnderRestriction' hφG₁ isOpen_interior) <|
-          EqOnSource.toPartialHomeomorph <| Set.EqOn.restr_eqOn_source (hφ.mono ?_)
-        mfld_set_tac }
+      have hsub : (f.symm ≫ₕ e.symm ≫ₕ e' ≫ₕ f').source ⊆
+          f.target ∩ f.symm ⁻¹' (e.symm ≫ₕ e').source := by mfld_set_tac
+      refine ⟨_, hs.inter ht, ⟨by simp only [hx, mfld_simps], hxt⟩, ?_⟩
+      refine G₁.mem_of_eqOnSource (closedUnderRestriction' hφG₁ (hs.inter ht)) ⟨?_, ?_⟩
+      · ext y
+        exact ⟨fun hy ↦ ⟨htφ ⟨hy.2.2, hsub hy.1⟩, hy.2⟩, fun hy ↦ ⟨hy.2.1, hy.2⟩⟩
+      · exact fun y hy ↦ hφ ⟨hsub hy.1, htφ ⟨hy.2.2, hsub hy.1⟩⟩ }
 
 end LocalStructomorph
 

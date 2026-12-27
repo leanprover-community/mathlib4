@@ -170,9 +170,10 @@ theorem differentiableWithinAt_localInvariantProp :
     right_invariance' := by
       intro s x f e he hx h
       rw [DifferentiableWithinAtProp] at h ⊢
-      have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, mfld_simps]
+      have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, e.left_inv, mfld_simps]
       rw [this] at h
-      have : I (e x) ∈ I.symm ⁻¹' e.target ∩ Set.range I := by simp only [hx, mfld_simps]
+      have : I (e x) ∈ I.symm ⁻¹' e.target ∩ Set.range I := by
+        simp only [hx, e.map_source, mfld_simps]
       have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
       convert (h.comp' _ (this.differentiableWithinAt one_ne_zero)).mono _ using 1
       · ext y; simp only [mfld_simps]

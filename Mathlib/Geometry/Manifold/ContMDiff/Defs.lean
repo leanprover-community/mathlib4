@@ -112,9 +112,9 @@ theorem contDiffWithinAt_localInvariantProp_of_le (n m : ℕ∞ω) (hmn : m ≤ 
     apply ContinuousAt.preimage_mem_nhds I.continuous_symm.continuousAt this
   right_invariance' {s x f e} he hx h := by
     rw [ContDiffWithinAtProp] at h ⊢
-    have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, mfld_simps]
+    have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, e.left_inv, mfld_simps]
     rw [this] at h
-    have : I (e x) ∈ I.symm ⁻¹' e.target ∩ range I := by simp only [hx, mfld_simps]
+    have : I (e x) ∈ I.symm ⁻¹' e.target ∩ range I := by simp only [hx, e.map_source, mfld_simps]
     have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
     convert (h.comp_inter _ (this.of_le hmn)).mono _ using 1
     · ext y; simp only [mfld_simps]

@@ -29,8 +29,8 @@ assert_not_exists mfderiv
 
 public section
 
-open Set ChartedSpace IsManifold
-open scoped Manifold ContDiff
+open Set Filter ChartedSpace IsManifold
+open scoped Manifold Topology ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   -- declare a `C^n` manifold `M` over the pair `(E, H)`.
@@ -164,10 +164,11 @@ theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
     (extChartAt_target_mem_nhdsWithin x)
 
 /-- An element of `contDiffGroupoid n I` is `C^n`. -/
-theorem contMDiffOn_of_mem_contDiffGroupoid {e' : OpenPartialHomeomorph H H}
-    (h : e'.toPartialHomeomorph ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
-  contMDiffOn_of_mem_maximalAtlas <| IsManifold.mem_maximalAtlas_iff.2 <|
-    (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
+theorem contMDiffOn_of_mem_contDiffGroupoid {e' : PartialHomeomorph H H}
+    (h : e' ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source := by
+  intro x hx
+  refine contMDiffWithinAt_iff.2 ⟨e'.continuousOn x hx, ?_⟩
+  simpa only [mfld_simps] using! h.1 (I x) (by simp [hx])
 
 lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
     (φ : OpenPartialHomeomorph M H) (hφ : ContMDiffOn I I n φ φ.source)
@@ -228,9 +229,8 @@ variable [IsManifold I n M] [ChartedSpace H M'] [IsM' : IsManifold I n M']
 theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorph M M'}
     (hf : LiftPropOn (contDiffGroupoid n I).IsLocalStructomorphWithinAt f f.source) :
     ContMDiffOn I I n f f.source := by
-  -- It suffices to show regularity near each `x`
-  apply contMDiffOn_of_locally_contMDiffOn
   intro x hx
+  -- It suffices to show regularity in a neighborhood of each `x`
   let c := chartAt H x
   let c' := chartAt H (f x)
   obtain ⟨-, hxf⟩ := hf x hx
@@ -238,35 +238,34 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff_aux {f : OpenPartialHomeomorp
   -- the `contDiffGroupoid`.
   obtain
     ⟨e, he, he' : EqOn (c' ∘ f ∘ c.symm) e (c.target ∩ c.symm ⁻¹' f.source ∩ e.source),
-      hex : c x ∈ e.source⟩ :=
+      hex : e.source ∈ 𝓝[c.target ∩ c.symm ⁻¹' f.source] (c x)⟩ :=
     hxf (by simp only [hx, mfld_simps])
   -- We choose a convenient set `s` in `M`.
-  let s : Set M := (f.trans c').source ∩ ((c.trans e).trans c'.symm).source
-  refine ⟨s, (f.trans c').open_source.inter ((c.trans e).trans c'.symm).open_source, ?_, ?_⟩
-  · simp only [s, mfld_simps]
-    rw [← he'] <;> simp only [c, c', hx, hex, mfld_simps]
-  -- We need to show `f` is `ContMDiffOn` the domain `s ∩ f.source`.  We show this in two
+  let s : Set M := f.source ∩ f ⁻¹' c'.source ∩ (c.source ∩ c ⁻¹' e.source)
+  have hs : s ∈ 𝓝 x := by
+    have hc : Tendsto c (𝓝 x) (𝓝[c.target ∩ c.symm ⁻¹' f.source] (c x)) := by
+      refine tendsto_nhdsWithin_iff.2 ⟨c.continuousAt (mem_chart_source H x), ?_⟩
+      filter_upwards [chart_source_mem_nhds H x, f.open_source.mem_nhds hx] with y hyc hyf
+      simp only [c, hyc, hyf, mfld_simps]
+    refine inter_mem ((f.isOpen_inter_preimage c'.open_source).mem_nhds ?_)
+      (inter_mem (chart_source_mem_nhds H x) (hc hex))
+    exact ⟨hx, mem_chart_source H (f x)⟩
+  refine ContMDiffAt.contMDiffWithinAt (ContMDiffOn.contMDiffAt ?_ hs)
+  have hfe : ∀ y ∈ s, c' (f y) = e (c y) := by
+    rintro y ⟨⟨hyf, -⟩, hyc, hye⟩
+    rw [← he' ⟨⟨c.map_source hyc, by simpa only [mem_preimage, c.left_inv hyc] using hyf⟩, hye⟩]
+    simp only [Function.comp_apply, c.left_inv hyc]
+  -- We need to show `f` is `ContMDiffOn` the domain `s`.  We show this in two
   -- steps: `f` is equal to `c'.symm ∘ e ∘ c` on that domain and that function is
   -- `ContMDiffOn` it.
   have H₁ : ContMDiffOn I I n (c'.symm ∘ e ∘ c) s := by
     have hc' : ContMDiffOn I I n c'.symm _ := contMDiffOn_chart_symm
     have he'' : ContMDiffOn I I n e _ := contMDiffOn_of_mem_contDiffGroupoid he
     have hc : ContMDiffOn I I n c _ := contMDiffOn_chart
-    refine (hc'.comp' (he''.comp' hc)).mono ?_
-    dsimp [s, c, c']
-    mfld_set_tac
-  have H₂ : EqOn f (c'.symm ∘ e ∘ c) s := by
-    intro y hy
-    simp only [s, mfld_simps] at hy
-    have hy₁ : f y ∈ c'.source := by simp only [hy, mfld_simps]
-    have hy₂ : y ∈ c.source := by simp only [hy, mfld_simps]
-    have hy₃ : c y ∈ c.target ∩ c.symm ⁻¹' f.source ∩ e.source := by simp only [hy, mfld_simps]
-    calc
-      f y = c'.symm (c' (f y)) := by rw [c'.left_inv hy₁]
-      _ = c'.symm (c' (f (c.symm (c y)))) := by rw [c.left_inv hy₂]
-      _ = c'.symm (e (c y)) := by rw [← he' hy₃]; rfl
-  refine (H₁.congr H₂).mono ?_
-  mfld_set_tac
+    exact hc'.comp (he''.comp (hc.mono fun y hy ↦ hy.2.1) fun y hy ↦ hy.2.2)
+      fun y hy ↦ show e (c y) ∈ c'.target from hfe y hy ▸ c'.map_source hy.1.2
+  exact H₁.congr fun y hy ↦ by
+    rw [Function.comp_apply, Function.comp_apply, ← hfe y hy, c'.left_inv hy.1.2]
 
 /-- Let `M` and `M'` be manifolds with the same model-with-corners, `I`.  Then `f : M → M'`
 is a local structomorphism for `I`, if and only if it is manifold-`C^n` on the domain of definition
@@ -287,40 +286,30 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     obtain ⟨-, hxf⟩ := h x hx
     refine ⟨(f.symm.continuousAt hX).continuousWithinAt, fun h2x => ?_⟩
     obtain ⟨e, he, h2e, hef, hex⟩ :
-      ∃ e : OpenPartialHomeomorph H H,
-        e.toPartialHomeomorph ∈ contDiffGroupoid n I ∧
+      ∃ e : PartialHomeomorph H H,
+        e ∈ contDiffGroupoid n I ∧
           e.source ⊆ (c.symm ≫ₕ f ≫ₕ c').source ∧
-            EqOn (c' ∘ f ∘ c.symm) e e.source ∧ c x ∈ e.source := by
+            EqOn (c.symm ≫ₕ f ≫ₕ c') e e.source ∧ e.source ∈ 𝓝 (c x) := by
       have h1 : c' = chartAt H (f x) := by simp only [x, c', f.right_inv hX]
       have h2 : c' ∘ f ∘ c.symm = ⇑(c.symm ≫ₕ f ≫ₕ c') := rfl
       have hcx : c x ∈ c.target ∩ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
-      rw [h2]
       rw [← h1, h2, OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff'] at hxf
       · exact hxf hcx
       · dsimp [x, c]; mfld_set_tac
       · apply Or.inl
         simp only [c, hx, h1, mfld_simps]
-    have h2X : c' X = e (c (f.symm X)) := by
-      rw [← hef hex]
-      dsimp only [Function.comp_def]
-      have hfX : f.symm X ∈ c.source := by simp only [c, x, mfld_simps]
-      rw [c.left_inv hfX, f.right_inv hX]
-    have h3e : EqOn (c ∘ f.symm ∘ c'.symm) e.symm
-        (c'.target ∩ c'.symm ⁻¹' f.target ∩ e.target) := by
-      have h1 : EqOn (c.symm ≫ₕ f ≫ₕ c').symm e.symm (e.target ∩ e.target) := by
-        apply EqOn.symm
-        refine e.isImage_source_target.symm_eqOn_of_inter_eq_of_eqOn ?_ ?_
-        · rw [inter_self, inter_eq_right.mpr h2e]
-        · rw [inter_self]; exact hef.symm
-      have h2 : e.target ⊆ (c.symm ≫ₕ f ≫ₕ c').target := by
-        intro x hx; rw [← e.right_inv hx, ← hef (e.symm.mapsTo hx)]
-        exact OpenPartialHomeomorph.mapsTo _ (h2e <| e.symm.mapsTo hx)
-      rw [inter_self] at h1
-      rwa [inter_eq_right.mpr]
-      refine h2.trans ?_
-      mfld_set_tac
-    refine ⟨e.symm, StructureGroupoid.symm _ he, h3e, ?_⟩
-    rw [h2X]; exact e.mapsTo hex
+    have h2X : (c.symm ≫ₕ f ≫ₕ c') (c x) = c' X := by
+      simp only [x, c, mfld_simps, f.right_inv hX]
+    refine ⟨e.symm, StructureGroupoid.symm _ he, ?_, mem_nhdsWithin_of_mem_nhds ?_⟩
+    · rintro y ⟨-, hy⟩
+      have hy' := e.map_target hy
+      calc
+        (c ∘ f.symm ∘ c'.symm) y = (c.symm ≫ₕ f ≫ₕ c').symm y := rfl
+        _ = (c.symm ≫ₕ f ≫ₕ c').symm ((c.symm ≫ₕ f ≫ₕ c') (e.symm y)) := by
+          rw [hef hy', e.right_inv hy]
+        _ = e.symm y := OpenPartialHomeomorph.left_inv _ (h2e hy')
+    · rw [← h2X, e.symm_source, ← e.image_source_eq_target, ← hef.image_eq]
+      exact OpenPartialHomeomorph.image_mem_nhds _ (h2e (mem_of_mem_nhds hex)) hex
   · -- We now show the converse: an open partial homeomorphism `f : M → M'` which is `C^n` in both
     -- directions is a local structomorphism.  We do this by proposing
     -- `((chart_at H x).symm.trans f).trans (chart_at H (f x))` as a candidate for a structomorphism
@@ -331,7 +320,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     let c' := chartAt H (f x)
     rintro (hx' : c x ∈ c.target ∩ c.symm ⁻¹' f.source)
     -- propose `(c.symm.trans f).trans c'` as a candidate for a local structomorphism of `H`
-    refine ⟨(c.symm.trans f).trans c', ⟨?_, ?_⟩, (?_ : EqOn (c' ∘ f ∘ c.symm) _ _), ?_⟩
+    refine ⟨((c.symm.trans f).trans c').toPartialHomeomorph, ⟨?_, ?_⟩,
+      (?_ : EqOn (c' ∘ f ∘ c.symm) _ _), ?_⟩
     · -- regularity of the candidate local structomorphism in the forward direction
       intro y hy
       simp only [mfld_simps] at hy
@@ -363,7 +353,8 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       · dsimp [c, c']; mfld_set_tac
     -- now check the candidate local structomorphism agrees with `f` where it is supposed to
     · simp only [mfld_simps]; apply eqOn_refl
-    · simp only [c, c', hx, mfld_simps]
+    · refine mem_nhdsWithin_of_mem_nhds (((c.symm.trans f).trans c').open_source.mem_nhds ?_)
+      simp only [c, c', hx, mfld_simps]
 
 end IsLocalStructomorph
 
