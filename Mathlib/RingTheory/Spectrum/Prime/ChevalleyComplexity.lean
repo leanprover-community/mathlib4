@@ -554,7 +554,7 @@ private lemma statement : ∀ S : InductionObj R n, Statement R₀ R n S := by
 end PolynomialC
 
 open PolynomialC InductionObj in
-/-- The `C : R → R[X]` case of **Chevalley's theorem** with complexity bound. -/
+/-- The `C : R → R[X]` case of *Chevalley's theorem* with complexity bound. -/
 lemma chevalley_polynomialC {R : Type*} [CommRing R] (M : Submodule ℤ R) (hM : 1 ∈ M)
     (S : ConstructibleSetData R[X]) (hS : ∀ C ∈ S, ∀ j k, (C.g j).coeff k ∈ M) :
     ∃ T : ConstructibleSetData R,
@@ -666,7 +666,7 @@ lemma degBound_pos (k : ℕ) (D : ℕ → ℕ) : ∀ n, 0 < degBound k D n
 end MvPolynomialC
 
 open MvPolynomialC in
-/-- The `C : R → R[X₁, ..., Xₘ]` case of **Chevalley's theorem** with complexity bound. -/
+/-- The `C : R → R[X₁, ..., Xₘ]` case of *Chevalley's theorem* with complexity bound. -/
 lemma chevalley_mvPolynomialC
     {M : Submodule ℤ R} (hM : 1 ∈ M) (k : ℕ) (d : Multiset (Fin n))
     (S : ConstructibleSetData (MvPolynomial (Fin n) R))
@@ -790,7 +790,7 @@ end ChevalleyThm
 
 open ChevalleyThm
 
-/-- **Chevalley's theorem** with complexity bound.
+/-- *Chevalley's theorem* with complexity bound.
 
 A constructible set of complexity at most `M` in `Spec R[X₁, ..., Xₘ]` gets mapped under
 `f : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ]` to a constructible set of complexity `O_{M, m, n}(1)` in

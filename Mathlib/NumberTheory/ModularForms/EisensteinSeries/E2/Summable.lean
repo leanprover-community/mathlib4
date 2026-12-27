@@ -20,10 +20,10 @@ prove how it transforms under the slash action.
 The key results concern the difference between two different orders of summation for the
 telescoping series `∑_{m,n} (1/(mz + n) - 1/(mz + n + 1))`:
 
-1. **`tsum_symmetricIco_tsum_sub_eq`**: Summing first over `n` (in symmetric intervals), then `m`:
+1. *`tsum_symmetricIco_tsum_sub_eq`*: Summing first over `n` (in symmetric intervals), then `m`:
    `∑'[symmetricIco] n : ℤ, ∑' m : ℤ, (1/(mz+n) - 1/(mz+n+1)) = -2πi/z`
 
-2. **`tsum_tsum_symmetricIco_sub_eq`**: Summing first over `m`, then `n` (in symmetric intervals):
+2. *`tsum_tsum_symmetricIco_sub_eq`*: Summing first over `m`, then `n` (in symmetric intervals):
    `∑' m : ℤ, ∑'[symmetricIco] n : ℤ, (1/(mz+n) - 1/(mz+n+1)) = 0`
 
 The difference `-2πi/z` between these two orderings is precisely the correction term
@@ -234,7 +234,7 @@ private lemma aux_tsum_identity_2 (d : ℕ+) :
     simp only [cotTerm, one_div] at *
     simp only [← Nat.cast_add_one] at this
     rw [summable_nat_add_iff (f := fun n ↦ (-d / (z : ℂ) - n)⁻¹ + (-d / (z : ℂ) + n)⁻¹)] at this
-    apply this.subtype
+    exact this.comp_injective PNat.coe_injective
 
 private lemma aux_tendsto_tsum_cexp_pnat :
     Tendsto (fun N : ℕ+ ↦ ∑' (n : ℕ+), cexp (2 * π * I * (-N / z)) ^ (n : ℕ)) atTop (𝓝 0) := by

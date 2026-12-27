@@ -1044,7 +1044,7 @@ theorem subset_union {R : Type u} [Ring R] {I J K : Ideal R} :
     (I : Set R) ⊆ J ∪ K ↔ I ≤ J ∨ I ≤ K :=
   AddSubgroupClass.subset_union
 
-/-- **Prime avoidance**: if an ideal `I` is contained in a finite union of ideals `f i`, all of
+/-- *Prime avoidance*: if an ideal `I` is contained in a finite union of ideals `f i`, all of
 which are prime except possibly `f a` and `f b`, then `I` is contained in one of them.
 
 Atiyah-Macdonald 1.11, Eisenbud 3.3, Matsumura Ex.1.6. -/
