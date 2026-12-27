@@ -13,10 +13,15 @@ public import Mathlib.CategoryTheory.Sites.Equivalence
 In this file, given a Grothendieck topology `J` on a category `C` and `X : C`, we construct
 a Grothendieck topology `J.over X` on the category `Over X`. In order to do this,
 we first construct a bijection `Sieve.overEquiv Y : Sieve Y ≃ Sieve Y.left`
-for all `Y : Over X`. Then, as it is stated in SGA 4 III 5.2.1, a sieve of `Y : Over X`
-is covering for `J.over X` if and only if the corresponding sieve of `Y.left`
-is covering for `J`. As a result, the forgetful functor
+for all `Y : Over X`. Then, as it is stated in {cite "sga-4-tome-1"}[SGA 4], Exposé III, 5.2.1,
+a sieve of `Y : Over X` is covering for `J.over X` if and only if the corresponding sieve of
+`Y.left` is covering for `J`. As a result, the forgetful functor
 `Over.forget X : Over X ⥤ X` is both cover-preserving and cover-lifting.
+
+## References
+
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 @[expose] public section

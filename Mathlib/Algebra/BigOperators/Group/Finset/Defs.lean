@@ -39,6 +39,11 @@ Let `s` be a `Finset ι`, and `f : ι → β` a function.
 The first arguments in all definitions and lemmas is the codomain of the function of the big
 operator. This is necessary for the heuristic in `@[to_additive]`.
 See the documentation of `to_additive.attr` for more information.
+
+## References
+
+* {cite "GrahamKnuthPatashnik1994"}[R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete
+  Mathematics_]
 -/
 
 @[expose] public section
@@ -93,7 +98,7 @@ In practice, this means that parentheses should be placed as follows:
 ∑ k ∈ K, (a k + b k) = ∑ k ∈ K, a k + ∑ k ∈ K, b k →
   ∏ k ∈ K, a k * b k = (∏ k ∈ K, a k) * (∏ k ∈ K, b k)
 ```
-(Example taken from page 490 of Knuth's _Concrete Mathematics_.)
+(Example taken from {cite "GrahamKnuthPatashnik1994"}[Graham–Knuth–Patashnik 1994], page 490.)
 -/
 
 namespace BigOperators

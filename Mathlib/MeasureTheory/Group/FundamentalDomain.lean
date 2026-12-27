@@ -39,6 +39,10 @@ We also generate additive versions of all theorems in this file using the `to_ad
   Elements of `s` that belong to some other translate of `s`.
 * `MeasureTheory.fundamentalInterior`: Fundamental interior of a set under the action of a group.
   Elements of `s` that do not belong to any other translate of `s`.
+
+## References
+
+* {cite "kapovich2024"}[M. Kapovich, _A note on properly discontinuous actions_]
 -/
 
 @[expose] public section
@@ -643,7 +647,7 @@ end FundamentalDomainMeasure
 We define `HasFundamentalDomain` in order to be able to define the `covolume` of a quotient of `α`
 by a group `G`, which under reasonable conditions does not depend on the choice of fundamental
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
-delicate question which was recently addressed by Misha Kapovich: {url}`https://arxiv.org/abs/2301.05325`
+delicate question which was recently addressed in {cite "kapovich2024"}[Kapovich 2024].
 
 TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
 -/

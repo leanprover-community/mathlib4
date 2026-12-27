@@ -32,6 +32,11 @@ is also proved later in the file.
   a sequence of Lp functions converges in Lp if and only if it is uniformly integrable,
   uniformly tight and converges in measure.
 
+## References
+
+* {cite "dunfordSchwartz1958"}[N. Dunford, J. T. Schwartz, _Linear Operators, Part I: General
+  Theory_]
+
 ## Tags
 
 uniformly integrable, uniformly tight, Vitali convergence theorem
@@ -217,7 +222,8 @@ section VitaliConvergence
 variable {μ : Measure α} {p : ℝ≥0∞} {f : ℕ → α → G} {g : α → G}
 
 /-! Both directions and an iff version of Vitali's convergence theorem on measure spaces
-of not necessarily finite volume. See `Thm III.6.15` of Dunford & Schwartz, Part I (1958). -/
+of not necessarily finite volume. See Theorem III.6.15 of
+{cite "dunfordSchwartz1958"}[Dunford–Schwartz 1958]. -/
 
 /- We start with the reverse direction. We only need to show that uniform tightness follows
 from convergence in Lp. Mathlib already has the analogous `unifIntegrable_of_tendsto_Lp`

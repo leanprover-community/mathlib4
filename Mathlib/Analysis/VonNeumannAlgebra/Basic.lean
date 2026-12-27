@@ -15,13 +15,17 @@ We give the "abstract" and "concrete" definitions of a von Neumann algebra.
 We still have a major project ahead of us to show the equivalence between these definitions!
 
 An abstract von Neumann algebra `WStarAlgebra M` is a C⋆ algebra with a Banach space predual,
-per Sakai (1971).
+per {cite "sakai1971"}[Sakai 1971].
 
 A concrete von Neumann algebra `VonNeumannAlgebra H` (where `H` is a Hilbert space)
 is a \*-closed subalgebra of bounded operators on `H` which is equal to its double commutant.
 
 We'll also need to prove the von Neumann double commutant theorem,
 that the concrete definition is equivalent to a \*-closed subalgebra which is weakly closed.
+
+## References
+
+* {cite "sakai1971"}[S. Sakai, _C⋆-algebras and W⋆-algebras_]
 -/
 
 @[expose] public section

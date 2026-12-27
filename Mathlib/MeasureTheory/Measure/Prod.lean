@@ -47,6 +47,10 @@ itself. We name the lemmas about the uncurried form with a prime.
 Tonelli's theorem has a different naming scheme, since the version for the uncurried version is
 reversed.
 
+## References
+
+* {cite "rudin1987"}[W. Rudin, _Real and Complex Analysis_]
+
 ## Tags
 
 product measure, Tonelli's theorem, Fubini-Tonelli theorem
@@ -403,13 +407,13 @@ See `measure_ae_null_of_prod_null` for the forward implication without the measu
 and `measure_prod_null_of_ae_null` for the reverse implication without the s-finiteness assumption.
 
 Note: the assumption `hs` cannot be dropped. For a counterexample, see
-Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
+{cite "rudin1987"}[Rudin 1987], example (c) in section 8.9. -/
 theorem measure_prod_null {s : Set (α × β)} (hs : MeasurableSet s) :
     μ.prod ν s = 0 ↔ (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   rw [prod_apply hs, lintegral_eq_zero_iff (measurable_measure_prodMk_left hs)]
 
 /-- Note: the converse is not true without assuming that `s` is measurable. For a counterexample,
-  see Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. -/
+  see {cite "rudin1987"}[Rudin 1987], example (c) in section 8.9. -/
 theorem measure_ae_null_of_prod_null {s : Set (α × β)} (h : μ.prod ν s = 0) :
     (fun x => ν (Prod.mk x ⁻¹' s)) =ᵐ[μ] 0 := by
   obtain ⟨t, hst, mt, ht⟩ := exists_measurable_superset_of_null h
@@ -436,7 +440,7 @@ omit hν in
   _ = (μ'.prod ν') s := (prod_apply hs).symm
 
 /-- Note: the converse is not true. For a counterexample, see
-  Walter Rudin _Real and Complex Analysis_, example (c) in section 8.9. It is true if the set is
+  {cite "rudin1987"}[Rudin 1987], example (c) in section 8.9. It is true if the set is
   measurable, see `ae_prod_mem_iff_ae_ae_mem`. -/
 theorem ae_ae_of_ae_prod {p : α × β → Prop} (h : ∀ᵐ z ∂μ.prod ν, p z) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂ν, p (x, y) :=

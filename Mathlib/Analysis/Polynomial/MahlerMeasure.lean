@@ -39,6 +39,11 @@ properties.
   at most the ℓ² norm of the coefficient vector.
 * `norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure`: *Mignotte's coefficient
   bound* — if `f = g * h` with `M(h) ≥ 1`, then `‖g.coeff n‖ ≤ C(deg g, n) · M(f)`.
+
+## References
+
+* {cite "landau1905"}[E. Landau, _Sur quelques théorèmes de M. Petrovitch relatifs aux zéros des
+  fonctions analytiques_]
 -/
 
 @[expose] public section
@@ -296,9 +301,9 @@ open MeasureTheory Set in
 /-- *Landau's inequality*: the Mahler measure of a polynomial is at most the ℓ² norm
 of its coefficient vector, `√(∑ ‖coeff i‖²)`.
 
-This is the classical inequality due to Landau (1905). Combined with the multiplicativity of the
-Mahler measure (`mahlerMeasure_mul`), it gives the Mignotte bound on coefficients of polynomial
-factors.
+This is the classical inequality due to {cite "landau1905"}[Landau 1905]. Combined with the
+multiplicativity of the Mahler measure (`mahlerMeasure_mul`), it gives the Mignotte bound on
+coefficients of polynomial factors.
 
 TODO: restate using a dedicated polynomial ℓ² norm once one is defined (see the TODO in
 `Mathlib.Analysis.Polynomial.Norm`).

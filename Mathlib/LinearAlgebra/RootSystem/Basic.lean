@@ -24,6 +24,10 @@ This file contains basic results for root systems and root data.
 * `RootSystem.mk'`: In characteristic zero over an integral domain, to check that a finite family of
   roots form a root system, we do not need to check that the coroots are stable under reflections
   since this follows from the corresponding property for the roots.
+
+## References
+
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 @[expose] public section
@@ -92,7 +96,8 @@ variable (P : RootPairing ι R M N) [Finite ι]
 Even though the roots may not span, coroots are distinguished by their pairing with the
 roots. The proof depends crucially on the fact that there are finitely-many roots.
 
-Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of SGA 3 XXI.
+Modulo trivial generalisations, this statement is exactly Lemma 1.1.4 on page 87 of
+{cite "demazure1970"}[SGA 3 XXI].
 -/
 lemma injOn_dualMap_subtype_span_root_coroot [HasUniqueDiv M] :
     InjOn ((span R (range P.root)).subtype.dualMap ∘ₗ P.toLinearMap.flip) (range P.coroot) := by

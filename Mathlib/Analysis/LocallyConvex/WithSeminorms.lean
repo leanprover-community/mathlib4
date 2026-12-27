@@ -28,8 +28,8 @@ public import Mathlib.Topology.MetricSpace.Equicontinuity
 * `PolynormableSpace 𝕜 E` is a class asserting that the (existing) topology on `E` is induced
   by _some_ family of `𝕜`-seminorms. If `𝕜` is `RCLike`, this is equivalent to
   `LocallyConvexSpace 𝕜 E`.
-  The terminology is inspired by N. Bourbaki, _Variétés différentielles et analytiques_. However,
-  unlike Bourbaki, we do not ask seminorms to be ultrametric when `𝕜` is ultrametric.
+  The terminology is inspired by {cite "bourbaki2007b"}[Bourbaki 2007]. However, unlike Bourbaki,
+  we do not ask seminorms to be ultrametric when `𝕜` is ultrametric.
 
 ## Main statements
 
@@ -53,6 +53,10 @@ Neumann boundedness in terms of that seminorm family. Together with
 * `WithSeminorms.isVonNBounded_iff_seminorm_bounded`
 * `WithSeminorms.image_isVonNBounded_iff_finset_seminorm_bounded`
 * `WithSeminorms.image_isVonNBounded_iff_seminorm_bounded`
+
+## References
+
+* {cite "bourbaki2007b"}[N. Bourbaki, _Variétés différentielles et analytiques_]
 
 ## Tags
 

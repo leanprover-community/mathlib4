@@ -52,11 +52,13 @@ It should be possible to unify some of the definitions here such as `LieModule.c
 * The definitions here allow for chains in representations of Lie algebras.
 * The proof that the roots of a Lie algebra are a root system currently depends on these results.
   (This can be resolved by proving the root reflection formula using the approach outlined in
-  Bourbaki Ch. VIII §2.2 Lemma 1 (page 80 of English translation, 88 of English PDF).)
+  {cite "bourbaki1975b"}[Bourbaki 2005], Chapter VIII, §2.2, Lemma 1 (page 80, or page 88 of the
+  PDF).)
 
 ## References
 
 * {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
 -/
 
 @[expose] public section

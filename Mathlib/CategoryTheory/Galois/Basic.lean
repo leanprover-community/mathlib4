@@ -19,7 +19,7 @@ import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 /-!
 # Definition and basic properties of Galois categories
 
-We define the notion of a Galois category and a fiber functor as in SGA1, following
+We define the notion of a Galois category and a fiber functor as in SGA 1, following
 the definitions in Lenstra's notes (see below for a reference).
 
 ## Main definitions
@@ -43,6 +43,7 @@ as this is not needed for the proof of the fundamental theorem on Galois categor
 ## References
 
 * {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
+* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
 -/
 
 @[expose] public section
@@ -55,7 +56,7 @@ open Limits CategoryTheory.Functor
 
 /-!
 A category `C` is a PreGalois category if it satisfies all properties
-of a Galois category in the sense of SGA1 that do not involve a fiber functor.
+of a Galois category in the sense of SGA 1 that do not involve a fiber functor.
 A Galois category should furthermore admit a fiber functor.
 
 The only difference between `[PreGaloisCategory C] (F : C ⥤ FintypeCat) [FiberFunctor F]` and

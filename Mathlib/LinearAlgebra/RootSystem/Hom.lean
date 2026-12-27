@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.RootSystem.Reduced
 # Morphisms of root pairings
 
 This file defines morphisms of root pairings, following the definition of morphisms of root data
-given in SGA III Exp. 21 Section 6.
+given in {cite "demazure1970"}[SGA 3 XXI], Section 6.
 
 ## Main definitions
 
@@ -47,6 +47,10 @@ given in SGA III Exp. 21 Section 6.
 
 * Special types of morphisms: Isogenies, weight/coweight space embeddings
 * Weyl group reimplementation?
+
+## References
+
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 @[expose] public section

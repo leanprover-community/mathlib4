@@ -24,6 +24,10 @@ root pairings.
 * `RootPairing.root_add_root_mem_of_pairingIn_neg`: if `α ≠ -β` are both roots of a finite
   crystallographic root pairing, and the pairing of `α` with `β` is negative, then `α + β` is also
   a root.
+
+## References
+
+* {cite "demazure1970"}[M. Demazure, _SGA III, Exposé XXI, Données Radicielles_]
 -/
 
 public section
@@ -41,7 +45,7 @@ variable (P : RootPairing ι R M N) [Finite ι]
 local notation "Φ" => range P.root
 local notation "α" => P.root
 
-/-- SGA3 XXI Prop. 2.3.1 -/
+/-- {cite "demazure1970"}[SGA 3 XXI], Proposition 2.3.1 -/
 lemma coxeterWeightIn_le_four (S : Type*)
     [CommRing S] [LinearOrder S] [IsStrictOrderedRing S] [Algebra S R] [FaithfulSMul S R]
     [Module S M] [IsScalarTower S R M] [P.IsValuedIn S] (i j : ι) :

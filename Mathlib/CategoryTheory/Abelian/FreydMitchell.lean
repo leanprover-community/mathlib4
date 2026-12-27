@@ -45,9 +45,10 @@ To prove (1), we proceed as follows:
 
 To prove (2), there are multiple options.
 
-* Some sources (for example Freyd's "Abelian Categories") choose `D := LeftExactFunctor C Ab`. The
-  main difficulty with this approach is that it is not obvious that `D` is abelian. This approach
-  has a very algebraic flavor and requires a relatively large amount of ad-hoc reasoning.
+* Some sources (for example {cite "freyd1964abelian"}[Freyd 1964]) choose
+  `D := LeftExactFunctor C Ab`. The main difficulty with this approach is that it is not obvious
+  that `D` is abelian. This approach has a very algebraic flavor and requires a relatively large
+  amount of ad-hoc reasoning.
 * In the Stacks project, it is suggested to choose `D := Sheaf J Ab` for a suitable Grothendieck
   topology on `Cᵒᵖ` and there are reasons to believe that this `D` is in fact equivalent to
   `LeftExactFunctor C Ab`. This approach translates many of the interesting properties along the
@@ -73,6 +74,7 @@ small category, then this does not change anything.
 
 * [Stacks: Embedding abelian categories](https://stacks.math.columbia.edu/tag/05PL)
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 9.6
+* {cite "freyd1964abelian"}[P. J. Freyd, _Abelian Categories_]
 -/
 
 @[expose] public section

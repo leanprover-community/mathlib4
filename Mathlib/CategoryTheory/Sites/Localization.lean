@@ -14,6 +14,11 @@ public import Mathlib.CategoryTheory.Sites.Sheafification
 In this file, it is shown that the category of sheaves `Sheaf J A` is a localization
 of the category `Presheaf J A` with respect to the class `J.W` of morphisms
 of presheaves which become isomorphisms after applying the sheafification functor.
+
+## References
+
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 universe w
@@ -100,7 +105,7 @@ lemma Sieve.W_shrinkFunctor_ι_of_mem [LocallySmall.{w} C] {X : C} (S : Sieve X)
 
 variable {D : Type*} [Category* D] {K : GrothendieckTopology D}
 
-/-- SGA 4 III 1.2 (ii) => (i) -/
+/-- {cite "sga-4-tome-1"}[SGA 4], Exposé III, 1.2 (ii) => (i) -/
 lemma Presieve.IsSheaf.comp_of_W_map_of_adjunction
     [LocallySmall.{w} C] {F : C ⥤ D} {H : (Cᵒᵖ ⥤ Type w) ⥤ (Dᵒᵖ ⥤ Type w)}
     (adj : H ⊣ (Functor.whiskeringLeft _ _ _).obj F.op)

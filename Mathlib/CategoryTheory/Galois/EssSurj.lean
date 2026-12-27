@@ -32,7 +32,8 @@ the `Aut F` action is continuous.
 We first show that every finite, discrete `Aut F`-set `Y` has a decomposition into connected
 components and each connected component is of the form `Aut F ⧸ U` for an open subgroup `U`.
 Since `H` preserves finite coproducts, it hence suffices to treat the case `Y = Aut F ⧸ U`.
-For the case `Y = Aut F ⧸ U` we closely follow the second part of Stacks Project Tag 0BN4.
+For the case `Y = Aut F ⧸ U` we closely follow the second part of
+[Stacks 0BN4](https://stacks.math.columbia.edu/tag/0BN4).
 -/
 
 @[expose] public section

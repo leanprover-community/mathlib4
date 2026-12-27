@@ -70,7 +70,7 @@ section notation_genWeightSpaceOf
 /-- Until we define `LieModule.genWeightSpaceOf`, it is useful to have some notation as follows: -/
 local notation3 "𝕎("M", " χ", " x")" => (toEnd R L M x).maxGenEigenspace χ
 
-/-- See also {cite "bourbaki1975b"}[Bourbaki 1975], Chapter VII §1.1, Proposition 2 (ii). -/
+/-- See also {cite "bourbaki1975b"}[Bourbaki 2005], Chapter VII §1.1, Proposition 2 (ii). -/
 protected theorem weight_vector_multiplication (M₁ M₂ M₃ : Type*)
     [AddCommGroup M₁] [Module R M₁] [LieRingModule L M₁] [LieModule R L M₁] [AddCommGroup M₂]
     [Module R M₂] [LieRingModule L M₂] [LieModule R L M₂] [AddCommGroup M₃] [Module R M₃]

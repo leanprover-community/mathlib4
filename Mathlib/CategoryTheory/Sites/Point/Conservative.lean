@@ -26,7 +26,13 @@ and they are also jointly faithful.
 
 We provide a constructor `ObjectProperty.IsConservativeFamilyOfPoints.mk'`
 which allows to verify that a family of points is conservative
-using a condition involving covering sieves (SGA 4 IV 6.5 (a)).
+using a condition involving covering sieves
+({cite "sga-4-tome-1"}[SGA 4], Exposé IV, 6.5 (a)).
+
+## References
+
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 public section

@@ -37,13 +37,15 @@ Grothendieck topology, coverage, pretopology, site
 
 * [nLab: Grothendieck topology](https://ncatlab.org/nlab/show/Grothendieck+topology)
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_]
 
 ## Implementation notes
 
 We use the definition of [nLab](https://ncatlab.org/nlab/show/Grothendieck+topology) and
 {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992] (Chapter III, Section 2),
 where Grothendieck topologies are saturated collections of morphisms, rather than the notions of the
-Stacks project (00VG) and the Elephant, in which topologies are allowed to be unsaturated, and are
+Stacks project (see [Stacks 00VG](https://stacks.math.columbia.edu/tag/00VG)) and
+{cite "johnstone2002"}[Johnstone 2002], in which topologies are allowed to be unsaturated, and are
 then completed. TODO (BM): Add the definition from Stacks, as a pretopology, and complete to a
 topology.
 

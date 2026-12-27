@@ -20,9 +20,14 @@ public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
   satisfying `IsLasker R M` can be decomposed into finitely many primary submodules `Nᵢ`, such
   that the decomposition is minimal: each `Nᵢ` is necessary, and the `√Ann(M/Nᵢ)` are distinct.
 * `IsMinimalPrimaryDecomposition.image_radical_eq_associated_primes`: The first uniqueness theorem
-  for primary decomposition, Theorem 4.5 in Atiyah-Macdonald: In any minimal primary decomposition
+  for primary decomposition, Theorem 4.5 in
+  {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969]: In any minimal primary decomposition
   `I = ⨅ i, q_i`, the ideals `radical (q_i.colon M)` are exactly the associated primes of `I`.
 * `Submodule.isLasker`: Every Noetherian module is Lasker.
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
 -/
 
 @[expose] public section
@@ -121,9 +126,9 @@ lemma injOn (N : Submodule R M)
     Set.InjOn (fun J ↦ (J.colon Set.univ).radical) (t : Set (Submodule R M)) :=
   Set.injOn_iff_pairwise_ne.mpr ht.distinct
 
-/-- The first uniqueness theorem for primary decomposition, Theorem 4.5 in Atiyah-Macdonald:
-In any minimal primary decomposition `I = ⨅ i, q_i`, the ideals `radical (q_i.colon M)` are exactly
-the associated primes of `I`. -/
+/-- The first uniqueness theorem for primary decomposition, Theorem 4.5 in
+{cite "atiyah-macdonald"}[Atiyah–Macdonald 1969]: In any minimal primary decomposition
+`I = ⨅ i, q_i`, the ideals `radical (q_i.colon M)` are exactly the associated primes of `I`. -/
 lemma image_radical_eq_associated_primes
     {N : Submodule R M} {t : Finset (Submodule R M)} (ht : IsMinimalPrimaryDecomposition N t) :
     (fun J : Submodule R M ↦ (J.colon Set.univ).radical) '' t = N.associatedPrimes := by
@@ -193,7 +198,8 @@ lemma comap_localized₀_eq_ite
     exact ⟨y • x, hy1 (Set.smul_mem_smul_set (Set.mem_univ x)), ⟨y, hy2⟩, rfl⟩
 
 open LocalizedModule Submodule.IsLocalizedModule in
-/-- The second uniqueness theorem for primary decomposition, Theorem 4.10 in Atiyah-Macdonald. -/
+/-- The second uniqueness theorem for primary decomposition, Theorem 4.10 in
+{cite "atiyah-macdonald"}[Atiyah–Macdonald 1969]. -/
 lemma comap_localized₀_eq_iInf
     {t : Finset (Submodule R M)} (ht : N.IsMinimalPrimaryDecomposition t)
     (s₀ : Finset N.associatedPrimes) (hs₀ : IsLowerSet (s₀ : Set N.associatedPrimes))

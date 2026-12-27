@@ -30,6 +30,10 @@ Many theorems in this file are not universe-generic when they relate dimensions
 in different universes. They should be as general as they can be without
 inserting `lift`s. The types `M`, `M'`, ... all live in different universes,
 and `M₁`, `M₂`, ... all live in the same universe.
+
+## References
+
+* {cite "Tan2016"}[Y.-J. Tan, _Free sets and free subsemimodules in a semimodule_]
 -/
 
 public section
@@ -253,7 +257,7 @@ end
 end Semiring
 
 /-- TODO: prove that nontrivial commutative semirings satisfy the strong rank condition,
-following _Free sets and free subsemimodules in a semimodule_ by Yi-Jia Tan, Theorem 3.2.
+following {cite "Tan2016"}[Tan 2016], Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
 {url}`https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition`. -/

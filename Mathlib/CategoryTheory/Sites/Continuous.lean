@@ -44,6 +44,8 @@ category).
 ## References
 
 * [Stacks: Continuous functors](https://stacks.math.columbia.edu/tag/00WU)
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 @[expose] public section
@@ -206,7 +208,7 @@ private lemma W_map_of_adjunction_of_isContinuous_aux (F : C ⥤ D)
   exact IsContinuous.op_comp_isSheaf_of_types (F := F) ⟨U, hU⟩
 
 /-- `Functor.IsContinuous` is preserved under enlarging the universe if the starting
-universe is large enough. SGA 4 III 1.5. -/
+universe is large enough. See {cite "sga-4-tome-1"}[SGA 4], Exposé III, 1.5. -/
 private lemma isSheaf_of_isContinuous_aux (F : C ⥤ D) [Functor.IsContinuous F J K]
     (G : Dᵒᵖ ⥤ Type max w u₁ v₁ u₂ v₂) (hG : Presieve.IsSheaf K G) :
     Presieve.IsSheaf J (F.op ⋙ G) := by
@@ -237,7 +239,7 @@ private lemma isSheaf_of_isContinuous_aux (F : C ⥤ D) [Functor.IsContinuous F 
     (Sieve.shrinkFunctor.{max u₁ v₁ u₂ v₂} S).ι hWS
 
 /-- If `F` is continuous, any sheaf (in an arbitrary universe) remains a sheaf when
-precomposing with `F.op` (SGA 4 III 1.5). -/
+precomposing with `F.op` ({cite "sga-4-tome-1"}[SGA 4], Exposé III, 1.5). -/
 lemma op_comp_isSheaf_of_types [Functor.IsContinuous F J K] (G : Sheaf K (Type t)) :
     Presieve.IsSheaf J (F.op ⋙ G.obj) := by
   rw [← Presieve.isSheaf_comp_uliftFunctor_iff.{t, max u₁ v₁ u₂ v₂}, ← isSheaf_iff_isSheaf_of_type,
@@ -261,7 +263,7 @@ lemma op_comp_isSheaf_of_isSheaf_type [F.IsContinuous J K] {G : Dᵒᵖ ⥤ Type
   rw [← isSheaf_iff_isSheaf_of_type] at h ⊢
   exact F.op_comp_isSheaf_of_isSheaf _ _ _ h
 
-/-- SGA 4 III 1.2 (i) => (iii) -/
+/-- {cite "sga-4-tome-1"}[SGA 4], Exposé III, 1.2 (i) => (iii) -/
 lemma W_map_of_adjunction_of_isContinuous (F : C ⥤ D) (H : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A))
     (adj : H ⊣ (Functor.whiskeringLeft _ _ _).obj F.op)
     [Functor.IsContinuous F J K] {G G' : Cᵒᵖ ⥤ A} (f : G ⟶ G') (hf : J.W f) :

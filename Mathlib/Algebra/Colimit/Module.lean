@@ -13,7 +13,8 @@ public import Mathlib.Tactic.SuppressCompilation
 /-!
 # Direct limit of modules and abelian groups
 
-See Atiyah-Macdonald PP.32-33, Matsumura PP.269-270
+See {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969], pp. 32–33, and
+{cite "matsumura1987"}[Matsumura 1987], pp. 269–270.
 
 Generalizes the notion of "union", or "gluing", of incomparable modules over the same ring,
 or incomparable abelian groups.
@@ -25,6 +26,11 @@ so as to make the operations (addition etc.) "computable".
 
 * `Module.DirectLimit G f`
 * `AddCommGroup.DirectLimit G f`
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "matsumura1987"}[H. Matsumura, _Commutative Ring Theory_]
 -/
 
 @[expose] public section

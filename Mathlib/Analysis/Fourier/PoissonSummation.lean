@@ -25,6 +25,11 @@ These hypotheses are potentially a little awkward to apply, so we also provide t
 easier-to-use result `Real.tsum_eq_tsum_fourierIntegral_of_rpow_decay`, in which we assume `f` and
 `𝓕 f` both decay as `|x| ^ (-b)` for some `b > 1`, and the even more specific result
 `SchwartzMap.tsum_eq_tsum_fourierIntegral`, where we assume that `f` is a Schwartz function.
+
+## References
+
+* {cite "steinWeiss1971"}[E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean
+  Spaces_]
 -/
 
 public section
@@ -199,8 +204,8 @@ theorem Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable {f : ℝ → ℂ} (h
     Int.tendsto_coe_cofinite)) hFf x
 
 /-- *Poisson's summation formula*, assuming that both `f` and its Fourier transform decay as
-`|x| ^ (-b)` for some `1 < b`. (This is the one-dimensional case of Corollary VII.2.6 of Stein and
-Weiss, _Introduction to Fourier analysis on Euclidean spaces_.) -/
+`|x| ^ (-b)` for some `1 < b`. (This is the one-dimensional case of Corollary VII.2.6 of
+{cite "steinWeiss1971"}[Stein–Weiss 1971].) -/
 theorem Real.tsum_eq_tsum_fourier_of_rpow_decay {f : ℝ → ℂ} (hc : Continuous f) {b : ℝ}
     (hb : 1 < b) (hf : f =O[cocompact ℝ] (|·| ^ (-b)))
     (hFf : (𝓕 f) =O[cocompact ℝ] (|·| ^ (-b))) (x : ℝ) :

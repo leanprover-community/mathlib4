@@ -45,7 +45,7 @@ We deduce a number of corollaries:
 ## TODO
 
 Prove that lattices in which `Finset.le_card_infs_mul_card_sups` holds are distributive. See
-Daykin, _A lattice is distributive iff |A| |B| <= |A ∨ B| |A ∧ B|_
+{cite "daykin1977"}[Daykin 1977].
 
 Prove the Fishburn-Shepp inequality.
 
@@ -55,6 +55,7 @@ earlier file and give it a proper API.
 ## References
 
 * {cite "Graham1983"}[R. L. Graham, _Applications of the FKG Inequality and Its Relatives_]
+* {cite "daykin1977"}[D. E. Daykin, _A lattice is distributive iff `|A||B| ≤ |A ∨ B||A ∧ B|`_]
 -/
 
 public section

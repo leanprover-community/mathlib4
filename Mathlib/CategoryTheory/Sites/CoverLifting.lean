@@ -13,7 +13,8 @@ public import Mathlib.CategoryTheory.Sites.CoverPreserving
 
 We define cocontinuous functors between sites as functors that pull covering sieves back to
 covering sieves. This concept is also known as _cover-lifting_ or
-_cover-reflecting functors_. We use the original terminology and definition of SGA 4 III 2.1.
+_cover-reflecting functors_. We use the original terminology and definition of
+{cite "sga-4-tome-1"}[SGA 4], Exposé III, 2.1.
 However, the notion of cocontinuous functor should not be confused with
 the general definition of cocontinuous functors between categories as functors preserving
 small colimits.
@@ -38,6 +39,8 @@ small colimits.
 * {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * [Stacks: Cocontinuous functors](https://stacks.math.columbia.edu/tag/00XI)
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4, tome 1
 -/
 
 @[expose] public section
@@ -66,7 +69,8 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D] {E : Type*} [Catego
 variable (J : GrothendieckTopology C) (K : GrothendieckTopology D)
 variable {L : GrothendieckTopology E}
 
-/-- A functor `G : (C, J) ⥤ (D, K)` between sites is called cocontinuous (SGA 4 III 2.1)
+/-- A functor `G : (C, J) ⥤ (D, K)` between sites is called cocontinuous
+({cite "sga-4-tome-1"}[SGA 4], Exposé III, 2.1)
 if for all covering sieves `R` in `D`, `R.pullback G` is a covering sieve in `C`.
 -/
 class Functor.IsCocontinuous : Prop where
@@ -142,7 +146,8 @@ end IsCocontinuous
 We will now prove that `G.op.ran : (Cᵒᵖ ⥤ A) ⥤ (Dᵒᵖ ⥤ A)` maps sheaves
 to sheaves when `G : C ⥤ D` is a cocontinuous functor.
 
-We do not follow the proofs in SGA 4 III 2.2 or {url}`https://stacks.math.columbia.edu/tag/00XK`.
+We do not follow the proofs in {cite "sga-4-tome-1"}[SGA 4], Exposé III, 2.2 or
+{url}`https://stacks.math.columbia.edu/tag/00XK`.
 Instead, we verify as directly as possible that if `F : Cᵒᵖ ⥤ A` is a sheaf,
 then `G.op.ran.obj F` is a sheaf. In order to do this, we use the "multifork"
 characterization of sheaves which involves limits in the category `A`.
@@ -270,7 +275,7 @@ variable [∀ (F : Cᵒᵖ ⥤ A), G.op.HasPointwiseRightKanExtension F]
 /--
 If `G` is cocontinuous, then `G.op.ran` pushes sheaves to sheaves.
 
-This is SGA 4 III 2.2.
+This is {cite "sga-4-tome-1"}[SGA 4], Exposé III, 2.2.
 -/
 @[stacks 00XK "Alternative reference. There, results are obtained under the additional assumption
 that `C` and `D` have pullbacks."]
@@ -299,7 +304,7 @@ def Functor.sheafPushforwardCocontinuousCompSheafToPresheafIso :
 Given a cocontinuous functor `G`, the precomposition with `G.op` induces a functor
 on presheaves with leads to a "pullback" functor `Sheaf K A ⥤ Sheaf J A` (TODO: formalize
 this as `G.sheafPullbackCocontinuous A J K`) using the associated sheaf functor.
-It is shown in SGA 4 III 2.3 that this pullback functor is
+It is shown in {cite "sga-4-tome-1"}[SGA 4], Exposé III, 2.3 that this pullback functor is
 left adjoint to `G.sheafPushforwardCocontinuous A J K`. This adjunction may replace
 `Functor.sheafAdjunctionCocontinuous` below, and then, it could be shown that if
 `G` is also continuous, then we have an isomorphism

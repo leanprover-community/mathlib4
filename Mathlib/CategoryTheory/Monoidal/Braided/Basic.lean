@@ -28,6 +28,8 @@ The rationale is that we are not carrying any additional data, just requiring a 
 ## References
 
 * {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_]
+* {cite "Joyal_Street"}[A. Joyal, R. Street, _Braided monoidal categories_]
+* {cite "joyalStreet1993"}[A. Joyal, R. Street, _Braided tensor categories_]
 -/
 
 @[expose] public section
@@ -259,12 +261,9 @@ We now establish how the braiding interacts with the unitors.
 
 I couldn't find a detailed proof in print, but this is discussed in:
 
-* Proposition 1 of André Joyal and Ross Street,
-  "Braided monoidal categories", Macquarie Math Reports 860081 (1986).
-* Proposition 2.1 of André Joyal and Ross Street,
-  "Braided tensor categories", Adv. Math. 102 (1993), 20–78.
-* Exercise 8.1.6 of Etingof, Gelaki, Nikshych, Ostrik,
-  "Tensor categories", vol 25, Mathematical Surveys and Monographs (2015), AMS.
+* {cite "Joyal_Street"}[Joyal–Street 1986], Proposition 1
+* {cite "joyalStreet1993"}[Joyal–Street 1993], Proposition 2.1
+* {cite "egno15"}[Etingof–Gelaki–Nikshych–Ostrik 2015], Exercise 8.1.6
 -/
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]

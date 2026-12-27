@@ -9,8 +9,9 @@
 # (or the free tool https://mathscinet.ams.org/mrlookup)
 # are good sources of complete bibtex entries for mathematics
 
-# To link to an entry in `references.bib`, use the following formats:
-#   [Author, *Title* (optional location)][bibkey]
+# To cite an entry of `references.bib`, use the following formats:
+#   {cite "bibkey"}[I. Surname, _Title_], optional location      (in the list of references)
+#   {cite "bibkey"}[Surname Year], optional location             (in running text)
 @InCollection{    abbott2020,
   author        = {Abbott, John},
   title         = {Certifying irreducibility in {$\mathbb{Z}[x]$}},
@@ -66,6 +67,18 @@
   author        = {Adámek, J. and Rosický, J. and Vitale, E. M.},
   year          = {2010},
   collection    = {Cambridge Tracts in Mathematics}
+}
+
+@Article{         adams1993,
+  author        = {Adams, Stephen},
+  title         = {Functional Pearls: Efficient sets---a balancing act},
+  journal       = {Journal of Functional Programming},
+  volume        = {3},
+  number        = {4},
+  pages         = {553--561},
+  year          = {1993},
+  publisher     = {Cambridge University Press},
+  doi           = {10.1017/S0956796800000885}
 }
 
 @InProceedings{   adhesive2004,
@@ -988,6 +1001,19 @@
   year          = {2007}
 }
 
+@Book{            bourbaki2007b,
+  author        = {Bourbaki, Nicolas},
+  title         = {Vari\'et\'es diff\'erentielles et analytiques. {F}ascicule
+                  de r\'esultats},
+  edition       = {R\'eimpression inchang\'ee des \'editions originales de
+                  1967 et 1971},
+  series        = {El\'ements de math\'ematique},
+  publisher     = {Springer},
+  language      = {fr},
+  isbn          = {978-3-540-34396-7},
+  year          = {2007}
+}
+
 @Book{            bourbaki2023,
   author        = {Bourbaki, N.},
   series        = {Éléments de mathématique},
@@ -1833,6 +1859,19 @@
   url           = {https://doi.org/10.1016/0022-4049(72)90021-7}
 }
 
+@Article{         daykin1977,
+  author        = {Daykin, David E.},
+  title         = {A lattice is distributive iff {$|A||B| \leq |A \lor B||A
+                  \land B|$}},
+  journal       = {Nanta Mathematica},
+  volume        = {10},
+  number        = {1},
+  pages         = {58--60},
+  year          = {1977},
+  zbmath        = {3570525},
+  zbl           = {0366.06021}
+}
+
 @Article{         debruijnerdos1951,
   author        = {de Bruijn, N. G. and Erd{\H{o}}s, P.},
   title         = {A colour problem for infinite graphs and a problem in the
@@ -1866,6 +1905,19 @@
   year          = {2011},
   doi           = {10.1090/surv/175},
   url           = {https://doi.org/10.1090/surv/175}
+}
+
+@InProceedings{   deligne1979,
+  author        = {Deligne, P.},
+  title         = {Valeurs de fonctions {$L$} et p\'eriodes d'int\'egrales},
+  booktitle     = {Automorphic forms, representations and {$L$}-functions,
+                  Part 2},
+  series        = {Proceedings of Symposia in Pure Mathematics},
+  volume        = {33},
+  pages         = {313--346},
+  publisher     = {American Mathematical Society},
+  year          = {1979},
+  doi           = {10.1090/pspum/033.2/546622}
 }
 
 @InProceedings{   deligne_formulaire,
@@ -2132,6 +2184,20 @@
   publisher     = {JSTOR}
 }
 
+@Book{            dunfordSchwartz1958,
+  author        = {Dunford, Nelson and Schwartz, Jacob T.},
+  title         = {Linear operators. {P}art {I}: {G}eneral theory},
+  note          = {With the assistance of William G. Bade and Robert G.
+                  Bartle},
+  series        = {Pure and Applied Mathematics},
+  volume        = {7},
+  publisher     = {Interscience Publishers, New York},
+  pages         = {xiv+858},
+  year          = {1958},
+  zbmath        = {3137662},
+  zbl           = {0084.10402}
+}
+
 @Misc{            dupuis-lewis-macbeth2022,
   title         = {Formalized functional analysis with semilinear maps},
   author        = {Frédéric Dupuis and Robert Y. Lewis and Heather
@@ -2193,6 +2259,36 @@
   keywords      = {14-02,14Axx},
   zbmath        = {3220890},
   zbl           = {0136.15901}
+}
+
+@Article{         ega-iv-3,
+  author        = {Grothendieck, A.},
+  title         = {{\'E}l{\'e}ments de g{\'e}om{\'e}trie alg{\'e}brique.
+                  {IV}: {\'E}tude locale des sch{\'e}mas et des morphismes de
+                  sch{\'e}mas. ({Troisi{\`e}me} partie). {R{\'e}dig{\'e}}
+                  avec la collaboration de {J}. {Dieudonn{\'e}}},
+  journal       = {Publ. Math., Inst. Hautes {\'E}tud. Sci.},
+  issn          = {0073-8301},
+  volume        = {28},
+  pages         = {5--255},
+  year          = {1966},
+  language      = {French},
+  doi           = {10.1007/BF02684343}
+}
+
+@Article{         ega-iv-4,
+  author        = {Grothendieck, A.},
+  title         = {{\'E}l{\'e}ments de g{\'e}om{\'e}trie alg{\'e}brique.
+                  {IV}: {\'E}tude locale des sch{\'e}mas et des morphismes de
+                  sch{\'e}mas. ({Quatri{\`e}me} partie). {R{\'e}dig{\'e}}
+                  avec la collaboration de {J}. {Dieudonn{\'e}}},
+  journal       = {Publ. Math., Inst. Hautes {\'E}tud. Sci.},
+  issn          = {0073-8301},
+  volume        = {32},
+  pages         = {5--361},
+  year          = {1967},
+  language      = {French},
+  doi           = {10.1007/BF02732123}
 }
 
 @Book{            egno15,
@@ -3909,6 +4005,19 @@
   primaryclass  = {cs.PL}
 }
 
+@Article{         jedrzejewicz2020,
+  author        = {J\k{e}drzejewicz, Piotr and Marciniak, Miko{\l}aj and
+                  Matysiak, {\L}ukasz and Zieli\'nski, Janusz},
+  title         = {On properties of square-free elements in commutative
+                  cancellative monoids},
+  journal       = {Semigroup Forum},
+  volume        = {100},
+  number        = {3},
+  pages         = {850--870},
+  year          = {2020},
+  doi           = {10.1007/s00233-019-10022-3}
+}
+
 @Misc{            Johansson-arb-hypgeom,
   author        = {Johansson, Fredrik},
   title         = {hypgeom.h -- support for hypergeometric series},
@@ -3967,6 +4076,17 @@
   year          = {1986},
   note          = {Mathematics Reports 860081, Macquarie University},
   url           = {http://maths.mq.edu.au/~street/JS1.pdf}
+}
+
+@Article{         joyalStreet1993,
+  author        = {Joyal, Andr\'e and Street, Ross},
+  title         = {Braided tensor categories},
+  journal       = {Advances in Mathematics},
+  volume        = {102},
+  number        = {1},
+  pages         = {20--78},
+  year          = {1993},
+  doi           = {10.1006/aima.1993.1055}
 }
 
 @Article{         Joyce1982,
@@ -4044,6 +4164,18 @@
   issn          = {0002-9327},
   url           = {https://www.jstor.org/stable/2371662},
   doi           = {10.2307/2371662}
+}
+
+@Article{         kapovich2024,
+  author        = {Kapovich, Michael},
+  title         = {A note on properly discontinuous actions},
+  journal       = {S\~ao Paulo Journal of Mathematical Sciences},
+  volume        = {18},
+  number        = {2},
+  pages         = {807--836},
+  year          = {2024},
+  doi           = {10.1007/s40863-023-00353-z},
+  url           = {https://arxiv.org/abs/2301.05325}
 }
 
 @Article{         Karner2004,
@@ -4370,6 +4502,17 @@
   pages         = {237–243}
 }
 
+@Article{         landau1905,
+  author        = {Landau, E.},
+  title         = {Sur quelques th\'eor\`emes de {M}. {P}etrovitch relatifs
+                  aux z\'eros des fonctions analytiques},
+  journal       = {Bulletin de la Soci\'et\'e Math\'ematique de France},
+  volume        = {33},
+  pages         = {251--261},
+  year          = {1905},
+  doi           = {10.24033/bsmf.760}
+}
+
 @Book{            lang1987,
   author        = {Lang, Serge},
   title         = {Introduction to complex hyperbolic spaces},
@@ -4394,6 +4537,17 @@
   doi           = {10.1007/978-1-4613-0041-0},
   edition       = {3},
   series        = {Graduate Texts in Mathematics}
+}
+
+@Article{         langford1971,
+  author        = {Langford, Eric},
+  title         = {Characterization of {K}uratowski 14-sets},
+  journal       = {The American Mathematical Monthly},
+  volume        = {78},
+  number        = {4},
+  pages         = {362--367},
+  year          = {1971},
+  doi           = {10.1080/00029890.1971.11992760}
 }
 
 @Book{            laumon-morel-bailly-2000,
@@ -5295,6 +5449,17 @@
   pages         = {236--248},
   issn          = {00246107},
   doi           = {10.1112/jlms/s1-29.2.236}
+}
+
+@Article{         nievergeltReingold1973,
+  author        = {Nievergelt, J. and Reingold, E. M.},
+  title         = {Binary search trees of bounded balance},
+  journal       = {SIAM Journal on Computing},
+  volume        = {2},
+  number        = {1},
+  pages         = {33--43},
+  year          = {1973},
+  doi           = {10.1137/0202005}
 }
 
 @Book{            noguchiwinkelmann2014,
@@ -6340,6 +6505,17 @@
   url           = {https://doi.org/10.48550/arXiv.math/0403276}
 }
 
+@Article{         snyder2000,
+  author        = {Snyder, Noah},
+  title         = {An alternate proof of {M}ason's theorem},
+  journal       = {Elemente der Mathematik},
+  volume        = {55},
+  number        = {3},
+  pages         = {93--94},
+  year          = {2000},
+  doi           = {10.1007/s000170050074}
+}
+
 @Book{            soare1987,
   author        = {Soare, Robert I.},
   title         = {Recursively enumerable sets and degrees},
@@ -6434,6 +6610,18 @@
   place         = {Cambridge},
   publisher     = {Cambridge Univ. Press},
   year          = {2012}
+}
+
+@Book{            steinWeiss1971,
+  author        = {Stein, Elias M. and Weiss, Guido},
+  title         = {Introduction to {F}ourier analysis on {E}uclidean spaces},
+  series        = {Princeton Mathematical Series},
+  volume        = {32},
+  publisher     = {Princeton University Press, Princeton, NJ},
+  pages         = {x+297},
+  year          = {1971},
+  zbmath        = {3367521},
+  zbl           = {0232.42007}
 }
 
 @Book{            stenstrom1971,
