@@ -8803,3 +8803,4 @@ public import Mathlib.Util.VersoRoles
 public import Mathlib.Util.WhatsNew
 public import Mathlib.Util.WithWeakNamespace
 import Mathlib.Analysis.Matrix.BuresWasserstein
+import Mathlib.MeasureTheory.Measure.Gelbrich
