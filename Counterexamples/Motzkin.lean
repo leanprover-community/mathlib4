@@ -21,7 +21,7 @@ TODO: prove the second property.
 
 variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The **Motzkin polynomial** is nonnegative.
+/-- The *Motzkin polynomial* is nonnegative.
 This bivariate polynomial cannot be written as a sum of squares. -/
 public lemma motzkin_polynomial_nonneg (x y : K) :
     0 ≤ x ^ 4 * y ^ 2 + x ^ 2 * y ^ 4 - 3 * x ^ 2 * y ^ 2 + 1 := by

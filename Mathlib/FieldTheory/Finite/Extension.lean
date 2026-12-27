@@ -214,7 +214,7 @@ theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime {f : k[X]} :
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mpr (advd.trans hfdvd)
     · exact hai.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X.mp dvd_rfl
 
-/-- **Rabin's irreducibility test**: a polynomial `f` of degree `n` over a finite field of
+/-- *Rabin's irreducibility test*: a polynomial `f` of degree `n` over a finite field of
 cardinality `q` is irreducible if and only if `n > 0`, `f` divides `X ^ q ^ n - X`, and
 `f` is coprime to `X ^ q ^ (n / p) - X` for every prime `p` dividing `n`. -/
 theorem irreducible_iff_dvd_X_pow_card_pow_sub_X_and_isCoprime' {f : k[X]} :

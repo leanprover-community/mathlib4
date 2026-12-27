@@ -21,7 +21,7 @@ computed from any sum-of-squares representation.
 * `QuadraticForm.sigPos_of_equiv_weightedSumOfSquares`,
   `QuadraticForm.sigNeg_of_equiv_weightedSumOfSquares`: for any isomorphism from `Q` to a
   weighted sum of squares, `Q.sigPos` and `Q.sigNeg` are the number of positive and negative
-  weights. (This is the uniqueness part of **Sylvester's law of inertia**; the existence is
+  weights. (This is the uniqueness part of *Sylvester's law of inertia*; the existence is
   `QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared` in file
   `Mathlib.LinearAlgebra.QuadraticForm.Real`.)
 
@@ -236,7 +236,7 @@ lemma sigPos_add_sigNeg_add_radical [FiniteDimensional 𝕜 M] :
   convert QuadraticForm.sigPos_add_sigNeg_add_radical₁ (w := w)
   exact Eq.symm (Nat.card_fin (Module.finrank 𝕜 M))
 
-/-- Uniqueness part of **Sylvester's law of inertia** (positive part):
+/-- Uniqueness part of *Sylvester's law of inertia* (positive part):
 for any weighted sum of squares equivalent to `Q`,
 the number of strictly positive weights is equal to `sigPos Q`. -/
 lemma sigPos_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 𝕜 w)) :
@@ -244,7 +244,7 @@ lemma sigPos_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 
   rw [hQ.sigPos_eq]
   exact sigPos_weightedSumSquares
 
-/-- Uniqueness part of **Sylvester's law of inertia** (negative part):
+/-- Uniqueness part of *Sylvester's law of inertia* (negative part):
 for any weighted sum of squares equivalent to `Q`,
 the number of strictly negative weights is equal to `sigNeg Q`. -/
 lemma sigNeg_of_equiv_weightedSumSquares (hQ : Equivalent Q (weightedSumSquares 𝕜 w)) :
