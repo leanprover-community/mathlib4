@@ -34,7 +34,7 @@ point is obtained from the first by one of finitely many motions". This avoids t
 argument through the partition of `A` into the pieces moved by each group element.
 -/
 
-@[expose] public section
+public section
 
 variable {X G : Type*}
 
@@ -49,7 +49,7 @@ variable [SMul G X]
 /-- An equidecomposition of `A` with `B` built from a bijection `e : A ≃ B` together with a finite
 set `S` of group elements such that each `e a` is obtained from `a` by an element of `S`.
 Outside of `A` and `B`, the function and its inverse are the identity. -/
-noncomputable def ofEquiv {A B : Set X} (e : A ≃ B) (S : Finset G)
+@[expose] noncomputable def ofEquiv {A B : Set X} (e : A ≃ B) (S : Finset G)
     (h : ∀ a : A, ∃ g ∈ S, (e a : X) = g • (a : X)) : Equidecomp X G := by
   classical
   exact
