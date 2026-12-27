@@ -299,7 +299,7 @@ theorem circleIntegral_deriv_div_sub_smul_of_forall_eq {z₀ : ℂ} (hz₀ : z�
   rw [circleIntegral_deriv_div_sub_smul_eq_finsum_mem_closedBall_analyticOrderNatAt
     (pos_of_mem_ball hz₀).le hf _ hg]
   · rw [finsum_eq_single _ z₀]
-    · simp [hz₀', analyticOrderNatAt, (hf z₀ hz₀').analyticOrderAt_sub_eq_one_of_deriv_ne_zero hf']
+    · simp [hz₀', (hf z₀ hz₀').analyticOrderNatAt_sub_eq_one_iff.mpr hf']
     · intro z hne
       by_cases hz : z ∈ closedBall c r
       · have : analyticOrderNatAt (f · - f z₀) z = 0 :=

@@ -736,12 +736,13 @@ protected theorem _root_.DifferentiableOn.contDiffOn {s : Set ℂ} {f : ℂ → 
     (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : ContDiffOn ℂ n f s :=
   (hd.analyticOnNhd hs).contDiffOn_of_completeSpace
 
-theorem _root_.DifferentiableOn.deriv {s : Set ℂ} {f : ℂ → E} (hd : DifferentiableOn ℂ f s)
-    (hs : IsOpen s) : DifferentiableOn ℂ (deriv f) s :=
+protected theorem _root_.DifferentiableOn.deriv {s : Set ℂ} {f : ℂ → E}
+    (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : DifferentiableOn ℂ (deriv f) s :=
   (hd.analyticOnNhd hs).deriv.differentiableOn
 
-theorem _root_.DifferentiableOn.logDeriv {s : Set ℂ} {f : ℂ → ℂ} (hd : DifferentiableOn ℂ f s)
-    (hs : IsOpen s) (hf₀ : ∀ x ∈ s, f x ≠ 0) : DifferentiableOn ℂ (logDeriv f) s :=
+protected theorem _root_.DifferentiableOn.logDeriv {s : Set ℂ} {f : ℂ → ℂ}
+    (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) (hf₀ : ∀ x ∈ s, f x ≠ 0) :
+    DifferentiableOn ℂ (logDeriv f) s :=
   hd.deriv hs |>.div hd hf₀
 
 /-- A complex differentiable function `f : ℂ → E` is analytic at every point. -/
