@@ -211,8 +211,9 @@ lemma mem_hull_set {s : Set E} : x ∈ hull R s ↔
     exact ⟨⟨c.support, fun y ↦ ⟨c y, hc₀ _⟩, by simp⟩, hc, rfl⟩
 
 /-- Elements of the cone hull of a finset are conical combinations of its elements. -/
-lemma mem_hull_finset {s : Finset E} : x ∈ hull R (s : Set E) ↔
-    ∃ c : E → R, c.support ⊆ s ∧ (∀ y, 0 ≤ c y) ∧ ∑ y ∈ s, c y • y = x := by
+lemma mem_hull_finset {s : Finset E} :
+    x ∈ hull R (s : Set E) ↔
+      ∃ c : E → R, c.support ⊆ s ∧ (∀ y, 0 ≤ c y) ∧ ∑ y ∈ s, c y • y = x := by
   rw [mem_span_finset]
   constructor
   · rintro ⟨c, hc, rfl⟩
