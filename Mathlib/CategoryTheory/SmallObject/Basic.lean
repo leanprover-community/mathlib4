@@ -66,7 +66,7 @@ the file `Mathlib/CategoryTheory/SmallObject/TransfiniteCompositionLifting.lean`
 * {cite "cartan-eilenberg-1956"}[H. Cartan, S. Eilenberg, _Homological Algebra_]
 * {cite "grothendieck-1957"}[A. Grothendieck, _Sur quelques points d'algèbre homologique_]
 * {cite "Quillen1967"}[D. G. Quillen, _Homotopical algebra_]
-* https://ncatlab.org/nlab/show/small+object+argument
+* {url}`https://ncatlab.org/nlab/show/small+object+argument`
 -/
 
 @[expose] public section

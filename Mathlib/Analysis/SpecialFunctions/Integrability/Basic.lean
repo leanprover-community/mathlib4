@@ -165,7 +165,7 @@ theorem intervalIntegrable_cpow' {r : ℂ} (h : -1 < r.re) :
     refine m.congr_fun (fun x hx => ?_) measurableSet_Ioc
     #adaptation_note /-- 2026-05-17(kmill) added `dsimp only` because a slightly different
     instantiation order leads to a term with a beta redex.
-    https://github.com/leanprover/lean4/pull/13762
+    {url}`https://github.com/leanprover/lean4/pull/13762`
     This will be removed once app elaboration itself does beta reduction. -/
     dsimp only
     have : -x ≤ 0 := by linarith [hx.1]

@@ -61,7 +61,7 @@ The proof of `G2_S_transform` is the heart of this file. The strategy is:
 
 ## References
 
-* P. Bruin and S. Dahmen, Modular Forms, https://www.few.vu.nl/~sdn249/modularforms16/notes.pdf
+* P. Bruin and S. Dahmen, Modular Forms, {url}`https://www.few.vu.nl/~sdn249/modularforms16/notes.pdf`
 -/
 
 open UpperHalfPlane ModularForm ModularGroup Filter Complex Set SummationFilter
