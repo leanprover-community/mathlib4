@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 In this file we prove that any Bochner integrable function is McShane integrable (hence, it is
 Henstock and `GP` integrable) with the same integral. The proof is based on
-{cite "Gordon55"}[Russel A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
+{cite "Gordon55"}[R. A. Gordon, _The integrals of Lebesgue, Denjoy, Perron, and Henstock_].
 
 We deduce that the same is true for the Riemann integral for continuous functions.
 

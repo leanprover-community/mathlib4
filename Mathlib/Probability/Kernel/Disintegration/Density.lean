@@ -76,7 +76,7 @@ We have obtained the desired density function.
 ## References
 
 The construction of the density process in this file follows the proof of Theorem 9.27 in
-{cite "kallenberg2021"}[O. Kallenberg, _Foundations of Modern Probability_], adapted to use a
+{cite "kallenberg2021"}[O. Kallenberg, _Foundations of modern probability_], adapted to use a
 countably generated hypothesis instead of specializing to `ℝ`.
 -/
 

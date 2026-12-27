@@ -18,7 +18,7 @@ public import Mathlib.Tactic.Linarith
             (x - 2 * y, x - y + z, y) if x > 2 * y
 ```
 has exactly one fixed point, so `|S|` is odd and the involution defined by
-`(x, y, z) ↦ (x, z, y)` also has a fixed point." — {cite "Zagier1990"}[Don Zagier]
+`(x, y, z) ↦ (x, z, y)` also has a fixed point." — {cite "Zagier1990"}[Zagier 1990]
 
 This elementary proof (`Nat.Prime.sq_add_sq'`) is independent of `Nat.Prime.sq_add_sq` in
 `Mathlib/NumberTheory/SumTwoSquares.lean`, which uses the unique factorisation of `ℤ[i]`.

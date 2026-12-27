@@ -146,8 +146,8 @@ theorem isSubDPIdeal_inf_iff {A : Type*} [CommRing A] {I : Ideal A} (hI : Divide
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} {hI : DividedPowers I} [CommSemiring B]
   {J : Ideal B} {hJ : DividedPowers J}
 
-/-- {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline cohomology_]
-(Lemma 3.6) -/
+/-- {cite "BerthelotOgus-1978"}[P. Berthelot, A. Ogus, _Notes on crystalline cohomology_] (Lemma
+3.6) -/
 theorem span_isSubDPIdeal_iff {S : Set A} (hS : S ⊆ I) :
     IsSubDPIdeal hI (span S) ↔ ∀ {n : ℕ} (_ : n ≠ 0), ∀ s ∈ S, hI.dpow n s ∈ span S := by
   refine ⟨fun hhI n hn s hs ↦ hhI.dpow_mem n hn (subset_span hs), fun hhI ↦ ?_⟩

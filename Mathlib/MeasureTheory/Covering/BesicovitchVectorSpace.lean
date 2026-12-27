@@ -25,10 +25,10 @@ ensure that in the end one needs at most `N` families of balls, the crucial prop
 underlying metric space is that there should be no satellite configuration of `N + 1` points.
 
 This file is devoted to the study of this property in vector spaces: we prove the main result
-of {cite "furedi-loeb1994"}[Füredi and Loeb, _On the best constant for the Besicovitch covering
-theorem_], which shows that the optimal such `N` in a vector space coincides with the maximal number
-of points one can put inside the unit ball of radius `2` under the condition that their distances
-are bounded below by `1`.
+of {cite "furedi-loeb1994"}[Z. Füredi, P. A. Loeb, _On the best constant for the Besicovitch
+covering theorem_], which shows that the optimal such `N` in a vector space coincides with the
+maximal number of points one can put inside the unit ball of radius `2` under the condition that
+their distances are bounded below by `1`.
 In particular, this number is bounded by `5 ^ dim` by a straightforward measure argument.
 
 ## Main definitions and results

@@ -32,7 +32,7 @@ automatically, see `HasForget₂.mk'`.
 
 ## References
 
-See {cite "ahrens2017"}[Ahrens and Lumsdaine, _Displayed Categories_] for
+See {cite "ahrens2017"}[B. Ahrens, P. L. Lumsdaine, _Displayed Categories_] for
 related work.
 -/
 

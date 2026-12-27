@@ -26,7 +26,7 @@ bound for large enough `n`. This proves the result holds for large enough `n`, a
 an explicit list of primes is provided which covers the remaining cases.
 
 As in the {cite "carneiro2015arithmetic"}[Metamath implementation], we rely on some optimizations
-from {cite "tochiori_bertrand"}[Shigenori Tochiori]. In particular we use the cleaner bound on the
+from {cite "tochiori_bertrand"}[Tochiori]. In particular we use the cleaner bound on the
 central binomial coefficient given in `Nat.four_pow_lt_mul_centralBinom`.
 
 ## References

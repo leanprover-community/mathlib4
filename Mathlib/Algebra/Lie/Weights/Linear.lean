@@ -22,7 +22,7 @@ non-linear weights do exist. For example if we take:
 
 then there is a single weight and it is non-linear. (See remark following Proposition 9 of
 chapter VII, §1.3 in {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie
-Algebras, Chapters 7--9_].)
+Algebras, Chapters 7–9_].)
 
 We thus introduce a typeclass `LieModule.LinearWeights` to encode the fact that a Lie module does
 have linear weights and provide typeclass instances in the two important cases that `L` is Abelian
@@ -42,7 +42,7 @@ or `R` has characteristic zero.
 
 ## References
 
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_]
 -/
 
 @[expose] public section

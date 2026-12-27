@@ -46,7 +46,7 @@ A related MathOverflow question is [this one](https://mathoverflow.net/questions
 
 ## References
 
-* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_]
 
 ## Tags
 

@@ -36,7 +36,7 @@ This function:
 * has norm everywhere bounded by `1` (in particular, its norm is integrable);
 * and yet it is not Pettis-integrable with respect to Lebesgue measure.
 
-This construction is due to {cite "phillips1940"}[Ralph S. Phillips, _Integration in a convex linear
+This construction is due to {cite "phillips1940"}[R. S. Phillips, _Integration in a convex linear
 topological space_], in Example 10.8. It requires the continuum hypothesis. The
 example is the following.
 
