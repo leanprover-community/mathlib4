@@ -40,20 +40,24 @@ for the number of zeros minus the number of poles.
   away from the image of the boundary circle.
 * `DiffContOnCl.surjOn_ball`: if `ε ≤ ‖f z - f z₀‖` on a circle centered at `z₀`,
   then `f` maps the open disc onto a superset of the open disc of radius `ε` centered at `f z₀`.
-* `AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt`: if `f` is analytic at `z₀`,
+* `DiffContOnCl.finsum_mem_ball_analyticOrderNatAt_sub_const_eq`: if, additionally,
+  `f z ≠ f z₀` for all `z ≠ z₀` in the open disc, then the number of solutions of `f z = v`
+  in this disc, counted with multiplicities, is equal to `analyticOrderNatAt (f · - f z₀) z₀`.
+* `DiffContOnCl.analyticOrderNatAt_sub_const_le_finsum_mem_ball`: without this extra assumption,
+  the number of solutions is at least `analyticOrderNatAt (f · - f z₀) z₀`.
+* `AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt`: if `f` is analytic at `z₀`,
   then for `y ≠ f z₀` near `f z₀`, the equation `f z = y` has exactly
-  `analyticOrderNatAt (f · - f z₀) z₀` solutions near `z₀`.
-  We also provide versions of this theorem with `Set.ncard` and with `analyticOrderAt`.
+  `analyticOrderNatAt (f · - f z₀) z₀` solutions near `z₀`, and all of them are simple.
 -/
 
 public section
 
-open Metric MeromorphicOn
+open Complex Metric MeromorphicOn Set Filter
 open scoped Topology
 
-namespace Complex
-
 variable {c : ℂ} {r : ℝ} {f g : ℂ → ℂ}
+
+namespace Complex
 
 /-- If two functions `f g : ℂ → ℂ` are analytic on a neighborhood of the circle `sphere c r`
 and their values never have opposite directions on this circle,
@@ -269,125 +273,188 @@ theorem exists_mem_ball_eq_zero_iff_of_norm_sub_lt
     key hg fun z hz ↦ right_ne_zero_of_norm_sub_lt_add (hfg z hz),
     finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt hf hg hfg]
 
+end Complex
+
+/-- If `f` is complex differentiable on an open disc, continuous on its closure,
+and does not vanish on the boundary circle,
+then `f` has only finitely many zeros of finite positive order in the closed disc. -/
+theorem DiffContOnCl.finite_closedBall_inter_support_analyticOrderNatAt
+    (hf : DiffContOnCl ℂ f (ball c r)) (hf₀ : ∀ z ∈ sphere c r, f z ≠ 0) :
+    (closedBall c r ∩ Function.support (analyticOrderNatAt f)).Finite := by
+  obtain ⟨r', hr'r, hr'⟩ := exists_lt_forall_lt_of_forall_mem_sphere continuousOn_const
+    hf.continuousOn_ball.norm fun z hz ↦ norm_pos_iff.2 (hf₀ z hz)
+  have hfa : AnalyticOnNhd ℂ f (closedBall c r') :=
+    hf.differentiableOn.analyticOnNhd isOpen_ball |>.mono (closedBall_subset_ball hr'r)
+  refine (hfa.finite_inter_support_analyticOrderNatAt (isCompact_closedBall c r')).subset ?_
+  refine fun z ⟨hz, hzf⟩ ↦ ⟨?_, hzf⟩
+  by_contra hz'
+  exact hzf <| analyticOrderNatAt_eq_zero.2 <| .inr <| .inl <| norm_pos_iff.1 <|
+    hr' z ⟨hz, fun h ↦ hz' (ball_subset_closedBall h)⟩
+
+/-- Private helper for the next few lemmas, this statement seems too technical
+to be in the public API. -/
+private theorem DiffContOnCl.finsum_mem_ball_analyticOrderNatAt_sub_const_eq_add {z₀ v : ℂ} {ε : ℝ}
+    (h : DiffContOnCl ℂ f (ball z₀ r)) (hr : 0 < r) (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖)
+    (hv : v ∈ ball (f z₀) ε) :
+    ∑ᶠ z ∈ ball z₀ r, analyticOrderNatAt (f · - v) z =
+      analyticOrderNatAt (f · - f z₀) z₀ +
+        ∑ᶠ z ∈ ball z₀ r \ {z₀}, analyticOrderNatAt (f · - f z₀) z := by
+  rw [mem_ball_iff_norm] at hv
+  calc
+    _ = ∑ᶠ z ∈ closedBall z₀ r, analyticOrderNatAt (f · - v) z := by
+      rw [finsum_mem_analyticOrderNatAt_eq_of_subset ball_subset_closedBall]
+      simp only [closedBall_sdiff_ball, sub_ne_zero]
+      rintro z hz rfl
+      exact hv.not_ge <| hf z hz
+    _ = ∑ᶠ z ∈ closedBall z₀ r, analyticOrderNatAt (f · - f z₀) z := by
+      refine finsum_mem_closedBall_analyticOrderNatAt_sub_const_eq_of_norm_sub_lt h fun z hz ↦ ?_
+      exact hv.trans_le <| (hf z hz).trans <| le_add_of_nonneg_left <| norm_nonneg _
+    _ = ∑ᶠ z ∈ ball z₀ r, analyticOrderNatAt (f · - f z₀) z := by
+      rw [finsum_mem_analyticOrderNatAt_eq_of_subset ball_subset_closedBall]
+      simp only [closedBall_sdiff_ball]
+      exact fun z hz ↦ norm_pos_iff.mp <| (norm_nonneg _).trans_lt <| hv.trans_le <| hf z hz
+    _ = ∑ᶠ z ∈ {z₀} ∪ ball z₀ r \ {z₀}, analyticOrderNatAt (f · - f z₀) z := by
+      rw [union_sdiff_cancel]
+      simpa
+    _ = _ := by
+      rw [finsum_mem_union' (by simp), finsum_mem_singleton]
+      · exact finite_singleton _ |>.subset inter_subset_left
+      · refine (h.sub_const (f z₀)).finite_closedBall_inter_support_analyticOrderNatAt ?_
+          |>.subset ?_
+        · exact fun z hz ↦ norm_pos_iff.mp <| (norm_nonneg _).trans_lt <| hv.trans_le <| hf z hz
+        · exact inter_subset_inter_left _ <| sdiff_subset.trans ball_subset_closedBall
+
+/-- Let `f` be a function that is complex differentiable on an open disc with center `z₀`
+and continuous on its closure.
+Suppose that `f z ≠ f z₀` for all `z ≠ z₀` in this disc
+and `ε ≤ ‖f z - f z₀‖` on the boundary circle.
+Then for each `v` in the open disc of radius `ε` centered at `f z₀`,
+the number of solutions of `f z = v` in the disc, counted with multiplicities,
+is equal to the order of vanishing of `f z - f z₀` at `z₀`.
+
+See also `DiffContOnCl.analyticOrderNatAt_sub_const_le_finsum_mem_ball` for an inequality
+that doesn't assume that `f z ≠ f z₀` for `z ≠ z₀`. -/
+theorem DiffContOnCl.finsum_mem_ball_analyticOrderNatAt_sub_const_eq {z₀ v : ℂ} {ε : ℝ}
+    (h : DiffContOnCl ℂ f (ball z₀ r)) (hr : 0 < r) (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖)
+    (hne : ∀ z ∈ ball z₀ r, f z = f z₀ → z = z₀) (hv : v ∈ ball (f z₀) ε) :
+    ∑ᶠ z ∈ ball z₀ r, analyticOrderNatAt (f · - v) z = analyticOrderNatAt (f · - f z₀) z₀ := by
+  rw [h.finsum_mem_ball_analyticOrderNatAt_sub_const_eq_add hr hf hv, add_eq_left]
+  exact finsum_mem_eq_zero_of_forall_eq_zero fun z hz ↦ analyticOrderNatAt_eq_zero.2 <|
+    .inr <| .inl <| sub_ne_zero.2 <| mt (hne z hz.1) hz.2
+
+/-- Let `f` be a function that is complex differentiable on an open disc with center `z₀`
+and continuous on its closure.
+If `ε ≤ ‖f z - f z₀‖` on the boundary circle,
+then for each `v` in the open disc of radius `ε` centered at `f z₀`,
+the number of solutions of `f z = v` in the disc, counted with multiplicities,
+is at least the order of vanishing of `f z - f z₀` at `z₀`.
+
+See also `DiffContOnCl.finsum_mem_ball_analyticOrderNatAt_sub_const_eq` for an equality
+that assumes that `f z ≠ f z₀` for `z ≠ z₀`. -/
+theorem DiffContOnCl.analyticOrderNatAt_sub_const_le_finsum_mem_ball {z₀ v : ℂ} {ε : ℝ}
+    (h : DiffContOnCl ℂ f (ball z₀ r)) (hr : 0 < r) (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖)
+    (hv : v ∈ ball (f z₀) ε) :
+    analyticOrderNatAt (f · - f z₀) z₀ ≤ ∑ᶠ z ∈ ball z₀ r, analyticOrderNatAt (f · - v) z := by
+  rw [h.finsum_mem_ball_analyticOrderNatAt_sub_const_eq_add hr hf hv]
+  exact Nat.le_add_right _ _
+
 /-- Let `f` be a function that is complex differentiable on an open disc with center `z₀`
 and continuous on its closure.
 If `ε ≤ ‖f z - f z₀‖` on the boundary circle,
 then `f` takes every value from the open disc of radius `ε` centered at `f z₀`. -/
-theorem _root_.DiffContOnCl.surjOn_ball {z₀ : ℂ} {ε : ℝ} (h : DiffContOnCl ℂ f (ball z₀ r))
+theorem DiffContOnCl.surjOn_ball {z₀ : ℂ} {ε : ℝ} (h : DiffContOnCl ℂ f (ball z₀ r))
     (hr : 0 < r) (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖) :
     Set.SurjOn f (ball z₀ r) (ball (f z₀) ε) := by
   intro v hv
-  obtain ⟨z, hz, hzv⟩ := (exists_mem_ball_eq_zero_iff_of_norm_sub_lt
-    (h.sub_const (f z₀)) (h.sub_const v) fun z hz ↦ by
-      rw [sub_sub_sub_cancel_left]
-      exact (mem_ball_iff_norm.1 hv).trans_le <| (hf z hz).trans <|
-        le_add_of_nonneg_right (norm_nonneg _)).1 ⟨z₀, mem_ball_self hr, sub_self _⟩
-  exact ⟨z, hz, sub_eq_zero.1 hzv⟩
+  by_contra hne
+  have hfa : AnalyticOnNhd ℂ (f · - f z₀) (ball z₀ r) :=
+    (h.sub_const _).differentiableOn.analyticOnNhd isOpen_ball
+  -- If `f z = v` has no solutions, then `f z - f z₀` has order zero or infinity at `z₀`.
+  have hord : analyticOrderNatAt (f · - f z₀) z₀ = 0 := by
+    grw [h.analyticOrderNatAt_sub_const_le_finsum_mem_ball hr hf hv,
+      finsum_mem_eq_zero_of_forall_eq_zero]
+    simp only [analyticOrderNatAt_eq_zero, sub_ne_zero]
+    exact fun z hz ↦ .inr <| .inl fun hzv ↦ hne ⟨_, hz, hzv⟩
+  -- Hence `f` is constant on the closed disc, which contradicts the estimate on the circle.
+  have hconst : EqOn (f · - f z₀) 0 (closedBall z₀ r) := by
+    refine EqOn.of_subset_closure (s := ball z₀ r) ?_ (h.sub_const _).continuousOn_ball
+      continuousOn_const ball_subset_closedBall (closure_ball z₀ hr.ne').ge
+    refine hfa.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_ball
+      (mem_ball_self hr) ?_
+    simpa [(hfa z₀ (mem_ball_self hr)).analyticOrderNatAt_eq_zero] using hord
+  obtain ⟨w, hw⟩ := NormedSpace.sphere_nonempty (x := z₀).2 hr.le
+  have hε : ε ≤ 0 := by simpa [hconst (sphere_subset_closedBall hw)] using hf w hw
+  exact (pos_of_mem_ball hv).not_ge hε
 
-open Set Filter in
 /-- Let `f` be a function analytic at `z₀`
 and let `n` be the order of vanishing of `f z - f z₀` at `z₀`.
 Then for all sufficiently small neighborhoods `V` of `z₀`
 and all `y ≠ f z₀` sufficiently close to `f z₀` (depending on `V`),
-the equation `f z = y` has exactly `n` solutions in `V`.
+the equation `f z = y` has exactly `n` solutions in `V`, and all these solutions are simple.
 
 If `f` is locally constant near `z₀`, then `analyticOrderNatAt (f · - f z₀) z₀ = 0`,
 and the equation has no solutions, so we don't need to exclude this case. -/
-theorem _root_.AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt {z₀ : ℂ}
+theorem AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt {z₀ : ℂ}
     (hf : AnalyticAt ℂ f z₀) :
     ∃ U ∈ 𝓝 z₀, ∀ V ∈ 𝓝 z₀, V ⊆ U → ∀ᶠ y in 𝓝[≠] (f z₀),
-      {z ∈ V | f z = y}.encard = analyticOrderNatAt (f · - f z₀) z₀ := by
+      {z ∈ V | f z = y}.Finite ∧
+        {z ∈ V | f z = y}.ncard = analyticOrderNatAt (f · - f z₀) z₀ ∧
+        ∀ z ∈ V, f z = y → deriv f z ≠ 0 := by
   have hf' : AnalyticAt ℂ (f · - f z₀) z₀ := hf.sub analyticAt_const
   rcases hf'.eventually_eq_zero_or_eventually_ne_zero with hconst | hne
   · -- If `f` is locally constant, then both sides are equal to zero.
     refine ⟨_, hconst, fun V _ hVU ↦ eventually_mem_nhdsWithin.mono fun y hy ↦ ?_⟩
-    rw [analyticOrderNatAt_eq_zero.mpr (.inr <| .inr hconst), Nat.cast_zero, encard_eq_zero,
-      eq_empty_iff_forall_notMem]
-    rintro z ⟨hzV, rfl⟩
-    exact hy (sub_eq_zero.mp (hVU hzV))
-  have hord : analyticOrderAt (f · - f z₀) z₀ ≠ ⊤ := by
-    rw [ne_eq, analyticOrderAt_eq_top]
-    exact fun h ↦ (hne.and (h.filter_mono nhdsWithin_le_nhds)).exists.elim fun z hz ↦ hz.1 hz.2
+    suffices ∀ z ∈ V, f z ≠ y by
+      have he : {z ∈ V | f z = y} = ∅ := by grind
+      simp +contextual [*, eq_comm.trans analyticOrderNatAt_eq_zero, EventuallyEq]
+    grind
+  have hfreq : ∃ᶠ (x : ℂ) in 𝓝 z₀, f x - f z₀ ≠ 0 := hne.frequently.filter_mono nhdsWithin_le_nhds
+  have hord : analyticOrderAt (f · - f z₀) z₀ ≠ ⊤ := by simp [analyticOrderAt_eq_top, hfreq]
   have hpos : analyticOrderNatAt (f · - f z₀) z₀ ≠ 0 := by
-    rw [ne_eq, ← Nat.cast_inj (R := ℕ∞), Nat.cast_analyticOrderNatAt hord, Nat.cast_zero,
-      hf'.analyticOrderAt_eq_zero]
-    simp
+    simp [analyticOrderNatAt_eq_zero, EventuallyEq, *]
   have hderiv : ∀ᶠ z in 𝓝[≠] z₀, deriv f z ≠ 0 := by
     refine hf.deriv.eventually_eq_zero_or_eventually_ne_zero.resolve_left fun h ↦ hord ?_
     rw [← hf.analyticOrderAt_deriv_add_one, analyticOrderAt_eq_top.mpr h, top_add]
-  -- Choose a closed disc such that `f z ≠ f z₀` and `deriv f z ≠ 0` for all `z ≠ z₀` in this disc.
-  obtain ⟨R, hR₀, hR⟩ := nhds_basis_closedBall.eventually_iff.mp <|
-    hf.eventually_analyticAt.and <| eventually_nhdsWithin_iff.mp (hne.and hderiv)
+  -- Choose a disc such that `f z ≠ f z₀` and `deriv f z ≠ 0` for all `z ≠ z₀` in its closure.
+  obtain ⟨R, hR₀, hR⟩ : ∃ R > 0, ∀ z ∈ closedBall z₀ R,
+      AnalyticAt ℂ f z ∧ (f z = f z₀ → z = z₀) ∧ (deriv f z = 0 → z = z₀) := by
+    simp only [eventually_nhdsWithin_iff, sub_eq_zero, mem_compl_iff, mem_singleton_iff, ne_eq,
+      not_imp_not] at hne hderiv
+    exact nhds_basis_closedBall.eventually_iff.mp <| hf.eventually_analyticAt.and <| hne.and hderiv
+  choose hfa hfz hdf using hR
   -- For smaller concentric discs, the claim follows from Rouché's theorem,
   -- because all solutions of `f z = y`, `y ≠ f z₀`, are simple.
   have key : ∀ r, 0 < r → r ≤ R → ∀ᶠ y in 𝓝[≠] (f z₀),
-      {z ∈ closedBall z₀ r | f z = y}.encard = analyticOrderNatAt (f · - f z₀) z₀ := by
+      {z ∈ ball z₀ r | f z = y}.ncard = analyticOrderNatAt (f · - f z₀) z₀ := by
     intro r hr₀ hrR
-    replace hR := fun z hz ↦ @hR z (closedBall_subset_closedBall hrR hz)
+    grw [← hrR] at hfa hfz hdf
     have hd : DiffContOnCl ℂ f (ball z₀ r) := by
       refine DifferentiableOn.diffContOnCl fun z hz ↦ ?_
-      exact (hR z (closure_ball_subset_closedBall hz)).1.differentiableAt.differentiableWithinAt
-    have hsphere : ∀ z ∈ sphere z₀ r, f z ≠ f z₀ := fun z hz ↦
-      sub_ne_zero.mp ((hR z (sphere_subset_closedBall hz)).2 (ne_of_mem_sphere hz hr₀.ne')).1
-    filter_upwards [(eventually_finsum_mem_closedBall_analyticOrderNatAt_sub_const_eq hd
-      hsphere).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with y hy hyne
-    have h₁ : ∑ᶠ z ∈ {z ∈ closedBall z₀ r | f z = y}, 1 = analyticOrderNatAt (f · - f z₀) z₀ := by
-      rw [← finsum_mem_analyticOrderNatAt_eq_of_subset (sep_subset _ _)
-        fun z hz ↦ sub_ne_zero.mpr fun h ↦ hz.2 ⟨hz.1, h⟩,
-        ← finsum_mem_analyticOrderNatAt_eq_of_subset
-          (singleton_subset_iff.mpr (mem_closedBall_self hr₀.le))
-          fun z hz ↦ ((hR z hz.1).2 hz.2).1, finsum_mem_singleton] at hy
-      rw [← hy]
-      refine finsum_mem_congr rfl ?_
-      rintro z ⟨hz, rfl⟩
-      rw [analyticOrderNatAt, (hR z hz).1.analyticOrderAt_sub_eq_one_of_deriv_ne_zero
-        ((hR z hz).2 fun h ↦ hyne (congrArg f h)).2, ENat.toNat_one]
-    have hfin : {z ∈ closedBall z₀ r | f z = y}.Finite := by
-      by_contra hinf
-      refine hpos (h₁.symm.trans <| finsum_mem_eq_zero_of_infinite ?_)
-      simpa [Function.support_const] using hinf
-    rw [← h₁, finsum_mem_eq_finite_toFinset_sum _ hfin, hfin.encard_eq_coe_toFinset_card]
-    simp
-  -- Finally, sandwich a neighborhood between two closed discs.
-  refine ⟨closedBall z₀ R, closedBall_mem_nhds _ hR₀, fun V hV hVR ↦ ?_⟩
-  obtain ⟨r, hr₀, hrV⟩ := nhds_basis_closedBall.mem_iff.mp hV
-  filter_upwards [key R hR₀ le_rfl,
-    key (min r R) (lt_min hr₀ hR₀) (min_le_right _ _)] with y hyR hyr
-  refine le_antisymm (hyR ▸ encard_le_encard fun z hz ↦ ⟨hVR hz.1, hz.2⟩) ?_
-  exact hyr ▸ encard_le_encard fun z hz ↦
-    ⟨hrV (closedBall_subset_closedBall (min_le_left _ _) hz.1), hz.2⟩
-
-open Set Filter in
-/-- Let `f` be a function analytic at `z₀`
-and let `n` be the order of vanishing of `f z - f z₀` at `z₀`.
-Then for all sufficiently small neighborhoods `V` of `z₀`
-and all `y ≠ f z₀` sufficiently close to `f z₀` (depending on `V`),
-the equation `f z = y` has exactly `n` solutions in `V`.
-
-This version uses `Set.ncard`. If `f` is not locally constant near `z₀`, then `n ≠ 0`,
-so the equality implies that the set of solutions is finite. -/
-theorem _root_.AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt {z₀ : ℂ}
-    (hf : AnalyticAt ℂ f z₀) :
-    ∃ U ∈ 𝓝 z₀, ∀ V ∈ 𝓝 z₀, V ⊆ U → ∀ᶠ y in 𝓝[≠] (f z₀),
-      {z ∈ V | f z = y}.ncard = analyticOrderNatAt (f · - f z₀) z₀ := by
-  obtain ⟨U, hU, hUf⟩ := hf.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt
-  refine ⟨U, hU, fun V hV hVU ↦ (hUf V hV hVU).mono fun y hy ↦ ?_⟩
-  rw [ncard_def, hy, ENat.toNat_natCast]
-
-open Set Filter in
-/-- Let `f` be a function that is analytic at `z₀` and is not locally constant near `z₀`.
-Let `n` be the order of vanishing of `f z - f z₀` at `z₀`.
-Then for all sufficiently small neighborhoods `V` of `z₀`
-and all `y ≠ f z₀` sufficiently close to `f z₀` (depending on `V`),
-the equation `f z = y` has exactly `n` solutions in `V`.
-
-This version uses `analyticOrderAt` instead of `analyticOrderNatAt`,
-so we need to assume that `f` is not locally constant. -/
-theorem _root_.AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderAt {z₀ : ℂ}
-    (hf : AnalyticAt ℂ f z₀) (hne : ¬∀ᶠ z in 𝓝 z₀, f z = f z₀) :
-    ∃ U ∈ 𝓝 z₀, ∀ V ∈ 𝓝 z₀, V ⊆ U → ∀ᶠ y in 𝓝[≠] (f z₀),
-      {z ∈ V | f z = y}.encard = analyticOrderAt (f · - f z₀) z₀ := by
-  rw [← Nat.cast_analyticOrderNatAt (by simpa [analyticOrderAt_eq_top, sub_eq_zero] using hne)]
-  exact hf.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt
-
-end Complex
+      exact (hfa z (closure_ball_subset_closedBall hz)).differentiableAt.differentiableWithinAt
+    obtain ⟨ε, hε₀, hε⟩ : ∃ ε > 0, ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖ := by
+      refine (isCompact_sphere z₀ r).exists_forall_le (f := fun z ↦ ‖f z - f z₀‖) ?_ fun z hz ↦ ?_
+      · exact (hd.sub_const _).continuousOn_ball.norm.mono sphere_subset_closedBall
+      · simpa [sub_eq_zero]
+          using mt (hfz z <| sphere_subset_closedBall hz) (ne_of_mem_sphere hz hr₀.ne')
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (ball_mem_nhds _ hε₀), self_mem_nhdsWithin]
+      with y hy hyne
+    rw [← hd.finsum_mem_ball_analyticOrderNatAt_sub_const_eq hr₀ hε _ hy,
+      AnalyticOnNhd.finsum_mem_analyticOrderNatAt_eq_ncard] <;> try simp only [sub_eq_zero]
+    · exact hd.differentiableOn.analyticOnNhd isOpen_ball |>.sub analyticOnNhd_const
+    · rintro z hz rfl hdf'
+      refine hyne <| congrArg f <| hdf z (ball_subset_closedBall hz) ?_
+      simpa using hdf'
+    · exact fun z hz ↦ hfz _ <| ball_subset_closedBall hz
+  -- Finally, sandwich a neighborhood between two discs.
+  refine ⟨ball z₀ R, ball_mem_nhds _ hR₀, fun V hV hVR ↦ ?_⟩
+  obtain ⟨r, ⟨hr₀, hrR⟩, hrV⟩ : ∃ r, (0 < r ∧ r < R) ∧ ball z₀ r ⊆ V  :=
+    (nhds_basis_uniformity <| uniformity_basis_dist_lt hR₀).mem_iff.mp hV
+  filter_upwards [key R hR₀ le_rfl, key r hr₀ hrR.le, self_mem_nhdsWithin] with y hyR hyr hyne
+  have hVR' : {z ∈ V | f z = y} ⊆ {z ∈ ball z₀ R | f z = y} := fun z hz ↦ ⟨hVR hz.1, hz.2⟩
+  have hrV' : {z ∈ ball z₀ r | f z = y} ⊆ {z ∈ V | f z = y} := fun z hz ↦ ⟨hrV hz.1, hz.2⟩
+  have hfin : {z ∈ ball z₀ R | f z = y}.Finite := finite_of_ncard_ne_zero (hyR.trans_ne hpos)
+  refine ⟨hfin.subset hVR', le_antisymm ?_ ?_, ?_⟩
+  · exact (ncard_le_ncard hVR' hfin).trans_eq hyR
+  · exact hyr.symm.trans_le (ncard_le_ncard hrV' (hfin.subset hVR'))
+  · rintro z hz rfl hdf'
+    exact hyne <| congrArg f <| hdf _ (ball_subset_closedBall <| hVR hz) hdf'

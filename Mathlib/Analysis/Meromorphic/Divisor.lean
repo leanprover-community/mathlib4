@@ -141,6 +141,14 @@ lemma divisor_support_finite_of_subset {f : 𝕜 → E} {V : Set 𝕜} (hf : Mer
   rwa [Function.mem_support, ne_eq, divisor_apply (fun x hx ↦ hf x (hV hx))
     ((divisor f V).supportWithinDomain hb)] at hb
 
+/-- If `f` is analytic on a neighborhood of a compact set `U`,
+then `f` has only finitely many zeros of finite positive order in `U`. -/
+theorem _root_.AnalyticOnNhd.finite_inter_support_analyticOrderNatAt {f : 𝕜 → E}
+    (hf : AnalyticOnNhd 𝕜 f U) (hU : IsCompact U) :
+    (U ∩ Function.support (analyticOrderNatAt f)).Finite :=
+  (divisor f U).finiteSupport hU |>.subset fun z ⟨hzU, hz⟩ ↦ by
+    simpa [hf.divisor_apply hzU] using hz
+
 /--
 Special case of `MeromorphicOn.divisor_subset_finiteSupport` that frequently shows in complex
 analysis, where  `U` is a closed ball and `V` is its interior.

@@ -23,7 +23,7 @@ its image `f z₀`. The results extend in higher dimension to `g : E → ℂ`.
 The proof of the local version on `ℂ` uses Rouché's theorem. More precisely, if `f` is not constant
 around `z₀`, then for `y ≠ f z₀` near `f z₀`, the number of solutions of `f z = y` near `z₀`
 is equal to the order of vanishing of `f z - f z₀` at `z₀`, hence it is positive,
-see `AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt`.
+see `AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt`.
 
 ## Main results
 
@@ -66,14 +66,13 @@ private theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux' (hf : An
   have hn : analyticOrderNatAt (f · - f z₀) z₀ ≠ 0 := by
     rw [ne_eq, AnalyticAt.analyticOrderNatAt_eq_zero (by fun_prop)]
     simpa [EventuallyEq, sub_eq_zero] using h
-  obtain ⟨U, hU, hUf⟩ := hf.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt
+  obtain ⟨U, hU, hUf⟩ := hf.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt
   filter_upwards [eventually_nhdsWithin_iff.mp <|
     hUf (U ∩ f ⁻¹' s) (inter_mem hU hs) inter_subset_left] with y hy
   rcases eq_or_ne y (f z₀) with rfl | hne
   · exact mem_of_mem_nhds (s := f ⁻¹' s) hs
-  · obtain ⟨z, hz, rfl⟩ : {z ∈ U ∩ f ⁻¹' s | f z = y}.Nonempty := by
-      rw [← encard_ne_zero, hy hne]
-      exact_mod_cast hn
+  · obtain ⟨z, hz, rfl⟩ : {z ∈ U ∩ f ⁻¹' s | f z = y}.Nonempty :=
+      nonempty_of_ncard_ne_zero <| (hy hne).2.1.trans_ne hn
     exact hz.2
 
 /-- The _open mapping theorem_ for holomorphic functions, local version: if a function `g : E → ℂ`

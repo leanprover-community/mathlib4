@@ -19,7 +19,7 @@ has nonzero derivative at `z`, and its inverse is analytic at `f z`.
 
 Indeed, for `y ≠ f z` near `f z`, the number of solutions of `f w = y` near `z`
 is equal to the order of vanishing of `f w - f z` at `w = z`,
-see `AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderAt`.
+see `AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt`.
 Since `f` is injective, this order is equal to one, hence `deriv f z ≠ 0`.
 -/
 
@@ -34,16 +34,17 @@ variable {f : ℂ → ℂ} {U : Set ℂ} {z : ℂ}
 then its derivative at `z` is not zero. -/
 theorem AnalyticAt.deriv_ne_zero_of_injOn (hf : AnalyticAt ℂ f z) (hU : U ∈ 𝓝 z)
     (hinj : InjOn f U) : deriv f z ≠ 0 := by
-  have hne : ¬∀ᶠ w in 𝓝 z, f w = f z := by
+  have hord : analyticOrderAt (f · - f z) z ≠ ⊤ := by
+    rw [ne_eq, analyticOrderAt_eq_top]
     intro h
     obtain ⟨w, ⟨hw, hwU⟩, hne⟩ := (((h.and hU).filter_mono nhdsWithin_le_nhds).and
       (eventually_mem_nhdsWithin (a := z) (s := {z}ᶜ))).exists
-    exact hne (hinj hwU (mem_of_mem_nhds hU) hw)
-  obtain ⟨V, hV, hVf⟩ := hf.exists_mem_nhds_forall_encard_eq_analyticOrderAt hne
-  obtain ⟨y, hy⟩ := (hVf (V ∩ U) (inter_mem hV hU) inter_subset_left).exists
+    exact hne (hinj hwU (mem_of_mem_nhds hU) (sub_eq_zero.mp hw))
+  obtain ⟨V, hV, hVf⟩ := hf.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt
+  obtain ⟨y, hfin, hy, -⟩ := (hVf (V ∩ U) (inter_mem hV hU) inter_subset_left).exists
   have hle : analyticOrderAt (f · - f z) z ≤ 1 := by
-    rw [← hy, encard_le_one_iff]
-    exact fun a b ha hb ↦ hinj ha.1.2 hb.1.2 (ha.2.trans hb.2.symm)
+    rw [← Nat.cast_analyticOrderNatAt hord, ← hy, Nat.cast_le_one, ncard_le_one hfin]
+    exact fun a ha b hb ↦ hinj ha.1.2 hb.1.2 (ha.2.trans hb.2.symm)
   rw [← hf.deriv.analyticOrderAt_eq_zero, ← nonpos_iff_eq_zero,
     ← ENat.add_le_add_iff_right ENat.one_ne_top, hf.analyticOrderAt_deriv_add_one, zero_add]
   exact hle
