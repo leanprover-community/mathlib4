@@ -65,9 +65,10 @@ omit hPl in
 lemma CodescendsAlong.respectsIso_of_faithfullyFlat : RespectsIso P :=
   hP.respectsIso fun e ↦ FaithfullyFlat.of_bijective e.bijective
 
-/-- Suppose `P` descends along faithfully flat ring maps and can be checked on a standard open
+/-- Suppose `P` codescends along faithfully flat ring maps and can be checked on a standard open
 cover of the source. Then `P` descends along jointly surjective families of flat ring maps with
-open image. -/
+open image. By Chevalley's theorem, the images are open if the ring maps are of finite presentation,
+see `PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation`. -/
 lemma CodescendsAlong.of_forall_flat {S : Type u} [CommRing S] [Algebra R S]
     {ι : Type u} (T : ι → Type u) [∀ i, CommRing (T i)] [∀ i, Algebra R (T i)]
     [∀ i, Module.Flat R (T i)]
@@ -79,10 +80,9 @@ lemma CodescendsAlong.of_forall_flat {S : Type u} [CommRing S] [Algebra R S]
   have hPi := hP.respectsIso_of_faithfullyFlat
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover _ ho hT.ge
   let A : Type u := ∀ i : t, T i
-  have : Module.FaithfullyFlat R A := by
-    refine .of_comap_surjective fun p ↦ ?_
-    obtain ⟨i, hi, q, rfl⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ p))
-    exact ⟨PrimeSpectrum.comap (Pi.evalRingHom (fun i : t ↦ T i) ⟨i, hi⟩) q, rfl⟩
+  have : Module.FaithfullyFlat R A :=
+    .pi_of_iUnion_range_comap_eq_univ _ <|
+      (Set.iUnion_subtype ..).trans (Set.univ_subset_iff.mp ht)
   refine hP.algebraMap_tensorProduct _ R A S
     (faithfullyFlat_algebraMap_iff.mpr this) ?_
   let e : A ⊗[R] S ≃ₐ[R] ∀ i : t, T i ⊗[R] S :=

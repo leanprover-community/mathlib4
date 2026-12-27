@@ -57,6 +57,14 @@ lemma Module.FaithfullyFlat.of_comap_surjective [Flat A B]
   exact (Submodule.restrictScalars_eq_top_iff _ _ _).ne.mpr
     fun top ↦ m'.isPrime.ne_top <| top_le_iff.mp <| top ▸ Ideal.map_comap_le
 
+lemma Module.FaithfullyFlat.pi_of_iUnion_range_comap_eq_univ {ι : Type*} [Finite ι]
+    (B : ι → Type*) [∀ i, CommRing (B i)] [∀ i, Algebra A (B i)] [∀ i, Flat A (B i)]
+    (h : ⋃ i, Set.range (PrimeSpectrum.comap (algebraMap A (B i))) = Set.univ) :
+    Module.FaithfullyFlat A (∀ i, B i) := by
+  refine .of_comap_surjective ?_
+  rw [← Set.range_eq_univ, ← h, ← PrimeSpectrum.iUnion_range_comap_comp_evalRingHom]
+  rfl
+
 /-- If `A` is local and `B` is a local and flat `A`-algebra, then `B` is faithfully flat. -/
 lemma Module.FaithfullyFlat.of_flat_of_isLocalHom [IsLocalRing A] [IsLocalRing B] [Flat A B]
     [IsLocalHom (algebraMap A B)] : Module.FaithfullyFlat A B := by
@@ -172,25 +180,29 @@ end IsLocalRing
 
 namespace PrimeSpectrum
 
-/-- The image of `Spec (S ⊗[R] T) ⟶ Spec S` is the preimage of the image of `Spec T ⟶ Spec R`. -/
-lemma range_comap_algebraMap_tensorProduct (R S T : Type*) [CommRing R]
-    [CommRing S] [CommRing T] [Algebra R S] [Algebra R T] :
-    Set.range (comap (algebraMap S (S ⊗[R] T))) =
-      comap (algebraMap R S) ⁻¹' Set.range (comap (algebraMap R T)) := by
+lemma range_comap_algebraMap_of_isPushout (R S R' S' : Type*) [CommRing R] [CommRing S]
+    [CommRing R'] [CommRing S'] [Algebra R S] [Algebra R R'] [Algebra S S'] [Algebra R' S']
+    [Algebra R S'] [IsScalarTower R S S'] [IsScalarTower R R' S'] [Algebra.IsPushout R S R' S'] :
+    Set.range (comap (algebraMap S S')) =
+      comap (algebraMap R S) ⁻¹' Set.range (comap (algebraMap R R')) := by
   ext p
   let r := comap (algebraMap R S) p
   let κ := p.asIdeal.ResidueField
   let κ' := r.asIdeal.ResidueField
   algebraize [(Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId R S) rfl).toRingHom]
-  let e₁ : κ ⊗[S] (S ⊗[R] T) ≃ₗ[κ] κ ⊗[R] T := AlgebraTensorModule.cancelBaseChange R S κ κ T
-  let e₂ : κ ⊗[κ'] (κ' ⊗[R] T) ≃ₗ[κ] κ ⊗[R] T := AlgebraTensorModule.cancelBaseChange R κ' κ κ T
-  suffices Nontrivial (κ ⊗[κ'] (κ' ⊗[R] T)) ↔ Nontrivial (κ' ⊗[R] T) by
-    rwa [Set.mem_preimage, ← nontrivial_iff_mem_rangeComap, ← nontrivial_iff_mem_rangeComap,
-       e₁.toEquiv.nontrivial_congr, ← e₂.toEquiv.nontrivial_congr]
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · by_contra h'
-    have : Subsingleton (κ' ⊗[R] T) := not_nontrivial_iff_subsingleton.mp h'
-    exact not_subsingleton (κ ⊗[κ'] (κ' ⊗[R] T)) inferInstance
-  · infer_instance
+  let e₁ : κ ⊗[S] S' ≃ₗ[S] κ ⊗[R] R' := Algebra.IsPushout.out.tensorEquiv κ
+  let e₂ : κ ⊗[κ'] (κ' ⊗[R] R') ≃ₗ[κ] κ ⊗[R] R' :=
+    AlgebraTensorModule.cancelBaseChange R κ' κ κ R'
+  rw [Set.mem_preimage, ← nontrivial_iff_mem_rangeComap, ← nontrivial_iff_mem_rangeComap,
+    e₁.toEquiv.nontrivial_congr, ← e₂.toEquiv.nontrivial_congr,
+    Module.FaithfullyFlat.nontrivial_tensorProduct_iff_right]
+
+/-- The image of `Spec (S ⊗[R] T) ⟶ Spec S` is the preimage of the image of `Spec T ⟶ Spec R`. -/
+lemma range_comap_algebraMap_tensorProduct (R S T : Type*) [CommRing R]
+    [CommRing S] [CommRing T] [Algebra R S] [Algebra R T] :
+    Set.range (comap (algebraMap S (S ⊗[R] T))) =
+      comap (algebraMap R S) ⁻¹' Set.range (comap (algebraMap R T)) :=
+  let _ : Algebra T (S ⊗[R] T) := Algebra.TensorProduct.rightAlgebra
+  range_comap_algebraMap_of_isPushout R S T (S ⊗[R] T)
 
 end PrimeSpectrum
