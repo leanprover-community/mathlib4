@@ -34,17 +34,43 @@ namespace Bundle
 
 namespace Trivial
 
-variable (B : Type*) (F : Type*)
+variable (B : Type*) (F : Type*) [TopologicalSpace B] [TopologicalSpace F]
 
--- TODO: use `TotalSpace.toProd`
-instance topologicalSpace [t₁ : TopologicalSpace B]
-    [t₂ : TopologicalSpace F] : TopologicalSpace (TotalSpace F (Trivial B F)) :=
-  induced TotalSpace.proj t₁ ⊓ induced (TotalSpace.trivialSnd B F) t₂
+/-- The global pretrivialization of the trivial bundle. -/
+def pretrivialization : Pretrivialization F (π F (Bundle.Trivial B F)) where
+  toPartialEquiv := (TotalSpace.toProd B F).toPartialEquiv
+  open_target := isOpen_univ
+  baseSet := univ
+  open_baseSet := isOpen_univ
+  source_eq := rfl
+  target_eq := univ_prod_univ.symm
+  proj_toFun _ _ := rfl
 
-variable [TopologicalSpace B] [TopologicalSpace F]
+/-- The trivial bundle, as a fiber prebundle. -/
+def fiberPrebundle : FiberPrebundle F (Bundle.Trivial B F) where
+  pretrivializationAt _ := pretrivialization B F
+  mem_base_pretrivializationAt := mem_univ
+  continuous_trivChange _ _ := continuousOn_id
+  totalSpaceMk_isInducing _ := isInducing_const_prod.2 .id
 
-theorem isInducing_toProd : IsInducing (TotalSpace.toProd B F) :=
-  ⟨by simp only [instTopologicalSpaceProd, induced_inf, induced_compose]; rfl⟩
+instance topologicalSpace : TopologicalSpace (TotalSpace F (Trivial B F)) :=
+  (fiberPrebundle B F).totalSpaceTopology
+
+theorem isInducing_toProd : IsInducing (TotalSpace.toProd B F) := by
+  refine isInducing_iff_nhds.2 fun x ↦ ?_
+  exact (((fiberPrebundle B F).trivializationAt x.proj).toOpenPartialHomeomorph
+    |>.nhds_eq_comap_inf_principal (mem_univ x)).trans <| by
+      change _ ⊓ Filter.principal univ = _
+      rw [Filter.principal_univ, inf_top_eq]
+      rfl
+
+/-- The topology on the total space of the trivial bundle is induced by the projections to the base
+and to the fiber. -/
+theorem topologicalSpace_eq_inf : topologicalSpace B F =
+    induced TotalSpace.proj ‹_› ⊓ induced (TotalSpace.trivialSnd B F) ‹_› := by
+  rw [(isInducing_toProd B F).eq_induced, instTopologicalSpaceProd, induced_inf, induced_compose,
+    induced_compose]
+  rfl
 
 /-- Homeomorphism between the total space of the trivial bundle and the Cartesian product. -/
 @[simps!]
@@ -94,32 +120,104 @@ section Prod
 
 variable {B : Type*}
 
-section Defs
+variable [TopologicalSpace B] {F₁ : Type*} [TopologicalSpace F₁] {E₁ : B → Type*}
+  [∀ x, Nonempty (E₁ x)] {F₂ : Type*} [TopologicalSpace F₂] {E₂ : B → Type*} [∀ x, Nonempty (E₂ x)]
 
-variable (F₁ : Type*) (E₁ : B → Type*) (F₂ : Type*) (E₂ : B → Type*)
+namespace Bundle.Pretrivialization
+
+/-- Given pretrivializations `e₁`, `e₂` for bundles `E₁`, `E₂` over a base `B`, the induced
+pretrivialization for the fiberwise product of `E₁` and `E₂`, whose base set is
+`e₁.baseSet ∩ e₂.baseSet`. -/
+noncomputable def prod (e₁ : Pretrivialization F₁ (π F₁ E₁)) (e₂ : Pretrivialization F₂ (π F₂ E₂)) :
+    Pretrivialization (F₁ × F₂) (π (F₁ × F₂) (E₁ ×ᵇ E₂)) where
+  toFun p := ⟨p.proj, (e₁ ⟨p.proj, p.snd.1⟩).2, (e₂ ⟨p.proj, p.snd.2⟩).2⟩
+  invFun p := ⟨p.1, e₁.symm p.1 p.2.1, e₂.symm p.1 p.2.2⟩
+  source := π (F₁ × F₂) (E₁ ×ᵇ E₂) ⁻¹' (e₁.baseSet ∩ e₂.baseSet)
+  target := (e₁.baseSet ∩ e₂.baseSet) ×ˢ univ
+  map_source' _ h := ⟨h, mem_univ _⟩
+  map_target' _ h := h.1
+  left_inv' := by
+    rintro ⟨x, v₁, v₂⟩ ⟨h₁ : x ∈ e₁.baseSet, h₂ : x ∈ e₂.baseSet⟩
+    simp [h₁, h₂]
+  right_inv' := by
+    rintro ⟨x, w₁, w₂⟩ ⟨⟨h₁ : x ∈ e₁.baseSet, h₂ : x ∈ e₂.baseSet⟩, -⟩
+    simp [h₁, h₂]
+  open_target := (e₁.open_baseSet.inter e₂.open_baseSet).prod isOpen_univ
+  baseSet := e₁.baseSet ∩ e₂.baseSet
+  open_baseSet := e₁.open_baseSet.inter e₂.open_baseSet
+  source_eq := rfl
+  target_eq := rfl
+  proj_toFun _ _ := rfl
+
+theorem continuousOn_prod_comp_symm {e₁ e₁' : Pretrivialization F₁ (π F₁ E₁)}
+    {e₂ e₂' : Pretrivialization F₂ (π F₂ E₂)}
+    (h₁ : ContinuousOn (e₁ ∘ e₁'.toPartialEquiv.symm)
+      (e₁'.target ∩ e₁'.toPartialEquiv.symm ⁻¹' e₁.source))
+    (h₂ : ContinuousOn (e₂ ∘ e₂'.toPartialEquiv.symm)
+      (e₂'.target ∩ e₂'.toPartialEquiv.symm ⁻¹' e₂.source)) :
+    ContinuousOn (e₁.prod e₂ ∘ (e₁'.prod e₂').toPartialEquiv.symm)
+      ((e₁'.prod e₂').target ∩ (e₁'.prod e₂').toPartialEquiv.symm ⁻¹' (e₁.prod e₂).source) := by
+  rw [target_inter_preimage_symm_source_eq] at h₁ h₂ ⊢
+  have H₁ : ContinuousOn (fun p : B × F₁ × F₂ ↦ (e₁ (e₁'.toPartialEquiv.symm (p.1, p.2.1))).2)
+      (((e₁.prod e₂).baseSet ∩ (e₁'.prod e₂').baseSet) ×ˢ univ) :=
+    continuous_snd.comp_continuousOn <| h₁.comp (f := fun p : B × F₁ × F₂ ↦ (p.1, p.2.1))
+      (by fun_prop) fun p hp ↦ ⟨⟨hp.1.1.1, hp.1.2.1⟩, mem_univ _⟩
+  have H₂ : ContinuousOn (fun p : B × F₁ × F₂ ↦ (e₂ (e₂'.toPartialEquiv.symm (p.1, p.2.2))).2)
+      (((e₁.prod e₂).baseSet ∩ (e₁'.prod e₂').baseSet) ×ˢ univ) :=
+    continuous_snd.comp_continuousOn <| h₂.comp (f := fun p : B × F₁ × F₂ ↦ (p.1, p.2.2))
+      (by fun_prop) fun p hp ↦ ⟨⟨hp.1.1.2, hp.1.2.2⟩, mem_univ _⟩
+  refine (continuousOn_fst.prodMk (H₁.prodMk H₂)).congr fun p hp ↦ ?_
+  change (p.1, (e₁ ⟨p.1, e₁'.symm p.1 p.2.1⟩).2, (e₂ ⟨p.1, e₂'.symm p.1 p.2.2⟩).2) = _
+  rw [e₁'.mk_symm hp.1.2.1, e₂'.mk_symm hp.1.2.2]
+
+end Bundle.Pretrivialization
+
+variable (F₁ E₁ F₂ E₂)
 variable [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
+  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
-/-- Equip the total space of the fiberwise product of two fiber bundles `E₁`, `E₂` with
-the induced topology from the diagonal embedding into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂`. -/
-instance FiberBundle.Prod.topologicalSpace : TopologicalSpace (TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)) :=
-  TopologicalSpace.induced
-    (fun p ↦ ((⟨p.proj, p.snd.1⟩ : TotalSpace F₁ E₁), (⟨p.proj, p.snd.2⟩ : TotalSpace F₂ E₂)))
-    inferInstance
+/-- The fiberwise product of two fiber bundles, as a fiber prebundle. -/
+noncomputable def FiberBundle.Prod.fiberPrebundle : FiberPrebundle (F₁ × F₂) (E₁ ×ᵇ E₂) where
+  pretrivializationAt b :=
+    (trivializationAt F₁ E₁ b).toPretrivialization.prod
+      (trivializationAt F₂ E₂ b).toPretrivialization
+  mem_base_pretrivializationAt b :=
+    ⟨mem_baseSet_trivializationAt F₁ E₁ b, mem_baseSet_trivializationAt F₂ E₂ b⟩
+  continuous_trivChange b₀ b₁ := Pretrivialization.continuousOn_prod_comp_symm
+    ((trivializationAt F₁ E₁ b₁).toOpenPartialHomeomorph.symm.trans
+      (trivializationAt F₁ E₁ b₀).toOpenPartialHomeomorph).continuousOn
+    ((trivializationAt F₂ E₂ b₁).toOpenPartialHomeomorph.symm.trans
+      (trivializationAt F₂ E₂ b₀).toOpenPartialHomeomorph).continuousOn
+  totalSpaceMk_isInducing b := isInducing_const_prod.2 <|
+    (FiberBundle.homeomorphAt F₁ E₁ b).isInducing.prodMap
+      (FiberBundle.homeomorphAt F₂ E₂ b).isInducing
+
+/-- The topology on the total space of the fiberwise product of two fiber bundles `E₁`, `E₂`.
+It is induced from the diagonal embedding into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂`,
+see `FiberBundle.Prod.isInducing_diag`. -/
+noncomputable instance FiberBundle.Prod.topologicalSpace :
+    TopologicalSpace (TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)) :=
+  (FiberBundle.Prod.fiberPrebundle F₁ E₁ F₂ E₂).totalSpaceTopology
 
 /-- The diagonal map from the total space of the fiberwise product of two fiber bundles
 `E₁`, `E₂` into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂` is an inducing map. -/
 theorem FiberBundle.Prod.isInducing_diag :
     IsInducing (fun p ↦ (⟨p.proj, p.snd.1⟩, ⟨p.proj, p.snd.2⟩) :
-      TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) → TotalSpace F₁ E₁ × TotalSpace F₂ E₂) :=
-  ⟨rfl⟩
-
-end Defs
+      TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂) → TotalSpace F₁ E₁ × TotalSpace F₂ E₂) := by
+  refine isInducing_iff_nhds.2 fun x ↦ ?_
+  have hx₁ := mem_baseSet_trivializationAt F₁ E₁ x.proj
+  have hx₂ := mem_baseSet_trivializationAt F₂ E₂ x.proj
+  rw [nhds_prod_eq, Filter.prod_eq_inf, Filter.comap_inf, Filter.comap_comap, Filter.comap_comap,
+    (trivializationAt F₁ E₁ x.proj).nhds_eq_inf_comap ((Trivialization.mem_source _).2 hx₁),
+    (trivializationAt F₂ E₂ x.proj).nhds_eq_inf_comap ((Trivialization.mem_source _).2 hx₂),
+    ((fiberPrebundle F₁ E₁ F₂ E₂).trivializationAt x.proj).nhds_eq_inf_comap
+      ((Trivialization.mem_source _).2 ⟨hx₁, hx₂⟩)]
+  change _ ⊓ Filter.comap _ (𝓝 (_, _)) = _
+  simp only [nhds_prod_eq, Filter.prod_eq_inf, Filter.comap_inf, Filter.comap_comap]
+  exact inf_inf_distrib_left _ _ _
 
 open FiberBundle
-
-variable [TopologicalSpace B] (F₁ : Type*) [TopologicalSpace F₁] (E₁ : B → Type*)
-  [TopologicalSpace (TotalSpace F₁ E₁)] (F₂ : Type*) [TopologicalSpace F₂] (E₂ : B → Type*)
-  [TopologicalSpace (TotalSpace F₂ E₂)]
 
 namespace Bundle.Trivialization
 
@@ -153,7 +251,7 @@ theorem Prod.continuous_to_fun : ContinuousOn (Prod.toFun' e₁ e₂)
   rw [e₁.source_eq, mem_preimage]
   exact hb₁
 
-variable (e₁ e₂) [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)]
+variable (e₁ e₂)
 
 /-- Given trivializations `e₁`, `e₂` for fiber bundles `E₁`, `E₂` over a base `B`, the inverse
 function for the construction `Trivialization.prod`, the induced
@@ -163,19 +261,19 @@ noncomputable def Prod.invFun' (p : B × F₁ × F₂) : TotalSpace (F₁ × F�
 
 variable {e₁ e₂}
 
+omit [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
+  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] in
 theorem Prod.left_inv {x : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)}
     (h : x ∈ π (F₁ × F₂) (E₁ ×ᵇ E₂) ⁻¹' (e₁.baseSet ∩ e₂.baseSet)) :
-    Prod.invFun' e₁ e₂ (Prod.toFun' e₁ e₂ x) = x := by
-  obtain ⟨x, v₁, v₂⟩ := x
-  obtain ⟨h₁ : x ∈ e₁.baseSet, h₂ : x ∈ e₂.baseSet⟩ := h
-  simp [Prod.toFun', Prod.invFun', h₁, h₂]
+    Prod.invFun' e₁ e₂ (Prod.toFun' e₁ e₂ x) = x :=
+  (e₁.toPretrivialization.prod e₂.toPretrivialization).left_inv h
 
+omit [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
+  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] in
 theorem Prod.right_inv {x : B × F₁ × F₂}
     (h : x ∈ (e₁.baseSet ∩ e₂.baseSet) ×ˢ (univ : Set (F₁ × F₂))) :
-    Prod.toFun' e₁ e₂ (Prod.invFun' e₁ e₂ x) = x := by
-  obtain ⟨x, w₁, w₂⟩ := x
-  obtain ⟨⟨h₁ : x ∈ e₁.baseSet, h₂ : x ∈ e₂.baseSet⟩, -⟩ := h
-  simp [Prod.toFun', Prod.invFun', h₁, h₂]
+    Prod.toFun' e₁ e₂ (Prod.invFun' e₁ e₂ x) = x :=
+  (e₁.toPretrivialization.prod e₂.toPretrivialization).right_inv h
 
 theorem Prod.continuous_inv_fun :
     ContinuousOn (Prod.invFun' e₁ e₂) ((e₁.baseSet ∩ e₂.baseSet) ×ˢ univ) := by
@@ -218,11 +316,6 @@ theorem prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) :
     (prod e₁ e₂).toPartialEquiv.symm (x, w₁, w₂) = ⟨x, e₁.symm x w₁, e₂.symm x w₂⟩ := rfl
 
 end Bundle.Trivialization
-
-open Bundle
-
-variable [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)] [∀ x : B, TopologicalSpace (E₁ x)]
-  [∀ x : B, TopologicalSpace (E₂ x)] [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
 /-- The product of two fiber bundles is a fiber bundle. -/
 @[simps] noncomputable instance FiberBundle.prod : FiberBundle (F₁ × F₂) (E₁ ×ᵇ E₂) where
