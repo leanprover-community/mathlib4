@@ -870,7 +870,7 @@ theorem counterexample :
   apply powerMap_four_U_ne_zero
   simp [h]
 
-/-- **Grothendieck's question has a negative answer.**  Grothendieck asked whether every finite
+/-- *Grothendieck's question has a negative answer.*  Grothendieck asked whether every finite
 locally free group scheme of order `n` is killed by `n` — equivalently, whether the `n`-th
 convolution power of the identity of a commutative Hopf algebra that is free of rank `n` over
 the base ring is always the convolution unit `1` (the composite of the counit with the unit).
