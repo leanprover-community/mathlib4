@@ -40,7 +40,7 @@ cochain complex using the norm map.
 Tate cohomology, homological algebra
 
 This file comes from a collaborative work in 2025 ClassFieldTheory workshop, see
-https://github.com/kbuzzard/ClassFieldTheory/ for more information.
+{url}`https://github.com/kbuzzard/ClassFieldTheory/` for more information.
 -/
 
 @[expose] public noncomputable section
