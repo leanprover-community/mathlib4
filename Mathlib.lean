@@ -8644,6 +8644,8 @@ public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Topology.Partial
 public import Mathlib.Topology.PartialHomeomorph.Basic
+public import Mathlib.Topology.PartialHomeomorph.Composition
+public import Mathlib.Topology.PartialHomeomorph.Constructions
 public import Mathlib.Topology.PartialHomeomorph.Defs
 public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Path
