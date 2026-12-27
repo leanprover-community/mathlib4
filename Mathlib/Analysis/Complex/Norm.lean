@@ -115,6 +115,9 @@ lemma nnNorm_real (r : ℝ) : ‖(r : ℂ)‖₊ = ‖r‖₊ := by ext; exact n
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_real := nnNorm_real
 
+@[simp, norm_cast]
+lemma eNorm_real (r : ℝ) : ‖(r : ℂ)‖ₑ = ‖r‖ₑ := by simp [eNorm_eq_nnNorm]
+
 @[norm_cast]
 lemma norm_natCast (n : ℕ) : ‖(n : ℂ)‖ = n := Complex.norm_of_nonneg n.cast_nonneg
 
@@ -124,23 +127,14 @@ lemma norm_ofNat (n : ℕ) [n.AtLeastTwo] :
 
 protected lemma norm_two : ‖(2 : ℂ)‖ = 2 := norm_ofNat 2
 
-@[simp 1100, norm_cast]
-lemma nnNorm_natCast (n : ℕ) : ‖(n : ℂ)‖₊ = n := Nonneg.ext <| by simp [norm_natCast]
-
-@[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
-
 @[simp 1100]
 lemma nnNorm_ofNat (n : ℕ) [n.AtLeastTwo] :
-    ‖(ofNat(n) : ℂ)‖₊ = OfNat.ofNat n := nnNorm_natCast n
+    ‖(ofNat(n) : ℂ)‖₊ = OfNat.ofNat n := NNReal.eq <| norm_natCast n
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_ofNat := nnNorm_ofNat
 
-@[simp 1100, norm_cast]
-lemma norm_intCast (n : ℤ) : ‖(n : ℂ)‖ = |(n : ℝ)| := by
-  rw [← ofReal_intCast, norm_real, Real.norm_eq_abs]
-
 theorem norm_int_of_nonneg {n : ℤ} (hn : 0 ≤ n) : ‖(n : ℂ)‖ = n := by
-  rw [norm_intCast, ← Int.cast_abs, abs_of_nonneg hn]
+  rw [← ofReal_intCast, Complex.norm_of_nonneg (mod_cast hn)]
 
 @[simp 1100, norm_cast]
 lemma norm_ratCast (q : ℚ) : ‖(q : ℂ)‖ = |(q : ℝ)| := norm_real _
@@ -299,6 +293,10 @@ lemma dist_ofReal_ofReal (a b : ℝ) : dist (a : ℂ) b = dist a b := by
 @[simp, norm_cast]
 lemma nnDist_ofReal_ofReal (a b : ℝ) : nnDist (a : ℂ) b = nnDist a b := by
   simp [nnDist_dist, dist_ofReal_ofReal]
+
+@[simp, norm_cast]
+lemma eDist_ofReal_ofReal (a b : ℝ) : edist (a : ℂ) b = edist a b := by
+  rw [eDist_nnDist, nnDist_ofReal_ofReal, eDist_nnDist]
 
 /-! ## Cauchy sequences -/
 

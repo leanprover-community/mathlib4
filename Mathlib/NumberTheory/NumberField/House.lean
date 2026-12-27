@@ -74,7 +74,7 @@ theorem house_nat_mul (α : K) (c : ℕ) : house (c * α) = c * house α := by
   simp [NNReal.mul_finset_sup]
 
 @[simp] theorem house_intCast (x : ℤ) : house (x : K) = |x| := by
-  simp only [house, map_intCast, Pi.intCast_def, pi_norm_const, Complex.norm_intCast, Int.cast_abs]
+  simp only [house, map_intCast, Pi.intCast_def, pi_norm_const, norm_intCast, Int.cast_abs]
 
 /-- Let `α` be a non-zero algebraic integer. Then `α` has a conjugate `σ α` with `‖σ α‖ ≥ 1`. -/
 lemma exists_conjugate_one_le_norm {α : 𝓞 K} (hα0 : α ≠ 0) :
@@ -293,7 +293,7 @@ private theorem asiegel_remark : ‖asiegel K a‖ ≤ c₂ K * A := by
     · have remark := basis_repr_norm_le_const_mul_house K
       simp only [Basis.repr_reindex, Finsupp.equivMapDomain_apply, Equiv.symm_symm,
         integralBasis_repr_apply, algebraMap_int_eq, eq_intCast, Rat.cast_intCast,
-        Complex.norm_intCast] at remark
+        norm_intCast] at remark
       exact mod_cast remark ((a kr.1 lu.1 * ((newBasis K) lu.2))) kr.2
     · simp only [house, map_mul, mul_assoc]
       gcongr

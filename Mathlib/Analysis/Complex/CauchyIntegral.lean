@@ -641,7 +641,7 @@ theorem hasDerivAt_circleIntegral_sub_zpow_smul {f : ℂ → E} {R : ℝ} {c w :
     have norm_eq : ‖(-n : ℂ) • ((circleMap 0 R θ * I)
         • (circleMap c R θ - x) ^ (n - 1) • f (circleMap c R θ))‖
         = |(n : ℝ)| * |R| * ‖circleMap c R θ - x‖ ^ (n - 1) * ‖f (circleMap c R θ)‖ := by
-      rw [norm_smul, norm_smul, norm_smul, norm_neg, Complex.norm_intCast, norm_zpow, norm_mul,
+      rw [norm_smul, norm_smul, norm_smul, norm_neg, norm_intCast, norm_zpow, norm_mul,
         Complex.norm_I, mul_one, norm_circleMap_zero]
       ring
     rw [norm_eq]

@@ -25,7 +25,6 @@ instance instNormedAddCommGroup : NormedAddCommGroup ℚ where
 theorem norm_cast_real (r : ℚ) : ‖(r : ℝ)‖ = ‖r‖ :=
   rfl
 
-@[norm_cast, simp]
 theorem _root_.Int.norm_cast_rat (m : ℤ) : ‖(m : ℚ)‖ = ‖m‖ := by
   rw [← Rat.norm_cast_real, ← Int.norm_cast_real]; congr 1
 

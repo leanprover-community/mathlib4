@@ -832,7 +832,7 @@ theorem uniformIntegrable_average
         ‖(n : ℝ)⁻¹‖ₑ * eLpNorm (f i) p (μ.restrict s) :=
       eLpNorm_const_smul _ _ _ _
     simp_rw [hnorm, ← Finset.mul_sum]
-    rw [eNorm_inv (by positivity), Real.eNorm_natCast, ← ENNReal.div_eq_inv_mul]
+    rw [eNorm_inv (by positivity), eNorm_natCast, ← ENNReal.div_eq_inv_mul]
     apply div_le_of_le_mul'
     have key := Finset.sum_le_card_nsmul (.range n) (fun i ↦ eLpNorm (f i) p (μ.restrict s)) ε
     simp only [Finset.mem_range, Finset.card_range, nsmul_eq_mul] at key
@@ -843,7 +843,7 @@ theorem uniformIntegrable_average
     rcases eq_or_ne n 0 with rfl | hn
     · simp
     simp_rw [eLpNorm_const_smul, ← Finset.mul_sum]
-    rw [eNorm_inv (by positivity), Real.eNorm_natCast, ← ENNReal.div_eq_inv_mul]
+    rw [eNorm_inv (by positivity), eNorm_natCast, ← ENNReal.div_eq_inv_mul]
     apply div_le_of_le_mul'
     apply (Finset.sum_le_card_nsmul (.range n) _ _ (fun i _ ↦ le_iSup _ i)).trans_eq
     simp

@@ -68,19 +68,39 @@ theorem norm_intCast_eq_abs_mul_norm_one (α) [SeminormedRing α] [NormSMulClass
     ‖(n : α)‖ = |n| * ‖(1 : α)‖ := by
   rw [← zsmul_one, norm_smul, Int.norm_eq_abs, Int.cast_abs]
 
-@[simp]
+@[simp, norm_cast]
 lemma norm_intCast (α) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α] (n : ℤ) :
-    ‖(n : α)‖ = |n| := by
+    ‖(n : α)‖ = |(n : ℝ)| := by
   simp [norm_intCast_eq_abs_mul_norm_one]
+
+@[simp, norm_cast]
+lemma nnNorm_intCast (α) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α] (n : ℤ) :
+    ‖(n : α)‖₊ = ‖n‖₊ :=
+  NNReal.eq <| by simp [Int.norm_eq_abs]
+
+@[simp, norm_cast]
+lemma eNorm_intCast (α) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α] (n : ℤ) :
+    ‖(n : α)‖ₑ = ‖n‖ₑ := by
+  simp [eNorm_eq_nnNorm]
 
 theorem norm_natCast_eq_mul_norm_one (α) [SeminormedRing α] [NormSMulClass ℤ α] (n : ℕ) :
     ‖(n : α)‖ = n * ‖(1 : α)‖ := by
   simpa using norm_intCast_eq_abs_mul_norm_one α n
 
-@[simp]
+@[simp, norm_cast]
 lemma norm_natCast {α : Type*} [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
     (a : ℕ) : ‖(a : α)‖ = a := by
   simpa using norm_natCast_eq_mul_norm_one α a
+
+@[simp, norm_cast]
+lemma nnNorm_natCast {α : Type*} [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a : ℕ) : ‖(a : α)‖₊ = a :=
+  NNReal.eq <| norm_natCast a
+
+@[simp, norm_cast]
+lemma eNorm_natCast {α : Type*} [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a : ℕ) : ‖(a : α)‖ₑ = a := by
+  simp [eNorm_eq_nnNorm]
 
 @[simp, norm_cast]
 lemma dist_intCast_intCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
@@ -88,9 +108,87 @@ lemma dist_intCast_intCast (α : Type*) [SeminormedRing α] [NormOneClass α] [N
   simpa [dist_eq_norm, Int.norm_eq_abs] using norm_intCast α (a - b)
 
 @[simp, norm_cast]
+lemma nnDist_intCast_intCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℤ) : nnDist (a : α) b = nnDist a b :=
+  NNReal.eq <| dist_intCast_intCast α a b
+
+@[simp, norm_cast]
+lemma eDist_intCast_intCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℤ) : edist (a : α) b = edist a b := by
+  rw [eDist_nnDist, nnDist_intCast_intCast, eDist_nnDist]
+
+@[simp, norm_cast]
 lemma dist_natCast_natCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
     (a b : ℕ) : dist (a : α) b = dist a b := by
   simpa [Nat.dist_coe_int] using dist_intCast_intCast α a b
+
+@[simp, norm_cast]
+lemma nnDist_natCast_natCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℕ) : nnDist (a : α) b = nnDist a b :=
+  NNReal.eq <| dist_natCast_natCast α a b
+
+@[simp, norm_cast]
+lemma eDist_natCast_natCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℕ) : edist (a : α) b = edist a b := by
+  rw [eDist_nnDist, nnDist_natCast_natCast, eDist_nnDist]
+
+instance Real.instNormSMulClassInt : NormSMulClass ℤ ℝ where
+  norm_smul n x := by rw [zsmul_eq_mul, norm_mul, Int.norm_cast_real]
+
+instance Rat.instNormSMulClassInt : NormSMulClass ℤ ℚ where
+  norm_smul n x := by rw [zsmul_eq_mul, norm_mul, Int.norm_cast_rat]
+
+section Deprecated
+
+@[deprecated dist_intCast_intCast +typeChanged (since := "2026-12-27")]
+protected theorem Int.dist_cast_real (x y : ℤ) : dist (x : ℝ) y = dist x y :=
+  dist_intCast_intCast ℝ x y
+
+@[deprecated dist_intCast_intCast +typeChanged (since := "2026-12-27")]
+protected theorem Int.dist_cast_rat (x y : ℤ) : dist (x : ℚ) y = dist x y :=
+  dist_intCast_intCast ℚ x y
+
+@[deprecated dist_natCast_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Nat.dist_cast_real (x y : ℕ) : dist (x : ℝ) y = dist x y :=
+  dist_natCast_natCast ℝ x y
+
+@[deprecated dist_natCast_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Nat.dist_cast_rat (x y : ℕ) : dist (x : ℚ) y = dist x y :=
+  dist_natCast_natCast ℚ x y
+
+@[deprecated nnNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Real.nnNorm_natCast (n : ℕ) : ‖(n : ℝ)‖₊ = n :=
+  nnNorm_natCast n
+
+@[deprecated eNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Real.eNorm_natCast (n : ℕ) : ‖(n : ℝ)‖ₑ = n :=
+  eNorm_natCast n
+
+@[deprecated nnNorm_natCast +typeChanged (since := "2026-10-31")]
+protected theorem Real.nnnorm_natCast (n : ℕ) : ‖(n : ℝ)‖₊ = n :=
+  nnNorm_natCast n
+
+@[deprecated eNorm_natCast +typeChanged (since := "2026-11-06")]
+protected theorem Real.enorm_natCast (n : ℕ) : ‖(n : ℝ)‖ₑ = n :=
+  eNorm_natCast n
+
+@[deprecated nnNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Int.nnNorm_natCast (n : ℕ) : ‖(n : ℤ)‖₊ = n :=
+  nnNorm_natCast n
+
+@[deprecated eNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem Int.eNorm_natCast (n : ℕ) : ‖(n : ℤ)‖ₑ = n :=
+  eNorm_natCast n
+
+@[deprecated nnNorm_natCast +typeChanged (since := "2026-10-31")]
+protected theorem Int.nnnorm_natCast (n : ℕ) : ‖(n : ℤ)‖₊ = n :=
+  nnNorm_natCast n
+
+@[deprecated eNorm_natCast +typeChanged (since := "2026-11-06")]
+protected theorem Int.enorm_natCast (n : ℕ) : ‖(n : ℤ)‖ₑ = n :=
+  eNorm_natCast n
+
+end Deprecated
 
 theorem eventually_nhds_norm_smul_sub_lt (c : 𝕜) (x : E) {ε : ℝ} (h : 0 < ε) :
     ∀ᶠ y in 𝓝 x, ‖c • (y - x)‖ < ε :=
@@ -319,6 +417,14 @@ theorem dist_algebraMap (x y : 𝕜) :
     (dist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y)) = dist x y * ‖(1 : 𝕜')‖ := by
   simp [dist_eq_norm, ← map_sub, norm_algebraMap]
 
+theorem nnDist_algebraMap (x y : 𝕜) :
+    nnDist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y) = nnDist x y * ‖(1 : 𝕜')‖₊ :=
+  NNReal.eq <| dist_algebraMap 𝕜' x y
+
+theorem eDist_algebraMap (x y : 𝕜) :
+    edist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y) = edist x y * ‖(1 : 𝕜')‖ₑ := by
+  rw [eDist_nnDist, nnDist_algebraMap, ENNReal.coe_mul, eDist_nnDist, eNorm_eq_nnNorm]
+
 /-- This is a simpler version of `norm_algebraMap` when `‖1‖ = 1` in `𝕜'`. -/
 @[simp]
 theorem norm_algebraMap' [NormOneClass 𝕜'] (x : 𝕜) : ‖algebraMap 𝕜 𝕜' x‖ = ‖x‖ := by
@@ -347,6 +453,18 @@ theorem eNorm_algebraMap' [NormOneClass 𝕜'] (x : 𝕜) : ‖(algebraMap 𝕜 
 theorem dist_algebraMap' [NormOneClass 𝕜'] (x y : 𝕜) :
     (dist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y)) = dist x y := by
   simp [dist_eq_norm, ← map_sub]
+
+/-- This is a simpler version of `nnDist_algebraMap` when `‖1‖ = 1` in `𝕜'`. -/
+@[simp]
+theorem nnDist_algebraMap' [NormOneClass 𝕜'] (x y : 𝕜) :
+    nnDist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y) = nnDist x y :=
+  NNReal.eq <| dist_algebraMap' 𝕜' x y
+
+/-- This is a simpler version of `eDist_algebraMap` when `‖1‖ = 1` in `𝕜'`. -/
+@[simp]
+theorem eDist_algebraMap' [NormOneClass 𝕜'] (x y : 𝕜) :
+    edist (algebraMap 𝕜 𝕜' x) (algebraMap 𝕜 𝕜' y) = edist x y := by
+  rw [eDist_nnDist, nnDist_algebraMap', eDist_nnDist]
 
 section NNReal
 

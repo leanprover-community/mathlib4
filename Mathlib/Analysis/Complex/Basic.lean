@@ -85,13 +85,6 @@ instance (priority := 900) _root_.NormedAlgebra.complexToReal {A : Type*} [Semin
     [NormedAlgebra ℂ A] : NormedAlgebra ℝ A :=
   NormedAlgebra.restrictScalars ℝ ℂ A
 
--- This result cannot be moved to `Data/Complex/Norm` since `ℤ` gets its norm from its
--- normed ring structure and that file does not know about rings
-@[simp 1100, norm_cast] lemma nnNorm_intCast (n : ℤ) : ‖(n : ℂ)‖₊ = ‖n‖₊ := by
-  ext; exact norm_intCast n
-
-@[deprecated (since := "2026-10-31")] alias nnnorm_intCast := nnNorm_intCast
-
 @[continuity, fun_prop]
 theorem continuous_normSq : Continuous normSq := by
   simpa [← Complex.normSq_eq_norm_sq] using continuous_norm (E := ℂ).fun_pow 2
@@ -349,6 +342,22 @@ noncomputable instance : RCLike ℂ where
   toPartialOrder := Complex.partialOrder
   le_iff_re_im := Iff.rfl
 
+@[deprecated _root_.norm_intCast +typeChanged (since := "2026-12-27")]
+protected theorem norm_intCast (n : ℤ) : ‖(n : ℂ)‖ = |(n : ℝ)| :=
+  _root_.norm_intCast ℂ n
+
+@[deprecated _root_.nnNorm_intCast +typeChanged (since := "2026-12-27")]
+protected theorem nnNorm_intCast (n : ℤ) : ‖(n : ℂ)‖₊ = ‖n‖₊ := _root_.nnNorm_intCast ℂ n
+
+@[deprecated _root_.nnNorm_intCast +typeChanged (since := "2026-10-31")]
+protected theorem nnnorm_intCast (n : ℤ) : ‖(n : ℂ)‖₊ = ‖n‖₊ := _root_.nnNorm_intCast ℂ n
+
+@[deprecated _root_.nnNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem nnNorm_natCast (n : ℕ) : ‖(n : ℂ)‖₊ = n := _root_.nnNorm_natCast n
+
+@[deprecated _root_.nnNorm_natCast +typeChanged (since := "2026-10-31")]
+protected theorem nnnorm_natCast (n : ℕ) : ‖(n : ℂ)‖₊ = n := _root_.nnNorm_natCast n
+
 theorem _root_.RCLike.re_eq_complex_re : ⇑(RCLike.re : ℂ →+ ℝ) = Complex.re :=
   rfl
 
@@ -435,7 +444,7 @@ def _root_.RCLike.complexLinearIsometryEquiv {𝕜 : Type*} [RCLike 𝕜]
 
 theorem isometry_intCast : Isometry ((↑) : ℤ → ℂ) :=
   Isometry.of_dist_eq <| by simp_rw [← Complex.ofReal_intCast,
-    Complex.isometry_ofReal.dist_eq, Int.dist_cast_real, implies_true]
+    Complex.isometry_ofReal.dist_eq, dist_intCast_intCast, implies_true]
 
 theorem isClosedEmbedding_intCast : IsClosedEmbedding ((↑) : ℤ → ℂ) :=
   isometry_intCast.isClosedEmbedding

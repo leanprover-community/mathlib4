@@ -674,9 +674,17 @@ theorem norm_natCast (n : ℕ) : ‖(n : K)‖ = n := by
   rw [← ofReal_natCast]
   exact norm_of_nonneg (Nat.cast_nonneg n)
 
-@[simp, rclike_simps, norm_cast] lemma nnNorm_natCast (n : ℕ) : ‖(n : K)‖₊ = n := by simp [nnNorm]
+instance : NormSMulClass ℤ K where
+  norm_smul r x := by
+    rw [zsmul_eq_mul, norm_mul, ← ofReal_intCast, norm_ofReal, Int.norm_eq_abs]
 
-@[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
+attribute [rclike_simps] _root_.nnNorm_natCast
+
+@[deprecated _root_.nnNorm_natCast +typeChanged (since := "2026-12-27")]
+protected theorem nnNorm_natCast (n : ℕ) : ‖(n : K)‖₊ = n := _root_.nnNorm_natCast n
+
+@[deprecated _root_.nnNorm_natCast +typeChanged (since := "2026-10-31")]
+protected theorem nnnorm_natCast (n : ℕ) : ‖(n : K)‖₊ = n := _root_.nnNorm_natCast n
 
 @[simp, rclike_simps]
 theorem norm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖ = ofNat(n) :=
@@ -684,7 +692,7 @@ theorem norm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖ = ofNat(n) :=
 
 @[simp, rclike_simps]
 lemma nnNorm_ofNat (n : ℕ) [n.AtLeastTwo] : ‖(ofNat(n) : K)‖₊ = ofNat(n) :=
-  nnNorm_natCast n
+  _root_.nnNorm_natCast n
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_ofNat := nnNorm_ofNat
 
@@ -766,10 +774,6 @@ theorem norm_sq_re_add_conj (x : K) : ‖x + conj x‖ ^ 2 = re (x + conj x) ^ 2
 
 theorem norm_sq_re_conj_add (x : K) : ‖conj x + x‖ ^ 2 = re (conj x + x) ^ 2 := by
   rw [add_comm, norm_sq_re_add_conj]
-
-instance : NormSMulClass ℤ K where
-  norm_smul r x := by
-    rw [zsmul_eq_mul, norm_mul, ← ofReal_intCast, norm_ofReal, Int.norm_eq_abs]
 
 /-! ### Cauchy sequences -/
 

@@ -76,17 +76,12 @@ theorem le_norm_self (r : ℝ) : r ≤ ‖r‖ :=
   le_abs_self r
 
 lemma norm_natCast (n : ℕ) : ‖(n : ℝ)‖ = n := abs_of_nonneg n.cast_nonneg
-@[simp 1100] lemma nnNorm_natCast (n : ℕ) : ‖(n : ℝ)‖₊ = n := NNReal.eq <| norm_natCast _
-@[simp 1100] lemma eNorm_natCast (n : ℕ) : ‖(n : ℝ)‖ₑ = n := by simp [eNorm]
-
-@[deprecated (since := "2026-10-31")] alias nnnorm_natCast := nnNorm_natCast
-@[deprecated (since := "2026-11-06")] alias enorm_natCast := eNorm_natCast
 
 @[simp 1100] lemma norm_ofNat (n : ℕ) [n.AtLeastTwo] :
     ‖(ofNat(n) : ℝ)‖ = ofNat(n) := norm_natCast n
 
 @[simp 1100] lemma nnNorm_ofNat (n : ℕ) [n.AtLeastTwo] :
-    ‖(ofNat(n) : ℝ)‖₊ = ofNat(n) := nnNorm_natCast n
+    ‖(ofNat(n) : ℝ)‖₊ = ofNat(n) := NNReal.eq <| norm_natCast n
 
 @[deprecated (since := "2026-10-31")] alias nnnorm_ofNat := nnNorm_ofNat
 
