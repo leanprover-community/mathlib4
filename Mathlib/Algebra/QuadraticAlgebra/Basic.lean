@@ -279,6 +279,9 @@ theorem norm_zero : norm (0 : QuadraticAlgebra R a b) = 0 := by simp [norm]
 theorem norm_one : norm (1 : QuadraticAlgebra R a b) = 1 := by simp [norm]
 
 @[simp]
+theorem norm_omega : norm (ω : QuadraticAlgebra R a b) = -a := by simp [norm]
+
+@[simp]
 theorem norm_algebraMap (r : R) : norm (algebraMap R (QuadraticAlgebra R a b) r) = r ^ 2 := by
   simp [norm_def, pow_two]
 

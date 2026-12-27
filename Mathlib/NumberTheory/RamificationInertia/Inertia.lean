@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.RamificationInertia.Inertia
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **inertia degree** `Ideal.inertiaDeg' p P` is the degree of the field extension
+the *inertia degree* `Ideal.inertiaDeg' p P` is the degree of the field extension
 `(S / P) : (R / p)`.
 
 ## Implementation notes

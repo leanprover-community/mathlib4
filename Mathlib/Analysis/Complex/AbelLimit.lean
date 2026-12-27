@@ -156,7 +156,7 @@ lemma abel_aux (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {
     apply Tendsto.add (Tendsto.div_const (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hz) (z - 1))
     simp only [zero_div, zero_add, tendsto_const_nhds_iff]
 
-/-- **Abel's limit theorem**. Given a power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 within a fixed Stolz set. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_stolzSet
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {M : ℝ} :
@@ -236,7 +236,7 @@ theorem tendsto_tsum_powerSeries_nhdsWithin_stolzSet
   convert add_lt_add S₁ S₂ using 1
   linarith only
 
-/-- **Abel's limit theorem**. Given a power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 within any fixed Stolz cone. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_stolzCone
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) {s : ℝ} (hs : 0 < s) :
@@ -258,7 +258,7 @@ open Complex
 
 variable {f : ℕ → ℝ} {l : ℝ}
 
-/-- **Abel's limit theorem**. Given a real power series converging at 1, the corresponding function
+/-- *Abel's limit theorem*. Given a real power series converging at 1, the corresponding function
 is continuous at 1 when approaching 1 from the left. -/
 theorem tendsto_tsum_powerSeries_nhdsWithin_lt
     (h : Tendsto (fun n ↦ ∑ i ∈ range n, f i) atTop (𝓝 l)) :

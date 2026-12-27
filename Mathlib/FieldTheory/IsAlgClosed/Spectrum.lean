@@ -16,7 +16,7 @@ fields. In particular, if `a` is an element of a `𝕜`-algebra `A` where `𝕜`
 `p : 𝕜[X]` is a polynomial, then the spectrum of `Polynomial.aeval a p` contains the image of the
 spectrum of `a` under `(fun k ↦ Polynomial.eval k p)`. When `𝕜` is algebraically closed,
 these are in fact equal (assuming either that the spectrum of `a` is nonempty or the polynomial
-has positive degree), which is the **spectral mapping theorem**.
+has positive degree), which is the *spectral mapping theorem*.
 
 In addition, this file contains the fact that every element of a finite-dimensional nontrivial
 algebra over an algebraically closed field has nonempty spectrum. In particular, this is used in
@@ -26,7 +26,7 @@ eigenvalue.
 ## Main statements
 
 * `spectrum.subset_polynomial_aeval`, `spectrum.map_polynomial_aeval_of_degree_pos`,
-  `spectrum.map_polynomial_aeval_of_nonempty`: variations on the **spectral mapping theorem**.
+  `spectrum.map_polynomial_aeval_of_nonempty`: variations on the *spectral mapping theorem*.
 * `spectrum.nonempty_of_isAlgClosed_of_finiteDimensional`: the spectrum is nonempty for any
   element of a nontrivial finite-dimensional algebra over an algebraically closed field.
 
