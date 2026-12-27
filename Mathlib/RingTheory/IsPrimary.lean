@@ -29,8 +29,8 @@ to define the nilpotency of `r : R`.
 
 ## References
 
-* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
-  Chapter 4, Exercise 21.
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_],
+  Chapter 4, Exercise 21
 -/
 
 @[expose] public section

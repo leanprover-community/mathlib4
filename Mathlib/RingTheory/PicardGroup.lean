@@ -45,8 +45,7 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 * {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
 * {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
 * {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
-* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
-  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_], Chapter I
 * [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
 * {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
   _Subintegrality, invertible modules and the Picard group_]
