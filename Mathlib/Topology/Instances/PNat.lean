@@ -26,7 +26,9 @@ instance : MetricSpace ℕ+ := .induced Pos.val Pos.val_injective inferInstance
 theorem dist_eq (x y : ℕ+) : dist x y = |(↑x : ℝ) - ↑y| := rfl
 
 @[simp, norm_cast]
-theorem dist_coe (x y : ℕ+) : dist (↑x : ℕ) (↑y : ℕ) = dist x y := rfl
+theorem dist_val (x y : ℕ+) : dist (↑x : ℕ) (↑y : ℕ) = dist x y := rfl
+
+@[deprecated (since := "2026-12-27")] alias dist_coe := dist_val
 
 theorem isUniformEmbedding_val : IsUniformEmbedding (Pos.val (α := ℕ)) :=
   isUniformEmbedding_comap Pos.val_injective

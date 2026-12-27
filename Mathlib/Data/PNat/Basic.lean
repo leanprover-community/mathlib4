@@ -107,18 +107,25 @@ obvious way, but there are a few things to be said about
 subtraction, division and powers.
 -/
 @[norm_cast, basify_simp ←]
-theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
+theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Pos.val_inj
 
+@[deprecated (since := "2026-12-27")] alias coe_inj := val_inj
+
 @[simp, norm_cast, basify_op]
-theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
+theorem val_add (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
   rfl
 
-/-- `coe` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
+@[deprecated (since := "2026-12-27")] alias add_coe := val_add
+
+/-- `Pos.val` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
 @[simps]
-def coeAddHom : AddHom ℕ+ ℕ where
+def valAddHom : AddHom ℕ+ ℕ where
   toFun := Pos.val
-  map_add' := add_coe
+  map_add' := val_add
+
+@[deprecated (since := "2026-12-27")] alias coeAddHom := valAddHom
+@[deprecated (since := "2026-12-27")] alias coeAddHom_apply := valAddHom_apply
 
 /-- The order isomorphism between ℕ and ℕ+ given by `succ`. -/
 @[simps! -fullyApplied apply]
@@ -191,21 +198,27 @@ theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
 @[simp]
 theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
     (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
-  coe_inj.symm
+  val_inj.symm
 
 @[simp, norm_cast, basify_op]
-theorem mul_coe (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
+theorem val_mul (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
   rfl
 
-/-- `PNat.coe` promoted to a `MonoidHom`. -/
-def coeMonoidHom : ℕ+ →* ℕ where
+@[deprecated (since := "2026-12-27")] alias mul_coe := val_mul
+
+/-- `Pos.val` promoted to a `MonoidHom`. -/
+def valMonoidHom : ℕ+ →* ℕ where
   toFun := Pos.val
-  map_one' := one_coe
-  map_mul' := mul_coe
+  map_one' := val_one
+  map_mul' := val_mul
+
+@[deprecated (since := "2026-12-27")] alias coeMonoidHom := valMonoidHom
 
 @[simp]
-theorem coe_coeMonoidHom : (coeMonoidHom : ℕ+ → ℕ) = Pos.val :=
+theorem coe_valMonoidHom : (valMonoidHom : ℕ+ → ℕ) = Pos.val :=
   rfl
+
+@[deprecated (since := "2026-12-27")] alias coe_coeMonoidHom := coe_valMonoidHom
 
 theorem lt_add_left (n m : ℕ+) : n < m + n :=
   lt_add_of_pos_left _ m.pos
@@ -226,21 +239,23 @@ instance instSub : Sub ℕ+ :=
   ⟨fun a b => toPNat' (a - b : ℕ)⟩
 
 @[basify_op]
-theorem sub_coe (a b : ℕ+) : ((a - b : ℕ+) : ℕ) = ite (b < a) (a - b : ℕ) 1 := by
+theorem val_sub (a b : ℕ+) : ((a - b : ℕ+) : ℕ) = ite (b < a) (a - b : ℕ) 1 := by
   change (toPNat' _ : ℕ) = ite _ _ _
   split_ifs with h
-  · exact toPNat'_coe (tsub_pos_of_lt h)
+  · exact val_toPNat' (tsub_pos_of_lt h)
   · rw [tsub_eq_zero_iff_le.mpr (le_of_not_gt h : (a : ℕ) ≤ b)]
     rfl
 
+@[deprecated (since := "2026-12-27")] alias sub_coe := val_sub
+
 theorem sub_le (a b : ℕ+) : a - b ≤ a := by
-  rw [← coe_le_coe, sub_coe]
+  rw [← val_le_val, val_sub]
   split_ifs with h
   · exact Nat.sub_le a b
   · exact a.pos
 
 theorem le_sub_one_of_lt {a b : ℕ+} (hab : a < b) : a ≤ b - (1 : ℕ+) := by
-  rw [← coe_le_coe, sub_coe]
+  rw [← val_le_val, val_sub]
   split_ifs with h
   · exact Nat.le_pred_of_lt hab
   · exact hab.le.trans (le_of_not_gt h)
@@ -248,7 +263,7 @@ theorem le_sub_one_of_lt {a b : ℕ+} (hab : a < b) : a ≤ b - (1 : ℕ+) := by
 theorem add_sub_of_lt {a b : ℕ+} : a < b → a + (b - a) = b :=
   fun h =>
     Pos.ext <| by
-      rw [add_coe, sub_coe, ite_eq_left h]
+      rw [val_add, val_sub, ite_eq_left h]
       exact add_tsub_cancel_of_le h.le
 
 theorem sub_add_of_lt {a b : ℕ+} (h : b < a) : a - b + b = a := by
@@ -295,7 +310,7 @@ theorem div_add_mod' (m k : ℕ+) : (div m k * k + mod m k : ℕ) = m := by
 
 theorem mod_le (m k : ℕ+) : mod m k ≤ m ∧ mod m k ≤ k := by
   change (mod m k : ℕ) ≤ (m : ℕ) ∧ (mod m k : ℕ) ≤ (k : ℕ)
-  rw [mod_coe]
+  rw [val_mod]
   split_ifs with h
   · have hm : (m : ℕ) > 0 := m.pos
     rw [← Nat.mod_add_div (m : ℕ) (k : ℕ), h, zero_add] at hm ⊢
@@ -313,19 +328,19 @@ theorem dvd_iff {k m : ℕ+} : k ∣ m ↔ (k : ℕ) ∣ (m : ℕ) := by
       rintro rfl
       simp at h
     use ⟨n.succ, n.succ_pos⟩
-    rw [← coe_inj, h, mul_coe, Pos.val_mk]
+    rw [← val_inj, h, val_mul, Pos.val_mk]
 
 theorem dvd_iff' {k m : ℕ+} : k ∣ m ↔ mod m k = k := by
   rw [dvd_iff]
   rw [Nat.dvd_iff_mod_eq_zero]; constructor
   · intro h
     apply Pos.ext
-    rw [mod_coe, ite_eq_left h]
+    rw [val_mod, ite_eq_left h]
   · intro h
     by_cases h' : (m : ℕ) % (k : ℕ) = 0
     · exact h'
     · replace h : (mod m k : ℕ) = (k : ℕ) := congr_arg _ h
-      rw [mod_coe, ite_eq_right h'] at h
+      rw [val_mod, ite_eq_right h'] at h
       exact ((Nat.mod_lt (m : ℕ) k.pos).ne h).elim
 
 theorem le_of_dvd {m n : ℕ+} : m ∣ n → m ≤ n := by
@@ -335,7 +350,7 @@ theorem le_of_dvd {m n : ℕ+} : m ∣ n → m ≤ n := by
   apply (mod_le n m).left
 
 theorem mul_div_exact {m k : ℕ+} (h : k ∣ m) : k * divExact m k = m := by
-  apply Pos.ext; rw [mul_coe]
+  apply Pos.ext; rw [val_mul]
   change (k : ℕ) * (div m k).succ = m
   rw [← div_add_mod m k, dvd_iff'.mp h, Nat.mul_succ]
 

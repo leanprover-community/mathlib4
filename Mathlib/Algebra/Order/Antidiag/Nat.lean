@@ -44,7 +44,7 @@ This is `Nat.divisorsAntidiagonal` without a special case for `n = 0`. -/
   have mem_divisorsAntidiagonal {n : ℕ+} (x : ℕ+ × ℕ+) :
     x ∈ divisorsAntidiagonal n ↔ x.1 * x.2 = n := by
     simp_rw [divisorsAntidiagonal, Finset.mem_map, Finset.mem_attach, Function.Embedding.coeFn_mk,
-      Prod.ext_iff, true_and, ← coe_inj, Subtype.exists]
+      Prod.ext_iff, true_and, ← val_inj, Subtype.exists]
     simp
   { antidiagonal := fun n ↦ divisorsAntidiagonal (Additive.toMul n) |>.map
       (.prodMap (Additive.ofMul.toEmbedding) (Additive.ofMul.toEmbedding))
@@ -73,7 +73,7 @@ theorem mem_finMulAntidiag {d n : ℕ} {f : Fin d → ℕ} :
       Function.comp_def, Function.Embedding.trans_apply, Equiv.coe_toEmbedding,
       Function.Embedding.coeFn_mk, ← Additive.ofMul.symm_apply_eq, Additive.ofMul_symm_eq,
       toMul_sum, (Equiv.piCongrRight fun _ => Additive.ofMul).surjective.exists,
-      Equiv.piCongrRight_apply, Pi.map_apply, toMul_ofMul, ← PNat.coe_inj, PNat.coe_prod]
+      Equiv.piCongrRight_apply, Pi.map_apply, toMul_ofMul, ← PNat.val_inj, PNat.val_prod]
     constructor
     · rintro ⟨a, ha_mem, rfl⟩
       exact ⟨ha_mem, h.ne.symm⟩

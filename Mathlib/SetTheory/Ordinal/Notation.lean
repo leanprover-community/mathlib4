@@ -514,7 +514,7 @@ theorem repr_add : ∀ (o₁ o₂) [NF o₁] [NF o₂], repr (o₁ + o₂) = rep
       simp only [add, addAux, h'.symm, h, add_assoc, repr] at nf h₁ ⊢
     have := h₁.fst; have := nf.fst; have ee := cmp_compares e e'
     cases he : cmp e e' <;> simp only [he, Ordering.compares_gt, Ordering.compares_lt,
-        Ordering.compares_eq, repr, gt_iff_lt, PNat.add_coe, Nat.cast_add] at ee ⊢
+        Ordering.compares_eq, repr, gt_iff_lt, PNat.val_add, Nat.cast_add] at ee ⊢
     · rw [← add_assoc, @add_of_omega0_opow_le _ (repr e') (ω ^ repr e' * (n' : ℕ))]
       · have := (h₁.below_of_lt ee).repr_lt
         simp only [repr] at this
@@ -643,7 +643,7 @@ theorem repr_mul : ∀ (o₁ o₂) [NF o₁] [NF o₂], repr (o₁ * o₂) = rep
       simpa using! (mul_le_mul_iff_right₀ <| opow_pos _ omega0_pos).mpr (Nat.cast_le.mpr n₁.pos)
     by_cases e0 : e₂ = 0
     · obtain ⟨x, xe⟩ := Nat.exists_eq_succ_of_ne_zero n₂.ne_zero
-      simp only [Mul.mul, mul, e0, ↓reduceIte, repr, repr_zero, PNat.mul_coe, natCast_mul,
+      simp only [Mul.mul, mul, e0, ↓reduceIte, repr, repr_zero, PNat.val_mul, natCast_mul,
         opow_zero, one_mul]
       simp only [xe, h₂.zero_of_zero e0, repr_zero, add_zero]
       rw [Nat.cast_add_one x, add_mul_add_one _ ao, mul_assoc]
@@ -802,7 +802,7 @@ instance nf_scale (x) [NF x] (o) [NF o] : NF (scale x o) := by
 
 @[local simp, deprecated "deprecated without replacement" (since := "2026-12-19")]
 theorem repr_scale (x) [NF x] (o) [NF o] : repr (scale x o) = ω ^ repr x * repr o := by
-  simp only [scale_eq_mul, repr_mul, repr, PNat.one_coe, Nat.cast_one, mul_one, add_zero]
+  simp only [scale_eq_mul, repr_mul, repr, PNat.val_one, Nat.cast_one, mul_one, add_zero]
 
 @[deprecated "deprecated without replacement" (since := "2026-12-19")]
 theorem nf_repr_split {o o' m} [NF o] (h : split o = (o', m)) : NF o' ∧ repr o = repr o' + m := by
@@ -1120,13 +1120,13 @@ theorem fundamentalSequence_has_prop (o) : FundamentalSequenceProp o (fundamenta
       simp only <;>
       rw [e, FundamentalSequenceProp] at iha <;>
       (try rw [show m = 1 by
-            have := PNat.natPred_add_one m; rw [e'] at this; exact PNat.coe_inj.1 this.symm]) <;>
+            have := PNat.natPred_add_one m; rw [e'] at this; exact PNat.val_inj.1 this.symm]) <;>
       (try rw [show m = (m' + 1).succPNat by
-              rw [← e', ← PNat.coe_inj, Nat.succPNat_coe, ← Nat.add_one, PNat.natPred_add_one]]) <;>
+              rw [← e', ← PNat.val_inj, Nat.val_succPNat, ← Nat.add_one, PNat.natPred_add_one]]) <;>
       simp only [repr, repr_zero, iha, ihb, opow_lt_opow_iff_right one_lt_omega0,
         add_lt_add_iff_left, add_zero, lt_add_iff_pos_right, lt_def, mul_one, Nat.cast_zero,
-        Nat.cast_succ, Nat.succPNat_coe, succ_eq_add_one, opow_add_one, opow_zero, mul_add_one,
-        PNat.one_coe, _root_.zero_add, zero_def]
+        Nat.cast_succ, Nat.val_succPNat, succ_eq_add_one, opow_add_one, opow_zero, mul_add_one,
+        PNat.val_one, _root_.zero_add, zero_def]
     · exact ⟨by simp, by decide⟩
     · exact ⟨trivial, inferInstance⟩
     · have := opow_pos (repr a') omega0_pos
@@ -1154,7 +1154,7 @@ theorem fundamentalSequence_has_prop (o) : FundamentalSequenceProp o (fundamenta
           exists_lt_add (exists_lt_omega0_opow' one_lt_omega0 h1 h3)⟩
       obtain ⟨h4, h5, h6⟩ := h2 i
       refine ⟨h4, h5, fun H => H.fst.oadd _ (NF.below_of_lt' ?_ (@NF.oadd_zero _ _ (h6 H.fst)))⟩
-      rwa [repr, repr_zero, add_zero, PNat.one_coe, Nat.cast_one, mul_one,
+      rwa [repr, repr_zero, add_zero, PNat.val_one, Nat.cast_one, mul_one,
         opow_lt_opow_iff_right one_lt_omega0]
   · refine ⟨?_, fun H ↦ H.fst.oadd _ (NF.below_of_lt' ?_ (ihb.2 H.snd))⟩
     · rw [repr, ihb.1, succ_eq_add_one, succ_eq_add_one, ← add_assoc, repr]
