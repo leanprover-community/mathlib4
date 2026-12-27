@@ -24,14 +24,14 @@ terms of a quantity that is a root of a particular cubic equation.
 
 ## Main statements
 
-- `cubic_eq_zero_iff`: gives the roots of the cubic equation
+* `cubic_eq_zero_iff`: gives the roots of the cubic equation
   where the discriminant `p = 3 * a * c - b^2` is nonzero.
-- `cubic_eq_zero_iff_of_p_eq_zero`: gives the roots of the cubic equation
+* `cubic_eq_zero_iff_of_p_eq_zero`: gives the roots of the cubic equation
   where the discriminant equals zero.
-- `quartic_eq_zero_iff`: gives the roots of the quartic equation
+* `quartic_eq_zero_iff`: gives the roots of the quartic equation
   where the quantity `b^3 - 4 * a * b * c + 8 * a^2 * d` is nonzero, in terms of a root `u`
   to a cubic resolvent.
-- `quartic_eq_zero_iff_of_q_eq_zero`: gives the roots of the quartic equation
+* `quartic_eq_zero_iff_of_q_eq_zero`: gives the roots of the quartic equation
   where the quantity `b^3 - 4 * a * b * c + 8 * a^2 * d` equals zero.
 
 ## Proof outline
@@ -39,22 +39,22 @@ terms of a quantity that is a root of a particular cubic equation.
 Proofs of the cubic and quartic formulas are similar in outline.
 
 For a cubic:
-1.  Given cubic $ax^3 + bx^2 + cx + d = 0$, we show it is equivalent to some "depressed cubic"
-    $y^3 + 3py - 2q = 0$ where $y = x + b / (3a)$, $p = (3ac - b^2) / (9a^2)$, and
-    $q = (9abc - 2b^3 - 27a^2d) / (54a^3)$ (`h₁` in `cubic_eq_zero_iff`).
-2.  When $p$ is zero, this is easily solved (`cubic_eq_zero_iff_of_p_eq_zero`).
+1.  Given cubic $`ax^3 + bx^2 + cx + d = 0`, we show it is equivalent to some "depressed cubic"
+    $`y^3 + 3py - 2q = 0` where `y = x + b / (3a)`, $`p = (3ac - b^2) / (9a^2)`, and
+    $`q = (9abc - 2b^3 - 27a^2d) / (54a^3)` (`h₁` in `cubic_eq_zero_iff`).
+2.  When `p` is zero, this is easily solved (`cubic_eq_zero_iff_of_p_eq_zero`).
 3.  Otherwise one can directly derive a factorization of the depressed cubic, in terms of some
-    primitive cube root of unity $\omega^3 = 1$ (`cubic_depressed_eq_zero_iff`).
+    primitive cube root of unity $`\omega^3 = 1` (`cubic_depressed_eq_zero_iff`).
 
 Similarly, for a quartic:
-1.  Given quartic $ax^4 + bx^3 + cx^2 + dx + e = 0$, it is equivalent to some "depressed quartic"
-    $y^4 + py^2 + qy + r = 0$ where $y = x + b / (4a)$, $p = (8ac - 3b^2) / (8a^2))$,
-    $q = b^3 - 4abc + 8a^2d) / (8a^3))$, and $r = (16ab^2c + 256a^3e - 3b^4 - 64a^2bd) / (256a^4)$
+1.  Given quartic $`ax^4 + bx^3 + cx^2 + dx + e = 0`, it is equivalent to some "depressed quartic"
+    $`y^4 + py^2 + qy + r = 0` where `y = x + b / (4a)`, $`p = (8ac - 3b^2) / (8a^2))`,
+    $`q = b^3 - 4abc + 8a^2d) / (8a^3))`, and $`r = (16ab^2c + 256a^3e - 3b^4 - 64a^2bd) / (256a^4)`
     (`h₁` in `quartic_eq_zero_iff`).
-2.  When $q$ is zero, this is easily solved as a quadratic in $y^2$
+2.  When `q` is zero, this is easily solved as a quadratic in $`y^2`
     (`quartic_eq_zero_iff_of_q_eq_zero`).
 3.  Otherwise one can directly derive a factorization of the depressed quartic into two quadratics,
-    in terms of some root of the *cubic resolvent* $u^3 - pu^2 - 4ru + 4pr - q^2 = 0$
+    in terms of some root of the _cubic resolvent_ $`u^3 - pu^2 - 4ru + 4pr - q^2 = 0`
     (`quartic_depressed_eq_zero_iff`).
 
 ## References
@@ -63,7 +63,7 @@ The cubic formula was originally ported from Isabelle/HOL. The
 [original file](https://isabelle.in.tum.de/dist/library/HOL/HOL-ex/Cubic_Quartic.html) was written by Amine Chaieb.
 
 The proof of the quartic formula is similar in structure to the cubic, and uses the formulation in
-[Zwillinger, *CRC Standard Mathematical Tables and Formulae*](zwillinger2003).
+{cite "zwillinger2003"}[Zwillinger, _CRC Standard Mathematical Tables and Formulae_].
 
 ## Tags
 
@@ -90,7 +90,7 @@ theorem cubic_depressed_eq_zero_iff (hω : IsPrimitiveRoot ω 3) (hp_nonzero : p
     (hr : r ^ 2 = q ^ 2 + p ^ 3) (hs3 : s ^ 3 = q + r) (ht : t * s = p) (x : K) :
     x ^ 3 + 3 * p * x - 2 * q = 0 ↔ x = s - t ∨ x = s * ω - t * ω ^ 2 ∨ x = s * ω ^ 2 - t * ω := by
   have h₁ : ∀ x a₁ a₂ a₃ : K, x = a₁ ∨ x = a₂ ∨ x = a₃ ↔ (x - a₁) * (x - a₂) * (x - a₃) = 0 := by
-    intros; simp only [mul_eq_zero, sub_eq_zero, or_assoc]
+    intros; simp [sub_eq_zero, or_assoc]
   rw [h₁]
   apply Eq.congr_left
   have hs_nonzero : s ≠ 0 := by
@@ -105,7 +105,7 @@ theorem cubic_depressed_eq_zero_iff (hω : IsPrimitiveRoot ω 3) (hp_nonzero : p
 
 variable [Invertible (2 : K)] [Invertible (3 : K)]
 
-/-- **The Solution of Cubic**.
+/-- *The Solution of Cubic*.
   The roots of a cubic polynomial whose discriminant is nonzero. -/
 theorem cubic_eq_zero_iff (ha : a ≠ 0) (hω : IsPrimitiveRoot ω 3)
     (hp : p = (3 * a * c - b ^ 2) / (9 * a ^ 2)) (hp_nonzero : p ≠ 0)
@@ -131,7 +131,7 @@ theorem cubic_eq_zero_iff_of_p_eq_zero (ha : a ≠ 0) (hω : IsPrimitiveRoot ω 
     a * x ^ 3 + b * x ^ 2 + c * x + d = 0 ↔
       x = s - b / (3 * a) ∨ x = s * ω - b / (3 * a) ∨ x = s * ω ^ 2 - b / (3 * a) := by
   have h₁ : ∀ x a₁ a₂ a₃ : K, x = a₁ ∨ x = a₂ ∨ x = a₃ ↔ (x - a₁) * (x - a₂) * (x - a₃) = 0 := by
-    intros; simp only [mul_eq_zero, sub_eq_zero, or_assoc]
+    intros; simp [sub_eq_zero, or_assoc]
   have h54 : (54 : K) = 2 * 3 ^ 3 := by norm_num
   have hb2 : b ^ 2 = 3 * a * c := by rw [sub_eq_zero] at hpz; rw [hpz]
   have hb3 : b ^ 3 = 3 * a * b * c := by rw [pow_succ, hb2]; ring
@@ -191,8 +191,8 @@ theorem quartic_depressed_eq_zero_iff
       rw [mul_eq_zero, quadratic_eq_zero_iff hi2 hv', quadratic_eq_zero_iff hi2 hw']
       simp [(by norm_num : (2 : K) * 2 = 4), or_assoc, or_comm]
 
-/-- **The Solution of Quartic**.
-  The roots of a quartic polynomial when `q` is nonzero. See [Zwillinger](zwillinger2003).
+/-- *The Solution of Quartic*.
+  The roots of a quartic polynomial when `q` is nonzero. See {cite "zwillinger2003"}[Zwillinger].
   Here, `u` needs to satisfy the cubic resolvent. An explicit expression of `u` is possible using
   the cubic formula, but would be too long. -/
 theorem quartic_eq_zero_iff (ha : a ≠ 0)

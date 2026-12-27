@@ -9,9 +9,6 @@ module
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Order.Monotone.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Binomial coefficients
 
@@ -275,7 +272,7 @@ theorem ascFactorial_eq_factorial_mul_choose' (n k : ℕ) :
     · simp only [zero_ascFactorial, Nat.zero_add, succ_sub_succ_eq_sub,
         Nat.sub_zero, choose_succ_self, Nat.mul_zero]
   rw [ascFactorial_eq_factorial_mul_choose]
-  simp only [succ_add_sub_one]
+  simp
 
 theorem factorial_dvd_ascFactorial (n k : ℕ) : k ! ∣ n.ascFactorial k :=
   ⟨(n + k - 1).choose k, ascFactorial_eq_factorial_mul_choose' _ _⟩
@@ -308,10 +305,16 @@ lemma two_mul_choose_two (n : ℕ) : 2 * choose n 2 = n * (n - 1) := by
 
 /-- A faster implementation of `choose`, to be used during bytecode evaluation
 and in compiled code. -/
-def fast_choose n k := Nat.descFactorial n k / Nat.factorial k
+def fastChoose n k := Nat.descFactorial n k / Nat.factorial k
 
-@[csimp] lemma choose_eq_fast_choose : Nat.choose = fast_choose :=
+@[deprecated (since := "2026-12-21")]
+alias fast_choose := fastChoose
+
+@[csimp] lemma choose_eq_fastChoose : Nat.choose = fastChoose :=
   funext (fun _ => funext (Nat.choose_eq_descFactorial_div_factorial _))
+
+@[deprecated (since := "2026-12-21")]
+alias choose_eq_fast_choose := choose_eq_fastChoose
 
 /-! ### Inequalities -/
 

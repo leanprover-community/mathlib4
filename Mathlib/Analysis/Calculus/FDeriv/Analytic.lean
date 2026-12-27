@@ -14,10 +14,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Normed.Module.Completion
 
 import Mathlib.Analysis.Analytic.Within
-import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Fréchet derivatives of analytic functions.
@@ -378,7 +374,7 @@ protected theorem AnalyticOn.fderivWithin (h : AnalyticOn 𝕜 f s) (hu : Unique
     AnalyticOn 𝕜 (fderivWithin 𝕜 f s) s := by
   intro x hx
   rcases h x hx with ⟨p, r, hr⟩
-  refine ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
+  exact ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
 
 /-- If a function is analytic on a set `s`, so are its successive Fréchet derivative within this
 set. Note that this theorem does not require completeness of the space. -/
@@ -773,7 +769,7 @@ theorem hasFTaylorSeriesUpTo_iteratedFDeriv :
     by_cases hke : k ∈ Set.range e
     · simp only [hke, ↓reduceDIte]
       split_ifs with hkf
-      · simp only [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke, Fin.cons_succ]
+      · simp [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke]
       · obtain rfl : k = e 0 := by
           rcases hke with ⟨j, rfl⟩
           simpa using hkf

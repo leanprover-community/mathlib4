@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear recurrence
 
@@ -91,7 +88,7 @@ theorem is_sol_mkSol (init : Fin E.order → R) : E.IsSolution (E.mkSol init) :=
 theorem mkSol_eq_init (init : Fin E.order → R) : ∀ n : Fin E.order, E.mkSol init n = init n := by
   intro n
   rw [mkSol]
-  simp only [n.is_lt, dite_eq_left, Fin.mk_val]
+  simp [n.is_lt]
 
 /-- If `u` is a solution to `E` and `init` designates its first `E.order` values,
   then `∀ n, u n = E.mkSol init n`. -/

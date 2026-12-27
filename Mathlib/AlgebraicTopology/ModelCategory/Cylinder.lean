@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Basic
 public import Mathlib.AlgebraicTopology.ModelCategory.IsCofibrant
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cylinders
 

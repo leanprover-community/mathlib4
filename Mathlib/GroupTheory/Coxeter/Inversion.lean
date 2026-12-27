@@ -20,17 +20,17 @@ of a group isomorphism `W ≃* M.group`, where `M.group` refers to the quotient 
 for more details.
 
 We define a _reflection_ (`CoxeterSystem.IsReflection`) to be an element of the form
-$t = u s_i u^{-1}$, where $u \in W$ and $s_i$ is a simple reflection. We say that a reflection $t$
-is a _left inversion_ (`CoxeterSystem.IsLeftInversion`) of an element $w \in W$ if
-$\ell(t w) < \ell(w)$, and we say it is a _right inversion_ (`CoxeterSystem.IsRightInversion`) of
-$w$ if $\ell(w t) > \ell(w)$. Here $\ell$ is the length function
+$`t = u s_i u^{-1}`, where $`u \in W` and $`s_i` is a simple reflection. We say that a reflection
+`t` is a _left inversion_ (`CoxeterSystem.IsLeftInversion`) of an element $`w \in W` if
+$`\ell(t w) < \ell(w)`, and we say it is a _right inversion_ (`CoxeterSystem.IsRightInversion`) of
+`w` if $`\ell(w t) > \ell(w)`. Here $`\ell` is the length function
 (see `Mathlib/GroupTheory/Coxeter/Length.lean`).
 
 Given a word, we define its _left inversion sequence_ (`CoxeterSystem.leftInvSeq`) and its
 _right inversion sequence_ (`CoxeterSystem.rightInvSeq`). We prove that if a word is reduced, then
 both of its inversion sequences contain no duplicates. In fact, the right (respectively, left)
-inversion sequence of a reduced word for $w$ consists of all of the right (respectively, left)
-inversions of $w$ in some order, but we do not prove that in this file.
+inversion sequence of a reduced word for `w` consists of all of the right (respectively, left)
+inversions of `w` in some order, but we do not prove that in this file.
 
 ## Main definitions
 
@@ -42,7 +42,7 @@ inversions of $w$ in some order, but we do not prove that in this file.
 
 ## References
 
-* [A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_][bjorner2005]
+* {cite "bjorner2005"}[A. Björner, F. Brenti, _Combinatorics of Coxeter Groups_]
 -/
 
 @[expose] public section
@@ -62,7 +62,7 @@ local prefix:100 "π " => cs.wordProd
 local prefix:100 "ℓ " => cs.length
 
 /-- `t : W` is a _reflection_ of the Coxeter system `cs` if it is of the form
-$w s_i w^{-1}$, where $w \in W$ and $s_i$ is a simple reflection. -/
+$`w s_i w^{-1}`, where $`w \in W` and $`s_i` is a simple reflection. -/
 def IsReflection (t : W) : Prop := ∃ w i, t = w * s i * w⁻¹
 
 theorem isReflection_simple (i : B) : cs.IsReflection (s i) := by use 1, i; simp
@@ -123,11 +123,11 @@ theorem isReflection_conj_iff (w t : W) :
   · exact IsReflection.conj (w := w)
 
 /-- The proposition that `t` is a right inversion of `w`; i.e., `t` is a reflection and
-$\ell (w t) < \ell(w)$. -/
+$`\ell (w t) < \ell(w)`. -/
 def IsRightInversion (w t : W) : Prop := cs.IsReflection t ∧ ℓ (w * t) < ℓ w
 
 /-- The proposition that `t` is a left inversion of `w`; i.e., `t` is a reflection and
-$\ell (t w) < \ell(w)$. -/
+$`\ell (t w) < \ell(w)`. -/
 def IsLeftInversion (w t : W) : Prop := cs.IsReflection t ∧ ℓ (t * w) < ℓ w
 
 theorem isRightInversion_inv_iff {w t : W} :
@@ -181,10 +181,10 @@ theorem isLeftInversion_simple_iff_isLeftDescent (w : W) (i : B) :
   simp [IsLeftInversion, IsLeftDescent, cs.isReflection_simple i]
 
 /-- The right inversion sequence of `ω`. The right inversion sequence of a word
-$s_{i_1} \cdots s_{i_\ell}$ is the sequence
-$$s_{i_\ell}\cdots s_{i_1}\cdots s_{i_\ell}, \ldots,
+$`s_{i_1} \cdots s_{i_\ell}` is the sequence
+$$`s_{i_\ell}\cdots s_{i_1}\cdots s_{i_\ell}, \ldots,
     s_{i_{\ell}}s_{i_{\ell - 1}}s_{i_{\ell - 2}}s_{i_{\ell - 1}}s_{i_\ell}, \ldots,
-    s_{i_{\ell}}s_{i_{\ell - 1}}s_{i_\ell}, s_{i_\ell}.$$
+    s_{i_{\ell}}s_{i_{\ell - 1}}s_{i_\ell}, s_{i_\ell}.`
 -/
 def rightInvSeq (ω : List B) : List W :=
   match ω with
@@ -192,9 +192,9 @@ def rightInvSeq (ω : List B) : List W :=
   | i :: ω => (π ω)⁻¹ * (s i) * (π ω) :: rightInvSeq ω
 
 /-- The left inversion sequence of `ω`. The left inversion sequence of a word
-$s_{i_1} \cdots s_{i_\ell}$ is the sequence
-$$s_{i_1}, s_{i_1}s_{i_2}s_{i_1}, s_{i_1}s_{i_2}s_{i_3}s_{i_2}s_{i_1}, \ldots,
-    s_{i_1}\cdots s_{i_\ell}\cdots s_{i_1}.$$
+$`s_{i_1} \cdots s_{i_\ell}` is the sequence
+$$`s_{i_1}, s_{i_1}s_{i_2}s_{i_1}, s_{i_1}s_{i_2}s_{i_3}s_{i_2}s_{i_1}, \ldots,
+    s_{i_1}\cdots s_{i_\ell}\cdots s_{i_1}.`
 -/
 def leftInvSeq (ω : List B) : List W :=
   match ω with
@@ -260,7 +260,7 @@ theorem getD_rightInvSeq (ω : List B) (j : ℕ) :
   | nil => simp
   | cons i ω ih =>
     dsimp only [rightInvSeq]
-    rcases j with _ | j'
+    rcases j with - | j'
     · simp
     · simp only [getD_eq_getElem?_getD] at ih
       simp [ih j']
@@ -281,7 +281,7 @@ theorem getD_leftInvSeq (ω : List B) (j : ℕ) :
   | nil => simp
   | cons i ω ih =>
     dsimp [leftInvSeq]
-    rcases j with _ | j'
+    rcases j with - | j'
     · simp
     · rw [getD_cons_succ]
       rw [(by simp : 1 = ⇑(MulAut.conj (s i)) 1)]
@@ -336,7 +336,7 @@ theorem isReflection_of_mem_rightInvSeq (ω : List B) {t : W} (ht : t ∈ ris ω
   | nil => simp at ht
   | cons i ω ih =>
     dsimp [rightInvSeq] at ht
-    rcases ht with _ | ⟨_, mem⟩
+    rcases ht with - | ⟨-, mem⟩
     · use (π ω)⁻¹, i
       group
     · exact ih mem

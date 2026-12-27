@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Action.Basic
 public import Mathlib.Algebra.Group.Action.Hom
 public import Mathlib.Algebra.Group.End
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Interaction between actions and endomorphisms/automorphisms
 

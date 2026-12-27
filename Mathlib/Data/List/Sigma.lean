@@ -12,9 +12,6 @@ public import Mathlib.Data.Sigma.Basic
 import Mathlib.Data.List.Lookmap
 import Mathlib.Data.List.Pairwise
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Utilities for lists of sigmas
 
@@ -103,7 +100,7 @@ theorem nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} :
 
 theorem nodupKeys_middle {s : Sigma β} :
     (l₁ ++ s :: l₂).NodupKeys ↔ (s :: (l₁ ++ l₂)).NodupKeys := by
-  simp_all [NodupKeys, keys, nodup_middle]
+  simp [NodupKeys, keys, nodup_middle]
 
 theorem notMem_keys_of_nodupKeys_cons {s : Sigma β} {l : List (Sigma β)} (h : NodupKeys (s :: l)) :
     s.1 ∉ l.keys := by grind
@@ -203,7 +200,7 @@ theorem mem_dlookup_iff {a : α} {b : β a} {l : List (Sigma β)} (nd : l.NodupK
 theorem perm_dlookup (a : α) {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.NodupKeys) (p : l₁ ~ l₂) :
     dlookup a l₁ = dlookup a l₂ := by
   have nd₂ := (perm_nodupKeys p).mp nd₁
-  ext b; simp only [← Option.mem_def, mem_dlookup_iff nd₁, mem_dlookup_iff nd₂, p.mem_iff]
+  ext b; simp [← Option.mem_def, mem_dlookup_iff nd₁, mem_dlookup_iff nd₂, p.mem_iff]
 
 theorem lookup_ext {l₀ l₁ : List (Sigma β)} (nd₀ : l₀.NodupKeys) (nd₁ : l₁.NodupKeys)
     (h : ∀ x y, y ∈ l₀.dlookup x ↔ y ∈ l₁.dlookup x) : l₀ ~ l₁ := by
@@ -342,7 +339,7 @@ theorem lookupAll_eq_dlookup (a : α) {l : List (Sigma β)} (h : l.NodupKeys) :
     lookupAll a l = (dlookup a l).toList := by
   rw [← head?_lookupAll]
   have h1 := lookupAll_length_le_one a h; revert h1
-  rcases lookupAll a l with (_ | ⟨b, _ | ⟨c, l⟩⟩) <;> intro h1 <;> try rfl
+  rcases lookupAll a l with (- | ⟨b, - | ⟨c, l⟩⟩) <;> intro h1 <;> try rfl
   exact absurd h1 (by simp)
 
 theorem lookupAll_nodup (a : α) {l : List (Sigma β)} (h : l.NodupKeys) : (lookupAll a l).Nodup := by
@@ -366,7 +363,7 @@ theorem kreplace_of_forall_not (a : α) (b : β a) {l : List (Sigma β)}
 
 theorem kreplace_self {a : α} {b : β a} {l : List (Sigma β)} (nd : NodupKeys l)
     (h : Sigma.mk a b ∈ l) : kreplace a b l = l := by
-  refine (lookmap_congr ?_).trans (lookmap_id' (Option.guard fun (s : Sigma β) => a = s.1) ?_ _)
+  refine (lookmap_congr ?_).trans (lookmap_id (Option.guard fun (s : Sigma β) => a = s.1) ?_ _)
   · rintro ⟨a', b'⟩ h'
     dsimp [Option.guard]
     split_ifs
@@ -574,7 +571,7 @@ theorem Perm.kinsert {a} {b : β a} {l₁ l₂ : List (Sigma β)} (nd₁ : l₁.
 
 theorem dlookup_kinsert {a} {b : β a} (l : List (Sigma β)) :
     dlookup a (kinsert a b l) = some b := by
-  simp only [kinsert, dlookup_cons_eq]
+  simp [kinsert]
 
 theorem dlookup_kinsert_ne {a a'} {b' : β a'} {l : List (Sigma β)} (h : a ≠ a') :
     dlookup a (kinsert a' b' l) = dlookup a l := by simp [h]
@@ -690,7 +687,7 @@ theorem kunion_kerase {a} :
 
 theorem NodupKeys.kunion (nd₁ : l₁.NodupKeys) (nd₂ : l₂.NodupKeys) : (kunion l₁ l₂).NodupKeys := by
   induction l₁ generalizing l₂ with
-  | nil => simp only [nil_kunion, nd₂]
+  | nil => simp [nd₂]
   | cons s l₁ ih =>
     simp only [nodupKeys_cons] at nd₁
     simp [nd₁.1, nd₂, ih nd₁.2 (nd₂.kerase s.1)]

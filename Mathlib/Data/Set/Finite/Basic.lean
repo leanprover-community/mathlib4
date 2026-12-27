@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Tactic.Nontriviality
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sets
 
@@ -151,11 +148,11 @@ theorem ssubset_toFinset {s : Finset α} : s ⊂ ht.toFinset ↔ ↑s ⊂ t := b
 
 @[gcongr, mono]
 protected theorem toFinset_subset_toFinset : hs.toFinset ⊆ ht.toFinset ↔ s ⊆ t := by
-  simp only [← Finset.coe_subset, Finite.coe_toFinset]
+  simp [← Finset.coe_subset]
 
 @[gcongr, mono]
 protected theorem toFinset_ssubset_toFinset : hs.toFinset ⊂ ht.toFinset ↔ s ⊂ t := by
-  simp only [← Finset.coe_ssubset, Finite.coe_toFinset]
+  simp [← Finset.coe_ssubset]
 
 protected alias ⟨_, toFinset_mono⟩ := Finite.toFinset_subset_toFinset
 
@@ -919,7 +916,7 @@ protected alias ⟨_, Infinite.image⟩ := infinite_image_iff
 
 theorem infinite_of_injOn_mapsTo {s : Set α} {t : Set β} {f : α → β} (hi : InjOn f s)
     (hm : MapsTo f s t) (hs : s.Infinite) : t.Infinite :=
-  ((infinite_image_iff hi).2 hs).mono (mapsTo_iff_image_subset.mp hm)
+  ((infinite_image_iff hi).2 hs).mono hm.image_subset
 
 theorem Infinite.exists_ne_map_eq_of_mapsTo {s : Set α} {t : Set β} {f : α → β} (hs : s.Infinite)
     (hf : MapsTo f s t) (ht : t.Finite) : ∃ x ∈ s, ∃ y ∈ s, x ≠ y ∧ f x = f y := by

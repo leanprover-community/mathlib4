@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentations on subrings
 
@@ -154,7 +151,7 @@ variable (P) in
 noncomputable def tensorModelOfHasCoeffsHom : R ⊗[R₀] P.ModelOfHasCoeffs R₀ →ₐ[R] S :=
   Algebra.TensorProduct.lift (Algebra.ofId R S)
     (Ideal.Quotient.liftₐ _ (MvPolynomial.aeval P.val) <| by
-      rw [← RingHom.coe_coe]
+      rw [← AlgHom.coe_toRingHom]
       simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem, Ideal.span_le]
       rintro a ⟨i, rfl⟩
       simp)
@@ -171,7 +168,7 @@ noncomputable def tensorModelOfHasCoeffsInv : S →ₐ[R] R ⊗[R₀] P.ModelOfH
   (Ideal.Quotient.liftₐ _
     ((Algebra.TensorProduct.map (.id R R) (Ideal.Quotient.mkₐ _ _)).comp
       (MvPolynomial.algebraTensorAlgEquiv R₀ R).symm.toAlgHom) <| by
-    rw [← RingHom.coe_coe]
+    rw [← AlgHom.coe_toRingHom]
     simp_rw [← RingHom.mem_ker, ← le_iff_mem_imp_mem]
     rw [← P.span_range_relation_eq_ker, Ideal.span_le]
     rintro a ⟨i, rfl⟩

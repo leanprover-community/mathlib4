@@ -5,12 +5,9 @@ Authors: Jireh Loreaux
 -/
 module
 
-public import Mathlib.Algebra.Algebra.NonUnitalHom
+public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Data.Set.UnionLift
 public import Mathlib.LinearAlgebra.Span.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Non-unital Subalgebras over Commutative Semirings
@@ -582,7 +579,7 @@ theorem mem_adjoin_of_mem {s : Set A} {x : A} (hx : x ∈ s) : x ∈ adjoin R s 
 
 @[simp]
 theorem self_mem_adjoin_singleton (x : A) : x ∈ adjoin R ({x} : Set A) :=
-  NonUnitalAlgebra.subset_adjoin R (Set.mem_singleton x)
+  NonUnitalAlgebra.subset_adjoin R (Set.mem_singleton_self x)
 
 variable {R}
 
@@ -624,14 +621,15 @@ lemma adjoin_eq (s : NonUnitalSubalgebra R A) : adjoin R (s : Set A) = s :=
 /-- If some predicate holds for all `x ∈ (s : Set A)` and this predicate is closed under the
 `algebraMap`, addition, multiplication and star operations, then it holds for `a ∈ adjoin R s`. -/
 @[elab_as_elim]
-theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
-    (mem : ∀ (x) (hx : x ∈ s), p x (subset_adjoin R hx))
-    (add : ∀ x y hx hy, p x hx → p y hy → p (x + y) (add_mem hx hy)) (zero : p 0 (zero_mem _))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (smul : ∀ r x hx, p x hx → p (r • x) (SMulMemClass.smul_mem r hx))
-    {x} (hx : x ∈ adjoin R s) : p x hx :=
+theorem adjoin_induction {s : Set A} {motive : (x : A) → x ∈ adjoin R s → Prop}
+    (mem : ∀ x hx, motive x (subset_adjoin R hx))
+    (add : ∀ x y hx hy, motive x hx → motive y hy → motive (x + y) (add_mem hx hy))
+    (zero : motive 0 (zero_mem _))
+    (mul : ∀ x y hx hy, motive x hx → motive y hy → motive (x * y) (mul_mem hx hy))
+    (smul : ∀ r x hx, motive x hx → motive (r • x) (SMulMemClass.smul_mem r hx))
+    {x} (hx : x ∈ adjoin R s) : motive x hx :=
   let S : NonUnitalSubalgebra R A :=
-    { carrier := { x | ∃ hx, p x hx }
+    { carrier := { x | ∃ hx, motive x hx }
       mul_mem' := (Exists.elim · fun _ ha ↦ (Exists.elim · fun _ hb ↦ ⟨_, mul _ _ _ _ ha hb⟩))
       add_mem' := (Exists.elim · fun _ ha ↦ (Exists.elim · fun _ hb ↦ ⟨_, add _ _ _ _ ha hb⟩))
       smul_mem' := fun r ↦ (Exists.elim · fun _ hb ↦ ⟨_, smul r _ _ hb⟩)
@@ -639,21 +637,28 @@ theorem adjoin_induction {s : Set A} {p : (x : A) → x ∈ adjoin R s → Prop}
   adjoin_le (S := S) (fun y hy ↦ ⟨subset_adjoin R hy, mem y hy⟩) hx |>.elim fun _ ↦ id
 
 @[elab_as_elim]
-theorem adjoin_induction₂ {s : Set A} {p : ∀ x y, x ∈ adjoin R s → y ∈ adjoin R s → Prop}
-    (mem_mem : ∀ (x) (y) (hx : x ∈ s) (hy : y ∈ s), p x y (subset_adjoin R hx) (subset_adjoin R hy))
-    (zero_left : ∀ x hx, p 0 x (zero_mem _) hx) (zero_right : ∀ x hx, p x 0 hx (zero_mem _))
-    (add_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x + y) z (add_mem hx hy) hz)
-    (add_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y + z) hx (add_mem hy hz))
-    (mul_left : ∀ x y z hx hy hz, p x z hx hz → p y z hy hz → p (x * y) z (mul_mem hx hy) hz)
-    (mul_right : ∀ x y z hx hy hz, p x y hx hy → p x z hx hz → p x (y * z) hx (mul_mem hy hz))
-    (smul_left : ∀ r x y hx hy, p x y hx hy → p (r • x) y (SMulMemClass.smul_mem r hx) hy)
-    (smul_right : ∀ r x y hx hy, p x y hx hy → p x (r • y) hx (SMulMemClass.smul_mem r hy))
+theorem adjoin_induction₂ {s : Set A} {motive : ∀ x y, x ∈ adjoin R s → y ∈ adjoin R s → Prop}
+    (mem : ∀ x y hx hy, motive x y (subset_adjoin R hx) (subset_adjoin R hy))
+    (zero_left : ∀ x hx, motive 0 x (zero_mem _) hx)
+      (zero_right : ∀ x hx, motive x 0 hx (zero_mem _))
+    (add_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x + y) z (add_mem hx hy) hz)
+    (add_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y + z) hx (add_mem hy hz))
+    (mul_left : ∀ x y z hx hy hz,
+      motive x z hx hz → motive y z hy hz → motive (x * y) z (mul_mem hx hy) hz)
+    (mul_right : ∀ x y z hx hy hz,
+      motive x y hx hy → motive x z hx hz → motive x (y * z) hx (mul_mem hy hz))
+    (smul_left : ∀ r x y hx hy,
+      motive x y hx hy → motive (r • x) y (SMulMemClass.smul_mem r hx) hy)
+    (smul_right : ∀ r x y hx hy,
+      motive x y hx hy → motive x (r • y) hx (SMulMemClass.smul_mem r hy))
     {x y : A} (hx : x ∈ adjoin R s) (hy : y ∈ adjoin R s) :
-    p x y hx hy := by
+    motive x y hx hy := by
   induction hy using adjoin_induction with
   | mem z hz =>
     induction hx using adjoin_induction with
-    | mem _ h => exact mem_mem _ _ h hz
+    | mem _ h => exact mem _ _ h hz
     | zero => exact zero_left _ _
     | mul _ _ _ _ h₁ h₂ => exact mul_left _ _ _ _ _ _ h₁ h₂
     | add _ _ _ _ h₁ h₂ => exact add_left _ _ _ _ _ _ h₁ h₂
@@ -842,8 +847,11 @@ theorem eq_top_iff {S : NonUnitalSubalgebra R A} : S = ⊤ ↔ ∀ x : A, x ∈ 
   ⟨fun h x => by rw [h]; exact mem_top, fun h => by ext x; exact ⟨fun _ => mem_top, fun _ => h x⟩⟩
 
 @[simp]
-theorem range_id : NonUnitalAlgHom.range (NonUnitalAlgHom.id R A) = ⊤ :=
+theorem _root_.NonUnitalAlgHom.range_id : (NonUnitalAlgHom.id R A).range = ⊤ :=
   SetLike.coe_injective Set.range_id
+
+@[deprecated (since := "2026-12-18")]
+alias range_id := _root_.NonUnitalAlgHom.range_id
 
 @[simp]
 theorem map_top (f : A →ₙₐ[R] B) : (⊤ : NonUnitalSubalgebra R A).map f = NonUnitalAlgHom.range f :=
@@ -865,9 +873,12 @@ def toTop : A →ₙₐ[R] (⊤ : NonUnitalSubalgebra R A) :=
 
 end IsScalarTower
 
-theorem range_eq_top [IsScalarTower R B B] [SMulCommClass R B B] (f : A →ₙₐ[R] B) :
-    NonUnitalAlgHom.range f = (⊤ : NonUnitalSubalgebra R B) ↔ Function.Surjective f :=
+theorem _root_.NonUnitalAlgHom.range_eq_top [IsScalarTower R B B] [SMulCommClass R B B]
+    (f : A →ₙₐ[R] B) : NonUnitalAlgHom.range f = ⊤ ↔ Function.Surjective f :=
   NonUnitalAlgebra.eq_top_iff
+
+@[deprecated (since := "2026-12-18")]
+alias range_eq_top := _root_.NonUnitalAlgHom.range_eq_top
 
 end NonUnitalAlgebra
 
@@ -1154,11 +1165,9 @@ theorem comap_center_le_center {B} [NonUnitalNonAssocSemiring B] [Module R B]
   Set.preimage_center_subset hf
 
 @[simp]
--- TODO: change hypothesis to `AlgEquivClass` when `AlgEquiv` becomes non-unital.
-theorem map_center_eq {B F} [NonUnitalNonAssocSemiring B] [Module R B] [IsScalarTower R B B]
-    [SMulCommClass R B B] [EquivLike F A B] [NonUnitalAlgHomClass F R A B] (f : F) :
-    map f (center R A) = center R B :=
-  let : MulEquivClass F A B := { map_mul := MulHomClass.map_mul }
+theorem map_center_eq {B} [NonUnitalNonAssocSemiring B] [Module R B] [IsScalarTower R B B]
+    [SMulCommClass R B B] (f : A ≃ₐ[R] B) :
+    map f.toNonUnitalAlgHom (center R A) = center R B :=
   SetLike.coe_injective (Set.image_center_eq f)
 
 end Center

@@ -14,7 +14,7 @@ import Mathlib.Analysis.Convex.Continuous
 # Conditional Jensen's Inequality
 
 This file contains the conditional Jensen's inequality. We follow the proof in
-[Hytonen_VanNeerven_Veraar_Wies_2016].
+{cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[Hytönen et al. 2016].
 
 ## Main Statement
 
@@ -23,6 +23,11 @@ This file contains the conditional Jensen's inequality. We follow the proof in
 * `ConvexOn.map_condExp_le_univ`: in a Banach space `E` with a sigma finite measure `μ`, if
   `φ : E → ℝ` is a convex lower-semicontinuous function, then for any `f : α → E` such that `f` and
   `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ 𝔼[φ ∘ f | m]` a.e.
+
+## References
+
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 public section
@@ -51,7 +56,6 @@ private lemma Convex.condExp_mem_of_isFiniteMeasure [IsFiniteMeasure μ] (hm : m
   borelize E
   obtain ⟨t, ht, htt⟩ := hf_int.aestronglyMeasurable.isSeparable_ae_range
   let Y := (Submodule.span ℝ t).topologicalClosure
-  have : CompleteSpace Y := (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   have : SecondCountableTopology Y := ht.span.closure.secondCountableTopology
   classical
   let fY : α → Y := fun a => if h : f a ∈ Y then ⟨f a, h⟩ else 0
@@ -88,8 +92,6 @@ lemma Convex.condExp_mem (hm : m ≤ mα) [SigmaFinite (μ.trim hm)]
     rintro - ⟨n, rfl⟩
   · exact hm _ (measurableSet_spanningSets (μ.trim hm) n)
   have h1 := condExp_restrict_ae_eq_restrict hm (measurableSet_spanningSets (μ.trim hm) n) hf_int
-  have : IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n)) := isFiniteMeasure_restrict.2
-    ((le_trim hm).trans_lt (measure_spanningSets_lt_top (μ.trim hm) n)).ne
   have h2 := hc.condExp_mem_of_isFiniteMeasure (μ := μ.restrict (spanningSets (μ.trim hm) n)) hm
     hf_int.restrict hs (ae_restrict_of_ae hf)
   filter_upwards [h1, h2] with a ha hb
@@ -119,7 +121,6 @@ private theorem ConvexOn.map_condExp_le_of_isFiniteMeasure [IsFiniteMeasure μ] 
   borelize E
   obtain ⟨t, ht, htt⟩ := hf_int.aestronglyMeasurable.isSeparable_ae_range
   let Y := (Submodule.span ℝ t).topologicalClosure
-  have : CompleteSpace Y := (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   have : SecondCountableTopology Y := ht.span.closure.secondCountableTopology
   let φY := φ ∘ Y.subtypeL
   classical
@@ -160,7 +161,7 @@ private theorem ConvexOn.map_condExp_le_of_isFiniteMeasure [IsFiniteMeasure μ] 
       · exact hs.preimage Y.subtypeL.continuous
     _ =ᵐ[μ] μ[φ ∘ f | m] := condExp_congr_ae lem3.symm
 
-/-- **Conditional Jensen's inequality**: in a Banach space `E` with a measure `μ` that is σ-finite
+/-- *Conditional Jensen's inequality*: in a Banach space `E` with a measure `μ` that is σ-finite
 on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex and lower-semicontinuous on a closed set `s`, then
 for any `f : α → E` such that `f` and `φ ∘ f` are integrable, and `f` lies in `s` a.e., we have
 `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
@@ -173,8 +174,6 @@ theorem ConvexOn.map_condExp_le (hm : m ≤ mα) [SigmaFinite (μ.trim hm)]
   · exact hm _ (measurableSet_spanningSets (μ.trim hm) n)
   have h1 := condExp_restrict_ae_eq_restrict hm (measurableSet_spanningSets (μ.trim hm) n) hf_int
   have h2 := condExp_restrict_ae_eq_restrict hm (measurableSet_spanningSets (μ.trim hm) n) hφ_int
-  have : IsFiniteMeasure (μ.restrict (spanningSets (μ.trim hm) n)) := isFiniteMeasure_restrict.2
-    ((le_trim hm).trans_lt (measure_spanningSets_lt_top (μ.trim hm) n)).ne
   have h3 := hφ_cvx.map_condExp_le_of_isFiniteMeasure (μ := μ.restrict (spanningSets (μ.trim hm) n))
     hm hφ_cont (ae_restrict_of_ae hf) hs hf_int.restrict hφ_int.restrict
   filter_upwards [h1, h2, h3] with a ha hb hc
@@ -206,7 +205,7 @@ theorem ConcaveOn.condExp_map_le_trim {mE : MeasurableSpace E} [BorelSpace E]
   rw [StronglyMeasurable.ae_le_trim_iff hm (by fun_prop) (by fun_prop)]
   exact hφ_cvx.condExp_map_le hm hφ_cont hf hs hf_int hφ_int
 
-/-- **Conditional Jensen's inequality**: in a Banach space `E` with a measure `μ` that is σ-finite
+/-- *Conditional Jensen's inequality*: in a Banach space `E` with a measure `μ` that is σ-finite
 on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex and lower-semicontinuous, then for any `f : α → E`
 such that `f` and `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
 theorem ConvexOn.map_condExp_le_univ (hm : m ≤ mα) [SigmaFinite (μ.trim hm)]
@@ -272,7 +271,7 @@ theorem Integrable.norm_condExp_rpow_le {p : ℝ} (hp : 1 ≤ p)
   filter_upwards [norm_condExp_le f, this] with a ha hb
   exact (Real.rpow_le_rpow (norm_nonneg _) ha hp'.le).trans hb
 
-/-- **Conditional Jensen's inequality**: in a finite dimensional Banach space `E` with a measure
+/-- *Conditional Jensen's inequality*: in a finite dimensional Banach space `E` with a measure
 `μ` that is σ-finite on a sub-σ-algebra `m`, if `φ : E → ℝ` is convex, then for any `f : α → E` such
 that `f` and `φ ∘ f` are integrable, we have `φ (𝔼[f | m]) ≤ᵐ[μ] 𝔼[φ ∘ f | m]`. -/
 theorem ConvexOn.map_condExp_le_of_finiteDimensional [FiniteDimensional ℝ E] (hm : m ≤ mα)

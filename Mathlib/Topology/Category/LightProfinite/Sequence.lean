@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Category.LightProfinite.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The light profinite set classifying convergent sequences
 
@@ -39,7 +36,7 @@ embedding.
 lemma isClosedEmbedding_natUnionInftyEmbedding : IsClosedEmbedding natUnionInftyEmbedding := by
   refine .of_continuous_injective_isClosedMap
     natUnionInftyEmbedding.continuous ?_ ?_
-  · rintro (_ | n) (_ | m) h
+  · rintro (- | n) (- | m) h
     · rfl
     · simp only [natUnionInftyEmbedding, one_div, ContinuousMap.coe_mk, zero_eq_inv] at h
       assumption_mod_cast

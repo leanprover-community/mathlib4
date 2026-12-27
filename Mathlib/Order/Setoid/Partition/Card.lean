@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Setoid.Partition
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Cardinality of parts of partitions
 
 * `Setoid.IsPartition.ncard_eq_finsum` on an ambient finite type,
@@ -56,7 +53,7 @@ theorem Setoid.IsPartition.ncard_eq_finsum {α : Type*} {P : Set (Set α)}
       rw [← Subtype.coe_inj]
       exact (hP.2 x).unique (hP.2 x).exists.choose_spec ⟨t.prop, hxt⟩
     · intro t
-      simp only [implies_true]
+      simp
   let f : Function.support (fun (t : P) ↦ (s ∩ (t : Set α)).ncard) → s := fun ⟨t, ht⟩ ↦
     ⟨(Set.nonempty_of_ncard_ne_zero ht).choose, (Set.nonempty_of_ncard_ne_zero ht).choose_spec.1⟩
   have hf (t : Function.support (fun (t : P) ↦ (s ∩ (t : Set α)).ncard)) :

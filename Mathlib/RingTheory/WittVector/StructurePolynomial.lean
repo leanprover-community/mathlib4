@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.WittVector.WittPolynomial
 
 import Mathlib.FieldTheory.Finite.Polynomial
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Witt structure polynomials
 
@@ -106,22 +103,16 @@ attribute [-simp] coe_eval₂Hom
 
 variable {p : ℕ} {R : Type*} {idx : Type*} [CommRing R]
 
-open scoped Witt
-
 section PPrime
 
 variable (p)
 variable [hp : Fact p.Prime]
 
 -- Notation with ring of coefficients explicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W_" => wittPolynomial p
+local notation "W_" => wittPolynomial p
 
 -- Notation with ring of coefficients implicit
-set_option quotPrecheck false in
-@[inherit_doc]
-scoped[Witt] notation "W" => wittPolynomial p _
+local notation "W" => wittPolynomial p _
 
 /-- `wittStructureRat Φ` is a family of polynomials `ℕ → MvPolynomial (idx × ℕ) ℚ`
 that are uniquely characterised by the property that
@@ -226,7 +217,7 @@ theorem aeval_rename_expand_wittPolynomial (Φ : MvPolynomial idx ℤ) (n : ℕ)
   rw [key]; clear key
   apply eval₂Hom_congr' rfl _ rfl
   rintro i hi -
-  rw [wittPolynomial_vars, Finset.mem_range] at hi
+  rw [vars_wittPolynomial, Finset.mem_range] at hi
   simp only [IH i hi]
 
 @[deprecated aeval_rename_expand_wittPolynomial +typeChanged (since := "2026-09-02")]
@@ -405,7 +396,7 @@ theorem wittStructureRat_vars [Fintype idx] (Φ : MvPolynomial idx ℚ) (n : ℕ
   obtain ⟨k, hk, hx'⟩ := mem_vars_aeval _ _ hx
   obtain ⟨i, -, hx''⟩ := mem_vars_aeval _ _ hx'
   obtain ⟨j, hj, rfl⟩ := mem_vars_rename _ _ hx''
-  rw [wittPolynomial_vars, Finset.mem_range] at hj
+  rw [vars_wittPolynomial, Finset.mem_range] at hj
   replace hk := xInTermsOfW_vars_subset p _ hk
   grind
 

@@ -11,9 +11,6 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 import Mathlib.Logic.Small.List
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Encodings and Cardinality of First-Order Syntax
 

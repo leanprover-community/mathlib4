@@ -9,9 +9,6 @@ public import Mathlib.FieldTheory.Galois.GaloisClosure
 public import Mathlib.FieldTheory.KrullTopology
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Fundamental Theorem of Infinite Galois Theory
 
@@ -77,7 +74,7 @@ lemma fixingSubgroup_isClosed (L : IntermediateField k K) [IsGalois k K] :
     · simp only [(IntermediateField.fixingSubgroup_isOpen
         (adjoin k {y}).toIntermediateField).smul σ, true_and]
       use 1
-      simp only [SetLike.mem_coe, smul_eq_mul, mul_one, and_true, Subgroup.one_mem]
+      simp
 
 lemma fixedField_fixingSubgroup (L : IntermediateField k K) [IsGalois k K] :
     IntermediateField.fixedField L.fixingSubgroup = L := by
@@ -185,7 +182,7 @@ lemma fixingSubgroup_fixedField (H : ClosedSubgroup Gal(K/k)) [IsGalois k K] :
       rw [eq]
     rw [restrictNormalHom_apply L'.toIntermediateField h ⟨y, hy⟩,
       restrictNormalHom_apply L'.toIntermediateField σ ⟨y, hy⟩] at this
-    simp only [this, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
+    simp [this, ← AlgEquiv.mul_apply]
   absurd compl
   apply Set.not_subset.mpr
   use h
@@ -256,7 +253,8 @@ theorem isOpen_iff_finite (L : IntermediateField k K) [IsGalois k K] :
     apply le_trans _ (IntermediateField.le_normalClosure M)
     rw [← fixedField_fixingSubgroup M, IntermediateField.le_fixedField_iff_le_fixingSubgroup]
     exact sub
-  let _ : Algebra L L'.toIntermediateField := RingHom.toAlgebra (IntermediateField.inclusion this)
+  let _ : Algebra L L'.toIntermediateField := RingHom.toAlgebra
+    (IntermediateField.inclusion this)
   exact FiniteDimensional.left k L L'.toIntermediateField
 
 theorem normal_iff_isGalois (L : IntermediateField k K) [IsGalois k K] :

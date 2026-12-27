@@ -34,8 +34,7 @@ We provide a formalization of proofs of the following versions of the _Gelfand-M
 
 The proof we use here is a variant of a proof for the complex case (any normed `ℂ`-algebra
 is isomorphic to `ℂ`) that is originally due to Ostrowski
-[A. Ostrowski, _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_
-  (Section 7)][ostrowski1916].
+{cite "ostrowski1916"}[Ostrowski 1916] (Section 7).
 See also the concise version provided by Peter Scholze on
 [Math Overflow](https://mathoverflow.net/questions/10535/ways-to-prove-the-fundamental-theorem-of-algebra/420803#420803).
 
@@ -109,6 +108,11 @@ is less than `M` for `(a', b') ∈ U`. For such `(a', b')`, it follows that
 which is bounded by `(M ^ n + c ^ n) / M ^ (n - 1) = M * (1 + (c / M) ^ n)`, where
 `c = ‖(a' - a) • x - (b' - b) • 1‖ < M`. So, letting `n` tend to infinity, we obtain that
 `M ≤ ‖x ^ 2 - a' • x + b' • 1‖ ≤ M`, as desired.
+
+## References
+
+* {cite "ostrowski1916"}[A. Ostrowski,
+  _Über einige Lösungen der Funktionalgleichung φ(x)⋅φ(y)=φ(xy)_]
 -/
 
 @[expose] public section
@@ -232,7 +236,7 @@ lemma exists_norm_sub_smul_one_eq_zero (x : F) :
 variable (F) [Nontrivial F]
 
 open Algebra in
-/-- A version of the **Gelfand-Mazur Theorem**.
+/-- A version of the *Gelfand-Mazur Theorem*.
 
 If `F` is a nontrivial normed `ℂ`-algebra with multiplicative norm, then we obtain a
 `ℂ`-algebra equivalence with `ℂ`. -/
@@ -244,7 +248,7 @@ def algEquivOfNormMul : ℂ ≃ₐ[ℂ] F :=
     refine ⟨z, ?_⟩
     rwa [norm_eq_zero, sub_eq_zero, eq_comm, ← ofId_apply] at hz
 
-/-- A version of the **Gelfand-Mazur Theorem** for nontrivial normed `ℂ`-algebras `F`
+/-- A version of the *Gelfand-Mazur Theorem* for nontrivial normed `ℂ`-algebras `F`
 with multiplicative norm: any such `F` is isomorphic to `ℂ` as a `ℂ`-algebra. -/
 theorem nonempty_algEquiv : Nonempty (ℂ ≃ₐ[ℂ] F) := ⟨algEquivOfNormMul F⟩
 
@@ -398,7 +402,7 @@ lemma exists_isMonicOfDegree_two_and_aeval_eq_zero (x : F) :
   simp only [norm_φ_eq_norm_φ_of_isMinOn h (norm_ne_zero_iff.mpr H)] at this
   exact Filter.not_tendsto_const_atTop _ _ this
 
-/-- A version of the **Gelfand-Mazur Theorem** over `ℝ`.
+/-- A version of the *Gelfand-Mazur Theorem* over `ℝ`.
 
 If a field `F` is a normed `ℝ`-algebra, then `F` is isomorphic as an `ℝ`-algebra
 either to `ℝ` or to `ℂ`. -/

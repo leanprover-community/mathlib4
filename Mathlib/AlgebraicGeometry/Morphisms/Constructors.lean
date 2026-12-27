@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 public import Mathlib.RingTheory.RingHomProperties
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructors for properties of morphisms between schemes
 
@@ -148,9 +145,10 @@ theorem AffineTargetMorphismProperty.diagonal_of_openCover_source
   have : IsPullback (pullback.fst _ _ ≫ 𝒰.f _) (pullback.mapDesc (𝒰.f i.1) (𝒰.f i.2) f)
       (pullback.diagonal f) (pullback.map _ _ _ _ (𝒰.f _) (𝒰.f _) (𝟙 Y) (by simp) (by simp)) :=
     .of_iso (pullback_fst_map_snd_isPullback f (𝟙 _) (𝒰.f i.1 ≫ pullback.lift (𝟙 _) f)
-      (𝒰.f i.2 ≫ pullback.lift (𝟙 _) f)) (asIso (pullback.map _ _ _ _ (𝟙 _) (𝟙 _)
-      (pullback.fst _ _) (by simp) (by simp))) (.refl _) (pullback.congrHom (by simp) (by simp))
-      (.refl _) (by simp) (by cat_disch) (by simp) (by cat_disch)
+      (𝒰.f i.2 ≫ pullback.lift (𝟙 _) f)) (pullback.mapIso (.refl _) (.refl _)
+      (asIso (pullback.fst _ _)) (by simp) (by simp)) (.refl _)
+      (pullback.congrHom (by simp) (by simp)) (.refl _)
+      (by simp) (by cat_disch) (by simp) (by cat_disch)
   rw [← Q.cancel_left_of_respectsIso this.isoPullback.hom, IsPullback.isoPullback_hom_snd]
   exact h𝒰 _ _
 
@@ -237,12 +235,12 @@ lemma universally_isZariskiLocalAtSource (P : MorphismProperty Scheme)
   refine .mk_of_iff_of_zeroHypercover ?_
   intro X Y f 𝒰
   refine ⟨fun hf i ↦ ?_, fun hf ↦ ?_⟩
-  · apply MorphismProperty.universally_mk'
+  · apply MorphismProperty.universally_mk
     intro T g _
     rw [← P.cancel_left_of_respectsIso (pullbackLeftPullbackSndIso g f _).hom,
       pullbackLeftPullbackSndIso_hom_fst]
     exact IsZariskiLocalAtSource.comp (hf _ _ _ (IsPullback.of_hasPullback ..)) _
-  · apply MorphismProperty.universally_mk'
+  · apply MorphismProperty.universally_mk
     intro T g _
     rw [IsZariskiLocalAtSource.iff_of_openCover (P := P) (𝒰.pullback₁ <| pullback.snd g f)]
     intro i

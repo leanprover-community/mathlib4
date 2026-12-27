@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Relation of smoothness and `Ω[S⁄R]`
 
@@ -31,8 +28,8 @@ set_option doc.verso.suggestions false
 
 ## References
 
-- https://stacks.math.columbia.edu/tag/00TH
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* https://stacks.math.columbia.edu/tag/00TH
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 @[expose] public section
@@ -59,8 +56,8 @@ we get an `R`-derivation `P → I` via `x ↦ x - g (f x)`.
 -/
 @[simps]
 def derivationOfSectionOfKerSqZero (f : P →ₐ[R] S)
-    (hf' : (RingHom.ker (f : P →+* S)) ^ 2 = ⊥) (g : S →ₐ[R] P)
-    (hg : f.comp g = AlgHom.id R S) : Derivation R P (RingHom.ker (f : P →+* S)) where
+    (hf' : f.ker ^ 2 = ⊥) (g : S →ₐ[R] P)
+    (hg : f.comp g = AlgHom.id R S) : Derivation R P f.ker where
   toFun x := ⟨x - g (f x), by
     simpa [RingHom.mem_ker, sub_eq_zero] using congr($hg.symm (f x))⟩
   map_add' x y := by simp only [map_add, AddMemClass.mk_add_mk, Subtype.mk.injEq]; ring
@@ -89,8 +86,8 @@ variable (hf' : (RingHom.ker (algebraMap P S)) ^ 2 = ⊥)
 include hf' hg
 
 lemma isScalarTower_of_section_of_ker_sqZero :
-    letI := g.toRingHom.toAlgebra; IsScalarTower P S (RingHom.ker (algebraMap P S)) := by
-  let := g.toRingHom.toAlgebra
+    letI := g.toAlgebra; IsScalarTower P S (RingHom.ker (algebraMap P S)) := by
+  let := g.toAlgebra
   constructor
   intro p s m
   ext
@@ -108,7 +105,7 @@ we get a retraction of the injection `I → S ⊗[P] Ω[P/R]`.
 -/
 noncomputable
 def retractionOfSectionOfKerSqZero : S ⊗[P] Ω[P⁄R] →ₗ[P] RingHom.ker (algebraMap P S) :=
-  letI := g.toRingHom.toAlgebra
+  letI := g.toAlgebra
   haveI := isScalarTower_of_section_of_ker_sqZero g hf' hg
   letI f : _ →ₗ[P] RingHom.ker (algebraMap P S) := (derivationOfSectionOfKerSqZero
     (IsScalarTower.toAlgHom R P S) hf' g hg).liftKaehlerDifferential
@@ -119,7 +116,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 lemma retractionOfSectionOfKerSqZero_tmul_D (s : S) (t : P) :
     retractionOfSectionOfKerSqZero g hf' hg (s ⊗ₜ .D _ _ t) =
       g s * t - g s * g (algebraMap _ _ t) := by
-  let := g.toRingHom.toAlgebra
+  let := g.toAlgebra
   have := isScalarTower_of_section_of_ker_sqZero g hf' hg
   simp only [retractionOfSectionOfKerSqZero, LinearMap.coe_restrictScalars,
     LinearMap.liftBaseChange_tmul, SetLike.val_smul_of_tower]
@@ -381,7 +378,6 @@ lemma CotangentSpace.map_toInfinitesimal_bijective (P : Extension.{u} R S) :
       (tensorKaehlerQuotKerSqEquiv _ _ _).symm.toLinearMap by
     rw [this]; exact (tensorKaehlerQuotKerSqEquiv _ _ _).symm.bijective
   let : Algebra P.Ring P.infinitesimal.Ring := inferInstanceAs (Algebra P.Ring (P.Ring ⧸ _))
-  have : IsScalarTower P.Ring P.infinitesimal.Ring S := .of_algebraMap_eq' rfl
   apply LinearMap.restrictScalars_injective P.Ring
   ext x a
   dsimp

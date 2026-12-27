@@ -10,9 +10,6 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Rank
 public import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 public import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A pairing for the pushout-product of a horn inclusion and a boundary inclusion
 
