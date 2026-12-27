@@ -154,6 +154,16 @@ public theorem StarAlgEquiv.norm_apply (f : (V →L[𝕜] V) ≃⋆ₐ[𝕜] (W 
   obtain ⟨U, rfl⟩ := f.eq_linearIsometryEquivConjStarAlgEquiv
   simp [U.conjStarAlgEquiv_apply, -LinearIsometryEquiv.toContinuousLinearEquiv_symm]
 
+public theorem StarAlgEquiv.isometry_clm (f : (V →L[𝕜] V) ≃⋆ₐ[𝕜] (W →L[𝕜] W)) : Isometry f :=
+  AddMonoidHomClass.isometry_of_norm f f.norm_apply
+
+/- TODO: Remove instance when the continuous functional calculus works for general `𝕜`, since
+this then becomes an instance for star algebra homomorphisms between C⋆-algebras over `𝕜`. -/
+public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]
+    [AlgEquivClass F 𝕜 _ _] [StarHomClass F _ _] : ContinuousLinearMapClass F 𝕜 _ _ where
+  map_continuous f :=
+    (StarAlgEquiv.isometry_clm (.ofClass f : (V →L[𝕜] V) ≃⋆ₐ[𝕜] (W →L[𝕜] W))).continuous
+
 /- TODO: Remove instance when we have `StarOrderedRing (V →L[𝕜] V)` since
 this then becomes an instance from `StarRingEquivClass.instOrderIsoClass`. -/
 public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]
