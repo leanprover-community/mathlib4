@@ -41,7 +41,7 @@ boundaries.
 
 ## References
 
-* [Robin Hartshorne, _Algebraic Geometry_][har77]
+* {cite "har77"}[R. Hartshorne, _Algebraic Geometry_]
 -/
 
 universe u
@@ -95,12 +95,12 @@ consisting of those functions which can locally be expressed as a ratio of
 
 Quoting Hartshorne:
 
-For an open set $U ⊆ Spec A$, we define $𝒪(U)$ to be the set of functions
-$s : U → ⨆_{𝔭 ∈ U} A_𝔭$, such that $s(𝔭) ∈ A_𝔭$ for each $𝔭$,
-and such that $s$ is locally a quotient of elements of $A$:
-to be precise, we require that for each $𝔭 ∈ U$, there is a neighborhood $V$ of $𝔭$,
-contained in $U$, and elements $a, f ∈ A$, such that for each $𝔮 ∈ V, f ∉ 𝔮$,
-and $s(𝔮) = a/f$ in $A_𝔮$.
+For an open set `U ⊆ Spec A`, we define `𝒪(U)` to be the set of functions
+$`s : U → ⨆_{𝔭 ∈ U} A_𝔭`, such that $`s(𝔭) ∈ A_𝔭` for each `𝔭`,
+and such that `s` is locally a quotient of elements of `A`:
+to be precise, we require that for each `𝔭 ∈ U`, there is a neighborhood `V` of `𝔭`,
+contained in `U`, and elements `a, f ∈ A`, such that for each `𝔮 ∈ V, f ∉ 𝔮`,
+and `s(𝔮) = a/f` in $`A_𝔮`.
 
 Now Hartshorne had the disadvantage of not knowing about dependent functions,
 so we replace his circumlocution about functions into a disjoint union with
@@ -282,7 +282,7 @@ theorem exists_const (U) (s : Γ(M, U)) (x : PrimeSpectrum.Top R)
     ∃ (g : R) (_ : x ∈ basicOpen g) (i : basicOpen g ≤ U) (f : M),
       const f g _ le_rfl = (structureSheafInType R M).obj.map i.hom.op s := by
   obtain ⟨V, hxV, iVU, f, g, hfg⟩ := s.property ⟨x, hx⟩
-  obtain ⟨_, ⟨_, ⟨g', rfl⟩, rfl⟩, hxg', hg'U⟩ :=
+  obtain ⟨-, ⟨-, ⟨g', rfl⟩, rfl⟩, hxg', hg'U⟩ :=
     PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hxV V.is_open'
   refine ⟨g' * g, ?_, ?_, g' • f, Subtype.ext <| funext fun ⟨y, hy⟩ ↦ ?_⟩ <;>
     simp only [PrimeSpectrum.basicOpen_mul]
@@ -405,7 +405,7 @@ def toBasicOpenₗ (f : R) :
 theorem toBasicOpenₗ_mk (s : R) (f : M) (g : Submonoid.powers s) :
     toBasicOpenₗ R M s (.mk f g) = const f g.val (basicOpen s) (by
     have := PrimeSpectrum.le_basicOpen_pow s; aesop (add simp [Submonoid.mem_powers_iff])) := by
-  obtain ⟨_, n, rfl⟩ := g
+  obtain ⟨-, n, rfl⟩ := g
   apply ((Module.End.isUnit_iff _).mp ((isUnit_basicOpen_end ..).pow n)).1 ?_
   rw [← map_pow]
   dsimp [toBasicOpenₗ]
@@ -448,7 +448,6 @@ theorem exists_le_iSup_basicOpen_and_smul_eq_smul_and_eq_const
       LocalizedModule.mk (g j • f i) ⟨g i * g j, Submonoid.mem_powers _⟩ := by
     refine toBasicOpenₗ_injective (g i * g j) ?_
     simp only [toBasicOpenₗ_mk]
-    have := H i
     trans (structureSheafInType R M).obj.map (homOfLE ?_).op s
     · refine .trans (Subtype.ext <| funext fun a ↦ ?_) congr((structureSheafInType R M).obj.map
         (homOfLE ((PrimeSpectrum.basicOpen_mul (g i) (g j)).trans_le inf_le_right)).op $(H j))
@@ -520,7 +519,7 @@ public lemma toOpenₗ_top_bijective : Function.Bijective (toOpenₗ R M ⊤) :=
     convert (inferInstance : IsLocalizedModule (.powers 1) (toOpenₗ R M (basicOpen 1)))
     rw [PrimeSpectrum.basicOpen_one, Submonoid.powers_one]
   refine ⟨fun x y e ↦ by simpa using (IsLocalizedModule.eq_iff_exists ⊥ _).mp e, fun x ↦ ?_⟩
-  obtain ⟨⟨x, _, rfl⟩, rfl⟩ := IsLocalizedModule.mk'_surjective ⊥ (toOpenₗ R M ⊤) x
+  obtain ⟨⟨x, -, rfl⟩, rfl⟩ := IsLocalizedModule.mk'_surjective ⊥ (toOpenₗ R M ⊤) x
   exact ⟨x, (IsLocalizedModule.mk'_one ..).symm⟩
 
 public lemma algebraMap_obj_top_bijective :
@@ -731,7 +730,7 @@ def stalkIsoₗ (x : PrimeSpectrum.Top R) :
       exists_const _ s x hxU
     rw [germ_stalkToLocalizationₗ_assoc, Category.comp_id, ← germ_res_apply _ igU.hom _ hxg]
     refine congr(localizationtoStalkₗ R M x (openToLocalizationₗ R M _ x hxg $hs)).symm.trans ?_
-    refine (localizationtoStalkₗ_mk ..).trans
+    exact (localizationtoStalkₗ_mk ..).trans
       congr((structurePresheafInModuleCat R M).germ _ x hxg $hs)
   inv_hom_id := by
     ext1
@@ -876,7 +875,7 @@ end Stalk
 
 variable (R)
 
-/-- The structure sheaf on $Spec R$, valued in `CommRingCat`.
+/-- The structure sheaf on `Spec R`, valued in `CommRingCat`.
 
 This is provided as a bundled `SheafedSpace` as `Spec.SheafedSpace R` later. -/
 def _root_.AlgebraicGeometry.Spec.structureSheaf : Sheaf CommRingCat (PrimeSpectrum.Top R) :=
@@ -1117,10 +1116,10 @@ theorem comap_const (f : R →+* S) (U : Opens (PrimeSpectrum.Top R))
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- For an inclusion `i : V ⟶ U` between open sets of the prime spectrum of `R`, the comap of the
-identity from OO_X(U) to OO_X(V) equals as the restriction map of the structure sheaf.
+identity from `𝒪ₓ(U)` to `𝒪ₓ(V)` equals as the restriction map of the structure sheaf.
 
-This is a generalization of the fact that, for fixed `U`, the comap of the identity from OO_X(U)
-to OO_X(U) is the identity.
+This is a generalization of the fact that, for fixed `U`, the comap of the identity from `𝒪ₓ(U)`
+to `𝒪ₓ(U)` is the identity.
 -/
 theorem comap_id_eq_map (U V : Opens (PrimeSpectrum.Top R)) (iVU : V ⟶ U) :
     (comap (RingHom.id R) U V fun _ hpV => leOfHom iVU hpV) =

@@ -10,9 +10,6 @@ public import Mathlib.Topology.LocallyFinsupp
 
 import Mathlib.Analysis.Meromorphic.IsolatedZeros
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Divisor of a meromorphic function
 

@@ -16,9 +16,6 @@ import Mathlib.Algebra.Ring.Hom.InjSurj
 import Mathlib.Data.Int.CharZero
 import Mathlib.Data.Nat.Cast.Order.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Further basic results about `Algebra`.
 
@@ -172,7 +169,7 @@ abbrev semiringToRing (R : Type*) [CommRing R] [Semiring A] [Algebra R A] : Ring
   { __ := (inferInstance : Semiring A)
     __ := Module.addCommMonoidToAddCommGroup R
     intCast := fun z => algebraMap R A z
-    intCast_ofNat := fun z => by simp only [Int.cast_natCast, map_natCast]
+    intCast_ofNat := fun z => by simp
     intCast_negSucc := fun z => by simp }
 
 /-- The `CommRing` structure on a `CommSemiring` induced by a ring morphism from a `CommRing`. -/

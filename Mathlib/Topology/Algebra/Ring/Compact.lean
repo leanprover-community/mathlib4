@@ -7,16 +7,12 @@ module
 
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Compact
 import Mathlib.Topology.Algebra.Ring.Ideal
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Compact Hausdorff Rings

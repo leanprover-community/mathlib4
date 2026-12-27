@@ -16,6 +16,11 @@ import Mathlib.CategoryTheory.Limits.Types.Coequalizers
 We construct the explicit coproducts and coequalizers of `LocallyRingedSpace`.
 It then follows that `LocallyRingedSpace` has all colimits, and
 `forgetToSheafedSpace` preserves them.
+
+## References
+
+* {cite "demazuregabriel1970"}[M. Demazure, P. Gabriel,
+  _Groupes algébriques. Tome I: Géométrie algébrique, généralités, groupes commutatifs_]
 -/
 
 @[expose] public section
@@ -146,11 +151,11 @@ theorem coequalizer_π_app_isLocalHom
   · apply isLocalHom_of_isIso
 
 /-!
-We roughly follow the construction given in [MR0302656]. Given a pair `f, g : X ⟶ Y` of morphisms
-of locally ringed spaces, we want to show that the stalk map of
-`π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
-`coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of
-locally ringed space.
+We roughly follow the construction given in {cite "demazuregabriel1970"}[Demazure–Gabriel 1970].
+Given a pair `f, g : X ⟶ Y` of morphisms of locally ringed spaces, we want to show that the stalk
+map of `π = coequalizer.π f g` (as sheafed space homs) is a local ring hom. It then follows that
+`coequalizer f g` is indeed a locally ringed space, and `coequalizer.π f g` is a morphism of locally
+ringed space.
 
 Given a germ `⟨U, s⟩` of `x : coequalizer f g` such that `π꙳ x : Y` is invertible, we ought to show
 that `⟨U, s⟩` is invertible. That is, there exists an open set `U' ⊆ U` containing `x` such that the
@@ -242,7 +247,7 @@ theorem coequalizer_π_stalk_isLocalHom (x : Y) :
     ← isUnit_map_iff (Y.presheaf.map (eqToHom hV').op).hom]
   -- Porting note (https://github.com/leanprover-community/mathlib4/issues/11224): change `rw` to `erw`
   erw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← Y.presheaf.map_comp]
-  convert!
+  exact
     @RingedSpace.isUnit_res_basicOpen Y.toRingedSpace (unop _)
       (((coequalizer.π f.toShHom g.toShHom).hom.c.app (op U)) s)
 
@@ -276,7 +281,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def coequalizerCoforkIsColimit : IsColimit (coequalizerCofork f g) := by
   refine Cofork.IsColimit.mk' _ (fun s ↦ ?_)
   have e : f.toShHom ≫ s.π.toShHom = g.toShHom ≫ s.π.toShHom := by
-    simp only [← comp_toShHom, s.condition]
+    simp [← comp_toShHom, s.condition]
   refine ⟨⟨(coequalizer.desc s.π.toShHom e).hom, fun x ↦ ?_⟩,
     ⟨Hom.ext' (Functor.congr_map SheafedSpace.forgetToPresheafedSpace
       (coequalizer.π_desc (Hom.toShHom s.π) e)),

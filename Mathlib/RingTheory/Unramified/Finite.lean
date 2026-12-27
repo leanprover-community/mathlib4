@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Unramified.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Projective
 import Mathlib.RingTheory.Ideal.IdempotentFG
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Various results about unramified algebras
 
@@ -72,7 +69,7 @@ theorem iff_exists_tensorProduct [EssFiniteType R S] :
       (KaehlerDifferential.ideal_fg R S)]
   have : ∀ t : S ⊗[R] S, TensorProduct.lmul' R t = 1 ↔ 1 - t ∈ KaehlerDifferential.ideal R S := by
     intro t
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, RingHom.coe_coe,
+    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, AlgHom.coe_toRingHom,
       sub_eq_zero, @eq_comm S 1]
   simp_rw [this, ← KaehlerDifferential.span_range_eq_ideal]
   constructor

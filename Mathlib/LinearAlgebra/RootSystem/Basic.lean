@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Root data and root systems
 
@@ -71,12 +68,21 @@ set_option backward.privateInPublic true in
 set_option backward.privateInPublic.warn false in
 /-- The bijection on the indexing set induced by reflection. -/
 @[simps]
-protected def equiv_of_mapsTo :
+protected def equivOfMapsTo :
     ι ≃ ι where
   toFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   invFun j := (exist_eq_reflection_of_mapsTo p root coroot i j h).choose
   left_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
   right_inv j := choose_choose_eq_of_mapsTo p root coroot i j h hp
+
+@[deprecated (since := "2026-12-21")]
+protected alias equiv_of_mapsTo := RootPairing.equivOfMapsTo
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_apply := equivOfMapsTo_apply
+
+@[deprecated (since := "2026-12-21")]
+alias equiv_of_mapsTo_symm_apply := equivOfMapsTo_symm_apply
 
 end reflectionPerm
 
@@ -114,7 +120,7 @@ protected lemma ext [CharZero R] [IsDomain R]
     refine P₁.root.injective ?_
     conv_rhs => rw [hr]
     simp only [root_reflectionPerm, reflection_apply, coroot']
-    simp only [hr, he, hc']
+    simp [hr, he, hc']
   suffices P₁.coroot = P₂.coroot by
     obtain ⟨p₁⟩ := P₁; obtain ⟨p₂⟩ := P₂
     #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
@@ -188,13 +194,13 @@ def mk' [CharZero R] [IsDomain R]
   root := root
   coroot := coroot
   root_coroot_two := hp
-  reflectionPerm i := RootPairing.equiv_of_mapsTo p root coroot i hr hp
+  reflectionPerm i := RootPairing.equivOfMapsTo p root coroot i hr hp
   reflectionPerm_root i j := by
     simp [(exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec, preReflection_apply]
   reflectionPerm_coroot i j := by
     have : IsReflexive R M := .of_isPerfPair p
     refine (coroot_eq_coreflection_of_root_eq' p root coroot hp hr hc ?_).symm
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hr).choose_spec]
 
 variable [P.IsRootSystem]
 
@@ -271,9 +277,9 @@ def mk'' :
     RootPairing ι k M N :=
   .mk' p root coroot hp hs <| by
     rintro i - ⟨j, rfl⟩
-    use RootPairing.equiv_of_mapsTo p root coroot i hs hp j
+    use RootPairing.equivOfMapsTo p root coroot i hs hp j
     refine (coroot_eq_coreflection_of_root_eq_of_span_eq_top p root coroot hp hs hsp ?_)
-    rw [equiv_of_mapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
+    rw [equivOfMapsTo_apply, (exist_eq_reflection_of_mapsTo p root coroot i j hs).choose_spec]
 
 variable {p root coroot hp hs hsp} in
 lemma isRootSystem_mk'' (h_int : ∀ i j, ∃ z : ℤ, z = p (root i) (coroot j)) :

@@ -16,11 +16,12 @@ public import Mathlib.CategoryTheory.Sites.SheafOfTypes
 # Sheaves taking values in a category
 
 If C is a category with a Grothendieck topology, we define the notion of a sheaf taking values in
-an arbitrary category `A`. We follow the definition in https://stacks.math.columbia.edu/tag/00VR,
-noting that the presheaf of sets "defined above" can be seen in the comments between tags 00VQ and
-00VR on the page <https://stacks.math.columbia.edu/tag/00VL>. The advantage of this definition is
-that we need no assumptions whatsoever on `A` other than the assumption that the morphisms in `C`
-and `A` live in the same universe.
+an arbitrary category `A`. We follow the definition in
+{url}`https://stacks.math.columbia.edu/tag/00VR`, noting that the presheaf of sets "defined above"
+can be seen in the comments between tags 00VQ and 00VR on the page
+{url}`https://stacks.math.columbia.edu/tag/00VL`. The advantage of this definition is that we need
+no assumptions whatsoever on `A` other than the assumption that the morphisms in `C` and `A` live
+in the same universe.
 
 * An `A`-valued presheaf `P : Cᵒᵖ ⥤ A` is defined to be a sheaf (for the topology `J`) iff for
   every `E : A`, the type-valued presheaves of sets given by sending `U : Cᵒᵖ` to `Hom_{A}(E, P U)`
@@ -37,9 +38,9 @@ and `A` live in the same universe.
 * When `A` has limits and there is a functor `s : A ⥤ Type` which is faithful, reflects isomorphisms
   and preserves limits, then `P : Cᵒᵖ ⥤ A` is a sheaf iff the underlying presheaf of types
   `P ⋙ s : Cᵒᵖ ⥤ Type` is a sheaf (`CategoryTheory.Presheaf.isSheaf_iff_isSheaf_forget`).
-  Cf https://stacks.math.columbia.edu/tag/0073, which is a weaker version of this statement (it's
-  only over spaces, not sites) and https://stacks.math.columbia.edu/tag/00YR (a), which
-  additionally assumes filtered colimits.
+  Cf {url}`https://stacks.math.columbia.edu/tag/0073`, which is a weaker version of this statement
+  (it's only over spaces, not sites) and {url}`https://stacks.math.columbia.edu/tag/00YR` (a),
+  which additionally assumes filtered colimits.
 
 ## Implementation notes
 
@@ -49,6 +50,10 @@ in a sufficiently large universe. Rather than use `UnivLE` we prove some results
 a category `A'` instead, whose morphism universe of `A'` is defined to be `max u₁ v₁`, where
 `u₁, v₁` are the universes for `C`. Perhaps after we get better at handling universe
 inequalities this can be changed.
+
+## References
+
+* {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
@@ -244,7 +249,7 @@ lemma IsSheaf.hom_ext_ofArrows
     {x y : E ⟶ P.obj (op S)} (h : ∀ i, x ≫ P.map (f i).op = y ≫ P.map (f i).op) :
     x = y := by
   apply hP.hom_ext ⟨_, hf⟩
-  rintro ⟨Z, _, _, g, _, ⟨i⟩, rfl⟩
+  rintro ⟨Z, -, -, g, -, ⟨i⟩, rfl⟩
   dsimp
   rw [P.map_comp, reassoc_of% (h i)]
 
@@ -581,14 +586,16 @@ section
 variable [HasProducts.{max u₁ v₁} A]
 variable [HasProducts.{max u₁ v₁} A']
 
-/-- The middle object of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The middle object of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry. -/
 @[stacks 00VM "The middle object of the fork diagram there."]
 def firstObj : A :=
   ∏ᶜ fun f : Σ V, { f : V ⟶ U // R f } => P.obj (op f.1)
 
-/-- The left morphism of the fork diagram given in Equation (3) of [MM92], as well as the fork
-diagram of the Stacks entry. -/
+/-- The left morphism of the fork diagram given in Equation (3) of
+{cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992], as well as the fork diagram of the
+Stacks entry. -/
 @[stacks 00VM "The left morphism the fork diagram there."]
 def forkMap : P.obj (op U) ⟶ firstObj R P :=
   Pi.lift fun f => P.map f.2.val.op

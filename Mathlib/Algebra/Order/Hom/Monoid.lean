@@ -11,9 +11,6 @@ public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 public import Mathlib.Algebra.Order.Monoid.OrderDual
 public import Mathlib.Order.Hom.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ordered monoid and group homomorphisms
 

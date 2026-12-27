@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.MeasureTheory.OuterMeasure.Operations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Outer measures from functions
 
@@ -127,7 +124,7 @@ theorem ofFunction_le (s : Set α) : OuterMeasure.ofFunction m m_empty s ≤ m s
   iInf_le_of_le f <|
     iInf_le_of_le (subset_iUnion f 0) <|
       le_of_eq <| tsum_eq_single 0 <| by
-        rintro (_ | i)
+        rintro (- | i)
         · simp
         · simp [f, m_empty]
 

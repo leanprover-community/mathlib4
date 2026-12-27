@@ -10,9 +10,6 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Star-orthogonality and the continuous functional calculus
 
@@ -22,10 +19,10 @@ relevant continuous functional calculus). This file provides these results for t
 
 ## Main declarations
 
-+ `IsStarOrtho.cfcₙ_complex_left`: if `a` is normal and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
-+ `IsStarOrtho.cfcₙ_real_left`: if `a` is selfadjoint and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
-+ `IsStarOrtho.cfcₙ_nnReal_left`: if `a` is nonnegative and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
-+ `isStarOrtho_sqrt_left_iff`: if `0 ≤ a`, then `CFC.sqrt a ⋆⟂ b ↔ a ⋆⟂ b`.
+* `IsStarOrtho.cfcₙ_complex_left`: if `a` is normal and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
+* `IsStarOrtho.cfcₙ_real_left`: if `a` is selfadjoint and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
+* `IsStarOrtho.cfcₙ_nnReal_left`: if `a` is nonnegative and `a ⋆⟂ b`, then `cfcₙ f a ⋆⟂ b`.
+* `isStarOrtho_sqrt_left_iff`: if `0 ≤ a`, then `CFC.sqrt a ⋆⟂ b ↔ a ⋆⟂ b`.
 -/
 
 public section

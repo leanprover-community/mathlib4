@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Diffeological spaces
 

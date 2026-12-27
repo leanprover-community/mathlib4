@@ -12,9 +12,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.PSeries
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Critical values of the Riemann zeta function
 

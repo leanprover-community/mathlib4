@@ -7,9 +7,6 @@ module
 
 public meta import Mathlib.Data.Rat.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Reduction of a matrix over ℚ to Hessenberg form
 

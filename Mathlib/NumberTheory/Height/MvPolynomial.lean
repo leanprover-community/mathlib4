@@ -536,7 +536,7 @@ theorem logHeight_eval_ge' {M N : ℕ} {q : ι × ι' → MvPolynomial ι K}
 end Height
 
 /-!
-## Bounds for the height of ![x*y, x+y, 1]
+## Bounds for the height of `![x*y, x+y, 1]`
 
 We show that the multiplicative height of `![a*c, a*d + b*c, b*d]` is bounded from above and from
 below by a positive constant times the product of the multiplicative heights of `![a, b]` and

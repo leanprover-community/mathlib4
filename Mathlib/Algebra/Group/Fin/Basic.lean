@@ -10,9 +10,6 @@ public import Mathlib.Algebra.NeZero
 public import Mathlib.Data.Fin.Rev
 public import Mathlib.Data.Nat.Cast.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fin is a group
 
@@ -139,7 +136,7 @@ lemma sub_one_lt_iff {k : Fin (n + 1)} : k - 1 < k ↔ 0 < k :=
 
 open Fin.NatCast in
 lemma neg_natCast_eq_one (n : ℕ) : -(n : Fin (n + 1)) = 1 := by
-  simp only [natCast_eq_last, neg_last]
+  simp
 
 lemma rev_add (a b : Fin n) : rev (a + b) = rev a - b := by
   cases n

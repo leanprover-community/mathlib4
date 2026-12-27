@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import Mathlib.Algebra.BigOperators.Group.Finset.Gaps
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Fundamental theorem of calculus and integration by parts for absolutely continuous functions
 
@@ -71,7 +68,6 @@ lemma exists_dist_slope_lt_pairwiseDisjoint_hasSum {f f' : ℝ → F} {d b η : 
     · simp [isClosed_Icc]
     · intro x hx
       apply Eventually.frequently
-      have := hasDerivAt_iff_tendsto_slope.mp hx.right
       obtain ⟨δ, hδ₁, hδ₂⟩ := (Metric.tendsto_nhdsWithin_nhds).mp
         (hasDerivAt_iff_tendsto_slope.mp hx.right) η hη
       have evn_bound {α : ℝ} (hα : 0 < α) : ∀ᶠ (ε : ℝ) in 𝓝[>] 0, ε < α := by

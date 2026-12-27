@@ -8,9 +8,6 @@ module
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.MeasureTheory.Group.AEStabilizer
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ergodic group actions
 

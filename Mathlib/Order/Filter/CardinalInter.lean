@@ -11,9 +11,6 @@ public import Mathlib.Tactic.NormNum
 
 import Mathlib.Order.Filter.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Filters with a cardinal intersection property
 

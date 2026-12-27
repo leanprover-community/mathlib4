@@ -82,7 +82,7 @@ section ExplicitDegrees
 
 /-!
 In this section, we use `degb` and `degt` to denote "degree functions" on `A` with values in
-a type with *b*ot or *t*op respectively.
+a type with _b_ot or _t_op respectively.
 -/
 
 variable (degb : A → B) (degt : A → T) (f g : R[A])

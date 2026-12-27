@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Basis.Prod
 public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rank of various constructions
 
@@ -132,7 +129,7 @@ theorem rank_add_rank_le_rank_prod [Nontrivial R] :
   conv_lhs => simp only [Module.rank_def]
   rw [Cardinal.ciSup_add_ciSup _ bddAbove_of_small _ bddAbove_of_small]
   exact ciSup_le fun ⟨s, hs⟩ ↦ ciSup_le fun ⟨t, ht⟩ ↦
-    (linearIndependent_inl_union_inr' hs ht).cardinal_le_rank
+    (linearIndependent_inl_union_inr hs ht).cardinal_le_rank
 
 theorem lift_rank_add_lift_rank_le_rank_prod [Nontrivial R] :
     lift.{v'} (Module.rank R M) + lift.{v} (Module.rank R M') ≤ Module.rank R (M × M') := by
@@ -562,7 +559,6 @@ variable [StrongRankCondition F] [IsTorsionFree F E] [Nontrivial E]
 theorem Subalgebra.rank_bot : Module.rank F (⊥ : Subalgebra F E) = 1 :=
   (Subalgebra.toSubmoduleEquiv (⊥ : Subalgebra F E)).symm.rank_eq.trans <| by
     rw [Algebra.toSubmodule_bot, one_eq_span, rank_span_set, mk_singleton _]
-    have := Module.nontrivial F E
     exact .singleton one_ne_zero
 
 @[simp]

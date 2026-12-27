@@ -9,9 +9,6 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sigma-compactness in topological spaces
 
@@ -31,7 +28,7 @@ universe u v
 variable {X : Type*} {Y : Type*} {ι : Type*}
 variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
 
-/-- A subset `s ⊆ X` is called **σ-compact** if it is the union of countably many compact sets. -/
+/-- A subset `s ⊆ X` is called *σ-compact* if it is the union of countably many compact sets. -/
 def IsSigmaCompact (s : Set X) : Prop :=
   ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ ⋃ n, K n = s
 

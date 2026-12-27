@@ -8,9 +8,6 @@ module
 public import Mathlib.ModelTheory.Definability
 public import Mathlib.ModelTheory.ElementaryMaps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Elementary Substructures
 

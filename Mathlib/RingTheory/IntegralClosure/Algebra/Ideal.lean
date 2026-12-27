@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrality over ideals
 
