@@ -7,9 +7,7 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Maps
 public import Mathlib.Data.Finset.Max
-public import Mathlib.Data.Set.Card
 public import Mathlib.Data.Sym.Card
-public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Definitions for finite and locally finite graphs
@@ -43,7 +41,6 @@ or `card_verts`.
 -/
 
 @[expose] public section
-
 
 open Finset Function
 
@@ -119,7 +116,7 @@ lemma edgeFinset_eq_empty : G.edgeFinset = ∅ ↔ G = ⊥ := by
 
 @[simp]
 lemma edgeFinset_nonempty : G.edgeFinset.Nonempty ↔ G ≠ ⊥ := by
-  rw [Finset.nonempty_iff_ne_empty, edgeFinset_eq_empty.ne]
+  simp [← Finset.ne_empty_iff_nonempty]
 
 theorem edgeFinset_card : #G.edgeFinset = Fintype.card G.edgeSet :=
   Set.toFinset_card _
@@ -231,7 +228,7 @@ theorem neighborFinset_sup_of_disjoint {G₁ G₂ : SimpleGraph V}
   simp [neighborFinset, IsIsolated, Set.ext_iff]
 
 @[simp] lemma neighborFinset_nonempty : (G.neighborFinset v).Nonempty ↔ ¬ G.IsIsolated v := by
-  simp [nonempty_iff_ne_empty]
+  simp [← ne_empty_iff_nonempty]
 
 protected alias ⟨IsIsolated.of_neighborFinset_eq_empty, IsIsolated.neighborFinset_eq_empty⟩
     := neighborFinset_eq_empty
@@ -294,7 +291,7 @@ theorem nontrivial_of_degree_ne_zero {G : SimpleGraph V} {v : V} [Fintype (G.nei
 theorem degree_eq_one_iff_existsUnique_adj {G : SimpleGraph V} {v : V} [Fintype (G.neighborSet v)] :
     G.degree v = 1 ↔ ∃! w : V, G.Adj v w := by
   rw [degree, Finset.card_eq_one, Finset.singleton_iff_unique_mem]
-  simp only [mem_neighborFinset]
+  simp
 
 theorem degree_compl [Fintype (Gᶜ.neighborSet v)] [Fintype V] :
     Gᶜ.degree v = Fintype.card V - 1 - G.degree v := by
@@ -410,11 +407,6 @@ end LocallyFinite
 section Finite
 
 variable [Fintype V]
-
-/-- `Fintype` for `neighborSet` -/
-@[deprecated inferInstance (since := "2026-04-29")]
-abbrev neighborSetFintype [DecidableRel G.Adj] (v : V) : Fintype (G.neighborSet v) :=
-  inferInstance
 
 theorem neighborFinset_eq_filter {v : V} [DecidableRel G.Adj] :
     G.neighborFinset v = ({w | G.Adj v w} : Finset _) := by ext; simp
@@ -620,7 +612,7 @@ theorem card_commonNeighbors_top [DecidableEq V] {v w : V} (h : v ≠ w) :
 omit [Fintype V] in
 theorem encard_commonNeighbors_top {u v : V} (h : u ≠ v) :
     (commonNeighbors ⊤ u v).encard = ENat.card V - 2 := by
-  simp [commonNeighbors_top_eq, Set.encard_sdiff, Set.encard_pair h]
+  simp [commonNeighbors_top_eq, Set.encard_pair h]
 
 @[simp] lemma insert_neighborFinset_eq_univ [DecidableEq V] [DecidableRel G.Adj] (v : V) :
     insert v (G.neighborFinset v) = univ ↔ G.IsUniversal v := by

@@ -5,8 +5,6 @@ Authors: Mario Carneiro, Thomas Murrills
 -/
 module
 
-public import Mathlib.Algebra.Group.Invertible.Defs
-public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Cast.Commute
@@ -17,6 +15,7 @@ public import Mathlib.Tactic.NormNum.Core
 # `norm_num` basic plugins
 
 This file adds `norm_num` plugins for
+
 * constructors and constants
 * `Nat.cast`, `Int.cast`, and `mkRat`
 * `+`, `-`, `*`, and `/`
@@ -51,7 +50,7 @@ meta section
 
 open Lean Meta Qq
 
-/-! ### Constructors and constants -/
+/-! ## Constructors and constants -/
 
 theorem isNat_zero (α) [AddMonoidWithOne α] : IsNat (Zero.zero : α) (nat_lit 0) :=
   ⟨Nat.cast_zero.symm⟩
@@ -99,11 +98,13 @@ theorem isNat_intOfNat : {n n' : ℕ} → IsNat n n' → IsNat (Int.ofNat n) n'
   return .isNat sℤ n' q(isNat_intOfNat $p)
 
 theorem isInt_negOfNat (m n : ℕ) (h : IsNat m n) : IsInt (Int.negOfNat m) (.negOfNat n) :=
-  ⟨congr_arg Int.negOfNat h.1⟩
+  ⟨congr(Int.negOfNat $(h.out))⟩
 
-/-- `norm_num` extension for `Int.negOfNat`.
+/--
+`norm_num` extension for `Int.negOfNat`.
 
-It's useful for calling `derive` with the numerator of an `.isNegNNRat` branch. -/
+It's useful for calling `derive` with the numerator of an `.isNegNNRat` branch.
+-/
 @[norm_num Int.negOfNat _]
 def evalNegOfNat : NormNumExt where eval {u αZ} e := do
   match u, αZ, e with
@@ -130,7 +131,7 @@ theorem isNat_natAbs_neg : {n : ℤ} → {a : ℕ} → IsInt n (.negOfNat a) →
   | .isNegNat _ a p => assumeInstancesCommute; return .isNat sℕ a q(isNat_natAbs_neg $p)
   | _ => failure
 
-/-! ### Casts -/
+/-! ## Casts -/
 
 theorem isNat_natCast {R} [AddMonoidWithOne R] (n m : ℕ) :
     IsNat n m → IsNat (n : R) m := by rintro ⟨⟨⟩⟩; exact ⟨rfl⟩
@@ -166,7 +167,7 @@ theorem isintCast {R} [Ring R] (n m : ℤ) :
     return .isNegNat _ na q(isintCast $a (.negOfNat $na) $pa)
   | _ => failure
 
-/-! ### Arithmetic -/
+/-! ## Arithmetic -/
 
 library_note «norm_num lemma function equality» /--
 Note: Many of the lemmas in this file use a function equality hypothesis like `f = HAdd.hAdd`
@@ -198,15 +199,15 @@ theorem isNNRat_add {α} [Semiring α] {f : α → α → α} {a b : α} {na nb 
     Nat.add (Nat.mul na db) (Nat.mul nb da) = Nat.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsNNRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   use this
   have H := (Nat.cast_commute (α := α) da db).invOf_left.invOf_right.right_comm
-  have h₁ := congr_arg (↑· * (⅟↑da * ⅟↑db : α)) h₁
+  have h₁ := congr($h₁ * (⅟↑da * ⅟↑db : α))
   simp only [Nat.cast_add, Nat.cast_mul, ← mul_assoc,
     add_mul, mul_invOf_cancel_right] at h₁
-  have h₂ := congr_arg (↑nc * ↑· * (⅟↑da * ⅟↑db * ⅟↑dc : α)) h₂
+  have h₂ := congr(↑nc * $h₂ * (⅟↑da * ⅟↑db * ⅟↑dc : α))
   simp only [H, mul_invOf_cancel_right', Nat.cast_mul, ← mul_assoc] at h₁ h₂
   rw [h₁, h₂, Nat.cast_commute]
   simp only [mul_invOf_cancel_right,
@@ -220,15 +221,15 @@ theorem isRat_add {α} [Ring α] {f : α → α → α} {a b : α} {na nb nc : �
     Int.add (Int.mul na db) (Int.mul nb da) = Int.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * db + nb * da = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   use this
   have H := (Nat.cast_commute (α := α) da db).invOf_left.invOf_right.right_comm
-  have h₁ := congr_arg (↑· * (⅟↑da * ⅟↑db : α)) h₁
+  have h₁ := congr($h₁ * (⅟↑da * ⅟↑db : α))
   simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ← mul_assoc,
     add_mul, mul_invOf_cancel_right] at h₁
-  have h₂ := congr_arg (↑nc * ↑· * (⅟↑da * ⅟↑db * ⅟↑dc : α)) h₂
+  have h₂ := congr(↑nc * $h₂ * (⅟↑da * ⅟↑db * ⅟↑dc : α))
   simp only [H, mul_invOf_cancel_right', Nat.cast_mul, ← mul_assoc] at h₁ h₂
   rw [h₁, h₂, Nat.cast_commute]
   simp only [mul_invOf_cancel_right,
@@ -446,15 +447,15 @@ theorem isNNRat_mul {α} [Semiring α] {f : α → α → α} {a b : α} {na nb 
     Nat.mul na nb = Nat.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsNNRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   refine ⟨this, ?_⟩
   have H := (Nat.cast_commute (α := α) da db).invOf_left.invOf_right.right_comm
-  have h₁ := congr_arg (Nat.cast (R := α)) h₁
+  have h₁ := congr(Nat.cast (R := α) $h₁)
   simp only [Nat.cast_mul] at h₁
   simp only [← mul_assoc, (Nat.cast_commute (α := α) da nb).invOf_left.right_comm, h₁]
-  have h₂ := congr_arg (↑nc * ↑· * (⅟↑da * ⅟↑db * ⅟↑dc : α)) h₂
+  have h₂ := congr(↑nc * $h₂ * (⅟↑da * ⅟↑db * ⅟↑dc : α))
   simp only [Nat.cast_mul, ← mul_assoc] at h₂; rw [H] at h₂
   simp only [mul_invOf_cancel_right'] at h₂; rw [h₂, Nat.cast_commute]
   simp only [mul_invOf_cancel_right',
@@ -466,15 +467,15 @@ theorem isRat_mul {α} [Ring α] {f : α → α → α} {a b : α} {na nb nc : �
     Int.mul na nb = Int.mul k nc →
     Nat.mul da db = Nat.mul k dc →
     IsRat (f a b) nc dc := by
-  rintro rfl ⟨_, rfl⟩ ⟨_, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
+  rintro rfl ⟨-, rfl⟩ ⟨-, rfl⟩ (h₁ : na * nb = k * nc) (h₂ : da * db = k * dc)
   have : Invertible (↑(da * db) : α) := by simpa using invertibleMul (da:α) db
   have := invertibleOfMul' (α := α) h₂
   refine ⟨this, ?_⟩
   have H := (Nat.cast_commute (α := α) da db).invOf_left.invOf_right.right_comm
-  have h₁ := congr_arg (Int.cast (R := α)) h₁
+  have h₁ := congr(Int.cast (R := α) $h₁)
   simp only [Int.cast_mul, Int.cast_natCast] at h₁
   simp only [← mul_assoc, (Nat.cast_commute (α := α) da nb).invOf_left.right_comm, h₁]
-  have h₂ := congr_arg (↑nc * ↑· * (⅟↑da * ⅟↑db * ⅟↑dc : α)) h₂
+  have h₂ := congr(↑nc * $h₂ * (⅟↑da * ⅟↑db * ⅟↑dc : α))
   simp only [Nat.cast_mul, ← mul_assoc] at h₂; rw [H] at h₂
   simp only [mul_invOf_cancel_right'] at h₂; rw [h₂, Nat.cast_commute]
   simp only [mul_invOf_cancel_right,
@@ -585,7 +586,7 @@ such that `norm_num` successfully recognises both `a` and `b`. -/
     assumeInstancesCommute
     return .isRat dα qa na da q(isRat_div $pa)
 
-/-! ### Logic -/
+/-! ## Logic -/
 
 /-- The `norm_num` extension which identifies `True`. -/
 @[norm_num True] def evalTrue : NormNumExt where eval {u α} e :=
@@ -605,7 +606,7 @@ such that `norm_num` successfully recognises `a`. -/
   | true => return .isFalse q(not_not_intro $p)
   | false => return .isTrue q($p)
 
-/-! ### (In)equalities -/
+/-! ## (In)equalities -/
 
 variable {α : Type u}
 
@@ -632,7 +633,7 @@ theorem ne_of_false_of_true {a b : Prop} (ha : ¬a) (hb : b) : a ≠ b := mt (·
 theorem ne_of_true_of_false {a b : Prop} (ha : a) (hb : ¬b) : a ≠ b := mt (· ▸ ha) hb
 theorem eq_of_false {a b : Prop} (ha : ¬a) (hb : ¬b) : a = b := propext (iff_of_false ha hb)
 
-/-! ### Nat operations -/
+/-! ## Nat operations -/
 
 theorem isNat_natSucc : {a : ℕ} → {a' c : ℕ} →
     IsNat a a' → Nat.succ a' = c → IsNat (a.succ) c

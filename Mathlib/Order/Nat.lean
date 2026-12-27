@@ -14,7 +14,7 @@ public import Mathlib.Order.Bounds.Defs
 
 This file contains the linear order instance on the natural numbers.
 
-See note [foundational algebra order theory].
+See {library_note}`foundational algebra order theory`.
 
 ## TODO
 

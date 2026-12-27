@@ -5,9 +5,11 @@ Authors: Patrick Massot
 -/
 module
 
-public import Mathlib.Topology.Algebra.Ring.Basic
-public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Algebra.Module.Submodule.Lattice
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Topology.Algebra.Ring.Basic
+
+import Mathlib.Topology.Algebra.Group.Quotient
 
 /-!
 # Ideals and quotients of topological rings
@@ -36,6 +38,11 @@ protected def Ideal.closure (I : Ideal R) : Ideal R :=
 @[simp]
 theorem Ideal.coe_closure (I : Ideal R) : (I.closure : Set R) = closure I :=
   rfl
+
+theorem Ideal.dense_iff_closure_eq_top {I : Ideal R} :
+    Dense (I : Set R) ↔ I.closure = ⊤ := by
+  rw [← SetLike.coe_set_eq, dense_iff_closure_eq]
+  simp
 
 /--
 This is not `@[simp]` since otherwise it causes timeouts downstream as `simp` tries and fails to

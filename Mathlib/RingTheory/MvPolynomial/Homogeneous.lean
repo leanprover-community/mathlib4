@@ -8,8 +8,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-public import Mathlib.SetTheory.Cardinal.Basic
-public import Mathlib.RingTheory.Ideal.Span
 
 /-!
 # Homogeneous polynomials
@@ -35,7 +33,6 @@ if all monomials occurring in `φ` have degree `n`.
 -/
 
 @[expose] public section
-
 
 namespace MvPolynomial
 
@@ -156,7 +153,7 @@ lemma homogeneousSubmodule_zero :
 
 theorem isHomogeneous_C (r : R) : IsHomogeneous (C r : MvPolynomial σ R) 0 := by
   apply isHomogeneous_monomial
-  simp only [degree_apply, Finsupp.support_zero, zero_apply, Finset.sum_const_zero]
+  simp
 
 variable (R)
 
@@ -201,7 +198,7 @@ lemma homogeneousSubmodule_one_pow (n : ℕ) :
     | zero => simp
     | add p q _ _ hp hq => exact Submodule.add_mem _ hp hq
     | monomial d r hr =>
-      convert! monomial_mem_homogeneousSubmodule_pow_degree _ _
+      convert monomial_mem_homogeneousSubmodule_pow_degree _ _
       rw [Finsupp.degree_eq_weight_one, ← Pi.one_def, ← hr]
 
 end
@@ -302,9 +299,11 @@ theorem sub (hφ : IsHomogeneous φ n) (hψ : IsHomogeneous ψ n) : IsHomogeneou
 
 end CommRing
 
-/-- The homogeneous degree bounds the total degree.
+/--
+The homogeneous degree bounds the total degree.
 
-See also `MvPolynomial.IsHomogeneous.totalDegree` when `φ` is non-zero. -/
+See also `MvPolynomial.IsHomogeneous.totalDegree` when `φ` is non-zero.
+-/
 lemma totalDegree_le (hφ : IsHomogeneous φ n) : φ.totalDegree ≤ n := by
   apply Finset.sup_le
   intro d hd
@@ -325,19 +324,42 @@ lemma degree_eq_sum_deg_support (hφ : φ.IsHomogeneous n) {s : σ →₀ ℕ} (
     n = ∑ i ∈ s.support, s i := by
   simp [← hφ <| mem_support_iff.mp hs, ← degree_apply, degree_eq_weight_one, Pi.one_def]
 
+/-- Scaling the input of a degree `d` homogeneous polynomial by a factor of `c`,
+scales the output by a factor of `c ^ d`. -/
+lemma eval₂_smul {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : R)
+    (p : σ → S) :
+    F.eval₂ f (f c • p) = f (c ^ d) * F.eval₂ f p := by
+  simp only [eval₂_eq, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_pow,
+    Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, map_pow]
+  congr! 1 with x hx
+  rw [hF.degree_eq_sum_deg_support hx, mul_left_comm]
+
+/-- Scaling the input of a degree `d` homogeneous polynomial by a factor of `c`,
+scales the output by a factor of `c ^ d`. -/
+lemma aeval_smul [Algebra R S] {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (c : R)
+    (p : σ → S) :
+    F.aeval (c • p) = c ^ d • F.aeval p := by
+  simpa [aeval_def, Algebra.smul_def (A := S)] using hF.eval₂_smul (algebraMap R S) c p
+
+/-- Scaling the input of a degree `d` homogeneous polynomial by a factor of `c`,
+scales the output by a factor of `c ^ d`. -/
+lemma eval_smul {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) :
+    F.eval (c • p) = c ^ d * F.eval p :=
+  hF.eval₂_smul ..
+
 theorem rename_isHomogeneous {f : σ → τ} (h : φ.IsHomogeneous n) :
     (rename f φ).IsHomogeneous n := by
   rw [← φ.support_sum_monomial_coeff, map_sum]; simp_rw [rename_monomial]
   apply IsHomogeneous.sum _ _ _ fun d hd ↦ isHomogeneous_monomial _ _
   intro d hd
   apply (Finsupp.sum_mapDomain_index_addMonoidHom fun _ ↦ .id ℕ).trans
-  convert! h (mem_support_iff.mp hd)
+  convert h (mem_support_iff.mp hd)
   simp only [weight_apply, AddMonoidHom.id_apply, Pi.one_apply, smul_eq_mul, mul_one]
 
 theorem rename_isHomogeneous_iff {f : σ → τ} (hf : f.Injective) :
     (rename f φ).IsHomogeneous n ↔ φ.IsHomogeneous n := by
   refine ⟨fun h d hd ↦ ?_, rename_isHomogeneous⟩
-  convert! ← @h (d.mapDomain f) _
+  convert ← @h (d.mapDomain f) _
   · simp only [weight_apply, Pi.one_apply, smul_eq_mul, mul_one]
     exact Finsupp.sum_mapDomain_index_inj (h := fun _ ↦ id) hf
   · rwa [coeff_rename_mapDomain f hf]
@@ -368,7 +390,7 @@ lemma coeff_isHomogeneous_of_optionEquivLeft_symm
   have hφ : φ.IsHomogeneous n := hp.rename_isHomogeneous
   suffices IsHomogeneous (F (p.coeff i)) j by
     rwa [← (IsHomogeneous.rename_isHomogeneous_iff e.injective)]
-  convert! hφ.finSuccEquiv_coeff_isHomogeneous i j h using 1
+  convert hφ.finSuccEquiv_coeff_isHomogeneous i j h using 1
   dsimp only [φ, F', F, renameEquiv_apply]
   rw [finSuccEquiv_rename_finSuccEquiv, AlgEquiv.apply_symm_apply]
   simp
@@ -390,16 +412,16 @@ lemma exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux
     simp only [map_zero]
     rw [← Nat.sub_ne_zero_iff_lt] at hi
     exact hi.symm
-  simp_rw [eval_eq_eval_mv_eval', eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
+  simp_rw [eval_eq_eval_mv_eval, eval_one_map, Polynomial.eval_eq_sum_range' hdeg,
     eval_zero, one_pow, mul_one, map_sum, Finset.sum_range_succ, Finset.sum_eq_zero aux, zero_add]
   contrapose hFn
   ext d
-  rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+  rw [AddMonoidAlgebra.coeff_zero, zero_apply]
   obtain rfl | hd := eq_or_ne d 0
   · apply hFn
   · contrapose! hd
     ext i
-    rw [Finsupp.coe_zero, Pi.zero_apply]
+    rw [zero_apply]
     by_cases hi : i ∈ d.support
     · have := hF.finSuccEquiv_coeff_isHomogeneous n 0 (add_zero _) hd
       simp only [weight_apply, Pi.one_apply, smul_eq_mul, mul_one, Finsupp.sum] at this
@@ -429,7 +451,7 @@ lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial
       linarith [natDegree_finSuccEquiv F, degreeOf_le_totalDegree F 0, hF.totalDegree hF₀]
     obtain ⟨i, hi⟩ : ∃ i : ℕ, (finSuccEquiv R N F).coeff i ≠ 0 := by
       contrapose! hF₀
-      exact (finSuccEquiv _ _).injective <| Polynomial.ext <| by simpa using! hF₀
+      exact (finSuccEquiv _ _).injective <| by ext n : 2; simpa using hF₀ n
     have hin : i ≤ n := by
       contrapose! hi
       exact coeff_eq_zero_of_natDegree_lt <| (Nat.le_of_lt_succ hdeg).trans_lt hi
@@ -437,7 +459,7 @@ lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial
     · exact hF.exists_eval_ne_zero_of_coeff_finSuccEquiv_ne_zero_aux hFn
     have hin : i < n := hin.lt_or_eq.elim id <| by aesop
     obtain ⟨j, hj⟩ : ∃ j, i + (j + 1) = n := (Nat.exists_eq_add_of_lt hin).imp <| by lia
-    obtain ⟨r, hr⟩ : ∃ r, (eval r) (Polynomial.coeff ((finSuccEquiv R N) F) i) ≠ 0 :=
+    obtain ⟨r, hr⟩ : ∃ r, eval r ((finSuccEquiv R N F).coeff i) ≠ 0 :=
       IH (hF.finSuccEquiv_coeff_isHomogeneous _ _ hj) hi (.trans (by norm_cast; lia) hnR)
     set φ : R[X] := Polynomial.map (eval r) (finSuccEquiv _ _ F) with hφ
     have hφ₀ : φ ≠ 0 := fun hφ₀ ↦ hr <| by
@@ -453,7 +475,7 @@ lemma exists_eval_ne_zero_of_totalDegree_le_card_aux {N : ℕ} {F : MvPolynomial
     obtain ⟨r₀, hr₀⟩ : ∃ r₀, Polynomial.eval r₀ φ ≠ 0 :=
       φ.exists_eval_ne_zero_of_natDegree_lt_card hφ₀ hφR
     use Fin.cons r₀ r
-    rwa [eval_eq_eval_mv_eval']
+    rwa [eval_eq_eval_mv_eval]
 
 /-- See `MvPolynomial.IsHomogeneous.eq_zero_of_forall_eval_eq_zero`
 for a version that assumes `Infinite R`. -/
@@ -466,7 +488,7 @@ lemma eq_zero_of_forall_eval_eq_zero_of_le_card
   have hF₀ : F ≠ 0 := by rintro rfl; simp at h
   have hF : F.IsHomogeneous n := by rwa [rename_isHomogeneous_iff hf] at hF
   obtain ⟨r, hr⟩ := exists_eval_ne_zero_of_totalDegree_le_card_aux hF hF₀ hnR
-  obtain ⟨r, rfl⟩ := (Function.factorsThrough_iff _).mp <| (hf.factorsThrough r)
+  obtain ⟨r, rfl⟩ := (Function.factorsThrough_iff _).mp (hf.factorsThrough r)
   use r
   rwa [eval_rename]
 
@@ -527,12 +549,12 @@ theorem homogeneousComponent_mem :
 theorem coeff_homogeneousComponent (d : σ →₀ ℕ) :
     (homogeneousComponent n φ).coeff d = if d.degree = n then φ.coeff d else 0 := by
   rw [degree_eq_weight_one]
-  convert! coeff_weightedHomogeneousComponent n φ d
+  exact coeff_weightedHomogeneousComponent n φ d
 
 theorem homogeneousComponent_apply :
     homogeneousComponent n φ = ∑ d ∈ φ.support with d.degree = n, monomial d (φ.coeff d) := by
   simp_rw [degree_eq_weight_one]
-  convert! weightedHomogeneousComponent_apply n φ
+  exact weightedHomogeneousComponent_apply n φ
 
 theorem homogeneousComponent_isHomogeneous : (homogeneousComponent n φ).IsHomogeneous n :=
   weightedHomogeneousComponent_isWeightedHomogeneous n φ
@@ -588,6 +610,51 @@ lemma rename_homogeneousComponent {τ : Type*} {φ : σ → τ} (n : ℕ) (p : M
     split_ifs <;> simp [rename_monomial]
   | add p q hp hq => simp [map_add, hp, hq]
 
+@[aesop simp]
+lemma homogeneousComponent_monomial (m : σ →₀ ℕ) (c : R) (n : ℕ) :
+    (monomial m c).homogeneousComponent n = if m.degree = n then monomial m c else 0 := by
+  simp_rw [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl), eq_comm]
+
+lemma homogeneousComponent_mul_eq_of_totalDegree_le {f g : MvPolynomial σ R} {n m : ℕ}
+    (hn : f.totalDegree ≤ n) (hm : g.totalDegree ≤ m) :
+    (f * g).homogeneousComponent (n + m) = f.homogeneousComponent n * g.homogeneousComponent m := by
+  rw [f.as_sum, g.as_sum]
+  simp only [map_sum, Finset.sum_mul_sum, homogeneousComponent_monomial, monomial_mul_monomial]
+  refine Finset.sum_congr rfl fun i hi ↦ ?_
+  refine Finset.sum_congr rfl fun j hj ↦ ?_
+  rw [ite_zero_mul_ite_zero, monomial_mul_monomial]
+  have : i.degree ≤ n := le_trans (le_totalDegree hi) hn
+  have : j.degree ≤ m := le_trans (le_totalDegree hj) hm
+  grind
+
+lemma homogeneousComponent_pow_eq_of_totalDegree_le {f : MvPolynomial σ R} {n : ℕ}
+    (hn : f.totalDegree ≤ n) (k : ℕ) :
+    (f ^ k).homogeneousComponent (k * n) = f.homogeneousComponent n ^ k := by
+  induction k with
+  | zero => simp
+  | succ k hk =>
+    rw [add_mul, one_mul, pow_succ, pow_succ, ← hk]
+    refine homogeneousComponent_mul_eq_of_totalDegree_le ?_ hn
+    exact (totalDegree_pow _ _).trans (by gcongr)
+
+lemma homogeneousComponent_ne_zero {f : MvPolynomial σ R} {d : σ →₀ ℕ} (hd : d ∈ f.support) {n : ℕ}
+    (hn : d.degree = n) : f.homogeneousComponent n ≠ 0 := by
+  rw [ne_zero_iff]
+  use d
+  simpa [coeff_homogeneousComponent, hn] using hd
+
+lemma homogeneousComponent_totalDegree_ne_zero {f : MvPolynomial σ R} (h : f ≠ 0) :
+    f.homogeneousComponent f.totalDegree ≠ 0 := by
+  obtain ⟨d, hd1, hd2⟩ := f.support.exists_mem_eq_sup (support_nonempty.mpr h) Finsupp.degree
+  exact homogeneousComponent_ne_zero hd1 hd2.symm
+
+@[simp]
+lemma totalDegree_homogeneousComponent_totalDegree (f : MvPolynomial σ R) :
+    (f.homogeneousComponent f.totalDegree).totalDegree = f.totalDegree := by
+  obtain rfl | h := eq_or_ne f 0
+  · simp
+  · exact homogeneousComponent_isHomogeneous f.totalDegree f |>.totalDegree
+      (homogeneousComponent_totalDegree_ne_zero h)
 
 end HomogeneousComponent
 

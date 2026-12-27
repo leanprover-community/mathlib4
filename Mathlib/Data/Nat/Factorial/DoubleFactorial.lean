@@ -5,10 +5,9 @@ Authors: Jake Levinson
 -/
 module
 
-public import Mathlib.Data.Nat.Factorial.Basic
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.Positivity.Core
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Tactic.Ring
 
 /-!
 # Double factorials
@@ -23,13 +22,12 @@ This file defines the double factorial,
 
 @[expose] public section
 
-
 open Nat
 
 namespace Nat
 
 /-- `Nat.doubleFactorial n` is the double factorial of `n`. -/
-@[simp]
+@[simp, oeis A006882]
 def doubleFactorial : ℕ → ℕ
   | 0 => 1
   | 1 => 1
@@ -87,12 +85,11 @@ open Lean Meta Qq
 
 /-- Extension for `Nat.doubleFactorial`. -/
 @[positivity Nat.doubleFactorial _]
-meta def evalDoubleFactorial : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalDoubleFactorial : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(Nat.doubleFactorial $n) =>
     assumeInstancesCommute
-    return .positive q(Nat.doubleFactorial_pos $n)
+    return .nonzero q((Nat.doubleFactorial_pos $n).ne')
   | _, _ => throwError "not Nat.doubleFactorial"
 
 example (n : ℕ) : 0 < n‼ := by positivity

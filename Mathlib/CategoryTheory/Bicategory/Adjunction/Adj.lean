@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
-public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
 /-!
 # The bicategory of adjunctions in a bicategory
@@ -26,7 +25,6 @@ both pullback and pushforward functors.
 * https://ncatlab.org/nlab/show/2-category+of+adjunctions
 * https://ncatlab.org/nlab/show/transformation+of+adjoints
 * https://ncatlab.org/nlab/show/mate
-
 -/
 
 @[expose] public section
@@ -109,7 +107,7 @@ attribute [reassoc] comp_τl comp_τr
 
 @[ext]
 lemma hom₂_ext {α β : a ⟶ b} {x y : α ⟶ β} (hl : x.τl = y.τl) : x = y :=
-  Hom₂.ext hl (by simp only [← Hom₂.conjugateEquiv_τl, hl])
+  Hom₂.ext hl (by simp [← Hom₂.conjugateEquiv_τl, hl])
 
 instance : Category (a ⟶ b) where
 

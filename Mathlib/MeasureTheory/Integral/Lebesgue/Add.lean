@@ -32,7 +32,7 @@ local infixr:25 " →ₛ " => SimpleFunc
 
 section MonotoneConvergence
 
-/-- **Monotone convergence theorem**, version with `Measurable` functions. -/
+/-- *Monotone convergence theorem*, version with `Measurable` functions. -/
 theorem lintegral_iSup {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurable (f n)) (h_mono : Monotone f) :
     ∫⁻ a, ⨆ n, f n a ∂μ = ⨆ n, ∫⁻ a, f n a ∂μ := by
   set c : ℝ≥0 → ℝ≥0∞ := (↑)
@@ -41,7 +41,7 @@ theorem lintegral_iSup {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurable (
   rw [lintegral_eq_nnreal]
   refine iSup_le fun s => iSup_le fun hsf => ?_
   refine ENNReal.le_of_forall_lt_one_mul_le fun a ha => ?_
-  rcases ENNReal.lt_iff_exists_coe.1 ha with ⟨r, rfl, _⟩
+  rcases ENNReal.lt_iff_exists_coe.1 ha with ⟨r, rfl, -⟩
   have ha : r < 1 := ENNReal.coe_lt_coe.1 ha
   let rs := s.map fun a => r * a
   have eq_rs : rs.map c = (const α r : α →ₛ ℝ≥0∞) * map c s := rfl
@@ -94,7 +94,7 @@ theorem lintegral_iSup {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurable (
       simp only [coe_map, restrict_apply _ (h_meas _), (· ∘ ·)]
       exact indicator_apply_le id
 
-/-- **Monotone convergence theorem**, version with `AEMeasurable` functions. -/
+/-- *Monotone convergence theorem*, version with `AEMeasurable` functions. -/
 theorem lintegral_iSup' {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, AEMeasurable (f n) μ)
     (h_mono : ∀ᵐ x ∂μ, Monotone fun n => f n x) : ∫⁻ a, ⨆ n, f n a ∂μ = ⨆ n, ∫⁻ a, f n a ∂μ := by
   simp_rw [← iSup_apply]
@@ -111,7 +111,7 @@ theorem lintegral_iSup' {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, AEMeasurabl
   congr with n
   exact lintegral_congr_ae (aeSeq.aeSeq_n_eq_fun_n_ae hf hp n)
 
-/-- **Monotone convergence theorem** expressed with limits. -/
+/-- *Monotone convergence theorem* expressed with limits. -/
 theorem lintegral_tendsto_of_tendsto_of_monotone {f : ℕ → α → ℝ≥0∞} {F : α → ℝ≥0∞}
     (hf : ∀ n, AEMeasurable (f n) μ) (h_mono : ∀ᵐ x ∂μ, Monotone fun n => f n x)
     (h_tendsto : ∀ᵐ x ∂μ, Tendsto (fun n => f n x) atTop (𝓝 <| F x)) :
@@ -126,7 +126,7 @@ theorem lintegral_tendsto_of_tendsto_of_monotone {f : ℕ → α → ℝ≥0∞}
   filter_upwards [h_mono, h_tendsto] with _ hx_mono hx_tendsto using
     tendsto_nhds_unique hx_tendsto (tendsto_atTop_iSup hx_mono)
 
-/-- Weaker version of the **monotone convergence theorem**. -/
+/-- Weaker version of the *monotone convergence theorem*. -/
 theorem lintegral_iSup_ae {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurable (f n))
     (h_mono : ∀ n, ∀ᵐ a ∂μ, f n a ≤ f n.succ a) : ∫⁻ a, ⨆ n, f n a ∂μ = ⨆ n, ∫⁻ a, f n a ∂μ := by
   classical
@@ -149,7 +149,7 @@ theorem lintegral_iSup_ae {f : ℕ → α → ℝ≥0∞} (hf : ∀ n, Measurabl
     exact this n
 
 open Encodable in
-/-- **Monotone convergence theorem** for a supremum over a directed family and indexed by a
+/-- *Monotone convergence theorem* for a supremum over a directed family and indexed by a
 countable type. -/
 theorem lintegral_iSup_directed_of_measurable [Countable β] {f : β → α → ℝ≥0∞}
     (hf : ∀ b, Measurable (f b)) (h_directed : Directed (· ≤ ·) f) :
@@ -171,7 +171,7 @@ theorem lintegral_iSup_directed_of_measurable [Countable β] {f : β → α → 
       · exact le_iSup (fun b => ∫⁻ a, f b a ∂μ) _
       · exact le_iSup_of_le (encode b + 1) (lintegral_mono <| h_directed.le_sequence b)
 
-/-- **Monotone convergence theorem** for a supremum over a directed family and indexed by a
+/-- *Monotone convergence theorem* for a supremum over a directed family and indexed by a
 countable type. -/
 theorem lintegral_iSup_directed [Countable β] {f : β → α → ℝ≥0∞} (hf : ∀ b, AEMeasurable (f b) μ)
     (h_directed : Directed (· ≤ ·) f) : ∫⁻ a, ⨆ b, f b a ∂μ = ⨆ b, ∫⁻ a, f b a ∂μ := by
@@ -184,14 +184,15 @@ theorem lintegral_iSup_directed [Countable β] {f : β → α → ℝ≥0∞} (h
   have h_ae_seq_directed : Directed LE.le (aeSeq hf p) := by
     intro b₁ b₂
     obtain ⟨z, hz₁, hz₂⟩ := h_directed b₁ b₂
-    refine ⟨z, ?_, ?_⟩ <;>
-      · intro x
-        by_cases hx : x ∈ aeSeqSet hf p
-        · repeat rw [aeSeq.aeSeq_eq_fun_of_mem_aeSeqSet hf hx]
-          apply_rules [hz₁, hz₂]
-        · simp only [aeSeq, hx, ite_false]
-          exact le_rfl
-  convert! lintegral_iSup_directed_of_measurable (aeSeq.measurable hf p) h_ae_seq_directed using 1
+    refine ⟨z, ?_, ?_⟩
+    all_goals
+      intro x
+      by_cases hx : x ∈ aeSeqSet hf p
+      · repeat rw [aeSeq.aeSeq_eq_fun_of_mem_aeSeqSet hf hx]
+        apply_rules [hz₁, hz₂]
+      · simp only [aeSeq, hx, ite_false]
+        exact le_rfl
+  convert lintegral_iSup_directed_of_measurable (aeSeq.measurable hf p) h_ae_seq_directed using 1
   · simp_rw [← iSup_apply]
     rw [lintegral_congr_ae (aeSeq.iSup hf hp).symm]
   · congr 1
@@ -200,19 +201,20 @@ theorem lintegral_iSup_directed [Countable β] {f : β → α → ℝ≥0∞} (h
     apply EventuallyEq.symm
     exact aeSeq.aeSeq_n_eq_fun_n_ae hf hp _
 
-/-- **Fatou's lemma**, version with `AEMeasurable` functions indexed by `ℕ`. -/
+/-- *Fatou's lemma*, version with `AEMeasurable` functions indexed by `ℕ`. -/
 private theorem lintegral_liminf_nat_le' {f : ℕ → α → ℝ≥0∞} (h_meas : ∀ n, AEMeasurable (f n) μ) :
     ∫⁻ a, liminf (fun n => f n a) atTop ∂μ ≤ liminf (fun n => ∫⁻ a, f n a ∂μ) atTop :=
   calc
     ∫⁻ a, liminf (fun n => f n a) atTop ∂μ = ∫⁻ a, ⨆ n : ℕ, ⨅ i ≥ n, f i a ∂μ := by
       simp only [liminf_eq_iSup_iInf_of_nat]
     _ = ⨆ n : ℕ, ∫⁻ a, ⨅ i ≥ n, f i a ∂μ :=
-      (lintegral_iSup' (fun _ => .biInf _ (to_countable _) (fun i _ ↦ h_meas i))
-        (ae_of_all μ fun _ _ _ hnm => iInf_le_iInf_of_subset fun _ hi => le_trans hnm hi))
+      (lintegral_iSup' (fun n => .biInf {i | i ≥ n} (to_countable _) (fun i _ ↦ h_meas i))
+        (ae_of_all μ fun _ n m hnm => iInf_le_iInf_of_subset (s := {i | i ≥ m})
+          (t := {i | i ≥ n}) fun _ hi => le_trans hnm hi))
     _ ≤ ⨆ n : ℕ, ⨅ i ≥ n, ∫⁻ a, f i a ∂μ := iSup_mono fun _ => le_iInf₂_lintegral _
     _ = atTop.liminf fun n => ∫⁻ a, f n a ∂μ := Filter.liminf_eq_iSup_iInf_of_nat.symm
 
-/-- **Fatou's lemma**, version with `AEMeasurable` functions. -/
+/-- *Fatou's lemma*, version with `AEMeasurable` functions. -/
 theorem lintegral_liminf_le' {ι : Type*} {f : ι → α → ℝ≥0∞} {u : Filter ι}
     [IsCountablyGenerated u] (h_meas : ∀ i, AEMeasurable (f i) μ) :
     ∫⁻ a, liminf (fun i => f i a) u ∂μ ≤ liminf (fun i => ∫⁻ a, f i a ∂μ) u := by
@@ -229,7 +231,7 @@ theorem lintegral_liminf_le' {ι : Type*} {f : ι → α → ℝ≥0∞} {u : Fi
       lintegral_liminf_nat_le' (fun n => h_meas (g n))
     _ = _ := hg.1.liminf_eq
 
-/-- **Fatou's lemma**, version with `Measurable` functions. -/
+/-- *Fatou's lemma*, version with `Measurable` functions. -/
 theorem lintegral_liminf_le {ι : Type*} {f : ι → α → ℝ≥0∞} {u : Filter ι}
     [IsCountablyGenerated u] (h_meas : ∀ i, Measurable (f i)) :
     ∫⁻ a, liminf (fun i => f i a) u ∂μ ≤ liminf (fun i => ∫⁻ a, f i a ∂μ) u :=
@@ -265,14 +267,14 @@ lemma lintegral_eapprox_le_lintegral {f : α → ℝ≥0∞} (hf : Measurable f)
 lemma measure_support_eapprox_lt_top {f : α → ℝ≥0∞} (hf_meas : Measurable f)
     (hf : ∫⁻ x, f x ∂μ ≠ ∞) (n : ℕ) :
     μ (Function.support (eapprox f n)) < ∞ :=
-  measure_support_lt_top_of_lintegral_ne_top <|
+  measure_support_lt_top_of_lintegral_ne_top
     ((lintegral_eapprox_le_lintegral hf_meas n).trans_lt hf.lt_top).ne
 
 /-- The sum of the lower Lebesgue integrals of two functions is less than or equal to the integral
 of their sum. The other inequality needs one of these functions to be (a.e.-)measurable. -/
 theorem le_lintegral_add (f g : α → ℝ≥0∞) :
     ∫⁻ a, f a ∂μ + ∫⁻ a, g a ∂μ ≤ ∫⁻ a, f a + g a ∂μ := by
-  simp only [lintegral]
+  simp only [lintegral_def]
   refine ENNReal.biSup_add_biSup_le' (p := fun h : α →ₛ ℝ≥0∞ => h ≤ f)
     (q := fun h : α →ₛ ℝ≥0∞ => h ≤ g) ⟨0, zero_le⟩ ⟨0, zero_le⟩ fun f' hf' g' hg' => ?_
   exact le_iSup₂_of_le (f' + g') (add_le_add hf' hg') (add_lintegral _ _).ge
@@ -297,15 +299,16 @@ theorem lintegral_add_aux {f g : α → ℝ≥0∞} (hf : Measurable f) (hg : Me
       · congr
         funext n
         rw [← SimpleFunc.add_lintegral, ← SimpleFunc.lintegral_eq_lintegral]
-        simp only [Pi.add_apply, SimpleFunc.coe_add]
+        simp only [Pi.add_apply, FunLike.coe_add]
       · fun_prop
       · intro i j h a
         dsimp
         gcongr <;> exact monotone_eapprox _ h _
     _ = (⨆ n, (eapprox f n).lintegral μ) + ⨆ n, (eapprox g n).lintegral μ := by
-      refine (ENNReal.iSup_add_iSup_of_monotone ?_ ?_).symm <;>
-        · intro i j h
-          exact SimpleFunc.lintegral_mono (monotone_eapprox _ h) le_rfl
+      refine (ENNReal.iSup_add_iSup_of_monotone ?_ ?_).symm
+      all_goals
+        intro i j h
+        exact SimpleFunc.lintegral_mono (monotone_eapprox _ h) le_rfl
     _ = ∫⁻ a, f a ∂μ + ∫⁻ a, g a ∂μ := by
       rw [lintegral_eq_iSup_eapprox_lintegral hf, lintegral_eq_iSup_eapprox_lintegral hg]
 
@@ -351,18 +354,14 @@ theorem lintegral_finsetSum' (s : Finset β) {f : β → α → ℝ≥0∞}
     rw [Finset.forall_mem_insert] at hf
     rw [lintegral_add_left' hf.1, ih hf.2]
 
-@[deprecated (since := "2026-04-08")] alias lintegral_finset_sum' := lintegral_finsetSum'
-
 theorem lintegral_finsetSum (s : Finset β) {f : β → α → ℝ≥0∞} (hf : ∀ b ∈ s, Measurable (f b)) :
     ∫⁻ a, ∑ b ∈ s, f b a ∂μ = ∑ b ∈ s, ∫⁻ a, f b a ∂μ :=
   lintegral_finsetSum' s fun b hb => (hf b hb).aemeasurable
 
-@[deprecated (since := "2026-04-08")] alias lintegral_finset_sum := lintegral_finsetSum
-
 theorem lintegral_tsum [Countable β] {f : β → α → ℝ≥0∞} (hf : ∀ i, AEMeasurable (f i) μ) :
     ∫⁻ a, ∑' i, f i a ∂μ = ∑' i, ∫⁻ a, f i a ∂μ := by
   classical
-  simp only [ENNReal.tsum_eq_iSup_sum]
+  simp only [tsum_eq_iSup_sum]
   rw [lintegral_iSup_directed]
   · simp [lintegral_finsetSum' _ fun i _ => hf i]
   · intro b
@@ -394,7 +393,7 @@ theorem lintegral_const_mul (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : Measu
       · intro n
         exact SimpleFunc.measurable _
       · intro i j h a
-        dsimp
+        simp only [mul_apply, coe_const, Function.const_apply]
         gcongr
         exact monotone_eapprox _ h _
     _ = r * ∫⁻ a, f a ∂μ := by rw [← ENNReal.mul_iSup, lintegral_eq_iSup_eapprox_lintegral hf]
@@ -408,13 +407,13 @@ theorem lintegral_const_mul'' (r : ℝ≥0∞) {f : α → ℝ≥0∞} (hf : AEM
 
 theorem lintegral_const_mul_le (r : ℝ≥0∞) (f : α → ℝ≥0∞) :
     r * ∫⁻ a, f a ∂μ ≤ ∫⁻ a, r * f a ∂μ := by
-  rw [lintegral, ENNReal.mul_iSup]
+  rw [lintegral_def, ENNReal.mul_iSup]
   refine iSup_le fun s => ?_
   rw [ENNReal.mul_iSup, iSup_le_iff]
   intro hs
-  rw [← SimpleFunc.const_mul_lintegral, lintegral]
+  rw [← SimpleFunc.const_mul_lintegral, lintegral_def]
   refine le_iSup_of_le (const α r * s) (le_iSup_of_le (fun x => ?_) le_rfl)
-  dsimp
+  simp only [mul_apply, coe_const, Function.const_apply]
   grw [hs x]
 
 theorem lintegral_const_mul' (r : ℝ≥0∞) (f : α → ℝ≥0∞) (hr : r ≠ ∞) :

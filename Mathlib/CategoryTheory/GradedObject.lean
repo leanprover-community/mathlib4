@@ -5,9 +5,8 @@ Authors: Kim Morrison, Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.Shift.Basic
-public import Mathlib.Data.Set.Subsingleton
 public import Mathlib.Algebra.Group.Int.Defs
+public import Mathlib.CategoryTheory.Shift.Basic
 
 /-!
 # The category of graded objects
@@ -28,7 +27,6 @@ show that it is faithful, and deduce that when `C` is concrete so is `GradedObje
 A covariant functoriality of `GradedObject β C` with respect to the index set `β` is also
 introduced: if `p : I → J` is a map such that `C` has coproducts indexed by `p ⁻¹' {j}`, we
 have a functor `map : GradedObject I C ⥤ GradedObject J C`.
-
 -/
 
 @[expose] public section
@@ -108,41 +106,40 @@ namespace Iso
 variable {C D E J : Type*} [Category* C] [Category* D] [Category* E]
   {X Y : GradedObject J C}
 
-@[reassoc (attr := simp)]
+@[map (attr := reassoc (attr := simp))]
 lemma hom_inv_id_eval (e : X ≅ Y) (j : J) :
     e.hom j ≫ e.inv j = 𝟙 _ := by
   rw [← GradedObject.categoryOfGradedObjects_comp, e.hom_inv_id,
     GradedObject.categoryOfGradedObjects_id]
 
-@[reassoc (attr := simp)]
+@[map (attr := reassoc (attr := simp))]
 lemma inv_hom_id_eval (e : X ≅ Y) (j : J) :
     e.inv j ≫ e.hom j = 𝟙 _ := by
   rw [← GradedObject.categoryOfGradedObjects_comp, e.inv_hom_id,
     GradedObject.categoryOfGradedObjects_id]
 
-@[reassoc (attr := simp)]
+@[reassoc, deprecated hom_inv_id_eval_map +typeChanged (since := "2026-09-16")]
 lemma map_hom_inv_id_eval (e : X ≅ Y) (F : C ⥤ D) (j : J) :
-    F.map (e.hom j) ≫ F.map (e.inv j) = 𝟙 _ := by
-  rw [← F.map_comp, ← GradedObject.categoryOfGradedObjects_comp, e.hom_inv_id,
-    GradedObject.categoryOfGradedObjects_id, Functor.map_id]
+    F.map (e.hom j) ≫ F.map (e.inv j) = 𝟙 _ := by simp
 
-@[reassoc (attr := simp)]
+@[reassoc, deprecated inv_hom_id_eval_map +typeChanged (since := "2026-09-16")]
 lemma map_inv_hom_id_eval (e : X ≅ Y) (F : C ⥤ D) (j : J) :
-    F.map (e.inv j) ≫ F.map (e.hom j) = 𝟙 _ := by
-  rw [← F.map_comp, ← GradedObject.categoryOfGradedObjects_comp, e.inv_hom_id,
-    GradedObject.categoryOfGradedObjects_id, Functor.map_id]
+    F.map (e.inv j) ≫ F.map (e.hom j) = 𝟙 _ := by simp
+
+attribute [deprecated hom_inv_id_eval_map_assoc +typeChanged (since := "2026-09-16")]
+  map_hom_inv_id_eval_assoc
+attribute [deprecated inv_hom_id_eval_map_assoc +typeChanged (since := "2026-09-16")]
+  map_inv_hom_id_eval_assoc
 
 @[reassoc (attr := simp)]
 lemma map_hom_inv_id_eval_app (e : X ≅ Y) (F : C ⥤ D ⥤ E) (j : J) (Y : D) :
     (F.map (e.hom j)).app Y ≫ (F.map (e.inv j)).app Y = 𝟙 _ := by
-  rw [← NatTrans.comp_app, ← F.map_comp, hom_inv_id_eval,
-    Functor.map_id, NatTrans.id_app]
+  rw [← NatTrans.comp_app, hom_inv_id_eval_map, NatTrans.id_app]
 
 @[reassoc (attr := simp)]
 lemma map_inv_hom_id_eval_app (e : X ≅ Y) (F : C ⥤ D ⥤ E) (j : J) (Y : D) :
     (F.map (e.inv j)).app Y ≫ (F.map (e.hom j)).app Y = 𝟙 _ := by
-  rw [← NatTrans.comp_app, ← F.map_comp, inv_hom_id_eval,
-    Functor.map_id, NatTrans.id_app]
+  rw [← NatTrans.comp_app, inv_hom_id_eval_map, NatTrans.id_app]
 
 end Iso
 
@@ -169,8 +166,8 @@ pulling back along two propositionally equal functions.
 -/
 @[simps]
 def comapEq {β γ : Type w} {f g : β → γ} (h : f = g) : comap C f ≅ comap C g where
-  hom := { app := fun X b => eqToHom (by dsimp; simp only [h]) }
-  inv := { app := fun X b => eqToHom (by dsimp; simp only [h]) }
+  hom := { app := fun X b => eqToHom (by dsimp; simp [h]) }
+  inv := { app := fun X b => eqToHom (by dsimp; simp [h]) }
 
 theorem comapEq_symm {β γ : Type w} {f g : β → γ} (h : f = g) :
     comapEq C h.symm = (comapEq C h).symm := by cat_disch
@@ -197,7 +194,6 @@ def comapEquiv {β γ : Type w} (e : β ≃ γ) : GradedObject β C ≌ GradedOb
 
 end
 
-set_option backward.defeqAttrib.useBackward true in
 instance hasShift {β : Type*} [AddCommGroup β] (s : β) : HasShift (GradedObjectWithShift s C) ℤ :=
   hasShiftMk _ _
     { F := fun n => comap C fun b : β => b + n • s
@@ -389,7 +385,7 @@ noncomputable def mapMap : X.mapObj p ⟶ Y.mapObj p := fun j =>
 @[reassoc (attr := simp)]
 lemma ι_mapMap (i : I) (j : J) (hij : p i = j) :
     X.ιMapObj p i j hij ≫ mapMap φ p j = φ i ≫ Y.ιMapObj p i j hij := by
-  simp only [mapMap, ι_descMapObj]
+  simp [mapMap]
 
 lemma congr_mapMap (φ₁ φ₂ : X ⟶ Y) (h : φ₁ = φ₂) : mapMap φ₁ p = mapMap φ₂ p := by
   subst h
@@ -430,7 +426,7 @@ section
 
 variable (k : K) (c : ∀ (j : J), q j = k → X.CofanMapObjFun p j)
   (hc : ∀ j hj, IsColimit (c j hj))
-  (c' : Cofan (fun (j : q ⁻¹' {k}) => (c j.1 j.2).pt)) (hc' : IsColimit c')
+  (c' : Cofan (fun (j : q ⁻¹' {k}) => (c j.val j.property).pt)) (hc' : IsColimit c')
 
 /-- Given maps `p : I → J`, `q : J → K` and `r : I → K` such that `q.comp p = r`,
 `X : GradedObject I C`, `k : K`, the datum of cofans `X.CofanMapObjFun p j` for all
@@ -444,7 +440,6 @@ def cofanMapObjComp : X.CofanMapObjFun r k :=
       rw [Set.mem_preimage, Set.mem_singleton_iff, hpqr, hi]⟩))
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 /-- Given maps `p : I → J`, `q : J → K` and `r : I → K` such that `q.comp p = r`,
 `X : GradedObject I C`, `k : K`, the cofan constructed by `cofanMapObjComp` is a colimit.
 In other words, if we have, for all `j : J` such that `hj : q j = k`,
@@ -458,7 +453,7 @@ def isColimitCofanMapObjComp :
     (fun s => Cofan.IsColimit.desc hc'
       (fun ⟨j, (hj : q j = k)⟩ => Cofan.IsColimit.desc (hc j hj)
         (fun ⟨i, (hi : p i = j)⟩ => s.inj ⟨i, by
-          simp only [Set.mem_preimage, Set.mem_singleton_iff, ← hpqr, hi, hj]⟩)))
+          simp [← hpqr, hi, hj]⟩)))
     (fun s ⟨i, (hi : r i = k)⟩ => by simp)
     (fun s m hm => by
       apply Cofan.IsColimit.hom_ext hc'
@@ -494,8 +489,8 @@ variable {X Y} in
 lemma ιMapObjOrZero_mapMap :
     X.ιMapObjOrZero p i j ≫ mapMap φ p j = φ i ≫ Y.ιMapObjOrZero p i j := by
   by_cases h : p i = j
-  · simp only [ιMapObjOrZero_eq _ _ _ _ h, ι_mapMap]
-  · simp only [ιMapObjOrZero_eq_zero _ _ _ _ h, zero_comp, comp_zero]
+  · simp [ιMapObjOrZero_eq _ _ _ _ h]
+  · simp [ιMapObjOrZero_eq_zero _ _ _ _ h]
 
 end GradedObject
 

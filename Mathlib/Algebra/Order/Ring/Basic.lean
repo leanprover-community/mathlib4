@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Ring.Parity
-public import Mathlib.Tactic.Bound.Attribute
 
 /-!
 # Basic lemmas about ordered rings
@@ -41,7 +40,7 @@ variable [Semiring R] [PartialOrder R] [IsOrderedRing R] {a b x y : R} {n : ℕ}
 theorem pow_add_pow_le (hx : 0 ≤ x) (hy : 0 ≤ y) (hn : n ≠ 0) : x ^ n + y ^ n ≤ (x + y) ^ n := by
   rcases Nat.exists_eq_add_one_of_ne_zero hn with ⟨k, rfl⟩
   induction k with
-  | zero => simp only [zero_add, pow_one, le_refl]
+  | zero => simp
   | succ k ih =>
     let n := k.succ
     have h1 := add_nonneg (mul_nonneg hx (pow_nonneg hy n)) (mul_nonneg hy (pow_nonneg hx n))
@@ -61,10 +60,18 @@ attribute [bound] pow_le_one₀ one_le_pow₀
 
 lemma pow_add_pow_le' (ha : 0 ≤ a) (hb : 0 ≤ b) : a ^ n + b ^ n ≤ 2 * (a + b) ^ n := by
   rw [two_mul]
-  gcongr <;> try assumption
+  gcongr
   exacts [le_add_of_nonneg_right hb, le_add_of_nonneg_left ha]
 
 end OrderedSemiring
+
+lemma Even.pow_le_pow_of_nonpos [Ring R] [PartialOrder R] [IsOrderedRing R] {n : ℕ}
+    (hn : Even n) {a b : R} (hb : b ≤ 0) (hab : a ≤ b) : b ^ n ≤ a ^ n := by
+  simpa [hn.neg_pow] using pow_le_pow_left₀ (neg_nonneg.mpr hb) (neg_le_neg hab) n
+
+lemma Even.pow_lt_pow_of_nonpos [Ring R] [PartialOrder R] [IsStrictOrderedRing R] {n : ℕ}
+    (hn : Even n) {a b : R} (hb : b ≤ 0) (hab : a < b) (hn₀ : n ≠ 0) : b ^ n < a ^ n := by
+  simpa [hn.neg_pow] using pow_lt_pow_left₀ (neg_lt_neg hab) (neg_nonneg.mpr hb) hn₀
 
 section StrictOrderedRing
 variable [Ring R] [PartialOrder R] [IsStrictOrderedRing R] {a : R}
@@ -101,10 +108,11 @@ variable [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] {a b : R} {m n : �
 def IsNonarchimedean {α : Type*} [Add α] (f : α → R) : Prop := ∀ a b : α, f (a + b) ≤ f a ⊔ f b
 
 /-!
-### Lemmas for canonically linear ordered semirings or linear ordered rings
+## Lemmas for canonically linear ordered semirings or linear ordered rings
 
 The slightly unusual typeclass assumptions `[IsStrictOrderedRing R] [ExistsAddOfLE R]` cover two
 more familiar settings:
+
 * linearly ordered rings, e.g. `ℤ`, `ℚ` or `ℝ`
 * canonically ordered semirings, e.g. `ℕ`, `ℚ≥0` or `ℝ≥0`
 -/

@@ -6,9 +6,9 @@ Authors: David Loeffler
 module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Normed.Order.Lattice
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.NumberTheory.Harmonic.Defs
+
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The Euler-Mascheroni constant `γ`
@@ -62,7 +62,7 @@ lemma strictMono_eulerMascheroniSeq : StrictMono eulerMascheroniSeq := by
   refine (log_lt_sub_one_of_pos ?_ (ne_of_gt <| lt_add_of_pos_right _ ?_)).trans_le (le_of_eq ?_)
   · positivity
   · positivity
-  · simp only [add_sub_cancel_left]
+  · simp
 
 lemma one_half_lt_eulerMascheroniSeq_six : 1 / 2 < eulerMascheroniSeq 6 := by
   have : eulerMascheroniSeq 6 = 49 / 20 - log 7 := by
@@ -127,6 +127,7 @@ lemma eulerMascheroniSeq_lt_eulerMascheroniSeq' (m n : ℕ) :
 end UpperSequence
 
 /-- The Euler-Mascheroni constant `γ`. -/
+@[oeis A001620 "decimal expansion"]
 noncomputable def eulerMascheroniConstant : ℝ := limUnder atTop eulerMascheroniSeq
 
 lemma tendsto_eulerMascheroniSeq :

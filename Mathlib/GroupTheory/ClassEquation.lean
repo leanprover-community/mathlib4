@@ -7,9 +7,10 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.Group.ConjFinite
-public import Mathlib.Algebra.Group.Subgroup.Finite
 public import Mathlib.Data.Set.Card
 public import Mathlib.GroupTheory.Subgroup.Center
+
+import Mathlib.Algebra.Group.Subgroup.Finite
 
 /-!
 # Class Equation
@@ -18,10 +19,9 @@ This file establishes the class equation for finite groups.
 
 ## Main statements
 
-* `Group.card_center_add_sum_card_noncenter_eq_card`: The **class equation** for finite groups.
+* `Group.card_center_add_sum_card_noncenter_eq_card`: The *class equation* for finite groups.
   The cardinality of a group is equal to the size of its center plus the sum of the size of all its
   nontrivial conjugacy classes. Also `Group.nat_card_center_add_sum_card_noncenter_eq_card`.
-
 -/
 
 public section
@@ -45,7 +45,7 @@ theorem Group.sum_card_conj_classes_eq_card [Finite G] :
   simp [← sum_conjClasses_card_eq_card, finsum_eq_sum_of_fintype]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **class equation** for finite groups. The cardinality of a group is equal to the size
+/-- The *class equation* for finite groups. The cardinality of a group is equal to the size
 of its center plus the sum of the size of all its nontrivial conjugacy classes. -/
 theorem Group.nat_card_center_add_sum_card_noncenter_eq_card [Finite G] :
     Nat.card (Subgroup.center G) + ∑ᶠ x ∈ noncenter G, Nat.card x.carrier = Nat.card G := by
@@ -56,7 +56,7 @@ theorem Group.nat_card_center_add_sum_card_noncenter_eq_card [Finite G] :
   simp only [Nat.card_eq_fintype_card, Set.toFinset_card]
   congr 1
   swap
-  · convert! finsum_cond_eq_sum_of_cond_iff _ _
+  · convert finsum_cond_eq_sum_of_cond_iff _ _
     simp [Set.mem_toFinset]
   calc
     Fintype.card (Subgroup.center G) = Fintype.card ((noncenter G)ᶜ : Set _) :=
@@ -76,7 +76,7 @@ theorem Group.card_center_add_sum_card_noncenter_eq_card (G) [Group G]
     [∀ x : ConjClasses G, Fintype x.carrier] [Fintype G] [Fintype <| Subgroup.center G]
     [Fintype <| noncenter G] : Fintype.card (Subgroup.center G) +
     ∑ x ∈ (noncenter G).toFinset, x.carrier.toFinset.card = Fintype.card G := by
-  convert! Group.nat_card_center_add_sum_card_noncenter_eq_card G using 2
+  convert Group.nat_card_center_add_sum_card_noncenter_eq_card G using 2
   · simp
   · rw [← finsum_set_coe_eq_finsum_mem (noncenter G), finsum_eq_sum_of_fintype,
       ← Finset.sum_set_coe]

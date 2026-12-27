@@ -6,9 +6,7 @@ Authors: Damiano Testa
 module
 
 public import Mathlib.Algebra.Group.Basic
-public import Mathlib.Algebra.Group.Commute.Defs
 public import Mathlib.Algebra.Group.Units.Defs
-public import Mathlib.Algebra.Regular.Defs
 
 /-!
 # Regular elements
@@ -36,12 +34,12 @@ variable [Mul R]
 
 @[to_additive] theorem IsLeftRegular.right_of_commute {a : R}
     (ca : ∀ b, Commute a b) (h : IsLeftRegular a) : IsRightRegular a :=
-  fun x y xy => h <| (ca x).trans <| xy.trans <| (ca y).symm
+  fun x y xy => h <| (ca x).trans <| xy.trans (ca y).symm
 
 @[to_additive] theorem IsRightRegular.left_of_commute {a : R}
     (ca : ∀ b, Commute a b) (h : IsRightRegular a) : IsLeftRegular a := by
   simp only [@Commute.symm_iff R _ a] at ca
-  exact fun x y xy => h <| (ca x).trans <| xy.trans <| (ca y).symm
+  exact fun x y xy => h <| (ca x).trans <| xy.trans (ca y).symm
 
 @[to_additive] theorem Commute.isRightRegular_iff {a : R} (ca : ∀ b, Commute a b) :
     IsRightRegular a ↔ IsLeftRegular a :=
@@ -132,7 +130,6 @@ theorem IsRegular.and_of_mul_of_mul (ab : IsRegular (a * b)) (ba : IsRegular (b 
 
 end Semigroup
 
-
 section MulOneClass
 
 variable [MulOneClass R]
@@ -195,7 +192,7 @@ theorem IsUnit.isRegular (ua : IsUnit a) : IsRegular a := by
 /-- Any power of a left-regular element is left-regular. -/
 @[to_additive]
 lemma IsLeftRegular.pow (n : ℕ) (rla : IsLeftRegular a) : IsLeftRegular (a ^ n) := by
-  simp only [IsLeftRegular, ← mul_left_iterate, rla.iterate n]
+  simp [IsLeftRegular, ← mul_left_iterate, rla.iterate n]
 
 /-- Any power of a right-regular element is right-regular. -/
 @[to_additive]

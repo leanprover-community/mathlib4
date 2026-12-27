@@ -5,9 +5,8 @@ Authors: Jordan Brown, Thomas Browning, Patrick Lutz
 -/
 module
 
-public import Mathlib.Algebra.Group.Commutator
-public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+public import Mathlib.GroupTheory.Subgroup.Centralizer
 
 /-!
 # Commutators of Subgroups
@@ -97,7 +96,7 @@ theorem Commute.commutatorElement_pow_right {a b : G} (h : Commute b ⁅a, b⁆)
     ⁅a, b⁆ ^ n = ⁅a, b ^ n⁆ := by
   induction n with
   | zero => simp
-  | succ n ih => rw [pow_succ', pow_succ', commutatorElement_mul_right_eq_mul_conj, ←ih,
+  | succ n ih => rw [pow_succ', pow_succ', commutatorElement_mul_right_eq_mul_conj, ← ih,
         (h.pow_right n).right_comm, mul_inv_cancel_right]
 
 @[to_additive]
@@ -108,26 +107,26 @@ theorem commutatorElement_inv_left (a b : G) : ⁅a⁻¹, b⁆ = a⁻¹ * ⁅b, 
 theorem commutatorElement_inv_right (a b : G) : ⁅a, b⁻¹⁆ = b⁻¹ * ⁅b, a⁆ * b := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_left_commutatorElement_mul (a b c : G) :
     a * ⁅⁅a⁻¹, b⁆, c⁆ * a⁻¹ * c * ⁅⁅c⁻¹, a⁆, b⁆ * c⁻¹ * b * ⁅⁅b⁻¹, c⁆, a⁆ * b⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem conj_commutatorElement_right_commutatorElement_mul (a b c : G) :
     b * ⁅a, ⁅b⁻¹, c⁆⁆ * b⁻¹ * c * ⁅b, ⁅c⁻¹, a⁆⁆ * c⁻¹ * a * ⁅c, ⁅a⁻¹, b⁆⁆ * a⁻¹ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_commutatorElement_conj_mul (a b c : G) :
     ⁅⁅a, b⁆, b * c * b⁻¹⁆ * ⁅⁅b, c⁆, c * a * c⁻¹⁆ * ⁅⁅c, a⁆, a * b * a⁻¹⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
 
-/-- **The Hall-Witt identity** -/
-@[to_additive /-- **The Hall-Witt identity** -/]
+/-- *The Hall-Witt identity* -/
+@[to_additive /-- *The Hall-Witt identity* -/]
 theorem commutatorElement_conj_commutatorElement_mul (a b c : G) :
     ⁅a * b * a⁻¹, ⁅c, a⁆⁆ * ⁅c * a * c⁻¹, ⁅b, c⁆⁆ * ⁅b * c * b⁻¹, ⁅a, b⁆⁆ = 1 := by
   simp [mul_assoc, commutatorElement_def]
@@ -182,8 +181,8 @@ theorem commutator_eq_bot_iff_le_centralizer : ⁅H₁, H₂⁆ = ⊥ ↔ H₁ �
     forall_congr' fun _hp => forall_congr' fun q => forall_congr' fun hq => ?_
   rw [mem_bot, commutatorElement_eq_one_iff_mul_comm, eq_comm]
 
-/-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/
-@[to_additive /-- **The Three Subgroups Lemma** (via the Hall-Witt identity) -/]
+/-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/
+@[to_additive /-- *The Three Subgroups Lemma* (via the Hall-Witt identity) -/]
 theorem commutator_commutator_eq_bot_of_rotate (h1 : ⁅⁅H₂, H₃⁆, H₁⁆ = ⊥) (h2 : ⁅⁅H₃, H₁⁆, H₂⁆ = ⊥) :
     ⁅⁅H₁, H₂⁆, H₃⁆ = ⊥ := by
   simp_rw [commutator_eq_bot_iff_le_centralizer, commutator_le,
@@ -305,7 +304,7 @@ theorem commutator_le_of_le (h₁ : K₁ ≤ K) (h₂ : K₂ ≤ K) : ⁅K₁, K
 @[to_additive]
 theorem normalizer_commutator_ge_left : H₁ ≤ normalizer (⁅H₁, H₂⁆ : Subgroup G) := by
   apply le_normalizer_closure_iff.mpr
-  rintro g hg _ ⟨g₁, hg₁, g₂, hg₂, rfl⟩
+  rintro g hg - ⟨g₁, hg₁, g₂, hg₂, rfl⟩
   apply (mul_mem_cancel_right <| commutator_mem_commutator hg hg₂).mp
   rw [← commutatorElement_mul_left_eq_conj_mul g g₁ g₂]
   exact commutator_mem_commutator (mul_mem hg hg₁) hg₂
@@ -326,7 +325,7 @@ theorem map_commutator (f : G →* G') : map f ⁅H₁, H₂⁆ = ⁅map f H₁,
   constructor
   · intro p hp q hq
     exact commutator_mem_commutator (mem_map_of_mem _ hp) (mem_map_of_mem _ hq)
-  · rintro _ ⟨p, hp, rfl⟩ _ ⟨q, hq, rfl⟩
+  · rintro - ⟨p, hp, rfl⟩ - ⟨q, hq, rfl⟩
     rw [← map_commutatorElement]
     exact mem_map_of_mem _ (commutator_mem_commutator hp hq)
 
@@ -391,13 +390,15 @@ theorem commutator_prod_prod (K₁ K₂ : Subgroup G') :
     rintro ⟨p₁, p₂⟩ ⟨hp₁, hp₂⟩ ⟨q₁, q₂⟩ ⟨hq₁, hq₂⟩
     exact ⟨commutator_mem_commutator hp₁ hq₁, commutator_mem_commutator hp₂ hq₂⟩
   · rw [prod_le_iff]
-    constructor <;>
-      · rw [map_commutator]
-        apply commutator_mono <;>
-          simp [le_prod_iff, map_map, MonoidHom.fst_comp_inl, MonoidHom.snd_comp_inl,
-            MonoidHom.fst_comp_inr, MonoidHom.snd_comp_inr]
+    constructor
+    all_goals
+      rw [map_commutator]
+      apply commutator_mono <;>
+        simp [le_prod_iff, map_map, MonoidHom.fst_comp_inl, MonoidHom.snd_comp_inl,
+          MonoidHom.fst_comp_inr, MonoidHom.snd_comp_inr]
 
-/-- The commutator of direct product is contained in the direct product of the commutators.
+/--
+The commutator of direct product is contained in the direct product of the commutators.
 
 See `commutator_pi_pi_of_finite` for equality given `Fintype η`.
 -/
@@ -510,15 +511,18 @@ lemma mem_commutatorSet_of_isConj_sq {g : G} (hg : IsConj g (g ^ 2)) : g ∈ com
   obtain ⟨h, hg⟩ := hg
   use h, g
   rw [commutatorElement_def, hg]
-  simp only [IsUnit.mul_inv_cancel_right, Units.isUnit, mul_inv_eq_iff_eq_mul, pow_two]
+  simp [pow_two]
 
+variable {G} in
 @[to_additive]
-lemma map_commutator_eq {H : Type*} [Group H] (f : G →* H) :
-    (commutator G).map f = ⁅f.range, f.range⁆ := by
-  rw [_root_.commutator_def, Subgroup.map_commutator]
-  apply congr_arg₂ <;>
-  · rw [Subgroup.map_eq_range_iff]
-    rw [codisjoint_iff, top_sup_eq]
+lemma map_commutator_eq (f : G →* G') : (commutator G).map f = ⁅f.range, f.range⁆ := by
+  rw [commutator_def, map_commutator, map_top]
+
+variable {G} in
+@[to_additive]
+theorem map_commutator_of_surjective {f : G →* G'} (hf : Function.Surjective f) :
+    (commutator G).map f = commutator G' := by
+  rw [map_commutator_eq, f.range_eq_top_of_surjective hf, commutator_def]
 
 section commutatorRepresentatives
 
@@ -529,7 +533,7 @@ open Subgroup
 -- Note: `Set` has no computational content, but Lean still attempts to compile it.
 -- See https://github.com/leanprover/lean4/issues/14084.
 noncomputable def commutatorRepresentatives : Set (G × G) :=
-  Set.range fun g : commutatorSet G => (g.2.choose, g.2.choose_spec.choose)
+  Set.range fun g : commutatorSet G => (g.property.choose, g.property.choose_spec.choose)
 
 /-- Subgroup generated by representatives `g₁ g₂ : G` of commutators `⁅g₁, g₂⁆ ∈ G`. -/
 @[to_additive /-- Additive subgroup generated by representatives `g₁ g₂ : G` of additive
@@ -559,21 +563,11 @@ variable {G}
 @[to_additive]
 theorem Subgroup.Normal.quotient_commutative_iff_commutator_le {N : Subgroup G} [N.Normal] :
     IsMulCommutative (G ⧸ N) ↔ _root_.commutator G ≤ N := by
-  refine ⟨fun hcomm ↦ ?_, fun hGN ↦ ⟨⟨fun x' y' ↦ ?_⟩⟩⟩
-  · rw [commutator_eq_normalClosure, ← Subgroup.normalClosure_subset_iff]
-    rintro x ⟨p, q, rfl⟩
-    rw [SetLike.mem_coe, ← QuotientGroup.eq_one_iff, commutatorElement_def]
-    simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv]
-    rw [← commutatorElement_def, commutatorElement_eq_one_iff_mul_comm, mul_comm']
-  · obtain ⟨x, rfl⟩ := QuotientGroup.mk'_surjective N x'
-    obtain ⟨y, rfl⟩ := QuotientGroup.mk'_surjective N y'
-    rw [← commutatorElement_eq_one_iff_mul_comm, ← map_commutatorElement, QuotientGroup.mk'_apply,
-      QuotientGroup.eq_one_iff]
-    apply hGN
-    rw [commutator_eq_closure]
-    exact Subgroup.subset_closure (commutator_mem_commutatorSet x y)
+  rw [← commutator_eq_bot_iff, ← map_commutator_of_surjective (QuotientGroup.mk'_surjective N),
+    map_eq_bot_iff, QuotientGroup.ker_mk']
 
 open IsMulCommutative in
+@[to_additive]
 instance : IsMulCommutative (G ⧸ _root_.commutator G) :=
   Subgroup.Normal.quotient_commutative_iff_commutator_le.mpr le_rfl
 
@@ -582,17 +576,7 @@ instance : IsMulCommutative (G ⧸ _root_.commutator G) :=
 @[to_additive /-- If `N` is a normal additive subgroup of `G` and `H` a commutative additive
 subgroup such that `H ⊔ N = ⊤`, then `N` contains `addCommutator G`. -/]
 theorem Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top {N : Subgroup G} [N.Normal]
-    {H : Subgroup G} (hHN : N ⊔ H = ⊤) (hH : IsMulCommutative H) : _root_.commutator G ≤ N := by
-  -- It is enough to prove that Q = G ⧸ N is commutative
-  apply quotient_commutative_iff_commutator_le.mp
-  -- Q is a quotient of H
-  let φ : H →ₙ* G ⧸ N := MonoidHom.comp (QuotientGroup.mk' N) (Subgroup.subtype H)
-  -- It is enough to prove that φ is surjective
-  apply Function.Surjective.isMulCommutative (f := φ) _ hH
-  -- We have to prove that `MonoidHom.range φ = ⊤`
-  have : Subgroup.map (QuotientGroup.mk' N) ⊤ = ⊤ := by
-    rw [Subgroup.map_top, MonoidHom.range_eq_top]
-    exact QuotientGroup.mk'_surjective N
-  rw [MulHom.coe_coe, ← MonoidHom.range_eq_top, MonoidHom.range_eq_map, ← Subgroup.map_map, ← this,
-    Subgroup.map_eq_map_iff, QuotientGroup.ker_mk', sup_comm, ← hHN, Subgroup.map_top]
-  simp
+    {H : Subgroup G} (hHN : N ⊔ H = ⊤) [IsMulCommutative H] : _root_.commutator G ≤ N := by
+  rw [← QuotientGroup.ker_mk' N, ← map_eq_bot_iff, _root_.commutator_def, ← hHN, map_commutator,
+    commutator_self_eq_bot_iff, map_sup, QuotientGroup.map_mk'_self, bot_sup_eq]
+  infer_instance

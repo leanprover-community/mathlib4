@@ -14,9 +14,7 @@ public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 
 public section
 
-noncomputable section
-
-open Polynomial
+open AddMonoidAlgebra Polynomial
 
 namespace Polynomial
 

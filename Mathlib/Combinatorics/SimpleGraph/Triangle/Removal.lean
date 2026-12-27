@@ -5,11 +5,12 @@ Authors: Yaël Dillies, Bhavik Mehta
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma
 public import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Triangle.Counting
-public import Mathlib.Data.Finset.CastCard
+
+import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+import Mathlib.Combinatorics.SimpleGraph.Triangle.Counting
+import Mathlib.Data.Finset.CastCard
 
 /-!
 # Triangle removal lemma
@@ -18,7 +19,7 @@ In this file, we prove the triangle removal lemma.
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
@@ -30,14 +31,16 @@ variable {α : Type*} [DecidableEq α] [Fintype α] {G : SimpleGraph α} [Decida
 
 namespace SimpleGraph
 
-/-- An explicit form for the constant in the triangle removal lemma.
+/--
+An explicit form for the constant in the triangle removal lemma.
 
 Note that this depends on `SzemerediRegularity.bound`, which is a tower-type exponential. This means
 `triangleRemovalBound` is in practice absolutely tiny.
 
 This definition is meant to be used for small values of `ε`, and in particular is junk for values
 of `ε` greater than or equal to `1`. The junk value is chosen to be positive, so that
-`0 < ε → 0 < triangleRemovalBound ε` regardless of whether `ε < 1` or not. -/
+`0 < ε → 0 < triangleRemovalBound ε` regardless of whether `ε < 1` or not.
+-/
 noncomputable def triangleRemovalBound (ε : ℝ) : ℝ :=
   min (2 * ⌈4 / ε⌉₊ ^ 3)⁻¹ ((1 - min 1 ε / 4) * (ε / (16 * bound (ε / 8) ⌈4 / ε⌉₊)) ^ 3)
 
@@ -131,7 +134,7 @@ lemma regularityReduced_edges_card_aux [Nonempty α] (hε : 0 < ε) (hP : P.IsEq
       · exact hP.card_interedges_sparsePairs_le (G := G) (ε := ε / 4) (by positivity)
     _ = 2 * ε * (card α ^ 2 : ℕ) := by norm_cast; ring
 
-/-- **Triangle Removal Lemma**. If not all triangles can be removed by removing few edges (on the
+/-- *Triangle Removal Lemma*. If not all triangles can be removed by removing few edges (on the
 order of `(card α)^2`), then there were many triangles to start with (on the order of
 `(card α)^3`). -/
 lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
@@ -156,7 +159,7 @@ lemma FarFromTriangleFree.le_card_cliqueFinset (hG : G.FarFromTriangleFree ε) :
   obtain ⟨t, ht⟩ := hG.cliqueFinset_nonempty' regularityReduced_le k
   exact triangle_removal_aux hε hG.lt_one.le hP₁ hP₃ ht
 
-/-- **Triangle Removal Lemma**. If there are not too many triangles (on the order of `(card α)^3`)
+/-- *Triangle Removal Lemma*. If there are not too many triangles (on the order of `(card α)^3`)
 then they can all be removed by removing a few edges (on the order of `(card α)^2`). -/
 lemma triangle_removal (hG : #(G.cliqueFinset 3) < triangleRemovalBound ε * card α ^ 3) :
     ∃ G' ≤ G, ∃ _ : DecidableRel G'.Adj,
@@ -171,10 +174,12 @@ end SimpleGraph
 namespace Mathlib.Meta.Positivity
 open Lean.Meta Qq SimpleGraph
 
-/-- Extension for the `positivity` tactic: `SimpleGraph.triangleRemovalBound ε` is positive
+/--
+Extension for the `positivity` tactic: `SimpleGraph.triangleRemovalBound ε` is positive
 if `ε` is.
 
-This exploits the positivity of the junk value of `triangleRemovalBound ε` for `ε ≥ 1`. -/
+This exploits the positivity of the junk value of `triangleRemovalBound ε` for `ε ≥ 1`.
+-/
 @[positivity triangleRemovalBound _]
 meta def evalTriangleRemovalBound : PositivityExt where eval {u α} _zα pα? e :=
   match pα? with | none => pure .none | some _ => do

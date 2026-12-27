@@ -44,7 +44,7 @@ variable
 
 variable (f x) in
 /--
-A function is **meromorphic in normal form** at `x` if it vanishes around `x` or if it can locally
+A function is *meromorphic in normal form* at `x` if it vanishes around `x` or if it can locally
 be written as `fun z ↦ (z - x) ^ n • g` where `g` is analytic and does not vanish at `x`.
 -/
 @[fun_prop]
@@ -112,8 +112,29 @@ theorem meromorphicNFAt_iff_analyticAt_or :
   rw [meromorphicNFAt_iff_analyticAt_or] at hf
   rcases hf with h | h
   · exact h.meromorphicAt
-  · obtain ⟨hf, _⟩ := h
+  · obtain ⟨hf, -⟩ := h
     exact hf
+
+open Asymptotics in
+lemma MeromorphicNFAt.isTheta_pow_sub
+    (hf : MeromorphicNFAt f x) (hf' : meromorphicOrderAt f x ≠ ⊤) :
+    f =Θ[𝓝 x] fun z ↦ (z - x) ^ (meromorphicOrderAt f x).untop hf' := by
+  rcases id hf with h | ⟨n, g, hgan, hgne, hev⟩
+  · -- Case `f =ᶠ[𝓝 x] 0` contradicts assumptions
+    rw [ne_eq, meromorphicOrderAt_eq_top_iff] at hf'
+    exact (hf' (h.filter_mono nhdsWithin_le_nhds)).elim
+  · -- Case of nat vanishing order: show order must be `(meromorphicOrderAt f x).untop hf'`
+    calc
+    f =Θ[𝓝 x] fun z ↦ (z - x) ^ n • g z := Filter.EventuallyEq.isTheta hev
+    _ =Θ[𝓝 x] fun z ↦ (z - x) ^ n • (1 : 𝕜) :=
+        (isTheta_refl _ _).smul (hgan.continuousAt.isTheta hgne)
+    _ =Θ[𝓝 x] fun z ↦ (z - x) ^ n := by simp [isTheta_refl]
+    _ =Θ[𝓝 x] fun z ↦ (z - x) ^ (meromorphicOrderAt f x).untop hf' := by
+      congr!
+      rw [Eq.comm, WithTop.untop_eq_iff, meromorphicOrderAt_congr
+        (hev.filter_mono nhdsWithin_le_nhds), meromorphicOrderAt_eq_int_iff <|
+          hf.meromorphicAt.congr <| hev.filter_mono nhdsWithin_le_nhds]
+      exact ⟨g, hgan, hgne, by simp⟩
 
 /--
 If a function is meromorphic in normal form at `x`, then it has non-negative order iff it is
@@ -123,7 +144,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_nonneg_iff_analyticAt (hf : Meromorph
     0 ≤ meromorphicOrderAt f x ↔ AnalyticAt 𝕜 f x := by
   constructor <;> intro h₂f
   · rw [meromorphicNFAt_iff_analyticAt_or] at hf
-    rcases hf with h | ⟨_, h₃f, _⟩
+    rcases hf with h | ⟨-, h₃f, -⟩
     · exact h
     · by_contra h'
       exact lt_irrefl 0 (lt_of_le_of_lt h₂f h₃f)
@@ -180,7 +201,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff (hf : MeromorphicNFAt f x
 -/
 
 /--
-**Local identity theorem**: two meromorphic functions in normal form agree in a neighborhood iff
+*Local identity theorem*: two meromorphic functions in normal form agree in a neighborhood iff
 they agree in a pointed neighborhood.
 
 See `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` for the analogous statement for
@@ -289,6 +310,7 @@ theorem meromorphicNFAt_mul_iff_left {f : 𝕜 → 𝕜} (h₁g : AnalyticAt �
 A product of meromorphic functions in normal form is in normal form if at most one of the factors
 vanishes.
 -/
+@[to_fun meromorphicNFAt_fun_prod]
 theorem meromorphicNFAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
     (h₁f : ∀ i ∈ s, MeromorphicNFAt (f i) x)
     (h₂f : Set.Subsingleton {σ ∈ s | f σ x = 0}) :
@@ -313,17 +335,6 @@ theorem meromorphicNFAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι →
   · apply Finset.analyticAt_prod _ (fun μ hμ ↦ h₃f (Finset.mem_of_mem_erase hμ) (by aesop))
   · rw [Finset.prod_apply, Finset.prod_ne_zero_iff]
     aesop
-
-/--
-A product of meromorphic functions in normal form is in normal form if at most one of the factors
-vanishes.
--/
-theorem meromorphicNFAt_fun_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
-    (h₁f : ∀ i ∈ s, MeromorphicNFAt (f i) x)
-    (h₂f : Set.Subsingleton {σ ∈ s | f σ x = 0}) :
-    MeromorphicNFAt (fun a ↦ ∏ i ∈ s, f i a) x := by
-  convert! meromorphicNFAt_prod h₁f h₂f
-  exact (Finset.prod_apply _ s f).symm
 
 /--
 A finprod of meromorphic functions in normal form is in normal form if at most one of the factors
@@ -510,7 +521,7 @@ theorem meromorphicNFAt_toMeromorphicNFAt :
       simp only [toMeromorphicNFAt, hf, ↓reduceDIte, ← hn, WithTop.coe_zero,
         WithTop.coe_eq_zero, ne_eq, Function.update_self, sub_self]
       split_ifs with h₃f
-      · obtain ⟨h₁G, _, h₃G⟩ :=
+      · obtain ⟨h₁G, -, h₃G⟩ :=
           Classical.choose_spec ((meromorphicOrderAt_eq_int_iff hf).1 (h₃f ▸ hn.symm))
         apply Filter.EventuallyEq.eq_of_nhds
         apply (h₁G.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)).1
@@ -710,22 +721,12 @@ theorem meromorphicNFOn_mul_iff_left_of_analyticOnNhd {f g : 𝕜 → 𝕜} (h�
 A product of meromorphic functions in normal form is in normal form if at most one of the factors
 vanishes.
 -/
+@[to_fun meromorphicNFOn_fun_prod]
 theorem meromorphicNFOn_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
     (h₁f : ∀ i ∈ s, MeromorphicNFOn (f i) U)
     (h₂f : ∀ x ∈ U, Set.Subsingleton {σ ∈ s | f σ x = 0}) :
     MeromorphicNFOn (∏ i ∈ s, f i) U :=
   fun x hx ↦ meromorphicNFAt_prod (h₁f · · hx) (h₂f x hx)
-
-/--
-A product of meromorphic functions in normal form is in normal form if at most one of the factors
-vanishes.
--/
-theorem meromorphicNFOn_fun_prod {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜}
-    (h₁f : ∀ i ∈ s, MeromorphicNFOn (f i) U)
-    (h₂f : ∀ x ∈ U, Set.Subsingleton {σ ∈ s | f σ x = 0}) :
-    MeromorphicNFOn (fun x ↦ ∏ i ∈ s, f i x) U := by
-  convert! meromorphicNFOn_prod h₁f h₂f
-  exact (Finset.prod_apply _ s f).symm
 
 /--
 A finprod of meromorphic functions in normal form is in normal form if at most one of the factors
@@ -749,15 +750,11 @@ theorem MeromorphicNFOn.zpow {f : 𝕜 → 𝕜} {n : ℤ} {U : Set 𝕜} (hf : 
     MeromorphicNFOn (f ^ n) U := fun _ hz ↦ (hf hz).zpow
 
 /-- A function to 𝕜 is meromorphic in normal form on `U` iff its inverse is. -/
+@[to_fun meromorphicNFOn_fun_inv]
 theorem meromorphicNFOn_inv {f : 𝕜 → 𝕜} :
     MeromorphicNFOn f⁻¹ U ↔ MeromorphicNFOn f U where
   mp h _ hx := meromorphicNFAt_inv.1 (h hx)
   mpr h _ hx := meromorphicNFAt_inv.2 (h hx)
-
-/-- A function to 𝕜 is meromorphic in normal form on `U` iff its inverse is. -/
-theorem meromorphicNFOn_fun_inv {f : 𝕜 → 𝕜} :
-    MeromorphicNFOn (fun x ↦ (f x)⁻¹) U ↔ MeromorphicNFOn f U :=
-  meromorphicNFOn_inv
 
 /-- `MeromorphicNFOn` is invariant under translation. -/
 @[to_fun meromorphicNFOn_fun_comp_add_const_iff_meromorphicNFOn]

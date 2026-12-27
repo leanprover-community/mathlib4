@@ -5,8 +5,8 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Order.Monotone.Odd
 public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Order.Monotone.Odd
 public import Mathlib.Tactic.FieldSimp
 
 /-!
@@ -20,7 +20,6 @@ In this file we provide an order isomorphism `orderIsoIooNegOneOne` between the 
 
 open Set
 
-set_option backward.isDefEq.respectTransparency false in
 /-- In a linear ordered field, the whole field is order isomorphic to the open interval `(-1, 1)`.
 We consider the actual implementation to be a "black box", so it is irreducible.
 -/
@@ -35,10 +34,10 @@ def orderIsoIooNegOneOne (k : Type*) [Field k] [LinearOrder k] [IsStrictOrderedR
       _ < 1 := (div_lt_one H).2 (lt_one_add _)
   · refine (strictMono_of_odd_strictMonoOn_nonneg ?_ ?_).codRestrict _
     · intro x
-      simp only [abs_neg, neg_div]
+      simp [neg_div]
     · rintro x (hx : 0 ≤ x) y (hy : 0 ≤ y) hxy
       simp [abs_of_nonneg, mul_add, mul_comm x y, div_lt_div_iff₀, hx.trans_lt (lt_one_add _),
         hy.trans_lt (lt_one_add _), *]
   · refine fun x ↦ Subtype.ext ?_
-    have : 0 < 1 - |(x : k)| := sub_pos.2 (abs_lt.2 x.2)
+    have : 0 < 1 - |(x : k)| := sub_pos.2 (abs_lt.2 x.property)
     simp [field, abs_div, abs_of_pos this]

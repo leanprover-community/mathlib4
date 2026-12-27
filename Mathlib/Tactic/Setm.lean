@@ -44,10 +44,12 @@ structure SetMReplaceState where
 
 abbrev SetMReplaceM := StateT SetMReplaceState TermElabM
 
-/-- Traverse all synthetic holes, creating local declarations for them.
+/--
+Traverse all synthetic holes, creating local declarations for them.
 
 A synthetic hole of the form `?n` leads to a local declaration of the form `n := ?m.1`, with the
-new metavariable natural and recorded in the state. -/
+new metavariable natural and recorded in the state.
+-/
 def replaceWithLDecls (stx : Syntax) : SetMReplaceM Syntax :=
   stx.replaceM fun stx ↦ do
     let fvar ←
@@ -102,7 +104,7 @@ complicated subexpression appearing in the goal or a hypothesis.
   `loc`.
 
 Examples:
-```lean
+```code lean
 example : ∃ n, n = 2 ^ 10 - 1 := by
   setm ∃ _, _ = ?a
   /-
@@ -113,7 +115,7 @@ example : ∃ n, n = 2 ^ 10 - 1 := by
 ```
 
 `using h` matches against `h` instead of the goal:
-```lean
+```code lean
 example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h
   /-
@@ -125,7 +127,7 @@ example (h : 1 + 2 = 3) : ∃ n, n = 2 := by
 ```
 
 `at h₂` rewrites `h₂` so that it uses `a`:
-```lean
+```code lean
 example (h₁ : 1 + 2 = 3) (h₂ : 2 + 2 = 4) : ∃ n, n = 2 := by
   setm _ + ?a = _ using h₁ at h₂
   /-

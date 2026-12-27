@@ -5,8 +5,9 @@ Authors: Johannes Hölzl, Mario Carneiro, Patrick Massot, Yury Kudryashov, Rémy
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Basic
 public import Mathlib.Order.Hom.Set
+
+import Mathlib.Order.Interval.Set.Basic
 
 /-!
 # Lemmas about images of intervals under order isomorphisms.

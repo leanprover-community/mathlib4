@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.TensorProduct.Map
 
 /-!
 # Associators and unitors for tensor products of modules over a commutative ring.
-
 -/
 
 @[expose] public section
@@ -172,7 +171,7 @@ lemma map_map_comp_assoc_eq (f : M →ₗ[R] Q) (g : N →ₗ[R] S) (h : P →�
 lemma map_map_assoc (f : M →ₗ[R] Q) (g : N →ₗ[R] S) (h : P →ₗ[R] T) (x : M ⊗[R] N ⊗[R] P) :
     map f (map g h) (TensorProduct.assoc R M N P x) =
       TensorProduct.assoc R Q S T (map (map f g) h x) :=
-  DFunLike.congr_fun (map_map_comp_assoc_eq _ _ _) _
+  congr($(map_map_comp_assoc_eq _ _ _) _)
 
 /-- Given linear maps `f : M → Q`, `g : N → S`, and `h : P → T`, if we identify `M ⊗ (N ⊗ P)`
 with `(M ⊗ N) ⊗ P` and `Q ⊗ (S ⊗ T)` with `(Q ⊗ S) ⊗ T`, then this lemma states that
@@ -185,7 +184,7 @@ lemma map_map_comp_assoc_symm_eq (f : M →ₗ[R] Q) (g : N →ₗ[R] S) (h : P 
 lemma map_map_assoc_symm (f : M →ₗ[R] Q) (g : N →ₗ[R] S) (h : P →ₗ[R] T) (x : M ⊗[R] (N ⊗[R] P)) :
     map (map f g) h ((TensorProduct.assoc R M N P).symm x) =
       (TensorProduct.assoc R Q S T).symm (map f (map g h) x) :=
-  DFunLike.congr_fun (map_map_comp_assoc_symm_eq _ _ _) _
+  congr($(map_map_comp_assoc_symm_eq _ _ _) _)
 
 lemma assoc_tensor :
     TensorProduct.assoc R (M ⊗[R] N) Q S = .rTensor S (TensorProduct.assoc R M N Q) ≪≫ₗ
@@ -263,7 +262,8 @@ lemma rightComm_def : rightComm R M N P =
 
 variable (M N P Q)
 
-/-- This special case is worth defining explicitly since it is useful for defining multiplication
+/--
+This special case is worth defining explicitly since it is useful for defining multiplication
 on tensor products of modules carrying multiplications (e.g., associative rings, Lie rings, ...).
 
 E.g., suppose `M = P` and `N = Q` and that `M` and `N` carry bilinear multiplications:
@@ -272,7 +272,8 @@ combined with this definition, yields a bilinear multiplication on `M ⊗ N`:
 `(M ⊗ N) ⊗ (M ⊗ N) → M ⊗ N`. In particular we could use this to define the multiplication in
 the `TensorProduct.semiring` instance (currently defined "by hand" using `TensorProduct.mul`).
 
-See also `mul_mul_mul_comm`. -/
+See also `mul_mul_mul_comm`.
+-/
 def tensorTensorTensorComm : M ⊗[R] N ⊗[R] (P ⊗[R] Q) ≃ₗ[R] M ⊗[R] P ⊗[R] (N ⊗[R] Q) :=
   (TensorProduct.assoc R (M ⊗[R] N) P Q).symm
     ≪≫ₗ congr (TensorProduct.rightComm R M N P) (.refl R Q)
@@ -304,7 +305,8 @@ theorem tensorTensorTensorComm_comp_map {V W : Type*}
 
 variable (M N P Q)
 
-/-- This special case is useful for describing the interplay between `dualTensorHomEquiv` and
+/--
+This special case is useful for describing the interplay between `dualTensorHomEquiv` and
 composition of linear maps.
 
 E.g., composition of linear maps gives a map `(M → N) ⊗ (N → P) → (M → P)`, and applying
