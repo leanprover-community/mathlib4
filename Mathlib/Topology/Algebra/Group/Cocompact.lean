@@ -50,7 +50,7 @@ variable (H : Subgroup G)
 compact set `C`. -/
 @[to_additive /-- In a weakly locally compact additive group, a cocompact subgroup `H` satisfies
 `C + H = G` for some compact set `C`. -/]
-theorem exists_isCompact_mul_eq_univ_of_isCocompact [SeparatelyContinuousMul G]
+theorem IsCocompact.exists_isCompact_mul_eq_univ [SeparatelyContinuousMul G]
     [WeaklyLocallyCompactSpace G] [H.IsCocompact] :
     ∃ C : Set G, IsCompact C ∧ C * (H : Set G) = Set.univ := by
   obtain ⟨C, hC, hCH⟩ := (QuotientGroup.isOpenMap_coe (N := H)).exists_isCompact_image_eq_univ
@@ -63,7 +63,7 @@ theorem exists_isCompact_mul_eq_univ_of_isCocompact [SeparatelyContinuousMul G]
 theorem isCocompact_iff_exists_isCompact_mul_eq_univ [SeparatelyContinuousMul G]
     [WeaklyLocallyCompactSpace G] :
     H.IsCocompact ↔ ∃ C : Set G, IsCompact C ∧ C * (H : Set G) = Set.univ :=
-  ⟨fun _ ↦ H.exists_isCompact_mul_eq_univ_of_isCocompact,
+  ⟨fun h ↦ h.exists_isCompact_mul_eq_univ,
     fun ⟨_, hC, h⟩ ↦ IsCocompact.of_isCompact_mul_eq_univ hC h⟩
 
 open QuotientGroup in
