@@ -190,7 +190,7 @@ nonrec theorem angle_add_angle_eq_pi_of_angle_eq_pi (p₁ : P) {p₂ p₃ p₄ :
   unfold angle
   exact angle_add_angle_eq_pi_of_angle_eq_pi _ h
 
-/-- **Vertical Angles Theorem**: angles opposite each other, formed by two intersecting straight
+/-- *Vertical Angles Theorem*: angles opposite each other, formed by two intersecting straight
 lines, are equal. -/
 theorem angle_eq_angle_of_angle_eq_pi_of_angle_eq_pi {p₁ p₂ p₃ p₄ p₅ : P} (hapc : ∠ p₁ p₅ p₃ = π)
     (hbpd : ∠ p₂ p₅ p₄ = π) : ∠ p₁ p₅ p₂ = ∠ p₃ p₅ p₄ := by

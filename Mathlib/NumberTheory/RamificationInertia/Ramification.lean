@@ -19,7 +19,7 @@ import Mathlib.Tactic.Continuity
 
 Given `P : Ideal S` lying over `p : Ideal R` for the ring extension `f : R →+* S`
 (assuming `P` and `p` are prime or maximal where needed),
-the **ramification index** `Ideal.ramificationIdx' p P` is the multiplicity of `P` in `map f p`.
+the *ramification index* `Ideal.ramificationIdx' p P` is the multiplicity of `P` in `map f p`.
 
 ## Implementation notes
 
