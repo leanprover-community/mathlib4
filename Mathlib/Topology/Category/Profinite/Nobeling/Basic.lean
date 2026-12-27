@@ -40,7 +40,7 @@ independent. The fact that it spans is proved directly in
 
 ## References
 
-* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4.
+* {cite "scholze2019condensed"}[P. Scholze, _Lectures on Condensed Mathematics_], Theorem 5.4
 -/
 
 @[expose] public section

@@ -40,7 +40,7 @@ change of signs in the "action" part of the Lie bracket.
 
 * {cite "chevalley_eilenberg_1948"}[C. Chevalley, S. Eilenberg, _Cohomology Theory of Lie Groups and
   Lie Algebras_]
-* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_]
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1–3_]
 -/
 
 @[expose] public section

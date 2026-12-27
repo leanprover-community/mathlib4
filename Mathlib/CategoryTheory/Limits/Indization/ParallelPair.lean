@@ -18,7 +18,7 @@ commonly presented by diagrams and natural transformations in `I ⥤ C`.
 ## References
 
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Proposition 6.1.15
-  (though our proof is more direct).
+  (though our proof is more direct)
 -/
 
 @[expose] public section

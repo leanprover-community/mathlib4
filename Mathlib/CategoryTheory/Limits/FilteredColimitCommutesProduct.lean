@@ -43,7 +43,7 @@ does the category of Ind-objects of `C`.
 ## References
 
 * {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], 3.1.10, 3.1.11,
-  3.1.12.
+  3.1.12
 -/
 
 @[expose] public section
