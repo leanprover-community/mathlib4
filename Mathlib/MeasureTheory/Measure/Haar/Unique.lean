@@ -53,7 +53,7 @@ The uniqueness readily follows.
 
 Uniqueness results for the measure of compact sets and open sets, without any regularity assumption,
 are significantly harder. They rely on the completion-regularity of the standard regular Haar
-measure. We follow McQuillan's answer at https://mathoverflow.net/questions/456670/.
+measure. We follow McQuillan's answer at {url}`https://mathoverflow.net/questions/456670/`.
 
 On second-countable groups, one can arrive to slightly different uniqueness results by using that
 the operations are measurable. In particular, one can get uniqueness assuming σ-finiteness of
@@ -434,7 +434,7 @@ scalar `haarScalarFactor μ' μ`.
 
 This is a tricky argument, typically not done in textbooks (the textbooks version all require one
 version of regularity or another). Here is a sketch, based on
-McQuillan's answer at https://mathoverflow.net/questions/456670/.
+McQuillan's answer at {url}`https://mathoverflow.net/questions/456670/`.
 
 Assume for simplicity that all measures are normalized, so that the scalar factors are all `1`.
 First, from the fact that `μ` and `μ'` integrate in the same way compactly supported functions,
