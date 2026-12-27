@@ -292,6 +292,14 @@ theorem nnDist_self_conj (z : ℂ) : nnDist z (conj z) = 2 * Real.nnabs z.im := 
 
 @[deprecated (since := "2026-11-07")] alias nndist_self_conj := nnDist_self_conj
 
+@[simp, norm_cast]
+lemma dist_ofReal_ofReal (a b : ℝ) : dist (a : ℂ) b = dist a b := by
+  simpa [dist_eq, Real.dist_eq] using norm_real (a - b)
+
+@[simp, norm_cast]
+lemma nnDist_ofReal_ofReal (a b : ℝ) : nnDist (a : ℂ) b = nnDist a b := by
+  simp [nnDist_dist, dist_ofReal_ofReal]
+
 /-! ## Cauchy sequences -/
 
 theorem isCauSeq_re (f : CauSeq ℂ (‖·‖)) : IsCauSeq abs fun n ↦ (f n).re := fun _ ε0 ↦

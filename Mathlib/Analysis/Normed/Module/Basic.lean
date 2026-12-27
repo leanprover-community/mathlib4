@@ -68,6 +68,11 @@ theorem norm_intCast_eq_abs_mul_norm_one (α) [SeminormedRing α] [NormSMulClass
     ‖(n : α)‖ = |n| * ‖(1 : α)‖ := by
   rw [← zsmul_one, norm_smul, Int.norm_eq_abs, Int.cast_abs]
 
+@[simp]
+lemma norm_intCast (α) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α] (n : ℤ) :
+    ‖(n : α)‖ = |n| := by
+  simp [norm_intCast_eq_abs_mul_norm_one]
+
 theorem norm_natCast_eq_mul_norm_one (α) [SeminormedRing α] [NormSMulClass ℤ α] (n : ℕ) :
     ‖(n : α)‖ = n * ‖(1 : α)‖ := by
   simpa using norm_intCast_eq_abs_mul_norm_one α n
@@ -76,6 +81,16 @@ theorem norm_natCast_eq_mul_norm_one (α) [SeminormedRing α] [NormSMulClass ℤ
 lemma norm_natCast {α : Type*} [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
     (a : ℕ) : ‖(a : α)‖ = a := by
   simpa using norm_natCast_eq_mul_norm_one α a
+
+@[simp, norm_cast]
+lemma dist_intCast_intCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℤ) : dist (a : α) b = dist a b := by
+  simpa [dist_eq_norm, Int.norm_eq_abs] using norm_intCast α (a - b)
+
+@[simp, norm_cast]
+lemma dist_natCast_natCast (α : Type*) [SeminormedRing α] [NormOneClass α] [NormSMulClass ℤ α]
+    (a b : ℕ) : dist (a : α) b = dist a b := by
+  simpa [Nat.dist_coe_int] using dist_intCast_intCast α a b
 
 theorem eventually_nhds_norm_smul_sub_lt (c : 𝕜) (x : E) {ε : ℝ} (h : 0 < ε) :
     ∀ᶠ y in 𝓝 x, ‖c • (y - x)‖ < ε :=
