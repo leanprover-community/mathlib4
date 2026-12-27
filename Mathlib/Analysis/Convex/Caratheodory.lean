@@ -118,8 +118,9 @@ theorem convexHull_eq_union : convexHull 𝕜 s =
 
 /-- A more explicit version of `convexHull_eq_union`. -/
 theorem eq_pos_convex_span_of_mem_convexHull {x : E} (hx : x ∈ convexHull 𝕜 s) :
-    ∃ (n : ℕ) (z : Fin n → E) (w : Fin n → 𝕜), Set.range z ⊆ s ∧ AffineIndependent 𝕜 z ∧
-      (∀ i, 0 < w i) ∧ ∑ i, w i = 1 ∧ ∑ i, w i • z i = x := by
+    ∃ (ι : Type) (_ : Fintype ι),
+      ∃ (z : ι → E) (w : ι → 𝕜), Set.range z ⊆ s ∧ AffineIndependent 𝕜 z ∧ (∀ i, 0 < w i) ∧
+        ∑ i, w i = 1 ∧ ∑ i, w i • z i = x := by
   rw [convexHull_eq_union] at hx
   simp only [exists_prop, Set.mem_iUnion] at hx
   obtain ⟨t, ht₁, ht₂, ht₃⟩ := hx
@@ -127,7 +128,7 @@ theorem eq_pos_convex_span_of_mem_convexHull {x : E} (hx : x ∈ convexHull 𝕜
   obtain ⟨w, hw₁, hw₂, hw₃⟩ := ht₃
   let t' := {i ∈ t | w i ≠ 0}
   let e := t'.equivFin.symm
-  refine ⟨#t', (↑) ∘ e, fun i ↦ w (e i), ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨Fin #t', inferInstance, (↑) ∘ e, fun i ↦ w (e i), ?_, ?_, ?_, ?_, ?_⟩
   · rw [range_comp, e.range_eq_univ, image_univ, Subtype.range_coe_subtype]
     exact Subset.trans (Finset.filter_subset _ t) ht₁
   · exact ht₂.comp_embedding
