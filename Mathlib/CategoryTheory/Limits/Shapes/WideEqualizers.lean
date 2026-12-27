@@ -206,14 +206,20 @@ variable {f}
 /-- A trident `t` on the parallel family `f : J → (X ⟶ Y)` consists of two morphisms
     `t.π.app zero : t.X ⟶ X` and `t.π.app one : t.X ⟶ Y`. Of these, only the first one is
     interesting, and we give it the shorter name `Trident.ι t`. -/
+@[simps_proj]
 abbrev Trident.ι (t : Trident f) :=
   t.π.app zero
 
 /-- A cotrident `t` on the parallel family `f : J → (X ⟶ Y)` consists of two morphisms
     `t.ι.app zero : X ⟶ t.X` and `t.ι.app one : Y ⟶ t.X`. Of these, only the second one is
     interesting, and we give it the shorter name `Cotrident.π t`. -/
+@[simps_proj]
 abbrev Cotrident.π (t : Cotrident f) :=
   t.ι.app one
+
+/- `simps!!` generates lemmas about `Trident.ι` (resp. `Cotrident.π`) instead of `π` (resp. `ι`). -/
+initialize_simps_projections!! Trident (π → ι)
+initialize_simps_projections!! Cotrident (ι → π)
 
 @[simp]
 theorem Trident.ι_eq_app_zero (t : Trident f) : t.ι = t.π.app zero :=
@@ -543,6 +549,7 @@ abbrev wideEqualizer : C :=
 
 /-- If a wide equalizer of `f` exists, we can access the inclusion `wideEqualizer f ⟶ X` by
     saying `wideEqualizer.ι f`. -/
+@[simps_proj comp (attr := reassoc (attr := simp))]
 abbrev wideEqualizer.ι : wideEqualizer f ⟶ X :=
   limit.π (parallelFamily f) zero
 
@@ -572,12 +579,13 @@ variable {f}
 
 /-- A morphism `k : W ⟶ X` satisfying `∀ j₁ j₂, k ≫ f j₁ = k ≫ f j₂` factors through the
     wide equalizer of `f` via `wideEqualizer.lift : W ⟶ wideEqualizer f`. -/
+@[simps_proj precomp noRecurse (attr := reassoc (attr := simp))]
 abbrev wideEqualizer.lift [Nonempty J] {W : C} (k : W ⟶ X) (h : ∀ j₁ j₂, k ≫ f j₁ = k ≫ f j₂) :
     W ⟶ wideEqualizer f :=
   limit.lift (parallelFamily f) (Trident.ofι k h)
 
 set_option backward.isDefEq.respectTransparency false in
-@[reassoc]
+@[reassoc (attr := simp)]
 theorem wideEqualizer.lift_ι [Nonempty J] {W : C} (k : W ⟶ X)
     (h : ∀ j₁ j₂, k ≫ f j₁ = k ≫ f j₂) :
     wideEqualizer.lift k h ≫ wideEqualizer.ι f = k := by
@@ -599,6 +607,14 @@ theorem wideEqualizer.hom_ext [Nonempty J] {W : C} {k l : W ⟶ wideEqualizer f}
 /-- A wide equalizer morphism is a monomorphism -/
 instance wideEqualizer.ι_mono [Nonempty J] : Mono (wideEqualizer.ι f) where
   right_cancellation _ _ w := wideEqualizer.hom_ext w
+
+/-- The η-rule for morphisms into a wide equalizer, used by `simps!!` to state the universal
+property of a wide equalizer in terms of another limit (see `Mathlib.Tactic.Simps.Generalized`). -/
+@[simps_eta]
+theorem wideEqualizer.Simps.eta [Nonempty J] {W : C} (h : W ⟶ wideEqualizer f) :
+    h = wideEqualizer.lift (h ≫ wideEqualizer.ι f)
+      (fun j₁ j₂ => by rw [Category.assoc, Category.assoc, wideEqualizer.condition]) := by
+  ext; rw [wideEqualizer.lift_ι]
 
 end
 
@@ -629,6 +645,7 @@ abbrev wideCoequalizer : C :=
 
 /-- If a wideCoequalizer of `f` exists, we can access the corresponding projection by
     saying `wideCoequalizer.π f`. -/
+@[simps_proj precomp (attr := reassoc (attr := simp))]
 abbrev wideCoequalizer.π : Y ⟶ wideCoequalizer f :=
   colimit.ι (parallelFamily f) one
 
@@ -660,12 +677,13 @@ variable {f}
 
 /-- Any morphism `k : Y ⟶ W` satisfying `∀ j₁ j₂, f j₁ ≫ k = f j₂ ≫ k` factors through the
     wide coequalizer of `f` via `wideCoequalizer.desc : wideCoequalizer f ⟶ W`. -/
+@[simps_proj comp noRecurse (attr := reassoc (attr := simp))]
 abbrev wideCoequalizer.desc [Nonempty J] {W : C} (k : Y ⟶ W) (h : ∀ j₁ j₂, f j₁ ≫ k = f j₂ ≫ k) :
     wideCoequalizer f ⟶ W :=
   colimit.desc (parallelFamily f) (Cotrident.ofπ k h)
 
 set_option backward.isDefEq.respectTransparency false in
-@[reassoc]
+@[reassoc (attr := simp)]
 theorem wideCoequalizer.π_desc [Nonempty J] {W : C} (k : Y ⟶ W)
     (h : ∀ j₁ j₂, f j₁ ≫ k = f j₂ ≫ k) :
     wideCoequalizer.π f ≫ wideCoequalizer.desc k h = k := by
@@ -687,6 +705,15 @@ theorem wideCoequalizer.hom_ext [Nonempty J] {W : C} {k l : wideCoequalizer f �
 /-- A wide coequalizer morphism is an epimorphism -/
 instance wideCoequalizer.π_epi [Nonempty J] : Epi (wideCoequalizer.π f) where
   left_cancellation _ _ w := wideCoequalizer.hom_ext w
+
+/-- The η-rule for morphisms out of a wide coequalizer, used by `simps!!` to state the universal
+property of a wide coequalizer in terms of another colimit (see
+`Mathlib.Tactic.Simps.Generalized`). -/
+@[simps_eta]
+theorem wideCoequalizer.Simps.eta [Nonempty J] {W : C} (h : wideCoequalizer f ⟶ W) :
+    h = wideCoequalizer.desc (wideCoequalizer.π f ≫ h)
+      (fun j₁ j₂ => by rw [← Category.assoc, ← Category.assoc, wideCoequalizer.condition]) := by
+  ext; rw [wideCoequalizer.π_desc]
 
 end
 
