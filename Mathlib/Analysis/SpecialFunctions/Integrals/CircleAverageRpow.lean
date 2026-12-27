@@ -109,8 +109,8 @@ singularity if `p` is negative. See `circleIntegrable_sub_zpow_iff` for integer 
 @[fun_prop]
 theorem circleIntegrable_norm_sub_const_rpow (hp : -1 < p) :
     CircleIntegrable (‖· - a‖ ^ p) c r := by
-  wlog hr : 0 < r generalizing r
-  · obtain rfl | hr := (not_lt.1 hr).eq_or_lt
+  wlog! hr : 0 < r generalizing r
+  · obtain rfl | hr := hr.eq_or_lt
     · exact circleIntegrable_zero_radius
     · exact circleIntegrable_neg_radius.1 (this (neg_pos.2 hr))
   obtain hp₀ | hp₀ := lt_or_ge 0 p
