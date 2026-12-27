@@ -107,7 +107,7 @@ theorem isManifold_of_rightInverse [IsManifold I n M]
     letI : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
     IsManifold I n M' := by
   let : ChartedSpace H M' := hf.chartedSpaceOfRightInverse hg
-  refine { chartAt_symm_trans_chartAt_mem := ?_ }
+  refine isManifold_iff_hasGroupoid.2 ⟨?_⟩
   intro y y'
   rw [hf.chartedSpaceOfRightInverse_chartAt hg, hf.chartedSpaceOfRightInverse_chartAt hg,
     OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, (chartAt H (g y)).symm.trans_assoc,

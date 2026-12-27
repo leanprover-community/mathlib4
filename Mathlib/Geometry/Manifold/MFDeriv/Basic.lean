@@ -231,7 +231,8 @@ theorem mdifferentiableWithinAt_iff_source_of_mem_maximalAtlas (he : e ∈ maxim
       MDiffAt[(e.extend I).symm ⁻¹' s ∩ range I] (f ∘ (e.extend I).symm) (e.extend I x) := by
   have h2x := hx; rw [← e.extend_source (I := I)] at h2x
   simp_rw [mdifferentiableWithinAt_iff_liftPropWithinAt,
-    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_source he hx,
+    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_source
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx,
     StructureGroupoid.liftPropWithinAt_self_source,
     e.extend_symm_continuousWithinAt_comp_right_iff, differentiableWithinAtProp_self_source,
     DifferentiableWithinAtProp, Function.comp, e.left_inv hx, (e.extend I).left_inv h2x]
@@ -255,7 +256,7 @@ theorem mdifferentiableWithinAt_iff_target_of_mem_source
     MDiffAt[s] f x ↔ ContinuousWithinAt f s x ∧ MDiffAt[s] (extChartAt I' y ∘ f) x := by
   simp_rw [mdifferentiableWithinAt_iff_liftPropWithinAt]
   rw [differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_target
-      (chart_mem_maximalAtlas y) hy, and_congr_right]
+      (IsManifold.mem_maximalAtlas_iff.1 (chart_mem_maximalAtlas y)) hy, and_congr_right]
   intro hf
   simp_rw [StructureGroupoid.liftPropWithinAt_self_target]
   simp_rw [((chartAt H' y).continuousAt hy).comp_continuousWithinAt hf]
@@ -276,7 +277,8 @@ theorem mdifferentiableWithinAt_iff_of_mem_maximalAtlas {x : M} (he : e ∈ maxi
         DifferentiableWithinAt 𝕜 (e'.extend I' ∘ f ∘ (e.extend I).symm)
           ((e.extend I).symm ⁻¹' s ∩ range I) (e.extend I x) :=
   mdifferentiableWithinAt_iff_liftPropWithinAt.trans <|
-    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart he hx he' hy
+    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx (IsManifold.mem_maximalAtlas_iff.1 he') hy
 
 /-- An alternative formulation of `mdifferentiableWithinAt_iff_of_mem_maximalAtlas`
 if the set if `s` lies in `e.source`. -/

@@ -66,14 +66,14 @@ theorem contMDiffOn_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
     ContMDiffOn I I n e e.source :=
   fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
     (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_maximalAtlas
-      contDiffWithinAtProp_id h x hx
+      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
 
 /-- The inverse of an atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_symm_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
     ContMDiffOn I I n e.symm e.target :=
   fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
     (contDiffWithinAt_localInvariantProp n).liftPropOn_symm_of_mem_maximalAtlas
-      contDiffWithinAtProp_id h x hx
+      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
 
 theorem contMDiffAt_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) (hx : x ∈ e.source) :
     ContMDiffAt I I n e x :=
@@ -158,7 +158,8 @@ theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
 /-- An element of `contDiffGroupoid n I` is `C^n`. -/
 theorem contMDiffOn_of_mem_contDiffGroupoid {e' : OpenPartialHomeomorph H H}
     (h : e' ∈ contDiffGroupoid n I) : ContMDiffOn I I n e' e'.source :=
-  contMDiffOn_of_mem_maximalAtlas <| (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
+  contMDiffOn_of_mem_maximalAtlas <| IsManifold.mem_maximalAtlas_iff.2 <|
+    (contDiffGroupoid n I).mem_maximalAtlas_of_mem_groupoid h
 
 lemma OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn [IsManifold I n M]
     (φ : OpenPartialHomeomorph M H) (hφ : ContMDiffOn I I n φ φ.source)

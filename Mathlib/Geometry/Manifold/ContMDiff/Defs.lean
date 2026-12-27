@@ -357,7 +357,8 @@ theorem contMDiffWithinAt_iff_source_of_mem_maximalAtlas
         (e.extend I x) := by
   have h2x := hx; rw [← e.extend_source (I := I)] at h2x
   simp_rw [contMDiffWithinAt_iff_liftPropWithinAt,
-    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_source he hx,
+    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_source
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx,
     StructureGroupoid.liftPropWithinAt_self_source,
     e.extend_symm_continuousWithinAt_comp_right_iff, contDiffWithinAtProp_self_source,
     ContDiffWithinAtProp, Function.comp, e.left_inv hx, (e.extend I).left_inv h2x]
@@ -381,7 +382,8 @@ theorem contMDiffWithinAt_iff_target_of_mem_maximalAtlas
     ContMDiffWithinAt I I' n f s x ↔
       ContinuousWithinAt f s x ∧ ContMDiffWithinAt I 𝓘(𝕜, E') n ((e'.extend I') ∘ f) s x := by
   simp_rw [contMDiffWithinAt_iff_liftPropWithinAt,
-    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_target he' hx]
+    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_target
+      (IsManifold.mem_maximalAtlas_iff.1 he') hx]
   apply and_congr_right (fun h ↦ ?_)
   have A : ContinuousWithinAt ((e'.extend I') ∘ f) s x :=
     (e'.continuousAt_extend hx).comp_continuousWithinAt h
@@ -409,7 +411,8 @@ theorem contMDiffWithinAt_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas I n M
         ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (e.extend I).symm)
           ((e.extend I).symm ⁻¹' s ∩ range I) (e.extend I x) :=
   contMDiffWithinAt_iff_liftPropWithinAt.trans <|
-    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart he hx he' hy
+    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx (IsManifold.mem_maximalAtlas_iff.1 he') hy
 
 /-- An alternative version of `contMDiffWithinAt_iff_of_mem_maximalAtlas` which takes a
 chart `e'` in the target in the maximal atlas, but uses the preferred chart on the domain. -/
