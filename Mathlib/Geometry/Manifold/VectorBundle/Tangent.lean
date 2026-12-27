@@ -117,7 +117,9 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
     -- The coordinate change from `i` to `j` maps its source `s` to the target of the chart at `j`,
     -- so we use `s` instead of the target of the chart at `i`.
     set s := (I.extendCoordChange (chartAt H i) (chartAt H j)).source
-    have hxs : (chartAt H i).extend I x ∈ s := by simp [s, hxi, hxj]
+    have hxs : (chartAt H i).extend I x ∈ s :=
+      ((chartAt H i).extend_image_source_inter (chartAt H j)).subset
+        (mem_image_of_mem _ ⟨hxi, hxj⟩)
     have hs (f : E → E) : fderivWithin 𝕜 f ((chartAt H i).extend I).target
         ((chartAt H i).extend I x) = fderivWithin 𝕜 f s ((chartAt H i).extend I x) :=
       fderivWithin_congr_set <| nhdsWithin_eq_iff_eventuallyEqSet.1 <| le_antisymm
