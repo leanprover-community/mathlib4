@@ -389,7 +389,7 @@ using the local context to infer the appropriate instance. This supports the fol
   and if successful, return `𝓘(𝕜)`.
 
 Further cases can be added as necessary.
-This method intentionally handles **neither** sums (disjoint unions) nor products of spaces,
+This method intentionally handles *neither* sums (disjoint unions) nor products of spaces,
 nor an open subset of an existing manifold. These are handled in `findModel`.
 
 Return an expression describing the found model with corners, together with information about

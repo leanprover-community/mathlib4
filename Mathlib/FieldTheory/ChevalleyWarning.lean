@@ -100,7 +100,7 @@ theorem MvPolynomial.sum_eval_eq_zero (f : MvPolynomial σ K)
 
 variable [DecidableEq K] (p : ℕ) [CharP K p]
 
-/-- The **Chevalley–Warning theorem**, finitary version.
+/-- The *Chevalley–Warning theorem*, finitary version.
 Let `(f i)` be a finite family of multivariate polynomials
 in finitely many variables (`X s`, `s : σ`) over a finite field of characteristic `p`.
 Assume that the sum of the total degrees of the `f i` is less than the cardinality of `σ`.
@@ -158,7 +158,7 @@ theorem char_dvd_card_solutions_of_sum_lt {s : Finset ι} {f : ι → MvPolynomi
     _ ≤ (f i ^ (q - 1)).totalDegree := by simp
     _ ≤ (q - 1) * (f i).totalDegree := totalDegree_pow _ _
 
-/-- The **Chevalley–Warning theorem**, `Fintype` version.
+/-- The *Chevalley–Warning theorem*, `Fintype` version.
 Let `(f i)` be a finite family of multivariate polynomials
 in finitely many variables (`X s`, `s : σ`) over a finite field of characteristic `p`.
 Assume that the sum of the total degrees of the `f i` is less than the cardinality of `σ`.
@@ -168,7 +168,7 @@ theorem char_dvd_card_solutions_of_fintype_sum_lt [Fintype ι] {f : ι → MvPol
     p ∣ Fintype.card { x : σ → K // ∀ i, eval x (f i) = 0 } := by
   simpa using char_dvd_card_solutions_of_sum_lt p h
 
-/-- The **Chevalley–Warning theorem**, unary version.
+/-- The *Chevalley–Warning theorem*, unary version.
 Let `f` be a multivariate polynomial in finitely many variables (`X s`, `s : σ`)
 over a finite field of characteristic `p`.
 Assume that the total degree of `f` is less than the cardinality of `σ`.
@@ -181,7 +181,7 @@ theorem char_dvd_card_solutions {f : MvPolynomial σ K} (h : f.totalDegree < Fin
   convert! char_dvd_card_solutions_of_sum_lt p this
   aesop
 
-/-- The **Chevalley–Warning theorem**, binary version.
+/-- The *Chevalley–Warning theorem*, binary version.
 Let `f₁`, `f₂` be two multivariate polynomials in finitely many variables (`X s`, `s : σ`) over a
 finite field of characteristic `p`.
 Assume that the sum of the total degrees of `f₁` and `f₂` is less than the cardinality of `σ`.

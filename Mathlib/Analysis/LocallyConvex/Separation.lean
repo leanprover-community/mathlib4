@@ -90,7 +90,7 @@ section
 
 variable [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 
-/-- A version of the **Hahn-Banach theorem**: given disjoint convex sets `s`, `t` where `s` is open,
+/-- A version of the *Hahn-Banach theorem*: given disjoint convex sets `s`, `t` where `s` is open,
 there is a continuous linear functional which separates them. -/
 theorem geometric_hahn_banach_open (hs₁ : Convex ℝ s) (hs₂ : IsOpen s) (ht : Convex ℝ t)
     (disj : Disjoint s t) :
@@ -193,7 +193,7 @@ theorem geometric_hahn_banach_of_nonempty_interior_point
 
 variable [LocallyConvexSpace ℝ E]
 
-/-- A version of the **Hahn-Banach theorem**: given disjoint convex sets `s`, `t` where `s` is
+/-- A version of the *Hahn-Banach theorem*: given disjoint convex sets `s`, `t` where `s` is
 compact and `t` is closed, there is a continuous linear functional which strongly separates them. -/
 theorem geometric_hahn_banach_compact_closed (hs₁ : Convex ℝ s) (hs₂ : IsCompact s)
     (ht₁ : Convex ℝ t) (ht₂ : IsClosed t) (disj : Disjoint s t) :
@@ -212,7 +212,7 @@ theorem geometric_hahn_banach_compact_closed (hs₁ : Convex ℝ s) (hs₂ : IsC
       by linarith,
       fun b hb => hf₂ b (tV hb)⟩
 
-/-- A version of the **Hahn-Banach theorem**: given disjoint convex sets `s`, `t` where `s` is
+/-- A version of the *Hahn-Banach theorem*: given disjoint convex sets `s`, `t` where `s` is
 closed, and `t` is compact, there is a continuous linear functional which strongly separates them.
 -/
 theorem geometric_hahn_banach_closed_compact (hs₁ : Convex ℝ s) (hs₂ : IsClosed s)

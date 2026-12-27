@@ -44,7 +44,7 @@ open scoped NNReal ENNReal Topology
 
 namespace Vitali
 
-/-- **Vitali covering theorem**: given a set `t` of subsets of a type, one may extract a disjoint
+/-- *Vitali covering theorem*: given a set `t` of subsets of a type, one may extract a disjoint
 subfamily `u` such that the `τ`-enlargement of this family covers all elements of `t`, where `τ > 1`
 is any fixed number.
 
@@ -223,7 +223,7 @@ theorem exists_disjoint_subfamily_covering_enlargement_ball
     rcases A b ⟨rb.1, rb.2⟩ with ⟨c, cu, -⟩
     exact ⟨c, cu, by simp [ball_eq_empty.2 h'a]⟩
 
-/-- The measurable **Vitali covering theorem**.
+/-- The measurable *Vitali covering theorem*.
 
 Assume one is given a family `t` of closed sets with nonempty interior, such that each `a ∈ t` is
 included in a ball `B (x, r)` and covers a definite proportion `1 / C x` of the ball `B (x, 3 r)`
@@ -370,7 +370,7 @@ theorem exists_disjoint_covering_ae
   rw [← F_succ]
   exact biUnion_subset_biUnion_left (subset_iUnion (fun n ↦ (F n).val) (m + 1))
 
-/-- The measurable **Vitali covering theorem**, filter version.
+/-- The measurable *Vitali covering theorem*, filter version.
 
 Assume one is given a family `t` of closed sets with nonempty interior, such that each `a ∈ t` is
 included in a ball `B (x, r)` and covers a definite proportion of the ball `B (x, 3 r)` for a given
