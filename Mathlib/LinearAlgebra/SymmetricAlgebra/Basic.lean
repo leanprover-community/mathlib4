@@ -99,7 +99,7 @@ R-algebra homomorphism from `SymmetricAlgebra R M` to `A`. -/
 def lift : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A) :=
   let equiv : (TensorAlgebra R M →ₐ[R] A) ≃
     {f : TensorAlgebra R M →ₐ[R] A //
-      TensorAlgebra.symRingCon R M ≤ RingCon.ker (f : TensorAlgebra R M →+* A)} :=
+      TensorAlgebra.symRingCon R M ≤ RingCon.ker f.toRingHom} :=
       (Equiv.subtypeUnivEquiv fun h _ _ h' ↦ ?_).symm
   (TensorAlgebra.lift R).trans <| equiv.trans <| RingCon.liftₐEquiv (symRingCon R M)
 where finally

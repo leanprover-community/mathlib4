@@ -149,9 +149,9 @@ theorem heq_path_of_eq_image :
   apply Path.Homotopic.hpath_hext
   exact hfg
 
-private theorem start_path : f x₀ = g x₂ := by convert hfg 0 <;> simp only [Path.source]
+private theorem start_path : f x₀ = g x₂ := by convert hfg 0 <;> simp
 
-private theorem end_path : f x₁ = g x₃ := by convert hfg 1 <;> simp only [Path.target]
+private theorem end_path : f x₁ = g x₃ := by convert hfg 1 <;> simp
 
 set_option backward.isDefEq.respectTransparency false in
 theorem eq_path_of_eq_image :

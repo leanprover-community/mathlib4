@@ -10,7 +10,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
-import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Tactic.Positivity.Finset
 
@@ -238,22 +237,25 @@ lemma mem_ker_toLin'_lapMatrix_of_connectedComponent {G : SimpleGraph V} [Decida
       LinearMap.ker (toLin' (lapMatrix ℝ G)) :=
   mem_ker_mulVecLin_lapMatrix_of_connectedComponent c
 
-/-- Given a connected component `c` of a graph `G`, `lapMatrix_ker_basis_aux c` is the map
+/-- Given a connected component `c` of a graph `G`, `lapMatrixKerBasisAux c` is the map
 `V → ℝ` which is `1` on the vertices in `c` and `0` elsewhere.
 The family of these maps indexed by the connected components of `G` proves to be a basis
 of the kernel of `lapMatrix G R` -/
-def lapMatrix_ker_basis_aux (c : G.ConnectedComponent) :
+def lapMatrixKerBasisAux (c : G.ConnectedComponent) :
     LinearMap.ker (G.lapMatrix ℝ).mulVecLin :=
   ⟨fun i ↦ if G.connectedComponentMk i = c then (1 : ℝ) else 0,
     mem_ker_mulVecLin_lapMatrix_of_connectedComponent c⟩
 
-lemma linearIndependent_lapMatrix_ker_basis_aux :
-    LinearIndependent ℝ (lapMatrix_ker_basis_aux G) := by
+@[deprecated (since := "2026-12-21")]
+alias lapMatrix_ker_basis_aux := lapMatrixKerBasisAux
+
+lemma linearIndependent_lapMatrixKerBasisAux :
+    LinearIndependent ℝ (lapMatrixKerBasisAux G) := by
   rw [Fintype.linearIndependent_iff]
   intro g h0
   rw [Subtype.ext_iff] at h0
-  have h : ∑ c, g c • lapMatrix_ker_basis_aux G c = fun i ↦ g (connectedComponentMk G i) := by
-    simp only [lapMatrix_ker_basis_aux, SetLike.mk_smul_mk]
+  have h : ∑ c, g c • lapMatrixKerBasisAux G c = fun i ↦ g (connectedComponentMk G i) := by
+    simp only [lapMatrixKerBasisAux, SetLike.mk_smul_mk]
     repeat rw [AddSubmonoid.coe_finsetSum]
     ext i
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, sum_ite_eq,
@@ -263,25 +265,34 @@ lemma linearIndependent_lapMatrix_ker_basis_aux :
   obtain ⟨i, h'⟩ : ∃ i : V, G.connectedComponentMk i = c := Quot.exists_rep c
   exact h' ▸ congr($h0 i)
 
+@[deprecated (since := "2026-12-21")]
+alias linearIndependent_lapMatrix_ker_basis_aux := linearIndependent_lapMatrixKerBasisAux
+
 set_option backward.isDefEq.respectTransparency.types false in
-lemma top_le_span_range_lapMatrix_ker_basis_aux :
-    ⊤ ≤ Submodule.span ℝ (Set.range (lapMatrix_ker_basis_aux G)) := by
+lemma top_le_span_range_lapMatrixKerBasisAux :
+    ⊤ ≤ Submodule.span ℝ (Set.range (lapMatrixKerBasisAux G)) := by
   intro x _
   rw [Submodule.mem_span_range_iff_exists_fun]
   use Quot.lift x.val (by rw [← lapMatrix_mulVec_eq_zero_iff_forall_reachable,
     ← mulVecLin_apply, LinearMap.map_coe_ker])
   ext j
-  simp only [lapMatrix_ker_basis_aux]
+  simp only [lapMatrixKerBasisAux]
   rw [AddSubmonoid.coe_finsetSum]
   simp only [SetLike.mk_smul_mk, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_one,
     mul_zero, sum_ite_eq, mem_univ, ↓reduceIte]
   rfl
 
-/-- `lapMatrix_ker_basis G` is a basis of the nullspace indexed by its connected components,
+@[deprecated (since := "2026-12-21")]
+alias top_le_span_range_lapMatrix_ker_basis_aux := top_le_span_range_lapMatrixKerBasisAux
+
+/-- `lapMatrixKerBasis G` is a basis of the nullspace indexed by its connected components,
 the basis is made up of the functions `V → ℝ` which are `1` on the vertices of the given
 connected component and `0` elsewhere. -/
-noncomputable def lapMatrix_ker_basis :=
-  Basis.mk G.linearIndependent_lapMatrix_ker_basis_aux G.top_le_span_range_lapMatrix_ker_basis_aux
+noncomputable def lapMatrixKerBasis :=
+  Basis.mk G.linearIndependent_lapMatrixKerBasisAux G.top_le_span_range_lapMatrixKerBasisAux
+
+@[deprecated (since := "2026-12-21")]
+alias lapMatrix_ker_basis := lapMatrixKerBasis
 
 end
 
@@ -289,7 +300,7 @@ end
 theorem card_connectedComponent_eq_finrank_ker_mulVecLin_lapMatrix :
     Fintype.card G.ConnectedComponent = Module.finrank ℝ (G.lapMatrix ℝ).mulVecLin.ker := by
   classical
-  rw [Module.finrank_eq_card_basis G.lapMatrix_ker_basis]
+  rw [Module.finrank_eq_card_basis G.lapMatrixKerBasis]
 
 @[deprecated card_connectedComponent_eq_finrank_ker_mulVecLin_lapMatrix +typeChanged
   (since := "2026-11-25")]

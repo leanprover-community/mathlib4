@@ -5,10 +5,8 @@ Authors: Kim Morrison, Adam Topaz
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.LinearYonedaObj
 public import Mathlib.CategoryTheory.Abelian.LeftDerived
-public import Mathlib.CategoryTheory.Linear.Yoneda
 
 /-!
 # Ext

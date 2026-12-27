@@ -314,7 +314,7 @@ lemma _root_.Filter.Tendsto.ofReal {α : Type*} {l : Filter α} {f : α → ℝ}
 
 /-- The only continuous ring homomorphism from `ℝ` to `ℂ` is the identity. -/
 theorem ringHom_eq_ofReal_of_continuous {f : ℝ →+* ℂ} (h : Continuous f) : f = ofRealHom := by
-  convert!
+  exact
     congr_arg AlgHom.toRingHom <|
       Subsingleton.elim (AlgHom.mk' f <| map_real_smul f h) (Algebra.ofId ℝ ℂ)
 
@@ -417,7 +417,7 @@ def _root_.RCLike.complexLinearIsometryEquiv {𝕜 : Type*} [RCLike 𝕜]
     (h : RCLike.im (RCLike.I : 𝕜) = 1) : 𝕜 ≃ₗᵢ[ℝ] ℂ where
   map_smul' _ _ := by simp [RCLike.smul_re, RCLike.smul_im, ofReal_mul]; ring
   norm_map' _ := by
-    rw [← sq_eq_sq₀ (by positivity) (by positivity), ← normSq_eq_norm_sq, ← RCLike.normSq_eq_def',
+    rw [← sq_eq_sq₀ (by positivity) (by positivity), ← normSq_eq_norm_sq, ← RCLike.normSq_eq_def,
       RCLike.normSq_apply]
     simp [normSq_add]
   __ := RCLike.complexRingEquiv h
@@ -696,6 +696,30 @@ lemma subset_slitPlane_iff_of_subset_sphere {r : ℝ} {s : Set ℂ} (hs : s ⊆ 
   rintro ⟨z, hzs, hz⟩
   have : ‖z‖ = r := by simpa using hs hzs
   simpa [← this, ← norm_neg z ▸ eq_coe_norm_of_nonneg (neg_nonneg.mpr hz)]
+
+lemma mem_slitPlane_iff_neg_norm_lt_re {z : ℂ} : z ∈ slitPlane ↔ -‖z‖ < z.re := by
+  rw [mem_slitPlane_iff]
+  cases le_or_gt z.re 0 with
+  | inl hle =>
+    rw [neg_lt_iff_pos_add, ← neg_lt_iff_pos_add',
+      ← sq_lt_sq₀ (neg_nonneg_of_nonpos hle) (norm_nonneg z), Complex.sq_norm, normSq_apply]
+    simp [hle.not_gt, ← sq, sq_pos_iff]
+  | inr hgt =>
+    simp [hgt, (neg_nonpos_of_nonneg (norm_nonneg z)).trans_lt]
+
+lemma mem_slitPlane_iff_norm_sub_one_lt {z : ℂ} : z ∈ slitPlane ↔ ‖z - 1‖ < ‖z‖ + 1 := by
+  rw [← sq_lt_sq₀ (by positivity) (by positivity), mem_slitPlane_iff_neg_norm_lt_re]
+  simp [add_sq, Complex.sq_norm, normSq_apply]
+  grind
+
+/-- The ratio `z / w` belongs to the slit plane iff `z` and `w` don't point in opposite directions,
+i.e., iff the triangle inequality `‖z - w‖ ≤ ‖z‖ + ‖w‖` is strict. -/
+lemma div_mem_slitPlane_iff_norm_sub_lt_add {z w : ℂ} :
+    z / w ∈ slitPlane ↔ ‖z - w‖ < ‖z‖ + ‖w‖ := by
+  rcases eq_or_ne w 0 with rfl | hw₀
+  · simp
+  · rw [mem_slitPlane_iff_norm_sub_one_lt, div_sub_one hw₀, norm_div]
+    simp [field]
 
 end slitPlane
 

@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Instances.ZMultiples
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 
 /-!
 # The action of the modular group SL(2, ℤ) on the upper half-plane

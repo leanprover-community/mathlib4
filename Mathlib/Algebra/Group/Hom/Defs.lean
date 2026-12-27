@@ -1066,9 +1066,12 @@ protected theorem ZeroHom.zero_apply [Zero M] [Zero N] (x : M) : (0 : ZeroHom M 
 protected theorem OneHom.one_apply [One M] [One N] (x : M) : (1 : OneHom M N) x = 1 := rfl
 
 /-- `1` is the multiplicative homomorphism sending all elements to `1`. -/
-@[to_additive /-- `0` is the additive homomorphism sending all elements to `0` -/]
+@[to_additive /-- `0` is the additive homomorphism sending all elements to `0`. -/]
 instance [Mul M] [MulOneClass N] : One (M →ₙ* N) :=
   ⟨⟨fun _ => 1, fun _ _ => (one_mul 1).symm⟩⟩
+
+@[to_additive]
+instance [Mul M] [MulOneClass N] : IsOneApply (M →ₙ* N) where
 
 /-- `1` is the monoid homomorphism sending all elements to `1`. -/
 @[to_additive /-- `0` is the additive monoid homomorphism sending all elements to `0`. -/]
@@ -1109,7 +1112,7 @@ theorem one_comp [MulOne M] [MulOne N] [MulOneClass P] (f : M →* N) :
 theorem comp_one [MulOne M] [MulOneClass N] [MulOneClass P] (f : N →* P) :
     f.comp (1 : M →* N) = 1 := by
   ext
-  simp only [map_one, coe_comp, Function.comp_apply, one_apply]
+  simp
 
 /-- Group homomorphisms preserve inverse. -/
 @[to_additive /-- Additive group homomorphisms preserve negation. -/]
