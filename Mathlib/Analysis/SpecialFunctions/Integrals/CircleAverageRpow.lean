@@ -20,6 +20,9 @@ singularity there. The results of this file show that the singularity is harmles
 
 - `circleIntegrable_norm_sub_const_rpow`: if `-1 < p`, then `‖· - a‖ ^ p` is circle integrable, for
   every circle and every point `a`.
+- `circleIntegrable_norm_sub_const_rpow_iff`: the function `‖· - a‖ ^ p` is circle integrable on the
+  circle with center `c` and radius `|r|` if and only if `r = 0` or `-1 < p`, or `a` does not lie on
+  the circle.
 - `circleAverage_norm_sub_const_rpow_le`: if `-1 < p ≤ 0`, then the circle average of `‖· - a‖ ^ p`
   over a circle of radius `r ≠ 0` is at most `|r| ^ p / (p + 1)`.
 
@@ -28,15 +31,15 @@ particular, it does not deteriorate when `a` approaches the circle. This is what
 useful: it estimates circle averages of functions with finitely many singularities of this type, no
 matter where the singularities are.
 
-The assumption `-1 < p` is necessary. If `a` lies on a circle of nonzero radius, then `‖· - a‖⁻¹` is
-not circle integrable (compare `circleIntegrable_sub_inv_iff`), and the circle averages of
-`‖· - a‖⁻¹` are unbounded as `a` approaches the circle.
+The assumption `-1 < p` is necessary. If `a` lies on a circle of nonzero radius and `p ≤ -1`, then
+`‖· - a‖ ^ p` is not circle integrable by `circleIntegrable_norm_sub_const_rpow_iff`, and the circle
+averages of `‖· - a‖⁻¹` are unbounded as `a` approaches the circle.
 
 **Note** `circleIntegrable_norm_sub_const_rpow` is tagged `@[fun_prop]`. To apply it, `fun_prop`
 needs a discharger for the hypothesis `-1 < p`, as in `fun_prop (disch := norm_num)`.
 -/
 
-open intervalIntegral MeasureTheory Real Set
+open intervalIntegral MeasureTheory Metric Real Set
 
 variable {a c : ℂ} {r p θ : ℝ}
 
@@ -104,7 +107,8 @@ public section
 /--
 If `-1 < p`, then the function `‖· - a‖ ^ p` is circle integrable, for every center `c`, every
 radius `r` and every point `a`. The point `a` may lie on the circle, where the function has a
-singularity if `p` is negative. See `circleIntegrable_sub_zpow_iff` for integer powers of `· - a`.
+singularity if `p` is negative. See `circleIntegrable_norm_sub_const_rpow_iff` for a
+characterization of circle integrability that includes the case `p ≤ -1`.
 -/
 @[fun_prop]
 theorem circleIntegrable_norm_sub_const_rpow (hp : -1 < p) :
@@ -122,6 +126,42 @@ theorem circleIntegrable_norm_sub_const_rpow (hp : -1 < p) :
   rw [uIoc_of_le two_pi_pos.le, ← restrict_Ioo_eq_restrict_Ioc]
   filter_upwards [ae_restrict_mem measurableSet_Ioo] with θ hθ using
     (norm_of_nonneg (by positivity)).trans_le (norm_circleMap_sub_rpow_le hr hp₀ hθ)
+
+/--
+The function `‖· - a‖ ^ p` is circle integrable on the circle with center `c` and radius `|r|` if
+and only if `r = 0` or `-1 < p`, or `a` does not belong to this circle. See
+`circleIntegrable_sub_zpow_iff` for integer powers of `· - a`.
+-/
+@[simp]
+theorem circleIntegrable_norm_sub_const_rpow_iff :
+    CircleIntegrable (‖· - a‖ ^ p) c r ↔ r = 0 ∨ -1 < p ∨ a ∉ sphere c |r| := by
+  refine ⟨fun h ↦ ?_, ?_⟩
+  · -- If `p ≤ -1`, then `‖· - a‖⁻¹` is bounded by a multiple of `‖· - a‖ ^ p` on the circle
+    by_contra! ⟨hr, hp, ha⟩
+    have key (θ : ℝ) :
+        ‖(circleMap c r θ - a)⁻¹‖ ≤ (2 * |r|) ^ (-1 - p) * ‖circleMap c r θ - a‖ ^ p := by
+      obtain h₀ | h₀ := (norm_nonneg (circleMap c r θ - a)).eq_or_lt
+      · simpa [← h₀] using by positivity
+      · have : ‖circleMap c r θ - a‖ ≤ 2 * |r| := by
+          calc ‖circleMap c r θ - a‖
+            _ = ‖(circleMap c r θ - c) - (a - c)‖ := by rw [sub_sub_sub_cancel_right]
+            _ ≤ ‖circleMap c r θ - c‖ + ‖a - c‖ := norm_sub_le _ _
+            _ = 2 * |r| := by
+              rw [mem_sphere_iff_norm.1 ha, circleMap_sub_center, norm_circleMap_zero, two_mul]
+        calc ‖(circleMap c r θ - a)⁻¹‖
+          _ = ‖circleMap c r θ - a‖ ^ (-1 - p) * ‖circleMap c r θ - a‖ ^ p := by
+            rw [norm_inv, ← rpow_add h₀, sub_add_cancel, rpow_neg_one]
+          _ ≤ (2 * |r|) ^ (-1 - p) * ‖circleMap c r θ - a‖ ^ p := by
+            gcongr
+    have : CircleIntegrable (fun z ↦ (z - a)⁻¹) c r :=
+      (h.const_mul ((2 * |r|) ^ (-1 - p))).mono_fun' (Measurable.aestronglyMeasurable (by fun_prop))
+        (.of_forall key)
+    exact (circleIntegrable_sub_inv_iff.1 this).elim hr (· ha)
+  · rintro (rfl | hp | ha)
+    · exact circleIntegrable_zero_radius
+    · exact circleIntegrable_norm_sub_const_rpow hp
+    · exact ((continuousOn_id.sub continuousOn_const).norm.rpow_const fun z hz ↦
+        .inl (norm_ne_zero_iff.2 (sub_ne_zero.2 (ne_of_mem_of_not_mem hz ha)))).circleIntegrable'
 
 /--
 If `-1 < p ≤ 0`, then the circle average of `‖· - a‖ ^ p` over a circle of nonzero radius `r` is at
