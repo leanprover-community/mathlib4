@@ -30,7 +30,7 @@ compact sets. Indeed, two of three conditions do involve limits, but the third
 
 * {cite "Pardon2016"}[J. Pardon, _An algebraic approach to virtual fundamental cycles on moduli
   spaces of pseudo-holomorphic curves_], Section A.1
-* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 1.1.5
+* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 7.3.4
 -/
 
 @[expose] public section
