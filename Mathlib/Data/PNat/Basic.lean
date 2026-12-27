@@ -5,10 +5,12 @@ Authors: Mario Carneiro, Ralf Stephan, Neil Strickland, Ruben Van de Velde
 -/
 module
 
-public import Mathlib.Algebra.GroupWithZero.Divisibility
-public import Mathlib.Algebra.Order.Positive.Ring
+public import Mathlib.Algebra.Order.Nonneg.GroupWithZero
+public import Mathlib.Algebra.Order.Nonneg.Lattice
+public import Mathlib.Algebra.Order.Ring.Defs
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Algebra.Order.Sub.Basic
+public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Data.PNat.Equiv
 
 import Mathlib.Tactic.Basify.Attr
@@ -16,8 +18,8 @@ import Mathlib.Tactic.Basify.Attr
 /-!
 # The positive natural numbers
 
-This file develops the type `ℕ+` or `PNat`, the subtype of natural numbers that are positive.
-It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
+This file develops the type `ℕ+` or `PNat`, the type of positive natural numbers, defined as
+`Pos ℕ`. It is defined in `Data.PNat.Defs`, but most of the development is deferred to here so
 that `Data.PNat.Defs` can have very few imports.
 -/
 
@@ -33,14 +35,14 @@ instance instCancelCommMonoid : CancelCommMonoid ℕ+ where
 
 @[simp]
 theorem one_add_natPred (n : ℕ+) : 1 + n.natPred = n := by
-  rw [natPred, add_tsub_cancel_iff_le.mpr <| show 1 ≤ (n : ℕ) from n.2]
+  rw [natPred, add_tsub_cancel_iff_le.mpr <| show 1 ≤ (n : ℕ) from n.pos]
 
 @[simp]
 theorem natPred_add_one (n : ℕ+) : n.natPred + 1 = n :=
   (add_comm _ _).trans n.one_add_natPred
 
 @[gcongr, mono]
-theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.2.ne' h
+theorem natPred_strictMono : StrictMono natPred := fun m _ h => Nat.pred_lt_pred m.pos.ne' h
 
 @[gcongr, mono]
 theorem natPred_monotone : Monotone natPred :=
@@ -110,7 +112,7 @@ subtraction, division and powers.
 -/
 @[simp, norm_cast, basify_simp ←]
 theorem coe_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Subtype.ext_iff.symm
+  Pos.val_inj
 
 @[simp, norm_cast, basify_op]
 theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
@@ -138,10 +140,10 @@ theorem add_one_le_iff : ∀ {a b : ℕ+}, a + 1 ≤ b ↔ a < b := Nat.add_one_
 
 instance instOrderBot : OrderBot ℕ+ where
   bot := 1
-  bot_le a := a.property
+  bot_le a := a.pos
 
 instance : IsBotOneClass ℕ+ where
-  isBot_one a := a.2
+  isBot_one a := a.pos
 
 @[simp]
 theorem bot_eq_one : (⊥ : ℕ+) = 1 :=
@@ -193,7 +195,7 @@ theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
 @[simp]
 theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
     (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
-  Subtype.mk_eq_mk
+  coe_inj.symm
 
 @[simp, norm_cast, basify_op]
 theorem mul_coe (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
@@ -209,12 +211,8 @@ def coeMonoidHom : ℕ+ →* ℕ where
 theorem coe_coeMonoidHom : (coeMonoidHom : ℕ+ → ℕ) = (↑) :=
   rfl
 
-@[deprecated le_one_iff_eq_one +typeChanged (since := "2026-05-07")]
-theorem le_one_iff {n : ℕ+} : n ≤ 1 ↔ n = 1 := by
-  simp
-
 theorem lt_add_left (n m : ℕ+) : n < m + n :=
-  lt_add_of_pos_left _ m.2
+  lt_add_of_pos_left _ m.pos
 
 theorem lt_add_right (n m : ℕ+) : n < n + m :=
   (lt_add_left n m).trans_eq (add_comm _ _)
@@ -222,9 +220,6 @@ theorem lt_add_right (n m : ℕ+) : n < n + m :=
 @[simp, norm_cast]
 theorem pow_coe (m : ℕ+) (n : ℕ) : ↑(m ^ n) = (m : ℕ) ^ n :=
   rfl
-
-@[deprecated one_lt_of_gt +typeChanged (since := "2026-05-07")]
-theorem one_lt_of_lt {a b : ℕ+} (hab : a < b) : 1 < b := hab.one_lt
 
 theorem add_one (a : ℕ+) : a + 1 = succPNat a := rfl
 
@@ -248,7 +243,7 @@ theorem sub_le (a b : ℕ+) : a - b ≤ a := by
   rw [← coe_le_coe, sub_coe]
   split_ifs with h
   · exact Nat.sub_le a b
-  · exact a.2
+  · exact a.pos
 
 theorem le_sub_one_of_lt {a b : ℕ+} (hab : a < b) : a ≤ b - (1 : ℕ+) := by
   rw [← coe_le_coe, sub_coe]
@@ -317,12 +312,12 @@ theorem mod_le (m k : ℕ+) : mod m k ≤ m ∧ mod m k ≤ k := by
 set_option backward.isDefEq.respectTransparency false in
 theorem dvd_iff {k m : ℕ+} : k ∣ m ↔ (k : ℕ) ∣ (m : ℕ) := by
   constructor <;> intro h
-  · rcases h with ⟨_, rfl⟩
+  · rcases h with ⟨-, rfl⟩
     apply dvd_mul_right
   · rcases h with ⟨a, h⟩
     obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (n := a) <| by
       rintro rfl
-      simp only [mul_zero, ne_zero] at h
+      simp at h
     use ⟨n.succ, n.succ_pos⟩
     rw [← coe_inj, h, mul_coe, mk_coe]
 

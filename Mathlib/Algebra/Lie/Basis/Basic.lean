@@ -15,6 +15,7 @@ In this file we define bases of semisimple Lie algebras. Given an indexing type 
 Lie algebra consists of a non-degenerate matrix of integers `A` indexed by `ι × ι` and generators
 `h i`, `e i`, `f i` indexed by `ι`, each forming an `sl₂` triple, and satisfying the Chevalley-Serre
 relations:
+
 * `⁅h i, h j⁆ = 0`
 * `⁅h j, e i⁆ =  A i j • e i`
 * `⁅h j, f i⁆ = -A i j • f i`
@@ -23,7 +24,7 @@ relations:
 This concept appears not to have a name in the informal literature and so we call it simply a basis.
 With further axioms (constraining the structure constants which appear in products of the form
 `⁅e i, e j⁆`, `⁅f i, f j⁆`) one obtains the concept of a Weyl or Chevalley basis.
-See e.g., [serre1965](Ch. V, §4, §6).
+See e.g., {cite "serre1965"}[J.P. Serre, _Complex Semisimple Lie Algebras_ (Ch. V, §4, §6)].
 
 ## Main definitions / results:
 
@@ -35,7 +36,6 @@ See e.g., [serre1965](Ch. V, §4, §6).
 
 * Show that every semisimple Lie algebra has a basis.
 * Define Weyl, Chevalley bases.
-
 -/
 
 @[expose] public section
@@ -77,7 +77,6 @@ variable {ι R L : Type*} [Finite ι] [CommRing R] [LieRing L] [LieAlgebra R L]
   {H : LieSubalgebra R L} (b : Basis ι H)
 
 @[simp] lemma A_diag_eq_two [HasUniqueDiv L] (i : ι) : b.A i i = 2 := by
-  have : NoZeroSMulDivisors ℤ L := HasUniqueDiv.to_noZeroSMulDivisors_int
   have aux : (b.A i i - 2) • b.e i = 0 := by
     rw [sub_smul, ofNat_smul_eq_nsmul, ← (b.sl2 i).lie_h_e_nsmul, b.lie_h_e i i]; abel
   rwa [IsAddTorsionFree.zsmul_eq_zero_iff_left (b.sl2 i).e_ne_zero, sub_eq_zero] at aux
@@ -216,7 +215,7 @@ private lemma iSup_cartan_borelLower_borelUpper_eq_top_aux
       · rw [← lie_skew, neg_mem_iff]
         exact LieSubmodule.mem_sup_right <| LieSubalgebra.lie_mem _ hyu hv
 
-/-- Lemma 4.5 from [Geck][Geck2017]. -/
+/-- Lemma 4.5 from {cite "Geck2017"}[Geck]. -/
 lemma iSup_cartan_borelLower_borelUpper_eq_top :
     iSup ![H.toLieSubmodule, b.borelLower, b.borelUpper] = ⊤ := by
   suffices H.toLieSubmodule ⊔ b.borelLower ⊔ b.borelUpper = ⊤ by simpa
@@ -269,7 +268,7 @@ def baseSupp (i : ι) : Dual R H :=
   let e := LinearEquiv.ofEq _ _ b.coe_cartan_eq_span
   let f (k : ι) : R := b.A i k • (Basis.span b.linInd).repr (e <| b.h' j) k
   change ∑ k, f k = _
-  have : f = fun k ↦ if j = k then (b.A i k : R) else 0 := by
+  have : f = fun k ↦ if k = j then (b.A i k : R) else 0 := by
     have : (Basis.span b.linInd).repr (e <| b.h' j) = .single j 1 := Basis.span_repr_eq_single _ _
     ext k
     simp [f, this, Finsupp.single_apply]
@@ -330,7 +329,7 @@ lemma linearIndependent_baseSupp [IsDomain R] [CharZero R] :
 
 variable [IsDomain R] [CharZero R]
 
-/-- Lemma 4.4 from [Geck][Geck2017]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
 lemma borelUpper_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelUpper ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • b.baseSupp i) := by
@@ -374,7 +373,7 @@ lemma borelUpper_le_biSup :
     convert mem_biSup_genWeightSpace_of hs hu hv
     rw [iSup_subtype', iSup_subtype', ← e.iSup_comp]; rfl
 
-/-- Lemma 4.4 from [Geck][Geck2017]. -/
+/-- Lemma 4.4 from {cite "Geck2017"}[Geck]. -/
 lemma borelLower_le_biSup :
     letI := b.isLieAbelian_cartan
     b.borelLower ≤ ⨆ (n : ι → ℕ) (_ : n ≠ 0), rootSpace H (∑ i, n i • (-b.baseSupp) i) := by

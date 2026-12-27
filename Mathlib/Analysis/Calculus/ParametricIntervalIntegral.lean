@@ -5,7 +5,6 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-!
@@ -17,7 +16,6 @@ integrals. In the real case, we also show that parametric integrals of Cⁿ func
 universe u
 
 public section
-
 
 open TopologicalSpace MeasureTheory Filter Set
 

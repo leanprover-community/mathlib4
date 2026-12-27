@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -271,7 +271,7 @@ attribute [local instance] Functor.Braided.ofChosenFiniteProducts in
 /-- `mapCommGrp` is functorial in the left-exact functor. -/
 @[simps]
 noncomputable def mapCommGrpFunctor : (C ⥤ₗ D) ⥤ CommGrp C ⥤ CommGrp D where
-  obj F := F.1.mapCommGrp
+  obj F := F.obj.mapCommGrp
   map α := mapCommGrpNatTrans α.hom
 
 end Functor

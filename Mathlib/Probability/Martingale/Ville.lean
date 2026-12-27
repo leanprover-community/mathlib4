@@ -24,7 +24,7 @@ each time.
 
 ## References
 
-* [J. Ville, *Étude critique de la notion de collectif*][ville1939]
+* {cite "ville1939"}[J. Ville, _Étude critique de la notion de collectif_]
 -/
 
 public section
@@ -43,10 +43,11 @@ threshold on a set of measure at most its initial expectation divided by the thr
 theorem measure_exists_le_ge_le_integral_div (hf : Supermartingale f 𝒢 μ)
     (hnonneg : ∀ n, 0 ≤ᵐ[μ] f n) {a : ℝ} (ha : 0 < a) (N : ℕ) :
     μ.real {ω | ∃ k ≤ N, a ≤ f k ω} ≤ μ[f 0] / a := by
-  let τ : Ω → WithTop ℕ := fun ω ↦ (hittingBtwn f (Set.Ici a) 0 N ω : ℕ)
+  let τ : Ω → WithTop ℕ := fun ω ↦ ((f · ω).hittingBtwn (Set.Ici a) 0 N : ℕ)
   have hτ : IsStoppingTime 𝒢 τ :=
     hf.stronglyAdapted.adapted.isStoppingTime_hittingBtwn measurableSet_Ici
-  have hN (ω) : τ ω ≤ N := WithTop.coe_le_coe.mpr (hittingBtwn_le ω)
+  have hN (ω) : τ ω ≤ N :=
+    WithTop.coe_le_coe.mpr ((f · ω).hittingBtwn_le _ _ _)
   have hint : Integrable (stoppedValue f τ) μ :=
     integrable_stoppedValue ℕ hτ hf.integrable hN
   have hnonnegτ : 0 ≤ᵐ[μ] stoppedValue f τ :=

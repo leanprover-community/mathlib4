@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.NumberTheory.PrimeCounting
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.Nat.Squarefree
 
@@ -25,7 +24,6 @@ than or equal to `n`.
 -/
 
 @[expose] public section
-
 
 open Finset
 

@@ -62,8 +62,7 @@ theorem tsub_add_tsub_cancel (hab : b ≤ a) (hcb : c ≤ b) : a - b + (b - c) =
 theorem tsub_tsub_tsub_cancel_right (h : c ≤ b) : a - c - (b - c) = a - b := by
   rw [tsub_tsub, add_tsub_cancel_of_le h]
 
-/-! #### Lemmas that assume that an element is `AddLECancellable`. -/
-
+/-! ## Lemmas that assume that an element is `AddLECancellable`. -/
 
 namespace AddLECancellable
 
@@ -174,8 +173,7 @@ end AddLECancellable
 
 section Contra
 
-/-! ### Lemmas where addition is order-reflecting. -/
-
+/-! ## Lemmas where addition is order-reflecting. -/
 
 variable [AddLeftReflectLE α]
 

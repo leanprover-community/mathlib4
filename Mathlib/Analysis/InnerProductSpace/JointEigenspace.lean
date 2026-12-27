@@ -37,7 +37,6 @@ and a proof obligation that the basis vectors are eigenvectors.
 ## Tags
 
 symmetric operator, simultaneous eigenspaces, joint eigenspaces
-
 -/
 
 public section
@@ -78,8 +77,8 @@ theorem orthogonalFamily_iInf_eigenspaces (hT : ∀ i, (T i).IsSymmetric) :
   have H := orthogonalFamily_eigenspaces (hT a) ha
   simp only [Submodule.coe_subtypeₗᵢ, Submodule.coe_subtype, Subtype.forall] at H
   apply H
-  · exact (Submodule.mem_iInf <| fun _ ↦ eigenspace (T _) (f _)).mp Ef.2 _
-  · exact (Submodule.mem_iInf <| fun _ ↦ eigenspace (T _) (g _)).mp Eg.2 _
+  · exact (Submodule.mem_iInf <| fun _ ↦ eigenspace (T _) (f _)).mp Ef.property _
+  · exact (Submodule.mem_iInf <| fun _ ↦ eigenspace (T _) (g _)).mp Eg.property _
 
 variable [FiniteDimensional 𝕜 E]
 
@@ -140,11 +139,6 @@ theorem directSum_isInternal_of_pairwise_commute [DecidableEq (n → 𝕜)]
   rw [OrthogonalFamily.isInternal_iff]
   · rw [iSup_iInf_eq_top_of_commute hT hC, top_orthogonal_eq_bot]
   · exact orthogonalFamily_iInf_eigenspaces hT
-
-set_option linter.dupNamespace false in
-@[deprecated (since := "2026-05-24")]
-alias LinearMap.IsSymmetric.directSum_isInternal_of_pairwise_commute :=
-  directSum_isInternal_of_pairwise_commute
 
 end RCLike
 

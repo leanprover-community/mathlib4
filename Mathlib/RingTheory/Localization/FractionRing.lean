@@ -31,6 +31,7 @@ public import Mathlib.RingTheory.Localization.Basic
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
@@ -103,7 +104,7 @@ theorem of_field [Field K] [Algebra R K] [FaithfulSMul R K]
   have := inj.noZeroDivisors _ (map_zero _) (map_mul _)
   have := Module.nontrivial R K
 { map_units x :=
-    .mk0 _ <| (map_ne_zero_iff _ inj).mpr <| mem_nonZeroDivisors_iff_ne_zero.mp x.2
+    .mk0 _ <| (map_ne_zero_iff _ inj).mpr <| mem_nonZeroDivisors_iff_ne_zero.mp x.property
   surj z := by
     have ⟨x, y, eq⟩ := surj z
     obtain rfl | hy := eq_or_ne y 0
@@ -228,7 +229,7 @@ protected theorem mul_inv_cancel (x : K) (hx : x ≠ 0) : x * IsFractionRing.inv
   exact (mk'_sec _ x).symm
 
 /-- A `CommRing` `K` which is the localization of an integral domain `R` at `R - {0}` is a field.
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 @[stacks 09FJ]
 noncomputable abbrev toField : Field K where
   __ := IsFractionRing.isDomain A
@@ -270,7 +271,7 @@ theorem mk'_mk_eq_div {r s} (hs : s ∈ nonZeroDivisors A) :
 
 @[simp]
 theorem mk'_eq_div {r} (s : nonZeroDivisors A) : mk' K r s = algebraMap A K r / algebraMap A K s :=
-  mk'_mk_eq_div s.2
+  mk'_mk_eq_div s.property
 
 variable (A) in
 theorem div_surjective (z : K) :
@@ -282,7 +283,7 @@ theorem isUnit_map_of_injective (hg : Function.Injective g) (y : nonZeroDivisors
     IsUnit (g y) :=
   haveI := g.domain_nontrivial
   IsUnit.mk0 (g y) <|
-    show g.toMonoidWithZeroHom y ≠ 0 from map_ne_zero_of_mem_nonZeroDivisors g hg y.2
+    show g.toMonoidWithZeroHom y ≠ 0 from map_ne_zero_of_mem_nonZeroDivisors g hg y.property
 
 theorem mk'_eq_zero_iff_eq_zero [Algebra R K] [IsFractionRing R K] {x : R} {y : nonZeroDivisors R} :
     mk' K x y = 0 ↔ x = 0 := by
@@ -319,8 +320,8 @@ theorem algHom_commutes (e : K₁ →ₐ[A] K₂) (f : L₁ →ₐ[B] L₂) (x :
     IsScalarTower.algebraMap_apply A B L₁, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
 
 theorem algEquiv_commutes (e : K₁ ≃ₐ[A] K₂) (f : L₁ ≃ₐ[B] L₂) (x : K₁) :
-    algebraMap K₂ L₂ (e x) = f (algebraMap K₁ L₁ x) := by
-  exact algHom_commutes e.toAlgHom f.toAlgHom _
+    algebraMap K₂ L₂ (e x) = f (algebraMap K₁ L₁ x) :=
+  algHom_commutes e.toAlgHom f.toAlgHom _
 
 end commutes
 
@@ -331,7 +332,7 @@ variable (A K) in
 the image of `algebraMap A K` is equal to the whole field `K`. -/
 theorem closure_range_algebraMap : Subfield.closure (Set.range (algebraMap A K)) = ⊤ :=
   top_unique fun z _ ↦ by
-    obtain ⟨_, _, -, rfl⟩ := div_surjective A z
+    obtain ⟨-, -, -, rfl⟩ := div_surjective A z
     apply div_mem <;> exact Subfield.subset_closure ⟨_, rfl⟩
 
 variable {L : Type*} [Field L] {g : A →+* L} {f : K →+* L}
@@ -423,7 +424,7 @@ and an injective ring hom `g : A →+* L` where `L` is a field,
 field hom induced from `K` to `L` maps `f x / f y` to `g x / g y` for all
 `x : A, y ∈ NonZeroDivisors A`. -/
 theorem lift_mk' (hg : Injective g) (x) (y : nonZeroDivisors A) :
-    lift hg (mk' K x y) = g x / g y := by simp only [mk'_eq_div, map_div₀, lift_algebraMap]
+    lift hg (mk' K x y) = g x / g y := by simp
 
 /-- Given commutative rings `A, B` where `B` is an integral domain, with fraction rings `K`, `L`
 and an injective ring hom `j : A →+* B`, we get a ring hom
@@ -471,9 +472,11 @@ theorem ringEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C]
 
 variable (A K)
 
-/-- A ring automorphism of a ring induces an ring automorphism of its fraction field.
+/--
+A ring automorphism of a ring induces an ring automorphism of its fraction field.
 
-This is a bundled version of `ringEquivOfRingEquiv`. -/
+This is a bundled version of `ringEquivOfRingEquiv`.
+-/
 noncomputable def ringEquivOfRingEquivHom : (A ≃+* A) →* (K ≃+* K) where
   toFun := ringEquivOfRingEquiv
   map_one' := ringEquivOfRingEquiv_refl
@@ -496,13 +499,13 @@ section semilinearEquivOfRingEquiv
 variable {A B : Type*} (K L : Type*) [CommRing A] [CommRing B] [CommRing K] [CommRing L]
     [Algebra A K] [IsFractionRing A K] [Algebra B L] [IsFractionRing B L] (f : A ≃+* B)
 
-local instance : RingHomInvPair (f : A →+* B) f.symm :=
+local instance : RingHomInvPair f.toRingHom f.symm.toRingHom :=
   RingHomInvPair.of_ringEquiv f
 
 /-- Given rings `A, B` and localization maps to their fraction rings
 `f : A →+* K, g : B →+* L`, an isomorphism `h : A ≃+* B` induces a semilinear equivalence
 fraction rings `K ≃ₛₗ[f.toRingHom] L`. -/
-noncomputable def semilinearEquivOfRingEquiv : K ≃ₛₗ[(f : A →+* B)] L :=
+noncomputable def semilinearEquivOfRingEquiv : K ≃ₛₗ[f.toRingHom] L :=
 { ringEquivOfRingEquiv f with
   map_smul' r x := by simp [Algebra.smul_def] }
 
@@ -521,10 +524,10 @@ lemma semilinearEquivOfRingEquiv_symm_apply (x : L) :
 set_option backward.isDefEq.respectTransparency.types false in
 lemma semilinearEquivOfRingEquiv_comp {C : Type*} (M : Type*) [CommRing C] [CommRing M]
     [Algebra C M] [IsFractionRing C M] (g : B ≃+* C) :
-    let : RingHomCompTriple f (g : B →+* C) (f.trans g : A →+* C) := ⟨rfl⟩
-    let : RingHomCompTriple g.symm (f.symm : B →+* A) ((f.trans g).symm : C →+* A) := ⟨rfl⟩
+    let : RingHomCompTriple f.toRingHom g.toRingHom (f.trans g).toRingHom := ⟨rfl⟩
+    let : RingHomCompTriple g.symm.toRingHom f.symm.toRingHom (f.trans g).symm.toRingHom := ⟨rfl⟩
     (semilinearEquivOfRingEquiv K M (f.trans g)) =
-      LinearEquiv.trans (σ₁₃ := (f.trans g)) (σ₃₁ := (f.trans g).symm)
+      LinearEquiv.trans (σ₁₃ := (f.trans g).toRingHom) (σ₃₁ := (f.trans g).symm.toRingHom)
       (semilinearEquivOfRingEquiv K L f)
       (semilinearEquivOfRingEquiv L M g) := by
   ext a
@@ -574,9 +577,8 @@ variable {A B C D : Type*}
   [Algebra FA FD] [IsScalarTower A FA FD]
 
 /-- An algebra isomorphism of rings induces an algebra isomorphism of fraction fields. -/
-noncomputable def fieldEquivOfAlgEquiv (f : B ≃ₐ[A] C) : FB ≃ₐ[FA] FC where
-  __ := IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv
-  commutes' x := by
+noncomputable def fieldEquivOfAlgEquiv (f : B ≃ₐ[A] C) : FB ≃ₐ[FA] FC :=
+  .ofCommutes (IsFractionRing.ringEquivOfRingEquiv f.toRingEquiv) fun x ↦ by
     obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective A x
     simp_rw [map_div₀, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply A B FB]
     simp [← IsScalarTower.algebraMap_apply A C FC]
@@ -616,9 +618,11 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   [Algebra A K] [Algebra B L] [IsFractionRing A K] [IsFractionRing B L]
   [Algebra A L] [IsScalarTower A B L] [Algebra K L] [IsScalarTower A K L]
 
-/-- An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
+/--
+An algebra automorphism of a ring induces an algebra automorphism of its fraction field.
 
-This is a bundled version of `fieldEquivOfAlgEquiv`. -/
+This is a bundled version of `fieldEquivOfAlgEquiv`.
+-/
 noncomputable def fieldEquivOfAlgEquivHom : (B ≃ₐ[A] B) →* (L ≃ₐ[K] L) where
   toFun := fieldEquivOfAlgEquiv K L L
   map_one' := fieldEquivOfAlgEquiv_refl A B K L
@@ -705,7 +709,7 @@ theorem fixingSubgroup_range_algebraMap :
       fixingSubgroup G (Set.range (algebraMap K L)) := by
   simp_rw [Subgroup.ext_iff, mem_fixingSubgroup_iff, Set.forall_mem_range]
   refine fun g ↦ ⟨fun h x ↦ ?_, fun h x ↦ FaithfulSMul.algebraMap_injective B L ?_⟩
-  · obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective A x
+  · obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective A x
     simp_rw [map_div₀, ← IsScalarTower.algebraMap_apply,
       IsScalarTower.algebraMap_apply A B L, smul_div₀', ← algebraMap.smul', h]
   · simp_rw [algebraMap.smul', ← IsScalarTower.algebraMap_apply,
@@ -739,7 +743,7 @@ variable (A)
 We instantiate this definition as generally as possible, and assume that the
 commutative ring `R` is an integral domain only when this is needed for proving.
 
-In this generality, this construction is also known as the *total fraction ring* of `R`.
+In this generality, this construction is also known as the _total fraction ring_ of `R`.
 -/
 abbrev FractionRing :=
   Localization (nonZeroDivisors R)
@@ -776,7 +780,7 @@ variable [Field K] [Algebra R K] [FaithfulSMul R K]
 
 /-- This is not an instance because it creates a diamond when `K = FractionRing R`.
 Should usually be introduced locally along with `isScalarTower_liftAlgebra`
-See note [reducible non-instances]. -/
+See {library_note}`reducible non-instances`. -/
 noncomputable abbrev liftAlgebra : Algebra (FractionRing R) K :=
   have := IsDomain.of_faithfulSMul R K
   RingHom.toAlgebra (IsFractionRing.lift (FaithfulSMul.algebraMap_injective R K))

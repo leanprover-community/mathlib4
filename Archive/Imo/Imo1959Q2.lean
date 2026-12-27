@@ -10,11 +10,11 @@ public import Mathlib.Analysis.Real.Sqrt
 /-!
 # IMO 1959 Q2
 
-For what real values of $x$ is
+For what real values of `x` is
 
-$\sqrt{x+\sqrt{2x-1}} + \sqrt{x-\sqrt{2x-1}} = A,$
+$`\sqrt{x+\sqrt{2x-1}} + \sqrt{x-\sqrt{2x-1}} = A,`
 
-given (a) $A=\sqrt{2}$, (b) $A=1$, (c) $A=2$,
+given (a) $`A=\sqrt{2}`, (b) `A=1`, (c) `A=2`,
 where only non-negative real numbers are admitted for square roots?
 
 We encode the equation as a predicate saying both that the equation holds
@@ -23,8 +23,8 @@ and that all arguments of square roots are nonnegative.
 Then we follow second solution from the
 [Art of Problem Solving](https://artofproblemsolving.com/wiki/index.php/1959_IMO_Problems/Problem_2)
 website.
-Namely, we rewrite the equation as $\sqrt{2x-1}+1+|\sqrt{2x-1}-1|=A\sqrt{2}$,
-then consider the cases $\sqrt{2x-1}\le 1$ and $1 < \sqrt{2x-1}$ separately.
+Namely, we rewrite the equation as $`\sqrt{2x-1}+1+|\sqrt{2x-1}-1|=A\sqrt{2}`,
+then consider the cases $`\sqrt{2x-1}\le 1` and $`1 < \sqrt{2x-1}` separately.
 -/
 
 @[expose] public section

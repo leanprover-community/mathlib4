@@ -11,18 +11,17 @@ public import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
 public import Mathlib.RingTheory.Binomial
 
 import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # Binomial Series
 
 This file introduces the binomial series:
-$$
+$$`
 \sum_{k=0}^{\infty} \; \binom{a}{k} \; x^k = 1 + a x + \frac{a(a-1)}{2!} x^2 +
   \frac{a(a-1)(a-2)}{3!} x^3 + \cdots
-$$
-where $a$ is an element of a normed field $\mathbb{K}$,
-and $x$ is an element of a normed algebra over $\mathbb{K}$.
+`
+where `a` is an element of a normed field $`\mathbb{K}`,
+and `x` is an element of a normed algebra over $`\mathbb{K}`.
 
 ## Main Statements
 
@@ -43,7 +42,7 @@ lemma Complex.ofReal_choose (a : ℝ) (n : ℕ) :
     ↑(Ring.choose a n) = Ring.choose (a : ℂ) n :=
   Ring.map_choose (algebraMap ℝ ℂ) _ _
 
-/-- **Binomial series**: the (scalar) formal multilinear series with coefficients given
+/-- *Binomial series*: the (scalar) formal multilinear series with coefficients given
 by `Ring.choose a`. The sum of this series is `fun x ↦ (1 + x) ^ a` within the radius
 of convergence. -/
 noncomputable def binomialSeries {𝕂 : Type u} [Field 𝕂] [CharZero 𝕂] (𝔸 : Type v)
@@ -177,7 +176,7 @@ theorem one_div_sub_pow_hasFPowerSeriesOnBall_zero (a : ℕ) {z : ℂ} (hz : z �
   have := one_div_one_sub_pow_hasFPowerSeriesOnBall_zero a
   rw [← map_zero (z⁻¹ • 1 : ℂ →L[ℂ] ℂ)] at this
   have := this.compContinuousLinearMap
-  have H : 1 / ‖(z⁻¹ • 1 : ℂ →L[ℂ] ℂ)‖ₑ = ‖z‖ₑ := by simp [enorm_smul, enorm_inv, hz]
+  have H : 1 / ‖(z⁻¹ • 1 : ℂ →L[ℂ] ℂ)‖ₑ = ‖z‖ₑ := by simp [eNorm_smul, eNorm_inv, hz]
   simp only [one_div, FunLike.coe_smul, H, Function.comp_def] at this
   convert (this.const_smul (c := (z ^ (a + 1))⁻¹)).congr ?_
   · ext n
@@ -240,7 +239,7 @@ theorem one_add_rpow_hasFPowerSeriesOnBall_zero {a : ℝ} :
   convert (Complex.reCLM.comp_hasFPowerSeriesOnBall this.compContinuousLinearMap).congr ?_
   · ext; simp [Function.comp_def]
   · simp
-  · intro x hx; simp_all; norm_cast
+  · intro x hx; simp; norm_cast
 
 theorem one_add_rpow_hasFPowerSeriesAt_zero {a : ℝ} :
     HasFPowerSeriesAt (fun x ↦ (1 + x) ^ a) (binomialSeries ℝ a) 0 :=
@@ -260,7 +259,7 @@ theorem one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero (a : ℝ) :
     norm_cast
   · simp
   · intro x hx
-    have : |x| < 1 := by simpa [enorm_eq_nnnorm] using! hx
+    have : |x| < 1 := by simpa [eNorm_eq_nnNorm] using! hx
     have : 0 ≤ 1 - x := by grind
     simp [-Complex.inv_re, ← Complex.ofReal_one, ← Complex.ofReal_sub, ← Complex.ofReal_cpow this]
 
@@ -277,7 +276,7 @@ theorem one_div_sub_pow_hasFPowerSeriesOnBall_zero (a : ℕ) {r : ℝ} (hr : r �
       ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply,
       FormalMultilinearSeries.compContinuousLinearMap_apply]
     simp [-Complex.inv_re, ← Complex.ofReal_pow, ← Complex.ofReal_inv]
-  · simp [enorm_eq_nnnorm]
+  · simp [eNorm_eq_nnNorm]
 
 theorem one_div_sub_hasFPowerSeriesOnBall_zero {r : ℝ} (hr : r ≠ 0) :
     HasFPowerSeriesOnBall (fun x ↦ 1 / (r - x)) (.ofScalars ℝ fun n ↦ (r ^ (n + 1))⁻¹) 0 ‖r‖ₑ := by

@@ -14,11 +14,9 @@ import Mathlib.Tactic.MkIffOfInductiveProp
 ## Main definitions
 
 * `List.Triplewise` says that a predicate applies to all ordered triples of elements of a list.
-
 -/
 
 public section
-
 
 namespace List
 

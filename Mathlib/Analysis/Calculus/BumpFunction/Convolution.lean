@@ -21,16 +21,16 @@ We also provide estimates in the case if `g x` is close to `g x₀` on this ball
 
 ## Main results
 
-- `ContDiffBump.convolution_tendsto_right_of_continuous`:
+* `ContDiffBump.convolution_tendsto_right_of_continuous`:
   Let `g` be a continuous function; let `φ i` be a family of `ContDiffBump 0` functions with.
   If `(φ i).rOut` tends to zero along a filter `l`,
   then `((φ i).normed μ ⋆[lsmul ℝ ℝ, μ] g) x₀` tends to `g x₀` along the same filter.
-- `ContDiffBump.convolution_tendsto_right`: generalization of the above lemma.
-- `ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`: let `g` be a locally
+* `ContDiffBump.convolution_tendsto_right`: generalization of the above lemma.
+* `ContDiffBump.ae_convolution_tendsto_right_of_locallyIntegrable`: let `g` be a locally
   integrable function. Then the convolution of `g` with a family of bump functions with
   support tending to `0` converges almost everywhere to `g`.
 
-## Keywords
+## Tags
 
 convolution, smooth function, bump function
 -/
@@ -118,7 +118,7 @@ theorem ae_convolution_tendsto_right_of_locallyIntegrable
       hg.integrableOn_isCompact (isCompact_closedBall _ _)
   · apply tendsto_const_nhds.congr (fun i ↦ ?_)
     rw [← integral_neg_eq_self]
-    simp only [sub_neg_eq_add, integral_add_left_eq_self, integral_normed]
+    simp [integral_add_left_eq_self, integral_normed]
   · filter_upwards with i
     change support ((ContDiffBump.normed (φ i) μ) ∘ (fun y ↦ x₀ - y)) ⊆ closedBall x₀ (φ i).rOut
     simp only [support_comp_eq_preimage, support_normed_eq]

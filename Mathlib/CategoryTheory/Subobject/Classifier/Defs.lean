@@ -5,26 +5,25 @@ Authors: Charlie Conneen, Pablo Donato, Klaus Gy
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 public import Mathlib.CategoryTheory.Limits.Shapes.RegularMono
 public import Mathlib.CategoryTheory.Subobject.Presheaf
 
-/-!
+import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
 
+/-!
 # Subobject Classifier
 
 We define a structure containing the data of a subobject classifier in a category `C` as
 `CategoryTheory.Subobject.Classifier C`.
 
 c.f. the following Lean 3 code, where similar work was done:
-https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean
+{url}`https://github.com/b-mehta/topos/blob/master/src/subobject_classifier.lean`
 
 ## Main definitions
 
 Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.Subobject.Classifier C` is the data of a subobject classifier in `C`.
-
 * `CategoryTheory.HasSubobjectClassifier C` says that there is at least one subobject classifier.
   `Ω C` denotes a choice of subobject classifier.
 
@@ -32,7 +31,6 @@ Let `C` refer to a category with a terminal object.
 
 * It is a theorem that the truth morphism `⊤_ C ⟶ Ω C` is a (split, and therefore regular)
   monomorphism, simply because its source is the terminal object.
-
 * An instance of `IsRegularMonoCategory C` is exhibited for any category with a subobject
   classifier.
 
@@ -42,15 +40,14 @@ Let `C` refer to a category with a terminal object.
 
 * `CategoryTheory.SubobjectRepresentableBy.classifier`: any representation `Ω` of
   `CategoryTheory.Subobject.presheaf C` is a subobject classifier in `C`.
-
 * `CategoryTheory.hasClassifier_isRepresentable_iff`: from the two above mappings, we get that a
   category `C` with pullbacks has a subobject classifier if and only if the subobjects presheaf
-  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of [MM92]).
+  `CategoryTheory.Subobject.presheaf C` is representable (Proposition 1 in Section I.3 of
+  {cite "maclanemoerdijk1992"}[Mac Lane–Moerdijk 1992]).
 
 ## References
 
-* [S. MacLane and I. Moerdijk, *Sheaves in Geometry and Logic*][MM92]
-
+* {cite "maclanemoerdijk1992"}[S. Mac Lane and I. Moerdijk, _Sheaves in Geometry and Logic_]
 -/
 
 @[expose] public section
@@ -76,6 +73,7 @@ namespace Subobject
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 An equivalent formulation replaces `Ω₀` with the terminal object.
 -/
 structure Classifier (C : Type u) [Category.{v} C] where
@@ -190,6 +188,7 @@ lemma isPullback_χ : IsPullback m (Classifier.χ₀ _ U) (χ m) (truth C) :=
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 commutes.
 -/
 @[reassoc]
@@ -219,6 +218,7 @@ instance : IsRegularMono (truth C) := ⟨⟨truthIsRegularMono⟩⟩
       v                       v
       Ω₀ ------truth--------> Ω
 ```
+
 being a pullback for any monic `m` means that every monomorphism
 in `C` is the pullback of a regular monomorphism; since regularity
 is stable under base change, every monomorphism is regular.
@@ -261,24 +261,27 @@ section RepresentableBy
 variable {C : Type u} [Category.{v} C] [HasPullbacks C] (𝒞 : Classifier C)
 
 /-- The subobject of `𝒞.Ω` corresponding to the `truth` morphism. -/
-abbrev truth_as_subobject : Subobject 𝒞.Ω :=
+abbrev truthAsSubobject : Subobject 𝒞.Ω :=
   Subobject.mk 𝒞.truth
+
+@[deprecated (since := "2026-12-21")]
+alias truth_as_subobject := truthAsSubobject
 
 lemma surjective_χ {X : C} (φ : X ⟶ 𝒞.Ω) :
     ∃ (Z : C) (i : Z ⟶ X) (_ : Mono i), φ = 𝒞.χ i :=
   ⟨Limits.pullback φ 𝒞.truth, pullback.fst _ _, inferInstance, 𝒞.uniq _ (by
-    convert IsPullback.of_hasPullback φ 𝒞.truth)⟩
+    exact IsPullback.of_hasPullback φ 𝒞.truth)⟩
 
 @[simp]
 lemma pullback_χ_obj_mk_truth {Z X : C} (i : Z ⟶ X) [Mono i] :
-    (Subobject.pullback (𝒞.χ i)).obj 𝒞.truth_as_subobject = .mk i :=
+    (Subobject.pullback (𝒞.χ i)).obj 𝒞.truthAsSubobject = .mk i :=
   Subobject.pullback_obj_mk (𝒞.isPullback i).flip
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma χ_pullback_obj_mk_truth_arrow {X : C} (φ : X ⟶ 𝒞.Ω) :
-    𝒞.χ ((Subobject.pullback φ).obj 𝒞.truth_as_subobject).arrow = φ := by
-  obtain ⟨Z, i, _, rfl⟩ := 𝒞.surjective_χ φ
+    𝒞.χ ((Subobject.pullback φ).obj 𝒞.truthAsSubobject).arrow = φ := by
+  obtain ⟨Z, i, -, rfl⟩ := 𝒞.surjective_χ φ
   refine (𝒞.uniq _ (?_ : IsPullback _ (𝒞.χ₀ _) _ _)).symm
   refine (IsPullback.of_hasPullback 𝒞.truth (𝒞.χ i)).flip.of_iso
     (underlyingIso _).symm (Iso.refl _) (Iso.refl _) (Iso.refl _)
@@ -292,7 +295,7 @@ set_option backward.isDefEq.respectTransparency false in
 noncomputable def representableBy :
     (Subobject.presheaf C).RepresentableBy 𝒞.Ω where
   homEquiv := {
-    toFun φ := (Subobject.pullback φ).obj 𝒞.truth_as_subobject
+    toFun φ := (Subobject.pullback φ).obj 𝒞.truthAsSubobject
     invFun x := 𝒞.χ x.arrow
     left_inv φ := by simp
     right_inv x := by simp
