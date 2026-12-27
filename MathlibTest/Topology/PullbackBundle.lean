@@ -14,7 +14,7 @@ open Bundle Topology Manifold ContDiff
 section FiberBundle
 
 variable {B B' B'' F : Type*} {E : B → Type*} [TopologicalSpace B] [TopologicalSpace B']
-  [TopologicalSpace B''] [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)]
+  [TopologicalSpace B''] [TopologicalSpace F]
   [∀ x, TopologicalSpace (E x)] [∀ x, Nonempty (E x)] [FiberBundle F E]
   (f : C(B', B)) (g : C(B'', B')) (e : B' ≃ₜ B)
 
@@ -43,7 +43,7 @@ variable {𝕜 B B' F EB HB EB' HB' : Type*} {E : B → Type*} {n : ℕ∞ω}
   [TopologicalSpace B] [ChartedSpace HB B] {IB : ModelWithCorners 𝕜 EB HB}
   [NormedAddCommGroup EB'] [NormedSpace 𝕜 EB'] [TopologicalSpace HB']
   [TopologicalSpace B'] [ChartedSpace HB' B'] {IB' : ModelWithCorners 𝕜 EB' HB'}
-  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpace F E)]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)]
   [FiberBundle F E] [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB]
   (f : C^n⟮IB', B'; IB, B⟯)

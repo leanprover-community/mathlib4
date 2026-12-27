@@ -53,8 +53,8 @@ def fiberPrebundle : FiberPrebundle F (Bundle.Trivial B F) where
   continuous_trivChange _ _ := continuousOn_id
   totalSpaceMk_isInducing _ := isInducing_const_prod.2 .id
 
-instance topologicalSpace : TopologicalSpace (TotalSpace F (Trivial B F)) :=
-  (fiberPrebundle B F).totalSpaceTopology
+/-- Fiber bundle instance on the trivial bundle. -/
+instance fiberBundle : FiberBundle F (Bundle.Trivial B F) := (fiberPrebundle B F).toFiberBundle
 
 theorem isInducing_toProd : IsInducing (TotalSpace.toProd B F) := by
   refine isInducing_iff_nhds.2 fun x ↦ ?_
@@ -66,7 +66,7 @@ theorem isInducing_toProd : IsInducing (TotalSpace.toProd B F) := by
 
 /-- The topology on the total space of the trivial bundle is induced by the projections to the base
 and to the fiber. -/
-theorem topologicalSpace_eq_inf : topologicalSpace B F =
+theorem topologicalSpace_eq_inf : FiberBundle.topologicalSpaceTotalSpace F (Trivial B F) =
     induced TotalSpace.proj ‹_› ⊓ induced (TotalSpace.trivialSnd B F) ‹_› := by
   rw [(isInducing_toProd B F).eq_induced, instTopologicalSpaceProd, induced_inf, induced_compose,
     induced_compose]
@@ -97,12 +97,9 @@ set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma toOpenPartialHomeomorph_trivialization_symm_apply (v : B × F) :
     (trivialization B F).toOpenPartialHomeomorph.symm v = ⟨v.1, v.2⟩ := rfl
 
-/-- Fiber bundle instance on the trivial bundle. -/
-@[simps] instance fiberBundle : FiberBundle F (Bundle.Trivial B F) where
-  trivializationAt' _ := trivialization B F
-  mem_baseSet_trivializationAt' := mem_univ
-  totalSpaceMk_isInducing' _ := (homeomorphProd B F).symm.isInducing.comp
-    (isInducing_const_prod.2 .id)
+@[simp]
+theorem trivializationAt_eq (b : B) :
+    trivializationAt F (Bundle.Trivial B F) b = trivialization B F := rfl
 
 @[deprecated "Preferred trivializations of the trivial bundle are equal to `trivialization B F`
   by definition." (since := "2026-12-27")]
@@ -173,8 +170,7 @@ theorem continuousOn_prod_comp_symm {e₁ e₁' : Pretrivialization F₁ (π F�
 end Bundle.Pretrivialization
 
 variable (F₁ E₁ F₂ E₂)
-variable [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]
-  [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
+variable [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
 /-- The fiberwise product of two fiber bundles, as a fiber prebundle. -/
@@ -193,12 +189,11 @@ noncomputable def FiberBundle.Prod.fiberPrebundle : FiberPrebundle (F₁ × F₂
     (FiberBundle.homeomorphAt F₁ E₁ b).isInducing.prodMap
       (FiberBundle.homeomorphAt F₂ E₂ b).isInducing
 
-/-- The topology on the total space of the fiberwise product of two fiber bundles `E₁`, `E₂`.
-It is induced from the diagonal embedding into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂`,
+/-- The product of two fiber bundles is a fiber bundle. The topology on the total space is induced
+from the diagonal embedding into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂`,
 see `FiberBundle.Prod.isInducing_diag`. -/
-noncomputable instance FiberBundle.Prod.topologicalSpace :
-    TopologicalSpace (TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)) :=
-  (FiberBundle.Prod.fiberPrebundle F₁ E₁ F₂ E₂).totalSpaceTopology
+noncomputable instance FiberBundle.prod : FiberBundle (F₁ × F₂) (E₁ ×ᵇ E₂) :=
+  (FiberBundle.Prod.fiberPrebundle F₁ E₁ F₂ E₂).toFiberBundle
 
 /-- The diagonal map from the total space of the fiberwise product of two fiber bundles
 `E₁`, `E₂` into `TotalSpace F₁ E₁ × TotalSpace F₂ E₂` is an inducing map. -/
@@ -261,15 +256,11 @@ noncomputable def Prod.invFun' (p : B × F₁ × F₂) : TotalSpace (F₁ × F�
 
 variable {e₁ e₂}
 
-omit [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
-  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] in
 theorem Prod.left_inv {x : TotalSpace (F₁ × F₂) (E₁ ×ᵇ E₂)}
     (h : x ∈ π (F₁ × F₂) (E₁ ×ᵇ E₂) ⁻¹' (e₁.baseSet ∩ e₂.baseSet)) :
     Prod.invFun' e₁ e₂ (Prod.toFun' e₁ e₂ x) = x :=
   (e₁.toPretrivialization.prod e₂.toPretrivialization).left_inv h
 
-omit [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
-  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] in
 theorem Prod.right_inv {x : B × F₁ × F₂}
     (h : x ∈ (e₁.baseSet ∩ e₂.baseSet) ×ˢ (univ : Set (F₁ × F₂))) :
     Prod.toFun' e₁ e₂ (Prod.invFun' e₁ e₂ x) = x :=
@@ -317,14 +308,10 @@ theorem prod_symm_apply (x : B) (w₁ : F₁) (w₂ : F₂) :
 
 end Bundle.Trivialization
 
-/-- The product of two fiber bundles is a fiber bundle. -/
-@[simps] noncomputable instance FiberBundle.prod : FiberBundle (F₁ × F₂) (E₁ ×ᵇ E₂) where
-  totalSpaceMk_isInducing' b := by
-    rw [← (Prod.isInducing_diag F₁ E₁ F₂ E₂).of_comp_iff]
-    exact (totalSpaceMk_isInducing F₁ E₁ b).prodMap (totalSpaceMk_isInducing F₂ E₂ b)
-  trivializationAt' b := (trivializationAt F₁ E₁ b).prod (trivializationAt F₂ E₂ b)
-  mem_baseSet_trivializationAt' b :=
-    ⟨mem_baseSet_trivializationAt F₁ E₁ b, mem_baseSet_trivializationAt F₂ E₂ b⟩
+@[simp]
+theorem FiberBundle.trivializationAt_prod (b : B) :
+    trivializationAt (F₁ × F₂) (E₁ ×ᵇ E₂) b =
+      (trivializationAt F₁ E₁ b).prod (trivializationAt F₂ E₂ b) := rfl
 
 end Prod
 
@@ -384,7 +371,7 @@ theorem continuousOn_pullback_comp_symm {e e' : Pretrivialization F (π F E)}
 
 end Bundle.Pretrivialization
 
-variable [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
+variable [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
 
 /-- The pullback of a fiber bundle under a continuous map, as a fiber prebundle. -/
 noncomputable def Pullback.fiberPrebundle (f : K) : FiberPrebundle F ((f : B' → B) *ᵖ E) where
@@ -398,12 +385,12 @@ noncomputable def Pullback.fiberPrebundle (f : K) : FiberPrebundle F ((f : B' �
   totalSpaceMk_isInducing x :=
     isInducing_const_prod.2 (FiberBundle.homeomorphAt F E (f x)).isInducing
 
-/-- The topology on the total space of a pullback bundle. It is the coarsest topology for which both
-the projections to the base and the map to the original bundle are continuous,
-see `Pullback.TotalSpace.topologicalSpace_eq_inf`. -/
-noncomputable instance Pullback.TotalSpace.topologicalSpace (f : K) :
-    TopologicalSpace (TotalSpace F ((f : B' → B) *ᵖ E)) :=
-  (Pullback.fiberPrebundle F E f).totalSpaceTopology
+variable {F E} in
+/-- The pullback of a fiber bundle under a continuous map is a fiber bundle. The topology on the
+total space is the coarsest topology for which both the projections to the base and the map to the
+original bundle are continuous, see `Pullback.TotalSpace.topologicalSpace_eq_inf`. -/
+noncomputable instance FiberBundle.pullback (f : K) : FiberBundle F ((f : B' → B) *ᵖ E) :=
+  (Pullback.fiberPrebundle F E f).toFiberBundle
 
 theorem inducing_pullbackTotalSpaceEmbedding (f : K) :
     IsInducing (@pullbackTotalSpaceEmbedding B F E B' f) := by
@@ -424,8 +411,8 @@ theorem inducing_pullbackTotalSpaceEmbedding (f : K) :
 /-- The topology on the total space of a pullback bundle is the coarsest topology for which both
 the projections to the base and the map to the original bundle are continuous. -/
 theorem Pullback.TotalSpace.topologicalSpace_eq_inf (f : K) :
-    Pullback.TotalSpace.topologicalSpace F E f =
-      induced TotalSpace.proj ‹_› ⊓ induced (Pullback.lift f) ‹_› := by
+    FiberBundle.topologicalSpaceTotalSpace F ((f : B' → B) *ᵖ E) =
+      induced TotalSpace.proj ‹_› ⊓ induced (Pullback.lift f) inferInstance := by
   rw [(inducing_pullbackTotalSpaceEmbedding F E f).eq_induced, instTopologicalSpaceProd,
     induced_inf, induced_compose, induced_compose]
   rfl
@@ -484,13 +471,8 @@ noncomputable def Bundle.Trivialization.pullback (e : Trivialization F (π F E))
   target_eq := rfl
   proj_toFun _ _ := rfl
 
-@[simps]
-noncomputable instance FiberBundle.pullback (f : K) :
-    FiberBundle F ((f : B' → B) *ᵖ E) where
-  totalSpaceMk_isInducing' x :=
-    (totalSpaceMk_isInducing F E (f x)).of_comp (Pullback.continuous_totalSpaceMk F E)
-      (Pullback.continuous_lift F E f)
-  trivializationAt' x := (trivializationAt F E (f x)).pullback f
-  mem_baseSet_trivializationAt' x := mem_baseSet_trivializationAt F E (f x)
+@[simp]
+theorem FiberBundle.trivializationAt_pullback (f : K) (x : B') :
+    trivializationAt F ((f : B' → B) *ᵖ E) x = (trivializationAt F E (f x)).pullback f := rfl
 
 end

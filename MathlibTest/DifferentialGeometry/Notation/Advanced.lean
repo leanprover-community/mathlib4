@@ -41,7 +41,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   -- `F` model fiber
   (n : WithTop ℕ∞)
-  (V : M → Type*) [TopologicalSpace (TotalSpace F V)]
+  (V : M → Type*)
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul 𝕜 (V x)]
@@ -339,7 +339,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
       Couldn't find a `NormedSpace` structure on `M` among local instances.
 [Elab.DiffGeo.MDiff] ✅️ Manifold
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
-  [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²²`
+  [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²¹`
   [Elab.DiffGeo.MDiff] Found model: `I`
 [Elab.DiffGeo.MDiff] Finding a model with corners for: `ContinuousLinearMap id' E'' E'''`
 [Elab.DiffGeo.MDiff] 💥️ TotalSpace
@@ -444,7 +444,7 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `M`
       Couldn't find a `NormedSpace` structure on `M` among local instances.
 [Elab.DiffGeo.MDiff] ✅️ Manifold
   [Elab.DiffGeo.MDiff] considering instance of type `ChartedSpace H M`
-  [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²⁵`
+  [Elab.DiffGeo.MDiff] `M` is a charted space over `H` via `inst✝²⁴`
   [Elab.DiffGeo.MDiff] Found model: `I`
 [Elab.DiffGeo.MDiff] Finding a model with corners for: `ContinuousLinearMap σ E'' E''''`
 [Elab.DiffGeo.MDiff] 💥️ TotalSpace

@@ -49,14 +49,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable
   (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  {V : M → Type*}
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
 
 variable
   (F' : Type*) [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
-  {V' : M → Type*} [TopologicalSpace (TotalSpace F' V')]
+  {V' : M → Type*}
   [∀ x, AddCommGroup (V' x)] [∀ x, Module 𝕜 (V' x)] [∀ x : M, TopologicalSpace (V' x)]
   [FiberBundle F' V']
 

@@ -111,7 +111,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   -- `F` model fiber
   (n : ℕ∞ω)
-  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  {V : M → Type*}
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
@@ -330,6 +330,8 @@ variable {ι : Type*} {x : M}
 section IsLinear
 
 omit [∀ x : M, TopologicalSpace (V x)] [FiberBundle F V]
+
+variable [TopologicalSpace (TotalSpace F V)]
 
 variable (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)) [e.IsLinear 𝕜]
   (b : Basis ι 𝕜 F)

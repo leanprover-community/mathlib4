@@ -24,13 +24,16 @@ To have a fiber bundle structure on `Bundle.TotalSpace F E`, one should
 additionally have the following data:
 
 * `F` should be a topological space;
-* There should be a topology on `Bundle.TotalSpace F E`, for which the projection to `B` is
-  a fiber bundle with fiber `F` (in particular, each fiber `E x` is homeomorphic to `F`);
-* For each `x`, the fiber `E x` should be a topological space, and the injection
-  from `E x` to `Bundle.TotalSpace F E` should be an embedding;
-* There should be a choice of bundle trivialization at each point.
+* For each `x`, the fiber `E x` should be a topological space;
+* There should be a choice of a pretrivialization of the bundle at each point, i.e., a bijection
+  `π ⁻¹' U ≃ U × F` for an open neighborhood `U` of this point, such that the transition maps
+  between the pretrivializations are continuous, and each of them induces the topology on `E x`.
 
-If all these conditions are satisfied, we register the typeclass `FiberBundle F E`.
+This data is given by the typeclass `FiberBundle F E`. It defines a topology on
+`Bundle.TotalSpace F E`, for which the projection to `B` is a fiber bundle with fiber `F` (in
+particular, each fiber `E x` is homeomorphic to `F`), and the injection from `E x` to
+`Bundle.TotalSpace F E` is an embedding. This topology is an instance, so one should never assume
+`[TopologicalSpace (Bundle.TotalSpace F E)]` together with `[FiberBundle F E]`.
 
 It is in general nontrivial to construct a fiber bundle. A way is to start from the knowledge of
 how changes of local trivializations act on the fiber. From this, one can construct the total space
@@ -431,6 +434,33 @@ theorem totalSpaceTopology_eq_iSup :
     exact continuousOn_iff_continuous_domRestrict.1
       (a.continuousOn_symm_of_continuousOn (a.continuous_trivChange · b))
 
+/-- Construct a fiber prebundle from a family of trivializations, for a bundle that already has a
+topology on its total space. The topology on the total space defined by this prebundle is equal to
+the original one, see `FiberPrebundle.totalSpaceTopology_ofTrivializations`. -/
+def ofTrivializations [TopologicalSpace (TotalSpace F E)] (e : B → Trivialization F (π F E))
+    (he : ∀ b, b ∈ (e b).baseSet) (hE : ∀ b, IsInducing (@TotalSpace.mk B F E b)) :
+    FiberPrebundle F E where
+  pretrivializationAt b := (e b).toPretrivialization
+  mem_base_pretrivializationAt := he
+  continuous_trivChange b₀ b₁ :=
+    ((e b₁).toOpenPartialHomeomorph.symm.trans (e b₀).toOpenPartialHomeomorph).continuousOn
+  totalSpaceMk_isInducing b := by
+    have hs (x : E b) : TotalSpace.mk b x ∈ (e b).source := (e b).mem_source.2 (he b)
+    exact IsInducing.subtypeVal.comp <|
+      (e b).toOpenPartialHomeomorph.toHomeomorphSourceTarget.isInducing.comp ((hE b).codRestrict hs)
+
+theorem totalSpaceTopology_ofTrivializations [t : TopologicalSpace (TotalSpace F E)]
+    (e : B → Trivialization F (π F E)) (he : ∀ b, b ∈ (e b).baseSet)
+    (hE : ∀ b, IsInducing (@TotalSpace.mk B F E b)) :
+    (ofTrivializations e he hE).totalSpaceTopology = t := by
+  refine TopologicalSpace.ext_nhds fun x ↦ ?_
+  rw [@Trivialization.nhds_eq_inf_comap _ _ _ _ _ _ t (e x.proj) x
+      ((e x.proj).mem_source.2 (he x.proj)),
+    @Trivialization.nhds_eq_inf_comap _ _ _ _ _ _ (ofTrivializations e he hE).totalSpaceTopology
+      ((ofTrivializations e he hE).trivializationAt x.proj) x
+      ((ofTrivializations e he hE).mem_pretrivializationAt_source x.proj x.snd)]
+  rfl
+
 end FiberPrebundle
 
 end Prebundle
@@ -440,28 +470,50 @@ end Prebundle
 section FiberBundle
 
 variable (F)
-variable [TopologicalSpace B] [TopologicalSpace F] (E : B → Type*)
-  [TopologicalSpace (TotalSpace F E)] [∀ b, TopologicalSpace (E b)]
+variable [TopologicalSpace B] [TopologicalSpace F] (E : B → Type*) [∀ b, TopologicalSpace (E b)]
 
 /-- A (topological) fiber bundle with fiber `F` over a base `B` is a space projecting on `B`
 for which the fibers are all homeomorphic to `F`, such that the local situation around each point
-is a direct product. -/
+is a direct product.
+
+The structure of a fiber bundle is given by a choice of a pretrivialization near each point.
+The topology on the total space is defined by these pretrivializations, see
+`FiberBundle.topologicalSpaceTotalSpace`. If the total space already has a topology, then use
+`FiberPrebundle.ofTrivializations`. -/
 class FiberBundle where
-  totalSpaceMk_isInducing' : ∀ b : B, IsInducing (@TotalSpace.mk B F E b)
-  trivializationAt' : B → Trivialization F (π F E)
-  mem_baseSet_trivializationAt' : ∀ b : B, b ∈ (trivializationAt' b).baseSet
+  /-- The prebundle that defines the topology on the total space and the preferred
+  trivializations. -/
+  toFiberPrebundle : FiberPrebundle F E
+
+/-- Make a `FiberBundle` from a `FiberPrebundle`. The total space of the bundle is equipped with the
+topology `FiberPrebundle.totalSpaceTopology`. -/
+@[instance_reducible]
+def FiberPrebundle.toFiberBundle {F : Type*} [TopologicalSpace F] {E : B → Type*}
+    [∀ b, TopologicalSpace (E b)] (a : FiberPrebundle F E) : FiberBundle F E := ⟨a⟩
 
 namespace FiberBundle
 
 variable [FiberBundle F E] (b : B)
 
-theorem totalSpaceMk_isInducing : IsInducing (@TotalSpace.mk B F E b) := totalSpaceMk_isInducing' b
+/-- The topology on the total space of a fiber bundle. -/
+instance topologicalSpaceTotalSpace : TopologicalSpace (TotalSpace F E) :=
+  (toFiberPrebundle : FiberPrebundle F E).totalSpaceTopology
+
+theorem totalSpaceMk_isInducing : IsInducing (@TotalSpace.mk B F E b) :=
+  (toFiberPrebundle : FiberPrebundle F E).inducing_totalSpaceMk_of_inducing_comp b <|
+    FiberPrebundle.totalSpaceMk_isInducing _ b
 
 /-- Trivialization of a fiber bundle at a point. -/
-abbrev trivializationAt : Trivialization F (π F E) := trivializationAt' b
+abbrev trivializationAt : Trivialization F (π F E) :=
+  (toFiberPrebundle : FiberPrebundle F E).trivializationAt b
 
 theorem mem_baseSet_trivializationAt : b ∈ (trivializationAt F E b).baseSet :=
-  mem_baseSet_trivializationAt' b
+  (toFiberPrebundle : FiberPrebundle F E).mem_base_pretrivializationAt b
+
+variable {F E} in
+/-- A version of `FiberBundle.mem_baseSet_trivializationAt` with implicit `F` and `E`. -/
+theorem mem_baseSet_trivializationAt' : b ∈ (trivializationAt F E b).baseSet :=
+  mem_baseSet_trivializationAt F E b
 
 /-- Atlas of a fiber bundle: the set of all preferred trivializations `trivializationAt F E b`. -/
 @[deprecated "Use the family of trivializations `trivializationAt F E` instead."
@@ -675,20 +727,6 @@ namespace FiberPrebundle
 variable {F : Type*} {E : B → Type*} [TopologicalSpace B] [TopologicalSpace F]
   [∀ x, TopologicalSpace (E x)] (a : FiberPrebundle F E)
 
-/-- Make a `FiberBundle` from a `FiberPrebundle`.  Concretely this means
-that, given a `FiberPrebundle` structure for a sigma-type `E` -- which consists of a
-number of "pretrivializations" identifying parts of `E` with product spaces `U × F` -- one
-establishes that for the topology constructed on the sigma-type using
-`FiberPrebundle.totalSpaceTopology`, these "pretrivializations" are actually
-"trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
-@[instance_reducible]
-def toFiberBundle : @FiberBundle B F _ _ E a.totalSpaceTopology _ :=
-  let _ := a.totalSpaceTopology
-  { totalSpaceMk_isInducing' := fun b ↦ a.inducing_totalSpaceMk_of_inducing_comp b
-      (a.totalSpaceMk_isInducing b)
-    trivializationAt' := a.trivializationAt
-    mem_baseSet_trivializationAt' := a.mem_base_pretrivializationAt }
-
 theorem continuous_proj : @Continuous _ _ a.totalSpaceTopology _ (π F E) := by
   let := a.totalSpaceTopology
   let := a.toFiberBundle
@@ -884,10 +922,14 @@ theorem toFiberPrebundle_pretrivializationAt (b : B) :
     Z.toFiberPrebundle.pretrivializationAt b = Z.localPretriv (Z.indexAt b) :=
   rfl
 
+/-- A fiber bundle constructed from core is indeed a fiber bundle. -/
+instance fiberBundle : FiberBundle F Z.Fiber :=
+  Z.toFiberPrebundle.toFiberBundle
+
 /-- Topological structure on the total space of a fiber bundle created from core, designed so
-that all the local trivialization are continuous. -/
-instance toTopologicalSpace : TopologicalSpace (Bundle.TotalSpace F Z.Fiber) :=
-  Z.toFiberPrebundle.totalSpaceTopology
+that all the local trivialization are continuous. It is the topology of `Z.fiberBundle`. -/
+abbrev toTopologicalSpace : TopologicalSpace (Bundle.TotalSpace F Z.Fiber) :=
+  inferInstance
 
 /-- The topology on the total space of a fiber bundle created from core is generated by the
 preimages of open sets under the local trivializations. -/
@@ -1024,10 +1066,6 @@ theorem mem_localTrivAt_baseSet (b : B) : b ∈ (Z.localTrivAt b).baseSet := by
 theorem mk_mem_localTrivAt_source : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
   simp only [mfld_simps]
 
-/-- A fiber bundle constructed from core is indeed a fiber bundle. -/
-instance fiberBundle : FiberBundle F Z.Fiber :=
-  Z.toFiberPrebundle.toFiberBundle
-
 protected theorem trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
 
 /-- The inclusion of a fiber into the total space is a continuous map. -/
@@ -1053,7 +1091,7 @@ variable (E : B → Type*) [TopologicalSpace B] [TopologicalSpace F]
 namespace FiberBundle
 section extend
 
-variable {E} [(x : B) → Zero (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
+variable {E} [(x : B) → Zero (E x)] [FiberBundle F E]
 
 /-- Extend a vector `v ∈ V x` to a section of the bundle `V`, whose value at `x` is `v`.
 The details of the extension are mostly unspecified: for covariant derivatives, the value of

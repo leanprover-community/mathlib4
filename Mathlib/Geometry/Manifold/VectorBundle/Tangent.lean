@@ -181,9 +181,6 @@ local notation "TM" => TangentBundle I M
 
 section TangentBundleInstances
 
-instance : TopologicalSpace TM :=
-  inferInstanceAs <| TopologicalSpace (tangentBundleCore I M).TotalSpace
-
 instance TangentSpace.fiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   inferInstanceAs <| FiberBundle E (tangentBundleCore I M).Fiber
 

@@ -366,7 +366,7 @@ end Bundle
 open Bundle
 
 variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
-  [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
+  [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
   [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
 
 /-- The space `Bundle.TotalSpace F E` (for `E : B → Type*` such that each `E x` is a topological
@@ -543,7 +543,7 @@ variable (F) in
 /-- If the model fiber of a vector bundle `E → B` is a complete space, so is each fiber `E x`. -/
 lemma VectorBundle.completeSpace [CompleteSpace F]
     (E : B → Type*) [(x : B) → AddCommGroup (E x)] [(x : B) → Module R (E x)]
-    [TopologicalSpace (TotalSpace F E)] [(x : B) → UniformSpace (E x)]
+    [(x : B) → UniformSpace (E x)]
     [(x : B) → IsUniformAddGroup (E x)] [FiberBundle F E] [VectorBundle R F E] (b : B) :
     CompleteSpace (E b) := by
   let e := VectorBundle.continuousLinearEquivAt R F E b
@@ -694,7 +694,7 @@ theorem continuous_totalSpaceMk (b : B) :
 /-- Make a `FiberBundle` from a `VectorPrebundle`; auxiliary construction for
 `VectorPrebundle.toVectorBundle`. -/
 @[instance_reducible]
-def toFiberBundle : @FiberBundle B F _ _ _ a.totalSpaceTopology _ :=
+def toFiberBundle : FiberBundle F E :=
   a.toFiberPrebundle.toFiberBundle
 
 set_option backward.isDefEq.respectTransparency false in
@@ -704,8 +704,10 @@ number of "pretrivializations" identifying parts of `E` with product spaces `U �
 establishes that for the topology constructed on the sigma-type using
 `VectorPrebundle.totalSpaceTopology`, these "pretrivializations" are actually
 "trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
-theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology _ a.toFiberBundle :=
-  letI := a.totalSpaceTopology; letI := a.toFiberBundle
+theorem toVectorBundle :
+    letI := a.toFiberBundle
+    VectorBundle R F E :=
+  letI := a.toFiberBundle
   { trivialization_linear' := a.linear_trivializationAt
     continuousOn_coordChange' b₀ b₁ := by
       refine (a.continuousOn_coordChange b₀ b₁).congr fun b hb ↦ ?_
@@ -870,9 +872,12 @@ theorem mem_trivChange_source (i j : ι) (p : B × F) :
     p ∈ (Z.trivChange i j).source ↔ p.1 ∈ Z.baseSet i ∩ Z.baseSet j :=
   Z.toFiberBundleCore.mem_trivChange_source i j p
 
+instance fiberBundle : FiberBundle F Z.Fiber :=
+  fast_instance% Z.toFiberBundleCore.fiberBundle
+
 /-- Topological structure on the total space of a vector bundle created from core, designed so
 that all the local trivialization are continuous. -/
-instance toTopologicalSpace : TopologicalSpace Z.TotalSpace :=
+abbrev toTopologicalSpace : TopologicalSpace Z.TotalSpace :=
   Z.toFiberBundleCore.toTopologicalSpace
 
 variable (b : B) (a : F)
@@ -958,9 +963,6 @@ theorem localTrivAt_apply_mk (b : B) (a : F) : Z.localTrivAt b ⟨b, a⟩ = ⟨b
 theorem mem_localTrivAt_baseSet : b ∈ (Z.localTrivAt b).baseSet :=
   Z.toFiberBundleCore.mem_localTrivAt_baseSet b
 
-instance fiberBundle : FiberBundle F Z.Fiber :=
-  fast_instance% Z.toFiberBundleCore.fiberBundle
-
 protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
 
 instance vectorBundle : VectorBundle R F Z.Fiber :=
@@ -1020,9 +1022,9 @@ namespace ContinuousLinearMap
 variable {𝕜₁ 𝕜₂ : Type*} [NontriviallyNormedField 𝕜₁] [NontriviallyNormedField 𝕜₂]
 variable {σ : 𝕜₁ →+* 𝕜₂}
 variable {B' : Type*} [TopologicalSpace B']
-variable [NormedSpace 𝕜₁ F] [∀ x, Module 𝕜₁ (E x)] [TopologicalSpace (TotalSpace F E)]
+variable [NormedSpace 𝕜₁ F] [∀ x, Module 𝕜₁ (E x)]
 variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜₂ F'] {E' : B' → Type*}
-  [∀ x, AddCommMonoid (E' x)] [∀ x, Module 𝕜₂ (E' x)] [TopologicalSpace (TotalSpace F' E')]
+  [∀ x, AddCommMonoid (E' x)] [∀ x, Module 𝕜₂ (E' x)]
 
 variable [FiberBundle F E] [VectorBundle 𝕜₁ F E]
 variable [∀ x, TopologicalSpace (E' x)] [FiberBundle F' E'] [VectorBundle 𝕜₂ F' E']
