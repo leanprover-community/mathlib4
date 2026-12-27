@@ -44,9 +44,9 @@ A vector-valued inequality variant of the second mean value theorem
 ## References
 
 * {cite "zorich2015"}[V. A. Zorich, _Mathematical Analysis I_],
-    Thm. 5 (First mean-value theorem for the integral).
+    Thm. 5 (First mean-value theorem for the integral)
 * [ProofWiki: Mean Value Theorem for Integrals/Generalization](https://proofwiki.org/wiki/Mean_Value_Theorem_for_Integrals/Generalization)
-* {cite "WW21"}[E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_]
+* {cite "WW21"}[E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_],
     p. 63
 
 ## Tags

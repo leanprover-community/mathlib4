@@ -36,7 +36,7 @@ from the coproduct to the target.
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12
 * [nLab: Coherent coverage](https://ncatlab.org/nlab/show/coherent+coverage)
 -/
 

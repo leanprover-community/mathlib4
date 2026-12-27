@@ -40,7 +40,7 @@ that factors through images of the functor for each object in `D`.
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2
 * [nLab: Dense sub-site](https://ncatlab.org/nlab/show/dense+sub-site)
 * [nLab: Comparison lemma](https://ncatlab.org/nlab/show/comparison+lemma)
 -/
