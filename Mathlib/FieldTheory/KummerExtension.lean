@@ -390,7 +390,7 @@ lemma Algebra.adjoin_root_eq_top_of_isSplittingField :
   apply Subalgebra.map_injective (B := K[n√a]) (f := (adjoinRootXPowSubCEquiv hζ H hα).symm)
     (adjoinRootXPowSubCEquiv hζ H hα).symm.injective
   rw [Algebra.map_top, (AlgHom.range_eq_top _).mpr
-    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, AlgHom.map_adjoin,
+    (adjoinRootXPowSubCEquiv hζ H hα).symm.surjective, map_adjoin,
     Set.image_singleton, AlgEquiv.coe_toAlgHom, adjoinRootXPowSubCEquiv_symm_eq_root,
       adjoinRoot_eq_top]
 
