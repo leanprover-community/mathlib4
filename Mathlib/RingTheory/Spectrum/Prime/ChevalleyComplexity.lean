@@ -54,7 +54,7 @@ Finally, we deduce the result for any `f : R[Y₁, ..., Yₙ] → R[X₁, ..., X
 two maps `C : R[Y₁, ..., Yₙ] → R[X₁, ..., Xₘ, Y₁, ..., Yₙ]` and
 `σ : R[X₁, ..., Xₘ, Y₁, ..., Yₙ] → R[X₁, ..., Xₘ]`. See `chevalley_mvPolynomial_mvPolynomial`.
 
-## Main reference
+## References
 
 The structure of the proof follows [Stacks 00FE](https://stacks.math.columbia.edu/tag/00FE),
 although they do not give an explicit bound on the complexity.

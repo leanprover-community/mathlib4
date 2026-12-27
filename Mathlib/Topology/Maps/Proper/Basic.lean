@@ -51,7 +51,7 @@ so don't hesitate to have a look!
 ## TODO
 
 * prove the equivalence with condition 3 of
-  [Stacks: Theorem 005R](https://stacks.math.columbia.edu/tag/005R). Note that they mean something
+  [Stacks 005R](https://stacks.math.columbia.edu/tag/005R). Note that they mean something
   different by "universally closed".
 
 ## References

@@ -37,7 +37,7 @@ non-Noetherian setting (see Theorem 4.5 in {cite "atiyah-macdonald"}[Atiyah–Ma
 ring `R` is assumed to be Noetherian, then the radical can be dropped from the definition (see
 `isAssociatedPrime_iff`).
 
-See also [Stacks: Lemma 0566](https://stacks.math.columbia.edu/tag/0566) which states that a
+See also [Stacks 0566](https://stacks.math.columbia.edu/tag/0566) which states that a
 prime `p` is minimal among primes containing an annihilator an element of `M` if and only if
 `p R_p` is an associated prime of `M_p` (including the radical).
 
