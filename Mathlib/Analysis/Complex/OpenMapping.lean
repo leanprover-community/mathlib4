@@ -20,11 +20,10 @@ show a local version of the theorem that states that if `f` is analytic at a poi
 it is constant in a neighborhood of `z₀` or it maps any neighborhood of `z₀` to a neighborhood of
 its image `f z₀`. The results extend in higher dimension to `g : E → ℂ`.
 
-The proof of the local version on `ℂ` goes through two main steps: first, assuming that the function
-is not constant around `z₀`, use the isolated zero principle to show that `‖f z - f z₀‖` is bounded
-below on a small `sphere z₀ r` around `z₀`, and then use Rouché's theorem to show that any `v` close
-enough to `f z₀` is in `f '' ball z₀ r`.
-That second step is implemented in `DiffContOnCl.surjOn_ball`.
+The proof of the local version on `ℂ` uses Rouché's theorem. More precisely, if `f` is not constant
+around `z₀`, then for `y ≠ f z₀` near `f z₀`, the number of solutions of `f z = y` near `z₀`
+is equal to the order of vanishing of `f z - f z₀` at `z₀`, hence it is positive,
+see `AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt`.
 
 ## Main results
 
@@ -60,37 +59,21 @@ theorem DiffContOnCl.ball_subset_image_closedBall (h : DiffContOnCl ℂ f (ball 
 the local version of the open mapping theorem for functions `f : ℂ → ℂ`. -/
 private theorem AnalyticAt.eventually_constant_or_nhds_le_map_nhds_aux' (hf : AnalyticAt ℂ f z₀) :
     (∀ᶠ z in 𝓝 z₀, f z = f z₀) ∨ 𝓝 (f z₀) ≤ map f (𝓝 z₀) := by
-  /- The function `f` is analytic in a neighborhood of `z₀`; by the isolated zeros principle, if `f`
-    is not constant in a neighborhood of `z₀`, then it does not take the value `f z₀` on
-    every small enough circle around `z₀`. The image of this circle is closed, hence it does not
-    meet some ball centered at `f z₀`, and `DiffContOnCl.surjOn_ball` says that this ball
-    is contained in the range of `f`. -/
-  refine or_iff_not_imp_left.mpr fun h => ?_
-  refine (nhds_basis_ball.le_basis_iff (nhds_basis_closedBall.map f)).mpr fun R hR => ?_
-  have h1 := (hf.eventually_eq_or_eventually_ne analyticAt_const).resolve_left h
-  have h2 : ∀ᶠ z in 𝓝 z₀, AnalyticAt ℂ f z := (isOpen_analyticAt ℂ f).eventually_mem hf
-  obtain ⟨ρ, hρ, h3, h4⟩ :
-    ∃ ρ > 0, AnalyticOnNhd ℂ f (closedBall z₀ ρ) ∧ ∀ z ∈ closedBall z₀ ρ, z ≠ z₀ → f z ≠ f z₀ := by
-    simpa only [ofPred_and, subset_inter_iff] using!
-      nhds_basis_closedBall.mem_iff.mp (h2.and (eventually_nhdsWithin_iff.mp h1))
-  replace h3 : DiffContOnCl ℂ f (ball z₀ ρ) :=
-    ⟨h3.differentiableOn.mono ball_subset_closedBall,
-      (closure_ball z₀ hρ.lt.ne.symm).symm ▸ h3.continuousOn⟩
-  let r := ρ ⊓ R
-  have hr : 0 < r := lt_inf_iff.mpr ⟨hρ, hR⟩
-  have h5 : closedBall z₀ r ⊆ closedBall z₀ ρ := closedBall_subset_closedBall inf_le_left
-  have h6 : DiffContOnCl ℂ f (ball z₀ r) := h3.mono (ball_subset_ball inf_le_left)
-  have h7 : ∀ z ∈ sphere z₀ r, f z ≠ f z₀ := fun z hz =>
-    h4 z (h5 (sphere_subset_closedBall hz)) (ne_of_mem_sphere hz hr.ne.symm)
-  have h8 : IsClosed (f '' sphere z₀ r) := (isCompact_sphere z₀ r).image_of_continuousOn
-    (h6.continuousOn_ball.mono sphere_subset_closedBall) |>.isClosed
-  obtain ⟨ε, hε, hεs⟩ : ∃ ε > 0, ball (f z₀) ε ⊆ (f '' sphere z₀ r)ᶜ :=
-    Metric.mem_nhds_iff.mp <| h8.isOpen_compl.mem_nhds fun ⟨z, hz, hfz⟩ => h7 z hz hfz
-  have h9 : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖ := fun z hz => by
-    rw [← dist_eq_norm, ← not_lt]
-    exact fun h => hεs h (mem_image_of_mem f hz)
-  exact ⟨ε, hε, (h6.surjOn_ball hr h9).mono
-    (ball_subset_closedBall.trans <| closedBall_subset_closedBall inf_le_right) Subset.rfl⟩
+  /- If `f` is not constant in a neighborhood of `z₀`, then the order `n` of vanishing
+    of `f z - f z₀` at `z₀` is not zero. For `y ≠ f z₀` near `f z₀`, the equation `f z = y`
+    has exactly `n` solutions in a given small neighborhood of `z₀`, hence it has a solution. -/
+  refine or_iff_not_imp_left.mpr fun h s hs ↦ ?_
+  have hn : analyticOrderNatAt (f · - f z₀) z₀ ≠ 0 := by
+    rw [ne_eq, AnalyticAt.analyticOrderNatAt_eq_zero (by fun_prop)]
+    simpa [EventuallyEq, sub_eq_zero] using h
+  obtain ⟨U, hU, hUf⟩ := hf.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt
+  filter_upwards [eventually_nhdsWithin_iff.mp <|
+    hUf (U ∩ f ⁻¹' s) (inter_mem hU hs) inter_subset_left] with y hy
+  rcases eq_or_ne y (f z₀) with rfl | hne
+  · exact mem_of_mem_nhds (s := f ⁻¹' s) hs
+  · obtain ⟨z, hz, rfl⟩ : {z ∈ U ∩ f ⁻¹' s | f z = y}.Nonempty :=
+      nonempty_of_ncard_ne_zero <| (hy hne).2.1.trans_ne hn
+    exact hz.2
 
 /-- The _open mapping theorem_ for holomorphic functions, local version: if a function `g : E → ℂ`
 is analytic at a point `z₀`, then either it is constant in a neighborhood of `z₀`, or it maps every

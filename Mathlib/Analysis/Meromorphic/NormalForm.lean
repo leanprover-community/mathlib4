@@ -178,7 +178,7 @@ Meromorphic functions have normal form outside of a discrete subset in the domai
 theorem MeromorphicOn.meromorphicNFAt_mem_codiscreteWithin {U : Set 𝕜}
     (hf : MeromorphicOn f U) :
     { x | MeromorphicNFAt f x } ∈ Filter.codiscreteWithin U := by
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin] with _ ha
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt] with _ ha
   exact ha.meromorphicNFAt
 
 /-!
@@ -821,7 +821,7 @@ theorem toMeromorphicNFOn_apply_eq_self (hf : MeromorphicOn f U) :
 /-- Conversion to normal form on `U` changes the value only along a discrete subset of `U`. -/
 theorem toMeromorphicNFOn_eventuallyEq_codiscreteWithin (hf : MeromorphicOn f U) :
     toMeromorphicNFOn f U =ᶠ[Filter.codiscreteWithin U] f := by
-  filter_upwards [hf.analyticAt_mem_codiscreteWithin] with a h₁a
+  filter_upwards [hf.eventually_codiscreteWithin_analyticAt] with a h₁a
   simp [toMeromorphicNFOn_apply_eq_self hf, h₁a.meromorphicNFAt]
 
 @[deprecated (since := "2026-12-26")]

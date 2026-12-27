@@ -302,6 +302,14 @@ theorem insert_mem_nhds_iff {a : X} {s : Set X} : insert a s ∈ 𝓝 a ↔ s �
   simp only [nhdsWithin, mem_inf_principal, mem_compl_iff, mem_singleton_iff, or_iff_not_imp_left,
     insert_def]
 
+theorem Filter.Eventually.exists_ne_of_nhdsNE {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝[≠] x, p y) : ∃ y ≠ x, p y :=
+  eventually_mem_nhdsWithin.and h |>.exists
+
+theorem Filter.Eventually.exists_ne {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝 x, p y) : ∃ y ≠ x, p y :=
+  h.filter_mono nhdsWithin_le_nhds |>.exists_ne_of_nhdsNE
+
 @[simp]
 theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
   rw [← nhdsWithin_singleton, ← nhdsWithin_union, compl_union_self, nhdsWithin_univ]
