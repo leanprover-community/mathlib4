@@ -270,45 +270,43 @@ instance : Inhabited (StructureGroupoid H) := ⟨idGroupoid H⟩
 /-- To construct a groupoid, one may consider classes of open partial homeomorphisms such that
 both the function and its inverse have some property. If this property is stable under composition,
 one gets a groupoid. `Pregroupoid` bundles the properties needed for this construction, with the
-groupoid of smooth functions with smooth inverses as an application. -/
+groupoid of smooth functions with smooth inverses as an application.
+
+The axioms are about all sets, not only open sets. If a property `P f s` satisfies them only for
+open sets, e.g., because it depends on the values of `f` in a neighborhood of `s`, then use
+`fun f s ↦ IsOpen s ∧ P f s` instead, see `conformalPregroupoid` for an example. If `P f s` doesn't
+imply that `f` is continuous on `s`, then add `ContinuousOn f s` too. -/
 structure Pregroupoid (H : Type*) [TopologicalSpace H] where
   /-- Property describing membership in this groupoid: the pregroupoid "contains"
   all functions `H → H` having the pregroupoid property on some `s : Set H` -/
   property : (H → H) → Set H → Prop
   /-- The pregroupoid property is stable under composition -/
-  comp : ∀ {f g u v}, property f u → property g v →
-    IsOpen u → IsOpen v → IsOpen (u ∩ f ⁻¹' v) → property (g ∘ f) (u ∩ f ⁻¹' v)
+  comp : ∀ {f g u v}, property f u → property g v → property (g ∘ f) (u ∩ f ⁻¹' v)
   /-- Pregroupoids contain the identity map (on `univ`) -/
   id_mem : property id univ
   /-- The pregroupoid property is "local", in the sense that `f` has the pregroupoid property on `u`
-  iff its restriction to each open subset of `u` has it -/
-  locality :
-    ∀ {f u}, IsOpen u → (∀ x ∈ u, ∃ v, IsOpen v ∧ x ∈ v ∧ property f (u ∩ v)) → property f u
+  if each point of `u` has an open neighborhood `v` such that `f` has this property on `u ∩ v` -/
+  locality : ∀ {f u}, (∀ x ∈ u, ∃ v, IsOpen v ∧ x ∈ v ∧ property f (u ∩ v)) → property f u
   /-- If `f = g` on `u` and `property f u`, then `property g u` -/
-  congr : ∀ {f g : H → H} {u}, IsOpen u → (∀ x ∈ u, g x = f x) → property f u → property g u
+  congr : ∀ {f g : H → H} {u}, (∀ x ∈ u, g x = f x) → property f u → property g u
 
 /-- Construct a groupoid of partial homeos for which the map and its inverse have some property,
 from a pregroupoid asserting that this property is stable under composition. -/
 def Pregroupoid.groupoid (PG : Pregroupoid H) : StructureGroupoid H where
   members :=
     { e : OpenPartialHomeomorph H H | PG.property e e.source ∧ PG.property e.symm e.target }
-  trans' e e' he he' := by
-    constructor
-    · apply PG.comp he.1 he'.1 e.open_source e'.open_source
-      apply e.continuousOn_toFun.isOpen_inter_preimage e.open_source e'.open_source
-    · apply PG.comp he'.2 he.2 e'.open_target e.open_target
-      apply e'.continuousOn_invFun.isOpen_inter_preimage e'.open_target e.open_target
+  trans' _ _ he he' := ⟨PG.comp he.1 he'.1, PG.comp he'.2 he.2⟩
   symm' _ he := ⟨he.2, he.1⟩
   id_mem' := ⟨PG.id_mem, PG.id_mem⟩
   locality' e he := by
     constructor
-    · refine PG.locality e.open_source fun x xu ↦ ?_
+    · refine PG.locality fun x xu ↦ ?_
       rcases he x xu with ⟨s, s_open, xs, hs⟩
       refine ⟨s, s_open, xs, ?_⟩
       convert! hs.1 using 1
       dsimp [OpenPartialHomeomorph.restr]
       rw [s_open.interior_eq]
-    · refine PG.locality e.open_target fun x xu ↦ ?_
+    · refine PG.locality fun x xu ↦ ?_
       rcases he (e.symm x) (e.map_target xu) with ⟨s, s_open, xs, hs⟩
       refine ⟨e.target ∩ e.symm ⁻¹' s, ?_, ⟨xu, xs⟩, ?_⟩
       · exact ContinuousOn.isOpen_inter_preimage e.continuousOn_invFun e.open_target s_open
@@ -318,10 +316,10 @@ def Pregroupoid.groupoid (PG : Pregroupoid H) : StructureGroupoid H where
         rw [s_open.interior_eq]
   mem_of_eqOnSource' e e' he ee' := by
     constructor
-    · apply PG.congr e'.open_source ee'.2
+    · apply PG.congr ee'.2
       simp only [ee'.1, he.1]
     · have A := EqOnSource.symm' ee'
-      apply PG.congr e'.symm.open_source A.2
+      apply PG.congr A.2
       convert he.2 using 1
       rw [A.1, symm_toPartialEquiv, PartialEquiv.symm_source]
 
@@ -338,15 +336,15 @@ theorem groupoid_of_pregroupoid_le (PG₁ PG₂ : Pregroupoid H)
 theorem mem_pregroupoid_of_eqOnSource (PG : Pregroupoid H) {e e' : OpenPartialHomeomorph H H}
     (he' : e ≈ e') (he : PG.property e e.source) : PG.property e' e'.source := by
   rw [← he'.1]
-  exact PG.congr e.open_source he'.eqOn.symm he
+  exact PG.congr he'.eqOn.symm he
 
 /-- The pregroupoid of all partial maps on a topological space `H`. -/
 abbrev continuousPregroupoid (H : Type*) [TopologicalSpace H] : Pregroupoid H where
   property _ _ := True
-  comp _ _ _ _ _ := trivial
+  comp _ _ := trivial
   id_mem := trivial
-  locality _ _ := trivial
-  congr _ _ _ := trivial
+  locality _ := trivial
+  congr _ _ := trivial
 
 instance (H : Type*) [TopologicalSpace H] : Inhabited (Pregroupoid H) :=
   ⟨continuousPregroupoid H⟩
