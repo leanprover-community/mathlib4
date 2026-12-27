@@ -94,6 +94,52 @@ universe u₁ u₂ u₃
 variable {α : Type u₁} {β : Type u₂} [TopologicalSpace α] [UniformSpace β]
 variable (K : Set α) (V : Set (β × β)) (f : C(α, β))
 
+namespace UniformOnFun
+
+/-- If `α` is a weakly locally compact σ-compact space
+and the uniformity on `β` is countably generated,
+then so is the uniformity of uniform convergence on compact sets on the space of all functions
+`α → β`. -/
+instance isCountablyGenerated_uniformity_isCompact
+    [WeaklyLocallyCompactSpace α] [SigmaCompactSpace α] [IsCountablyGenerated (𝓤 β)] :
+    IsCountablyGenerated (𝓤 (α →ᵤ[{K | IsCompact K}] β)) :=
+  let φ := CompactExhaustion.choice α
+  UniformOnFun.isCountablyGenerated_uniformity _ φ.isCompact φ.subset
+    fun _ ↦ φ.exists_superset_of_isCompact
+
+/-- If `U` is a weakly locally compact σ-compact subset of a topological space
+and the uniformity on `β` is countably generated,
+then so is the uniformity of uniform convergence on compact subsets of `U`.
+
+See also `IsLocallyClosed.isCountablyGenerated_uniformity_uniformOnFun`
+for a version that applies, e.g., to open subsets of
+a locally compact second countable space. -/
+instance isCountablyGenerated_uniformity_subset_isCompact
+    {U : Set α} [WeaklyLocallyCompactSpace U] [SigmaCompactSpace U]
+    [IsCountablyGenerated (𝓤 β)] :
+    IsCountablyGenerated (𝓤 (α →ᵤ[{K | K ⊆ U ∧ IsCompact K}] β)) := by
+  let φ := CompactExhaustion.choice U
+  refine UniformOnFun.isCountablyGenerated_uniformity _ (t := fun n ↦ (↑) '' φ n)
+    (fun n ↦ ⟨Subtype.coe_image_subset _ _, (φ.isCompact n).image continuous_subtypeVal⟩)
+    (fun _ _ h ↦ image_mono (φ.subset h)) ?_
+  rintro K ⟨hKU, hKc⟩
+  lift K to Set U using hKU
+  exact (φ.exists_superset_of_isCompact (Subtype.isCompact_iff.mpr hKc)).imp
+    fun _ ↦ image_mono
+
+/-- If `U` is a locally closed (e.g., open or closed) subset
+of a locally compact second countable space
+and the uniformity on `β` is countably generated,
+then so is the uniformity of uniform convergence on compact subsets of `U`. -/
+theorem _root_.IsLocallyClosed.isCountablyGenerated_uniformity_uniformOnFun
+    [LocallyCompactSpace α] [SecondCountableTopology α] [IsCountablyGenerated (𝓤 β)]
+    {U : Set α} (hU : IsLocallyClosed U) :
+    IsCountablyGenerated (𝓤 (α →ᵤ[{K | K ⊆ U ∧ IsCompact K}] β)) :=
+  have := hU.locallyCompactSpace
+  inferInstance
+
+end UniformOnFun
+
 namespace ContinuousMap
 
 /-- Compact-open topology on `C(α, β)` agrees with the topology of uniform convergence on compacts:
