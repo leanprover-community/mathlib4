@@ -21,9 +21,9 @@ The notation here is deliberately chosen to mimic the notation `∫ x in a..b, f
 The bilinear pairing `B` covers the three main variants of
 Stieltjes integration that appear in practice:
 
-* **`f` scalar, `g` vector-valued** (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
-* **`f` vector-valued, `g` scalar** (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
-* **`f` and `g` both real or both complex** (`B = .mul ℝ E`): no dedicated shorthand; use the
+* *`f` scalar, `g` vector-valued* (`B = .lsmul ℝ ℝ`): notation `∫ˢ x in a..b, f x ∂•g`.
+* *`f` vector-valued, `g` scalar* (`B = (.lsmul ℝ ℝ).flip`): notation `∫ˢ x in a..b, f x ∂<•g`.
+* *`f` and `g` both real or both complex* (`B = .mul ℝ E`): no dedicated shorthand; use the
   general `∫ˢ x in a..b, f x ∂[B; g]`.
 
 The `.` here can be removed if `ContinuousLinearMap` is open.
@@ -387,7 +387,7 @@ theorem hasStieltjesIntegral_congr (hBB' : B = B')
 theorem stieltjesIntegrable_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :
     StieltjesIntegrable a b B f₁ g₁ ↔ StieltjesIntegrable a b B' f₂ g₂ := by
-  simp only [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
+  simp [StieltjesIntegrable, hasStieltjesIntegral_congr hBB' hf hg]
 
 theorem stieltjesIntegral_congr (hBB' : B = B')
     (hf : Set.EqOn f₁ f₂ (.uIcc a b)) (hg : Set.EqOn g₁ g₂ (.uIcc a b)) :

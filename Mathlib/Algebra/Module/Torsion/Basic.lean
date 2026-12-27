@@ -267,7 +267,7 @@ theorem mem_torsionBy_iff (x : M) : x ∈ torsionBy R M a ↔ a • x = 0 :=
 @[simp]
 theorem mem_torsionBySet_iff (x : M) : x ∈ torsionBySet R M s ↔ ∀ a : s, (a : R) • x = 0 := by
   refine ⟨fun h ⟨a, ha⟩ => mem_sInf.mp h _ (Set.mem_image_of_mem _ ha), fun h => mem_sInf.mpr ?_⟩
-  rintro _ ⟨a, ha, rfl⟩; exact h ⟨a, ha⟩
+  rintro - ⟨a, ha, rfl⟩; exact h ⟨a, ha⟩
 
 @[simp]
 theorem torsionBySet_singleton_eq : torsionBySet R M {a} = torsionBy R M a := by
@@ -333,7 +333,7 @@ theorem isTorsionBySet_of_subset {s t : Set R} (h : s ⊆ t)
 
 @[simp]
 theorem isTorsionBySet_singleton_iff : IsTorsionBySet R M {a} ↔ IsTorsionBy R M a := by
-  refine ⟨fun h x => @h _ ⟨_, Set.mem_singleton _⟩, fun h x => ?_⟩
+  refine ⟨fun h x => @h _ ⟨_, Set.mem_singleton_self _⟩, fun h x => ?_⟩
   rintro ⟨b, rfl : b = a⟩; exact @h _
 
 theorem isTorsionBySet_iff_is_torsion_by_span :
@@ -710,7 +710,7 @@ instance (a : R) {S : Type*} [SMul S R] [SMul S M] [IsScalarTower S R M] [IsScal
 
 /-- Given an `R`-module `M` and an element `a` in `R`, submodules of the `a`-torsion submodule of
 `M` do not depend on whether we take scalars to be `R` or `R ⧸ R ∙ a`. -/
-def submodule_torsionBy_orderIso (a : R) :
+def submoduleTorsionByOrderIso (a : R) :
     Submodule (R ⧸ R ∙ a) (torsionBy R M a) ≃o Submodule R (torsionBy R M a) :=
   { restrictScalarsEmbedding R (R ⧸ R ∙ a) (torsionBy R M a) with
     invFun := fun p ↦
@@ -720,6 +720,9 @@ def submodule_torsionBy_orderIso (a : R) :
         smul_mem' := by rintro ⟨b⟩; exact p.smul_mem b }
     left_inv := by intro; ext; simp [restrictScalarsEmbedding]
     right_inv := by intro; ext; simp [restrictScalarsEmbedding] }
+
+@[deprecated (since := "2026-12-21")]
+alias submodule_torsionBy_orderIso := submoduleTorsionByOrderIso
 
 instance (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] (I : Ideal R) :
     Module.Finite (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)) :=

@@ -44,8 +44,8 @@ section Rat
 
 set_option backward.isDefEq.respectTransparency false in
 theorem Rat.RingOfIntegers.isUnit_iff {x : 𝓞 ℚ} : IsUnit x ↔ (x : ℚ) = 1 ∨ (x : ℚ) = -1 := by
-  simp_rw [(isUnit_map_iff (Rat.ringOfIntegersEquiv : 𝓞 ℚ →+* ℤ) x).symm, Int.isUnit_iff,
-    RingHom.coe_coe, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
+  simp_rw [(isUnit_map_iff (RingHom.ofClass Rat.ringOfIntegersEquiv) x).symm, Int.isUnit_iff,
+    RingHom.coe_ofClass, RingEquiv.map_eq_one_iff, RingEquiv.map_eq_neg_one_iff, ←
     Subtype.coe_injective.eq_iff]; rfl
 
 end Rat
@@ -199,7 +199,7 @@ theorem rootsOfUnity_eq_one {k : ℕ+} (hc : Nat.Coprime k (torsionOrder K))
   · exact orderOf_dvd_of_pow_eq_one h
   · have hζ : ζ ∈ torsion K := by
       rw [torsion, CommGroup.mem_torsion, isOfFinOrder_iff_pow_eq_one]
-      exact ⟨k, k.prop, h⟩
+      exact ⟨k, k.pos, h⟩
     rw [orderOf_submonoid (⟨ζ, hζ⟩ : torsion K)]
     apply orderOf_dvd_natCard
 

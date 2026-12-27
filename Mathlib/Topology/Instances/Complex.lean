@@ -38,8 +38,8 @@ theorem Complex.subfield_eq_of_closed {K : Subfield ℂ} (hc : IsClosed (K : Set
     refine subset_trans this ?_
     rw [← IsClosed.closure_eq hc]
     apply closure_mono
-    rintro _ ⟨_, rfl⟩
-    simp only [Function.comp_apply, ofReal_ratCast, SetLike.mem_coe, SubfieldClass.ratCast_mem]
+    rintro - ⟨-, rfl⟩
+    simp
   nth_rw 1 [range_comp]
   refine subset_trans ?_ (image_closure_subset_closure_image continuous_ofReal)
   rw [DenseRange.closure_range Rat.isDenseEmbedding_coe_real.dense]
@@ -75,7 +75,7 @@ theorem Complex.uniformContinuous_ringHom_eq_id_or_conj (K : Subfield ℂ) {ψ :
       ext1 x
       rsuffices ⟨r, hr⟩ : ∃ r : ℝ, ofRealHom.rangeRestrictField r = j (ι x)
       · have := congr($(ringHom_eq_ofReal_of_continuous hψ₁) r)
-        rw [RingHom.comp_apply, RingHom.comp_apply, hr, RingEquiv.toRingHom_eq_coe] at this
+        rw [RingHom.comp_apply, RingHom.comp_apply, hr] at this
         convert this using 1
         · exact (IsDenseInducing.extend_eq di hc.continuous _).symm
         · rw [← ofRealHom.coe_rangeRestrictField, hr]

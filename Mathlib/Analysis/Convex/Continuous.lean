@@ -39,7 +39,7 @@ lemma ConvexOn.lipschitzOnWith_of_abs_le (hf : ConvexOn ℝ (ball x₀ r) f) (h�
     replace hxy : 0 < ‖x - y‖ := by rwa [norm_sub_pos_iff]
     have hz : z ∈ ball x₀ r := mem_ball_iff_norm.2 <| by
       calc
-        _ = ‖(x - x₀) + (ε / ‖x - y‖) • (x - y)‖ := by simp only [z, add_sub_right_comm]
+        _ = ‖(x - x₀) + (ε / ‖x - y‖) • (x - y)‖ := by simp [z, add_sub_right_comm]
         _ ≤ ‖x - x₀‖ + ‖(ε / ‖x - y‖) • (x - y)‖ := norm_add_le ..
         _ < r - ε + ε :=
           add_lt_add_of_lt_of_le (mem_ball_iff_norm.1 hx) <| by
@@ -64,7 +64,7 @@ lemma ConvexOn.lipschitzOnWith_of_abs_le (hf : ConvexOn ℝ (ball x₀ r) f) (h�
         gcongr
         · exact (le_abs_self _).trans <| hM _ hz
         · exact (neg_le_abs _).trans <| hM _ hx'
-  refine .of_dist_le' fun x hx y hy ↦ ?_
+  refine .of_dist_le fun x hx y hy ↦ ?_
   simp_rw [dist_eq_norm_sub, Real.norm_eq_abs, abs_sub_le_iff]
   exact ⟨oneside hx hy, norm_sub_rev x _ ▸ oneside hy hx⟩
 

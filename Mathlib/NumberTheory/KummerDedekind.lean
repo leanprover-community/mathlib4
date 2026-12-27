@@ -14,9 +14,9 @@ public import Mathlib.RingTheory.IsAdjoinRoot
 
 This file proves the Kummer-Dedekind theorem on the splitting of prime ideals in an extension of
 the ring of integers. This states the following: assume we are given
-  * A prime ideal `I` of Dedekind domain `R`
-  * An `R`-algebra `S` that is a Dedekind Domain
-  * An `α : S` that is integral over `R` with minimal polynomial `f`
+* A prime ideal `I` of Dedekind domain `R`
+* An `R`-algebra `S` that is a Dedekind Domain
+* An `α : S` that is integral over `R` with minimal polynomial `f`
 
 If the conductor `𝓒` of `x` is such that `𝓒 ∩ R` is coprime to `I` then the prime
 factorisations of `I * S` and `f mod I` have the same shape, i.e. they have the same number of
@@ -97,7 +97,7 @@ lemma quotMapEquivQuotQuotMap_symm_apply (hx : (conductor R x).comap (algebraMap
     coe_aeval_mk_apply]
 
 open scoped Classical in
-/-- The first half of the **Kummer-Dedekind Theorem**, stating that the prime
+/-- The first half of the *Kummer-Dedekind Theorem*, stating that the prime
 factors of `I*S` are in bijection with those of the minimal polynomial of the generator of `S`
 over `R`, taken `mod I`. -/
 noncomputable def normalizedFactorsMapEquivNormalizedFactorsMinPolyMk (hI : IsMaximal I)
@@ -114,7 +114,7 @@ noncomputable def normalizedFactorsMapEquivNormalizedFactorsMinPolyMk (hI : IsMa
   · refine (Ideal.normalizedFactorsEquivSpanNormalizedFactors ?_).symm
     exact Polynomial.map_monic_ne_zero (minpoly.monic hx')
 
-/-- The second half of the **Kummer-Dedekind Theorem**, stating that the
+/-- The second half of the *Kummer-Dedekind Theorem*, stating that the
 bijection `FactorsEquiv'` defined in the first half preserves multiplicities. -/
 theorem emultiplicity_factors_map_eq_emultiplicity
     (hI : IsMaximal I) (hI' : I ≠ ⊥)
@@ -129,7 +129,7 @@ theorem emultiplicity_factors_map_eq_emultiplicity
     IsDedekindDomain.normalizedFactorsEquivOfQuotEquiv_emultiplicity_eq_emultiplicity]
 
 open scoped Classical in
-/-- The **Kummer-Dedekind Theorem**. -/
+/-- The *Kummer-Dedekind Theorem*. -/
 theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : IsMaximal I)
     (hI' : I ≠ ⊥) (hx : (conductor R x).comap (algebraMap R S) ⊔ I = ⊤) (hx' : IsIntegral R x) :
     normalizedFactors (I.map (algebraMap R S)) =
@@ -143,7 +143,7 @@ theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : I
   swap
   · rw [Multiset.count_eq_zero.mpr hJ, eq_comm, Multiset.count_eq_zero, Multiset.mem_map]
     simp only [not_exists]
-    rintro J' ⟨_, rfl⟩
+    rintro J' ⟨-, rfl⟩
     exact
       hJ ((normalizedFactorsMapEquivNormalizedFactorsMinPolyMk hI hI' hx hx').symm J').prop
   -- Then we just have to compare the multiplicities, which we already proved are equal.
@@ -223,7 +223,7 @@ theorem normalizedFactorsMapEquivNormalizedFactorsMinPolyMk_symm_apply_eq_span
   unfold IsDedekindDomain.idealFactorsEquivOfQuotEquiv
   rw [OrderIso.ofHomInv_apply, IsDedekindDomain.idealFactorsFunOfQuotHom_coe_coe]
   dsimp only
-  rw [map_span, image_singleton, map_span, image_singleton, coe_coe,
+  rw [map_span, image_singleton, map_span, image_singleton, RingEquiv.coe_toRingHom,
     quotMapEquivQuotQuotMap_symm_apply, span_union, span_eq, sup_comm,
     ← image_singleton, ← map_span, Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective,
     Ideal.mk_ker]

@@ -164,7 +164,7 @@ end Functors
   eq_top_iff.2 <| fun s _ ↦ by rw [map_def]; by_cases h : b ∈ s <;> simp [h]
 
 @[simp] theorem comap_const {m} (b : β) : MeasurableSpace.comap (fun _a : α => b) m = ⊥ :=
-  eq_bot_iff.2 <| by rintro _ ⟨s, -, rfl⟩; by_cases b ∈ s <;> simp [*]
+  eq_bot_iff.2 <| by rintro - ⟨s, -, rfl⟩; by_cases b ∈ s <;> simp [*]
 
 theorem comap_generateFrom {f : α → β} {s : Set (Set β)} :
     (generateFrom s).comap f = generateFrom (preimage f '' s) :=
@@ -321,6 +321,7 @@ protected theorem Measurable.piecewise {_ : DecidablePred (· ∈ s)} (hs : Meas
 `Measurable (ite (x=0) 0 1)` by
 `exact Measurable.ite (measurableSet_singleton 0) measurable_const measurable_const`,
 but replacing `Measurable.ite` by `Measurable.piecewise` in that example proof does not work. -/
+@[fun_prop]
 protected lemma Measurable.ite {p : α → Prop} {_ : DecidablePred p}
     (hp : MeasurableSet {a : α | p a}) (hf : Measurable f) (hg : Measurable g) :
     Measurable fun x ↦ ite (p x) (f x) (g x) :=

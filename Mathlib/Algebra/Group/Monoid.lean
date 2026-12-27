@@ -99,16 +99,16 @@ end MulOneClass
 
 section IsUnital
 
-/-- A multiplicative magma is **unital** if there exists a unit.
+/-- A multiplicative magma is *unital* if there exists a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsUnital (A : Type*) [Mul A] : Prop where
   isUnital : ∃ u : A, ∀ x : A, u * x = x ∧ x * u = x
 
-/-- A multiplicative magma is **not-unital** if there does not exist a unit.
+/-- A multiplicative magma is *not-unital* if there does not exist a unit.
 
-**Note**: Do not use this unless it is the only reasonable way to phrase or prove a statement.
+*Note*: Do not use this unless it is the only reasonable way to phrase or prove a statement.
 In general you should use `NonUnitalRing`, `Ring`, etc. -/
 @[mk_iff] class IsNotUnital (A : Type*) [Mul A] : Prop where
   isNotUnital : ∀ u : A, ∃ x : A, u * x ≠ x ∨ x * u ≠ x
@@ -145,10 +145,10 @@ variable [One M] [Semigroup M] (m n : ℕ) (hn : n ≠ 0) (a : M) (ha : 1 * a = 
 include hn ha
 
 @[to_additive] theorem npowRec_add : npowRec (m + n) a = npowRec m a * npowRec n a := by
-  obtain _ | n := n; · exact (hn rfl).elim
+  obtain - | n := n; · exact (hn rfl).elim
   induction n with
-  | zero => simp only [npowRec, ha]
-  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp only [npowRec, mul_assoc]
+  | zero => simp [npowRec, ha]
+  | succ n ih => rw [← Nat.add_assoc, npowRec, ih n.succ_ne_zero]; simp [npowRec, mul_assoc]
 
 @[to_additive] theorem npowRec_succ : npowRec (n + 1) a = a * npowRec n a := by
   rw [Nat.add_comm, npowRec_add 1 n hn a ha, npowRec, npowRec, ha]
