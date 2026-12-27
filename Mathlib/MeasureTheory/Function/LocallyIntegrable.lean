@@ -325,7 +325,7 @@ theorem LocallyIntegrable.integrableOn_isCompact [PseudoMetrizableSpace ε]
   (hf.locallyIntegrableOn k).integrableOn_isCompact hk
 
 lemma LocallyIntegrable.integrableOn_of_isBounded {X : Type*} [MeasurableSpace X]
-    [PseudoMetricSpace X] [ProperSpace X] {f : X → E} {μ : Measure X}
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
     (hf : LocallyIntegrable f μ) {s : Set X} (hs : Bornology.IsBounded s) : IntegrableOn f s μ :=
   hf.integrableOn_isCompact hs.isCompact_closure |>.mono_set subset_closure
 
