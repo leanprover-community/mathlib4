@@ -25,7 +25,7 @@ modulo summability and multipliability. The complete proof for formal power seri
 
 ## References
 
-* {url}`https://math.stackexchange.com/questions/55738/how-to-prove-eulers-pentagonal-theorem-some-hints-will-help`
+* [Math StackExchange: How to prove Euler's pentagonal theorem? Some hints will help](https://math.stackexchange.com/questions/55738/how-to-prove-eulers-pentagonal-theorem-some-hints-will-help)
 -/
 
 namespace Pentagonal

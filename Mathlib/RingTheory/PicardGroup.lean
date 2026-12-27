@@ -42,9 +42,9 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 ## References
 
-* {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
-* {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
-* {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
+* [Annoying Precision (blog): The Picard groups](https://qchu.wordpress.com/2014/10/19/the-picard-groups/)
+* [MathOverflow: What is the right definition of the Picard group of a commutative ring?](https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring)
+* [MathOverflow: Picard group vs class group](https://mathoverflow.net/questions/375725/picard-group-vs-class-group)
 * {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
   {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
 * [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)

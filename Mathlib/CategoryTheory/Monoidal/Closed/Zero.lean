@@ -15,7 +15,7 @@ object and one morphism.
 
 ## References
 
-* {url}`https://mathoverflow.net/a/136480`
+* [MathOverflow: Is the category commutative monoids cartesian closed?](https://mathoverflow.net/a/136480)
 -/
 
 @[expose] public section

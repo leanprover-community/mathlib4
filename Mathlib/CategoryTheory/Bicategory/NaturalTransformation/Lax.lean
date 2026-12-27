@@ -49,7 +49,7 @@ We also provide API for going between lax transformations and strong transformat
 
 ## References
 
-* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
+* [N. Johnson, D. Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
   section 4.2.
 -/
 

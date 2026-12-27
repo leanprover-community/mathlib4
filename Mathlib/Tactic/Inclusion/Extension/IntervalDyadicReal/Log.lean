@@ -31,7 +31,7 @@ obtained by adding a `step prec`.
 
 ## References
 
-* {url}`http://numbers.computation.free.fr/Constants/Algorithms/splitting.html`
+* [_Binary splitting method_](http://numbers.computation.free.fr/Constants/Algorithms/splitting.html)
 -/
 
 public section

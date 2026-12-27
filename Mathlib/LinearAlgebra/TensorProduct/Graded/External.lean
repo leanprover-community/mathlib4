@@ -39,7 +39,7 @@ multiplication follows trivially from this after some point-free nonsense.
 
 ## References
 
-* {url}`https://math.stackexchange.com/q/202718/1896`
+* [Math StackExchange: Tensor product of graded algebras](https://math.stackexchange.com/q/202718/1896)
 * {cite "bourbaki1989"}[N. Bourbaki, _Algebra I, Chapters 1–3_], Chapter III, §4.7, example (2)
 -/
 

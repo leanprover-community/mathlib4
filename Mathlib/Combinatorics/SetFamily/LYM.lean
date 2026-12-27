@@ -42,8 +42,8 @@ Provide equality cases. Local LYM gives that the equality case of LYM and Sperne
 
 ## References
 
-* {url}`http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf`
-* {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
+* [B. Mehta, _Part III – Combinatorics_](http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf)
+* [S. Das, _Shifting shadows: the Kruskal–Katona Theorem_](http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf)
 
 ## Tags
 

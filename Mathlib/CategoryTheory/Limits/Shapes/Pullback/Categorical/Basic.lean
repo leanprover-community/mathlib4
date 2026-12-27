@@ -39,7 +39,7 @@ equivalent to `CatCommSqOver F G X`.
 ## References
 
 * [Kerodon: Categorical Pullback Squares](https://kerodon.net/tag/032Y)
-* [Niles Johnson, Donald Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
+* [N. Johnson, D. Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055),
   example 5.3.9, although we take a slightly different (equivalent) model of the object.
 
 ## TODO

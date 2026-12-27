@@ -26,7 +26,7 @@ extension is infinite, this holds even when `f` is constant.
 
 ## References
 
-* {url}`https://github.com/leanprover-community/mathlib4/pull/7788#issuecomment-1788132019`
+* [Comment on mathlib4 PR 7788](https://github.com/leanprover-community/mathlib4/pull/7788#issuecomment-1788132019)
 * {cite "cohn_2003"}[P. M. Cohn, _Basic Algebra: Groups, Rings and Fields_], Theorem 11.3.4
 * {cite "jacobson1989"}[N. Jacobson, _Basic Algebra II_], Theorem 8.38
 -/
