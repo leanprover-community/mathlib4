@@ -961,7 +961,7 @@ end Partial
 
 end HahnEmbedding
 
-/-- **Hahn embedding theorem for an ordered module**
+/-- *Hahn embedding theorem for an ordered module*
 
 There exists a strictly monotone `M →ₗ[K] Lex R⟦FiniteArchimedeanClass M⟧` that maps
 `ArchimedeanClass M` to `HahnSeries.orderTop` in the expected way, as long as

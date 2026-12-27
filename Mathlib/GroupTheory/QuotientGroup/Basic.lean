@@ -127,7 +127,7 @@ theorem rangeKerLift_surjective : Surjective (rangeKerLift φ) := by
   use mk g
   rfl
 
-/-- **Noether's first isomorphism theorem** (a definition): the canonical isomorphism between
+/-- *Noether's first isomorphism theorem* (a definition): the canonical isomorphism between
 `G/(ker φ)` to `range φ`. -/
 @[to_additive /-- The first isomorphism theorem (a definition): the canonical isomorphism between
 `G/(ker φ)` to `range φ`. -/]
@@ -272,7 +272,7 @@ section SndIsomorphismThm
 
 open Subgroup
 
-/-- **Noether's second isomorphism theorem**: given a subgroup `N` of `G` and a
+/-- *Noether's second isomorphism theorem*: given a subgroup `N` of `G` and a
 subgroup `H` of the normalizer of `N` in `G`,
 defines an isomorphism between `H/(H ∩ N)` and `(HN)/N`. -/
 @[to_additive /-- Noether's second isomorphism theorem: given a subgroup `N` of `G` and a
@@ -301,7 +301,7 @@ noncomputable def quotientInfEquivProdNormalizerQuotient (H N : Subgroup G)
   (quotientMulEquivOfEq (by simp [φ, ← comap_ker])).trans
     (quotientKerEquivOfSurjective φ φ_surjective)
 
-/-- **Noether's second isomorphism theorem**: given two subgroups `H` and `N` of a group `G`,
+/-- *Noether's second isomorphism theorem*: given two subgroups `H` and `N` of a group `G`,
 where `N` is normal, defines an isomorphism between `H/(H ∩ N)` and `(HN)/N`. -/
 @[to_additive /-- Noether's second isomorphism theorem: given two subgroups `H` and `N` of a group
 `G`, where `N` is normal, defines an isomorphism between `H/(H ∩ N)` and `(H + N)/N`. -/]
@@ -341,9 +341,9 @@ theorem quotientQuotientEquivQuotientAux_mk_mk (x : G) :
     quotientQuotientEquivQuotientAux N M h (x : G ⧸ N) = x :=
   QuotientGroup.lift_mk' (M.map (mk' N)) _ x
 
-/-- **Noether's third isomorphism theorem** for groups: `(G / N) / (M / N) ≃* G / M`. -/
+/-- *Noether's third isomorphism theorem* for groups: `(G / N) / (M / N) ≃* G / M`. -/
 @[to_additive
-/-- **Noether's third isomorphism theorem** for additive groups: `(A / N) / (M / N) ≃+ A / M`. -/]
+/-- *Noether's third isomorphism theorem* for additive groups: `(A / N) / (M / N) ≃+ A / M`. -/]
 def quotientQuotientEquivQuotient : (G ⧸ N) ⧸ M.map (QuotientGroup.mk' N) ≃* G ⧸ M :=
   MonoidHom.toMulEquiv (quotientQuotientEquivQuotientAux N M h)
     (QuotientGroup.map _ _ (QuotientGroup.mk' N) (Subgroup.le_comap_map _ _))
@@ -376,9 +376,9 @@ theorem comap_map_mk' (N H : Subgroup G) [N.Normal] :
     Subgroup.comap (mk' N) (Subgroup.map (mk' N) H) = N ⊔ H := by
   simp [Subgroup.comap_map_eq, sup_comm]
 
-/-- The **correspondence theorem**, or lattice theorem,
+/-- The *correspondence theorem*, or lattice theorem,
 or fourth isomorphism theorem for multiplicative groups -/
-@[to_additive /-- The **correspondence theorem**, or lattice theorem,
+@[to_additive /-- The *correspondence theorem*, or lattice theorem,
   or fourth isomorphism theorem for additive groups -/]
 def comapMk'OrderIso (N : Subgroup G) [hn : N.Normal] :
     Subgroup (G ⧸ N) ≃o Set.Ici N where

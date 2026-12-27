@@ -36,7 +36,7 @@ variable {E X : Type*} [TopologicalSpace E] [TopologicalSpace X] (f : E → X) (
 
 /-- A point `x : X` is evenly covered by `f : E → X` if `x` has an evenly covered neighborhood.
 
-**Remark**: `DiscreteTopology I ∧ ∃ Trivialization I f, x ∈ t.baseSet` would be a simpler
+*Remark*: `DiscreteTopology I ∧ ∃ Trivialization I f, x ∈ t.baseSet` would be a simpler
 definition, but unfortunately it does not work if `E` is nonempty but nonetheless `f` has empty
 fibers over `s`. If `OpenPartialHomeomorph` could be refactored to work with an empty space and a
 nonempty space while preserving the APIs, we could switch back to the definition. -/

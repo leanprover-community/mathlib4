@@ -268,7 +268,7 @@ theorem card' : ∃ (p : ℕ), CharP K p ∧ ∃ (n : ℕ+), Nat.Prime p ∧ Fin
 
 lemma isPrimePow_card : IsPrimePow (Fintype.card K) := by
   obtain ⟨p, -, n, hp, hn⟩ := card' K
-  exact ⟨p, n, Nat.prime_iff.mp hp, n.prop, hn.symm⟩
+  exact ⟨p, n, Nat.prime_iff.mp hp, n.pos, hn.symm⟩
 
 @[deprecated Nat.cast_card_eq_zero +typeChanged (since := "2026-12-02")]
 theorem cast_card_eq_zero : (q : K) = 0 := by
@@ -522,7 +522,7 @@ open scoped Nat
 
 open ZMod
 
-/-- The **Fermat-Euler totient theorem**. `Nat.ModEq.pow_totient` is an alternative statement
+/-- The *Fermat-Euler totient theorem*. `Nat.ModEq.pow_totient` is an alternative statement
   of the same theorem. -/
 @[simp]
 theorem ZMod.pow_totient {n : ℕ} (x : (ZMod n)ˣ) : x ^ φ n = 1 := by
@@ -530,7 +530,7 @@ theorem ZMod.pow_totient {n : ℕ} (x : (ZMod n)ˣ) : x ^ φ n = 1 := by
   · rw [Nat.totient_zero, pow_zero]
   · rw [← card_units_eq_totient, pow_card_eq_one]
 
-/-- The **Fermat-Euler totient theorem**. `ZMod.pow_totient` is an alternative statement
+/-- The *Fermat-Euler totient theorem*. `ZMod.pow_totient` is an alternative statement
   of the same theorem. -/
 theorem Nat.ModEq.pow_totient {x n : ℕ} (h : Nat.Coprime x n) : x ^ φ n ≡ 1 [MOD n] := by
   rw [← ZMod.natCast_eq_natCast_iff]
@@ -575,11 +575,11 @@ theorem frobenius_zmod (p : ℕ) [Fact p.Prime] : frobenius (ZMod p) p = RingHom
 theorem card_units (p : ℕ) [Fact p.Prime] : Fintype.card (ZMod p)ˣ = p - 1 := by
   rw [Fintype.card_units, card]
 
-/-- **Fermat's Little Theorem**: for every unit `a` of `ZMod p`, we have `a ^ (p - 1) = 1`. -/
+/-- *Fermat's Little Theorem*: for every unit `a` of `ZMod p`, we have `a ^ (p - 1) = 1`. -/
 theorem units_pow_card_sub_one_eq_one (p : ℕ) [Fact p.Prime] (a : (ZMod p)ˣ) : a ^ (p - 1) = 1 := by
   rw [← card_units p, pow_card_eq_one]
 
-/-- **Fermat's Little Theorem**: for all nonzero `a : ZMod p`, we have `a ^ (p - 1) = 1`. -/
+/-- *Fermat's Little Theorem*: for all nonzero `a : ZMod p`, we have `a ^ (p - 1) = 1`. -/
 theorem pow_card_sub_one_eq_one {a : ZMod p} (ha : a ≠ 0) :
     a ^ (p - 1) = 1 := by
   have h := FiniteField.pow_card_sub_one_eq_one a ha
@@ -607,7 +607,7 @@ theorem expand_card (f : Polynomial (ZMod p)) :
 
 end ZMod
 
-/-- **Fermat's Little Theorem**: for all `a : ℤ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `a : ℤ` coprime to `p`, we have
 `a ^ (p - 1) ≡ 1 [ZMOD p]`. -/
 theorem Int.ModEq.pow_card_sub_one_eq_one {p : ℕ} (hp : Nat.Prime p) {n : ℤ} (hpn : IsCoprime n p) :
     n ^ (p - 1) ≡ 1 [ZMOD p] := by
@@ -637,14 +637,14 @@ theorem Int.ModEq.pow_eq_pow {p x y : ℕ} (hp : Nat.Prime p) (h : p - 1 ∣ x -
     grw [← pow_sub_mul_pow n hxy, ← h, pow_mul, Int.ModEq.pow_card_sub_one_eq_one hp hn.symm,
       one_pow, one_mul]
 
-/-- **Fermat's Little Theorem**: for all `n : ℕ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `n : ℕ` coprime to `p`, we have
 `n ^ (p - 1) ≡ 1 [MOD p]`. -/
 theorem Nat.ModEq.pow_card_sub_one_eq_one {p : ℕ} (hp : p.Prime) {n : ℕ} (hpn : n.Coprime p) :
     n ^ (p - 1) ≡ 1 [MOD p] := by
   rw [← Int.natCast_modEq_iff, Nat.cast_pow, Nat.cast_one]
   exact Int.ModEq.pow_card_sub_one_eq_one hp (isCoprime_iff_coprime.mpr hpn)
 
-/-- **Fermat's Little Theorem**: for all `n : ℕ` coprime to `p`, we have
+/-- *Fermat's Little Theorem*: for all `n : ℕ` coprime to `p`, we have
 `(n ^ (p - 1) - 1) % p = 0`. -/
 theorem Nat.pow_card_sub_one_sub_one_mod_card {p : ℕ} (hp : p.Prime) {n : ℕ} (hpn : n.Coprime p) :
     (n ^ (p - 1) - 1) % p = 0 :=
