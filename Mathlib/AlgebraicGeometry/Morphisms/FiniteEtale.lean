@@ -72,9 +72,9 @@ namespace FiniteEtale
 
 variable (X : Scheme.{u})
 
-instance (Y : X.FiniteEtale) : dsimp% IsFinite Y.hom := Y.prop.1
+instance (Y : X.FiniteEtale) : IsFinite Y.hom := Y.prop.1
 
-instance (Y : X.FiniteEtale) : dsimp% Etale Y.hom := Y.prop.2
+instance (Y : X.FiniteEtale) : Etale Y.hom := Y.prop.2
 
 variable {X} in
 instance {Y Z : X.FiniteEtale} (f : Y ⟶ Z) : IsFinite f.left := by
