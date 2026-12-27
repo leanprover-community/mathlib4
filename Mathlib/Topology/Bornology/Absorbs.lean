@@ -121,7 +121,7 @@ protected theorem image {β F : Type*} [SMul M β] [FunLike F α β] [MulActionH
     {f : F} (h : Absorbs M s t) :
     Absorbs M (f '' s) (f '' t) := by
   refine h.eventually.mono fun a (ha : t ⊆ a • s) => ?_
-  rintro _ ⟨y, hy, rfl⟩
+  rintro - ⟨y, hy, rfl⟩
   obtain ⟨x, hx, rfl⟩ := ha hy
   exact ⟨f x, ⟨x, hx, rfl⟩, (map_smul ..).symm⟩
 
