@@ -114,7 +114,11 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
     -- The coordinate change from `i` to `j` maps its source `s` to the target of the chart at `j`,
     -- so we use `s` instead of the target of the chart at `i`.
     set s := ((extChartAt I i).symm ≫ extChartAt I j).source
-    have hxs : extChartAt I i x ∈ s := by simp [s, hxi, hxj]
+    have hxs : extChartAt I i x ∈ s :=
+      ((chartAt H i).extend_image_source_inter (chartAt H j)).subset
+        (mem_image_of_mem _ ⟨hxi, hxj⟩)
+    have hjk := I.contDiffWithinAt_extendCoordChange' (chart_mem_maximalAtlas (I := I) (n := 1) j)
+      (chart_mem_maximalAtlas k) hxj hxk
     have hs (f : E → E) : fderivWithin 𝕜 f (extChartAt I i).target (extChartAt I i x) =
         fderivWithin 𝕜 f s (extChartAt I i x) :=
       fderivWithin_congr_set <| nhdsWithin_eq_iff_eventuallyEqSet.1 <| le_antisymm
@@ -124,8 +128,7 @@ def tangentBundleCore : VectorBundleCore 𝕜 M E M where
     rw [hs, hs, fderivWithin_fderivWithin]
     · refine congr($(fderivWithin_congr' (fun y hy ↦ ?_) hxs) v)
       exact congrArg _ ((extChartAt I j).left_inv hy.2)
-    · exact (contDiffWithinAt_ext_coord_change k j <| by simp_all).differentiableWithinAt
-        one_ne_zero
+    · exact hjk.differentiableWithinAt one_ne_zero
     · exact (contDiffOn_ext_coord_change j i).differentiableOn one_ne_zero _ hxs
     · exact fun y hy ↦ (extChartAt I j).map_source hy.2
     · exact I.uniqueDiffOn_extendCoordChange_source _ hxs
