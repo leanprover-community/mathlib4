@@ -97,7 +97,7 @@ lemma quotMapEquivQuotQuotMap_symm_apply (hx : (conductor R x).comap (algebraMap
     coe_aeval_mk_apply]
 
 open scoped Classical in
-/-- The first half of the **Kummer-Dedekind Theorem**, stating that the prime
+/-- The first half of the *Kummer-Dedekind Theorem*, stating that the prime
 factors of `I*S` are in bijection with those of the minimal polynomial of the generator of `S`
 over `R`, taken `mod I`. -/
 noncomputable def normalizedFactorsMapEquivNormalizedFactorsMinPolyMk (hI : IsMaximal I)
@@ -114,7 +114,7 @@ noncomputable def normalizedFactorsMapEquivNormalizedFactorsMinPolyMk (hI : IsMa
   · refine (Ideal.normalizedFactorsEquivSpanNormalizedFactors ?_).symm
     exact Polynomial.map_monic_ne_zero (minpoly.monic hx')
 
-/-- The second half of the **Kummer-Dedekind Theorem**, stating that the
+/-- The second half of the *Kummer-Dedekind Theorem*, stating that the
 bijection `FactorsEquiv'` defined in the first half preserves multiplicities. -/
 theorem emultiplicity_factors_map_eq_emultiplicity
     (hI : IsMaximal I) (hI' : I ≠ ⊥)
@@ -129,7 +129,7 @@ theorem emultiplicity_factors_map_eq_emultiplicity
     IsDedekindDomain.normalizedFactorsEquivOfQuotEquiv_emultiplicity_eq_emultiplicity]
 
 open scoped Classical in
-/-- The **Kummer-Dedekind Theorem**. -/
+/-- The *Kummer-Dedekind Theorem*. -/
 theorem normalizedFactors_ideal_map_eq_normalizedFactors_min_poly_mk_map (hI : IsMaximal I)
     (hI' : I ≠ ⊥) (hx : (conductor R x).comap (algebraMap R S) ⊔ I = ⊤) (hx' : IsIntegral R x) :
     normalizedFactors (I.map (algebraMap R S)) =

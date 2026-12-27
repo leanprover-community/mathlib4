@@ -36,13 +36,13 @@ namespace Group
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- An additive group is **virtually cyclic** if it has a cyclic additive
+/-- An additive group is *virtually cyclic* if it has a cyclic additive
 subgroup of finite index. -/
 @[mk_iff]
 class _root_.AddGroup.IsVirtuallyAddCyclic (G : Type*) [AddGroup G] : Prop where
   exists_isAddCyclic_and_finiteIndex (G) : ∃ H : AddSubgroup G, IsAddCyclic H ∧ H.FiniteIndex
 
-/-- A group is **virtually cyclic** if it has a cyclic subgroup of finite index. -/
+/-- A group is *virtually cyclic* if it has a cyclic subgroup of finite index. -/
 @[mk_iff, to_additive existing]
 class IsVirtuallyCyclic (G : Type*) [Group G] : Prop where
   exists_isCyclic_and_finiteIndex (G) : ∃ H : Subgroup G, IsCyclic H ∧ H.FiniteIndex

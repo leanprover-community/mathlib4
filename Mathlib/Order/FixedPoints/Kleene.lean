@@ -22,7 +22,7 @@ namespace fixedPoints
 
 variable {α : Type*} [CompleteLattice α] (f : α →o α)
 
-/-- **Kleene's fixed point Theorem**: The least fixed point in a complete lattice is
+/-- *Kleene's fixed point Theorem*: The least fixed point in a complete lattice is
 the supremum of iterating a function on bottom arbitrary often. -/
 theorem lfp_eq_sSup_iterate (h : ωScottContinuous f) :
     f.lfp = ⨆ n, f^[n] ⊥ := by
