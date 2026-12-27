@@ -12,8 +12,8 @@ public import Mathlib.RingTheory.TensorProduct.Pi
 /-!
 # Descent along jointly surjective families of flat ring maps
 
-Let `P` be a property of ring homomorphisms that descends along faithfully flat ring maps and can be
-checked on a standard open cover of the source. We show that `P` descends along families of flat
+Let `P` be a property of ring homomorphisms that codescends along faithfully flat ring maps and can
+be checked on a standard open cover of the source. We show that `P` descends along families of flat
 ring maps with open image that are jointly surjective on prime spectra.
 
 ## Main results
