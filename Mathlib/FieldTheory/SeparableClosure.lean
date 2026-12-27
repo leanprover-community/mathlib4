@@ -367,8 +367,7 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
     have ⟨t, hts, ht⟩ := exists_isTranscendenceBasis_subset (R := F) (s : Set E)
     lift t to Finset E using s.finite_toSet.subset hts
     exact ⟨t, ht⟩
-  let s := Function.argminOn d {s | IsTranscendenceBasis F ((↑) : s → E)}
-  have hs : s ∈ _ := Function.argminOn_mem Hexists
+  obtain ⟨s, hs, hmin⟩ := Hexists.hasArgminOn (f := d)
   refine ⟨s, hs, fun t ht ↦ not_lt_iff_le_imp_ge.mp fun H ↦ ?_⟩
   have : t.Finite := by
     simp [Set.Finite, ← Cardinal.mk_lt_aleph0_iff, ht.cardinalMk_eq hs, Cardinal.natCast_lt_aleph0]
@@ -376,10 +375,10 @@ lemma exists_finset_maximalFor_isTranscendenceBasis_separableClosure
   have : Module.Finite (adjoin F (s : Set E)) E := by
     apply +allowSynthFailures Algebra.finite_of_essFiniteType_of_isAlgebraic
     · exact .of_comp F _ _
-    · convert! hs.isAlgebraic_field <;> simp [s]
+    · convert! hs.isAlgebraic_field <;> simp
   have : Module.Finite ((separableClosure (adjoin F (s : Set E)) E).restrictScalars F) E :=
     inferInstanceAs <| Module.Finite (separableClosure (adjoin F (s : Set E)) E) E
-  apply Function.not_lt_apply_argminOn (f := d) Hexists.hasArgminOn ht
+  apply not_lt_iff_le_imp_ge.mpr (hmin ht)
   apply finrank_lt_of_gt H
 
 @[simp]

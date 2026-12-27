@@ -355,9 +355,9 @@ namespace Function
 
 variable {f : α → β} {s : Set α} {a b : α}
 
-section LT
+section Preorder
 
-variable [LT β]
+variable [Preorder β]
 
 variable (f s) in
 /-- `HasArgminOn f s` means that `f` attains a minimal value on `s`, i.e., there exists `a ∈ s`
@@ -371,24 +371,32 @@ such that `f a < f b` holds for no `b ∈ s`.
 
 If `>` on `β` is well-founded, then this is equivalent to `s.Nonempty`,
 see `Function.hasArgmaxOn_iff_nonempty`. -/]
-def HasArgminOn : Prop := ∃ a ∈ s, ∀ b ∈ s, ¬f b < f a
+def HasArgminOn : Prop := ∃ a, MinimalFor (· ∈ s) f a
+
+@[to_dual]
+theorem _root_.MinimalFor.hasArgminOn (h : MinimalFor (· ∈ s) f a) : HasArgminOn f s :=
+  ⟨a, h⟩
+
+@[to_dual]
+theorem HasArgminOn.of_forall_le (ha : a ∈ s) (h : ∀ b ∈ s, f a ≤ f b) : HasArgminOn f s :=
+  ⟨a, ha, fun b hb _ ↦ h b hb⟩
 
 @[to_dual]
 theorem HasArgminOn.nonempty (h : HasArgminOn f s) : s.Nonempty :=
-  let ⟨a, ha, _⟩ := h; ⟨a, ha⟩
+  let ⟨a, ha⟩ := h; ⟨a, ha.prop⟩
 
 @[to_dual (attr := simp)]
 theorem not_hasArgminOn_empty : ¬HasArgminOn f ∅ := fun h ↦ h.nonempty.ne_empty rfl
 
 @[to_dual (attr := simp)]
-theorem hasArgminOn_singleton : HasArgminOn f {a} ↔ ¬f a < f a := by
-  simp [HasArgminOn]
+theorem hasArgminOn_singleton : HasArgminOn f {a} :=
+  .of_forall_le rfl <| by simp
 
 @[to_dual (attr := simp)]
 theorem hasArgminOn_iff_nonempty [WellFoundedLT β] : HasArgminOn f s ↔ s.Nonempty where
   mp := HasArgminOn.nonempty
-  mpr hs := ⟨_, (InvImage.wf f wellFounded_lt).min_mem s hs,
-    fun _ hb ↦ (InvImage.wf f wellFounded_lt).not_lt_min s hb⟩
+  mpr hs := ⟨_, (InvImage.wf f wellFounded_lt).min_mem s hs, fun _ hb ↦
+    not_lt_iff_le_imp_ge.mp <| (InvImage.wf f wellFounded_lt).not_lt_min s hb⟩
 
 @[to_dual]
 alias ⟨_, _root_.Set.Nonempty.hasArgminOn⟩ := hasArgminOn_iff_nonempty
@@ -441,14 +449,20 @@ See also `Set.Finite.exists_maximalFor` and related lemmas for the case when `α
 noncomputable def argmin : α := argminOn f .univ
 
 @[to_dual]
-theorem HasArgminOn.argminOn_spec (h : HasArgminOn f s) :
-    argminOn f s ∈ s ∧ ∀ b ∈ s, ¬f b < f (argminOn f s) := by
+theorem minimalFor_argminOn (h : HasArgminOn f s) : MinimalFor (· ∈ s) f (argminOn f s) := by
   simpa only [argminOn, h, ↓reduceDIte] using h.choose_spec
+
+@[to_dual]
+theorem minimalFor_argmin (h : HasArgminOn f .univ) : MinimalFor (fun _ ↦ True) f (argmin f) :=
+  minimalFor_argminOn h
+
+@[deprecated (since := "2026-08-13")] alias isMinimalFor_argmin := minimalFor_argmin
+@[deprecated (since := "2026-08-13")] alias isMinimalFor_argminOn := minimalFor_argminOn
 
 @[to_dual]
 theorem argminOn_mem (hs : s.Nonempty) : argminOn f s ∈ s := by
   by_cases h : HasArgminOn f s
-  · exact h.argminOn_spec.1
+  · exact (minimalFor_argminOn h).prop
   · simpa only [argminOn, h, hs, ↓reduceDIte] using hs.some_mem
 
 @[to_dual (attr := simp)]
@@ -457,43 +471,11 @@ theorem argminOn_mem_iff : argminOn f s ∈ s ↔ s.Nonempty :=
 
 @[to_dual not_apply_argmaxOn_lt]
 theorem not_lt_apply_argminOn (h : HasArgminOn f s) (hb : b ∈ s) : ¬f b < f (argminOn f s) :=
-  h.argminOn_spec.2 b hb
+  not_lt_iff_le_imp_ge.mpr <| (minimalFor_argminOn h).le_of_le hb
 
 @[to_dual not_apply_argmax_lt]
 theorem not_lt_apply_argmin (h : HasArgminOn f .univ) (a : α) : ¬f a < f (argmin f) :=
   not_lt_apply_argminOn h (Set.mem_univ a)
-
-end LT
-
-section Preorder
-
-variable [Preorder β]
-
-@[to_dual]
-theorem hasArgminOn_iff_exists_minimalFor : HasArgminOn f s ↔ ∃ a, MinimalFor (· ∈ s) f a := by
-  simp only [HasArgminOn, MinimalFor, lt_iff_le_not_ge, not_and, not_not]
-
-@[to_dual]
-theorem _root_.MinimalFor.hasArgminOn (h : MinimalFor (· ∈ s) f a) : HasArgminOn f s :=
-  hasArgminOn_iff_exists_minimalFor.2 ⟨a, h⟩
-
-@[to_dual]
-theorem HasArgminOn.of_forall_le (ha : a ∈ s) (h : ∀ b ∈ s, f a ≤ f b) : HasArgminOn f s :=
-  ⟨a, ha, fun b hb ↦ (h b hb).not_gt⟩
-
-variable [Nonempty α]
-
-@[to_dual]
-theorem minimalFor_argminOn (h : HasArgminOn f s) : MinimalFor (· ∈ s) f (argminOn f s) :=
-  ⟨argminOn_mem h.nonempty,
-    fun _b hb hle ↦ not_lt_iff_le_imp_ge.mp (not_lt_apply_argminOn h hb) hle⟩
-
-@[to_dual]
-theorem minimalFor_argmin (h : HasArgminOn f .univ) : MinimalFor (fun _ ↦ True) f (argmin f) :=
-  minimalFor_argminOn h
-
-@[deprecated (since := "2026-08-13")] alias isMinimalFor_argmin := minimalFor_argmin
-@[deprecated (since := "2026-08-13")] alias isMinimalFor_argminOn := minimalFor_argminOn
 
 end Preorder
 
@@ -503,7 +485,7 @@ variable [LinearOrder β]
 
 @[to_dual]
 theorem hasArgminOn_iff_exists_forall_le : HasArgminOn f s ↔ ∃ a ∈ s, ∀ b ∈ s, f a ≤ f b := by
-  simp [HasArgminOn]
+  simp only [HasArgminOn, MinimalFor, ← not_lt_iff_le_imp_ge, not_lt]
 
 variable [Nonempty α]
 
