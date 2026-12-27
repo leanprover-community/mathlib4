@@ -73,7 +73,7 @@ variable (R : Type*) [CommRing R]
 A ring of characteristic zero is of "mixed characteristic `(0, p)`" if there exists an ideal
 such that the quotient `R ⧸ I` has characteristic `p`.
 
-**Remark:** For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
+*Remark:* For `p = 0`, `MixedChar R 0` is a meaningless definition (i.e. satisfied by any ring)
 as `R ⧸ ⊥ ≅ R` has by definition always characteristic zero.
 One could require `(I ≠ ⊥)` in the definition, but then `MixedChar R 0` would mean something
 like `ℤ`-algebra of extension degree `≥ 1` and would be completely independent from
@@ -129,7 +129,7 @@ lemma reduce_to_maximal_ideal {p : ℕ} (hp : Nat.Prime p) :
         convert hr
         have r_dvd_p : r ∣ p := by
           rw [← CharP.cast_eq_zero_iff (R ⧸ M) r p]
-          convert! congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))
+          exact congr(Ideal.Quotient.factor hM_ge $(CharP.cast_eq_zero (R ⧸ I) p))
         symm
         apply (Nat.Prime.eq_one_or_self_of_dvd hp r r_dvd_p).resolve_left
         exact CharP.char_ne_one (R ⧸ M) r

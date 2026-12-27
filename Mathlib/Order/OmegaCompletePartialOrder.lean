@@ -778,7 +778,7 @@ theorem ωSup_iterate_mem_fixedPoint (h : x ≤ f x) :
     rw [← this]
     apply le_ωSup
   · apply ωSup_le
-    rintro (_ | n)
+    rintro (- | n)
     · apply le_trans h
       change ((iterateChain f.toOrderHom x h).map f.toOrderHom) 0
         ≤ ωSup ((iterateChain f.toOrderHom x h).map f.toOrderHom)

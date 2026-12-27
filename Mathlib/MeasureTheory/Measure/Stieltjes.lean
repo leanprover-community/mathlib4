@@ -83,7 +83,7 @@ def botSet : Set R := {x | IsBot x}
 
 @[simp] lemma Ioc_sdiff_botSet (a b : R) : Ioc a b \ botSet = Ioc a b := by
   rw [sdiff_eq_left, disjoint_iff_forall_ne]
-  rintro c ⟨hc, _⟩ _ hc' rfl
+  rintro c ⟨hc, -⟩ _ hc' rfl
   exact (hc' a).not_gt hc
 
 lemma notMem_botSet_of_lt {x y : R} (h : x < y) : y ∉ botSet := by

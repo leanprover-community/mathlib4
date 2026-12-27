@@ -53,7 +53,7 @@ variable {α β Ω F : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
   [Nonempty Ω] [NormedAddCommGroup F] {mα : MeasurableSpace α} {μ : Measure α} [IsFiniteMeasure μ]
   {X : α → β} {Y : α → Ω}
 
-/-- **Regular conditional probability distribution**: kernel associated with the conditional
+/-- *Regular conditional probability distribution*: kernel associated with the conditional
 expectation of `Y` given `X`.
 For almost all `a`, `condDistrib Y X μ` evaluated at `X a` and a measurable set `s` is equal to
 the conditional expectation `μ⟦Y ⁻¹' s | mβ.comap X⟧ a`. It also satisfies the equality
@@ -334,7 +334,7 @@ theorem condExp_prod_ae_eq_integral_condDistrib' [NormedSpace ℝ F] [CompleteSp
     (integrable_map_measure hf_int.1 (hX.aemeasurable.prodMk hY)).mp hf_int
   refine (ae_eq_condExp_of_forall_setIntegral_eq hX.comap_le hf_int' (fun s _ _ => ?_) ?_ ?_).symm
   · exact (hf_int.integral_condDistrib hX.aemeasurable hY).integrableOn
-  · rintro s ⟨t, ht, rfl⟩ _
+  · rintro s ⟨t, ht, rfl⟩ -
     change ∫ a in X ⁻¹' t, ((fun x' => ∫ y, f (x', y) ∂(condDistrib Y X μ) x') ∘ X) a ∂μ =
       ∫ a in X ⁻¹' t, f (X a, Y a) ∂μ
     simp only [Function.comp_apply]

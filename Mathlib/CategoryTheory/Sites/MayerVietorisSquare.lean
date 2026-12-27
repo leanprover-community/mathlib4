@@ -139,7 +139,7 @@ noncomputable def mkOfIsPullback (sq : Square C) [Mono sq.f₂₄] [Mono sq.f₃
     · exact F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.left
     · exact F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.right
     · apply F.property.hom_ext_ofArrows _ h₂
-      rintro (_ | _)
+      rintro (- | -)
       · rw [F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.left]
         exact hm₁
       · rw [F.property.amalgamateOfArrows_map _ _ _ _ WalkingPair.right]
