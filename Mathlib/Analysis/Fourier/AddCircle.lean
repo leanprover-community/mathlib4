@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # Fourier analysis on the additive circle
@@ -89,6 +90,22 @@ deriving IsAddHaarMeasure
 instance : IsProbabilityMeasure (@haarAddCircle T _) :=
   IsProbabilityMeasure.mk addHaarMeasure_self
 
+/-- A continuous additive equivalence of additive circles preserves their normalised Haar
+measures. -/
+theorem measurePreserving_addEquiv {p q : ℝ} [Fact (0 < p)] [Fact (0 < q)]
+    (e : AddCircle p ≃+ AddCircle q) (he : Continuous e) :
+    MeasurePreserving e haarAddCircle haarAddCircle := by
+  refine ⟨he.measurable, ?_⟩
+  have : IsAddHaarMeasure (Measure.map e haarAddCircle) :=
+    isAddHaarMeasure_map_of_isFiniteMeasure haarAddCircle e.toAddMonoidHom he e.surjective
+  have : IsProbabilityMeasure (Measure.map e haarAddCircle) := inferInstance
+  exact Measure.isAddHaarMeasure_eq_of_isProbabilityMeasure _ _
+
+/-- The canonical rescaling of additive circles preserves their normalised Haar measures. -/
+theorem measurePreserving_equivAddCircle {p q : ℝ} [hp : Fact (0 < p)] [hq : Fact (0 < q)] :
+    MeasurePreserving (equivAddCircle p q hp.out.ne' hq.out.ne') haarAddCircle haarAddCircle :=
+  measurePreserving_addEquiv _ (continuous_equivAddCircle ..)
+
 theorem volume_eq_smul_haarAddCircle :
     (volume : Measure (AddCircle T)) = ENNReal.ofReal T • (@haarAddCircle T _) :=
   rfl
@@ -141,6 +158,19 @@ theorem fourier_coe_apply {n : ℤ} {x : ℝ} :
 theorem fourier_coe_apply' {n : ℤ} {x : ℝ} :
     toCircle (n • (x : AddCircle T) :) = Complex.exp (2 * π * Complex.I * n * x / T) := by
   rw [← fourier_apply]; exact fourier_coe_apply
+
+/-- Rescaling the period of an additive circle preserves its Fourier characters. -/
+theorem fourier_equivAddCircle {p q : ℝ} (hp : p ≠ 0) (hq : q ≠ 0)
+    (n : ℤ) (x : AddCircle p) :
+    fourier n (equivAddCircle p q hp hq x) = fourier n x := by
+  induction x using QuotientAddGroup.induction_on with
+  | H r =>
+    rw [equivAddCircle_apply_mk, fourier_coe_apply, fourier_coe_apply]
+    congr 1
+    push_cast
+    have hp' : (p : ℂ) ≠ 0 := by exact_mod_cast hp
+    have hq' : (q : ℂ) ≠ 0 := by exact_mod_cast hq
+    field_simp
 
 -- simp normal form is `fourier_zero'`
 theorem fourier_zero {x : AddCircle T} : fourier 0 x = 1 := by
@@ -301,6 +331,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 `ℂ`-vector space, defined as the integral over `AddCircle T` of `fourier (-n) t • f t`. -/
 def fourierCoeff (f : AddCircle T → E) (n : ℤ) : E :=
   ∫ t : AddCircle T, fourier (-n) t • f t ∂haarAddCircle
+
+/-- Fourier coefficients are unchanged by rescaling the period and pulling back the function. -/
+theorem fourierCoeff_comp_equivAddCircle {p q : ℝ} [hp : Fact (0 < p)] [hq : Fact (0 < q)]
+    (f : AddCircle q → E) (n : ℤ) :
+    fourierCoeff (f ∘ equivAddCircle p q hp.out.ne' hq.out.ne') n = fourierCoeff f n := by
+  rw [fourierCoeff, fourierCoeff]
+  let e := homeomorphAddCircle p q hp.out.ne' hq.out.ne'
+  have hpres : MeasurePreserving e (@haarAddCircle p hp) (@haarAddCircle q hq) :=
+    measurePreserving_equivAddCircle
+  rw [← hpres.integral_comp e.measurableEmbedding]
+  apply integral_congr_ae
+  exact Filter.Eventually.of_forall fun x => by
+    change fourier (-n) x • f (e x) = fourier (-n) (e x) • f (e x)
+    rw [show fourier (-n) (e x) = fourier (-n) x from
+      fourier_equivAddCircle hp.out.ne' hq.out.ne' (-n) x]
 
 /-- The Fourier coefficients of a function on `AddCircle T` can be computed as an integral
 over `[a, a + T]`, for any real `a`. -/
