@@ -258,7 +258,7 @@ theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s :
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
 
-theorem LocallyIntegrable.norm {f : X → E} (hf : LocallyIntegrable f μ) :
+protected theorem LocallyIntegrable.norm {f : X → E} (hf : LocallyIntegrable f μ) :
     LocallyIntegrable (fun x ↦ ‖f x‖) μ := fun x ↦ (hf x).norm
 
 theorem LocallyIntegrable.mono_eNorm (hf : LocallyIntegrable f μ) {g : X → ε'}
