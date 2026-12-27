@@ -294,10 +294,7 @@ lemma eventually_norm_mfderivWithin_symm_extChartAt_lt (x : M) :
     ‖mfderiv[(extChartAt I x).target] (extChartAt I x).symm y‖ < C := by
   rcases eventually_norm_mfderivWithin_symm_extChartAt_comp_lt I x with ⟨C, C_pos, hC⟩
   refine ⟨C, C_pos, ?_⟩
-  have : 𝓝 x = 𝓝 ((extChartAt I x).symm (extChartAt I x x)) := by simp
-  rw [this] at hC
-  have : ContinuousAt (extChartAt I x).symm (extChartAt I x x) := continuousAt_extChartAt_symm _
-  filter_upwards [nhdsWithin_le_nhds (this.preimage_mem_nhds hC),
+  filter_upwards [extChartAt_preimage_mem_nhdsWithin_target hC,
     self_mem_nhdsWithin] with y hy h'y
   have : y = (extChartAt I x) ((extChartAt I x).symm y) := by simp [-extChartAt, h'y]
   simp only [preimage_ofPred_eq, mem_ofPred_eq] at hy
@@ -442,10 +439,11 @@ lemma setOfPred_riemannianEDist_lt_subset_nhds [RegularSpace M] {x : M} {s : Set
   -- let `v` be a smaller open neighborhood, inside `u`.
   obtain ⟨v, ⟨v_mem, v_open⟩, hv⟩ : ∃ v, (v ∈ 𝓝 x ∧ IsOpen v) ∧ v ⊆ u :=
     (nhds_basis_opens' x).mem_iff.1 u_mem
-  -- let `r > 0` be small enough that, in the extended chart, the ball of radius `r` is contained
-  -- in the image of `v`.
-  obtain ⟨r, r_pos, hr⟩ : ∃ r > 0, ball (extChartAt I x x) r ⊆ (extChartAt I x).symm ⁻¹' v :=
-    Metric.mem_nhds_iff.1 (extChartAt_preimage_mem_nhds v_mem)
+  -- let `r > 0` be small enough that, in the extended chart, the part of the ball of radius `r` in
+  -- the target of the chart is contained in the image of `v`.
+  obtain ⟨r, r_pos, hr⟩ : ∃ r > 0,
+      ball (extChartAt I x x) r ∩ (extChartAt I x).target ⊆ (extChartAt I x).symm ⁻¹' v :=
+    Metric.mem_nhdsWithin_iff.1 (extChartAt_preimage_mem_nhdsWithin_target v_mem)
   lift r to ℝ≥0 using r_pos.le
   simp only [gt_iff_lt, NNReal.coe_pos] at r_pos
   -- the desired constant will be `c := r / C`
@@ -511,7 +509,7 @@ lemma setOfPred_riemannianEDist_lt_subset_nhds [RegularSpace M] {x : M} {s : Set
       · exact hγ.trans_eq (ENNReal.coe_div C_pos.ne')
     _ = r := (ENNReal.eq_div_iff (by simpa using C_pos.ne') ENNReal.coe_ne_top).mp rfl
   have : γ' t₁ ∈ (extChartAt I x).symm ⁻¹' v := by
-    apply hr
+    refine hr ⟨?_, (extChartAt I x).map_source <| uc <| t₁_mem (right_mem_Icc.mpr ht₁0)⟩
     rw [← Metric.eball_coe, Metric.mem_eball, eDist_eq_eNorm_sub]
     convert this
     simp [γ', hγx]

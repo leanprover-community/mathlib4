@@ -430,7 +430,8 @@ lemma MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv [VectChartedSpace 
     I'.isClosed_range I'.nonempty_interior (writtenInExtChartAt_mapsTo.mono_right ?_) hf'
   · simpa using! this
   · exact htarget
-  · exact extChartAt_preimage_mem_nhds <| hf.continuousAt.preimage_mem_nhds <|
+  · rw [← nhdsWithin_eq_nhds.2 htarget]
+    exact extChartAt_preimage_mem_nhdsWithin_target <| hf.continuousAt.preimage_mem_nhds <|
       extChartAt_source_mem_nhds _
   · exact extChartAt_target_subset_range _
 

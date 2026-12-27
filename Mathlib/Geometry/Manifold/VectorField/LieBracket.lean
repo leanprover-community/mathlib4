@@ -267,17 +267,13 @@ theorem _root_.Filter.EventuallyEq.mlieBracketWithin_vectorField_eq
   let _I2 : NormedSpace 𝕜 (TangentSpace 𝓘(𝕜, E) (extChartAt I x x)) :=
     ‹NormedSpace 𝕜 E›
   apply Filter.EventuallyEq.lieBracketWithin_vectorField_eq
-  · apply nhdsWithin_mono _ inter_subset_left
-    filter_upwards [(continuousAt_extChartAt_symm x).continuousWithinAt.preimage_mem_nhdsWithin''
-      hV (by simp)] with y hy
+  · filter_upwards [extChartAt_preimage_mem_nhdsWithin hV] with y hy
     simp only [mpullbackWithin_apply]
     congr 1
   · simp only [mpullbackWithin_apply]
     congr 1
     convert! hxV <;> exact extChartAt_to_inv x
-  · apply nhdsWithin_mono _ inter_subset_left
-    filter_upwards [(continuousAt_extChartAt_symm x).continuousWithinAt.preimage_mem_nhdsWithin''
-      hW (by simp)] with y hy
+  · filter_upwards [extChartAt_preimage_mem_nhdsWithin hW] with y hy
     simp only [mpullbackWithin_apply]
     congr 1
   · simp only [mpullbackWithin_apply]
@@ -571,8 +567,7 @@ theorem mlieBracketWithin_of_mem_nhdsWithin (st : t ∈ 𝓝[s] x) (hs : UniqueM
   congr 1
   rw [lieBracketWithin_of_mem_nhdsWithin]
   · apply Filter.inter_mem
-    · apply nhdsWithin_mono _ inter_subset_left <|
-        (continuousAt_extChartAt_symm x).continuousWithinAt.preimage_mem_nhdsWithin'' st (by simp)
+    · exact extChartAt_preimage_mem_nhdsWithin st
     · exact nhdsWithin_mono _ inter_subset_right self_mem_nhdsWithin
   · exact uniqueMDiffWithinAt_iff.1 hs
   · exact hV.differentiableWithinAt_mpullbackWithin_vectorField
@@ -801,11 +796,9 @@ lemma mpullbackWithin_mlieBracketWithin_of_isSymmSndFDerivWithinAt
       (hW.mono inter_subset_left) (hu.inter u_open) u_smooth ⟨hx₀, x₀u⟩ inter_subset_right
       (fun y hy ↦ ⟨ut hy, maps_u hy⟩)
     apply hsymm.congr_set
-    have : (extChartAt I x₀).symm ⁻¹' u ∈ 𝓝 (extChartAt I x₀ x₀) := by
-      apply (continuousAt_extChartAt_symm x₀).preimage_mem_nhds
-      apply u_open.mem_nhds (by simpa using x₀u)
-    filter_upwards [this] with y hy
-    simp [-extChartAt, hy]
+    rw [preimage_inter, inter_right_comm]
+    exact mem_nhdsWithin_iff_eventuallyEqSet.1 <|
+      nhdsWithin_mono _ inter_subset_right (extChartAt_preimage_mem_nhdsWithin_target u_mem)
   _ = mlieBracketWithin I (mpullbackWithin I I' f V s') (mpullbackWithin I I' f W s') s x₀ := by
     simp only [hs', mlieBracketWithin_inter u_mem]
   _ = mlieBracketWithin I (mpullbackWithin I I' f V s) (mpullbackWithin I I' f W s) s x₀ := by

@@ -100,7 +100,8 @@ theorem exists_isMIntegralCurveAt_of_contMDiffAt [CompleteSpace E]
   have hft2 := mem_extChartAt_source (I := I) xₜ
   -- express the derivative of the integral curve in the local chart
   apply HasMFDerivAt.hasMFDerivWithinAt
-  refine ⟨(continuousAt_extChartAt_symm'' hf3').comp h.continuousAt,
+  refine ⟨((continuousOn_extChartAt_symm x₀).continuousAt
+      (mem_interior_iff_mem_nhds.1 hf3)).comp h.continuousAt,
     HasDerivWithinAt.hasFDerivWithinAt ?_⟩
   simp only [mfld_simps, hasDerivWithinAt_univ]
   change HasDerivAt ((extChartAt I xₜ ∘ (extChartAt I x₀).symm) ∘ f) (v xₜ) t

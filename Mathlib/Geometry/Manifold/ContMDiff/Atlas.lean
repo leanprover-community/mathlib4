@@ -87,6 +87,7 @@ theorem contMDiffAt_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) (hx : x �
     ContMDiffAt I I n e x :=
   (contMDiffOn_of_mem_maximalAtlas h).contMDiffAt <| e.open_source.mem_nhds hx
 
+@[deprecated contMDiffOn_symm_of_mem_maximalAtlas +typeChanged (since := "2026-12-27")]
 theorem contMDiffAt_symm_of_mem_maximalAtlas {x : H} (h : e ∈ maximalAtlas I n M)
     (hx : x ∈ e.target) : ContMDiffAt I I n e.symm x :=
   (contMDiffOn_symm_of_mem_maximalAtlas h).contMDiffAt <| e.open_target.mem_nhds hx
@@ -283,33 +284,49 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
     have hx : x ∈ f.source := f.symm.mapsTo hX
     let c := chartAt H x
     let c' := chartAt H X
+    have hfx : f x = X := f.right_inv hX
     obtain ⟨-, hxf⟩ := h x hx
+    rw [hfx] at hxf
     refine ⟨(f.symm.continuousAt hX).continuousWithinAt, fun h2x => ?_⟩
-    obtain ⟨e, he, h2e, hef, hex⟩ :
+    -- The local structomorphism `e` given by the assumption `h`, restricted to the source of the
+    -- transition map `c.symm ≫ₕ f ≫ₕ c'`.
+    obtain ⟨e, he, hec, hef, hex⟩ :
       ∃ e : PartialHomeomorph H H,
         e ∈ contDiffGroupoid n I ∧
-          e.source ⊆ (c.symm ≫ₕ f ≫ₕ c').source ∧
-            EqOn (c.symm ≫ₕ f ≫ₕ c') e e.source ∧ e.source ∈ 𝓝 (c x) := by
-      have h1 : c' = chartAt H (f x) := by simp only [x, c', f.right_inv hX]
-      have h2 : c' ∘ f ∘ c.symm = ⇑(c.symm ≫ₕ f ≫ₕ c') := rfl
-      have hcx : c x ∈ c.target ∩ c.symm ⁻¹' f.source := by simp only [c, hx, mfld_simps]
-      rw [← h1, h2, OpenPartialHomeomorph.isLocalStructomorphWithinAt_iff'] at hxf
-      · exact hxf hcx
-      · dsimp [x, c]; mfld_set_tac
-      · apply Or.inl
-        simp only [c, hx, h1, mfld_simps]
-    have h2X : (c.symm ≫ₕ f ≫ₕ c') (c x) = c' X := by
-      simp only [x, c, mfld_simps, f.right_inv hX]
-    refine ⟨e.symm, StructureGroupoid.symm _ he, ?_, mem_nhdsWithin_of_mem_nhds ?_⟩
+          (∀ y ∈ e.source, c.symm y ∈ f.source ∧ f (c.symm y) ∈ c'.source ∧ y ∈ c.target) ∧
+            (∀ y ∈ e.source, c' (f (c.symm y)) = e y) ∧ ∀ᶠ y in 𝓝 x, c y ∈ e.source := by
+      obtain ⟨e, he, hef, hex⟩ := hxf (by simp only [hx, mfld_simps])
+      let t := c.target ∩ c.symm ⁻¹' (f.source ∩ f ⁻¹' c'.source)
+      refine ⟨(PartialHomeomorph.ofSet t).trans e,
+        (contDiffGroupoid n I).trans (ofSet_mem_contDiffGroupoid t) he,
+        fun y hy ↦ ⟨hy.1.2.1, hy.1.2.2, hy.1.1⟩, fun y hy ↦ hef ⟨⟨hy.1.1, hy.1.2.1⟩, hy.2⟩, ?_⟩
+      have hcx := (c.map_nhdsWithin_eq_target_inter (mem_chart_source H x) f.source).le hex
+      rw [nhdsWithin_eq_nhds.2 (f.open_source.mem_nhds hx)] at hcx
+      have hc' : c'.source ∈ 𝓝 (f x) := by rw [hfx]; exact chart_source_mem_nhds H X
+      filter_upwards [hcx, chart_source_mem_nhds H x, f.open_source.mem_nhds hx,
+        (f.continuousAt hx).preimage_mem_nhds hc']
+        with y hy hyc hyf hyc'
+      refine ⟨⟨c.map_source hyc, ?_⟩, hy⟩
+      rw [mem_preimage, c.left_inv hyc]
+      exact ⟨hyf, hyc'⟩
+    refine ⟨e.symm, StructureGroupoid.symm _ he, ?_, ?_⟩
     · rintro y ⟨-, hy⟩
       have hy' := e.map_target hy
+      obtain ⟨h₁, h₂, h₃⟩ := hec _ hy'
+      have : y = c' (f (c.symm (e.symm y))) := by rw [hef _ hy', e.right_inv hy]
       calc
-        (c ∘ f.symm ∘ c'.symm) y = (c.symm ≫ₕ f ≫ₕ c').symm y := rfl
-        _ = (c.symm ≫ₕ f ≫ₕ c').symm ((c.symm ≫ₕ f ≫ₕ c') (e.symm y)) := by
-          rw [hef hy', e.right_inv hy]
-        _ = e.symm y := OpenPartialHomeomorph.left_inv _ (h2e hy')
-    · rw [← h2X, e.symm_source, ← e.image_source_eq_target, ← hef.image_eq]
-      exact OpenPartialHomeomorph.image_mem_nhds _ (h2e (mem_of_mem_nhds hex)) hex
+        c (f.symm (c'.symm y)) = c (f.symm (c'.symm (c' (f (c.symm (e.symm y)))))) := by rw [← this]
+        _ = e.symm y := by rw [c'.left_inv h₂, f.left_inv h₁, c.right_inv h₃]
+    · have hX' : ∀ᶠ y in 𝓝[c'.target ∩ c'.symm ⁻¹' f.target] (c' X),
+          c (f.symm (c'.symm y)) ∈ e.source ∧ f.symm (c'.symm y) ∈ c.source := by
+        have : Tendsto c'.symm (𝓝[c'.target ∩ c'.symm ⁻¹' f.target] (c' X)) (𝓝[f.target] X) :=
+          (c'.symm_map_nhdsWithin_target_inter (mem_chart_source H X) f.target).le
+        exact this.eventually <| nhdsWithin_le_nhds <|
+          (f.symm.continuousAt hX).eventually (hex.and (chart_source_mem_nhds H x))
+      filter_upwards [hX', self_mem_nhdsWithin] with y ⟨hye, hyc⟩ hy
+      have : e (c (f.symm (c'.symm y))) = y := by
+        rw [← hef _ hye, c.left_inv hyc, f.right_inv hy.2, c'.right_inv hy.1]
+      exact this ▸ e.map_source hye
   · -- We now show the converse: an open partial homeomorphism `f : M → M'` which is `C^n` in both
     -- directions is a local structomorphism.  We do this by proposing
     -- `((chart_at H x).symm.trans f).trans (chart_at H (f x))` as a candidate for a structomorphism
@@ -353,8 +370,10 @@ theorem isLocalStructomorphOn_contDiffGroupoid_iff (f : OpenPartialHomeomorph M 
       · dsimp [c, c']; mfld_set_tac
     -- now check the candidate local structomorphism agrees with `f` where it is supposed to
     · simp only [mfld_simps]; apply eqOn_refl
-    · refine mem_nhdsWithin_of_mem_nhds (((c.symm.trans f).trans c').open_source.mem_nhds ?_)
-      simp only [c, c', hx, mfld_simps]
+    · refine inter_mem self_mem_nhdsWithin ?_
+      have : Tendsto c.symm (𝓝[c.target ∩ c.symm ⁻¹' f.source] (c x)) (𝓝[f.source] x) :=
+        (c.symm_map_nhdsWithin_target_inter (mem_chart_source H x) f.source).le
+      exact this ((f.continuousOn x hx).preimage_mem_nhdsWithin (chart_source_mem_nhds H (f x)))
 
 end IsLocalStructomorph
 

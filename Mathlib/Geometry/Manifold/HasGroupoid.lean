@@ -339,26 +339,36 @@ protected instance instHasGroupoid [ClosedUnderRestriction G] : HasGroupoid s G 
         (chartAt H x')).toPartialHomeomorph
     exact closedUnderRestriction' (G.chartAt_symm_trans_chartAt_mem _ _) _
 
+theorem chartAt_target_eq (U : Opens M) (x : U) :
+    (chartAt H x).target = (chartAt H x.val).target ∩ (chartAt H x.val).symm ⁻¹' U :=
+  (chartAt H x.val).subtypeRestr_target ⟨x⟩
+
+theorem chartAt_target_mem_nhdsWithin (U : Opens M) (x : U) :
+    (chartAt H x).target ∈ 𝓝[(chartAt H x.val).target] (chartAt H x.val x.val) := by
+  rw [chartAt_target_eq]
+  refine Filter.inter_mem self_mem_nhdsWithin ?_
+  rw [← Filter.mem_map, (chartAt H x.val).symm_map_nhdsWithin_target (mem_chart_source H x.val)]
+  exact U.isOpen.mem_nhds x.property
+
 theorem chartAt_subtypeVal_symm_eventuallyEq (U : Opens M) {x : U} :
-    (chartAt H x.val).symm =ᶠ[𝓝 (chartAt H x.val x.val)] Subtype.val ∘ (chartAt H x).symm := by
-  set e := chartAt H x.val
-  have heUx_nhds : (e.subtypeRestr ⟨x⟩).target ∈ 𝓝 (e x) := by
-    apply (e.subtypeRestr ⟨x⟩).open_target.mem_nhds
-    exact e.map_subtype_source ⟨x⟩ (mem_chart_source _ _)
-  exact Filter.eventuallyEq_of_mem heUx_nhds (e.subtypeRestr_symm_eqOn ⟨x⟩)
+    (chartAt H x.val).symm =ᶠ[𝓝[(chartAt H x.val).target] (chartAt H x.val x.val)]
+      Subtype.val ∘ (chartAt H x).symm :=
+  Filter.eventuallyEq_of_mem (U.chartAt_target_mem_nhdsWithin x)
+    ((chartAt H x.val).subtypeRestr_symm_eqOn ⟨x⟩)
 
 @[deprecated (since := "2026-11-10")]
 alias chartAt_subtype_val_symm_eventuallyEq := chartAt_subtypeVal_symm_eventuallyEq
 
 theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x : U} :
     (chartAt H (Opens.inclusion hUV x)).symm
-    =ᶠ[𝓝 (chartAt H (Opens.inclusion hUV x) (Set.inclusion hUV x))]
+      =ᶠ[𝓝[(chartAt H (Opens.inclusion hUV x)).target]
+        (chartAt H (Opens.inclusion hUV x) (Set.inclusion hUV x))]
     Opens.inclusion hUV ∘ (chartAt H x).symm := by
-  set e := chartAt H (x : M)
-  have heUx_nhds : (e.subtypeRestr ⟨x⟩).target ∈ 𝓝 (e x) := by
-    apply (e.subtypeRestr ⟨x⟩).open_target.mem_nhds
-    exact e.map_subtype_source ⟨x⟩ (mem_chart_source _ _)
-  exact Filter.eventuallyEq_of_mem heUx_nhds <| e.subtypeRestr_symm_eqOn_of_le ⟨x⟩
+  have : (chartAt H x).target ∈
+      𝓝[(chartAt H (Opens.inclusion hUV x)).target] (chartAt H x.val x.val) :=
+    nhdsWithin_mono _ ((chartAt H x.val).subtypeRestr_target_subset ⟨Opens.inclusion hUV x⟩)
+      (U.chartAt_target_mem_nhdsWithin x)
+  exact Filter.eventuallyEq_of_mem this <| (chartAt H x.val).subtypeRestr_symm_eqOn_of_le ⟨x⟩
     ⟨Opens.inclusion hUV x⟩ hUV
 end TopologicalSpace.Opens
 

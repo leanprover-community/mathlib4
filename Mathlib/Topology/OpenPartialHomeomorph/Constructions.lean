@@ -303,6 +303,9 @@ theorem map_subtype_source {x : s} (hxe : (x : X) ∈ e.source) :
   rw [s.openPartialHomeomorphSubtypeCoe_target, mem_preimage, e.leftInvOn hxe]
   exact x.prop
 
+theorem subtypeRestr_target : (e.subtypeRestr hs).target = e.target ∩ e.symm ⁻¹' s := by
+  rw [subtypeRestr_def, trans_target, Opens.openPartialHomeomorphSubtypeCoe_target]
+
 lemma subtypeRestr_target_subset (hs : Nonempty s) : (e.subtypeRestr hs).target ⊆ e.target := by
   rw [← e.image_source_eq_target, ← OpenPartialHomeomorph.image_source_eq_target,
     e.subtypeRestr_source]

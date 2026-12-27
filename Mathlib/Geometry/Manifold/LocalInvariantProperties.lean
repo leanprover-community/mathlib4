@@ -249,11 +249,10 @@ theorem liftPropWithinAt_iff {f : M → M'} :
           ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' (s ∩ f ⁻¹' (chartAt H' (f x)).source))
           (chartAt H x x) := by
   rw [liftPropWithinAt_iff']
-  refine and_congr_right fun hf ↦ hG.congr_set ?_
-  filter_upwards [(OpenPartialHomeomorph.preimage_eventuallyEqSet_target_inter_preimage_inter hf
-    (mem_chart_source H x) (chart_source_mem_nhds H' (f x))).mem_iff] with y hy
-  simp only [mem_inter_iff] at hy ⊢
-  tauto
+  refine and_congr_right fun hf ↦ ?_
+  rw [preimage_inter, ← inter_assoc]
+  exact hG.is_local_nhds <| ((chartAt H x).symm_map_nhdsWithin_target_inter
+    (mem_chart_source H x) s).le <| hf (chart_source_mem_nhds H' (f x))
 
 theorem liftPropWithinAt_indep_chart_source_aux (g : M → H')
     (he : e ∈ G.maximalAtlas M) (xe : x ∈ e.source) :
@@ -262,21 +261,32 @@ theorem liftPropWithinAt_indep_chart_source_aux (g : M → H')
       P (g ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x) := by
   have hes : ((chartAt H x).symm ≫ₕ e).toPartialHomeomorph.source ∈
       𝓝[(chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s] (chartAt H x x) :=
-    mem_nhdsWithin_of_mem_nhds <| ((chartAt H x).symm ≫ₕ e).open_source.mem_nhds (by simp [xe])
+    inter_mem (mem_of_superset self_mem_nhdsWithin inter_subset_left) <|
+      ((chartAt H x).symm_map_nhdsWithin_target_inter (mem_chart_source H x) s).le <|
+        mem_nhdsWithin_of_mem_nhds (e.open_source.mem_nhds xe)
+  have hec : e.symm ⁻¹' (chartAt H x).source ∈ 𝓝[e.target ∩ e.symm ⁻¹' s] (e x) :=
+    (e.symm_map_nhdsWithin_target_inter xe s).le <|
+      mem_nhdsWithin_of_mem_nhds (chart_source_mem_nhds H x)
   rw [← hG.right_invariance (compatible_of_mem_maximalAtlas_right (x := x) he) hes
-    (mem_of_mem_nhds <| ((chartAt H x).symm ≫ₕ e).open_source.mem_nhds (by simp [xe]))]
+    (by simp [xe]), hG.is_local_nhds hec]
   simp only [OpenPartialHomeomorph.coe_toPartialHomeomorph,
     OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
     OpenPartialHomeomorph.trans_apply, mem_chart_source, OpenPartialHomeomorph.left_inv]
-  apply hG.congr_set_fun
-  · refine (eventually_of_mem ?_ fun y (hy : y ∈ e.symm ⁻¹' (chartAt H x).source) ↦ ?_).set_eq
-    · refine (e.symm.continuousAt <| e.mapsTo xe).preimage_mem_nhds
-        ((chartAt H x).open_source.mem_nhds ?_)
-      simp_rw [e.left_inv xe, mem_chart_source H x]
-    simp_all
-  · refine ((e.eventually_nhds' _ xe).mpr <| (chartAt H x).eventually_left_inverse
-      (mem_chart_source H x)).mono fun y hy ↦ ?_
-    simp [hy]
+  have hs : ((chartAt H x).symm ≫ₕ e).target ∩
+      ((chartAt H x).symm ≫ₕ e).symm ⁻¹' ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s) =
+        e.target ∩ e.symm ⁻¹' s ∩ e.symm ⁻¹' (chartAt H x).source := by
+    ext y
+    constructor
+    · rintro ⟨⟨h₁, h₂⟩, -, h₃⟩
+      exact ⟨⟨h₁, show e.symm y ∈ s from mem_of_eq_of_mem ((chartAt H x).left_inv h₂).symm h₃⟩, h₂⟩
+    · rintro ⟨⟨h₁, h₂⟩, h₃⟩
+      exact ⟨⟨h₁, h₃⟩, (chartAt H x).map_source h₃,
+        show (chartAt H x).symm (chartAt H x (e.symm y)) ∈ s from
+          mem_of_eq_of_mem ((chartAt H x).left_inv h₃) h₂⟩
+  rw [hs]
+  refine hG.congr_iff_nhdsWithin (eventually_mem_nhdsWithin.mono fun y hy ↦ ?_) ?_
+  · simp [(chartAt H x).left_inv hy.2]
+  · simp [xe]
 
 theorem liftPropWithinAt_indep_chart_target_aux2 (g : H → M') {x : H} {s : Set H}
     (hf : f ∈ G'.maximalAtlas M')
@@ -300,7 +310,7 @@ theorem liftPropWithinAt_indep_chart_target_aux {g : X → M'} {e : OpenPartialH
   rw [← e.left_inv xe] at xf hgs
   rw [← hG.liftPropWithinAt_indep_chart_target_aux2 (g ∘ e.symm) hf xf]
   · simp [xe]
-  · exact hgs.comp (e.symm.continuousAt <| e.mapsTo xe).continuousWithinAt
+  · exact hgs.comp ((e.continuousOn_symm _ (e.mapsTo xe)).mono inter_subset_left)
       inter_subset_right
 
 /-- If a property of a germ of function `g` on a pointed set `(s, x)` is invariant under the
@@ -347,10 +357,8 @@ theorem liftPropWithinAt_indep_chart
 theorem liftPropWithinAt_indep_chart_source (he : e ∈ G.maximalAtlas M) (xe : x ∈ e.source) :
     LiftPropWithinAt P g s x ↔
       LiftPropWithinAt P (g ∘ e.symm) (e.target ∩ e.symm ⁻¹' s) (e x) := by
-  rw [liftPropWithinAt_self_source, liftPropWithinAt_iff',
-    e.symm.continuousWithinAt_iff_continuousWithinAt_comp_right xe, e.symm_symm]
-  refine and_congr (by rw [ContinuousWithinAt, ContinuousWithinAt,
-    e.nhdsWithin_target_inter (e.mapsTo xe)]) ?_
+  rw [liftPropWithinAt_self_source, liftPropWithinAt_iff', e.continuousWithinAt_iff_comp_symm xe]
+  refine and_congr_right fun _ ↦ ?_
   rw [Function.comp_apply, e.left_inv xe, ← Function.comp_assoc,
     hG.liftPropWithinAt_indep_chart_source_aux (chartAt _ (g x) ∘ g) he xe, Function.comp_assoc]
 
@@ -373,10 +381,10 @@ theorem liftPropWithinAt_indep_chart'
   rw [hG.liftPropWithinAt_indep_chart he xe hf xf, liftPropWithinAt_self, and_left_comm,
     Iff.comm, and_iff_right_iff_imp]
   intro h
-  have h1 := (e.symm.continuousWithinAt_iff_continuousWithinAt_comp_right xe).mp h.1
+  have h1 := (e.continuousWithinAt_iff_comp_symm xe).mp h.1
   have : ContinuousAt f ((g ∘ e.symm) (e x)) := by
     simp_rw [Function.comp, e.left_inv xe, f.continuousAt xf]
-  exact this.comp_continuousWithinAt (h1.mono inter_subset_right)
+  exact this.comp_continuousWithinAt h1
 
 theorem liftPropOn_indep_chart (he : e ∈ G.maximalAtlas M)
     (hf : f ∈ G'.maximalAtlas M') (h : LiftPropOn P g s) {y : H}
@@ -387,10 +395,9 @@ theorem liftPropOn_indep_chart (he : e ∈ G.maximalAtlas M)
 
 theorem liftPropWithinAt_inter' (ht : t ∈ 𝓝[s] x) :
     LiftPropWithinAt P g (s ∩ t) x ↔ LiftPropWithinAt P g s x := by
-  rw [liftPropWithinAt_iff', liftPropWithinAt_iff', continuousWithinAt_inter' ht, hG.congr_set]
-  have := ((chartAt H x).eventually_nhds' (fun y ↦ y ∈ s ∩ t ↔ y ∈ s) (mem_chart_source _ x)).2
-    (mem_nhdsWithin_iff_eventuallyEqSet.mp ht).symm.mem_iff
-  exact eventuallyEqSet_iff.2 <| this.mono fun y hy ↦ and_congr_right fun _ ↦ hy
+  rw [liftPropWithinAt_iff', liftPropWithinAt_iff', continuousWithinAt_inter' ht, preimage_inter,
+    ← inter_assoc, ← hG.is_local_nhds]
+  exact ((chartAt H x).symm_map_nhdsWithin_target_inter (mem_chart_source H x) s).le ht
 
 theorem liftPropWithinAt_inter (ht : t ∈ 𝓝 x) :
     LiftPropWithinAt P g (s ∩ t) x ↔ LiftPropWithinAt P g s x :=
@@ -430,11 +437,9 @@ theorem liftPropWithinAt_congr_of_eventuallyEq (h : LiftPropWithinAt P g s x) (h
   refine ⟨h.continuousWithinAt.congr_of_eventuallyEq h₁ hx, ?_⟩
   refine hG.congr_nhdsWithin' ?_
     (by simp_rw [Function.comp_apply, (chartAt H x).left_inv (mem_chart_source H x), hx]) h.prop
-  simp_rw [EventuallyEq, Function.comp_apply]
-  rw [(chartAt H x).nhdsWithin_target_inter (mem_chart_target H x),
-    (chartAt H x).eventually_nhdsWithin'
-    (fun y ↦ chartAt H' (g' x) (g' y) = chartAt H' (g x) (g y)) (mem_chart_source H x)]
-  exact h₁.mono fun y hy ↦ by rw [hx, hy]
+  filter_upwards [((chartAt H x).symm_map_nhdsWithin_target_inter (mem_chart_source H x) s).le h₁]
+    with y (hy : g' _ = g _)
+  simp_rw [Function.comp_apply, hx, hy]
 
 theorem liftPropWithinAt_congr_of_eventuallyEq_of_mem (h : LiftPropWithinAt P g s x)
     (h₁ : g' =ᶠ[𝓝[s] x] g) (h₂ : x ∈ s) : LiftPropWithinAt P g' s x :=
@@ -482,10 +487,8 @@ theorem liftPropWithinAt_mono_of_mem_nhdsWithin
     (h : LiftPropWithinAt P g s x) (hst : s ∈ 𝓝[t] x) : LiftPropWithinAt P g t x := by
   simp only [liftPropWithinAt_iff'] at h ⊢
   refine ⟨h.1.mono_of_mem_nhdsWithin hst, mono_of_mem_nhdsWithin ?_ h.2⟩
-  rw [(chartAt H x).nhdsWithin_target_inter (mem_chart_target H x)]
-  refine inter_mem (mem_nhdsWithin_of_mem_nhds (chart_target_mem_nhds H x)) ?_
-  simp_rw [← mem_map, (chartAt H x).symm.map_nhdsWithin_preimage_eq (mem_chart_target H x),
-    (chartAt H x).left_inv (mem_chart_source H x), hst]
+  exact inter_mem (mem_of_superset self_mem_nhdsWithin inter_subset_left) <|
+    ((chartAt H x).symm_map_nhdsWithin_target_inter (mem_chart_source H x) t).le hst
 
 theorem liftPropWithinAt_mono (mono : ∀ ⦃s x t⦄ ⦃f : H → H'⦄, t ⊆ s → P f s x → P f t x)
     (h : LiftPropWithinAt P g s x) (hts : t ⊆ s) : LiftPropWithinAt P g t x := by
@@ -507,66 +510,75 @@ theorem liftPropOn_of_liftProp (mono : ∀ ⦃s x t⦄ ⦃f : H → H'⦄, t ⊆
   exact liftPropOn_mono mono h (subset_univ _)
 
 theorem liftPropAt_of_mem_maximalAtlas (hG : G.LocalInvariantProp G Q)
-    (hQ : ∀ y, Q id univ y) (he : e ∈ maximalAtlas M G) (hx : x ∈ e.source) : LiftPropAt Q e x := by
+    (hQ : ∀ s y, Q id s y) (he : e ∈ maximalAtlas M G) (hx : x ∈ e.source) : LiftPropAt Q e x := by
   simp_rw [LiftPropAt, hG.liftPropWithinAt_indep_chart he hx G.id_mem_maximalAtlas (mem_univ _),
     (e.continuousAt hx).continuousWithinAt, true_and]
-  refine (hG.congr_set_fun ?_ (e.eventually_right_inverse' hx)).2 (hQ _)
-  rw [preimage_univ, inter_univ]
-  exact eventuallyEqSet_univ.2 (e.open_target.mem_nhds (e.mapsTo hx))
+  exact hG.congr_of_forall (fun y hy ↦ (e.right_inv hy.1).symm) (e.right_inv (e.mapsTo hx)).symm
+    (hQ _ _)
 
 theorem liftPropOn_of_mem_maximalAtlas (hG : G.LocalInvariantProp G Q)
-    (hQ : ∀ y, Q id univ y) (he : e ∈ maximalAtlas M G) : LiftPropOn Q e e.source := by
+    (hQ : ∀ s y, Q id s y) (he : e ∈ maximalAtlas M G) : LiftPropOn Q e e.source := by
   intro x hx
   apply hG.liftPropWithinAt_of_liftPropAt_of_mem_nhds (hG.liftPropAt_of_mem_maximalAtlas hQ he hx)
   exact e.open_source.mem_nhds hx
 
-theorem liftPropAt_symm_of_mem_maximalAtlas {x : H}
-    (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y) (he : e ∈ maximalAtlas M G)
-    (hx : x ∈ e.target) : LiftPropAt Q e.symm x := by
-  suffices h : Q (e ∘ e.symm) univ x by
-    have : e.symm x ∈ e.source := by simp only [hx, mfld_simps]
-    rw [LiftPropAt, hG.liftPropWithinAt_indep_chart G.id_mem_maximalAtlas (mem_univ _) he this]
-    refine ⟨(e.symm.continuousAt hx).continuousWithinAt, ?_⟩
-    simp only [h, mfld_simps]
-  exact hG.congr' (e.eventually_right_inverse hx) (hQ x)
+theorem liftPropWithinAt_symm_of_mem_maximalAtlas {x : H}
+    (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y) (he : e ∈ maximalAtlas M G)
+    (hx : x ∈ e.target) : LiftPropWithinAt Q e.symm e.target x := by
+  have : e.symm x ∈ e.source := e.mapsTo_symm hx
+  rw [hG.liftPropWithinAt_indep_chart G.id_mem_maximalAtlas (mem_univ _) he this]
+  refine ⟨e.continuousOn_symm x hx, ?_⟩
+  exact hG.congr_of_forall (fun y hy ↦ (e.right_inv hy.2).symm) (e.right_inv hx).symm (hQ _ _)
 
 theorem liftPropOn_symm_of_mem_maximalAtlas (hG : G.LocalInvariantProp G Q)
-    (hQ : ∀ y, Q id univ y) (he : e ∈ maximalAtlas M G) : LiftPropOn Q e.symm e.target := by
-  intro x hx
-  apply hG.liftPropWithinAt_of_liftPropAt_of_mem_nhds
-    (hG.liftPropAt_symm_of_mem_maximalAtlas hQ he hx)
-  exact e.open_target.mem_nhds hx
+    (hQ : ∀ s y, Q id s y) (he : e ∈ maximalAtlas M G) : LiftPropOn Q e.symm e.target :=
+  fun _ hx ↦ hG.liftPropWithinAt_symm_of_mem_maximalAtlas hQ he hx
 
-theorem liftPropAt_chart [HasGroupoid M G] (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y) :
+@[deprecated liftPropWithinAt_symm_of_mem_maximalAtlas +typeChanged (since := "2026-12-27")]
+theorem liftPropAt_symm_of_mem_maximalAtlas {x : H}
+    (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y) (he : e ∈ maximalAtlas M G)
+    (hx : x ∈ e.target) : LiftPropAt Q e.symm x :=
+  hG.liftPropAt_of_liftPropWithinAt (hG.liftPropWithinAt_symm_of_mem_maximalAtlas hQ he hx)
+    (e.open_target.mem_nhds hx)
+
+theorem liftPropAt_chart [HasGroupoid M G] (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y) :
     LiftPropAt Q (chartAt (H := H) x) x :=
   hG.liftPropAt_of_mem_maximalAtlas hQ (chart_mem_maximalAtlas G x) (mem_chart_source H x)
 
-theorem liftPropOn_chart [HasGroupoid M G] (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y) :
+theorem liftPropOn_chart [HasGroupoid M G] (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y) :
     LiftPropOn Q (chartAt (H := H) x) (chartAt (H := H) x).source :=
   hG.liftPropOn_of_mem_maximalAtlas hQ (chart_mem_maximalAtlas G x)
 
+theorem liftPropWithinAt_chart_symm [HasGroupoid M G] (hG : G.LocalInvariantProp G Q)
+    (hQ : ∀ s y, Q id s y) :
+    LiftPropWithinAt Q (chartAt (H := H) x).symm (chartAt H x).target (chartAt H x x) :=
+  hG.liftPropWithinAt_symm_of_mem_maximalAtlas hQ (chart_mem_maximalAtlas G x)
+    (mem_chart_target H x)
+
+@[deprecated liftPropWithinAt_chart_symm +typeChanged (since := "2026-12-27")]
 theorem liftPropAt_chart_symm [HasGroupoid M G] (hG : G.LocalInvariantProp G Q)
-    (hQ : ∀ y, Q id univ y) : LiftPropAt Q (chartAt (H := H) x).symm ((chartAt H x) x) :=
-  hG.liftPropAt_symm_of_mem_maximalAtlas hQ (chart_mem_maximalAtlas G x) (by simp)
+    (hQ : ∀ s y, Q id s y) : LiftPropAt Q (chartAt (H := H) x).symm ((chartAt H x) x) :=
+  hG.liftPropAt_of_liftPropWithinAt (hG.liftPropWithinAt_chart_symm hQ)
+    (chart_target_mem_nhds H x)
 
 theorem liftPropOn_chart_symm [HasGroupoid M G] (hG : G.LocalInvariantProp G Q)
-    (hQ : ∀ y, Q id univ y) : LiftPropOn Q (chartAt (H := H) x).symm (chartAt H x).target :=
+    (hQ : ∀ s y, Q id s y) : LiftPropOn Q (chartAt (H := H) x).symm (chartAt H x).target :=
   hG.liftPropOn_symm_of_mem_maximalAtlas hQ (chart_mem_maximalAtlas G x)
 
-theorem liftPropAt_of_mem_groupoid (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y)
+theorem liftPropAt_of_mem_groupoid (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y)
     {f : OpenPartialHomeomorph H H} (hf : f.toPartialHomeomorph ∈ G) {x : H} (hx : x ∈ f.source) :
     LiftPropAt Q f x :=
   liftPropAt_of_mem_maximalAtlas hG hQ (G.mem_maximalAtlas_of_mem_groupoid hf) hx
 
-theorem liftPropOn_of_mem_groupoid (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y)
+theorem liftPropOn_of_mem_groupoid (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y)
     {f : OpenPartialHomeomorph H H} (hf : f.toPartialHomeomorph ∈ G) : LiftPropOn Q f f.source :=
   liftPropOn_of_mem_maximalAtlas hG hQ (G.mem_maximalAtlas_of_mem_groupoid hf)
 
-theorem liftProp_id (hG : G.LocalInvariantProp G Q) (hQ : ∀ y, Q id univ y) :
+theorem liftProp_id (hG : G.LocalInvariantProp G Q) (hQ : ∀ s y, Q id s y) :
     LiftProp Q (id : M → M) := by
   simp_rw [liftProp_iff, continuous_id, true_and]
-  exact fun x ↦ (hG.congr_set_fun (eventuallyEqSet_univ.2 (chart_target_mem_nhds H x))
-    ((chartAt H x).eventually_right_inverse <| mem_chart_target H x)).2 (hQ _)
+  exact fun x ↦ hG.congr_of_forall (fun y hy ↦ ((chartAt H x).right_inv hy).symm)
+    ((chartAt H x).right_inv (mem_chart_target H x)).symm (hQ _ _)
 
 theorem liftPropAt_iff_comp_subtypeVal (hG : LocalInvariantProp G G' P) {U : Opens M}
     (f : M → M') (x : U) :
@@ -574,10 +586,15 @@ theorem liftPropAt_iff_comp_subtypeVal (hG : LocalInvariantProp G G' P) {U : Ope
   simp only [LiftPropAt, liftPropWithinAt_iff', preimage_univ, inter_univ]
   congrm ?_ ∧ ?_
   · simp_rw [continuousWithinAt_univ, U.isOpenEmbedding'.continuousAt_iff]
-  · apply hG.congr_set_fun
-    · exact (eventuallyEqSet_univ.2 (chart_target_mem_nhds H (x : M))).trans
-        (eventuallyEqSet_univ.2 (chart_target_mem_nhds H x)).symm
-    exact (U.chartAt_subtypeVal_symm_eventuallyEq).fun_comp (chartAt H' (f x) ∘ f)
+  · have hx := U.chartAt_target_mem_nhdsWithin (H := H) x
+    have hsub : (chartAt H x).target ⊆ (chartAt H x.val).target := by
+      rw [U.chartAt_target_eq]; exact inter_subset_left
+    rw [hG.is_local_nhds hx, inter_eq_self_of_subset_right hsub]
+    refine hG.congr_iff_nhdsWithin ?_ ?_
+    · exact ((U.chartAt_subtypeVal_symm_eventuallyEq).filter_mono
+        (nhdsWithin_mono _ hsub)).fun_comp (chartAt H' (f x) ∘ f)
+    · exact ((U.chartAt_subtypeVal_symm_eventuallyEq).fun_comp
+        (chartAt H' (f x) ∘ f)).eq_of_nhdsWithin (mem_chart_target H x.val)
 
 @[deprecated (since := "2026-11-10")]
 alias liftPropAt_iff_comp_subtype_val := liftPropAt_iff_comp_subtypeVal
@@ -589,14 +606,24 @@ theorem liftPropAt_iff_comp_inclusion (hG : LocalInvariantProp G G' P) {U V : Op
   congrm ?_ ∧ ?_
   · simp_rw [continuousWithinAt_univ,
       (TopologicalSpace.Opens.isOpenEmbedding_of_le hUV).continuousAt_iff]
-  · apply hG.congr_set_fun
-    · exact (eventuallyEqSet_univ.2 (chart_target_mem_nhds H (M := V) (Set.inclusion hUV x))).trans
-        (eventuallyEqSet_univ.2 (chart_target_mem_nhds H x)).symm
-    exact (TopologicalSpace.Opens.chartAt_inclusion_symm_eventuallyEq hUV).fun_comp
-      (chartAt H' (f (Set.inclusion hUV x)) ∘ f)
+  · set x' : V := Set.inclusion hUV x
+    have hsub : (chartAt H x).target ⊆ (chartAt H x').target := by
+      rw [U.chartAt_target_eq, V.chartAt_target_eq]
+      exact inter_subset_inter_right _ (preimage_mono hUV)
+    have hx : (chartAt H x).target ∈ 𝓝[(chartAt H x').target] (chartAt H x' x') :=
+      nhdsWithin_mono _ ((V.chartAt_target_eq x').subset.trans inter_subset_left)
+        (U.chartAt_target_mem_nhdsWithin x)
+    rw [hG.is_local_nhds hx, inter_eq_self_of_subset_right hsub]
+    have : chartAt H' (f x') ∘ f ∘ (chartAt H x').symm
+        =ᶠ[𝓝[(chartAt H x').target] (chartAt H x' x')]
+          chartAt H' (f x') ∘ (f ∘ Set.inclusion hUV) ∘ (chartAt H x).symm :=
+      (TopologicalSpace.Opens.chartAt_inclusion_symm_eventuallyEq hUV).fun_comp
+        (chartAt H' (f x') ∘ f)
+    exact hG.congr_iff_nhdsWithin (this.filter_mono (nhdsWithin_mono _ hsub))
+      (this.eq_of_nhdsWithin (mem_chart_target H x'))
 
 theorem liftProp_subtypeVal {Q : (H → H) → Set H → H → Prop} (hG : LocalInvariantProp G G Q)
-    (hQ : ∀ y, Q id univ y) (U : Opens M) :
+    (hQ : ∀ s y, Q id s y) (U : Opens M) :
     LiftProp Q (Subtype.val : U → M) := by
   intro x
   change LiftPropAt Q (id ∘ Subtype.val) x
@@ -606,7 +633,7 @@ theorem liftProp_subtypeVal {Q : (H → H) → Set H → H → Prop} (hG : Local
 @[deprecated (since := "2026-11-10")] alias liftProp_subtype_val := liftProp_subtypeVal
 
 theorem liftProp_inclusion {Q : (H → H) → Set H → H → Prop} (hG : LocalInvariantProp G G Q)
-    (hQ : ∀ y, Q id univ y) {U V : Opens M} (hUV : U ≤ V) :
+    (hQ : ∀ s y, Q id s y) {U V : Opens M} (hUV : U ≤ V) :
     LiftProp Q (Opens.inclusion hUV : U → V) := by
   intro x
   change LiftPropAt Q (id ∘ Opens.inclusion hUV) x

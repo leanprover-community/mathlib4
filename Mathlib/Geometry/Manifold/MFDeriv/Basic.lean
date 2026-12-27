@@ -609,10 +609,8 @@ theorem hasMFDerivWithinAt_inter' (h : t ∈ 𝓝[s] x) :
   exact extChartAt_preimage_mem_nhdsWithin h
 
 theorem hasMFDerivWithinAt_inter (h : t ∈ 𝓝 x) :
-    HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' := by
-  rw [hasMFDerivWithinAt_iff, hasMFDerivWithinAt_iff, extChartAt_preimage_inter_eq,
-    hasFDerivWithinAt_inter, continuousWithinAt_inter h]
-  exact extChartAt_preimage_mem_nhds h
+    HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' :=
+  hasMFDerivWithinAt_inter' (mem_nhdsWithin_of_mem_nhds h)
 
 theorem HasMFDerivWithinAt.union (hs : HasMFDerivAt[s] f x f') (ht : HasMFDerivAt[t] f x f') :
     HasMFDerivAt[s ∪ t] f x f' := by
@@ -718,8 +716,10 @@ theorem mfderivWithin_subset (st : s ⊆ t) (hs : UniqueMDiffAt[s] x) (h : MDiff
   ((MDifferentiableWithinAt.hasMFDerivWithinAt h).mono st).mfderivWithin hs
 
 theorem mfderivWithin_inter (ht : t ∈ 𝓝 x) : mfderiv[s ∩ t] f x = mfderiv[s] f x := by
-  rw [mfderivWithin, mfderivWithin, preimage_inter, inter_right_comm,
-    mdifferentiableWithinAt_inter ht, fderivWithin_inter (extChartAt_preimage_mem_nhds ht)]
+  have := extChartAt_preimage_mem_nhdsWithin (I := I)
+    (show t ∈ 𝓝[s] x from mem_nhdsWithin_of_mem_nhds ht)
+  rw [mfderivWithin, mfderivWithin, extChartAt_preimage_inter_eq, mdifferentiableWithinAt_inter ht,
+    ← fderivWithin_congr_set (mem_nhdsWithin_iff_eventuallyEqSet.1 this)]
 
 theorem mfderivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : mfderiv[s] f x = mfderiv% f x := by
   rw [← mfderivWithin_univ, ← univ_inter s, mfderivWithin_inter h]

@@ -148,11 +148,10 @@ theorem contDiffWithinAtProp_mono_of_mem_nhdsWithin
   refine inter_mem ?_ (mem_of_superset self_mem_nhdsWithin inter_subset_right)
   rwa [← Filter.mem_map, ← I.image_eq, I.symm_map_nhdsWithin_image]
 
-theorem contDiffWithinAtProp_id (x : H) : ContDiffWithinAtProp I I n id univ x := by
-  simp only [ContDiffWithinAtProp, id_comp, preimage_univ, univ_inter]
-  have : ContDiffWithinAt 𝕜 n id (range I) (I x) := contDiff_id.contDiffAt.contDiffWithinAt
+theorem contDiffWithinAtProp_id (s : Set H) (x : H) : ContDiffWithinAtProp I I n id s x := by
+  have : ContDiffWithinAt 𝕜 n id (I.symm ⁻¹' s ∩ range I) (I x) := contDiffWithinAt_id
   refine this.congr (fun y hy => ?_) ?_
-  · simp only [ModelWithCorners.right_inv I hy, mfld_simps]
+  · simp only [ModelWithCorners.right_inv I hy.2, mfld_simps]
   · simp only [mfld_simps]
 
 variable (I I') in

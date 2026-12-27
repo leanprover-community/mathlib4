@@ -120,8 +120,8 @@ theorem nhdsWithin_extend_target_eq {y : M} (hy : y ∈ f.source) :
 
 theorem map_extend_nhds {x : M} (hy : x ∈ f.source) :
     map (f.extend I) (𝓝 x) = 𝓝[(f.extend I).target] f.extend I x := by
-  rwa [nhdsWithin_extend_target_eq f hy, extend_coe, comp_apply, ← I.map_nhds_eq, ← f.map_nhds_eq,
-    map_map]
+  rw [extend_coe, comp_apply, ← map_map, ← nhdsWithin_univ, f.map_nhdsWithin_eq_target_inter hy,
+    preimage_univ, inter_univ, I.map_nhdsWithin_eq, extend_target']
 
 theorem map_extend_nhds_of_mem_interior_range {x : M} (hx : x ∈ f.source)
     (h'x : f.extend I x ∈ interior (range I)) :
@@ -182,8 +182,8 @@ theorem continuousAt_extend_symm {x : M} (h : x ∈ f.source) :
     ContinuousAt (f.extend I).symm (f.extend I x) :=
   continuousAt_extend_symm' f <| (f.extend I).map_source <| by rwa [f.extend_source]
 
-theorem continuousOn_extend_symm : ContinuousOn (f.extend I).symm (f.extend I).target := fun _ h =>
-  (continuousAt_extend_symm' _ h).continuousWithinAt
+theorem continuousOn_extend_symm : ContinuousOn (f.extend I).symm (f.extend I).target :=
+  f.continuousOn_symm.comp I.continuous_symm.continuousOn fun _ h ↦ h.2
 
 theorem extend_symm_continuousWithinAt_comp_right_iff {X} [TopologicalSpace X] {g : M → X}
     {s : Set M} {x : M} :
@@ -208,7 +208,9 @@ theorem map_extend_nhdsWithin_eq_image {y : M} (hy : y ∈ f.source) :
     _ = 𝓝[e '' (e.source ∩ s)] e y :=
       ((f.extend I).leftInvOn.mono inter_subset_left).map_nhdsWithin_eq
         ((f.extend I).left_inv <| by rwa [f.extend_source])
-        (continuousAt_extend_symm f hy).continuousWithinAt
+        ((continuousOn_extend_symm f _ <| (f.extend I).map_source <|
+          by rwa [f.extend_source]).mono <|
+            image_subset_iff.2 fun _ hz ↦ (f.extend I).map_source hz.1)
         (continuousAt_extend f hy).continuousWithinAt
 
 theorem map_extend_nhdsWithin_eq_image_of_subset {y : M} (hy : y ∈ f.source) (hs : s ⊆ f.source) :
@@ -240,9 +242,10 @@ theorem tendsto_extend_comp_iff {α : Type*} {l : Filter α} {g : α → M}
     (hg : ∀ᶠ z in l, g z ∈ f.source) {y : M} (hy : y ∈ f.source) :
     Tendsto (f.extend I ∘ g) l (𝓝 (f.extend I y)) ↔ Tendsto g l (𝓝 y) := by
   refine ⟨fun h u hu ↦ mem_map.2 ?_, (continuousAt_extend _ hy).tendsto.comp⟩
-  have := (f.continuousAt_extend_symm hy).tendsto.comp h
-  rw [extend_left_inv _ hy] at this
-  filter_upwards [hg, mem_map.1 (this hu)] with z hz hzu
+  have h' : Tendsto (f.extend I ∘ g) l (𝓝[(f.extend I).target] (f.extend I y)) :=
+    tendsto_nhdsWithin_iff.2 ⟨h, hg.mono fun z hz ↦
+      (f.extend I).map_source <| by rwa [f.extend_source]⟩
+  filter_upwards [hg, h' ((f.map_extend_symm_nhdsWithin_target hy).le hu)] with z hz hzu
   simpa only [(· ∘ ·), extend_left_inv _ hz, mem_preimage] using hzu
 
 theorem continuousWithinAt_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'} {g : M → M'}
@@ -712,21 +715,28 @@ theorem extChartAt_symm_preimage_inter_target_eventuallyEqSet {x : M} :
       ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E) :=
   .inter .rfl extChartAt_target_eventuallyEqSet
 
+theorem continuousOn_extChartAt_symm (x : M) :
+    ContinuousOn (extChartAt I x).symm (extChartAt I x).target :=
+  continuousOn_extend_symm _
+
+theorem continuousWithinAt_extChartAt_symm (x : M) :
+    ContinuousWithinAt (extChartAt I x).symm (extChartAt I x).target (extChartAt I x x) :=
+  continuousOn_extChartAt_symm x _ (mem_extChartAt_target x)
+
+@[deprecated continuousOn_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm'' {x : M} {y : E} (h : y ∈ (extChartAt I x).target) :
     ContinuousAt (extChartAt I x).symm y :=
   continuousAt_extend_symm' _ h
 
+@[deprecated continuousOn_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm' {x x' : M} (h : x' ∈ (extChartAt I x).source) :
     ContinuousAt (extChartAt I x).symm (extChartAt I x x') :=
-  continuousAt_extChartAt_symm'' <| (extChartAt I x).map_source h
+  continuousAt_extend_symm' _ <| (extChartAt I x).map_source h
 
+@[deprecated continuousWithinAt_extChartAt_symm +typeChanged (since := "2026-12-27")]
 theorem continuousAt_extChartAt_symm (x : M) :
     ContinuousAt (extChartAt I x).symm ((extChartAt I x) x) :=
-  continuousAt_extChartAt_symm' (mem_extChartAt_source x)
-
-theorem continuousOn_extChartAt_symm (x : M) :
-    ContinuousOn (extChartAt I x).symm (extChartAt I x).target :=
-  fun _y hy => (continuousAt_extChartAt_symm'' hy).continuousWithinAt
+  continuousAt_extend_symm _ (mem_chart_source H x)
 
 lemma extChartAt_target_subset_closure_interior {x : M} :
     (extChartAt I x).target ⊆ closure (interior (extChartAt I x).target) := by
@@ -763,15 +773,18 @@ lemma extChartAt_mem_closure_interior {x₀ x : M}
       apply (continuousAt_extChartAt' h'x).preimage_mem_nhds (o_open.mem_nhds ho)
     refine (mem_closure_iff_nhds.1 hx) _ (inter_mem this ?_)
     apply (isOpen_extChartAt_source x₀).mem_nhds h'x
-  have A : interior (↑(extChartAt I x₀).symm ⁻¹' s) ∈ 𝓝 (extChartAt I x₀ y) := by
-    simp only [interior_mem_nhds]
-    apply (continuousAt_extChartAt_symm' hy).preimage_mem_nhds
-    simp only [hy, PartialEquiv.left_inv]
-    exact mem_interior_iff_mem_nhds.mp ys
+  have A : (extChartAt I x₀).symm ⁻¹' s ∈ 𝓝[(extChartAt I x₀).target] (extChartAt I x₀ y) :=
+    (map_extend_symm_nhdsWithin_target _ (by rwa [← extChartAt_source I])).le
+      (mem_interior_iff_mem_nhds.mp ys)
+  obtain ⟨t, t_open, yt, ht⟩ := mem_nhdsWithin.1 A
   have B : (extChartAt I x₀) y ∈ closure (interior (extChartAt I x₀).target) := by
     apply extChartAt_target_subset_closure_interior (x := x₀)
     exact (extChartAt I x₀).map_source hy
-  exact mem_closure_iff_nhds.1 B _ (inter_mem (o_open.mem_nhds yo) A)
+  obtain ⟨z, ⟨zo, zt⟩, hz⟩ := mem_closure_iff_nhds.1 B _
+    (inter_mem (o_open.mem_nhds yo) (t_open.mem_nhds yt))
+  refine ⟨z, ⟨zo, ?_⟩, hz⟩
+  exact mem_interior.2 ⟨t ∩ interior (extChartAt I x₀).target,
+    (inter_subset_inter_right _ interior_subset).trans ht, t_open.inter isOpen_interior, zt, hz⟩
 
 theorem isOpen_extChartAt_preimage' (x : M) {s : Set E} (hs : IsOpen s) :
     IsOpen ((extChartAt I x).source ∩ extChartAt I x ⁻¹' s) :=
@@ -853,16 +866,26 @@ theorem extChartAt_preimage_mem_nhdsWithin {x : M} (ht : t ∈ 𝓝[s] x) :
       𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x :=
   extChartAt_preimage_mem_nhdsWithin' (mem_extChartAt_source x) ht
 
+theorem extChartAt_preimage_mem_nhdsWithin_target' {x x' : M} (h : x' ∈ (extChartAt I x).source)
+    (ht : t ∈ 𝓝 x') :
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).target] (extChartAt I x x') :=
+  (map_extChartAt_symm_nhdsWithin_target' h).le ht
+
+/-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of a point
+is a neighborhood of the preimage within the target of the chart. -/
+theorem extChartAt_preimage_mem_nhdsWithin_target {x : M} (ht : t ∈ 𝓝 x) :
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).target] (extChartAt I x x) :=
+  extChartAt_preimage_mem_nhdsWithin_target' (mem_extChartAt_source x) ht
+
+@[deprecated extChartAt_preimage_mem_nhdsWithin_target' +typeChanged (since := "2026-12-27")]
 theorem extChartAt_preimage_mem_nhds' {x x' : M} (h : x' ∈ (extChartAt I x).source)
     (ht : t ∈ 𝓝 x') : (extChartAt I x).symm ⁻¹' t ∈ 𝓝 (extChartAt I x x') :=
   extend_preimage_mem_nhds _ (by rwa [← extChartAt_source I]) ht
 
-/-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of a point
-is a neighborhood of the preimage. -/
+@[deprecated extChartAt_preimage_mem_nhdsWithin_target +typeChanged (since := "2026-12-27")]
 theorem extChartAt_preimage_mem_nhds {x : M} (ht : t ∈ 𝓝 x) :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝 ((extChartAt I x) x) := by
-  apply (continuousAt_extChartAt_symm x).preimage_mem_nhds
-  rwa [(extChartAt I x).left_inv (mem_extChartAt_source _)]
+    (extChartAt I x).symm ⁻¹' t ∈ 𝓝 ((extChartAt I x) x) :=
+  extend_preimage_mem_nhds _ (mem_chart_source H x) ht
 
 /-- Technical lemma to rewrite suitably the preimage of an intersection under an extended chart, to
 bring it into a convenient form to apply derivative lemmas. -/
