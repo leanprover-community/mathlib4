@@ -19,7 +19,7 @@ We prove that if `X` is `MeasurableSpace.CountablyGenerated` and `μ` is s-finit
 is separable. We then prove that if `μ` is separable and `E` is second-countable,
 then `Lp E p μ` is second-countable.
 
-A family `𝒜` of subsets of `X` is said to be **measure-dense** if it contains only measurable sets
+A family `𝒜` of subsets of `X` is said to be *measure-dense* if it contains only measurable sets
 and can approximate any measurable set with finite measure, in the sense that
 for any measurable set `s` such that `μ s ≠ ∞`, `μ (s ∆ t)` can be made
 arbitrarily small when `t ∈ 𝒜`. We show below that such a family can be chosen to contain only
@@ -28,7 +28,7 @@ The term "measure-dense" is justified by the fact that the approximating conditi
 to the usual notion of density in the metric space made by constant indicators of measurable sets
 equipped with the `Lᵖ` norm.
 
-A measure `μ` is **separable** if it admits a countable and measure-dense family of sets.
+A measure `μ` is *separable* if it admits a countable and measure-dense family of sets.
 The term "separable" is justified by the fact that the definition translates to the usual notion
 of separability in the metric space made by constant indicators equipped with the `Lᵖ` norm.
 
