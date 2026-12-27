@@ -1324,7 +1324,6 @@ This is the `Finsupp` version of `Sigma.curry`.
 def split (i : ι) : αs i →₀ M :=
   l.comapDomain (Sigma.mk i) fun _ _ _ _ hx => heq_iff_eq.1 (Sigma.mk.inj hx).2
 
-set_option backward.isDefEq.respectTransparency false in
 theorem split_apply (i : ι) (x : αs i) : split l i x = l ⟨i, x⟩ := by
   rw [split, comapDomain_apply]
 
