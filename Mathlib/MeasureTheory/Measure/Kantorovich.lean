@@ -56,50 +56,6 @@ namespace ProbabilityMeasure
 
 section LowerSemicontinuity
 
-/-- Multiplying a lower semicontinuous `ℝ≥0∞`-valued function by a constant preserves lower
-semicontinuity. -/
-private lemma lowerSemicontinuous_const_mul {X : Type*} [TopologicalSpace X]
-    {g : X → ℝ≥0∞} (hg : LowerSemicontinuous g) (c : ℝ≥0∞) :
-    LowerSemicontinuous (fun x ↦ c * g x) := by
-  by_cases hc0 : c = 0
-  · subst hc0
-    have h0 : (fun x ↦ (0 : ℝ≥0∞) * g x) = fun _ ↦ 0 := funext fun _ ↦ zero_mul _
-    rw [h0]
-    exact lowerSemicontinuous_const
-  · by_cases hctop : c = ⊤
-    · subst hctop
-      rw [lowerSemicontinuous_iff_isOpen_preimage]
-      intro y
-      by_cases hy : y = ⊤
-      · subst hy
-        have hpre : (fun x ↦ (⊤ : ℝ≥0∞) * g x) ⁻¹' Set.Ioi ⊤ = ∅ := by
-          ext x
-          simp only [Set.mem_preimage, Set.mem_Ioi, not_top_lt, Set.mem_empty_iff_false]
-        rw [hpre]
-        exact isOpen_empty
-      · have hpre : (fun x ↦ (⊤ : ℝ≥0∞) * g x) ⁻¹' Set.Ioi y = g ⁻¹' Set.Ioi 0 := by
-          ext x
-          simp only [Set.mem_preimage, Set.mem_Ioi]
-          constructor
-          · intro h
-            by_contra h0
-            have hg0 : g x = 0 := le_antisymm (le_of_not_gt h0) zero_le
-            rw [hg0, mul_zero] at h
-            exact not_lt_of_ge zero_le h
-          · intro h
-            rw [ENNReal.top_mul h.ne']
-            exact lt_top_iff_ne_top.mpr hy
-        rw [hpre]
-        exact hg.isOpen_preimage 0
-    · rw [lowerSemicontinuous_iff_isOpen_preimage]
-      intro y
-      have hpre : (fun x ↦ c * g x) ⁻¹' Set.Ioi y = g ⁻¹' Set.Ioi (y / c) := by
-        ext x
-        simp only [Set.mem_preimage, Set.mem_Ioi]
-        rw [mul_comm, ← ENNReal.div_lt_iff (Or.inl hc0) (Or.inl hctop)]
-      rw [hpre]
-      exact hg.isOpen_preimage (y / c)
-
 /-- For any open set `G`, the map `μ ↦ (μ : Measure Ω) G` is lower semicontinuous on
 `ProbabilityMeasure Ω` (an immediate consequence of the Portmanteau theorem). -/
 lemma lowerSemicontinuous_apply_of_isOpen
@@ -361,8 +317,11 @@ theorem lowerSemicontinuous_lintegral
     rw [lintegral_const_mul _ (measurable_one.indicator hmeas), lintegral_indicator_one hmeas]
   rw [hstep]
   refine lowerSemicontinuous_sum fun k _ ↦ ?_
-  exact lowerSemicontinuous_const_mul
-    (lowerSemicontinuous_apply_of_isOpen (hf.isOpen_preimage _)) _
+  have hc : ((2 : ℝ≥0∞) ^ n)⁻¹ ≠ ⊤ :=
+    ENNReal.inv_ne_top.mpr (pow_ne_zero n (by norm_num))
+  exact (ENNReal.continuous_const_mul hc).comp_lowerSemicontinuous
+    (lowerSemicontinuous_apply_of_isOpen (hf.isOpen_preimage _))
+    (fun _ _ h ↦ by dsimp only; gcongr)
 
 end LowerSemicontinuity
 
