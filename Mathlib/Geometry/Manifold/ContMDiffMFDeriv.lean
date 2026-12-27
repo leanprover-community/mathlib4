@@ -104,12 +104,12 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
         (extChartAt I' (f x₀ (g x₀)) ∘ f ((extChartAt J x₀).symm x) ∘ (extChartAt I (g x₀)).symm)
         ((extChartAt I (g x₀)).target ∩ (extChartAt I (g x₀)).symm ⁻¹' u)
         (extChartAt I (g x₀) (g ((extChartAt J x₀).symm x))))
-      ((extChartAt J x₀).symm ⁻¹' t' ∩ range J) (extChartAt J x₀ x₀) := by
+      ((extChartAt J x₀).symm ⁻¹' t' ∩ (extChartAt J x₀).target) (extChartAt J x₀ x₀) := by
     have hf' := hf.mono (prod_mono_left ht't)
     have hg' := hg.mono (show t' ⊆ t from inter_subset_left)
     rw [contMDiffWithinAt_iff] at hf' hg'
     simp_rw [Function.comp_def, uncurry, extChartAt_prod, PartialEquiv.prod_coe_symm,
-      ModelWithCorners.range_prod] at hf' ⊢
+      PartialEquiv.prod_target] at hf' ⊢
     apply ContDiffWithinAt.fderivWithin _ _ _ (show (m : WithTop ℕ∞) + 1 ≤ n from mod_cast hmn)
     · simp [hx₀, t']
     · apply inter_subset_left.trans
@@ -119,13 +119,7 @@ protected theorem ContMDiffWithinAt.mfderivWithin {x₀ : N} {f : N → M → M'
       rw [mem_preimage, PartialEquiv.left_inv (extChartAt I (g x₀))]
       · exact hu (inter_subset_left ha)
       · exact (inter_subset_right ha :)
-    · have : ((fun p ↦ ((extChartAt J x₀).symm p.1, (extChartAt I (g x₀)).symm p.2)) ⁻¹' t' ×ˢ u
-            ∩ range J ×ˢ (extChartAt I (g x₀)).target)
-          ⊆ ((fun p ↦ ((extChartAt J x₀).symm p.1, (extChartAt I (g x₀)).symm p.2)) ⁻¹' t' ×ˢ u
-            ∩ range J ×ˢ range I) := by
-        apply inter_subset_inter_right
-        exact Set.prod_mono_right (extChartAt_target_subset_range (g x₀))
-      convert! hf'.2.mono this
+    · convert! hf'.2
       · ext y; simp; tauto
       · simp
     · exact hg'.2

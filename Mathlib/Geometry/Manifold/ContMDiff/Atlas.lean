@@ -107,7 +107,7 @@ theorem contMDiffAt_extChartAt' [IsManifold I n M] {x' : M} (h : x' ∈ (chartAt
 theorem contMDiffAt_extChartAt : ContMDiffAt I 𝓘(𝕜, E) n (extChartAt I x) x := by
   rw [contMDiffAt_iff_source]
   apply contMDiffWithinAt_id.congr_of_eventuallyEq_of_mem _ (by simp)
-  filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+  filter_upwards [self_mem_nhdsWithin] with y hy
   exact PartialEquiv.right_inv (extChartAt I x) hy
 
 theorem contMDiffOn_extChartAt [IsManifold I n M] :
@@ -132,6 +132,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target [IsManifold I n M]
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (extChartAt I x).target y :=
   contMDiffOn_extChartAt_symm x y hy
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range [IsManifold I n M]
     (x : M) {y : E} (hy : y ∈ (extChartAt I x).target) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) y :=
@@ -150,6 +151,7 @@ theorem contMDiffWithinAt_extChartAt_symm_target_self (x : M) :
     convert! PartialEquiv.right_inv (extChartAt I x) hy
     simp
 
+@[deprecated contMDiffWithinAt_extChartAt_symm_target_self +typeChanged (since := "2026-12-27")]
 theorem contMDiffWithinAt_extChartAt_symm_range_self (x : M) :
     ContMDiffWithinAt 𝓘(𝕜, E) I n (extChartAt I x).symm (range I) (extChartAt I x x) :=
   (contMDiffWithinAt_extChartAt_symm_target_self x).mono_of_mem_nhdsWithin
@@ -368,11 +370,13 @@ theorem OpenPartialHomeomorph.contMDiffWithinAt_writtenInExtend_iff {y : M}
     (hφ : φ ∈ maximalAtlas I n M) (hψ : ψ ∈ maximalAtlas J n N)
     (hy : y ∈ φ.source) (hgy : f y ∈ ψ.source) (hmaps : MapsTo f s ψ.source) :
     ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm)
-      ((φ.extend I).symm ⁻¹' s ∩ range I) (φ.extend I y) ↔ ContMDiffWithinAt I J n f s y := by
+      ((φ.extend I).symm ⁻¹' s ∩ (φ.extend I).target) (φ.extend I y) ↔
+        ContMDiffWithinAt I J n f s y := by
   rw [contMDiffWithinAt_iff_of_mem_maximalAtlas hφ hψ hy hgy]
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun h ↦ ?_⟩
   · rw [← φ.continuousWithinAt_writtenInExtend_iff (I := I) (I' := J) hy hgy hmaps]
-    exact h.continuousWithinAt
+    exact (continuousWithinAt_congr_set <| .inter .rfl (φ.extend_target_eventuallyEqSet hy)).1
+      h.continuousWithinAt
   · rwa [← contMDiffWithinAt_iff_contDiffWithinAt]
   · rw [contMDiffWithinAt_iff_contDiffWithinAt]
     exact h.2
@@ -383,8 +387,5 @@ theorem OpenPartialHomeomorph.contMDiffOn_writtenInExtend_iff
     ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, F) n (ψ.extend J ∘ f ∘ (φ.extend I).symm) (φ.extend I '' s) ↔
       ContMDiffOn I J n f s := by
   refine forall_mem_image.trans <| forall₂_congr fun x hx ↦ ?_
-  refine (contMDiffWithinAt_congr_set ?_).trans
-    (contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps)
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, ← φ.map_extend_nhdsWithin_eq_image_of_subset,
-    ← φ.map_extend_nhdsWithin]
-  exacts [hs hx, hs hx, hs]
+  rw [(φ.extend I).image_eq_target_inter_inv_preimage (by rwa [φ.extend_source]), inter_comm]
+  exact contMDiffWithinAt_writtenInExtend_iff hφ hψ (hs hx) (hmaps hx) hmaps

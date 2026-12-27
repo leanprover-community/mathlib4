@@ -63,19 +63,19 @@ theorem ContMDiffWithinAt.comp {t : Set M'} {g : M' → M''} (x : M)
   set e := extChartAt I x
   set e' := extChartAt I' (f x)
   rw [← writtenInExtChartAt_apply_extChartAt (I := I) (mem_extChartAt_source x)] at hg
-  have A : ∀ᶠ y in 𝓝[e.symm ⁻¹' s ∩ range I] e x, f (e.symm y) ∈ t ∧ f (e.symm y) ∈ e'.source := by
-    simp only [e, ← map_extChartAt_nhdsWithin, eventually_map]
-    filter_upwards [hf.1.tendsto (extChartAt_source_mem_nhds (I := I') (f x)),
-      inter_mem_nhdsWithin s (extChartAt_source_mem_nhds (I := I) x)]
-    rintro x' (hfx' : f x' ∈ e'.source) ⟨hx's, hx'⟩
-    simp only [e, true_and, e.left_inv hx', st hx's, *]
+  have A : ∀ᶠ y in 𝓝[e.symm ⁻¹' s ∩ e.target] e x,
+      f (e.symm y) ∈ t ∧ f (e.symm y) ∈ e'.source := by
+    have : s ∩ f ⁻¹' e'.source ∈ 𝓝[s] x := inter_mem self_mem_nhdsWithin <|
+      hf.1.preimage_mem_nhdsWithin (extChartAt_source_mem_nhds (I := I') (f x))
+    filter_upwards [extChartAt_preimage_mem_nhdsWithin (I := I) this] with y hy
+      using ⟨st hy.1, hy.2⟩
   refine ((hg.2.comp _ (hf.2.mono inter_subset_right)
       ((mapsTo_preimage _ _).mono_left inter_subset_left)).mono_of_mem_nhdsWithin
       (inter_mem ?_ self_mem_nhdsWithin)).congr_of_eventuallyEq ?_ ?_
   · filter_upwards [A]
     rintro x' ⟨ht, hfx'⟩
     simp only [e', mem_preimage, mem_inter_iff, extChartAt_symm_writtenInExtChartAt hfx']
-    exact ⟨ht, mem_range_self _⟩
+    exact ⟨ht, (extChartAt I' (f x)).map_source hfx'⟩
   · filter_upwards [A]
     rintro x' ⟨-, hfx'⟩
     simp only [e, e', comp_apply, extChartAt_symm_writtenInExtChartAt hfx']
