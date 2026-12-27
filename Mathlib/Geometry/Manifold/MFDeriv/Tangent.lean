@@ -64,8 +64,8 @@ lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y
 
 /-- The preimage under the projection from the tangent bundle of a set with unique differential in
 the basis also has unique differential. -/
-theorem UniqueMDiffOn.tangentBundle_proj_preimage {s : Set M} (hs : UniqueMDiffOn I s) :
-    UniqueMDiffOn I.tangent (π E (TangentSpace I) ⁻¹' s) :=
+theorem UniqueMDiffOn.tangentBundle_proj_preimage {s : Set M} (hs : UniqueMDiff[s]) :
+    UniqueMDiff[π E (TangentSpace I) ⁻¹' s] :=
   hs.bundle_preimage _
 
 /- TODO: define `vmfderiv` for the derivative from a vector space to a manifold, and use it

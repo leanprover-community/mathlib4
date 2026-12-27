@@ -141,15 +141,14 @@ open CategoryTheory
 variable {M IM IN}
 
 /-- (Implementation): Use `ChartedSpace.locallyRingedSpaceMap`. -/
-def ChartedSpace.locallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN ∞ f) :
+def ChartedSpace.locallyRingedSpaceMapAux (f : M → N) (hf : CMDiff ∞ f) :
     (locallyRingedSpace IM M).toPresheafedSpace ⟶
       (locallyRingedSpace IN N).toPresheafedSpace where
   base := TopCat.ofHom ⟨f, hf.continuous⟩
   c := (hf.smoothSheafCommRingHom _ _ f).hom
 
 /-- (Implementation): Use `ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom`. -/
-lemma ChartedSpace.stalkMap_locallyRingedSpaceMapAux (f : M → N) (hf : ContMDiff IM IN ∞ f)
-    (x : M) :
+lemma ChartedSpace.stalkMap_locallyRingedSpaceMapAux (f : M → N) (hf : CMDiff ∞ f) (x : M) :
     (locallyRingedSpaceMapAux f hf).stalkMap x ≫
       smoothSheafCommRing.evalHom IM 𝓘(𝕜) M 𝕜 x =
       smoothSheafCommRing.evalHom IN 𝓘(𝕜) N 𝕜 (f x) := by
@@ -162,7 +161,7 @@ lemma ChartedSpace.stalkMap_locallyRingedSpaceMapAux (f : M → N) (hf : ContMDi
 
 /-- A smooth function of manifolds `f : M → N` induces a morphism of locally ringed spaces. -/
 @[simps! base]
-def ChartedSpace.locallyRingedSpaceMap (f : M → N) (hf : ContMDiff IM IN ∞ f) :
+def ChartedSpace.locallyRingedSpaceMap (f : M → N) (hf : CMDiff ∞ f) :
     locallyRingedSpace IM M ⟶ locallyRingedSpace IN N where
   __ := locallyRingedSpaceMapAux f hf
   prop x := by
@@ -172,8 +171,7 @@ def ChartedSpace.locallyRingedSpaceMap (f : M → N) (hf : ContMDiff IM IN ∞ f
     exact (congr($(stalkMap_locallyRingedSpaceMapAux f hf x) a)).symm
 
 @[reassoc (attr := simp)]
-lemma ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom (f : M → N) (hf : ContMDiff IM IN ∞ f)
-    (x : M) :
+lemma ChartedSpace.stalkMap_locallyRingedSpaceMap_evalHom (f : M → N) (hf : CMDiff ∞ f) (x : M) :
     (locallyRingedSpaceMap f hf).stalkMap x ≫
       smoothSheafCommRing.evalHom IM 𝓘(𝕜) M 𝕜 x =
       smoothSheafCommRing.evalHom IN 𝓘(𝕜) N 𝕜 (f x) :=
@@ -184,8 +182,8 @@ lemma ChartedSpace.locallyRingedSpace_id :
     locallyRingedSpaceMap (IM := IM) (IN := IM) (M := M) id contMDiff_id = 𝟙 _ :=
   rfl
 
-lemma ChartedSpace.locallyRingedSpace_comp {f : M → N} (hf : ContMDiff IM IN ∞ f)
-    {g : N → P} (hg : ContMDiff IN IP ∞ g) :
+lemma ChartedSpace.locallyRingedSpace_comp {f : M → N} (hf : CMDiff ∞ f)
+    {g : N → P} (hg : CMDiff ∞ g) :
     locallyRingedSpaceMap (g ∘ f) (hg.comp hf) =
       locallyRingedSpaceMap f hf ≫ locallyRingedSpaceMap g hg :=
   rfl
