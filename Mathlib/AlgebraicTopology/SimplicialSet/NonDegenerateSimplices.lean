@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Degenerate
 public import Mathlib.AlgebraicTopology.SimplicialSet.Simplices
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The partially ordered type of non degenerate simplices of a simplicial set
 
@@ -91,7 +88,7 @@ lemma le_iff_exists_mono {x y : X.N} :
 
 lemma dim_le_of_le {x y : X.N} (h : x ≤ y) : x.dim ≤ y.dim := by
   rw [le_iff_exists_mono] at h
-  obtain ⟨f, hf, _⟩ := h
+  obtain ⟨f, hf, -⟩ := h
   exact SimplexCategory.len_le_of_mono f
 
 set_option backward.defeqAttrib.useBackward true in
@@ -286,7 +283,7 @@ lemma existsUnique_toNπ {x : X.S} {y : X.N} (hy : x.toN = y) :
     rw [toN_eq_iff] at hy
     rw [← N.subcomplex_injective_iff, hy]
     exact subcomplex_eq_of_epi _ _ f rfl
-  refine existsUnique_of_exists_of_unique ⟨f, inferInstance, rfl⟩
+  exact existsUnique_of_exists_of_unique ⟨f, inferInstance, rfl⟩
     (fun f₁ f₂ ⟨_, hf₁⟩ ⟨_, hf₂⟩ ↦ unique_nonDegenerate_map _ _ _ _ hf₁.symm _ _ hf₂.symm)
 
 /-- Given a simplex `x : X.S` of a simplicial set `X`, this is the unique

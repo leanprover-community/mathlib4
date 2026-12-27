@@ -25,6 +25,6 @@ For example, `simp` might spend a lot of time on failing typeclass instance synt
 As a replacement, one can use `scoped simp` with an appropriate namespace.
 See also the following PRs:
 
-- https://github.com/leanprover-community/mathlib4/pull/15620
-- https://github.com/leanprover-community/mathlib4/pull/15631
+* https://github.com/leanprover-community/mathlib4/pull/15620
+* https://github.com/leanprover-community/mathlib4/pull/15631
 -/

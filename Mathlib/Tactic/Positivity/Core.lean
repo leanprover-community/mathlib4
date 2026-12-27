@@ -44,7 +44,7 @@ Extensions run in `PositivityM`, which is `MetaM` together with a cache of the r
 freely: this does not discard the cache.
 
 Example:
-```lean
+```code lean
 @[positivity ite _ _ _] def evalIte : PositivityExt where eval {u α} zα pα e := do
   let .app (.app (.app (.app f (p : Q(Prop))) (_ : Q(Decidable $p))) (a : Q($α))) (b : Q($α))
     ← withReducible (whnf e) | throwError "not ite"
@@ -740,6 +740,7 @@ This tactic is extensible. See the `positivity` attribute documentation for more
   for division/reciprocal, or `0 ≤ x` for real powers.
 
 Examples:
+
 ```
 example {a : ℤ} (ha : 3 < a) : 0 ≤ a ^ 3 + a := by positivity
 

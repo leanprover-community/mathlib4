@@ -173,15 +173,15 @@ theorem IccExtend_apply (h : a ≤ b) (f : Icc a b → β) (x : α) :
 
 @[simp]
 theorem range_IciExtend (f : Ici a → β) : range (IciExtend f) = range f := by
-  simp only [IciExtend, range_comp f, range_projIci, image_univ]
+  simp [IciExtend, range_comp f]
 
 @[simp]
 theorem range_IicExtend (f : Iic b → β) : range (IicExtend f) = range f := by
-  simp only [IicExtend, range_comp f, range_projIic, image_univ]
+  simp [IicExtend, range_comp f]
 
 @[simp]
 theorem IccExtend_range (f : Icc a b → β) : range (IccExtend h f) = range f := by
-  simp only [IccExtend, range_comp f, range_projIcc, image_univ]
+  simp [IccExtend, range_comp f]
 
 theorem IciExtend_of_le (f : Ici a → β) (hx : x ≤ a) : IciExtend f x = f ⟨a, le_rfl⟩ :=
   congr(f $(projIci_of_le hx))
@@ -234,8 +234,8 @@ theorem IicExtend_coe (f : Iic b → β) (x : Iic b) : IicExtend f x = f x :=
 theorem IccExtend_val (f : Icc a b → β) (x : Icc a b) : IccExtend h f x = f x :=
   congr(f $(projIcc_val h x))
 
-/-- If `f : α → β` is a constant both on $(-∞, a]$ and on $[b, +∞)$, then the extension of this
-function from $[a, b]$ to the whole line is equal to the original function. -/
+/-- If `f : α → β` is a constant both on `(-∞, a]` and on `[b, +∞)`, then the extension of this
+function from `[a, b]` to the whole line is equal to the original function. -/
 theorem IccExtend_eq_self (f : α → β) (ha : ∀ x < a, f x = f a) (hb : ∀ x, b < x → f x = f b) :
     IccExtend h (f ∘ (↑)) = f := by
   ext x

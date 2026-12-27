@@ -85,7 +85,7 @@ section DirectSum
 
 variable [DecidableEq ι]
 
-/-! #### From `AddSubmonoid`s and `AddSubgroup`s -/
+/-! ## From `AddSubmonoid`s and `AddSubgroup`s -/
 
 namespace SetLike
 
@@ -269,7 +269,7 @@ end CanonicallyOrderedAddCommMonoid
 
 end DirectSum
 
-/-! #### From `Submodule`s -/
+/-! ## From `Submodule`s -/
 
 namespace Submodule
 
@@ -321,7 +321,7 @@ theorem DirectSum.coeAlgHom_of [AddMonoid ι] [CommSemiring S] [Semiring R] [Alg
 
 end DirectSum
 
-/-! ### Facts about grade zero -/
+/-! ## Facts about grade zero -/
 
 namespace SetLike.GradeZero
 
@@ -422,7 +422,7 @@ theorem SetLike.Homogeneous.smul [CommSemiring S] [Semiring R] [Algebra S R] {A 
 
 end HomogeneousElement
 
-/-! ### Gradings by canonically linearly ordered additive monoids -/
+/-! ## Gradings by canonically linearly ordered additive monoids -/
 
 section LinearOrderedAddCommMonoid
 

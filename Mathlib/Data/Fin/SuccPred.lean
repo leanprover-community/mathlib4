@@ -199,10 +199,12 @@ theorem castSucc_zero' [NeZero n] : castSucc (0 : Fin n) = 0 := rfl
 @[simp]
 theorem castSucc_pos_iff [NeZero n] {i : Fin n} : 0 < castSucc i ↔ 0 < i := by simp [← val_pos_iff]
 
-/-- `castSucc i` is positive when `i` is positive.
+/--
+`castSucc i` is positive when `i` is positive.
 
 The `Fin.castSucc_pos` in `Lean` only applies in `Fin (n+1)`.
-This one instead uses a `NeZero n` typeclass hypothesis. -/
+This one instead uses a `NeZero n` typeclass hypothesis.
+-/
 @[deprecated castSucc_pos (since := "2026-11-16")]
 alias ⟨_, castSucc_pos'⟩ := castSucc_pos_iff
 
@@ -225,7 +227,7 @@ theorem coe_eq_castSucc {a : Fin n} : ((a : Nat) : Fin (n + 1)) = castSucc a := 
 
 open Fin.NatCast in
 theorem coe_succ_lt_iff_lt {n : ℕ} {j k : Fin n} : (j : Fin (n + 1)) < k ↔ j < k := by
-  simp only [coe_eq_castSucc, castSucc_lt_castSucc_iff]
+  simp
 
 @[simp]
 theorem range_castSucc {n : ℕ} : Set.range (castSucc : Fin n → Fin n.succ) =
@@ -609,7 +611,7 @@ lemma succAbove_ne_last (a : Fin (n + 2)) {b : Fin (n + 1)} (hb : b ≠ last _) 
 
 /-- Embedding `Fin n` into `Fin (n + 1)` with a hole around `last n` embeds by `castSucc`. -/
 @[simp] lemma succAbove_last : succAbove (last n) = castSucc := by
-  ext; simp only [succAbove_of_castSucc_lt, castSucc_lt_last]
+  ext; simp [succAbove_of_castSucc_lt]
 
 lemma succAbove_last_apply (i : Fin n) : succAbove (last n) i = castSucc i := by rw [succAbove_last]
 
@@ -651,7 +653,7 @@ lemma castPred_succAbove (x : Fin n) (y : Fin (n + 1)) (h : castSucc x < y)
 
 lemma pred_succAbove (x : Fin n) (y : Fin (n + 1)) (h : y ≤ castSucc x)
     (h' := Fin.ne_zero_of_lt <| (lt_succAbove_iff_le_castSucc ..).2 h) :
-    (y.succAbove x).pred h' = x := by simp only [succAbove_of_le_castSucc _ _ h, pred_succ]
+    (y.succAbove x).pred h' = x := by simp [succAbove_of_le_castSucc _ _ h]
 
 lemma exists_succAbove_eq {x y : Fin (n + 1)} (h : x ≠ y) : ∃ z, y.succAbove z = x := by
   obtain hxy | hyx := Fin.lt_or_lt_of_ne h
@@ -915,7 +917,8 @@ theorem succAbove_succAbove_predAbove {n : ℕ} (i : Fin (n + 1)) (j : Fin n) :
     rw [succAbove_of_le_castSucc _ _ h,
       succ_succAbove_predAbove (Fin.ne_of_lt <| le_castSucc_iff.mp h)]
 
-/-- Given `i : Fin (n + 2)` and `j : Fin (n + 1)`,
+/--
+Given `i : Fin (n + 2)` and `j : Fin (n + 1)`,
 there are two ways to represent the order embedding `Fin n → Fin (n + 2)`
 leaving holes at `i` and `i.succAbove j`.
 

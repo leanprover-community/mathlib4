@@ -158,7 +158,8 @@ it suffices to prove it for
 
 This is a way of formalising induction on `n` where `𝒜` is a finset family on `n` elements.
 
-See also `Finset.family_induction_on.` -/
+See also `Finset.family_induction_on.`
+-/
 @[elab_as_elim]
 lemma memberFamily_induction_on {p : Finset (Finset α) → Prop}
     (𝒜 : Finset (Finset α)) (empty : p ∅) (singleton_empty : p {∅})
@@ -192,7 +193,8 @@ it suffices to prove it for
 
 This is a way of formalising induction on `n` where `𝒜` is a finset family on `n` elements.
 
-See also `Finset.memberFamily_induction_on.` -/
+See also `Finset.memberFamily_induction_on.`
+-/
 @[elab_as_elim]
 protected lemma family_induction_on {p : Finset (Finset α) → Prop}
     (𝒜 : Finset (Finset α)) (empty : p ∅) (singleton_empty : p {∅})

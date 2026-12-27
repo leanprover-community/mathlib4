@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Subobject.Lattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Extremal epimorphisms
 

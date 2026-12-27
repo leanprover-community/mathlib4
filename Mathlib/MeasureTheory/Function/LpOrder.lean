@@ -12,11 +12,11 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 
 ## Results
 
-- `Lp E p μ` is an ordered group when `E` is a `NormedLatticeAddCommGroup`.
+* `Lp E p μ` is an ordered group when `E` is a `NormedLatticeAddCommGroup`.
 
 ## TODO
 
-- move definitions of `Lp.posPart` and `Lp.negPart` to this file, and define them as
+* move definitions of `Lp.posPart` and `Lp.negPart` to this file, and define them as
   `PosPart.pos` and `NegPart.neg` given by the lattice structure.
 -/
 

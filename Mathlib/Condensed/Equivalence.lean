@@ -16,7 +16,7 @@ public import Mathlib.Topology.Category.Stonean.EffectiveEpi
 The forgetful functor from extremally disconnected spaces `Stonean` to compact
 Hausdorff spaces `CompHaus` has the marvellous property that it induces an equivalence of categories
 between sheaves on these two sites. With the terminology of nLab, `Stonean` is a
-*dense subsite* of `CompHaus`: see https://ncatlab.org/nlab/show/dense+sub-site
+_dense subsite_ of `CompHaus`: see https://ncatlab.org/nlab/show/dense+sub-site
 
 Since Stonean spaces are the projective objects in `CompHaus`, which has enough projectives,
 and the notions of effective epimorphism, epimorphism and surjective continuous map are equivalent

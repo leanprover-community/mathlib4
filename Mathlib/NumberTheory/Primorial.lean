@@ -8,12 +8,8 @@ module
 public import Mathlib.Algebra.Squarefree.Basic
 public import Mathlib.NumberTheory.PrimeCounting
 
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.Data.Nat.Squarefree
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Primorial
