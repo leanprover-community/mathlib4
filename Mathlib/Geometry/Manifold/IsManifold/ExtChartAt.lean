@@ -259,6 +259,14 @@ theorem continuousWithinAt_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'
   rw [comp_apply, extend_left_inv _ hz.2]
   exact hmaps hz.1
 
+/-- Continuity of `g` within a set at a point can be read in any chart around this point. -/
+theorem continuousWithinAt_iff_comp_extend_symm {X : Type*} [TopologicalSpace X] {g : M → X}
+    {y : M} (hy : y ∈ f.source) :
+    ContinuousWithinAt g s y ↔ ContinuousWithinAt (g ∘ (f.extend I).symm)
+      ((f.extend I).symm ⁻¹' s ∩ (f.extend I).target) (f.extend I y) := by
+  rw [ContinuousWithinAt, ContinuousWithinAt, ← f.map_extend_symm_nhdsWithin (I := I) hy,
+    tendsto_map'_iff, comp_apply, f.extend_left_inv hy]
+
 /-- If `s ⊆ f.source` and `g x ∈ f'.source` whenever `x ∈ s`, then `g` is continuous on `s` if and
 only if `g` written in charts `f.extend I` and `f'.extend I'` is continuous on `f.extend I '' s`. -/
 theorem continuousOn_writtenInExtend_iff {f' : OpenPartialHomeomorph M' H'} {g : M → M'}
@@ -337,6 +345,109 @@ lemma extendCoordChange_source_mem_nhdsWithin' {x : M} (hxe : x ∈ e.source)
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
 
+/-- The coordinate change from `e.extend I` to `e'.extend I` sends the part of `(e.extend I).target`
+corresponding to `s` to the part of `(e'.extend I).target` corresponding to `s`, if we look near a
+point that belongs to the sources of both charts. -/
+lemma tendsto_extendCoordChange {s : Set M} {x : M} (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    Tendsto (I.extendCoordChange e e')
+      (𝓝[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] e.extend I x)
+      (𝓝[(e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target] e'.extend I x) := by
+  rw [← e.map_extend_nhdsWithin hxe, ← e'.map_extend_nhdsWithin hxe', tendsto_map'_iff]
+  refine tendsto_map.congr' ?_
+  filter_upwards [e.extend_source_mem_nhdsWithin (I := I) hxe] with y hy
+  exact congrArg (e'.extend I) ((e.extend I).left_inv hy).symm
+
+/-- Near the image of a point that belongs to the sources of two charts, a function read in one
+chart is equal to the same function read in the other chart, composed with the coordinate change. -/
+lemma comp_extend_symm_eventuallyEq {α : Type*} (g : M → α) {s : Set M} {x : M}
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    g ∘ (e.extend I).symm =ᶠ[𝓝[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] e.extend I x]
+      (g ∘ (e'.extend I).symm) ∘ I.extendCoordChange e e' := by
+  rw [← e.map_extend_nhdsWithin hxe, EventuallyEq, eventually_map]
+  filter_upwards [e.extend_source_mem_nhdsWithin (I := I) hxe,
+    e'.extend_source_mem_nhdsWithin (I := I) hxe'] with y hy hy'
+  simp only [comp_apply, PartialEquiv.coe_trans, (e.extend I).left_inv hy,
+    (e'.extend I).left_inv hy']
+
+section CoordChange
+
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+
+/-- If a function read in the chart `e` is `C^n` within a set and the coordinate change
+from `e'` to `e` is `C^n`, then this function read in the chart `e'` is `C^n`
+within the corresponding set. -/
+theorem _root_.ContDiffWithinAt.comp_extend_symm_of_extendCoordChange
+    {g : M → F} {s : Set M} {x : M}
+    (hg : ContDiffWithinAt 𝕜 n (g ∘ (e.extend I).symm)
+      ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x))
+    (he : ContDiffWithinAt 𝕜 n (I.extendCoordChange e' e) (e'.extend I).target (e'.extend I x))
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    ContDiffWithinAt 𝕜 n (g ∘ (e'.extend I).symm)
+      ((e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target) (e'.extend I x) := by
+  have hx : I.extendCoordChange e' e (e'.extend I x) = e.extend I x :=
+    congrArg (e.extend I) (e'.extend_left_inv hxe')
+  refine (hg.comp_of_preimage_mem_nhdsWithin_of_eq _ (he.mono inter_subset_right)
+    (I.tendsto_extendCoordChange hxe' hxe self_mem_nhdsWithin) hx).congr_of_eventuallyEq
+    (I.comp_extend_symm_eventuallyEq g hxe' hxe) ?_
+  simp only [comp_apply, hx, e.extend_left_inv hxe, e'.extend_left_inv hxe']
+
+/-- If a map to a manifold read in the chart `e` is `C^n` within a set and the coordinate
+change from `e` to `e'` is `C^n`, then this map read in the chart `e'` is
+`C^n` within the same set. -/
+theorem _root_.ContDiffWithinAt.extend_comp_of_extendCoordChange
+    {g : F → M} {t : Set F} {z : F}
+    (hg : ContDiffWithinAt 𝕜 n (e.extend I ∘ g) t z)
+    (he : ContDiffWithinAt 𝕜 n (I.extendCoordChange e e') (e.extend I).target (e.extend I (g z)))
+    (hgt : g ⁻¹' e.source ∈ 𝓝[t] z) (hz : g z ∈ e.source) :
+    ContDiffWithinAt 𝕜 n (e'.extend I ∘ g) t z := by
+  refine (he.comp_of_preimage_mem_nhdsWithin z hg ?_).congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hgt] with w hw
+    exact (e.extend I).map_source (by rwa [e.extend_source])
+  · filter_upwards [hgt] with w hw
+    exact congrArg (e'.extend I) (e.extend_left_inv hw).symm
+  · exact congrArg (e'.extend I) (e.extend_left_inv hz).symm
+
+/-- If a function read in the chart `e` is differentiable within a set and the coordinate change
+from `e'` to `e` is differentiable, then this function read in the chart `e'` is differentiable
+within the corresponding set. -/
+theorem _root_.DifferentiableWithinAt.comp_extend_symm_of_extendCoordChange
+    {g : M → F} {s : Set M} {x : M}
+    (hg : DifferentiableWithinAt 𝕜 (g ∘ (e.extend I).symm)
+      ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x))
+    (he : DifferentiableWithinAt 𝕜 (I.extendCoordChange e' e) (e'.extend I).target
+      (e'.extend I x))
+    (hxe : x ∈ e.source) (hxe' : x ∈ e'.source) :
+    DifferentiableWithinAt 𝕜 (g ∘ (e'.extend I).symm)
+      ((e'.extend I).symm ⁻¹' s ∩ (e'.extend I).target) (e'.extend I x) := by
+  have hx : I.extendCoordChange e' e (e'.extend I x) = e.extend I x :=
+    congrArg (e.extend I) (e'.extend_left_inv hxe')
+  rw [← hx] at hg
+  refine ((hg.comp' _ (he.mono inter_subset_right)).mono_of_mem_nhdsWithin <| inter_mem
+    self_mem_nhdsWithin <| I.tendsto_extendCoordChange hxe' hxe
+      self_mem_nhdsWithin).congr_of_eventuallyEq
+    (I.comp_extend_symm_eventuallyEq g hxe' hxe) ?_
+  simp only [comp_apply, hx, e.extend_left_inv hxe, e'.extend_left_inv hxe']
+
+/-- If a map to a manifold read in the chart `e` is differentiable within a set and the coordinate
+change from `e` to `e'` is differentiable, then this map read in the chart `e'` is
+differentiable within the same set. -/
+theorem _root_.DifferentiableWithinAt.extend_comp_of_extendCoordChange
+    {g : F → M} {t : Set F} {z : F}
+    (hg : DifferentiableWithinAt 𝕜 (e.extend I ∘ g) t z)
+    (he : DifferentiableWithinAt 𝕜 (I.extendCoordChange e e') (e.extend I).target
+      (e.extend I (g z)))
+    (hgt : g ⁻¹' e.source ∈ 𝓝[t] z) (hz : g z ∈ e.source) :
+    DifferentiableWithinAt 𝕜 (e'.extend I ∘ g) t z := by
+  refine ((he.comp' z hg).mono_of_mem_nhdsWithin <|
+    inter_mem self_mem_nhdsWithin ?_).congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hgt] with w hw
+    exact (e.extend I).map_source (by rwa [e.extend_source])
+  · filter_upwards [hgt] with w hw
+    exact congrArg (e'.extend I) (e.extend_left_inv hw).symm
+  · exact congrArg (e'.extend I) (e.extend_left_inv hz).symm
+
+end CoordChange
+
 lemma uniqueDiffOn_extendCoordChange_source : UniqueDiffOn 𝕜 (I.extendCoordChange e e').source := by
   rw [extendCoordChange_source, I.image_eq]
   exact I.uniqueDiffOn_preimage <| e.isOpen_inter_preimage_symm e'.open_source
@@ -365,6 +476,28 @@ lemma contDiffWithinAt_extendCoordChange' (he : e ∈ maximalAtlas I n M)
   refine I.contDiffWithinAt_extendCoordChange he he' ?_
   rw [← OpenPartialHomeomorph.extend_image_source_inter]
   exact mem_image_of_mem _ ⟨hxe, hxe'⟩
+
+/-- The coordinate change from a chart in the maximal atlas to a preferred chart is `C^n`.
+Unlike `contDiffWithinAt_extendCoordChange'`, this lemma doesn't assume `IsManifold I n M`. -/
+lemma contDiffWithinAt_extendCoordChange_chartAt (he : e ∈ maximalAtlas I n M) {x y : M}
+    (hxe : x ∈ e.source) (hxy : x ∈ (chartAt H y).source) :
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange e (chartAt H y)) (e.extend I).target
+      (e.extend I x) := by
+  refine ((he y).1 _ ?_).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin' hxe hxy
+  rw [← OpenPartialHomeomorph.extend_image_source_inter]
+  exact mem_image_of_mem _ ⟨hxe, hxy⟩
+
+/-- The coordinate change from a preferred chart to a chart in the maximal atlas is `C^n`.
+Unlike `contDiffWithinAt_extendCoordChange'`, this lemma doesn't assume `IsManifold I n M`. -/
+lemma contDiffWithinAt_chartAt_extendCoordChange (he : e ∈ maximalAtlas I n M) {x y : M}
+    (hxy : x ∈ (chartAt H y).source) (hxe : x ∈ e.source) :
+    ContDiffWithinAt 𝕜 n (I.extendCoordChange (chartAt H y) e) (extChartAt I y).target
+      (extChartAt I y x) := by
+  refine ((he y).2 _ ?_).mono_of_mem_nhdsWithin <|
+    I.extendCoordChange_source_mem_nhdsWithin' hxy hxe
+  rw [← OpenPartialHomeomorph.extend_image_source_inter]
+  exact mem_image_of_mem _ ⟨hxy, hxe⟩
 
 lemma contDiffOn_extendCoordChange_symm (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) :

@@ -63,17 +63,25 @@ alias contMDiffOn_model_symm := ModelWithCorners.contMDiffOn_symm
 
 /-- An atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
-    ContMDiffOn I I n e e.source :=
-  fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
-    (contDiffWithinAt_localInvariantProp n).liftPropOn_of_mem_maximalAtlas
-      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
+    ContMDiffOn I I n e e.source := by
+  intro x hx
+  refine contMDiffWithinAt_iff.2 ⟨e.continuousOn x hx, ?_⟩
+  exact (I.contDiffWithinAt_chartAt_extendCoordChange h (mem_chart_source H x) hx).mono
+    inter_subset_right
 
 /-- The inverse of an atlas member is `C^n` for any `n`. -/
 theorem contMDiffOn_symm_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) :
-    ContMDiffOn I I n e.symm e.target :=
-  fun x hx ↦ contMDiffWithinAt_iff_liftPropWithinAt.2 <|
-    (contDiffWithinAt_localInvariantProp n).liftPropOn_symm_of_mem_maximalAtlas
-      contDiffWithinAtProp_id (IsManifold.mem_maximalAtlas_iff.1 h) x hx
+    ContMDiffOn I I n e.symm e.target := by
+  intro x hx
+  refine contMDiffWithinAt_iff.2 ⟨e.continuousOn_symm x hx, ?_⟩
+  have := I.contDiffWithinAt_extendCoordChange_chartAt h (e.map_target hx)
+    (mem_chart_source H (e.symm x))
+  rw [e.extend_target, e.extend_coe, Function.comp_apply, e.right_inv hx] at this
+  have hs : (extChartAt I x).symm ⁻¹' e.target ∩ (extChartAt I x).target =
+      I.symm ⁻¹' e.target ∩ range I := by
+    simp only [mfld_simps]
+  rw [hs]
+  exact this
 
 theorem contMDiffAt_of_mem_maximalAtlas (h : e ∈ maximalAtlas I n M) (hx : x ∈ e.source) :
     ContMDiffAt I I n e x :=
