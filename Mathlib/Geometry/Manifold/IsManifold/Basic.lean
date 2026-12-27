@@ -667,7 +667,7 @@ variable (n I) in
 as the maps that are `C^n` when read in `E` through `I`. -/
 def contDiffPregroupoid : Pregroupoid H where
   property f s := ContDiffOn 𝕜 n (I ∘ f ∘ I.symm) (I.symm ⁻¹' s ∩ range I)
-  comp {f g u v} hf hg _ _ _ := by
+  comp {f g u v} hf hg := by
     have : I ∘ (g ∘ f) ∘ I.symm = (I ∘ g ∘ I.symm) ∘ I ∘ f ∘ I.symm := by ext x; simp
     simp only [this]
     refine hg.comp (hf.mono fun x ⟨hx1, hx2⟩ ↦ ⟨hx1.1, hx2⟩) ?_
@@ -680,7 +680,7 @@ def contDiffPregroupoid : Pregroupoid H where
     rcases mem_range.1 hx2 with ⟨y, hy⟩
     rw [← hy]
     simp [mfld_simps]
-  locality {f u} _ H := by
+  locality {f u} H := by
     apply contDiffOn_of_locally_contDiffOn
     rintro y ⟨hy1, hy2⟩
     rcases mem_range.1 hy2 with ⟨x, hx⟩
@@ -693,7 +693,7 @@ def contDiffPregroupoid : Pregroupoid H where
       rw [inter_comm]
     rw [this] at hv
     exact ⟨I.symm ⁻¹' v, v_open.preimage I.continuous_symm, by simpa, hv⟩
-  congr {f g u} _ fg hf := by
+  congr {f g u} fg hf := by
     apply hf.congr
     rintro y ⟨hy1, hy2⟩
     rcases mem_range.1 hy2 with ⟨x, hx⟩
