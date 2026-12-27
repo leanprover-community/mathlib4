@@ -297,6 +297,30 @@ theorem mono {p' q' : Set α → Prop} (H : InnerRegularWRT μ p q)
     (h : ∀ s, q' s → q s) (h' : ∀ s, p s → p' s) : InnerRegularWRT μ p' q' :=
   of_imp h' |>.trans H |>.trans (of_imp h)
 
+protected lemma or {p' q' : Set α → Prop} (hpq : InnerRegularWRT μ p q)
+    (hp'q' : InnerRegularWRT μ p' q') :
+    InnerRegularWRT μ (fun s ↦ p s ∨ p' s) (fun s ↦ q s ∨ q' s) := by grind [InnerRegularWRT]
+
+/-- If `μ` is inner regular for sets satisfying `q`, then it also is for sets satisfying `q'`,
+assuming that sets satisfying `q'` are null-measurable and that their almost everywhere equal
+measurable subsets satisfy `q`. -/
+lemma mono_nullMeasurableSet {q' : Set α → Prop} (H : InnerRegularWRT μ p q)
+    (hq' : ∀ ⦃s⦄, q' s → NullMeasurableSet s μ)
+    (hq : ∀ ⦃s t : Set α⦄, s ⊆ t → s =ᵐ[μ] t → MeasurableSet s → q' t → q s) :
+    InnerRegularWRT μ p q' := by
+  intro U hU r hr
+  obtain ⟨V, hVU, hV, hVU'⟩ := (hq' hU).exists_measurable_subset_ae_eq
+  rw [← measure_congr hVU'] at hr
+  obtain ⟨K, hKV, hK⟩ := H (hq hVU hVU' hV hU) r hr
+  exact ⟨K, hKV.trans hVU, hK⟩
+
+/-- If `μ` is inner regular for measurable sets of finite measure, then it also is for
+null-measurable sets of finite measure. -/
+lemma nullMeasurableSet_ne_top (h : InnerRegularWRT μ p fun s ↦ MeasurableSet s ∧ μ s ≠ ∞) :
+    InnerRegularWRT μ p fun s ↦ NullMeasurableSet s μ ∧ μ s ≠ ∞ :=
+  h.mono_nullMeasurableSet (fun _ hs ↦ hs.1) fun _ _ hst _ hs ht ↦
+    ⟨hs, measure_ne_top_of_subset hst ht.2⟩
+
 end InnerRegularWRT
 
 variable {X Y : Type*} [MeasurableSpace X] {μ : Measure X}
@@ -822,14 +846,11 @@ variable [TopologicalSpace X]
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any null-measurable set of finite measure can be approximated by a
 compact subset. See also `NullMeasurableSet.exists_lt_isCompact_of_ne_top`. -/
-theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop μ]
+lemma _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop μ]
     ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
-    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ A < μ K + ε := by
-  obtain ⟨B, hBA, hB, hBA'⟩ := hA.exists_measurable_subset_ae_eq
-  rw [← measure_congr hBA'] at h'A ⊢
-  obtain ⟨K, hKB, hK⟩ :=
-    InnerRegularCompactLTTop.innerRegular.exists_subset_lt_add isCompact_empty ⟨hB, h'A⟩ h'A hε
-  exact ⟨K, hKB.trans hBA, hK⟩
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ μ A < μ K + ε :=
+  InnerRegularCompactLTTop.innerRegular.nullMeasurableSet_ne_top.exists_subset_lt_add
+    isCompact_empty ⟨hA, h'A⟩ h'A hε
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
@@ -842,9 +863,8 @@ theorem _root_.MeasurableSet.exists_isCompact_lt_add [InnerRegularCompactLTTop �
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any null-measurable set of finite measure can be approximated by a compact closed subset.
 Compared to `NullMeasurableSet.exists_isCompact_lt_add`,
-this version additionally assumes that `X` is an R₁ space with Borel σ-algebra.
--/
-theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_lt_add
+this version additionally assumes that `X` is an R₁ space with Borel σ-algebra. -/
+lemma _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_lt_add
     [InnerRegularCompactLTTop μ] [R1Space X] [BorelSpace X]
     ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ A < μ K + ε := by
@@ -869,7 +889,7 @@ theorem _root_.MeasurableSet.exists_isCompact_isClosed_lt_add
 then any null-measurable set of finite measure can be approximated by a
 compact subset. See also `NullMeasurableSet.exists_isCompact_lt_add` and
 `NullMeasurableSet.exists_lt_isCompact_of_ne_top`. -/
-theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace X]
+lemma _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_sdiff_lt [OpensMeasurableSpace X]
     [T2Space X] [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ)
     (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ μ (A \ K) < ε := by
@@ -895,7 +915,7 @@ alias _root_.MeasurableSet.exists_isCompact_diff_lt :=
 then any null-measurable set of finite measure can be approximated by a compact closed subset.
 Compared to `NullMeasurableSet.exists_isCompact_sdiff_lt`,
 this lemma additionally assumes that `X` is an R₁ space with Borel σ-algebra. -/
-theorem _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace X]
+lemma _root_.MeasureTheory.NullMeasurableSet.exists_isCompact_isClosed_sdiff_lt [BorelSpace X]
     [R1Space X] [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ)
     (h'A : μ A ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ K, K ⊆ A ∧ IsCompact K ∧ IsClosed K ∧ μ (A \ K) < ε := by
@@ -920,14 +940,11 @@ alias _root_.MeasurableSet.exists_isCompact_isClosed_diff_lt :=
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any null-measurable set of finite measure can be approximated by a
 compact subset. See also `NullMeasurableSet.exists_isCompact_lt_add`. -/
-theorem _root_.MeasureTheory.NullMeasurableSet.exists_lt_isCompact_of_ne_top
+lemma _root_.MeasureTheory.NullMeasurableSet.exists_lt_isCompact_of_ne_top
     [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞)
     {r : ℝ≥0∞} (hr : r < μ A) :
-    ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K := by
-  obtain ⟨B, hBA, hB, hBA'⟩ := hA.exists_measurable_subset_ae_eq
-  rw [← measure_congr hBA'] at h'A hr
-  obtain ⟨K, hKB, hK⟩ := InnerRegularCompactLTTop.innerRegular ⟨hB, h'A⟩ _ hr
-  exact ⟨K, hKB.trans hBA, hK⟩
+    ∃ K, K ⊆ A ∧ IsCompact K ∧ r < μ K :=
+  InnerRegularCompactLTTop.innerRegular.nullMeasurableSet_ne_top ⟨hA, h'A⟩ _ hr
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any measurable set of finite measure can be approximated by a
@@ -939,12 +956,10 @@ theorem _root_.MeasurableSet.exists_lt_isCompact_of_ne_top [InnerRegularCompactL
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 any null-measurable set of finite mass can be approximated from inside by compact sets. -/
-theorem _root_.MeasureTheory.NullMeasurableSet.measure_eq_iSup_isCompact_of_ne_top
+lemma _root_.MeasureTheory.NullMeasurableSet.measure_eq_iSup_isCompact_of_ne_top
     [InnerRegularCompactLTTop μ] ⦃A : Set X⦄ (hA : NullMeasurableSet A μ) (h'A : μ A ≠ ∞) :
-    μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsCompact K), μ K := by
-  refine le_antisymm (le_of_forall_lt fun r hr ↦ ?_) <|
-    iSup₂_le fun K hKA ↦ iSup_le fun _ ↦ measure_mono hKA
-  simpa only [lt_iSup_iff, exists_prop] using hA.exists_lt_isCompact_of_ne_top h'A hr
+    μ A = ⨆ (K) (_ : K ⊆ A) (_ : IsCompact K), μ K :=
+  InnerRegularCompactLTTop.innerRegular.nullMeasurableSet_ne_top.measure_eq_iSup ⟨hA, h'A⟩
 
 /-- If `μ` is inner regular for finite measure sets with respect to compact sets,
 any measurable set of finite mass can be approximated from inside by compact sets. -/
@@ -1008,7 +1023,7 @@ If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any null measurable set of finite measure can be approximated in measure by an open set.
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
-protected theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
+lemma theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
     [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
     {s : Set X} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
