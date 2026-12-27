@@ -119,6 +119,8 @@ end
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
 
+set_option linter.deprecated false in
+@[deprecated "Use `ContMDiffVectorBundle.continuousLinearMap` instead." (since := "2026-12-27")]
 instance Bundle.ContinuousLinearMap.vectorPrebundle.isContMDiff :
     (Bundle.ContinuousLinearMap.vectorPrebundle (RingHom.id 𝕜) F₁ E₁ F₂ E₂).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
@@ -129,7 +131,9 @@ instance Bundle.ContinuousLinearMap.vectorPrebundle.isContMDiff :
 
 instance ContMDiffVectorBundle.continuousLinearMap :
     ContMDiffVectorBundle n (F₁ →L[𝕜] F₂) ((fun (b : B) ↦ E₁ b →L[𝕜] E₂ b)) IB :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle (RingHom.id 𝕜) F₁ E₁ F₂ E₂).contMDiffVectorBundle IB
+  .of_coordChangeL (fun _ _ ↦ continuousLinearMapCoordChange (RingHom.id 𝕜) _ _ _ _)
+    contMDiffOn_continuousLinearMapCoordChange
+    fun _ _ ↦ continuousLinearMapCoordChange_apply (RingHom.id 𝕜) _ _ _ _
 
 end
 

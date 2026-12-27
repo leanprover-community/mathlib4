@@ -34,7 +34,7 @@ variable {𝕜 B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [TopologicalS
 
 example : (inferInstance : TopologicalSpace
       (TotalSpace (F₁ →L[𝕜] F₂) (fun x ↦ E₁ x →L[𝕜] E₂ x))) =
-    (ContinuousLinearMap.vectorPrebundle (.id 𝕜) F₁ E₁ F₂ E₂).totalSpaceTopology := by
+    (ContinuousLinearMap.fiberPrebundle (.id 𝕜) F₁ E₁ F₂ E₂).totalSpaceTopology := by
   with_reducible_and_instances rfl
 
 end Hom

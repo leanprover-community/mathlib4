@@ -21,7 +21,7 @@ then we define a vector bundle with fiber `E₁ x [⋀^ι]→L[𝕜] E₂ x`
 with model fiber `F₁ [⋀^ι]→L[𝕜] F₂`.
 
 The topology on the total space is constructed from the trivializations for `E₁` and `E₂` and the
-norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `VectorPrebundle` construction.
+norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `FiberPrebundle` construction.
 -/
 
 @[expose] public section
@@ -255,23 +255,17 @@ variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
 variable (𝕜 ι F₁ E₁ F₂ E₂) in
-/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
-`VectorPrebundle` (this is an auxiliary construction for the
-`VectorBundle` instance, in which the pretrivializations are collated but no topology
-on the total space is yet provided). -/
-def vectorPrebundle :
-    VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
-  pretrivialization_linear' _ := inferInstance
-  pretrivializationAt x := Pretrivialization.continuousAlternatingMap 𝕜 ι
-    (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  mem_base_pretrivializationAt x :=
-    ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  exists_coordChange := by
-    intro b₀ b₁
-    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
-      continuousOn_continuousAlternatingMapCoordChange b₀ b₁,
-      continuousAlternatingMapCoordChange_apply⟩
-  totalSpaceMk_isInducing b := by
+/-- The fiber prebundle formed by the continuous alternating maps between two topological vector
+bundles. This is an auxiliary construction for the `FiberBundle` instance. -/
+def fiberPrebundle : FiberPrebundle (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :=
+  .ofCoordChangeL
+    (fun x ↦ Pretrivialization.continuousAlternatingMap 𝕜 ι (trivializationAt F₁ E₁ x)
+      (trivializationAt F₂ E₂ x))
+    (fun x ↦ ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩)
+    (fun _ _ ↦ continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _)
+    continuousOn_continuousAlternatingMapCoordChange
+    (fun _ _ ↦ continuousAlternatingMapCoordChange_apply) <| by
+    intro b
     simp only [Function.comp_def, continuousAlternatingMap_apply, isInducing_const_prod]
     let L₁ : E₁ b ≃L[𝕜] F₁ :=
       (trivializationAt F₁ E₁ b).continuousLinearEquivAt 𝕜 b
@@ -284,14 +278,32 @@ def vectorPrebundle :
     simp [Trivialization.linearMapAt_def_of_mem _ (mem_baseSet_trivializationAt _ _ _), L₁, L₂,
       Function.comp_def, mem_baseSet_trivializationAt]
 
-/-- The continuous `σ`-semilinear maps between two vector bundles form a fiber bundle. -/
+/-- The continuous alternating maps between two vector bundles form a fiber bundle. -/
 instance instFiberBundle :
     FiberBundle (F₁ [⋀^ι]→L[𝕜] F₂) fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x :=
-  (vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toFiberBundle
+  (fiberPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toFiberBundle
 
-/-- The continuous `σ`-semilinear maps between two vector bundles form a vector bundle. -/
+/-- The continuous alternating maps between two vector bundles form a vector bundle. -/
 instance instVectorBundle : VectorBundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :=
-  (vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toVectorBundle
+  .of_coordChangeL (fun _ ↦ continuousAlternatingMap.isLinear)
+    (fun _ _ ↦ continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _)
+    continuousOn_continuousAlternatingMapCoordChange
+    fun _ _ ↦ continuousAlternatingMapCoordChange_apply
+
+set_option linter.deprecated false in
+variable (𝕜 ι F₁ E₁ F₂ E₂) in
+/-- The continuous alternating maps between two topological vector bundles form a
+`VectorPrebundle`. -/
+@[deprecated "Use `Bundle.ContinuousAlternatingMap.fiberPrebundle` instead."
+  (since := "2026-12-27")]
+def vectorPrebundle :
+    VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
+  __ := fiberPrebundle 𝕜 ι F₁ E₁ F₂ E₂
+  pretrivialization_linear' _ := continuousAlternatingMap.isLinear
+  exists_coordChange b₀ b₁ :=
+    ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
+      continuousOn_continuousAlternatingMapCoordChange b₀ b₁,
+      continuousAlternatingMapCoordChange_apply⟩
 
 end Bundle.ContinuousAlternatingMap
 

@@ -45,9 +45,8 @@ fields, etc.
 * `VectorBundleCore.instContMDiffVectorBundle`: If a (topological) `VectorBundleCore` is `C^n`,
   in the sense of having `C^n` transition functions (cf. `VectorBundleCore.IsContMDiff`),
   then the vector bundle constructed from it is a `C^n` vector bundle.
-* `VectorPrebundle.contMDiffVectorBundle`: If a `VectorPrebundle` is `C^n`,
-  in the sense of having `C^n` transition functions (cf. `VectorPrebundle.IsContMDiff`),
-  then the vector bundle constructed from it is a `C^n` vector bundle.
+* `ContMDiffVectorBundle.of_coordChangeL`: If the coordinate changes of a vector bundle are given by
+  `C^n` functions to `F →L[𝕜] F`, then this vector bundle is a `C^n` vector bundle.
 * `Bundle.Prod.contMDiffVectorBundle`: The direct sum of two `C^n` vector bundles is a `C^n`
   vector bundle.
 -/
@@ -680,14 +679,42 @@ end Prod
 
 end WithTopology
 
-/-! ### Prebundle construction for `C^n` vector bundles -/
+/-! ### Constructor based on operator-valued coordinate changes -/
+
+section OfCoordChangeL
+
+variable [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
+
+/-- A vector bundle is a `C^n` vector bundle if the coordinate changes between its preferred
+trivializations are given by `C^n` functions `B → F →L[𝕜] F`.
+See also `VectorBundle.of_coordChangeL`. -/
+theorem ContMDiffVectorBundle.of_coordChangeL (coordChange : B → B → B → F →L[𝕜] F)
+    (contMDiffOn_coordChange : ∀ b₀ b₁, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (coordChange b₀ b₁)
+      ((trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet))
+    (coordChange_apply : ∀ b₀ b₁,
+      ∀ b ∈ (trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet, ∀ v,
+        coordChange b₀ b₁ b v =
+          (trivializationAt F E b₁ ⟨b, (trivializationAt F E b₀).symm b v⟩).2) :
+    ContMDiffVectorBundle n F E IB where
+  contMDiffOn_coordChangeL b₀ b₁ := by
+    refine (contMDiffOn_coordChange b₀ b₁).congr fun b hb ↦ ?_
+    ext v
+    rw [coordChange_apply b₀ b₁ b hb v, ContinuousLinearEquiv.coe_coe,
+      Trivialization.coordChangeL_apply _ _ hb]
+
+end OfCoordChangeL
+
+/-! ### Prebundle construction for `C^n` vector bundles (deprecated) -/
 
 namespace VectorPrebundle
+
+set_option linter.deprecated false
 
 variable [∀ x, TopologicalSpace (E x)]
 
 variable (IB) in
 /-- Mixin for a `VectorPrebundle` stating that coordinate changes are `C^n`. -/
+@[deprecated "Use `ContMDiffVectorBundle.of_coordChangeL` instead." (since := "2026-12-27")]
 class IsContMDiff (a : VectorPrebundle 𝕜 F E) (n : ℕ∞ω) : Prop where
   exists_contMDiffCoordChange :
     ∀ b₀ b₁ : B, ∃ f : B → F →L[𝕜] F,
@@ -702,20 +729,24 @@ variable (IB n) in
 /-- A randomly chosen coordinate change on a `VectorPrebundle` satisfying `IsContMDiff`, given by
   the field `exists_coordChange`. Note that `a.contMDiffCoordChange` need not be the same as
   `a.coordChange`. -/
-@[no_expose] noncomputable def contMDiffCoordChange (b₀ b₁ b : B) : F →L[𝕜] F :=
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27"), no_expose]
+noncomputable def contMDiffCoordChange (b₀ b₁ b : B) : F →L[𝕜] F :=
   Classical.choose (ha.exists_contMDiffCoordChange b₀ b₁) b
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem contMDiffOn_contMDiffCoordChange (b₀ b₁ : B) :
     ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (a.contMDiffCoordChange n IB b₀ b₁)
       ((a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) :=
   (Classical.choose_spec (ha.exists_contMDiffCoordChange b₀ b₁)).1
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem contMDiffCoordChange_apply {b₀ b₁ b : B}
     (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
     a.contMDiffCoordChange n IB b₀ b₁ b v =
       (a.pretrivializationAt b₁ ⟨b, (a.pretrivializationAt b₀).symm b v⟩).2 :=
   (Classical.choose_spec (ha.exists_contMDiffCoordChange b₀ b₁)).2 b hb v
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem mk_contMDiffCoordChange {b₀ b₁ b : B}
     (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
     (b, a.contMDiffCoordChange n IB b₀ b₁ b v) =
@@ -728,18 +759,13 @@ theorem mk_contMDiffCoordChange {b₀ b₁ b : B}
 
 variable (IB) in
 /-- Make a `ContMDiffVectorBundle` from a `ContMDiffVectorPrebundle`. -/
+@[deprecated "Use `ContMDiffVectorBundle.of_coordChangeL` instead." (since := "2026-12-27")]
 theorem contMDiffVectorBundle :
     letI := a.toFiberBundle; letI := a.toVectorBundle
     ContMDiffVectorBundle n F E IB :=
   letI := a.toFiberBundle; letI := a.toVectorBundle
-  { contMDiffOn_coordChangeL := by
-      intro b₀ b₁
-      refine (a.contMDiffOn_contMDiffCoordChange b₀ b₁).congr ?_
-      intro b hb
-      ext v
-      rw [a.contMDiffCoordChange_apply hb v, ContinuousLinearEquiv.coe_coe,
-        Trivialization.coordChangeL_apply]
-      exacts [rfl, hb] }
+  .of_coordChangeL (a.contMDiffCoordChange n IB) a.contMDiffOn_contMDiffCoordChange
+    fun _ _ _ hb ↦ a.contMDiffCoordChange_apply hb
 
 end VectorPrebundle
 
@@ -760,17 +786,11 @@ theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsCont
 
 variable [Z.IsContMDiff IB n]
 
-/-- If a `VectorBundleCore` has `C^n` coordinate changes, then so does the corresponding
-`VectorPrebundle`. -/
-instance isContMDiff_toVectorPrebundle : Z.toVectorPrebundle.IsContMDiff IB n where
-  exists_contMDiffCoordChange := by
-    intro b₀ b₁
-    exact ⟨Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁), Z.contMDiffOn_coordChange IB _ _,
-      fun b hb v ↦ (Z.localPretriv_coordChange _ _ hb v).symm⟩
-
 /-- If a `VectorBundleCore` has the `IsContMDiff` mixin, then the vector bundle constructed from it
 is a `C^n` vector bundle. -/
 instance instContMDiffVectorBundle : ContMDiffVectorBundle n F Z.Fiber IB :=
-  Z.toVectorPrebundle.contMDiffVectorBundle IB
+  .of_coordChangeL (fun b₀ b₁ ↦ Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁))
+    (fun _ _ ↦ Z.contMDiffOn_coordChange IB _ _)
+    fun _ _ _ hb v ↦ (Z.localPretriv_coordChange _ _ hb v).symm
 
 end VectorBundleCore

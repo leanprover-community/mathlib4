@@ -19,7 +19,7 @@ If the `E₁` and `E₂` are vector bundles with model fibers `F₁` and `F₂`,
 vector bundle with fiber `F₁ →SL[σ] F₂`.
 
 The topology on the total space is constructed from the trivializations for `E₁` and `E₂` and the
-norm-topology on the model fiber `F₁ →SL[𝕜] F₂` using the `VectorPrebundle` construction.  This is
+norm-topology on the model fiber `F₁ →SL[𝕜] F₂` using the `FiberPrebundle` construction.  This is
 a bit awkward because it introduces a dependence on the normed space structure of the model fibers,
 rather than just their topological vector space structure; it is not clear whether this is
 necessary.
@@ -167,23 +167,17 @@ variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜₂ 
 variable [RingHomIsometric σ]
 
 set_option backward.defeqAttrib.useBackward true in
-/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
-`VectorPrebundle` (this is an auxiliary construction for the
-`VectorBundle` instance, in which the pretrivializations are collated but no topology
-on the total space is yet provided). -/
-def Bundle.ContinuousLinearMap.vectorPrebundle :
-    VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
-  pretrivialization_linear' _ := inferInstance
-  pretrivializationAt x :=
-    Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  mem_base_pretrivializationAt x :=
-    ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  exists_coordChange := by
-    intro b₀ b₁
-    exact ⟨continuousLinearMapCoordChange σ _ _ _ _,
-      continuousOn_continuousLinearMapCoordChange b₀ b₁,
-      continuousLinearMapCoordChange_apply σ _ _ _ _⟩
-  totalSpaceMk_isInducing := by
+/-- The fiber prebundle formed by the continuous `σ`-semilinear maps between two topological vector
+bundles. This is an auxiliary construction for the `FiberBundle` instance. -/
+def Bundle.ContinuousLinearMap.fiberPrebundle :
+    FiberPrebundle (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) :=
+  .ofCoordChangeL
+    (fun x ↦ Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x)
+      (trivializationAt F₂ E₂ x))
+    (fun x ↦ ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩)
+    (fun _ _ ↦ continuousLinearMapCoordChange σ _ _ _ _)
+    continuousOn_continuousLinearMapCoordChange
+    (fun _ _ ↦ continuousLinearMapCoordChange_apply σ _ _ _ _) <| by
     intro b
     let L₁ : E₁ b ≃L[𝕜₁] F₁ :=
       (trivializationAt F₁ E₁ b).continuousLinearEquivAt 𝕜₁ b
@@ -203,12 +197,27 @@ def Bundle.ContinuousLinearMap.vectorPrebundle :
 /-- The continuous `σ`-semilinear maps between two vector bundles form a fiber bundle. -/
 instance Bundle.ContinuousLinearMap.fiberBundle :
     FiberBundle (F₁ →SL[σ] F₂) fun x ↦ E₁ x →SL[σ] E₂ x :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).toFiberBundle
+  (Bundle.ContinuousLinearMap.fiberPrebundle σ F₁ E₁ F₂ E₂).toFiberBundle
 
 /-- The continuous `σ`-semilinear maps between two vector bundles form a vector bundle. -/
 instance Bundle.ContinuousLinearMap.vectorBundle :
     VectorBundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).toVectorBundle
+  .of_coordChangeL (fun _ ↦ continuousLinearMap.isLinear σ _ _)
+    (fun _ _ ↦ continuousLinearMapCoordChange σ _ _ _ _)
+    continuousOn_continuousLinearMapCoordChange
+    fun _ _ ↦ continuousLinearMapCoordChange_apply σ _ _ _ _
+
+set_option linter.deprecated false in
+/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
+`VectorPrebundle`. -/
+@[deprecated "Use `Bundle.ContinuousLinearMap.fiberPrebundle` instead." (since := "2026-12-27")]
+def Bundle.ContinuousLinearMap.vectorPrebundle :
+    VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
+  __ := Bundle.ContinuousLinearMap.fiberPrebundle σ F₁ E₁ F₂ E₂
+  pretrivialization_linear' _ := continuousLinearMap.isLinear σ _ _
+  exists_coordChange b₀ b₁ :=
+    ⟨continuousLinearMapCoordChange σ _ _ _ _, continuousOn_continuousLinearMapCoordChange b₀ b₁,
+      continuousLinearMapCoordChange_apply σ _ _ _ _⟩
 
 variable {F₁ E₁ F₂ E₂}
 

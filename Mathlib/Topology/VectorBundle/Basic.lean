@@ -43,6 +43,9 @@ We define constructions on vector bundles like pullbacks and direct sums in othe
 * `Bundle.Trivialization.coordChangeL` is the coordinate change induced by two trivializations.
   It only makes sense on the intersection of their base sets,
   but is extended outside it using the identity.
+* `FiberPrebundle.ofCoordChangeL` and `VectorBundle.of_coordChangeL` construct a fiber bundle and
+  show that it is a vector bundle, given a family of pretrivializations and coordinate changes that
+  are continuous as functions to `F →L[R] F`.
 * Given a continuous (semi)linear map between `E x` and `E' y` where `E` and `E'` are bundles over
   possibly different base sets, `ContinuousLinearMap.inCoordinates` turns this into a continuous
   (semi)linear map between the chosen fibers of those bundles.
@@ -551,28 +554,89 @@ lemma VectorBundle.completeSpace [CompleteSpace F]
 
 end
 
-/-! ### Vector prebundle -/
+/-! ### Constructors based on operator-valued coordinate changes -/
 
 section
 
 variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
   [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [∀ x, TopologicalSpace (E x)]
 
-open TopologicalSpace
+variable {R F E}
 
-open VectorBundle
+/-- Construct a fiber prebundle from a family of pretrivializations with normed model fiber `F`
+such that the coordinate changes are given by functions `B → F →L[R] F` that are continuous in the
+operator norm topology.
+
+Use `FiberPrebundle.toFiberBundle` to turn it into a fiber bundle, then use
+`VectorBundle.of_coordChangeL` with the same coordinate changes to show that it is a vector
+bundle. -/
+def FiberPrebundle.ofCoordChangeL (pretrivializationAt : B → Pretrivialization F (π F E))
+    (mem_base_pretrivializationAt : ∀ b, b ∈ (pretrivializationAt b).baseSet)
+    (coordChange : B → B → B → F →L[R] F)
+    (continuousOn_coordChange : ∀ b₀ b₁, ContinuousOn (coordChange b₀ b₁)
+      ((pretrivializationAt b₀).baseSet ∩ (pretrivializationAt b₁).baseSet))
+    (coordChange_apply : ∀ b₀ b₁,
+      ∀ b ∈ (pretrivializationAt b₀).baseSet ∩ (pretrivializationAt b₁).baseSet, ∀ v,
+        coordChange b₀ b₁ b v =
+          (pretrivializationAt b₁ ⟨b, (pretrivializationAt b₀).symm b v⟩).2)
+    (totalSpaceMk_isInducing : ∀ b, IsInducing (pretrivializationAt b ∘ .mk b)) :
+    FiberPrebundle F E where
+  pretrivializationAt := pretrivializationAt
+  mem_base_pretrivializationAt := mem_base_pretrivializationAt
+  continuous_trivChange b₀ b₁ := by
+    have : ContinuousOn (fun x : B × F ↦ coordChange b₁ b₀ x.1 x.2)
+        (((pretrivializationAt b₁).baseSet ∩ (pretrivializationAt b₀).baseSet) ×ˢ univ) :=
+      isBoundedBilinearMap_apply.continuous.comp_continuousOn
+        ((continuousOn_coordChange b₁ b₀).prodMap continuousOn_id)
+    rw [Pretrivialization.target_inter_preimage_symm_source_eq, inter_comm]
+    refine (continuousOn_fst.prodMk this).congr ?_
+    rintro ⟨b, v⟩ ⟨hb, -⟩
+    rw [Function.comp_apply, ← Pretrivialization.mk_symm _ hb.1]
+    exact Prod.ext (Pretrivialization.coe_fst' _ hb.2) (coordChange_apply b₁ b₀ b hb v).symm
+  totalSpaceMk_isInducing := totalSpaceMk_isInducing
+
+/-- A fiber bundle is a vector bundle if its preferred trivializations are linear in the fibers and
+the coordinate changes between them are given by functions `B → F →L[R] F` that are continuous in
+the operator norm topology. See also `FiberPrebundle.ofCoordChangeL`. -/
+theorem VectorBundle.of_coordChangeL [FiberBundle F E]
+    (isLinear : ∀ b, (trivializationAt F E b).toPretrivialization.IsLinear R)
+    (coordChange : B → B → B → F →L[R] F)
+    (continuousOn_coordChange : ∀ b₀ b₁, ContinuousOn (coordChange b₀ b₁)
+      ((trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet))
+    (coordChange_apply : ∀ b₀ b₁,
+      ∀ b ∈ (trivializationAt F E b₀).baseSet ∩ (trivializationAt F E b₁).baseSet, ∀ v,
+        coordChange b₀ b₁ b v =
+          (trivializationAt F E b₁ ⟨b, (trivializationAt F E b₀).symm b v⟩).2) :
+    VectorBundle R F E := by
+  have h (b) : (trivializationAt F E b).IsLinear R := ⟨(isLinear b).linear⟩
+  refine ⟨h, fun b₀ b₁ ↦ (continuousOn_coordChange b₀ b₁).congr fun b hb ↦ ?_⟩
+  ext v
+  rw [coordChange_apply b₀ b₁ b hb v, ContinuousLinearEquiv.coe_coe,
+    Trivialization.coordChangeL_apply _ _ hb]
+
+end
+
+/-! ### Vector prebundle (deprecated) -/
+
+section
+
+variable [NontriviallyNormedField R] [∀ x, AddCommMonoid (E x)] [∀ x, Module R (E x)]
+  [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [∀ x, TopologicalSpace (E x)]
 
 /--
 This structure permits to define a vector bundle when trivializations are given as local
-equivalences but there is not yet a topology on the total space or the fibers.
+equivalences but there is not yet a topology on the total space.
 The total space is hence given a topology in such a way that there is a fiber bundle structure for
 which the partial equivalences are also open partial homeomorphisms and hence vector bundle
-trivializations. The topology on the fibers is induced from the one on the total space.
+trivializations.
 
-The field `exists_coordChange` is stated as an existential statement (instead of 3 separate
-fields). This makes it inconvenient to explicitly define a `coordChange` function when constructing
-a `VectorPrebundle`.
+This structure is deprecated. Since `FiberBundle` defines the topology on the total space, a
+`VectorPrebundle` carries the same information as a pair of instances `FiberBundle F E` and
+`VectorBundle R F E`. Use `FiberPrebundle.ofCoordChangeL` and `VectorBundle.of_coordChangeL` to
+construct them.
 -/
+@[deprecated "Use `FiberPrebundle.ofCoordChangeL` and `VectorBundle.of_coordChangeL` instead."
+  (since := "2026-12-27")]
 structure VectorPrebundle where
   pretrivializationAt : B → Pretrivialization F (π F E)
   pretrivialization_linear' : ∀ b : B, (pretrivializationAt b).IsLinear R
@@ -587,22 +651,28 @@ namespace VectorPrebundle
 
 variable {R E F}
 
+set_option linter.deprecated false
+
 /-- A randomly chosen coordinate change on a `VectorPrebundle`, given by
   the field `exists_coordChange`. -/
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 def coordChange (a : VectorPrebundle R F E) (b₀ b₁ b : B) : F →L[R] F :=
   Classical.choose (a.exists_coordChange b₀ b₁) b
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem continuousOn_coordChange (a : VectorPrebundle R F E) (b₀ b₁ : B) :
     ContinuousOn (a.coordChange b₀ b₁)
       ((a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) :=
   (Classical.choose_spec (a.exists_coordChange b₀ b₁)).1
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem coordChange_apply (a : VectorPrebundle R F E) {b₀ b₁ b : B}
     (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
     a.coordChange b₀ b₁ b v =
       (a.pretrivializationAt b₁ ⟨b, (a.pretrivializationAt b₀).symm b v⟩).2 :=
   (Classical.choose_spec (a.exists_coordChange b₀ b₁)).2 b hb v
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem mk_coordChange (a : VectorPrebundle R F E) {b₀ b₁ b : B}
     (hb : b ∈ (a.pretrivializationAt b₀).baseSet ∩ (a.pretrivializationAt b₁).baseSet) (v : F) :
     (b, a.coordChange b₀ b₁ b v) =
@@ -615,30 +685,24 @@ theorem mk_coordChange (a : VectorPrebundle R F E) {b₀ b₁ b : B}
   · exact a.coordChange_apply hb v
 
 /-- Natural identification of `VectorPrebundle` as a `FiberPrebundle`. -/
+@[deprecated "Use `FiberPrebundle.ofCoordChangeL` instead." (since := "2026-12-27")]
 def toFiberPrebundle (a : VectorPrebundle R F E) : FiberPrebundle F E :=
-  { a with
-    continuous_trivChange := fun b₀ b₁ ↦ by
-      have : ContinuousOn (fun x : B × F ↦ a.coordChange b₁ b₀ x.1 x.2)
-          (((a.pretrivializationAt b₁).baseSet ∩ (a.pretrivializationAt b₀).baseSet) ×ˢ univ) :=
-        isBoundedBilinearMap_apply.continuous.comp_continuousOn
-          ((a.continuousOn_coordChange b₁ b₀).prodMap continuousOn_id)
-      rw [Pretrivialization.target_inter_preimage_symm_source_eq, inter_comm]
-      refine (continuousOn_fst.prodMk this).congr ?_
-      rintro ⟨b, f⟩ ⟨hb, -⟩
-      dsimp only [Function.comp_def, Prod.map]
-      rw [a.mk_coordChange hb, Pretrivialization.mk_symm _ hb.1] }
+  .ofCoordChangeL a.pretrivializationAt a.mem_base_pretrivializationAt a.coordChange
+    a.continuousOn_coordChange (fun _ _ _ hb ↦ a.coordChange_apply hb) a.totalSpaceMk_isInducing
 
 /-- Topology on the total space that will make the prebundle into a bundle. -/
-@[instance_reducible]
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27"), instance_reducible]
 def totalSpaceTopology (a : VectorPrebundle R F E) : TopologicalSpace (TotalSpace F E) :=
   a.toFiberPrebundle.totalSpaceTopology
 
 /-- Promotion from the `Pretrivialization` `a.pretrivializationAt b` of a `VectorPrebundle`
 to a `Trivialization`. -/
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 protected def trivializationAt (a : VectorPrebundle R F E) (b : B) :
     @Trivialization B F _ _ _ a.totalSpaceTopology (π F E) :=
   a.toFiberPrebundle.trivializationAt b
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem linear_trivializationAt (a : VectorPrebundle R F E) (b : B) :
     letI := a.totalSpaceTopology
     (a.trivializationAt b).IsLinear R :=
@@ -677,47 +741,35 @@ theorem linear_trivializationOfMemPretrivializationAtlas (a : VectorPrebundle R 
 
 variable (a : VectorPrebundle R F E)
 
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27")]
 theorem mem_trivialization_at_source (b : B) (x : E b) :
     ⟨b, x⟩ ∈ (a.pretrivializationAt b).source :=
   a.toFiberPrebundle.mem_pretrivializationAt_source b x
 
-@[simp]
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27"), simp]
 theorem totalSpaceMk_preimage_source (b : B) :
     .mk b ⁻¹' (a.pretrivializationAt b).source = univ :=
   a.toFiberPrebundle.totalSpaceMk_preimage_source b
 
-@[continuity]
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27"), continuity]
 theorem continuous_totalSpaceMk (b : B) :
     Continuous[_, a.totalSpaceTopology] (.mk b) :=
   a.toFiberPrebundle.continuous_totalSpaceMk b
 
 /-- Make a `FiberBundle` from a `VectorPrebundle`; auxiliary construction for
 `VectorPrebundle.toVectorBundle`. -/
-@[instance_reducible]
+@[deprecated "`VectorPrebundle` is deprecated." (since := "2026-12-27"), instance_reducible]
 def toFiberBundle : FiberBundle F E :=
   a.toFiberPrebundle.toFiberBundle
 
-set_option backward.isDefEq.respectTransparency false in
-/-- Make a `VectorBundle` from a `VectorPrebundle`.  Concretely this means
-that, given a `VectorPrebundle` structure for a sigma-type `E` -- which consists of a
-number of "pretrivializations" identifying parts of `E` with product spaces `U × F` -- one
-establishes that for the topology constructed on the sigma-type using
-`VectorPrebundle.totalSpaceTopology`, these "pretrivializations" are actually
-"trivializations" (i.e., homeomorphisms with respect to the constructed topology). -/
+/-- Make a `VectorBundle` from a `VectorPrebundle`. -/
+@[deprecated "Use `VectorBundle.of_coordChangeL` instead." (since := "2026-12-27")]
 theorem toVectorBundle :
     letI := a.toFiberBundle
     VectorBundle R F E :=
   letI := a.toFiberBundle
-  { trivialization_linear' := a.linear_trivializationAt
-    continuousOn_coordChange' b₀ b₁ := by
-      refine (a.continuousOn_coordChange b₀ b₁).congr fun b hb ↦ ?_
-      ext v
-      have h₁ := a.linear_trivializationAt b₀
-      have h₂ := a.linear_trivializationAt b₁
-      rw [VectorPrebundle.trivializationAt] at h₁ h₂
-      rw [a.coordChange_apply hb v, ContinuousLinearEquiv.coe_coe,
-        Trivialization.coordChangeL_apply]
-      exacts [rfl, hb] }
+  .of_coordChangeL a.pretrivialization_linear' a.coordChange a.continuousOn_coordChange
+    fun _ _ _ hb ↦ a.coordChange_apply hb
 
 end VectorPrebundle
 
@@ -831,26 +883,6 @@ theorem localPretriv_coordChange (i j : ι) {b : B} (hb : b ∈ Z.baseSet i ∩ 
 
 instance localPretriv.isLinear (i : ι) : (Z.localPretriv i).IsLinear R where
   linear b _ := (Z.coordChange (Z.indexAt b) i b : F →ₗ[R] F).isLinear
-
-/-- The vector prebundle defined by a vector bundle core. Its pretrivialization at `b` is
-`Z.localPretriv (Z.indexAt b)`. -/
-def toVectorPrebundle : VectorPrebundle R F Z.Fiber where
-  pretrivializationAt b := Z.localPretriv (Z.indexAt b)
-  pretrivialization_linear' _ := inferInstance
-  mem_base_pretrivializationAt := Z.mem_baseSet_at
-  exists_coordChange b₀ b₁ :=
-    ⟨Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁), Z.continuousOn_coordChange _ _,
-      fun _ hb v ↦ (Z.localPretriv_coordChange _ _ hb v).symm⟩
-  totalSpaceMk_isInducing := Z.toFiberBundleCore.toFiberPrebundle.totalSpaceMk_isInducing
-
-@[simp]
-theorem toVectorPrebundle_pretrivializationAt (b : B) :
-    Z.toVectorPrebundle.pretrivializationAt b = Z.localPretriv (Z.indexAt b) :=
-  rfl
-
-theorem toVectorPrebundle_toFiberPrebundle :
-    Z.toVectorPrebundle.toFiberPrebundle = Z.toFiberBundleCore.toFiberPrebundle :=
-  rfl
 
 /-- The projection from the total space of a fiber bundle core, on its base. -/
 @[reducible, simp, mfld_simps]
@@ -966,7 +998,10 @@ theorem mem_localTrivAt_baseSet : b ∈ (Z.localTrivAt b).baseSet :=
 protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
 
 instance vectorBundle : VectorBundle R F Z.Fiber :=
-  Z.toVectorPrebundle.toVectorBundle
+  .of_coordChangeL (fun b ↦ localPretriv.isLinear Z (Z.indexAt b))
+    (fun b₀ b₁ ↦ Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁))
+    (fun _ _ ↦ Z.continuousOn_coordChange _ _)
+    fun _ _ _ hb v ↦ (Z.localPretriv_coordChange _ _ hb v).symm
 
 /-- The projection on the base of a vector bundle created from core is continuous -/
 @[continuity]

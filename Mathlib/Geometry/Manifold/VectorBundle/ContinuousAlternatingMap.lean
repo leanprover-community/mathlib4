@@ -121,6 +121,9 @@ end
 variable [CharZero 𝕜] [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [ContMDiffVectorBundle n F₁ E₁ IB] [ContMDiffVectorBundle n F₂ E₂ IB]
 
+set_option linter.deprecated false in
+@[deprecated "Use `ContMDiffVectorBundle.continuousAlternatingMap` instead."
+  (since := "2026-12-27")]
 instance Bundle.ContinuousAlternatingMap.vectorPrebundle.isContMDiff :
     (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
@@ -131,7 +134,9 @@ instance Bundle.ContinuousAlternatingMap.vectorPrebundle.isContMDiff :
 
 instance ContMDiffVectorBundle.continuousAlternatingMap :
     ContMDiffVectorBundle n (F₁ [⋀^ι]→L[𝕜] F₂) ((fun (b : B) ↦ E₁ b [⋀^ι]→L[𝕜] E₂ b)) IB :=
-  (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).contMDiffVectorBundle IB
+  .of_coordChangeL (fun _ _ ↦ continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _)
+    contMDiffOn_continuousAlternatingMapCoordChange
+    fun _ _ ↦ continuousAlternatingMapCoordChange_apply
 
 end
 
