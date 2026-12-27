@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -14,7 +14,7 @@ public import Mathlib.CategoryTheory.Limits.Indization.IndObject
 We provide the instance `LocallySmall.{v} (FullSubcategory (IsIndObject (C := C)))`, which will
 serve as the basis for our definition of the category of Ind-objects.
 
-## Future work
+## TODO
 
 The equivalence established here serves as the basis for a well-known calculation of hom-sets of
 ind-objects as a limit of a colimit.
@@ -67,7 +67,7 @@ theorem colimitYonedaHomEquiv_π_apply (η : colimit (F ⋙ yoneda) ⟶ G) (i : 
   refine Eq.trans (dsimp% this _) ?_
   rw [HasLimit.isoOfNatIso_hom_π_apply]
   dsimp
-  erw [colimitYonedaHomIsoLimitOp_π_apply]
+  rw [colimitYonedaHomIsoLimitOp_π_apply]
 
 instance : Small.{v} (colimit (F ⋙ yoneda) ⟶ G) where
   equiv_small := ⟨_, ⟨colimitYonedaHomEquiv F G⟩⟩
@@ -76,8 +76,8 @@ end
 
 instance : LocallySmall.{v} (ObjectProperty.FullSubcategory (IsIndObject (C := C))) where
   hom_small X Y := by
-    obtain ⟨⟨P⟩⟩ := X.2
-    obtain ⟨⟨Q⟩⟩ := Y.2
+    obtain ⟨⟨P⟩⟩ := X.property
+    obtain ⟨⟨Q⟩⟩ := Y.property
     let e₁ := IsColimit.coconePointUniqueUpToIso (P.isColimit) (colimit.isColimit _)
     let e₂ := IsColimit.coconePointUniqueUpToIso (Q.isColimit) (colimit.isColimit _)
     let e₃ := Iso.homCongr e₁ e₂

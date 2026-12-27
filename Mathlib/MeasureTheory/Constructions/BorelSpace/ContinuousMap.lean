@@ -35,7 +35,7 @@ means that a function `g : Z → C(X, Y)` is measurable if and only if, for all 
 
 ## References
 
-* <https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr>
+* {url}`https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr`
 
 ## Tags
 
@@ -73,7 +73,7 @@ namespace ContinuousMap
 /-- The sigma-algebra over `C(X, Y)` is the coarsest that makes the maps `f ↦ f x` measurable
 for all `x : X`.
 
-The proof follows the one presented on <https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr>. -/
+The proof follows the one presented on {url}`https://math.stackexchange.com/questions/4789531/when-does-the-borel-sigma-algebra-of-compact-convergence-coincide-with-the-pr`. -/
 theorem borel_eq_iSup_comap_eval :
     borel C(X, Y) = ⨆ x : X, (borel Y).comap fun f ↦ f x := by
   refine le_antisymm ?_ iSup_comap_le_borel
@@ -141,7 +141,7 @@ theorem borel_eq_iSup_comap_eval :
   -- so we are done.
   borelize Y
   refine .biInter cQ fun q hq ↦ .preimage measurableSet_closure (.le (le_iSup _ q) ?_)
-  rw [BorelSpace.measurable_eq (α := Y)]
+  rw [BorelSpace.measurable_eq (X := Y)]
   exact comap_measurable _
 
 variable [mY : MeasurableSpace Y] [BorelSpace Y]
@@ -167,13 +167,13 @@ variable (X Y) in
 /-- A measurable equivalence between `C(X, Y)` and `{f : X → Y // Continuous f}`. -/
 def continuousMapToFun : C(X, Y) ≃ᵐ {f : X → Y // Continuous f} where
   toFun f := ⟨f, f.continuous⟩
-  invFun f := ⟨f.1, f.2⟩
+  invFun f := ⟨f.val, f.property⟩
   left_inv f := rfl
   right_inv f := rfl
   measurable_toFun :=
     .subtype_mk (.of_eval fun _ ↦ (continuous_eval_const _).measurable)
   measurable_invFun :=
-    ContinuousMap.measurable_iff_eval.2 fun x ↦ by simpa using measurable_subtype_coe.eval
+    ContinuousMap.measurable_iff_eval.2 fun x ↦ by simpa using measurable_subtypeVal.eval
 
 @[simp]
 lemma continuousMapToFun_apply (f : C(X, Y)) :
@@ -181,12 +181,12 @@ lemma continuousMapToFun_apply (f : C(X, Y)) :
 
 @[simp]
 lemma symm_continuousMapToFun_apply (f : {g : X → Y // Continuous g}) :
-    (continuousMapToFun X Y).symm f = ⟨f.1, f.2⟩ := rfl
+    (continuousMapToFun X Y).symm f = ⟨f.val, f.property⟩ := rfl
 
 lemma continuousMapToFun_apply_apply (f : C(X, Y)) (x : X) :
-    (continuousMapToFun X Y f).1 x = f x := rfl
+    (continuousMapToFun X Y f).val x = f x := rfl
 
 lemma symm_continuousMapToFun_apply_apply (f : {g : X → Y // Continuous g}) (x : X) :
-    (continuousMapToFun X Y).symm f x = f.1 x := rfl
+    (continuousMapToFun X Y).symm f x = f.val x := rfl
 
 end MeasurableEquiv

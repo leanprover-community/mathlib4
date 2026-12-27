@@ -6,11 +6,9 @@ Authors: Simon Hudon, Patrick Massot, Eric Wieser
 module
 
 public import Mathlib.Algebra.Notation.Defs
-public import Mathlib.Logic.Function.Defs
 public import Mathlib.Tactic.Push.Attr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
+import Mathlib.Logic.Function.Defs
 
 /-!
 # Notation for algebraic operators on pi types

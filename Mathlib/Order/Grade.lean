@@ -33,10 +33,11 @@ Visually, `grade ℕ a` is the height of `a` in the Hasse diagram of `α`.
 ## How to grade your order
 
 Here are the translations between common references and our `GradeOrder`:
-* [Stanley][stanley2012] defines a graded order of rank `n` as an order where all maximal chains
-  have "length" `n` (so the number of elements of a chain is `n + 1`). This corresponds to
-  `GradeBoundedOrder (Fin (n + 1)) α`.
-* [Engel][engel1997]'s ranked orders are somewhere between `GradeOrder ℕ α` and
+
+* {cite "stanley2012"}[Stanley 2012] defines a graded order of rank `n` as an order where all
+  maximal chains have "length" `n` (so the number of elements of a chain is `n + 1`). This
+  corresponds to `GradeBoundedOrder (Fin (n + 1)) α`.
+* The ranked orders of {cite "engel1997"}[Engel 1997] are somewhere between `GradeOrder ℕ α` and
   `GradeMinOrder ℕ α`, in that he requires `∃ a, IsMin a ∧ grade ℕ a = 0` rather than
   `∀ a, IsMin a → grade ℕ a = 0`. He defines a graded order as an order where all minimal elements
   have grade `0` and all maximal elements have the same grade. This is roughly a less bundled
@@ -52,8 +53,8 @@ Instead, we define graded orders by their grade function, without talking about 
 
 ## References
 
-* [Konrad Engel, *Sperner Theory*][engel1997]
-* [Richard Stanley, *Enumerative Combinatorics*][stanley2012]
+* {cite "engel1997"}[K. Engel, _Sperner Theory_]
+* {cite "stanley2012"}[R. P. Stanley, _Enumerative Combinatorics_]
 -/
 
 @[expose] public section
@@ -178,11 +179,23 @@ end Preorder
 -- grading
 section PartialOrder
 
-variable [PartialOrder 𝕆] [Preorder α]
+variable [PartialOrder 𝕆]
 
 @[to_dual (attr := simp)]
-theorem grade_bot [OrderBot 𝕆] [OrderBot α] [GradeMinOrder 𝕆 α] : grade 𝕆 (⊥ : α) = ⊥ :=
+theorem grade_bot [OrderBot 𝕆] [Preorder α] [OrderBot α] [GradeMinOrder 𝕆 α] :
+    grade 𝕆 (⊥ : α) = ⊥ :=
   (isMin_bot.grade _).eq_bot
+
+@[to_dual (attr := simp)]
+theorem grade_eq_bot_iff [OrderBot 𝕆] [PartialOrder α] [OrderBot α] [GradeMinOrder 𝕆 α] {a : α} :
+    grade 𝕆 a = ⊥ ↔ a = ⊥ := by
+  simpa using isMin_grade_iff (𝕆 := 𝕆) (a := a)
+
+@[to_additive (attr := simp)]
+theorem grade_eq_one_iff [One 𝕆] [IsBotOneClass 𝕆] [PartialOrder α] [OrderBot α] [GradeMinOrder 𝕆 α]
+    {a : α} : grade 𝕆 a = 1 ↔ a = ⊥ :=
+  let := IsBotOneClass.toOrderBot 𝕆
+  grade_eq_bot_iff
 
 end PartialOrder
 
@@ -358,14 +371,14 @@ lemma isMin_coe : IsMin (a : α) ↔ IsMin a where
 variable [Preorder 𝕆]
 
 instance [GradeOrder 𝕆 α] (s : Flag α) : GradeOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) fun _ _ ↦ coe_covBy_coe.2
+  .liftRight _ (Subtype.val_strictMono _) fun _ _ ↦ coe_covBy_coe.2
 
 @[to_dual]
 instance [GradeMinOrder 𝕆 α] (s : Flag α) : GradeMinOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) (fun _ _ ↦ coe_covBy_coe.2) fun _ ↦ isMin_coe.2
+  .liftRight _ (Subtype.val_strictMono _) (fun _ _ ↦ coe_covBy_coe.2) fun _ ↦ isMin_coe.2
 
 instance [GradeBoundedOrder 𝕆 α] (s : Flag α) : GradeBoundedOrder 𝕆 s :=
-  .liftRight _ (Subtype.strictMono_coe _) (fun _ _ ↦ coe_covBy_coe.2) (fun _ ↦ isMin_coe.2)
+  .liftRight _ (Subtype.val_strictMono _) (fun _ _ ↦ coe_covBy_coe.2) (fun _ ↦ isMin_coe.2)
     fun _ ↦ isMax_coe.2
 
 @[simp, norm_cast] lemma grade_coe [GradeOrder 𝕆 α] (a : s) : grade 𝕆 (a : α) = grade 𝕆 a := rfl

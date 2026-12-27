@@ -43,9 +43,11 @@ variable [LieAlgebra R L] [LieModule R L M]
 abbrev LieIdeal :=
   LieSubmodule R L L
 
+@[membership .]
 theorem lie_mem_right (I : LieIdeal R L) (x y : L) (h : y ∈ I) : ⁅x, y⁆ ∈ I :=
   I.lie_mem h
 
+@[membership .]
 theorem lie_mem_left (I : LieIdeal R L) (x y : L) (h : x ∈ I) : ⁅x, y⁆ ∈ I := by
   rw [← lie_skew, ← neg_lie]; apply lie_mem_right; assumption
 
@@ -144,18 +146,22 @@ variable (I I₂ : LieIdeal R L) (J : LieIdeal R L')
 theorem top_toLieSubalgebra : ((⊤ : LieIdeal R L) : LieSubalgebra R L) = ⊤ :=
   rfl
 
-/-- A morphism of Lie algebras `f : L → L'` pushes forward Lie ideals of `L` to Lie ideals of `L'`.
+/--
+A morphism of Lie algebras `f : L → L'` pushes forward Lie ideals of `L` to Lie ideals of `L'`.
 
 Note that unlike `LieSubmodule.map`, we must take the `lieSpan` of the image. Mathematically
 this is because although `f` makes `L'` into a Lie module over `L`, in general the `L` submodules of
-`L'` are not the same as the ideals of `L'`. -/
+`L'` are not the same as the ideals of `L'`.
+-/
 def map : LieIdeal R L' :=
   LieSubmodule.lieSpan R L' <| (I : Submodule R L).map (f : L →ₗ[R] L')
 
-/-- A morphism of Lie algebras `f : L → L'` pulls back Lie ideals of `L'` to Lie ideals of `L`.
+/--
+A morphism of Lie algebras `f : L → L'` pulls back Lie ideals of `L'` to Lie ideals of `L`.
 
 Note that `f` makes `L'` into a Lie module over `L` (turning `f` into a morphism of Lie modules)
-and so this is a special case of `LieSubmodule.comap` but we do not exploit this fact. -/
+and so this is a special case of `LieSubmodule.comap` but we do not exploit this fact.
+-/
 def comap : LieIdeal R L :=
   { (J : Submodule R L').comap (f : L →ₗ[R] L') with
     lie_mem := fun {x y} h ↦ by
@@ -216,7 +222,7 @@ lemma map_id : map LieHom.id I = I := by
 lemma map_equiv_eq_comap_symm : map e.toLieHom I = comap e.symm.toLieHom I := by
   apply le_antisymm
   · simp [map_le, Set.subset_def]
-  simp_rw [IsConcreteLE.le_iff, mem_comap, LieEquiv.coe_coe]
+  simp_rw [le_iff_mem_imp_mem, mem_comap, LieEquiv.coe_coe]
   intro x hx
   simpa using mem_map (f := e.toLieHom) hx
 
@@ -268,12 +274,14 @@ theorem map_of_image (h : f '' I = J) : I.map f = J := by
     erw [h]
   · rw [← SetLike.coe_subset_coe, ← h]; exact LieSubmodule.subset_lieSpan
 
-/-- Note that this is not a special case of `LieSubmodule.subsingleton_of_bot`. Indeed, given
+/--
+Note that this is not a special case of `LieSubmodule.subsingleton_of_bot`. Indeed, given
 `I : LieIdeal R L`, in general the two lattices `LieIdeal R I` and `LieSubmodule R L I` are
 different (though the latter does naturally inject into the former).
 
 In other words, in general, ideals of `I`, regarded as a Lie algebra in its own right, are not the
-same as ideals of `L` contained in `I`. -/
+same as ideals of `L` contained in `I`.
+-/
 instance subsingleton_of_bot : Subsingleton (LieIdeal R (⊥ : LieIdeal R L)) := by
   apply subsingleton_of_bot_eq_top
   subsingleton
@@ -464,7 +472,7 @@ theorem coe_inclusion {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) (x : I₁) 
   rfl
 
 theorem inclusion_apply {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) (x : I₁) :
-    inclusion h x = ⟨x.1, h x.2⟩ :=
+    inclusion h x = ⟨x.val, h x.property⟩ :=
   rfl
 
 theorem inclusion_injective {I₁ I₂ : LieIdeal R L} (h : I₁ ≤ I₂) :

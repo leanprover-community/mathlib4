@@ -9,15 +9,14 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 public import Mathlib.RingTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Valuation.Discrete.RankOne
 
-
 /-!
 # Ramification theory for valuations
 
-- `A` is a Dedekind domain with field of fractions `K`.
-- `B` is a Dedekind domain with field of fractions `L`.
-- `L` is a field extension of `K`.
-- `v` is a height one prime ideal of `A`.
-- `w` is a height one prime ideal of `B` lying over `v`.
+* `A` is a Dedekind domain with field of fractions `K`.
+* `B` is a Dedekind domain with field of fractions `L`.
+* `L` is a field extension of `K`.
+* `v` is a height one prime ideal of `A`.
+* `w` is a height one prime ideal of `B` lying over `v`.
 
 This file establishes the relationship between the adic valuation on `K` associated to `v` and the
 adic valuation on `L` associated to `w`, in terms of the ramification index.
@@ -47,11 +46,7 @@ theorem intValuation_liesOver (x : A) :
   rw [intValuation_eq_exp_neg_multiplicity v hx, intValuation_eq_exp_neg_multiplicity w (by simpa),
     ← Set.image_singleton, ← Ideal.map_span, exp_neg, exp_neg, inv_pow, ← exp_nsmul,
     Int.nsmul_eq_mul, inv_inj, exp_inj, ← Nat.cast_mul, Nat.cast_inj]
-  refine multiplicity_eq_of_emultiplicity_eq_some ?_ |>.symm
-  replace hx : Ideal.span {x} ≠ ⊥ := by simp [hx]
-  rw [← Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot]
-  rw [emultiplicity_map_eq_ramificationIdx'_mul hx v.irreducible w.irreducible w.ne_bot,
-    Nat.cast_mul, (FiniteMultiplicity.of_prime_left v.prime hx).emultiplicity_eq_multiplicity]
+  exact (multiplicity_map_eq_ramificationIdx_mul v.asIdeal w.asIdeal w.ne_bot (Ideal.span {x})).symm
 
 theorem valuation_liesOver (x : K) :
     v.valuation K x ^ w.asIdeal.ramificationIdx A =
@@ -84,12 +79,12 @@ theorem uniformContinuous_algebraMap_liesOver :
   let e := w.asIdeal.ramificationIdx A
   -- push `γL` to `ℤᵐ⁰`
   let σL := WithVal.valueGroupOrderIso₀ (w.valuation L)
-  let σw := valueGroup₀_equiv_withZeroMulInt (w.valuation L)
+  let σw := valueGroup₀EquivWithZeroMulInt (w.valuation L)
   let σwV := ValuativeRel.ValueGroupWithZero.orderMonoidIso (WithVal.valuation (w.valuation L))
   let m : ℤᵐ⁰ := σw (σL (σwV γL))
   -- `ℤᵐ⁰` values in `K` exponentiate by `e` in `L` so take the `e`th root and pull back to `γK`
   let σvV := ValuativeRel.ValueGroupWithZero.orderMonoidIso (WithVal.valuation (v.valuation K))
-  let σv := valueGroup₀_equiv_withZeroMulInt (v.valuation K)
+  let σv := valueGroup₀EquivWithZeroMulInt (v.valuation K)
   let σK := WithVal.valueGroupOrderIso₀ (v.valuation K)
   let γK := σvV.symm (σK.symm (σv.symm (exp (m.log / e))))
   have hγK : γK ≠ 0 := by simp [γK, EmbeddingLike.map_eq_zero_iff (f := σK.symm)]
@@ -100,12 +95,12 @@ theorem uniformContinuous_algebraMap_liesOver :
   rw [σvV.lt_symm_apply, σK.lt_symm_apply, σv.lt_symm_apply,
     ValuativeRel.ValueGroupWithZero.orderMonoidIso_valuation_eq_restrict₀,
     ← Valuation.restrict_def, WithVal.valueGroupOrderIso₀_restrict,
-    valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective (v.valuation_surjective K),
+    valueGroup₀EquivWithZeroMulInt_restrict_apply_of_surjective (v.valuation_surjective K),
     ← log_lt_log (by simp_all) (by simp)] at hx
   rw [← σwV.strictMono.lt_iff_lt, ← σL.strictMono.lt_iff_lt,
     ValuativeRel.ValueGroupWithZero.orderMonoidIso_valuation_eq_restrict₀, ← Valuation.restrict_def,
     WithVal.valueGroupOrderIso₀_restrict, ← σw.strictMono.lt_iff_lt,
-    valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective (w.valuation_surjective L),
+    valueGroup₀EquivWithZeroMulInt_restrict_apply_of_surjective (w.valuation_surjective L),
     WithVal.algebraMap_left_apply, WithVal.algebraMap_right_apply, ← valuation_liesOver L v,
     ← log_lt_log (by simp_all) (by simp [EmbeddingLike.map_eq_zero_iff (f := σwV)]), log_pow,
     nsmul_eq_mul, mul_comm]

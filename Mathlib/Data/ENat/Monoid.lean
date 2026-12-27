@@ -77,10 +77,6 @@ lemma toNatHom_apply (n : ℕ) : toNatHom n = toNat n := rfl
   · rename_i a; cases a <;> simp
   · simp only [toNat_natCast]; rw [← natCast_mul, toNat_natCast]
 
-@[deprecated add_pos_of_right +typeChanged (since := "2026-05-25")]
-lemma add_one_pos : 0 < n + 1 :=
-  add_pos_of_right zero_lt_one n
-
 lemma natCast_lt_succ {n : ℕ} :
     (n : ℕ∞) < (n : ℕ∞) + 1 := by
   rw [← Nat.cast_one, ← Nat.cast_add, natCast_lt_natCast]
@@ -123,10 +119,8 @@ lemma mul_le_mul_left_iff {x y : ℕ∞} (ha : a ≠ 0) (h_top : a ≠ ⊤) : a 
 lemma mul_le_mul_right_iff {x y : ℕ∞} (ha : a ≠ 0) (h_top : a ≠ ⊤) : x * a ≤ y * a ↔ x ≤ y :=
   (ENat.mul_left_strictMono ha h_top).le_iff_le
 
-@[gcongr]
-lemma mul_le_mul_of_le_right {x y : ℕ∞} (hxy : x ≤ y) (ha : a ≠ 0) (h_top : a ≠ ⊤) :
-    x * a ≤ y * a := by
-  simpa [ha, h_top]
+@[deprecated (since := "2026-11-04")]
+alias mul_le_mul_of_le_right := mul_le_mul_left
 
 lemma self_le_mul_right (a : ℕ∞) (hc : c ≠ 0) : a ≤ a * c := by
   have hc' : 1 ≤ c := by
@@ -175,9 +169,10 @@ lemma add_one_natCast_le_withTop_of_lt {m : ℕ} {n : WithTop ℕ∞} (h : m < n
   | (⊤ : ℕ∞) => simp
   | (n : ℕ) =>
     norm_cast
-    simp only [natCast_ne_top]
+    simp
 
-@[simp] lemma natCast_ne_coe_top (n : ℕ) : (n : WithTop ℕ∞) ≠ (⊤ : ℕ∞) := nofun
+@[deprecated "simp can prove this" (since := "2026-12-12")]
+lemma natCast_ne_coe_top (n : ℕ) : (n : WithTop ℕ∞) ≠ (⊤ : ℕ∞) := by simp
 
 lemma one_le_iff_ne_zero_withTop {n : WithTop ℕ∞} : 1 ≤ n ↔ n ≠ 0 :=
   ⟨fun h ↦ (zero_lt_one.trans_le h).ne',

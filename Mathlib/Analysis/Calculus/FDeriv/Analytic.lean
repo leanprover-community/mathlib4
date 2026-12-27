@@ -343,7 +343,7 @@ theorem HasFPowerSeriesWithinOnBall.hasSum_derivSeries_of_hasFDerivWithinAt
   have Z := (this.fderivWithin hu).hasSum h'y (by simpa [edist_zero_right] using! hy)
   have : fderivWithin 𝕜 (a ∘ f) (insert x s) (x + y) = a ∘L f' := by
     apply HasFDerivWithinAt.fderivWithin _ (hu _ h'y)
-    exact a.hasFDerivAt.comp_hasFDerivWithinAt (x + y) hf'
+    exact a.comp_hasFDerivWithinAt hf'
   rw [this] at Z
   convert! Z with n
   ext v
@@ -374,7 +374,7 @@ protected theorem AnalyticOn.fderivWithin (h : AnalyticOn 𝕜 f s) (hu : Unique
     AnalyticOn 𝕜 (fderivWithin 𝕜 f s) s := by
   intro x hx
   rcases h x hx with ⟨p, r, hr⟩
-  refine ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
+  exact ⟨p.derivSeries, r, hr.fderivWithin_of_mem_of_analyticOn h hu hx⟩
 
 /-- If a function is analytic on a set `s`, so are its successive Fréchet derivative within this
 set. Note that this theorem does not require completeness of the space. -/
@@ -769,7 +769,7 @@ theorem hasFTaylorSeriesUpTo_iteratedFDeriv :
     by_cases hke : k ∈ Set.range e
     · simp only [hke, ↓reduceDIte]
       split_ifs with hkf
-      · simp only [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke, Fin.cons_succ]
+      · simp [← Equiv.succ_embeddingFinSucc_fst_symm_apply e hkf hke]
       · obtain rfl : k = e 0 := by
           rcases hke with ⟨j, rfl⟩
           simpa using hkf
@@ -826,6 +826,19 @@ theorem derivSeries_apply_diag (n : ℕ) (x : E) :
 lemma derivSeries_coeff_one (p : FormalMultilinearSeries 𝕜 𝕜 F) (n : ℕ) :
     p.derivSeries.coeff n 1 = (n + 1) • p.coeff (n + 1) :=
   p.derivSeries_apply_diag _ _
+
+protected theorem hasDerivAt_sum [CompleteSpace F] (p : FormalMultilinearSeries 𝕜 𝕜 F) {x : 𝕜}
+    (h : ‖x‖ₑ < p.radius) :
+    HasDerivAt p.sum (∑' n, x ^ n • (n + 1) • p.coeff (n + 1)) x := by
+  have hs : Summable fun n ↦ x ^ n • p.derivSeries.coeff n := by
+    simpa using p.derivSeries.summable <|
+      Metric.eball_subset_eball p.radius_le_radius_derivSeries <| by simpa using h
+  simpa [FormalMultilinearSeries.sum, tsum_apply hs] using (p.hasFDerivAt_sum h).hasDerivAt
+
+protected theorem deriv_sum [CompleteSpace F] (p : FormalMultilinearSeries 𝕜 𝕜 F) {x : 𝕜}
+    (h : ‖x‖ₑ < p.radius) :
+    deriv p.sum x = ∑' n, x ^ n • (n + 1) • p.coeff (n + 1) :=
+  (p.hasDerivAt_sum h).deriv
 
 end FormalMultilinearSeries
 

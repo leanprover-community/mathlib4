@@ -5,11 +5,12 @@ Authors: Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 public import Mathlib.RingTheory.Algebraic.Defs
 public import Mathlib.RingTheory.Polynomial.Tower
 public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+
+import Mathlib.Algebra.Polynomial.Expand
 
 /-!
 # Algebraic elements and algebraic extensions
@@ -43,7 +44,7 @@ theorem IsAlgebraic.nontrivial {a : A} (h : IsAlgebraic R a) : Nontrivial R := b
 variable (R A)
 
 theorem Algebra.IsAlgebraic.nontrivial [alg : Algebra.IsAlgebraic R A] : Nontrivial R :=
-  (alg.1 0).nontrivial
+  (alg.isAlgebraic 0).nontrivial
 
 instance (priority := low) Algebra.transcendental_of_subsingleton [Subsingleton R] :
     Algebra.Transcendental R A :=
@@ -109,8 +110,8 @@ theorem transcendental_iff_injective {x : A} :
 /-- An element `x` is transcendental over `R` if and only if the kernel of the ring homomorphism
 `Polynomial.aeval x` is the zero ideal. This is similar to `algebraicIndependent_iff_ker_eq_bot`. -/
 theorem transcendental_iff_ker_eq_bot {x : A} :
-    Transcendental R x ↔ RingHom.ker (aeval (R := R) x) = ⊥ := by
-  rw [transcendental_iff_injective, RingHom.injective_iff_ker_eq_bot]
+    Transcendental R x ↔ (aeval (R := R) x).ker  = ⊥ := by
+  simp [transcendental_iff_injective, ← RingHom.injective_iff_ker_eq_bot]
 
 theorem Algebra.isAlgebraic_of_not_injective (h : ¬ Function.Injective (algebraMap R A)) :
     Algebra.IsAlgebraic R A where
@@ -174,8 +175,11 @@ theorem IsLocalization.isAlgebraic [Nontrivial R] (M : Submonoid R) [IsLocalizat
     obtain rfl | hx := eq_or_ne x 0
     · exact isAlgebraic_zero
     have ⟨⟨r, m⟩, h⟩ := surj M x
-    refine ⟨C m.1 * X - C r, fun eq ↦ hx ?_, by simpa [sub_eq_zero, mul_comm x] using h⟩
+    refine ⟨C m.val * X - C r, fun eq ↦ hx ?_, by simpa [sub_eq_zero, mul_comm x] using h⟩
     rwa [← eq_mk'_iff_mul_eq, show r = 0 by simpa using congr(($eq).coeff 0), mk'_zero] at h
+
+instance [Nontrivial R] [IsFractionRing R S] : Algebra.IsAlgebraic R S :=
+  IsLocalization.isAlgebraic S (nonZeroDivisors R)
 
 open IsScalarTower
 
@@ -206,8 +210,7 @@ variable [Algebra S B] {FRS FAB : Type*}
 
 section
 
-variable [FunLike FRS R S] [RingHomClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB) {a : A}
+variable (f : R →+* S) (g : A →+* B) {a : A}
 
 theorem IsAlgebraic.ringHom_of_comp_eq (halg : IsAlgebraic R a)
     (hf : Function.Injective f)
@@ -215,7 +218,6 @@ theorem IsAlgebraic.ringHom_of_comp_eq (halg : IsAlgebraic R a)
     IsAlgebraic S (g a) := by
   obtain ⟨p, h1, h2⟩ := halg
   refine ⟨p.map f, (Polynomial.map_ne_zero_iff hf).2 h1, ?_⟩
-  change aeval ((g : A →+* B) a) _ = 0
   rw [← map_aeval_eq_aeval_map h, h2, map_zero]
 
 theorem Transcendental.of_ringHom_of_comp_eq (H : Transcendental S (g a))
@@ -243,10 +245,8 @@ theorem IsAlgebraic.of_ringHom_of_comp_eq (halg : IsAlgebraic S (g a))
     (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
     IsAlgebraic R a := by
   obtain ⟨p, h1, h2⟩ := halg
-  obtain ⟨q, rfl⟩ := map_surjective (f : R →+* S) hf p
+  obtain ⟨q, rfl⟩ := map_surjective f hf p
   refine ⟨q, fun h' ↦ by simp [h'] at h1, hg ?_⟩
-  change aeval ((g : A →+* B) a) _ = 0 at h2
-  change (g : A →+* B) _ = _
   rw [map_zero, map_aeval_eq_aeval_map h, h2]
 
 theorem Transcendental.ringHom_of_comp_eq (H : Transcendental R a)
@@ -271,19 +271,18 @@ end
 
 section
 
-variable [EquivLike FRS R S] [RingEquivClass FRS R S] [FunLike FAB A B] [RingHomClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R ≃+* S) (g : A →+* B)
 
 theorem isAlgebraic_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) {a : A} :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) {a : A} :
     IsAlgebraic S (g a) ↔ IsAlgebraic R a :=
-  ⟨fun H ↦ H.of_ringHom_of_comp_eq f g (EquivLike.surjective f) hg h,
-    fun H ↦ H.ringHom_of_comp_eq f g (EquivLike.injective f) h⟩
+  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g (EquivLike.surjective f) hg h,
+    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g (EquivLike.injective f) h⟩
 
 theorem transcendental_ringHom_iff_of_comp_eq
     (hg : Function.Injective g)
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) {a : A} :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g (algebraMap R A)) {a : A} :
     Transcendental S (g a) ↔ Transcendental R a :=
   not_congr (isAlgebraic_ringHom_iff_of_comp_eq f g hg h)
 
@@ -291,17 +290,16 @@ end
 
 section
 
-variable [EquivLike FRS R S] [RingEquivClass FRS R S] [EquivLike FAB A B] [RingEquivClass FAB A B]
-  (f : FRS) (g : FAB)
+variable (f : R ≃+* S) (g : A ≃+* B)
 
 theorem Algebra.isAlgebraic_ringHom_iff_of_comp_eq
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
     Algebra.IsAlgebraic S B ↔ Algebra.IsAlgebraic R A :=
-  ⟨fun H ↦ H.of_ringHom_of_comp_eq f g (EquivLike.surjective f) (EquivLike.injective g) h,
-    fun H ↦ H.ringHom_of_comp_eq f g (EquivLike.injective f) (EquivLike.surjective g) h⟩
+  ⟨fun H ↦ H.of_ringHom_of_comp_eq f.toRingHom g.toRingHom f.surjective g.injective h,
+    fun H ↦ H.ringHom_of_comp_eq f.toRingHom g.toRingHom f.injective g.surjective h⟩
 
 theorem Algebra.transcendental_ringHom_iff_of_comp_eq
-    (h : RingHom.comp (algebraMap S B) f = RingHom.comp g (algebraMap R A)) :
+    (h : RingHom.comp (algebraMap S B) f.toRingHom = RingHom.comp g.toRingHom (algebraMap R A)) :
     Algebra.Transcendental S B ↔ Algebra.Transcendental R A := by
   simp_rw [Algebra.transcendental_iff_not_isAlgebraic,
     Algebra.isAlgebraic_ringHom_iff_of_comp_eq f g h]
@@ -336,17 +334,17 @@ theorem transcendental_algebraMap_iff {a : S} (h : Function.Injective (algebraMa
 namespace Subalgebra
 
 theorem isAlgebraic_iff_isAlgebraic_val {S : Subalgebra R A} {x : S} :
-    IsAlgebraic R x ↔ IsAlgebraic R x.1 :=
+    IsAlgebraic R x ↔ IsAlgebraic R x.val :=
   (isAlgebraic_algHom_iff S.val Subtype.val_injective).symm
 
 theorem transcendental_iff_transcendental_val {S : Subalgebra R A} {x : S} :
-    Transcendental R x ↔ Transcendental R x.1 :=
+    Transcendental R x ↔ Transcendental R x.val :=
   isAlgebraic_iff_isAlgebraic_val.not
 
 theorem isAlgebraic_of_isAlgebraic_bot {x : S} (halg : IsAlgebraic (⊥ : Subalgebra R S) x) :
     IsAlgebraic R x :=
   halg.of_ringHom_of_comp_eq (algebraMap R (⊥ : Subalgebra R S))
-    (RingHom.id S) (by rintro ⟨_, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id rfl
+    (RingHom.id S) (by rintro ⟨-, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id rfl
 
 theorem isAlgebraic_bot_iff (h : Function.Injective (algebraMap R S)) {x : S} :
     IsAlgebraic (⊥ : Subalgebra R S) x ↔ IsAlgebraic R x :=
@@ -357,7 +355,7 @@ variable (R S) in
 theorem algebra_isAlgebraic_of_algebra_isAlgebraic_bot_left
     [Algebra.IsAlgebraic (⊥ : Subalgebra R S) S] : Algebra.IsAlgebraic R S :=
   Algebra.IsAlgebraic.of_ringHom_of_comp_eq (algebraMap R (⊥ : Subalgebra R S))
-    (RingHom.id S) (by rintro ⟨_, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id (by ext; rfl)
+    (RingHom.id S) (by rintro ⟨-, r, rfl⟩; exact ⟨r, rfl⟩) Function.injective_id (by ext; rfl)
 
 theorem algebra_isAlgebraic_bot_left_iff (h : Function.Injective (algebraMap R S)) :
     Algebra.IsAlgebraic (⊥ : Subalgebra R S) S ↔ Algebra.IsAlgebraic R S := by
@@ -605,7 +603,7 @@ variable (S) {A : Type*} [CommRing S] [NoZeroDivisors S] [Algebra R S]
 open Function (Injective) in
 theorem injective_tower_top (inj : Injective (algebraMap R A)) : Injective (algebraMap S A) := by
   refine (injective_iff_map_eq_zero _).mpr fun s eq ↦ of_not_not fun ne ↦ ?_
-  have ⟨r, ne, dvd⟩ := (alg.1 s).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero ne)
+  have ⟨r, ne, dvd⟩ := (alg.isAlgebraic s).exists_ne_zero_dvd (mem_nonZeroDivisors_of_ne_zero ne)
   refine ne (inj <| map_zero (algebraMap R A) ▸ zero_dvd_iff.mp ?_)
   simp_rw [← eq, IsScalarTower.algebraMap_apply R S A, map_dvd (algebraMap S A) dvd]
 
@@ -645,7 +643,7 @@ theorem Subalgebra.inv_mem_of_root_of_coeff_zero_ne_zero {x : A} {p : K[X]}
     (aeval_eq : aeval x p = 0) (coeff_zero_ne : p.coeff 0 ≠ 0) : (x⁻¹ : L) ∈ A := by
   suffices (x⁻¹ : L) = (-p.coeff 0)⁻¹ • aeval x (divX p) by
     rw [this]
-    exact A.smul_mem (aeval x _).2 _
+    exact A.smul_mem (aeval x _).property _
   have : aeval (x : L) p = 0 := by rw [Subalgebra.aeval_coe, aeval_eq, Subalgebra.coe_zero]
   rw [inv_eq_of_root_of_coeff_zero_ne_zero this coeff_zero_ne, div_eq_inv_mul, Algebra.smul_def,
     aeval_coe, map_inv₀, map_neg, inv_neg, neg_mul]

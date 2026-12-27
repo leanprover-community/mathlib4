@@ -27,7 +27,6 @@ import Mathlib.Probability.Kernel.Composition.RadonNikodym
 
 public section
 
-
 open Set ProbabilityTheory
 open scoped ENNReal
 

@@ -30,12 +30,13 @@ For finsets `s` and `t`:
 For `α` a semigroup/monoid, `Finset α` is a semigroup/monoid.
 As an unfortunate side effect, this means that `n • s`, where `n : ℕ`, is ambiguous between
 pointwise scaling and repeated pointwise addition; the former has `(2 : ℕ) • {1, 2} = {2, 4}`, while
-the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See note [pointwise nat action].
+the latter has `(2 : ℕ) • {1, 2} = {2, 3, 4}`. See {library_note}`pointwise nat action`.
 
 ## Implementation notes
 
 We put all instances in the scope `Pointwise`, so that these instances are not available by
-default. Note that we do not mark them as reducible (as argued by note [reducible non-instances])
+default. Note that we do not mark them as reducible
+(as argued by {library_note}`reducible non-instances`)
 since we expect the scope to be open whenever the instances are actually used (and making the
 instances reducible changes the behavior of `simp`).
 
@@ -97,7 +98,7 @@ lemma smul_eq_empty : s • t = ∅ ↔ s = ∅ ∨ t = ∅ := image₂_eq_empty
 @[to_additive (attr := simp)]
 lemma smul_nonempty_iff : (s • t).Nonempty ↔ s.Nonempty ∧ t.Nonempty := image₂_nonempty_iff
 
-@[to_additive (attr := aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive]
 lemma Nonempty.smul : s.Nonempty → t.Nonempty → (s • t).Nonempty := .image₂
 
 @[to_additive] lemma Nonempty.of_smul_left : (s • t).Nonempty → s.Nonempty := .of_image₂_left
@@ -185,7 +186,7 @@ lemma smul_finset_eq_empty : a • s = ∅ ↔ s = ∅ := image_eq_empty
 @[to_additive (attr := simp)]
 lemma smul_finset_nonempty : (a • s).Nonempty ↔ s.Nonempty := image_nonempty
 
-@[to_additive (attr := aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive]
 lemma Nonempty.smul_finset (hs : s.Nonempty) : (a • s).Nonempty :=
   hs.image _
 
@@ -277,7 +278,7 @@ theorem sdiv_eq_empty : s /ₛ t = ∅ ↔ s = ∅ ∨ t = ∅ :=
 theorem sdiv_nonempty : (s /ₛ t : Finset α).Nonempty ↔ s.Nonempty ∧ t.Nonempty :=
   image₂_nonempty_iff
 
-@[to_additive (attr := aesop safe apply (rule_sets := [finsetNonempty]))]
+@[to_additive]
 theorem Nonempty.sdiv : s.Nonempty → t.Nonempty → (s /ₛ t : Finset α).Nonempty :=
   Nonempty.image₂
 

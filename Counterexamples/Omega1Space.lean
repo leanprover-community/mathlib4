@@ -17,11 +17,11 @@ public import Mathlib.Topology.Instances.Shrink
 # The space `ω₁`
 
 The space `ω₁` with the order topology, a source of many counterexamples in general topology.
-We follow [Munkres2000], where this space is denoted `S_Ω`.
+We follow {cite "Munkres2000"}[Munkres 2000], where this space is denoted `S_Ω`.
 
 ## References
 
-* [J. Munkres, *Topology*][Munkres2000]
+* {cite "Munkres2000"}[J. Munkres, _Topology_]
 -/
 
 @[expose] public section
@@ -43,12 +43,13 @@ instance : Nontrivial (Iic ω₁) :=
   nontrivial_of_ne ⊥ ⊤ (fun h => (Cardinal.isSuccLimit_omega _).bot_lt.ne (Subtype.ext_iff.mp h))
 
 instance : CompactSpace (Iic ω₁) :=
-  isCompact_iff_compactSpace.mp (by simp only [← Icc_bot, bot_eq_zero, isCompact_Icc])
+  isCompact_iff_compactSpace.mp (by simp [← Icc_bot, isCompact_Icc])
 
 private lemma exists_lt_notMem_of_disjoint {U V : Set (Iic ω₁)} (hV : V ∈ 𝓝 ⊤)
     (hUV : Disjoint U V) (x : Iio ω₁) : ∃ y, x < y ∧ inc y ∉ U := by
   obtain ⟨c, hc, hcV⟩ := nhds_top_basis.mem_iff.mp hV
-  obtain ⟨z, hz', hz⟩ := (Cardinal.isSuccLimit_omega 1).lt_iff_nonempty_Ioo.mp (max_lt x.2 hc)
+  obtain ⟨z, hz', hz⟩ :=
+    (Cardinal.isSuccLimit_omega 1).lt_iff_nonempty_Ioo.mp (max_lt x.property hc)
   have hcz : c < inc ⟨z, hz⟩ := Subtype.coe_lt_coe.mp ((le_max_right _ _).trans_lt hz')
   exact ⟨⟨z, hz⟩, Subtype.coe_lt_coe.mp ((le_max_left _ _).trans_lt hz'),
     disjoint_right.mp hUV (hcV hcz)⟩
@@ -64,16 +65,17 @@ theorem not_normalSpace_Iio_prod_Iic_omega_one :
   have hAB : Disjoint A B := by
     rw [disjoint_left]
     intro ⟨a, b⟩ (ha : inc a = b) (hb : b = ⊤)
-    exact absurd (Subtype.ext_iff.mp (ha.trans hb)) a.2.ne
+    exact absurd (Subtype.ext_iff.mp (ha.trans hb)) a.property.ne
   obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ := normal_separation hA hB hAB
   choose β hβ1 hβ2 using fun x => exists_lt_notMem_of_disjoint
     ((hV.preimage (.prodMk_right x)).mem_nhds (hBV rfl)) (hUV.preimage _) x
   let seq : ℕ → Iio ω₁ := Nat.rec ⟨0, (Cardinal.isSuccLimit_omega _).bot_lt⟩ fun _ ↦ β
-  have hmono : Monotone (fun n => (seq n).1) :=
+  have hmono : Monotone (fun n => (seq n).val) :=
     monotone_nat_of_le_succ fun n => (Subtype.coe_lt_coe.mpr (hβ1 (seq n))).le
-  have hbω₁ : ⨆ i, (seq i).1 < ω₁ := Ordinal.iSup_lt_omega_one fun n ↦ (seq n).2
-  have htf : Tendsto (fun n => (seq n).1) atTop (𝓝 (⨆ i, (seq i).1)) :=
-    tendsto_atTop_ciSup hmono ⟨ω₁, mem_upperBounds.mpr <| forall_mem_range.mpr fun n ↦ (seq n).2.le⟩
+  have hbω₁ : ⨆ i, (seq i).val < ω₁ := Ordinal.iSup_lt_omega_one fun n ↦ (seq n).property
+  have htf : Tendsto (fun n => (seq n).val) atTop (𝓝 (⨆ i, (seq i).val)) :=
+    tendsto_atTop_ciSup hmono
+      ⟨ω₁, mem_upperBounds.mpr <| forall_mem_range.mpr fun n ↦ (seq n).property.le⟩
   have htprod : Tendsto (fun n => ((seq n, inc (seq (n + 1))) : Iio ω₁ × Iic ω₁))
       atTop (𝓝 (⟨_, hbω₁⟩, inc ⟨_, hbω₁⟩)) :=
     (IsInducing.subtypeVal.tendsto_nhds_iff.mpr htf).prodMk_nhds
@@ -84,7 +86,7 @@ theorem not_normalSpace_Iio_prod_Iic_omega_one :
 
 /-!
 With this result, the counterexamples below can be proven for topological spaces X and Y in
-Type (u+1). We use Shrink to build versions of Iio.{1} ω₁ and Iic.{1} ω₁ in every universe
+Type (u+1). We use Shrink to build versions of `Iio.{1} ω₁` and `Iic.{1} ω₁` in every universe
 and make the results more general.
 -/
 

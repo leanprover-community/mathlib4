@@ -29,15 +29,17 @@ keep the possibility for the entropy to be infinite. Hence, the entropy takes va
 reals `[-∞, +∞]`. The consequence is that we use `ℕ∞`, `ℝ≥0∞` and `EReal` numbers.
 
 ## Main definitions
-- `IsDynCoverOf`: property that dynamical balls centered on a subset `s` cover a subset `F`.
-- `coverMincard`: minimal cardinality of a dynamical cover. Takes values in `ℕ∞`.
-- `coverEntropyInfEntourage`/`coverEntropyEntourage`: exponential growth of `coverMincard`.
+
+* `IsDynCoverOf`: property that dynamical balls centered on a subset `s` cover a subset `F`.
+* `coverMincard`: minimal cardinality of a dynamical cover. Takes values in `ℕ∞`.
+* `coverEntropyInfEntourage`/`coverEntropyEntourage`: exponential growth of `coverMincard`.
   The former is defined with a `liminf`, the later with a `limsup`. Take values in `EReal`.
-- `coverEntropyInf`/`coverEntropy`: supremum of `coverEntropyInfEntourage`/`coverEntropyEntourage`
+* `coverEntropyInf`/`coverEntropy`: supremum of `coverEntropyInfEntourage`/`coverEntropyEntourage`
   over all entourages (or limit as the entourages go to the diagonal). These are Bowen-Dinaburg's
   versions of the topological entropy with covers. Take values in `EReal`.
 
 ## Implementation notes
+
 There are two competing definitions of topological entropy in this file: one uses a `liminf`,
 the other a `limsup`. These two topological entropies are equal as soon as they are applied to an
 invariant subset by theorem `coverEntropyInf_eq_coverEntropy`. We choose the default definition
@@ -46,17 +48,20 @@ to be the definition using a `limsup`, and give it the simpler name `coverEntrop
 using only `coverEntropy`.
 
 ## Main results
-- `IsDynCoverOf.iterate_le_pow`: given a dynamical cover at time `n`, creates dynamical covers
+
+* `IsDynCoverOf.iterate_le_pow`: given a dynamical cover at time `n`, creates dynamical covers
   at all iterates `n * m` with controlled cardinality.
-- `IsDynCoverOf.coverEntropyEntourage_le_log_card_div`: upper bound on `coverEntropyEntourage`
+* `IsDynCoverOf.coverEntropyEntourage_le_log_card_div`: upper bound on `coverEntropyEntourage`
   given any dynamical cover.
-- `coverEntropyInf_eq_coverEntropy`: equality between the notions of topological entropy defined
+* `coverEntropyInf_eq_coverEntropy`: equality between the notions of topological entropy defined
   with a `liminf` and a `limsup`.
 
 ## Tags
+
 cover, entropy
 
 ## TODO
+
 Get versions of the topological entropy on (pseudo-e)metric spaces.
 -/
 
@@ -121,13 +126,13 @@ lemma IsDynCoverOf.iterate_le_pow (F_inv : MapsTo T F F) [U.IsSymm] (n : ℕ) {s
   rcases F.eq_empty_or_nonempty with rfl | F_nemp
   · exact ⟨∅, by simp⟩
   have _ : Nonempty X := F_nemp.nonempty
-  have s_nemp := h.nonempty F_nemp
+  have s_nemp : s.Nonempty := h.nonempty F_nemp
   obtain ⟨x, x_F⟩ := F_nemp
   rcases m.eq_zero_or_pos with rfl | m_pos
   · use {x}
     simp only [zero_mul, Finset.coe_singleton, Finset.card_singleton]
     exact ⟨isDynCoverOf_zero T F (U ○ U) (singleton_nonempty x),
-      one_le_pow_of_one_le' (Nat.one_le_of_lt (Finset.Nonempty.card_pos s_nemp)) n⟩
+      Nat.one_le_pow _ _ s_nemp.card_pos⟩
   -- The proof goes as follows. Given an orbit of length `(m * n)` starting from `y`, each of its
   -- iterates `y`, `T^[m] y`, `T^[m]^[2] y` ... is `(dynEntourage T U m)`-close to a point of `s`.
   -- Conversely, given a sequence `t 0`, `t 1`, `t 2` of points in `s`, we choose a point
@@ -165,8 +170,6 @@ lemma IsDynCoverOf.iterate_le_pow (F_inv : MapsTo T F F) [U.IsSymm] (n : ℕ) {s
     -- such that `y`, `T^[m] y`, `T^[m]^[2] y` ... is `(dynEntourage T U m)`-close to `t 0`, `t 1`,
     -- `t 2`... Then `dyncover t` is a point of `range dyncover` which satisfies the conclusion
     -- of the lemma.
-    rw [Finset.coe_nonempty] at s_nemp
-    have _ : Nonempty s := Finset.Nonempty.coe_sort s_nemp
     intro y y_F
     have key : ∀ k : Fin n,
         ∃ z : s, y ∈ T^[m * k] ⁻¹' (dynEntourage T U m).ball z := by
@@ -175,6 +178,7 @@ lemma IsDynCoverOf.iterate_le_pow (F_inv : MapsTo T F F) [U.IsSymm] (n : ℕ) {s
       simp only [Finset.mem_coe] at this
       obtain ⟨z, z_s, hz⟩ := this
       exact ⟨⟨z, z_s⟩, hz⟩
+    have : Nonempty s := s_nemp.coe_sort
     choose! t ht using key
     simp only [toFinset_range, Finset.coe_image, Finset.coe_univ, image_univ, mem_range,
       exists_exists_eq_and, sn]
@@ -189,7 +193,7 @@ lemma exists_isDynCoverOf_of_isCompact_uniformContinuous [UniformSpace X]
   obtain ⟨(V : SetRel X X), hV, hVsymm, hVU⟩ := symm_of_uniformity U_uni
   have uni_ite := dynEntourage_mem_uniformity h hV n
   let openCover x := (dynEntourage T V n).ball x
-  obtain ⟨s, _, s_cover⟩ := F_comp.elim_nhds_subcover openCover
+  obtain ⟨s, -, s_cover⟩ := F_comp.elim_nhds_subcover openCover
     fun x _ ↦ SetRel.ball_mem_nhds x uni_ite
   exact ⟨s, .of_entourage_subset hVU <| .of_subset_iUnion_ball <| by
     simpa only [openCover, Finset.mem_coe] using s_cover⟩
@@ -198,7 +202,7 @@ lemma exists_isDynCoverOf_of_isCompact_invariant [UniformSpace X]
     (F_comp : IsCompact F) (F_inv : MapsTo T F F) (U_uni : U ∈ 𝓤 X) (n : ℕ) :
     ∃ s : Finset X, IsDynCoverOf T F U n s := by
   obtain ⟨(V : SetRel X X), V_uni, V_symm, V_U⟩ := comp_symm_mem_uniformity_sets U_uni
-  obtain ⟨s, _, s_cover⟩ := F_comp.elim_nhds_subcover (V.ball ·)
+  obtain ⟨s, -, s_cover⟩ := F_comp.elim_nhds_subcover (V.ball ·)
     fun (x : X) _ ↦ SetRel.ball_mem_nhds x V_uni
   have : IsDynCoverOf T F V 1 s := .of_subset_iUnion_ball <| by simpa using s_cover
   obtain ⟨t, t_dyncover, t_card⟩ := this.iterate_le_pow F_inv n
@@ -255,13 +259,12 @@ lemma coverMincard_eq_zero_iff (T : X → X) (F : Set X) (U : SetRel X X) (n : �
 
 lemma one_le_coverMincard_iff (T : X → X) (F : Set X) (U : SetRel X X) (n : ℕ) :
     1 ≤ coverMincard T F U n ↔ F.Nonempty := by
-  rw [Order.one_le_iff_ne_zero, nonempty_iff_ne_empty, not_iff_not]
-  exact coverMincard_eq_zero_iff T F U n
+  simp [Order.one_le_iff_ne_zero, coverMincard_eq_zero_iff]
 
 lemma coverMincard_zero (T : X → X) (h : F.Nonempty) (U : SetRel X X) :
     coverMincard T F U 0 = 1 := by
   apply le_antisymm _ ((one_le_coverMincard_iff T F U 0).2 h)
-  obtain ⟨x, _⟩ := h
+  obtain ⟨x, -⟩ := h
   have := isDynCoverOf_zero T F U (singleton_nonempty x)
   rw [← Finset.coe_singleton] at this
   apply this.coverMincard_le_card.trans_eq
@@ -269,7 +272,7 @@ lemma coverMincard_zero (T : X → X) (h : F.Nonempty) (U : SetRel X X) :
 
 lemma coverMincard_univ (T : X → X) (h : F.Nonempty) (n : ℕ) : coverMincard T F univ n = 1 := by
   apply le_antisymm _ ((one_le_coverMincard_iff T F univ n).2 h)
-  obtain ⟨x, _⟩ := h
+  obtain ⟨x, -⟩ := h
   have := isDynCoverOf_univ T F n (singleton_nonempty x)
   rw [← Finset.coe_singleton] at this
   apply this.coverMincard_le_card.trans_eq

@@ -24,8 +24,7 @@ normed group
 
 @[expose] public section
 
-
-variable {𝓕 α ι E F G : Type*}
+variable {𝓕 α ι E F G X : Type*}
 
 open Filter Function Metric Bornology
 open ENNReal Filter NNReal Pointwise
@@ -97,22 +96,22 @@ theorem dist_mulIndicator (s t : Set α) (f : α → E) (x : α) :
   simp only [Set.mulIndicator, mul_ite, mul_one]
   split_ifs <;> simp
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add_le /-- *Triangle inequality* for the norm. -/]
 theorem norm_mul_le' (a b : E) : ‖a * b‖ ≤ ‖a‖ + ‖b‖ := by
   simpa [dist_eq_norm_inv_mul] using dist_triangle a⁻¹ 1 b
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add_le_of_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add_le_of_le /-- *Triangle inequality* for the norm. -/]
 theorem norm_mul_le_of_le' (h₁ : ‖a₁‖ ≤ r₁) (h₂ : ‖a₂‖ ≤ r₂) : ‖a₁ * a₂‖ ≤ r₁ + r₂ :=
   (norm_mul_le' a₁ a₂).trans <| add_le_add h₁ h₂
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add₃_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add₃_le /-- *Triangle inequality* for the norm. -/]
 lemma norm_mul₃_le' : ‖a * b * c‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ := norm_mul_le_of_le' (norm_mul_le' _ _) le_rfl
 
-/-- **Triangle inequality** for the norm. -/
-@[to_additive norm_add₄_le /-- **Triangle inequality** for the norm. -/]
+/-- *Triangle inequality* for the norm. -/
+@[to_additive norm_add₄_le /-- *Triangle inequality* for the norm. -/]
 lemma norm_mul₄_le' : ‖a * b * c * d‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ + ‖d‖ :=
   norm_mul_le_of_le' norm_mul₃_le' le_rfl
 
@@ -308,7 +307,7 @@ theorem mem_sphere_one_iff_norm : a ∈ sphere (1 : E) r ↔ ‖a‖ = r := by s
 
 @[to_additive (attr := simp) norm_eq_of_mem_sphere]
 theorem norm_eq_of_mem_sphere' (x : sphere (1 : E) r) : ‖(x : E)‖ = r :=
-  mem_sphere_one_iff_norm.mp x.2
+  mem_sphere_one_iff_norm.mp x.property
 
 @[to_additive]
 theorem ne_one_of_mem_sphere (hr : r ≠ 0) (x : sphere (1 : E) r) : (x : E) ≠ 1 :=
@@ -334,7 +333,7 @@ variable {E}
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_one {f : α → E} {l : Filter α} :
     Tendsto f l (𝓝 1) ↔ ∀ ε > 0, ∀ᶠ x in l, ‖f x‖ < ε :=
-  Metric.tendsto_nhds.trans <| by simp only [dist_one_right]
+  Metric.tendsto_nhds.trans <| by simp
 
 @[to_additive]
 theorem NormedGroup.tendsto_nhds_nhds {f : E → F} {x : E} {y : F} :
@@ -356,7 +355,7 @@ theorem NormedGroup.nhds_one_basis_norm_lt :
 @[to_additive]
 theorem NormedGroup.uniformity_basis_dist :
     (𝓤 E).HasBasis (fun ε : ℝ => 0 < ε) fun ε => { p : E × E | ‖p.fst⁻¹ * p.snd‖ < ε } := by
-  convert Metric.uniformity_basis_dist (α := E)
+  convert Metric.uniformity_basis_dist (X := E)
   simp [dist_eq_norm_inv_mul]
 
 open Finset
@@ -396,10 +395,6 @@ alias toReal_enorm' := toReal_eNorm'
 @[to_additive (attr := simp) ofReal_norm]
 lemma ofReal_norm' (x : E) : .ofReal ‖x‖ = ‖x‖ₑ := ENNReal.ofReal_eq_coe_nnreal _
 
-@[deprecated (since := "2026-05-25")] alias ofReal_norm_eq_enorm := ofReal_norm
-
-@[deprecated (since := "2026-05-25")] alias ofReal_norm_eq_enorm' := ofReal_norm'
-
 @[to_additive eNorm_eq_iff_norm_eq]
 theorem eNorm'_eq_iff_norm_eq {x : E} {y : F} : ‖x‖ₑ = ‖y‖ₑ ↔ ‖x‖ = ‖y‖ := by
   simp only [← ofReal_norm']
@@ -420,7 +415,7 @@ theorem eNorm'_le_iff_norm_le {x : E} {y : F} : ‖x‖ₑ ≤ ‖y‖ₑ ↔ �
 alias enorm'_le_iff_norm_le := eNorm'_le_iff_norm_le
 
 @[to_additive]
-theorem nnDist_eq_nnNorm_inv_mul (a b : E) : nndist a b = ‖a⁻¹ * b‖₊ :=
+theorem nnDist_eq_nnNorm_inv_mul (a b : E) : nnDist a b = ‖a⁻¹ * b‖₊ :=
   NNReal.eq <| dist_eq_norm_inv_mul _ _
 
 @[to_additive (attr := deprecated (since := "2026-10-31"))]
@@ -434,11 +429,14 @@ theorem nnNorm_inv' (a : E) : ‖a⁻¹‖₊ = ‖a‖₊ :=
 alias nnnorm_inv' := nnNorm_inv'
 
 @[to_additive (attr := simp)]
-theorem nndist_one_right (a : E) : nndist a 1 = ‖a‖₊ := by
+theorem nnDist_one_right (a : E) : nnDist a 1 = ‖a‖₊ := by
   simp [nnDist_eq_nnNorm_inv_mul]
 
+@[to_additive (attr := deprecated (since := "2026-11-07"))]
+alias nndist_one_right := nnDist_one_right
+
 @[to_additive (attr := simp)]
-lemma edist_one_right (a : E) : edist a 1 = ‖a‖ₑ := by simp [edist_nndist, nndist_one_right, eNorm]
+lemma edist_one_right (a : E) : edist a 1 = ‖a‖ₑ := by simp [eDist_nnDist, nnDist_one_right, eNorm]
 
 @[to_additive (attr := simp) nnNorm_zero]
 theorem nnNorm_one' : ‖(1 : E)‖₊ = 0 := NNReal.eq norm_one'
@@ -502,17 +500,23 @@ theorem nnNorm_units_zsmul {E : Type*} [SeminormedAddGroup E] (n : ℤˣ) (a : E
 @[deprecated (since := "2026-10-31")] alias nnnorm_units_zsmul := nnNorm_units_zsmul
 
 @[to_additive (attr := simp)]
-theorem nndist_one_left (a : E) : nndist 1 a = ‖a‖₊ := by simp [nnDist_eq_nnNorm_inv_mul]
+theorem nnDist_one_left (a : E) : nnDist 1 a = ‖a‖₊ := by simp [nnDist_eq_nnNorm_inv_mul]
+
+@[to_additive (attr := deprecated (since := "2026-11-07"))]
+alias nndist_one_left := nnDist_one_left
 
 @[to_additive (attr := simp)]
 theorem edist_one_left (a : E) : edist 1 a = ‖a‖₊ := by
-  rw [edist_nndist, nndist_one_left]
+  rw [eDist_nnDist, nnDist_one_left]
 
 open scoped symmDiff in
 @[to_additive]
-theorem nndist_mulIndicator (s t : Set α) (f : α → E) (x : α) :
-    nndist (s.mulIndicator f x) (t.mulIndicator f x) = ‖(s ∆ t).mulIndicator f x‖₊ :=
+theorem nnDist_mulIndicator (s t : Set α) (f : α → E) (x : α) :
+    nnDist (s.mulIndicator f x) (t.mulIndicator f x) = ‖(s ∆ t).mulIndicator f x‖₊ :=
   NNReal.eq <| dist_mulIndicator s t f x
+
+@[to_additive (attr := deprecated (since := "2026-11-07"))]
+alias nndist_mulIndicator := nnDist_mulIndicator
 
 @[to_additive]
 theorem nnNorm_div_le (a b : E) : ‖a / b‖₊ ≤ ‖a‖₊ + ‖b‖₊ :=
@@ -527,7 +531,7 @@ lemma eNorm_div_le : ‖a / b‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ := by
 @[to_additive (attr := deprecated (since := "2026-11-06"))] alias enorm_div_le := eNorm_div_le
 
 @[to_additive]
-theorem nnDist_nnNorm_nnNorm_le_nnNorm_inv_mul (a b : E) : nndist ‖a‖₊ ‖b‖₊ ≤ ‖a⁻¹ * b‖₊ :=
+theorem nnDist_nnNorm_nnNorm_le_nnNorm_inv_mul (a b : E) : nnDist ‖a‖₊ ‖b‖₊ ≤ ‖a⁻¹ * b‖₊ :=
   NNReal.coe_le_coe.1 <| dist_norm_norm_le_norm_inv_mul a b
 
 @[to_additive (attr := deprecated (since := "2026-10-31"))]
@@ -610,12 +614,12 @@ open scoped symmDiff in
 @[to_additive]
 theorem edist_mulIndicator (s t : Set α) (f : α → E) (x : α) :
     edist (s.mulIndicator f x) (t.mulIndicator f x) = ‖(s ∆ t).mulIndicator f x‖₊ := by
-  rw [edist_nndist, nndist_mulIndicator]
+  rw [eDist_nnDist, nnDist_mulIndicator]
 
 @[to_additive nontrivialTopology_iff_exists_nnNorm_ne_zero]
 theorem nontrivialTopology_iff_exists_nnNorm_ne_zero' :
     NontrivialTopology E ↔ ∃ x : E, ‖x‖₊ ≠ 0 := by
-  simp_rw [TopologicalSpace.nontrivial_iff_exists_not_inseparable, Metric.inseparable_iff_nndist,
+  simp_rw [TopologicalSpace.nontrivial_iff_exists_not_inseparable, Metric.inseparable_iff_nnDist,
     nnDist_eq_nnNorm_inv_mul]
   exact ⟨fun ⟨x, y, hxy⟩ => ⟨_, hxy⟩, fun ⟨x, hx⟩ => ⟨x, 1, by simpa using hx⟩⟩
 
@@ -738,33 +742,45 @@ section ESeminormedMonoid
 
 variable {E : Type*} [TopologicalSpace E] [ESeminormedMonoid E]
 
-@[to_additive eNorm_add_le]
-lemma eNorm_mul_le' (a b : E) : ‖a * b‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ := ESeminormedMonoid.eNorm_mul_le a b
+@[to_additive]
+lemma eNorm_mul_le (a b : E) : ‖a * b‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ := ESeminormedMonoid.eNorm_mul_le a b
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.eNorm_add_le]
+alias eNorm_mul_le' := eNorm_mul_le
 
 @[to_additive (attr := deprecated (since := "2026-11-06")) enorm_add_le]
-alias enorm_mul_le' := eNorm_mul_le'
+alias enorm_mul_le' := eNorm_mul_le
 
-@[to_additive eNorm_add_le_of_le]
-theorem eNorm_mul_le_of_le' {r₁ r₂ : ℝ≥0∞} {a₁ a₂ : E}
+@[to_additive]
+theorem eNorm_mul_le_of_le {r₁ r₂ : ℝ≥0∞} {a₁ a₂ : E}
     (h₁ : ‖a₁‖ₑ ≤ r₁) (h₂ : ‖a₂‖ₑ ≤ r₂) : ‖a₁ * a₂‖ₑ ≤ r₁ + r₂ :=
-  (eNorm_mul_le' a₁ a₂).trans <| add_le_add h₁ h₂
+  (eNorm_mul_le a₁ a₂).trans <| add_le_add h₁ h₂
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.eNorm_add_le_of_le]
+alias eNorm_mul_le_of_le' := eNorm_mul_le_of_le
 
 @[to_additive (attr := deprecated (since := "2026-11-06")) enorm_add_le_of_le]
-alias enorm_mul_le_of_le' := eNorm_mul_le_of_le'
+alias enorm_mul_le_of_le' := eNorm_mul_le_of_le
 
 @[to_additive eNorm_add₃_le]
-lemma eNorm_mul₃_le' {a b c : E} : ‖a * b * c‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ + ‖c‖ₑ :=
-  eNorm_mul_le_of_le' (eNorm_mul_le' _ _) le_rfl
+lemma eNorm_mul₃_le {a b c : E} : ‖a * b * c‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ + ‖c‖ₑ :=
+  eNorm_mul_le_of_le (eNorm_mul_le _ _) le_rfl
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.eNorm_add₃_le]
+alias eNorm_mul₃_le' := eNorm_mul₃_le
 
 @[to_additive (attr := deprecated (since := "2026-11-06")) enorm_add₃_le]
-alias enorm_mul₃_le' := eNorm_mul₃_le'
+alias enorm_mul₃_le' := eNorm_mul₃_le
 
 @[to_additive eNorm_add₄_le]
-lemma eNorm_mul₄_le' {a b c d : E} : ‖a * b * c * d‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ + ‖c‖ₑ + ‖d‖ₑ :=
-  eNorm_mul_le_of_le' eNorm_mul₃_le' le_rfl
+lemma eNorm_mul₄_le {a b c d : E} : ‖a * b * c * d‖ₑ ≤ ‖a‖ₑ + ‖b‖ₑ + ‖c‖ₑ + ‖d‖ₑ :=
+  eNorm_mul_le_of_le eNorm_mul₃_le le_rfl
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.eNorm_add₄_le]
+alias eNorm_mul₄_le' := eNorm_mul₄_le
 
 @[to_additive (attr := deprecated (since := "2026-11-06")) enorm_add₄_le]
-alias enorm_mul₄_le' := eNorm_mul₄_le'
+alias enorm_mul₄_le' := eNorm_mul₄_le
 
 end ESeminormedMonoid
 
@@ -890,14 +906,14 @@ theorem dist_norm_norm_le' (a b : E) : dist ‖a‖ ‖b‖ ≤ ‖a / b‖ :=
   abs_norm_sub_norm_le' a b
 
 @[to_additive nnDist_nnNorm_nnNorm_le]
-theorem nnDist_nnNorm_nnNorm_le' (a b : E) : nndist ‖a‖₊ ‖b‖₊ ≤ ‖a / b‖₊ :=
+theorem nnDist_nnNorm_nnNorm_le' (a b : E) : nnDist ‖a‖₊ ‖b‖₊ ≤ ‖a / b‖₊ :=
   NNReal.coe_le_coe.1 <| dist_norm_norm_le' a b
 
 @[to_additive (attr := deprecated (since := "2026-10-31")) nndist_nnnorm_nnnorm_le]
 alias nndist_nnnorm_nnnorm_le' := nnDist_nnNorm_nnNorm_le'
 
 @[to_additive]
-theorem nnDist_eq_nnNorm_div (a b : E) : nndist a b = ‖a / b‖₊ :=
+theorem nnDist_eq_nnNorm_div (a b : E) : nnDist a b = ‖a / b‖₊ :=
   NNReal.eq <| dist_eq_norm_div _ _
 
 @[to_additive (attr := deprecated (since := "2026-10-31"))]
@@ -938,7 +954,7 @@ variable {ε : Type*} [TopologicalSpace ε] [ESeminormedCommMonoid ε] in
 @[to_additive existing]
 theorem eNorm_multisetProd_le (m : Multiset ε) :
     ‖m.prod‖ₑ ≤ (m.map fun x => ‖x‖ₑ).sum :=
-  m.apply_prod_le_sum_map _ eNorm_one'.le eNorm_mul_le'
+  m.apply_prod_le_sum_map _ eNorm_one'.le eNorm_mul_le
 
 @[deprecated (since := "2026-11-06")] alias enorm_multisetProd_le := eNorm_multisetProd_le
 
@@ -957,7 +973,7 @@ theorem norm_sum_le {E} [SeminormedAddCommGroup E] (s : Finset ι) (f : ι → E
 
 @[to_additive existing]
 theorem eNorm_prod_le (s : Finset ι) (f : ι → ε) : ‖∏ i ∈ s, f i‖ₑ ≤ ∑ i ∈ s, ‖f i‖ₑ :=
-  s.apply_prod_le_sum_apply _ eNorm_one'.le eNorm_mul_le'
+  s.apply_prod_le_sum_apply _ eNorm_one'.le eNorm_mul_le
 
 @[deprecated (since := "2026-11-06")] alias enorm_prod_le := eNorm_prod_le
 
@@ -1004,12 +1020,15 @@ theorem mem_ball_iff_norm''' : b ∈ ball a r ↔ ‖a / b‖ < r := by
   rw [mem_ball', dist_eq_norm_div]
 
 /-- A scaled ball is a ball. -/
-@[to_additive setOf_sub_mem_ball_eq_ball /-- A translated ball is a ball. -/]
-theorem setOf_div_mem_ball_eq_ball'' :
+@[to_additive /-- A translated ball is a ball. -/]
+theorem setOf_div_mem_ball_eq_ball :
     {x | x / a ∈ ball 1 r} = Metric.ball a r := by
   ext x
   rw [mem_ball_iff_norm'']
   simp
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.setOf_sub_mem_ball_eq_ball]
+alias setOf_div_mem_ball_eq_ball'' := setOf_div_mem_ball_eq_ball
 
 @[to_additive mem_closedBall_iff_norm]
 theorem mem_closedBall_iff_norm'' : b ∈ closedBall a r ↔ ‖b / a‖ ≤ r := by
@@ -1034,25 +1053,32 @@ theorem mem_closedBall_iff_nnNorm''' {r : ℝ≥0} : b ∈ closedBall a r ↔ �
 alias mem_closedBall_iff_nnnorm''' := mem_closedBall_iff_nnNorm'''
 
 /-- A scaled closed ball is a closed ball. -/
-@[to_additive setOf_sub_mem_closedBall_eq_closedBall
+@[to_additive
   /-- A translated closed ball is a closed ball. -/]
-theorem setOf_div_mem_closedBall_eq_closedBall'' :
+theorem setOf_div_mem_closedBall_eq_closedBall :
     {x | x / a ∈ closedBall 1 r} = Metric.closedBall a r := by
   ext x
   rw [mem_closedBall_iff_norm'']
   simp
+
+@[deprecated (since := "2026-11-23"),
+  to_additive existing _root_.setOf_sub_mem_closedBall_eq_closedBall]
+alias setOf_div_mem_closedBall_eq_closedBall'' := setOf_div_mem_closedBall_eq_closedBall
 
 -- Higher priority to fire before `mem_sphere`.
 @[to_additive (attr := simp high) mem_sphere_iff_norm]
 theorem mem_sphere_iff_norm' : b ∈ sphere a r ↔ ‖b / a‖ = r := by simp [dist_eq_norm_div]
 
 /-- A scaled sphere is a sphere. -/
-@[to_additive setOf_sub_mem_sphere_eq_sphere /-- A translated sphere is a sphere. -/]
-theorem setOf_div_mem_sphere_eq_sphere'' :
+@[to_additive /-- A translated sphere is a sphere. -/]
+theorem setOf_div_mem_sphere_eq_sphere :
     {x | x / a ∈ sphere 1 r} = Metric.sphere a r := by
   ext x
   rw [mem_sphere_iff_norm']
   simp
+
+@[deprecated (since := "2026-11-23"), to_additive existing _root_.setOf_sub_mem_sphere_eq_sphere]
+alias setOf_div_mem_sphere_eq_sphere'' := setOf_div_mem_sphere_eq_sphere
 
 @[to_additive]
 theorem mul_mem_ball_iff_norm : a * b ∈ ball a r ↔ ‖b‖ < r := by
@@ -1238,7 +1264,7 @@ end NormedGroup
 
 section NormedAddGroup
 
-variable [NormedAddGroup E] [TopologicalSpace α] {f : α → E}
+variable [NormedAddGroup E] [TopologicalSpace X] {f : X → E}
 
 /-! Some relations with `HasCompactSupport` -/
 

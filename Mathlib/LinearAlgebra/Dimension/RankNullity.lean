@@ -36,6 +36,7 @@ variable [Module R M] [Module R M₁] [Module R M']
 
 /--
 `HasRankNullity.{u}` is a class of rings satisfying
+
 1. Every `R`-module `M : Type u` has a linear independent subset of cardinality `Module.rank R M`.
 2. `rank (M ⧸ N) + rank N = rank M` for every `R`-module `M : Type u` and every `N : Submodule R M`.
 
@@ -77,7 +78,7 @@ theorem LinearMap.lift_rank_range_add_rank_ker (f : M →ₗ[R] M') :
   have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
   rw [← f.quotKerEquivRange.lift_rank_eq, ← lift_add, rank_quotient_add_rank]
 
-/-- The **rank-nullity theorem** -/
+/-- The *rank-nullity theorem* -/
 theorem LinearMap.rank_range_add_rank_ker (f : M →ₗ[R] M₁) :
     Module.rank R (LinearMap.range f) + Module.rank R (LinearMap.ker f) = Module.rank R M := by
   have := fun p : Submodule R M => Classical.decEq (M ⧸ p)
@@ -115,9 +116,7 @@ theorem LinearMap.rank_comap (f : M →ₗ[R] M₁) (p : Submodule R M₁) :
 theorem LinearMap.lift_rank_comap_le {f : M →ₗ[R] M'} (p : Submodule R M') :
     lift.{v} (Module.rank R (comap f p)) ≤
       lift.{u} (Module.rank R p) + lift.{v} (Module.rank R f.ker) := by
-  rw [lift_rank_comap]
-  gcongr
-  exact lift_le.mpr <| rank_mono (by simp)
+  grw [lift_rank_comap, Submodule.rank_mono inf_le_right]
 
 omit [HasRankNullity.{u} R] in
 lemma LinearMap.rank_quot_submodule_map_eq [HasRankNullity.{v} R]
@@ -155,7 +154,7 @@ theorem exists_linearIndepOn_of_lt_rank [StrongRankCondition R]
   have hsec' : (Submodule.mkQ _) ∘ sec = _root_.id := funext hsec
   have hst : Disjoint s (sec '' t) := by
     rw [Set.disjoint_iff]
-    rintro _ ⟨hxs, ⟨x, hxt, rfl⟩⟩
+    rintro - ⟨hxs, ⟨x, hxt, rfl⟩⟩
     apply ht'.ne_zero ⟨x, hxt⟩
     rw [Subtype.coe_mk, ← hsec x, mkQ_apply, Quotient.mk_eq_zero]
     exact Submodule.subset_span hxs
@@ -293,8 +292,9 @@ lemma Submodule.exists_of_finrank_lt (N : Submodule R M) (h : finrank R N < finr
     ∃ m : M, ∀ r : R, r ≠ 0 → r • m ∉ N := by
   obtain ⟨s, hs, hs'⟩ :=
     exists_finset_linearIndependent_of_le_finrank (R := R) (M := M ⧸ N) le_rfl
-  obtain ⟨v, hv⟩ : s.Nonempty := by rwa [Finset.nonempty_iff_ne_empty, ne_eq, ← Finset.card_eq_zero,
-    hs, finrank_quotient, tsub_eq_zero_iff_le, not_le]
+  obtain ⟨v, hv⟩ : s.Nonempty := by
+    rwa [← Finset.ne_empty_iff_nonempty, ne_eq, ← Finset.card_eq_zero, hs, finrank_quotient,
+      tsub_eq_zero_iff_le, not_le]
   obtain ⟨v, rfl⟩ := N.mkQ_surjective v
   refine ⟨v, fun r hr ↦ mt ?_ hr⟩
   have := linearIndependent_iff.mp hs' (Finsupp.single ⟨_, hv⟩ r)

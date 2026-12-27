@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
+import Mathlib.Analysis.Analytic.Uniqueness
+
 /-!
 # L-series of functions on `ZMod N`
 
@@ -25,7 +27,7 @@ for general functions; for the specific case of Dirichlet characters see
 ## Main definitions
 
 * `ZMod.LFunction Φ s`: the meromorphic continuation of the function `∑ n : ℕ, Φ n * n ^ (-s)`.
-* `ZMod.completedLFunction Φ s`: the completed L-function, which for *almost* all `s` is equal to
+* `ZMod.completedLFunction Φ s`: the completed L-function, which for _almost_ all `s` is equal to
   `LFunction Φ s` multiplied by an Archimedean Gamma-factor.
 
 Note that `ZMod.completedLFunction Φ s` is only mathematically well-defined if `Φ` is either even
@@ -111,7 +113,7 @@ lemma LFunction_eq_LSeries (Φ : ZMod N → ℂ) {s : ℂ} (hs : 1 < re s) :
     simp only [cpow_neg, ← one_div, ofReal_div, ofReal_natCast, add_comm, add_div, ofReal_add,
       ofReal_mul, mul_div_cancel_left₀ (m : ℂ) (Nat.cast_ne_zero.mpr (NeZero.ne N))]
   _ = Φ j / ((N : ℝ) * ((j.val + N * m) / N : ℝ)) ^ s := by -- this is the delicate step!
-    rw [one_div_mul_one_div, mul_one_div, mul_cpow_ofReal_nonneg] <;> positivity
+    rw [one_div_mul_one_div, mul_one_div, ofReal_mul_cpow]; positivity
   _ = Φ j / (N * (j.val + N * m) / N) ^ s := by
     simp only [ofReal_natCast, ofReal_div, ofReal_add, ofReal_mul, mul_div_assoc]
   _ = Φ j / (j.val + N * m) ^ s := by

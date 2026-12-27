@@ -16,13 +16,16 @@ abelian category, we construct a long exact sequence:
 
 This is obtained by applying the snake lemma to the following morphism of
 exact sequences, where the rows are the obvious split exact sequences
+
 ```
 0 ⟶ X ⟶ X ⊞ Y ⟶ Y ⟶ 0
     |f    |φ    |g
     v     v     v
 0 ⟶ Y ⟶ Y ⊞ Z ⟶ Z ⟶ 0
 ```
+
 and `φ` is given by the following matrix:
+
 ```
 (f  -𝟙 Y)
 (0     g)
@@ -165,13 +168,13 @@ noncomputable def snakeInput : ShortComplex.SnakeInput C where
       τ₃ := cokernel.π g }
   h₀ := by
     apply ShortComplex.isLimitOfIsLimitπ <;>
-      apply (KernelFork.isLimitMapConeEquiv _ _).2
+      apply (KernelFork.isLimitMapConeEquiv _ _).invFun
     · exact kernelIsKernel _
     · exact isLimit f g
     · exact kernelIsKernel _
   h₃ := by
     apply ShortComplex.isColimitOfIsColimitπ <;>
-      apply (CokernelCofork.isColimitMapCoconeEquiv _ _).2
+      apply (CokernelCofork.isColimitMapCoconeEquiv _ _).invFun
     · exact cokernelIsCokernel _
     · exact isColimit f g
     · exact cokernelIsCokernel _
