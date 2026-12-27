@@ -27,7 +27,7 @@ given by substituting `E →L[𝕜] 𝕜` with `E` using `toDual`.
 
 ## References
 
-* {cite "EinsiedlerWard2017"}[M. Einsiedler and T. Ward, _Functional Analysis, Spectral Theory, and
+* {cite "EinsiedlerWard2017"}[M. Einsiedler, T. Ward, _Functional Analysis, Spectral Theory, and
   Applications_]
 
 ## Tags

@@ -16,7 +16,7 @@ discrete subspace of cardinality continuum is not a normal topological space.
 
 ## References
 
-* {cite "willard2004"}[Willard's _General Topology_]
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 public section

@@ -28,7 +28,7 @@ appearing in the introduction of
 
 ## References
 
-* {cite "conrad2000"}[Brian Conrad, Grothendieck duality and base change]
+* {cite "conrad2000"}[B. Conrad, _Grothendieck duality and base change_]
 -/
 
 @[expose] public section

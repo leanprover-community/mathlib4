@@ -21,7 +21,7 @@ This file defines the subset sum of a finite subset of a commutative monoid.
 
 ## References
 
-* {cite "Nathanson1995"}[Melvyn B. Nathanson, _Inverse theorems for subset sums_]
+* {cite "Nathanson1995"}[M. B. Nathanson, _Inverse theorems for subset sums_]
 -/
 
 public section

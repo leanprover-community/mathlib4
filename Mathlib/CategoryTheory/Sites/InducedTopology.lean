@@ -26,7 +26,8 @@ In this file we study various topologies induced by a functor. Let `F : C ⥤ D`
 
 ## References
 
-* {cite "sga-4-tome-1"}[SGA4, III, 3]
+* {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie
+  étale des schémas_], SGA 4 III 3
 -/
 
 @[expose] public section

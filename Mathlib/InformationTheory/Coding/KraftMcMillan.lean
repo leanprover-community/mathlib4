@@ -32,7 +32,7 @@ distinct, and the count is bounded by the number of strings of each length.
 
 ## References
 
-* {cite "mcmillan1956"}[B. McMillan, *Two inequalities implied by unique decipherability*]
+* {cite "mcmillan1956"}[B. McMillan, _Two inequalities implied by unique decipherability_]
 -/
 
 namespace InformationTheory

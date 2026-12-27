@@ -20,7 +20,7 @@ namely that cofibrations are stable under composition and cobase change.
 
 ## References
 
-* {cite "jardine-1987"}[John F. Jardine, Simplicial presheaves]
+* {cite "jardine-1987"}[J. F. Jardine, _Simplicial presheaves_]
 -/
 
 public section

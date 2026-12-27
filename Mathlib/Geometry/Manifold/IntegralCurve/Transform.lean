@@ -17,7 +17,7 @@ This file mirrors `Mathlib/Analysis/ODE/Transform`.
 
 ## References
 
-* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.]
+* {cite "lee2012"}[J. M. Lee, _Introduction to Smooth Manifolds_]
 
 ## Tags
 

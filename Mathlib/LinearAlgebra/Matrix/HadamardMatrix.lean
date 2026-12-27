@@ -21,7 +21,7 @@ closure, the order identity `n = s * star s` from constant row or column sums, t
 
 ## References
 
-* {cite "deLauneyFlannery2011"}[W. de Launey and D. L. Flannery, _Algebraic Design Theory_]
+* {cite "deLauneyFlannery2011"}[W. de Launey, D. L. Flannery, _Algebraic Design Theory_]
 -/
 
 public section

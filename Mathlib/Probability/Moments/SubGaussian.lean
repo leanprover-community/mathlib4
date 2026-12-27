@@ -117,8 +117,7 @@ a conditional expectation, `(μ.trim hm)`-almost surely:
 
 ## References
 
-* {cite "vershynin2018high"}[R. Vershynin,
-  _High-dimensional probability: An introduction with applications in data science_]
+* {cite "vershynin2018high"}[R. Vershynin, _High-Dimensional Probability_]
 -/
 
 @[expose] public section

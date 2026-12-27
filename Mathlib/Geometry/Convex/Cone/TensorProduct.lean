@@ -39,7 +39,8 @@ We define the minimal and maximal tensor products of pointed cones:
 
 ## References
 
-* {cite "aubrunEntangleabilityCones2021"}[Aubrun et al. _Entangleability of cones_]
+* {cite "aubrunEntangleabilityCones2021"}[G. Aubrun, L. Lami, C. Palazuelos, M. Plávala,
+  _Entangleability of cones_]
 -/
 
 @[expose] public section

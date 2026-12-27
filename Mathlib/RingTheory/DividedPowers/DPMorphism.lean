@@ -41,8 +41,7 @@ cohomology.
 
 * {cite "Berthelot-1974"}[P. Berthelot, _Cohomologie cristalline des schémas de
   caractéristique `p` > 0_]
-* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus, _Notes on crystalline
-  cohomology_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot, A. Ogus, _Notes on crystalline cohomology_]
 
 * {cite "Roby-1963"}[N. Roby, _Lois polynomes et lois formelles en théorie des
   modules_]

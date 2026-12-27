@@ -34,7 +34,7 @@ the linear order `Fin (n + 1)` to `C`, in other words
 
 ## References
 
-* {cite "LurieHTT"}[Jacob Lurie, _Higher Topos Theory_, Section 1.1.5]
+* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 1.1.5
 -/
 
 @[expose] public section

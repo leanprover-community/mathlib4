@@ -39,7 +39,7 @@ a strong anodyne extension (TODO @joelriou), and the converse is also true
 
 ## References
 
-* {cite "moss-2020"}[Sean Moss, _Another approach to the Kan-Quillen model structure_]
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section
