@@ -22,7 +22,7 @@ public meta section
 namespace Mathlib.Tactic.Ring
 
 instance : CSLift ℕ+ Nat where
-  lift := (↑)
+  lift := Pos.val
   inj := Pos.val_injective
 
 -- FIXME: this `no_index` seems to be in the wrong place, but

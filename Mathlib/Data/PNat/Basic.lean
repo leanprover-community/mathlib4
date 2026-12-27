@@ -117,7 +117,7 @@ theorem add_coe (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
 /-- `coe` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
 @[simps]
 def coeAddHom : AddHom ℕ+ ℕ where
-  toFun := (↑)
+  toFun := Pos.val
   map_add' := add_coe
 
 /-- The order isomorphism between ℕ and ℕ+ given by `succ`. -/
@@ -199,12 +199,12 @@ theorem mul_coe (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
 
 /-- `PNat.coe` promoted to a `MonoidHom`. -/
 def coeMonoidHom : ℕ+ →* ℕ where
-  toFun := (↑)
+  toFun := Pos.val
   map_one' := one_coe
   map_mul' := mul_coe
 
 @[simp]
-theorem coe_coeMonoidHom : (coeMonoidHom : ℕ+ → ℕ) = (↑) :=
+theorem coe_coeMonoidHom : (coeMonoidHom : ℕ+ → ℕ) = Pos.val :=
   rfl
 
 theorem lt_add_left (n m : ℕ+) : n < m + n :=

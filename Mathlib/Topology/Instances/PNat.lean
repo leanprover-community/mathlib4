@@ -28,7 +28,7 @@ theorem dist_eq (x y : ℕ+) : dist x y = |(↑x : ℝ) - ↑y| := rfl
 @[simp, norm_cast]
 theorem dist_coe (x y : ℕ+) : dist (↑x : ℕ) (↑y : ℕ) = dist x y := rfl
 
-theorem isUniformEmbedding_val : IsUniformEmbedding ((↑) : ℕ+ → ℕ) :=
+theorem isUniformEmbedding_val : IsUniformEmbedding (Pos.val (α := ℕ)) :=
   isUniformEmbedding_comap Pos.val_injective
 
 @[deprecated (since := "2026-12-14")] alias isUniformEmbedding_coe := isUniformEmbedding_val
@@ -37,7 +37,7 @@ instance : DiscreteTopology ℕ+ := isUniformEmbedding_val.isEmbedding.discreteT
 
 instance : ProperSpace ℕ+ where
   isCompact_closedBall n r := by
-    change IsCompact (((↑) : ℕ+ → ℕ) ⁻¹' closedBall (↑n : ℕ) r)
+    change IsCompact (Pos.val ⁻¹' closedBall (↑n : ℕ) r)
     rw [Nat.closedBall_eq_Icc]
     exact ((Set.finite_Icc _ _).preimage Pos.val_injective.injOn).isCompact
 

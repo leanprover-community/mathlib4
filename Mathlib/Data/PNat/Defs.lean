@@ -215,7 +215,7 @@ end PNat
 section CanLift
 
 @[deprecated Pos.canLift +typeChanged (since := "2026-12-26")]
-theorem Nat.canLiftPNat : CanLift ℕ ℕ+ (↑) (fun n => 0 < n) :=
+theorem Nat.canLiftPNat : CanLift ℕ ℕ+ Pos.val (fun n => 0 < n) :=
   ⟨fun n hn => ⟨Nat.toPNat' n, PNat.toPNat'_coe hn⟩⟩
 
 instance Int.canLiftPNat : CanLift ℤ ℕ+ (↑) ((0 < ·)) :=
