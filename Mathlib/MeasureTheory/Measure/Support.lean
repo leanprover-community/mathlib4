@@ -186,6 +186,13 @@ end Regular
 
 section Lindelof
 
+/-- Any Lindelöf set contained in the complement of the support has zero measure. -/
+lemma measure_eq_zero_of_isLindelof_subset_compl_support {K : Set X} (hK : IsLindelof K)
+    (hKsub : K ⊆ μ.supportᶜ) : μ K = 0 :=
+  hK.measure_zero_of_nhdsWithin fun _ hx ↦
+    let ⟨U, hU, hU0⟩ := notMem_support_iff_exists.1 (hKsub hx)
+    ⟨U, mem_nhdsWithin_of_mem_nhds hU, hU0⟩
+
 /-- If the complement of the support is Lindelöf, then the support of a measure is conull. -/
 lemma support_mem_ae_of_isLindelof (h : IsLindelof μ.supportᶜ) : μ.support ∈ ae μ := by
   refine compl_compl μ.support ▸ h.compl_mem_sets_of_nhdsWithin fun s hs ↦ ?_

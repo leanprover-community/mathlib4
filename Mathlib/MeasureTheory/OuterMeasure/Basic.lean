@@ -143,6 +143,13 @@ theorem measure_iUnion_of_tendsto_zero {ι} (μ : F) {s : ι → Set α} (l : Fi
   have B : Tendsto (fun k ↦ M + μ (S \ s k)) l (𝓝 M) := by simpa using tendsto_const_nhds.add h0
   exact ge_of_tendsto' B A
 
+/-- If a Lindelöf set has zero measure in a neighborhood of each of its points, then it has zero
+measure. -/
+theorem _root_.IsLindelof.measure_zero_of_nhdsWithin [TopologicalSpace α] (hs : IsLindelof s) :
+    (∀ x ∈ s, ∃ u ∈ 𝓝[s] x, μ u = 0) → μ s = 0 :=
+  hs.induction_on (fun _ _ hst ht ↦ measure_mono_null hst ht)
+    fun _ hS h ↦ (measure_sUnion_null_iff hS).2 h
+
 /-- If a set has zero measure in a neighborhood of each of its points, then it has zero measure
 in a second-countable space. -/
 theorem measure_null_of_locally_null [TopologicalSpace α] [SecondCountableTopology α]
