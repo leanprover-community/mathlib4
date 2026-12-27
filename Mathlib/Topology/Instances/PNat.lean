@@ -21,8 +21,6 @@ open Metric
 
 namespace PNat
 
-instance : MetricSpace ℕ+ := .induced Pos.val Pos.val_injective inferInstance
-
 theorem dist_eq (x y : ℕ+) : dist x y = |(↑x : ℝ) - ↑y| := rfl
 
 @[simp, norm_cast]
