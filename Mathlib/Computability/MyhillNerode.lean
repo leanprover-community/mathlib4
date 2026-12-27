@@ -21,7 +21,7 @@ there are finitely many such states.
 
 ## References
 
-* {url}`https://en.wikipedia.org/wiki/Syntactic_monoid#Myhill%E2%80%93Nerode_theorem`
+* {url}`https://en.wikipedia.org/wiki/Myhill%E2%80%93Nerode_theorem`
 -/
 
 @[expose] public section

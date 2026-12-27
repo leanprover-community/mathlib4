@@ -36,7 +36,7 @@ The key results proved here are:
 
 ## References
 
-* {url}`http://b-mehta.github.io/maths-notes/iii/mich/combinatorics.pdf`
+* {url}`https://github.com/b-mehta/maths-notes/blob/master/iii/mich/combinatorics.pdf`
 * {url}`http://discretemath.imp.fu-berlin.de/DMII-2015-16/kruskal.pdf`
 
 ## Tags
