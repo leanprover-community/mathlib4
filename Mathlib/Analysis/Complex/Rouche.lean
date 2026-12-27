@@ -43,6 +43,7 @@ for the number of zeros minus the number of poles.
 * `AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt`: if `f` is analytic at `z₀`,
   then for `y ≠ f z₀` near `f z₀`, the equation `f z = y` has exactly
   `analyticOrderNatAt (f · - f z₀) z₀` solutions near `z₀`.
+  We also provide versions of this theorem with `Set.ncard` and with `analyticOrderAt`.
 -/
 
 public section
@@ -355,5 +356,38 @@ theorem _root_.AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt {z
   refine le_antisymm (hyR ▸ encard_le_encard fun z hz ↦ ⟨hVR hz.1, hz.2⟩) ?_
   exact hyr ▸ encard_le_encard fun z hz ↦
     ⟨hrV (closedBall_subset_closedBall (min_le_left _ _) hz.1), hz.2⟩
+
+open Set Filter in
+/-- Let `f` be a function analytic at `z₀`
+and let `n` be the order of vanishing of `f z - f z₀` at `z₀`.
+Then for all sufficiently small neighborhoods `V` of `z₀`
+and all `y ≠ f z₀` sufficiently close to `f z₀` (depending on `V`),
+the equation `f z = y` has exactly `n` solutions in `V`.
+
+This version uses `Set.ncard`. If `f` is not locally constant near `z₀`, then `n ≠ 0`,
+so the equality implies that the set of solutions is finite. -/
+theorem _root_.AnalyticAt.exists_mem_nhds_forall_ncard_eq_analyticOrderNatAt {z₀ : ℂ}
+    (hf : AnalyticAt ℂ f z₀) :
+    ∃ U ∈ 𝓝 z₀, ∀ V ∈ 𝓝 z₀, V ⊆ U → ∀ᶠ y in 𝓝[≠] (f z₀),
+      {z ∈ V | f z = y}.ncard = analyticOrderNatAt (f · - f z₀) z₀ := by
+  obtain ⟨U, hU, hUf⟩ := hf.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt
+  refine ⟨U, hU, fun V hV hVU ↦ (hUf V hV hVU).mono fun y hy ↦ ?_⟩
+  rw [ncard_def, hy, ENat.toNat_natCast]
+
+open Set Filter in
+/-- Let `f` be a function that is analytic at `z₀` and is not locally constant near `z₀`.
+Let `n` be the order of vanishing of `f z - f z₀` at `z₀`.
+Then for all sufficiently small neighborhoods `V` of `z₀`
+and all `y ≠ f z₀` sufficiently close to `f z₀` (depending on `V`),
+the equation `f z = y` has exactly `n` solutions in `V`.
+
+This version uses `analyticOrderAt` instead of `analyticOrderNatAt`,
+so we need to assume that `f` is not locally constant. -/
+theorem _root_.AnalyticAt.exists_mem_nhds_forall_encard_eq_analyticOrderAt {z₀ : ℂ}
+    (hf : AnalyticAt ℂ f z₀) (hne : ¬∀ᶠ z in 𝓝 z₀, f z = f z₀) :
+    ∃ U ∈ 𝓝 z₀, ∀ V ∈ 𝓝 z₀, V ⊆ U → ∀ᶠ y in 𝓝[≠] (f z₀),
+      {z ∈ V | f z = y}.encard = analyticOrderAt (f · - f z₀) z₀ := by
+  rw [← Nat.cast_analyticOrderNatAt (by simpa [analyticOrderAt_eq_top, sub_eq_zero] using hne)]
+  exact hf.exists_mem_nhds_forall_encard_eq_analyticOrderNatAt
 
 end Complex
