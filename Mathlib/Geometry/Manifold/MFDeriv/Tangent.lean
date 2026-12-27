@@ -48,7 +48,8 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
     tangentMap% (chartAt H p.proj).symm q =
       (chartAt (ModelProd H E) p).symm (TotalSpace.toProd H E q) := by
   dsimp only [tangentMap]
-  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_chart_symm h)]
+  rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_chart_symm h),
+    show (extChartAt I q.proj).target = range I by simp only [mfld_simps]]
   have := tangentCoordChange_eq_range (I := I) (y := (chartAt H p.proj).symm q.proj)
     (by simpa using (chartAt H p.proj).map_target h)
   rw [show extChartAt I p.proj ((chartAt H p.proj).symm q.proj) = I q.proj by simp [h]] at this

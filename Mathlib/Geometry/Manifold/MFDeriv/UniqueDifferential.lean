@@ -137,32 +137,24 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {Z : M → Type
 private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
     (hs : UniqueMDiffAt[s] p.proj) (h's : s ⊆ (trivializationAt F Z p.proj).baseSet) :
     UniqueMDiffAt[π F Z ⁻¹' s] p := by
-  suffices ((extChartAt I p.proj).symm ⁻¹' s ∩ range I) ×ˢ univ ⊆
-      (extChartAt (I.prod 𝓘(𝕜, F)) p).symm ⁻¹' (TotalSpace.proj ⁻¹' s) ∩ range (I.prod 𝓘(𝕜, F)) by
+  suffices ((extChartAt I p.proj).symm ⁻¹' s ∩ (extChartAt I p.proj).target) ×ˢ univ ⊆
+      (extChartAt (I.prod 𝓘(𝕜, F)) p).symm ⁻¹' (TotalSpace.proj ⁻¹' s) ∩
+        (extChartAt (I.prod 𝓘(𝕜, F)) p).target by
     let w := (extChartAt (I.prod 𝓘(𝕜, F)) p p).2
     have A : extChartAt (I.prod 𝓘(𝕜, F)) p p = (extChartAt I p.proj p.proj, w) := by
       ext
       · simp [FiberBundle.chartedSpace_chartAt]
       · rfl
-    simp only [uniqueMDiffWithinAt_iff_inter_range, A] at hs ⊢
+    simp only [uniqueMDiffWithinAt_iff, A] at hs ⊢
     exact (hs.prod (uniqueDiffWithinAt_univ (x := w))).mono this
-  rcases p with ⟨x, v⟩
-  dsimp
-  rintro ⟨z, w⟩ ⟨hz, -⟩
-  simp only [mem_inter_iff, mem_preimage, Function.comp_apply,
-    mem_range] at hz
-  simp only [FiberBundle.chartedSpace_chartAt, OpenPartialHomeomorph.coe_trans_symm, mem_inter_iff,
-    mem_preimage, Function.comp_apply, mem_range]
-  constructor
-  · rw [PartialEquiv.prod_symm, PartialEquiv.refl_symm, PartialEquiv.prod_coe,
-      ModelWithCorners.toPartialEquiv_coe_symm, PartialEquiv.refl_coe,
-      OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.refl_symm,
-      OpenPartialHomeomorph.prod_apply, OpenPartialHomeomorph.refl_apply]
-    convert hz.1
-    apply Trivialization.proj_symm_apply'
-    exact h's hz.1
-  · rcases hz.2 with ⟨u, rfl⟩
-    exact ⟨(u, w), rfl⟩
+  rintro ⟨z, w⟩ ⟨⟨hzs, hz⟩, -⟩
+  have hz' : (z, w) ∈ (extChartAt (I.prod 𝓘(𝕜, F)) p).target := by
+    rw [FiberBundle.extChartAt_target]
+    exact ⟨⟨hz, h's hzs⟩, mem_univ _⟩
+  have key : ((extChartAt (I.prod 𝓘(𝕜, F)) p).symm (z, w)).proj = (extChartAt I p.proj).symm z := by
+    rw [FiberBundle.extChartAt]
+    exact Trivialization.proj_symm_apply' _ (h's hzs)
+  exact ⟨(congrArg (· ∈ s) key).mpr hzs, hz'⟩
 
 /-- In a fiber bundle, the preimage under the projection of a set with unique differentials
 in the base has unique differentials in the bundle. -/

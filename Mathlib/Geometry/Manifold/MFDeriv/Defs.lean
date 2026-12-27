@@ -202,8 +202,8 @@ theorem differentiableWithinAt_localInvariantProp :
 variable (I) in
 /-- Predicate ensuring that, at a point and within a set, a function can have at most one
 derivative. This is expressed using the preferred chart at the considered point.
-One can use `range I` instead of the target of the extended chart, see
-`uniqueMDiffWithinAt_iff_inter_range`. -/
+The target of the extended chart and `range I` agree near the image of `x`, see
+`extChartAt_target_eventuallyEqSet`. -/
 def UniqueMDiffWithinAt (s : Set M) (x : M) :=
   UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
     ((extChartAt I x) x)
@@ -225,8 +225,8 @@ the image points, and in particular by coincidence {lean}`writtenInExtChartAt I 
 differentiable, while this would not mean anything relevant.
 
 The set in the model vector space is the part of the target of {lean}`extChartAt I x` that
-corresponds to {lean}`s`. One can use {lean}`range I` instead of the target, see
-`mdifferentiableWithinAt_iff'`.
+corresponds to {lean}`s`. Near the image of {lean}`x`, the target agrees with {lean}`range I`, see
+`extChartAt_target_eventuallyEqSet`.
 -/
 def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) : Prop :=
   ContinuousWithinAt f s x ∧
@@ -236,9 +236,8 @@ def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) : Prop :=
 theorem mdifferentiableWithinAt_iff' (f : M → M') (s : Set M) (x : M) :
     MDifferentiableWithinAt I I' f s x ↔ ContinuousWithinAt f s x ∧
     DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f)
-      ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x) :=
-  and_congr_right fun _ ↦ differentiableWithinAt_congr_nhds <|
-    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) ((extChartAt I x) x) :=
+  Iff.rfl
 
 /-- A function is differentiable within a set at a point iff it satisfies the lift of
 `DifferentiableWithinAtProp`. This lemma makes it possible to use the theory of local invariant
@@ -246,7 +245,9 @@ properties. -/
 theorem mdifferentiableWithinAt_iff_liftPropWithinAt {f : M → M'} {s : Set M} {x : M} :
     MDifferentiableWithinAt I I' f s x ↔
       LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x := by
-  rw [mdifferentiableWithinAt_iff', liftPropWithinAt_iff']; rfl
+  rw [liftPropWithinAt_iff']
+  exact and_congr_right fun _ ↦ differentiableWithinAt_congr_nhds <|
+    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
 theorem MDifferentiableWithinAt.continuousWithinAt {f : M → M'} {s : Set M} {x : M}
     (hf : MDifferentiableWithinAt I I' f s x) :
@@ -256,7 +257,7 @@ theorem MDifferentiableWithinAt.continuousWithinAt {f : M → M'} {s : Set M} {x
 theorem MDifferentiableWithinAt.differentiableWithinAt_writtenInExtChartAt
     {f : M → M'} {s : Set M} {x : M} (hf : MDifferentiableWithinAt I I' f s x) :
     DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f)
-      ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x) :=
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) ((extChartAt I x) x) :=
   mdifferentiableWithinAt_iff' .. |>.1 hf |>.2
 
 variable (I I') in
@@ -275,7 +276,8 @@ def MDifferentiableAt (f : M → M') (x : M) : Prop :=
 
 theorem mdifferentiableAt_iff (f : M → M') (x : M) :
     MDifferentiableAt I I' f x ↔ ContinuousAt f x ∧
-    DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) := by
+    DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x).target
+      ((extChartAt I x) x) := by
   rw [MDifferentiableAt, mdifferentiableWithinAt_iff', continuousWithinAt_univ, preimage_univ,
     univ_inter]
 
@@ -285,7 +287,8 @@ theorem MDifferentiableAt.continuousAt {f : M → M'} {x : M} (hf : MDifferentia
 
 theorem MDifferentiableAt.differentiableWithinAt_writtenInExtChartAt {f : M → M'} {x : M}
     (hf : MDifferentiableAt I I' f x) :
-    DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) :=
+    DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x).target
+      ((extChartAt I x) x) :=
   mdifferentiableAt_iff .. |>.1 hf |>.2
 
 variable (I I') in
@@ -323,8 +326,8 @@ be sent by {lean}`f` outside of the chart domain around {lean}`f x`. Then the ch
 anything to the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f`
 could be differentiable, while this would not mean anything relevant.
 
-One can use {lean}`range I` instead of the target of the extended chart, see
-`hasMFDerivWithinAt_iff`.
+Near the image of {lean}`x`, the target of the extended chart agrees with {lean}`range I`, see
+`extChartAt_target_eventuallyEqSet`.
 -/
 def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
     (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
@@ -333,16 +336,13 @@ def HasMFDerivWithinAt (f : M → M') (s : Set M) (x : M)
       ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
       ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) ((extChartAt I x) x)
 
-/-- One can reformulate `HasMFDerivWithinAt` using `range I` instead of the target of the extended
-chart. -/
 theorem hasMFDerivWithinAt_iff {f : M → M'} {s : Set M} {x : M}
     {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} :
     HasMFDerivWithinAt I I' f s x f' ↔ ContinuousWithinAt f s x ∧
       HasFDerivWithinAt (writtenInExtChartAt I I' x f)
         ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
-        ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x) :=
-  and_congr_right fun _ ↦ hasFDerivWithinAt_congr_set
-    extChartAt_symm_preimage_inter_target_eventuallyEqSet
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) ((extChartAt I x) x) :=
+  Iff.rfl
 
 variable (I I') in
 /--
@@ -355,7 +355,8 @@ We require continuity in the definition, as otherwise points close to {lean}`x` 
 points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
 differentiable, while this would not mean anything relevant.
 
-One can use {lean}`range I` instead of the target of the extended chart, see `hasMFDerivAt_iff`.
+Near the image of {lean}`x`, the target of the extended chart agrees with {lean}`range I`, see
+`extChartAt_target_eventuallyEqSet`.
 -/
 def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)) :=
   ContinuousAt f x ∧
@@ -363,15 +364,13 @@ def HasMFDerivAt (f : M → M') (x : M) (f' : TangentSpace I x →L[𝕜] Tangen
     ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
     (extChartAt I x).target ((extChartAt I x) x)
 
-/-- One can reformulate `HasMFDerivAt` using `range I` instead of the target of the extended
-chart. -/
 theorem hasMFDerivAt_iff {f : M → M'} {x : M}
     {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} :
     HasMFDerivAt I I' f x f' ↔ ContinuousAt f x ∧
       HasFDerivWithinAt (writtenInExtChartAt I I' x f)
         ((tangentSpaceCastModel I' (f x)) ∘L f' ∘L (tangentSpaceCastModel I x).symm)
-        (range I) ((extChartAt I x) x) :=
-  and_congr_right fun _ ↦ hasFDerivWithinAt_congr_set extChartAt_target_eventuallyEqSet
+        (extChartAt I x).target ((extChartAt I x) x) :=
+  Iff.rfl
 
 open scoped Classical in
 variable (I I') in
@@ -379,8 +378,8 @@ variable (I I') in
 is the derivative of {lean}`f` at {lean}`x` within {lean}`s`, as a continuous linear map
 from the tangent space at {lean}`x` to the tangent space at {lean}`f x`.
 
-One can use {lean}`range I` instead of the target of the extended chart, see
-`MDifferentiableWithinAt.mfderivWithin`. -/
+Near the image of {lean}`x`, the target of the extended chart agrees with {lean}`range I`, see
+`extChartAt_target_eventuallyEqSet`. -/
 def mfderivWithin (f : M → M') (s : Set M) (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableWithinAt I I' f s x then
     ((tangentSpaceCastModel I' (f x)).symm) ∘L
@@ -395,8 +394,8 @@ variable (I I') in
 {lean}`f` at {lean}`x`, as a continuous linear map from the tangent space at {lean}`x` to the
 tangent space at {lean}`f x`.
 
-One can use {lean}`range I` instead of the target of the extended chart, see
-`MDifferentiableAt.mfderiv`. -/
+Near the image of {lean}`x`, the target of the extended chart agrees with {lean}`range I`, see
+`extChartAt_target_eventuallyEqSet`. -/
 def mfderiv (f : M → M') (x : M) : TangentSpace I x →L[𝕜] TangentSpace I' (f x) :=
   if MDifferentiableAt I I' f x then
     ((tangentSpaceCastModel I' (f x)).symm) ∘L

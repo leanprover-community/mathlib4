@@ -59,7 +59,8 @@ variable (I)
 
 protected theorem hasMFDerivAt {x} : HasMFDerivAt I 𝓘(𝕜, E) I x (ContinuousLinearMap.id _ _) :=
   hasMFDerivAt_iff.2
-    ⟨I.continuousAt, (hasFDerivWithinAt_id _ _).congr' I.rightInvOn (mem_range_self _)⟩
+    ⟨I.continuousAt, (hasFDerivWithinAt_id _ _).congr'
+      (fun _y hy ↦ I.rightInvOn (I.target_eq ▸ hy.1)) (mem_extChartAt_target x)⟩
 
 protected theorem hasMFDerivWithinAt {s x} :
     HasMFDerivWithinAt I 𝓘(𝕜, E) I s x (ContinuousLinearMap.id _ _) :=
@@ -79,7 +80,7 @@ protected theorem mdifferentiable : MDiff I := fun _ => I.mdifferentiableAt
 theorem hasMFDerivWithinAt_symm {x} (hx : x ∈ range I) :
     HasMFDerivWithinAt 𝓘(𝕜, E) I I.symm (range I) x (ContinuousLinearMap.id _ _) :=
   hasMFDerivWithinAt_iff.2 ⟨I.continuousWithinAt_symm,
-    (hasFDerivWithinAt_id _ _).congr' (fun _y hy => I.rightInvOn hy.1) ⟨hx, mem_range_self _⟩⟩
+    (hasFDerivWithinAt_id _ _).congr' (fun _y hy => I.rightInvOn hy.1) ⟨hx, by simp⟩⟩
 
 theorem mdifferentiableOn_symm : MDiff[range I] I.symm := fun _x hx =>
   (I.hasMFDerivWithinAt_symm hx).mdifferentiableWithinAt
@@ -443,7 +444,7 @@ theorem TangentBundle.continuousLinearMapAt_trivializationAt
       mfderiv% (extChartAt I x₀) x := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hx,
     (mdifferentiableAt_extChartAt hx).mfderiv]
-  exact tangentCoordChange_eq_range (mem_extChartAt_source x)
+  exact tangentCoordChange_def
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse trivialization of the tangent bundle at a point is the manifold derivative of the

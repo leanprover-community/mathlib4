@@ -123,11 +123,7 @@ section id
 theorem hasMFDerivAt_id (x : M) :
     HasMFDerivAt% (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) := by
   refine hasMFDerivAt_iff.2 ⟨continuousAt_id, ?_⟩
-  have : ∀ᶠ y in 𝓝[range I] (extChartAt I x) x, (extChartAt I x ∘ (extChartAt I x).symm) y = y := by
-    apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin x)
-    mfld_set_tac
-  apply HasFDerivWithinAt.congr_of_eventuallyEq (hasFDerivWithinAt_id _ _) this
-  simp only [mfld_simps]
+  exact (hasFDerivWithinAt_id _ _).congr' (extChartAt I x).rightInvOn (mem_extChartAt_target x)
 
 theorem hasMFDerivWithinAt_id (s : Set M) (x : M) :
     HasMFDerivAt[s] (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) :=
@@ -271,13 +267,13 @@ theorem hasMFDerivAt_fst (x : M × M') :
       (ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
   refine hasMFDerivAt_iff.2 ⟨continuous_fst.continuousAt, ?_⟩
   have :
-    ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
+    ∀ᶠ y in 𝓝[(extChartAt (I.prod I') x).target] extChartAt (I.prod I') x x,
       (extChartAt I x.1 ∘ Prod.fst ∘ (extChartAt (I.prod I') x).symm) y = y.1 := by
     /- porting note: was
     apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin (I.prod I') x)
     mfld_set_tac
     -/
-    filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+    filter_upwards [self_mem_nhdsWithin] with y hy
     rw [extChartAt_prod] at hy
     exact (extChartAt I x.1).right_inv hy.1
   apply HasFDerivWithinAt.congr_of_eventuallyEq hasFDerivWithinAt_fst this
@@ -331,13 +327,13 @@ theorem hasMFDerivAt_snd (x : M × M') :
       (ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
   refine hasMFDerivAt_iff.2 ⟨continuous_snd.continuousAt, ?_⟩
   have :
-    ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
+    ∀ᶠ y in 𝓝[(extChartAt (I.prod I') x).target] extChartAt (I.prod I') x x,
       (extChartAt I' x.2 ∘ Prod.snd ∘ (extChartAt (I.prod I') x).symm) y = y.2 := by
     /- porting note: was
     apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin (I.prod I') x)
     mfld_set_tac
     -/
-    filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+    filter_upwards [self_mem_nhdsWithin] with y hy
     rw [extChartAt_prod] at hy
     exact (extChartAt I' x.2).right_inv hy.2
   apply HasFDerivWithinAt.congr_of_eventuallyEq hasFDerivWithinAt_snd this
@@ -487,13 +483,12 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
     HasMFDerivAt[s] (Prod.map f g) p (df.prodMap dg) := by
   rw [hasMFDerivWithinAt_iff] at hf hg
   refine hasMFDerivWithinAt_iff.2 ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
-  have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ range ↑(I.prod I')) ⊆
-      ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ range I) ×ˢ
-        ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ range I') := by
-    simp only [mfld_simps]
-    rw [range_prodMap, I.toPartialEquiv.prod_symm, (chartAt H p.1).toPartialEquiv.prod_symm]
-    intro p₀ ⟨hp₀, ⟨hp₁₁, hp₁₂⟩⟩
-    exact ⟨⟨by simp_all; grind, by assumption⟩, ⟨by simp_all; grind, by assumption⟩⟩
+  have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ (extChartAt (I.prod I') p).target) ⊆
+      ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ (extChartAt I p.1).target) ×ˢ
+        ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ (extChartAt I' p.2).target) := by
+    rw [extChartAt_prod]
+    rintro y ⟨hs, h₁, h₂⟩
+    exact ⟨⟨⟨_, hs, rfl⟩, h₁⟩, ⟨⟨_, hs, rfl⟩, h₂⟩⟩
   rw [writtenInExtChartAt_prod]
   apply HasFDerivWithinAt.mono ?_ better
   apply HasFDerivWithinAt.prodMap
@@ -706,39 +701,35 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] {p : M ⊕ M'}
 
 /-- In extended charts at `p`, `Sum.swap` looks like the identity near `p`. -/
 lemma writtenInExtChartAt_sumSwap_eventuallyEq_id :
-    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[range I] (I <| chartAt H p p)] id := by
+    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[(extChartAt I p).target] (I <| chartAt H p p)] id := by
   cases p with
     | inl x =>
-      let t := I.symm ⁻¹' (chartAt H x).target ∩ range I
-      have : EqOn (writtenInExtChartAt I I (Sum.inl x) (@Sum.swap M M')) id t := by
+      have : EqOn (writtenInExtChartAt I I (Sum.inl x) (@Sum.swap M M')) id
+          (I.symm ⁻¹' (chartAt H x).target ∩ range I) := by
         intro y hy
         simp only [writtenInExtChartAt, extChartAt, Sum.swap_inl,
           ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
         dsimp
         rw [Sum.inr_injective.extend_apply, (chartAt H x).right_inv (by grind)]
         exact I.right_inv (by grind)
-      apply Filter.eventually_of_mem ?_ this
-      rw [Filter.inter_mem_iff]
-      refine ⟨I.continuousWithinAt_symm.preimage_mem_nhdsWithin ?_, self_mem_nhdsWithin⟩
-      exact (chartAt H x).open_target.mem_nhds (by simp)
+      refine Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun y hy ↦ this ?_
+      simpa [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, and_comm] using hy
     | inr x =>
-      let t := I.symm ⁻¹' (chartAt H x).target ∩ range I
-      have : EqOn (writtenInExtChartAt I I (Sum.inr x) (@Sum.swap M M')) id t := by
+      have : EqOn (writtenInExtChartAt I I (Sum.inr x) (@Sum.swap M M')) id
+          (I.symm ⁻¹' (chartAt H x).target ∩ range I) := by
         intro y hy
         simp only [writtenInExtChartAt, extChartAt, Sum.swap_inr,
           ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
         dsimp
         rw [Sum.inl_injective.extend_apply, (chartAt H x).right_inv (by grind)]
         exact I.right_inv (by grind)
-      apply Filter.eventually_of_mem ?_ this
-      rw [Filter.inter_mem_iff]
-      refine ⟨I.continuousWithinAt_symm.preimage_mem_nhdsWithin ?_, self_mem_nhdsWithin⟩
-      exact (chartAt H x).open_target.mem_nhds (by simp)
+      refine Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun y hy ↦ this ?_
+      simpa [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr, and_comm] using hy
 
 theorem hasMFDerivAt_sumSwap :
     HasMFDerivAt% (@Sum.swap M M') p (ContinuousLinearMap.id 𝕜 (TangentSpace% p)) := by
   refine hasMFDerivAt_iff.2 ⟨by fun_prop, ?_⟩
-  apply (hasFDerivWithinAt_id _ (range I)).congr_of_eventuallyEq
+  apply (hasFDerivWithinAt_id _ _).congr_of_eventuallyEq
   · exact writtenInExtChartAt_sumSwap_eventuallyEq_id
   · simp only [mfld_simps]
     cases p <;> simp
@@ -756,24 +747,20 @@ theorem mfderiv_sumSwap :
 variable {f : M → N} {q : M} {q' : M'}
 
 lemma writtenInExtChartAt_sumInl_eventuallyEq_id :
-    (writtenInExtChartAt I I q (@Sum.inl M M')) =ᶠ[𝓝[Set.range I] (extChartAt I q q)] id := by
-  have hmem : I.symm ⁻¹'
-      (chartAt H q).target ∩ Set.range I ∈ 𝓝[Set.range I] (extChartAt I q q) := by
-    rw [← I.image_eq (chartAt H q).target]
-    exact (chartAt H q).extend_image_target_mem_nhds (mem_chart_source H q)
-  filter_upwards [hmem] with y hy
+    (writtenInExtChartAt I I q (@Sum.inl M M'))
+      =ᶠ[𝓝[(extChartAt I q).target] (extChartAt I q q)] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  rw [extChartAt_target] at hy
   rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
   simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inl,
     Sum.inl_injective.extend_apply <| chartAt H q,
     (chartAt H q).right_inv (by simpa [Set.mem_preimage, I.left_inv] using hyT)]
 
 lemma writtenInExtChartAt_sumInr_eventuallyEq_id :
-    (writtenInExtChartAt I I q' (@Sum.inr M M')) =ᶠ[𝓝[Set.range I] (extChartAt I q' q')] id := by
-  have hmem : I.symm ⁻¹'
-      (chartAt H q').target ∩ Set.range I ∈ 𝓝[Set.range I] (extChartAt I q' q') := by
-    rw [← I.image_eq (chartAt H q').target]
-    exact (chartAt H q').extend_image_target_mem_nhds (mem_chart_source H q')
-  filter_upwards [hmem] with y hy
+    (writtenInExtChartAt I I q' (@Sum.inr M M'))
+      =ᶠ[𝓝[(extChartAt I q').target] (extChartAt I q' q')] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  rw [extChartAt_target] at hy
   rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
   simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inr,
     Sum.inr_injective.extend_apply <| chartAt H q',
@@ -783,7 +770,7 @@ theorem hasMFDerivWithinAt_inl :
     HasMFDerivAt[s] (@Sum.inl M M') q (ContinuousLinearMap.id 𝕜 (TangentSpace% q)) := by
   refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q (@Sum.inl M M'))
-      =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ Set.range I] (extChartAt I q q)] id :=
+      =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ (extChartAt I q).target] (extChartAt I q q)] id :=
     writtenInExtChartAt_sumInl_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q q) _).congr_of_eventuallyEq this
     (by simp [writtenInExtChartAt, extChartAt])
@@ -797,7 +784,7 @@ theorem hasMFDerivWithinAt_inr {t : Set M'} :
     HasMFDerivAt[t] (@Sum.inr M M') q' (ContinuousLinearMap.id 𝕜 (TangentSpace% q')) := by
   refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q' (@Sum.inr M M'))
-      =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ Set.range I] (extChartAt I q' q')] id :=
+      =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ (extChartAt I q').target] (extChartAt I q' q')] id :=
     writtenInExtChartAt_sumInr_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q' q') _).congr_of_eventuallyEq this
     (by simp [writtenInExtChartAt, extChartAt])

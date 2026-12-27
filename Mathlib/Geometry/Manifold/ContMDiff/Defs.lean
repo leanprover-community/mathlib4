@@ -700,8 +700,7 @@ theorem ContMDiffWithinAt.mono_of_mem_nhdsWithin
     (hf : ContMDiffWithinAt I I' n f s x) (hts : s ∈ 𝓝[t] x) :
     ContMDiffWithinAt I I' n f t x :=
   ⟨hf.1.mono_of_mem_nhdsWithin hts, hf.2.mono_of_mem_nhdsWithin <| inter_mem
-    (nhdsWithin_mono _ (inter_subset_inter_right _ (extChartAt_target_subset_range x))
-      (extChartAt_preimage_mem_nhdsWithin hts))
+    (extChartAt_preimage_mem_nhdsWithin hts)
     (mem_of_superset self_mem_nhdsWithin inter_subset_right)⟩
 
 theorem ContMDiffWithinAt.mono (hf : ContMDiffWithinAt I I' n f s x) (hts : t ⊆ s) :
@@ -877,8 +876,7 @@ theorem contMDiffWithinAt_iff_contMDiffWithinAt_nhdsWithin
 theorem ContMDiffWithinAt.congr_of_eventuallyEq (h : ContMDiffWithinAt I I' n f s x)
     (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) : ContMDiffWithinAt I I' n f₁ s x := by
   refine ⟨h.1.congr_of_eventuallyEq h₁ hx, h.2.congr_of_eventuallyEq ?_ (by simp [hx])⟩
-  filter_upwards [nhdsWithin_mono _ (inter_subset_inter_right _ (extChartAt_target_subset_range x))
-    (extChartAt_preimage_mem_nhdsWithin h₁)] with y (hy : f₁ _ = f _)
+  filter_upwards [extChartAt_preimage_mem_nhdsWithin h₁] with y (hy : f₁ _ = f _)
   simp only [writtenInExtChartAt, comp_apply, hx, hy]
 
 theorem ContMDiffWithinAt.congr (h : ContMDiffWithinAt I I' n f s x) (h₁ : ∀ y ∈ s, f₁ y = f y)

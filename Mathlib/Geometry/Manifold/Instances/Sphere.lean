@@ -468,6 +468,13 @@ private lemma stereographic'_neg {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : s
   simp only [EmbeddingLike.map_eq_zero_iff]
   apply stereographic_neg_apply
 
+private lemma extChartAt_sphere_target {n : ℕ} [Fact (finrank ℝ E = n + 1)]
+    (v : sphere (0 : E) 1) : (extChartAt (𝓡 n) v).target = Set.univ := by
+  rw [extChartAt_target,
+    show chartAt (EuclideanSpace ℝ (Fin n)) v = stereographic' n (-v) from rfl,
+    stereographic'_target]
+  simp
+
 -- Without this option, the lemmas `EmbeddingLike.map_eq_zero_iff` and `Submodule.range_subtype`
 -- are not applied by simp below.
 set_option backward.isDefEq.respectTransparency false in
@@ -477,7 +484,7 @@ of `v` in `E`.
 -/
 theorem range_mvfderiv_subtypeVal {n : ℕ} [Fact (finrank ℝ E = n + 1)] (v : sphere (0 : E) 1) :
     (mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) v).range = (ℝ ∙ (v : E))ᗮ := by
-  rw [((contMDiff_coe_sphere v).mdifferentiableAt one_ne_zero).mvfderiv]
+  rw [((contMDiff_coe_sphere v).mdifferentiableAt one_ne_zero).mvfderiv, extChartAt_sphere_target]
   dsimp [chartAt]
   simp only [fderivWithin_univ, mfld_simps]
   let U := (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) n
@@ -519,7 +526,7 @@ linear map from `TangentSpace (𝓡 n) v` to `E`.  This map is injective. -/
 theorem injective_mvfderiv_subtypeVal_sphere {n : ℕ} [Fact (finrank ℝ E = n + 1)]
     (v : sphere (0 : E) 1) :
     Injective (mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) v) := by
-  rw [((contMDiff_coe_sphere v).mdifferentiableAt one_ne_zero).mvfderiv]
+  rw [((contMDiff_coe_sphere v).mdifferentiableAt one_ne_zero).mvfderiv, extChartAt_sphere_target]
   simp only [chartAt, fderivWithin_univ, mfld_simps]
   let U := (OrthonormalBasis.fromOrthogonalSpanSingleton
       (𝕜 := ℝ) n (ne_zero_of_mem_unit_sphere (-v))).repr

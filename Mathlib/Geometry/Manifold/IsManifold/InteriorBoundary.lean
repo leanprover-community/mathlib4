@@ -411,9 +411,11 @@ lemma MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv {f : M → N} {x :
   let _ : NormedSpace ℝ E' := NormedSpace.restrictScalars ℝ 𝕜 E'
   -- Write everything in terms of extended charts around `x` and `f x`.
   rw [hf.mfderiv] at hf'
-  have hf'' := hf.differentiableWithinAt_writtenInExtChartAt.differentiableAt <| by
-    simpa [← mem_interior_iff_mem_nhds] using! hx
-  rw [fderivWithin_eq_fderiv (I.uniqueDiffOn _ <| by simp) hf''] at hf'
+  have htarget : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) := by
+    rw [← nhdsWithin_eq_nhds.2 (mem_interior_iff_mem_nhds.1 hx)]
+    exact extChartAt_target_mem_nhdsWithin x
+  have hf'' := hf.differentiableWithinAt_writtenInExtChartAt.differentiableAt htarget
+  rw [fderivWithin_eq_fderiv (uniqueDiffWithinAt_extChartAt_target x) hf''] at hf'
   /- Since `writtenInExtChartAt I I' x f` is differentiable with surjective differential at `x`
   over `𝕜`, it also is so over `ℝ`. -/
   replace hf' : Surjective (fderiv ℝ (writtenInExtChartAt I I' x f) (extChartAt I x x)) := by
@@ -426,8 +428,7 @@ lemma MDifferentiableAt.isInteriorPoint_of_surjective_mfderiv {f : M → N} {x :
   have := hf''.mem_interior_convex_of_surjective_fderiv (Filter.inter_mem ?_ ?_) I'.convex_range
     I'.isClosed_range I'.nonempty_interior (writtenInExtChartAt_mapsTo.mono_right ?_) hf'
   · simpa using! this
-  · rw [← nhdsWithin_eq_nhds.2 (mem_interior_iff_mem_nhds.1 hx)]
-    exact extChartAt_target_mem_nhdsWithin x
+  · exact htarget
   · exact extChartAt_preimage_mem_nhds <| hf.continuousAt.preimage_mem_nhds <|
       extChartAt_source_mem_nhds _
   · exact extChartAt_target_subset_range _
