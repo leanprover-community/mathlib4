@@ -24,7 +24,7 @@ and `A` and `B` are filtered.
 
 ## References
 
-* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 3.4.3 -- 3.4.5
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Lemma 3.4.3–3.4.5
 -/
 
 public section

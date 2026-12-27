@@ -46,7 +46,7 @@ Move upstream to `Analysis.InnerProductSpace.Basic`.
 
 * {cite "Jordan1935"}[P. Jordan, J. von Neumann, _On inner products in linear, metric spaces_]
 * [Math StackExchange: Norms Induced by Inner Products and the Parallelogram Law](https://math.stackexchange.com/questions/21792/norms-induced-by-inner-products-and-the-parallelogram-law)
-* [_The Jordan-von Neumann Theorem_](https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf)
+* [Dartmouth Math 113: The Jordan-von Neumann Theorem](https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf)
 
 ## Tags
 

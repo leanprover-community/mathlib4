@@ -18,7 +18,8 @@ computation progresses.
 ## References
 
 * [Hackage: Control.Monad.Writer.Class](https://hackage.haskell.org/package/mtl-2.2.1/docs/Control-Monad-Writer-Class.html)
-* [Original Mark P Jones article introducing `Writer`](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html)
+* [M. P. Jones, _Functional Programming with Overloading and Higher-Order Polymorphism_](https://web.cecs.pdx.edu/~mpj/pubs/springschool.html),
+  the original article introducing `Writer`
 -/
 
 @[expose] public section

@@ -22,8 +22,9 @@ a `c` such that `a + c = b`.  There are several compatibility conditions among
 addition/multiplication and the order relation.  The point of the counterexample is to show that
 monotonicity of multiplication cannot be strengthened to *strict* monotonicity.
 
-Reference:
-{url}`https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology`
+## References
+
+* [Zulip: canonically\_ordered pathology](https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology)
 -/
 
 @[expose] public section

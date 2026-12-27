@@ -30,7 +30,7 @@ our notion of `EffectiveEpi` is often called "strict epi" in the literature.
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1, Example 2.1.12
 * [nLab: Effective epimorphism](https://ncatlab.org/nlab/show/effective+epimorphism)
 * [Stacks: Tag 00WP](https://stacks.math.columbia.edu/tag/00WP)
 -/

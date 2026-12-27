@@ -36,7 +36,7 @@ small colimits.
 
 ## References
 
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3.
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.3
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_]
 * [Stacks: Cocontinuous functors](https://stacks.math.columbia.edu/tag/00XI)
 * {cite "sga-4-tome-1"}[M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie

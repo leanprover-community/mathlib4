@@ -61,7 +61,8 @@ then use it to deduce `buffon_short` in the case `l ≤ d`.
 ## References
 
 * [Wikipedia: Buffon's needle problem](https://en.wikipedia.org/wiki/Buffon%27s_needle_problem)
-* [M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_, Buffon's needle problem](https://www.math.leidenuniv.nl/~hfinkeln/seminarium/stelling_van_Buffon.pdf)
+* {cite "aigner1999proofs"}[M. Aigner, G. M. Ziegler, _Proofs from THE BOOK_], Buffon's needle
+  problem
 * [Archive of Formal Proofs: Buffon's Needle Problem](https://www.isa-afp.org/entries/Buffons_Needle.html)
 -/
 

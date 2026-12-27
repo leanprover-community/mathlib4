@@ -65,8 +65,8 @@ which can be convenient.
 ## References
 
 * {cite "maclanemoerdijk1992"}[S. Mac Lane, I. Moerdijk, _Sheaves in Geometry and Logic_],
-  Chapter III, Section 4.
-* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+  Chapter III, Section 4
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1
 * [Stacks: Sheaves](https://stacks.math.columbia.edu/tag/00VL) (sheaves on a pretopology or site)
 * [Stacks: The topology defined by a site](https://stacks.math.columbia.edu/tag/00ZB) (sheaves on a topology)
 -/

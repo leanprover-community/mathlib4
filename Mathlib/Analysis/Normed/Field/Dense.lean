@@ -34,7 +34,7 @@ approximated by a _separable_ polynomial.
 
 ## References
 
-[Notes](https://math.stanford.edu/%7Econrad/248APage/handouts/algclosurecomp.pdf) by Brian Conrad.
+* [B. Conrad, _Completion of algebraic closure_](https://math.stanford.edu/%7Econrad/248APage/handouts/algclosurecomp.pdf)
 
 ## Tags
 

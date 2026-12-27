@@ -30,7 +30,6 @@ in Set Theory, state in imperative programming, and others, see
 ## References
 
 * {cite "dialectica1989"}[V. de Paiva, _The Dialectica Categories_]
-  ([pdf](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-213.pdf))
 * {cite "MossVonGlehn2018"}[S. K. Moss, T. von Glehn, _Dialectica models of type theory_]
 
 [nLab]: https://ncatlab.org/nlab/show/linear+type+theory

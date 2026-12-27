@@ -43,7 +43,7 @@ algebraic closure, algebraically closed
   For the stronger fact that only requires every such polynomial has a root in `K`,
   see `IsAlgClosure.of_exists_root`.
 
-  Reference: {url}`https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf`, Theorem 2
+  See [K. Conrad, _Constructing Algebraic Closures_](https://kconrad.math.uconn.edu/blurbs/galoistheory/algclosure.pdf), Theorem 2.
 -/
 
 @[expose] public section
