@@ -26,7 +26,7 @@ second countable.
 
 ## Notation
 
-- `ℝₗ`: Sorgenfrey line.
+* `ℝₗ`: Sorgenfrey line.
 
 ## TODO
 
@@ -103,14 +103,14 @@ theorem nhds_countable_basis_Ico_inv_pnat (a : ℝₗ) :
 theorem nhds_antitone_basis_Ico_inv_pnat (a : ℝₗ) :
     (𝓝 a).HasAntitoneBasis fun n : ℕ+ => Ico a (a + (n : ℝₗ)⁻¹) :=
   ⟨nhds_basis_Ico_inv_pnat a, monotone_const.Ico <| Antitone.const_add
-    (fun k _l hkl => inv_anti₀ (Nat.cast_pos.2 k.property)
-      (Nat.mono_cast <| Subtype.coe_le_coe.2 hkl)) _⟩
+    (fun k _l hkl => inv_anti₀ (Nat.cast_pos.2 k.pos)
+      (Nat.mono_cast <| (PNat.coe_le_coe _ _).2 hkl)) _⟩
 
 theorem isOpen_iff {s : Set ℝₗ} : IsOpen s ↔ ∀ x ∈ s, ∃ y > x, Ico x y ⊆ s :=
   isOpen_iff_mem_nhds.trans <| forall₂_congr fun x _ => (nhds_basis_Ico x).mem_iff
 
 theorem isClosed_iff {s : Set ℝₗ} : IsClosed s ↔ ∀ x, x ∉ s → ∃ y > x, Disjoint (Ico x y) s := by
-  simp only [← isOpen_compl_iff, isOpen_iff, mem_compl_iff, subset_compl_iff_disjoint_right]
+  simp [← isOpen_compl_iff, isOpen_iff, subset_compl_iff_disjoint_right]
 
 theorem exists_Ico_disjoint_closed {a : ℝₗ} {s : Set ℝₗ} (hs : IsClosed s) (ha : a ∉ s) :
     ∃ b > a, Disjoint (Ico a b) s :=
