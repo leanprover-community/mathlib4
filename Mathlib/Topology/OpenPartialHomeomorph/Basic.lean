@@ -28,9 +28,15 @@ variable {X : Type*} {Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 namespace OpenPartialHomeomorph
 
 /-- The identity on the whole space as an open partial homeomorphism. -/
-@[simps! (attr := mfld_simps) -fullyApplied apply, simps! -isSimp source target]
-protected def refl (X : Type*) [TopologicalSpace X] : OpenPartialHomeomorph X X :=
-  (Homeomorph.refl X).toOpenPartialHomeomorph
+@[simps! -isSimp source target, instance_reducible]
+protected def refl (X : Type*) [TopologicalSpace X] : OpenPartialHomeomorph X X where
+  toPartialHomeomorph := .refl X
+  open_source := isOpen_univ
+  open_target := isOpen_univ
+
+@[simp, mfld_simps]
+theorem refl_apply (X : Type*) [TopologicalSpace X] : ⇑(OpenPartialHomeomorph.refl X) = id :=
+  rfl
 
 @[simp, mfld_simps]
 theorem refl_partialEquiv : (OpenPartialHomeomorph.refl X).toPartialEquiv = PartialEquiv.refl X :=

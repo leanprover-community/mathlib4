@@ -143,7 +143,7 @@ instance [Inhabited α] [Inhabited β] : Inhabited (PartialEquiv α β) :=
       eqOn_empty _ _⟩⟩
 
 /-- The inverse of a partial equivalence -/
-@[symm]
+@[symm, instance_reducible]
 protected def symm : PartialEquiv β α where
   toFun := e.invFun
   invFun := e.toFun
@@ -518,9 +518,19 @@ theorem restr_eq_of_source_subset {e : PartialEquiv α β} {s : Set α} (h : e.s
 theorem restr_univ {e : PartialEquiv α β} : e.restr univ = e :=
   restr_eq_of_source_subset (subset_univ _)
 
-/-- The identity partial equiv -/
-protected def refl (α : Type*) : PartialEquiv α α :=
-  (Equiv.refl α).toPartialEquiv
+/-- The identity partial equiv.
+
+The maps are `fun x ↦ x`, not `id`, so that they unfold at instance transparency. -/
+@[instance_reducible]
+protected def refl (α : Type*) : PartialEquiv α α where
+  toFun x := x
+  invFun x := x
+  source := univ
+  target := univ
+  map_source' _ _ := trivial
+  map_target' _ _ := trivial
+  left_inv' _ _ := rfl
+  right_inv' _ _ := rfl
 
 @[simp, mfld_simps]
 theorem refl_source : (PartialEquiv.refl α).source = univ :=
@@ -766,11 +776,12 @@ section Prod
 
 set_option linter.style.whitespace false in -- manual alignment is not recognised
 /-- The product of two partial equivalences, as a partial equivalence on the product. -/
+@[instance_reducible]
 def prod (e : PartialEquiv α β) (e' : PartialEquiv γ δ) : PartialEquiv (α × γ) (β × δ) where
   source := e.source ×ˢ e'.source
   target := e.target ×ˢ e'.target
-  toFun p := (e p.1, e' p.2)
-  invFun p := (e.symm p.1, e'.symm p.2)
+  toFun p := (e.toFun p.1, e'.toFun p.2)
+  invFun p := (e.invFun p.1, e'.invFun p.2)
   map_source' p hp := by simp_all
   map_target' p hp := by simp_all
   left_inv' p hp   := by simp_all
@@ -860,16 +871,21 @@ section Pi
 variable {ι : Type*} {αi βi γi : ι → Type*}
 
 /-- The product of a family of partial equivalences, as a partial equivalence on the pi type. -/
-@[simps (attr := mfld_simps) -fullyApplied apply source target]
+@[simps (attr := mfld_simps) -fullyApplied source target, instance_reducible]
 protected def pi (ei : ∀ i, PartialEquiv (αi i) (βi i)) : PartialEquiv (∀ i, αi i) (∀ i, βi i) where
-  toFun := Pi.map fun i ↦ ei i
-  invFun := Pi.map fun i ↦ (ei i).symm
+  toFun f i := (ei i).toFun (f i)
+  invFun f i := (ei i).invFun (f i)
   source := pi univ fun i => (ei i).source
   target := pi univ fun i => (ei i).target
   map_source' _ hf i hi := (ei i).map_source (hf i hi)
   map_target' _ hf i hi := (ei i).map_target (hf i hi)
   left_inv' _ hf := funext fun i => (ei i).left_inv (hf i trivial)
   right_inv' _ hf := funext fun i => (ei i).right_inv (hf i trivial)
+
+@[simp, mfld_simps]
+theorem pi_apply (ei : ∀ i, PartialEquiv (αi i) (βi i)) :
+    ⇑(PartialEquiv.pi ei) = Pi.map fun i ↦ ei i :=
+  rfl
 
 @[simp, mfld_simps]
 theorem pi_symm (ei : ∀ i, PartialEquiv (αi i) (βi i)) :
