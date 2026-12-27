@@ -490,7 +490,7 @@ theorem exists_diffeomorph_unitDisc_map_eq_zero {U : Opens ℂ} [SimplyConnected
     contMDiff_toFun := UnitDisc.contMDiff_coe_comp_iff.mp fun x ↦ contMDiffAt_subtype_iff.mpr
       (hfd.analyticAt (U.isOpen.mem_nhds x.property)).contDiffAt.contMDiffAt
     contMDiff_invFun w := ?_ }, ?_⟩
-  · refine (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff _ _ _).mp ?_
+  · refine (ContMDiffAt.subtypeVal_comp_iff _ _ _).mp ?_
     have := hfd.analyticAt_invFunOn U.isOpen hbij.injOn (hmaps (hw w))
     rw [hright (hw w)] at this
     exact this.contDiffAt.contMDiffAt.comp w (UnitDisc.contMDiff_coe w)

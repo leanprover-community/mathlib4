@@ -1098,7 +1098,9 @@ Q925854:
 
 Q927051:
   title: Riemann mapping theorem
-  decl: Complex.exists_bijOn_unitBall_map_eq_zero
+  decls:
+    - Complex.exists_bijOn_unitBall_map_eq_zero
+    - Complex.exists_diffeomorph_unitDisc_map_eq_zero
   authors: Vincent Beffara (RMT4), Yury Kudryashov (Mathlib)
   url: https://github.com/vbeffara/RMT4
   date: 2024
