@@ -1023,7 +1023,7 @@ If `μ` is inner regular for finite measure sets with respect to compact sets,
 then any null measurable set of finite measure can be approximated in measure by an open set.
 See also `Set.exists_isOpen_lt_of_lt` and `MeasurableSet.exists_isOpen_diff_lt`
 for the case of an outer regular measure. -/
-lemma theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
+theorem _root_.MeasureTheory.NullMeasurableSet.exists_isOpen_symmDiff_lt
     [InnerRegularCompactLTTop μ] [IsLocallyFiniteMeasure μ] [R1Space X] [BorelSpace X]
     {s : Set X} (hs : NullMeasurableSet s μ) (hμs : μ s ≠ ∞) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ U, IsOpen U ∧ μ U < ∞ ∧ μ (U ∆ s) < ε := by
