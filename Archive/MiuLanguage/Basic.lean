@@ -12,7 +12,7 @@ public import Mathlib.Tactic.Linarith
 
 The [MIU formal system](https://en.wikipedia.org/wiki/MU_puzzle) was introduced by Douglas
 Hofstadter in the first chapter of his 1979 book,
-[Gödel, Escher, Bach](https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach).
+{cite "Hofstadter-1979"}[_Gödel, Escher, Bach_].
 The system is defined by four rules of inference, one axiom, and an alphabet of three symbols:
 `M`, `I`, and `U`.
 

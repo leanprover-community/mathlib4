@@ -23,8 +23,8 @@ vertex has at least √n colored neighbors.
 
 A fun summer collaboration by
 Reid Barton, Johan Commelin, Jesse Michael Han, Chris Hughes, Robert Y. Lewis, and Patrick Massot,
-based on Don Knuth's account of the story
-({url}`https://www.cs.stanford.edu/~knuth/papers/huang.pdf`),
+based on Don Knuth's account of the story,
+[D. E. Knuth, _A computational proof of Huang's degree theorem_](https://cs.stanford.edu/~knuth/papers/huang.pdf),
 using the Lean theorem prover ({url}`https://leanprover.github.io/`),
 by Leonardo de Moura at Microsoft Research, and his collaborators
 ({url}`https://leanprover.github.io/people/`),

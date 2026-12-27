@@ -11,7 +11,7 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 /-! # Linear topologies on modules and rings
 
 Let `M` be a (left) module over a ring `R`. Following
-[Stacks: Definition 15.36.1](https://stacks.math.columbia.edu/tag/07E8), we say that a
+[Stacks 07E8](https://stacks.math.columbia.edu/tag/07E8), we say that a
 topology on `M` is _`R`-linear_ if it is invariant by translations and admits a basis of
 neighborhoods of 0 consisting of (left) `R`-submodules.
 

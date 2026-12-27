@@ -20,8 +20,8 @@ In this file we show the isomorphism
   `CliffordAlgebra.ofBaseChange A Q`.
 
 This covers a more general case of the complexification of clifford algebras (as described in §2.2
-of {url}`https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf`), where ℂ and ℝ are replaced by an
-`R`-algebra `A` (where `2 : R` is invertible).
+of [J. Figueroa-O'Farrill, _Clifford algebras: the classification_](https://empg.maths.ed.ac.uk/Activities/Spin/Lecture2.pdf)),
+where ℂ and ℝ are replaced by an `R`-algebra `A` (where `2 : R` is invertible).
 
 We show the additional results:
 
