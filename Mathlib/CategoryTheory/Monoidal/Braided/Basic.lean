@@ -263,7 +263,7 @@ I couldn't find a detailed proof in print, but this is discussed in:
 
 * {cite "Joyal_Street"}[Joyal–Street 1986], Proposition 1
 * {cite "joyalStreet1993"}[Joyal–Street 1993], Proposition 2.1
-* {cite "egno15"}[Etingof–Gelaki–Nikshych–Ostrik 2015], Exercise 8.1.6
+* {cite "egno15"}[Etingof et al. 2015], Exercise 8.1.6
 -/
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
