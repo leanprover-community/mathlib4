@@ -176,7 +176,7 @@ lemma equiv_iff_eq_of_Z_eq [NoZeroDivisors R] {P Q : Fin 3 → R} (hz : P z = Q 
   equiv_iff_eq_of_Z_eq' hz <| mem_nonZeroDivisors_of_ne_zero hQz
 
 lemma Z_eq_zero_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : P z = 0 ↔ Q z = 0 := by
-  rcases h with ⟨_, rfl⟩
+  rcases h with ⟨-, rfl⟩
   simp only [Units.smul_def, smul_fin3_ext, Units.mul_right_eq_zero]
 
 lemma X_eq_of_equiv {P Q : Fin 3 → R} (h : P ≈ Q) : P x * Q z = Q x * P z := by
@@ -535,10 +535,10 @@ lemma map_nonsingular (hf : Function.Injective f) (P : Fin 3 → R) :
 variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebra R B] [Algebra S B]
   [IsScalarTower R S B] (f : A →ₐ[S] B)
 
-lemma map_baseChange : (W'⁄A).map f.toRingHom = W'⁄B :=
+lemma map_baseChange : (W'⁄A).map f = W'⁄B :=
   WeierstrassCurve.map_baseChange W' f
 
-lemma baseChange_polynomial : (W'⁄B).polynomial = .map f.toRingHom (W'⁄A).polynomial := by
+lemma baseChange_polynomial : (W'⁄B).polynomial = .map f (W'⁄A).polynomial := by
   rw [← map_polynomial, map_baseChange]
 
 variable {W'} in
@@ -551,13 +551,13 @@ lemma baseChange_equation (hf : Function.Injective f) (P : Fin 3 → A) :
     (W'⁄B).Equation (f ∘ P) ↔ (W'⁄A).Equation P := by
   rw [← AlgHom.coe_toRingHom, ← map_equation _ hf, map_baseChange]
 
-lemma baseChange_polynomialX : (W'⁄B).polynomialX = .map f.toRingHom (W'⁄A).polynomialX := by
+lemma baseChange_polynomialX : (W'⁄B).polynomialX = .map f (W'⁄A).polynomialX := by
   rw [← map_polynomialX, map_baseChange]
 
-lemma baseChange_polynomialY : (W'⁄B).polynomialY = .map f.toRingHom (W'⁄A).polynomialY := by
+lemma baseChange_polynomialY : (W'⁄B).polynomialY = .map f (W'⁄A).polynomialY := by
   rw [← map_polynomialY, map_baseChange]
 
-lemma baseChange_polynomialZ : (W'⁄B).polynomialZ = .map f.toRingHom (W'⁄A).polynomialZ := by
+lemma baseChange_polynomialZ : (W'⁄B).polynomialZ = .map f (W'⁄A).polynomialZ := by
   rw [← map_polynomialZ, map_baseChange]
 
 variable {f} in

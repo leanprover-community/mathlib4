@@ -327,25 +327,25 @@ def Algebra.kerTensorProductMapIdToAlgHomEquiv
     Algebra.TensorProduct.map (.id _ _) (IsScalarTower.toAlgHom _ _ _)
   let ePp : A ⊗[R] S ≃ₐ[S] S ⊗[R] A :=
     .ofCommutes (Algebra.TensorProduct.comm _ _ _).toRingEquiv fun _ ↦ rfl
-  let e₃ : φ.toRingHom.ker ≃ₗ[R] A ⊗[R] (RingHom.ker (algebraMap S T)) :=
+  let e₃ : φ.ker ≃ₗ[R] A ⊗[R] (RingHom.ker (algebraMap S T)) :=
     (LinearMap.kerLTensorEquivOfSurjective (IsScalarTower.toAlgHom R S T).toLinearMap
       h₁ A).restrictScalars R
-  let e₄' : φ.toRingHom.ker ≃ₗ[R] (A ⊗[R] S) ⊗[S] (RingHom.ker (algebraMap S T)) :=
+  let e₄' : φ.ker ≃ₗ[R] (A ⊗[R] S) ⊗[S] (RingHom.ker (algebraMap S T)) :=
     e₃ ≪≫ₗ _root_.TensorProduct.comm _ _ _ ≪≫ₗ
       (AlgebraTensorModule.cancelBaseChange _ _ S _ _).symm.restrictScalars R ≪≫ₗ
       (AlgebraTensorModule.congr (.refl S _) ePp.symm.toLinearEquiv).restrictScalars R ≪≫ₗ
       (_root_.TensorProduct.comm _ _ _).restrictScalars R
-  let e₄ : (A ⊗[R] S) ⊗[S] (RingHom.ker (algebraMap S T)) ≃ₗ[A ⊗[R] S] φ.toRingHom.ker :=
+  let e₄ : (A ⊗[R] S) ⊗[S] (RingHom.ker (algebraMap S T)) ≃ₗ[A ⊗[R] S] φ.ker :=
     { __ := e₄'.symm, map_smul' r' x := by
         dsimp
         induction x with
-        | add x y _ _ => simp only [smul_add, LinearEquiv.map_add, *]
+        | add x y _ _ => simp [LinearEquiv.map_add, *]
         | tmul x y =>
         induction x with
-        | add x y _ _ => simp only [smul_add, add_tmul, LinearEquiv.map_add, *]
+        | add x y _ _ => simp [add_tmul, LinearEquiv.map_add, *]
         | tmul x z =>
         induction r' with
-        | add x y _ _ => simp only [add_smul, LinearEquiv.map_add, *]
+        | add x y _ _ => simp [add_smul, LinearEquiv.map_add, *]
         | tmul r s =>
         rw [smul_tmul']
         ext1

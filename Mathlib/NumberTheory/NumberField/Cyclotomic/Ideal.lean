@@ -90,7 +90,6 @@ instance liesOver_span_zeta_sub_one : (span {hζ.toInteger - 1}).LiesOver 𝒑 :
   exact p_mem_span_zeta_sub_one p k hζ
 
 theorem inertiaDeg_span_zeta_sub_one : inertiaDeg (span {hζ.toInteger - 1}) ℤ = 1 := by
-  have : IsMaximal (span {hζ.toInteger - 1}) := .of_liesOver_isMaximal _ 𝒑
   rw [← Nat.pow_right_inj hp.out.one_lt, pow_one, pow_inertiaDeg,
     absNorm_span_zeta_sub_one]
 
@@ -103,8 +102,8 @@ attribute [local instance] FractionRing.liftAlgebra in
 theorem map_eq_span_zeta_sub_one_pow :
     (map (algebraMap ℤ (𝓞 K)) 𝒑) = span {hζ.toInteger - 1} ^ Module.finrank ℚ K := by
   have : IsGalois ℚ K := isGalois {p ^ (k + 1)} ℚ K
-  have : IsGalois (FractionRing ℤ) (FractionRing (𝓞 K)) := by
-    refine IsGalois.of_equiv_equiv (f := (FractionRing.algEquiv ℤ ℚ).toRingEquiv.symm)
+  have : IsGalois (FractionRing ℤ) (FractionRing (𝓞 K)) :=
+    IsGalois.of_equiv_equiv (f := (FractionRing.algEquiv ℤ ℚ).toRingEquiv.symm)
       (g := (FractionRing.algEquiv (𝓞 K) K).toRingEquiv.symm) <|
         RingHom.ext fun x ↦ IsFractionRing.algEquiv_commutes (FractionRing.algEquiv ℤ ℚ).symm
           (FractionRing.algEquiv (𝓞 K) K).symm _
@@ -135,7 +134,6 @@ theorem ncard_primesOver_of_prime_pow :
   have : IsGalois ℚ K := isGalois {p ^ (k + 1)} ℚ K
   have h_main := ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn 𝒑 (𝓞 K) Gal(K/ℚ)
   have hζ := hK.zeta_spec
-  have := liesOver_span_zeta_sub_one p k hζ
   rwa [ramificationIdxIn_eq_ramificationIdx 𝒑 (span {hζ.toInteger - 1}) Gal(K/ℚ),
     inertiaDegIn_eq_inertiaDeg 𝒑 (span {hζ.toInteger - 1}) Gal(K/ℚ),
     inertiaDeg_span_zeta_sub_one,
@@ -187,13 +185,16 @@ instance isPrime_span_zeta_sub_one' : IsPrime (span {hζ.toInteger - 1}) := by
 
 /-- If `2 < p`, then `2` is not in the ideal `(ζ - 1)`, where `ζ` is a primitive `p`-th root of
 unity. -/
-theorem two_notMem_span_zeta_sub_one' (h : 2 < p) : (2 : 𝓞 K) ∉ span {hζ.toInteger - 1} := by
+theorem two_notMem_span_zeta_sub_one (h : 2 < p) : (2 : 𝓞 K) ∉ span {hζ.toInteger - 1} := by
   rw [mem_span_singleton]
   rw [← pow_one p] at hK hζ
   exact hζ.toInteger_sub_one_not_dvd_two h.ne'
 
+@[deprecated (since := "2026-11-23")]
+alias two_notMem_span_zeta_sub_one' := IsCyclotomicExtension.Rat.two_notMem_span_zeta_sub_one
+
 @[deprecated (since := "2026-09-28")]
-alias two_not_mem_span_zeta_sub_one' := two_notMem_span_zeta_sub_one'
+alias two_not_mem_span_zeta_sub_one' := two_notMem_span_zeta_sub_one
 
 omit hp hK [NumberField K] in
 lemma associated_sub_one_of_isPrimitiveRoot [NeZero p] {η : K} (hη : IsPrimitiveRoot η p) :

@@ -93,7 +93,7 @@ lemma term_one {n : ℕ} (hn : 0 < n) :
     term n 1 = (log (n + 1) - log n) - 1 / (n + 1) := by
   have hv : ∀ x ∈ uIcc (n : ℝ) (n + 1), 0 < x := by
     intro x hx
-    rw [uIcc_of_le (by simp only [le_add_iff_nonneg_right, zero_le_one])] at hx
+    rw [uIcc_of_le (by simp)] at hx
     exact (Nat.cast_pos.mpr hn).trans_le hx.1
   calc term n 1
     _ = ∫ x : ℝ in n..(n + 1), (x - n) / x ^ 2 := by
@@ -165,7 +165,7 @@ lemma term_of_lt {n : ℕ} (hn : 0 < n) {s : ℝ} (hs : 1 < s) :
     - n / s * (1 / n ^ s - 1 / (n + 1) ^ s) := by
   have hv : ∀ x ∈ uIcc (n : ℝ) (n + 1), 0 < x := by
     intro x hx
-    rw [uIcc_of_le (by simp only [le_add_iff_nonneg_right, zero_le_one])] at hx
+    rw [uIcc_of_le (by simp)] at hx
     exact (Nat.cast_pos.mpr hn).trans_le hx.1
   calc term n s
     _ = ∫ x : ℝ in n..(n + 1), (x - n) / x ^ (s + 1) := by rfl
@@ -385,7 +385,7 @@ lemma tendsto_Gamma_term_aux : Tendsto (fun s ↦ 1 / (s - 1) - 1 / Gammaℝ s /
   refine this.congr' ?_
   have : {z | 0 < re z} ∈ 𝓝 (1 : ℂ) := by
     apply (continuous_re.isOpen_preimage _ isOpen_Ioi).mem_nhds
-    simp only [mem_preimage, one_re, mem_Ioi, zero_lt_one]
+    simp
   rw [EventuallyEq, eventually_nhdsWithin_iff]
   filter_upwards [this] with a ha _
   rw [Pi.div_apply, ← sub_div, div_right_comm, sub_div' (Gammaℝ_ne_zero_of_re_pos ha), one_mul]
@@ -444,7 +444,7 @@ lemma riemannZeta_one_ne_zero : riemannZeta 1 ≠ 0 := by
     exact (lt_trans Real.exp_one_lt_d9 (by norm_num)).trans_le
       <| mul_le_mul_of_nonneg_left Real.two_le_pi (by simp)
 
-/-- **Conjugation symmetry of the Riemann zeta function**: `ζ (conj s) = conj (ζ s)`.
+/-- *Conjugation symmetry of the Riemann zeta function*: `ζ (conj s) = conj (ζ s)`.
 
 Since `ζ` has real Dirichlet coefficients, `conj (ζ (conj z)) = ζ z` holds termwise for
 `1 < re z`, and the identity principle propagates this to all `s ≠ 1`; the junk value `ζ 1` is
@@ -476,7 +476,7 @@ theorem riemannZeta_conj (s : ℂ) : riemannZeta (conj s) = conj (riemannZeta s)
           ((isOpen_lt continuous_const continuous_re).mem_nhds (by simp)) hgz)
     simpa using congrArg (starRingEnd ℂ) (heq hs)
 
-/-- **Conjugation symmetry of the completed zeta function** for `0 < re s`, where the
+/-- *Conjugation symmetry of the completed zeta function* for `0 < re s`, where the
 relation `Λ s = ζ s * Γ_ℝ s` is available. -/
 private theorem completedRiemannZeta_conj_of_re_pos {s : ℂ} (hs : 0 < s.re) :
     completedRiemannZeta (conj s) = conj (completedRiemannZeta s) := by
@@ -490,7 +490,7 @@ private theorem completedRiemannZeta_conj_of_re_pos {s : ℂ} (hs : 0 < s.re) :
 -- TODO: prove the analogous conjugation symmetry for `completedHurwitzZetaEven`,
 -- `completedHurwitzZetaOdd` and `DirichletCharacter.completedLFunction`, and deduce this
 -- lemma as a special case.
-/-- **Conjugation symmetry of the completed zeta function**: `Λ (conj s) = conj (Λ s)`.
+/-- *Conjugation symmetry of the completed zeta function*: `Λ (conj s) = conj (Λ s)`.
 
 For `0 < re s` this is `riemannZeta_conj` together with `Gammaℝ_conj`; the remaining
 half-plane follows from the functional equation `completedRiemannZeta_one_sub`. -/

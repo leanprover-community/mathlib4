@@ -211,7 +211,7 @@ variable (R A)
 @[simps!] protected def id : A →ₗc[R] A :=
   { LinearMap.id with
     counit_comp := by ext; rfl
-    map_comp_comul := by simp only [map_id, LinearMap.id_comp, LinearMap.comp_id] }
+    map_comp_comul := by simp }
 
 variable {R A}
 

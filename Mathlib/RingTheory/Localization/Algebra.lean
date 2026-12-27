@@ -52,7 +52,7 @@ noncomputable def RingHom.toKerIsLocalization (hy : M ≤ Submonoid.comap g T) :
     RingHom.ker g →ₗ[R] RingHom.ker (IsLocalization.map Q g hy : S →+* Q) where
   toFun x := ⟨algebraMap R S x, by simp [RingHom.mem_ker, RingHom.mem_ker.mp x.property]⟩
   map_add' x y := by
-    simp only [Submodule.coe_add, map_add, AddMemClass.mk_add_mk]
+    simp
   map_smul' a x := by
     simp only [SetLike.val_smul, smul_eq_mul, map_mul, id_apply, SetLike.mk_smul_of_tower_mk,
       Algebra.smul_def]
@@ -153,11 +153,11 @@ open IsLocalization
 
 /-- The canonical linear map from the kernel of an algebra homomorphism to its localization. -/
 noncomputable def AlgHom.toKerIsLocalization (f : A →ₐ[R] B) :
-    f.toRingHom.ker →ₗ[A] (mapₐ M Rₚ Aₚ Bₚ f).toRingHom.ker :=
+    f.ker →ₗ[A] (mapₐ M Rₚ Aₚ Bₚ f).ker :=
   RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f)
 
 @[simp]
-lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : f.toRingHom.ker) :
+lemma AlgHom.toKerIsLocalization_apply (f : A →ₐ[R] B) (x : f.ker) :
     AlgHom.toKerIsLocalization M Rₚ Aₚ Bₚ f x =
       RingHom.toKerIsLocalization Aₚ Bₚ f.toRingHom (algebraMapSubmonoid_le_comap M f) x :=
   rfl

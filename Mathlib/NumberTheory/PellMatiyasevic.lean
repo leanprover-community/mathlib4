@@ -288,7 +288,7 @@ theorem eq_pellZd (b : ℤ√(d a)) (b1 : 1 ≤ b) (hp : IsPell b) : ∃ n, b = 
         Zsqrtd.le_of_le_le (Int.ofNat_le_ofNat_of_le <| le_of_lt <| n_lt_xn _ _)
           (Int.natCast_nonneg _)
 
-/-- Every solution to **Pell's equation** is recursively obtained from the initial solution
+/-- Every solution to *Pell's equation* is recursively obtained from the initial solution
 `(1,0)` using the recursion `pell`. -/
 theorem eq_pell {x y : ℕ} (hp : x * x - d a * y * y = 1) : ∃ n, x = xn a1 n ∧ y = yn a1 n :=
   have : (1 : ℤ√(d a)) ≤ ⟨x, y⟩ :=
@@ -816,7 +816,6 @@ theorem eq_pow_of_pell_lem {a y k : ℕ} (hy0 : y ≠ 0) (hk0 : k ≠ 0) (hyk : 
     (↑(y ^ k) : ℤ) < a := Nat.cast_lt.2 hyk
     _ ≤ (a : ℤ) ^ 2 - (a - 1 : ℤ) ^ 2 - 1 := by lia
     _ ≤ (a : ℤ) ^ 2 - (a - y : ℤ) ^ 2 - 1 := by
-      have := hya.le
       gcongr <;> norm_cast <;> lia
     _ = 2 * a * y - y * y - 1 := by ring
 
