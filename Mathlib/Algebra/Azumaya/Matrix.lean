@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Azumaya.Defs
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.LinearAlgebra.Matrix.StdBasis
 
 /-!
 # Matrix algebra is an Azumaya algebra over R

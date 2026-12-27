@@ -10,6 +10,7 @@ public import Mathlib.LinearAlgebra.AffineSpace.Midpoint
 public import Mathlib.LinearAlgebra.AffineSpace.Slope
 
 import Mathlib.Algebra.Order.Module.Synonym
+public import Mathlib.Tactic.Positivity.Core
 
 /-!
 # Ordered modules as affine spaces

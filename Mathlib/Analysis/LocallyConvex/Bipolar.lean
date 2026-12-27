@@ -10,6 +10,7 @@ public import Mathlib.Analysis.LocallyConvex.Polar
 public import Mathlib.Analysis.RCLike.Basic
 
 import Mathlib.Analysis.Normed.Module.Dual
+import Mathlib.Analysis.LocallyConvex.Separation
 
 /-!
 # Bipolar Theorem

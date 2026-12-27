@@ -6,6 +6,7 @@ Authors: Violeta Hernández Palacios
 module
 
 public import Mathlib.SetTheory.Cardinal.Cofinality.Enum
+public import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Club sets and stationary sets

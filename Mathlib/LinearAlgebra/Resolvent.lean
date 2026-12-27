@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.GroupTheory.GroupAction.Basic
 
 /-!
 # Resolvent of partially defined linear maps

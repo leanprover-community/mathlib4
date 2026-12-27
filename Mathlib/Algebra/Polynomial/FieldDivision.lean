@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 
 import Mathlib.Algebra.NoZeroSMulDivisors.Basic
 import Mathlib.Algebra.Order.Group.Finset
-import Mathlib.Data.Multiset.Fintype
 
 /-!
 # Theory of univariate polynomials

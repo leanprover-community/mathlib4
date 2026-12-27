@@ -10,7 +10,6 @@ public import Mathlib.NumberTheory.FermatPsp
 public import Mathlib.Tactic.NormNum.Prime
 
 import Mathlib.Data.Nat.Factorization.PrimePow
-import Mathlib.Tactic.Simproc.Factors
 
 /-!
 # Carmichael numbers

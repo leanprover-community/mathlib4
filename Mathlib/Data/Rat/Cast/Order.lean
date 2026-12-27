@@ -5,10 +5,11 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Order.Field.Rat
 public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Order.Interval.Set.OrderEmbedding
 public import Mathlib.Tactic.Positivity.Core
+public import Mathlib.Algebra.Order.Nonneg.Ring
+public import Mathlib.Algebra.Order.Ring.Rat
 
 /-!
 # Casts of rational numbers into linear ordered fields.

@@ -5,13 +5,12 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Algebra.Field.Rat
-public import Mathlib.Algebra.Order.Nonneg.Field
 public import Mathlib.Algebra.Order.Nonneg.Ring
 public import Mathlib.Algebra.Order.Ring.Rat
-public import Mathlib.Data.NNRat.Defs
 
 import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 
 /-!
 # The rational numbers form a linear ordered field

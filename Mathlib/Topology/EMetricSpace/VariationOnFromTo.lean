@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
 
 /-!
 # Signed variation

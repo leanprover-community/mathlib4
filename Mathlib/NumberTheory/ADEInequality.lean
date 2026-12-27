@@ -11,6 +11,7 @@ public import Mathlib.Tactic.NormNum
 import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Multiset.Sort
 
 /-!
 # The inequality `p⁻¹ + q⁻¹ + r⁻¹ > 1`

@@ -9,7 +9,6 @@ public import Mathlib.Algebra.Module.FunLike
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Polynomial.Derivative
 
-import Mathlib.Algebra.Group.Action.FunLike
 
 /-!
 # Derivations

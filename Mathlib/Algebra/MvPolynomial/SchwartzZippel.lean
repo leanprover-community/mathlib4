@@ -14,6 +14,7 @@ import Mathlib.Algebra.Order.Ring.Finset
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Data.Fin.Tuple.Finset
 import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # The Schwartz-Zippel lemma

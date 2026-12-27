@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.MvPowerSeries.Order
 
 import Mathlib.RingTheory.MvPowerSeries.LexOrder
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
 /-! # ZeroDivisors in a MvPowerSeries ring
 

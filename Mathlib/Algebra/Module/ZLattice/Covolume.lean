@@ -9,6 +9,7 @@ public import Mathlib.Analysis.BoxIntegral.UnitPartition
 
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Covolume of ℤ-lattices

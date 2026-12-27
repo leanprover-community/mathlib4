@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Algebra.Ring.Identities
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Theory of univariate polynomials

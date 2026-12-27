@@ -6,10 +6,10 @@ Authors: Yury Kudryashov
 module
 
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 import Mathlib.Geometry.Manifold.Algebra.SMul
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 
 /-!
 # Smooth bump functions on a smooth manifold

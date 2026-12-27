@@ -8,6 +8,7 @@ module
 public import Mathlib.Tactic.NormNum
 
 import Mathlib.Data.List.Lex
+public import Mathlib.Order.WellFounded
 
 /-!
 # Shortlex ordering of lists.

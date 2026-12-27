@@ -12,7 +12,6 @@ import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Nonneg.Ring
 import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Data.NNRat.Defs
 import Mathlib.Data.Nat.Cast.Order.Ring
 
 /-!

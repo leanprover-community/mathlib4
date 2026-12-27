@@ -6,10 +6,12 @@ Authors: Yaël Dillies, Bhavik Mehta
 module
 
 public import Mathlib.Algebra.Group.Indicator
-public import Mathlib.Algebra.Order.Field.Rat
 
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.Zify
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Algebra.Order.Nonneg.Field
+public import Mathlib.Algebra.Order.Ring.Rat
 
 /-!
 # Field and action structures on the nonnegative rationals

@@ -6,7 +6,6 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.Algebra.Order.Nonneg.Basic
-public import Mathlib.Algebra.Order.Nonneg.Interval
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Order.Basic

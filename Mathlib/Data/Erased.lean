@@ -5,7 +5,8 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Logic.Equiv.Defs
+public import Batteries.Logic.Equiv
+public import Mathlib.Data.Subtype
 
 /-!
 # A type for VM-erased data

@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.Tactic.TFAE
 
 import Mathlib.Algebra.GroupWithZero.NeZero
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Algebra.Group.SelfInv
 
 /-!
 # Semirings and rings

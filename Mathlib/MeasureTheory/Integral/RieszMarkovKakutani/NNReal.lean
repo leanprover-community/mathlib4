@@ -6,6 +6,7 @@ Authors: Yoh Tanimoto
 module
 
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 
 /-!
 # Riesz–Markov–Kakutani representation theorem for `ℝ≥0`

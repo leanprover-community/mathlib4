@@ -10,6 +10,7 @@ public import Mathlib.ModelTheory.Syntax
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 import Mathlib.Logic.Small.List
+public import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Encodings and Cardinality of First-Order Syntax

@@ -7,6 +7,8 @@ module
 
 public import Lean.Data.Json.FromToJson.Basic
 public import Mathlib.Init
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 /-!
 # Json serialization typeclass for `PUnit` & `Fin n` & `Subtype p`

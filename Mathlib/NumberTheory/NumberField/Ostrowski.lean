@@ -6,7 +6,6 @@ Authors: Fabrizio Barroero
 module
 
 public import Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial
-public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 public import Mathlib.NumberTheory.Ostrowski
@@ -14,6 +13,9 @@ public import Mathlib.NumberTheory.Ostrowski
 import Mathlib.Analysis.Polynomial.CauchyBound
 import Mathlib.NumberTheory.NumberField.ClassNumber
 import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+public import Mathlib.RingTheory.Flat.TorsionFree
 
 /-!
 # Ostrowski's Theorem for number fields

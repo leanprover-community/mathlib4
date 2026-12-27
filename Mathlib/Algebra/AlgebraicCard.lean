@@ -8,6 +8,7 @@ module
 public import Mathlib.RingTheory.Algebraic.Basic
 
 import Mathlib.Algebra.Polynomial.Cardinal
+public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 /-!
 # Cardinality of algebraic numbers

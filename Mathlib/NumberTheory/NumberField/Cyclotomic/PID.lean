@@ -8,12 +8,12 @@ module
 public import Mathlib.NumberTheory.NumberField.ClassNumber
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings
 
-meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
-meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
-meta import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
-import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
 import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Tactic
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Division
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Pi
+import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Sqrt
 
 /-!
 # Cyclotomic fields whose ring of integers is a PID.

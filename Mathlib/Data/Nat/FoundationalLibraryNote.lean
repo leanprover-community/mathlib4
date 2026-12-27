@@ -8,6 +8,7 @@ module
 public import Batteries.Util.LibraryNote
 
 import Mathlib.Init
+public import Mathlib.Init
 
 /-! # Foundational algebra and order theory library note
 

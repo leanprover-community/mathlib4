@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Group.Defs
 
-import Mathlib.Algebra.HierarchyDesign
 
 /-!
 # Commutative structures from unbundled commutativity

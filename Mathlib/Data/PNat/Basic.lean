@@ -14,6 +14,7 @@ public import Mathlib.Algebra.Ring.InjSurj
 public import Mathlib.Data.PNat.Equiv
 
 import Mathlib.Tactic.Basify.Attr
+public import Batteries.Tactic.SeqFocus
 
 /-!
 # The positive natural numbers

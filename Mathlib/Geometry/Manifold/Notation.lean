@@ -8,6 +8,7 @@ module
 public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 
 import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Lean.PrettyPrinter.Delaborator
 
 /-!
 # Elaborators for differential geometry

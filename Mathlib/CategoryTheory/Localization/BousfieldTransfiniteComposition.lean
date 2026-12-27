@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Localization.Bousfield
 public import Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition
 
 import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
+public import Mathlib.CategoryTheory.SmallObject.WellOrderInductionData
 
 /-!
 # ObjectProperty.isLocal is stable under transfinite compositions

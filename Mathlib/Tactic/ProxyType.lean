@@ -6,7 +6,9 @@ Authors: Kyle Miller
 module
 
 public meta import Mathlib.Tactic.Simps
-public import Mathlib.Logic.Equiv.Defs
+public import Batteries.Logic.Equiv
+public import Mathlib.Tactic.Core
+public import Mathlib.Tactic.ToDual
 
 /-!
 # Generating "proxy types"

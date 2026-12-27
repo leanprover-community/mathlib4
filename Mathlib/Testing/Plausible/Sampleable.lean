@@ -10,6 +10,7 @@ public meta import Mathlib.Data.PNat.Defs
 public meta import Plausible.Sampleable
 public import Mathlib.Data.Int.Order.Basic
 public import Plausible.Sampleable
+public import Mathlib.Tactic.Basic
 
 /-!
 # `Plausible`: `Shrinkable` and `SampleableExt` instances

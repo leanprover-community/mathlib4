@@ -10,6 +10,7 @@ public import Mathlib.Computability.AkraBazzi.GrowsPolynomially
 
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Akra-Bazzi theorem: the sum transform
