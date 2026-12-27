@@ -440,7 +440,7 @@ end Archimedean
 ### The main result
 -/
 
-/-- **Ostrowski's Theorem**: every absolute value (with values in `ℝ`) on `ℚ` is equivalent
+/-- *Ostrowski's Theorem*: every absolute value (with values in `ℝ`) on `ℚ` is equivalent
 to either the standard absolute value or a `p`-adic absolute value for a prime `p`. -/
 theorem equiv_real_or_padic (f : AbsoluteValue ℚ ℝ) (hf_nontriv : f.IsNontrivial) :
     f ≈ real ∨ ∃! p, ∃ (_ : Fact p.Prime), f ≈ (padic p) := by
