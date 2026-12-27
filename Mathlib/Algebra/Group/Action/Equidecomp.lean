@@ -39,10 +39,11 @@ We take this as our definition as it is easier to work with. It is implemented a
 * We introduce a non-standard predicate, `IsDecompOn`, to state that a function satisfies the main
   combinatorial property of equidecompositions, even if it is not injective or surjective.
 
+The Schröder–Bernstein theorem for equidecompositions is `Equidecomp.schroeder_bernstein`,
+in `Mathlib.Algebra.Group.Action.Equidecomp.SchroederBernstein`.
+
 ## TODO
 
-* Prove that if two sets equidecompose into subsets of each other, they are equidecomposable
-  (Schroeder-Bernstein type theorem)
 * Define equidecomposability into subsets as a preorder on sets and
   prove that its induced equivalence relation is equidecomposability.
 * Prove the definition of equidecomposition used here is equivalent to the more familiar one
