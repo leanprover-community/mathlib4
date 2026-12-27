@@ -39,7 +39,7 @@ theorem mono_of_ne_zero_from_simple [HasKernels C] {X Y : C} [Simple X] {f : X �
 @[deprecated (since := "2026-10-13")]
 alias mono_of_nonzero_from_simple := mono_of_ne_zero_from_simple
 
-/-- The part of **Schur's lemma** that holds in any preadditive category with kernels:
+/-- The part of *Schur's lemma* that holds in any preadditive category with kernels:
 that a nonzero morphism between simple objects is an isomorphism.
 -/
 theorem isIso_of_hom_simple
@@ -80,7 +80,7 @@ section
 
 variable (𝕜 : Type*) [DivisionRing 𝕜]
 
-/-- Part of **Schur's lemma** for `𝕜`-linear categories:
+/-- Part of *Schur's lemma* for `𝕜`-linear categories:
 the hom space between two non-isomorphic simple objects is 0-dimensional.
 -/
 theorem finrank_hom_simple_simple_eq_zero_of_not_iso [HasKernels C] [Linear 𝕜 C] {X Y : C}
@@ -124,7 +124,7 @@ theorem finrank_endomorphism_eq_one {X : C} (isIso_iff_nonzero : ∀ f : X ⟶ X
 
 variable [HasKernels C]
 
-/-- **Schur's lemma** for endomorphisms in `𝕜`-linear categories.
+/-- *Schur's lemma* for endomorphisms in `𝕜`-linear categories.
 -/
 theorem finrank_endomorphism_simple_eq_one (X : C) [Simple X] [FiniteDimensional 𝕜 (X ⟶ X)] :
     finrank 𝕜 (X ⟶ X) = 1 :=
@@ -151,7 +151,7 @@ noncomputable def fieldEndOfFiniteDimensional (X : C) [Simple X] [I : FiniteDime
 
 -- There is a symmetric argument that uses `[FiniteDimensional 𝕜 (Y ⟶ Y)]` instead,
 -- but we don't bother proving that here.
-/-- **Schur's lemma** for `𝕜`-linear categories:
+/-- *Schur's lemma* for `𝕜`-linear categories:
 if hom spaces are finite dimensional, then the hom space between simples is at most 1-dimensional.
 
 See `finrank_hom_simple_simple_eq_one_iff` and `finrank_hom_simple_simple_eq_zero_iff` below
