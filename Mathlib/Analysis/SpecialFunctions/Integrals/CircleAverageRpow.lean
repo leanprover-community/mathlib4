@@ -18,12 +18,12 @@ singularity there. The results of this file show that the singularity is harmles
 
 ## Main results
 
-- `circleIntegrable_norm_sub_const_rpow`: if `-1 < p`, then `‖· - a‖ ^ p` is circle integrable, for
+* `circleIntegrable_norm_sub_const_rpow`: if `-1 < p`, then `‖· - a‖ ^ p` is circle integrable, for
   every circle and every point `a`.
-- `circleIntegrable_norm_sub_const_rpow_iff`: the function `‖· - a‖ ^ p` is circle integrable on the
+* `circleIntegrable_norm_sub_const_rpow_iff`: the function `‖· - a‖ ^ p` is circle integrable on the
   circle with center `c` and radius `|r|` if and only if `r = 0` or `-1 < p`, or `a` does not lie on
   the circle.
-- `circleAverage_norm_sub_const_rpow_le`: if `-1 < p ≤ 0`, then the circle average of `‖· - a‖ ^ p`
+* `circleAverage_norm_sub_const_rpow_le`: if `-1 < p ≤ 0`, then the circle average of `‖· - a‖ ^ p`
   over a circle of radius `r ≠ 0` is at most `|r| ^ p / (p + 1)`.
 
 The bound for the circle average depends neither on the center of the circle nor on `a`. In
@@ -35,7 +35,7 @@ The assumption `-1 < p` is necessary. If `a` lies on a circle of nonzero radius 
 `‖· - a‖ ^ p` is not circle integrable by `circleIntegrable_norm_sub_const_rpow_iff`, and the circle
 averages of `‖· - a‖⁻¹` are unbounded as `a` approaches the circle.
 
-**Note** `circleIntegrable_norm_sub_const_rpow` is tagged `@[fun_prop]`. To apply it, `fun_prop`
+*Note* `circleIntegrable_norm_sub_const_rpow` is tagged `@[fun_prop]`. To apply it, `fun_prop`
 needs a discharger for the hypothesis `-1 < p`, as in `fun_prop (disch := norm_num)`.
 -/
 
