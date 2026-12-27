@@ -76,7 +76,8 @@ admits as basis of neighborhoods in the quotient topology the sets `{x | ‖x‖
 
 Once this mathematical point is settled, we have two topologies that are propositionally equal. This
 is not good enough for the type class system. As usual we ensure _definitional_ equality
-using forgetful inheritance, see Note [forgetful inheritance]. A (semi)-normed group structure
+using forgetful inheritance, see {library_note}`forgetful inheritance`.
+A (semi)-normed group structure
 includes a uniform space structure which includes a topological space structure, together
 with propositional fields asserting compatibility conditions.
 The usual way to define a `SeminormedAddCommGroup` is to let Lean build a uniform space structure
@@ -224,6 +225,13 @@ example :
 
 example [IsClosed (S : Set M)] :
     (instSeminormedCommGroup S) = NormedCommGroup.toSeminormedCommGroup := rfl
+
+@[to_additive]
+lemma image_mk_ball (m : M) (r : ℝ) : ((↑) '' ball m r : Set (M ⧸ S)) = ball (m : M ⧸ S) r := by
+  refine Set.ext <| mk_surjective.forall.2 fun x ↦ ?_
+  simp only [mem_image, mem_ball, dist_eq_norm_div, ← mk_div, norm_lt_iff]
+  apply (Equiv.divRight m).exists_congr
+  simp [mk_div, and_comm]
 
 /-- An isometric version of `Subgroup.quotientEquivOfEq`. -/
 @[to_additive /-- An isometric version of `AddSubgroup.quotientEquivOfEq`. -/]
@@ -379,7 +387,7 @@ theorem IsQuotient.norm_le {f : NormedAddGroupHom M N} (hquot : IsQuotient f) (m
   rw [hquot.norm]
   apply csInf_le
   · use 0
-    rintro _ ⟨m', -, rfl⟩
+    rintro - ⟨m', -, rfl⟩
     apply norm_nonneg
   · exact ⟨0, f.ker.zero_mem, by simp⟩
 
@@ -438,6 +446,10 @@ nonrec theorem Submodule.Quotient.norm_mk_lt {S : Submodule R M} (x : M ⧸ S) {
 
 theorem Submodule.Quotient.norm_mk_le (m : M) : ‖(Submodule.Quotient.mk m : M ⧸ S)‖ ≤ ‖m‖ :=
   norm_mk_le_norm
+
+theorem Submodule.Quotient.image_mk_ball (m : M) (r : ℝ) :
+    (Submodule.Quotient.mk '' ball m r : Set (M ⧸ S)) = ball (Submodule.Quotient.mk m) r :=
+  QuotientAddGroup.image_mk_ball (S := S.toAddSubgroup) m r
 
 instance Submodule.Quotient.instIsBoundedSMul (𝕜 : Type*)
     [SeminormedCommRing 𝕜] [Module 𝕜 M] [IsBoundedSMul 𝕜 M] [SMul 𝕜 R] [IsScalarTower 𝕜 R M] :

@@ -6,17 +6,11 @@ Authors: Mario Carneiro, Johan Commelin
 module
 
 public import Mathlib.Algebra.Divisibility.Hom
-public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.Algebra.Group.WithOne.Defs
 public import Mathlib.Algebra.GroupWithZero.Associated
-public import Mathlib.Algebra.GroupWithZero.Equiv
-public import Mathlib.Algebra.GroupWithZero.Units.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Util.CompileInductive
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Adjoining a zero to a group
@@ -78,7 +72,7 @@ instance instMulZeroClass : MulZeroClass (WithZero α) where
 
 lemma unzero_mul {x y : WithZero α} (hxy : x * y ≠ 0) :
     unzero hxy = unzero (left_ne_zero_of_mul hxy) * unzero (right_ne_zero_of_mul hxy) := by
-  simp only [← coe_inj, coe_mul, coe_unzero]
+  simp [← coe_inj]
 
 instance instNoZeroDivisors : NoZeroDivisors (WithZero α) := ⟨Option.map₂_eq_none_iff.1⟩
 

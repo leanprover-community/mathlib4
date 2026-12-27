@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FreeModule.PID
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattices
 

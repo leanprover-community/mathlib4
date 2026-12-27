@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Topology.Order.T5
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The reals are equipped with their order topology
 

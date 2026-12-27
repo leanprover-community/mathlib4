@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Closure
 public import Mathlib.Order.Hom.CompleteLattice
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nucleus
 
@@ -22,8 +19,8 @@ A nucleus is an endomorphism of a frame which corresponds to a sublocale.
 
 ## References
 
-https://ncatlab.org/nlab/show/sublocale
-https://ncatlab.org/nlab/show/nucleus
+{url}`https://ncatlab.org/nlab/show/sublocale`
+{url}`https://ncatlab.org/nlab/show/nucleus`
 -/
 
 @[expose] public section

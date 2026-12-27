@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.IntegralDomain
 
 -- TODO: remove Mathlib.Algebra.CharP.Reduced and move the last two lemmas to Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Roots of unity
 
@@ -108,7 +105,7 @@ theorem rootsOfUnity_le_of_dvd (h : k ∣ l) : rootsOfUnity k M ≤ rootsOfUnity
   simp_all only [mem_rootsOfUnity, pow_mul, one_pow]
 
 theorem map_rootsOfUnity (f : Mˣ →* Nˣ) (k : ℕ) : (rootsOfUnity k M).map f ≤ rootsOfUnity k N := by
-  rintro _ ⟨ζ, h, rfl⟩
+  rintro - ⟨ζ, h, rfl⟩
   simp_all only [← map_pow, mem_rootsOfUnity, SetLike.mem_coe, map_one]
 
 instance : Subsingleton (rootsOfUnity 1 M) := by simp [subsingleton_iff]
@@ -324,9 +321,7 @@ def monoidHomMulEquivRootsOfUnityOfGenerator {G : Type*} [CommGroup G] {g : G}
     simp only [IsUnit.unit_spec, monoidHomOfForallMemZpowers_apply_gen]
   right_inv φ := Subtype.ext <| by
     simp only [monoidHomOfForallMemZpowers_apply_gen, IsUnit.unit_of_val_units]
-  map_mul' x y := by
-    simp only [MonoidHom.mul_apply, MulMemClass.mk_mul_mk, Subtype.mk.injEq, Units.ext_iff,
-      IsUnit.unit_spec, Units.val_mul]
+  map_mul' x y := by simp [Units.ext_iff]
 
 /-- The group of group homomorphisms from a finite cyclic group `G` of order `n` into another
 group `G'` is (noncanonically) isomorphic to the group of `n`th roots of unity in `G'`. -/

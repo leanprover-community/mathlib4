@@ -9,9 +9,6 @@ public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.LocallyFinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sigma-compactness in topological spaces
 
@@ -31,7 +28,7 @@ universe u v
 variable {X : Type*} {Y : Type*} {ι : Type*}
 variable [TopologicalSpace X] [TopologicalSpace Y] {s t : Set X}
 
-/-- A subset `s ⊆ X` is called **σ-compact** if it is the union of countably many compact sets. -/
+/-- A subset `s ⊆ X` is called *σ-compact* if it is the union of countably many compact sets. -/
 def IsSigmaCompact (s : Set X) : Prop :=
   ∃ K : ℕ → Set X, (∀ n, IsCompact (K n)) ∧ ⋃ n, K n = s
 
@@ -88,6 +85,18 @@ lemma isSigmaCompact_biUnion {s : Set ι} {S : ι → Set X} (hc : Set.Countable
   rw [biUnion_eq_iUnion]
   exact isSigmaCompact_iUnion _ (fun ⟨i', hi'⟩ ↦ hcomp i' hi')
 
+protected lemma IsSigmaCompact.union (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) :
+    IsSigmaCompact (s ∪ t) := by
+  rw [union_eq_iUnion]
+  exact isSigmaCompact_iUnion _ <| by simp [hs, ht]
+
+protected lemma IsSigmaCompact.prod {t : Set Y} (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) :
+    IsSigmaCompact (s ×ˢ t) := by
+  obtain ⟨K, hK, rfl⟩ := hs
+  obtain ⟨L, hL, rfl⟩ := ht
+  rw [← iUnion_prod]
+  exact isSigmaCompact_iUnion_of_isCompact _ fun i ↦ (hK i.1).prod (hL i.2)
+
 /-- A closed subset of a σ-compact set is σ-compact. -/
 lemma IsSigmaCompact.of_isClosed_subset {s t : Set X} (ht : IsSigmaCompact t)
     (hs : IsClosed s) (h : s ⊆ t) : IsSigmaCompact s := by
@@ -142,6 +151,7 @@ lemma Subtype.isSigmaCompact_iff {p : X → Prop} {s : Set { a // p a }} :
 /-- A σ-compact space is a space that is the union of a countable collection of compact subspaces.
   Note that a locally compact separable T₂ space need not be σ-compact.
   The sequence can be extracted using `compactCovering`. -/
+@[pibase topology P000017]
 class SigmaCompactSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a σ-compact space, `Set.univ` is a σ-compact set. -/
   isSigmaCompact_univ : IsSigmaCompact (univ : Set X)

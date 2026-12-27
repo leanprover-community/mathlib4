@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Multiplying two infinite sums in a normed ring
 
 In this file, we prove various results about `(∑' x : ι, f x) * (∑' y : ι', g y)` in a normed

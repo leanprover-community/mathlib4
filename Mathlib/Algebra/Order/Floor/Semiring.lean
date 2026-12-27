@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Order.Floor.Defs
 public import Mathlib.Order.Interval.Set.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas on `Nat.floor` and `Nat.ceil` for semirings
 

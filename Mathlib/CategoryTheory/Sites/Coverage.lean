@@ -45,8 +45,8 @@ All definitions are in the `CategoryTheory` namespace.
 We don't follow any particular reference, but the arguments can probably be distilled from
 the following sources:
 
-- [Elephant]: _Sketches of an Elephant_, P. T. Johnstone: C2.1.
-- [nLab, _Coverage_](https://ncatlab.org/nlab/show/coverage)
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.1.
+* [nLab, _Coverage_](https://ncatlab.org/nlab/show/coverage)
 -/
 
 @[expose] public section
@@ -79,7 +79,7 @@ lemma FactorsThruAlong.pullbackArrows {X Y : C} (f : X ⟶ Y)
     (Presieve.pullbackArrows f R).FactorsThruAlong R f := by
   intro Z g ⟨W, b, hb⟩
   have := R.hasPullback f hb
-  refine ⟨_, pullback.fst _ _, b, hb, pullback.condition⟩
+  exact ⟨_, pullback.fst _ _, b, hb, pullback.condition⟩
 
 /--
 Given `S T : Presieve X`, we say that `S` factors through `T` if any morphism in `S`

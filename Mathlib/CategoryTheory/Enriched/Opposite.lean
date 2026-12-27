@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Enriched.Ordinary.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The opposite category of an enriched category
 

@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Group.Even
 public import Mathlib.Algebra.Order.Monoid.Canonical.Defs
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas about subtraction in unbundled canonically ordered monoids
 -/

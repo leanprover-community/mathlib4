@@ -9,9 +9,6 @@ public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.CoprodI
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Pushouts of Monoids and Groups
 
@@ -342,7 +339,7 @@ theorem eq_one_of_smul_normalized (w : CoprodI.Word G) {i : ι} (h : H)
       (Word.equivPair i w).head := by
     rw [Word.equivPair_head]
     split_ifs with h
-    · rcases h with ⟨_, rfl⟩
+    · rcases h with ⟨-, rfl⟩
       exact hw _ _ (List.head_mem _)
     · rw [equiv_one (d.compl i) (one_mem _) (d.one_mem _)]
   by_contra hh1
@@ -367,7 +364,7 @@ theorem eq_one_of_smul_normalized (w : CoprodI.Word G) {i : ι} (h : H)
       split_ifs with hep
       · rcases hep with ⟨hnil, rfl⟩
         rw [head?_eq_some_head hnil]
-        simp_all
+        simp
       · push Not at hep
         by_cases hw : w.toList = []
         · simp [hw, Word.fstIdx]
@@ -403,7 +400,7 @@ noncomputable def rcons (i : ι) (p : Pair d i) : NormalWord d :=
         · simp }
 
 theorem rcons_injective {i : ι} : Function.Injective (rcons (d := d) i) := by
-  rintro ⟨⟨head₁, tail₁⟩, _⟩ ⟨⟨head₂, tail₂⟩, _⟩
+  rintro ⟨⟨head₁, tail₁⟩, -⟩ ⟨⟨head₂, tail₂⟩, -⟩
   simp only [rcons, NormalWord.mk.injEq, EmbeddingLike.apply_eq_iff_eq,
     Word.Pair.mk.injEq, Pair.mk.injEq, and_imp]
   rintro h₁ rfl h₃
@@ -681,10 +678,10 @@ theorem inf_of_range_eq_base_range
       simp [w, Word.empty] at this)
     (le_inf
       (by rw [← of_comp_eq_base i]
-          rintro _ ⟨h, rfl⟩
+          rintro - ⟨h, rfl⟩
           exact MonoidHom.mem_range.2 ⟨φ i h, rfl⟩)
       (by rw [← of_comp_eq_base j]
-          rintro _ ⟨h, rfl⟩
+          rintro - ⟨h, rfl⟩
           exact MonoidHom.mem_range.2 ⟨φ j h, rfl⟩))
 
 end PushoutI

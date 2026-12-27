@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.Algebra.DirectSum.Internal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Internally-graded rings and algebras
 
@@ -296,7 +293,7 @@ def GradedRing.projZeroRingHom' : A →+* 𝒜 0 :=
 
 @[simp] lemma GradedRing.projZeroRingHom'_apply_coe (a : 𝒜 0) :
     GradedRing.projZeroRingHom' 𝒜 a = a := by
-  ext; simp only [coe_projZeroRingHom'_apply, projZeroRingHom_apply, decompose_coe, of_eq_same]
+  ext; simp
 
 /-- The ring homomorphism `GradedRing.projZeroRingHom' 𝒜` is surjective. -/
 lemma GradedRing.projZeroRingHom'_surjective :

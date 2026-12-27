@@ -12,9 +12,6 @@ public import Mathlib.Algebra.Group.Subsemigroup.Operations
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finitely generated monoids and groups
 
@@ -697,13 +694,10 @@ variable {G H : Type*} [Group G] [AddGroup H]
 section Subgroup
 
 /-- A subgroup of `G` is finitely generated if it is the closure of a finite subset of `G`. -/
-@[to_additive]
+@[to_additive /-- An additive subgroup of `H` is finitely generated if
+it is the closure of a finite subset of `H`. -/]
 abbrev Subgroup.FG (P : Subgroup G) : Prop :=
   IsMulFG P
-
-/-- An additive subgroup of `H` is finitely generated if it is the closure of a finite subset of
-`H`. -/
-add_decl_doc AddSubgroup.FG
 
 /-- An equivalent expression of `Subgroup.FG` in terms of `Set.Finite` instead of `Finset`. -/
 @[to_additive /-- An equivalent expression of `AddSubgroup.fg` in terms of `Set.Finite` instead of
@@ -926,7 +920,7 @@ cancellative monoid `N`, the submonoid of `M` on which `f` and `g` agree is fini
 @[to_additive /-- If `f` `g` are homomorphisms from a canonically ordered and well-quasi-ordered
 additive monoid `M` to a cancellative additive monoid `N`, the submonoid of `M` on which `f` and `g`
 agree is finitely generated. When `M` and `N` are `ℕ ^ k`, this is also known as a version of
-**Gordan's lemma**. -/]
+*Gordan's lemma*. -/]
 theorem Submonoid.fg_eqLocusM [Monoid N] [IsCancelMul N] (f g : M →* N) : (f.eqLocusM g).FG :=
   fg_of_divisive (by simp_all)
 

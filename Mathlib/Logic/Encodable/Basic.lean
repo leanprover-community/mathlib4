@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Find
 public import Mathlib.Data.PNat.Equiv
 public import Mathlib.Logic.Equiv.Nat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Encodable types
 
@@ -403,7 +400,7 @@ end Encodable
 theorem nonempty_encodable (α : Type*) [Countable α] : Nonempty (Encodable α) :=
   ⟨Encodable.ofCountable _⟩
 
-instance : Countable ℕ+ := by delta PNat; infer_instance
+instance : Countable ℕ+ := PNat.coe_injective.countable
 
 -- short-circuit instance search
 section ULower

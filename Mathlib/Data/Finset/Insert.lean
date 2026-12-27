@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Empty
 public import Mathlib.Data.Multiset.FinsetOps
 public import Mathlib.Util.Delaborators
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Constructing finite sets by adding one element
 
@@ -473,7 +470,7 @@ theorem cons_induction {α : Type*} {motive : Finset α → Prop} (empty : motiv
     (cons : ∀ (a : α) (s : Finset α) (h : a ∉ s), motive s → motive (cons a s h)) : ∀ s, motive s
   | ⟨s, nd⟩ => by
     induction s using Multiset.induction with
-    | empty => exact empty
+    | zero => exact empty
     | cons a s IH =>
       rw [mk_cons nd]
       exact cons a _ _ (IH _)

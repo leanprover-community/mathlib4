@@ -72,9 +72,9 @@ family of measures using `inducedFamily` and `partialTraj κ a`. Then we build a
 ## References
 
 We follow the proof of Theorem 8.24 in
-[O. Kallenberg, _Foundations of Modern Probability_][kallenberg2021]. For a more detailed proof
-in the case of constant kernels (i.e. measures),
-see Proposition 10.6.1 in [D. L. Cohn, _Measure Theory_][cohn2013measure].
+{cite "kallenberg2021"}[O. Kallenberg, _Foundations of Modern Probability_]. For a more detailed
+proof in the case of constant kernels (i.e. measures),
+see Proposition 10.6.1 in {cite "cohn2013measure"}[D. L. Cohn, _Measure Theory_].
 
 ## Tags
 
@@ -432,7 +432,7 @@ theorem trajContent_tendsto_zero {A : ℕ → Set (Π n, X n)}
       ext i
       simp only [updateFinset, mem_Iic, frestrictLe_apply, dite_eq_ite, update, z]
       split_ifs with h1 h2 h3 h4 h5
-      any_goals lia
+      any_goals lia -filterFacts
       cases h2
       rw [iterateInduction, dite_eq_right (by lia)]
   -- We now want to prove that the integral of `χₙ`, which is equal to the `trajContent`

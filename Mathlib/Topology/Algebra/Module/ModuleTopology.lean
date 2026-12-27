@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A "module topology" for modules over a topological ring
 
@@ -484,7 +481,6 @@ theorem isOpenMap_of_surjectiveₛₗ [TopologicalSpace B'] [IsModuleTopology S 
     IsOpenMap φ := by
   have hOpenMap :=
     letI : TopologicalSpace A := moduleTopology R A
-    have : IsModuleTopology R A := ⟨rfl⟩
     isOpenQuotientMap_of_surjectiveₛₗ hσ φ hφ |>.isOpenMap
   intro U hU
   exact hOpenMap U <| moduleTopology_le R A U hU

@@ -10,9 +10,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Incenters, excenters, and volumes of simplices
 
@@ -81,7 +78,6 @@ theorem excenterWeightsFace_restrict (S : AffineSubspace ℝ P)
     (hS : affineSpan ℝ (Set.range s.points) ≤ S) :
     haveI := Nonempty.map (AffineSubspace.inclusion hS) inferInstance
     (s.restrict S hS).excenterWeightsFace = s.excenterWeightsFace := by
-  have := Nonempty.map (AffineSubspace.inclusion hS) inferInstance
   ext
   simp [excenterWeightsFace, faceOpposite_restrict]
 

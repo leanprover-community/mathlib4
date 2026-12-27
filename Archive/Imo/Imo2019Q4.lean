@@ -11,9 +11,6 @@ public import Mathlib.Data.Nat.Prime.Int
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.GCongr
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # IMO 2019 Q4
 

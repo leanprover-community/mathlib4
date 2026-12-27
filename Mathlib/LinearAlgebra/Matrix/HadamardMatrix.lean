@@ -10,9 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hadamard matrices
 

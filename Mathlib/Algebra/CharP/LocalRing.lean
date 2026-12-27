@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 
 import Mathlib.Data.Nat.Factorization.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Characteristics of local rings
 
