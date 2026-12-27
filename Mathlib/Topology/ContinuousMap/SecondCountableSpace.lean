@@ -13,7 +13,10 @@ public import Mathlib.Topology.CompactOpen
 In this file we prove that `C(X, Y)` with compact-open topology has second countable topology, if
 
 * both `X` and `Y` have second countable topology;
-* `X` is a locally compact space;
+* `X` and `Y` form a locally compact pair.
+
+More generally, it suffices that the evaluation map be continuous, see
+`ContinuousMap.secondCountableTopology_of_continuousEval`.
 -/
 
 public section
@@ -66,11 +69,8 @@ theorem compactOpen_eq_generateFrom {S : Set (Set X)} {T : Set (Set Y)}
     refine mem_iInf_of_mem _ <| mem_iInf_of_mem ?_ <| mem_principal_self _
     exact ⟨hst.mono_left (subset_sUnion_of_mem hL), mem_image2_of_mem (hsS hL) ⟨htf, htT⟩⟩
 
-/-- A version of `instSecondCountableTopology` with a technical assumption
-instead of `[SecondCountableTopology X] [LocallyCompactSpace X]`.
-It is here as a reminder of what could be an intermediate goal,
-if someone tries to weaken the assumptions in the instance
-(e.g., from `[LocallyCompactSpace X]` to `[LocallyCompactPair X Y]` - not sure if it's true). -/
+/-- A version of `instSecondCountableTopology` with a countable family
+of compact sets as a sufficient condition. -/
 theorem secondCountableTopology [SecondCountableTopology Y]
     (hX : ∃ S : Set (Set X), S.Countable ∧ (∀ K ∈ S, IsCompact K) ∧
       ∀ f : C(X, Y), ∀ V, IsOpen V → ∀ x ∈ f ⁻¹' V, ∃ K ∈ S, K ∈ 𝓝 x ∧ MapsTo f K V) :
@@ -83,31 +83,58 @@ theorem secondCountableTopology [SecondCountableTopology Y]
       apply hS
       exacts [isOpen_of_mem_countableBasis hV, hx]
 
-instance instSecondCountableTopology [SecondCountableTopology X] [LocallyCompactSpace X]
-    [SecondCountableTopology Y] : SecondCountableTopology C(X, Y) := by
-  apply secondCountableTopology
-  have (U : countableBasis X) : LocallyCompactSpace U.val :=
-    (isOpen_of_mem_countableBasis U.property).locallyCompactSpace
-  set K := fun U : countableBasis X ↦ CompactExhaustion.choice U.val
-  use ⋃ U : countableBasis X, Set.range fun n ↦ K U n
-  refine ⟨countable_iUnion fun _ ↦ countable_range _, ?_, ?_⟩
-  · simp only [mem_iUnion, mem_range]
-    rintro K ⟨U, n, rfl⟩
-    exact ((K U).isCompact _).image continuous_subtypeVal
-  · intro f V hVo x hxV
-    obtain ⟨U, hU, hxU, hUV⟩ : ∃ U ∈ countableBasis X, x ∈ U ∧ U ⊆ f ⁻¹' V := by
-      rw [← (isBasis_countableBasis _).mem_nhds_iff]
-      exact (hVo.preimage (map_continuous f)).mem_nhds hxV
-    lift x to U using hxU
-    lift U to countableBasis X using hU
-    rcases (K U).exists_mem_nhds x with ⟨n, hn⟩
-    refine ⟨K U n, mem_iUnion.2 ⟨U, mem_range_self _⟩, ?_, ?_⟩
-    · rw [← map_nhds_subtypeVal_eq_nhds x.property]
-      exacts [image_mem_map hn, (isOpen_of_mem_countableBasis U.property).mem_nhds x.property]
-    · rw [mapsTo_image_iff]
-      exact fun y _ ↦ hUV y.property
+/-- If evaluation is continuous, bases on the source and target give a subbasis
+for the compact-open topology by taking interiors of mapping conditions. -/
+theorem compactOpen_eq_generateFrom_interior [ContinuousEval C(X, Y) X Y]
+    {B : Set (Set X)} {D : Set (Set Y)}
+    (hB : IsTopologicalBasis B) (hD : IsTopologicalBasis D) :
+    compactOpen = generateFrom
+      (image2 (fun U V ↦ interior {g : C(X, Y) | MapsTo g U V}) B D) := by
+  apply le_antisymm
+  · apply le_generateFrom
+    rintro _ ⟨U, -, V, -, rfl⟩
+    exact isOpen_interior
+  refine le_of_nhds_le_nhds fun f ↦ ?_
+  simp only [nhds_compactOpen, le_iInf_iff, le_principal_iff]
+  intro K (hK : IsCompact K) W (hW : IsOpen W) hf
+  simp only [TopologicalSpace.nhds_generateFrom]
+  have cover : ∀ x ∈ K, ∃ U ∈ B, x ∈ U ∧ ∃ V ∈ D, V ⊆ W ∧
+      f ∈ interior {g : C(X, Y) | MapsTo g U V} := by
+    intro x hx
+    obtain ⟨V, hV, hxV, hVW⟩ := hD.exists_subset_of_mem_open (hf hx) hW
+    obtain ⟨N, hN, A, hA, hNA⟩ := mem_nhds_prod_iff.mp
+      ((continuous_eval (F := C(X, Y))).continuousAt (x := (f, x))
+        ((hD.isOpen hV).mem_nhds hxV))
+    obtain ⟨U, hU, hxU, hUA⟩ := hB.mem_nhds_iff.mp hA
+    refine ⟨U, hU, hxU, V, hV, hVW, mem_interior_iff_mem_nhds.mpr ?_⟩
+    exact mem_of_superset hN fun g hg y hy ↦ hNA (show (g, y) ∈ N ×ˢ A from ⟨hg, hUA hy⟩)
+  choose! U hU hxU V hV hVW hint using cover
+  obtain ⟨s, hs, hcov⟩ := hK.elim_nhds_subcover U
+    (fun x hx ↦ (hB.isOpen (hU x hx)).mem_nhds (hxU x hx))
+  have sub : (⋂ x ∈ s, interior {g : C(X, Y) | MapsTo g (U x) (V x)}) ⊆
+      {g : C(X, Y) | MapsTo g K W} := by
+    intro g hg y hy
+    obtain ⟨x, hxs, hyx⟩ := mem_iUnion₂.mp (hcov hy)
+    have hmap : MapsTo g (U x) (V x) := interior_subset (mem_iInter₂.mp hg x hxs)
+    exact hVW x (hs x hxs) (hmap hyx)
+  refine mem_of_superset ((biInter_mem s.finite_toSet).mpr fun x hxs ↦ ?_) sub
+  have hx := hs x hxs
+  refine mem_iInf_of_mem _ <| mem_iInf_of_mem ?_ <| mem_principal_self _
+  exact ⟨hint x hx, mem_image2_of_mem (hU x hx) (hV x hx)⟩
 
-instance instSeparableSpace [SecondCountableTopology X] [LocallyCompactSpace X]
+/-- No separation or local compactness assumption is needed when evaluation is continuous. -/
+theorem secondCountableTopology_of_continuousEval [SecondCountableTopology X]
+    [SecondCountableTopology Y] [ContinuousEval C(X, Y) X Y] :
+    SecondCountableTopology C(X, Y) where
+  is_open_generated_countable :=
+    ⟨_, (countable_countableBasis X).image2 (countable_countableBasis Y) _,
+      compactOpen_eq_generateFrom_interior (isBasis_countableBasis X) (isBasis_countableBasis Y)⟩
+
+instance instSecondCountableTopology [SecondCountableTopology X] [LocallyCompactPair X Y]
+    [SecondCountableTopology Y] : SecondCountableTopology C(X, Y) :=
+  secondCountableTopology_of_continuousEval
+
+instance instSeparableSpace [SecondCountableTopology X] [LocallyCompactPair X Y]
     [SecondCountableTopology Y] : SeparableSpace C(X, Y) :=
   inferInstance
 
