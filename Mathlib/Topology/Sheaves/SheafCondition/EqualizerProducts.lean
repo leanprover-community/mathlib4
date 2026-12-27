@@ -11,7 +11,7 @@ public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 # The sheaf condition in terms of an equalizer of products
 
 Here we set up the machinery for the "usual" definition of the sheaf condition,
-e.g. as in https://stacks.math.columbia.edu/tag/0072
+e.g. as in {url}`https://stacks.math.columbia.edu/tag/0072`
 in terms of an equalizer diagram where the two objects are
 `∏ᶜ F.obj (U i)` and `∏ᶜ F.obj (U i) ⊓ (U j)`.
 

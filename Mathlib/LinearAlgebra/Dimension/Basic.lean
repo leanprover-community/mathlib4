@@ -51,7 +51,7 @@ variable (R M)
 The rank of a module, defined as a term of type `Cardinal`.
 
 We define this as the supremum of the cardinalities of linearly independent subsets.
-The supremum may not be attained, see https://mathoverflow.net/a/263053.
+The supremum may not be attained, see {url}`https://mathoverflow.net/a/263053`.
 
 For a free module over any ring satisfying the strong rank condition
 (e.g. left-Noetherian rings, commutative rings, and in particular division rings and fields),
@@ -128,7 +128,7 @@ variable [Nontrivial R]
 -- TODO: the forward directions of the next few theorems don't need [Nontrivial R]
 /-- Note: if the rank of a module is infinite, it may not contain a linear independent subset
 with cardinality equal to the rank, see
-https://mathoverflow.net/questions/263020/maximum-cardinal-of-a-set-of-linearly-independent-vectors-in-a-module. -/
+{url}`https://mathoverflow.net/questions/263020/maximum-cardinal-of-a-set-of-linearly-independent-vectors-in-a-module`. -/
 theorem le_rank_iff_exists_finset {n : ℕ} :
     n ≤ Module.rank R M ↔ ∃ s : Finset M, s.card = n ∧ LinearIndepOn R id (s : Set M) where
   mp le := by
@@ -153,7 +153,7 @@ theorem le_rank_iff_exists_linearMap {n : ℕ} :
   refine le_rank_iff.trans ⟨fun ⟨v, v_ind⟩ ↦ ?_, fun ⟨f, f_inj⟩ ↦
     ⟨_, (Module.Basis.ofEquivFun <| .refl ..).linearIndependent.map_injOn f f_inj.injOn⟩⟩
   have := Injective.comp v_ind (Finsupp.linearEquivFunOnFinite R ..).symm.injective
-  exact ⟨Finsupp.linearCombination .. ∘ₗ _, this⟩
+  exact ⟨Finsupp.linearCombination R v ∘ₗ _, this⟩
 
 end Module
 
@@ -254,7 +254,7 @@ end Semiring
 following _Free sets and free subsemimodules in a semimodule_ by Yi-Jia Tan, Theorem 3.2.
 
 Rings `R` that fail the strong rank condition but satisfy `rank R R = 1` are expected to exist, see
-https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition. -/
+{url}`https://mathoverflow.net/questions/317422/rings-that-fail-to-satisfy-the-strong-rank-condition`. -/
 theorem CommSemiring.rank_self (R) [CommSemiring R] : Module.rank R R = 1 := by
   nontriviality R
   rw [le_antisymm_iff, ← not_lt, ← two_le_iff_one_lt, ← Nat.cast_two,
