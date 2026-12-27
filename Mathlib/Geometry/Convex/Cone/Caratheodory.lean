@@ -78,8 +78,8 @@ theorem hull_eq_union :
 
 /-- A point in the conic hull of `s` can be represented as a positive span of linearly
 independent vectors. A more explicit version of `hull_eq_union`. -/
-theorem exists_eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) : ∃ (ι : Type) (_ : Fintype ι),
-    ∃ (z : ι → E) (w : ι → 𝕜),
+theorem exists_eq_pos_span_of_mem_hull (hx : x ∈ hull 𝕜 s) :
+    ∃ (ι : Type) (_ : Fintype ι) (z : ι → E) (w : ι → 𝕜),
       Set.range z ⊆ s ∧ LinearIndependent 𝕜 z ∧ (∀ i, 0 < w i) ∧ ∑ i, w i • z i = x := by
   rw [← SetLike.mem_coe, hull_eq_union] at hx
   simp only [exists_prop, Set.mem_iUnion] at hx
