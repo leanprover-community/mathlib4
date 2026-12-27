@@ -14,8 +14,9 @@ import Mathlib.Tactic.Positivity
 The nth Harmonic number is not an integer. We formalize the proof using
 2-adic valuations. This proof is due to Kürschák.
 
-Reference:
-{url}`https://kconrad.math.uconn.edu/blurbs/gradnumthy/padicharmonicsum.pdf`
+## References
+
+* [K. Conrad, _The p-adic growth of harmonic sums_](https://kconrad.math.uconn.edu/blurbs/gradnumthy/padicharmonicsum.pdf)
 -/
 
 public section

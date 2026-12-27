@@ -31,7 +31,8 @@ obtain unitary representations of various Lie groups.
 ## References
 
 * [R. Longo, _Lectures on Conformal Nets_](https://www.mat.uniroma2.it/longo/Lecture-Notes_files/LN-Part1.pdf), Chapter 2
-* [Oberwolfach report](https://ems.press/content/serial-article-files/48171)
+* [_Mini-Workshop: Standard Subspaces in Quantum Field Theory and Representation Theory_](https://ems.press/content/serial-article-files/48171),
+  Oberwolfach Report 50/2023
 
 ## TODO
 

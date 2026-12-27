@@ -32,7 +32,7 @@ and value respectively with `bitraverse f g : AList key val → IO (AList key' v
 ## References
 
 The concepts and laws are taken from
-{url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
+[Hackage: Data.Bitraversable](https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html).
 
 ## Tags
 

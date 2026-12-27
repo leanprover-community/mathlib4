@@ -43,7 +43,6 @@ set of all minimal polynomials (not proved here).
 
 * {cite "Neumann-1954"}[B. H. Neumann, _Groups Covered By Permutable Subsets_], Lemma 4.1
 * [MathOverflow: Can a group be a finite union of (left) cosets of infinite-index subgroups?](https://mathoverflow.net/a/17398/3332)
-* [B. H. Neumann, _Groups Covered By Permutable Subsets_](http://alpha.math.uga.edu/~pete/Neumann54.pdf)
 -/
 
 public section
