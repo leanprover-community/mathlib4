@@ -182,7 +182,8 @@ variable (g : L →+* M) (f : K →+* L)
 
 /-! ### range -/
 
-/-- The range of a ring homomorphism, as a subfield of the target. See Note [range copy pattern]. -/
+/-- The range of a ring homomorphism, as a subfield of the target.
+See {library_note}`range copy pattern`. -/
 def fieldRange : Subfield L :=
   ((⊤ : Subfield K).map f).copy (Set.range f) Set.image_univ.symm
 
@@ -328,8 +329,8 @@ theorem closure_eq_of_le {s : Set K} {t : Subfield K} (h₁ : s ⊆ t) (h₂ : t
     closure s = t :=
   le_antisymm (closure_le.2 h₁) h₂
 
-/-- An induction principle for closure membership. If `p` holds for `1`, and all elements
-of `s`, and is preserved under addition, negation, and multiplication, then `p` holds for all
+/-- An induction principle for closure membership. If `motive` holds for `1`, and all elements
+of `s`, and is preserved under addition, negation, and multiplication, then `motive` holds for all
 elements of the closure of `s`. -/
 @[elab_as_elim]
 theorem closure_induction {s : Set K} {motive : ∀ x ∈ closure s, Prop}

@@ -513,7 +513,7 @@ lemma exists_mem_support_mem_erase_mem_support_takeUntil_eq_empty (s : Finset V)
     (h : {x ∈ s | x ∈ p.support}.Nonempty) :
     ∃ x ∈ s, ∃ hx : x ∈ p.support, {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support} = ∅ := by
   simp only [← Finset.subset_empty]
-  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | _ n ih
+  induction hp : p.length + #s using Nat.strong_induction_on generalizing s v with | ind n ih
   simp only [Finset.Nonempty, mem_filter] at h
   obtain ⟨x, hxs, hx⟩ := h
   obtain h | h := Finset.eq_empty_or_nonempty {t ∈ s.erase x | t ∈ (p.takeUntil x hx).support}
@@ -658,7 +658,7 @@ lemma induce_sUnion_connected_of_pairwise_not_disjoint {S : Set (Set V)} (Sn : S
   rintro w hw
   simp only [Set.mem_sUnion] at hw
   obtain ⟨t, tS, wt⟩ := hw
-  refine ⟨s ∪ t, Set.union_subset (Set.subset_sUnion_of_mem sS) (Set.subset_sUnion_of_mem tS),
+  exact ⟨s ∪ t, Set.union_subset (Set.subset_sUnion_of_mem sS) (Set.subset_sUnion_of_mem tS),
           Or.inl vs, Or.inr wt,
           induce_union_connected (Sc sS).preconnected (Sc tS).preconnected (Snd sS tS) _ _⟩
 
@@ -680,7 +680,7 @@ lemma extend_finset_to_connected (Gpc : G.Preconnected) {t : Finset V} (tn : t.N
     · simp only [Finset.coe_biUnion, Finset.mem_coe, List.coe_toFinset]
       exact fun x xw => Set.mem_iUnion₂.mpr ⟨w, wt, xw⟩
     · simp only [Set.mem_ofPred_eq, Walk.start_mem_support, exists_true_left]
-      refine ⟨hw, Walk.connected_induce_support _ _ _⟩
+      exact ⟨hw, Walk.connected_induce_support _ _ _⟩
 
 end induced_subgraphs
 
@@ -708,8 +708,8 @@ protected lemma Reachable.coe_subgraphMap {G' : G.Subgraph} {G'' : G'.coe.Subgra
 
 protected lemma Reachable.coe_coeSubgraph {G' : G.Subgraph} (G'' : G'.coe.Subgraph)
     {u v : G''.verts} (hreachable : G''.coe.Reachable u v) :
-    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp_all))
-      (Subgraph.vert _ v (by simp_all)) :=
+    (Subgraph.coeSubgraph G'').coe.Reachable (Subgraph.vert _ u (by simp))
+      (Subgraph.vert _ v (by simp)) :=
   hreachable.coe_subgraphMap G'.hom
 
 namespace Subgraph

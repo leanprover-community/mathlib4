@@ -8,7 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Tower
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.Basic.Finite.Sum
-public import Mathlib.Data.Matrix.Block
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Mathlib.LinearAlgebra.Basis.Fin
 public import Mathlib.LinearAlgebra.Basis.Prod
@@ -67,7 +66,7 @@ and (presumably) adding `_left` where necessary.
 
 ## Tags
 
-linear_map, matrix, linear_equiv, diagonal, det, trace
+linear map, matrix, linear isomorphism, diagonal, det, trace
 -/
 
 @[expose] public section
@@ -689,7 +688,7 @@ theorem LinearMap.toMatrix_transpose_apply' (f : M₁ →ₗ[R] M₂) (j : n) :
 /-- This will be a special case of `LinearMap.toMatrix_id_eq_basis_toMatrix`. -/
 theorem LinearMap.toMatrix_id : LinearMap.toMatrix v₁ v₁ id = 1 := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply]
 
 @[simp]
 theorem LinearMap.toMatrix_one : LinearMap.toMatrix v₁ v₁ 1 = 1 :=
@@ -736,7 +735,7 @@ theorem LinearMap.toMatrix_basis_equiv [Fintype l] [DecidableEq l] (b : Basis l 
     (b' : Basis l R M₂) :
     LinearMap.toMatrix b' b (b'.equiv b (Equiv.refl l) : M₂ →ₗ[R] M₁) = 1 := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+  simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply]
 
 theorem LinearMap.toMatrix_smulBasis_left {G} [Group G] [DistribMulAction G M₁]
     [SMulCommClass G R M₁] (g : G) (f : M₁ →ₗ[R] M₂) :
@@ -937,7 +936,7 @@ theorem LinearMap.toMatrixAlgEquiv_mul (f g : M₁ →ₗ[R] M₁) :
 theorem Matrix.toLinAlgEquiv_mul (A B : Matrix n n R) :
     Matrix.toLinAlgEquiv v₁ (A * B) =
       (Matrix.toLinAlgEquiv v₁ A).comp (Matrix.toLinAlgEquiv v₁ B) := by
-  convert! Matrix.toLin_mul v₁ v₁ v₁ A B
+  exact Matrix.toLin_mul v₁ v₁ v₁ A B
 
 @[simp]
 theorem LinearMap.isUnit_toMatrix_iff {f : M₁ →ₗ[R] M₁} : IsUnit (f.toMatrix v₁ v₁) ↔ IsUnit f :=
@@ -1026,9 +1025,11 @@ section Lmul
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 variable {m : Type*} [Fintype m] [DecidableEq m] (b : Basis m R S)
 
-theorem toMatrix_lmul' (x : S) (i j) :
+theorem toMatrix_lmul (x : S) (i j) :
     LinearMap.toMatrix b b (lmul R S x) i j = b.repr (x * b j) i := by
   simp only [LinearMap.toMatrix_apply', coe_lmul_eq_mul, LinearMap.mul_apply']
+
+@[deprecated (since := "2026-11-23")] alias toMatrix_lmul' := Algebra.toMatrix_lmul
 
 @[simp]
 theorem toMatrix_lsmul (x : R) :
@@ -1062,9 +1063,9 @@ theorem leftMulMatrix_apply (x : S) : leftMulMatrix b x = LinearMap.toMatrix b b
   rfl
 
 theorem leftMulMatrix_eq_repr_mul (x : S) (i j) : leftMulMatrix b x i j = b.repr (x * b j) i := by
-  -- This is defeq to just `toMatrix_lmul' b x i j`,
+  -- This is defeq to just `toMatrix_lmul b x i j`,
   -- but the unfolding goes a lot faster with this explicit `rw`.
-  rw [leftMulMatrix_apply, toMatrix_lmul' b x i j]
+  rw [leftMulMatrix_apply, toMatrix_lmul b x i j]
 
 theorem leftMulMatrix_mulVec_repr (x y : S) :
     leftMulMatrix b x *ᵥ b.repr y = b.repr (x * y) :=
@@ -1112,9 +1113,7 @@ variable (b : Basis m R S) (c : Basis n S T)
 theorem smulTower_leftMulMatrix (x) (ik jk) :
     leftMulMatrix (b.smulTower c) x ik jk =
       leftMulMatrix b (leftMulMatrix c x ik.2 jk.2) ik.1 jk.1 := by
-  simp only [leftMulMatrix_apply, LinearMap.toMatrix_apply, mul_comm, Basis.smulTower_apply,
-    Basis.smulTower_repr, Finsupp.smul_apply, smul_eq_mul, map_smul, mul_smul_comm,
-    coe_lmul_eq_mul, LinearMap.mul_apply']
+  simp [leftMulMatrix_apply, LinearMap.toMatrix_apply, mul_comm]
 
 theorem smulTower_leftMulMatrix_algebraMap (x : S) :
     leftMulMatrix (b.smulTower c) (algebraMap _ _ x) = blockDiagonal fun _ ↦ leftMulMatrix b x := by

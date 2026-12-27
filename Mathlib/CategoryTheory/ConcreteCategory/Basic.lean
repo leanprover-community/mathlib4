@@ -31,7 +31,7 @@ or `RingHomClass` respectively.
 
 ## References
 
-See [Ahrens and Lumsdaine, *Displayed Categories*][ahrens2017] for
+See {cite "ahrens2017"}[Ahrens and Lumsdaine, _Displayed Categories_] for
 related work.
 -/
 

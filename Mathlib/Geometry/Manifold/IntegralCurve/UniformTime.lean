@@ -18,7 +18,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012]
+* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.]
 
 ## Tags
 
@@ -166,7 +166,7 @@ lemma isMIntegralCurveOn_piecewise [BoundarylessManifold I M]
 least on an open interval `Ioo (-ε) ε`, then every point on `M` has a global integral curve
 passing through it.
 
-See Lemma 9.15, [J.M. Lee (2012)][lee2012]. -/
+See Lemma 9.15, {cite "lee2012"}[J.M. Lee (2012)]. -/
 lemma exists_isMIntegralCurve_of_isMIntegralCurveOn [BoundarylessManifold I M]
     {v : (x : M) → TangentSpace I x}
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))

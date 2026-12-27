@@ -114,9 +114,9 @@ theorem contMDiff_mul [ContMDiffMul I n G] : CMDiff n fun p : G × G ↦ p.1 * p
 
 include I n in
 /-- If the multiplication is `C^n`, then it is continuous. This is not an instance for technical
-reasons, see note [Design choices about smooth algebraic structures]. -/
+reasons, see {library_note}`Design choices about smooth algebraic structures`. -/
 @[to_additive /-- If the addition is `C^n`, then it is continuous. This is not an instance for
-technical reasons, see note [Design choices about smooth algebraic structures]. -/]
+technical reasons, see {library_note}`Design choices about smooth algebraic structures`. -/]
 theorem continuousMul_of_contMDiffMul [ContMDiffMul I n G] : ContinuousMul G :=
   ⟨(contMDiff_mul I n).continuous⟩
 
@@ -220,13 +220,13 @@ theorem R_apply : (𝑹 I g) h = h * g :=
 theorem L_mul {G : Type*} [Semigroup G] [TopologicalSpace G] [ChartedSpace H G] [ContMDiffMul I ∞ G]
     (g h : G) : 𝑳 I (g * h) = (𝑳 I g).comp (𝑳 I h) := by
   ext
-  simp only [ContMDiffMap.comp_apply, L_apply, mul_assoc]
+  simp [mul_assoc]
 
 @[simp]
 theorem R_mul {G : Type*} [Semigroup G] [TopologicalSpace G] [ChartedSpace H G] [ContMDiffMul I ∞ G]
     (g h : G) : 𝑹 I (g * h) = (𝑹 I h).comp (𝑹 I g) := by
   ext
-  simp only [ContMDiffMap.comp_apply, R_apply, mul_assoc]
+  simp [mul_assoc]
 
 section
 
@@ -267,7 +267,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
 
 @[to_additive]
 theorem contMDiff_pow : ∀ i : ℕ, CMDiff n fun a : G ↦ a ^ i
-  | 0 => by simp only [pow_zero, contMDiff_const]
+  | 0 => by simp [contMDiff_const]
   | k + 1 => by simpa [pow_succ] using! (contMDiff_pow _).mul contMDiff_id
 
 /-- Morphism of additive `C^n` monoids. -/
@@ -310,7 +310,7 @@ instance : ContinuousMapClass (ContMDiffMonoidMorphism I I' n G G') G G' where
 
 end Monoid
 
-/-! ### Differentiability of finite point-wise sums and products, and powers
+/-! ## Differentiability of finite point-wise sums and products, and powers
 
   Finite point-wise products (resp. sums), and powers, of `C^n` functions `M → G` (at `x`/on `s`)
   into a commutative monoid `G` are `C^n` at `x`/on `s`. -/

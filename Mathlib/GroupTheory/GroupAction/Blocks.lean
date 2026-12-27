@@ -46,7 +46,7 @@ The non-existence of nontrivial blocks is the definition of primitive actions.
 
 ## References
 
-We follow [Wielandt-1964].
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 @[expose] public section
@@ -125,18 +125,17 @@ variable [Monoid M] [MulAction M α] [Monoid N] [MulAction N β]
 theorem IsTrivialBlock.image {φ : M → N} {f : α →ₑ[φ] β}
     (hf : Function.Surjective f) {B : Set α} (hB : IsTrivialBlock B) :
     IsTrivialBlock (f '' B) := by
-  obtain hB | hB := hB
-  · apply Or.intro_left; apply Set.Subsingleton.image hB
-  · apply Or.intro_right; rw [hB]
-    simp only [Set.image_univ, Set.range_eq_univ, hf]
+  apply hB.imp (.image f)
+  rintro rfl
+  simpa [Set.range_eq_univ]
 
 @[to_additive]
 theorem IsTrivialBlock.preimage {φ : M → N} {f : α →ₑ[φ] β}
     (hf : Function.Injective f) {B : Set β} (hB : IsTrivialBlock B) :
     IsTrivialBlock (f ⁻¹' B) := by
-  obtain hB | hB := hB
-  · apply Or.intro_left; exact Set.Subsingleton.preimage hB hf
-  · apply Or.intro_right; simp only [hB]; apply Set.preimage_univ
+  apply hB.imp (.preimage hf)
+  rintro rfl
+  simp
 
 end monoid
 
@@ -145,13 +144,9 @@ variable [Group M] [MulAction M α] [Monoid N] [MulAction N β]
 @[to_additive]
 theorem IsTrivialBlock.smul {B : Set α} (hB : IsTrivialBlock B) (g : M) :
     IsTrivialBlock (g • B) := by
-  cases hB with
-  | inl h =>
-    left
-    exact (Function.Injective.subsingleton_image_iff (MulAction.injective g)).mpr h
-  | inr h =>
-    right
-    rw [h, ← Set.image_smul, Set.image_univ_of_surjective (MulAction.surjective g)]
+  apply hB.imp (MulAction.injective g).injOn.subsingleton_image_iff.2
+  rintro rfl
+  simp
 
 @[to_additive]
 theorem IsTrivialBlock.smul_iff {B : Set α} (g : M) :
@@ -482,7 +477,7 @@ itself. -/
 of a group on itself. -/]
 lemma isBlock_subgroup : IsBlock G (s : Set H) := by
   simp only [IsBlock, disjoint_left]
-  rintro a b hab _ ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
+  rintro a b hab - ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
   refine hab ?_
   rw [← smul_coe_set hc, ← smul_assoc, ← hcd, smul_assoc, smul_coe_set hc, smul_coe_set hd]
 
@@ -499,7 +494,7 @@ itself. -/
 of a group on itself. -/]
 lemma isBlock_subgroup' : IsBlock G (s : Set H) := by
   simp only [IsBlock, disjoint_left]
-  rintro a b hab _ ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
+  rintro a b hab - ⟨c, hc, rfl⟩ ⟨d, hd, (hcd : b • d = a • c)⟩
   refine hab ?_
   rw [← op_smul_coe_set hc, ← smul_assoc, ← op_smul, ← hcd, op_smul, smul_assoc, op_smul_coe_set hc,
     op_smul_coe_set hd]
@@ -611,7 +606,7 @@ instance (a : X) : BoundedOrder (BlockMem G a) where
   le_top := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, subset_univ]
-  bot := ⟨{a}, Set.mem_singleton a, IsBlock.singleton⟩
+  bot := ⟨{a}, mem_singleton_self a, IsBlock.singleton⟩
   bot_le := by
     rintro ⟨B, ha, hB⟩
     simp only [Subtype.mk_le_mk, Set.singleton_subset_iff]
@@ -704,10 +699,10 @@ theorem subsingleton_of_card_lt [Finite X] (hB : IsBlock G B)
   For G = ℤ acting on itself, a = 0 and B = ℕ, the translates `k • B` of the statement
   are just `k + ℕ`, for `k ≤ 0`, and the corresponding intersection is `ℕ`, which is not a block.
   (Remark by Thomas Browning) -/
-/-- The intersection of the translates of a *finite* subset which contain a given point
+/-- The intersection of the translates of a _finite_ subset which contain a given point
 is a block (Wielandt, th. 7.3). -/
 @[to_additive
-  /-- The intersection of the translates of a *finite* subset which contain a given point
+  /-- The intersection of the translates of a _finite_ subset which contain a given point
   is a block (Wielandt, th. 7.3). -/]
 theorem of_subset (a : X) (hfB : B.Finite) :
     IsBlock G (⋂ (k : G) (_ : a ∈ k • B), k • B) := by

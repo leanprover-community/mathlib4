@@ -9,9 +9,6 @@ public import Lean.ToExpr
 
 import Mathlib.Init
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional operations on Expr and rational numbers
 

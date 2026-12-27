@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Group.Invertible.Basic
 public import Mathlib.Algebra.Group.Pi.Basic
 public import Mathlib.Logic.Embedding.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # More lemmas about group actions
 
@@ -33,12 +30,10 @@ section Group
 variable [Group α] [MulAction α β]
 
 /-- Given an action of a group `α` on `β`, each `g : α` defines a permutation of `β`. -/
-@[to_additive (attr := simps)]
+@[to_additive (attr := simps)
+/-- Given an action of an additive group `α` on `β`, each `g : α` defines a permutation of `β`. -/]
 def MulAction.toPerm (a : α) : Equiv.Perm β :=
   ⟨fun x => a • x, fun x => a⁻¹ • x, inv_smul_smul a, smul_inv_smul a⟩
-
-/-- Given an action of an additive group `α` on `β`, each `g : α` defines a permutation of `β`. -/
-add_decl_doc AddAction.toPerm
 
 /-- `MulAction.toPerm` is injective on faithful actions. -/
 @[to_additive /-- `AddAction.toPerm` is injective on faithful actions. -/]
@@ -153,7 +148,7 @@ variable (M α) in
 @[to_additive
 /-- Embedding of `α` into functions `M → α` induced by an additive action of `M` on `α`. -/]
 def toFun : α ↪ M → α :=
-  ⟨fun y x ↦ x • y, fun y₁ y₂ H ↦ one_smul M y₁ ▸ one_smul M y₂ ▸ by convert congr_fun H 1⟩
+  ⟨fun y x ↦ x • y, fun y₁ y₂ H ↦ one_smul M y₁ ▸ one_smul M y₂ ▸ congr_fun H 1⟩
 
 @[to_additive (attr := simp)]
 lemma toFun_apply (x : M) (y : α) : MulAction.toFun M α y x = x • y := rfl

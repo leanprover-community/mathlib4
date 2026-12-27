@@ -13,14 +13,14 @@ public import Mathlib.Order.Filter.Cofinite  -- shake: keep (used in notation on
 /-!
 # Restricted products of sets, groups and rings
 
-We define the **restricted product** of `R : ι → Type*` of types, relative to
+We define the *restricted product* of `R : ι → Type*` of types, relative to
 a family of subsets `A : (i : ι) → Set (R i)` and a filter `𝓕 : Filter ι`. This
 is the set of all `x : Π i, R i` such that the set `{j | x j ∈ A j}` belongs to `𝓕`.
 We denote it by `Πʳ i, [R i, A i]_[𝓕]`.
 
 The main case of interest, which we shall refer to as the "classical restricted product",
 is that of `𝓕 = cofinite`. Recall that this is the filter of all subsets of `ι`, which are
-*cofinite* in the sense that they have finite complement.
+_cofinite_ in the sense that they have finite complement.
 Hence, the associated restricted product is the set of all `x : Π i, R i` such that
 `x j ∈ A j` for all but finitely many `j`s. We denote it simply by `Πʳ i, [R i, A i]`.
 
@@ -65,7 +65,7 @@ variable (R : ι → Type*) (A : (i : ι) → Set (R i))
 ## Definition and elementary maps
 -/
 
-/-- The **restricted product** of a family `R : ι → Type*` of types, relative to subsets
+/-- The *restricted product* of a family `R : ι → Type*` of types, relative to subsets
 `A : (i : ι) → Set (R i)` and the filter `𝓕 : Filter ι`, is the set of all `x : Π i, R i`
 such that the set `{j | x j ∈ A j}` belongs to `𝓕`. We denote it by `Πʳ i, [R i, A i]_[𝓕]`.
 
@@ -125,7 +125,7 @@ lemma range_coe_principal {S : Set ι} :
 @[simp] lemma eventually (x : Πʳ i, [R i, A i]_[𝓕]) : ∀ᶠ i in 𝓕, x i ∈ A i := x.property
 
 variable (𝓕) in
-/-- The *structure map* of the restricted product is the obvious inclusion from `Π i, A i`
+/-- The _structure map_ of the restricted product is the obvious inclusion from `Π i, A i`
 into `Πʳ i, [R i, A i]_[𝓕]`. -/
 def structureMap (x : Π i, A i) : Πʳ i, [R i, A i]_[𝓕] :=
   ⟨fun i ↦ x i, .of_forall fun i ↦ (x i).property⟩

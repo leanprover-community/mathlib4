@@ -58,8 +58,8 @@ Fraïssé limit - the countable ultrahomogeneous structure with that age.
 
 ## References
 
-- [W. Hodges, *A Shorter Model Theory*][Hodges97]
-- [K. Tent, M. Ziegler, *A Course in Model Theory*][Tent_Ziegler]
+* {cite "Hodges97"}[W. Hodges, _A Shorter Model Theory_]
+* {cite "Tent_Ziegler"}[K. Tent, M. Ziegler, _A Course in Model Theory_]
 
 ## TODO
 
@@ -255,9 +255,9 @@ theorem exists_countable_is_age_of_iff [Countable (Σ l, L.Functions l)] :
       Hereditary K ∧ JointEmbedding K := by
   constructor
   · rintro ⟨M, h1, h2, rfl⟩
-    refine ⟨age.nonempty M, age.is_equiv_invariant L M, age.countable_quotient M, fun N hN => hN.1,
+    exact ⟨age.nonempty M, age.is_equiv_invariant L M, age.countable_quotient M, fun N hN => hN.1,
       age.hereditary M, age.jointEmbedding M⟩
-  · rintro ⟨Kn, _, cq, hfg, hp, jep⟩
+  · rintro ⟨Kn, -, cq, hfg, hp, jep⟩
     obtain ⟨M, hM, rfl⟩ := exists_cg_is_age_of Kn cq hfg hp jep
     exact ⟨M, Structure.cg_iff_countable.1 hM, rfl⟩
 
@@ -310,7 +310,7 @@ theorem isUltrahomogeneous_iff_IsExtensionPair (M_CG : CG L M) : L.IsUltrahomoge
     let ⟨f', eq_f'⟩ := M_homog.extend_embedding (f.dom.fg_iff_structure_fg.1 f_FG)
       ((subtype _).comp f.toEquiv.toEmbedding) (inclusion dom_le_S) (h := ⟨subtype _⟩)
     refine ⟨⟨⟨S, f'.toHom.range, f'.equivRange⟩, f_FG.sup (fg_closure_singleton _)⟩,
-      subset_closure.trans (le_sup_right : _ ≤ S) (mem_singleton m), ⟨dom_le_S, ?_⟩⟩
+      subset_closure.trans (le_sup_right : _ ≤ S) (mem_singleton_self m), ⟨dom_le_S, ?_⟩⟩
     ext
     simp only [Embedding.comp_apply, Equiv.coe_toEmbedding, coe_subtype, eq_f',
       Embedding.equivRange_apply, Substructure.coe_inclusion]
@@ -341,7 +341,7 @@ theorem IsUltrahomogeneous.amalgamation_age (h : L.IsUltrahomogeneous M) :
   simp only [Embedding.comp_apply, Equiv.coe_toEmbedding, Equiv.symm_apply_apply,
     Substructure.coe_subtype, Embedding.equivRange_apply] at hgn
   simp only [Embedding.comp_apply, Equiv.coe_toEmbedding]
-  erw [Substructure.coe_inclusion, Substructure.coe_inclusion]
+  rw [Substructure.coe_inclusion, Substructure.coe_inclusion]
   simp only [Embedding.equivRange_apply, hgn]
   -- This used to be `simp only [...]` before https://github.com/leanprover/lean4/pull/2644
   erw [Embedding.comp_apply, Equiv.coe_toEmbedding,
@@ -377,7 +377,7 @@ protected theorem isExtensionPair : L.IsExtensionPair M N := by
   let ⟨g, g_eq⟩ := hN.ultrahomogeneous.extend_embedding (f.dom.fg_iff_structure_fg.1 f_FG)
     ((subtype f.cod).comp f.toEquiv.toEmbedding) (inclusion (le_sup_left : _ ≤ S))
   refine ⟨⟨⟨S, g.toHom.range, g.equivRange⟩, S_FG⟩,
-    subset_closure.trans (le_sup_right : _ ≤ S) (mem_singleton m), ⟨le_sup_left, ?_⟩⟩
+    subset_closure.trans (le_sup_right : _ ≤ S) (mem_singleton_self m), ⟨le_sup_left, ?_⟩⟩
   ext
   simp [S, g_eq]
 
@@ -385,7 +385,7 @@ protected theorem isExtensionPair : L.IsExtensionPair M N := by
 theorem nonempty_equiv : Nonempty (M ≃[L] N) := by
   let S : L.Substructure M := ⊥
   have S_fg : FG L S := (fg_iff_structure_fg _).1 Substructure.fg_bot
-  obtain ⟨_, ⟨emb_S : S ↪[L] N⟩⟩ : ⟨S, inferInstance⟩ ∈ L.age N := by
+  obtain ⟨-, ⟨emb_S : S ↪[L] N⟩⟩ : ⟨S, inferInstance⟩ ∈ L.age N := by
     rw [hN.age, ← hM.age]
     exact ⟨S_fg, ⟨subtype _⟩⟩
   let v : M ≃ₚ[L] N := {

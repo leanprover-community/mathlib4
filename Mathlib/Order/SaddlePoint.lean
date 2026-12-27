@@ -15,7 +15,7 @@ import Mathlib.Tactic.SetLike
 
 * `IsSaddlePointOn`.
   Let `f : E × F → β` be a map, where `β` is preordered.
-  A pair `(a,b)` in `E × F` is a *saddle point* of `f` on `X × Y`
+  A pair `(a,b)` in `E × F` is a _saddle point_ of `f` on `X × Y`
   if `f a y ≤ f x b` for all `x ∈ X` and all `y` in `Y`.
 
 * `isSaddlePointOn_iff`: if `β` is a complete linear order,

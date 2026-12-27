@@ -191,7 +191,7 @@ macro "ring1_nf!" cfg:optConfig : tactic =>
   `(conv| ring_nf ! $cfg:optConfig)
 
 /--
-`ring` solves equations in *commutative* (semi)rings, allowing for variables in the
+`ring` solves equations in _commutative_ (semi)rings, allowing for variables in the
 exponent. If the goal is not appropriate for `ring` (e.g. not an equality) `ring_nf` will be
 suggested. See also `ring1`, which fails if the goal is not an equality.
 

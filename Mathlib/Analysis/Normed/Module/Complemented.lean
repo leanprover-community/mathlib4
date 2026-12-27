@@ -17,7 +17,7 @@ import Mathlib.Tactic.NormNum.GCD
 /-!
 # Complemented subspaces of Banach spaces
 
-A submodule `p` of a topological module `E` over `R` is called *complemented*
+A submodule `p` of a topological module `E` over `R` is called _complemented_
 (`Submodule.ClosedComplemented`) if there exists a continuous linear projection `f : E →ₗ[R] p`,
 `∀ x : p, f x = x`.
 
