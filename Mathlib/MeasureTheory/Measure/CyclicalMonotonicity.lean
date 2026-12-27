@@ -480,24 +480,6 @@ private lemma fin_last_add_one (k : ℕ) : Fin.last k + (1 : Fin (k + 1)) = 0 :=
     simp only [Fin.val_add, Fin.val_last, Fin.val_zero, Fin.val_one']
     rw [Nat.mod_eq_of_lt (Nat.succ_lt_succ (Nat.succ_pos m)), Nat.mod_self]
 
-/-- Moving a finite real summand across an `EReal` inequality preserves equivalence. -/
-private lemma ereal_add_coe_le_iff {a b : EReal} {r : ℝ} :
-    a + (r : EReal) ≤ b ↔ a ≤ b + ((-r : ℝ) : EReal) := by
-  cases a with
-  | bot => simp
-  | top =>
-    cases b with
-    | bot => simp
-    | coe _ => simp
-    | top => simp
-  | coe _ =>
-    cases b with
-    | bot => simp
-    | coe _ =>
-      rw [← EReal.coe_add, ← EReal.coe_add, EReal.coe_le_coe_iff, EReal.coe_le_coe_iff]
-      constructor <;> intro h <;> linarith
-    | top => simp
-
 /-- Cyclic-chain form of Euclidean cyclical monotonicity: along any cycle in `Γ`,
 `∑ i : Fin (k + 1), inner ℝ (p i).2 ((p (i + 1)).1 - (p i).1) ≤ 0`. -/
 private lemma IsEuclideanCyclicallyMonotone.cycle_sum_nonpos
@@ -621,9 +603,10 @@ theorem IsEuclideanCyclicallyMonotone.exists_convex_potential
     rw [haff]
     exact add_le_add (mul_le_mul_of_nonneg_left hu₁ ha) (mul_le_mul_of_nonneg_left hu₂ hb)
   · intro x y hxy z
-    rw [ereal_add_coe_le_iff]
+    rw [← EReal.le_sub_iff_add_le (Or.inl (EReal.coe_ne_bot _)) (Or.inl (EReal.coe_ne_top _))]
     refine iSup_le fun k ↦ iSup_le fun p ↦ iSup_le fun hp ↦ ?_
-    rw [← ereal_add_coe_le_iff, ← EReal.coe_add]
+    rw [EReal.le_sub_iff_add_le (Or.inl (EReal.coe_ne_bot _)) (Or.inl (EReal.coe_ne_top _)),
+      ← EReal.coe_add]
     let p' : Fin (k + 2) → E × E := Fin.snoc p (x, y)
     have hp'0 : p' 0 = (x₀, y₀) := by
       simpa only [p', Fin.snoc_apply_zero] using hp.1
