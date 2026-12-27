@@ -46,9 +46,9 @@ public section
 open Metric MeromorphicOn
 open scoped Topology
 
-namespace Complex
-
 variable {c : ℂ} {r : ℝ} {f g : ℂ → ℂ}
+
+namespace Complex
 
 /-- If two functions `f g : ℂ → ℂ` are analytic on a neighborhood of the circle `sphere c r`
 and their values never have opposite directions on this circle,
@@ -264,19 +264,19 @@ theorem exists_mem_ball_eq_zero_iff_of_norm_sub_lt
     key hg fun z hz ↦ right_ne_zero_of_norm_sub_lt_add (hfg z hz),
     finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt hf hg hfg]
 
+end Complex
+
 /-- Let `f` be a function that is complex differentiable on an open disc with center `z₀`
 and continuous on its closure.
 If `ε ≤ ‖f z - f z₀‖` on the boundary circle,
 then `f` takes every value from the open disc of radius `ε` centered at `f z₀`. -/
-theorem _root_.DiffContOnCl.surjOn_ball {z₀ : ℂ} {ε : ℝ} (h : DiffContOnCl ℂ f (ball z₀ r))
+theorem DiffContOnCl.surjOn_ball {z₀ : ℂ} {ε : ℝ} (h : DiffContOnCl ℂ f (ball z₀ r))
     (hr : 0 < r) (hf : ∀ z ∈ sphere z₀ r, ε ≤ ‖f z - f z₀‖) :
     Set.SurjOn f (ball z₀ r) (ball (f z₀) ε) := by
   intro v hv
-  obtain ⟨z, hz, hzv⟩ := (exists_mem_ball_eq_zero_iff_of_norm_sub_lt
+  obtain ⟨z, hz, hzv⟩ := (Complex.exists_mem_ball_eq_zero_iff_of_norm_sub_lt
     (h.sub_const (f z₀)) (h.sub_const v) fun z hz ↦ by
       rw [sub_sub_sub_cancel_left]
       exact (mem_ball_iff_norm.1 hv).trans_le <| (hf z hz).trans <|
         le_add_of_nonneg_right (norm_nonneg _)).1 ⟨z₀, mem_ball_self hr, sub_self _⟩
   exact ⟨z, hz, sub_eq_zero.1 hzv⟩
-
-end Complex
