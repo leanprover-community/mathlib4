@@ -246,7 +246,7 @@ private lemma aux_tendsto_tsum_cexp_pnat :
 to use the cotangent series to write this as a sum of exponentials.-/
 private lemma aux_tendsto_tsum : Tendsto (fun n : ℕ ↦ 2 / z *
     ∑' (m : ℕ+), (1 / (-(n : ℂ) / z - m) + 1 / (-n / z + m))) atTop (𝓝 (-2 * π * I / z)) := by
-  rw [← PNat.tendsto_comp_val_iff]
+  rw [← Pos.tendsto_comp_val_iff]
   have H0 : (fun n : ℕ+ ↦ (2 / z * ∑' (m : ℕ+), (1 / (-(n : ℂ) / z - m) + 1 / (-n / z + m)))) =
       (fun n : ℕ+ ↦ (-2 * π * I / z) - (2 / z * (2 * π * I)) *
       (∑' m : ℕ+, cexp (2 * π * I * (-n / z)) ^ (m : ℕ)) + 2 / n) := by
@@ -259,7 +259,7 @@ private lemma aux_tendsto_tsum : Tendsto (fun n : ℕ ↦ 2 / z *
   rw [H0]
   nth_rw 2 [show -2 * π * I / z = (-2 * π * I / z) - (2 / z * (2 * π * I)) * 0 + 2 * 0 by ring]
   refine aux_tendsto_tsum_cexp_pnat z |>.const_mul _ |>.const_sub _ |>.add (.const_mul _ ?_)
-  exact PNat.tendsto_comp_val_iff.mpr tendsto_inv_atTop_nhds_zero_nat
+  exact Pos.tendsto_comp_val_iff.mpr tendsto_inv_atTop_nhds_zero_nat
 
 /- This shows that the limit of the conditional sum over larger intervals tends
 to `-2 * π * I / z`. We will then show, in `tsum_tsum_symmetricIco_sub_eq` that if we swap the
@@ -276,9 +276,9 @@ lemma tendsto_tsum_one_div_linear_sub_succ_eq :
   simp only [telescope_aux, aux_tsum_identity_1] at this
   rw [funext this, show -2 * π * I / z = 0 + -2 * π * I / z by ring]
   apply Tendsto.add
-  · simpa [← PNat.tendsto_comp_val_iff] using!
+  · simpa [← Pos.tendsto_comp_val_iff] using!
       (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℂ)).const_mul (-2)
-  · simpa only [aux_tsum_identity_2, ← PNat.tendsto_comp_val_iff] using! aux_tendsto_tsum z
+  · simpa only [aux_tsum_identity_2, ← Pos.tendsto_comp_val_iff] using! aux_tendsto_tsum z
 
 /- These are the two key lemmas, which show that swapping the order of summation gives
 results differing by the term `-2 * π * I / z`. -/
@@ -286,7 +286,7 @@ lemma tsum_symmetricIco_tsum_sub_eq :
     ∑'[symmetricIco ℤ] n : ℤ, ∑' m : ℤ, (1 / ((m : ℂ) * z + n) - 1 / (m * z + n + 1)) =
     -2 * π * I / z := by
   apply HasSum.tsum_eq
-  simpa [HasSum, ← Nat.map_cast_int_atTop, ← PNat.tendsto_comp_val_iff]
+  simpa [HasSum, ← Nat.map_cast_int_atTop, ← Pos.tendsto_comp_val_iff]
     using tendsto_tsum_one_div_linear_sub_succ_eq z
 
 lemma tsum_tsum_symmetricIco_sub_eq :
