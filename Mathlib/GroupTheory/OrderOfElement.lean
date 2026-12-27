@@ -1183,7 +1183,7 @@ theorem orderOf_dvd_card : orderOf x ∣ Fintype.card G := by
 @[to_additive]
 theorem orderOf_dvd_natCard {G : Type*} [Group G] (x : G) : orderOf x ∣ Nat.card G := by
   obtain h | h := fintypeOrInfinite G
-  · simp [orderOf_dvd_card]
+  · simp [orderOf_dvd_card, Nat.card_eq_fintype_card]
   · simp
 
 @[to_additive]
