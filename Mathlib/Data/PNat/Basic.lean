@@ -112,7 +112,7 @@ theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
 
 @[deprecated (since := "2026-12-27")] alias coe_inj := val_inj
 
-@[simp, norm_cast, basify_op]
+@[norm_cast, basify_op]
 theorem val_add (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
   rfl
 
@@ -200,7 +200,7 @@ theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
     (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
   val_inj.symm
 
-@[simp, norm_cast, basify_op]
+@[norm_cast, basify_op]
 theorem val_mul (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
   rfl
 
