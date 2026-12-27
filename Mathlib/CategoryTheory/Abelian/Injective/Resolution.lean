@@ -16,7 +16,9 @@ import Mathlib.Tactic.AdaptationNote
 # Abelian categories with enough injectives have injective resolutions
 
 ## Main results
+
 When the underlying category is abelian:
+
 * `CategoryTheory.InjectiveResolution.desc`: Given `I : InjectiveResolution X` and
   `J : InjectiveResolution Y`, any morphism `X ⟶ Y` admits a descent to a cochain map
   `J.cocomplex ⟶ I.cocomplex`. It is a descent in the sense that `I.ι` intertwines the descent and
@@ -26,7 +28,6 @@ When the underlying category is abelian:
   object are homotopy equivalent.
 * `CategoryTheory.injectiveResolutions`: If every object admits an injective resolution, we can
   construct a functor `injectiveResolutions C : C ⥤ HomotopyCategory C`.
-
 * `CategoryTheory.exact_f_d`: `f` and `Injective.d f` are exact.
 * `CategoryTheory.InjectiveResolution.of`: Hence, starting from a monomorphism `X ⟶ J`, where `J`
   is injective, we can apply `Injective.d` repeatedly to obtain an injective resolution of `X`.
@@ -92,8 +93,8 @@ def descFSucc {Y Z : C} (I : InjectiveResolution Y) (J : InjectiveResolution Z) 
 /-- A morphism in `C` descends to a cochain map between injective resolutions. -/
 def desc {Y Z : C} (f : Z ⟶ Y) (I : InjectiveResolution Y) (J : InjectiveResolution Z) :
     J.cocomplex ⟶ I.cocomplex :=
-  CochainComplex.mkHom _ _ (descFZero f _ _) (descFOne f _ _) (descFOne_zero_comm f I J).symm
-    fun n ⟨g, g', w⟩ => ⟨(descFSucc I J n g g' w.symm).1, (descFSucc I J n g g' w.symm).2.symm⟩
+  CochainComplex.mkHom _ _ (descFZero f _ _) (descFOne f _ _) (descFOne_zero_comm f I J)
+    fun n ⟨g, g', w⟩ => ⟨(descFSucc I J n g g' w).1, (descFSucc I J n g g' w).2⟩
 
 /-- The resolution maps intertwine the descent of a morphism and that morphism. -/
 @[reassoc (attr := simp)]
@@ -287,7 +288,6 @@ After that, we build the `n+1`-st object as `Injective.syzygies`
 applied to the previously constructed morphism,
 and the map from the `n`-th object as `Injective.d`.
 -/
-
 
 variable [Abelian C] [EnoughInjectives C] (Z : C)
 

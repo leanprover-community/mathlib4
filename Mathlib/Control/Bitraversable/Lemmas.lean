@@ -11,21 +11,22 @@ public import Mathlib.Control.Bitraversable.Basic
 # Bitraversable Lemmas
 
 ## Main definitions
-  * tfst - traverse on first functor argument
-  * tsnd - traverse on second functor argument
+
+* tfst - traverse on first functor argument
+* tsnd - traverse on second functor argument
 
 ## Lemmas
 
 Combination of
-  * bitraverse
-  * tfst
-  * tsnd
+* bitraverse
+* tfst
+* tsnd
 
 with the applicatives `id` and `comp`
 
 ## References
 
-* Hackage: <https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html>
+* Hackage: {url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
 
 ## Tags
 
@@ -33,7 +34,6 @@ traversable bitraversable functor bifunctor applicative
 -/
 
 public section
-
 
 universe u
 

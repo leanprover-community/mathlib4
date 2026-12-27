@@ -308,14 +308,14 @@ theorem cast_mul [NonAssocRing α] (m n) : ((m * n : ZNum) : α) = m * n := by
   rw [← cast_to_int, mul_to_int, Int.cast_mul, cast_to_int, cast_to_int]
 
 theorem ofInt'_neg : ∀ n : ℤ, ofInt' (-n) = -ofInt' n
-  | -[n+1] => show ofInt' (n + 1 : ℕ) = _ by simp only [ofInt', Num.zneg_toZNumNeg]
+  | -[n+1] => show ofInt' (n + 1 : ℕ) = _ by simp [ofInt', Num.zneg_toZNumNeg]
   | 0 => show Num.toZNum (Num.ofNat' 0) = -Num.toZNum (Num.ofNat' 0) by rw [Num.ofNat'_zero]; rfl
   | (n + 1 : ℕ) => show Num.toZNumNeg _ = -Num.toZNum _ by rw [Num.zneg_toZNum]
 
 theorem of_to_int' : ∀ n : ZNum, ZNum.ofInt' n = n
   | 0 => by
     dsimp [ofInt', cast_zero]
-    simp only [Num.ofNat'_zero, Num.toZNum]
+    simp [Num.toZNum]
   | pos a => by rw [cast_pos, ← PosNum.cast_to_nat, ← Num.ofInt'_toZNum, PosNum.of_to_nat]; rfl
   | neg a => by
     rw [cast_neg, ofInt'_neg, ← PosNum.cast_to_nat, ← Num.ofInt'_toZNum, PosNum.of_to_nat]; rfl
@@ -363,7 +363,7 @@ theorem cast_inj [Ring α] [PartialOrder α] [IsStrictOrderedRing α] {m n : ZNu
   rw [← cast_to_int m, ← cast_to_int n, Int.cast_inj (α := α), to_int_inj]
 
 /-- This tactic tries to turn an (in)equality about `ZNum`s to one about `Int`s by rewriting.
-```lean
+```code lean
 example (n : ZNum) (m : ZNum) : n ≤ n + m * m := by
   transfer_rw
   exact le_add_of_nonneg_right (mul_self_nonneg _)
@@ -376,7 +376,7 @@ scoped macro (name := transfer_rw) "transfer_rw" : tactic => `(tactic|
 /--
 This tactic tries to prove (in)equalities about `ZNum`s by transferring them to the `Int` world and
 then trying to call `simp`.
-```lean
+```code lean
 example (n : ZNum) (m : ZNum) : n ≤ n + m * m := by
   transfer
   exact mul_self_nonneg _

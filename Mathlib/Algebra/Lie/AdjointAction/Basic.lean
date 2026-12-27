@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.LinearAlgebra.Semisimple
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of the adjoint action
 

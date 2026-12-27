@@ -89,7 +89,7 @@ theorem LDL.isLowerTriangular_lowerInv : (LDL.lowerInv hS).IsLowerTriangular := 
       (Sᵀ.toInnerProductSpace hS.transpose.posSemidef) n _ _ i j hij (Pi.basisFun 𝕜 n),
     Pi.basisFun_repr, LDL.lowerInv]
 
-/-- Inverse statement of **LDL decomposition**: we can conjugate a positive definite matrix
+/-- Inverse statement of *LDL decomposition*: we can conjugate a positive definite matrix
 by some lower triangular matrix and get a diagonal matrix. -/
 theorem LDL.diag_eq_lowerInv_conj : LDL.diag hS = LDL.lowerInv hS * S * (LDL.lowerInv hS)ᴴ := by
   ext i j
@@ -111,7 +111,7 @@ noncomputable def LDL.lower :=
 theorem LDL.isLowerTriangular_lower : (LDL.lower hS).IsLowerTriangular :=
   blockTriangular_inv_of_blockTriangular (isLowerTriangular_lowerInv hS)
 
-/-- **LDL decomposition**: any positive definite matrix `S` can be
+/-- *LDL decomposition*: any positive definite matrix `S` can be
 decomposed as `S = LDLᴴ` where `L` is a lower-triangular matrix and `D` is a diagonal matrix. -/
 theorem LDL.lower_conj_diag : LDL.lower hS * LDL.diag hS * (LDL.lower hS)ᴴ = S := by
   rw [LDL.lower, conjTranspose_nonsing_inv, Matrix.mul_assoc,

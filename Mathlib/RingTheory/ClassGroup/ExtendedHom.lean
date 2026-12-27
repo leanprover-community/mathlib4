@@ -18,19 +18,19 @@ forward along `f`. For an injective extension `A → B` (equivalently `Module.Is
 
 ## Main definitions
 
-- `ClassGroup.map f hf`: the map between class groups induced by an injective ring homomorphism.
-- `ClassGroup.mulEquiv g`: the isomorphism between class groups induced by a ring isomorphism.
-- `ClassGroup.extendedHom A B`: the induced map between the class groups.
-- `ClassGroup.extendedIdeal A B`: the extension of a nonzero integral ideal.
+* `ClassGroup.map f hf`: the map between class groups induced by an injective ring homomorphism.
+* `ClassGroup.mulEquiv g`: the isomorphism between class groups induced by a ring isomorphism.
+* `ClassGroup.extendedHom A B`: the induced map between the class groups.
+* `ClassGroup.extendedIdeal A B`: the extension of a nonzero integral ideal.
 
 ## Main results
 
-- `ClassGroup.map_mk0`: compatibility of `ClassGroup.map` with nonzero integral ideals.
-- `ClassGroup.map_id`, `ClassGroup.map_map`: functoriality of `ClassGroup.map`.
-- `ClassGroup.extendedHom_mk`: compatibility with representatives as fractional ideals.
-- `ClassGroup.extendedHom_mk0`: compatibility with representatives as nonzero integral ideals.
-- `ClassGroup.extendedHom_comp`: compatibility of extension in a tower `A → B → C`.
-- `ClassGroup.extendedHom_eq_one_of_forall_isPrincipal`: if the extension of every ideal is
+* `ClassGroup.map_mk0`: compatibility of `ClassGroup.map` with nonzero integral ideals.
+* `ClassGroup.map_id`, `ClassGroup.map_map`: functoriality of `ClassGroup.map`.
+* `ClassGroup.extendedHom_mk`: compatibility with representatives as fractional ideals.
+* `ClassGroup.extendedHom_mk0`: compatibility with representatives as nonzero integral ideals.
+* `ClassGroup.extendedHom_comp`: compatibility of extension in a tower `A → B → C`.
+* `ClassGroup.extendedHom_eq_one_of_forall_isPrincipal`: if the extension of every ideal is
   principal, then `ClassGroup.extendedHom A B` is trivial.
 -/
 
@@ -107,19 +107,19 @@ noncomputable def mulEquiv (g : A ≃+* B) : ClassGroup A ≃* ClassGroup B wher
   -- The `show` forces the type of the injectivity proof to `Function.Injective ⇑(g : A →+* B)`.
   -- Without it, `map_mk0` would no longer apply to `mulEquiv g (mk0 I)` since at implicit
   -- transparency `⇑(g : A →+* B)` is not `⇑g`.
-  toFun := map (g : A →+* B) (show Function.Injective (g : A →+* B) from g.injective)
-  invFun := map (g.symm : B →+* A)
-    (show Function.Injective (g.symm : B →+* A) from g.symm.injective)
+  toFun := map g.toRingHom (show Function.Injective g.toRingHom from g.injective)
+  invFun := map g.symm.toRingHom
+    (show Function.Injective g.symm.toRingHom from g.symm.injective)
   left_inv x := (map_map _ _ _ _ x).trans (by convert map_id x; ext; simp)
   right_inv x := (map_map _ _ _ _ x).trans (by convert map_id x; ext; simp)
   map_mul' := map_mul _
 
 theorem mulEquiv_mk0 {A B : Type*} [CommRing A] [CommRing B] [IsDedekindDomain A]
     [IsDedekindDomain B] (g : A ≃+* B) (I : (Ideal A)⁰) :
-    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map g,
+    mulEquiv g (ClassGroup.mk0 I) = ClassGroup.mk0 ⟨I.val.map g.toRingHom,
       mem_nonZeroDivisors_iff_ne_zero.mpr <| (Ideal.map_eq_bot_iff_of_injective g.injective).not.mpr
         (mem_nonZeroDivisors_iff_ne_zero.mp I.property)⟩ := by
-  simp [map_mk0, Ideal.map_coe]
+  simp [map_mk0]
 
 end Map
 
@@ -183,7 +183,6 @@ lemma extendedHom_mk0 (I : (Ideal A)⁰) :
   congr; ext : 1
   exact FractionalIdeal.extendedHom_coeIdeal_eq_map (L := FractionRing B) (B := B) _
 
-
 @[simp]
 theorem extendedHom_comp_apply (x : ClassGroup A) :
       extendedHom B C (extendedHom A B x) = extendedHom A C x := by
@@ -199,7 +198,7 @@ theorem extendedHom_eq_one_of_forall_isPrincipal
     (h : ∀ I : (Ideal A), (I.map (algebraMap A B)).IsPrincipal) : extendedHom A B = 1 := by
   ext x
   obtain ⟨I, rfl⟩ := ClassGroup.mk0_surjective x
-  rw [extendedHom_mk0, MonoidHom.one_apply]
+  rw [extendedHom_mk0, one_apply]
   exact (ClassGroup.mk0_eq_one_iff (extendedIdeal A B I).property).mpr (by simpa using h I)
 
 end DedekindDomain

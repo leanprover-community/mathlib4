@@ -22,7 +22,7 @@ import Mathlib.Tactic.Bound
 * `balancedCore_eq_iInter`: Characterization of the balanced core as an intersection over subsets.
 * `nhds_basis_closed_balanced`: The closed balanced sets form a basis of the neighborhood filter.
 
-## Implementation details
+## Implementation notes
 
 The `balancedHull` is defined as the `ClosureOperator` associated to the predicate `Balanced 𝕜`,
 i.e., as the intersection over all balanced sets containing `s`. The `ClosureOperator` API then
@@ -39,7 +39,7 @@ characterized as an intersection, this is `balancedCore_eq_iInter`.
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 
@@ -47,7 +47,6 @@ balanced
 -/
 
 @[expose] public section
-
 
 open Set Pointwise Filter
 
@@ -310,7 +309,7 @@ theorem balancedCore_mem_nhds_zero (hU : U ∈ 𝓝 (0 : E)) : balancedCore 𝕜
   -- It remains to show that `y • V ⊆ balancedCore 𝕜 U`
   refine Filter.mem_of_superset this (subset_balancedCore (mem_of_mem_nhds hU) fun a ha => ?_)
   rw [smul_smul]
-  rintro _ ⟨z, hz, rfl⟩
+  rintro - ⟨z, hz, rfl⟩
   refine hrVU _ _ ?_ hz
   rw [norm_mul, ← one_mul r]
   exact mul_lt_mul' ha hyr (norm_nonneg y) one_pos

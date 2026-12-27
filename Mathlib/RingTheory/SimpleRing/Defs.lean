@@ -10,18 +10,17 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 
 /-! # Simple rings
 
-A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
+A ring `R` is *simple* if it has only two two-sided ideals, namely `⊥` and `⊤`.
 
 ## Main definitions
 
-- `IsSimpleRing`: a predicate expressing that a ring is simple.
+* `IsSimpleRing`: a predicate expressing that a ring is simple.
 -/
 
 public section
 
-
 /--
-A ring `R` is **simple** if it has only two two-sided ideals, namely `⊥` and `⊤`.
+A ring `R` is *simple* if it has only two two-sided ideals, namely `⊥` and `⊤`.
 -/
 @[mk_iff] class IsSimpleRing (R : Type*) [NonUnitalNonAssocRing R] : Prop where
   simple : IsSimpleOrder (TwoSidedIdeal R)

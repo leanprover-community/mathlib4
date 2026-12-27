@@ -20,11 +20,11 @@ variable (M : Type*) [TopologicalSpace M]
 open ContinuousMap
 
 /-- The generalized topological Poincaré conjecture.
-- For n = 2 it follows from the classification of surfaces.
-- For n ≥ 5 it was proven by Stephen Smale in 1961 assuming M admits a smooth structure;
+* For `n = 2` it follows from the classification of surfaces.
+* For `n ≥ 5` it was proven by Stephen Smale in 1961 assuming `M` admits a smooth structure;
   Newman (1966) and Connell (1967) proved it without the condition.
-- For n = 4 it was proven by Michael Freedman in 1982.
-- For n = 3 it was proven by Grigori Perelman in 2003. -/
+* For `n = 4` it was proven by Michael Freedman in 1982.
+* For `n = 3` it was proven by Grigori Perelman in 2003. -/
 proof_wanted ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere [T2Space M]
     (n : ℕ) [ChartedSpace ℝⁿ M] : M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₜ 𝕊ⁿ)
 
@@ -45,7 +45,7 @@ proof_wanted exists_homeomorph_isEmpty_diffeomorph_sphere_seven :
       (_ : IsManifold (𝓡 7) ∞ M) (_homeo : M ≃ₜ 𝕊⁷),
       IsEmpty (M ≃ₘ⟮𝓡 7, 𝓡 7⟯ 𝕊⁷)
 
-/-- The existence of a small exotic ℝ⁴, i.e. an open subset of ℝ⁴ that is homeomorphic but
-not diffeomorphic to ℝ⁴. See https://en.wikipedia.org/wiki/Exotic_R4. -/
+/-- The existence of a small exotic `ℝ⁴`, i.e. an open subset of `ℝ⁴` that is homeomorphic but
+not diffeomorphic to `ℝ⁴`. See {url}`https://en.wikipedia.org/wiki/Exotic_R4`. -/
 proof_wanted exists_open_nonempty_homeomorph_isEmpty_diffeomorph_euclideanSpace_four :
     ∃ M : TopologicalSpace.Opens ℝ⁴, Nonempty (M ≃ₜ ℝ⁴) ∧ IsEmpty (M ≃ₘ⟮𝓡 4, 𝓡 4⟯ ℝ⁴)

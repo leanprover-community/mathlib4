@@ -37,6 +37,7 @@ in terms of such regular pairings, and using the main result of the file
 we show that a strong anodyne extension is an anodyne extension.
 
 ## TODO
+
 * introduce inner variants of these definitions
 * show that strong anodyne extensions are indeed stable under coproducts,
   transfinite compositions and pushouts (the proof should reduce to the
@@ -47,8 +48,10 @@ we show that a strong anodyne extension is an anodyne extension.
 * show that anodyne extensions are stable under the subdivision functor (@joelriou)
 
 ## References
-* [P. Gabriel, M. Zisman, *Calculus of fractions and homotopy theory*, IV.2][gabriel-zisman-1967]
-* [Sean Moss, *Another approach to the Kan-Quillen model structure*][moss-2020]
+
+* {cite "gabriel-zisman-1967"}[P. Gabriel, M. Zisman,
+  _Calculus of fractions and homotopy theory_], IV.2
+* {cite "moss-2020"}[S. Moss, _Another approach to the Kan-Quillen model structure_]
 -/
 
 @[expose] public section
@@ -145,7 +148,7 @@ lemma strongAnodyneExtensions_ι_iff {X : SSet.{u}} (A : X.Subcomplex) :
   ⟨fun hA ↦ by
     obtain ⟨_, P, _, rfl⟩ :
         ∃ (B : X.Subcomplex) (P : B.Pairing), P.IsRegular ∧ B = A := by
-      obtain ⟨_, P, _⟩ := hA
+      obtain ⟨-, P, _⟩ := hA
       exact ⟨_, P, inferInstance, by simp⟩
     exact ⟨P, inferInstance⟩,
   fun ⟨P, _⟩ ↦ P.strongAnodyneExtensions⟩
@@ -158,7 +161,7 @@ lemma Subcomplex.Pairing.anodyneExtensions {X : SSet.{u}} {A : X.Subcomplex}
       refine (?_ : (_ : MorphismProperty _) ≤ _ ) _
         (P.rankFunction.relativeCellComplex.attachCells j hj).pushouts_coproducts
       simp only [pushouts_le_iff, coproducts_le_iff]
-      rintro _ _ _ ⟨c⟩
+      rintro - - - ⟨c⟩
       exact .horn_ι c.index⟩
 
 instance : strongAnodyneExtensions.{u}.RespectsIso where

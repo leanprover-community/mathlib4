@@ -10,9 +10,6 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Sub
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # ℒp seminorms and indicator functions
 -/
@@ -48,7 +45,7 @@ lemma eLpNorm_indicator_eq_eLpNorm_restrict {f : α → ε} {s : Set α} (hs : N
     simp [eLpNorm_of_not_aestronglyMeasurable, hfi, hfr]
   have hfr : AEStronglyMeasurable f (μ.restrict s) := A.1 hfi
   by_cases hp_zero : p = 0
-  · simp only [hp_zero, eLpNorm_exponent_zero hfi, eLpNorm_exponent_zero hfr]
+  · simp [hp_zero, eLpNorm_exponent_zero hfi, eLpNorm_exponent_zero hfr]
   by_cases hp_top : p = ∞
   · simp_rw [hp_top, eLpNorm_exponent_top hfi, eLpNorm_exponent_top hfr,
       eLpNormEssSup_eq_essSup_eNorm, eNorm_indicator_eq_indicator_eNorm,
@@ -60,6 +57,24 @@ lemma eLpNorm_indicator_eq_eLpNorm_restrict {f : α → ε} {s : Set α} (hs : N
   rw [eq_comm, ← Function.comp_def (fun x : ℝ≥0∞ => x ^ p.toReal), Set.indicator_comp_of_zero,
     Function.comp_def]
   simp [ENNReal.toReal_pos hp_zero hp_top]
+
+lemma inhmgELpNorm_indicator_eq_inhmgELpNorm_restrict
+    {f : α → ε} {s : Set α} (hs : NullMeasurableSet s μ) :
+    inhmgELpNorm (s.indicator f) p μ = inhmgELpNorm f p (μ.restrict s) := by
+  rcases ne_or_eq p 0 with hp | rfl
+  · rcases le_or_gt 1 p with h'p | h'p
+    · simp [inhmgELpNorm_eq_eLpNorm h'p, eLpNorm_indicator_eq_eLpNorm_restrict hs]
+    · simp [inhmgELpNorm_eq_eLpNorm_pow h'p.le hp, eLpNorm_indicator_eq_eLpNorm_restrict hs]
+  have A : AEStronglyMeasurable (s.indicator f) μ ↔ AEStronglyMeasurable f (μ.restrict s) :=
+    aestronglyMeasurable_indicator_iff₀ hs
+  by_cases hfi : AEStronglyMeasurable (s.indicator f) μ; swap
+  · have hfr : ¬ AEStronglyMeasurable f (μ.restrict s) := by simp [← A, hfi]
+    simp [inhmgELpNorm_of_not_aestronglyMeasurable, hfi, hfr]
+  simp only [inhmgELpNorm, hfi, ↓reduceIte, A.1 hfi]
+  rw [Measure.restrict_apply₀ (A.1 hfi).eNorm.aestronglyMeasurable.nullMeasurableSet_support]
+  congr 1 with x
+  simp only [Set.indicator, Function.mem_support, ne_eq, Set.mem_inter_iff]
+  split_ifs with hx <;> simp [hx]
 
 lemma eLpNormEssSup_indicator_eq_eLpNormEssSup_restrict (hs : NullMeasurableSet s μ) :
     eLpNormEssSup (s.indicator f) μ = eLpNormEssSup f (μ.restrict s) := by
@@ -77,6 +92,15 @@ lemma eLpNorm_indicator_le (f : α → ε) (hs : NullMeasurableSet s μ) :
     simp_rw [eNorm_indicator_eq_indicator_eNorm]
     exact s.indicator_le_self _
   · rw [eLpNorm_of_not_aestronglyMeasurable hf]
+    exact le_top
+
+lemma inhmgELpNorm_indicator_le (f : α → ε) (hs : NullMeasurableSet s μ) :
+    inhmgELpNorm (s.indicator f) p μ ≤ inhmgELpNorm f p μ := by
+  by_cases hf : AEStronglyMeasurable f μ
+  · apply inhmgELpNorm_mono_eNorm (hf.indicator₀ hs)
+    simp_rw [eNorm_indicator_eq_indicator_eNorm]
+    exact s.indicator_le_self _
+  · rw [inhmgELpNorm_of_not_aestronglyMeasurable hf]
     exact le_top
 
 lemma eLpNormEssSup_indicator_le (s : Set α) (f : α → ε) :
@@ -152,11 +176,11 @@ lemma eLpNorm_indicator_const_le (p : ℝ≥0∞) (hs : NullMeasurableSet s μ) 
 
 lemma MemLp.indicator {f : α → ε} (hs : NullMeasurableSet s μ) (hf : MemLp f p μ) :
     MemLp (s.indicator f) p μ :=
-  (eLpNorm_indicator_le f hs).trans_lt hf
+  (inhmgELpNorm_indicator_le f hs).trans_lt hf
 
 lemma memLp_indicator_iff_restrict {f : α → ε} (hs : NullMeasurableSet s μ) :
     MemLp (s.indicator f) p μ ↔ MemLp f p (μ.restrict s) := by
-  simp [MemLp, eLpNorm_indicator_eq_eLpNorm_restrict hs]
+  simp [MemLp, inhmgELpNorm_indicator_eq_inhmgELpNorm_restrict hs]
 
 lemma memLp_indicator_const (p : ℝ≥0∞) (hs : NullMeasurableSet s μ) (c : E)
     (hμsc : c = 0 ∨ μ s ≠ ∞) :
@@ -188,29 +212,35 @@ lemma eLpNorm_top_piecewise (f g : α → ε) [DecidablePred (· ∈ s)] (hs : N
 protected lemma MemLp.piecewise {f g : α → ε} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ)
     (hf : MemLp f p (μ.restrict s)) (hg : MemLp g p (μ.restrict sᶜ)) :
     MemLp (s.piecewise f g) p μ := by
-  by_cases hp_zero : p = 0
-  · simp only [hp_zero, memLp_zero_iff_aestronglyMeasurable]
-    exact AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable
-  rw [memLp_iff]
+  have hm := AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable
+  rcases eq_or_ne p 0 with rfl | hp_zero
+  · refine memLp_zero_iff.2 ⟨hm, ?_⟩
+    apply (ENNReal.add_lt_add hf.measure_support_lt_top hg.measure_support_lt_top).trans_le'
+    rw [μ.restrict_apply₀' hs, μ.restrict_apply₀' hs.compl]
+    refine (measure_mono fun x hx ↦ ?_).trans (measure_union_le _ _)
+    simp only [Set.piecewise, Function.mem_support] at hx
+    split_ifs at hx with hxs <;> simp [hx, hxs]
+  rw [memLp_iff_eLpNorm_of_ne_zero hp_zero]
+  have h'f := (memLp_iff_eLpNorm_of_ne_zero hp_zero).1 hf
+  have h'g := (memLp_iff_eLpNorm_of_ne_zero hp_zero).1 hg
   obtain rfl | hp_top := eq_or_ne p ∞
   · rw [eLpNorm_top_piecewise f g hs]
-    exact max_lt hf hg
-  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_zero hp_top
-    (AEStronglyMeasurable.piecewise hs hf.aestronglyMeasurable hg.aestronglyMeasurable),
+    exact max_lt h'f h'g
+  rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp_zero hp_top hm,
     ← lintegral_add_compl₀ _ hs, ENNReal.add_lt_top]
   constructor
   · have h (x) (hx : x ∈ s) : ‖Set.piecewise s f g x‖ₑ ^ p.toReal = ‖f x‖ₑ ^ p.toReal := by
       simp [hx]
     rw [setLIntegral_congr_fun₀ hs h]
-    exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top hf
+    exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top h'f
   · have h (x) (hx : x ∈ sᶜ) : ‖Set.piecewise s f g x‖ₑ ^ p.toReal = ‖g x‖ₑ ^ p.toReal := by
       have hx' : x ∉ s := hx
       simp [hx']
     rw [setLIntegral_congr_fun₀ hs.compl h]
-    exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top hg
+    exact lintegral_rpow_eNorm_lt_top_of_eLpNorm_lt_top hp_zero hp_top h'g
 
-theorem eLpNorm_indicator_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β]
-    (μ : Measure α := by volume_tac) (hp' : p ≠ ∞) (hs : NullMeasurableSet s μ) {f g : α → β}
+theorem eLpNorm_indicator_sub_le_of_dist_bdd {E : Type*} [NormedAddCommGroup E]
+    (μ : Measure α := by volume_tac) (hp' : p ≠ ∞) (hs : NullMeasurableSet s μ) {f g : α → E}
     {c : ℝ} (hc : 0 ≤ c) (hfgm : AEStronglyMeasurable (s.indicator (f - g)) μ)
     (hf : ∀ x ∈ s, dist (f x) (g x) ≤ c) :
     eLpNorm (s.indicator (f - g)) p μ ≤ ENNReal.ofReal c * μ s ^ (1 / p.toReal) := by
@@ -228,9 +258,9 @@ theorem eLpNorm_indicator_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β
   grw [eLpNorm_mono hfgm this, eLpNorm_indicator_const hs hp hp', ← ofReal_norm,
     Real.norm_eq_abs, abs_of_nonneg hc]
 
-theorem eLpNorm_sub_le_of_dist_bdd {β : Type*} [NormedAddCommGroup β]
+theorem eLpNorm_sub_le_of_dist_bdd {E : Type*} [NormedAddCommGroup E]
     (μ : Measure α := by volume_tac) (hp : p ≠ ⊤) (hs : NullMeasurableSet s μ) {c : ℝ} (hc : 0 ≤ c)
-    {f g : α → β} (hfgm : AEStronglyMeasurable (f - g) μ)
+    {f g : α → E} (hfgm : AEStronglyMeasurable (f - g) μ)
     (h : ∀ x, dist (f x) (g x) ≤ c) (hs₁ : f.support ⊆ s) (hs₂ : g.support ⊆ s) :
     eLpNorm (f - g) p μ ≤ ENNReal.ofReal c * μ s ^ (1 / p.toReal) := by
   have hcm : AEStronglyMeasurable (s.indicator fun _ : α ↦ c) μ :=
@@ -246,8 +276,8 @@ end Indicator
 section UnifTight
 
 /-- A single function that is `MemLp f p μ` is tight with respect to `μ`. -/
-theorem MemLp.exists_eLpNorm_indicator_compl_lt {β : Type*} [NormedAddCommGroup β] (hp_top : p ≠ ∞)
-    {f : α → β} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+theorem MemLp.exists_eLpNorm_indicator_compl_lt {E : Type*} [NormedAddCommGroup E] (hp_top : p ≠ ∞)
+    {f : α → E} (hf : MemLp f p μ) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
     ∃ s : Set α, MeasurableSet s ∧ μ s < ∞ ∧ eLpNorm (sᶜ.indicator f) p μ < ε := by
   rcases eq_or_ne p 0 with rfl | hp₀
   · refine ⟨∅, by simp, by simp, ?_⟩ -- first take care of `p = 0`
@@ -255,8 +285,9 @@ theorem MemLp.exists_eLpNorm_indicator_compl_lt {β : Type*} [NormedAddCommGroup
   · obtain ⟨s, hsm, hs, hε⟩ :
         ∃ s, MeasurableSet s ∧ μ s < ∞ ∧ ∫⁻ a in sᶜ, (‖f a‖ₑ) ^ p.toReal ∂μ < ε ^ p.toReal := by
       apply exists_setLIntegral_compl_lt
-      · exact ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp₀ hp_top
-          hf.aestronglyMeasurable).1 hf).ne
+      · apply ((eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top hp₀ hp_top
+          hf.aestronglyMeasurable).1 ?_).ne
+        exact (memLp_iff_eLpNorm_of_ne_zero hp₀).1 hf
       · simp [*]
     refine ⟨s, hsm, hs, ?_⟩
     rwa [eLpNorm_indicator_eq_eLpNorm_restrict hsm.compl.nullMeasurableSet,

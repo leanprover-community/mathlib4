@@ -13,7 +13,7 @@ import Mathlib.RingTheory.Norm.Transitivity
 # Discriminant of a family of vectors
 
 Given an `A`-algebra `B` and `b`, an `ι`-indexed family of elements of `B`, we define the
-*discriminant* of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
+_discriminant_ of `b` as the determinant of the matrix whose `(i j)`-th element is the trace of
 `b i * b j`.
 
 ## Main definition
@@ -41,14 +41,13 @@ Given an `A`-algebra `B` and `b`, an `ι`-indexed family of elements of `B`, we 
   be such that `IsIntegral R B.gen`. Then for all, `z : L` we have
   `(discr K B.basis) • z ∈ adjoin R ({B.gen} : Set L)`.
 
-## Implementation details
+## Implementation notes
 
 Our definition works for any `A`-algebra `B`, but note that if `B` is not free as an `A`-module,
 then `trace A B = 0` by definition, so `discr A b = 0` for any `b`.
 -/
 
 @[expose] public section
-
 
 universe u v w z
 
@@ -268,7 +267,7 @@ theorem discr_mul_isIntegral_mem_adjoin [Algebra.IsSeparable K L] [IsIntegrallyC
     rw [← smul_assoc, ← hr, algebraMap_smul]
     refine Subalgebra.smul_mem _ ?_ _
     rw [B.basis_eq_pow i]
-    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton _)) _
+    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton_self _)) _
   intro i
   rw [← H, ← mulVec_smul] at cramer
   replace cramer := congr((mulVec (traceMatrix K B.basis)⁻¹) $cramer)

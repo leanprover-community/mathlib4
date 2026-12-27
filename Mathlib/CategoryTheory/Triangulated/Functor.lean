@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Shift.CommShift
 public import Mathlib.CategoryTheory.Triangulated.Triangulated
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Triangulated functors
 
@@ -130,7 +127,6 @@ noncomputable def mapTriangleInvRotateIso :
     (fun T => Triangle.isoMk _ _ ((F.commShiftIso (-1)).symm.app _) (Iso.refl _) (Iso.refl _)
       (by simp) (by simp) (by simp)) (by cat_disch)
 
-
 variable (C) in
 /-- The canonical isomorphism `(𝟭 C).mapTriangle ≅ 𝟭 (Triangle C)`. -/
 @[simps!]
@@ -245,7 +241,6 @@ lemma isTriangulated_iff_of_iso {F₁ F₂ : C ⥤ D} (e : F₁ ≅ F₂) [F₁.
   · intro
     exact isTriangulated_of_iso e
   · intro
-    have : NatTrans.CommShift e.symm.hom ℤ := inferInstanceAs (NatTrans.CommShift e.inv ℤ)
     exact isTriangulated_of_iso e.symm
 
 lemma isTriangulated_iff_comp_right {F : C ⥤ D} {G : D ⥤ E} {H : C ⥤ E} (e : F ⋙ G ≅ H)
