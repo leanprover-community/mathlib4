@@ -535,7 +535,7 @@ theorem MeromorphicOn.extract_zeros_poles_logDeriv {f : 𝕜 → 𝕜} (h₁f : 
         fun x ↦ ∑ y ∈ s, divisor f U y / (x - y) + logDeriv g x := by
   rcases h₁f.extract_zeros_poles_logDeriv_of_analyticAt h₂f hs with ⟨g, hga, hg₀, hfg⟩
   refine ⟨g, hga, hg₀, ?_⟩
-  filter_upwards [h₁f.analyticAt_mem_codiscreteWithin,
+  filter_upwards [h₁f.eventually_codiscreteWithin_analyticAt,
     h₁f.eventually_codiscreteWithin_apply_ne_zero h₂f, self_mem_codiscreteWithin U]
     with x hfx hfx₀ hxU using hfg x hxU hfx hfx₀
 
