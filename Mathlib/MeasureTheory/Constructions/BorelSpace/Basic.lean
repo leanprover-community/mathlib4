@@ -384,8 +384,8 @@ instance Pi.opensMeasurableSpace_of_subsingleton {ι : Type*} {X : ι → Type*}
     have := Classical.choice (nonempty_unique ι)
     rw [borel, MeasurableSpace.pi, ciSup_unique]
     refine MeasurableSpace.generateFrom_le fun s hs ↦ MeasurableSpace.measurableSet_comap.2 ?_
-    simp +instances only [Pi.topologicalSpace, ciInf_unique, isOpen_induced_eq, Set.mem_image,
-      Set.mem_ofPred_eq] at hs
+    simp +instances only [Pi.topologicalSpace_eq_iInf, ciInf_unique, isOpen_induced_eq,
+      Set.mem_image, Set.mem_ofPred_eq] at hs
     obtain ⟨t, ht, rfl⟩ := hs
     exact ⟨t, ht.measurableSet, rfl⟩
 

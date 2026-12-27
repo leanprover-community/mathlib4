@@ -62,6 +62,8 @@ variable {X Y : Type*}
 @[instance_reducible, wikidata Q660730]
 def induced (f : X → Y) (t : TopologicalSpace Y) : TopologicalSpace X where
   IsOpen s := ∃ t, IsOpen t ∧ f ⁻¹' t = s
+  univSet := f ⁻¹' t.univSet
+  univSet_eq := by rw [t.univSet_eq, preimage_univ]
   isOpen_univ := ⟨univ, isOpen_univ, preimage_univ⟩
   isOpen_inter := by
     rintro s₁ s₂ ⟨s'₁, hs₁, rfl⟩ ⟨s'₂, hs₂, rfl⟩

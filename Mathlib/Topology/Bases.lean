@@ -282,8 +282,9 @@ theorem IsTopologicalBasis.inf_induced {γ} [s : TopologicalSpace Y] {B₁ : Set
 
 protected theorem IsTopologicalBasis.prod [TopologicalSpace Y] {B₁ : Set (Set X)}
     {B₂ : Set (Set Y)} (h₁ : IsTopologicalBasis B₁) (h₂ : IsTopologicalBasis B₂) :
-    IsTopologicalBasis (image2 (· ×ˢ ·) B₁ B₂) :=
-  h₁.inf_induced h₂ Prod.fst Prod.snd
+    IsTopologicalBasis (image2 (· ×ˢ ·) B₁ B₂) := by
+  rw [instTopologicalSpaceProd_eq_inf]
+  exact h₁.inf_induced h₂ Prod.fst Prod.snd
 
 theorem isTopologicalBasis_of_cover {ι} {U : ι → Set X} (Uo : ∀ i, IsOpen (U i))
     (Uc : ⋃ i, U i = univ) {b : ∀ i, Set (Set (U i))} (hb : ∀ i, IsTopologicalBasis (b i)) :
@@ -644,6 +645,7 @@ theorem isTopologicalBasis_pi {ι : Type*} {X : ι → Type*} [∀ i, Topologica
     {T : ∀ i, Set (Set (X i))} (cond : ∀ i, IsTopologicalBasis (T i)) :
     IsTopologicalBasis { S | ∃ (U : ∀ i, Set (X i)) (F : Finset ι),
       (∀ i, i ∈ F → U i ∈ T i) ∧ S = (F : Set ι).pi U } := by
+  rw [Pi.topologicalSpace_eq_iInf]
   simpa only [Set.pi_def] using! IsTopologicalBasis.iInf_induced cond eval
 
 theorem isTopologicalBasis_singletons (X : Type*) [TopologicalSpace X] [DiscreteTopology X] :
@@ -920,8 +922,9 @@ instance {Y : Type*} [TopologicalSpace Y] [SecondCountableTopology X] [SecondCou
     (countable_countableBasis X).image2 (countable_countableBasis Y) _
 
 instance {ι : Type*} {X : ι → Type*} [Countable ι] [∀ a, TopologicalSpace (X a)]
-    [∀ a, SecondCountableTopology (X a)] : SecondCountableTopology (∀ a, X a) :=
-  secondCountableTopology_iInf fun _ => secondCountableTopology_induced _ _ _
+    [∀ a, SecondCountableTopology (X a)] : SecondCountableTopology (∀ a, X a) := by
+  rw [Pi.topologicalSpace_eq_iInf]
+  exact secondCountableTopology_iInf fun _ => secondCountableTopology_induced _ _ _
 
 -- see Note [lower instance priority]
 instance (priority := 100) SecondCountableTopology.to_separableSpace [SecondCountableTopology X] :

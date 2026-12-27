@@ -65,7 +65,7 @@ section PiProd
 instance Prod.instIsUniformGroup [UniformSpace G] [hG : IsUniformGroup G]
     [UniformSpace H] [hH : IsUniformGroup H] :
     IsUniformGroup (G × H) := by
-  rw [instUniformSpaceProd]
+  rw [instUniformSpaceProd_eq_inf]
   exact isUniformGroup_inf (.comap <| MonoidHom.fst G H) (.comap <| MonoidHom.snd G H)
 
 @[to_additive]
