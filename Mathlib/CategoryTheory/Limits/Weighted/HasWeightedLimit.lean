@@ -462,7 +462,7 @@ end
 
 /-- If `C` has coproducts and suitable limits, this is parametrized adjunction
 between `Functor.weightedLimLeftAdj : (J ⥤ Type w) ⥤ C ⥤ J ⥤ C`
-and `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`. It is induced by
+and `weightedLim : (J ⥤ Type w)ᵒᵖ ⥤ (J ⥤ C) ⥤ C`. It is induced by the
 adjunction `Functor.weightedLimObjAdj` for any `W : J ⥤ Type w`. -/
 @[simps -isSimp]
 noncomputable def weightedLimAdj₂
