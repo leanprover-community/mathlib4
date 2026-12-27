@@ -48,7 +48,7 @@ relevant in applications, and would needlessly complicate the proof.
 
 ## References
 
-* {cite "carlen2010"}[E. A. Carlen, _Trace inequalities and quantum entropies: An introductory
+* {cite "carlen2010"}[E. A. Carlen, _Trace inequalities and quantum entropy: An introductory
   course_], Lemma 2.8
 -/
 

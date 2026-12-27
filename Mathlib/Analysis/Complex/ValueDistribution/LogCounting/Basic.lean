@@ -94,8 +94,8 @@ a logarithmically weighted measure of values that `D` takes within the disk `∣
 Implementation Note: In case where `z = 0`, the term `log (r * ‖z‖⁻¹)` evaluates to zero, which is
 typically different from `log r - log ‖z‖ = log r`. The summand `(D 0) * log r` compensates this,
 producing cleaner formulas when the logarithmic counting function is used in the main theorems of
-Value Distribution Theory.  We refer the reader to page 164 of [Lang: Introduction to Complex
-Hyperbolic Spaces](https://link.springer.com/book/10.1007/978-1-4757-1945-1) for more details, and
+Value Distribution Theory.  We refer the reader to page 164 of
+{cite "lang1987"}[Lang 1987] for more details, and
 to the lemma `countingFunction_finsum_eq_finsum_add` in
 `Mathlib/Analysis/Complex/JensenFormula.lean` for a formal statement.
 -/
@@ -577,8 +577,8 @@ theorem logCounting_sum_top_eventuallyLE {α : Type*} (s : Finset α) (f : α �
 For `1 ≤ r`, the logarithmic counting function for the zeros of `f * g` is less than or equal to the
 sum of the logarithmic counting functions for the zeros of `f` and `g`, respectively.
 
-Note: The statement proven here is found at the top of page 169 of [Lang: Introduction to Complex
-Hyperbolic Spaces](https://link.springer.com/book/10.1007/978-1-4757-1945-1) where it is written as
+Note: The statement proven here is found at the top of page 169 of
+{cite "lang1987"}[Lang 1987] where it is written as
 an inequality between functions. This could be interpreted as claiming that the inequality holds for
 ALL values of `r`, which is not true. For a counterexample, take `f₁ : z → z` and `f₂ : z → z⁻¹`.
 Then,

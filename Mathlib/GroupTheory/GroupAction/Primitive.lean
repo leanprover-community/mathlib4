@@ -66,6 +66,10 @@ import Mathlib.Order.Setoid.Partition.Card
 * `MulAction.IsPreprimitive.exists_mem_smul_and_notMem_smul` : *Theorem of Rudio*.
   For a preprimitive action, a subset which is neither empty nor full has a translate
   which contains a given point and avoids another one.
+
+## References
+
+* {cite "Wielandt-1964"}[H. Wielandt, _Finite Permutation Groups_]
 -/
 
 public section
@@ -255,10 +259,12 @@ theorem isSimpleOrder_blockMem_iff_isPreprimitive [IsPretransitive G X] [Nontriv
       simp [BlockMem.coe_top, h]
 
 /-- A pretransitive action is preprimitive
-iff the stabilizer of any point is a maximal subgroup (Wielandt, th. 7.5) -/
+iff the stabilizer of any point is a maximal subgroup
+({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.5). -/
 @[to_additive
   /-- A pretransitive action is preprimitive
-  iff the stabilizer of any point is a maximal subgroup (Wielandt, th. 7.5) -/]
+  iff the stabilizer of any point is a maximal subgroup
+  ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.5). -/]
 theorem isCoatom_stabilizer_iff_preprimitive [IsPretransitive G X] [Nontrivial X] (a : X) :
     IsCoatom (stabilizer G a) ↔ IsPreprimitive G X := by
   rw [← isSimpleOrder_blockMem_iff_isPreprimitive G a, ← Set.isSimpleOrder_Ici_iff_isCoatom]
@@ -279,9 +285,10 @@ section Normal
 variable {M : Type*} [Group M] {α : Type*} [MulAction M α]
 
 /-- In a preprimitive action, any normal subgroup that acts nontrivially is pretransitive
-(Wielandt, th. 7.1). -/
+({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.1). -/
 @[to_additive /-- In a preprimitive additive action,
-  any normal subgroup that acts nontrivially is pretransitive (Wielandt, th. 7.1). -/]
+  any normal subgroup that acts nontrivially is pretransitive
+  ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.1). -/]
 -- See note [lower instance priority]
 instance (priority := 100) IsPreprimitive.isQuasiPreprimitive [IsPreprimitive M α] :
     IsQuasiPreprimitive M α where
@@ -361,11 +368,11 @@ theorem of_card_lt [Finite Y] [IsPretransitive H Y] [IsPreprimitive G X]
 /- The finiteness assumption is necessary :
   For G = ℤ acting on itself, no translate of ℕ contains 0 but not 1.
   (See comment before `IsBlock.of_subset`.) -/
-/-- Theorem of Rudio (Wielandt, 1964, Th. 8.1)
+/-- Theorem of Rudio ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 8.1)
 
 For a preprimitive action, a subset which is neither empty nor full has a translate
 which contains a given point and avoids another one. -/
-@[to_additive /-- Theorem of Rudio (Wielandt, 1964, Th. 8.1)
+@[to_additive /-- Theorem of Rudio ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 8.1)
 
 For a preprimitive additive action, a subset which is neither empty nor full has a translate
 which contains a given point and avoids another one. -/]

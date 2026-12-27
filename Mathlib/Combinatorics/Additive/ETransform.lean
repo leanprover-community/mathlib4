@@ -29,6 +29,11 @@ as internals of other proofs.
 ## TODO
 
 Prove the invariance property of the Dyson e-transform.
+
+## References
+
+* {cite "devos2016"}[M. DeVos, _On a generalization of the Cauchy-Davenport theorem_]
+* {cite "sanders2011"}[T. Sanders, _On Roth's theorem on progressions_]
 -/
 
 @[expose] public section
@@ -96,8 +101,9 @@ end CommGroup
 The following two transforms both reduce the product/sum of the two sets. Further, one of them must
 decrease the sum of the size of the sets (and then the other increases it).
 
-This pair of transforms doesn't seem to be named in the literature. It is used by Sanders in his
-bound on Roth numbers, and by DeVos in his proof of Cauchy-Davenport.
+This pair of transforms doesn't seem to be named in the literature. It is used in
+{cite "sanders2011"}[Sanders 2011] to bound Roth numbers, and in {cite "devos2016"}[DeVos 2016] to
+prove Cauchy-Davenport.
 -/
 
 section Group

@@ -16,13 +16,21 @@ public import Mathlib.RingTheory.Ideal.Operations
 * `exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul` is Nakayama's lemma, in the following form:
   if N is a finitely generated submodule of an ambient R-module M and I is an ideal of R
   such that N ⊆ IN, then there exists r ∈ 1 + I such that rN = 0.
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "Eisenbud1995"}[D. Eisenbud, _Commutative algebra_]
+* {cite "matsumura1987"}[H. Matsumura, _Commutative Ring Theory_]
 -/
 
 public section
 
 namespace Submodule
 
-/-- *Nakayama's Lemma*. Atiyah-Macdonald 2.5, Eisenbud 4.7, Matsumura 2.2. -/
+/-- *Nakayama's Lemma*. See {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969], 2.5,
+{cite "Eisenbud1995"}[Eisenbud 1995], 4.7, and
+{cite "matsumura1987"}[Matsumura 1987], 2.2. -/
 @[stacks 00DV]
 theorem exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul {R : Type*} [CommRing R] {M : Type*}
     [AddCommGroup M] [Module R M] (I : Ideal R) (N : Submodule R M) (hn : N.FG) (hin : N ≤ I • N) :

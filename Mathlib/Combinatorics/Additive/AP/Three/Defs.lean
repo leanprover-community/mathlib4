@@ -41,6 +41,11 @@ the size of the biggest 3AP-free subset of `{0, ..., n - 1}`.
 ## References
 
 * [Wikipedia: Salem–Spencer set](https://en.wikipedia.org/wiki/Salem–Spencer_set)
+* {cite "behrend1946"}[F. A. Behrend, _On sets of integers which contain no three terms in
+  arithmetical progression_]
+* {cite "bloomSisask2020"}[T. F. Bloom, O. Sisask, _Breaking the logarithmic barrier in Roth's
+  theorem on arithmetic progressions_]
+* {cite "roth1953"}[K. F. Roth, _On Certain Sets of Integers_]
 
 ## Tags
 
@@ -399,10 +404,10 @@ variable {k n : ℕ}
 
 /-- The Roth number of a natural `N` is the largest integer `m` for which there is a subset of
 `range N` of size `m` with no arithmetic progression of length 3.
-Trivially, `rothNumberNat N ≤ N`, but Roth's theorem (proved in 1953) shows that
-`rothNumberNat N = o(N)` and the construction by Behrend gives a lower bound of the form
-`N * exp(-C sqrt(log(N))) ≤ rothNumberNat N`.
-A significant refinement of Roth's theorem by Bloom and Sisask announced in 2020 gives
+Trivially, `rothNumberNat N ≤ N`, but Roth's theorem ({cite "roth1953"}[Roth 1953]) shows that
+`rothNumberNat N = o(N)` and the construction in {cite "behrend1946"}[Behrend 1946] gives a lower
+bound of the form `N * exp(-C sqrt(log(N))) ≤ rothNumberNat N`.
+A significant refinement of Roth's theorem in {cite "bloomSisask2020"}[Bloom–Sisask 2020] gives
 `rothNumberNat N = O(N / (log N)^(1+c))` for an absolute constant `c`. -/
 def rothNumberNat : ℕ →o ℕ :=
   ⟨fun n => addRothNumber (range n), addRothNumber.mono.comp range_mono⟩

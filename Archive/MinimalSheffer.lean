@@ -20,13 +20,13 @@ The first set, with two axioms, was proven equivalent by Robert Veroff:
 1. `|` is commutative
 2. `∀ a b c, a | b | (a | (b | c)) = a`
 
-Instead of deriving Sheffer's 1913 axioms as done in {cite "veroff"}[the original paper],
-we derive a `BooleanAlgebra` instance directly: `aᶜ := a | a`, `a ≤ b := aᶜ = a | b`,
-`a ⊔ b := aᶜ | bᶜ`, `a ⊓ b = (a | b)ᶜ`, `⊤ = a | aᶜ` and `⊥ = ⊤ᶜ`.
+Instead of deriving Sheffer's axioms from {cite "sheffer1913"}[Sheffer 1913] as done in
+{cite "veroff"}[the original paper], we derive a `BooleanAlgebra` instance directly: `aᶜ := a | a`,
+`a ≤ b := aᶜ = a | b`, `a ⊔ b := aᶜ | bᶜ`, `a ⊓ b = (a | b)ᶜ`, `⊤ = a | aᶜ` and `⊥ = ⊤ᶜ`.
 
 The second set consists of just the single axiom `∀ a b c, a | (b | a | a) | (b | (c | a)) = b`.
 Its equivalence was conjectured by Stephen Wolfram and proved by William McCune et al.
-shortly after Veroff's result. We reduce to Veroff's axioms rather than Sheffer's 1913 axioms,
+shortly after Veroff's result. We reduce to Veroff's axioms rather than Sheffer's axioms,
 following {cite "mccune"}[the original paper's] Otter derivation of commutativity closely
 (with certain steps condensed), after which the other axiom becomes very easy to derive.
 
@@ -39,6 +39,8 @@ non-Boolean algebra models exist.
   Axioms for Boolean Algebra_]
 * {cite "veroff"}[R. Veroff, _A Shortest 2-Basis for Boolean Algebra in Terms of the Sheffer
   Stroke_]
+* {cite "sheffer1913"}[H. M. Sheffer, _A set of five independent postulates for Boolean algebras,
+  with application to logical constants_]
 -/
 
 @[expose] public section

@@ -40,6 +40,10 @@ In this file, we prove *Krull's principal ideal theorem* (also known as
 * `Ideal.height_le_iff_exists_minimalPrimes` : In a commutative Noetherian ring `R`, a prime ideal
   `p` has height no greater than `n` if and only if it is a minimal ideal over some ideal generated
   by no more than `n` elements.
+
+## References
+
+* {cite "matsumuraCommAlg"}[H. Matsumura, _Commutative Algebra_]
 -/
 
 public section
@@ -479,7 +483,7 @@ lemma Ideal.height_le_height_add_of_liesOver [IsNoetherianRing S] (p : Ideal R) 
 /--
 If `S` satisfies going-down as an `R`-algebra and `P` lies over `p`, the height of `P` is equal
 to the height of `p` plus the height of the image of `P` in `S ⧸ p S`
-(Matsumura 13.B Th. 19 (2)).
+({cite "matsumuraCommAlg"}[Matsumura 1980], 13.B, Theorem 19 (2)).
 -/
 @[stacks 00ON]
 lemma Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown [IsNoetherianRing S]

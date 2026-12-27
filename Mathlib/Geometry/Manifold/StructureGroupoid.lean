@@ -34,6 +34,10 @@ Additional useful definitions:
 
 In the scope `Manifold`, we denote the composition of open partial homeomorphisms with `≫ₕ`, and the
 composition of partial equivs with `≫`.
+
+## References
+
+* {cite "kobayashiNomizu1963"}[S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_]
 -/
 
 @[expose] public section
@@ -62,7 +66,7 @@ section Groupoid
 
 /-! One could add to the definition of a structure groupoid the fact that the restriction of an
 element of the groupoid to any open set still belongs to the groupoid.
-(This is in Kobayashi-Nomizu.)
+(This is in {cite "kobayashiNomizu1963"}[Kobayashi–Nomizu 1963].)
 I am not sure I want this, for instance on `H × E` where `E` is a vector space, and the groupoid is
 made of functions respecting the fibers and linear in the fibers (so that a charted space over this
 groupoid is naturally a vector bundle) I prefer that the members of the groupoid are always

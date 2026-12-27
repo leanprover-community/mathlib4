@@ -30,6 +30,10 @@ a kernel from `α` to `γ`.
 ## Notation
 
 * `η ∘ₖ κ = ProbabilityTheory.Kernel.comp η κ`
+
+## References
+
+* {cite "meyntweedie1993"}[S. P. Meyn, R. L. Tweedie, _Markov Chains and Stochastic Stability_]
 -/
 
 @[expose] public section
@@ -244,7 +248,7 @@ noncomputable instance : Monoid (Kernel α α) where
 
 /-- The *Chapman-Kolmogorov equation*, kernel composition version.
 The `n+m`-step transition kernel is the composition of the `n`-step and `m`-step kernels.
-Ref. _Meyn-Tweedie_ Theorem 3.4.2, page 68 -/
+See {cite "meyntweedie1993"}[Meyn–Tweedie 1993], Theorem 3.4.2, page 68. -/
 theorem pow_add (κ : Kernel α α) (m n : ℕ) :
     κ ^ (m + n) = (κ ^ m) ∘ₖ (κ ^ n) := _root_.pow_add κ m n
 

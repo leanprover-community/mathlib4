@@ -15,6 +15,12 @@ public import Mathlib.Tactic.Order
 
 /-!
 # More operations on modules and ideals
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "Eisenbud1995"}[D. Eisenbud, _Commutative algebra_]
+* {cite "matsumura1987"}[H. Matsumura, _Commutative Ring Theory_]
 -/
 
 @[expose] public section
@@ -1047,7 +1053,9 @@ theorem subset_union {R : Type u} [Ring R] {I J K : Ideal R} :
 /-- *Prime avoidance*: if an ideal `I` is contained in a finite union of ideals `f i`, all of
 which are prime except possibly `f a` and `f b`, then `I` is contained in one of them.
 
-Atiyah-Macdonald 1.11, Eisenbud 3.3, Matsumura Ex.1.6. -/
+See {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969], 1.11,
+{cite "Eisenbud1995"}[Eisenbud 1995], 3.3, and
+{cite "matsumura1987"}[Matsumura 1987], Exercise 1.6. -/
 @[stacks 00DS]
 theorem subset_union_prime {R : Type u} [CommRing R] {s : Finset ι} {f : ι → Ideal R}
     (a b : ι) (hp : ∀ i ∈ s, i ≠ a → i ≠ b → IsPrime (f i)) {I : Ideal R} :

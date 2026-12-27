@@ -24,6 +24,10 @@ this construction yields all finite-dimensional simple Lie algebras up to isomor
   `LieAlgebra.IsKilling.rootSystem` is left inverse to `RootPairing.GeckConstruction.lieAlgebra`.
 * `RootPairing.GeckConstruction.equivLieAlgebra`: up to equivalence,
   `LieAlgebra.IsKilling.rootSystem` is right inverse to `RootPairing.GeckConstruction.lieAlgebra`.
+
+## References
+
+* {cite "Geck2017"}[M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_]
 -/
 
 @[expose] public section

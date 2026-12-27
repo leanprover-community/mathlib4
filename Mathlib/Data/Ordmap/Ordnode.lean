@@ -46,10 +46,8 @@ of this data structure.
 
 ## Implementation notes
 
-Based on weight balanced trees:
-
-* {cite "adams1993"}[Adams 1993]
-* {cite "nievergeltReingold1973"}[Nievergelt–Reingold 1973]
+Based on weight balanced trees, see {cite "adams1993"}[Adams 1993] and
+{cite "nievergeltReingold1973"}[Nievergelt–Reingold 1973].
 
 Ported from Haskell's `Data.Set`.
 

@@ -21,8 +21,7 @@ public import Mathlib.LinearAlgebra.CliffordAlgebra.Fold
 
 ## Implementation notes
 
-The approach here is outlined in "Computing with the universal properties of the Clifford algebra
-and the even subalgebra" (to appear).
+The approach here is outlined in {cite "wieserLasenby2024"}[Wieser–Lasenby 2024].
 
 The broad summary is that we have two tricks available to us for implementing complex recursors on
 top of `CliffordAlgebra.lift`: the first is to use morphisms as the output type, such as
@@ -31,6 +30,11 @@ top of `CliffordAlgebra.lift`: the first is to use morphisms as the output type,
 between one recursor invocation and the next.
 For the universal property of the even subalgebra, we apply a variant of the first trick again by
 choosing `S` to itself be a submodule of morphisms.
+
+## References
+
+* {cite "wieserLasenby2024"}[E. Wieser, J. Lasenby, _Computing with the Universal Properties of the
+  Clifford Algebra and the Even Subalgebra_]
 -/
 
 @[expose] public section

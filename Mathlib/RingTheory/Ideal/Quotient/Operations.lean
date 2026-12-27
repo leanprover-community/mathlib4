@@ -23,6 +23,11 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 * `Ideal.quotientInfRingEquivPiQuotient`: the *Chinese Remainder Theorem*, version for coprime
   ideals (see also `ZMod.prodEquivPi` in `Data.ZMod.Quotient` for elementary versions about
   `ZMod`).
+
+## References
+
+* {cite "atiyah-macdonald"}[M. F. Atiyah, I. G. Macdonald, _Introduction to commutative algebra_]
+* {cite "Eisenbud1995"}[D. Eisenbud, _Commutative algebra_]
 -/
 
 @[expose] public section
@@ -251,8 +256,9 @@ lemma quotientInfToPiQuotient_surj {I : ι → Ideal R}
   · intro j hj
     simp [(he j).2 i hj.symm]
 
-/-- *Chinese Remainder Theorem*. Eisenbud Ex.2.6.
-Similar to Atiyah-Macdonald 1.10 and Stacks 00DT -/
+/-- *Chinese Remainder Theorem*. See {cite "Eisenbud1995"}[Eisenbud 1995], Exercise 2.6.
+This is similar to {cite "atiyah-macdonald"}[Atiyah–Macdonald 1969], 1.10, and
+[Stacks 00DT](https://stacks.math.columbia.edu/tag/00DT). -/
 @[wikidata Q193878]
 noncomputable def quotientInfRingEquivPiQuotient (f : ι → Ideal R)
     (hf : Pairwise (IsCoprime on f)) : (R ⧸ ⨅ i, f i) ≃+* ∀ i, R ⧸ f i :=

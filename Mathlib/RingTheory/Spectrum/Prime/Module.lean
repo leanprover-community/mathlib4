@@ -18,7 +18,8 @@ public import Mathlib.RingTheory.Support
 
 ## TODO
 
-* If `M` is finitely presented, the complement of `Supp M` is quasi-compact. (stacks#051B)
+* If `M` is finitely presented, the complement of `Supp M` is quasi-compact.
+  See [Stacks 051B](https://stacks.math.columbia.edu/tag/051B).
 -/
 
 public section

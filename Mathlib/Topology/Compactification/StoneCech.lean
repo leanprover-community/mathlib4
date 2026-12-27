@@ -24,13 +24,16 @@ injective, so one cannot always think of `α` as being “inside” its compacti
 
 ## Implementation notes
 
-Parts of the formalization are based on “Ultrafilters and Topology”
-by Marius Stekelenburg, particularly section 5. However the construction in the general
-case is different because the equivalence relation on spaces of ultrafilters described
-by Stekelenburg causes issues with universes since it involves a condition
-on all compact Hausdorff spaces. We replace it by a two steps construction.
-The first step called `PreStoneCech` guarantees the expected universal property but
-not the Hausdorff condition. We then define `StoneCech α` as `T2Quotient (PreStoneCech α)`.
+Parts of the formalization are based on {cite "stekelenburg2014"}[Stekelenburg 2014], particularly
+section 5. However the construction in the general case is different because the equivalence
+relation on spaces of ultrafilters described by Stekelenburg causes issues with universes since it
+involves a condition on all compact Hausdorff spaces. We replace it by a two steps construction. The
+first step called `PreStoneCech` guarantees the expected universal property but not the Hausdorff
+condition. We then define `StoneCech α` as `T2Quotient (PreStoneCech α)`.
+
+## References
+
+* {cite "stekelenburg2014"}[M. Stekelenburg, _Ultrafilters and Topology_]
 -/
 
 @[expose] public section
