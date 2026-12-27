@@ -36,9 +36,8 @@ theorem tangentMap_chart {p q : TangentBundle I M} (h : q.proj ∈ (chartAt H p.
       (TotalSpace.toProd _ _).symm
         ((chartAt (ModelProd H E) p : TangentBundle I M → ModelProd H E) q) := by
   dsimp [tangentMap]
-  rw [MDifferentiableAt.mfderiv]
-  · rfl
-  · exact mdifferentiableAt_chart h
+  rw [mfderiv, ite_eq_left (mdifferentiableAt_chart h)]
+  rfl
 
 /-- The derivative of the inverse of the chart at a base point is the inverse of the chart of the
 tangent bundle, composed with the identification between the tangent bundle of the model space and
@@ -50,11 +49,11 @@ theorem tangentMap_chart_symm {p : TangentBundle I M} {q : TangentBundle I H}
       (chartAt (ModelProd H E) p).symm (TotalSpace.toProd H E q) := by
   dsimp only [tangentMap]
   rw [MDifferentiableAt.mfderiv_abuse (mdifferentiableAt_chart_symm h)]
-  simp only [TangentBundle.chartAt, tangentBundleCore,
-    mfld_simps]
-  -- `simp` fails to apply `PartialEquiv.prod_symm` with `ModelProd`
-  congr
-  exact ((chartAt H (TotalSpace.proj p)).right_inv h).symm
+  have := tangentCoordChange_eq_range (I := I) (y := (chartAt H p.proj).symm q.proj)
+    (by simpa using (chartAt H p.proj).map_target h)
+  rw [show extChartAt I p.proj ((chartAt H p.proj).symm q.proj) = I q.proj by simp [h]] at this
+  exact congr_arg (fun L : E →L[𝕜] E ↦
+    (⟨(chartAt H p.proj).symm q.proj, L q.snd⟩ : TangentBundle I M)) this.symm
 
 lemma mfderiv_chartAt_eq_tangentCoordChange {x y : M} (hsrc : x ∈ (chartAt H y).source) :
     mfderiv% (chartAt H y) x = tangentCoordChange I x y x := by
@@ -82,12 +81,13 @@ lemma inTangentCoordinates_eq_mfderiv_comp
       (mfderiv[range I] (extChartAt I (f x₀)).symm (extChartAt I (f x₀) (f x))
         ∘L (NormedSpace.fromTangentSpace
           (extChartAt I (f x₀) (f x))).symm.toContinuousLinearMap) := by
-  rw [inTangentCoordinates_eq f g ϕ hx hy, tangentBundleCore_coordChange]
+  rw [inTangentCoordinates_eq f g ϕ hx hy, tangentBundleCore_coordChange,
+    tangentBundleCore_coordChange, fderivWithin_extend_target_eq_range hx]
   congr
   · have : MDiffAt (extChartAt I' (g x₀)) (g x) := mdifferentiableAt_extChartAt hy
     simp_all [mvfderiv, mfderiv]
     rfl
-  · simp only [mfderivWithin, writtenInExtChartAt, modelWithCornersSelf_coe, range_id, inter_univ]
+  · simp only [mfderivWithin, writtenInExtChartAt]
     rw [ite_eq_left]
     · simp [Function.comp_def, OpenPartialHomeomorph.left_inv (chartAt H (f x₀)) hx]
       rfl

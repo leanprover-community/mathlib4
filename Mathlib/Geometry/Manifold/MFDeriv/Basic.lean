@@ -50,25 +50,27 @@ variable
 theorem uniqueMDiffWithinAt_univ : UniqueMDiffAt[(univ : Set M)] x := by
   unfold UniqueMDiffWithinAt
   simp only [preimage_univ, univ_inter]
-  exact I.uniqueDiffOn _ (mem_range_self _)
+  exact uniqueDiffWithinAt_extChartAt_target x
 
 variable {I}
 
 theorem uniqueMDiffWithinAt_iff_inter_range {s : Set M} {x : M} :
     UniqueMDiffAt[s] x ↔
       UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ range I)
-        ((extChartAt I x) x) := Iff.rfl
+        ((extChartAt I x) x) :=
+  uniqueDiffWithinAt_congr <|
+    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
 theorem uniqueMDiffWithinAt_iff {s : Set M} {x : M} :
     UniqueMDiffAt[s] x ↔
       UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
-        ((extChartAt I x) x) := by
-  apply uniqueDiffWithinAt_congr
-  rw [nhdsWithin_inter, nhdsWithin_inter, nhdsWithin_extChartAt_target_eq]
+        ((extChartAt I x) x) :=
+  Iff.rfl
 
 nonrec theorem UniqueMDiffWithinAt.mono_nhds {s t : Set M} {x : M} (hs : UniqueMDiffAt[s] x)
-    (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x :=
-  hs.mono_nhds <| by simpa only [← map_extChartAt_nhdsWithin] using Filter.map_mono ht
+    (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x := by
+  rw [uniqueMDiffWithinAt_iff_inter_range] at hs ⊢
+  exact hs.mono_nhds <| by simpa only [← map_extChartAt_nhdsWithin] using Filter.map_mono ht
 
 theorem UniqueMDiffWithinAt.mono_of_mem_nhdsWithin {s t : Set M} {x : M}
     (hs : UniqueMDiffAt[s] x) (ht : t ∈ 𝓝[s] x) : UniqueMDiffAt[t] x :=
@@ -101,7 +103,7 @@ theorem uniqueMDiffOn_univ : UniqueMDiff[(univ : Set M)] :=
 nonrec theorem UniqueMDiffWithinAt.prod {x : M} {y : M'} {s : Set M} {t : Set M'}
     (hs : UniqueMDiffAt[s] x) (ht : UniqueMDiffAt[t] y) : UniqueMDiffAt[s ×ˢ t] (x, y) := by
   refine (hs.prod ht).mono ?_
-  rw [ModelWithCorners.range_prod, ← prod_inter_prod]
+  rw [extChartAt_prod, PartialEquiv.prod_target, ← prod_inter_prod]
   rfl
 
 theorem UniqueMDiffOn.prod {s : Set M} {t : Set M'} (hs : UniqueMDiff[s])
@@ -557,11 +559,11 @@ theorem HasMFDerivAt.hasMFDerivWithinAt (h : HasMFDerivAt% f x f') : HasMFDerivA
   ⟨ContinuousAt.continuousWithinAt h.1, HasFDerivWithinAt.mono h.2 inter_subset_right⟩
 
 theorem HasMFDerivWithinAt.mdifferentiableWithinAt (h : HasMFDerivAt[s] f x f') : MDiffAt[s] f x :=
-  mdifferentiableWithinAt_iff.2 ⟨h.1, ⟨f', h.2⟩⟩
+  ⟨h.1, ⟨f', h.2⟩⟩
 
 theorem HasMFDerivAt.mdifferentiableAt (h : HasMFDerivAt% f x f') : MDiffAt f x := by
   rw [mdifferentiableAt_iff]
-  exact ⟨h.1, ⟨f', h.2⟩⟩
+  exact ⟨h.1, ⟨f', (hasMFDerivAt_iff.1 h).2⟩⟩
 
 @[simp, mfld_simps]
 theorem hasMFDerivWithinAt_univ : HasMFDerivAt[univ] f x f' ↔ HasMFDerivAt% f x f' := by
@@ -574,14 +576,14 @@ theorem hasMFDerivAt_unique (h₀ : HasMFDerivAt% f x f₀') (h₁ : HasMFDerivA
 
 theorem hasMFDerivWithinAt_inter' (h : t ∈ 𝓝[s] x) :
     HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' := by
-  rw [HasMFDerivWithinAt, HasMFDerivWithinAt, extChartAt_preimage_inter_eq,
+  rw [hasMFDerivWithinAt_iff, hasMFDerivWithinAt_iff, extChartAt_preimage_inter_eq,
     hasFDerivWithinAt_inter', continuousWithinAt_inter' h]
   exact extChartAt_preimage_mem_nhdsWithin h
 
 theorem hasMFDerivWithinAt_inter (h : t ∈ 𝓝 x) :
     HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' := by
-  rw [HasMFDerivWithinAt, HasMFDerivWithinAt, extChartAt_preimage_inter_eq, hasFDerivWithinAt_inter,
-    continuousWithinAt_inter h]
+  rw [hasMFDerivWithinAt_iff, hasMFDerivWithinAt_iff, extChartAt_preimage_inter_eq,
+    hasFDerivWithinAt_inter, continuousWithinAt_inter h]
   exact extChartAt_preimage_mem_nhds h
 
 theorem HasMFDerivWithinAt.union (hs : HasMFDerivAt[s] f x f') (ht : HasMFDerivAt[t] f x f') :
@@ -602,8 +604,8 @@ theorem HasMFDerivWithinAt.hasMFDerivAt (h : HasMFDerivAt[s] f x f') (hs : s ∈
 theorem MDifferentiableWithinAt.hasMFDerivWithinAt (h : MDiffAt[s] f x) :
     HasMFDerivAt[s] f x (mfderiv[s] f x) := by
   refine ⟨h.continuousWithinAt, ?_⟩
-  simp only [mfderivWithin, h, mfld_simps]
-  exact h.differentiableWithinAt_writtenInExtChartAt.hasFDerivWithinAt
+  simp only [mfderivWithin, h, ↓reduceIte]
+  exact h.2.hasFDerivWithinAt
 
 theorem mdifferentiableWithinAt_iff_exists_hasMFDerivWithinAt :
     MDiffAt[s] f x ↔ ∃ f', HasMFDerivWithinAt I I' f s x f' := by
@@ -628,7 +630,8 @@ protected theorem MDifferentiableWithinAt.mfderivWithin (h : MDiffAt[s] f x) :
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
       (fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
         ((extChartAt I x) x)) ∘L (tangentSpaceCastModel I x) := by
-  simp only [mfderivWithin, h, ite_eq_left]
+  simp only [mfderivWithin, h, ite_eq_left,
+    fderivWithin_congr_set extChartAt_symm_preimage_inter_target_eventuallyEqSet]
 
 /-- Formula for the manifold derivative of a map within a set, abusing the defeq between the tangent
 space and the model space. Use instead `MDifferentiableWithinAt.mfderivWithin`, unless you have
@@ -641,15 +644,15 @@ protected theorem MDifferentiableWithinAt.mfderivWithin_abuse (h : MDiffAt[s] f 
 
 theorem MDifferentiableAt.hasMFDerivAt (h : MDiffAt f x) : HasMFDerivAt% f x (mfderiv% f x) := by
   refine ⟨h.continuousAt, ?_⟩
-  simp only [mfderiv, h, mfld_simps]
-  exact DifferentiableWithinAt.hasFDerivWithinAt h.differentiableWithinAt_writtenInExtChartAt
+  simp only [mfderiv, h, ↓reduceIte]
+  exact (h.2.mono fun _ hy ↦ ⟨trivial, hy⟩).hasFDerivWithinAt
 
 protected theorem MDifferentiableAt.mfderiv (h : MDiffAt f x) :
     mfderiv% f x =
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
       fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) ∘L
       (tangentSpaceCastModel I x) := by
-  simp only [mfderiv, h, ite_eq_left]
+  simp only [mfderiv, h, ite_eq_left, fderivWithin_congr_set extChartAt_target_eventuallyEqSet]
 
 /-- Formula for the manifold derivative of a map, abusing the defeq between the tangent space
 and the model space. Use instead `MDifferentiableAt.mfderiv`, unless you have good reasons not
@@ -684,8 +687,8 @@ theorem mfderivWithin_subset (st : s ⊆ t) (hs : UniqueMDiffAt[s] x) (h : MDiff
   ((MDifferentiableWithinAt.hasMFDerivWithinAt h).mono st).mfderivWithin hs
 
 theorem mfderivWithin_inter (ht : t ∈ 𝓝 x) : mfderiv[s ∩ t] f x = mfderiv[s] f x := by
-  rw [mfderivWithin, mfderivWithin, extChartAt_preimage_inter_eq, mdifferentiableWithinAt_inter ht,
-    fderivWithin_inter (extChartAt_preimage_mem_nhds ht)]
+  rw [mfderivWithin, mfderivWithin, preimage_inter, inter_right_comm,
+    mdifferentiableWithinAt_inter ht, fderivWithin_inter (extChartAt_preimage_mem_nhds ht)]
 
 theorem mfderivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : mfderiv[s] f x = mfderiv% f x := by
   rw [← mfderivWithin_univ, ← univ_inter s, mfderivWithin_inter h]
@@ -698,7 +701,7 @@ theorem hasMFDerivWithinAt_insert {y : M} :
   have : T1Space M := I.t1Space M
   refine ⟨fun h => h.mono <| subset_insert y s, fun hf ↦ ?_⟩
   rcases eq_or_ne x y with rfl | h
-  · rw [HasMFDerivWithinAt] at hf ⊢
+  · rw [hasMFDerivWithinAt_iff] at hf ⊢
     refine ⟨hf.1.insert, ?_⟩
     have : (extChartAt I x).target ∈
         𝓝[(extChartAt I x).symm ⁻¹' insert x s ∩ range I] (extChartAt I x) x :=
@@ -797,13 +800,13 @@ lemma injective_fderivWithin_writtenInExtChartAt {f : M → M'} {s : Set M} {p :
     (hf : Injective (mfderiv[s] f p)) :
     Injective (fderivWithin 𝕜 (writtenInExtChartAt I I' p f)
       ((extChartAt I p).symm ⁻¹' s ∩ range I) (extChartAt I p p)) := by
-  rw [mfderivWithin, ite_eq_left (mdifferentiableWithinAt_of_mfderivWithin_injective hf)] at hf
+  rw [(mdifferentiableWithinAt_of_mfderivWithin_injective hf).mfderivWithin] at hf
   exact hf
 
 lemma isInvertible_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
     (hf : (mfderiv% f p).IsInvertible) :
     (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (range I) (extChartAt I p p)).IsInvertible := by
-  rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf.injective)] at hf
+  rw [(mdifferentiableAt_of_mfderiv_injective hf.injective).mfderiv] at hf
   exact hf
 
 /-! ## Deriving continuity from differentiability on manifolds -/
@@ -880,7 +883,7 @@ derivative within one or the other. -/
 theorem hasMFDerivWithinAt_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     HasMFDerivAt[s] f x f' ↔ HasMFDerivAt[t] f x f' := by
   have : T1Space M := I.t1Space M
-  simp only [HasMFDerivWithinAt]
+  simp only [hasMFDerivWithinAt_iff]
   refine and_congr ?_ ?_
   · exact continuousWithinAt_congr_set' _ h
   · apply hasFDerivWithinAt_congr_set' (extChartAt I x x)
@@ -906,8 +909,8 @@ are the same. -/
 theorem mfderivWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     mfderiv[s] f x = mfderiv[t] f x := by
   by_cases hx : MDiffAt[s] f x
-  · simp only [mfderivWithin, hx, (mdifferentiableWithinAt_congr_set' y h).1 hx, ↓reduceIte]
-    apply fderivWithin_congr_set' (extChartAt I x x)
+  · rw [hx.mfderivWithin, ((mdifferentiableWithinAt_congr_set' y h).1 hx).mfderivWithin,
+      fderivWithin_congr_set' (extChartAt I x x)]
     exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
   · simp [mfderivWithin, hx, ← mdifferentiableWithinAt_congr_set' y h]
 
@@ -940,6 +943,7 @@ theorem HasMFDerivWithinAt.congr_of_eventuallyEq
     HasMFDerivAt[s] f₁ x
       ((tangentSpaceCast I' (f x) (f₁ x) : TangentSpace I' (f x) →L[𝕜] TangentSpace I' (f₁ x))
         ∘L f') := by
+  rw [hasMFDerivWithinAt_iff] at h ⊢
   refine ⟨ContinuousWithinAt.congr_of_eventuallyEq h.1 h₁ hx, ?_⟩
   apply HasFDerivWithinAt.congr_of_eventuallyEq h.2
   · have :
@@ -1063,6 +1067,7 @@ theorem Filter.EventuallyEq.mfderivWithin_eq (hL : f₁ =ᶠ[𝓝[s] x] f) (hx :
     congr 2
     apply Filter.EventuallyEq.fderivWithin_eq; swap
     · simp [hx]
+    rw [nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet]
     filter_upwards [extChartAt_preimage_mem_nhdsWithin (I := I) hL] with y hy
     simp only [preimage_ofPred_eq, mem_ofPred_eq] at hy
     simp [-extChartAt, hy]
@@ -1121,6 +1126,7 @@ variable (x)
 theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
     (hf : HasMFDerivAt[s] f x f') (hst : s ⊆ f ⁻¹' u) :
     HasMFDerivAt[s] (g ∘ f) x (g'.comp f') := by
+  rw [hasMFDerivWithinAt_iff] at *
   refine ⟨ContinuousWithinAt.comp hg.1 hf.1 hst, ?_⟩
   have A :
     HasFDerivWithinAt (writtenInExtChartAt I' I'' (f x) g ∘ writtenInExtChartAt I I' x f)
@@ -1131,7 +1137,6 @@ theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
         𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x :=
       extChartAt_preimage_mem_nhdsWithin
         (hf.1.preimage_mem_nhdsWithin (extChartAt_source_mem_nhds _))
-    unfold HasMFDerivWithinAt at *
     rw [← hasFDerivWithinAt_inter' this, ← extChartAt_preimage_inter_eq] at hf ⊢
     rw [← writtenInExtChartAt_apply_extChartAt (I := I) (mem_extChartAt_source x)] at hg
     apply HasFDerivWithinAt.comp ((extChartAt I x) x) hg.2 hf.2 _

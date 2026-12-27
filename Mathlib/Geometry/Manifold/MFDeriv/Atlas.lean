@@ -58,7 +58,8 @@ variable (I)
 /-! ## Model with corners -/
 
 protected theorem hasMFDerivAt {x} : HasMFDerivAt I 𝓘(𝕜, E) I x (ContinuousLinearMap.id _ _) :=
-  ⟨I.continuousAt, (hasFDerivWithinAt_id _ _).congr' I.rightInvOn (mem_range_self _)⟩
+  hasMFDerivAt_iff.2
+    ⟨I.continuousAt, (hasFDerivWithinAt_id _ _).congr' I.rightInvOn (mem_range_self _)⟩
 
 protected theorem hasMFDerivWithinAt {s x} :
     HasMFDerivWithinAt I 𝓘(𝕜, E) I s x (ContinuousLinearMap.id _ _) :=
@@ -77,7 +78,7 @@ protected theorem mdifferentiable : MDiff I := fun _ => I.mdifferentiableAt
 
 theorem hasMFDerivWithinAt_symm {x} (hx : x ∈ range I) :
     HasMFDerivWithinAt 𝓘(𝕜, E) I I.symm (range I) x (ContinuousLinearMap.id _ _) :=
-  ⟨I.continuousWithinAt_symm,
+  hasMFDerivWithinAt_iff.2 ⟨I.continuousWithinAt_symm,
     (hasFDerivWithinAt_id _ _).congr' (fun _y hy => I.rightInvOn hy.1) ⟨hx, mem_range_self _⟩⟩
 
 theorem mdifferentiableOn_symm : MDiff[range I] I.symm := fun _x hx =>
@@ -438,7 +439,6 @@ lemma isInvertible_mfderiv_extChartAt {y : M} (hy : y ∈ (extChartAt I x).sourc
     (mfderiv% (extChartAt I x) y).IsInvertible :=
   isInvertible_mfderiv_extend (IsManifold.chart_mem_maximalAtlas x) (by simpa using hy)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The trivialization of the tangent bundle at a point is the manifold derivative of the
 extended chart.
 Use with care as this abuses the defeq `TangentSpace 𝓘(𝕜, E) y = E` for `y : E`. -/
@@ -446,11 +446,9 @@ theorem TangentBundle.continuousLinearMapAt_trivializationAt
     {x₀ x : M} (hx : x ∈ (chartAt H x₀).source) :
     (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt 𝕜 x =
       mfderiv% (extChartAt I x₀) x := by
-  have : MDiffAt (extChartAt I x₀) x := mdifferentiableAt_extChartAt hx
-  simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
-    ModelWithCorners.toPartialEquiv_coe, OpenPartialHomeomorph.toFun_eq_coe] at this
-  simp only [hx, mfderiv, this, mfld_simps]
-  rfl
+  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core hx,
+    (mdifferentiableAt_extChartAt hx).mfderiv]
+  exact tangentCoordChange_eq_range (mem_extChartAt_source x)
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The inverse trivialization of the tangent bundle at a point is the manifold derivative of the
@@ -463,7 +461,7 @@ theorem TangentBundle.symmL_trivializationAt
   have : MDiffAt[range I] ((chartAt H x₀).symm ∘ I.symm) (I (chartAt H x₀ x)) := by
     simpa using mdifferentiableWithinAt_extChartAt_symm (by simp [hx])
   simp only [hx, mfderivWithin, this, mfld_simps]
-  rfl
+  exact tangentCoordChange_eq_range (by simpa using hx)
 
 omit [IsManifold I 1 M] in
 /-- The `fderivWithin` of the round-trip composition `(extChartAt I x) ∘ (extChartAt I x).symm`

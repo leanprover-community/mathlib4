@@ -52,7 +52,8 @@ theorem UniqueMDiffWithinAt.image_denseRange (hs : UniqueMDiffAt[s] x)
   case sub1 => mfld_set_tac
   case sub2 =>
     rintro - ⟨y, ⟨⟨hys, hfy⟩, -⟩, rfl⟩
-    exact ⟨⟨_, hys, ((extChartAt I' (f x)).left_inv hfy).symm⟩, mem_range_self _⟩
+    exact ⟨⟨_, hys, ((extChartAt I' (f x)).left_inv hfy).symm⟩,
+      (extChartAt I' (f x)).map_source hfy⟩
 
 /-- If `s` has the unique differential property, `f` is differentiable on `s` and its derivative
 at every point of `s` has dense range, then `f '' s` has the unique differential property.
@@ -143,7 +144,7 @@ private lemma UniqueMDiffWithinAt.bundle_preimage_aux {p : TotalSpace F Z}
       ext
       · simp [FiberBundle.chartedSpace_chartAt]
       · rfl
-    simp only [UniqueMDiffWithinAt, A] at hs ⊢
+    simp only [uniqueMDiffWithinAt_iff_inter_range, A] at hs ⊢
     exact (hs.prod (uniqueDiffWithinAt_univ (x := w))).mono this
   rcases p with ⟨x, v⟩
   dsimp
