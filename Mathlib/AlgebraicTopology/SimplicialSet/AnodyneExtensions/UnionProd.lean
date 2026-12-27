@@ -24,8 +24,8 @@ for `k : Fin (m + 1)`: the remaining case is obtained using symmetries and
 the case `k = 0`.
 
 In order to do the case of `unionProd Λ[m + 1, k.castSucc] ∂Δ[n]` for `k : Fin (m + 1)`,
-we follow the proof by Sean Moss. Let us consider a nondegenerate `d`-simplex `x` of
-`Δ[m + 1] ⊗ Δ[n]` which does not belong to `unionProd Λ[m + 1, k.castSucc] ∂Δ[n]`.
+we follow the proof by {cite "moss-2020"}[Sean Moss]. Let us consider a nondegenerate `d`-simplex
+`x` of `Δ[m + 1] ⊗ Δ[n]` which does not belong to `unionProd Λ[m + 1, k.castSucc] ∂Δ[n]`.
 `x` can be thought as a "walk" on the vertices `{0, ..., m + 1} × {0, ..., n}`
 of `Δ[m + 1] ⊗ Δ[n]` (this is actually a strictly monotone map
 `Fin (d + 1) → Fin (m + 2) × Fin (n + 1)`).

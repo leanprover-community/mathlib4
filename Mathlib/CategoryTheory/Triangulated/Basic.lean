@@ -15,7 +15,8 @@ public import Mathlib.CategoryTheory.Shift.Basic
 This file contains the definition of triangles in an additive category with an additive shift.
 It also defines morphisms between these triangles.
 
-TODO: generalise this to n-angles in n-angulated categories as in {url}`https://arxiv.org/abs/1006.4592`
+TODO: generalise this to n-angles in n-angulated categories as in
+{cite "geissKellerOppermann2013"}[Geiss–Keller–Oppermann 2013]
 -/
 
 @[expose] public section

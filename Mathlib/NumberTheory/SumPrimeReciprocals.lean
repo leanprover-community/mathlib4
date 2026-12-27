@@ -14,8 +14,8 @@ import Mathlib.Algebra.Order.Group.Indicator
 # The sum of the reciprocals of the primes diverges
 
 We show that the sum of `1/p`, where `p` runs through the prime numbers, diverges.
-We follow the elementary proof by Erdős that is reproduced in "Proofs from THE BOOK".
-There are two versions of the main result: `not_summable_one_div_on_primes`, which
+We follow the elementary proof by Erdős that is reproduced in {cite "aigner1999proofs"}[_Proofs from
+THE BOOK_]. There are two versions of the main result: `not_summable_one_div_on_primes`, which
 expresses the sum as a sub-sum of the harmonic series, and `Nat.Primes.not_summable_one_div`,
 which writes it as a sum over `Nat.Primes`. We also show that the sum of `p^r` for `r : ℝ`
 converges if and only if `r < -1`; see `Nat.Primes.summable_rpow`.

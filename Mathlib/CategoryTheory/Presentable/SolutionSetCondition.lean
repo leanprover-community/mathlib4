@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Presentable.Comma
 
 If `F : C ⥤ D` is an accessible functor between accessible categories,
 then `F` satisfies the solution set condition (this is corollary 2.45 in
-the book by Adámek and Rosický).
+{cite "Adamek_Rosicky_1994"}[the book by Adámek and Rosický]).
 
 ## References
 

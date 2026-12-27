@@ -22,8 +22,8 @@ We show that:
 
 * Given a content `λ` on compact sets, let us define a function `λ*` on open sets, by letting
   `λ* U` be the supremum of `λ K` for `K` included in `U`. This is a countably subadditive map that
-  vanishes at `∅`. In Halmos (1950) this is called the _inner content_ `λ*` of `λ`, and formalized
-  as `innerContent`.
+  vanishes at `∅`. In {cite "halmos1950measure"}[Halmos 1950] this is called the _inner content_
+  `λ*` of `λ`, and formalized as `innerContent`.
 * Given an inner content, we define an outer measure `μ*`, by letting `μ* E` be the infimum of
   `λ* U` over the open sets `U` containing `E`. This is indeed an outer measure. It is formalized
   as `outerMeasure`.
@@ -392,7 +392,7 @@ end OuterMeasure
 section RegularContents
 
 /-- A content `μ` is called regular if for every compact set `K`,
-  `μ(K) = inf {μ(K') : K ⊂ int K' ⊂ K'}`. See Paul Halmos (1950), Measure Theory, §54. -/
+  `μ(K) = inf {μ(K') : K ⊂ int K' ⊂ K'}`. See {cite "halmos1950measure"}[Halmos 1950], §54. -/
 def ContentRegular :=
   ∀ ⦃K : TopologicalSpace.Compacts G⦄,
     μ K = ⨅ (K' : TopologicalSpace.Compacts G) (_ : (K : Set G) ⊆ interior (K' : Set G)), μ K'

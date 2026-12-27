@@ -249,7 +249,7 @@ lemma range_polarizationIn_le_span_coroot :
   exact (Submodule.mem_span_range_iff_exists_fun S).mpr
     (Exists.intro (fun i ↦ (P.coroot'In S i) y) hy)
 
-/-- A version of SGA3 XXI Lemma 1.2.1 (10), adapted to change of rings. -/
+/-- A version of {cite "demazure1970"}[SGA 3 XXI], Lemma 1.2.1 (10), adapted to change of rings. -/
 lemma rootFormIn_self_smul_coroot (i : ι) :
     P.RootFormIn S (P.rootSpanMem S i) (P.rootSpanMem S i) • P.coroot i =
       2 • P.PolarizationIn S (P.rootSpanMem S i) := by
@@ -290,7 +290,7 @@ section MoreFintype
 
 variable [Fintype ι]
 
-/-- A version of SGA3 XXI Lemma 1.2.1 (10). -/
+/-- A version of {cite "demazure1970"}[SGA 3 XXI], Lemma 1.2.1 (10). -/
 lemma rootForm_self_smul_coroot (i : ι) :
     (P.RootForm (P.root i) (P.root i)) • P.coroot i = 2 • P.Polarization (P.root i) := by
   have : (algebraMap R R) ((P.RootFormIn R) (P.rootSpanMem R i) (P.rootSpanMem R i)) • P.coroot i =

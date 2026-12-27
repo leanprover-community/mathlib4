@@ -42,7 +42,7 @@ class IsDedekindFiniteAddMonoid (M : Type*) [AddZero M] : Prop where
   add_eq_zero_symm {a b : M} : a + b = 0 → b + a = 0
 
 /-- A monoid is Dedekind-finite if every left inverse is also a right inverse.
-It is more common to talk about Dedekind-finite rings, but {url}`https://arxiv.org/abs/2102.01598`
+It is more common to talk about Dedekind-finite rings, but {cite "tringali2022"}[Tringali 2022]
 does define Dedekind-finite monoids in §2.2. -/
 @[to_additive (attr := mk_iff)] class IsDedekindFiniteMonoid (M : Type*) [MulOne M] : Prop where
   mul_eq_one_symm {a b : M} : a * b = 1 → b * a = 1
@@ -201,9 +201,9 @@ not given explicitly. One can also have a helper function creating the rich stru
 structure with fewer fields, where the helper function fills the remaining fields. See for instance
 `UniformSpace.ofCore` or `RealInnerProduct.ofCore`.
 
-For more details on this question, called the forgetful inheritance pattern, see [Competing
-inheritance paths in dependent type theory: a case study in functional
-analysis](https://hal.inria.fr/hal-02463336).
+For more details on this question, called the forgetful inheritance pattern, see
+{cite "affeldtEtAl2020"}[_Competing Inheritance Paths in Dependent Type Theory: A Case Study in
+Functional Analysis_].
 -/
 
 /-!

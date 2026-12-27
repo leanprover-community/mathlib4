@@ -17,9 +17,9 @@ This notion is useful in the context of the study of the subdivision
 functor (TODO @joelriou).
 
 The condition `SSet.Nonsingular` is a weaker condition compared
-to the notion of "polyhedral complex" which appears in the article
-_Simplicial approximation_ by Jardine, and which says that there
-exists a monomorphism `X ⟶ nerve T` where `T` is a partially ordered type.
+to the notion of "polyhedral complex" which appears in the article {cite "jardine-2004"}[_Simplicial
+approximation_ by Jardine], and which says that there exists a monomorphism `X ⟶ nerve T` where `T`
+is a partially ordered type.
 
 ## References
 

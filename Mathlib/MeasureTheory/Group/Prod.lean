@@ -14,7 +14,8 @@ In this file we show properties about measure theory in products of measurable g
 and properties of iterated integrals in measurable groups.
 
 These lemmas show the uniqueness of left invariant measures on measurable groups, up to
-scaling. In this file we follow the proof and refer to the book _Measure Theory_ by Paul Halmos.
+scaling. In this file we follow the proof and refer to the book {cite "halmos1950measure"}[_Measure
+Theory_ by Paul Halmos].
 
 The idea of the proof is to use the translation invariance of measures to prove `μ(t) = c * μ(s)`
 for two sets `s` and `t`, where `c` is a constant that does not depend on `μ`. Let `e` and `f` be

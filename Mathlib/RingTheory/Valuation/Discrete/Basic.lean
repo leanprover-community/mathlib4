@@ -445,7 +445,7 @@ theorem valuationSubring_isPrincipalIdealRing [IsCyclic v.valueGroup]
     [Nontrivial v.valueGroup] : IsPrincipalIdealRing K₀ :=
   ⟨(ideal_isPrincipal v ·)⟩
 
-/-- This is Chapter I, Section 1, Proposition 1 in Serre's Local Fields -/
+/-- This is Chapter I, Section 1, Proposition 1 in {cite "serre1968"}[Serre 1968]. -/
 instance valuationSubring_isDiscreteValuationRing [IsCyclic v.valueGroup]
     [Nontrivial v.valueGroup] : IsDiscreteValuationRing K₀ where
   toIsPrincipalIdealRing := valuationSubring_isPrincipalIdealRing v

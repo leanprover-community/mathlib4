@@ -19,12 +19,16 @@ so instead we axiomatize the behavior of the Pi type and application if the typi
 Furthermore, we don't actually want false axioms in mathlib, so rather than introducing the axioms
 using `axiom` or `constant` declarations, we take them as assumptions to the `girard` theorem.
 
-Based on Watkins' LF implementation of Hurkens' simplification of Girard's paradox:
-{url}`http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf`.
+Based on [Watkins' LF implementation](http://www.cs.cmu.edu/~kw/research/hurkens95tlca.elf) of
+Hurkens' simplification of Girard's paradox, see {cite "hurkens1995"}[Hurkens 1995].
 
 ## Main statements
 
 * `girard`: there are no Girard universes.
+
+## References
+
+* {cite "hurkens1995"}[A. J. C. Hurkens, _A simplification of Girard's paradox_]
 -/
 
 @[expose] public section

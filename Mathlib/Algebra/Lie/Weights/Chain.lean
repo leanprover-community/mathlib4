@@ -58,7 +58,7 @@ It should be possible to unify some of the definitions here such as `LieModule.c
 ## References
 
 * {cite "carter2005"}[R. W. Carter, _Lie algebras of finite and affine type_]
-* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7–9_]
 -/
 
 @[expose] public section

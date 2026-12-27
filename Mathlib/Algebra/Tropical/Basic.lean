@@ -37,7 +37,7 @@ most references rely on `Semiring (MinTropical R)` for building up the whole the
 
 ## References
 
-* [D. Speyer, B. Sturmfels, _Tropical Mathematics_](https://arxiv.org/pdf/math/0408099.pdf)
+* {cite "speyerSturmfels2009"}[D. Speyer, B. Sturmfels, _Tropical Mathematics_]
 * [MATh.en.JEANS: Tropical Mathematics](https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf)
 -/
 

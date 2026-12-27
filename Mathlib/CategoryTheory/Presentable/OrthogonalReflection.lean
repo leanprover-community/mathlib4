@@ -34,8 +34,8 @@ of two morphisms that are roughly described as follows:
   satisfying `W` such that `f ≫ g₁ = f ≫ g₂`.
 
 The morphism `toSucc W Z : Z ⟶ succ W Z` is a variant of the (wrong) definition
-p. 32 in the book by Adámek and Rosický. In this book, a slightly different object
-than `succ W Z` is defined directly as a colimit of an intricate diagram, but
+p. 32 in {cite "Adamek_Rosicky_1994"}[the book by Adámek and Rosický]. In this book, a slightly
+different object than `succ W Z` is defined directly as a colimit of an intricate diagram, but
 contrary to what is stated on p. 33, it does not satisfy `isIso_toSucc_iff`.
 The author of this file was unable to understand the attempt of the authors
 to fix this mistake in the errata to this book. This led to the definition
@@ -57,7 +57,7 @@ satisfying `W` are `κ`-presentable:
   `W.isLocal` is locally presentable.
 
 This is essentially the implication (i) → (ii) in Theorem 1.39 (and the corollary 1.40)
-in the book by Adámek and Rosický (note that according to the
+in {cite "Adamek_Rosicky_1994"}[the book by Adámek and Rosický] (note that according to the
 errata to this book, the implication (ii) → (i) is wrong when `κ = ℵ₀`).
 
 ## References

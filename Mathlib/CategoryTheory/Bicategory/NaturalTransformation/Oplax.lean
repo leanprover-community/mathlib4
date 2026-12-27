@@ -49,7 +49,7 @@ We also provide API for going between oplax transformations and strong transform
 
 ## References
 
-* [N. Johnson, D. Yau, _2-Dimensional Categories_](https://arxiv.org/abs/2002.06055)
+* {cite "johnsonYau2021"}[N. Johnson, D. Yau, _2-Dimensional Categories_]
 -/
 
 @[expose] public section

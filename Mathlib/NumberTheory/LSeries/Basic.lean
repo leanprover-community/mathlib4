@@ -42,7 +42,7 @@ to `N` and `R` coerces to `ℂ`) as arguments to `LSeries` etc.
 
 For some background on the design decisions made when implementing L-series in Mathlib
 (and applications motivating the development), see the paper
-[Formalizing zeta and L-functions in Lean](https://arxiv.org/abs/2503.00959)
+{cite "loefflerStoll2025"}[_Formalizing zeta and L-functions in Lean_]
 by David Loeffler and Michael Stoll.
 
 ## Tags

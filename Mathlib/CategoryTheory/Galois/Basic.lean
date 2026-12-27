@@ -19,8 +19,8 @@ import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 /-!
 # Definition and basic properties of Galois categories
 
-We define the notion of a Galois category and a fiber functor as in SGA 1, following
-the definitions in Lenstra's notes (see below for a reference).
+We define the notion of a Galois category and a fiber functor as in {cite "sga-1"}[SGA 1],
+following the definitions in {cite "lenstraGSchemes"}[Lenstra's notes].
 
 ## Main definitions
 
@@ -35,7 +35,7 @@ This is proven in `Mathlib/CategoryTheory/Galois/Equivalence.lean`.
 
 ## Implementation notes
 
-We mostly follow Def 3.1 in Lenstra's notes. In axiom (G3)
+We mostly follow Definition 3.1 in {cite "lenstraGSchemes"}[Lenstra's notes]. In axiom (G3)
 we omit the factorisation of morphisms into epimorphisms and monomorphisms
 as this is not needed for the proof of the fundamental theorem on Galois categories
 (and then follows from it).
@@ -43,7 +43,7 @@ as this is not needed for the proof of the fundamental theorem on Galois categor
 ## References
 
 * {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
-* [A. Grothendieck, M. Raynaud, _SGA 1_](https://arxiv.org/abs/math/0206203)
+* {cite "sga-1"}[A. Grothendieck, M. Raynaud, _Revêtements étales et groupe fondamental (SGA 1)_]
 -/
 
 @[expose] public section
@@ -56,14 +56,15 @@ open Limits CategoryTheory.Functor
 
 /-!
 A category `C` is a PreGalois category if it satisfies all properties
-of a Galois category in the sense of SGA 1 that do not involve a fiber functor.
+of a Galois category in the sense of {cite "sga-1"}[SGA 1] that do not involve a fiber functor.
 A Galois category should furthermore admit a fiber functor.
 
 The only difference between `[PreGaloisCategory C] (F : C ⥤ FintypeCat) [FiberFunctor F]` and
 `[GaloisCategory C]` is that the former fixes one fiber functor `F`.
 -/
 
-/-- Definition of a (Pre)Galois category. Lenstra, Def 3.1, (G1)-(G3) -/
+/-- Definition of a (Pre)Galois category. See {cite "lenstraGSchemes"}[Lenstra], Definition 3.1,
+(G1)-(G3) -/
 class PreGaloisCategory (C : Type u₁) [Category.{u₂, u₁} C] : Prop where
   /-- `C` has a terminal object (G1). -/
   hasTerminal : HasTerminal C := by infer_instance
@@ -80,7 +81,8 @@ class PreGaloisCategory (C : Type u₁) [Category.{u₂, u₁} C] : Prop where
 
 namespace PreGaloisCategory
 
-/-- Definition of a fiber functor from a Galois category. Lenstra, Def 3.1, (G4)-(G6) -/
+/-- Definition of a fiber functor from a Galois category. See {cite "lenstraGSchemes"}[Lenstra],
+Definition 3.1, (G4)-(G6) -/
 class FiberFunctor {C : Type u₁} [Category.{u₂, u₁} C] [PreGaloisCategory C]
     (F : C ⥤ FintypeCat.{w}) where
   /-- `F` preserves terminal objects (G4). -/
@@ -99,7 +101,7 @@ class FiberFunctor {C : Type u₁} [Category.{u₂, u₁} C] [PreGaloisCategory 
   reflectsIsos : F.ReflectsIsomorphisms := by infer_instance
 
 /-- An object of a category `C` is connected if it is not initial
-and has no non-trivial subobjects. Lenstra, 3.12. -/
+and has no non-trivial subobjects. See {cite "lenstraGSchemes"}[Lenstra], 3.12. -/
 class IsConnected {C : Type u₁} [Category.{u₂, u₁} C] (X : C) : Prop where
   /-- `X` is not an initial object. -/
   notInitial : IsInitial X → False

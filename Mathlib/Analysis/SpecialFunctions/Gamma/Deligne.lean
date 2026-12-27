@@ -47,7 +47,7 @@ namespace Complex
 /--
 Deligne's archimedean Gamma factor for a real infinite place.
 
-See "Valeurs de fonctions L et périodes d'intégrales" § 5.3. Note that this is not the same as
+See {cite "deligne1979"}[Deligne 1979], § 5.3. Note that this is not the same as
 `Real.Gamma`; in particular it is a function `ℂ → ℂ`.
 -/
 noncomputable def Gammaℝ (s : ℂ) := π ^ (-s / 2) * Gamma (s / 2)
@@ -57,7 +57,7 @@ lemma Gammaℝ_def (s : ℂ) : Gammaℝ s = π ^ (-s / 2) * Gamma (s / 2) := rfl
 /--
 Deligne's archimedean Gamma factor for a complex infinite place.
 
-See "Valeurs de fonctions L et périodes d'intégrales" § 5.3. (Some authors omit the factor of 2).
+See {cite "deligne1979"}[Deligne 1979], § 5.3. (Some authors omit the factor of 2).
 Note that this is not the same as `Complex.Gamma`.
 -/
 noncomputable def Gammaℂ (s : ℂ) := 2 * (2 * π) ^ (-s) * Gamma s

@@ -16,13 +16,13 @@ In this file, we prove the coherence theorem for bicategories, stated in the fol
 free bicategory over any quiver is locally thin.
 
 The proof is almost the same as the proof of the coherence theorem for monoidal categories that
-has been previously formalized in mathlib, which is based on the proof described by Ilya Beylin
-and Peter Dybjer. The idea is to view a path on a quiver as a normal form of a 1-morphism in the
-free bicategory on the same quiver. A normalization procedure is then described by
-`normalize : FreeBicategory B ⥤ᵖ (LocallyDiscrete (Paths B))`, which is a
-pseudofunctor from the free bicategory to the locally discrete bicategory on the path category.
-It turns out that this pseudofunctor is locally an equivalence of categories, and the coherence
-theorem follows immediately from this fact.
+has been previously formalized in mathlib, which is based on the proof described by
+{cite "beylin1996"}[Ilya Beylin and Peter Dybjer]. The idea is to view a path on a quiver as a
+normal form of a 1-morphism in the free bicategory on the same quiver. A normalization procedure is
+then described by `normalize : FreeBicategory B ⥤ᵖ (LocallyDiscrete (Paths B))`, which is a
+pseudofunctor from the free bicategory to the locally discrete bicategory on the path category. It
+turns out that this pseudofunctor is locally an equivalence of categories, and the coherence theorem
+follows immediately from this fact.
 
 ## Main statements
 

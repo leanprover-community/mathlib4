@@ -32,8 +32,8 @@ We only need `R` to be `p`-adically complete.
 
 Establish that our definition (explicit construction of `θ mod p ^ n`) agrees with the
 deformation-theoretic approach via the cotangent complex, as in
-[Bhatt, _Lecture notes for a class on perfectoid spaces_.
-Remark 6.1.7](https://www.math.ias.edu/~bhatt/teaching/mat679w17/lectures.pdf).
+[B. Bhatt, _Lecture notes for a class on perfectoid spaces_](https://www.math.ias.edu/~bhatt/teaching/mat679w17/lectures.pdf),
+Remark 6.1.7.
 
 ## Tags
 

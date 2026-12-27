@@ -49,7 +49,7 @@ namespace Algebra.FormallyEtale
 This is a weaker version of `of_isSeparable` that additionally assumes `EssFiniteType K L`.
 Use that instead.
 
-This is Iversen Corollary II.5.3.
+This is {cite "iversen"}[Iversen 1973], Corollary II.5.3.
 -/
 theorem of_isSeparable_aux [Algebra.IsSeparable K L] [EssFiniteType K L] :
     FormallyEtale K L := by

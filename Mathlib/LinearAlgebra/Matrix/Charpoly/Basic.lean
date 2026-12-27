@@ -24,7 +24,8 @@ See the file `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean` for corollaries 
 
 ## Implementation notes
 
-We follow a nice proof from {url}`http://drorbn.net/AcademicPensieve/2015-12/CayleyHamilton.pdf`
+We follow a nice proof from
+[D. Bar-Natan, _A Proof of the Cayley-Hamilton Theorem_](http://drorbn.net/AcademicPensieve/2015-12/CayleyHamilton.pdf).
 -/
 
 @[expose] public section

@@ -537,8 +537,8 @@ end OrderDual
 section InversionTop
 variable [Ring 𝕜] [PartialOrder α] [OrderTop α] [LocallyFiniteOrder α] [DecidableEq α] {a b : α}
 
-/-- A general form of Möbius inversion. Based on lemma 2.1.2 of Incidence Algebras by Spiegel and
-O'Donnell. -/
+/-- A general form of Möbius inversion. Based on lemma 2.1.2 of
+{cite "spiegel_odonnell1997"}[Spiegel–O'Donnell 1997]. -/
 lemma moebius_inversion_top (f g : α → 𝕜) (h : ∀ x, g x = ∑ y ∈ Ici x, f y) (x : α) :
     f x = ∑ y ∈ Ici x, mu 𝕜 x y * g y := by
   let : DecidableLE α := Classical.decRel _
@@ -573,8 +573,8 @@ section InversionBot
 variable [Ring 𝕜] [PartialOrder α] [OrderBot α] [LocallyFiniteOrder α] [DecidableEq α]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A general form of Möbius inversion. Based on lemma 2.1.3 of Incidence Algebras by Spiegel and
-O'Donnell. -/
+/-- A general form of Möbius inversion. Based on lemma 2.1.3 of
+{cite "spiegel_odonnell1997"}[Spiegel–O'Donnell 1997]. -/
 lemma moebius_inversion_bot (f g : α → 𝕜) (h : ∀ x, g x = ∑ y ∈ Iic x, f y) (x : α) :
     f x = ∑ y ∈ Iic x, mu 𝕜 y x * g y := by
   convert! moebius_inversion_top (α := αᵒᵈ) f g h x using 3
@@ -646,8 +646,8 @@ section PartialOrder
 variable (𝕜) [Ring 𝕜] [PartialOrder α] [PartialOrder β] [LocallyFiniteOrder α]
   [LocallyFiniteOrder β] [DecidableEq α] [DecidableEq β] [DecidableLE α] [DecidableLE β]
 
-/-- The Möbius function on a product order. Based on lemma 2.1.13 of Incidence Algebras by Spiegel
-and O'Donnell. -/
+/-- The Möbius function on a product order. Based on lemma 2.1.13 of
+{cite "spiegel_odonnell1997"}[Spiegel–O'Donnell 1997]. -/
 @[simp]
 lemma mu_prod_mu : (mu 𝕜).prod (mu 𝕜) = (mu 𝕜 : IncidenceAlgebra 𝕜 (α × β)) := by
   refine left_inv_eq_right_inv ?_ zeta_mul_mu

@@ -26,6 +26,7 @@ import Mathlib.Topology.UniformSpace.CompleteSeparated
 
 ## References
 
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 * {cite "bourbaki1966b"}[N. Bourbaki, _General Topology, Part 2_]
 -/
 
@@ -547,7 +548,7 @@ open IsDenseInducing
 
 variable [T0Space G] [CompleteSpace G]
 
-/-- Bourbaki GT III.6.5 Theorem I:
+/-- {cite "bourbaki1966"}[N. Bourbaki, _General Topology_], III.6.5, Theorem I:
 ℤ-bilinear continuous maps from dense images into a complete Hausdorff group extend by continuity.
 Note: Bourbaki assumes that α and β are also complete Hausdorff, but this is not necessary. -/
 theorem extend_Z_bilin : Continuous (extend (de.prodMap df) (fun p : β × δ => φ p.1 p.2)) := by

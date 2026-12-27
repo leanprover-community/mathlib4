@@ -25,7 +25,8 @@ all modules refer to `R`-module.
   between them, equal to `⊤ : ℕ∞` if no such index.
 * `Ideal.depth` : The depth of an `R`-module `M` with respect to an ideal `I`,
   defined as `depth (R ⧸ I) M`.
-  This is `grade(I, M)` in Bruns–Herzog, where "depth" is reserved for the local case below.
+  This is `grade(I, M)` in {cite "brunsHerzog1998"}[Bruns–Herzog 1998], where "depth" is reserved
+  for the local case below.
 
 * `IsLocalRing.depth` : For a local ring `R`, the depth of an `R`-module with respect to
   the maximal ideal.

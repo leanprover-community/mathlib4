@@ -46,8 +46,8 @@ Here are the translations between common references and our `GradeOrder`:
 ## Implementation notes
 
 One possible definition of graded orders is as the bounded orders whose flags (maximal chains)
-all have the same finite length (see Stanley p. 99). However, this means that all graded orders must
-have minimal and maximal elements and that the grade is not data.
+all have the same finite length (see {cite "stanley2012"}[Stanley 2012], p. 99). However, this means
+that all graded orders must have minimal and maximal elements and that the grade is not data.
 
 Instead, we define graded orders by their grade function, without talking about flags yet.
 

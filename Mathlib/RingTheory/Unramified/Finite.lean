@@ -56,7 +56,7 @@ variable (N : Type*) [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R
 namespace Algebra.FormallyUnramified
 
 /--
-Proposition I.2.3 + I.2.6 of {cite "iversen"}[Iversen 2006]
+Proposition I.2.3 + I.2.6 of {cite "iversen"}[Iversen 1973]
 A finite-type `R`-algebra `S` is (formally) unramified iff there exists a `t : S ⊗[R] S` satisfying
 1. `t` annihilates every `1 ⊗ s - s ⊗ 1`.
 2. the image of `t` is `1` under the map `S ⊗[R] S → S`.
@@ -176,7 +176,7 @@ lemma isIdempotentElem_elem : IsIdempotentElem (elem R S) := by
        _ = TensorProduct.lmul' R (a ⊗ₜ[R] b) ⊗ₜ[R] 1 * elem R S := by simp
   | add t₁ t₂ h₁ h₂ => rw [map_add, TensorProduct.add_tmul, add_mul, add_mul, h₁, h₂]
 
-/-- An unramified free algebra is finitely generated. Iversen I.2.8 -/
+/-- An unramified free algebra is finitely generated. See {cite "iversen"}[Iversen 1973], I.2.8. -/
 lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   classical
   let I := Module.Free.ChooseBasisIndex R S
@@ -252,7 +252,7 @@ lemma finite_of_free [Module.Free R S] : Module.Finite R S := by
   use j, hj, i, hi
 
 /--
-Proposition I.2.3 of {cite "iversen"}[Iversen 2006]
+Proposition I.2.3 of {cite "iversen"}[Iversen 1973]
 If `S` is an unramified `R`-algebra, and `M` is an `S`-module, then the map
 `S ⊗[R] M →ₗ[S] M` taking `(b, m) ↦ b • m` admits an `S`-linear section. -/
 noncomputable
@@ -314,7 +314,8 @@ lemma comp_sec :
     | add y z hy hz => simp [hy, hz, add_smul]
   · rw [lmul_elem, one_smul]
 
-/-- If `S` is an unramified `R`-algebra, then `R`-flat implies `S`-flat. Iversen I.2.7 -/
+/-- If `S` is an unramified `R`-algebra, then `R`-flat implies `S`-flat. See
+{cite "iversen"}[Iversen 1973], I.2.7. -/
 lemma flat_of_restrictScalars [Module.Flat R M] : Module.Flat S M :=
   Module.Flat.of_retract _ _ (comp_sec R S M)
 

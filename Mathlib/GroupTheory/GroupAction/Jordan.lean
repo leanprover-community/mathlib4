@@ -19,28 +19,30 @@ This mostly follows the book {cite "Wielandt-1964"}[Wielandt, _Finite permutatio
   `MulAction.IsPreprimitive.is_two_preprimitive` are technical lemmas
   that prove 2-pretransitivity / 2-preprimitivity for some group
   primitive actions given the transitivity / primitivity of
-  `ofFixingSubgroup G s` (Wielandt, 13.1)
+  `ofFixingSubgroup G s` ({cite "Wielandt-1964"}[Wielandt 1964], 13.1)
 
 * `MulAction.IsPreprimitive.isMultiplyPreprimitive`:
   A multiple preprimitivity criterion of Jordan (1871) for a preprimitive
   action: the hypothesis is the preprimitivity of the `SubMulAction`
-  of `fixingSubgroup s` on `ofFixingSubgroup G s` (Wielandt, 13.2)
+  of `fixingSubgroup s` on `ofFixingSubgroup G s` ({cite "Wielandt-1964"}[Wielandt 1964], 13.2)
 
 * `Equiv.Perm.eq_top_of_isPreprimitive_of_isSwap_mem` :
   a primitive subgroup of a permutation group that contains a
-  swap is equal to the full permutation group (Wielandt, 13.3)
+  swap is equal to the full permutation group ({cite "Wielandt-1964"}[Wielandt 1964], 13.3)
 
 * `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem` :
   a primitive subgroup of a permutation group that contains a 3-cycle
-  contains the alternating group (Wielandt, 13.3)
+  contains the alternating group ({cite "Wielandt-1964"}[Wielandt 1964], 13.3)
 
 ## TODO
 
 * Prove `Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`:
   a primitive subgroup of a permutation group that contains
-  a cycle of _prime_ order contains the alternating group (Wielandt, 13.9).
+  a cycle of _prime_ order contains the alternating group ({cite "Wielandt-1964"}[Wielandt 1964],
+  13.9).
 
-* Prove the stronger versions of the technical lemmas of Jordan (Wielandt, 13.1').
+* Prove the stronger versions of the technical lemmas of Jordan ({cite "Wielandt-1964"}[Wielandt
+  1964], 13.1').
 
 ## References
 
@@ -215,7 +217,8 @@ theorem MulAction.IsPreprimitive.is_two_motive_of_is_motive
     apply (hrec _ hmn hG htm htm').1
     exact IsPretransitive.isPretransitive_ofFixingSubgroup_inter hs_trans hsgs_ne_top
 
-/-- A criterion due to Jordan for being 2-pretransitive (Wielandt, 13.1) -/
+/-- A criterion due to Jordan for being 2-pretransitive ({cite "Wielandt-1964"}[Wielandt 1964],
+13.1) -/
 theorem MulAction.IsPreprimitive.is_two_pretransitive
     (hG : IsPreprimitive G α) {s : Set α} {n : ℕ}
     (hsn : s.ncard = n + 1) (hsn' : n + 2 < Nat.card α)
@@ -223,7 +226,8 @@ theorem MulAction.IsPreprimitive.is_two_pretransitive
     IsMultiplyPretransitive G α 2 :=
   (hG.is_two_motive_of_is_motive hsn hsn').1 hs_trans
 
-/-- A criterion due to Jordan for being 2-preprimitive (Wielandt, 13.1) -/
+/-- A criterion due to Jordan for being 2-preprimitive ({cite "Wielandt-1964"}[Wielandt 1964], 13.1)
+-/
 theorem MulAction.IsPreprimitive.is_two_preprimitive
     (hG : IsPreprimitive G α) {s : Set α} {n : ℕ}
     (hsn : s.ncard = n + 1) (hsn' : n + 2 < Nat.card α)
@@ -231,7 +235,7 @@ theorem MulAction.IsPreprimitive.is_two_preprimitive
     IsMultiplyPreprimitive G α 2 :=
   (hG.is_two_motive_of_is_motive hsn hsn').2 hs_prim
 
-/-- Jordan's multiple primitivity criterion (Wielandt, 13.3) -/
+/-- Jordan's multiple primitivity criterion ({cite "Wielandt-1964"}[Wielandt 1964], 13.3) -/
 theorem MulAction.IsPreprimitive.isMultiplyPreprimitive
     (hG : IsPreprimitive G α) {s : Set α} {n : ℕ}
     (hsn : s.ncard = n + 1) (hsn' : n + 2 < Nat.card α)

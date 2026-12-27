@@ -13,7 +13,7 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubc
 
 In this file, we introduce the definition of a pairing for a subcomplex `A`
 of a simplicial set `X`, following the ideas by Sean Moss,
-_Another approach to the Kan-Quillen model structure_, who gave a
+{cite "moss-2020"}[_Another approach to the Kan-Quillen model structure_], who gave a
 complete combinatorial characterization of strong (inner) anodyne extensions.
 Strong (inner) anodyne extensions are transfinite compositions of pushouts of coproducts
 of (inner) horn inclusions, i.e. this is similar to (inner) anodyne extensions but

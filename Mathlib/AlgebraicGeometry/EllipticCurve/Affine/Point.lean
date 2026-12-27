@@ -52,7 +52,8 @@ This file defines the group law on nonsingular points in affine coordinates.
 ## References
 
 * {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_]
-* [D. K. Angdinata, J. Xu, _An Elementary Formal Proof of the Group Law on Weierstrass Elliptic Curves in Any Characteristic_](https://drops.dagstuhl.de/storage/00lipics/lipics-vol268-itp2023/LIPIcs.ITP.2023.6/LIPIcs.ITP.2023.6.pdf)
+* {cite "angdinataXu2023"}[D. K. Angdinata, J. Xu, _An Elementary Formal Proof of the Group Law on
+  Weierstrass Elliptic Curves in Any Characteristic_]
 
 ## Tags
 

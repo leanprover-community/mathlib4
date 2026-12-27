@@ -28,7 +28,7 @@ Hermann Minkowski.
 
 * Calculate the volume of the fundamental domain of a finite index subgroup
 * Voronoi diagrams
-* See [Pete L. Clark, _Abstract Geometry of Numbers: Linear Forms_ (arXiv)](https://arxiv.org/abs/1405.2119)
+* See [P. L. Clark, _Abstract Geometry of Numbers: Linear Forms_](https://arxiv.org/abs/1405.2119)
   for some more ideas.
 
 ## References

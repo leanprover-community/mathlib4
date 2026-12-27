@@ -41,8 +41,8 @@ argument (originally for `J := ℕ`). Actually, the more general construction by
 transfinite induction already appeared in the proof of the existence of enough
 injectives in abelian categories with AB5 and a generator by Grothendieck, who then
 wrote that the "proof was essentially known". Indeed, the argument appeared
-in _Homological algebra_ by Cartan and Eilenberg (p. 9-10) in the case of modules,
-and they mention that the result was initially obtained by Baer.
+in {cite "cartan-eilenberg-1956"}[_Homological Algebra_ by Cartan and Eilenberg] (p. 9–10) in the
+case of modules, and they mention that the result was initially obtained by Baer.
 
 ## Structure of the proof
 

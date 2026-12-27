@@ -69,8 +69,7 @@ respectively, since it requires a huge refactoring. We hope to add these simp le
 
 ## References
 
-* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_],
-  {url}`http://www-math.mit.edu/~etingof/egnobookfinal.pdf`
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_]
 * [Stacks: Tag 0FFK](https://stacks.math.columbia.edu/tag/0FFK)
 -/
 

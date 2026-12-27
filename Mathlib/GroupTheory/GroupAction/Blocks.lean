@@ -510,7 +510,7 @@ section Stabilizer
   `block_stabilizerOrderIso` between
   - blocks of `MulAction G X` containing a point `a ∈ X`, and
   - subgroups of G containing `stabilizer G a`.
-  (Wielandt, th. 7.5) -/
+  ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.5) -/
 
 /-- The orbit of `a` under a subgroup containing the stabilizer of `a` is a block -/
 @[to_additive /-- The orbit of `a` under a subgroup containing the stabilizer of `a` is a block -/]
@@ -565,10 +565,12 @@ theorem stabilizer_orbit_eq {a : X} {H : Subgroup G} (hH : stabilizer G a ≤ H)
 variable (G)
 
 /-- Order equivalence between blocks in `X` containing a point `a`
-and subgroups of `G` containing the stabilizer of `a` (Wielandt, th. 7.5) -/
+and subgroups of `G` containing the stabilizer of `a` ({cite "Wielandt-1964"}[Wielandt 1964],
+Theorem 7.5) -/
 @[to_additive
 /-- Order equivalence between blocks in `X` containing a point `a`
-and subgroups of `G` containing the stabilizer of `a` (Wielandt, th. 7.5) -/]
+and subgroups of `G` containing the stabilizer of `a` ({cite "Wielandt-1964"}[Wielandt 1964],
+Theorem 7.5) -/]
 def block_stabilizerOrderIso [htGX : IsPretransitive G X] (a : X) :
     { B : Set X // a ∈ B ∧ IsBlock G B } ≃o Set.Ici (stabilizer G a) where
   toFun := fun ⟨B, ha, hB⟩ => ⟨stabilizer G B, hB.stabilizer_le ha⟩
@@ -700,10 +702,10 @@ theorem subsingleton_of_card_lt [Finite X] (hB : IsBlock G B)
   are just `k + ℕ`, for `k ≤ 0`, and the corresponding intersection is `ℕ`, which is not a block.
   (Remark by Thomas Browning) -/
 /-- The intersection of the translates of a _finite_ subset which contain a given point
-is a block (Wielandt, th. 7.3). -/
+is a block ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.3). -/
 @[to_additive
   /-- The intersection of the translates of a _finite_ subset which contain a given point
-  is a block (Wielandt, th. 7.3). -/]
+  is a block ({cite "Wielandt-1964"}[Wielandt 1964], Theorem 7.3). -/]
 theorem of_subset (a : X) (hfB : B.Finite) :
     IsBlock G (⋂ (k : G) (_ : a ∈ k • B), k • B) := by
   let B' := ⋂ (k : G) (_ : a ∈ k • B), k • B

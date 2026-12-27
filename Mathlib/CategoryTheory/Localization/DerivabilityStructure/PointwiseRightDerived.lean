@@ -20,8 +20,8 @@ to `W₂ : MorphismProperty C₂`. Let `F : C₂ ⥤ H` be a functor.
 Then, the lemma `hasPointwiseRightDerivedFunctor_iff_of_isRightDerivabilityStructure`
 says that `F` has a pointwise right derived functor with respect to `W₂`
 if and only if `Φ.functor ⋙ F` has a pointwise right derived functor
-with respect to `W₁`. This is essentially the Proposition 5.5 from the article
-_Structures de dérivabilité_ by Bruno Kahn and Georges Maltsiniotis (there,
+with respect to `W₁`. This is essentially the Proposition 5.5 from
+{cite "KahnMaltsiniotis2008"}[the paper by Kahn and Maltsiniotis] (there,
 it was stated in terms of absolute derived functors).
 
 In particular, if `Φ.functor ⋙ F` inverts `W₁`, it follows that the

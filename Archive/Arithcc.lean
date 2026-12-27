@@ -13,7 +13,8 @@ public import Mathlib.Tactic.Common
 # A compiler for arithmetic expressions
 
 A formalization of the correctness of a compiler from arithmetic expressions to machine language
-described by McCarthy and Painter, which is considered the first proof of compiler correctness.
+described by {cite "mccarthy_painter1967"}[McCarthy and Painter], which is considered the first
+proof of compiler correctness.
 
 ## Main definitions
 

@@ -649,7 +649,7 @@ by a group `G`, which under reasonable conditions does not depend on the choice 
 domain. Even though any "sensible" action should have a fundamental domain, this is a rather
 delicate question which was recently addressed in {cite "kapovich2024"}[Kapovich 2024].
 
-TODO: Formalize the existence of a Dirichlet domain as in Kapovich's paper.
+TODO: Formalize the existence of a Dirichlet domain as in {cite "kapovich2024"}[Kapovich 2024].
 -/
 
 section HasFundamentalDomain

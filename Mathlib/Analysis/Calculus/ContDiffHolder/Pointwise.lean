@@ -33,7 +33,7 @@ and prove basic properties of this predicate.
 
 ## Implementation notes
 
-In Moreira's paper, `k` is assumed to be a strictly positive number.
+In {cite "Moreira2001"}[Moreira 2001], `k` is assumed to be a strictly positive number.
 We define the predicate for any `k : ℕ`, then assume `k ≠ 0` whenever it is necessary.
 
 ## References

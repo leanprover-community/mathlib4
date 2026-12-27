@@ -18,12 +18,12 @@ import Mathlib.Tactic.NormNum.Prime
 This file contains a proof of Bertrand's postulate: That between any positive number and its
 double there is a prime.
 
-The proof follows the outline of the Erdős proof presented in "Proofs from THE BOOK": One considers
-the prime factorization of `(2 * n).choose n`, and splits the constituent primes up into various
-groups, then upper bounds the contribution of each group. This upper bounds the central binomial
-coefficient, and if the postulate does not hold, this upper bound conflicts with a simple lower
-bound for large enough `n`. This proves the result holds for large enough `n`, and for smaller `n`
-an explicit list of primes is provided which covers the remaining cases.
+The proof follows the outline of the Erdős proof presented in {cite "aigner1999proofs"}[_Proofs from
+THE BOOK_]: One considers the prime factorization of `(2 * n).choose n`, and splits the constituent
+primes up into various groups, then upper bounds the contribution of each group. This upper bounds
+the central binomial coefficient, and if the postulate does not hold, this upper bound conflicts
+with a simple lower bound for large enough `n`. This proves the result holds for large enough `n`,
+and for smaller `n` an explicit list of primes is provided which covers the remaining cases.
 
 As in the {cite "carneiro2015arithmetic"}[Metamath implementation], we rely on some optimizations
 from {cite "tochiori_bertrand"}[Shigenori Tochiori]. In particular we use the cleaner bound on the

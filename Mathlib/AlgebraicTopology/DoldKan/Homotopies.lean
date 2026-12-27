@@ -33,8 +33,8 @@ a big enough `q` will be contained in the normalized subcomplex. This
 construction is done in `Projections.lean`.
 
 It would be easy to define the `P q` degreewise (similarly as it is done
-in _Simplicial Homotopy Theory_ by Goerss-Jardine p. 149), but then we would
-have to prove that they are compatible with the differential (i.e. they
+in {cite "goerss-jardine-2009"}[_Simplicial Homotopy Theory_ by Goerss–Jardine], p. 149), but then
+we would have to prove that they are compatible with the differential (i.e. they
 are chain complex maps), and also that they are homotopic to the identity.
 These two verifications are quite technical. In order to reduce the number
 of such technical lemmas, the strategy that is followed here is to define

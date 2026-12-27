@@ -276,7 +276,8 @@ alias valuation_Δ_aux_eq_of_isIntegral := valuationΔAux_eq_of_isIntegral
 
 /-- A Weierstrass equation over the fraction field `K` is minimal if the (multiplicative) valuation
 of its discriminant is maximal among all isomorphic integral Weierstrass equations.
-We still use 'minimal' for the naming, so as to standardize the naming with Silverman's book. -/
+We still use 'minimal' for the naming, so as to standardize the naming with
+{cite "silverman2009"}[Silverman's book]. -/
 @[mk_iff]
 class IsMinimal (W : WeierstrassCurve K) : Prop where
   val_Δ_maximal :

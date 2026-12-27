@@ -20,8 +20,8 @@ sufficient condition for there to exist a nilpotent endomorphism `n` and a semis
 The condition is that there exists a separable polynomial `P` such that the endomorphism `P(f)` is
 nilpotent. This condition is always satisfied when the coefficient field is perfect.
 
-The proof given here uses Newton's method and is taken from Chambert-Loir's notes:
-[Algèbre](http://webusers.imj-prg.fr/~antoine.chambert-loir/enseignement/2022-23/agreg/algebre.pdf)
+The proof given here uses Newton's method and is taken from
+[A. Chambert-Loir, _Algèbre_](http://webusers.imj-prg.fr/~antoine.chambert-loir/enseignement/2022-23/agreg/algebre.pdf).
 
 ## Main definitions / results:
 

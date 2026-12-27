@@ -50,8 +50,8 @@ This formula is true for all `n` and in particular $`B_0=1`. Note that this is t
 for positive Bernoulli numbers, which we call `bernoulli'`. The negative Bernoulli numbers are
 then defined as `bernoulli := (-1)^n * bernoulli'`.
 
-The proof of von Staudt-Clausen's theorem follows Rado's JLMS 1934 paper
-"A New Proof of a Theorem of v. Staudt".
+The proof of von Staudt-Clausen's theorem follows Rado's paper
+{cite "Rado1934"}[_A New Proof of a Theorem of v. Staudt_].
 
 ## Main theorems
 
