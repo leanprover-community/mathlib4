@@ -250,7 +250,8 @@ include hf
 
 /-- If `f` is a quotient covering map by `G`, then any quotient map by the action of a subgroup
 `K` of `G` is a quotient covering map by `K`. -/
-@[to_additive] theorem of_subgroup {Y : Type*} [TopologicalSpace Y] {p : E → Y} (hp : IsQuotientMap p)
+@[to_additive] theorem of_subgroup {Y : Type*}
+    [TopologicalSpace Y] {p : E → Y} (hp : IsQuotientMap p)
     (hpK : ∀ {e₁ e₂}, p e₁ = p e₂ ↔ e₁ ∈ MulAction.orbit K e₂) :
 IsQuotientCoveringMap p K where
   __ := hp
@@ -262,7 +263,8 @@ IsQuotientCoveringMap p K where
 
 /-- If `f` is a quotient covering map by `G`, then `E → E/K` is a quotient covering map by `K`
 for every subgroup `K` of `G`. -/
-@[to_additive] theorem quotientMk_subgroup : IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel K E)) K :=
+@[to_additive] theorem quotientMk_subgroup :
+    IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel K E)) K :=
   hf.of_subgroup K isQuotientMap_quotient_mk' Quotient.eq''
 
 omit hf in
@@ -270,8 +272,9 @@ omit hf in
 `K` of `G`, then `q` is a covering map. If `U` is an open set whose translates by `G` are pairwise
 disjoint, then the sheets of `q` over the image of `U` are the sets `p (g • U)`, indexed by the
 right cosets `K g`. -/
-@[to_additive] theorem isCoveringMap_of_comp {Y : Type*} [TopologicalSpace Y] {p : E → Y} {q : Y → X}
-    {K : Subgroup G} (hqp : IsQuotientCoveringMap (q ∘ p) G) (hp : IsQuotientCoveringMap p K) :
+@[to_additive] theorem isCoveringMap_of_comp {Y : Type*}
+    [TopologicalSpace Y] {p : E → Y} {q : Y → X} {K : Subgroup G}
+    (hqp : IsQuotientCoveringMap (q ∘ p) G) (hp : IsQuotientCoveringMap p K) :
     IsCoveringMap q := by
   have := hqp.toContinuousConstSMul
   have hq : IsOpenQuotientMap q := hp.isOpenQuotientMap.of_comp_iff.mp hqp.isOpenQuotientMap
