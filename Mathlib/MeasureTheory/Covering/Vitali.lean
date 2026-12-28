@@ -7,6 +7,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Covering.VitaliFamily
+public import Mathlib.MeasureTheory.Measure.Doubling
 
 /-!
 # Vitali covering theorems
@@ -33,6 +34,13 @@ ball, i.e., we only need `μ (B (x, 3 r)) ≤ C x * μ a` for some function `C`.
 A way to restate this theorem is to say that the set of closed sets `a` with nonempty interior
 covering a fixed proportion `1/C` of the ball `closedBall x (3 * diam a)` forms a Vitali family.
 This version is given in `Vitali.vitaliFamily`.
+
+The theorem also defines a Vitali filter family `VitaliFilterFamily.vitali μ`
+for any locally finite measure `μ` on a second countable space.
+This family includes the sets that cover a proportion `1 / C` of the ball for some constant `C`,
+which does not have to be the same for all points.
+Its filter at `x` is nontrivial if and only if `μ` is doubling at arbitrarily small scales near `x`,
+see `VitaliFilterFamily.neBot_filterAt_vitali_iff`.
 -/
 
 @[expose] public section
@@ -235,6 +243,10 @@ that covers almost all `s`.
 
 For more flexibility, we give a statement with a parameterized family of sets.
 -/
+-- TODO: once `VitaliFamily` is deprecated, assume that `C : ℝ≥0` is a constant,
+-- as we did before #46201.
+-- `VitaliFilterFamily.vitali` allows constants that depend on the point
+-- and applies this theorem to constant functions only.
 theorem exists_disjoint_covering_ae
     [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
     [SecondCountableTopology X] (μ : Measure X) [IsLocallyFiniteMeasure μ] (s : Set X) (t : Set ι)
@@ -445,3 +457,141 @@ protected def vitaliFamily [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasu
       rw [biUnion_image]
 
 end Vitali
+
+namespace VitaliFilterFamily
+
+variable [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  [SecondCountableTopology X]
+
+/-- The Vitali filter family given by the Vitali covering theorem with a fixed constant `C`.
+It has the filters from `VitaliFilterFamily.filterAt_vitali` without the supremum over `C`. -/
+private def vitaliOfConst (μ : Measure X) [IsLocallyFiniteMeasure μ] (C : ℝ≥0) :
+    VitaliFilterFamily μ where
+  filterAt x := (𝓝 x).smallSets ⊓ 𝓟 {a | IsClosed a ∧ (interior a).Nonempty ∧
+    ∃ r, a ⊆ closedBall x r ∧ μ (closedBall x (3 * r)) ≤ C * μ a}
+  eventually_filterAt_measurableSet _ := mem_inf_of_right fun _ ha ↦ ha.1.measurableSet
+  le_smallSets _ := inf_le_left
+  exists_aeCoveringOn' P s hP := by
+    let t : Set (ℝ × X × Set X) :=
+      {p | p.2.2 ⊆ closedBall p.2.1 p.1 ∧ μ (closedBall p.2.1 (3 * p.1)) ≤ C * μ p.2.2 ∧
+        (interior p.2.2).Nonempty ∧ IsClosed p.2.2 ∧ P p.2.1 p.2.2 ∧ p.2.1 ∈ s}
+    have A : ∀ x ∈ s, ∀ ε > (0 : ℝ), ∃ p ∈ t, p.1 ≤ ε ∧ p.2.1 = x := by
+      intro x hx ε hε
+      have := (nhds_basis_closedBall (x := x)).smallSets.inf_principal
+        {a | IsClosed a ∧ (interior a).Nonempty ∧
+          ∃ r, a ⊆ closedBall x r ∧ μ (closedBall x (3 * r)) ≤ C * μ a}
+      obtain ⟨a, ⟨haε, hac, hai, r, har, hμr⟩, haP⟩ := this.frequently_iff.1 (hP x hx) ε hε
+      refine ⟨⟨min r ε, x, a⟩, ⟨?_, ?_, hai, hac, haP, hx⟩, min_le_right _ _, rfl⟩
+      · rcases min_cases r ε with (h | h) <;> rwa [h.1]
+      · refine le_trans ?_ hμr
+        dsimp only
+        gcongr
+        exact min_le_left _ _
+    obtain ⟨u, hut, huc, hud, hμu⟩ := Vitali.exists_disjoint_covering_ae μ s t (fun _ ↦ C)
+      (fun p ↦ p.1) (fun p ↦ p.2.1) (fun p ↦ p.2.2) (fun p hp ↦ hp.1) (fun p hp ↦ hp.2.1)
+      (fun p hp ↦ hp.2.2.1) (fun p hp ↦ hp.2.2.2.1) A
+    let f : μ.AECoveringOn s :=
+      { Index := u
+        covering p := p.val.2.2
+        countable_index := huc.to_subtype
+        pairwise_disjoint := hud.subtype
+        measurableSet_covering p := (hut p.property).2.2.2.1.measurableSet
+        ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
+    exact ⟨f, fun p ↦ ⟨p.val.2.1, (hut p.property).2.2.2.2.2, (hut p.property).2.2.2.2.1⟩⟩
+
+/-- The Vitali filter family given by the Vitali covering theorem.
+
+A set `a` belongs to this family at `x` if it is a closed set with nonempty interior
+that is included in a closed ball `closedBall x r`
+and covers a definite proportion `1 / C` of the ball `closedBall x (3 * r)`.
+The constant `C` can be arbitrary, but it has to be fixed as `a` shrinks to `x`.
+Formally, the filter at `x` is the supremum over `C : ℝ≥0` of the corresponding filters,
+see `VitaliFilterFamily.filterAt_vitali`.
+
+This family is defined for any locally finite measure on a second countable space.
+Its filter at `x` is nontrivial if and only if the measure is doubling
+at arbitrarily small scales near `x`, see `VitaliFilterFamily.neBot_filterAt_vitali_iff`.
+
+See also `Vitali.vitaliFamily` for a version with a fixed constant `C x` at each point `x`. -/
+@[no_expose]
+def vitali (μ : Measure X) [IsLocallyFiniteMeasure μ] : VitaliFilterFamily μ :=
+  iSupOfMonotoneOfIsClosed (vitaliOfConst μ)
+    (fun x C₁ C₂ hC ↦ by
+      refine inf_le_inf_left _ <| principal_mono.2 ?_
+      rintro a ⟨hac, hai, r, har, hr⟩
+      exact ⟨hac, hai, r, har, hr.trans <| by gcongr⟩)
+    fun _ _ ↦ mem_inf_of_right fun _ ha ↦ ha.1
+
+variable {μ : Measure X} [IsLocallyFiniteMeasure μ] {x : X}
+
+theorem filterAt_vitali (μ : Measure X) [IsLocallyFiniteMeasure μ] (x : X) :
+    (vitali μ).filterAt x = ⨆ C : ℝ≥0, (𝓝 x).smallSets ⊓ 𝓟 {a | IsClosed a ∧
+      (interior a).Nonempty ∧ ∃ r, a ⊆ closedBall x r ∧ μ (closedBall x (3 * r)) ≤ C * μ a} :=
+  by rfl
+
+/-- The filter `(VitaliFilterFamily.vitali μ).filterAt x` is nontrivial
+if and only if `μ` is doubling at arbitrarily small scales near `x`. -/
+theorem neBot_filterAt_vitali_iff :
+    ((vitali μ).filterAt x).NeBot ↔
+      ∃ C : ℝ≥0, ∃ᶠ r in 𝓝[>] 0, μ (closedBall x (3 * r)) ≤ C * μ (closedBall x r) := by
+  simp only [filterAt_vitali, iSup_neBot,
+    (nhds_basis_closedBall.smallSets.inf_principal _).neBot_iff]
+  constructor
+  · rintro ⟨C, hC⟩
+    refine ⟨max C 1, (nhdsGT_basis 0).frequently_iff.2 fun δ hδ ↦ ?_⟩
+    obtain ⟨a, haδ, -, ⟨y, hy⟩, r, har, hr⟩ := hC (half_pos hδ)
+    have hyr : dist y x ≤ r := har (interior_subset hy)
+    rcases (dist_nonneg.trans hyr).eq_or_lt with rfl | hr₀
+    · -- If `r = 0`, then `a` is a neighborhood of `x` included in `closedBall x 0`,
+      -- hence all small closed balls centered at `x` are equal.
+      have hxa : a ∈ 𝓝 x := by
+        rw [← (Metric.inseparable_iff.2 (hyr.antisymm dist_nonneg)).nhds_eq]
+        exact mem_interior_iff_mem_nhds.1 hy
+      obtain ⟨η, hη, hηa⟩ := nhds_basis_closedBall.mem_iff.1 hxa
+      refine ⟨min (η / 3) (δ / 2), ⟨by positivity, by grind⟩, ?_⟩
+      grw [← ENNReal.coe_le_coe.2 (le_max_right C 1), ENNReal.coe_one, one_mul]
+      refine measure_mono ?_
+      calc closedBall x (3 * min (η / 3) (δ / 2))
+        _ ⊆ closedBall x η := closedBall_subset_closedBall (by grind)
+        _ ⊆ closedBall x 0 := hηa.trans har
+        _ ⊆ closedBall x (min (η / 3) (δ / 2)) := closedBall_subset_closedBall (by positivity)
+    · refine ⟨min r (δ / 2), ⟨by positivity, by grind⟩, ?_⟩
+      have ha : a ⊆ closedBall x (min r (δ / 2)) := fun z hz ↦
+        mem_closedBall.2 <| le_min (har hz) (haδ hz)
+      grw [min_le_left, hr, ha, ← le_max_left C 1]
+  · rintro ⟨C, hC⟩
+    refine ⟨C, fun {ε} hε ↦ ?_⟩
+    obtain ⟨r, hμr, hr₀, hrε⟩ := (hC.and_eventually (Ioc_mem_nhdsGT hε)).exists
+    exact ⟨closedBall x r, closedBall_subset_closedBall hrε, isClosed_closedBall,
+      (nonempty_ball.2 hr₀).mono ball_subset_interior_closedBall, r, Subset.rfl, hμr⟩
+
+/-- The filters `(VitaliFilterFamily.vitali μ).filterAt x` are nontrivial for almost every `x`
+if and only if `μ` is doubling at arbitrarily small scales near almost every `x`. -/
+theorem aeNeBot_vitali_iff :
+    (vitali μ).AENeBot ↔
+      ∀ᵐ x ∂μ, ∃ C : ℝ≥0, ∃ᶠ r in 𝓝[>] 0,
+        μ (closedBall x (3 * r)) ≤ C * μ (closedBall x r) := by
+  simp only [← neBot_filterAt_vitali_iff]
+  exact ⟨fun h ↦ h.ae_neBot_filterAt, fun h ↦ ⟨h⟩⟩
+
+/-- If `μ` is a locally doubling measure, then small closed balls centered at `x`
+belong to the family `VitaliFilterFamily.vitali μ`.
+
+See also `IsUnifLocDoublingMeasure.tendsto_closedBall_filterAt_vitali`
+for a version about balls that are not centered at `x`. -/
+theorem tendsto_closedBall_filterAt_vitali (μ : Measure X) [IsLocallyFiniteMeasure μ]
+    [IsLocDoublingMeasure μ] (x : X) :
+    Tendsto (closedBall x) (𝓝[>] 0) ((vitali μ).filterAt x) := by
+  obtain ⟨C, hC⟩ := IsLocDoublingMeasure.exists_measure_closedBall_le_mul μ x 3
+  rw [filterAt_vitali]
+  refine Tendsto.mono_right ?_ (le_iSup _ C)
+  refine tendsto_inf.2 ⟨(tendsto_closedBall_smallSets x).mono_left nhdsWithin_le_nhds,
+    tendsto_principal.2 ?_⟩
+  filter_upwards [hC, self_mem_nhdsWithin] with r hr hr₀
+  exact ⟨isClosed_closedBall, (nonempty_ball.2 hr₀).mono ball_subset_interior_closedBall,
+    r, Subset.rfl, hr⟩
+
+instance [IsLocDoublingMeasure μ] : ((vitali μ).filterAt x).NeBot :=
+  (tendsto_closedBall_filterAt_vitali μ x).neBot
+
+end VitaliFilterFamily
