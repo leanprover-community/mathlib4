@@ -13,8 +13,6 @@ public import Mathlib.SetTheory.Cardinal.Finite
 
 * `Subgroup.card_subgroup_dvd_card`: Lagrange's theorem (for multiplicative groups);
   there is an analogous version for additive groups
-* `Subgroup.mk_quotient_iInf_le`: the index of an intersection of subgroups is at most the product
-  of the indices, as cardinals.
 -/
 
 public section
@@ -22,8 +20,6 @@ public section
 assert_not_exists Field
 
 open scoped Pointwise
-
-universe u v
 
 variable {α : Type*} [Group α] {s : Subgroup α}
 
@@ -99,14 +95,5 @@ theorem card_comap_dvd_of_injective (K : Subgroup H) (f : α →* H)
   calc Nat.card (K.comap f) = Nat.card ((K.comap f).map f) :=
       Nat.card_congr (equivMapOfInjective _ _ hf).toEquiv
     _ ∣ Nat.card K := card_dvd_of_le (map_comap_le _ _)
-
-open Cardinal in
-/-- The index of an intersection of subgroups is at most the product of the indices. -/
-@[to_additive
-/-- The index of an intersection of additive subgroups is at most the product of the indices. -/]
-lemma mk_quotient_iInf_le {G : Type u} [Group G] {ι : Type v} (H : ι → Subgroup G) :
-    lift.{v} #(G ⧸ ⨅ i, H i) ≤ Cardinal.prod fun i ↦ #(G ⧸ H i) := by
-  rw [← mk_pi, ← lift_umax.{u, v}, ← lift_id'.{u, max u v} #(∀ i, G ⧸ H i)]
-  exact lift_mk_le_lift_mk_of_injective (quotientiInfEmbedding H).injective
 
 end Subgroup

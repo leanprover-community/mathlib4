@@ -23,6 +23,7 @@ Several theorems proved in this file are known as Lagrange's theorem.
 
 * `H.index` : the index of `H : Subgroup G` as a natural number,
   and returns 0 if the index is infinite.
+* `H.cIndex` : the index of `H : Subgroup G` as a cardinal.
 * `H.relIndex K` : the relative index of `H : Subgroup G` in `K : Subgroup G` as a natural number,
   and returns 0 if the relative index is infinite.
 
@@ -34,6 +35,8 @@ Several theorems proved in this file are known as Lagrange's theorem.
 * `relIndex_mul_index` : If `H ≤ K`, then `H.relindex K * K.index = H.index`
 * `index_dvd_of_le` : If `H ≤ K`, then `K.index ∣ H.index`
 * `relIndex_mul_relIndex` : `relIndex` is multiplicative in towers
+* `cIndex_iInf_le` : the index of an intersection of subgroups is at most the product of the
+  indices, as cardinals
 * `MulAction.index_stabilizer`: the index of the stabilizer is the cardinality of the orbit
 -/
 
@@ -54,6 +57,15 @@ variable {G G' : Type*} [Group G] [Group G'] (H K L : Subgroup G)
 Returns 0 if the index is infinite. -/]
 noncomputable def index : ℕ :=
   Nat.card (G ⧸ H)
+
+/-- The index of a subgroup as a cardinal.
+
+See `Subgroup.index` for the index as a natural number. -/
+@[to_additive /-- The index of an additive subgroup as a cardinal.
+
+See `AddSubgroup.index` for the index as a natural number. -/]
+noncomputable def cIndex : Cardinal :=
+  Cardinal.mk (G ⧸ H)
 
 /-- If `H` and `K` are subgroups of a group `G`, then `relIndex H K : ℕ` is the index
 of `H ∩ K` in `K`. The function returns `0` if the index is infinite. -/
@@ -475,6 +487,46 @@ theorem index_iInf_ne_zero {ι : Type*} [Finite ι] {f : ι → Subgroup G}
 @[to_additive]
 theorem index_iInf_le {ι : Type*} [Fintype ι] (f : ι → Subgroup G) :
     (⨅ i, f i).index ≤ ∏ i, (f i).index := by simp_rw [← relIndex_top_right, relIndex_iInf_le]
+
+section cIndex
+universe u v
+variable {G : Type u} [Group G] {H K : Subgroup G}
+
+open Cardinal
+
+@[to_additive (attr := simp)]
+lemma toNat_cIndex (H : Subgroup G) : H.cIndex.toNat = H.index := rfl
+
+@[to_additive (attr := simp)]
+lemma cIndex_top : (⊤ : Subgroup G).cIndex = 1 :=
+  eq_one_iff_unique.2 ⟨QuotientGroup.subsingleton_quotient_top, ⟨1⟩⟩
+
+@[to_additive (attr := simp)]
+lemma cIndex_bot : (⊥ : Subgroup G).cIndex = #G :=
+  mk_congr QuotientGroup.quotientBot.toEquiv
+
+@[to_additive (attr := simp) mk_mul_cIndex]
+lemma mk_mul_cIndex (H : Subgroup G) : #H * H.cIndex = #G := by
+  rw [mul_comm, cIndex, mul_def, mk_congr (groupEquivQuotientProdSubgroup (s := H))]
+
+@[to_additive (attr := gcongr)]
+lemma cIndex_anti (h : H ≤ K) : K.cIndex ≤ H.cIndex :=
+  mk_le_of_surjective (f := quotientMapOfLE h) <| Quotient.ind fun g ↦ ⟨g, rfl⟩
+
+/-- The index of an intersection of subgroups is at most the product of the indices.
+
+See `Subgroup.index_iInf_le` for the version with natural-valued indices. -/
+@[to_additive
+/-- The index of an intersection of additive subgroups is at most the product of the indices.
+
+See `AddSubgroup.index_iInf_le` for the version with natural-valued indices. -/]
+lemma cIndex_iInf_le {ι : Type v} (H : ι → Subgroup G) :
+    lift.{v} (⨅ i, H i).cIndex ≤ Cardinal.prod fun i ↦ (H i).cIndex := by
+  simp_rw [cIndex]
+  rw [← mk_pi, ← lift_umax.{u, v}, ← lift_id'.{u, max u v} #(∀ i, G ⧸ H i)]
+  exact lift_mk_le_lift_mk_of_injective (quotientiInfEmbedding H).injective
+
+end cIndex
 
 @[to_additive (attr := simp) index_eq_one]
 theorem index_eq_one : H.index = 1 ↔ H = ⊤ :=
