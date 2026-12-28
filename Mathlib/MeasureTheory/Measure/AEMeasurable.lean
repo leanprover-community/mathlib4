@@ -353,20 +353,18 @@ theorem AEMeasurable.indicator₀ (hfm : AEMeasurable f μ) {s} (hs : NullMeasur
 
 end Zero
 
+theorem MeasureTheory.Measure.restrict_map₀ {f : α → δ} (hf : AEMeasurable f μ) {s : Set δ}
+    (hs : NullMeasurableSet s (μ.map f)) :
+    (μ.map f).restrict s = (μ.restrict <| f ⁻¹' s).map f := by
+  ext t ht
+  rw [restrict_apply ht, map_apply₀ hf (ht.nullMeasurableSet.inter hs),
+    map_apply_of_aemeasurable hf.restrict ht,
+    restrict_apply₀ (hf.restrict.nullMeasurableSet_preimage ht), preimage_inter]
+
+@[deprecated MeasureTheory.Measure.restrict_map₀ +typeChanged (since := "2026-12-28")]
 theorem MeasureTheory.Measure.restrict_map_of_aemeasurable {f : α → δ} (hf : AEMeasurable f μ)
     {s : Set δ} (hs : MeasurableSet s) : (μ.map f).restrict s = (μ.restrict <| f ⁻¹' s).map f :=
-  calc
-    (μ.map f).restrict s = (μ.map (hf.mk f)).restrict s := by
-      congr 1
-      apply Measure.map_congr hf.ae_eq_mk
-    _ = (μ.restrict <| hf.mk f ⁻¹' s).map (hf.mk f) := Measure.restrict_map hf.measurable_mk hs
-    _ = (μ.restrict <| hf.mk f ⁻¹' s).map f :=
-      (Measure.map_congr (ae_restrict_of_ae hf.ae_eq_mk.symm))
-    _ = (μ.restrict <| f ⁻¹' s).map f := by
-      apply congr_arg
-      ext1 t ht
-      simp only [ht, Measure.restrict_apply]
-      exact measure_congr <| .inter .rfl (hf.ae_eq_mk.symm.preimage s)
+  restrict_map₀ hf hs.nullMeasurableSet
 
 theorem MeasureTheory.Measure.map_mono_of_aemeasurable {f : α → δ} (h : μ ≤ ν)
     (hf : AEMeasurable f ν) : μ.map f ≤ ν.map f :=

@@ -547,7 +547,7 @@ theorem integral_indicatorConstLp [CompleteSpace E]
 theorem setIntegral_map {Y} [MeasurableSpace Y] {g : X → Y} {f : Y → E} {s : Set Y}
     (hs : MeasurableSet s) (hf : AEStronglyMeasurable f (Measure.map g μ)) (hg : AEMeasurable g μ) :
     ∫ y in s, f y ∂Measure.map g μ = ∫ x in g ⁻¹' s, f (g x) ∂μ := by
-  rw [Measure.restrict_map_of_aemeasurable hg hs,
+  rw [Measure.restrict_map₀ hg hs.nullMeasurableSet,
     integral_map (hg.mono_measure Measure.restrict_le_self) (hf.mono_measure _)]
   exact Measure.map_mono_of_aemeasurable Measure.restrict_le_self hg
 

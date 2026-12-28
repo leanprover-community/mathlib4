@@ -87,16 +87,15 @@ protected theorem quasiMeasurePreserving {f : α → β} (hf : MeasurePreserving
     QuasiMeasurePreserving f μa μb :=
   ⟨hf.aemeasurable, hf.map_eq.absolutelyContinuous⟩
 
-theorem restrict_preimage {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
-    (hs : MeasurableSet s) : MeasurePreserving f (μa.restrict (f ⁻¹' s)) (μb.restrict s) :=
-  ⟨hf.aemeasurable.restrict, by rw [← hf.map_eq, restrict_map_of_aemeasurable hf.aemeasurable hs]⟩
-
 theorem restrict_preimage₀ {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
     (hs : NullMeasurableSet s μb) :
     MeasurePreserving f (μa.restrict (f ⁻¹' s)) (μb.restrict s) := by
-  rw [restrict_congr_set (hf.quasiMeasurePreserving.preimage_ae_eq hs.toMeasurable_ae_eq.symm),
-    restrict_congr_set hs.toMeasurable_ae_eq.symm]
-  exact hf.restrict_preimage (measurableSet_toMeasurable _ _)
+  obtain ⟨hf, rfl⟩ := hf
+  exact ⟨hf.restrict, (restrict_map₀ hf hs).symm⟩
+
+theorem restrict_preimage {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+    (hs : MeasurableSet s) : MeasurePreserving f (μa.restrict (f ⁻¹' s)) (μb.restrict s) :=
+  hf.restrict_preimage₀ hs.nullMeasurableSet
 
 theorem restrict_preimage_emb {f : α → β} (hf : MeasurePreserving f μa μb)
     (h₂ : MeasurableEmbedding f) (s : Set β) :
