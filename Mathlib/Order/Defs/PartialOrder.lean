@@ -235,7 +235,7 @@ lemma le_iff_lt_or_eq : a ≤ b ↔ a < b ∨ a = b := by
   exact Decidable.le_iff_lt_or_eq
 
 /-- The relation `≤` on `α` is symmetric. -/
-abbrev IsSymmOrder (α : Type*) [LE α] := Std.Symm (‹LE α›.le)
+abbrev IsSymmOrder (α : Type*) [LE α] := Std.Symm (α := α) (· ≤ ·)
 
 /-- The partial order `≤` on `α` is discrete. -/
 @[deprecated IsSymmOrder +typeChanged (since := "2026-12-27")]
