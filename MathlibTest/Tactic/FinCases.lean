@@ -35,7 +35,7 @@ example (x2 : Fin 2) (x3 : Fin 3) : True := by
 -- Checking that `fin_cases` can handle a metavariable for the type
 example (p : ℕ) (h2 : 2 < p) (h5 : p < 5) : p = 3 ∨ p = 4 := by
   have hp : ?_ := ?foo
-  case foo => exact (Finset.mem_Ioo).2 ⟨h2, h5⟩
+  case foo => exact (List.mem_pair (b := 3) (c := 4)).2 (by lia : p = 3 ∨ p = 4)
   fin_cases hp
   · norm_num
   · norm_num
