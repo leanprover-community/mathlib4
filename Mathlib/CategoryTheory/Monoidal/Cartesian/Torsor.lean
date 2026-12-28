@@ -132,7 +132,7 @@ lemma smul_isoTensorOfHom_hom {U : C} (s : U ⟶ X) [IsHomogeneous M X] :
       (α_ _ _ _).hom ≫ M ◁ (isoTensorOfHom M s).hom ≫ (α_ _ _ _).inv ≫ γ[M, X] ▷ U := by
   ext
   · have : M ◁ M ◁ s ≫ M ◁ γ[M, X] =
-        (M ◁ lift (M ◁ s ≫ γ[M, X]) (snd M U) ≫ (α_ M X U).inv) ≫ fst (M ⊗ X) U := by
+        M ◁ lift (M ◁ s ≫ γ[M, X]) (snd M U) ≫ (α_ M X U).inv ≫ fst (M ⊗ X) U := by
       ext <;> simp
     simp [isoTensorOfHom, ← whisker_exchange_assoc, reassoc_of% this]
   · simp
