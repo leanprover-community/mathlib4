@@ -84,15 +84,15 @@ variable {G k V W : Type*} [Group G] [AddCommGroup V] [AddCommGroup W]
 
 section CommRing
 
-variable [CommRing k] [Module k V] [Module k W] (ρ : Representation k G V)
-  (σ : Representation k G W)
+variable [CommRing k] [Module k V] [Module k W] [Free k W] [Module.Finite k W]
+  (ρ : Representation k G V) (σ : Representation k G W)
 
 /-- The character of a representation is constant on conjugacy classes. -/
 @[simp]
 theorem char_conj (g : G) (h : G) : ρ.character (h * g * h⁻¹) = ρ.character g := by
   rw [char_mul_comm, inv_mul_cancel_left]
 
-variable [Free k V] [Module.Finite k V] [Free k W] [Module.Finite k W]
+variable [Free k V] [Module.Finite k V]
 
 @[simp]
 theorem char_dual (g : G) : ρ.dual.character g = ρ.character g⁻¹ :=
