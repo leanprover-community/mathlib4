@@ -281,13 +281,13 @@ structure ColorFocused {α ι κ : Type*} (C : (ι → Option α) → κ) where
 
 instance {α ι κ} (C : (ι → Option α) → κ) : Inhabited (ColorFocused C) := by
   refine ⟨⟨0, fun _ => none, fun h => ?_, Multiset.nodup_zero⟩⟩
-  simp only [Multiset.notMem_zero, IsEmpty.forall_iff]
+  simp
 
 /-- A function `f : α → α'` determines a function `line α ι → line α' ι`. For a coordinate `i`
 `l.map f` is the identity at `i` if `l` is, and constantly `f y` if `l` is constantly `y` at `i`. -/
 def map {α α' ι} (f : α → α') (l : Line α ι) : Line α' ι where
   idxFun i := (l.idxFun i).map f
-  proper := ⟨l.proper.choose, by simp only [l.proper.choose_spec, Option.map_none]⟩
+  proper := ⟨l.proper.choose, by simp [l.proper.choose_spec]⟩
 
 /-- A point in `ι → α` and a line in `ι' → α` determine a line in `ι ⊕ ι' → α`. -/
 def vertical {α ι ι'} (v : ι → α) (l : Line α ι') : Line α (ι ⊕ ι') where
@@ -307,13 +307,13 @@ def prod {α ι ι'} (l : Line α ι) (l' : Line α ι') : Line α (ι ⊕ ι') 
 theorem apply_def (l : Line α ι) (x : α) : l x = fun i => (l.idxFun i).getD x := rfl
 
 theorem apply_none {α ι} (l : Line α ι) (x : α) (i : ι) (h : l.idxFun i = none) : l x i = x := by
-  simp only [Option.getD_none, h, l.apply_def]
+  simp [h]
 
 lemma apply_some (h : l.idxFun i = some a) : l x i = a := by simp [h]
 
 @[simp]
 theorem map_apply {α α' ι} (f : α → α') (l : Line α ι) (x : α) : l.map f (f x) = f ∘ l x := by
-  simp only [Line.apply_def, Line.map, Option.getD_map, comp_def]
+  simp [Line.apply_def, Line.map, comp_def]
 
 @[simp]
 theorem vertical_apply {α ι ι'} (v : ι → α) (l : Line α ι') (x : α) :
@@ -337,7 +337,7 @@ theorem prod_apply {α ι ι'} (l : Line α ι) (l' : Line α ι') (x : α) :
 theorem diagonal_apply {α ι} [Nonempty ι] (x : α) : diagonal α ι x = fun _ => x := by
   ext; simp [diagonal]
 
-/-- The **Hales-Jewett theorem**. This version has a restriction on universe levels which is
+/-- The *Hales-Jewett theorem*. This version has a restriction on universe levels which is
 necessary for the proof. See `exists_mono_in_high_dimension` for a fully universe-polymorphic
 version. -/
 private theorem exists_mono_in_high_dimension' :
@@ -369,7 +369,7 @@ private theorem exists_mono_in_high_dimension' :
     by_cases h : Nonempty α
     case neg =>
       refine ⟨Unit, inferInstance, fun C => ⟨diagonal _ Unit, C fun _ => none, ?_⟩⟩
-      rintro (_ | ⟨a⟩)
+      rintro (- | ⟨a⟩)
       · rfl
       · exact (h ⟨a⟩).elim
     -- The key idea is to show that for every `r`, in high dimension we can either find
@@ -423,7 +423,7 @@ private theorem exists_mono_in_high_dimension' :
     -- If so then this is a `C'`-monochromatic line and we are done.
     · obtain ⟨p, p_mem, hp⟩ := h
       refine Or.inr (mono_of_mono ⟨p.line, p.color, ?_⟩)
-      rintro (_ | _)
+      rintro (- | -)
       · rw [hp, s.is_focused p p_mem]
       · apply p.has_color
     -- If not, we get `r+1` color focused lines by taking the product of the `r` lines with `l'`
@@ -437,16 +437,16 @@ private theorem exists_mono_in_high_dimension' :
     · rw [vertical_apply, ← congr_fun (hl' x), Line.map_apply]
     -- Our `r+1` lines have the same endpoint.
     · simp_rw [Multiset.mem_cons, Multiset.mem_map]
-      rintro _ (rfl | ⟨q, hq, rfl⟩)
-      · simp only [vertical_apply]
-      · simp only [prod_apply, s.is_focused q hq]
+      rintro - (rfl | ⟨q, hq, rfl⟩)
+      · simp
+      · simp [s.is_focused q hq]
     -- Our `r+1` lines have distinct colors (this is why we needed to split into cases above).
     · rw [Multiset.map_cons, Multiset.map_map, Multiset.nodup_cons, Multiset.mem_map]
       exact ⟨h, s.distinct_colors⟩
     -- Finally, we really do have `r+1` lines!
     · rw [Multiset.card_cons, Multiset.card_map, sr])
 
-/-- The **Hales-Jewett theorem**: For any finite types `α` and `κ`, there exists a finite type `ι`
+/-- The *Hales-Jewett theorem*: For any finite types `α` and `κ`, there exists a finite type `ι`
 such that whenever the hypercube `ι → α` is `κ`-colored, there is a monochromatic combinatorial
 line. -/
 theorem exists_mono_in_high_dimension (α : Type u) [Finite α] (κ : Type v) [Finite κ] :
@@ -490,7 +490,7 @@ theorem exists_mono_homothetic_copy {M κ : Type*} [AddCommMonoid M] (S : Finset
 
 namespace Subspace
 
-/-- The **multidimensional Hales-Jewett theorem**, aka **extended Hales-Jewett theorem**: For any
+/-- The *multidimensional Hales-Jewett theorem*, aka *extended Hales-Jewett theorem*: For any
 finite types `η`, `α` and `κ`, there exists a finite type `ι` such that whenever the hypercube
 `ι → α` is `κ`-colored, there is a monochromatic combinatorial subspace of dimension `η`. -/
 theorem exists_mono_in_high_dimension (α κ η) [Finite α] [Finite κ] [Finite η] :
@@ -503,7 +503,7 @@ theorem exists_mono_in_high_dimension (α κ η) [Finite α] [Finite κ] [Finite
   convert! hl.toSubspace.reindex
   simp
 
-/-- A variant of the **extended Hales-Jewett theorem** `exists_mono_in_high_dimension` where the
+/-- A variant of the *extended Hales-Jewett theorem* `exists_mono_in_high_dimension` where the
 returned type is some `Fin n` instead of a general fintype. -/
 theorem exists_mono_in_high_dimension_fin (α κ η) [Finite α] [Finite κ] [Finite η] :
     ∃ n, ∀ C : (Fin n → α) → κ, ∃ l : Subspace η α (Fin n), l.IsMono C := by

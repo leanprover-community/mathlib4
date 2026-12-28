@@ -34,8 +34,8 @@ of mathlib consists of:
 
 - [The mathlib4 docs](https://leanprover-community.github.io/mathlib4_docs/index.html): documentation [generated
   automatically](https://github.com/leanprover/doc-gen4) from the source `.lean` files.
-- A description of [currently covered theories](https://leanprover-community.github.io/theories.html),
-  as well as an [overview](https://mathlib.org/mathlib-overview.html) for mathematicians.
+- an [overview](https://mathlib.org/mathlib-overview.html) for mathematicians,
+- a ["phrasebook"](https://leanprover-community.github.io/mathlib-phrasebook/) to get you started using some mathematical theory in mathlib quickly
 - Some [extra Lean documentation](https://leanprover-community.github.io/learn.html) not specific to mathlib (see "Miscellaneous topics")
 - Documentation for people who would like to [contribute to mathlib](https://mathlib.org/contribute/index.html)
 
