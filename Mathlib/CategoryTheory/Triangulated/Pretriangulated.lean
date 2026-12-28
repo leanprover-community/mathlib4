@@ -21,7 +21,7 @@ between them.
 We work under the assumption that pretriangulated categories are preadditive categories,
 but not necessarily additive categories, as is assumed in some sources.
 
-TODO: generalise this to n-angulated categories as in https://arxiv.org/abs/1006.4592
+TODO: generalise this to n-angulated categories as in {url}`https://arxiv.org/abs/1006.4592`
 -/
 
 @[expose] public section

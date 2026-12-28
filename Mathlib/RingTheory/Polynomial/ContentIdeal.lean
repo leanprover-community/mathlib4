@@ -39,7 +39,7 @@ Let `p : R[X]`.
 
 ## TODO
 
-* Prove the Dedekind-Mertens lemma, see https://www.cse.chalmers.se/~coquand/mertens.pdf
+* Prove the Dedekind-Mertens lemma, see {url}`https://www.cse.chalmers.se/~coquand/mertens.pdf`
 -/
 
 @[expose] public section
