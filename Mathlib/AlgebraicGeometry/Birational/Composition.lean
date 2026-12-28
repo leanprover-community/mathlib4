@@ -49,9 +49,7 @@ viewed as an open subscheme of `X`. Requires `f.hom` to be dominant so that the 
 noncomputable def comp (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap Z) :
     X.PartialMap Z where
   domain := f.domain.ι ''ᵁ f.hom ⁻¹ᵁ g.domain
-  dense_domain := (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ g.domain).is_open'.dense <| by
-    simpa [← Set.nonempty_preimage_iff] using
-      f.hom.denseRange.inter_open_nonempty _ g.domain.is_open' g.dense_domain.nonempty
+  dense_domain := f.dense_ι_domain_image_preimage_hom g.dense_domain.nonempty
   hom := (f.domain.ι.isoImage _).inv ≫ f.hom ∣_ g.domain ≫ g.hom
 
 set_option backward.isDefEq.respectTransparency false in
@@ -66,9 +64,7 @@ lemma comp_restrict_left (f : X.PartialMap Y) [IsDominant f.hom] (U : X.Opens)
 lemma comp_restrict_right (f : X.PartialMap Y) [IsDominant f.hom] (g : Y.PartialMap Z)
     (V : Y.Opens) (hV : Dense (V : Set Y)) (hV' : V ≤ g.domain) :
     f.comp (g.restrict V hV hV') = (f.comp g).restrict
-      (f.domain.ι ''ᵁ (f.hom ⁻¹ᵁ V)) ((f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V).is_open'.dense <| by
-        simpa [← Set.nonempty_preimage_iff] using
-          f.hom.denseRange.inter_open_nonempty _ V.is_open' hV.nonempty)
+      (f.domain.ι ''ᵁ (f.hom ⁻¹ᵁ V)) (f.dense_ι_domain_image_preimage_hom hV.nonempty)
       (f.domain.ι.image_mono (f.hom.preimage_mono hV')) := by
   ext
   · simp
@@ -289,10 +285,8 @@ lemma PartialMap.exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [Irredu
   obtain ⟨G, hG₁, hG₂⟩ := g.exists_partialIso_of_comp_equiv_id_aux f hW'₂ h₂ W
   refine ⟨⟨_, ?_, _, ?_, ⟨F, G, ?_, ?_⟩⟩, inf_le_right.trans (f.domain.ι_image_le _),
     inf_le_right.trans (g.domain.ι_image_le _), ?_, ?_⟩
-  · refine hW₁.inter_of_isOpen_left ?_ W.is_open'
-    exact (f.comp ((PartialMap.id Y).restrict W' hW'₁ le_top)).dense_domain
-  · refine hW'₁.inter_of_isOpen_left ?_ W'.is_open'
-    exact (g.comp ((PartialMap.id X).restrict W hW₁ le_top)).dense_domain
+  · exact hW₁.inter_of_isOpen_left (f.dense_ι_domain_image_preimage_hom hW'₁.nonempty) W.is_open'
+  · exact hW'₁.inter_of_isOpen_left (g.dense_ι_domain_image_preimage_hom hW₁.nonempty) W'.is_open'
   · rw [← cancel_mono (Opens.ι _), Category.assoc, hG₁, hF₂, Category.id_comp]
   · rw [← cancel_mono (Opens.ι _), Category.assoc, hF₁, hG₂, Category.id_comp]
   · exact PartialMap.ext _ _ rfl (by simp [hF₁])
