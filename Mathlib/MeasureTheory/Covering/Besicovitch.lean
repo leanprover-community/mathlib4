@@ -918,7 +918,9 @@ theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero (μ : Meas
 
 instance closedBallCoveringMeasure (μ : Measure X) [μ.OuterRegular] :
     μ.ClosedBallCoveringMeasure where
-  exists_covering' := exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ
+  exists_covering' hε f _ hμs hf :=
+    exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ hε f hμs fun x hx _δ hδ ↦
+      ((hf x hx).and_eventually (Ioo_mem_nhdsGT hδ)).exists
 
 /-- In a space with the Besicovitch property, any set `s` can be covered with balls whose measures
 add up to at most `μ s + ε`, for any positive `ε`. This works even if one restricts the set of
@@ -988,14 +990,13 @@ protected def _root_.VitaliFilterFamily.besicovitch (μ : Measure X) [SFinite μ
       ((frequently_map.1 (hP x hx)).and_eventually (Ioo_mem_nhdsGT hδ)).exists
     obtain ⟨t, r, htc, hts, htP, hμt, htd⟩ :=
       exists_disjoint_closedBall_covering_ae μ _ s A (fun _ ↦ 1) fun _ _ ↦ zero_lt_one
-    let f : μ.AECoveringOn s :=
-      { Index := t
-        covering x := closedBall x (r x)
+    let f : μ.AECoveringOn t s :=
+      { covering x := closedBall x (r x)
         countable_index := htc.to_subtype
         pairwise_disjoint := htd.subtype
         measurableSet_covering _ := measurableSet_closedBall
         ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
-    exact ⟨f, fun x ↦ ⟨x, hts x.property, (htP x x.property).1⟩⟩
+    exact ⟨t, f, fun x ↦ ⟨x, hts x.property, (htP x x.property).1⟩⟩
 
 @[simp]
 theorem _root_.VitaliFilterFamily.filterAt_besicovitch (μ : Measure X) [SFinite μ] (x : X) :

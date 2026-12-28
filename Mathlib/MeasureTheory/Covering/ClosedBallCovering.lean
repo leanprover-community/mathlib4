@@ -66,7 +66,7 @@ This property holds for outer regular measures in spaces with the Besicovitch co
 (e.g., finite-dimensional real normed spaces), and for outer regular locally doubling measures. -/
 class ClosedBallCoveringMeasure (μ : Measure X) : Prop where
   exists_covering' {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : X → Set ℝ) {s : Set X} (hμs : μ s = 0)
-    (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+    (hf : ∀ x ∈ s, ∃ᶠ r in 𝓝[>] 0, r ∈ f x) :
     ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
       s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x (r x)) ≤ ε
 
@@ -79,7 +79,7 @@ This works even if one restricts the set of allowed radii around a point `x` to 
 which accumulates at `0`. -/
 theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero {ε : ℝ≥0∞} (hε : ε ≠ 0)
     (f : X → Set ℝ) {s : Set X} (hμs : μ s = 0)
-    (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+    (hf : ∀ x ∈ s, ∃ᶠ r in 𝓝[>] 0, r ∈ f x) :
     ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
       s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x (r x)) ≤ ε :=
   ClosedBallCoveringMeasure.exists_covering' hε f hμs hf
@@ -115,8 +115,7 @@ theorem outerMeasure_null_of_null_of_forall_exists_le_mul (hs : μ s = 0)
   obtain ⟨u, r, huc, hut, hr, htr, hsum⟩ :=
     exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ hε
       (fun x ↦ {r | ρ (s ∩ closedBall x r) ≤ n * μ (closedBall x r)})
-      (measure_mono_null (sep_subset _ _) hs : μ (t n) = 0) fun x hx δ hδ ↦
-        (hx.2.and_eventually (Ioo_mem_nhdsGT hδ)).exists
+      (measure_mono_null (sep_subset _ _) hs : μ (t n) = 0) fun x hx ↦ hx.2
   have := huc.to_subtype
   calc ρ (t n)
     _ ≤ ρ (⋃ x : u, s ∩ closedBall x (r x)) := by
