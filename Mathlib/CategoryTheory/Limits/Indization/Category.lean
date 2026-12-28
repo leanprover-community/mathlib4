@@ -340,14 +340,14 @@ end Small
 
 section
 
-variable {D : Type*} [Category* D]
+variable {A D : Type*} [Category* A] [Category* D]
 
 instance [HasFilteredColimitsOfSize.{v, v} D] (X : Ind C) :
     HasColimitsOfShape (CostructuredArrow Ind.yoneda X) D :=
   Functor.Final.hasColimitsOfShape_of_final (E := D)
     (X.presentation.toCostructuredArrow ⋙ (Ind.costructuredArrowEquivalence X).inverse)
 
-instance (F : Ind C ⥤ D) [PreservesFilteredColimitsOfSize.{v, v} F] (X : Ind C) :
+instance (F : A ⥤ D) [PreservesFilteredColimitsOfSize.{v, v} F] (X : Ind C) :
     PreservesColimitsOfShape (CostructuredArrow Ind.yoneda X) F :=
   Functor.Final.preservesColimitsOfShape_of_final
     (X.presentation.toCostructuredArrow ⋙ (Ind.costructuredArrowEquivalence X).inverse) _

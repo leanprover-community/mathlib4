@@ -20,7 +20,7 @@ and the full subcategory of filtered-colimit preserving functors `Ind C ⥤ D`.
 
 ## Main results
 
-- `CategoryTheory.Ind.denseAtYoneda`: `Ind.yoneda : C ⥤ Ind C` is everywhere dense.
+- `Ind.yoneda : C ⥤ Ind C` is dense.
 - `CategoryTheory.Ind.lanEquiv`: The left Kan extension functor `(C ⥤ D) ⥤ Ind C ⥤ D` along
   `Ind.yoneda` induces an equivalence of categories onto the full subcategory of functors
   preserving filtered colimits.
@@ -40,24 +40,13 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
 
 namespace Ind
 
-/-- `Ind.yoneda` is dense: Every `X : Ind C` is the colimit over
-`CostructuredArrow.proj Ind.yoneda X ⋙ Ind.yoneda`. -/
-protected def denseAtYoneda (X : Ind C) : Ind.yoneda.DenseAt X := by
-  refine isColimitOfReflects (Ind.inclusion C) ?_
-  refine IsColimit.equivOfNatIsoOfIso
-    (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ Ind.yonedaCompInclusion).symm _ _ ?_
-    ((denseAtYoneda ((Ind.inclusion C).obj X)).whiskerEquivalence X.costructuredArrowEquivalence)
-  refine Cocone.ext (Iso.refl _) fun j ↦ ?_
-  dsimp [costructuredArrowEquivalence]
-  simp only [Category.id_comp]
-  apply Category.comp_id
-
-instance : (Ind.yoneda (C := C)).IsDense where
-  isDenseAt X := ⟨X.denseAtYoneda⟩
+instance : (Ind.yoneda (C := C)).IsDense :=
+  have : (Ind.yoneda ⋙ Ind.inclusion C).IsDense := .of_iso Ind.yonedaCompInclusion.symm
+  .of_comp _ (Ind.inclusion C)
 
 instance (F : C ⥤ D) [Ind.yoneda.HasPointwiseLeftKanExtension F] :
     PreservesFilteredColimitsOfSize.{v₁, v₁} (Ind.yoneda.leftKanExtension F) :=
-  ⟨fun _ _ _ ↦ ⟨inferInstance⟩⟩
+  ⟨fun _ _ _ ↦ inferInstance⟩
 
 variable [HasFilteredColimitsOfSize.{v₁, v₁} D]
 
@@ -70,14 +59,11 @@ abbrev lanAdjunction : Ind.lan ⊣ (Functor.whiskeringLeft C _ D).obj Ind.yoneda
   Ind.yoneda.lanAdjunction D
 
 instance (F : C ⥤ D) : PreservesFilteredColimitsOfSize.{v₁, v₁} (Ind.lan.obj F) :=
-  inferInstanceAs <| PreservesFilteredColimitsOfSize.{v₁, v₁} (Ind.yoneda.leftKanExtension F)
+  ⟨fun _ _ _ ↦ inferInstance⟩
 
 instance (F : Ind C ⥤ D) [PreservesFilteredColimitsOfSize.{v₁, v₁} F] :
-    IsIso (Ind.lanAdjunction.counit.app F) := by
-  rw [Functor.isIso_lanAdjunction_counit_app_iff]
-  have := Functor.PreservesLeftKanExtension.preserves (G := F) (𝟭 _)
-    (Functor.rightUnitor (Ind.yoneda (C := C))).inv
-  exact (Functor.isLeftKanExtension_iff_of_iso F.leftUnitor _ _ (by cat_disch)).mp this
+    IsIso (Ind.lanAdjunction.counit.app F) :=
+  (Functor.isIso_lanAdjunction_counit_app_iff _ _).mpr (Functor.IsDense.isLeftKanExtension_id _ F)
 
 /-- If `D` has filtered colimits, left Kan extension along `Ind.yoneda : C ⥤ Ind C` induces
 an equivalence of categories between `C ⥤ D` and the full subcategory of `Ind C ⥤ D` consisting
@@ -94,14 +80,15 @@ def lanEquiv :
       (fun F ↦
         have := F.property
         ObjectProperty.isoMk _ (asIso (Ind.lanAdjunction.counit.app F.obj)))
-      fun f ↦ by ext : 1; exact Ind.lanAdjunction.counit.naturality f.hom
-  functor_unitIso_comp F := by ext : 1; exact Ind.lanAdjunction.left_triangle_components F
+      fun f ↦ by ext : 1; simp [← Adjunction.counit_naturality]
+  functor_unitIso_comp F := by ext : 1; simp [-Functor.lanAdjunction_unit]
 
 variable (C D) in
 lemma essImage_lan_eq_preservesFilteredColimitsOfSize : (Ind.lan (C := C) (D := D)).essImage =
     (PreservesFilteredColimitsOfSize.{v₁, v₁} ·) := by
   ext F
-  exact ⟨fun ⟨G, ⟨e⟩⟩ ↦ .of_iso e, fun _ ↦ ⟨_, ⟨asIso (Ind.lanAdjunction.counit.app F)⟩⟩⟩
+  exact ⟨fun ⟨G, ⟨e⟩⟩ ↦ preservesFilteredColimitsOfSize_of_natIso e,
+    fun _ ↦ Ind.lanAdjunction.mem_essImage_of_counit_isIso F⟩
 
 end Ind
 

@@ -6,6 +6,7 @@ Authors: Joël Riou
 module
 
 public import Mathlib.CategoryTheory.Functor.KanExtension.DenseAt
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
 
 /-!
 # Dense functors
@@ -98,6 +99,17 @@ lemma IsDense.comp_right_iff_of_isEquivalence (G : D ⥤ C') [G.IsEquivalence] :
   let e : (F ⋙ G) ⋙ G.inv ≅ F := associator .. ≪≫
     isoWhiskerLeft _ G.asEquivalence.unitIso.symm ≪≫ F.rightUnitor
   exact of_iso e
+
+lemma IsDense.of_comp (G : D ⥤ C') [G.Full] [G.Faithful] [(F ⋙ G).IsDense] : F.IsDense where
+  isDenseAt Y :=
+    have h := ((F ⋙ G).denseAt (G.obj Y)).whiskerEquivalence
+      (CostructuredArrow.post F G Y).asEquivalence
+    ⟨isColimitOfReflects G (h.ofIsoColimit (Cocone.ext (Iso.refl _)))⟩
+
+lemma IsDense.isLeftKanExtension_id [F.IsDense] (G : D ⥤ C') [G.PreservesLeftKanExtension F F] :
+    G.IsLeftKanExtension (𝟙 (F ⋙ G)) :=
+  have := PreservesLeftKanExtension.preserves (G := G) (𝟭 _) F.rightUnitor.inv
+  (isLeftKanExtension_iff_of_iso G.leftUnitor _ _ (by cat_disch)).mp this
 
 /-- If `F` is dense, the left Kan extension of `F` along `F` is isomorphic to the identity. -/
 noncomputable def IsDense.leftKanExtensionIso (F : C ⥤ D) [F.IsDense] :

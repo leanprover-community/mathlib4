@@ -81,15 +81,15 @@ instance (priority := 100) PreservesColimits.preservesFilteredColimits (F : C �
   preserves_filtered_colimits _ := inferInstance
 
 @[to_dual]
-lemma PreservesFilteredColimitsOfSize.of_iso {F F' : C ⥤ D}
-    [PreservesFilteredColimitsOfSize.{w, w'} F] (e : F ≅ F') :
-    PreservesFilteredColimitsOfSize.{w, w'} F' :=
-  ⟨fun J _ _ ↦ preservesColimitsOfShape_of_natIso (J := J) e⟩
+lemma preservesFilteredColimitsOfSize_of_natIso {F G : C ⥤ D} (h : F ≅ G)
+    [PreservesFilteredColimitsOfSize.{w, w'} F] : PreservesFilteredColimitsOfSize.{w, w'} G :=
+  ⟨fun J _ _ ↦ preservesColimitsOfShape_of_natIso (J := J) h⟩
 
 @[to_dual]
-lemma PreservesFilteredColimitsOfSize.iff_of_iso {F F' : C ⥤ D} (e : F ≅ F') :
-    PreservesFilteredColimitsOfSize.{w, w'} F ↔ PreservesFilteredColimitsOfSize.{w, w'} F' :=
-  ⟨fun _ ↦ .of_iso e, fun _ ↦ .of_iso e.symm⟩
+lemma preservesFilteredColimitsOfSize_iff_of_natIso {F G : C ⥤ D} (h : F ≅ G) :
+    PreservesFilteredColimitsOfSize.{w, w'} F ↔ PreservesFilteredColimitsOfSize.{w, w'} G :=
+  ⟨fun _ ↦ preservesFilteredColimitsOfSize_of_natIso h,
+    fun _ ↦ preservesFilteredColimitsOfSize_of_natIso h.symm⟩
 
 @[to_dual]
 instance comp_preservesFilteredColimits (F : C ⥤ D) (G : D ⥤ E)
