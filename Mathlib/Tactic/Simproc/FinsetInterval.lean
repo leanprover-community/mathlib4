@@ -24,49 +24,49 @@ namespace Mathlib.Tactic.Simp
 namespace Nat
 variable {m n : ℕ} {s : Finset ℕ}
 
-private lemma Icc_eq_empty_of_lt (hnm : n.blt m) : Icc m n = ∅ := by simpa using hnm
+lemma Icc_eq_empty_of_lt (hnm : n.blt m) : Icc m n = ∅ := by simpa using hnm
 
-private lemma Icc_eq_insert_of_Icc_succ_eq (hmn : m.ble n) (hs : Icc (m + 1) n = s) :
+lemma Icc_eq_insert_of_Icc_succ_eq (hmn : m.ble n) (hs : Icc (m + 1) n = s) :
     Icc m n = insert m s := by rw [← hs, insert_Icc_add_one_left_eq_Icc (by simpa using hmn)]
 
-private lemma Ico_succ_eq_of_Icc_eq (hs : Icc m n = s) : Ico m (n + 1) = s := by
+lemma Ico_succ_eq_of_Icc_eq (hs : Icc m n = s) : Ico m (n + 1) = s := by
   rw [← hs, Ico_add_one_right_eq_Icc]
 
-private lemma Ico_zero (m : ℕ) : Ico m 0 = ∅ := by simp
+lemma Ico_zero (m : ℕ) : Ico m 0 = ∅ := by simp
 
-private lemma Ioc_eq_of_Icc_succ_eq (hs : Icc (m + 1) n = s) : Ioc m n = s := by
+lemma Ioc_eq_of_Icc_succ_eq (hs : Icc (m + 1) n = s) : Ioc m n = s := by
   rw [← hs, Icc_add_one_left_eq_Ioc]
 
-private lemma Ioo_eq_of_Icc_succ_pred_eq (hs : Icc (m + 1) (n - 1) = s) : Ioo m n = s := by
+lemma Ioo_eq_of_Icc_succ_pred_eq (hs : Icc (m + 1) (n - 1) = s) : Ioo m n = s := by
   rw [← hs, ← Icc_add_one_sub_one_eq_Ioo]
 
-private lemma Iic_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iic n = s := hs
+lemma Iic_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iic n = s := hs
 
-private lemma Iio_succ_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iio (n + 1) = s := by
+lemma Iio_succ_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iio (n + 1) = s := by
   rw [Iio_eq_Ico, Ico_add_one_right_eq_Icc, bot_eq_zero, hs]
 
-private lemma Iio_zero : Iio 0 = ∅ := by simp
+lemma Iio_zero : Iio 0 = ∅ := by simp
 
 end Nat
 
 namespace Int
 variable {m n : ℤ} {s : Finset ℤ}
 
-private lemma Icc_eq_empty_of_lt (hnm : n < m) : Icc m n = ∅ := by simpa using hnm
+lemma Icc_eq_empty_of_lt (hnm : n < m) : Icc m n = ∅ := by simpa using hnm
 
-private lemma Icc_eq_insert_of_Icc_succ_eq (hmn : m ≤ n) (hs : Icc (m + 1) n = s) :
+lemma Icc_eq_insert_of_Icc_succ_eq (hmn : m ≤ n) (hs : Icc (m + 1) n = s) :
     Icc m n = insert m s := by rw [← hs, insert_Icc_add_one_left_eq_Icc (by simpa using hmn)]
 
-private lemma Ico_eq_of_Icc_pred_eq (hs : Icc m (n - 1) = s) : Ico m n = s := by
+lemma Ico_eq_of_Icc_pred_eq (hs : Icc m (n - 1) = s) : Ico m n = s := by
   rw [← hs, Icc_sub_one_right_eq_Ico]
 
-private lemma Ioc_eq_of_Icc_succ_eq (hs : Icc (m + 1) n = s) : Ioc m n = s := by
+lemma Ioc_eq_of_Icc_succ_eq (hs : Icc (m + 1) n = s) : Ioc m n = s := by
   rw [← hs, Icc_add_one_left_eq_Ioc]
 
-private lemma Ioo_eq_of_Icc_succ_pred_eq (hs : Icc (m + 1) (n - 1) = s) : Ioo m n = s := by
+lemma Ioo_eq_of_Icc_succ_pred_eq (hs : Icc (m + 1) (n - 1) = s) : Ioo m n = s := by
   rw [← hs, ← Icc_add_one_sub_one_eq_Ioo]
 
-private lemma Iio_zero : Iio 0 = ∅ := by simp
+lemma Iio_zero : Iio 0 = ∅ := by simp
 
 end Int
 
@@ -266,49 +266,5 @@ simproc_decl Iio_ofNat (Iio _) := .ofQ fun u α e ↦ do
 
 attribute [nolint unusedHavesSuffices]
   Iio_ofNat Ico_ofNat_ofNat Ioc_ofNat_ofNat Ioo_ofNat_ofNat
-
-/-! ## `ℕ` -/
-
-example : Icc 1 0 = ∅ := by simp only [Icc_ofNat_ofNat]
-example : Icc 1 1 = {1} := by simp only [Icc_ofNat_ofNat]
-example : Icc 1 2 = {1, 2} := by simp only [Icc_ofNat_ofNat]
-
-example : Ico 1 1 = ∅ := by simp only [Ico_ofNat_ofNat]
-example : Ico 1 2 = {1} := by simp only [Ico_ofNat_ofNat]
-example : Ico 1 3 = {1, 2} := by simp only [Ico_ofNat_ofNat]
-
-example : Ioc 1 1 = ∅ := by simp only [Ioc_ofNat_ofNat]
-example : Ioc 1 2 = {2} := by simp only [Ioc_ofNat_ofNat]
-example : Ioc 1 3 = {2, 3} := by simp only [Ioc_ofNat_ofNat]
-
-example : Ioo 1 2 = ∅ := by simp only [Ioo_ofNat_ofNat]
-example : Ioo 1 3 = {2} := by simp only [Ioo_ofNat_ofNat]
-example : Ioo 1 4 = {2, 3} := by simp only [Ioo_ofNat_ofNat]
-
-example : Iic 0 = {0} := by simp only [Iic_ofNat]
-example : Iic 1 = {0, 1} := by simp only [Iic_ofNat]
-example : Iic 2 = {0, 1, 2} := by simp only [Iic_ofNat]
-
-example : Iio 0 = ∅ := by simp only [Iio_ofNat]
-example : Iio 1 = {0} := by simp only [Iio_ofNat]
-example : Iio 2 = {0, 1} := by simp only [Iio_ofNat]
-
-/-! ## `ℤ` -/
-
-example : Icc (1 : ℤ) 0 = ∅ := by simp only [Icc_ofNat_ofNat]
-example : Icc (1 : ℤ) 1 = {1} := by simp only [Icc_ofNat_ofNat]
-example : Icc (1 : ℤ) 2 = {1, 2} := by simp only [Icc_ofNat_ofNat]
-
-example : Ico (1 : ℤ) 1 = ∅ := by simp only [Ico_ofNat_ofNat]
-example : Ico (1 : ℤ) 2 = {1} := by simp only [Ico_ofNat_ofNat]
-example : Ico (1 : ℤ) 3 = {1, 2} := by simp only [Ico_ofNat_ofNat]
-
-example : Ioc (1 : ℤ) 1 = ∅ := by simp only [Ioc_ofNat_ofNat]
-example : Ioc (1 : ℤ) 2 = {2} := by simp only [Ioc_ofNat_ofNat]
-example : Ioc (1 : ℤ) 3 = {2, 3} := by simp only [Ioc_ofNat_ofNat]
-
-example : Ioo (1 : ℤ) 2 = ∅ := by simp only [Ioo_ofNat_ofNat]
-example : Ioo (1 : ℤ) 3 = {2} := by simp only [Ioo_ofNat_ofNat]
-example : Ioo (1 : ℤ) 4 = {2, 3} := by simp only [Ioo_ofNat_ofNat]
 
 end Finset
