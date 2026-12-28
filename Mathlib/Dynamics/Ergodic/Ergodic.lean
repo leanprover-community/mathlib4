@@ -218,6 +218,11 @@ theorem ae_mem_or_ae_notMem₀ (hf : QuasiErgodic f μ) (hsm : NullMeasurableSet
     (∀ᵐ x ∂μ, x ∈ s) ∨ ∀ᵐ x ∂μ, x ∉ s :=
   hf.ae_mem_or_ae_notMem hsm hs
 
+/-- Quasi-ergodicity only depends on the a.e. equivalence class of the map. -/
+@[gcongr]
+protected theorem congr {g : α → α} (hf : QuasiErgodic f μ) (h : f =ᵐ[μ] g) : QuasiErgodic g μ :=
+  ⟨hf.toQuasiMeasurePreserving.congr h, hf.toPreErgodic.congr h⟩
+
 theorem smul_measure {R : Type*} [SMul R ℝ≥0∞] [IsScalarTower R ℝ≥0∞ ℝ≥0∞]
     (hf : QuasiErgodic f μ) (c : R) : QuasiErgodic f (c • μ) :=
   ⟨hf.toQuasiMeasurePreserving.smul_measure _, hf.toPreErgodic.smul_measure _⟩
