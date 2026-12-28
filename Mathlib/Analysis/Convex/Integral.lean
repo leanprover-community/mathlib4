@@ -118,7 +118,7 @@ theorem ConcaveOn.average_mem_hypograph [IsFiniteMeasure μ] [NeZero μ] (hg : C
     (⨍ x, f x ∂μ, ⨍ x, g (f x) ∂μ) ∈ {p : E × ℝ | p.1 ∈ s ∧ p.2 ≤ g p.1} := by
   simpa using hg.neg.average_mem_epigraph hgc.neg hsc hfs hfi hgi.neg
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is convex and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is convex and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points to `s`, then the value of `g` at the average value of `f` is less than or equal to
 the average value of `g ∘ f` provided that both `f` and `g ∘ f` are integrable. See also
@@ -129,7 +129,7 @@ theorem ConvexOn.map_average_le [IsFiniteMeasure μ] [NeZero μ]
     g (⨍ x, f x ∂μ) ≤ ⨍ x, g (f x) ∂μ :=
   (hg.average_mem_epigraph hgc hsc hfs hfi hgi).2
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is concave and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is concave and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points to `s`, then the average value of `g ∘ f` is less than or equal to the value of `g`
 at the average value of `f` provided that both `f` and `g ∘ f` are integrable. See also
@@ -140,7 +140,7 @@ theorem ConcaveOn.le_map_average [IsFiniteMeasure μ] [NeZero μ]
     (⨍ x, g (f x) ∂μ) ≤ g (⨍ x, f x ∂μ) :=
   (hg.average_mem_hypograph hgc hsc hfs hfi hgi).2
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is convex and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is convex and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points of a set `t` to `s`, then the value of `g` at the average value of `f` over `t` is
 less than or equal to the average value of `g ∘ f` over `t` provided that both `f` and `g ∘ f` are
@@ -153,7 +153,7 @@ theorem ConvexOn.set_average_mem_epigraph (hg : ConvexOn ℝ s g) (hgc : Continu
   have := NeZero.mk h0
   hg.average_mem_epigraph hgc hsc hfs hfi hgi
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is concave and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is concave and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points of a set `t` to `s`, then the average value of `g ∘ f` over `t` is less than or
 equal to the value of `g` at the average value of `f` over `t` provided that both `f` and `g ∘ f`
@@ -164,7 +164,7 @@ theorem ConcaveOn.set_average_mem_hypograph (hg : ConcaveOn ℝ s g) (hgc : Cont
     (⨍ x in t, f x ∂μ, ⨍ x in t, g (f x) ∂μ) ∈ {p : E × ℝ | p.1 ∈ s ∧ p.2 ≤ g p.1} := by
   simpa using hg.neg.set_average_mem_epigraph hgc.neg hsc h0 ht hfs hfi hgi.neg
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is convex and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is convex and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points of a set `t` to `s`, then the value of `g` at the average value of `f` over `t` is
 less than or equal to the average value of `g ∘ f` over `t` provided that both `f` and `g ∘ f` are
@@ -175,7 +175,7 @@ theorem ConvexOn.map_set_average_le (hg : ConvexOn ℝ s g) (hgc : ContinuousOn 
     g (⨍ x in t, f x ∂μ) ≤ ⨍ x in t, g (f x) ∂μ :=
   (hg.set_average_mem_epigraph hgc hsc h0 ht hfs hfi hgi).2
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is concave and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is concave and continuous on a convex closed
 set `s`, `μ` is a finite non-zero measure on `α`, and `f : α → E` is a function sending
 `μ`-a.e. points of a set `t` to `s`, then the average value of `g ∘ f` over `t` is less than or
 equal to the value of `g` at the average value of `f` over `t` provided that both `f` and `g ∘ f`
@@ -186,7 +186,7 @@ theorem ConcaveOn.le_map_set_average (hg : ConcaveOn ℝ s g) (hgc : ContinuousO
     (⨍ x in t, g (f x) ∂μ) ≤ g (⨍ x in t, f x ∂μ) :=
   (hg.set_average_mem_hypograph hgc hsc h0 ht hfs hfi hgi).2
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is convex and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is convex and continuous on a convex closed
 set `s`, `μ` is a probability measure on `α`, and `f : α → E` is a function sending `μ`-a.e.  points
 to `s`, then the value of `g` at the expected value of `f` is less than or equal to the expected
 value of `g ∘ f` provided that both `f` and `g ∘ f` are integrable. See also
@@ -196,7 +196,7 @@ theorem ConvexOn.map_integral_le [IsProbabilityMeasure μ] (hg : ConvexOn ℝ s 
     (hgi : Integrable (g ∘ f) μ) : g (∫ x, f x ∂μ) ≤ ∫ x, g (f x) ∂μ := by
   simpa only [average_eq_integral] using hg.map_average_le hgc hsc hfs hfi hgi
 
-/-- **Jensen's inequality**: if a function `g : E → ℝ` is concave and continuous on a convex closed
+/-- *Jensen's inequality*: if a function `g : E → ℝ` is concave and continuous on a convex closed
 set `s`, `μ` is a probability measure on `α`, and `f : α → E` is a function sending `μ`-a.e.  points
 to `s`, then the expected value of `g ∘ f` is less than or equal to the value of `g` at the expected
 value of `f` provided that both `f` and `g ∘ f` are integrable. -/
@@ -257,7 +257,7 @@ theorem StrictConvex.ae_eq_const_or_average_mem_interior [IsFiniteMeasure μ] (h
     hs.openSegment_subset (this h₀) (this h₀') hne
       (average_mem_openSegment_compl_self hm.nullMeasurableSet h₀ h₀' hfi)
 
-/-- **Jensen's inequality**, strict version: if an integrable function `f : α → E` takes values in a
+/-- *Jensen's inequality*, strict version: if an integrable function `f : α → E` takes values in a
 convex closed set `s`, and `g : E → ℝ` is continuous and strictly convex on `s`, then
 either `f` is a.e. equal to its average value, or `g (⨍ x, f x ∂μ) < ⨍ x, g (f x) ∂μ`. -/
 theorem StrictConvexOn.ae_eq_const_or_map_average_lt [IsFiniteMeasure μ] (hg : StrictConvexOn ℝ s g)
@@ -285,7 +285,7 @@ theorem StrictConvexOn.ae_eq_const_or_map_average_lt [IsFiniteMeasure μ] (hg : 
       gcongr
       exacts [(this h₀).2, (this h₀').2]
 
-/-- **Jensen's inequality**, strict version: if an integrable function `f : α → E` takes values in a
+/-- *Jensen's inequality*, strict version: if an integrable function `f : α → E` takes values in a
 convex closed set `s`, and `g : E → ℝ` is continuous and strictly concave on `s`, then
 either `f` is a.e. equal to its average value, or `⨍ x, g (f x) ∂μ < g (⨍ x, f x ∂μ)`. -/
 theorem StrictConcaveOn.ae_eq_const_or_lt_map_average [IsFiniteMeasure μ]
