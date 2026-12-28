@@ -489,8 +489,8 @@ def toMultiplicative : TotalAddMonoidAlgebra R M ≃+* TotalMonoidAlgebra R (Mul
 @[simp]
 lemma toMultiplicative_single [DecidableEq M] (m : M) (r : R) :
     toMultiplicative R M (single m r) = .single (.ofAdd m) r := by
-  ext; simp [toMultiplicative, Pi.single_apply]
-  rfl
+  ext
+  simp [toMultiplicative, Pi.single_apply, ← Equiv.eq_symm_apply]
 
 end TotalAddMonoidAlgebra
 
@@ -516,7 +516,7 @@ def toAdditive : TotalMonoidAlgebra R M ≃+* TotalAddMonoidAlgebra R (Additive 
 @[simp]
 lemma toAdditive_single [DecidableEq M] (m : M) (r : R) :
     toAdditive R M (single m r) = .single (.ofMul m) r := by
-  ext; simp [toAdditive, Pi.single_apply]
-  rfl
+  ext
+  simp [toAdditive, Pi.single_apply, ← Equiv.eq_symm_apply]
 
 end TotalMonoidAlgebra
