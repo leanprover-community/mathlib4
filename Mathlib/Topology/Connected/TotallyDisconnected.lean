@@ -129,16 +129,17 @@ theorem isTotallyDisconnected_of_totallyDisconnectedSpace [TotallyDisconnectedSp
     IsTotallyDisconnected s := fun t _ ht =>
   TotallyDisconnectedSpace.isTotallyDisconnected_univ _ t.subset_univ ht
 
-lemma TotallyDisconnectedSpace.isConst_of_continuous [TopologicalSpace Y]
-    [PreconnectedSpace X] [TotallyDisconnectedSpace Y] (f : X → Y) (hf : Continuous f) :
+/-- A continuous map from a preconnected space to a totally disconnected space is constant. -/
+theorem Continuous.isConst_of_preconnectedSpace [TopologicalSpace Y]
+    [PreconnectedSpace X] [TotallyDisconnectedSpace Y] {f : X → Y} (hf : Continuous f) :
     IsConst f := fun i j ↦
   (isPreconnected_univ.image f hf.continuousOn).subsingleton ⟨i, trivial, rfl⟩ ⟨j, trivial, rfl⟩
 
-@[deprecated TotallyDisconnectedSpace.isConst_of_continuous +typeChanged (since := "2026-11-10")]
+@[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-11-10")]
 lemma TotallyDisconnectedSpace.eq_of_continuous [TopologicalSpace Y]
     [PreconnectedSpace X] [TotallyDisconnectedSpace Y] (f : X → Y) (hf : Continuous f)
     (i j : X) : f i = f j :=
-  TotallyDisconnectedSpace.isConst_of_continuous f hf i j
+  hf.isConst_of_preconnectedSpace i j
 
 /-- The bijection `C(π, Y) ≃ Y` when `Y` is totally disconnected and `π` is connected. -/
 @[simps! symm_apply_apply]
@@ -148,8 +149,7 @@ noncomputable def TotallyDisconnectedSpace.continuousMapEquivOfConnectedSpace
     C(π, Y) ≃ Y where
   toFun f := f (Classical.arbitrary _)
   invFun y := ⟨fun _ ↦ y, by fun_prop⟩
-  left_inv f :=
-    ContinuousMap.ext (TotallyDisconnectedSpace.isConst_of_continuous _ (map_continuous f) _)
+  left_inv f := ContinuousMap.ext ((map_continuous f).isConst_of_preconnectedSpace _)
   right_inv _ := rfl
 
 theorem isTotallyDisconnected_of_image [TopologicalSpace Y] {f : X → Y} (hf : ContinuousOn f s)
@@ -341,11 +341,6 @@ theorem IsPreconnected.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopolo
     (hs : IsPreconnected s) {f : X → Y} (hf : ContinuousOn f s) {x y : X} (hx : x ∈ s)
     (hy : y ∈ s) : f x = f y :=
   (hs.image f hf).subsingleton (mem_image_of_mem f hx) (mem_image_of_mem f hy)
-
-/-- A `PreconnectedSpace` version of `isPreconnected.constant` -/
-theorem Continuous.isConst_of_preconnectedSpace {Y : Type*} [TopologicalSpace Y]
-    [DiscreteTopology Y] [PreconnectedSpace X] {f : X → Y} (hf : Continuous f) : f.IsConst :=
-  fun _ _ ↦ isPreconnected_univ.constant hf.continuousOn trivial trivial
 
 @[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-11-09")]
 theorem PreconnectedSpace.constant {Y : Type*} [TopologicalSpace Y] [DiscreteTopology Y]
