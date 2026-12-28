@@ -40,7 +40,7 @@ protected def induce {i j : V} (p : Path i j) (hp : ∀ k, k ∈ p.vertices → 
   match j, p, hp with
   | _, .nil, _ => .nil
   | _, .cons p e, hp =>
-    .cons (Path.induce p fun k hk ↦ hp k ((mem_vertices_cons p e).2 (.inl hk))) e
+    .cons (p.induce fun k hk ↦ hp k ((mem_vertices_cons p e).2 (.inl hk))) e
 
 end Path
 
