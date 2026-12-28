@@ -102,7 +102,7 @@ theorem trace_gen_eq_zero {x : L} (hx : ¬IsIntegral K x) :
   obtain ⟨s, ⟨b⟩⟩ := hx
   refine .of_mem_of_fg K⟮x⟯.toSubalgebra ?_ x ?_
   · exact (Submodule.fg_iff_finiteDimensional _).mpr (b.finiteDimensional_of_finite)
-  · exact subset_adjoin K _ (Set.mem_singleton x)
+  · exact subset_adjoin K _ (Set.mem_singleton_self x)
 
 theorem trace_gen_eq_sum_roots (x : L) (hf : ((minpoly K x).map (algebraMap K F)).Splits) :
     algebraMap K F (trace K K⟮x⟯ (AdjoinSimple.gen K x)) =
@@ -459,7 +459,7 @@ open Algebra
 
 variable (pb : PowerBasis K L)
 
-theorem det_traceMatrix_ne_zero' [Algebra.IsSeparable K L] : det (traceMatrix K pb.basis) ≠ 0 := by
+theorem det_traceMatrix_ne_zero [Algebra.IsSeparable K L] : det (traceMatrix K pb.basis) ≠ 0 := by
   suffices algebraMap K (AlgebraicClosure L) (det (traceMatrix K pb.basis)) ≠ 0 by
     refine mt (fun ht => ?_) this
     rw [ht, map_zero]
@@ -470,9 +470,11 @@ theorem det_traceMatrix_ne_zero' [Algebra.IsSeparable K L] : det (traceMatrix K 
       embeddingsMatrixReindex_eq_vandermonde, det_mul, det_transpose]
     refine mt mul_self_eq_zero.mp ?_
     simp only [det_vandermonde, Finset.prod_eq_zero_iff, not_exists, sub_eq_zero]
-    rintro i ⟨_, j, hij, h⟩
+    rintro i ⟨-, j, hij, h⟩
     exact (Finset.mem_Ioi.mp hij).ne' (e.injective <| pb.algHom_ext h)
   · rw [AlgHom.card, pb.finrank]
+
+@[deprecated (since := "2026-11-23")] alias det_traceMatrix_ne_zero' := det_traceMatrix_ne_zero
 
 theorem det_traceForm_ne_zero [Algebra.IsSeparable K L] [Fintype ι] [DecidableEq ι]
     (b : Basis ι K L) :
@@ -494,7 +496,7 @@ theorem det_traceForm_ne_zero [Algebra.IsSeparable K L] [Fintype ι] [DecidableE
       _ = 1 := by
         simp only [Basis.toMatrix_mul_toMatrix_flip, Matrix.transpose_one, Matrix.mul_one,
           Matrix.det_one]
-  simpa only [traceMatrix_of_basis] using det_traceMatrix_ne_zero' pb
+  simpa only [traceMatrix_of_basis] using det_traceMatrix_ne_zero pb
 
 variable (K L)
 

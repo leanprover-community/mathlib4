@@ -44,8 +44,8 @@ where morphisms consist again of `β : b ⟶ b'` and `φ : f ⟶ (G.map (op β))
 
 See also `CategoryTheory.Functor.Elements` for the category of elements of a functor `F : C ⥤ Type`.
 
-* https://stacks.math.columbia.edu/tag/02XV
-* https://ncatlab.org/nlab/show/Grothendieck+construction
+* {url}`https://stacks.math.columbia.edu/tag/02XV`
+* {url}`https://ncatlab.org/nlab/show/Grothendieck+construction`
 -/
 
 @[expose] public section
@@ -528,7 +528,7 @@ def ι (c : C) : F.obj c ⥤ Grothendieck F where
   map_id d := by
     dsimp
     congr
-    simp only [Category.comp_id]
+    simp
   map_comp f g := by
     apply Grothendieck.ext _ _ (by simp)
     simp only [comp_base, ← Category.assoc, eqToHom_trans, comp_fiber, Functor.map_comp,
