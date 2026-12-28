@@ -151,22 +151,24 @@ theorem _root_.IsLindelof.measure_zero_of_nhdsWithin [TopologicalSpace α] (hs :
     fun _ hS h ↦ (measure_sUnion_null_iff hS).2 h
 
 /-- If a set has zero measure in a neighborhood of each of its points, then it has zero measure
-in a second-countable space. -/
-theorem measure_null_of_locally_null [TopologicalSpace α] [SecondCountableTopology α]
-    (s : Set α) (hs : ∀ x ∈ s, ∃ u ∈ 𝓝[s] x, μ u = 0) : μ s = 0 := by
-  choose! u hxu hu₀ using hs
-  choose t ht using TopologicalSpace.countable_cover_nhdsWithin hxu
-  rcases ht with ⟨ts, t_count, ht⟩
-  apply measure_mono_null ht
-  exact (measure_biUnion_null_iff t_count).2 fun x hx => hu₀ x (ts hx)
+in a hereditarily Lindelöf space. -/
+theorem measure_null_of_locally_null [TopologicalSpace α] [HereditarilyLindelofSpace α]
+    (s : Set α) (hs : ∀ x ∈ s, ∃ u ∈ 𝓝[s] x, μ u = 0) : μ s = 0 :=
+  (HereditarilyLindelofSpace.isLindelof s).measure_zero_of_nhdsWithin hs
+
+/-- If `s` is a Lindelöf set with `m s ≠ 0`, then for some point `x ∈ s` and any `t ∈ 𝓝[s] x` we
+have `0 < m t`. -/
+theorem _root_.IsLindelof.exists_mem_forall_mem_nhdsWithin_pos_measure [TopologicalSpace α]
+    (hs : IsLindelof s) (hμs : μ s ≠ 0) : ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, 0 < μ t := by
+  contrapose! hμs
+  simp only [nonpos_iff_eq_zero] at hμs
+  exact hs.measure_zero_of_nhdsWithin hμs
 
 /-- If `m s ≠ 0`, then for some point `x ∈ s` and any `t ∈ 𝓝[s] x` we have `0 < m t`. -/
 theorem exists_mem_forall_mem_nhdsWithin_pos_measure [TopologicalSpace α]
-    [SecondCountableTopology α] {s : Set α} (hs : μ s ≠ 0) :
-    ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, 0 < μ t := by
-  contrapose! hs
-  simp only [nonpos_iff_eq_zero] at hs
-  exact measure_null_of_locally_null s hs
+    [HereditarilyLindelofSpace α] {s : Set α} (hs : μ s ≠ 0) :
+    ∃ x ∈ s, ∀ t ∈ 𝓝[s] x, 0 < μ t :=
+  (HereditarilyLindelofSpace.isLindelof s).exists_mem_forall_mem_nhdsWithin_pos_measure hs
 
 end OuterMeasureClass
 
