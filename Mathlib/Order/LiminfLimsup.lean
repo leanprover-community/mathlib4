@@ -111,6 +111,13 @@ lemma blimsup_eq_limsup {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup u (f ⊓ 𝓟 {x | p x}) := by
   simp only [blimsup_eq, limsup_eq, eventually_inf_principal, mem_ofPred_eq]
 
+/-- If `p` eventually holds along `f`, then the `blimsup` bounded by `p` is the `limsup`. -/
+@[to_dual
+/-- If `p` eventually holds along `f`, then the `bliminf` bounded by `p` is the `liminf`. -/]
+lemma blimsup_eq_limsup_of_eventually {f : Filter β} {u : β → α} {p : β → Prop}
+    (h : ∀ᶠ x in f, p x) : blimsup u f p = limsup u f := by
+  rw [blimsup_eq_limsup, inf_eq_left.mpr (le_principal_iff.mpr h)]
+
 @[to_dual]
 theorem blimsup_eq_limsup_subtype {f : Filter β} {u : β → α} {p : β → Prop} :
     blimsup u f p = limsup (u ∘ ((↑) : { x | p x } → β)) (comap (↑) f) := by
