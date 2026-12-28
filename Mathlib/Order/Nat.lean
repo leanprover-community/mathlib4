@@ -18,7 +18,7 @@ See {library_note}`foundational algebra order theory`.
 
 ## TODO
 
-Move the `LinearOrder ℕ` instance here (https://github.com/leanprover-community/mathlib4/pull/13092).
+Move the `LinearOrder ℕ` instance here ({url}`https://github.com/leanprover-community/mathlib4/pull/13092`).
 -/
 
 public section

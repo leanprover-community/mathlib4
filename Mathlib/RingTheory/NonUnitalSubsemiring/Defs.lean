@@ -292,7 +292,7 @@ namespace NonUnitalSubsemiring
 instance : Bot (NonUnitalSubsemiring R) :=
   ⟨{  carrier := {0}
       add_mem' := fun _ _ => by simp_all
-      zero_mem' := Set.mem_singleton 0
+      zero_mem' := Set.mem_singleton_self 0
       mul_mem' := fun _ _ => by simp_all }⟩
 
 instance : Inhabited (NonUnitalSubsemiring R) :=

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2019 Robert A. Spencer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Robert A. Spencer, Markus Himmel
+Authors: Robert A. Spencer, Julia Himmel
 -/
 module
 
@@ -69,7 +69,7 @@ instance : CoeSort (ModuleCat.{v} R) (Type v) :=
 
 attribute [coe] ModuleCat.carrier
 
-/-- The object in the category of R-algebras associated to a type equipped with the appropriate
+/-- The object in the category of R-modules associated to a type equipped with the appropriate
 typeclasses. This is the preferred way to construct a term of `ModuleCat R`. -/
 abbrev of (X : Type v) [AddCommGroup X] [Module R X] : ModuleCat.{v} R :=
   ⟨X⟩
@@ -353,7 +353,7 @@ def homAddEquiv : (M ⟶ N) ≃+ (M →ₗ[R] N) :=
 theorem subsingleton_of_isZero (h : IsZero M) : Subsingleton M := by
   refine subsingleton_of_forall_eq 0 (fun x ↦ ?_)
   rw [← LinearMap.id_apply (R := R) x, ← ModuleCat.hom_id]
-  simp only [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h, hom_zero, LinearMap.zero_apply]
+  simp [(CategoryTheory.Limits.IsZero.iff_id_eq_zero M).mp h]
 
 lemma isZero_iff_subsingleton : IsZero M ↔ Subsingleton M where
   mp := subsingleton_of_isZero

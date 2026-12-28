@@ -224,13 +224,17 @@ theorem Finite.of_wellFoundedLT_of_wellFoundedGT (α : Type*) [LinearOrder α] [
 @[deprecated (since := "2026-08-11")]
 alias Finite.of_wellFoundedLT_wellFoundedGT := Finite.of_wellFoundedLT_of_wellFoundedGT
 
-theorem IsChain.finite_of_wellFoundedLT_of_wellFoundedGT [Preorder α] [WellFoundedLT α]
-    [WellFoundedGT α] {s : Set α} (h : IsChain (· < ·) s) : s.Finite := by
+theorem IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT [Preorder α] [WellFoundedLT α]
+    [WellFoundedGT α] {s : Set α} (h : IsLTChain s) : s.Finite := by
   classical
   let := h.linearOrder
   exact Finite.of_wellFoundedLT_of_wellFoundedGT s
 
-/-- The **monotone chain condition**: a preorder is co-well-founded iff every increasing sequence
+@[deprecated (since := "2026-12-24")]
+alias IsChain.finite_of_wellFoundedLT_of_wellFoundedGT :=
+  IsLTChain.finite_of_wellFoundedLT_of_wellFoundedGT
+
+/-- The *monotone chain condition*: a preorder is co-well-founded iff every increasing sequence
 contains two non-increasing indices.
 
 See `wellFoundedGT_iff_monotone_chain_condition` for a stronger version on partial orders. -/
@@ -248,7 +252,7 @@ theorem WellFoundedGT.monotone_chain_condition' [Preorder α] [h : WellFoundedGT
     ∃ n, ∀ m, n ≤ m → ¬a n < a m :=
   wellFoundedGT_iff_monotone_chain_condition'.1 h a
 
-/-- A stronger version of the **monotone chain** condition for partial orders.
+/-- A stronger version of the *monotone chain* condition for partial orders.
 
 See `wellFoundedGT_iff_monotone_chain_condition'` for a version on preorders. -/
 theorem wellFoundedGT_iff_monotone_chain_condition [PartialOrder α] :
@@ -262,7 +266,7 @@ theorem WellFoundedGT.monotone_chain_condition [PartialOrder α] [h : WellFounde
     ∃ n, ∀ m, n ≤ m → a n = a m :=
   wellFoundedGT_iff_monotone_chain_condition.1 h a
 
-/-- The **antitone chain** condition: an antitone sequence in a partially-ordered type with
+/-- The *antitone chain* condition: an antitone sequence in a partially-ordered type with
 well-founded `<` is eventually constant.
 
 This is the dual of `WellFoundedGT.monotone_chain_condition`. It is provided for convenience,

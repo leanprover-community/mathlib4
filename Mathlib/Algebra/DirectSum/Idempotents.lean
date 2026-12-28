@@ -31,8 +31,8 @@ def idempotent (i : I) : R :=
   decompose V 1 i
 
 lemma decompose_eq_mul_idempotent (x : R) (i : I) : decompose V x i = x * idempotent V i := by
-  rw [← smul_eq_mul (a := x), idempotent, ← Submodule.coe_smul, ← smul_apply, ← decompose_smul,
-    smul_eq_mul, mul_one]
+  rw [← smul_eq_mul (a := x), idempotent, ← Submodule.coe_smul, ← DirectSum.smul_apply,
+    ← decompose_smul, smul_eq_mul, mul_one]
 
 lemma isIdempotentElem_idempotent (i : I) : IsIdempotentElem (idempotent V i : R) := by
   rw [IsIdempotentElem, ← decompose_eq_mul_idempotent, idempotent, decompose_coe, of_eq_same]

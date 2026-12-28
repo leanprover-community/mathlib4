@@ -46,12 +46,12 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     (x : α) :
     closure ({σ, swap x (σ x)} : Set (Perm α)) = ⊤ := by
   let H := closure ({σ, swap x (σ x)} : Set (Perm α))
-  have h3 : σ ∈ H := subset_closure (Set.mem_insert σ _)
-  have h4 : swap x (σ x) ∈ H := subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+  have h3 : σ ∈ H := subset_closure (Set.mem_insert_self σ _)
+  have h4 : swap x (σ x) ∈ H := subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton_self _))
   have step1 : ∀ n : ℕ, swap ((σ ^ n) x) ((σ ^ (n + 1) : Perm α) x) ∈ H := by
     intro n
     induction n with
-    | zero => exact subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+    | zero => exact subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton_self _))
     | succ n ih =>
       convert H.mul_mem (H.mul_mem h3 ih) (H.inv_mem h3)
       simp_rw [mul_swap_eq_swap_mul, mul_inv_cancel_right, pow_succ', coe_mul, comp_apply]
@@ -60,7 +60,7 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     induction n with
     | zero =>
       simp only [pow_zero, coe_one, id_eq, swap_self]
-      convert H.one_mem
+      exact H.one_mem
     | succ n ih =>
       by_cases h5 : x = (σ ^ n) x
       · rw [pow_succ', mul_apply, ← h5]
@@ -90,7 +90,7 @@ theorem closure_cycle_adjacent_swap {σ : Perm α} (h1 : IsCycle σ) (h2 : σ.su
     rw [← swap_mul_swap_mul_swap h5 h6, swap_comm z x]
     exact H.mul_mem (H.mul_mem (step3 y) (step3 z)) (step3 y)
   rw [eq_top_iff, ← closure_isSwap, closure_le]
-  rintro τ ⟨y, z, _, h6⟩
+  rintro τ ⟨y, z, -, h6⟩
   rw [h6]
   exact step4 y z
 
@@ -105,8 +105,9 @@ theorem closure_cycle_coprime_swap {n : ℕ} {σ : Perm α} (h0 : Nat.Coprime n 
     h1'.of_pow (le_trans (supportFinset_pow_subset σ n) (ge_of_eq congr(supportFinset $hm)))
   rw [eq_top_iff, ← closure_cycle_adjacent_swap h1' h2' x, closure_le, Set.insert_subset_iff]
   exact
-    ⟨Subgroup.pow_mem (closure _) (subset_closure (Set.mem_insert σ _)) n,
-      Set.singleton_subset_iff.mpr (subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _)))⟩
+    ⟨Subgroup.pow_mem (closure _) (subset_closure (Set.mem_insert_self σ _)) n,
+      Set.singleton_subset_iff.mpr (subset_closure (Set.mem_insert_of_mem _
+        (Set.mem_singleton_self _)))⟩
 
 theorem closure_prime_cycle_swap {σ τ : Perm α} (h0 : (Fintype.card α).Prime) (h1 : IsCycle σ)
     (h2 : σ.supportFinset = Finset.univ) (h3 : IsSwap τ) : closure ({σ, τ} : Set (Perm α)) = ⊤ := by

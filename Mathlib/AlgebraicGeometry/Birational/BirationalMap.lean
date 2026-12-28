@@ -17,15 +17,15 @@ maps that are mutually inverse. For schemes over a base `S`, the predicate
 
 ## Main results
 
-- The birational automorphisms of a scheme `X` form a group, see the group instance on
+* The birational automorphisms of a scheme `X` form a group, see the group instance on
   `BirationalMap X X`. Those defined over a base scheme `S` form a subgroup, see
   `birationalAutOver`.
-- A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`, and
+* A partial isomorphism gives rise to a birational map, see `PartialIso.toBirationalMap`, and
   every birational map arises this way, see `BirationalMap.toPartialIso` (Stacks 0BAA).
 
 ## Future work
 
-- Show that over a field `S = Spec K`, birational maps over `Spec K` between `X` and `Y`
+* Show that over a field `S = Spec K`, birational maps over `Spec K` between `X` and `Y`
   correspond to algebra isomorphisms between their function fields.
 
 -/
@@ -110,7 +110,7 @@ theorem self_trans_symm (f : X.BirationalMap Y) : f.trans f.symm = refl X := by
 theorem trans_assoc {W : Scheme.{u}} [IrreducibleSpace W]
     (f : X.BirationalMap Y) (g : Y.BirationalMap Z) (h : Z.BirationalMap W) :
     (f.trans g).trans h = f.trans (g.trans h) := by
-  ext; simp only [BirationalMap.trans_hom, f.hom.comp_assoc]
+  ext; simp [f.hom.comp_assoc]
 
 noncomputable instance : Group (X.BirationalMap X) where
   one := refl X
