@@ -113,9 +113,9 @@ noncomputable def D : (KaehlerDifferential f).Derivation f :=
 differential map `B → KaehlerDifferential f`. -/
 noncomputable abbrev d (b : B) : KaehlerDifferential f := (D f).d b
 
-/- TODO: this is a temporary fix to remove
-`set_option backward.isDefEq.respectTransparency false in` `ext` below. It should be removed
-once the file is properly fixed. -/
+/- TODO: this is a temporary fix needed in
+https://github.com/leanprover-community/mathlib4/pull/45271 because of defeq abuse.
+It may be removed once the file is properly fixed. -/
 protected theorem span_range_derivation :
     Submodule.span B (Set.range (KaehlerDifferential.D f).d) = ⊤ :=
   let := f.hom.toAlgebra
