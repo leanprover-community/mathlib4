@@ -166,13 +166,15 @@ end DecidableEq
 with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
 instance instNonUnitalContinuousFunctionalCalculus :
     NonUnitalContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
-  classical exact inferInstance
+  classical
+  infer_instance
 
 /-- Instance of the closed-embedding non-unital continuous functional calculus for a Hermitian
 matrix over `𝕜` with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
 instance instNonUnitalContinuousFunctionalCalculusIsClosedEmbedding :
     NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
-  classical exact inferInstance
+  classical
+  infer_instance
 
 end IsHermitian
 end Matrix
