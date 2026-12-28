@@ -21,7 +21,6 @@ import Mathlib.Algebra.Ring.Divisibility.Basic
 
 public section
 
-
 universe u
 
 namespace EuclideanDomain

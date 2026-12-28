@@ -9,13 +9,13 @@ public import Mathlib.AlgebraicGeometry.StructureSheaf
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace
 
 /-!
-# $Spec$ as a functor to locally ringed spaces.
+# `Spec` as a functor to locally ringed spaces.
 
-We define the functor $Spec$ from commutative rings to locally ringed spaces.
+We define the functor `Spec` from commutative rings to locally ringed spaces.
 
 ## Implementation notes
 
-We define $Spec$ in three consecutive steps, each with more structure than the last:
+We define `Spec` in three consecutive steps, each with more structure than the last:
 
 1. `Spec.toTop`, valued in the category of topological spaces,
 2. `Spec.toSheafedSpace`, valued in the category of sheafed spaces and
@@ -30,7 +30,6 @@ The adjunction `Γ ⊣ Spec` is constructed in `Mathlib/AlgebraicGeometry/GammaS
 -/
 
 @[expose] public section
-
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 

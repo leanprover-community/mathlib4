@@ -26,7 +26,6 @@ and in `SemiNormedGrp` one can always take a cokernel and rescale its norm
 
 @[expose] public section
 
-
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -108,7 +107,7 @@ instance hasLimit_parallelPair {V W : SemiNormedGrp.{u}} (f g : V ⟶ W) :
         isLimit :=
           have := fun (c : Fork f g) =>
             show NormedAddGroupHom.compHom (f - g).hom c.ι.hom = 0 by
-              rw [hom_sub, map_sub, AddMonoidHom.sub_apply, sub_eq_zero]
+              rw [hom_sub, map_sub, sub_apply, sub_eq_zero]
               congrm $(c.condition).hom
           Fork.IsLimit.mk _
             (fun c => ofHom <|

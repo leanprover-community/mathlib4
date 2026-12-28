@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Endofunctors as a monoidal category.
 
@@ -23,7 +20,6 @@ I suspect this is harder than is usually made out.
 -/
 
 @[expose] public section
-
 
 universe v u
 

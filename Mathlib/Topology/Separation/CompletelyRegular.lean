@@ -41,16 +41,16 @@ This file defines `CompletelyRegularSpace` and `T35Space`.
 ## Implementation notes
 
 The present definition `CompletelyRegularSpace` is a slight modification of the one given in
-[walker1974]. There it's assumed that any point `x ∈ Kᶜ` is separated from the closed set `K` by a
-continuous *real*-valued function `f` (as opposed to `f` being unit-interval-valued). This can be
-converted to the present definition by replacing a real-valued `f` by `h ∘ g ∘ f`, with
-`g : x ↦ max(x, 0)` and `h : x ↦ min(x, 1)`. Some sources (e.g. [walker1974]) also assume that a
-completely regular space is T₁. Here a completely regular space that is also T₁ is called a T₃.₅
-space.
+{cite "walker1974"}[Walker 1974]. There it's assumed that any point
+`x ∈ Kᶜ` is separated from the closed set `K` by a continuous _real_-valued function `f` (as opposed
+to `f` being unit-interval-valued). This can be converted to the present definition by replacing a
+real-valued `f` by `h ∘ g ∘ f`, with `g : x ↦ max(x, 0)` and `h : x ↦ min(x, 1)`. Some sources (e.g.
+{cite "walker1974"}[Walker 1974]) also assume that a completely
+regular space is T₁. Here a completely regular space that is also T₁ is called a T₃.₅ space.
 
 ## References
 
-* [Russell C. Walker, *The Stone-Čech Compactification*][walker1974]
+* {cite "walker1974"}[R. C. Walker, _The Stone-Čech Compactification_]
 -/
 
 public section
@@ -65,7 +65,7 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- A space is completely regular if points can be separated from closed sets via
   continuous functions to the unit interval. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000012]
 class CompletelyRegularSpace (X : Type u) [TopologicalSpace X] : Prop where
   completely_regular : ∀ (x : X), ∀ K : Set X, IsClosed K → x ∉ K →
     ∃ f : X → I, Continuous f ∧ f x = 0 ∧ EqOn f 1 K
@@ -245,7 +245,7 @@ protected lemma _root_.Set.Countable.zeroDimensionalSpace [CompletelyRegularSpac
   inferInstance
 
 /-- A T₃.₅ space is a completely regular space that is also T₀. -/
-@[mk_iff]
+@[mk_iff, pibase topology P000006]
 class T35Space (X : Type u) [TopologicalSpace X] : Prop extends T0Space X, CompletelyRegularSpace X
 
 instance T35Space.instT3space [T35Space X] : T3Space X where

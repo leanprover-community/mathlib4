@@ -76,42 +76,13 @@ def cond (s : Set Ω) : Measure Ω :=
   (μ s)⁻¹ • μ.restrict s
 
 @[inherit_doc ProbabilityTheory.cond]
-scoped macro:max μ:term noWs "[|" s:term "]" : term =>
-  `(ProbabilityTheory.cond $μ $s)
+scoped notation3:max μ (noWs) "[|" s "]" => ProbabilityTheory.cond μ s
 @[inherit_doc cond]
-scoped macro:max μ:term noWs "[" t:term " | " s:term "]" : term =>
-  `(ProbabilityTheory.cond $μ $s $t)
-
-/-!
-We can't use `notation` or `notation3` as it does not support `noWs`, and so we have to write
-our own delaborators.
--/
-
-section delaborators
-open Lean PrettyPrinter.Delaborator SubExpr
-
-/-- Unexpander for `μ[|s]` notation. -/
-@[app_unexpander ProbabilityTheory.cond]
-meta def condUnexpander : Lean.PrettyPrinter.Unexpander
-  | `($_ $μ $s) => `($μ[|$s])
-  | _ => throw ()
+scoped notation3:max μ (noWs) "[" t " | " s "]" => ProbabilityTheory.cond μ s t
 
 /-- info: μ[|s] : Measure Ω -/
 #guard_msgs in
 #check μ[|s]
-
-/-- Delaborator for `μ[t | s]` notation. -/
-@[app_delab DFunLike.coe]
-meta def delabCondApplied : Delab :=
-  whenNotPPOption getPPExplicit <| whenPPOption getPPNotation <| withOverApp 6 do
-    let e ← getExpr
-    guard <| e.isAppOfArity' ``DFunLike.coe 6
-    guard <| (e.getArg!' 4).isAppOf' ``ProbabilityTheory.cond
-    let t ← withAppArg delab
-    withAppFn <| withAppArg do
-      let μ ← withNaryArg 2 delab
-      let s ← withNaryArg 3 delab
-      `($μ[$t|$s])
 
 /-- info: μ[t | s] : ℝ≥0∞ -/
 #guard_msgs in
@@ -120,31 +91,37 @@ meta def delabCondApplied : Delab :=
 #guard_msgs in
 #check μ[|s] t
 
-end delaborators
-
-/-- The conditional probability measure of measure `μ` on `{ω | X ω ∈ s}`.
+/--
+The conditional probability measure of measure `μ` on `{ω | X ω ∈ s}`.
 
 It is `μ` restricted to `{ω | X ω ∈ s}` and scaled by the inverse of `μ {ω | X ω ∈ s}`
-(to make it a probability measure): `(μ {ω | X ω ∈ s})⁻¹ • μ.restrict {ω | X ω ∈ s}`. -/
+(to make it a probability measure): `(μ {ω | X ω ∈ s})⁻¹ • μ.restrict {ω | X ω ∈ s}`.
+-/
 scoped macro:max μ:term noWs "[|" X:term " in " s:term "]" : term => `($μ[|$X ⁻¹' $s])
 
-/-- The conditional probability measure of measure `μ` on set `{ω | X ω = x}`.
+/--
+The conditional probability measure of measure `μ` on set `{ω | X ω = x}`.
 
 It is `μ` restricted to `{ω | X ω = x}` and scaled by the inverse of `μ {ω | X ω = x}`
-(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`. -/
+(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`.
+-/
 scoped macro:max μ:term noWs "[" s:term " | " X:term " in " t:term "]" : term =>
   `($μ[$s | $X ⁻¹' $t])
 
-/-- The conditional probability measure of measure `μ` on `{ω | X ω = x}`.
+/--
+The conditional probability measure of measure `μ` on `{ω | X ω = x}`.
 
 It is `μ` restricted to `{ω | X ω = x}` and scaled by the inverse of `μ {ω | X ω = x}`
-(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`. -/
+(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`.
+-/
 scoped macro:max μ:term noWs "[|" X:term " ← " x:term "]" : term => `($μ[|$X in {$x:term}])
 
-/-- The conditional probability measure of measure `μ` on set `{ω | X ω = x}`.
+/--
+The conditional probability measure of measure `μ` on set `{ω | X ω = x}`.
 
 It is `μ` restricted to `{ω | X ω = x}` and scaled by the inverse of `μ {ω | X ω = x}`
-(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`. -/
+(to make it a probability measure): `(μ {ω | X ω = x})⁻¹ • μ.restrict {ω | X ω = x}`.
+-/
 scoped macro:max μ:term noWs "[" s:term " | " X:term " ← " x:term "]" : term =>
   `($μ[$s | $X in {$x:term}])
 

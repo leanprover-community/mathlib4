@@ -25,11 +25,10 @@ literature.
 
 ## References
 
-* [Walter Rudin, Real and Complex Analysis.][rudin1987]
+* {cite "rudin1987"}[Walter Rudin, Real and Complex Analysis.]
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -143,7 +142,6 @@ theorem rieszContentAux_sup_le (K1 K2 : Compacts X) :
   rw [add_assoc, add_comm (ε / 2), add_assoc, add_halves ε, add_assoc]
 
 end RieszSubadditive
-
 
 section PartitionOfUnity
 

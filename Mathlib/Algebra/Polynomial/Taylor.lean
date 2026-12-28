@@ -24,7 +24,6 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 
 @[expose] public section
 
-
 noncomputable section
 
 namespace Polynomial

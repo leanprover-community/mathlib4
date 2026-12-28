@@ -11,7 +11,6 @@ public import Mathlib.Geometry.Euclidean.Volume.Def
 import Mathlib.Geometry.Euclidean.Volume.Basic
 
 /-!
-
 # Incenters, excenters, and volumes of simplices
 
 This file explores the interaction between incenters, excenters, and volumes of simplices. It shows
@@ -19,6 +18,7 @@ that the volumes of faces are weights to characterize excenters, and the volume 
 be calculated using exradius.
 
 ## Main declarations
+
 * `Affine.Simplex.excenterWeightsFace` are volumes of faces attached with a sign. These are
   proportional to `Affine.Simplex.excenterWeights`. (See
   `Affine.Simplex.excenterWeights_eq_excenterWeightsFace_div`)
@@ -27,7 +27,6 @@ be calculated using exradius.
   the dimension.
 * `Affine.Simplex.volume_eq_inradius_mul`: the volume of the simplex is the product of
   `Affine.Simplex.inradius` and the surface area, divided by the dimension.
-
 -/
 
 @[expose] public section

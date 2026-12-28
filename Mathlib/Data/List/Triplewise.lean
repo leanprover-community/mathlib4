@@ -18,7 +18,6 @@ import Mathlib.Tactic.MkIffOfInductiveProp
 
 public section
 
-
 namespace List
 
 variable {α β : Type*}

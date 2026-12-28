@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Order.Group.Multiset
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Disjoint sum of multisets
 
@@ -22,7 +19,6 @@ with the `Multiset.sum` operation which computes the additive sum.
 -/
 
 @[expose] public section
-
 
 open Sum
 

@@ -27,7 +27,7 @@ satisfying compatibilities involving the faces and degeneracies.
 
 ## References
 
-* [nLab, *Simplicial Homotopy*](https://ncatlab.org/nlab/show/simplicial+homotopy)
+* [nLab, _Simplicial Homotopy_](https://ncatlab.org/nlab/show/simplicial+homotopy)
 -/
 
 @[expose] public section

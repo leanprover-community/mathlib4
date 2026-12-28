@@ -8,9 +8,6 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Results about the grading structure of the clifford algebra
 
@@ -19,7 +16,6 @@ The main result is `CliffordAlgebra.gradedAlgebra`, which says that the clifford
 -/
 
 @[expose] public section
-
 
 namespace CliffordAlgebra
 

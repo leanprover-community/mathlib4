@@ -49,7 +49,7 @@ instance (priority := 900) (M : Type*) [Monoid M] [TopologicalSpace M] [Discrete
 
 instance (priority := 900) {M : Type*} [Group M] [TopologicalSpace M] [ContinuousInv M] :
     IsOpenUnits M where
-  isOpenEmbedding_unitsVal := toUnits_homeomorph.symm.isOpenEmbedding
+  isOpenEmbedding_unitsVal := toUnitsHomeomorph.symm.isOpenEmbedding
 
 instance (priority := 900) {M : Type*} [GroupWithZero M]
     [TopologicalSpace M] [ContinuousInv₀ M] [T1Space M] : IsOpenUnits M where
@@ -76,7 +76,7 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   simp only [Homeomorph.comap_nhds_eq, Homeomorph.symm_symm, MulOpposite.opHomeomorph_apply,
     MulOpposite.op_one, and_self, Set.image_add_left] at this
   have : ∃ n₁ n₂, ∀ (u : Rˣ), (-1 + u : R) ∈ I ^ n₁ → (-1 + u⁻¹ : R) ∈ I ^ n₂ → ↑u ∈ s := by
-    simpa [Set.subset_def, forall_comm (β := Rˣ), forall_comm (β := _ = _)] using
+    simpa [Set.subset_def] using
       (((this.comap (Units.embedProduct R)).map (Units.coeHom R)).mem_iff' _).mp hs
   obtain ⟨n, hn, hn'⟩ : ∃ n ≠ 0, ∀ (u : Rˣ), (-1 + u : R) ∈ I ^ n →
       (-1 + u⁻¹ : R) ∈ I ^ n → ↑u ∈ s := by
@@ -98,7 +98,7 @@ lemma IsOpenUnits.of_isAdic {R : Type*} [CommRing R] [TopologicalSpace R] [IsTop
   exact Ideal.mul_mem_left _ _ hx
 
 /-!
-### Units of products
+## Units of products
 
 This section contains the instances that the units in a product of two or finitely many topological
 monoids with open units are open.

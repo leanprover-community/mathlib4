@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Normed.Group.Hom
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of seminormed groups
 
@@ -21,7 +18,6 @@ them, as well as `SemiNormedGrp₁`, the subcategory of norm non-increasing morp
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

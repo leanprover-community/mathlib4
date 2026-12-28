@@ -77,7 +77,7 @@ theorem coe_mk (f : R →ₙ* S) {h₁ h₂ h₃} : (AbsoluteValue.mk f h₁ h�
 theorem ext ⦃f g : AbsoluteValue R S⦄ : (∀ x, f x = g x) → f = g :=
   DFunLike.ext _ _
 
-/-- See Note [custom simps projection]. -/
+/-- See {library_note}`custom simps projection`. -/
 def Simps.apply (f : AbsoluteValue R S) : R → S :=
   f
 
@@ -265,6 +265,26 @@ lemma eq_on_nat_iff_eq_on_int {f g : AbsoluteValue R S} :
 
 end OrderedCommRing
 
+section PosMulReflectLE
+
+variable [Semiring S] [PartialOrder S] [PosMulReflectLE S]
+
+instance [Ring R] [AddLeftMono S] : RingNormClass (AbsoluteValue R S) R S where
+  map_zero v := v.map_zero
+  map_neg_eq_map v a := by
+    by_cases ha : a = 0
+    · simp [ha]
+    rw [← mul_left_cancel_iff_of_pos (add_pos_of_pos_of_nonneg (v.pos ha) (v.nonneg (-a)))]
+    simp_rw [add_mul, ← map_mul, mul_neg, neg_mul, neg_neg, add_comm]
+  map_mul_le_mul v a b := (v.map_mul a b).le
+  eq_zero_of_map_eq_zero v := v.eq_zero.mp
+
+instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+  map_one v :=
+    v.map_one_of_isLeftRegular (fun _ _ ↦ (mul_left_cancel_iff_of_pos (v.pos one_ne_zero)).mp)
+
+end PosMulReflectLE
+
 section LinearOrderedRing
 
 variable {S : Type*} [Ring S] [LinearOrder S] [IsStrictOrderedRing S]
@@ -299,7 +319,7 @@ section trivial
 variable {R : Type*} [Semiring R] [DecidablePred fun x : R ↦ x = 0] [NoZeroDivisors R]
 variable {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S] [Nontrivial S]
 
-/-- The *trivial* absolute value takes the value `1` on all nonzero elements. -/
+/-- The _trivial_ absolute value takes the value `1` on all nonzero elements. -/
 protected
 def trivial : AbsoluteValue R S where
   toFun x := if x = 0 then 0 else 1
@@ -331,7 +351,7 @@ section OrderedSemiring
 
 variable {R : Type*} [Semiring R] {S : Type*} [Semiring S] [PartialOrder S] [IsOrderedRing S]
 
-/-- An absolute value on a semiring `R` without zero divisors is *nontrivial* if it takes
+/-- An absolute value on a semiring `R` without zero divisors is _nontrivial_ if it takes
 a value `≠ 1` on a nonzero element.
 
 This has the advantage over `v ≠ .trivial` that it does not require decidability
@@ -365,6 +385,20 @@ lemma not_isNontrivial_apply {v : AbsoluteValue R S} (hv : ¬ v.IsNontrivial) {x
 
 end OrderedSemiring
 
+section LinearOrderedSemiring
+
+variable [Semiring R] [Semiring S] [LinearOrder S] {v : AbsoluteValue R S}
+
+/-- A trivial absolute value is non-archimedean. -/
+lemma isNonarchimedean_of_not_isNontrivial (hv : ¬ v.IsNontrivial) : IsNonarchimedean v :=
+  fun a b ↦ by by_cases a = 0 <;> by_cases a + b = 0 <;> simp_all
+
+/-- An absolute value that is not non-archimedean is nontrivial. -/
+lemma IsNontrivial.of_not_isNonarchimedean (hv : ¬ IsNonarchimedean v) : v.IsNontrivial :=
+  not_imp_comm.mp isNonarchimedean_of_not_isNontrivial hv
+
+end LinearOrderedSemiring
+
 section LinearOrderedSemifield
 
 variable [Field R] [Semifield S] [LinearOrder S] [IsStrictOrderedRing S] [ExistsAddOfLE S]
@@ -391,7 +425,8 @@ end nontrivial
 
 end AbsoluteValue
 
-/-- A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
+/--
+A function `f` is an absolute value if it is nonnegative, zero only at 0, additive, and
 multiplicative.
 
 See also the type `AbsoluteValue` which represents a bundled version of absolute values.

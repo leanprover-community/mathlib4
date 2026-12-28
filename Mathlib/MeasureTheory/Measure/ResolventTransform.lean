@@ -13,7 +13,6 @@ public import Mathlib.MeasureTheory.Measure.Support
 
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-import Mathlib.Tactic.Positivity
 
 /-!
 # Resolvent Transform of a Measure

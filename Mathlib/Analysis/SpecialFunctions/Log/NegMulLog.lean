@@ -13,8 +13,9 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 # The functions `x ↦ x * log x` and `x ↦ - x * log x`
 
 The purpose of this file is to record basic analytic properties of
-- `x ↦ x * log x`, called `mul_log` in theorem statements
-- `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
+
+* `x ↦ x * log x`, called `mul_log` in theorem statements
+* `x ↦ - x * log x`, named `negMulLog`, which is notably used in the theory of Shannon entropy.
 
 ## Main definitions
 
@@ -58,7 +59,7 @@ lemma continuous_mul_log : Continuous fun x ↦ x * log x := by
     simp
 
 @[fun_prop]
-lemma Continuous.mul_log {α : Type*} [TopologicalSpace α] {f : α → ℝ} (hf : Continuous f) :
+lemma Continuous.mul_log {X : Type*} [TopologicalSpace X] {f : X → ℝ} (hf : Continuous f) :
     Continuous fun a ↦ f a * log (f a) := continuous_mul_log.comp hf
 
 lemma differentiableOn_mul_log : DifferentiableOn ℝ (fun x ↦ x * log x) {0}ᶜ :=

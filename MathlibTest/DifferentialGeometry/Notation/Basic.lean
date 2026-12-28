@@ -3,6 +3,9 @@ module
 public import Mathlib.Geometry.Manifold.Notation
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option pp.unicode.fun true
 
 open Bundle Filter Function Topology
@@ -413,7 +416,6 @@ info: MDifferentiableWithinAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSel
 /-- info: MDifferentiableOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E') f s : Prop -/
 #guard_msgs in
 #check MDiff[s] f
-
 
 -- Normed space to a field.
 variable {f : E → 𝕜} {s : Set E} {x : E}
@@ -1016,7 +1018,7 @@ info: ContMDiffWithinAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜
 
 end smoothness
 
-/-! Inferring the type of `x` for all ContMDiff/MDifferentiable{Within}At elaborators. -/
+/-! Inferring the type of `x` for all `ContMDiff`/`MDifferentiable{Within}At` elaborators. -/
 section
 
 variable {EM' : Type*} [NormedAddCommGroup EM']

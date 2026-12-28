@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2020 Kim Morrison. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel, Kim Morrison
+Authors: Julia Himmel, Kim Morrison
 -/
 module
 
@@ -23,7 +23,6 @@ and is 1-dimensional iff `X` and `Y` are isomorphic.
 -/
 
 @[expose] public section
-
 
 namespace CategoryTheory
 
@@ -101,7 +100,8 @@ variable [IsAlgClosed 𝕜] [Linear 𝕜 C]
 -- We prove this with the explicit `isIso_iff_nonzero` assumption,
 -- rather than just `[Simple X]`, as this form is useful for
 -- Müger's formulation of semisimplicity.
-/-- An auxiliary lemma for Schur's lemma.
+/--
+An auxiliary lemma for Schur's lemma.
 
 If `X ⟶ X` is finite dimensional, and every nonzero endomorphism is invertible,
 then `X ⟶ X` is 1-dimensional.

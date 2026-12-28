@@ -60,7 +60,8 @@ structure SelectInsertParams where
   deriving SelectInsertParamsClass, RpcEncodable
 
 open SelectInsertParamsClass Lean.SubExpr in
-/-- Helper function to create a widget allowing to select parts of the main goal
+/--
+Helper function to create a widget allowing to select parts of the main goal
 and then display a link that will insert some tactic call.
 
 The main argument is `mkCmdStr` which is a function creating the link text and the tactic call text.

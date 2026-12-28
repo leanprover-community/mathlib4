@@ -22,6 +22,7 @@ Yoneda lemma is also expressed as a natural isomorphism
 `yonedaLemma : yonedaPairing C ≅ yonedaEvaluation C`.
 
 ## References
+
 * [Stacks: Opposite Categories and the Yoneda Lemma](https://stacks.math.columbia.edu/tag/001L)
 -/
 
@@ -275,10 +276,12 @@ end Coyoneda
 
 namespace Functor
 
-/-- The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
+/--
+The data which expresses that a functor `F : Cᵒᵖ ⥤ Type v` is representable by `Y : C`.
 
 In the situation where `F` factors through a concrete category, it may be more convenient to use
-the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`. -/
+the API in the file `Mathlib/CategoryTheory/ConcreteCategory/Representable.lean`.
+-/
 structure RepresentableBy (F : Cᵒᵖ ⥤ Type v) (Y : C) where
   /-- the natural bijection `(X ⟶ Y) ≃ F.obj (op X)`. -/
   homEquiv {X : C} : (X ⟶ Y) ≃ F.obj (op X)

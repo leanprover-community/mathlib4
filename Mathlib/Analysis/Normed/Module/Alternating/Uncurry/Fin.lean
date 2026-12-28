@@ -173,13 +173,13 @@ theorem alternatizeUncurryFin_constOfIsEmptyLIE_comp (f : E →L[𝕜] F) :
 then evaluation of the twice uncurried `f` on a tuple of vectors `v`
 can be represented as a sum of
 
-$$
+$$`
 f(v_i, v_j; v_0, \dots, \hat{v_i}, \dots, \hat{v_j}, \dots, v_{n+1}) -
 f(v_j, v_i; v_0, \dots, \hat{v_i}, \dots, \hat{v_j}, \dots, v_{n+1})
-$$
+`
 
 over all `(i j : Fin (n + 2))`, `i < j`, taken with appropriate signs.
-Here $\hat{v_i}$ and $\hat{v_j}$ mean that these vectors are removed from the tuple.
+Here $`\hat{v_i}` and $`\hat{v_j}` mean that these vectors are removed from the tuple.
 
 We use pairs of `i j : Fin (n + 1)`, `i ≤ j`,
 to encode pairs `(i.castSucc : Fin (n + 2), j.succ : Fin (n + 2))`,

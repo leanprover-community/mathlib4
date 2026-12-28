@@ -22,8 +22,10 @@ basic facts about them.
   to a filtration `f` if at each point in time `i`, `u` restricted to `Set.Iic i × Ω` is strongly
   measurable with respect to the product `MeasurableSpace` structure where the σ-algebra used for
   `Ω` is `f i`.
+
 We also provide the following variants, which use `MeasureTheory.StronglyMeasurable` instead
 of `Measurable`:
+
 * `MeasureTheory.StronglyAdapted`
 * `MeasureTheory.IsStronglyProgressive`
 
@@ -51,10 +53,12 @@ section Adapted
 
 variable {β : ι → Type*} [∀ i, MeasurableSpace (β i)] {u v : (i : ι) → Ω → β i}
 
-/-- A sequence of functions `u` is adapted to a filtration `f` if for all `i`,
+/--
+A sequence of functions `u` is adapted to a filtration `f` if for all `i`,
 `u i` is `f i`-measurable.
 
-The definition known as `Adapted` before 2026-01-13 is now `StronglyAdapted`. -/
+The definition known as `Adapted` before 2026-01-13 is now `StronglyAdapted`.
+-/
 def Adapted (f : Filtration ι m) (u : (i : ι) → Ω → β i) : Prop :=
   ∀ i : ι, Measurable[f i] (u i)
 
@@ -124,7 +128,7 @@ protected theorem smul [∀ i, SMul ℝ (β i)] [∀ i, ContinuousConstSMul ℝ 
     StronglyAdapted f (c • u) := fun i => (hu i).const_smul c
 
 /-- The norm of a strongly adapted process is strongly adapted. -/
-protected lemma norm {β : ι → Type*} {u : (i : ι) → Ω → β i} [∀ i, SeminormedAddCommGroup (β i)]
+protected lemma norm {E : ι → Type*} {u : (i : ι) → Ω → E i} [∀ i, SeminormedAddCommGroup (E i)]
     (hu : StronglyAdapted f u) :
     StronglyAdapted f (fun t ω ↦ ‖u t ω‖) := fun t ↦ (hu t).norm
 
@@ -154,7 +158,7 @@ theorem stronglyAdapted_const' (f : Filtration ι m) (x : (i : ι) → β i) :
     StronglyAdapted f fun i _ ↦ x i :=
   fun _ ↦ stronglyMeasurable_const
 
-theorem stronglyAdapted_const {β : Type*} [TopologicalSpace β] (f : Filtration ι m) (x : β) :
+theorem stronglyAdapted_const {X : Type*} [TopologicalSpace X] (f : Filtration ι m) (x : X) :
     StronglyAdapted f fun _ _ ↦ x :=
   stronglyAdapted_const' _ _
 
@@ -315,7 +319,7 @@ protected theorem div' [Group β] [ContinuousDiv β] (hu : IsStronglyProgressive
   (hu i).div' (hv i)
 
 /-- The norm of a strongly progressive process is strongly progressive. -/
-protected lemma norm {β : Type*} {u : ι → Ω → β} [SeminormedAddCommGroup β]
+protected lemma norm {E : Type*} {u : ι → Ω → E} [SeminormedAddCommGroup E]
     (hu : IsStronglyProgressive f u) :
     IsStronglyProgressive f fun t ω ↦ ‖u t ω‖ := fun t ↦ (hu t).norm
 

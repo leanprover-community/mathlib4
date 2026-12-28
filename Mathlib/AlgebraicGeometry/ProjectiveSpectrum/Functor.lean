@@ -32,7 +32,7 @@ namespace ProjectiveSpectrum
 /-- The underlying function of `Proj ℬ ⟶ Proj 𝒜` on the level of points. -/
 @[simps] def comapFun (p : ProjectiveSpectrum ℬ) : ProjectiveSpectrum 𝒜 where
   asHomogeneousIdeal := p.asHomogeneousIdeal.comap f
-  isPrime := p.isPrime.comap f
+  isPrime := p.isPrime.comap (f : A →+* B)
   not_irrelevant_le le := p.not_irrelevant_le <| hf.trans <| map_le_of_le_comap _ le
 
 /-- The underlying continuous function of `Proj ℬ ⟶ Proj 𝒜` on the level of points. -/
@@ -133,8 +133,7 @@ set_option backward.isDefEq.respectTransparency.types false in
   ext x : 2
   obtain ⟨c, rfl⟩ := x.mk_surjective
   simp only [val_localRingHom, val_mk, RingHom.comp_apply]
-  simp only [GradedRingHom.toRingHom_eq_toRingHom, Localization.localRingHom_mk,
-    GradedRingHom.coe_toRingHom]
+  simp only [Localization.localRingHom_mk, GradedRingHom.coe_toRingHom]
   -- I sincerely apologise for your eyes.
   erw [stalkIso'_symm_mk]
   erw [PresheafedSpace.stalkMap_germ_apply]
@@ -179,6 +178,7 @@ theorem ι_comp_map (s : A) : (basicOpen ℬ (f s)).ι ≫ map f hf =
 
 /--
 The following square commutes:
+
 ```
 Proj ℬ      ⟶        Proj 𝒜
   ^                    ^
