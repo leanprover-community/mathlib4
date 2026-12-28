@@ -27,14 +27,6 @@ This file defines an instance of the continuous functional calculus for Hermitia
 * `Matrix.IsHermitian.instContinuousFunctionalCalculus` : Instance of the continuous functional
   calculus for a Hermitian matrix `A` over `𝕜`.
 
-* `Matrix.IsHermitian.instNonUnitalContinuousFunctionalCalculus` : Instance of the non-unital
-  continuous functional calculus for a Hermitian matrix over `𝕜`, without requiring
-  `[DecidableEq n]`.
-
-* `Matrix.IsHermitian.instNonUnitalContinuousFunctionalCalculusIsClosedEmbedding` : Instance of
-  the closed-embedding non-unital continuous functional calculus for a Hermitian matrix over `𝕜`,
-  without requiring `[DecidableEq n]`.
-
 ## Tags
 
 spectral theorem, diagonalization theorem, continuous functional calculus
