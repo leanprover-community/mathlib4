@@ -267,6 +267,9 @@ lemma mem_range_map_iff
       simp only [hm, ← Finsupp.notMem_support_iff] at hy
       exact hy z.prop
 
+lemma map_surjective {f : X → Y} (hf : f.Surjective) : Function.Surjective (map (R := R) f) :=
+  fun w ↦ (mem_range_map_iff f w).mpr (by simp [hf.range_eq])
+
 section
 
 variable {R' : Type*} [Ring R'] [PartialOrder R'] [IsStrictOrderedRing R']
