@@ -108,11 +108,11 @@ theorem ae_convolution_tendsto_right_of_locallyIntegrable
   -- By Lebesgue differentiation theorem, the average of `g` on a small ball converges
   -- almost everywhere to the value of `g` as the radius shrinks to zero.
   -- We will see that this set of points satisfies the desired conclusion.
-  filter_upwards [(Besicovitch.vitaliFamily μ).ae_tendsto_average_norm_sub hg] with x₀ h₀
+  filter_upwards [(VitaliFilterFamily.besicovitch μ).ae_tendsto_average_norm_sub hg] with x₀ h₀
   simp only [convolution_eq_swap, lsmul_apply]
   have hφ' : Tendsto (fun i ↦ (φ i).rOut) l (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.2 ⟨hφ, Eventually.of_forall (fun i ↦ (φ i).rOut_pos)⟩
-  have := (h₀.comp (Besicovitch.tendsto_filterAt μ x₀)).comp hφ'
+  have := (h₀.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x₀)).comp hφ'
   apply tendsto_integral_smul_of_tendsto_average_norm_sub (K ^ (Module.finrank ℝ G)) this
   · filter_upwards with i using
       hg.integrableOn_isCompact (isCompact_closedBall _ _)

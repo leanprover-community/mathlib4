@@ -1115,8 +1115,8 @@ almost surely to the Radon-Nikodym derivative. -/
 theorem ae_tendsto_rnDeriv (ρ μ : Measure β) [IsLocallyFiniteMeasure μ] [IsLocallyFiniteMeasure ρ] :
     ∀ᵐ x ∂μ,
       Tendsto (fun r => ρ (closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 (ρ.rnDeriv μ x)) := by
-  filter_upwards [VitaliFamily.ae_tendsto_rnDeriv (Besicovitch.vitaliFamily μ) ρ] with x hx
-  exact hx.comp (tendsto_filterAt μ x)
+  filter_upwards [(VitaliFilterFamily.besicovitch μ).ae_tendsto_rnDeriv ρ] with x hx
+  exact hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 /-- Given a measurable set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges when
 `r` tends to `0`, for almost every `x`. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`.
@@ -1128,10 +1128,10 @@ theorem ae_tendsto_measure_inter_div_of_measurableSet (μ : Measure β) [IsLocal
     ∀ᵐ x ∂μ,
       Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0)
         (𝓝 (s.indicator 1 x)) := by
-  filter_upwards [VitaliFamily.ae_tendsto_measure_inter_div_of_measurableSet
-      (Besicovitch.vitaliFamily μ) hs]
+  filter_upwards [
+    (VitaliFilterFamily.besicovitch μ).ae_tendsto_measure_inter_div_of_measurableSet hs]
   intro x hx
-  exact hx.comp (tendsto_filterAt μ x)
+  exact hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 /--
 Given an arbitrary set `s`, then `μ (s ∩ closedBall x r) / μ (closedBall x r)` converges
@@ -1144,7 +1144,7 @@ See also `IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div`.
 theorem ae_tendsto_measure_inter_div (μ : Measure β) [IsLocallyFiniteMeasure μ] (s : Set β) :
     ∀ᵐ x ∂μ.restrict s,
       Tendsto (fun r => μ (s ∩ closedBall x r) / μ (closedBall x r)) (𝓝[>] 0) (𝓝 1) := by
-  filter_upwards [VitaliFamily.ae_tendsto_measure_inter_div (Besicovitch.vitaliFamily μ) s] with x
-    hx using hx.comp (tendsto_filterAt μ x)
+  filter_upwards [(VitaliFilterFamily.besicovitch μ).ae_tendsto_measure_inter_div s] with x
+    hx using hx.comp (VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch μ x)
 
 end Besicovitch
