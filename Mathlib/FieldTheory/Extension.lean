@@ -262,7 +262,7 @@ theorem exists_algHom_adjoin_of_splits' :
     · ext x
       let y := e x
       refine Eq.trans congr($hφ y) ?_
-      congrm f $(AlgEquiv.symm_apply_apply ..)
+      simp [f', y]
   let : Algebra L L' := e.toRingHom.toAlgebra
   have : IsScalarTower L L' E := IsScalarTower.of_algebraMap_eq' rfl
   refine ⟨(hK s hs).1.tower_top, (hK s hs).1.minpoly_splits_tower_top' ?_⟩
