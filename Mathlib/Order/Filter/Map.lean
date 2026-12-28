@@ -48,6 +48,10 @@ theorem frequently_map {P : β → Prop} : (∃ᶠ b in map m f, P b) ↔ ∃ᶠ
 theorem eventuallyEq_map {f₁ f₂ : β → γ} : f₁ =ᶠ[map m f] f₂ ↔ f₁ ∘ m =ᶠ[f] f₂ ∘ m := .rfl
 
 @[simp]
+theorem eventuallyEqSet_map {s t : Set β} :
+    s =ᶠ[map m f] t ↔ m ⁻¹' s =ᶠ[f] m ⁻¹' t := Iff.rfl
+
+@[simp]
 theorem eventuallyLE_map [LE γ] {f₁ f₂ : β → γ} : f₁ ≤ᶠ[map m f] f₂ ↔ f₁ ∘ m ≤ᶠ[f] f₂ ∘ m := .rfl
 
 @[simp]

@@ -64,6 +64,11 @@ theorem MeasurableSet.eventuallyMeasurableSet (hs : MeasurableSet s) :
 theorem le_eventuallyMeasurableSpace : m ≤ eventuallyMeasurableSpace m l :=
   fun _ hs => hs.eventuallyMeasurableSet
 
+theorem eventuallyMeasurableSpace_anti {l' : Filter α} [CountableInterFilter l'] (hl : l' ≤ l) :
+    eventuallyMeasurableSpace m l ≤ eventuallyMeasurableSpace m l' := by
+  rintro _ ⟨t, ht, h⟩
+  exact ⟨t, ht, h.filter_mono hl⟩
+
 theorem eventuallyMeasurableSet_of_mem_filter (hs : s ∈ l) : EventuallyMeasurableSet m l s :=
   ⟨univ, MeasurableSet.univ, eventuallyEqSet_univ.mpr hs⟩
 
@@ -86,7 +91,7 @@ section EventuallyMeasurable
 
 open Function
 
-variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
+variable (m l) {β γ : Type*}
 
 /-- We say a function is `EventuallyMeasurable` with respect to a given
 σ-algebra `m` and σ-filter `l` if the preimage of any measurable set is equal to some
@@ -94,12 +99,21 @@ variable (m l) {β γ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
 Warning: This is not always the same as being equal to some `m`-measurable function modulo `l`.
 In general it is weaker. See `Measurable.eventuallyMeasurable_of_eventuallyEq`.
 _TODO_: Add lemmas about when these are equivalent. -/
-def EventuallyMeasurable (f : α → β) : Prop := @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
+def EventuallyMeasurable [MeasurableSpace β] (f : α → β) : Prop :=
+  @Measurable _ _ (eventuallyMeasurableSpace m l) _ f
 
-variable {m l} {f g : α → β} {h : β → γ}
+variable {m l} {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ}
+  {f g : α → β} {h : β → γ}
 
 theorem Measurable.eventuallyMeasurable (hf : Measurable f) : EventuallyMeasurable m l f :=
   hf.le le_eventuallyMeasurableSpace
+
+theorem EventuallyMeasurable.comp
+    (hh : EventuallyMeasurable mβ (l.map f) h) (hf : EventuallyMeasurable m l f) :
+    EventuallyMeasurable m l (h ∘ f) := by
+  intro s hs
+  obtain ⟨t, ht, hst⟩ := hh hs
+  exact EventuallyMeasurableSet.congr (hf ht) (eventuallyEqSet_map.mp hst)
 
 theorem Measurable.comp_eventuallyMeasurable (hh : Measurable h) (hf : EventuallyMeasurable m l f) :
     EventuallyMeasurable m l (h ∘ f) :=

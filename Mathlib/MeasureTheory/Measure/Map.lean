@@ -235,6 +235,11 @@ end Measure
 
 open Measure
 
+theorem NullMeasurable.eventuallyMeasurable_map {f : α → β} {g : β → γ}
+    (hg : NullMeasurable g (μ.map f)) (hf : AEMeasurable f μ) :
+    EventuallyMeasurable mβ ((ae μ).map f) g :=
+  Measurable.le (eventuallyMeasurableSpace_anti (tendsto_ae_map hf)) hg
+
 theorem mem_ae_map_iff {f : α → β} (hf : AEMeasurable f μ) {s : Set β} (hs : MeasurableSet s) :
     s ∈ ae (μ.map f) ↔ f ⁻¹' s ∈ ae μ := by
   simp only [mem_ae_iff, map_apply_of_aemeasurable hf hs.compl, preimage_compl]
