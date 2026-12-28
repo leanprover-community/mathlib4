@@ -433,7 +433,6 @@ theorem finite_rat_abs_goldenRatio_sub_lt_one_div_mul_den_sq_of_sqrt_five_lt {A 
   refine (Hurwitz.finite_setOf_den_le_abs_le ⌊1 / (A * (A - √5))⌋₊ 3).subset ?_
   rintro t ht
   have hA1 : 1 ≤ A := by nlinarith [Hurwitz.sq_sqrt_five, Real.sqrt_nonneg 5]
-  -- have hAA : 0 < A * (A - √5) := by positivity
   have hAq : 0 < A * t.den ^ 2 := by positivity
   have happrox : |t.den * φ - t.num| * t.den * A < 1 := by
     calc |t.den * φ - t.num| * t.den * A = |t.den * (φ - t)| * t.den * A :=
