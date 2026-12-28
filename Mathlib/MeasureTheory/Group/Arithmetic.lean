@@ -480,36 +480,34 @@ instance measurableSMul₂_of_mul (M : Type*) [Mul M] [MeasurableSpace M] [Measu
   ⟨measurable_mul⟩
 
 @[to_additive]
-instance SubmonoidClass.instMeasurableConstSMul {M α S : Type*} [MeasurableSpace α] [Monoid M]
-    [MulAction M α] [MeasurableConstSMul M α] [SetLike S M] (s : S) :
-    MeasurableConstSMul s α where
+instance SetLike.instMeasurableConstSMul {M α S : Type*} [MeasurableSpace α] [SMul M α]
+    [MeasurableConstSMul M α] [SetLike S M] (s : S) : MeasurableConstSMul s α where
   measurable_const_smul c := by simpa only using! measurable_const_smul (c : M)
 
 @[to_additive]
-instance SubmonoidClass.instMeasurableSMul {M α S : Type*} [MeasurableSpace M] [MeasurableSpace α]
-    [Monoid M] [MulAction M α] [MeasurableSMul M α] [SetLike S M] (s : S) :
-    MeasurableSMul s α where
+instance SetLike.instMeasurableSMul {M α S : Type*} [MeasurableSpace M] [MeasurableSpace α]
+    [SMul M α] [MeasurableSMul M α] [SetLike S M] (s : S) : MeasurableSMul s α where
   measurable_smul_const x := (measurable_smul_const (M := M) x).comp measurable_subtypeVal
 
-@[to_additive (attr := deprecated SubmonoidClass.instMeasurableConstSMul +typeChanged
+@[to_additive (attr := deprecated SetLike.instMeasurableConstSMul +typeChanged
   (since := "2026-11-11"))]
 theorem Submonoid.instMeasurableConstSMul {M α} [MeasurableSpace α] [Monoid M] [MulAction M α]
     [MeasurableConstSMul M α] (s : Submonoid M) : MeasurableConstSMul s α :=
   inferInstance
 
-@[to_additive (attr := deprecated SubmonoidClass.instMeasurableSMul +typeChanged
+@[to_additive (attr := deprecated SetLike.instMeasurableSMul +typeChanged
   (since := "2026-11-11"))]
 theorem Submonoid.instMeasurableSMul {M α} [MeasurableSpace M] [MeasurableSpace α] [Monoid M]
     [MulAction M α] [MeasurableSMul M α] (s : Submonoid M) : MeasurableSMul s α :=
   inferInstance
 
-@[to_additive (attr := deprecated SubmonoidClass.instMeasurableConstSMul +typeChanged
+@[to_additive (attr := deprecated SetLike.instMeasurableConstSMul +typeChanged
   (since := "2026-11-11"))]
 theorem Subgroup.instMeasurableConstSMul {G α} [MeasurableSpace α] [Group G] [MulAction G α]
     [MeasurableConstSMul G α] (s : Subgroup G) : MeasurableConstSMul s α :=
   inferInstance
 
-@[to_additive (attr := deprecated SubmonoidClass.instMeasurableSMul +typeChanged
+@[to_additive (attr := deprecated SetLike.instMeasurableSMul +typeChanged
   (since := "2026-11-11"))]
 theorem Subgroup.instMeasurableSMul {G α} [MeasurableSpace G] [MeasurableSpace α] [Group G]
     [MulAction G α] [MeasurableSMul G α] (s : Subgroup G) : MeasurableSMul s α :=
