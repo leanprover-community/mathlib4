@@ -193,7 +193,7 @@ theorem setIntegral_indicator (ht : MeasurableSet t) :
     ∫ x in s, t.indicator f x ∂μ = ∫ x in s ∩ t, f x ∂μ := by
   rw [integral_indicator ht, Measure.restrict_restrict ht, Set.inter_comm]
 
-/-- **Inclusion-exclusion principle** for the integral of a function over a union.
+/-- *Inclusion-exclusion principle* for the integral of a function over a union.
 
 The integral of a function `f` over the union of the `s i` over `i ∈ t` is the alternating sum of
 the integrals of `f` over the intersections of the `s i`. -/
@@ -239,7 +239,7 @@ theorem setIntegral_one_eq_measureReal {X : Type*} {m : MeasurableSpace X}
     {μ : Measure X} {s : Set X} :
     ∫ _ in s, (1 : ℝ) ∂μ = μ.real s := by simp
 
-/-- **Inclusion-exclusion principle** for the measure of a union of sets of finite measure.
+/-- *Inclusion-exclusion principle* for the measure of a union of sets of finite measure.
 
 The measure of the union of the `s i` over `i ∈ t` is the alternating sum of the measures of the
 intersections of the `s i`. -/
@@ -911,7 +911,7 @@ theorem integrableOn_iUnion_of_summable_integral_norm {f : X → E} {s : ι → 
   simp_rw [ENNReal.coe_nnreal_eq, NNReal.coe_mk, coe_nnNorm] at S''
   convert! ENNReal.ofReal_lt_top
 
-variable [TopologicalSpace X] [BorelSpace X] [T2Space X] [IsLocallyFiniteMeasure μ]
+variable [TopologicalSpace X] [OpensMeasurableSpace X] [T2Space X] [IsFiniteMeasureOnCompacts μ]
 
 /-- If `s` is a countable family of compact sets, `f` is a continuous function, and the sequence
 `‖f.restrict (s i)‖ * μ (s i)` is summable, then `f` is integrable on the union of the `s i`. -/
@@ -1123,7 +1123,7 @@ open Metric ContinuousLinearMap
   under mild assumptions on the topologies involved. -/
 theorem continuous_parametric_integral_of_continuous
     [FirstCountableTopology X] [LocallyCompactSpace X]
-    [SecondCountableTopologyEither Y E] [IsLocallyFiniteMeasure μ]
+    [SecondCountableTopologyEither Y E] [IsFiniteMeasureOnCompacts μ]
     {f : X → Y → E} (hf : Continuous f.uncurry) {s : Set Y} (hs : IsCompact s) :
     Continuous (∫ y in s, f · y ∂μ) := by
   rw [continuous_iff_continuousAt]
