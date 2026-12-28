@@ -15,12 +15,14 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 The Tate object `K(m)` is the one-dimensional mixed Hodge structure of weight `-2m` and Hodge
 type `(-m, -m)`. Its underlying `K`-vector space is `MixedHodge.Tate K m := K`, with
 complexification `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → ℝ`, its conjugation is
-`star` (`Module.BaseChange.conj_tate`).
+`star` (`Module.BaseChange.conjₛₗ_tate`).
 
 ## Main definitions
 
 * `MixedHodge.Tate K m`, `MixedHodge.TateC m` : the type synonyms, with `W_k = ⊤` iff `-2m ≤ k`
   and `F^p = ⊤` iff `p ≤ -m` (both `⊥` otherwise).
+* `MixedHodge.Tate.linearEquiv K m : K ≃ₗ[K] Tate K m`, `MixedHodge.TateC.linearEquiv m` :
+  the identifications with `K` and `ℂ`.
 * `IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _)` and
   `IsMixedHodge K (Tate K m) (TateC m)`.
 
@@ -28,12 +30,17 @@ complexification `MixedHodge.TateC m := ℂ` via `algebraMap K ℂ`. For `K → 
 
 * `WeightFiltration.W_tate`, `WeightFiltration.WC_tate`, `HodgeFiltration.F_tate`,
   `HodgeFiltration.Fbar_tate` : the filtrations.
-* `Module.BaseChange.ι_tate`, `Module.BaseChange.conj_tate` : the structure map and conjugation.
+* `Module.BaseChange.ι_tate`, `Module.BaseChange.conjₛₗ_tate` : the structure map and conjugation.
 
 ## Implementation notes
 
-`Tate K m` and `TateC m` are definitionally `K` and `ℂ`; the structure map is `algebraMap K ℂ`
-through these identifications.
+`Tate K m` and `TateC m` are definitionally `K` and `ℂ`. Lemmas are stated through the
+identifications `Tate.linearEquiv` and `TateC.linearEquiv`, so that `simp` never changes the
+carrier type.
+
+For `K = ℂ`, the two `Module ℂ (TateC m)` instances (the one for `ℂ` and the one coming from
+`Algebra K ℂ`) agree only up to unfolding instances, not reducibly. Complex mixed Hodge structures
+over `K = ℂ` are not the intended use.
 
 ## References
 
@@ -73,15 +80,23 @@ instance [Algebra K ℂ] : Module.BaseChange K (Tate K m) ℂ (TateC m) where
   toLinearMap := Algebra.linearMap K ℂ
   isBaseChange' := IsBaseChange.linearMap K ℂ
 
-instance : WeightFiltration K (Tate K m) :=
-  .ofMonotone (fun k ↦ if -2 * m ≤ k then ⊤ else ⊥) (monotone_ite_le_top_bot _)
-    ⟨-2 * m - 1, ite_eq_right (by omega)⟩ ⟨-2 * m, ite_eq_left le_rfl⟩
+/-- The identification of `K` with `Tate K m`. -/
+def linearEquiv : K ≃ₗ[K] Tate K m := .refl K K
 
+/-- The Tate weight filtration: `W_k = ⊤` if `-2m ≤ k`, and `⊥` otherwise. -/
+instance : WeightFiltration K (Tate K m) :=
+  have h := IsMixedHodgeTriple.tate (α := Submodule K (Tate K m)) m
+  .ofMonotone _ h.monotone_W h.exists_W_eq_bot h.exists_W_eq_top
+
+/-- The Tate Hodge filtration: `F^p = ⊤` if `p ≤ -m`, and `⊥` otherwise. -/
 instance : HodgeFiltration (TateC m) :=
-  .ofAntitone (fun p ↦ if p ≤ -m then ⊤ else ⊥) (antitone_ite_le_top_bot _)
-    ⟨-m, ite_eq_left le_rfl⟩ ⟨-m + 1, ite_eq_right (by omega)⟩
+  have h := IsMixedHodgeTriple.tate (α := Submodule ℂ (TateC m)) m
+  .ofAntitone _ h.antitone_F h.exists_F_eq_top h.exists_F_eq_bot
 
 end Tate
+
+/-- The identification of `ℂ` with `TateC m`. -/
+def TateC.linearEquiv (m : ℤ) : ℂ ≃ₗ[ℂ] TateC m := .refl ℂ ℂ
 
 end MixedHodge
 
@@ -91,14 +106,14 @@ section
 
 variable (K : Type*) [Field K] (m : ℤ)
 
-/-- The structure map of `TateC m` is `algebraMap K ℂ`. Not a `simp` lemma: `ι` is the `simp`
-normal form. -/
-theorem Module.BaseChange.ι_tate [Algebra K ℂ] (v : Tate K m) :
-    (ι K ℂ v : TateC m) = algebraMap K ℂ v := (rfl)
+/-- The structure map `Tate K m → TateC m` is `algebraMap K ℂ`. -/
+@[simp]
+theorem Module.BaseChange.ι_tate [Algebra K ℂ] (k : K) :
+    (ι K ℂ (Tate.linearEquiv K m k) : TateC m) = TateC.linearEquiv m (algebraMap K ℂ k) := (rfl)
 
 @[simp]
 theorem WeightFiltration.W_tate (k : ℤ) :
-    W K (Tate K m) k = if -2 * m ≤ k then ⊤ else ⊥ := (rfl)
+    W K (Tate K m) k = if -(2 * m) ≤ k then ⊤ else ⊥ := (rfl)
 
 @[simp]
 theorem HodgeFiltration.F_tate (p : ℤ) :
@@ -106,11 +121,12 @@ theorem HodgeFiltration.F_tate (p : ℤ) :
 
 @[simp]
 theorem WeightFiltration.WC_tate [Algebra K ℂ] (k : ℤ) :
-    WC K (Tate K m) (TateC m) k = if -2 * m ≤ k then ⊤ else ⊥ := by
+    WC K (Tate K m) (TateC m) k = if -(2 * m) ≤ k then ⊤ else ⊥ := by
   split_ifs with h
   · exact WC_eq_top (by simp only [W_tate, h, ↓reduceIte])
   · exact WC_eq_bot (by simp only [W_tate, h, ↓reduceIte])
 
+/-- The Tate object is a complex mixed Hodge structure, with opposite filtration `F`. -/
 instance MixedHodge.Tate.instIsComplexMixedHodge [Algebra K ℂ] :
     IsComplexMixedHodge K (Tate K m) (TateC m) (HodgeFiltration.F _) where
   triple := by
@@ -121,14 +137,14 @@ instance MixedHodge.Tate.instIsComplexMixedHodge [Algebra K ℂ] :
 
 variable [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ]
 
-/-- The complex conjugation of the complexification `TateC m` of `Tate K m` is `star`. Not a
-`simp` lemma, as the right-hand side is a term of `ℂ` rather than of `TateC m`. -/
-theorem Module.BaseChange.conj_tate (x : TateC m) :
-    conj K (Tate K m) x = (star (x : ℂ) : ℂ) := by
-  have : (conj K (Tate K m) (VC := TateC m)).toLinearMap =
+/-- The complex conjugation of the complexification `TateC m` of `Tate K m` is `star`. -/
+@[simp]
+theorem Module.BaseChange.conjₛₗ_tate (z : ℂ) :
+    conjₛₗ K (Tate K m) (TateC.linearEquiv m z) = TateC.linearEquiv m (star z) := by
+  have : (conjₛₗ K (Tate K m) (VC := TateC m)).toLinearMap =
       ((starLinearEquiv ℂ (A := ℂ)).toLinearMap : TateC m →ₛₗ[starRingEnd ℂ] TateC m) :=
-    (conj_unique (K := K) (V := Tate K m) _ fun v ↦ Complex.conj_algebraMap (K := K) v).symm
-  exact congr($this x)
+    (conjₛₗ_unique (K := K) (V := Tate K m) _ fun v ↦ Complex.conj_algebraMap (K := K) v).symm
+  exact congr($this z)
 
 @[simp]
 theorem HodgeFiltration.Fbar_tate (p : ℤ) :
@@ -138,6 +154,7 @@ theorem HodgeFiltration.Fbar_tate (p : ℤ) :
   · rw [Submodule.map_top, LinearEquiv.range]
   · rw [Submodule.map_bot]
 
+/-- The Tate object is a mixed Hodge structure. -/
 instance MixedHodge.Tate.instIsMixedHodge : IsMixedHodge K (Tate K m) (TateC m) := by
   rw [isMixedHodge_iff_isComplexMixedHodge,
     show HodgeFiltration.Fbar K (Tate K m) (TateC m) = HodgeFiltration.F (TateC m) from

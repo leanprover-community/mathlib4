@@ -923,8 +923,16 @@ instance tensorProduct : BaseChange A M B (B ⊗[A] M) where
   toLinearMap := TensorProduct.mk A B M 1
   isBaseChange' := TensorProduct.isBaseChange A M B
 
-/-- Not a `simp` lemma: `ι` is the `simp` normal form, so that lemmas about `ι` apply. -/
+/-- The structure map of `B ⊗[A] M` is `m ↦ 1 ⊗ₜ m`. Not a `simp` lemma: `ι` is the `simp`
+normal form, so that lemmas about `ι` apply. -/
 theorem ι_tensorProduct (m : M) : ι A B (M' := B ⊗[A] M) m = 1 ⊗ₜ m := rfl
+
+/-- For the base change `B ⊗[A] M`, the `B`-span of the image of a submodule `p` is
+`Submodule.baseChange B p`. -/
+theorem span_image_ι_tensorProduct (p : Submodule A M) :
+    Submodule.span B (ι A B (M' := B ⊗[A] M) '' (p : Set M)) = p.baseChange B := by
+  rw [Submodule.baseChange_eq_span]
+  rfl
 
 variable (A M B M') in
 /-- The image of `M` spans its base change `M'`. -/

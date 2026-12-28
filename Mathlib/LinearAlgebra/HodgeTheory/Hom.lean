@@ -30,6 +30,12 @@ The complexified map `toComplex` is determined by `toLinearMap`
 (`MixedHodgeHom.toComplex_eq_lift`, `MixedHodgeHom.toLinearMap_injective`), but is stored so that
 concrete constructions can provide a definitionally convenient complexification; use
 `MixedHodgeHom.copy` to replace it by a propositionally equal map.
+
+## References
+
+The compatibility lemmas `MixedHodgeHom.map_WC_le` and `MixedHodgeHom.map_Fbar_le` follow the
+morphisms of the Tau Ceti project (`TauCeti/Geometry/Hodge/Mixed/Morphism.lean`), where the
+latter is `map_conjF_le`.
 -/
 
 public section
@@ -101,6 +107,8 @@ instance : LinearMapClass (MixedHodgeHom K V VC V' VC') K V V' where
 
 @[simp]
 theorem coe_toLinearMap (f : MixedHodgeHom K V VC V' VC') : ⇑f.toLinearMap = f := rfl
+
+theorem toLinearMap_eq_coe (f : MixedHodgeHom K V VC V' VC') : f.toLinearMap = f := rfl
 
 @[simp]
 theorem coe_mk (f : V →ₗ[K] V') (g : VC →ₗ[ℂ] VC') (hg hW hF) :

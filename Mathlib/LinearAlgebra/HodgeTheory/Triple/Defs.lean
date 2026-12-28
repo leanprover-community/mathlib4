@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.Submodule.Map
 public import Mathlib.Algebra.Order.Ring.Int
-public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Order.ModularLattice.OppModulo
 
 /-!
@@ -19,7 +18,7 @@ $\mathrm{gr}^W_k = W_k / W_{k-1}$ the filtrations induced by `F` and `F''` are `
 images of $F^p \cap W_k$ and $F''^{k+1-p} \cap W_k$ are complementary. For a mixed Hodge
 structure over a field `K → ℝ`, `F''` is the complex conjugate of `F`.
 
-This file states these axioms for three plain functions `W F F'' : ℤ → α` with values in a
+This file states these axioms for three plain functions `WC F F'' : ℤ → α` with values in a
 bounded lattice, the typical case being `α = Submodule ℂ VC`. Theorems about mixed Hodge
 structures that only depend on the three filtrations are proved at this level and shared by
 the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
@@ -28,7 +27,7 @@ the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
 
 * `IsMixedHodgeTriple WC F F''` : the axioms of a complex mixed Hodge structure.
 * `deligneI WC F F'' p q` : Deligne's subspace $I^{p,q}$.
-* `IsTripleHom WC F F'' WC' F' F''' f` : a `ℂ`-linear map respecting all three filtrations.
+* `IsTripleHom WC F F'' WC' G G'' f` : a linear map respecting all three filtrations.
 
 ## Main statements
 
@@ -42,23 +41,12 @@ the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
 * [C. Peters, J. Steenbrink, *Mixed Hodge Structures*, Chapter 3][peters_steenbrink2008]
 
 The formalization follows the earlier formalization of mixed Hodge structures in the Tau Ceti
-project (`TauCeti.Hodge.MixedHodgeStructure`); in particular the formula for `deligneI` is
-its `deligneSplitting`.
+project (`TauCeti.Hodge.MixedHodgeStructure`, in `TauCeti/Geometry/Hodge/Mixed/Basic.lean`, commit
+`ee9a02b7`); in particular the formula for `deligneI` is its `deligneSplitting`
+(`TauCeti/Geometry/Hodge/Mixed/DeligneSplitting.lean`).
 -/
 
 public section
-
-/-- If a monotone `ℤ`-indexed family satisfies `f k₀ = ⊥` and `f k₁ = ⊤`, and `X` satisfies
-`X ≤ f k → X ≤ f (k - 1)` for all `k ≤ k₁`, then `X = ⊥`. -/
-private theorem Monotone.eq_bot_of_le_sub_one {α : Type*} [PartialOrder α] [BoundedOrder α]
-    {f : ℤ → α} (hf : Monotone f) {k₀ k₁ : ℤ} (hk₀ : f k₀ = ⊥) (hk₁ : f k₁ = ⊤) {X : α}
-    (step : ∀ k ≤ k₁, X ≤ f k → X ≤ f (k - 1)) : X = ⊥ := by
-  have key (k : ℤ) : k ≤ k₁ → X ≤ f k := by
-    induction k using Int.inductionOn' (b := k₁) with
-    | zero => simp [hk₁]
-    | succ k hk _ => omega
-    | pred k hk ih => exact fun _ ↦ step k hk (ih hk)
-  exact le_bot_iff.1 (hk₀ ▸ (key _ (min_le_right k₀ k₁)).trans (hf (min_le_left _ _)))
 
 /-! ### Mixed Hodge triples -/
 
@@ -114,11 +102,20 @@ theorem exists_F_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F p = ⊥ := 
   obtain ⟨q, hq⟩ := h.exists_F''_eq_top
   -- Below `k₁`, the opposite filtration is `⊤` at the index paired with `k₁ + 1 - q`, so
   -- `F (k₁ + 1 - q)` drops one weight step at a time.
-  refine ⟨k₁ + 1 - q, h.monotone_W.eq_bot_of_le_sub_one hk₀ hk₁ fun k hk hX ↦ ?_⟩
-  have hopp := h.gr_opposed k (k₁ + 1 - q)
-  have hT : F'' (k + 1 - (k₁ + 1 - q)) = ⊤ := top_unique (hq ▸ h.antitone_F'' (by omega))
-  rw [inf_eq_left.2 hX, hT, top_inf_eq] at hopp
-  exact hopp.le_of_right_top
+  set X := F (k₁ + 1 - q)
+  have step (k : ℤ) (hk : k ≤ k₁) (hX : X ≤ WC k) : X ≤ WC (k - 1) := by
+    have hopp := h.gr_opposed k (k₁ + 1 - q)
+    have hT : F'' (k + 1 - (k₁ + 1 - q)) = ⊤ := top_unique (hq ▸ h.antitone_F'' (by omega))
+    rw [inf_eq_left.2 hX, hT, top_inf_eq] at hopp
+    exact hopp.le_of_right_top
+  -- By downward induction from `k₁`, `X ≤ WC k` for all `k ≤ k₁`; in particular `X ≤ WC k₀ = ⊥`.
+  have key (k : ℤ) : k ≤ k₁ → X ≤ WC k := by
+    induction k using Int.inductionOn' (b := k₁) with
+    | zero => simp [hk₁]
+    | succ k hk _ => omega
+    | pred k hk ih => exact fun _ ↦ step k hk (ih hk)
+  exact ⟨k₁ + 1 - q, le_bot_iff.1 (hk₀ ▸ (key _ (min_le_right k₀ k₁)).trans
+    (h.monotone_W (min_le_left _ _)))⟩
 
 /-- The opposite filtration of a mixed Hodge triple is separated. -/
 theorem exists_F''_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F'' p = ⊥ :=
@@ -146,16 +143,16 @@ theorem deligneI_def {α : Type*} [CompleteLattice α] (WC F F'' : ℤ → α) (
 
 /-! ### Morphisms of triples -/
 
-/-- A **morphism of triples**: a `ℂ`-linear map `f : VC →ₗ[ℂ] VC'` that respects the three
-filtrations. -/
-structure IsTripleHom {VC VC' : Type*} [AddCommGroup VC] [Module ℂ VC] [AddCommGroup VC']
-    [Module ℂ VC'] (WC F F'' : ℤ → Submodule ℂ VC) (WC' F' F''' : ℤ → Submodule ℂ VC')
-    (f : VC →ₗ[ℂ] VC') : Prop where
+/-- A **morphism of triples**: a linear map `f : VC →ₗ[R] VC'` that respects the three
+filtrations. The typical case is `R = ℂ`. -/
+structure IsTripleHom {R VC VC' : Type*} [Semiring R] [AddCommMonoid VC] [Module R VC]
+    [AddCommMonoid VC'] [Module R VC'] (WC F F'' : ℤ → Submodule R VC)
+    (WC' G G'' : ℤ → Submodule R VC') (f : VC →ₗ[R] VC') : Prop where
   /-- `f` respects the weight filtrations. -/
   map_W_le (k : ℤ) : (WC k).map f ≤ WC' k
   /-- `f` respects the Hodge filtrations. -/
-  map_F_le (p : ℤ) : (F p).map f ≤ F' p
+  map_F_le (p : ℤ) : (F p).map f ≤ G p
   /-- `f` respects the opposite filtrations. -/
-  map_F''_le (p : ℤ) : (F'' p).map f ≤ F''' p
+  map_F''_le (p : ℤ) : (F'' p).map f ≤ G'' p
 
 end

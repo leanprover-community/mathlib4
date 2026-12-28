@@ -5375,6 +5375,7 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Hom
 public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Defs
+public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Dual
 public import Mathlib.LinearAlgebra.InvariantBasisNumber
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.JordanChevalley

@@ -14,7 +14,7 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 
 Let `K` be a commutative semiring with `K → ℝ → ℂ`, and let `VC` be a base change of the
 `K`-module `V` to `ℂ` (`[Module.BaseChange K V ℂ VC]`). The complex conjugation
-`Module.BaseChange.conj K V : VC ≃ₛₗ[starRingEnd ℂ] VC` is the unique conjugate-linear map
+`Module.BaseChange.conjₛₗ K V : VC ≃ₛₗ[starRingEnd ℂ] VC` is the unique conjugate-linear map
 fixing the image of `V`: the base change of `starRingEnd ℂ`.
 
 The conjugation depends on the `K`-form `V`, not only on `VC`: this is why it is not a `Star`
@@ -23,14 +23,17 @@ instance on `VC`. It is specific to `ℂ`; for a general ring endomorphism `σ` 
 
 ## Main definitions
 
-* `Module.BaseChange.conj K V` : complex conjugation of `VC` fixing `V`.
+* `Module.BaseChange.conjₛₗ K V` : complex conjugation of `VC` fixing `V`.
 
 ## Main statements
 
-* `Module.BaseChange.conj_unique` : the conjugation is the unique semilinear map fixing `V`.
-* `Module.BaseChange.conj_conj` : the conjugation is an involution.
-* `Module.BaseChange.map_conj` : the base change of a `K`-linear map commutes with conjugation.
-* `Module.BaseChange.conj_prod` : conjugation on a product is componentwise.
+* `Module.BaseChange.conjₛₗ_unique` : the conjugation is the unique semilinear map fixing `V`.
+* `Module.BaseChange.conjₛₗ_conjₛₗ` : the conjugation is an involution.
+* `Module.BaseChange.map_conjₛₗ` : the base change of a `K`-linear map commutes with conjugation.
+## References
+
+This follows `TauCeti.Hodge.latticeConj` and its lemmas in the Tau Ceti project
+(`TauCeti/Geometry/Hodge/Conjugation.lean`, commit `ee9a02b7`).
 -/
 
 public section
@@ -43,8 +46,8 @@ variable (K V : Type*) {VC : Type*} [CommSemiring K] [Algebra K ℝ] [Algebra K 
 
 /-- Complex conjugation on a base change `VC` of `V` to `ℂ`: the base change of `starRingEnd ℂ`
 (`IsBaseChange.semilinearMap`), i.e. the unique conjugate-linear map fixing the image of `V`
-(`Module.BaseChange.conj_unique`). It is an involution (`Module.BaseChange.conj_conj`). -/
-noncomputable def conj : VC ≃ₛₗ[starRingEnd ℂ] VC :=
+(`Module.BaseChange.conjₛₗ_unique`). It is an involution (`Module.BaseChange.conjₛₗ_conjₛₗ`). -/
+noncomputable def conjₛₗ : VC ≃ₛₗ[starRingEnd ℂ] VC :=
   .ofInvolutive ((isBaseChange K V ℂ VC).semilinearMap Complex.conj_algebraMap) fun x ↦ by
     induction x using (isBaseChange K V ℂ VC).inductionOn with
     | tmul v => simp
@@ -53,40 +56,34 @@ noncomputable def conj : VC ≃ₛₗ[starRingEnd ℂ] VC :=
 
 variable {K V}
 
-theorem conj_apply (x : VC) :
-    conj K V x = (isBaseChange K V ℂ VC).semilinearMap Complex.conj_algebraMap x := (rfl)
+theorem conjₛₗ_apply (x : VC) :
+    conjₛₗ K V x = (isBaseChange K V ℂ VC).semilinearMap Complex.conj_algebraMap x := (rfl)
 
 @[simp]
-theorem conj_ι (v : V) : conj K V (ι K ℂ v : VC) = ι K ℂ v := by
-  simp [conj_apply]
+theorem conjₛₗ_ι (v : V) : conjₛₗ K V (ι K ℂ v : VC) = ι K ℂ v := by
+  simp [conjₛₗ_apply]
 
 /-- Conjugation is the unique semilinear map fixing the image of `V`. -/
-theorem conj_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v) :
-    σ = (conj K V).toLinearMap :=
+theorem conjₛₗ_unique (σ : VC →ₛₗ[starRingEnd ℂ] VC) (hσ : ∀ v : V, σ (ι K ℂ v) = ι K ℂ v) :
+    σ = (conjₛₗ K V).toLinearMap :=
   (isBaseChange K V ℂ VC).semilinearMap_unique _ σ hσ
 
 @[simp]
-theorem conj_conj (x : VC) : conj K V (conj K V x) = x :=
-  (conj K V).apply_symm_apply x
+theorem conjₛₗ_conjₛₗ (x : VC) : conjₛₗ K V (conjₛₗ K V x) = x :=
+  (conjₛₗ K V).apply_symm_apply x
 
 @[simp]
-theorem conj_symm_apply (x : VC) : (conj K V).symm x = conj K V x := by
-  rw [LinearEquiv.symm_apply_eq, conj_conj]
+theorem conjₛₗ_symm_apply (x : VC) : (conjₛₗ K V).symm x = conjₛₗ K V x := by
+  rw [LinearEquiv.symm_apply_eq, conjₛₗ_conjₛₗ]
 
 variable {V' VC' : Type*} [AddCommMonoid V'] [Module K V'] [AddCommMonoid VC'] [Module K VC']
   [Module ℂ VC'] [IsScalarTower K ℂ VC'] [BaseChange K V' ℂ VC']
 
 /-- A `ℂ`-linear map compatible with `ι` commutes with complex conjugation. -/
-theorem map_conj {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
+theorem map_conjₛₗ {f : V →ₗ[K] V'} {g : VC →ₗ[ℂ] VC'}
     (hg : ∀ v : V, g (ι K ℂ v) = ι K ℂ (f v)) (x : VC) :
-    g (conj K V x) = conj K V' (g x) :=
+    g (conjₛₗ K V x) = conjₛₗ K V' (g x) :=
   (isBaseChange K V ℂ VC).map_semilinearMap _ (isBaseChange K V' ℂ VC') hg x
-
-/-- Conjugation on a product is componentwise. -/
-@[simp]
-theorem conj_prod (x : VC × VC') :
-    conj K (V × V') x = (conj K V x.1, conj K V' x.2) :=
-  (isBaseChange K V ℂ VC).semilinearMap_prodMap _ (isBaseChange K V' ℂ VC') x
 
 end Module.BaseChange
 

@@ -328,11 +328,8 @@ common point. -/
 at a common point. -/]
 theorem Antitone.exists_eq_top_and_eq_top {γ : Type*} [IsCodirectedOrder α] [PartialOrder β]
     [OrderTop β] [PartialOrder γ] [OrderTop γ] {f : α → β} {g : α → γ} (hf : Antitone f)
-    (hg : Antitone g) (h : ∃ a, f a = ⊤) (h' : ∃ a, g a = ⊤) : ∃ a, f a = ⊤ ∧ g a = ⊤ := by
-  obtain ⟨a, ha⟩ := h
-  obtain ⟨b, hb⟩ := h'
-  obtain ⟨c, hca, hcb⟩ := exists_le_le a b
-  exact ⟨c, top_le_iff.1 (ha ▸ hf hca), top_le_iff.1 (hb ▸ hg hcb)⟩
+    (hg : Antitone g) (h : ∃ a, f a = ⊤) (h' : ∃ a, g a = ⊤) : ∃ a, f a = ⊤ ∧ g a = ⊤ :=
+  Monotone.exists_eq_top_and_eq_top (α := αᵒᵈ) hf.dual_left hg.dual_left h h'
 
 end Preorder
 

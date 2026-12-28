@@ -13,7 +13,7 @@ public import Mathlib.LinearAlgebra.HodgeTheory.Complex.Defs
 A mixed Hodge structure over a field `K → ℝ` (typically `ℚ` or `ℝ`) is a `K`-vector space `V` with
 an increasing weight filtration `W`, together with a decreasing Hodge filtration `F` on its
 complexification `VC`, such that `F` and its complex conjugate are `k`-opposed on each graded
-piece $\mathrm{gr}^W_k$.
+piece $\mathrm{gr}^{W_ℂ}_k$ of the complexified weight filtration.
 
 ## Main definitions
 
@@ -67,6 +67,8 @@ variable {K V VC V' VC' : Type*} [Field K] [Algebra K ℝ] [Algebra K ℂ] [IsSc
   [IsScalarTower K ℂ VC'] [Module.BaseChange K V' ℂ VC'] [WeightFiltration K V']
   [HodgeFiltration VC']
 
+/-- A mixed Hodge structure is the same as a complex mixed Hodge structure whose opposite
+filtration is the conjugate Hodge filtration $\bar F$. -/
 theorem isMixedHodge_iff_isComplexMixedHodge :
     IsMixedHodge K V VC ↔ IsComplexMixedHodge K V VC (HodgeFiltration.Fbar K V VC) :=
   ⟨fun h ↦ ⟨h.triple⟩, fun h ↦ ⟨h.triple⟩⟩

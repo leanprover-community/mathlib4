@@ -6,7 +6,6 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.RingTheory.IsTensorProduct
-public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 /-!
 # Base change of ring endomorphisms
@@ -25,7 +24,14 @@ complexification.
 
 * `IsBaseChange.semilinearMap_unique` : it is the unique `σ`-semilinear map fixing `f`.
 * `IsBaseChange.map_semilinearMap` : it commutes with base changes of linear maps.
-* `IsBaseChange.semilinearMap_prodMap` : on products it is componentwise.
+
+On products it is componentwise: see `IsBaseChange.semilinearMap_prodMap` in
+`Mathlib.RingTheory.TensorProduct.IsBaseChangePi`.
+## References
+
+For `σ` complex conjugation, this construction and its API (uniqueness, compatibility with maps
+and products) follow `TauCeti.Hodge.latticeConj` in the Tau Ceti project
+(`TauCeti/Geometry/Hodge/Conjugation.lean`, commit `ee9a02b7`).
 -/
 
 public section
@@ -75,17 +81,6 @@ theorem map_semilinearMap {φ : M →ₗ[A] M'} {g : N →ₗ[B] N'} (hg : ∀ m
     (x : N) : g (h.semilinearMap hσ x) = h'.semilinearMap hσ (g x) := by
   induction x using h.inductionOn with
   | tmul m => simp [hg]
-  | smul b x ih => simp [map_smulₛₗ, ih]
-  | add x y hx hy => simp [hx, hy]
-
-/-- The base change of `σ` on a product is componentwise. -/
-@[simp]
-theorem semilinearMap_prodMap (x : N × N') :
-    (prodMap f f' h h').semilinearMap hσ x = (h.semilinearMap hσ x.1, h'.semilinearMap hσ x.2) := by
-  induction x using (prodMap f f' h h').inductionOn with
-  | tmul m =>
-    rw [semilinearMap_eq]
-    simp only [LinearMap.prodMap_apply, semilinearMap_eq]
   | smul b x ih => simp [map_smulₛₗ, ih]
   | add x y hx hy => simp [hx, hy]
 

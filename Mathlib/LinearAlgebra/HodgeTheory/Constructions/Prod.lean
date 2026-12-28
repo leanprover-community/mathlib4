@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.HodgeTheory.Real.Defs
 public import Mathlib.LinearAlgebra.HodgeTheory.Triple.Constructions
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 /-!
 # Products of mixed Hodge structures
@@ -20,6 +21,8 @@ The product `V × V'` of two mixed Hodge structures, with complexification `VC �
 * `IsMixedHodge.prod` : the product of mixed Hodge structures.
 
 ## Main statements
+
+* `Module.BaseChange.conjₛₗ_prod` : complex conjugation on a product is componentwise.
 
 * `IsComplexMixedHodge.prod` : the product of complex mixed Hodge structures, with opposite
   filtration `fun p ↦ (F'' p).prod (G'' p)`. This is a theorem rather than an instance, because
@@ -106,7 +109,15 @@ section Real
 
 variable [Algebra K ℝ] [Algebra K ℂ] [IsScalarTower K ℝ ℂ] [IsScalarTower K ℂ VC]
   [IsScalarTower K ℂ VC'] [Module.BaseChange K V ℂ VC] [Module.BaseChange K V' ℂ VC']
-  [HodgeFiltration VC] [HodgeFiltration VC']
+
+/-- Complex conjugation on a product is componentwise. -/
+@[simp]
+theorem Module.BaseChange.conjₛₗ_prod (x : VC × VC') :
+    conjₛₗ K (V × V') x = (conjₛₗ K V x.1, conjₛₗ K V' x.2) := by
+  simp only [conjₛₗ_apply]
+  exact (isBaseChange K V ℂ VC).semilinearMap_prodMap _ (isBaseChange K V' ℂ VC') x
+
+variable [HodgeFiltration VC] [HodgeFiltration VC']
 
 @[simp]
 theorem HodgeFiltration.Fbar_prod (p : ℤ) :
@@ -115,6 +126,7 @@ theorem HodgeFiltration.Fbar_prod (p : ℤ) :
 
 variable [WeightFiltration K V] [WeightFiltration K V']
 
+/-- The product of two mixed Hodge structures is a mixed Hodge structure. -/
 instance IsMixedHodge.prod [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'] :
     IsMixedHodge K (V × V') (VC × VC') := by
   rw [isMixedHodge_iff_isComplexMixedHodge,

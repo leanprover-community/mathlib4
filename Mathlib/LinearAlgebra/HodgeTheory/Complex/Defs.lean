@@ -22,12 +22,17 @@ these are the mixed Hodge structures of `IsMixedHodge`.
 
 * `IsComplexMixedHodge K V VC F''` : the triple $(W_ℂ, F, F'')$ satisfies the axioms.
 * `ComplexMixedHodgeHom K V VC V' VC' F'' G''` : morphisms, which in addition to the conditions
-  of `MixedHodgeHom` respect the opposite filtrations.
+  of `MixedHodgeHom` respect the opposite filtrations, with `mk'`, `copy`, `id` and `comp`.
 
 ## Implementation notes
 
 No finiteness hypothesis is imposed on `V`. Mixed Hodge structures in the literature are finite
-dimensional; results that need this (for instance about duals) assume `FiniteDimensional`.
+dimensional. The dual triple `IsMixedHodgeTriple.dual` needs no finiteness, but the dual of a mixed
+Hodge structure will: `Module.Dual ℂ VC` is a complexification of `Module.Dual K V` only in finite
+dimension.
+
+The coefficient field `K` is assumed to be a `Field` throughout, as in the literature, although
+the definitions of the filtrations and of their morphisms only use its semiring structure.
 
 ## References
 
@@ -110,6 +115,9 @@ instance : LinearMapClass (ComplexMixedHodgeHom K V VC V' VC' F'' G'') K V V' wh
 theorem coe_toMixedHodgeHom (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
     ⇑f.toMixedHodgeHom = f := rfl
 
+theorem toLinearMap_eq_coe (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
+    f.toLinearMap = f := rfl
+
 @[simp]
 theorem coe_mk (f : MixedHodgeHom K V VC V' VC') (h) :
     ⇑(⟨f, h⟩ : ComplexMixedHodgeHom K V VC V' VC' F'' G'') = f := rfl
@@ -145,6 +153,30 @@ theorem coe_mk' (f : V →ₗ[K] V') (hW hF hF'') :
     ⇑(mk' (F'' := F'') (G'' := G'') f hW hF hF'') = f :=
   MixedHodgeHom.coe_mk' f hW hF
 
+/-- Replace the underlying maps by propositionally equal ones. -/
+def copy (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') (f' : V →ₗ[K] V')
+    (hf' : f' = f.toLinearMap) (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) :
+    ComplexMixedHodgeHom K V VC V' VC' F'' G'' where
+  toMixedHodgeHom := f.toMixedHodgeHom.copy f' hf' g' hg'
+  map_F''_le p := by rw [MixedHodgeHom.toComplex_copy, hg']; exact f.map_F''_le p
+
+@[simp]
+theorem coe_copy (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') (f' : V →ₗ[K] V')
+    (hf' : f' = f.toLinearMap) (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) :
+    ⇑(f.copy f' hf' g' hg') = f' :=
+  MixedHodgeHom.coe_copy _ _ _ _ _
+
+@[simp]
+theorem toComplex_copy (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') (f' : V →ₗ[K] V')
+    (hf' : f' = f.toLinearMap) (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) :
+    (f.copy f' hf' g' hg').toComplex = g' :=
+  MixedHodgeHom.toComplex_copy _ _ _ _ _
+
+theorem copy_eq (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') (f' : V →ₗ[K] V')
+    (hf' : f' = f.toLinearMap) (g' : VC →ₗ[ℂ] VC') (hg' : g' = f.toComplex) :
+    f.copy f' hf' g' hg' = f :=
+  toMixedHodgeHom_injective (MixedHodgeHom.copy_eq _ _ _ _ _)
+
 variable (K V VC F'') in
 /-- The identity morphism. -/
 def id : ComplexMixedHodgeHom K V VC V VC F'' F'' where
@@ -156,6 +188,8 @@ theorem toMixedHodgeHom_id : (id K V VC F'').toMixedHodgeHom = .id K V VC := (rf
 
 @[simp]
 theorem coe_id : ⇑(id K V VC F'') = _root_.id := MixedHodgeHom.coe_id
+
+theorem id_apply (v : V) : id K V VC F'' v = v := MixedHodgeHom.id_apply v
 
 /-- Composition of morphisms. -/
 def comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
@@ -170,6 +204,10 @@ def comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
 theorem coe_comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
     (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') : ⇑(g.comp f) = g ∘ f :=
   MixedHodgeHom.coe_comp _ _
+
+theorem comp_apply (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')
+    (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') (v : V) : g.comp f v = g (f v) :=
+  MixedHodgeHom.comp_apply _ _ v
 
 @[simp]
 theorem toMixedHodgeHom_comp (g : ComplexMixedHodgeHom K V' VC' V'' VC'' G'' H'')

@@ -7,6 +7,7 @@ module
 
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeSemilinear
 
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 
@@ -20,6 +21,8 @@ This file proves that several constructions in linear algebra
 commute with base change, as expressed by `IsBaseChange`.
 
 * `IsBaseChange.prodMap`, `IsBaseChange.pi`: binary and finite products.
+* `IsBaseChange.semilinearMap_prodMap`: the base change of a ring endomorphism is componentwise on
+  binary products.
 * `Module.BaseChange.prod`: the chosen base change of a product is the product of the chosen base
   changes.
 
@@ -151,6 +154,28 @@ theorem finsuppPow (ibc : IsBaseChange S ε) :
   simp [LinearEquiv.baseChange_tmul, IsBaseChange.equiv_tmul, lmap_finsuppLEquivDirectSum_eq]
 
 end DirectSum
+
+section Semilinear
+
+variable {A B M N M' N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
+  [AddCommMonoid M] [Module A M] [AddCommMonoid N] [Module A N] [Module B N]
+  [IsScalarTower A B N] {f : M →ₗ[A] N} (h : IsBaseChange B f)
+  {σ : B →+* B} (hσ : ∀ a : A, σ (algebraMap A B a) = algebraMap A B a)
+  [AddCommMonoid M'] [Module A M'] [AddCommMonoid N'] [Module A N'] [Module B N']
+  [IsScalarTower A B N'] {f' : M' →ₗ[A] N'} (h' : IsBaseChange B f')
+
+/-- The base change of `σ` on a product is componentwise. -/
+@[simp]
+theorem semilinearMap_prodMap (x : N × N') :
+    (prodMap f f' h h').semilinearMap hσ x = (h.semilinearMap hσ x.1, h'.semilinearMap hσ x.2) := by
+  induction x using (prodMap f f' h h').inductionOn with
+  | tmul m =>
+    rw [semilinearMap_eq]
+    simp only [LinearMap.prodMap_apply, semilinearMap_eq]
+  | smul b x ih => simp [map_smulₛₗ, ih]
+  | add x y hx hy => simp [hx, hy]
+
+end Semilinear
 
 end IsBaseChange
 
