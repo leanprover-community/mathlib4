@@ -28,7 +28,7 @@ we do not have a `posreal` type.
 open Bornology Filter Set Topology
 open scoped NNReal ENNReal Uniformity
 
-variable {X Y Z X' Y' Z' : Type*}
+variable {X Y Z : Type*}
 
 /-- We say that `f : X → Y` is `AntilipschitzWith K` if for any two points `x`, `y` we have
 `edist x y ≤ K * edist (f x) (f y)`. This can also be used as a predicate for bounded below
@@ -90,12 +90,15 @@ end Metric
 
 namespace AntilipschitzWith
 
-variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
-  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y] [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
-  [PseudoEMetricSpace X'] [PseudoEMetricSpace Y'] [PseudoEMetricSpace Z']
-variable {K : ℝ≥0} {f : X → Y} {g : X' → Y'}
+variable {K : ℝ≥0} {f : X → Y}
 
 open Metric
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+  [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
 
 -- uses neither `f` nor `hf`
 /-- Extract the constant from `hf : AntilipschitzWith K f`. This is useful, e.g.,
@@ -153,37 +156,43 @@ theorem to_rightInverse (hf : AntilipschitzWith K f) {g : Y → X} (hg : Functio
   have := hf (g x) (g y)
   rwa [hg x, hg y] at this
 
-theorem comap_uniformity_le (hg : AntilipschitzWith K g) : (𝓤 Y').comap (Prod.map g g) ≤ 𝓤 X' := by
+end WeakPseudoEMetricSpace
+
+section PseudoEMetricSpace
+
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+
+theorem comap_uniformity_le (hf : AntilipschitzWith K f) : (𝓤 Y).comap (Prod.map f f) ≤ 𝓤 X := by
   refine ((uniformity_basis_edist.comap _).le_basis_iff uniformity_basis_edist).2 fun ε h₀ => ?_
   refine ⟨(↑K)⁻¹ * ε, ENNReal.mul_pos (ENNReal.inv_ne_zero.2 ENNReal.coe_ne_top) h₀.ne', ?_⟩
-  refine fun x hx => (hg x.1 x.2).trans_lt ?_
+  refine fun x hx => (hf x.1 x.2).trans_lt ?_
   rw [mul_comm, ← div_eq_mul_inv] at hx
   rw [mul_comm]
   exact ENNReal.mul_lt_of_lt_div hx
 
-theorem isUniformInducing (hg : AntilipschitzWith K g) (hgc : UniformContinuous g) :
-    IsUniformInducing g :=
-  ⟨le_antisymm hg.comap_uniformity_le hgc.le_comap⟩
+theorem isUniformInducing (hf : AntilipschitzWith K f) (hfc : UniformContinuous f) :
+    IsUniformInducing f :=
+  ⟨le_antisymm hf.comap_uniformity_le hfc.le_comap⟩
 
 lemma isUniformEmbedding {X Y : Type*} [EMetricSpace X] [PseudoEMetricSpace Y] {K : ℝ≥0} {f : X → Y}
     (hf : AntilipschitzWith K f) (hfc : UniformContinuous f) : IsUniformEmbedding f :=
   ⟨hf.isUniformInducing hfc, hf.injective⟩
 
-theorem comap_nhds_le (hg : AntilipschitzWith K g) (x : X') : (𝓝 (g x)).comap g ≤ 𝓝 x := by
+theorem comap_nhds_le (hf : AntilipschitzWith K f) (x : X) : (𝓝 (f x)).comap f ≤ 𝓝 x := by
   simp only [nhds_eq_comap_uniformity]
-  grw [← hg.comap_uniformity_le]
+  grw [← hf.comap_uniformity_le]
   simp [comap_comap, Function.comp_def]
 
-theorem isInducing (hg : AntilipschitzWith K g) (hgc : Continuous g) : IsInducing g :=
-  isInducing_iff_nhds.mpr fun x ↦ le_antisymm (hgc.tendsto x).le_comap <| hg.comap_nhds_le _
+theorem isInducing (hf : AntilipschitzWith K f) (hfc : Continuous f) : IsInducing f :=
+  isInducing_iff_nhds.mpr fun x ↦ le_antisymm (hfc.tendsto x).le_comap <| hf.comap_nhds_le _
 
 lemma isEmbedding {X Y : Type*} [EMetricSpace X] [PseudoEMetricSpace Y] {K : ℝ≥0} {f : X → Y}
     (hf : AntilipschitzWith K f) (hfc : Continuous f) : IsEmbedding f :=
   hf.isInducing hfc |>.isEmbedding
 
-theorem isComplete_range [CompleteSpace X'] (hg : AntilipschitzWith K g)
-    (hgc : UniformContinuous g) : IsComplete (range g) :=
-  (hg.isUniformInducing hgc).isComplete_range
+theorem isComplete_range [CompleteSpace X] (hf : AntilipschitzWith K f)
+    (hfc : UniformContinuous f) : IsComplete (range f) :=
+  (hf.isUniformInducing hfc).isComplete_range
 
 theorem isClosed_range {X Y : Type*} [PseudoEMetricSpace X] [EMetricSpace Y] [CompleteSpace X]
     {f : X → Y} {K : ℝ≥0} (hf : AntilipschitzWith K f) (hfc : UniformContinuous f) :
@@ -194,6 +203,13 @@ theorem isClosedEmbedding {X : Type*} {Y : Type*} [EMetricSpace X] [EMetricSpace
     {f : X → Y} [CompleteSpace X] (hf : AntilipschitzWith K f) (hfc : UniformContinuous f) :
     IsClosedEmbedding f :=
   { (hf.isUniformEmbedding hfc).isEmbedding with isClosed_range := hf.isClosed_range hfc }
+
+end PseudoEMetricSpace
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
 
 theorem subtypeVal (s : Set X) : AntilipschitzWith 1 ((↑) : s → X) :=
   AntilipschitzWith.id.domRestrict s
@@ -215,6 +231,8 @@ protected theorem pos {X} [TopologicalSpace X] [WeakEMetricSpace X] [Nontrivial 
   by_contra! h₀
   obtain rfl := h₀.eq_zero
   exact not_subsingleton X hf.subsingleton
+
+end WeakPseudoEMetricSpace
 
 end AntilipschitzWith
 
