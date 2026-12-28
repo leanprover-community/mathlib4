@@ -15,7 +15,7 @@ their closure properties.
 
 ## Main definitions
 
-* `Measure.discrete p x`: the discrete measure $\sum_i p_i \delta_{x_i}$, giving weight
+* `Measure.discrete p x`: the discrete measure $`\sum_i p_i \delta_{x_i}`, giving weight
   `p i` to `x i` (if `x` is injective).
 * `Measure.IsDiscrete μ`: predicate for a measure to be discrete.
 
