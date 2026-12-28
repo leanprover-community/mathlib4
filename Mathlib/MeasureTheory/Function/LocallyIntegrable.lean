@@ -360,7 +360,6 @@ theorem LocallyIntegrable.exists_nat_integrableOn [SecondCountableTopology X]
   refine ⟨u, u_open, eq_univ_of_univ_subset u_union, fun n ↦ ?_⟩
   simpa only [inter_univ] using hu n
 
-@[fun_prop]
 theorem MemLp.locallyIntegrable [IsLocallyFiniteMeasure μ] {p : ℝ≥0∞}
     (hf : MemLp f p μ) (hp : 1 ≤ p) : LocallyIntegrable f μ := by
   intro x
@@ -834,7 +833,7 @@ namespace LocallyIntegrable
 variable [LocallyCompactSpace X] [T2Space X] [NormedRing R] [SecondCountableTopologyEither X R]
   {𝕜 : Type*} [NormedRing 𝕜] [Module 𝕜 E] [NormSMulClass 𝕜 E]
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := fun_prop) continuous_fun_mul]
 theorem continuous_mul {f g : X → R} (hg : Continuous g)
     (hf : LocallyIntegrable f μ) : LocallyIntegrable (g * f) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).continuousOn_mul
@@ -846,7 +845,7 @@ theorem mul_continuous {f g : X → R} (hg : Continuous g)
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).mul_continuousOn
     hg.continuousOn isOpen_univ.isLocallyClosed)
 
-@[to_fun (attr := fun_prop)]
+@[to_fun (attr := fun_prop) continuous_fun_smul]
 theorem continuous_smul [SecondCountableTopologyEither X 𝕜] {f : X → E} {g : X → 𝕜}
     (hg : Continuous g) (hf : LocallyIntegrable f μ) : LocallyIntegrable (g • f) μ :=
   locallyIntegrableOn_univ.1 ((hf.locallyIntegrableOn univ).continuousOn_smul
