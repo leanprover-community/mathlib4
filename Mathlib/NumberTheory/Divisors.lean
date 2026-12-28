@@ -164,7 +164,7 @@ lemma pairwise_divisorsAntidiagonalList_snd {n : ℕ} :
   refine (List.sortedLT_range' _ _ Nat.one_ne_zero).pairwise.filterMap _ ?_
   simp only [Option.ite_none_right_eq_some, Option.some.injEq, gt_iff_lt,
     and_imp, Prod.forall, Prod.mk.injEq]
-  rintro a b hab _ _ ha rfl rfl _ _ hb rfl rfl
+  rintro a b hab - - ha rfl rfl - - hb rfl rfl
   rwa [Nat.div_lt_div_left hn ⟨_, hb.symm⟩ ⟨_, ha.symm⟩]
 
 lemma sortedLT_map_fst_divisorsAntidiagonalList {n : ℕ} :
@@ -176,7 +176,6 @@ lemma sortedGT_map_snd_divisorsAntidiagonalList {n : ℕ} :
   (List.pairwise_map.mpr pairwise_divisorsAntidiagonalList_snd).sortedGT
 
 lemma nodup_divisorsAntidiagonalList {n : ℕ} : n.divisorsAntidiagonalList.Nodup :=
-  have : @Std.Irrefl (ℕ × ℕ) (·.fst < ·.fst) := ⟨by simp⟩
   pairwise_divisorsAntidiagonalList_fst.nodup
 
 /-- The `Finset` and `List` versions agree by definition. -/
@@ -196,7 +195,6 @@ lemma swap_mem_divisorsAntidiagonalList {a : ℕ × ℕ} :
 
 lemma reverse_divisorsAntidiagonalList (n : ℕ) :
     n.divisorsAntidiagonalList.reverse = n.divisorsAntidiagonalList.map .swap := by
-  have : Std.Asymm (α := ℕ × ℕ) (·.snd < ·.snd) := ⟨fun _ _ ↦ lt_asymm⟩
   refine List.Perm.eq_of_pairwise' pairwise_divisorsAntidiagonalList_snd.reverse
     (pairwise_divisorsAntidiagonalList_fst.map _ fun _ _ ↦ id) ?_
   simp [List.reverse_perm', List.perm_ext_iff_of_nodup nodup_divisorsAntidiagonalList
@@ -674,7 +672,7 @@ lemma mem_divisors_self (hz : z ≠ 0) : z ∈ divisors z :=
 
 @[simp]
 lemma mem_divisorsAntidiag : xy ∈ divisorsAntidiag z ↔ xy.fst * xy.snd = z ∧ z ≠ 0 := by
-  rcases z, xy with ⟨_ | _, ⟨_ | _, _ | _⟩⟩
+  rcases z, xy with ⟨- | -, ⟨- | -, - | -⟩⟩
   -- splitting this case saves about 1770 heartbeats i.e. 12.5% faster
   case ofNat.negSucc.negSucc =>
     simp [divisorsAntidiag]

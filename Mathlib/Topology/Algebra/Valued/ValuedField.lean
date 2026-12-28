@@ -224,10 +224,10 @@ theorem continuous_extension : Continuous (Valued.extension : hat K → _) := by
     have nhds_right : (fun x => x * x₀) '' V' ∈ 𝓝 x₀ := by
       have l : Function.LeftInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, mul_inv_cancel₀ h, mul_one]
+        simp [mul_assoc, mul_inv_cancel₀ h]
       have r : Function.RightInverse (fun x : hat K => x * x₀⁻¹) fun x : hat K => x * x₀ := by
         intro x
-        simp only [mul_assoc, inv_mul_cancel₀ h, mul_one]
+        simp [mul_assoc, inv_mul_cancel₀ h]
       have c : Continuous fun x : hat K => x * x₀⁻¹ := by fun_prop
       rw [image_eq_preimage_of_inverse l r]
       rw [← mul_inv_cancel₀ h] at V'_in
@@ -324,7 +324,7 @@ lemma exists_coe_eq_v (x : hat K) : ∃ r : K, extensionValuation x = v r := by
   have h (a b : hv.v.ValueGroup₀) : ValueGroup₀.embedding a = ValueGroup₀.embedding b ↔ a = b := by
     rw [embedding_strictMono.injective.eq_iff]
   simp_rw [← hr, ← Valuation.restrict_def, h]
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
   goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
   the new canonicalizer; a minimization would help. The original proof was:

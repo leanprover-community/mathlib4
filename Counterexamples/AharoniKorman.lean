@@ -548,7 +548,7 @@ theorem exists_partition_iff_nonempty_spinalMap
     exact ⟨⟨f, fun x ↦ hGC _ _, hfCid, hf⟩⟩
   · rintro ⟨f⟩
     refine ⟨_, (Setoid.ker f).isPartition_classes, ?_⟩
-    rintro _ ⟨x, rfl⟩
+    rintro - ⟨x, rfl⟩
     exact ⟨f.fibre_antichain _, f x, by simp⟩
 
 variable {f : SpinalMap C}
@@ -654,7 +654,7 @@ theorem card_C_inter_Icc_eq (f : SpinalMap C) {n : ℕ} {xl yl xh yh : ℕ}
   set int : Finset Hollom := (Icc (xl, yl) (xh, yh)).image (embed n)
   set I : Finset Hollom := {x ∈ int | x ∈ C}
   have int_eq : int = Set.Icc h(xl, yl, n) h(xh, yh, n) := by
-    simp only [coe_image, coe_Icc, int, embed_image_Icc]
+    simp [int, embed_image_Icc]
   have hI : IsLEChain I := hC.mono (by simp [Set.subset_def, I])
   have hIn : ↑I ⊆ level n := by simp +contextual [Set.subset_def, I, int, embed_apply]
   have : Set.MapsTo line int (Icc (xl + yl) (xh + yh)) := by
@@ -690,7 +690,7 @@ lemma apply_eq_of_line_eq_step (f : SpinalMap C) {n xl yl xh yh : ℕ}
   -- Previous results give an exact expression for `#I`.
   have cI : #I = xh + yh + 1 - (xl + yl) := card_C_inter_Icc_eq f hC hx hy hlo hhi
   have int_eq : int = Set.Icc h(xl, yl, n) h(xh, yh, n) := by
-    simp only [coe_image, coe_Icc, int, embed_image_Icc]
+    simp [int, embed_image_Icc]
   -- Write `B` for the union of chains `(xl, yl, n)` to `(x, y, n)` and `(x + 1, y + 1, n)`
   -- to `(xh, yh, n)`, observing that adding either of `(x + 1, y, n)` or `(x, y + 1, n)` would
   -- make `B` into a maximal chain.
@@ -866,7 +866,7 @@ lemma square_subset_above (h : (C ∩ level n).Finite) :
 lemma square_subset_R (h : (C ∩ level n).Finite) :
     ∀ᶠ a in atTop, embed n '' Set.Ici (a, a) ⊆ R n C \ (C ∩ level n) := by
   filter_upwards [square_subset_above h] with a ha
-  rintro _ ⟨⟨x, y⟩, hxy, rfl⟩
+  rintro - ⟨⟨x, y⟩, hxy, rfl⟩
   exact ⟨⟨by simp [embed], fun b hb ↦ .inr ((ha ⟨_, hxy, rfl⟩).1 _ hb)⟩, (ha ⟨_, hxy, rfl⟩).2⟩
 
 lemma R_sdiff_infinite (h : (C ∩ level n).Finite) : (R n C \ (C ∩ level n)).Infinite := by
@@ -970,7 +970,7 @@ lemma square_subset_S_case_1 (h : (C ∩ level n).Finite) (h' : (C ∩ level (n 
       Set.mem_inter_iff, Set.mem_ofPred_eq, and_imp, «forall», Prod.forall,
       Set.subset_def, Set.mem_image, Set.mem_Ici, Prod.exists, Prod.mk_le_mk, forall_exists_index,
       Prod.mk.injEq, Hollom.ext_iff]
-    rintro d hbd hcd _ _ _ e f hde hdf rfl rfl rfl g h _ hgh rfl
+    rintro d hbd hcd _ _ _ e f hde hdf rfl rfl rfl g h - hgh rfl
     right
     apply toHollom_le_toHollom _ (by simp)
     have := hab _ _ hgh
@@ -1194,7 +1194,7 @@ theorem not_S_mapsTo_previous (hC : IsLEChain C)
   have F_inj : Set.InjOn f F := f.injOn_of_isChain image_chainBetween_isChain
   -- By definition of `T`, the `line` map sends it to the interval `[0, 2a)`
   have line_mapsTo : Set.MapsTo line T (range (2 * a)) := by
-    rintro x ⟨_, hx⟩
+    rintro x ⟨-, hx⟩
     simpa using hx
   -- and it does so injectively, as `T` is a chain.
   have line_inj : Set.InjOn line T :=

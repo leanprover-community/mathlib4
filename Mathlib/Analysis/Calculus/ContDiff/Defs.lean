@@ -117,7 +117,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to order `n` within a set `s` at a point `x` if
 it admits continuous derivatives up to order `n` in a neighborhood of `x` in `s ∪ {x}`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
 For `n = ω`, we require the function to be analytic within `s` at `x`. The precise definition we
@@ -459,7 +460,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to `n` on `s` if, for any point `x` in `s`, it
 admits continuous derivatives up to order `n` on a neighborhood of `x` in `s`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
@@ -529,7 +531,7 @@ theorem contDiffWithinAt_iff_contDiffOn_nhds (hn : n ≠ ∞) :
 
 protected theorem ContDiffWithinAt.eventually (h : ContDiffWithinAt 𝕜 n f s x) (hn : n ≠ ∞) :
     ∀ᶠ y in 𝓝[insert x s] x, ContDiffWithinAt 𝕜 n f s y := by
-  rcases h.contDiffOn le_rfl (by simp [hn]) with ⟨u, hu, _, hd⟩
+  rcases h.contDiffOn le_rfl (by simp [hn]) with ⟨u, hu, -, hd⟩
   have : ∀ᶠ y : E in 𝓝[insert x s] x, u ∈ 𝓝[insert x s] y ∧ y ∈ u :=
     (eventually_eventually_nhdsWithin.2 hu).and hu
   refine this.mono fun y hy => (hd y hy.2).mono_of_mem_nhdsWithin ?_
@@ -551,7 +553,7 @@ theorem contDiffOn_infty : ContDiffOn 𝕜 ∞ f s ↔ ∀ n : ℕ, ContDiffOn �
 theorem contDiffOn_all_iff_nat :
     (∀ (n : ℕ∞), ContDiffOn 𝕜 n f s) ↔ ∀ n : ℕ, ContDiffOn 𝕜 n f s := by
   refine ⟨fun H n => H n, ?_⟩
-  rintro H (_ | n)
+  rintro H (- | n)
   exacts [contDiffOn_infty.2 H, H n]
 
 theorem ContDiffOn.continuousOn (h : ContDiffOn 𝕜 n f s) : ContinuousOn f s := fun x hx =>
@@ -739,7 +741,7 @@ theorem contDiffOn_of_continuousOn_differentiableOn {n : ℕ∞}
     simp only [ftaylorSeriesWithin, ContinuousMultilinearMap.curry0_apply,
       iteratedFDerivWithin_zero_apply]
   · intro k hk y hy
-    convert! (Hdiff k (lt_of_lt_of_le (mod_cast hk) (mod_cast hm)) y hy).hasFDerivWithinAt
+    exact (Hdiff k (lt_of_lt_of_le (mod_cast hk) (mod_cast hm)) y hy).hasFDerivWithinAt
   · intro k hk
     exact Hcont k (le_trans (mod_cast hk) (mod_cast hm))
 
@@ -923,7 +925,8 @@ variable (𝕜) in
 /-- A function is continuously differentiable up to `n` at a point `x` if, for any integer `k ≤ n`,
 there is a neighborhood of `x` where `f` admits derivatives up to order `n`, which are continuous.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`).
 
 For `n = ∞`, we only require that this holds up to any finite order (where the neighborhood may
 depend on the finite order we consider).
@@ -1056,7 +1059,10 @@ variable (𝕜) in
 order `n`, which are continuous. Contrary to the case of definitions in domains (where derivatives
 might not be unique) we do not need to localize the definition in space or time.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
-number, `∞`, or `ω`.
+number, `∞`, or `ω`. Note that bare `⊤` (as `⊤ : WithTop ℕ∞`) elaborates to `ω` (analytic),
+whereas `C^∞` smoothness is `(⊤ : ℕ∞)` (or `∞` with `open scoped ContDiff`). In particular,
+writing `ContDiff ℝ ⊤ f` together with `HasCompactSupport f` on a connected non-compact space
+forces `f = 0`.
 
 For `n = ω`, we require the function to be analytic. The precise
 definition we give (all the derivatives should be analytic) is more involved to work around issues
@@ -1086,7 +1092,7 @@ theorem contDiffOn_univ : ContDiffOn 𝕜 n f univ ↔ ContDiff 𝕜 n f := by
       refine ⟨H.ftaylorSeriesWithin uniqueDiffOn_univ, fun i ↦ ?_⟩
       rw [← analyticOn_univ]
       exact H.analyticOn.iteratedFDerivWithin uniqueDiffOn_univ _
-    · rintro ⟨p, hp, h'p⟩ x _
+    · rintro ⟨p, hp, h'p⟩ x -
       exact ⟨univ, Filter.univ_sets _, p, (hp.hasFTaylorSeriesUpToOn univ).of_le le_top,
         fun i ↦ (h'p i).analyticOn⟩
   | (n : ℕ∞) =>
@@ -1095,7 +1101,7 @@ theorem contDiffOn_univ : ContDiffOn 𝕜 n f univ ↔ ContDiff 𝕜 n f := by
       use ftaylorSeriesWithin 𝕜 f univ
       rw [← hasFTaylorSeriesUpToOn_univ_iff]
       exact H.ftaylorSeriesWithin uniqueDiffOn_univ
-    · rintro ⟨p, hp⟩ x _ m hm
+    · rintro ⟨p, hp⟩ x - m hm
       exact ⟨univ, Filter.univ_sets _, p,
         (hp.hasFTaylorSeriesUpToOn univ).of_le (mod_cast hm)⟩
 
