@@ -8,11 +8,10 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Pi
-public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Data.Fintype.Sets
 public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Neighborhoods
 public import Mathlib.Topology.Order.Lattice
@@ -38,7 +37,7 @@ The Collatz–Wielandt formula and the Perron root of a non-negative matrix.
 
 ## References
 
-* [E. Seneta, *Non-negative Matrices and Markov Chains*][seneta2006]
+* {cite "seneta2006"}[E. Seneta, _Non-negative Matrices and Markov Chains_]
 
 ## Tags
 
@@ -51,7 +50,7 @@ namespace Matrix
 
 section PerronFrobenius
 
-open Set Filter Topology Finset Matrix
+open Set Filter Topology Finset Matrix Convexity
 
 open scoped Convex Pointwise
 
@@ -74,21 +73,21 @@ lemma collatzWielandtFn_eq_inf' (A : Matrix n n ℝ) (x : n → ℝ)
     (h : ({i | 0 < (x i)}.toFinset).Nonempty) :
     collatzWielandtFn A x = ({i | 0 < (x i)}.toFinset).inf' h fun i => (A *ᵥ x) i / x i := by
   dsimp [collatzWielandtFn]
-  exact dif_pos h
+  exact dite_eq_left h
 
-lemma stdSimplex_posSupport_nonempty [Nonempty n] {x : n → ℝ} (hx : x ∈ stdSimplex ℝ n) :
+lemma posSupport_nonempty {x : n → ℝ} (hx : x ∈ nonnegNeZero) :
     ({i | 0 < (x i)}.toFinset).Nonempty :=
-  let ⟨i, hi⟩ := exists_pos_of_mem_stdSimplex hx
+  let ⟨i, hi⟩ := Function.exists_pos_of_nonneg_of_ne_zero hx.1 hx.2
   ⟨i, mem_toFinset.mpr hi⟩
 
-/-- The Collatz–Wielandt function is upper semicontinuous on the standard simplex. -/
-theorem upperSemicontinuousOn [Nonempty n] :
-    UpperSemicontinuousOn (collatzWielandtFn A) (stdSimplex ℝ n) := by
-  have hsupp {x : n → ℝ} (hx : x ∈ stdSimplex ℝ n) :
-      ({i | 0 < (x i)}.toFinset).Nonempty :=
-    stdSimplex_posSupport_nonempty hx
+omit [Fintype n] in
+lemma weights_mem_nonnegNeZero (w : StdSimplex ℝ n) : ⇑w.weights ∈ nonnegNeZero :=
+  ⟨w.weights_nonneg, by simp⟩
+
+/-- The Collatz–Wielandt function is upper semicontinuous on the non-negative non-zero vectors. -/
+theorem upperSemicontinuousOn : UpperSemicontinuousOn (collatzWielandtFn A) nonnegNeZero := by
   intro x₀ hx₀ c hc
-  have fn_eq := collatzWielandtFn_eq_inf' A x₀ (stdSimplex_posSupport_nonempty hx₀)
+  have fn_eq := collatzWielandtFn_eq_inf' A x₀ (posSupport_nonempty hx₀)
   set U := {y : n → ℝ | ∀ i, 0 < x₀ i → 0 < y i}
   have U_open : IsOpen U := by
     have h_eq : U = ⋂ i ∈ {j | 0 < (x₀ j)}.toFinset, {y : n → ℝ | 0 < y i} := by
@@ -96,21 +95,22 @@ theorem upperSemicontinuousOn [Nonempty n] :
       simp [U]
     rw [h_eq]
     refine isOpen_biInter_finset fun i _ => isOpen_lt continuous_const (continuous_apply i)
-  set f := fun y => ({i | 0 < (x₀ i)}.toFinset).inf' (hsupp hx₀) fun i => (A *ᵥ y) i / y i
+  set f := fun y =>
+    ({i | 0 < (x₀ i)}.toFinset).inf' (posSupport_nonempty hx₀) fun i => (A *ᵥ y) i / y i
   have f_cont : ContinuousOn f U := by
-    refine ContinuousOn.finset_inf'_apply (hsupp hx₀) fun i hi => ?_
+    refine ContinuousOn.finset_inf'_apply (posSupport_nonempty hx₀) fun i hi => ?_
     refine ContinuousOn.div ?_ (continuous_apply i).continuousOn fun y hy => ?_
     · exact
         ((continuous_apply i).comp
           (Matrix.mulVecLin A).continuous_of_finiteDimensional).continuousOn
     · exact (hy i (by simpa using hi)).ne.symm
-  have f_ge : ∀ y ∈ U ∩ stdSimplex ℝ n, collatzWielandtFn A y ≤ f y := by
+  have f_ge : ∀ y ∈ U ∩ nonnegNeZero, collatzWielandtFn A y ≤ f y := by
     intro y ⟨hyU, hyS⟩
     have h_sub : {j | 0 < (x₀ j)}.toFinset ⊆ {j | 0 < (y j)}.toFinset := by
       intro j hj
       exact mem_toFinset.mpr (hyU j (by simpa using hj))
-    rw [collatzWielandtFn_eq_inf' A y (stdSimplex_posSupport_nonempty hyS)]
-    exact inf'_mono_subset h_sub fun j => (A *ᵥ y) j / y j
+    rw [collatzWielandtFn_eq_inf' A y (posSupport_nonempty hyS)]
+    exact inf'_mono _ h_sub _
   rw [fn_eq] at hc
   have x₀_in_U : x₀ ∈ U := fun _ hi => hi
   have cont_at := f_cont.continuousAt (IsOpen.mem_nhds U_open x₀_in_U)
@@ -124,11 +124,12 @@ theorem upperSemicontinuousOn [Nonempty n] :
 
 /-- The Collatz–Wielandt function attains its maximum on the standard simplex. -/
 theorem exists_maximizer [Nonempty n] :
-    ∃ v ∈ stdSimplex ℝ n, IsMaxOn (collatzWielandtFn A) (stdSimplex ℝ n) v := by
-  classical
-  obtain ⟨i⟩ := (inferInstance : Nonempty n)
-  exact upperSemicontinuousOn.exists_isMaxOn
-    ⟨_, single_mem_stdSimplex ℝ i⟩ (isCompact_stdSimplex ℝ n)
+    ∃ v : StdSimplex ℝ n, ∀ w : StdSimplex ℝ n,
+      collatzWielandtFn A w.weights ≤ collatzWielandtFn A v.weights := by
+  have hc := isCompact_range (StdSimplex.isEmbedding_toFun_comp_weights ℝ n).continuous
+  obtain ⟨_, ⟨v, rfl⟩, hv⟩ := (upperSemicontinuousOn (A := A)).mono
+    (range_subset_iff.2 weights_mem_nonnegNeZero) |>.exists_isMaxOn (range_nonempty _) hc
+  exact ⟨v, fun w ↦ hv ⟨w, rfl⟩⟩
 
 /-- `collatzWielandtFn A v • v ≤ A *ᵥ v`. -/
 lemma le_mulVec (hA_nonneg : ∀ i j, 0 ≤ A i j) {v : n → ℝ} (hv_nonneg : ∀ i, 0 ≤ v i)
@@ -170,7 +171,7 @@ lemma bddAbove [Nonempty n] (hA_nonneg : ∀ i j, 0 ≤ A i j) :
           mul_le_mul_of_nonneg_right
             (le_sup' (f := fun k => ∑ l, A k l) (mem_univ m)) hxm_pos.le
 
-lemma smul_invariant [Nonempty n] {c : ℝ} (hc : 0 < c) (_ : ∀ i j, 0 ≤ A i j) {x : n → ℝ}
+lemma smul_invariant {c : ℝ} (hc : 0 < c) (_ : ∀ i j, 0 ≤ A i j) {x : n → ℝ}
     (hx_nonneg : ∀ i, 0 ≤ x i) (hx_ne : x ≠ 0) :
     collatzWielandtFn A (c • x) = collatzWielandtFn A x := by
   obtain ⟨i₀, hi₀⟩ := Function.exists_pos_of_nonneg_of_ne_zero hx_nonneg hx_ne
@@ -179,7 +180,7 @@ lemma smul_invariant [Nonempty n] {c : ℝ} (hc : 0 < c) (_ : ∀ i j, 0 ≤ A i
   have h_supp : {i | 0 < ((c • x) i)}.toFinset = S := by
     ext i; simp [S, smul_eq_mul, mul_pos_iff_of_pos_left hc]
   dsimp [collatzWielandtFn]
-  rw [dif_pos (h_supp.symm ▸ hS), dif_pos hS]
+  rw [dite_eq_left (h_supp.symm ▸ hS), dite_eq_left hS]
   refine Finset.inf'_congr (h_supp.symm ▸ hS) h_supp (fun i hi => ?_)
   simp [mulVec_smul, smul_eq_mul, Pi.smul_apply, mul_div_mul_left _ _ hc.ne']
 
@@ -192,17 +193,9 @@ theorem eq_eigenvalue_of_positive_eigenvector [Nonempty n] {r : ℝ} {v : n → 
   obtain ⟨i₀⟩ := (inferInstance : Nonempty n)
   have hsupp : ({i | 0 < v i}.toFinset).Nonempty :=
     ⟨i₀, mem_toFinset.mpr (hv_pos i₀)⟩
-  rw [collatzWielandtFn_eq_inf' A v hsupp]
-  refine inf'_eq_of_forall_le_of_exists_le hsupp (fun i => (A *ᵥ v) i / v i) r ?_ ?_
-  · intro i _
-    have hratio : (A *ᵥ v) i / v i = r := by
-      simpa [Pi.smul_apply, smul_eq_mul, (hv_pos i).ne'] using
-        congrArg (fun t => t i / v i) h_eig
-    simp [hratio]
-  · obtain ⟨i, hi⟩ := hsupp
-    refine ⟨i, hi, ?_⟩
-    simpa [Pi.smul_apply, smul_eq_mul, (hv_pos i).ne'] using
-      congrArg (fun t => t i / v i) h_eig
+  have hratio (i : n) : (A *ᵥ v) i / v i = r := by
+    simp [h_eig, (hv_pos i).ne']
+  simp [collatzWielandtFn_eq_inf' A v hsupp, hratio]
 
 theorem eigenvalue_le_perron_root_of_positive_eigenvector [Nonempty n] {r : ℝ} {v : n → ℝ}
     (hA_nonneg : ∀ i j, 0 ≤ A i j) (_ : 0 < r) (hv_pos : ∀ i, 0 < v i) (h_eig : A *ᵥ v = r • v) :
@@ -220,10 +213,11 @@ lemma le_eigenvalue_of_left_eigenvector (hA_nonneg : ∀ i j, 0 ≤ A i j) {r : 
   have h_right : u ⬝ᵥ (A *ᵥ w) = r * (u ⬝ᵥ w) := by
     calc u ⬝ᵥ (A *ᵥ w) = (u ᵥ* A) ⬝ᵥ w := dotProduct_mulVec u A w
       _ = r * (u ⬝ᵥ w) := by simp [hu, smul_eq_mul]
-  refine le_of_mul_le_mul_right ?_ (by
+  have h_pos : 0 < u ⬝ᵥ w := by
     obtain ⟨i, hi⟩ := Function.exists_pos_of_nonneg_of_ne_zero hw_nonneg hw_ne
     refine sum_pos' (fun j _ => mul_nonneg (hu_pos j).le (hw_nonneg j)) ⟨i, mem_univ _, ?_⟩
-    exact mul_pos (hu_pos i) hi)
+    exact mul_pos (hu_pos i) hi
+  refine le_of_mul_le_mul_right ?_ h_pos
   have h_intermediate : u ⬝ᵥ (collatzWielandtFn A w • w) ≤ u ⬝ᵥ (A *ᵥ w) := by
     apply sum_le_sum
     intro i _
@@ -252,7 +246,7 @@ lemma ones_eigenvector_of_similarity_transform [DecidableEq n] {r : ℝ} {v : n 
   simp [mulVec_diagonal, Pi.smul_apply, smul_eq_mul, (hv_pos i).ne']
 
 /-- Row sums of `diagonal v⁻¹ * A * diagonal v` equal `r`. -/
-lemma row_sum_of_similarity_transformed_matrix [DecidableEq n] [Nonempty n] {r : ℝ} {v : n → ℝ}
+lemma row_sum_of_similarity_transformed_matrix [DecidableEq n] {r : ℝ} {v : n → ℝ}
     (hv_pos : ∀ i, 0 < v i) (h_eig : A *ᵥ v = r • v) (i : n) :
     ∑ j, (diagonal (v⁻¹) * A * diagonal v) i j = r := by
   simpa [Matrix.mulVec, dotProduct, mul_one] using congrArg (· i) <|
@@ -333,11 +327,10 @@ theorem eq_perron_root_of_positive_eigenvector [Nonempty n] {r : ℝ} {v : n →
     (eigenvalue_is_ub_of_positive_eigenvector hA_nonneg hr_pos hv_pos h_eig)
 
 lemma collatzWielandtFn_le_perronRoot [Nonempty n] (hA_nonneg : ∀ i j, 0 ≤ A i j) {v : n → ℝ}
-    (hv : v ∈ stdSimplex ℝ n) (hv_ne : v ≠ 0) :
-    collatzWielandtFn A v ≤ perronRoot A :=
-  le_csSup (bddAbove hA_nonneg) (mem_image_of_mem _ ⟨hv.1, hv_ne⟩)
+    (hv : v ∈ nonnegNeZero) : collatzWielandtFn A v ≤ perronRoot A :=
+  le_csSup (bddAbove hA_nonneg) (mem_image_of_mem _ hv)
 
-lemma perronRoot_nonneg [Nonempty n] (hA_nonneg : ∀ i j, 0 ≤ A i j) : 0 ≤ perronRoot A := by
+lemma perronRoot_nonneg (hA_nonneg : ∀ i j, 0 ≤ A i j) : 0 ≤ perronRoot A := by
   refine Real.sSup_nonneg ?_
   rintro _ ⟨x, ⟨hx_nonneg, hx_ne⟩, rfl⟩
   by_cases h : ({i | 0 < (x i)}.toFinset).Nonempty
