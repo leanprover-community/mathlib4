@@ -47,6 +47,9 @@ context to make them more easily usable.
   statement of the topological Besicovitch theorem, it becomes irrelevant for the measurable one.
   Therefore, this statement is expressed using the `Prop`-valued
   typeclass `HasBesicovitchCovering`.
+* `VitaliFilterFamily.besicovitch` is the Vitali filter family
+  given by the measurable Besicovitch covering theorem.
+  Its filter at `x` consists of small closed balls centered at `x`.
 
 We also restate the following specialized versions of general theorems on differentiation of
 measures:
@@ -1012,6 +1015,43 @@ theorem exists_closedBall_covering_tsum_measure_le (μ : Measure X) [SFinite μ]
       _ = μ s + ε := by rw [add_assoc, ENNReal.add_halves]
 
 /-! ## Consequences on differentiation of measures -/
+
+/-- In a space with the Besicovitch covering property,
+closed balls centered at `x` with radii tending to zero form a Vitali filter family.
+This is a restatement of the measurable Besicovitch theorem. -/
+protected def _root_.VitaliFilterFamily.besicovitch (μ : Measure X) [SFinite μ] :
+    VitaliFilterFamily μ where
+  filterAt x := (𝓝[>] 0).map (closedBall x)
+  eventually_filterAt_measurableSet _ :=
+    eventually_map.2 <| .of_forall fun _ ↦ measurableSet_closedBall
+  le_smallSets x := (tendsto_closedBall_smallSets x).mono_left nhdsWithin_le_nhds
+  exists_aeCoveringOn' P s hP := by
+    have A : ∀ x ∈ s, ∀ δ > 0, ({r | P x (closedBall x r)} ∩ Ioo 0 δ).Nonempty := fun x hx δ hδ ↦
+      ((frequently_map.1 (hP x hx)).and_eventually (Ioo_mem_nhdsGT hδ)).exists
+    obtain ⟨t, r, htc, hts, htP, hμt, htd⟩ :=
+      exists_disjoint_closedBall_covering_ae μ _ s A (fun _ ↦ 1) fun _ _ ↦ zero_lt_one
+    let f : μ.AECoveringOn s :=
+      { Index := t
+        covering x := closedBall x (r x)
+        countable_index := htc.to_subtype
+        pairwise_disjoint := htd.subtype
+        measurableSet_covering _ := measurableSet_closedBall
+        ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
+    exact ⟨f, fun x ↦ ⟨x, hts x.property, (htP x x.property).1⟩⟩
+
+@[simp]
+theorem _root_.VitaliFilterFamily.filterAt_besicovitch (μ : Measure X) [SFinite μ] (x : X) :
+    (VitaliFilterFamily.besicovitch μ).filterAt x = (𝓝[>] 0).map (closedBall x) :=
+  rfl
+
+theorem _root_.VitaliFilterFamily.tendsto_closedBall_filterAt_besicovitch (μ : Measure X)
+    [SFinite μ] (x : X) :
+    Tendsto (closedBall x) (𝓝[>] 0) ((VitaliFilterFamily.besicovitch μ).filterAt x) :=
+  tendsto_map
+
+instance (μ : Measure X) [SFinite μ] (x : X) :
+    ((VitaliFilterFamily.besicovitch μ).filterAt x).NeBot :=
+  inferInstanceAs ((𝓝[>] 0).map (closedBall x)).NeBot
 
 /-- In a space with the Besicovitch covering property, the set of closed balls with positive radius
 forms a Vitali family. This is essentially a restatement of the measurable Besicovitch theorem. -/
