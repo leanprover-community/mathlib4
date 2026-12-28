@@ -90,6 +90,16 @@ theorem lift_residue_apply {R S : Type*} [CommRing R] [IsLocalRing R] [Field S] 
     [IsLocalHom f] (x) : lift f (residue R x) = f x :=
   rfl
 
+/-- If `S` is an algebra over a local ring `R` with maximal ideal `m`, then `S ⧸ m S` is an algebra
+over the residue field of `R`. -/
+instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
+    Algebra (ResidueField R) (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
+  Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
+
+instance {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [Algebra R S] :
+    IsScalarTower R (ResidueField R) (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
+  .of_algebraMap_eq fun _ ↦ rfl
+
 set_option backward.isDefEq.respectTransparency false in
 /-- The map on residue fields induced by a local homomorphism between local rings -/
 noncomputable def map (f : R →+* S) [IsLocalHom f] : ResidueField R →+* ResidueField S :=
