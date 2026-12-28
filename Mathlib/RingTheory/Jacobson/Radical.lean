@@ -25,7 +25,8 @@ it is in fact a two-sided ideal, and equals the intersection of all maximal righ
 
 ## References
 
-* [F. Lorenz, *Algebra: Volume II: Fields with Structure, Algebras and Advanced Topics*][Lorenz2008]
+* {cite "Lorenz2008"}[F. Lorenz, _Algebra: Volume II: Fields with Structure, Algebras and Advanced
+  Topics_]
 -/
 
 @[expose] public section

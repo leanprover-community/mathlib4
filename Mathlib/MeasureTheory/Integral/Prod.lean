@@ -92,7 +92,6 @@ end
 
 /-! ### The product measure -/
 
-
 namespace MeasureTheory
 
 namespace Measure
@@ -359,7 +358,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 /-! Some rules about the sum/difference of double integrals. They follow from `integral_add`, but
   we separate them out as separate lemmas, because they involve quite some steps. -/
 
-
 /-- Integrals commute with addition inside another integral. `F` can be any function. -/
 theorem integral_fn_integral_add ⦃f g : α × β → E⦄ (F : E → E') (hf : Integrable f (μ.prod ν))
     (hg : Integrable g (μ.prod ν)) :
@@ -596,7 +594,7 @@ variable {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace X] [MeasurableSpace Y]
     [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
 
-/-- A version of *Fubini theorem* for continuous functions with compact support: one may swap
+/-- A version of _Fubini theorem_ for continuous functions with compact support: one may swap
 the order of integration with respect to locally finite measures. One does not assume that the
 measures are σ-finite, contrary to the usual Fubini theorem. -/
 lemma integral_integral_swap_of_hasCompactSupport

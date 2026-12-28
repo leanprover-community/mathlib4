@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Convex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Convex hull
 
@@ -24,7 +21,6 @@ while the impact on writing code is minimal as `convexHull 𝕜 s` is automatica
 -/
 
 @[expose] public section
-
 
 open Set
 

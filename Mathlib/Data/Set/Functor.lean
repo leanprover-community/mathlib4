@@ -87,14 +87,16 @@ instance : LawfulAlternative Set where
 instance : CommApplicative Set where
   commutative_prod := prod_image_seq_comm
 
-/-- The `Set` functor is a monad.
+/--
+The `Set` functor is a monad.
 
 This is not a global instance because it does not have computational content,
 so it does not make much sense using `do` notation in general.
 
 Moreover, this would cause monad-related coercions and monad lifting logic to become activated.
 Either use `attribute [local instance] Set.monad` to make it be a local instance
-or use `SetM.run do ...` when `do` notation is wanted. -/
+or use `SetM.run do ...` when `do` notation is wanted.
+-/
 @[instance_reducible]
 protected def monad : AlternativeMonad.{u} Set where
   __ : Alternative Set := inferInstance
@@ -113,7 +115,7 @@ instance : LawfulMonad Set where
   pure_bind := biUnion_singleton
   bind_assoc _ _ _ := by simp only [bind_def, biUnion_iUnion]
 
-/-! ### Monadic coercion lemmas -/
+/-! ## Monadic coercion lemmas -/
 
 variable {β : Set α} {γ : Set β}
 
@@ -138,7 +140,7 @@ alias image_coe_eq_restrict_image := image_coe_eq_domRestrict_image
 
 end with_instance
 
-/-! ### Coercion applying functoriality for `Subtype.val`
+/-! ## Coercion applying functoriality for `Subtype.val`
 The `Monad` instance gives a coercion using the internal function `Lean.Internal.coeM`.
 In practice this is only used for applying the `Set` functor to `Subtype.val`,
 as was defined in `Data.Set.Notation`. -/
@@ -173,7 +175,7 @@ alias image_image_val_eq_restrict_image := image_image_val_eq_domRestrict_image
 
 end Set
 
-/-! ### Wrapper to enable the `Set` monad -/
+/-! ## Wrapper to enable the `Set` monad -/
 
 /-- This is `Set` but with a `Monad` instance. -/
 def SetM (α : Type u) := Set α

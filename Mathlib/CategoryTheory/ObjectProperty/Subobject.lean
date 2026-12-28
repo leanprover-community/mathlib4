@@ -5,7 +5,6 @@ Authors: Blake Farman
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
 public import Mathlib.CategoryTheory.Subobject.Lattice
 

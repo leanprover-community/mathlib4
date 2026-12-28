@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Theory of monic polynomials
 
@@ -17,7 +14,6 @@ We define `integralNormalization`, which relate arbitrary polynomials to monic o
 -/
 
 @[expose] public section
-
 
 open AddMonoidAlgebra Polynomial
 

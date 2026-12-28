@@ -26,8 +26,6 @@ This is an analytic notion of "being on the side of". It is weaker than being ex
 * `Set.extremePoints 𝕜 A`: Set of extreme points of `A` (corresponding to extreme singletons).
 * `Convex.mem_extremePoints_iff_convex_sdiff`: A useful equivalent condition to being an extreme
   point: `x` is an extreme point iff `A \ {x}` is convex.
-* `Convex.isLeast_isExtreme_setOfPred_add_smul_sub_mem`: An explicit description of the least
-  extreme subset of a convex set `A` containing a given point.
 
 ## Implementation notes
 
@@ -37,7 +35,7 @@ In practice, `A` is often assumed to be a convex set.
 
 ## References
 
-See chapter 8 of [Barry Simon, *Convexity*][simon2011]
+See chapter 8 of {cite "simon2011"}[Barry Simon, _Convexity_]
 
 ## TODO
 
@@ -45,7 +43,6 @@ Prove lemmas relating extreme sets and points to the intrinsic frontier.
 -/
 
 @[expose] public section
-
 
 open Function Module Set
 
@@ -55,12 +52,14 @@ section SMul
 
 variable (𝕜) [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
 
-/-- A set `B` is an extreme subset of `A` if `B ⊆ A` and all points of `B` only belong to open
+/--
+A set `B` is an extreme subset of `A` if `B ⊆ A` and all points of `B` only belong to open
 segments whose ends are in `B`.
 
 Our definition only requires that the left endpoint of the segment lies in `B`,
 but by symmetry of open segments, the right endpoint must also lie in `B`.
-See `IsExtreme.right_mem_of_mem_openSegment`. -/
+See `IsExtreme.right_mem_of_mem_openSegment`.
+-/
 @[mk_iff]
 structure IsExtreme (A B : Set E) : Prop where
   subset : B ⊆ A
@@ -127,13 +126,15 @@ theorem isExtreme_biInter {F : Set (Set E)} (hF : F.Nonempty) (hA : ∀ B ∈ F,
 theorem isExtreme_sInter {F : Set (Set E)} (hF : F.Nonempty) (hAF : ∀ B ∈ F, IsExtreme 𝕜 A B) :
     IsExtreme 𝕜 A (⋂₀ F) := by simpa [sInter_eq_biInter] using isExtreme_biInter hF hAF
 
-/-- A point `x` is an extreme point of a set `A`
+/--
+A point `x` is an extreme point of a set `A`
 iff `x ∈ A` and for any `x₁`, `x₂` such that `x` belongs to the open segment `(x₁, x₂)`,
 we have `x₁ = x` and `x₂ = x`.
 
 We used to use the RHS as the definition of `extremePoints`.
 However, the conclusion `x₂ = x` is redundant,
-so we changed the definition to the RHS of `mem_extremePoints_iff_left`. -/
+so we changed the definition to the RHS of `mem_extremePoints_iff_left`.
+-/
 theorem mem_extremePoints : x ∈ A.extremePoints 𝕜 ↔
     x ∈ A ∧ ∀ x₁ ∈ A, ∀ x₂ ∈ A, x ∈ openSegment 𝕜 x₁ x₂ → x₁ = x ∧ x₂ = x := by
   refine ⟨fun h ↦ ⟨h.1, fun x₁ hx₁ x₂ hx₂ hx ↦ ⟨h.2 hx₁ hx₂ hx, ?_⟩⟩,
@@ -183,23 +184,6 @@ lemma Set.extremePoints_eq_self [Subsingleton E] (A : Set E) : Set.extremePoints
   subset_antisymm extremePoints_subset fun _ h ↦ ⟨h, fun _ _ _ _ _ ↦ Subsingleton.elim ..⟩
 
 end SMul
-
-section AffineSubspace
-
-variable [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E] {A B : Set E}
-  {M : AffineSubspace 𝕜 E} {x : E}
-
-/-- If an affine subspace `M` meets an extreme subset `B` of `A` at `x`, and `vectorSpan 𝕜 B` and
-`M.direction` are disjoint, then `x` is an extreme point of the intersection `A ∩ M`. -/
-theorem IsExtreme.mem_extremePoints_inter_of_disjoint (hAB : IsExtreme 𝕜 A B) (hxB : x ∈ B)
-    (hxM : x ∈ M) (hBM : Disjoint (vectorSpan 𝕜 B) M.direction) :
-    x ∈ (A ∩ M).extremePoints 𝕜 := by
-  have h : (B ∩ M).Subsingleton := (vectorSpan_eq_bot_iff_subsingleton 𝕜).mp <| disjoint_self.mp <|
-    hBM.mono (vectorSpan_mono 𝕜 inter_subset_left) (vectorSpan_mono 𝕜 inter_subset_right)
-  exact ⟨⟨hAB.subset hxB, hxM⟩, fun _ hx₁ _ hx₂ hx ↦
-    h ⟨hAB.left_mem_of_mem_openSegment hx₁.1 hx₂.1 hxB hx, hx₁.2⟩ ⟨hxB, hxM⟩⟩
-
-end AffineSubspace
 
 section OrderedSemiring
 
@@ -319,50 +303,20 @@ theorem extremePoints_convexHull_subset : (convexHull 𝕜 A).extremePoints 𝕜
 
 end LinearOrderedRing
 
-section LinearOrderedField
-
-variable [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E]
-  {A B : Set E} {x y : E} {t : 𝕜}
-
-/-- If an extreme subset `B ⊆ A` contains `x`, and `y ∈ A`, and for some `t > 0` the point
-`x + t • (x - y)` belongs to `A`, then `y ∈ B`. -/
-theorem IsExtreme.mem_of_add_smul_sub_mem (hAB : IsExtreme 𝕜 A B) (hy : y ∈ A) (hxB : x ∈ B)
-    (ht : 0 < t) (hz : x + t • (x - y) ∈ A) : y ∈ B :=
-  hAB.left_mem_of_mem_openSegment hy hz hxB <| (mem_openSegment_translate 𝕜 (-x)).mp
-    (mem_openSegment_iff_div.mpr ⟨t, 1, ht, one_pos, by module⟩)
-
-/-- For `x` in a convex set `A`, the points `y ∈ A` such that the segment from `y` through `x`
-extends beyond `x` inside `A` form the least extreme subset of `A` containing `x`. -/
-theorem Convex.isLeast_isExtreme_setOfPred_add_smul_sub_mem (hA : Convex 𝕜 A) (hx : x ∈ A) :
-    IsLeast {B | IsExtreme 𝕜 A B ∧ x ∈ B} {y ∈ A | ∃ t : 𝕜, 0 < t ∧ x + t • (x - y) ∈ A} := by
-  refine ⟨⟨⟨sep_subset _ _, ?_⟩, hx, 1, one_pos, by simpa⟩,
-    fun B ⟨hAB, hxB⟩ y ⟨hy, t, ht, hz⟩ ↦ hAB.mem_of_add_smul_sub_mem hy hxB ht hz⟩
-  -- If `z = a • y₁ + b • y₂` extends beyond `x` to `w`, then `y₁` extends beyond `x` to a point
-  -- of the segment from `w` to `y₂`.
-  rintro y₁ hy₁ y₂ hy₂ z ⟨-, t, ht, hw⟩ ⟨a, b, ha, hb, hab, rfl⟩
-  obtain rfl := eq_sub_of_add_eq hab
-  refine ⟨hy₁, t * (1 - b) / (1 + t * b), by positivity, ?_⟩
-  convert hA hw hy₂ (a := 1 / (1 + t * b)) (b := t * b / (1 + t * b)) (by positivity)
-    (by positivity) (by field_simp) using 1
-  match_scalars <;> field_simp <;> ring
-
-/-- For `x` in a convex set `A`, the set of points `y ∈ A` such that the segment from `y` through
-`x` extends beyond `x` inside `A` is convex. -/
-theorem Convex.convex_setOfPred_add_smul_sub_mem (hA : Convex 𝕜 A) (hx : x ∈ A) :
-    Convex 𝕜 {y ∈ A | ∃ t : 𝕜, 0 < t ∧ x + t • (x - y) ∈ A} := by
-  have shrink {y : E} {t : 𝕜} (ht : 0 < t) (hz : x + t • (x - y) ∈ A) {s : 𝕜} (hs : 0 ≤ s)
-      (hst : s ≤ t) : x + s • (x - y) ∈ A := by
-    simpa [smul_smul, div_mul_cancel₀ _ ht.ne'] using
-      hA.add_smul_mem hx hz (t := s / t) ⟨by positivity, (div_le_one ht).mpr hst⟩
-  rintro y₁ ⟨hy₁, t₁, ht₁, hz₁⟩ y₂ ⟨hy₂, t₂, ht₂, hz₂⟩ a b ha hb hab
-  have hs := lt_min ht₁ ht₂
-  refine ⟨hA hy₁ hy₂ ha hb hab, min t₁ t₂, hs, ?_⟩
-  convert hA (shrink ht₁ hz₁ hs.le (min_le_left _ _)) (shrink ht₂ hz₂ hs.le (min_le_right _ _))
-    ha hb hab using 1
-  obtain rfl := eq_sub_of_add_eq hab
-  module
-
-end LinearOrderedField
+/-- `x` is an extreme point of a convex set `A` if and only if `x ∈ A` and
+for all `y` if `x ± y` are both in `A` then `y = 0`. -/
+theorem Convex.mem_extremePoints_iff_forall_add_sub [Field 𝕜] [LinearOrder 𝕜]
+    [IsStrictOrderedRing 𝕜] [AddCommGroup E] [Module 𝕜 E] {A : Set E} (hA : Convex 𝕜 A) {x : E} :
+    x ∈ A.extremePoints 𝕜 ↔ x ∈ A ∧ ∀ y, x + y ∈ A → x - y ∈ A → y = 0 := by
+  rw [mem_extremePoints_iff_left, and_congr_right]
+  refine fun hx ↦ ⟨fun h y h1 h2 ↦ ?_, fun h y hy z hz ⟨α, β, hα, hβ, hαβ, hxyz⟩ ↦ ?_⟩
+  · simpa using h _ h1 _ h2 ⟨2⁻¹, 2⁻¹, by grind, by grind, by grind, by module⟩
+  · have := by simpa [sub_eq_zero, min_eq_iff, hα.ne', hβ.ne'] using h (min α β • (y - z))
+    rw [← hxyz, ← this, ← add_smul, hαβ, one_smul]
+    · rw [← hxyz, smul_sub, add_sub_left_comm, ← add_sub, ← add_assoc, ← add_smul, ← sub_smul]
+      apply hA hy hz <;> grind
+    · rw [← hxyz, smul_sub, ← sub_sub_eq_add_sub, sub_sub, ← add_smul, ← sub_add, ← sub_smul]
+      apply hA hy hz <;> grind
 
 section star
 variable {𝕜 E : Type*} [Semiring 𝕜] [StarRing 𝕜] [PartialOrder 𝕜] [StarOrderedRing 𝕜]

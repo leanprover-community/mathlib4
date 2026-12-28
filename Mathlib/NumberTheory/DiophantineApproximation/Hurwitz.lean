@@ -12,25 +12,24 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Hurwitz's Theorem in Diophantine Approximation
 
-This file proves **Hurwitz's approximation theorem**: if $\xi$ is an irrational real number, then
-there are infinitely many irreducible rationals $x/y$ such that
-$$\left|\xi - \frac{x}{y}\right| < \frac{1}{\sqrt{5}\,y^2} \,.$$
+This file proves *Hurwitz's approximation theorem*: if $`\xi` is an irrational real number, then
+there are infinitely many irreducible rationals `x/y` such that
+$$`\left|\xi - \frac{x}{y}\right| < \frac{1}{\sqrt{5}\,y^2} \,.`
 
 This strengthens the corresponding `Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational`
-(Dirichlet's Theorem) with constant $1$ proved in
-`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $\sqrt 5$ is
+(Dirichlet's Theorem) with constant `1` proved in
+`Mathlib/NumberTheory/DiophantineApproximation/Basic.lean`. In fact the constant $`\sqrt 5` is
 best possible, with the golden ratio being a counterexample for larger constants.
 
-The proof avoids continued fractions entirely, instead using *Farey brackets*, which are pairs of
-rationals $\frac{p}{q} < \xi < \frac{r}{s}$ with $qr - ps = 1$. We can show that at least one of
-$\frac{p}{q}$, $\frac{r}{s}$ and the mediant $\frac{p+r}{q+s}$ satisfies the bound, and by
-repeatedly constructing smaller intervals around $\xi$, infinitude is achieved.
+The proof avoids continued fractions entirely, instead using _Farey brackets_, which are pairs of
+rationals $`\frac{p}{q} < \xi < \frac{r}{s}` with `qr - ps = 1`. We can show that at least one of
+$`\frac{p}{q}`, $`\frac{r}{s}` and the mediant $`\frac{p+r}{q+s}` satisfies the bound, and by
+repeatedly constructing smaller intervals around $`\xi`, infinitude is achieved.
 
 ## Main definitions
 
 * `Real.Hurwitz.IsFarey`, defining a Farey interval on 4 integers `p, q, r, s` such that `0 < q, s`
   and `p/q < ξ < r/s` with `q*r - p*s = 1`.
-
 * `Real.Hurwitz.IsGoodApprox` defines a good approximation as one satisfying the Hurwitz bound
   without using division for simplicity. It can be accessed using `Real.Hurwitz.isGoodApprox_iff`.
 
@@ -52,8 +51,9 @@ Intermediate lemmas are stated in the division-free form `|y*ξ - x| * y * √5 
 
 ## References
 
-* [G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*][hardy2008introduction]
-* <https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_(number_theory)>
+* {cite "hardy2008introduction"}[G. H. Hardy and E. M. Wright, _An Introduction to the Theory of
+  Numbers_]
+* {url}`https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_(number_theory)`
 
 ## Tags
 
@@ -346,7 +346,7 @@ theorem exists_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_and_lt_of_irrational
 
 end Hurwitz
 
-/-- **Hurwitz's theorem.** For irrational `ξ`, the set `{q : ℚ | |ξ - q| < 1 / (√5 * q.den ^ 2)}`
+/-- *Hurwitz's theorem.* For irrational `ξ`, the set `{q : ℚ | |ξ - q| < 1 / (√5 * q.den ^ 2)}`
 is infinite. -/
 theorem infinite_rat_abs_sub_lt_one_div_sqrt_five_mul_den_sq_of_irrational (hξ : Irrational ξ) :
     {t : ℚ | |ξ - t| < 1 / (√5 * (t.den : ℝ) ^ 2)}.Infinite := by

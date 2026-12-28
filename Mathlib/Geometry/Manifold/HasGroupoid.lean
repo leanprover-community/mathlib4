@@ -203,43 +203,43 @@ end MaximalAtlas
 
 section Singleton
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 namespace OpenPartialHomeomorph
 
-variable (e : OpenPartialHomeomorph α H)
+variable (e : OpenPartialHomeomorph X H)
 
-/-- If a single open partial homeomorphism `e` from a space `α` into `H` has source covering the
-whole space `α`, then that open partial homeomorphism induces an `H`-charted space structure on `α`.
-(This condition is equivalent to `e` being an open embedding of `α` into `H`; see
+/-- If a single open partial homeomorphism `e` from a space `X` into `H` has source covering the
+whole space `X`, then that open partial homeomorphism induces an `H`-charted space structure on `X`.
+(This condition is equivalent to `e` being an open embedding of `X` into `H`; see
 `IsOpenEmbedding.singletonChartedSpace`.) -/
 @[instance_reducible]
-def singletonChartedSpace (h : e.source = Set.univ) : ChartedSpace H α where
+def singletonChartedSpace (h : e.source = Set.univ) : ChartedSpace H X where
   atlas := {e}
   chartAt _ := e
   mem_chart_source _ := by rw [h]; apply mem_univ
   chart_mem_atlas _ := by tauto
 
 @[simp, mfld_simps]
-theorem singletonChartedSpace_chartAt_eq (h : e.source = Set.univ) {x : α} :
-    @chartAt H _ α _ (e.singletonChartedSpace h) x = e :=
+theorem singletonChartedSpace_chartAt_eq (h : e.source = Set.univ) {x : X} :
+    @chartAt H _ X _ (e.singletonChartedSpace h) x = e :=
   rfl
 
-theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : α} :
-    (@chartAt H _ α _ (e.singletonChartedSpace h) x).source = Set.univ :=
+theorem singletonChartedSpace_chartAt_source (h : e.source = Set.univ) {x : X} :
+    (@chartAt H _ X _ (e.singletonChartedSpace h) x).source = Set.univ :=
   h
 
 theorem singletonChartedSpace_mem_atlas_eq (h : e.source = Set.univ)
-    (e' : OpenPartialHomeomorph α H) (h' : e' ∈ (e.singletonChartedSpace h).atlas) : e' = e :=
+    (e' : OpenPartialHomeomorph X H) (h' : e' ∈ (e.singletonChartedSpace h).atlas) : e' = e :=
   h'
 
-/-- Given an open partial homeomorphism `e` from a space `α` into `H`, if its source covers the
-whole space `α`, then the induced charted space structure on `α` is `HasGroupoid G` for any
+/-- Given an open partial homeomorphism `e` from a space `X` into `H`, if its source covers the
+whole space `X`, then the induced charted space structure on `X` is `HasGroupoid G` for any
 structure groupoid `G` which is closed under restrictions. -/
 theorem singleton_hasGroupoid (h : e.source = Set.univ) (G : StructureGroupoid H)
     [ClosedUnderRestriction G] :
     letI := e.singletonChartedSpace h
-    HasGroupoid α G :=
+    HasGroupoid X G :=
   { __ := e.singletonChartedSpace h
     compatible := by
       intro e' e'' he' he''
@@ -253,19 +253,19 @@ end OpenPartialHomeomorph
 
 namespace Topology.IsOpenEmbedding
 
-variable [Nonempty α]
+variable [Nonempty X]
 
-/-- An open embedding of `α` into `H` induces an `H`-charted space structure on `α`.
+/-- An open embedding of `X` into `H` induces an `H`-charted space structure on `X`.
 See `OpenPartialHomeomorph.singletonChartedSpace`. -/
 @[instance_reducible]
-def singletonChartedSpace {f : α → H} (h : IsOpenEmbedding f) : ChartedSpace H α :=
+def singletonChartedSpace {f : X → H} (h : IsOpenEmbedding f) : ChartedSpace H X :=
   (h.toOpenPartialHomeomorph f).singletonChartedSpace (toOpenPartialHomeomorph_source _ _)
 
-theorem singletonChartedSpace_chartAt_eq {f : α → H} (h : IsOpenEmbedding f) {x : α} :
-    ⇑(@chartAt H _ α _ h.singletonChartedSpace x) = f :=
+theorem singletonChartedSpace_chartAt_eq {f : X → H} (h : IsOpenEmbedding f) {x : X} :
+    ⇑(@chartAt H _ X _ h.singletonChartedSpace x) = f :=
   rfl
 
-theorem singleton_hasGroupoid {f : α → H} (h : IsOpenEmbedding f) (G : StructureGroupoid H)
+theorem singleton_hasGroupoid {f : X → H} (h : IsOpenEmbedding f) (G : StructureGroupoid H)
     [ClosedUnderRestriction G] : @HasGroupoid _ _ _ _ h.singletonChartedSpace G :=
   (h.toOpenPartialHomeomorph f).singleton_hasGroupoid (toOpenPartialHomeomorph_source _ _) G
 
@@ -342,11 +342,13 @@ theorem chartAt_inclusion_symm_eventuallyEq {U V : Opens M} (hUV : U ≤ V) {x :
     ⟨Opens.inclusion hUV x⟩ hUV
 end TopologicalSpace.Opens
 
-/-- Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
+/--
+Restricting a chart of `M` to an open subset `s` yields a chart in the maximal atlas of `s`.
 
 NB. We cannot deduce membership in `atlas H s` in general: by definition, this atlas contains
 precisely the restriction of each preferred chart at `x ∈ s` --- whereas `atlas H M`
-can contain more charts than these. -/
+can contain more charts than these.
+-/
 lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph M H}
     (he : e ∈ atlas H M) {s : Opens M} (hs : Nonempty s) {G : StructureGroupoid H} [HasGroupoid M G]
     [ClosedUnderRestriction G] : e.subtypeRestr hs ∈ G.maximalAtlas s := by
@@ -359,7 +361,7 @@ lemma StructureGroupoid.subtypeRestr_mem_maximalAtlas {e : OpenPartialHomeomorph
   exact ⟨G.trans_restricted he (chart_mem_atlas H (x : M)) hs,
          G.trans_restricted (chart_mem_atlas H (x : M)) he hs⟩
 
-/-! ### Structomorphisms -/
+/-! ## Structomorphisms -/
 
 /-- A `G`-diffeomorphism between two charted spaces is a homeomorphism which, when read in the
 charts, belongs to `G`. We avoid the word diffeomorph as it is too related to the smooth category,

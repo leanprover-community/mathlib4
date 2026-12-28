@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2020 Markus Himmel. All rights reserved.
+Copyright (c) 2020 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -9,15 +9,11 @@ public import Mathlib.Algebra.Category.ModuleCat.EpiMono
 public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.LinearAlgebra.Isomorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The concrete (co)kernels in the category of modules are (co)kernels in the categorical sense.
 -/
 
 @[expose] public section
-
 
 open CategoryTheory CategoryTheory.Limits
 

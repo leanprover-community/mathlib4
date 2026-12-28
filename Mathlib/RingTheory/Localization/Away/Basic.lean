@@ -26,12 +26,12 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 See `Mathlib/RingTheory/Localization/Basic.lean` for a design overview.
 
 ## Tags
+
 localization, ring localization, commutative ring localization, characteristic predicate,
 commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 section CommSemiring
 
@@ -249,11 +249,13 @@ instance (x : R) [IsLocalization.Away (algebraMap R A x) Aₚ] :
 set_option backward.isDefEq.respectTransparency false in
 /-- Given an algebra map `f : A →ₐ[R] B` and an element `a : A`, we may construct a map
 `Aₐ →ₐ[R] Bₐ`. -/
-noncomputable def mapₐ (f : A →ₐ[R] B) (a : A) [Away a Aₚ] [Away (f a) Bₚ] : Aₚ →ₐ[R] Bₚ :=
-  ⟨map Aₚ Bₚ f.toRingHom a, fun r ↦ by
-    dsimp only [AlgHom.toRingHom_eq_coe, map, RingHom.coe_coe, OneHom.toFun_eq_coe]
+noncomputable def mapₐ (f : A →ₐ[R] B) (a : A) [Away a Aₚ] [Away (f a) Bₚ] : Aₚ →ₐ[R] Bₚ where
+  __ := map Aₚ Bₚ f.toRingHom a
+  commutes' r := by
+    dsimp only [map, AlgHom.coe_toRingHom, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe,
+      MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass]
     rw [IsScalarTower.algebraMap_apply R A Aₚ, IsScalarTower.algebraMap_eq R B Bₚ]
-    simp⟩
+    simp
 
 @[simp]
 lemma mapₐ_apply (f : A →ₐ[R] B) (a : A) [Away a Aₚ] [Away (f a) Bₚ] (x : Aₚ) :
@@ -269,7 +271,7 @@ lemma mapₐ_injective_of_injective {f : A →ₐ[R] B} (a : A) [Away a Aₚ] [A
 lemma mapₐ_surjective_of_surjective {f : A →ₐ[R] B} (a : A) [Away a Aₚ] [Away (f a) Bₚ]
     (hf : Function.Surjective f) : Function.Surjective (mapₐ Aₚ Bₚ f a) :=
   have : IsLocalization (Submonoid.map f.toRingHom (Submonoid.powers a)) Bₚ := by
-    simp only [AlgHom.toRingHom_eq_coe, Submonoid.map_powers, RingHom.coe_coe]
+    simp only [Submonoid.map_powers, AlgHom.coe_toRingHom]
     infer_instance
   IsLocalization.map_surjective_of_surjective _ _ _ hf
 

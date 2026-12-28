@@ -10,9 +10,6 @@ public meta import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Data.PNat.Basic
 public import Mathlib.Tactic.Ring.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Additional instances for `ring` over `PNat`
 
@@ -33,7 +30,6 @@ instance : CSLift ℕ+ Nat where
 instance {n} : CSLiftVal (no_index (OfNat.ofNat (n + 1)) : ℕ+) (n + 1) := ⟨rfl⟩
 
 instance {n h} : CSLiftVal (Nat.toPNat n h) n := ⟨rfl⟩
-
 
 instance {n} : CSLiftVal (Nat.succPNat n) (n + 1) := ⟨rfl⟩
 

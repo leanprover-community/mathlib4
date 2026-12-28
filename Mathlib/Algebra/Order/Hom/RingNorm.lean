@@ -9,7 +9,6 @@ public import Mathlib.Algebra.GroupWithZero.Hom
 public import Mathlib.Algebra.Order.Hom.GroupNorm
 public import Mathlib.Algebra.Order.Ring.Defs
 
-
 /-!
 # Algebraic order homomorphism classes
 
@@ -18,12 +17,13 @@ This file defines hom classes for common properties at the intersection of order
 ## Typeclasses
 
 Ring norms
+
 * `RingSeminormClass`: Homs are submultiplicative group norms.
 * `RingNormClass`: Homs are ring seminorms that are also additive group norms.
 * `MulRingSeminormClass`: Homs are ring seminorms that are multiplicative.
 * `MulRingNormClass`: Homs are ring norms that are multiplicative.
 
-## Notes
+## Implementation notes
 
 Typeclasses for seminorms are defined here while types of seminorms are defined in
 `Analysis.Normed.Group.Seminorm` and `Analysis.Normed.Ring.Seminorm` because absolute values are
@@ -70,10 +70,12 @@ class MulRingSeminormClass (F : Type*) (α β : outParam Type*)
 attribute [instance 50]
   MulRingSeminormClass.toMonoidHomClass MulRingSeminormClass.toMonoidWithZeroHomClass
 
-/-- `MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
+/--
+`MulRingNormClass F α` states that `F` is a type of `β`-valued multiplicative norms on the
 ring `α`.
 
-You should extend this class when you extend `MulRingNorm`. -/
+You should extend this class when you extend `MulRingNorm`.
+-/
 class MulRingNormClass (F : Type*) (α β : outParam Type*)
     [NonAssocRing α] [Semiring β] [PartialOrder β] [FunLike F α β] : Prop
   extends MulRingSeminormClass F α β, AddGroupNormClass F α β

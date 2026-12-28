@@ -47,7 +47,7 @@ If `C` is a set ring (`MeasureTheory.IsSetRing C`), we have
 
 * `MeasureTheory.addContent_union_le`: for `s, t ∈ C`, `m (s ∪ t) ≤ m s + m t`
 * `MeasureTheory.addContent_le_sdiff`: for `s, t ∈ C`, `m s - m t ≤ m (s \ t)`
-* `IsSetRing.addContent_of_union`: a function on a ring of sets which is additive on pairs of
+* `IsSetRing.addContentOfUnion`: a function on a ring of sets which is additive on pairs of
   disjoint sets defines an additive content
 * `addContent_iUnion_eq_sum_of_tendsto_zero`: if an additive content is continuous at `∅`, then
   its value on a countable disjoint union is the sum of the values
@@ -521,7 +521,7 @@ lemma addContent_accumulate (m : AddContent G C) (hC : IsSetRing C)
 
 /-- A function which is additive on disjoint elements in a ring of sets `C` defines an
 additive content on `C`. -/
-def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
+def IsSetRing.addContentOfUnion (m : Set α → G) (hC : IsSetRing C) (m_empty : m ∅ = 0)
     (m_add : ∀ {s t : Set α} (_hs : s ∈ C) (_ht : t ∈ C), Disjoint s t → m (s ∪ t) = m s + m t) :
     AddContent G C where
   toFun := m
@@ -543,6 +543,9 @@ def IsSetRing.addContent_of_union (m : Set α → G) (hC : IsSetRing C) (m_empty
         Finset.sum_insert hsI, h h_ss.2 h_dis.1]
       exact h_sUnion_mem
 
+@[deprecated (since := "2026-12-21")]
+alias IsSetRing.addContent_of_union := IsSetRing.addContentOfUnion
+
 variable [PartialOrder G] [CanonicallyOrderedAdd G]
 
 lemma addContent_union_le (hC : IsSetRing C) (hs : s ∈ C) (ht : t ∈ C) :
@@ -562,7 +565,7 @@ lemma addContent_biUnion_le {ι : Type*} (hC : IsSetRing C) {s : ι → Set α}
     simp_rw [← Finset.mem_coe, Finset.coe_insert, Set.biUnion_insert]
     simp only [Finset.mem_insert, forall_eq_or_imp] at hs
     refine (addContent_union_le hC hs.1 (hC.biUnion_mem S hs.2)).trans ?_
-    exact add_le_add le_rfl (h hs.2)
+    grw [h hs.2]
 
 lemma le_addContent_sdiff (m : AddContent ℝ≥0∞ C) (hC : IsSetRing C) (hs : s ∈ C) (ht : t ∈ C) :
     m s - m t ≤ m (s \ t) := by

@@ -30,7 +30,7 @@ is represented by a Galois object.
 
 ## References
 
-* [lenstraGSchemes]: H. W. Lenstra. Galois theory for schemes.
+* {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_]
 -/
 
 public section
@@ -177,7 +177,7 @@ that has at each index `x : F.obj X` the element `x`.
 
 This `A` is Galois and evaluation at `a` is bijective.
 
-Reference: [lenstraGSchemes, 3.14]
+Reference: {cite "lenstraGSchemes"}[H. W. Lenstra, _Galois theory for schemes_], 3.14
 -/
 
 variable [GaloisCategory C] (F : C ⥤ FintypeCat.{w}) [FiberFunctor F]

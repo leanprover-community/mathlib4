@@ -19,13 +19,12 @@ This file defines the `comap` function on `MvPolynomial`.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ : Type*` (indexing the variables)
+* `σ : Type*` (indexing the variables)
 
-+ `R : Type*` `[CommSemiring R]` (the coefficients)
+* `R : Type*` `[CommSemiring R]` (the coefficients)
 -/
 
 @[expose] public section
-
 
 namespace MvPolynomial
 

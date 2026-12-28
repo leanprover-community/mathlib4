@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Data.Multiset.Bind
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Cartesian product of multisets
 
@@ -19,7 +16,6 @@ set_option doc.verso.suggestions false
 -/
 
 @[expose] public section
-
 
 namespace Multiset
 

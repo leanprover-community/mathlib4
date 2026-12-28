@@ -17,11 +17,11 @@ This file defines irreducible trinomials and proves an irreducibility criterion.
 
 ## Main definitions
 
-- `Polynomial.IsUnitTrinomial`
+* `Polynomial.IsUnitTrinomial`
 
 ## Main results
 
-- `Polynomial.IsUnitTrinomial.irreducible_of_coprime`: An irreducibility criterion for unit
+* `Polynomial.IsUnitTrinomial.irreducible_of_coprime`: An irreducibility criterion for unit
   trinomials.
 -/
 

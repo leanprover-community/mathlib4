@@ -15,7 +15,7 @@ public import Mathlib.Topology.Instances.AddCircle.Real  -- shake: keep (used in
 We define the normed group structure on `AddCircle p`, for `p : ℝ`. For example if `p = 1` then:
 `‖(x : AddCircle 1)‖ = |x - round x|` for any `x : ℝ` (see `UnitAddCircle.norm_eq`).
 
-## Main definitions:
+## Main definitions
 
 * `AddCircle.norm_eq`: a characterisation of the norm on `AddCircle p`
 
@@ -25,7 +25,6 @@ We define the normed group structure on `AddCircle p`, for `p : ℝ`. For exampl
 -/
 
 public section
-
 
 noncomputable section
 

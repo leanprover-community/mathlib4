@@ -23,7 +23,6 @@ reflect isomorphisms for any preadditive category `C`.
 
 public section
 
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Idempotents Opposite
 
 open scoped Simplicial

@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Ideal.Operations
 
 import Mathlib.LinearAlgebra.DFinsupp
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # An additional lemma about coprime ideals
 
@@ -21,7 +18,6 @@ It is on a separate file due to import requirements.
 -/
 
 public section
-
 
 namespace Ideal
 

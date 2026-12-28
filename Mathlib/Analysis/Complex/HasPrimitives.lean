@@ -111,9 +111,11 @@ lemma wedgeIntegral_add_wedgeIntegral_eq (z w : ℂ) (f : ℂ → E) :
 def IsConservativeOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∀ z w, Rectangle z w ⊆ U → wedgeIntegral z w f = - wedgeIntegral w z f
 
-/-- A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
+/--
+A function `f` `IsExactOn` in `U` if it is the complex derivative of a function on `U`.
 
-In complex variable theory, this is also referred to as "having a primitive". -/
+In complex variable theory, this is also referred to as "having a primitive".
+-/
 def IsExactOn (f : ℂ → E) (U : Set ℂ) : Prop :=
   ∃ g, ∀ z ∈ U, HasDerivAt g (f z) z
 

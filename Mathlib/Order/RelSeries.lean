@@ -220,14 +220,18 @@ theorem length_pos [r.IsIrrefl] : 0 < s.length ↔ {x | x ∈ s}.Nontrivial :=
 lemma length_eq_zero [r.IsIrrefl] : s.length = 0 ↔ {x | x ∈ s}.Subsingleton := by
   rw [← not_ne_iff, length_ne_zero, Set.not_nontrivial_iff]
 
-/-- Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
+/--
+Start of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its head is `a₀`.
 
-Since a relation series is assumed to be non-empty, this is well defined. -/
+Since a relation series is assumed to be non-empty, this is well defined.
+-/
 def head (x : RelSeries r) : α := x 0
 
-/-- End of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its last element is `aₙ`.
+/--
+End of a series, i.e. for `a₀ -r→ a₁ -r→ ... -r→ aₙ`, its last element is `aₙ`.
 
-Since a relation series is assumed to be non-empty, this is well defined. -/
+Since a relation series is assumed to be non-empty, this is well defined.
+-/
 def last (x : RelSeries r) : α := x <| Fin.last _
 
 lemma apply_zero (p : RelSeries r) : p 0 = p.head := rfl
@@ -852,6 +856,17 @@ lemma nonempty_of_finiteDimensionalOrder [FiniteDimensionalOrder α] : Nonempty 
   obtain ⟨p, _⟩ := (SetRel.finiteDimensional_iff _).mp ‹_›
   exact ⟨p 0⟩
 
+/-- This is not an instance because it causes a significant slowdown in typeclass synthesis
+via `Submodule`s `IsArtinian → IsNoetherian → FiniteDimensionalOrder` instance. -/
+lemma _root_.FiniteDimensionalOrder.wellFoundedLT [FiniteDimensionalOrder α] : WellFoundedLT α :=
+  SetRel.IsWellFounded.of_finiteDimensional {(a, b) : α × α | a < b}
+
+/-- This is not an instance because it causes a significant slowdown in typeclass synthesis
+via `Submodule`s `IsArtinian → IsNoetherian → FiniteDimensionalOrder` instance. -/
+@[to_dual existing]
+lemma _root_.FiniteDimensionalOrder.wellFoundedGT [FiniteDimensionalOrder α] : WellFoundedGT α :=
+  SetRel.IsWellFounded.inv_of_finiteDimensional {(a, b) : α × α | a < b}
+
 variable {α}
 
 lemma longestOf_is_longest [FiniteDimensionalOrder α] (x : LTSeries α) :
@@ -862,7 +877,6 @@ lemma longestOf_len_unique [FiniteDimensionalOrder α] (p : LTSeries α)
     (is_longest : ∀ (q : LTSeries α), q.length ≤ p.length) :
     p.length = (LTSeries.longestOf α).length :=
   le_antisymm (longestOf_is_longest _) (is_longest _)
-
 
 lemma strictMono (x : LTSeries α) : StrictMono x :=
   fun _ _ h => x.rel_of_lt h

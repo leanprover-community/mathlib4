@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.ContinuedFractions.Translations
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Stabilisation of gcf Computations Under Termination
 
@@ -19,7 +16,6 @@ We show that the continuants and convergents of a gcf stabilise once the gcf ter
 -/
 
 public section
-
 
 namespace GenContFract
 

@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases and dimensionality of tensor products of modules
 
@@ -20,7 +17,6 @@ and shows that the tensor product of free modules is again free.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

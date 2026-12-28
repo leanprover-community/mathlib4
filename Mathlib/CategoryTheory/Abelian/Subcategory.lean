@@ -5,7 +5,6 @@ Authors: Justus Springer
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 
 /-!

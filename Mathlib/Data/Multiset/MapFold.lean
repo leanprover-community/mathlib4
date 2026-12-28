@@ -38,7 +38,6 @@ namespace Multiset
 
 /-! ### `Multiset.map` -/
 
-
 /-- `map f s` is the lift of the list `map` operation. The multiplicity
   of `b` in `map f s` is the number of `a ∈ s` (counting multiplicity)
   such that `f a = b`. -/
@@ -59,7 +58,7 @@ theorem map_hcongr {β' : Type v} {m : Multiset α} {f : α → β} {f' : α →
 
 theorem forall_mem_map_iff {f : α → β} {p : β → Prop} {s : Multiset α} :
     (∀ y ∈ s.map f, p y) ↔ ∀ x ∈ s, p (f x) :=
-  Quotient.inductionOn' s fun _L => List.forall_mem_map
+  Quotient.inductionOn s fun _L => List.forall_mem_map
 
 @[simp, norm_cast] lemma map_coe (f : α → β) (l : List α) : map f l = l.map f := rfl
 
@@ -215,7 +214,6 @@ theorem map_surjective_of_surjective {f : α → β} (hf : Function.Surjective f
     exact ⟨y ::ₘ t, map_cons _ _ _⟩
 
 /-! ### `Multiset.fold` -/
-
 
 section foldl
 
@@ -377,7 +375,6 @@ lemma sub_eq_fold_erase (s t : Multiset α) : s - t = foldl erase s t :=
 end sub
 
 /-! ### Lift a relation to `Multiset`s -/
-
 
 section Rel
 

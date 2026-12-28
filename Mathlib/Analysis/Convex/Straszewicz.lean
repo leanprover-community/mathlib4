@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 import Mathlib.Analysis.Convex.Compact
-import Mathlib.Analysis.Convex.Strict.Exposed
+import Mathlib.Analysis.Convex.Strict.Extreme
 import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.LocallyConvex.Separation
@@ -39,9 +39,9 @@ along a continuous linear equivalence. There, for an extreme point `x` and `ε >
 
 ## References
 
-* [S. Straszewicz, *Über exponierte Punkte abgeschlossener Punktmengen* (§6)][straszewicz1935],
-  for compact sets
-* [R. T. Rockafellar, *Convex Analysis* (Theorem 18.6)][rockafellar1970], for closed sets
+* {cite "straszewicz1935"}[S. Straszewicz, _Über exponierte Punkte abgeschlossener Punktmengen_]
+  (§6), for compact sets
+* {cite "rockafellar1970"}[R. T. Rockafellar, _Convex Analysis_] (Theorem 18.6), for closed sets
 -/
 
 open Set
@@ -94,7 +94,7 @@ theorem extremePoints_subset_closure_exposedPoints_inner {K : Set E}
   have hH : IsCompact (convexHull ℝ (K ∩ sphere x ε)) :=
     ((isCompact_sphere x ε).inter_left hK).convexHull ℝ
   obtain ⟨c, hcH⟩ := (convex_convexHull ℝ _).exists_forall_dist_lt_dist_of_notMem hH.isClosed
-    hH.isBounded fun h ↦ (hsub h).2 (mem_singleton x)
+    hH.isBounded fun h ↦ (hsub h).2 rfl
   -- A point `y` of `K ∩ closedBall x ε` farthest from `c` is at least as far from `c` as `x`, so
   -- it is not on `sphere x ε`: it lies in `ball x ε`, where `closedBall x ε` is a neighborhood of
   -- `y`.
@@ -103,8 +103,12 @@ theorem extremePoints_subset_closure_exposedPoints_inner {K : Set E}
     (f := (dist · c)) (by fun_prop)
   have hyB : y ∈ ball x ε := mem_ball.mpr <| (mem_closedBall.mp hyKB.2).lt_of_ne fun h ↦
     (hcH _ (subset_convexHull ℝ _ ⟨hyKB.1, mem_sphere.mpr h⟩)).not_ge (hymax hxKB)
+  -- `y` is an exposed point of `closedBall c (dist y c)`, which contains `K ∩ closedBall x ε`.
+  obtain ⟨-, f, hf⟩ : y ∈ (closedBall c (dist y c)).exposedPoints ℝ := by
+    rw [(strictConvex_closedBall ℝ c _).exposedPoints_eq_extremePoints]
+    exact StrictConvexSpace.sphere_subset_extremePoints_closedBall c _ (mem_sphere.mpr rfl)
   exact ⟨y, (hc.mem_exposedPoints_inter_iff (closedBall_mem_nhds_of_mem hyB)).mp
-    (StrictConvexSpace.mem_exposedPoints_of_isMaxOn_dist hyKB hymax), hyB⟩
+    ⟨hyKB, f, fun z hz ↦ hf z (mem_closedBall.2 (hymax hz))⟩, hyB⟩
 
 end InnerProduct
 
@@ -113,7 +117,7 @@ public section
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [FiniteDimensional ℝ E] [T2Space E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 
-/-- **Straszewicz's theorem**: in a finite-dimensional Hausdorff real topological vector space,
+/-- *Straszewicz's theorem*: in a finite-dimensional Hausdorff real topological vector space,
 every extreme point of a closed convex set is a limit of exposed points. -/
 theorem IsClosed.extremePoints_subset_closure_exposedPoints {K : Set E}
     (hK : IsClosed K) (hc : Convex ℝ K) : K.extremePoints ℝ ⊆ closure (K.exposedPoints ℝ) := by

@@ -39,6 +39,10 @@ instance : IsStableUnderRetracts (⊥ : ObjectProperty C) where
 instance : IsStableUnderRetracts (⊤ : ObjectProperty C) where
   of_retract _ _ := by trivial
 
+instance {P₁ P₂ : ObjectProperty C} [P₁.IsStableUnderRetracts] [P₂.IsStableUnderRetracts] :
+    (P₁ ⊓ P₂).IsStableUnderRetracts where
+  of_retract r h := ⟨P₁.prop_of_retract r h.1, P₂.prop_of_retract r h.2⟩
+
 instance {ι : Sort*} (P : ι → ObjectProperty C) [∀ i, (P i).IsStableUnderRetracts] :
     (⨅ i, P i).IsStableUnderRetracts where
   of_retract r h := by
@@ -54,17 +58,20 @@ variable [P.IsStableUnderRetracts]
 instance : P.IsClosedUnderIsomorphisms where
   of_iso i h := IsStableUnderRetracts.of_retract i.symm.retract h
 
+instance {D : Type*} [Category* D] (F : D ⥤ C) : (P.inverseImage F).IsStableUnderRetracts where
+  of_retract r h := P.prop_of_retract (r.map _) h
+
 -- see Note [lower instance priority]
 instance (priority := 100) [HasZeroObject C] [P.Nonempty] : P.ContainsZero where
   exists_zero := ⟨0, isZero_zero _, of_retract ((isZero_zero _).retract _) P.prop_arbitrary⟩
 
 lemma of_binaryBicone_left [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P X :=
-  of_retract c.retract_left h
+  of_retract c.retractLeft h
 
 lemma of_binaryBicone_right [HasZeroMorphisms C] {X Y : C} (c : BinaryBicone X Y) (h : P c.pt) :
     P Y :=
-  of_retract c.retract_right h
+  of_retract c.retractRight h
 
 lemma of_biprod_left [HasZeroMorphisms C] {X Y : C} [HasBinaryBiproduct X Y] (h : P (X ⊞ Y)) :
     P X :=

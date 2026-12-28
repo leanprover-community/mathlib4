@@ -4,6 +4,9 @@ public import Mathlib.Analysis.Rat.NatSqrt.Real
 public import Mathlib.Tactic.Eval
 public import Mathlib.Tactic.NormNum.NatSqrt
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 open Nat
 
 /-

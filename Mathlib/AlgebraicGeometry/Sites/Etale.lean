@@ -28,15 +28,15 @@ namespace AlgebraicGeometry.Scheme
 
 /-- Big étale site: the étale precoverage on the category of schemes. -/
 def etalePrecoverage : Precoverage Scheme.{u} :=
-  precoverage @Etale
+  precoverage etale
 
 /-- Big étale site: the étale pretopology on the category of schemes. -/
 def etalePretopology : Pretopology Scheme.{u} :=
-  pretopology @Etale
+  pretopology etale
 
 /-- Big étale site: the étale topology on the category of schemes. -/
 abbrev etaleTopology : GrothendieckTopology Scheme.{u} :=
-  grothendieckTopology @Etale
+  grothendieckTopology etale
 
 lemma zariskiTopology_le_etaleTopology : zariskiTopology ≤ etaleTopology := by
   apply grothendieckTopology_monotone
@@ -46,12 +46,11 @@ lemma zariskiTopology_le_etaleTopology : zariskiTopology ≤ etaleTopology := by
 /-- The small étale site of a scheme is the Grothendieck topology on the
 category of schemes étale over `X` induced from the étale topology on `Scheme.{u}`. -/
 def smallEtaleTopology (X : Scheme.{u}) : GrothendieckTopology X.Etale :=
-  X.smallGrothendieckTopology (P := @Etale)
+  X.smallGrothendieckTopology (P := etale)
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The pretopology generating the small étale site. -/
 def smallEtalePretopology (X : Scheme.{u}) : Pretopology X.Etale :=
-  X.smallPretopology (Q := @Etale) (P := @Etale)
+  X.smallPretopology (Q := etale) (P := etale)
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -73,7 +72,7 @@ lemma ofArrows_mem_smallEtaleTopology_iff
       have := Set.mem_univ w
       simpa [← hf]
     choose i z hz using this
-    let V : Cover (precoverage @Etale) W.left :=
+    let V : Cover (precoverage etale) W.left :=
       Cover.mkOfCovers W.left (fun w ↦ (Z (i w)).left)
         (fun w ↦ (f (i w)).left) (fun w ↦ ⟨_, _, hz w⟩) inferInstance
     let : Cover.Over X V :=
@@ -84,7 +83,7 @@ lemma ofArrows_mem_smallEtaleTopology_iff
     rintro _ _ ⟨w⟩
     refine ⟨_, 𝟙 _, _, ⟨i w⟩, by cat_disch⟩
 
-instance {S : Scheme.{u}} (𝒰 : S.Cover (precoverage @Etale)) (i : 𝒰.I₀) : Etale (𝒰.f i) :=
+instance {S : Scheme.{u}} (𝒰 : S.Cover (precoverage etale)) (i : 𝒰.I₀) : Etale (𝒰.f i) :=
   𝒰.map_prop i
 
 set_option backward.isDefEq.respectTransparency false in

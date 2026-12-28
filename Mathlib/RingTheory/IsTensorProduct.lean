@@ -12,12 +12,12 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 
 ## Main definitions
 
-- `IsTensorProduct`: A predicate on `f : M₁ →ₗ[R] M₂ →ₗ[R] M` expressing that `f` realizes `M` as
+* `IsTensorProduct`: A predicate on `f : M₁ →ₗ[R] M₂ →ₗ[R] M` expressing that `f` realizes `M` as
   the tensor product of `M₁ ⊗[R] M₂`. This is defined by requiring the lift `M₁ ⊗[R] M₂ → M` to be
   bijective.
-- `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
+* `IsBaseChange`: A predicate on an `R`-algebra `S` and a map `f : M →ₗ[R] N` with `N` being an
   `S`-module, expressing that `f` realizes `N` as the base change of `M` along `R → S`.
-- `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
+* `Algebra.IsPushout`: A predicate on the following diagram of scalar towers
   ```
     R  →  S
     ↓     ↓
@@ -26,7 +26,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
   asserting that is a pushout diagram (i.e. `S' = S ⊗[R] R'`)
 
 ## Main results
-- `TensorProduct.isBaseChange`: `S ⊗[R] M` is the base change of `M` along `R → S`.
+
+* `TensorProduct.isBaseChange`: `S ⊗[R] M` is the base change of `M` along `R → S`.
 -/
 
 @[expose] public section
@@ -159,7 +160,6 @@ protected theorem map_pow (i : M₁ →ₗ[R] M₁) (j : M₂ →ₗ[R] M₂) (n
   | succ n ih => simp only [pow_succ, ih, hf.map_mul]
 
 end map
-
 
 section
 
@@ -615,17 +615,18 @@ class Algebra.IsPushout : Prop where
 
 /-- The isomorphism `S' ≃ S ⊗[R] R` given `Algebra.IsPushout R S R' S'`. -/
 noncomputable
-def Algebra.IsPushout.equiv [h : Algebra.IsPushout R S R' S'] : S ⊗[R] R' ≃ₐ[S] S' where
-  __ := h.out.equiv
-  map_mul' x y := by
-    dsimp
-    induction x with
-    | add x y _ _ => simp [*, add_mul]
-    | tmul a b =>
-      induction y with
-      | add x y _ _ => simp [*, mul_add]
-      | tmul x y => simp [IsBaseChange.equiv_tmul, Algebra.smul_def, mul_mul_mul_comm]
-  commutes' := by simp [IsBaseChange.equiv_tmul, Algebra.smul_def]
+def Algebra.IsPushout.equiv [h : Algebra.IsPushout R S R' S'] : S ⊗[R] R' ≃ₐ[S] S' :=
+  .ofCommutes
+    { __ := h.out.equiv
+      map_mul' x y := by
+        dsimp
+        induction x with
+        | add x y _ _ => simp [*, add_mul]
+        | tmul a b =>
+          induction y with
+          | add x y _ _ => simp [*, mul_add]
+          | tmul x y => simp [IsBaseChange.equiv_tmul, Algebra.smul_def, mul_mul_mul_comm] }
+    fun _ ↦ by simp [IsBaseChange.equiv_tmul, Algebra.smul_def]
 
 lemma Algebra.IsPushout.equiv_tmul [h : Algebra.IsPushout R S R' S'] (a : S) (b : R') :
     equiv R S R' S' (a ⊗ₜ b) = algebraMap _ _ a * algebraMap _ _ b :=
@@ -740,8 +741,9 @@ Let the following be a commutative diagram of rings
   R' →  S' →  T'
 ```
 where the left-hand square is a pushout. Then the following are equivalent:
-- the big rectangle is a pushout.
-- the right-hand square is a pushout.
+
+* the big rectangle is a pushout.
+* the right-hand square is a pushout.
 
 Note that this is essentially the isomorphism `T ⊗[S] (S ⊗[R] R') ≃ₐ[T] T ⊗[R] R'`.
 -/
@@ -821,11 +823,9 @@ variable (C : Type*) [CommRing C] [Algebra R C] [Algebra A C] [IsScalarTower R A
 
 /-- Algebra version of `IsPushout.cancelBaseChange`. -/
 noncomputable def IsPushout.cancelBaseChangeAlg : B ⊗[A] C ≃ₐ[S] S ⊗[R] C := by
-  refine AlgEquiv.symm
-    (AlgEquiv.ofLinearEquiv (IsPushout.cancelBaseChange R S A B C).symm ?_ ?_)
-  · simp [TensorProduct.one_def]
-  · apply LinearMap.map_mul_of_map_mul_tmul
-    simp
+  refine (AlgEquiv.ofLinearEquiv (IsPushout.cancelBaseChange R S A B C).symm ?_).symm
+  apply LinearMap.map_mul_of_map_mul_tmul
+  simp
 
 @[simp]
 lemma IsPushout.toLinearEquiv_cancelBaseChangeAlg :

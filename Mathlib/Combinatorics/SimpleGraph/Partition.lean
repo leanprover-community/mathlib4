@@ -14,7 +14,6 @@ This module provides an interface for dealing with partitions on simple graphs. 
 a graph `G`, with vertices `V`, is a set `P` of disjoint nonempty subsets of `V` such that:
 
 * The union of the subsets in `P` is `V`.
-
 * Each element of `P` is an independent set. (Each subset contains no pair of adjacent vertices.)
 
 Graph partitions are graph colorings that do not name their colors.  They are adjoint in the
@@ -27,14 +26,10 @@ graph colorings and back is the identity.
 ## Main definitions
 
 * `SimpleGraph.Partition` is a structure to represent a partition of a simple graph.
-
 * `SimpleGraph.Partition.PartsCardLe` is whether a given partition is an `n`-partition.
   (a partition with at most `n` parts).
-
 * `SimpleGraph.Partitionable n` is whether a given graph is `n`-partite.
-
 * `SimpleGraph.Partition.toColoring` creates colorings from partitions.
-
 * `SimpleGraph.Coloring.toPartition` creates partitions from colorings.
 
 ## Main statements

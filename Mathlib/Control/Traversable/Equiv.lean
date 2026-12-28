@@ -10,7 +10,6 @@ public import Mathlib.Logic.Equiv.Defs
 
 import Batteries.Tactic.SeqFocus
 
-
 /-!
 # Transferring `Traversable` instances along isomorphisms
 
@@ -28,7 +27,6 @@ This file allows to transfer `Traversable` instances along isomorphisms.
 -/
 
 @[expose] public section
-
 
 universe u
 

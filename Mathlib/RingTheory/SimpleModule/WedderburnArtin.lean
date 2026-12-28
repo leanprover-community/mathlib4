@@ -18,19 +18,15 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 
 * `IsSimpleRing.tfae`: a simple ring is semisimple iff it is Artinian,
   iff it has a minimal left ideal.
-
 * `isSimpleRing_isArtinianRing_iff`: a ring is simple Artinian iff it is semisimple, isotypic,
   and nontrivial.
-
 * `IsSimpleRing.exists_algEquiv_matrix_end_mulOpposite`: a simple Artinian algebra is
   isomorphic to a (finite-dimensional) matrix algebra over a division algebra. The division
   algebra is the opposite of the endomorphism algebra of a simple (i.e., minimal) left ideal.
-
 * `IsSemisimpleRing.exists_algEquiv_pi_matrix_end_mulOpposite`: a semisimple algebra is
   isomorphic to a finite direct product of matrix algebras over division algebras. The division
   algebras are the opposites of the endomorphism algebras of the simple (i.e., minimal)
   left ideals.
-
 * `IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite`,
   `IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing_finite`:
   if the simple Artinian / semisimple algebra is finite as a module over a base ring, then the
