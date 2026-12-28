@@ -134,9 +134,9 @@ theorem lintegral_comp_emb (hge : MeasurableEmbedding g) (f : β → ℝ≥0∞)
     ∫⁻ a, f (g a) ∂μ = ∫⁻ b, f b ∂ν := by rw [← hg.map_eq, hge.lintegral_map]
 
 theorem setLIntegral_comp_preimage
-    {s : Set β} (hs : MeasurableSet s) {f : β → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ a in g ⁻¹' s, f (g a) ∂μ = ∫⁻ b in s, f b ∂ν := by
-  rw [← hg.map_eq, setLIntegral_map' hs hf.aemeasurable hg.aemeasurable]
+    {s : Set β} (hs : NullMeasurableSet s ν) {f : β → ℝ≥0∞} (hf : AEMeasurable f ν) :
+    ∫⁻ a in g ⁻¹' s, f (g a) ∂μ = ∫⁻ b in s, f b ∂ν :=
+  (hg.restrict_preimage₀ hs).lintegral_comp' hf.restrict
 
 theorem setLIntegral_comp_preimage_emb (hge : MeasurableEmbedding g) (f : β → ℝ≥0∞) (s : Set β) :
     ∫⁻ a in g ⁻¹' s, f (g a) ∂μ = ∫⁻ b in s, f b ∂ν := by
