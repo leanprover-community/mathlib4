@@ -40,8 +40,8 @@ open scoped NNReal ENNReal Topology
 
 namespace IsLocDoublingMeasure
 
-variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
-  [IsLocDoublingMeasure μ]
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  [SecondCountableTopology X] (μ : Measure X) [IsLocDoublingMeasure μ] [μ.OuterRegular]
 
 /-- In a space with a locally doubling measure, any null set `s` can be covered with
 closed balls whose measures add up to at most `ε`, for any positive `ε`. This works even if one
@@ -50,7 +50,6 @@ restricts the set of allowed radii around a point `x` to a set `f x` which accum
 See `Besicovitch.exists_closedBall_covering_tsum_measure_le` for a version for any set `s`
 in a space with the Besicovitch covering property. -/
 theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero
-    [OpensMeasurableSpace X] [SecondCountableTopology X] [μ.OuterRegular]
     {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : X → Set ℝ) {s : Set X} (hμs : μ s = 0)
     (hf : ∀ x ∈ s, ∃ᶠ r in 𝓝[>] 0, r ∈ f x) :
     ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
@@ -135,8 +134,7 @@ theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero
         grw [hμU]
         exact ENNReal.mul_div_le
 
-instance [OpensMeasurableSpace X] [SecondCountableTopology X] [μ.OuterRegular] :
-    μ.ClosedBallCoveringMeasure where
+instance : μ.ClosedBallCoveringMeasure where
   exists_covering' := exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ
 
 end IsLocDoublingMeasure
