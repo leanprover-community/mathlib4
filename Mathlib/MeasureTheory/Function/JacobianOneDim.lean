@@ -189,7 +189,7 @@ theorem lintegral_image_eq_lintegral_deriv_mul_of_monotoneOn (hs : MeasurableSet
       setLIntegral_measure_zero a _ (a_count.measure_zero volume)
     rw [← h_union, lintegral_union (hb.union hc) h_disj, this, zero_add]
     have : ∫⁻ x in b, ENNReal.ofReal (f' x) * u (f x) = 0 :=
-      setLIntegral_eq_zero hb (fun x hx ↦ by simp [deriv_b x hx])
+      setLIntegral_eq_zero fun x hx ↦ by simp [deriv_b x hx]
     rw [lintegral_union hc h_disj', this, zero_add]
   have J : ∫⁻ x in f '' s, u x = ∫⁻ x in f '' c, u x := by
     apply setLIntegral_congr

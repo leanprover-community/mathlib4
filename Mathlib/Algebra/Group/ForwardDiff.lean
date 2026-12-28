@@ -18,7 +18,7 @@ defined for this operator, scoped in namespace `fwdDiff`.
 
 We prove two key formulae about this operator:
 
-* `shift_eq_sum_fwdDiff_iter`: the **Gregory-Newton formula**, expressing `f (y + n • h)` as a
+* `shift_eq_sum_fwdDiff_iter`: the *Gregory-Newton formula*, expressing `f (y + n • h)` as a
   linear combination of forward differences of `f` at `y`, for `n ∈ ℕ`;
 * `fwdDiff_iter_eq_sum_shift`: formula expressing the `n`-th forward difference of `f` at `y` as
   a linear combination of `f (y + k • h)` for `0 ≤ k ≤ n`.
@@ -159,7 +159,7 @@ lemma fwdDiff_comp_add (f : M → G) (m : M) (y : M) :
   fwdDiff_iter_comp_add h f m 1 y
 
 /--
-**Gregory-Newton formula** expressing `f (y + n • h)` in terms of the iterated forward differences
+*Gregory-Newton formula* expressing `f (y + n • h)` in terms of the iterated forward differences
 of `f` at `y`.
 -/
 theorem shift_eq_sum_fwdDiff_iter (f : M → G) (n : ℕ) (y : M) :

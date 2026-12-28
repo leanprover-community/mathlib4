@@ -519,14 +519,14 @@ variable [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] [Algebr
   [IsScalarTower R S B] (f : A →ₐ[S] B) (x y x₁ y₁ x₂ y₂ ℓ : A)
 
 lemma baseChange_negPolynomial :
-    (W'⁄B).negPolynomial = (W'⁄A).negPolynomial.map (mapRingHom f.toRingHom) := by
+    (W'⁄B).negPolynomial = (W'⁄A).negPolynomial.map (mapRingHom f) := by
   rw [← map_negPolynomial, map_baseChange]
 
 lemma baseChange_negY : (W'⁄B).negY (f x) (f y) = f ((W'⁄A).negY x y) := by
   rw [← AlgHom.coe_toRingHom, ← map_negY, map_baseChange]
 
 lemma baseChange_addPolynomial :
-    (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f.toRingHom := by
+    (W'⁄B).addPolynomial (f x) (f y) (f ℓ) = ((W'⁄A).addPolynomial x y ℓ).map f := by
   rw [← AlgHom.coe_toRingHom, ← map_addPolynomial, map_baseChange]
 
 lemma baseChange_addX : (W'⁄B).addX (f x₁) (f x₂) (f ℓ) = f ((W'⁄A).addX x₁ x₂ ℓ) := by

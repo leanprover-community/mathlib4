@@ -64,7 +64,7 @@ private lemma exists_affineCombination_eq_smul_eq_aux {p : ι → P} (hp : Affin
     · simp [Finset.sum_add_distrib, ← Finset.mul_sum, hw, hfs]
     · simp [Finset.sum_add_distrib, ← Finset.mul_sum, hw, hfs]
 
-/-- A version of **Ceva's theorem** for an arbitrary indexed affinely independent family of points:
+/-- A version of *Ceva's theorem* for an arbitrary indexed affinely independent family of points:
 consider some lines, each through one of the points and an affine combination of the points, and
 suppose they concur at `p'`; then `p'` is an affine combination of the points with weights
 proportional to those in the respective affine combinations. -/
@@ -96,7 +96,7 @@ lemma exists_affineCombination_eq_smul_eq {p : ι → P} (hp : AffineIndependent
     Finset.coe_insert, Set.insert_sdiff_of_mem, fsx, wx]
   grind
 
-/-- A version of **Ceva's theorem** for a finite indexed affinely independent family of points:
+/-- A version of *Ceva's theorem* for a finite indexed affinely independent family of points:
 consider some lines, each through one of the points and an affine combination of the points, and
 suppose they concur at `p'`; then `p'` is an affine combination of the points with weights
 proportional to those in the respective affine combinations. -/
@@ -129,7 +129,7 @@ section CommRing
 
 variable [CommRing k] [NoZeroDivisors k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 
-/-- **Ceva's theorem** for a triangle, expressed in terms of multiplying weights. -/
+/-- *Ceva's theorem* for a triangle, expressed in terms of multiplying weights. -/
 lemma prod_eq_prod_one_sub_of_mem_line_point_lineMap {t : Triangle k P} {r : Fin 3 → k} {p' : P}
     (hp' : ∀ i : Fin 3, p' ∈
       line[k, t.points i, AffineMap.lineMap (t.points (i + 1)) (t.points (i + 2)) (r i)]) :
@@ -198,7 +198,7 @@ section Field
 
 variable [Field k] [AddCommGroup V] [Module k V] [AffineSpace V P]
 
-/-- **Ceva's theorem** for a triangle, expressed using division. -/
+/-- *Ceva's theorem* for a triangle, expressed using division. -/
 lemma prod_div_one_sub_eq_one_of_mem_line_point_lineMap {t : Triangle k P} {r : Fin 3 → k}
     (hr0 : ∀ i, r i ≠ 0) {p' : P} (hp' : ∀ i : Fin 3, p' ∈
       line[k, t.points i, AffineMap.lineMap (t.points (i + 1)) (t.points (i + 2)) (r i)]) :
