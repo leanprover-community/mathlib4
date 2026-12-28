@@ -64,14 +64,14 @@ inductive strictColimitsOfShape : ObjectProperty C
 variable {P} in
 lemma strictColimitsOfShape_monotone {Q : ObjectProperty C} (h : P ≤ Q) :
     P.strictColimitsOfShape J ≤ Q.strictColimitsOfShape J := by
-  rintro _ ⟨F, hF⟩
+  rintro - ⟨F, hF⟩
   exact ⟨F, fun j ↦ h _ (hF j)⟩
 
 @[simp]
 lemma strictColimitsOfShape_bot [Nonempty J] :
     strictColimitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
   rw [eq_bot_iff]
-  rintro _ ⟨_, h⟩
+  rintro - ⟨_, h⟩
   exact h (Classical.arbitrary J)
 
 /-- A structure expressing that `X : C` is the colimit of a functor
@@ -182,7 +182,7 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasColimit (F ⋙ P.ι) }) ↦
       (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
-  rintro ⟨_, ⟨F, hF⟩⟩
+  rintro ⟨-, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 
 /-- A property of objects satisfies `P.IsClosedUnderColimitsOfShape J` if it

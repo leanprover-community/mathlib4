@@ -22,13 +22,13 @@ public section
 
 open Finset Polynomial FiniteField Equiv
 
-/-- **Euler's four-square identity**. -/
+/-- *Euler's four-square identity*. -/
 theorem euler_four_squares {R : Type*} [CommRing R] (a b c d x y z w : R) :
     (a * x - b * y - c * z - d * w) ^ 2 + (a * y + b * x + c * w - d * z) ^ 2 +
       (a * z - b * w + c * x + d * y) ^ 2 + (a * w + b * z - c * y + d * x) ^ 2 =
       (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) * (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2) := by ring
 
-/-- **Euler's four-square identity**, a version for natural numbers. -/
+/-- *Euler's four-square identity*, a version for natural numbers. -/
 theorem Nat.euler_four_squares (a b c d x y z w : ℕ) :
     ((a : ℤ) * x - b * y - c * z - d * w).natAbs ^ 2 +
       ((a : ℤ) * y + b * x + c * w - d * z).natAbs ^ 2 +
@@ -108,7 +108,7 @@ private theorem sum_four_squares_of_two_mul_sum_four_squares {m a b c d : ℤ}
   have : (∑ x, f (σ x) ^ 2) = ∑ x, f x ^ 2 := Equiv.sum_comp σ (f · ^ 2)
   simpa only [← hx, ← hy, Fin.sum_univ_four, add_assoc] using! this
 
-/-- Lagrange's **four squares theorem** for a prime number. Use `Nat.sum_four_squares` instead. -/
+/-- Lagrange's *four squares theorem* for a prime number. Use `Nat.sum_four_squares` instead. -/
 protected theorem Prime.sum_four_squares {p : ℕ} (hp : p.Prime) :
     ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = p := by
   classical
@@ -194,7 +194,7 @@ protected theorem Prime.sum_four_squares {p : ℕ} (hp : p.Prime) :
     · simp [← ZMod.intCast_zmod_eq_zero_iff_dvd, hf_mod, mul_comm]
     · simp [← ZMod.intCast_zmod_eq_zero_iff_dvd, hf_mod, mul_comm]
 
-/-- **Four squares theorem** -/
+/-- *Four squares theorem* -/
 theorem sum_four_squares (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n := by
   -- The proof is by induction on prime factorization. The case of prime `n` was proved above,
   -- the inductive step follows from `Nat.euler_four_squares`.

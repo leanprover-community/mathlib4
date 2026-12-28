@@ -167,7 +167,7 @@ theorem coe_le_coe {a b : Regular α} : (a : α) ≤ b ↔ a ≤ b :=
 theorem coe_lt_coe {a b : Regular α} : (a : α) < b ↔ a < b :=
   Iff.rfl
 
-/-- **Regularization** of `a`. The smallest regular element greater than `a`. -/
+/-- *Regularization* of `a`. The smallest regular element greater than `a`. -/
 def toRegular : α →o Regular α :=
   ⟨fun a => ⟨aᶜᶜ, isRegular_compl _⟩, fun _ _ h =>
     coe_le_coe.1 <| compl_le_compl <| compl_le_compl h⟩

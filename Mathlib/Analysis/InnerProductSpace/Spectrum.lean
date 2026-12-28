@@ -435,7 +435,7 @@ theorem eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsCompactOperator T) (hT' 
   apply exists_congr
   simp +contextual [hT.hasEigenvalue_iff_mem_spectrum]
 
-/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+/-- The *Spectral Theorem* for compact self-adjoint operators: the eigenspaces of a compact
 self-adjoint operator have trivial orthogonal complement. -/
 theorem orthogonalComplement_iSup_eigenspaces_eq_bot
     (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
@@ -455,7 +455,7 @@ theorem orthogonalComplement_iSup_eigenspaces_eq_bot
   by_contra! hV
   simpa [h] using hS 0
 
-/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+/-- The *Spectral Theorem* for compact self-adjoint operators: the eigenspaces of a compact
 self-adjoint operator are finite-dimensional. -/
 theorem finite_dimensional_eigenspace (hT : IsCompactOperator T) (μ : 𝕜) (hμ : μ ≠ 0) :
     FiniteDimensional 𝕜 (eigenspace T.toLinearMap μ) := by
