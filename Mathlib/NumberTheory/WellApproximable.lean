@@ -190,25 +190,20 @@ theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : �
   have hp₀ : 0 < p := hp.pos
   have hq : 0 < p ^ k := by positivity
   have hTq : 0 < T / (p ^ k : ℕ) := by positivity
-  -- One of the two integers next to `r * p ^ k / T` is coprime to `p`.
-  obtain ⟨m, hm, hle, hge⟩ : ∃ m : ℤ, ¬(p : ℤ) ∣ m ∧
-      m - 1 ≤ r * (p ^ k : ℕ) / T ∧ r * (p ^ k : ℕ) / T ≤ m + 1 := by
-    have h₁ := Int.floor_le (r * (p ^ k : ℕ) / T)
-    have h₂ := (Int.lt_floor_add_one (r * (p ^ k : ℕ) / T)).le
-    by_cases h : (p : ℤ) ∣ ⌊r * (p ^ k : ℕ) / T⌋
-    · refine ⟨⌊r * (p ^ k : ℕ) / T⌋ + 1, fun h' ↦ ?_, ?_, ?_⟩
-      · exact hp.not_dvd_one (by exact_mod_cast (dvd_add_right h).mp h')
-      · push_cast at *; linarith
-      · push_cast at *; linarith
-    · exact ⟨_, h, by linarith, h₂⟩
-  refine ⟨↑((m : ℝ) / (p ^ k : ℕ) * T), addOrderOf_div_of_gcd_eq_one' hq ?_, ?_⟩
-  · exact ((hp.coprime_iff_not_dvd.mpr (by rwa [← Int.natCast_dvd])).pow_left k).symm
+  -- One of the two multiples of `T / p ^ k` next to `r` has a coefficient not divisible by `p`.
+  obtain ⟨m, hm, hle⟩ : ∃ m : ℤ, ¬(p : ℤ) ∣ m ∧ |r - m • (T / (p ^ k : ℕ))| ≤ T / (p ^ k : ℕ) := by
+    obtain ⟨m, ⟨h₁, h₂⟩, -⟩ := existsUnique_sub_zsmul_mem_Ico hTq r 0
+    by_cases h : (p : ℤ) ∣ m
+    · refine ⟨m + 1, fun h' ↦ hp.not_dvd_one (by exact_mod_cast (dvd_add_right h).mp h'), ?_⟩
+      rw [add_one_zsmul, abs_le]
+      constructor <;> linarith
+    · exact ⟨m, h, abs_le.mpr ⟨by linarith, by linarith⟩⟩
+  refine ⟨↑(m • (T / (p ^ k : ℕ))), ?_, ?_⟩
+  · rw [zsmul_eq_mul, mul_div_left_comm, mul_comm T]
+    refine addOrderOf_div_of_gcd_eq_one' hq ?_
+    exact ((hp.coprime_iff_not_dvd.mpr (by rwa [← Int.natCast_dvd])).pow_left k).symm
   · rw [dist_eq_norm]
-    refine (QuotientAddGroup.norm_mk_le_norm (m := r - (m : ℝ) / (p ^ k : ℕ) * T)).trans ?_
-    have : r - (m : ℝ) / (p ^ k : ℕ) * T =
-        (r * (p ^ k : ℕ) / T - m) * (T / (p ^ k : ℕ)) := by field_simp
-    rw [this, Real.norm_eq_abs, abs_mul, abs_of_pos hTq]
-    exact mul_le_of_le_one_left hTq.le (abs_le.mpr ⟨by linarith, by linarith⟩)
+    exact (QuotientAddGroup.norm_mk_le_norm (m := r - m • (T / (p ^ k : ℕ)))).trans hle
 
 /-- For any `ε > 0`, for all sufficiently large `n`,
 every point of the circle is within distance `ε` of a point of order `n`. -/
