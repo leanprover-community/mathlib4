@@ -89,14 +89,6 @@ semidefinite cone). -/
 noncomputable def buresSq (A B : Matrix n n ℝ) : ℝ :=
   A.trace + B.trace - 2 * (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace
 
-/-- The continuous functional calculus square root of a positive definite real matrix is positive
-definite. -/
-private lemma posDef_sqrt {A : Matrix n n ℝ} (hA : A.PosDef) : (CFC.sqrt A).PosDef := by
-  classical
-  have hunit : IsUnit (CFC.sqrt A) :=
-    (CFC.isUnit_sqrt_iff A hA.posSemidef.nonneg).mpr hA.isUnit
-  exact (nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg A)).posDef_iff_isUnit.mpr hunit
-
 /-- Positive definite core of the Bures–Wasserstein trace bound: if `A` and `B` are positive
 definite and `fromBlocks A C Cᵀ B` is positive semidefinite, then
 `C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace`. -/
@@ -105,7 +97,8 @@ private lemma trace_le_trace_sqrt_mul_sqrt_posDef {A B C : Matrix n n ℝ}
     C.trace ≤ (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
   classical
   set S : Matrix n n ℝ := CFC.sqrt B
-  have hS : S.PosDef := posDef_sqrt hB
+  have hS : S.PosDef :=
+    IsStrictlyPositive.posDef (IsStrictlyPositive.sqrt _ hB.isStrictlyPositive)
   have hS_sq : S * S = B := CFC.sqrt_mul_sqrt_self B hB.posSemidef.nonneg
   have hS_det : IsUnit S.det := (isUnit_iff_isUnit_det S).mp hS.isUnit
   have hS_inv_mul : S⁻¹ * S = 1 := nonsing_inv_mul S hS_det
@@ -115,7 +108,8 @@ private lemma trace_le_trace_sqrt_mul_sqrt_posDef {A B C : Matrix n n ℝ}
       hA.conjTranspose_mul_mul_same (mulVec_injective_of_isUnit hS.isUnit)
     rwa [hS.isHermitian.eq] at h1
   set M : Matrix n n ℝ := CFC.sqrt (S * A * S)
-  have hM : M.PosDef := posDef_sqrt hBAB
+  have hM : M.PosDef :=
+    IsStrictlyPositive.posDef (IsStrictlyPositive.sqrt _ hBAB.isStrictlyPositive)
   have hM_sq : M * M = S * A * S := CFC.sqrt_mul_sqrt_self (S * A * S) hBAB.posSemidef.nonneg
   have hM_det : IsUnit M.det := (isUnit_iff_isUnit_det M).mp hM.isUnit
   have hM_inv_mul : M⁻¹ * M = 1 := nonsing_inv_mul M hM_det
@@ -132,7 +126,8 @@ private lemma trace_le_trace_sqrt_mul_sqrt_posDef {A B C : Matrix n n ℝ}
       _ = S * S⁻¹ := by rw [hM_inv_mul, Matrix.mul_one]
       _ = 1 := hS_mul_inv
   set Q : Matrix n n ℝ := CFC.sqrt P
-  have hQ : Q.PosDef := posDef_sqrt hP
+  have hQ : Q.PosDef :=
+    IsStrictlyPositive.posDef (IsStrictlyPositive.sqrt _ hP.isStrictlyPositive)
   have hQ_sq : Q * Q = P := CFC.sqrt_mul_sqrt_self P hP.posSemidef.nonneg
   have hQ_det : IsUnit Q.det := (isUnit_iff_isUnit_det Q).mp hQ.isUnit
   have hQ_inv_mul : Q⁻¹ * Q = 1 := nonsing_inv_mul Q hQ_det
@@ -193,7 +188,8 @@ private lemma exists_optimal_cross_posDef {A B : Matrix n n ℝ}
       C.trace = (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace := by
   classical
   set S : Matrix n n ℝ := CFC.sqrt B
-  have hS : S.PosDef := posDef_sqrt hB
+  have hS : S.PosDef :=
+    IsStrictlyPositive.posDef (IsStrictlyPositive.sqrt _ hB.isStrictlyPositive)
   have hS_sq : S * S = B := CFC.sqrt_mul_sqrt_self B hB.posSemidef.nonneg
   have hS_det : IsUnit S.det := (isUnit_iff_isUnit_det S).mp hS.isUnit
   have hS_inv_mul : S⁻¹ * S = 1 := nonsing_inv_mul S hS_det
@@ -203,7 +199,8 @@ private lemma exists_optimal_cross_posDef {A B : Matrix n n ℝ}
       hA.conjTranspose_mul_mul_same (mulVec_injective_of_isUnit hS.isUnit)
     rwa [hS.isHermitian.eq] at h1
   set M : Matrix n n ℝ := CFC.sqrt (S * A * S)
-  have hM : M.PosDef := posDef_sqrt hBAB
+  have hM : M.PosDef :=
+    IsStrictlyPositive.posDef (IsStrictlyPositive.sqrt _ hBAB.isStrictlyPositive)
   have hM_sq : M * M = S * A * S := CFC.sqrt_mul_sqrt_self (S * A * S) hBAB.posSemidef.nonneg
   set P : Matrix n n ℝ := S⁻¹ * M * S⁻¹
   have hP : P.PosDef := by
@@ -406,7 +403,6 @@ lemma buresSq_nonneg {A B : Matrix n n ℝ} (hA : A.PosSemidef) (hB : B.PosSemid
 
 /-- The Bures–Wasserstein squared distance from a positive semidefinite matrix to itself is `0`. -/
 lemma buresSq_self {A : Matrix n n ℝ} (hA : A.PosSemidef) : buresSq A A = 0 := by
-  classical
   unfold buresSq
   have hS : CFC.sqrt A * CFC.sqrt A = A := CFC.sqrt_mul_sqrt_self A hA.nonneg
   have hprod : CFC.sqrt A * A * CFC.sqrt A = A * A := by
