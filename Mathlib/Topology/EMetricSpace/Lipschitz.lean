@@ -48,7 +48,7 @@ open Filter Function Set NNReal ENNReal
 
 open scoped Topology
 
-variable {X X' : Type u} {Y Y' : Type v} {Z Z' : Type w} {ι : Type x}
+variable {X : Type u} {Y : Type v} {Z : Type w} {ι : Type x}
 
 section WeakPseudoEMetricSpace
 variable {K : ℝ≥0} {s t : Set X} {f : X → Y}
@@ -136,10 +136,12 @@ namespace LipschitzWith
 
 open Metric
 
-variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [TopologicalSpace Y]
-  [WeakPseudoEMetricSpace Y] [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
-  [PseudoEMetricSpace X'] [PseudoEMetricSpace Y'] [PseudoEMetricSpace Z']
-variable {K : ℝ≥0} {f : X → Y} {g : X' → Y'} {x y : X} {t : X' → Y} {r : ℝ≥0∞} {s : Set X}
+variable {K : ℝ≥0} {f : X → Y} {x y : X} {r : ℝ≥0∞} {s : Set X}
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
 
 protected theorem lipschitzOnWith (h : LipschitzWith K f) : LipschitzOnWith K f s :=
   fun x _ y _ => h x y
@@ -187,15 +189,25 @@ theorem edist_lt_of_edist_lt_div (hf : LipschitzWith K f) {x y : X} {d : ℝ≥0
     edist (f x) (f y) ≤ K * edist x y := hf x y
     _ < d := ENNReal.mul_lt_of_lt_div' h
 
+end WeakPseudoEMetricSpace
+
 /-- A Lipschitz function is uniformly continuous. -/
-protected theorem uniformContinuous (hg : LipschitzWith K g) : UniformContinuous g :=
+protected theorem uniformContinuous [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+    (hf : LipschitzWith K f) : UniformContinuous f :=
   EMetric.uniformContinuous_iff.2 fun ε εpos =>
-    ⟨ε / K, ENNReal.div_pos_iff.2 ⟨ne_of_gt εpos, ENNReal.coe_ne_top⟩, hg.edist_lt_of_edist_lt_div⟩
+    ⟨ε / K, ENNReal.div_pos_iff.2 ⟨ne_of_gt εpos, ENNReal.coe_ne_top⟩, hf.edist_lt_of_edist_lt_div⟩
 
 /-- A Lipschitz function is continuous. -/
-protected theorem continuous (ht : LipschitzWith K t) : Continuous t :=
+protected theorem continuous [PseudoEMetricSpace X] [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+    (hf : LipschitzWith K f) : Continuous f :=
   let := PseudoEMetricSpace.ofEDist (α := Y) edist edist_self edist_comm edist_triangle
-  continuous_le_rng WeakPseudoEMetricSpace.topology_le ht.uniformContinuous.continuous
+  continuous_le_rng WeakPseudoEMetricSpace.topology_le hf.uniformContinuous.continuous
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+  [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
 
 /-- Constant functions are Lipschitz (with any constant). -/
 protected theorem const (b : Y) : LipschitzWith 0 fun _ : X => b := fun x y => by
@@ -245,27 +257,34 @@ theorem comp_lipschitzOnWith {Kf Kg : ℝ≥0} {f : Y → Z} {g : X → Y} {s : 
     (hf : LipschitzWith Kf f) (hg : LipschitzOnWith Kg g s) : LipschitzOnWith (Kf * Kg) (f ∘ g) s :=
   lipschitzOnWith_iff_restrict.mpr <| hf.comp hg.to_restrict
 
-protected theorem prod_fst : LipschitzWith 1 (@Prod.fst X' Y') :=
-  LipschitzWith.of_edist_le fun _ _ => le_max_left _ _
+end WeakPseudoEMetricSpace
 
-protected theorem prod_snd : LipschitzWith 1 (@Prod.snd X' Y') :=
-  LipschitzWith.of_edist_le fun _ _ => le_max_right _ _
+section Prod
 
 /-- If `f` and `g` are Lipschitz functions, so is the induced map `f × g` to the product type. -/
-protected theorem prodMk {f : X → Y'} {Kf : ℝ≥0} (hf : LipschitzWith Kf f)
-    {g : X → Z'} {Kg : ℝ≥0} (hg : LipschitzWith Kg g) :
-    LipschitzWith (max Kf Kg) fun x => (f x, g x) := by
+protected theorem prodMk [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Y]
+    [PseudoEMetricSpace Z] {f : X → Y} {Kf : ℝ≥0} (hf : LipschitzWith Kf f) {g : X → Z} {Kg : ℝ≥0}
+    (hg : LipschitzWith Kg g) : LipschitzWith (max Kf Kg) fun x => (f x, g x) := by
   intro x y
   rw [ENNReal.coe_mono.map_max, Prod.edist_eq, max_mul]
   exact max_le_max (hf x y) (hg x y)
 
-protected theorem prodMk_left (a : X') : LipschitzWith 1 (Prod.mk a : Y' → X' × Y') := by
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+
+protected theorem prod_fst : LipschitzWith 1 (@Prod.fst X Y) :=
+  LipschitzWith.of_edist_le fun _ _ => le_max_left _ _
+
+protected theorem prod_snd : LipschitzWith 1 (@Prod.snd X Y) :=
+  LipschitzWith.of_edist_le fun _ _ => le_max_right _ _
+
+protected theorem prodMk_left (a : X) : LipschitzWith 1 (Prod.mk a : Y → X × Y) := by
   simpa only [max_eq_right zero_le_one] using! (LipschitzWith.const a).prodMk LipschitzWith.id
 
-protected theorem prodMk_right (b : Y') : LipschitzWith 1 fun a : X' => (a, b) := by
+protected theorem prodMk_right (b : Y) : LipschitzWith 1 fun a : X => (a, b) := by
   simpa only [max_eq_left zero_le_one] using! LipschitzWith.id.prodMk (LipschitzWith.const b)
 
-protected theorem uncurry {f : X' → Y' → Z} {Kα Kβ : ℝ≥0}
+protected theorem uncurry [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
+    {f : X → Y → Z} {Kα Kβ : ℝ≥0}
     (hα : ∀ b, LipschitzWith Kα fun a => f a b) (hβ : ∀ a, LipschitzWith Kβ (f a)) :
     LipschitzWith (Kα + Kβ) (Function.uncurry f) := by
   rintro ⟨a₁, b₁⟩ ⟨a₂, b₂⟩
@@ -274,6 +293,12 @@ protected theorem uncurry {f : X' → Y' → Z} {Kα Kβ : ℝ≥0}
   exact
     add_le_add (le_trans (hα _ _ _) <| mul_right_mono <| le_max_left _ _)
       (le_trans (hβ _ _ _) <| mul_right_mono <| le_max_right _ _)
+
+end Prod
+
+section End
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
 
 /-- Iterates of a Lipschitz function are Lipschitz. -/
 protected theorem iterate {f : X → X} (hf : LipschitzWith K f) : ∀ n, LipschitzWith (K ^ n) f^[n]
@@ -305,26 +330,40 @@ protected theorem pow_end {f : Function.End X} {K} (h : LipschitzWith K f) :
     rw [pow_succ, pow_succ]
     exact (LipschitzWith.pow_end h n).mul_end h
 
+end End
+
 end LipschitzWith
 
 namespace LipschitzOnWith
 
-variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [TopologicalSpace Y]
-  [WeakPseudoEMetricSpace Y] [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
-  [PseudoEMetricSpace X'] [PseudoEMetricSpace Y'] [PseudoEMetricSpace Z']
-variable {K : ℝ≥0} {s : Set X} {t : Set X'} {f : X → Y} {g : X' → Y'} {r : X' → Y}
+variable {K : ℝ≥0} {s : Set X} {f : X → Y}
 
 @[simp]
-lemma zero_iff {X Y : Type*} [EDist X] [TopologicalSpace Y] [WeakEMetricSpace Y]
-    {s : Set X} (f : X → Y) :
+lemma zero_iff [EDist X] [TopologicalSpace Y] [WeakEMetricSpace Y] (f : X → Y) :
     LipschitzOnWith 0 f s ↔ ∀ x ∈ s, ∀ y ∈ s, f x = f y := by
   simp [LipschitzOnWith]
 
-protected theorem uniformContinuousOn (hg : LipschitzOnWith K g t) : UniformContinuousOn g t :=
-  uniformContinuousOn_iff_restrict.mpr hg.to_restrict.uniformContinuous
+protected theorem uniformContinuousOn [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+    (hf : LipschitzOnWith K f s) : UniformContinuousOn f s :=
+  uniformContinuousOn_iff_restrict.mpr hf.to_restrict.uniformContinuous
 
-protected theorem continuousOn (hr : LipschitzOnWith K r t) : ContinuousOn r t :=
-  continuousOn_iff_continuous_domRestrict.mpr hr.to_restrict.continuous
+protected theorem continuousOn [PseudoEMetricSpace X] [TopologicalSpace Y]
+    [WeakPseudoEMetricSpace Y] (hf : LipschitzOnWith K f s) : ContinuousOn f s :=
+  continuousOn_iff_continuous_domRestrict.mpr hf.to_restrict.continuous
+
+/-- If `f` and `g` are Lipschitz on `s`, so is the induced map `f × g` to the product type. -/
+protected theorem prodMk [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Y]
+    [PseudoEMetricSpace Z] {g : X → Z} {Kf Kg : ℝ≥0} (hf : LipschitzOnWith Kf f s)
+    (hg : LipschitzOnWith Kg g s) : LipschitzOnWith (max Kf Kg) (fun x => (f x, g x)) s := by
+  intro _ hx _ hy
+  rw [ENNReal.coe_mono.map_max, Prod.edist_eq, max_mul]
+  exact max_le_max (hf hx hy) (hg hx hy)
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+  [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
 
 protected theorem weaken (hf : LipschitzOnWith K f s) {K' : ℝ≥0} (h : K ≤ K') :
     LipschitzOnWith K' f s :=
@@ -343,14 +382,6 @@ protected theorem comp {g : Y → Z} {t : Set Y} {Kg : ℝ≥0} (hg : LipschitzO
     (hf : LipschitzOnWith K f s) (hmaps : MapsTo f s t) : LipschitzOnWith (Kg * K) (g ∘ f) s :=
   lipschitzOnWith_iff_restrict.mpr <| hg.to_restrict.comp (hf.mapsToRestrict hmaps)
 
-/-- If `f` and `g` are Lipschitz on `s`, so is the induced map `f × g` to the product type. -/
-protected theorem prodMk {g : X → Y'} {e : X → Z'} {Kg Ke : ℝ≥0}
-    (hg : LipschitzOnWith Kg g s) (he : LipschitzOnWith Ke e s) :
-    LipschitzOnWith (max Kg Ke) (fun x => (g x, e x)) s := by
-  intro _ hx _ hy
-  rw [ENNReal.coe_mono.map_max, Prod.edist_eq, max_mul]
-  exact max_le_max (hg hx hy) (he hx hy)
-
 theorem ediam_image2_le (f : X → Y → Z) {K₁ K₂ : ℝ≥0} (s : Set X) (t : Set Y)
     (hf₁ : ∀ b ∈ t, LipschitzOnWith K₁ (f · b) s) (hf₂ : ∀ a ∈ s, LipschitzOnWith K₂ (f a) t) :
     Metric.ediam (Set.image2 f s t) ≤ ↑K₁ * Metric.ediam s + ↑K₂ * Metric.ediam t := by
@@ -362,13 +393,18 @@ theorem ediam_image2_le (f : X → Y → Z) {K₁ K₂ : ℝ≥0} (s : Set X) (t
       ((hf₁ b₁ hb₁ ha₁ ha₂).trans <| mul_right_mono <| Metric.edist_le_ediam_of_mem ha₁ ha₂)
       ((hf₂ a₂ ha₂ hb₁ hb₂).trans <| mul_right_mono <| Metric.edist_le_ediam_of_mem hb₁ hb₂)
 
+end WeakPseudoEMetricSpace
+
 end LipschitzOnWith
 
 namespace LocallyLipschitz
-variable [TopologicalSpace X] [WeakPseudoEMetricSpace X] [TopologicalSpace Y]
-  [WeakPseudoEMetricSpace Y] [TopologicalSpace Z] [WeakPseudoEMetricSpace Z]
-  [PseudoEMetricSpace X'] [PseudoEMetricSpace Y'] [PseudoEMetricSpace Z'] {f : X → Y} {g : X' → Y'}
-  {r : X' → Y}
+
+variable {f : X → Y}
+
+section WeakPseudoEMetricSpace
+
+variable [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+  [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
 
 /-- A Lipschitz function is locally Lipschitz. -/
 protected lemma _root_.LipschitzWith.locallyLipschitz {K : ℝ≥0} (hf : LipschitzWith K f) :
@@ -382,16 +418,20 @@ protected lemma id : LocallyLipschitz (@id X) := LipschitzWith.id.locallyLipschi
 protected lemma const (b : Y) : LocallyLipschitz (fun _ : X ↦ b) :=
   (LipschitzWith.const b).locallyLipschitz
 
+end WeakPseudoEMetricSpace
+
 /-- A locally Lipschitz function is continuous. (The converse is false: for example,
 $`x ↦ \sqrt{x}` is continuous, but not locally Lipschitz at 0.) -/
-protected theorem continuous (hr : LocallyLipschitz r) : Continuous r := by
+protected theorem continuous [PseudoEMetricSpace X] [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+    (hf : LocallyLipschitz f) : Continuous f := by
   rw [continuous_iff_continuousAt]
   intro x
-  rcases hr x with ⟨K, t, ht, hK⟩
+  rcases hf x with ⟨K, t, ht, hK⟩
   exact hK.continuousOn.continuousAt ht
 
 /-- The composition of locally Lipschitz functions is locally Lipschitz. -/
-protected lemma comp {f : Y → Z} {g : X' → Y}
+protected lemma comp [PseudoEMetricSpace X] [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+    [TopologicalSpace Z] [WeakPseudoEMetricSpace Z] {f : Y → Z} {g : X → Y}
     (hf : LocallyLipschitz f) (hg : LocallyLipschitz g) : LocallyLipschitz (f ∘ g) := by
   intro x
   -- g is Lipschitz on t ∋ x, f is Lipschitz on u ∋ g(x)
@@ -402,39 +442,46 @@ protected lemma comp {f : Y → Z} {g : X' → Y}
     ((mapsTo_preimage g u).mono_left inter_subset_right)
 
 /-- If `f` and `g` are locally Lipschitz, so is the induced map `f × g` to the product type. -/
-protected lemma prodMk {f : X → Y'} (hf : LocallyLipschitz f)
-    {g : X → Z'} (hg : LocallyLipschitz g) : LocallyLipschitz fun x => (f x, g x) := by
+protected lemma prodMk [TopologicalSpace X] [WeakPseudoEMetricSpace X] [PseudoEMetricSpace Y]
+    [PseudoEMetricSpace Z] {f : X → Y} (hf : LocallyLipschitz f) {g : X → Z}
+    (hg : LocallyLipschitz g) : LocallyLipschitz fun x => (f x, g x) := by
   intro x
   rcases hf x with ⟨Kf, t₁, h₁t, hfL⟩
   rcases hg x with ⟨Kg, t₂, h₂t, hgL⟩
   refine ⟨max Kf Kg, t₁ ∩ t₂, Filter.inter_mem h₁t h₂t, ?_⟩
   exact (hfL.mono inter_subset_left).prodMk (hgL.mono inter_subset_right)
 
-protected theorem prodMk_left (a : X') : LocallyLipschitz (Prod.mk a : Y' → X' × Y') :=
+section PseudoEMetricSpace
+
+variable [PseudoEMetricSpace X] [PseudoEMetricSpace Y]
+
+protected theorem prodMk_left (a : X) : LocallyLipschitz (Prod.mk a : Y → X × Y) :=
   (LipschitzWith.prodMk_left a).locallyLipschitz
 
-protected theorem prodMk_right (b : Y') : LocallyLipschitz (fun a : X' => (a, b)) :=
+protected theorem prodMk_right (b : Y) : LocallyLipschitz (fun a : X => (a, b)) :=
   (LipschitzWith.prodMk_right b).locallyLipschitz
 
-protected theorem iterate {f : X' → X'} (hf : LocallyLipschitz f) : ∀ n, LocallyLipschitz f^[n]
+protected theorem iterate {f : X → X} (hf : LocallyLipschitz f) : ∀ n, LocallyLipschitz f^[n]
   | 0 => by simpa only [pow_zero] using! LocallyLipschitz.id
   | n + 1 => by rw [iterate_add, iterate_one]; exact (hf.iterate n).comp hf
 
-protected theorem mul_end {f g : Function.End X'} (hf : LocallyLipschitz f)
-    (hg : LocallyLipschitz g) : LocallyLipschitz (f * g : Function.End X') := hf.comp hg
+protected theorem mul_end {f g : Function.End X} (hf : LocallyLipschitz f)
+    (hg : LocallyLipschitz g) : LocallyLipschitz (f * g : Function.End X) := hf.comp hg
 
-protected theorem pow_end {f : Function.End X'} (h : LocallyLipschitz f) :
-    ∀ n : ℕ, LocallyLipschitz (f ^ n : Function.End X')
+protected theorem pow_end {f : Function.End X} (h : LocallyLipschitz f) :
+    ∀ n : ℕ, LocallyLipschitz (f ^ n : Function.End X)
   | 0 => by simpa only [pow_zero] using! LocallyLipschitz.id
   | n + 1 => by
     rw [pow_succ]
     exact (h.pow_end n).mul_end h
 
+end PseudoEMetricSpace
+
 end LocallyLipschitz
 
 namespace LocallyLipschitzOn
-variable [TopologicalSpace Y] [WeakPseudoEMetricSpace Y] [PseudoEMetricSpace X'] {f : X' → Y}
-  {s : Set X'}
+variable [PseudoEMetricSpace X] [TopologicalSpace Y] [WeakPseudoEMetricSpace Y] {f : X → Y}
+  {s : Set X}
 
 protected lemma continuousOn (hf : LocallyLipschitzOn s f) : ContinuousOn f s :=
   continuousOn_iff_continuous_domRestrict.2 hf.restrict.continuous
