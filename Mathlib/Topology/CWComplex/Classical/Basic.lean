@@ -908,7 +908,7 @@ lemma RelCWComplex.closedCell_subset_skeletonLT [RelCWComplex C D] (n : ℕ) (j 
   rw [coe_skeletonLT]
   right
   simp_rw [mem_iUnion, exists_prop]
-  refine ⟨n, (by norm_cast; exact lt_add_one n), ⟨j,xmem⟩⟩
+  exact ⟨n, (by norm_cast; exact lt_add_one n), ⟨j,xmem⟩⟩
 
 @[alias_in CWComplex]
 lemma RelCWComplex.closedCell_subset_skeleton [RelCWComplex C D] (n : ℕ) (j : cell C n) :
@@ -934,7 +934,7 @@ lemma RelCWComplex.cellFrontier_subset_skeletonLT [RelCWComplex C D] (n : ℕ) (
   apply union_subset_union_right
   intro x xmem
   simp only [mem_iUnion, exists_prop] at xmem ⊢
-  obtain ⟨i, iltn, j, _, xmem⟩ := xmem
+  obtain ⟨i, iltn, j, -, xmem⟩ := xmem
   exact ⟨i, by norm_cast, j, xmem⟩
 
 @[alias_in CWComplex]

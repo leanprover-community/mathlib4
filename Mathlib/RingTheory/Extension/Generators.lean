@@ -57,7 +57,7 @@ structure Algebra.Generators where
   but this causes a diamond if there is an existing instance. -/
   algebra : Algebra (MvPolynomial ι R) S := (aeval val).toAlgebra
   algebraMap_eq :
-    algebraMap (MvPolynomial ι R) S = (aeval (R := R) val).toRingHom := by rfl
+    algebraMap (MvPolynomial ι R) S = aeval (R := R) val := by rfl
 
 namespace Algebra.Generators
 
@@ -477,8 +477,8 @@ noncomputable def Hom.comp [IsScalarTower R' R'' S''] [IsScalarTower R' S' S'']
     rw [IsScalarTower.algebraMap_apply S S' S'', ← g.aeval_val]
     induction g.val x using MvPolynomial.induction_on with
     | C r => simp [← IsScalarTower.algebraMap_apply]
-    | add x y hx hy => simp only [map_add, hx, hy]
-    | mul_X p i hp => simp only [map_mul, hp, aeval_X, aeval_val]
+    | add x y hx hy => simp [hx, hy]
+    | mul_X p i hp => simp [hp]
 
 @[simp]
 lemma Hom.comp_id [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S'] (f : Hom P P') :
@@ -501,7 +501,7 @@ lemma Hom.toAlgHom_comp_apply
     (g.comp f).toAlgHom x = g.toAlgHom (f.toAlgHom x) := by
   induction x using MvPolynomial.induction_on with
   | C r => simp only [← MvPolynomial.algebraMap_eq, AlgHom.map_algebraMap]
-  | add x y hx hy => simp only [map_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
   | mul_X p i hp => simp only [map_mul, hp, toAlgHom_X, comp_val]; rfl
 
 variable {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -615,7 +615,7 @@ noncomputable abbrev ker : Ideal P.Ring := P.toExtension.ker
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-lemma ker_eq_ker_aeval_val : P.ker = (aeval P.val).toRingHom.ker := by
+lemma ker_eq_ker_aeval_val : P.ker = (aeval P.val).ker := by
   simp [ker, Extension.ker, algebraMap_eq]
 
 lemma ker_mvPolynomial : (mvPolynomial R ι).ker = ⊥ := by
@@ -633,7 +633,7 @@ set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma ker_ofAlgHom {I : Type*} (f : MvPolynomial I R →ₐ[R] S) (h : Function.Surjective ⇑f) :
-    (ofAlgHom f h).ker = RingHom.ker f.toRingHom := by
+    (ofAlgHom f h).ker = f.ker := by
   change RingHom.ker _ = _
   congr
   exact MvPolynomial.ringHom_ext (by simp) (by simp [ofAlgHom])
@@ -646,7 +646,7 @@ lemma ker_ofAlgEquiv (P : Generators R S ι) {T : Type*} [CommRing T] [Algebra R
     RingEquiv.ker_toRingHom, ← RingHom.ker_eq_comap_bot, ← ker_eq_ker_aeval_val]
 
 lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
-    P.ker.map (Q.toComp P).toAlgHom.toRingHom =
+    P.ker.map (Q.toComp P).toAlgHom =
       RingHom.ker (Q.ofComp P).toAlgHom.toRingHom := by
   let : DecidableEq (ι' →₀ ℕ) := Classical.decEq _
   apply le_antisymm
@@ -661,7 +661,7 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
     let e : (ι' ⊕ ι →₀ ℕ) ≃+ (ι' →₀ ℕ) × (ι →₀ ℕ) :=
       Finsupp.sumFinsuppAddEquivProdFinsupp
     suffices ∑ v ∈ (support x).map e, (monomial (e.symm v)) (x.coeff (e.symm v)) ∈
-        Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker by
+        Ideal.map (Q.toComp P).toAlgHom P.ker by
       simpa only [Finset.sum_map, Equiv.coe_toEmbedding, EquivLike.coe_coe,
         AddEquiv.symm_apply_apply, support_sum_monomial_coeff] using! this
     rw [← Finset.sum_fiberwise_of_maps_to (fun i ↦ Finset.mem_image_of_mem Prod.fst)]
@@ -705,15 +705,15 @@ lemma map_toComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
         simp only [Finset.mem_filter, Finset.mem_map_equiv, AddEquiv.coe_toEquiv_symm,
           mem_support_iff, coeff_monomial, ↓reduceIte, ne_eq, ite_and, ite_not]
         split
-        · simp only [*, map_zero, ite_self]
+        · simp [*]
         · simp [eq_comm]
       | add p q hp hq =>
         simp only [AddMonoidAlgebra.coeff_add,add_apply, map_add, ite_add_zero]
         rw [finsum_add_distrib, hp, hq]
         · refine (((support p).map e).finite_toSet.subset ?_)
-          convert this p
+          exact this p
         · refine (((support q).map e).finite_toSet.subset ?_)
-          convert this q
+          exact this q
 
 /--
 Given `R[X] → S` and `S[Y] → T`, this is the lift of an element in `ker(S[Y] → T)`
@@ -750,7 +750,7 @@ lemma ofComp_kerCompPreimage (Q : Generators S T ι') (P : Generators R S ι) (x
     ← coe_eval₂Hom, ← map_aeval, P.aeval_val_σ]
 
 lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
-    Ideal.map (Q.ofComp P).toAlgHom.toRingHom (Q.comp P).ker = Q.ker := by
+    Ideal.map (Q.ofComp P).toAlgHom (Q.comp P).ker = Q.ker := by
   ext x
   rw [Ideal.mem_map_iff_of_surjective]
   · constructor
@@ -765,8 +765,8 @@ lemma map_ofComp_ker (Q : Generators S T ι') (P : Generators R S ι) :
 
 lemma ker_comp_eq_sup (Q : Generators S T ι') (P : Generators R S ι) :
     (Q.comp P).ker =
-      Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ⊔
-        Ideal.comap (Q.ofComp P).toAlgHom.toRingHom Q.ker := by
+      Ideal.map (Q.toComp P).toAlgHom P.ker ⊔
+        Ideal.comap (Q.ofComp P).toAlgHom Q.ker := by
   rw [← map_ofComp_ker Q P, Ideal.comap_map_of_surjective]
   · rw [← sup_assoc, Algebra.Generators.map_toComp_ker, ← RingHom.ker_eq_comap_bot]
     apply le_antisymm (le_trans le_sup_right le_sup_left)

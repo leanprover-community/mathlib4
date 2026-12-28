@@ -256,7 +256,7 @@ lemma RingHom.Flat.mapOfCompatibleSMul {R S : Type u} (T A : Type u)
   apply MorphismProperty.of_isPushout _ h
   · exact CommRingCat.ofHom
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R S T)
-      (IsScalarTower.toAlgHom R S A)).toRingHom
+      (IsScalarTower.toAlgHom R S A))
   · exact CommRingCat.ofHom
       (RingHom.comp (Algebra.TensorProduct.includeLeft (S := R)).toRingHom (algebraMap S T))
   · refine .of_iso

@@ -111,13 +111,12 @@ nonrec theorem algHom_ext' ⦃f g : A[ε] →ₐ[R] B⦄
     change f (inr a) = g (inr a)
     simpa only [inr_eq_smul_eps] using! congr($hinr a))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- For two `R`-algebra morphisms out of `R[ε]` to agree, it suffices for them to agree on `ε`. -/
 @[ext 1200]
 theorem algHom_ext ⦃f g : R[ε] →ₐ[R] A⦄ (hε : f ε = g ε) : f = g := by
   ext
   dsimp
-  simp only [one_smul, hε]
+  simp [hε]
 
 /-- A ring morphism `R[ε] →+* R'` is determined by its restriction
 on `R` and its value on `ε`. -/
@@ -198,7 +197,7 @@ theorem lift_apply_apply (fe : {_fe : (A →ₐ[R] B) × B // _}) (a : A[ε]) :
 @[simp] theorem lift_apply_eps
     (fe : {fe : (A →ₐ[R] B) × B // fe.2 * fe.2 = 0 ∧ ∀ a, Commute fe.2 (fe.1 a)}) :
     lift fe (ε : A[ε]) = fe.val.2 := by
-  simp only [lift_apply_apply, fst_eps, map_zero, snd_eps, map_one, one_mul, zero_add]
+  simp [lift_apply_apply]
 
 /-- Lifting `DualNumber.eps` itself gives the identity. -/
 @[simp]
@@ -214,7 +213,7 @@ theorem range_inlAlgHom_sup_adjoin_eps :
   refine add_mem ?_ (mul_mem ?_ ?_)
   · exact le_sup_left (α := Subalgebra R _) <| Set.mem_range_self x.fst
   · exact le_sup_left (α := Subalgebra R _) <| Set.mem_range_self x.snd
-  · refine le_sup_right (α := Subalgebra R _) <| subset_adjoin <| Set.mem_singleton ε
+  · exact le_sup_right (α := Subalgebra R _) <| subset_adjoin <| Set.mem_singleton_self ε
 
 @[simp]
 theorem range_lift

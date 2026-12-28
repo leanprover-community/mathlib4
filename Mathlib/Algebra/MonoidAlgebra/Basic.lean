@@ -190,7 +190,7 @@ variable (A) in
 theorem mapDomain_algebraMap {F : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     [Monoid M] [Monoid N] [FunLike F M N] [MonoidHomClass F M N] (f : F) (r : R) :
     mapDomain f (algebraMap R A[M] r) = algebraMap R A[N] r := by
-  simp only [coe_algebraMap, mapDomain_single, map_one, (· ∘ ·)]
+  simp [(· ∘ ·)]
 
 section lift
 variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
@@ -199,7 +199,7 @@ variable [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 /-- `liftNCRingHom` as an `AlgHom`, for when `f` is an `AlgHom` -/
 def liftNCAlgHom (f : A →ₐ[R] B) (g : M →* B) (h_comm : ∀ x y, Commute (f x) (g y)) :
     A[M] →ₐ[R] B :=
-  { liftNCRingHom f.toRingHom g h_comm with
+  { liftNCRingHom f g h_comm with
     commutes' := by simp [liftNCRingHom] }
 
 @[simp] lemma coe_liftNCAlgHom (f : A →ₐ[R] B) (g : M →* B) (h_comm) :
@@ -246,7 +246,7 @@ theorem lift_apply' (F : M →* A) (f : R[M]) :
   rfl
 
 theorem lift_apply (F : M →* A) (f : R[M]) :
-    lift R A M F f = f.coeff.sum fun a b => b • F a := by simp only [lift_apply', Algebra.smul_def]
+    lift R A M F f = f.coeff.sum fun a b => b • F a := by simp [lift_apply', Algebra.smul_def]
 
 theorem lift_def (F : M →* A) : ⇑(lift R A M F) = liftNC (algebraMap R A) F := rfl
 
@@ -396,7 +396,7 @@ variable (M) in
 /-- The algebra homomorphism of additive monoid algebras induced by a homomorphism of the base
 algebras. -/]
 noncomputable def mapAlgHom (f : A →ₐ[R] B) : A[M] →ₐ[R] B[M] where
-  __ := mapRingHom M f.toRingHom
+  __ := mapRingHom M f
   commutes' := by simp
 
 @[deprecated (since := "2026-06-18")] alias mapRangeAlgHom := mapAlgHom
@@ -581,7 +581,7 @@ variable [CommSemiring R] [AddMonoid M] [Semiring A] [Algebra R A] [Semiring B] 
 /-- `liftNCRingHom` as an `AlgHom`, for when `f` is an `AlgHom` -/
 def liftNCAlgHom (f : A →ₐ[R] B) (g : Multiplicative M →* B) (h_comm : ∀ x y, Commute (f x) (g y)) :
     A[M] →ₐ[R] B :=
-  { liftNCRingHom f.toRingHom g h_comm with
+  { liftNCRingHom f g h_comm with
     commutes' := by simp [liftNCRingHom] }
 
 @[simp] lemma coe_liftNCAlgHom (f : A →ₐ[R] B) (g : Multiplicative M →* B) (h_comm) :
@@ -608,7 +608,7 @@ theorem lift_apply' (F : Multiplicative M →* A) (f : R[M]) :
 
 theorem lift_apply (F : Multiplicative M →* A) (f : R[M]) :
     lift R A M F f = f.coeff.sum fun a b => b • F (.ofAdd a) := by
-  simp only [lift_apply', Algebra.smul_def]
+  simp [lift_apply', Algebra.smul_def]
 
 theorem lift_def (F : Multiplicative M →* A) :
     ⇑(lift R A M F) = liftNC ((algebraMap R A : R →+* A) : R →+ A) F :=

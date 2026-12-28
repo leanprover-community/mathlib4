@@ -26,9 +26,9 @@ algebra and we provide some basic definitions for doing so here.
 
 ## Main definitions
 
-  * `CommutatorRing` turns a Lie ring into a `NonUnitalNonAssocRing` by turning its
-    `Bracket` (denoted `⁅ , ⁆`) into a `Mul` (denoted `*`).
-  * `LieHom.toNonUnitalAlgHom`
+* `CommutatorRing` turns a Lie ring into a `NonUnitalNonAssocRing` by turning its
+  `Bracket` (denoted `⁅ , ⁆`) into a `Mul` (denoted `*`).
+* `LieHom.toNonUnitalAlgHom`
 
 ## Tags
 

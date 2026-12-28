@@ -234,7 +234,7 @@ instance {α} [IsLocalizedModule S f] :
     simpa [e', Finsupp.single_apply, -EmbeddingLike.apply_eq_iff_eq, apply_ite]
   split_ifs with h
   · simp [e]
-  · simp only [tmul_zero, map_zero]
+  · simp
 
 open Finsupp in
 theorem IsLocalizedModule.map_linearCombination {α : Type*} {v : α → M} [IsLocalizedModule S f] :
@@ -416,7 +416,6 @@ def IsLocalization.tensorProductEquivOfMapIncludeRight (M : Submonoid A)
     (by ext; simp [RingHom.algebraMap_toAlgebra])
   (IsLocalization.algEquiv M' _ _).restrictScalars S
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma IsLocalization.tensorProductEquivOfMapIncludeRight_tmul (M : Submonoid A)
     (B : Type*) [CommSemiring B] [Algebra R B] [Algebra A B]

@@ -94,7 +94,7 @@ private lemma auxHom_auxInv : (auxHom S r).toRingHom.comp (auxInv S r) = RingHom
   ext x
   simp [auxInv]
 
-private lemma auxInv_auxHom : (auxInv S r).comp (auxHom (S := S) r).toRingHom = RingHom.id _ := by
+private lemma auxInv_auxHom : (auxInv S r).comp (auxHom (S := S) r) = RingHom.id _ := by
   rw [← RingHom.cancel_right (Ideal.Quotient.mk_surjective)]
   ext x
   · simp [auxInv]
