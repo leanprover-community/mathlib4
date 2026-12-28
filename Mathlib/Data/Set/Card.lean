@@ -1054,17 +1054,19 @@ theorem ncard_union_eq_iff (hs : s.Finite := by toFinite_tac)
   rw [← ncard_union_add_ncard_inter s t hs ht, left_eq_add,
     ncard_eq_zero (hs.inter_of_left t), disjoint_iff_inter_eq_empty]
 
-theorem ncard_union_lt (hst : s.Finite ∨ t.Finite := by toFinite_tac)
-    (h : ¬ Disjoint s t) :
+theorem ncard_union_lt (hs : s.Finite := by toFinite_tac) (h : ¬ Disjoint s t) :
     (s ∪ t).ncard < s.ncard + t.ncard := by
-  wlog hs : s.Finite
-  · grind
   by_cases! ht : t.Finite
   · exact (ncard_union_le s t).lt_of_ne (mt (ncard_union_eq_iff hs ht).mp h)
   · rw [ht.ncard, (ht.mono subset_union_right).ncard, add_zero]
     apply Nonempty.ncard_pos hs
     contrapose! h
     grind
+
+theorem ncard_union_lt' (ht : t.Finite := by toFinite_tac) (h : ¬ Disjoint s t) :
+    (s ∪ t).ncard < s.ncard + t.ncard := by
+  rw [union_comm, add_comm]
+  exact ncard_union_lt ht (by rwa [disjoint_comm])
 
 theorem ncard_sdiff_add_ncard_of_subset (h : s ⊆ t) (ht : t.Finite := by toFinite_tac) :
     (t \ s).ncard + s.ncard = t.ncard := by
@@ -1166,8 +1168,8 @@ alias pred_ncard_le_ncard_diff_singleton := pred_ncard_le_ncard_sdiff_singleton
 
 theorem ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff (hs : s.Finite := by toFinite_tac)
     (ht : t.Finite := by toFinite_tac) : s.ncard = t.ncard ↔ (s \ t).ncard = (t \ s).ncard := by
-  rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs,
-    ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht, inter_comm, add_right_inj]
+  rw [← ncard_inter_add_ncard_sdiff_eq_ncard s t hs, ← ncard_inter_add_ncard_sdiff_eq_ncard t s ht,
+    inter_comm, add_right_inj]
 
 @[deprecated (since := "2026-06-03")]
 alias ncard_eq_ncard_iff_ncard_diff_eq_ncard_diff := ncard_eq_ncard_iff_ncard_sdiff_eq_ncard_sdiff
