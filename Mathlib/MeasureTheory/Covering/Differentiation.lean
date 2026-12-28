@@ -17,26 +17,31 @@ import Mathlib.Topology.Order.CountableSeparating
 /-!
 # Differentiation of measures
 
-On a second countable metric space with a measure `μ`, consider a Vitali family (i.e., for each `x`
-one has a family of sets shrinking to `x`, with a good behavior with respect to covering theorems).
+On a topological space with a measure `μ`, consider a Vitali filter family
+(i.e., for each `x` one has a filter on the sets shrinking to `x`,
+with a good behavior with respect to covering theorems, see `VitaliFilterFamily`).
 Consider also another measure `ρ`. Then, for almost every `x`, the ratio `ρ a / μ a` converges when
-`a` shrinks to `x` along the Vitali family, towards the Radon-Nikodym derivative of `ρ` with
+`a` shrinks to `x` along the Vitali filter family, towards the Radon-Nikodym derivative of `ρ` with
 respect to `μ`. This is the main theorem on differentiation of measures.
 
-This theorem is proved in this file, under the name `VitaliFamily.ae_tendsto_rnDeriv`. Note that,
-almost surely, `μ a` is eventually positive and finite (see
-`VitaliFamily.ae_eventually_measure_pos` and `VitaliFamily.eventually_measure_lt_top`), so the
-ratio really makes sense.
+This theorem is proved in this file, under the name `VitaliFilterFamily.ae_tendsto_rnDeriv`.
+We assume that both measures are σ-finite and outer regular.
+E.g., this is true for locally finite measures on a second countable metric space.
+Note that, almost surely, `μ a` is eventually positive and finite (see
+`VitaliFilterFamily.ae_eventually_measure_pos` and `VitaliFilterFamily.eventually_measure_lt_top`),
+so the ratio really makes sense.
 
+We also restate all these theorems for a `VitaliFamily`
+on a second countable (pseudo)metric space, see, e.g., `VitaliFamily.ae_tendsto_rnDeriv`.
 For concrete applications, one needs concrete instances of Vitali families, as provided for instance
 by `Besicovitch.vitaliFamily` (for balls) or by `Vitali.vitaliFamily` (for doubling measures).
 
 Specific applications to Lebesgue density points and the Lebesgue differentiation theorem are also
 derived:
 
-* `VitaliFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
+* `VitaliFilterFamily.ae_tendsto_measure_inter_div` states that, for almost every point `x ∈ s`,
   then `μ (s ∩ a) / μ a` tends to `1` as `a` shrinks to `x` along a Vitali family.
-* `VitaliFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
+* `VitaliFilterFamily.ae_tendsto_average_norm_sub` states that, for almost every point `x`, then the
   average of `y ↦ ‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family.
 
 ## Outer measures
@@ -46,12 +51,12 @@ in terms of `v.liminfRatio ρ x` defined as the lower limit of `ρ a / μ a` alo
 
 Namely, let `ρ` be an outer measure that vanishes on `μ`-null sets.
 
-: `VitaliFamily.outerMeasure_le_of_frequently_le`
+: `VitaliFilterFamily.outerMeasure_le_of_frequently_le`
 
   If `ρ a ≤ ν a` frequently along `v.filterAt x` for all `x ∈ s`, where `ν` is another measure,
   then `ρ s ≤ ν s`.
 
-: `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`
+: `VitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio`
 
   `ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for any set `s`.
 
@@ -60,7 +65,7 @@ Namely, let `ρ` be an outer measure that vanishes on `μ`-null sets.
 
 ## Sketch of proof
 
-Let `v` be a Vitali family for `μ`.
+Let `v` be a Vitali filter family for `μ`.
 First, assume that `ρ` is an outer measure that is absolutely continuous with respect to `μ`.
 
 Let `f x = v.liminfRatio ρ x` be the lower limit of `ρ a / μ a` along `v.filterAt x`.
@@ -76,17 +81,17 @@ a disjoint subcovering provided by the definition of Vitali families. Similarly,
 * Slicing `s` along the values of a measurable minorant of `v.liminfRatio ρ` and using the first
   estimate gives `ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ`, hence `f ≤ v.liminfRatio ρ` almost
   everywhere. This part works for outer measures `ρ` vanishing on `μ`-null sets, see
-  `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`.
+  `VitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio`.
 * On a set `s` where `f < q < limsup ρ a / μ a`, the second estimate gives
   `q * μ s ≤ ρ s = ∫⁻ x in s, f x ∂μ`, which forces `μ s = 0`. Hence `limsup ρ a / μ a ≤ f`
   almost everywhere.
 
 Together, these show that `ρ a / μ a` tends to `f x` for almost every `x`. Finally, the singular
-part of `ρ` is handled separately, see `VitaliFamily.ae_eventually_measure_zero_of_singular`.
+part of `ρ` is handled separately, see `VitaliFilterFamily.ae_eventually_measure_zero_of_singular`.
 
 ## Counterexample
 
-The standing assumption in this file is that spaces are second countable. Without this assumption,
+For a `VitaliFamily`, we assume that the space is second countable. Without this assumption,
 measures may be zero locally but nonzero globally, which is not compatible with differentiation
 theory (which deduces global information from local one). Here is an example displaying this
 behavior.
@@ -108,32 +113,28 @@ open MeasureTheory Metric Set Filter TopologicalSpace MeasureTheory.Measure
 
 open scoped Filter ENNReal MeasureTheory NNReal Topology
 
-variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
-  (v : VitaliFamily μ)
-  {E : Type*} [NormedAddCommGroup E]
+namespace VitaliFilterFamily
 
-namespace VitaliFamily
+variable {X : Type*} [TopologicalSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
+  (v : VitaliFilterFamily μ)
+  {E : Type*} [NormedAddCommGroup E]
 
 /-- For almost every point `x`, sufficiently small sets in a Vitali family around `x` have positive
 measure. (This is a nontrivial result, following from the covering property of Vitali families). -/
-theorem ae_eventually_measure_pos [SecondCountableTopology X] :
+theorem ae_eventually_measure_pos :
     ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, 0 < μ a := by
   set s := {x | ∃ᶠ a in v.filterAt x, μ a = 0} with hs
-  suffices μ s ≤ 0 by simpa [ae_iff]
-  let f : X → Set (Set X) := fun _ => {a | μ a = 0}
-  have h : v.FineSubfamilyOn f s := by
-    rw [fineSubfamilyOn_iff_frequently]
-    exact fun _ ↦ id
-  calc
-    μ s ≤ ∑' x : h.index, μ (h.covering x) := h.measure_le_tsum
-    _ = ∑' x : h.index, 0 := by congr; ext1 x; exact h.covering_mem x.property
-    _ = 0 := by simp only [tsum_zero]
+  suffices μ s = 0 by simpa [ae_iff]
+  have : v.IsFineSubfamilyOn (fun _ t ↦ μ t = 0) s := .of_forall fun x ↦ id
+  rcases v.exists_aeCoveringOn this with ⟨f, -, -, h⟩
+  grw [f.measure_le_tsum]
+  simp [h]
 
 /-- For every point `x`, sufficiently small sets in a Vitali family around `x` have finite measure.
 (This is a trivial result, following from the fact that the measure is locally finite). -/
 theorem eventually_measure_lt_top [IsLocallyFiniteMeasure μ] (x : X) :
     ∀ᶠ a in v.filterAt x, μ a < ∞ :=
-  (μ.finiteAt_nhds x).eventually.filter_mono inf_le_left
+  (μ.finiteAt_nhds x).eventually.filter_mono (v.le_smallSets x)
 
 /-!
 ### Upper estimates for an outer measure
@@ -149,18 +150,16 @@ Here `ρ` can be a measure or an outer measure.
 
 If `ρ` is an outer measure that vanishes on `μ`-null sets, then
 `ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for all sets `s`,
-see `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`.
+see `VitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio`.
 
 If `ρ` is a locally finite measure, then this is almost everywhere equal
 to the Radon-Nikodym derivative of `ρ` with respect to `μ`,
-see `VitaliFamily.liminfRatio_ae_eq_rnDeriv`.
+see `VitaliFilterFamily.liminfRatio_ae_eq_rnDeriv`.
 So, in that case one should use `rnDeriv` instead of `liminfRatio`. -/
 noncomputable def liminfRatio (ρ : OuterMeasure X) (x : X) : ℝ≥0∞ :=
   liminf (fun a ↦ ρ a / μ a) (v.filterAt x)
 
-@[deprecated liminfRatio (since := "2026-11-18")] alias limRatio := liminfRatio
-
-theorem liminfRatio_eq_of_tendsto {ρ : OuterMeasure X} {x : X}
+theorem liminfRatio_eq_of_tendsto {ρ : OuterMeasure X} {x : X} [(v.filterAt x).NeBot]
     {c : ℝ≥0∞} (h : Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) :
     v.liminfRatio ρ x = c :=
   h.liminf_eq
@@ -169,7 +168,9 @@ theorem tendsto_liminfRatio {ρ : OuterMeasure X} {x : X}
     (h : ∃ c, Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) :
     Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 (v.liminfRatio ρ x)) := by
   obtain ⟨c, hc⟩ := h
-  rwa [v.liminfRatio_eq_of_tendsto hc]
+  rcases (v.filterAt x).eq_or_neBot with hbot | _
+  · simp [hbot]
+  · rwa [v.liminfRatio_eq_of_tendsto hc]
 
 /-- If `v.liminfRatio ρ x < c`, then frequently `ρ a ≤ c * μ a` as `a` shrinks to `x`. -/
 theorem frequently_le_mul_of_liminfRatio_lt {ρ : OuterMeasure X} {x : X} {c : ℝ≥0∞}
@@ -178,7 +179,7 @@ theorem frequently_le_mul_of_liminfRatio_lt {ρ : OuterMeasure X} {x : X} {c : �
   (frequently_lt_of_liminf_lt (by isBoundedDefault) h).mono fun _a ha ↦
     (ENNReal.div_le_iff_le_mul (.inr hc) (.inr ha.ne_bot)).1 ha.le
 
-variable [SecondCountableTopology X] {ρ : OuterMeasure X}
+variable {ρ : OuterMeasure X}
 
 /-- Auxiliary statement for `outerMeasure_le_of_frequently_le` and
 `outerMeasure_toMeasurable_le_of_frequently_le`. The assumption on `t` means that `t` is included,
@@ -191,38 +192,22 @@ private theorem outerMeasure_le_of_frequently_le_aux
   apply ENNReal.le_of_forall_pos_le_add fun ε hε _ ↦ ?_
   obtain ⟨U, sU, U_open, νU⟩ : ∃ (U : Set X), s ⊆ U ∧ IsOpen U ∧ ν U ≤ ν s + ε :=
     exists_isOpen_le_add s ν (by simpa using hε.ne')
-  let f : X → Set (Set X) := fun _ => {a | ρ a ≤ ν a ∧ a ⊆ U}
-  have h : v.FineSubfamilyOn f s := by
-    apply v.fineSubfamilyOn_of_frequently f s fun x hx => ?_
-    have :=
-      (hs x hx).and_eventually
-        ((v.eventually_filterAt_mem_setsAt x).and
-          (v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))))
-    apply Frequently.mono this
-    rintro a ⟨ρa, -, aU⟩
-    exact ⟨ρa, aU⟩
-  have : Countable h.index := h.index_countable
-  set W := ⋃ p ∈ h.index, h.covering p
-  have hWm : MeasurableSet W := .biUnion h.index_countable fun p hp ↦ h.measurableSet_u hp
-  -- `t` is included in `W` up to a `μ`-null set
-  have htW : ρ t ≤ ρ W := by
-    set N := toMeasurable μ (s \ W)
-    have hN : μ N = 0 := by rw [measure_toMeasurable, h.measure_sdiff_biUnion]
-    calc
-      ρ t ≤ ρ (W ∪ N) := by
-        grw [measure_le_inter_add_sdiff ρ t (W ∪ N), ht, add_zero, inter_subset_right]
-        · measurability
-        · simp only [N]
-          grw [← subset_toMeasurable, union_sdiff_self, ← subset_union_right]
-      _ ≤ ρ W + ρ N := measure_union_le _ _
-      _ = ρ W := by rw [hρ hN, add_zero]
+  have : v.IsFineSubfamilyOn (fun _ t ↦ ρ t ≤ ν t ∧ t ⊆ U) s := .of_forall fun x hx ↦
+      (hs x hx).and_eventually <| v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))
+  rcases v.exists_aeCoveringOn this with ⟨f, -, -, hf⟩
+  set W := ⋃ p, f.covering p
   calc
-    ρ t ≤ ρ W := htW
-    _ ≤ ∑' x : h.index, ρ (h.covering x) := measure_biUnion_le _ h.index_countable _
-    _ ≤ ∑' x : h.index, ν (h.covering x) := tsum_le_tsum fun x => (h.covering_mem x.property).1
-    _ = ν (⋃ x : h.index, h.covering x) := by
-      rw [measure_iUnion h.covering_disjoint_subtype fun i => h.measurableSet_u i.property]
-    _ ≤ ν U := (measure_mono (iUnion_subset fun i => (h.covering_mem i.property).2))
+    ρ t ≤ ρ (W ∪ toMeasurable μ (s \ W)) := by
+      refine measure_mono_ae <| ae_subset.mpr <| ht _ (by measurability) ?_
+      grw [← subset_toMeasurable, union_sdiff_self, ← subset_union_right]
+    _ ≤ ρ W := by
+      refine measure_mono_ae <| ae_subset.mpr <| hρ ?_
+      grw [union_sdiff_left, sdiff_subset, measure_toMeasurable, f.measure_sdiff_iUnion]
+    _ ≤ ∑' x, ρ (f.covering x) := measure_iUnion_le _
+    _ ≤ ∑' x, ν (f.covering x) := by grw [(hf _).left]
+    _ = ν (⋃ x, f.covering x) := by
+      rw [measure_iUnion f.pairwise_disjoint f.measurableSet_covering]
+    _ ≤ ν U := by grw [iUnion_subset fun x ↦ (hf x).right]
     _ ≤ ν s + ε := νU
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets and let `ν` be an outer regular
@@ -252,18 +237,18 @@ end OuterMeasure
 /-- If two measures `ρ ≪ μ` and `ν` have, at every point of a set `s`,
 arbitrarily small sets in a Vitali family satisfying `ρ a ≤ ν a`,
 then `ρ s ≤ ν s`. -/
-theorem measure_le_of_frequently_le [SecondCountableTopology X] {ρ : Measure X}
-    (ν : Measure X) [OuterRegular ν] (hρ : ρ ≪ μ) (s : Set X)
+theorem measure_le_of_frequently_le {ρ : Measure X} (ν : Measure X) [OuterRegular ν]
+    (hρ : ρ ≪ μ) (s : Set X)
     (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s :=
   v.outerMeasure_le_of_frequently_le ν hρ s hs
 
 theorem eventually_filterAt_integrableOn (x : X) {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᶠ a in v.filterAt x, IntegrableOn f a μ :=
-  (hf x).eventually.filter_mono inf_le_left
+  (hf x).eventually.filter_mono <| v.le_smallSets x
 
 section OuterMeasure
 
-variable [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ] {ρ : OuterMeasure X}
+variable [SigmaFinite μ] [OuterRegular μ] {ρ : OuterMeasure X}
 
 /-- Let `ρ` be an outer measure that vanishes on `μ`-null sets. Then `ρ s` is bounded by the
 lower Lebesgue integral of `v.liminfRatio ρ` over `s`.
@@ -289,12 +274,12 @@ end OuterMeasure
 
 section
 
-variable [SecondCountableTopology X] [BorelSpace X] {ρ : Measure X} [IsLocallyFiniteMeasure ρ]
+variable {ρ : Measure X}
 
 /-- If a measure `ρ` is singular with respect to `μ`, then for `μ` almost every `x`, the ratio
 `ρ a / μ a` tends to zero when `a` shrinks to `x` along the Vitali family. This makes sense
 as `μ a` is eventually positive by `ae_eventually_measure_pos`. -/
-theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
+theorem ae_eventually_measure_zero_of_singular [ρ.OuterRegular] (hρ : ρ ⟂ₘ μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 0) := by
   have A {ε : ℝ≥0∞} (hε₀ : ε > 0) (hε_top : ε < ∞) :
       ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, ρ a / μ a < ε := by
@@ -328,24 +313,22 @@ theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
   filter_upwards [hx n] with a ha
   grw [ha, hn]
 
-variable [IsLocallyFiniteMeasure μ]
-
 section AbsolutelyContinuous
 
 variable (hρ : ρ ≪ μ)
 include hρ
 
-omit [IsLocallyFiniteMeasure ρ] in
 /-- Lower estimate: if `ρ ≪ μ`, then `ρ.rnDeriv μ ≤ v.liminfRatio ρ` almost everywhere.
 This follows from `outerMeasure_le_lintegral_liminfRatio`. -/
-private theorem rnDeriv_aeLE_liminfRatio : ρ.rnDeriv μ ≤ᵐ[μ] v.liminfRatio ρ.toOuterMeasure := by
+private theorem rnDeriv_aeLE_liminfRatio [SigmaFinite μ] [μ.OuterRegular] :
+    ρ.rnDeriv μ ≤ᵐ[μ] v.liminfRatio ρ.toOuterMeasure := by
   refine ae_le_of_forall_setLIntegral_le_of_sigmaFinite (measurable_rnDeriv ρ μ) fun s _ _ ↦ ?_
   grw [Measure.setLIntegral_rnDeriv_le, ← coe_toOuterMeasure]
   exact v.outerMeasure_le_lintegral_liminfRatio hρ s
 
 /-- Upper estimate: if `ρ ≪ μ`, then the upper limit of `ρ a / μ a` is at most `ρ.rnDeriv μ x`
 for almost every `x`. -/
-private theorem limsup_aeLE_rnDeriv :
+private theorem limsup_aeLE_rnDeriv [SigmaFinite μ] [SigmaFinite ρ] [ρ.OuterRegular] :
     (limsup (fun a ↦ ρ a / μ a) <| v.filterAt ·) ≤ᵐ[μ] ρ.rnDeriv μ := by
   rw [eventuallyLE_iff_forall_eventually_le_or_ge]
   intro q
@@ -378,6 +361,7 @@ private theorem limsup_aeLE_rnDeriv :
 end AbsolutelyContinuous
 
 variable (ρ)
+variable [SigmaFinite μ] [μ.OuterRegular] [SigmaFinite ρ] [ρ.OuterRegular]
 
 /-- Main theorem on differentiation of measures: given a Vitali family `v` for a locally finite
 measure `μ`, and another locally finite measure `ρ`, then for `μ`-almost every `x` the
@@ -405,8 +389,10 @@ theorem ae_tendsto_rnDeriv :
 
 /-- For a locally finite measure `ρ`, the lower limit `v.liminfRatio ρ` of `ρ a / μ a` is almost
 everywhere equal to the Radon-Nikodym derivative of `ρ` with respect to `μ`. -/
-theorem liminfRatio_ae_eq_rnDeriv : v.liminfRatio ρ.toOuterMeasure =ᵐ[μ] ρ.rnDeriv μ := by
-  filter_upwards [v.ae_tendsto_rnDeriv ρ] with x hx using v.liminfRatio_eq_of_tendsto hx
+theorem liminfRatio_ae_eq_rnDeriv [v.AENeBot] :
+    v.liminfRatio ρ.toOuterMeasure =ᵐ[μ] ρ.rnDeriv μ := by
+  filter_upwards [v.ae_tendsto_rnDeriv ρ, v.ae_neBot_filterAt] with x hx _
+    using v.liminfRatio_eq_of_tendsto hx
 
 /-! ### Lebesgue density points -/
 
@@ -416,8 +402,6 @@ almost every point of `s` is a Lebesgue density point for `s`. A version for non
 holds, but it only gives the first conclusion, see `ae_tendsto_measure_inter_div`. -/
 theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set X} (hs : MeasurableSet s) :
     ∀ᵐ x ∂μ, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 (s.indicator 1 x)) := by
-  have : IsLocallyFiniteMeasure (μ.restrict s) :=
-    isLocallyFiniteMeasure_of_le restrict_le_self
   filter_upwards [ae_tendsto_rnDeriv v (μ.restrict s), rnDeriv_restrict_self μ hs]
   intro x hx h'x
   simpa only [h'x, restrict_apply' hs, inter_comm] using hx
@@ -447,17 +431,20 @@ theorem ae_tendsto_measure_inter_div (s : Set X) :
 
 /-! ### Lebesgue differentiation theorem -/
 
-theorem ae_tendsto_lintegral_div' {f : X → ℝ≥0∞} (hf : Measurable f) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+theorem ae_tendsto_lintegral_div' [OpensMeasurableSpace X] {f : X → ℝ≥0∞}
+    (hf : Measurable f) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) := by
   let ρ := μ.withDensity f
-  have : IsFiniteMeasure ρ := isFiniteMeasure_withDensity h'f
+  have hρ : IsFiniteMeasure ρ := isFiniteMeasure_withDensity h'f
+  have hρ_reg : OuterRegular ρ := .withDensity_of_lintegral_ne_top h'f
   filter_upwards [ae_tendsto_rnDeriv v ρ, rnDeriv_withDensity μ hf] with x hx h'x
   rw [← h'x]
   apply hx.congr' _
   filter_upwards [v.eventually_filterAt_measurableSet x] with a ha
   rw [← withDensity_apply f ha]
 
-theorem ae_tendsto_lintegral_div {f : X → ℝ≥0∞} (hf : AEMeasurable f μ) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+theorem ae_tendsto_lintegral_div [OpensMeasurableSpace X] {f : X → ℝ≥0∞}
+    (hf : AEMeasurable f μ) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) := by
   have A : (∫⁻ y, hf.mk f y ∂μ) ≠ ∞ := by
     convert h'f using 1
@@ -471,7 +458,8 @@ theorem ae_tendsto_lintegral_div {f : X → ℝ≥0∞} (hf : AEMeasurable f μ)
   apply lintegral_congr_ae
   exact ae_restrict_of_ae hf.ae_eq_mk
 
-theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : Integrable f μ)
+theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable [OpensMeasurableSpace X]
+    {f : X → E} (hf : Integrable f μ)
     (h'f : StronglyMeasurable f) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
   /- For every `c`, then `(∫⁻ y in a, ‖f y - c‖ₑ ∂μ) / μ a` tends almost everywhere to `‖f x - c‖`.
@@ -480,7 +468,7 @@ theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : In
     A minor technical inconvenience is that constants are not integrable, so to apply previous
     lemmas we need to replace `c` with the restriction of `c` to a finite measure set `A n` in the
     above sketch. -/
-  let A := MeasureTheory.Measure.finiteSpanningSetsInOpen μ
+  rcases nonempty_finiteSpanningSetsIn_isOpen_of_outerRegular μ with ⟨A⟩
   rcases h'f.isSeparable_range with ⟨t, t_count, ht⟩
   have main :
     ∀ᵐ x ∂μ,
@@ -538,11 +526,8 @@ theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : In
         gcongr
     _ = ε * μ a := by rw [← add_mul, ENNReal.add_halves]
 
-@[deprecated (since := "2026-11-06")]
-alias ae_tendsto_lintegral_enorm_sub_div'_of_integrable :=
-  ae_tendsto_lintegral_eNorm_sub_div'_of_integrable
-
-theorem ae_tendsto_lintegral_eNorm_sub_div_of_integrable {f : X → E} (hf : Integrable f μ) :
+theorem ae_tendsto_lintegral_eNorm_sub_div_of_integrable [OpensMeasurableSpace X] {f : X → E}
+    (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
   have I : Integrable (hf.1.mk f) μ := hf.congr hf.1.ae_eq_mk
   filter_upwards [v.ae_tendsto_lintegral_eNorm_sub_div'_of_integrable I hf.1.stronglyMeasurable_mk,
@@ -555,33 +540,37 @@ theorem ae_tendsto_lintegral_eNorm_sub_div_of_integrable {f : X → E} (hf : Int
   filter_upwards [hf.1.ae_eq_mk] with y hy
   rw [hy, h'x]
 
-@[deprecated (since := "2026-11-06")]
-alias ae_tendsto_lintegral_enorm_sub_div_of_integrable :=
-  ae_tendsto_lintegral_eNorm_sub_div_of_integrable
-
-theorem ae_tendsto_lintegral_eNorm_sub_div {f : X → E} (hf : LocallyIntegrable f μ) :
+theorem ae_tendsto_lintegral_eNorm_sub_div [OpensMeasurableSpace X]
+    {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) := by
-  rcases hf.exists_nat_integrableOn with ⟨u, u_open, u_univ, hu⟩
-  have (n : ℕ) : ∀ᵐ x ∂μ,
-      Tendsto (fun a => (∫⁻ y in a, ‖(u n).indicator f y - (u n).indicator f x‖ₑ ∂μ) / μ a)
+  have (x : X) : ∃ u, IsOpen u ∧ x ∈ u ∧ IntegrableOn f u μ := by
+    rcases hf x with ⟨s, hs, hfs⟩
+    rcases mem_nhds_iff.1 hs with ⟨u, hus, u_open, hxu⟩
+    exact ⟨u, u_open, hxu, hfs.mono_set hus⟩
+  choose u u_open mem_u hu using this
+  rcases v.exists_countable_ae_neBot_imp_mem_biUnion_nhds fun z ↦ (u_open z).mem_nhds (mem_u z)
+    with ⟨t, t_count, ht⟩
+  have (z : X) : ∀ᵐ x ∂μ,
+      Tendsto (fun a => (∫⁻ y in a, ‖(u z).indicator f y - (u z).indicator f x‖ₑ ∂μ) / μ a)
       (v.filterAt x) (𝓝 0) := by
     apply ae_tendsto_lintegral_eNorm_sub_div_of_integrable
-    exact (integrable_indicator_iff (u_open n).measurableSet).2 (hu n)
-  filter_upwards [ae_all_iff.2 this] with x hx
-  obtain ⟨n, hn⟩ : ∃ n, x ∈ u n := by simpa only [← u_univ, mem_iUnion] using mem_univ x
-  apply Tendsto.congr' _ (hx n)
-  filter_upwards [v.eventually_filterAt_subset_of_nhds ((u_open n).mem_nhds hn),
+    exact (integrable_indicator_iff (u_open z).measurableSet).2 (hu z)
+  filter_upwards [(ae_ball_iff t_count).2 fun z _ ↦ this z, ht] with x hx hxt
+  rcases (v.filterAt x).eq_or_neBot with hbot | hne
+  · simp [hbot]
+  obtain ⟨z, hz, hn⟩ : ∃ z ∈ t, x ∈ u z := by
+    simpa only [mem_iUnion, exists_prop] using hxt hne
+  apply Tendsto.congr' _ (hx z hz)
+  filter_upwards [v.eventually_filterAt_subset_of_nhds ((u_open z).mem_nhds hn),
     v.eventually_filterAt_measurableSet x] with a ha h'a
   congr 1
   refine setLIntegral_congr_fun h'a (fun y hy ↦ ?_)
   rw [indicator_of_mem (ha hy) f, indicator_of_mem hn f]
 
-@[deprecated (since := "2026-11-06")]
-alias ae_tendsto_lintegral_enorm_sub_div := ae_tendsto_lintegral_eNorm_sub_div
-
 /-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family. -/
-theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) :
+theorem ae_tendsto_average_norm_sub [OpensMeasurableSpace X]
+    {f : X → E} (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, ‖f y - f x‖ ∂μ) (v.filterAt x) (𝓝 0) := by
   filter_upwards [v.ae_tendsto_lintegral_eNorm_sub_div hf] with x hx
   have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp hx
@@ -599,7 +588,8 @@ theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) 
 
 /-- _Lebesgue differentiation theorem_: for almost every point `x`, the
 average of `f` on `a` tends to `f x` as `a` shrinks to `x` along a Vitali family. -/
-theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
+theorem ae_tendsto_average [OpensMeasurableSpace X]
+    [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
     (hf : LocallyIntegrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, f y ∂μ) (v.filterAt x) (𝓝 (f x)) := by
   filter_upwards [v.ae_tendsto_average_norm_sub hf, v.ae_eventually_measure_pos] with x hx h'x
@@ -614,6 +604,216 @@ theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
   · exact (integrable_inv_smul_measure ha.ne' h'a.ne).2 h''a
   · exact (integrable_inv_smul_measure ha.ne' h'a.ne).2 (integrableOn_const h'a.ne)
 
+end
+
+end VitaliFilterFamily
+
+/-!
+### Differentiation along a `VitaliFamily`
+
+In this section we apply the theorems about `VitaliFilterFamily` to `v.toVitaliFilterFamily`,
+where `v : VitaliFamily μ` is a Vitali family on a second countable metric space.
+-/
+
+namespace VitaliFamily
+
+variable {X : Type*} [PseudoMetricSpace X] {m0 : MeasurableSpace X} {μ : Measure X}
+  (v : VitaliFamily μ)
+  {E : Type*} [NormedAddCommGroup E]
+
+/-- For almost every point `x`, sufficiently small sets in a Vitali family around `x` have positive
+measure. (This is a nontrivial result, following from the covering property of Vitali families). -/
+theorem ae_eventually_measure_pos [SecondCountableTopology X] :
+    ∀ᵐ x ∂μ, ∀ᶠ a in v.filterAt x, 0 < μ a :=
+  v.toVitaliFilterFamily.ae_eventually_measure_pos
+
+/-- For every point `x`, sufficiently small sets in a Vitali family around `x` have finite measure.
+(This is a trivial result, following from the fact that the measure is locally finite). -/
+theorem eventually_measure_lt_top [IsLocallyFiniteMeasure μ] (x : X) :
+    ∀ᶠ a in v.filterAt x, μ a < ∞ :=
+  (μ.finiteAt_nhds x).eventually.filter_mono inf_le_left
+
+theorem eventually_filterAt_integrableOn (x : X) {f : X → E} (hf : LocallyIntegrable f μ) :
+    ∀ᶠ a in v.filterAt x, IntegrableOn f a μ :=
+  (hf x).eventually.filter_mono inf_le_left
+
+/-- The lower limit of the ratio `ρ a / μ a` as `a` shrinks to `x` along a Vitali family.
+Here `ρ` can be a measure or an outer measure.
+
+If `ρ` is an outer measure that vanishes on `μ`-null sets, then
+`ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ` for all sets `s`,
+see `VitaliFamily.outerMeasure_le_lintegral_liminfRatio`.
+
+If `ρ` is a locally finite measure, then this is almost everywhere equal
+to the Radon-Nikodym derivative of `ρ` with respect to `μ`,
+see `VitaliFamily.liminfRatio_ae_eq_rnDeriv`.
+So, in that case one should use `rnDeriv` instead of `liminfRatio`. -/
+noncomputable def liminfRatio (ρ : OuterMeasure X) (x : X) : ℝ≥0∞ :=
+  liminf (fun a ↦ ρ a / μ a) (v.filterAt x)
+
+@[deprecated liminfRatio (since := "2026-11-18")] alias limRatio := liminfRatio
+
+@[simp]
+theorem liminfRatio_toVitaliFilterFamily [SecondCountableTopology X] (ρ : OuterMeasure X) :
+    v.toVitaliFilterFamily.liminfRatio ρ = v.liminfRatio ρ :=
+  rfl
+
+section OuterMeasure
+
+variable {ρ : OuterMeasure X}
+
+theorem liminfRatio_eq_of_tendsto {x : X} {c : ℝ≥0∞}
+    (h : Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) : v.liminfRatio ρ x = c :=
+  h.liminf_eq
+
+theorem tendsto_liminfRatio {x : X}
+    (h : ∃ c, Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 c)) :
+    Tendsto (fun a ↦ ρ a / μ a) (v.filterAt x) (𝓝 (v.liminfRatio ρ x)) := by
+  obtain ⟨c, hc⟩ := h
+  rwa [v.liminfRatio_eq_of_tendsto hc]
+
+/-- If `v.liminfRatio ρ x < c`, then frequently `ρ a ≤ c * μ a` as `a` shrinks to `x`. -/
+theorem frequently_le_mul_of_liminfRatio_lt {x : X} {c : ℝ≥0∞}
+    (hc : c ≠ ∞) (h : v.liminfRatio ρ x < c) : ∃ᶠ a in v.filterAt x, ρ a ≤ c * μ a :=
+  (frequently_lt_of_liminf_lt (by isBoundedDefault) h).mono fun _a ha ↦
+    (ENNReal.div_le_iff_le_mul (.inr hc) (.inr ha.ne_bot)).1 ha.le
+
+end OuterMeasure
+
+section OuterMeasure
+
+variable [SecondCountableTopology X] {ρ : OuterMeasure X}
+
+/-- A version of `VitaliFilterFamily.outerMeasure_le_of_frequently_le` for a `VitaliFamily`. -/
+theorem outerMeasure_le_of_frequently_le
+    (ν : Measure X) [OuterRegular ν] (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X)
+    (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s :=
+  v.toVitaliFilterFamily.outerMeasure_le_of_frequently_le ν hρ s hs
+
+/-- A version of `VitaliFilterFamily.outerMeasure_toMeasurable_le_of_frequently_le`
+for a `VitaliFamily`. -/
+theorem outerMeasure_toMeasurable_le_of_frequently_le [SFinite μ] (ν : Measure X) [OuterRegular ν]
+    (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X)
+    (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ (toMeasurable μ s) ≤ ν s :=
+  v.toVitaliFilterFamily.outerMeasure_toMeasurable_le_of_frequently_le ν hρ s hs
+
+/-- If two measures `ρ ≪ μ` and `ν` have, at every point of a set `s`,
+arbitrarily small sets in a Vitali family satisfying `ρ a ≤ ν a`,
+then `ρ s ≤ ν s`. -/
+theorem measure_le_of_frequently_le {ρ : Measure X}
+    (ν : Measure X) [OuterRegular ν] (hρ : ρ ≪ μ) (s : Set X)
+    (hs : ∀ x ∈ s, ∃ᶠ a in v.filterAt x, ρ a ≤ ν a) : ρ s ≤ ν s :=
+  v.toVitaliFilterFamily.measure_le_of_frequently_le ν hρ s hs
+
+end OuterMeasure
+
+section OuterMeasure
+
+variable [SecondCountableTopology X] [SigmaFinite μ] [OuterRegular μ] {ρ : OuterMeasure X}
+
+/-- Let `ρ` be an outer measure that vanishes on `μ`-null sets. Then `ρ s` is bounded by the
+lower Lebesgue integral of `v.liminfRatio ρ` over `s`.
+
+This is a version of `VitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio`
+for a `VitaliFamily`. -/
+theorem outerMeasure_le_lintegral_liminfRatio (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) (s : Set X) :
+    ρ s ≤ ∫⁻ x in s, v.liminfRatio ρ x ∂μ :=
+  v.toVitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio hρ s
+
+/-- Let `ρ` be an outer measure that vanishes on `μ`-null sets.
+If `v.liminfRatio ρ x = 0` for all `x ∈ s`, then `ρ s = 0`. -/
+theorem outerMeasure_eq_zero_of_liminfRatio_eq_zero (hρ : ∀ ⦃t⦄, μ t = 0 → ρ t = 0) {s : Set X}
+    (h : ∀ x ∈ s, v.liminfRatio ρ x = 0) : ρ s = 0 :=
+  v.toVitaliFilterFamily.outerMeasure_eq_zero_of_liminfRatio_eq_zero hρ h
+
+end OuterMeasure
+
+section
+
+variable [SecondCountableTopology X] [BorelSpace X] {ρ : Measure X} [IsLocallyFiniteMeasure ρ]
+
+/-- If a measure `ρ` is singular with respect to `μ`, then for `μ` almost every `x`, the ratio
+`ρ a / μ a` tends to zero when `a` shrinks to `x` along the Vitali family. This makes sense
+as `μ a` is eventually positive by `ae_eventually_measure_pos`. -/
+theorem ae_eventually_measure_zero_of_singular (hρ : ρ ⟂ₘ μ) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 0) :=
+  v.toVitaliFilterFamily.ae_eventually_measure_zero_of_singular hρ
+
+variable [IsLocallyFiniteMeasure μ] (ρ)
+
+/-- Main theorem on differentiation of measures: given a Vitali family `v` for a locally finite
+measure `μ`, and another locally finite measure `ρ`, then for `μ`-almost every `x` the
+ratio `ρ a / μ a` converges, when `a` shrinks to `x` along the Vitali family, towards the
+Radon-Nikodym derivative of `ρ` with respect to `μ`. -/
+theorem ae_tendsto_rnDeriv :
+    ∀ᵐ x ∂μ, Tendsto (fun a => ρ a / μ a) (v.filterAt x) (𝓝 (ρ.rnDeriv μ x)) :=
+  v.toVitaliFilterFamily.ae_tendsto_rnDeriv ρ
+
+/-- For a locally finite measure `ρ`, the lower limit `v.liminfRatio ρ` of `ρ a / μ a` is almost
+everywhere equal to the Radon-Nikodym derivative of `ρ` with respect to `μ`. -/
+theorem liminfRatio_ae_eq_rnDeriv : v.liminfRatio ρ.toOuterMeasure =ᵐ[μ] ρ.rnDeriv μ :=
+  v.toVitaliFilterFamily.liminfRatio_ae_eq_rnDeriv ρ
+
+/-- Given a measurable set `s`, then `μ (s ∩ a) / μ a` converges when `a` shrinks to a typical
+point `x` along a Vitali family. The limit is `1` for `x ∈ s` and `0` for `x ∉ s`. This shows that
+almost every point of `s` is a Lebesgue density point for `s`. A version for non-measurable sets
+holds, but it only gives the first conclusion, see `ae_tendsto_measure_inter_div`. -/
+theorem ae_tendsto_measure_inter_div_of_measurableSet {s : Set X} (hs : MeasurableSet s) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 (s.indicator 1 x)) :=
+  v.toVitaliFilterFamily.ae_tendsto_measure_inter_div_of_measurableSet hs
+
+/-- Given an arbitrary set `s`, then `μ (s ∩ a) / μ a` converges to `1` when `a` shrinks to a
+typical point of `s` along a Vitali family. This shows that almost every point of `s` is a
+Lebesgue density point for `s`. A stronger version for measurable sets is given
+in `ae_tendsto_measure_inter_div_of_measurableSet`. -/
+theorem ae_tendsto_measure_inter_div (s : Set X) :
+    ∀ᵐ x ∂μ.restrict s, Tendsto (fun a => μ (s ∩ a) / μ a) (v.filterAt x) (𝓝 1) :=
+  v.toVitaliFilterFamily.ae_tendsto_measure_inter_div s
+
+theorem ae_tendsto_lintegral_div' {f : X → ℝ≥0∞} (hf : Measurable f) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) :=
+  v.toVitaliFilterFamily.ae_tendsto_lintegral_div' hf h'f
+
+theorem ae_tendsto_lintegral_div {f : X → ℝ≥0∞} (hf : AEMeasurable f μ) (h'f : (∫⁻ y, f y ∂μ) ≠ ∞) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, f y ∂μ) / μ a) (v.filterAt x) (𝓝 (f x)) :=
+  v.toVitaliFilterFamily.ae_tendsto_lintegral_div hf h'f
+
+theorem ae_tendsto_lintegral_eNorm_sub_div'_of_integrable {f : X → E} (hf : Integrable f μ)
+    (h'f : StronglyMeasurable f) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) :=
+  v.toVitaliFilterFamily.ae_tendsto_lintegral_eNorm_sub_div'_of_integrable hf h'f
+
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div'_of_integrable :=
+  ae_tendsto_lintegral_eNorm_sub_div'_of_integrable
+
+theorem ae_tendsto_lintegral_eNorm_sub_div_of_integrable {f : X → E} (hf : Integrable f μ) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) :=
+  v.toVitaliFilterFamily.ae_tendsto_lintegral_eNorm_sub_div_of_integrable hf
+
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div_of_integrable :=
+  ae_tendsto_lintegral_eNorm_sub_div_of_integrable
+
+theorem ae_tendsto_lintegral_eNorm_sub_div {f : X → E} (hf : LocallyIntegrable f μ) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => (∫⁻ y in a, ‖f y - f x‖ₑ ∂μ) / μ a) (v.filterAt x) (𝓝 0) :=
+  v.toVitaliFilterFamily.ae_tendsto_lintegral_eNorm_sub_div hf
+
+@[deprecated (since := "2026-11-06")]
+alias ae_tendsto_lintegral_enorm_sub_div := ae_tendsto_lintegral_eNorm_sub_div
+
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
+average of `‖f y - f x‖` on `a` tends to `0` as `a` shrinks to `x` along a Vitali family. -/
+theorem ae_tendsto_average_norm_sub {f : X → E} (hf : LocallyIntegrable f μ) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, ‖f y - f x‖ ∂μ) (v.filterAt x) (𝓝 0) :=
+  v.toVitaliFilterFamily.ae_tendsto_average_norm_sub hf
+
+/-- _Lebesgue differentiation theorem_: for almost every point `x`, the
+average of `f` on `a` tends to `f x` as `a` shrinks to `x` along a Vitali family. -/
+theorem ae_tendsto_average [NormedSpace ℝ E] [CompleteSpace E] {f : X → E}
+    (hf : LocallyIntegrable f μ) :
+    ∀ᵐ x ∂μ, Tendsto (fun a => ⨍ y in a, f y ∂μ) (v.filterAt x) (𝓝 (f x)) :=
+  v.toVitaliFilterFamily.ae_tendsto_average hf
 
 /-! ### Deprecated API
 
