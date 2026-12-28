@@ -202,6 +202,17 @@ lemma BirationalMap.birationalOver {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S
   obtain ⟨_, _, _, h⟩ := f.toPartialIso.exists_restrictSource_isOver sX sY
   exact ⟨_, h⟩
 
+@[stacks 0BAA "(1)"]
+lemma birational_iff_nonempty_birationalMap : X.Birational Y ↔ Nonempty (X.BirationalMap Y) :=
+  ⟨fun h ↦ ⟨h.partialIso.toBirationalMap⟩, fun ⟨f⟩ ↦ f.birational⟩
+
+@[stacks 0BAA "(2)"]
+lemma birationalOver_iff_exists_birationalMap {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) :
+    BirationalOver sX sY ↔ ∃ f : X.BirationalMap Y, f.IsOver sX sY :=
+  ⟨fun h ↦ ⟨(h.partialIso sX sY).toBirationalMap,
+    PartialIso.isOver_toBirationalMap _ _ _ (h.partialIso_isOver sX sY)⟩,
+    fun ⟨f, _⟩ ↦ f.birationalOver sX sY⟩
+
 lemma BirationalMap.isOver_toPartialIso {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S)
     [IsReduced X] [S.IsSeparated] (f : X.BirationalMap Y) [f.IsOver sX sY] :
     f.toPartialIso.IsOver sX sY := by
