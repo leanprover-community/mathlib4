@@ -551,7 +551,7 @@ theorem le_sub_of_le_upcrossingsBefore (𝓕 : Filtration ℕ m0) (μ : Measure 
       𝓕.stoppedValue f (fun ω ↦ (lowerCrossingTime a b f N n ω : ℕ)) μ ω :=
   sub_le_sub
     (stoppedValue_upperCrossingTime 𝓕 μ (upperCrossingTime_lt_of_le_upcrossingsBefore hN hab hn).ne)
-    (stoppedValue_lowerCrossingTime 𝓕 μ (lowerCrossingTime_lt_of_lt_upcrossingsBefore hN hab hn).ne)
+    (stoppedValue_lowerCrossingTime 𝓕 μ (lowerCrossingTime_lt_of_lt_upcrossingsBefore hab hn).ne)
 
 theorem sub_eq_zero_of_upcrossingsBefore_lt (𝓕 : Filtration ℕ m0) (μ : Measure Ω)
     (hab : a < b) (hn : upcrossingsBefore a b f N ω < n) :
