@@ -186,20 +186,30 @@ theorem AntilipschitzWith.eventually_nhds {f : E →SL[σ₁₂] F} {K K' : ℝ�
   exact ((hf.mono hKL.le).of_nnNorm_sub_lt (hg.trans_le tsub_le_self)).mono <|
     inv_le_of_inv_le₀ (hL.trans hLK') (le_tsub_of_add_le_right (lt_tsub_iff_left.1 hg).le)
 
+/-- If all maps in a compact set `S` of continuous linear maps are antilipschitz, then all maps in
+a neighbourhood of `S` are antilipschitz with a common constant. -/
+theorem IsCompact.exists_eventually_nhdsSet_antilipschitzWith {S : Set (E →SL[σ₁₂] F)}
+    (hS : IsCompact S) (h : ∀ f ∈ S, ∃ K, AntilipschitzWith K f) :
+    ∃ K, ∀ᶠ g : E →SL[σ₁₂] F in 𝓝ˢ S, AntilipschitzWith K g := by
+  have hmono : Monotone fun K : ℝ≥0 ↦ interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} :=
+    fun _ _ hK ↦ interior_mono fun _ hg ↦ hg.mono hK
+  have hcover : S ⊆ ⋃ K : ℝ≥0, interior {g : E →SL[σ₁₂] F | AntilipschitzWith K g} := by
+    intro f hf
+    obtain ⟨K, hK⟩ := h f hf
+    exact mem_iUnion.2 ⟨K + 1, mem_interior_iff_mem_nhds.2 (hK.eventually_nhds (lt_add_one K))⟩
+  obtain ⟨K, hK⟩ := hS.elim_directed_cover _ (fun _ ↦ isOpen_interior) hcover hmono.directed_le
+  exact ⟨K, subset_interior_iff_mem_nhdsSet.1 hK⟩
+
 variable {X : Type*} [TopologicalSpace X] {s : Set X} {A : X → E →SL[σ₁₂] F}
 
 /-- If each member of a continuous family of continuous linear maps over a compact set is
 antilipschitz, then they are all antilipschitz with a common constant. -/
 theorem IsCompact.exists_antilipschitzWith (hs : IsCompact s) (hA : ContinuousOn A s)
     (h : ∀ x ∈ s, ∃ K, AntilipschitzWith K (A x)) :
-    ∃ K, ∀ x ∈ s, AntilipschitzWith K (A x) := by
-  refine hs.induction_on (p := fun t ↦ ∃ K, ∀ x ∈ t, AntilipschitzWith K (A x))
-    ⟨0, by simp⟩ (fun t u htu ⟨K, hK⟩ ↦ ⟨K, fun x hx ↦ hK x (htu hx)⟩) ?_ fun x hx ↦ ?_
-  · rintro t u ⟨K, hK⟩ ⟨L, hL⟩
-    exact ⟨max K L, fun x hx ↦ hx.elim (fun hx ↦ (hK x hx).mono (le_max_left _ _))
-      fun hx ↦ (hL x hx).mono (le_max_right _ _)⟩
-  · obtain ⟨K, hK⟩ := h x hx
-    exact ⟨_, (hA x hx).eventually (hK.eventually_nhds (lt_add_one K)), K + 1, fun y hy ↦ hy⟩
+    ∃ K, ∀ x ∈ s, AntilipschitzWith K (A x) :=
+  let ⟨K, hK⟩ := (hs.image_of_continuousOn hA).exists_eventually_nhdsSet_antilipschitzWith
+    (forall_mem_image.2 h)
+  ⟨K, fun _ hx ↦ hK.self_of_nhdsSet _ (mem_image_of_mem A hx)⟩
 
 /-- If each member of a continuous family of continuous linear maps over a compact set is
 antilipschitz, then all maps uniformly close to the family are antilipschitz with a common
@@ -207,14 +217,11 @@ constant. -/
 theorem IsCompact.exists_antilipschitzWith_of_norm_sub_lt (hs : IsCompact s)
     (hA : ContinuousOn A s) (h : ∀ x ∈ s, ∃ K, AntilipschitzWith K (A x)) :
     ∃ ε > 0, ∃ K, ∀ x ∈ s, ∀ g : E →SL[σ₁₂] F, ‖g - A x‖ < ε → AntilipschitzWith K g := by
-  obtain ⟨K, hK⟩ := hs.exists_antilipschitzWith hA h
-  have hK' : 0 < (K + 1)⁻¹ := by positivity
-  refine ⟨((K + 1)⁻¹ / 2 : ℝ≥0), by positivity,
-    ((K + 1)⁻¹ - (K + 1)⁻¹ / 2)⁻¹, fun x hx g hg ↦ ?_⟩
-  have hg : ‖g - A x‖₊ < (K + 1)⁻¹ / 2 := hg
-  refine (((hK x hx).mono le_self_add).of_nnNorm_sub_lt (hg.trans (half_lt_self hK'))).mono ?_
-  gcongr
-  exact tsub_pos_of_lt (half_lt_self hK')
+  have hc := hs.image_of_continuousOn hA
+  obtain ⟨K, hK⟩ := hc.exists_eventually_nhdsSet_antilipschitzWith (forall_mem_image.2 h)
+  obtain ⟨ε, hε, H⟩ := (hasBasis_nhdsSet_thickening hc).mem_iff.1 hK
+  exact ⟨ε, hε, K, fun x hx g hg ↦
+    H (mem_thickening_iff.2 ⟨A x, mem_image_of_mem A hx, by rwa [dist_eq_norm]⟩)⟩
 
 end Antilipschitz
 
