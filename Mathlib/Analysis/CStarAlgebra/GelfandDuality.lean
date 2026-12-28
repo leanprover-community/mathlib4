@@ -152,7 +152,6 @@ theorem gelfandTransform_isometry : Isometry (gelfandTransform ℂ A) := by
   simp only [ENNReal.coe_inj, CStarRing.nnNorm_star_mul_self, ← sq] at this
   simpa only [NNReal.sqrt_sq] using! congr((NNReal.sqrt $this : ℝ))
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The Gelfand transform is bijective when the algebra is a C⋆-algebra over `ℂ`. -/
 theorem gelfandTransform_bijective : Function.Bijective (gelfandTransform ℂ A) := by
   refine ⟨(gelfandTransform_isometry A).injective, ?_⟩

@@ -354,7 +354,6 @@ variable {X Y Z : Scheme.{u}}
 instance IsClosedImmersion.isZariskiLocalAtTarget : IsZariskiLocalAtTarget isClosedImmersion :=
   eq_inf ▸ inferInstance
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- On morphisms with affine target, being a closed immersion is precisely having affine source
 and being surjective on global sections. -/
 instance IsClosedImmersion.hasAffineProperty : HasAffineProperty isClosedImmersion
