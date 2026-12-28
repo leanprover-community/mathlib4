@@ -31,6 +31,10 @@ This file defines an instance of the continuous functional calculus for Hermitia
   continuous functional calculus for a Hermitian matrix over `𝕜`, without requiring
   `[DecidableEq n]`.
 
+* `Matrix.IsHermitian.instNonUnitalContinuousFunctionalCalculusIsClosedEmbedding` : Instance of
+  the closed-embedding non-unital continuous functional calculus for a Hermitian matrix over `𝕜`,
+  without requiring `[DecidableEq n]`.
+
 ## Tags
 
 spectral theorem, diagonalization theorem, continuous functional calculus
@@ -170,6 +174,12 @@ end DecidableEq
 with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
 instance instNonUnitalContinuousFunctionalCalculus :
     NonUnitalContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
+  classical exact inferInstance
+
+/-- Instance of the closed-embedding non-unital continuous functional calculus for a Hermitian
+matrix over `𝕜` with `RCLike 𝕜`, without requiring `[DecidableEq n]`. -/
+instance instNonUnitalContinuousFunctionalCalculusIsClosedEmbedding :
+    NonUnitalClosedEmbeddingContinuousFunctionalCalculus ℝ (Matrix n n 𝕜) IsSelfAdjoint := by
   classical exact inferInstance
 
 end IsHermitian
