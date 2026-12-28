@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Topology.Convenient.GeneratedBy
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Delta-generated topological spaces
 
@@ -19,7 +16,7 @@ maps from Euclidean spaces into them. This is the strongest topological property
 all CW-complexes and is closed under quotients and disjoint unions; every delta-generated space is
 locally path-connected, sequential and in particular compactly generated.
 
-See https://ncatlab.org/nlab/show/Delta-generated+topological+space.
+See {url}`https://ncatlab.org/nlab/show/Delta-generated+topological+space`.
 
 The notions defined in this file (see also the file
 `Mathlib/Topology/Category/DeltaGenerated.lean` for the category `DeltaGenerated`)

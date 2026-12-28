@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Categorical (co)products
 
@@ -103,9 +100,6 @@ def Fan.IsLimit.mk {f : β → C} (t : Fan f) (lift : ∀ s : Fan f, s.pt ⟶ t.
     IsLimit t :=
   { lift }
 
-@[deprecated (since := "2026-05-19")]
-alias mkFanLimit := Fan.IsLimit.mk
-
 /-- Constructor for morphisms to the point of a limit fan. -/
 @[to_dual desc
 /-- Constructor for morphisms from the point of a colimit cofan. -/]
@@ -128,9 +122,6 @@ lemma Fan.IsLimit.lift_proj {X : β → C} {c : Fan X} (d : Fan X) (hc : IsLimit
 lemma Fan.IsLimit.hom_ext {I : Type*} {F : I → C} {c : Fan F} (hc : IsLimit c) {A : C}
     (f g : A ⟶ c.pt) (h : ∀ i, f ≫ c.proj i = g ≫ c.proj i) : f = g :=
   hc.hom_ext (fun ⟨i⟩ => h i)
-
-@[deprecated (since := "2026-05-19")]
-alias mkCofanColimit := Cofan.IsColimit.mk
 
 variable (C) in
 /-- An abbreviation for `HasLimitsOfShape (Discrete f)`. -/
@@ -201,7 +192,7 @@ instance {f : β → C} [HasProduct f] : IsIso (Pi.lift (Pi.π f)) := by
 @[to_dual (attr := reassoc, elementwise) ι_comp_desc]
 theorem Pi.lift_comp_π {β : Type w} {f : β → C} [HasProduct f] {P : C} (p : ∀ b, P ⟶ f b) (b : β) :
     Pi.lift p ≫ Pi.π f b = p b := by
-  simp only [limit.lift_π, Fan.mk_π_app]
+  simp
 
 @[deprecated (since := "2026-08-17")] alias Pi.lift_π_apply := Pi.lift_comp_π_apply
 @[deprecated (since := "2026-08-17")] alias Pi.lift_π_assoc := Pi.lift_comp_π_assoc

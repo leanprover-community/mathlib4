@@ -18,16 +18,13 @@ Let `s : Set α` be a finite set.
   If `s.ncard + n ≤ ENat.card α`,
   then there exists an embedding `Fin n ↪ α`
   whose range is disjoint from `s`.
-
 * `Fin.Embedding.exists_embedding_disjoint_range_of_add_le_Nat_card`
   If `α` is finite and `s.ncard + n ≤ Nat.card α`,
   then there exists an embedding `Fin n ↪ α`
   whose range is disjoint from `s`.
-
 * `Fin.Embedding.restrictSurjective_of_add_le_ENatCard`
   If `m + n ≤ ENat.card α`, then the restriction map
   from `Fin (m + n) ↪ α` to `Fin m ↪ α` is surjective.
-
 * `Fin.Embedding.restrictSurjective_of_add_le_natCard`
   If `α` is finite and `m + n ≤ Nat.card α`, then the restriction
   map from `Fin (m + n) ↪ α` to `Fin m ↪ α` is surjective.
@@ -47,7 +44,7 @@ theorem exists_embedding_disjoint_range_of_add_le_ENat_card
   rsuffices ⟨y⟩ : Nonempty (Fin n ↪ (sᶜ : Set α))
   · use y.trans (subtype _)
     rw [Set.disjoint_right]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     simpa only [← mem_compl_iff] using! Subtype.coe_prop (y i)
   rcases finite_or_infinite α with hα | hα
   · let _ : Fintype α := Fintype.ofFinite α

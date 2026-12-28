@@ -22,13 +22,11 @@ This file contains some alternative statements of Nakayama's Lemma as found in
   generalising to the Jacobson of any ideal.
 * `Submodule.eq_bot_of_le_smul_of_le_jacobson` - Statement (2) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).
-
 * `Submodule.sup_smul_eq_sup_smul_of_le_smul_of_le_jacobson` - A version of (4) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV),
   generalising to the Jacobson of any ideal.
 * `Submodule.smul_le_of_le_smul_of_le_jacobson` - Statement (4) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).
-
 * `Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson` -
   Statement (8) in
   [Stacks: Nakayama's Lemma](https://stacks.math.columbia.edu/tag/00DV).
@@ -55,7 +53,7 @@ open Ideal
 
 namespace Submodule
 
-/-- **Nakayama's Lemma** - A slightly more general version of (2) in
+/-- *Nakayama's Lemma* - A slightly more general version of (2) in
 [Stacks 00DV](https://stacks.math.columbia.edu/tag/00DV).
 See also `eq_bot_of_le_smul_of_le_jacobson` for the special case when `J = ⊥`. -/
 @[stacks 00DV "(2)"]
@@ -111,7 +109,7 @@ lemma top_ne_pointwise_smul_of_mem_jacobson_annihilator [Nontrivial M]
   ne_of_ne_of_eq (top_ne_set_smul_of_subset_jacobson_annihilator <|
                     Set.singleton_subset_iff.mpr h) (singleton_set_smul ⊤ r)
 
-/-- **Nakayama's Lemma** - Statement (2) in
+/-- *Nakayama's Lemma* - Statement (2) in
 [Stacks 00DV](https://stacks.math.columbia.edu/tag/00DV).
 See also `eq_smul_of_le_smul_of_le_jacobson` for a generalisation
 to the `jacobson` of any ideal -/
@@ -142,7 +140,7 @@ theorem sup_eq_sup_smul_of_le_smul_of_le_jacobson {I J : Ideal R} {N N' : Submod
   rwa [← map_smul'', ← h_comap.eq_iff, comap_map_eq, comap_map_eq, Submodule.ker_mkQ, sup_comm,
     sup_comm (b := N)] at this
 
-/-- **Nakayama's Lemma** - A slightly more general version of (4) in
+/-- *Nakayama's Lemma* - A slightly more general version of (4) in
 [Stacks 00DV](https://stacks.math.columbia.edu/tag/00DV).
 See also `smul_le_of_le_smul_of_le_jacobson` for the special case when `J = ⊥`. -/
 @[stacks 00DV "(4)"]
@@ -164,7 +162,7 @@ theorem le_of_le_smul_of_le_jacobson_bot {R M} [CommRing R] [AddCommGroup M] [Mo
   rw [jacobson_bot] at hIJ
   exact le_of_le_smul_of_le_jacobson hN' hIJ hNN
 
-/-- **Nakayama's Lemma** - Statement (4) in
+/-- *Nakayama's Lemma* - Statement (4) in
 [Stacks 00DV](https://stacks.math.columbia.edu/tag/00DV).
 See also `sup_smul_eq_sup_smul_of_le_smul_of_le_jacobson` for a generalisation
 to the `jacobson` of any ideal -/
@@ -240,7 +238,7 @@ lemma eq_of_map_mkQ_eq_map_mkQ_of_le_jacobson_bot
   exact eq_of_map_mkQ_eq_map_mkQ_of_le_jacobson hN hIjac hmaple
 
 /--
-**Nakayama's Lemma** - Statement (8) in
+*Nakayama's Lemma* - Statement (8) in
 [Stacks 00DV](https://stacks.math.columbia.edu/tag/00DV).
 
 If `N` is a finitely generated `R`-submodule of `M`,

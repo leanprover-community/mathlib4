@@ -6,6 +6,7 @@ Authors: Wojciech Nawrocki
 module
 
 public meta import Mathlib.Tactic.ToDual
+public meta import Mathlib.Tactic.Widget.Penrose.Commutative
 public meta import ProofWidgets.Component.PenroseDiagram
 public meta import ProofWidgets.Presentation.Expr
 public import Mathlib.CategoryTheory.Category.Basic
@@ -67,8 +68,8 @@ def mkCommDiag (sub : String) (embeds : ExprEmbeds) : MetaM ProofWidgets.Html :=
   return jsx%{
     <PenroseDiagram
       embeds={embeds}
-      dsl={include_str ".."/".."/".."/"widget"/"src"/"penrose"/"commutative.dsl"}
-      sty={include_str ".."/".."/".."/"widget"/"src"/"penrose"/"commutative.sty"}
+      dsl={Penrose.commutativeDsl}
+      sty={Penrose.commutativeSty}
       sub={sub} />}
 
 /-! ## Commutative triangles -/
@@ -81,7 +82,7 @@ A f B
     C
 ```
 -/
-def subTriangle := include_str ".."/".."/".."/"widget"/"src"/"penrose"/"triangle.sub"
+def subTriangle := Penrose.triangleSub
 
 /-- Given a commutative triangle `f ≫ g = h` or `e ≡ h = f ≫ g`, return a triangle diagram.
 Otherwise `none`. -/
@@ -121,7 +122,7 @@ i   g
 D h C
 ```
 -/
-def subSquare := include_str ".."/".."/".."/"widget"/"src"/"penrose"/"square.sub"
+def subSquare := Penrose.squareSub
 
 /-- Given a commutative square `f ≫ g = i ≫ h`, return a square diagram. Otherwise `none`. -/
 def commSquareM? (e : Expr) : MetaM (Option ProofWidgets.Html) := do

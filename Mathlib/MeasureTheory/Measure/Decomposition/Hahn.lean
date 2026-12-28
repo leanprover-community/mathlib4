@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unsigned Hahn decomposition theorem
 
@@ -46,7 +43,7 @@ namespace MeasureTheory
 
 variable {α : Type*} {mα : MeasurableSpace α}
 
-/-- **Hahn decomposition theorem** -/
+/-- *Hahn decomposition theorem* -/
 theorem hahn_decomposition (μ ν : Measure α) [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     ∃ s, MeasurableSet s ∧ (∀ t, MeasurableSet t → t ⊆ s → ν t ≤ μ t) ∧
       ∀ t, MeasurableSet t → t ⊆ sᶜ → μ t ≤ ν t := by

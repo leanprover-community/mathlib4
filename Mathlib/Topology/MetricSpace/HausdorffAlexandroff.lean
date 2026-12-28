@@ -8,9 +8,6 @@ module
 public import Mathlib.Topology.Instances.CantorSet
 public import Mathlib.Topology.MetricSpace.PiNat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Hausdorff–Alexandroff Theorem
 
@@ -53,7 +50,7 @@ theorem fromBinary_continuous : Continuous fromBinary :=
 
 theorem fromBinary_surjective : fromBinary.Surjective := by
   refine Subtype.coind_surjective _ ((ofDigits_SurjOn (by simp)).comp ?_)
-  simp only [Set.surjOn_univ, Homeomorph.surjective _]
+  simp [Homeomorph.surjective _]
 
 end Real
 
@@ -76,7 +73,7 @@ theorem exists_retractionCantorSet {X : Set (ℕ → Bool)} (h_closed : IsClosed
   obtain ⟨f, fs, frange, hf⟩ := PiNat.exists_lipschitz_retraction_of_isClosed h_closed h_nonempty
   exact ⟨f, hf.continuous, frange⟩
 
-/-- **Hausdorff–Alexandroff theorem**: every nonempty compact metric space is a continuous image
+/-- *Hausdorff–Alexandroff theorem*: every nonempty compact metric space is a continuous image
 of the Cantor set. -/
 theorem exists_nat_bool_continuous_surjective_of_compact (X : Type*) [Nonempty X] [MetricSpace X]
     [CompactSpace X] : ∃ f : (ℕ → Bool) → X, Continuous f ∧ Function.Surjective f := by
