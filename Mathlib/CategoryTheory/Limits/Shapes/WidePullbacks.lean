@@ -137,6 +137,29 @@ def diagramIsoWideCospan (F : WidePullbackShape J ⥤ C) :
     F ≅ wideCospan (F.obj none) (fun j => F.obj (some j)) fun j => F.map (Hom.term j) :=
   NatIso.ofComponents fun j => eqToIso <| by cat_disch
 
+section
+
+variable {F₁ F₂ : WidePullbackShape J ⥤ C}
+  (f : F₁.obj none ⟶ F₂.obj none) (g : (j : J) → F₁.obj (some j) ⟶ F₂.obj (some j))
+
+/-- Constructor for natural transformations of functors from `WidePullbackShape J`. -/
+@[to_dual (attr := implicit_reducible)
+/-- Constructor for natural transformations of functors from `WidePushoutShape J`. -/]
+def natTransMk
+    (naturality : ∀ (j : J), F₁.map (.term j) ≫ f = g j ≫ F₂.map (.term j) := by cat_disch) :
+    F₁ ⟶ F₂ where
+  app j := Option.casesOn j f g
+
+@[to_dual (attr := simp)]
+lemma natTransMk_app_none (naturality) :
+    (natTransMk f g naturality).app none = f := rfl
+
+@[to_dual (attr := simp)]
+lemma natTransMk_app_some (naturality) (j : J) :
+    (natTransMk f g naturality).app (some j) = g j := rfl
+
+end
+
 /-- Construct a cone over a wide cospan. -/
 @[to_dual (attr := implicit_reducible, simps) /-- Construct a cocone over a wide span. -/]
 def mkCone {F : WidePullbackShape J ⥤ C} {X : C} (f : X ⟶ F.obj none) (π : ∀ j, X ⟶ F.obj (some j))
@@ -146,9 +169,7 @@ def mkCone {F : WidePullbackShape J ⥤ C} {X : C} (f : X ⟶ F.obj none) (π : 
       { app := fun j =>
           match j with
           | none => f
-          | some j => π j
-        naturality := fun j j' f => by
-          cases j <;> cases j' <;> cases f <;> simp [w] } }
+          | some j => π j } }
 
 /-- Wide pullback diagrams of equivalent index types are equivalent. -/
 @[to_dual (attr := implicit_reducible)

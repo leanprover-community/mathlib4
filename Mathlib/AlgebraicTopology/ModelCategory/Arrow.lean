@@ -146,9 +146,9 @@ instance [W₁.IsStableUnderRetracts] :
           · dsimp
             ext
             · simpa using (h.right.map Arrow.leftFunc).retract =≫
-                pushout.inl (Arrow.Hom.left f) X.hom
+                pushout.inl f.left X.hom
             · simpa using (h.left.map Arrow.rightFunc).retract =≫
-                pushout.inr (Arrow.Hom.left f) X.hom
+                pushout.inr f.left X.hom
           · exact (h.right.map Arrow.rightFunc).retract} hg.pushout⟩
 
 instance [W₁.HasFactorization W₂] :
@@ -168,11 +168,11 @@ instance [W₁.HasFactorization W₂] :
 
 instance [IsWeakFactorizationSystem W₁ W₂] :
     IsWeakFactorizationSystem (leftMorphismProperty W₁) W₂.arrow := by
-  have : W₂.IsStableUnderRetracts := by
-    rw [← W₁.rlp_eq_of_wfs W₂]
-    infer_instance
   have : W₁.IsStableUnderRetracts := by
     rw [← W₁.llp_eq_of_wfs W₂]
+    infer_instance
+  have : W₂.IsStableUnderRetracts := by
+    rw [← W₁.rlp_eq_of_wfs W₂]
     infer_instance
   refine .mk' _ _ (fun {A B X Y} i p hi hp ↦ ⟨fun {t b} sq ↦ ?_⟩)
   have sql : CommSq t.left i.left p.left b.left := sq.map Arrow.leftFunc
@@ -180,7 +180,7 @@ instance [IsWeakFactorizationSystem W₁ W₂] :
   have := hasLiftingProperty_of_wfs _ _ hi.pushout hp.right
   obtain ⟨left, h₁, h₂⟩ := sql.exists_lift
   have sqr : CommSq (pushout.desc (left ≫ X.hom) t.right (by simp [reassoc_of% h₁]))
-    (pushout.desc _ _ i.w) (Arrow.Hom.right p) b.right := ⟨by
+    (pushout.desc _ _ i.w) p.right b.right := ⟨by
       ext
       · simp [-Arrow.w, ← p.w, reassoc_of% h₂, b.w]
       · simpa using (sq.map Arrow.rightFunc).w⟩
