@@ -128,6 +128,10 @@ lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a 
 @[gcongr]
 theorem IsClique.mono (h : G ≤ H) : G.IsClique s → H.IsClique s := Set.Pairwise.mono' h
 
+@[gcongr, to_dual existing IsClique.mono]
+theorem IsIndepSet.anti (h : H ≤ G) : G.IsIndepSet s → H.IsIndepSet s :=
+  Set.Pairwise.mono' <| compl_le_compl_iff_le.mpr h
+
 @[to_dual (attr := gcongr)]
 theorem IsClique.subset (h : t ⊆ s) : G.IsClique s → G.IsClique t := Set.Pairwise.mono h
 
@@ -312,6 +316,7 @@ lemma isNClique_empty : G.IsNClique n ∅ ↔ n = 0 := by simp [isNClique_iff, e
 @[to_dual (attr := simp)]
 lemma isNClique_singleton : G.IsNClique n {a} ↔ n = 1 := by simp [isNClique_iff, eq_comm]
 
+@[to_dual IsNIndepSet.anti]
 theorem IsNClique.mono (h : G ≤ H) : G.IsNClique n s → H.IsNClique n s := by
   simp_rw [isNClique_iff]
   exact And.imp_left (IsClique.mono h)
@@ -493,7 +498,7 @@ theorem cliqueFree_bot (h : 2 ≤ n) : (⊥ : SimpleGraph α).CliqueFree n := by
   have := le_trans h (isNClique_bot_iff.1 ht).1
   contradiction
 
-@[to_dual (attr := gcongr)]
+@[to_dual (attr := gcongr) IndepSetFree.mono_right]
 theorem CliqueFree.mono (h : m ≤ n) : G.CliqueFree m → G.CliqueFree n := by
   intro hG s hs
   obtain ⟨t, hts, ht⟩ := exists_subset_card_eq (h.trans hs.card_eq.ge)
@@ -504,7 +509,7 @@ theorem CliqueFree.anti_isContained (h : G ⊑ H) : H.CliqueFree n → G.CliqueF
   contrapose!
   exact h.trans'
 
-@[gcongr]
+@[to_dual (attr := gcongr) IndepSetFree.mono_left]
 theorem CliqueFree.anti (h : G ≤ H) : H.CliqueFree n → G.CliqueFree n :=
   forall_imp fun _ ↦ mt <| IsNClique.mono h
 
@@ -667,12 +672,13 @@ def CliqueFreeOn (G : SimpleGraph α) (s : Set α) (n : ℕ) : Prop :=
 theorem CliqueFreeOn.subset (hs : s₁ ⊆ s₂) (h₂ : G.CliqueFreeOn s₂ n) : G.CliqueFreeOn s₁ n :=
   fun _t hts => h₂ <| hts.trans hs
 
-@[to_dual]
+@[to_dual IndepSetFreeOn.mono_right]
 theorem CliqueFreeOn.mono (hmn : m ≤ n) (hG : G.CliqueFreeOn s m) : G.CliqueFreeOn s n := by
   rintro t hts ht
   obtain ⟨u, hut, hu⟩ := exists_subset_card_eq (hmn.trans ht.card_eq.ge)
   exact hG ((coe_subset.2 hut).trans hts) ⟨ht.isClique.subset hut, hu⟩
 
+@[to_dual IndepSetFreeOn.mono_left]
 theorem CliqueFreeOn.anti (hGH : G ≤ H) (hH : H.CliqueFreeOn s n) : G.CliqueFreeOn s n :=
   fun _t hts ht => hH hts <| ht.mono hGH
 
@@ -781,10 +787,11 @@ theorem cliqueSet_eq_empty_iff : G.cliqueSet n = ∅ ↔ G.CliqueFree n := by
 @[to_dual (attr := simp)]
 protected alias ⟨_, CliqueFree.cliqueSet⟩ := cliqueSet_eq_empty_iff
 
-@[gcongr, mono]
+@[to_dual (attr := gcongr, mono) indepSetSet_anti]
 theorem cliqueSet_mono (h : G ≤ H) : G.cliqueSet n ⊆ H.cliqueSet n :=
   fun _ ↦ IsNClique.mono h
 
+@[to_dual indepSetSet_anti']
 theorem cliqueSet_mono' (h : G ≤ H) : G.cliqueSet ≤ H.cliqueSet :=
   fun _ ↦ cliqueSet_mono h
 
@@ -1031,7 +1038,7 @@ theorem card_cliqueFinset_le : #(G.cliqueFinset n) ≤ (card α).choose n := by
 
 variable [DecidableRel H.Adj]
 
-@[gcongr, mono]
+@[to_dual (attr := gcongr, mono) indepSetFinset_anti]
 theorem cliqueFinset_mono (h : G ≤ H) : G.cliqueFinset n ⊆ H.cliqueFinset n :=
   monotone_filter_right _ fun _ _ ↦ IsNClique.mono h
 
