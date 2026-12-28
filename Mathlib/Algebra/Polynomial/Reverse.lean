@@ -332,7 +332,7 @@ theorem eval₂_reverse_invOf_mul_pow (i : R →+* S) (x : S) [Invertible x] (f 
     f.reverse.eval₂ i (⅟x) * x ^ f.natDegree = eval₂ i x f :=
   eval₂_reflect_mul_pow i _ _ f le_rfl
 
-@[deprecated (since := "2026-10-15")] alias eval₂_reverse_mul_pow := eval₂_reverse_invOf_mul_pow
+@[deprecated (since := "2026-12-28")] alias eval₂_reverse_mul_pow := eval₂_reverse_invOf_mul_pow
 
 @[simp]
 theorem eval₂_reverse_eq_zero_iff (i : R →+* S) (x : S) [Invertible x] (f : R[X]) :
