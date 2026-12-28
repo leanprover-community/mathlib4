@@ -238,6 +238,8 @@ Each Lean file's cache is identified by a hash computed from:
 
 This ensures that any change to toolchain, dependencies, or source files produces a different cache key.
 
+The key covers no other file, so the build outputs of a module should not depend on one. `Cache/unkeyed-inputs.json` lists the other files that modules read while they elaborate, such as the data of a linter. Their content changes messages only. In a CI build, a module can read no file of the repository outside this list, `.lake/` and the directories of the cached libraries. A module that reads a new file should have that file in the list.
+
 ### Cache File Format
 
 Cache files use the `.ltar` format (Lean tar), handled by [leantar](https://github.com/digama0/leangz). Each `.ltar` contains:
