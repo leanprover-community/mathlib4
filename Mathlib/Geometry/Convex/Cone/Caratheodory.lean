@@ -18,7 +18,7 @@ subset of `s`. See also `convexHull_eq_union` for the convex hull version.
 * `PointedCone.hull_eq_union`: the conical version of Carathéodory's theorem.
 -/
 
-@[expose] public section
+public section
 
 open Set Finset
 
