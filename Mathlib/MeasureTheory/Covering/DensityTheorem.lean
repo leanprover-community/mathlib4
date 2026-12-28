@@ -41,7 +41,11 @@ open scoped NNReal ENNReal Topology
 namespace IsLocDoublingMeasure
 
 variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
-  [SecondCountableTopology X] (μ : Measure X) [IsLocDoublingMeasure μ] [μ.OuterRegular]
+  [SecondCountableTopology X] (μ : Measure X) [IsLocDoublingMeasure μ]
+
+section NullCover
+
+variable [μ.OuterRegular]
 
 /-- In a space with a locally doubling measure, any null set `s` can be covered with
 closed balls whose measures add up to at most `ε`, for any positive `ε`. This works even if one
@@ -137,7 +141,9 @@ theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero
 instance : μ.ClosedBallCoveringMeasure where
   exists_covering' := exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ
 
-variable [IsLocallyFiniteMeasure μ] [OpensMeasurableSpace X] [SecondCountableTopology X]
+end NullCover
+
+variable [IsLocallyFiniteMeasure μ]
 
 /-- For a locally finite locally doubling measure on a second countable space,
 closed balls centered at `x` with radii tending to zero form a Vitali filter family.
