@@ -248,26 +248,29 @@ private theorem exists_algHom_adjoin_of_splits'' {L : IntermediateField F E}
 variable {L : Type*} [Field L] [Algebra F L] [Algebra L E] [IsScalarTower F L E]
   (f : L →ₐ[F] K) (hK : ∀ s ∈ S, IsIntegral L s ∧ ((minpoly L s).map f.toRingHom).Splits)
 
+set_option backward.isDefEq.respectTransparency.types false in
 include hK in
 theorem exists_algHom_adjoin_of_splits' :
     ∃ φ : adjoin L S →ₐ[F] K, φ.domRestrict L = f := by
   let L' := (IsScalarTower.toAlgHom F L E).fieldRange
-  let e : L ≃ₐ[F] L' := (IsScalarTower.toAlgHom F L E).equivFieldRange
-  let f' : L' →ₐ[F] K := f.comp e.symm.toAlgHom
+  let f' : L' →ₐ[F] K := f.comp (AlgEquiv.ofInjectiveField _).symm.toAlgHom
   have := exists_algHom_adjoin_of_splits'' f' (S := S) fun s hs ↦ ?_
   · obtain ⟨φ, hφ⟩ := this; refine ⟨φ.comp <|
       inclusion (?_ : (adjoin L S).restrictScalars F ≤ (adjoin L' S).restrictScalars F), ?_⟩
     · simp_rw [← SetLike.coe_subset_coe, coe_restrictScalars, adjoin_subset_adjoin_iff]
       exact ⟨subset_adjoin_of_subset_left S (F := L'.toSubfield) le_rfl, subset_adjoin _ _⟩
     · ext x
-      refine Eq.trans congr($hφ (e x)) ?_
-      simp [f']
-  let : Algebra L L' := e.toRingHom.toAlgebra
+      let y := (AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom F L E)) x
+      refine Eq.trans congr($hφ y) ?_
+      simp only [AlgHom.coe_comp, Function.comp_apply, f']
+      congrm f $(AlgEquiv.symm_apply_apply ..)
+  let : Algebra L L' := (AlgEquiv.ofInjectiveField _).toRingHom.toAlgebra
   have : IsScalarTower L L' E := IsScalarTower.of_algebraMap_eq' rfl
   refine ⟨(hK s hs).1.tower_top, (hK s hs).1.minpoly_splits_tower_top' ?_⟩
   convert (hK s hs).2
   ext
-  simp [f', RingHom.algebraMap_toAlgebra]
+  simp only [RingHom.coe_comp, AlgHom.coe_toRingHom, AlgHom.coe_comp, Function.comp_apply, f']
+  congrm f $(AlgEquiv.symm_apply_apply ..)
 
 include hK in
 theorem exists_algHom_of_adjoin_splits' (hS : adjoin L S = ⊤) :
