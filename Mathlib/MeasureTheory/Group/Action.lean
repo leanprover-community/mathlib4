@@ -34,30 +34,31 @@ namespace SMulInvariantMeasure
 
 @[to_additive]
 instance zero [MeasurableSpace α] [SMul M α] : SMulInvariantMeasure M α (0 : Measure α) :=
-  ⟨fun _ _ _ => rfl⟩
+  ⟨fun _ => Measure.map_zero _⟩
 
 variable [SMul M α] {m : MeasurableSpace α} {μ ν : Measure α}
 
 @[to_additive]
-instance add [SMulInvariantMeasure M α μ] [SMulInvariantMeasure M α ν] :
+instance add [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] [SMulInvariantMeasure M α ν] :
     SMulInvariantMeasure M α (μ + ν) :=
-  ⟨fun c _s hs =>
-    show _ + _ = _ + _ from
-      congr($(measure_preimage_smul c hs) + $(measure_preimage_smul c hs))⟩
+  ⟨fun c => by
+    rw [Measure.map_add _ _ (measurable_const_smul c), map_smul_eq_self, map_smul_eq_self]⟩
 
 @[to_additive]
-instance smul [SMulInvariantMeasure M α μ] (c : ℝ≥0∞) : SMulInvariantMeasure M α (c • μ) :=
-  ⟨fun a _s hs => show c • _ = c • _ from congr(c • $(measure_preimage_smul a hs))⟩
+instance smul [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] (c : ℝ≥0∞) :
+    SMulInvariantMeasure M α (c • μ) :=
+  ⟨fun a => by rw [Measure.map_smul _ (measurable_const_smul a).aemeasurable, map_smul_eq_self]⟩
 
 @[to_additive]
-instance smul_nnreal [SMulInvariantMeasure M α μ] (c : ℝ≥0) : SMulInvariantMeasure M α (c • μ) :=
+instance smul_nnreal [MeasurableConstSMul M α] [SMulInvariantMeasure M α μ] (c : ℝ≥0) :
+    SMulInvariantMeasure M α (c • μ) :=
   SMulInvariantMeasure.smul c
 
 end SMulInvariantMeasure
 
 section AE_smul
 
-variable {m : MeasurableSpace α} [SMul G α]
+variable {m : MeasurableSpace α} [SMul G α] [MeasurableConstSMul G α]
   (μ : Measure α) [SMulInvariantMeasure G α μ] {s : Set α}
 
 /-- See also `measure_preimage_smul_of_nullMeasurableSet` and `measure_preimage_smul`. -/
@@ -90,7 +91,7 @@ end AE_smul
 
 section AE
 
-variable {m : MeasurableSpace α} [Group G] [MulAction G α]
+variable {m : MeasurableSpace α} [Group G] [MulAction G α] [MeasurableConstSMul G α]
   (μ : Measure α) [SMulInvariantMeasure G α μ]
 
 @[to_additive (attr := simp)]
@@ -168,30 +169,22 @@ theorem smul_set_ae_eq (c : G) {s t : Set α} : c • s =ᵐ[μ] c • t ↔ s =
 
 end AE
 
-section MeasurableConstSMul
-
-variable {m : MeasurableSpace α} [SMul M α] [MeasurableConstSMul M α] (c : M)
-  (μ : Measure α) [SMulInvariantMeasure M α μ]
-
-@[to_additive (attr := simp)]
-theorem measurePreserving_smul : MeasurePreserving (c • ·) μ μ :=
-  { measurable := measurable_const_smul c
-    map_eq := by
-      ext1 s hs
-      rw [map_apply (measurable_const_smul c) hs]
-      exact SMulInvariantMeasure.measure_preimage_smul c hs }
+/-- See also `measurePreserving_smul`. -/
+@[to_additive (attr := simp) /-- See also `measurePreserving_vadd`. -/]
+protected theorem map_smul {m : MeasurableSpace α} [SMul M α] (c : M) (μ : Measure α)
+    [SMulInvariantMeasure M α μ] : map (c • ·) μ = μ :=
+  SMulInvariantMeasure.map_smul_eq_self c
 
 @[to_additive (attr := simp)]
-protected theorem map_smul : map (c • ·) μ = μ :=
-  (measurePreserving_smul c μ).map_eq
-
-end MeasurableConstSMul
+theorem measurePreserving_smul {m : MeasurableSpace α} [SMul M α] [MeasurableConstSMul M α] (c : M)
+    (μ : Measure α) [SMulInvariantMeasure M α μ] : MeasurePreserving (c • ·) μ μ :=
+  ⟨measurable_const_smul c, MeasureTheory.map_smul c μ⟩
 
 @[to_additive]
 theorem MeasurePreserving.smulInvariantMeasure_iterateMulAct
     {f : α → α} {_ : MeasurableSpace α} {μ : Measure α} (hf : MeasurePreserving f μ μ) :
     SMulInvariantMeasure (IterateMulAct f) α μ :=
-  ⟨fun n _s hs ↦ (hf.iterate n.val).measure_preimage hs.nullMeasurableSet⟩
+  ⟨fun n ↦ (hf.iterate n.val).map_eq⟩
 
 @[to_additive]
 theorem smulInvariantMeasure_iterateMulAct
@@ -210,18 +203,15 @@ variable {M : Type uM} {N : Type uN} {α : Type uα} {β : Type uβ}
 
 @[to_additive]
 theorem smulInvariantMeasure_map [SMul M α] [SMul M β]
-    [MeasurableConstSMul M β]
+    [MeasurableConstSMul M α] [MeasurableConstSMul M β]
     (μ : Measure α) [SMulInvariantMeasure M α μ] (f : α → β)
     (hsmul : ∀ (m : M) a, f (m • a) = m • f a) (hf : Measurable f) :
     SMulInvariantMeasure M β (map f μ) where
-  measure_preimage_smul m S hS := calc
-    map f μ ((m • ·) ⁻¹' S)
-    _ = μ (f ⁻¹' (m • ·) ⁻¹' S) := map_apply hf <| hS.preimage (measurable_const_smul _)
-    _ = μ ((m • f ·) ⁻¹' S) := by rw [preimage_preimage]
-    _ = μ ((f <| m • ·) ⁻¹' S) := by simp_rw [hsmul]
-    _ = μ ((m • ·) ⁻¹' f ⁻¹' S) := by rw [← preimage_preimage]
-    _ = μ (f ⁻¹' S) := by rw [SMulInvariantMeasure.measure_preimage_smul m (hS.preimage hf)]
-    _ = map f μ S := (map_apply hf hS).symm
+  map_smul_eq_self m := calc
+    map (m • ·) (map f μ) = map (fun a ↦ m • f a) μ := map_map (measurable_const_smul m) hf
+    _ = map (fun a ↦ f (m • a)) μ := by simp_rw [hsmul]
+    _ = map f (map (m • ·) μ) := (map_map hf (measurable_const_smul m)).symm
+    _ = map f μ := by rw [MeasureTheory.map_smul]
 
 @[to_additive]
 instance smulInvariantMeasure_map_smul [SMul M α] [SMul N α] [SMulCommClass N M α]
@@ -279,8 +269,8 @@ theorem smulInvariantMeasure_tfae :
         ∀ (c : G) (s), μ (c • s) = μ s,
         ∀ c : G, Measure.map (c • ·) μ = μ,
         ∀ c : G, MeasurePreserving (c • ·) μ μ] := by
-  tfae_have 1 ↔ 2 := ⟨fun h => h.measure_preimage_smul, fun h => ⟨h⟩⟩
-  tfae_have 1 → 6 := fun h c => (measurePreserving_smul c μ).map_eq
+  tfae_have 1 ↔ 2 := forall_measure_preimage_smul_iff.symm
+  tfae_have 1 ↔ 6 := smulInvariantMeasure_iff ..
   tfae_have 6 → 7 := fun H c => ⟨measurable_const_smul c, H c⟩
   tfae_have 7 → 4 := fun H c => (H c).measure_preimage_emb (measurableEmbedding_const_smul c)
   tfae_have 4 → 5
@@ -308,7 +298,8 @@ theorem NullMeasurableSet.smul {s} (hs : NullMeasurableSet s μ) (c : G) :
 section IsMinimal
 
 variable (G)
-variable [TopologicalSpace α] [ContinuousConstSMul G α] [MulAction.IsMinimal G α] {K U : Set α}
+variable [TopologicalSpace α] [ContinuousConstSMul G α] [MeasurableConstSMul G α]
+  [MulAction.IsMinimal G α] {K U : Set α}
 
 include G in
 /-- If measure `μ` is invariant under a group action and is nonzero on a compact set `K`, then it is

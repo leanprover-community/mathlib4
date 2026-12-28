@@ -114,8 +114,8 @@ theorem ErgodicSMul.trans_isMinimal (N : Type*) [MulAction M N]
     [Monoid N] [TopologicalSpace N] [MulAction.IsMinimal M N]
     [MulAction N X] [IsScalarTower M N X] [ContinuousSMul N X] [ErgodicSMul N X μ] :
     ErgodicSMul M X μ where
-  measure_preimage_smul c s hsm := by
-    simpa only [smul_one_smul] using SMulInvariantMeasure.measure_preimage_smul (c • 1 : N) hsm
+  map_smul_eq_self c := by
+    simpa only [smul_one_smul] using MeasureTheory.map_smul (c • 1 : N) μ
   aeconst_of_forall_preimage_smul_ae_eq {s} hsm hs := by
     refine aeconst_of_dense_setOfPred_preimage_smul_ae (M := N) hsm.nullMeasurableSet ?_
     refine (MulAction.dense_orbit M 1).mono ?_
