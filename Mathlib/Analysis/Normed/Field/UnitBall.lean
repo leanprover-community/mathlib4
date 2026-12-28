@@ -261,6 +261,10 @@ theorem unitSphereToUnits_injective [NormedDivisionRing 𝕜] :
 theorem continuous_unitSphereToUnits [NormedDivisionRing 𝕜] : Continuous (unitSphereToUnits 𝕜) :=
   Units.isEmbedding_val₀.continuous_iff.mpr continuous_subtypeVal
 
+theorem isClosedEmbedding_unitSphereToUnits [NormedDivisionRing 𝕜] :
+    Topology.IsClosedEmbedding (unitSphereToUnits 𝕜) :=
+  .of_comp Units.isEmbedding_val₀ isClosed_sphere.isClosedEmbedding_subtypeVal
+
 instance Metric.unitSphere.instGroup [NormedDivisionRing 𝕜] : Group (sphere (0 : 𝕜) 1) :=
   fast_instance% unitSphereToUnits_injective.group (unitSphereToUnits 𝕜) (Units.ext rfl)
     (fun _x _y => Units.ext rfl)
