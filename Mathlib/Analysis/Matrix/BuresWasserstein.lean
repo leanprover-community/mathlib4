@@ -79,17 +79,6 @@ private lemma posSemidef_fromBlocks_zero {n : Type*} [Finite n]
 
 variable {n : Type*} [Fintype n]
 
-/-- Non-unital continuous functional calculus on real square matrices over `ℝ` without requiring
-`[DecidableEq n]` in the type. -/
-lemma instNonUnitalContinuousFunctionalCalculusReal :
-    NonUnitalContinuousFunctionalCalculus ℝ (Matrix n n ℝ) IsSelfAdjoint := by
-  classical exact inferInstance
-
-scoped[MatrixOrder] attribute [instance]
-  Matrix.instNonUnitalContinuousFunctionalCalculusReal
-
-open scoped MatrixOrder
-
 /-- The Bures–Wasserstein squared distance between two real square matrices `A` and `B`, defined
 via the continuous functional calculus square root `CFC.sqrt` as
 `A.trace + B.trace - 2 * (CFC.sqrt (CFC.sqrt B * A * CFC.sqrt B)).trace`.
