@@ -14,6 +14,7 @@ public import Mathlib.Tactic.Coe
 public import Mathlib.Tactic.Lift
 
 import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.OfNat
 
 /-!
 # The positive natural numbers
@@ -125,6 +126,55 @@ theorem toPNat'_val (n : ℕ+) : (n : ℕ).toPNat' = n :=
 def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) : (∀ k, (∀ m, m < k → p m) → p k) → p n
   | IH => IH _ fun a _ => strongInductionOn a IH
 termination_by n.val
+
+/-- Strong induction on `ℕ+`, with `n = 1` treated separately. -/
+def caseStrongInductionOn {p : ℕ+ → Sort*} (a : ℕ+) (hz : p 1)
+    (hi : ∀ n, (∀ m, m ≤ n → p m) → p (n + 1)) : p a := by
+  apply strongInductionOn a
+  rintro ⟨k, kprop⟩ hk
+  rcases k with - | k
+  · exact (lt_irrefl 0 kprop).elim
+  rcases k with - | k
+  · exact hz
+  exact hi ⟨k.succ, Nat.succ_pos _⟩ fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
+
+@[simp, norm_cast, basify_op]
+lemma val_ofNat (n : ℕ) [NeZero n] :
+    ((ofNat(n) : ℕ+) : ℕ) = OfNat.ofNat n :=
+  rfl
+
+@[simp]
+lemma mk_ofNat (n : ℕ) (h : 0 < n) :
+    @Eq ℕ+ (⟨ofNat(n), h⟩ : ℕ+) (haveI : NeZero n := ⟨h.ne'⟩; OfNat.ofNat n) :=
+  rfl
+
+@[simp]
+theorem ofNat_le_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) ≤ ofNat(n) ↔ OfNat.ofNat m ≤ OfNat.ofNat n :=
+  .rfl
+
+@[simp]
+theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) < ofNat(n) ↔ OfNat.ofNat m < OfNat.ofNat n :=
+  .rfl
+
+@[simp]
+theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
+  val_inj.symm
+
+/-- If `n : ℕ+` is different from `1`, then it is the successor of some `k : ℕ+`. -/
+theorem exists_eq_succ_of_ne_one : ∀ {n : ℕ+} (_ : n ≠ 1), ∃ k : ℕ+, n = k + 1
+  | ⟨1, _⟩, h₁ => False.elim <| h₁ rfl
+  | ⟨n + 2, _⟩, _ => ⟨⟨n + 1, by simp⟩, rfl⟩
+
+theorem add_one (a : ℕ+) : a + 1 = succPNat a := rfl
+
+theorem lt_succ_self (a : ℕ+) : a < succPNat a := Nat.lt_add_one a
+
+theorem lt_add_one_iff : ∀ {a b : ℕ+}, a < b + 1 ↔ a ≤ b := Nat.lt_add_one_iff
+
+theorem add_one_le_iff : ∀ {a b : ℕ+}, a + 1 ≤ b ↔ a < b := Nat.add_one_le_iff
 
 /-- We define `m % k` and `m / k` in the same way as for `ℕ`
   except that when `m = n * k` we take `m % k = k` and
