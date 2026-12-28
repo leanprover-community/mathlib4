@@ -182,6 +182,61 @@ theorem IsEulerian.card_odd_degree [Fintype V] [DecidableRel G.Adj] (ht : p.IsEu
   apply ht.card_filter_odd_degree
   simp
 
+/-- Label edges by the parity of their first position, starting with `true`.
+The value on edges outside the walk is immaterial. This labeling need not be proper. -/
+def alternatingLabel (p : G.Walk u v) (e : Sym2 V) : Bool :=
+  decide (Even (p.edges.idxOf e))
+
+/-- On a trail each position determines the label of its edge. -/
+theorem IsTrail.alternatingLabel_getElem (hp : p.IsTrail) (i : ℕ) (hi : i < p.edges.length) :
+    p.alternatingLabel p.edges[i] = decide (Even i) := by
+  rw [alternatingLabel, hp.edges_nodup.idxOf_getElem i hi]
+
+/-- Signed incidence counts cancel at each internal visit to a vertex. -/
+theorem IsTrail.sum_alternatingLabel (hp : p.IsTrail) (x : V) :
+    (∑ e ∈ p.edges.toFinset, if x ∈ e then
+      (if p.alternatingLabel e then (1 : ℤ) else -1) else 0) =
+    (if x = u then 1 else 0) - (if x = v then if Even p.length then 1 else -1 else 0) := by
+  induction p with
+  | nil => simp
+  | @cons a b d hab q ih =>
+    obtain ⟨hq, hn⟩ := (isTrail_cons _ _).mp hp
+    rw [edges_cons, List.toFinset_cons, Finset.sum_insert (by simpa using hn)]
+    -- Removing the first edge reverses every remaining label.
+    have flip (e : Sym2 V) (he : e ∈ q.edges.toFinset) :
+        (cons hab q).alternatingLabel e = !q.alternatingLabel e := by
+      have hne : s(a, b) ≠ e := by
+        rintro rfl
+        exact hn (List.mem_toFinset.mp he)
+      simp only [alternatingLabel, edges_cons, List.idxOf_cons_ne _ hne, Nat.even_add_one]
+      apply Bool.eq_iff_iff.mpr
+      simp
+    have head : (cons hab q).alternatingLabel s(a, b) = true := by
+      simp [alternatingLabel]
+    rw [head, Finset.sum_congr (s₂ := q.edges.toFinset) rfl
+      (g := fun e ↦ -(if x ∈ e then (if q.alternatingLabel e then (1 : ℤ) else -1) else 0))
+      (by
+        intro e he
+        rw [flip e he]
+        cases q.alternatingLabel e <;> simp <;> split <;> simp),
+      Finset.sum_neg_distrib, ih hq]
+    simp only [length_cons, Nat.even_add_one, Sym2.mem_iff, ite_true]
+    have := hab.ne
+    grind
+
+/-- The difference of the two label counts of an Eulerian walk is determined
+by the endpoints and the parity of the length. -/
+theorem IsEulerian.sum_alternatingLabel (hp : p.IsEulerian) (x : V)
+    [Fintype (G.neighborSet x)] :
+    (∑ e ∈ G.incidenceFinset x, if p.alternatingLabel e then (1 : ℤ) else -1) =
+    (if x = u then 1 else 0) - (if x = v then if Even p.length then 1 else -1 else 0) := by
+  have := hp.fintypeEdgeSet
+  have he : G.edgeFinset = p.edges.toFinset := by
+    ext e
+    simp [hp.mem_edges_iff]
+  rw [G.incidenceFinset_eq_filter, he, Finset.sum_filter]
+  exact hp.isTrail.sum_alternatingLabel x
+
 end Walk
 
 variable (G) in
