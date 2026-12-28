@@ -77,7 +77,7 @@ theorem isColimit_eq_iff'_of_hasCardinalLT
 variable {F} in
 /-- In a κ-filtered diagram of types, a family of size < κ of elements in the diagram collapses
 to the same element in the colimit if and only if it already does at some stage of the colimit. -/
-theorem isConst_isColimit_iff'_of_hasCardinalLT
+theorem isConst_isColimit_iff_of_hasCardinalLT'
     {t : Cocone F} (ht : IsColimit t) {ι : Type*} (hι : HasCardinalLT ι κ)
     {φ : ι → J} (x : (i : ι) → F.obj (φ i)) :
     Function.IsConst (fun k ↦ t.ι.app (φ k) (x k)) ↔
@@ -95,13 +95,13 @@ theorem isConst_isColimit_iff'_of_hasCardinalLT
     simp [hj k k']
   · simp [← dsimp% t.ι.naturality_apply (f _) (x k), h k k']
 
-@[deprecated isConst_isColimit_iff'_of_hasCardinalLT +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_isColimit_iff_of_hasCardinalLT' +typeChanged (since := "2026-11-10")]
 theorem isColimit_eq_iff''_of_hasCardinalLT
     {t : Cocone F} (ht : IsColimit t) {ι : Type*} (hι : HasCardinalLT ι κ)
     {φ : ι → J} (x : (i : ι) → F.obj (φ i)) :
     (∀ (k k' : ι), t.ι.app _ (x k) = t.ι.app _ (x k')) ↔
       ∃ (j : _) (f : (i : ι) → (φ i) ⟶ j), ∀ (k k' : ι),
         F.map (f k) (x k) = F.map (f k') (x k') :=
-  isConst_isColimit_iff'_of_hasCardinalLT κ ht hι x
+  isConst_isColimit_iff_of_hasCardinalLT' κ ht hι x
 
 end CategoryTheory.Limits.Types.FilteredColimit

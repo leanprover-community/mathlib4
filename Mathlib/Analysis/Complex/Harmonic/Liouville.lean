@@ -27,12 +27,13 @@ variable
 -- plane.
 private theorem InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded_aux (f : ℂ → ℝ)
     (h_harm : HarmonicOnNhd f univ) (h_bound : Bornology.IsBounded (range f)) :
-    ∀ z w, f z = f w := by
+    Function.IsConst f := by
+  intro z w
   -- By assumption, there exists a holomorphic function $f$ such that $\Re(f) = u$.
   obtain ⟨F, hF_diff, hF_re⟩ := h_harm.exists_analyticOnNhd_univ_re_eq
   -- Since $g(z)$ is bounded, by Liouville's theorem, $g(z)$ is constant.
   suffices ∀ z w, Complex.exp (F z) = Complex.exp (F w) by grind
-  apply Differentiable.isConst_of_bounded
+  apply Differentiable.isConst_of_isBounded
   · apply (differentiable_exp.comp (fun x ↦ (hF_diff x (mem_univ x)).differentiableAt))
   rw [isBounded_iff_forall_norm_le] at *
   obtain ⟨M, hM⟩ := h_bound
@@ -55,7 +56,7 @@ theorem InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded {f : ℂ → E}
   have η₁ : Bornology.IsBounded (range (ℓ ∘ f)) := by
     simpa [range_comp] using IsBounded.image ℓ h_bound
   rw [← sub_eq_zero, ← norm_eq_zero, ← h₂ℓ]
-  grind [isConst_of_isBounded_aux (ℓ ∘ f) (h_harm.comp_CLM ℓ) η₁]
+  grind [isConst_of_isBounded_aux (ℓ ∘ f) (h_harm.comp_CLM ℓ) η₁ z w]
 
 @[deprecated InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded +typeChanged
   (since := "2026-11-10")]
