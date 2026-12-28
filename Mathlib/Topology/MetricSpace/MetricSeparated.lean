@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.MetricSpace.Antilipschitz
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Metric separation
 

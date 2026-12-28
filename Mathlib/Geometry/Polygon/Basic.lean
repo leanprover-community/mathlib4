@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Convex.Between
 
 import Mathlib.Tactic.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Polygons
 

@@ -138,7 +138,7 @@ open scoped Pointwise in
 @[to_additive]
 theorem smul_subset_self {S R M : Type*} [SetLike S M] [SMul R M] [SMulMemClass S R M]
     (r : R) (s : S) : (r • s : Set M) ⊆ s := by
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   simpa using SMulMemClass.smul_mem (r : R) hx
 
 open scoped Pointwise in
@@ -225,9 +225,9 @@ theorem mem_carrier {p : SubMulAction R M} {x : M} : x ∈ p.carrier ↔ x ∈ (
 theorem ext {p q : SubMulAction R M} (h : ∀ x, x ∈ p ↔ x ∈ q) : p = q :=
   SetLike.ext h
 
-/-- Copy of a sub_mul_action with a new `carrier` equal to the old one. Useful to fix definitional
-equalities. -/
-@[to_additive /-- Copy of a sub_mul_action with a new `carrier` equal to the old one.
+/-- Copy of a {name}`SubMulAction` with a new `carrier` equal to the old one. Useful to fix
+definitional equalities. -/
+@[to_additive /-- Copy of a {name}`SubAddAction` with a new `carrier` equal to the old one.
   Useful to fix definitional equalities. -/]
 protected def copy (p : SubMulAction R M) (s : Set M) (hs : s = ↑p) : SubMulAction R M where
   carrier := s

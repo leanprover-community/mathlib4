@@ -20,7 +20,7 @@ The main result is the isomorphism `equiv : G ≃* Aut (forget k G)`.
 
 ## References
 
-<https://math.leidenuniv.nl/scripties/1bachCommelin.pdf>
+{url}`https://math.leidenuniv.nl/scripties/1bachCommelin.pdf`
 -/
 
 @[expose] public section

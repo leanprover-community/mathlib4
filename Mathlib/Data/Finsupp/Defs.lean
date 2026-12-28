@@ -10,9 +10,6 @@ public import Mathlib.Algebra.FiniteSupport.Defs
 public import Mathlib.Algebra.Group.IsApply
 public import Mathlib.Data.Multiset.Find
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Type of functions with finite support
 
@@ -319,7 +316,7 @@ theorem mapRange_apply {f : M → N} {hf : f 0 = 0} {g : α →₀ M} {a : α} :
 
 @[simp]
 theorem mapRange_zero {f : M → N} {hf : f 0 = 0} : mapRange f hf (0 : α →₀ M) = 0 :=
-  ext fun _ => by simp only [hf, zero_apply, mapRange_apply]
+  ext fun _ => by simp [hf, zero_apply]
 
 @[simp]
 theorem mapRange_eq_zero {a : α →₀ M} {f : M → N} (hf : f.Injective) (h) :

@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Ring.Periodic
 
 import Mathlib.Algebra.Field.Opposite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Periodic functions
 
@@ -47,7 +44,7 @@ namespace Function
 protected theorem Periodic.const_smul₀ [AddCommMonoid α] [DivisionSemiring γ] [Module γ α]
     (h : Periodic f c) (a : γ) : Periodic (fun x => f (a • x)) (a⁻¹ • c) := fun x => by
   by_cases ha : a = 0
-  · simp only [ha, zero_smul]
+  · simp [ha]
   · simpa only [smul_add, smul_inv_smul₀ ha] using h (a • x)
 
 protected theorem Periodic.const_mul [DivisionSemiring α] (h : Periodic f c) (a : α) :

@@ -16,9 +16,10 @@ classes related to Boolean algebras as defined in `Mathlib/Order/BooleanAlgebra/
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations>
-* [_Postulates for Boolean Algebras and Generalized Boolean Algebras_, M.H. Stone][Stone1935]
-* [_Lattice Theory: Foundation_, George Grätzer][Gratzer2011]
+* {url}`https://en.wikipedia.org/wiki/Boolean_algebra_(structure)#Generalizations`
+* {cite "Stone1935"}[M. H. Stone,
+  _Postulates for Boolean Algebras and Generalized Boolean Algebras_]
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
 
 ## Tags
 
@@ -36,9 +37,9 @@ variable {α : Type u} {β : Type*} {x y z : α}
 
 Some of the lemmas in this section are from:
 
-* [_Lattice Theory: Foundation_, George Grätzer][Gratzer2011]
-* <https://ncatlab.org/nlab/show/relative+complement>
-* <https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf>
+* {cite "Gratzer2011"}[G. Grätzer, _Lattice Theory: Foundation_]
+* {url}`https://ncatlab.org/nlab/show/relative+complement`
+* {url}`https://people.math.gatech.edu/~mccuan/courses/4317/symmetricdifference.pdf`
 -/
 
 -- We might want an `IsCompl_of` predicate (for relative complements) generalizing `IsCompl`,
@@ -193,7 +194,7 @@ theorem inf_sdiff_eq_bot_iff (hz : z ≤ y) (hx : x ≤ y) : z ⊓ y \ x = ⊥ �
 
 -- cf. `IsCompl.left_le_iff` and `IsCompl.right_le_iff`
 theorem le_iff_eq_sup_sdiff (hz : z ≤ y) (hx : x ≤ y) : x ≤ z ↔ y = z ⊔ y \ x :=
-  ⟨fun H => (sup_sdiff_cancel' H hz).symm,
+  ⟨fun H => (sup_sdiff_cancel H hz).symm,
     fun H => by
     conv_lhs at H => rw [← sup_sdiff_cancel_right hx]
     refine le_of_inf_le_sup_le ?_ H.le

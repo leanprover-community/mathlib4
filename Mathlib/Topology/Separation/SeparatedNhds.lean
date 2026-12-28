@@ -24,8 +24,8 @@ formulating separation axioms for topological spaces.
 
 ## References
 
-* <https://en.wikipedia.org/wiki/Separation_axiom>
-* [Willard's _General Topology_][zbMATH02107988]
+* {url}`https://en.wikipedia.org/wiki/Separation_axiom`
+* {cite "willard2004"}[S. Willard, _General Topology_]
 -/
 
 @[expose] public section

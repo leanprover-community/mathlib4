@@ -9,9 +9,6 @@ public import Mathlib.AlgebraicGeometry.Morphisms.AffineAnd
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalIso
 public import Mathlib.CategoryTheory.MorphismProperty.Descent
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Descent of morphism properties
 
@@ -127,22 +124,21 @@ open Opposite
 
 variable [P'.IsStableUnderBaseChange] [P'.IsStableUnderComposition] [P.IsStableUnderBaseChange]
 variable
-  (H₁ : (@IsLocalIso ⊓ @Surjective : MorphismProperty Scheme) ≤ P')
+  (H₁ : (isLocalIso ⊓ surjective) ≤ P')
   (H₂ : ∀ {R S : CommRingCat.{u}} {f : R ⟶ S}, P' (Spec.map f) → Q' f.hom)
 
-set_option backward.isDefEq.respectTransparency.types false in
 include H₁ in
 lemma IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact [IsZariskiLocalAtTarget P]
     (H : ∀ {R S : CommRingCat.{u}} {Y : Scheme.{u}} (φ : R ⟶ S) (g : Y ⟶ Spec R),
       P' (Spec.map φ) → P (pullback.fst (Spec.map φ) g) → P g) :
-    P.DescendsAlong (P' ⊓ @QuasiCompact) := by
+    P.DescendsAlong (P' ⊓ quasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong
   intro R X Y f g hf h
   wlog hX : ∃ T, X = Spec T generalizing X
   · have _ : CompactSpace X := by simpa [← quasiCompact_iff_compactSpace f] using hf.2
-    obtain ⟨Y, p, hsurj, hP', hY⟩ := X.exists_hom_isAffine_of_isZariskiLocalAtSource @IsLocalIso
+    obtain ⟨Y, p, hsurj, hP', hY⟩ := X.exists_hom_isAffine_of_isZariskiLocalAtSource isLocalIso
     refine this (f := (Y.isoSpec.inv ≫ p) ≫ f) ?_ ?_ ⟨_, rfl⟩
-    · rw [Category.assoc, (P' ⊓ @QuasiCompact).cancel_left_of_respectsIso]
+    · rw [Category.assoc, (P' ⊓ quasiCompact).cancel_left_of_respectsIso]
       exact ⟨P'.comp_mem _ _ (H₁ _ ⟨hP', hsurj⟩) hf.1, inferInstance⟩
     · rw [← pullbackRightPullbackFstIso_inv_fst f g _, P.cancel_left_of_respectsIso]
       exact P.pullback_fst _ _ h
@@ -164,7 +160,7 @@ Note: The second condition is in particular satisfied for faithfully flat morphi
 -/
 nonrec lemma HasRingHomProperty.descendsAlong [HasRingHomProperty P Q]
     (hQQ' : RingHom.CodescendsAlong Q Q') :
-    P.DescendsAlong (P' ⊓ @QuasiCompact) := by
+    P.DescendsAlong (P' ⊓ quasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact _ _ H₁
   introv h hf
   wlog hY : ∃ S, Y = Spec S generalizing Y
@@ -192,9 +188,9 @@ Then `P` descends along quasi-compact morphisms satisfying `P'`.
 Note: The second condition is in particular satisfied for faithfully flat morphisms.
 -/
 nonrec lemma HasAffineProperty.descendsAlong_of_affineAnd
-    (hP : HasAffineProperty P (affineAnd Q)) [MorphismProperty.DescendsAlong @IsAffineHom P']
+    (hP : HasAffineProperty P (affineAnd Q)) [MorphismProperty.DescendsAlong isAffineHom P']
     (hQ : RingHom.RespectsIso Q) (hQQ' : RingHom.CodescendsAlong Q Q') :
-    P.DescendsAlong (P' ⊓ @QuasiCompact) := by
+    P.DescendsAlong (P' ⊓ quasiCompact) := by
   apply IsZariskiLocalAtTarget.descendsAlong_inf_quasiCompact _ _ H₁
   introv h hf
   have : IsAffine Y := by

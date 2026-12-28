@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves
 public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Right derived functors
 
@@ -35,7 +32,7 @@ along the localization functor `L`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/derived+functor
+* {url}`https://ncatlab.org/nlab/show/derived+functor`
 -/
 
 @[expose] public section

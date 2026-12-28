@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.PowerBasis
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.FieldTheory.Minpoly.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Separable polynomials
 
@@ -358,7 +355,7 @@ theorem separable_or {f : F[X]} (hf : Irreducible f) :
 theorem exists_separable_of_irreducible {f : F[X]} (hf : Irreducible f) (hp : p ≠ 0) :
     ∃ (n : ℕ) (g : F[X]), g.Separable ∧ expand F (p ^ n) g = f := by
   replace hp : p.Prime := (CharP.char_is_prime_or_zero F p).resolve_right hp
-  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | _ N ih
+  induction hn : f.natDegree using Nat.strong_induction_on generalizing f with | ind N ih
   rcases separable_or p hf with (h | ⟨h1, g, hg, hgf⟩)
   · refine ⟨0, f, h, ?_⟩
     rw [pow_zero, expand_one]
@@ -772,7 +769,7 @@ open RingHom RingEquiv
 
 variable {A₁ B₁ A₂ B₂ : Type*} [Field A₁] [Ring B₁] [Field A₂] [Ring B₂]
     [Algebra A₁ B₁] [Algebra A₂ B₂] (e₁ : A₁ ≃+* A₂) (e₂ : B₁ ≃+* B₂)
-    (he : RingHom.comp (algebraMap A₂ B₂) ↑e₁ = RingHom.comp ↑e₂ (algebraMap A₁ B₁))
+    (he : (algebraMap A₂ B₂).comp e₁.toRingHom = e₂.toRingHom.comp (algebraMap A₁ B₁))
 include he
 
 lemma IsSeparable.of_equiv_equiv {x : B₁} (h : IsSeparable A₁ x) : IsSeparable A₂ (e₂ x) :=
@@ -781,7 +778,7 @@ lemma IsSeparable.of_equiv_equiv {x : B₁} (h : IsSeparable A₁ x) : IsSeparab
     { (algebraMap A₁ B₁).comp e₁.symm.toRingHom with
         algebraMap := (algebraMap A₁ B₁).comp e₁.symm.toRingHom
         smul := fun a b ↦ ((algebraMap A₁ B₁).comp e₁.symm.toRingHom a) * b
-        commutes' := fun r x ↦ (Algebra.commutes) (e₁.symm.toRingHom r) x
+        commutes' := fun r x ↦ (Algebra.commutes) (e₁.symm r) x
         smul_def' := fun _ _ ↦ rfl }
   haveI : IsScalarTower A₁ A₂ B₁ := IsScalarTower.of_algebraMap_eq <| fun x ↦
       (algebraMap A₁ B₁).congr_arg <| id ((e₁.symm_apply_apply x).symm)

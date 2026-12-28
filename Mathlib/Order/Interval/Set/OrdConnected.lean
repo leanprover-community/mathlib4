@@ -8,11 +8,6 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Order.Interval.Set.OrderEmbedding
 
-import Mathlib.Order.SetNotation
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order-connected sets
 
@@ -204,6 +199,12 @@ theorem ordConnected_singleton {α : Type*} [PartialOrder α] {a : α} :
 @[instance]
 theorem ordConnected_empty : OrdConnected (∅ : Set α) :=
   ⟨fun _ => False.elim⟩
+
+theorem Subsingleton.ordConnected {α : Type*} [PartialOrder α] {s : Set α} (h : s.Subsingleton) :
+    s.OrdConnected := by
+  rcases h.eq_empty_or_singleton with rfl | ⟨_, rfl⟩
+  · exact ordConnected_empty
+  · exact ordConnected_singleton
 
 @[instance]
 theorem ordConnected_univ : OrdConnected (univ : Set α) :=

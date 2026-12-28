@@ -13,9 +13,6 @@ import Mathlib.Algebra.Category.Grp.Zero
 import Mathlib.RingTheory.Regular.Category
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The Rees theorem
 
@@ -148,7 +145,7 @@ lemma subsingleton_ext_of_exists_isRegular [Small.{v} R] [IsNoetherianRing R] (I
         exact AddCommGrpCat.subsingleton_of_isZero (IsZero.of_mono_eq_zero _ zero_gk)
 
 /--
-**The Rees theorem**
+*The Rees theorem*
 For any `n : ℕ`, Noetherian ring `R`, `I : Ideal R`, and finitely generated and nontrivial
 `R`-module `M` satisfying `IM < M`, the following are equivalent:
 * for any `N : ModuleCat R` finitely generated and nontrivial with support contained in the

@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Trace.Basic
 
 import Mathlib.RingTheory.Norm.Transitivity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discriminant of a family of vectors
 
@@ -270,7 +267,7 @@ theorem discr_mul_isIntegral_mem_adjoin [Algebra.IsSeparable K L] [IsIntegrallyC
     rw [← smul_assoc, ← hr, algebraMap_smul]
     refine Subalgebra.smul_mem _ ?_ _
     rw [B.basis_eq_pow i]
-    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton _)) _
+    exact Subalgebra.pow_mem _ (subset_adjoin (Set.mem_singleton_self _)) _
   intro i
   rw [← H, ← mulVec_smul] at cramer
   replace cramer := congr((mulVec (traceMatrix K B.basis)⁻¹) $cramer)

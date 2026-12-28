@@ -8,9 +8,6 @@ module
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The small affine Zariski site
 
@@ -107,7 +104,7 @@ instance : (toOpensFunctor X).IsLocallyFull (Opens.grothendieckTopology X) where
 instance : (toOpensFunctor X).IsCoverDense (Opens.grothendieckTopology X) where
   is_cover := by
     intro U x hx
-    obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+    obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
     exact ⟨V, homOfLE hVU, ⟨⟨V, hV⟩, 𝟙 _, homOfLE hVU, rfl⟩, hxV⟩
 
@@ -189,7 +186,7 @@ lemma generate_presieveOfSections_mem_grothendieckTopology
     rintro ⟨⟨V, hV⟩, ⟨f, hfs, g, rfl⟩, -, hxV⟩
     exact ⟨f, hfs, hxV.1⟩
   · rintro ⟨f, hfs, hxf⟩
-    refine ⟨U.basicOpen _, ⟨f, hfs, 1, rfl⟩, ⟨_, rfl⟩, by simpa using hxf⟩
+    exact ⟨U.basicOpen _, ⟨f, hfs, 1, rfl⟩, ⟨_, rfl⟩, by simpa using hxf⟩
 
 lemma mem_grothendieckTopology_iff_sectionsOfPresieve
     {U : X.AffineZariskiSite} {S : Sieve U} :
@@ -311,7 +308,7 @@ lemma opensRange_relativeGluingData_map (F : X.AffineZariskiSiteᵒᵖ ⥤ CommR
   have := coequifibered_iff_forall_isLocalizationAway.mp H U r
   let := (F.map (homOfLE (U.basicOpen_le r)).op).hom.toAlgebra
   apply TopologicalSpace.Opens.coe_inj.mp ?_
-  refine PrimeSpectrum.localization_away_comap_range (F.obj (.op <| U.basicOpen r))
+  exact PrimeSpectrum.localization_away_comap_range (F.obj (.op <| U.basicOpen r))
     (α.app (.op U) r)
 
 set_option backward.isDefEq.respectTransparency false in

@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Rolle's Theorem for polynomials
 
@@ -113,6 +110,8 @@ protected theorem Splits.derivative {p : ℝ[X]} (hp : p.Splits) : p.derivative.
 protected theorem Splits.iterate_derivative {p : ℝ[X]} (hp : p.Splits) :
     ∀ n, (derivative^[n] p).Splits
   | 0 => by simp [hp]
-  | n + 1 => Splits.iterate_derivative hp.derivative n
+  | n + 1 => by
+    rw [Function.iterate_succ_apply]
+    exact Splits.iterate_derivative hp.derivative n
 
 end Polynomial

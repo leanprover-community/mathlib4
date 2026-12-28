@@ -9,9 +9,6 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 import Mathlib.FieldTheory.Finiteness
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Whitney embedding theorem
 
@@ -107,7 +104,7 @@ theorem embeddingPiTangent_injective_mfderiv (x : M) (hx : x ∈ s) :
     Injective (mfderiv I 𝓘(ℝ, ι → E × ℝ) f.embeddingPiTangent x) :=
   LinearMap.ker_eq_bot.1 (f.embeddingPiTangent_ker_mfderiv x hx)
 
-/-- Baby version of the **Whitney weak embedding theorem**: if `M` admits a finite covering by
+/-- Baby version of the *Whitney weak embedding theorem*: if `M` admits a finite covering by
 supports of bump functions, then for some `n` it can be immersed into the `n`-dimensional
 Euclidean space. -/
 public theorem exists_immersion_euclidean {ι : Type*} [Finite ι] (f : SmoothBumpCovering ι I M) :

@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Functor.EpiMono
 public import Mathlib.CategoryTheory.Limits.IsLimit
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of limits and colimits
 
@@ -678,7 +675,6 @@ lemma HasLimitsOfShape.of_small
     [HasLimitsOfSize.{v₁, u₁} C] (J : Type u₂) [Category.{v₂} J]
     [Small.{u₁} J] [LocallySmall.{v₁} J] :
     HasLimitsOfShape J C := by
-  have := HasLimitsOfSize.has_limits_of_shape (C := C) (ShrinkHoms (Shrink.{u₁} J))
   exact hasLimitsOfShape_of_equivalence
     ((ShrinkHoms.equivalence _).symm.trans (Shrink.equivalence _).symm)
 

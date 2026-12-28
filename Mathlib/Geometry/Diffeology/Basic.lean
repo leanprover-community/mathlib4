@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
 A diffeological space is a concrete sheaf on the site of cartesian spaces ℝⁿ and smooth maps
 between them, or equivalently a type `X` with a well-behaved notion of smoothness for functions from
-the spaces ℝⁿ to X - see https://ncatlab.org/nlab/show/diffeological+space. In this file we focus on
+the spaces ℝⁿ to X - see {url}`https://ncatlab.org/nlab/show/diffeological+space`. In this file we focus on
 the latter viewpoint and define some of the basic notions of diffeology, like diffeological spaces
 and smooth maps between them.
 
@@ -125,7 +125,7 @@ possible to extend this to all normed spaces though in the future.
 ## TODO
 
 Much of the basic theory of diffeological spaces has already been formalised at
-https://github.com/peabrainiac/lean-orbifolds and just needs to be upstreamed. However, some TODOs
+{url}`https://github.com/peabrainiac/lean-orbifolds` and just needs to be upstreamed. However, some TODOs
 that haven't been formalised at all yet and only depend on the material here are:
 
 * Generalise `NormedSpace.toDiffeology` to infinite-dimensional normed spaces. The hard part of this
@@ -140,8 +140,8 @@ that haven't been formalised at all yet and only depend on the material here are
 
 ## References
 
-* [Patrick Iglesias-Zemmour, _Diffeology_][zemmour2013diffeology]
-* <https://ncatlab.org/nlab/show/diffeological+space>
+* {cite "zemmour2013diffeology"}[Patrick Iglesias-Zemmour, _Diffeology_]
+* {url}`https://ncatlab.org/nlab/show/diffeological+space`
 
 ## Tags
 
@@ -175,7 +175,7 @@ class DiffeologicalSpace (X : Type*) where
   locality {n : ℕ} {p : 𝔼ⁿ → X} (hp : ∀ x : 𝔼ⁿ, ∃ u : Set 𝔼ⁿ, IsOpen u ∧ x ∈ u ∧
     ∀ {m : ℕ} {f : 𝔼ᵐ → 𝔼ⁿ}, (∀ x, f x ∈ u) → ContDiff ℝ ∞ f → p ∘ f ∈ plots m) : p ∈ plots n
   /-- The D-topology of the diffeology. This is included as part of the data in order to give
-  control over what the D-topology is defeq to. See also note [forgetful inheritance]. -/
+  control over what the D-topology is defeq to. See also {library_note}`forgetful inheritance`. -/
   dTopology : TopologicalSpace X := {
     IsOpen u := ∀ ⦃n : ℕ⦄, ∀ p ∈ plots n, IsOpen (p ⁻¹' u)
     isOpen_univ := fun _ _ _ ↦ isOpen_univ

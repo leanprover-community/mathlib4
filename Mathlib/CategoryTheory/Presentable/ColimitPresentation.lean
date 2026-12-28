@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Presentable.Finite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Presentation of a colimit of objects equipped with a presentation
 

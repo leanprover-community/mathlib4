@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.Galois.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Galois Groups of Polynomials
 
@@ -102,7 +99,7 @@ instance uniqueGalXPow (n : ℕ) : Unique (X ^ n : F[X]).Gal :=
   uniqueGalOfSplits _ (Splits.X_pow _)
 
 instance [h : Fact ((p.map (algebraMap F E)).Splits)] : Algebra p.SplittingField E :=
-  (IsSplittingField.lift p.SplittingField p h.out).toRingHom.toAlgebra
+  (IsSplittingField.lift p.SplittingField p h.out).toAlgebra
 
 instance [h : Fact ((p.map (algebraMap F E)).Splits)] : IsScalarTower F p.SplittingField E :=
   IsScalarTower.of_algebraMap_eq fun x =>
@@ -136,7 +133,7 @@ theorem mapRoots_bijective [h : Fact ((p.map (algebraMap F E)).Splits)] :
   · intro y
     -- this is just an equality of two different ways to write the roots of `p` as an `E`-polynomial
     have key := (IsSplittingField.splits p.SplittingField p).roots_map
-      (IsScalarTower.toAlgHom F p.SplittingField E : p.SplittingField →+* E)
+      (IsScalarTower.toAlgHom F p.SplittingField E).toRingHom
     rw [map_map, AlgHom.comp_algebraMap] at key
     have hy := Subtype.mem y
     simp only [rootSet, Finset.mem_coe, Multiset.mem_toFinset, key, Multiset.mem_map] at hy

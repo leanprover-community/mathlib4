@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finsupp.Notation
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Homogenize a univariate polynomial
 
@@ -78,7 +75,7 @@ lemma homogenize_map {S : Type*} [CommSemiring S] (f : R →+* S) (p : R[X]) (n 
 @[simp]
 lemma homogenize_C_mul (c : R) (p : R[X]) (n : ℕ) :
     homogenize (C c * p) n = .C c * homogenize p n := by
-  simp only [C_mul', homogenize_smul, MvPolynomial.C_mul']
+  simp [C_mul', MvPolynomial.C_mul']
 
 @[simp]
 lemma homogenize_monomial {m n : ℕ} (h : m ≤ n) (r : R) :

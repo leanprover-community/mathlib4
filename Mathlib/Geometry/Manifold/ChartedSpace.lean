@@ -249,7 +249,7 @@ theorem ChartedSpace.locallyCompactSpace [LocallyCompactSpace H] : LocallyCompac
     exact ((compact_basis_nhds (chartAt H x x)).hasBasis_self_subset
       (chart_target_mem_nhds H x)).map _
   refine .of_hasBasis this ?_
-  rintro x s ⟨_, h₂, h₃⟩
+  rintro x s ⟨-, h₂, h₃⟩
   exact h₂.image_of_continuousOn ((chartAt H x).continuousOn_symm.mono h₃)
 
 /-- If a topological space admits an atlas with locally connected charts, then the space itself is
@@ -344,7 +344,7 @@ instance chartedSpaceSelf (H : Type*) [TopologicalSpace H] : ChartedSpace H H wh
   atlas := {OpenPartialHomeomorph.refl H}
   chartAt _ := OpenPartialHomeomorph.refl H
   mem_chart_source x := mem_univ x
-  chart_mem_atlas _ := mem_singleton _
+  chart_mem_atlas _ := mem_singleton_self _
 
 /-- In the trivial `ChartedSpace` structure of a space modelled over itself through the identity,
 the atlas members are just the identity. -/
@@ -402,13 +402,13 @@ of `id` and `id` is not defeq to `id`), which is bad as we know. This expedient 
 solves this problem. -/
 
 /-- Same thing as `H × H'`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelProd (H : Type*) (H' : Type*) :=
   H × H'
 
 /-- Same thing as `∀ i, H i`. We introduce it for technical reasons,
-see note [Manifold type tags]. -/
+see {library_note}`Manifold type tags`. -/
 @[implicit_reducible]
 def ModelPi {ι : Type*} (H : ι → Type*) :=
   ∀ i, H i
@@ -504,20 +504,20 @@ variable [TopologicalSpace H] [TopologicalSpace M] [TopologicalSpace M']
 is a charted space over `H`. -/
 @[instance_reducible]
 def ChartedSpace.sumOfNonempty [Nonempty H] : ChartedSpace H (M ⊕ M') where
-  atlas := ((fun e ↦ e.lift_openEmbedding IsOpenEmbedding.inl) '' cm.atlas) ∪
-    ((fun e ↦ e.lift_openEmbedding IsOpenEmbedding.inr) '' cm'.atlas)
+  atlas := ((fun e ↦ e.liftOpenEmbedding IsOpenEmbedding.inl) '' cm.atlas) ∪
+    ((fun e ↦ e.liftOpenEmbedding IsOpenEmbedding.inr) '' cm'.atlas)
   -- At `x : M`, the chart is the chart in `M`; at `x' ∈ M'`, it is the chart in `M'`.
-  chartAt := Sum.elim (fun x ↦ (cm.chartAt x).lift_openEmbedding IsOpenEmbedding.inl)
-    (fun x ↦ (cm'.chartAt x).lift_openEmbedding IsOpenEmbedding.inr)
+  chartAt := Sum.elim (fun x ↦ (cm.chartAt x).liftOpenEmbedding IsOpenEmbedding.inl)
+    (fun x ↦ (cm'.chartAt x).liftOpenEmbedding IsOpenEmbedding.inr)
   mem_chart_source p := by
     cases p with
     | inl x =>
-      rw [Sum.elim_inl, lift_openEmbedding_source,
-        ← OpenPartialHomeomorph.lift_openEmbedding_source _ IsOpenEmbedding.inl]
+      rw [Sum.elim_inl, liftOpenEmbedding_source,
+        ← OpenPartialHomeomorph.liftOpenEmbedding_source _ IsOpenEmbedding.inl]
       use x, cm.mem_chart_source x
     | inr x =>
-      rw [Sum.elim_inr, lift_openEmbedding_source,
-        ← OpenPartialHomeomorph.lift_openEmbedding_source _ IsOpenEmbedding.inr]
+      rw [Sum.elim_inr, liftOpenEmbedding_source,
+        ← OpenPartialHomeomorph.liftOpenEmbedding_source _ IsOpenEmbedding.inr]
       use x, cm'.mem_chart_source x
   chart_mem_atlas p := by
     cases p with
@@ -543,14 +543,14 @@ instance ChartedSpace.sum : ChartedSpace H (M ⊕ M') := by
 lemma ChartedSpace.sum_chartAt_inl (x : M) :
     haveI : Nonempty H := nonempty_of_chartedSpace x
     chartAt H (Sum.inl x)
-      = (chartAt H x).lift_openEmbedding (X' := M ⊕ M') IsOpenEmbedding.inl := by
+      = (chartAt H x).liftOpenEmbedding (X' := M ⊕ M') IsOpenEmbedding.inl := by
   simp +instances only [chartAt, sum, nonempty_of_chartedSpace x, ↓reduceDIte]
   rfl
 
 lemma ChartedSpace.sum_chartAt_inr (x' : M') :
     haveI : Nonempty H := nonempty_of_chartedSpace x'
     chartAt H (Sum.inr x')
-      = (chartAt H x').lift_openEmbedding (X' := M ⊕ M') IsOpenEmbedding.inr := by
+      = (chartAt H x').liftOpenEmbedding (X' := M ⊕ M') IsOpenEmbedding.inr := by
   simp +instances only [chartAt, sum, nonempty_of_chartedSpace x', ↓reduceDIte]
   rfl
 
@@ -558,20 +558,20 @@ lemma ChartedSpace.sum_chartAt_inr (x' : M') :
     (chartAt H (.inl x : M ⊕ M')) (Sum.inl y) = (chartAt H x) y := by
   have : Nonempty H := nonempty_of_chartedSpace x
   rw [ChartedSpace.sum_chartAt_inl]
-  exact OpenPartialHomeomorph.lift_openEmbedding_apply _ _
+  exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
 @[simp, mfld_simps] lemma sum_chartAt_inr_apply {x y : M'} :
     (chartAt H (.inr x : M ⊕ M')) (Sum.inr y) = (chartAt H x) y := by
   have : Nonempty H := nonempty_of_chartedSpace x
   rw [ChartedSpace.sum_chartAt_inr]
-  exact OpenPartialHomeomorph.lift_openEmbedding_apply _ _
+  exact OpenPartialHomeomorph.liftOpenEmbedding_apply _ _
 
 lemma ChartedSpace.mem_atlas_sum [h : Nonempty H]
     {e : OpenPartialHomeomorph (M ⊕ M') H} (he : e ∈ atlas H (M ⊕ M')) :
     (∃ f : OpenPartialHomeomorph M H, f ∈ (atlas H M)
-      ∧ e = (f.lift_openEmbedding IsOpenEmbedding.inl))
+      ∧ e = (f.liftOpenEmbedding IsOpenEmbedding.inl))
     ∨ (∃ f' : OpenPartialHomeomorph M' H, f' ∈ (atlas H M') ∧
-      e = (f'.lift_openEmbedding IsOpenEmbedding.inr)) := by
+      e = (f'.liftOpenEmbedding IsOpenEmbedding.inr)) := by
   simp +instances only [atlas, sum, h, ↓reduceDIte] at he
   obtain (⟨x, hx, hxe⟩ | ⟨x, hx, hxe⟩) := he
   · rw [← hxe]; left; use x
@@ -663,8 +663,8 @@ protected def openPartialHomeomorph (e : PartialEquiv M H) (he : e ∈ c.atlas) 
     @OpenPartialHomeomorph M H c.toTopologicalSpace _ :=
   { __ := c.toTopologicalSpace
     __ := e
-    open_source := by convert c.open_source' he
-    open_target := by convert c.open_target he
+    open_source := c.open_source' he
+    open_target := c.open_target he
     continuousOn_toFun := by
       let : TopologicalSpace M := c.toTopologicalSpace
       rw [continuousOn_open_iff (c.open_source' he)]
