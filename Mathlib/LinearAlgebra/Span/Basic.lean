@@ -422,6 +422,22 @@ theorem prod_sup_prod : prod p q₁ ⊔ prod p' q₁' = prod (p ⊔ p') (q₁ �
   rcases mem_sup.1 hyy with ⟨y, hy, y', hy', rfl⟩
   exact mem_sup.2 ⟨(x, y), ⟨hx, hy⟩, (x', y'), ⟨hx', hy'⟩, rfl⟩
 
+variable (R M M') in
+/-- `Submodule.prod` as a bounded lattice homomorphism
+`Submodule R M × Submodule R M' → Submodule R (M × M')`. -/
+def prodBoundedLatticeHom :
+    BoundedLatticeHom (Submodule R M × Submodule R M') (Submodule R (M × M')) where
+  toFun x := x.1.prod x.2
+  map_sup' _ _ := (prod_sup_prod ..).symm
+  map_inf' _ _ := (prod_inf_prod ..).symm
+  map_top' := prod_top
+  map_bot' := prod_bot
+
+@[simp]
+theorem prodBoundedLatticeHom_apply (x : Submodule R M × Submodule R M') :
+    prodBoundedLatticeHom R M M' x = x.1.prod x.2 :=
+  rfl
+
 /-- The product submodule `p.prod q` is linearly equivalent to the product `p × q` of the
 submodules. -/
 @[simps]

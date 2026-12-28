@@ -26,12 +26,14 @@ the complex and real versions (`IsComplexMixedHodge`, `IsMixedHodge`).
 ## Main definitions
 
 * `IsMixedHodgeTriple WC F F''` : the axioms of a complex mixed Hodge structure.
-* `deligneI WC F F'' p q` : Deligne's subspace $I^{p,q}$.
-* `IsTripleHom WC F F'' WC' G G'' f` : a linear map respecting all three filtrations.
+* `MixedHodge.deligneI WC F F'' p q` : Deligne's subspace $I^{p,q}$.
+* `IsMixedHodgeTripleHom WC F F'' WC' G G'' f` : a linear map respecting all three filtrations.
 
 ## Main statements
 
 * `IsMixedHodgeTriple.symm` : the axioms are symmetric in `F` and `F''`.
+* `IsMixedHodgeTriple.map` : mixed Hodge triples are preserved by bounded lattice
+  homomorphisms.
 * `IsMixedHodgeTriple.exists_F_eq_bot`, `IsMixedHodgeTriple.exists_F''_eq_bot` : `F` and `F''`
   are separated. These are consequences of the axioms, not part of them.
 
@@ -121,9 +123,24 @@ theorem exists_F_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F p = ⊥ := 
 theorem exists_F''_eq_bot (h : IsMixedHodgeTriple WC F F'') : ∃ p, F'' p = ⊥ :=
   h.symm.exists_F_eq_bot
 
+/-- Mixed Hodge triples are preserved by bounded lattice homomorphisms. -/
+theorem map {β G : Type*} [Lattice β] [BoundedOrder β] [FunLike G α β]
+    [BoundedLatticeHomClass G α β] (h : IsMixedHodgeTriple WC F F'') (φ : G) :
+    IsMixedHodgeTriple (φ ∘ WC) (φ ∘ F) (φ ∘ F'') where
+  monotone_W := (OrderHomClass.mono φ).comp h.monotone_W
+  antitone_F := (OrderHomClass.mono φ).comp_antitone h.antitone_F
+  antitone_F'' := (OrderHomClass.mono φ).comp_antitone h.antitone_F''
+  exists_W_eq_bot := h.exists_W_eq_bot.imp fun _ hk ↦ by simp [hk]
+  exists_W_eq_top := h.exists_W_eq_top.imp fun _ hk ↦ by simp [hk]
+  exists_F_eq_top := h.exists_F_eq_top.imp fun _ hk ↦ by simp [hk]
+  exists_F''_eq_top := h.exists_F''_eq_top.imp fun _ hk ↦ by simp [hk]
+  gr_opposed k p := by simpa using (h.gr_opposed k p).map φ
+
 end IsMixedHodgeTriple
 
 /-! ### Deligne splitting -/
+
+namespace MixedHodge
 
 /-- **Deligne's subspace $I^{p,q}$** of a triple `(WC, F, F'')`
 ([Deligne, *Théorie de Hodge II*, 1.2.8][deligne_hodge2];
@@ -141,11 +158,13 @@ theorem deligneI_def {α : Type*} [CompleteLattice α] (WC F F'' : ℤ → α) (
     deligneI WC F F'' p q = F p ⊓ WC (p + q) ⊓
       (F'' q ⊓ WC (p + q) ⊔ ⨆ j : ℕ, F'' (q - (j + 1)) ⊓ WC (p + q - j - 2)) := (rfl)
 
+end MixedHodge
+
 /-! ### Morphisms of triples -/
 
 /-- A **morphism of triples**: a linear map `f : VC →ₗ[R] VC'` that respects the three
 filtrations. The typical case is `R = ℂ`. -/
-structure IsTripleHom {R VC VC' : Type*} [Semiring R] [AddCommMonoid VC] [Module R VC]
+structure IsMixedHodgeTripleHom {R VC VC' : Type*} [Semiring R] [AddCommMonoid VC] [Module R VC]
     [AddCommMonoid VC'] [Module R VC'] (WC F F'' : ℤ → Submodule R VC)
     (WC' G G'' : ℤ → Submodule R VC') (f : VC →ₗ[R] VC') : Prop where
   /-- `f` respects the weight filtrations. -/

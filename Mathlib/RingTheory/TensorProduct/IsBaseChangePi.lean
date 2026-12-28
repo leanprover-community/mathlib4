@@ -23,8 +23,8 @@ commute with base change, as expressed by `IsBaseChange`.
 * `IsBaseChange.prodMap`, `IsBaseChange.pi`: binary and finite products.
 * `IsBaseChange.semilinearMap_prodMap`: the base change of a ring endomorphism is componentwise on
   binary products.
-* `Module.BaseChange.prod`: the chosen base change of a product is the product of the chosen base
-  changes.
+* An instance `Module.BaseChange A (M × N) B (M' × N')`: the chosen base change of a product is
+  the product of the chosen base changes.
 
 In particular, localization of modules commutes with binary and finite products.
 
@@ -188,7 +188,7 @@ variable {A M B M' N N' : Type*} [CommSemiring A] [CommSemiring B] [Algebra A B]
 
 /-- The product `M' × N'` of base changes is a base change of `M × N`, with structure map
 `ι × ι`. -/
-instance prod : BaseChange A (M × N) B (M' × N') where
+instance : BaseChange A (M × N) B (M' × N') where
   toLinearMap := (ι A B : M →ₗ[A] M').prodMap (ι A B : N →ₗ[A] N')
   isBaseChange' := .prodMap _ _ (isBaseChange A M B M') (isBaseChange A N B N')
 

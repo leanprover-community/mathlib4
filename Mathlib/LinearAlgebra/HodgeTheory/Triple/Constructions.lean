@@ -19,9 +19,10 @@ below.
 ## Main statements
 
 * `IsMixedHodgeTriple.tate m` : the Tate triple of weight `-2m` and type `(-m, -m)`.
-* `IsMixedHodgeTriple.deligneI_tate`, `IsMixedHodgeTriple.deligneI_tate_of_ne` : its Deligne
+* `MixedHodge.deligneI_tate`, `MixedHodge.deligneI_tate_of_ne` : its Deligne
   splitting is concentrated in type `(-m, -m)`.
 * `IsMixedHodgeTriple.tateTwist` : the Tate twist `(WC (· + 2m), F (· + m), F'' (· + m))`.
+* `IsMixedHodgeTriple.prodMk` : the product of two triples in a product lattice.
 * `IsMixedHodgeTriple.prod` : the componentwise product of two triples of submodules.
 
 ## References
@@ -59,28 +60,6 @@ theorem tate (m : ℤ) :
     simp only [isOppModulo_iff]
     split_ifs <;> first | (exfalso; omega) | simp
 
-/-- Deligne's subspace $I^{-m,-m}$ of the Tate triple of weight `-2m` is everything. -/
-theorem deligneI_tate {α : Type*} [CompleteLattice α] (m : ℤ) :
-    deligneI (α := α) (fun k ↦ if -(2 * m) ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
-      (fun p ↦ if p ≤ -m then ⊤ else ⊥) (-m) (-m) = ⊤ := by
-  simp [deligneI_def, ← two_mul]
-
-/-- Deligne's subspaces $I^{p,q}$ of the Tate triple of weight `-2m` vanish for
-`(p, q) ≠ (-m, -m)`. With `deligneI_tate`, the Tate triple is concentrated in type `(-m, -m)`. -/
-theorem deligneI_tate_of_ne {α : Type*} [CompleteLattice α] (m : ℤ) {p q : ℤ}
-    (hpq : p ≠ -m ∨ q ≠ -m) :
-    deligneI (α := α) (fun k ↦ if -(2 * m) ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
-      (fun p ↦ if p ≤ -m then ⊤ else ⊥) p q = ⊥ := by
-  simp only [deligneI_def]
-  by_cases hp : p ≤ -m
-  · by_cases hw : -(2 * m) ≤ p + q
-    · have hq : ¬ q ≤ -m := by omega
-      simp only [hp, hw, hq, ↓reduceIte, top_inf_eq, bot_inf_eq, bot_sup_eq]
-      refine le_bot_iff.1 (iSup_le fun j ↦ ?_)
-      split_ifs <;> first | omega | simp
-    · simp only [hw, ↓reduceIte, inf_bot_eq, bot_inf_eq]
-  · simp [hp]
-
 end Tate
 
 /-! ### Tate twist -/
@@ -114,42 +93,81 @@ theorem tateTwist (h : IsMixedHodgeTriple WC F F'') (m : ℤ) :
 
 section Prod
 
+variable {α β : Type*} [Lattice α] [BoundedOrder α] [Lattice β] [BoundedOrder β]
+  {WC F F'' : ℤ → α} {WC' G G'' : ℤ → β}
+
+/-- The product of two mixed Hodge triples, in the product lattice `α × β`. -/
+theorem prodMk (h : IsMixedHodgeTriple WC F F'') (h' : IsMixedHodgeTriple WC' G G'') :
+    IsMixedHodgeTriple (fun k ↦ (WC k, WC' k)) (fun p ↦ (F p, G p)) (fun p ↦ (F'' p, G'' p)) where
+  monotone_W := h.monotone_W.prodMk h'.monotone_W
+  antitone_F _ _ hab := ⟨h.antitone_F hab, h'.antitone_F hab⟩
+  antitone_F'' _ _ hab := ⟨h.antitone_F'' hab, h'.antitone_F'' hab⟩
+  exists_W_eq_bot := by
+    obtain ⟨k, hk, hk'⟩ := h.monotone_W.exists_eq_bot_and_eq_bot h'.monotone_W
+      h.exists_W_eq_bot h'.exists_W_eq_bot
+    exact ⟨k, Prod.ext hk hk'⟩
+  exists_W_eq_top := by
+    obtain ⟨k, hk, hk'⟩ := h.monotone_W.exists_eq_top_and_eq_top h'.monotone_W
+      h.exists_W_eq_top h'.exists_W_eq_top
+    exact ⟨k, Prod.ext hk hk'⟩
+  exists_F_eq_top := by
+    obtain ⟨p, hp, hp'⟩ := h.antitone_F.exists_eq_top_and_eq_top h'.antitone_F
+      h.exists_F_eq_top h'.exists_F_eq_top
+    exact ⟨p, Prod.ext hp hp'⟩
+  exists_F''_eq_top := by
+    obtain ⟨p, hp, hp'⟩ := h.antitone_F''.exists_eq_top_and_eq_top h'.antitone_F''
+      h.exists_F''_eq_top h'.exists_F''_eq_top
+    exact ⟨p, Prod.ext hp hp'⟩
+  gr_opposed k p := by
+    obtain ⟨h₁, h₂⟩ := isOppModulo_iff.1 (h.gr_opposed k p)
+    obtain ⟨h₁', h₂'⟩ := isOppModulo_iff.1 (h'.gr_opposed k p)
+    exact isOppModulo_iff.2 ⟨Prod.ext h₁ h₁', Prod.ext h₂ h₂'⟩
+
+end Prod
+
+section SubmoduleProd
+
 variable {R M M' : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M']
   [Module R M']
   {WC F F'' : ℤ → Submodule R M} {WC' G G'' : ℤ → Submodule R M'}
 
-/-- The product of two mixed Hodge triples, with componentwise filtrations. -/
+/-- The product of two mixed Hodge triples of submodules, with componentwise filtrations
+`Submodule.prod`. -/
 theorem prod (h : IsMixedHodgeTriple WC F F'') (h' : IsMixedHodgeTriple WC' G G'') :
     IsMixedHodgeTriple (fun k ↦ (WC k).prod (WC' k)) (fun p ↦ (F p).prod (G p))
-      (fun p ↦ (F'' p).prod (G'' p)) where
-  monotone_W _ _ hab := Submodule.prod_mono (h.monotone_W hab) (h'.monotone_W hab)
-  antitone_F _ _ hab := Submodule.prod_mono (h.antitone_F hab) (h'.antitone_F hab)
-  antitone_F'' _ _ hab := Submodule.prod_mono (h.antitone_F'' hab) (h'.antitone_F'' hab)
-  exists_W_eq_bot := by
-    obtain ⟨k, hk, hk'⟩ := h.monotone_W.exists_eq_bot_and_eq_bot h'.monotone_W
-      h.exists_W_eq_bot h'.exists_W_eq_bot
-    exact ⟨k, by simp [hk, hk']⟩
-  exists_W_eq_top := by
-    obtain ⟨k, hk, hk'⟩ := h.monotone_W.exists_eq_top_and_eq_top h'.monotone_W
-      h.exists_W_eq_top h'.exists_W_eq_top
-    exact ⟨k, by simp [hk, hk']⟩
-  exists_F_eq_top := by
-    obtain ⟨p, hp, hp'⟩ := h.antitone_F.exists_eq_top_and_eq_top h'.antitone_F
-      h.exists_F_eq_top h'.exists_F_eq_top
-    exact ⟨p, by simp [hp, hp']⟩
-  exists_F''_eq_top := by
-    obtain ⟨p, hp, hp'⟩ := h.antitone_F''.exists_eq_top_and_eq_top h'.antitone_F''
-      h.exists_F''_eq_top h'.exists_F''_eq_top
-    exact ⟨p, by simp [hp, hp']⟩
-  gr_opposed k p := by
-    obtain ⟨h₁, h₂⟩ := isOppModulo_iff.1 (h.gr_opposed k p)
-    obtain ⟨h₁', h₂'⟩ := isOppModulo_iff.1 (h'.gr_opposed k p)
-    rw [isOppModulo_iff]
-    constructor <;>
-      simp only [Submodule.prod_inf_prod, Submodule.prod_sup_prod, h₁, h₂, h₁', h₂']
+      (fun p ↦ (F'' p).prod (G'' p)) := by
+  simpa [Function.comp_def] using (h.prodMk h').map (Submodule.prodBoundedLatticeHom R M M')
 
-end Prod
+end SubmoduleProd
 
 end IsMixedHodgeTriple
+
+/-! ### Deligne splitting of the Tate triple -/
+
+namespace MixedHodge
+
+/-- Deligne's subspace $I^{-m,-m}$ of the Tate triple of weight `-2m` is everything. -/
+theorem deligneI_tate {α : Type*} [CompleteLattice α] (m : ℤ) :
+    deligneI (α := α) (fun k ↦ if -(2 * m) ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
+      (fun p ↦ if p ≤ -m then ⊤ else ⊥) (-m) (-m) = ⊤ := by
+  simp [deligneI_def, ← two_mul]
+
+/-- Deligne's subspaces $I^{p,q}$ of the Tate triple of weight `-2m` vanish for
+`(p, q) ≠ (-m, -m)`. With `deligneI_tate`, the Tate triple is concentrated in type `(-m, -m)`. -/
+theorem deligneI_tate_of_ne {α : Type*} [CompleteLattice α] (m : ℤ) {p q : ℤ}
+    (hpq : p ≠ -m ∨ q ≠ -m) :
+    deligneI (α := α) (fun k ↦ if -(2 * m) ≤ k then ⊤ else ⊥) (fun p ↦ if p ≤ -m then ⊤ else ⊥)
+      (fun p ↦ if p ≤ -m then ⊤ else ⊥) p q = ⊥ := by
+  simp only [deligneI_def]
+  by_cases hp : p ≤ -m
+  · by_cases hw : -(2 * m) ≤ p + q
+    · have hq : ¬ q ≤ -m := by omega
+      simp only [hp, hw, hq, ↓reduceIte, top_inf_eq, bot_inf_eq, bot_sup_eq]
+      refine le_bot_iff.1 (iSup_le fun j ↦ ?_)
+      split_ifs <;> first | omega | simp
+    · simp only [hw, ↓reduceIte, inf_bot_eq, bot_inf_eq]
+  · simp [hp]
+
+end MixedHodge
 
 end

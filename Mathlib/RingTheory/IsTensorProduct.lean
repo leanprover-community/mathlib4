@@ -919,7 +919,7 @@ theorem isBaseChange [BaseChange A M B M'] : IsBaseChange B (ι A B : M →ₗ[A
 
 variable (A M B) in
 /-- The base change `B ⊗[A] M`, with structure map `m ↦ 1 ⊗ₜ m`. -/
-instance tensorProduct : BaseChange A M B (B ⊗[A] M) where
+instance : BaseChange A M B (B ⊗[A] M) where
   toLinearMap := TensorProduct.mk A B M 1
   isBaseChange' := TensorProduct.isBaseChange A M B
 

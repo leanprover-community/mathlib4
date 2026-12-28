@@ -127,8 +127,8 @@ theorem ext {f g : ComplexMixedHodgeHom K V VC V' VC' F'' G''} (h : ∀ v, f v =
   DFunLike.ext _ _ h
 
 /-- The complexification of a morphism is a morphism of the underlying triples. -/
-theorem isTripleHom_toComplex (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
-    IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
+theorem isMixedHodgeTripleHom_toComplex (f : ComplexMixedHodgeHom K V VC V' VC' F'' G'') :
+    IsMixedHodgeTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) F''
       (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') G'' f.toComplex where
   map_W_le := f.map_WC_le
   map_F_le := f.map_F_le

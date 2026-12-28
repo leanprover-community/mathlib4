@@ -207,7 +207,7 @@ theorem HodgeFiltration.Fbar_tateTwist' :
   funext fun p ↦ by rw [Fbar_def, Fbar_def]; rfl
 
 /-- The Tate twist of a mixed Hodge structure is a mixed Hodge structure. -/
-instance MixedHodge.TateTwist.instIsMixedHodge [WeightFiltration K V] [h : IsMixedHodge K V VC] :
+instance [WeightFiltration K V] [h : IsMixedHodge K V VC] :
     IsMixedHodge K (TateTwist V m) (TateTwist VC m) := by
   rw [isMixedHodge_iff_isComplexMixedHodge, HodgeFiltration.Fbar_tateTwist']
   exact (isMixedHodge_iff_isComplexMixedHodge.1 h).tateTwist m

@@ -97,11 +97,11 @@ theorem toMixedHodgeHom_toComplexMixedHodgeHom (f : MixedHodgeHom K V VC V' VC')
 
 /-- The complexification of a morphism of mixed Hodge structures is a morphism of the underlying
 triples. -/
-theorem isTripleHom_toComplex (f : MixedHodgeHom K V VC V' VC') :
-    IsTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC) (HodgeFiltration.Fbar K V VC)
-      (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC') (HodgeFiltration.Fbar K V' VC')
-      f.toComplex :=
-  f.toComplexMixedHodgeHom.isTripleHom_toComplex
+theorem isMixedHodgeTripleHom_toComplex (f : MixedHodgeHom K V VC V' VC') :
+    IsMixedHodgeTripleHom (WeightFiltration.WC K V VC) (HodgeFiltration.F VC)
+      (HodgeFiltration.Fbar K V VC) (WeightFiltration.WC K V' VC') (HodgeFiltration.F VC')
+      (HodgeFiltration.Fbar K V' VC') f.toComplex :=
+  f.toComplexMixedHodgeHom.isMixedHodgeTripleHom_toComplex
 
 end MixedHodgeHom
 

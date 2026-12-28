@@ -13,12 +13,14 @@ public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 # Products of mixed Hodge structures
 
 The product `V × V'` of two mixed Hodge structures, with complexification `VC × VC'`
-(`Module.BaseChange.prod`) and componentwise filtrations.
+(the instance in `Mathlib.RingTheory.TensorProduct.IsBaseChangePi`) and componentwise
+filtrations.
 
 ## Main definitions
 
-* `WeightFiltration.prod`, `HodgeFiltration.prod` : the componentwise filtrations.
-* `IsMixedHodge.prod` : the product of mixed Hodge structures.
+* Instances `WeightFiltration K (V × V')`, `HodgeFiltration (VC × VC')` : the componentwise
+  filtrations.
+* Instance `IsMixedHodge K (V × V') (VC × VC')` : the product of mixed Hodge structures.
 
 ## Main statements
 
@@ -37,8 +39,10 @@ variable {K V VC V' VC' : Type*} [Field K]
 
 /-! ### Filtrations -/
 
+namespace WeightFiltration
+
 /-- The componentwise weight filtration `W_k (V × V') = W_k V × W_k V'`. -/
-instance WeightFiltration.prod [WeightFiltration K V] [WeightFiltration K V'] :
+instance [WeightFiltration K V] [WeightFiltration K V'] :
     WeightFiltration K (V × V') :=
   .ofMonotone (fun k ↦ (W K V k).prod (W K V' k))
     (fun _ _ h ↦ Submodule.prod_mono (W_mono h) (W_mono h))
@@ -51,8 +55,12 @@ instance WeightFiltration.prod [WeightFiltration K V] [WeightFiltration K V'] :
         (exists_W_eq_top K V) (exists_W_eq_top K V')
       exact ⟨k, by simp [hk, hk']⟩)
 
+end WeightFiltration
+
+namespace HodgeFiltration
+
 /-- The componentwise Hodge filtration `F^p (VC × VC') = F^p VC × F^p VC'`. -/
-instance HodgeFiltration.prod [HodgeFiltration VC] [HodgeFiltration VC'] :
+instance [HodgeFiltration VC] [HodgeFiltration VC'] :
     HodgeFiltration (VC × VC') :=
   .ofAntitone (fun p ↦ (F VC p).prod (F VC' p))
     (fun _ _ h ↦ Submodule.prod_mono (F_anti h) (F_anti h))
@@ -64,6 +72,8 @@ instance HodgeFiltration.prod [HodgeFiltration VC] [HodgeFiltration VC'] :
       obtain ⟨p, hp, hp'⟩ := (antitone_F VC).exists_eq_bot_and_eq_bot (antitone_F VC')
         (exists_F_eq_bot VC) (exists_F_eq_bot VC')
       exact ⟨p, by simp [hp, hp']⟩)
+
+end HodgeFiltration
 
 @[simp]
 theorem WeightFiltration.W_prod [WeightFiltration K V] [WeightFiltration K V'] (k : ℤ) :
@@ -127,7 +137,7 @@ theorem HodgeFiltration.Fbar_prod (p : ℤ) :
 variable [WeightFiltration K V] [WeightFiltration K V']
 
 /-- The product of two mixed Hodge structures is a mixed Hodge structure. -/
-instance IsMixedHodge.prod [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'] :
+instance [h : IsMixedHodge K V VC] [h' : IsMixedHodge K V' VC'] :
     IsMixedHodge K (V × V') (VC × VC') := by
   rw [isMixedHodge_iff_isComplexMixedHodge,
     show HodgeFiltration.Fbar K (V × V') (VC × VC') = _ from funext HodgeFiltration.Fbar_prod]
