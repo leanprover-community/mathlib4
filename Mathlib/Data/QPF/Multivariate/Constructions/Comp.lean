@@ -5,7 +5,6 @@ Authors: Jeremy Avigad, Simon Hudon
 -/
 module
 
-public import Mathlib.Data.PFunctor.Multivariate.Basic
 public import Mathlib.Data.QPF.Multivariate.Basic
 
 /-!
@@ -16,7 +15,6 @@ and show that it preserves the QPF structure
 -/
 
 @[expose] public section
-
 
 universe u
 

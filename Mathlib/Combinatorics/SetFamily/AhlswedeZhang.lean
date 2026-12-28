@@ -5,17 +5,13 @@ Authors: Yaël Dillies, Vladimir Ivanov
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Data.Finset.Sups
-public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
-public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
-import Mathlib.Data.Rat.Defs
-public import Mathlib.Tactic.NormNum.Inv
-public import Mathlib.Tactic.NormNum.Pow
+
+import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # The Ahlswede-Zhang identity
@@ -43,8 +39,8 @@ inequality since for an antichain `𝒜` and every `A ∈ 𝒜` we have
 
 ## References
 
-* [R. Ahlswede, Z. Zhang, *An identity in combinatorial extremal theory*](https://doi.org/10.1016/0001-8708(90)90023-G)
-* [D. T. Tru, *An AZ-style identity and Bollobás deficiency*](https://doi.org/10.1016/j.jcta.2007.03.005)
+* {cite "AhlswedeZhang1990"}[R. Ahlswede, Z. Zhang, _An identity in combinatorial extremal theory_]
+* {cite "Thu2007"}[T. D. Thu, _An AZ-style identity and Bollobás deficiency_]
 -/
 
 @[expose] public section
@@ -66,15 +62,14 @@ private lemma binomial_sum_eq (h : n < m) :
   have h₂ := h₁.trans_lt h
   have h₃ := h₂.le
   have hi₄ : (i + 1 : ℚ) ≠ 0 := i.cast_add_one_ne_zero
-  have := congr_arg ((↑) : ℕ → ℚ) (choose_succ_right_eq m i)
+  have := congr(($(choose_succ_right_eq m i) : ℚ))
   push_cast at this
   dsimp [f, hf]
   rw [(eq_mul_inv_iff_mul_eq₀ hi₄).mpr this]
-  have := congr_arg ((↑) : ℕ → ℚ) (choose_succ_right_eq n i)
+  have := congr(($(choose_succ_right_eq n i) : ℚ))
   push_cast at this
   rw [(eq_mul_inv_iff_mul_eq₀ hi₄).mpr this]
   have : (m - i : ℚ) ≠ 0 := sub_ne_zero_of_ne (cast_lt.mpr h₂).ne'
-  have : (m.choose i : ℚ) ≠ 0 := cast_ne_zero.2 (choose_pos h₂.le).ne'
   simp [field, *]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -377,7 +372,7 @@ lemma IsAntichain.le_infSum (h𝒜 : IsAntichain (· ⊆ ·) (𝒜 : Set (Finset
     _ ≤ _ := sum_le_univ_sum_of_nonneg fun s ↦ by positivity
   refine sum_congr rfl fun s hs ↦ ?_
   rw [truncatedInf_of_isAntichain h𝒜 hs, div_mul_cancel_left₀]
-  have := (nonempty_iff_ne_empty.2 <| ne_of_mem_of_not_mem hs h𝒜₀).card_pos
+  have := (ne_empty_iff_nonempty.1 <| ne_of_mem_of_not_mem hs h𝒜₀).card_pos
   positivity
 
 variable [Nonempty α]
@@ -398,7 +393,7 @@ variable [Nonempty α]
   rw [mul_div_assoc, ← nsmul_eq_mul]
   exact sum_powersetCard n s fun m ↦ (card α - #s : ℚ) / ((card α - m) * (card α).choose m)
 
-/-- The **Ahlswede-Zhang Identity**. -/
+/-- The *Ahlswede-Zhang Identity*. -/
 lemma infSum_compls_add_supSum (𝒜 : Finset (Finset α)) :
     infSum 𝒜ᶜˢ + supSum 𝒜 = card α * ∑ k ∈ range (card α), (k : ℚ)⁻¹ + 1 := by
   unfold infSum supSum
@@ -409,7 +404,7 @@ lemma infSum_compls_add_supSum (𝒜 : Finset (Finset α)) :
 
 lemma supSum_of_univ_notMem (h𝒜₁ : 𝒜.Nonempty) (h𝒜₂ : univ ∉ 𝒜) :
     supSum 𝒜 = card α * ∑ k ∈ range (card α), (k : ℚ)⁻¹ := by
-  set m := 𝒜.card with hm
+  set m := #𝒜 with hm
   clear_value m
   induction m using Nat.strongRecOn generalizing 𝒜 with | ind m ih => _
   replace ih := fun 𝒜 h𝒜 h𝒜₁ h𝒜₂ ↦ @ih _ h𝒜 𝒜 h𝒜₁ h𝒜₂ rfl
@@ -429,7 +424,7 @@ lemma supSum_of_univ_notMem (h𝒜₁ : 𝒜.Nonempty) (h𝒜₂ : univ ∉ 𝒜
   · exact h𝒜
   · exact fun h ↦ h𝒜₂ (mem_insert_of_mem h)
 
-/-- The **Ahlswede-Zhang Identity**. -/
+/-- The *Ahlswede-Zhang Identity*. -/
 lemma infSum_eq_one (h𝒜₁ : 𝒜.Nonempty) (h𝒜₀ : ∅ ∉ 𝒜) : infSum 𝒜 = 1 := by
   rw [← compls_compls 𝒜, eq_sub_of_add_eq (infSum_compls_add_supSum _),
     supSum_of_univ_notMem h𝒜₁.compls, add_sub_cancel_left]

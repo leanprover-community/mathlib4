@@ -6,9 +6,7 @@ Authors: Aaron Anderson
 module
 
 public import Mathlib.FieldTheory.SplittingField.Construction
-public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.Polynomial.Content
 
 /-!
 # Gauss's Lemma
@@ -17,28 +15,26 @@ Gauss's Lemma is one of a few results pertaining to irreducibility of primitive 
 
 ## Main Results
 
-- `IsIntegrallyClosed.eq_map_mul_C_of_dvd`: if `R` is integrally closed, `K = Frac(R)` and
+* `IsIntegrallyClosed.eq_map_mul_C_of_dvd`: if `R` is integrally closed, `K = Frac(R)` and
   `g : K[X]` divides a monic polynomial with coefficients in `R`, then `g * (C g.leadingCoeff⁻¹)`
   has coefficients in `R`
-- `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`:
+* `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`:
   A monic polynomial over an integrally closed domain is irreducible iff it is irreducible in a
   fraction field
-- `isIntegrallyClosed_iff'`:
+* `isIntegrallyClosed_iff'`:
   Integrally closed domains are precisely the domains for in which Gauss's lemma holds
   for monic polynomials
-- `Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map`:
+* `Polynomial.IsPrimitive.irreducible_iff_irreducible_map_fraction_map`:
   A primitive polynomial over a GCD domain is irreducible iff it is irreducible in a fraction field
-- `Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast`:
+* `Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast`:
   A primitive polynomial over `ℤ` is irreducible iff it is irreducible over `ℚ`.
-- `Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map`:
+* `Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map`:
   Two primitive polynomials over a GCD domain divide each other iff they do in a fraction field.
-- `Polynomial.IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast`:
+* `Polynomial.IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast`:
   Two primitive polynomials over `ℤ` divide each other if they do in `ℚ`.
-
 -/
 
 public section
-
 
 open scoped nonZeroDivisors Polynomial
 
@@ -91,7 +87,7 @@ theorem IsIntegrallyClosed.eq_map_mul_C_of_dvd [IsIntegrallyClosed R] {f : R[X]}
     exact isUnit_C.mpr (inv_ne_zero <| leadingCoeff_ne_zero.mpr g_ne_0).isUnit
   let algeq :=
     (Subalgebra.equivOfEq _ _ <| integralClosure_eq_bot R _).trans
-      (Algebra.botEquivOfInjective <| IsFractionRing.injective R <| K)
+      (Algebra.botEquivOfInjective <| IsFractionRing.injective R K)
   have :
     (algebraMap R _).comp algeq.toAlgHom.toRingHom = (integralClosure R _).toSubring.subtype := by
     ext x; (conv_rhs => rw [← algeq.symm_apply_apply x]); rfl
@@ -116,7 +112,7 @@ include hinj hf
 
 theorem IsPrimitive.isUnit_iff_isUnit_map_of_injective : IsUnit f ↔ IsUnit (map φ f) := by
   refine ⟨(mapRingHom φ).isUnit_map, fun h => ?_⟩
-  rcases isUnit_iff.1 h with ⟨_, ⟨u, rfl⟩, hu⟩
+  rcases isUnit_iff.1 h with ⟨-, ⟨u, rfl⟩, hu⟩
   have hdeg := degree_C u.ne_zero
   rw [hu, degree_map_eq_of_injective hinj] at hdeg
   rw [eq_C_of_degree_eq_zero hdeg] at hf ⊢
@@ -144,7 +140,7 @@ section IsIntegrallyClosed
 
 open IsIntegrallyClosed
 
-/-- **Gauss's Lemma** for integrally closed domains states that a monic polynomial is irreducible
+/-- *Gauss's Lemma* for integrally closed domains states that a monic polynomial is irreducible
   iff it is irreducible in the fraction field. -/
 theorem Monic.irreducible_iff_irreducible_map_fraction_map [IsIntegrallyClosed R] {p : R[X]}
     (h : p.Monic) : Irreducible p ↔ Irreducible (p.map <| algebraMap R K) := by
@@ -219,7 +215,7 @@ variable [IsDomain R]
 
 theorem isUnit_or_eq_zero_of_isUnit_integerNormalization_primPart [NormalizedGCDMonoid R]
     {p : K[X]} (h0 : p ≠ 0) (h : IsUnit (integerNormalization R⁰ p).primPart) : IsUnit p := by
-  rcases isUnit_iff.1 h with ⟨_, ⟨u, rfl⟩, hu⟩
+  rcases isUnit_iff.1 h with ⟨-, ⟨u, rfl⟩, hu⟩
   obtain ⟨c, c0, hc⟩ := integerNormalization_spec R⁰ p
   rw [Algebra.smul_def, algebraMap_apply] at hc
   apply isUnit_of_mul_isUnit_right
@@ -255,7 +251,7 @@ lemma IsPrimitive.map_mul_mem_lifts_iff {f : R[X]} (hf : IsPrimitive f) {g : K[X
     f.map (algebraMap R K) * g ∈ lifts (algebraMap R K) ↔ g ∈ lifts (algebraMap R K) := by
   rw [mul_comm, hf.mul_map_mem_lifts_iff]
 
-/-- **Gauss's Lemma** for GCD domains states that a primitive polynomial is irreducible iff it is
+/-- *Gauss's Lemma* for GCD domains states that a primitive polynomial is irreducible iff it is
   irreducible in the fraction field. -/
 theorem IsPrimitive.irreducible_iff_irreducible_map_fraction_map {p : R[X]} (hp : p.IsPrimitive) :
     Irreducible p ↔ Irreducible (p.map (algebraMap R K)) := by
@@ -315,7 +311,7 @@ end GCDMonoid
 
 end FractionMap
 
-/-- **Gauss's Lemma** for `ℤ` states that a primitive integer polynomial is irreducible iff it is
+/-- *Gauss's Lemma* for `ℤ` states that a primitive integer polynomial is irreducible iff it is
   irreducible over `ℚ`. -/
 theorem IsPrimitive.Int.irreducible_iff_irreducible_map_cast {p : ℤ[X]} (hp : p.IsPrimitive) :
     Irreducible p ↔ Irreducible (p.map (Int.castRingHom ℚ)) :=

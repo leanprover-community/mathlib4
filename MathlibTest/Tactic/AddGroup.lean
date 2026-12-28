@@ -41,6 +41,26 @@ example (b : G) {n : ℤ} : n • b + (-b) = (n - 1) • b := by add_group
 
 example (b : G) : -b = (-1) • b := by add_group
 
+-- Two adjacent copies of the same element are combined.
+
+example (b : G) : b + b = 2 • b := by add_group
+
+example (a b : G) : a + b + b = a + 2 • b := by add_group
+
+example (b : G) : b + b + b = 3 • b := by add_group
+
+example (a b : G) : b + b + a = 2 • b + a := by add_group
+
+example (b : G) (h : b + b = 0) : 2 • b = 0 := by
+  add_group at h ⊢
+  exact h
+
+-- This also applies to the integer scalars, without looping.
+
+example (n : ℤ) (b : G) (h : (n + n) • b = 0) : (2 * n) • b = 0 := by
+  add_group at h ⊢
+  exact h
+
 example (n : ℤ) (a : G) (h : (n * (n + 1) - n - n ^ 2) • a = a) : a = 0 := by
   add_group at h
   exact h.symm

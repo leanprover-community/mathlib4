@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.BoxIntegral.Integrability
-public import Mathlib.Analysis.BoxIntegral.Partition.Measure
-public import Mathlib.Analysis.BoxIntegral.Partition.Tagged
 
 /-!
 # Unit Partition
@@ -28,30 +26,23 @@ is its vertices are in `ι → ℤ`, then the corresponding prepartition is actu
 
 * `BoxIntegral.hasIntegralVertices`: a `Prop` that states that the vertices of the box have
   coordinates in `ℤ`
-
 * `BoxIntegral.unitPartition.box`: a `BoxIntegral`, indexed by `ν : ι → ℤ`, with vertices
   `ν i / n` and of side length `1 / n`.
-
 * `BoxIntegral.unitPartition.admissibleIndex`: For `B : BoxIntegral.Box`, the set of indices of
   `unitPartition.box` that are subsets of `B`. This is a finite set.
-
 * `BoxIntegral.unitPartition.prepartition_isPartition`: For `B : BoxIntegral.Box`, if `B`
   has integral vertices, then the prepartition of `unitPartition.box` admissible for `B` is a
   partition of `B`.
-
 * `tendsto_tsum_div_pow_atTop_integral`: let `s` be a bounded, measurable set of `ι → ℝ`
   whose frontier has zero volume and let `F` be a continuous function. Then the limit as `n → ∞`
   of `∑ F x / n ^ card ι`, where the sum is over the points in `s ∩ n⁻¹ • (ι → ℤ)`, tends to the
   integral of `F` over `s`.
-
 * `tendsto_card_div_pow_atTop_volume`: let `s` be a bounded, measurable set of `ι → ℝ` whose
   frontier has zero volume. Then the limit as `n → ∞` of `card (s ∩ n⁻¹ • (ι → ℤ)) / n ^ card ι`
   tends to the volume of `s`.
-
 * `tendsto_card_div_pow_atTop_volume'`: a version of `tendsto_card_div_pow_atTop_volume` where we
   assume in addition that `x • s ⊆ y • s` whenever `0 < x ≤ y`. Then we get the same limit
   `card (s ∩ x⁻¹ • (ι → ℤ)) / x ^ card ι → volume s` but the limit is over a real variable `x`.
-
 -/
 
 @[expose] public section
@@ -121,7 +112,7 @@ theorem mem_box_iff [NeZero n] {ν : ι → ℤ} {x : ι → ℝ} :
 variable {n} in
 theorem mem_box_iff' [NeZero n] {ν : ι → ℤ} {x : ι → ℝ} :
     x ∈ box n ν ↔ ∀ i, ν i < n * x i ∧ n * x i ≤ ν i + 1 := by
-  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr <| n.pos_of_neZero
+  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr n.pos_of_neZero
   simp_rw [mem_box_iff, ← _root_.le_div_iff₀' h, ← div_lt_iff₀' h]
 
 /-- The tag of (the index of) a `unitPartition.box`. -/
@@ -134,8 +125,8 @@ variable [NeZero n]
 
 theorem tag_injective : Function.Injective (fun ν : ι → ℤ ↦ tag n ν) := by
   refine fun _ _ h ↦ funext_iff.mpr fun i ↦ ?_
-  have := congr_arg (fun x ↦ x i) h
-  simp_rw [tag_apply, div_left_inj' (c := (n : ℝ)) (Nat.cast_ne_zero.mpr (NeZero.ne n)),
+  have := congr($h i)
+  simp_rw [tag_apply, div_left_inj₀ (c := (n : ℝ)) (Nat.cast_ne_zero.mpr (NeZero.ne n)),
     add_left_inj, Int.cast_inj] at this
   exact this
 
@@ -143,7 +134,7 @@ theorem tag_mem (ν : ι → ℤ) :
     tag n ν ∈ box n ν := by
   refine mem_box_iff.mpr fun _ ↦ ?_
   rw [tag, add_div]
-  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr <| n.pos_of_neZero
+  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr n.pos_of_neZero
   exact ⟨lt_add_of_pos_right _ (by positivity), le_rfl⟩
 
 /-- For `x : ι → ℝ`, its index is the index of the unique `unitPartition.box` to which
@@ -286,7 +277,7 @@ theorem prepartition_isSubordinate (B : Box ι) {r : ℝ} (hr : 0 < r) (hn : 1 /
 
 private theorem mem_admissibleIndex_of_mem_box_aux₁ (x : ℝ) (a : ℤ) :
     a < x ↔ a ≤ (⌈n * x⌉ - 1) / (n : ℝ) := by
-  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr <| n.pos_of_neZero
+  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr n.pos_of_neZero
   rw [le_div_iff₀' h, le_sub_iff_add_le,
     show (n : ℝ) * a + 1 = (n * a + 1 : ℤ) by norm_cast,
     Int.cast_le, Int.add_one_le_iff, Int.lt_ceil, Int.cast_mul, Int.cast_natCast,
@@ -294,7 +285,7 @@ private theorem mem_admissibleIndex_of_mem_box_aux₁ (x : ℝ) (a : ℤ) :
 
 private theorem mem_admissibleIndex_of_mem_box_aux₂ (x : ℝ) (a : ℤ) :
     x ≤ a ↔ (⌈n * x⌉ - 1 + 1) / (n : ℝ) ≤ a := by
-  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr <| n.pos_of_neZero
+  have h : 0 < (n : ℝ) := Nat.cast_pos.mpr n.pos_of_neZero
   rw [sub_add_cancel, div_le_iff₀' h,
     show (n : ℝ) * a = (n * a : ℤ) by norm_cast,
     Int.cast_le, Int.ceil_le, Int.cast_mul, Int.cast_natCast, mul_le_mul_iff_right₀ h]
