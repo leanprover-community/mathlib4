@@ -510,7 +510,7 @@ theorem of_le {ν : Measure X} [OuterRegular μ] [SigmaFinite μ] (hν : ν ≤ 
   have (n : ℕ) : ∃ U ⊇ A ∩ spanningSets μ n, IsOpen U ∧ μ U < ⊤ ∧
       μ (U \ (A ∩ spanningSets μ n)) < (r - ν A) / 2 * (2⁻¹) ^ n := by
     apply MeasurableSet.exists_isOpen_sdiff_lt
-    · measurability
+    · exact hAm.inter (measurableSet_spanningSets μ n)
     · grw [inter_subset_right]
       exact (measure_spanningSets_lt_top _ _).ne
     · simp [hrA, tsub_eq_zero_iff_le]
@@ -559,7 +559,7 @@ instance IsLocallyFiniteMeasure.of_sigmaFinite_outerRegular [TopologicalSpace X]
     (μ : Measure X) [OuterRegular μ] [SigmaFinite μ] : IsLocallyFiniteMeasure μ where
   finiteAtNhds x := by
     rcases nonempty_finiteSpanningSetsIn_isOpen_of_outerRegular μ with ⟨f⟩
-    rcases f.exists_mem x with ⟨n, hn⟩
+    obtain ⟨n, hn⟩ : ∃ n, x ∈ f.set n := by simp [← mem_iUnion, f.spanning]
     exact ⟨f.set n, f.set_mem n |>.mem_nhds hn, f.finite n⟩
 
 namespace InnerRegularWRT
