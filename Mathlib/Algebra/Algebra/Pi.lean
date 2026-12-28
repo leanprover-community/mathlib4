@@ -66,22 +66,6 @@ theorem _root_.AlgHom.pi_comp {B C : Type*} [Semiring B] [Algebra R B] [Semiring
 
 variable (R)
 
-/-- Use `AlgHom.pi` instead. -/
-@[deprecated AlgHom.pi (since := "2026-05-30")]
-abbrev algHom {B : Type*} [Semiring B] [Algebra R B] (g : Π i, B →ₐ[R] A i) : B →ₐ[R] Π i, A i :=
-  .pi g
-
-/-- Use `AlgHom.pi_apply` instead. -/
-@[deprecated AlgHom.pi_apply (since := "2026-05-30")]
-theorem algHom_apply {B : Type*} [Semiring B] [Algebra R B]
-    (g : Π i, B →ₐ[R] A i) (x : B) (i : ι) : Pi.algHom R A g x i = g i x :=
-  AlgHom.pi_apply g x i
-
-@[deprecated AlgHom.pi_comp (since := "2026-05-30")]
-theorem algHom_comp {B C : Type*} [Semiring B] [Algebra R B] [Semiring C] [Algebra R C]
-    (g : ∀ i, C →ₐ[R] A i) (h : B →ₐ[R] C) :
-    (algHom R A g).comp h = algHom R A (fun i ↦ (g i).comp h) := rfl
-
 /-- `Function.eval` as an `AlgHom`. The name matches `Pi.evalRingHom`, `Pi.evalMonoidHom`,
 etc. -/
 @[simps]
@@ -90,7 +74,10 @@ def evalAlgHom (i : ι) : (Π i, A i) →ₐ[R] A i :=
     toFun := fun f ↦ f i
     commutes' := fun _ ↦ rfl }
 
-lemma coe_evalAlgHom (i : ι) : evalAlgHom R A i = evalRingHom A i := rfl
+lemma toRingHom_evalAlgHom (i : ι) : (evalAlgHom R A i).toRingHom = evalRingHom A i := rfl
+
+@[deprecated toRingHom_evalAlgHom +typeChanged (since := "2026-12-09")]
+lemma coe_evalAlgHom (i : ι) : RingHom.ofClass (evalAlgHom R A i) = evalRingHom A i := rfl
 
 @[simp]
 theorem _root_.AlgHom.pi_evalAlgHom : AlgHom.pi (evalAlgHom R A) = AlgHom.id R (Π i, A i) :=

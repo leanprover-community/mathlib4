@@ -517,6 +517,10 @@ run_cmd
   checkGuessName "isRightRegular" "isAddRightRegular"
   checkGuessName "IsRegular" "IsAddRegular"
 
+  checkGuessName "HasUniqueRoots" "HasUniqueDiv"
+  checkGuessName "hasUniqueRoots_iff" "hasUniqueDiv_iff"
+  checkGuessName "instHasUniqueRoots" "instHasUniqueDiv"
+
   checkGuessName "LTOne_LEOne_OneLE_OneLT" "Neg_Nonpos_Nonneg_Pos"
   checkGuessName "LTHMulHPowLEHDiv" "LTHAddHSMulLEHSub"
   checkGuessName "OneLEHMul" "NonnegHAdd"

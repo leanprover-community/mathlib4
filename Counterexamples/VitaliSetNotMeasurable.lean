@@ -67,7 +67,7 @@ lemma one_eq_tsum_volume_vitaliSet (hm : NullMeasurableSet vitaliSet volume) :
 injective homomorphism. -/
 instance : Infinite ratAddCircle :=
   (Set.infinite_range_of_injective
-    (AddCircle.map_injective _ Rat.cast_injective Rat.cast_one)).to_subtype
+    (AddCircle.map_injective _ Rat.cast_injective (by simp))).to_subtype
 
 /-- `vitaliSet` is not null-measurable. -/
 theorem not_nullMeasurableSet_vitaliSet : ¬ NullMeasurableSet vitaliSet volume :=
@@ -77,7 +77,7 @@ theorem not_nullMeasurableSet_vitaliSet : ¬ NullMeasurableSet vitaliSet volume 
 theorem not_measurableSet_vitaliSet : ¬ MeasurableSet vitaliSet :=
   MeasurableSet.nullMeasurableSet.mt not_nullMeasurableSet_vitaliSet
 
-/-! ### A non-measurable subset of `ℝ` -/
+/-! ## A non-measurable subset of `ℝ` -/
 
 /-- The preimage of `vitaliSet` in `ℝ` is not null-measurable. -/
 theorem not_nullMeasurableSet_preimage_vitaliSet :

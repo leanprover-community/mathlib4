@@ -5,6 +5,9 @@ public meta import Lean.PrettyPrinter.Delaborator.Builtins
 public meta import Mathlib.Util.Superscript
 public import Mathlib.Tactic.UnsetOption
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 section

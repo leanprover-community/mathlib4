@@ -11,40 +11,42 @@ public import Mathlib.RingTheory.Extension.Cotangent.Basic
 /-!
 # The Jacobi-Zariski exact sequence
 
-Given algebras $R \to S \to T$, the Jacobi-Zariski exact sequence is a long exact sequence
+Given algebras $`R \to S \to T`, the Jacobi-Zariski exact sequence is a long exact sequence
 relating the first homology of the naive cotangent complexes and the Kähler differentials of
 the respective algebras. It takes the form:
-$$
+$$`
 H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0
-$$
+`
 The maps in the sequence are
-- `Algebra.H1Cotangent.map`
-- `Algebra.H1Cotangent.δ`
-- `KaehlerDifferential.mapBaseChange`
-- `KaehlerDifferential.map`
+
+* `Algebra.H1Cotangent.map`
+* `Algebra.H1Cotangent.δ`
+* `KaehlerDifferential.mapBaseChange`
+* `KaehlerDifferential.map`
 
 The exactness lemmas are
-- `Algebra.H1Cotangent.exact_map_δ`
-- `Algebra.H1Cotangent.exact_δ_mapBaseChange`
-- `KaehlerDifferential.exact_mapBaseChange_map`
-- `KaehlerDifferential.map_surjective`
 
-When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
+* `Algebra.H1Cotangent.exact_map_δ`
+* `Algebra.H1Cotangent.exact_δ_mapBaseChange`
+* `KaehlerDifferential.exact_mapBaseChange_map`
+* `KaehlerDifferential.map_surjective`
+
+When `T` is flat over `S`, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
 naturally extends via a base change map. The exactness lemma is
 `Algebra.Generators.H1Cotangent.exact_liftBaseChange_map_of_flat`. Globally, this extends
 the Jacobi-Zariski exact sequence to the left via a natural base change map, taking the form
-$$
+$$`
 T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})
-$$
+`
 The exactness lemma is `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat`.
 
 ## TODO
 
 The flatness assumption in `Algebra.H1Cotangent.exact_liftBaseChange_map_of_flat`
 is stronger than the `Tor`-vanishing conditions required in the full statement of
-[Stacks Project, 00S2], this should be refactored and generalized once more API
-for `Tor` modules is available.
+[Stacks 00S2](https://stacks.math.columbia.edu/tag/00S2), this should be refactored and
+generalized once more API for `Tor` modules is available.
 -/
 
 @[expose] public section
@@ -77,10 +79,11 @@ lemma Cotangent.surjective_map_ofComp :
   intro x
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
-  rw [← map_ofComp_ker Q P, Ideal.mem_map_iff_of_surjective
-    _ (toAlgHom_ofComp_surjective Q P)] at this
-  obtain ⟨x, hx', rfl⟩ := this
-  exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  rw [← map_ofComp_ker Q P,
+    Ideal.mem_map_iff_of_surjective (Q.ofComp P).toAlgHom.toRingHom] at this
+  · obtain ⟨x, hx', rfl⟩ := this
+    exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
+  · exact toAlgHom_ofComp_surjective Q P
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
@@ -111,13 +114,14 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← Ideal.map_mul, Ideal.mem_map_iff_of_surjective
-      _ (toAlgHom_ofComp_surjective Q P)] at hx
+    rw [pow_two, ← map_ofComp_ker (P := P), ← AlgHom.coe_toRingHom, ← Ideal.map_mul,
+      Ideal.mem_map_iff_of_surjective] at hx
+    swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
     rw [eq_comm, ← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ← map_toComp_ker] at e
     rw [LinearMap.range_liftBaseChange]
     let z : (Q.comp P).ker := ⟨x - y, Ideal.sub_mem _ hx' (Ideal.mul_le_right hy)⟩
-    have hz : z.val ∈ P.ker.map (Q.toComp P).toAlgHom.toRingHom := e
+    have hz : z.val ∈ P.ker.map (Q.toComp P).toAlgHom := e
     have : Extension.Cotangent.mk (P := (Q.comp P).toExtension) ⟨x, hx'⟩ =
       Extension.Cotangent.mk z := by
       ext; simpa only [val_mk, Ideal.toCotangent_eq, sub_sub_cancel, pow_two, z]
@@ -128,12 +132,12 @@ lemma Cotangent.exact :
     refine (show Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ≤ _ from ?_) hz
     rw [Ideal.map_le_iff_le_comap]
     rintro w hw
-    simp only [AlgHom.toRingHom_eq_coe, Ideal.mem_comap, RingHom.coe_coe,
-      Submodule.mem_map, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.coe_subtype,
-      Subtype.exists, exists_and_right, exists_eq_right,
-      toExtension_Ring]
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Submodule.mem_map, Submodule.mem_comap,
+      Submodule.restrictScalars_mem, Submodule.coe_subtype, Subtype.exists, exists_and_right,
+      exists_eq_right, toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, AlgHom.coe_toRingHom,
+        Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl
@@ -161,11 +165,10 @@ lemma CotangentSpace.compEquiv_symm_inr :
     Function.comp_apply, LinearEquiv.trans_apply, Basis.repr_symm_apply, pderiv_X, toComp_val,
     Basis.repr_linearCombination, LinearMap.liftBaseChange_tmul, one_smul, repr_CotangentSpaceMap]
   obtain (j | j) := j <;>
-    simp only [Basis.prod_repr_inr, Basis.baseChange_repr_tmul,
-      Basis.repr_self, Basis.prod_repr_inl, map_zero, Finsupp.coe_zero,
-      Pi.zero_apply, ne_eq, not_false_eq_true, Pi.single_eq_of_ne, Pi.single_apply,
-      Finsupp.single_apply, ite_smul, one_smul, zero_smul, Sum.inr.injEq,
-      MonoidWithZeroHom.map_ite_one_zero, reduceCtorEq]
+    simp only [Basis.prod_repr_inr, Basis.baseChange_repr_tmul, Basis.repr_self,
+      Basis.prod_repr_inl, map_zero, zero_apply, ne_eq, not_false_eq_true, Pi.single_eq_of_ne,
+      Pi.single_apply, Finsupp.single_apply, ite_smul, one_smul, zero_smul, Sum.inr.injEq,
+      MonoidWithZeroHom.map_ite_one_zero, reduceCtorEq, eq_comm]
 
 lemma CotangentSpace.compEquiv_symm_zero (x) :
     (compEquiv Q P).symm (0, x) =
@@ -188,7 +191,8 @@ lemma CotangentSpace.fst_compEquiv :
       LinearMap.coe_inl, LinearMap.coe_inr, Sum.elim_inl, Function.comp_apply, one_smul,
       Basis.repr_self, Finsupp.single_apply, pderiv_X, Pi.single_apply,
       Sum.elim_inr, Function.comp_apply, Basis.baseChange_apply, one_smul,
-      MonoidWithZeroHom.map_ite_one_zero, map_zero, Finsupp.coe_zero, Pi.zero_apply, derivation_C]
+      MonoidWithZeroHom.map_ite_one_zero, map_zero, FunLike.coe_zero, Pi.zero_apply, derivation_C,
+      eq_comm]
 
 lemma CotangentSpace.fst_compEquiv_apply (x) :
     (compEquiv Q P x).1 = Extension.CotangentSpace.map (Q.ofComp P).toExtensionHom x :=
@@ -265,7 +269,6 @@ lemma δAux_toAlgHom (f : Hom Q Q') (x) :
     δAux R Q' (f.toAlgHom x) = δAux R Q x + Finsupp.linearCombination _ (δAux R Q' ∘ f.val)
       (Q.cotangentSpaceBasis.repr ((1 : T) ⊗ₜ[Q.Ring] D S Q.Ring x :)) := by
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
-  have : IsScalarTower Q.Ring Q.Ring T := IsScalarTower.left _
   induction x using MvPolynomial.induction_on with
   | C s => simp [MvPolynomial.algebraMap_eq, δAux_C]
   | add x₁ x₂ hx₁ hx₂ =>
@@ -287,7 +290,6 @@ lemma δAux_ofComp (x : (Q.comp P).Ring) :
       P.toExtension.toKaehler.baseChange T (CotangentSpace.compEquiv Q P
         (1 ⊗ₜ[(Q.comp P).Ring] (D R (Q.comp P).Ring) x : _)).2 := by
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
-  have : IsScalarTower (Q.comp P).Ring (Q.comp P).Ring T := IsScalarTower.left _
   induction x using MvPolynomial.induction_on with
   | C s =>
     simp only [algHom_C, δAux_C, derivation_C, Derivation.map_algebraMap,
@@ -326,6 +328,7 @@ The connecting homomorphism in the Jacobi-Zariski sequence for given presentatio
 Given representations `0 → I → R[X] → S → 0` and `0 → K → S[Y] → T → 0`,
 we may consider the induced representation `0 → J → R[X, Y] → T → 0`,
 and this map is obtained by applying snake lemma to the following diagram
+
 ```
     T ⊗[S] Ω[S/R]    →          Ω[T/R]        →   Ω[T/S]  → 0
         ↑                         ↑                 ↑
@@ -336,6 +339,7 @@ and this map is obtained by applying snake lemma to the following diagram
                              H¹(L_{T/R})      → H¹(L_{T/S})
 
 ```
+
 This is independent from the presentations chosen. See `H1Cotangent.δ_comp_equiv`.
 -/
 noncomputable
@@ -467,13 +471,12 @@ lemma liftBaseChange_range_le :
     (liftBaseChange T (Extension.H1Cotangent.map (Q.toComp P).toExtensionHom)).range ≤
       (Extension.H1Cotangent.map (Q.ofComp P).toExtensionHom).ker := by
   rw [range_liftBaseChange, coe_range, Submodule.span_le, Set.range_subset_iff]
-  rintro ⟨x, _⟩
+  rintro ⟨x, -⟩
   obtain ⟨⟨(x : P.Ring), x_in⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   ext; suffices (Q.ofComp P).toAlgHom ((Q.toComp P).toAlgHom x) ∈ Q.toExtension.ker ^ 2 by
     simpa [Ideal.toCotangent_eq_zero]
   rw [← Generators.ker, Generators.ker_eq_ker_aeval_val] at x_in
-  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, RingHom.coe_coe,
-    x_in, RingHom.map_zero]
+  rw [toComp_toAlgHom, toAlgHom_ofComp_rename, Generators.algebraMap_eq, x_in, RingHom.map_zero]
   exact Ideal.zero_mem _
 
 set_option backward.isDefEq.respectTransparency.types false in
@@ -487,7 +490,7 @@ private lemma auxMemKer (z : T ⊗[S] P.toExtension.H1Cotangent) :
 
 set_option backward.isDefEq.respectTransparency.types false in
 open LinearMap in
-/-- When $T$ is flat over $S$, the left bottom part of the snake lemma diagram used in
+/-- When `T` is flat over `S`, the left bottom part of the snake lemma diagram used in
 the construction of the connecting homomorphism `Algebra.Generators.H1Cotangent.δ`
 naturally extends via a base change map. -/
 theorem exact_liftBaseChange_map_of_flat [Module.Flat S T] :
@@ -536,23 +539,23 @@ noncomputable
 def H1Cotangent.δ : H1Cotangent S T →ₗ[T] T ⊗[S] Ω[S⁄R] :=
   Generators.H1Cotangent.δ (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$, the sequence
-$H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R}$
+/-- Given algebras $`R \to S \to T`, the sequence
+$`H_1(L_{T/R}) \to H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R}`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_map_δ : Function.Exact (map R S T T) (δ R S T) :=
   Generators.H1Cotangent.exact_map_δ' (Generators.self S T)
     (Generators.self R S) (Generators.self R T) (Generators.defaultHom _ _)
 
-/-- Given algebras $R \to S \to T$, the sequence
-$H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R}$
+/-- Given algebras $`R \to S \to T`, the sequence
+$`H_1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R}`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_δ_mapBaseChange : Function.Exact (δ R S T) (mapBaseChange R S T) :=
   Generators.H1Cotangent.exact_δ_map (Generators.self S T) (Generators.self R S)
 
-/-- Given algebras $R \to S \to T$ and $T$ flat over $S$, the sequence
-$T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})$
+/-- Given algebras $`R \to S \to T` and `T` flat over `S`, the sequence
+$`T \otimes_S H_1(L_{S/R}) \to H_1(L_{T/R}) \to H_1(L_{T/S})`
 is exact. -/
 @[stacks 00S2]
 lemma H1Cotangent.exact_liftBaseChange_map_of_flat [Module.Flat S T] :

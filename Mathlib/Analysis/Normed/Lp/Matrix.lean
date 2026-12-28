@@ -9,9 +9,6 @@ module
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.LinearAlgebra.Determinant
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Matrices are isomorphic with linear maps between Lp spaces
 
@@ -64,7 +61,7 @@ have the same norm. -/
 @[simp]
 theorem toLpLin_mul_same [Fintype o] [DecidableEq o] (A : Matrix m n R) (B : Matrix n o R) :
     toLpLin p p (A * B) = toLpLin p p A ∘ₗ toLpLin p p B :=
-  toLpLin_mul _ _ _ _ _
+  toLpLin_mul ..
 
 @[simp]
 theorem toLpLin_symm_id : (toLpLin p p).symm .id = (1 : Matrix n n R) :=

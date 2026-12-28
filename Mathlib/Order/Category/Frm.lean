@@ -15,7 +15,7 @@ This file defines `Frm`, the category of frames.
 
 ## References
 
-* [nLab, *Frm*](https://ncatlab.org/nlab/show/Frm)
+* [nLab, _Frm_](https://ncatlab.org/nlab/show/Frm)
 -/
 
 @[expose] public section

@@ -8,7 +8,6 @@ module
 public meta import Aesop
 public meta import Mathlib.Tactic.Bound.Attribute
 public meta import Mathlib.Tactic.NormNum.Core
-public import Mathlib.Tactic.Bound.Attribute
 public import Mathlib.Tactic.Linarith.Frontend
 
 /-!
@@ -99,7 +98,7 @@ namespace Mathlib.Tactic.Bound
 
 Once Aesop can do general terms directly, we can remove these:
 
-  https://github.com/leanprover-community/aesop/issues/107
+  {url}`https://github.com/leanprover-community/aesop/issues/107`
 -/
 
 lemma Nat.cast_pos_of_pos {R : Type} [Semiring R] [PartialOrder R] [IsOrderedRing R] [Nontrivial R]
@@ -210,7 +209,8 @@ def boundConfig : Aesop.Options := {
 
 end Mathlib.Tactic.Bound
 
-/-- `bound` tactic for proving inequalities via straightforward recursion on expression structure.
+/--
+`bound` tactic for proving inequalities via straightforward recursion on expression structure.
 
 An example use case is
 
@@ -227,6 +227,7 @@ lemma le_sqr_add (c z : ℝ) (cz : ‖c‖ ≤ ‖z‖) (z3 : 3 ≤ ‖z‖) :
 ```
 
 `bound` is built on top of `aesop`, and uses
+
 1. Apply lemmas registered via the `@[bound]` attribute
 2. Forward lemmas registered via the `@[bound_forward]` attribute
 3. Local hypotheses from the context
