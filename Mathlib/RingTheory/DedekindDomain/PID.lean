@@ -227,7 +227,7 @@ theorem IsLocalization.OverPrime.mem_normalizedFactors_of_isPrime [IsDomain S]
 then the localization `Sₚ` of `S` at `p` is a PID. -/
 theorem IsDedekindDomain.isPrincipalIdealRing_localization_over_prime [IsDomain S] :
     IsPrincipalIdealRing Sₚ := by
-  let := Classical.decPred fun P : Ideal Sₚ => P.IsPrime
+  classical
   refine
     IsPrincipalIdealRing.of_finite_primes
       (Set.Finite.ofFinset
