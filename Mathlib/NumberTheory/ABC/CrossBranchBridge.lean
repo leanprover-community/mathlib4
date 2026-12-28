@@ -5,17 +5,15 @@ Authors: Muhammed Miraç Özer
 -/
 module
 
-public import Mathlib.RingTheory.Radical.NatInt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Finset.Basic
-
-@[expose] public section
+public import Mathlib.RingTheory.Radical.NatInt
 
 /-!
 # Cross-Branch Pure-Mathlib Equivalence & Cutoff Bridge for the *abc* Conjecture
 
 This standalone, minimal-import module bridges the formalization conventions used across:
-- `lsernau/abc-lean` (`lsernau/abc-lean`): Mathlib's `UniqueFactorizationMonoid.radical`, `a.Coprime b`,
+- `lsernau/abc-lean`: Mathlib's `UniqueFactorizationMonoid.radical`, `a.Coprime b`,
   non-strict constant inequality `c ≤ K * rad(abc)^(1+ε)`, finiteness, and `ℤ` forms;
 - `openai/math` (`OAI.NumberTheory.ABC`, Branch B): custom `n.primeFactors.prod id`,
   pairwise coprimality of `{a, b, c}`, strict inequality `c < K * rad(abc)^(1+ε)`,
@@ -30,6 +28,8 @@ concrete `(1, 8, 9)` high-quality witness (`6^(6/5) < 9`, hence `quality 1 8 9 >
 
 Zero `sorry`, zero custom axioms, zero dependencies outside Mathlib4.
 -/
+
+@[expose] public section
 
 open UniqueFactorizationMonoid Real
 
@@ -68,16 +68,17 @@ def AbcInt (ε : ℝ) : Prop :=
   ∃ K : ℝ, 0 < K ∧ ∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → IsCoprime a b → a + b = c →
     ((max |a| (max |b| |c|) : ℤ) : ℝ) ≤ K * ((radical (a * b * c) : ℤ) : ℝ) ^ (1 + ε)
 
-/-- **Theorem 1.** The custom radical `n.primeFactors.prod id` (`openai/math` and `cghart/alpoge-statements-audit`) equals
-Mathlib's `UniqueFactorizationMonoid.radical n` for every natural number `n`. -/
+/-- **Theorem 1.** The custom radical `n.primeFactors.prod id` (`openai/math` and
+`cghart/alpoge-statements-audit`) equals Mathlib's `UniqueFactorizationMonoid.radical n` for every
+natural number `n`. -/
 theorem natPrimeFactorsProd_eq_radical (n : ℕ) :
     oaiRadical n = radical n := by
   unfold oaiRadical
   rw [Nat.radical_eq_prod_primeFactors]
   rfl
 
-/-- **Theorem 2.** When `a + b = c`, pairwise coprimality of `{a, b, c}` (`openai/math`) is equivalent
-to `a.Coprime b` (`lsernau/abc-lean`). -/
+/-- **Theorem 2.** When `a + b = c`, pairwise coprimality of `{a, b, c}` (`openai/math`) is
+equivalent to `a.Coprime b` (`lsernau/abc-lean`). -/
 theorem pairwise_coprime_triple_iff {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) (hadd : a + b = c) :
     ({a, b, c} : Set ℕ).Pairwise Nat.Coprime ↔ a.Coprime b := by
   constructor
