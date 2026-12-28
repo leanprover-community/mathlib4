@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Limits of `P(x) / e ^ x` for a polynomial `P`
@@ -36,12 +35,19 @@ open scoped Topology
 
 namespace Polynomial
 
+theorem tendsto_div_exp_atTop (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x / exp x) atTop (𝓝 0) := by
+  induction p using Polynomial.induction_on' with
+  | monomial n c => simpa [exp_neg, div_eq_mul_inv, mul_assoc]
+    using tendsto_const_nhds.mul (tendsto_pow_mul_exp_neg_atTop_nhds_zero n)
+  | add p q hp hq => simpa [add_div] using hp.add hq
+
 theorem tendsto_mul_exp_neg_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (-(b * x))) atTop (𝓝 0) := by
-  induction p using Polynomial.induction_on' with
-  | monomial n c => simpa [mul_assoc]
-    using tendsto_const_nhds.mul (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero n b hb)
-  | add p q hp hq => simpa [add_mul] using hp.add hq
+  have h := (tendsto_div_exp_atTop (p.comp (C b⁻¹ * X))).comp
+    (tendsto_id.const_mul_atTop hb)
+  have hx : ∀ x : ℝ, b⁻¹ * (b * x) = x := fun x => by
+    rw [← mul_assoc, inv_mul_cancel₀ hb.ne', one_mul]
+  simpa [Function.comp_def, Polynomial.eval_comp, hx, exp_neg, div_eq_mul_inv] using h
 
 theorem tendsto_mul_exp_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (b * x)) atBot (𝓝 0) := by
@@ -51,9 +57,6 @@ theorem tendsto_mul_exp_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
 theorem tendsto_div_exp_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x / exp (b * x)) atTop (𝓝 0) := by
   simpa [div_eq_mul_inv, exp_neg] using tendsto_mul_exp_neg_mul_atTop p hb
-
-theorem tendsto_div_exp_atTop (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x / exp x) atTop (𝓝 0) := by
-  simpa using tendsto_div_exp_mul_atTop p (b := 1)
 
 theorem tendsto_mul_exp_atBot (p : ℝ[X]) : Tendsto (fun x ↦ p.eval x * exp x) atBot (𝓝 0) := by
   simpa using tendsto_mul_exp_mul_atBot p (b := 1)
