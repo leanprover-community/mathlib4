@@ -100,7 +100,6 @@ set_option backward.isDefEq.respectTransparency false in
 theorem eq_neg_of_valMinAbs_eq_neg_valMinAbs (h : a.valMinAbs = -b.valMinAbs) : a = -b := by
   rcases eq_zero_or_neZero n with rfl | hn <;> simp_all [valMinAbs_spec]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma valMinAbs_zero : ∀ n, (0 : ZMod n).valMinAbs = 0
   | 0 => by simp

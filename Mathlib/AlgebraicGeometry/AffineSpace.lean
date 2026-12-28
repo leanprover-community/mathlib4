@@ -453,7 +453,6 @@ instance [IsEmpty n] : IsIso (𝔸(n; S) ↘ S) := pullback_fst
       ⟨C_injective n _, C_surjective _⟩⟩
   · exact isIso_of_isTerminal specULiftZIsTerminal terminalIsTerminal (terminal.from _)
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma isIntegralHom_over_iff_isEmpty : IsIntegralHom (𝔸(n; S) ↘ S) ↔ IsEmpty S ∨ IsEmpty n := by
   constructor
   · intro h
