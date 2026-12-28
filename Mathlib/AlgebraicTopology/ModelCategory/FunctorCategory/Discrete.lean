@@ -11,7 +11,16 @@ public import Mathlib.CategoryTheory.LiftingProperties.Discrete
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
-# ...
+# The (projective) model structure on `Discrete T ⥤ C`
+
+If `C` is a model category and `T` a type, we show that
+`HasProjectiveModelStructure (Discrete T) C` hold, i.e. we can
+define a model category structure on `Discrete T ⥤ C` such
+that cofibrations, fibrations and weak equivalences are defined
+objectwise. This is mostly introduced so as to demonstrate the API
+for `HasProjectiveModelStructure` as in this case, it would be
+advisable to consider the model structure on the
+Pi-category `T → C` (TODO) instead.
 
 -/
 
@@ -65,6 +74,8 @@ instance : ((trivialCofibrations C).functorCategory (Discrete T)).IsWeakFactoriz
 instance : HasProjectiveModelStructure (Discrete T) C :=
   .mk' ((cofibrations C).functorCategory _) ((trivialCofibrations C).functorCategory _)
     (by simp [weakEquivalences_eq, trivialCofibrations, MorphismProperty.functorCategory_inf])
+
+example : ModelCategory (Discrete T ⥤ C) := inferInstance
 
 lemma cofibrations_discrete_eq :
     cofibrations (Discrete T ⥤ C) = (cofibrations C).functorCategory _ :=

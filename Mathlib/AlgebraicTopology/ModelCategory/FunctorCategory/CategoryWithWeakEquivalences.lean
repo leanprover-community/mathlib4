@@ -9,8 +9,10 @@ public import Mathlib.AlgebraicTopology.ModelCategory.CategoryWithCofibrations
 public import Mathlib.CategoryTheory.MorphismProperty.Retract
 
 /-!
-# The projective model structure
+# Weak equivalences in functor categories
 
+If `C` is a category endowed with a notion of weak equivalences,
+we define a notion of weak equivalence on functor categories `J ⥤ C`.
 
 -/
 
