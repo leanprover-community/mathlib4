@@ -6075,6 +6075,7 @@ public import Mathlib.NumberTheory.DirichletCharacter.Basic
 public import Mathlib.NumberTheory.DirichletCharacter.Bounds
 public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
 public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+public import Mathlib.NumberTheory.DivisorBounds
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.NumberTheory.EllipticDivisibilitySequence
 public import Mathlib.NumberTheory.EulerProduct.Basic
