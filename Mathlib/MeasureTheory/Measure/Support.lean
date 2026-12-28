@@ -157,10 +157,8 @@ lemma support_mem_ae_of_forall_isOpen_exists_isLindelof
   exact hKpos.ne' (measure_eq_zero_of_isLindelof_subset_compl_support hK hKsub)
 
 /-- If the complement of the support is Lindelöf, then the support of a measure is conull. -/
-lemma support_mem_ae_of_isLindelof (h : IsLindelof μ.supportᶜ) : μ.support ∈ ae μ := by
-  refine compl_compl μ.support ▸ h.compl_mem_sets_of_nhdsWithin fun s hs ↦ ?_
-  simpa [compl_mem_ae_iff, isOpen_compl_support.nhdsWithin_eq hs]
-    using notMem_support_iff_exists.mp hs
+lemma support_mem_ae_of_isLindelof (h : IsLindelof μ.supportᶜ) : μ.support ∈ ae μ :=
+  measure_eq_zero_of_isLindelof_subset_compl_support h subset_rfl
 
 variable [HereditarilyLindelofSpace X]
 
@@ -206,20 +204,15 @@ section Regular
 
 /-- Any compact set contained in the complement of the support has zero measure. -/
 lemma measure_eq_zero_of_isCompact_subset_compl_support {K : Set X} (hK : IsCompact K)
-    (hKsub : K ⊆ μ.supportᶜ) : μ K = 0 := by
-  refine hK.induction_on measure_empty ?_ ?_ ?_
-  · exact fun _ _ hst ht ↦ measure_mono_null hst ht
-  · exact fun _ _ hs ht ↦ measure_union_null hs ht
-  · intro x hxK
-    obtain ⟨U, hUnhds, hU0⟩ := notMem_support_iff_exists.1 (hKsub hxK)
-    exact ⟨U, mem_nhdsWithin_of_mem_nhds hUnhds, hU0⟩
+    (hKsub : K ⊆ μ.supportᶜ) : μ K = 0 :=
+  measure_eq_zero_of_isLindelof_subset_compl_support hK.isLindelof hKsub
 
 /-- A measure which is compact-inner-regular on open sets has conull support. -/
 lemma support_mem_ae_of_innerRegularWRT_isCompact_isOpen
-    (hμ : μ.InnerRegularWRT IsCompact IsOpen) : μ.support ∈ ae μ := by
-  by_contra hne
-  obtain ⟨K, hKsub, hKcompact, hKpos⟩ := hμ isOpen_compl_support 0 (pos_iff_ne_zero.2 hne)
-  simp [measure_eq_zero_of_isCompact_subset_compl_support hKcompact hKsub] at hKpos
+    (hμ : μ.InnerRegularWRT IsCompact IsOpen) : μ.support ∈ ae μ :=
+  support_mem_ae_of_forall_isOpen_exists_isLindelof fun _ hU hpos ↦
+    let ⟨K, hKU, hK, hKpos⟩ := hμ hU 0 hpos
+    ⟨K, hKU, hK.isLindelof, hKpos⟩
 
 /-- A measure which is compact-inner-regular on open sets has conull support. -/
 @[simp]
