@@ -45,9 +45,8 @@ theorem tendsto_mul_exp_neg_mul_atTop (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (-(b * x))) atTop (𝓝 0) := by
   have h := (tendsto_div_exp_atTop (p.comp (C b⁻¹ * X))).comp
     (tendsto_id.const_mul_atTop hb)
-  have hx : ∀ x : ℝ, b⁻¹ * (b * x) = x := fun x => by
-    rw [← mul_assoc, inv_mul_cancel₀ hb.ne', one_mul]
-  simpa [Function.comp_def, Polynomial.eval_comp, hx, exp_neg, div_eq_mul_inv] using h
+  simpa [Function.comp_def, Polynomial.eval_comp, inv_mul_cancel_left₀ hb.ne',
+    exp_neg, div_eq_mul_inv] using h
 
 theorem tendsto_mul_exp_mul_atBot (p : ℝ[X]) {b : ℝ} (hb : 0 < b) :
     Tendsto (fun x ↦ p.eval x * exp (b * x)) atBot (𝓝 0) := by
