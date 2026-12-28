@@ -113,7 +113,7 @@ structure VitaliFilterFamily {m : MeasurableSpace X} (μ : Measure X) where
   /-- The covering property. Use `VitaliFilterFamily.exists_aeCoveringOn` instead. -/
   exists_aeCoveringOn' (P : X → Set X → Prop) (s : Set X)
     (frequently_filterAt : ∀ x ∈ s, ∃ᶠ t in filterAt x, P x t) :
-    ∃ f : μ.AECoveringOn s, ∀ x : f.Index, ∃ basePt ∈ s, P basePt (f.covering x)
+    ∃ (ι : Type u) (f : μ.AECoveringOn ι s), ∀ i, ∃ x ∈ s, P x (f.covering i)
 
 namespace VitaliFilterFamily
 
@@ -149,12 +149,12 @@ by countably many pairwise disjoint measurable sets such that each set `t` satis
 for some `x ∈ s`. -/
 theorem exists_aeCoveringOn {v : VitaliFilterFamily μ} {s : Set X} {P : X → Set X → Prop}
     (hP : v.IsFineSubfamilyOn P s) :
-    ∃ (f : μ.AECoveringOn s) (basePt : f.Index → X), (∀ i, basePt i ∈ s) ∧
+    ∃ (ι : Type u) (f : μ.AECoveringOn ι s) (basePt : ι → X), (∀ i, basePt i ∈ s) ∧
       ∀ i, P (basePt i) (f.covering i) := by
   set s' := s ∩ {x | ∃ᶠ t in v.filterAt x, P x t}
-  rcases v.exists_aeCoveringOn' (fun x t ↦ P x t) s' (fun x hx ↦ hx.2) with ⟨f, hf⟩
+  rcases v.exists_aeCoveringOn' (fun x t ↦ P x t) s' (fun x hx ↦ hx.2) with ⟨ι, f, hf⟩
   choose basePt hmem hP' using hf
-  refine ⟨f.toAESubset s ?_, basePt, fun i ↦ (hmem i).left, hP'⟩
+  refine ⟨ι, f.toAESubset s ?_, basePt, fun i ↦ (hmem i).left, hP'⟩
   filter_upwards [hP]
   simp +contextual [s']
 
@@ -174,7 +174,8 @@ theorem exists_countable_ae_neBot_imp_mem_biUnion_nhds (v : VitaliFilterFamily �
   have : v.IsFineSubfamilyOn (fun x t ↦ t ⊆ U x) {x | (v.filterAt x).NeBot} :=
     .of_forall fun x (_ : (v.filterAt x).NeBot) ↦
       (v.eventually_filterAt_subset_of_nhds (hU x)).frequently
-  rcases v.exists_aeCoveringOn this with ⟨f, basePt, -, hf⟩
+  rcases v.exists_aeCoveringOn this with ⟨ι, f, basePt, -, hf⟩
+  have := f.countable_index
   refine ⟨range basePt, countable_range basePt, ?_⟩
   filter_upwards [f.ae_subset_iUnion] with y hy hne
   rw [biUnion_range]
@@ -200,8 +201,8 @@ def ofAbsolutelyContinuous (v : VitaliFilterFamily μ) (ν : Measure X) (hν : �
     VitaliFilterFamily ν where
   __ := v
   exists_aeCoveringOn' P s hP := by
-    rcases v.exists_aeCoveringOn (.of_forall hP) with ⟨f, basePt, hfs, hf⟩
-    exact ⟨f.ofAbsolutelyContinuous ν hν, fun x ↦ ⟨basePt x, hfs x, hf x⟩⟩
+    rcases v.exists_aeCoveringOn (.of_forall hP) with ⟨ι, f, basePt, hfs, hf⟩
+    exact ⟨ι, f.ofAbsolutelyContinuous ν hν, fun x ↦ ⟨basePt x, hfs x, hf x⟩⟩
 
 instance (v : VitaliFilterFamily μ) [v.AENeBot] (ν : Measure X) (hν : ν ≪ μ) :
     (v.ofAbsolutelyContinuous ν hν).AENeBot where
@@ -235,7 +236,7 @@ theorem exists_finite_superset_measure_sdiff_sUnion_lt [IsFiniteMeasure μ]
     ∃ 𝓖 ⊇ 𝓕, 𝓖.Finite ∧ 𝓖.PairwiseDisjoint id ∧
       (∀ t ∈ 𝓖 \ 𝓕, IsClosed t ∧ MeasurableSet t ∧ ∃ x ∈ s, P x t) ∧ μ (s \ ⋃₀ 𝓖) < ε := by
   have hclosed : IsClosed (⋃₀ 𝓕) := hfin.isClosed_sUnion hc
-  obtain ⟨f, hf⟩ := v.exists_aeCoveringOn'
+  obtain ⟨κ, f, hf⟩ := v.exists_aeCoveringOn'
     (fun x t ↦ P x t ∧ IsClosed t ∧ t ⊆ (⋃₀ 𝓕)ᶜ) (s \ ⋃₀ 𝓕) fun x hx ↦
       (hP x hx.1).and_eventually <| (hv x).and <|
         v.eventually_filterAt_subset_of_nhds <| hclosed.isOpen_compl.mem_nhds hx.2
@@ -259,11 +260,11 @@ private theorem exists_aeCoveringOn_iSup_of_isFiniteMeasure [IsFiniteMeasure μ]
     {ι : Type*} [Countable ι] (v : ι → VitaliFilterFamily μ)
     (hv : ∀ i x, ∀ᶠ t in (v i).filterAt x, IsClosed t) (P : X → Set X → Prop) (s : Set X)
     (hP : ∀ x ∈ s, ∃ᶠ t in ⨆ i, (v i).filterAt x, P x t) :
-    ∃ f : μ.AECoveringOn s, ∀ i : f.Index, ∃ x ∈ s, P x (f.covering i) := by
+    ∃ (κ : Type u) (f : μ.AECoveringOn κ s), ∀ i, ∃ x ∈ s, P x (f.covering i) := by
   -- If `ι` is empty, then all the filters are trivial, hence `s = ∅`.
   rcases isEmpty_or_nonempty ι with hι | hι
   · obtain rfl : s = ∅ := eq_empty_of_forall_notMem fun x hx ↦ by simpa using hP x hx
-    exact ⟨.ofSets ∅ countable_empty (by simp) (by simp) (by rw [sUnion_empty]),
+    exact ⟨_, .ofSets ∅ countable_empty (by simp) (by simp) (by rw [sUnion_empty]),
       fun i ↦ i.property.elim⟩
   -- Let `S i` be the set of points `x ∈ s` such that `P x` holds frequently along the `i`th family.
   set S : ι → Set X := fun i ↦ {x ∈ s | ∃ᶠ t in (v i).filterAt x, P x t}
@@ -294,7 +295,7 @@ private theorem exists_aeCoveringOn_iSup_of_isFiniteMeasure [IsFiniteMeasure μ]
     let ⟨n, hn⟩ := mem_iUnion.1 ht
     ((𝓕 n).property.2.2 t hn).2
   suffices hcover : s ≤ᵐ[μ] ⋃₀ ⋃ n, (𝓕 n).val from
-    ⟨.ofSets (⋃ n, (𝓕 n).val) (countable_iUnion fun n ↦ (𝓕 n).property.1.countable)
+    ⟨_, .ofSets (⋃ n, (𝓕 n).val) (countable_iUnion fun n ↦ (𝓕 n).property.1.countable)
       ((pairwiseDisjoint_iUnion hmono.directed_le).2 fun n ↦ (𝓕 n).property.2.1)
       (fun t ht ↦ (hmem t ht).1) hcover, fun ⟨t, ht⟩ ↦ (hmem t ht).2⟩
   rw [ae_subset]
@@ -330,9 +331,9 @@ def iSupOfCountableOfIsClosed [SFinite μ] {ι : Type*} [Countable ι]
   le_smallSets := by simp [le_smallSets]
   exists_aeCoveringOn' P s hP := by
     obtain ⟨ν, _, hμν, hνμ⟩ := exists_isFiniteMeasure_absolutelyContinuous μ
-    obtain ⟨f, hf⟩ := exists_aeCoveringOn_iSup_of_isFiniteMeasure
+    obtain ⟨κ, f, hf⟩ := exists_aeCoveringOn_iSup_of_isFiniteMeasure
       (fun i ↦ (v i).ofAbsolutelyContinuous ν hνμ) hv P s hP
-    exact ⟨f.ofAbsolutelyContinuous μ hμν, hf⟩
+    exact ⟨κ, f.ofAbsolutelyContinuous μ hμν, hf⟩
 
 theorem AENeBot.iSupOfCountableOfIsClosed [SFinite μ] {ι : Type*} [Countable ι]
     {v : ι → VitaliFilterFamily μ} (hv : ∀ i, ∀ x, ∀ᶠ s in (v i).filterAt x, IsClosed s)
