@@ -177,7 +177,7 @@ theorem AntilipschitzWith.of_nnNorm_sub_lt {f g : E →SL[σ₁₂] F} {K : ℝ�
 /-- If a continuous linear map `f` is antilipschitz with constant `K`, then for every `K' > K` all
 continuous linear maps in a neighbourhood of `f` are antilipschitz with constant `K'`. -/
 theorem AntilipschitzWith.eventually_nhds {f : E →SL[σ₁₂] F} {K K' : ℝ≥0} (hK : K < K')
-    (hf : AntilipschitzWith K f) : ∀ᶠ g in 𝓝 f, AntilipschitzWith K' g := by
+    (hf : AntilipschitzWith K f) : ∀ᶠ g : E →SL[σ₁₂] F in 𝓝 f, AntilipschitzWith K' g := by
   obtain ⟨L, hKL, hLK'⟩ := exists_between hK
   have hL : 0 < L := hKL.pos
   have hr : 0 < L⁻¹ - K'⁻¹ := tsub_pos_of_lt ((inv_lt_inv₀ (hL.trans hLK') hL).2 hLK')
