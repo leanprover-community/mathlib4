@@ -239,7 +239,7 @@ Other instances will only apply if the goal has a certain shape. For example
 will fail quickly, and when they apply, they are almost always the desired instance.
 For this reason, we want the instances of the second type (that only apply in specific cases) to
 always have higher priority than the instances of the first type (that always apply).
-See also [mathlib#1561](https://github.com/leanprover-community/mathlib/issues/1561).
+See also [mathlib#1561](https://github.com/leanprover-community/mathlib3/issues/1561).
 
 Therefore, if we create an instance that always applies, we set the priority of these instances to
 100 (or something similar, which is below the default value of 1000).
