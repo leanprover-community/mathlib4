@@ -188,11 +188,11 @@ theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : �
   obtain ⟨r, rfl⟩ := QuotientAddGroup.mk_surjective x
   have hT₀ : 0 < T := hT.out
   have hp₀ : 0 < p := hp.pos
-  have hq : 0 < p ^ k := by positivity
-  have hTq : 0 < T / (p ^ k : ℕ) := by positivity
   -- One of the two multiples of `T / p ^ k` next to `r` has a coefficient not divisible by `p`.
   obtain ⟨m, hm, hle⟩ : ∃ m : ℤ, ¬(p : ℤ) ∣ m ∧ |r - m • (T / (p ^ k : ℕ))| ≤ T / (p ^ k : ℕ) := by
-    obtain ⟨m, ⟨h₁, h₂⟩, -⟩ := existsUnique_sub_zsmul_mem_Ico hTq r 0
+    obtain ⟨m, h₁, h₂⟩ : ∃ m : ℤ, 0 ≤ r - m • (T / ↑(p ^ k)) ∧
+        r - m • (T / ↑(p ^ k)) < T / ↑(p ^ k) :=
+      existsUnique_zsmul_near_of_pos' (by positivity) r |>.exists
     by_cases h : (p : ℤ) ∣ m
     · refine ⟨m + 1, fun h' ↦ hp.not_dvd_one (by exact_mod_cast (dvd_add_right h).mp h'), ?_⟩
       rw [add_one_zsmul, abs_le]
@@ -200,10 +200,10 @@ theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : �
     · exact ⟨m, h, abs_le.mpr ⟨by linarith, by linarith⟩⟩
   refine ⟨↑(m • (T / (p ^ k : ℕ))), ?_, ?_⟩
   · rw [zsmul_eq_mul, mul_div_left_comm, mul_comm T]
-    refine addOrderOf_div_of_gcd_eq_one' hq ?_
+    refine addOrderOf_div_of_gcd_eq_one' (by positivity) ?_
     exact ((hp.coprime_iff_not_dvd.mpr (by rwa [← Int.natCast_dvd])).pow_left k).symm
-  · rw [dist_eq_norm]
-    exact (QuotientAddGroup.norm_mk_le_norm (m := r - m • (T / (p ^ k : ℕ)))).trans hle
+  · rw [dist_eq_norm, ← coe_sub]
+    exact QuotientAddGroup.norm_mk_le_norm.trans hle
 
 /-- For any `ε > 0`, for all sufficiently large `n`,
 every point of the circle is within distance `ε` of a point of order `n`. -/
