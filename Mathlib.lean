@@ -1602,6 +1602,9 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureCofibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureFibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.CategoryWithWeakEquivalences
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Discrete
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Projective
 public import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
 public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.Instances
@@ -3011,6 +3014,7 @@ public import Mathlib.CategoryTheory.Join.Pseudofunctor
 public import Mathlib.CategoryTheory.Join.Sum
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 public import Mathlib.CategoryTheory.LiftingProperties.Basic
+public import Mathlib.CategoryTheory.LiftingProperties.Discrete
 public import Mathlib.CategoryTheory.LiftingProperties.Limits
 public import Mathlib.CategoryTheory.LiftingProperties.Over
 public import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction

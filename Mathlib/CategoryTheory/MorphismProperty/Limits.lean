@@ -294,6 +294,10 @@ instance IsStableUnderBaseChange.hasOfPostcompProperty_monomorphisms
     rw [this, cancel_left_of_respectsIso (P := P)]
     exact P.pullback_snd _ _ hcomp
 
+instance [P.IsStableUnderBaseChange] (J : Type*) [Category* J] [HasPullbacks C] :
+    (P.functorCategory J).IsStableUnderBaseChange where
+  of_isPullback sq h j := P.of_isPullback (sq.app j) (h j)
+
 alias of_isPushout := IsStableUnderCobaseChange.of_isPushout
 
 lemma isStableUnderCobaseChange_iff_pushouts_le :
@@ -400,6 +404,10 @@ instance IsStableUnderCobaseChange.hasOfPrecompProperty_epimorphisms
       rw [asIso_inv, IsIso.eq_comp_inv, ← cancel_epi f, ← pushout.condition, assoc]
     rw [this, cancel_right_of_respectsIso (P := P)]
     exact P.pushout_inr _ _ hcomp
+
+instance [P.IsStableUnderCobaseChange] (J : Type*) [Category* J] [HasPushouts C] :
+    (P.functorCategory J).IsStableUnderCobaseChange where
+  of_isPushout sq h j := P.of_isPushout (sq.app j) (h j)
 
 instance IsStableUnderCobaseChange.op [IsStableUnderCobaseChange P] :
     IsStableUnderBaseChange P.op where

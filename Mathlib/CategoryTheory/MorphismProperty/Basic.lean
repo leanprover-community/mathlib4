@@ -736,6 +736,15 @@ def functorCategory (W : MorphismProperty C) (J : Type*) [Category* J] :
     MorphismProperty (J ⥤ C) :=
   fun _ _ f => ∀ (j : J), W (f.app j)
 
+@[simp]
+lemma functorCategory_iff (W : MorphismProperty C) {J : Type*} [Category* J]
+    {F₁ F₂ : J ⥤ C} (f : F₁ ⟶ F₂) :
+    W.functorCategory J f ↔ ∀ j, W (f.app j) := Iff.rfl
+
+lemma functorCategory_inf (W₁ W₂ : MorphismProperty C) (J : Type*) [Category* J] :
+    (W₁ ⊓ W₂).functorCategory J = W₁.functorCategory J ⊓ W₂.functorCategory J := by
+  cat_disch
+
 /-- Given `W : MorphismProperty C`, this is the morphism property on `Arrow C` of morphisms
 whose left and right parts are in `W`. -/
 def arrow (W : MorphismProperty C) :

@@ -179,6 +179,14 @@ def unop {X Y Z W : Cᵒᵖ} {f : X ⟶ Y} {g : Z ⟶ W} (h : RetractArrow f g) 
 
 attribute [to_dual existing (reorder := X Y, Z W)] unop_i
 
+/-- If a natural transformation `f` is a retract of `g`, then for any `j`,
+`f.app j` is a retract of `g.app j`. -/
+@[to_dual self]
+def app {J : Type*} [Category* J] {X Y Z W : J ⥤ C} {f : X ⟶ Y} {g : Z ⟶ W}
+    (h : RetractArrow f g) (j : J) :
+    RetractArrow (f.app j) (g.app j) :=
+  h.map ((evaluation  _ _).obj j)
+
 end RetractArrow
 
 namespace Iso

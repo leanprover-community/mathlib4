@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.CategoryTheory.Discrete.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Basic
 
 /-!
@@ -61,7 +62,7 @@ attribute [reassoc (attr := simp)] fac
 variable {X Y : C} (f : X ⟶ Y)
 
 /-- The opposite of a factorization. -/
-@[simps]
+@[simps, implicit_reducible]
 def op {X Y : C} {f : X ⟶ Y} (hf : MapFactorizationData W₁ W₂ f) :
     MapFactorizationData W₂.op W₁.op f.op where
   Z := Opposite.op hf.Z
@@ -72,7 +73,7 @@ def op {X Y : C} {f : X ⟶ Y} (hf : MapFactorizationData W₁ W₂ f) :
   hp := hf.hi
 
 /-- The factorization obtained from a factorization in the opposite category. -/
-@[simps]
+@[simps, implicit_reducible]
 protected def unop {W₁ W₂ : MorphismProperty Cᵒᵖ} {X Y : Cᵒᵖ} {f : X ⟶ Y}
     (φ : MapFactorizationData W₁ W₂ f) :
     MapFactorizationData W₂.unop W₁.unop f.unop where
@@ -89,6 +90,19 @@ def opEquiv {W₁ W₂ : MorphismProperty C} {X Y : C} {f : X ⟶ Y} :
     MapFactorizationData W₁ W₂ f ≃ MapFactorizationData W₂.op W₁.op f.op where
   toFun φ := φ.op
   invFun φ := φ.unop
+
+variable {W₁ W₂} in
+/-- If `W₁ ≤ W₁'` and `W₂ ≤ W₂'`, then a factorization for `W₁` and `W₂` induces
+a factorization for `W₁'` and `W₂'`. -/
+@[simps, implicit_reducible]
+def ofLE {W₁' W₂' : MorphismProperty C} {X Y : C} {f : X ⟶ Y}
+    (φ : MapFactorizationData W₁ W₂ f) (le₁ : W₁ ≤ W₁') (le₂ : W₂ ≤ W₂') :
+    MapFactorizationData W₁' W₂' f where
+  Z := φ.Z
+  i := φ.i
+  p := φ.p
+  hi := le₁ _ φ.hi
+  hp := le₂ _ φ.hp
 
 end MapFactorizationData
 
@@ -107,6 +121,21 @@ noncomputable def factorizationData [HasFactorization W₁ W₂] : Factorization
 
 instance [HasFactorization W₁ W₂] : HasFactorization W₂.op W₁.op where
   nonempty_mapFactorizationData f := ⟨(factorizationData W₁ W₂ f.unop).op⟩
+
+variable {W₁ W₂} in
+lemma HasFactorization.of_le {W₁' W₂' : MorphismProperty C} (le₁ : W₁ ≤ W₁') (le₂ : W₂ ≤ W₂')
+    (h : HasFactorization W₁ W₂ := by infer_instance) :
+    HasFactorization W₁' W₂' where
+  nonempty_mapFactorizationData f := ⟨(factorizationData W₁ W₂ f).ofLE le₁ le₂⟩
+
+instance [HasFactorization W₁ W₂] (T : Type*) :
+    (W₁.functorCategory (Discrete T)).HasFactorization (W₂.functorCategory (Discrete T)) where
+  nonempty_mapFactorizationData f :=
+    ⟨{Z := Discrete.functor (fun t ↦ (factorizationData W₁ W₂ (f.app (.mk t))).Z)
+      i := Discrete.natTrans (fun t ↦ (factorizationData W₁ W₂ (f.app t)).i)
+      p := Discrete.natTrans (fun t ↦ (factorizationData W₁ W₂ (f.app t)).p)
+      hi t := (factorizationData W₁ W₂ (f.app t)).hi
+      hp t := (factorizationData W₁ W₂ (f.app t)).hp }⟩
 
 /-- The class of morphisms that are of the form `i ≫ p` with `W₁ i` and `W₂ p`. -/
 def comp : MorphismProperty C := fun _ _ f => Nonempty (MapFactorizationData W₁ W₂ f)

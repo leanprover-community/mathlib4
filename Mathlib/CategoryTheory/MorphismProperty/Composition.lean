@@ -69,6 +69,11 @@ instance inverseImage {P : MorphismProperty D} [P.ContainsIdentities] (F : C ⥤
     (P.inverseImage F).ContainsIdentities where
   id_mem X := by simpa only [← F.map_id] using! P.id_mem (F.obj X)
 
+instance functorCategory (W : MorphismProperty C) {J : Type*} [Category* J]
+    [W.ContainsIdentities] :
+    (W.functorCategory J).ContainsIdentities where
+  id_mem _ _ := W.id_mem _
+
 instance inf {P Q : MorphismProperty C} [P.ContainsIdentities] [Q.ContainsIdentities] :
     (P ⊓ Q).ContainsIdentities where
   id_mem X := ⟨P.id_mem X, Q.id_mem X⟩
@@ -146,6 +151,12 @@ instance IsStableUnderComposition.iInf {ι : Type*} {W : ι → MorphismProperty
     [∀ i, (W i).IsStableUnderComposition] : (⨅ i, W i).IsStableUnderComposition := by
   rw [← sInf_range]
   exact sInf (by simpa)
+
+instance IsStableUnderComposition.functorCategory
+    (W : MorphismProperty C) {J : Type*} [Category* J]
+    [W.IsStableUnderComposition] :
+    (W.functorCategory J).IsStableUnderComposition where
+  comp_mem _ _ hf hg _ := W.comp_mem _ _ (hf _) (hg _)
 
 /-- A morphism property is `StableUnderInverse` if the inverse of a morphism satisfying
 the property still falls in the class. -/
@@ -263,6 +274,10 @@ instance iInf {ι : Type*} {W : ι → MorphismProperty C}
 instance naturalityProperty {F₁ F₂ : C ⥤ D} (app : ∀ X, F₁.obj X ⟶ F₂.obj X) :
     (naturalityProperty app).IsMultiplicative where
   id_mem _ := by simp
+
+instance functorCategory (W : MorphismProperty C) {J : Type*} [Category* J]
+    [W.IsMultiplicative] :
+    (W.functorCategory J).IsMultiplicative where
 
 end IsMultiplicative
 
@@ -422,6 +437,24 @@ instance : (⊤ : MorphismProperty C).HasOfPrecompProperty W where
   of_precomp _ _ _ _ := trivial
 
 instance : (⊤ : MorphismProperty C).HasTwoOutOfThreeProperty where
+
+section
+
+variable {J : Type*} [Category* J]
+
+instance (P : MorphismProperty C) [P.HasOfPostcompProperty W] :
+    (P.functorCategory J).HasOfPostcompProperty (W.functorCategory J) where
+  of_postcomp _ _ hg hfg j := of_postcomp _ _ _ (hg j) (hfg j)
+
+instance (P : MorphismProperty C) [P.HasOfPrecompProperty W] :
+    (P.functorCategory J).HasOfPrecompProperty (W.functorCategory J) where
+  of_precomp _ _ hf hfg j := of_precomp _ _ _ (hf j) (hfg j)
+
+instance [W.HasTwoOutOfThreeProperty] :
+    (W.functorCategory J).HasTwoOutOfThreeProperty where
+
+end
+
 
 variable (P Q : MorphismProperty C)
 

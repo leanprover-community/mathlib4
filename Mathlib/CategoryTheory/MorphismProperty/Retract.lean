@@ -68,6 +68,11 @@ instance (P₁ P₂ : MorphismProperty C)
     (P₁ ⊓ P₂).IsStableUnderRetracts where
   of_retract := fun h ⟨h₁, h₂⟩ ↦ ⟨of_retract h h₁, of_retract h h₂⟩
 
+instance (W : MorphismProperty C) {J : Type*} [Category* J]
+    [W.IsStableUnderRetracts] :
+    (W.functorCategory J).IsStableUnderRetracts where
+  of_retract r h j := W.of_retract (r.app j) (h j)
+
 /-- The class of morphisms that are retracts of morphisms
 belonging to `P : MorphismProperty C`. -/
 def retracts (P : MorphismProperty C) : MorphismProperty C :=

@@ -150,6 +150,34 @@ def mk' [CategoryWithFibrations C] [CategoryWithCofibrations C]
 
 end mk'
 
+variable {C} in
+lemma cofibrations_eq_of_wfs [ModelCategory C] (cof : MorphismProperty C)
+    [cof.IsWeakFactorizationSystem (trivialFibrations C)] :
+    cofibrations C = cof := by
+  rw [← (cofibrations C).llp_eq_of_wfs (trivialFibrations C),
+    cof.llp_eq_of_wfs (trivialFibrations C)]
+
+variable {C} in
+lemma trivialCofibrations_eq_of_wfs [ModelCategory C] (trivCof : MorphismProperty C)
+    [trivCof.IsWeakFactorizationSystem (fibrations C)] :
+    trivialCofibrations C = trivCof := by
+  rw [← (trivialCofibrations C).llp_eq_of_wfs (fibrations C),
+    trivCof.llp_eq_of_wfs (fibrations C)]
+
+variable {C} in
+lemma fibrations_eq_of_wfs [ModelCategory C] (fib : MorphismProperty C)
+    [(trivialCofibrations C).IsWeakFactorizationSystem fib] :
+    fibrations C = fib := by
+  rw [← (trivialCofibrations C).rlp_eq_of_wfs fib,
+    (trivialCofibrations C).rlp_eq_of_wfs (fibrations C)]
+
+variable {C} in
+lemma trivialFibrations_eq_of_wfs [ModelCategory C] (trivFib : MorphismProperty C)
+    [(cofibrations C).IsWeakFactorizationSystem trivFib] :
+    trivialFibrations C = trivFib := by
+  rw [← (cofibrations C).rlp_eq_of_wfs trivFib,
+    (cofibrations C).rlp_eq_of_wfs (trivialFibrations C)]
+
 end ModelCategory
 
 end HomotopicalAlgebra
