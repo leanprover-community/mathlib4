@@ -164,7 +164,7 @@ theorem mul_abs_sin_le_norm_circleMap_zero_sub (r θ : ℝ) (a : ℂ) :
     sq_nonneg (r - ‖a‖), mul_nonneg hr (norm_nonneg a)]
 
 @[simp]
-theorem circleMap_zero' (c : ℂ) (R : ℝ) : circleMap c R 0 = c + R := by
+theorem circleMap_apply_zero (c : ℂ) (R : ℝ) : circleMap c R 0 = c + R := by
   simp [circleMap]
 
 @[simp]
