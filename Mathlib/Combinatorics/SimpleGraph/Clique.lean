@@ -43,20 +43,20 @@ section Clique
 
 variable {s t : Set α}
 
-to_compl_for Adj := self.Adjᶜ
-to_compl_for SimpleGraph.symm := self.symm.compl
-to_compl_name_hint IsClique IsIndepSet
-to_compl_name_hint IsNClique IsNIndepSet
-to_compl_name_hint CliqueFree IndepSetFree
-to_compl_name_hint CliqueSet IndepSetSet
-to_compl_name_hint CliqueNum IndepNum
-to_compl_name_hint IsMaximalClique IsMaximalIndepSet
-to_compl_name_hint IsMaximumClique IsMaximumIndepSet
-to_compl_name_hint MaximumClique MaximumIndepSet
-to_compl_name_hint CliqueFinset IndepSetFinset
+to_dual_for Adj := self.Adjᶜ
+to_dual_for SimpleGraph.symm := self.symm.compl
+to_dual_name_hint IsClique IsIndepSet
+to_dual_name_hint IsNClique IsNIndepSet
+to_dual_name_hint CliqueFree IndepSetFree
+to_dual_name_hint CliqueSet IndepSetSet
+to_dual_name_hint CliqueNum IndepNum
+to_dual_name_hint IsMaximalClique IsMaximalIndepSet
+to_dual_name_hint IsMaximumClique IsMaximumIndepSet
+to_dual_name_hint MaximumClique MaximumIndepSet
+to_dual_name_hint CliqueFinset IndepSetFinset
 
 /-- A clique in a graph is a set of vertices that are pairwise adjacent. -/
-@[to_compl
+@[to_dual
 /-- An independent set in a graph is a set of vertices that are pairwise not adjacent. -/]
 abbrev IsClique (s : Set α) : Prop :=
   s.Pairwise G.Adj
@@ -64,14 +64,14 @@ abbrev IsClique (s : Set α) : Prop :=
 attribute [wikidata Q761631] IsClique
 attribute [wikidata Q1060343] IsIndepSet
 
-@[to_compl]
+@[to_dual]
 theorem isClique_iff : G.IsClique s ↔ s.Pairwise G.Adj :=
   Iff.rfl
 
 theorem isIndepSet_iff_pairwise_not : G.IsIndepSet s ↔ s.Pairwise (¬G.Adj · ·) :=
   .rfl
 
-@[to_compl]
+@[to_dual]
 lemma not_isClique_iff : ¬ G.IsClique s ↔ ∃ (v w : s), v ≠ w ∧ ¬ G.Adj v w := by
   aesop (add simp [isClique_iff, Set.Pairwise])
 
@@ -87,40 +87,40 @@ theorem induce_eq_top : G.induce s = ⊤ ↔ G.IsClique s := by
 theorem IsClique.top_isIndContained {s : Set α} (h : G.IsClique s) : completeGraph s ⊴ G :=
   induce_eq_top.mpr h ▸ Embedding.induce s |>.isIndContained
 
-@[to_compl]
+@[to_dual]
 theorem isClique_iff_isChain_adj : G.IsClique s ↔ IsChain G.Adj s := by
   simp [IsChain, G.symm.iff]
 
-@[to_compl none]
+@[to_dual none]
 instance [DecidableEq α] [DecidableRel G.Adj] {s : Finset α} : Decidable (G.IsClique s) :=
   decidable_of_iff' _ G.isClique_iff
 
 variable {G H} {a b : α}
 
-@[to_compl]
+@[to_dual]
 lemma isClique_empty : G.IsClique ∅ := by simp
 
-@[to_compl]
+@[to_dual]
 lemma isClique_singleton (a : α) : G.IsClique {a} := by simp
 
-@[to_compl]
+@[to_dual]
 theorem IsClique.of_subsingleton {G : SimpleGraph α} (hs : s.Subsingleton) : G.IsClique s :=
   hs.pairwise G.Adj
 
-@[to_compl]
+@[to_dual]
 lemma isClique_pair : G.IsClique {a, b} ↔ a ≠ b → G.Adj a b :=
   Set.pairwise_pair_of_symm
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 lemma isClique_insert : G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, a ≠ b → G.Adj a b :=
   Set.pairwise_insert_of_symm
 
-@[to_compl]
+@[to_dual]
 lemma isClique_insert_of_notMem (ha : a ∉ s) :
     G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, G.Adj a b :=
   Set.pairwise_insert_of_symm_of_notMem ha
 
-@[to_compl]
+@[to_dual]
 lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a b) :
     G.IsClique (insert a s) :=
   hs.insert_of_symm h
@@ -128,7 +128,7 @@ lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a 
 @[gcongr]
 theorem IsClique.mono (h : G ≤ H) : G.IsClique s → H.IsClique s := Set.Pairwise.mono' h
 
-@[to_compl (attr := gcongr)]
+@[to_dual (attr := gcongr)]
 theorem IsClique.subset (h : t ⊆ s) : G.IsClique s → G.IsClique t := Set.Pairwise.mono h
 
 variable (s) in
@@ -150,20 +150,20 @@ protected theorem IsClique.map (h : G.IsClique s) {f : α ↪ β} : (G.map f).Is
   rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hab
   exact ⟨hab, a, b, h ha hb <| ne_of_apply_ne _ hab, rfl, rfl⟩
 
-@[to_compl]
+@[to_dual]
 theorem IsClique.inter_left {s : Set α} (hs : G.IsClique s) (t : Set α) : G.IsClique <| s ∩ t :=
   Set.Pairwise.inter_left hs t
 
-@[to_compl]
+@[to_dual]
 theorem IsClique.inter_right {s : Set α} (hs : G.IsClique s) (t : Set α) : G.IsClique <| t ∩ s :=
   Set.Pairwise.inter_right hs t
 
-@[to_compl]
+@[to_dual]
 theorem isClique_sUnion {S : Set (Set α)} (hd : DirectedOn (· ⊆ ·) S) :
     G.IsClique (⋃₀ S) ↔ ∀ s ∈ S, G.IsClique s :=
   Set.pairwise_sUnion hd
 
-@[to_compl]
+@[to_dual]
 theorem isClique_iUnion {ι : Type*} {s : ι → Set α} (hd : Directed (· ⊆ ·) s) :
     G.IsClique (⋃ i, s i) ↔ ∀ i, G.IsClique (s i) :=
   Set.pairwise_iUnion hd
@@ -290,26 +290,26 @@ structure IsNIndepSet (n : ℕ) (s : Finset α) : Prop where
   card_eq : s.card = n
 
 /-- An `n`-clique in a graph is a set of `n` vertices which are pairwise connected. -/
-@[to_compl existing]
+@[to_dual existing]
 structure IsNClique (n : ℕ) (s : Finset α) : Prop where
   isClique : G.IsClique s
   card_eq : #s = n
 
-@[to_compl existing]
+@[to_dual existing]
 theorem isNClique_iff : G.IsNClique n s ↔ G.IsClique s ∧ #s = n :=
   ⟨fun h ↦ ⟨h.isClique, h.card_eq⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
-@[to_compl none]
+@[to_dual none]
 instance [DecidableEq α] [DecidableRel G.Adj] {n : ℕ} {s : Finset α} :
     Decidable (G.IsNClique n s) :=
   decidable_of_iff' _ G.isNClique_iff
 
 variable {G H} {a b c : α}
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 lemma isNClique_empty : G.IsNClique n ∅ ↔ n = 0 := by simp [isNClique_iff, eq_comm]
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 lemma isNClique_singleton : G.IsNClique n {a} ↔ n = 1 := by simp [isNClique_iff, eq_comm]
 
 theorem IsNClique.mono (h : G ≤ H) : G.IsNClique n s → H.IsNClique n s := by
@@ -337,11 +337,11 @@ theorem isNClique_bot_iff : (⊥ : SimpleGraph α).IsNClique n s ↔ n ≤ 1 ∧
   rintro rfl
   exact card_le_one.symm
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem isNClique_zero : G.IsNClique 0 s ↔ s = ∅ := by
   simp only [isNClique_iff, Finset.card_eq_zero, and_iff_right_iff_imp]; rintro rfl; simp
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem isNClique_one : G.IsNClique 1 s ↔ ∃ a, s = {a} := by
   simp only [isNClique_iff, card_eq_one, and_iff_right_iff_imp]; rintro ⟨a, rfl⟩; simp
 
@@ -356,7 +356,7 @@ protected theorem IsNClique.insert (hs : G.IsNClique n s) (h : ∀ b ∈ s, G.Ad
     exact hs.isClique.insert fun b hb _ => h _ hb
   · rw [card_insert_of_notMem fun ha => (h _ ha).ne rfl, hs.card_eq]
 
-@[to_compl]
+@[to_dual]
 lemma IsNClique.erase_of_mem (hs : G.IsNClique n s) (ha : a ∈ s) :
     G.IsNClique (n - 1) (s.erase a) where
   isClique := hs.isClique.subset <| by simp
@@ -431,13 +431,13 @@ section CliqueFree
 variable {m n : ℕ}
 
 /-- `G.CliqueFree n` means that `G` has no `n`-cliques. -/
-@[to_compl /-- `G.IndepSetFree n` means that `G` has no `n`-independent sets. -/]
+@[to_dual /-- `G.IndepSetFree n` means that `G` has no `n`-independent sets. -/]
 def CliqueFree (n : ℕ) : Prop :=
   ∀ t, ¬G.IsNClique n t
 
 variable {G H} {s : Finset α}
 
-@[to_compl]
+@[to_dual]
 theorem IsNClique.not_cliqueFree (hG : G.IsNClique n s) : ¬G.CliqueFree n :=
   fun h ↦ h _ hG
 
@@ -483,7 +483,7 @@ theorem IsContained.not_cliqueFree_card [Fintype α] (f : completeGraph α ⊑ G
   rw [not_cliqueFree_iff_top_isContained]
   exact (Iso.completeGraph <| equivFin α).isContained'.trans f
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 lemma not_cliqueFree_zero : ¬ G.CliqueFree 0 :=
   fun h ↦ h ∅ <| isNClique_empty.mpr rfl
 
@@ -493,7 +493,7 @@ theorem cliqueFree_bot (h : 2 ≤ n) : (⊥ : SimpleGraph α).CliqueFree n := by
   have := le_trans h (isNClique_bot_iff.1 ht).1
   contradiction
 
-@[to_compl (attr := gcongr)]
+@[to_dual (attr := gcongr)]
 theorem CliqueFree.mono (h : m ≤ n) : G.CliqueFree m → G.CliqueFree n := by
   intro hG s hs
   obtain ⟨t, hts, ht⟩ := exists_subset_card_eq (h.trans hs.card_eq.ge)
@@ -604,7 +604,7 @@ protected theorem CliqueFree.replaceVertex [DecidableEq α] (h : G.CliqueFree n)
     conv at hφ => enter [a, b]; rw [G.adj_replaceVertex_iff_of_ne _ (mt a) (mt b)]
     exact hφ
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 lemma cliqueFree_one : G.CliqueFree 1 ↔ IsEmpty α := by
   simp [CliqueFree, isEmpty_iff]
 
@@ -658,16 +658,16 @@ section CliqueFreeOn
 variable {s s₁ s₂ : Set α} {a : α} {m n : ℕ}
 
 /-- `G.CliqueFreeOn s n` means that `G` has no `n`-cliques contained in `s`. -/
-@[to_compl
+@[to_dual
 /-- `G.IndepSetFreeOn s n` means that `G` has no `n`-independent sets contained in `s`. -/]
 def CliqueFreeOn (G : SimpleGraph α) (s : Set α) (n : ℕ) : Prop :=
   ∀ ⦃t⦄, ↑t ⊆ s → ¬G.IsNClique n t
 
-@[to_compl]
+@[to_dual]
 theorem CliqueFreeOn.subset (hs : s₁ ⊆ s₂) (h₂ : G.CliqueFreeOn s₂ n) : G.CliqueFreeOn s₁ n :=
   fun _t hts => h₂ <| hts.trans hs
 
-@[to_compl]
+@[to_dual]
 theorem CliqueFreeOn.mono (hmn : m ≤ n) (hG : G.CliqueFreeOn s m) : G.CliqueFreeOn s n := by
   rintro t hts ht
   obtain ⟨u, hut, hu⟩ := exists_subset_card_eq (hmn.trans ht.card_eq.ge)
@@ -676,24 +676,24 @@ theorem CliqueFreeOn.mono (hmn : m ≤ n) (hG : G.CliqueFreeOn s m) : G.CliqueFr
 theorem CliqueFreeOn.anti (hGH : G ≤ H) (hH : H.CliqueFreeOn s n) : G.CliqueFreeOn s n :=
   fun _t hts ht => hH hts <| ht.mono hGH
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueFreeOn_empty : G.CliqueFreeOn ∅ n ↔ n ≠ 0 := by
   simp [CliqueFreeOn, Set.subset_empty_iff]
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueFreeOn_singleton : G.CliqueFreeOn {a} n ↔ 1 < n := by
   obtain - | - | n := n <;>
     simp [CliqueFreeOn, isNClique_iff, ← subset_singleton_iff', (Nat.succ_ne_zero _).symm]
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueFreeOn_univ : G.CliqueFreeOn Set.univ n ↔ G.CliqueFree n := by
   simp [CliqueFree, CliqueFreeOn]
 
-@[to_compl]
+@[to_dual]
 protected theorem CliqueFree.cliqueFreeOn (hG : G.CliqueFree n) : G.CliqueFreeOn s n :=
   fun _t _ ↦ hG _
 
-@[to_compl]
+@[to_dual]
 theorem cliqueFreeOn_of_card_lt {s : Finset α} (h : #s < n) : G.CliqueFreeOn s n :=
   fun _t hts ht => h.not_ge <| ht.card_eq.symm.trans_le <| card_mono hts
 
@@ -764,21 +764,21 @@ section CliqueSet
 variable {n : ℕ} {s : Finset α}
 
 /-- The `n`-cliques in a graph as a set. -/
-@[to_compl /-- The `n`-independent sets in a graph as a set. -/]
+@[to_dual /-- The `n`-independent sets in a graph as a set. -/]
 def cliqueSet (n : ℕ) : Set (Finset α) :=
   { s | G.IsNClique n s }
 
 variable {G H}
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem mem_cliqueSet_iff : s ∈ G.cliqueSet n ↔ G.IsNClique n s :=
   Iff.rfl
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueSet_eq_empty_iff : G.cliqueSet n = ∅ ↔ G.CliqueFree n := by
   simp_rw [CliqueFree, Set.eq_empty_iff_forall_notMem, mem_cliqueSet_iff]
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 protected alias ⟨_, CliqueFree.cliqueSet⟩ := cliqueSet_eq_empty_iff
 
 @[gcongr, mono]
@@ -788,10 +788,10 @@ theorem cliqueSet_mono (h : G ≤ H) : G.cliqueSet n ⊆ H.cliqueSet n :=
 theorem cliqueSet_mono' (h : G ≤ H) : G.cliqueSet ≤ H.cliqueSet :=
   fun _ ↦ cliqueSet_mono h
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueSet_zero (G : SimpleGraph α) : G.cliqueSet 0 = {∅} := Set.ext fun s => by simp
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueSet_one (G : SimpleGraph α) : G.cliqueSet 1 = Set.range singleton :=
   Set.ext fun s => by simp [eq_comm]
 
@@ -850,11 +850,11 @@ section CliqueNumber
 variable {α : Type*} {G : SimpleGraph α}
 
 /-- The maximum number of vertices in a clique of a graph `G`. -/
-@[to_compl /-- The maximal number of vertices of an independent set in a graph `G`. -/]
+@[to_dual /-- The maximal number of vertices of an independent set in a graph `G`. -/]
 noncomputable def cliqueNum (G : SimpleGraph α) : ℕ := sSup {n | ∃ s, G.IsNClique n s}
 
 -- TODO: generalize from `Finite α` to `Finite G.edgeSet`
-@[to_compl]
+@[to_dual]
 private lemma finite_cliqueNum_bddAbove [Finite α] : BddAbove {n | ∃ s, G.IsNClique n s} := by
   have := ofFinite α
   use card α
@@ -864,35 +864,35 @@ private lemma finite_cliqueNum_bddAbove [Finite α] : BddAbove {n | ∃ s, G.IsN
   exact Finset.card_le_card (Finset.subset_univ s)
 
 -- TODO: generalize from `Finite α` to `Finite G.edgeSet`
-@[to_compl]
+@[to_dual]
 lemma IsClique.card_le_cliqueNum [Finite α] {t : Finset α} (tc : G.IsClique t) : #t ≤ G.cliqueNum :=
   le_csSup G.finite_cliqueNum_bddAbove ⟨t, tc, rfl⟩
 
 -- TODO: generalize from `Finite α` to `Finite G.edgeSet`
 variable (G) in
-@[to_compl]
+@[to_dual]
 theorem cliqueNum_ne_zero_of_finite [Nonempty α] [Finite α] : G.cliqueNum ≠ 0 := by
   refine (Nat.not_succ_le_zero 0 <| le_of_le_of_eq ?_ ·)
   exact IsClique.card_le_cliqueNum (t := {Classical.arbitrary α}) <| by simp
 
-@[to_compl]
+@[to_dual]
 lemma exists_isNClique_cliqueNum : ∃ s, G.IsNClique G.cliqueNum s := by
   by_cases h : BddAbove {n | ∃ s, G.IsNClique n s}
   · exact Nat.sSup_mem ⟨0, by simp⟩ h
   · simp [cliqueNum, h]
 
 variable (G) in
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueNum_of_isEmpty [IsEmpty α] : G.cliqueNum = 0 :=
   Nat.le_zero.mp <| csSup_le' fun n ⟨s, h⟩ ↦ by simp [s.eq_empty_of_isEmpty, ← h.card_eq]
 
 variable (G) in
-@[to_compl]
+@[to_dual]
 theorem cliqueNum_le_natCard [Finite α] : G.cliqueNum ≤ Nat.card α :=
   csSup_le' fun _ ⟨s, h⟩ ↦ s.card_le_natCard |>.trans_eq' h.card_eq
 
 variable (G) in
-@[to_compl]
+@[to_dual]
 theorem cliqueNum_le_enatCard : G.cliqueNum ≤ ENat.card α := by
   cases finite_or_infinite α
   · grw [ENat.card_eq_coe_natCard, Nat.cast_le, cliqueNum_le_natCard]
@@ -946,23 +946,23 @@ structure IsMaximumIndepSet [Finite α] (G : SimpleGraph α) (s : Finset α) : P
 
 /-- A maximum clique in a graph `G` is a clique with the largest possible size. -/
 -- TODO: replace with `MaximalFor (G.IsClique ∘ (↑)) card s`
-@[to_compl existing]
+@[to_dual existing IsMaximumIndepSet]
 structure IsMaximumClique [Finite α] (G : SimpleGraph α) (s : Finset α) : Prop where
   isClique : G.IsClique s
   maximum : ∀ t : Finset α, G.IsClique t → #t ≤ #s
 
-@[to_compl existing]
+@[to_dual existing isMaximumIndepSet_iff]
 theorem isMaximumClique_iff [Finite α] {s : Finset α} :
     G.IsMaximumClique s ↔ G.IsClique s ∧ ∀ t : Finset α, G.IsClique t → #t ≤ #s :=
   ⟨fun h ↦ ⟨h.isClique, h.maximum⟩, fun h ↦ ⟨h.1, h.2⟩⟩
 
 /-- A maximal clique in a graph `G` is a clique that cannot be extended by adding more vertices. -/
-@[to_compl]
+@[to_dual isMaximalIndepSet_iff]
 theorem isMaximalClique_iff {s : Set α} :
     Maximal G.IsClique s ↔ G.IsClique s ∧ ∀ t : Set α, G.IsClique t → s ⊆ t → t ⊆ s :=
   Iff.rfl
 
-@[to_compl]
+@[to_dual IsMaximumIndepSet.isMaximalIndepSet]
 lemma IsMaximumClique.isMaximalClique [Finite α] (s : Finset α) (M : G.IsMaximumClique s) :
     Maximal G.IsClique s :=
   ⟨ M.isClique,
@@ -975,14 +975,14 @@ lemma IsMaximumClique.isMaximalClique [Finite α] (s : Finset α) (M : G.IsMaxim
         card_lt_card (ssubset_of_ne_of_subset ne (Set.subset_toFinset.mpr hsub))
       exact lt_irrefl _ (lt_of_lt_of_le hlt hle) ⟩
 
-@[to_compl]
+@[to_dual maximumIndepSet_card_eq_indepNum]
 lemma maximumClique_card_eq_cliqueNum [Finite α] (s : Finset α) (sm : G.IsMaximumClique s) :
     #s = G.cliqueNum := by
   obtain ⟨sc, sm⟩ := sm
   obtain ⟨t, tc, tcard⟩ := G.exists_isNClique_cliqueNum
   exact eq_of_le_of_not_lt sc.card_le_cliqueNum (by simp [← tcard, sm t tc])
 
-@[to_compl]
+@[to_dual maximumIndepSet_exists]
 lemma maximumClique_exists [Finite α] : ∃ (s : Finset α), G.IsMaximumClique s := by
   obtain ⟨s, snc⟩ := G.exists_isNClique_cliqueNum
   exact ⟨s, ⟨snc.isClique, fun t ht => snc.card_eq.symm ▸ ht.card_le_cliqueNum⟩⟩
@@ -1002,28 +1002,28 @@ section CliqueFinset
 variable [Fintype α] [DecidableEq α] [DecidableRel G.Adj] {n : ℕ} {s : Finset α}
 
 /-- The `n`-cliques in a graph as a finset. -/
-@[to_compl /-- The `n`-independent sets in a graph as a finset. -/]
+@[to_dual /-- The `n`-independent sets in a graph as a finset. -/]
 def cliqueFinset (n : ℕ) : Finset (Finset α) := {s | G.IsNClique n s}
 
 variable {G} in
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem mem_cliqueFinset_iff : s ∈ G.cliqueFinset n ↔ G.IsNClique n s :=
   mem_filter.trans <| and_iff_right <| mem_univ _
 
-@[to_compl (attr := simp, norm_cast)]
+@[to_dual (attr := simp, norm_cast)]
 theorem coe_cliqueFinset (n : ℕ) : (G.cliqueFinset n : Set (Finset α)) = G.cliqueSet n :=
   Set.ext fun _ ↦ mem_cliqueFinset_iff
 
 variable {G}
 
-@[to_compl (attr := simp)]
+@[to_dual (attr := simp)]
 theorem cliqueFinset_eq_empty_iff : G.cliqueFinset n = ∅ ↔ G.CliqueFree n := by
   simp_rw [CliqueFree, eq_empty_iff_forall_notMem, mem_cliqueFinset_iff]
 
-@[to_compl]
+@[to_dual]
 protected alias ⟨_, CliqueFree.cliqueFinset⟩ := cliqueFinset_eq_empty_iff
 
-@[to_compl]
+@[to_dual]
 theorem card_cliqueFinset_le : #(G.cliqueFinset n) ≤ (card α).choose n := by
   rw [← card_univ, ← card_powersetCard]
   refine card_mono fun s => ?_
