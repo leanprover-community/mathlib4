@@ -112,6 +112,18 @@ instance : CompactSpace Circle := inferInstanceAs <| CompactSpace (sphere _ _)
 instance : IsTopologicalGroup Circle := inferInstanceAs <| IsTopologicalGroup (sphere _ _)
 instance instUniformSpace : UniformSpace Circle := inferInstanceAs <| UniformSpace (sphere _ _)
 
+lemma continuous_toUnits : Continuous toUnits :=
+  Units.isEmbedding_val₀.continuous_iff.mpr continuous_subtypeVal
+
+theorem le_range_toUnits_of_isCompact {H : Subgroup ℂˣ} (hH : IsCompact (H : Set ℂˣ)) :
+    H ≤ toUnits.range :=
+  fun z hz ↦ ⟨⟨z, mem_sphere_zero_iff_norm.mpr (norm_eq_one_of_isCompact_of_mem hH hz)⟩,
+    Units.ext rfl⟩
+
+theorem isGreatest_range_toUnits :
+    IsGreatest {H : Subgroup ℂˣ | IsCompact (H : Set ℂˣ)} toUnits.range :=
+  ⟨isCompact_range continuous_toUnits, fun _ ↦ le_range_toUnits_of_isCompact⟩
+
 /-- If `z` is a nonzero complex number, then `conj z / z` belongs to the unit circle. -/
 @[simps]
 def ofConjDivSelf (z : ℂ) (hz : z ≠ 0) : Circle where
