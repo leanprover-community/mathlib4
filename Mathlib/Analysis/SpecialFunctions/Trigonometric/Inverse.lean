@@ -478,7 +478,7 @@ end Real
 open Real
 
 /-!
-### Convenience dot notation lemmas
+## Convenience dot notation lemmas
 -/
 
 namespace Filter.Tendsto

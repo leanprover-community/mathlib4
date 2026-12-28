@@ -14,7 +14,8 @@ public import Mathlib.Order.GaloisConnection.Defs
 /-!
 # Nonnegative rationals
 
-This file defines the nonnegative rationals as a subtype of `Rat` and provides its basic algebraic
+This file provides the basic API of the nonnegative rationals `ℚ≥0`. `NNRat` is defined in
+`Mathlib/Data/Rat/Init.lean` as an abbreviation for `Nonneg ℚ`, from which it inherits its algebraic
 order structure.
 
 Note that `NNRat` is not declared as a `Semifield` here. See `Mathlib/Algebra/Field/Rat.lean` for
@@ -32,7 +33,7 @@ of `x` with `↑x`. This tactic also works for a function `f : α → ℚ` with 
 ## Huge warning
 
 Whenever you state a lemma about the coercion `ℚ≥0 → ℚ`, check that Lean inserts `NNRat.cast`, not
-`Subtype.val`. Else your lemma will never apply.
+`Nonneg.val`. Else your lemma will never apply.
 -/
 
 @[expose] public section
@@ -56,53 +57,31 @@ instance Rat.instPosMulMono : PosMulMono ℚ where
   mul_le_mul_of_nonneg_left r hr p q hpq := by
     simpa [mul_sub, sub_nonneg] using Rat.mul_nonneg hr (sub_nonneg.2 hpq)
 
-deriving instance CommSemiring for NNRat
-
-deriving instance AddCancelCommMonoid for NNRat
-
-deriving instance LinearOrder for NNRat
-
-deriving instance Sub for NNRat
-
-deriving instance Inhabited for NNRat
-
 namespace NNRat
 
 variable {p q : ℚ≥0}
 
-instance instNontrivial : Nontrivial ℚ≥0 where exists_pair_ne := ⟨1, 0, by decide⟩
-instance instOrderBot : OrderBot ℚ≥0 where
-  bot := 0
-  bot_le q := q.property
-
 @[simp] lemma val_eq_cast (q : ℚ≥0) : q.val = q := rfl
-
-instance instCharZero : CharZero ℚ≥0 where
-  cast_injective a b hab := by simpa using! congr(num $hab)
-
-instance canLift : CanLift ℚ ℚ≥0 (↑) fun q ↦ 0 ≤ q where
-  prf q hq := ⟨⟨q, hq⟩, rfl⟩
 
 @[ext]
 theorem ext : (p : ℚ) = (q : ℚ) → p = q :=
-  Subtype.ext
+  Nonneg.ext
 
 protected theorem coe_injective : Injective ((↑) : ℚ≥0 → ℚ) :=
-  Subtype.coe_injective
+  Nonneg.val_injective
 
 -- See note [specialised high priority simp lemma]
 @[simp high, norm_cast]
 theorem coe_inj : (p : ℚ) = q ↔ p = q :=
-  Subtype.coe_inj
+  Nonneg.val_inj
 
 theorem ne_iff {x y : ℚ≥0} : (x : ℚ) ≠ (y : ℚ) ↔ x ≠ y :=
   NNRat.coe_inj.not
 
--- TODO: We have to write `NNRat.cast` explicitly, else the statement picks up `Subtype.val` instead
-@[simp, norm_cast] lemma coe_mk (q : ℚ) (hq) : NNRat.cast ⟨q, hq⟩ = q := rfl
+@[simp, norm_cast] lemma coe_mk (q : ℚ) (hq) : (⟨q, hq⟩ : ℚ≥0) = q := rfl
 
-lemma «forall» {p : ℚ≥0 → Prop} : (∀ q, p q) ↔ ∀ q hq, p ⟨q, hq⟩ := Subtype.forall
-lemma «exists» {p : ℚ≥0 → Prop} : (∃ q, p q) ↔ ∃ q hq, p ⟨q, hq⟩ := Subtype.exists
+@[deprecated (since := "2026-12-12")] alias «forall» := Nonneg.forall
+@[deprecated (since := "2026-12-12")] alias «exists» := Nonneg.exists
 
 /-- Reinterpret a rational number `q` as a non-negative rational number. Returns `0` if `q ≤ 0`. -/
 def _root_.Rat.toNNRat (q : ℚ) : ℚ≥0 :=
@@ -118,7 +97,7 @@ open Rat (toNNRat)
 
 @[simp]
 theorem coe_nonneg (q : ℚ≥0) : (0 : ℚ) ≤ q :=
-  q.property
+  q.val_nonneg
 
 @[simp, norm_cast] lemma coe_zero : ((0 : ℚ≥0) : ℚ) = 0 := rfl
 @[simp] lemma num_zero : num 0 = 0 := rfl
@@ -154,8 +133,7 @@ theorem coe_eq_zero : (q : ℚ) = 0 ↔ q = 0 := by norm_cast
 theorem coe_ne_zero : (q : ℚ) ≠ 0 ↔ q ≠ 0 :=
   coe_eq_zero.not
 
-@[simp]
-theorem mk_zero : (⟨0, le_rfl⟩ : ℚ≥0) = 0 := rfl
+@[deprecated (since := "2026-12-12")] alias mk_zero := Nonneg.mk_zero
 
 @[norm_cast]
 theorem coe_le_coe : (p : ℚ) ≤ q ↔ p ≤ q :=
@@ -177,7 +155,7 @@ theorem toNNRat_mono : Monotone toNNRat :=
 
 @[simp]
 theorem toNNRat_coe (q : ℚ≥0) : toNNRat q = q :=
-  ext <| max_eq_left q.property
+  ext <| max_eq_left q.val_nonneg
 
 @[simp]
 theorem toNNRat_natCast (n : ℕ) : toNNRat n = n :=
@@ -199,8 +177,7 @@ def coeHom : ℚ≥0 →+* ℚ where
 
 @[simp, norm_cast] lemma coe_natCast (n : ℕ) : (↑(↑n : ℚ≥0) : ℚ) = n := rfl
 
-theorem mk_natCast (n : ℕ) : @Eq ℚ≥0 (⟨(n : ℚ), Nat.cast_nonneg' n⟩ : ℚ≥0) n :=
-  rfl
+@[deprecated (since := "2026-12-12")] alias mk_natCast := Nonneg.mk_natCast
 
 @[simp]
 theorem coe_coeHom : ⇑coeHom = ((↑) : ℚ≥0 → ℚ) :=
@@ -219,7 +196,7 @@ theorem bddAbove_coe {s : Set ℚ≥0} : BddAbove ((↑) '' s : Set ℚ) ↔ Bdd
     fun ⟨b, hb⟩ ↦ ⟨b, fun _ ⟨_, hx, Eq⟩ ↦ Eq ▸ hb hx⟩⟩
 
 theorem bddBelow_coe (s : Set ℚ≥0) : BddBelow (((↑) : ℚ≥0 → ℚ) '' s) :=
-  ⟨0, fun _ ⟨q, _, h⟩ ↦ h ▸ q.property⟩
+  ⟨0, fun _ ⟨q, _, h⟩ ↦ h ▸ q.val_nonneg⟩
 
 @[norm_cast]
 theorem coe_max (x y : ℚ≥0) : ((max x y : ℚ≥0) : ℚ) = max (x : ℚ) (y : ℚ) :=
@@ -234,12 +211,9 @@ theorem sub_def (p q : ℚ≥0) : p - q = toNNRat (p - q) :=
 
 @[simp]
 theorem abs_coe (q : ℚ≥0) : |(q : ℚ)| = q :=
-  abs_of_nonneg q.property
+  abs_of_nonneg q.val_nonneg
 
--- See note [specialised high priority simp lemma]
-@[simp high]
-theorem nonpos_iff_eq_zero (q : ℚ≥0) : q ≤ 0 ↔ q = 0 :=
-  ⟨fun h => le_antisymm h q.property, fun h => h.symm ▸ q.property⟩
+@[deprecated (since := "2026-12-12")] alias nonpos_iff_eq_zero := Nonneg.nonpos_iff_eq_zero
 
 end NNRat
 
@@ -255,7 +229,6 @@ theorem toNNRat_zero : toNNRat 0 = 0 := rfl
 @[simp]
 theorem toNNRat_one : toNNRat 1 = 1 := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toNNRat_pos : 0 < toNNRat q ↔ 0 < q := by simp [toNNRat, ← coe_lt_coe]
 
@@ -265,15 +238,13 @@ theorem toNNRat_eq_zero : toNNRat q = 0 ↔ q ≤ 0 := by
 
 alias ⟨_, toNNRat_of_nonpos⟩ := toNNRat_eq_zero
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toNNRat_le_toNNRat_iff (hp : 0 ≤ p) : toNNRat q ≤ toNNRat p ↔ q ≤ p := by
-  simp [← coe_le_coe, toNNRat, hp]
+  simp [toNNRat, hp]
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toNNRat_lt_toNNRat_iff' : toNNRat q < toNNRat p ↔ q < p ∧ 0 < p := by
-  simp [← coe_lt_coe, toNNRat]
+  simp [toNNRat]
 
 theorem toNNRat_lt_toNNRat_iff (h : 0 < p) : toNNRat q < toNNRat p ↔ q < p :=
   toNNRat_lt_toNNRat_iff'.trans (and_iff_left h)
@@ -281,7 +252,6 @@ theorem toNNRat_lt_toNNRat_iff (h : 0 < p) : toNNRat q < toNNRat p ↔ q < p :=
 theorem toNNRat_lt_toNNRat_iff_of_nonneg (hq : 0 ≤ q) : toNNRat q < toNNRat p ↔ q < p :=
   toNNRat_lt_toNNRat_iff'.trans ⟨And.left, fun h ↦ ⟨h, hq.trans_lt h⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toNNRat_add (hq : 0 ≤ q) (hp : 0 ≤ p) : toNNRat (q + p) = toNNRat q + toNNRat p :=
   NNRat.ext <| by simp [toNNRat, hq, hp, add_nonneg]
@@ -305,7 +275,6 @@ theorem toNNRat_lt_iff_lt_coe {p : ℚ≥0} (hq : 0 ≤ q) : toNNRat q < p ↔ q
 theorem lt_toNNRat_iff_coe_lt {q : ℚ≥0} : q < toNNRat p ↔ ↑q < p :=
   NNRat.gi.gc.lt_iff_lt
 
-set_option backward.isDefEq.respectTransparency false in
 theorem toNNRat_mul (hp : 0 ≤ p) : toNNRat (p * q) = toNNRat p * toNNRat q := by
   rcases le_total 0 q with hq | hq
   · ext; simp [toNNRat, hp, hq, mul_nonneg]
@@ -329,7 +298,7 @@ namespace NNRat
 variable {p q : ℚ≥0}
 
 @[norm_cast] lemma num_coe (q : ℚ≥0) : (q : ℚ).num = q.num := by
-  simp only [num, Int.natCast_natAbs, Rat.num_nonneg, coe_nonneg, abs_of_nonneg]
+  simp [num, Int.natCast_natAbs, abs_of_nonneg]
 
 theorem natAbs_num_coe : (q : ℚ).num.natAbs = q.num := rfl
 
@@ -337,7 +306,7 @@ theorem natAbs_num_coe : (q : ℚ).num.natAbs = q.num := rfl
 
 @[simp] lemma num_ne_zero : q.num ≠ 0 ↔ q ≠ 0 := by simp [num]
 @[simp] lemma num_pos : 0 < q.num ↔ 0 < q := by
-  simpa [num, -nonpos_iff_eq_zero] using nonpos_iff_eq_zero _ |>.not.symm
+  simpa [num, -Nonneg.nonpos_iff_eq_zero] using Nonneg.nonpos_iff_eq_zero q |>.not.symm
 @[simp] lemma den_pos (q : ℚ≥0) : 0 < q.den := Rat.den_pos _
 @[simp] lemma den_ne_zero (q : ℚ≥0) : q.den ≠ 0 := Rat.den_ne_zero _
 
@@ -377,7 +346,6 @@ lemma mk_divInt (n d : ℕ) :
 lemma divNat_inj (h₁ : d₁ ≠ 0) (h₂ : d₂ ≠ 0) : divNat n₁ d₁ = divNat n₂ d₂ ↔ n₁ * d₂ = n₂ * d₁ := by
   rw [← coe_inj]; simp [Rat.mkRat_eq_iff, h₁, h₂]; norm_cast
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma divNat_zero (n : ℕ) : divNat n 0 = 0 := by simp [divNat]
 
 @[simp] lemma num_divNat_den (q : ℚ≥0) : divNat q.num q.den = q :=

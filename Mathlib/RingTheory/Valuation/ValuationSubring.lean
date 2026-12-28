@@ -378,15 +378,15 @@ theorem idealOfLE_le_of_le (R S : ValuationSubring K) (hR : A ≤ R) (hS : A ≤
 
 /-- The equivalence between coarsenings of a valuation ring and its prime ideals. -/
 @[simps apply]
-def primeSpectrumEquiv : PrimeSpectrum A ≃ {S // A ≤ S} where
+def primeSpectrumEquiv : PrimeSpectrum A ≃ Set.Ici A where
   toFun P := ⟨ofPrime A P.asIdeal, le_ofPrime _ _⟩
-  invFun S := ⟨idealOfLE _ S S.property, inferInstance⟩
+  invFun S := ⟨idealOfLE _ S (Set.mem_Ici.1 S.property), inferInstance⟩
   left_inv P := by ext1; simp
   right_inv S := by ext1; simp
 
 /-- An ordered variant of `primeSpectrumEquiv`. -/
 @[simps!]
-def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
+def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o Set.Ici A :=
   { OrderDual.ofDual.trans (primeSpectrumEquiv A) with
     map_rel_iff' {a b} :=
       ⟨a.rec <| fun a => b.rec <| fun b => fun h => by
@@ -394,13 +394,13 @@ def primeSpectrumOrderEquiv : (PrimeSpectrum A)ᵒᵈ ≃o {S // A ≤ S} :=
           (le_ofPrime A (PrimeSpectrum.asIdeal _)) h,
       fun h => by apply ofPrime_le_of_le; exact h⟩ }
 
-instance le_total_ideal : @Std.Total {S // A ≤ S} (· ≤ ·) := by
+instance le_total_ideal : @Std.Total (Set.Ici A) (· ≤ ·) := by
   classical
   let _ : @Std.Total (PrimeSpectrum A) (· ≤ ·) := ⟨fun ⟨x, _⟩ ⟨y, _⟩ => le_total x y⟩
   exact (primeSpectrumOrderEquiv A).symm.toRelEmbedding.total
 
 open scoped Classical in
-instance linearOrderOverring : LinearOrder {S // A ≤ S} where
+instance linearOrderOverring : LinearOrder (Set.Ici A) where
   le_total := (le_total_ideal A).total
   max_def a b := congr($sup_eq_maxDefault a b)
   toDecidableLE := _
@@ -414,7 +414,7 @@ theorem eq_self_or_eq_top_of_le (hle : A ≤ B) : A = B ∨ B = ⊤ := by
   obtain h | h := IsLocalRing.Ring.KrullDimLE.eq_bot_or_eq_top (A.primeSpectrumEquiv.symm ⟨B, hle⟩)
   all_goals
     replace h := congr(primeSpectrumEquiv A $h)
-    simp_all
+    simp_all [Subtype.ext_iff]
 
 theorem eq_of_le_of_ne_top (hle : A ≤ B) (hTop : B ≠ ⊤) : A = B := by
   obtain h | h := eq_self_or_eq_top_of_le hle <;> simp_all
@@ -469,8 +469,11 @@ theorem isNontrivial_valuation_valuationSubring_iff :
     v.valuationSubring.valuation.IsNontrivial ↔ v.IsNontrivial :=
   (isEquiv_valuation_valuationSubring v).isNontrivial_iff.symm
 
-lemma valuationSubring.integers : v.Integers v.valuationSubring :=
-  Valuation.integer.integers _
+lemma valuationSubring.isIntegers : v.IsIntegers v.valuationSubring :=
+  Valuation.integer.isIntegers _
+
+@[deprecated (since := "2026-12-17")]
+alias valuationSubring.integers := valuationSubring.isIntegers
 
 @[simp]
 theorem valuationSubring_eq_top_iff : v.valuationSubring = ⊤ ↔ ¬ v.IsNontrivial := by
@@ -521,9 +524,9 @@ theorem unitGroup_le_unitGroup {A B : ValuationSubring K} : A.unitGroup ≤ B.un
   constructor
   · intro h x hx
     rw [← A.valuation_le_one_iff x, le_iff_lt_or_eq] at hx
-    by_cases h_1 : x = 0; · simp only [h_1, zero_mem]
+    by_cases h_1 : x = 0; · simp [h_1]
     by_cases h_2 : 1 + x = 0
-    · simp only [← add_eq_zero_iff_neg_eq.1 h_2, neg_mem _ _ (one_mem _)]
+    · simp [← add_eq_zero_iff_neg_eq.1 h_2, neg_mem _ _ (one_mem _)]
     rcases hx with hx | hx
     · have := h (show Units.mk0 _ h_2 ∈ A.unitGroup from A.valuation.map_one_add_of_lt hx)
       simpa using
@@ -578,7 +581,7 @@ theorem inv_mem_nonunits_iff {x : K} : x⁻¹ ∈ A.nonunits ↔ x = 0 ∨ x ∉
 theorem nonunits_le_nonunits {A B : ValuationSubring K} : B.nonunits ≤ A.nonunits ↔ A ≤ B := by
   constructor
   · intro h x hx
-    by_cases h_1 : x = 0; · simp only [h_1, zero_mem]
+    by_cases h_1 : x = 0; · simp [h_1]
     rw [← valuation_le_one_iff, ← not_lt, Valuation.one_lt_val_iff _ h_1] at hx ⊢
     by_contra h_2; exact hx (h h_2)
   · intro h x hx
@@ -667,7 +670,7 @@ theorem principalUnitGroup_le_principalUnitGroup {A B : ValuationSubring K} :
     B.principalUnitGroup ≤ A.principalUnitGroup ↔ A ≤ B := by
   constructor
   · intro h x hx
-    by_cases h_1 : x = 0; · simp only [h_1, zero_mem]
+    by_cases h_1 : x = 0; · simp [h_1]
     by_cases h_2 : x⁻¹ + 1 = 0
     · rw [add_eq_zero_iff_eq_neg, inv_eq_iff_eq_inv, inv_neg, inv_one] at h_2
       simpa only [h_2] using B.neg_mem _ B.one_mem

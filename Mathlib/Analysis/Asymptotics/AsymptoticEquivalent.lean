@@ -65,14 +65,14 @@ open scoped Topology
 
 section NormedAddCommGroup
 
-variable {α β : Type*} [NormedAddCommGroup β]
+variable {α E : Type*} [NormedAddCommGroup E]
 
-variable {u v w : α → β} {l : Filter α}
+variable {u v w : α → E} {l : Filter α}
 
 /-- Two functions `u` and `v` are said to be asymptotically equivalent along a filter `l`
   (denoted as `u ~[l] v` in the `Asymptotics` namespace)
   when `u x - v x = o(v x)` as `x` converges along `l`. -/
-@[expose] def IsEquivalent (l : Filter α) (u v : α → β) :=
+@[expose] def IsEquivalent (l : Filter α) (u v : α → E) :=
   (u - v) =o[l] v
 
 @[inherit_doc] scoped notation:50 u " ~[" l:50 "] " v:50 => Asymptotics.IsEquivalent l u v
@@ -102,15 +102,15 @@ theorem IsEquivalent.symm (h : u ~[l] v) : v ~[l] u :=
   (h.isLittleO.trans_isBigO h.isBigO_symm).symm
 
 @[trans]
-theorem IsEquivalent.trans {l : Filter α} {u v w : α → β} (huv : u ~[l] v) (hvw : v ~[l] w) :
+theorem IsEquivalent.trans {l : Filter α} {u v w : α → E} (huv : u ~[l] v) (hvw : v ~[l] w) :
     u ~[l] w :=
   (huv.isLittleO.trans_isBigO hvw.isBigO).triangle hvw.isLittleO
 
-theorem IsEquivalent.congr_left {u v w : α → β} {l : Filter α} (huv : u ~[l] v) (huw : u =ᶠ[l] w) :
+theorem IsEquivalent.congr_left {u v w : α → E} {l : Filter α} (huv : u ~[l] v) (huw : u =ᶠ[l] w) :
     w ~[l] v :=
   huv.congr' (huw.sub (EventuallyEq.refl _ _)) (EventuallyEq.refl _ _)
 
-theorem IsEquivalent.congr_right {u v w : α → β} {l : Filter α} (huv : u ~[l] v) (hvw : v =ᶠ[l] w) :
+theorem IsEquivalent.congr_right {u v w : α → E} {l : Filter α} (huv : u ~[l] v) (hvw : v =ᶠ[l] w) :
     u ~[l] w :=
   (huv.symm.congr_left hvw).symm
 
@@ -118,12 +118,12 @@ theorem isEquivalent_zero_iff_eventually_zero : u ~[l] 0 ↔ u =ᶠ[l] 0 := by
   rw [IsEquivalent, sub_zero]
   exact isLittleO_zero_right_iff
 
-theorem isEquivalent_zero_iff_isBigO_zero : u ~[l] 0 ↔ u =O[l] (0 : α → β) := by
+theorem isEquivalent_zero_iff_isBigO_zero : u ~[l] 0 ↔ u =O[l] (0 : α → E) := by
   refine ⟨IsEquivalent.isBigO, fun h ↦ ?_⟩
   rw [isEquivalent_zero_iff_eventually_zero, eventuallyEq_iff_exists_mem]
   exact ⟨{ x : α | u x = 0 }, isBigO_zero_right_iff.mp h, fun x hx ↦ hx⟩
 
-theorem isEquivalent_const_iff_tendsto {c : β} (h : c ≠ 0) :
+theorem isEquivalent_const_iff_tendsto {c : E} (h : c ≠ 0) :
     u ~[l] const _ c ↔ Tendsto u l (𝓝 c) := by
   simp +unfoldPartialApp only [IsEquivalent, const, isLittleO_const_iff h]
   constructor <;> intro h
@@ -133,12 +133,12 @@ theorem isEquivalent_const_iff_tendsto {c : β} (h : c ≠ 0) :
   · have := h.sub (tendsto_const_nhds (x := c))
     rwa [sub_self] at this
 
-theorem IsEquivalent.tendsto_const {c : β} (hu : u ~[l] const _ c) : Tendsto u l (𝓝 c) := by
+theorem IsEquivalent.tendsto_const {c : E} (hu : u ~[l] const _ c) : Tendsto u l (𝓝 c) := by
   rcases em <| c = 0 with rfl | h
   · exact (tendsto_congr' <| isEquivalent_zero_iff_eventually_zero.mp hu).mpr tendsto_const_nhds
   · exact (isEquivalent_const_iff_tendsto h).mp hu
 
-theorem IsEquivalent.tendsto_nhds {c : β} (huv : u ~[l] v) (hu : Tendsto u l (𝓝 c)) :
+theorem IsEquivalent.tendsto_nhds {c : E} (huv : u ~[l] v) (hu : Tendsto u l (𝓝 c)) :
     Tendsto v l (𝓝 c) := by
   by_cases h : c = 0
   · subst c
@@ -147,7 +147,7 @@ theorem IsEquivalent.tendsto_nhds {c : β} (huv : u ~[l] v) (hu : Tendsto u l (�
   · rw [← isEquivalent_const_iff_tendsto h] at hu ⊢
     exact huv.symm.trans hu
 
-theorem IsEquivalent.tendsto_nhds_iff {c : β} (huv : u ~[l] v) :
+theorem IsEquivalent.tendsto_nhds_iff {c : E} (huv : u ~[l] v) :
     Tendsto u l (𝓝 c) ↔ Tendsto v l (𝓝 c) :=
   ⟨huv.tendsto_nhds, huv.symm.tendsto_nhds⟩
 
@@ -160,12 +160,12 @@ theorem IsEquivalent.sub_isLittleO (huv : u ~[l] v) (hwv : w =o[l] v) : u - w ~[
 theorem IsLittleO.add_isEquivalent (hu : u =o[l] w) (hv : v ~[l] w) : u + v ~[l] w :=
   add_comm v u ▸ hv.add_isLittleO hu
 
-theorem IsEquivalent.add_const_of_norm_tendsto_atTop {c : β}
+theorem IsEquivalent.add_const_of_norm_tendsto_atTop {c : E}
     (huv : u ~[l] v) (hv : Tendsto (norm ∘ v) l atTop) :
     (u · + c) ~[l] v :=
   huv.add_isLittleO <| isLittleO_const_left.mpr (Or.inr hv)
 
-theorem IsEquivalent.const_add_of_norm_tendsto_atTop {c : β}
+theorem IsEquivalent.const_add_of_norm_tendsto_atTop {c : E}
     (huv : u ~[l] v) (hv : Tendsto (norm ∘ v) l atTop) :
     (c + u ·) ~[l] v :=
   (isLittleO_const_left.mpr (Or.inr hv)).add_isEquivalent huv

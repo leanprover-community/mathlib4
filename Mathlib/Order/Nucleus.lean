@@ -19,8 +19,8 @@ A nucleus is an endomorphism of a frame which corresponds to a sublocale.
 
 ## References
 
-https://ncatlab.org/nlab/show/sublocale
-https://ncatlab.org/nlab/show/nucleus
+{url}`https://ncatlab.org/nlab/show/sublocale`
+{url}`https://ncatlab.org/nlab/show/nucleus`
 -/
 
 @[expose] public section
@@ -65,7 +65,7 @@ instance : FunLike (Nucleus X) X X where
   coe x := x.toFun
   coe_injective f g h := by obtain ⟨⟨_, _⟩, _⟩ := f; congr!
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Simps.apply (n : Nucleus X) : X → X := n
 
 lemma toFun_eq_coe (n : Nucleus X) : n.toFun = n := rfl

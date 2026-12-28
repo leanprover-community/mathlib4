@@ -43,8 +43,8 @@ distributive lattice.
 
 ## References
 
-* [Wikipedia, *Complete Heyting algebra*](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
-* [Francis Borceux, *Handbook of Categorical Algebra III*][borceux-vol3]
+* [Wikipedia, _Complete Heyting algebra_](https://en.wikipedia.org/wiki/Complete_Heyting_algebra)
+* {cite "borceux-vol3"}[F. Borceux, _Handbook of Categorical Algebra III_]
 -/
 
 @[expose] public section
@@ -668,7 +668,7 @@ end CompleteBooleanAlgebra
 A complete atomic Boolean algebra is a complete Boolean algebra
 that is also completely distributive.
 
-We take iSup_iInf_eq as the definition here,
+We take `iSup_iInf_eq` as the definition here,
 and prove later on that this implies atomicity.
 -/
 -- We do not directly extend `CompletelyDistribLattice` to avoid having the `hnot` field

@@ -31,16 +31,16 @@ subgroup `G` of `G`, and `⊥` denotes the trivial subgroup `{1}`.
     equivalently if its lower central series reaches `⊥`.
 * `Group.nilpotencyClass` : the length of the upper central series of a nilpotent group.
 * `IsAscendingCentralSeries (H : ℕ → Subgroup G) : Prop` : Note that in the literature
-    a "central series" for a group is usually defined to be a *finite* sequence of normal subgroups
+    a "central series" for a group is usually defined to be a _finite_ sequence of normal subgroups
     `H 0`, `H 1`, ..., starting at `⊤`, finishing at `⊥`, and with each `H n / H (n + 1)`
     central in `G / H (n + 1)`. In this formalisation it is convenient to have a weaker predicate
     on an infinite sequence of subgroups `H n` of `G`: we say a sequence is an
-    *ascending central series* if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
+    _ascending central series_ if `H 0 = ⊥` and `⁅H (n + 1), ⊤⁆ ⊆ H n` for all `n`, with no
     requirement that the series reaches `⊤` or that the `H i` are normal.
 
 ## Main theorems
 
-`G` is *defined* to be nilpotent if the upper central series reaches `⊤`.
+`G` is _defined_ to be nilpotent if the upper central series reaches `⊤`.
 * `nilpotent_iff_finite_ascending_central_series` : `G` is nilpotent iff some ascending central
     series reaches `⊤`.
 * `nilpotent_iff_finite_descending_central_series` : `G` is nilpotent iff some descending central
@@ -107,7 +107,7 @@ open QuotientGroup
 
 /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N` under
 the canonical surjection. -/
-@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`\
+@[to_additive /-- The proof that `upperCentralSeriesStep N` is the preimage of the centre of `G/N`
 under the canonical surjection. -/]
 theorem upperCentralSeriesStep_eq_comap_center :
     upperCentralSeriesStep N = Subgroup.comap (mk' N) (center (G ⧸ N)) := by
@@ -208,7 +208,7 @@ variable (G) in
 theorem commutator_upperCentralSeries_top_le (n : ℕ) :
     ⁅upperCentralSeries G (n + 1), ⊤⁆ ≤ upperCentralSeries G n := by
   apply closure_le _ |>.mpr
-  rintro _ ⟨h, hh, g, _, rfl⟩
+  rintro - ⟨h, hh, g, -, rfl⟩
   exact mem_upperCentralSeries_succ_iff.mp hh g
 
 @[to_additive (attr := simp)]
@@ -573,7 +573,7 @@ theorem upperCentralSeries.map {H : Type*} [Group H] {f : G →* H} (h : Functio
   induction n with
   | zero => simp
   | succ d hd =>
-    rintro _ ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
+    rintro - ⟨x, hx : x ∈ upperCentralSeries G d.succ, rfl⟩ y'
     rcases h y' with ⟨y, rfl⟩
     simpa using! hd (mem_map_of_mem f (hx y))
 
@@ -1139,7 +1139,7 @@ theorem Group.IsNilpotent.exists_normal_index_eq_of_dvd_card [IsNilpotent G] {k 
   induction hm : Nat.card G using Nat.strong_induction_on generalizing k G with | ind m ih
   have ⟨m', hmul⟩ := hdvd
   by_cases hm1 : m' = 1
-  · refine ⟨⊥, by simp [hmul, hm1], normal_bot⟩
+  · exact ⟨⊥, by simp [hmul, hm1], normal_bot⟩
   · obtain ⟨p, hp, m'', rfl⟩ : ∃ p, p.Prime ∧ p ∣ m' := m'.ne_one_iff_exists_prime_dvd.mp hm1
     obtain ⟨N, hNcard, hN⟩ : ∃ N : Subgroup G, Nat.card N = p ∧ N.Normal := by
       suffices ∃ (H : Subgroup G), Nat.card H = p ^ 1 ∧ H ≤ center G by

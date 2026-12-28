@@ -15,9 +15,9 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 
 This file defines the Levi-Civita connection on a (finite-dimensional) Riemannian manifold `(M, g)`.
 A connection `∇` on the tangent bundle of a Riemannian manifold `(M, g)` is called a
-*Levi-Civita connection* if it is both compatible with the metric `g` and torsion-free.
+_Levi-Civita connection_ if it is both compatible with the metric `g` and torsion-free.
 Any two such connections are equal (on differentiable vector fields), which is why one speaks of
-*the* Levi-Civita connection on `TM`. We prove this uniqueness, construct a Levi-Civita connection
+_the_ Levi-Civita connection on `TM`. We prove this uniqueness, construct a Levi-Civita connection
 and prove that is defines a compatible torsion-free connection.
 
 Future PRs will prove smoothness: if `M` is `C^{n+2}` and `g` is `C^{n+1}`, the Levi-Civita
@@ -27,7 +27,7 @@ connection is a `C^n` connection.
 
 * `CovariantDerivative.IsLeviCivitaConnection`: a covariant derivative `∇` on `(M, g)` is a
   Levi-Civita connection if and only if it is both torsion-free and compatible with `g`
-* `CovariantDerivative.IsLeviCivitaConnection.apply_eq`: the **Koszul formula**, expressing the term
+* `CovariantDerivative.IsLeviCivitaConnection.apply_eq`: the *Koszul formula*, expressing the term
   `⟨∇ X Y, Z⟩` for all differentiable vector fields `X`, `Y` and `Z`, without reference to `∇`.
 
 * `CovariantDerivative.IsLeviCivitaConnection.uniqueness`: a Levi-Civita connection on `(M, g)` is
@@ -193,7 +193,7 @@ namespace CovariantDerivative
 variable {x : M}
 
 /-- A covariant derivative on the tangent bundle `TM` to a Riemannian manifold is called a
-**Levi-Civita connection** if it is torsion-free and compatible with `g`.
+*Levi-Civita connection* if it is torsion-free and compatible with `g`.
 Note that the bundle metric on `TM` is implicitly hidden in this definition.
 -/
 public structure IsLeviCivitaConnection [FiniteDimensional ℝ E] : Prop where
@@ -206,7 +206,7 @@ section uniqueness
 
 variable {cov cov'}
 
-/-- The **Koszul formula**, expressing the term `⟨∇ X Y, Z⟩` for all differentiable vector fields
+/-- The *Koszul formula*, expressing the term `⟨∇ X Y, Z⟩` for all differentiable vector fields
 `X`, `Y` and `Z`, without reference to `∇`.
 This is the key insight to prove uniqueness of the Levi-Civita connection. -/
 public lemma IsLeviCivitaConnection.apply_eq
@@ -229,7 +229,7 @@ public lemma IsLeviCivitaConnection.apply_eq
   simp (disch := fun_prop) [real_inner_comm, inner_sub_right, torsion_apply] at *
   linear_combination - (eq1a + eq1b + eq2a + eq2b - eq3a - eq3b) / 2
 
-/-- The **Koszul formula**, expressing the term `⟨∇ X Y, Z⟩` for all differentiable vector fields
+/-- The *Koszul formula*, expressing the term `⟨∇ X Y, Z⟩` for all differentiable vector fields
 `X`, `Y` and `Z`, without reference to `∇`.
 This is the key insight to prove uniqueness of the Levi-Civita connection.
 This version of `IsLeviCivitaConnection.apply_eq` does not require the direction in which we are

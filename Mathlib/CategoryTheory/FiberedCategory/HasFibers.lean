@@ -69,7 +69,7 @@ class HasFibers (p : 𝒳 ⥤ 𝒮) where
   category (S : 𝒮) : Category.{v₃} (Fib S) := by infer_instance
   /-- The functor `ι : Fib S ⥤ 𝒳`. -/
   ι (S : 𝒮) : Fib S ⥤ 𝒳
-  /-- The composition with the functor `p` is *equal* to the constant functor mapping to `S`. -/
+  /-- The composition with the functor `p` is _equal_ to the constant functor mapping to `S`. -/
   comp_const (S : 𝒮) : ι S ⋙ p = (const (Fib S)).obj S
   /-- The induced functor from `Fib S` to the fiber of `𝒳 ⥤ 𝒮` over `S` is an equivalence. -/
   equiv (S : 𝒮) : Functor.IsEquivalence (inducedFunctor (comp_const S)) := by infer_instance
@@ -115,7 +115,7 @@ variable {p : 𝒳 ⥤ 𝒮} [HasFibers p]
 
 @[simp]
 lemma proj_eq {S : 𝒮} (a : Fib p S) : p.obj ((ι S).obj a) = S := by
-  simp only [← comp_obj, comp_const, const_obj_obj]
+  simp [← comp_obj, comp_const]
 
 /-- The morphism `R ⟶ S` in `𝒮` obtained by projecting a morphism
 `φ : (ι R).obj a ⟶ (ι S).obj b`. -/
@@ -207,7 +207,7 @@ noncomputable def inducedMap : b ⟶ b' :=
 
 @[reassoc]
 lemma inducedMap_comp : (ι R).map (inducedMap f ψ φ) ≫ ψ = φ := by
-  simp only [inducedMap, Fib.map_homMk, IsCartesian.fac]
+  simp [inducedMap]
 
 end
 

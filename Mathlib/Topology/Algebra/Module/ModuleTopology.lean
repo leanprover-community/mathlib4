@@ -15,7 +15,7 @@ import Mathlib.Topology.Algebra.Module.Equiv.Pi
 # A "module topology" for modules over a topological ring
 
 If `R` is a topological ring acting on an additive abelian group `A`, we define the
-*module topology* to be the finest topology on `A` making both the maps
+_module topology_ to be the finest topology on `A` making both the maps
 `• : R × A → A` and `+ : A × A → A` continuous (with all the products having the
 product topology). Note that `- : A → A` is also automatically continuous as it is `a ↦ (-1) • a`.
 
@@ -481,7 +481,6 @@ theorem isOpenMap_of_surjectiveₛₗ [TopologicalSpace B'] [IsModuleTopology S 
     IsOpenMap φ := by
   have hOpenMap :=
     letI : TopologicalSpace A := moduleTopology R A
-    have : IsModuleTopology R A := ⟨rfl⟩
     isOpenQuotientMap_of_surjectiveₛₗ hσ φ hφ |>.isOpenMap
   intro U hU
   exact hOpenMap U <| moduleTopology_le R A U hU

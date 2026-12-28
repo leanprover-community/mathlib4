@@ -12,7 +12,7 @@ public import Mathlib.Topology.Algebra.LinearTopology
 
 Let `M` be a monoid with zero `M`, endowed with a topology.
 
-* `IsTopologicallyNilpotent a` says that `a : M` is *topologically nilpotent*,
+* `IsTopologicallyNilpotent a` says that `a : M` is _topologically nilpotent_,
   i.e., its powers converge to zero.
 * `IsTopologicallyNilpotent.map`:
   The image of a topologically nilpotent element under a continuous morphism of

@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `field_simp` and `field` tactics
 -/
@@ -26,7 +29,7 @@ elab "test_field_simp" : tactic => do
 
 set_option linter.unusedVariables false
 
-/-! ## Documenting "field_simp normal form" -/
+/-! ## Documenting "`field_simp` normal form" -/
 section
 
 variable {P : ℚ → Prop} {x y z : ℚ}

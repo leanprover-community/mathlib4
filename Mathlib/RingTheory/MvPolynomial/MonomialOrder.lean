@@ -74,7 +74,7 @@ and a monomial order `m : MonomialOrder σ`.
 
 ## References
 
-[Becker-Weispfenning1993]
+* {cite "Becker-Weispfenning1993"}[T. Becker, V. Weispfenning, _Gröbner Bases_]
 -/
 
 @[expose] public section
@@ -305,7 +305,7 @@ theorem eq_C_of_degree_eq_zero {f : MvPolynomial σ R} (hf : m.degree f = 0) :
   classical
   by_cases hd : d = 0
   · simp [hd]
-  · rw [coeff_C, ite_eq_right (Ne.symm hd)]
+  · rw [coeff_C, ite_eq_right hd]
     apply coeff_eq_zero_of_lt (m := m)
     rw [hf, map_zero, lt_iff_le_and_ne, ne_eq, eq_comm, EmbeddingLike.map_eq_zero_iff]
     exact ⟨bot_le, hd⟩
@@ -326,8 +326,7 @@ theorem degree_add_le {f g : MvPolynomial σ R} :
   · right
     apply m.le_degree
     simp only [notMem_support_iff] at hf
-    simpa only [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, zero_add]
-      using hb
+    simpa [hf] using hb
 
 theorem degree_sum_le {α : Type*} {s : Finset α} {f : α → MvPolynomial σ R} :
     (m.toSyn <| m.degree <| ∑ x ∈ s, f x) ≤ s.sup fun x ↦ (m.toSyn <| m.degree <| f x) := by
@@ -344,8 +343,8 @@ theorem degree_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degr
   · apply le_trans degree_add_le
     simp only [sup_le_iff, le_refl, true_and, le_of_lt h]
   · apply le_degree
-    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, m.coeff_eq_zero_of_lt h,
-      add_zero, ← leadingCoeff, leadingCoeff_ne_zero_iff]
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, add_apply, m.coeff_eq_zero_of_lt h, add_zero,
+      ← leadingCoeff, leadingCoeff_ne_zero_iff]
     intro hf
     rw [← not_le, hf] at h
     apply h
@@ -359,8 +358,7 @@ theorem degree_add_eq_right_of_lt {f g : MvPolynomial σ R} (h : m.degree f ≺[
 
 theorem leadingCoeff_add_of_lt {f g : MvPolynomial σ R} (h : m.degree g ≺[m] m.degree f) :
     m.leadingCoeff (f + g) = m.leadingCoeff f := by
-  simp only [leadingCoeff, m.degree_add_of_lt h, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-    coeff_eq_zero_of_lt h, add_zero]
+  simp [leadingCoeff, m.degree_add_of_lt h, coeff_eq_zero_of_lt h]
 
 theorem Monic.add_of_lt {f g : MvPolynomial σ R} (hf : m.Monic f) (h : m.degree g ≺[m] m.degree f) :
     m.Monic (f + g) := by
@@ -1129,25 +1127,25 @@ variable (m) in
 
 Denoting
 
-* the leading monomial of polynomial $f$ and $g$ as $lm(f)$ and $lm(g)$,
-* the leading coefficient of $f$ and $g$ as $lc(f)$ and $lc(g)$
+* the leading monomial of polynomial `f` and `g` as `lm(f)` and `lm(g)`,
+* the leading coefficient of `f` and `g` as `lc(f)` and `lc(g)`
   (formalized as `m.leadingCoeff f` and `m.leadingCoeff g`), and
-* the least common multiple of $lm(f)$ and $lm(g)$ as $lcm(lm(f),lm(g))$,
+* the least common multiple of `lm(f)` and `lm(g)` as `lcm(lm(f),lm(g))`,
 
-the S-polynomial of $f$ and $g$ is defined as
-$$sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.$$
+the S-polynomial of `f` and `g` is defined as
+$$`sPoly(f,g) := (lcm(lm(f),lm(g)) / lm(f)) * lc(g) * f - (lcm(lm(f),lm(g)) / lm(g)) * lc(f) * g.`
 
-$(lcm(lm(f),lm(g)) / lm(f))$ and $lcm(lm(f),lm(g)) / lm(g)$ is formalized as
+`(lcm(lm(f),lm(g)) / lm(f))` and `lcm(lm(f),lm(g)) / lm(g)` is formalized as
 `monomial (m.degree g - m.degree f) 1` and `monomial (m.degree g - m.degree f) 1`, while there is
 also another more direct formalization in `sPolynomial_def`.
 
 Notice that, when the polynomial ring is over a field, S-polynomial is usually defined as
-$$sPoly'(f,g) :=
-  (lcm(lm(f),lm(g)) / (lm(f) * lc(f))) * f - (lcm(lm(f),lm(g)) / (lm(g) * lc(g))) * g,$$
-while we avoid inverting $lc(f)$ and $lc(g)$ in this formalization so that it doesn't require a
+$$`sPoly'(f,g) :=
+  (lcm(lm(f),lm(g)) / (lm(f) * lc(f))) * f - (lcm(lm(f),lm(g)) / (lm(g) * lc(g))) * g,`
+while we avoid inverting `lc(f)` and `lc(g)` in this formalization so that it doesn't require a
 field or units (`IsUnit`) over ring.
 
-An equality between these two versions holds: $$sPoly(f,g) = lc(f) * lc(g) * sPoly'(f,g).$$
+An equality between these two versions holds: $$`sPoly(f,g) = lc(f) * lc(g) * sPoly'(f,g).`
 -/
 noncomputable def sPolynomial (f g : MvPolynomial σ R) : MvPolynomial σ R :=
   monomial (m.degree g - m.degree f) (m.leadingCoeff g) * f -
@@ -1375,7 +1373,7 @@ lemma sPolynomial_decomposition {d : m.syn} {ι : Type*}
         apply Finset.sum_congr rfl
         intro b' hb'
         rcases hd b' hb' with h | h <;> simp [h]
-      · rw [← coeff_sum, ← Finsupp.add_apply, ← AddMonoidAlgebra.coeff_add, ← notMem_support_iff]
+      · rw [← coeff_sum, ← add_apply, ← AddMonoidAlgebra.coeff_add, ← notMem_support_iff]
         exact m.notMem_support_of_degree_lt hfd
     · apply Finset.sum_congr rfl
       intro b' hb'

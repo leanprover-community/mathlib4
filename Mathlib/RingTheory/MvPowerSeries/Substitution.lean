@@ -13,17 +13,17 @@ public import Mathlib.RingTheory.Nilpotent.Basic
 /-! # Substitutions in multivariate power series
 
 Here we define the substitution of power series into other power series.
-We follow [Bourbaki, Algebra II, chap. 4, §4, n° 3][bourbaki1981]
+We follow {cite "bourbaki1981"}[Bourbaki, Algebra II, chap. 4, §4, n° 3]
 who present substitution of power series as an application of evaluation.
 
 For an `R`-algebra `S`, `f : MvPowerSeries σ R` and `a : σ → MvPowerSeries τ S`,
 `MvPowerSeries.subst a f` is the substitution of `X s` by `a s` in `f`.
 It is only well defined under one of the two following conditions:
-  * `f` is a polynomial, in which case it is the classical evaluation;
-  * or the condition `MvPowerSeries.HasSubst a` holds, which means:
-    * For every `s`, the constant coefficient of `a s` is nilpotent;
-    * For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
-      `(a s).coeff d` vanish.
+* `f` is a polynomial, in which case it is the classical evaluation;
+* or the condition `MvPowerSeries.HasSubst a` holds, which means:
+  * For every `s`, the constant coefficient of `a s` is nilpotent;
+  * For every `d : σ →₀ ℕ`, all but finitely many of the coefficients
+    `(a s).coeff d` vanish.
 
 In the other cases, it is defined as 0 (dummy value).
 
@@ -34,7 +34,7 @@ We also define `MvPowerSeries.rescale` which rescales a multivariate
 power series `f : MvPowerSeries σ R` by a map `a : σ → R`
 and show its relation with substitution (under `CommRing R`).
 To stay in line with `PowerSeries.rescale`, this is defined by hand
-for commutative *semirings*.
+for commutative _semirings_.
 
 ## Implementation notes
 
@@ -183,7 +183,7 @@ theorem hasSubst_of_constantCoeff_nilpotent [Finite σ]
 theorem hasSubst_of_constantCoeff_zero [Finite σ]
     {a : σ → MvPowerSeries τ S} (ha : ∀ s, constantCoeff (a s) = 0) :
     HasSubst a :=
-  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp only [ha s, IsNilpotent.zero])
+  hasSubst_of_constantCoeff_nilpotent (fun s ↦ by simp [ha s])
 
 lemma HasSubst.X_X {i j : σ} : HasSubst (S := R) ![X i, X j] :=
   hasSubst_of_constantCoeff_zero (by simp)
@@ -450,9 +450,7 @@ theorem eval₂_subst
       eval₂ (algebraMap R T) (fun s ↦ eval₂ (algebraMap S T) b (a s)) f := by
   let ε : MvPowerSeries τ S →ₐ[R] T := (aeval hb).restrictScalars R
   have hε : Continuous ε := continuous_aeval hb
-  simpa only [AlgHom.coe_restrictScalars', AlgHom.toRingHom_eq_coe,
-    AlgHom.coe_restrictScalars, RingHom.coe_coe, ε, coe_aeval]
-    using comp_subst_apply ha hε f
+  simpa [AlgHom.coe_restrictScalars', ε, coe_aeval] using comp_subst_apply ha hε f
 
 variable {υ : Type*}
   {T : Type*} [CommRing T] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
@@ -719,7 +717,7 @@ theorem rescale_zero :
   · simp [h, coeff_apply, ← @coeff_zero_eq_constantCoeff_apply, coeff_apply]
   · simp only [coeff_apply]
     convert zero_mul _
-    simp only [DFunLike.ext_iff, not_forall, Finsupp.coe_zero, Pi.zero_apply] at h
+    simp only [DFunLike.ext_iff, not_forall, zero_apply] at h
     obtain ⟨s, h⟩ := h
     simp only [Finsupp.prod]
     apply Finset.prod_eq_zero (i := s) _ (zero_pow h)

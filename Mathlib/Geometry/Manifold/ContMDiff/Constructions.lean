@@ -14,7 +14,7 @@ This file contains results about smoothness of standard maps associated to produ
 (disjoint unions) of smooth manifolds:
 * if `f` and `g` are `C^n`, so is their point-wise product.
 * the component projections from a product of manifolds are smooth.
-* functions into a product (*pi type*) are `C^n` iff their components are
+* functions into a product (_pi type_) are `C^n` iff their components are
 * if `M` and `N` are manifolds modelled over the same space, `Sum.inl` and `Sum.inr` are
   `C^n`, as are `Sum.elim`, `Sum.map` and `Sum.swap`.
 -/
@@ -206,7 +206,7 @@ theorem contMDiffOn_prod_module_iff (f : M → F₁ × F₂) :
 theorem contMDiff_prod_iff (f : M → M' × N') :
     ContMDiff I (I'.prod J') n f ↔
       ContMDiff I I' n (Prod.fst ∘ f) ∧ ContMDiff I J' n (Prod.snd ∘ f) :=
-  ⟨fun h => ⟨h.fst, h.snd⟩, fun h => by convert! h.1.prodMk h.2⟩
+  ⟨fun h => ⟨h.fst, h.snd⟩, fun h => h.1.prodMk h.2⟩
 
 theorem contMDiff_prod_module_iff (f : M → F₁ × F₂) :
     ContMDiff I 𝓘(𝕜, F₁ × F₂) n f ↔
@@ -346,7 +346,7 @@ end prodMap
 section PiSpace
 
 /-!
-### Regularity of functions with codomain `Π i, M i`
+## Regularity of functions with codomain `Π i, M i`
 -/
 
 variable {ι : Type*} [Fintype ι] {Mi Hi Ei : ι → Type*}

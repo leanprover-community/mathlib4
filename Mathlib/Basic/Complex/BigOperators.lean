@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.BigOperators.Balance
 public import Mathlib.Basic.Complex.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Finite sums and products of complex numbers
 -/
@@ -34,6 +31,7 @@ theorem ofReal_sum (f : α → ℝ) : ((∑ i ∈ s, f i : ℝ) : ℂ) = ∑ i �
 
 @[simp, norm_cast]
 lemma ofReal_expect (f : α → ℝ) : (𝔼 i ∈ s, f i : ℝ) = 𝔼 i ∈ s, (f i : ℂ) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ →+* ℂ)
   map_expect ofRealHom ..
 
 @[simp, norm_cast]

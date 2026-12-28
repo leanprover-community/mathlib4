@@ -22,15 +22,15 @@ This coresponds to the presheaves `F : KPresheaf A X` such that:
 
 The category of K-sheaves is a topos, because it is equivalent to the category of sheaves over `X`
 (TODO Yannis Monbru Carcelero), but the condition that `K`-presheaves need to verify to
-be `K`-sheaves is *not* expressed as the sheaf condition for a Grothendieck topology on
+be `K`-sheaves is _not_ expressed as the sheaf condition for a Grothendieck topology on
 compact sets. Indeed, two of three conditions do involve limits, but the third
 `nonempty_isColimit_coconeOfCompact` involves colimits.
 
 ## References
 
-*[J. Pardon, *An algebraic approach to virtual fundamental cycles on moduli
-spaces of pseudo-holomorphic curves*, Section A.1][Pardon2016]
-*[Jacob Lurie, *Higher Topos Theory*, Section 1.1.5][LurieHTT]
+* {cite "Pardon2016"}[J. Pardon, _An algebraic approach to virtual fundamental cycles on moduli
+  spaces of pseudo-holomorphic curves_], Section A.1
+* {cite "LurieHTT"}[J. Lurie, _Higher Topos Theory_], Section 1.1.5
 -/
 
 @[expose] public section

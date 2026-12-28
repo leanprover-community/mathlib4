@@ -25,10 +25,10 @@ for this.)
 
 In the above, the pairing function is primitive recursive by definition.
 This deviates from the textbook definition of primitive recursive functions,
-which instead work with *`n`-ary* functions. We formalize the textbook
+which instead work with _`n`-ary_ functions. We formalize the textbook
 definition in `Nat.Primrec'`. `Nat.Primrec'.prim_iff` then proves it is
 equivalent to our chosen formulation. For more discussion of this and
-other design choices in this formalization, see [carneiro2019].
+other design choices in this formalization, see {cite "carneiro2019"}[Carneiro 2019].
 
 ## Main definitions
 
@@ -39,7 +39,8 @@ other design choices in this formalization, see [carneiro2019].
 
 ## References
 
-* [Mario Carneiro, *Formalizing computability theory via partial recursive functions*][carneiro2019]
+* {cite "carneiro2019"}[M. M. Carneiro,
+  _Formalizing computability theory via partial recursive functions_]
 -/
 
 @[expose] public section
@@ -854,7 +855,7 @@ theorem subtypeVal {p : α → Prop} [DecidablePred p] {hp : PrimrecPred p} :
     Primrec (@Subtype.val α p) := by
   let := Primcodable.subtype hp
   refine (Primcodable.prim (Subtype p)).of_eq fun n => ?_
-  rcases @decode (Subtype p) _ n with (_ | ⟨a, h⟩) <;> rfl
+  rcases @decode (Subtype p) _ n with (- | ⟨a, h⟩) <;> rfl
 
 @[deprecated (since := "2026-11-10")] alias subtype_val := subtypeVal
 
