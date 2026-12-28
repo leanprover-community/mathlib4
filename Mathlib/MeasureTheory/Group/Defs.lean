@@ -23,19 +23,6 @@ In this file we define typeclasses for measures invariant under (scalar) multipl
 
 For basic facts about the first two typeclasses, see `Mathlib/MeasureTheory/Group/Action`.
 For facts about left/right-invariant measures, see `Mathlib/MeasureTheory/Group/Measure`.
-
-## Implementation notes
-
-All these typeclasses are defined in terms of `MeasureTheory.Measure.map`.
-In particular, `IsMulLeftInvariant μ` is equivalent to `SMulInvariantMeasure G G μ`
-and `IsMulRightInvariant μ` is equivalent to `SMulInvariantMeasure Gᵐᵒᵖ G μ`
-without any measurability assumptions, and we provide instances in both directions.
-
-If the action is measurable (which is the case in most if not all interesting examples),
-then these definitions are equivalent to the equality `μ ((c • ·) ⁻¹' s) = μ s`
-for all `c` and all measurable sets `s`, see `forall_measure_preimage_smul_iff`.
-Without measurability, `MeasureTheory.Measure.map` takes a junk value,
-so lemmas about measures of preimages assume `MeasurableConstSMul M α`.
 -/
 
 public section
