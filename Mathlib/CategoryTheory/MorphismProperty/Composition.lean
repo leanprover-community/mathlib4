@@ -69,6 +69,10 @@ instance inverseImage {P : MorphismProperty D} [P.ContainsIdentities] (F : C ⥤
     (P.inverseImage F).ContainsIdentities where
   id_mem X := by simpa only [← F.map_id] using! P.id_mem (F.obj X)
 
+instance (W : MorphismProperty C) [W.ContainsIdentities] :
+    W.arrow.ContainsIdentities where
+  id_mem _ := ⟨id_mem _, id_mem _⟩
+
 instance functorCategory (W : MorphismProperty C) {J : Type*} [Category* J]
     [W.ContainsIdentities] :
     (W.functorCategory J).ContainsIdentities where
@@ -151,6 +155,10 @@ instance IsStableUnderComposition.iInf {ι : Type*} {W : ι → MorphismProperty
     [∀ i, (W i).IsStableUnderComposition] : (⨅ i, W i).IsStableUnderComposition := by
   rw [← sInf_range]
   exact sInf (by simpa)
+
+instance IsStableUnderComposition.arrow (W : MorphismProperty C) [W.IsStableUnderComposition] :
+    W.arrow.IsStableUnderComposition where
+  comp_mem _ _ hf hg := ⟨W.comp_mem _ _ hf.left hg.left, W.comp_mem _ _ hf.right hg.right⟩
 
 instance IsStableUnderComposition.functorCategory
     (W : MorphismProperty C) {J : Type*} [Category* J]
@@ -274,6 +282,9 @@ instance iInf {ι : Type*} {W : ι → MorphismProperty C}
 instance naturalityProperty {F₁ F₂ : C ⥤ D} (app : ∀ X, F₁.obj X ⟶ F₂.obj X) :
     (naturalityProperty app).IsMultiplicative where
   id_mem _ := by simp
+
+instance (W : MorphismProperty C) [W.IsMultiplicative] :
+    W.arrow.IsMultiplicative where
 
 instance functorCategory (W : MorphismProperty C) {J : Type*} [Category* J]
     [W.IsMultiplicative] :
@@ -438,6 +449,19 @@ instance : (⊤ : MorphismProperty C).HasOfPrecompProperty W where
 
 instance : (⊤ : MorphismProperty C).HasTwoOutOfThreeProperty where
 
+instance (P : MorphismProperty C) [P.HasOfPostcompProperty W] :
+    P.arrow.HasOfPostcompProperty W.arrow where
+  of_postcomp _ _ hg hfg :=
+    ⟨of_postcomp _ _ _ hg.left hfg.left, of_postcomp _ _ _ hg.right hfg.right⟩
+
+instance (P : MorphismProperty C) [P.HasOfPrecompProperty W] :
+    P.arrow.HasOfPrecompProperty W.arrow where
+  of_precomp _ _ hf hfg :=
+    ⟨of_precomp _ _ _ hf.left hfg.left, of_precomp _ _ _ hf.right hfg.right⟩
+
+instance [W.HasTwoOutOfThreeProperty] :
+    W.arrow.HasTwoOutOfThreeProperty where
+
 section
 
 variable {J : Type*} [Category* J]
@@ -454,7 +478,6 @@ instance [W.HasTwoOutOfThreeProperty] :
     (W.functorCategory J).HasTwoOutOfThreeProperty where
 
 end
-
 
 variable (P Q : MorphismProperty C)
 

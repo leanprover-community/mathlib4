@@ -68,6 +68,12 @@ instance (P₁ P₂ : MorphismProperty C)
     (P₁ ⊓ P₂).IsStableUnderRetracts where
   of_retract := fun h ⟨h₁, h₂⟩ ↦ ⟨of_retract h h₁, of_retract h h₂⟩
 
+instance (P : MorphismProperty C) [P.IsStableUnderRetracts] :
+    P.arrow.IsStableUnderRetracts where
+  of_retract h₁ h₂ :=
+    ⟨P.of_retract (h₁.map Arrow.leftFunc) h₂.left,
+      P.of_retract (h₁.map Arrow.rightFunc) h₂.right⟩
+
 instance (W : MorphismProperty C) {J : Type*} [Category* J]
     [W.IsStableUnderRetracts] :
     (W.functorCategory J).IsStableUnderRetracts where

@@ -751,6 +751,14 @@ def arrow (W : MorphismProperty C) :
     MorphismProperty (Arrow C) :=
   fun _ _ f => W f.left ∧ W f.right
 
+@[simp]
+lemma arrow_iff (W : MorphismProperty C) {X Y : Arrow C} (f : X ⟶ Y) :
+    W.arrow f ↔ W f.left ∧ W f.right := by rfl
+
+lemma arrow_inf (W₁ W₂ : MorphismProperty C) :
+    (W₁ ⊓ W₂).arrow = W₁.arrow ⊓ W₂.arrow := by
+  cat_disch
+
 instance (W : MorphismProperty C) [W.RespectsIso] : W.arrow.RespectsIso where
   precomp f (_ : IsIso f) _ h :=
     ⟨RespectsIso.precomp _ _ _ h.1, RespectsIso.precomp _ _ _ h.2⟩
