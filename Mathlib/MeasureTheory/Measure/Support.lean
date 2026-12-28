@@ -32,6 +32,8 @@ and various descriptions of the complement of the support are provided.
 * `isClosed_support` : the support is a closed set.
 * `support_mem_ae_of_isLindelof` and `support_mem_ae` : under Lindelöf (or hereditarily
   Lindelöf) hypotheses, the support is conull.
+* `support_mem_ae_of_forall_isOpen_exists_isLindelof` : if every open set of positive measure
+  contains a Lindelöf set of positive measure, then the support is conull.
 * `support_mem_ae_of_innerRegularWRT_isCompact_isOpen` and
   `measure_compl_support_of_innerRegularWRT_isCompact_isOpen` : inner regularity by compact
   sets on open sets imply that the support is conull.
@@ -193,6 +195,14 @@ lemma measure_eq_zero_of_isLindelof_subset_compl_support {K : Set X} (hK : IsLin
     let ⟨U, hU, hU0⟩ := notMem_support_iff_exists.1 (hKsub hx)
     ⟨U, mem_nhdsWithin_of_mem_nhds hU, hU0⟩
 
+/-- If every open set of positive measure contains a Lindelöf set of positive measure, then the
+support of a measure is conull. -/
+lemma support_mem_ae_of_forall_isOpen_exists_isLindelof
+    (h : ∀ U, IsOpen U → 0 < μ U → ∃ K ⊆ U, IsLindelof K ∧ 0 < μ K) : μ.support ∈ ae μ := by
+  by_contra hne
+  obtain ⟨K, hKsub, hK, hKpos⟩ := h _ isOpen_compl_support (pos_iff_ne_zero.2 hne)
+  exact hKpos.ne' (measure_eq_zero_of_isLindelof_subset_compl_support hK hKsub)
+
 /-- If the complement of the support is Lindelöf, then the support of a measure is conull. -/
 lemma support_mem_ae_of_isLindelof (h : IsLindelof μ.supportᶜ) : μ.support ∈ ae μ := by
   refine compl_compl μ.support ▸ h.compl_mem_sets_of_nhdsWithin fun s hs ↦ ?_
@@ -266,6 +276,21 @@ lemma support_restrict_subset {s : Set X} :
   rw [mem_ae_iff, μ.restrict_apply isClosed_closure.isOpen_compl.measurableSet]
   convert! μ.empty
   exact subset_closure.disjoint_compl_left.eq_bot
+
+/-- If every measurable set of finite positive measure contains a Lindelöf set of positive measure,
+then every measurable set `s` of finite measure is almost contained in the support of
+`μ.restrict s`. -/
+lemma measure_sdiff_support_restrict_eq_zero
+    (hμ : ∀ s, MeasurableSet s → μ s ≠ ∞ → 0 < μ s → ∃ K ⊆ s, IsLindelof K ∧ 0 < μ K)
+    {s : Set X} (hs : MeasurableSet s) (h's : μ s ≠ ∞) : μ (s \ (μ.restrict s).support) = 0 := by
+  have := support_mem_ae_of_forall_isOpen_exists_isLindelof (μ := μ.restrict s) fun U hU hpos ↦ by
+    rw [restrict_apply hU.measurableSet] at hpos
+    obtain ⟨K, hKU, hK, hKpos⟩ := hμ _ (hU.measurableSet.inter hs)
+      (ne_top_of_le_ne_top h's (measure_mono Set.inter_subset_right)) hpos
+    refine ⟨K, hKU.trans Set.inter_subset_left, hK, ?_⟩
+    rwa [restrict_eq_self _ (hKU.trans Set.inter_subset_right)]
+  rwa [mem_ae_iff, restrict_apply isOpen_compl_support.measurableSet, Set.inter_comm,
+    ← Set.sdiff_eq] at this
 
 end Restrict
 
