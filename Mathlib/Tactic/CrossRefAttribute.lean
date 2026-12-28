@@ -158,19 +158,27 @@ and not replace them. We do not know a good alternative.
 See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/Cross-reference.20attributes.20don.27t.20change.20the.20docstring/with/631664323`
 -/
 def addCrossRefDoc (db : Database) (decl : Name) (idStr comment : String) : CoreM Unit := do
-  let oldDoc := (← findDocString? (← getEnv) decl).getD ""
   let commentInDoc := if comment.isEmpty then "" else s!" ({comment})"
   let link := s!"[{db.label} {escapeFormatting idStr}]({db.url idStr}){commentInDoc}"
-  let newDoc := "\n\n".intercalate ([oldDoc, link].filter (· != ""))
-  if doc.verso.get (← getOptions) then Meta.MetaM.run' <| Term.TermElabM.run' <| do
-    -- Verso docstrings expect to be elaborated in the context of an existing declaration.
-    -- Since these attributes are elaborated async, the declaration won't be in the environment yet,
-    -- and so in that case we instead elaborate in the context of the current function.
-    let decl' := if (← getEnv).contains decl then decl else decl_name%
-    let { toVersoDocString, deferredChecks } ← versoDocStringOfText decl' (mkNullNode #[]) newDoc
-    addVersoDocStringCore decl toVersoDocString deferredChecks
+  let oldDoc? ← findInternalDocString? (← getEnv) decl
+  if let some (.inl oldDoc) := oldDoc? then
+    addDocStringCore decl s!"{oldDoc}\n\n{link}"
+  else if oldDoc?.isSome || doc.verso.get (← getOptions) then
+    Meta.MetaM.run' <| Term.TermElabM.run' <| do
+      -- Verso docstrings expect to be elaborated in the context of an existing declaration.
+      -- Since these attributes are elaborated async, the declaration won't be in the environment
+      -- yet, and so in that case we instead elaborate in the context of the current function.
+      let decl' := if (← getEnv).contains decl then decl else decl_name%
+      let { toVersoDocString := linkDoc, deferredChecks } ←
+        versoDocStringOfText decl' (mkNullNode #[]) link
+      -- Append the link to the parsed document. We cannot use `findDocString?` here: it returns
+      -- Markdown, which does not have the same meaning when it is parsed as Verso.
+      let newDoc := match oldDoc? with
+        | some (.inr oldDoc) => { oldDoc with text := oldDoc.text ++ linkDoc.text }
+        | _ => linkDoc
+      addVersoDocStringCore decl newDoc deferredChecks
   else
-    addDocStringCore decl newDoc
+    addDocStringCore decl link
   addTagEntry decl db idStr comment
 
 open Parser
