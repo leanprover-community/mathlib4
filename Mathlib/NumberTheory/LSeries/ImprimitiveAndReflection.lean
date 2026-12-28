@@ -9,6 +9,9 @@ public import Mathlib.NumberTheory.LSeries.DirichletContinuation
 public import Mathlib.NumberTheory.LSeries.Nonvanishing
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 
+import Mathlib.Analysis.Analytic.Uniqueness
+import Mathlib.Analysis.Calculus.Deriv.Star
+
 /-!
 # Imprimitive Dirichlet `L`-functions and Critical-Strip Reflection
 
@@ -120,13 +123,16 @@ private lemma conj_LFunction_eq_inv_of_one_lt_re {N : ℕ} [NeZero N]
         rw [← hu_eq]
         have hnorm : ‖ψ u‖ = 1 :=
           Complex.norm_eq_one_of_pow_eq_one
-            (by rw [← map_pow, ← Units.val_pow_eq_pow_val, pow_card_eq_one, Units.val_one, map_one] :
+            (by
+              rw [← map_pow, ← Units.val_pow_eq_pow_val, pow_card_eq_one,
+                Units.val_one, map_one] :
               ψ u ^ Fintype.card (ZMod N)ˣ = 1)
             Fintype.card_ne_zero
         have hmul : ψ u * starRingEnd ℂ (ψ u) = 1 := by
           rw [mul_conj', hnorm]; norm_num
         have hinv_apply : ψ⁻¹ u = (ψ u)⁻¹ :=
-          eq_inv_of_mul_eq_one_left (by rw [← MulChar.mul_apply, inv_mul_cancel, MulChar.one_apply_coe])
+          eq_inv_of_mul_eq_one_left (by
+            rw [← MulChar.mul_apply, inv_mul_cancel, MulChar.one_apply_coe])
         rw [hinv_apply]
         exact eq_inv_of_mul_eq_one_right hmul
       · rw [ψ.map_nonunit hu, ψ⁻¹.map_nonunit hu, map_zero]
@@ -145,28 +151,36 @@ theorem conj_LFunction_eq_inv {N : ℕ} [NeZero N]
   have hconn : IsPreconnected ({1}ᶜ : Set ℂ) :=
     (isConnected_compl_singleton_of_one_lt_rank
       (by rw [Complex.rank_real_complex]; norm_num) (1 : ℂ)).isPreconnected
-  have hf : AnalyticOnNhd ℂ (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z))) {1}ᶜ := by
+  have hf :
+      AnalyticOnNhd ℂ (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z))) {1}ᶜ := by
     intro z hz
-    have hd : DifferentiableOn ℂ (fun w : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ w))) {1}ᶜ := by
+    have hd :
+        DifferentiableOn ℂ (fun w : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ w))) {1}ᶜ := by
       intro w hw
       have hcw : starRingEnd ℂ w ≠ 1 := by
         intro h; apply hw; simpa using congrArg (starRingEnd ℂ) h
-      simpa [Function.comp_def] using
-        (differentiableAt_LFunction ψ (starRingEnd ℂ w) (Or.inl hcw)).hasDerivAt.conj_conj.differentiableAt.differentiableWithinAt
+      have hdiff : DifferentiableAt ℂ ψ.LFunction (starRingEnd ℂ w) :=
+        differentiableAt_LFunction ψ (starRingEnd ℂ w) (Or.inl hcw)
+      simpa [Function.comp_def] using hdiff.conj_conj.differentiableWithinAt
     exact (hd.analyticOnNhd hopen) z hz
   have hg : AnalyticOnNhd ℂ (ψ⁻¹).LFunction {1}ᶜ := by
     have hd : DifferentiableOn ℂ (ψ⁻¹).LFunction {1}ᶜ := fun z hz =>
       (differentiableAt_LFunction ψ⁻¹ z (Or.inl hz)).differentiableWithinAt
     exact hd.analyticOnNhd hopen
-  have hev : (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z))) =ᶠ[nhds (2 : ℂ)] (ψ⁻¹).LFunction := by
+  have hev :
+      (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z))) =ᶠ[nhds (2 : ℂ)]
+        (ψ⁻¹).LFunction := by
     have hnh : ∀ᶠ z : ℂ in nhds (2 : ℂ), 1 < z.re :=
       Complex.continuous_re.continuousAt.eventually (eventually_gt_nhds (by norm_num))
     filter_upwards [hnh] with z hz
     have hcz : 1 < (starRingEnd ℂ z).re := by simpa using hz
     have := conj_LFunction_eq_inv_of_one_lt_re ψ hcz
     simpa using this
-  have hEq : Set.EqOn (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z))) (ψ⁻¹).LFunction {1}ᶜ :=
-    hf.eqOn_of_preconnected_of_eventuallyEq hg hconn (show (2 : ℂ) ∈ {1}ᶜ by norm_num) hev
+  have hEq :
+      Set.EqOn (fun z : ℂ => starRingEnd ℂ (ψ.LFunction (starRingEnd ℂ z)))
+        (ψ⁻¹).LFunction {1}ᶜ :=
+    AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq hf hg hconn
+      (show (2 : ℂ) ∈ {1}ᶜ by norm_num) hev
   have hcs : starRingEnd ℂ s ∈ ({(1 : ℂ)}ᶜ : Set ℂ) := by
     intro h; apply hs; simpa using congrArg (starRingEnd ℂ) h
   simpa using hEq hcs
