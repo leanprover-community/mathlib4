@@ -3,13 +3,15 @@ Copyright (c) 2020 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Oliver Nash
 -/
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Rat
-import Mathlib.Data.Finite.Prod
-import Mathlib.GroupTheory.GroupAction.Ring
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Basic.Finite.Prod
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Tactic.Ring
 
 /-!
 # IMO 1998 Q2
@@ -39,6 +41,8 @@ the lower bound: `a(b-1)^2/2 ≤ |A|`.
 
 Rearranging gives the result.
 -/
+
+@[expose] public section
 
 variable {C J : Type*} (r : C → J → Prop)
 
@@ -229,7 +233,6 @@ theorem imo1998_q2 [Fintype J] [Fintype C] (a b k : ℕ) (hC : Fintype.card C = 
   rw [hC, hJ] at h
   -- We are now essentially done; we just need to bash `h` into exactly the right shape.
   have hl : k * ((2 * z + 1) * (2 * z + 1) - (2 * z + 1)) = k * (2 * (2 * z + 1)) * z := by
-    have : 0 < 2 * z + 1 := by aesop
     simp only [mul_comm, add_mul, one_mul, add_tsub_cancel_right]; ring
   have hr : 2 * z * z * a = 2 * z * a * z := by ring
   rw [hl, hr] at h

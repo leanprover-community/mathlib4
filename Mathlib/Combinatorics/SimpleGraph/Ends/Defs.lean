@@ -7,7 +7,8 @@ module
 
 public import Mathlib.CategoryTheory.CofilteredSystem
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-public import Mathlib.Data.Finite.Set
+
+import Mathlib.Basic.Finite.Set
 
 /-!
 # Ends
@@ -17,7 +18,6 @@ assigning, to each finite set of vertices, the connected components of its compl
 -/
 
 @[expose] public section
-
 
 universe u
 
@@ -54,7 +54,7 @@ instance ComponentCompl.setLike : SetLike (G.ComponentCompl K) V where
   coe := ComponentCompl.supp
   coe_injective _ _ := ComponentCompl.supp_inj.mp
 
-instance : PartialOrder (G.ComponentCompl K) := .ofSetLike (G.ComponentCompl K) V
+instance : PartialOrder (G.ComponentCompl K) := .ofSetLike (G.ComponentCompl K)
 
 @[simp]
 theorem ComponentCompl.mem_supp_iff {v : V} {C : ComponentCompl G K} :
@@ -177,7 +177,7 @@ theorem hom_eq_iff_not_disjoint (C : G.ComponentCompl L) (h : K ⊆ L) (D : G.Co
     refine C.ind fun x xnL => ?_
     exact ⟨x, ⟨xnL, rfl⟩, ⟨fun xK => xnL (h xK), rfl⟩⟩
   · refine C.ind fun x xnL => ?_
-    rintro ⟨x, ⟨_, e₁⟩, _, rfl⟩
+    rintro ⟨x, ⟨_, e₁⟩, -, rfl⟩
     rw [← e₁]
     rfl
 

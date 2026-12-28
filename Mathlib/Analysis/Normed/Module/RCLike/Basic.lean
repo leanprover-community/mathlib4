@@ -5,11 +5,8 @@ Authors: Kalle Kytölä
 -/
 module
 
-public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Analysis.Normed.Module.RCLike.Real
-public import Mathlib.Analysis.Normed.Module.Span
-public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.RCLike.Basic
 
 /-!
 # Normed spaces over R or C
@@ -25,13 +22,12 @@ None.
 * `ContinuousLinearMap.opNorm_bound_of_ball_bound`: A bound on the norms of values of a linear
   map in a ball yields a bound on the operator norm.
 
-## Notes
+## Implementation notes
 
 This file exists mainly to avoid importing `RCLike` in the main normed space theory files.
 -/
 
 public section
-
 
 open Metric
 
@@ -44,20 +40,16 @@ variable [NormedSpace 𝕜 E]
 /-- Lemma to normalize a vector in a normed space `E` over either `ℂ` or `ℝ` to unit length. -/
 @[simp]
 theorem norm_smul_inv_norm {x : E} (hx : x ≠ 0) : ‖(‖x‖⁻¹ : 𝕜) • x‖ = 1 := by
-  have : ‖x‖ ≠ 0 := by simp [hx]
   simp [field, norm_smul]
 
 /-- Lemma to normalize a vector in a normed space `E` over either `ℂ` or `ℝ` to length `r`. -/
 theorem norm_smul_inv_norm' {r : ℝ} (r_nonneg : 0 ≤ r) {x : E} (hx : x ≠ 0) :
     ‖((r : 𝕜) * (‖x‖ : 𝕜)⁻¹) • x‖ = r := by
-  have : ‖x‖ ≠ 0 := by simp [hx]
   simp [field, norm_smul, r_nonneg, rclike_simps]
 
 theorem ContinuousLinearEquiv.coord_norm' {x : E} (h : x ≠ 0) :
     ‖(‖x‖ : 𝕜) • ContinuousLinearEquiv.coord 𝕜 x h‖ = 1 := by
   simp only [norm_smul, RCLike.norm_coe_norm, coord_norm, mul_inv_cancel₀ (mt norm_eq_zero.mp h)]
-
-@[deprecated (since := "2026-02-01")] alias coord_norm' := ContinuousLinearEquiv.coord_norm'
 
 theorem LinearMap.bound_of_sphere_bound {r : ℝ} (r_pos : 0 < r) (c : ℝ) (f : E →ₗ[𝕜] 𝕜)
     (h : ∀ z ∈ sphere (0 : E) r, ‖f z‖ ≤ c) (z : E) : ‖f z‖ ≤ c / r * ‖z‖ := by
@@ -112,6 +104,32 @@ lemma antilipschitz_of_bound_of_norm_one {𝓕 E F : Type*}
     obtain rfl | hx := eq_or_ne x 0
     · simp
     simpa [norm_smul, field] using h ((‖x‖⁻¹ : 𝕜) • x) (norm_smul_inv_norm hx)
+
+lemma Balanced.ofReal_norm_mem_iff {s : Set 𝕜} (hs : Balanced 𝕜 s) {z : 𝕜} :
+    (‖z‖ : 𝕜) ∈ s ↔ z ∈ s := by
+  simpa using hs.smul_mem_iff (x := (1 : 𝕜)) (a := (‖z‖ : 𝕜)) (b := z) (by simp)
+
+lemma Balanced.preimage_ofReal_norm {s : Set 𝕜} (hs : Balanced 𝕜 s) :
+    (fun z : 𝕜 ↦ (‖z‖ : 𝕜)) ⁻¹' s = s :=
+  Set.ext fun _ ↦ hs.ofReal_norm_mem_iff
+
+lemma Balanced.forall_ofReal_norm {s : Set 𝕜} (hs : Balanced 𝕜 s)
+    {P : 𝕜 → Prop} (h : ∀ z ∈ s, P z) : ∀ z ∈ s, P ‖z‖ :=
+  fun _ hz ↦ h _ (hs.ofReal_norm_mem_iff.mpr hz)
+
+lemma Balanced.forall_re_iff_forall_norm {s : Set 𝕜} (hs : Balanced 𝕜 s) {P : ℝ → Prop}
+    (hP : Antitone P) : (∀ z ∈ s, P (RCLike.re z)) ↔ ∀ z ∈ s, P ‖z‖ :=
+  ⟨fun h ↦ by simpa using hs.forall_ofReal_norm h,
+    fun h z hz ↦ hP (RCLike.re_le_norm z) (h z hz)⟩
+
+/-- A version of `ContinuousLinearMap.exists_lt_apply_of_lt_opNorm` for the real part of a
+continuous linear functional. -/
+lemma StrongDual.exists_lt_re_apply_of_lt_opNorm (φ : StrongDual 𝕜 E) {r : ℝ} (hr : r < ‖φ‖) :
+    ∃ x : E, ‖x‖ < 1 ∧ r < RCLike.re (φ x) := by
+  obtain ⟨x, hx, hφx⟩ := φ.exists_lt_apply_of_lt_opNorm hr
+  obtain ⟨y, hy, hφy⟩ := (balanced_ball_zero.image (φ : E →ₗ[𝕜] 𝕜)).ofReal_norm_mem_iff.mpr
+    ⟨x, by simpa using hx, rfl⟩
+  exact ⟨y, by simpa using hy, by rwa [← ContinuousLinearMap.coe_coe, hφy, RCLike.ofReal_re]⟩
 
 variable (𝕜)
 include 𝕜 in

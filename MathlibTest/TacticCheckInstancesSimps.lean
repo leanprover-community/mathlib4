@@ -1,6 +1,17 @@
-import Mathlib.Tactic.Simps
+module
+
+public import Mathlib.Tactic.Simps
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+@[expose] public section
 
 set_option linter.tacticCheckInstances true
+
+/-!
+# Tests for the `tacticCheckInstances` linter on `@[simps]` projections
+-/
 
 /-! ## clean projection, no warning expected -/
 

@@ -5,9 +5,8 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.FieldTheory.Separable
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
 import Mathlib.RingTheory.Finiteness.Quotient
 
@@ -23,7 +22,7 @@ variable (p : Ideal A) (q : Ideal B) [q.LiesOver p]
 section maximal
 
 variable [p.IsMaximal] [q.IsMaximal] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-  [Localization.AtPrime.IsLiesOverAlgebra p q]
+  [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
 
 attribute [local instance] Ideal.Quotient.field
 
@@ -47,8 +46,8 @@ instance [Algebra.IsSeparable p.ResidueField q.ResidueField] :
     (RingEquiv.ofBijective _ p.bijective_algebraMap_quotient_residueField).surjective x
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   apply (RingEquiv.ofBijective _ q.bijective_algebraMap_quotient_residueField).injective
-  simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.symm_apply_apply,
-    RingEquiv.apply_symm_apply]
+  simp only [RingHom.coe_comp, RingEquiv.coe_toRingHom, Function.comp_apply,
+    RingEquiv.symm_apply_apply, RingEquiv.apply_symm_apply]
   simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
 
 variable {p q} in
@@ -61,10 +60,7 @@ end maximal
 section prime
 
 variable [p.IsPrime] [q.IsPrime] [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
-  [Localization.AtPrime.IsLiesOverAlgebra p q]
-
-instance : Algebra.IsAlgebraic (A ⧸ p) p.ResidueField :=
-  IsLocalization.isAlgebraic _ (nonZeroDivisors (A ⧸ p))
+  [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
 
 set_option backward.isDefEq.respectTransparency.types false in
 instance [Algebra.IsIntegral A B] :
@@ -78,7 +74,7 @@ instance [Algebra.IsIntegral A B] :
     refine .of_algebraMap_eq fun x ↦ ?_
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
-  refine .extendScalars (Ideal.injective_algebraMap_quotient_residueField p)
+  exact .extendScalars (Ideal.injective_algebraMap_quotient_residueField p)
 
 end prime
 

@@ -29,13 +29,13 @@ variable {α : Type u} {c d : Cardinal.{u}}
 /-- This function sends finite cardinals to the corresponding natural, and infinite cardinals
   to 0. -/
 noncomputable def toNat : Cardinal →*₀ ℕ :=
-  ENat.toNatHom.comp (.ofClass toENat)
+  ENat.toNatHom.comp toENat.toRingHom
 
 @[simp] lemma toNat_toENat (a : Cardinal) : ENat.toNat (toENat a) = toNat a := rfl
 
 @[simp]
 theorem toNat_ofENat (n : ℕ∞) : toNat n = ENat.toNat n :=
-  congr_arg ENat.toNat <| toENat_ofENat n
+  congr($(toENat_ofENat n).toNat)
 
 @[simp, norm_cast] theorem toNat_natCast (n : ℕ) : toNat n = n := toNat_ofENat n
 
@@ -136,7 +136,7 @@ theorem toNat_eq_one_iff_unique : toNat #α = 1 ↔ Subsingleton α ∧ Nonempty
 
 @[simp]
 theorem toNat_lift (c : Cardinal.{v}) : toNat (lift.{u, v} c) = toNat c := by
-  simp only [← toNat_toENat, toENat_lift]
+  simp [← toNat_toENat]
 
 theorem toNat_congr {β : Type v} (e : α ≃ β) : toNat #α = toNat #β := by
   -- Porting note: Inserted universe hint below

@@ -5,9 +5,7 @@ Authors: Iván Renison
 -/
 module
 
-public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
-public import Mathlib.Combinatorics.SimpleGraph.Maps
 
 /-!
 # Disjoint sum of graphs
@@ -45,11 +43,22 @@ protected def sum (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V ⊕ W
 
 @[inherit_doc] infixl:60 " ⊕g " => SimpleGraph.sum
 
+attribute [grind =] sum_adj
+
 theorem sum_adj_inl : (G ⊕g H).Adj (.inl v) (.inl v') ↔ G.Adj v v' := by
   simp
 
 theorem sum_adj_inr : (G ⊕g H).Adj (.inr w) (.inr w') ↔ H.Adj w w' := by
   simp
+
+theorem map_inl_sup_map_inr : G.map .inl ⊔ H.map .inr = G ⊕g H := by
+  grind
+
+theorem map_inl : G.map .inl = G ⊕g (⊥ : SimpleGraph W) := by
+  grind
+
+theorem map_inr : G.map .inr = (⊥ : SimpleGraph W) ⊕g G := by
+  grind
 
 /-- The disjoint sum is commutative up to isomorphism. `Iso.sumComm` as a graph isomorphism. -/
 @[simps!]
@@ -159,7 +168,7 @@ lemma not_adj_sum_inl_inr (v w) : ¬(G ⊕g H).Adj (.inl v) (.inr w) := by simp
 lemma not_reachable_sum_inl_inr (v w) : ¬(G ⊕g H).Reachable (.inl v) (.inr w) := by
   rintro ⟨p⟩
   have hs : ∀ x : V ⊕ W, x ∉ Set.range .inl ↔ x ∈ Set.range .inr := by simp
-  obtain ⟨⟨d, hadj⟩, _, hd1, hd2⟩ := p.exists_boundary_dart (Set.range .inl) (by simp) (by simp)
+  obtain ⟨⟨d, hadj⟩, -, hd1, hd2⟩ := p.exists_boundary_dart (Set.range .inl) (by simp) (by simp)
   simp only [hs] at hadj hd1 hd2
   obtain ⟨v', hv'⟩ := hd1
   obtain ⟨w', hw'⟩ := hd2

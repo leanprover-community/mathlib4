@@ -21,7 +21,6 @@ public import Mathlib.RingTheory.Ideal.Maximal
 
 @[expose] public section
 
-
 variable {F α β : Type*} {a b : α}
 
 /-- The set of non-invertible elements of a monoid. -/
@@ -48,7 +47,7 @@ theorem one_notMem_nonunits [Monoid α] : (1 : α) ∉ nonunits α :=
 @[simp high] -- High priority shortcut lemma
 theorem map_mem_nonunits_iff [Monoid α] [Monoid β] [FunLike F α β] [MonoidHomClass F α β] (f : F)
     [IsLocalHom f] (a) : f a ∈ nonunits β ↔ a ∈ nonunits α :=
-  ⟨fun h ha => h <| ha.map f, fun h ha => h <| ha.of_map⟩
+  ⟨fun h ha => h <| ha.map f, fun h ha => h ha.of_map⟩
 
 theorem coe_subset_nonunits [Semiring α] {I : Ideal α} (h : I ≠ ⊤) : (I : Set α) ⊆ nonunits α :=
   fun _x hx hu => h <| I.eq_top_of_isUnit_mem hx hu
@@ -63,7 +62,7 @@ theorem exists_max_ideal_of_mem_nonunits [CommSemiring α] (h : a ∈ nonunits �
   use I, Imax
   apply H
   apply Ideal.subset_span
-  exact Set.mem_singleton a
+  exact Set.mem_singleton_self a
 
 namespace Submonoid
 
@@ -72,8 +71,8 @@ variable {C : Type*} [SetLike C α]
 theorem inv_mem_of_isUnit [DivisionMonoid α] [SubmonoidClass C α] {S : C} {a : S} (ha : IsUnit a) :
     (a : α)⁻¹ ∈ S := by
   obtain ⟨u, rfl⟩ := ha
-  convert! u⁻¹.1.2
-  exact (map_inv ((subtype <| ofClass S).comp <| Units.coeHom S) u).symm
+  convert u⁻¹.val.property
+  exact (map_inv ((subtype <| Submonoid.ofClass S).comp <| Units.coeHom S) u).symm
 
 section Group
 
@@ -93,7 +92,7 @@ section GroupWithZero
 variable [GroupWithZero α] [SubmonoidClass C α] {S : C} {a : S}
 
 theorem isUnit_iff_and : IsUnit a ↔ (a : α) ≠ 0 ∧ (a : α)⁻¹ ∈ S where
-  mp h := ⟨(h.map <| subtype <| ofClass S).ne_zero, inv_mem_of_isUnit h⟩
+  mp h := ⟨(h.map <| subtype <| Submonoid.ofClass S).ne_zero, inv_mem_of_isUnit h⟩
   mpr h :=
     ⟨⟨a, ⟨_, h.2⟩, Subtype.ext (mul_inv_cancel₀ h.1), Subtype.ext (inv_mul_cancel₀ h.1)⟩, rfl⟩
 

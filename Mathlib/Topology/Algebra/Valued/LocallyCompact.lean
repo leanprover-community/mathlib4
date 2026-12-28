@@ -5,10 +5,9 @@ Authors: Yakov Pechersky
 -/
 module
 
-public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.Field.ProperSpace
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Mathlib.RingTheory.Ideal.IsPrincipalPowQuotient
+public import Mathlib.RingTheory.LocalRing.Quotient
 public import Mathlib.RingTheory.Valuation.Archimedean
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import Mathlib.Topology.Algebra.Valued.ValuedField
@@ -17,6 +16,7 @@ public import Mathlib.Topology.Algebra.Valued.ValuedField
 # Necessary and sufficient conditions for a locally compact valued field
 
 ## Main Definitions
+
 * `totallyBounded_iff_finite_residueField`: when the valuation ring is a DVR,
   it is totally bounded iff the residue field is finite.
 
@@ -52,14 +52,14 @@ lemma norm_le_one (x : 𝒪[K]) : ‖x‖ ≤ 1 := mem_iff.mp x.prop
 @[simp]
 lemma norm_coe_unit (u : 𝒪[K]ˣ) : ‖((u : 𝒪[K]) : K)‖ = 1 := by
   simpa [← NNReal.coe_inj] using!
-    (Valuation.integer.integers (NormedField.valuation (K := K))).valuation_unit u
+    (Valuation.integer.isIntegers (NormedField.valuation (K := K))).valuation_unit u
 
 lemma norm_unit (u : 𝒪[K]ˣ) : ‖(u : 𝒪[K])‖ = 1 := by
   simp
 
 lemma isUnit_iff_norm_eq_one {u : 𝒪[K]} : IsUnit u ↔ ‖u‖ = 1 := by
   simpa [← NNReal.coe_inj] using!
-    (Valuation.integer.integers (NormedField.valuation (K := K))).isUnit_iff_valuation_eq_one
+    (Valuation.integer.isIntegers (NormedField.valuation (K := K))).isUnit_iff_valuation_eq_one
 
 lemma norm_irreducible_lt_one {ϖ : 𝒪[K]} (h : Irreducible ϖ) : ‖ϖ‖ < 1 :=
   Valuation.integer.v_irreducible_lt_one h
@@ -93,8 +93,10 @@ lemma exists_norm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖ ∧ ‖x‖ < 1 :=
   exists_norm_coe_lt_one K
 
 variable (K) in
-lemma exists_nnnorm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖₊ ∧ ‖x‖₊ < 1 :=
+lemma exists_nnNorm_lt_one : ∃ x : 𝒪[K], 0 < ‖x‖₊ ∧ ‖x‖₊ < 1 :=
   exists_norm_coe_lt_one K
+
+@[deprecated (since := "2026-10-31")] alias exists_nnnorm_lt_one := exists_nnNorm_lt_one
 
 end Valued.integer
 
@@ -108,22 +110,9 @@ section FiniteResidueField
 
 open Valued
 
-lemma finite_quotient_maximalIdeal_pow_of_finite_residueField [IsDiscreteValuationRing 𝒪[K]]
-    (h : Finite 𝓀[K]) (n : ℕ) :
-    Finite (𝒪[K] ⧸ 𝓂[K] ^ n) := by
-  induction n with
-  | zero =>
-    simp only [pow_zero, Ideal.one_eq_top]
-    exact Finite.of_fintype (↥𝒪[K] ⧸ ⊤)
-  | succ n ih =>
-    have : 𝓂[K] ^ (n + 1) ≤ 𝓂[K] ^ n := Ideal.pow_le_pow_right (by simp)
-    replace ih := Finite.of_equiv _ (DoubleQuot.quotQuotEquivQuotOfLE this).symm.toEquiv
-    suffices Finite (Ideal.map (Ideal.Quotient.mk (𝓂[K] ^ (n + 1))) (𝓂[K] ^ n)) from
-      .of_ideal_quotient (.map (Ideal.Quotient.mk _) (𝓂[K] ^ n))
-    exact @Finite.of_equiv _ _ h
-      ((Ideal.quotEquivPowQuotPowSuccEquiv (IsPrincipalIdealRing.principal 𝓂[K])
-        (IsDiscreteValuationRing.not_a_field _) n).trans
-        (Ideal.powQuotPowSuccEquivMapMkPowSuccPow _ n))
+@[deprecated (since := "2026-08-26")]
+alias finite_quotient_maximalIdeal_pow_of_finite_residueField :=
+  IsLocalRing.instFiniteQuotientIdealHPowNatMaximalIdealOfIsNoetherianRingOfResidueField
 
 open scoped Valued
 
@@ -153,7 +142,7 @@ lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).Ran
 
     -- TODO: make Valued.maximalIdeal abbreviations instead of def
     rw [Valued.maximalIdeal, hp.maximalIdeal_eq, ← SetLike.mem_coe,
-      (Valuation.integer.integers _).coe_span_singleton_eq_setOfPred_le_v_algebraMap]
+      (Valuation.integer.isIntegers _).coe_span_singleton_eq_setOfPred_le_v_algebraMap]
     rw [dist_comm] at hy'
     simpa [dist_eq_norm] using! hy'.le
   · intro H
@@ -163,7 +152,7 @@ lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).Ran
     have hp' := Valuation.integer.v_irreducible_lt_one hp
     obtain ⟨n, hn⟩ : ∃ n : ℕ, ‖(p : K)‖ ^ n < ε := exists_pow_lt_of_lt_one εpos
       (toNormedField.norm_lt_one_iff.mpr hp')
-    have hF := finite_quotient_maximalIdeal_pow_of_finite_residueField H n
+    have hF : Finite (𝒪[K] ⧸ 𝓂[K] ^ n) := inferInstance
     refine ⟨Quotient.out '' (Set.univ (α := 𝒪[K] ⧸ (𝓂[K] ^ n))), Set.toFinite _, ?_⟩
     have : {y : 𝒪[K] | v (y : K) ≤ v (p : K) ^ n} = Metric.closedBall 0 (‖p‖ ^ n) := by
       ext
@@ -173,7 +162,7 @@ lemma totallyBounded_iff_finite_residueField [(Valued.v : Valuation K Γ₀).Ran
       this, AddSubgroupClass.coe_norm, Set.image_univ, Set.mem_range, Set.iUnion_exists,
       Set.iUnion_iUnion_eq', Set.iUnion_subset_iff, Metric.vadd_closedBall, vadd_eq_add, add_zero]
     intro
-    exact (Metric.closedBall_subset_ball hn).trans (Set.subset_iUnion_of_subset _ le_rfl)
+    grw [hn, ← Set.subset_iUnion]
 
 end FiniteResidueField
 
@@ -185,15 +174,14 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
     Nonempty (LocallyFiniteOrder (MonoidHom.mrange (Valued.v : Valuation K Γ₀))ˣ) := by
   -- This `change` line will become unnecessary once `MonoidHom.mrange` accepts `MonoidHom`
   -- directly instead of a `MonoidHomClass` instance.
-  change Nonempty (LocallyFiniteOrder (MonoidHom.mrange
-      (MonoidWithZeroHom.ofClass (Valued.v (R := K))))ˣ)
+  change Nonempty (LocallyFiniteOrder (MonoidHom.mrange Valued.v)ˣ)
   -- TODO: generalize to `Valuation.Integer`, which will require showing that `IsCompact`
   -- pulls back across `TopologicalSpace.induced` from a `LocallyCompactSpace`.
   constructor
   refine LocallyFiniteOrder.ofFiniteIcc ?_
   -- We only need to show that we can construct a finite set for some set between
   -- a non-zero `z : Γ₀` and 1, because we can scale/invert this set to cover the whole group.
-  suffices ∀ z : (MonoidHom.mrange (MonoidWithZeroHom.ofClass (Valued.v (R := K))))ˣ,
+  suffices ∀ z : (MonoidHom.mrange Valued.v)ˣ,
       (Set.Icc z 1).Finite by
     rintro x y
     rcases lt_trichotomy y x with hxy | rfl | hxy
@@ -202,7 +190,7 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
       · simp [hxy]
     · simp
     wlog! h : x ≤ 1 generalizing x y
-    · specialize this y⁻¹ x⁻¹ (inv_lt_inv' hxy) (inv_le_one_of_one_le (h.trans hxy).le)
+    · specialize this y⁻¹ x⁻¹ (inv_lt_inv hxy) (inv_le_one_of_one_le (h.trans hxy).le)
       refine (this.inv).subset ?_
       rw [Set.inv_Icc]
       intro
@@ -225,9 +213,8 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
   · rw [Set.Icc_eq_empty_of_lt]
     · exact Set.finite_empty
     · simp [hz1]
-  have z0' : 0 < (z : MonoidHom.mrange (MonoidWithZeroHom.ofClass (Valued.v (R := K)))) := by simp
-  have z0 : 0 < ((z : MonoidHom.mrange (MonoidWithZeroHom.ofClass (Valued.v (R := K)))) : Γ₀) :=
-    Subtype.coe_lt_coe.mpr z0'
+  have z0' : 0 < (z : MonoidHom.mrange (Valued.v (R := K))) := by simp
+  have z0 : 0 < ((z : MonoidHom.mrange (Valued.v (R := K))) : Γ₀) := Subtype.coe_lt_coe.mpr z0'
   have a0 : 0 < v a := by simpa [← ha] using z0
   -- Construct our cover, which has an inner closed ball, and spheres for each element
   -- outside of the closed ball. These are all open sets by the nonarchimedean property.
@@ -239,9 +226,9 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
   · intro w
     simp only [U]
     split_ifs with hw
-    · obtain ⟨b, hb⟩ := MonoidHom.mem_mrange.mp z.1.2
+    · obtain ⟨b, hb⟩ := MonoidHom.mem_mrange.mp z.val.property
       rw [← hb] at z0 ⊢
-      simp only [MonoidWithZeroHom.coe_ofClass, ← v.restrict_le_iff]
+      simp only [← v.restrict_le_iff]
       refine Valued.isOpen_closedBall _ ?_
       rw [ne_eq, ← map_zero v.restrict, v.restrict_inj, map_zero]
       exact z0.ne'
@@ -275,7 +262,6 @@ lemma locallyFiniteOrder_units_mrange_of_isCompact_integer (hc : IsCompact (X :=
     obtain ⟨j, hj, hj'⟩ := hj
     use j, hj
     -- and this `c` is either less than or greater than (or equal to) the threshold element
-    simp only [MonoidWithZeroHom.coe_ofClass] at hc
     split_ifs at hj' with hcj
     · simp only [Set.mem_ofPred_eq, hc, Subtype.coe_le_coe, Units.val_le_val] at hj'
       simp [hcj, le_antisymm hj' hzi]
@@ -293,7 +279,7 @@ lemma isPrincipalIdealRing_of_compactSpace [hc : CompactSpace 𝒪[K]] :
     IsPrincipalIdealRing 𝒪[K] := by
   -- The strategy to show that we have a PIR is by contradiction,
   -- assuming that the range of the valuation is densely ordered.
-  have hi : Valuation.Integers (R := K) Valued.v 𝒪[K] := Valuation.integer.integers v
+  have hi : Valuation.IsIntegers (R := K) Valued.v 𝒪[K] := Valuation.integer.isIntegers v
   have hc : IsCompact (X := K) 𝒪[K] := isCompact_iff_compactSpace.mpr hc
   -- We can also construct that it has a locally finite order, by compactness
   -- which leads to a contradiction.
@@ -309,7 +295,7 @@ lemma isPrincipalIdealRing_of_compactSpace [hc : CompactSpace 𝒪[K]] :
 theorem _root_.Valuation.isNontrivial_iff_not_a_field {K Γ : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ) :
     v.IsNontrivial ↔ IsLocalRing.maximalIdeal v.integer ≠ ⊥ := by
-  simp_rw [ne_eq, eq_bot_iff, v.isNontrivial_iff_exists_lt_one, SetLike.le_def, Ideal.mem_bot,
+  simp_rw [ne_eq, eq_bot_iff, v.isNontrivial_iff_exists_lt_one, le_iff_mem_imp_mem, Ideal.mem_bot,
     not_forall, exists_prop, IsLocalRing.notMem_maximalIdeal.not_right,
     Valuation.Integer.not_isUnit_iff_valuation_lt_one]
   exact ⟨fun ⟨x, hx0, hx1⟩ ↦ ⟨⟨x, hx1.le⟩, by simp [Subtype.ext_iff, *]⟩,

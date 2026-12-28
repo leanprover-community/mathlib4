@@ -5,13 +5,14 @@ Authors: Louis (Yiyang) Liu
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Frullani's integral
 
-This file proves **Frullani's integral**: if `f : ℝ → E` is locally integrable on `(0, ∞)` with
+This file proves *Frullani's integral*: if `f : ℝ → E` is locally integrable on `(0, ∞)` with
 `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`, and `0 < a` and `0 < b`, then
 `∫ x in Ioi 0, x⁻¹ • (f (a * x) - f (b * x)) = log (b / a) • (L - R)`
 (`Frullani.integral_Ioi_eq`), provided the integrand is integrable on `(0, ∞)`.
@@ -92,7 +93,7 @@ lemma norm_integral_inv_smul_sub_le (hf : LocallyIntegrableOn f (Ioi 0)) (ha : 0
             have hx_pos : 0 < x :=
               lt_of_lt_of_le (lt_min ha hb) (uIoc_subset_uIcc hx).1
             rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hx_pos)]
-            exact mul_le_mul_of_nonneg_left (h x hx) (inv_nonneg.2 hx_pos.le)
+            grw [h x hx]
         · exact hint_inv
     _ = δ * |log (b / a)| := by
         simp_rw [mul_comm, intervalIntegral.integral_const_mul, integral_inv_of_pos ha hb]
@@ -172,7 +173,7 @@ lemma tendsto_integral_inv_smul_atTop (hf : LocallyIntegrableOn f (Ioi 0)) (ha :
   rw [dist_eq_norm] at hdist
   exact le_of_lt hdist
 
-/-- **Frullani's integral**, limit form, for functions valued in a complete normed space.
+/-- *Frullani's integral*, limit form, for functions valued in a complete normed space.
 If `f` is locally integrable on `(0, ∞)` with `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`,
 and `0 < a` and `0 < b`, then `∫ x in ε..r, x⁻¹ • (f (a * x) - f (b * x)) → log (b / a) • (L - R)`
 as `ε → 0⁺` and `r → +∞`. -/
@@ -207,7 +208,7 @@ theorem tendsto_intervalIntegral (hf : LocallyIntegrableOn f (Ioi 0)) (ha : 0 < 
   exact ((tendsto_integral_inv_smul_nhdsWithin hf ha hb hL).comp tendsto_fst).sub
     ((tendsto_integral_inv_smul_atTop hf ha hb hR).comp tendsto_snd)
 
-/-- **Frullani's integral** for functions valued in a complete normed space.
+/-- *Frullani's integral* for functions valued in a complete normed space.
 If `f` is locally integrable on `(0, ∞)` with `f x → L` as `x → 0⁺` and `f x → R` as `x → +∞`,
 `0 < a` and `0 < b`, and `x ↦ x⁻¹ • (f (a * x) - f (b * x))` is integrable on `(0, ∞)`, then
 `∫ x in Ioi 0, x⁻¹ • (f (a * x) - f (b * x)) = log (b / a) • (L - R)`. -/

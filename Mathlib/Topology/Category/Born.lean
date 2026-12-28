@@ -6,6 +6,7 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
+public import Mathlib.CategoryTheory.ConcreteCategory.Notation
 public import Mathlib.Topology.Bornology.Hom
 
 /-!
@@ -15,7 +16,6 @@ This defines `Born`, the category of bornologies.
 -/
 
 public section
-
 
 universe u
 
@@ -49,3 +49,13 @@ instance : ConcreteCategory Born (LocallyBoundedMap · ·) where
   ofHom f := f
 
 end Born
+
+section Notation
+
+open Lean.PrettyPrinter.Delaborator
+
+/-- This prints `Born.of X` as `↧X`. -/
+@[app_delab Born.of]
+meta def Born.delabOf : Delab := CategoryTheory.delabOf
+
+end Notation

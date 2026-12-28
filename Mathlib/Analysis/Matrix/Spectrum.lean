@@ -5,12 +5,12 @@ Authors: Alexander Bentkamp
 -/
 module
 
-public import Mathlib.Algebra.Star.UnitaryStarAlgAut
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.LinearAlgebra.Eigenspace.Matrix
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import Mathlib.LinearAlgebra.Matrix.Rank
+
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
 /-! # Spectral theory of Hermitian matrices
 
@@ -42,10 +42,11 @@ theorem spectrum_toLpLin [DecidableEq n] (p : ENNReal) :
   AlgEquiv.spectrum_eq (Matrix.toLinAlgEquiv (PiLp.basisFun p 𝕜 n)) _
 
 /-- The spectral radii of a matrix and its transpose are equal. See `Matrix.spectrum_transpose`. -/
-@[simp] theorem spectralRadius_transpose {K : Type*} [NormedField K] [DecidableEq n]
+@[simp] theorem spectralRadius_transpose {K : Type*} [NormedField K]
     (A : Matrix n n K) :
     spectralRadius K Aᵀ = spectralRadius K A := by
-  simp [spectralRadius]
+  classical
+  simp [spectralRadius_eq_of_unital]
 
 namespace IsHermitian
 
@@ -136,7 +137,7 @@ theorem conjStarAlgAut_star_eigenvectorUnitary :
   apply PiLp.ext fun j ↦ ?_
   simp only [PiLp.smul_apply, PiLp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-/-- **Diagonalization theorem**, **spectral theorem** for matrices; A Hermitian matrix can be
+/-- *Diagonalization theorem*, *spectral theorem* for matrices; A Hermitian matrix can be
 diagonalized by a change of basis. For the spectral theorem on linear maps, see
 `LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply`. -/
 theorem spectral_theorem :

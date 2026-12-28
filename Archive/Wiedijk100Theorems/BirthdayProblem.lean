@@ -3,9 +3,11 @@ Copyright (c) 2021 Eric Rodriguez. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Eric Rodriguez
 -/
-import Mathlib.Data.Fintype.CardEmbedding
-import Mathlib.Probability.UniformOn
-import Mathlib.Probability.Notation
+module
+
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Probability.UniformOn
+public import Mathlib.Probability.Notation
 
 /-!
 # Birthday Problem
@@ -17,12 +19,14 @@ in terms of injective functions. The general result about `Fintype.card (α ↪ 
 uses is `Fintype.card_embedding_eq`.
 -/
 
+@[expose] public section
+
 namespace Theorems100
 
 local notation "|" x "|" => Finset.card x
 local notation "‖" x "‖" => Fintype.card x
 
-/-- **Birthday Problem**: set cardinality interpretation. -/
+/-- *Birthday Problem*: set cardinality interpretation. -/
 theorem birthday :
     2 * ‖Fin 23 ↪ Fin 365‖ < ‖Fin 23 → Fin 365‖ ∧ 2 * ‖Fin 22 ↪ Fin 365‖ > ‖Fin 22 → Fin 365‖ := by
   simp only [Fintype.card_fin, Fintype.card_embedding_eq, Fintype.card_fun]
@@ -41,7 +45,7 @@ theorem Fin.measure_apply {s : Set <| Fin n → Fin m} :
     ℙ s = |s.toFinite.toFinset| / ‖Fin n → Fin m‖ := by
   rw [volume, measureSpace, uniformOn_univ, Measure.count_apply_finite]
 
-/-- **Birthday Problem**: first probabilistic interpretation. -/
+/-- *Birthday Problem*: first probabilistic interpretation. -/
 theorem birthday_measure :
     ℙ ({f | f.Injective} : Set (Fin 23 → Fin 365)) < 1 / 2 := by
   rw [Fin.measure_apply]

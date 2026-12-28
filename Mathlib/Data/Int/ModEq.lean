@@ -6,10 +6,10 @@ Authors: Chris Hughes
 module
 
 public import Mathlib.Data.Nat.ModEq
+
 import Mathlib.Data.Int.Cast.Lemmas
 
 /-!
-
 # Congruences modulo an integer
 
 This file defines the equivalence relation `a ≡ b [ZMOD n]` on the integers, similarly to how
@@ -19,11 +19,9 @@ which is defined to be `a % n = b % n` for integers `a b n`.
 ## Tags
 
 modeq, congruence, mod, MOD, modulo, integers
-
 -/
 
 @[expose] public section
-
 
 /-- `a ≡ b [ZMOD n]` when `a % n = b % n`. -/
 @[wikidata Q3773677]
@@ -70,9 +68,6 @@ protected theorem refl (a : ℤ) : a ≡ a [ZMOD n] :=
 protected theorem rfl : a ≡ a [ZMOD n] :=
   ModEq.refl _
 
-instance : Std.Refl (ModEq n) :=
-  ⟨ModEq.refl⟩
-
 @[symm]
 protected theorem symm : a ≡ b [ZMOD n] → b ≡ a [ZMOD n] :=
   Eq.symm
@@ -81,8 +76,10 @@ protected theorem symm : a ≡ b [ZMOD n] → b ≡ a [ZMOD n] :=
 protected theorem trans : a ≡ b [ZMOD n] → b ≡ c [ZMOD n] → a ≡ c [ZMOD n] :=
   Eq.trans
 
-instance : IsTrans ℤ (ModEq n) where
-  trans := @Int.ModEq.trans n
+instance : IsEquiv ℤ (ModEq n) where
+  refl := .refl
+  symm _ _ := .symm
+  trans _ _ _ := .trans
 
 protected theorem eq : a ≡ b [ZMOD n] → a % n = b % n := id
 
@@ -140,7 +137,7 @@ protected theorem mul_right' (h : a ≡ b [ZMOD n]) : a * c ≡ b * c [ZMOD n * 
 
 @[gcongr]
 protected theorem add (h₁ : a ≡ b [ZMOD n]) (h₂ : c ≡ d [ZMOD n]) : a + c ≡ b + d [ZMOD n] :=
-  modEq_iff_dvd.2 <| by convert! Int.dvd_add h₁.dvd h₂.dvd using 1; lia
+  modEq_iff_dvd.2 <| by convert Int.dvd_add h₁.dvd h₂.dvd using 1; lia
 
 protected theorem add_left (c : ℤ) (h : a ≡ b [ZMOD n]) : c + a ≡ c + b [ZMOD n] :=
   ModEq.rfl.add h
@@ -217,31 +214,44 @@ theorem cancel_left_div_gcd (hm : 0 < m) (h : c * a ≡ c * b [ZMOD m]) : a ≡ 
   cancel_right_div_gcd hm <| by simpa [mul_comm] using h
 
 theorem of_div (h : a / c ≡ b / c [ZMOD m / c]) (ha : c ∣ a) (ha : c ∣ b) (ha : c ∣ m) :
-    a ≡ b [ZMOD m] := by convert! h.mul_left' <;> rwa [Int.mul_ediv_cancel']
+    a ≡ b [ZMOD m] := by convert h.mul_left' <;> rwa [Int.mul_ediv_cancel']
 
-/-- Cancel left multiplication on both sides of the `≡` and in the modulus.
+/--
+Cancel left multiplication on both sides of the `≡` and in the modulus.
 
 For cancelling left multiplication in the modulus, see `Int.ModEq.of_mul_left`. -/
-protected theorem mul_left_cancel' (hc : c ≠ 0) :
+protected theorem mul_left_cancel (hc : c ≠ 0) :
     c * a ≡ c * b [ZMOD c * m] → a ≡ b [ZMOD m] := by
   simp only [modEq_iff_dvd, ← Int.mul_sub]
   exact Int.dvd_of_mul_dvd_mul_left hc
 
-protected theorem mul_left_cancel_iff' (hc : c ≠ 0) :
-    c * a ≡ c * b [ZMOD c * m] ↔ a ≡ b [ZMOD m] :=
-  ⟨ModEq.mul_left_cancel' hc, Int.ModEq.mul_left'⟩
+@[deprecated (since := "2026-11-23")] protected alias mul_left_cancel' := Int.ModEq.mul_left_cancel
 
-/-- Cancel right multiplication on both sides of the `≡` and in the modulus.
+protected theorem mul_left_cancel_iff (hc : c ≠ 0) :
+    c * a ≡ c * b [ZMOD c * m] ↔ a ≡ b [ZMOD m] :=
+  ⟨ModEq.mul_left_cancel hc, Int.ModEq.mul_left'⟩
+
+@[deprecated (since := "2026-11-23")]
+protected alias mul_left_cancel_iff' := Int.ModEq.mul_left_cancel_iff
+
+/--
+Cancel right multiplication on both sides of the `≡` and in the modulus.
 
 For cancelling right multiplication in the modulus, see `Int.ModEq.of_mul_right`. -/
-protected theorem mul_right_cancel' (hc : c ≠ 0) :
+protected theorem mul_right_cancel (hc : c ≠ 0) :
     a * c ≡ b * c [ZMOD m * c] → a ≡ b [ZMOD m] := by
   simp only [modEq_iff_dvd, ← Int.sub_mul]
   exact Int.dvd_of_mul_dvd_mul_right hc
 
-protected theorem mul_right_cancel_iff' (hc : c ≠ 0) :
+@[deprecated (since := "2026-11-23")]
+protected alias mul_right_cancel' := Int.ModEq.mul_right_cancel
+
+protected theorem mul_right_cancel_iff (hc : c ≠ 0) :
     a * c ≡ b * c [ZMOD m * c] ↔ a ≡ b [ZMOD m] :=
-  ⟨ModEq.mul_right_cancel' hc, ModEq.mul_right'⟩
+  ⟨ModEq.mul_right_cancel hc, ModEq.mul_right'⟩
+
+@[deprecated (since := "2026-11-23")]
+protected alias mul_right_cancel_iff' := Int.ModEq.mul_right_cancel_iff
 
 theorem dvd_iff (h : a ≡ b [ZMOD n]) : n ∣ a ↔ n ∣ b := by
   simp only [← modEq_zero_iff_dvd]
@@ -360,7 +370,7 @@ theorem modEq_and_modEq_iff_modEq_lcm {a b m n : ℤ} :
 
 theorem modEq_and_modEq_iff_modEq_mul {a b m n : ℤ} (hmn : m.natAbs.Coprime n.natAbs) :
     a ≡ b [ZMOD m] ∧ a ≡ b [ZMOD n] ↔ a ≡ b [ZMOD m * n] := by
-  convert! ← modEq_and_modEq_iff_modEq_lcm using 1
+  convert ← modEq_and_modEq_iff_modEq_lcm using 1
   rw [lcm_eq_mul_iff.mpr (.inr <| .inr hmn), ← natAbs_mul, modEq_natAbs]
 
 theorem gcd_a_modEq (a b : ℕ) : (a : ℤ) * Nat.gcdA a b ≡ Nat.gcd a b [ZMOD b] := by

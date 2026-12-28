@@ -5,15 +5,14 @@ Authors: Antoine Chambert-Loir, María-Inés de Frutos—Fernández
 -/
 module
 
-public import Mathlib.RingTheory.PowerSeries.Basic
 public import Mathlib.Combinatorics.Enumerative.Bell
-public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.PowerSeries.Basic
 
 /-! # Divided powers
 
 Let `A` be a commutative (semi)ring and `I` be an ideal of `A`.
-A *divided power* structure on `I` is the datum of operations `a n ↦ dpow a n`
+A _divided power_ structure on `I` is the datum of operations `a n ↦ dpow a n`
 satisfying relations that model the intuitive formula `dpow n a = a ^ n / n !` and
 collected by the structure `DividedPowers`. The list of axioms is embedded in the structure:
 To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, extended by 0.
@@ -22,6 +21,7 @@ To avoid coercions, we rather consider `DividedPowers.dpow : ℕ → A → A`, e
 * `DividedPowers.dpow_mem` : `dpow n x ∈ I` for `n ≠ 0`
 
 For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
+
 * `DividedPowers.dpow_zero` : `dpow 0 x = 1`
 * `DividedPowers.dpow_one` : `dpow 1 x = 1`
 * `DividedPowers.dpow_add` :
@@ -43,16 +43,14 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
 
 ## References
 
-* [P. Berthelot (1974), *Cohomologie cristalline des schémas de
-  caractéristique $p$ > 0*][Berthelot-1974]
+* {cite "Berthelot-1974"}[P. Berthelot (1974), _Cohomologie cristalline des schémas de
+  caractéristique `p` > 0_]
+* {cite "BerthelotOgus-1978"}[P. Berthelot and A. Ogus (1978), _Notes on crystalline
+  cohomology_]
 
-* [P. Berthelot and A. Ogus (1978), *Notes on crystalline
-  cohomology*][BerthelotOgus-1978]
-
-* [N. Roby (1963), *Lois polynomes et lois formelles en théorie des
-  modules*][Roby-1963]
-
-* [N. Roby (1965), *Les algèbres à puissances dividées*][Roby-1965]
+* {cite "Roby-1963"}[N. Roby (1963), _Lois polynomes et lois formelles en théorie des
+  modules_]
+* {cite "Roby-1965"}[N. Roby (1965), _Les algèbres à puissances dividées_]
 
 ## Discussion
 
@@ -60,9 +58,7 @@ For `x y : A` and `m n : ℕ` such that `x ∈ I` and `y ∈ I`, one has
   but several ideals of the same ring might be considered.
   Without any explicit mention of the ideal, it is not clear whether such structures
   should be provided as instances.
-
 * We do not provide any notation such as `a ^[n]` for `dpow a n`.
-
 -/
 
 @[expose] public section
@@ -159,7 +155,7 @@ theorem DividedPowers.ext (hI : DividedPowers I) (hI' : DividedPowers I)
 theorem DividedPowers.coe_injective :
     Function.Injective (fun (h : DividedPowers I) ↦ (h : ℕ → A → A)) := fun hI hI' h ↦ by
   ext n x
-  exact congr_fun (congr_fun h n) x
+  congrm $h n x
 
 end DividedPowersDefinition
 
@@ -227,7 +223,7 @@ theorem dpow_eval_zero {n : ℕ} (hn : n ≠ 0) : hI.dpow n 0 = 0 := by
 /-- If an element of a divided power ideal is killed by multiplication
 by some nonzero integer `n`, then its `n`th power is zero.
 
-Proposition 1.2.7 of [Berthelot-1974], part (i). -/
+Proposition 1.2.7 of {cite "Berthelot-1974"}[Berthelot 1974], part (i). -/
 theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ I → n • y = 0)
     (hI : DividedPowers I) (ha : a ∈ I) : a ^ n = 0 := by
   have h_fac : (n ! : A) * hI.dpow n a = n • ((n - 1)! : A) * hI.dpow n a := by
@@ -238,7 +234,7 @@ theorem nilpotent_of_mem_dpIdeal {n : ℕ} (hn : n ≠ 0) (hnI : ∀ {y}, y ∈ 
 /-- If J is another ideal of A with divided powers,
 then the divided powers of I and J coincide on I • J
 
-[Berthelot-1974], 1.6.1 (ii) -/
+{cite "Berthelot-1974"}[Berthelot 1974], 1.6.1 (ii) -/
 theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a ∈ I • J) :
     hI.dpow n a = hJ.dpow n a := by
   induction ha using Submodule.smul_induction_on' generalizing n with
@@ -255,7 +251,7 @@ theorem coincide_on_smul {J : Ideal A} (hJ : DividedPowers J) {n : ℕ} (ha : a 
 
 /-- A product of divided powers is a multinomial coefficient times the divided power
 
-[Roby-1965], formula (III') -/
+{cite "Roby-1965"}[Roby 1965], formula (III') -/
 theorem prod_dpow {ι : Type*} {s : Finset ι} {n : ι → ℕ} (ha : a ∈ I) :
     (s.prod fun i ↦ hI.dpow (n i) a) = multinomial s n * hI.dpow (s.sum n) a := by
   classical
@@ -320,7 +316,7 @@ theorem dpow_sum' {M : Type*} [AddCommMonoid M] {I : AddSubmonoid M} (dpow : ℕ
       conv_lhs => rw [← m.fill_filterNe a]
       exact Sym.count_coe_fill_of_ne (ne_of_mem_of_not_mem hi ha)
     · intro m hm
-      convert! sym_filterNe_mem a hm
+      convert sym_filterNe_mem a hm
       rw [erase_insert ha]
 
 variable {ι : Type*} [DecidableEq ι]
@@ -351,11 +347,11 @@ theorem dpow_linearCombination {S : Type*} [CommSemiring S] [Algebra A S] {J : I
   rw [Algebra.smul_def, hJ.dpow_mul (hx i hi), ← map_pow, ← Algebra.smul_def]
 
 /-- Given a nonempty `s : Finset ι` and a family `r : ι → R` such that `r i ∈ I` for all `i ∈ S`,
-  one has `hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (s.card - 1) • (∏ i ∈ s, hI.dpow n (r i))`
+  one has `hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (#s - 1) • (∏ i ∈ s, hI.dpow n (r i))`
   for all `n : ℕ`. -/
 theorem dpow_prod {ι : Type*} {r : ι → A} {s : Finset ι} (hs : s.Nonempty)
     (hs' : ∀ i ∈ s, r i ∈ I) {n : ℕ} :
-    hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (s.card - 1) • (∏ i ∈ s, hI.dpow n (r i)) := by
+    hI.dpow n (∏ i ∈ s, r i) = n.factorial ^ (#s - 1) • (∏ i ∈ s, hI.dpow n (r i)) := by
   classical
   induction s using Finset.induction with
   | empty => simp_all
@@ -382,7 +378,7 @@ section Equiv
 /- ## Relation of divided powers with ring equivalences -/
 
 variable {A B : Type*} [CommSemiring A] {I : Ideal A} [CommSemiring B] {J : Ideal B}
-  {e : A ≃+* B} (h : I.map e = J)
+  {e : A ≃+* B} (h : I.map e.toRingHom = J)
 
 /-- Transfer divided powers under an equivalence -/
 def ofRingEquiv (hI : DividedPowers I) : DividedPowers J where
@@ -431,7 +427,7 @@ theorem ofRingEquiv_dpow_apply (hI : DividedPowers I) {n : ℕ} {a : A} :
 /-- Transfer divided powers under an equivalence (Equiv version) -/
 def equiv : DividedPowers I ≃ DividedPowers J where
   toFun := ofRingEquiv h
-  invFun := ofRingEquiv (show map e.symm J = I by rw [← h]; exact I.map_of_equiv e)
+  invFun := ofRingEquiv (show map e.symm.toRingHom J = I by rw [← h]; exact I.map_of_equiv e)
   left_inv := fun hI ↦ by ext n a; simp [ofRingEquiv]
   right_inv := fun hJ ↦ by ext n b; simp [ofRingEquiv]
 
