@@ -260,9 +260,8 @@ theorem exists_algHom_adjoin_of_splits' :
     · simp_rw [← SetLike.coe_subset_coe, coe_restrictScalars, adjoin_subset_adjoin_iff]
       exact ⟨subset_adjoin_of_subset_left S (F := L'.toSubfield) le_rfl, subset_adjoin _ _⟩
     · ext x
-      let y := e x
-      refine Eq.trans congr($hφ y) ?_
-      simp [f', y]
+      refine Eq.trans congr($hφ (e x)) ?_
+      simp [f']
   let : Algebra L L' := e.toRingHom.toAlgebra
   have : IsScalarTower L L' E := IsScalarTower.of_algebraMap_eq' rfl
   refine ⟨(hK s hs).1.tower_top, (hK s hs).1.minpoly_splits_tower_top' ?_⟩
