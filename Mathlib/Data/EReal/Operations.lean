@@ -592,6 +592,21 @@ lemma iInf_add [Nonempty ι] (ha : a ≠ ⊤) : (⨅ i, u i) + a = ⨅ i, u i + 
 lemma add_iInf [Nonempty ι] (ha : a ≠ ⊤) : a + ⨅ i, u i = ⨅ i, a + u i := by
   simp [add_comm a, iInf_add _ ha]
 
+lemma neg_iSup : -⨆ i, u i = ⨅ i, -u i := negOrderIso.map_iSup u
+
+lemma neg_iInf : -⨅ i, u i = ⨆ i, -u i := negOrderIso.map_iInf u
+
+lemma iSup_sub : (⨆ i, u i) - a = ⨆ i, u i - a := iSup_add u
+
+lemma sub_iSup [Nonempty ι] (ha : a ≠ ⊤) : a - ⨆ i, u i = ⨅ i, a - u i := by
+  simp [sub_eq_add_neg, neg_iSup, add_iInf _ ha]
+
+lemma iInf_sub [Nonempty ι] (ha : a ≠ ⊥) : (⨅ i, u i) - a = ⨅ i, u i - a :=
+  iInf_add u (by simpa)
+
+lemma sub_iInf : a - ⨅ i, u i = ⨆ i, a - u i := by
+  simp [sub_eq_add_neg, neg_iInf, add_iSup]
+
 end iSupInf
 
 /-! ## Multiplication -/
