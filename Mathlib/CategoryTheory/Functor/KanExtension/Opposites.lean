@@ -61,16 +61,14 @@ variable (L F) in
 along `L.op`. -/
 @[simps]
 def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtension F.op where
-  functor :=
-    { obj E := E.unop.op
-      map f := CostructuredArrow.homMk (NatTrans.op f.unop.right) (by
-        ext X
-        exact congr($(StructuredArrow.w f.unop).app X.unop)) }
-  inverse :=
-    { obj E := .op E.unop
-      map f := .op <| StructuredArrow.homMk (NatTrans.unop f.left) (by
-        ext X
-        exact congr(($(CostructuredArrow.w f).app (.op X)).unop)) }
+  functor.obj E := E.unop.op
+  functor.map f := CostructuredArrow.homMk (NatTrans.op f.unop.right) (by
+    ext X
+    exact congr($(StructuredArrow.w f.unop).app X.unop))
+  inverse.obj E := .op E.unop
+  inverse.map f := .op <| StructuredArrow.homMk (NatTrans.unop f.left) (by
+    ext X
+    exact congr(($(CostructuredArrow.w f).app (.op X)).unop))
   unitIso := NatIso.ofComponents (fun E ↦
     (StructuredArrow.isoMk (f := E.unop.op.unop) (f' := E.unop) E.unop.right.opUnopIso
       (by ext; exact Category.comp_id _)).op) fun f ↦ Quiver.Hom.unop_inj (by
@@ -90,16 +88,14 @@ variable (L F) in
 along `L.op`. -/
 @[simps]
 def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExtension F.op where
-  functor :=
-    { obj E := E.unop.op
-      map f := StructuredArrow.homMk (NatTrans.op f.unop.left) (by
-        ext X
-        exact congr($(CostructuredArrow.w f.unop).app X.unop)) }
-  inverse :=
-    { obj E := .op E.unop
-      map f := .op <| CostructuredArrow.homMk (NatTrans.unop f.right) (by
-        ext X
-        exact congr(($(StructuredArrow.w f).app (.op X)).unop)) }
+  functor.obj E := E.unop.op
+  functor.map f := StructuredArrow.homMk (NatTrans.op f.unop.left) (by
+    ext X
+    exact congr($(CostructuredArrow.w f.unop).app X.unop))
+  inverse.obj E := .op E.unop
+  inverse.map f := .op <| CostructuredArrow.homMk (NatTrans.unop f.right) (by
+    ext X
+    exact congr(($(StructuredArrow.w f).app (.op X)).unop))
   unitIso := NatIso.ofComponents (fun E ↦
     (CostructuredArrow.isoMk (f := E.unop.op.unop) (f' := E.unop) E.unop.left.opUnopIso
       (by ext; exact Category.id_comp _)).op) fun f ↦ Quiver.Hom.unop_inj (by
