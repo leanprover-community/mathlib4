@@ -21,7 +21,7 @@ universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
 
-open Limits
+open Limits Opposite
 
 variable {C : Type u₁} {D : Type u₂} {H : Type u₃} [Category.{v₁} C] [Category.{v₂} D]
   [Category.{v₃} H] {L : C ⥤ D} {F : C ⥤ H}
@@ -128,27 +128,35 @@ def RightExtension.isPointwiseRightKanExtensionAtOpEquiv (E : L.RightExtension F
 extension. -/
 def LeftExtension.isPointwiseLeftKanExtensionOpEquiv (E : L.LeftExtension F) :
     E.IsPointwiseLeftKanExtension ≃ E.op.IsPointwiseRightKanExtension :=
-  equivOfSubsingletonOfSubsingleton
-    (fun h Y ↦ E.isPointwiseLeftKanExtensionAtOpEquiv Y.unop (h Y.unop))
-    (fun h Y ↦ (E.isPointwiseLeftKanExtensionAtOpEquiv Y).symm (h (.op Y)))
+  equivToOpposite.piCongr E.isPointwiseLeftKanExtensionAtOpEquiv
 
 /-- `E` is a pointwise right Kan extension if and only if `E.op` is a pointwise left Kan
 extension. -/
 def RightExtension.isPointwiseRightKanExtensionOpEquiv (E : L.RightExtension F) :
     E.IsPointwiseRightKanExtension ≃ E.op.IsPointwiseLeftKanExtension :=
-  equivOfSubsingletonOfSubsingleton
-    (fun h Y ↦ E.isPointwiseRightKanExtensionAtOpEquiv Y.unop (h Y.unop))
-    (fun h Y ↦ (E.isPointwiseRightKanExtensionAtOpEquiv Y).symm (h (.op Y)))
+  equivToOpposite.piCongr E.isPointwiseRightKanExtensionAtOpEquiv
 
 lemma isLeftKanExtension_iff_op {F' : D ⥤ H} (α : F ⟶ L ⋙ F') :
-    F'.IsLeftKanExtension α ↔ F'.op.IsRightKanExtension (LeftExtension.mk F' α).op.hom :=
-  ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
+    F'.IsLeftKanExtension α ↔ F'.op.IsRightKanExtension ((opComp L F').inv ≫ NatTrans.op α) := by
+  have h : (opComp L F').inv ≫ NatTrans.op α = (LeftExtension.mk F' α).op.hom := by cat_disch
+  rw [h]
+  exact ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
     fun ⟨⟨h⟩⟩ ↦ ⟨⟨(LeftExtension.mk F' α).isUniversalOpEquiv.symm h⟩⟩⟩
 
 lemma isRightKanExtension_iff_op {F' : D ⥤ H} (α : L ⋙ F' ⟶ F) :
-    F'.IsRightKanExtension α ↔ F'.op.IsLeftKanExtension (RightExtension.mk F' α).op.hom :=
-  ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
+    F'.IsRightKanExtension α ↔ F'.op.IsLeftKanExtension (NatTrans.op α ≫ (opComp L F').hom) := by
+  have h : NatTrans.op α ≫ (opComp L F').hom = (RightExtension.mk F' α).op.hom := by cat_disch
+  rw [h]
+  exact ⟨fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv h⟩⟩,
     fun ⟨⟨h⟩⟩ ↦ ⟨⟨(RightExtension.mk F' α).isUniversalOpEquiv.symm h⟩⟩⟩
+
+instance {F' : D ⥤ H} (α : F ⟶ L ⋙ F') [F'.IsLeftKanExtension α] :
+    F'.op.IsRightKanExtension ((opComp L F').inv ≫ NatTrans.op α) :=
+  (isLeftKanExtension_iff_op α).mp inferInstance
+
+instance {F' : D ⥤ H} (α : L ⋙ F' ⟶ F) [F'.IsRightKanExtension α] :
+    F'.op.IsLeftKanExtension (NatTrans.op α ≫ (opComp L F').hom) :=
+  (isRightKanExtension_iff_op α).mp inferInstance
 
 variable (L F)
 
@@ -180,12 +188,24 @@ lemma hasPointwiseRightKanExtensionAt_iff_op (Y : D) :
 
 lemma hasPointwiseLeftKanExtension_iff_op :
     L.HasPointwiseLeftKanExtension F ↔ L.op.HasPointwiseRightKanExtension F.op :=
-  ⟨fun h Y ↦ (hasPointwiseLeftKanExtensionAt_iff_op L F Y.unop).mp (h Y.unop),
-    fun h Y ↦ (hasPointwiseLeftKanExtensionAt_iff_op L F Y).mpr (h (.op Y))⟩
+  equivToOpposite.forall_congr (hasPointwiseLeftKanExtensionAt_iff_op L F)
 
 lemma hasPointwiseRightKanExtension_iff_op :
     L.HasPointwiseRightKanExtension F ↔ L.op.HasPointwiseLeftKanExtension F.op :=
-  ⟨fun h Y ↦ (hasPointwiseRightKanExtensionAt_iff_op L F Y.unop).mp (h Y.unop),
-    fun h Y ↦ (hasPointwiseRightKanExtensionAt_iff_op L F Y).mpr (h (.op Y))⟩
+  equivToOpposite.forall_congr (hasPointwiseRightKanExtensionAt_iff_op L F)
+
+instance [L.HasLeftKanExtension F] : L.op.HasRightKanExtension F.op :=
+  (hasLeftKanExtension_iff_op L F).mp inferInstance
+
+instance [L.HasRightKanExtension F] : L.op.HasLeftKanExtension F.op :=
+  (hasRightKanExtension_iff_op L F).mp inferInstance
+
+instance (Y : Dᵒᵖ) [L.HasPointwiseLeftKanExtensionAt F Y.unop] :
+    L.op.HasPointwiseRightKanExtensionAt F.op Y :=
+  (hasPointwiseLeftKanExtensionAt_iff_op L F Y.unop).mp inferInstance
+
+instance (Y : Dᵒᵖ) [L.HasPointwiseRightKanExtensionAt F Y.unop] :
+    L.op.HasPointwiseLeftKanExtensionAt F.op Y :=
+  (hasPointwiseRightKanExtensionAt_iff_op L F Y.unop).mp inferInstance
 
 end CategoryTheory.Functor
