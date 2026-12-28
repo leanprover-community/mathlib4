@@ -25,8 +25,8 @@ ensure that in the end one needs at most `N` families of balls, the crucial prop
 underlying metric space is that there should be no satellite configuration of `N + 1` points.
 
 This file is devoted to the study of this property in vector spaces: we prove the main result
-of [Füredi and Loeb, On the best constant for the Besicovitch covering theorem][furedi-loeb1994],
-which shows that the optimal such `N` in a vector space coincides with the maximal number
+of {cite "furedi-loeb1994"}[Füredi and Loeb, On the best constant for the Besicovitch covering
+theorem], which shows that the optimal such `N` in a vector space coincides with the maximal number
 of points one can put inside the unit ball of radius `2` under the condition that their distances
 are bounded below by `1`.
 In particular, this number is bounded by `5 ^ dim` by a straightforward measure argument.
@@ -150,14 +150,14 @@ theorem card_le_of_separated (s : Finset E) (hs : ∀ c ∈ s, ‖c‖ ≤ 2)
 theorem multiplicity_le : multiplicity E ≤ 5 ^ finrank ℝ E := by
   apply csSup_le
   · refine ⟨0, ⟨∅, by simp⟩⟩
-  · rintro _ ⟨s, ⟨rfl, h⟩⟩
+  · rintro - ⟨s, ⟨rfl, h⟩⟩
     exact Besicovitch.card_le_of_separated s h.1 h.2
 
 theorem card_le_multiplicity {s : Finset E} (hs : ∀ c ∈ s, ‖c‖ ≤ 2)
     (h's : ∀ c ∈ s, ∀ d ∈ s, c ≠ d → 1 ≤ ‖c - d‖) : s.card ≤ multiplicity E := by
   apply le_csSup
   · refine ⟨5 ^ finrank ℝ E, ?_⟩
-    rintro _ ⟨s, ⟨rfl, h⟩⟩
+    rintro - ⟨s, ⟨rfl, h⟩⟩
     exact Besicovitch.card_le_of_separated s h.1 h.2
   · simp only [mem_ofPred_eq, Ne]
     exact ⟨s, rfl, hs, h's⟩
@@ -196,7 +196,7 @@ theorem exists_goodδ :
   choose! F hF using this
   -- Choose a converging subsequence when `δ → 0`.
   have : ∃ f : Fin N → E, (∀ i : Fin N, ‖f i‖ ≤ 2) ∧ Pairwise fun i j => 1 ≤ ‖f i - f j‖ := by
-    obtain ⟨u, _, zero_lt_u, hu⟩ :
+    obtain ⟨u, -, zero_lt_u, hu⟩ :
       ∃ u : ℕ → ℝ,
         (∀ m n : ℕ, m < n → u n < u m) ∧ (∀ n : ℕ, 0 < u n) ∧ Filter.Tendsto u Filter.atTop (𝓝 0) :=
       exists_seq_strictAnti_tendsto (0 : ℝ)

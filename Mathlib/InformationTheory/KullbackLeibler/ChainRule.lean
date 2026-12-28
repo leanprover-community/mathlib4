@@ -11,9 +11,6 @@ public import Mathlib.Probability.Notation
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.Probability.Kernel.Composition.RadonNikodym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Chain rule for the Kullback-Leibler divergence
 
@@ -200,7 +197,7 @@ lemma klDiv_compProd_left : klDiv (μ ⊗ₘ κ) (ν ⊗ₘ κ) = klDiv μ ν :=
     simp
 
 variable (μ ν κ η) in
-/-- **Chain rule** for the Kullback-Leibler divergence, with conditional KL expressed using
+/-- *Chain rule* for the Kullback-Leibler divergence, with conditional KL expressed using
 composition-products.
 This version holds without any assumption on the measurable spaces. -/
 theorem klDiv_compProd_eq_add : klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η) := by

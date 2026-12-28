@@ -121,13 +121,15 @@ theorem not_bddAbove_fp_family [Small.{u} ι] (H : ∀ i, IsNormal (f i)) :
     ¬ BddAbove (⋂ i, Function.fixedPoints (f i)) := by
   rw [not_bddAbove_iff]
   refine fun a ↦ ⟨nfpFamily f (succ a), ?_, (lt_succ a).trans_le (le_nfpFamily f _)⟩
-  rintro _ ⟨i, rfl⟩
+  rintro - ⟨i, rfl⟩
   exact nfpFamily_fp (H i) _
 
-/-- The derivative of a family of normal functions is the sequence of their common fixed points.
+/--
+The derivative of a family of normal functions is the sequence of their common fixed points.
 
 This is defined for all functions such that `Ordinal.derivFamily_zero`,
-`Ordinal.derivFamily_add_one`, and `Ordinal.derivFamily_limit` are satisfied. -/
+`Ordinal.derivFamily_add_one`, and `Ordinal.derivFamily_limit` are satisfied.
+-/
 def derivFamily (f : ι → Ordinal.{u} → Ordinal.{u}) (o : Ordinal.{u}) : Ordinal.{u} :=
   limitRecOn o (nfpFamily f 0) (fun _ IH => nfpFamily f (succ IH))
     fun a _ g => ⨆ b : Set.Iio a, g _ b.property
@@ -318,9 +320,11 @@ theorem not_bddAbove_fp (H : IsNormal f) : ¬ BddAbove (Function.fixedPoints f) 
   convert not_bddAbove_fp_family fun _ : Unit => H
   exact (Set.iInter_const _).symm
 
-/-- The derivative of a normal function `f` is the sequence of fixed points of `f`.
+/--
+The derivative of a normal function `f` is the sequence of fixed points of `f`.
 
-This is defined as `Ordinal.derivFamily` applied to a trivial family consisting only of `f`. -/
+This is defined as `Ordinal.derivFamily` applied to a trivial family consisting only of `f`.
+-/
 def deriv (f : Ordinal → Ordinal) : Ordinal → Ordinal :=
   derivFamily fun _ : Unit => f
 

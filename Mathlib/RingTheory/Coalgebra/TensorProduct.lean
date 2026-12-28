@@ -11,9 +11,6 @@ public import Mathlib.RingTheory.Coalgebra.Equiv
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tensor products of coalgebras
 
@@ -98,9 +95,9 @@ private lemma coassoc :
   ext x y
   let F : A ⊗[S] (A ⊗[S] A) ⊗[R] (B ⊗[R] (B ⊗[R] B)) ≃ₗ[S]
     A ⊗[R] B ⊗[S] (A ⊗[R] B ⊗[S] (A ⊗[R] B)) :=
-    AlgebraTensorModule.tensorTensorTensorComm _ _ _ _ _ _ _ _ ≪≫ₗ
+    AlgebraTensorModule.tensorTensorTensorComm .. ≪≫ₗ
       AlgebraTensorModule.congr (.refl _ _)
-        (AlgebraTensorModule.tensorTensorTensorComm _ _ _ _ _ _ _ _)
+        (AlgebraTensorModule.tensorTensorTensorComm ..)
   let F' : A ⊗[S] (A ⊗[S] A) ⊗[R] (B ⊗[R] (B ⊗[R] B)) →ₗ[S]
       A ⊗[R] B ⊗[S] (A ⊗[R] B ⊗[S] (A ⊗[R] B)) :=
     TensorProduct.mapOfCompatibleSMul .. ∘ₗ
@@ -140,7 +137,7 @@ instance instCoalgebra : Coalgebra S (A ⊗[R] B) where
       dsimp
       rw [tmul_smul, smul_assoc, one_smul, smul_tmul']
     · dsimp
-      simp only [one_smul]
+      simp
   lTensor_counit_comp_comul := by
     ext x y
     convert
@@ -154,7 +151,7 @@ instance instCoalgebra : Coalgebra S (A ⊗[R] B) where
       dsimp
       rw [tmul_smul, smul_assoc, one_smul, smul_tmul']
     · dsimp
-      simp only [one_smul]
+      simp
 
 set_option backward.defeqAttrib.useBackward true in
 instance [IsCocomm S A] [IsCocomm R B] : IsCocomm S (A ⊗[R] B) where

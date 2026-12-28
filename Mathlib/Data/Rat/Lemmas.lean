@@ -325,7 +325,7 @@ protected theorem «exists» {p : ℚ → Prop} : (∃ r, p r) ↔ ∃ a b : ℤ
   simpa using Rat.forall (p := (¬ p ·)).not
 
 /-!
-### Denominator as `ℕ+`
+## Denominator as `ℕ+`
 -/
 
 section PNatDen
@@ -335,11 +335,13 @@ def pnatDen (x : ℚ) : ℕ+ :=
   ⟨x.den, x.pos⟩
 
 @[simp]
-theorem coe_pnatDen (x : ℚ) : (x.pnatDen : ℕ) = x.den :=
+theorem val_pnatDen (x : ℚ) : (x.pnatDen : ℕ) = x.den :=
   rfl
 
+@[deprecated (since := "2026-12-27")] alias coe_pnatDen := val_pnatDen
+
 theorem pnatDen_eq_iff_den_eq {x : ℚ} {n : ℕ+} : x.pnatDen = n ↔ x.den = ↑n :=
-  Subtype.ext_iff
+  Pos.val_injective.eq_iff.symm
 
 @[simp]
 theorem pnatDen_one : (1 : ℚ).pnatDen = 1 :=

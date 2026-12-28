@@ -14,8 +14,8 @@ public import Mathlib.Tactic.FieldSimp
 
 ## Main results
 
-- `LocalSubring` : The class of local subrings of a commutative ring.
-- `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
+* `LocalSubring` : The class of local subrings of a commutative ring.
+* `LocalSubring.ofPrime`: The localization of a subring as a `LocalSubring`.
 -/
 
 @[expose] public section
