@@ -5692,6 +5692,7 @@ public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 public import Mathlib.MeasureTheory.Covering.ClosedBallCovering
 public import Mathlib.MeasureTheory.Covering.DensityTheorem
 public import Mathlib.MeasureTheory.Covering.Differentiation
+public import Mathlib.MeasureTheory.Covering.HasLocDoublingMeasure
 public import Mathlib.MeasureTheory.Covering.LiminfLimsup
 public import Mathlib.MeasureTheory.Covering.OneDim
 public import Mathlib.MeasureTheory.Covering.Vitali
