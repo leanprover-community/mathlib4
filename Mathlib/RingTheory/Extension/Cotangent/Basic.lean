@@ -153,7 +153,6 @@ protected noncomputable def map (f : Hom P P') : P.CotangentSpace →ₗ[S] P'.C
   apply LinearMap.liftBaseChange
   exact (TensorProduct.mk _ _ _ 1).restrictScalars _ ∘ₗ KaehlerDifferential.map R R' P.Ring P'.Ring
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma map_tmul (f : Hom P P') (x y) :
     CotangentSpace.map f (x ⊗ₜ .D _ _ y) = (algebraMap _ _ x) ⊗ₜ .D _ _ (f.toAlgHom y) := by
