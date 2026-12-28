@@ -5,7 +5,6 @@ Authors: Johannes Hölzl, Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.ENat.Basic
 public import Mathlib.Data.Finset.Update
 public import Mathlib.Data.Prod.TProd
 public import Mathlib.Data.Set.UnionLift
@@ -13,6 +12,8 @@ public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.MeasureTheory.MeasurableSpace.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.Order.Disjointed
+
+import Mathlib.Data.ENat.Basic
 
 /-!
 # Constructions for measurable spaces and functions
