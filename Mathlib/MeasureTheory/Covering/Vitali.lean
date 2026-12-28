@@ -490,14 +490,13 @@ private def vitaliOfConst (μ : Measure X) [IsLocallyFiniteMeasure μ] (C : ℝ�
     obtain ⟨u, hut, huc, hud, hμu⟩ := Vitali.exists_disjoint_covering_ae μ s t (fun _ ↦ C)
       (fun p ↦ p.1) (fun p ↦ p.2.1) (fun p ↦ p.2.2) (fun p hp ↦ hp.1) (fun p hp ↦ hp.2.1)
       (fun p hp ↦ hp.2.2.1) (fun p hp ↦ hp.2.2.2.1) A
-    let f : μ.AECoveringOn s :=
-      { Index := u
-        covering p := p.val.2.2
+    let f : μ.AECoveringOn u s :=
+      { covering p := p.val.2.2
         countable_index := huc.to_subtype
         pairwise_disjoint := hud.subtype
         measurableSet_covering p := (hut p.property).2.2.2.1.measurableSet
         ae_subset_iUnion := by rwa [ae_subset, iUnion_coe_set] }
-    exact ⟨f, fun p ↦ ⟨p.val.2.1, (hut p.property).2.2.2.2.2, (hut p.property).2.2.2.2.1⟩⟩
+    exact ⟨u, f, fun p ↦ ⟨p.val.2.1, (hut p.property).2.2.2.2.2, (hut p.property).2.2.2.2.1⟩⟩
 
 /-- The Vitali filter family given by the Vitali covering theorem.
 
