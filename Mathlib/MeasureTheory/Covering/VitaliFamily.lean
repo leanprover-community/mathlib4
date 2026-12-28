@@ -5,7 +5,7 @@ Authors: Sébastien Gouëzel
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
+public import Mathlib.MeasureTheory.Covering.VitaliFilterFamily
 
 /-!
 # Vitali families
@@ -42,6 +42,8 @@ Let `v` be such a Vitali family.
   of a Vitali family. We also provide an API to use efficiently such a disjoint covering.
 * `v.filterAt x` is a filter on sets of `X`, such that convergence with respect to this filter
   means convergence when sets in the Vitali family shrink towards `x`.
+* `v.toVitaliFilterFamily` is the Vitali filter family with the same filters,
+  defined if `X` is a second countable space.
 
 ## References
 
@@ -273,5 +275,37 @@ theorem fineSubfamilyOn_iff_frequently (v : VitaliFamily μ) {f : X → Set (Set
 theorem fineSubfamilyOn_of_frequently (v : VitaliFamily μ) (f : X → Set (Set X)) (s : Set X)
     (h : ∀ x ∈ s, ∃ᶠ t in v.filterAt x, t ∈ f x) : v.FineSubfamilyOn f s := by
   rwa [fineSubfamilyOn_iff_frequently]
+
+/-- A Vitali family on a second countable space defines a Vitali filter family
+with the same filters `v.filterAt x`.
+
+We need `X` to be second countable to show that
+a family of pairwise disjoint sets with nonempty interiors is countable. -/
+def toVitaliFilterFamily [SecondCountableTopology X] (v : VitaliFamily μ) :
+    VitaliFilterFamily μ where
+  filterAt := v.filterAt
+  eventually_filterAt_measurableSet := v.eventually_filterAt_measurableSet
+  le_smallSets _ := inf_le_left
+  exists_aeCoveringOn' P s hP := by
+    have h : v.FineSubfamilyOn (fun x ↦ {t | P x t}) s := v.fineSubfamilyOn_of_frequently _ _ hP
+    let f : μ.AECoveringOn s :=
+      { Index := h.index
+        covering p := h.covering p
+        countable_index := h.index_countable.to_subtype
+        pairwise_disjoint := h.covering_disjoint_subtype
+        measurableSet_covering p := h.measurableSet_u p.property
+        ae_subset_iUnion := by
+          rw [ae_subset, iUnion_coe_set]
+          exact h.measure_sdiff_biUnion }
+    exact ⟨f, fun p ↦ ⟨p.val.fst, h.index_subset _ p.property, h.covering_mem p.property⟩⟩
+
+@[simp]
+theorem toVitaliFilterFamily_filterAt [SecondCountableTopology X] (v : VitaliFamily μ) :
+    v.toVitaliFilterFamily.filterAt = v.filterAt :=
+  rfl
+
+instance [SecondCountableTopology X] (v : VitaliFamily μ) (x : X) :
+    (v.toVitaliFilterFamily.filterAt x).NeBot :=
+  v.filterAt_neBot x
 
 end VitaliFamily
