@@ -240,7 +240,7 @@ lemma sum_eq_zero_iff_isConst (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : 
   · lift i to Fin p using h; simp [cyclotomic_prime, ← hP, H i 0]
   · simp [cyclotomic_prime, P, h, Fin.forall_iff, @forall_comm _ (_ = _), Finset.sum_eq_zero]
 
-@[deprecated sum_eq_zero_iff_isConst +typeChanged (since := "2026-11-10")]
+@[deprecated sum_eq_zero_iff_isConst +typeChanged (since := "2026-12-29")]
 lemma sum_eq_zero_iff_forall_eq (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℚ) :
     ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
   sum_eq_zero_iff_isConst hp hζ α
@@ -250,7 +250,7 @@ lemma sum_eq_zero_iff_isConst_int (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (�
     ∑ i, α i * ζ ^ i.val = 0 ↔ Function.IsConst α := by
   simpa [Function.IsConst] using sum_eq_zero_iff_isConst hp hζ (Int.cast ∘ α)
 
-@[deprecated sum_eq_zero_iff_isConst_int +typeChanged (since := "2026-11-10")]
+@[deprecated sum_eq_zero_iff_isConst_int +typeChanged (since := "2026-12-29")]
 lemma sum_eq_zero_iff_forall_eq_int (hp : p.Prime) (hζ : IsPrimitiveRoot ζ p) (α : Fin p → ℤ) :
     ∑ i, α i * ζ ^ i.val = 0 ↔ ∀ i j, α i = α j :=
   sum_eq_zero_iff_isConst_int hp hζ α

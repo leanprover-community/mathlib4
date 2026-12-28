@@ -135,7 +135,7 @@ theorem Continuous.isConst_of_preconnectedSpace [TopologicalSpace Y]
     IsConst f := fun i j ↦
   (isPreconnected_univ.image f hf.continuousOn).subsingleton ⟨i, trivial, rfl⟩ ⟨j, trivial, rfl⟩
 
-@[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-11-10")]
+@[deprecated Continuous.isConst_of_preconnectedSpace +typeChanged (since := "2026-12-29")]
 lemma TotallyDisconnectedSpace.eq_of_continuous [TopologicalSpace Y]
     [PreconnectedSpace X] [TotallyDisconnectedSpace Y] (f : X → Y) (hf : Continuous f)
     (i j : X) : f i = f j :=
