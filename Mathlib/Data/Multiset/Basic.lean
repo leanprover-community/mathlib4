@@ -9,7 +9,6 @@ public import Mathlib.Data.Multiset.ZeroCons
 
 /-!
 # Basic results on multisets
-
 -/
 
 @[expose] public section
@@ -21,11 +20,11 @@ universe v
 
 open List Subtype Nat Function
 
-variable {α : Type*} {β : Type v} {γ : Type*}
+variable {α : Type*}
 
 namespace Multiset
 
-/-! ### `Multiset.toList` -/
+/-! ## `Multiset.toList` -/
 
 section ToList
 
@@ -65,7 +64,7 @@ theorem length_toList (s : Multiset α) : s.toList.length = card s := by
 
 end ToList
 
-/-! ### Induction principles -/
+/-! ## Induction principles -/
 
 /-- The strong induction principle for multisets. -/
 @[elab_as_elim]
@@ -153,6 +152,9 @@ theorem choose_mem (hp : ∃! a, a ∈ l ∧ p a) : choose p l hp ∈ l :=
 
 theorem choose_property (hp : ∃! a, a ∈ l ∧ p a) : p (choose p l hp) :=
   (choose_spec _ _ _).2
+
+theorem choose_eq_iff (hp : ∃! a, a ∈ l ∧ p a) {a : α} : choose p l hp = a ↔ a ∈ l ∧ p a :=
+  ⟨fun h => h ▸ choose_spec p l hp, hp.unique (choose_spec p l hp)⟩
 
 end Choose
 

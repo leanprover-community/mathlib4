@@ -24,7 +24,7 @@ See also `Prime`, `Associated`, and `Irreducible` in
 ## Notation
 
 We provide `Mˣ` as notation for `Units M`,
-resembling the notation $R^{\times}$ for the units of a ring, which is common in mathematics.
+resembling the notation $`R^{\times}` for the units of a ring, which is common in mathematics.
 
 ## TODO
 
@@ -41,11 +41,13 @@ universe u
 
 variable {α : Type u}
 
-/-- Units of a `Monoid`, bundled version. Notation: `αˣ`.
+/--
+Units of a `Monoid`, bundled version. Notation: `αˣ`.
 
 An element of a `Monoid` is a unit if it has a two-sided inverse.
 This version bundles the inverse element so that it can be computed.
-For a predicate see `IsUnit`. -/
+For a predicate see `IsUnit`.
+-/
 structure Units (α : Type u) [Monoid α] where
   /-- The underlying value in the base `Monoid`. -/
   val : α
@@ -62,11 +64,12 @@ attribute [coe] Units.val
 postfix:1024 "ˣ" => Units
 
 -- We don't provide notation for the additive version, because its use is somewhat rare.
-/-- Units of an `AddMonoid`, bundled version.
+/--
+Units of an `AddMonoid`, bundled version.
 
 An element of an `AddMonoid` is a unit if it has a two-sided additive inverse.
 This version bundles the inverse element so that it can be computed.
-For a predicate see `isAddUnit`. -/
+For a predicate see `IsAddUnit`. -/
 structure AddUnits (α : Type u) [AddMonoid α] where
   /-- The underlying value in the base `AddMonoid`. -/
   val : α
@@ -92,12 +95,12 @@ instance : CoeHead αˣ α :=
 /-- The inverse of a unit in a `Monoid`. -/
 @[to_additive /-- The additive inverse of an additive unit in an `AddMonoid`. -/]
 instance instInv : Inv αˣ :=
-  ⟨fun u => ⟨u.2, u.1, u.4, u.3⟩⟩
+  ⟨fun u => ⟨u.inv, u.val, u.inv_val, u.val_inv⟩⟩
 attribute [instance] AddUnits.instNeg
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 @[to_additive
-/-- See Note [custom simps projection] -/]
+/-- See {library_note}`custom simps projection` -/]
 def Simps.val_inv (u : αˣ) : α := ↑(u⁻¹)
 
 initialize_simps_projections Units (as_prefix val, val_inv → null, inv → val_inv, as_prefix val_inv)
@@ -131,7 +134,7 @@ instance [DecidableEq α] : DecidableEq αˣ := fun _ _ => decidable_of_iff' _ U
 theorem mk_val (u : αˣ) (y h₁ h₂) : mk (u : α) y h₁ h₂ = u :=
   ext rfl
 
-/-- Copy a unit, adjusting definition equalities. -/
+/-- Copy a unit, adjusting definitional equalities. -/
 @[to_additive (attr := simps) /-- Copy an `AddUnit`, adjusting definitional equalities. -/]
 def copy (u : αˣ) (val : α) (hv : val = u) (inv : α) (hi : inv = ↑u⁻¹) : αˣ :=
   { val, inv, inv_val := hv.symm ▸ hi.symm ▸ u.inv_val, val_inv := hv.symm ▸ hi.symm ▸ u.val_inv }
@@ -233,8 +236,8 @@ instance instMonoid : Monoid αˣ :=
         inv := a⁻¹ ^ n
         val_inv := by rw [← a.commute_coe_inv.mul_pow]; simp
         inv_val := by rw [← a.commute_inv_coe.mul_pow]; simp }
-    npow_zero := fun a ↦ by ext; simp
-    npow_succ := fun n a ↦ by ext; simp [pow_succ] }
+    npow_zero := fun a ↦ by simp only [HPow.hPow, Pow.pow]; ext; simp
+    npow_succ := fun n a ↦ by simp only [HPow.hPow, Pow.pow]; ext; simp [pow_succ] }
 
 /-- Units of a monoid have division -/
 @[to_additive /-- Additive units of an additive monoid have subtraction. -/]
@@ -251,9 +254,9 @@ instance instDivInvMonoid : DivInvMonoid αˣ where
   zpow := fun n a ↦ match n, a with
     | Int.ofNat n, a => a ^ n
     | Int.negSucc n, a => (a ^ n.succ)⁻¹
-  zpow_zero' := fun a ↦ by simp
-  zpow_succ' := fun n a ↦ by simp [pow_succ]
-  zpow_neg' := fun n a ↦ by simp
+  zpow_zero' := fun a ↦ by simp only [HPow.hPow, Pow.pow]; simp
+  zpow_succ' := fun n a ↦ by simp only [HPow.hPow, Pow.pow]; simp [pow_succ]
+  zpow_neg' := fun n a ↦ rfl
 
 /-- Units of a monoid form a group. -/
 @[to_additive /-- Additive units of an additive monoid form an additive group. -/]
@@ -353,7 +356,7 @@ end Monoid
 
 section IsUnit
 
-variable {M : Type*} {N : Type*}
+variable {M : Type*}
 
 /-- An element `a : M` of a `Monoid` is a unit if it has a two-sided inverse.
 The actual definition says that `a` is equal to some `u : Mˣ`, where
@@ -403,12 +406,12 @@ variable [Monoid M] {a b : M}
 
 @[to_additive IsAddUnit.exists_neg]
 lemma IsUnit.exists_right_inv (h : IsUnit a) : ∃ b, a * b = 1 := by
-  rcases h with ⟨⟨a, b, hab, _⟩, rfl⟩
+  rcases h with ⟨⟨a, b, hab, -⟩, rfl⟩
   exact ⟨b, hab⟩
 
 @[to_additive IsAddUnit.exists_neg']
 lemma IsUnit.exists_left_inv {a : M} (h : IsUnit a) : ∃ b, b * a = 1 := by
-  rcases h with ⟨⟨a, b, _, hba⟩, rfl⟩
+  rcases h with ⟨⟨a, b, -, hba⟩, rfl⟩
   exact ⟨b, hba⟩
 
 @[to_additive] lemma IsUnit.mul : IsUnit a → IsUnit b → IsUnit (a * b) := by
@@ -424,8 +427,6 @@ variable [Subsingleton Mˣ]
 
 @[to_additive] lemma Units.eq_one (u : Mˣ) : u = 1 := Subsingleton.elim ..
 @[to_additive] lemma IsUnit.eq_one : IsUnit a → a = 1 := by rintro ⟨u, rfl⟩; simp [u.eq_one]
-
-@[deprecated (since := "2025-11-19")] alias units_eq_one := Units.eq_one
 
 @[to_additive (attr := simp)]
 lemma isUnit_iff_eq_one : IsUnit a ↔ a = 1 where
@@ -489,11 +490,11 @@ section Monoid
 
 variable [Monoid M] {a b : M}
 
-/-- The element of the group of units, corresponding to an element of a monoid which is a unit. When
-`α` is a `DivisionMonoid`, use `IsUnit.unit'` instead. -/
+/-- The element of the group of units, corresponding to an element of a monoid which is a unit.
+When the monoid is a `DivisionMonoid`, use `IsUnit.unit'` instead. -/
 @[to_additive /-- The element of the additive group of additive units, corresponding to an element
-of an additive monoid which is an additive unit. When `α` is a `SubtractionMonoid`, use
-`IsAddUnit.addUnit'` instead. -/]
+of an additive monoid which is an additive unit. When the additive monoid is a `SubtractionMonoid`,
+use `IsAddUnit.addUnit'` instead. -/]
 protected noncomputable def unit (h : IsUnit a) : Mˣ :=
   (Classical.choose h).copy a (Classical.choose_spec h).symm _ rfl
 
@@ -638,12 +639,12 @@ section NoncomputableDefs
 variable {M : Type*}
 
 /-- Constructs an inv operation for a `Monoid` consisting only of units. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def invOfIsUnit [Monoid M] (h : ∀ a : M, IsUnit a) : Inv M where
   inv := fun a => ↑(h a).unit⁻¹
 
 /-- Constructs a `Group` structure on a `Monoid` consisting only of units. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def groupOfIsUnit [hM : Monoid M] (h : ∀ a : M, IsUnit a) : Group M :=
   { hM with
     toInv := invOfIsUnit h,
@@ -652,7 +653,7 @@ noncomputable def groupOfIsUnit [hM : Monoid M] (h : ∀ a : M, IsUnit a) : Grou
       rw [Units.inv_mul_eq_iff_eq_mul, (h a).unit_spec, mul_one] }
 
 /-- Constructs a `CommGroup` structure on a `CommMonoid` consisting only of units. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def commGroupOfIsUnit [hM : CommMonoid M] (h : ∀ a : M, IsUnit a) : CommGroup M :=
   { hM with
     toInv := invOfIsUnit h,

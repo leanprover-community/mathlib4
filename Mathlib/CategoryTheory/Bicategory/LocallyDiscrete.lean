@@ -5,8 +5,8 @@ Authors: Yuma Mizuno, Calle Sönne
 -/
 module
 
-public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
+public import Mathlib.CategoryTheory.CommSq
 
 /-!
 # Locally discrete bicategories
@@ -83,7 +83,7 @@ instance subsingleton2Hom {a b : LocallyDiscrete C} (f g : a ⟶ b) : Subsinglet
 
 /-- Extract the equation from a 2-morphism in a locally discrete 2-category. -/
 theorem eq_of_hom {X Y : LocallyDiscrete C} {f g : X ⟶ Y} (η : f ⟶ g) : f = g :=
-  Discrete.ext η.1.1
+  Discrete.ext η.eq
 
 end LocallyDiscrete
 
@@ -95,8 +95,8 @@ variable [Category.{v} C]
 equalities between 1-morphisms.
 -/
 instance locallyDiscreteBicategory : Bicategory (LocallyDiscrete C) where
-  whiskerLeft _ _ _ η := eqToHom (congr_arg₂ (· ≫ ·) rfl (LocallyDiscrete.eq_of_hom η))
-  whiskerRight η _ := eqToHom (congr_arg₂ (· ≫ ·) (LocallyDiscrete.eq_of_hom η) rfl)
+  whiskerLeft _ _ _ η := eqToHom congr(_ ≫ $(LocallyDiscrete.eq_of_hom η))
+  whiskerRight η _ := eqToHom congr($(LocallyDiscrete.eq_of_hom η) ≫ _)
   associator f g h := eqToIso <| by apply Discrete.ext; simp
   leftUnitor f := eqToIso <| by apply Discrete.ext; simp
   rightUnitor f := eqToIso <| by apply Discrete.ext; simp
@@ -160,6 +160,6 @@ lemma CategoryTheory.CommSq.toLoc {C : Type*} [Category C] {X₁ X₂ X₃ X₄ 
     {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
     (h : CommSq t l r b) :
     CommSq t.toLoc l.toLoc r.toLoc b.toLoc :=
-  ⟨by simp only [← Quiver.Hom.comp_toLoc, h.w]⟩
+  ⟨by simp [← Quiver.Hom.comp_toLoc, h.w]⟩
 
 end

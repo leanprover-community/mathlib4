@@ -6,10 +6,10 @@ Authors: Neil Strickland
 module
 
 public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
-public import Mathlib.Data.PNat.Prime
-public import Mathlib.Data.Nat.Factors
-public import Mathlib.Data.Multiset.OrderedMonoid
+public import Mathlib.Algebra.Order.Monoid.Multiset
 public import Mathlib.Data.Multiset.Sort
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Data.PNat.Prime
 
 /-!
 # Prime factors of nonzero naturals
@@ -75,7 +75,7 @@ theorem coeNat_ofPrime (p : Nat.Primes) : (ofPrime p : Multiset ℕ) = {(p : ℕ
   rfl
 
 theorem coeNat_prime (v : PrimeMultiset) (p : ℕ) (h : p ∈ (v : Multiset ℕ)) : p.Prime := by
-  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨_, h_eq⟩⟩
+  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨-, h_eq⟩⟩
   exact h_eq ▸ hp'
 
 /-- Converts a `PrimeMultiset` to a `Multiset ℕ+`. -/
@@ -100,7 +100,7 @@ theorem coePNat_ofPrime (p : Nat.Primes) : (ofPrime p : Multiset ℕ+) = {(p : �
   rfl
 
 theorem coePNat_prime (v : PrimeMultiset) (p : ℕ+) (h : p ∈ (v : Multiset ℕ+)) : p.Prime := by
-  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨_, h_eq⟩⟩
+  rcases Multiset.mem_map.mp h with ⟨⟨_, hp'⟩, ⟨-, h_eq⟩⟩
   exact h_eq ▸ hp'
 
 instance coeMultisetPNatNat : Coe (Multiset ℕ+) (Multiset ℕ) :=
@@ -108,7 +108,7 @@ instance coeMultisetPNatNat : Coe (Multiset ℕ+) (Multiset ℕ) :=
 
 set_option backward.isDefEq.respectTransparency false in
 theorem coePNat_nat (v : PrimeMultiset) : ((v : Multiset ℕ+) : Multiset ℕ) = (v : Multiset ℕ) := by
-  change (v.map ((↑) : Nat.Primes → ℕ+)).map Subtype.val = v.map Subtype.val
+  change (v.map ((↑) : Nat.Primes → ℕ+)).map Pos.val = v.map Subtype.val
   rw [Multiset.map_map]
   rfl
 
@@ -116,10 +116,13 @@ theorem coePNat_nat (v : PrimeMultiset) : ((v : Multiset ℕ+) : Multiset ℕ) =
 def prod (v : PrimeMultiset) : ℕ+ :=
   (v : Multiset PNat).prod
 
-theorem coe_prod (v : PrimeMultiset) : (v.prod : ℕ) = (v : Multiset ℕ).prod := by
+set_option backward.isDefEq.respectTransparency false in
+theorem val_prod (v : PrimeMultiset) : (v.prod : ℕ) = (v : Multiset ℕ).prod := by
   have h : (v.prod : ℕ) = ((v.map (↑) : Multiset ℕ+).map (↑)).prod :=
-    PNat.coeMonoidHom.map_multiset_prod v.toPNatMultiset
-  simpa [Multiset.map_map] using h
+    PNat.valMonoidHom.map_multiset_prod v.toPNatMultiset
+  simpa [Multiset.map_map] using! h
+
+@[deprecated (since := "2026-12-27")] alias coe_prod := val_prod
 
 theorem prod_ofPrime (p : Nat.Primes) : (ofPrime p).prod = (p : ℕ+) :=
   Multiset.prod_singleton _
@@ -128,13 +131,15 @@ theorem prod_ofPrime (p : Nat.Primes) : (ofPrime p).prod = (p : ℕ+) :=
 def ofNatMultiset (v : Multiset ℕ) (h : ∀ p : ℕ, p ∈ v → p.Prime) : PrimeMultiset :=
   @Multiset.pmap ℕ Nat.Primes Nat.Prime (fun p hp => ⟨p, hp⟩) v h
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem mem_ofNatMultiset {p : ℕ+} {s : Multiset ℕ} (hs) :
     p ∈ (ofNatMultiset s hs : Multiset ℕ+) ↔ (p : ℕ) ∈ s := by
   simp only [ofNatMultiset, toPNatMultiset, Multiset.map_pmap, Multiset.mem_pmap, Nat.Primes.toPNat,
-    ← PNat.coe_inj]
+    ← PNat.val_inj]
   simp
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem to_ofNatMultiset (v : Multiset ℕ) (h) : (ofNatMultiset v h : Multiset ℕ) = v := by
   dsimp [ofNatMultiset, toNatMultiset]
@@ -142,18 +147,19 @@ theorem to_ofNatMultiset (v : Multiset ℕ) (h) : (ofNatMultiset v h : Multiset 
 
 @[simp]
 theorem prod_ofNatMultiset (v : Multiset ℕ) (h) :
-    ((ofNatMultiset v h).prod : ℕ) = (v.prod : ℕ) := by rw [coe_prod, to_ofNatMultiset]
+    ((ofNatMultiset v h).prod : ℕ) = (v.prod : ℕ) := by rw [val_prod, to_ofNatMultiset]
 
 /-- If a `Multiset ℕ+` consists only of primes, it can be recast as a `PrimeMultiset`. -/
 def ofPNatMultiset (v : Multiset ℕ+) (h : ∀ p : ℕ+, p ∈ v → p.Prime) : PrimeMultiset :=
   @Multiset.pmap ℕ+ Nat.Primes PNat.Prime (fun p hp => ⟨(p : ℕ), hp⟩) v h
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem to_ofPNatMultiset (v : Multiset ℕ+) (h) : (ofPNatMultiset v h : Multiset ℕ+) = v := by
   dsimp [ofPNatMultiset, toPNatMultiset]
   have : (fun (p : ℕ+) (h : p.Prime) => ((↑) : Nat.Primes → ℕ+) ⟨p, h⟩) = fun p _ => id p := by
     funext p h
-    apply Subtype.ext
+    apply Pos.ext
     rfl
   rw [Multiset.map_pmap, this, Multiset.pmap_eq_map, Multiset.map_id]
 
@@ -167,6 +173,7 @@ about how this interacts with our constructions on multisets. -/
 def ofNatList (l : List ℕ) (h : ∀ p : ℕ, p ∈ l → p.Prime) : PrimeMultiset :=
   ofNatMultiset (l : Multiset ℕ) h
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem mem_ofNatList {p : ℕ+} {l : List ℕ} (hl) :
     p ∈ (ofNatList l hl : Multiset ℕ+) ↔ (p : ℕ) ∈ l := by
@@ -183,6 +190,7 @@ the coercion from lists to multisets. -/
 def ofPNatList (l : List ℕ+) (h : ∀ p : ℕ+, p ∈ l → p.Prime) : PrimeMultiset :=
   ofPNatMultiset (l : Multiset ℕ+) h
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp]
 theorem toPNatMultiset_ofPNatList {l : List ℕ+} (hl) : (ofPNatList l hl : Multiset ℕ+) = l := by
   simp [ofPNatList]
@@ -196,8 +204,8 @@ theorem prod_ofPNatList (l : List ℕ+) (h) : (ofPNatList l h).prod = l.prod := 
 /-- The product map gives a homomorphism from the additive monoid
 of multisets to the multiplicative monoid ℕ+. -/
 @[simp]
-theorem prod_zero : (0 : PrimeMultiset).prod = 1 := by
-  exact Multiset.prod_zero
+theorem prod_zero : (0 : PrimeMultiset).prod = 1 :=
+  Multiset.prod_zero
 
 @[simp]
 theorem prod_add (u v : PrimeMultiset) : (u + v).prod = u.prod * v.prod := by
@@ -222,7 +230,7 @@ def factorMultiset (n : ℕ+) : PrimeMultiset :=
 /-- The product of the factors is the original number -/
 @[simp]
 theorem prod_factorMultiset (n : ℕ+) : (factorMultiset n).prod = n :=
-  eq <| by
+  Pos.ext <| by
     dsimp [factorMultiset]
     rw [PrimeMultiset.prod_ofNatList]
     exact Nat.prod_primeFactorsList n.ne_zero
@@ -239,12 +247,13 @@ end PNat
 
 namespace PrimeMultiset
 
+set_option backward.isDefEq.respectTransparency false in
 /-- If we start with a multiset of primes, take the product and
 then factor it, we get back the original multiset. -/
 @[simp]
 theorem factorMultiset_prod (v : PrimeMultiset) : v.prod.factorMultiset = v := by
   apply PrimeMultiset.coeNat_injective
-  rw [v.prod.coeNat_factorMultiset, PrimeMultiset.coe_prod]
+  rw [v.prod.coeNat_factorMultiset, PrimeMultiset.val_prod]
   rcases v with ⟨l⟩
   dsimp [PrimeMultiset.toNatMultiset]
   let l' := l.map ((↑) : Nat.Primes → ℕ)

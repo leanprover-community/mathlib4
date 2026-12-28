@@ -5,8 +5,8 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.Real
+public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # Limsup and liminf of reals
@@ -15,7 +15,6 @@ This file compiles filter-related results about `ℝ`, `ℝ≥0` and `ℝ≥0∞
 -/
 
 public section
-
 
 open Filter ENNReal
 open scoped NNReal
@@ -29,9 +28,9 @@ lemma limsSup_of_not_isCobounded {f : Filter ℝ} (hf : ¬ f.IsCobounded (· ≤
 
 @[simp]
 lemma limsSup_of_not_isBounded {f : Filter ℝ} (hf : ¬ f.IsBounded (· ≤ ·)) : limsSup f = 0 := by
-  rw [limsSup]
-  convert! sInf_empty
-  simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  have h : {a : ℝ | ∀ᶠ n in f, n ≤ a} = ∅ := by
+    simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  rw [limsSup, h, sInf_empty]
 
 @[simp]
 lemma limsInf_of_not_isCobounded {f : Filter ℝ} (hf : ¬ f.IsCobounded (· ≥ ·)) :
@@ -39,9 +38,9 @@ lemma limsInf_of_not_isCobounded {f : Filter ℝ} (hf : ¬ f.IsCobounded (· ≥
 
 @[simp]
 lemma limsInf_of_not_isBounded {f : Filter ℝ} (hf : ¬ f.IsBounded (· ≥ ·)) : limsInf f = 0 := by
-  rw [limsInf]
-  convert! sSup_empty
-  simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  have h : {a : ℝ | ∀ᶠ n in f, a ≤ n} = ∅ := by
+    simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  rw [limsInf, h, sSup_empty]
 
 @[simp]
 lemma limsup_of_not_isCoboundedUnder (hf : ¬ f.IsCoboundedUnder (· ≤ ·) u) : limsup u f = 0 :=
@@ -107,9 +106,9 @@ variable {ι : Type*} {f : Filter ι} {u : ι → ℝ≥0}
 
 @[simp]
 lemma limsSup_of_not_isBounded {f : Filter ℝ≥0} (hf : ¬ f.IsBounded (· ≤ ·)) : limsSup f = 0 := by
-  rw [limsSup, ← bot_eq_zero]
-  convert! sInf_empty
-  simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  have h : {a : ℝ≥0 | ∀ᶠ n in f, n ≤ a} = ∅ := by
+    simpa [Set.eq_empty_iff_forall_notMem, IsBounded] using hf
+  rw [limsSup, h, NNReal.sInf_empty]
 
 @[simp]
 lemma limsInf_of_not_isCobounded {f : Filter ℝ≥0} (hf : ¬ f.IsCobounded (· ≥ ·)) :
@@ -164,9 +163,8 @@ theorem limsup_eq_zero_iff [CountableInterFilter f] {u : α → ℝ≥0∞} :
 
 theorem limsup_const_mul_of_ne_top {u : α → ℝ≥0∞} {a : ℝ≥0∞} (ha_top : a ≠ ⊤) :
     (f.limsup fun x : α => a * u x) = a * f.limsup u := by
-  by_cases ha₀ : a = 0
-  · simp_rw [ha₀, zero_mul, ← ENNReal.bot_eq_zero]
-    exact limsup_const_bot
+  obtain rfl | ha₀ := eq_or_ne a 0
+  · simp_rw [zero_mul, ← bot_eq_zero, limsup_const_bot]
   let g_iso := (ENNReal.mul_right_strictMono ha₀ ha_top).orderIsoOfSurjective _ fun x ↦
     ⟨a⁻¹ * x, ENNReal.mul_inv_cancel_left ha₀ ha_top⟩
   exact g_iso.limsup_apply.symm
@@ -189,9 +187,8 @@ theorem liminf_mul_const_of_ne_zero_of_ne_top {u : α → ℝ≥0∞} {a : ℝ�
 
 theorem liminf_const_mul_of_ne_top [f.NeBot] {u : α → ℝ≥0∞} {a : ℝ≥0∞} (ha_top : a ≠ ⊤) :
     f.liminf (fun x : α => a * u x) = a * f.liminf u := by
-  by_cases ha₀ : a = 0
-  · simp_rw [ha₀, zero_mul, ← ENNReal.bot_eq_zero]
-    apply liminf_const
+  obtain rfl | ha₀ := eq_or_ne a 0
+  · simp
   exact liminf_const_mul_of_ne_zero_of_ne_top ha₀ ha_top
 
 theorem liminf_mul_const_of_ne_top [f.NeBot] {u : α → ℝ≥0∞} {a : ℝ≥0∞} (ha_top : a ≠ ⊤) :
@@ -204,9 +201,7 @@ theorem limsup_const_mul [CountableInterFilter f] {u : α → ℝ≥0∞} {a : �
   · exact limsup_const_mul_of_ne_top ha_top
   by_cases hu : u =ᶠ[f] 0
   · have hau : (a * u ·) =ᶠ[f] 0 := hu.mono fun x hx => by simp [hx]
-    simp only [limsup_congr hu, limsup_congr hau, Pi.zero_def, ← ENNReal.bot_eq_zero,
-      limsup_const_bot]
-    simp
+    simp [limsup_congr hu, limsup_congr hau, Pi.zero_def]
   · have hu_mul : ∃ᶠ x : α in f, ⊤ ≤ ite (u x = 0) (0 : ℝ≥0∞) ⊤ := by
       rw [EventuallyEq, not_eventually] at hu
       exact hu.mono fun x hx => by simpa
@@ -228,10 +223,17 @@ theorem limsup_mul_le [CountableInterFilter f] (u v : α → ℝ≥0∞) :
       filter_upwards [@eventually_le_limsup _ f _ u] with x hx using mul_le_mul' hx le_rfl
     _ = f.limsup u * f.limsup v := limsup_const_mul
 
-theorem limsup_add_le [CountableInterFilter f] (u v : α → ℝ≥0∞) :
-    f.limsup (u + v) ≤ f.limsup u + f.limsup v :=
-  sInf_le ((eventually_le_limsup u).mp
-    ((eventually_le_limsup v).mono fun _ hxg hxf => add_le_add hxf hxg))
+theorem limsup_add_le (u v : α → ℝ≥0∞) :
+    f.limsup (u + v) ≤ f.limsup u + f.limsup v := by
+  rw [limsup_eq (u := u), limsup_eq (u := v), sInf_eq_iInf, sInf_eq_iInf]
+  refine le_iInf₂_add_iInf₂ fun _ ha _ hb ↦ ?_
+  exact limsup_le_of_le (h := ha.mp <| hb.mono fun _ hb' ha' ↦ add_le_add ha' hb')
+
+theorem le_liminf_add (u v : α → ℝ≥0∞) :
+    f.liminf u + f.liminf v ≤ f.liminf (u + v) := by
+  rw [liminf_eq (u := u), liminf_eq (u := v), sSup_eq_iSup, sSup_eq_iSup]
+  refine biSup_add_biSup_le' ⟨0, by simp⟩ ⟨0, by simp⟩ fun _ ha _ hb ↦ ?_
+  exact le_liminf_of_le (h := ha.mp <| hb.mono fun _ hb' ha' ↦ add_le_add ha' hb')
 
 theorem limsup_liminf_le_liminf_limsup {β} [Countable β] {f : Filter α} [CountableInterFilter f]
     {g : Filter β} (u : α → β → ℝ≥0∞) :
@@ -250,7 +252,7 @@ lemma ofReal_limsup {u : α → ℝ}
   simp only [ofReal_le_coe]
   rw [limsup_le_iff, limsup_le_iff]
   constructor
-  · rintro h (_ | x) hx
+  · rintro h (- | x) hx
     · simp
     filter_upwards [h x (by simpa using hx)] with a ha
     obtain ha₀ | ha₀ := le_total (u a) 0
@@ -284,19 +286,19 @@ lemma toReal_limsup {u : α → ℝ≥0∞} (h₁ : ∀ᶠ a in f, u a ≠ ∞)
   · exact iff_of_false (hr.trans_le toReal_nonneg).not_ge
       (hr.trans_le <| le_limsup_of_frequently_le (by simpa)).not_ge
   rw [← le_ofReal_iff_toReal_le _ hr, limsup_le_iff, limsup_le_iff]
-  constructor
-  · rintro h x hx
-    have : 0 < x := hx.trans_le' hr
-    filter_upwards [h (.ofReal x) (by simpa [this] using hx)] with i hi
-    exact toReal_lt_of_lt_ofReal hi
-  · rintro h (_ | x) hx
-    · simpa [lt_top_iff_ne_top]
-    filter_upwards [h₁, h x (by simpa [ofReal_lt_coe_iff hr] using hx)] with i hi
-    simp [← lt_ofReal_iff_toReal_lt hi]
+  · constructor
+    · rintro h x hx
+      have : 0 < x := hx.trans_le' hr
+      filter_upwards [h (.ofReal x) (by simpa [this] using hx)] with i hi
+      exact toReal_lt_of_lt_ofReal hi
+    · rintro h (- | x) hx
+      · simpa [lt_top_iff_ne_top]
+      filter_upwards [h₁, h x (by simpa [ofReal_lt_coe_iff hr] using hx)] with i hi
+      simp [← lt_ofReal_iff_toReal_lt hi]
   obtain ⟨x, hx⟩ := h₂
   rw [eventually_map] at hx
   have hx₀ : 0 ≤ x := by obtain ⟨i, hi⟩ := hx.exists; exact toReal_nonneg.trans hi
-  simp only [limsup, limsSup, eventually_map, ne_eq, sInf_eq_top, Set.mem_setOf_eq, not_forall]
+  simp only [limsup, limsSup, eventually_map, ne_eq, sInf_eq_top, Set.mem_ofPred_eq, not_forall]
   refine ⟨.ofReal x, ?_, by simp⟩
   filter_upwards [h₁, hx] with i hi
   simp [le_ofReal_iff_toReal_le, *]

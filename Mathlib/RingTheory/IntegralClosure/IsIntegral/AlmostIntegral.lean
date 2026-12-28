@@ -5,9 +5,10 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.Localization.FractionRing
+
+import Mathlib.FieldTheory.Minpoly.Basic
 
 /-! # Almost integral elements -/
 
@@ -56,7 +57,7 @@ lemma IsIntegral.isAlmostIntegral_of_exists_smul_mem_range
     rw [← Nat.sub_add_cancel hi.le, pow_add, mul_smul, ← smul_pow]
     exact (AlgHom.range (Algebra.ofId _ _)).smul_mem (Subalgebra.pow_mem _ ht' _) _
   refine ⟨b, hb', fun n ↦ ?_⟩
-  induction n using Nat.strong_induction_on with | h n IH =>
+  induction n using Nat.strong_induction_on with | ind n IH
   obtain hn | hn := lt_or_ge n (minpoly R s).natDegree
   · exact hb _ (by simpa)
   have := minpoly.aeval R s
@@ -72,7 +73,7 @@ lemma IsIntegral.isAlmostIntegral_of_isLocalization
     {s : S} (H : IsIntegral R s) (M : Submonoid R) (hM : M ≤ R⁰) [IsLocalization M S] :
     IsAlmostIntegral R s := by
   obtain ⟨s, t, rfl⟩ := IsLocalization.exists_mk'_eq M s
-  exact H.isAlmostIntegral_of_exists_smul_mem_range ⟨t, hM t.2, by simp⟩
+  exact H.isAlmostIntegral_of_exists_smul_mem_range ⟨t, hM t.property, by simp⟩
 
 @[stacks 00GX "Part 2"]
 lemma IsIntegral.isAlmostIntegral [IsFractionRing R S]
@@ -93,7 +94,7 @@ lemma IsAlmostIntegral.isIntegral_of_nonZeroDivisors_le_comap
       (p := (Algebra.adjoin R {s}).toSubmodule) <| by
     change (Algebra.adjoin R {s}).toSubmodule ≤ (Submodule.span _ _).comap _
     rw [Algebra.adjoin_eq_span, ← Submonoid.powers_eq_closure, Submodule.span_le]
-    rintro _ ⟨n, rfl⟩
+    rintro - ⟨n, rfl⟩
     obtain ⟨a, ha⟩ := hr' n
     refine Submodule.mem_span_singleton.mpr ⟨a, ?_⟩
     suffices algebraMap _ _ (s ^ n) * algebraMap _ _ ((algebraMap R S) r) *

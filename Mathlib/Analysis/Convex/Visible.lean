@@ -5,13 +5,14 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.Algebra.Group.Pointwise.Set.Card
 public import Mathlib.Analysis.Convex.Between
 public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Topology.Algebra.Affine
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import Mathlib.Topology.Order.Monotone
+
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Group.Pointwise.Set.Card
+import Mathlib.Topology.Order.Monotone
 
 /-!
 # Points in sight
@@ -78,13 +79,13 @@ lemma IsVisible.of_convexHull_of_pos {ι : Type*} {t : Finset ι} {a : ι → V}
     (hi : i ∈ t) (hwi : 0 < w i) : IsVisible 𝕜 (convexHull 𝕜 s) x (a i) := by
   classical
   obtain hwi | hwi : w i = 1 ∨ w i < 1 := eq_or_lt_of_le <| (single_le_sum hw₀ hi).trans_eq hw₁
-  · convert! hw
+  · convert hw
     rw [← one_smul 𝕜 (a i), ← hwi, eq_comm]
     rw [← hwi, ← sub_eq_zero, ← sum_erase_eq_sub hi,
       sum_eq_zero_iff_of_nonneg fun j hj ↦ hw₀ _ <| erase_subset _ _ hj] at hw₁
     refine sum_eq_single _ (fun j hj hji ↦ ?_) (by simp [hi])
     rw [hw₁ _ <| mem_erase.2 ⟨hji, hj⟩, zero_smul]
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, h⟩
   replace hε₀ : 0 < ε := hε₀.lt_of_ne <| by rintro rfl; simp at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   have : 0 < 1 - ε := by linarith
@@ -123,7 +124,7 @@ variable [TopologicalSpace 𝕜] [OrderTopology 𝕜] [TopologicalSpace V] [IsTo
 lemma IsVisible.eq_of_mem_interior (hsxy : IsVisible 𝕜 s x y) (hy : y ∈ interior s) :
     x = y := by
   by_contra! hxy
-  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨_, ⟨⟩⟩ := h.exists
+  suffices h : ∀ᶠ (_δ : 𝕜) in 𝓝[>] 0, False by obtain ⟨-, ⟨⟩⟩ := h.exists
   have hmem : ∀ᶠ (δ : 𝕜) in 𝓝[>] 0, lineMap y x δ ∈ s :=
     lineMap_continuous.continuousWithinAt.eventually_mem
       (by simpa using mem_interior_iff_mem_nhds.1 hy)
@@ -146,7 +147,6 @@ Note that the converse does not hold. -/
 lemma IsVisible.mem_convexHull_isVisible (hx : x ∉ convexHull ℝ s) (hy : y ∈ convexHull ℝ s)
     (hxy : IsVisible ℝ (convexHull ℝ s) x y) :
     y ∈ convexHull ℝ {z ∈ s | IsVisible ℝ (convexHull ℝ s) x z} := by
-  classical
   obtain ⟨ι, _, w, a, hw₀, hw₁, ha, rfl⟩ := mem_convexHull_iff_exists_fintype.1 hy
   rw [← Fintype.sum_subset (s := {i | w i ≠ 0})
     fun i hi ↦ mem_filter.2 ⟨mem_univ _, left_ne_zero_of_smul hi⟩]
@@ -168,7 +168,7 @@ lemma IsClosed.exists_wbtw_isVisible (hs : IsClosed s) (hy : y ∈ s) (x : V) :
   obtain ⟨hδ₀, hδ⟩ : 0 ≤ δ ∧ lineMap x y δ ∈ s :=
     (isClosed_Ici.inter <| hs.preimage lineMap_continuous).csInf_mem ⟨1, ht₁⟩ ht
   refine ⟨lineMap x y δ, hδ, wbtw_lineMap_iff.2 <| .inr ⟨hδ₀, hδ₁⟩, ?_⟩
-  rintro _ hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
+  rintro - hε ⟨⟨ε, ⟨hε₀, hε₁⟩, rfl⟩, -, h⟩
   replace hδ₀ : 0 < δ := hδ₀.lt_of_ne' <| by rintro hδ₀; simp [hδ₀] at h
   replace hε₁ : ε < 1 := hε₁.lt_of_ne <| by rintro rfl; simp at h
   rw [lineMap_lineMap_right] at hε
@@ -207,7 +207,7 @@ lemma rank_le_card_isVisible (hs : IsClosed (convexHull ℝ s)) (hx : x ∉ conv
           span ℝ (-x +ᵥ {y ∈ s | IsVisible ℝ (convexHull ℝ s) x y}) by
         rw [AffineSubspace.coe_pointwise_vadd, h, span_span]
       simp [← AffineSubspace.coe_pointwise_vadd, AffineSubspace.pointwise_vadd_span,
-        vadd_set_insert, -coe_affineSpan, affineSpan_insert_zero]
+        vadd_set_insert, affineSpan_insert_zero]
     _ ≤ #(-x +ᵥ {y ∈ s | IsVisible ℝ (convexHull ℝ s) x y}) := rank_span_le _
     _ = #{y ∈ s | IsVisible ℝ (convexHull ℝ s) x y} := by simp
 

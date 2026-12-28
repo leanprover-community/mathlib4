@@ -5,19 +5,18 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo
 -/
 module
 
+public import Mathlib.Analysis.Asymptotics.Basic
 public import Mathlib.Analysis.Normed.Operator.Basic
-public import Mathlib.Analysis.Asymptotics.Defs
+
 /-!
 # Asymptotic statements about the operator norm
 
 This file contains lemmas about how operator norm on continuous linear maps interacts with `IsBigO`.
-
 -/
 
 public section
 
 open Asymptotics
-
 
 variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*}
 variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [SeminormedAddCommGroup G]

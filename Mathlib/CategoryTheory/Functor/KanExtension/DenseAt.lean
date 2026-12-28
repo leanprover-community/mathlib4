@@ -26,8 +26,8 @@ corresponding property `isDenseAt F` of objects of `D`.
   to the Yoneda embedding
 
 ## References
-* https://ncatlab.org/nlab/show/dense+functor
 
+* {url}`https://ncatlab.org/nlab/show/dense+functor`
 -/
 
 @[expose] public section
@@ -85,9 +85,6 @@ noncomputable def DenseAt.precompOfFinal
     {C' : Type*} [Category* C'] (G : C' ⥤ C) [(CostructuredArrow.pre G F Y).Final] :
     (G ⋙ F).DenseAt Y :=
   (DenseAt.precompEquivOfFinal G).symm hY
-
-@[deprecated (since := "2025-12-17")]
-alias DenseAt.precompEquivalence := DenseAt.precompOfFinal
 
 /-- If `F : C ⥤ D` is dense at `Y : D` and `G : D ⥤ D'` is an equivalence,
 then `F ⋙ G` is dense at `G.obj Y`. -/
