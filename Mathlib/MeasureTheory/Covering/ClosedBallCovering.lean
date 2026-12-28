@@ -5,8 +5,7 @@ Authors: Yury Kudryashov
 -/
 module
 
-public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.MeasureTheory.Covering.Differentiation
 
 /-!
 # Covering null sets by closed balls of small total measure
@@ -34,6 +33,12 @@ if we can estimate `ρ` on small closed balls in terms of `μ`.
 * `MeasureTheory.Measure.outerMeasure_restrict_null_of_null_of_forall_exists_le_mul`:
   if `s` is any set that satisfies the assumption above,
   then the restriction of `ρ` to `s` vanishes on `μ`-null sets.
+
+* `VitaliFilterFamily.outerMeasure_le_setLIntegral_liminfRatio_restrict`:
+  if `v` is a Vitali filter family that consists of closed balls centered at `x` for all `x ∈ s`
+  and the lower limit of the ratio `ρ (s ∩ a) / μ a` along `v.filterAt x` is finite
+  for *all* `x ∈ s`, then `ρ s` is at most the lower Lebesgue integral of this limit over `s`.
+  We do not assume that `ρ` vanishes on `μ`-null sets.
 
 We prove instances in other files:
 
@@ -144,3 +149,47 @@ theorem outerMeasure_restrict_null_of_null_of_forall_exists_le_mul
   exact outerMeasure_inter_null_of_null_of_forall_exists_le_mul h ht
 
 end MeasureTheory.Measure
+
+namespace VitaliFilterFamily
+
+open MeasureTheory Measure
+
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] {μ : Measure X}
+  [ClosedBallCoveringMeasure μ] (v : VitaliFilterFamily μ) {ρ : OuterMeasure X} {s : Set X}
+
+/-- Let `v` be a Vitali filter family that consists of closed balls centered at `x`
+for all `x ∈ s`. Let `ρ` be an outer measure.
+If the lower limit of the ratio `ρ (s ∩ a) / μ a` along `v.filterAt x` is finite for all `x ∈ s`,
+then the restriction of `ρ` to `s` vanishes on `μ`-null sets. -/
+-- The assumption `hv` is important: consider `μ = volume` and `ρ = dirac 0` on the real line,
+-- and let `s = {0}`. The intervals that do not contain zero show that the lower limit at zero
+-- along `VitaliFilterFamily.vitali μ` is equal to zero, but `ρ s = 1` and `μ s = 0`.
+theorem outerMeasure_restrict_null_of_null_of_liminfRatio_lt_top
+    (hv : ∀ x ∈ s, v.filterAt x ≤ (𝓝[>] 0).map (closedBall x))
+    (h : ∀ x ∈ s, v.liminfRatio (OuterMeasure.restrict s ρ) x < ∞) ⦃t : Set X⦄ (ht : μ t = 0) :
+    OuterMeasure.restrict s ρ t = 0 := by
+  refine outerMeasure_restrict_null_of_null_of_forall_exists_le_mul (fun x hx ↦ ?_) ht
+  obtain ⟨C, hC, -⟩ := ENNReal.lt_iff_exists_nnreal_btwn.1 (h x hx)
+  refine ⟨C, ?_⟩
+  have := (v.frequently_le_mul_of_liminfRatio_lt ENNReal.coe_ne_top hC).filter_mono (hv x hx)
+  simpa [frequently_map, inter_comm] using this
+
+/-- Let `v` be a Vitali filter family that consists of closed balls centered at `x`
+for all `x ∈ s`. Let `ρ` be an outer measure.
+If the lower limit of the ratio `ρ (s ∩ a) / μ a` along `v.filterAt x` is finite for all `x ∈ s`,
+then `ρ s` is at most the lower Lebesgue integral of this limit over `s`.
+
+In contrast to `VitaliFilterFamily.outerMeasure_le_lintegral_liminfRatio`,
+we do not assume that `ρ` vanishes on `μ`-null sets.
+
+See `Besicovitch.outerMeasure_le_setLIntegral_liminfRatio_restrict`
+and `IsLocDoublingMeasure.outerMeasure_le_setLIntegral_liminfRatio_restrict`
+for versions about specific families. -/
+theorem outerMeasure_le_setLIntegral_liminfRatio_restrict [SigmaFinite μ] [μ.OuterRegular]
+    (hv : ∀ x ∈ s, v.filterAt x ≤ (𝓝[>] 0).map (closedBall x))
+    (h : ∀ x ∈ s, v.liminfRatio (OuterMeasure.restrict s ρ) x < ∞) :
+    ρ s ≤ ∫⁻ x in s, v.liminfRatio (OuterMeasure.restrict s ρ) x ∂μ := by
+  simpa using v.outerMeasure_le_lintegral_liminfRatio
+    (v.outerMeasure_restrict_null_of_null_of_liminfRatio_lt_top hv h) s
+
+end VitaliFilterFamily

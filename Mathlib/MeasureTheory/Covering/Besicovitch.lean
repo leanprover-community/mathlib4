@@ -1011,6 +1011,21 @@ instance (μ : Measure X) [SFinite μ] (x : X) :
     ((VitaliFilterFamily.besicovitch μ).filterAt x).NeBot :=
   inferInstanceAs ((𝓝[>] 0).map (closedBall x)).NeBot
 
+/-- Let `ρ` be an outer measure and let `s` be a set in a space with the Besicovitch property.
+If the lower limit of the ratio `ρ (s ∩ closedBall x r) / μ (closedBall x r)` as `r → 0⁺`
+is finite for all `x ∈ s`,
+then `ρ s` is at most the lower Lebesgue integral of this limit over `s`.
+
+We assume neither that `s` is measurable, nor that `ρ` vanishes on `μ`-null sets. -/
+theorem outerMeasure_le_setLIntegral_liminfRatio_restrict {μ : Measure X} [SigmaFinite μ]
+    [μ.OuterRegular] {ρ : OuterMeasure X} {s : Set X}
+    (h : ∀ x ∈ s,
+      (VitaliFilterFamily.besicovitch μ).liminfRatio (OuterMeasure.restrict s ρ) x < ∞) :
+    ρ s ≤ ∫⁻ x in s,
+      (VitaliFilterFamily.besicovitch μ).liminfRatio (OuterMeasure.restrict s ρ) x ∂μ :=
+  (VitaliFilterFamily.besicovitch μ).outerMeasure_le_setLIntegral_liminfRatio_restrict
+    (fun _ _ ↦ le_rfl) h
+
 /-- In a space with the Besicovitch covering property, the set of closed balls with positive radius
 forms a Vitali family. This is essentially a restatement of the measurable Besicovitch theorem. -/
 protected def vitaliFamily (μ : Measure X) [SFinite μ] : VitaliFamily μ where

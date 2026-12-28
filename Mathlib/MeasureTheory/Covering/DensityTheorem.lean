@@ -128,6 +128,43 @@ instance [OpensMeasurableSpace X] [SecondCountableTopology X] [μ.OuterRegular] 
     μ.ClosedBallCoveringMeasure where
   exists_covering' := exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ
 
+variable [IsLocallyFiniteMeasure μ] [OpensMeasurableSpace X] [SecondCountableTopology X]
+
+/-- For a locally finite locally doubling measure on a second countable space,
+closed balls centered at `x` with radii tending to zero form a Vitali filter family.
+
+This family is smaller than `VitaliFilterFamily.vitali μ`, but it is useful for the theorems
+that need estimates on closed balls centered at `x`,
+see `VitaliFilterFamily.outerMeasure_le_setLIntegral_liminfRatio_restrict`. -/
+def _root_.VitaliFilterFamily.closedBall : VitaliFilterFamily μ :=
+  (VitaliFilterFamily.vitali μ).ofLE (fun x ↦ (𝓝[>] 0).map (Metric.closedBall x))
+    (VitaliFilterFamily.tendsto_closedBall_filterAt_vitali μ)
+
+@[simp]
+theorem _root_.VitaliFilterFamily.filterAt_closedBall (x : X) :
+    (VitaliFilterFamily.closedBall μ).filterAt x = (𝓝[>] 0).map (Metric.closedBall x) := by
+  rfl
+
+instance (x : X) : ((VitaliFilterFamily.closedBall μ).filterAt x).NeBot := by
+  rw [VitaliFilterFamily.filterAt_closedBall]
+  infer_instance
+
+variable {μ} in
+/-- Let `ρ` be an outer measure, let `μ` be a locally doubling measure, and let `s` be a set.
+If the lower limit of the ratio `ρ (s ∩ closedBall x r) / μ (closedBall x r)` as `r → 0⁺`
+is finite for all `x ∈ s`,
+then `ρ s` is at most the lower Lebesgue integral of this limit over `s`.
+
+We assume neither that `s` is measurable, nor that `ρ` vanishes on `μ`-null sets. -/
+theorem outerMeasure_le_setLIntegral_liminfRatio_restrict [μ.OuterRegular]
+    {ρ : OuterMeasure X} {s : Set X}
+    (h : ∀ x ∈ s,
+      (VitaliFilterFamily.closedBall μ).liminfRatio (OuterMeasure.restrict s ρ) x < ∞) :
+    ρ s ≤ ∫⁻ x in s,
+      (VitaliFilterFamily.closedBall μ).liminfRatio (OuterMeasure.restrict s ρ) x ∂μ :=
+  (VitaliFilterFamily.closedBall μ).outerMeasure_le_setLIntegral_liminfRatio_restrict
+    (fun x _ ↦ (VitaliFilterFamily.filterAt_closedBall μ x).le) h
+
 end IsLocDoublingMeasure
 
 namespace IsUnifLocDoublingMeasure
