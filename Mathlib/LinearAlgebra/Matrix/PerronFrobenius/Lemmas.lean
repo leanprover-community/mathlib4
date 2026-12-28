@@ -5,12 +5,11 @@ Authors: Matteo Cipollina, Michail Karatarakis
 -/
 module
 
-public import Mathlib.Combinatorics.Quiver.Induced
-public import Mathlib.Combinatorics.Quiver.Path.Cycle
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.Quiver.Induce
 public import Mathlib.Combinatorics.Quiver.Path.Decomposition
 public import Mathlib.Combinatorics.Quiver.Path.Replicate
 public import Mathlib.Combinatorics.Quiver.Path.Simple
-public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import Mathlib.Tactic.Linarith
 
@@ -34,23 +33,6 @@ irreducible matrix, quiver path, Perron–Frobenius theorem
 
 @[expose] public section
 
-namespace Quiver.Path
-
-/-- A vertex in `activeVertices` is a vertex of the path. Converse of `mem_vertices_to_active`. -/
-lemma mem_activeVertices_to_vertices {V : Type*} [Quiver V] {a : V} :
-    ∀ {b : V} (p : Path a b) {x : V}, x ∈ p.activeVertices → x ∈ p.vertices := by
-  intro b p
-  induction p with
-  | nil => intro x hx; simpa using hx
-  | cons p' e ih =>
-    intro x hx
-    rw [activeVertices_cons] at hx
-    rcases hx with h | h
-    · exact (mem_vertices_cons p' e).mpr (Or.inl (ih h))
-    · exact (mem_vertices_cons p' e).mpr (Or.inr (by simpa using h))
-
-end Quiver.Path
-
 namespace Matrix
 section PerronFrobenius
 
@@ -58,32 +40,36 @@ open Matrix Finset Quiver Quiver.Path
 
 variable {n : Type*} {A : Matrix n n ℝ}
 
---open Quiver.Path
+attribute [local instance] Quiver.induce in
+private lemma mem_of_mem_vertices_mapPath [Quiver n] (S : Set n) {i j : S} (p : Path i j) {k : n}
+    (hk : k ∈ ((Quiver.inducePrefunctor S).mapPath p).vertices) : k ∈ S := by
+  rw [vertices_mapPath, List.mem_map] at hk
+  obtain ⟨w, -, rfl⟩ := hk
+  exact w.property
 
 /-- A path in the submatrix `A.submatrix Subtype.val Subtype.val` lifts to a path in the
 original quiver `toQuiver A`, and all vertices along that lifted path lie in `S`. -/
-theorem path_in_submatrix_to_original (S : Set n) [DecidablePred S] {i j : S}
+theorem path_in_submatrix_to_original (S : Set n) {i j : S}
     (p : @Quiver.Path S (letI := Matrix.toQuiver A; Quiver.induce S) i j) :
   letI : Quiver n := Matrix.toQuiver A
   letI : Quiver S := Quiver.induce S
   ∃ p' : @Path n (Matrix.toQuiver A) i.val j.val,
     ∀ k, k ∈ p'.activeVertices → k ∈ S := by
-  letI : Quiver n := Matrix.toQuiver A
-  letI : Quiver S := Quiver.induce S
+  let : Quiver n := Matrix.toQuiver A
+  let : Quiver S := Quiver.induce S
   let p' := (Quiver.inducePrefunctor S).mapPath p
-  exact ⟨p', fun k hk => mapPath_inducePrefunctor_mem_vertices S p
-    (mem_activeVertices_to_vertices p' hk)⟩
+  exact ⟨p', fun k hk ↦ mem_of_mem_vertices_mapPath S p hk⟩
 
 
 /-- A path exists between vertices in `S` when the submatrix on `S` is irreducible. -/
-theorem path_exists_in_support_of_irreducible (S : Set n) [DecidablePred S]
+theorem path_exists_in_support_of_irreducible (S : Set n)
     (hS : IsIrreducible (A.submatrix (Subtype.val : S → n) (Subtype.val : S → n)))
     (i j : n) (hi : i ∈ S) (hj : j ∈ S) :
   letI : Quiver n := Matrix.toQuiver A
   letI : Quiver S := Quiver.induce S
     ∃ p : Quiver.Path i j, ∀ k, k ∈ p.activeVertices → k ∈ S := by
-  letI : Quiver n := Matrix.toQuiver A
-  letI : Quiver S := Quiver.induce S
+  let : Quiver n := Matrix.toQuiver A
+  let : Quiver S := Quiver.induce S
   let i' : S := ⟨i, hi⟩
   let j' : S := ⟨j, hj⟩
   have h_submatrix := hS.connected
@@ -148,18 +134,18 @@ theorem positive_mul_vec_of_nonneg_vec [Fintype n] (hA_pos : ∀ i j, 0 < A i j)
 lemma path_exists_of_pos_entry {A : Matrix n n ℝ} {i j : n} (h_pos : 0 < A i j) :
   letI : Quiver n := toQuiver A
   ∃ p : Quiver.Path i j, 0 < p.length := by
-  letI : Quiver n := toQuiver A
+  let : Quiver n := toQuiver A
   refine ⟨(show i ⟶ j from ⟨h_pos⟩).toPath, ?_⟩
   simp [Quiver.Path.length_toPath]
 
 lemma irreducible_of_all_entries_positive {A : Matrix n n ℝ} (hA : ∀ i j, 0 < A i j) :
   IsIrreducible A := by
-  letI : Quiver n := toQuiver A
+  let : Quiver n := toQuiver A
   refine ⟨fun i j => (hA i j).le, ?_⟩
   intro i j
   simpa using (path_exists_of_pos_entry (A := A) (i := i) (j := j) (h_pos := hA i j))
 
-lemma exists_boundary_crossing_in_support [DecidableEq n] [Fintype n]
+lemma exists_boundary_crossing_in_support
     (hA_irred : IsIrreducible A) (_ : ∀ i j, 0 ≤ A i j)
     {v : n → ℝ} (hv_nonneg : ∀ i, 0 ≤ v i) (_ : v ≠ 0) (S T : Set n)
     (hS_nonempty : S.Nonempty) (hT_nonempty : T.Nonempty)
@@ -167,7 +153,7 @@ lemma exists_boundary_crossing_in_support [DecidableEq n] [Fintype n]
     ∃ (i j : n), i ∈ T ∧ j ∈ S ∧ 0 < A i j := by
   obtain ⟨i₀, hi₀_in_T⟩ := hT_nonempty
   obtain ⟨j₀, hj₀_in_S⟩ := hS_nonempty
-  letI : Quiver n := toQuiver A
+  let : Quiver n := toQuiver A
   obtain ⟨p, _hp_pos⟩ := hA_irred.connected i₀ j₀
   obtain ⟨y, hy_not_S, z, hz_in_S, e, _, _, _⟩ :=
     @Quiver.Path.exists_notMem_mem_hom_path_path_of_notMem_mem n (toQuiver A) _ _ p S
@@ -183,20 +169,20 @@ lemma exists_boundary_crossing_in_support [DecidableEq n] [Fintype n]
     · exact (hy_not_T ((h_complement y).mpr h_zero.symm)).elim
   exact ⟨y, z, hy_in_T, hz_in_S, by simpa using e.down⟩
 
-theorem exists_connecting_edge_of_irreducible [DecidableEq n] [Fintype n] {A : Matrix n n ℝ}
+theorem exists_connecting_edge_of_irreducible {A : Matrix n n ℝ}
     (hA_irred : A.IsIrreducible) {v : n → ℝ}
     (hv_nonneg : ∀ i, 0 ≤ v i) (S T : Set n) (hS_nonempty : S.Nonempty)
     (hT_nonempty : T.Nonempty)
     (h_partition : ∀ i, i ∈ S ↔ v i > 0) (h_complement : ∀ i, i ∈ T ↔ v i = 0) :
     ∃ (i j : n), i ∈ T ∧ j ∈ S ∧ 0 < A i j :=
-  exists_boundary_crossing_in_support hA_irred hA_irred.1 hv_nonneg
+  exists_boundary_crossing_in_support hA_irred hA_irred.nonneg hv_nonneg
     (by
       obtain ⟨i, hi⟩ := hS_nonempty
       intro h
       exact ((h_partition i).mp hi).ne' (congrFun h i))
     S T hS_nonempty hT_nonempty h_partition h_complement
 
-theorem irreducible_mulVec_ne_zero [DecidableEq n] [Fintype n] (hA_irred : IsIrreducible A)
+theorem irreducible_mulVec_ne_zero [Fintype n] (hA_irred : IsIrreducible A)
     (hA_nonneg : ∀ i j, 0 ≤ A i j) (hA_ne_zero : A ≠ 0) {v : n → ℝ}
     (hv_nonneg : ∀ i, 0 ≤ v i) (hv_ne_zero : v ≠ 0) :
     A *ᵥ v ≠ 0 := by
@@ -230,7 +216,7 @@ theorem irreducible_mulVec_ne_zero [DecidableEq n] [Fintype n] (hA_irred : IsIrr
         (fun i _ => terms_nonneg i)).mp this j (Finset.mem_univ _)
       exact (mul_eq_zero.mp term_kj_is_zero).resolve_right (v_all_pos j).ne'
     exact hA_ne_zero A_is_zero
-  · have hT_nonempty : T.Nonempty := Set.nonempty_iff_ne_empty.mpr hT_is_empty
+  · have hT_nonempty : T.Nonempty := Set.ne_empty_iff_nonempty.mp hT_is_empty
     obtain ⟨i, j, hi_T, hj_S, hA_ij_pos⟩ := exists_boundary_crossing_in_support
       hA_irred hA_nonneg hv_nonneg hv_ne_zero S T hS_nonempty hT_nonempty
       (fun i => by simp [S]) (fun i => by simp [T])
@@ -241,7 +227,7 @@ theorem irreducible_mulVec_ne_zero [DecidableEq n] [Fintype n] (hA_irred : IsIrr
         fun k _ => mul_nonneg (hA_nonneg i k) (hv_nonneg k)
       have term_j_is_zero :=
         (Finset.sum_eq_zero_iff_of_nonneg terms_nonneg).mp this j (Finset.mem_univ _)
-      have hv_j_pos : v j > 0 := by simp [S] at hj_S; exact hj_S
+      have hv_j_pos : v j > 0 := by simpa [S] using hj_S
       exact (mul_eq_zero.mp term_j_is_zero).resolve_right (ne_of_gt hv_j_pos)
     exact (ne_of_gt hA_ij_pos) hA_ij_zero
 
@@ -249,7 +235,7 @@ variable --{n : Type*} [Fintype n] [DecidableEq n]
           {A : Matrix n n ℝ} {r : ℝ}
 
 /-- A zero matrix is not irreducible if the dimension is greater than 1. -/
-lemma not_irreducible_of_zero_matrix {n : Type*} [Fintype n] [Nonempty n]
+lemma not_irreducible_of_zero_matrix {n : Type*} [Fintype n]
     (h_card_gt_one : 1 < Fintype.card n) : ¬ IsIrreducible (0 : Matrix n n ℝ) := by
   intro h
   obtain ⟨i, j, hij⟩ := Fintype.exists_pair_of_one_lt_card h_card_gt_one
@@ -282,13 +268,13 @@ lemma irreducible_one_element_implies_diagonal_pos [Fintype n]
     {A : Matrix n n ℝ} (hA_irred : IsIrreducible A)
     (h_card_one : Fintype.card n = 1) (i : n) :
     0 < A i i := by
-  letI G := toQuiver A
+  let G := toQuiver A
   obtain ⟨p, hp_pos⟩ := hA_irred.connected i i
   obtain ⟨j, p', e, rfl⟩ := Quiver.Path.path_decomposition_last_edge p hp_pos
   have h_sub : Subsingleton n := by
     rcases (Fintype.card_eq_one_iff).1 h_card_one with ⟨a, ha⟩
     exact ⟨fun x y => by simp [ha x, ha y]⟩
-  haveI : Subsingleton n := h_sub
+  have : Subsingleton n := h_sub
   have hji : j = i := Subsingleton.elim _ _
   have e_pos : 0 < A j i := by simpa using e.down
   simpa [hji] using e_pos
@@ -303,14 +289,14 @@ theorem IsPrimitive.of_irreducible_pos_diagonal [Fintype n] [Nonempty n] [Decida
   let k := (N - 1) * N + 1
   have hk_pos : 0 < k := by
     rcases Nat.eq_or_lt_of_le (Nat.one_le_of_lt h_card_pos) with hN | hN_lt
-    · have h1 : N = 1 := by omega
+    · have h1 : N = 1 := by lia
       simp [k, h1]
-    · omega
+    · lia
   constructor
   · exact hA_nonneg
   · use k, hk_pos
     intro i j
-    letI : Quiver n := toQuiver A
+    let : Quiver n := toQuiver A
     -- Convert the goal to existence of a length-`k` path in `toQuiver A`.
     rw [Matrix.pow_apply_pos_iff_nonempty_path (A := A) hA_nonneg k i j]
     obtain ⟨p_ij, hp_len_le⟩ : ∃ p : Path i j, p.length ≤ N - 1 := by
@@ -324,7 +310,7 @@ theorem IsPrimitive.of_irreducible_pos_diagonal [Fintype n] [Nonempty n] [Decida
         intro q
         rw [h_shortest_len]
         exact Nat.find_min' hS_nonempty ⟨q, rfl⟩
-      have h_simple : p_shortest.IsPath := isPath_of_shortest p_shortest h_shortest
+      have h_simple : p_shortest.IsSimple := isSimple_of_shortest p_shortest h_shortest
       use p_shortest
       have h_len : p_shortest.length ≤ N - 1 := by
         have h := @Quiver.Path.length_le_card_minus_one_of_isSimple n _ _ i j p_shortest h_simple
@@ -354,8 +340,8 @@ private lemma exists_path_back_to_set
     letI : Quiver n := A.toQuiver
     ∃ (i j : n) (p : Path i j),
       i ∈ S ∧ j ∉ S ∧ (∀ k, k ∈ p.vertices.tail → k ∉ S) := by
-  letI : Quiver n := A.toQuiver
-  letI : DecidablePred (· ∈ S) := Classical.decPred _
+  let : Quiver n := A.toQuiver
+  let : DecidablePred (· ∈ S) := Classical.decPred _
   obtain ⟨p, _hp_pos⟩ := hA_irred.connected u v
   obtain ⟨i, hi, j, hj, e, _p₁, _p₂, _hp⟩ :=
     Quiver.Path.exists_mem_notMem_hom_path_path_of_notMem_mem p S hu hv
@@ -372,7 +358,7 @@ private lemma exists_path_back_to_set
 /-- If `A` is irreducible, any two vertices of the same strongly–connected
 component `S` can be joined by a path **staying inside** `S`. -/
 lemma path_exists_in_component {A : Matrix n n ℝ}
-    (S : Set n) [DecidablePred (· ∈ S)]
+    (S : Set n)
     (hS_strong_conn :
       letI : Quiver n := A.toQuiver;
       letI : Quiver S := Quiver.induce S;
@@ -380,8 +366,8 @@ lemma path_exists_in_component {A : Matrix n n ℝ}
     (i j : n) (hi : i ∈ S) (hj : j ∈ S) :
     letI : Quiver n := A.toQuiver
     ∃ p : Path i j, ∀ k, k ∈ p.vertices → k ∈ S := by
-  letI : Quiver n := A.toQuiver
-  letI G_S : Quiver S := Quiver.induce S
+  let : Quiver n := A.toQuiver
+  let G_S : Quiver S := Quiver.induce S
   let i' : S := ⟨i, hi⟩
   let j' : S := ⟨j, hj⟩
   obtain ⟨p_sub, _hp_pos⟩ := by
@@ -391,13 +377,13 @@ lemma path_exists_in_component {A : Matrix n n ℝ}
   let p := Prefunctor.mapPath (Quiver.inducePrefunctor S) p_sub
   refine ⟨p, ?_⟩
   intro k hk
-  exact mapPath_inducePrefunctor_mem_vertices S p_sub hk
+  exact mem_of_mem_vertices_mapPath S p_sub hk
 
 lemma Irreducible.exists_edge_out {A : Matrix n n ℝ}
     (hA_irred : A.IsIrreducible)
     (S : Set n) (hS_ne_empty : S.Nonempty) (hS_ne_univ : S ≠ Set.univ) :
     ∃ (i : n) (_ : i ∈ S) (j : n) (_ : j ∉ S), 0 < A i j := by
-  letI G := toQuiver A
+  let G := toQuiver A
   obtain ⟨i, hi⟩ := hS_ne_empty
   obtain ⟨j, hj_compl⟩ := Set.nonempty_compl.mpr hS_ne_univ
   obtain ⟨p, _hp_pos⟩ := hA_irred.connected i j
@@ -407,29 +393,28 @@ lemma Irreducible.exists_edge_out {A : Matrix n n ℝ}
   exact ⟨u, hu_in_S, v, hv_not_in_S, by simpa using e.down⟩
 
 -- Lemma: Simple paths have bounded length by vertex count
-lemma length_bounded_by_support_size [Quiver n] [DecidableEq n] [Fintype n] {_ : Matrix n n ℝ}
-    {support : Set n} [DecidablePred (· ∈ support)] (_ : Set.Finite support)
+lemma length_bounded_by_support_size [Quiver n] [Finite n] {_ : Matrix n n ℝ}
+    {support : Set n} (_ : Set.Finite support)
     {i j : n} (p : Path i j)
-    (hp_support : ∀ k, k ∈ p.vertices → k ∈ support) (hp_simple : IsPath p) :
+    (hp_support : ∀ k, k ∈ p.vertices → k ∈ support) (hp_simple : IsSimple p) :
     p.length < support.toFinite.toFinset.card := by
+  classical
   have h_subset : p.vertexFinset ⊆ support.toFinite.toFinset := by
     intro v hv
     simp only [Set.Finite.mem_toFinset]
     exact hp_support v (List.mem_toFinset.mp hv)
-  have h_card := card_vertexFinset_of_isPath hp_simple
+  have h_card := card_vertexFinset_of_isSimple hp_simple
   have h_card_le := Finset.card_le_card h_subset
   rw [h_card] at h_card_le
   exact h_card_le
 
 
-lemma reachable_in_support_closed [DecidableEq n]
-    {A : Matrix n n ℝ}
-    (support : Set n) [DecidablePred (· ∈ support)] :
+lemma reachable_in_support_closed {A : Matrix n n ℝ} (support : Set n) :
     letI : Quiver n := Matrix.toQuiver A
     let R := { k | ∃ (i : n) (_ : i ∈ support) (p : Path i k),
                     ∀ v, v ∈ p.vertices → v ∈ support }
     R = support := by
-  letI : Quiver n := Matrix.toQuiver A
+  let : Quiver n := Matrix.toQuiver A
   let R := { k | ∃ (i : n) (hi : i ∈ support) (p : Path i k),
                   ∀ v, v ∈ p.vertices → v ∈ support }
   apply Set.Subset.antisymm
@@ -440,8 +425,8 @@ lemma reachable_in_support_closed [DecidableEq n]
   · intro k hk_supp
     refine ⟨k, hk_supp, (Path.nil : Path k k), ?_⟩
     intro v hv
-    simp [Quiver.Path.vertices_nil] at hv
-    subst hv; exact hk_supp
+    obtain rfl : v = k := by simpa using hv
+    exact hk_supp
 
 /-!
 If the principal sub-matrix supported on `support` is irreducible,
@@ -449,17 +434,13 @@ then any two vertices in `support` can be joined by a path that
 stays *inside* `support`.
 -/
 lemma path_exists_in_support
-    (support : Set n) [DecidablePred (· ∈ support)]
+    (support : Set n)
     (h_sub_irred :
       (A.submatrix (Subtype.val : support → n) (Subtype.val : support → n)).IsIrreducible)
     {i j : n} (hi : i ∈ support) (hj : j ∈ support) :
     letI : Quiver n := Matrix.toQuiver A
     ∃ p : Quiver.Path i j, ∀ k, k ∈ p.activeVertices → k ∈ support := by
-  classical
-  haveI : DecidablePred support := Classical.decPred _
-  simpa using
-    Matrix.path_exists_in_support_of_irreducible
-      (A := A) (S := support) h_sub_irred i j hi hj
+  exact path_exists_in_support_of_irreducible support h_sub_irred i j hi hj
 
 end PerronFrobenius
 
