@@ -747,7 +747,7 @@ instance (priority := 100) SigmaFinite.of_isFiniteMeasureOnCompacts [Topological
 instance (priority := 100) sigmaFinite_of_locallyFinite [TopologicalSpace α]
     [SecondCountableTopology α] [IsLocallyFiniteMeasure μ] : SigmaFinite μ := by
   choose s hsx hsμ using μ.finiteAt_nhds
-  rcases TopologicalSpace.countable_cover_nhds hsx with ⟨t, htc, htU⟩
+  rcases LindelofSpace.elim_nhds_subcover s hsx with ⟨t, htc, htU⟩
   refine Measure.sigmaFinite_of_countable (htc.image s) (forall_mem_image.2 fun x _ => hsμ x) ?_
   rwa [sUnion_image]
 
