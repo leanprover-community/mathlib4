@@ -83,13 +83,9 @@ theorem PosDef.exists_simultaneous_diagonalization {A B : Matrix n n 𝕜} (hA :
 theorem mul_eq_mul_diagonal_of_simultaneous_diagonalization {A B P : Matrix n n 𝕜} {d : n → 𝕜}
     (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal d) :
     B * P = A * P * diagonal d := by
-  have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
-  have hPh : IsUnit (Pᴴ).det := by rw [det_conjTranspose]; exact hP.star
-  have key : Pᴴ * (B * P) = Pᴴ * (A * P * diagonal d) := by
-    rw [← mul_assoc, hPB, ← mul_assoc, ← mul_assoc, hPA, one_mul]
-  have h2 : (Pᴴ)⁻¹ * (Pᴴ * (B * P)) = (Pᴴ)⁻¹ * (Pᴴ * (A * P * diagonal d)) := by rw [key]
-  simp only [← mul_assoc, nonsing_inv_mul (Pᴴ) hPh, one_mul] at h2
-  exact h2
+  have : Invertible P := IsUnit.invertible (.of_mul_eq_one_right _ hPA)
+  have key : Pᴴ * B * P = Pᴴ * A * P * diagonal d := by simp [hPA, hPB]
+  simpa [← mul_assoc] using congr(Pᴴ⁻¹ * $key)
 
 /-- The diagonal entries produced by a simultaneous diagonalization are the generalized
 eigenvalues of the pencil `(A, B)`: each of them is a root of `det (B - μ • A)`. -/
