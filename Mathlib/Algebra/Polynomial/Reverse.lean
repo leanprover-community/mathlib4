@@ -196,8 +196,7 @@ theorem eval₂_reflect_mul_pow (i : R →+* S) (x : S) [Invertible x] (N : ℕ)
   · intro n r _ hnN
     simp_rw [reflect_C_mul, reflect_monomial, C_mul_X_pow_eq_monomial, eval₂_monomial, revAt_le hnN]
     conv in x ^ N => rw [← Nat.sub_add_cancel hnN]
-    rw [pow_add, ← mul_assoc, ← invOf_pow]
-    grind [invOf_mul_self]
+    rw [pow_add, ← mul_assoc, ← invOf_pow, mul_assoc (i r), invOf_mul_self, mul_one]
   · intros
     simp [*, add_mul]
 
