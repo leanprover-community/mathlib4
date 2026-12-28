@@ -617,10 +617,12 @@ theorem ContinuousOn.integrableOn_Icc [Preorder X] [CompactIccSpace X] [T2Space 
     (hf : ContinuousOn f (Icc a b)) : IntegrableOn f (Icc a b) μ :=
   hf.integrableOn_compact isCompact_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_Icc [Preorder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Icc a b) μ :=
   hf.continuousOn.integrableOn_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_Ioc [Preorder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Ioc a b) μ :=
   hf.integrableOn_Icc.mono_set Ioc_subset_Icc_self
@@ -629,11 +631,13 @@ theorem ContinuousOn.integrableOn_uIcc [LinearOrder X] [CompactIccSpace X] [T2Sp
     (hf : ContinuousOn f [[a, b]]) : IntegrableOn f [[a, b]] μ :=
   hf.integrableOn_Icc
 
+@[fun_prop]
 theorem Continuous.integrableOn_uIcc [LinearOrder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f [[a, b]] μ :=
   hf.integrableOn_Icc
 
 open scoped Interval in
+@[fun_prop]
 theorem Continuous.integrableOn_uIoc [LinearOrder X] [CompactIccSpace X] [T2Space X]
     (hf : Continuous f) : IntegrableOn f (Ι a b) μ :=
   hf.integrableOn_Ioc
@@ -746,6 +750,7 @@ theorem IntegrableOn.mul_continuousOn_of_subset (hg : IntegrableOn g A μ) (hg' 
   exact hg.mul_bdd ((hg'.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
+@[fun_prop]
 theorem IntegrableOn.mul_continuousOn [T2Space X] (hg : IntegrableOn g K μ)
     (hg' : ContinuousOn g' K) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
   hg.mul_continuousOn_of_subset hg' hK.measurableSet hK (Subset.refl _)
@@ -757,8 +762,9 @@ theorem IntegrableOn.continuousOn_mul_of_subset (hg : ContinuousOn g K) (hg' : I
   exact hg'.bdd_mul ((hg.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
-theorem IntegrableOn.continuousOn_mul [T2Space X] (hg : ContinuousOn g K)
-    (hg' : IntegrableOn g' K μ) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
+@[fun_prop]
+theorem IntegrableOn.continuousOn_mul [T2Space X] (hg' : IntegrableOn g' K μ)
+    (hg : ContinuousOn g K) (hK : IsCompact K) : IntegrableOn (fun x => g x * g' x) K μ :=
   hg'.continuousOn_mul_of_subset hg hK hK.measurableSet Subset.rfl
 
 end Mul
@@ -789,6 +795,7 @@ theorem IntegrableOn.smul_continuousOn_of_subset [SecondCountableTopologyEither 
   exact hf.smul_bdd C ((hg.mono hAK).aestronglyMeasurable hA)
     (ae_restrict_of_forall_mem hA fun x hx => hC x (hAK hx))
 
+@[fun_prop]
 theorem IntegrableOn.smul_continuousOn [T2Space X] [SecondCountableTopologyEither X E] {f : X → 𝕜}
     (hf : IntegrableOn f K μ) {g : X → E} (hg : ContinuousOn g K) (hK : IsCompact K) :
     IntegrableOn (fun x => f x • g x) K μ :=
