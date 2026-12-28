@@ -57,7 +57,7 @@ open scoped ENNReal Pointwise MeasureTheory
 
 variable (G : Type*) [MeasurableSpace G]
 variable [Group G] [MeasurableMul₂ G]
-variable (μ ν : Measure G) [SFinite ν] [SFinite μ] {s : Set G}
+variable (μ ν : Measure G) [SFinite ν] {s : Set G}
 
 /-- The map `(x, y) ↦ (x, xy)` as a `MeasurableEquiv`. -/
 @[to_additive /-- The map `(x, y) ↦ (x, x + y)` as a `MeasurableEquiv`. -/]
@@ -96,6 +96,8 @@ where `S` is the map `(x, y) ↦ (x, xy)`. -/
 theorem measurePreserving_prod_inv_mul [MeasurableInv G] [IsMulLeftInvariant ν] :
     MeasurePreserving (fun z : G × G => (z.1, z.1⁻¹ * z.2)) (μ.prod ν) (μ.prod ν) :=
   (measurePreserving_prod_mul μ ν).symm <| MeasurableEquiv.shearMulRight G
+
+variable [SFinite μ]
 
 /-- The map `(x, y) ↦ (y, yx)` sends the measure `μ × ν` to `ν × μ`.
 This is the map `SR` in {cite "halmos1950measure"}[Halmos 1950], §59.
@@ -360,6 +362,8 @@ theorem measurePreserving_prod_div [MeasurableInv G] [IsMulRightInvariant ν] :
     MeasurePreserving (fun z : G × G => (z.1, z.2 / z.1)) (μ.prod ν) (μ.prod ν) :=
   (measurePreserving_prod_mul_right μ ν).symm (MeasurableEquiv.shearDivRight G).symm
 
+variable [SFinite μ]
+
 /-- The map `(x, y) ↦ (y, xy)` sends the measure `μ × ν` to `ν × μ`. -/
 @[to_additive measurePreserving_prod_add_swap_right
 /-- The map `(x, y) ↦ (y, x + y)` sends the measure `μ × ν` to `ν × μ`. -/]
@@ -415,6 +419,8 @@ theorem quasiMeasurePreserving_mul [IsMulLeftInvariant ν] :
 theorem quasiMeasurePreserving_inv_mul [MeasurableInv G] [IsMulLeftInvariant ν] :
     QuasiMeasurePreserving (fun p ↦ p.1⁻¹ * p.2) (μ.prod ν) ν :=
   quasiMeasurePreserving_snd.comp (measurePreserving_prod_inv_mul _ _).quasiMeasurePreserving
+
+variable [SFinite μ]
 
 /-- The map `(x, y) ↦ y * x` is quasi-measure-preserving. -/
 @[to_additive (attr := fun_prop) /-- The map `(x, y) ↦ y + x` is quasi-measure-preserving. -/]
