@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.EqToHom
 public import Mathlib.CategoryTheory.Functor.Const
 public import Mathlib.Data.Prod.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Cartesian products of categories
 
@@ -132,7 +129,7 @@ theorem isIso_prod_iff {P Q : C} {S T : D} {f : (P, S) ⟶ (Q, T)} :
     exact ⟨⟨⟨g.1, hfg₁, hgf₁⟩⟩, ⟨⟨g.2, hfg₂, hgf₂⟩⟩⟩
   · rintro ⟨⟨g₁, hfg₁, hgf₁⟩, ⟨g₂, hfg₂, hgf₂⟩⟩
     dsimp at hfg₁ hgf₁ hfg₂ hgf₂
-    refine ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
+    exact ⟨⟨(g₁, g₂), by aesop_cat, by aesop_cat⟩⟩
 
 section
 

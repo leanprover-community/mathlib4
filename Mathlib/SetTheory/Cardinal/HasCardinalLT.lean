@@ -7,9 +7,6 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The property of being of cardinality less than a cardinal
 
@@ -168,7 +165,7 @@ lemma hasCardinalLT_subtype_iSup
     HasCardinalLT (Subtype (⨆ i, P i)) κ :=
   (hasCardinalLT_sigma (fun i ↦ Subtype (P i)) κ hι hP).of_surjective
     (fun ⟨i, x, hx⟩ ↦ ⟨x, by simp only [iSup_apply, iSup_Prop_eq]; exact ⟨i, hx⟩⟩) (by
-    rintro ⟨_, h⟩
+    rintro ⟨-, h⟩
     simp only [iSup_apply, iSup_Prop_eq] at h
     obtain ⟨i, hi⟩ := h
     exact ⟨⟨i, _, hi⟩, rfl⟩)

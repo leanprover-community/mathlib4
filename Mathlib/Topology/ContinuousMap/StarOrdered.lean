@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.Star.Basic
 public import Mathlib.Topology.ContinuousMap.ContinuousMapZero
 public import Mathlib.Topology.ContinuousMap.Ordered
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Continuous functions as a star-ordered ring
 
 The type class `ContinuousSqrt` gives a sufficient condition on `R` to make `C(α, R)`
@@ -53,12 +50,12 @@ class ContinuousSqrt (R : Type*) [LE R] [NonUnitalSemiring R] [TopologicalSpace 
 
 namespace ContinuousMap
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 set_option backward.isDefEq.respectTransparency false in
 instance {R : Type*} [PartialOrder R] [NonUnitalSemiring R] [StarRing R]
     [StarOrderedRing R] [TopologicalSpace R] [ContinuousStar R] [IsTopologicalSemiring R]
-    [ContinuousSqrt R] : StarOrderedRing C(α, R) := by
+    [ContinuousSqrt R] : StarOrderedRing C(X, R) := by
   refine StarOrderedRing.of_le_iff ?_
   intro f g
   constructor

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Concrete
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Possible cycle types of permutations
 
 * For `m : Multiset ℕ`, `Equiv.Perm.exists_with_cycleType_iff m`

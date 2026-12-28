@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.Group.BallSphere
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic structures on unit balls and spheres
 

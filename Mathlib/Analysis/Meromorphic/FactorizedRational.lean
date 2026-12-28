@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Factorized Rational Functions
 
@@ -116,7 +113,7 @@ theorem ne_zero {d : 𝕜 → ℤ} {x : 𝕜} (h : d x = 0) :
   · rw [finprod_eq_prod _ h₁, Finset.prod_apply, Finset.prod_ne_zero_iff]
     intro z hz
     simp only [Pi.pow_apply, ne_eq]
-    by_cases h₂ : x = z <;> simp_all [zpow_ne_zero, sub_ne_zero]
+    by_cases h₂ : x = z <;> simp_all [sub_ne_zero]
   · simp [finprod_of_infinite_mulSupport h₁]
 
 set_option backward.isDefEq.respectTransparency false in
@@ -285,7 +282,7 @@ theorem log_norm_meromorphicTrailingCoeffAt {d : 𝕜 → ℤ} {x : 𝕜} (h : d
     by_cases h : x = y
     · rw [h]
       simp_all
-    · simp_all [zpow_ne_zero, sub_ne_zero]
+    · simp_all [sub_ne_zero]
   rw [norm_prod, log_prod this]
   have : (fun u ↦ (d u) * log ‖x - u‖).support ⊆ h.toFinset := by
     intro u

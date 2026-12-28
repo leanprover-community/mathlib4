@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Half braidings and the Drinfeld center of a monoidal category
 

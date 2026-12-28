@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Strict initial objects
 
@@ -38,7 +35,7 @@ The dual notion (strict terminal objects) occurs much less frequently in practic
 
 ## References
 
-* https://ncatlab.org/nlab/show/strict+initial+object
+* {url}`https://ncatlab.org/nlab/show/strict+initial+object`
 -/
 
 @[expose] public section

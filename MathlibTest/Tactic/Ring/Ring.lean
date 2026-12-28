@@ -3,6 +3,9 @@ module
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 set_option autoImplicit true
 

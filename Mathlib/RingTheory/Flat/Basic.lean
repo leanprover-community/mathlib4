@@ -21,15 +21,15 @@ import Mathlib.RingTheory.Nilpotent.Defs
 
 A module `M` over a commutative semiring `R` is _mono-flat_ if for all monomorphisms of modules
 (i.e., injective linear maps) `N →ₗ[R] P`, the canonical map `N ⊗ M → P ⊗ M` is injective
-(cf. [Katsov2004], [KatsovNam2011]).
-To show a module is mono-flat, it suffices to check inclusions of finitely generated
-submodules `N` into finitely generated modules `P`, and `P` can be further assumed to lie in
-the same universe as `R`.
+(cf. {cite "Katsov2004"}[Katsov 2004];
+{cite "KatsovNam2011"}[Katsov–Nam 2011]). To show a module is mono-flat,
+it suffices to check inclusions of finitely generated submodules `N` into finitely generated modules
+`P`, and `P` can be further assumed to lie in the same universe as `R`.
 
 `M` is flat if `· ⊗ M` preserves finite limits (equivalently, pullbacks, or equalizers).
 If `R` is a ring, an `R`-module `M` is flat if and only if it is mono-flat, and to show
 a module is flat, it suffices to check inclusions of finitely generated ideals into `R`.
-See <https://stacks.math.columbia.edu/tag/00HD>.
+See {url}`https://stacks.math.columbia.edu/tag/00HD`.
 
 Currently, `Module.Flat` is defined to be equivalent to mono-flatness over a semiring.
 It is left as a TODO item to introduce the genuine flatness over semirings and rename
@@ -60,6 +60,12 @@ the current `Module.Flat` to `Module.MonoFlat`.
 ## TODO
 
 * Generalize flatness to noncommutative semirings.
+
+## References
+
+* {cite "Katsov2004"}[Y. Katsov, _On flat semimodules over semirings_]
+* {cite "KatsovNam2011"}[Y. Katsov, T. G. Nam,
+  _Morita equivalence and homological characterization of semirings_]
 -/
 
 @[expose] public section
@@ -124,7 +130,6 @@ theorem rTensor_preserves_injective_linearMap [Flat R M] (f : N →ₗ[R] P)
   rw [← Finite.iff_fg] at Nfg Pfg
   have := Finite.small R P
   let se := (Shrink.linearEquiv R P).symm
-  have := Module.Finite.equiv se
   rw [rTensor_injective_iff_subtype (fun _ _ ↦ (Subtype.ext <| hf <| Subtype.ext_iff.mp ·)) se]
   exact (flat_iff R M).mp ‹_› _ (Finite.iff_fg.mp inferInstance)
 

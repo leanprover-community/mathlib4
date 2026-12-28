@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Topology.Category.Locale
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunction between Locales and Topological Spaces
 

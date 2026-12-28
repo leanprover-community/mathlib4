@@ -10,9 +10,6 @@ public import Mathlib.Analysis.Convex.Topology
 
 import Mathlib.Analysis.Normed.Field.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Unique differentiability property in real normed spaces
 
@@ -63,12 +60,12 @@ theorem Convex.span_tangentConeAt (conv : Convex ℝ s) (hs : (interior s).Nonem
     Submodule.span ℝ (tangentConeAt ℝ s x) = ⊤ := by
   rcases hs with ⟨y, hy⟩
   suffices y - x ∈ interior (tangentConeAt ℝ s x) by
-    apply (Submodule.span ℝ (tangentConeAt ℝ s x)).eq_top_of_nonempty_interior'
+    apply (Submodule.span ℝ (tangentConeAt ℝ s x)).eq_top_of_nonempty_interior
     exact ⟨y - x, interior_mono Submodule.subset_span this⟩
   rw [mem_interior_iff_mem_nhds]
   replace hy : interior s ∈ 𝓝 y := IsOpen.mem_nhds isOpen_interior hy
   apply mem_of_superset ((isOpenMap_sub_right x).image_mem_nhds hy)
-  rintro _ ⟨z, zs, rfl⟩
+  rintro - ⟨z, zs, rfl⟩
   refine mem_tangentConeAt_of_openSegment_subset (Subset.trans ?_ interior_subset)
   exact conv.openSegment_closure_interior_subset_interior hx zs
 

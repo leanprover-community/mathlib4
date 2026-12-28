@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Divisibility.Prod
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # A homogeneous ideal that is homogeneously prime but not prime
 
@@ -117,7 +114,7 @@ theorem grading.right_inv : Function.RightInverse (coeLinearMap (grading R)) gra
   induction zz using DirectSum.induction_on with
   | zero => decide
   | of => decide +revert
-  | add d1 d2 ih1 ih2 => simp only [map_add, ih1, ih2]
+  | add d1 d2 ih1 ih2 => simp [ih1, ih2]
 
 instance : GradedAlgebra (grading R) where
   one_mem := grading.one_mem R
@@ -149,7 +146,7 @@ theorem homogeneous_mem_or_mem : ∀ {x y : R × R},
     unfold Prime
     decide +kernel
   simp only [I, Ideal.mem_span_singleton]
-  rintro ⟨x1, x2⟩ ⟨y1, y2⟩ ⟨_ | ⟨⟨⟩⟩, rfl : x1 = _⟩ ⟨_ | ⟨⟨⟩⟩, rfl : y1 = _⟩ h <;>
+  rintro ⟨x1, x2⟩ ⟨y1, y2⟩ ⟨- | ⟨⟨⟩⟩, rfl : x1 = _⟩ ⟨- | ⟨⟨⟩⟩, rfl : y1 = _⟩ h <;>
     decide +revert
 
 end CounterexampleNotPrimeButHomogeneousPrime

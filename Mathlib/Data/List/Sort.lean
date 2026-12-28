@@ -10,9 +10,6 @@ public import Mathlib.Data.List.OfFn
 
 import Batteries.Data.List.Perm
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Sorting algorithms on lists
 

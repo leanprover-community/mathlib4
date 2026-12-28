@@ -10,9 +10,6 @@ public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Wronskian of a pair of polynomial
 
@@ -140,6 +137,6 @@ theorem _root_.IsCoprime.wronskian_eq_zero_iff
   mpr hdab := by
     obtain ⟨hda, hdb⟩ := hdab
     rw [wronskian]
-    rw [hda, hdb]; simp only [mul_zero, zero_mul, sub_self]
+    rw [hda, hdb]; simp
 
 end Polynomial

@@ -9,9 +9,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 public import Mathlib.MeasureTheory.Measure.LogLikelihoodRatio
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The real function `fun x ↦ x * log x + 1 - x`
 

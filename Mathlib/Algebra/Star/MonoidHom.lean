@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Star.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Morphisms of star monoids
 
@@ -22,8 +19,8 @@ a corresponding morphism between the unitary groups in a star monoid.
 
 ## Main definitions
 
-  * `StarMonoidHom`
-  * `StarMulEquiv`
+* `StarMonoidHom`
+* `StarMulEquiv`
 
 ## Tags
 

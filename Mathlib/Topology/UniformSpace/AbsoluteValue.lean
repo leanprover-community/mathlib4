@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Topology.UniformSpace.OfFun
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Uniform structure induced by an absolute value
 

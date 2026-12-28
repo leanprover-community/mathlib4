@@ -11,9 +11,6 @@ public import Mathlib.Tactic.Positivity.Core
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Absolute values
 
@@ -123,7 +120,7 @@ protected alias ⟨_, pos⟩ := AbsoluteValue.pos_iff
 
 @[simp]
 protected theorem nonpos_iff {x : R} : abv x ≤ 0 ↔ x = 0 := by
-  simp only [← abv.eq_zero, le_antisymm_iff, abv.nonneg, and_true]
+  simp [← abv.eq_zero, le_antisymm_iff, abv.nonneg]
 
 theorem map_one_of_isLeftRegular (h : IsLeftRegular (abv 1)) : abv 1 = 1 :=
   h <| by simp [← abv.map_mul]
@@ -131,6 +128,12 @@ theorem map_one_of_isLeftRegular (h : IsLeftRegular (abv 1)) : abv 1 = 1 :=
 @[simp]
 protected theorem map_zero : abv 0 = 0 :=
   abv.eq_zero.2 rfl
+
+protected theorem le_of_dvd [IsOrderedRing S] {x y : R} (h : ∀ x : R, x ≠ 0 → 1 ≤ abv x)
+    (hy : y ≠ 0) (hxy : x ∣ y) : abv x ≤ abv y := by
+  obtain ⟨z, rfl⟩ := hxy
+  rw [map_mul]
+  exact le_mul_of_one_le_right (abv.nonneg x) (by grind)
 
 end Semiring
 
@@ -256,7 +259,7 @@ instance [Nontrivial R] [IsDomain S] : MulRingNormClass (AbsoluteValue R S) R S 
 
 open Int in
 lemma apply_natAbs_eq (x : ℤ) : abv (natAbs x) = abv x := by
-  obtain ⟨_, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
+  obtain ⟨-, rfl | rfl⟩ := Int.eq_nat_or_neg x <;> simp
 
 open Int in
 /-- Values of an absolute value coincide on the image of `ℕ` in `R`
@@ -267,6 +270,26 @@ lemma eq_on_nat_iff_eq_on_int {f g : AbsoluteValue R S} :
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg z <;> simp [h n]
 
 end OrderedCommRing
+
+section PosMulReflectLE
+
+variable [Semiring S] [PartialOrder S] [PosMulReflectLE S]
+
+instance [Ring R] [AddLeftMono S] : RingNormClass (AbsoluteValue R S) R S where
+  map_zero v := v.map_zero
+  map_neg_eq_map v a := by
+    by_cases ha : a = 0
+    · simp [ha]
+    rw [← mul_left_cancel_iff_of_pos (add_pos_of_pos_of_nonneg (v.pos ha) (v.nonneg (-a)))]
+    simp_rw [add_mul, ← map_mul, mul_neg, neg_mul, neg_neg, add_comm]
+  map_mul_le_mul v a b := (v.map_mul a b).le
+  eq_zero_of_map_eq_zero v := v.eq_zero.mp
+
+instance [Semiring R] [Nontrivial R] : MonoidHomClass (AbsoluteValue R S) R S where
+  map_one v :=
+    v.map_one_of_isLeftRegular (fun _ _ ↦ (mul_left_cancel_iff_of_pos (v.pos one_ne_zero)).mp)
+
+end PosMulReflectLE
 
 section LinearOrderedRing
 
@@ -367,6 +390,20 @@ lemma not_isNontrivial_apply {v : AbsoluteValue R S} (hv : ¬ v.IsNontrivial) {x
   v.not_isNontrivial_iff.mp hv _ hx
 
 end OrderedSemiring
+
+section LinearOrderedSemiring
+
+variable [Semiring R] [Semiring S] [LinearOrder S] {v : AbsoluteValue R S}
+
+/-- A trivial absolute value is non-archimedean. -/
+lemma isNonarchimedean_of_not_isNontrivial (hv : ¬ v.IsNontrivial) : IsNonarchimedean v :=
+  fun a b ↦ by by_cases a = 0 <;> by_cases a + b = 0 <;> simp_all
+
+/-- An absolute value that is not non-archimedean is nontrivial. -/
+lemma IsNontrivial.of_not_isNonarchimedean (hv : ¬ IsNonarchimedean v) : v.IsNontrivial :=
+  not_imp_comm.mp isNonarchimedean_of_not_isNontrivial hv
+
+end LinearOrderedSemiring
 
 section LinearOrderedSemifield
 

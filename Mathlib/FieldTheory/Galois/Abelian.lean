@@ -7,9 +7,6 @@ module
 
 public import Mathlib.FieldTheory.Galois.Infinite
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Abelian extensions
 
@@ -50,7 +47,7 @@ variable {K L M} in
 omit [IsScalarTower K L M] [Algebra L M] in
 lemma IsAbelianGalois.of_algHom (f : L →ₐ[K] M) [IsAbelianGalois K M] :
     IsAbelianGalois K L :=
-  letI := f.toRingHom.toAlgebra
+  letI := f.toAlgebra
   haveI := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   .tower_bot K L M
 
