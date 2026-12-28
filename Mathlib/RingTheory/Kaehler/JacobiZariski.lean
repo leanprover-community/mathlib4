@@ -80,7 +80,7 @@ lemma Cotangent.surjective_map_ofComp :
   obtain ⟨⟨x, hx⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   have : x ∈ Q.ker := hx
   rw [← map_ofComp_ker Q P,
-    Ideal.mem_map_iff_of_surjective (RingHomClass.toRingHom (Q.ofComp P).toAlgHom)] at this
+    Ideal.mem_map_iff_of_surjective (Q.ofComp P).toAlgHom.toRingHom] at this
   · obtain ⟨x, hx', rfl⟩ := this
     exact ⟨.mk ⟨x, hx'⟩, Extension.Cotangent.map_mk _ _⟩
   · exact toAlgHom_ofComp_surjective Q P
@@ -114,14 +114,14 @@ lemma Cotangent.exact :
     obtain ⟨⟨x : (Q.comp P).Ring, hx'⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
     replace hx : (Q.ofComp P).toAlgHom x ∈ Q.ker ^ 2 := by
       simpa only [map_mk, val_mk, val_zero, Ideal.toCotangent_eq_zero] using! congr(($hx).val)
-    rw [pow_two, ← map_ofComp_ker (P := P), ← RingHom.coe_coe, ← Ideal.map_mul,
+    rw [pow_two, ← map_ofComp_ker (P := P), ← AlgHom.coe_toRingHom, ← Ideal.map_mul,
       Ideal.mem_map_iff_of_surjective] at hx
     swap; · exact toAlgHom_ofComp_surjective Q P
     obtain ⟨y, hy, e⟩ := hx
     rw [eq_comm, ← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ← map_toComp_ker] at e
     rw [LinearMap.range_liftBaseChange]
     let z : (Q.comp P).ker := ⟨x - y, Ideal.sub_mem _ hx' (Ideal.mul_le_right hy)⟩
-    have hz : z.val ∈ P.ker.map (Q.toComp P).toAlgHom.toRingHom := e
+    have hz : z.val ∈ P.ker.map (Q.toComp P).toAlgHom := e
     have : Extension.Cotangent.mk (P := (Q.comp P).toExtension) ⟨x, hx'⟩ =
       Extension.Cotangent.mk z := by
       ext; simpa only [val_mk, Ideal.toCotangent_eq, sub_sub_cancel, pow_two, z]
@@ -132,12 +132,12 @@ lemma Cotangent.exact :
     refine (show Ideal.map (Q.toComp P).toAlgHom.toRingHom P.ker ≤ _ from ?_) hz
     rw [Ideal.map_le_iff_le_comap]
     rintro w hw
-    simp only [AlgHom.toRingHom_eq_coe, Ideal.mem_comap, RingHom.coe_coe,
-      Submodule.mem_map, Submodule.mem_comap, Submodule.restrictScalars_mem, Submodule.coe_subtype,
-      Subtype.exists, exists_and_right, exists_eq_right,
-      toExtension_Ring]
+    simp only [Ideal.mem_comap, AlgHom.coe_toRingHom, Submodule.mem_map, Submodule.mem_comap,
+      Submodule.restrictScalars_mem, Submodule.coe_subtype, Subtype.exists, exists_and_right,
+      exists_eq_right, toExtension_Ring]
     refine ⟨?_, Submodule.subset_span ⟨Extension.Cotangent.mk ⟨w, hw⟩, ?_⟩⟩
-    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, RingHom.coe_coe, Hom.algebraMap_toAlgHom]
+    · simp only [ker_eq_ker_aeval_val, RingHom.mem_ker, AlgHom.coe_toRingHom,
+        Hom.algebraMap_toAlgHom]
       rw [aeval_val_eq_zero hw, map_zero]
     · rw [map_mk]
       rfl
@@ -269,7 +269,6 @@ lemma δAux_toAlgHom (f : Hom Q Q') (x) :
     δAux R Q' (f.toAlgHom x) = δAux R Q x + Finsupp.linearCombination _ (δAux R Q' ∘ f.val)
       (Q.cotangentSpaceBasis.repr ((1 : T) ⊗ₜ[Q.Ring] D S Q.Ring x :)) := by
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
-  have : IsScalarTower Q.Ring Q.Ring T := IsScalarTower.left _
   induction x using MvPolynomial.induction_on with
   | C s => simp [MvPolynomial.algebraMap_eq, δAux_C]
   | add x₁ x₂ hx₁ hx₂ =>
@@ -291,7 +290,6 @@ lemma δAux_ofComp (x : (Q.comp P).Ring) :
       P.toExtension.toKaehler.baseChange T (CotangentSpace.compEquiv Q P
         (1 ⊗ₜ[(Q.comp P).Ring] (D R (Q.comp P).Ring) x : _)).2 := by
   let : AddCommGroup (T ⊗[S] Ω[S⁄R]) := inferInstance
-  have : IsScalarTower (Q.comp P).Ring (Q.comp P).Ring T := IsScalarTower.left _
   induction x using MvPolynomial.induction_on with
   | C s =>
     simp only [algHom_C, δAux_C, derivation_C, Derivation.map_algebraMap,
@@ -473,7 +471,7 @@ lemma liftBaseChange_range_le :
     (liftBaseChange T (Extension.H1Cotangent.map (Q.toComp P).toExtensionHom)).range ≤
       (Extension.H1Cotangent.map (Q.ofComp P).toExtensionHom).ker := by
   rw [range_liftBaseChange, coe_range, Submodule.span_le, Set.range_subset_iff]
-  rintro ⟨x, _⟩
+  rintro ⟨x, -⟩
   obtain ⟨⟨(x : P.Ring), x_in⟩, rfl⟩ := Extension.Cotangent.mk_surjective x
   ext; suffices (Q.ofComp P).toAlgHom ((Q.toComp P).toAlgHom x) ∈ Q.toExtension.ker ^ 2 by
     simpa [Ideal.toCotangent_eq_zero]

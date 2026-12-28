@@ -9,26 +9,24 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Data.Nat.Log
 
-set_option doc.verso.module false
-
 /-!
 # Integer logarithms in a field with respect to a natural base
 
 This file defines two `ℤ`-valued analogs of the logarithm of `r : R` with base `b : ℕ`:
 
-* `Int.log b r`: Lower logarithm, or floor **log**. Greatest `k` such that `↑b^k ≤ r`.
-* `Int.clog b r`: Upper logarithm, or **c**eil **log**. Least `k` such that `r ≤ ↑b^k`.
+* `Int.log b r`: Lower logarithm, or floor *log*. Greatest `k` such that `↑b^k ≤ r`.
+* `Int.clog b r`: Upper logarithm, or *c*eil *log*. Least `k` such that `r ≤ ↑b^k`.
 
 Note that `Int.log` gives the position of the left-most non-zero digit:
-```lean
+```code lean
 #eval (Int.log 10 (0.09 : ℚ), Int.log 10 (0.10 : ℚ), Int.log 10 (0.11 : ℚ))
 --    (-2,                    -1,                    -1)
 #eval (Int.log 10 (9 : ℚ),    Int.log 10 (10 : ℚ),   Int.log 10 (11 : ℚ))
 --    (0,                     1,                     1)
 ```
 which means it can be used for computing digit expansions
-```lean
-import Data.Fin.VecNotation
+```code lean
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Rat.Floor
 
 def digits (b : ℕ) (q : ℚ) (n : ℕ) : ℕ :=

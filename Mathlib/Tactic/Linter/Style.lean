@@ -28,6 +28,7 @@ This file defines the following linters:
   It also checks for `maxHeartbeats` options being present which are not scoped to single commands.
 * the `missingEnd` linter checks for sections or namespaces which are not closed by the end
   of the file: enforcing this invariant makes minimising files or moving code between files easier
+* the `inSection` linter checks for commands scoped with `... in section`
 * the `longFile` linter checks for files which have more than 1500 lines
 * the `longLine` linter checks for lines which have more than 100 characters
 * the `openClassical` linter checks for `open (scoped) Classical` statements which are not
@@ -78,14 +79,14 @@ This also warns if an option containing `maxHeartbeats` (typically, the `maxHear
 `synthInstance.maxHeartbeats` option) or the `linter.flexible` or
 `backward.inferInstanceAs.wrap.reuseSubInstances ` option is set.
 
-**Why is this bad?** The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
+*Why is this bad?* The `debug`, `pp`, `profiler` and `trace` options are good for debugging,
 but should not be used in production code.
 
 `maxHeartbeats` options should be scoped as `set_option opt in ...` (and be followed by a comment
 explaining the need for them; another linter enforces this).
 The `linter.flexible` option should be scoped as `set_option opt in ...`.
 
-**How to fix this?** The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
+*How to fix this?* The `maxHeartbeats` and `linter.flexible` option changes can be scoped to
 individual commands, if they are truly necessary.
 New `backward.inferInstanceAs.wrap.reuseSubInstances` instances are technical debt,
 and should not be introduced.
@@ -120,6 +121,39 @@ def setOptionLinter : Linter where run := withSetOptionIn fun stx => do
 initialize addLinter setOptionLinter
 
 end Style.setOption
+
+/-- The `inSection` linter warns on any command followed by `in section`.
+Put the `section` command first, followed by the command that should apply inside it.
+The `... in section` form closes the new section immediately and leaves the generated outer
+scope open instead; it also fails when the section has a name. -/
+public register_option linter.style.inSection : Bool := {
+  defValue := false
+  descr := "enable the linter against commands scoped with `in section`"
+}
+
+private partial def lintInSection (stx : Syntax) (first? : Option Syntax := none) :
+    CommandElabM Unit := do
+  if stx.isOfKind ``Parser.Command.in then
+    let head := stx[0]
+    let first? := first? <|> some head
+    if head.isOfKind ``Parser.Command.set_option then
+      withSetOptionIn (fun body ↦ lintInSection body first?) stx
+    else
+      lintInSection stx[2] first?
+  else if stx.isOfKind ``Parser.Command.section &&
+      getLinterValue linter.style.inSection (← getLinterOptions) then
+    if let some head := first? then
+      Linter.logLint linter.style.inSection head
+        "Please put `section` before the command, rather than using `... in section`."
+
+/-- Warn on commands applied to a section header using `in`, including nested command wrappers.
+Only command prefixes are traversed, so quotations and declaration bodies are ignored. -/
+def inSectionLinter : Linter where run stx := do
+  if (← MonadState.get).messages.hasErrors then
+    return
+  lintInSection stx
+
+initialize addLinter inSectionLinter
 
 /-!
 ## The "missing end" linter
@@ -322,9 +356,9 @@ end Style.longLine
 /-- The `nameCheck` linter emits a warning on declarations whose name is non-standard style.
 (Currently, this only includes declarations whose name includes a double underscore.)
 
-**Why is this bad?** Double underscores in theorem names can be considered non-standard style and
+*Why is this bad?* Double underscores in theorem names can be considered non-standard style and
 probably have been introduced by accident.
-**How to fix this?** Use single underscores to separate parts of a name, following standard naming
+*How to fix this?* Use single underscores to separate parts of a name, following standard naming
 conventions.
 -/
 public register_option linter.style.nameCheck : Bool := {

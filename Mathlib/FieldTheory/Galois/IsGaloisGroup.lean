@@ -410,6 +410,10 @@ theorem quotient [Finite G] (N : Subgroup G) [N.Normal] [MulSemiringAction G C]
     have := (FaithfulSMul.algebraMap_injective B C).eq_iff.mpr <| h g
     rwa [MulAction.coe_quotient_smul, algebraMap.smul'] at this
 
+instance [Finite G] (N : Subgroup G) [N.Normal] [MulSemiringAction G C] [IsGaloisGroup G A C] :
+    IsGaloisGroup (G ⧸ N) A (FixedPoints.subalgebra A C N) :=
+  quotient G A (FixedPoints.subalgebra A C N) C N
+
 /-- If `G` is a Galois group for `C/A`, the normal subgroup `N ≤ G` is a Galois group for `C/B`,
 and `G'` is a Galois group for `B/A`, then `G ⧸ N ≃* G'`. -/
 noncomputable def quotientMulEquiv [Finite G] [Finite G'] (N : Subgroup G) [N.Normal]
@@ -559,7 +563,6 @@ theorem map_quotientMk' [Finite G] [IsGaloisGroup G K L] (h : E ≤ F) :
     IsGaloisGroup (H.map (QuotientGroup.mk' N)) E F :=
   let : Algebra E F := (IntermediateField.inclusion h).toAlgebra
   let : SMul G F := smulOfNormal G F L N
-  have : SMulDistribClass G F L := smulDistribClass_smulOfNormal G F L N
   let := mulSemiringActionOfSmulDistribClass F L G
   have : IsScalarTower E F L := IsScalarTower.of_algebraMap_eq' rfl
   { faithful := have := (inferInstance : IsGaloisGroup (G ⧸ N) K F).faithful; inferInstance

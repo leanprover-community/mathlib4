@@ -160,7 +160,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
   rcases hf.exists_countable_integrableOn with ⟨T, T_count, T_open, sT, hT⟩
   let T' : Set (Set X) := insert ∅ T
   have T'_count : T'.Countable := Countable.insert ∅ T_count
-  have T'_ne : T'.Nonempty := by simp only [T', insert_nonempty]
+  have T'_ne : T'.Nonempty := by simp [T']
   rcases T'_count.exists_eq_range T'_ne with ⟨u, hu⟩
   refine ⟨u, ?_, ?_, ?_⟩
   · intro n
@@ -177,7 +177,7 @@ theorem LocallyIntegrableOn.exists_nat_integrableOn [SecondCountableTopology X]
   · intro n
     have : u n ∈ T' := by rw [hu]; exact mem_range_self n
     rcases mem_insert_iff.1 this with h | h
-    · simp only [h, empty_inter, integrableOn_empty]
+    · simp [h]
     · exact hT _ h
 
 theorem LocallyIntegrableOn.aestronglyMeasurable [PseudoMetrizableSpace ε]
@@ -258,6 +258,12 @@ theorem LocallyIntegrable.locallyIntegrableOn (hf : LocallyIntegrable f μ) (s :
 theorem Integrable.locallyIntegrable (hf : Integrable f μ) : LocallyIntegrable f μ := fun _ =>
   hf.integrableAtFilter _
 
+protected theorem LocallyIntegrable.eNorm (hf : LocallyIntegrable f μ) :
+    LocallyIntegrable (fun x ↦ ‖f x‖ₑ) μ := fun x ↦ (hf x).eNorm
+
+protected theorem LocallyIntegrable.norm {f : X → E} (hf : LocallyIntegrable f μ) :
+    LocallyIntegrable (fun x ↦ ‖f x‖) μ := fun x ↦ (hf x).norm
+
 theorem LocallyIntegrable.mono_eNorm (hf : LocallyIntegrable f μ) {g : X → ε'}
     (hg : AEStronglyMeasurable g μ) (h : ∀ᵐ x ∂μ, ‖g x‖ₑ ≤ ‖f x‖ₑ) :
     LocallyIntegrable g μ := by
@@ -320,6 +326,16 @@ theorem locallyIntegrableOn_iff_locallyIntegrable_restrict [OpensMeasurableSpace
 theorem LocallyIntegrable.integrableOn_isCompact [PseudoMetrizableSpace ε]
     {k : Set X} (hf : LocallyIntegrable f μ) (hk : IsCompact k) : IntegrableOn f k μ :=
   (hf.locallyIntegrableOn k).integrableOn_isCompact hk
+
+lemma LocallyIntegrable.integrableOn_of_isBounded {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {s : Set X} (hs : Bornology.IsBounded s) : IntegrableOn f s μ :=
+  hf.integrableOn_isCompact hs.isCompact_closure |>.mono_set subset_closure
+
+lemma LocallyIntegrable.integrableOn_ball {X : Type*} [MeasurableSpace X]
+    [PseudoMetricSpace X] [ProperSpace X] [PseudoMetrizableSpace ε] {f : X → ε} {μ : Measure X}
+    (hf : LocallyIntegrable f μ) {x : X} {r : ℝ} : IntegrableOn f (Metric.ball x r) μ :=
+  hf.integrableOn_of_isBounded Metric.isBounded_ball
 
 /-- If a function is locally integrable, then it is integrable on an open neighborhood of any
 compact set. -/
@@ -411,7 +427,7 @@ theorem locallyIntegrable_map_homeomorph [BorelSpace X] [BorelSpace Y] (e : X �
     simp only [Homeomorph.toMeasurableEquiv_coe]
     convert h'U
     ext x
-    simp only [mem_preimage, Homeomorph.symm_apply_apply]
+    simp
 
 protected theorem LocallyIntegrable.add [ContinuousAdd ε''] {f g : X → ε''}
     (hf : LocallyIntegrable f μ) (hg : LocallyIntegrable g μ) : LocallyIntegrable (f + g) μ :=
@@ -639,9 +655,9 @@ open scoped ENNReal
 
 section Monotone
 
-variable [BorelSpace X] [ConditionallyCompleteLinearOrder X] [ConditionallyCompleteLinearOrder E]
-  [OrderTopology X] [OrderTopology E] [SecondCountableTopology E] {p : ℝ≥0∞}
-  {f : X → E}
+variable [OpensMeasurableSpace X] [ConditionallyCompleteLinearOrder X]
+  [ConditionallyCompleteLinearOrder E] [OrderTopology X] [OrderTopology E]
+  [SecondCountableTopology E] {p : ℝ≥0∞} {f : X → E}
 
 theorem MonotoneOn.memLp_top (hmono : MonotoneOn f s) {a b : X}
     (ha : IsLeast s a) (hb : IsGreatest s b) (h's : MeasurableSet s) :

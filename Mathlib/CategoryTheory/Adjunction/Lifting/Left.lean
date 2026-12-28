@@ -177,7 +177,7 @@ noncomputable def constructLeftAdjoint (h : ∀ X : B, RegularEpi (adj₁.counit
   dsimp
   -- This used to be `rw`, but we need `erw` after https://github.com/leanprover/lean4/pull/2644
   erw [Cofork.IsColimit.homIso_natural, Cofork.IsColimit.homIso_natural]
-  erw [adj₂.homEquiv_naturality_right]
+  rw [adj₂.homEquiv_naturality_right]
   simp_rw [Functor.comp_map]
   -- This used to be `simp`, but we need `cat_disch` after https://github.com/leanprover/lean4/pull/2644
   cat_disch
