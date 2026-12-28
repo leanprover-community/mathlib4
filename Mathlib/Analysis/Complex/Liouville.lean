@@ -119,17 +119,17 @@ theorem isConst_of_isBounded {f : E → F} (hf : Differentiable ℂ f) (hb : IsB
   exacts [hf.comp ((differentiable_id.smul_const (w - z)).add_const z),
     hb.subset (range_comp_subset_range _ _)]
 
-@[deprecated isConst_of_isBounded +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
 theorem apply_eq_apply_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) (z w : E) : f z = f w :=
   hf.isConst_of_isBounded hb z w
 
-@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-26")]
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
 theorem exists_const_forall_eq_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, ∀ z, f z = c :=
   ⟨f 0, fun _ => hf.isConst_of_isBounded hb _ _⟩
 
-@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-26")]
+@[deprecated isConst_of_isBounded +typeChanged (since := "2026-12-29")]
 theorem exists_eq_const_of_bounded {f : E → F} (hf : Differentiable ℂ f)
     (hb : IsBounded (range f)) : ∃ c, f = const E c :=
   (hf.isConst_of_isBounded hb).exists_eq_const

@@ -121,7 +121,7 @@ theorem isConst_obj_of_isPreconnected [IsPreconnected J] {α : Type u₂} (F : J
     Function.IsConst F.obj := fun j j' ↦ by
   ext; exact ((isoConstant F j').hom.app j).eq
 
-@[deprecated isConst_obj_of_isPreconnected +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_obj_of_isPreconnected +typeChanged (since := "2026-12-29")]
 theorem any_functor_const_on_obj [IsPreconnected J] {α : Type u₂} (F : J ⥤ Discrete α) (j j' : J) :
     F.obj j = F.obj j' :=
   isConst_obj_of_isPreconnected F j j'
@@ -163,7 +163,7 @@ theorem isConst_of_preserves_morphisms [IsPreconnected J] {α : Type u₂} (F : 
         map := fun f => eqToHom (by ext; exact h _ _ f) }
       j j'
 
-@[deprecated isConst_of_preserves_morphisms +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_of_preserves_morphisms +typeChanged (since := "2026-12-29")]
 theorem constant_of_preserves_morphisms [IsPreconnected J] {α : Type u₂} (F : J → α)
     (h : ∀ (j₁ j₂ : J) (_ : j₁ ⟶ j₂), F j₁ = F j₂) (j j' : J) : F j = F j' :=
   isConst_of_preserves_morphisms F h j j'

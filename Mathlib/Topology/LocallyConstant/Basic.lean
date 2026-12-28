@@ -164,7 +164,7 @@ theorem exists_eq_const [PreconnectedSpace X] [Nonempty Y] {f : X → Y} (hf : I
 theorem iff_isConst [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ Function.IsConst f :=
   ⟨fun h _ _ => h.apply_eq_of_isPreconnected isPreconnected_univ trivial trivial, of_constant _⟩
 
-@[deprecated iff_isConst +typeChanged (since := "2026-11-10")]
+@[deprecated iff_isConst +typeChanged (since := "2026-12-29")]
 theorem iff_is_const [PreconnectedSpace X] {f : X → Y} : IsLocallyConstant f ↔ ∀ x y, f x = f y :=
   iff_isConst
 

@@ -66,7 +66,7 @@ theorem isConst_isColimit_iff_of_hasCardinalLT
     simp [← hb₀ ⟨k1, k2⟩, Sigma.uncurry, hq k1 k2]
   · simp [← dsimp% t.ι.naturality_apply f (x k), h k k']
 
-@[deprecated isConst_isColimit_iff_of_hasCardinalLT +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_isColimit_iff_of_hasCardinalLT +typeChanged (since := "2026-12-29")]
 theorem isColimit_eq_iff'_of_hasCardinalLT
     {t : Cocone F} (ht : IsColimit t) {ι : Type*} (hι : HasCardinalLT ι κ)
     {i : J} (x : ι → F.obj i) :
@@ -95,7 +95,7 @@ theorem isConst_isColimit_iff_of_hasCardinalLT'
     simp [hj k k']
   · simp [← dsimp% t.ι.naturality_apply (f _) (x k), h k k']
 
-@[deprecated isConst_isColimit_iff_of_hasCardinalLT' +typeChanged (since := "2026-11-10")]
+@[deprecated isConst_isColimit_iff_of_hasCardinalLT' +typeChanged (since := "2026-12-29")]
 theorem isColimit_eq_iff''_of_hasCardinalLT
     {t : Cocone F} (ht : IsColimit t) {ι : Type*} (hι : HasCardinalLT ι κ)
     {φ : ι → J} (x : (i : ι) → F.obj (φ i)) :

@@ -59,7 +59,7 @@ theorem InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded {f : ℂ → E}
   grind [isConst_of_isBounded_aux (ℓ ∘ f) (h_harm.comp_CLM ℓ) η₁ z w]
 
 @[deprecated InnerProductSpace.HarmonicOnNhd.isConst_of_isBounded +typeChanged
-  (since := "2026-11-10")]
+  (since := "2026-12-29")]
 theorem InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant (f : ℂ → E)
     (h_harm : HarmonicOnNhd f univ) (h_bound : IsBounded (range f)) :
     ∀ z w, f z = f w :=
