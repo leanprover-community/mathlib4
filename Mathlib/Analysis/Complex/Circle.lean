@@ -108,7 +108,7 @@ def toUnits : Circle →* Units ℂ := unitSphereToUnits ℂ
 @[simp] lemma coe_toUnits (z : Circle) : (toUnits z : ℂ) = z := rfl
 
 -- written manually because `@[simps]` generated the wrong lemma
-lemma toUnits_apply (z : Circle) : toUnits z = Units.mk0 ↑z z.coe_ne_zero := rfl
+@[simp] lemma toUnits_apply (z : Circle) : toUnits z = Units.mk0 ↑z z.coe_ne_zero := rfl
 
 lemma toUnits_injective : Function.Injective toUnits := unitSphereToUnits_injective
 
