@@ -108,9 +108,6 @@ class BooleanAlgebra (α : Type u) extends
   /-- `x ⇨ y` is equal to `y ⊔ xᶜ` -/
   himp_eq : ∀ x y : α, x ⇨ y = y ⊔ xᶜ := by aesop
 
--- see Note [lower instance priority]
-attribute [instance 100] BooleanAlgebra.toBoundedOrder
-
 instance Prop.instBooleanAlgebra : BooleanAlgebra Prop where
   __ := Prop.instHeytingAlgebra
   __ := GeneralizedHeytingAlgebra.toDistribLattice
