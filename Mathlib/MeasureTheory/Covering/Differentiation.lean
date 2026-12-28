@@ -126,7 +126,7 @@ theorem ae_eventually_measure_pos :
   set s := {x | ∃ᶠ a in v.filterAt x, μ a = 0} with hs
   suffices μ s = 0 by simpa [ae_iff]
   have : v.IsFineSubfamilyOn (fun _ t ↦ μ t = 0) s := .of_forall fun x ↦ id
-  rcases v.exists_aeCoveringOn this with ⟨f, -, -, h⟩
+  rcases v.exists_aeCoveringOn this with ⟨ι, f, -, -, h⟩
   grw [f.measure_le_tsum]
   simp [h]
 
@@ -194,7 +194,8 @@ private theorem outerMeasure_le_of_frequently_le_aux
     exists_isOpen_le_add s ν (by simpa using hε.ne')
   have : v.IsFineSubfamilyOn (fun _ t ↦ ρ t ≤ ν t ∧ t ⊆ U) s := .of_forall fun x hx ↦
       (hs x hx).and_eventually <| v.eventually_filterAt_subset_of_nhds (U_open.mem_nhds (sU hx))
-  rcases v.exists_aeCoveringOn this with ⟨f, -, -, hf⟩
+  rcases v.exists_aeCoveringOn this with ⟨ι, f, -, -, hf⟩
+  have := f.countable_index
   set W := ⋃ p, f.covering p
   calc
     ρ t ≤ ρ (W ∪ toMeasurable μ (s \ W)) := by
