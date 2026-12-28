@@ -187,8 +187,9 @@ theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : �
     ∃ y : 𝕊, addOrderOf y = p ^ k ∧ dist x y ≤ T / (p ^ k : ℕ) := by
   obtain ⟨r, rfl⟩ := QuotientAddGroup.mk_surjective x
   have hT₀ : 0 < T := hT.out
-  have hq : 0 < p ^ k := pow_pos hp.pos k
-  have hq' : (0 : ℝ) < (p ^ k : ℕ) := mod_cast hq
+  have hp₀ : 0 < p := hp.pos
+  have hq : 0 < p ^ k := by positivity
+  have hTq : 0 < T / (p ^ k : ℕ) := by positivity
   -- One of the two integers next to `r * p ^ k / T` is coprime to `p`.
   obtain ⟨m, hm, hle, hge⟩ : ∃ m : ℤ, ¬(p : ℤ) ∣ m ∧
       m - 1 ≤ r * (p ^ k : ℕ) / T ∧ r * (p ^ k : ℕ) / T ≤ m + 1 := by
@@ -206,8 +207,8 @@ theorem exists_addOrderOf_eq_prime_pow_dist_le {p k : ℕ} (hp : p.Prime) (x : �
     refine (QuotientAddGroup.norm_mk_le_norm (m := r - (m : ℝ) / (p ^ k : ℕ) * T)).trans ?_
     have : r - (m : ℝ) / (p ^ k : ℕ) * T =
         (r * (p ^ k : ℕ) / T - m) * (T / (p ^ k : ℕ)) := by field_simp
-    rw [this, Real.norm_eq_abs, abs_mul, abs_of_pos (div_pos hT₀ hq')]
-    exact mul_le_of_le_one_left (by positivity) (abs_le.mpr ⟨by linarith, by linarith⟩)
+    rw [this, Real.norm_eq_abs, abs_mul, abs_of_pos hTq]
+    exact mul_le_of_le_one_left hTq.le (abs_le.mpr ⟨by linarith, by linarith⟩)
 
 /-- For any `ε > 0`, for all sufficiently large `n`,
 every point of the circle is within distance `ε` of a point of order `n`. -/
@@ -222,11 +223,12 @@ theorem eventually_approxAddOrderOf_eq_univ {ε : ℝ} (hε : 0 < ε) :
     rw [Nat.dvd_iff_prime_pow_dvd_dvd] at h
     push Not at h
     exact h
+  have hp₀ : 0 < p := hp.pos
   have hMq : M < p ^ n.factorization p :=
-    (not_le.mp (mt (Nat.dvd_factorial (pow_pos hp.pos k)) hpM)).trans_le <|
-      Nat.pow_le_pow_right hp.pos <| (hp.pow_dvd_iff_le_factorization hn₀).mp hpn
+    (not_le.mp (mt (Nat.dvd_factorial (by positivity)) hpM)).trans_le <|
+      Nat.pow_le_pow_right hp₀ <| (hp.pow_dvd_iff_le_factorization hn₀).mp hpn
   have hTq : T / (p ^ n.factorization p : ℕ) < ε := by
-    rw [div_lt_comm₀ (by exact_mod_cast pow_pos hp.pos _) hε]
+    rw [div_lt_comm₀ (by positivity) hε]
     exact hM.trans (mod_cast hMq)
   have hq : approxAddOrderOf 𝕊 (p ^ n.factorization p) ε = univ := by
     refine eq_univ_of_forall fun x ↦ mem_approx_add_orderOf_iff.mpr ?_
