@@ -106,23 +106,22 @@ def coeHom : Circle →* ℂ where
 def toUnits : Circle →* Units ℂ := unitSphereToUnits ℂ
 
 -- written manually because `@[simps]` generated the wrong lemma
-@[simp] lemma toUnits_apply (z : Circle) : toUnits z = Units.mk0 ↑z z.coe_ne_zero := rfl
+lemma toUnits_apply (z : Circle) : toUnits z = Units.mk0 ↑z z.coe_ne_zero := rfl
+
+@[continuity, fun_prop]
+lemma continuous_toUnits : Continuous toUnits := continuous_unitSphereToUnits
+
+@[simp high]
+lemma mem_range_toUnits {z : ℂˣ} : z ∈ toUnits.range ↔ ‖(z : ℂ)‖ = 1 :=
+  mem_range_unitSphereToUnits
 
 instance : CompactSpace Circle := inferInstanceAs <| CompactSpace (sphere _ _)
 instance : IsTopologicalGroup Circle := inferInstanceAs <| IsTopologicalGroup (sphere _ _)
 instance instUniformSpace : UniformSpace Circle := inferInstanceAs <| UniformSpace (sphere _ _)
 
-lemma continuous_toUnits : Continuous toUnits :=
-  Units.isEmbedding_val₀.continuous_iff.mpr continuous_subtypeVal
-
-theorem le_range_toUnits_of_isCompact {H : Subgroup ℂˣ} (hH : IsCompact (H : Set ℂˣ)) :
-    H ≤ toUnits.range :=
-  fun z hz ↦ ⟨⟨z, mem_sphere_zero_iff_norm.mpr (norm_eq_one_of_isCompact_of_mem hH hz)⟩,
-    Units.ext rfl⟩
-
 theorem isGreatest_range_toUnits :
     IsGreatest {H : Subgroup ℂˣ | IsCompact (H : Set ℂˣ)} toUnits.range :=
-  ⟨isCompact_range continuous_toUnits, fun _ ↦ le_range_toUnits_of_isCompact⟩
+  isGreatest_range_unitSphereToUnits ℂ
 
 /-- If `z` is a nonzero complex number, then `conj z / z` belongs to the unit circle. -/
 @[simps]

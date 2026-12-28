@@ -105,17 +105,6 @@ alias nnnorm_eq_one_of_pow_eq_one := nnNorm_eq_one_of_pow_eq_one
 theorem norm_eq_one_of_pow_eq_one {ζ : ℂ} {n : ℕ} (h : ζ ^ n = 1) (hn : n ≠ 0) : ‖ζ‖ = 1 :=
   congr($(nnNorm_eq_one_of_pow_eq_one h hn).val)
 
-theorem norm_eq_one_of_isCompact_of_mem {H : Subgroup ℂˣ} (hH : IsCompact (H : Set ℂˣ))
-    {z : ℂˣ} (hz : z ∈ H) : ‖(z : ℂ)‖ = 1 := by
-  obtain ⟨C, hC⟩ := hH.exists_bound_of_continuousOn Units.continuous_val.continuousOn
-  have h_le {w : ℂˣ} (hw : w ∈ H) : ‖(w : ℂ)‖ ≤ 1 := by
-    by_contra! h
-    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C h
-    exact (hC _ (pow_mem hw n)).not_gt (by simpa using hn)
-  refine (h_le hz).antisymm ?_
-  rw [← inv_le_one₀ (Units.norm_pos z), ← norm_inv, ← Units.val_inv_eq_inv_val]
-  exact h_le (inv_mem hz)
-
 lemma le_of_eq_sum_of_eq_sum_norm {ι : Type*} {a b : ℝ} (f : ι → ℂ) (s : Finset ι) (ha₀ : 0 ≤ a)
     (ha : a = ∑ i ∈ s, f i) (hb : b = ∑ i ∈ s, (‖f i‖ : ℂ)) : a ≤ b := by
   norm_cast at hb; rw [← Complex.norm_of_nonneg ha₀, ha, hb]; exact norm_sum_le s f
