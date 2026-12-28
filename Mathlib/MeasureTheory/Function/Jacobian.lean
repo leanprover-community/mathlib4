@@ -377,128 +377,70 @@ theorem _root_.HasFDerivWithinAt.eventually_addHaar_image_inter_closedBall_le {A
 
 /-- Let `f` be a function which is sufficiently close (in the Lipschitz sense) to a given linear
 map `A`. Then it expands the volume of any set by at most `m` for any `m > det A`. -/
+@[deprecated "Use `addHaar_image_le_lintegral_of_abs_det_le` for a differentiable function."
+  (since := "2026-12-28")]
 theorem addHaar_image_le_mul_of_det_lt (A : E →L[ℝ] E) {m : ℝ≥0}
     (hm : ENNReal.ofReal |A.det| < m) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ≥0),
       ∀ (s : Set E) (f : E → E), ApproximatesLinearOn f A s δ → μ (f '' s) ≤ m * μ s := by
-  apply nhdsWithin_le_nhds
   obtain ⟨ε, εpos, hε⟩ := exists_pos_addHaar_closedBall_add_image_lt μ A hm
-  have : Iio (.mk ε εpos.le) ∈ 𝓝 (0 : ℝ≥0) := by apply Iio_mem_nhds; exact εpos
-  filter_upwards [this]
-  -- fix a function `f` which is close enough to `A`.
-  intro δ hδ s f hf
-  simp only [mem_Iio, ← NNReal.coe_lt_coe, NNReal.coe_mk] at hδ
-  -- This function expands the volume of any ball by at most `m`
-  have I : ∀ x r, x ∈ s → 0 ≤ r → μ (f '' (s ∩ closedBall x r)) ≤ m * μ (closedBall x r) := by
-    intro x r xs r0
-    refine addHaar_image_inter_closedBall_le μ A εpos r0 hε.le fun z ⟨zs, zr⟩ ↦ ?_
-    calc
-      ‖f z - f x - A (z - x)‖ ≤ δ * ‖z - x‖ := hf _ zs _ xs
-      _ ≤ ε * r := by gcongr; exact mem_closedBall_iff_norm.1 zr
-  -- covering `s` by closed balls with total measure very close to `μ s`, one deduces that the
-  -- measure of `f '' s` is at most `m * (μ s + a)` for any positive `a`.
-  have J : ∀ᶠ a in 𝓝[>] (0 : ℝ≥0∞), μ (f '' s) ≤ m * (μ s + a) := by
-    filter_upwards [self_mem_nhdsWithin] with a ha
-    rw [mem_Ioi] at ha
-    obtain ⟨t, r, t_count, ts, rpos, st, μt⟩ :
-      ∃ (t : Set E) (r : E → ℝ),
-        t.Countable ∧
-          t ⊆ s ∧
-            (∀ x : E, x ∈ t → 0 < r x) ∧
-              (s ⊆ ⋃ x ∈ t, closedBall x (r x)) ∧
-                (∑' x : ↥t, μ (closedBall (↑x) (r ↑x))) ≤ μ s + a :=
-      Besicovitch.exists_closedBall_covering_tsum_measure_le μ ha.ne' (fun _ => Ioi 0) s
-        fun x _ δ δpos => ⟨δ / 2, by simp [half_pos δpos, δpos]⟩
-    have : Encodable t := t_count.toEncodable
-    calc
-      μ (f '' s) ≤ μ (⋃ x : t, f '' (s ∩ closedBall x (r x))) := by
-        rw [biUnion_eq_iUnion] at st
-        apply measure_mono
-        rw [← image_iUnion, ← inter_iUnion]
-        exact Set.image_mono (subset_inter (Subset.refl _) st)
-      _ ≤ ∑' x : t, μ (f '' (s ∩ closedBall x (r x))) := measure_iUnion_le _
-      _ ≤ ∑' x : t, m * μ (closedBall x (r x)) :=
-        (tsum_le_tsum fun x => I x (r x) (ts x.property) (rpos x x.property).le)
-      _ ≤ m * (μ s + a) := by rw [ENNReal.tsum_mul_left]; gcongr
-  -- taking the limit in `a`, one obtains the conclusion
-  have L : Tendsto (fun a => (m : ℝ≥0∞) * (μ s + a)) (𝓝[>] 0) (𝓝 (m * (μ s + 0))) := by
-    apply Tendsto.mono_left _ nhdsWithin_le_nhds
-    apply ENNReal.Tendsto.const_mul (tendsto_const_nhds.add tendsto_id)
-    simp only [ENNReal.coe_ne_top, Ne, or_true, not_false_iff]
-  rw [add_zero] at L
-  exact ge_of_tendsto L J
+  filter_upwards [nhdsWithin_le_nhds (Iio_mem_nhds (show 0 < NNReal.mk ε εpos.le from εpos))]
+    with δ (hδ : (δ : ℝ) < ε) s f hf
+  -- This function expands the volume of any ball centered at `x ∈ s` by at most `m`
+  have H : ∀ x ∈ s, (VitaliFilterFamily.besicovitch μ).liminfRatio
+      (OuterMeasure.restrict s (OuterMeasure.comap f μ.toOuterMeasure)) x ≤ m := by
+    intro x hx
+    rw [VitaliFilterFamily.liminfRatio, VitaliFilterFamily.filterAt_besicovitch]
+    refine liminf_le_of_frequently_le' (frequently_map.2 (Eventually.frequently ?_))
+    filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
+    have := addHaar_image_inter_closedBall_le μ A εpos hr.le hε.le (f := f) (s := s) (x := x)
+      fun z hz ↦ (hf z hz.1 x hx).trans <| by gcongr; exact mem_closedBall_iff_norm.1 hz.2
+    refine ENNReal.div_le_of_le_mul ?_
+    simpa [OuterMeasure.restrict_apply, OuterMeasure.comap_apply, inter_comm] using this
+  calc
+    μ (f '' s) = OuterMeasure.comap f μ.toOuterMeasure s := by simp [OuterMeasure.comap_apply]
+    _ ≤ _ := Besicovitch.outerMeasure_le_setLIntegral_liminfRatio_restrict fun x hx ↦
+      (H x hx).trans_lt ENNReal.coe_lt_top
+    _ ≤ ∫⁻ _ in s, m ∂μ := setLIntegral_mono_ae aemeasurable_const (ae_of_all _ H)
+    _ = m * μ s := setLIntegral_const s _
 
 /-- Let `f` be a function which is sufficiently close (in the Lipschitz sense) to a given linear
 map `A`. Then it expands the volume of any set by at least `m` for any `m < det A`. -/
+@[deprecated "Use `lintegral_abs_det_fderiv_le_addHaar_image` for a differentiable function."
+  (since := "2026-12-28")]
 theorem mul_le_addHaar_image_of_lt_det (A : E →L[ℝ] E) {m : ℝ≥0}
     (hm : (m : ℝ≥0∞) < ENNReal.ofReal |A.det|) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ≥0),
       ∀ (s : Set E) (f : E → E), ApproximatesLinearOn f A s δ → (m : ℝ≥0∞) * μ s ≤ μ (f '' s) := by
-  apply nhdsWithin_le_nhds
-  -- The assumption `hm` implies that `A` is invertible. If `f` is close enough to `A`, it is also
-  -- invertible. One can then pass to the inverses, and deduce the estimate from
-  -- `addHaar_image_le_mul_of_det_lt` applied to `f⁻¹` and `A⁻¹`.
-  -- exclude first the trivial case where `m = 0`.
   rcases eq_zero_or_pos m with (rfl | mpos)
-  · filter_upwards
-    simp only [forall_const, zero_mul, imp_true_iff, zero_le, ENNReal.coe_zero]
-  have hA : A.det ≠ 0 := by
-    intro h; simp only [h, ENNReal.not_lt_zero, ENNReal.ofReal_zero, abs_zero] at hm
-  -- let `B` be the continuous linear equiv version of `A`.
+  · simp
+  have hA : A.det ≠ 0 := by rintro h; simp [h] at hm
   let B := A.toContinuousLinearEquivOfDetNeZero hA
-  -- the determinant of `B.symm` is bounded by `m⁻¹`
+  set N := ‖(B.symm : E →L[ℝ] E)‖₊
   have I : ENNReal.ofReal |(B.symm : E →L[ℝ] E).det| < (m⁻¹ : ℝ≥0) := by
     simp only [ENNReal.ofReal, abs_inv, Real.toNNReal_inv, ContinuousLinearEquiv.det_coe_symm,
       ENNReal.coe_lt_coe] at hm ⊢
     exact NNReal.inv_lt_inv mpos.ne' hm
-  -- therefore, we may apply `addHaar_image_le_mul_of_det_lt` to `B.symm` and `m⁻¹`.
-  obtain ⟨δ₀, δ₀pos, hδ₀⟩ :
-    ∃ δ : ℝ≥0,
-      0 < δ ∧
-        ∀ (t : Set E) (g : E → E),
-          ApproximatesLinearOn g (B.symm : E →L[ℝ] E) t δ → μ (g '' t) ≤ ↑m⁻¹ * μ t := by
-    have :
-      ∀ᶠ δ : ℝ≥0 in 𝓝[>] 0,
-        ∀ (t : Set E) (g : E → E),
-          ApproximatesLinearOn g (B.symm : E →L[ℝ] E) t δ → μ (g '' t) ≤ ↑m⁻¹ * μ t :=
-      addHaar_image_le_mul_of_det_lt μ B.symm I
-    rcases (this.and self_mem_nhdsWithin).exists with ⟨δ₀, h, h'⟩
-    exact ⟨δ₀, h', h⟩
-  -- record smallness conditions for `δ` that will be needed to apply `hδ₀` below.
-  have L1 : ∀ᶠ δ in 𝓝 (0 : ℝ≥0), Subsingleton E ∨ δ < ‖(B.symm : E →L[ℝ] E)‖₊⁻¹ := by
-    by_cases h : Subsingleton E
-    · simp only [h, true_or, eventually_const]
-    simp only [h, false_or]
-    apply Iio_mem_nhds
-    simpa only [h, false_or, inv_pos] using B.subsingleton_or_nnNorm_symm_pos
-  have L2 :
-    ∀ᶠ δ in 𝓝 (0 : ℝ≥0), ‖(B.symm : E →L[ℝ] E)‖₊ * (‖(B.symm : E →L[ℝ] E)‖₊⁻¹ - δ)⁻¹ * δ < δ₀ := by
-    have :
-      Tendsto (fun δ => ‖(B.symm : E →L[ℝ] E)‖₊ * (‖(B.symm : E →L[ℝ] E)‖₊⁻¹ - δ)⁻¹ * δ) (𝓝 0)
-        (𝓝 (‖(B.symm : E →L[ℝ] E)‖₊ * (‖(B.symm : E →L[ℝ] E)‖₊⁻¹ - 0)⁻¹ * 0)) := by
-      rcases eq_or_ne ‖(B.symm : E →L[ℝ] E)‖₊ 0 with (H | H)
-      · simpa only [H, zero_mul] using tendsto_const_nhds
-      refine Tendsto.mul (tendsto_const_nhds.mul ?_) tendsto_id
-      refine (Tendsto.sub tendsto_const_nhds tendsto_id).inv₀ ?_
-      simpa only [tsub_zero, inv_eq_zero, Ne] using H
-    simp only [mul_zero] at this
-    exact (tendsto_order.1 this).2 δ₀ δ₀pos
-  -- let `δ` be small enough, and `f` approximated by `B` up to `δ`.
-  filter_upwards [L1, L2]
-  intro δ h1δ h2δ s f hf
+  -- If `f` is close to `A`, then it is invertible and its inverse is close to `A⁻¹`,
+  -- so we can apply `addHaar_image_le_mul_of_det_lt` to `f⁻¹` and `A⁻¹`.
+  obtain ⟨δ₀, hδ₀, δ₀pos : 0 < δ₀⟩ :=
+    ((addHaar_image_le_mul_of_det_lt μ (B.symm : E →L[ℝ] E) I).and self_mem_nhdsWithin).exists
+  have L1 : ∀ᶠ δ in 𝓝 (0 : ℝ≥0), Subsingleton E ∨ δ < N⁻¹ := by
+    rcases B.subsingleton_or_nnNorm_symm_pos with h | h
+    · exact .of_forall fun _ ↦ .inl h
+    · exact (eventually_lt_nhds (inv_pos.2 h)).mono fun _ ↦ .inr
+  have L2 : ∀ᶠ δ in 𝓝 (0 : ℝ≥0), N * (N⁻¹ - δ)⁻¹ * δ < δ₀ := by
+    rcases eq_or_ne N 0 with H | H
+    · simp [H, δ₀pos]
+    · have : ContinuousAt (fun δ ↦ N * (N⁻¹ - δ)⁻¹ * δ) 0 := by
+        fun_prop (disch := simpa using H)
+      exact this.eventually_lt_const (by simpa using δ₀pos)
+  filter_upwards [nhdsWithin_le_nhds L1, nhdsWithin_le_nhds L2] with δ h1δ h2δ s f hf
   have hf' : ApproximatesLinearOn f (B : E →L[ℝ] E) s δ := hf
-  let F := hf'.toPartialEquiv h1δ
-  -- the condition to be checked can be reformulated in terms of the inverse maps
-  suffices H : μ (F.symm '' F.target) ≤ (m⁻¹ : ℝ≥0) * μ F.target by
-    change (m : ℝ≥0∞) * μ F.source ≤ μ F.target
-    rwa [← F.symm_image_target_eq_source, mul_comm, ← ENNReal.le_div_iff_mul_le, div_eq_mul_inv,
-      mul_comm, ← ENNReal.coe_inv mpos.ne']
-    · apply Or.inl
-      simpa only [ENNReal.coe_eq_zero, Ne] using mpos.ne'
-    · simp
-  -- as `f⁻¹` is well approximated by `B⁻¹`, the conclusion follows from `hδ₀`
-  -- and our choice of `δ`.
-  exact hδ₀ _ _ ((hf'.to_inv h1δ).mono_num h2δ.le)
+  have H := hδ₀ _ _ ((hf'.to_inv h1δ).mono_num h2δ.le)
+  rw [show (hf'.toPartialEquiv h1δ).symm '' (f '' s) = s from
+    (hf'.toPartialEquiv h1δ).symm_image_target_eq_source] at H
+  grw [H, ← mul_assoc, ← ENNReal.coe_mul, mul_inv_cancel₀ mpos.ne', ENNReal.coe_one, one_mul]
 
 /-- If a differentiable function `f` is approximated by a linear map `A` on a set `s`, up to `δ`,
 then at almost every `x` in `s` one has `‖f' x - A‖ ≤ δ`. -/
