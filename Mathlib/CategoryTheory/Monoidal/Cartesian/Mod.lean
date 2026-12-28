@@ -112,9 +112,10 @@ lemma leftSMul_self : leftSMul M M = lift μ (snd M M) :=
   rfl
 
 /-- A module object `X` is homogeneous over `M`, if the action is simply transitive, i.e.,
-the morphism `(m, x) ↦ (m • x, x)` is an isomorphism. -/
+the morphism `(m, x) ↦ (m • x, x)` is an isomorphism. This is also called a pseudo-torsor. -/
 @[to_additive /-- An additive module object `X` is homogeneous over `M`, if the action is simply
-transitive, i.e., the morphism `(m, x) ↦ (m +ᵥ x, x)` is an isomorphism. -/]
+transitive, i.e., the morphism `(m, x) ↦ (m +ᵥ x, x)` is an isomorphism. This is also called an
+additive pseudo-torsor. -/]
 abbrev IsHomogeneous (M : C) [MonObj M] (X : C) [ModObj M X] : Prop :=
   IsIso (leftSMul M X)
 
@@ -144,7 +145,7 @@ lemma isHomogeneous_iff :
   exact Equiv.existsUnique_subtype_congr ⟨fun a ↦ ⟨a.val.fst, by grind⟩,
     fun a ↦ ⟨⟨a.val, f⟩, by grind⟩, by cat_disch, by cat_disch⟩
 
-@[deprecated (since := "2026-06-28")]
+@[deprecated (since := "2026-12-28")]
 alias isIso_leftSMul_iff := isHomogeneous_iff
 
 attribute [local instance] ModObj.regular in
