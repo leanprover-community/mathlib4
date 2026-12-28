@@ -23,9 +23,6 @@ instance instSuccOrder : SuccOrder ℕ+ :=
 instance instSuccAddOrder : SuccAddOrder ℕ+ where
   succ_eq_add_one _ := rfl
 
-instance instNoMaxOrder : NoMaxOrder ℕ+ where
-  exists_gt n := ⟨n + 1, lt_succ_self n⟩
-
 @[simp]
 lemma succ_eq_add_one (n : ℕ+) : Order.succ n = n + 1 := rfl
 

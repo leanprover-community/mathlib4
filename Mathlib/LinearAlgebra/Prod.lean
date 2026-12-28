@@ -520,7 +520,7 @@ theorem ker_prod (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) : ker (prod f g) 
 theorem range_prod_le (f : M →ₗ[R] M₂) (g : M →ₗ[R] M₃) :
     range (prod f g) ≤ (range f).prod (range g) := by
   simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp]
-  rintro _ x rfl
+  rintro - x rfl
   exact ⟨⟨x, rfl⟩, ⟨x, rfl⟩⟩
 
 theorem ker_prod_ker_le_ker_coprod {M₂ : Type*} [AddCommMonoid M₂] [Module R M₂] {M₃ : Type*}
@@ -891,7 +891,7 @@ theorem range_prod_eq {f : M →ₗ[R] M₂} {g : M →ₗ[R] M₃} (h : ker f �
   refine le_antisymm (f.range_prod_le g) ?_
   simp only [le_iff_mem_imp_mem, prod_apply, mem_range, mem_prod, exists_imp, and_imp,
     Prod.forall, Function.prod_apply]
-  rintro _ _ x rfl y rfl
+  rintro - - x rfl y rfl
   -- Note: https://github.com/leanprover-community/mathlib4/pull/8386 had to specify `(f := f)`
   simp only [Prod.mk_inj, ← sub_mem_ker_iff (f := f)]
   have : y - x ∈ ker f ⊔ ker g := by simp only [h, mem_top]
@@ -947,7 +947,7 @@ variable {R S G H I : Type*}
   [AddCommMonoid H] [Module S H]
   [AddCommMonoid I] [Module S I]
 
-/-- **Vertical line test** for linear maps.
+/-- *Vertical line test* for linear maps.
 
 Let `f : G → H × I` be a linear (or semilinear) map to a product. Assume that `f` is surjective on
 the first factor and that the image of `f` intersects every "vertical line" `{(h, i) | i : I}` at
@@ -973,7 +973,7 @@ lemma LinearMap.exists_range_eq_graph {f : G →ₛₗ[σ] H × I} (hf₁ : Surj
   simpa only [mem_range, Eq.comm, ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, mem_graph_iff,
     coe_mk, AddHom.coe_mk, AddMonoidHom.coe_ofClass, Set.mem_range] using hf' x
 
-/-- **Vertical line test** for linear maps.
+/-- *Vertical line test* for linear maps.
 
 Let `G ≤ H × I` be a submodule of a product of modules. Assume that `G` maps bijectively to the
 first factor. Then `G` is the graph of some linear map `f : H →ₗ[R] I`. -/
@@ -982,7 +982,7 @@ lemma Submodule.exists_eq_graph {G : Submodule S (H × I)} (hf₁ : Bijective (P
   simpa only [range_subtype] using LinearMap.exists_range_eq_graph hf₁.surjective
       (fun a b h ↦ congr((Prod.snd ∘ G.subtype) $(hf₁.injective h)))
 
-/-- **Line test** for module isomorphisms.
+/-- *Line test* for module isomorphisms.
 
 Let `f : G → H × I` be a linear (or semilinear) map to a product of modules. Assume that `f` is
 surjective onto both factors and that the image of `f` intersects every "vertical line"
@@ -1007,7 +1007,7 @@ lemma LinearMap.exists_linearEquiv_eq_graph {f : G →ₛₗ[σ] H × I} (hf₁ 
     left_inv := fun h ↦ by rw [← he₁₂]
     right_inv := fun i ↦ by rw [he₁₂] }, he₁⟩
 
-/-- **Goursat's lemma** for module isomorphisms.
+/-- *Goursat's lemma* for module isomorphisms.
 
 Let `G ≤ H × I` be a submodule of a product of modules. Assume that the natural maps from `G` to
 both factors are bijective. Then `G` is the graph of some module isomorphism `f : H ≃ I`. -/

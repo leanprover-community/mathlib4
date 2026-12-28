@@ -176,7 +176,7 @@ set_option linter.style.whitespace false in -- manual alignment is not recognise
 def id : DPMorphism hI hI where
   toRingHom     := RingHom.id A
   ideal_comp    := by simp
-  dpow_comp _ _ := by simp only [RingHom.id_apply]
+  dpow_comp _ _ := by simp
 
 instance : Inhabited (DPMorphism hI hI) := ⟨DPMorphism.id hI⟩
 
