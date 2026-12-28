@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Condensed.Light.Module
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalence of light condensed objects with sheaves on a small site
 -/
@@ -73,7 +70,7 @@ noncomputable def equivSmallFreeIso :
   conjugateIsoEquiv (Sheaf.adjunction _ (ModuleCat.adj R))
     (((equivSmall _).symm.toAdjunction.comp
       (freeForgetAdjunction R)).comp (equivSmall _).toAdjunction) |>.symm <| by
-  refine NatIso.ofComponents
+  exact NatIso.ofComponents
     (fun X ↦ (fullyFaithfulSheafToPresheaf _ _).preimageIso
       (isoWhiskerRight ((equivSmallModel LightProfinite).op.invFunIdAssoc _).symm _ ≪≫
         (Functor.associator _ _ _)))

@@ -298,7 +298,7 @@ lemma isStoppingTime_of_measurableSet_lt_of_isRightContinuous' [hf : f.IsRightCo
       Eventually.frequently <| eventually_nhdsWithin_of_forall fun _ hx ↦ hx
     have := exists_seq_forall_of_frequently h_freq
     simp_rw [tendsto_nhdsWithin_iff] at this
-    obtain ⟨s, ⟨hs_tendsto, _⟩, hs_gt⟩ := this
+    obtain ⟨s, ⟨hs_tendsto, -⟩, hs_gt⟩ := this
     exact ⟨s, hs_gt, hs_tendsto⟩
   have h_exists_lt (u : ι) (hu : t < u) : ∃ i, s i < u :=
     Eventually.exists (f := atTop) (hs_tendsto.eventually_lt_const hu)
@@ -831,10 +831,12 @@ lemma stoppedValue_div [Div β] :
 
 variable [LinearOrder ι]
 
-/-- Given a map `u : ι → Ω → E`, the stopped process with respect to `τ` is `u i ω` if
+/--
+Given a map `u : ι → Ω → E`, the stopped process with respect to `τ` is `u i ω` if
 `i ≤ τ ω`, and `u (τ ω) ω` otherwise.
 
-Intuitively, the stopped process stops evolving once the stopping time has occurred. -/
+Intuitively, the stopped process stops evolving once the stopping time has occurred.
+-/
 noncomputable
 def stoppedProcess (u : ι → Ω → β) (τ : Ω → WithTop ι) : ι → Ω → β :=
   fun i ω => u (min (i : WithTop ι) (τ ω)).untopA ω

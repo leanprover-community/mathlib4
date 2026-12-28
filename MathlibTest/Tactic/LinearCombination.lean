@@ -5,6 +5,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option autoImplicit true
 
 private axiom test_sorry : ∀ {α}, α
@@ -16,7 +19,7 @@ local notation "ℝ" => Real
 @[instance] axiom Real.linearOrder : LinearOrder ℝ
 @[instance] axiom Real.isStrictOrderedRing : IsStrictOrderedRing ℝ
 
-/-! ### Simple Cases with ℤ and two or less equations -/
+/-! # Simple Cases with ℤ and two or less equations -/
 
 example (x y : ℤ) (h1 : 3 * x + 2 * y = 10) : 3 * x + 2 * y = 10 := by
   linear_combination 1 * h1
@@ -51,7 +54,7 @@ example (x y : ℤ) (h1 : 3 * x + 2 * y = 10) (h2 : 2 * x + 5 * y = 3) : -11 * y
 example (x y : ℤ) (h1 : 10 = 3 * x + 2 * y) (h2 : 3 = 2 * x + 5 * y) : 11 + 1 - 1 = -11 * y := by
   linear_combination 2 * h1 - 3 * h2
 
-/-! ### More complicated cases with two equations -/
+/-! # More complicated cases with two equations -/
 
 example (x y : ℤ) (h1 : x + 2 = -3) (h2 : y = 10) : -y + 2 * x + 4 = -16 := by
   linear_combination 2 * h1 - h2
@@ -62,7 +65,7 @@ example (x y : ℚ) (h1 : 3 * x + 2 * y = 10) (h2 : 2 * x + 5 * y = 3) : -11 * y
 example (a b : ℝ) (ha : 2 * a = 4) (hab : 2 * b = a - b) : b = 2 / 3 := by
   linear_combination ha / 6 + hab / 3
 
-/-! ### Cases with more than 2 equations -/
+/-! # Cases with more than 2 equations -/
 
 example (a b : ℝ) (ha : 2 * a = 4) (hab : 2 * b = a - b) (hignore : 3 = a + b) : b = 2 / 3 := by
   linear_combination 1 / 6 * ha + 1 / 3 * hab + 0 * hignore
@@ -94,7 +97,7 @@ example (a b c d : ℚ) (h1 : a = 4) (h2 : 3 = b) (h3 : c * 3 = d) (h4 : -d = a)
     6 - 3 * c + 3 * a + 3 * d = 2 * b - d + 12 - 3 * a := by
   linear_combination 2 * h2 - h3 + 3 * h1 - 3 * h4
 
-/-! ### Cases with non-hypothesis inputs -/
+/-! # Cases with non-hypothesis inputs -/
 
 axiom qc : ℚ
 axiom hqc : qc = 2 * qc
@@ -106,7 +109,7 @@ axiom bad (q : ℚ) : q = 0
 
 example (a b : ℚ) : a + b ^ 3 = 0 := by linear_combination bad a + b * bad (b * b)
 
-/-! ### Cases with arbitrary coefficients -/
+/-! # Cases with arbitrary coefficients -/
 
 example (a b : ℤ) (h : a = b) : a * a = a * b := by linear_combination a * h
 
@@ -127,7 +130,7 @@ example (x y z w : ℚ) (hzw : z = w) : x * z + 2 * y * z = x * w + 2 * y * w :=
 
 example (x y : ℤ) (h : x = 0) : y ^ 2 * x = 0 := by linear_combination y ^ 2 * h
 
-/-! ### Scalar multiplication -/
+/-! # Scalar multiplication -/
 
 section
 variable {K V : Type*}
@@ -179,7 +182,7 @@ example [CommRing K] [PartialOrder K] [IsOrderedRing K] [AddCommGroup V] [Partia
 
 end
 
-/-! ### Tests in semirings -/
+/-! # Tests in semirings -/
 
 example (a _b : ℕ) (h1 : a = 3) : a = 3 := by
   linear_combination h1
@@ -224,7 +227,7 @@ h2 : a - b = 4
 example {a b c : ℕ} (h1 : c = 1) (h2 : a - b = 4) : (a - b) * c = 4 := by
   linear_combination a * h1 - b * h1 + h2
 
-/-! ### Cases that explicitly use a config -/
+/-! # Cases that explicitly use a config -/
 
 example (x y : ℚ) (h1 : 3 * x + 2 * y = 10) (h2 : 2 * x + 5 * y = 3) : -11 * y + 1 = 11 + 1 := by
   linear_combination (norm := ring) 2 * h1 - 3 * h2
@@ -239,7 +242,7 @@ example (x y : ℤ) (h1 : 3 * x + 2 * y = 10) : 3 * x + 2 * y = 10 := by
   linear_combination (norm := skip) h1
   ring1
 
-/-! ### Cases that have linear_combination skip normalization -/
+/-! # Cases that have `linear_combination` skip normalization -/
 
 example (a b : ℝ) (ha : 2 * a = 4) (hab : 2 * b = a - b) : b = 2 / 3 := by
   linear_combination (norm := skip) 1 / 6 * ha + 1 / 3 * hab
@@ -249,7 +252,7 @@ example (x y : ℤ) (h1 : x = -3) (_h2 : y = 10) : 2 * x = -6 := by
   linear_combination (norm := skip) 2 * h1
   ring1
 
-/-! ### Cases without any arguments provided -/
+/-! # Cases without any arguments provided -/
 
 -- the corner case is "just apply the normalization procedure".
 example {x y z w : ℤ} (_h₁ : 3 * x = 4 + y) (_h₂ : x + 2 * y = 1) : z + w = w + z := by
@@ -266,7 +269,7 @@ example {x y z w : ℤ} (_h₁ : 3 * x = 4 + y) (_h₂ : x + 2 * y = 1) : z + w 
 example {x y z w : ℤ} (_h₁ : 3 * x = 4 + y) (_h₂ : x + 2 * y = 1) : z + w = w + z := by
   linear_combination (norm := simp [add_comm])
 
-/-! ### Cases where the goal is not closed -/
+/-! # Cases where the goal is not closed -/
 
 example (x y : ℚ) (h1 : x + y = 3) (h2 : 3 * x = 7) :
     x * x * y + y * x * y + 6 * x = 3 * x * y + 14 := by
@@ -289,7 +292,7 @@ example {A : Type*} [AddCommGroup A] {x y z : A} (h1 : x + y = 10 • z) (h2 : x
     2 • x = 2 • (8 • z) := by
   linear_combination (norm := abel) h1 + h2
 
-/-! ### Cases that should fail -/
+/-! # Cases that should fail -/
 
 /--
 error: ring failed, ring expressions not equal
@@ -353,7 +356,7 @@ example {x y : ℤ} (h : x = y) : x ^ 2 = y ^ 2 := by linear_combination h * h
 #guard_msgs in
 example {x y : ℤ} (h : x = y) : 3 / x = 3 / y := by linear_combination 3 / h
 
-/-! ### Cases with exponent -/
+/-! # Cases with exponent -/
 
 example (x y z : ℚ) (h : x = y) (h2 : x * y = 0) : x + y*z = 0 := by
   linear_combination (exp := 2) (-y * z ^ 2 + x) * h + (z ^ 2 + 2 * z + 1) * h2
@@ -374,7 +377,7 @@ example (K : Type)
   linear_combination (exp := 6) 2 * y * z ^ 2 * h₂ / 7 + (x ^ 3  - y ^ 2 * z / 7) * h₁ -
     x * y * z * h₀ + y * z * h / 7
 
-/-! ### Linear inequalities -/
+/-! # Linear inequalities -/
 
 example : (3:ℤ) ≤ 4 := by linear_combination
 
@@ -444,7 +447,7 @@ example (a b : ℚ) (h1 : a ≤ 1) (h2 : b ≥ 0) : a ≤ b := by linear_combina
 #guard_msgs in
 example (x y : ℤ) (h : x ≤ y) : -x ≤ -y := by linear_combination 4 - h
 
-/-! ### Nonlinear inequalities -/
+/-! # Nonlinear inequalities -/
 
 example {a b : ℝ} (ha : 0 ≤ a) (hb : b < 1) : a * b ≤ a := by linear_combination a * hb
 example {a b : ℝ} (ha : 0 ≤ a) (hb : b < 1) : a * b ≤ a := by linear_combination hb * a
@@ -472,7 +475,7 @@ example {a b c : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
 example {a b c x : ℚ} (h : a * x ^ 2 + b * x + c = 0) : b ^ 2 ≥ 4 * a * c := by
   linear_combination 4 * a * h + sq_nonneg (2 * a * x + b)
 
-/-! ### Regression tests -/
+/-! # Regression tests -/
 
 def g (a : ℤ) : ℤ := a ^ 2
 

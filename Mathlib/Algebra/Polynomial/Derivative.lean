@@ -11,10 +11,6 @@ public import Mathlib.GroupTheory.GroupAction.Ring
 
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.Polynomial.Degree.Domain
-import Mathlib.Algebra.Polynomial.Degree.Support
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # The derivative map on polynomials
@@ -207,7 +203,7 @@ theorem derivative_ofNat (n : ℕ) [n.AtLeastTwo] :
 
 theorem iterate_derivative_eq_zero {p : R[X]} {x : ℕ} (hx : p.natDegree < x) :
     Polynomial.derivative^[x] p = 0 := by
-  induction h : p.natDegree using Nat.strong_induction_on generalizing p x with | _ _ ih
+  induction h : p.natDegree using Nat.strong_induction_on generalizing p x with | ind _ ih
   subst h
   obtain ⟨t, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (pos_of_gt hx).ne'
   rw [Function.iterate_succ_apply]
@@ -413,8 +409,7 @@ theorem degree_derivative_of_isSMulRegular [Nontrivial R] (hp : IsSMulRegular R 
     grw [degree_C_mul_X_pow_le]
     simp_rw [← WithBot.coe_natCast, WithBot.coe_le_coe, Nat.cast_id]
     exact fun _ hn ↦ tsub_le_tsub_right (le_natDegree_of_mem_supp _ hn) _
-  · have : 1 ≤ p.natDegree := by grind [Order.one_le_iff_ne_zero, IsSMulRegular.not_zero]
-    apply le_sup
+  · apply le_sup
     grind [mem_support_derivative_of_isSMulRegular, coeff_natDegree, leadingCoeff_ne_zero,
       IsSMulRegular.not_zero]
 
@@ -640,7 +635,7 @@ theorem derivative_eval₂_C (p q : R[X]) :
 theorem derivative_prod [DecidableEq ι] {s : Multiset ι} {f : ι → R[X]} :
     derivative (Multiset.map f s).prod =
       (Multiset.map (fun i => (Multiset.map f (s.erase i)).prod * derivative (f i)) s).sum := by
-  refine Multiset.induction_on s (by simp) fun i s h => ?_
+  induction s using Multiset.induction_on with | zero => simp | cons i s h
   rw [Multiset.map_cons, Multiset.prod_cons, derivative_mul, Multiset.map_cons _ i s,
     Multiset.sum_cons, Multiset.erase_cons_head, mul_comm (derivative (f i))]
   congr

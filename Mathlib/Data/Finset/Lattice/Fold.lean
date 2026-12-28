@@ -30,7 +30,7 @@ variable {F α β γ ι : Type*}
 
 namespace Finset
 
-/-! ### sup and inf -/
+/-! ## sup and inf -/
 
 section Sup
 
@@ -107,7 +107,7 @@ theorem _root_.BddAbove.range_finsetSup (hf : BddAbove (.range f)) :
     BddAbove (.range fun s : Finset β => s.sup f) := by
   obtain ⟨a, ha⟩ := hf
   refine ⟨a, ?_⟩
-  rintro _ ⟨s, rfl⟩
+  rintro - ⟨s, rfl⟩
   exact Finset.sup_le fun b _ => ha ⟨b, rfl⟩
 
 @[to_dual le_inf_const]
@@ -266,7 +266,7 @@ lemma sup_eq_one [One α] [IsBotOneClass α] : s.sup f = 1 ↔ ∀ i ∈ s, f i 
 @[to_dual (attr := simp)]
 lemma sup_disjSum (s : Finset β) (t : Finset γ) (f : β ⊕ γ → α) :
     (s.disjSum t).sup f = (s.sup fun x ↦ f (.inl x)) ⊔ (t.sup fun x ↦ f (.inr x)) :=
-  congr(fold _ $(bot_sup_eq _ |>.symm) _ _).trans (fold_disjSum _ _ _ _ _ _)
+  congr(fold _ $(bot_sup_eq _ |>.symm) _ _).trans (fold_disjSum ..)
 
 @[to_dual (attr := simp)]
 theorem sup_eq_bot_of_isEmpty [IsEmpty β] (f : β → α) (S : Finset β) : S.sup f = ⊥ := by
@@ -321,7 +321,7 @@ theorem exists_sup_ge [SemilatticeSup β] [OrderBot β] [WellFoundedGT β] (f : 
     ∃ t : Finset α, ∀ a, f a ≤ t.sup f := by
   cases isEmpty_or_nonempty α
   · exact ⟨⊥, isEmptyElim⟩
-  obtain ⟨_, ⟨t, rfl⟩, ht⟩ := wellFounded_gt.has_min _ (Set.range_nonempty (sup · f))
+  obtain ⟨-, ⟨t, rfl⟩, ht⟩ := wellFounded_gt.has_min _ (Set.range_nonempty (sup · f))
   refine ⟨t, fun a ↦ ?_⟩
   classical
   have := ht (f a ⊔ t.sup f) ⟨insert a t, by simp⟩
@@ -400,7 +400,7 @@ theorem inf_sdiff_right (hs : s.Nonempty) (f : ι → α) (a : α) :
 
 theorem inf_himp_right (s : Finset ι) (f : ι → α) (a : α) :
     (s.inf fun b => f b ⇨ a) = s.sup f ⇨ a :=
-  @sup_sdiff_left αᵒᵈ _ _ _ _ _
+  @sup_sdiff_left αᵒᵈ ..
 
 theorem sup_himp_right (hs : s.Nonempty) (f : ι → α) (a : α) :
     (s.sup fun b => f b ⇨ a) = s.inf f ⇨ a :=
@@ -491,7 +491,7 @@ theorem sup_mem_of_nonempty (hs : s.Nonempty) : s.sup f ∈ f '' s := by
       · rw [sup_eq_right.mpr ha]
         exact Set.image_mono (Set.subset_insert a s) (h hs)
       · rw [sup_eq_left.mpr ha]
-        apply Set.mem_image_of_mem _ (Set.mem_insert a ↑s)
+        apply Set.mem_image_of_mem _ (Set.mem_insert_self a ↑s)
 
 end OrderBot
 

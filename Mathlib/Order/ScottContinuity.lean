@@ -34,8 +34,8 @@ sets in this file, and ω-Scott continuity on chains later in
 
 ## References
 
-* [Abramsky and Jung, *Domain Theory*][abramsky_gabbay_maibaum_1994]
-* [Gierz et al, *A Compendium of Continuous Lattices*][GierzEtAl1980]
+* {cite "abramsky_gabbay_maibaum_1994"}[Abramsky and Jung, _Domain Theory_]
+* {cite "GierzEtAl1980"}[Gierz et al, _A Compendium of Continuous Lattices_]
 -/
 
 @[expose] public section
@@ -74,7 +74,7 @@ protected theorem UpperScottContinuousOn.monotone (D : Set (Set α))
     (hD : ∀ a b : α, a ≤ b → {a, b} ∈ D) (h : UpperScottContinuousOn D f) : Monotone f := by
   refine fun a b hab =>
     (h (hD a b hab) (insert_nonempty _ _) (directedOn_pair hab) ?_).1
-      (mem_image_of_mem _ <| mem_insert _ _)
+      (mem_image_of_mem _ <| mem_insert_self _ _)
   rw [IsLUB, upperBounds_insert, upperBounds_singleton,
     inter_eq_self_of_subset_right (Ici_subset_Ici.2 hab)]
   exact isLeast_Ici
@@ -90,7 +90,7 @@ lemma UpperScottContinuousOn.id : UpperScottContinuousOn D (id : α → α) := b
 
 @[to_dual (attr := fun_prop, to_fun (attr := simp))]
 lemma UpperScottContinuousOn.const (x : β) : UpperScottContinuousOn D (Function.const α x) := by
-  rintro s _ ⟨a⟩ _ _ _
+  rintro s - ⟨a⟩ - - -
   simp [IsLUB, IsLeast, upperBounds, lowerBounds]; grind
 
 @[deprecated (since := "2026-11-08")] alias ScottContinuousOn.const := UpperScottContinuousOn.const

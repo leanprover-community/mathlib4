@@ -20,7 +20,7 @@ This file uses the local notation `⊕'` for `Sum.elim` to denote the disjoint u
 
 ## References
 
-* [Robert Soare, *Recursively enumerable sets and degrees*][soare1987]
+* {cite "soare1987"}[Robert Soare, _Recursively enumerable sets and degrees_]
 
 ## Tags
 

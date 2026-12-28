@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Algebra.Equiv
 public import Mathlib.Algebra.Ring.TransferInstance
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Transfer algebraic structures across `Equiv`s
 
@@ -60,7 +57,7 @@ def algEquiv (e : α ≃ β) [Semiring β] [Algebra R β] :
   intros
   exact .ofCommutes (Equiv.ringEquiv e) fun r => by
     apply e.symm.injective
-    simp only [ringEquiv_apply, symm_apply_apply, algebraMap_def]
+    simp [algebraMap_def]
 
 @[simp]
 theorem algEquiv_apply (e : α ≃ β) [Semiring β] [Algebra R β] (a : α) : (algEquiv R e) a = e a :=

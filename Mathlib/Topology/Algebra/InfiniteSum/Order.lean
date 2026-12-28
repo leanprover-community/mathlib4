@@ -181,7 +181,7 @@ theorem tprod_le_one (h : ∀ i, f i ≤ 1) : ∏'[L] i, f i ≤ 1 := by
   · by_cases hL : L.NeBot
     · exact hf.hasProd.le_one h
     · simp only [tprod_bot hL]
-      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one') h
+      exact finprod_induction (· ≤ 1) le_rfl (fun _ _ ↦ mul_le_one) h
   · rw [tprod_eq_one_of_not_multipliable hf]
 
 @[to_additive]
@@ -458,8 +458,8 @@ theorem tsum_image_le_tsum_comp (f : ι → α) (g : ι' → ι) (s : Set ι') :
 theorem tsum_mono_subtype (f : ι → α) (h : s ⊆ t) : ∑' x : s, f x ≤ ∑' x : t, f x :=
   tsum_comp_le_tsum_of_injective (inclusion_injective h) (f ∘ (↑))
 
-@[simp] theorem tsum_top [Nonempty α] : ∑' _ : α, (⊤ : α) = ⊤ :=
-  let ⟨a⟩ := ‹Nonempty α›
+@[simp] theorem tsum_top [Nonempty ι] : ∑' _ : ι, (⊤ : α) = ⊤ :=
+  let ⟨a⟩ := ‹Nonempty ι›
   tsum_eq_top_of_eq_top ⟨a, rfl⟩
 
 theorem ne_top_of_tsum_ne_top (h : ∑' a, f a ≠ ⊤) (i : ι) : f i ≠ ⊤ :=
@@ -624,10 +624,12 @@ namespace Mathlib.Meta.Positivity
 open Qq Lean Meta Finset
 
 attribute [local instance] monadLiftOptionMetaM in
-/-- Positivity extension for infinite sums.
+/--
+Positivity extension for infinite sums.
 
 This extension only proves non-negativity, strict positivity is more delicate for infinite sums and
-requires more assumptions. -/
+requires more assumptions.
+-/
 @[positivity tsum _]
 meta def evalTsum : PositivityExt where eval {u α} zα pα? e :=
   match pα? with | none => pure .none | some pα => do
