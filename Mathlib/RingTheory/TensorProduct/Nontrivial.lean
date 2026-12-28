@@ -40,6 +40,6 @@ theorem nontrivial_of_algebraMap_injective_of_isDomain
   let : CompatibleSMul FR R FA FB := CompatibleSMul.isScalarTower
   exact Algebra.TensorProduct.mapOfCompatibleSMul FR R R FA FB |>.comp
     (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R A FA) (IsScalarTower.toAlgHom R B FB))
-    |>.toRingHom.domain_nontrivial
+    |>.domain_nontrivial
 
 end Algebra.TensorProduct

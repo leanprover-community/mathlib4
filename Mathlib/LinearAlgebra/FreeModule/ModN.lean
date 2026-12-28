@@ -97,7 +97,7 @@ lemma basis_apply_eq_mkQ {ι : Type*} (b : Basis ι ℤ G) (i : ι) : basis b i 
 theorem isAddTorsion : IsAddTorsion (ModN G n) := by
   intro x
   rw [isOfFinAddOrder_iff_nsmul_eq_zero]
-  refine ⟨n, NeZero.pos _, by simp [← Nat.cast_smul_eq_nsmul (ZMod n)]⟩
+  exact ⟨n, NeZero.pos _, by simp [← Nat.cast_smul_eq_nsmul (ZMod n)]⟩
 
 variable [Module.Finite ℤ G]
 
