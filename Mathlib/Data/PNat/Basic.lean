@@ -101,23 +101,6 @@ namespace PNat
 
 open Nat
 
-/-- We now define a long list of structures on `ℕ+` induced by
-similar structures on `ℕ`. Most of these behave in a completely
-obvious way, but there are a few things to be said about
-subtraction, division and powers.
--/
-@[norm_cast, basify_simp ←]
-theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
-  Pos.val_inj
-
-@[deprecated (since := "2026-12-27")] alias coe_inj := val_inj
-
-@[norm_cast, basify_op]
-theorem val_add (m n : ℕ+) : ((m + n : ℕ+) : ℕ) = m + n :=
-  rfl
-
-@[deprecated (since := "2026-12-27")] alias add_coe := val_add
-
 /-- `Pos.val` promoted to an `AddHom`, that is, a morphism which preserves addition. -/
 @[simps]
 def valAddHom : AddHom ℕ+ ℕ where
@@ -163,28 +146,6 @@ def caseStrongInductionOn {p : ℕ+ → Sort*} (a : ℕ+) (hz : p 1)
   · exact hz
   exact hi ⟨k.succ, Nat.succ_pos _⟩ fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
 
-/-- An induction principle for `ℕ+`: it takes values in `Sort*`, so it applies also to Types,
-not only to `Prop`. -/
-@[elab_as_elim, induction_eliminator]
-def recOn (n : ℕ+) {p : ℕ+ → Sort*} (one : p 1) (succ : ∀ n, p n → p (n + 1)) : p n := by
-  rcases n with ⟨n, h⟩
-  induction n with
-  | zero => exact absurd h (by decide)
-  | succ n IH =>
-    rcases n with - | n
-    · exact one
-    · exact succ _ (IH n.succ_pos)
-
-@[simp]
-theorem recOn_one {p} (one succ) : @PNat.recOn 1 p one succ = one :=
-  rfl
-
-@[simp]
-theorem recOn_succ (n : ℕ+) {p : ℕ+ → Sort*} (one succ) :
-    @PNat.recOn (n + 1) p one succ = succ n (@PNat.recOn n p one succ) := by
-  obtain ⟨n, h⟩ := n
-  cases n <;> [exact absurd h (by decide); rfl]
-
 @[simp]
 theorem ofNat_le_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
     (ofNat(m) : ℕ+) ≤ ofNat(n) ↔ OfNat.ofNat m ≤ OfNat.ofNat n :=
@@ -199,12 +160,6 @@ theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
 theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
     (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
   val_inj.symm
-
-@[norm_cast, basify_op]
-theorem val_mul (m n : ℕ+) : ((m * n : ℕ+) : ℕ) = m * n :=
-  rfl
-
-@[deprecated (since := "2026-12-27")] alias mul_coe := val_mul
 
 /-- `Pos.val` promoted to a `MonoidHom`. -/
 def valMonoidHom : ℕ+ →* ℕ where

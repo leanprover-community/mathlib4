@@ -24,12 +24,6 @@ Most algebraic facts are deferred to `Data.PNat.Basic`, as they need more import
 
 @[expose] public section
 
-instance : One ℕ+ :=
-  ⟨⟨1, Nat.zero_lt_one⟩⟩
-
-instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
-  ⟨⟨n, Nat.pos_of_ne_zero <| NeZero.ne n⟩⟩
-
 namespace PNat
 
 @[deprecated (since := "2026-12-26")] alias mk_coe := Pos.val_mk
@@ -112,19 +106,8 @@ theorem val_lt_val (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
 
 @[deprecated (since := "2026-12-27")] alias coe_lt_coe := val_lt_val
 
-@[simp]
-theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.val_pos
-
 @[deprecated (since := "2026-12-26")] alias eq := Pos.ext
 @[deprecated (since := "2026-12-26")] alias coe_injective := Pos.val_injective
-
-@[simp]
-theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  n.val_pos.ne'
-
-instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
-  ⟨a.ne_zero⟩
 
 @[basify_simp]
 theorem val_toPNat' {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
@@ -137,28 +120,6 @@ theorem toPNat'_val (n : ℕ+) : (n : ℕ).toPNat' = n :=
   Pos.ext (val_toPNat' n.pos)
 
 @[deprecated (since := "2026-12-27")] alias coe_toPNat' := toPNat'_val
-
-instance : Inhabited ℕ+ :=
-  ⟨1⟩
-
--- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
-theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
-  rfl
-
-@[norm_cast, basify_op]
-theorem val_one : ((1 : ℕ+) : ℕ) = 1 :=
-  rfl
-
-@[deprecated (since := "2026-12-27")] alias one_coe := val_one
-
-@[simp, norm_cast]
-theorem val_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
-  Pos.val_injective.eq_iff' val_one
-
-@[deprecated (since := "2026-12-27")] alias coe_eq_one_iff := val_eq_one_iff
-
-instance : WellFoundedRelation ℕ+ :=
-  measure (fun (a : ℕ+) => (a : ℕ))
 
 /-- Strong induction on `ℕ+`. -/
 def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) : (∀ k, (∀ m, m < k → p m) → p k) → p n
