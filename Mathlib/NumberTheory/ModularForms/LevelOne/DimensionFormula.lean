@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 import Mathlib.Algebra.Order.Floor.Semifield
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Dimension formula and Sturm bound for level 1 modular forms
 

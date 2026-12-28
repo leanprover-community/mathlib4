@@ -12,6 +12,8 @@ import Mathlib.Data.Multiset.Sort
 import Mathlib.Data.PNat.Basic
 import Mathlib.Tactic.FinCases
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # The inequality `p⁻¹ + q⁻¹ + r⁻¹ > 1`
 

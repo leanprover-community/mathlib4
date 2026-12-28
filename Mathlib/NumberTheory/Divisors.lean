@@ -17,6 +17,8 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.SuccPred.Nat
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Divisor Finsets
 
@@ -182,7 +184,7 @@ lemma nodup_divisorsAntidiagonalList {n : ℕ} : n.divisorsAntidiagonalList.Nodu
 @[simp]
 theorem val_divisorsAntidiagonal (n : ℕ) :
     (divisorsAntidiagonal n).val = divisorsAntidiagonalList n :=
-  rfl
+  (rfl)
 
 @[simp]
 lemma mem_divisorsAntidiagonalList {n : ℕ} {a : ℕ × ℕ} :
@@ -661,7 +663,7 @@ lemma divisors_eq_empty : divisors z = ∅ ↔ z = 0 := by
   exact nonempty_divisors
 
 @[simp]
-theorem divisors_one : divisors 1 = {1, -1} := rfl
+theorem divisors_one : divisors 1 = {1, -1} := (rfl)
 
 lemma mem_divisors_self (hz : z ≠ 0) : z ∈ divisors z :=
   mem_divisors.mpr ⟨dvd_rfl, hz⟩
@@ -689,29 +691,29 @@ theorem image_snd_divisorsAntidiag : z.divisorsAntidiag.image Prod.snd = z.divis
   ext
   simp [Eq.comm, mul_comm, dvd_def]
 
-@[simp] lemma divisorsAntidiag_zero : divisorsAntidiag 0 = ∅ := rfl
+@[simp] lemma divisorsAntidiag_zero : divisorsAntidiag 0 = ∅ := (rfl)
 
 -- TODO Write a simproc instead of `divisorsAntidiagonal_one`, ..., `divisorsAntidiagonal_four` ...
 
 @[simp]
 theorem divisorsAntidiagonal_one :
     Int.divisorsAntidiag 1 = {(1, 1), (-1, -1)} :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem divisorsAntidiagonal_two :
     Int.divisorsAntidiag 2 = {(1, 2), (2, 1), (-1, -2), (-2, -1)} :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem divisorsAntidiagonal_three :
     Int.divisorsAntidiag 3 = {(1, 3), (3, 1), (-1, -3), (-3, -1)} :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem divisorsAntidiagonal_four :
     Int.divisorsAntidiag 4 = {(1, 4), (2, 2), (4, 1), (-1, -4), (-2, -2), (-4, -1)} :=
-  rfl
+  (rfl)
 
 lemma prodMk_mem_divisorsAntidiag (hz : z ≠ 0) : (x, y) ∈ z.divisorsAntidiag ↔ x * y = z := by
   simp [hz]

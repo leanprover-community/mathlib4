@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SumIntegralComparisons
 
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Bounds for sums and integrals of `x ^ k * exp (-c * x)`
 

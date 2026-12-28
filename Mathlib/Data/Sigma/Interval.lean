@@ -8,6 +8,8 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sigma
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Finite intervals in a sigma type
 
@@ -109,8 +111,8 @@ instance instLocallyFiniteOrderBot : LocallyFiniteOrderBot (Σ i, α i) where
 
 variable (i : ι) (a : α i)
 
-@[simp] theorem Iic_mk : Iic (⟨i, a⟩ : Sigma α) = (Iic a).map (Embedding.sigmaMk i) := rfl
-@[simp] theorem Iio_mk : Iio (⟨i, a⟩ : Sigma α) = (Iio a).map (Embedding.sigmaMk i) := rfl
+@[simp] theorem Iic_mk : Iic (⟨i, a⟩ : Sigma α) = (Iic a).map (Embedding.sigmaMk i) := (rfl)
+@[simp] theorem Iio_mk : Iio (⟨i, a⟩ : Sigma α) = (Iio a).map (Embedding.sigmaMk i) := (rfl)
 
 end LocallyFiniteOrderBot
 
@@ -131,8 +133,8 @@ instance instLocallyFiniteOrderTop : LocallyFiniteOrderTop (Σ i, α i) where
 
 variable (i : ι) (a : α i)
 
-@[simp] theorem Ici_mk : Ici (⟨i, a⟩ : Sigma α) = (Ici a).map (Embedding.sigmaMk i) := rfl
-@[simp] theorem Ioi_mk : Ioi (⟨i, a⟩ : Sigma α) = (Ioi a).map (Embedding.sigmaMk i) := rfl
+@[simp] theorem Ici_mk : Ici (⟨i, a⟩ : Sigma α) = (Ici a).map (Embedding.sigmaMk i) := (rfl)
+@[simp] theorem Ioi_mk : Ioi (⟨i, a⟩ : Sigma α) = (Ioi a).map (Embedding.sigmaMk i) := (rfl)
 
 end LocallyFiniteOrderTop
 

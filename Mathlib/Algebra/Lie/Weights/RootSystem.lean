@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # The root system associated with a Lie algebra
 

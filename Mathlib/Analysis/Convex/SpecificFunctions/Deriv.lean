@@ -12,6 +12,8 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Collection of convex functions
 

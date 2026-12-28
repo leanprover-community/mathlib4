@@ -9,6 +9,8 @@ public import Mathlib.Order.Cover
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Preorder.Finite
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Intervals as finsets
 
@@ -424,10 +426,10 @@ section LocallyFiniteOrder
 variable [LocallyFiniteOrder α]
 
 @[to_dual (attr := simp)]
-theorem Icc_bot [OrderBot α] : Icc (⊥ : α) a = Iic a := rfl
+theorem Icc_bot [OrderBot α] : Icc (⊥ : α) a = Iic a := (rfl)
 
 @[to_dual (attr := simp)]
-theorem Ico_bot [OrderBot α] : Ico (⊥ : α) a = Iio a := rfl
+theorem Ico_bot [OrderBot α] : Ico (⊥ : α) a = Iio a := (rfl)
 
 theorem Icc_bot_top [BoundedOrder α] [Fintype α] : Icc (⊥ : α) (⊤ : α) = univ := by
   rw [Icc_bot, Iic_top]

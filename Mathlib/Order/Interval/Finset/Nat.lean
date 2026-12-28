@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Embedding
 public import Mathlib.Order.Interval.Multiset
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Finite intervals of naturals
 
@@ -46,19 +48,19 @@ instance : Unique (Iic 0) where
   uniq a := Subtype.ext (Nat.le_zero.1 (mem_Iic.1 a.property))
 
 theorem Icc_eq_range' : Icc a b = ⟨List.range' a (b + 1 - a), List.nodup_range'⟩ :=
-  rfl
+  (rfl)
 
 theorem Ico_eq_range' : Ico a b = ⟨List.range' a (b - a), List.nodup_range'⟩ :=
-  rfl
+  (rfl)
 
 theorem Ioc_eq_range' : Ioc a b = ⟨List.range' (a + 1) (b - a), List.nodup_range'⟩ :=
-  rfl
+  (rfl)
 
 theorem Ioo_eq_range' : Ioo a b = ⟨List.range' (a + 1) (b - a - 1), List.nodup_range'⟩ :=
-  rfl
+  (rfl)
 
 theorem uIcc_eq_range' :
-    uIcc a b = ⟨List.range' (min a b) (max a b + 1 - min a b), List.nodup_range'⟩ := rfl
+    uIcc a b = ⟨List.range' (min a b) (max a b + 1 - min a b), List.nodup_range'⟩ := (rfl)
 
 theorem Iio_eq_range : Iio a = range a := by
   grind

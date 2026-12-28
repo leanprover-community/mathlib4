@@ -12,6 +12,8 @@ public import Mathlib.Topology.Instances.Sign
 import Mathlib.Algebra.CharZero.Quotient
 import Mathlib.Algebra.Order.Ring.Interval
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # The type of angles
 

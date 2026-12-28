@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.Fin
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Interval.Set.Fin
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Finite intervals in `Fin n`
 
@@ -54,27 +56,27 @@ variable {m : ℕ} (a b : Fin n)
 @[simp]
 theorem attachFin_Icc :
     attachFin (Icc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt b.isLt) = Icc a b :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem attachFin_Ico :
     attachFin (Ico a b) (fun _x hx ↦ (mem_Ico.mp hx).2.trans b.isLt) = Ico a b :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem attachFin_Ioc :
     attachFin (Ioc a b) (fun _x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.isLt) = Ioc a b :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem attachFin_Ioo :
     attachFin (Ioo a b) (fun _x hx ↦ (mem_Ioo.mp hx).2.trans b.isLt) = Ioo a b :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem attachFin_uIcc :
     attachFin (uIcc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt (max a b).isLt) = uIcc a b :=
-  rfl
+  (rfl)
 
 @[simp]
 theorem attachFin_Ico_eq_Ici : attachFin (Ico a n) (fun _x hx ↦ (mem_Ico.mp hx).2) = Ici a := by

@@ -12,6 +12,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 
 import Mathlib.Algebra.Module.BigOperators
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Incidence algebras
 

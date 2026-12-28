@@ -13,6 +13,8 @@ import Mathlib.Analysis.Complex.IsIntegral
 import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Rify
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-! # Niven's Theorem
 
 This file proves Niven's theorem, stating that the only rational angles _in degrees_ which

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SumIntegralComparisons
 
 import Mathlib.Analysis.SpecialFunctions.Stirling
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Bounds on the partial sums of the logarithm
 

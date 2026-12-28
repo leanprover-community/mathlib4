@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Order.Sub.Basic
 
 import Mathlib.Data.Fintype.BigOperators
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Results about big operators over intervals
 

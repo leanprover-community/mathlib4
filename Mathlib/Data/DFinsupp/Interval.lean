@@ -12,6 +12,8 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Fintype.BigOperators
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Finite intervals of finitely supported functions
 
@@ -157,7 +159,7 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (Π₀ i, α i) :=
 
 variable (f g : Π₀ i, α i)
 
-theorem Icc_eq : Icc f g = (f.support ∪ g.support).dfinsupp (f.rangeIcc g) := rfl
+theorem Icc_eq : Icc f g = (f.support ∪ g.support).dfinsupp (f.rangeIcc g) := (rfl)
 
 lemma card_Icc : #(Icc f g) = ∏ i ∈ f.support ∪ g.support, #(Icc (f i) (g i)) :=
   card_dfinsupp _ _

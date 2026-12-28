@@ -10,6 +10,8 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.RingTheory.Fintype
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Third Cyclotomic Field
 

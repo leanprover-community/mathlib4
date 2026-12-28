@@ -12,6 +12,8 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.SuccPred.Int
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Simproc for intervals of natural numbers
 -/

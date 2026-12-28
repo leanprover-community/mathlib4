@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Interval.Finset.Basic
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Intervals in a pi type
 
@@ -35,7 +37,7 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (∀ i, α i) :=
 variable (a b : ∀ i, α i)
 
 theorem Icc_eq : Icc a b = piFinset fun i => Icc (a i) (b i) :=
-  rfl
+  (rfl)
 
 theorem card_Icc : #(Icc a b) = ∏ i, #(Icc (a i) (b i)) :=
   card_piFinset _
@@ -79,7 +81,7 @@ end PartialOrder
 section Lattice
 variable [∀ i, Lattice (α i)] [∀ i, LocallyFiniteOrder (α i)] (a b : ∀ i, α i)
 
-theorem uIcc_eq : uIcc a b = piFinset fun i => uIcc (a i) (b i) := rfl
+theorem uIcc_eq : uIcc a b = piFinset fun i => uIcc (a i) (b i) := (rfl)
 
 theorem card_uIcc : #(uIcc a b) = ∏ i, #(uIcc (a i) (b i)) := card_Icc _ _
 

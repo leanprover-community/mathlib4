@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Algebra.Polynomial.FieldDivision
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Polynomials of specific degree
 

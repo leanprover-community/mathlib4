@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Nat.Choose.Factorization
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Natural number multiplicity
 

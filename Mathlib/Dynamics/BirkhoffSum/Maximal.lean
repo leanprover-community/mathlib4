@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Maximal ergodic theorem.
 

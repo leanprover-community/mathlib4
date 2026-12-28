@@ -282,24 +282,25 @@ variable [LocallyFiniteOrder α] {a b x : α}
 
 /-- The finset `[a, b]` of elements `x` such that `a ≤ x` and `x ≤ b`. Basically `Set.Icc a b` as a
 finset. -/
-@[to_dual self (reorder := a b)]
+@[no_expose, to_dual self (reorder := a b)]
 def Icc (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIcc a b
 
 /-- The finset `[a, b)` of elements `x` such that `a ≤ x` and `x < b`. Basically `Set.Ico a b` as a
 finset. -/
+@[no_expose]
 def Ico (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIco a b
 
 /-- The finset `(a, b]` of elements `x` such that `a < x` and `x ≤ b`. Basically `Set.Ioc a b` as a
 finset. -/
-@[to_dual existing (reorder := a b)]
+@[no_expose, to_dual existing (reorder := a b)]
 def Ioc (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIoc a b
 
 /-- The finset `(a, b)` of elements `x` such that `a < x` and `x < b`. Basically `Set.Ioo a b` as a
 finset. -/
-@[to_dual self (reorder := a b)]
+@[no_expose, to_dual self (reorder := a b)]
 def Ioo (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIoo a b
 
@@ -358,13 +359,13 @@ section LocallyFiniteOrderTop
 variable [LocallyFiniteOrderTop α] {a x : α}
 
 /-- The finset `[a, ∞)` of elements `x` such that `a ≤ x`. Basically `Set.Ici a` as a finset. -/
-@[to_dual
+@[no_expose, to_dual
 /-- The finset `(-∞, b]` of elements `x` such that `x ≤ b`. Basically `Set.Iic b` as a finset. -/]
 def Ici (a : α) : Finset α :=
   LocallyFiniteOrderTop.finsetIci a
 
 /-- The finset `(a, ∞)` of elements `x` such that `a < x`. Basically `Set.Ioi a` as a finset. -/
-@[to_dual
+@[no_expose, to_dual
 /-- The finset `(-∞, b)` of elements `x` such that `x < b`. Basically `Set.Iio b` as a finset. -/]
 def Ioi (a : α) : Finset α :=
   LocallyFiniteOrderTop.finsetIoi a
@@ -415,11 +416,11 @@ instance (priority := 100) _root_.LocallyFiniteOrder.toLocallyFiniteOrderTop :
 
 @[to_dual]
 theorem Ici_eq_Icc (a : α) : Ici a = Icc a ⊤ :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem Ioi_eq_Ioc (a : α) : Ioi a = Ioc a ⊤ :=
-  rfl
+  (rfl)
 
 end OrderTop
 
@@ -753,11 +754,11 @@ instance Prod.instLocallyFiniteOrder : LocallyFiniteOrder (α × β) :=
     rw [mem_product, mem_Icc, mem_Icc, and_and_and_comm, le_def, le_def]
 
 @[to_dual self]
-lemma Finset.Icc_prod_def (x y : α × β) : Icc x y = Icc x.1 y.1 ×ˢ Icc x.2 y.2 := rfl
+lemma Finset.Icc_prod_def (x y : α × β) : Icc x y = Icc x.1 y.1 ×ˢ Icc x.2 y.2 := (rfl)
 
 @[to_dual self]
 lemma Finset.Icc_product_Icc (a₁ a₂ : α) (b₁ b₂ : β) :
-    Icc a₁ a₂ ×ˢ Icc b₁ b₂ = Icc (a₁, b₁) (a₂, b₂) := rfl
+    Icc a₁ a₂ ×ˢ Icc b₁ b₂ = Icc (a₁, b₁) (a₂, b₂) := (rfl)
 
 @[to_dual self]
 lemma Finset.card_Icc_prod (x y : α × β) : #(Icc x y) = #(Icc x.1 y.1) * #(Icc x.2 y.2) :=
@@ -774,10 +775,10 @@ instance Prod.instLocallyFiniteOrderTop : LocallyFiniteOrderTop (α × β) :=
     rw [mem_product, mem_Ici, mem_Ici, le_def]
 
 @[to_dual]
-lemma Finset.Ici_prod_def (x : α × β) : Ici x = Ici x.1 ×ˢ Ici x.2 := rfl
+lemma Finset.Ici_prod_def (x : α × β) : Ici x = Ici x.1 ×ˢ Ici x.2 := (rfl)
 
 @[to_dual Iic_product_Iic]
-lemma Finset.Ici_product_Ici (a : α) (b : β) : Ici a ×ˢ Ici b = Ici (a, b) := rfl
+lemma Finset.Ici_product_Ici (a : α) (b : β) : Ici a ×ˢ Ici b = Ici (a, b) := (rfl)
 
 @[to_dual]
 lemma Finset.card_Ici_prod (x : α × β) : #(Ici x) = #(Ici x.1) * #(Ici x.2) :=
@@ -789,10 +790,10 @@ end Preorder
 section Lattice
 variable [Lattice α] [Lattice β] [LocallyFiniteOrder α] [LocallyFiniteOrder β] [DecidableLE (α × β)]
 
-lemma Finset.uIcc_prod_def (x y : α × β) : uIcc x y = uIcc x.1 y.1 ×ˢ uIcc x.2 y.2 := rfl
+lemma Finset.uIcc_prod_def (x y : α × β) : uIcc x y = uIcc x.1 y.1 ×ˢ uIcc x.2 y.2 := (rfl)
 
 lemma Finset.uIcc_product_uIcc (a₁ a₂ : α) (b₁ b₂ : β) :
-    uIcc a₁ a₂ ×ˢ uIcc b₁ b₂ = uIcc (a₁, b₁) (a₂, b₂) := rfl
+    uIcc a₁ a₂ ×ˢ uIcc b₁ b₂ = uIcc (a₁, b₁) (a₂, b₂) := (rfl)
 
 lemma Finset.card_uIcc_prod (x y : α × β) : #(uIcc x y) = #(uIcc x.1 y.1) * #(uIcc x.2 y.2) :=
   card_product ..
@@ -863,35 +864,35 @@ variable (a b : α)
 
 @[to_dual Icc_bot_coe]
 theorem Icc_coe_top : Icc (a : WithTop α) ⊤ = insertNone (Ici a) :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem Icc_coe_coe : Icc (a : WithTop α) b = (Icc a b).map Embedding.some :=
-  rfl
+  (rfl)
 
 @[to_dual Ioc_bot_coe]
 theorem Ico_coe_top : Ico (a : WithTop α) ⊤ = (Ici a).map Embedding.some :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem Ico_coe_coe : Ico (a : WithTop α) b = (Ico a b).map Embedding.some :=
-  rfl
+  (rfl)
 
 @[to_dual Ico_bot_coe]
 theorem Ioc_coe_top : Ioc (a : WithTop α) ⊤ = insertNone (Ioi a) :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem Ioc_coe_coe : Ioc (a : WithTop α) b = (Ioc a b).map Embedding.some :=
-  rfl
+  (rfl)
 
 @[to_dual Ioo_bot_coe]
 theorem Ioo_coe_top : Ioo (a : WithTop α) ⊤ = (Ioi a).map Embedding.some :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem Ioo_coe_coe : Ioo (a : WithTop α) b = (Ioo a b).map Embedding.some :=
-  rfl
+  (rfl)
 
 end WithTop
 
@@ -957,15 +958,15 @@ variable [LocallyFiniteOrder α] (a b : Subtype p)
 
 @[to_dual self]
 theorem subtype_Icc_eq : Icc a b = (Icc (a : α) b).subtype p :=
-  rfl
+  (rfl)
 
 @[to_dual (reorder := a b)]
 theorem subtype_Ico_eq : Ico a b = (Ico (a : α) b).subtype p :=
-  rfl
+  (rfl)
 
 @[to_dual self]
 theorem subtype_Ioo_eq : Ioo a b = (Ioo (a : α) b).subtype p :=
-  rfl
+  (rfl)
 
 theorem map_subtype_embedding_Icc (hp : ∀ ⦃a b x⦄, a ≤ x → x ≤ b → p a → p b → p x) :
     (Icc a b).map (Embedding.subtype p) = (Icc a b : Finset α) := by
@@ -1003,11 +1004,11 @@ variable [LocallyFiniteOrderTop α] (a : Subtype p)
 
 @[to_dual]
 theorem subtype_Ici_eq : Ici a = (Ici (a : α)).subtype p :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem subtype_Ioi_eq : Ioi a = (Ioi (a : α)).subtype p :=
-  rfl
+  (rfl)
 
 @[to_dual]
 theorem map_subtype_embedding_Ici (hp : ∀ ⦃a x⦄, a ≤ x → p a → p x) :

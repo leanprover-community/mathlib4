@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Tactic.Ring
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Superfactorial
 

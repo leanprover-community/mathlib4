@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Order.Interval.Finset.Basic
 
+import all Mathlib.Order.Interval.Finset.Defs
+
 /-!
 # Finite intervals of integers
 
@@ -72,25 +74,25 @@ variable (a b : ℤ)
 theorem Icc_eq_finset_map :
     Icc a b =
       (Finset.range (b + 1 - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding a) :=
-  rfl
+  (rfl)
 
 theorem Ico_eq_finset_map :
     Ico a b = (Finset.range (b - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding a) :=
-  rfl
+  (rfl)
 
 theorem Ioc_eq_finset_map :
     Ioc a b =
       (Finset.range (b - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding (a + 1)) :=
-  rfl
+  (rfl)
 
 theorem Ioo_eq_finset_map :
     Ioo a b =
       (Finset.range (b - a - 1).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding (a + 1)) :=
-  rfl
+  (rfl)
 
 theorem uIcc_eq_finset_map :
     uIcc a b = (range (max a b + 1 - min a b).toNat).map
-      (Nat.castEmbedding.trans <| addLeftEmbedding <| min a b) := rfl
+      (Nat.castEmbedding.trans <| addLeftEmbedding <| min a b) := (rfl)
 
 @[simp]
 theorem card_Icc : #(Icc a b) = (b + 1 - a).toNat := (card_map _).trans <| card_range _
