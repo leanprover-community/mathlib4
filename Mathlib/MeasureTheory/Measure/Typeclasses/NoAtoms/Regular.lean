@@ -39,8 +39,10 @@ atoms.
 
 ## Implementation notes
 
-The results concluding `NoAtoms μ` are not instances: together with the instances deriving
-`NullSingletonClass μ` from `NoAtoms μ`, instance search would loop.
+`NoAtoms.of_innerRegularCompactLTTop` and `NoAtoms.of_hereditarilyLindelofSpace` are instances
+of low priority. Together with instances deriving `NullSingletonClass μ` from `NoAtoms μ`, they
+create cycles, which tabled instance resolution handles. The other results concluding `NoAtoms μ`
+take hypotheses that instance search cannot provide.
 -/
 
 public section
@@ -101,14 +103,14 @@ theorem of_innerRegularWRT_isLindelof [T2Space α] [OpensMeasurableSpace α]
 
 /-- A σ-finite measure on a Hausdorff space which is inner regular with respect to compact sets
 and vanishes on singletons has no atoms. -/
-theorem of_innerRegularCompactLTTop [T2Space α] [OpensMeasurableSpace α]
+instance (priority := 100) of_innerRegularCompactLTTop [T2Space α] [OpensMeasurableSpace α]
     [μ.InnerRegularCompactLTTop] : NoAtoms μ :=
   of_innerRegularWRT_isLindelof <|
     InnerRegularCompactLTTop.innerRegular.mono (fun _ ↦ id) fun _ ↦ IsCompact.isLindelof
 
 /-- A σ-finite measure on a hereditarily Lindelöf Hausdorff space which vanishes on singletons has
 no atoms. -/
-theorem of_hereditarilyLindelofSpace [T2Space α] [HereditarilyLindelofSpace α]
+instance (priority := 100) of_hereditarilyLindelofSpace [T2Space α] [HereditarilyLindelofSpace α]
     [OpensMeasurableSpace α] : NoAtoms μ :=
   of_forall_exists_isLindelof fun s _ _ hμs ↦
     ⟨s, subset_rfl, HereditarilyLindelofSpace.isLindelof s, hμs⟩
