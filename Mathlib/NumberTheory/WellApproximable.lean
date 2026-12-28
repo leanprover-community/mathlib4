@@ -63,7 +63,7 @@ Use `AddCircle.exists_norm_nsmul_le` to prove:
 
 open Set Filter Function Metric MeasureTheory
 
-open scoped MeasureTheory Topology Pointwise
+open scoped MeasureTheory Nat Topology Pointwise
 
 /-- In a seminormed group `A`, given `n : ℕ` and `δ : ℝ`, `approxOrderOf A n δ` is the set of
 elements within a distance `δ` of a point of order `n`. -/
@@ -215,9 +215,9 @@ theorem eventually_approxAddOrderOf_eq_univ {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n in atTop, approxAddOrderOf 𝕊 n ε = univ := by
   obtain ⟨M, hM⟩ := exists_nat_gt (T / ε)
   -- If `n > M !`, then `n` is divisible by a prime power `p ^ k > M`.
-  filter_upwards [eventually_gt_atTop M.factorial] with n hn
+  filter_upwards [eventually_gt_atTop M !] with n hn
   have hn₀ : n ≠ 0 := by lia
-  obtain ⟨p, k, hp, hpn, hpM⟩ : ∃ p k : ℕ, p.Prime ∧ p ^ k ∣ n ∧ ¬p ^ k ∣ M.factorial := by
+  obtain ⟨p, k, hp, hpn, hpM⟩ : ∃ p k : ℕ, p.Prime ∧ p ^ k ∣ n ∧ ¬p ^ k ∣ M ! := by
     have h := mt (Nat.le_of_dvd M.factorial_pos) hn.not_ge
     rw [Nat.dvd_iff_prime_pow_dvd_dvd] at h
     push Not at h
