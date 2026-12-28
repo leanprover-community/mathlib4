@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
@@ -44,6 +45,8 @@ For the next statements, `s` is a measurable set and `f` is differentiable on `s
 * `measurableEmbedding_of_fderivWithin`: the function `s.domRestrict f` is a measurable embedding.
 * `lintegral_abs_det_fderiv_eq_addHaar_image`: the image measure is given by
     `μ (f '' s) = ∫⁻ x in s, |(f' x).det| ∂μ`.
+* `rnDeriv_map_comap_domRestrict_ae_eq_abs_det_fderiv`: the Radon-Nikodym derivative of the measure
+  `t ↦ μ (f '' (t ∩ s))` is a.e. equal to `|(f' x).det|` on `s`.
 * `lintegral_image_eq_lintegral_abs_det_fderiv_mul`: for `g : E → ℝ≥0∞`, one has
     `∫⁻ x in f '' s, g x ∂μ = ∫⁻ x in s, ENNReal.ofReal |(f' x).det| * g (f x) ∂μ`.
 * `integral_image_eq_integral_abs_det_fderiv_smul`: for `g : E → F`, one has
@@ -58,38 +61,34 @@ typically be open, and the derivative `f' x` would depend continuously on `x` an
 everywhere, to have the local inverse theorem at our disposal. The proof strategy under our weaker
 assumptions is more involved. We follow {cite "fremlin_vol2"}[Fremlin, _Measure Theory_ (volume 2)].
 
-The first remark is that, if `f` is sufficiently well approximated by a linear map `A` on a set
-`s`, then `f` expands the volume of `s` by at least `A.det - ε` and at most `A.det + ε`, where
-the closeness condition depends on `A` in a non-explicit way (see `addHaar_image_le_mul_of_det_lt`
-and `mul_le_addHaar_image_of_lt_det`). This fact holds for balls by a simple inclusion argument,
-and follows for general sets using the Besicovitch covering theorem to cover the set by balls with
-measures adding up essentially to `μ s`.
-
-When `f` is differentiable on `s`, one may partition `s` into countably many subsets `s ∩ t n`
-(where `t n` is measurable), on each of which `f` is well approximated by a linear map, so that the
-above results apply. See `exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`, which
-follows from the pointwise differentiability (in a non-completely trivial way, as one should ensure
-a form of uniformity on the sets of the partition).
-
-Combining the above two results would give the conclusion, except for two difficulties: it is not
-obvious why `f '' s` and `f'` should be measurable, which prevents us from using countable
-additivity for the measure and the integral. It turns out that `f '' s` is indeed measurable,
-and that `f'` is almost everywhere measurable, which is enough to recover countable additivity.
-
-The upper bound `μ (f '' s) ≤ ∫⁻ x in s, |(f' x).det| ∂μ`, Sard's lemma,
-and the fact that `f` maps null sets to null sets are proved differently.
-All of them follow from `addHaar_image_le_lintegral_of_abs_det_le`.
+First, we prove the upper bound `μ (f '' s) ≤ ∫⁻ x in s, |(f' x).det| ∂μ`,
+see `addHaar_image_le_lintegral_of_abs_det_le`.
 If `f` has derivative `A` at `x` within `s`, then
 `μ (f '' (s ∩ closedBall x r)) ≤ (|A.det| + ε) * μ (closedBall x r)` for small `r`.
 Therefore, the general bound `Besicovitch.outerMeasure_le_setLIntegral_liminfRatio_restrict` applies
-to the outer measure `t ↦ μ (f '' t)`. This argument needs neither `s` nor `f'` to be measurable.
+to the outer measure `t ↦ μ (f '' t)`. This argument needs neither `s` nor `f'` to be measurable,
+and it doesn't need `f` to be injective.
+In particular, `f` maps null sets to null sets, and Sard's lemma holds.
+
+For the lower bound, we may assume that `f'` is invertible on `s`,
+because the points with `(f' x).det = 0` don't contribute to the integral.
+When `f` is differentiable on `s`, one may partition `s` into countably many subsets `s ∩ t n`
+(where `t n` is measurable), on each of which `f` is well approximated by a linear map.
+See `exists_partition_approximatesLinearOn_of_hasFDerivWithinAt`, which
+follows from the pointwise differentiability (in a non-completely trivial way, as one should ensure
+a form of uniformity on the sets of the partition).
+If this linear map is invertible, then `f` has a continuous inverse `g` on the image of `s ∩ t n`.
+The derivative of `g` at `f x` is the inverse of `f' x`, and the upper bound applied to `g`
+gives the lower bound for `f`.
+
+This argument uses that `f '' s` is measurable and that `f'` is almost everywhere measurable.
 
 The measurability of `f '' s` follows from the deep Lusin-Souslin theorem ensuring that, in a
 Polish space, a continuous injective image of a measurable set is measurable.
 
 The key point to check the almost everywhere measurability of `f'` is that, if `f` is approximated
 up to `δ` by a linear map on a set `s`, then `f'` is within `δ` of `A` on a full measure subset
-of `s` (namely, its density points). With the above approximation argument, it follows that `f'`
+of `s` (namely, its density points). Using the partition described above, it follows that `f'`
 is the almost everywhere limit of a sequence of measurable functions (which are constant on the
 pieces of the good discretization), and is therefore almost everywhere measurable.
 
@@ -767,8 +766,8 @@ theorem measurableEmbedding_of_fderivWithin (hs : MeasurableSet s)
 
 We show the formula `∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ = μ (f '' s)`,
 in `lintegral_abs_det_fderiv_eq_addHaar_image`. The upper bound on `μ (f '' s)` is a special
-case of `addHaar_image_le_lintegral_of_abs_det_le`. For the lower bound, we prove the inequality
-first up to controlled errors and then let these errors tend to `0`.
+case of `addHaar_image_le_lintegral_of_abs_det_le`. We deduce the lower bound from the upper bound
+applied to local inverses of `f`.
 -/
 
 
@@ -778,169 +777,148 @@ theorem addHaar_image_le_lintegral_abs_det_fderiv (hs : MeasurableSet s)
   addHaar_image_le_lintegral_of_abs_det_le μ hf'
     (aemeasurable_ofReal_abs_det_fderivWithin μ hs hf') fun _ _ ↦ le_rfl
 
-theorem lintegral_abs_det_fderiv_le_addHaar_image_aux1 (hs : MeasurableSet s)
-    (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : InjOn f s) {ε : ℝ≥0} (εpos : 0 < ε) :
-    (∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ) ≤ μ (f '' s) + 2 * ε * μ s := by
-  /- To bound `∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ`, we cover `s` by sets where `f` is
-    well-approximated by linear maps `A n` (and where `f'` is almost everywhere close to `A n`),
-    and then use that `f` expands the measure of such a set by at least `(A n).det - ε`. -/
-  have :
-    ∀ A : E →L[ℝ] E,
-      ∃ δ : ℝ≥0,
-        0 < δ ∧
-          (∀ B : E →L[ℝ] E, ‖B - A‖ ≤ δ → |B.det - A.det| ≤ ε) ∧
-            ∀ (t : Set E) (g : E → E), ApproximatesLinearOn g A t δ →
-              ENNReal.ofReal |A.det| * μ t ≤ μ (g '' t) + ε * μ t := by
-    intro A
-    obtain ⟨δ', δ'pos, hδ'⟩ : ∃ (δ' : ℝ), 0 < δ' ∧ ∀ B, dist B A < δ' → dist B.det A.det < ↑ε := by
-      refine continuousAt_iff.1 ?_ ε εpos
-      exact ContinuousLinearMap.continuous_det.continuousAt
-    let δ'' : ℝ≥0 := ⟨δ' / 2, (half_pos δ'pos).le⟩
-    have I'' : ∀ B : E →L[ℝ] E, ‖B - A‖ ≤ ↑δ'' → |B.det - A.det| ≤ ↑ε := by
-      intro B hB
-      rw [← Real.dist_eq]
-      apply (hδ' B _).le
-      rw [dist_eq_norm]
-      exact hB.trans_lt (half_lt_self δ'pos)
-    rcases eq_or_ne A.det 0 with (hA | hA)
-    · refine ⟨δ'', half_pos δ'pos, I'', ?_⟩
-      simp only [hA, forall_const, zero_mul, ENNReal.ofReal_zero, imp_true_iff,
-        zero_le, abs_zero]
-    let m : ℝ≥0 := Real.toNNReal |A.det| - ε
-    have I : (m : ℝ≥0∞) < ENNReal.ofReal |A.det| := by
-      simp only [m, ENNReal.ofReal, ENNReal.coe_sub]
-      apply ENNReal.sub_lt_self ENNReal.coe_ne_top
-      · simpa only [abs_nonpos_iff, Real.toNNReal_eq_zero, ENNReal.coe_eq_zero, Ne] using hA
-      · simp only [εpos.ne', ENNReal.coe_eq_zero, Ne, not_false_iff]
-    rcases ((mul_le_addHaar_image_of_lt_det μ A I).and self_mem_nhdsWithin).exists with ⟨δ, h, δpos⟩
-    refine ⟨min δ δ'', lt_min δpos (half_pos δ'pos), ?_, ?_⟩
-    · intro B hB
-      apply I'' _ (hB.trans _)
-      simp only [le_refl, NNReal.coe_min, min_le_iff, or_true]
-    · intro t g htg
-      rcases eq_or_ne (μ t) ∞ with (ht | ht)
-      · simp only [ht, εpos.ne', ENNReal.mul_top, ENNReal.coe_eq_zero, le_top, Ne,
-          not_false_iff, _root_.add_top]
-      have := h t g (htg.mono_num (min_le_left _ _))
-      rwa [ENNReal.coe_sub, ENNReal.sub_mul, tsub_le_iff_right] at this
-      simp only [ht, imp_true_iff, Ne, not_false_iff]
-  choose δ hδ using this
-  obtain ⟨t, A, t_disj, t_meas, t_cover, ht, -⟩ :
-    ∃ (t : ℕ → Set E) (A : ℕ → E →L[ℝ] E),
-      Pairwise (Disjoint on t) ∧
-        (∀ n : ℕ, MeasurableSet (t n)) ∧
-          (s ⊆ ⋃ n : ℕ, t n) ∧
-            (∀ n : ℕ, ApproximatesLinearOn f (A n) (s ∩ t n) (δ (A n))) ∧
-              (s.Nonempty → ∀ n, ∃ y ∈ s, A n = f' y) :=
-    exists_partition_approximatesLinearOn_of_hasFDerivWithinAt f s f' hf' δ fun A => (hδ A).1.ne'
-  have s_eq : s = ⋃ n, s ∩ t n := by
-    rw [← inter_iUnion]
-    exact Subset.antisymm (subset_inter Subset.rfl t_cover) inter_subset_left
-  calc
-    (∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ) =
-        ∑' n, ∫⁻ x in s ∩ t n, ENNReal.ofReal |(f' x).det| ∂μ := by
-      conv_lhs => rw [s_eq]
-      rw [lintegral_iUnion]
-      · exact fun n => hs.inter (t_meas n)
-      · exact pairwise_disjoint_mono t_disj fun n => inter_subset_right
-    _ ≤ ∑' n, ∫⁻ _ in s ∩ t n, ENNReal.ofReal |(A n).det| + ε ∂μ := by
-      apply tsum_le_tsum fun n => ?_
-      apply lintegral_mono_ae
-      filter_upwards [(ht n).norm_fderiv_sub_le μ (hs.inter (t_meas n)) f' fun x hx =>
-          (hf' x hx.1).mono inter_subset_left]
-      intro x hx
-      have I : |(f' x).det| ≤ |(A n).det| + ε :=
-        calc
-          |(f' x).det| = |(A n).det + ((f' x).det - (A n).det)| := by congr 1; abel
-          _ ≤ |(A n).det| + |(f' x).det - (A n).det| := abs_add_le _ _
-          _ ≤ |(A n).det| + ε := add_le_add le_rfl ((hδ (A n)).2.1 _ hx)
-      calc
-        ENNReal.ofReal |(f' x).det| ≤ ENNReal.ofReal (|(A n).det| + ε) :=
-          ENNReal.ofReal_le_ofReal I
-        _ = ENNReal.ofReal |(A n).det| + ε := by
-          simp only [ENNReal.ofReal_add, abs_nonneg, NNReal.zero_le_coe, ENNReal.ofReal_coe_nnreal]
-    _ = ∑' n, (ENNReal.ofReal |(A n).det| * μ (s ∩ t n) + ε * μ (s ∩ t n)) := by
-      simp only [setLIntegral_const, lintegral_add_right _ measurable_const]
-    _ ≤ ∑' n, (μ (f '' (s ∩ t n)) + ε * μ (s ∩ t n) + ε * μ (s ∩ t n)) := by
-      gcongr
-      exact (hδ (A _)).2.2 _ _ (ht _)
-    _ = μ (f '' s) + 2 * ε * μ s := by
-      conv_rhs => rw [s_eq]
-      rw [image_iUnion, measure_iUnion]; rotate_left
-      · intro i j hij
-        apply Disjoint.image _ hf inter_subset_left inter_subset_left
-        exact Disjoint.mono inter_subset_right inter_subset_right (t_disj hij)
-      · intro i
-        exact
-          measurable_image_of_fderivWithin (hs.inter (t_meas i))
-            (fun x hx => (hf' x hx.1).mono inter_subset_left)
-            (hf.mono inter_subset_left)
-      rw [measure_iUnion]; rotate_left
-      · exact pairwise_disjoint_mono t_disj fun i => inter_subset_right
-      · exact fun i => hs.inter (t_meas i)
-      rw [← ENNReal.tsum_mul_left, ← tsum_add]
-      congr 1
-      ext1 i
-      rw [mul_assoc, two_mul, add_assoc]
+/-- An auxiliary version of `lintegral_abs_det_fderiv_le_addHaar_image`. Here we assume that `f'`
+is invertible on `s` and `f` has a left inverse `g` on `s` which is continuous on `f '' s`.
 
-theorem lintegral_abs_det_fderiv_le_addHaar_image_aux2 (hs : MeasurableSet s) (h's : μ s ≠ ∞)
-    (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : InjOn f s) :
+We apply the upper bound to `g`. For a measurable set `t`, it gives
+`μ (t ∩ s) ≤ ∫⁻ y in f '' (t ∩ s), |(f' (g y)).det|⁻¹ ∂μ`. In other words, `μ.restrict s` is at most
+the measure `t ↦ μ (f '' (t ∩ s))` with density `|(f' x).det|⁻¹`.
+Finally, we integrate `|(f' x).det|` with respect to these measures. -/
+private theorem lintegral_abs_det_fderiv_le_addHaar_image_of_leftInvOn {g : E → E}
+    (hs : MeasurableSet s) (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x)
+    (hdet : ∀ x ∈ s, (f' x).det ≠ 0) (hgf : LeftInvOn g f s) (hg : ContinuousOn g (f '' s)) :
     (∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ) ≤ μ (f '' s) := by
-  -- We just need to let the error tend to `0` in the previous lemma.
-  have :
-    Tendsto (fun ε : ℝ≥0 => μ (f '' s) + 2 * ε * μ s) (𝓝[>] 0)
-      (𝓝 (μ (f '' s) + 2 * (0 : ℝ≥0) * μ s)) := by
-    apply Tendsto.mono_left _ nhdsWithin_le_nhds
-    refine tendsto_const_nhds.add ?_
-    refine ENNReal.Tendsto.mul_const ?_ (Or.inr h's)
-    exact ENNReal.Tendsto.const_mul (ENNReal.tendsto_coe.2 tendsto_id) (Or.inr ENNReal.coe_ne_top)
-  simp only [add_zero, zero_mul, mul_zero, ENNReal.coe_zero] at this
-  apply ge_of_tendsto this
-  filter_upwards [self_mem_nhdsWithin]
-  intro ε εpos
-  rw [mem_Ioi] at εpos
-  exact lintegral_abs_det_fderiv_le_addHaar_image_aux1 μ hs hf' hf εpos
+  set J : E → ℝ≥0∞ := fun x ↦ ENNReal.ofReal |(f' x).det|
+  have hfs : MeasurableSet (f '' s) := measurable_image_of_fderivWithin hs hf' hgf.injOn
+  have hgm : AEMeasurable g (μ.restrict (f '' s)) := hg.aemeasurable hfs
+  have himage (t : Set E) : f '' (t ∩ s) = g ⁻¹' t ∩ f '' s := by
+    ext y
+    constructor
+    · rintro ⟨x, ⟨hxt, hxs⟩, rfl⟩
+      exact ⟨by rwa [mem_preimage, hgf hxs], mem_image_of_mem f hxs⟩
+    · rintro ⟨hxt, x, hxs, rfl⟩
+      exact ⟨x, ⟨by rwa [mem_preimage, hgf hxs] at hxt, hxs⟩, rfl⟩
+  -- Let `ρ` be the measure given by `ρ t = μ (f '' (t ∩ s))`.
+  set ρ : Measure E := (μ.restrict (f '' s)).map g
+  have hac : ρ ≪ μ.restrict s := by
+    refine .mk fun t ht h₀ ↦ ?_
+    rw [Measure.restrict_apply ht] at h₀
+    rw [map_apply_of_aemeasurable hgm ht, Measure.restrict_apply' hfs, ← himage]
+    exact addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero μ
+      (fun x hx ↦ (hf' x hx.2).differentiableWithinAt.mono inter_subset_right) h₀
+  have hJ : AEMeasurable J ρ := (aemeasurable_ofReal_abs_det_fderivWithin μ hs hf').mono_ac hac
+  have hg' : ∀ y ∈ f '' s, ∃ B : E →L[ℝ] E,
+      HasFDerivWithinAt g B (f '' s) y ∧ ENNReal.ofReal |B.det| = (J (g y))⁻¹ := by
+    rintro _ ⟨x, hx, rfl⟩
+    let e := (f' x).toContinuousLinearEquivOfDetNeZero (hdet x hx)
+    have he : (e : E →L[ℝ] E) = f' x := (f' x).coe_toContinuousLinearEquivOfDetNeZero (hdet x hx)
+    refine ⟨e.symm, .of_local_left_inverse (f := f) (t := s) (tendsto_nhdsWithin_iff.2
+      ⟨hg _ (mem_image_of_mem f hx), ?_⟩) ?_ (mem_image_of_mem f hx) ?_, ?_⟩
+    · filter_upwards [self_mem_nhdsWithin]
+      rintro _ ⟨z, hz, rfl⟩
+      rwa [hgf hz]
+    · rw [hgf hx, he]
+      exact hf' x hx
+    · filter_upwards [self_mem_nhdsWithin]
+      rintro _ ⟨z, hz, rfl⟩
+      rw [hgf hz]
+    · rw [hgf hx, ContinuousLinearEquiv.det_coe_symm, he, abs_inv,
+        ENNReal.ofReal_inv_of_pos (abs_pos.2 (hdet x hx))]
+  choose! g' hg' hdetg' using hg'
+  have hle : μ.restrict s ≤ ρ.withDensity fun x ↦ (J x)⁻¹ := by
+    refine Measure.le_iff.2 fun t ht ↦ ?_
+    have hsub : f '' (t ∩ s) ⊆ f '' s := image_mono inter_subset_right
+    calc
+      μ.restrict s t = μ (g '' (f '' (t ∩ s))) := by
+        rw [Measure.restrict_apply ht, (hgf.mono inter_subset_right).image_image]
+      _ ≤ ∫⁻ y in f '' (t ∩ s), (J (g y))⁻¹ ∂μ :=
+        addHaar_image_le_lintegral_of_abs_det_le μ (fun y hy ↦ (hg' y (hsub hy)).mono hsub)
+          ((hJ.inv.comp_aemeasurable hgm).mono_measure (Measure.restrict_mono hsub le_rfl))
+          fun y hy ↦ (hdetg' y (hsub hy)).le
+      _ = ρ.withDensity (fun x ↦ (J x)⁻¹) t := by
+        rw [withDensity_apply _ ht, Measure.restrict_map_of_aemeasurable hgm ht,
+          lintegral_map' _ hgm.restrict, Measure.restrict_restrict' hfs, himage]
+        rw [← Measure.restrict_map_of_aemeasurable hgm ht]
+        exact hJ.inv.restrict
+  calc
+    ∫⁻ x in s, J x ∂μ ≤ ∫⁻ x, J x ∂ρ.withDensity fun x ↦ (J x)⁻¹ := lintegral_mono' hle le_rfl
+    _ = ∫⁻ x, (J x)⁻¹ * J x ∂ρ := lintegral_withDensity_eq_lintegral_mul₀ hJ.inv hJ
+    _ ≤ ∫⁻ _, 1 ∂ρ := lintegral_mono fun x ↦ ENNReal.inv_mul_le_one (J x)
+    _ = μ (f '' s) := by
+      rw [lintegral_one, map_apply_of_aemeasurable hgm .univ, preimage_univ,
+        Measure.restrict_apply_univ]
+
+omit [MeasurableSpace E] [BorelSpace E] in
+/-- If `f` is sufficiently close to an invertible linear map `A` on a set,
+then it has a left inverse on this set, and this left inverse is continuous on the image. -/
+private theorem exists_leftInvOn_continuousOn_of_approximatesLinearOn (f : E → E)
+    (A : E →L[ℝ] E) :
+    ∃ δ : ℝ≥0, δ ≠ 0 ∧ (A.det ≠ 0 → ∀ t : Set E, ApproximatesLinearOn f A t δ →
+      ∃ g : E → E, LeftInvOn g f t ∧ ContinuousOn g (f '' t)) := by
+  by_cases hA : A.det = 0
+  · exact ⟨1, one_ne_zero, fun h ↦ (h hA).elim⟩
+  let e := A.toContinuousLinearEquivOfDetNeZero hA
+  have he : (e : E →L[ℝ] E) = A := A.coe_toContinuousLinearEquivOfDetNeZero hA
+  obtain ⟨δ, hδ₀, hδ⟩ : ∃ δ : ℝ≥0, δ ≠ 0 ∧ (Subsingleton E ∨ δ < ‖(e.symm : E →L[ℝ] E)‖₊⁻¹) := by
+    rcases e.subsingleton_or_nnNorm_symm_pos with h | h
+    · exact ⟨1, one_ne_zero, .inl h⟩
+    · exact ⟨_, (half_pos (inv_pos.2 h)).ne', .inr (half_lt_self (inv_pos.2 h))⟩
+  refine ⟨δ, hδ₀, fun _ t ht ↦ ?_⟩
+  rw [← he] at ht
+  exact ⟨(ht.toPartialEquiv hδ).symm, fun x hx ↦ (ht.toPartialEquiv hδ).left_inv hx,
+    ht.inverse_continuousOn hδ⟩
 
 theorem lintegral_abs_det_fderiv_le_addHaar_image (hs : MeasurableSet s)
     (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : InjOn f s) :
     (∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ) ≤ μ (f '' s) := by
-  /- We already know the result for finite-measure sets. We cover `s` by finite-measure sets using
-    `spanningSets μ`, and apply the previous result to each of these parts. -/
-  let u n := disjointed (spanningSets μ) n
-  have u_meas : ∀ n, MeasurableSet (u n) := by
-    intro n
-    apply MeasurableSet.disjointed fun i => ?_
-    exact measurableSet_spanningSets μ i
-  have A : s = ⋃ n, s ∩ u n := by
-    rw [← inter_iUnion, iUnion_disjointed, iUnion_spanningSets, inter_univ]
+  -- Without loss of generality, `f'` is invertible on `s`.
+  wlog hdet : ∀ x ∈ s, (f' x).det ≠ 0 generalizing s
+  · have hJ := aemeasurable_ofReal_abs_det_fderivWithin μ hs hf'
+    obtain ⟨t, ht₀, htm, ht⟩ :=
+      (hJ.nullMeasurable (measurableSet_singleton 0).compl).exists_measurable_subset_ae_eq
+    calc
+      ∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ
+        = ∫⁻ x in s, t.indicator (fun x ↦ ENNReal.ofReal |(f' x).det|) x ∂μ := by
+        refine lintegral_congr_ae ?_
+        filter_upwards [ht.mem_iff] with x hx
+        by_cases hxt : x ∈ t
+        · rw [indicator_of_mem hxt]
+        · simpa [hxt] using hx
+      _ = ∫⁻ x in t ∩ s, ENNReal.ofReal |(f' x).det| ∂μ := by
+        rw [lintegral_indicator htm, Measure.restrict_restrict htm]
+      _ ≤ μ (f '' (t ∩ s)) := by
+        refine this (htm.inter hs) (fun x hx ↦ (hf' x hx.2).mono inter_subset_right)
+          (hf.mono inter_subset_right) fun x hx h₀ ↦ ht₀ hx.1 ?_
+        simp [h₀]
+      _ ≤ μ (f '' s) := by gcongr; exact inter_subset_right
+  rcases s.eq_empty_or_nonempty with rfl | hne
+  · simp
+  -- Split `s` into countably many pieces such that `f` has a continuous inverse on each of them.
+  choose δ hδ₀ hδ using exists_leftInvOn_continuousOn_of_approximatesLinearOn f
+  obtain ⟨t, A, t_disj, t_meas, t_cover, ht, hA⟩ :=
+    exists_partition_approximatesLinearOn_of_hasFDerivWithinAt f s f' hf' δ hδ₀
+  have hsm (n : ℕ) : MeasurableSet (s ∩ t n) := hs.inter (t_meas n)
+  have hsd : Pairwise (Disjoint on fun n ↦ s ∩ t n) :=
+    pairwise_disjoint_mono t_disj fun n ↦ inter_subset_right
+  have hf'n (n : ℕ) : ∀ x ∈ s ∩ t n, HasFDerivWithinAt f (f' x) (s ∩ t n) x := fun x hx ↦
+    (hf' x hx.1).mono inter_subset_left
+  have s_eq : s = ⋃ n, s ∩ t n := by rw [← inter_iUnion, inter_eq_self_of_subset_left t_cover]
   calc
-    (∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ) =
-        ∑' n, ∫⁻ x in s ∩ u n, ENNReal.ofReal |(f' x).det| ∂μ := by
-      conv_lhs => rw [A]
-      rw [lintegral_iUnion]
-      · intro n; exact hs.inter (u_meas n)
-      · exact pairwise_disjoint_mono (disjoint_disjointed _) fun n => inter_subset_right
-    _ ≤ ∑' n, μ (f '' (s ∩ u n)) := by
-      apply tsum_le_tsum fun n => ?_
-      apply
-        lintegral_abs_det_fderiv_le_addHaar_image_aux2 μ (hs.inter (u_meas n)) _
-          (fun x hx => (hf' x hx.1).mono inter_subset_left) (hf.mono inter_subset_left)
-      have : μ (u n) < ∞ :=
-        lt_of_le_of_lt (measure_mono (disjointed_subset _ _)) (measure_spanningSets_lt_top μ n)
-      exact ne_of_lt (lt_of_le_of_lt (measure_mono inter_subset_right) this)
+    ∫⁻ x in s, ENNReal.ofReal |(f' x).det| ∂μ
+      = ∑' n, ∫⁻ x in s ∩ t n, ENNReal.ofReal |(f' x).det| ∂μ := by
+      conv_lhs => rw [s_eq]
+      exact lintegral_iUnion hsm hsd _
+    _ ≤ ∑' n, μ (f '' (s ∩ t n)) := by
+      refine tsum_le_tsum fun n ↦ ?_
+      obtain ⟨y, hy, hAy⟩ := hA hne n
+      obtain ⟨g, hgf, hg⟩ := hδ (A n) (hAy ▸ hdet y hy) _ (ht n)
+      exact lintegral_abs_det_fderiv_le_addHaar_image_of_leftInvOn μ (hsm n) (hf'n n)
+        (fun x hx ↦ hdet x hx.1) hgf hg
     _ = μ (f '' s) := by
-      conv_rhs => rw [A, image_iUnion]
-      rw [measure_iUnion]
-      · intro i j hij
-        apply Disjoint.image _ hf inter_subset_left inter_subset_left
-        exact
-          Disjoint.mono inter_subset_right inter_subset_right
-            (disjoint_disjointed _ hij)
-      · intro i
-        exact
-          measurable_image_of_fderivWithin (hs.inter (u_meas i))
-            (fun x hx => (hf' x hx.1).mono inter_subset_left)
-            (hf.mono inter_subset_left)
+      conv_rhs => rw [s_eq, image_iUnion]
+      refine (measure_iUnion (fun i j hij ↦ ?_) fun n ↦ ?_).symm
+      · exact (hsd hij).image hf inter_subset_left inter_subset_left
+      · exact measurable_image_of_fderivWithin (hsm n) (hf'n n) (hf.mono inter_subset_left)
 
 /-- Change of variable formula for differentiable functions, set version: if a function `f` is
 injective and differentiable on a measurable set `s`, then the measure of `f '' s` is given by the
@@ -1026,6 +1004,36 @@ theorem restrict_map_withDensity_abs_det_fderiv_eq_addHaar (hs : MeasurableSet s
     ext x
     exact uf x.property
   rwa [this] at A
+
+/-- If `f` is injective and differentiable on a measurable set `s`,
+then the measure `t ↦ μ (f '' (t ∩ s))` has density `|(f' x).det|` with respect to `μ.restrict s`.
+
+See also `map_withDensity_abs_det_fderiv_eq_addHaar` for a formula
+that relates measures on the codomain of `f`. -/
+theorem map_comap_domRestrict_eq_withDensity_abs_det_fderiv (hs : MeasurableSet s)
+    (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : InjOn f s) :
+    (μ.comap (s.domRestrict f)).map (↑) =
+      (μ.restrict s).withDensity fun x ↦ ENNReal.ofReal |(f' x).det| := by
+  ext t ht
+  rw [map_apply measurable_subtypeVal ht,
+    (measurableEmbedding_of_fderivWithin hs hf' hf).comap_apply,
+    withDensity_apply _ ht, Measure.restrict_restrict ht,
+    lintegral_abs_det_fderiv_eq_addHaar_image μ (ht.inter hs)
+      (fun x hx ↦ (hf' x hx.2).mono inter_subset_right) (hf.mono inter_subset_right),
+    domRestrict_eq, image_comp, Subtype.image_preimage_coe, inter_comm]
+
+/-- If `f` is injective and differentiable on a measurable set `s`,
+then the Radon-Nikodym derivative of the measure `t ↦ μ (f '' (t ∩ s))`
+is a.e. equal to `|(f' x).det|` on `s`. -/
+theorem rnDeriv_map_comap_domRestrict_ae_eq_abs_det_fderiv (hs : MeasurableSet s)
+    (hf' : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (hf : InjOn f s) :
+    ((μ.comap (s.domRestrict f)).map (↑)).rnDeriv μ =ᵐ[μ.restrict s]
+      fun x ↦ ENNReal.ofReal |(f' x).det| := by
+  rw [map_comap_domRestrict_eq_withDensity_abs_det_fderiv μ hs hf' hf, ← withDensity_indicator hs]
+  have := rnDeriv_withDensity₀ μ <| (aemeasurable_indicator_iff hs).2 <|
+    aemeasurable_ofReal_abs_det_fderivWithin μ hs hf'
+  filter_upwards [ae_restrict_of_ae this, ae_restrict_mem hs] with x hx hxs
+  rw [hx, indicator_of_mem hxs]
 
 /-! ### Change of variable formulas in integrals -/
 
