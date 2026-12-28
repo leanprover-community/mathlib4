@@ -186,7 +186,7 @@ theorem conj_LFunction_eq_inv {N : ℕ} [NeZero N]
   simpa using hEq hcs
 
 /-- The `gammaFactor` of a Dirichlet character does not vanish in `Re s > 0`. -/
-private lemma gammaFactor_ne_zero_of_re_pos {N : ℕ} [NeZero N]
+private lemma gammaFactor_ne_zero_of_re_pos {N : ℕ}
     (ψ : DirichletCharacter ℂ N) {s : ℂ} (hs : 0 < s.re) :
     ψ.gammaFactor s ≠ 0 := by
   intro h
