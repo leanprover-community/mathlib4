@@ -24,6 +24,10 @@ section
 
 variable [HasPushouts C] (T) (W₁ W₂ : MorphismProperty C)
 
+/-- Given a class of morphisms `W₁ : MorphismProperty C`, this is the class of
+natural transformations `f : X ⟶ Y` in `WidePushoutShape T ⥤ C` such that
+`f.app none` belongs to `W₁` and for any `t : T`, the obvious morphism
+`pushout (X.map (.init t)) (f.app none) ⟶ Y.right` also belongs to `W₁` -/
 def leftMorphismPropertyWidePushoutShape :
     MorphismProperty (WidePushoutShape T ⥤ C) :=
   fun _ _ f ↦ W₁ (f.app none) ∧ ∀ (t : T), W₁ (pushout.desc _ _ (f.naturality (.init t)))
