@@ -228,7 +228,7 @@ theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (ma
 
 @[simp]
 theorem ι_range_map_map (f : M →ₗ[R] N) :
-    (LinearMap.range (ι R M)).map (map f).toLinearMap = (LinearMap.range f).map (ι R N) := by
+    (ι R M).range.map (map f).toLinearMap = f.range.map (ι R N) := by
   simp only [← LinearMap.range_comp, map_comp_ι]
 
 theorem algebraMapInv_comp_map (f : M →ₗ[R] N) : algebraMapInv.comp (map f) = algebraMapInv := by
