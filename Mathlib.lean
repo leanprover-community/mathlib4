@@ -3014,7 +3014,6 @@ public import Mathlib.CategoryTheory.Join.Pseudofunctor
 public import Mathlib.CategoryTheory.Join.Sum
 public import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 public import Mathlib.CategoryTheory.LiftingProperties.Basic
-public import Mathlib.CategoryTheory.LiftingProperties.Discrete
 public import Mathlib.CategoryTheory.LiftingProperties.Limits
 public import Mathlib.CategoryTheory.LiftingProperties.Over
 public import Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction

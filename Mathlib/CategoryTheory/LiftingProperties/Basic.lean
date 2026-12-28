@@ -117,6 +117,14 @@ theorem iff_of_arrow_iso_left {A B A' B' X Y : C} {i : A ⟶ B} {i' : A' ⟶ B'}
   constructor <;> intro
   exacts [of_arrow_iso_left e p, of_arrow_iso_left e.symm p]
 
+lemma discrete {T : Type*} {F₁ F₂ G₁ G₂ : Discrete T ⥤ C} {i : F₁ ⟶ F₂} {p : G₁ ⟶ G₂}
+    (h : ∀ t, HasLiftingProperty (i.app (.mk t)) (p.app (.mk t))) :
+    HasLiftingProperty i p where
+  sq_hasLift {t b} sq := by
+    have sq' (j : T) : CommSq (t.app (.mk j)) (i.app (.mk j)) (p.app (.mk j)) (b.app (.mk j)) :=
+      sq.map ((evaluation (Discrete T) C).obj (.mk j))
+    exact ⟨⟨{ l := Discrete.natTrans (fun ⟨j⟩ ↦ (sq' j).lift) }⟩⟩
+
 end HasLiftingProperty
 
 @[to_dual]

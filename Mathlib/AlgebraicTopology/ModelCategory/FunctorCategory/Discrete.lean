@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Projective
-public import Mathlib.CategoryTheory.LiftingProperties.Discrete
 
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
