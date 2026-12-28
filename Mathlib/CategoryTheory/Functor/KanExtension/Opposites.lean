@@ -28,33 +28,25 @@ variable {C : Type u₁} {D : Type u₂} {H : Type u₃} [Category.{v₁} C] [Ca
 
 /-- The opposite of a left extension of `F` along `L` as a right extension of `F.op` along
 `L.op`. -/
-@[simps! left hom_app]
+@[implicit_reducible, simps! left hom_app]
 protected def LeftExtension.op (E : L.LeftExtension F) : L.op.RightExtension F.op :=
-  .mk E.right.op
-    { app X := (E.hom.app X.unop).op
-      naturality _ _ f := congr(Quiver.Hom.op $(E.hom.naturality f.unop)).symm }
+  .mk E.right.op (NatTrans.op E.hom)
 
 /-- The opposite of a right extension of `F` along `L` as a left extension of `F.op` along
 `L.op`. -/
-@[simps! right hom_app]
+@[implicit_reducible, simps! right hom_app]
 protected def RightExtension.op (E : L.RightExtension F) : L.op.LeftExtension F.op :=
-  .mk E.left.op
-    { app X := (E.hom.app X.unop).op
-      naturality _ _ f := congr(Quiver.Hom.op $(E.hom.naturality f.unop)).symm }
+  .mk E.left.op (NatTrans.op E.hom)
 
 /-- The left extension of `F` along `L` associated to a right extension of `F.op` along `L.op`. -/
-@[simps! right hom_app]
+@[implicit_reducible, simps! right hom_app]
 protected def RightExtension.unop (E : L.op.RightExtension F.op) : L.LeftExtension F :=
-  .mk E.left.unop
-    { app X := (E.hom.app (.op X)).unop
-      naturality _ _ f := congr(Quiver.Hom.unop $(E.hom.naturality f.op)).symm }
+  .mk E.left.unop (NatTrans.unop E.hom)
 
 /-- The right extension of `F` along `L` associated to a left extension of `F.op` along `L.op`. -/
-@[simps! left hom_app]
+@[implicit_reducible, simps! left hom_app]
 protected def LeftExtension.unop (E : L.op.LeftExtension F.op) : L.RightExtension F :=
-  .mk E.right.unop
-    { app X := (E.hom.app (.op X)).unop
-      naturality _ _ f := congr(Quiver.Hom.unop $(E.hom.naturality f.op)).symm }
+  .mk E.right.unop (NatTrans.unop E.hom)
 
 variable (L F) in
 /-- Left extensions of `F` along `L` are contravariantly equivalent to right extensions of `F.op`
@@ -63,25 +55,14 @@ along `L.op`. -/
 def LeftExtension.opEquivalence : (L.LeftExtension F)ᵒᵖ ≌ L.op.RightExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := CostructuredArrow.homMk (NatTrans.op f.unop.right) (by
-    ext X
-    exact congr($(StructuredArrow.w f.unop).app X.unop))
+    ext; simp [← dsimp% congr_app (StructuredArrow.w f.unop) _])
   inverse.obj E := .op E.unop
   inverse.map f := .op <| StructuredArrow.homMk (NatTrans.unop f.left) (by
-    ext X
-    exact congr(($(CostructuredArrow.w f).app (.op X)).unop))
-  unitIso := NatIso.ofComponents (fun E ↦
-    (StructuredArrow.isoMk (f := E.unop.op.unop) (f' := E.unop) E.unop.right.opUnopIso
-      (by ext; exact Category.comp_id _)).op) fun f ↦ Quiver.Hom.unop_inj (by
-      ext
-      exact (Category.id_comp _).trans (Category.comp_id _).symm)
-  counitIso := NatIso.ofComponents (fun E ↦
-    CostructuredArrow.isoMk (f := E.unop.op) (f' := E) E.left.unopOpIso
-      (by ext; exact Category.comp_id _)) fun f ↦ by
-      ext
-      exact (Category.id_comp _).trans (Category.comp_id _).symm
-  functor_unitIso_comp _ := by
-    ext
-    exact Category.comp_id _
+    ext; simp [← dsimp% congr_app (CostructuredArrow.w f) _])
+  unitIso := NatIso.ofComponents fun E ↦
+    (StructuredArrow.isoMk E.unop.right.opUnopIso).op
+  counitIso := NatIso.ofComponents fun E ↦
+    CostructuredArrow.isoMk E.left.unopOpIso
 
 variable (L F) in
 /-- Right extensions of `F` along `L` are contravariantly equivalent to left extensions of `F.op`
@@ -90,37 +71,26 @@ along `L.op`. -/
 def RightExtension.opEquivalence : (L.RightExtension F)ᵒᵖ ≌ L.op.LeftExtension F.op where
   functor.obj E := E.unop.op
   functor.map f := StructuredArrow.homMk (NatTrans.op f.unop.left) (by
-    ext X
-    exact congr($(CostructuredArrow.w f.unop).app X.unop))
+    ext; simp [← dsimp% congr_app (CostructuredArrow.w f.unop) _])
   inverse.obj E := .op E.unop
   inverse.map f := .op <| CostructuredArrow.homMk (NatTrans.unop f.right) (by
-    ext X
-    exact congr(($(StructuredArrow.w f).app (.op X)).unop))
-  unitIso := NatIso.ofComponents (fun E ↦
-    (CostructuredArrow.isoMk (f := E.unop.op.unop) (f' := E.unop) E.unop.left.opUnopIso
-      (by ext; exact Category.id_comp _)).op) fun f ↦ Quiver.Hom.unop_inj (by
-      ext
-      exact (Category.id_comp _).trans (Category.comp_id _).symm)
-  counitIso := NatIso.ofComponents (fun E ↦
-    StructuredArrow.isoMk (f := E.unop.op) (f' := E) E.right.unopOpIso
-      (by ext; exact Category.id_comp _)) fun f ↦ by
-      ext
-      exact (Category.id_comp _).trans (Category.comp_id _).symm
-  functor_unitIso_comp _ := by
-    ext
-    exact Category.comp_id _
+    ext; simp [← dsimp% congr_app (StructuredArrow.w f) _])
+  unitIso := NatIso.ofComponents fun E ↦
+    (CostructuredArrow.isoMk E.unop.left.opUnopIso).op
+  counitIso := NatIso.ofComponents fun E ↦
+    StructuredArrow.isoMk E.right.unopOpIso
 
 /-- The cone of `E.op` at `op Y` is the opposite of the cocone of `E` at `Y`. -/
 def LeftExtension.coneAtOpIso (E : L.LeftExtension F) (Y : D) :
     (E.op.coneAt (.op Y)).whisker (costructuredArrowOpEquivalence L Y).functor ≅
       (E.coconeAt Y).op :=
-  Cone.ext (Iso.refl _) fun _ ↦ (Category.id_comp _).symm
+  Cone.ext (Iso.refl _)
 
 /-- The cocone of `E.op` at `op Y` is the opposite of the cone of `E` at `Y`. -/
 def RightExtension.coconeAtOpIso (E : L.RightExtension F) (Y : D) :
     (E.op.coconeAt (.op Y)).whisker (structuredArrowOpEquivalence L Y).functor ≅
       (E.coneAt Y).op :=
-  Cocone.ext (Iso.refl _) fun _ ↦ Category.comp_id _
+  Cocone.ext (Iso.refl _)
 
 /-- A left extension `E` is universal if and only if `E.op` is. -/
 noncomputable def LeftExtension.isUniversalOpEquiv (E : L.LeftExtension F) :
