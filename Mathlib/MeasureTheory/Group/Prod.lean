@@ -88,6 +88,15 @@ theorem measurePreserving_prod_mul [IsMulLeftInvariant ν] :
   (MeasurePreserving.id μ).skew_product measurable_mul <|
     Filter.Eventually.of_forall <| map_mul_left_eq_self ν
 
+/-- The map `(x, y) ↦ (x, x⁻¹y)` is measure-preserving.
+This is the function `S⁻¹` in {cite "halmos1950measure"}[Halmos 1950], §59,
+where `S` is the map `(x, y) ↦ (x, xy)`. -/
+@[to_additive measurePreserving_prod_neg_add
+/-- The map `(x, y) ↦ (x, - x + y)` is measure-preserving. -/]
+theorem measurePreserving_prod_inv_mul [MeasurableInv G] [IsMulLeftInvariant ν] :
+    MeasurePreserving (fun z : G × G => (z.1, z.1⁻¹ * z.2)) (μ.prod ν) (μ.prod ν) :=
+  (measurePreserving_prod_mul μ ν).symm <| MeasurableEquiv.shearMulRight G
+
 /-- The map `(x, y) ↦ (y, yx)` sends the measure `μ × ν` to `ν × μ`.
 This is the map `SR` in {cite "halmos1950measure"}[Halmos 1950], §59.
 `S` is the map `(x, y) ↦ (x, xy)` and `R` is `Prod.swap`. -/
@@ -108,18 +117,7 @@ theorem measurable_measure_mul_right (hs : MeasurableSet s) :
   apply measurable_const.prodMk measurable_mul (MeasurableSet.univ.prod hs)
   infer_instance
 
-variable [MeasurableInv G]
-
-/-- The map `(x, y) ↦ (x, x⁻¹y)` is measure-preserving.
-This is the function `S⁻¹` in {cite "halmos1950measure"}[Halmos 1950], §59,
-where `S` is the map `(x, y) ↦ (x, xy)`. -/
-@[to_additive measurePreserving_prod_neg_add
-/-- The map `(x, y) ↦ (x, - x + y)` is measure-preserving. -/]
-theorem measurePreserving_prod_inv_mul [IsMulLeftInvariant ν] :
-    MeasurePreserving (fun z : G × G => (z.1, z.1⁻¹ * z.2)) (μ.prod ν) (μ.prod ν) :=
-  (measurePreserving_prod_mul μ ν).symm <| MeasurableEquiv.shearMulRight G
-
-variable [IsMulLeftInvariant μ]
+variable [MeasurableInv G] [IsMulLeftInvariant μ]
 
 /-- The map `(x, y) ↦ (y, y⁻¹x)` sends `μ × ν` to `ν × μ`.
 This is the function `S⁻¹R` in {cite "halmos1950measure"}[Halmos 1950], §59,
@@ -355,6 +353,13 @@ theorem measurePreserving_prod_mul_right [IsMulRightInvariant ν] :
   MeasurePreserving.skew_product (g := fun x y => y * x) (MeasurePreserving.id μ)
     (measurable_snd.mul measurable_fst) <| Filter.Eventually.of_forall <| map_mul_right_eq_self ν
 
+/-- The map `(x, y) ↦ (x, y / x)` is measure-preserving. -/
+@[to_additive measurePreserving_prod_sub
+/-- The map `(x, y) ↦ (x, y - x)` is measure-preserving. -/]
+theorem measurePreserving_prod_div [MeasurableInv G] [IsMulRightInvariant ν] :
+    MeasurePreserving (fun z : G × G => (z.1, z.2 / z.1)) (μ.prod ν) (μ.prod ν) :=
+  (measurePreserving_prod_mul_right μ ν).symm (MeasurableEquiv.shearDivRight G).symm
+
 /-- The map `(x, y) ↦ (y, xy)` sends the measure `μ × ν` to `ν × μ`. -/
 @[to_additive measurePreserving_prod_add_swap_right
 /-- The map `(x, y) ↦ (y, x + y)` sends the measure `μ × ν` to `ν × μ`. -/]
@@ -370,13 +375,6 @@ theorem measurePreserving_mul_prod [IsMulRightInvariant μ] :
   measurePreserving_swap.comp (measurePreserving_prod_mul_swap_right μ ν)
 
 variable [MeasurableInv G]
-
-/-- The map `(x, y) ↦ (x, y / x)` is measure-preserving. -/
-@[to_additive measurePreserving_prod_sub
-/-- The map `(x, y) ↦ (x, y - x)` is measure-preserving. -/]
-theorem measurePreserving_prod_div [IsMulRightInvariant ν] :
-    MeasurePreserving (fun z : G × G => (z.1, z.2 / z.1)) (μ.prod ν) (μ.prod ν) :=
-  (measurePreserving_prod_mul_right μ ν).symm (MeasurableEquiv.shearDivRight G).symm
 
 /-- The map `(x, y) ↦ (y, x / y)` sends `μ × ν` to `ν × μ`. -/
 @[to_additive measurePreserving_prod_sub_swap
@@ -412,6 +410,12 @@ theorem quasiMeasurePreserving_mul [IsMulLeftInvariant ν] :
     QuasiMeasurePreserving (fun p ↦ p.1 * p.2) (μ.prod ν) ν :=
   quasiMeasurePreserving_snd.comp (measurePreserving_prod_mul _ _).quasiMeasurePreserving
 
+/-- The map `(x, y) ↦ x⁻¹ * y` is quasi-measure-preserving. -/
+@[to_additive (attr := fun_prop) /-- The map `(x, y) ↦ -x + y` is quasi-measure-preserving. -/]
+theorem quasiMeasurePreserving_inv_mul [MeasurableInv G] [IsMulLeftInvariant ν] :
+    QuasiMeasurePreserving (fun p ↦ p.1⁻¹ * p.2) (μ.prod ν) ν :=
+  quasiMeasurePreserving_snd.comp (measurePreserving_prod_inv_mul _ _).quasiMeasurePreserving
+
 /-- The map `(x, y) ↦ y * x` is quasi-measure-preserving. -/
 @[to_additive (attr := fun_prop) /-- The map `(x, y) ↦ y + x` is quasi-measure-preserving. -/]
 theorem quasiMeasurePreserving_mul_swap [IsMulLeftInvariant μ] :
@@ -421,12 +425,6 @@ theorem quasiMeasurePreserving_mul_swap [IsMulLeftInvariant μ] :
 section MeasurableInv
 
 variable [MeasurableInv G]
-
-/-- The map `(x, y) ↦ x⁻¹ * y` is quasi-measure-preserving. -/
-@[to_additive (attr := fun_prop) /-- The map `(x, y) ↦ -x + y` is quasi-measure-preserving. -/]
-theorem quasiMeasurePreserving_inv_mul [IsMulLeftInvariant ν] :
-    QuasiMeasurePreserving (fun p ↦ p.1⁻¹ * p.2) (μ.prod ν) ν :=
-  quasiMeasurePreserving_snd.comp (measurePreserving_prod_inv_mul _ _).quasiMeasurePreserving
 
 /-- The map `(x, y) ↦ y⁻¹ * x` is quasi-measure-preserving. -/
 @[to_additive (attr := fun_prop) /-- The map `(x, y) ↦ -y + x` is quasi-measure-preserving. -/]
