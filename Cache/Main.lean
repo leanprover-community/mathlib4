@@ -196,9 +196,9 @@ def main (args : List String) : IO Unit := do
   -- Apply `--scope=` to the process-wide override read by `getRepoScope`.
   -- Accepts any git ref `git rev-parse` resolves (HEAD, branch, tag, SHA);
   -- falls through to the literal value if `git rev-parse` is unavailable
-  -- (e.g. invoked outside a git checkout with a bare SHA).
+  -- (e.g. invoked outside a git checkout with a bare SHA). `shared` is always the shared scope.
   if let some s := scopeStr? then
-    let resolved ← try resolveGitRef s catch _ => pure s
+    let resolved ← if s == sharedScope then pure s else try resolveGitRef s catch _ => pure s
     scopeOverride.set (some resolved)
 
   -- Apply `--cache-from` to the process-wide override read by `effectiveGetBases`.

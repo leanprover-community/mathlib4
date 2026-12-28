@@ -366,7 +366,7 @@ When set, it wins over `MATHLIB_CACHE_REPO_SCOPE`.
 initialize scopeOverride : IO.Ref (Option String) ← IO.mkRef none
 
 /--
-Whether `scope` is a well-formed per-commit scope: a nonempty run of hex
+Whether `scope` is a well-formed scope: `sharedScope`, or a nonempty run of hex
 digits, at most 64 of them (a commit SHA, abbreviated or full). The scope
 lands in URL paths and in file names — the fork namespace `f/{repo}/{scope}/`,
 the marker `m/{repo}/{scope}`, and the marker's local temp file — so anything
@@ -374,7 +374,7 @@ else (a path separator, `..`, an unresolved ref name) is a misconfiguration
 that must fail loudly rather than leak into a path.
 -/
 def isValidScope (scope : String) : Bool :=
-  !scope.isEmpty && scope.length ≤ 64 &&
+  scope == sharedScope || !scope.isEmpty && scope.length ≤ 64 &&
     scope.all fun c => c.isDigit || ('a' ≤ c && c ≤ 'f') || ('A' ≤ c && c ≤ 'F')
 
 /--
@@ -864,7 +864,10 @@ artifacts for the checked-out commit. Other locations do not inherit HEAD.
 
 With `--unsafe`, produce one forks location per discovered SHA, in the supplied
 order. Every other input base produces one unscoped location, including an
-endpoint override. The explicit `scope?` and `headScope?` are ignored. -/
+endpoint override. The explicit `scope?` and `headScope?` are ignored.
+
+In both modes, the locations of the `forks` container start with the shared
+scope of the repo. -/
 def readLocationsFrom (repo : String) (containerBases : List (Option Container × String))
     (scope? : Option String) (unsafeScopes : List String)
     (headScope? : Option String := none) : List Location :=
@@ -873,10 +876,9 @@ def readLocationsFrom (repo : String) (containerBases : List (Option Container �
       | some c => c.location base repo scope?
       -- The read endpoint is flat for every repo.
       | none => Location.ofEndpoint base "MATHLIB_CACHE_GET_URL" MATHLIBREPO none
-    if unsafeScopes.isEmpty then
-      [location (if c == some Container.forks then scope? <|> headScope? else scope?)]
-    else if c == some Container.forks then
-      unsafeScopes.map fun sha => location (some sha)
+    if c == some Container.forks then
+      let scopes := if unsafeScopes.isEmpty then [scope? <|> headScope?] else unsafeScopes.map some
+      (some sharedScope :: scopes).map location
     else
       [location none]
 
@@ -891,10 +893,8 @@ def readLocations (repo : String) (unsafeScopes : List String := []) :
     IO.CacheM (List Location) := do
   let containerBases ← effectiveGetBases repo
   let scope? ← getRepoScope
-  -- With no explicit scope, the forks round defaults to HEAD: `cache get` on a
-  -- checked-out commit retrieves what CI built for exactly that commit, fork
-  -- included. This adds no trust over an unscoped forks read — the namespace
-  -- can only hold artifacts built from the commit the reader already has.
+  -- With no explicit scope, the commit scope of the forks round is HEAD: it holds
+  -- only artifacts built from the commit the reader already has.
   let headScope? ← if scope?.isNone && unsafeScopes.isEmpty then
       try pure (some (← getGitCommitHash)) catch _ => pure none
     else pure none
