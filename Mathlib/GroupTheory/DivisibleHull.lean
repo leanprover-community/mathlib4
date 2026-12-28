@@ -13,9 +13,6 @@ public import Mathlib.RingTheory.Localization.FractionRing
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Divisible Hull of an abelian group
 
@@ -30,7 +27,7 @@ Furthermore, we show that
 * when `M` is a linearly ordered group, `DivisibleHull M` is an ordered `ℚ`-module, and
   `ArchimedeanClass` is preserved.
 
-Despite the name, this file doesn't implement a `DivisibleBy` instance on `DivisibleHull`. This
+Despite the name, this file doesn't implement an `IsDivisibleBy` instance on `DivisibleHull`. This
 should be implemented on `LocalizedModule` in a more general setting (TODO: implement this).
 This file mainly focuses on the specialization to `ℕ` and the linear order property introduced by
 it.
@@ -314,9 +311,9 @@ instance : IsOrderedCancelAddMonoid (DivisibleHull M) :=
     induction c with | mk mc sc
     simp_rw [mk_add_mk]
     rw [mk_lt_mk] at ⊢ h
-    simp_rw [PNat.mul_coe, mul_smul, smul_add, smul_smul]
+    simp_rw [PNat.val_mul, mul_smul, smul_add, smul_smul]
     have := add_lt_add_right (nsmul_lt_nsmul_right (sa * sa).ne_zero h) ((sa * sb * sc.val) • ma)
-    simp_rw [PNat.mul_coe, smul_smul] at this
+    simp_rw [PNat.val_mul, smul_smul] at this
     convert this using 3 <;> ring)
 
 set_option backward.isDefEq.respectTransparency false in
@@ -325,12 +322,12 @@ instance : IsStrictOrderedModule ℚ≥0 (DivisibleHull M) where
     induction b with | mk mb sb
     induction c with | mk mc sc
     simp_rw [mk_lt_mk] at h
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     simp_rw [mul_right_comm _ _ a.num, mul_smul _ _ mc, mul_smul _ _ mb]
     exact (nsmul_right_strictMono (by simpa using ha.ne.symm)).lt_iff_lt.mpr h
   smul_lt_smul_of_pos_right a ha b c h := by
     induction a with | mk m s
-    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.mul_coe, PNat.mk_coe]
+    simp_rw [nnqsmul_mk, mk_lt_mk, smul_smul, PNat.val_mul]
     refine smul_lt_smul_of_pos_right ?_ ?_
     · convert mul_lt_mul_of_pos_right (NNRat.lt_def.mp h) (show 0 < s.val by simp) using 1 <;> ring
     · rw [← mk_zero 1, mk_lt_mk] at ha

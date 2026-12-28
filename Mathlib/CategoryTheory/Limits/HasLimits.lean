@@ -229,14 +229,16 @@ theorem limit.lift_π {F : J ⥤ C} [HasLimit F] (c : Cone F) (j : J) :
     limit.lift F c ≫ limit.π F j = c.π.app j :=
   IsLimit.fac _ c j
 
-/-- Functoriality of limits.
+/--
+Functoriality of limits.
 
 Usually this morphism should be accessed through `lim.map`,
 but may be needed separately when you have specified limits for the source and target functors,
 but not necessarily for all functors of shape `J`.
 -/
 @[to_dual
-/-- Functoriality of colimits.
+/--
+Functoriality of colimits.
 
 Usually this morphism should be accessed through `colim.map`,
 but may be needed separately when you have specified colimits for the source and target functors,
@@ -673,7 +675,6 @@ lemma HasLimitsOfShape.of_small
     [HasLimitsOfSize.{v₁, u₁} C] (J : Type u₂) [Category.{v₂} J]
     [Small.{u₁} J] [LocallySmall.{v₁} J] :
     HasLimitsOfShape J C := by
-  have := HasLimitsOfSize.has_limits_of_shape (C := C) (ShrinkHoms (Shrink.{u₁} J))
   exact hasLimitsOfShape_of_equivalence
     ((ShrinkHoms.equivalence _).symm.trans (Shrink.equivalence _).symm)
 

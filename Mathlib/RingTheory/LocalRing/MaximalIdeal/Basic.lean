@@ -9,9 +9,6 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Maximal ideal of local rings
 
@@ -83,7 +80,7 @@ An element `x` of a commutative local semiring is not contained in the maximal i
 iff it is a unit.
 -/
 theorem notMem_maximalIdeal {x : R} : x ∉ maximalIdeal R ↔ IsUnit x := by
-  simp only [mem_maximalIdeal, mem_nonunits_iff, not_not]
+  simp
 
 theorem isField_iff_maximalIdeal_eq : IsField R ↔ maximalIdeal R = ⊥ :=
   not_iff_not.mp
