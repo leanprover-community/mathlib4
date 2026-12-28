@@ -100,7 +100,7 @@ theorem IntegrableOn.integrable (h : IntegrableOn f s μ) : Integrable f (μ.res
 
 variable [TopologicalSpace ε'] [ESeminormedAddMonoid ε']
 
-@[simp]
+@[simp, fun_prop]
 theorem integrableOn_empty : IntegrableOn f ∅ μ := by
   simp [IntegrableOn]
 
@@ -108,6 +108,7 @@ theorem integrableOn_empty : IntegrableOn f ∅ μ := by
 theorem integrableOn_univ : IntegrableOn f univ μ ↔ Integrable f μ := by
   rw [IntegrableOn, Measure.restrict_univ]
 
+@[fun_prop]
 theorem integrableOn_zero : IntegrableOn (fun _ => (0 : ε')) s μ :=
   integrable_zero _ _ _
 
@@ -265,17 +266,17 @@ theorem IntegrableOn.add_measure [PseudoMetrizableSpace ε]
     IntegrableOn f s (μ + ν) := by
   delta IntegrableOn; rw [Measure.restrict_add]; exact hμ.integrable.add_measure hν
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.add [ContinuousAdd ε'] {f g : α → ε'}
     (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ) : IntegrableOn (f + g) s μ :=
   Integrable.add hf hg
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.sub {f g : α → E}
     (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ) : IntegrableOn (f - g) s μ :=
   Integrable.sub hf hg
 
-@[to_fun]
+@[to_fun (attr := fun_prop)]
 theorem IntegrableOn.neg {f : α → E} (hf : IntegrableOn f s μ) : IntegrableOn (-f) s μ :=
   Integrable.neg hf
 
@@ -362,6 +363,7 @@ theorem Integrable.indicator₀ (h : Integrable f μ) (hs : NullMeasurableSet s 
     Integrable (s.indicator f) μ :=
   h.integrableOn.integrable_indicator₀ hs
 
+@[fun_prop]
 theorem IntegrableOn.indicator (h : IntegrableOn f s μ) (ht : MeasurableSet t) :
     IntegrableOn (indicator t f) s μ :=
   Integrable.indicator h ht
@@ -497,6 +499,7 @@ theorem IntegrableOn.iff_ofReal {f : α → ℝ} :
     IntegrableOn f s μ ↔ IntegrableOn (fun x ↦ (f x : 𝕜)) s μ :=
   Integrable.iff_ofReal
 
+@[fun_prop]
 theorem IntegrableOn.ofReal {f : α → ℝ} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ (f x : 𝕜)) s μ :=
   Integrable.ofReal hf
@@ -506,10 +509,12 @@ theorem IntegrableOn.re_im_iff {f : α → 𝕜} :
       IntegrableOn (fun x ↦ RCLike.im (f x)) s μ ↔ IntegrableOn f s μ :=
   Integrable.re_im_iff
 
+@[fun_prop]
 theorem IntegrableOn.re {f : α → 𝕜} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ RCLike.re (f x)) s μ :=
   Integrable.re hf
 
+@[fun_prop]
 theorem IntegrableOn.im {f : α → 𝕜} (hf : IntegrableOn f s μ) :
     IntegrableOn (fun x ↦ RCLike.im (f x)) s μ :=
   Integrable.im hf
