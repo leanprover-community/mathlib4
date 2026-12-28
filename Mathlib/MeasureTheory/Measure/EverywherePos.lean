@@ -265,7 +265,7 @@ lemma IsEverywherePos.IsGdelta_of_isMulLeftInvariant
   have C : μ (k \ (z * x⁻¹) • k) = 0 := by
     have : μ ((z * x⁻¹) • (((x * z⁻¹) • k) \ k)) = 0 := by rwa [measure_smul]
     rw [← this, smul_set_sdiff, smul_smul]
-    group
+    group_nf
     simp
   by_contra H
   have : k ∩ ((z * x⁻¹) • k)ᶜ ∈ 𝓝[k] z := by

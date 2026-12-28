@@ -194,7 +194,7 @@ theorem integral_of_hasLaw_binomial (hX : HasLaw X Bin(ℝ, n, p) P) : P[X] = p.
       rw [← Nat.add_one_mul_choose_eq n x, mul_comm]
     _ = p * (n + 1) * ∑ x ∈ Finset.range (n + 1), n.choose x * p.val ^ x * (1 - p) ^ (n - x) := by
       rw [mul_assoc, Finset.mul_sum (a := (n : ℝ) + 1)]
-      group
+      ac_rfl
     _ = p * (n + 1) := by grind [add_pow p.val (1 - p) n, one_pow]
 
 end ProbabilityTheory

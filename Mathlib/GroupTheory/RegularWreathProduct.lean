@@ -168,7 +168,7 @@ instance [Nonempty Q] [Nonempty Λ] : FaithfulSMul (D ≀ᵣ Q) (Λ × Q) where
     ext q
     · have hh := fun a => (h a (m₁.right⁻¹ * q)).1
       rw [← (h a b).2] at hh
-      group at hh
+      group_nf at hh
       exact FaithfulSMul.eq_of_smul_eq_smul hh
     · exact (h a b).2
 

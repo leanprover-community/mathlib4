@@ -6,7 +6,7 @@ Authors: Kevin Buzzard
 module
 
 public import Mathlib.Tactic.Group  -- shake: keep
--- tactic dependency: `addCommutatorElement_def`, `_zsmul_trick` lemmas
+-- tactic dependency: `addCommutatorElement_def`, `tsub_self`, `ring_nf`
 
 /-!
 # `add_group` tactic
@@ -53,6 +53,29 @@ public meta section
 namespace Mathlib.Tactic.AddGroup
 
 open Lean Meta Parser Tactic
+
+-- The next five lemmas are intended for use only by the `add_group` tactic, and are prefixed with
+-- `_` for the same reason as the six after them. They combine a `zsmul` of an element `b` with an
+-- adjacent copy of `b`, or with an adjacent `zsmul` of `b`.
+theorem _zsmul_trick {G : Type*} [AddGroup G] (a b : G) (n m : ℤ) :
+    a + n • b + m • b = a + (n + m) • b := by
+  rw [add_assoc, ← add_zsmul]
+
+theorem _zsmul_trick_one {G : Type*} [AddGroup G] (a b : G) (m : ℤ) :
+    a + b + m • b = a + (m + 1) • b := by
+  rw [add_assoc, add_zsmul_self]
+
+theorem _zsmul_trick_one' {G : Type*} [AddGroup G] (a b : G) (n : ℤ) :
+    a + n • b + b = a + (n + 1) • b := by
+  rw [add_assoc, add_self_zsmul]
+
+theorem _add_self_trick {G : Type*} [AddGroup G] (b : G) :
+    b + b = (2 : ℤ) • b :=
+  (two_zsmul b).symm
+
+theorem _add_add_self_trick {G : Type*} [AddGroup G] (a b : G) :
+    a + b + b = a + (2 : ℤ) • b := by
+  rw [add_assoc, _add_self_trick]
 
 -- The next six lemmas are not general purpose lemmas; they are intended for use only by
 -- the `add_group` tactic, and so are prefixed with `_` to keep them out of autocomplete.
@@ -120,11 +143,8 @@ macro_rules
               zsmul_zero, zero_zsmul, one_zsmul, neg_one_zsmul,
               ← add_assoc,
               ← add_zsmul, ← add_one_zsmul, ← one_add_zsmul,
-              Mathlib.Tactic.Group._zsmul_trick,
-              Mathlib.Tactic.Group._zsmul_trick_one,
-              Mathlib.Tactic.Group._zsmul_trick_one',
-              Mathlib.Tactic.Group._add_self_trick,
-              Mathlib.Tactic.Group._add_add_self_trick,
+              _zsmul_trick, _zsmul_trick_one, _zsmul_trick_one',
+              _add_self_trick, _add_add_self_trick,
               _zsmul_neg_trick, _neg_zsmul_trick, _neg_neg_trick,
               _add_zsmul_neg_trick, _add_neg_zsmul_trick, _add_neg_neg_trick,
               add_neg_cancel_right, neg_add_cancel_right,

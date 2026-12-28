@@ -190,7 +190,7 @@ theorem refl (s : S.Splitting) : S.IsConj s s :=
 @[to_additive /-- `N`-conjugacy is symmetric. -/]
 theorem symm {s₁ s₂ : S.Splitting} (h : S.IsConj s₁ s₂) : S.IsConj s₂ s₁ := by
   obtain ⟨n, hn⟩ := h
-  exact ⟨n⁻¹, by simp only [hn, map_inv]; group⟩
+  exact ⟨n⁻¹, by simp only [hn, map_inv]; group_nf⟩
 
 /-- `N`-conjugacy is transitive. -/
 @[to_additive /-- `N`-conjugacy is transitive. -/]
@@ -198,7 +198,7 @@ theorem trans {s₁ s₂ s₃ : S.Splitting} (h₁ : S.IsConj s₁ s₂) (h₂ :
     S.IsConj s₁ s₃ := by
   obtain ⟨n₁, hn₁⟩ := h₁
   obtain ⟨n₂, hn₂⟩ := h₂
-  exact ⟨n₁ * n₂, by simp only [hn₁, hn₂, map_mul]; group⟩
+  exact ⟨n₁ * n₂, by simp only [hn₁, hn₂, map_mul]; group_nf⟩
 
 /-- The setoid of splittings with `N`-conjugacy -/
 @[to_additive /-- The setoid of splittings with `N`-conjugacy -/]

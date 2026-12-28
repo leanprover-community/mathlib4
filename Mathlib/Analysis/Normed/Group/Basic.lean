@@ -191,7 +191,7 @@ theorem norm_le_norm_add_norm_div' (u v : E) : ‖u‖ ≤ ‖v‖ + ‖u / v‖
 theorem norm_le_norm_add_norm_inv_mul (u v : E) : ‖u‖ ≤ ‖v‖ + ‖u⁻¹ * v‖ := by
   rw [add_comm, ← norm_inv' v, ← norm_inv' u]
   refine (norm_mul_le' _ _).trans_eq' ?_
-  group
+  group_nf
 
 @[to_additive]
 theorem norm_le_norm_add_norm_div (u v : E) : ‖v‖ ≤ ‖u‖ + ‖u / v‖ := by

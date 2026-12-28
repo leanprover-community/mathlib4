@@ -7769,6 +7769,9 @@ public import Mathlib.Tactic.GRewrite.Elab
 public import Mathlib.Tactic.Generalize
 public import Mathlib.Tactic.GrindAttrs
 public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Group.Basic
+public import Mathlib.Tactic.Group.Common
+public import Mathlib.Tactic.Group.GroupNF
 public import Mathlib.Tactic.GuardGoalNums
 public import Mathlib.Tactic.GuardHypNums
 public import Mathlib.Tactic.Have
