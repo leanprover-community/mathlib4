@@ -44,6 +44,7 @@ section Clique
 variable {s t : Set α}
 
 to_compl_for Adj := self.Adjᶜ
+to_compl_for SimpleGraph.symm := self.symm.compl
 to_compl_name_hint IsClique IsIndepSet
 to_compl_name_hint IsNClique IsNIndepSet
 to_compl_name_hint CliqueFree IndepSetFree
@@ -70,6 +71,7 @@ theorem isClique_iff : G.IsClique s ↔ s.Pairwise G.Adj :=
 theorem isIndepSet_iff_pairwise_not : G.IsIndepSet s ↔ s.Pairwise (¬G.Adj · ·) :=
   .rfl
 
+@[to_compl]
 lemma not_isClique_iff : ¬ G.IsClique s ↔ ∃ (v w : s), v ≠ w ∧ ¬ G.Adj v w := by
   aesop (add simp [isClique_iff, Set.Pairwise])
 
@@ -85,6 +87,7 @@ theorem induce_eq_top : G.induce s = ⊤ ↔ G.IsClique s := by
 theorem IsClique.top_isIndContained {s : Set α} (h : G.IsClique s) : completeGraph s ⊴ G :=
   induce_eq_top.mpr h ▸ Embedding.induce s |>.isIndContained
 
+@[to_compl]
 theorem isClique_iff_isChain_adj : G.IsClique s ↔ IsChain G.Adj s := by
   simp [IsChain, G.symm.iff]
 
@@ -104,23 +107,22 @@ lemma isClique_singleton (a : α) : G.IsClique {a} := by simp
 theorem IsClique.of_subsingleton {G : SimpleGraph α} (hs : s.Subsingleton) : G.IsClique s :=
   hs.pairwise G.Adj
 
+@[to_compl]
 lemma isClique_pair : G.IsClique {a, b} ↔ a ≠ b → G.Adj a b :=
-  have := G.symm
   Set.pairwise_pair_of_symm
 
-@[simp]
+@[to_compl (attr := simp)]
 lemma isClique_insert : G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, a ≠ b → G.Adj a b :=
-  have := G.symm
   Set.pairwise_insert_of_symm
 
+@[to_compl]
 lemma isClique_insert_of_notMem (ha : a ∉ s) :
     G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, G.Adj a b :=
-  have := G.symm
   Set.pairwise_insert_of_symm_of_notMem ha
 
+@[to_compl]
 lemma IsClique.insert (hs : G.IsClique s) (h : ∀ b ∈ s, a ≠ b → G.Adj a b) :
     G.IsClique (insert a s) :=
-  have := G.symm
   hs.insert_of_symm h
 
 @[gcongr]
