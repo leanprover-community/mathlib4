@@ -12,8 +12,6 @@ import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Maximal ergodic theorem.
 
@@ -86,8 +84,8 @@ lemma birkhoffMax_apply_mono [AddCommMonoid M] [SemilatticeSup M] (h : m ≤ n) 
     birkhoffMax f g m x ≤ birkhoffMax f g n x :=
   (birkhoffMax ..).mono h _
 
-lemma birkhoffMax_nonneg [AddCommMonoid M] [SemilatticeSup M] : 0 ≤ birkhoffMax f g n x :=
-  (birkhoffMax ..).mono n.zero_le x
+lemma birkhoffMax_nonneg [AddCommMonoid M] [SemilatticeSup M] : 0 ≤ birkhoffMax f g n x := by
+  simpa [birkhoffMax] using birkhoffMax_apply_mono (f := f) (g := g) (x := x) n.zero_le
 
 variable [AddCommGroup M]
 

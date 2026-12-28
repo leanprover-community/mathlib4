@@ -12,8 +12,6 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.SuccPred.Int
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Simproc for intervals of natural numbers
 -/
@@ -42,7 +40,8 @@ private lemma Ioc_eq_of_Icc_succ_eq (hs : Icc (m + 1) n = s) : Ioc m n = s := by
 private lemma Ioo_eq_of_Icc_succ_pred_eq (hs : Icc (m + 1) (n - 1) = s) : Ioo m n = s := by
   rw [← hs, ← Icc_add_one_sub_one_eq_Ioo]
 
-private lemma Iic_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iic n = s := hs
+private lemma Iic_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iic n = s := by
+  rw [← hs, ← bot_eq_zero, Iic_eq_Icc]
 
 private lemma Iio_succ_eq_of_Icc_zero_eq (hs : Icc 0 n = s) : Iio (n + 1) = s := by
   rw [Iio_eq_Ico, Ico_add_one_right_eq_Icc, bot_eq_zero, hs]

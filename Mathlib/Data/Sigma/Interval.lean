@@ -8,8 +8,6 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sigma
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Finite intervals in a sigma type
 
@@ -61,16 +59,16 @@ section
 variable (a b : Σ i, α i)
 
 theorem card_Icc : #(Icc a b) = if h : a.1 = b.1 then #(Icc (h.rec a.2) b.2) else 0 :=
-  card_sigmaLift (fun _ => Icc) _ _
+  (congrArg _ (Icc_def ..)).trans <| card_sigmaLift (fun _ => Icc) _ _
 
 theorem card_Ico : #(Ico a b) = if h : a.1 = b.1 then #(Ico (h.rec a.2) b.2) else 0 :=
-  card_sigmaLift (fun _ => Ico) _ _
+  (congrArg _ (Ico_def ..)).trans <| card_sigmaLift (fun _ => Ico) _ _
 
 theorem card_Ioc : #(Ioc a b) = if h : a.1 = b.1 then #(Ioc (h.rec a.2) b.2) else 0 :=
-  card_sigmaLift (fun _ => Ioc) _ _
+  (congrArg _ (Ioc_def ..)).trans <| card_sigmaLift (fun _ => Ioc) _ _
 
 theorem card_Ioo : #(Ioo a b) = if h : a.1 = b.1 then #(Ioo (h.rec a.2) b.2) else 0 :=
-  card_sigmaLift (fun _ => Ioo) _ _
+  (congrArg _ (Ioo_def ..)).trans <| card_sigmaLift (fun _ => Ioo) _ _
 
 end
 
@@ -78,19 +76,19 @@ variable (i : ι) (a b : α i)
 
 @[simp]
 theorem Icc_mk_mk : Icc (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Icc a b).map (Embedding.sigmaMk i) :=
-  dite_eq_left rfl
+  (Icc_def ..).trans <| dite_eq_left rfl
 
 @[simp]
 theorem Ico_mk_mk : Ico (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ico a b).map (Embedding.sigmaMk i) :=
-  dite_eq_left rfl
+  (Ico_def ..).trans <| dite_eq_left rfl
 
 @[simp]
 theorem Ioc_mk_mk : Ioc (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ioc a b).map (Embedding.sigmaMk i) :=
-  dite_eq_left rfl
+  (Ioc_def ..).trans <| dite_eq_left rfl
 
 @[simp]
 theorem Ioo_mk_mk : Ioo (⟨i, a⟩ : Sigma α) ⟨i, b⟩ = (Ioo a b).map (Embedding.sigmaMk i) :=
-  dite_eq_left rfl
+  (Ioo_def ..).trans <| dite_eq_left rfl
 
 end LocallyFiniteOrder
 
@@ -111,8 +109,8 @@ instance instLocallyFiniteOrderBot : LocallyFiniteOrderBot (Σ i, α i) where
 
 variable (i : ι) (a : α i)
 
-@[simp] theorem Iic_mk : Iic (⟨i, a⟩ : Sigma α) = (Iic a).map (Embedding.sigmaMk i) := (rfl)
-@[simp] theorem Iio_mk : Iio (⟨i, a⟩ : Sigma α) = (Iio a).map (Embedding.sigmaMk i) := (rfl)
+@[simp] theorem Iic_mk : Iic (⟨i, a⟩ : Sigma α) = (Iic a).map (Embedding.sigmaMk i) := Iic_def ..
+@[simp] theorem Iio_mk : Iio (⟨i, a⟩ : Sigma α) = (Iio a).map (Embedding.sigmaMk i) := Iio_def ..
 
 end LocallyFiniteOrderBot
 
@@ -133,8 +131,8 @@ instance instLocallyFiniteOrderTop : LocallyFiniteOrderTop (Σ i, α i) where
 
 variable (i : ι) (a : α i)
 
-@[simp] theorem Ici_mk : Ici (⟨i, a⟩ : Sigma α) = (Ici a).map (Embedding.sigmaMk i) := (rfl)
-@[simp] theorem Ioi_mk : Ioi (⟨i, a⟩ : Sigma α) = (Ioi a).map (Embedding.sigmaMk i) := (rfl)
+@[simp] theorem Ici_mk : Ici (⟨i, a⟩ : Sigma α) = (Ici a).map (Embedding.sigmaMk i) := Ici_def ..
+@[simp] theorem Ioi_mk : Ioi (⟨i, a⟩ : Sigma α) = (Ioi a).map (Embedding.sigmaMk i) := Ioi_def ..
 
 end LocallyFiniteOrderTop
 

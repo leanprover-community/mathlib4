@@ -11,8 +11,6 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 
 import Mathlib.MeasureTheory.Function.Floor
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Abel's summation formula
 
@@ -253,7 +251,7 @@ theorem sum_mul_eq_sub_integral_mul₁ (hc : c 0 = 0) (hc1 : c 1 = 0) (b : ℝ)
   -- Apply Abel summation to the remainder
   nth_rewrite 3 [show 2 = ⌊(2 : ℝ)⌋₊ by simp]
   rw [sum_mul_eq_sub_sub_integral_mul c zero_le_two hb hf_diff hf_int]
-  simp [show Icc 0 2 = {0, 1, 2} by rfl, hc, hc1]
+  simp [show Icc 0 2 = {0, 1, 2} by grind, hc, hc1]
   grind
 
 end specialversions

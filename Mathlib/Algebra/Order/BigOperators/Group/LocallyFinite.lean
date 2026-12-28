@@ -10,8 +10,6 @@ public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SuccPred.Nat
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Big operators indexed by intervals
 
@@ -166,7 +164,8 @@ lemma prod_eq_prod_range_sdiff
     prod_disjiUnion, Nat.bot_eq_zero, ← Nat.range_succ_eq_Icc_zero, prod_range_succ', mul_comm]
   congrm (∏ x ∈ ?_, g x) * ∏ k ∈ range n, ∏ x ∈ s (k + 1) \ ?_, g x
   · simp
-  · change (Iic k).sup (s ∘ id) = s k
-    rw [← apply_sup_eq_sup_comp_of_nonempty hs nonempty_Iic, sup_Iic]
+  · change (Iio (k + 1)).sup (s ∘ id) = s k
+    rw [show Iio (k + 1) = Iic k by grind,
+      ← apply_sup_eq_sup_comp_of_nonempty hs nonempty_Iic, sup_Iic]
 
 end Finset

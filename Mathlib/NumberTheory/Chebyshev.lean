@@ -15,8 +15,6 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Log.InvLog
 import Mathlib.Data.Nat.Prime.Int
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Chebyshev functions
 
@@ -349,7 +347,8 @@ theorem two_pow_le_lcmUpto {n : ℕ} (hn : 7 ≤ n) : 2 ^ n ≤ lcmUpto n := by
   have p2 (k) : 2 ^ (2 * k) = 4 ^ k := by simp [pow_mul]
   obtain ⟨k, rfl | rfl⟩ := n.even_or_odd'
   · obtain rfl | gk : k = 4 ∨ 4 ≤ k - 1 := by lia
-    · decide
+    · rw [lcmUpto, Nat.Icc_eq_range']
+      decide
     · nth_grw 1 [p2, ← k.sub_one_add_one (by lia), pow_succ', gk, mul_four_pow_le_lcmUpto (by lia)]
       exact le_of_dvd (lcmUpto_pos _) (lcmUpto_dvd_lcmUpto (by lia))
   · grw [pow_succ', p2, ← mul_four_pow_le_lcmUpto (by lia)]
@@ -420,7 +419,7 @@ theorem psi_eq_sum_theta {x : ℝ} (hx : 0 ≤ x) :
 
 theorem psi_eq_theta_add_sum_theta' {x : ℝ} (hx : 2 ≤ x) {N : ℕ} (hN : ⌊log x / log 2⌋₊ ≤ N) :
     ψ x = θ x + ∑ n ∈ Icc 2 N, θ (x ^ ((1 : ℝ) / n)) := by
-  rw [psi_eq_sum_theta' (by linarith) hN, ← add_sum_Ioc_eq_sum_Icc]
+  rw [psi_eq_sum_theta' (by linarith) hN, ← add_sum_Ioc_eq_sum_Icc, ← Icc_add_one_left_eq_Ioc]
   · congr
     simp
   · apply le_trans _ hN
@@ -686,7 +685,8 @@ open Asymptotics Filter MeasureTheory
 /-- Integrability for the integral in `Chebyshev.primeCounting_eq_theta_div_log_add_integral`. -/
 theorem integrableOn_theta_div_id_mul_log_sq (x : ℝ) :
     IntegrableOn (fun t ↦ θ t / (t * log t ^ 2)) (Set.Icc 2 x) volume := by
-  conv => arg 1; ext; rw [theta, div_eq_mul_one_div, mul_comm, sum_filter]
+  conv => arg 1; ext; rw [theta, div_eq_mul_one_div, mul_comm, sum_filter,
+    ← Icc_add_one_left_eq_Ioc]
   refine integrableOn_mul_sum_Icc _ (by simp) <| ContinuousOn.integrableOn_Icc fun x hx ↦
     ContinuousAt.continuousWithinAt ?_
   have : x ≠ 0 := by linarith [hx.1]

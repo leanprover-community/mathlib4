@@ -304,6 +304,15 @@ finset. -/
 def Ioo (a b : α) : Finset α :=
   LocallyFiniteOrder.finsetIoo a b
 
+@[to_dual self]
+theorem Icc_def (a b : α) : Icc a b = LocallyFiniteOrder.finsetIcc a b := (rfl)
+
+@[to_dual (reorder := a b)]
+theorem Ico_def (a b : α) : Ico a b = LocallyFiniteOrder.finsetIco a b := (rfl)
+
+@[to_dual self]
+theorem Ioo_def (a b : α) : Ioo a b = LocallyFiniteOrder.finsetIoo a b := (rfl)
+
 @[simp, grind =]
 theorem mem_Icc : x ∈ Icc a b ↔ a ≤ x ∧ x ≤ b :=
   LocallyFiniteOrder.finset_mem_Icc a b x
@@ -369,6 +378,12 @@ def Ici (a : α) : Finset α :=
 /-- The finset `(-∞, b)` of elements `x` such that `x < b`. Basically `Set.Iio b` as a finset. -/]
 def Ioi (a : α) : Finset α :=
   LocallyFiniteOrderTop.finsetIoi a
+
+@[to_dual]
+theorem Ici_def (a : α) : Ici a = LocallyFiniteOrderTop.finsetIci a := (rfl)
+
+@[to_dual]
+theorem Ioi_def (a : α) : Ioi a = LocallyFiniteOrderTop.finsetIoi a := (rfl)
 
 @[to_dual (attr := simp, grind =)]
 theorem mem_Ici : x ∈ Ici a ↔ a ≤ x :=

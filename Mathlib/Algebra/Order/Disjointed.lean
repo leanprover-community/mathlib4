@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Order.SuccPred.PartialSups
 public import Mathlib.Order.Disjointed
 public import Mathlib.Order.SuccPred.Nat
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # `Disjointed` for functions on a `SuccAddOrder`
 
@@ -67,7 +65,6 @@ it's enough to construct / define it for `f n` and to able to extend through dif
 
 Note that this version allows an arbitrary `Sort*`, but requires the domain to be `Nat`, while
 the root-level `disjointedRec` allows more general domains but requires `p` to be `Prop`-valued. -/
-@[no_expose]
 def Nat.disjointedRec {f : ℕ → α} {p : α → Sort*} (hdiff : ∀ ⦃t i⦄, p t → p (t \ f i)) :
     ∀ ⦃n⦄, p (f n) → p (disjointed f n)
   | 0 => fun h₀ ↦ disjointed_zero f ▸ h₀
@@ -75,14 +72,14 @@ def Nat.disjointedRec {f : ℕ → α} {p : α → Sort*} (hdiff : ∀ ⦃t i⦄
     suffices H : ∀ k, p (f (n + 1) \ partialSups f k) from disjointed_add_one f n ▸ H n
     intro k
     induction k with
-    | zero => exact hdiff h
+    | zero => simpa only [partialSups_zero] using hdiff h
     | succ k ih => simpa only [partialSups_add_one, ← sdiff_sdiff_left] using hdiff ih
 
 @[simp]
 theorem disjointedRec_zero {f : ℕ → α} {p : α → Sort*}
     (hdiff : ∀ ⦃t i⦄, p t → p (t \ f i)) (h₀ : p (f 0)) :
     Nat.disjointedRec hdiff h₀ = (disjointed_zero f ▸ h₀) :=
-  (rfl)
+  rfl
 
 -- TODO: Find a useful statement of `disjointedRec_succ`.
 

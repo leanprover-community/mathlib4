@@ -9,8 +9,6 @@ public import Mathlib.Order.Cover
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Preorder.Finite
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Intervals as finsets
 
@@ -181,8 +179,8 @@ theorem Icc_subset_Ico_iff (h₁ : a₁ ≤ b₁) : Icc a₁ b₁ ⊆ Ico a₂ b
   rw [← coe_subset, coe_Icc, coe_Ico, Set.Icc_subset_Ico_iff h₁]
 
 @[to_dual none]
-theorem Icc_subset_Ioc_iff (h₁ : a₁ ≤ b₁) : Icc a₁ b₁ ⊆ Ioc a₂ b₂ ↔ a₂ < a₁ ∧ b₁ ≤ b₂ :=
-  (Icc_subset_Ico_iff h₁.dual).trans and_comm
+theorem Icc_subset_Ioc_iff (h₁ : a₁ ≤ b₁) : Icc a₁ b₁ ⊆ Ioc a₂ b₂ ↔ a₂ < a₁ ∧ b₁ ≤ b₂ := by
+  rw [← coe_subset, coe_Icc, coe_Ioc, Set.Icc_subset_Ioc_iff h₁]
 
 --TODO: `Ico_subset_Ioo_iff`, `Ioc_subset_Ioo_iff`
 
@@ -426,10 +424,10 @@ section LocallyFiniteOrder
 variable [LocallyFiniteOrder α]
 
 @[to_dual (attr := simp)]
-theorem Icc_bot [OrderBot α] : Icc (⊥ : α) a = Iic a := (rfl)
+theorem Icc_bot [OrderBot α] : Icc (⊥ : α) a = Iic a := (Iic_eq_Icc a).symm
 
 @[to_dual (attr := simp)]
-theorem Ico_bot [OrderBot α] : Ico (⊥ : α) a = Iio a := (rfl)
+theorem Ico_bot [OrderBot α] : Ico (⊥ : α) a = Iio a := (Iio_eq_Ico a).symm
 
 theorem Icc_bot_top [BoundedOrder α] [Fintype α] : Icc (⊥ : α) (⊤ : α) = univ := by
   rw [Icc_bot, Iic_top]

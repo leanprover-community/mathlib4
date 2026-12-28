@@ -12,8 +12,6 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.NormNum.Prime
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Factorisation properties of natural numbers
 

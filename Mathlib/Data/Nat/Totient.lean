@@ -174,9 +174,9 @@ theorem sum_totient (n : ℕ) : n.divisors.sum φ = n := by
   exact sum_congr rfl fun x hx => totient_div_of_dvd (dvd_of_mem_divisors hx)
 
 theorem sum_totient' (n : ℕ) : ∑ m ∈ range n.succ with m ∣ n, φ m = n := by
-  convert sum_totient _ using 1
-  simp only [Nat.divisors, sum_filter, range_eq_Ico]
-  rw [sum_eq_sum_Ico_succ_bot] <;> simp
+  obtain rfl | hn := eq_or_ne n 0
+  · simp
+  · rw [filter_dvd_eq_divisors hn, sum_totient]
 
 /-- When `p` is prime, then the totient of `p ^ (n + 1)` is `p ^ n * (p - 1)` -/
 theorem totient_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) : φ (p ^ (n + 1)) = p ^ n * (p - 1) :=

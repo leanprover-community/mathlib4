@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
 import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.RingTheory.Fintype
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Third Cyclotomic Field
 
@@ -77,12 +75,11 @@ theorem Units.mem [NumberField K] [IsCyclotomicExtension {3} ℚ K] :
     simp
   obtain ⟨r, hr3, hru⟩ := hζ.exists_pow_or_neg_mul_pow_of_isOfFinOrder (by decide)
     (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hnpos, hn⟩)
-  replace hr : r ∈ Finset.Ico 0 3 := Finset.mem_Ico.2 ⟨by simp, hr3⟩
   replace hru : ↑u = η ^ r ∨ ↑u = -η ^ r := by
     rcases hru with h | h
     · left; ext; exact h
     · right; ext; exact h
-  fin_cases hr <;> rcases hru with h | h <;> simp [h]
+  interval_cases r <;> rcases hru with h | h <;> simp [h]
 
 set_option backward.isDefEq.respectTransparency.types false in
 /-- We have that `λ ^ 2 = -3 * η`. -/

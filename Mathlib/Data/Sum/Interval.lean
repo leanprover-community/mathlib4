@@ -8,8 +8,6 @@ module
 public import Mathlib.Order.Interval.Finset.Defs
 public import Mathlib.Order.Sum.Order
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Finite intervals in a disjoint union
 
@@ -227,60 +225,58 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (α ⊕ β) where
 variable (a₁ a₂ : α) (b₁ b₂ : β)
 
 theorem Icc_inl_inl : Icc (inl a₁ : α ⊕ β) (inl a₂) = (Icc a₁ a₂).map Embedding.inl :=
-  (rfl)
+  Icc_def ..
 
 theorem Ico_inl_inl : Ico (inl a₁ : α ⊕ β) (inl a₂) = (Ico a₁ a₂).map Embedding.inl :=
-  (rfl)
+  Ico_def ..
 
 theorem Ioc_inl_inl : Ioc (inl a₁ : α ⊕ β) (inl a₂) = (Ioc a₁ a₂).map Embedding.inl :=
-  (rfl)
+  Ioc_def ..
 
 theorem Ioo_inl_inl : Ioo (inl a₁ : α ⊕ β) (inl a₂) = (Ioo a₁ a₂).map Embedding.inl :=
-  (rfl)
+  Ioo_def ..
 
 @[simp]
 theorem Icc_inl_inr : Icc (inl a₁) (inr b₂) = ∅ :=
-  (rfl)
+  Icc_def ..
 
 @[simp]
 theorem Ico_inl_inr : Ico (inl a₁) (inr b₂) = ∅ :=
-  (rfl)
+  Ico_def ..
 
 @[simp]
 theorem Ioc_inl_inr : Ioc (inl a₁) (inr b₂) = ∅ :=
-  (rfl)
+  Ioc_def ..
 
-@[simp]
 theorem Ioo_inl_inr : Ioo (inl a₁) (inr b₂) = ∅ :=
-  (rfl)
+  Ioo_def ..
 
 @[simp]
 theorem Icc_inr_inl : Icc (inr b₁) (inl a₂) = ∅ :=
-  (rfl)
+  Icc_def ..
 
 @[simp]
 theorem Ico_inr_inl : Ico (inr b₁) (inl a₂) = ∅ :=
-  (rfl)
+  Ico_def ..
 
 @[simp]
 theorem Ioc_inr_inl : Ioc (inr b₁) (inl a₂) = ∅ :=
-  (rfl)
+  Ioc_def ..
 
-@[simp]
 theorem Ioo_inr_inl : Ioo (inr b₁) (inl a₂) = ∅ :=
-  (rfl)
+  Ioo_def ..
 
 theorem Icc_inr_inr : Icc (inr b₁ : α ⊕ β) (inr b₂) = (Icc b₁ b₂).map Embedding.inr :=
-  (rfl)
+  Icc_def ..
 
 theorem Ico_inr_inr : Ico (inr b₁ : α ⊕ β) (inr b₂) = (Ico b₁ b₂).map Embedding.inr :=
-  (rfl)
+  Ico_def ..
 
 theorem Ioc_inr_inr : Ioc (inr b₁ : α ⊕ β) (inr b₂) = (Ioc b₁ b₂).map Embedding.inr :=
-  (rfl)
+  Ioc_def ..
 
 theorem Ioo_inr_inr : Ioo (inr b₁ : α ⊕ β) (inr b₂) = (Ioo b₁ b₂).map Embedding.inr :=
-  (rfl)
+  Ioo_def ..
 
 end LocallyFiniteOrder
 
@@ -295,10 +291,10 @@ instance : LocallyFiniteOrderBot (α ⊕ β) where
 
 variable (a : α) (b : β)
 
-theorem Iic_inl : Iic (inl a : α ⊕ β) = (Iic a).map Embedding.inl := (rfl)
-theorem Iic_inr : Iic (inr b : α ⊕ β) = (Iic b).map Embedding.inr := (rfl)
-theorem Iio_inl : Iio (inl a : α ⊕ β) = (Iio a).map Embedding.inl := (rfl)
-theorem Iio_inr : Iio (inr b : α ⊕ β) = (Iio b).map Embedding.inr := (rfl)
+theorem Iic_inl : Iic (inl a : α ⊕ β) = (Iic a).map Embedding.inl := Iic_def ..
+theorem Iic_inr : Iic (inr b : α ⊕ β) = (Iic b).map Embedding.inr := Iic_def ..
+theorem Iio_inl : Iio (inl a : α ⊕ β) = (Iio a).map Embedding.inl := Iio_def ..
+theorem Iio_inr : Iio (inr b : α ⊕ β) = (Iio b).map Embedding.inr := Iio_def ..
 
 end LocallyFiniteOrderBot
 
@@ -313,10 +309,10 @@ instance : LocallyFiniteOrderTop (α ⊕ β) where
 
 variable (a : α) (b : β)
 
-theorem Ici_inl : Ici (inl a : α ⊕ β) = (Ici a).map Embedding.inl := (rfl)
-theorem Ici_inr : Ici (inr b : α ⊕ β) = (Ici b).map Embedding.inr := (rfl)
-theorem Ioi_inl : Ioi (inl a : α ⊕ β) = (Ioi a).map Embedding.inl := (rfl)
-theorem Ioi_inr : Ioi (inr b : α ⊕ β) = (Ioi b).map Embedding.inr := (rfl)
+theorem Ici_inl : Ici (inl a : α ⊕ β) = (Ici a).map Embedding.inl := Ici_def ..
+theorem Ici_inr : Ici (inr b : α ⊕ β) = (Ici b).map Embedding.inr := Ici_def ..
+theorem Ioi_inl : Ioi (inl a : α ⊕ β) = (Ioi a).map Embedding.inl := Ioi_def ..
+theorem Ioi_inr : Ioi (inr b : α ⊕ β) = (Ioi b).map Embedding.inr := Ioi_def ..
 
 end LocallyFiniteOrderTop
 
@@ -348,59 +344,59 @@ variable (a a₁ a₂ : α) (b b₁ b₂ : β)
 
 lemma Icc_inl_inl :
     Icc (inlₗ a₁ : α ⊕ₗ β) (inlₗ a₂) = (Icc a₁ a₂).map (Embedding.inl.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Icc_def ..
 
 lemma Ico_inl_inl :
     Ico (inlₗ a₁ : α ⊕ₗ β) (inlₗ a₂) = (Ico a₁ a₂).map (Embedding.inl.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ico_def ..
 
 lemma Ioc_inl_inl :
     Ioc (inlₗ a₁ : α ⊕ₗ β) (inlₗ a₂) = (Ioc a₁ a₂).map (Embedding.inl.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ioc_def ..
 
 lemma Ioo_inl_inl :
     Ioo (inlₗ a₁ : α ⊕ₗ β) (inlₗ a₂) = (Ioo a₁ a₂).map (Embedding.inl.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ioo_def ..
 
 @[simp]
-lemma Icc_inl_inr : Icc (inlₗ a) (inrₗ b) = ((Ici a).disjSum (Iic b)).map toLex.toEmbedding := (rfl)
+lemma Icc_inl_inr : Icc (inlₗ a) (inrₗ b) = ((Ici a).disjSum (Iic b)).map toLex.toEmbedding :=
+  Icc_def ..
 
 @[simp]
-lemma Ico_inl_inr : Ico (inlₗ a) (inrₗ b) = ((Ici a).disjSum (Iio b)).map toLex.toEmbedding := (rfl)
+lemma Ico_inl_inr : Ico (inlₗ a) (inrₗ b) = ((Ici a).disjSum (Iio b)).map toLex.toEmbedding :=
+  Ico_def ..
 
 @[simp]
-lemma Ioc_inl_inr : Ioc (inlₗ a) (inrₗ b) = ((Ioi a).disjSum (Iic b)).map toLex.toEmbedding := (rfl)
+lemma Ioc_inl_inr : Ioc (inlₗ a) (inrₗ b) = ((Ioi a).disjSum (Iic b)).map toLex.toEmbedding :=
+  Ioc_def ..
 
 @[simp]
-lemma Ioo_inl_inr : Ioo (inlₗ a) (inrₗ b) = ((Ioi a).disjSum (Iio b)).map toLex.toEmbedding := (rfl)
+lemma Ioo_inl_inr : Ioo (inlₗ a) (inrₗ b) = ((Ioi a).disjSum (Iio b)).map toLex.toEmbedding :=
+  Ioo_def ..
 
-@[simp]
-lemma Icc_inr_inl : Icc (inrₗ b) (inlₗ a) = ∅ := (rfl)
+lemma Icc_inr_inl : Icc (inrₗ b) (inlₗ a) = ∅ := Icc_def ..
 
-@[simp]
-lemma Ico_inr_inl : Ico (inrₗ b) (inlₗ a) = ∅ := (rfl)
+lemma Ico_inr_inl : Ico (inrₗ b) (inlₗ a) = ∅ := Ico_def ..
 
-@[simp]
-lemma Ioc_inr_inl : Ioc (inrₗ b) (inlₗ a) = ∅ := (rfl)
+lemma Ioc_inr_inl : Ioc (inrₗ b) (inlₗ a) = ∅ := Ioc_def ..
 
-@[simp]
-lemma Ioo_inr_inl : Ioo (inrₗ b) (inlₗ a) = ∅ := (rfl)
+lemma Ioo_inr_inl : Ioo (inrₗ b) (inlₗ a) = ∅ := Ioo_def ..
 
 lemma Icc_inr_inr :
     Icc (inrₗ b₁ : α ⊕ₗ β) (inrₗ b₂) = (Icc b₁ b₂).map (Embedding.inr.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Icc_def ..
 
 lemma Ico_inr_inr :
     Ico (inrₗ b₁ : α ⊕ₗ β) (inrₗ b₂) = (Ico b₁ b₂).map (Embedding.inr.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ico_def ..
 
 lemma Ioc_inr_inr :
     Ioc (inrₗ b₁ : α ⊕ₗ β) (inrₗ b₂) = (Ioc b₁ b₂).map (Embedding.inr.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ioc_def ..
 
 lemma Ioo_inr_inr :
     Ioo (inrₗ b₁ : α ⊕ₗ β) (inrₗ b₂) = (Ioo b₁ b₂).map (Embedding.inr.trans toLex.toEmbedding) := by
-  rw [← Finset.map_map]; rfl
+  rw [← Finset.map_map]; exact Ioo_def ..
 
 end LocallyFiniteOrder
 
@@ -419,11 +415,15 @@ instance instLocallyFiniteOrderBot : LocallyFiniteOrderBot (α ⊕ₗ β) where
 
 variable (a : α) (b : β)
 
-lemma Iic_inl : Iic (inlₗ a : α ⊕ₗ β) = (Iic a).map (Embedding.inl.trans toLex.toEmbedding) := (rfl)
-lemma Iic_inr : Iic (inrₗ b : α ⊕ₗ β) = (Finset.univ.disjSum (Iic b)).map toLex.toEmbedding := (rfl)
+lemma Iic_inl : Iic (inlₗ a : α ⊕ₗ β) = (Iic a).map (Embedding.inl.trans toLex.toEmbedding) :=
+  Iic_def ..
+lemma Iic_inr : Iic (inrₗ b : α ⊕ₗ β) = (Finset.univ.disjSum (Iic b)).map toLex.toEmbedding :=
+  Iic_def ..
 
-lemma Iio_inl : Iio (inlₗ a : α ⊕ₗ β) = (Iio a).map (Embedding.inl.trans toLex.toEmbedding) := (rfl)
-lemma Iio_inr : Iio (inrₗ b : α ⊕ₗ β) = (Finset.univ.disjSum (Iio b)).map toLex.toEmbedding := (rfl)
+lemma Iio_inl : Iio (inlₗ a : α ⊕ₗ β) = (Iio a).map (Embedding.inl.trans toLex.toEmbedding) :=
+  Iio_def ..
+lemma Iio_inr : Iio (inrₗ b : α ⊕ₗ β) = (Finset.univ.disjSum (Iio b)).map toLex.toEmbedding :=
+  Iio_def ..
 
 end LocallyFiniteOrderBot
 
@@ -451,11 +451,15 @@ instance instLocallyFiniteOrderTop : LocallyFiniteOrderTop (α ⊕ₗ β) where
 
 variable (a : α) (b : β)
 
-lemma Ici_inl : Ici (inlₗ a : α ⊕ₗ β) = ((Ici a).disjSum Finset.univ).map toLex.toEmbedding := (rfl)
-lemma Ici_inr : Ici (inrₗ b : α ⊕ₗ β) = (Ici b).map (Embedding.inr.trans toLex.toEmbedding) := (rfl)
+lemma Ici_inl : Ici (inlₗ a : α ⊕ₗ β) = ((Ici a).disjSum Finset.univ).map toLex.toEmbedding :=
+  Ici_def ..
+lemma Ici_inr : Ici (inrₗ b : α ⊕ₗ β) = (Ici b).map (Embedding.inr.trans toLex.toEmbedding) :=
+  Ici_def ..
 
-lemma Ioi_inl : Ioi (inlₗ a : α ⊕ₗ β) = ((Ioi a).disjSum Finset.univ).map toLex.toEmbedding := (rfl)
-lemma Ioi_inr : Ioi (inrₗ b : α ⊕ₗ β) = (Ioi b).map (Embedding.inr.trans toLex.toEmbedding) := (rfl)
+lemma Ioi_inl : Ioi (inlₗ a : α ⊕ₗ β) = ((Ioi a).disjSum Finset.univ).map toLex.toEmbedding :=
+  Ioi_def ..
+lemma Ioi_inr : Ioi (inrₗ b : α ⊕ₗ β) = (Ioi b).map (Embedding.inr.trans toLex.toEmbedding) :=
+  Ioi_def ..
 
 end LocallyFiniteOrderTop
 

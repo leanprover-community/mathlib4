@@ -9,8 +9,6 @@ public import Mathlib.Analysis.SumIntegralComparisons
 
 import Mathlib.Analysis.SpecialFunctions.Stirling
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Bounds on the partial sums of the logarithm
 
@@ -38,8 +36,8 @@ variable {x : ℝ} (N : ℕ)
 
 /-- The partial sum of the logarithm is equal to the log of the factorial. -/
 theorem sum_log_eq_log_factorial : ∑ n ∈ Ioc 0 N, log n = log N.factorial := by
-  rw [← prod_Ico_id_eq_factorial, ← log_prod (by intros; simp; grind), prod_natCast]
-  rfl
+  rw [← prod_Ico_id_eq_factorial, ← log_prod (by intros; simp; grind), prod_natCast,
+    ← Ico_add_one_add_one_eq_Ioc, zero_add]
 
 /-- The partial sum of the logarithm, in `Finset.range` form: `∑ n ∈ range N, log (n + 1)`. -/
 theorem sum_log_add_one_eq_log_factorial : ∑ n ∈ range N, log (n + 1) = log N.factorial := by

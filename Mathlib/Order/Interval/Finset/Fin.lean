@@ -9,8 +9,6 @@ public import Mathlib.Data.Finset.Fin
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Interval.Set.Fin
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Finite intervals in `Fin n`
 
@@ -55,28 +53,28 @@ variable {m : ℕ} (a b : Fin n)
 
 @[simp]
 theorem attachFin_Icc :
-    attachFin (Icc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt b.isLt) = Icc a b :=
-  (rfl)
+    attachFin (Icc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt b.isLt) = Icc a b := by
+  ext; simp
 
 @[simp]
 theorem attachFin_Ico :
-    attachFin (Ico a b) (fun _x hx ↦ (mem_Ico.mp hx).2.trans b.isLt) = Ico a b :=
-  (rfl)
+    attachFin (Ico a b) (fun _x hx ↦ (mem_Ico.mp hx).2.trans b.isLt) = Ico a b := by
+  ext; simp
 
 @[simp]
 theorem attachFin_Ioc :
-    attachFin (Ioc a b) (fun _x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.isLt) = Ioc a b :=
-  (rfl)
+    attachFin (Ioc a b) (fun _x hx ↦ (mem_Ioc.mp hx).2.trans_lt b.isLt) = Ioc a b := by
+  ext; simp
 
 @[simp]
 theorem attachFin_Ioo :
-    attachFin (Ioo a b) (fun _x hx ↦ (mem_Ioo.mp hx).2.trans b.isLt) = Ioo a b :=
-  (rfl)
+    attachFin (Ioo a b) (fun _x hx ↦ (mem_Ioo.mp hx).2.trans b.isLt) = Ioo a b := by
+  ext; simp
 
 @[simp]
 theorem attachFin_uIcc :
-    attachFin (uIcc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt (max a b).isLt) = uIcc a b :=
-  (rfl)
+    attachFin (uIcc a b) (fun _x hx ↦ (mem_Icc.mp hx).2.trans_lt (max a b).isLt) = uIcc a b := by
+  ext; simp
 
 @[simp]
 theorem attachFin_Ico_eq_Ici : attachFin (Ico a n) (fun _x hx ↦ (mem_Ico.mp hx).2) = Ici a := by
@@ -102,20 +100,16 @@ section val
 -/
 
 @[simp]
-theorem finsetImage_val_Icc : (Icc a b).image val = Icc (a : ℕ) b :=
-  image_val_attachFin _
+theorem finsetImage_val_Icc : (Icc a b).image val = Icc (a : ℕ) b := by simp [← coe_inj]
 
 @[simp]
-theorem finsetImage_val_Ico : (Ico a b).image val = Ico (a : ℕ) b :=
-  image_val_attachFin _
+theorem finsetImage_val_Ico : (Ico a b).image val = Ico (a : ℕ) b := by simp [← coe_inj]
 
 @[simp]
-theorem finsetImage_val_Ioc : (Ioc a b).image val = Ioc (a : ℕ) b :=
-  image_val_attachFin _
+theorem finsetImage_val_Ioc : (Ioc a b).image val = Ioc (a : ℕ) b := by simp [← coe_inj]
 
 @[simp]
-theorem finsetImage_val_Ioo : (Ioo a b).image val = Ioo (a : ℕ) b :=
-  image_val_attachFin _
+theorem finsetImage_val_Ioo : (Ioo a b).image val = Ioo (a : ℕ) b := by simp [← coe_inj]
 
 @[simp]
 theorem finsetImage_val_uIcc : (uIcc a b).image val = uIcc (a : ℕ) b :=
@@ -138,20 +132,20 @@ theorem finsetImage_val_Iio : (Iio b).image val = Iio (b : ℕ) := by simp [← 
 -/
 
 @[simp]
-theorem map_valEmbedding_Icc : (Icc a b).map Fin.valEmbedding = Icc (a : ℕ) b :=
-  map_valEmbedding_attachFin _
+theorem map_valEmbedding_Icc : (Icc a b).map Fin.valEmbedding = Icc (a : ℕ) b := by
+  rw [← attachFin_Icc, map_valEmbedding_attachFin]
 
 @[simp]
-theorem map_valEmbedding_Ico : (Ico a b).map Fin.valEmbedding = Ico (a : ℕ) b :=
-  map_valEmbedding_attachFin _
+theorem map_valEmbedding_Ico : (Ico a b).map Fin.valEmbedding = Ico (a : ℕ) b := by
+  rw [← attachFin_Ico, map_valEmbedding_attachFin]
 
 @[simp]
-theorem map_valEmbedding_Ioc : (Ioc a b).map Fin.valEmbedding = Ioc (a : ℕ) b :=
-  map_valEmbedding_attachFin _
+theorem map_valEmbedding_Ioc : (Ioc a b).map Fin.valEmbedding = Ioc (a : ℕ) b := by
+  rw [← attachFin_Ioc, map_valEmbedding_attachFin]
 
 @[simp]
-theorem map_valEmbedding_Ioo : (Ioo a b).map Fin.valEmbedding = Ioo (a : ℕ) b :=
-  map_valEmbedding_attachFin _
+theorem map_valEmbedding_Ioo : (Ioo a b).map Fin.valEmbedding = Ioo (a : ℕ) b := by
+  rw [← attachFin_Ioo, map_valEmbedding_attachFin]
 
 @[simp]
 theorem map_valEmbedding_uIcc : (uIcc a b).map valEmbedding = uIcc (a : ℕ) b :=

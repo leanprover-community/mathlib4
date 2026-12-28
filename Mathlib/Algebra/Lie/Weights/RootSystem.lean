@@ -9,8 +9,6 @@ public import Mathlib.Algebra.Lie.Weights.Killing
 public import Mathlib.LinearAlgebra.RootSystem.Basic
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # The root system associated with a Lie algebra
 
@@ -359,9 +357,7 @@ lemma eq_neg_one_or_eq_zero_or_eq_one_of_eq_smul
     rw [chainTopCoeff_zero_right α hα, chainBotCoeff_zero_right α hα, Nat.cast_one] at this
     set k' : ℤ := n - chainTopCoeff α β
     subst H
-    have : k' ∈ ({-1, 0, 1} : Finset ℤ) := by
-      change k' ∈ Finset.Icc (-1 : ℤ) (1 : ℤ)
-      exact this
+    have : k' ∈ ({-1, 0, 1} : Finset ℤ) := by grind
     simpa only [Int.reduceNeg, Finset.mem_insert, Finset.mem_singleton, ← @Int.cast_inj K,
       Int.cast_zero, Int.cast_neg, Int.cast_one] using this
   · apply_fun (· / 2) at H

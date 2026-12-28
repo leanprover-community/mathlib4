@@ -10,8 +10,6 @@ public import Mathlib.Order.Interval.Finset.Basic
 
 import Mathlib.Data.Finset.Grade
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Intervals of finsets as finsets
 
@@ -75,7 +73,8 @@ theorem Iio_eq_ssubsets : Iio s = s.ssubsets := by ext; simp
 variable {s t}
 
 theorem Icc_eq_image_powerset (h : s ⊆ t) : Icc s t = (t \ s).powerset.image (s ∪ ·) := by
-  unfold Finset.Icc instLocallyFiniteOrder LocallyFiniteOrder.ofIcc
+  rw [Finset.Icc_def]
+  unfold instLocallyFiniteOrder LocallyFiniteOrder.ofIcc
   ext
   simp [h, union_comm]
 
@@ -90,7 +89,8 @@ theorem Ico_eq_image_ssubsets (h : s ⊆ t) : Ico s t = (t \ s).ssubsets.image (
 
 /-- Cardinality of a non-empty `Icc` of finsets. -/
 theorem card_Icc_finset (h : s ⊆ t) : (Icc s t).card = 2 ^ (t.card - s.card) := by
-  unfold Finset.Icc instLocallyFiniteOrder LocallyFiniteOrder.ofIcc
+  rw [Finset.Icc_def]
+  unfold instLocallyFiniteOrder LocallyFiniteOrder.ofIcc
   simp [h, card_sdiff_of_subset]
 
 /-- Cardinality of an `Ico` of finsets. -/

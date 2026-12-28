@@ -8,8 +8,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Order.Interval.Finset.SignedDist
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Block triangular matrices with vanishing diagonals
 
@@ -94,12 +92,14 @@ protected theorem BlockTriangularFrom.transpose :
 @[simp]
 protected theorem blockTriangularFrom_transpose_iff {b : m → αᵒᵈ} :
     Mᵀ.BlockTriangularFrom b k ↔ M.BlockTriangularFrom (ofDual ∘ b) k :=
-  ⟨fun h => h.transpose, fun h => h.transpose⟩
+  ⟨fun h i j hij => h ((signedDist_toDual (ofDual (b j)) (ofDual (b i))).trans_lt hij),
+    fun h => h.transpose⟩
 
 @[simp]
 theorem isUpperTriangularFrom_transpose_iff [LinearOrder m] [LocallyFiniteOrder m] :
     Mᵀ.IsUpperTriangularFrom k ↔ M.IsLowerTriangularFrom k :=
-  Matrix.blockTriangularFrom_transpose_iff (α := mᵒᵈ)
+  ⟨fun h i j hij => h ((signedDist_toDual i j).symm.trans_lt hij),
+    fun h i j hij => h ((signedDist_toDual j i).trans_lt hij)⟩
 
 @[simp]
 protected theorem BlockTriangularFrom.zero :

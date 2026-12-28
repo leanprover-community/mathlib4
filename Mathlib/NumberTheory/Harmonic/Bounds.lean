@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.Harmonic.Defs
 
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 This file proves $`\log(n + 1) \le H_n \le 1 + \log(n)` for all natural numbers `n`.
 -/
@@ -28,7 +26,8 @@ theorem log_add_one_le_harmonic (n : ℕ) :
        _ ≤ ∑ d ∈ Finset.Icc 1 n, (d : ℝ)⁻¹ := ?_
        _ = harmonic n := ?_
   · rw [Nat.cast_one, integral_inv (by simp [(show ¬ (1 : ℝ) ≤ 0 by simp)]), div_one]
-  · exact (inv_antitoneOn_Icc_right <| by simp).integral_le_sum_Ico (Nat.le_add_left 1 n)
+  · rw [← Finset.Ico_add_one_right_eq_Icc]
+    exact (inv_antitoneOn_Icc_right <| by simp).integral_le_sum_Ico (Nat.le_add_left 1 n)
   · simp only [harmonic_eq_sum_Icc, Rat.cast_sum, Rat.cast_inv, Rat.cast_natCast]
 
 theorem harmonic_le_one_add_log (n : ℕ) :
@@ -40,7 +39,7 @@ theorem harmonic_le_one_add_log (n : ℕ) :
   rw [← Finset.sum_erase_add (Finset.Icc 1 n) _ (Finset.left_mem_Icc.mpr hn), add_comm,
     Nat.cast_one, inv_one]
   gcongr
-  simp only [Finset.Icc_erase_left]
+  simp only [Finset.Icc_erase_left, ← Finset.Ico_add_one_add_one_eq_Ioc, one_add_one_eq_two]
   calc ∑ d ∈ .Ico 2 (n + 1), (d : ℝ)⁻¹
     _ = ∑ d ∈ .Ico 2 (n + 1), (↑(d + 1) - 1)⁻¹ := ?_
     _ ≤ ∫ x in 2..↑(n + 1), (x - 1)⁻¹ := ?_

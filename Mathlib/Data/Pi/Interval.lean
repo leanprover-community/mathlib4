@@ -8,8 +8,6 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Interval.Finset.Basic
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Intervals in a pi type
 
@@ -37,10 +35,10 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (∀ i, α i) :=
 variable (a b : ∀ i, α i)
 
 theorem Icc_eq : Icc a b = piFinset fun i => Icc (a i) (b i) :=
-  (rfl)
+  Icc_def ..
 
-theorem card_Icc : #(Icc a b) = ∏ i, #(Icc (a i) (b i)) :=
-  card_piFinset _
+theorem card_Icc : #(Icc a b) = ∏ i, #(Icc (a i) (b i)) := by
+  rw [Icc_eq, card_piFinset]
 
 theorem card_Ico : #(Ico a b) = ∏ i, #(Icc (a i) (b i)) - 1 := by
   rw [card_Ico_eq_card_Icc_sub_one, card_Icc]
@@ -60,7 +58,7 @@ instance instLocallyFiniteOrderBot : LocallyFiniteOrderBot (∀ i, α i) :=
   .ofIic _ (fun b => piFinset fun i => Iic (b i)) fun b x => by
     simp_rw [mem_piFinset, mem_Iic, le_def]
 
-lemma card_Iic : #(Iic b) = ∏ i, #(Iic (b i)) := card_piFinset _
+lemma card_Iic : #(Iic b) = ∏ i, #(Iic (b i)) := (congrArg _ (Iic_def b)).trans <| card_piFinset _
 lemma card_Iio : #(Iio b) = ∏ i, #(Iic (b i)) - 1 := by rw [card_Iio_eq_card_Iic_sub_one, card_Iic]
 
 end LocallyFiniteOrderBot
@@ -72,7 +70,7 @@ instance instLocallyFiniteOrderTop : LocallyFiniteOrderTop (∀ i, α i) :=
   LocallyFiniteOrderTop.ofIci _ (fun a => piFinset fun i => Ici (a i)) fun a x => by
     simp_rw [mem_piFinset, mem_Ici, le_def]
 
-lemma card_Ici : #(Ici a) = ∏ i, #(Ici (a i)) := card_piFinset _
+lemma card_Ici : #(Ici a) = ∏ i, #(Ici (a i)) := (congrArg _ (Ici_def a)).trans <| card_piFinset _
 lemma card_Ioi : #(Ioi a) = ∏ i, #(Ici (a i)) - 1 := by rw [card_Ioi_eq_card_Ici_sub_one, card_Ici]
 
 end LocallyFiniteOrderTop
@@ -81,7 +79,7 @@ end PartialOrder
 section Lattice
 variable [∀ i, Lattice (α i)] [∀ i, LocallyFiniteOrder (α i)] (a b : ∀ i, α i)
 
-theorem uIcc_eq : uIcc a b = piFinset fun i => uIcc (a i) (b i) := (rfl)
+theorem uIcc_eq : uIcc a b = piFinset fun i => uIcc (a i) (b i) := Icc_def ..
 
 theorem card_uIcc : #(uIcc a b) = ∏ i, #(uIcc (a i) (b i)) := card_Icc _ _
 

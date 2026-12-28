@@ -10,8 +10,6 @@ public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 import Mathlib.Algebra.Order.Floor.Semifield
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Dimension formula and Sturm bound for level 1 modular forms
 
@@ -267,7 +265,7 @@ theorem dimension_level_one (k : ℕ) (hk2 : Even k) :
   · -- `3 ≤ k < 12`: rank decomposition + the weight `k - 12` space is zero
     rw [rank_eq_one_add_rank_cuspForm hk.1 hk2, CuspForm.discriminantEquiv.rank_eq,
       levelOne_neg_weight_rank_zero (by lia)]
-    have : k ∈ (Finset.Icc 3 11).filter Even := by grind
+    have : k ∈ ({4, 6, 8, 10} : Finset ℕ) := by grind
     fin_cases this <;> simp [Nat.ModEq]
   · -- `12 ≤ k`: rank decomposition + induction hypothesis at weight `k - 12`
     rw [rank_eq_one_add_rank_cuspForm (by lia) hk2, CuspForm.discriminantEquiv.rank_eq,

@@ -12,8 +12,6 @@ public import Mathlib.Topology.Instances.Sign
 import Mathlib.Algebra.CharZero.Quotient
 import Mathlib.Algebra.Order.Ring.Interval
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # The type of angles
 
@@ -884,7 +882,7 @@ lemma abs_toReal_add_abs_toReal_eq_pi_of_two_nsmul_add_eq_zero_of_sign_eq {θ ψ
   rw [sub_eq_iff_eq_add] at hk
   have : k ∈ Finset.Icc (-1) 0 :=
     IsStrictOrderedRing.int_mem_Icc_of_mul_mem_Ioo two_pi_pos <| by grind [toReal_mem_Ioc]
-  fin_cases this
+  obtain rfl | rfl : k = -1 ∨ k = 0 := by grind
   all_goals simp at hk; grind
 
 lemma abs_toReal_add_abs_toReal_eq_pi_of_two_zsmul_add_eq_zero_of_sign_eq {θ ψ : Angle}

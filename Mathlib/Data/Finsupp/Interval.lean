@@ -9,8 +9,6 @@ public import Mathlib.Data.Finset.Finsupp
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Order.Interval.Finset.Basic
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Finite intervals of finitely supported functions
 
@@ -92,7 +90,7 @@ instance instLocallyFiniteOrder : LocallyFiniteOrder (ι →₀ α) :=
       simp_rw [mem_rangeIcc_apply_iff]
       exact forall_and
 
-theorem Icc_eq : Icc f g = (f.support ∪ g.support).finsupp (f.rangeIcc g) := (rfl)
+theorem Icc_eq : Icc f g = (f.support ∪ g.support).finsupp (f.rangeIcc g) := Icc_def ..
 
 theorem card_Icc : #(Icc f g) = ∏ i ∈ f.support ∪ g.support, #(Icc (f i) (g i)) := by
   simp_rw [Icc_eq, card_finsupp, coe_rangeIcc]

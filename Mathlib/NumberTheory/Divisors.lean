@@ -17,8 +17,6 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.SuccPred.Nat
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Divisor Finsets
 
@@ -55,12 +53,12 @@ variable (n : ℕ)
 
 /-- `divisors n` is the `Finset` of divisors of `n`. By convention, we set `divisors 0 = ∅`. -/
 @[oeis A027750]
-def divisors : Finset ℕ := {d ∈ Ico 1 (n + 1) | d ∣ n}
+def divisors : Finset ℕ := {d ∈ range (n + 1) | 0 < d ∧ d ∣ n}
 
 /-- `properDivisors n` is the `Finset` of divisors of `n`, other than `n`.
 By convention, we set `properDivisors 0 = ∅`. -/
 @[oeis A027751 "starting from the 2nd element"]
-def properDivisors : Finset ℕ := {d ∈ Ico 1 n | d ∣ n}
+def properDivisors : Finset ℕ := {d ∈ range n | 0 < d ∧ d ∣ n}
 
 /--
 Pairs of divisors of a natural number as a finset.
@@ -71,7 +69,8 @@ By convention, we set `Nat.divisorsAntidiagonal 0 = ∅`.
 O(n).
 -/
 def divisorsAntidiagonal : Finset (ℕ × ℕ) :=
-  (Icc 1 n).filterMap (fun x ↦ let y := n / x; if x * y = n then some (x, y) else none)
+  (⟨List.range' 1 n, Multiset.coe_nodup.2 List.nodup_range'⟩ : Finset ℕ).filterMap
+    (fun x ↦ let y := n / x; if x * y = n then some (x, y) else none)
     fun x₁ x₂ (x, y) hx₁ hx₂ ↦ by aesop
 
 /--
@@ -87,16 +86,12 @@ def divisorsAntidiagonalList (n : ℕ) : List (ℕ × ℕ) :=
 variable {n}
 
 @[simp]
-theorem filter_dvd_eq_divisors (h : n ≠ 0) : {d ∈ range n.succ | d ∣ n} = n.divisors := by
-  ext
-  simp only [divisors, mem_filter, mem_range, mem_Ico, and_congr_left_iff, iff_and_self]
-  exact fun ha _ => succ_le_iff.mpr (pos_of_dvd_of_pos ha h.bot_lt)
+theorem filter_dvd_eq_divisors (h : n ≠ 0) : {d ∈ range n.succ | d ∣ n} = n.divisors :=
+  filter_congr fun _ _ ↦ (and_iff_right_of_imp (pos_of_dvd_of_pos · h.bot_lt)).symm
 
 @[simp]
-theorem filter_dvd_eq_properDivisors (h : n ≠ 0) : {d ∈ range n | d ∣ n} = n.properDivisors := by
-  ext
-  simp only [properDivisors, mem_filter, mem_range, mem_Ico, and_congr_left_iff, iff_and_self]
-  exact fun ha _ => succ_le_iff.mpr (pos_of_dvd_of_pos ha h.bot_lt)
+theorem filter_dvd_eq_properDivisors (h : n ≠ 0) : {d ∈ range n | d ∣ n} = n.properDivisors :=
+  filter_congr fun _ _ ↦ (and_iff_right_of_imp (pos_of_dvd_of_pos · h.bot_lt)).symm
 
 theorem self_notMem_properDivisors : n ∉ properDivisors n := by simp [properDivisors]
 
@@ -106,9 +101,8 @@ theorem mem_properDivisors {m : ℕ} : n ∈ properDivisors m ↔ n ∣ m ∧ n 
   simp only [and_comm, ← filter_dvd_eq_properDivisors hm, mem_filter, mem_range]
 
 theorem insert_self_properDivisors (h : n ≠ 0) : insert n (properDivisors n) = divisors n := by
-  rw [divisors, properDivisors,
-    ← Finset.insert_Ico_right_eq_Ico_add_one (one_le_iff_ne_zero.2 h),
-    Finset.filter_insert, ite_eq_left (dvd_refl n)]
+  rw [divisors, properDivisors, range_add_one, filter_insert,
+    ite_eq_left ⟨Nat.pos_of_ne_zero h, dvd_refl n⟩]
 
 theorem cons_self_properDivisors (h : n ≠ 0) :
     cons n (properDivisors n) self_notMem_properDivisors = divisors n := by
@@ -134,15 +128,16 @@ theorem mem_divisors_self (n : ℕ) (h : n ≠ 0) : n ∈ n.divisors :=
 theorem mem_divisorsAntidiagonal {x : ℕ × ℕ} :
     x ∈ divisorsAntidiagonal n ↔ x.fst * x.snd = n ∧ n ≠ 0 := by
   obtain ⟨a, b⟩ := x
-  simp only [divisorsAntidiagonal, mul_div_eq_iff_dvd, mem_filterMap, mem_Icc, one_le_iff_ne_zero,
-    Option.ite_none_right_eq_some, Option.some.injEq, Prod.ext_iff, and_left_comm, exists_eq_left]
+  simp only [divisorsAntidiagonal, mul_div_eq_iff_dvd, mem_filterMap, mem_mk, Multiset.mem_coe,
+    List.mem_range'_1, one_le_iff_ne_zero, Option.ite_none_right_eq_some, Option.some.injEq,
+    Prod.ext_iff, and_left_comm, exists_eq_left]
   constructor
   · rintro ⟨han, ⟨ha, han'⟩, rfl⟩
     simp [Nat.mul_div_eq_iff_dvd, han]
     lia
   · rintro ⟨rfl, hab⟩
     rw [mul_ne_zero_iff] at hab
-    simpa [hab.1, hab.2] using Nat.le_mul_of_pos_right _ hab.2.bot_lt
+    simpa [hab.1, hab.2, Nat.lt_one_add_iff] using Nat.le_mul_of_pos_right _ hab.2.bot_lt
 
 @[simp] lemma divisorsAntidiagonalList_zero : divisorsAntidiagonalList 0 = [] := rfl
 @[simp] lemma divisorsAntidiagonalList_one : divisorsAntidiagonalList 1 = [(1, 1)] := rfl
@@ -151,7 +146,7 @@ theorem mem_divisorsAntidiagonal {x : ℕ × ℕ} :
 lemma toFinset_divisorsAntidiagonalList {n : ℕ} :
     n.divisorsAntidiagonalList.toFinset = n.divisorsAntidiagonal := by
   rw [divisorsAntidiagonalList, divisorsAntidiagonal, List.toFinset_filterMap
-    (f_inj := by simp_all), List.toFinset_range'_1_1]
+    (f_inj := by simp_all), ← List.toFinset_eq List.nodup_range']
 
 lemma pairwise_divisorsAntidiagonalList_fst {n : ℕ} :
     n.divisorsAntidiagonalList.Pairwise (·.fst < ·.fst) := by
@@ -184,7 +179,7 @@ lemma nodup_divisorsAntidiagonalList {n : ℕ} : n.divisorsAntidiagonalList.Nodu
 @[simp]
 theorem val_divisorsAntidiagonal (n : ℕ) :
     (divisorsAntidiagonal n).val = divisorsAntidiagonalList n :=
-  (rfl)
+  rfl
 
 @[simp]
 lemma mem_divisorsAntidiagonalList {n : ℕ} {a : ℕ × ℕ} :
@@ -226,9 +221,7 @@ theorem divisors_subset_of_dvd {m : ℕ} (hzero : n ≠ 0) (h : m ∣ n) : divis
   Finset.subset_iff.2 fun _x hx => Nat.mem_divisors.mpr ⟨(Nat.mem_divisors.mp hx).1.trans h, hzero⟩
 
 theorem card_divisors_le_self (n : ℕ) : #n.divisors ≤ n := calc
-  _ ≤ #(Ico 1 (n + 1)) := by
-    apply card_le_card
-    simp only [divisors, filter_subset]
+  _ ≤ #(Ico 1 (n + 1)) := card_le_card <| by grind [divisors]
   _ = n := by rw [card_Ico, add_tsub_cancel_right]
 
 theorem divisors_subset_properDivisors {m : ℕ} (hzero : n ≠ 0) (h : m ∣ n) (hdiff : m ≠ n) :
@@ -267,7 +260,7 @@ lemma divisors_eq_empty : divisors n = ∅ ↔ n = 0 := by
   exact nonempty_divisors
 
 theorem properDivisors_subset_divisors : properDivisors n ⊆ divisors n :=
-  filter_subset_filter _ <| Ico_subset_Ico_right n.le_succ
+  filter_subset_filter _ <| range_subset_range.2 n.le_succ
 
 @[simp]
 theorem divisors_one : divisors 1 = {1} := by
@@ -275,7 +268,7 @@ theorem divisors_one : divisors 1 = {1} := by
   simp
 
 @[simp]
-theorem properDivisors_one : properDivisors 1 = ∅ := by rw [properDivisors, Ico_self, filter_empty]
+theorem properDivisors_one : properDivisors 1 = ∅ := by simp [properDivisors]
 
 theorem pos_of_mem_divisors {m : ℕ} (h : m ∈ n.divisors) : 0 < m := by
   cases m
@@ -663,7 +656,7 @@ lemma divisors_eq_empty : divisors z = ∅ ↔ z = 0 := by
   exact nonempty_divisors
 
 @[simp]
-theorem divisors_one : divisors 1 = {1, -1} := (rfl)
+theorem divisors_one : divisors 1 = {1, -1} := rfl
 
 lemma mem_divisors_self (hz : z ≠ 0) : z ∈ divisors z :=
   mem_divisors.mpr ⟨dvd_rfl, hz⟩
@@ -691,29 +684,29 @@ theorem image_snd_divisorsAntidiag : z.divisorsAntidiag.image Prod.snd = z.divis
   ext
   simp [Eq.comm, mul_comm, dvd_def]
 
-@[simp] lemma divisorsAntidiag_zero : divisorsAntidiag 0 = ∅ := (rfl)
+@[simp] lemma divisorsAntidiag_zero : divisorsAntidiag 0 = ∅ := rfl
 
 -- TODO Write a simproc instead of `divisorsAntidiagonal_one`, ..., `divisorsAntidiagonal_four` ...
 
 @[simp]
 theorem divisorsAntidiagonal_one :
     Int.divisorsAntidiag 1 = {(1, 1), (-1, -1)} :=
-  (rfl)
+  rfl
 
 @[simp]
 theorem divisorsAntidiagonal_two :
     Int.divisorsAntidiag 2 = {(1, 2), (2, 1), (-1, -2), (-2, -1)} :=
-  (rfl)
+  rfl
 
 @[simp]
 theorem divisorsAntidiagonal_three :
     Int.divisorsAntidiag 3 = {(1, 3), (3, 1), (-1, -3), (-3, -1)} :=
-  (rfl)
+  rfl
 
 @[simp]
 theorem divisorsAntidiagonal_four :
     Int.divisorsAntidiag 4 = {(1, 4), (2, 2), (4, 1), (-1, -4), (-2, -2), (-4, -1)} :=
-  (rfl)
+  rfl
 
 lemma prodMk_mem_divisorsAntidiag (hz : z ≠ 0) : (x, y) ∈ z.divisorsAntidiag ↔ x * y = z := by
   simp [hz]

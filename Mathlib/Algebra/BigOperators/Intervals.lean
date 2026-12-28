@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Order.Sub.Basic
 
 import Mathlib.Data.Fintype.BigOperators
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Results about big operators over intervals
 
@@ -163,7 +161,7 @@ theorem prod_range_reflect (f : ℕ → M) (n : ℕ) :
 
 @[simp]
 theorem prod_Ico_id_eq_factorial : ∀ n : ℕ, (∏ x ∈ Ico 1 (n + 1), x) = n !
-  | 0 => rfl
+  | 0 => by simp
   | n + 1 => by
     rw [prod_Ico_succ_top <| Nat.succ_le_succ <| Nat.zero_le n, Nat.factorial_succ,
       prod_Ico_id_eq_factorial n, Nat.succ_eq_add_one, mul_comm]

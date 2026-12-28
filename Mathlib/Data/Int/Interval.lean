@@ -11,8 +11,6 @@ public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Order.Interval.Finset.Basic
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Finite intervals of integers
 
@@ -74,45 +72,41 @@ variable (a b : ℤ)
 theorem Icc_eq_finset_map :
     Icc a b =
       (Finset.range (b + 1 - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding a) :=
-  (rfl)
+  Icc_def ..
 
 theorem Ico_eq_finset_map :
     Ico a b = (Finset.range (b - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding a) :=
-  (rfl)
+  Ico_def ..
 
 theorem Ioc_eq_finset_map :
     Ioc a b =
       (Finset.range (b - a).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding (a + 1)) :=
-  (rfl)
+  Ioc_def ..
 
 theorem Ioo_eq_finset_map :
     Ioo a b =
       (Finset.range (b - a - 1).toNat).map (Nat.castEmbedding.trans <| addLeftEmbedding (a + 1)) :=
-  (rfl)
+  Ioo_def ..
 
 theorem uIcc_eq_finset_map :
     uIcc a b = (range (max a b + 1 - min a b).toNat).map
-      (Nat.castEmbedding.trans <| addLeftEmbedding <| min a b) := (rfl)
+      (Nat.castEmbedding.trans <| addLeftEmbedding <| min a b) := Icc_def ..
 
 @[simp]
-theorem card_Icc : #(Icc a b) = (b + 1 - a).toNat := (card_map _).trans <| card_range _
+theorem card_Icc : #(Icc a b) = (b + 1 - a).toNat := by simp [Icc_eq_finset_map]
 
 @[simp]
-theorem card_Ico : #(Ico a b) = (b - a).toNat := (card_map _).trans <| card_range _
+theorem card_Ico : #(Ico a b) = (b - a).toNat := by simp [Ico_eq_finset_map]
 
 @[simp]
-theorem card_Ioc : #(Ioc a b) = (b - a).toNat := (card_map _).trans <| card_range _
+theorem card_Ioc : #(Ioc a b) = (b - a).toNat := by simp [Ioc_eq_finset_map]
 
 @[simp]
-theorem card_Ioo : #(Ioo a b) = (b - a - 1).toNat := (card_map _).trans <| card_range _
+theorem card_Ioo : #(Ioo a b) = (b - a - 1).toNat := by simp [Ioo_eq_finset_map]
 
 @[simp]
 theorem card_uIcc : #(uIcc a b) = (b - a).natAbs + 1 :=
-  (card_map _).trans <|
-    (Nat.cast_inj (R := ℤ)).mp <| by
-      rw [card_range,
-        Int.toNat_of_nonneg (sub_nonneg_of_le <| le_add_one min_le_max), Int.natCast_add,
-        Int.natCast_natAbs, add_comm, add_sub_assoc, max_sub_min_eq_abs, add_comm, Int.ofNat_one]
+  (card_Icc _ _).trans <| by lia
 
 theorem card_Icc_of_le (h : a ≤ b + 1) : (#(Icc a b) : ℤ) = b + 1 - a := by
   rw [card_Icc, toNat_sub_of_le h]

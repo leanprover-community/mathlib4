@@ -9,8 +9,6 @@ public import Mathlib.Analysis.SumIntegralComparisons
 
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Bounds for sums and integrals of `x ^ k * exp (-c * x)`
 
@@ -66,8 +64,9 @@ lemma sum_Ico_pow_mul_exp_neg_le {k : ℕ} {M : ℕ} {c : ℝ} (hc : 0 < c) :
   _ = _ := by ring
 
 lemma sum_Iic_pow_mul_exp_neg_le {k : ℕ} {M : ℕ} {c : ℝ} (hc : 0 < c) :
-    ∑ i ∈ Finset.Iic M, i ^ k * rexp (- (c * i)) ≤ rexp c * k ! / c ^ (k + 1) :=
-  sum_Ico_pow_mul_exp_neg_le (M := M + 1) hc
+    ∑ i ∈ Finset.Iic M, i ^ k * rexp (- (c * i)) ≤ rexp c * k ! / c ^ (k + 1) := by
+  rw [← Nat.range_succ_eq_Iic, Finset.range_eq_Ico]
+  exact sum_Ico_pow_mul_exp_neg_le hc
 
 lemma sum_Iic_pow_mul_two_pow_neg_le {k : ℕ} {M : ℕ} {c : ℝ} (hc : 0 < c) :
     ∑ i ∈ Finset.Iic M, i ^ k * (2 : ℝ) ^ (- (c * i)) ≤

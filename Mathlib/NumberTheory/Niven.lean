@@ -13,8 +13,6 @@ import Mathlib.Analysis.Complex.IsIntegral
 import Mathlib.Tactic.Peel
 import Mathlib.Tactic.Rify
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-! # Niven's Theorem
 
 This file proves Niven's theorem, stating that the only rational angles _in degrees_ which
@@ -114,12 +112,11 @@ theorem niven (hθ : ∃ r : ℚ, θ = r * π) (hcos : ∃ q : ℚ, cos θ = q) 
     rw [← (Real.isIntegral_two_mul_cos_rat_mul_pi r).mem_range_ratCast_iff]
     exact ⟨2 * hcos.choose, by push_cast; linarith [hcos.choose_spec]⟩
   -- Since k is an integer and `2 * cos (w * pi) = k`, we have $k ∈ {-2, -1, 0, 1, 2}$.
-  have hk_values : k ∈ Finset.Icc (-2 : ℤ) 2 := by
-    rw [Finset.mem_Icc]
+  obtain ⟨hk₁, hk₂⟩ : -2 ≤ k ∧ k ≤ 2 := by
     rify
     constructor <;> linarith [hk, (r * π).neg_one_le_cos, (r * π).cos_le_one]
   rw [show cos (r * π) = k / 2 by grind]
-  fin_cases hk_values <;> simp
+  interval_cases k <;> simp
 
 /-- Niven's theorem, but stated for `sin` instead of `cos`. -/
 theorem niven_sin (hθ : ∃ r : ℚ, θ = r * π) (hcos : ∃ q : ℚ, sin θ = q) :

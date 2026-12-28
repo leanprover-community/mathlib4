@@ -9,8 +9,6 @@ module
 public import Mathlib.Combinatorics.Enumerative.Partition.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-! # Bell numbers for multisets
 
 For `n : ℕ`, the `n`th Bell number is the number of partitions of a set of cardinality `n`.
@@ -214,12 +212,12 @@ theorem bell_zero : Nat.bell 0 = 1 := by
 
 @[simp]
 theorem bell_one : Nat.bell 1 = 1 := by
-  have : Finset.Iic 0 = {0} := Eq.symm (Finset.eq_of_veq rfl)
+  have : Finset.Iic 0 = {0} := by grind
   simp [Nat.bell, this]
 
 @[simp]
 theorem bell_two : Nat.bell 2 = 2 := by
-  have : Finset.Iic 1 = {0, 1} := Finset.eq_of_veq rfl
+  have : Finset.Iic 1 = {0, 1} := by grind
   simp [Nat.bell, this]
 
 theorem bell_eq_sum_erase {n : ℕ} (p : (n + 1).Partition) :

@@ -13,8 +13,6 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Order.ConditionallyCompleteLattice.Indexed
 import Mathlib.Tactic.Rify
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Schnirelmann density
 
@@ -91,7 +89,7 @@ lemma schnirelmannDensity_le_of_le {x : ℝ} (n : ℕ) (hn : n ≠ 0)
 
 lemma schnirelmannDensity_le_one : schnirelmannDensity A ≤ 1 :=
   schnirelmannDensity_le_of_le 1 one_ne_zero <|
-    by rw [Nat.cast_one, div_one, Nat.cast_le_one]; exact card_filter_le _ _
+    by rw [Nat.cast_one, div_one, Nat.cast_le_one]; exact (card_filter_le _ _).trans (by simp)
 
 /--
 If `k` is omitted from the set, its Schnirelmann density is upper bounded by `1 - k⁻¹`.

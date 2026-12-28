@@ -12,8 +12,6 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Collection of convex functions
 
@@ -107,10 +105,7 @@ theorem strictConvexOn_zpow {m : ℤ} (hm₀ : m ≠ 0) (hm₁ : m ≠ 1) :
   rw [iter_deriv_zpow]
   refine mul_pos ?_ (zpow_pos hx _)
   norm_cast
-  refine int_prod_range_pos (by decide) fun hm => ?_
-  rw [← Finset.coe_Ico] at hm
-  norm_cast at hm
-  fin_cases hm <;> simp_all
+  exact int_prod_range_pos (by decide) fun ⟨_, _⟩ => by lia
 
 section SqrtMulLog
 

@@ -7,8 +7,6 @@ module
 
 public import Mathlib.Data.Nat.Choose.Factorization
 
-import all Mathlib.Order.Interval.Finset.Defs
-
 /-!
 # Natural number multiplicity
 
@@ -98,7 +96,7 @@ The multiplicity of a prime in `n!` is the sum of the quotients `n / p ^ i`. Thi
 over the finset `Ico 1 b` where `b` is any bound greater than `log p n`. -/
 theorem emultiplicity_factorial {p : ℕ} (hp : p.Prime) :
     ∀ {n b : ℕ}, log p n < b → emultiplicity p n ! = (∑ i ∈ Ico 1 b, n / p ^ i : ℕ)
-  | 0, b, _ => by simp [Ico, hp.emultiplicity_one]
+  | 0, b, _ => by simp [hp.emultiplicity_one]
   | n + 1, b, hb =>
     calc
       emultiplicity p (n + 1)! = emultiplicity p n ! + emultiplicity p (n + 1) := by
