@@ -289,16 +289,15 @@ def toVitaliFilterFamily [SecondCountableTopology X] (v : VitaliFamily μ) :
   le_smallSets _ := inf_le_left
   exists_aeCoveringOn' P s hP := by
     have h : v.FineSubfamilyOn (fun x ↦ {t | P x t}) s := v.fineSubfamilyOn_of_frequently _ _ hP
-    let f : μ.AECoveringOn s :=
-      { Index := h.index
-        covering p := h.covering p
+    let f : μ.AECoveringOn h.index s :=
+      { covering p := h.covering p
         countable_index := h.index_countable.to_subtype
         pairwise_disjoint := h.covering_disjoint_subtype
         measurableSet_covering p := h.measurableSet_u p.property
         ae_subset_iUnion := by
           rw [ae_subset, iUnion_coe_set]
           exact h.measure_sdiff_biUnion }
-    exact ⟨f, fun p ↦ ⟨p.val.fst, h.index_subset _ p.property, h.covering_mem p.property⟩⟩
+    exact ⟨h.index, f, fun p ↦ ⟨p.val.fst, h.index_subset _ p.property, h.covering_mem p.property⟩⟩
 
 @[simp]
 theorem toVitaliFilterFamily_filterAt [SecondCountableTopology X] (v : VitaliFamily μ) :

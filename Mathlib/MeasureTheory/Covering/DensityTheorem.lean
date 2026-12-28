@@ -40,8 +40,12 @@ open scoped NNReal ENNReal Topology
 
 namespace IsLocDoublingMeasure
 
-variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] (μ : Measure X)
-  [IsLocDoublingMeasure μ]
+variable {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [OpensMeasurableSpace X]
+  [SecondCountableTopology X] (μ : Measure X) [IsLocDoublingMeasure μ]
+
+section NullCover
+
+variable [μ.OuterRegular]
 
 /-- In a space with a locally doubling measure, any null set `s` can be covered with
 closed balls whose measures add up to at most `ε`, for any positive `ε`. This works even if one
@@ -50,85 +54,96 @@ restricts the set of allowed radii around a point `x` to a set `f x` which accum
 See `Besicovitch.exists_closedBall_covering_tsum_measure_le` for a version for any set `s`
 in a space with the Besicovitch covering property. -/
 theorem exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero
-    [OpensMeasurableSpace X] [SecondCountableTopology X] [μ.OuterRegular]
     {ε : ℝ≥0∞} (hε : ε ≠ 0) (f : X → Set ℝ) {s : Set X} (hμs : μ s = 0)
-    (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+    (hf : ∀ x ∈ s, ∃ᶠ r in 𝓝[>] 0, r ∈ f x) :
     ∃ (t : Set X) (r : X → ℝ), t.Countable ∧ t ⊆ s ∧ (∀ x ∈ t, r x ∈ f x) ∧
       s ⊆ ⋃ x ∈ t, closedBall x (r x) ∧ ∑' x : t, μ (closedBall x (r x)) ≤ ε := by
-  /- For each `x`, choose a natural number `N x` such that the measure is doubling around `x`
-  at the scales `r ≤ 1 / (N x + 1)` with the constant `N x + 1`. -/
-  have (x : X) : ∃ N : ℕ, ∀ r > 0, r ≤ 1 / ((N : ℝ) + 1) →
-      μ (closedBall x (4 * r)) ≤ (N + 1) * μ (closedBall x r) := by
-    obtain ⟨C, hC⟩ := exists_measure_closedBall_le_mul μ x 4
-    obtain ⟨R, hR₀, hR⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hC
-    obtain ⟨m, hm⟩ := exists_nat_one_div_lt (mem_Ioi.1 hR₀)
-    obtain ⟨n, hn⟩ := exists_nat_ge C
-    refine ⟨max m n, fun r hr₀ hr ↦ (hR ⟨hr₀, hr.trans ?_⟩).trans ?_⟩
-    · refine le_trans ?_ hm.le
-      gcongr
-      exact le_max_left _ _
-    · gcongr
-      calc (C : ℝ≥0∞) ≤ n := mod_cast hn
-        _ ≤ (max m n : ℕ) + 1 := mod_cast (le_max_right m n).trans (Nat.le_succ _)
-  choose N hN using this
-  /- We deal with each of the sets `{x ∈ s | N x = n}` separately.
-  Choose an open set `U n ⊇ s` of measure less than `δ n / (n + 1)`, where `∑ n, δ n < ε`.
-  Cover `{x ∈ s | N x = n}` by balls `closedBall x (4 * r x)` such that the balls
-  `closedBall x (r x)` are pairwise disjoint and are included in `U n`. -/
-  obtain ⟨δ, hδ₀, hδ⟩ := ENNReal.exists_pos_sum_of_countable' hε ℕ
-  have (n : ℕ) : ∃ U ⊇ s, IsOpen U ∧ μ U < δ n / (n + 1) :=
+  /- First, we reduce to the case when the measure is doubling around all points `x ∈ s`
+  at the scales `r ≤ 1 / (N + 1)` with the constant `N + 1`, where `N` doesn't depend on `x`. -/
+  wlog h : ∃ N : ℕ, ∀ x ∈ s, ∀ r > 0, r ≤ 1 / ((N : ℝ) + 1) →
+      μ (closedBall x (4 * r)) ≤ (N + 1) * μ (closedBall x r) generalizing s ε with H
+  · /- For each `x`, choose a natural number `N x` that works for this `x`. -/
+    clear h
+    have (x : X) : ∃ N : ℕ, ∀ r > 0, r ≤ 1 / ((N : ℝ) + 1) →
+        μ (closedBall x (4 * r)) ≤ (N + 1) * μ (closedBall x r) := by
+      obtain ⟨C, hC⟩ := exists_measure_closedBall_le_mul μ x 4
+      obtain ⟨R, hR₀, hR⟩ := mem_nhdsGT_iff_exists_Ioc_subset.1 hC
+      obtain ⟨m, hm⟩ := exists_nat_one_div_lt (mem_Ioi.1 hR₀)
+      obtain ⟨n, hn⟩ := exists_nat_ge C
+      refine ⟨max m n, fun r hr₀ hr ↦ (hR ⟨hr₀, hr.trans ?_⟩).trans ?_⟩
+      · refine le_trans ?_ hm.le
+        gcongr
+        exact le_max_left _ _
+      · gcongr
+        calc (C : ℝ≥0∞) ≤ n := mod_cast hn
+          _ ≤ (max m n : ℕ) + 1 := mod_cast (le_max_right m n).trans (Nat.le_succ _)
+    choose N hN using this
+    /- Cover each of the sets `{x ∈ s | N x = n}` separately,
+    with the sum of measures at most `δ n`, where `∑ n, δ n < ε`. -/
+    obtain ⟨δ, hδ₀, hδ⟩ := ENNReal.exists_pos_sum_of_countable' hε ℕ
+    have (n : ℕ) := H (s := {x ∈ s | N x = n}) (hδ₀ n).ne' (measure_mono_null (sep_subset _ _) hμs)
+      (fun x hx ↦ hf x hx.1) ⟨n, fun x hx ↦ hx.2 ▸ hN x⟩
+    choose t r htc hts hrf hst hsum using this
+    refine ⟨⋃ n, t n, fun x ↦ r (N x) x, countable_iUnion htc,
+      iUnion_subset fun n x hx ↦ (hts n hx).1, fun x hx ↦ ?_, fun x hx ↦ ?_, ?_⟩
+    · obtain ⟨n, hn⟩ := mem_iUnion.1 hx
+      obtain rfl := (hts n hn).2
+      exact hrf _ x hn
+    · obtain ⟨y, hyt, hxy⟩ := mem_iUnion₂.1 (hst (N x) ⟨hx, rfl⟩)
+      refine mem_biUnion (mem_iUnion.2 ⟨_, hyt⟩) ?_
+      rwa [← (hts _ hyt).2] at hxy
+    · calc ∑' x : ⋃ n, t n, μ (closedBall x (r (N x) x))
+        _ ≤ ∑' n, ∑' x : t n, μ (closedBall x (r (N x) x)) :=
+          tsum_iUnion_le_tsum (fun x ↦ μ (closedBall x (r (N x) x))) t
+        _ = ∑' n, ∑' x : t n, μ (closedBall x (r n x)) :=
+          tsum_congr fun n ↦ tsum_congr fun x ↦ by rw [(hts n x.property).2]
+        _ ≤ ∑' n, δ n := tsum_le_tsum hsum
+        _ ≤ ε := hδ.le
+  /- Now we prove the theorem for a uniform `N`.
+  Choose an open set `U ⊇ s` of measure less than `ε / (N + 1)`.
+  Cover `s` by balls `closedBall x (4 * r x)` such that the balls `closedBall x (r x)`
+  are pairwise disjoint and are included in `U`. -/
+  obtain ⟨N, hN⟩ := h
+  obtain ⟨U, hsU, hUo, hμU⟩ : ∃ U ⊇ s, IsOpen U ∧ μ U < ε / (N + 1) :=
     s.exists_isOpen_lt_of_lt _ <| by
       rw [hμs]
-      exact ENNReal.div_pos (hδ₀ n).ne' (by finiteness)
-  choose U hsU hUo hμU using this
-  have : ∀ x ∈ s, ∃ r > 0, r ≤ 1 / ((N x : ℝ) + 1) ∧ 4 * r ∈ f x ∧
-      closedBall x r ⊆ U (N x) := by
+      exact ENNReal.div_pos hε (by finiteness)
+  have : ∀ x ∈ s, ∃ r > 0, r ≤ 1 / ((N : ℝ) + 1) ∧ 4 * r ∈ f x ∧ closedBall x r ⊆ U := by
     intro x hx
-    rcases nhds_basis_closedBall.mem_iff.mp ((hUo (N x)).mem_nhds (hsU _ hx)) with ⟨η, hη₀, hηU⟩
-    rcases hf x hx (min η (4 * (1 / ((N x : ℝ) + 1)))) (by positivity) with ⟨r, hfr, hr₀, hr⟩
+    rcases nhds_basis_closedBall.mem_iff.mp (hUo.mem_nhds (hsU hx)) with ⟨η, hη₀, hηU⟩
+    have hpos : 0 < min η (4 * (1 / ((N : ℝ) + 1))) := by positivity
+    obtain ⟨r, hfr, hr₀, hr⟩ := ((hf x hx).and_eventually (Ioo_mem_nhdsGT hpos)).exists
     rw [lt_min_iff] at hr
     refine ⟨r / 4, by positivity, by linarith, by rwa [mul_div_cancel₀ _ four_ne_zero], ?_⟩
     exact (closedBall_subset_closedBall (by linarith)).trans hηU
   choose! r hr₀ hrN hrf hrU using this
-  have (n : ℕ) := Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall
-    {x ∈ s | N x = n} id r (1 / ((n : ℝ) + 1)) (fun x hx ↦ hx.2 ▸ hrN x hx.1) 4 (by norm_num)
-  simp only [id] at this
-  choose t hts ht_disj ht_covers using this
-  have htc (n : ℕ) : (t n).Countable := (ht_disj n).countable_of_nonempty_interior fun x hx ↦
-    (nonempty_ball.2 (hr₀ x (hts n hx).1)).mono ball_subset_interior_closedBall
-  refine ⟨⋃ n, t n, (4 * r ·), countable_iUnion htc, iUnion_subset fun n x hx ↦ (hts n hx).1,
-    fun x hx ↦ ?_, fun x hx ↦ ?_, ?_⟩
-  · obtain ⟨n, hn⟩ := mem_iUnion.1 hx
-    exact hrf x (hts n hn).1
-  · rcases ht_covers (N x) x ⟨hx, rfl⟩ with ⟨y, hyt, hxy⟩
-    exact mem_biUnion (mem_iUnion.2 ⟨_, hyt⟩) (hxy <| mem_closedBall_self (hr₀ x hx).le)
-  · calc ∑' x : ⋃ n, t n, μ (closedBall x (4 * r x))
-      _ ≤ ∑' n, ∑' x : t n, μ (closedBall x (4 * r x)) :=
-        tsum_iUnion_le_tsum (fun x ↦ μ (closedBall x (4 * r x))) t
-      _ ≤ ∑' n, δ n := by
-        refine tsum_le_tsum fun n ↦ ?_
-        calc ∑' x : t n, μ (closedBall x (4 * r x))
-          _ ≤ ∑' x : t n, (n + 1) * μ (closedBall x (r x)) := by
-            refine tsum_le_tsum fun x ↦ ?_
-            obtain ⟨hxs, hxn⟩ := hts n x.property
-            have := hN x (r x) (hr₀ x hxs) (hrN x hxs)
-            rwa [hxn] at this
-          _ = (n + 1) * μ (⋃ x ∈ t n, closedBall x (r x)) := by
-            rw [measure_biUnion (htc n) (ht_disj n) fun _ _ ↦ measurableSet_closedBall,
-              ENNReal.tsum_mul_left]
-          _ ≤ (n + 1) * μ (U n) := by
-            gcongr
-            exact iUnion₂_subset fun x hx ↦ (hts n hx).2 ▸ hrU x (hts n hx).1
-          _ ≤ δ n := by
-            grw [hμU]
-            exact ENNReal.mul_div_le
-      _ ≤ ε := hδ.le
+  obtain ⟨t, hts, ht_disj, ht_covers⟩ :=
+    Vitali.exists_disjoint_subfamily_covering_enlargement_closedBall
+      s id r (1 / ((N : ℝ) + 1)) hrN 4 (by norm_num)
+  simp only [id] at ht_disj ht_covers
+  have htc : t.Countable := ht_disj.countable_of_nonempty_interior fun x hx ↦
+    (nonempty_ball.2 (hr₀ x (hts hx))).mono ball_subset_interior_closedBall
+  refine ⟨t, (4 * r ·), htc, hts, fun x hx ↦ hrf x (hts hx), fun x hx ↦ ?_, ?_⟩
+  · rcases ht_covers x hx with ⟨y, hyt, hxy⟩
+    exact mem_biUnion hyt (hxy <| mem_closedBall_self (hr₀ x hx).le)
+  · calc ∑' x : t, μ (closedBall x (4 * r x))
+      _ ≤ ∑' x : t, (N + 1) * μ (closedBall x (r x)) :=
+        tsum_le_tsum fun ⟨x, hx⟩ ↦ hN x (hts hx) (r x) (hr₀ x (hts hx)) (hrN x (hts hx))
+      _ = (N + 1) * μ (⋃ x ∈ t, closedBall x (r x)) := by
+        rw [measure_biUnion htc ht_disj fun _ _ ↦ measurableSet_closedBall, ENNReal.tsum_mul_left]
+      _ ≤ (N + 1) * μ U := by
+        gcongr
+        exact iUnion₂_subset fun x hx ↦ hrU x (hts hx)
+      _ ≤ ε := by
+        grw [hμU]
+        exact ENNReal.mul_div_le
 
-instance [OpensMeasurableSpace X] [SecondCountableTopology X] [μ.OuterRegular] :
-    μ.ClosedBallCoveringMeasure where
+instance : μ.ClosedBallCoveringMeasure where
   exists_covering' := exists_closedBall_covering_tsum_measure_le_of_measure_eq_zero μ
 
-variable [IsLocallyFiniteMeasure μ] [OpensMeasurableSpace X] [SecondCountableTopology X]
+end NullCover
+
+variable [IsLocallyFiniteMeasure μ]
 
 /-- For a locally finite locally doubling measure on a second countable space,
 closed balls centered at `x` with radii tending to zero form a Vitali filter family.
