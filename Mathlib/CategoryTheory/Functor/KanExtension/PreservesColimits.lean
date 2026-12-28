@@ -5,11 +5,10 @@ Authors: Christian Merten
 -/
 module
 
-public import Mathlib.CategoryTheory.Functor.KanExtension.Pointwise
+public import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 
 import Mathlib.CategoryTheory.Functor.KanExtension.Opposites
 import Mathlib.CategoryTheory.Limits.Preserves.Opposites
-import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 import Mathlib.CategoryTheory.Limits.Types.Colimits
 
 /-!
@@ -42,24 +41,22 @@ lemma LeftExtension.IsPointwiseLeftKanExtension.preservesColimit {E : L.LeftExte
     [∀ X, PreservesColimit K (coyoneda.obj (op (L.obj X)))] :
     PreservesColimit K E.right where
   preserves {t} ht := by
-    have hT (X : C) := isColimitOfPreserves uliftFunctor.{v₃}
-      (isColimitOfPreserves (coyoneda.obj (op (L.obj X))) ht)
+    have hT (X : C) := (Types.isColimit_iff_coconeTypesIsColimit _).mp
+      ⟨isColimitOfPreserves (coyoneda.obj (op (L.obj X))) ht⟩
     have hs (X : C) (g : L.obj X ⟶ t.pt) :
-        ∃ (j : J) (f : L.obj X ⟶ K.obj j), f ≫ t.ι.app j = g := by
-      obtain ⟨j, f, hf⟩ := Types.jointly_surjective_of_isColimit (hT X) ⟨g⟩
-      exact ⟨j, f.down, congr($(hf).down)⟩
-    let c (s : Cocone (K ⋙ E.right)) (X : C) :
-        Cocone ((K ⋙ coyoneda.obj (op (L.obj X))) ⋙ uliftFunctor.{v₃}) :=
-      { pt := ULift (F.obj X ⟶ s.pt)
-        ι.app j := ↾fun f ↦ ⟨E.hom.app X ≫ E.right.map f.down ≫ s.ι.app j⟩
-        ι.naturality i j f := by
+        ∃ (j : J) (f : L.obj X ⟶ K.obj j), f ≫ t.ι.app j = g :=
+      (hT X).ι_jointly_surjective g
+    let c (s : Cocone (K ⋙ E.right)) (X : C) : (K ⋙ coyoneda.obj (op (L.obj X))).CoconeTypes :=
+      { pt := F.obj X ⟶ s.pt
+        ι j f := E.hom.app X ≫ E.right.map f ≫ s.ι.app j
+        ι_naturality f := by
           ext g
           simp [← s.w f] }
-    let φ (s : Cocone (K ⋙ E.right)) (X : C) (g : L.obj X ⟶ t.pt) : F.obj X ⟶ s.pt :=
-      ((hT X).desc (c s X) ⟨g⟩).down
+    let φ (s : Cocone (K ⋙ E.right)) (X : C) : (L.obj X ⟶ t.pt) → (F.obj X ⟶ s.pt) :=
+      (hT X).desc (c s X)
     have hφ (s : Cocone (K ⋙ E.right)) (X : C) (j : J) (f : L.obj X ⟶ K.obj j) :
         φ s X (f ≫ t.ι.app j) = E.hom.app X ≫ E.right.map f ≫ s.ι.app j :=
-      congr($((hT X).fac (c s X) j) ⟨f⟩ |>.down)
+      (hT X).fac_apply (c s X) j f
     have hφ' (s : Cocone (K ⋙ E.right)) {X Y : C} (m : X ⟶ Y) (g : L.obj Y ⟶ t.pt) :
         F.map m ≫ φ s Y g = φ s X (L.map m ≫ g) := by
       obtain ⟨j, f, rfl⟩ := hs _ g
@@ -87,6 +84,21 @@ instance preservesColimit_leftKanExtension [L.HasPointwiseLeftKanExtension F] (K
   (isPointwiseLeftKanExtensionOfIsLeftKanExtension _
     (L.leftKanExtensionUnit F)).preservesColimit K
 
+instance [L.HasPointwiseLeftKanExtension F]
+    [∀ X, PreservesColimitsOfShape J (coyoneda.obj (op (L.obj X)))] :
+    PreservesColimitsOfShape J (L.leftKanExtension F) :=
+  ⟨inferInstance⟩
+
+instance [∀ F : C ⥤ H, L.HasPointwiseLeftKanExtension F] (K : J ⥤ D)
+    [∀ X, PreservesColimit K (coyoneda.obj (op (L.obj X)))] :
+    PreservesColimit K (L.lan.obj F) :=
+  inferInstanceAs <| PreservesColimit K (L.leftKanExtension F)
+
+instance [∀ F : C ⥤ H, L.HasPointwiseLeftKanExtension F]
+    [∀ X, PreservesColimitsOfShape J (coyoneda.obj (op (L.obj X)))] :
+    PreservesColimitsOfShape J (L.lan.obj F) :=
+  ⟨inferInstance⟩
+
 /-- If `E` is a pointwise right Kan extension along `L` and `Hom(-, L.obj X)` sends the limit of `K`
 to a colimit for all `X`, then `E` preserves the limit of `K`. -/
 lemma RightExtension.IsPointwiseRightKanExtension.preservesLimit {E : L.RightExtension F}
@@ -104,5 +116,20 @@ instance preservesLimit_rightKanExtension [L.HasPointwiseRightKanExtension F] (K
     PreservesLimit K (L.rightKanExtension F) :=
   (isPointwiseRightKanExtensionOfIsRightKanExtension _
     (L.rightKanExtensionCounit F)).preservesLimit K
+
+instance [L.HasPointwiseRightKanExtension F]
+    [∀ X, PreservesColimitsOfShape Jᵒᵖ (yoneda.obj (L.obj X))] :
+    PreservesLimitsOfShape J (L.rightKanExtension F) :=
+  ⟨inferInstance⟩
+
+instance [∀ F : C ⥤ H, L.HasPointwiseRightKanExtension F] (K : J ⥤ D)
+    [∀ X, PreservesColimit K.op (yoneda.obj (L.obj X))] :
+    PreservesLimit K (L.ran.obj F) :=
+  inferInstanceAs <| PreservesLimit K (L.rightKanExtension F)
+
+instance [∀ F : C ⥤ H, L.HasPointwiseRightKanExtension F]
+    [∀ X, PreservesColimitsOfShape Jᵒᵖ (yoneda.obj (L.obj X))] :
+    PreservesLimitsOfShape J (L.ran.obj F) :=
+  ⟨inferInstance⟩
 
 end CategoryTheory.Functor
