@@ -5,15 +5,14 @@ Authors: Shiran Yu
 -/
 module
 
-public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 /-!
-# Fenchel–Moreau duality and convex subdifferentials
+# Fenchel–Moreau duality
 
-This file develops Fenchel conjugate duality and basic subdifferential theory for
-extended-real-valued functions `f : E → EReal` on real topological vector spaces.
+This file develops Fenchel conjugate duality and proves the Fenchel–Moreau biconjugation theorem
+for extended-real-valued functions `f : E → EReal` on real topological vector spaces.
 
 ## Main definitions
 
@@ -22,8 +21,6 @@ extended-real-valued functions `f : E → EReal` on real topological vector spac
   continuous linear functional `l : E →L[ℝ] ℝ`.
 * `fenchelBiconjugate f x`: The Fenchel biconjugate
   `f**(x) = ⨆ l : E →L[ℝ] ℝ, (l x : EReal) - fenchelConjugate f l`.
-* `fenchelSubdiff f x`: The convex subdifferential
-  `∂f(x) = {l : E →L[ℝ] ℝ | ∀ y, f x + l (y - x) ≤ f y}`.
 
 ## Main results
 
@@ -36,21 +33,11 @@ extended-real-valued functions `f : E → EReal` on real topological vector spac
   Corollary 12.2.1, generalized to any real locally convex space): if `f : E → EReal` has a convex
   real epigraph, is lower semicontinuous, and never attains `⊥`, then `fenchelBiconjugate f x = f x`
   for all `x : E` (including `f ≡ ⊤` and points outside the effective domain).
-* `mem_fenchelSubdiff_iff_conjugate_eq` and `mem_fenchelSubdiff_iff_add_eq`: Characterization of
-  the subdifferential via equality in the Fenchel–Young inequality ((a) ⇔ (d) of Rockafellar,
-  Theorem 23.5).
-* `exists_mem_fenchelSubdiff_of_eventually_le` and `exists_mem_fenchelSubdiff_of_continuousAt`:
-  Existence of continuous subgradients on general topological vector spaces under a local real
-  upper bound or continuity.
-* `exists_mem_fenchelSubdiff_of_mem_interior`: On finite-dimensional real normed spaces, the
-  subdifferential is nonempty at every interior point of the effective domain (the `int(dom f)`
-  case of Rockafellar, Theorem 23.4).
 * `fenchelMoreau_real`: One-dimensional Fenchel–Moreau duality on `ℝ`.
 
 ## References
 
-* {cite "rockafellar1970"}[R. T. Rockafellar, _Convex Analysis_], Corollary 12.2.1 and
-  Theorems 23.4–23.5
+* {cite "rockafellar1970"}[R. T. Rockafellar, _Convex Analysis_], Corollary 12.2.1
 -/
 
 @[expose] public section
@@ -78,24 +65,6 @@ lemma isClosed_realEpigraph_of_lowerSemicontinuous {E : Type*} [TopologicalSpace
   have hpre : realEpigraph f = (Prod.map id Real.toEReal) ⁻¹' {p : E × EReal | f p.1 ≤ p.2} := rfl
   rw [hpre]
   exact hf.isClosed_epigraph.preimage (continuous_id.prodMap continuous_coe_real_ereal)
-
-/-- If `f : E → EReal` has a convex real epigraph and never attains `⊥`, then
-`fun x ↦ (f x).toReal` is convex on the effective domain `{x | f x < ⊤}`. -/
-lemma convexOn_toReal_of_convex_realEpigraph {E : Type*} [AddCommMonoid E] [Module ℝ E]
-    {f : E → EReal} (hconv : Convex ℝ (realEpigraph f)) (hbot : ∀ x : E, f x ≠ ⊥) :
-    ConvexOn ℝ {x : E | f x < ⊤} (fun x ↦ (f x).toReal) := by
-  have hstep : ∀ ⦃x⦄, f x < ⊤ → ∀ ⦃y⦄, f y < ⊤ → ∀ ⦃a b : ℝ⦄, 0 ≤ a → 0 ≤ b → a + b = 1 →
-      f (a • x + b • y) ≤ ((a * (f x).toReal + b * (f y).toReal : ℝ) : EReal) := by
-    intro x hx y hy a b ha hb hab
-    have hx_mem : (x, (f x).toReal) ∈ realEpigraph f := EReal.le_coe_toReal hx.ne
-    have hy_mem : (y, (f y).toReal) ∈ realEpigraph f := EReal.le_coe_toReal hy.ne
-    have hmem := hconv hx_mem hy_mem ha hb hab
-    simp only [Prod.smul_mk, Prod.mk_add_mk, mem_realEpigraph_iff, smul_eq_mul] at hmem
-    exact hmem
-  refine ⟨fun x hx y hy a b ha hb hab ↦ (hstep hx hy ha hb hab).trans_lt (EReal.coe_lt_top _),
-    fun x hx y hy a b ha hb hab ↦ ?_⟩
-  have hle := EReal.toReal_le_toReal (hstep hx hy ha hb hab) (hbot _) (EReal.coe_ne_top _)
-  simpa only [EReal.toReal_coe, smul_eq_mul] using hle
 
 end Epigraph
 
@@ -388,253 +357,6 @@ theorem fenchelBiconjugate_eq
     rwa [hconj0, EReal.coe_sub_bot] at h0
 
 end FenchelMoreau
-
-section FenchelSubdiff
-
-/-- The convex subdifferential of `f : E → EReal` at `x : E`, consisting of all continuous linear
-functionals `l : E →L[ℝ] ℝ` such that `f x + l (y - x) ≤ f y` for every `y : E`. -/
-def fenchelSubdiff {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    (f : E → EReal) (x : E) : Set (E →L[ℝ] ℝ) :=
-  {l | ∀ y : E, f x + (l (y - x) : EReal) ≤ f y}
-
-/-- Membership characterization of `fenchelSubdiff f x`. -/
-@[simp]
-lemma mem_fenchelSubdiff_iff {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    {f : E → EReal} {x : E} {l : E →L[ℝ] ℝ} :
-    l ∈ fenchelSubdiff f x ↔ ∀ y : E, f x + (l (y - x) : EReal) ≤ f y :=
-  Iff.rfl
-
-/-- **Fermat's rule**: `0 ∈ fenchelSubdiff f x` if and only if `x` is a global minimizer of `f`. -/
-lemma zero_mem_fenchelSubdiff_iff {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    {f : E → EReal} {x : E} :
-    (0 : E →L[ℝ] ℝ) ∈ fenchelSubdiff f x ↔ ∀ y : E, f x ≤ f y := by
-  simp only [mem_fenchelSubdiff_iff, zero_apply, EReal.coe_zero, add_zero]
-
-/-- **Rockafellar Theorem 23.5 ((a) ⇔ (d))** (conjugate equality form): For any `f : E → EReal`,
-`x : E`, and `l : E →L[ℝ] ℝ`, `l ∈ fenchelSubdiff f x` if and only if
-`fenchelConjugate f l = (l x : EReal) - f x`. -/
-theorem mem_fenchelSubdiff_iff_conjugate_eq
-    {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    {f : E → EReal} {x : E} {l : E →L[ℝ] ℝ} :
-    l ∈ fenchelSubdiff f x ↔ fenchelConjugate f l = (l x : EReal) - f x := by
-  cases hfx : f x with
-  | bot =>
-    have htop : fenchelConjugate f l = ⊤ := by
-      refine top_le_iff.mp ?_
-      have h := le_fenchelConjugate f l x
-      rwa [hfx, EReal.coe_sub_bot] at h
-    simp only [mem_fenchelSubdiff_iff, hfx, EReal.coe_sub_bot, htop, iff_true]
-    intro y
-    rw [EReal.bot_add (l (y - x) : EReal)]
-    exact bot_le
-  | top =>
-    simp only [mem_fenchelSubdiff_iff, hfx, EReal.top_add_coe, top_le_iff, EReal.sub_top]
-    constructor
-    · intro hall
-      refine le_antisymm ?_ bot_le
-      rw [fenchelConjugate_le_iff]
-      intro y
-      rw [hall y, EReal.sub_top]
-    · intro hbot y
-      by_contra hne
-      have hle : (l y : EReal) - f y ≤ ⊥ := (le_fenchelConjugate f l y).trans_eq hbot
-      cases hfy : f y with
-      | top => exact hne hfy
-      | bot =>
-        rw [hfy, EReal.coe_sub_bot] at hle
-        exact absurd hle (not_le_of_gt bot_lt_top)
-      | coe t =>
-        rw [hfy, ← EReal.coe_sub] at hle
-        exact absurd hle (not_le_of_gt (EReal.bot_lt_coe _))
-  | coe r =>
-    constructor
-    · intro hl
-      have hge : (l x : EReal) - (r : EReal) ≤ fenchelConjugate f l := by
-        simpa only [hfx] using le_fenchelConjugate f l x
-      refine le_antisymm ?_ hge
-      rw [fenchelConjugate_le_iff]
-      intro y
-      cases hfy : f y with
-      | top =>
-        rw [EReal.sub_top]
-        exact bot_le
-      | bot =>
-        have hy := hl y
-        rw [hfx, hfy, map_sub, ← EReal.coe_add] at hy
-        exact absurd hy (not_le_of_gt (EReal.bot_lt_coe _))
-      | coe t =>
-        have hy := hl y
-        rw [hfx, hfy, map_sub, ← EReal.coe_add, EReal.coe_le_coe_iff] at hy
-        rw [← EReal.coe_sub, ← EReal.coe_sub, EReal.coe_le_coe_iff]
-        linarith
-    · intro heq y
-      rw [hfx]
-      cases hfy : f y with
-      | top => exact le_top
-      | bot =>
-        have hy : (l y : EReal) - f y ≤ (l x : EReal) - (r : EReal) :=
-          (le_fenchelConjugate f l y).trans_eq heq
-        rw [hfy, EReal.coe_sub_bot, ← EReal.coe_sub] at hy
-        exact absurd (top_le_iff.mp hy) (EReal.coe_ne_top _)
-      | coe t =>
-        have hy : (l y : EReal) - f y ≤ (l x : EReal) - (r : EReal) :=
-          (le_fenchelConjugate f l y).trans_eq heq
-        rw [hfy, ← EReal.coe_sub, ← EReal.coe_sub, EReal.coe_le_coe_iff] at hy
-        rw [map_sub, ← EReal.coe_add, EReal.coe_le_coe_iff]
-        linarith
-
-/-- **Rockafellar Theorem 23.5 ((a) ⇔ (d))** (Fenchel–Young equality form): At any point `x` where
-`f x` is finite, `l ∈ fenchelSubdiff f x` if and only if
-`f x + fenchelConjugate f l = (l x : EReal)`. -/
-theorem mem_fenchelSubdiff_iff_add_eq
-    {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    {f : E → EReal} {x : E} (hx_bot : f x ≠ ⊥) (hx_top : f x ≠ ⊤) {l : E →L[ℝ] ℝ} :
-    l ∈ fenchelSubdiff f x ↔ f x + fenchelConjugate f l = (l x : EReal) := by
-  rw [mem_fenchelSubdiff_iff_conjugate_eq]
-  set r : ℝ := (f x).toReal
-  have hfx : f x = (r : EReal) := (EReal.coe_toReal hx_top hx_bot).symm
-  rw [hfx]
-  constructor
-  · intro h
-    rw [h, add_comm, EReal.sub_add_cancel]
-  · intro h
-    rw [← h, EReal.add_sub_cancel_left]
-
-/-- Existence of a continuous subgradient on any real topological vector space: if `realEpigraph f`
-is convex, `f` never attains `⊥`, and `f` is eventually bounded above by some real `M` near `x`,
-then `fenchelSubdiff f x` is nonempty. -/
-theorem exists_mem_fenchelSubdiff_of_eventually_le
-    {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
-    {f : E → EReal} (hconv : Convex ℝ (realEpigraph f)) (hbot : ∀ y : E, f y ≠ ⊥)
-    {x : E} (hbdd : ∃ M : ℝ, ∀ᶠ y in 𝓝 x, f y ≤ (M : EReal)) :
-    (fenchelSubdiff f x).Nonempty := by
-  obtain ⟨M, hM⟩ := hbdd
-  have hx : f x < ⊤ := (hM.self_of_nhds).trans_lt (EReal.coe_lt_top M)
-  obtain ⟨U, hU, hUM⟩ := Filter.Eventually.exists_mem hM
-  set r : ℝ := (f x).toReal
-  have hfx : (r : EReal) = f x := EReal.coe_toReal hx.ne (hbot x)
-  have hW_sub : interior U ×ˢ Set.Ioi M ⊆ realEpigraph f := by
-    intro p hp
-    rw [mem_realEpigraph_iff]
-    exact (hUM p.1 (interior_subset hp.1)).trans (EReal.coe_le_coe (le_of_lt hp.2))
-  have h_int_ne : (interior (realEpigraph f)).Nonempty :=
-    ⟨(x, M + 1), interior_maximal hW_sub (isOpen_interior.prod isOpen_Ioi)
-      ⟨mem_interior_iff_mem_nhds.mpr hU, lt_add_one M⟩⟩
-  have hx_not_int : (x, r) ∉ interior (realEpigraph f) := by
-    intro hmem
-    have hnhds : realEpigraph f ∈ 𝓝 (x, r) := mem_interior_iff_mem_nhds.mp hmem
-    have hpre : (fun t : ℝ ↦ (x, t)) ⁻¹' realEpigraph f ∈ 𝓝 r :=
-      (Continuous.prodMk_right x).continuousAt.preimage_mem_nhds hnhds
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hpre
-    have hhalf_mem : r - ε / 2 ∈ Metric.ball r ε := by
-      have hsub : (r - ε / 2) - r = -(ε / 2) := by ring
-      rw [Metric.mem_ball, Real.dist_eq, hsub, abs_neg, abs_of_pos (half_pos hε)]
-      linarith
-    have hepi : (x, r - ε / 2) ∈ realEpigraph f := hball hhalf_mem
-    rw [mem_realEpigraph_iff, ← hfx, EReal.coe_le_coe_iff] at hepi
-    linarith
-  obtain ⟨L, hLne, hLmax⟩ :=
-    geometric_hahn_banach_of_nonempty_interior_point hconv hx_not_int h_int_ne
-  set α : ℝ := L (0, 1)
-  set u : E →L[ℝ] ℝ := L.comp (.inl ℝ E ℝ)
-  have hL (y : E) (t : ℝ) : L (y, t) = u y + t * α := by
-    rw [← L.comp_inl_add_comp_inr (y, t)]
-    simpa [u, α, smul_eq_mul] using congrArg (u y + ·) ((L.comp (.inr ℝ E ℝ)).map_smul t 1)
-  have hα_nonpos : α ≤ 0 := by
-    have hmem : (x, r + 1) ∈ realEpigraph f := by
-      rw [mem_realEpigraph_iff, ← hfx, EReal.coe_le_coe_iff]
-      linarith
-    have hle : L (x, r + 1) ≤ L (x, r) := hLmax (x, r + 1) hmem
-    rw [hL x (r + 1), hL x r, add_mul, one_mul] at hle
-    linarith
-  have hα_neg : α < 0 := lt_of_le_of_ne hα_nonpos fun hα0 ↦ hLne <| by
-    have hu_zero : ∀ z : E, u z = 0 := by
-      intro z
-      have hcont_z : Continuous (fun s : ℝ ↦ x + s • z) :=
-        continuous_add.comp (continuous_const.prodMk
-          (continuous_smul.comp (continuous_id.prodMk continuous_const)))
-      have hpre : (fun s : ℝ ↦ x + s • z) ⁻¹' U ∈ 𝓝 (0 : ℝ) := by
-        have hU0 : U ∈ 𝓝 ((fun s : ℝ ↦ x + s • z) 0) := by
-          simpa only [zero_smul, add_zero] using hU
-        exact hcont_z.continuousAt.preimage_mem_nhds hU0
-      obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hpre
-      have hpos_mem : δ / 2 ∈ Metric.ball (0 : ℝ) δ := by
-        rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hδ)]
-        linarith
-      have hneg_mem : -(δ / 2) ∈ Metric.ball (0 : ℝ) δ := by
-        rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (half_pos hδ)]
-        linarith
-      have hle_of_mem : ∀ y ∈ U, u y ≤ u x := fun y hy ↦ by
-        have hle := hLmax (y, M) (hUM y hy)
-        rw [hL y M, hL x r] at hle
-        simp only [hα0, mul_zero, add_zero] at hle
-        exact hle
-      have h1 : u (x + (δ / 2) • z) ≤ u x := hle_of_mem _ (hball hpos_mem)
-      have h2 : u (x + (-(δ / 2)) • z) ≤ u x := hle_of_mem _ (hball hneg_mem)
-      rw [map_add, map_smul, smul_eq_mul] at h1 h2
-      have h1' : (δ / 2) * u z ≤ 0 := by linarith
-      have h2' : 0 ≤ (δ / 2) * u z := by
-        rw [neg_mul] at h2
-        linarith
-      have hzero : (δ / 2) * u z = 0 := le_antisymm h1' h2'
-      exact (mul_eq_zero.mp hzero).resolve_left (half_pos hδ).ne'
-    refine ContinuousLinearMap.ext fun ⟨y, t⟩ ↦ ?_
-    rw [zero_apply, hL y t, hu_zero y, hα0, mul_zero, add_zero]
-  refine ⟨(-α)⁻¹ • u, fun y ↦ ?_⟩
-  cases hfy : f y with
-  | bot => exact absurd hfy (hbot y)
-  | top => exact le_top
-  | coe t =>
-    have hyt_mem : (y, t) ∈ realEpigraph f := by
-      rw [mem_realEpigraph_iff]
-      exact hfy.le
-    have hle : L (y, t) ≤ L (x, r) := hLmax (y, t) hyt_mem
-    rw [hL y t, hL x r] at hle
-    rw [← hfx, ← EReal.coe_add, EReal.coe_le_coe_iff]
-    simp only [smul_apply, smul_eq_mul, map_sub]
-    have hinv : (-α)⁻¹ * (u y - u x) ≤ t - r := by
-      rw [inv_mul_le_iff₀ (neg_pos.mpr hα_neg), mul_comm (-α), sub_mul, mul_neg, mul_neg]
-      linarith
-    linarith
-
-/-- If `realEpigraph f` is convex, `f` never attains `⊥`, `f x < ⊤`, and `f` is continuous at `x`,
-then `fenchelSubdiff f x` is nonempty. -/
-theorem exists_mem_fenchelSubdiff_of_continuousAt
-    {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
-    [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
-    {f : E → EReal} (hconv : Convex ℝ (realEpigraph f)) (hbot : ∀ y : E, f y ≠ ⊥)
-    {x : E} (hx : f x < ⊤) (hcont : ContinuousAt f x) :
-    (fenchelSubdiff f x).Nonempty := by
-  refine exists_mem_fenchelSubdiff_of_eventually_le hconv hbot ?_
-  have hlt : f x < (((f x).toReal + 1 : ℝ) : EReal) := by
-    rw [← EReal.coe_toReal hx.ne (hbot x), EReal.coe_lt_coe_iff]
-    exact lt_add_one _
-  exact ⟨(f x).toReal + 1,
-    Filter.Eventually.mono (hcont.preimage_mem_nhds (Iio_mem_nhds hlt)) fun _ hy ↦ le_of_lt hy⟩
-
-/-- The `interior (dom f)` case of **Rockafellar Theorem 23.4**: on a finite-dimensional real
-normed space `E`, if `realEpigraph f` is convex and `f` never attains `⊥`, then `fenchelSubdiff f x`
-is nonempty at every interior point `x ∈ interior {y | f y < ⊤}` of the effective domain. -/
-theorem exists_mem_fenchelSubdiff_of_mem_interior
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : E → EReal} (hconv : Convex ℝ (realEpigraph f)) (hbot : ∀ y : E, f y ≠ ⊥)
-    {x : E} (hx : x ∈ interior {y : E | f y < ⊤}) :
-    (fenchelSubdiff f x).Nonempty := by
-  have hconv_on : ConvexOn ℝ {y : E | f y < ⊤} (fun y ↦ (f y).toReal) :=
-    convexOn_toReal_of_convex_realEpigraph hconv hbot
-  have hcont_at : ContinuousAt (fun y ↦ (f y).toReal) x :=
-    hconv_on.continuousOn_interior.continuousAt (isOpen_interior.mem_nhds hx)
-  have hU1 : (fun y ↦ (f y).toReal) ⁻¹' Set.Iio ((f x).toReal + 1) ∈ 𝓝 x :=
-    hcont_at.preimage_mem_nhds (Iio_mem_nhds (lt_add_one _))
-  have hU2 : interior {y : E | f y < ⊤} ∈ 𝓝 x := isOpen_interior.mem_nhds hx
-  refine exists_mem_fenchelSubdiff_of_eventually_le hconv hbot
-    ⟨(f x).toReal + 1, Filter.Eventually.mono (Filter.inter_mem hU2 hU1) fun y hy ↦ ?_⟩
-  have hy_top : f y < ⊤ := interior_subset hy.1
-  rw [← EReal.coe_toReal hy_top.ne (hbot y)]
-  exact EReal.coe_le_coe (le_of_lt hy.2)
-
-end FenchelSubdiff
 
 section RealSpecialization
 
