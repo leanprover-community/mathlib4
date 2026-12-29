@@ -125,7 +125,7 @@ theorem charpoly_monic (M : Matrix n n R) : M.charpoly.Monic := by
     simp [monic_X_sub_C]
   rw [← sub_add_cancel (∏ i : n, (X - C (M i i))) M.charpoly] at mon
   rw [Monic] at *
-  rwa [leadingCoeff_add_of_degree_lt] at mon
+  rwa [leadingCoeff_add_eq_right_of_degree_lt] at mon
   rw [charpoly_degree_eq_dim]
   rw [← neg_sub]
   rw [degree_neg]

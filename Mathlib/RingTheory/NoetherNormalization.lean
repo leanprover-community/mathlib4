@@ -166,7 +166,7 @@ lemma varChange_leadingCoeff_isUnit (fne : f ≠ 0) :
       (finSuccEquiv k n ((varChange f) (h v))).leadingCoeff := by
     simp only [map_add, map_sum]
     rw [add_comm]
-    apply leadingCoeff_add_of_degree_lt <| (lt_of_le_of_lt <| degree_sum_le _ _) ?_
+    apply leadingCoeff_add_eq_right_of_degree_lt <| (lt_of_le_of_lt <| degree_sum_le _ _) ?_
     have h2 : h v ≠ 0 := by simpa [h] using mem_support_iff.mp vin
     replace h2 : (finSuccEquiv k n ((varChange f) (h v))) ≠ 0 := fun eq ↦ h2 <|
       by simpa only [map_eq_zero_iff _ (AlgEquiv.injective _)] using eq
