@@ -26,7 +26,7 @@ There are several properties that look like they are stronger than recurrence bu
 follow from it for non-singular maps:
 * `IsRecurrent.frequently_measure_inter_ne_zero`: if a subset `t ⊆ s` has positive measure, then
   for infinitely many `n`, the measure of `t ∩ f^[n] ⁻¹' s` is positive.
-* `IsRecurrent.ae_mem_imp_frequently_image_mem`: `μ`-almost every every point of `s` visits `s`
+* `IsRecurrent.ae_mem_imp_frequently_image_mem`: `μ`-almost every point of `s` visits `s`
   infinitely many times.
 * `isRecurrent_iff_ae_sub_limsup_preimage`: `μ`-almost everywhere, if a point ever visits `s`,
   then it visits `s` infinitely many times.
