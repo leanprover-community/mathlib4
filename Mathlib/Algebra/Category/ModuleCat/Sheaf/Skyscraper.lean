@@ -58,8 +58,7 @@ noncomputable instance skyscraperPresheafObjSMul (X : Cᵒᵖ) :
 
 /--
 The module structure on the value at `X` of the skyscraper presheaf associated to a module `M`
-over the fiber of `R`: sections act componentwise through their germs. Note that this requires
-no case distinction on whether the fiber at `X` is empty (where the empty product is zero).
+over the fiber of `R`: sections act componentwise through their germs.
 -/
 noncomputable instance skyscraperPresheafObjModule (X : Cᵒᵖ) :
     Module (R.obj X)
