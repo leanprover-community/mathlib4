@@ -270,6 +270,8 @@ def ofComplex : OpenPartialHomeomorph ℂ 𝔻 := (isOpenEmbedding_coe.toOpenPar
 theorem ofComplex_coe (z : 𝔻) : ofComplex (z : ℂ) = z :=
   isOpenEmbedding_coe.toOpenPartialHomeomorph_left_inv ..
 
+@[simp] lemma coe_symm_ofComplex : ⇑ofComplex.symm = UnitDisc.coe := rfl
+
 theorem ofComplex_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ofComplex z = mk z hz :=
   ofComplex_coe (mk z hz)
 
