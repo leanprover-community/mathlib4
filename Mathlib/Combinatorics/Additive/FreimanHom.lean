@@ -262,13 +262,13 @@ lemma isMulFreimanIso_two :
 @[to_additive] lemma IsMulFreimanIso.subset (hA : A₁ ⊆ A₂) (hf : IsMulFreimanIso n A₂ B₂ f)
     (hf' : BijOn f A₁ B₁) : IsMulFreimanIso n A₁ B₁ f where
   bijOn := hf'
-  map_prod_eq_map_prod s t hsA htA hs ht := by
-    refine hf.map_prod_eq_map_prod (fun a ha ↦ hA (hsA ha)) (fun a ha ↦ hA (htA ha)) hs ht
+  map_prod_eq_map_prod _ _ hsA htA hs ht := hf.map_prod_eq_map_prod (fun _ ha ↦ hA (hsA ha))
+    (fun _ ha ↦ hA (htA ha)) hs ht
 
 @[to_additive]
 lemma isMulFreimanHom_const {b : β} (hb : b ∈ B) : IsMulFreimanHom n A B fun _ ↦ b where
   mapsTo _ _ := hb
-  map_prod_eq_map_prod s t _ _ hs ht _ := by simp only [map_const', hs, prod_replicate, ht]
+  map_prod_eq_map_prod s t _ _ hs ht _ := by simp [hs, ht]
 
 @[to_additive (attr := simp)]
 lemma isMulFreimanHom_zero_iff : IsMulFreimanHom 0 A B f ↔ MapsTo f A B :=
@@ -431,7 +431,7 @@ open Fin.CommRing
 private lemma aux (hm : m ≠ 0) (hkmn : m * k ≤ n) : k < (n + 1) :=
   Nat.lt_succ_iff.2 <| le_trans (Nat.le_mul_of_pos_left _ hm.bot_lt) hkmn
 
-/-- **No wrap-around principle**.
+/-- *No wrap-around principle*.
 
 The first `k + 1` elements of `Fin (n + 1)` are `m`-Freiman isomorphic to the first `k + 1` elements
 of `ℕ` assuming there is no wrap-around. -/
@@ -451,13 +451,13 @@ lemma isAddFreimanIso_Iic (hm : m ≠ 0) (hkmn : m * k ≤ n) :
       simpa [le_iff_val_le_val, -val_fin_le, Nat.mod_eq_of_lt, aux hm hkmn] using huk
     exact ⟨congr_arg _, CharP.natCast_injOn_Iio _ (n + 1) (this hsA hs) (this htA ht)⟩
 
-/-- **No wrap-around principle**.
+/-- *No wrap-around principle*.
 
 The first `k` elements of `Fin (n + 1)` are `m`-Freiman isomorphic to the first `k` elements of `ℕ`
 assuming there is no wrap-around. -/
 lemma isAddFreimanIso_Iio (hm : m ≠ 0) (hkmn : m * k ≤ n) :
     IsAddFreimanIso m (Iio (k : Fin (n + 1))) (Iio k) val := by
-  obtain _ | k := k
+  obtain - | k := k
   · simp
   have hkmn' : m * k ≤ n := (Nat.mul_le_mul_left _ k.le_succ).trans hkmn
   convert isAddFreimanIso_Iic hm hkmn' using 1 <;> ext x

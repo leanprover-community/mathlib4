@@ -30,7 +30,7 @@ Let `K` be a field, `A` be a `K`-algebra and `L` be a field extension of `K`.
 
 ## References
 
-- {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
+* {cite "iversen"}[B. Iversen, _Generic Local Structure of the Morphisms in Commutative Algebra_]
 -/
 
 public section
@@ -104,7 +104,6 @@ lemma of_isSeparable [Algebra.IsSeparable K L] : FormallyEtale K L := by
   have : ∀ k : L, ∃! g : K⟮k⟯ →ₐ[K] B,
       (Ideal.Quotient.mkₐ K I).comp g = f.comp (IsScalarTower.toAlgHom K _ L) := by
     intro k
-    have := IsSeparable.of_algHom _ _ (IsScalarTower.toAlgHom K (K⟮k⟯) L)
     have := IntermediateField.adjoin.finiteDimensional
       (Algebra.IsSeparable.isSeparable K k).isIntegral
     have := FormallyEtale.of_isSeparable_aux K (K⟮k⟯)
@@ -127,7 +126,6 @@ lemma of_isSeparable [Algebra.IsSeparable K L] : FormallyEtale K L := by
     have : FiniteDimensional K K⟮x, y⟯ := by
       apply IntermediateField.finiteDimensional_adjoin
       intro x _; exact (Algebra.IsSeparable.isSeparable K x).isIntegral
-    have := IsSeparable.of_algHom _ _ (IsScalarTower.toAlgHom K (K⟮x, y⟯) L)
     obtain ⟨⟨α, hα⟩, e⟩ := Field.exists_primitive_element K K⟮x, y⟯
     apply_fun (IntermediateField.map (IntermediateField.val _)) at e
     rw [IntermediateField.adjoin_map, ← AlgHom.fieldRange_eq_map] at e
@@ -245,7 +243,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma equivPiOfIsSepClosed_comap {B : Type*} [CommRing B] [EssFiniteType K A] [FormallyEtale K A]
     [Algebra K B] [EssFiniteType K B] [FormallyEtale K B] [IsSepClosed K]
     (f : A →ₐ[K] B) (x : A) (p : PrimeSpectrum B) :
-    equivPiOfIsSepClosed K A x (p.comap f.toRingHom) = equivPiOfIsSepClosed K B (f x) p := by
+    equivPiOfIsSepClosed K A x (p.comap f) = equivPiOfIsSepClosed K B (f x) p := by
   dsimp [equivPiOfIsSepClosed]
   simp only [Equiv.piCongrLeft_symm_apply, AlgEquiv.piCongrRight_apply,
     IsArtinianRing.primeSpectrumEquivMaximalSpectrum_apply_asIdeal, PrimeSpectrum.comap_asIdeal,

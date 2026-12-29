@@ -44,7 +44,7 @@ variable
 
 variable (f x) in
 /--
-A function is **meromorphic in normal form** at `x` if it vanishes around `x` or if it can locally
+A function is *meromorphic in normal form* at `x` if it vanishes around `x` or if it can locally
 be written as `fun z ↦ (z - x) ^ n • g` where `g` is analytic and does not vanish at `x`.
 -/
 @[fun_prop]
@@ -112,7 +112,7 @@ theorem meromorphicNFAt_iff_analyticAt_or :
   rw [meromorphicNFAt_iff_analyticAt_or] at hf
   rcases hf with h | h
   · exact h.meromorphicAt
-  · obtain ⟨hf, _⟩ := h
+  · obtain ⟨hf, -⟩ := h
     exact hf
 
 open Asymptotics in
@@ -144,7 +144,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_nonneg_iff_analyticAt (hf : Meromorph
     0 ≤ meromorphicOrderAt f x ↔ AnalyticAt 𝕜 f x := by
   constructor <;> intro h₂f
   · rw [meromorphicNFAt_iff_analyticAt_or] at hf
-    rcases hf with h | ⟨_, h₃f, _⟩
+    rcases hf with h | ⟨-, h₃f, -⟩
     · exact h
     · by_contra h'
       exact lt_irrefl 0 (lt_of_le_of_lt h₂f h₃f)
@@ -201,7 +201,7 @@ theorem MeromorphicNFAt.meromorphicOrderAt_eq_zero_iff (hf : MeromorphicNFAt f x
 -/
 
 /--
-**Local identity theorem**: two meromorphic functions in normal form agree in a neighborhood iff
+*Local identity theorem*: two meromorphic functions in normal form agree in a neighborhood iff
 they agree in a pointed neighborhood.
 
 See `ContinuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE` for the analogous statement for
@@ -444,7 +444,7 @@ composition with an analytic function of nonvanishing derivative, such as transl
 theorem meromorphicNFAt_comp_iff_of_deriv_ne_zero [CompleteSpace 𝕜] [CharZero 𝕜] {x : 𝕜}
     {g : 𝕜 → 𝕜} (hg : AnalyticAt 𝕜 g x) (hg' : deriv g x ≠ 0) :
     MeromorphicNFAt (f ∘ g) x ↔ MeromorphicNFAt f (g x) := by
-  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_of_deriv_ne_zero hg hg',
+  simp [meromorphicNFAt_iff_analyticAt_or, analyticAt_comp_iff_left_of_deriv_ne_zero hg hg',
     meromorphicAt_comp_iff_of_deriv_ne_zero hg hg',
     meromorphicOrderAt_comp_of_deriv_ne_zero hg hg']
 
@@ -521,7 +521,7 @@ theorem meromorphicNFAt_toMeromorphicNFAt :
       simp only [toMeromorphicNFAt, hf, ↓reduceDIte, ← hn, WithTop.coe_zero,
         WithTop.coe_eq_zero, ne_eq, Function.update_self, sub_self]
       split_ifs with h₃f
-      · obtain ⟨h₁G, _, h₃G⟩ :=
+      · obtain ⟨h₁G, -, h₃G⟩ :=
           Classical.choose_spec ((meromorphicOrderAt_eq_int_iff hf).1 (h₃f ▸ hn.symm))
         apply Filter.EventuallyEq.eq_of_nhds
         apply (h₁G.continuousAt.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE (by fun_prop)).1

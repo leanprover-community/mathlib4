@@ -43,18 +43,17 @@ lemma divisorsAntidiagonalFactors_one (x : Nat.divisorsAntidiagonal 1) :
   simp only [mul_eq_one, ne_eq, one_ne_zero, not_false_eq_true, and_true] at h
   simp [divisorsAntidiagonalFactors, h.1, h.2]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The equivalence from the union over `n` of `Nat.divisorsAntidiagonal n` to `ℕ+ × ℕ+`
 given by sending `n = a * b` to `(a, b)`. -/
 def sigmaAntidiagonalEquivProd : (Σ n : ℕ+, Nat.divisorsAntidiagonal n) ≃ ℕ+ × ℕ+ where
   toFun x := divisorsAntidiagonalFactors x.1 x.2
   invFun x :=
-    ⟨⟨x.1.val * x.2.val, mul_pos x.1.property x.2.property⟩, ⟨x.1, x.2⟩,
+    ⟨⟨x.fst.val * x.snd.val, mul_pos x.fst.pos x.snd.pos⟩, ⟨x.fst, x.snd⟩,
       by simp [Nat.mem_divisorsAntidiagonal]⟩
   left_inv := by
     rintro ⟨n, ⟨k, l⟩, h⟩
     rw [Nat.mem_divisorsAntidiagonal] at h
-    ext <;> simp [divisorsAntidiagonalFactors, ← PNat.coe_injective.eq_iff, h.1]
+    ext <;> simp [divisorsAntidiagonalFactors, h.1]
   right_inv _ := rfl
 
 lemma sigmaAntidiagonalEquivProd_symm_apply_fst (x : ℕ+ × ℕ+) :
@@ -86,12 +85,13 @@ private lemma summable_divisorsAntidiagonal_aux (k : ℕ) {r : 𝕜} (hr : ‖r�
   · simp only [norm_mul, norm_pow, tsum_fintype, Finset.univ_eq_attach]
     apply Summable.of_nonneg_of_le (f := fun c : ℕ+ ↦ ‖(c : 𝕜) ^ (k + 1) * r ^ (c : ℕ)‖)
       (fun b ↦ Finset.sum_nonneg (fun _ _ ↦ mul_nonneg (by simp) (by simp))) (fun b ↦ ?_)
-      (by apply (summable_norm_pow_mul_geometric_of_norm_lt_one (k + 1) hr).subtype)
+      ((summable_norm_pow_mul_geometric_of_norm_lt_one (k + 1) hr).comp_injective
+        Pos.val_injective)
     transitivity ∑ _ ∈ (b : ℕ).divisors, ‖(b : 𝕜)‖ ^ k * ‖r ^ (b : ℕ)‖
     · rw [(b : ℕ).divisorsAntidiagonal.sum_attach (fun x ↦ ‖(x.2 : 𝕜)‖ ^ _ * _ ^ (x.1 * x.2)),
           sum_divisorsAntidiagonal ((fun x y ↦ ‖(y : 𝕜)‖ ^ k * _ ^ (x * y)))]
       gcongr with i hi
-      · simpa using! le_of_dvd b.property (div_dvd_of_dvd (dvd_of_mem_divisors hi))
+      · simpa using! le_of_dvd b.pos (div_dvd_of_dvd (dvd_of_mem_divisors hi))
       · rw [norm_pow, mul_comm, Nat.div_mul_cancel (dvd_of_mem_divisors hi)]
     · simp only [norm_pow, Finset.sum_const, nsmul_eq_mul, ← mul_assoc, add_comm k 1, pow_add,
         pow_one, norm_mul]
@@ -110,7 +110,7 @@ theorem tsum_prod_pow_eq_tsum_sigma (k : ℕ) {r : 𝕜} (hr : ‖r‖ < 1) :
   suffices ∑' c : ℕ+ × ℕ+, c.2 ^ k * r ^ (c.1 * c.2 : ℕ) =
     ∑' e : ℕ+, σ k e * r ^ (e : ℕ) by rwa [← (summable_prod_mul_pow k hr).tsum_prod]
   simp only [← sigmaAntidiagonalEquivProd.tsum_eq, sigmaAntidiagonalEquivProd,
-    divisorsAntidiagonalFactors, PNat.mk_coe, Equiv.coe_fn_mk, sigma_eq_sum_div, cast_sum,
+    divisorsAntidiagonalFactors, Equiv.coe_fn_mk, sigma_eq_sum_div, cast_sum,
     cast_pow, Summable.tsum_sigma (summable_divisorsAntidiagonal_aux k hr :)]
   refine tsum_congr fun n ↦ ?_
   simpa [tsum_fintype, Finset.sum_mul,
@@ -140,6 +140,6 @@ lemma tendsto_zero_geometric_tsum_pnat {r : 𝕜} (hr : ‖r‖ < 1) :
     simp_rw [← this, pow_zero, add_sub_cancel_left, mul_comm, pow_mul]
   rw [funext h2, (by simp : 𝓝 (0 : 𝕜) = 𝓝 ((1 - 0)⁻¹ - 1)), tendsto_sub_const_iff,
     tendsto_inv_iff₀ (by simp), tendsto_const_sub_iff]
-  exact (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hr).comp tendsto_PNat_val_atTop_atTop
+  exact (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hr).comp Pos.tendsto_val_atTop_atTop
 
 end tsum

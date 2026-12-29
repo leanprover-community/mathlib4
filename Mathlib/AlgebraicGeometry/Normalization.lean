@@ -89,8 +89,6 @@ lemma coequifibered_normalizationDiagramMap :
     U.property.isLocalization_basicOpen _
   have : IsLocalization.Away ((algebraMap ↑Γ(Y, U.val) ↑Γ(X, f ⁻¹ᵁ U.val)) r)
       Γ(X, f ⁻¹ᵁ Y.basicOpen r) := by
-    let : Algebra Γ(X, f ⁻¹ᵁ U.val) Γ(X, X.basicOpen (f.app _ r)) :=
-      (X.presheaf.map (homOfLE (X.basicOpen_le _)).op).hom.toAlgebra
     dsimp +instances [inst]
     rw! (castMode := .all) [f.preimage_basicOpen r]
     exact isLocalization_basicOpen_of_qcqs (f.isCompact_preimage U.property.isCompact)
@@ -197,13 +195,14 @@ lemma toNormalization_fromNormalization :
 
 set_option backward.isDefEq.respectTransparency false in
 instance : IsIntegralHom f.fromNormalization := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @IsIntegralHom) _
+  rw [← isIntegralHom_apply,
+    IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := isIntegralHom) _
     (iSup_affineOpens_eq_top _)]
   intro U
   let e := IsOpenImmersion.isoOfRangeEq (f.fromNormalization ⁻¹ᵁ U).ι (f.normalizationOpenCover.f U)
       (by simpa using congr($(f.fromNormalization_preimage U).carrier))
-  rw [← MorphismProperty.cancel_left_of_respectsIso @IsIntegralHom e.inv,
-    ← MorphismProperty.cancel_right_of_respectsIso @IsIntegralHom _ U.property.isoSpec.hom]
+  rw [← MorphismProperty.cancel_left_of_respectsIso isIntegralHom e.inv,
+    ← MorphismProperty.cancel_right_of_respectsIso isIntegralHom _ U.property.isoSpec.hom]
   have : (f.normalizationDiagramMap.app (.op U)).hom.IsIntegral := by
     let := (f.app U).hom.toAlgebra
     change (algebraMap Γ(Y, U) (integralClosure Γ(Y, U) Γ(X, f ⁻¹ᵁ U))).IsIntegral
@@ -306,14 +305,14 @@ instance [IsIntegralHom f] : IsIso f.toNormalization := by
     (R := Γ(Y, U.val)) (A := ↑Γ(X, f ⁻¹ᵁ U.val))).toCommRingCatIso.op).hom)
 
 instance [IsAffineHom f] : IsAffineHom f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @IsAffineHom) (W' := @IsSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := isAffineHom) (W' := isSeparated) _ f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance
 
 instance : QuasiCompact f.toNormalization := by
-  apply MorphismProperty.of_postcomp (W := @QuasiCompact)
-      (W' := @QuasiSeparated) _ f.fromNormalization
+  apply MorphismProperty.of_postcomp (W := quasiCompact)
+      (W' := quasiSeparated) _ f.fromNormalization
   · infer_instance
   · rw [Hom.toNormalization_fromNormalization]
     infer_instance
@@ -406,7 +405,6 @@ lemma toNormalization_normalizationDesc (H : f = f₁ ≫ f₂) :
     f.toNormalization ≫ f.normalizationDesc f₁ f₂ H = f₁ := by
   refine Scheme.Cover.hom_ext (X.openCoverOfIsOpenCover _
     (.comap (iSup_affineOpens_eq_top Y) f.base.hom)) _ _ fun U ↦ ?_
-  let := (f.app U.val).hom.toAlgebra
   refine (Scheme.Hom.ι_toNormalization_assoc ..).trans ?_
   dsimp [normalizationOpenCover, normalizationDesc]
   simp only [colimit.ι_desc, ← Spec.map_comp_assoc]
@@ -645,7 +643,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       (g.appLE U V hVU) (f.normalizationObjIso hU).hom (𝟙 _) (𝟙 _)
       (by simp [Scheme.Hom.fromNormalization_app _ hU]) (by simp) ≫
     (CommRingCat.isPushout_tensorProduct ..).flip.isoPushout.inv ≫
-    (RingEquiv.ofBijective ψ.toRingHom hψ).toCommRingCatIso.hom ≫
+    (RingEquiv.ofBijective ψ hψ).toCommRingCatIso.hom ≫
     ((pullback.snd f g).normalizationObjIso hV).inv ≫
     (pullback.snd f g).normalization.presheaf.map (eqToHom
       (by simp only [W, ← Scheme.Hom.comp_preimage, Scheme.Hom.normalizationPullback_snd])).op
@@ -668,7 +666,7 @@ instance [Smooth g] : IsIso (f.normalizationPullback g) := by
       rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
       exact Scheme.Hom.preimage_mono _ hVU
     trans (f.normalizationObjIso hU).hom ≫ CommRingCat.ofHom
-        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val.toRingHom ≫ (pullback.fst f g).appLE _ _ H
+        (integralClosure Γ(S, U) Γ(X, f ⁻¹ᵁ U)).val ≫ (pullback.fst f g).appLE _ _ H
     · rw [reassoc_of% Scheme.Hom.normalizationObjIso_hom_val, Scheme.Hom.appLE_comp_appLE]
     · congr 1
       ext x

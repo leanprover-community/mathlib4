@@ -237,7 +237,7 @@ theorem simple_mul_simple_pow (i i' : B) : (s i * s i') ^ M i i' = 1 := by
 /-- The simple reflections of `W` generate `W` as a group. -/
 theorem subgroupClosure_range_simple : Subgroup.closure (range cs.simple) = ⊤ := by
   unfold simple
-  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← MonoidHom.map_closure,
+  rw [Set.range_comp', ← MulEquiv.coe_toMonoidHom, ← Subgroup.map_closure,
     CoxeterMatrix.subgroupClosure_range_simple, Subgroup.map_top]
   exact MonoidHom.range_eq_top.2 (MulEquiv.surjective _)
 
@@ -378,7 +378,7 @@ theorem wordProd_surjective : Surjective cs.wordProd := by
   apply cs.simple_induction_left w
   · use []
     rw [wordProd_nil]
-  · rintro _ i ⟨ω, rfl⟩
+  · rintro - i ⟨ω, rfl⟩
     use i :: ω
     rw [wordProd_cons]
 
@@ -435,7 +435,7 @@ lemma listTake_alternatingWord (i j : B) (p k : ℕ) (h : k < 2 * p) :
     if Even k then alternatingWord i j k else alternatingWord j i k := by
   induction k with
     | zero =>
-      simp only [take_zero, Even.zero, ↓reduceIte, alternatingWord]
+      simp [Even.zero, ↓reduceIte, alternatingWord]
     | succ k h' =>
       have hk : k < 2 * p := by lia
       apply h' at hk
