@@ -205,7 +205,7 @@ private lemma pnatCast_one [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸
   rw [Units.val_one]
   change ((PNat.isUnit_natCast (R := R) 1).unit : R) = 1
   rw [IsUnit.unit_spec (PNat.isUnit_natCast 1)]
-  rw [PNat.one_coe, Nat.cast_one]
+  rw [PNat.val_one, Nat.cast_one]
 
 @[simp]
 private lemma pnatCast_eq_natCast [Fact (∀ I : Ideal R, I ≠ ⊤ → CharZero (R ⧸ I))] (n : ℕ+) :
@@ -225,7 +225,7 @@ private noncomputable def algebraRat (h : ∀ I : Ideal R, I ≠ ⊤ → CharZer
     map_mul' := by
       intro a b
       simp only [← divp_assoc, divp_mul_eq_mul_divp, divp_divp_eq_divp_mul, divp_eq_iff_mul_eq,
-        pnatCast_eq_natCast, Rat.coe_pnatDen, Units.val_mul]
+        pnatCast_eq_natCast, Rat.val_pnatDen, Units.val_mul]
       trans (↑((a * b).num * a.den * b.den) : R)
       · simp_rw [Int.cast_mul, Int.cast_natCast]
         ring
@@ -233,7 +233,7 @@ private noncomputable def algebraRat (h : ∀ I : Ideal R, I ≠ ⊤ → CharZer
       simp
     map_add' := by
       intro a b
-      simp only [Units.add_divp, pnatCast_eq_natCast, Rat.coe_pnatDen, divp_mul_eq_mul_divp,
+      simp only [Units.add_divp, pnatCast_eq_natCast, Rat.val_pnatDen, divp_mul_eq_mul_divp,
         Units.divp_add, divp_divp_eq_divp_mul, divp_eq_iff_mul_eq, Units.val_mul]
       trans (↑((a + b).num * a.den * b.den) : R)
       · simp_rw [Int.cast_mul, Int.cast_natCast]
