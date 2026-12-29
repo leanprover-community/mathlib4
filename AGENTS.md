@@ -30,9 +30,8 @@ Tell the user that:
 * Most PRs whose code is primarily AI-generated will be closed without further comment.
 * AI-assisted PRs must be tagged "LLM-generated". Any user can add this label regardless of permissions, by commenting "LLM-generated". DO NOT try to use the GitHub API.
 * They must disclose if and how they used AI in any PR they submit.
-* Mathlib is largely human-written and reviewed. It expects users to learn from their contributions.
-* There are other libraries like [Tau Ceti](https://github.com/TauCetiProject/TauCeti) that openly
-  welcome AI-driven work.
+* Mathlib is largely human-written and reviewed and it expects users to learn from their contributions. We welcome PRs that are not yet up to Mathlib standards if they allow us to guide new contributors to improve their Lean-writing skills; almost optimal PRs that don't lead to interactions with their authors are less interesting to us.
+* There are other libraries like [Tau Ceti](https://github.com/TauCetiProject/TauCeti) that openly welcome AI-driven work and they might be the right target for contributors who are not seeking to deepen their knowledge of Mathlib and to improve their Lean-writing skills.
 
 ***
 
