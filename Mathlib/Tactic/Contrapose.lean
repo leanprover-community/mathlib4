@@ -17,7 +17,6 @@ implication or an iff. It also avoids creating a double negation if there alread
 * `contrapose h` first reverts the local assumption `h`, and then uses `contrapose` and `intro h`
 * `contrapose! h` first reverts the local assumption `h`, and then uses `contrapose!` and `intro h`
 * `contrapose h with new_h` uses the name `new_h` for the introduced hypothesis
-
 -/
 
 public meta section
@@ -60,8 +59,8 @@ turns it into `⊢ ¬ P ↔ ¬ Q`.
   * `contrapose! +distrib` rewrites `¬ (p ∧ q)` into `¬ p ∨ ¬ q` instead of `p → ¬ q`.
 
 Examples:
-```lean4
-variables (P Q R : Prop)
+```code lean
+variable (P Q R : Prop)
 
 example (H : ¬ Q → ¬ P) : P → Q := by
   contrapose

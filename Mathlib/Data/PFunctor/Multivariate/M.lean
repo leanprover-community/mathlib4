@@ -40,15 +40,13 @@ its valid paths to values of `α`
 The difference with the polynomial functor of an initial algebra is
 that `A` is a possibly infinite tree.
 
-## Reference
+## References
 
 * Jeremy Avigad, Mario M. Carneiro and Simon Hudon.
-  [*Data Types as Quotients of Polynomial Functors*][avigad-carneiro-hudon2019]
+  {cite "avigad-carneiro-hudon2019"}[_Data Types as Quotients of Polynomial Functors_]
 -/
 
 @[expose] public section
-
-
 
 universe u v
 
@@ -229,10 +227,10 @@ theorem M.bisim {α : TypeVec n} (R : P.M α → P.M α → Prop)
     refine
       PFunctor.M.bisim (fun a₁ a₂ => ∃ x y, R x y ∧ x.1 = a₁ ∧ y.1 = a₂) ?_ _ _
         ⟨⟨a₁, f₁⟩, ⟨a₂, f₂⟩, r, rfl, rfl⟩
-    rintro _ _ ⟨⟨a₁, f₁⟩, ⟨a₂, f₂⟩, r, rfl, rfl⟩
+    rintro - - ⟨⟨a₁, f₁⟩, ⟨a₂, f₂⟩, r, rfl, rfl⟩
     rcases h _ _ r with ⟨a', f', f₁', f₂', e₁, e₂, h'⟩
     rcases M.bisim_lemma P e₁ with ⟨g₁', e₁', rfl, rfl⟩
-    rcases M.bisim_lemma P e₂ with ⟨g₂', e₂', _, rfl⟩
+    rcases M.bisim_lemma P e₂ with ⟨g₂', e₂', -, rfl⟩
     rw [e₁', e₂']
     exact ⟨_, _, _, rfl, rfl, fun b => ⟨_, _, h' b, rfl, rfl⟩⟩
   subst this
@@ -283,7 +281,7 @@ theorem M.bisim' {α : TypeVec n} (R : P.M α → P.M α → Prop)
     (x y) (r : R x y) : x = y := by
   have := M.bisim₀ P (Relation.EqvGen R) ?_ ?_
   · solve_by_elim [Relation.EqvGen.rel]
-  · apply Relation.EqvGen.is_equivalence
+  · apply Relation.EqvGen.equivalence
   · clear r x y
     introv Hr
     have : ∀ x y, R x y → Relation.EqvGen R x y := @Relation.EqvGen.rel _ R

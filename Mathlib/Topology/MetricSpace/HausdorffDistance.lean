@@ -21,12 +21,14 @@ expressed in the setting of emetric spaces.
 ## Main definitions
 
 This file introduces:
+
 * `Metric.infEDist x s`, the infimum edistance of a point `x` to a set `s` in an emetric space
 * `Metric.hausdorffEDist s t`, the Hausdorff edistance of two sets in an emetric space
 * Versions of these notions on metric spaces, called respectively `Metric.infDist`
   and `Metric.hausdorffDist`
 
 ## Main results
+
 * `infEDist_closure`: the edistance to a set and its closure coincide
 * `Metric.mem_closure_iff_infEDist_zero`: a point `x` belongs to the closure of `s` iff
   `infEDist x s = 0`
@@ -34,24 +36,22 @@ This file introduces:
   which attains this edistance
 * `IsOpen.exists_iUnion_isClosed`: every open set `U` can be written as the increasing union
   of countably many closed subsets of `U`
-
 * `hausdorffEDist_closure`: replacing a set by its closure does not change the Hausdorff edistance
 * `hausdorffEDist_zero_iff_closure_eq_closure`: two sets have Hausdorff edistance zero
   iff their closures coincide
 * the Hausdorff edistance is symmetric and satisfies the triangle inequality
 * in particular, closed sets in an emetric space are an emetric space
   (this is shown in `EMetricSpace.Closeds.emetricSpace`)
-
 * versions of these notions on metric spaces
 * `hausdorffEDist_ne_top_of_nonempty_of_bounded`: if two sets in a metric space
   are nonempty and bounded in a metric space, they are at finite Hausdorff edistance.
 
 ## Tags
+
 metric space, Hausdorff distance
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -61,13 +61,13 @@ open scoped Topology
 
 universe u v w
 
-variable {ι : Sort*} {α : Type u} {β : Type v}
+variable {ι : Sort*} {α : Type u} {X : Type v}
 
 namespace Metric
 
 section InfEDist
 
-variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] {x y : α} {s t : Set α} {Φ : α → β}
+variable [PseudoEMetricSpace α] [PseudoEMetricSpace X] {x y : α} {s t : Set α} {Φ : α → X}
 
 /-! ### Distance of a point to a set as a function into `ℝ≥0∞`. -/
 
@@ -182,7 +182,7 @@ theorem infEDist_closure_pos_iff_notMem_closure {x : α} {E : Set α} :
 theorem exists_real_pos_lt_infEDist_of_notMem_closure {x : α} {E : Set α} (h : x ∉ closure E) :
     ∃ ε : ℝ, 0 < ε ∧ ENNReal.ofReal ε < infEDist x E := by
   rw [← infEDist_pos_iff_notMem_closure, ENNReal.lt_iff_exists_real_btwn] at h
-  rcases h with ⟨ε, ⟨_, ⟨ε_pos, ε_lt⟩⟩⟩
+  rcases h with ⟨ε, ⟨-, ⟨ε_pos, ε_lt⟩⟩⟩
   exact ⟨ε, ⟨ENNReal.ofReal_pos.mp ε_pos, ε_lt⟩⟩
 
 theorem disjoint_closedEBall_of_lt_infEDist {r : ℝ≥0∞} (h : r < infEDist x s) :
@@ -226,7 +226,7 @@ theorem _root_.IsOpen.exists_iUnion_isClosed {U : Set α} (hU : IsOpen U) :
   show Monotone F
   intro m n hmn x hx
   simp only [F, mem_Ici, mem_preimage] at hx ⊢
-  apply le_trans (pow_le_pow_right_of_le_one' a_lt_one.le hmn) hx
+  apply le_trans (pow_le_pow_right_of_le_one a_lt_one.le hmn) hx
 
 theorem _root_.IsCompact.exists_infEDist_eq_edist (hs : IsCompact s) (hne : s.Nonempty) (x : α) :
     ∃ y ∈ s, infEDist x s = edist x y := by
@@ -245,7 +245,7 @@ theorem exists_pos_forall_lt_edist (hs : IsCompact s) (ht : IsClosed t) (hst : D
   rcases ENNReal.lt_iff_exists_nnreal_btwn.1 this with ⟨r, h₀, hr⟩
   exact ⟨r, ENNReal.coe_pos.mp h₀, fun y hy z hz => hr.trans_le <| le_infEDist.1 (h hy) z hz⟩
 
-theorem infEDist_prod (x : α × β) (s : Set α) (t : Set β) :
+theorem infEDist_prod (x : α × X) (s : Set α) (t : Set X) :
     infEDist x (s ×ˢ t) = max (infEDist x.1 s) (infEDist x.2 t) := by
   simp_rw +singlePass [infEDist, Prod.edist_eq, iInf_prod, Set.mem_prod, iInf_and, iInf_sup_eq,
     sup_iInf_eq, iInf_sup_eq, sup_iInf_eq]
@@ -256,14 +256,14 @@ end InfEDist
 
 /-- The Hausdorff edistance between two sets is the smallest `r` such that each set
 is contained in the `r`-neighborhood of the other one -/
-@[no_expose] def hausdorffEDist {α : Type u} [PseudoEMetricSpace α] (s t : Set α) : ℝ≥0∞ :=
+@[no_expose] def hausdorffEDist {X : Type u} [PseudoEMetricSpace X] (s t : Set X) : ℝ≥0∞ :=
   (⨆ x ∈ s, infEDist x t) ⊔ ⨆ y ∈ t, infEDist y s
 
 alias hausdorffEDist_def := hausdorffEDist.eq_def
 
 section HausdorffEDist
 
-variable [PseudoEMetricSpace α] [PseudoEMetricSpace β] {x y : α} {s t u : Set α} {Φ : α → β}
+variable [PseudoEMetricSpace α] [PseudoEMetricSpace X] {x y : α} {s t u : Set α} {Φ : α → X}
 
 /-- The Hausdorff edistance of a set to itself vanishes. -/
 @[simp]
@@ -436,7 +436,7 @@ theorem hausdorffEDist_union_le {s₁ s₂ t₁ t₂ : Set α} :
   simp_rw [union_eq_iUnion, sup_eq_iSup]
   convert! hausdorffEDist_iUnion_le with (_ | _)
 
-theorem hausdorffEDist_prod_le {s₁ t₁ : Set α} {s₂ t₂ : Set β} :
+theorem hausdorffEDist_prod_le {s₁ t₁ : Set α} {s₂ t₂ : Set X} :
     hausdorffEDist (s₁ ×ˢ s₂) (t₁ ×ˢ t₂) ≤ max (hausdorffEDist s₁ t₁) (hausdorffEDist s₂ t₂) := by
   refine le_of_forall_ge fun _ _ => ?_
   simp_all only [hausdorffEDist, infEDist_prod, max_le_iff, iSup_le_iff, mem_prod, true_and,
@@ -456,7 +456,7 @@ namespace Metric
 
 section
 
-variable [PseudoMetricSpace α] [PseudoMetricSpace β] {s t u : Set α} {x y : α} {Φ : α → β}
+variable [PseudoMetricSpace α] [PseudoMetricSpace X] {s t u : Set α} {x y : α} {Φ : α → X}
 
 /-! ### Distance of a point to a set as a function into `ℝ`. -/
 
@@ -519,7 +519,8 @@ theorem infDist_lt_iff {r : ℝ} (hs : s.Nonempty) : infDist x s < r ↔ ∃ y �
 the distance between `x` and `y`. -/
 theorem infDist_le_infDist_add_dist : infDist x s ≤ infDist y s + dist x y := by
   rw [infDist, infDist, dist_edist]
-  refine ENNReal.toReal_le_add' infEDist_le_infEDist_add_edist ?_ (flip absurd (edist_ne_top _ _))
+  refine ENNReal.toReal_le_add_of_top_imp_top infEDist_le_infEDist_add_edist ?_
+    (flip absurd (edist_ne_top _ _))
   simp only [infEDist_eq_top_iff, imp_self]
 
 theorem notMem_of_dist_lt_infDist (h : dist x y < infDist x s) : y ∉ s := fun hy =>
@@ -772,7 +773,8 @@ theorem exists_dist_lt_of_hausdorffDist_lt' {r : ℝ} (h : y ∈ t) (H : hausdor
 between `s` and `t` -/
 theorem infDist_le_infDist_add_hausdorffDist (fin : hausdorffEDist s t ≠ ⊤) :
     infDist x t ≤ infDist x s + hausdorffDist s t := by
-  refine toReal_le_add' infEDist_le_infEDist_add_hausdorffEDist (fun h ↦ ?_) (flip absurd fin)
+  refine toReal_le_add_of_top_imp_top infEDist_le_infEDist_add_hausdorffEDist (fun h ↦ ?_)
+    (flip absurd fin)
   rw [infEDist_eq_top_iff, ← not_nonempty_iff_eq_empty] at h ⊢
   rw [hausdorffEDist_comm] at fin
   exact mt (nonempty_of_hausdorffEDist_ne_top · fin) h
@@ -785,7 +787,8 @@ theorem hausdorffDist_image (h : Isometry Φ) :
 /-- The Hausdorff distance satisfies the triangle inequality. -/
 theorem hausdorffDist_triangle (fin : hausdorffEDist s t ≠ ⊤) :
     hausdorffDist s u ≤ hausdorffDist s t + hausdorffDist t u := by
-  refine toReal_le_add' hausdorffEDist_triangle (flip absurd fin) (not_imp_not.1 fun h ↦ ?_)
+  refine toReal_le_add_of_top_imp_top hausdorffEDist_triangle (flip absurd fin)
+    (not_imp_not.1 fun h ↦ ?_)
   rw [hausdorffEDist_comm] at fin
   exact ne_top_of_le_ne_top (add_ne_top.2 ⟨fin, h⟩) hausdorffEDist_triangle
 

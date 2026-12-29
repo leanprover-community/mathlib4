@@ -24,6 +24,7 @@ In order to obtain a disintegration for any standard Borel space `Ω`, we use th
 measurably into `ℝ`: it then suffices to define a suitable kernel for `Ω = ℝ`.
 
 For `κ : Kernel α (β × ℝ)`, the construction of the conditional kernel proceeds as follows:
+
 * Build a measurable function `f : (α × β) → ℚ → ℝ` such that for all measurable sets
   `s` and all `q : ℚ`, `∫ x in s, f (a, x) q ∂(Kernel.fst κ a) = (κ a).real (s ×ˢ Iic (q : ℝ))`.
   We restrict to `ℚ` here to be able to prove the measurability.
@@ -34,6 +35,7 @@ For `κ : Kernel α (β × ℝ)`, the construction of the conditional kernel pro
 
 The first step (building the measurable function on `ℚ`) is done differently depending on whether
 `α` is countable or not.
+
 * If `α` is countable, we can provide for each `a : α` a function `f : β → ℚ → ℝ` and proceed as
   above to obtain a `Kernel β ℝ`. Since `α` is countable, measurability is not an issue and we can
   put those together into a `Kernel (α × β) ℝ`. The construction of that `f` is done in
@@ -82,7 +84,7 @@ lemma isRatCondKernelCDFAux_density_Iic (κ : Kernel α (γ × ℝ)) [IsFiniteKe
     IsRatCondKernelCDFAux (fun (p : α × γ) q ↦ density κ (fst κ) p.1 p.2 (Iic q)) κ (fst κ) where
   measurable := measurable_pi_iff.mpr fun _ ↦ measurable_density κ (fst κ) measurableSet_Iic
   mono' a q r hqr :=
-    ae_of_all _ fun c ↦ density_mono_set le_rfl a c (Iic_subset_Iic.mpr (by exact_mod_cast hqr))
+    ae_of_all _ fun c ↦ density_mono_set le_rfl a c (Iic_subset_Iic.mpr (mod_cast hqr))
   nonneg' _ _ := ae_of_all _ fun _ ↦ density_nonneg le_rfl _ _ _
   le_one' _ _ := ae_of_all _ fun _ ↦ density_le_one le_rfl _ _ _
   tendsto_integral_of_antitone a s hs_anti hs_tendsto := by

@@ -27,9 +27,11 @@ namespace MvPowerSeries
 
 variable {σ τ R S : Type*} [CommRing R] [CommRing S] (p : ℕ) (hp : p ≠ 0)
 
-/-- Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
+/--
+Expand the power series by a factor of p, so `∑ aₙ xⁿ` becomes `∑ aₙ xⁿᵖ`.
 
-See also `PowerSeries.expand`. -/
+See also `PowerSeries.expand`.
+-/
 noncomputable def expand : MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R :=
   substAlgHom (HasSubst.X_pow hp)
 
@@ -239,9 +241,9 @@ theorem map_frobenius_expand {f : MvPowerSeries σ R} :
     MvPowerSeries.map (frobenius R p) ((trunc' R (p • n) f).expand p) := by
     simp only [MvPolynomial.map_expand, ← expand_eq_expand p hp, map_expand]
     congr
-  rw [trunc'_map, trunc'_expand, ← trunc'_trunc'_pow (Nat.one_le_iff_ne_zero.mpr
-    (expChar_ne_zero R p)), ← MvPolynomial.coe_pow p, ← MvPolynomial.map_frobenius_expand, this,
-      trunc'_map, trunc'_expand_trunc' p hp (le_self_nsmul zero_le hp)]
+  rw [trunc'_map, trunc'_expand, ← trunc'_trunc'_pow, ← MvPolynomial.coe_pow p,
+    ← MvPolynomial.map_frobenius_expand, this, trunc'_map,
+    trunc'_expand_trunc' p hp (le_self_nsmul zero_le hp)]
 
 theorem map_iterateFrobenius_expand (f : MvPowerSeries σ R) (n : ℕ) :
     map (iterateFrobenius R p n) (expand (p ^ n) (pow_ne_zero n hp) f) = f ^ p ^ n := by

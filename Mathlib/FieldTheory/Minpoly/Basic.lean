@@ -13,11 +13,9 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
 This file defines the minimal polynomial of an element `x` of an `A`-algebra `B`,
 under the assumption that x is integral over `A`, and derives some basic properties
 such as irreducibility under the assumption `B` is a domain.
-
 -/
 
 @[expose] public section
-
 
 open Polynomial Set Function
 
@@ -28,7 +26,8 @@ section MinPolyDef
 variable (A) [CommRing A] [Ring B] [Algebra A B]
 
 open scoped Classical in
-/-- Suppose `x : B`, where `B` is an `A`-algebra.
+/--
+Suppose `x : B`, where `B` is an `A`-algebra.
 
 The minimal polynomial `minpoly A x` of `x`
 is a monic polynomial with coefficients in `A` of smallest degree that has `x` as its root,
@@ -138,7 +137,7 @@ theorem min {p : A[X]} (pmonic : p.Monic) (hp : Polynomial.aeval x p = 0) :
   delta minpoly; split_ifs with hx
   · refine le_of_not_gt <| degree_lt_wf.not_lt_min _ ?_
     exact ⟨pmonic, hp⟩
-  · simp only [degree_zero, bot_le]
+  · simp
 
 theorem unique' {p : A[X]} (hm : p.Monic) (hp : Polynomial.aeval x p = 0)
     (hl : ∀ q : A[X], degree q < degree p → q = 0 ∨ Polynomial.aeval x q ≠ 0) :
@@ -171,7 +170,8 @@ of `x` over `A`. -/
 theorem eq_of_linearIndependent {p : A[X]} (monic : p.Monic) (hp0 : p.aeval x = 0)
     (n : ℕ) (hpn : p.degree = n) (ind : LinearIndependent A fun i : Fin n ↦ x ^ i.val) :
     minpoly A x = p :=
-  .symm <| unique' _ _ monic hp0 fun q lt ↦ or_iff_not_imp_left.mpr fun ne hq ↦ ne <| ext fun i ↦ by
+  .symm <| unique' _ _ monic hp0 fun q lt ↦ or_iff_not_imp_left.mpr fun ne hq ↦ ne <| by
+    ext i
     rw [q.as_sum_range' _ ((natDegree_lt_iff_degree_lt ne).mpr (hpn ▸ lt))] at hq
     obtain lt | le := lt_or_ge i n
     · simpa using Fintype.linearIndependent_iff.mp ind (q.coeff ·)
@@ -253,7 +253,7 @@ theorem eq_X_sub_C_of_algebraMap_inj (a : A) (hf : Function.Injective (algebraMa
 theorem aeval_ne_zero_of_dvdNotUnit_minpoly {a : A[X]} (hx : IsIntegral A x) (hamonic : a.Monic)
     (hdvd : DvdNotUnit a (minpoly A x)) : Polynomial.aeval x a ≠ 0 := by
   refine fun ha => (min A x hamonic ha).not_gt (degree_lt_degree ?_)
-  obtain ⟨_, c, hu, he⟩ := hdvd
+  obtain ⟨-, c, hu, he⟩ := hdvd
   have hcm := hamonic.of_mul_monic_left (he.subst <| monic hx)
   rw [he, hamonic.natDegree_mul hcm]
   -- TODO: port Nat.lt_add_of_zero_lt_left from lean3 core
