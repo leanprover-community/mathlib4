@@ -1472,4 +1472,3 @@ def monoidalOfPostcompFunctor (e : C ≌ D) (F : E ⥤ C) {F' : E ⥤ D} (i : F 
 end Equivalence
 
 end CategoryTheory
-
