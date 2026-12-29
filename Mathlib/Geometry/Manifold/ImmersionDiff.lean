@@ -85,7 +85,8 @@ lemma congr (hf : IsDiffImmersionAt I I' f x) (hfg : g =ᶠ[𝓝 x] f) : IsDiffI
 
 /-- If `f` is an immersion at `x` and `g` is an immersion at `y`, then `f × g` is an immersion at
 `(x, y)` (all in the sense of differentials). -/
-lemma prodMap {y : N} (hf : IsDiffImmersionAt I I' f x) {g : N → N'}
+lemma prodMap [VectChartedSpace I M] [VectChartedSpace J N]
+    {y : N} (hf : IsDiffImmersionAt I I' f x) {g : N → N'}
     (hg : IsDiffImmersionAt J J' g y) :
     IsDiffImmersionAt (I.prod J) (I'.prod J') (Prod.map f g) (x, y) := by
   rw [isDiffImmersionAt_iff, mfderiv_prodMap hf.mdifferentiableAt hg.mdifferentiableAt]
@@ -98,7 +99,7 @@ lemma of_mfderiv_isInvertible (hf : (mfderiv% f x).IsInvertible) : IsDiffImmersi
 
 /-- If `f` is a local diffeomorphism at `x`, then `f` is an immersion at `x`
 (in the sense of differentials). -/
-lemma _root_.IsLocalDiffeomorphAt.isDiffImmersionAt
+lemma _root_.IsLocalDiffeomorphAt.isDiffImmersionAt [VectChartedSpace I M] [VectChartedSpace I' M']
     (hf : IsLocalDiffeomorphAt I I' n f x) (hn : n ≠ 0) : IsDiffImmersionAt I I' f x :=
   of_mfderiv_isInvertible (hf.isInvertible_mfderiv hn)
 
@@ -110,7 +111,8 @@ lemma _root_.ContinuousLinearEquiv.isDiffImmersionAt (f : E ≃L[𝕜] F) {x : E
 
 /-- If `f` is an immersion at `x`, and `g` is an immersion at `f x` (both in the sense of
 differentials), then `g ∘ f` is an immersion at `x`. -/
-lemma comp {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImmersionAt I I' f x) :
+lemma comp [VectChartedSpace I M]
+    {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImmersionAt I I' f x) :
     IsDiffImmersionAt I J (g ∘ f) x := by
   rw [isDiffImmersionAt_iff, mfderiv_comp x hg.mdifferentiableAt hf.mdifferentiableAt]
   rw [isDiffImmersionAt_iff] at hf hg
@@ -118,22 +120,24 @@ lemma comp {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImme
 
 /-- If `g ∘ f` is an immersion at `x` (of differentials), then (assuming `f` and `g` are
 differentiable at `x` resp. `f x`), `f` is also an immersion at `x`. -/
-lemma of_comp {g : M' → N} (hf : MDiffAt f x) (hg : MDiffAt g (f x))
+lemma of_comp [VectChartedSpace I M] {g : M' → N} (hf : MDiffAt f x) (hg : MDiffAt g (f x))
     (hfg : IsDiffImmersionAt I J (g ∘ f) x) : IsDiffImmersionAt I I' f x := by
   rw [isDiffImmersionAt_iff, mfderiv_comp x hg hf] at hfg
   exact ContinuousLinearMap.HasLeftInverse.of_comp hfg
 
-lemma comp_isInvertible_mfderiv_left (hf : IsDiffImmersionAt I I' f x)
+lemma comp_isInvertible_mfderiv_left [VectChartedSpace J N] (hf : IsDiffImmersionAt I I' f x)
     {f₀ : N → M} {y : N} (hxy : f₀ y = x) (hf₀ : (mfderiv% f₀ y) |>.IsInvertible) :
     IsDiffImmersionAt J I' (f ∘ f₀) y :=
   (hxy ▸ hf).comp (.of_mfderiv_isInvertible hf₀)
 
-lemma comp_isLocalDiffeomorphAt_left (hf : IsDiffImmersionAt I I' f x)
+lemma comp_isLocalDiffeomorphAt_left [VectChartedSpace I M] [VectChartedSpace J N]
+    (hf : IsDiffImmersionAt I I' f x)
     {f₀ : N → M} {y : N} (hxy : f₀ y = x) (hf₀ : IsLocalDiffeomorphAt J I n f₀ y) (hn : n ≠ 0) :
     IsDiffImmersionAt J I' (f ∘ f₀) y :=
   (hxy ▸ hf).comp (hf₀.isDiffImmersionAt hn)
 
-lemma comp_isLocalDiffeomorphAt_left_iff {f₀ : N → M} {y : N} (hxy : f₀ y = x)
+lemma comp_isLocalDiffeomorphAt_left_iff [VectChartedSpace I M] [VectChartedSpace J N]
+    {f₀ : N → M} {y : N} (hxy : f₀ y = x)
     (hf₀ : IsLocalDiffeomorphAt J I n f₀ y) (hn : n ≠ 0) :
     IsDiffImmersionAt I I' f x ↔ IsDiffImmersionAt J I' (f ∘ f₀) y := by
   refine ⟨fun hf ↦ hf.comp_isLocalDiffeomorphAt_left hxy hf₀ hn,
@@ -143,17 +147,19 @@ lemma comp_isLocalDiffeomorphAt_left_iff {f₀ : N → M} {y : N} (hxy : f₀ y 
     (hxy ▸ hf₀.localInverse_isLocalDiffeomorphAt) hn).congr
   exact (hxy ▸ hf₀.localInverse_eventuallyEq_right.symm).fun_comp f
 
-lemma comp_isInvertible_mfderiv_right (hf : IsDiffImmersionAt I I' f x)
+lemma comp_isInvertible_mfderiv_right [VectChartedSpace I M] (hf : IsDiffImmersionAt I I' f x)
     {g : M' → N} (hg : (mfderiv% g (f x)).IsInvertible) :
     IsDiffImmersionAt I J (g ∘ f) x :=
   (IsDiffImmersionAt.of_mfderiv_isInvertible hg).comp hf
 
-lemma comp_isLocalDiffeomorphAt_right (hf : IsDiffImmersionAt I I' f x)
+lemma comp_isLocalDiffeomorphAt_right [VectChartedSpace I M] [VectChartedSpace I' M']
+    [VectChartedSpace J N] (hf : IsDiffImmersionAt I I' f x)
     {g : M' → N} (hg : IsLocalDiffeomorphAt I' J n g (f x)) (hn : n ≠ 0) :
     IsDiffImmersionAt I J (g ∘ f) x :=
   (hg.isDiffImmersionAt hn).comp hf
 
-lemma comp_isLocalDiffeomorphAt_right_iff (hf : ContinuousAt f x)
+lemma comp_isLocalDiffeomorphAt_right_iff [VectChartedSpace I M] [VectChartedSpace I' M']
+    [VectChartedSpace J N] (hf : ContinuousAt f x)
     {g : M' → N} (hg : IsLocalDiffeomorphAt I' J n g (f x)) (hn : n ≠ 0) :
     IsDiffImmersionAt I I' f x ↔  IsDiffImmersionAt I J (g ∘ f) x := by
   refine ⟨fun hf ↦ hf.comp_isLocalDiffeomorphAt_right hg hn, fun h ↦ ?_⟩

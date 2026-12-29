@@ -701,6 +701,53 @@ theorem Metric.exists_contMDiffMap_forall_closedBall_subset
   rw [← Metric.closedEBall_ofReal (hδ0 _).le]
   exact hδ i x hx
 
+/-- Given an open set in a finite-dimensional real manifold, there exists a nonnegative smooth
+function with support equal to `s`. -/
+theorem IsOpen.exists_contMDiff_support_eq {s : Set M} (hs : IsOpen s) :
+    ∃ f : M → ℝ, f.support = s ∧ CMDiff n f ∧ ∀ x, 0 ≤ f x := by
+  rcases SmoothPartitionOfUnity.exists_isSubordinate_chartAt_source I M with ⟨f, hf⟩
+  have A (c : M) : ∃ g : E → ℝ,
+      (∀ x ∈ (extChartAt I c).source, extChartAt I c x ∈ support g ↔ x ∈ s) ∧
+      ContDiff ℝ n g ∧ Set.range g ⊆ Set.Icc 0 1 := by
+    obtain ⟨u, hu, hsu⟩ := continuousOn_iff'.1 (continuousOn_extChartAt_symm (I := I) c) s hs
+    obtain ⟨g, rfl, g_diff, hg⟩ := hu.exists_contDiff_support_eq
+    refine ⟨g, fun x hx ↦ ?_, g_diff, hg⟩
+    simpa [(extChartAt I c).map_source hx, (extChartAt I c).left_inv hx, -extChartAt, -mem_support]
+      using (Set.ext_iff.1 hsu (extChartAt I c x)).symm
+  choose g g_supp g_diff hg using A
+  have hf' {c x} (hx : x ∈ tsupport (f c)) : x ∈ (extChartAt I c).source := by
+    rw [extChartAt_source]; exact hf c hx
+  have h'g : ∀ c x, 0 ≤ g c x := fun c x ↦ (hg c (mem_range_self (f := g c) x)).1
+  have h''g : ∀ c x, 0 ≤ f c x * g c (extChartAt I c x) :=
+    fun c x ↦ mul_nonneg (f.nonneg c x) (h'g c _)
+  refine ⟨fun x ↦ ∑ᶠ c, f c x * g c (extChartAt I c x), ?_, ?_, ?_⟩
+  · refine support_eq_iff.2 ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩
+    · apply ne_of_gt
+      have B : ∃ c, 0 < f c x * g c (extChartAt I c x) := by
+        obtain ⟨c, hc⟩ : ∃ c, 0 < f c x := f.exists_pos_of_mem (mem_univ x)
+        refine ⟨c, mul_pos hc ?_⟩
+        apply lt_of_le_of_ne (h'g _ _) (Ne.symm _)
+        have Hx : x ∈ tsupport (f c) := subset_tsupport _ (ne_of_gt hc)
+        exact (g_supp c x (hf' Hx)).2 hx
+      apply finsum_pos (fun c ↦ h''g c x) B
+      apply (f.locallyFinite.point_finite x).subset
+      exact fun c hc h ↦ hc <| by simp [h]
+    · apply finsum_eq_zero_of_forall_eq_zero
+      intro c
+      by_cases Hx : x ∈ tsupport (f c)
+      · suffices g c (extChartAt I c x) = 0 by simp [-extChartAt, this]
+        rw [← notMem_support, g_supp c x (hf' Hx)]
+        exact hx
+      · have : x ∉ support (f c) := by contrapose Hx; exact subset_tsupport _ Hx
+        rw [notMem_support] at this
+        simp [this]
+  · apply SmoothPartitionOfUnity.contMDiff_finsum_smul
+    intro c x hx
+    exact (g_diff c).contDiffAt.contMDiffAt.comp x (contMDiffAt_extChartAt' (hf c hx))
+  · intro x
+    apply finsum_nonneg (fun c ↦ h''g c x)
+
+@[deprecated IsOpen.exists_contMDiff_support_eq +typeChanged (since := "2026-12-27")]
 lemma IsOpen.exists_contMDiff_support_eq_aux {s : Set H} (hs : IsOpen s) :
     ∃ f : H → ℝ, f.support = s ∧ CMDiff n f ∧ Set.range f ⊆ Set.Icc 0 1 := by
   have h's : IsOpen (I.symm ⁻¹' s) := I.continuous_symm.isOpen_preimage _ hs
@@ -710,53 +757,6 @@ lemma IsOpen.exists_contMDiff_support_eq_aux {s : Set H} (hs : IsOpen s) :
     simp
   · exact f_diff.comp_contMDiff I.contMDiff
   · exact Subset.trans (range_comp_subset_range _ _) f_range
-
-/-- Given an open set in a finite-dimensional real manifold, there exists a nonnegative smooth
-function with support equal to `s`. -/
-theorem IsOpen.exists_contMDiff_support_eq {s : Set M} (hs : IsOpen s) :
-    ∃ f : M → ℝ, f.support = s ∧ CMDiff n f ∧ ∀ x, 0 ≤ f x := by
-  rcases SmoothPartitionOfUnity.exists_isSubordinate_chartAt_source I M with ⟨f, hf⟩
-  have A : ∀ (c : M), ∃ g : H → ℝ,
-      g.support = (chartAt H c).target ∩ (chartAt H c).symm ⁻¹' s ∧
-      CMDiff n g ∧ Set.range g ⊆ Set.Icc 0 1 := by
-    intro i
-    apply IsOpen.exists_contMDiff_support_eq_aux
-    exact OpenPartialHomeomorph.isOpen_inter_preimage_symm _ hs
-  choose g g_supp g_diff hg using A
-  have h'g : ∀ c x, 0 ≤ g c x := fun c x ↦ (hg c (mem_range_self (f := g c) x)).1
-  have h''g : ∀ c x, 0 ≤ f c x * g c (chartAt H c x) :=
-    fun c x ↦ mul_nonneg (f.nonneg c x) (h'g c _)
-  refine ⟨fun x ↦ ∑ᶠ c, f c x * g c (chartAt H c x), ?_, ?_, ?_⟩
-  · refine support_eq_iff.2 ⟨fun x hx ↦ ?_, fun x hx ↦ ?_⟩
-    · apply ne_of_gt
-      have B : ∃ c, 0 < f c x * g c (chartAt H c x) := by
-        obtain ⟨c, hc⟩ : ∃ c, 0 < f c x := f.exists_pos_of_mem (mem_univ x)
-        refine ⟨c, mul_pos hc ?_⟩
-        apply lt_of_le_of_ne (h'g _ _) (Ne.symm _)
-        rw [← mem_support, g_supp, ← mem_preimage, preimage_inter]
-        have Hx : x ∈ tsupport (f c) := subset_tsupport _ (ne_of_gt hc)
-        simp [(chartAt H c).left_inv (hf c Hx), hx, (chartAt H c).map_source (hf c Hx)]
-      apply finsum_pos (fun c ↦ h''g c x) B
-      apply (f.locallyFinite.point_finite x).subset
-      exact fun c hc h ↦ hc <| by simp [h]
-    · apply finsum_eq_zero_of_forall_eq_zero
-      intro c
-      by_cases Hx : x ∈ tsupport (f c)
-      · suffices g c (chartAt H c x) = 0 by simp [this]
-        rw [← notMem_support, g_supp, ← mem_preimage, preimage_inter]
-        contrapose hx
-        simp only [mem_inter_iff, mem_preimage, (chartAt H c).left_inv (hf c Hx)] at hx
-        exact hx.2
-      · have : x ∉ support (f c) := by contrapose Hx; exact subset_tsupport _ Hx
-        rw [notMem_support] at this
-        simp [this]
-  · apply SmoothPartitionOfUnity.contMDiff_finsum_smul
-    intro c x hx
-    apply (g_diff c (chartAt H c x)).comp
-    exact contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas _)
-      (hf c hx)
-  · intro x
-    apply finsum_nonneg (fun c ↦ h''g c x)
 
 /-- Given an open set `s` containing a closed set `t` in a finite-dimensional real manifold, there
 exists a smooth function with support equal to `s`, taking values in `[0,1]`, and equal to `1`
