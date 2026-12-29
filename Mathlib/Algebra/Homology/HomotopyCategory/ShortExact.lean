@@ -182,7 +182,7 @@ end mappingCone
 
 namespace mappingCocone
 
-variable (S : ShortComplex (CochainComplex C ℤ)) (hS : S.ShortExact)
+variable (S : ShortComplex (CochainComplex C ℤ))
 
 /-- The canonical morphism `S.X₁ ⟶ mappingCocone S.g` when `S` is a short complex
 of cochain complexes. -/
