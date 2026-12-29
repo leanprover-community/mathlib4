@@ -1517,6 +1517,9 @@ Q1191709:
 
 Q1191862:
   title: Rouché's theorem
+  decl: Complex.finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt
+  authors: Yury Kudryashov
+  date: 2026
 
 Q1194053:
   title: Metrization theorems
