@@ -19,7 +19,7 @@ If the `E₁` and `E₂` are vector bundles with model fibers `F₁` and `F₂`,
 vector bundle with fiber `F₁ →SL[σ] F₂`.
 
 The topology on the total space is constructed from the trivializations for `E₁` and `E₂` and the
-norm-topology on the model fiber `F₁ →SL[𝕜] F₂` using the `VectorPrebundle` construction.  This is
+norm-topology on the model fiber `F₁ →SL[𝕜] F₂` using the `FiberPrebundle` construction.  This is
 a bit awkward because it introduces a dependence on the normed space structure of the model fibers,
 rather than just their topological vector space structure; it is not clear whether this is
 necessary.
@@ -41,13 +41,14 @@ variable {𝕜₁ : Type*} [NontriviallyNormedField 𝕜₁] {𝕜₂ : Type*} [
 
 variable {B : Type*}
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜₁ F₁] (E₁ : B → Type*)
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜₁ (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜₁ (E₁ x)]
 
 variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜₂ F₂] (E₂ : B → Type*)
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜₂ (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜₂ (E₂ x)]
 
 variable {E₁ E₂}
-variable [TopologicalSpace B] (e₁ e₁' : Trivialization F₁ (π F₁ E₁))
+variable [TopologicalSpace B] [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁]
+  [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] (e₁ e₁' : Trivialization F₁ (π F₁ E₁))
   (e₂ e₂' : Trivialization F₂ (π F₂ E₂))
 
 namespace Bundle.Pretrivialization
@@ -63,20 +64,18 @@ def continuousLinearMapCoordChange [e₁.IsLinear 𝕜₁] [e₁'.IsLinear 𝕜�
     (F₁ →SL[σ] F₂) ≃L[𝕜₂] F₁ →SL[σ] F₂)
 
 variable {σ e₁ e₁' e₂ e₂'}
-variable [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁]
-variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 
 set_option backward.defeqAttrib.useBackward true in
 theorem continuousOn_continuousLinearMapCoordChange [RingHomIsometric σ]
-    [VectorBundle 𝕜₁ F₁ E₁] [VectorBundle 𝕜₂ F₂ E₂]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁'] [MemTrivializationAtlas e₂]
-    [MemTrivializationAtlas e₂'] :
-    ContinuousOn (continuousLinearMapCoordChange σ e₁ e₁' e₂ e₂')
-      (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) := by
+    [VectorBundle 𝕜₁ F₁ E₁] [VectorBundle 𝕜₂ F₂ E₂] (b₀ b₁ : B) :
+    ContinuousOn (continuousLinearMapCoordChange σ (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁))
+      ((trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)) := by
   have h₁ := (compSL F₁ F₂ F₂ σ (RingHom.id 𝕜₂)).continuous
   have h₂ := (ContinuousLinearMap.flip (compSL F₁ F₁ F₂ (RingHom.id 𝕜₁) σ)).continuous
-  have h₃ := continuousOn_coordChange 𝕜₁ e₁' e₁
-  have h₄ := continuousOn_coordChange 𝕜₂ e₂ e₂'
+  have h₃ := continuousOn_coordChange 𝕜₁ F₁ E₁ b₁ b₀
+  have h₄ := continuousOn_coordChange 𝕜₂ F₂ E₂ b₀ b₁
   refine ((h₁.comp_continuousOn (h₄.mono ?_)).clm_comp (h₂.comp_continuousOn (h₃.mono ?_))).congr ?_
   · mfld_set_tac
   · mfld_set_tac
@@ -163,37 +162,22 @@ end Bundle.Pretrivialization
 open Pretrivialization
 
 variable (F₁ E₁ F₂ E₂)
-variable [∀ x : B, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜₁ F₁ E₁]
-variable [∀ x : B, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜₂ F₂ E₂]
+variable [VectorBundle 𝕜₁ F₁ E₁] [VectorBundle 𝕜₂ F₂ E₂]
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜₂ (E₂ x)]
 variable [RingHomIsometric σ]
 
 set_option backward.defeqAttrib.useBackward true in
-/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
-`VectorPrebundle` (this is an auxiliary construction for the
-`VectorBundle` instance, in which the pretrivializations are collated but no topology
-on the total space is yet provided). -/
-def Bundle.ContinuousLinearMap.vectorPrebundle :
-    VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
-  pretrivializationAtlas :=
-    {e | ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
-      (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
-        e = Pretrivialization.continuousLinearMap σ e₁ e₂}
-  pretrivialization_linear' := by
-    rintro _ ⟨e₁, he₁, e₂, he₂, rfl⟩
-    infer_instance
-  pretrivializationAt x :=
-    Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  mem_base_pretrivializationAt x :=
-    ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x :=
-    ⟨trivializationAt F₁ E₁ x, trivializationAt F₂ E₂ x, inferInstance, inferInstance, rfl⟩
-  exists_coordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    exact ⟨continuousLinearMapCoordChange σ e₁ e₁' e₂ e₂',
-      continuousOn_continuousLinearMapCoordChange,
-      continuousLinearMapCoordChange_apply σ e₁ e₁' e₂ e₂'⟩
-  totalSpaceMk_isInducing := by
+/-- The fiber prebundle formed by the continuous `σ`-semilinear maps between two topological vector
+bundles. This is an auxiliary construction for the `FiberBundle` instance. -/
+def Bundle.ContinuousLinearMap.fiberPrebundle :
+    FiberPrebundle (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) :=
+  .ofCoordChangeL
+    (fun x ↦ Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x)
+      (trivializationAt F₂ E₂ x))
+    (fun x ↦ ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩)
+    (fun _ _ ↦ continuousLinearMapCoordChange σ _ _ _ _)
+    continuousOn_continuousLinearMapCoordChange
+    (fun _ _ ↦ continuousLinearMapCoordChange_apply σ _ _ _ _) <| by
     intro b
     let L₁ : E₁ b ≃L[𝕜₁] F₁ :=
       (trivializationAt F₁ E₁ b).continuousLinearEquivAt 𝕜₁ b
@@ -210,54 +194,39 @@ def Bundle.ContinuousLinearMap.vectorPrebundle :
       Trivialization.linearMapAt_def_of_mem]
     rfl
 
-/-- Topology on the total space of the continuous `σ`-semilinear maps between two "normable" vector
-bundles over the same base. -/
-instance Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace :
-    TopologicalSpace (TotalSpace (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).totalSpaceTopology
-
 /-- The continuous `σ`-semilinear maps between two vector bundles form a fiber bundle. -/
 instance Bundle.ContinuousLinearMap.fiberBundle :
     FiberBundle (F₁ →SL[σ] F₂) fun x ↦ E₁ x →SL[σ] E₂ x :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).toFiberBundle
+  (Bundle.ContinuousLinearMap.fiberPrebundle σ F₁ E₁ F₂ E₂).toFiberBundle
 
 /-- The continuous `σ`-semilinear maps between two vector bundles form a vector bundle. -/
 instance Bundle.ContinuousLinearMap.vectorBundle :
     VectorBundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) :=
-  (Bundle.ContinuousLinearMap.vectorPrebundle σ F₁ E₁ F₂ E₂).toVectorBundle
+  .of_coordChangeL (fun _ ↦ continuousLinearMap.isLinear σ _ _)
+    (fun _ _ ↦ continuousLinearMapCoordChange σ _ _ _ _)
+    continuousOn_continuousLinearMapCoordChange
+    fun _ _ ↦ continuousLinearMapCoordChange_apply σ _ _ _ _
 
-variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂] {F₁ E₁ F₂ E₂}
+set_option linter.deprecated false in
+/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
+`VectorPrebundle`. -/
+@[deprecated "Use `Bundle.ContinuousLinearMap.fiberPrebundle` instead." (since := "2026-12-27")]
+def Bundle.ContinuousLinearMap.vectorPrebundle :
+    VectorPrebundle 𝕜₂ (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) where
+  __ := Bundle.ContinuousLinearMap.fiberPrebundle σ F₁ E₁ F₂ E₂
+  pretrivialization_linear' _ := continuousLinearMap.isLinear σ _ _
+  exists_coordChange b₀ b₁ :=
+    ⟨continuousLinearMapCoordChange σ _ _ _ _, continuousOn_continuousLinearMapCoordChange b₀ b₁,
+      continuousLinearMapCoordChange_apply σ _ _ _ _⟩
 
-/-- Given trivializations `e₁`, `e₂` in the atlas for vector bundles `E₁`, `E₂` over a base `B`,
-the induced trivialization for the continuous `σ`-semilinear maps from `E₁` to `E₂`,
-whose base set is `e₁.baseSet ∩ e₂.baseSet`. -/
-def Bundle.Trivialization.continuousLinearMap :
-    Trivialization (F₁ →SL[σ] F₂) (π (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :=
-  VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
+variable {F₁ E₁ F₂ E₂}
 
-instance Bundle.ContinuousLinearMap.memTrivializationAtlas :
-    MemTrivializationAtlas
-      (e₁.continuousLinearMap σ e₂ :
-        Trivialization (F₁ →SL[σ] F₂) (π (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x))) where
-  out := ⟨_, ⟨e₁, e₂, by infer_instance, by infer_instance, rfl⟩, rfl⟩
-
-variable {e₁ e₂}
-
-@[simp]
-theorem Bundle.Trivialization.baseSet_continuousLinearMap :
-    (e₁.continuousLinearMap σ e₂).baseSet = e₁.baseSet ∩ e₂.baseSet :=
-  rfl
-
-theorem Bundle.Trivialization.continuousLinearMap_apply
-    (p : TotalSpace (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :
-    e₁.continuousLinearMap σ e₂ p =
-      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜₂ p.proj : _ →L[𝕜₂] _).comp
-        (p.snd.comp (e₁.symmL 𝕜₁ p.proj : F₁ →L[𝕜₁] E₁ p.proj) : F₁ →SL[σ] E₂ p.proj)⟩ :=
-  rfl
-
+/-- The preferred trivialization of the bundle of continuous `σ`-semilinear maps is given by
+`Bundle.Pretrivialization.continuousLinearMap`. -/
 theorem hom_trivializationAt (x₀ : B) :
-    trivializationAt (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) x₀ =
-    (trivializationAt F₁ E₁ x₀).continuousLinearMap σ (trivializationAt F₂ E₂ x₀) := rfl
+    (trivializationAt (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x) x₀).toPretrivialization =
+      Pretrivialization.continuousLinearMap σ (trivializationAt F₁ E₁ x₀)
+        (trivializationAt F₂ E₂ x₀) := rfl
 
 theorem hom_trivializationAt_apply (x₀ : B)
     (x : TotalSpace (F₁ →SL[σ] F₂) (fun x ↦ E₁ x →SL[σ] E₂ x)) :
@@ -311,9 +280,9 @@ Also a third space `M`, which will be the source of all our maps.
 -/
 variable {𝕜 F₁ F₂ B₁ B₂ M : Type*} {E₁ : B₁ → Type*} {E₂ : B₂ → Type*} [NontriviallyNormedField 𝕜]
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
-  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)]
   [TopologicalSpace B₁] [TopologicalSpace B₂] [TopologicalSpace M]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
@@ -395,13 +364,13 @@ Also a second space `M`, which will be the source of all our maps.
 variable {𝕜 B F₁ F₂ F₃ M : Type*} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞}
   {E₁ : B → Type*}
   [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)]
   {E₂ : B → Type*} [∀ x, AddCommGroup (E₂ x)]
   [∀ x, Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
-  [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)]
   {E₃ : B → Type*} [∀ x, AddCommGroup (E₃ x)]
   [∀ x, Module 𝕜 (E₃ x)] [NormedAddCommGroup F₃] [NormedSpace 𝕜 F₃]
-  [TopologicalSpace (TotalSpace F₃ E₃)] [∀ x, TopologicalSpace (E₃ x)]
+  [∀ x, TopologicalSpace (E₃ x)]
   [TopologicalSpace B] [TopologicalSpace M]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
@@ -522,7 +491,9 @@ theorem inCoordinates_apply_eq₂
     (trivializationAt F₃ E₃ x₀).linearMapAt 𝕜 x
       (ϕ ((trivializationAt F₁ E₁ x₀).symm x v) ((trivializationAt F₂ E₂ x₀).symm x w)) := by
   rw [inCoordinates_eq h₁x (by simp [h₂x, h₃x])]
-  simp [hom_trivializationAt, Trivialization.continuousLinearMap_apply, h₂x]
+  change (trivializationAt (F₂ →L[𝕜] F₃) (fun x ↦ E₂ x →L[𝕜] E₃ x) x₀
+    ⟨x, ϕ ((trivializationAt F₁ E₁ x₀).symm x v)⟩).2 w = _
+  simp [hom_trivializationAt_apply, inCoordinates, h₂x]
 
 end TwoVariables
 

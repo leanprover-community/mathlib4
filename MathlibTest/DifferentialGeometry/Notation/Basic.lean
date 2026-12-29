@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   -- `F` model fiber
   (n : WithTop ℕ∞)
-  (V : M → Type*) [TopologicalSpace (TotalSpace F V)]
+  (V : M → Type*)
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x : M, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul 𝕜 (V x)]
@@ -245,7 +245,7 @@ hint: you may be missing suitable typeclass assumptions
 
 /-- info: (T% σ) : B → TotalSpace F E -/
 #guard_msgs in
-variable [TopologicalSpace (TotalSpace F E)] [(b : B) → TopologicalSpace (E b)] [FiberBundle F E] in
+variable [(b : B) → TopologicalSpace (E b)] [FiberBundle F E] in
 #check T% σ
 
 end

@@ -181,9 +181,6 @@ local notation "TM" => TangentBundle I M
 
 section TangentBundleInstances
 
-instance : TopologicalSpace TM :=
-  inferInstanceAs <| TopologicalSpace (tangentBundleCore I M).TotalSpace
-
 instance TangentSpace.fiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   inferInstanceAs <| FiberBundle E (tangentBundleCore I M).Fiber
 
@@ -376,10 +373,8 @@ theorem tangentBundle_model_space_chartAt (p : TangentBundle I H) :
   · ext; · rfl
     apply heq_of_eq
     exact (tangentBundleCore I H).coordChange_self (achart _ x.1) x.1 (mem_achart_source H x.1) x.2
-  simp_rw [TangentBundle.chartAt, FiberBundleCore.localTriv,
-    FiberBundleCore.localTrivAsPartialEquiv, VectorBundleCore.toFiberBundleCore_baseSet,
-    tangentBundleCore_baseSet]
-  simp only [mfld_simps]
+  ext x
+  simp only [TangentBundle.mem_chart_source_iff, mfld_simps]
 
 @[simp, mfld_simps]
 theorem tangentBundle_model_space_coe_chartAt (p : TangentBundle I H) :

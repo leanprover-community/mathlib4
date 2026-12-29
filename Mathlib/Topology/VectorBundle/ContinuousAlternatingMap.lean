@@ -21,7 +21,7 @@ then we define a vector bundle with fiber `E₁ x [⋀^ι]→L[𝕜] E₂ x`
 with model fiber `F₁ [⋀^ι]→L[𝕜] F₂`.
 
 The topology on the total space is constructed from the trivializations for `E₁` and `E₂` and the
-norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `VectorPrebundle` construction.
+norm-topology on the model fiber `F₁ [⋀^ι]→L[𝕜] F₂` using the `FiberPrebundle` construction.
 -/
 
 @[expose] public section
@@ -41,12 +41,12 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜]
 
 variable {B₁ : Type*} (F₁ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   {E₁ : B₁ → Type*} [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
-  [TopologicalSpace B₁] [TopologicalSpace (TotalSpace F₁ E₁)] [∀ x, TopologicalSpace (E₁ x)]
+  [TopologicalSpace B₁] [∀ x, TopologicalSpace (E₁ x)]
   [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
 
 variable {B₂ : Type*} (F₂ : Type*) [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
   {E₂ : B₂ → Type*} [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
-  [TopologicalSpace B₂] [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
+  [TopologicalSpace B₂] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
 /--
@@ -116,10 +116,12 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜]
 variable {B : Type*} [TopologicalSpace B]
 
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁]
 
 variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+  [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 
 variable (𝕜 ι) in
 /-- Assume `eᵢ` and `eᵢ'` are trivializations of the bundles `Eᵢ` over base `B` with fiber `Fᵢ`
@@ -134,26 +136,24 @@ def continuousAlternatingMapCoordChange (e₁ e₁' : Trivialization F₁ (π F�
     (F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂) :=
   (e₁'.coordChangeL 𝕜 e₁ b).symm.continuousAlternatingMapCongr (e₂.coordChangeL 𝕜 e₂' b) (ι := ι)
 
-variable [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁]
-variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
 variable {e₁ e₁' : Trivialization F₁ (π F₁ E₁)} {e₂ e₂' : Trivialization F₂ (π F₂ E₂)}
 
 theorem continuousOn_continuousAlternatingMapCoordChange
     [Finite ι]
-    [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂]
-    [MemTrivializationAtlas e₁] [MemTrivializationAtlas e₁'] [MemTrivializationAtlas e₂]
-    [MemTrivializationAtlas e₂'] :
-    ContinuousOn (continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂')
-      (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet)) := by
+    [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] (b₀ b₁ : B) :
+    ContinuousOn (continuousAlternatingMapCoordChange 𝕜 ι (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁))
+      ((trivializationAt F₁ E₁ b₀).baseSet ∩ (trivializationAt F₂ E₂ b₀).baseSet ∩
+        ((trivializationAt F₁ E₁ b₁).baseSet ∩ (trivializationAt F₂ E₂ b₁).baseSet)) := by
   cases nonempty_fintype ι
   simp +unfoldPartialApp only [continuousAlternatingMapCoordChange,
     ContinuousLinearEquiv.coe_continuousAlternatingMapCongr, ContinuousLinearEquiv.symm_symm]
   refine .clm_comp ?_ ?_
   · refine map_continuous (ContinuousLinearMap.compContinuousAlternatingMapCLM (ι := ι) 𝕜 F₁ F₂ F₂)
-      |>.comp_continuousOn ((continuousOn_coordChange 𝕜 e₂ e₂').mono ?_)
+      |>.comp_continuousOn ((continuousOn_coordChange 𝕜 F₂ E₂ b₀ b₁).mono ?_)
     mfld_set_tac
   · refine ContinuousAlternatingMap.continuous_compContinuousLinearMapCLM.comp_continuousOn ?_
-    exact continuousOn_coordChange 𝕜 e₁' e₁ |>.mono (by mfld_set_tac)
+    exact continuousOn_coordChange 𝕜 F₁ E₁ b₁ b₀ |>.mono (by mfld_set_tac)
 
 variable [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLinear 𝕜] [e₂'.IsLinear 𝕜]
 
@@ -245,41 +245,27 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 variable {B : Type*} [TopologicalSpace B]
 
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
   [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
 
 variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
 variable (𝕜 ι F₁ E₁ F₂ E₂) in
-/-- The continuous `σ`-semilinear maps between two topological vector bundles form a
-`VectorPrebundle` (this is an auxiliary construction for the
-`VectorBundle` instance, in which the pretrivializations are collated but no topology
-on the total space is yet provided). -/
-def vectorPrebundle :
-    VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
-  pretrivializationAtlas :=
-    {e | ∃ (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
-      (_ : MemTrivializationAtlas e₁) (_ : MemTrivializationAtlas e₂),
-        e = Pretrivialization.continuousAlternatingMap 𝕜 ι e₁ e₂}
-  pretrivialization_linear' := by
-    rintro _ ⟨e₁, he₁, e₂, he₂, rfl⟩
-    infer_instance
-  pretrivializationAt x := Pretrivialization.continuousAlternatingMap 𝕜 ι
-    (trivializationAt F₁ E₁ x) (trivializationAt F₂ E₂ x)
-  mem_base_pretrivializationAt x :=
-    ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩
-  pretrivialization_mem_atlas x :=
-    ⟨trivializationAt F₁ E₁ x, trivializationAt F₂ E₂ x, inferInstance, inferInstance, rfl⟩
-  exists_coordChange := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩ _ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    exact ⟨continuousAlternatingMapCoordChange 𝕜 ι e₁ e₁' e₂ e₂',
-      continuousOn_continuousAlternatingMapCoordChange,
-      continuousAlternatingMapCoordChange_apply⟩
-  totalSpaceMk_isInducing b := by
+/-- The fiber prebundle formed by the continuous alternating maps between two topological vector
+bundles. This is an auxiliary construction for the `FiberBundle` instance. -/
+def fiberPrebundle : FiberPrebundle (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :=
+  .ofCoordChangeL
+    (fun x ↦ Pretrivialization.continuousAlternatingMap 𝕜 ι (trivializationAt F₁ E₁ x)
+      (trivializationAt F₂ E₂ x))
+    (fun x ↦ ⟨mem_baseSet_trivializationAt F₁ E₁ x, mem_baseSet_trivializationAt F₂ E₂ x⟩)
+    (fun _ _ ↦ continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _)
+    continuousOn_continuousAlternatingMapCoordChange
+    (fun _ _ ↦ continuousAlternatingMapCoordChange_apply) <| by
+    intro b
     simp only [Function.comp_def, continuousAlternatingMap_apply, isInducing_const_prod]
     let L₁ : E₁ b ≃L[𝕜] F₁ :=
       (trivializationAt F₁ E₁ b).continuousLinearEquivAt 𝕜 b
@@ -292,73 +278,34 @@ def vectorPrebundle :
     simp [Trivialization.linearMapAt_def_of_mem _ (mem_baseSet_trivializationAt _ _ _), L₁, L₂,
       Function.comp_def, mem_baseSet_trivializationAt]
 
-/-- Topology on the total space of the continuous `σ`-semilinear maps between two "normable" vector
-bundles over the same base. -/
-instance instTopologicalSpaceTotalSpace :
-    TopologicalSpace (TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :=
-  (vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).totalSpaceTopology
-
-/-- The continuous `σ`-semilinear maps between two vector bundles form a fiber bundle. -/
+/-- The continuous alternating maps between two vector bundles form a fiber bundle. -/
 instance instFiberBundle :
     FiberBundle (F₁ [⋀^ι]→L[𝕜] F₂) fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x :=
-  (vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toFiberBundle
+  (fiberPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toFiberBundle
 
-/-- The continuous `σ`-semilinear maps between two vector bundles form a vector bundle. -/
+/-- The continuous alternating maps between two vector bundles form a vector bundle. -/
 instance instVectorBundle : VectorBundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) :=
-  (vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).toVectorBundle
+  .of_coordChangeL (fun _ ↦ continuousAlternatingMap.isLinear)
+    (fun _ _ ↦ continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _)
+    continuousOn_continuousAlternatingMapCoordChange
+    fun _ _ ↦ continuousAlternatingMapCoordChange_apply
+
+set_option linter.deprecated false in
+variable (𝕜 ι F₁ E₁ F₂ E₂) in
+/-- The continuous alternating maps between two topological vector bundles form a
+`VectorPrebundle`. -/
+@[deprecated "Use `Bundle.ContinuousAlternatingMap.fiberPrebundle` instead."
+  (since := "2026-12-27")]
+def vectorPrebundle :
+    VectorPrebundle 𝕜 (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) where
+  __ := fiberPrebundle 𝕜 ι F₁ E₁ F₂ E₂
+  pretrivialization_linear' _ := continuousAlternatingMap.isLinear
+  exists_coordChange b₀ b₁ :=
+    ⟨continuousAlternatingMapCoordChange 𝕜 ι _ _ _ _,
+      continuousOn_continuousAlternatingMapCoordChange b₀ b₁,
+      continuousAlternatingMapCoordChange_apply⟩
 
 end Bundle.ContinuousAlternatingMap
-
-/-!
-## Trivialization of the bundle of continuous alternating maps
--/
-
-namespace Bundle.Trivialization
-
-variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
-
-variable {B : Type*} [TopologicalSpace B]
-
-variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
-  [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
-
-variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
-  [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
-
-variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
-
-variable {e₁ : Trivialization F₁ (π F₁ E₁)} {e₂ : Trivialization F₂ (π F₂ E₂)}
-variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂]
-
-variable (𝕜 ι e₁ e₂) in
-/-- Given trivializations `e₁`, `e₂` in the atlas for vector bundles `E₁`, `E₂` over a base `B`,
-the induced trivialization for the continuous `σ`-semilinear maps from `E₁` to `E₂`,
-whose base set is `e₁.baseSet ∩ e₂.baseSet`. -/
-def continuousAlternatingMap :
-    Trivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :=
-  VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
-
-instance memTrivializationAtlas_continuousAlternatingMap :
-    MemTrivializationAtlas
-      (e₁.continuousAlternatingMap 𝕜 ι e₂ :
-        Trivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x))) :=
-  ⟨⟨_, ⟨e₁, e₂, by infer_instance, by infer_instance, rfl⟩, rfl⟩⟩
-
-@[simp]
-theorem baseSet_continuousAlternatingMap :
-    (e₁.continuousAlternatingMap 𝕜 ι e₂).baseSet = e₁.baseSet ∩ e₂.baseSet :=
-  rfl
-
-theorem continuousAlternatingMap_apply
-    (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
-    e₁.continuousAlternatingMap 𝕜 ι e₂ p =
-      ⟨p.proj, (e₂.continuousLinearMapAt 𝕜 p.proj : _ →L[𝕜] _) |>.compContinuousAlternatingMap p.snd
-        |>.compContinuousLinearMap (e₁.symmL 𝕜 p.proj : F₁ →L[𝕜] E₁ p.proj)⟩ :=
-  rfl
-
-end Bundle.Trivialization
 
 /-!
 ## Lemmas about `trivializationAt` for the bundle of continuous alternating maps
@@ -371,18 +318,21 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 variable {B : Type*} [TopologicalSpace B]
 
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
   [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
 
 variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
+/-- The preferred trivialization of the bundle of continuous alternating maps is given by
+`Bundle.Pretrivialization.continuousAlternatingMap`. -/
 theorem trivializationAt_continuousAlternatingMap (x₀ : B) :
-    trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀ =
-    (trivializationAt F₁ E₁ x₀).continuousAlternatingMap 𝕜 ι (trivializationAt F₂ E₂ x₀) := rfl
+    (trivializationAt (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x) x₀).toPretrivialization =
+      Pretrivialization.continuousAlternatingMap 𝕜 ι (trivializationAt F₁ E₁ x₀)
+        (trivializationAt F₂ E₂ x₀) := rfl
 
 theorem trivializationAt_continuousAlternatingMap_apply (x₀ : B)
     (x : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (fun x ↦ E₁ x [⋀^ι]→L[𝕜] E₂ x)) :
@@ -422,11 +372,11 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 variable {B : Type*} [TopologicalSpace B]
 
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] {E₁ : B → Type*}
-  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [TopologicalSpace (TotalSpace F₁ E₁)]
+  [∀ x, AddCommGroup (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
   [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundle 𝕜 F₁ E₁]
 
 variable {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {E₂ : B → Type*}
-  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] [TopologicalSpace (TotalSpace F₂ E₂)]
+  [∀ x, AddCommGroup (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
   [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
 variable [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]

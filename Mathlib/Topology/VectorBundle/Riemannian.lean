@@ -47,7 +47,7 @@ open scoped Topology
 variable
   {B : Type*} [TopologicalSpace B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [∀ x, NormedAddCommGroup (E x)]
+  {E : B → Type*} [∀ x, NormedAddCommGroup (E x)]
   [∀ x, InnerProductSpace ℝ (E x)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
@@ -315,7 +315,7 @@ lemma eventually_norm_symmL_trivializationAt_comp_self_lt (x : B) {r : ℝ} (hr 
     _ = δ * C * g' x w w + g' x w w := by
       congr
       rw [inCoordinates_apply_eq₂ h'x h'x (Set.mem_univ _)]
-      simp only [Trivial.fiberBundle_trivializationAt', Trivial.linearMapAt_trivialization,
+      simp only [Trivial.trivializationAt_eq, Trivial.linearMapAt_trivialization,
         LinearMap.id_coe, id_eq, w]
       rfl
     _ = (1 + δ * C) * g' x w w := by ring
@@ -353,7 +353,7 @@ section Construction
 variable
   {B : Type*} [TopologicalSpace B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
+  {E : B → Type*}
   [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
   [∀ b, IsTopologicalAddGroup (E b)] [∀ b, ContinuousConstSMul ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
@@ -418,7 +418,7 @@ Note that this is only useful when there is a preexisting topology in the fibers
 bundle, like for the tangent bundle. This should _not_ be used to express theorems for general
 bundles with a metric. Instead, use
 ```
-variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
+variable {E : B → Type*}
   [∀ x, NormedAddCommGroup (E x)] [∀ x, InnerProductSpace ℝ (E x)]
   [FiberBundle F E] [VectorBundle ℝ F E] [IsContinuousRiemannianBundle F E]
 ```

@@ -50,7 +50,7 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   -- Let `V` be a bundle over `M` with standard fiber `F`.
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
+  {V : M → Type*}
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)] [FiberBundle F V]
 
 /-! ### Compatible connections
