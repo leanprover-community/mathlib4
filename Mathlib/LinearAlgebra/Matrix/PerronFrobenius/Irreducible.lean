@@ -5,8 +5,8 @@ Authors: Matteo Cipollina, Michail Karatarakis
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import Mathlib.Combinatorics.Quiver.Path
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 public import Mathlib.LinearAlgebra.Matrix.PerronFrobenius.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.PerronFrobenius.Uniqueness
 
