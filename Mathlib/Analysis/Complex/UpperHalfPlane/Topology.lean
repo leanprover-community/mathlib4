@@ -37,6 +37,7 @@ instance : TopologicalSpace ℍ :=
 theorem isEmbedding_coe : IsEmbedding ((↑) : ℍ → ℂ) :=
   coe_injective.isEmbedding_induced
 
+@[fun_prop]
 theorem isOpenEmbedding_coe : IsOpenEmbedding ((↑) : ℍ → ℂ) :=
   ⟨isEmbedding_coe, by simp [isOpen_upperHalfPlaneSet]⟩
 
@@ -150,6 +151,8 @@ scoped notation "↑ₕ" f => f ∘ ofComplex
 lemma ofComplex_apply (z : ℍ) : ofComplex (z : ℂ) = z :=
   IsOpenEmbedding.toOpenPartialHomeomorph_left_inv ..
 
+@[simp] lemma coe_symm_ofComplex : ⇑ofComplex.symm = UpperHalfPlane.coe := rfl
+
 lemma ofComplex_apply_eq_ite (w : ℂ) :
     ofComplex w = if hw : 0 < w.im then ⟨w, hw⟩ else Classical.choice inferInstance := by
   split_ifs with hw
@@ -194,10 +197,13 @@ theorem periodic_comp_ofComplex {f : ℍ → ℂ} {h : ℝ} (hf : ∀ τ : ℍ, 
     simp [comp_apply, ofComplex_apply_of_im_nonpos this,
       ofComplex_apply_of_im_nonpos (not_lt.mp hw)]
 
-lemma eventuallyEq_coe_comp_ofComplex {z : ℂ} (hz : 0 < z.im) :
+lemma coe_comp_ofComplex_eventuallyEq_id {z : ℂ} (hz : 0 < z.im) :
     UpperHalfPlane.coe ∘ ofComplex =ᶠ[𝓝 z] id := by
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds hz] with x hx
   simp [ofComplex_apply_of_im_pos hx]
+
+@[deprecated (since := "2026-12-29")]
+alias eventuallyEq_coe_comp_ofComplex := coe_comp_ofComplex_eventuallyEq_id
 
 @[fun_prop]
 lemma continuousOn_ofComplex_I_mul :
