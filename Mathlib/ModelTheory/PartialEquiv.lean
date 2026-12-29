@@ -359,7 +359,7 @@ lemma partialEquivLimit_comp_inclusion {i : ι} :
 set_option backward.isDefEq.respectTransparency false in
 theorem le_partialEquivLimit (i : ι) : S i ≤ partialEquivLimit S :=
   ⟨le_iSup (f := fun i ↦ (S i).dom) _, by
-    #adaptation_note /-- https://github.com/leanprover/lean4/pull/5020
+    #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/5020`
     these two `simp` calls cannot be combined. -/
     simp only [partialEquivLimit_comp_inclusion]
     simp only [cod_partialEquivLimit, ← Embedding.comp_assoc,

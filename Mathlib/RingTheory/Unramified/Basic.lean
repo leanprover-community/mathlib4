@@ -23,7 +23,7 @@ at most one lift `A →ₐ[R] B`".
 It is unramified if it is formally unramified and of finite type.
 
 Note that there are multiple definitions in the literature. The definition we give is equivalent to
-the one in the Stacks Project https://stacks.math.columbia.edu/tag/00US. Note that in EGA unramified
+the one in the Stacks Project {url}`https://stacks.math.columbia.edu/tag/00US`. Note that in EGA unramified
 is defined as formally unramified and of finite presentation.
 
 We show that the property extends onto nilpotent ideals, and that it is stable
@@ -72,7 +72,6 @@ theorem comp_injective [FormallyUnramified R A] (hI : I ^ 2 = ⊥) :
     Function.Injective ((Ideal.Quotient.mkₐ R I).comp : (A →ₐ[R] B) → A →ₐ[R] B ⧸ I) := by
   intro f₁ f₂ e
   let := f₁.toAlgebra
-  have := IsScalarTower.of_algebraMap_eq' f₁.comp_algebraMap.symm
   have :=
     ((KaehlerDifferential.linearMapEquivDerivation R A).toEquiv.trans
           (derivationToSquareZeroEquivLift I hI)).surjective.subsingleton

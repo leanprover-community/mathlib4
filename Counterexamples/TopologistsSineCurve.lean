@@ -21,7 +21,7 @@ closure of the set `{ (x, sin x⁻¹) | x ∈ Ioi 0 }`.
 
 This formalization is part of the UniDistance Switzerland bachelor thesis of Daniele Bolla. A
 similar result has also been independently formalized by Vlad Tsyrklevich
-(https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/golf.20request.3A.20Topologist's.20sine.20curve).
+({url}`https://leanprover.zulipchat.com/#narrow/channel/113489-new-members/topic/golf.20request.3A.20Topologist's.20sine.20curve`).
 -/
 
 @[expose] public section

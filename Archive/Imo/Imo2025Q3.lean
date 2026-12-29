@@ -19,7 +19,7 @@ all positive integers `n`.
 
 ## Solution
 
-We follow solution from https://web.evanchen.cc/exams/IMO-2025-notes.pdf.
+We follow solution from {url}`https://web.evanchen.cc/exams/IMO-2025-notes.pdf`.
 
 We first plug in `a = b = n` to get the basic constraint `∀ n, f n ∣ n ^ n`. Next, one shows that
 unless `f` is the identity, every odd prime must satisfy `f p = 1`. From here, any odd prime divisor
