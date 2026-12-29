@@ -53,12 +53,10 @@ theorem trivialization.coordChangeL (b : B) :
   exacts [rfl, ⟨mem_univ _, mem_univ _⟩]
 
 instance vectorBundle : VectorBundle 𝕜 F (Bundle.Trivial B F) where
-  trivialization_linear' e he := by
-    rw [eq_trivialization B F e]
-    infer_instance
-  continuousOn_coordChange' e e' he he' := by
-    obtain rfl := eq_trivialization B F e
-    obtain rfl := eq_trivialization B F e'
+  trivialization_linear' _ := trivialization.isLinear 𝕜 B F
+  continuousOn_coordChange' _ _ := by
+    change ContinuousOn (fun b ↦ ((trivialization B F).coordChangeL 𝕜 (trivialization B F) b :
+      F →L[𝕜] F)) _
     simp only [trivialization.coordChangeL]
     exact continuous_const.continuousOn
 
@@ -101,7 +99,9 @@ namespace Bundle.Trivialization
 
 variable {F₁ E₁ F₂ E₂}
 variable [∀ x, AddCommMonoid (E₁ x)] [∀ x, Module 𝕜 (E₁ x)]
-  [∀ x, AddCommMonoid (E₂ x)] [∀ x, Module 𝕜 (E₂ x)] (e₁ e₁' : Trivialization F₁ (π F₁ E₁))
+  [∀ x, AddCommMonoid (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+  [∀ x, TopologicalSpace (E₁ x)] [∀ x, TopologicalSpace (E₂ x)]
+  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] (e₁ e₁' : Trivialization F₁ (π F₁ E₁))
   (e₂ e₂' : Trivialization F₂ (π F₂ E₂))
 
 instance prod.isLinear [e₁.IsLinear 𝕜] [e₂.IsLinear 𝕜] : (e₁.prod e₂).IsLinear 𝕜 where
@@ -121,8 +121,7 @@ theorem coordChangeL_prod [e₁.IsLinear 𝕜] [e₁'.IsLinear 𝕜] [e₂.IsLin
   rw [e₁.coordChangeL_apply e₁', e₂.coordChangeL_apply e₂', (e₁.prod e₂).coordChangeL_apply']
   exacts [rfl, hb, ⟨hb.1.2, hb.2.2⟩, ⟨hb.1.1, hb.2.1⟩]
 
-variable {e₁ e₂} [∀ x : B, TopologicalSpace (E₁ x)] [∀ x : B, TopologicalSpace (E₂ x)]
-  [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
+variable {e₁ e₂}
 
 theorem prod_apply' [e₁.IsLinear 𝕜] [e₂.IsLinear 𝕜] {x : B} (hx₁ : x ∈ e₁.baseSet)
     (hx₂ : x ∈ e₂.baseSet) (v₁ : E₁ x) (v₂ : E₂ x) :
@@ -138,27 +137,18 @@ variable [∀ x, AddCommMonoid (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [∀ x, A
   [∀ x, Module 𝕜 (E₂ x)] [∀ x : B, TopologicalSpace (E₁ x)] [∀ x : B, TopologicalSpace (E₂ x)]
   [FiberBundle F₁ E₁] [FiberBundle F₂ E₂]
 
-set_option backward.defeqAttrib.useBackward true in
 /-- The product of two vector bundles is a vector bundle. -/
 instance VectorBundle.prod [VectorBundle 𝕜 F₁ E₁] [VectorBundle 𝕜 F₂ E₂] :
     VectorBundle 𝕜 (F₁ × F₂) (E₁ ×ᵇ E₂) where
-  trivialization_linear' := by
-    rintro _ ⟨e₁, e₂, he₁, he₂, rfl⟩
-    infer_instance
-  continuousOn_coordChange' := by
-    rintro _ _ ⟨e₁, e₂, he₁, he₂, rfl⟩ ⟨e₁', e₂', he₁', he₂', rfl⟩
-    refine (((continuousOn_coordChange 𝕜 e₁ e₁').mono ?_).prod_mapL 𝕜
-      ((continuousOn_coordChange 𝕜 e₂ e₂').mono ?_)).congr ?_ <;>
-      dsimp only [prod_baseSet, mfld_simps]
-    · mfld_set_tac
-    · mfld_set_tac
-    · rintro b hb
-      rw [ContinuousLinearMap.ext_iff]
-      rintro ⟨v₁, v₂⟩
-      change (e₁.prod e₂).coordChangeL 𝕜 (e₁'.prod e₂') b (v₁, v₂) =
-        (e₁.coordChangeL 𝕜 e₁' b v₁, e₂.coordChangeL 𝕜 e₂' b v₂)
-      rw [e₁.coordChangeL_apply e₁', e₂.coordChangeL_apply e₂', (e₁.prod e₂).coordChangeL_apply']
-      exacts [rfl, hb, ⟨hb.1.2, hb.2.2⟩, ⟨hb.1.1, hb.2.1⟩]
+  trivialization_linear' b :=
+    inferInstanceAs (((trivializationAt F₁ E₁ b).prod (trivializationAt F₂ E₂ b)).IsLinear 𝕜)
+  continuousOn_coordChange' b₀ b₁ := by
+    refine (((continuousOn_coordChange 𝕜 F₁ E₁ b₀ b₁).mono ?_).prod_mapL 𝕜
+      ((continuousOn_coordChange 𝕜 F₂ E₂ b₀ b₁).mono ?_)).congr ?_
+    · exact fun b hb ↦ ⟨hb.1.1, hb.2.1⟩
+    · exact fun b hb ↦ ⟨hb.1.2, hb.2.2⟩
+    · exact Trivialization.coordChangeL_prod 𝕜 (trivializationAt F₁ E₁ b₀)
+        (trivializationAt F₁ E₁ b₁) (trivializationAt F₂ E₂ b₀) (trivializationAt F₂ E₂ b₁)
 
 variable {𝕜 F₁ E₁ F₂ E₂}
 
@@ -195,20 +185,21 @@ instance [Semiring R] [∀ x : B, AddCommMonoid (E x)] [i : ∀ x, Module R (E x
 
 variable {E F} [TopologicalSpace B'] [TopologicalSpace (TotalSpace F E)] [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace B] [∀ x, AddCommMonoid (E x)]
-  [∀ x, Module 𝕜 (E x)] {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B]
+  [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
+  {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B]
 
 instance Bundle.Trivialization.pullback_linear (e : Trivialization F (π F E)) [e.IsLinear 𝕜]
     (f : K) : (e.pullback (B' := B') f).IsLinear 𝕜 where
   linear _ h := e.linear 𝕜 h
 
-instance VectorBundle.pullback [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
+instance VectorBundle.pullback [VectorBundle 𝕜 F E]
     (f : K) : VectorBundle 𝕜 F ((f : B' → B) *ᵖ E) where
-  trivialization_linear' := by
-    rintro _ ⟨e, he, rfl⟩
-    infer_instance
-  continuousOn_coordChange' := by
-    rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-    refine ((continuousOn_coordChange 𝕜 e e').comp
+  trivialization_linear' b :=
+    inferInstanceAs (((trivializationAt F E (f b)).pullback f).IsLinear 𝕜)
+  continuousOn_coordChange' b₀ b₁ := by
+    let e := trivializationAt F E (f b₀)
+    let e' := trivializationAt F E (f b₁)
+    refine ((continuousOn_coordChange 𝕜 F E (f b₀) (f b₁)).comp
       (map_continuous f).continuousOn fun b hb => hb).congr ?_
     rintro b (hb : f b ∈ e.baseSet ∩ e'.baseSet); ext v
     change ((e.pullback f).coordChangeL 𝕜 (e'.pullback f) b) v = (e.coordChangeL 𝕜 e' (f b)) v
