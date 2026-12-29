@@ -69,7 +69,7 @@ theorem iff_exists_tensorProduct [EssFiniteType R S] :
       (KaehlerDifferential.ideal_fg R S)]
   have : ∀ t : S ⊗[R] S, TensorProduct.lmul' R t = 1 ↔ 1 - t ∈ KaehlerDifferential.ideal R S := by
     intro t
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, RingHom.coe_coe,
+    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one, AlgHom.coe_toRingHom,
       sub_eq_zero, @eq_comm S 1]
   simp_rw [this, ← KaehlerDifferential.span_range_eq_ideal]
   constructor
@@ -108,8 +108,7 @@ lemma finite_of_free_aux (I) [DecidableEq I] (b : Basis I R S)
     simp only [TensorProduct.tmul_mul_tmul, one_mul, mul_comm x (b _),
       ← show ∀ i, Finsupp.linearCombination _ b (a i) = b i * x from
           fun _ ↦ b.linearCombination_repr _]
-  conv_lhs => simp only [Finsupp.linearCombination, Finsupp.coe_lsum,
-    LinearMap.coe_smulRight, LinearMap.id_coe, id_eq, Finsupp.sum, TensorProduct.tmul_sum,
+  conv_lhs => simp only [Finsupp.linearCombination_apply, Finsupp.sum, TensorProduct.tmul_sum,
     ← TensorProduct.smul_tmul]
   have h₁ : ∀ k,
     (Finsupp.sum (Finsupp.sum f fun i y ↦ a i k • b.repr y) fun j z ↦ z • b j ⊗ₜ[R] b k) =

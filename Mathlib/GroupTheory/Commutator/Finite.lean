@@ -8,8 +8,6 @@ module
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Rank
 
-import Mathlib.Algebra.Group.Subgroup.Finite
-
 /-!
 # Commutators of finite direct products
 
@@ -38,7 +36,7 @@ theorem commutator_pi_pi_of_finite {η : Type*} [Finite η] {Gs : η → Type*} 
     all_goals
       rw [le_pi_iff]
       intro j _hj
-      rintro _ ⟨x, hx, rfl⟩
+      rintro - ⟨x, hx, rfl⟩
       by_cases h : j = i
       · subst h
         simpa using hx

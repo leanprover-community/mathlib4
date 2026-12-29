@@ -108,16 +108,30 @@ jobs:
           SHA=$(gh api repos/leanprover-community/mathlib-ci/commits/HEAD --jq '.sha')
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
+      # This is the only mathlib-ci ref the workflow bumps. Anything that should follow mathlib-ci
+      # must be used from the get-mathlib-ci checkout (`uses: ./ci-tools/.github/actions/<name>`).
+      # A `leanprover-community/mathlib-ci/...@<sha>` pin in a workflow file can't be bumped from
+      # here: the app has no `workflows` permission, so GitHub would refuse the push.
+      # validate_mathlib_ci_paths.yml allows such pins only for the actions it lists.
       - name: Update mathlib-ci ref in get-mathlib-ci action
         if: ${{ !contains(steps.PR.outputs.pr_labels, 'ready-to-merge') }}
         id: update-mathlib-ci-ref
+        env:
+          NEW_SHA: ${{ steps.mathlib-ci-sha.outputs.sha }}
         run: |
-          sed -i "s|^\( *default: \)[0-9a-f]\{40\}|\1${{ steps.mathlib-ci-sha.outputs.sha }}|" \
-            .github/actions/get-mathlib-ci/action.yml
-          if git diff --quiet .github/actions/get-mathlib-ci/action.yml; then
+          ACTION=.github/actions/get-mathlib-ci/action.yml
+          # The pin on master, where the PR's diff starts.
+          OLD_SHA=$(sed -n 's|^ *default: \([0-9a-f]\{40\}\).*|\1|p' "$ACTION")
+          sed -i "s|^\( *default: \)[0-9a-f]\{40\}|\1${NEW_SHA}|" "$ACTION"
+          if git diff --quiet "$ACTION"; then
             echo "modified=false" >> "$GITHUB_OUTPUT"
           else
             echo "modified=true" >> "$GITHUB_OUTPUT"
+            # The PR's diff shows only the new hash: link to the mathlib-ci changes behind it.
+            if [[ "$OLD_SHA" =~ ^[0-9a-f]{40}$ && "$NEW_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              url="https://github.com/leanprover-community/mathlib-ci/compare/${OLD_SHA}...${NEW_SHA}"
+              echo "mathlib_ci_note=It also moves \`mathlib-ci\` from \`${OLD_SHA:0:7}\` to \`${NEW_SHA:0:7}\`: [these changes]($url) run in mathlib4's CI, some of them with secrets." >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Download the updated manifest and toolchain
@@ -268,6 +282,8 @@ jobs:
           title: "${{ env.pr_title }}"
           body: |
             This PR updates the Mathlib dependencies.
+
+            ${{ steps.update-mathlib-ci-ref.outputs.mathlib_ci_note }}
 
             It is not merged automatically: a maintainer should look at what the new
             dependency revisions bring in before sending it to bors.

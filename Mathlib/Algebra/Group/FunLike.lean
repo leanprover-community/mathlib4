@@ -67,7 +67,7 @@ section MonoidHom
 
 variable [MulOne F] [∀ a, MulOneClass (β a)] [IsOneApply F] [IsMulApply F]
 
-variable (F α β) in
+variable (F) in
 /-- Coercion as a monoid homomorphism. -/
 @[to_additive
 /-- Coercion as an additive monoid homomorphism. -/]
@@ -77,16 +77,16 @@ def coeMonoidHom : F →* (a : α) → β a where
   map_mul' := coe_mul
 
 @[to_additive (attr := simp)]
-theorem coeMonoidHom_apply (f : F) : coeMonoidHom F α β f = f := rfl
+theorem coeMonoidHom_apply (f : F) : coeMonoidHom F f = f := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem coe_coeMonoidHom : (coeMonoidHom F α β : F → (a : α) → β a) = DFunLike.coe := rfl
+theorem coe_coeMonoidHom : (coeMonoidHom F : F → (a : α) → β a) = DFunLike.coe := rfl
 
 @[to_additive (attr := norm_cast)]
-theorem toMulHom_coeMonoidHom : (coeMonoidHom F α β : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
+theorem toMulHom_coeMonoidHom : (coeMonoidHom F : F →ₙ* (a : α) → β a) = coeMulHom F α β := rfl
 
 @[to_additive]
-theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F α β) := by
+theorem coeMonoidHom_injective : Function.Injective (coeMonoidHom F) := by
   rw [coe_coeMonoidHom]
   exact DFunLike.coe_injective
 
@@ -94,7 +94,7 @@ variable (F) in
 /-- Evaluation as a monoid homomorphism. -/
 @[to_additive (attr := simps!)
 /-- Evaluation as an additive monoid homomorphism. -/]
-def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F α β)
+def evalMonoidHom (x : α) : F →* β x := (Pi.evalMonoidHom _ x).comp (coeMonoidHom F)
 
 @[to_additive (attr := simp)]
 theorem toMulHom_evalMonoidHom (x : α) : (evalMonoidHom F x : F →ₙ* β x) = evalMulHom F x := rfl
@@ -313,15 +313,6 @@ protected abbrev commGroup [∀ a, CommGroup (β a)] [IsOneApply F] [IsMulApply 
   DFunLike.coe_injective.commGroup (fun (f : F) ↦ (f : (a : α) → β a)) coe_one coe_mul coe_inv
     coe_div coe_pow coe_pow
 
-/-- A `FunLike` type that satisfies `(f * g) x = f (g x)` and `1 x = x` is a monoid. -/
-protected abbrev compMonoid {F : Type*} [FunLike F α α] [One F] [Mul F] [NPow F]
-    [IsOneApplyEqSelf F] [IsMulApplyEqComp F] [IsNPowApplyEqIterate F] : Monoid F where
-  mul_assoc _ _ _ := by apply DFunLike.ext; simp
-  one_mul _ := by apply DFunLike.ext; simp
-  mul_one _ := by apply DFunLike.ext; simp
-  npow_zero _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
-  npow_succ _ _ := by apply DFunLike.ext; simp [pow_apply_eq_iterate]
-
 end GroupInstances
 
 section TorsionFree
@@ -331,7 +322,7 @@ section TorsionFree
 torsion-free. -/]
 protected theorem isMulTorsionFree [∀ a, Monoid (β a)] [Monoid F] [IsOneApply F] [IsMulApply F]
     [∀ a, IsMulTorsionFree (β a)] : IsMulTorsionFree F :=
-  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F α β)
+  DFunLike.coe_injective.isMulTorsionFree (coeMonoidHom F)
 
 end TorsionFree
 

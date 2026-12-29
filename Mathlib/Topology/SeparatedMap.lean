@@ -33,7 +33,7 @@ separated morphisms and unramified morphisms, respectively.
 
 ## References
 
-https://stacks.math.columbia.edu/tag/0CY0
+{url}`https://stacks.math.columbia.edu/tag/0CY0`
 -/
 
 @[expose] public section
@@ -105,7 +105,7 @@ open Function.Pullback in
 theorem IsSeparatedMap.pullback {f : X → Y} (sep : IsSeparatedMap f) (g : A → Y) :
     IsSeparatedMap (@snd X Y A f g) := by
   rw [isSeparatedMap_iff_isClosed_diagonal] at sep ⊢
-  rw [← preimage_map_fst_pullbackDiagonal]
+  rw [← preimage_mapFst_pullbackDiagonal]
   refine sep.preimage (Continuous.mapPullback ?_ ?_) <;>
   apply_rules [continuous_fst, continuous_subtypeVal, Continuous.comp]
 
