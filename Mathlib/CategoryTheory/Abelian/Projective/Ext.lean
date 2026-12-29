@@ -314,7 +314,7 @@ lemma extMk_comp_extClass
     (asIso (DerivedCategory.Q.map (CochainComplex.mappingCocone.liftShortComplex
     ((S.map (HomologicalComplex.single C _ 0))))))).injective ?_
   dsimp
-  rw [ShiftedHom.comp_assoc _ _ _  (by lia) (zero_add 1) (by lia),
+  rw [ShiftedHom.comp_assoc _ _ _ (by lia) (zero_add 1) (by lia),
     ShiftedHom.comp_mk₀, ShortComplex.ShortExact.singleδ_liftShortComplex,
     ← ShiftedHom.map, ← ShiftedHom.map_comp, ← ShiftedHom.map_mk₀, ← ShiftedHom.map_comp,
     Cocycle.equivHomShift_symm_shiftedHomComp, Cocycle.equivHomShift_symm_shiftedHomComp,
