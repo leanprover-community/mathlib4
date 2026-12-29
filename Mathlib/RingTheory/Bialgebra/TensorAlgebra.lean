@@ -6,47 +6,49 @@ Authors: Nikolas Tapia
 module
 
 public import Mathlib.LinearAlgebra.TensorAlgebra.Basic
-public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Primitive
 
 /-!
 # Bialgebra structure on `TensorAlgebra R M`
 
-In this file we implement the natural bialgebra structure on `TensorAlgebra R M`.
-The comultiplication is the unique algebra map satisfying `comul (ι R x) = ι R x ⊗ 1 + 1 ⊗ ι R
-x` for all `x : M`, and `algebraMapInv` acts as the counit.
+In this file we define the natural bialgebra structure on `TensorAlgebra R M`.
+The comultiplication is the unique algebra homomorphism satisfying
+`comul (ι R m) = ι R m ⊗ₜ 1 + 1 ⊗ₜ ι R m` for all `m : M`, and the counit is `algebraMapInv`.
 -/
 
-@[expose] public section
+public section
 
 namespace TensorAlgebra
 
-open scoped TensorProduct RingTheory.LinearMap
 open TensorProduct
 
-variable {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
+variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- Comultiplication in `TensorAlgebra R M` as an algebra map.
-It is induced by the linear map sending `(m : M)` to `ι R m ⊗ₜ[R] 1 + 1 ⊗ₜ[R] ι R m`.
-See `comul_ι`.
--/
-def comul : TensorAlgebra R M →ₐ[R] TensorAlgebra R M ⊗[R] TensorAlgebra R M := lift R <|
-  (ι R ⊗ₘ Algebra.linearMap R (TensorAlgebra R M)) ∘ₗ (TensorProduct.rid R M).symm +
-  (Algebra.linearMap R (TensorAlgebra R M) ⊗ₘ ι R) ∘ₗ (TensorProduct.lid R M).symm
-
-instance instBialgebra : Bialgebra R (TensorAlgebra R M) := Bialgebra.ofAlgHom comul algebraMapInv
-    (by ext; simpa [comul, Algebra.TensorProduct.one_def, add_tmul, tmul_add] using by abel)
-    (by ext; simp [comul])
-    (by ext; simp [comul])
-
-/-- The comultiplication is the unique algebra map satisfying
-`comul (ι R m) = ι R m ⊗ 1 + 1 ⊗ ι R m` for all `m : M`. -/
-@[simp]
-lemma comul_ι (m : M) :
-    Coalgebra.comul (ι R m) = ι R m ⊗ₜ[R] 1 + 1 ⊗ₜ[R] ι R m := by
-  simp [CoalgebraStruct.comul, comul]
+instance instBialgebra : Bialgebra R (TensorAlgebra R M) := .ofAlgHom
+  (lift R <| (TensorProduct.mk R _ _).flip 1 ∘ₗ ι R + TensorProduct.mk R _ _ 1 ∘ₗ ι R)
+  algebraMapInv
+  (by ext; simp [tmul_add, add_tmul, Algebra.TensorProduct.one_def, add_assoc])
+  (by ext; simp)
+  (by ext; simp)
 
 @[simp]
-lemma counit_ι (m : M) : Coalgebra.counit (R := R) (ι R m) = 0 := by
-  simp [CoalgebraStruct.counit]
+lemma comul_ι (m : M) : Coalgebra.comul (ι R m) = ι R m ⊗ₜ[R] 1 + 1 ⊗ₜ[R] ι R m :=
+  lift_ι_apply _ m
+
+@[simp]
+lemma counit_ι (m : M) : Coalgebra.counit (R := R) (ι R m) = 0 :=
+  algebraMapInv_ι m
+
+/-- The generators of the tensor algebra are primitive. -/
+lemma isPrimitiveElem_ι (m : M) : Bialgebra.IsPrimitiveElem R (ι R m) where
+  counit_eq_zero := counit_ι m
+  comul_eq_tmul_add_tmul := by rw [comul_ι, add_comm]
+
+instance instIsCocomm : Coalgebra.IsCocomm R (TensorAlgebra R M) where
+  comm_comp_comul := by
+    have h : (Algebra.TensorProduct.comm R (TensorAlgebra R M) (TensorAlgebra R M)).toAlgHom.comp
+        (Bialgebra.comulAlgHom R _) = Bialgebra.comulAlgHom R (TensorAlgebra R M) := by
+      ext; simp [add_comm]
+    congrm ($h).toLinearMap
 
 end TensorAlgebra

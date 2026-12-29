@@ -15,25 +15,20 @@ The generators `ι R x` of the free algebra are primitive, so `HopfAlgebra.ofPri
 upgrades the bialgebra structure with the antipode extending `x ↦ -ι R x` anti-multiplicatively.
 -/
 
-@[expose] public section
+public section
 
 namespace FreeAlgebra
 
 open MulOpposite
 
-variable (R : Type*) [CommRing R] {X : Type*}
-
-/-- The generators of the free algebra are primitive. -/
-lemma isPrimitiveElem_ι (x : X) : Bialgebra.IsPrimitiveElem R (ι R x) where
-  counit_eq_zero := counit_ι R X x
-  comul_eq_tmul_add_tmul := by rw [comul_ι, add_comm]
+variable {R X : Type*} [CommRing R]
 
 noncomputable instance instHopfAlgebra : HopfAlgebra R (FreeAlgebra R X) :=
   .ofPrimitives (lift R fun x ↦ op (-ι R x)) (adjoin_range_ι R X)
-    (Set.forall_mem_range.2 (isPrimitiveElem_ι R)) (Set.forall_mem_range.2 fun x ↦ by simp)
+    (Set.forall_mem_range.2 isPrimitiveElem_ι) (by simp)
 
 @[simp]
 lemma antipode_ι (x : X) : HopfAlgebra.antipode R (ι R x) = -ι R x :=
-  (isPrimitiveElem_ι R x).antipode_eq_neg
+  (isPrimitiveElem_ι x).antipode_eq_neg
 
 end FreeAlgebra

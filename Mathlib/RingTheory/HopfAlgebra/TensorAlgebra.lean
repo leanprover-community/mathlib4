@@ -15,25 +15,20 @@ The generators `ι R m` of the tensor algebra are primitive, so `HopfAlgebra.ofP
 upgrades the bialgebra structure with the antipode extending `m ↦ -ι R m` anti-multiplicatively.
 -/
 
-@[expose] public section
+public section
 
 namespace TensorAlgebra
 
 open MulOpposite
 
-variable (R : Type*) [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
-
-/-- The generators of the tensor algebra are primitive. -/
-lemma isPrimitiveElem_ι (m : M) : Bialgebra.IsPrimitiveElem R (ι R m) where
-  counit_eq_zero := counit_ι m
-  comul_eq_tmul_add_tmul := by rw [comul_ι, add_comm]
+variable {R M : Type*} [CommRing R] [AddCommMonoid M] [Module R M]
 
 noncomputable instance instHopfAlgebra : HopfAlgebra R (TensorAlgebra R M) :=
-  .ofPrimitives (lift R ((opLinearEquiv R).toLinearMap ∘ₗ (-ι R))) adjoin_range_ι
-    (Set.forall_mem_range.2 (isPrimitiveElem_ι R)) (Set.forall_mem_range.2 fun m ↦ by simp)
+  .ofPrimitives (lift R (-(opLinearEquiv R).toLinearMap ∘ₗ ι R)) adjoin_range_ι
+    (Set.forall_mem_range.2 isPrimitiveElem_ι) (by simp)
 
 @[simp]
 lemma antipode_ι (m : M) : HopfAlgebra.antipode R (ι R m) = -ι R m :=
-  (isPrimitiveElem_ι R m).antipode_eq_neg
+  (isPrimitiveElem_ι m).antipode_eq_neg
 
 end TensorAlgebra
