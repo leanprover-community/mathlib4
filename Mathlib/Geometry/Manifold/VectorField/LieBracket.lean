@@ -435,7 +435,7 @@ lemma mpullback_mfderivWithin_apply_smul {f : M → 𝕜}
     mpullback I 𝓘(𝕜, E) (extChartAt I x)
         (fun x₀ ↦ (fderivWithin 𝕜 (f ∘ (extChartAt I x).symm) s' x₀) (V' x₀) • W' x₀) x =
       (mfderiv[s] f x) (V x) • W x := by
-  simp only [mpullback, mfderivWithin, hf, map_smul, ← mfderiv_extChart_inverse_comp_aux x W,
+  simp only [mpullback, hf.mfderivWithin, map_smul, ← mfderiv_extChart_inverse_comp_aux x W,
     mpullbackWithin]
   congr 2
   rw [extChartAt_to_inv]
@@ -468,7 +468,8 @@ lemma mlieBracketWithin_smul_right {f : M → 𝕜} (hf : MDiffAt[s] f x)
   · simp only [mpullback_apply]
     congr
     exact lieBracketWithin_smul_right (V := V') hf.differentiableWithinAt_comp_extChartAt_symm
-      hW.differentiableWithinAt_mpullbackWithin_vectorField hs
+      hW.differentiableWithinAt_mpullbackWithin_vectorField
+        (uniqueMDiffWithinAt_iff_inter_range.1 hs)
   -- We prove the equality of each summand separately.
   rw [← Pi.add_def, mpullback_add_apply]; congr
   · simpa only [A] using! mpullback_mfderivWithin_apply_smul hf
@@ -640,7 +641,8 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
       mfderiv[(extChartAt I x₀).symm ⁻¹' s ∩ range I] (extChartAt I x₀).symm (extChartAt I x₀ x₀) :=
     (MDifferentiableWithinAt.mfderivWithin_mono
       (mdifferentiableWithinAt_extChartAt_symm (mem_extChartAt_target x₀))
-      (UniqueDiffWithinAt.uniqueMDiffWithinAt (hu x₀ hx₀)) inter_subset_right).symm
+      (UniqueDiffWithinAt.uniqueMDiffWithinAt (uniqueMDiffWithinAt_iff_inter_range.1 (hu x₀ hx₀)))
+      inter_subset_right).symm
   rw [this]; clear this
   rw [← mfderivWithin_comp_of_eq]; rotate_left
   · apply MDifferentiableAt.comp_mdifferentiableWithinAt (I' := I') _ _ h'f
@@ -648,7 +650,8 @@ private lemma mpullbackWithin_mlieBracketWithin_aux [CompleteSpace E']
   · exact (mdifferentiableWithinAt_extChartAt_symm (mem_extChartAt_target x₀)).mono
       inter_subset_right
   · exact inter_subset_left
-  · exact UniqueDiffWithinAt.uniqueMDiffWithinAt (hu x₀ hx₀)
+  · exact UniqueDiffWithinAt.uniqueMDiffWithinAt
+      (uniqueMDiffWithinAt_iff_inter_range.1 (hu x₀ hx₀))
   · simp
   set V' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm V (range I') with hV'
   set W' := mpullbackWithin 𝓘(𝕜, E') I' (extChartAt I' (f x₀)).symm W (range I') with hW'

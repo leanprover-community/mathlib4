@@ -309,6 +309,9 @@ Note: The full type of `@mdifferentiable_id` is
     [inst_2 : NormedSpace 𝕜 E] {H : Type _} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type _}
     [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M], MDiff id
 
+Note: The following definitions were not unfolded because their definition is not exposed:
+  nhds ↦ 16
+
 E : Type u_1
 inst✝⁵ : NormedAddCommGroup E
 inst✝⁴ : NormedSpace ℝ E
