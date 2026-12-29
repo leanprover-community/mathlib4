@@ -102,7 +102,7 @@ instance [AddZeroClass R] [SemilatticeSup R] [AddLeftMono R] [AddRightMono R] :
       intro x y z
       simp only [sup_le_iff]
       refine ⟨(d.triangle x y z).trans ?_, (d'.triangle x y z).trans ?_⟩ <;>
-      apply add_le_add <;> simp
+      gcongr <;> simp
   }
 
 @[simp, push_cast]
@@ -131,7 +131,7 @@ protected lemma nonneg (d : PseudoMetric X R) (x y : X) : 0 ≤ d x y := by
   by_contra! H
   have : d x x < 0 := by
     calc d x x ≤ d x y + d y x := d.triangle' x y x
-      _ < 0 + 0 := by refine add_lt_add H (d.symm x y ▸ H)
+      _ < 0 + 0 := add_lt_add H (d.symm x y ▸ H)
       _ = 0 := by simp
   exact this.ne (d.refl x)
 

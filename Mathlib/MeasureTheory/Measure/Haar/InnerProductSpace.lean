@@ -55,13 +55,13 @@ variable {n : ℕ} [_i : Fact (finrank ℝ F = n)]
 parallelepiped associated to any orthonormal basis. This is a rephrasing of
 `abs_volumeForm_apply_of_orthonormal` in terms of measures. -/
 theorem Orientation.measure_orthonormalBasis (o : Orientation ℝ F (Fin n))
-    (b : OrthonormalBasis ι ℝ F) : o.volumeForm.measure (parallelepiped b) = 1 := by
+    (b : OrthonormalBasis ι ℝ F) : o.volumeForm.measure (parallelepiped ℝ b) = 1 := by
   have e : ι ≃ Fin n := by
     refine Fintype.equivFinOfCardEq ?_
     rw [← _i.out, finrank_eq_card_basis b.toBasis]
   have A : ⇑b = b.reindex e ∘ e := by
     ext x
-    simp only [OrthonormalBasis.coe_reindex, Function.comp_apply, Equiv.symm_apply_apply]
+    simp
   rw [A, parallelepiped_comp_equiv, AlternatingMap.measure_parallelepiped,
     o.abs_volumeForm_apply_of_orthonormal, ENNReal.ofReal_one]
 
@@ -73,14 +73,14 @@ theorem Orientation.measure_eq_volume (o : Orientation ℝ F (Fin n)) :
     Orientation.measure_orthonormalBasis o (stdOrthonormalBasis ℝ F)
   rw [addHaarMeasure_unique o.volumeForm.measure
     (stdOrthonormalBasis ℝ F).toBasis.parallelepiped, A, one_smul]
-  simp only [volume, Basis.addHaar_def]
+  simp [volume, Basis.addHaar_def]
 
 end
 
 /-- The volume measure in a finite-dimensional inner product space gives measure `1` to the
 parallelepiped spanned by any orthonormal basis. -/
 theorem OrthonormalBasis.volume_parallelepiped (b : OrthonormalBasis ι ℝ F) :
-    volume (parallelepiped b) = 1 := by
+    volume (parallelepiped ℝ b) = 1 := by
   have : Fact (finrank ℝ F = finrank ℝ F) := ⟨rfl⟩
   let o := (stdOrthonormalBasis ℝ F).toBasis.orientation
   rw [← o.measure_eq_volume]
@@ -198,7 +198,7 @@ theorem WithLp.volume_preserving_symm_measurableEquiv_toLp_prod :
   refine (measurePreserving_sumPiEquivProdPi _).trans ?_
   refine MeasurePreserving.prod ?_ ?_
   all_goals
-  · refine (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp _).symm.trans ?_
+    refine (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp _).symm.trans ?_
     exact (LinearIsometryEquiv.measurePreserving _)
 
 /-- A copy of `WithLp.volume_preserving_symm_measurableEquiv_toLp_prod`

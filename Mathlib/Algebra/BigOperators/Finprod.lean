@@ -35,14 +35,12 @@ Definitions in this file:
 
 * `finsum f : M` : the sum of `f x` as `x` ranges over the support of `f`, if it's finite.
   Zero otherwise.
-
 * `finprod f : M` : the product of `f x` as `x` ranges over the multiplicative support of `f`, if
   it's finite. One otherwise.
 
 ## Notation
 
 * `∑ᶠ i, f i` and `∑ᶠ i : α, f i` for `finsum f`
-
 * `∏ᶠ i, f i` and `∏ᶠ i : α, f i` for `finprod f`
 
 This notation works for functions `f : p → M`, where `p : Prop`, so the following works:
@@ -76,7 +74,6 @@ finsum, finprod, finite sum, finite product
 -/
 
 @[expose] public section
-
 
 open Function Set
 
@@ -612,7 +609,6 @@ lemma finprod_zero_le_one {M α : Type*} [CommMonoidWithZero M] [PartialOrder M]
 ### Distributivity w.r.t. addition, subtraction, and (scalar) multiplication
 -/
 
-
 set_option backward.isDefEq.respectTransparency false in
 /-- If the multiplicative supports of `f` and `g` are finite, then the product of `f i * g i` equals
 the product of `f i` multiplied by the product of `g i`. -/
@@ -751,7 +747,6 @@ theorem finprod_mem_div_distrib [DivisionCommMonoid G] (f g : α → G) (hs : s.
 /-!
 ### `∏ᶠ x ∈ s, f x` and set operations
 -/
-
 
 /-- The product of any function over an empty set is `1`. -/
 @[to_additive /-- The sum of any function over an empty set is `0`. -/]
@@ -1074,7 +1069,7 @@ lemma finprod_mem_powerset_sdiff_elem {f : Set α → M} {s : Set α} {a : α} (
     * ∏ᶠ t ∈ 𝒫 (s \ {a}), f (insert a t) := by
   nth_rw 1 2 [← Set.insert_sdiff_self_of_mem has] -- second appearance hidden by notation
   exact finprod_mem_powerset_insert (hs.subset Set.sdiff_subset)
-    (notMem_sdiff_of_mem (Set.mem_singleton a))
+    (notMem_sdiff_of_mem (mem_singleton_self a))
 
 @[deprecated (since := "2026-06-03")]
 alias finprod_mem_powerset_diff_elem := finprod_mem_powerset_sdiff_elem

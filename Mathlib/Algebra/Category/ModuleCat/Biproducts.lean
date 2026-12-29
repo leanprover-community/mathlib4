@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of `R`-modules has finite biproducts
 -/
@@ -138,7 +135,6 @@ variable {R : Type u} {A M B : Type v} [Ring R] [AddCommGroup A] [Module R A] [A
   [Module R B] [AddCommGroup M] [Module R M]
 
 variable {j : A →ₗ[R] M} {g : M →ₗ[R] B}
-
 
 set_option backward.privateInPublic true in
 private noncomputable def lequivProdOfRightSplitExact' {f : B →ₗ[R] M} (hj : Function.Injective j)

@@ -9,11 +9,11 @@ public import Mathlib.RingTheory.Flat.Stability
 public import Mathlib.RingTheory.LocalProperties.Projective
 public import Mathlib.RingTheory.LocalRing.Module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
-public import Mathlib.RingTheory.Localization.Free
-public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import Mathlib.Topology.LocallyConstant.Basic
 
+import Mathlib.RingTheory.Localization.Free
 import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 
 /-!
 # The free locus of a module
@@ -21,13 +21,14 @@ import Mathlib.RingTheory.TensorProduct.Free
 ## Main definitions and results
 
 Let `M` be a finitely presented `R`-module.
-- `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
-- `Module.freeLocus_eq_univ_iff`:
+
+* `Module.freeLocus`: The set of points `x` in `Spec R` such that `Mₓ` is free over `Rₓ`.
+* `Module.freeLocus_eq_univ_iff`:
   The free locus is the whole `Spec R` if and only if `M` is projective.
-- `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
+* `Module.basicOpen_subset_freeLocus_iff`: `D(f)` is contained in the free locus if and only if
   `M_f` is projective over `R_f`.
-- `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
-- `Module.isLocallyConstant_rankAtStalk`:
+* `Module.rankAtStalk`: The function `Spec R → ℕ` sending `x` to `rank_{Rₓ} Mₓ`.
+* `Module.isLocallyConstant_rankAtStalk`:
   If `M` is flat over `R`, then `rankAtStalk` is locally constant.
 -/
 
@@ -59,7 +60,7 @@ lemma mem_freeLocus_of_isLocalization (p : PrimeSpectrum R)
     p ∈ freeLocus R M ↔ Module.Free Rₚ Mₚ := by
   set e := (IsLocalization.algEquiv p.asIdeal.primeCompl
       (Localization.AtPrime p.asIdeal) Rₚ).toRingEquiv
-  apply Module.Free.iff_of_equiv (σ := e)
+  apply Module.Free.iff_of_equiv (σ := e.toRingHom)
   refine { __ := IsLocalizedModule.iso p.asIdeal.primeCompl f, map_smul' := ?_ }
   intro r x
   obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq p.asIdeal.primeCompl r
@@ -78,7 +79,6 @@ lemma freeLocus_congr {M'} [AddCommGroup M'] [Module R M'] (e : M ≃ₗ[R] M') 
   exact mem_freeLocus_of_isLocalization _ _ _
     (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M' ∘ₗ e.toLinearMap)
 
-set_option backward.isDefEq.respectTransparency false in
 open TensorProduct in
 lemma comap_freeLocus_le {A} [CommRing A] [Algebra R A] :
     comap (algebraMap R A) ⁻¹' freeLocus R M ≤ freeLocus A (A ⊗[R] M) := by
@@ -89,9 +89,6 @@ lemma comap_freeLocus_le {A} [CommRing A] [Algebra R A] :
   rw [mem_freeLocus_iff_tensor _ Aₚ]
   let algebra : Algebra Rₚ Aₚ := (Localization.localRingHom
     (comap (algebraMap R A) p).asIdeal p.asIdeal (algebraMap R A) rfl).toAlgebra
-  have : IsScalarTower R Rₚ Aₚ := IsScalarTower.of_algebraMap_eq'
-    (by simp [Rₚ, Aₚ, algebra, RingHom.algebraMap_toAlgebra, Localization.localRingHom,
-        ← IsScalarTower.algebraMap_eq])
   let e := AlgebraTensorModule.cancelBaseChange R Rₚ Aₚ Aₚ M ≪≫ₗ
     (AlgebraTensorModule.cancelBaseChange R A Aₚ Aₚ M).symm
   exact .of_equiv e
@@ -114,7 +111,7 @@ lemma freeLocus_localization (S : Submonoid R) :
     have := IsLocalization.isLocalization_of_submonoid_le (Localization S) Rₚ _ _ hp'
     apply IsLocalization.isLocalization_of_is_exists_mul_mem _
       (Submonoid.map (algebraMap R (Localization S)) p'.primeCompl)
-    · rintro _ ⟨x, hx, rfl⟩; exact hx
+    · rintro - ⟨x, hx, rfl⟩; exact hx
     · rintro ⟨x, hx⟩
       obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
       refine ⟨algebraMap _ _ s.val, x, fun H ↦ hx ?_, by simp⟩
@@ -138,7 +135,7 @@ lemma freeLocus_localization (S : Submonoid R) :
       IsLocalizedModule.of_restrictScalars p'.primeCompl ..
     apply IsLocalizedModule.of_exists_mul_mem
       (Algebra.algebraMapSubmonoid (Localization S) p'.primeCompl)
-    · rintro _ ⟨x, hx, rfl⟩; exact hx
+    · rintro - ⟨x, hx, rfl⟩; exact hx
     · rintro ⟨x, hx⟩
       obtain ⟨x, s, rfl⟩ := IsLocalization.exists_mk'_eq S x
       refine ⟨algebraMap _ _ s.val, x, fun H ↦ hx ?_, by simp⟩
@@ -168,7 +165,7 @@ lemma isOpen_freeLocus [Module.FinitePresentation R M] :
     IsOpen (freeLocus R M) := by
   refine isOpen_iff_forall_mem_open.mpr fun x hx ↦ ?_
   have : Module.Free _ _ := hx
-  obtain ⟨r, hr, hr', _⟩ := Module.FinitePresentation.exists_free_localizedModule_powers
+  obtain ⟨r, hr, hr', -⟩ := Module.FinitePresentation.exists_free_localizedModule_powers
     x.asIdeal.primeCompl (LocalizedModule.mkLinearMap x.asIdeal.primeCompl M)
     (Localization.AtPrime x.asIdeal)
   exact ⟨basicOpen r, basicOpen_subset_freeLocus_iff.mpr inferInstance, (basicOpen r).is_open', hr⟩
@@ -359,8 +356,8 @@ lemma rankAtStalk_tensorProduct (N : Type*) [AddCommGroup N] [Module R N] [Modul
   let e : Localization.AtPrime p.asIdeal ⊗[R] (M ⊗[R] N) ≃ₗ[Localization.AtPrime p.asIdeal]
       (Localization.AtPrime p.asIdeal ⊗[R] M) ⊗[Localization.AtPrime p.asIdeal]
         (Localization.AtPrime p.asIdeal ⊗[R] N) :=
-    (AlgebraTensorModule.assoc _ _ _ _ _ _).symm ≪≫ₗ
-      (AlgebraTensorModule.cancelBaseChange _ _ _ _ _).symm
+    (AlgebraTensorModule.assoc ..).symm ≪≫ₗ
+      (AlgebraTensorModule.cancelBaseChange ..).symm
   rw [rankAtStalk_eq_finrank_tensorProduct, e.finrank_eq, finrank_tensorProduct,
     ← rankAtStalk_eq_finrank_tensorProduct, ← rankAtStalk_eq_finrank_tensorProduct, Pi.mul_apply]
 
@@ -378,7 +375,7 @@ lemma rankAtStalk_eq (p : PrimeSpectrum R) :
   let k := p.asIdeal.ResidueField
   let e : k ⊗[Localization.AtPrime p.asIdeal] (Localization.AtPrime p.asIdeal ⊗[R] M) ≃ₗ[k]
       k ⊗[R] M :=
-    AlgebraTensorModule.cancelBaseChange _ _ _ _ _
+    AlgebraTensorModule.cancelBaseChange ..
   rw [← e.finrank_eq, finrank_baseChange, rankAtStalk_eq_finrank_tensorProduct]
 
 /-- Variant of `Module.rankAtStalk_eq` for better rewriting. -/

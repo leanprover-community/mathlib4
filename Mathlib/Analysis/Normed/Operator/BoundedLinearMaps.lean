@@ -39,7 +39,7 @@ is normed) that `‖f x‖` is bounded by a multiple of `‖x‖`. Hence the "bo
   set of continuous linear maps between a pair of Banach spaces.  Placed in this file because its
   proof uses `IsBoundedBilinearMap.continuous`.
 
-## Notes
+## Implementation notes
 
 The main use of this file is `IsBoundedBilinearMap`.
 The file `Mathlib/Analysis/NormedSpace/Multilinear/Basic.lean`
@@ -54,7 +54,6 @@ artifact, really.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -73,11 +72,13 @@ variable {𝕜 E F G : Type*} [Semiring 𝕜]
     {f g : E → F}
 
 variable (𝕜 f) in
-/-- A function `f` satisfies `IsBoundedLinearMap 𝕜 f` if it is linear and satisfies the
+/--
+A function `f` satisfies `IsBoundedLinearMap 𝕜 f` if it is linear and satisfies the
 inequality `‖f x‖ ≤ M * ‖x‖` for some positive constant `M`.
 
 (We put only the typeclasses strictly necessary for the definition, although the main case of
-interest is when `𝕜` itself is a normed ring and `E, F` are normed modules.) -/
+interest is when `𝕜` itself is a normed ring and `E, F` are normed modules.)
+-/
 @[wikidata Q2342396]
 structure IsBoundedLinearMap : Prop
     extends IsLinearMap 𝕜 f where

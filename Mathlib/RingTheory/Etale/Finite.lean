@@ -18,13 +18,13 @@ geometric point `Ω` of `R`, we define a fiber functor sending a finite étale `
 
 ## Main definitions
 
-- `CommAlgCat.FiniteEtale`: The category of finite étale `R`-algebras.
-- `CommAlgCat.FiniteEtale.fiber`: For a geometric point `Ω` of `R`, the fiber functor
+* `CommAlgCat.FiniteEtale`: The category of finite étale `R`-algebras.
+* `CommAlgCat.FiniteEtale.fiber`: For a geometric point `Ω` of `R`, the fiber functor
   `S ↦ (S →ₐ[R] Ω)`.
 
 ## Main results
 
-- `CommAlgCat.FiniteEtale.equivOfIsSepClosed`: If `R = Ω` is separably closed,
+* `CommAlgCat.FiniteEtale.equivOfIsSepClosed`: If `R = Ω` is separably closed,
   the category of finite étale `Ω`-algebras is anti-equivalent to `FintypeCat`.
   In particular, the functor `CommAlgCat.FiniteEtale.fiber` is an equivalence
   of categories in this case.
@@ -180,7 +180,7 @@ noncomputable def FiniteEtale.equivOfIsSepClosed (Ω : Type u) [Field Ω] [IsSep
       dsimp
       rw [FintypeCat.equivEquivIso_apply_hom, FintypeCat.homMk_apply]
       dsimp
-      rw [← Pi.coe_evalAlgHom Ω]
+      rw [← Pi.toRingHom_evalAlgHom Ω]
       simp [Algebra.FormallyEtale.equivPiOfIsSepClosed_comap,
         Algebra.FormallyEtale.equivPiOfIsSepClosed_self_apply] }
 

@@ -28,7 +28,8 @@ The `ModelCategory` instance is scoped in the namespace
 `CochainComplex.Plus.modelCategoryQuillen`.
 
 ## References
-* [Daniel G. Quillen, Homotopical algebra, §I.1, Example B][Quillen1967]
+
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, §I.1, Example B]
 -/
 
 public section
