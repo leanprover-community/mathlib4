@@ -40,6 +40,10 @@ lemma Functor.isFinitelyAccessible_iff_preservesFilteredColimits {F : C ⥤ D} :
     IsFinitelyAccessible.{v'} F ↔ PreservesFilteredColimits F :=
   IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize
 
+instance (F : C ⥤ D) [Functor.IsFinitelyAccessible.{w} F] :
+    PreservesFilteredColimitsOfSize.{w, w} F := by
+  rwa [← Functor.IsFinitelyAccessible_iff_preservesFilteredColimitsOfSize]
+
 /-- An object `X` is finitely presentable if `Hom(X, -)` preserves all filtered colimits. -/
 abbrev IsFinitelyPresentable (X : C) : Prop :=
   IsCardinalPresentable.{w} X ℵ₀
