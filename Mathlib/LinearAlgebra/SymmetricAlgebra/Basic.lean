@@ -198,7 +198,7 @@ theorem ι_inj (x y : M) : ι R M x = ι R M y ↔ x = y :=
 @[simp]
 theorem ι_eq_zero_iff (x : M) : ι R M x = 0 ↔ x = 0 := by rw [← ι_inj R x 0, map_zero]
 
-/-! Functoriality of the symmetric algebra. -/
+/-! ### Functoriality of the symmetric algebra -/
 
 variable {N N' : Type*} [AddCommMonoid N] [Module R N] [AddCommMonoid N'] [Module R N']
 
@@ -236,18 +236,16 @@ theorem algebraMapInv_comp_map (f : M →ₗ[R] N) : algebraMapInv.comp (map f) 
 
 theorem toTrivSqZeroExt_comp_map [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [Module Rᵐᵒᵖ N]
     [IsCentralScalar R N] (f : M →ₗ[R] N) :
-    toTrivSqZeroExt.comp (map f) = (TrivSqZeroExt.map f).comp toTrivSqZeroExt :=
-  algHom_ext <| LinearMap.ext fun x ↦ by simp
+    toTrivSqZeroExt.comp (map f) = (TrivSqZeroExt.map f).comp toTrivSqZeroExt := by
+  ext <;> simp
 
 theorem ιInv_comp_map (f : M →ₗ[R] N) : ιInv ∘ₗ (map f).toLinearMap = f ∘ₗ ιInv := by
   let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   have : IsCentralScalar R M := ⟨fun r m ↦ rfl⟩
   let : Module Rᵐᵒᵖ N := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   have : IsCentralScalar R N := ⟨fun r m ↦ rfl⟩
-  unfold ιInv
-  rw [LinearMap.comp_assoc, ← AlgHom.comp_toLinearMap, toTrivSqZeroExt_comp_map,
-    AlgHom.comp_toLinearMap, ← LinearMap.comp_assoc, TrivSqZeroExt.sndHom_comp_map]
-  rfl
+  ext x
+  simpa [ιInv] using congr(($(toTrivSqZeroExt_comp_map f) x).snd)
 
 theorem ιInv_map (f : M →ₗ[R] N) (x : SymmetricAlgebra R M) : ιInv (map f x) = f (ιInv x) :=
   congr($(ιInv_comp_map f) x)
