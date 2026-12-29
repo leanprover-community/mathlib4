@@ -6,7 +6,6 @@ Authors: Rémy Degenne, Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -19,20 +18,19 @@ functions, started in `Mathlib/MeasureTheory/Function/StronglyMeasurable/Basic.l
 
 ## References
 
-* [Hytönen, Tuomas, Jan Van Neerven, Mark Veraar, and Lutz Weis. Analysis in Banach spaces.
-  Springer, 2016.][Hytonen_VanNeerven_Veraar_Wies_2016]
-
+* {cite "Hytonen_VanNeerven_Veraar_Wies_2016"}[T. Hytönen, J. Van Neerven, M. Veraar, L. Weis,
+  _Analysis in Banach spaces_]
 -/
 
 public section
 
 open MeasureTheory Filter Set ENNReal NNReal
 
-variable {α β γ : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace β]
-  [TopologicalSpace γ] {f g : α → β}
+variable {α X Y : Type*} {m : MeasurableSpace α} {μ : Measure α} [TopologicalSpace X]
+  [TopologicalSpace Y] {f g : α → X}
 
 @[fun_prop]
-lemma aestronglyMeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → β} :
+lemma aestronglyMeasurable_dirac [MeasurableSingletonClass α] {a : α} {f : α → X} :
     AEStronglyMeasurable f (Measure.dirac a) :=
   ⟨fun _ ↦ f a, stronglyMeasurable_const, ae_eq_dirac f⟩
 
@@ -44,7 +42,7 @@ theorem MeasureTheory.AEStronglyMeasurable.comp_measurePreserving
 
 theorem MeasureTheory.MeasurePreserving.aestronglyMeasurable_comp_iff {β : Type*}
     {f : α → β} {mα : MeasurableSpace α} {μa : Measure α} {mβ : MeasurableSpace β} {μb : Measure β}
-    (hf : MeasurePreserving f μa μb) (h₂ : MeasurableEmbedding f) {g : β → γ} :
+    (hf : MeasurePreserving f μa μb) (h₂ : MeasurableEmbedding f) {g : β → Y} :
     AEStronglyMeasurable (g ∘ f) μa ↔ AEStronglyMeasurable g μb := by
   rw [← hf.map_eq, h₂.aestronglyMeasurable_map_iff]
 
@@ -99,7 +97,7 @@ theorem aestronglyMeasurable_withDensity_iff {E : Type*} [NormedAddCommGroup E]
       have : (f a : ℝ≥0∞) ≠ 0 := by simpa only [Ne, ENNReal.coe_eq_zero] using h'a
       rw [ha this]
     · filter_upwards [ae_restrict_mem A.compl] with x hx
-      simp only [Classical.not_not, mem_setOf_eq, mem_compl_iff] at hx
+      simp only [Classical.not_not, mem_ofPred_eq, mem_compl_iff] at hx
       simp [hx]
   · rintro ⟨g', g'meas, hg'⟩
     refine ⟨fun x => (f x : ℝ)⁻¹ • g' x, hf.coe_nnreal_real.inv.stronglyMeasurable.smul g'meas, ?_⟩

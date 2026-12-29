@@ -5,8 +5,9 @@ Authors: Rémy Degenne
 -/
 module
 
-public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 public import Mathlib.MeasureTheory.Measure.WithDensity
+
+import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
 
 /-! # From equality of integrals to equality of functions
 
@@ -22,14 +23,13 @@ This file is about Lebesgue integrals. See the file `AEEqOfIntegral` for Bochner
 The results listed below apply to two functions `f, g`, under the hypothesis that
 for all measurable sets `s` with finite measure, `∫⁻ x in s, f x ∂μ = ∫⁻ x in s, g x ∂μ`.
 The conclusion is then `f =ᵐ[μ] g`. The main lemmas are:
+
 * `ae_eq_of_forall_setLIntegral_eq_of_sigmaFinite`: case of a sigma-finite measure.
 * `AEMeasurable.ae_eq_of_forall_setLIntegral_eq`: for functions which are `AEMeasurable` and
   have finite integral.
-
 -/
 
 public section
-
 
 open Filter
 
@@ -74,14 +74,14 @@ theorem ae_le_of_forall_setLIntegral_le_of_sigmaFinite₀ [SigmaFinite μ]
       (setLIntegral_lt_top_of_le_nnreal s_lt_top.ne ⟨N, fun _ h ↦ h.1.2⟩).ne
     have : (ε : ℝ≥0∞) * μ s ≤ 0 := ENNReal.le_of_add_le_add_left B A
     simpa only [ENNReal.coe_eq_zero, nonpos_iff_eq_zero, mul_eq_zero, εpos.ne', false_or]
-  obtain ⟨u, _, u_pos, u_lim⟩ :
+  obtain ⟨u, -, u_pos, u_lim⟩ :
     ∃ u : ℕ → ℝ≥0, StrictAnti u ∧ (∀ n, 0 < u n) ∧ Tendsto u atTop (𝓝 0) :=
     exists_seq_strictAnti_tendsto (0 : ℝ≥0)
   let s := fun n : ℕ => {x | g x + u n ≤ f x ∧ g x ≤ (n : ℝ≥0)} ∩ spanningSets μ n
   have μs : ∀ n, μ (s n) = 0 := fun n => A _ _ _ (u_pos n)
   have B : {x | f x ≤ g x}ᶜ ⊆ ⋃ n, s n := by
     intro x hx
-    simp only [Set.mem_compl_iff, Set.mem_setOf, not_le] at hx
+    simp only [Set.mem_compl_iff, Set.mem_ofPred, not_le] at hx
     have L1 : ∀ᶠ n in atTop, g x + u n ≤ f x := by
       have : Tendsto (fun n => g x + u n) atTop (𝓝 (g x + (0 : ℝ≥0))) :=
         tendsto_const_nhds.add (ENNReal.tendsto_coe.2 u_lim)
@@ -193,7 +193,7 @@ lemma ae_eq_of_setLIntegral_prod_eq {β : Type*} {mβ : MeasurableSpace β}
   refine lintegral_eq_lintegral_of_isPiSystem_of_univ_mem generateFrom_prod.symm isPiSystem_prod
     ?_ ?_ hf_int hs
   · exact ⟨Set.univ, .univ, Set.univ, .univ, Set.univ_prod_univ⟩
-  · rintro _ ⟨s, hs, t, ht, rfl⟩
+  · rintro - ⟨s, hs, t, ht, rfl⟩
     exact h hs ht
 
 end PiSystem

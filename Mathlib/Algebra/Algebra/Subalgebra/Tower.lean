@@ -26,22 +26,19 @@ compatibility condition `(r • s) • a = r • (s • a)`.
   between `S` and `R`, then `A/S₀/R` is a tower
 * `Subalgebra.restrictScalars`: turn an `S`-subalgebra of `A` into an `R`-subalgebra of `A`,
   given that `A/S/R` is a tower
-
 -/
 
 @[expose] public section
-
 
 open scoped Pointwise
 
 universe u v w u₁ v₁
 
-variable (R : Type u) (S : Type v) (A : Type w) (B : Type u₁) (M : Type v₁)
+variable (R : Type u) (S : Type v) (A : Type w) (B : Type u₁)
 
 namespace Algebra
 
 variable [CommSemiring R] [Semiring A] [Algebra R A]
-variable [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
 variable {A}
 
 theorem lmul_algebraMap (x : R) : Algebra.lmul R A (algebraMap R A x) = Algebra.lsmul R R A x :=
@@ -110,9 +107,11 @@ theorem restrictScalars_injective :
     Function.Injective (restrictScalars R : Subalgebra S A → Subalgebra R A) := fun U V H ↦
   ext fun x ↦ by rw [← mem_restrictScalars R, H, mem_restrictScalars]
 
-/-- Produces an `R`-algebra map from `U.restrictScalars R` given an `S`-algebra map from `U`.
+/--
+Produces an `R`-algebra map from `U.restrictScalars R` given an `S`-algebra map from `U`.
 
-This is a special case of `AlgHom.restrictScalars` that can be helpful in elaboration. -/
+This is a special case of `AlgHom.restrictScalars` that can be helpful in elaboration.
+-/
 @[simp]
 def ofRestrictScalars (U : Subalgebra S A) (f : U →ₐ[S] B) : U.restrictScalars R →ₐ[R] B :=
   f.restrictScalars R

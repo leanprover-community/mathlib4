@@ -8,7 +8,6 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
-public import Mathlib.Order.UpperLower.Relative
 
 /-!
 # Simplicial complexes
@@ -43,7 +42,6 @@ Simplicial complexes can be generalized to affine spaces once `ConvexHull` has b
 -/
 
 @[expose] public section
-
 
 open Finset Set
 
@@ -82,7 +80,7 @@ theorem mem_space_iff : x ∈ K.space ↔ ∃ s ∈ K.faces, x ∈ convexHull �
   simp [space]
 
 theorem convexHull_subset_space (hs : s ∈ K.faces) : convexHull 𝕜 s ⊆ K.space := by
-  convert subset_biUnion_of_mem hs
+  convert! subset_biUnion_of_mem hs
   rfl
 
 protected theorem subset_space (hs : s ∈ K.faces) : (s : Set E) ⊆ K.space :=
@@ -114,7 +112,7 @@ theorem disjoint_or_exists_inter_eq_convexHull (hs : s ∈ K.faces) (ht : t ∈ 
 @[simps]
 def ofErase (faces : Set (Finset E)) (indep : ∀ s ∈ faces, AffineIndependent 𝕜 ((↑) : s → E))
     (down_closed : IsLowerSet faces)
-    (inter_subset_convexHull : ∀ᵉ (s ∈ faces) (t ∈ faces),
+    (inter_subset_convexHull : ∀ s ∈ faces, ∀ t ∈ faces,
       convexHull 𝕜 ↑s ∩ convexHull 𝕜 ↑t ⊆ convexHull 𝕜 (s ∩ t : Set E)) :
     SimplicialComplex 𝕜 E where
   faces := faces \ {∅}
@@ -134,7 +132,6 @@ def ofSubcomplex (K : SimplicialComplex 𝕜 E) (faces : Set (Finset E)) (subset
     inter_subset_convexHull := fun hs ht => K.inter_subset_convexHull (subset hs) (subset ht) }
 
 /-! ### Vertices -/
-
 
 /-- The vertices of a simplicial complex are its zero-dimensional faces. -/
 def vertices (K : SimplicialComplex 𝕜 E) : Set E :=
@@ -171,7 +168,6 @@ theorem face_subset_face_iff (hs : s ∈ K.faces) (ht : t ∈ K.faces) :
 
 /-! ### Facets -/
 
-
 /-- A facet of a simplicial complex is a maximal face. -/
 def facets (K : SimplicialComplex 𝕜 E) : Set (Finset E) :=
   { s ∈ K.faces | ∀ ⦃t⦄, t ∈ K.faces → s ⊆ t → s = t }
@@ -196,7 +192,6 @@ theorem not_facet_iff_subface (hs : s ∈ K.faces) : s ∉ K.facets ↔ ∃ t, t
 
 `K ≤ L` means that `K.faces ⊆ L.faces`.
 -/
-
 
 -- `HasSSubset.SSubset.ne` would be handy here
 variable (𝕜 E)

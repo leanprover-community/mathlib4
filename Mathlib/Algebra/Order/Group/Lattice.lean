@@ -10,10 +10,11 @@ public import Mathlib.Algebra.Order.Group.OrderIso
 /-!
 # Lattice ordered groups
 
-Lattice ordered groups were introduced by [Birkhoff][birkhoff1942]. They form the algebraic
-underpinnings of vector lattices, Banach lattices, AL-space, AM-space etc.
+Lattice ordered groups were introduced by {cite "birkhoff1942"}[Birkhoff 1942]. They form the
+algebraic underpinnings of vector lattices, Banach lattices, AL-space, AM-space etc.
 
 A lattice ordered group is a type `α` satisfying:
+
 * `Lattice α`
 * `CommGroup α`
 * `MulLeftMono α`
@@ -21,16 +22,16 @@ A lattice ordered group is a type `α` satisfying:
 
 This file establishes basic properties of lattice ordered groups. It is shown that when the group is
 commutative, the lattice is distributive. This also holds in the non-commutative case
-([Birkhoff][birkhoff1942],[Fuchs][fuchs1963]) but we do not yet have the machinery to establish this
-in mathlib.
+({cite "birkhoff1942"}[Birkhoff 1942], {cite "fuchs1963"}[Fuchs 1963]) but we do not yet have the
+machinery to establish this in mathlib.
 
 ## References
 
-* [Birkhoff, Lattice-ordered Groups][birkhoff1942]
-* [Bourbaki, Algebra II][bourbaki1981]
-* [Fuchs, Partially Ordered Algebraic Systems][fuchs1963]
-* [Zaanen, Lectures on "Riesz Spaces"][zaanen1966]
-* [Banasiak, Banach Lattices in Applications][banasiak]
+* {cite "birkhoff1942"}[G. Birkhoff, _Lattice-ordered Groups_]
+* {cite "bourbaki1981"}[N. Bourbaki, _Algebra II_]
+* {cite "fuchs1963"}[L. Fuchs, _Partially Ordered Algebraic Systems_]
+* {cite "zaanen1966"}[A. C. Zaanen, _Lectures on "Riesz Spaces"_]
+* {cite "banasiak"}[J. Banasiak, _Banach Lattices in Applications_]
 
 ## Tags
 
@@ -38,8 +39,6 @@ lattice, order, group
 -/
 
 @[expose] public section
-
-open Function
 
 variable {α : Type*}
 
@@ -119,7 +118,7 @@ lemma inf_mul_sup [MulLeftMono α] (a b : α) : (a ⊓ b) * (a ⊔ b) = a * b :=
 
 /-- Every lattice ordered commutative group is a distributive lattice. -/
 -- Non-comm case needs cancellation law https://ncatlab.org/nlab/show/distributive+lattice
-@[to_additive (attr := implicit_reducible)
+@[to_additive (attr := instance_reducible)
   /-- Every lattice ordered commutative additive group is a distributive lattice -/]
 def CommGroup.toDistribLattice (α : Type*) [Lattice α] [CommGroup α]
     [MulLeftMono α] : DistribLattice α where

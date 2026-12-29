@@ -5,8 +5,8 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Data.Finsupp.Basic
 
 /-!
 # Operations on `Finsupp`s with an `Option` domain
@@ -26,15 +26,15 @@ We prove a variety of API lemmas, see `Mathlib/Data/Finsupp/Fin.lean` for compar
   function on `α`.
 * `Finsupp.optionElim`: extend a finitely supported function on `α`
   to a finitely supported function on `Option α`, provided a default value for `none`.
+* `Finsupp.withTopSome`/`Finsupp.withBotSome`: `Finsupp.some` stated for `WithTop`/`WithBot` rather
+  than for `Option`, so that the two are duals of each other under `@[to_dual]`.
 
 ## Implementation notes
 
 This file is a `noncomputable theory` and uses classical logic throughout.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -90,7 +90,7 @@ theorem some_single_some (a : α) (m : M) :
   ext; rw [some_apply]; exact embDomain_apply_self _ _ _
 
 @[simp] lemma embDomain_some_none (f : α →₀ M) : f.embDomain .some .none = 0 :=
-  embDomain_notin_range _ _ _ (by simp)
+  embDomain_of_notMem_range _ _ _ (by simp)
 
 @[simp]
 theorem embDomain_some_some (f : α →₀ M) (x) : f.embDomain .some (.some x) = f x := by
@@ -133,7 +133,7 @@ lemma optionElim_apply_eq_elim (y : M) (f : α →₀ M) (a : Option α) :
     f.optionElim y a = a.elim y f := by
   cases a with
   | none => exact optionElim_apply_none y f
-  | some x => simp only [optionElim_apply_some, Option.elim_some]
+  | some x => simp [optionElim_apply_some]
 
 lemma optionElim_eq_elim' (y : M) (f : α →₀ M) (a : Option α) :
     optionElim y f a = Option.elim' y f a := by
@@ -162,16 +162,14 @@ theorem optionElim_ne_zero_of_left (y : M) (f : α →₀ M) (h : y ≠ 0) : f.o
   contrapose h with c
   have : f.optionElim y none = (0 : Option α →₀ M) none := by
     rw [c]
-  simp only [optionElim_apply_eq_elim, Option.elim_none, coe_zero, Pi.zero_apply] at this
-  exact this
+  simpa
 
 theorem optionElim_ne_zero_of_right (y : M) (f : α →₀ M) (h : f ≠ 0) : f.optionElim y ≠ 0 := by
   contrapose h with c
   ext a
   have : f.optionElim y (Option.some a) = (0 : Option α →₀ M) (Option.some a) := by
     rw [c]
-  simp only [optionElim_apply_eq_elim, Option.elim_some, coe_zero, Pi.zero_apply] at this
-  exact this
+  simpa
 
 theorem optionElim_ne_zero_iff (y : M) (f : α →₀ M) :
     f.optionElim y ≠ 0 ↔ f ≠ 0 ∨ y ≠ 0 := by
@@ -187,7 +185,7 @@ theorem optionElim_ne_zero_iff (y : M) (f : α →₀ M) :
 
 theorem eq_option_embedding_update_none_iff {n : Option α →₀ M} {m : α →₀ M} {i : M} :
     n = (embDomain Embedding.some m).update none i ↔ n none = i ∧ n.some = m :=
-  (optionEquiv.apply_eq_iff_eq_symm_apply (y := (_, _))).symm.trans Prod.ext_iff
+  (optionEquiv.eq_symm_apply (x := (_, _))).trans Prod.ext_iff
 
 end Zero
 
@@ -201,7 +199,7 @@ theorem prod_option_index [AddZeroClass M] [CommMonoid N] (f : Option α →₀ 
     | zero => simp [some_zero, h_zero]
     | add f₁ f₂ h₁ h₂ =>
       rw [Finsupp.prod_add_index, h₁, h₂, some_add, Finsupp.prod_add_index]
-      · simp only [h_add, Pi.add_apply, Finsupp.coe_add]
+      · simp only [add_apply, h_add]
         rw [mul_mul_mul_comm]
       all_goals simp [h_zero, h_add]
     | single a m => cases a <;> simp [h_zero]
@@ -217,5 +215,38 @@ lemma optionElim_add [AddZeroClass M] (a b : α →₀ M) (i j : M) :
   ext x; cases x <;> simp
 
 end Option
+
+section WithTop
+variable [Zero M]
+
+/-- Restrict a finitely supported function on `WithTop α` to a finitely supported function on `α`.
+
+This is the analogue of `Finsupp.some` for `WithTop`. -/
+@[to_dual
+/-- Restrict a finitely supported function on `WithBot α` to a finitely supported function on `α`.
+
+This is the analogue of `Finsupp.some` for `WithBot`. -/]
+def withTopSome (f : WithTop α →₀ M) : α →₀ M := f.comapDomain (↑) WithTop.coe_injective.injOn
+
+@[to_dual (attr := simp)]
+lemma withTopSome_apply (f : WithTop α →₀ M) (a : α) : f.withTopSome a = f a := rfl
+
+@[to_dual (attr := simp)]
+lemma withTopSome_update_top (f : WithTop α →₀ M) (m : M) :
+    (f.update ⊤ m).withTopSome = f.withTopSome := by
+  ext; simp [Finsupp.update]
+
+@[to_additive (attr := to_dual)]
+lemma prod_withTopSome_mul [CommMonoid N] {g : WithTop α → M → N} (hg : g ⊤ 0 = 1)
+    (f : WithTop α →₀ M) : f.withTopSome.prod (fun a ↦ g a) * g ⊤ (f ⊤) = f.prod g := by
+  classical
+  rw [← withTopSome_update_top f 0, ← erase_eq_update_zero, withTopSome,
+    ← Function.comp_def (g := WithTop.some), prod_comapDomain, mul_comm, mul_prod_erase' f ⊤ g hg]
+  refine ⟨fun _ h ↦ h, WithTop.coe_injective.injOn, fun x hx ↦ ?_⟩
+  cases x with
+  | top => simp at hx
+  | coe a => exact ⟨a, hx, rfl⟩
+
+end WithTop
 
 end Finsupp

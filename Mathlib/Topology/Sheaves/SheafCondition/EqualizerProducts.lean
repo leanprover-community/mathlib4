@@ -5,15 +5,13 @@ Authors: Kim Morrison
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
 
 /-!
 # The sheaf condition in terms of an equalizer of products
 
 Here we set up the machinery for the "usual" definition of the sheaf condition,
-e.g. as in https://stacks.math.columbia.edu/tag/0072
+e.g. as in {url}`https://stacks.math.columbia.edu/tag/0072`
 in terms of an equalizer diagram where the two objects are
 `∏ᶜ F.obj (U i)` and `∏ᶜ F.obj (U i) ⊓ (U j)`.
 
@@ -23,7 +21,6 @@ condition.
 -/
 
 @[expose] public section
-
 
 universe v' v u
 
@@ -66,11 +63,11 @@ def rightRes : piOpens F U ⟶ piInters.{v'} F U :=
 are given by the restriction maps from `U j` to `U i ⊓ U j`.
 -/
 def res : F.obj (op (iSup U)) ⟶ piOpens.{v'} F U :=
-  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leSupr U i).op
+  Pi.lift fun i : ι => F.map (TopologicalSpace.Opens.leISup U i).op
 
 set_option backward.isDefEq.respectTransparency false in
 @[simp, elementwise]
-theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leSupr U i).op := by
+theorem res_π (i : ι) : res F U ≫ limit.π _ ⟨i⟩ = F.map (Opens.leISup U i).op := by
   rw [res, limit.lift_π, Fan.mk_π_app]
 
 /-- Copy of `limit.hom_ext`, specialized to `piOpens` for use by the `ext` tactic. -/
@@ -112,7 +109,6 @@ theorem fork_pt : (fork F U).pt = F.obj (op (iSup U)) :=
 theorem fork_ι : (fork F U).ι = res F U :=
   rfl
 
-@[simp]
 theorem fork_π_app_walkingParallelPair_zero : (fork F U).π.app WalkingParallelPair.zero = res F U :=
   rfl
 
@@ -181,7 +177,6 @@ The remainder of this file shows that the "equalizer products" sheaf condition i
 to the "pairwise intersections" sheaf condition.
 -/
 
-
 namespace SheafConditionPairwiseIntersections
 
 open CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom
@@ -205,18 +200,19 @@ def coneEquivFunctorObj (c : Cone ((diagram U).op ⋙ F)) :
           ext ij
           rcases ij with ⟨i, j⟩
           simpa [SheafConditionEqualizerProducts.leftRes]
-            using c.π.naturality (Quiver.Hom.op (Hom.left i j))
+            using! c.π.naturality (Quiver.Hom.op (Hom.left i j))
         · dsimp
           ext ij
           rcases ij with ⟨i, j⟩
           simpa [SheafConditionEqualizerProducts.rightRes]
-            using c.π.naturality (Quiver.Hom.op (Hom.right i j))
+            using! c.π.naturality (Quiver.Hom.op (Hom.right i j))
         · dsimp
           ext
           simp }
 
 section
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps!]
@@ -227,13 +223,11 @@ def coneEquivFunctor :
   map {c c'} f :=
     { hom := f.hom
       w := fun j => by
-        cases j <;>
-          · dsimp
-            ext
-            simp }
+        cases j <;> dsimp <;> ext <;> simp }
 
 end
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps]
@@ -281,6 +275,7 @@ def coneEquivInverseObj (c : Limits.Cone (SheafConditionEqualizerProducts.diagra
           rw [F.map_id]
           simp }
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps!]
@@ -310,23 +305,27 @@ def coneEquivUnitIsoApp (c : Cone ((diagram U).op ⋙ F)) :
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
+          simp }
   inv :=
     { hom := 𝟙 _
       w := fun j => by
         induction j with | op j => ?_
-        rcases j with ⟨⟩ <;>
-        · dsimp [coneEquivInverse]
-          simp only [Limits.Fan.mk_π_app, Category.id_comp, Limits.limit.lift_π] }
+        rcases j with ⟨⟩
+        all_goals
+          dsimp [coneEquivInverse]
+          simp }
 
+set_option backward.defeqAttrib.useBackward true in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps!]
 def coneEquivUnitIso :
     𝟭 (Limits.Cone ((diagram U).op ⋙ F)) ≅ coneEquivFunctor F U ⋙ coneEquivInverse F U :=
   NatIso.ofComponents (coneEquivUnitIsoApp F U)
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- Implementation of `SheafConditionPairwiseIntersections.coneEquiv`. -/
 @[simps!]
@@ -358,8 +357,9 @@ def coneEquivCounitIso :
     fun {c d} f => by
     ext
     dsimp
-    simp only [Category.comp_id, Category.id_comp]
+    simp
 
+set_option backward.defeqAttrib.useBackward true in
 /--
 Cones over `diagram U ⋙ F` are the same as a cones over the usual sheaf condition equalizer diagram.
 -/
@@ -372,6 +372,7 @@ def coneEquiv :
   unitIso := coneEquivUnitIso F U
   counitIso := coneEquivCounitIso F U
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If `SheafConditionEqualizerProducts.fork` is an equalizer,
 then `F.mapCone (cone U)` is a limit cone.
@@ -408,6 +409,7 @@ def isLimitMapConeOfIsLimitSheafConditionFork
               rw [← F.map_comp]
               rfl } }
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- If `F.mapCone (cone U)` is a limit cone,
 then `SheafConditionEqualizerProducts.fork` is an equalizer.

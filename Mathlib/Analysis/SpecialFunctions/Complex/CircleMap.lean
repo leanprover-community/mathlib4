@@ -6,29 +6,36 @@ Authors: Yury Kudryashov, Fabrizio Barroero, Christopher Hoskin
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+
+import Mathlib.Analysis.Calculus.Deriv.Linear
 
 /-!
 # circleMap
 
-This file defines the circle map $θ ↦ c + R e^{θi}$, a parametrization of a circle.
+This file defines the circle map $`θ ↦ c + R e^{θi}`, a parametrization of a circle.
 
 ## Main definitions
 
-* `circleMap c R`: the exponential map $θ ↦ c + R e^{θi}$.
+* `circleMap c R`: the exponential map $`θ ↦ c + R e^{θi}`.
 
 ## Tags
-
 -/
 
 @[expose] public section
 noncomputable section circleMap
 
-open Complex ComplexConjugate Function Metric Real
+open Complex Function Metric Real Set Filter
 
-/-- The exponential map $θ ↦ c + R e^{θi}$. The range of this map is the circle in `ℂ` with center
+open scoped ComplexConjugate Pointwise
+
+/-- The exponential map $`θ ↦ c + R e^{θi}`. The range of this map is the circle in `ℂ` with center
 `c` and radius `|R|`. -/
 def circleMap (c : ℂ) (R : ℝ) : ℝ → ℂ := fun θ => c + R * exp (θ * I)
+
+theorem circleMap_def (c : ℂ) (R : ℝ) : circleMap c R = fun (θ : ℝ) => c + R * exp (θ * I) :=
+  rfl
 
 @[simp]
 theorem circleMap_sub_center (c : ℂ) (R : ℝ) (θ : ℝ) : circleMap c R θ - c = circleMap 0 R θ := by
@@ -38,6 +45,11 @@ theorem circleMap_zero (R θ : ℝ) : circleMap 0 R θ = R * exp (θ * I) := zer
 
 @[simp]
 theorem norm_circleMap_zero (R : ℝ) (θ : ℝ) : ‖circleMap 0 R θ‖ = |R| := by simp [circleMap]
+
+@[simp]
+theorem nnNorm_circleMap_zero (R : ℝ) (θ : ℝ) : ‖circleMap 0 R θ‖₊ = ‖R‖₊ := by simp [circleMap]
+
+@[deprecated (since := "2026-10-31")] alias nnnorm_circleMap_zero := nnNorm_circleMap_zero
 
 theorem circleMap_notMem_ball (c : ℂ) (R : ℝ) (θ : ℝ) : circleMap c R θ ∉ ball c R := by
   simp [Complex.dist_eq, le_abs_self]
@@ -55,6 +67,27 @@ theorem circleMap_mem_sphere (c : ℂ) {R : ℝ} (hR : 0 ≤ R) (θ : ℝ) :
 theorem circleMap_mem_closedBall (c : ℂ) {R : ℝ} (hR : 0 ≤ R) (θ : ℝ) :
     circleMap c R θ ∈ closedBall c R :=
   sphere_subset_closedBall (circleMap_mem_sphere c hR θ)
+
+theorem norm_circleMap_sub_le (c : ℂ) (R : ℝ) (θ : ℝ) (x : ℂ) :
+    ‖circleMap c R θ - x‖ ≤ |R| + dist c x := by
+  rw [← dist_eq_norm, ← mem_sphere.1 (circleMap_mem_sphere' c R θ)]
+  exact dist_triangle _ _ _
+
+/-- If `w` does not lie on the circle `sphere c |R|`, there is a radius `d > 0` such that all
+points of `ball w d` keep distance at least `d` from every point `circleMap c R θ` of the circle. -/
+theorem exists_ball_forall_le_norm_circleMap_sub {R : ℝ} {c w : ℂ} (hw : w ∉ sphere c |R|) :
+    ∃ d > 0, ∀ x ∈ ball w d, ∀ θ : ℝ, d ≤ ‖circleMap c R θ - x‖ := by
+  have hd₀ : 0 < abs (dist w c - |R|) :=
+    abs_pos.2 (sub_ne_zero.2 fun h ↦ hw (mem_sphere.2 h))
+  refine ⟨abs (dist w c - |R|) / 2, by positivity, fun x hx θ ↦ ?_⟩
+  rw [mem_ball] at hx
+  have h₁ : dist (circleMap c R θ) c = |R| := mem_sphere.1 (circleMap_mem_sphere' c R θ)
+  have h₂ : abs (dist w c - |R|) ≤ dist (circleMap c R θ) w := by
+    calc abs (dist w c - |R|) = |dist (circleMap c R θ) c - dist w c| := by rw [h₁, abs_sub_comm]
+      _ ≤ dist (circleMap c R θ) w := abs_dist_sub_le _ _ _
+  have h₃ := dist_triangle (circleMap c R θ) x w
+  rw [← dist_eq_norm]
+  linarith
 
 @[simp]
 theorem circleMap_eq_center_iff {c : ℂ} {R : ℝ} {θ : ℝ} : circleMap c R θ = c ↔ R = 0 := by
@@ -82,11 +115,11 @@ lemma circleMap_zero_inv (R θ : ℝ) : (circleMap 0 R θ)⁻¹ = circleMap 0 R�
 
 lemma circleMap_zero_pow (n : ℕ) (R θ : ℝ) :
     (circleMap 0 R θ) ^ n = circleMap 0 (R ^ n) (n * θ) := by
-  simp [circleMap_zero, mul_pow, ← Complex.exp_nat_mul, ← mul_assoc]
+  simp [circleMap_zero, mul_pow, ← Complex.exp_natCast_mul, ← mul_assoc]
 
 lemma circleMap_zero_zpow (n : ℤ) (R θ : ℝ) :
     (circleMap 0 R θ) ^ n = circleMap 0 (R ^ n) (n * θ) := by
-  simp [circleMap_zero, mul_zpow, ← exp_int_mul, ← mul_assoc]
+  simp [circleMap_zero, mul_zpow, ← Complex.exp_intCast_mul, ← mul_assoc]
 
 lemma conj_circleMap_zero (r θ : ℝ) :
     conj (circleMap 0 r θ) = circleMap 0 r (-θ) := by
@@ -102,12 +135,57 @@ lemma circleMap_zero_re (r θ : ℝ) : (circleMap 0 r θ).re = r * Real.cos θ :
 lemma circleMap_zero_im (r θ : ℝ) : (circleMap 0 r θ).im = r * Real.sin θ := by
   simp [circleMap_zero]
 
-lemma circleMap_pi_div_two (c : ℂ) (R : ℝ) : circleMap c R (π / 2) = c + R * I := by
-  simp only [circleMap, ofReal_div, ofReal_ofNat, exp_pi_div_two_mul_I]
+@[simp] lemma circleMap_zero_norm_arg (z : ℂ) : circleMap 0 ‖z‖ z.arg = z := by
+  rw [circleMap_zero, norm_mul_exp_arg_mul_I]
 
+/--
+Law of cosines for the chord between two points `circleMap c r θ` and `circleMap c s φ`.
+-/
+lemma norm_circleMap_sub_circleMap_sq (c : ℂ) (r s θ φ : ℝ) :
+    ‖circleMap c r θ - circleMap c s φ‖ ^ 2 =
+      r ^ 2 + s ^ 2 - 2 * r * s * Real.cos (θ - φ) := by
+  suffices ‖circleMap 0 r θ - circleMap 0 s φ‖ ^ 2 = r ^ 2 + s ^ 2 - 2 * r * s * Real.cos (θ - φ) by
+    simpa [circleMap] using this ..
+  rw [← normSq_eq_norm_sq, normSq_sub, conj_circleMap_zero]
+  simp [circleMap_zero_mul, circleMap_zero_re, normSq_eq_norm_sq, sub_eq_add_neg, mul_assoc]
+
+/--
+Points of the circle `circleMap 0 r` keep distance at least `r * |sin ((θ - arg a) / 2)|` from any
+point `a`. The bound is sharp: equality holds for `a = 0` and `θ = π`.
+-/
+theorem mul_abs_sin_le_norm_circleMap_zero_sub (r θ : ℝ) (a : ℂ) :
+    r * |Real.sin ((θ - a.arg) / 2)| ≤ ‖circleMap 0 r θ - a‖ := by
+  obtain hr | hr := le_total r 0
+  · exact (mul_nonpos_of_nonpos_of_nonneg hr (abs_nonneg _)).trans (norm_nonneg _)
+  refine le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) ?_
+  conv_rhs => rw [← circleMap_zero_norm_arg a, norm_circleMap_sub_circleMap_sq]
+  rw [mul_pow, sq_abs, Real.sin_sq_eq_half_sub, mul_div_cancel₀ _ two_ne_zero]
+  nlinarith [Real.cos_le_one (θ - a.arg), Real.neg_one_le_cos (θ - a.arg), norm_nonneg a,
+    sq_nonneg (r - ‖a‖), mul_nonneg hr (norm_nonneg a)]
+
+@[simp]
+theorem circleMap_apply_zero (c : ℂ) (R : ℝ) : circleMap c R 0 = c + R := by
+  simp [circleMap]
+
+@[simp]
+lemma circleMap_pi_div_two (c : ℂ) (R : ℝ) : circleMap c R (π / 2) = c + R * I := by
+  simp [circleMap]
+
+@[simp]
 lemma circleMap_neg_pi_div_two (c : ℂ) (R : ℝ) : circleMap c R (-π / 2) = c - R * I := by
-  simp only [circleMap, ofReal_div, ofReal_neg, ofReal_ofNat, exp_neg_pi_div_two_mul_I, mul_neg,
-    sub_eq_add_neg]
+  simp [circleMap, sub_eq_add_neg]
+
+@[simp]
+lemma circleMap_pi (c : ℂ) (R : ℝ) : circleMap c R π = c - R := by
+  simp [circleMap, sub_eq_add_neg]
+
+@[simp]
+lemma circleMap_neg_pi (c : ℂ) (R : ℝ) : circleMap c R (-π) = c - R := by
+  simp [circleMap, sub_eq_add_neg]
+
+@[simp]
+lemma circleMap_two_pi (c : ℂ) (R : ℝ) : circleMap c R (2 * π) = c + R := by
+  simp [circleMap]
 
 /-- `circleMap` is `2π`-periodic. -/
 theorem periodic_circleMap (c : ℂ) (R : ℝ) : Periodic (circleMap c R) (2 * π) := fun θ => by
@@ -135,7 +213,7 @@ lemma eq_of_circleMap_eq {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (h_dist : |a - 
     I_ne_zero, or_false] at hn
   norm_cast at hn
   simp only [hn, Int.cast_mul, Int.cast_ofNat, mul_assoc, add_sub_cancel_left, abs_mul,
-    Nat.abs_ofNat, abs_of_pos Real.pi_pos] at h_dist
+    Nat.abs_ofNat, abs_pi] at h_dist
   simp (disch := positivity) at h_dist
   norm_cast at h_dist
   simp [hn, Int.abs_lt_one_iff.mp h_dist]
@@ -154,7 +232,86 @@ theorem injOn_circleMap_of_abs_sub_le' {a b R : ℝ} {c : ℂ} (h_R : R ≠ 0) (
     (Set.Ico a b).InjOn (circleMap c R) := by
   rintro _ ⟨_, _⟩ _ ⟨_, _⟩ h
   apply eq_of_circleMap_eq h_R _ h
-  rw [abs_lt]
-  constructor <;> linarith
+  grind
 
-end circleMap
+section
+
+/-- The range of `circleMap c R` is the circle with center `c` and radius `|R|`. -/
+@[simp]
+theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| := by
+  rw [circleMap_def, range_add, range_mul, range_exp_mul_I, smul_sphere _ 0 zero_le_one]
+  simp
+
+/-- The image of `(0, 2π]` under `circleMap c R` is the circle with center `c` and radius `|R|`. -/
+@[simp]
+theorem image_circleMap_Ioc (c : ℂ) (R : ℝ) : circleMap c R '' Ioc 0 (2 * π) = sphere c |R| := by
+  rw [← range_circleMap, ← (periodic_circleMap c R).image_Ioc Real.two_pi_pos 0, zero_add]
+
+theorem hasDerivAt_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) :
+    HasDerivAt (circleMap c R) (circleMap 0 R θ * I) θ := by
+  simpa only [mul_assoc, one_mul, ofRealCLM_apply, circleMap, ofReal_one, zero_add]
+    using! (((ofRealCLM.hasDerivAt (x := θ)).mul_const I).cexp.const_mul (R : ℂ)).const_add c
+
+@[fun_prop]
+theorem differentiable_circleMap (c : ℂ) (R : ℝ) : Differentiable ℝ (circleMap c R) := fun θ =>
+  (hasDerivAt_circleMap c R θ).differentiableAt
+
+/-- The circleMap is real analytic. -/
+@[fun_prop]
+theorem analyticOnNhd_circleMap (c : ℂ) (R : ℝ) {u : Set ℝ} :
+    AnalyticOnNhd ℝ (circleMap c R) u := by
+  intro
+  fun_prop [circleMap]
+
+/-- The circleMap is continuously differentiable. -/
+@[fun_prop]
+theorem contDiff_circleMap (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
+    ContDiff ℝ n (circleMap c R) :=
+  (analyticOnNhd_circleMap c R).contDiff
+
+@[continuity, fun_prop]
+theorem continuous_circleMap (c : ℂ) (R : ℝ) : Continuous (circleMap c R) :=
+  (differentiable_circleMap c R).continuous
+
+@[fun_prop]
+theorem measurable_circleMap (c : ℂ) (R : ℝ) : Measurable (circleMap c R) :=
+  (continuous_circleMap c R).measurable
+
+@[simp]
+theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) θ = circleMap 0 R θ * I :=
+  (hasDerivAt_circleMap _ _ _).deriv
+
+theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
+    deriv (circleMap c R) θ = 0 ↔ R = 0 := by
+  simp [I_ne_zero]
+
+theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
+    deriv (circleMap c R) θ ≠ 0 :=
+  mt deriv_circleMap_eq_zero_iff.mp hR
+
+theorem lipschitzWith_circleMap (c : ℂ) (R : ℝ) : LipschitzWith (Real.nnabs R) (circleMap c R) :=
+  lipschitzWith_of_nnNorm_deriv_le (differentiable_circleMap _ _) fun θ =>
+    NNReal.coe_le_coe.1 <| by simp
+
+theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
+    Continuous fun θ => (circleMap z R θ - w)⁻¹ := by
+  have : ∀ θ, circleMap z R θ - w ≠ 0 := by
+    simp [sub_ne_zero, circleMap_ne_mem_ball hw]
+  fun_prop
+
+theorem tendsto_circleMap_codiscrete_codiscreteWithin {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
+    Tendsto (circleMap c R) (codiscrete ℝ) (codiscreteWithin (sphere c |R|)) := by
+  intro s hs
+  refine mem_codiscreteWithin_iff_forall_mem_nhdsNE.2 fun θ _ ↦ ?_
+  filter_upwards [(hasDerivAt_circleMap c R θ).tendsto_nhdsNE (by simp [hR])
+    (mem_codiscreteWithin_iff_forall_mem_nhdsNE.1 hs _ (circleMap_mem_sphere' c R θ))] with x hx
+  simpa using hx
+
+@[deprecated (since := "2026-12-26")]
+alias circleMap_preimage_codiscrete := tendsto_circleMap_codiscrete_codiscreteWithin
+
+theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
+    circleMap c (-r) x = circleMap c r (x + π) := by
+  simp [circleMap, add_mul, Complex.exp_add]
+
+end

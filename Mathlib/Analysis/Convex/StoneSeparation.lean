@@ -5,8 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Convex.Join
+
+import Mathlib.Analysis.Convex.Combination
 
 /-!
 # Stone's separation theorem
@@ -20,7 +21,6 @@ complement is convex.
 -/
 
 public section
-
 
 open Set
 
@@ -65,8 +65,10 @@ theorem not_disjoint_segment_convexHull_triple {p q u v x y z : E} (hz : z ∈ s
       · simp [w, Fin.sum_univ_succ]
       linear_combination (au * bv - 1 * au) * habz + (-(1 * az * au) + au) * habv + az * av * habu
     have hz : ∀ i, z i ∈ ({p, q, az • x + bz • y} : Set E) := fun i => by fin_cases i <;> simp [z]
-    convert (Finset.centerMass_mem_convexHull (Finset.univ : Finset (Fin 3)) (fun i _ => hw₀ i)
-        (by rwa [hw]) fun i _ => hz i : Finset.univ.centerMass w z ∈ _)
+    convert
+      (Finset.centerMass_mem_convexHull (Finset.univ : Finset (Fin 3)) (fun i _ => hw₀ i)
+          (by rwa [hw]) fun i _ => hz i :
+        Finset.univ.centerMass w z ∈ _)
     rw [Finset.centerMass, hw]
     trans (az * av + bz * au)⁻¹ •
       ((az * av * bu) • p + ((bz * au * bv) • q + (au * av) • (az • x + bz • y)))
@@ -74,7 +76,7 @@ theorem not_disjoint_segment_convexHull_triple {p q u v x y z : E} (hz : z ∈ s
     congr 3
     simp [w, z]
 
-/-- **Stone's Separation Theorem** -/
+/-- *Stone's Separation Theorem* -/
 theorem exists_convex_convex_compl_subset (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) (hst : Disjoint s t) :
     ∃ C : Set E, Convex 𝕜 C ∧ Convex 𝕜 Cᶜ ∧ s ⊆ C ∧ t ⊆ Cᶜ := by
   let S : Set (Set E) := { C | Convex 𝕜 C ∧ Disjoint C t }
@@ -101,7 +103,7 @@ theorem exists_convex_convex_compl_subset (hs : Convex 𝕜 s) (ht : Convex 𝕜
   suffices h : Disjoint (convexHull 𝕜 (insert c C)) t by
     rw [hmax.eq_of_subset ⟨convex_convexHull _ _, h⟩ <|
       (subset_insert ..).trans <| subset_convexHull ..] at hc
-    exact hc (subset_convexHull _ _ <| mem_insert _ _)
+    exact hc (subset_convexHull _ _ <| mem_insert_self _ _)
   rw [convexHull_insert ⟨z, hzC⟩, convexJoin_singleton_left]
   refine disjoint_iUnion₂_left.2 fun a ha => disjoint_iff_inter_eq_empty.2 (h a ?_)
   rwa [← hC.1.convexHull_eq]

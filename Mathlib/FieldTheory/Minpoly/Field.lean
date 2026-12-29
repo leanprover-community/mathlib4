@@ -5,11 +5,8 @@ Authors: Riccardo Brasca, Johan Commelin
 -/
 module
 
-public import Mathlib.Algebra.Polynomial.FieldDivision
-public import Mathlib.Algebra.Polynomial.Lifts
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.RingTheory.Algebraic.Integral
-public import Mathlib.RingTheory.LocalRing.Basic
 
 /-!
 # Minimal polynomials on an algebra over a field
@@ -17,11 +14,9 @@ public import Mathlib.RingTheory.LocalRing.Basic
 This file specializes the theory of minpoly to the setting of field extensions
 and derives some well-known properties, amongst which the fact that minimal polynomials
 are irreducible, and uniquely determined by their defining property.
-
 -/
 
 @[expose] public section
-
 
 open Polynomial Set Function minpoly
 
@@ -58,7 +53,7 @@ theorem unique {p : A[X]} (pmonic : p.Monic) (hp : Polynomial.aeval x p = 0)
   symm; apply eq_of_sub_eq_zero
   by_contra hnz
   apply degree_le_of_ne_zero A x hnz (by simp [hp]) |>.not_gt
-  apply degree_sub_lt _ (minpoly.ne_zero hx)
+  apply degree_sub_lt_left _ (minpoly.ne_zero hx)
   · rw [(monic hx).leadingCoeff, pmonic.leadingCoeff]
   · exact le_antisymm (min A x pmonic hp) (pmin (minpoly A x) (monic hx) (aeval A x))
 
@@ -71,7 +66,7 @@ See also `minpoly.isIntegrallyClosed_dvd` which relaxes the assumptions on `A` i
 stronger assumptions on `B`. -/
 theorem dvd {p : A[X]} (hp : Polynomial.aeval x p = 0) : minpoly A x ∣ p := by
   by_cases hp0 : p = 0
-  · simp only [hp0, dvd_zero]
+  · simp [hp0]
   have hx : IsIntegral A x := IsAlgebraic.isIntegral ⟨p, hp0, hp⟩
   rw [← modByMonic_eq_zero_iff_dvd (monic hx)]
   by_contra hnz
@@ -129,9 +124,9 @@ theorem map_algebraMap {F E A : Type*} [Field F] [Field E] [CommRing A]
 stronger assumptions on `B`. -/
 @[simp]
 lemma ker_aeval_eq_span_minpoly :
-    RingHom.ker (Polynomial.aeval x) = A[X] ∙ minpoly A x := by
+    (Polynomial.aeval x).ker = A[X] ∙ minpoly A x := by
   ext p
-  simp_rw [RingHom.mem_ker, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
+  simp_rw [RingHom.mem_ker, AlgHom.coe_toRingHom, ← minpoly.dvd_iff, Submodule.mem_span_singleton,
     dvd_iff_exists_eq_mul_left, smul_eq_mul, eq_comm (a := p)]
 
 variable {A x}
@@ -166,6 +161,14 @@ theorem Irreducible.eq_minpoly [Nontrivial B] {p : A[X]} (hi : Irreducible p)
   rw [← minpoly.eq_of_irreducible hi hx, mul_comm, mul_assoc, ← C_mul,
     inv_mul_cancel₀ (leadingCoeff_ne_zero.mpr hi.ne_zero), C_1, mul_one]
 
+theorem _root_.Irreducible.dvd_iff_aeval_eq_zero [Nontrivial B] {p q : A[X]} (hi : Irreducible p)
+    {b : B} (hfa : p.aeval b = 0) : q.aeval b = 0 ↔ p ∣ q := by
+  refine ⟨fun hga ↦ dvd_trans ?_ (minpoly.dvd A b hga), ?_⟩
+  · rw [← minpoly.eq_of_irreducible hi hfa]
+    exact dvd_mul_right _ _
+  · rintro ⟨g, rfl⟩
+    simp [hfa]
+
 theorem add_algebraMap {B : Type*} [CommRing B] [Algebra A B] (x : B)
     (a : A) : minpoly A (x + algebraMap A B a) = (minpoly A x).comp (X - C a) := by
   by_cases hx : IsIntegral A x
@@ -198,14 +201,14 @@ theorem neg {B : Type*} [Ring B] [Algebra A B] (x : B) :
       have H := minpoly.min A x qmo.neg_one_pow_natDegree_mul_comp_neg_X this
       simp_all
   · rw [minpoly.eq_zero hx, minpoly.eq_zero, zero_comp]
-    · simp only [natDegree_zero, pow_zero, mul_zero]
+    · simp
     · exact IsIntegral.neg_iff.not.mpr hx
 
 theorem map_eq_of_equiv_equiv {R S T : Type*} [CommRing R] [IsDomain R] [Ring S] [Ring T]
     [IsDomain S] [IsDomain T] [Algebra R S] [Algebra A T] [Algebra.IsIntegral R S]
     {f : R ≃+* A} {g : S ≃+* T}
-    (hcomp : (algebraMap A T).comp f = (g : S →+* T).comp (algebraMap R S)) (x : S) :
-    map f (minpoly R x) = minpoly A (g x) := by
+    (hcomp : (algebraMap A T).comp f.toRingHom = g.toRingHom.comp (algebraMap R S)) (x : S) :
+    map f.toRingHom (minpoly R x) = minpoly A (g x) := by
   refine minpoly.eq_of_irreducible_of_monic ?_ ?_ ?_
   · rw [← mapEquiv_apply, MulEquiv.irreducible_iff]
     exact minpoly.irreducible (Algebra.IsIntegral.isIntegral x)
@@ -216,7 +219,7 @@ section AlgHomFintype
 
 open scoped Classical in
 /-- A technical finiteness result. -/
-@[implicit_reducible]
+@[instance_reducible]
 noncomputable def Fintype.subtypeProd {E : Type*} {X : Set E} (hX : X.Finite) {L : Type*}
     (F : E → Multiset L) : Fintype (∀ x : X, { l : L // l ∈ F x }) :=
   @Pi.instFintype _ _ _ (Finite.fintype hX) _
@@ -227,7 +230,7 @@ variable (F E K : Type*) [Field F] [Ring E] [CommRing K] [IsDomain K] [Algebra F
 /-- Function from `Hom_K(E,L)` to pi type Π (x : basis), roots of min poly of x -/
 def rootsOfMinPolyPiType (φ : E →ₐ[F] K)
     (x : range (Module.finBasis F E : _ → E)) :
-    { l : K // l ∈ (minpoly F x.1).aroots K } :=
+    { l : K // l ∈ (minpoly F x.val).aroots K } :=
   ⟨φ x, by
     rw [mem_roots_map (minpoly.ne_zero_of_finite F x.val),
       ← aeval_def, aeval_algHom_apply, minpoly.aeval, map_zero]⟩
@@ -235,7 +238,7 @@ def rootsOfMinPolyPiType (φ : E →ₐ[F] K)
 theorem aux_inj_roots_of_min_poly : Injective (rootsOfMinPolyPiType F E K) := by
   intro f g h
   -- needs explicit coercion on the RHS
-  suffices (f : E →ₗ[F] K) = (g : E →ₗ[F] K) by rwa [DFunLike.ext'_iff] at this ⊢
+  suffices (f : E →ₗ[F] K) = (g : E →ₗ[F] K) by rw [DFunLike.ext'_iff] at this ⊢; assumption
   rw [funext_iff] at h
   exact LinearMap.ext_on (Module.finBasis F E).span_eq fun e he =>
     Subtype.ext_iff.mp (h ⟨e, he⟩)
@@ -299,7 +302,7 @@ theorem root {x : B} (hx : IsIntegral A x) {y : A} (h : IsRoot (minpoly A x) y) 
 
 /-- The constant coefficient of the minimal polynomial of `x` is `0` if and only if `x = 0`. -/
 @[simp]
-theorem coeff_zero_eq_zero (hx : IsIntegral A x) : coeff (minpoly A x) 0 = 0 ↔ x = 0 := by
+theorem coeff_zero_eq_zero (hx : IsIntegral A x) : (minpoly A x).coeff 0 = 0 ↔ x = 0 := by
   constructor
   · intro h
     have zero_root := zero_isRoot_of_coeff_zero_eq_zero h
@@ -309,7 +312,7 @@ theorem coeff_zero_eq_zero (hx : IsIntegral A x) : coeff (minpoly A x) 0 = 0 ↔
     simp
 
 /-- The minimal polynomial of a nonzero element has nonzero constant coefficient. -/
-theorem coeff_zero_ne_zero (hx : IsIntegral A x) (h : x ≠ 0) : coeff (minpoly A x) 0 ≠ 0 := by
+theorem coeff_zero_ne_zero (hx : IsIntegral A x) (h : x ≠ 0) : (minpoly A x).coeff 0 ≠ 0 := by
   contrapose h
   simpa only [hx, coeff_zero_eq_zero] using h
 
@@ -333,7 +336,7 @@ lemma minpoly_algEquiv_toLinearMap (σ : L ≃ₐ[K] L) (hσ : IsOfFinOrder σ) 
     simp_rw [← AlgEquiv.pow_toLinearMap] at hs
     apply hq.ne_zero
     simpa using Fintype.linearIndependent_iff.mp
-      (((linearIndependent_algHom_toLinearMap' K L L).comp _ AlgEquiv.coe_algHom_injective).comp _
+      (((linearIndependent_algHom_toLinearMap' K L L).comp _ AlgEquiv.coe_toAlgHom_injective).comp _
         (Subtype.val_injective.comp ((finEquivPowers hσ).injective)))
       (q.coeff ∘ (↑)) hs ⟨_, H⟩
 
@@ -341,7 +344,7 @@ lemma minpoly_algEquiv_toLinearMap (σ : L ≃ₐ[K] L) (hσ : IsOfFinOrder σ) 
 lemma minpoly_algHom_toLinearMap (σ : L →ₐ[K] L) (hσ : IsOfFinOrder σ) :
     minpoly K σ.toLinearMap = X ^ (orderOf σ) - C 1 := by
   have : orderOf σ = orderOf (AlgEquiv.algHomUnitsEquiv _ _ hσ.unit) := by
-    rw [← MonoidHom.coe_coe, orderOf_injective, ← orderOf_units, IsOfFinOrder.val_unit]
+    rw [← MonoidHom.coe_ofClass, orderOf_injective, ← orderOf_units, IsOfFinOrder.val_unit]
     exact (AlgEquiv.algHomUnitsEquiv K L).injective
   rw [this, ← minpoly_algEquiv_toLinearMap]
   · apply congr_arg

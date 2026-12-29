@@ -5,8 +5,6 @@ Authors: Sina Hazratpour
 -/
 module
 
-public import Mathlib.CategoryTheory.Pi.Basic
-public import Mathlib.CategoryTheory.Monoidal.Category
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
@@ -15,7 +13,6 @@ public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 
 Given a family of monoidal categories `C i`, we define a monoidal structure on
 `Π i, C i` where the tensor product is defined pointwise.
-
 -/
 
 @[expose] public section
@@ -152,7 +149,7 @@ set_option backward.isDefEq.respectTransparency false in
 def closedCounit (X : ∀ i, C i) : ihom X ⋙ tensorLeft X ⟶ 𝟭 (∀ i, C i) where
   app Y := fun i ↦ (ihom.ev (X i)).app (Y i)
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
 /-- Equips the product of a family of closed monoidal categories with
 a pointwise closed monoidal structure. -/
 @[simps]
@@ -190,7 +187,6 @@ instance opLaxMonoidalPi' {D : Type*} [Category* D] [MonoidalCategory D]
   oplax_left_unitality X := by ext; simp
   oplax_right_unitality X := by ext; simp
 
-@[simps!]
 instance monoidalPi' {D : Type*} [Category* D] [MonoidalCategory D]
     (F : ∀ i : I, D ⥤ C i) [∀ i, (F i).Monoidal] :
     (Functor.pi' F).Monoidal where
@@ -224,7 +220,6 @@ instance opLaxMonoidalPi {D : I → Type u₂} [∀ i, Category.{v₂} (D i)]
   oplax_left_unitality X := by ext; simp
   oplax_right_unitality X := by ext; simp
 
-@[simps!]
 instance monoidalPi {D : I → Type u₂} [∀ i, Category.{v₂} (D i)]
     [∀ i, MonoidalCategory (D i)] (F : ∀ i : I, D i ⥤ C i)
     [∀ i, (F i).Monoidal] :

@@ -7,21 +7,20 @@ module
 
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaEven
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaOdd
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
 /-!
 # The Hurwitz zeta function
 
 This file gives the definition and properties of the following two functions:
 
-* The **Hurwitz zeta function**, which is the meromorphic continuation to all `s ∈ ℂ` of the
+* The *Hurwitz zeta function*, which is the meromorphic continuation to all `s ∈ ℂ` of the
   function defined for `1 < re s` by the series
 
   `∑' n, 1 / (n + a) ^ s`
 
   for a parameter `a ∈ ℝ`, with the sum taken over all `n` such that `n + a > 0`;
 
-* the related sum, which we call the "**exponential zeta function**" (does it have a standard name?)
+* the related sum, which we call the "*exponential zeta function*" (does it have a standard name?)
 
   `∑' n : ℕ, exp (2 * π * I * n * a) / n ^ s`.
 
@@ -38,7 +37,9 @@ This file gives the definition and properties of the following two functions:
 
 @[expose] public section
 
-open Set Real Complex Filter Topology
+open Set Real Complex Filter
+
+open scoped Topology
 
 namespace HurwitzZeta
 
@@ -71,8 +72,9 @@ lemma differentiableAt_hurwitzZeta (a : UnitAddCircle) {s : ℂ} (hs : s ≠ 1) 
 restrict to `a ∈ Icc 0 1` to simplify the statement. -/
 lemma hasSum_hurwitzZeta_of_one_lt_re {a : ℝ} (ha : a ∈ Icc 0 1) {s : ℂ} (hs : 1 < re s) :
     HasSum (fun n : ℕ ↦ 1 / (n + a : ℂ) ^ s) (hurwitzZeta a s) := by
-  convert (hasSum_nat_hurwitzZetaEven_of_mem_Icc ha hs).add
-      (hasSum_nat_hurwitzZetaOdd_of_mem_Icc ha hs) using 1
+  convert!
+    (hasSum_nat_hurwitzZetaEven_of_mem_Icc ha hs).add (hasSum_nat_hurwitzZetaOdd_of_mem_Icc ha hs)
+    using 1
   ext1 n
   -- plain `ring_nf` works here, but the following is faster:
   apply show ∀ (x y : ℂ), x = (x + y) / 2 + (x - y) / 2 by intros; ring
@@ -95,7 +97,7 @@ determining what that value is). -/
 lemma tendsto_hurwitzZeta_sub_one_div_nhds_one (a : UnitAddCircle) :
     Tendsto (fun s ↦ hurwitzZeta a s - 1 / (s - 1) / Gammaℝ s) (𝓝 1) (𝓝 (hurwitzZeta a 1)) := by
   simp only [hurwitzZeta, add_sub_right_comm]
-  refine (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
+  exact (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
     (differentiable_hurwitzZetaOdd a 1).continuousAt.tendsto
 
 /-- The difference of two Hurwitz zeta functions is differentiable everywhere. -/
@@ -126,7 +128,7 @@ lemma sinZeta_eq (a : UnitAddCircle) (s : ℂ) :
 
 lemma hasSum_expZeta_of_one_lt_re (a : ℝ) {s : ℂ} (hs : 1 < re s) :
     HasSum (fun n : ℕ ↦ cexp (2 * π * I * a * n) / n ^ s) (expZeta a s) := by
-  convert (hasSum_nat_cosZeta a hs).add ((hasSum_nat_sinZeta a hs).mul_left I) using 1
+  convert! (hasSum_nat_cosZeta a hs).add ((hasSum_nat_sinZeta a hs).mul_left I) using 1
   ext1 n
   simp only [mul_right_comm _ I, ← cos_add_sin_I, push_cast]
   rw [add_div, mul_div, mul_comm _ I]

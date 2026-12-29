@@ -20,10 +20,6 @@ normed group
 
 public section
 
-
-open Filter Function Metric Bornology
-open ENNReal Filter NNReal Uniformity Pointwise Topology
-
 /-! ### Subgroups of normed groups -/
 
 variable {E : Type*}
@@ -76,7 +72,6 @@ instance normedCommGroup [NormedCommGroup E] {s : Subgroup E} : NormedCommGroup 
 end Subgroup
 
 /-! ### Subgroup classes of normed groups -/
-
 
 namespace SubgroupClass
 

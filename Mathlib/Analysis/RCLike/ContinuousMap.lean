@@ -8,6 +8,7 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Ordered
+
 import Mathlib.Topology.ContinuousMap.Units
 
 /-! # Mapping `C(X, ℝ)` to `C(X, 𝕜)` and back
@@ -28,10 +29,11 @@ variable {X : Type*} (𝕜 : Type*) [TopologicalSpace X] [RCLike 𝕜]
 
 @[simp] lemma spectrum_realToRCLike (f : C(X, ℝ)) :
     spectrum ℝ (f.realToRCLike 𝕜) = spectrum ℝ f := by
-  ext; simp [spectrum.mem_iff, isUnit_iff_forall_isUnit, RCLike.ext_iff (K := 𝕜), Algebra.smul_def]
+  ext; simp [spectrum.mem_iff, isUnit_iff_forall_isUnit, RCLike.ext_iff (K := 𝕜)]
 
 open ComplexOrder
 
+set_option backward.isDefEq.respectTransparency.types false in
 variable (X) in
 /-- `ContinuousMap.realToRCLike` as an order embedding. -/
 @[simps] def realToRCLikeOrderEmbedding : C(X, ℝ) ↪o C(X, 𝕜) where
@@ -73,7 +75,7 @@ variable (X) in
 
 variable (X) in
 /-- `ContinuousMap.realToRCLike` as a ⋆-algebra map. -/
-@[simps!] noncomputable def realToRCLikeStarAlgHom : C(X, ℝ) →⋆ₐ[ℝ] C(X, 𝕜) :=
+noncomputable def realToRCLikeStarAlgHom : C(X, ℝ) →⋆ₐ[ℝ] C(X, 𝕜) :=
   compStarAlgHom X (RCLike.ofRealStarAlgHom 𝕜) RCLike.continuous_ofReal
 
 @[simp] lemma realToRCLikeStarAlgHom_apply (f : C(X, ℝ)) :

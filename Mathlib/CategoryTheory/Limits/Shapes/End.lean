@@ -18,8 +18,8 @@ We also introduce `coend F` as multicoequalizers of
 `(F.obj (op j)).obj j` for all `j : J`. In these cases, cocones are named cowedges.
 
 ## References
-* https://ncatlab.org/nlab/show/end
 
+* {url}`https://ncatlab.org/nlab/show/end`
 -/
 
 @[expose] public section
@@ -37,7 +37,7 @@ variable {J : Type u} [Category.{v} J] {C : Type u'} [Category.{v'} C]
 
 variable (J) in
 /-- The shape of multiequalizer diagrams involved in the definition of ends. -/
-@[simps]
+@[simps, implicit_reducible]
 def multicospanShapeEnd : MulticospanShape where
   L := J
   R := Arrow J
@@ -46,7 +46,7 @@ def multicospanShapeEnd : MulticospanShape where
 
 variable (J) in
 /-- The shape of multicoequalizer diagrams involved in the definition of coends. -/
-@[simps]
+@[simps, implicit_reducible]
 def multispanShapeCoend : MultispanShape where
   L := Arrow J
   R := J
@@ -55,7 +55,7 @@ def multispanShapeCoend : MultispanShape where
 
 /-- Given `F : Jᵒᵖ ⥤ J ⥤ C`, this is the multicospan index which shall be used
 to define the end of `F`. -/
-@[simps]
+@[simps, implicit_reducible]
 def multicospanIndexEnd : MulticospanIndex (multicospanShapeEnd J) C where
   left j := (F.obj (op j)).obj j
   right f := (F.obj (op f.left)).obj f.right
@@ -64,7 +64,7 @@ def multicospanIndexEnd : MulticospanIndex (multicospanShapeEnd J) C where
 
 /-- Given `F : Jᵒᵖ ⥤ J ⥤ C`, this is the multispan used to define the coend
 of `F`. -/
-@[simps]
+@[simps, implicit_reducible]
 def multispanIndexCoend : MultispanIndex (multispanShapeCoend J) C where
   left f := (F.obj (op f.right)).obj f.left
   right j := (F.obj (op j)).obj j
@@ -88,7 +88,7 @@ def ext {W₁ W₂ : Wedge F} (e : W₁.pt ≅ W₂.pt)
   Cone.ext e (fun j =>
     match j with
     | .left _ => he _
-    | .right f => by simpa using (he f.left) =≫ _)
+    | .right f => by simpa using! (he f.left) =≫ _)
 
 section Constructor
 
@@ -96,7 +96,6 @@ variable (pt : C) (π : ∀ (j : J), pt ⟶ (F.obj (op j)).obj j)
   (hπ : ∀ ⦃i j : J⦄ (f : i ⟶ j), π i ≫ (F.obj (op i)).map f = π j ≫ (F.map f.op).app j)
 
 /-- Constructor for wedges. -/
-@[simps! pt]
 abbrev mk : Wedge F :=
   Multifork.ofι _ pt π (fun f ↦ hπ f.hom)
 
@@ -130,7 +129,6 @@ lemma lift_ι (hc : IsLimit c) {X : C} (f : ∀ j, X ⟶ (F.obj (op j)).obj j)
     lift hc f hf ≫ c.ι j = f j := by
   apply IsLimit.fac
 
-
 end IsLimit
 
 end Wedge
@@ -152,7 +150,7 @@ def ext {W₁ W₂ : Cowedge F} (e : W₁.pt ≅ W₂.pt)
   Cocone.ext e (fun j =>
     match j with
     | .right _ => he _
-    | .left f => by simpa using _ ≫= (he f.left))
+    | .left f => by simpa using! _ ≫= (he f.left))
 
 section Constructor
 
@@ -160,7 +158,6 @@ variable (pt : C) (ι : ∀ (j : J), (F.obj (op j)).obj j ⟶ pt)
   (hι : ∀ ⦃i j : J⦄ (f : i ⟶ j), (F.map f.op).app i ≫ ι i = (F.obj (op j)).map f ≫ ι j)
 
 /-- Constructor for cowedges. -/
-@[simps! pt]
 abbrev mk : Cowedge F :=
   Multicofork.ofπ _ pt ι (fun f ↦ hι f.hom)
 
@@ -239,7 +236,7 @@ lemma end_.lift_π (j : J) : lift f hf ≫ π F j = f j := by
 
 variable {F' : Jᵒᵖ ⥤ J ⥤ C} [HasEnd F'] (f : F ⟶ F')
 
-/-- A natural transformation of functors F ⟶ F' induces a map end_ F ⟶ end_ F'. -/
+/-- A natural transformation of functors `F ⟶ F'` induces a map `end_ F ⟶ end_ F'`. -/
 noncomputable def end_.map : end_ F ⟶ end_ F' :=
   end_.lift (fun x ↦ end_.π _ _ ≫ (f.app (op x)).app x) (fun j j' φ ↦ by
     have e := (f.app (op j)).naturality φ

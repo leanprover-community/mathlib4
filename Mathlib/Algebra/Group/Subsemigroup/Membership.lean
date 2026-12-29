@@ -26,6 +26,7 @@ stub and only provides rudimentary support.
   semigroup) of the `FreeMonoid` consisting of non-identity elements.
 
 ## Tags
+
 subsemigroup
 -/
 
@@ -54,7 +55,7 @@ lemma mem_iSup_of_directed {ι : Sort*} {S : ι → Subsemigroup M} (hS : Direct
     simpa only [closure_iUnion, closure_eq (S _)] using this
   refine fun hx ↦ closure_induction (fun _ ↦ ?_) ?_ hx
   · simp
-  rintro x y _ _ ⟨i, hi⟩ ⟨j, hj⟩
+  rintro x y - - ⟨i, hi⟩ ⟨j, hj⟩
   obtain ⟨k, hik, hjk⟩ := hS i j
   exact ⟨k, mul_mem (hik hi) (hjk hj)⟩
 
@@ -72,7 +73,7 @@ theorem mem_iSup_prop {p : Prop} {S : p → Subsemigroup M} {x : M} :
     x ∈ ⨆ (h : p), S h ↔ ∃ (h : p), x ∈ S h := by
   by_cases h : p
   · simp +contextual [h]
-  · simpa [h] using id
+  · simpa [h] using! id
 
 @[to_additive]
 theorem coe_iSup_of_directed {S : ι → Subsemigroup M} (hS : Directed (· ≤ ·) S) :

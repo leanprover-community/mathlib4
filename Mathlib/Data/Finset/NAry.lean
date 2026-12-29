@@ -5,9 +5,10 @@ Authors: Yaël Dillies
 -/
 module
 
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.Data.Finset.Lattice.Prod
-public import Mathlib.Data.Finite.Prod
-public import Mathlib.Data.Set.Lattice.Image
+
+import Mathlib.Data.Set.Lattice.Image
 
 /-!
 # N-ary images of finsets
@@ -34,7 +35,7 @@ namespace Finset
 
 variable [DecidableEq α'] [DecidableEq β'] [DecidableEq γ] [DecidableEq γ']
   [DecidableEq δ'] [DecidableEq ε] [DecidableEq ε'] {f f' : α → β → γ} {g g' : α → β → γ → δ}
-  {s s' : Finset α} {t t' : Finset β} {u u' : Finset γ} {a a' : α} {b b' : β} {c : γ}
+  {s s' : Finset α} {t t' : Finset β} {u : Finset γ} {a : α} {b : β} {c : γ}
 
 /-- The image of a binary function `f : α → β → γ` as a function `Finset α → Finset β → Finset γ`.
 Mathematically this should be thought of as the image of the corresponding function `α × β → γ`. -/
@@ -109,7 +110,6 @@ theorem image₂_nonempty_iff : (image₂ f s t).Nonempty ↔ s.Nonempty ∧ t.N
   rw [← coe_nonempty, coe_image₂]
   exact image2_nonempty_iff
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 theorem Nonempty.image₂ (hs : s.Nonempty) (ht : t.Nonempty) : (image₂ f s t).Nonempty :=
   image₂_nonempty_iff.2 ⟨hs, ht⟩
 

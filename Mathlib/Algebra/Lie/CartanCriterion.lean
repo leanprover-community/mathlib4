@@ -5,20 +5,18 @@ Authors: Janos Wolosz
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Rat
-public import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
 public import Mathlib.Algebra.Lie.Killing
-public import Mathlib.Algebra.Lie.TraceForm
-public import Mathlib.LinearAlgebra.Eigenspace.Matrix
-public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.RingTheory.Flat.Localization
+
+import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
+import Mathlib.LinearAlgebra.Eigenspace.Matrix
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
 /-!
 # Cartan's criteria
 
-The two **Cartan criteria** characterise solvability and semisimplicity of finite-dimensional
+The two *Cartan criteria* characterise solvability and semisimplicity of finite-dimensional
 Lie algebras over fields of characteristic zero in terms of the Killing form: solvability
 via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
@@ -27,11 +25,11 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 * `LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero`: over a field of characteristic zero,
   if a finite-dimensional representation `M` of `L` has trivial trace form, then `M` is nilpotent
   as a `⁅L, L⁆`-module.
-* `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero`: **Cartan's criterion for solvability**:
+* `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero`: *Cartan's criterion for solvability*:
   if the Killing form of a Lie algebra `L` vanishes on `L × ⁅L, L⁆`, then `L` is solvable.
 * `LieAlgebra.killingCompl_top_le_radical`: the Killing radical of a finite-dimensional Lie algebra
   is contained in the solvable radical.
-* `LieAlgebra.HasTrivialRadical.instIsKilling`: **Cartan's criterion for semisimplicity**: if a
+* `LieAlgebra.HasTrivialRadical.instIsKilling`: *Cartan's criterion for semisimplicity*: if a
   finite-dimensional Lie algebra has trivial solvable radical, then its Killing form is
   non-degenerate.
 
@@ -42,8 +40,8 @@ via its vanishing on `L × ⁅L, L⁆`, semisimplicity via its non-degeneracy.
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 1--3*](bourbaki1975) Chapter I. §5.4
-* [J. Humphreys, *Introduction to Lie Algebras and ...*](humphreys1972) Chapter II 4.3
+* {cite "bourbaki1975"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 1--3_] Chapter I. §5.4
+* {cite "humphreys1972"}[J. Humphreys, _Introduction to Lie Algebras and ..._] Chapter II 4.3
 -/
 
 variable {R L M : Type*} [CommRing R] [CharZero R] [IsDomain R] [LieRing L] [LieAlgebra R L]
@@ -68,6 +66,7 @@ lemma exists_polynomial_eval_sub_aux
   rw [← (algebraMap R K).map_sub, ← (algebraMap R K).map_sub, ← map_sub, ← map_sub, heq]
 
 variable [AddCommGroup M] [LieRingModule L M]
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- An auxiliary lemma used to prove `LieModule.isNilpotent_derivedSeries_of_traceForm_eq_zero`
 which proves the same result except without the algebraically closed assumption. -/
@@ -109,7 +108,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
       Submodule.nontrivial_iff_ne_bot.mpr (hasEigenvalue_iff.mp hν)
     replace hν : ν ∈ E := Submodule.subset_span ⟨⟨ν, ⟨0, finrank_pos⟩⟩, rfl⟩
     have : Subsingleton E := (subsingleton_dual_iff ℚ).mp ⟨by aesop⟩
-    simpa using Subsingleton.elim (⟨ν, hν⟩ : E) 0
+    simpa using! Subsingleton.elim (⟨ν, hν⟩ : E) 0
   intro f
   /- It suffices to show that any `f : Dual ℚ E` vanishes on all the eigenvalues of `s`. -/
   suffices ∀ i, f ⟨μ i, hμ i⟩ = 0 by
@@ -121,7 +120,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
     (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ ↦ sq_nonneg _)).mp this i (Finset.mem_univ _)
   /- Which will follow from the fact that the following `f`-linear expression vanishes. -/
   suffices ∑ i, (f ⟨μ i, hμ i⟩) • (⟨μ i, hμ i⟩ : E) = 0 by
-    simpa only [map_sum, map_zero, map_smul, sq] using f.congr_arg this
+    simpa only [map_sum, map_zero, map_smul, sq] using! f.congr_arg this
   let fμ (i : I) : K := f ⟨μ i, hμ i⟩
   /- Defining `fμ i = f ⟨μ i, hμ i⟩`, we can restate our goal as `∑ i, fμ i * μ i = 0`. -/
   suffices ∑ i, fμ i * μ i = 0 by simp [Subtype.ext_iff, fμ, ← this, smul_def]
@@ -146,7 +145,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
         rfl
       obtain ⟨p, hp⟩ : ∃ p : K[X], p.aeval (ad K _ (φ x)) = ad K _ s :=
         adjoin_mem_exists_aeval K _ <| by
-          simpa only [← hX_ns] using ad_mem_adjoin_of_isSemisimple hns hn_nil hs_ss
+          simpa only [← hX_ns] using! ad_mem_adjoin_of_isSemisimple hns hn_nil hs_ss
       exact ⟨r.comp p, by rw [aeval_comp, hp, hr]⟩
     rw [instLieRingModule_eq, ← ad_apply K, ← hq]
     apply q.aeval_apply_smul_mem_of_le_comap hz _ ?_
@@ -159,7 +158,7 @@ theorem isNilpotent_derivedSeries_of_traceForm_eq_zero_aux {K : Type*}
     obtain ⟨q, hq⟩ : ∃ q : K[X], ∀ i, q.eval (μ i) = fμ i :=
       (Polynomial.exists_eval_eq_iff μ fμ).mpr <| by aesop
     refine ⟨q, v.ext fun i ↦ ?_⟩
-    rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
+    rw [AlgHom.coe_toRingHom, aeval_apply_of_mem_apply_eq_smul (hsv i), hq, hyv]
   /- By general results we need only prove `trace K M (φ x * y) = ∑ i, fμ i * μ i`. -/
   suffices trace K M (φ x * y) = ∑ i, fμ i * μ i from
     ⟨y, trace_toEnd_mul_eq_zero_of_traceForm_eq_zero h y hy_range x hx, this⟩
@@ -197,12 +196,14 @@ end LieModule
 variable [IsNoetherian R L] [Module.Free R L]
 
 open LieAlgebra in
-/-- A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
+/--
+A convenience variation of `LieAlgebra.isSolvable_of_forall_derived_killingForm_eq_zero` for
 working with ideals.
 
 Over a principal ideal domain by `LieIdeal.killingForm_eq` this is just a specialisation of
 `LieAlgebra.isSolvable_of_killingForm_apply_lie_eq_zero` but since it does not require the PID
-assumption, it is a slightly stronger result. -/
+assumption, it is a slightly stronger result.
+-/
 public theorem LieIdeal.isSolvable_of_killingForm_apply_lie_eq_zero (I : LieIdeal R L)
     (h : ∀ x ∈ I, ∀ y ∈ ⁅I, I⁆, killingForm R L x y = 0) :
     IsSolvable I := by
@@ -229,7 +230,7 @@ public theorem LieIdeal.isSolvable_of_killingForm_apply_lie_eq_zero (I : LieIdea
 
 namespace LieAlgebra
 
-/-- **Cartan's criterion for solvability**: if the Killing form of `L` vanishes on `L × ⁅L, L⁆`,
+/-- *Cartan's criterion for solvability*: if the Killing form of `L` vanishes on `L × ⁅L, L⁆`,
 then `L` is solvable. -/
 public lemma isSolvable_of_killingForm_apply_lie_eq_zero
     (h : ∀ x, ∀ y ∈ derivedSeries R L 1, killingForm R L x y = 0) :
@@ -250,7 +251,7 @@ public lemma killingCompl_top_le_radical :
   rw [LieModule.traceForm_comm]
   exact (LieIdeal.mem_killingCompl R L ⊤).mp hx y (LieSubmodule.mem_top y)
 
-/-- **Cartan's criterion for semisimplicity**: if a finite-dimensional Lie algebra has trivial
+/-- *Cartan's criterion for semisimplicity*: if a finite-dimensional Lie algebra has trivial
 solvable radical, then its Killing form is non-degenerate.
 
 See also `LieAlgebra.hasTrivialRadical_iff_isKilling`. -/

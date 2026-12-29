@@ -5,13 +5,13 @@ Authors: Andrew Yang, Yaël Dillies
 -/
 module
 
-public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Normed.Group.AddTorsor
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Geometry.Convex.ConvexSpace.AffineSpace
 
-/-!
+import Mathlib.Algebra.Order.Algebra
 
+/-!
 # Convex spaces with compatible metric structure
 
 A convex space has a compatible metric structure if `dist(∑ tᵢ xᵢ, ∑ tᵢ yᵢ) ≤ ∑ tᵢ dist(xᵢ, yᵢ)`.
@@ -23,31 +23,30 @@ that has little to do with this definition.
 
 ## Main results
 
-- `Convexity.IsConvexDist`: The (`Prop`-valued) class of convex spaces with
+* `Convexity.IsConvexDist`: The (`Prop`-valued) class of convex spaces with
   compatible metric structure.
-- `Convexity.continuous_convexCombPair`: Binary convex combination is continuous.
-- `Convexity.IsConvexDist.of_convex`:
+* `Convexity.continuous_convexCombPair`: Binary convex combination is continuous.
+* `Convexity.IsConvexDist.of_convex`:
   Convex subspaces of normed spaces are convex metric spaces.
 
 ## TODO
 
-- Equip `StdSimplex` with a topology and show the analogous continuity result for n-ary
+* Equip `StdSimplex` with a topology and show the analogous continuity result for n-ary
   convex combinations.
-- Tidy up the imports with `Mathlib.Geometric.Convex.ConvexSpace.AffineSpace`.
+* Tidy up the imports with `Mathlib.Geometric.Convex.ConvexSpace.AffineSpace`.
+* Define convex functions with domain a convex space, and redefine `IsConvexDist` as saying that
+  `dist : X × X → ℝ` is convex.
 -/
 
 public section
 
 namespace Convexity
 
-attribute [local instance] AddTorsor.toConvexSpace
-
-open ConvexSpace
-
-variable {I X : Type*} [ConvexSpace ℝ X] [MetricSpace X]
+variable {I X : Type*}
 
 variable (X) in
-/-- A convex metric space is a real convex space with a compatible metric structure.
+/--
+A convex metric space is a real convex space with a compatible metric structure.
 Concretely, we ask for `dist(∑ tᵢ xᵢ, ∑ tᵢ yᵢ) ≤ ∑ tᵢ dist(xᵢ, yᵢ)`,
 which is what one would expect from the triangle inequality.
 
@@ -55,23 +54,20 @@ In particular, convex subsets of normed affine spaces are convex metric spaces.
 
 Note that there is a separate notion of
 [convex metric spaces](https://en.wikipedia.org/wiki/Convex_metric_space) in the literature
-that has little to do with this definition. -/
-class IsConvexDist : Prop where
+that has little to do with this definition.
+-/
+class IsConvexDist [inst₁ : ConvexSpace ℝ X] [inst₂ : MetricSpace X] : Prop where
   /-- Use `dist_iConvexComb_le` instead. -/
-  dist_iConvexComb_fst_snd_le (f : StdSimplex ℝ (X × X)) :
+  dist_iConvexComb_fst_snd_le [inst₁] [inst₂] (f : StdSimplex ℝ (X × X)) :
     dist (f.iConvexComb Prod.fst) (f.iConvexComb Prod.snd) ≤ f.iConvexComb fun x ↦ dist x.1 x.2
 
-@[deprecated (since := "2026-05-15")] alias IsConvexMetricSpace := IsConvexDist
-
-variable [IsConvexDist X]
+variable [ConvexSpace ℝ X] [MetricSpace X] [IsConvexDist X]
 
 /-- `dist(∑ tᵢ xᵢ, ∑ tᵢ yᵢ) ≤ ∑ tᵢ dist(xᵢ, yᵢ)` -/
 lemma dist_iConvexComb_le {ι : Type*} (f : StdSimplex ℝ ι) (x y : ι → X) :
     dist (f.iConvexComb x) (f.iConvexComb y) ≤ f.iConvexComb fun i ↦ dist (x i) (y i) := by
-  simpa [iConvexComb_map, Function.comp_def]
+  simpa [iConvexComb_map, Finsupp.sum_mapDomain_index, add_mul]
     using IsConvexDist.dist_iConvexComb_fst_snd_le (f.map fun i ↦ (x i, y i))
-
-@[deprecated (since := "2026-05-15")] alias dist_convexCombination_right_le := dist_iConvexComb_le
 
 lemma dist_iConvexComb_left_le (f : StdSimplex ℝ I) (g : I → X) (x : X) :
     dist (f.iConvexComb g) x ≤ f.iConvexComb fun i ↦ dist (g i) x := by
@@ -122,10 +118,12 @@ lemma dist_right_convexCombPair
     dist y (convexCombPair s t hs ht h x y) = s * dist x y := by
   rw [dist_comm, dist_convexCombPair_right]
 
-/-- `dist(sx + (1-s)y, s'x + (1-s')y) = |s - s'| dist(x, y)`.
+/--
+`dist(sx + (1-s)y, s'x + (1-s')y) = |s - s'| dist(x, y)`.
 
 See `dist_convexCombPair_convexCombPair_le`
-for the version where the weights are fixed and the points change. -/
+for the version where the weights are fixed and the points change.
+-/
 lemma dist_convexCombPair_convexCombPair
     {s t s' t' : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (h : s + t = 1)
     (hs' : 0 ≤ s') (ht' : 0 ≤ t') (h' : s' + t' = 1) (x y : X) :
@@ -158,15 +156,17 @@ lemma dist_convexCombPair_convexCombPair
     simp [StdSimplex.duple, StdSimplex.map, Finsupp.mapDomain,
       Finsupp.sum_fintype, Fin.sum_univ_succ, f, show t' = s - s' + t by grind]
 
-/-- `dist(sx + (1-s)y, sx' + (1-s)y') ≤ s dist(x, x') + (1-s) dist(y, y')`.
+/--
+`dist(sx + (1-s)y, sx' + (1-s)y') ≤ s dist(x, x') + (1-s) dist(y, y')`.
 
 See `dist_convexCombPair_convexCombPair`
-for the version where the points are fixed and the weights change. -/
+for the version where the points are fixed and the weights change.
+-/
 lemma dist_convexCombPair_convexCombPair_le
     {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (h : s + t = 1) (x y x' y' : X) :
     dist (convexCombPair s t hs ht h x y) (convexCombPair s t hs ht h x' y') ≤
       s * dist x x' + t * dist y y' := by
-  convert dist_iConvexComb_le (.duple (M := Fin 2) 0 1 hs ht h) ![x, y] ![x', y']
+  convert dist_iConvexComb_le (.duple (X := Fin 2) 0 1 hs ht h) ![x, y] ![x', y']
   · simp [convexCombPair_def]
   · simp [convexCombPair_def]
   · simp [Finsupp.sum_fintype, Fin.sum_univ_succ, StdSimplex.duple, iConvexComb_eq_sum]
@@ -179,8 +179,8 @@ lemma continuous_convexCombPair :
       x.2.1 x.2.2 := by
   apply continuous_prod_of_continuous_lipschitzWith' (K := 1)
   · intro i x y
-    simp only [← coe_nnreal_ennreal_nndist, ENNReal.coe_one, one_mul, ENNReal.coe_le_coe,
-      NNReal.toReal_le, coe_nndist]
+    simp only [← coe_nnreal_ennreal_nnDist, ENNReal.coe_one, one_mul, ENNReal.coe_le_coe,
+      NNReal.toReal_le, coe_nnDist]
     grw [dist_convexCombPair_convexCombPair_le, Prod.dist_eq]
     nth_grw 1 [le_max_left (dist x.1 y.1) (dist x.2 y.2)]
     swap; · simpa using i.prop.left
@@ -188,12 +188,10 @@ lemma continuous_convexCombPair :
     swap; · simpa using i.prop.right
     rw [← add_mul, add_sub_cancel, one_mul]
   · intro b
-    refine LipschitzWith.continuous (K := nndist b.1 b.2) fun x y ↦ ?_
+    refine LipschitzWith.continuous (K := nnDist b.1 b.2) fun x y ↦ ?_
     rw [mul_comm]
-    simp [← coe_nnreal_ennreal_nndist, ← ENNReal.coe_mul, NNReal.toReal_le,
+    simp [← coe_nnreal_ennreal_nnDist, ← ENNReal.coe_mul, NNReal.toReal_le,
       dist_convexCombPair_convexCombPair, Subtype.dist_eq, dist_eq_norm]
-
-@[deprecated (since := "2026-05-15")] alias continuous_convexComboPair := continuous_convexCombPair
 
 lemma continuous_convexCombPair_of_isBounded
     {T : Type*} [TopologicalSpace T] (f : T → ℝ) (hf : Continuous f)
@@ -211,8 +209,8 @@ lemma continuous_convexCombPair_of_isBounded
   · exact ((isOpen_Ioo.preimage hf).isOpenEmbedding_subtypeVal.continuousAt_iff
       (x := ⟨t, ht⟩)).mp ((continuous_convexCombPair (X := X)).comp₃ (W := f ⁻¹' Set.Ioo 0 1)
       (e := fun i ↦ ⟨f i, Set.Ioo_subset_Icc_self i.prop⟩) (f := x ∘ (↑)) (k := y ∘ (↑))
-      (by fun_prop) (hx.comp_continuous continuous_subtype_val (by simp_all; grind))
-      (hy.comp_continuous continuous_subtype_val (by simp_all; grind))).continuousAt
+      (by fun_prop) (hx.comp_continuous continuous_subtypeVal (by grind))
+      (hy.comp_continuous continuous_subtypeVal (by grind))).continuousAt
   obtain ht | ht : f t = 0 ∨ f t = 1 := by
     simpa [le_antisymm_iff, hf0, hf1, -not_and, not_and_or] using ht
   · simp only [ContinuousAt, ht, sub_zero, convexCombPair_zero]
@@ -239,7 +237,7 @@ lemma continuous_convexCombPair_of_isBounded
       (add_sub_cancel ..) (x t) (y j)), dist_convexCombPair_convexCombPair_le]
     simp only [dist_self, mul_zero, add_zero, dist_convexCombPair_left]
     grw [abs_sub_comm, ← le_abs_self] at hj'
-    grw [hj, hj', hf1, hD]
+    grw [hj.le, hj'.le, hf1, hD]
     · field_simp; norm_num
     · exact hf0 _
 
@@ -254,71 +252,31 @@ lemma continuous_convexCombPair' [BoundedSpace X]
       (add_sub_cancel ..) (x i) (y i) :=
   continuous_convexCombPair_of_isBounded f hf hf0 hf1 x y hx hy (.all _) (.all _)
 
-@[deprecated (since := "2026-05-15")]
-alias continuous_convexComboPair' := continuous_convexCombPair'
-
-/-- A convex subset of a vector space is a convex space. -/
--- TODO: this should generalize to arbitrary convex space once `Convex` is redefined.
-@[expose, implicit_reducible]
-noncomputable def ConvexSpace.ofConvex
-    {R E : Type*} [LinearOrder R] [Field R] [IsStrictOrderedRing R]
-      [AddCommGroup E] [Module R E] {S : Set E} (H : Convex R S) :
-    ConvexSpace R S where
-  sConvexComb f :=
-    ⟨sConvexComb (f.map (↑)), by
-    simpa [sConvexComb_eq_sum, StdSimplex.map, Finsupp.sum_mapDomain_index, add_smul] using
-      H.sum_mem (fun _ _ ↦ f.nonneg _) f.total fun i _ ↦ i.2⟩
-  assoc f := by
-    simp [sConvexComb_eq_sum, StdSimplex.map, Finsupp.sum_mapDomain_index, add_smul,
-      StdSimplex.join, Finsupp.sum_sum_index, Finsupp.sum_smul_index, mul_smul, Finsupp.smul_sum]
-  sConvexComb_single x := by simp [sConvexComb_eq_sum, ← StdSimplex.mk_single, StdSimplex.map]
-
-lemma isAffineMap_coe {R E : Type*} [LinearOrder R] [Field R] [IsStrictOrderedRing R]
-      [AddCommGroup E] [Module R E] (S : Set E) (H : Convex R S) :
-    letI : ConvexSpace R S := .ofConvex H
-    IsAffineMap R ((↑) : S → E) :=
-  letI : ConvexSpace R S := .ofConvex H
-  ⟨fun _ ↦ rfl⟩
-
-@[simp]
-lemma ConvexSpace.ofConvex.coe_sConvexComb
-      {R E : Type*} [LinearOrder R] [Field R] [IsStrictOrderedRing R]
-      [AddCommGroup E] [Module R E] (S : Set E) (H : Convex R S) (f : StdSimplex R S) :
-    letI : ConvexSpace R S := .ofConvex H
-    (↑f.sConvexComb : E) = (f.map (↑)).sConvexComb :=
-  rfl
-
-@[simp]
-lemma ConvexSpace.ofConvex.coe_iConvexComb
-      {R I E : Type*} [LinearOrder R] [Field R] [IsStrictOrderedRing R]
-      [AddCommGroup E] [Module R E] (S : Set E) (H : Convex R S) (f : StdSimplex R I) (g : I → S) :
-    letI : ConvexSpace R S := .ofConvex H
-    (↑(f.iConvexComb g) : E) = f.iConvexComb fun x ↦ ↑(g x) :=
-  letI : ConvexSpace R S := .ofConvex H
-  (isAffineMap_coe S H).map_iConvexComb f g
-
 instance (priority := low) {V P : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P] :
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [MetricSpace P] [NormedAddTorsor V P]
+    [ConvexSpace ℝ P] [IsAffineConvexSpace ℝ V P] :
     IsConvexDist P where
   dist_iConvexComb_fst_snd_le f := by
     let p : P := Nonempty.some inferInstance
-    simp only [AddTorsor.iConvexComb_eq_affineCombination, ge_iff_le]
-    rw [Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ f.total p,
-      Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ f.total p,
-      Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ f.total 0]
+    repeat rw [AddTorsor.iConvexComb_eq_affineCombination,
+      Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ f.total p]
     suffices ‖f.weights.sum fun a b ↦ b • (a.1 -ᵥ a.2)‖ ≤
       f.weights.sum fun a b ↦ b * ‖a.1 -ᵥ a.2‖ by
       simpa [dist_eq_norm_vsub, Finsupp.sum, ← Finset.sum_sub_distrib, ← smul_sub]
     grw [Finsupp.sum, Finsupp.sum, norm_sum_le]
     simp [norm_smul, abs_eq_self.mpr (f.nonneg _)]
 
-instance IsConvexDist.of_convex {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {S : Set E} (H : Convex ℝ S) :
-    letI : ConvexSpace ℝ S := .ofConvex H
-    IsConvexDist S := by
-  letI : ConvexSpace ℝ S := .ofConvex H
+instance IsConvexDist.subtype (s : Set X) (hs : IsConvexSet ℝ s) :
+    letI : ConvexSpace ℝ s := .subtype s hs
+    IsConvexDist s := by
+  let : ConvexSpace ℝ s := .subtype s hs
   refine ⟨fun f ↦ ?_⟩
-  convert dist_iConvexComb_fst_snd_le (X := E) (f.map fun x ↦ (x.1, x.2)) <;>
-    simp [Subtype.dist_eq, iConvexComb_map, Function.comp_def]
+  convert dist_iConvexComb_fst_snd_le (X := X) (f.map fun x ↦ (x.1, x.2)) <;>
+    simp [Subtype.dist_eq, Finsupp.sum_mapDomain_index, add_mul]
+
+instance IsConvexDist.submodule {F M : Type*} [AddCommGroup M] [MetricSpace M]
+    [Module ℝ M] [ConvexSpace ℝ M] [IsModuleConvexSpace ℝ M] [IsConvexDist M]
+    [SetLike F M] [AddSubmonoidClass F M] [SMulMemClass F ℝ M] {S : F} :
+    IsConvexDist S := .subtype _ _
 
 end Convexity

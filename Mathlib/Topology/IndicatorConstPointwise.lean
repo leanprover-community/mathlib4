@@ -19,22 +19,23 @@ functions of sets converge pointwise.
 For `A` a set, `(Asᵢ)` an indexed collection of sets, under mild conditions, the following are
 equivalent:
 
- (a) the indicator functions of `Asᵢ` tend to the indicator function of `A` pointwise;
+(a) the indicator functions of `Asᵢ` tend to the indicator function of `A` pointwise;
 
- (b) for every `x`, we eventually have that `x ∈ Asᵢ` holds iff `x ∈ A` holds;
+(b) for every `x`, we eventually have that `x ∈ Asᵢ` holds iff `x ∈ A` holds;
 
- (c) `Tendsto As _ <| Filter.pi (pure <| · ∈ A)`.
+(c) `Tendsto As _ <| Filter.pi (pure <| · ∈ A)`.
 
 The results stating these in the case when the indicators take values in a Fréchet space are:
+
 * `tendsto_indicator_const_iff_forall_eventually` is the equivalence (a) ↔ (b);
 * `tendsto_indicator_const_iff_tendsto_pi_pure` is the equivalence (a) ↔ (c).
-
 -/
 
 public section
 
+open Filter
 
-open Filter Topology
+open scoped Topology
 
 variable {α : Type*} {A : Set α}
 variable {β : Type*} [Zero β] [TopologicalSpace β]
@@ -58,7 +59,7 @@ lemma tendsto_ite {β : Type*} {p : ι → Prop} [DecidablePred p] {q : Prop} [D
       tauto
   · have obs : (fun _ ↦ if q then a else b) =ᶠ[L] (fun i ↦ if p i then a else b) := by
       filter_upwards [h] with i hi
-      simp only [hi]
+      simp [hi]
     apply Tendsto.congr' obs
     by_cases hq : q
     · simp only [hq, ite_true]
@@ -76,7 +77,7 @@ lemma tendsto_indicator_const_apply_iff_eventually' (b : β)
   classical
   have heart := @tendsto_ite ι L β (fun i ↦ x ∈ As i) _ (x ∈ A) _ b 0 (𝓝 b) (𝓝 (0 : β))
                 nhds_o nhds_b ?_ ?_
-  · convert heart
+  · convert! heart
     by_cases hxA : x ∈ A <;> simp [hxA]
   · simp only [principal_singleton, le_def, mem_pure]
     exact fun s s_nhds ↦ mem_of_mem_nhds s_nhds
@@ -98,8 +99,8 @@ evaluated at `x` if and only if we eventually have the equivalence `x ∈ Asᵢ 
     Tendsto (fun i ↦ (As i).indicator (fun (_ : α) ↦ b) x) L (𝓝 (A.indicator (fun (_ : α) ↦ b) x))
       ↔ ∀ᶠ i in L, (x ∈ As i ↔ x ∈ A) := by
   apply tendsto_indicator_const_apply_iff_eventually' _ b
-  · simp only [compl_singleton_mem_nhds_iff, ne_eq, NeZero.ne, not_false_eq_true]
-  · simp only [compl_singleton_mem_nhds_iff, ne_eq, (NeZero.ne b).symm, not_false_eq_true]
+  · simp [NeZero.ne]
+  · simp [(NeZero.ne b).symm]
 
 /-- The indicator functions of `Asᵢ` tend to the indicator function of `A` pointwise if and only if
 for every `x`, we eventually have the equivalence `x ∈ Asᵢ ↔ x ∈ A`. -/
@@ -107,8 +108,8 @@ for every `x`, we eventually have the equivalence `x ∈ Asᵢ ↔ x ∈ A`. -/
     Tendsto (fun i ↦ (As i).indicator (fun (_ : α) ↦ b)) L (𝓝 (A.indicator (fun (_ : α) ↦ b)))
       ↔ ∀ x, ∀ᶠ i in L, (x ∈ As i ↔ x ∈ A) := by
   apply tendsto_indicator_const_iff_forall_eventually' _ b
-  · simp only [compl_singleton_mem_nhds_iff, ne_eq, NeZero.ne, not_false_eq_true]
-  · simp only [compl_singleton_mem_nhds_iff, ne_eq, (NeZero.ne b).symm, not_false_eq_true]
+  · simp [NeZero.ne]
+  · simp [(NeZero.ne b).symm]
 
 lemma tendsto_indicator_const_iff_tendsto_pi_pure'
     (b : β) (nhds_b : {0}ᶜ ∈ 𝓝 b) (nhds_o : {b}ᶜ ∈ 𝓝 0) :

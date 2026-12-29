@@ -42,7 +42,7 @@ theorem fin_nat_prod {n : ℕ} {E : Fin n → Type*}
       rw [← this.integrable_comp_emb (MeasurableEquiv.measurableEmbedding _)]
       simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
         Fin.prod_univ_succ, Fin.insertNth_zero]
-      simp only [Fin.zero_succAbove, cast_eq, Function.comp_def]
+      simp only [Fin.zero_succAbove, Function.comp_def]
       have : Integrable (fun (x : (j : Fin n) → E (Fin.succ j)) ↦ ∏ j, f (Fin.succ j) (x j))
           (Measure.pi (fun i ↦ μ i.succ)) :=
         n_ih (fun i ↦ hf _)
@@ -75,7 +75,7 @@ end Integrable
 variable [RCLike 𝕜]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- A version of **Fubini's theorem** in `n` variables, for a natural number `n`. -/
+/-- A version of *Fubini's theorem* in `n` variables, for a natural number `n`. -/
 theorem integral_fin_nat_prod_eq_prod {n : ℕ} {E : Fin n → Type*}
     {mE : ∀ i, MeasurableSpace (E i)} {μ : (i : Fin n) → Measure (E i)} [∀ i, SigmaFinite (μ i)]
     (f : (i : Fin n) → E i → 𝕜) :
@@ -96,13 +96,13 @@ theorem integral_fin_nat_prod_eq_prod {n : ℕ} {E : Fin n → Type*}
           rw [← n_ih, ← integral_prod_mul]
         _ = ∏ i, ∫ x, f i x ∂(μ i) := by rw [Fin.prod_univ_succ]
 
-/-- A version of **Fubini's theorem** in `n` variables, for a natural number `n`. -/
+/-- A version of *Fubini's theorem* in `n` variables, for a natural number `n`. -/
 theorem integral_fin_nat_prod_volume_eq_prod {n : ℕ} {E : Fin n → Type*}
     [∀ i, MeasureSpace (E i)] [∀ i, SigmaFinite (volume : Measure (E i))]
     (f : (i : Fin n) → E i → 𝕜) :
     ∫ x : (i : Fin n) → E i, ∏ i, f i (x i) = ∏ i, ∫ x, f i x := integral_fin_nat_prod_eq_prod _
 
-/-- A version of **Fubini's theorem** with the variables indexed by a general finite type. -/
+/-- A version of *Fubini's theorem* with the variables indexed by a general finite type. -/
 theorem integral_fintype_prod_eq_prod {E : ι → Type*} (f : (i : ι) → E i → 𝕜)
     {mE : ∀ i, MeasurableSpace (E i)} {μ : (i : ι) → Measure (E i)} [∀ i, SigmaFinite (μ i)] :
     ∫ x : (i : ι) → E i, ∏ i, f i (x i) ∂(Measure.pi μ) = ∏ i, ∫ x, f i x ∂(μ i) := by
@@ -111,7 +111,7 @@ theorem integral_fintype_prod_eq_prod {E : ι → Type*} (f : (i : ι) → E i �
   simp_rw [← e.prod_comp, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_apply,
     MeasureTheory.integral_fin_nat_prod_eq_prod]
 
-/-- A version of **Fubini's theorem** with the variables indexed by a general finite type. -/
+/-- A version of *Fubini's theorem* with the variables indexed by a general finite type. -/
 theorem integral_fintype_prod_volume_eq_prod {E : ι → Type*} (f : (i : ι) → E i → 𝕜)
     [∀ i, MeasureSpace (E i)] [∀ i, SigmaFinite (volume : Measure (E i))] :
     ∫ x : (i : ι) → E i, ∏ i, f i (x i) = ∏ i, ∫ x, f i x := integral_fintype_prod_eq_prod _
