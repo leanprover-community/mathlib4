@@ -538,22 +538,6 @@ theorem bound_n_le_r' : ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) ≤
             exact n_le_r α β σ α' β' γ' hirr htriv habc q hq0 h2mq
 
 include α β σ α' β' γ' hirr htriv habc in
-lemma bound_n_le_r :
-  (c₄ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) ^ (((n K q : ℝ)+ 1)/2)) ≤
-  ((c₄ α' β' γ' ^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ)) *
-    ((r α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ)^((1/2)* ((r α β σ α' β' γ' hirr htriv habc q
-        hq0 h2mq : ℝ) + 1))))) := by
-    apply mul_le_mul
-    · simp only [Real.rpow_natCast]
-      refine pow_le_pow_right₀ (one_le_c₄ α' β' γ') (n_le_r α β σ α' β' γ'
-          hirr htriv habc q hq0 h2mq)
-    · exact bound_n_le_r' α β σ α' β' γ' hirr htriv habc q hq0 h2mq
-    · apply Real.rpow_nonneg
-      simp only [Nat.cast_nonneg]
-    · apply Real.rpow_nonneg
-      exact le_trans zero_le_one (one_le_c₄ α' β' γ')
-
-include α β σ α' β' γ' hirr htriv habc in
 lemma q_le_2sqrtmr : q^2 ≤ 2*m K*r α β σ α' β' γ' hirr htriv habc q hq0 h2mq := by
   trans
   · apply q_sq_le_two_mn q h2mq
@@ -607,28 +591,8 @@ include α β σ α' β' γ' hirr htriv habc in
 lemma zero_lt_r : 0 < r α β σ α' β' γ' hirr htriv habc q hq0 h2mq :=
   r_qt_0 α β σ α' β' γ' hirr htriv habc q hq0 h2mq
 
-theorem q_sq_ne_one (m q : ℕ) (_ : 0 < q)
-    (h2mq : 2 * m ∣ q ^ 2) : q ^ 2 ≠ 1 := by
-  intro hq2eq1
-  have hdiv1 : 2 * m ∣ 1 := by
-    exact (Nat.ModEq.dvd_iff
-     (congrFun (congrArg HMod.hMod hq2eq1) (q ^ 2)) h2mq).mp h2mq
-  cases m with
-  | zero => simp [*] at hdiv1
-  | succ m' =>
-    have h_two_eq_one : 2 * (m'.succ) = 1 := Nat.eq_one_of_dvd_one hdiv1
-    have h_ge_two : 2 * (m'.succ) ≥ 2 := by
-      calc
-        2 * (m'.succ) = 2 + 2 * m' := by
-          simp only [Nat.succ_eq_add_one]
-          ring_nf
-        _ ≥ 2 := Nat.le_add_right _ _
-    have absurd_le : 1 ≥ 2 := by rwa [h_two_eq_one] at h_ge_two
-    have gt21 : 2 > 1 := by decide
-    exact (Nat.not_le_of_gt gt21) absurd_le
-
 include α β σ α' β' γ' hirr htriv habc in
-theorem eq6b.extracted_1_1 :
+theorem q_mul_q_le_rpow_mul :
   q * q ≤ (2 * m K : ℝ) ^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq: ℝ) * (r α β σ α' β' γ' hirr
       htriv habc q hq0 h2mq: ℝ) := by
     calc _ = (q^2: ℝ) := ?_
@@ -658,33 +622,6 @@ theorem eq6b.extracted_1_1 :
     · nth_rw 1 [← mul_one (a:= (2 * (m K : ℝ)) ^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ))]
       apply mul_le_mul (by grind) (mod_cast (one_le_r α β σ α' β' γ' hirr htriv habc q hq0 h2mq))
         (by grind) (by positivity)
-
-include α β σ α' β' γ' hirr htriv habc in
-theorem eq6b.extracted_1_2 :
-  q * q ≤ (2 * m K : ℝ) ^ (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq: ℝ) := by
-    calc _ = (q^2: ℝ) := ?_
-         _ ≤ (2 * ↑(m K): ℝ) * (n K q: ℝ) := ?_
-         _ ≤ (2 * ↑(m K): ℝ) ^ (n K q: ℝ) := ?_
-         _ ≤ ((2*m K: ℝ)^(r α β σ α' β' γ' hirr htriv habc q hq0 h2mq: ℝ)) := ?_
-    · grind
-    · norm_cast; exact q_sq_le_two_mn q h2mq
-    · have : (2 * ↑(m K)) * n K q ≤ (2 * ↑(m K)) ^n K q := by
-        refine Nat.mul_le_pow ?_ (n K q)
-        simp only [ne_eq, mul_eq_one,
-          OfNat.ofNat_ne_one, false_and, not_false_eq_true]
-      simp only [Real.rpow_natCast, ge_iff_le]
-      exact mod_cast this
-    · apply Real.rpow_le_rpow_of_exponent_le
-      · have : 1 ≤ 2 * (m K : ℝ) := by
-              unfold m
-              simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
-              ring_nf
-              refine le_add_of_le_of_nonneg ?_ ?_
-              · simp only [Nat.one_le_ofNat]
-              · positivity
-        exact this
-      · norm_cast
-        exact n_le_r α β σ α' β' γ' hirr htriv habc q hq0 h2mq
 
 open Real
 
@@ -718,7 +655,7 @@ lemma eq6b : (q*q) * ((((c₄ α' β' γ' ^ (n K q : ℝ) *
          (r α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℝ)^((r α β σ α' β' γ' hirr htriv habc q hq0
              h2mq : ℝ) + 3/2) := ?_
   · -- keep your existing first block unchanged
-    apply mul_le_mul (eq6b.extracted_1_1 α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
+    apply mul_le_mul (q_mul_q_le_rpow_mul α β σ α' β' γ' hirr htriv habc q hq0 h2mq)
     · simp only [mul_assoc]
       apply mul_le_mul
       · simp only [Real.rpow_natCast]

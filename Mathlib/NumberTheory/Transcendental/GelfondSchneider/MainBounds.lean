@@ -301,7 +301,7 @@ lemma abs_R : (q * q) * (((c₄ α' β' γ') ^ ((r α β σ α' β' γ' hirr htr
          _ ≤ ((c₁₀ α β α' β' γ') ^ ((r α β σ α' β' γ' hirr htriv habc) q hq0 h2mq : ℝ)) * ((r α β σ
              α' β' γ' hirr htriv habc) q hq0 h2mq : ℝ) ^
              (1/2 * ((r α β σ α' β' γ' hirr htriv habc) q hq0 h2mq + 3) : ℝ) := ?_
-    · apply mul_le_mul (eq6b.extracted_1_1 α β σ α' β' γ' hirr htriv habc q hq0 h2mq) le_rfl ?_
+    · apply mul_le_mul (q_mul_q_le_rpow_mul α β σ α' β' γ' hirr htriv habc q hq0 h2mq) le_rfl ?_
         (by positivity)
       (apply mul_nonneg (mul_nonneg (Real.rpow_nonneg (le_trans zero_le_one
           (one_le_c₄ α' β' γ')) _)
@@ -995,7 +995,6 @@ lemma eq8 :
         apply mul_le_mul
         · simp only [le_refl]
         · unfold Cnum
-          --simp only [← mul_assoc]
           nth_rw 2 [mul_comm]
           simp only [mul_assoc]
           simp only [Real.rpow_natCast, inv_div]

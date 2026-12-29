@@ -360,11 +360,6 @@ lemma SR_eq_SRl0 {z : ℂ} :
         ((r α β σ α' β' γ' hirr htriv habc) q hq0 h2mq) := by
     ac_rfl
 
-
-
-
-
---fix l+1
 include α β σ α' β' γ' hirr htriv habc in
 lemma SR_eq_SRl {z : ℂ} (l' : Fin ((m K))) (hl : l' ≠ (l₀' α β σ α' β' γ' hirr htriv habc) q hq0
     h2mq) :
