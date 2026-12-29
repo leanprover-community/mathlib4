@@ -338,10 +338,10 @@ scoped[Matrix.Norms.L2Operator] attribute [instance]
 
 end
 
-open Kronecker
-
 section sqrt_abs_lemmas
 variable [Fintype m] [Fintype n]
+
+open scoped Kronecker
 
 lemma sqrt_kronecker {A : Matrix m m 𝕜} {B : Matrix n n 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
     CFC.sqrt (A ⊗ₖ B) = CFC.sqrt A ⊗ₖ CFC.sqrt B := CFC.sqrt_unique
