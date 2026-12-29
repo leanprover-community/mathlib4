@@ -278,7 +278,7 @@ end
 
 variable (C) in
 /-- The inclusion `FibrantObject C ⥤ C`, as a localizer morphism. -/
-@[simps]
+@[simps, implicit_reducible]
 def localizerMorphism : LocalizerMorphism (weakEquivalences (FibrantObject C))
     (weakEquivalences C) where
   functor := ι

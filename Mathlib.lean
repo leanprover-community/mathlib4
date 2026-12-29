@@ -1602,6 +1602,7 @@ public import Mathlib.AlgebraicTopology.ModelCategory.CofibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureCofibrant
 public import Mathlib.AlgebraicTopology.ModelCategory.DerivabilityStructureFibrant
+public import Mathlib.AlgebraicTopology.ModelCategory.DerivedFunctor
 public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.CategoryWithWeakEquivalences
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Discrete
@@ -1619,6 +1620,8 @@ public import Mathlib.AlgebraicTopology.ModelCategory.Limits.IsHomotopyPushout
 public import Mathlib.AlgebraicTopology.ModelCategory.Opposite
 public import Mathlib.AlgebraicTopology.ModelCategory.Over
 public import Mathlib.AlgebraicTopology.ModelCategory.PathObject
+public import Mathlib.AlgebraicTopology.ModelCategory.PreservesWeakEquivalences
+public import Mathlib.AlgebraicTopology.ModelCategory.QuillenAdjunction
 public import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.Transport
 public import Mathlib.AlgebraicTopology.MooreComplex
