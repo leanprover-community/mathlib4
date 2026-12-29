@@ -18,6 +18,7 @@ import Mathlib.Algebra.Group.Submonoid.Finite
 This file provides some result on multiplicative and additive subgroups in the finite context.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -42,7 +43,6 @@ end Subgroup
 /-!
 ### Conversion to/from `Additive`/`Multiplicative`
 -/
-
 
 namespace Subgroup
 

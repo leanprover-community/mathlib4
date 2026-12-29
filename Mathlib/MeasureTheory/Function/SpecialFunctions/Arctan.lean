@@ -14,7 +14,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
 public section
 
-
 namespace Real
 
 theorem measurable_arctan : Measurable arctan :=

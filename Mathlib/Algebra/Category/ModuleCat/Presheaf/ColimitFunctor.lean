@@ -20,9 +20,10 @@ on a type-synonym `PresheafOfModules.ModuleColimit` for `cM.pt`. This extends to
 a functor `PresheafOfModules.colimitFunctor : PresheafOfModules R ⥤ ModuleCat cR.pt`.
 
 ## TODO (@joelriou)
+
 * Define fiber functors on categories of (pre)sheaves of modules
 * Refactor `Mathlib/Algebra/Category/ModuleCat/Stalk.lean` so that it uses
-this slightly more general construction.
+  this slightly more general construction.
 -/
 
 @[expose] public section
@@ -360,7 +361,7 @@ noncomputable def colimitAdjunction :
     colimitFunctor.{w} hcR ⊣ constFunctor.{w} cR :=
   Adjunction.mkOfHomEquiv
     { homEquiv _ _ := (ModuleColimit.homEquiv _ _).toEquiv
-      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm _ _ _ _ _
+      homEquiv_naturality_left_symm _ _ := ModuleColimit.homEquiv_naturality_left_symm ..
       homEquiv_naturality_right _ _ := ModuleColimit.homEquiv_naturality_right _ _ _ _ }
 
 set_option backward.isDefEq.respectTransparency.types false in

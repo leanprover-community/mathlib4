@@ -143,7 +143,7 @@ lemma lTensor {f : B →ₐ[R] D} (hf : f.Flat) :
     (Algebra.TensorProduct.lTensor (S := S) A f).Flat := by
   algebraize [f.toRingHom, (Algebra.TensorProduct.lTensor (S := A) A f).toRingHom]
   let e : A ⊗[R] D ≃ₐ[A ⊗[R] B] (A ⊗[R] B) ⊗[B] D := .ofCommutes
-      (Algebra.IsPushout.cancelBaseChangeAlg _ _ _ _ _).symm.toRingEquiv
+      (Algebra.IsPushout.cancelBaseChangeAlg ..).symm.toRingEquiv
     fun x ↦ congr($(Algebra.IsPushout.cancelBaseChange_symm_comp_lTensor R B D A) x)
   exact .of_linearEquiv e.toLinearEquiv
 
@@ -256,7 +256,7 @@ lemma RingHom.Flat.mapOfCompatibleSMul {R S : Type u} (T A : Type u)
   apply MorphismProperty.of_isPushout _ h
   · exact CommRingCat.ofHom
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R S T)
-      (IsScalarTower.toAlgHom R S A)).toRingHom
+      (IsScalarTower.toAlgHom R S A))
   · exact CommRingCat.ofHom
       (RingHom.comp (Algebra.TensorProduct.includeLeft (S := R)).toRingHom (algebraMap S T))
   · refine .of_iso

@@ -14,11 +14,12 @@ import Mathlib.Algebra.BigOperators.Ring.Nat
 # Counting walks of a given length
 
 ## Main definitions
-- `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
-from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
-- `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
-This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
-can also be useful as a recursive description of this set when `V` is finite.
+
+* `walkLengthTwoEquivCommonNeighbors`: bijective correspondence between walks of length two
+  from `u` to `v` and common neighbours of `u` and `v`. Note that `u` and `v` may be the same.
+* `finsetWalkLength`: the `Finset` of length-`n` walks from `u` to `v`.
+  This is used to give `{p : G.walk u v | p.length = n}` a `Fintype` instance, and it
+  can also be useful as a recursive description of this set when `V` is finite.
 
 TODO: should this be extended further?
 -/
@@ -50,7 +51,7 @@ theorem reachable_iff_exists_finsetWalkLength_nonempty (u v : V) :
     refine r.elim_path fun p => ?_
     refine ⟨⟨_, p.isPath.length_lt⟩, p, ?_⟩
     simp [mem_finsetWalkLength_iff]
-  · rintro ⟨_, p, _⟩
+  · rintro ⟨-, p, -⟩
     exact ⟨p⟩
 
 instance : DecidableRel G.Reachable := fun u v =>

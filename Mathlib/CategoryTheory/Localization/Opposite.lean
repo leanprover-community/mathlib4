@@ -16,7 +16,6 @@ is shown in this file that `L.op : Cᵒᵖ ⥤ Dᵒᵖ` is also a localization f
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Category
@@ -35,7 +34,7 @@ def StrictUniversalPropertyFixedTarget.op {E : Type*} [Category* E]
   inverts := h.inverts.op
   lift F hF := (h.lift F.rightOp hF.rightOp).leftOp
   fac F hF := by
-    convert! congr($(h.fac F.rightOp hF.rightOp).leftOp)
+    exact congr($(h.fac F.rightOp hF.rightOp).leftOp)
   uniq F₁ F₂ eq := by
     suffices F₁.rightOp = F₂.rightOp by
       rw [← F₁.rightOp_leftOp_eq, ← F₂.rightOp_leftOp_eq, this]

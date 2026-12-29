@@ -18,9 +18,9 @@ As a corollary, `μ` can be represented as `μ.toFinite.withDensity (μ.rnDeriv 
 
 Our definition of `MeasureTheory.Measure.toFinite` ensures some extra properties:
 
-- if `μ` is a finite measure, then `μ.toFinite = μ[|univ] = (μ univ)⁻¹ • μ`;
-- in particular, `μ.toFinite = μ` for a probability measure;
-- if `μ ≠ 0`, then `μ.toFinite` is a probability measure.
+* if `μ` is a finite measure, then `μ.toFinite = μ[|univ] = (μ univ)⁻¹ • μ`;
+* in particular, `μ.toFinite = μ` for a probability measure;
+* if `μ ≠ 0`, then `μ.toFinite` is a probability measure.
 
 ## Main definitions
 
@@ -63,7 +63,7 @@ lemma ae_toFiniteAux [SFinite μ] : ae μ.toFiniteAux = ae μ := by
   rw [Measure.toFiniteAux]
   split_ifs
   · simp
-  · obtain ⟨_, h₁, h₂⟩ := (exists_isFiniteMeasure_absolutelyContinuous μ).choose_spec
+  · obtain ⟨-, h₁, h₂⟩ := (exists_isFiniteMeasure_absolutelyContinuous μ).choose_spec
     exact h₂.ae_le.antisymm h₁.ae_le
 
 @[local instance]

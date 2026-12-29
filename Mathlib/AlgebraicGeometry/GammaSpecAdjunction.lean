@@ -35,7 +35,6 @@ case the unit and the counit would switch to each other.
 
 -- Explicit universe annotations were used in this file to improve performance https://github.com/leanprover-community/mathlib4/issues/12737
 
-
 noncomputable section
 
 universe u
@@ -87,7 +86,7 @@ theorem toΓSpec_preimage_basicOpen_eq (r : Γ.obj (op X)) :
 /-- `toΓSpecFun` is continuous. -/
 theorem toΓSpec_continuous : Continuous X.toΓSpecFun := by
   rw [isTopologicalBasis_basic_opens.continuous_iff]
-  rintro _ ⟨r, rfl⟩
+  rintro - ⟨r, rfl⟩
   rw [X.toΓSpec_preimage_basicOpen_eq r]
   exact (X.toRingedSpace.basicOpen r).is_open'
 
@@ -336,7 +335,6 @@ def locallyRingedSpaceAdjunction : Γ.rightOp ⊣ Spec.toLocallyRingedSpace.{u} 
     simp only [Functor.id_obj, NatIso.op_inv, NatTrans.op_app, SpecΓIdentity_inv_app]
     exact right_triangle R.unop
 
-
 set_option backward.isDefEq.respectTransparency.types false in
 lemma toSpecΓ_unop (R : CommRingCatᵒᵖ) :
     AlgebraicGeometry.toSpecΓ (Opposite.unop R) = CommRingCat.ofHom (algebraMap _ _) := rfl
@@ -358,9 +356,13 @@ lemma locallyRingedSpaceAdjunction_counit_app' (R : Type u) [CommRing R] :
       (CommRingCat.ofHom (algebraMap _ _)).op := rfl
 
 set_option backward.isDefEq.respectTransparency.types false in
-lemma unop_locallyRingedSpaceAdjunction_counit_app' (R : Type u) [CommRing R] :
+lemma unop_locallyRingedSpaceAdjunction_counit_app (R : Type u) [CommRing R] :
     (locallyRingedSpaceAdjunction.counit.app (op ↧R)).unop =
       (CommRingCat.ofHom (algebraMap _ _)) := rfl
+
+@[deprecated (since := "2026-11-23")]
+alias unop_locallyRingedSpaceAdjunction_counit_app' :=
+  AlgebraicGeometry.ΓSpec.unop_locallyRingedSpaceAdjunction_counit_app
 
 lemma locallyRingedSpaceAdjunction_homEquiv_apply
     {X : LocallyRingedSpace} {R : CommRingCatᵒᵖ}
@@ -384,7 +386,7 @@ lemma toOpen_comp_locallyRingedSpaceAdjunction_homEquiv_app
   dsimp
   rw [← StructureSheaf.algebraMap_self_map _ U _ (homOfLE le_top).op, Category.assoc,
     NatTrans.naturality _ (homOfLE (le_top (a := U.unop))).op,
-    ← unop_locallyRingedSpaceAdjunction_counit_app']
+    ← unop_locallyRingedSpaceAdjunction_counit_app]
   simp_rw [← Γ_map_op]
   rw [← Γ.rightOp_map_unop, ← Category.assoc, ← unop_comp]
   erw [← Adjunction.homEquiv_counit, Equiv.symm_apply_apply]
