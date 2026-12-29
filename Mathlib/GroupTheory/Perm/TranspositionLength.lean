@@ -6,6 +6,7 @@ Authors: Zhide Duan
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
+
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
@@ -202,8 +203,8 @@ private lemma exists_isSwap_prod [Fintype α] [DecidableEq α] (π : Perm α) :
   rw [cycleCount_swap_apply_mul hx] at hl
   rw [List.length_cons]
   omega
-termination_by π.support.card
-decreasing_by exact card_support_swap_mul hx
+termination_by π.supportFinset.card
+decreasing_by exact card_supportFinset_swap_mul hx
 
 /-- **Cayley's formula**: the minimum number of transpositions whose product equals `π` is
 `Fintype.card α - π.cycleCount`. -/
