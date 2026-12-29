@@ -132,12 +132,8 @@ lemma ext_from (i j : ℤ) (hij : i + 1 = j) {A : C} {f g : (mappingCocone φ).X
 
 lemma ext_from_iff (i j : ℤ) (hij : i + 1 = j) {A : C} (f g : (mappingCocone φ).X j ⟶ A) :
     f = g ↔ (inl φ).v j j (add_zero j) ≫ f = (inl φ).v j j (add_zero j) ≫ g ∧
-      (inr φ).val.v i j hij ≫ f = (inr φ).val.v i j hij ≫ g := by
-  constructor
-  · rintro rfl
-    tauto
-  · rintro ⟨h₁, h₂⟩
-    exact ext_from φ i j hij h₁ h₂
+      (inr φ).val.v i j hij ≫ f = (inr φ).val.v i j hij ≫ g :=
+  ⟨by rintro rfl; tauto, fun ⟨h₁, h₂⟩ ↦ ext_from φ i j hij h₁ h₂⟩
 
 @[reassoc]
 lemma inl_v_d (i j : ℤ) (hij : i + 1 = j) :
