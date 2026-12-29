@@ -21,22 +21,26 @@ open ValuativeRel
 
 namespace Valuation
 
+instance {R : Type*} [Ring R] [ValuativeRel R] : IsIntegerSMul (valuation R).integer R where
+  smul_vle o x := (valuation R).vle_iff_le.mpr ((valuation R).integer_smul_le o x)
+
 variable {R O Γ₀ : Type*} [CommRing R] [ValuativeRel R] [CommRing O] [Algebra O R]
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation R Γ₀}
 
+theorem isIntegers_valuation_iff [v.Compatible] :
+    (valuation R).IsIntegers O ↔ v.IsIntegers O := by
+  have h (x : R) : valuation R x ≤ 1 ↔ v x ≤ 1 :=
+    (valuation R).vle_one_iff.symm.trans v.vle_one_iff
+  constructor <;> rintro ⟨hinj, hle, hex⟩
+  · exact ⟨hinj, fun x ↦ (h _).mp (hle x), fun x hx ↦ hex ((h x).mpr hx)⟩
+  · exact ⟨hinj, fun x ↦ (h _).mpr (hle x), fun x hx ↦ hex ((h x).mp hx)⟩
+
 theorem IsIntegers.of_compatible [v.Compatible] (hO : v.IsIntegers O) :
-    (valuation R).IsIntegers O where
-  hom_inj := hO.hom_inj
-  map_le_one x := (valuation R).vle_one_iff.mp <| v.vle_one_iff.mpr <| hO.map_le_one x
-  exists_of_le_one _ h :=
-    hO.exists_of_le_one <| v.vle_one_iff.mp <| (valuation R).vle_one_iff.mpr h
+    (valuation R).IsIntegers O :=
+  isIntegers_valuation_iff.mpr hO
 
 theorem IsIntegers.isIntegerSMul (hO : (valuation R).IsIntegers O) :
     IsIntegerSMul O R where
   smul_vle _ _ := (valuation R).vle_iff_le.mpr hO.smul_le
-
-instance : IsIntegerSMul (valuation R).integer R where
-  smul_vle o x :=
-    (Valuation.vle_iff_le (valuation R)).mpr ((valuation R).valuation_integer_smul_le o x)
 
 end Valuation

@@ -491,7 +491,7 @@ lemma mem_ltSubmoduleOfSMulLe_iff {γ : Γ₀ˣ} {x : R} :
     x ∈ ltSubmoduleOfSMulLe v h γ ↔ v x < γ :=
   Iff.rfl
 
-lemma valuation_integer_smul_le (o : v.integer) (x : R) : v (o • x) ≤ v x := by
+lemma integer_smul_le (o : v.integer) (x : R) : v (o • x) ≤ v x := by
   simpa [Subring.smul_def] using mul_le_of_le_one_of_le o.prop le_rfl
 
 end SMul
@@ -505,33 +505,28 @@ local notation "𝓞" => v.integer
 /-- The `v.integer`-submodule of `R` of elements whose valuation is less than or equal to a
 certain value. -/
 abbrev leSubmodule (γ : Γ₀) : Submodule 𝓞 R :=
-  leSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ
+  leSubmoduleOfSMulLe v (integer_smul_le v) γ
 
 /-- The `v.integer`-submodule of `R` of elements whose valuation is less than a certain unit. -/
 abbrev ltSubmodule (γ : Γ₀ˣ) : Submodule 𝓞 R :=
-  ltSubmoduleOfSMulLe v (valuation_integer_smul_le v) γ
+  ltSubmoduleOfSMulLe v (integer_smul_le v) γ
 
-@[deprecated leSubmoduleOfSMulLe_monotone +typeChanged (since := "2026-12-22")]
 lemma leSubmodule_monotone : Monotone (leSubmodule v) :=
   leAddSubgroup_monotone v
 
-@[deprecated ltSubmoduleOfSMulLe_monotone +typeChanged (since := "2026-12-22")]
 lemma ltSubmodule_monotone : Monotone (ltSubmodule v) :=
   ltAddSubgroup_monotone v
 
-@[deprecated ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe +typeChanged (since := "2026-12-22")]
 lemma ltSubmodule_le_leSubmodule (γ : Γ₀ˣ) :
     ltSubmodule v γ ≤ leSubmodule v (γ : Γ₀) :=
   ltAddSubgroup_le_leAddSubgroup v γ
 
 variable {v} in
-@[deprecated mem_leSubmoduleOfSMulLe_iff +typeChanged (since := "2026-12-22")]
 lemma mem_leSubmodule_iff {γ : Γ₀} {x : R} :
     x ∈ leSubmodule v γ ↔ v x ≤ γ :=
   Iff.rfl
 
 variable {v} in
-@[deprecated mem_ltSubmoduleOfSMulLe_iff +typeChanged (since := "2026-12-22")]
 lemma mem_ltSubmodule_iff {γ : Γ₀ˣ} {x : R} :
     x ∈ ltSubmodule v γ ↔ v x < γ :=
   Iff.rfl
@@ -553,11 +548,11 @@ lemma leSubmodule_v_le_of_mem {K : Type*} [Field K] (v : Valuation K Γ₀)
 lemma ltSubmodule_v_le_of_mem {K : Type*} [Field K] {v : Valuation K Γ₀}
     {S : Submodule v.integer K} {x : K} (hx : x ∈ S) (hxv : v x ≠ 0) :
     ltSubmodule v (Units.mk0 _ hxv) ≤ S :=
-  (leSubmodule_v_le_of_mem v hx).trans' (ltSubmoduleOfSMulLe_le_leSubmoduleOfSMulLe _ _ _)
+  (leSubmodule_v_le_of_mem v hx).trans' (ltSubmodule_le_leSubmodule _ _)
 
 lemma comap_integer_smul_le (o x : 𝓞) :
     v.comap v.integer.subtype (o • x) ≤ v.comap v.integer.subtype x :=
-  v.valuation_integer_smul_le o x
+  v.integer_smul_le o x
 
 /-- The ideal of elements of the valuation subring whose valuation is less than or equal to a
 certain value. -/
@@ -602,7 +597,7 @@ lemma leIdeal_map_algebraMap_eq_leSubmodule_min {K : Type*} [Field K] (v : Valua
     (γ : Γ₀) :
     Submodule.map (Algebra.linearMap _ _) (leIdeal v γ) = leSubmodule v (min 1 γ) := by
   ext x
-  simp only [Submodule.mem_map, Algebra.linearMap_apply, mem_leSubmoduleOfSMulLe_iff]
+  simp only [Submodule.mem_map, mem_leIdeal_iff, Algebra.linearMap_apply, mem_leSubmodule_iff]
   constructor
   · rintro ⟨y, hy, rfl⟩
     rcases min_cases 1 γ with ⟨h, -⟩ | ⟨h, -⟩

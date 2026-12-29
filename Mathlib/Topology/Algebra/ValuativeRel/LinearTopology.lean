@@ -6,6 +6,7 @@ Authors: Wenrong Zou
 module
 
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Integers
+public import Mathlib.Topology.Algebra.LinearTopology
 public import Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology
 
 /-!
@@ -22,7 +23,7 @@ any ring `O` acting on `R` without increasing the valuation.
   sense of `Valuation.IsIntegers`, then the topology on `R` is `O`-linear.
 -/
 
-@[expose] public section
+public section
 
 open ValuativeRel
 
@@ -40,6 +41,10 @@ theorem of_valuation_smul_le
 
 instance of_isIntegerSMul [IsIntegerSMul O R] : IsLinearTopology O R :=
   .of_valuation_smul_le valuation_smul_le
+
+instance : IsLinearTopology (valuation R).integer (valuation R).integer :=
+  Topology.IsInducing.subtypeVal.isLinearTopology
+    (⟨(valuation R).integer.subtype, fun _ _ ↦ rfl⟩ : (valuation R).integer →ₗ[_] R)
 
 end SMul
 

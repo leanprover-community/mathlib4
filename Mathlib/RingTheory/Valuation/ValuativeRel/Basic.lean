@@ -976,7 +976,6 @@ lemma smul_vle {O : Type*} [SMul O R] [IsIntegerSMul O R] (o : O) (r : R) : o �
 i.e. which acts on itself without increasing the valuation. -/
 abbrev IsIntegerRing (R : Type*) [Semiring R] [ValuativeRel R] : Prop := IsIntegerSMul R R
 
-variable (R) in
 lemma vle_one_of_isIntegerRing [IsIntegerRing R] (x : R) : x ≤ᵥ 1 := by
   simpa using smul_vle x (1 : R)
 
@@ -994,7 +993,7 @@ lemma valuation_smul_le {O : Type*} [SMul O R] [IsIntegerSMul O R] (o : O) (x : 
   (Valuation.vle_iff_le _).mp (smul_vle o x)
 
 lemma valuation_le_one [IsIntegerRing R] (x : R) : valuation R x ≤ 1 :=
-  (Valuation.vle_one_iff _).mp (vle_one_of_isIntegerRing R x)
+  (Valuation.vle_one_iff _).mp (vle_one_of_isIntegerRing x)
 
 lemma isNontrivial_iff_isNontrivial
     {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀) [v.Compatible] :
@@ -1320,7 +1319,7 @@ def mapPosSubmonoid : posSubmonoid A →* posSubmonoid B where
 instance [ValuativeRel.IsIntegerRing A] : IsIntegerSMul A B :=
   isIntegerSMul_iff_forall_smul_one_vle_one.mpr fun a ↦ by
     simpa [Algebra.smul_def] using
-      (vle_iff_vle (B := B)).mpr (vle_one_of_isIntegerRing A a)
+      (vle_iff_vle (B := B)).mpr (vle_one_of_isIntegerRing a)
 
 end Semiring
 
