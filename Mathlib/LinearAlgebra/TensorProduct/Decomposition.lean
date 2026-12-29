@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import Mathlib.LinearAlgebra.DirectSum.TensorProduct
 
+import Mathlib.Algebra.Module.Submodule.EqLocus
+
 /-! # Decomposition of tensor product
 
 In this file, we describe the properties of decomposition under tensor product. Suppose `ℳ` is a
@@ -17,7 +19,8 @@ decomposition of an `R`-module `M` indexed by a type `ι`. Given an `R`-module `
 
 `TensorProduct.gradeBy f ℳ 𝒩 m` is the span of the pure tensors of degree `m`, where
 `f : ι → κ → μ` combines the degrees of the two factors; `TensorProduct.grade` is the case
-`f = (· + ·)`.
+`f = (· + ·)`. If `ℳ` and `𝒩` are decompositions of `M` and `N`, then `TensorProduct.gradeBy f ℳ 𝒩`
+is a decomposition of `M ⊗[R] N`.
 -/
 
 public section
@@ -155,6 +158,8 @@ end DirectSum
 
 namespace TensorProduct
 
+open DirectSum
+
 variable {ι κ μ R M N : Type*} [CommSemiring R]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N]
 
@@ -180,6 +185,63 @@ theorem gradeBy_le {S : Submodule R (M ⊗[R] N)} :
     gradeBy f ℳ 𝒩 m ≤ S ↔ ∀ p q, f p q = m → ∀ x ∈ ℳ p, ∀ y ∈ 𝒩 q, x ⊗ₜ[R] y ∈ S := by
   simp [gradeBy, Submodule.map₂_le]
 
+variable {P : Type*} [AddCommMonoid P] [Module R P] {g g' : M ⊗[R] N →ₗ[R] P}
+
+/-- A linear map sends the degree-`m` component `gradeBy f ℳ 𝒩 m` into a submodule `S` iff it
+sends every pure tensor of degree `m` into `S`. -/
+theorem mapsTo_gradeBy_iff {S : Submodule R P} :
+    Set.MapsTo g (gradeBy f ℳ 𝒩 m) S ↔
+      ∀ p q, f p q = m → ∀ x ∈ ℳ p, ∀ y ∈ 𝒩 q, g (x ⊗ₜ[R] y) ∈ S :=
+  ⟨fun H _ _ hpq _ hx _ hy ↦ H (tmul_mem_gradeBy f hx hy hpq),
+    fun h _ hz ↦ Submodule.mem_comap.1 <| (gradeBy_le f).2 h hz⟩
+
+/-- Two linear maps agree on the degree-`m` component `gradeBy f ℳ 𝒩 m` iff they agree on
+every pure tensor of degree `m`. -/
+theorem eqOn_gradeBy_iff :
+    Set.EqOn g g' (gradeBy f ℳ 𝒩 m) ↔
+      ∀ p q, f p q = m → ∀ x ∈ ℳ p, ∀ y ∈ 𝒩 q, g (x ⊗ₜ[R] y) = g' (x ⊗ₜ[R] y) :=
+  LinearMap.le_eqLocus.symm.trans (gradeBy_le f)
+
+variable [DecidableEq ι] [DecidableEq κ]
+
+/-- The pieces `ℳ p ⊗ 𝒩 q` form an internal direct sum of `M ⊗[R] N`. -/
+theorem _root_.DirectSum.IsInternal.map₂_mk (hm : IsInternal ℳ) (hn : IsInternal 𝒩) :
+    IsInternal fun pq : ι × κ ↦ Submodule.map₂ (mk R M N) (ℳ pq.1) (𝒩 pq.2) := by
+  have := hm.chooseDecomposition
+  have := hn.chooseDecomposition
+  convert (isInternal_range_lof R (P := fun pq : ι × κ ↦ ℳ pq.1 ⊗[R] 𝒩 pq.2)).submodule_map
+    (congr (decomposeLinearEquiv ℳ) (decomposeLinearEquiv 𝒩) ≪≫ₗ
+      TensorProduct.directSum R R (ℳ ·) (𝒩 ·)).symm using 1
+  funext ⟨p, q⟩
+  rw [← range_mapIncl, ← LinearMap.range_comp]
+  congr 1
+  ext x y
+  simp
+
+variable [DecidableEq μ]
+
+/-- `M ⊗[R] N` is the internal direct sum of the graded pieces. -/
+theorem _root_.DirectSum.IsInternal.gradeBy (hm : IsInternal ℳ) (hn : IsInternal 𝒩)
+    (f : ι → κ → μ) : IsInternal (gradeBy f ℳ 𝒩) := by
+  convert (hm.map₂_mk hn).submodule_iSup_fiberwise fun pq ↦ f pq.1 pq.2 using 1
+  funext m
+  simp only [TensorProduct.gradeBy, iSup_prod]
+
+variable [Decomposition ℳ] [Decomposition 𝒩]
+
+variable (ℳ 𝒩) in
+theorem gradeBy.isInternal : IsInternal (gradeBy f ℳ 𝒩) :=
+  (Decomposition.isInternal ℳ).gradeBy (Decomposition.isInternal 𝒩) f
+
+/-- The decomposition of a tensor product induced by decompositions of the two factors. -/
+noncomputable instance gradeBy.decomposition : Decomposition (gradeBy f ℳ 𝒩) :=
+  (gradeBy.isInternal f ℳ 𝒩).chooseDecomposition
+
+theorem gradeBy.decompose_tmul (hx : x ∈ ℳ p) (hy : y ∈ 𝒩 q) :
+    decompose (gradeBy f ℳ 𝒩) (x ⊗ₜ[R] y) =
+      .of _ (f p q) ⟨x ⊗ₜ[R] y, tmul_mem_gradeBy f hx hy rfl⟩ :=
+  decompose_of_mem _ (tmul_mem_gradeBy f hx hy rfl)
+
 end GradeBy
 
 /-- The submodule of `M ⊗[R] N` corresponding to each total degree. -/
@@ -198,6 +260,15 @@ theorem tmul_mem_grade (hx : x ∈ ℳ p) (hy : y ∈ 𝒩 q) (h : p + q = n) :
 theorem grade_le {S : Submodule R (M ⊗[R] N)} :
     grade ℳ 𝒩 n ≤ S ↔ ∀ p q, p + q = n → ∀ x ∈ ℳ p, ∀ y ∈ 𝒩 q, x ⊗ₜ[R] y ∈ S :=
   gradeBy_le _
+
+variable [DecidableEq ι] [Decomposition ℳ] [Decomposition 𝒩]
+
+theorem grade.decompose_tmul (hx : x ∈ ℳ p) (hy : y ∈ 𝒩 q) :
+    decompose (grade ℳ 𝒩) (x ⊗ₜ[R] y) = .of _ (p + q) ⟨x ⊗ₜ[R] y, tmul_mem_grade hx hy rfl⟩ :=
+  decompose_of_mem _ (tmul_mem_grade hx hy rfl)
+
+variable (ℳ 𝒩) in
+theorem grade.isInternal : IsInternal (grade ℳ 𝒩) := Decomposition.isInternal _
 
 end Grade
 
