@@ -104,15 +104,16 @@ section singlePass
 
 initialize registerTraceClass `Meta.grewrite
 
-/-- The congruence loop keeps track of its progress as follows.
-- Each rewrite starts off as `.noMatch`.
-- When a rewrite has first successfully been applied (with `applyGRewriteLemma`),
+/--
+The congruence loop keeps track of its progress as follows.
+* Each rewrite starts off as `.noMatch`.
+* When a rewrite has first successfully been applied (with `applyGRewriteLemma`),
   this switches to `.matched lctx linsts maxFVar`,
   consisting of the current local context and local instances,
   and the last `gcongr` lemma variable that the rewrite depends on.
   This variable is used to determine in what local context it is valid to do more rewrites:
   if this variable is out of scope, then we can't do more rewrites.
-- When another rewrite is successfully applied in a different local context,
+* When another rewrite is successfully applied in a different local context,
   the `lctx` and `linsts` fields are set to the intersection of the different local contexts.
 -/
 inductive Progress where
