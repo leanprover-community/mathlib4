@@ -32,7 +32,7 @@ with dominant rational maps, i.e. if there exists a birational map between them.
 requires irreducibility, since composition of rational maps needs it (see RationalMap.comp).
 Here, we instead define two schemes to be birational if there exists a partial isomorphism, which
 doesn't need irreducibility. The fact that these are equivalent is Stacks lemma 0BAA, see
-`PartialIso.toBirationalMap` and `BirationalMap.birational` in BirationalMap.lean.
+`birational_iff_nonempty_birationalMap` in BirationalMap.lean.
 
 -/
 
