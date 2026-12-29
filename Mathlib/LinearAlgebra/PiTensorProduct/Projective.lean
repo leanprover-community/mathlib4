@@ -66,7 +66,7 @@ instance instProjective : Projective R (⨂[R] i, P i) := by
   induction n generalizing ι with
   | zero =>
     have : IsEmpty ι := Finite.card_eq_zero_iff.mp hι
-    exact Projective.of_equiv' (isEmptyEquiv ι).symm
+    exact .of_equiv' (isEmptyEquiv ι).symm
   | succ n hn =>
     classical
     have : Nonempty ι := (Nat.card_pos_iff.mp (by omega)).left
@@ -76,7 +76,7 @@ instance instProjective : Projective R (⨂[R] i, P i) := by
       rw [← Fintype.card_eq_nat_card, Fintype.card_compl_set, Fintype.card_eq_nat_card, hι,
         Fintype.card_unique, add_tsub_cancel_right]
     have : Projective R (⨂[R] i : ({i₀}ᶜ : Set ι), P i) := hn hi₀
-    exact Projective.of_equiv' (equivPiTensorComplSingletonTensor R P i₀).symm
+    exact .of_equiv' (equivPiTensorComplSingletonTensor R P i₀).symm
 
 /-- A helper for `piTensorHomEquiv` which constructs the underlying equivalence recursively
 assuming an index type of `Fin n`. -/
