@@ -6,7 +6,7 @@ Authors: Johan Commelin, Kenny Lau, Ralf Stephan
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Tactic.MoveAdd
@@ -513,7 +513,7 @@ theorem X_pow_dvd_iff {n : ℕ} {φ : R⟦X⟧} :
   convert! @MvPowerSeries.X_pow_dvd_iff Unit R _ () n φ
   constructor <;> intro h m hm
   · rw [Finsupp.unique_single m]
-    convert! h _ hm
+    exact h _ hm
   · apply h
     simpa only [Finsupp.single_eq_same] using hm
 
@@ -523,6 +523,11 @@ theorem X_dvd_iff {φ : R⟦X⟧} : (X : R⟦X⟧) ∣ φ ↔ constantCoeff φ =
   · exact h 0 zero_lt_one
   · intro m hm
     rwa [Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ hm)]
+
+lemma ker_constantCoeff {R : Type*} [CommSemiring R] :
+    RingHom.ker (constantCoeff (R := R)) = Ideal.span {X} := by
+  ext
+  simp [Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
 
 end Semiring
 

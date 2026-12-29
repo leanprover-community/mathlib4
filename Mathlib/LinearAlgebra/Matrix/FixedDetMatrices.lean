@@ -153,7 +153,7 @@ private lemma A_a_ne_zero {A : Δ m} (ha : A.val 1 0 = 0) (hm : m ≠ 0) : A.val
   left_ne_zero_of_mul (A_c_eq_zero ha ▸ hm)
 
 /-- An auxiliary result bounding the size of the entries of the representatives in `reps` -/
-lemma reps_entries_le_m' {A : Δ m} (h : A ∈ reps m) (i j : Fin 2) :
+lemma reps_entries_le_m {A : Δ m} (h : A ∈ reps m) (i j : Fin 2) :
     A.val i j ∈ Finset.Icc (-|m|) |m| := by
   suffices |A.val i j| ≤ |m| from Finset.mem_Icc.mpr <| abs_le.mp this
   obtain ⟨h10, h00, h01, h11⟩ := h
@@ -164,6 +164,8 @@ lemma reps_entries_le_m' {A : Δ m} (h : A ∈ reps m) (i j : Fin 2) :
   · simpa only [← abs_mul, A_c_eq_zero h10] using! h11.le.trans (le_mul_of_one_le_left h1.le h2)
   · simp_all
   · simpa only [← abs_mul, A_c_eq_zero h10] using! (le_mul_iff_one_le_left h1).mpr h2
+
+@[deprecated (since := "2026-11-23")] alias reps_entries_le_m' := FixedDetMatrices.reps_entries_le_m
 
 @[simp]
 lemma reps_zero_empty : reps 0 = ∅ := by
@@ -177,7 +179,7 @@ noncomputable instance repsFintype (k : ℤ) : Fintype (reps k) := by
   let H := Finset.Icc (-|k|) |k|
   let H4 := Fin 2 → Fin 2 → H
   apply Fintype.ofInjective (β := H4)
-    (f := fun M i j ↦ ⟨M.val.val i j, reps_entries_le_m' M.property i j⟩)
+    (f := fun M i j ↦ ⟨M.val.val i j, reps_entries_le_m M.property i j⟩)
   intro M N h
   ext i j
   simpa only [Subtype.mk.injEq] using congrFun₂ h i j
@@ -234,7 +236,7 @@ private lemma prop_red_T_pow (hS : ∀ B, C B → C (S • B)) (hT : ∀ B, C B 
      ∀ B (n : ℤ), C (T ^ n • B) ↔ C B := by
   intro B n
   induction n with
-  | zero => simp only [zpow_zero, one_smul]
+  | zero => simp
   | succ n hn =>
     simpa only [add_comm (n : ℤ), zpow_add _ 1, ← smul_eq_mul, zpow_one, smul_assoc,
       prop_red_T hS hT]
@@ -254,7 +256,7 @@ theorem induction_on {C : Δ m → Prop} {A : Δ m} (hm : m ≠ 0)
   · intro A h
     by_cases h1 : 0 < A.val 0 0
     · simp only [reduce_of_pos h h1, prop_red_T_pow hS hT, imp_self]
-    · simp only [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS, imp_self]
+    · simp [reduce_of_not_pos h h1, prop_red_T_pow hS hT, prop_red_S hS]
   intro A hc ih hA
   rw [← reduce_reduceStep hc] at hA
   simpa only [reduceStep, prop_red_S hS, prop_red_T_pow hS hT] using ih hA
@@ -284,7 +286,7 @@ lemma SpecialLinearGroup.SL2Z_generators : closure {S, T} = ⊤ := by
     rw [reps_one_id A a1 a4 a6]
     exact one_mem _
   | hS B hb =>
-    exact mul_mem (subset_closure (Set.mem_insert S {T})) hb
+    exact mul_mem (subset_closure (Set.mem_insert_self S {T})) hb
   | hT B hb =>
     exact mul_mem (subset_closure (Set.mem_insert_of_mem S rfl)) hb
 

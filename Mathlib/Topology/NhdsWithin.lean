@@ -136,12 +136,15 @@ alias nhdsWithin_eq_iff_eventuallyEq := nhdsWithin_eq_iff_eventuallyEqSet
 theorem nhdsWithin_le_iff {s t : Set X} {x : X} : 𝓝[s] x ≤ 𝓝[t] x ↔ t ∈ 𝓝[s] x :=
   eventuallySubset_iff_inf_principal_le.symm.trans eventuallySubset_iff_mem_inf_principal
 
-theorem preimage_nhdsWithin_coinduced' {g : X → β} {s : Set β} {t : Set X} {a : X} (h : a ∈ t)
+theorem preimage_nhdsWithin_coinduced {g : X → β} {s : Set β} {t : Set X} {a : X} (h : a ∈ t)
     (hs : s ∈ @nhds β (.coinduced (fun x : t => g x) inferInstance) (g a)) :
     g ⁻¹' s ∈ 𝓝[t] a := by
   lift a to t using h
   replace hs : (fun x : t => g x) ⁻¹' s ∈ 𝓝 a := preimage_nhds_coinduced hs
   rwa [← map_nhds_subtypeVal, mem_map]
+
+@[deprecated (since := "2026-11-23")]
+alias preimage_nhdsWithin_coinduced' := preimage_nhdsWithin_coinduced
 
 theorem mem_nhdsWithin_of_mem_nhds {s t : Set X} {a : X} (h : s ∈ 𝓝 a) : s ∈ 𝓝[t] a :=
   mem_inf_of_left h
@@ -210,7 +213,7 @@ theorem preimage_nhds_within_coinduced {g : X → β} {s : Set β} {t : Set X} {
     (hs : s ∈ @nhds β (.coinduced (fun x : t => g x) inferInstance) (g a)) :
     g ⁻¹' s ∈ 𝓝 a := by
   rw [← ht.nhdsWithin_eq h]
-  exact preimage_nhdsWithin_coinduced' h hs
+  exact preimage_nhdsWithin_coinduced h hs
 
 @[simp]
 theorem nhdsWithin_empty (a : X) : 𝓝[∅] a = ⊥ := by rw [nhdsWithin, principal_empty, inf_bot_eq]
@@ -294,6 +297,14 @@ theorem insert_mem_nhdsWithin_insert {a : X} {s t : Set X} (h : t ∈ 𝓝[s] a)
 theorem insert_mem_nhds_iff {a : X} {s : Set X} : insert a s ∈ 𝓝 a ↔ s ∈ 𝓝[≠] a := by
   simp only [nhdsWithin, mem_inf_principal, mem_compl_iff, mem_singleton_iff, or_iff_not_imp_left,
     insert_def]
+
+theorem Filter.Eventually.exists_ne_of_nhdsNE {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝[≠] x, p y) : ∃ y ≠ x, p y :=
+  eventually_mem_nhdsWithin.and h |>.exists
+
+theorem Filter.Eventually.exists_ne {p : X → Prop} {x : X} [(𝓝[≠] x).NeBot]
+    (h : ∀ᶠ y in 𝓝 x, p y) : ∃ y ≠ x, p y :=
+  h.filter_mono nhdsWithin_le_nhds |>.exists_ne_of_nhdsNE
 
 @[simp]
 theorem nhdsNE_sup_pure (a : X) : 𝓝[≠] a ⊔ pure a = 𝓝 a := by
@@ -619,7 +630,6 @@ lemma nhdsSetWithin_prod_le {s s' : Set X} {t t' : Set β} :
 
 lemma mem_nhdsSet_induced {α X : Type*} {t : TopologicalSpace X} (f : α → X) (s u : Set α) :
     u ∈ @nhdsSet α (t.induced f) s ↔ ∃ v ∈ 𝓝ˢ (f '' s), f ⁻¹' v ⊆ u := by
-  let := t.induced f
   simp_rw [mem_nhdsSet_iff_exists, isOpen_induced_iff]
   refine ⟨fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_, fun ⟨v, ⟨v', hv'⟩, hv⟩ ↦ ?_⟩
   · refine ⟨v', ⟨v', hv'.1, ?_, subset_rfl⟩, hv'.2.trans_subset hv.2⟩

@@ -138,7 +138,7 @@ theorem Homeomorph.paracompactSpace_iff (e : X ≃ₜ Y) : ParacompactSpace X �
 
 /--
 The product of a compact space and a paracompact space is a paracompact space. The formalization
-is based on https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/
+is based on {url}`https://dantopology.wordpress.com/2009/10/24/compact-x-paracompact-is-paracompact/`
 with some minor modifications.
 
 This version assumes that `X` in `X × Y` is compact and `Y` is paracompact, see next lemma for the
@@ -295,7 +295,7 @@ instance (priority := 100) paracompact_of_locallyCompact_sigmaCompact [WeaklyLoc
     ⟨β, c, t, hto, htc, htf⟩
   exact ⟨β, t, fun x ↦ (hto x).1.2, htc, htf, fun b ↦ ⟨i <| c b, (hto b).2⟩⟩
 
-/-- **Dieudonné's theorem**: a paracompact R₁ space is normal.
+/-- *Dieudonné's theorem*: a paracompact R₁ space is normal.
 Formalization is based on the proof
 at [ncatlab](https://ncatlab.org/nlab/show/paracompact+Hausdorff+spaces+are+normal). -/
 instance (priority := 100) NormalSpace.of_paracompactSpace_r1Space

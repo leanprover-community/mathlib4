@@ -363,13 +363,18 @@ lemma AnalyticAt.of_meromorphicOrderAt_pos {f : 𝕜 → E} {x : 𝕜}
   rw [continuousAt_iff_punctured_nhds, hf]
   exact tendsto_zero_of_meromorphicOrderAt_pos h
 
+/-- The order of the zero function is `⊤`. -/
+@[to_fun (attr := simp) meromorphicOrderAt_fun_zero]
+lemma meromorphicOrderAt_zero : meromorphicOrderAt (0 : 𝕜 → E) x = ⊤ :=
+  meromorphicOrderAt_eq_top_iff.mpr (by simp)
+
 /--
 The order of a constant function is `⊤` if the constant is zero and `0` otherwise.
 -/
 theorem meromorphicOrderAt_const (z₀ : 𝕜) (e : E) [Decidable (e = 0)] :
     meromorphicOrderAt (fun _ ↦ e) z₀ = if e = 0 then ⊤ else (0 : WithTop ℤ) := by
   split_ifs with he
-  · simp [he, meromorphicOrderAt_eq_top_iff]
+  · simp [he]
   · exact (meromorphicOrderAt_eq_int_iff (.const e z₀)).2 ⟨fun _ ↦ e, by fun_prop, by simpa⟩
 
 @[simp]
@@ -469,17 +474,11 @@ theorem meromorphicOrderAt_prod {x : 𝕜} {ι : Type*} {s : Finset ι} {f : ι 
     (hf : ∀ i ∈ s, MeromorphicAt (f i) x) :
     meromorphicOrderAt (∏ i ∈ s, f i) x = ∑ i ∈ s, meromorphicOrderAt (f i) x := by
   classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty =>
-    rw [Finset.prod_empty, Finset.sum_empty, ← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  | insert a s ha hs =>
-    rw [Finset.sum_insert ha, Finset.prod_insert ha, meromorphicOrderAt_mul
-      (hf a (Finset.mem_insert_self a s))
-      (MeromorphicAt.prod (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)))]
-    congr
-    rw [hs (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))]
+    simp [Pi.one_def, meromorphicOrderAt_const]
+  | cons a s ha hs =>
+    simp_all [meromorphicOrderAt_mul _ (.prod _)]
 
 /--
 A finprod of functions that do not vanish locally does not vanish locally.
@@ -496,73 +495,37 @@ lemma meromorphicOrderAt_finprod_ne_top {x : 𝕜} {ι : Type*} {F : ι → 𝕜
 @[to_fun meromorphicOrderAt_fun_pow]
 theorem meromorphicOrderAt_pow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℕ} :
     meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
-  induction n
-  case zero =>
-    simp only [pow_zero, CharP.cast_eq_zero, zero_mul]
-    rw [← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  case succ n hn =>
-    simp only [pow_add, pow_one, meromorphicOrderAt_mul (hf.pow n) hf, hn, Nat.cast_add,
-      Nat.cast_one]
-    cases meromorphicOrderAt f x
-    · aesop
-    · norm_cast
-      simp only [Nat.cast_add, Nat.cast_one]
-      ring
-
-/-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
-@[to_fun meromorphicOrderAt_fun_zpow]
-theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
-    meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
-  -- Trivial case: n = 0
-  by_cases hn : n = 0
-  · simp only [hn, zpow_zero, WithTop.coe_zero, zero_mul]
-    rw [← WithTop.coe_zero, meromorphicOrderAt_eq_int_iff]
-    · exact ⟨1, analyticAt_const, by simp⟩
-    · apply MeromorphicAt.const
-  -- Trivial case: f locally zero
-  by_cases h : meromorphicOrderAt f x = ⊤
-  · simp only [h, ne_eq, WithTop.coe_eq_zero, hn, not_false_eq_true, WithTop.mul_top]
-    rw [meromorphicOrderAt_eq_top_iff] at *
-    filter_upwards [h]
-    intro y hy
-    simp [hy, zero_zpow n hn]
-  -- General case
-  obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_ne_top_iff hf).1 h
-  rw [← WithTop.coe_untop₀_of_ne_top h, ← WithTop.coe_mul,
-    meromorphicOrderAt_eq_int_iff (hf.zpow n)]
-  use g ^ n, h₁g.zpow h₂g
-  constructor
-  · simp_all
-  · filter_upwards [h₃g]
-    intro y hy
-    rw [Pi.pow_apply, hy, Algebra.smul_def, Algebra.smul_def, mul_zpow, ← map_zpow₀]
-    congr 1
-    rw [mul_comm, zpow_mul]
+  simpa using meromorphicOrderAt_prod fun (i : ℕ) (_ : i ∈ Finset.range n) ↦ hf
 
 /-- The order of the inverse is the negative of the order. -/
 @[to_fun meromorphicOrderAt_fun_inv]
 theorem meromorphicOrderAt_inv {f : 𝕜 → 𝕜'} :
     meromorphicOrderAt (f⁻¹) x = -meromorphicOrderAt f x := by
   by_cases hf : MeromorphicAt f x; swap
-  · have : ¬ MeromorphicAt (f⁻¹) x := by
-      contrapose hf
-      simpa using hf.inv
-    simp [hf, this]
+  · simp [hf]
   by_cases h₂f : meromorphicOrderAt f x = ⊤
-  · rw [h₂f, ← LinearOrderedAddCommGroupWithTop.neg_top, neg_neg]
-    rw [meromorphicOrderAt_eq_top_iff] at *
-    filter_upwards [h₂f]
-    simp
+  · rw [h₂f]
+    rw [meromorphicOrderAt_eq_top_iff] at h₂f
+    simp only [WithTop.LinearOrderedAddCommGroup.neg_top]
+    rw [meromorphicOrderAt_eq_top_iff]
+    filter_upwards [h₂f] with z hz
+    simp [hz]
   lift meromorphicOrderAt f x to ℤ using h₂f with a ha
-  apply (meromorphicOrderAt_eq_int_iff hf.inv).2
+  rw [← WithTop.LinearOrderedAddCommGroup.coe_neg, meromorphicOrderAt_eq_int_iff hf.inv]
   obtain ⟨g, h₁g, h₂g, h₃g⟩ := (meromorphicOrderAt_eq_int_iff hf).1 ha.symm
-  use g⁻¹, h₁g.inv h₂g, inv_eq_zero.not.2 h₂g
-  rw [eventually_nhdsWithin_iff] at *
-  filter_upwards [h₃g]
-  intro _ h₁a h₂a
-  simp [h₁a h₂a, Algebra.smul_def, mul_comm]
+  use g⁻¹, h₁g.inv h₂g, inv_ne_zero h₂g
+  filter_upwards [h₃g] with z hz
+  simp [hz, smul_inv₀]
+
+/-- The order multiplies by `n` when taking a meromorphic function to its `n`th power. -/
+@[to_fun meromorphicOrderAt_fun_zpow]
+theorem meromorphicOrderAt_zpow {f : 𝕜 → 𝕜'} {x : 𝕜} (hf : MeromorphicAt f x) {n : ℤ} :
+    meromorphicOrderAt (f ^ n) x = n * meromorphicOrderAt f x := by
+  cases n with
+  | ofNat n => simpa using meromorphicOrderAt_pow hf (n := n)
+  | negSucc n =>
+    rw [zpow_negSucc, meromorphicOrderAt_inv, meromorphicOrderAt_pow hf]
+    simp [Int.negSucc_eq, ← neg_mul]
 
 /--
 The order of a quotient is the difference of the orders.
@@ -600,14 +563,9 @@ theorem meromorphicOrderAt_add (hf₁ : MeromorphicAt f₁ x) (hf₂ : Meromorph
     min (meromorphicOrderAt f₁ x) (meromorphicOrderAt f₂ x) ≤ meromorphicOrderAt (f₁ + f₂) x := by
   -- Handle the trivial cases where one of the orders equals ⊤
   by_cases h₂f₁ : meromorphicOrderAt f₁ x = ⊤
-  · rw [h₂f₁, min_top_left, meromorphicOrderAt_congr]
-    filter_upwards [meromorphicOrderAt_eq_top_iff.1 h₂f₁]
-    simp
+  · simp [h₂f₁, meromorphicOrderAt_add_of_top_left]
   by_cases h₂f₂ : meromorphicOrderAt f₂ x = ⊤
-  · simp only [h₂f₂, le_top, inf_of_le_left]
-    rw [meromorphicOrderAt_congr]
-    filter_upwards [meromorphicOrderAt_eq_top_iff.1 h₂f₂]
-    simp
+  · simp [h₂f₂, meromorphicOrderAt_add_of_top_right]
   -- General case
   lift meromorphicOrderAt f₁ x to ℤ using h₂f₁ with n₁ hn₁
   lift meromorphicOrderAt f₂ x to ℤ using h₂f₂ with n₂ hn₂
@@ -678,6 +636,36 @@ theorem meromorphicOrderAt_add_of_ne
   rcases lt_or_lt_iff_ne.mpr h with h | h
   · simpa [h.le] using meromorphicOrderAt_add_eq_left_of_lt hf₂ h
   · simpa [h.le] using meromorphicOrderAt_add_eq_right_of_lt hf₁ h
+
+/--
+The order of a finite sum is at least the minimum of the orders of the summands: if every summand
+has order at least `n`, so does the sum. Finite-sum version of `meromorphicOrderAt_add`.
+-/
+theorem le_meromorphicOrderAt_sum {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → E} {n : WithTop ℤ}
+    (hf : ∀ i ∈ s, MeromorphicAt (f i) x) (hn : ∀ i ∈ s, n ≤ meromorphicOrderAt (f i) x) :
+    n ≤ meromorphicOrderAt (∑ i ∈ s, f i) x := by
+  classical
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.forall_mem_insert] at hf hn
+    grw [Finset.sum_insert ha, ← meromorphicOrderAt_add hf.left (.sum hf.right),
+      ← hn.left, ← (ih hf.right hn.right), min_self]
+
+/--
+At most one value is attained at any given point: if `f - a` has positive order at `x`, then `f - b`
+has order zero there, for every `b ≠ a`.
+-/
+theorem meromorphicOrderAt_sub_const_eq_zero_of_ne {a b : E} (hab : b ≠ a)
+    (h : 0 < meromorphicOrderAt (f · - a) x) :
+    meromorphicOrderAt (f · - b) x = 0 := by
+  classical
+  have hconst : meromorphicOrderAt (fun _ : 𝕜 ↦ a - b) x = 0 := by
+    simp [meromorphicOrderAt_const, sub_ne_zero.mpr hab.symm]
+  have hsplit : (f · - b) = (fun _ : 𝕜 ↦ a - b) + (f · - a) := by
+    ext z; simp
+  rw [hsplit, meromorphicOrderAt_add_eq_left_of_lt
+    (meromorphicAt_of_meromorphicOrderAt_ne_zero h.ne') (by rwa [hconst]), hconst]
 
 section IsTheta
 
@@ -1034,6 +1022,48 @@ lemma meromorphicOrderAt_deriv [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} {n 
     (hn : (↑(n + 1) : 𝕜) ≠ 0) (hf : meromorphicOrderAt f x = ↑(n + 1)) :
     meromorphicOrderAt (deriv f) x = ↑n := by
   simpa using meromorphicOrderAt_deriv_eq_sub_one hn hf
+
+/-- Derivatives of locally vanishing functions vanish locally: if `f` has infinite meromorphic order
+at `x`, then so does `deriv f`. -/
+theorem meromorphicOrderAt_deriv_eq_top (h : meromorphicOrderAt f x = ⊤) :
+    meromorphicOrderAt (deriv f) x = ⊤ := by
+  rw [meromorphicOrderAt_eq_top_iff] at h ⊢
+  filter_upwards [(show f =ᶠ[𝓝[≠] x] 0 from h).nhdsNE_deriv] with z hz using by simpa using hz
+
+/--
+Differentiation lowers the meromorphic order by one, at every point where the order is nonzero.
+This includes points of infinite order, where both sides equal `⊤`. See
+`meromorphicOrderAt_deriv_eq_sub_one` for a version that also holds in positive characteristic, and
+`meromorphicOrderAt_deriv_nonneg` for points of order zero.
+-/
+theorem meromorphicOrderAt_deriv_add_one [CompleteSpace E] [CharZero 𝕜]
+    (h : meromorphicOrderAt f x ≠ 0) :
+    meromorphicOrderAt (deriv f) x + 1 = meromorphicOrderAt f x := by
+  cases hn : meromorphicOrderAt f x with
+  | top => simp [meromorphicOrderAt_deriv_eq_top hn]
+  | coe n =>
+    rw [meromorphicOrderAt_deriv_eq_sub_one (mod_cast by simpa [hn] using h) hn]
+    exact mod_cast sub_add_cancel n 1
+
+/-- Where a meromorphic function has nonnegative order, so does its derivative. -/
+theorem meromorphicOrderAt_deriv_nonneg (hf : MeromorphicAt f x)
+    (h : 0 ≤ meromorphicOrderAt f x) :
+    0 ≤ meromorphicOrderAt (deriv f) x := by
+  obtain ⟨g, hg, hfg⟩ := hf.meromorphicOrderAt_nonneg_iff.1 h
+  rw [meromorphicOrderAt_congr hfg.nhdsNE_deriv]
+  by_contra! hneg
+  -- A pole of `deriv g` would make `deriv g` unbounded near `x`.
+  have h₁ := tendsto_cobounded_of_meromorphicOrderAt_neg hneg
+  -- But `g` is strictly differentiable at `x`, hence Lipschitz near `x`, so `deriv g` is bounded.
+  obtain ⟨K, s, hs, hK⟩ := hg.hasStrictFDerivAt.exists_lipschitzOnWith
+  have h₂ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ Metric.closedBall (0 : E) K := by
+    filter_upwards [eventually_nhdsWithin_of_eventually_nhds (eventually_mem_nhds_iff.2 hs)]
+      with z hz
+    simpa using norm_deriv_le_of_lipschitzOn hz hK
+  have h₃ : ∀ᶠ z in 𝓝[≠] x, deriv g z ∈ (Metric.closedBall (0 : E) K)ᶜ :=
+    h₁.eventually (Bornology.isBounded_def.1 Metric.isBounded_closedBall)
+  exact (h₂.and h₃).exists.elim fun z hz ↦ hz.2 hz.1
+
 variable [CompleteSpace 𝕜] {f : 𝕜 → 𝕜}
 
 /--
