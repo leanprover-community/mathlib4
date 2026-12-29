@@ -17,7 +17,7 @@ written as `ContinuousLinearMap.toSpanSingleton ℂ ∘ f`.
 -/
 
 
-@[expose] public noncomputable section
+public noncomputable section
 
 open AffineMap MeasureTheory
 open scoped unitInterval Convex
@@ -34,12 +34,20 @@ def ContourIntegrable (f : ℂ → E) (γ : Path a b) :=
 /-- The *contour integral* of a function `f : ℂ → E` along a path `γ`,
 defined as the curve integral of $f(z)\,dz$ along `γ`.
 
-Equivalently, this is given by the integral of `γ'(t)•f(t)` along `[0, 1]`. -/
+Equivalently, this is given by the integral of `γ'(t)•f(γ(t))` along `[0, 1]`. -/
 def contourIntegral (f : ℂ → E) (γ : Path a b) : E :=
   ∫ᶜ x in γ, .toSpanSingleton ℂ (f x)
 
 @[inherit_doc contourIntegral]
 notation3 "∫ᶜᵗ "(...)" in " γ ", "r:67:(scoped f => contourIntegral f γ) => r
+
+theorem contourIntegrable_iff_curveIntegrable {f : ℂ → E} {γ : Path a b} :
+    ContourIntegrable f γ ↔ CurveIntegrable (.toSpanSingleton ℂ ∘ f) γ := by
+  rfl
+
+theorem contourIntegral_eq_curveIntegral (f : ℂ → E) (γ : Path a b) :
+    ∫ᶜᵗ x in γ, f x = ∫ᶜ x in γ, .toSpanSingleton ℂ (f x) := by
+  rfl
 
 theorem contourIntegral_of_not_completeSpace (h : ¬CompleteSpace E)
     (f : ℂ → E) (γ : Path a b) : ∫ᶜᵗ x in γ, f x = 0 := by
@@ -79,7 +87,7 @@ theorem contourIntegrable_cast_iff (hc : c = a) (hd : d = b) :
     ContourIntegrable f (γ.cast hc hd) ↔ ContourIntegrable f γ := by
   simp [ContourIntegrable]
 
-protected alias ⟨_, ContourIntegrable.cast⟩ := curveIntegrable_cast_iff
+protected alias ⟨_, ContourIntegrable.cast⟩ := contourIntegrable_cast_iff
 
 protected theorem ContourIntegrable.symm (h : ContourIntegrable f γ) :
     ContourIntegrable f γ.symm :=
