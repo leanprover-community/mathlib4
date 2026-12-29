@@ -31,7 +31,7 @@ public section
 open AddMonoidAlgebra Polynomial
 
 /-- A polynomial over an irreducible ring `R` is irreducible if it is monic and irreducible after
-mapping into an integral domain `S` (https://math.stackexchange.com/a/4843432/235999).
+mapping into an integral domain `S` ({url}`https://math.stackexchange.com/a/4843432/235999`).
 A generalization to `Polynomial.Monic.irreducible_of_irreducible_map`. -/
 theorem Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical
     {R S : Type*} [CommRing R] [(nilradical R).IsPrime] [CommRing S] [IsDomain S]
@@ -47,7 +47,7 @@ theorem Polynomial.Monic.irreducible_of_irreducible_map_of_isPrime_nilradical
   · exact (this b a (mul_comm a b ▸ h)
       (hi.isUnit_or_isUnit (by rw [h, Polynomial.map_mul]) |>.resolve_right hb)).symm
   have hn (i : ℕ) (hi : i ≠ 0) : IsNilpotent (b.coeff i) := by
-    obtain ⟨_, _, h⟩ := Polynomial.isUnit_iff.1 hb
+    obtain ⟨_, -, h⟩ := Polynomial.isUnit_iff.1 hb
     simpa only [coeff_map, coeff_C, hi, ite_false, ← RingHom.mem_ker,
       show RingHom.ker ι = nilradical R from Ideal.mk_ker] using! congr(coeff $h.symm i)
   refine .inr <| isUnit_of_coeff_isUnit_isNilpotent (isUnit_of_mul_isUnit_right

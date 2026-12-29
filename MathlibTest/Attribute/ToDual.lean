@@ -4,6 +4,9 @@ public import Mathlib.Order.Defs.LinearOrder
 public import Mathlib.Order.Notation
 public import Mathlib.Tactic.ToAdditive
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 @[expose] public section
 
 variable {α : Type} [PartialOrder α] (a b c : α)
@@ -281,10 +284,10 @@ run_meta
   lambdaTelescope (← getConstInfo ``lt_sum_eq_of_le).value! fun _ => (logInfo m!"{·.setPPExplicit true}")
   lambdaTelescope (← getConstInfo ``lt_sum_eq_of_le').value! fun _ => (logInfo m!"{·.setPPExplicit true}")
 
-/-- `Ico a b` is the left-closed right-open interval $[a, b)$. -/
+/-- `Ico a b` is the left-closed right-open interval `[a, b)`. -/
 def Cov.Ico (a b : α) := fun x ↦ a ⩿ x ∧ x ⋖ b
 
-/-- `Ioc a b` is the left-open right-closed interval $(a, b]$. -/
+/-- `Ioc a b` is the left-open right-closed interval `(a, b]`. -/
 @[to_dual existing (reorder := a b)]
 def Cov.Ioc (a b : α) := fun x ↦ a ⋖ x ∧ x ⩿ b
 

@@ -21,10 +21,10 @@ public import Mathlib.LinearAlgebra.Multilinear.Basic
 
   This is useful because all the intermediate results are bundled:
 
-  - `MultilinearMap.dfinsuppFamily f x` is a `DFinsupp` supported by families of indices `p`.
-  - `MultilinearMap.dfinsuppFamily f` is a `MultilinearMap` operating on finitely-supported
+  * `MultilinearMap.dfinsuppFamily f x` is a `DFinsupp` supported by families of indices `p`.
+  * `MultilinearMap.dfinsuppFamily f` is a `MultilinearMap` operating on finitely-supported
     functions `x`.
-  - `MultilinearMap.dfinsuppFamilyₗ` is a `LinearMap`, linear in the family of multilinear maps `f`.
+  * `MultilinearMap.dfinsuppFamilyₗ` is a `LinearMap`, linear in the family of multilinear maps `f`.
 
 * `freeDFinsuppEquiv` is an equivalence of multilinear maps over free modules with finitely
   supported maps.

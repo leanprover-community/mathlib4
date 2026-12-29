@@ -15,9 +15,6 @@ public import Mathlib.Tactic.Monotonicity.Attr
 import Mathlib.Data.Set.Function
 import Mathlib.Order.MinMax
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lemmas on the monotone multiplication typeclasses
 
@@ -1319,7 +1316,7 @@ section PosMulMono
 variable [PosMulMono G₀]
 
 @[simp] lemma inv_neg_iff : a⁻¹ < 0 ↔ a < 0 := by
-  have := PosMulMono.toPosMulReflectLT (α := G₀); simp only [← not_le, inv_nonneg]
+  have := PosMulMono.toPosMulReflectLT (α := G₀); simp [← not_le]
 
 @[deprecated (since := "2026-11-22")] alias inv_neg'' := inv_neg_iff
 

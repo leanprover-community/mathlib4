@@ -10,7 +10,7 @@ public import Mathlib.FieldTheory.Extension
 /-!
 # Conjugate roots
 
-Given two elements `x` and `y` of some `K`-algebra, these two elements are *conjugate roots*
+Given two elements `x` and `y` of some `K`-algebra, these two elements are _conjugate roots_
 over `K` if they have the same minimal polynomial over `K`.
 
 ## Main definitions

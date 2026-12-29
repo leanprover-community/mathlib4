@@ -20,21 +20,21 @@ In this file we define `Gδ` sets and prove their basic properties.
 
 * `IsGδ`: a set `s` is a `Gδ` set if it can be represented as an intersection
   of countably many open sets;
-* `residual`: the σ-filter of residual sets. A set `s` is called *residual* if it includes a
+* `residual`: the σ-filter of residual sets. A set `s` is called _residual_ if it includes a
   countable intersection of dense open sets.
 
-* `IsNowhereDense`: a set is called *nowhere dense* iff its closure has empty interior
-* `IsMeagre`: a set `s` is called *meagre* iff its complement is residual
+* `IsNowhereDense`: a set is called _nowhere dense_ iff its closure has empty interior
+* `IsMeagre`: a set `s` is called _meagre_ iff its complement is residual
 
 ## Main results
 
 We prove that finite or countable intersections of Gδ sets are Gδ sets.
 
-- `isClosed_isNowhereDense_iff_compl`: a closed set is nowhere dense iff
+* `isClosed_isNowhereDense_iff_compl`: a closed set is nowhere dense iff
   its complement is open and dense
-- `isMeagre_iff_countable_union_isNowhereDense`: a set is meagre iff it is contained in a countable
+* `isMeagre_iff_countable_union_isNowhereDense`: a set is meagre iff it is contained in a countable
   union of nowhere dense sets
-- subsets of meagre sets are meagre; countable unions of meagre sets are meagre
+* subsets of meagre sets are meagre; countable unions of meagre sets are meagre
 
 See `Mathlib/Topology/GDelta/MetrizableSpace.lean` for the proof that
 continuity set of a function from a topological space to a metrizable space is a Gδ set.
@@ -189,7 +189,7 @@ section IsMeagre
 open Function TopologicalSpace Set
 variable [TopologicalSpace X]
 
-/-- A set is called **nowhere dense** iff its closure has empty interior. -/
+/-- A set is called *nowhere dense* iff its closure has empty interior. -/
 @[wikidata Q1991405]
 def IsNowhereDense (s : Set X) := interior (closure s) = ∅
 
@@ -278,7 +278,7 @@ lemma IsNowhereDense.image_val {Y : Set X} {s : Set Y}
     (hs : IsNowhereDense s) : IsNowhereDense (s : Set X) :=
   Topology.IsInducing.subtypeVal.isNowhereDense_image hs
 
-/-- A set is called **meagre** iff its complement is a residual (or comeagre) set. -/
+/-- A set is called *meagre* iff its complement is a residual (or comeagre) set. -/
 @[wikidata Q1747745]
 def IsMeagre (s : Set X) := sᶜ ∈ residual X
 
@@ -334,7 +334,7 @@ theorem isMeagre_iff_eq_countable_union_isNowhereDense {s : Set X} :
     IsMeagre s ↔ ∃ S : Set (Set X), (∀ t ∈ S, IsNowhereDense t) ∧ S.Countable ∧ s = ⋃₀ S := by
   refine isMeagre_iff_countable_union_isNowhereDense.trans ⟨fun ⟨S, hd, hc, hsub⟩ ↦ ?_, by grind⟩
   refine ⟨(s ∩ ·) '' S, ?_, hc.image _, by simpa [← inter_iUnion₂, ← sUnion_eq_biUnion]⟩
-  rintro _ ⟨t, htS, rfl⟩
+  rintro - ⟨t, htS, rfl⟩
   exact hd t htS |>.mono inter_subset_right
 
 /-- A set of second category (i.e. non-meagre) is nonempty. -/

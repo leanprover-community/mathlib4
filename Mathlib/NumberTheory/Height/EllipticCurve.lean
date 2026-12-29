@@ -12,10 +12,10 @@ public import Mathlib.NumberTheory.Height.MvPolynomial
 /-!
 # The naïve height and the approximate parallelogram law
 
-This file defines the *naïve height* on an elliptic curve (over a field `F` with a theory of
+This file defines the _naïve height_ on an elliptic curve (over a field `F` with a theory of
 heights, i.e., satisfying `[Height.AdmissibleAbsValues F]`).
 
-We then prove the *approximate parallelogram law* for (affine) points on elliptic curves,
+We then prove the _approximate parallelogram law_ for (affine) points on elliptic curves,
 ```
   |h(P+Q) + h(P-Q) - 2*(h(P) + h(Q))| ≤ C
 ```
@@ -78,7 +78,7 @@ theorem abs_logHeight_addSubMap_sub_two_mul_logHeight_le :
   have hC₂ := fun x ↦ h _ <| addSubMapCoeff_condition W x
   refine ⟨max C₁ (-C₂), fun x ↦ abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩ <;> grind
 
-/-- The **approximate parallelogram law** for the naïve height on an elliptic curve. -/
+/-- The *approximate parallelogram law* for the naïve height on an elliptic curve. -/
 theorem approx_parallelogram_law [DecidableEq F] :
     ∃ C, ∀ (P Q : W.Point),
       |(P + Q).naiveHeight + (P - Q).naiveHeight - 2 * (P.naiveHeight + Q.naiveHeight)| ≤ C := by
@@ -109,7 +109,7 @@ variable [Northcott (logHeight₁ (K := F))]
 
 variable (W) in
 /-- The set of `F`-points on `W` with naïve height bounded by `B` is finite.
-This is an important ingredient for the *Mordell-Weil Theorem*. -/
+This is an important ingredient for the _Mordell-Weil Theorem_. -/
 lemma finite_naiveHeight_le (B : ℝ) : {P : W.Point | P.naiveHeight ≤ B}.Finite :=
   Northcott.finite_le B
 

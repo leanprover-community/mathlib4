@@ -26,7 +26,7 @@ defining objects that can be created randomly.
 
 ## References
 
-* Similar library in Haskell: https://hackage.haskell.org/package/MonadRandom
+* Similar library in Haskell: {url}`https://hackage.haskell.org/package/MonadRandom`
 -/
 
 @[expose] public section
@@ -155,9 +155,9 @@ Execute `RandT m α` using the global `stdGenRef` as RNG.
 
 Note that:
 
-- `stdGenRef` is not necessarily properly seeded on program startup
+* `stdGenRef` is not necessarily properly seeded on program startup
   as of now and will therefore be deterministic.
-- `stdGenRef` is not thread local, hence two threads accessing it
+* `stdGenRef` is not thread local, hence two threads accessing it
   at the same time will get the exact same generator.
 -/
 def runRand (cmd : RandT m α) : m α := do

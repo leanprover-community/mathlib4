@@ -15,8 +15,8 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 In its current state, mathlib only knows how to talk about definite ("proper") integrals,
 in the sense that it treats integrals over `[x, +∞)` the same as it treats integrals over
-`[y, z]`. For example, the integral over `[1, +∞)` is **not** defined to be the limit of
-the integral over `[1, x]` as `x` tends to `+∞`, which is known as an **improper integral**.
+`[y, z]`. For example, the integral over `[1, +∞)` is *not* defined to be the limit of
+the integral over `[1, x]` as `x` tends to `+∞`, which is known as an *improper integral*.
 
 Indeed, the "proper" definition is stronger than the "improper" one. The usual counterexample
 is `x ↦ sin(x)/x`, which has an improper integral over `[1, +∞)` but no definite integral.
@@ -42,33 +42,33 @@ more complicated than necessary. See for example the proof of
 
 ## Main statements
 
-- `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated` : if `φ` is a
+* `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, and if `f` is a measurable
   `ENNReal`-valued function, then `∫⁻ x in φ n, f x ∂μ` tends to `∫⁻ x, f x ∂μ` as `n` tends to `l`
 
-- `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` : if `φ` is a
+* `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, if `f` is measurable and
   integrable on each `φ n`, and if `∫ x in φ n, ‖f x‖ ∂μ` tends to some `I : ℝ` as n tends to `l`,
   then `f` is integrable
 
-- `MeasureTheory.AECover.integral_tendsto_of_countably_generated` : if `φ` is a
+* `MeasureTheory.AECover.integral_tendsto_of_countably_generated` : if `φ` is a
   `MeasureTheory.AECover μ l`, where `l` is a countably generated filter, and if `f` is measurable
   and integrable (globally), then `∫ x in φ n, f x ∂μ` tends to `∫ x, f x ∂μ` as `n` tends to `+∞`.
 
 We then specialize these lemmas to various use cases involving intervals, which are frequent
 in analysis. In particular,
 
-- `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
+* `MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` is a version of FTC-2 on the interval
   `(a, +∞)`, giving the formula `∫ x in (a, +∞), g' x = l - g a` if `g'` is integrable and
   `g` tends to `l` at `+∞`.
-- `MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg` gives the same result assuming that
+* `MeasureTheory.integral_Ioi_of_hasDerivAt_of_nonneg` gives the same result assuming that
   `g'` is nonnegative instead of integrable. Its automatic integrability in this context is proved
   in `MeasureTheory.integrableOn_Ioi_deriv_of_nonneg`.
-- `MeasureTheory.integral_deriv_smul_comp_Ioi` is a version of the change of variables formula
+* `MeasureTheory.integral_deriv_smul_comp_Ioi` is a version of the change of variables formula
   on semi-infinite intervals.
-- `MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi` shows that a function whose
+* `MeasureTheory.tendsto_limUnder_of_hasDerivAt_of_integrableOn_Ioi` shows that a function whose
   derivative is integrable on `(a, +∞)` has a limit at `+∞`.
-- `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi` shows that an integrable function
+* `MeasureTheory.tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi` shows that an integrable function
   whose derivative is integrable on `(a, +∞)` tends to `0` at `+∞`.
 
 Versions of these results are also given on the intervals `(-∞, a]` and `(-∞, +∞)`, as well as
@@ -84,17 +84,17 @@ namespace MeasureTheory
 
 section AECover
 
-variable {α ι : Type*} [MeasurableSpace α] (μ : Measure α) (l : Filter ι)
+variable {X ι : Type*} [MeasurableSpace X] (μ : Measure X) (l : Filter ι)
 
-/-- A sequence `φ` of subsets of `α` is a `MeasureTheory.AECover` w.r.t. a measure `μ` and a filter
-`l` if almost every point (w.r.t. `μ`) of `α` eventually belongs to `φ n` (w.r.t. `l`), and if
+/-- A sequence `φ` of subsets of `X` is a `MeasureTheory.AECover` w.r.t. a measure `μ` and a filter
+`l` if almost every point (w.r.t. `μ`) of `X` eventually belongs to `φ n` (w.r.t. `l`), and if
 each `φ n` is measurable.  This definition is a technical way to avoid duplicating a lot of
 proofs.  It should be thought of as a sufficient condition for being able to interpret
 `∫ x, f x ∂μ` (if it exists) as the limit of `∫ x in φ n, f x ∂μ` as `n` tends to `l`.
 See for example `MeasureTheory.AECover.lintegral_tendsto_of_countably_generated`,
 `MeasureTheory.AECover.integrable_of_integral_norm_tendsto` and
 `MeasureTheory.AECover.integral_tendsto_of_countably_generated`. -/
-structure AECover (φ : ι → Set α) : Prop where
+structure AECover (φ : ι → Set X) : Prop where
   ae_eventually_mem : ∀ᵐ x ∂μ, ∀ᶠ i in l, x ∈ φ i
   protected measurableSet : ∀ i, MeasurableSet <| φ i
 
@@ -107,35 +107,35 @@ namespace AECover
 -/
 
 /-- Elementwise intersection of two `AECover`s is an `AECover`. -/
-theorem inter {φ ψ : ι → Set α} (hφ : AECover μ l φ) (hψ : AECover μ l ψ) :
+theorem inter {φ ψ : ι → Set X} (hφ : AECover μ l φ) (hψ : AECover μ l ψ) :
     AECover μ l (fun i ↦ φ i ∩ ψ i) where
   ae_eventually_mem := hψ.ae_eventually_mem.mp <| hφ.ae_eventually_mem.mono fun _ ↦ Eventually.and
   measurableSet _ := (hφ.measurableSet _).inter (hψ.measurableSet _)
 
-theorem superset {φ ψ : ι → Set α} (hφ : AECover μ l φ) (hsub : ∀ i, φ i ⊆ ψ i)
+theorem superset {φ ψ : ι → Set X} (hφ : AECover μ l φ) (hsub : ∀ i, φ i ⊆ ψ i)
     (hmeas : ∀ i, MeasurableSet (ψ i)) : AECover μ l ψ :=
   ⟨hφ.ae_eventually_mem.mono fun _x hx ↦ hx.mono fun i hi ↦ hsub i hi, hmeas⟩
 
-theorem mono_ac {ν : Measure α} {φ : ι → Set α} (hφ : AECover μ l φ) (hle : ν ≪ μ) :
+theorem mono_ac {ν : Measure X} {φ : ι → Set X} (hφ : AECover μ l φ) (hle : ν ≪ μ) :
     AECover ν l φ := ⟨hle hφ.ae_eventually_mem, hφ.measurableSet⟩
 
-theorem mono {ν : Measure α} {φ : ι → Set α} (hφ : AECover μ l φ) (hle : ν ≤ μ) :
+theorem mono {ν : Measure X} {φ : ι → Set X} (hφ : AECover μ l φ) (hle : ν ≤ μ) :
     AECover ν l φ := hφ.mono_ac hle.absolutelyContinuous
 
 end AECover
 
 section MetricSpace
 
-variable [PseudoMetricSpace α] [OpensMeasurableSpace α]
+variable [PseudoMetricSpace X] [OpensMeasurableSpace X]
 
-theorem aecover_ball {x : α} {r : ι → ℝ} (hr : Tendsto r l atTop) :
+theorem aecover_ball {x : X} {r : ι → ℝ} (hr : Tendsto r l atTop) :
     AECover μ l (fun i ↦ Metric.ball x (r i)) where
   measurableSet _ := Metric.isOpen_ball.measurableSet
   ae_eventually_mem := by
     filter_upwards with y
     filter_upwards [hr (Ioi_mem_atTop (dist x y))] with a ha using by simpa [dist_comm] using ha
 
-theorem aecover_closedBall {x : α} {r : ι → ℝ} (hr : Tendsto r l atTop) :
+theorem aecover_closedBall {x : X} {r : ι → ℝ} (hr : Tendsto r l atTop) :
     AECover μ l (fun i ↦ Metric.closedBall x (r i)) where
   measurableSet _ := Metric.isClosed_closedBall.measurableSet
   ae_eventually_mem := by
@@ -146,15 +146,15 @@ end MetricSpace
 
 section Preorderα
 
-variable [Preorder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b : ι → α}
+variable [Preorder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b : ι → X}
 
 theorem aecover_Ici (ha : Tendsto a l atBot) : AECover μ l fun i => Ici (a i) where
   ae_eventually_mem := ae_of_all μ ha.eventually_le_atBot
   measurableSet _ := measurableSet_Ici
 
 theorem aecover_Iic (hb : Tendsto b l atTop) : AECover μ l fun i => Iic <| b i :=
-  aecover_Ici (α := αᵒᵈ) hb
+  aecover_Ici (X := Xᵒᵈ) hb
 
 theorem aecover_Icc (ha : Tendsto a l atBot) (hb : Tendsto b l atTop) :
     AECover μ l fun i => Icc (a i) (b i) :=
@@ -164,34 +164,34 @@ end Preorderα
 
 section LinearOrderα
 
-variable [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b : ι → α} (ha : Tendsto a l atBot) (hb : Tendsto b l atTop)
+variable [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b : ι → X} (ha : Tendsto a l atBot) (hb : Tendsto b l atTop)
 
 include ha in
-theorem aecover_Ioi [NoMinOrder α] : AECover μ l fun i => Ioi (a i) where
+theorem aecover_Ioi [NoMinOrder X] : AECover μ l fun i => Ioi (a i) where
   ae_eventually_mem := ae_of_all μ ha.eventually_lt_atBot
   measurableSet _ := measurableSet_Ioi
 
 include hb in
-theorem aecover_Iio [NoMaxOrder α] : AECover μ l fun i => Iio (b i) := aecover_Ioi (α := αᵒᵈ) hb
+theorem aecover_Iio [NoMaxOrder X] : AECover μ l fun i => Iio (b i) := aecover_Ioi (X := Xᵒᵈ) hb
 
 include ha hb
 
-theorem aecover_Ioo [NoMinOrder α] [NoMaxOrder α] : AECover μ l fun i => Ioo (a i) (b i) :=
+theorem aecover_Ioo [NoMinOrder X] [NoMaxOrder X] : AECover μ l fun i => Ioo (a i) (b i) :=
   (aecover_Ioi ha).inter (aecover_Iio hb)
 
-theorem aecover_Ioc [NoMinOrder α] : AECover μ l fun i => Ioc (a i) (b i) :=
+theorem aecover_Ioc [NoMinOrder X] : AECover μ l fun i => Ioc (a i) (b i) :=
   (aecover_Ioi ha).inter (aecover_Iic hb)
 
-theorem aecover_Ico [NoMaxOrder α] : AECover μ l fun i => Ico (a i) (b i) :=
+theorem aecover_Ico [NoMaxOrder X] : AECover μ l fun i => Ico (a i) (b i) :=
   (aecover_Ici ha).inter (aecover_Iio hb)
 
 end LinearOrderα
 
 section FiniteIntervals
 
-variable [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] [OpensMeasurableSpace α]
-  {a b c d : ι → α} {A B : α} (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B))
+variable [LinearOrder X] [TopologicalSpace X] [OrderClosedTopology X] [OpensMeasurableSpace X]
+  {a b c d : ι → X} {A B : X} (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B))
   (hc : Tendsto c l atBot) (hd : Tendsto d l atTop)
 
 include ha in
@@ -202,7 +202,7 @@ theorem aecover_Ioi_of_Ioi : AECover (μ.restrict (Ioi A)) l fun i ↦ Ioi (a i)
 
 include hb in
 theorem aecover_Iio_of_Iio : AECover (μ.restrict (Iio B)) l fun i ↦ Iio (b i) :=
-  aecover_Ioi_of_Ioi (α := αᵒᵈ) hb
+  aecover_Ioi_of_Ioi (X := Xᵒᵈ) hb
 
 include ha in
 theorem aecover_Ioi_of_Ici : AECover (μ.restrict (Ioi A)) l fun i ↦ Ici (a i) :=
@@ -210,7 +210,7 @@ theorem aecover_Ioi_of_Ici : AECover (μ.restrict (Ioi A)) l fun i ↦ Ici (a i)
 
 include hb in
 theorem aecover_Iio_of_Iic : AECover (μ.restrict (Iio B)) l fun i ↦ Iic (b i) :=
-  aecover_Ioi_of_Ici (α := αᵒᵈ) hb
+  aecover_Ioi_of_Ici (X := Xᵒᵈ) hb
 
 include hb hc in
 theorem aecover_Iio_of_Ico : AECover (μ.restrict (Iio B)) l fun i ↦ Ico (c i) (b i) where
@@ -221,7 +221,7 @@ theorem aecover_Iio_of_Ico : AECover (μ.restrict (Iio B)) l fun i ↦ Ico (c i)
   measurableSet _ := measurableSet_Ico
 
 include hd in
-theorem aecover_Ici_of_Ico [NoMaxOrder α] : AECover (μ.restrict (Ici B)) l fun i ↦ Ico B (d i) where
+theorem aecover_Ici_of_Ico [NoMaxOrder X] : AECover (μ.restrict (Ici B)) l fun i ↦ Ico B (d i) where
   ae_eventually_mem := by
     refine (ae_restrict_mem measurableSet_Ici).mono fun _x hx ↦ ?_
     simp only [mem_Ico, eventually_and]
@@ -297,30 +297,30 @@ theorem aecover_Icc_of_Ioo (ha : Tendsto a l (𝓝 A)) (hb : Tendsto b l (𝓝 B
 
 end FiniteIntervals
 
-protected theorem AECover.restrict {φ : ι → Set α} (hφ : AECover μ l φ) {s : Set α} :
+protected theorem AECover.restrict {φ : ι → Set X} (hφ : AECover μ l φ) {s : Set X} :
     AECover (μ.restrict s) l φ :=
   hφ.mono Measure.restrict_le_self
 
-theorem aecover_restrict_of_ae_imp {s : Set α} {φ : ι → Set α} (hs : MeasurableSet s)
+theorem aecover_restrict_of_ae_imp {s : Set X} {φ : ι → Set X} (hs : MeasurableSet s)
     (ae_eventually_mem : ∀ᵐ x ∂μ, x ∈ s → ∀ᶠ n in l, x ∈ φ n)
     (measurable : ∀ n, MeasurableSet <| φ n) : AECover (μ.restrict s) l φ where
   ae_eventually_mem := by rwa [ae_restrict_iff' hs]
   measurableSet := measurable
 
-theorem AECover.inter_restrict {φ : ι → Set α} (hφ : AECover μ l φ) {s : Set α}
+theorem AECover.inter_restrict {φ : ι → Set X} (hφ : AECover μ l φ) {s : Set X}
     (hs : MeasurableSet s) : AECover (μ.restrict s) l fun i => φ i ∩ s :=
   aecover_restrict_of_ae_imp hs
     (hφ.ae_eventually_mem.mono fun _x hx hxs => hx.mono fun _i hi => ⟨hi, hxs⟩) fun i =>
     (hφ.measurableSet i).inter hs
 
-theorem AECover.ae_tendsto_indicator {β : Type*} [Zero β] [TopologicalSpace β] (f : α → β)
-    {φ : ι → Set α} (hφ : AECover μ l φ) :
+theorem AECover.ae_tendsto_indicator {β : Type*} [Zero β] [TopologicalSpace β] (f : X → β)
+    {φ : ι → Set X} (hφ : AECover μ l φ) :
     ∀ᵐ x ∂μ, Tendsto (fun i => (φ i).indicator f x) l (𝓝 <| f x) :=
   hφ.ae_eventually_mem.mono fun _x hx =>
     tendsto_const_nhds.congr' <| hx.mono fun _n hn => (indicator_of_mem hn _).symm
 
 theorem AECover.aemeasurable {β : Type*} [MeasurableSpace β] [l.IsCountablyGenerated] [l.NeBot]
-    {f : α → β} {φ : ι → Set α} (hφ : AECover μ l φ)
+    {f : X → β} {φ : ι → Set X} (hφ : AECover μ l φ)
     (hfm : ∀ i, AEMeasurable f (μ.restrict <| φ i)) : AEMeasurable f μ := by
   obtain ⟨u, hu⟩ := l.exists_seq_tendsto
   have := aemeasurable_iUnion_iff.mpr fun n : ℕ => hfm (u n)
@@ -328,8 +328,8 @@ theorem AECover.aemeasurable {β : Type*} [MeasurableSpace β] [l.IsCountablyGen
   filter_upwards [hφ.ae_eventually_mem] with x hx using
     mem_iUnion.mpr (hu.eventually hx).exists
 
-theorem AECover.aestronglyMeasurable {β : Type*} [TopologicalSpace β] [PseudoMetrizableSpace β]
-    [l.IsCountablyGenerated] [l.NeBot] {f : α → β} {φ : ι → Set α} (hφ : AECover μ l φ)
+theorem AECover.aestronglyMeasurable {Y : Type*} [TopologicalSpace Y] [PseudoMetrizableSpace Y]
+    [l.IsCountablyGenerated] [l.NeBot] {f : X → Y} {φ : ι → Set X} (hφ : AECover μ l φ)
     (hfm : ∀ i, AEStronglyMeasurable f (μ.restrict <| φ i)) : AEStronglyMeasurable f μ := by
   obtain ⟨u, hu⟩ := l.exists_seq_tendsto
   have := aestronglyMeasurable_iUnion_iff.mpr fun n : ℕ => hfm (u n)
@@ -806,7 +806,7 @@ theorem tendsto_zero_of_hasDerivAt_of_integrableOn_Ioi
 
 variable [CompleteSpace E]
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(a, +∞)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(a, +∞)`.
 When a function has a limit at infinity `m`, and its derivative is integrable, then the
 integral of the derivative on `(a, +∞)` is `m - f a`. Version assuming differentiability
 on `(a, +∞)` and continuity at `a⁺`.
@@ -831,7 +831,7 @@ theorem integral_Ioi_of_hasDerivAt_of_tendsto (hcont : ContinuousWithinAt f (Ici
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le h'x]
   exact f'int.mono (fun y hy => hy.1) le_rfl
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(a, +∞)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(a, +∞)`.
 When a function has a limit at infinity `m`, and its derivative is integrable, then the
 integral of the derivative on `(a, +∞)` is `m - f a`. Version assuming differentiability
 on `[a, +∞)`.
@@ -1002,7 +1002,7 @@ theorem tendsto_zero_of_hasDerivAt_of_integrableOn_Iic
 
 variable [CompleteSpace E]
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(-∞, a)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(-∞, a)`.
 When a function has a limit `m` at `-∞`, and its derivative is integrable, then the
 integral of the derivative on `(-∞, a)` is `f a - m`. Version assuming differentiability
 on `(-∞, a)` and continuity at `a⁻`.
@@ -1025,7 +1025,7 @@ theorem integral_Iic_of_hasDerivAt_of_tendsto (hcont : ContinuousWithinAt f (Iic
   rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hx]
   exact f'int.mono (fun y hy => hy.2) le_rfl
 
-/-- **Fundamental theorem of calculus-2**, on semi-infinite intervals `(-∞, a)`.
+/-- *Fundamental theorem of calculus-2*, on semi-infinite intervals `(-∞, a)`.
 When a function has a limit `m` at `-∞`, and its derivative is integrable, then the
 integral of the derivative on `(-∞, a)` is `f a - m`. Version assuming differentiability
 on `(-∞, a]`.
@@ -1078,7 +1078,7 @@ section UnivFTC
 variable {E : Type*} {f f' : ℝ → E} {m n : E} [NormedAddCommGroup E]
   [NormedSpace ℝ E]
 
-/-- **Fundamental theorem of calculus-2**, on the whole real line
+/-- *Fundamental theorem of calculus-2*, on the whole real line
 When a function has a limit `m` at `-∞` and `n` at `+∞`, and its derivative is integrable, then the
 integral of the derivative is `n - m`.
 
@@ -1336,7 +1336,7 @@ theorem integral_bilinear_hasDerivAt_eq_sub [CompleteSpace G]
   integral_of_hasDerivAt_of_tendsto (fun x ↦ L.hasDerivAt_of_bilinear (hu x) (hv x))
     huv h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 With respect to a general bilinear form. For the specific case of multiplication, see
 `integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_bilinear_hasDerivAt_right_eq_sub [CompleteSpace G]
@@ -1349,7 +1349,7 @@ theorem integral_bilinear_hasDerivAt_right_eq_sub [CompleteSpace G]
   rw [eq_sub_iff_add_eq, ← integral_add huv' hu'v]
   exact integral_bilinear_hasDerivAt_eq_sub hu hv (huv'.add hu'v) h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 With respect to a general bilinear form, assuming moreover that the total function is integrable.
 -/
 theorem integral_bilinear_hasDerivAt_right_eq_neg_left_of_integrable
@@ -1387,7 +1387,7 @@ theorem integral_deriv_mul_eq_sub [CompleteSpace A]
   refine integral_of_hasDerivAt_of_tendsto (fun x ↦ ?_) huv h_bot h_top
   simpa [add_comm] using! (ContinuousLinearMap.mul ℝ A).hasDerivAt_of_bilinear (hu x) (hv x)
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_mul_deriv_eq_deriv_mul [CompleteSpace A]
     (hu : ∀ x ∈ tsupport v, HasDerivAt u (u' x) x)
@@ -1398,7 +1398,7 @@ theorem integral_mul_deriv_eq_deriv_mul [CompleteSpace A]
   integral_bilinear_hasDerivAt_right_eq_sub (L := ContinuousLinearMap.mul ℝ A)
     hu hv huv' hu'v h_bot h_top
 
-/-- **Integration by parts on (-∞, ∞).**
+/-- *Integration by parts on (-∞, ∞).*
 Version assuming that the total function is integrable -/
 theorem integral_mul_deriv_eq_deriv_mul_of_integrable
     (hu : ∀ x ∈ tsupport v, HasDerivAt u (u' x) x)
@@ -1432,7 +1432,7 @@ theorem integral_Ioi_deriv_mul_eq_sub
   simpa using integral_Ioi_of_hasDerivAt_of_tendsto
     (continuousWithinAt_update_same.mpr h_zero) hderiv huv htendsto
 
-/-- **Integration by parts on (a, ∞).**
+/-- *Integration by parts on (a, ∞).*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_Ioi_mul_deriv_eq_deriv_mul
     (hu : ∀ x ∈ Ioi a, HasDerivAt u (u' x) x) (hv : ∀ x ∈ Ioi a, HasDerivAt v (v' x) x)
@@ -1463,7 +1463,7 @@ theorem integral_Iic_deriv_mul_eq_sub
   simpa using integral_Iic_of_hasDerivAt_of_tendsto
     (continuousWithinAt_update_same.mpr h_zero) hderiv huv htendsto
 
-/-- **Integration by parts on $(∞, a]$.**
+/-- *Integration by parts on `(∞, a]`.*
 For finite intervals, see: `intervalIntegral.integral_mul_deriv_eq_deriv_mul`. -/
 theorem integral_Iic_mul_deriv_eq_deriv_mul
     (hu : ∀ x ∈ Iio a, HasDerivAt u (u' x) x) (hv : ∀ x ∈ Iio a, HasDerivAt v (v' x) x)

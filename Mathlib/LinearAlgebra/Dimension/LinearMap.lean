@@ -16,7 +16,7 @@ import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
 ## Main definition
 
-- `LinearMap.rank`: The rank of a linear map.
+* `LinearMap.rank`: The rank of a linear map.
 -/
 
 public section
@@ -119,21 +119,21 @@ theorem le_rank_iff_exists_linearIndependent {c : Cardinal} {f : V →ₗ[K] V'}
     refine ⟨g '' s, Cardinal.mk_image_eq_lift _ _ fg.injective, ?_⟩
     replace fg : ∀ x, f (g x) = x := by
       intro x
-      convert! congr($(fg x).val)
+      exact congr($(fg x).val)
     replace si : LinearIndepOn K (fun x => f (g x)) s := by
       simpa only [fg] using! si.map' _ (ker_subtype _)
     exact si.image_of_comp
   · rintro ⟨s, hsc, si⟩
     have : LinearIndepOn K f.rangeRestrict s :=
-      LinearIndependent.of_comp (LinearMap.range f).subtype (by convert! si)
+      LinearIndependent.of_comp (LinearMap.range f).subtype (si)
     convert this.id_image.cardinal_le_rank
     rw [← Cardinal.lift_inj, ← hsc, Cardinal.mk_image_eq_of_injOn_lift]
     exact injOn_iff_injective.2 this.injective
 
 theorem le_rank_iff_exists_linearIndependent_finset {n : ℕ} {f : V →ₗ[K] V'} :
     ↑n ≤ rank f ↔ ∃ s : Finset V, s.card = n ∧ LinearIndependent K fun x : (s : Set V) => f x := by
-  simp only [le_rank_iff_exists_linearIndependent, Cardinal.lift_natCast, Cardinal.lift_eq_nat_iff,
-    Cardinal.mk_set_eq_nat_iff_finset]
+  simp only [le_rank_iff_exists_linearIndependent, Cardinal.lift_natCast,
+    Cardinal.lift_eq_natCast_iff, Cardinal.mk_set_eq_nat_iff_finset]
   constructor
   · rintro ⟨s, ⟨t, rfl, rfl⟩, si⟩
     exact ⟨t, rfl, si⟩

@@ -83,10 +83,10 @@ syntax chooseBinder := binderIdent <|> Batteries.ExtendedBinder.extBinderParenth
 
 open Batteries.ExtendedBinder in
 /-- Parse a `choose` argument from `chooseBinder` syntax. Accepts:
-- `x` - plain identifier
-- `_` - anonymous
-- `(x : T)` - identifier with type annotation
-- `(_ : T)` - anonymous with type annotation -/
+* `x` - plain identifier
+* `_` - anonymous
+* `(x : T)` - identifier with type annotation
+* `(_ : T)` - anonymous with type annotation -/
 def parseChooseArg (stx : TSyntax ``chooseBinder) : MetaM ChooseArg := do
   match stx with
   | `(chooseBinder| $id:binderIdent) => return parseBinderIdent id
@@ -106,9 +106,9 @@ where
 `(h : ∀ xs, p xs ∧ q xs) ⊢ g` to `(d : ∀ xs, p xs) ⊢ (s : ∀ xs, q xs) → g`.
 `choose1` returns a tuple of
 
-- the error result (see `ElimStatus`)
-- the data new free variable that was "chosen"
-- the new goal (which contains the spec of the data as domain of an arrow type)
+* the error result (see `ElimStatus`)
+* the data new free variable that was "chosen"
+* the new goal (which contains the spec of the data as domain of an arrow type)
 
 If `nondep` is true and `α` is inhabited, then it will remove the dependency of `d` on
 all propositional assumptions in `xs`. For example if `ys` are propositions then

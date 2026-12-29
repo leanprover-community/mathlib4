@@ -16,12 +16,13 @@ which are known to be GCD Domains.
 
 ## Main result
 
-- `IsGCDMonoid.subsingleton_classGroup` : the class group of a GCD domain is trivial.
+* `IsGCDMonoid.subsingleton_classGroup` : the class group of a GCD domain is trivial.
   This includes unique factorization domains.
 
 ## References
 
-- [stacks-project]: The Stacks project, [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
+* {cite "stacks-project"}[The Stacks Project Authors, _Stacks Project_],
+  [tag 0BCH](https://stacks.math.columbia.edu/tag/0BCH)
 -/
 
 open scoped nonZeroDivisors

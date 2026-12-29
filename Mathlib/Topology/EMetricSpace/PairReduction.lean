@@ -16,10 +16,11 @@ import Mathlib.Order.SuccPred.Nat
 # Pair Reduction
 
 The goal of this file is to prove the theorem `pair_reduction`. This is essentially Lemma 6.1 in
-[kratschmer_urusov2023] which is an extension of Lemma B.2.7. in [talagrand2014].
-Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that
-`|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²`
-such that for any function `f : T → E`:
+{cite "kratschmer_urusov2023"}[Krätschmer–Urusov 2023] which is an extension of Lemma B.2.7.
+in {cite "talagrand2014"}[Talagrand 2014]. Given
+pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of `T` such that `|J| ≤ aⁿ` for
+some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a set `K ⊆ J²` such that for any
+function `f : T → E`:
 
 1. `|K| ≤ a|J|`
 2. `∀ (s, t) ∈ K, d(s, t) ≤ cn`
@@ -48,9 +49,9 @@ but applying `pair_reduction` with `n = log |J|` we get
     ≤ 2 a |J| c log |J|
     ≤ 2 a c N log N
 ```
-`pair_reduction` is used in [kratschmer_urusov2023] to prove a form of the Kolmogorov-Chentsov
-theorem that applies to stochastic processes which satisfy the Kolmogorov condition but works
-on very general metric spaces.
+`pair_reduction` is used in {cite "kratschmer_urusov2023"}[Krätschmer–Urusov 2023] to prove a form
+of the Kolmogorov-Chentsov theorem that applies to stochastic processes which satisfy the Kolmogorov
+condition but works on very general metric spaces.
 
 ## Implementation
 
@@ -104,9 +105,9 @@ taking supremums completes the proof (see `iSup_edist_pairSet`).
 
 ## References
 
-* [V. Krätschmer, M. Urusov, *A Kolmogorov–Chentsov Type Theorem on General Metric Spaces with
-  Applications to Limit Theorems for Banach-Valued Processes*][kratschmer_urusov2023]
-* [M. Talagrand, *Upper and Lower Bounds for Stochastic Processes*][talagrand2014]
+* {cite "kratschmer_urusov2023"}[V. Krätschmer, M. Urusov, _A Kolmogorov–Chentsov Type Theorem on
+  General Metric Spaces with Applications to Limit Theorems for Banach-Valued Processes_]
+* {cite "talagrand2014"}[M. Talagrand, _Upper and Lower Bounds for Stochastic Processes_]
 -/
 
 @[expose] public section
@@ -185,9 +186,9 @@ def logSizeBallStruct.ball (struct : logSizeBallStruct T) (c : ℝ≥0∞) :
 variable [DecidableEq T]
 
 /-- We recursively define a log-size ball sequence `(Vᵢ, tᵢ, rᵢ)` by
-  * `V₀ = J`, `t₀` is chosen arbitrarily in `J`, `r₀` is the log-size radius of `t₀` in `V₀`
-  * `Vᵢ₊₁ = Vᵢ \ {x ∈ V | d(t, x) ≤ (rᵢ - 1)c}`, `tᵢ₊₁` is chosen arbitrarily in `Vᵢ₊₁`, `rᵢ₊₁` is
-    the log-size radius of `tᵢ₊₁` in `Vᵢ₊₁`. -/
+* `V₀ = J`, `t₀` is chosen arbitrarily in `J`, `r₀` is the log-size radius of `t₀` in `V₀`
+* `Vᵢ₊₁ = Vᵢ \ {x ∈ V | d(t, x) ≤ (rᵢ - 1)c}`, `tᵢ₊₁` is chosen arbitrarily in `Vᵢ₊₁`, `rᵢ₊₁` is
+  the log-size radius of `tᵢ₊₁` in `Vᵢ₊₁`. -/
 noncomputable
 def logSizeBallSeq (J : Finset T) (hJ : J.Nonempty) (a c : ℝ≥0∞) : ℕ → logSizeBallStruct T
   | 0 => { finset := J, point := hJ.choose, radius := logSizeRadius hJ.choose J a c }
@@ -476,7 +477,7 @@ lemma iSup_edist_pairSet {E : Type*} [TopologicalSpace E] [WeakPseudoEMetricSpac
 end PairReduction
 
 open PairReduction in
-/-- **Pair Reduction**: Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of
+/-- *Pair Reduction*: Given pseudometric spaces `T` and `E`, `c ≥ 0`, and a finite subset `J` of
 `T` such that `|J| ≤ aⁿ` for some `a ≥ 0` and `n : ℕ`, `pair_reduction` states that there exists a
 set `K ⊆ J²` such that for any function `f : T → E`:
 1. `|K| ≤ a|J|`

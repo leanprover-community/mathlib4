@@ -14,18 +14,18 @@ public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 In a complete (semi)normed group,
 
-- `summable_iff_vanishing_norm`: a series `∑' i, f i` is summable if and only if for any `ε > 0`,
+* `summable_iff_vanishing_norm`: a series `∑' i, f i` is summable if and only if for any `ε > 0`,
   there exists a finite set `s` such that the sum `∑ i ∈ t, f i` over any finite set `t` disjoint
   with `s` has norm less than `ε`;
 
-- `Summable.of_norm_bounded`, `Summable.of_norm_bounded_eventually`: if `‖f i‖` is bounded above by
+* `Summable.of_norm_bounded`, `Summable.of_norm_bounded_eventually`: if `‖f i‖` is bounded above by
   a summable series `∑' i, g i`, then `∑' i, f i` is summable as well; the same is true if the
   inequality hold only off some finite set.
 
-- `tsum_of_norm_bounded`, `HasSum.norm_le_of_bounded`: if `‖f i‖ ≤ g i`, where `∑' i, g i` is a
+* `tsum_of_norm_bounded`, `HasSum.norm_le_of_bounded`: if `‖f i‖ ≤ g i`, where `∑' i, g i` is a
   summable series, then `‖∑' i, f i‖ ≤ ∑' i, g i`.
 
-- versions of these lemmas for `nnNorm` and `eNorm`.
+* versions of these lemmas for `nnNorm` and `eNorm`.
 
 ## Tags
 
@@ -75,7 +75,7 @@ theorem cauchySeq_finset_of_norm_bounded {f : ι → E} {g : ι → ℝ} (hg : S
     (h : ∀ i, ‖f i‖ ≤ g i) : CauchySeq fun s : Finset ι => ∑ i ∈ s, f i :=
   cauchySeq_finset_of_norm_bounded_eventually hg <| Eventually.of_forall h
 
-/-- A version of the **direct comparison test** for conditionally convergent series.
+/-- A version of the *direct comparison test* for conditionally convergent series.
 See `cauchySeq_finset_of_norm_bounded` for the same statement about absolutely convergent ones. -/
 theorem cauchySeq_range_of_norm_bounded {f : ℕ → E} {g : ℕ → ℝ}
     (hg : CauchySeq fun n => ∑ i ∈ range n, g i) (hf : ∀ i, ‖f i‖ ≤ g i) :

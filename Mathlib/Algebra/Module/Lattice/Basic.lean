@@ -49,7 +49,7 @@ finite-dimensional, but API relating them is still missing.
 
 ## References
 
-* [S. Viguié, *Index-modules and applications*][viguie2011]
+* {cite "viguie2011"}[S. Viguié, _Index-modules and applications_]
 -/
 @[expose] public section
 

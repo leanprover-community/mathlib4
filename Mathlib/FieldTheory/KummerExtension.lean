@@ -20,19 +20,19 @@ of order `n`.
 
 ## Main results
 
-- `isCyclic_tfae`:
+* `isCyclic_tfae`:
   Suppose `L/K` is a finite extension of dimension `n`
   Then `L/K` is cyclic iff
   `L` is a splitting field of some irreducible polynomial of the form `Xⁿ - a : K[X]` iff
   `L = K[α]` for some `αⁿ ∈ K`.
 
-- `autEquivRootsOfUnity`:
+* `autEquivRootsOfUnity`:
   Given an instance `IsSplittingField K L (X ^ n - C a)`
   (perhaps via `isSplittingField_X_pow_sub_C_of_root_adjoin_eq_top`),
   then the Galois group is isomorphic to `rootsOfUnity n K`, by sending
   `σ ↦ σ α / α` for `α ^ n = a`, and the inverse is given by `μ ↦ (α ↦ μ • α)`.
 
-- `autEquivZmod`:
+* `autEquivZmod`:
   Furthermore, given an explicit choice `ζ` of a primitive `n`-th root of unity, the Galois group is
   then isomorphic to `Multiplicative (ZMod n)` whose inverse is given by
   `i ↦ (α ↦ ζⁱ • α)`.
@@ -41,14 +41,14 @@ of order `n`.
 
 Criteria for `X ^ n - C a` to be irreducible is given:
 
-- `X_pow_sub_C_irreducible_iff_of_prime_pow_of_ne_two`:
+* `X_pow_sub_C_irreducible_iff_of_prime_pow_of_ne_two`:
   For `n = p ^ k` an odd prime power, `X ^ n - C a` is irreducible iff `a` is not a `p`-th power.
-- `X_pow_sub_C_irreducible_iff_forall_prime_of_odd`:
+* `X_pow_sub_C_irreducible_iff_forall_prime_of_odd`:
   For `n` odd, `X ^ n - C a` is irreducible iff `a` is not a `p`-th power for all prime `p ∣ n`.
-- `X_pow_sub_C_irreducible_iff_of_odd`:
+* `X_pow_sub_C_irreducible_iff_of_odd`:
   For `n` odd, `X ^ n - C a` is irreducible iff `a` is not a `d`-th power for `d ∣ n` and `d ≠ 1`.
 
-TODO: criteria for even `n`. See [serge_lang_algebra] VI,§9.
+TODO: criteria for even `n`. See {cite "lang2002"}[Lang 2002], VI, §9.
 
 TODO: relate Kummer extensions of degree 2 with the class `Algebra.IsQuadraticExtension`.
 
@@ -56,6 +56,10 @@ TODO: treat the case where the characteristic `p` of the field divides `n`, so t
 contains a primitive `n`-th root of unity.
 For the Galois group part, this is Artin-Schreier theory;
 it also holds that `X ^ p - C a` is irreducible iff `a` is not a `p`-th power in `K`.
+
+## References
+
+* {cite "lang2002"}[S. Lang, _Algebra_]
 -/
 
 @[expose] public section
@@ -210,7 +214,6 @@ include hζ H in
 /-- Also see `Polynomial.separable_X_pow_sub_C_unit` -/
 theorem Polynomial.separable_X_pow_sub_C_of_irreducible : (X ^ n - C a).Separable := by
   let := Fact.mk H
-  let : Algebra K K[n√a] := inferInstance
   have hn := Nat.pos_iff_ne_zero.mpr (ne_zero_of_irreducible_X_pow_sub_C H)
   by_cases hn' : n = 1
   · rw [hn', pow_one]; exact separable_X_sub_C
@@ -294,7 +297,7 @@ def autAdjoinRootXPowSubCEquiv [NeZero n] :
     split_ifs with h
     · obtain rfl := not_imp_not.mp (fun hn ↦ ne_zero_of_irreducible_X_pow_sub_C' hn H) h
       have : (η : Kˣ) = 1 := (pow_one _).symm.trans η.prop
-      simp only [this, Units.val_one, map_one]
+      simp [this]
     · exact mul_div_cancel_right₀ _ (root_X_pow_sub_C_ne_zero' (NeZero.pos n) h)
   right_inv := by
     intro e
@@ -309,7 +312,7 @@ def autAdjoinRootXPowSubCEquiv [NeZero n] :
     · obtain rfl := not_imp_not.mp (fun hn ↦ ne_zero_of_irreducible_X_pow_sub_C' hn H) h
       rw [(pow_one _).symm.trans (root_X_pow_sub_C_pow 1 a), one_mul,
         ← AdjoinRoot.algebraMap_eq, AlgEquiv.commutes]
-    · refine div_mul_cancel₀ _ (root_X_pow_sub_C_ne_zero' (NeZero.pos n) h)
+    · exact div_mul_cancel₀ _ (root_X_pow_sub_C_ne_zero' (NeZero.pos n) h)
 
 lemma autAdjoinRootXPowSubCEquiv_root [NeZero n] (η) :
     autAdjoinRootXPowSubCEquiv hζ H η (root _) = ((η : Kˣ) : K) • root _ :=
@@ -342,7 +345,6 @@ lemma isSplittingField_AdjoinRoot_X_pow_sub_C :
     letI : Algebra K K[n√a] := inferInstance
     IsSplittingField K K[n√a] (X ^ n - C a) := by
   have := Fact.mk H
-  let : Algebra K K[n√a] := inferInstance
   constructor
   · rw [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_C,
       Polynomial.map_X]
@@ -442,7 +444,7 @@ lemma autEquivRootsOfUnity_smul [NeZero n] (σ : Gal(L/K)) :
   rw [← mem_nthRoots hn, (hζ'.map_of_injective (algebraMap K L).injective).nthRoots_eq
     (rootOfSplitsXPowSubC_pow a L)] at hα
   simp only [Multiset.mem_map, Multiset.mem_range] at hα
-  obtain ⟨i, _, rfl⟩ := hα
+  obtain ⟨i, -, rfl⟩ := hα
   simp only [← map_pow, ← Algebra.smul_def, map_smul,
     autEquivRootsOfUnity_apply_rootOfSplit hζ H L]
   exact smul_comm _ _ _
@@ -547,7 +549,7 @@ lemma irreducible_X_pow_sub_C_of_root_adjoin_eq_top
     Irreducible (X ^ (finrank K L) - C a) := by
   have : X ^ (finrank K L) - C a = minpoly K α := by
     refine minpoly.unique _ _ (monic_X_pow_sub_C _ finrank_pos.ne.symm) ?_ ?_
-    · simp only [aeval_def, eval₂_sub, eval₂_X_pow, ha, eval₂_C, sub_self]
+    · simp [aeval_def, ha]
     · intro q hq hq'
       refine le_trans ?_ (degree_le_of_dvd (minpoly.dvd _ _ hq') hq.ne_zero)
       rw [degree_X_pow_sub_C finrank_pos,

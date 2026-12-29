@@ -10,9 +10,6 @@ public import Mathlib.Topology.Algebra.Order.Polynomial
 
 import Mathlib.Algebra.Polynomial.Roots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotics of polynomial and rational functions
 

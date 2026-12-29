@@ -15,9 +15,9 @@ categories, but for definitional equality and universe issues we reprove them he
 
 ## Main results
 
-- `SnakeLemma.δ`: The connecting homomorphism guaranteed by the snake lemma.
-- `SnakeLemma.exact_δ_left`: The connecting homomorphism is exact on the right.
-- `SnakeLemma.exact_δ_right`: The connecting homomorphism is exact on the left.
+* `SnakeLemma.δ`: The connecting homomorphism guaranteed by the snake lemma.
+* `SnakeLemma.exact_δ_left`: The connecting homomorphism is exact on the right.
+* `SnakeLemma.exact_δ_right`: The connecting homomorphism is exact on the left.
 -/
 
 @[expose] public section
@@ -84,7 +84,7 @@ lemma SnakeLemma.eq_of_eq (x : K₃)
   exact ⟨_, rfl⟩
 
 /--
-**Snake Lemma**
+*Snake Lemma*
 Suppose we have an exact commutative diagram
 ```
                 K₃

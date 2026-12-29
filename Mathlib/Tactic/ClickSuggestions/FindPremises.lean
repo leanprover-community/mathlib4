@@ -19,9 +19,9 @@ public import Mathlib.Tactic.ClickSuggestions.Rewrite
 
 This file defines how to build and match with the discrimination trees, for premises that are
 
-- imported
-- from the current module
-- local hypotheses
+* imported
+* from the current module
+* local hypotheses
 
 ## Performance note
 

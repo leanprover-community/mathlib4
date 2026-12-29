@@ -16,7 +16,7 @@ import Mathlib.Algebra.CharP.Basic
 # Multiplicative characters of finite rings and fields
 
 Let `R` and `R'` be commutative rings.
-A *multiplicative character* of `R` with values in `R'` is a morphism of
+A _multiplicative character_ of `R` with values in `R'` is a morphism of
 monoids from the multiplicative monoid of `R` into that of `R'`
 that sends non-units to zero.
 
@@ -380,8 +380,7 @@ noncomputable def mulEquivToUnitHom : MulChar R R' ≃* (Rˣ →* R'ˣ) :=
     map_mul' := by
       intro χ ψ
       ext
-      simp only [Equiv.toFun_as_coe, coe_equivToUnitHom, coeToFun_mul, Pi.mul_apply,
-        MonoidHom.mul_apply, Units.val_mul]
+      simp
   }
 
 /--

@@ -28,10 +28,10 @@ over a base `X`. Here `Q = ⊤`.
 
 ## Implementation notes
 
-- We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
+* We provide the general constructor `P.Comma L R Q W` to obtain `Over X` and `Under X` as
   special cases of the more general setup.
 
-- Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
+* Most results are developed only in the case where `Q = ⊤` and `W = ⊤`, but the definition
   is setup in the general case to allow for a later generalization if needed.
 -/
 
@@ -215,7 +215,7 @@ lemma Hom.hom_left {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.left = f.
 
 lemma Hom.hom_right {X Y : P.Comma L R Q W} (f : Comma.Hom X Y) : f.hom.right = f.right := rfl
 
-/-- See Note [custom simps projection] -/
+/-- See {library_note}`custom simps projection` -/
 def Hom.Simps.hom {X Y : P.Comma L R Q W} (f : X.Hom Y) :
     X.toComma ⟶ Y.toComma :=
   f.hom
@@ -892,5 +892,30 @@ instance HasFactorization.under
       hi := hf.hi
       hp := hf.hp
     }⟩
+
+instance (f : (isomorphisms C).objectPropertyArrow.FullSubcategory) :
+    IsIso f.obj.hom :=
+  f.property
+
+variable (C) in
+/-- The equivalence between the full subcategory of `Arrow C` consisting of isomorphisms
+and the category `C`. -/
+@[implicit_reducible, simps! functor_obj functor_map inverse_obj_obj inverse_map_hom
+  counitIso_hom_app counitIso_inv_app
+  unitIso_hom_app_hom_left unitIso_hom_app_hom_right
+  unitIso_inv_app_hom_left unitIso_inv_app_hom_right]
+noncomputable def isomorphisms.fullSubcategoryObjectPropertyArrowEquivalence :
+    (isomorphisms C).objectPropertyArrow.FullSubcategory ≌ C where
+  functor := ObjectProperty.ι _ ⋙ Arrow.rightFunc
+  inverse :=
+    ObjectProperty.lift _
+      { obj X := CategoryTheory.Arrow.mk (𝟙 X)
+        map f := CategoryTheory.Arrow.homMk f f }
+      (fun X ↦ (inferInstance : IsIso (𝟙 X)) )
+  unitIso :=
+    NatIso.ofComponents
+      (fun f ↦ ObjectProperty.isoMk _
+        (CategoryTheory.Arrow.isoMk (asIso f.obj.hom) (Iso.refl _)))
+  counitIso := Iso.refl _
 
 end CategoryTheory.MorphismProperty

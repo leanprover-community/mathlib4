@@ -19,10 +19,10 @@ import Mathlib.Algebra.Algebra.Tower
 
 ## Main definitions
 
-- `WithAbs` : type synonym for a semiring which depends on an absolute value. This is
+* `WithAbs` : type synonym for a semiring which depends on an absolute value. This is
   a function that takes an absolute value on a semiring and returns the semiring. This can be used
   to assign and infer instances on a semiring that depend on absolute values.
-- `WithAbs.equiv v` : The canonical ring equivalence between `WithAbs v` and `R`.
+* `WithAbs.equiv v` : The canonical ring equivalence between `WithAbs v` and `R`.
 -/
 
 @[expose] public section

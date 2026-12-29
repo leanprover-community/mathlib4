@@ -15,14 +15,14 @@ sides of the equivalence are `Fintype`s.
 
 ## Main definitions
 
-- `Function.Embedding.toEquivRange`: computably turn an embedding of a
+* `Function.Embedding.toEquivRange`: computably turn an embedding of a
   fintype into an `Equiv` of the domain to its range
-- `Equiv.Perm.viaFintypeEmbedding : Perm α → (α ↪ β) → Perm β` extends the domain of
+* `Equiv.Perm.viaFintypeEmbedding : Perm α → (α ↪ β) → Perm β` extends the domain of
   a permutation, fixing everything outside the range of the embedding
 
 ## Implementation notes
 
-- `Function.Embedding.toEquivRange` uses a computable inverse, but one that has poor
+* `Function.Embedding.toEquivRange` uses a computable inverse, but one that has poor
   computational performance, since it operates by exhaustive search over the input `Fintype`s.
 -/
 
@@ -73,7 +73,7 @@ def Equiv.Perm.viaFintypeEmbedding : Equiv.Perm β :=
 theorem Equiv.Perm.viaFintypeEmbedding_apply_image (a : α) :
     e.viaFintypeEmbedding f (f a) = f (e a) := by
   rw [Equiv.Perm.viaFintypeEmbedding]
-  convert! Equiv.Perm.extendDomain_apply_image e (Function.Embedding.toEquivRange f) a
+  exact Equiv.Perm.extendDomain_apply_image e (Function.Embedding.toEquivRange f) a
 
 theorem Equiv.Perm.viaFintypeEmbedding_apply_mem_range {b : β} (h : b ∈ Set.range f) :
     e.viaFintypeEmbedding f b = f (e (f.invOfMemRange ⟨b, h⟩)) := by
