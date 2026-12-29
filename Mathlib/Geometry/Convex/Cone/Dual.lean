@@ -24,7 +24,6 @@ We do not provide a `ConvexCone`-valued version of `PointedCone.dual` since the 
 always contains `0`, i.e. is a pointed cone.
 Furthermore, the strict version `{y | ∀ x ∈ s, 0 < p x y}` is a candidate to the name
 `ConvexCone.dual`.
-
 -/
 
 @[expose] public section
@@ -42,7 +41,7 @@ variable {M : Type*} [AddCommMonoid M] [Module R M]
 variable {N : Type*} [AddCommMonoid N] [Module R N]
 variable {p : M →ₗ[R] N →ₗ[R] R} {s t : Set M} {y : N}
 
-local notation3 "R≥0" => {c : R // 0 ≤ c}
+local notation3 "R≥0" => Nonneg R
 
 variable (p) in
 /-- The dual cone of a set `s` with respect to a bilinear pairing `p` is the cone consisting of all
@@ -51,7 +50,8 @@ def dual (s : Set M) : PointedCone R N where
   carrier := {y | ∀ ⦃x⦄, x ∈ s → 0 ≤ p x y}
   zero_mem' := by simp
   add_mem' {u v} hu hv x hx := by rw [map_add]; exact add_nonneg (hu hx) (hv hx)
-  smul_mem' c y hy x hx := by rw [← Nonneg.coe_smul, map_smul]; exact mul_nonneg c.2 (hy hx)
+  smul_mem' c y hy x hx := by
+    rw [← Nonneg.coe_smul, map_smul]; exact mul_nonneg c.val_nonneg (hy hx)
 
 @[simp] lemma mem_dual : y ∈ dual p s ↔ ∀ ⦃x⦄, x ∈ s → 0 ≤ p x y := .rfl
 
@@ -66,9 +66,9 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `p x`. -/
-lemma dual_singleton (x : M) : dual p {x} = (positive R R).comap (p x) := by ext; simp
+lemma dual_singleton (x : M) : dual p {x} = (nonneg R R).comap (p x) := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 
@@ -105,19 +105,17 @@ lemma dual_hull (s : Set M) : dual p (hull R s) = dual p s := by
   induction hy using Submodule.span_induction with
   | mem _y h => exact hx h
   | zero => simp
-  | add y z _hy _hz hy hz => rw [map_add, add_apply]; exact add_nonneg hy hz
-  | smul t y _hy hy => rw [map_smul_of_tower, Nonneg.mk_smul, smul_apply]; exact mul_nonneg t.2 hy
-
-@[deprecated "`PointedCone.span` was renamed to `PointedCone.hull`" (since := "2026-03-22")]
-alias dual_span := dual_hull
+  | add y z _hy _hz hy hz => rw [map_add, LinearMap.add_apply]; exact add_nonneg hy hz
+  | smul t y _hy hy =>
+    rw [map_smul_of_tower, Nonneg.mk_smul, LinearMap.smul_apply]; exact mul_nonneg t.val_nonneg hy
 
 @[simp] lemma dual_sup (C D : PointedCone R M) : dual p (C ⊔ D : PointedCone R M) = dual p (C ∪ D)
   := by simp [← dual_hull]
 
 variable {M' : Type*} [AddCommMonoid M'] [Module R M']
 
-@[simp] lemma dual_image (s : Set M') (q : M' →ₗ[R] M) : dual p (q '' s) = dual (p.comp q) s :=
-  by ext; simp
+@[simp] lemma dual_image (s : Set M') (q : M' →ₗ[R] M) : dual p (q '' s) = dual (p.comp q) s := by
+  ext; simp
 
 /-- Duality with respect to a general bilinear map can be expressed as duality using the
   identity pairing. -/

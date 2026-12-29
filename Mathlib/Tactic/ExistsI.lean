@@ -6,8 +6,10 @@ Authors: Arthur Paulino, Gabriel Ebner, Moritz Doll
 module
 
 public import Mathlib.Init
+
 /-!
 # The `existsi` tactic
+
 This file defines the `existsi` tactic: its purpose is to instantiate existential quantifiers.
 Internally, it applies the `refine` tactic.
 -/
@@ -24,7 +26,7 @@ See also `exists`: `exists e₁, e₂, ⋯` is equivalent to `existsi e₁, e₂
 
 Examples:
 
-```lean
+```code lean
 example : ∃ x : Nat, x = x := by
   existsi 42
   rfl

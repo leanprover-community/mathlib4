@@ -39,7 +39,7 @@ same context.  This file plays it safe and uses `def` rather than `instance` for
 users can choose which instances to use at the point of use.
 
 For example, here's how you can use an `Invertible 1` instance:
-```lean
+```code lean
 variable {α : Type*} [Monoid α]
 
 def something_that_needs_inverses (x : α) [Invertible x] := sorry
@@ -67,12 +67,11 @@ their name.
 We modify this file according to the above pattern only as needed; therefore, most `@[simp]` lemmas
 here are not part of such a duplicate pair. This is not (yet) intended as a permanent solution.
 
-See Zulip: [https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Invertible.201.20simps/near/320558233]
+See Zulip: {url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/Invertible.201.20simps/near/320558233`
 
 ## Tags
 
 invertible, inverse element, invOf, a half, one half, a third, one third, ½, ⅓
-
 -/
 
 @[expose] public section
@@ -179,7 +178,7 @@ theorem Invertible.congr [Invertible a] [Invertible b] (h : a = b) :
 end Monoid
 
 /-- If `r` is invertible and `s = r` and `si = ⅟r`, then `s` is invertible with `⅟s = si`. -/
-@[implicit_reducible]
+@[instance_reducible]
 def Invertible.copy' [MulOneClass α] {r : α} (hr : Invertible r) (s : α) (si : α) (hs : s = r)
     (hsi : si = ⅟r) : Invertible s where
   invOf := si
@@ -192,7 +191,7 @@ abbrev Invertible.copy [MulOneClass α] {r : α} (hr : Invertible r) (s : α) (h
   hr.copy' _ _ hs rfl
 
 /-- Each element of a group is invertible. -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleOfGroup [Group α] (a : α) : Invertible a :=
   ⟨a⁻¹, inv_mul_cancel a, mul_inv_cancel a⟩
 
@@ -201,7 +200,7 @@ theorem invOf_eq_group_inv [Group α] (a : α) [Invertible a] : ⅟a = a⁻¹ :=
   invOf_eq_right_inv (mul_inv_cancel a)
 
 /-- `1` is the inverse of itself -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleOne [Monoid α] : Invertible (1 : α) :=
   ⟨1, mul_one _, one_mul _⟩
 
@@ -224,7 +223,7 @@ theorem invOf_inj [Monoid α] {a b : α} [Invertible a] [Invertible b] : ⅟a = 
   ⟨invertible_unique _ _, invertible_unique _ _⟩
 
 /-- `⅟b * ⅟a` is the inverse of `a * b` -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleMul [Monoid α] (a b : α) [Invertible a] [Invertible b] : Invertible (a * b) :=
   ⟨⅟b * ⅟a, by simp [← mul_assoc], by simp [← mul_assoc]⟩
 
@@ -264,12 +263,12 @@ theorem mul_right_eq_iff_eq_mul_invOf : a * c = b ↔ a = b * ⅟c := by
 variable [IsDedekindFiniteMonoid α] (a b : α)
 
 /-- An element in a Dedekind-finite monoid is invertible if it has a left inverse. -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleOfLeftInverse (h : b * a = 1) : Invertible a :=
   ⟨b, h, mul_eq_one_symm h⟩
 
 /-- An element in a Dedekind-finite monoid is invertible if it has a right inverse. -/
-@[implicit_reducible]
+@[instance_reducible]
 def invertibleOfRightInverse (h : a * b = 1) : Invertible a :=
   ⟨b, mul_eq_one_symm h, h⟩
 

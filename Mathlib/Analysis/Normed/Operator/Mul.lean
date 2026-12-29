@@ -5,7 +5,6 @@ Authors: Jan-David Salchow, Sébastien Gouëzel, Jean Lo
 -/
 module
 
-public import Mathlib.Algebra.Algebra.Bilinear
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
 /-!
@@ -19,7 +18,6 @@ of multiplication and scalar-multiplication operations in normed algebras and no
 
 suppress_compilation
 
-open Metric
 open scoped NNReal Topology Uniformity
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
@@ -53,12 +51,12 @@ theorem opNorm_mul_le : ‖mul 𝕜 R‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
 /-- Multiplication on the left in a non-unital normed algebra `R` as a non-unital algebra
-homomorphism into the algebra of *continuous* linear maps. This is the left regular representation
+homomorphism into the algebra of _continuous_ linear maps. This is the left regular representation
 of `A` acting on itself.
 
 This has more algebraic structure than `ContinuousLinearMap.mul`, but there is no longer continuity
 bundled in the first coordinate.  An alternative viewpoint is that this upgrades
-`NonUnitalAlgHom.lmul` from a homomorphism into linear maps to a homomorphism into *continuous*
+`NonUnitalAlgHom.lmul` from a homomorphism into linear maps to a homomorphism into _continuous_
 linear maps. -/
 def _root_.NonUnitalAlgHom.Lmul : R →ₙₐ[𝕜] R →L[𝕜] R :=
   { mul 𝕜 R with
@@ -94,7 +92,6 @@ theorem opNorm_mulLeftRight_le :
     ‖mulLeftRight 𝕜 R‖ ≤ 1 :=
   opNorm_le_bound _ zero_le_one fun x => (one_mul ‖x‖).symm ▸ opNorm_mulLeftRight_apply_le 𝕜 R x
 
-
 /-- This is a mixin class for non-unital normed algebras which states that the left-regular
 representation of the algebra on itself is isometric. Every unital normed algebra with `‖1‖ = 1` is
 a regular normed algebra (see `NormedAlgebra.instRegularNormedAlgebra`). In addition, so is every
@@ -112,7 +109,7 @@ instance _root_.NormedAlgebra.instRegularNormedAlgebra {𝕜 R : Type*} [Nontriv
     [SeminormedRing R] [NormedAlgebra 𝕜 R] [NormOneClass R] : RegularNormedAlgebra 𝕜 R where
   isometry_mul' := AddMonoidHomClass.isometry_of_norm (mul 𝕜 R) <|
     fun x => le_antisymm (opNorm_mul_apply_le _ _ _) <| by
-      convert! ratio_le_opNorm ((mul 𝕜 R) x) (1 : R)
+      convert ratio_le_opNorm ((mul 𝕜 R) x) (1 : R)
       simp [norm_one]
 
 variable [RegularNormedAlgebra 𝕜 R]
@@ -126,7 +123,7 @@ lemma opNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖ = ‖x‖ :=
 
 @[simp]
 lemma opNNNorm_mul_apply (x : R) : ‖mul 𝕜 R x‖₊ = ‖x‖₊ :=
-  Subtype.ext <| opNorm_mul_apply 𝕜 R x
+  Nonneg.ext <| opNorm_mul_apply 𝕜 R x
 
 /-- Multiplication in a normed algebra as a linear isometry to the space of
 continuous linear maps. -/
@@ -170,12 +167,6 @@ lemma toSpanSingletonLIE_apply (x : E) : toSpanSingletonLIE 𝕜 E x = toSpanSin
 @[simp] lemma toContinuousLinearEquiv_toSpanSingletonLIE :
     (toSpanSingletonLIE 𝕜 E).toContinuousLinearEquiv = toSpanSingletonCLE := rfl
 
-@[deprecated "Use the reverse of `toSpanSingletonLE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_selfₗ := toSpanSingletonLE
-
-@[deprecated "Use the reverse of `toSpanSingletonLIE`." (since := "2026-05-21")]
-alias ring_lmap_equiv_self := toSpanSingletonLIE
-
 end RingEquiv
 
 end MultiplicationLinear
@@ -188,7 +179,7 @@ variable [NormedAlgebra 𝕜 R] [Module R E] [IsBoundedSMul R E] [IsScalarTower 
 /-- Scalar multiplication as a continuous bilinear map. -/
 def lsmul : R →L[𝕜] E →L[𝕜] E :=
   ((Algebra.lsmul 𝕜 𝕜 E).toLinearMap : R →ₗ[𝕜] E →ₗ[𝕜] E).mkContinuous₂ 1 fun c x => by
-    simpa only [one_mul] using norm_smul_le c x
+    simpa only [one_mul] using! norm_smul_le c x
 
 @[simp]
 theorem lsmul_apply (c : R) (x : E) : lsmul 𝕜 R c x = c • x :=
@@ -210,11 +201,20 @@ variable {R 𝕜}
 theorem opNorm_lsmul_apply_le (x : R) : ‖(lsmul 𝕜 R x : E →L[𝕜] E)‖ ≤ ‖x‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg x) fun y => norm_smul_le x y
 
+theorem opNNNorm_lsmul_apply_le (x : R) : ‖(lsmul 𝕜 R x : E →L[𝕜] E)‖₊ ≤ ‖x‖₊ :=
+  ContinuousLinearMap.opNNNorm_le_bound _ _ fun y => nnNorm_smul_le x y
+
 /-- The norm of `lsmul` is at most 1 in any semi-normed group. -/
-theorem opNorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ ≤ 1 := by
-  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => ?_
-  simp_rw [one_mul]
-  exact opNorm_lsmul_apply_le _
+theorem opNorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ ≤ 1 :=
+  LinearMap.mkContinuous₂_norm_le _ zero_le_one _
+
+theorem opNNNorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖₊ ≤ 1 := by
+  rw [← NNReal.coe_le_coe]
+  simpa using opNorm_lsmul_le
+
+theorem opENorm_lsmul_le : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ₑ ≤ 1 := by
+  rw [eNorm_eq_nnNorm]
+  simpa using opNNNorm_lsmul_le
 
 end SMulLinear
 
@@ -238,11 +238,13 @@ variable [SMulCommClass 𝕜 R R] [RegularNormedAlgebra 𝕜 R] [Nontrivial R]
 theorem opNorm_mul : ‖mul 𝕜 R‖ = 1 :=
   (mulₗᵢ 𝕜 R).norm_toContinuousLinearMap
 
-
 @[simp]
 theorem opNNNorm_mul : ‖mul 𝕜 R‖₊ = 1 :=
-  Subtype.ext <| opNorm_mul 𝕜 R
+  Nonneg.ext <| opNorm_mul 𝕜 R
 
+@[simp]
+theorem opENorm_mul : ‖mul 𝕜 R‖ₑ = 1 := by
+  simp [eNorm_eq_nnNorm]
 
 end
 
@@ -258,6 +260,43 @@ theorem opNorm_lsmul [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E] 
   obtain ⟨y, hy⟩ := exists_ne (0 : E)
   refine le_of_mul_le_mul_right ?_ (norm_pos_iff.mpr hy)
   simpa using le_of_opNorm_le _ (h 1) y
+
+@[simp]
+theorem opNNNorm_lsmul [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E] [NormSMulClass R E]
+    [IsScalarTower 𝕜 R E] [Nontrivial E] : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖₊ = 1 := by
+  rw [← NNReal.coe_inj]
+  simp
+
+@[simp]
+theorem opENorm_lsmul [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E] [NormSMulClass R E]
+    [IsScalarTower 𝕜 R E] [Nontrivial E] : ‖(lsmul 𝕜 R : R →L[𝕜] E →L[𝕜] E)‖ₑ = 1 := by
+  simp [eNorm_eq_nnNorm]
+
+/-- The norm of `lsmul x` equals `‖x‖` in any nontrivial normed group.
+
+This is `ContinuousLinearMap.opNorm_lsmul_apply_le` as an equality. -/
+@[simp]
+theorem opNorm_lsmul_apply [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E]
+    [NormSMulClass R E] [IsScalarTower 𝕜 R E] [Nontrivial E] {a : R} :
+    ‖(lsmul 𝕜 R a : E →L[𝕜] E)‖ = ‖a‖ := by
+  refine ContinuousLinearMap.opNorm_eq_of_bounds (norm_nonneg _) (fun x => ?_) fun N _ h => ?_
+  · simp [norm_smul]
+  obtain ⟨y, hy⟩ := exists_ne (0 : E)
+  refine le_of_mul_le_mul_right ?_ (norm_pos_iff.mpr hy)
+  simpa [norm_smul] using h y
+
+@[simp]
+theorem opNNNorm_lsmul_apply [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E]
+    [NormSMulClass R E] [IsScalarTower 𝕜 R E] [Nontrivial E] {a : R} :
+    ‖(lsmul 𝕜 R a : E →L[𝕜] E)‖₊ = ‖a‖₊ := by
+  rw [← NNReal.coe_inj]
+  simp
+
+@[simp]
+theorem opENorm_lsmul_apply [NormedDivisionRing R] [NormedAlgebra 𝕜 R] [Module R E]
+    [NormSMulClass R E] [IsScalarTower 𝕜 R E] [Nontrivial E] {a : R} :
+    ‖(lsmul 𝕜 R a : E →L[𝕜] E)‖ₑ = ‖a‖ₑ := by
+  simp [eNorm_eq_nnNorm]
 
 end ContinuousLinearMap
 

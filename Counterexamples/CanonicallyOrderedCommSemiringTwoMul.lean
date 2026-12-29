@@ -3,8 +3,10 @@ Copyright (c) 2021 Damiano Testa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Damiano Testa
 -/
-import Mathlib.Algebra.Ring.Subsemiring.Order
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Algebra.Ring.Subsemiring.Order
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # A canonically ordered commutative semiring where multiplication by 2 is not injective
@@ -18,20 +20,19 @@ Recall that a canonically ordered commutative semiring is a commutative semiring
 ordering that is "canonical" in the sense that the inequality `a ≤ b` holds if and only if there is
 a `c` such that `a + c = b`.  There are several compatibility conditions among
 addition/multiplication and the order relation.  The point of the counterexample is to show that
-monotonicity of multiplication cannot be strengthened to **strict** monotonicity.
+monotonicity of multiplication cannot be strengthened to *strict* monotonicity.
 
 Reference:
-https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology
+{url}`https://leanprover.zulipchat.com/#narrow/stream/113489-new-members/topic/canonically_ordered.20pathology`
 -/
 
-
+@[expose] public section
 
 namespace Counterexample
 
 theorem mem_zmod_2 (a : ZMod 2) : a = 0 ∨ a = 1 := by
-  rcases a with ⟨_ | _, _ | _ | _ | _⟩
-  · exact Or.inl rfl
-  · exact Or.inr rfl
+  revert a
+  decide
 
 theorem add_self_zmod_2 (a : ZMod 2) : a + a = 0 := by rcases mem_zmod_2 a with (rfl | rfl) <;> rfl
 
@@ -168,7 +169,7 @@ theorem exists_add_of_le : ∀ a b : L, a ≤ b → ∃ c, b = a + c := by
   rintro a ⟨b, _⟩ (⟨rfl, rfl⟩ | h)
   · exact ⟨0, (add_zero _).symm⟩
   · exact
-      ⟨⟨b - a.1, fun H => (tsub_pos_of_lt h).ne' (Prod.mk_inj.1 H).1⟩,
+      ⟨⟨b - a.val, fun H => (tsub_pos_of_lt h).ne' (Prod.mk_inj.1 H).1⟩,
         Subtype.ext <| Prod.ext (add_tsub_cancel_of_le h.le).symm (add_sub_cancel _ _).symm⟩
 
 theorem le_self_add : ∀ a b : L, a ≤ a + b := by
@@ -212,8 +213,7 @@ instance : NoZeroDivisors L where
 -/
 example : ∃ a b : L, a ≠ b ∧ 2 * a = 2 * b := by
   refine ⟨⟨(1, 0), by simp⟩, 1, fun h : (⟨(1, 0), _⟩ : L) = ⟨⟨1, 1⟩, _⟩ => ?_, rfl⟩
-  obtain F : (0 : ZMod 2) = 1 := congr_arg (fun j : L => j.1.2) h
-  cases F
+  cases congr($(h).val.2)
 
 end ExL
 

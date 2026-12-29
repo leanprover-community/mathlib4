@@ -18,7 +18,6 @@ The initial intended application is tensor product of presheaves.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 open CategoryTheory
@@ -39,7 +38,7 @@ variable (F G F' G' : C ⥤ D)
 /-- (An auxiliary definition for `functorCategoryMonoidal`.)
 Tensor product of functors `C ⥤ D`, when `D` is monoidal.
 -/
-@[simps]
+@[simps, implicit_reducible]
 def tensorObj : C ⥤ D where
   obj X := F.obj X ⊗ G.obj X
   map f := F.map f ⊗ₘ G.map f
@@ -232,7 +231,6 @@ instance (E : Type*) [Category* E] [MonoidalCategory E] (e : C ≌ D) :
     (e.congrLeft (E := E)).inverse.Monoidal :=
   inferInstanceAs ((Functor.whiskeringLeft _ _ E).obj e.functor).Monoidal
 
-set_option backward.isDefEq.respectTransparency false in
 instance (E : Type*) [Category* E] [MonoidalCategory E] (e : C ≌ D) :
     (e.congrLeft (E := E)).IsMonoidal where
   leftAdjoint_μ X Y := by
