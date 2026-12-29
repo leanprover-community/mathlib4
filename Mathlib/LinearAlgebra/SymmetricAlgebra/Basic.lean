@@ -283,7 +283,7 @@ theorem map_surjective_iff {f : M →ₗ[R] N} :
     map_surjective⟩
 
 /-- The isomorphism of symmetric algebras induced by a linear equivalence. -/
-def equivOfLinearEquiv (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
+def congr (e : M ≃ₗ[R] N) : SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
   .ofAlgHom (map e) (map e.symm) (by simp) (by simp)
 
 @[simp]
