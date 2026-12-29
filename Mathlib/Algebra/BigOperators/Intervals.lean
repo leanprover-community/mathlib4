@@ -8,7 +8,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
 public import Mathlib.Algebra.Order.Interval.Finset.Basic
 public import Mathlib.Algebra.Order.Sub.Basic
-public import Mathlib.Data.Fintype.BigOperators
+
+import Mathlib.Data.Fintype.BigOperators
 
 /-!
 # Results about big operators over intervals
@@ -25,7 +26,7 @@ variable {α G M : Type*}
 namespace Finset
 
 section Generic
-variable [CommMonoid M] {s₂ s₁ s : Finset α} {a : α} {g f : α → M}
+variable [CommMonoid M] {s : Finset α} {a : α} {f : α → M}
 
 @[to_additive]
 theorem prod_Ico_add' [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
@@ -132,6 +133,7 @@ theorem prod_Ico_eq_prod_range (f : ℕ → M) (m n : ℕ) :
   · replace h := h.le
     rw [Ico_eq_empty_of_le h, tsub_eq_zero_iff_le.mpr h, range_zero, prod_empty, prod_empty]
 
+@[to_additive]
 theorem prod_Ico_reflect (f : ℕ → M) (k : ℕ) {m n : ℕ} (h : m ≤ n + 1) :
     (∏ j ∈ Ico k m, f (n - j)) = ∏ j ∈ Ico (n + 1 - m) (n + 1 - k), f j := by
   have : ∀ i < m, i ≤ n := by
@@ -141,17 +143,14 @@ theorem prod_Ico_reflect (f : ℕ → M) (k : ℕ) {m n : ℕ} (h : m ≤ n + 1)
   · rw [← Nat.Ico_image_const_sub_eq_Ico (this _ hkm)]
     refine (prod_image ?_).symm
     simp only [mem_Ico, Set.InjOn, mem_coe]
-    rintro i ⟨_, im⟩ j ⟨_, jm⟩ Hij
+    rintro i ⟨-, im⟩ j ⟨-, jm⟩ Hij
     rw [← tsub_tsub_cancel_of_le (this _ im), Hij, tsub_tsub_cancel_of_le (this _ jm)]
   · have : n + 1 - k ≤ n + 1 - m := by
       rw [tsub_le_tsub_iff_left h]
       exact hkm
     simp only [hkm, Ico_eq_empty_of_le, prod_empty, Ico_eq_empty_of_le this]
 
-theorem sum_Ico_reflect {δ : Type*} [AddCommMonoid δ] (f : ℕ → δ) (k : ℕ) {m n : ℕ}
-    (h : m ≤ n + 1) : (∑ j ∈ Ico k m, f (n - j)) = ∑ j ∈ Ico (n + 1 - m) (n + 1 - k), f j :=
-  @prod_Ico_reflect (Multiplicative δ) _ f k m n h
-
+@[to_additive]
 theorem prod_range_reflect (f : ℕ → M) (n : ℕ) :
     (∏ j ∈ range n, f (n - 1 - j)) = ∏ j ∈ range n, f j := by
   cases n
@@ -159,10 +158,6 @@ theorem prod_range_reflect (f : ℕ → M) (n : ℕ) :
   · simp only [← Nat.Ico_zero_eq_range, Nat.succ_sub_succ_eq_sub, tsub_zero]
     rw [prod_Ico_reflect _ _ le_rfl]
     simp
-
-theorem sum_range_reflect {δ : Type*} [AddCommMonoid δ] (f : ℕ → δ) (n : ℕ) :
-    (∑ j ∈ range n, f (n - 1 - j)) = ∑ j ∈ range n, f j :=
-  @prod_range_reflect (Multiplicative δ) _ f n
 
 @[simp]
 theorem prod_Ico_id_eq_factorial : ∀ n : ℕ, (∏ x ∈ Ico 1 (n + 1), x) = n !
@@ -205,7 +200,7 @@ end Generic
 section Nat
 
 variable {M : Type*}
-variable (f g : ℕ → M) {m n : ℕ}
+variable (f : ℕ → M) {m n : ℕ}
 
 section Group
 
@@ -236,7 +231,7 @@ theorem prod_Ico_div (hmn : m ≤ n) : ∏ i ∈ Ico m n, f (i + 1) / f i = f n 
 theorem prod_Icc_div (hmn : m ≤ n) (f : ℕ → M) :
     ∏ i ∈ Icc m n, f (i + 1) / f i = f (n + 1) / f m := by
   rw [← Finset.Ico_add_one_right_eq_Icc, prod_Ico_div]
-  omega
+  lia
 
 end Group
 
@@ -251,27 +246,35 @@ lemma Finset.prod_fin_Icc_eq_prod_nat_Icc [CommMonoid α] {n : ℕ} (a b : Fin n
   rw [← prod_ite_mem_eq, prod_fin_eq_prod_range]
   apply prod_congr_of_eq_on_inter <;> grind
 
-/-- Telescopic product over `Fin`. -/
-@[to_additive /-- Telescopic sum over `Fin`. -/]
+/-- Telescopic product over an `Iic` of `Fin`. -/
+@[to_additive /-- Telescopic sum over an `Iic` of `Fin`. -/]
 lemma Fin.prod_Iic_div [CommGroup M] {n : ℕ} (a : Fin n) (f : Fin (n + 1) → M) :
     ∏ i ∈ Iic a, (f i.succ / f i.castSucc) = f a.succ / f 0 := by
   rw [← prod_ite_mem_eq, prod_fin_eq_prod_range]
-  convert! prod_range_div (fun i ↦ if hi : i < n + 1 then f ⟨i, hi⟩ else 1) (a + 1) using 1 with k
-    hk
-  · exact prod_congr_of_eq_on_inter (by grind) (by grind) (by simp_all; grind)
+  convert prod_range_div (fun i ↦ if hi : i < n + 1 then f ⟨i, hi⟩ else 1) (a + 1) using 1 with k hk
+  · exact prod_congr_of_eq_on_inter (by grind) (by grind) (by simp; grind)
   · grind
 
-/-- Telescopic product over `Fin`. -/
-@[to_additive /-- Telescopic sum over `Fin`. -/]
+/-- Telescopic product over an `Icc` of `Fin`. -/
+@[to_additive /-- Telescopic sum over an `Icc` of `Fin`. -/]
 lemma Fin.prod_Icc_div [CommGroup M] {n : ℕ} {a b : Fin n} (hab : a ≤ b)
     (f : Fin (n + 1) → M) :
     ∏ i ∈ Icc a b, (f i.succ / f i.castSucc) = f b.succ / f a.castSucc := by
   rw [prod_fin_Icc_eq_prod_nat_Icc]
   convert! Finset.prod_Icc_div (Fin.le_def.1 hab) (fun i ↦ if hi : i < n + 1 then f ⟨i, hi⟩ else 1)
-  · simp_all
+  · simp
     grind
   · grind
-  · simp only [Order.lt_add_one_iff, is_le', ↓reduceDIte]
-    rfl
+  · simp [Fin.castSucc_mk n a a.isLt]
+
+/-- Telescopic product over `Fin`. -/
+@[to_additive /-- Telescopic sum over `Fin`. -/]
+lemma Fin.prod_univ_div [CommGroup M] {n : ℕ} (f : Fin (n + 1) → M) :
+    ∏ (i : Fin n), (f i.succ / f i.castSucc) = f (Fin.last n) / f 0 := by
+  rw [prod_fin_eq_prod_range]
+  convert prod_range_div (fun i ↦ if hi : i < n + 1 then f ⟨i, hi⟩ else 1) n using 1
+  · congr!
+    grind [castSucc_mk]
+  · grind
 
 end Fin

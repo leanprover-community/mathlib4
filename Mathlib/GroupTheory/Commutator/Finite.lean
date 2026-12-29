@@ -5,12 +5,12 @@ Authors: Jordan Brown, Thomas Browning, Patrick Lutz
 -/
 module
 
-public import Mathlib.Algebra.Group.Subgroup.Finite
-public import Mathlib.GroupTheory.Commutator.Basic
-public import Mathlib.GroupTheory.Rank
 public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.Rank
 
 /-!
+# Commutators of finite direct products
+
 The commutator of a finite direct product is contained in the direct product of the commutators.
 -/
 
@@ -32,26 +32,27 @@ theorem commutator_pi_pi_of_finite {η : Type*} [Finite η] {Gs : η → Type*} 
     rw [pi_le_iff]
     intro i hi
     rw [map_commutator]
-    apply commutator_mono <;>
-      · rw [le_pi_iff]
-        intro j _hj
-        rintro _ ⟨x, hx, rfl⟩
-        by_cases h : j = i
-        · subst h
-          simpa using hx
-        · simp [h, one_mem]
+    apply commutator_mono
+    all_goals
+      rw [le_pi_iff]
+      intro j _hj
+      rintro - ⟨x, hx, rfl⟩
+      by_cases h : j = i
+      · subst h
+        simpa using hx
+      · simp [h, one_mem]
 
 variable [Finite (commutatorSet G)]
 
-instance : Group.FG (_root_.commutator G) := by
-  rw [commutator_eq_closure]; apply Group.closure_finite_fg
+instance : IsMulFG (_root_.commutator G) := by
+  rw [commutator_eq_closure]; infer_instance
 
 variable (G) in
 lemma rank_commutator_le_card : Group.rank (_root_.commutator G) ≤ Nat.card (commutatorSet G) := by
   rw [Subgroup.rank_congr (commutator_eq_closure G)]
   apply Subgroup.rank_closure_finite_le_nat_card
 
-variable [Group.FG G]
+variable [IsMulFG G]
 
 instance finiteIndex_center : FiniteIndex (center G) := by
   obtain ⟨S, -, hS⟩ := Group.rank_spec G
@@ -84,8 +85,8 @@ variable [Finite (commutatorSet G)]
 
 instance : Finite (commutatorRepresentatives G) := Set.finite_coe_iff.mpr (Set.finite_range _)
 
-instance closureCommutatorRepresentatives_fg : Group.FG (closureCommutatorRepresentatives G) :=
-  Group.closure_finite_fg _
+instance closureCommutatorRepresentatives_fg : IsMulFG (closureCommutatorRepresentatives G) :=
+  inferInstanceAs (IsMulFG (closure _))
 
 variable (G) in
 lemma rank_closureCommutatorRepresentatives_le :

@@ -6,7 +6,6 @@ Authors: Geoffrey Irving
 module
 
 public import Mathlib.Analysis.Analytic.Constructions
-public import Mathlib.Analysis.Analytic.ChangeOrigin
 
 /-!
 # Properties of analyticity restricted to a set
@@ -25,8 +24,6 @@ ambient space, which allows us to relate `AnalyticWithinAt` to analyticity of a 
 
 public section
 
-noncomputable section
-
 open scoped Topology Filter ENNReal
 open Set Filter Metric
 
@@ -36,7 +33,7 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-!
-### Basic properties
+## Basic properties
 -/
 
 /-- `AnalyticWithinAt` is trivial if `{x} ∈ 𝓝[s] x` -/
@@ -45,7 +42,7 @@ lemma analyticWithinAt_of_singleton_mem {f : E → F} {s : Set E} {x : E} (h : {
   rcases mem_nhdsWithin.mp h with ⟨t, ot, xt, st⟩
   rcases Metric.mem_nhds_iff.mp (ot.mem_nhds xt) with ⟨r, r0, rt⟩
   exact ⟨constFormalMultilinearSeries 𝕜 E (f x), .ofReal r,
-  { r_le := by simp only [FormalMultilinearSeries.constFormalMultilinearSeries_radius, le_top]
+  { r_le := by simp
     r_pos := by positivity
     hasSum := by
       intro y ys yr
@@ -57,7 +54,7 @@ lemma analyticWithinAt_of_singleton_mem {f : E → F} {s : Set E} {x : E} (h : {
         · exact st (x + y) (rt (by simpa using yr)) ys
       simp only [this]
       apply (hasFPowerSeriesOnBall_const (e := 0)).hasSum
-      simp only [eball_top, mem_univ] }⟩
+      simp }⟩
 
 /-- If `f` is `AnalyticOn` near each point in a set, it is `AnalyticOn` the set -/
 lemma analyticOn_of_locally_analyticOn {f : E → F} {s : Set E}
@@ -79,7 +76,7 @@ lemma analyticOn_of_locally_analyticOn {f : E → F} {s : Set E}
           · simp
           · simp only [mem_insert_iff, add_eq_left, mem_inter_iff, ys, true_and]
             apply Or.inr (ru ?_)
-            simp only [mem_ball, dist_self_add_left, yr]
+            simp [yr]
         · simp only [mem_eball, yr] }⟩
 
 /-- On open sets, `AnalyticOnNhd` and `AnalyticOn` coincide -/
@@ -98,10 +95,10 @@ lemma IsOpen.analyticOn_iff_analyticOnNhd {f : E → F} {s : Set E} (hs : IsOpen
       refine fp.hasSum ?_ ym.2
       apply mem_insert_of_mem
       apply rs
-      simp only [mem_ball, dist_self_add_left, ym.1] }⟩
+      simp [ym.1] }⟩
 
 /-!
-### Equivalence to analyticity of a local extension
+## Equivalence to analyticity of a local extension
 
 We show that `HasFPowerSeriesWithinOnBall`, `HasFPowerSeriesWithinAt`, and `AnalyticWithinAt` are
 equivalent to the existence of a local extension with full analyticity.  We do not yet show a
@@ -119,7 +116,7 @@ lemma hasFPowerSeriesWithinOnBall_iff_exists_hasFPowerSeriesOnBall [CompleteSpac
   · intro h
     refine ⟨fun y ↦ p.sum (y - x), ?_, ?_⟩
     · intro y ⟨ys,yb⟩
-      simp only [mem_eball, edist_eq_enorm_sub] at yb
+      simp only [mem_eball, eDist_eq_eNorm_sub] at yb
       have e0 := p.hasSum (x := y - x) ?_
       · have e1 := (h.hasSum (y := y - x) ?_ ?_)
         · simp only [add_sub_cancel] at e1
@@ -140,7 +137,7 @@ lemma hasFPowerSeriesWithinOnBall_iff_exists_hasFPowerSeriesOnBall [CompleteSpac
     rw [hfg]
     · exact hg.hasSum lt
     · refine ⟨ys, ?_⟩
-      simpa only [mem_eball, edist_eq_enorm_sub, add_sub_cancel_left, sub_zero] using lt
+      simpa only [mem_eball, eDist_eq_eNorm_sub, add_sub_cancel_left, sub_zero] using lt
 
 /-- `f` has power series `p` at `x` iff some local extension of `f` has that series -/
 lemma hasFPowerSeriesWithinAt_iff_exists_hasFPowerSeriesAt [CompleteSpace F] {f : E → F}

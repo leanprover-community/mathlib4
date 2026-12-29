@@ -3,7 +3,9 @@ Copyright (c) 2025 Jeremy Tan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jeremy Tan
 -/
-import Mathlib.Geometry.Euclidean.Triangle
+module
+
+public import Mathlib.Geometry.Euclidean.Triangle
 
 /-!
 # IMO 2001 Q5
@@ -13,7 +15,7 @@ Let `ABC` be a triangle. Let `AP` bisect `∠BAC` and let `BQ` bisect `∠ABC`, 
 
 ## Solution
 
-We follow the solution from https://web.evanchen.cc/exams/IMO-2001-notes.pdf.
+We follow the solution from {url}`https://web.evanchen.cc/exams/IMO-2001-notes.pdf`.
 
 Let `x = ∠ABQ = ∠QBC`; it must be in `(0°, 60°)`. By angle chasing and the law of sines we derive
 ```
@@ -21,6 +23,8 @@ Let `x = ∠ABQ = ∠QBC`; it must be in `(0°, 60°)`. By angle chasing and the
 ```
 Solving this equation gives `x = 40°`, yielding `∠ABC = 80°` and `∠ACB = 40°`.
 -/
+
+@[expose] public section
 
 open Affine EuclideanGeometry
 open scoped Real
@@ -140,7 +144,7 @@ lemma AQB_eq : ∠ s.A s.Q s.B = 2 * π / 3 - s.x := by
   grind
 
 /-- A macro for applying the bounds on `x`, `x_pos` and `x_lt_pi_div_three`. -/
-macro (name := bx) "bx" : tactic => `(tactic| linarith [s.x_pos, s.x_lt_pi_div_three])
+local macro (name := bx) "bx" : tactic => `(tactic| linarith [s.x_pos, s.x_lt_pi_div_three])
 
 /-! ### Trigonometric reduction using the law of sines -/
 
