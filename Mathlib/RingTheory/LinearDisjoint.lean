@@ -320,7 +320,7 @@ include H in
 /-- If `A` and `B` are subalgebras in a domain `S` over `R`, and if they are
 linearly disjoint, then `A ⊗[R] B` is also a domain. -/
 theorem isDomain [IsDomain S] : IsDomain (A ⊗[R] B) :=
-  H.injective.isDomain (A.mulMap B).toRingHom
+  H.injective.isDomain (A.mulMap B)
 
 /-- If `A` and `B` are `R`-algebras, such that there exists a domain `S` over `R`
 such that `A` and `B` inject into it and their images are linearly disjoint,
@@ -628,8 +628,8 @@ theorem _root_.Algebra.TensorProduct.not_isField_of_transcendental
   let fb : B →ₐ[R] A ⊗[R] B := Algebra.TensorProduct.includeRight
   have hfa : Function.Injective fa := Algebra.TensorProduct.includeLeft_injective hb
   have hfb : Function.Injective fb := Algebra.TensorProduct.includeRight_injective ha
-  have := hfa.isDomain fa.toRingHom
-  have := hfb.isDomain fb.toRingHom
+  have := hfa.isDomain fa
+  have := hfb.isDomain fb
   have := ha.isDomain _
   have : Module.Flat R (toSubmodule fa.range) :=
     .of_linearEquiv (AlgEquiv.ofInjective fa hfa).symm.toLinearEquiv

@@ -27,8 +27,10 @@ instance coePNat : Coe Nat.Primes ℕ+ :=
   ⟨toPNat⟩
 
 @[norm_cast]
-theorem coe_pnat_nat (p : Nat.Primes) : ((p : ℕ+) : ℕ) = p :=
+theorem val_coe_pnat (p : Nat.Primes) : ((p : ℕ+) : ℕ) = p :=
   rfl
+
+@[deprecated (since := "2026-12-27")] alias coe_pnat_nat := val_coe_pnat
 
 theorem coe_pnat_injective : Function.Injective ((↑) : Nat.Primes → ℕ+) := fun p q h =>
   Subtype.ext (by injection h)
@@ -57,12 +59,16 @@ def lcm (n m : ℕ+) : ℕ+ :=
     exact pos_of_dvd_of_pos (Dvd.intro (Nat.gcd (n : ℕ) (m : ℕ)) rfl) h⟩
 
 @[simp, norm_cast]
-theorem gcd_coe (n m : ℕ+) : (gcd n m : ℕ) = Nat.gcd n m :=
+theorem val_gcd (n m : ℕ+) : (gcd n m : ℕ) = Nat.gcd n m :=
   rfl
 
+@[deprecated (since := "2026-12-27")] alias gcd_coe := val_gcd
+
 @[simp, norm_cast]
-theorem lcm_coe (n m : ℕ+) : (lcm n m : ℕ) = Nat.lcm n m :=
+theorem val_lcm (n m : ℕ+) : (lcm n m : ℕ) = Nat.lcm n m :=
   rfl
+
+@[deprecated (since := "2026-12-27")] alias lcm_coe := val_lcm
 
 theorem gcd_dvd_left (n m : ℕ+) : gcd n m ∣ n :=
   dvd_iff.2 (Nat.gcd_dvd_left (n : ℕ) (m : ℕ))
@@ -83,7 +89,7 @@ theorem lcm_dvd {m n k : ℕ+} (hm : m ∣ k) (hn : n ∣ k) : lcm m n ∣ k :=
   dvd_iff.2 (@Nat.lcm_dvd (m : ℕ) (n : ℕ) (k : ℕ) (dvd_iff.1 hm) (dvd_iff.1 hn))
 
 theorem gcd_mul_lcm (n m : ℕ+) : gcd n m * lcm n m = n * m :=
-  Subtype.ext (Nat.gcd_mul_lcm (n : ℕ) (m : ℕ))
+  Pos.ext (Nat.gcd_mul_lcm (n : ℕ) (m : ℕ))
 
 -- TODO: this is an iff, and should be moved to an earlier file.
 theorem eq_one_of_lt_two {n : ℕ+} : n < 2 → n = 1 := by
@@ -130,7 +136,7 @@ theorem dvd_prime {p m : ℕ+} (pp : p.Prime) : m ∣ p ↔ m = 1 ∨ m = p := b
 theorem Prime.ne_one {p : ℕ+} : p.Prime → p ≠ 1 := by
   intro pp contra
   apply Nat.Prime.ne_one pp
-  rw [PNat.coe_eq_one_iff]
+  rw [PNat.val_eq_one_iff]
   apply contra
 
 @[simp]
@@ -141,9 +147,8 @@ theorem Prime.not_dvd_one {p : ℕ+} : p.Prime → ¬p ∣ 1 := fun pp : p.Prime
   rw [dvd_iff]
   apply Nat.Prime.not_dvd_one pp
 
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_prime_and_dvd {n : ℕ+} (hn : n ≠ 1) : ∃ p : ℕ+, p.Prime ∧ p ∣ n := by
-  obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (mt coe_eq_one_iff.mp hn)
+  obtain ⟨p, hp⟩ := Nat.exists_prime_and_dvd (mt val_eq_one_iff.mp hn)
   exists (⟨p, Nat.Prime.pos hp.left⟩ : ℕ+); rw [dvd_iff]; apply hp
 
 end Prime
@@ -157,28 +162,30 @@ def Coprime (m n : ℕ+) : Prop :=
   m.gcd n = 1
 
 @[simp, norm_cast]
-theorem coprime_coe {m n : ℕ+} : Nat.Coprime ↑m ↑n ↔ m.Coprime n := by
+theorem coprime_val {m n : ℕ+} : Nat.Coprime ↑m ↑n ↔ m.Coprime n := by
   unfold Nat.Coprime Coprime
-  rw [← coe_inj]
+  rw [← val_inj]
   simp
 
+@[deprecated (since := "2026-12-27")] alias coprime_coe := coprime_val
+
 theorem Coprime.mul {k m n : ℕ+} : m.Coprime k → n.Coprime k → (m * n).Coprime k := by
-  repeat rw [← coprime_coe]
-  rw [mul_coe]
+  repeat rw [← coprime_val]
+  rw [val_mul]
   apply Nat.Coprime.mul_left
 
 theorem Coprime.mul_right {k m n : ℕ+} : k.Coprime m → k.Coprime n → k.Coprime (m * n) := by
-  repeat rw [← coprime_coe]
-  rw [mul_coe]
+  repeat rw [← coprime_val]
+  rw [val_mul]
   apply Nat.Coprime.mul_right
 
 theorem gcd_comm {m n : ℕ+} : m.gcd n = n.gcd m := by
-  apply eq
-  simp only [gcd_coe]
+  apply Pos.ext
+  simp only [val_gcd]
   apply Nat.gcd_comm
 
 theorem gcd_eq_left_iff_dvd {m n : ℕ+} : m.gcd n = m ↔ m ∣ n := by
-  rw [dvd_iff, ← Nat.gcd_eq_left_iff_dvd, ← coe_inj]
+  rw [dvd_iff, ← Nat.gcd_eq_left_iff_dvd, ← val_inj]
   simp
 
 theorem gcd_eq_right_iff_dvd {m n : ℕ+} : n.gcd m = m ↔ m ∣ n := by
@@ -187,7 +194,7 @@ theorem gcd_eq_right_iff_dvd {m n : ℕ+} : n.gcd m = m ↔ m ∣ n := by
 
 theorem Coprime.gcd_mul_left_cancel (m : ℕ+) {n k : ℕ+} :
     k.Coprime n → (k * m).gcd n = m.gcd n := by
-  intro h; apply eq; simp only [gcd_coe, mul_coe]
+  intro h; apply Pos.ext; simp only [val_gcd, val_mul]
   apply Nat.Coprime.gcd_mul_left_cancel; simpa
 
 theorem Coprime.gcd_mul_right_cancel (m : ℕ+) {n k : ℕ+} :
@@ -229,7 +236,7 @@ theorem coprime_one {n : ℕ+} : n.Coprime 1 :=
 
 theorem Coprime.coprime_dvd_left {m k n : ℕ+} : m ∣ k → k.Coprime n → m.Coprime n := by
   rw [dvd_iff]
-  repeat rw [← coprime_coe]
+  repeat rw [← coprime_val]
   apply Nat.Coprime.coprime_dvd_left
 
 theorem Coprime.factor_eq_gcd_left {a b m n : ℕ+} (cop : m.Coprime n) (am : a ∣ m) (bn : b ∣ n) :
@@ -253,11 +260,11 @@ theorem Coprime.factor_eq_gcd_right_right {a b m n : ℕ+} (cop : m.Coprime n) (
 
 theorem Coprime.gcd_mul (k : ℕ+) {m n : ℕ+} (h : m.Coprime n) :
     k.gcd (m * n) = k.gcd m * k.gcd n := by
-  rw [← coprime_coe] at h; apply eq
-  simp only [gcd_coe, mul_coe]; apply Nat.Coprime.gcd_mul k h
+  rw [← coprime_val] at h; apply Pos.ext
+  simp only [val_gcd, val_mul]; apply Nat.Coprime.gcd_mul k h
 
 theorem Coprime.pow {m n : ℕ+} (k l : ℕ) (h : m.Coprime n) : (m ^ k : ℕ).Coprime (n ^ l) := by
-  rw [← coprime_coe] at *; apply Nat.Coprime.pow; apply h
+  rw [← coprime_val] at *; apply Nat.Coprime.pow; apply h
 
 end Coprime
 

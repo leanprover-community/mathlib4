@@ -20,7 +20,7 @@ a smooth result, in several versions.
 
 Note that, in positive characteristic, the result is true in finite dimension, but not in
 general for `n = ω`.
-See https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041
+See {url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/bundles.20of.20alternating.20maps/near/630597041`
 For now, we only implement the characteristic zero case as it is the most important.
 -/
 
@@ -198,7 +198,7 @@ lemma ContMDiffWithinAt.continuousAlternatingMap_apply_of_inCoordinates
   simp_rw [contMDiffWithinAt_totalSpace_iff] at hv ⊢
   refine ⟨hb₂, ?_⟩
   apply (ContMDiffWithinAt.continuousAlternatingMap_apply hϕ
-    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert m₀ s)
+    (fun i ↦ (hv i).2)).congr_of_eventuallyEq_of_mem ?_ (mem_insert_self m₀ s)
   have A : ∀ᶠ m in 𝓝[insert m₀ s] m₀, b₂ m ∈ (trivializationAt F₂ E₂ (b₂ m₀)).baseSet := by
     apply hb₂.continuousWithinAt
     apply (trivializationAt F₂ E₂ (b₂ m₀)).open_baseSet.mem_nhds

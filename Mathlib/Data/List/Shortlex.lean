@@ -68,7 +68,7 @@ theorem shortlex_iff_lex {s t : List α} (h : s.length = t.length) :
 
 theorem shortlex_cons_iff [Std.Irrefl r] {a : α} {s t : List α} :
     Shortlex r (a :: s) (a :: t) ↔ Shortlex r s t := by
-  simp only [shortlex_def, length_cons, add_lt_add_iff_right, add_left_inj, List.lex_cons_iff]
+  simp [shortlex_def, List.lex_cons_iff]
 
 alias ⟨Shortlex.of_cons, Shortlex.cons⟩ := shortlex_cons_iff
 

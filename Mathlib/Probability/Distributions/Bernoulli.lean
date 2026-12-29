@@ -10,7 +10,7 @@ public import Mathlib.Probability.HasLaw
 /-!
 # Bernoulli distribution
 
-We define the **Bernoulli distribution** over an arbitrary measurable space `X`. Given `x y : X`
+We define the *Bernoulli distribution* over an arbitrary measurable space `X`. Given `x y : X`
 and `p : I` (`I` is the `unitInterval`),
 `Ber(x, y, p) := toNNReal p • dirac x + toNNReal (σ p) • dirac y`.
 It is the measure which gives mass `p` to `{x}` and `1 - p` to `{y}`.
@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {x y : X} {p : I}
 
-/-- The **Bernoulli distribution** over an arbitrary measurable space `X`.
+/-- The *Bernoulli distribution* over an arbitrary measurable space `X`.
 Given `x y : X` and `p : I` (`I` is the `unitInterval`),
 it is the measure which gives mass `p` to `{x}` and `1 - p` to `{y}`. -/
 @[expose]

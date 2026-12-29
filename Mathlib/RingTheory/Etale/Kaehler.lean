@@ -301,7 +301,7 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
   haveI : Module.Flat S T := IsLocalization.flat T M
   letI : Algebra P.Ring Q.Ring := (inferInstance : Algebra P.Ring (Localization M'))
   letI := ((algebraMap S T).comp (algebraMap P.Ring S)).toAlgebra
-  letI := fQ.toRingHom.toAlgebra
+  letI := fQ.toAlgebra
   haveI : IsScalarTower P.Ring S T := .of_algebraMap_eq' rfl
   haveI : IsScalarTower P.Ring (Localization M') T :=
     .of_algebraMap_eq fun r ↦ (f.algebraMap_toRingHom r).symm
@@ -313,11 +313,11 @@ def tensorH1CotangentOfIsLocalization (M : Submonoid S) [IsLocalization M T] :
       Extension.equivH1CotangentOfFormallySmooth _
   · exact RingHom.formallyEtale_algebraMap.mpr
       (FormallyEtale.of_isLocalization (M := M') (Rₘ := Localization M'))
-  · let F : P.ker →ₗ[P.Ring] RingHom.ker fQ.toRingHom := f.mapKer rfl
+  · let F : P.ker →ₗ[P.Ring] fQ.ker := f.mapKer rfl
     refine (isLocalizedModule_iff_isBaseChange M' (Localization M') F).mp ?_
     have : (LinearMap.ker <| Algebra.linearMap P.Ring S).localized' (Localization M') M'
         (Algebra.linearMap P.Ring (Localization M')) =
-          RingHom.ker fQ.toRingHom := by
+          fQ.ker := by
       rw [LinearMap.localized'_ker_eq_ker_localizedMap (Localization M') M'
         (Algebra.linearMap P.Ring (Localization M'))
         (f' := (IsScalarTower.toAlgHom P.Ring S T).toLinearMap)]

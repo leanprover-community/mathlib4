@@ -15,12 +15,12 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 ## Main results
 
-* `RingHom.quotientKerEquivRange` : the **first isomorphism theorem** for commutative rings.
-* `RingHom.quotientKerEquivRangeS` : the **first isomorphism theorem**
+* `RingHom.quotientKerEquivRange` : the *first isomorphism theorem* for commutative rings.
+* `RingHom.quotientKerEquivRangeS` : the *first isomorphism theorem*
   for a morphism from a commutative ring to a semiring.
-* `AlgHom.quotientKerEquivRange` : the **first isomorphism theorem**
+* `AlgHom.quotientKerEquivRange` : the *first isomorphism theorem*
   for a morphism of algebras (over a commutative semiring)
-* `Ideal.quotientInfRingEquivPiQuotient`: the **Chinese Remainder Theorem**, version for coprime
+* `Ideal.quotientInfRingEquivPiQuotient`: the *Chinese Remainder Theorem*, version for coprime
   ideals (see also `ZMod.prodEquivPi` in `Data.ZMod.Quotient` for elementary versions about
   `ZMod`).
 -/
@@ -62,7 +62,7 @@ theorem kerLift_injective : Function.Injective (kerLift f) :=
 
 variable {f}
 
-/-- The **first isomorphism theorem for commutative rings**, computable version. -/
+/-- The *first isomorphism theorem for commutative rings*, computable version. -/
 def quotientKerEquivOfRightInverse {g : S → R} (hf : Function.RightInverse g f) :
     R ⧸ ker f ≃+* S :=
   { kerLift f with
@@ -85,7 +85,7 @@ theorem quotientKerEquivOfRightInverse.Symm.apply {g : S → R} (hf : Function.R
     (x : S) : (quotientKerEquivOfRightInverse hf).symm x = Ideal.Quotient.mk (ker f) (g x) :=
   rfl
 
-/-- The **first isomorphism theorem** for commutative rings, surjective case. -/
+/-- The *first isomorphism theorem* for commutative rings, surjective case. -/
 noncomputable def quotientKerEquivOfSurjective (hf : Function.Surjective f) : R ⧸ (ker f) ≃+* S :=
   quotientKerEquivOfRightInverse (Classical.choose_spec hf.hasRightInverse)
 
@@ -104,14 +104,14 @@ lemma quotientKerEquivOfSurjective_symm_comp {f : R →+* S} (hf : Function.Surj
     (RingHom.quotientKerEquivOfSurjective hf).symm.toRingHom.comp f = Ideal.Quotient.mk _ := by
   ext; simp
 
-/-- The **first isomorphism theorem** for commutative rings (`RingHom.rangeS` version). -/
+/-- The *first isomorphism theorem* for commutative rings (`RingHom.rangeS` version). -/
 noncomputable def quotientKerEquivRangeS (f : R →+* S) : R ⧸ ker f ≃+* f.rangeS :=
   (Ideal.quotEquivOfEq f.ker_rangeSRestrict.symm).trans <|
   quotientKerEquivOfSurjective f.rangeSRestrict_surjective
 
 variable {S : Type v} [Ring S] (f : R →+* S)
 
-/-- The **first isomorphism theorem** for commutative rings (`RingHom.range` version). -/
+/-- The *first isomorphism theorem* for commutative rings (`RingHom.range` version). -/
 noncomputable def quotientKerEquivRange (f : R →+* S) : R ⧸ ker f ≃+* f.range :=
   (Ideal.quotEquivOfEq f.ker_rangeRestrict.symm).trans <|
     quotientKerEquivOfSurjective f.rangeRestrict_surjective
@@ -251,7 +251,7 @@ lemma quotientInfToPiQuotient_surj {I : ι → Ideal R}
   · intro j hj
     simp [(he j).2 i hj.symm]
 
-/-- **Chinese Remainder Theorem**. Eisenbud Ex.2.6.
+/-- *Chinese Remainder Theorem*. Eisenbud Ex.2.6.
 Similar to Atiyah-Macdonald 1.10 and Stacks 00DT -/
 @[wikidata Q193878]
 noncomputable def quotientInfRingEquivPiQuotient (f : ι → Ideal R)
@@ -292,7 +292,7 @@ lemma exists_forall_sub_mem_ideal
   obtain ⟨y, hy⟩ := Ideal.pi_quotient_surjective hI (fun i ↦ x i)
   exact ⟨y, fun i ↦ (Submodule.Quotient.eq (I i)).mp <| hy i⟩
 
-/-- **Chinese remainder theorem**, specialized to two ideals. -/
+/-- *Chinese remainder theorem*, specialized to two ideals. -/
 noncomputable def quotientInfEquivQuotientProd (I J : Ideal R) (coprime : IsCoprime I J) :
     R ⧸ I ⊓ J ≃+* (R ⧸ I) × R ⧸ J :=
   let f : Fin 2 → Ideal R := ![I, J]
@@ -330,7 +330,7 @@ theorem snd_comp_quotientInfEquivQuotientProd (I J : Ideal R) (coprime : IsCopri
       Ideal.Quotient.factor inf_le_right := by
   apply Quotient.ringHom_ext; ext; rfl
 
-/-- **Chinese remainder theorem**, specialized to two ideals. -/
+/-- *Chinese remainder theorem*, specialized to two ideals. -/
 noncomputable def quotientMulEquivQuotientProd (I J : Ideal R) (coprime : IsCoprime I J) :
     R ⧸ I * J ≃+* (R ⧸ I) × R ⧸ J :=
   Ideal.quotEquivOfEq (mul_eq_inf_of_isCoprime coprime) |>.trans <|
@@ -497,14 +497,13 @@ section
 
 variable [Semiring B] [Algebra R₁ B]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `Ideal.quotient.lift` as an `AlgHom`. -/
 def Quotient.liftₐ (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a : A, a ∈ I → f a = 0) :
     A ⧸ I →ₐ[R₁] B :=
   { -- this is IsScalarTower.algebraMap_apply R₁ A (A ⧸ I) but the file `Algebra.Algebra.Tower`
     -- imports this file.
       Ideal.Quotient.lift
-      I f.toRingHom hI with
+      I f hI with
     commutes' := fun r => by
       have : algebraMap R₁ (A ⧸ I) r = Ideal.Quotient.mk I (algebraMap R₁ A r) := rfl
       rw [this, RingHom.toFun_eq_coe, Ideal.Quotient.lift_mk,
@@ -514,7 +513,7 @@ def Quotient.liftₐ (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : �
 @[simp]
 theorem Quotient.liftₐ_apply (I : Ideal A) [I.IsTwoSided]
     (f : A →ₐ[R₁] B) (hI : ∀ a : A, a ∈ I → f a = 0) (x) :
-    Ideal.Quotient.liftₐ I f hI x = Ideal.Quotient.lift I f.toRingHom hI x :=
+    Ideal.Quotient.liftₐ I f hI x = Ideal.Quotient.lift I f hI x :=
   rfl
 
 theorem Quotient.liftₐ_comp (I : Ideal A) [I.IsTwoSided]
@@ -532,7 +531,7 @@ lemma Quotient.smul_top {R : Type*} [CommRing R] (a : R) (I : Ideal R) :
     (a • ⊤ : Submodule R (R ⧸ I)) = Submodule.span R {Submodule.Quotient.mk a} := by
   simp [← Ideal.Quotient.span_singleton_one, Algebra.smul_def, Submodule.smul_span]
 
-theorem KerLift.map_smul (f : A →ₐ[R₁] B) (r : R₁) (x : A ⧸ f.toRingHom.ker) :
+theorem KerLift.map_smul (f : A →ₐ[R₁] B) (r : R₁) (x : A ⧸ f.ker) :
     f.kerLift (r • x) = r • f.kerLift x := by
   obtain ⟨a, rfl⟩ := Quotient.mkₐ_surjective R₁ _ x
   exact _root_.map_smul f _ _
@@ -543,12 +542,12 @@ The induced algebras morphism from the quotient by the kernel to the codomain.
 This is an isomorphism if `f` has a right inverse (`quotientKerAlgEquivOfRightInverse`) /
 is surjective (`quotientKerAlgEquivOfSurjective`).
 -/
-def kerLiftAlg (f : A →ₐ[R₁] B) : A ⧸ f.toRingHom.ker →ₐ[R₁] B :=
-  AlgHom.mk' f.toRingHom.kerLift fun _ _ => KerLift.map_smul f _ _
+def kerLiftAlg (f : A →ₐ[R₁] B) : A ⧸ f.ker →ₐ[R₁] B :=
+  AlgHom.mk' f.kerLift fun _ _ => KerLift.map_smul f _ _
 
 @[simp]
 theorem kerLiftAlg_mk (f : A →ₐ[R₁] B) (a : A) :
-    kerLiftAlg f (Quotient.mk f.toRingHom.ker a) = f a := by
+    kerLiftAlg f (Quotient.mk f.ker a) = f a := by
   rfl
 
 @[simp]
@@ -563,19 +562,19 @@ theorem kerLiftAlg_toRingHom (f : A →ₐ[R₁] B) :
 
 /-- The induced algebra morphism from the quotient by the kernel is injective. -/
 theorem kerLiftAlg_injective (f : A →ₐ[R₁] B) : Function.Injective (kerLiftAlg f) :=
-  f.toRingHom.kerLift_injective (R := A) (S := B)
+  f.kerLift_injective (R := A) (S := B)
 
-/-- The **first isomorphism** theorem for algebras, computable version. -/
+/-- The *first isomorphism* theorem for algebras, computable version. -/
 @[simps!]
 def quotientKerAlgEquivOfRightInverse {f : A →ₐ[R₁] B} {g : B → A}
-    (hf : Function.RightInverse g f) : (A ⧸ f.toRingHom.ker) ≃ₐ[R₁] B :=
+    (hf : Function.RightInverse g f) : (A ⧸ f.ker) ≃ₐ[R₁] B :=
   { RingHom.quotientKerEquivOfRightInverse hf,
     kerLiftAlg f with }
 
-/-- The **first isomorphism theorem** for algebras. -/
+/-- The *first isomorphism theorem* for algebras. -/
 @[simps! -isSimp apply]
 noncomputable def quotientKerAlgEquivOfSurjective {f : A →ₐ[R₁] B} (hf : Function.Surjective f) :
-    (A ⧸ f.toRingHom.ker) ≃ₐ[R₁] B :=
+    (A ⧸ f.ker) ≃ₐ[R₁] B :=
   quotientKerAlgEquivOfRightInverse (Classical.choose_spec hf.hasRightInverse)
 
 @[simp]
@@ -598,13 +597,12 @@ variable {R A B C : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing C]
 along a surjection. -/
 noncomputable
 def _root_.AlgHom.liftOfSurjective (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (g : A →ₐ[R] C) (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom) : B →ₐ[R] C :=
+    (g : A →ₐ[R] C) (H : f.ker ≤ g.ker) : B →ₐ[R] C :=
   .comp (Ideal.Quotient.liftₐ _ g H) (Ideal.quotientKerAlgEquivOfSurjective hf).symm.toAlgHom
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma _root_.AlgHom.liftOfSurjective_apply (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (g : A →ₐ[R] C) (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom) (x) :
+    (g : A →ₐ[R] C) (H : f.ker ≤ g.ker) (x) :
     AlgHom.liftOfSurjective f hf g H (f x) = g x := by
   dsimp [AlgHom.liftOfSurjective]
   erw [AlgEquiv.coe_toAlgHom] -- fixed after #21031
@@ -612,12 +610,12 @@ lemma _root_.AlgHom.liftOfSurjective_apply (f : A →ₐ[R] B) (hf : Function.Su
   rfl
 
 lemma _root_.AlgHom.liftOfSurjective_comp (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (g : A →ₐ[R] C) (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom) :
+    (g : A →ₐ[R] C) (H : f.ker ≤ g.ker) :
     (AlgHom.liftOfSurjective f hf g H).comp f = g := by
   ext; simp
 
 lemma _root_.AlgHom.liftOfSurjective_surjective (f : A →ₐ[R] B) (hf : Function.Surjective f)
-    (g : A →ₐ[R] C) (H : RingHom.ker f.toRingHom ≤ RingHom.ker g.toRingHom)
+    (g : A →ₐ[R] C) (H : f.ker ≤ g.ker)
     (hg : Function.Surjective g) : Function.Surjective (AlgHom.liftOfSurjective f hf g H) :=
   .of_comp (g := f) (by convert hg; ext; simp)
 
@@ -729,22 +727,21 @@ section
 variable [Ring B] [Algebra R₁ B] {I : Ideal A} (J : Ideal B) [I.IsTwoSided] [J.IsTwoSided]
 
 /-- The algebra hom `A/I →+* B/J` induced by an algebra hom `f : A →ₐ[R₁] B` with `I ≤ f⁻¹(J)`. -/
-def quotientMapₐ (f : A →ₐ[R₁] B) (hIJ : I ≤ J.comap f.toRingHom) :
+def quotientMapₐ (f : A →ₐ[R₁] B) (hIJ : I ≤ J.comap f) :
     A ⧸ I →ₐ[R₁] B ⧸ J :=
-  { quotientMap J f.toRingHom hIJ with commutes' := fun r => by simp }
+  { quotientMap J f hIJ with commutes' := fun r => by simp }
 
 -- TODO: rename `quotientMap_mkₐ`
 @[simp]
-theorem quotient_map_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f.toRingHom) {x : A} :
+theorem quotient_map_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f) {x : A} :
     quotientMapₐ J f H (Quotient.mk I x) = Quotient.mkₐ R₁ J (f x) :=
   rfl
 
 -- TODO: rename `quotientMap_comp_mkₐ`
-theorem quotient_map_comp_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f.toRingHom) :
+theorem quotient_map_comp_mkₐ (f : A →ₐ[R₁] B) (H : I ≤ J.comap f) :
     (quotientMapₐ J f H).comp (Quotient.mkₐ R₁ I) = (Quotient.mkₐ R₁ J).comp f :=
   AlgHom.ext fun x => by simp only [quotient_map_mkₐ, Quotient.mkₐ_eq_mk, AlgHom.comp_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 variable (I) in
 /-- The algebra equiv `A/I ≃ₐ[R] B/J` induced by an algebra equiv `f : A ≃ₐ[R] B`,
 where `J = f(I)`. -/
@@ -842,11 +839,11 @@ lemma isPrime_map_quotientMk_of_isPrime {I : Ideal R} [I.IsTwoSided] {p : Ideal 
   · exact Quotient.mk_surjective
   · simpa
 
-/-- The **first isomorphism theorem** for commutative algebras (`AlgHom.range` version). -/
+/-- The *first isomorphism theorem* for commutative algebras (`AlgHom.range` version). -/
 noncomputable def quotientKerEquivRange
     {R A B : Type*} [CommSemiring R] [Ring A] [Algebra R A] [Semiring B] [Algebra R B]
     (f : A →ₐ[R] B) :
-    (A ⧸ f.toRingHom.ker) ≃ₐ[R] f.range :=
+    (A ⧸ f.ker) ≃ₐ[R] f.range :=
   (Ideal.quotientEquivAlgOfEq R (AlgHom.ker_rangeRestrict f).symm).trans <|
     Ideal.quotientKerAlgEquivOfSurjective f.rangeRestrict_surjective
 
@@ -976,7 +973,7 @@ theorem quotQuotEquivComm_symm : (quotQuotEquivComm I J).symm = quotQuotEquivCom
 
 variable {I J}
 
-/-- **The Third Isomorphism theorem** for rings. See `quotQuotEquivQuotSup` for a version
+/-- *The Third Isomorphism theorem* for rings. See `quotQuotEquivQuotSup` for a version
     that does not assume an inclusion of ideals. -/
 def quotQuotEquivQuotOfLE (h : I ≤ J) : (R ⧸ I) ⧸ J.map (Ideal.Quotient.mk I) ≃+* R ⧸ J :=
   (quotQuotEquivQuotSup I J).trans (Ideal.quotEquivOfEq <| sup_eq_right.mpr h)
@@ -1161,7 +1158,7 @@ theorem quotQuotEquivComm_comp_quotQuotMkₐ :
 
 variable {I J}
 
-/-- The **third isomorphism theorem** for algebras. See `quotQuotEquivQuotSupₐ` for version
+/-- The *third isomorphism theorem* for algebras. See `quotQuotEquivQuotSupₐ` for version
     that does not assume an inclusion of ideals. -/
 def quotQuotEquivQuotOfLEₐ (h : I ≤ J) :
     ((A ⧸ I) ⧸ J.map (Ideal.Quotient.mk I)) ≃ₐ[R] A ⧸ J :=
