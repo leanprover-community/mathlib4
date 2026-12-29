@@ -26,32 +26,20 @@ namespace SimpleGraph
 variable {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
 
 /-- A graph is vertex-transitive if every two vertices are related by an automorphism. -/
-@[wikidata Q220997]
+@[expose, wikidata Q220997]
 def IsVertexTransitive (G : SimpleGraph V) : Prop :=
   ∀ v w, ∃ f : G ≃g G, f v = w
 
 /-- A graph is edge-transitive if every two edges are related by an automorphism. -/
-@[wikidata Q4391289]
+@[expose, wikidata Q4391289]
 def IsEdgeTransitive (G : SimpleGraph V) : Prop :=
   ∀ ⦃e₁ e₂⦄, e₁ ∈ G.edgeSet → e₂ ∈ G.edgeSet → ∃ f : G ≃g G, e₁.map f = e₂
 
 /-- A graph is symmetric (aka arc-transitive or flag-transitive) if every two darts are related
 by an automorphism. -/
-@[wikidata Q1205074]
+@[expose, wikidata Q1205074]
 def IsSymmetric (G : SimpleGraph V) : Prop :=
   ∀ d₁ d₂, ∃ f : G ≃g G, f.toHom.mapDart d₁ = d₂
-
-lemma isVertexTransitive_iff : G.IsVertexTransitive ↔ ∀ v w, ∃ f : G ≃g G, f v = w := .rfl
-
-lemma isEdgeTransitive_iff :
-    G.IsEdgeTransitive ↔ ∀ ⦃e₁ e₂⦄, e₁ ∈ G.edgeSet → e₂ ∈ G.edgeSet → ∃ f : G ≃g G, e₁.map f = e₂ :=
-  .rfl
-
-lemma isSymmetric_iff : G.IsSymmetric ↔ ∀ d₁ d₂, ∃ f : G ≃g G, f.toHom.mapDart d₁ = d₂ := .rfl
-
-alias ⟨IsVertexTransitive.exists_iso, _⟩ := isVertexTransitive_iff
-alias ⟨IsEdgeTransitive.exists_iso, _⟩ := isEdgeTransitive_iff
-alias ⟨IsSymmetric.exists_iso, _⟩ := isSymmetric_iff
 
 protected lemma IsVertexTransitive.congr (vt : G.IsVertexTransitive) (f : G ≃g H) :
     H.IsVertexTransitive := fun v w ↦ by
@@ -69,7 +57,7 @@ protected lemma IsSymmetric.congr (sym : G.IsSymmetric) (f : G ≃g H) :
     H.IsSymmetric := fun d₁ d₂ ↦ by
   obtain ⟨g, hg⟩ :=
     sym ⟨(_, _), f.symm.map_adj_iff.mpr d₁.adj⟩ ⟨(_, _), f.symm.map_adj_iff.mpr d₂.adj⟩
-  exact ⟨(f.symm.trans g).trans f, by rw [Hom.mapDart_eq_iff]; simp_all⟩
+  exact ⟨(f.symm.trans g).trans f, by ext <;> simp_all⟩
 
 lemma IsVertexTransitive.isRegularOfDegree [G.LocallyFinite] (vt : G.IsVertexTransitive) (v : V) :
     G.IsRegularOfDegree (G.degree v) := fun w ↦ by
@@ -81,8 +69,7 @@ lemma IsSymmetric.isVertexTransitive (sym : G.IsSymmetric) (ni : ∀ v, ¬G.IsIs
   obtain ⟨v', av⟩ := exists_adj_iff_not_isIsolated.mpr (ni v)
   obtain ⟨w', aw⟩ := exists_adj_iff_not_isIsolated.mpr (ni w)
   obtain ⟨f, hf⟩ := sym ⟨(v, v'), av⟩ ⟨(w, w'), aw⟩
-  rw [Hom.mapDart_eq_iff] at hf
-  exact ⟨f, hf.1⟩
+  exact ⟨f, by simpa using congr($(hf).fst)⟩
 
 lemma IsSymmetric.isEdgeTransitive (sym : G.IsSymmetric) : G.IsEdgeTransitive := by
   rintro ⟨_, _⟩ ⟨_, _⟩ me₁ me₂
@@ -90,34 +77,34 @@ lemma IsSymmetric.isEdgeTransitive (sym : G.IsSymmetric) : G.IsEdgeTransitive :=
   exact ⟨f, by simp⟩
 
 variable (V) in
-protected lemma IsSymmetric.bot : (⊥ : SimpleGraph V).IsSymmetric := fun d₁ d₂ ↦ by
+@[simp] protected lemma IsSymmetric.bot : (⊥ : SimpleGraph V).IsSymmetric := fun d₁ d₂ ↦ by
   simpa using d₁.adj
 
 variable (V) in
-protected lemma IsVertexTransitive.bot : (⊥ : SimpleGraph V).IsVertexTransitive := fun v w ↦ by
-  classical exact ⟨⟨Equiv.swap v w, by simp⟩, by simp⟩
+@[simp] protected lemma IsVertexTransitive.bot : (⊥ : SimpleGraph V).IsVertexTransitive :=
+  fun v w ↦ by classical exact ⟨⟨Equiv.swap v w, by simp⟩, by simp⟩
 
 variable (V) in
-protected lemma IsEdgeTransitive.bot : (⊥ : SimpleGraph V).IsEdgeTransitive :=
+@[simp] protected lemma IsEdgeTransitive.bot : (⊥ : SimpleGraph V).IsEdgeTransitive :=
   (IsSymmetric.bot V).isEdgeTransitive
 
 variable (V) in
-protected lemma IsSymmetric.top : (⊤ : SimpleGraph V).IsSymmetric := fun d₁ d₂ ↦ by
+@[simp] protected lemma IsSymmetric.top : (⊤ : SimpleGraph V).IsSymmetric := fun d₁ d₂ ↦ by
   classical
   by_cases h₁ : d₁.fst ≠ d₂.snd
   · exact ⟨⟨(Equiv.swap d₁.snd d₂.snd).trans (Equiv.swap d₁.fst d₂.fst), by simp⟩, by
-      rw [Hom.mapDart_eq_iff, RelHom.coeFn_mk]; grind [d₁.adj.ne, d₂.adj.ne]⟩
+      ext <;> simp only [Hom.mapDart_apply, RelHom.coeFn_mk] <;> grind [d₁.adj.ne, d₂.adj.ne]⟩
   by_cases h₂ : d₁.snd ≠ d₂.fst
   · exact ⟨⟨(Equiv.swap d₁.fst d₂.fst).trans (Equiv.swap d₁.snd d₂.snd), by simp⟩, by
-      rw [Hom.mapDart_eq_iff, RelHom.coeFn_mk]; grind [d₁.adj.ne, d₂.adj.ne]⟩
-  exact ⟨⟨Equiv.swap d₁.fst d₂.fst, by simp⟩, by rw [Hom.mapDart_eq_iff]; simp_all⟩
+      ext <;> simp only [Hom.mapDart_apply, RelHom.coeFn_mk] <;> grind [d₁.adj.ne, d₂.adj.ne]⟩
+  exact ⟨⟨Equiv.swap d₁.fst d₂.fst, by simp⟩, by ext <;> simp_all⟩
 
 variable (V) in
-protected lemma IsVertexTransitive.top : (⊤ : SimpleGraph V).IsVertexTransitive := fun v w ↦ by
-  classical exact ⟨⟨Equiv.swap v w, by simp⟩, by simp⟩
+@[simp] protected lemma IsVertexTransitive.top : (⊤ : SimpleGraph V).IsVertexTransitive :=
+  fun v w ↦ by classical exact ⟨⟨Equiv.swap v w, by simp⟩, by simp⟩
 
 variable (V) in
-protected lemma IsEdgeTransitive.top : (⊤ : SimpleGraph V).IsEdgeTransitive :=
+@[simp] protected lemma IsEdgeTransitive.top : (⊤ : SimpleGraph V).IsEdgeTransitive :=
   (IsSymmetric.top V).isEdgeTransitive
 
 lemma IsEdgeTransitive.isBipartiteWith_of_not_isVertexTransitive (et : G.IsEdgeTransitive)
@@ -181,9 +168,9 @@ theorem IsVertexTransitive.isSymmetric_of_exists_odd_degree [Finite V] (vt : G.I
     obtain ⟨f₁, f₁v, f₁w⟩ | ⟨f₁, f₁v, f₁w⟩ := R_or d₁.adj <;>
     obtain ⟨f₂, f₂v, f₂w⟩ | ⟨f₂, f₂v, f₂w⟩ := R_or d₂.adj
     case inl.inl | inr.inr => exact ⟨f₁.symm.trans f₂, by
-      rw [Hom.mapDart_eq_iff]; simp [← f₁v, ← f₁w, f₂v, f₂w]⟩
+      ext <;> simp [← f₁v, ← f₁w, f₂v, f₂w]⟩
     all_goals exact ⟨(f₁.symm.trans f).trans (g.symm.trans f₂), by
-      rw [Hom.mapDart_eq_iff]; simp [fv, fw, ← gv, ← gw, ← f₁v, ← f₁w, f₂v, f₂w]⟩
+      ext <;> simp [fv, fw, ← gv, ← gw, ← f₁v, ← f₁w, f₂v, f₂w]⟩
   classical
   have _ := Fintype.ofFinite V
   -- By vertex-transitivity and the handshaking lemma, `v`'s indegree and outdegree are equal
@@ -241,9 +228,9 @@ theorem IsVertexTransitive.isSymmetric_of_exists_iso_apply (vt : G.IsVertexTrans
   obtain ⟨g₁, gv₁, gw₁⟩ := h _ (fv₁ ▸ f₁.map_adj_iff.mpr d₁)
   obtain ⟨g₂, gv₂, gw₂⟩ := h _ (fv₂ ▸ f₂.map_adj_iff.mpr d₂)
   refine ⟨f₁.trans g₁.symm |>.trans g₂ |>.trans f₂.symm, ?_⟩
-  simp_rw [Hom.mapDart_eq_iff, RelHom.coeFn_mk, RelIso.trans_toEquiv, Equiv.trans_apply,
-    RelIso.coe_fn_toEquiv]
-  rw [fv₁, ← gv₁, RelIso.symm_apply_apply, gv₂, ← fv₂, RelIso.symm_apply_apply]
-  simp [← gw₁, gw₂]
+  ext
+  · suffices f₂.symm (g₂ (g₁.symm (f₁ v₁))) = v₂ by simpa
+    rw [fv₁, ← gv₁, RelIso.symm_apply_apply, gv₂, RelIso.symm_apply_eq, fv₂]
+  · simp [← gw₁, gw₂]
 
 end SimpleGraph
