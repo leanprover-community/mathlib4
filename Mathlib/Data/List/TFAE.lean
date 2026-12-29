@@ -16,12 +16,12 @@ This file allows to state that all propositions in a list are equivalent. It is 
 
 @[expose] public section
 
-
 namespace List
 
 variable {a b : Prop} {l l₁ l₂ : List Prop}
 
-/-- TFAE: The Following (propositions) Are Equivalent.
+/--
+TFAE: The Following (propositions) Are Equivalent.
 
 The `tfae_have` and `tfae_finish` tactics can be useful in proofs with `TFAE` goals.
 -/
@@ -33,6 +33,16 @@ theorem tfae_nil : TFAE [] :=
 
 @[simp]
 theorem tfae_singleton (p) : TFAE [p] := by simp [TFAE, -eq_iff_iff]
+
+/-- A variant of `List.TFAE.out` which takes membership proofs instead of indices. -/
+theorem TFAE.iff (hl : TFAE l) (ha : a ∈ l := by simp) (hb : b ∈ l := by simp) : a ↔ b :=
+  hl a ha b hb
+
+theorem TFAE.mp (hl : TFAE l) (ha : a ∈ l := by simp) (hb : b ∈ l := by simp) : a → b :=
+  (hl.iff ha hb).mp
+
+theorem TFAE.mpr (hl : TFAE l) (ha : a ∈ l := by simp) (hb : b ∈ l := by simp) : b → a :=
+  (hl.iff ha hb).mpr
 
 theorem TFAE.subset (h : TFAE l₂) (hl : l₁ ⊆ l₂) : TFAE l₁ :=
   fun p hp q hq ↦ h p (hl hp) q (hl hq)
@@ -48,7 +58,7 @@ theorem tfae_reverse : TFAE l.reverse ↔ TFAE l := (reverse_perm l).tfae_iff
 theorem tfae_of_forall (h : ∀ a ∈ l, a ↔ b) : TFAE l :=
   fun _a₁ h₁ _a₂ h₂ => (h _ h₁).trans (h _ h₂).symm
 
-/-- `(TFAE [P₁, P₂, P₃, ...]).out i j`, where `i`, `j` are the **1-indexed** indices for TFAE
+/-- `(TFAE [P₁, P₂, P₃, ...]).out i j`, where `i`, `j` are the *1-indexed* indices for TFAE
 statements, yields a proof of `Pᵢ ↔ Pⱼ`. Indices therefore must be greater than `0`. This
 convention matches the statement numbering in `tfae` tactics. -/
 theorem TFAE.out {l} (h : TFAE l) (i j : Nat) {a b}
@@ -65,7 +75,7 @@ Note: in concrete cases, Lean has trouble finding the list `[P₁, ..., Pₙ]` f
 length makes it happier.
 
 Example:
-```lean
+```code lean
 example (P₁ P₂ P₃ : ℕ → Prop) (H : ∀ n, [P₁ n, P₂ n, P₃ n].TFAE) :
     [∀ n, P₁ n, ∀ n, P₂ n, ∀ n, P₃ n].TFAE :=
   forall_tfae [_, _, _] H
@@ -84,7 +94,7 @@ Note: in concrete cases, Lean has trouble finding the list `[P₁, ..., Pₙ]` f
 length makes it happier.
 
 Example:
-```lean
+```code lean
 example (P₁ P₂ P₃ : ℕ → Prop) (H : ∀ n, [P₁ n, P₂ n, P₃ n].TFAE) :
     [∃ n, P₁ n, ∃ n, P₂ n, ∃ n, P₃ n].TFAE :=
   exists_tfae [_, _, _] H

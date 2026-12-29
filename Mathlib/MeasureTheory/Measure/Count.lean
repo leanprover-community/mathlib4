@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 
 import Mathlib.SetTheory.Cardinal.ENNReal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting measure
 
@@ -35,7 +32,9 @@ namespace MeasureTheory.Measure
 def count : Measure α :=
   sum dirac
 
-@[simp] lemma count_ne_zero'' [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
+@[simp] lemma count_ne_zero' [Nonempty α] : (count : Measure α) ≠ 0 := by simp [count]
+
+@[deprecated (since := "2026-11-23")] alias count_ne_zero'' := MeasureTheory.Measure.count_ne_zero'
 
 theorem le_count_apply : ∑' _ : s, (1 : ℝ≥0∞) ≤ count s :=
   calc
@@ -107,8 +106,8 @@ theorem count_eq_zero_iff : count s = 0 ↔ s = ∅ where
     simpa [hx] using ((le_tsum _ x).trans <| le_sum_apply _ _).trans_eq h
   mpr := by rintro rfl; exact measure_empty
 
-lemma count_ne_zero_iff : count s ≠ 0 ↔ s.Nonempty :=
-  count_eq_zero_iff.not.trans nonempty_iff_ne_empty.symm
+lemma count_ne_zero_iff : count s ≠ 0 ↔ s.Nonempty := by
+  simp
 
 alias ⟨_, count_ne_zero⟩ := count_ne_zero_iff
 

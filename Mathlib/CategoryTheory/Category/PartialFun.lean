@@ -25,8 +25,8 @@ constructive.
 
 ## References
 
-* [nLab, *The category of sets and partial functions*]
-  (https://ncatlab.org/nlab/show/partial+function)
+* [nLab,
+  _The category of sets and partial functions_](https://ncatlab.org/nlab/show/partial+function)
 -/
 
 @[expose] public section
@@ -134,9 +134,9 @@ noncomputable def partialFunEquivPointed : PartialFun.{u} ≌ Pointed where
   inverse := pointedToPartialFun
   unitIso := NatIso.ofComponents (fun X => PartialFun.Iso.mk
       { toFun := fun a => ⟨some a, some_ne_none a⟩
-        invFun := fun a => Option.get _ (Option.ne_none_iff_isSome.1 a.2)
+        invFun := fun a => Option.get _ (Option.ne_none_iff_isSome.1 a.property)
         left_inv := fun _ => Option.get_some _ _
-        right_inv := fun a => by simp only [some_get, Subtype.coe_eta] })
+        right_inv := fun a => by simp })
       fun f =>
         PFun.ext fun a b => by
           dsimp [PartialFun.Iso.mk, CategoryStruct.comp, pointedToPartialFun]

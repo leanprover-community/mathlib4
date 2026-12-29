@@ -47,7 +47,6 @@ random variables with this distribution.
 
 @[expose] public section
 
-
 open scoped MeasureTheory NNReal ENNReal
 
 open TopologicalSpace MeasureTheory Measure ProbabilityTheory
@@ -79,7 +78,7 @@ theorem hasPDF_iff :
 theorem hasPDF_iff_of_aemeasurable (hX : AEMeasurable X ℙ) :
     HasPDF X ℙ μ ↔ (map X ℙ).HaveLebesgueDecomposition μ ∧ map X ℙ ≪ μ := by
   rw [hasPDF_iff]
-  simp only [hX, true_and]
+  simp [hX]
 
 variable (X ℙ μ) in
 theorem HasPDF.aemeasurable [HasPDF X ℙ μ] : AEMeasurable X ℙ := HasPDF.aemeasurable' μ
@@ -132,8 +131,8 @@ theorem pdf_of_not_haveLebesgueDecomposition {_ : MeasurableSpace Ω} {ℙ : Mea
 
 @[fun_prop]
 theorem measurable_pdf {m : MeasurableSpace Ω} (X : Ω → E) (ℙ : Measure Ω)
-    (μ : Measure E := by volume_tac) : Measurable (pdf X ℙ μ) := by
-  exact measurable_rnDeriv _ _
+    (μ : Measure E := by volume_tac) : Measurable (pdf X ℙ μ) :=
+  measurable_rnDeriv _ _
 
 theorem withDensity_pdf_le_map {_ : MeasurableSpace Ω} (X : Ω → E) (ℙ : Measure Ω)
     (μ : Measure E := by volume_tac) : μ.withDensity (pdf X ℙ μ) ≤ map X ℙ :=
@@ -189,7 +188,7 @@ nonrec theorem ofReal_toReal_ae_eq [IsFiniteMeasure ℙ] {X : Ω → E} :
 
 section IntegralPDFMul
 
-/-- **The Law of the Unconscious Statistician** for nonnegative random variables. -/
+/-- *The Law of the Unconscious Statistician* for nonnegative random variables. -/
 theorem lintegral_pdf_mul {X : Ω → E} [HasPDF X ℙ μ] {f : E → ℝ≥0∞}
     (hf : AEMeasurable f μ) : ∫⁻ x, pdf X ℙ μ x * f x ∂μ = ∫⁻ x, f (X x) ∂ℙ := by
   rw [pdf_def,
@@ -206,7 +205,7 @@ theorem integrable_pdf_smul_iff [IsFiniteMeasure ℙ] {X : Ω → E} [HasPDF X �
     map_eq_withDensity_pdf X ℙ μ, pdf_def, integrable_rnDeriv_smul_iff HasPDF.absolutelyContinuous]
   rw [withDensity_rnDeriv_eq _ _ HasPDF.absolutelyContinuous]
 
-/-- **The Law of the Unconscious Statistician**: Given a random variable `X` and a measurable
+/-- *The Law of the Unconscious Statistician*: Given a random variable `X` and a measurable
 function `f`, `f ∘ X` is a random variable with expectation `∫ x, pdf X x • f x ∂μ`
 where `μ` is a measure on the codomain of `X`. -/
 theorem integral_pdf_smul [IsFiniteMeasure ℙ] {X : Ω → E} [HasPDF X ℙ μ] {f : E → F}
@@ -221,17 +220,20 @@ section
 
 variable {F : Type*} [MeasurableSpace F] {ν : Measure F} (X : Ω → E) [HasPDF X ℙ μ] {g : E → F}
 
-/-- A random variable that `HasPDF` transformed under a `QuasiMeasurePreserving`
+/--
+A random variable that `HasPDF` transformed under a `QuasiMeasurePreserving`
 map also `HasPDF` if `(map g (map X ℙ)).HaveLebesgueDecomposition μ`.
 
 `quasiMeasurePreserving_hasPDF` is more useful in the case we are working with a
-probability measure and a real-valued random variable. -/
+probability measure and a real-valued random variable.
+-/
 theorem quasiMeasurePreserving_hasPDF (hg : QuasiMeasurePreserving g μ ν)
     (hmap : (map g (map X ℙ)).HaveLebesgueDecomposition ν) : HasPDF (g ∘ X) ℙ ν := by
   have hgm : AEMeasurable g (map X ℙ) := hg.aemeasurable.mono_ac HasPDF.absolutelyContinuous
   rw [hasPDF_iff, ← AEMeasurable.map_map_of_aemeasurable hgm (HasPDF.aemeasurable X ℙ μ)]
   refine ⟨hgm.comp_aemeasurable (HasPDF.aemeasurable _ _ μ), hmap, ?_⟩
-  exact (HasPDF.absolutelyContinuous.map_of_aemeasurable hg.1).trans hg.2
+  exact HasPDF.absolutelyContinuous.map_of_aemeasurable hg.aemeasurable
+    |>.trans hg.absolutelyContinuous
 
 theorem quasiMeasurePreserving_hasPDF' [SFinite ℙ] [SigmaFinite ν]
     (hg : QuasiMeasurePreserving g μ ν) : HasPDF (g ∘ X) ℙ ν :=
@@ -270,7 +272,7 @@ theorem hasFiniteIntegral_mul {f : ℝ → ℝ} {g : ℝ → ℝ≥0∞} (hg : p
     refine ae_eq_trans ((ae_eq_refl _).fun_mul (ae_eq_trans hg.symm ofReal_toReal_ae_eq.symm)) ?_
     simp_rw [← smul_eq_mul, eNorm_smul, smul_eq_mul]
     refine .fun_mul (ae_eq_refl _) ?_
-    simp only [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg, ae_eq_refl]
+    simp [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
   rwa [lt_top_iff_ne_top, ← lintegral_congr_ae this]
 
 end Real

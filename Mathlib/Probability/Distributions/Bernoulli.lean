@@ -10,7 +10,7 @@ public import Mathlib.Probability.HasLaw
 /-!
 # Bernoulli distribution
 
-We define the **Bernoulli distribution** over an arbitrary measurable space `X`. Given `x y : X`
+We define the *Bernoulli distribution* over an arbitrary measurable space `X`. Given `x y : X`
 and `p : I` (`I` is the `unitInterval`),
 `Ber(x, y, p) := toNNReal p • dirac x + toNNReal (σ p) • dirac y`.
 It is the measure which gives mass `p` to `{x}` and `1 - p` to `{y}`.
@@ -38,7 +38,7 @@ namespace ProbabilityTheory
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {x y : X} {p : I}
 
-/-- The **Bernoulli distribution** over an arbitrary measurable space `X`.
+/-- The *Bernoulli distribution* over an arbitrary measurable space `X`.
 Given `x y : X` and `p : I` (`I` is the `unitInterval`),
 it is the measure which gives mass `p` to `{x}` and `1 - p` to `{y}`. -/
 @[expose]
@@ -139,6 +139,26 @@ lemma bernoulliMeasure_real_apply_of_notMem_of_notMem (p : I) {s : Set X}
   classical
   simp_all [bernoulliMeasure_real_apply]
 
+@[simp high, grind =]
+lemma bernoulliMeasure_apply_singleton_left [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p) {x} = toNNReal p := by
+  simp [h.symm]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_real_apply_singleton_left [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p).real {x} = p := by
+  simp [h.symm]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_apply_singleton_right [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p) {y} = toNNReal (σ p) := by
+  simp [h]
+
+@[simp high, grind =]
+lemma bernoulliMeasure_real_apply_singleton_right [MeasurableSingletonClass X] (p : I) (h : x ≠ y) :
+    Ber(x, y, p).real {y} = 1 - p := by
+  simp [h]
+
 instance : IsProbabilityMeasure Ber(x, y, p) := by
   rw [bernoulliMeasure_def]
   infer_instance
@@ -149,7 +169,7 @@ theorem bernoulliMeasure_self_eq_dirac (x : X) (p : I) :
   simp [bernoulliMeasure_def, ← add_smul]
 
 @[simp]
-theorem map_bernoulliMeasure [MeasurableSingletonClass X] [MeasurableSingletonClass Y]
+theorem map_bernoulliMeasure [MeasurableSingletonClass X]
     (x y : X) (f : X → Y) (p : I) :
     Ber(x, y, p).map f = bernoulliMeasure (f x) (f y) p := by
   have hf (x : X) : AEMeasurable f (dirac x) := by fun_prop

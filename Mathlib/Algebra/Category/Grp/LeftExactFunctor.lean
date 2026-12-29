@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -31,7 +31,6 @@ can be shown that this construction gives a quasi-inverse to the whiskering oper
 @[expose] public section
 
 open CategoryTheory MonoidalCategory Limits
-
 
 universe v v' u u'
 
@@ -63,7 +62,7 @@ noncomputable def inverseAux : (C ⥤ₗ Type v) ⥤ C ⥤ AddCommGrpCat.{v} :=
 instance (F : C ⥤ₗ Type v) : PreservesFiniteLimits (inverseAux.obj F) where
   preservesFiniteLimits J _ _ :=
     have : PreservesLimitsOfShape J (inverseAux.obj F ⋙ forget AddCommGrpCat) :=
-      inferInstanceAs (PreservesLimitsOfShape J F.1)
+      inferInstanceAs (PreservesLimitsOfShape J F.obj)
     preservesLimitsOfShape_of_reflects_of_preserves _ (forget AddCommGrpCat)
 
 /-- Implementation, see `leftExactFunctorForgetEquivalence`. -/
@@ -100,7 +99,7 @@ noncomputable def unitIsoAux (F : C ⥤ AddCommGrpCat.{v}) [PreservesFiniteLimit
   -- `simp [types_tensorObj_def]` says
   simp only [types_tensorObj_def, TypeCat.Fun.toFun_apply, CategoryTheory.comp_apply,
     Equiv.toIso_hom_hom_apply, Functor.comp_obj, hom_add, tensor_apply, TypeCat.hom_ofHom,
-    TypeCat.Fun.coe_mk, AddMonoidHom.add_apply]
+    TypeCat.Fun.coe_mk, add_apply]
   rw [dsimp% [types_tensorObj_def, types_tensorUnit_def] μ_forget_apply]
   rfl
 

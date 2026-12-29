@@ -18,7 +18,6 @@ import Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.ExactColimits
 In this file, we show that if `C` is a Grothendieck abelian category,
 then the homology functors `ShortComplex C ⥤ C` and `HomologicalComplex C c ⥤ C`
 are ℵ₀-accessible (i.e. preserve filtered colimits).
-
 -/
 
 public section
@@ -43,7 +42,7 @@ open ObjectProperty
 instance : PreservesColimitsOfShape J (ShortComplex.cyclesFunctor C) :=
   (preservesColimitsOfShape J).prop_of_isLimit
     (ShortComplex.isLimitCyclesFunctorFork C) (by
-      rintro (_ | _)
+      rintro (- | -)
       all_goals
         dsimp
         infer_instance)
@@ -51,7 +50,7 @@ instance : PreservesColimitsOfShape J (ShortComplex.cyclesFunctor C) :=
 instance : PreservesColimitsOfShape J (ShortComplex.opcyclesFunctor C) :=
   (preservesColimitsOfShape J).prop_of_isColimit
     (ShortComplex.isColimitOpcyclesFunctorCofork C) (by
-      rintro (_ | _)
+      rintro (- | -)
       all_goals
         dsimp
         infer_instance)
@@ -59,7 +58,7 @@ instance : PreservesColimitsOfShape J (ShortComplex.opcyclesFunctor C) :=
 instance : PreservesColimitsOfShape J (ShortComplex.homologyFunctor C) :=
   (preservesColimitsOfShape J).prop_of_isColimit
     (ShortComplex.isColimitHomologyFunctorCofork C) (by
-      rintro (_ | _)
+      rintro (- | -)
       all_goals
         dsimp
         infer_instance)

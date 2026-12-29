@@ -14,7 +14,6 @@ import Mathlib.CategoryTheory.Subfunctor.Equalizer
 # Horns
 
 This file introduces horns `Λ[n, i]`.
-
 -/
 
 @[expose] public section
@@ -46,7 +45,7 @@ lemma mem_horn_iff {n : ℕ} (i : Fin (n + 1)) {m : SimplexCategoryᵒᵖ} (x : 
 
 lemma horn_eq_iSup (n : ℕ) (i : Fin (n + 1)) :
     horn.{u} n i =
-      ⨆ (j : ({i}ᶜ : Set (Fin (n + 1)))), stdSimplex.face {j.1}ᶜ := by
+      ⨆ (j : ({i}ᶜ : Set (Fin (n + 1)))), stdSimplex.face {j.val}ᶜ := by
   ext m j
   simp [stdSimplex.face_obj, horn, Set.eq_univ_iff_forall]
   rfl
@@ -63,7 +62,7 @@ lemma mem_horn_iff_notMem_range {n d : ℕ} (s : Δ[n] _⦋d⦌) (i : Fin (n + 1
 lemma face_le_horn {n : ℕ} (i j : Fin (n + 1)) (h : i ≠ j) :
     stdSimplex.face.{u} {i}ᶜ ≤ horn n j := by
   rw [horn_eq_iSup]
-  exact le_iSup (fun (k : ({j}ᶜ : Set (Fin (n + 1)))) ↦ stdSimplex.face.{u} {k.1}ᶜ) ⟨i, h⟩
+  exact le_iSup (fun (k : ({j}ᶜ : Set (Fin (n + 1)))) ↦ stdSimplex.face.{u} {k.val}ᶜ) ⟨i, h⟩
 
 @[simp]
 lemma horn_obj_zero (n : ℕ) (i : Fin (n + 3)) :
@@ -194,9 +193,11 @@ lemma const_val_apply {m : ℕ} (a : Fin (m + 1)) :
 
 end
 
-/-- The edge of `Λ[n, i]` with endpoints `a` and `b`.
+/--
+The edge of `Λ[n, i]` with endpoints `a` and `b`.
 
-This edge only exists if `{i, a, b}` has cardinality less than `n`. -/
+This edge only exists if `{i, a, b}` has cardinality less than `n`.
+-/
 @[simps]
 def edge (n : ℕ) (i a b : Fin (n + 1)) (hab : a ≤ b) (H : #{i, a, b} ≤ n) :
     (Λ[n, i] : SSet.{u}).obj (op ⦋1⦌) :=
@@ -224,34 +225,38 @@ def edge₃ (n : ℕ) (i a b : Fin (n + 1)) (hab : a ≤ b) (H : 3 ≤ n) :
     (Λ[n, i] : SSet.{u}) _⦋1⦌ :=
   edge n i a b hab <| Finset.card_le_three.trans H
 
-/-- The edge of `Λ[n, i]` with endpoints `j` and `j+1`.
+/--
+The edge of `Λ[n, i]` with endpoints `j` and `j+1`.
 
 This constructor assumes `0 < i < n`,
-which is the type of horn that occurs in the horn-filling condition of quasicategories. -/
+which is the type of horn that occurs in the horn-filling condition of quasicategories.
+-/
 @[simps!]
 def primitiveEdge {n : ℕ} {i : Fin (n + 1)}
     (h₀ : 0 < i) (hₙ : i < Fin.last n) (j : Fin n) :
     (Λ[n, i] : SSet.{u}) _⦋1⦌ := by
   refine edge n i j.castSucc j.succ ?_ ?_
-  · simp only [← Fin.val_fin_le, Fin.val_castSucc, Fin.val_succ, le_add_iff_nonneg_right, zero_le]
+  · simp [← Fin.val_fin_le]
   simp only [← Fin.val_fin_lt, Fin.val_zero, Fin.val_last] at h₀ hₙ
   obtain rfl | hn : n = 2 ∨ 2 < n := by
     rw [eq_comm, or_comm, ← le_iff_lt_or_eq]; lia
   · revert i j; decide
   · exact Finset.card_le_three.trans hn
 
-/-- The triangle in the standard simplex with vertices `k`, `k+1`, and `k+2`.
+/--
+The triangle in the standard simplex with vertices `k`, `k+1`, and `k+2`.
 
 This constructor assumes `0 < i < n`,
-which is the type of horn that occurs in the horn-filling condition of quasicategories. -/
+which is the type of horn that occurs in the horn-filling condition of quasicategories.
+-/
 @[simps]
 def primitiveTriangle {n : ℕ} (i : Fin (n + 4))
     (h₀ : 0 < i) (hₙ : i < Fin.last (n + 3))
     (k : ℕ) (h : k < n + 2) : (Λ[n + 3, i] : SSet.{u}).obj (op ⦋2⦌) := by
   refine ⟨stdSimplex.triangle
     (n := n+3) ⟨k, by lia⟩ ⟨k+1, by lia⟩ ⟨k+2, by lia⟩ ?_ ?_, ?_⟩
-  · simp only [Fin.mk_le_mk, le_add_iff_nonneg_right, zero_le]
-  · simp only [Fin.mk_le_mk, add_le_add_iff_left, one_le_two]
+  · simp
+  · simp
   -- this was produced using `simp? [horn_eq_iSup]`
   simp only [horn_eq_iSup, Subfunctor.iSup_obj, Set.iUnion_coe_set,
     Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_iUnion, stdSimplex.mem_face_iff,
@@ -302,7 +307,6 @@ lemma hom_ext {n : ℕ} {i : Fin (n + 2)} {S : SSet} (σ₁ σ₂ : (Λ[n + 1, i
     ← stdSimplex.ofSimplex_yonedaEquiv_δ, Subcomplex.ofSimplex_le_iff]
   intro j hj
   exact (Subfunctor.mem_equalizer_iff σ₁ σ₂ (face i j hj)).2 (by apply h)
-
 
 /-- Given `i` and `j` in `Fin (n + 1)` such that `j ≠ i`, this is
 the inclusion of `stdSimplex.face {j}ᶜ` in the horn `horn n i`. -/

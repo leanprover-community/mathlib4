@@ -12,8 +12,6 @@ public import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Tactic.NormNum.GCD
 
 /-!
 # Order properties of `Ring.inverse` in C⋆-algebras
@@ -90,7 +88,6 @@ public lemma convexOn_ringInverse :
 set_option backward.isDefEq.respectTransparency.types false in
 public lemma convexOn_ringInverse_algebraMap_add {t : ℝ} (ht : 0 < t) :
     ConvexOn ℝ (Ici (0 : A)) (fun x : A => Ring.inverse (algebraMap ℝ A t + x)) := by
-  have : ∀ x ∈ Ici (0 : A), IsStrictlyPositive (algebraMap ℝ A t + x) := by grind
   let addl : A →ᵃ[ℝ] A := (AffineMap.toConstProdLinearMap ℝ).symm (algebraMap ℝ A t, .id)
   have haddl : Function.Injective addl := by intro _ _; simp [addl]
   have hici : Ici (0 : A) = addl ⁻¹' addl '' Ici 0 := by
@@ -100,10 +97,9 @@ public lemma convexOn_ringInverse_algebraMap_add {t : ℝ} (ht : 0 < t) :
   rw [hici]
   apply ConvexOn.comp_affineMap
   refine ConvexOn.subset CStarAlgebra.convexOn_ringInverse ?_ (Convex.affine_image _ (convex_Ici _))
-  simp only [AffineMap.toConstProdLinearMap_symm_apply, AffineMap.coe_add,
-    LinearMap.coe_toAffineMap, LinearMap.id_coe, AffineMap.coe_const, Pi.add_apply, id_eq,
-    Function.const_apply, image_add_right, preimage_add_const_Ici, sub_neg_eq_add, zero_add, addl]
+  simp only [AffineMap.toConstProdLinearMap_symm_apply, add_apply, LinearMap.coe_toAffineMap,
+    LinearMap.id_coe, id_eq, AffineMap.const_apply, image_add_right, preimage_add_const_Ici,
+    sub_neg_eq_add, zero_add, addl]
   exact fun x hx  => IsStrictlyPositive.of_le (by grind) hx
-
 
 end CStarAlgebra

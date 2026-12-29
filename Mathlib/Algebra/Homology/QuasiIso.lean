@@ -12,11 +12,9 @@ public import Mathlib.Algebra.Homology.ShortComplex.Retract
 # Quasi-isomorphisms
 
 A chain map is a quasi-isomorphism if it induces isomorphisms on homology.
-
 -/
 
 @[expose] public section
-
 
 open CategoryTheory Limits
 
@@ -355,6 +353,6 @@ lemma homotopyEquivalences_le_quasiIso
     {ι : Type*} (C : Type u) [Category.{v} C] [Preadditive C]
     (c : ComplexShape ι) [CategoryWithHomology C] :
     homotopyEquivalences C c ≤ quasiIso C c := by
-  rintro K L _ ⟨e, rfl⟩
+  rintro K L - ⟨e, rfl⟩
   simp only [HomologicalComplex.mem_quasiIso_iff]
   infer_instance

@@ -16,7 +16,6 @@ import Mathlib.Analysis.Convex.Deriv
 We prove the formula for the derivative of `Real.Gamma` at a positive integer:
 
 `deriv Real.Gamma (n + 1) = Nat.factorial n * (-Real.eulerMascheroniConstant + harmonic n)`
-
 -/
 
 public section
@@ -82,7 +81,6 @@ lemma deriv_Gamma_nat (n : ℕ) :
     filter_upwards with n
     rw [sub_le_iff_le_add', ← sub_eq_add_neg, le_sub_iff_add_le', ← hder_nat]
     exact derivUB n
-
 
 lemma hasDerivAt_Gamma_nat (n : ℕ) :
     HasDerivAt Gamma (n ! * (-γ + harmonic n)) (n + 1) :=

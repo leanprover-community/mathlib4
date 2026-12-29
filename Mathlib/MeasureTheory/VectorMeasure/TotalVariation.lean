@@ -24,7 +24,6 @@ We define the total variation distance between two vector measures `μ, ν` as
 
 * `etvDist_self`, `etvDist_eq_zero_iff`, `etvDist_comm`, `etvDist_triangle`: the total
   variation distance between vector measures is a distance.
-
 -/
 
 @[expose] public section
@@ -67,7 +66,7 @@ lemma etvDist_triangle (μ ν ξ : VectorMeasure 𝓧 M) :
 
 @[simp]
 lemma etvDist_zero_right (μ : VectorMeasure 𝓧 M) : etvDist μ 0 = μ.variation Set.univ := by
-  simp only [etvDist, sub_zero]
+  simp [etvDist]
 
 @[simp]
 lemma etvDist_zero_left (ν : VectorMeasure 𝓧 M) : etvDist 0 ν = ν.variation Set.univ := by

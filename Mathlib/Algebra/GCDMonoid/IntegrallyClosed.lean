@@ -10,11 +10,9 @@ public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 
 /-!
 # GCD domains are integrally closed
-
 -/
 
 public section
-
 
 open scoped Polynomial
 

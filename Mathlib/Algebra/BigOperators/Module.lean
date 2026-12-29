@@ -9,9 +9,6 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Tactic.Abel
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Summation by parts
 -/
@@ -24,7 +21,7 @@ variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (f : ℕ → R) (g
 -- The partial sum of `g`, starting from zero
 local notation "G " n:80 => ∑ i ∈ range n, g i
 
-/-- **Summation by parts**, also known as **Abel's lemma** or an **Abel transformation** -/
+/-- *Summation by parts*, also known as *Abel's lemma* or an *Abel transformation* -/
 theorem sum_Ico_by_parts (hmn : m < n) :
     ∑ i ∈ Ico m n, f i • g i =
       f (n - 1) • G n - f m • G m - ∑ i ∈ Ico m (n - 1), (f (i + 1) - f i) • G (i + 1) := by
@@ -39,7 +36,7 @@ theorem sum_Ico_by_parts (hmn : m < n) :
   rw [sum_eq_sum_Ico_succ_bot hmn]
   conv in (occs := 3) (f _ • g _) => rw [← sum_range_succ_sub_sum g]
   simp_rw [smul_sub, sum_sub_distrib, h₂, h₁]
-  conv_lhs => congr; rfl; rw [← add_sub, add_comm, ← add_sub, ← sum_sub_distrib]
+  conv_lhs => enter [2]; rw [← add_sub, add_comm, ← add_sub, ← sum_sub_distrib]
   have : ∀ i, f i • G (i + 1) - f (i + 1) • G (i + 1) = -((f (i + 1) - f i) • G (i + 1)) := by
     intro i
     rw [sub_smul]
@@ -56,7 +53,7 @@ theorem sum_Ioc_by_parts (hmn : m < n) :
 
 variable (n)
 
-/-- **Summation by parts** for ranges -/
+/-- *Summation by parts* for ranges -/
 theorem sum_range_by_parts :
     ∑ i ∈ range n, f i • g i =
       f (n - 1) • G n - ∑ i ∈ range (n - 1), (f (i + 1) - f i) • G (i + 1) := by
@@ -66,7 +63,7 @@ theorem sum_range_by_parts :
     rw [sum_Ico_by_parts f g (Nat.pos_of_ne_zero hn), sum_range_zero, smul_zero, sub_zero]
     simp only [← range_eq_Ico]
 
-/-- **Summation by parts** for ranges, differencing the second (module) factor instead of the
+/-- *Summation by parts* for ranges, differencing the second (module) factor instead of the
 first: the mirror image of `sum_range_by_parts`. -/
 theorem sum_range_by_parts' :
     ∑ i ∈ range n, f i • g i =

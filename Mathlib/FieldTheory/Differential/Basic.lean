@@ -61,9 +61,9 @@ lemma logDeriv_eq_zero : logDeriv a = 0 ↔ a′ = 0 :=
 
 lemma logDeriv_multisetProd {ι : Type*} (s : Multiset ι) {f : ι → R} (h : ∀ x ∈ s, f x ≠ 0) :
     logDeriv (s.map f).prod = (s.map fun x ↦ logDeriv (f x)).sum := by
-  induction s using Multiset.induction_on
-  · simp
-  · rename_i h₂
+  induction s using Multiset.induction_on with
+  | zero => simp
+  | cons _ _ h₂ =>
     simp only [Multiset.map_cons, Multiset.sum_cons, Multiset.prod_cons]
     rw [← h₂]
     · apply logDeriv_mul
@@ -165,7 +165,7 @@ noncomputable def uniqueDifferentialAlgebraFiniteDimensional [FiniteDimensional 
   ext x
   apply_fun (aeval x (mapCoeffs (minpoly F x)) + aeval x (derivative (minpoly F x)) * ·)
   · conv_lhs => apply (deriv_aeval_eq ..).symm
-    conv_rhs => apply (@deriv_aeval_eq _ _ _ _ _ default.1 _ default.2 _ _).symm
+    conv_rhs => apply (@deriv_aeval_eq _ _ _ _ _ default.val _ default.property _ _).symm
     simp
   · apply (add_right_injective _).comp
     apply mul_right_injective₀

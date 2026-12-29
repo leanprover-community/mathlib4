@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Finset.Prod
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lattice operations on finsets of products
 
@@ -24,7 +21,6 @@ assert_not_exists IsOrderedMonoid MonoidWithZero
 variable {α β γ ι κ : Type*}
 
 namespace Finset
-
 
 section Sup
 

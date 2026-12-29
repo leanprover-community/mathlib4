@@ -37,7 +37,6 @@ the `en : Miustr` is derived from `st`, then `count I en` modulo 3 is either equ
 `count I st`, modulo 3.
 -/
 
-
 /-- Given `st en : Miustr`, the relation `CountEquivOrEquivTwoMulMod3 st en` holds if `st` and
 `en` either have equal `count I`, modulo 3, or `count I en` is twice `count I st`, modulo 3.
 -/
@@ -60,7 +59,7 @@ theorem mod3_eq_1_or_mod3_eq_2 {a b : ℕ} (h1 : a % 3 = 1 ∨ a % 3 = 2)
   · rw [h2]; exact h1
   · rcases h1 with h1 | h1
     · right; simp [h2, mul_mod, h1]
-    · left; simp only [h2, mul_mod, h1, mod_mod]
+    · left; simp [h2, mul_mod, h1]
 
 /-- `count_equiv_one_or_two_mod3_of_derivable` shows any derivable string must have a `count I` that
 is 1 or 2 modulo 3.
@@ -84,7 +83,7 @@ theorem count_equiv_one_or_two_mod3_of_derivable (en : Miustr) :
   | r4 _ h_ih =>
     apply mod3_eq_1_or_mod3_eq_2 h_ih; left
     rw [count_append, count_append, count_append]
-    simp only [ne_eq, not_false_eq_true, count_cons_of_ne, count_nil, add_zero, reduceCtorEq]
+    simp
 
 /-- Using the above theorem, we solve the MU puzzle, showing that `"MU"` is not derivable.
 Once we have proved that `Derivable` is an instance of `DecidablePred`, this will follow
@@ -100,7 +99,6 @@ theorem not_derivable_mu : ¬Derivable "MU" := by
 That solves the MU puzzle, but we'll proceed by demonstrating the other necessary condition for a
 string to be derivable, namely that the string must start with an M and contain no M in its tail.
 -/
-
 
 /-- `Goodm xs` holds if `xs : Miustr` begins with `M` and has no `M` in its tail.
 -/
@@ -119,7 +117,6 @@ theorem goodmi : Goodm [M, I] := by
 We'll show, for each `i` from 1 to 4, that if `en` follows by Rule `i` from `st` and if
 `Goodm st` holds, then so does `Goodm en`.
 -/
-
 
 theorem goodm_of_rule1 (xs : Miustr) (h₁ : Derivable (xs ++ [I])) (h₂ : Goodm (xs ++ [I])) :
     Goodm (xs ++ [I, U]) := by
@@ -157,7 +154,6 @@ theorem goodm_of_rule3 (as bs : Miustr) (h₁ : Derivable (as ++ [I, I, I] ++ bs
 The proof of the next lemma is identical, on the tactic level, to the previous proof.
 -/
 
-
 theorem goodm_of_rule4 (as bs : Miustr) (h₁ : Derivable (as ++ [U, U] ++ bs))
     (h₂ : Goodm (as ++ [U, U] ++ bs)) : Goodm (as ++ bs) := by
   obtain ⟨mhead, nmtail⟩ := h₂
@@ -186,7 +182,6 @@ theorem goodm_of_derivable (en : Miustr) : Derivable en → Goodm en := by
 We put together our two conditions to give one necessary condition `Decstr` for an `Miustr` to be
 derivable.
 -/
-
 
 /--
 `Decstr en` is the condition that `count I en` is 1 or 2 modulo 3, that `en` starts with `M`, and

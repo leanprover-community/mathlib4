@@ -20,17 +20,17 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `A` is an `AddGroup`
+* `A` is an `AddGroup`
 
-- `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
+* `H K` are `Subgroup`s of `G` or `AddSubgroup`s of `A`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
@@ -43,6 +43,7 @@ Subgroup inclusion is denoted `≤` rather than `⊆`, although `∈` is defined
 membership of a subgroup's underlying set.
 
 ## Tags
+
 subgroup, subgroups
 -/
 
@@ -112,11 +113,11 @@ theorem prod_mono_left (H : Subgroup N) : Monotone fun K : Subgroup G => K.prod 
 
 @[to_additive prod_top]
 theorem prod_top (K : Subgroup G) : K.prod (⊤ : Subgroup N) = K.comap (MonoidHom.fst G N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_fst]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive top_prod]
 theorem top_prod (H : Subgroup N) : (⊤ : Subgroup G).prod H = H.comap (MonoidHom.snd G N) :=
-  ext fun x => by simp [mem_prod, MonoidHom.coe_snd]
+  ext fun x => by simp [mem_prod]
 
 @[to_additive (attr := simp) top_prod_top]
 theorem top_prod_top : (⊤ : Subgroup G).prod (⊤ : Subgroup N) = ⊤ :=
@@ -140,6 +141,10 @@ theorem prod_le_iff {H : Subgroup G} {K : Subgroup N} {J : Subgroup (G × N)} :
 theorem prod_eq_bot_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊥ ↔ H = ⊥ ∧ K = ⊥ := by
   simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_bot_iff
 
+@[to_additive (attr := simp) prod_eq_top_iff]
+theorem prod_eq_top_iff {H : Subgroup G} {K : Subgroup N} : H.prod K = ⊤ ↔ H = ⊤ ∧ K = ⊤ := by
+  simpa only [← Subgroup.toSubmonoid_inj] using! Submonoid.prod_eq_top_iff
+
 @[to_additive closure_prod]
 theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
     closure (s ×ˢ t) = (closure s).prod (closure t) :=
@@ -155,6 +160,58 @@ theorem closure_prod {s : Set G} {t : Set N} (hs : 1 ∈ s) (ht : 1 ∈ t) :
       as additive groups -/]
 def prodEquiv (H : Subgroup G) (K : Subgroup N) : H.prod K ≃* H × K :=
   { Equiv.Set.prod (H : Set G) (K : Set N) with map_mul' := fun _ _ => rfl }
+
+section FstSnd
+
+variable (G N)
+
+/-- `G` as a subgroup of `G × N`. -/
+@[to_additive
+  /-- `G` as a subgroup of `G × N`. -/]
+protected def fst : Subgroup (G × N) :=
+  (⊥ : Subgroup N).comap (MonoidHom.snd G N)
+
+/-- `G` as a subgroup of `G × N` is isomorphic to `G`. -/
+@[to_additive (attr := simps)
+  /-- `G` as a subgroup of `G × N` is isomorphic to `G`. -/]
+def fstEquiv : Subgroup.fst G N ≃* G where
+  toFun x := x.val.1
+  invFun g := ⟨⟨g, 1⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Subgroup.fst)
+
+@[to_additive]
+theorem fst_map_fst : (Subgroup.fst G N).map (MonoidHom.fst G N) = ⊤ := by
+  aesop
+
+@[to_additive]
+theorem fst_map_snd : (Subgroup.fst G N).map (MonoidHom.snd G N) = ⊥ := by
+  aesop (add simp Subgroup.fst)
+
+/-- `N` as a subgroup of `G × N`. -/
+@[to_additive
+  /-- `N` as a subgroup of `G × N`. -/]
+protected def snd : Subgroup (G × N) :=
+  (⊥ : Subgroup G).comap (MonoidHom.fst G N)
+
+/-- `N` as a subgroup of `G × N` is isomorphic to `N`. -/
+@[to_additive (attr := simps)
+  /-- `N` as a subgroup of `G × N` is isomorphic to `N`. -/]
+def sndEquiv : Subgroup.snd G N ≃* N where
+  toFun x := x.val.2
+  invFun n := ⟨⟨1, n⟩, rfl⟩
+  map_mul' := by simp
+  left_inv x := by aesop (add simp Subgroup.snd)
+
+@[to_additive]
+theorem snd_map_fst : (Subgroup.snd G N).map (MonoidHom.fst G N) = ⊥ := by
+  aesop (add simp Subgroup.snd)
+
+@[to_additive]
+theorem snd_map_snd : (Subgroup.snd G N).map (MonoidHom.snd G N) = ⊤ := by
+  aesop
+
+end FstSnd
 
 section Pi
 
@@ -365,8 +422,8 @@ automorphism of `H`. -/
   automorphism of `H`. -/]
 def _root_.MulAut.characteristic (H : Subgroup G) [H.Characteristic] : MulAut G →* MulAut H where
   toFun φ :=
-    { toFun := fun h => ⟨φ h, characteristic_iff_le_comap.mp inferInstance φ h.2⟩
-      invFun := fun h => ⟨φ.symm h, characteristic_iff_le_comap.mp inferInstance φ.symm h.2⟩
+    { toFun := fun h => ⟨φ h, characteristic_iff_le_comap.mp inferInstance φ h.property⟩
+      invFun := fun h => ⟨φ.symm h, characteristic_iff_le_comap.mp inferInstance φ.symm h.property⟩
       left_inv h := Subtype.ext (φ.symm_apply_apply h)
       right_inv h := Subtype.ext (φ.apply_symm_apply h)
       map_mul' h k := Subtype.ext (map_mul φ (h : G) (k : G)) }
@@ -409,10 +466,6 @@ theorem mem_normalizer_iff_conj_image_eq {s : Set G} {g : G} :
 theorem mem_normalizer_iff_map_conj_eq {H : Subgroup G} {g : G} :
     g ∈ normalizer H ↔ H.map (MulAut.conj g) = H :=
   .trans mem_normalizer_iff_conj_image_eq (.symm SetLike.ext'_iff)
-
-@[deprecated (since := "2026-05-12")]
-alias _root_.AddSubgroup.mem_normalizer_iff_conj_image_eq :=
-  AddSubgroup.mem_normalizer_iff_addConj_image_eq
 
 @[to_additive]
 theorem normalizer_le_normalizer_closure (s : Set G) : normalizer s ≤ normalizer (closure s) := by
@@ -706,6 +759,14 @@ theorem normalClosure_closure_eq_normalClosure {s : Set G} :
     normalClosure ↑(closure s) = normalClosure s :=
   le_antisymm (normalClosure_le_normal closure_le_normalClosure) (normalClosure_mono subset_closure)
 
+/-- In a commutative group, the normal closure of a set is its subgroup closure. -/
+@[to_additive (attr := simp)
+/-- In a commutative additive group, the normal closure of a set is its additive subgroup
+closure. -/]
+theorem normalClosure_eq_closure {G : Type*} [CommGroup G] (s : Set G) :
+    normalClosure s = closure s :=
+  le_antisymm (normalClosure_le_normal subset_closure) closure_le_normalClosure
+
 /-- The normal closure of an empty set is the trivial subgroup. -/
 @[to_additive (attr := simp)]
 lemma normalClosure_empty : normalClosure (∅ : Set G) = (⊥ : Subgroup G) := by
@@ -917,10 +978,13 @@ See `MonoidHom.eq_liftOfRightInverse` for the uniqueness lemma.
 -/
 @[to_additive
       /-- `liftOfRightInverse f f_inv hf g hg` is the unique additive group homomorphism `φ`
+
       * such that `φ.comp f = g` (`AddMonoidHom.liftOfRightInverse_comp`),
       * where `f : G₁ →+ G₂` has a RightInverse `f_inv` (`hf`),
       * and `g : G₂ →+ G₃` satisfies `hg : f.ker ≤ g.ker`.
+
       See `AddMonoidHom.eq_liftOfRightInverse` for the uniqueness lemma.
+
       ```
          G₁.
          |  \
@@ -932,7 +996,7 @@ See `MonoidHom.eq_liftOfRightInverse` for the uniqueness lemma.
       ``` -/]
 def liftOfRightInverse (hf : Function.RightInverse f_inv f) :
     { g : G₁ →* G₃ // f.ker ≤ g.ker } ≃ (G₂ →* G₃) where
-  toFun g := f.liftOfRightInverseAux f_inv hf g.1 g.2
+  toFun g := f.liftOfRightInverseAux f_inv hf g.val g.property
   invFun φ := ⟨φ.comp f, fun x hx ↦ mem_ker.mpr <| by simp [mem_ker.mp hx]⟩
   left_inv g := by
     ext
@@ -953,8 +1017,8 @@ noncomputable abbrev liftOfSurjective (hf : Function.Surjective f) :
 @[to_additive (attr := simp)]
 theorem liftOfRightInverse_comp_apply (hf : Function.RightInverse f_inv f)
     (g : { g : G₁ →* G₃ // f.ker ≤ g.ker }) (x : G₁) :
-    (f.liftOfRightInverse f_inv hf g) (f x) = g.1 x :=
-  f.liftOfRightInverseAux_comp_apply f_inv hf g.1 g.2 x
+    (f.liftOfRightInverse f_inv hf g) (f x) = g.val x :=
+  f.liftOfRightInverseAux_comp_apply f_inv hf g.val g.property x
 
 @[to_additive (attr := simp)]
 theorem liftOfRightInverse_comp (hf : Function.RightInverse f_inv f)
@@ -1043,17 +1107,17 @@ section SubgroupNormal
 theorem normal_subgroupOf_iff {H K : Subgroup G} (hHK : H ≤ K) :
     (H.subgroupOf K).Normal ↔ ∀ h k, h ∈ H → k ∈ K → k * h * k⁻¹ ∈ H :=
   ⟨fun hN h k hH hK => hN.conj_mem ⟨h, hHK hH⟩ hH ⟨k, hK⟩, fun hN =>
-    { conj_mem := fun h hm k => hN h.1 k.1 hm k.2 }⟩
+    { conj_mem := fun h hm k => hN h.val k.val hm k.property }⟩
 
 @[to_additive prod_addSubgroupOf_prod_normal]
 instance prod_subgroupOf_prod_normal {H₁ K₁ : Subgroup G} {H₂ K₂ : Subgroup N}
     [h₁ : (H₁.subgroupOf K₁).Normal] [h₂ : (H₂.subgroupOf K₂).Normal] :
     ((H₁.prod H₂).subgroupOf (K₁.prod K₂)).Normal where
   conj_mem n hgHK g :=
-    ⟨h₁.conj_mem ⟨(n : G × N).fst, (mem_prod.mp n.2).1⟩ hgHK.1
-        ⟨(g : G × N).fst, (mem_prod.mp g.2).1⟩,
-      h₂.conj_mem ⟨(n : G × N).snd, (mem_prod.mp n.2).2⟩ hgHK.2
-        ⟨(g : G × N).snd, (mem_prod.mp g.2).2⟩⟩
+    ⟨h₁.conj_mem ⟨(n : G × N).fst, (mem_prod.mp n.property).1⟩ hgHK.1
+        ⟨(g : G × N).fst, (mem_prod.mp g.property).1⟩,
+      h₂.conj_mem ⟨(n : G × N).snd, (mem_prod.mp n.property).2⟩ hgHK.2
+        ⟨(g : G × N).snd, (mem_prod.mp g.property).2⟩⟩
 
 @[to_additive prod_normal]
 instance prod_normal (H : Subgroup G) (K : Subgroup N) [hH : H.Normal] [hK : K.Normal] :
@@ -1158,7 +1222,7 @@ theorem normalClosure_eq_top_of {N : Subgroup G} [hn : N.Normal] {g g' : G} {hg 
   rw [Set.singleton_subset_iff, SetLike.mem_coe]
   simp only [MonoidHom.codRestrict_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
     MonoidHom.domRestrict_apply, mem_comap]
-  exact subset_normalClosure (Set.mem_singleton _)
+  exact subset_normalClosure (Set.mem_singleton_self _)
 
 end IsConj
 

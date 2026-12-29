@@ -60,6 +60,7 @@ Finally, we prove the equality in the case in which both absolute continuity and
 In that case, `klDiv μ ν = ∫ x, llr μ ν x ∂μ + ν.real univ - μ.real univ` and similarly for
 the other terms. It is easy to see that it suffices to prove the equality of the integrals parts.
 Finally, the computation for the integral of the log-likelihood ratio is as follows:
+
 ```
 ∫ p, llr (μ ⊗ₘ κ) (ν ⊗ₘ η) p ∂(μ ⊗ₘ κ)
 _ = ∫ p, ((∂μ ⊗ₘ κ/∂ν ⊗ₘ η) p).toReal * log ((∂μ ⊗ₘ κ/∂ν ⊗ₘ η) p).toReal ∂(ν ⊗ₘ η)
@@ -74,7 +75,6 @@ _ = ∫ a, llr μ ν a ∂μ + ∫ p, llr (μ ⊗ₘ κ) (μ ⊗ₘ η) p ∂(μ
 
 Add a version of the chain rule for the integral form of the conditional KL divergence, i.e.
 `μ[fun x ↦ klDiv (κ x) (η x)]`.
-
 -/
 
 public section
@@ -197,7 +197,7 @@ lemma klDiv_compProd_left : klDiv (μ ⊗ₘ κ) (ν ⊗ₘ κ) = klDiv μ ν :=
     simp
 
 variable (μ ν κ η) in
-/-- **Chain rule** for the Kullback-Leibler divergence, with conditional KL expressed using
+/-- *Chain rule* for the Kullback-Leibler divergence, with conditional KL expressed using
 composition-products.
 This version holds without any assumption on the measurable spaces. -/
 theorem klDiv_compProd_eq_add : klDiv (μ ⊗ₘ κ) (ν ⊗ₘ η) = klDiv μ ν + klDiv (μ ⊗ₘ κ) (μ ⊗ₘ η) := by

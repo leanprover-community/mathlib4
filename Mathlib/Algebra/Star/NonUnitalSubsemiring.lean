@@ -16,7 +16,6 @@ In this file we define `NonUnitalStarSubsemiring`s and the usual operations on t
 ## Implementation
 
 This file is heavily inspired by `Mathlib/Algebra/Star/NonUnitalSubalgebra.lean`.
-
 -/
 
 @[expose] public section
@@ -60,7 +59,7 @@ variable {R : Type v} [NonUnitalNonAssocSemiring R] [StarRing R]
 /-- The actual `NonUnitalStarSubsemiring` obtained from an element of a type satisfying
 `NonUnitalSubsemiringClass` and `StarMemClass`. -/
 @[simps]
-def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [SetLike S R]
+protected def ofClass {S R : Type*} [NonUnitalNonAssocSemiring R] [StarRing R] [SetLike S R]
     [NonUnitalSubsemiringClass S R] [StarMemClass S R] (s : S) : NonUnitalStarSubsemiring R where
   carrier := s
   add_mem' := add_mem

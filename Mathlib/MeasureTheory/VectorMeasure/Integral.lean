@@ -59,7 +59,6 @@ is not integrable in this sense: Let `μ` be the `L∞(ℕ)`-valued measure on `
 `{n} ↦ (0,0,..., 1/(n+1),0,0,...)` and `B` be the trivial coupling (the scalar multiplication by
 `ℝ`). The total variation is `∑ n, 1/(n+1) = ∞`, but the sum of `(0,...,0,1/n,0,...)` in `L∞(ℕ)` is
 unconditionally convergent.
-
 -/
 
 public section
@@ -691,10 +690,6 @@ theorem integral_dirac' [MeasurableSpace X] [CompleteSpace G] {a : X} {v : F}
     (hfm : StronglyMeasurable f) :
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = B (f a) v := by
   borelize E
-  have : IsFiniteMeasure ((dirac a v).transpose B).variation := by
-    have : ‖B.flip v‖ₑ • Measure.dirac a = ‖B.flip v‖₊ • Measure.dirac a := rfl
-    simp only [transpose_dirac, variation_dirac, this]
-    infer_instance
   calc
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = ∫ᵛ _, f a ∂[B; VectorMeasure.dirac a v] := by
       apply integral_congr_ae
@@ -706,10 +701,6 @@ theorem integral_dirac' [MeasurableSpace X] [CompleteSpace G] {a : X} {v : F}
 theorem integral_dirac [MeasurableSpace X] [MeasurableSingletonClass X] [CompleteSpace G]
     {a : X} {v : F} :
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = B (f a) v := by
-  have : IsFiniteMeasure ((dirac a v).transpose B).variation := by
-    have : ‖B.flip v‖ₑ • Measure.dirac a = ‖B.flip v‖₊ • Measure.dirac a := rfl
-    simp only [transpose_dirac, variation_dirac, this]
-    infer_instance
   calc
     ∫ᵛ x, f x ∂[B; VectorMeasure.dirac a v] = ∫ᵛ _, f a ∂[B; VectorMeasure.dirac a v] := by
       apply integral_congr_ae
@@ -811,12 +802,16 @@ theorem eNorm_integral_le_of_eNorm_le_const
 @[deprecated (since := "2026-11-06")]
 alias enorm_integral_le_of_enorm_le_const := eNorm_integral_le_of_eNorm_le_const
 
-theorem nndist_integral_add_vectorMeasure_le_lintegral
+theorem nnDist_integral_add_vectorMeasure_le_lintegral
     (h₁ : μ.Integrable f) (h₂ : ν.Integrable f) :
-    (nndist (∫ᵛ x, f x ∂[B; μ]) (∫ᵛ x, f x ∂[B; (μ + ν)]) : ℝ≥0∞) ≤
+    (nnDist (∫ᵛ x, f x ∂[B; μ]) (∫ᵛ x, f x ∂[B; (μ + ν)]) : ℝ≥0∞) ≤
       ‖B‖ₑ * ∫⁻ x, ‖f x‖ₑ ∂ν.variation := by
-  rw [integral_add_vectorMeasure h₁ h₂, nndist_comm, nnDist_eq_nnNorm, add_sub_cancel_left]
+  rw [integral_add_vectorMeasure h₁ h₂, nnDist_comm, nnDist_eq_nnNorm, add_sub_cancel_left]
   exact eNorm_integral_le_lintegral_eNorm
+
+@[deprecated (since := "2026-11-07")]
+alias nndist_integral_add_vectorMeasure_le_lintegral :=
+  nnDist_integral_add_vectorMeasure_le_lintegral
 
 variable {β : Type*} [MeasurableSpace β] {φ : X → β} {a : X}
 
@@ -877,7 +872,7 @@ theorem integral_map_equiv {β} [MeasurableSpace β] (e : X ≃ᵐ β) (f : β �
     ∫ᵛ y, f y ∂[B; μ.map e] = ∫ᵛ x, f (e x) ∂[B; μ] :=
   e.measurableEmbedding.integral_map_vectorMeasure
 
-/-- **Lebesgue dominated convergence theorem** provides sufficient conditions under which almost
+/-- *Lebesgue dominated convergence theorem* provides sufficient conditions under which almost
   everywhere convergence of a sequence of functions implies the convergence of their integrals.
   We could weaken the condition `bound_integrable` to require
   `HasFiniteIntegral bound μ.variation` instead (i.e. not requiring that `bound` is

@@ -31,9 +31,9 @@ contains all the data and properties involved in a presentation of `M` by
 generators and relations.
 
 ## TODO
+
 * Relate this to `Module.FinitePresentation`
 * Behaviour of presentations with respect to the extension of scalars and the restriction of scalars
-
 -/
 
 @[expose] public noncomputable section
@@ -161,7 +161,7 @@ lemma range_π : LinearMap.range solution.π = Submodule.span A (Set.range solut
 lemma span_relation_le_ker_π :
     Submodule.span A (Set.range relations.relation) ≤ LinearMap.ker solution.π := by
   rw [Submodule.span_le]
-  rintro _ ⟨r, rfl⟩
+  rintro - ⟨r, rfl⟩
   simp only [SetLike.mem_coe, LinearMap.mem_ker, π_relation]
 
 /-- Given `relations : Relations A` and `solution : relations.Solution M`, this is
@@ -388,7 +388,7 @@ lemma of_linearEquiv (e : M ≃ₗ[A] N) : (solution.postcomp e.toLinearMap).IsP
   bijective := by
     have : (solution.postcomp e.toLinearMap).fromQuotient =
       e.toLinearMap.comp (solution.fromQuotient) := by aesop
-    rw [this, LinearMap.coe_comp, LinearEquiv.coe_coe]
+    rw [this, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap]
     exact Function.Bijective.comp e.bijective h.bijective
 
 end IsPresentation

@@ -36,7 +36,7 @@ monoids, expressing that an element is a primitive root of unity.
 * `nthRootsFinset_eq_of_prime`: for `p` prime, the `p`-th roots of unity are the primitive `p`-th
   roots of unity together with `1`.
 
-## Implementation details
+## Implementation notes
 
 For primitive roots of unity, it is desirable to have a predicate
 not just on units, but directly on elements of the ring/field.
@@ -55,7 +55,6 @@ noncomputable section
 open Polynomial Finset
 
 variable {M N G R S F : Type*} [CommMonoid M] [CommMonoid N] [DivisionCommMonoid G]
-
 
 /-- An element `ζ` is a primitive `k`-th root of unity if `ζ ^ k = 1`,
 and if `l` satisfies `ζ ^ l = 1` then `k ∣ l`. -/
@@ -212,7 +211,7 @@ protected theorem orderOf (ζ : M) : IsPrimitiveRoot ζ (orderOf ζ) :=
   ⟨pow_orderOf_eq_one ζ, fun _ ↦ orderOf_dvd_of_pow_eq_one⟩
 
 theorem unique {ζ : M} (hk : IsPrimitiveRoot ζ k) (hl : IsPrimitiveRoot ζ l) : k = l :=
-  Nat.dvd_antisymm (hk.2 _ hl.1) (hl.2 _ hk.1)
+  Nat.dvd_antisymm (hk.dvd_of_pow_eq_one _ hl.pow_eq_one) (hl.dvd_of_pow_eq_one _ hk.pow_eq_one)
 
 theorem eq_orderOf (h : IsPrimitiveRoot ζ k) : k = orderOf ζ :=
   h.unique (IsPrimitiveRoot.orderOf ζ)
@@ -349,8 +348,8 @@ section DivisionCommMonoid
 
 variable {ζ : G}
 
-theorem zpow_eq_one (h : IsPrimitiveRoot ζ k) : ζ ^ (k : ℤ) = 1 := by
-  exact mod_cast h.pow_eq_one
+theorem zpow_eq_one (h : IsPrimitiveRoot ζ k) : ζ ^ (k : ℤ) = 1 :=
+  mod_cast h.pow_eq_one
 
 theorem zpow_eq_one_iff_dvd (h : IsPrimitiveRoot ζ k) (l : ℤ) : ζ ^ l = 1 ↔ (k : ℤ) ∣ l := by
   by_cases h0 : 0 ≤ l
@@ -411,16 +410,18 @@ theorem primitiveRoots_one : primitiveRoots 1 R = {(1 : R)} := by
   · simp only [IsPrimitiveRoot.one_right_iff, mem_primitiveRoots zero_lt_one]
   · rwa [mem_primitiveRoots zero_lt_one, IsPrimitiveRoot.one_right_iff] at hx
 
-theorem neZero' {n : ℕ} [NeZero n] (hζ : IsPrimitiveRoot ζ n) : NeZero ((n : ℕ) : R) := by
+theorem neZero {n : ℕ} [NeZero n] (hζ : IsPrimitiveRoot ζ n) : NeZero ((n : ℕ) : R) := by
   let p := ringChar R
   refine .of_not_dvd R (p := p) fun hpn ↦ ?_
   obtain ⟨n, rfl⟩ := hpn
   have h : p ≠ 0 ∧ n ≠ 0 := by aesop
   have : NeZero p := .mk h.1
   have hp : Fact p.Prime := CharP.char_is_prime_of_pos R p
-  refine (hζ.pow_ne_one_of_pos_of_lt h.2 (lt_mul_of_one_lt_left (by grind) hp.1.one_lt) <|
+  refine (hζ.pow_ne_one_of_pos_of_lt h.2 (lt_mul_of_one_lt_left (by grind) hp.out.one_lt) <|
     frobenius_inj R p ?_).elim
-  rw [frobenius_def, ← pow_mul', hζ.1, map_one]
+  rw [frobenius_def, ← pow_mul', hζ.pow_eq_one, map_one]
+
+@[deprecated (since := "2026-11-23")] alias neZero' := IsPrimitiveRoot.neZero
 
 nonrec theorem mem_nthRootsFinset (hζ : IsPrimitiveRoot ζ k) (hk : 0 < k) :
     ζ ∈ nthRootsFinset k (1 : R) :=
@@ -610,7 +611,7 @@ theorem nthRoots_eq {n : ℕ} {ζ : R} (hζ : IsPrimitiveRoot ζ n) {α a : R} (
     intro x hx
     simp only [Finset.image_val, Finset.range_val, Multiset.mem_dedup, Multiset.mem_map,
       Multiset.mem_range] at hx
-    obtain ⟨m, _, rfl⟩ := hx
+    obtain ⟨m, -, rfl⟩ := hx
     rw [mem_nthRoots hn, mul_pow, e, ← pow_mul, mul_comm m,
       pow_mul, hζ.pow_eq_one, one_pow, one_mul]
   · simpa only [Multiset.card_map, Multiset.card_range] using card_nthRoots n a
@@ -628,14 +629,14 @@ theorem adjoin_pair_eq (S : Type*) [CommSemiring S] [Algebra S R] {ζ₁ ζ₂ :
   have : NeZero (k₁.lcm k₂) := ⟨Nat.lcm_ne_zero hk₁ hk₂⟩
   refine le_antisymm (Algebra.adjoin_le ?_) (Algebra.adjoin_le ?_)
   · refine Set.pair_subset_iff.mpr ⟨?_, ?_⟩
-    · obtain ⟨_, _, rfl⟩ := hζ.eq_pow_of_pow_eq_one <|
+    · obtain ⟨-, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one <|
         (hζ₁.pow_eq_one_iff_dvd _).mpr <| k₁.dvd_lcm_left k₂
       exact Subalgebra.pow_mem _ (Algebra.self_mem_adjoin_singleton S _) _
-    · obtain ⟨_, _, rfl⟩ := hζ.eq_pow_of_pow_eq_one <|
+    · obtain ⟨-, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one <|
         (hζ₂.pow_eq_one_iff_dvd _).mpr <| k₁.dvd_lcm_right k₂
       exact Subalgebra.pow_mem _ (Algebra.self_mem_adjoin_singleton S _) _
   · have hζ' := IsPrimitiveRoot.pow_mul_pow_lcm hζ₁ hζ₂ hk₁ hk₂
-    obtain ⟨_, _, rfl⟩ := hζ'.eq_pow_of_pow_eq_one hζ.pow_eq_one
+    obtain ⟨-, -, rfl⟩ := hζ'.eq_pow_of_pow_eq_one hζ.pow_eq_one
     aesop
 
 open scoped Classical in
@@ -720,25 +721,25 @@ theorem card_primitiveRoots {ζ : R} {k : ℕ} (h : IsPrimitiveRoot ζ k) :
     rcases hξ with ⟨i, hin, hi, H⟩
     exact ⟨i, ⟨hin, hi.symm⟩, H⟩
 
-/-- Equivalence of coprime powers of primitive roots. If a * b ≡ 1 (mod n), then x ↦ x ^ a and
-    x ↦ x ^ b restricts to a bijection on the n-th primitive roots. -/
+/-- Equivalence of coprime powers of primitive roots. If `a * b ≡ 1 [MOD n]`, then `x ↦ x ^ a`
+and `x ↦ x ^ b` restrict to a bijection on the `n`-th primitive roots. -/
 @[simps]
 def primitiveRootsPowEquiv {a b n : ℕ} (h : a * b ≡ 1 [MOD n]) :
     primitiveRoots n R ≃ primitiveRoots n R where
-  toFun x := ⟨x.1 ^ a,
+  toFun x := ⟨x.val ^ a,
     have hr : 0 < n := by by_contra! h; cases x; simp_all
     have hr' : a.Coprime n := by
       simpa [(a.gcd_dvd_left n).trans] using h.dvd_iff (Nat.gcd_dvd_right a n)
-    (mem_primitiveRoots hr).mpr <| ((mem_primitiveRoots hr).mp x.2).pow_of_coprime _ hr'⟩
-  invFun x := ⟨x.1 ^ b,
+    (mem_primitiveRoots hr).mpr <| ((mem_primitiveRoots hr).mp x.property).pow_of_coprime _ hr'⟩
+  invFun x := ⟨x.val ^ b,
     have hr : 0 < n := by by_contra! h; cases x; simp_all
     have hr' : b.Coprime n := by
       simpa [(b.gcd_dvd_left n).trans] using h.dvd_iff (Nat.gcd_dvd_right b n)
-    (mem_primitiveRoots hr).mpr <| ((mem_primitiveRoots hr).mp x.2).pow_of_coprime _ hr'⟩
+    (mem_primitiveRoots hr).mpr <| ((mem_primitiveRoots hr).mp x.property).pow_of_coprime _ hr'⟩
   left_inv x := by ext; simp [← pow_mul,
-    pow_eq_pow_of_modEq h (isPrimitiveRoot_of_mem_primitiveRoots x.2).pow_eq_one]
+    pow_eq_pow_of_modEq h (isPrimitiveRoot_of_mem_primitiveRoots x.property).pow_eq_one]
   right_inv x := by ext; simp [← pow_mul, mul_comm b,
-    pow_eq_pow_of_modEq h (isPrimitiveRoot_of_mem_primitiveRoots x.2).pow_eq_one]
+    pow_eq_pow_of_modEq h (isPrimitiveRoot_of_mem_primitiveRoots x.property).pow_eq_one]
 
 /-- Equivalence of coprime powers of primitive roots. Every `n`-th primitive root is taken to the
     `a`-th power given that `n` and `a` are coprime. -/
@@ -765,7 +766,7 @@ theorem nthRoots_one_eq_biUnion_primitiveRoots' [DecidableEq R] {n : ℕ} [NeZer
   constructor
   · intro H
     obtain ⟨k, hk, hx⟩ := exists_pos H (NeZero.ne n)
-    exact ⟨k, hx.2 _ H, (mem_primitiveRoots hk).mpr hx⟩
+    exact ⟨k, hx.dvd_of_pow_eq_one _ H, (mem_primitiveRoots hk).mpr hx⟩
   · rintro ⟨a, ⟨d, hd⟩, ha⟩
     have hazero : 0 < a := Nat.pos_of_ne_zero fun ha₀ ↦ by simp_all
     rw [mem_primitiveRoots hazero] at ha

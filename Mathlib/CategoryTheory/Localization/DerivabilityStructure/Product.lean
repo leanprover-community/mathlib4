@@ -5,9 +5,10 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.GuitartExact.Prod
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
-public import Mathlib.CategoryTheory.Localization.Prod
+
+import Mathlib.CategoryTheory.GuitartExact.Prod
+import Mathlib.CategoryTheory.Localization.Prod
 
 /-!
 # Product of derivability structures
@@ -17,10 +18,10 @@ structures is also a derivability structure (at least when we assume that
 the properties of morphisms that are involved contain identities).
 
 The behavior of derivability structures with respect to products of categories
-was not studied in the paper [KahnMaltsiniotis2008]: it was remarked in 2023 by the
-author of this file (see also §5.3.4 in [*Formalization of derived categories*][riou-2025]).
-This observation was a significant motivation for the formalization of derivability
-structures (see the files
+was not studied in the paper {cite "KahnMaltsiniotis2008"}[Kahn–Maltsiniotis 2008]: it was remarked
+in 2023 by the author of this file (see also §5.3.4 in
+{cite "riou-2025"}[_Formalization of derived categories_]). This observation was a significant
+motivation for the formalization of derivability structures (see the files
 `Mathlib/Algebra/Homology/DerivedCategory/DerivabilityStructureInjectives.lean` and
 `Mathlib/AlgebraicTopology/ModelCategory/DerivabilityStructureCofibrant.lean` for two examples,
 in homological algebra and in homotopical algebra), because it allows not only
@@ -28,9 +29,9 @@ to derive functors "in one variable" but also to derive functors in several
 variables (e.g. the tensor product as a bifunctor).
 
 ## References
-* [Bruno Kahn and Georges Maltsiniotis, *Structures de dérivabilité*][KahnMaltsiniotis2008]
-* [Joël Riou, *Formalization of derived categories in {Lean}/mathlib*][riou-2025]
 
+* {cite "KahnMaltsiniotis2008"}[B. Kahn, G. Maltsiniotis, _Structures de dérivabilité_]
+* {cite "riou-2025"}[J. Riou, _Formalization of derived categories in Lean/mathlib_]
 -/
 
 @[expose] public section

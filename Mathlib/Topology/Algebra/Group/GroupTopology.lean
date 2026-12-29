@@ -118,7 +118,9 @@ instance : BoundedOrder (GroupTopology α) where
   bot_le x := show ⊥ ≤ x.toTopologicalSpace from bot_le
 
 @[to_additive]
-instance : Min (GroupTopology α) where min x y := ⟨x.1 ⊓ y.1, isTopologicalGroup_inf x.2 y.2⟩
+instance : Min (GroupTopology α) where
+  min x y := ⟨x.toTopologicalSpace ⊓ y.toTopologicalSpace,
+    isTopologicalGroup_inf x.toIsTopologicalGroup y.toIsTopologicalGroup⟩
 
 @[to_additive (attr := simp)]
 theorem toTopologicalSpace_inf (x y : GroupTopology α) :
@@ -137,7 +139,8 @@ instance : Inhabited (GroupTopology α) :=
 @[to_additive /-- Infimum of a collection of additive group topologies -/]
 instance : InfSet (GroupTopology α) where
   sInf S :=
-    ⟨sInf (toTopologicalSpace '' S), isTopologicalGroup_sInf <| forall_mem_image.2 fun t _ => t.2⟩
+    ⟨sInf (toTopologicalSpace '' S),
+      isTopologicalGroup_sInf <| forall_mem_image.2 fun t _ => t.toIsTopologicalGroup⟩
 
 @[to_additive (attr := simp)]
 theorem toTopologicalSpace_sInf (s : Set (GroupTopology α)) :
@@ -177,20 +180,20 @@ instance : CompleteLattice (GroupTopology α) :=
     completeLatticeOfCompleteSemilatticeInf _ with
     inf := (· ⊓ ·) }
 
-/-- Given `f : α → β` and a topology on `α`, the coinduced group topology on `β` is the finest
+/-- Given `f : X → β` and a topology on `X`, the coinduced group topology on `β` is the finest
 topology such that `f` is continuous and `β` is a topological group. -/
 @[to_additive
-  /-- Given `f : α → β` and a topology on `α`, the coinduced additive group topology on `β`
+  /-- Given `f : X → β` and a topology on `X`, the coinduced additive group topology on `β`
   is the finest topology such that `f` is continuous and `β` is a topological additive group. -/]
-def coinduced {α β : Type*} [t : TopologicalSpace α] [Group β] (f : α → β) : GroupTopology β :=
+def coinduced {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) : GroupTopology β :=
   sInf { b : GroupTopology β | TopologicalSpace.coinduced f t ≤ b.toTopologicalSpace }
 
 set_option backward.isDefEq.respectTransparency false in
 @[to_additive]
-theorem coinduced_continuous {α β : Type*} [t : TopologicalSpace α] [Group β] (f : α → β) :
+theorem coinduced_continuous {X β : Type*} [t : TopologicalSpace X] [Group β] (f : X → β) :
     Continuous[t, (coinduced f).toTopologicalSpace] f := by
   rw [continuous_sInf_rng]
-  rintro _ ⟨t', ht', rfl⟩
+  rintro - ⟨t', ht', rfl⟩
   exact continuous_iff_coinduced_le.2 ht'
 
 end GroupTopology

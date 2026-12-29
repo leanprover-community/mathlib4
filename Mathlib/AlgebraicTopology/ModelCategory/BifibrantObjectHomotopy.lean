@@ -22,7 +22,6 @@ We also show that certain localizer morphisms are localized weak equivalences,
 which can be understood by saying that we obtain the same localized
 category (up to equivalence) by inverting weak equivalences in `C`,
 `CofibrantObject C`, `FibrantObject C` or `BifibrantObject C`.
-
 -/
 
 @[expose] public section
@@ -98,7 +97,6 @@ lemma inverts_iff_factors (F : BifibrantObject C ⥤ D) :
       homRel C f g → F.map f = F.map g := by
   refine ⟨fun H K L f g h ↦ ?_, fun h X Y f hf ↦ ?_⟩
   · obtain ⟨P, _, ⟨h⟩⟩ := h.exists_very_good_pathObject
-    have := isCofibrant_of_cofibration P.ι
     have : IsIso (F.map (homMk P.ι)) := H _ (by
       rw [← weakEquivalence_iff, weakEquivalence_iff_of_objectProperty]
       exact inferInstanceAs (WeakEquivalence P.ι))
@@ -271,7 +269,7 @@ instance (X : CofibrantObject C) :
   infer_instance
 
 instance (X : BifibrantObject C) :
-    IsFibrant (ι.obj (BifibrantObject.ιCofibrantObject.obj X)) := X.2.2
+    IsFibrant (ι.obj (BifibrantObject.ιCofibrantObject.obj X)) := X.property.2
 
 set_option backward.isDefEq.respectTransparency false in
 lemma exists_bifibrant_map {X₁ X₂ : CofibrantObject C} (f : X₁ ⟶ X₂) :

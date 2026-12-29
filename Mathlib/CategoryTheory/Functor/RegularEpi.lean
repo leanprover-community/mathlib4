@@ -16,7 +16,6 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 This file proves that when the target category `D` is a regular epi category (i.e. every epimorphism
 is regular) and has pushouts and kernel pairs of epimorphisms, the functor category `C ⥤ D` is a
 regular epi category. This is an instance that applies directly when `D` is `Type*`.
-
 -/
 
 public section
@@ -28,7 +27,6 @@ open Limits
 variable {C D : Type*} [Category C] [Category D]
 
 set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 instance [∀ {F G : D} (f : F ⟶ G) [Epi f], HasPullback f f] [HasPushouts D]
     [IsRegularEpiCategory D] :
     IsRegularEpiCategory (C ⥤ D) where
