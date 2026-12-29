@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Meromorphic.NormalForm
 public import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+import Mathlib.Algebra.FiniteSupport.Basic
+
 /-!
 # Factorized Rational Functions
 
@@ -73,8 +75,7 @@ and the function `factorizedRational d` equals `fun x ↦ ∏ᶠ u, (x - u) ^ d 
 lemma finprod_eq_fun {d : 𝕜 → ℤ} (h : d.HasFiniteSupport) :
     factorizedRational d = fun x ↦ ∏ᶠ u, (x - u) ^ d u := by
   ext x
-  apply map_finprod (Pi.evalMonoidHom (fun _ : 𝕜 ↦ 𝕜) x)
-  rwa [HasFiniteMulSupport, mulSupport]
+  exact map_finprod (Pi.evalMonoidHom (fun _ : 𝕜 ↦ 𝕜) x) (by fun_prop)
 
 /--
 If the support of `d` is infinite, then the factorized rational function associated with `d` is the
@@ -104,10 +105,8 @@ exponent `d x` is nonzero.
 theorem eq_zero_iff {d : 𝕜 → ℤ} {x : 𝕜} :
     factorizedRational d x = 0 ↔ d.HasFiniteSupport ∧ d x ≠ 0 := by
   by_cases h : d.HasFiniteSupport
-  · rw [finprod_eq_fun h, finprod_eq_zero_iff]
-    · simp [sub_eq_zero, h]
-    · refine h.subset ?_
-      simp +contextual [not_imp_not]
+  · rw [finprod_eq_fun h, finprod_eq_zero_iff (by fun_prop)]
+    simp [sub_eq_zero, h]
   · simp [eq_one_of_not_hasFiniteSupport, h]
 
 /--
