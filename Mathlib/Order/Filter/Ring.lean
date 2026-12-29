@@ -26,7 +26,7 @@ theorem EventuallyLE.mul_le_mul [MulZeroClass β] [Preorder β] [PosMulMono β] 
     (hf₀ : 0 ≤ᶠ[l] f₂) : f₁ * g₁ ≤ᶠ[l] f₂ * g₂ := by
   filter_upwards [hf, hg, hg₀, hf₀] with x using _root_.mul_le_mul
 
-@[to_additive EventuallyLE.add_le_add]
+@[to_additive (attr := to_dual self) EventuallyLE.add_le_add]
 theorem EventuallyLE.mul_le_mul' [Mul β] [Preorder β] [MulLeftMono β]
     [MulRightMono β] {l : Filter α} {f₁ f₂ g₁ g₂ : α → β}
     (hf : f₁ ≤ᶠ[l] f₂) (hg : g₁ ≤ᶠ[l] g₂) : f₁ * g₁ ≤ᶠ[l] f₂ * g₂ := by
