@@ -282,16 +282,22 @@ theorem monic_of_natDegree_le_of_coeff_eq_one (n : ℕ) (pn : p.natDegree ≤ n)
 theorem monic_of_degree_le (n : ℕ) (pn : p.degree ≤ n) (p1 : p.coeff n = 1) : Monic p :=
   monic_of_natDegree_le_of_coeff_eq_one n (natDegree_le_of_degree_le pn) p1
 
-theorem leadingCoeff_add_of_degree_lt (h : degree p < degree q) :
+theorem leadingCoeff_add_eq_right_of_degree_lt (h : degree p < degree q) :
     leadingCoeff (p + q) = leadingCoeff q := by
   have : coeff p (natDegree q) = 0 := coeff_natDegree_eq_zero_of_degree_lt h
   simp only [leadingCoeff, natDegree_eq_of_degree_eq (degree_add_eq_right_of_degree_lt h), this,
     coeff_add, zero_add]
 
-theorem leadingCoeff_add_of_degree_lt' (h : degree q < degree p) :
+@[deprecated (since := "2026-12-27")] alias leadingCoeff_add_of_degree_lt :=
+  leadingCoeff_add_eq_right_of_degree_lt
+
+theorem leadingCoeff_add_eq_left_of_degree_lt (h : degree q < degree p) :
     leadingCoeff (p + q) = leadingCoeff p := by
   rw [add_comm]
-  exact leadingCoeff_add_of_degree_lt h
+  exact leadingCoeff_add_eq_right_of_degree_lt h
+
+@[deprecated (since := "2026-12-27")] alias leadingCoeff_add_of_degree_lt' :=
+  leadingCoeff_add_eq_left_of_degree_lt
 
 theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
     (hlc : leadingCoeff p + leadingCoeff q ≠ 0) :
@@ -301,23 +307,35 @@ theorem leadingCoeff_add_of_degree_eq (h : degree p = degree q)
     rw [degree_add_eq_of_leadingCoeff_add_ne_zero hlc, h, max_self]
   simp only [leadingCoeff, this, natDegree_eq_of_degree_eq h, coeff_add]
 
-lemma leadingCoeff_add_eq_left {f g : R[X]} (h : g.natDegree < f.natDegree) :
-    (f + g).leadingCoeff = f.leadingCoeff := by
-  rw [leadingCoeff, natDegree_add_eq_left_of_natDegree_lt h, coeff_add,
-    ← leadingCoeff, coeff_eq_zero_of_natDegree_lt h, add_zero]
+lemma leadingCoeff_add_eq_right_of_natDegree_lt {f g : R[X]} (h : f.natDegree < g.natDegree) :
+    (f + g).leadingCoeff = g.leadingCoeff :=
+  leadingCoeff_add_eq_right_of_degree_lt (degree_lt_degree h)
 
-lemma leadingCoeff_add_eq_right {f g : R[X]} (h : f.natDegree < g.natDegree) :
-    (f + g).leadingCoeff = g.leadingCoeff := by
-  rw [leadingCoeff, natDegree_add_eq_right_of_natDegree_lt h, coeff_add,
-    ← leadingCoeff, coeff_eq_zero_of_natDegree_lt h, zero_add]
+lemma leadingCoeff_add_eq_left_of_natDegree_lt {f g : R[X]} (h : g.natDegree < f.natDegree) :
+    (f + g).leadingCoeff = f.leadingCoeff := by
+  rw [add_comm]
+  exact leadingCoeff_add_eq_right_of_natDegree_lt h
+
+lemma degree_eq_degree_of_natDegree_eq_natDegree {f g : R[X]} (h : f.natDegree = g.natDegree)
+    (hf : f ≠ 0) (hg : g ≠ 0) : f.degree = g.degree := by
+  rw [degree_eq_natDegree hf, degree_eq_natDegree hg, h]
+
+lemma leadingCoeff_add_eq_of_natDegree_eq {f g : R[X]} (h : f.natDegree = g.natDegree)
+    (hlc : f.leadingCoeff + g.leadingCoeff ≠ 0) :
+    (f + g).leadingCoeff = f.leadingCoeff + g.leadingCoeff := by
+  rcases eq_or_ne f 0 with rfl | hf
+  · simp
+  rcases eq_or_ne g 0 with rfl | hg
+  · simp
+  exact leadingCoeff_add_of_degree_eq (degree_eq_degree_of_natDegree_eq_natDegree h hf hg) hlc
 
 lemma leadingCoeff_add_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
     0 ≤ (f + g).leadingCoeff := by
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
   rotate_right
-  · exact leadingCoeff_add_eq_left h ▸ hf
-  · exact leadingCoeff_add_eq_right h ▸ hg
+  · exact leadingCoeff_add_eq_left_of_natDegree_lt h ▸ hf
+  · exact leadingCoeff_add_eq_right_of_natDegree_lt h ▸ hg
   have := natDegree_add_of_leadingCoeff_nonneg hf hg
   rw [← h, max_self] at this
   rw [leadingCoeff, coeff_add, this, ← leadingCoeff, h, ← leadingCoeff]
@@ -328,8 +346,8 @@ lemma le_leadingCoeff_add_of_nonneg [SemilatticeInf R] [AddLeftMono R]
     f.leadingCoeff ⊓ g.leadingCoeff ≤ (f + g).leadingCoeff := by
   rcases lt_trichotomy f.natDegree g.natDegree with h | h | h
   rotate_right
-  · exact inf_le_of_left_le (le_of_eq (leadingCoeff_add_eq_left h).symm)
-  · exact inf_le_of_right_le (le_of_eq (leadingCoeff_add_eq_right h).symm)
+  · exact inf_le_of_left_le (le_of_eq (leadingCoeff_add_eq_left_of_natDegree_lt h).symm)
+  · exact inf_le_of_right_le (le_of_eq (leadingCoeff_add_eq_right_of_natDegree_lt h).symm)
   refine inf_le_of_left_le ?_
   have := natDegree_add_of_leadingCoeff_nonneg hf hg
   rw [← h, max_self] at this
