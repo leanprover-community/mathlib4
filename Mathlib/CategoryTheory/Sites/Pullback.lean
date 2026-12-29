@@ -20,7 +20,6 @@ import Mathlib.CategoryTheory.Sites.LeftExact
   between sites (for topologies `J` on `C` and `K` on `D`) such that the functor
   `G.sheafPushforwardContinuous A J K : Sheaf K A ⥤ Sheaf J A` has a left adjoint,
   this is the pullback functor defined as a chosen left adjoint.
-
 * `CategoryTheory.Functor.sheafAdjunctionContinuous`: the adjunction
   `G.sheafPullback A J K ⊣ G.sheafPushforwardContinuous A J K` when the functor
   `G` is continuous. In case `G` is representably flat, the pullback functor
@@ -29,7 +28,6 @@ import Mathlib.CategoryTheory.Sites.LeftExact
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 

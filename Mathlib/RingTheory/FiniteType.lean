@@ -18,8 +18,8 @@ In this file we define a notion of finiteness that is common in commutative alge
 
 ## Main declarations
 
-- `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
-  all of these express that some object is finitely generated *as an algebra* over some base ring.
+* `Algebra.FiniteType`, `RingHom.FiniteType`, `AlgHom.FiniteType`
+  all of these express that some object is finitely generated _as an algebra_ over some base ring.
 -/
 
 @[expose] public section
@@ -184,8 +184,8 @@ theorem isNoetherianRing (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
   obtain ⟨s, hs⟩ := h.out
   apply
     isNoetherianRing_of_surjective (MvPolynomial s R) S
-      (MvPolynomial.aeval (↑) : MvPolynomial s R →ₐ[R] S).toRingHom
-  rw [← Set.range_eq_univ, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ← AlgHom.coe_range,
+      (MvPolynomial.aeval (↑) : MvPolynomial s R →ₐ[R] S)
+  rw [← Set.range_eq_univ, AlgHom.coe_toRingHom, ← AlgHom.coe_range,
     ← Algebra.adjoin_range_eq_range_aeval, Subtype.range_coe_subtype, Finset.setOfPred_mem, hs]
   rfl
 
@@ -383,7 +383,7 @@ theorem mvPolynomial_aeval_of_surjective_of_closure [AddCommMonoid M] [CommSemir
     refine AddSubmonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
     · exact ⟨MvPolynomial.X ⟨m, hm⟩, MvPolynomial.aeval_X _ _⟩
     · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ _ _ ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
+    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
       exact
         ⟨P₁ * P₂, by
           rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single,
@@ -411,7 +411,7 @@ theorem freeAlgebra_lift_of_surjective_of_closure [CommSemiring R] {S : Set M}
     refine AddSubmonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
     · exact ⟨FreeAlgebra.ι R ⟨m, hm⟩, FreeAlgebra.lift_ι_apply _ _⟩
     · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ _ _ ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
+    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
       exact
         ⟨P₁ * P₂, by
           rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single,
@@ -428,7 +428,7 @@ variable (R M)
 
 /-- If an additive monoid `M` is finitely generated then `R[M]` is of finite
 type. -/
-instance finiteType_of_fg [CommRing R] [h : AddMonoid.FG M] :
+instance finiteType_of_fg [CommRing R] [h : IsAddFG M] :
     FiniteType R R[M] := by
   obtain ⟨S, hS⟩ := AddMonoid.isAddFG_iff.mp h
   exact .of_surjective
@@ -440,7 +440,7 @@ variable {R M}
 /-- An additive monoid `M` is finitely generated if and only if `R[M]` is of
 finite type. -/
 theorem finiteType_iff_fg [CommRing R] [Nontrivial R] :
-    FiniteType R R[M] ↔ AddMonoid.FG M := by
+    FiniteType R R[M] ↔ IsAddFG M := by
   refine ⟨fun h => ?_, fun h => @AddMonoidAlgebra.finiteType_of_fg _ _ _ _ h⟩
   obtain ⟨S, hS⟩ := @exists_finset_adjoin_eq_top R M _ _ h
   refine AddMonoid.isAddFG_iff.2 ⟨S, (eq_top_iff' _).2 fun m => ?_⟩
@@ -451,14 +451,10 @@ theorem finiteType_iff_fg [CommRing R] [Nontrivial R] :
 
 /-- If `R[M]` is of finite type then `M` is finitely generated. -/
 theorem fg_of_finiteType [CommRing R] [Nontrivial R] [h : FiniteType R R[M]] :
-    AddMonoid.FG M :=
+    IsAddFG M :=
   finiteType_iff_fg.1 h
 
-/-- An additive group `G` is finitely generated if and only if `R[G]` is of
-finite type. -/
-theorem finiteType_iff_group_fg {G : Type*} [AddGroup G] [CommRing R] [Nontrivial R] :
-    FiniteType R R[G] ↔ AddGroup.FG G := by
-  simpa [AddGroup.fg_iff_addMonoid_fg] using finiteType_iff_fg
+@[deprecated (since := "2026-11-07")] alias finiteType_iff_group_fg := finiteType_iff_fg
 
 end AddMonoidAlgebra
 
@@ -532,7 +528,7 @@ theorem mvPolynomial_aeval_of_surjective_of_closure [CommMonoid M] [CommSemiring
     refine Submonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
     · exact ⟨MvPolynomial.X ⟨m, hm⟩, MvPolynomial.aeval_X _ _⟩
     · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ _ _ ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
+    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
       exact
         ⟨P₁ * P₂, by
           rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single, one_mul]⟩
@@ -542,7 +538,6 @@ theorem mvPolynomial_aeval_of_surjective_of_closure [CommMonoid M] [CommSemiring
   | smul r f ih =>
     rcases ih with ⟨P, rfl⟩
     exact ⟨r • P, map_smul _ _ _⟩
-
 
 variable [Monoid M]
 
@@ -559,7 +554,7 @@ theorem freeAlgebra_lift_of_surjective_of_closure [CommSemiring R] {S : Set M}
     refine Submonoid.closure_induction (fun m hm => ?_) ?_ ?_ this
     · exact ⟨FreeAlgebra.ι R ⟨m, hm⟩, FreeAlgebra.lift_ι_apply _ _⟩
     · exact ⟨1, map_one _⟩
-    · rintro m₁ m₂ _ _ ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
+    · rintro m₁ m₂ - - ⟨P₁, hP₁⟩ ⟨P₂, hP₂⟩
       exact
         ⟨P₁ * P₂, by
           rw [map_mul, hP₁, hP₂, of_apply, of_apply, of_apply, single_mul_single, one_mul]⟩
@@ -572,24 +567,21 @@ theorem freeAlgebra_lift_of_surjective_of_closure [CommSemiring R] {S : Set M}
     exact ⟨r • P, map_smul _ _ _⟩
 
 /-- If a monoid `M` is finitely generated then `R[M]` is of finite type. -/
-instance finiteType_of_fg [CommRing R] [Monoid.FG M] : FiniteType R R[M] :=
+instance finiteType_of_fg [CommRing R] [IsMulFG M] : FiniteType R R[M] :=
   (AddMonoidAlgebra.finiteType_of_fg R (Additive M)).equiv (toAdditiveAlgEquiv R R M).symm
 
 /-- A monoid `M` is finitely generated if and only if `R[M]` is of finite type. -/
-theorem finiteType_iff_fg [CommRing R] [Nontrivial R] : FiniteType R R[M] ↔ Monoid.FG M where
+theorem finiteType_iff_fg [CommRing R] [Nontrivial R] : FiniteType R R[M] ↔ IsMulFG M where
   mp h := Monoid.fg_iff_add_fg.2 <|
     AddMonoidAlgebra.finiteType_iff_fg.1 <| h.equiv <| toAdditiveAlgEquiv R R M
   mpr _ := inferInstance
 
 /-- If `R[M]` is of finite type then `M` is finitely generated. -/
 theorem fg_of_finiteType [CommRing R] [Nontrivial R] [h : FiniteType R R[M]] :
-    Monoid.FG M :=
+    IsMulFG M :=
   finiteType_iff_fg.1 h
 
-/-- A group `G` is finitely generated if and only if `R[G]` is of finite type. -/
-theorem finiteType_iff_group_fg {G : Type*} [Group G] [CommRing R] [Nontrivial R] :
-    FiniteType R R[G] ↔ Group.FG G := by
-  simpa [Group.fg_iff_monoid_fg] using finiteType_iff_fg
+@[deprecated (since := "2026-11-07")] alias finiteType_iff_group_fg := finiteType_iff_fg
 
 end MonoidAlgebra
 
@@ -606,7 +598,7 @@ is injective.
 This is a consequence of Noetherian case
 (`IsNoetherian.injective_of_surjective_of_injective`), which requires that `M` is a
 Noetherian module, but allows `R` to be non-commutative. The reduction of this result to
-Noetherian case is adapted from <https://math.stackexchange.com/a/1066110>:
+Noetherian case is adapted from {url}`https://math.stackexchange.com/a/1066110`:
 suppose `{ m_j }` is a finite set of generators of `M`, for any `n : N` one can write
 `i n = ∑ j, b_j * m_j` for `{ b_j }` in `R`, here `i : N →ₗ[R] M` is the standard inclusion.
 We can choose `{ n_j }` which are preimages of `{ m_j }` under `f`, and can choose
@@ -618,7 +610,8 @@ then it's easy to see that `i` and `f` restrict to `N' →ₗ[A] M'`,
 and the restricted version of `f` is surjective, hence by Noetherian case,
 it is also injective, in particular, if `f n = 0`, then `n = 0`.
 
-See also Orzech's original paper: *Onto endomorphisms are isomorphisms* [orzech1971].
+See also Orzech's original paper:
+{cite "orzech1971"}[_Onto endomorphisms are isomorphisms_].
 
 This implies that nontrivial commutative rings satisfy the strong rank condition:
 see `strongRankCondition_of_orzechProperty` in `Mathlib.LinearAlgebra.InvariantBasisNumber`.

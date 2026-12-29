@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -9,9 +9,6 @@ public import Mathlib.CategoryTheory.Limits.Constructions.Filtered
 public import Mathlib.CategoryTheory.Preadditive.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Additional results about the `liftToFinset` construction
@@ -25,7 +22,6 @@ by inclusions.
 public section
 
 universe w v u
-
 
 namespace CategoryTheory.Limits
 

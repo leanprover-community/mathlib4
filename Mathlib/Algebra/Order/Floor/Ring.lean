@@ -71,8 +71,7 @@ theorem nat_ceil_pos [Semiring α] [LinearOrder α] [FloorSemiring α] {a : α} 
 
 /-- Extension for the `positivity` tactic: `Nat.ceil` is positive if its input is. -/
 @[positivity ⌈_⌉₊]
-meta def evalNatCeil : PositivityExt where eval {u α} _zα pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalNatCeil : PositivityExt where eval {u α} _zα _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(@Nat.ceil $α' $ir $io $j $a) =>
     let _i ← synthInstanceQ q(LinearOrder $α')
@@ -80,7 +79,7 @@ meta def evalNatCeil : PositivityExt where eval {u α} _zα pα? e :=
     match ← core q(inferInstance) (some q(inferInstance)) a with
     | .positive pa =>
       assertInstancesCommute
-      pure (.positive q(nat_ceil_pos (α := $α') $pa))
+      pure (.nonzero q((nat_ceil_pos (α := $α') $pa).ne'))
     | _ => pure .none
   | _, _, _ => throwError "failed to match on Nat.ceil application"
 
@@ -462,7 +461,7 @@ theorem floor_add_eq_add_add_one_iff :
   rw [floor_add_eq, add_right_inj, floor_eq_iff, cast_one, and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Floor-additivity dichotomy**: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
+/-- *Floor-additivity dichotomy*: `⌊a + b⌋` is either `⌊a⌋ + ⌊b⌋` or `⌊a⌋ + ⌊b⌋ + 1`. -/
 theorem floor_add_eq_or (a b : R) :
     ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ ∨ ⌊a + b⌋ = ⌊a⌋ + ⌊b⌋ + 1 := by
   grind [floor_add_eq_add_iff, floor_add_eq_add_add_one_iff]
@@ -543,7 +542,7 @@ theorem fract_add_eq_add_sub_one_iff :
     and_iff_left_iff_imp]
   exact fun _ ↦ add_lt_add_of_lt_of_lt (fract_lt_one a) (fract_lt_one b)
 
-/-- **Fractional-part dichotomy**: `fract (a + b)` is either `fract a + fract b`
+/-- *Fractional-part dichotomy*: `fract (a + b)` is either `fract a + fract b`
 or `fract a + fract b - 1`. -/
 theorem fract_add_eq_or (a b : R) :
     fract (a + b) = fract a + fract b ∨ fract (a + b) = fract a + fract b - 1 := by
@@ -823,7 +822,6 @@ lemma mul_lt_floor (hb₀ : 0 < b) (hb : b < 1) (hba : ⌈b / (1 - b)⌉ ≤ a) 
 lemma ceil_div_ceil_inv_sub_one (ha : 1 ≤ a) : ⌈⌈(a - 1)⁻¹⌉ / a⌉ = ⌈(a - 1)⁻¹⌉ := by
   obtain rfl | ha := ha.eq_or_lt
   · simp
-  have : 0 < a - 1 := by linarith
   refine le_antisymm (ceil_le.2 <| div_le_self (by positivity) ha.le) <| ?_
   rw [le_ceil_iff, sub_lt_comm, div_eq_mul_inv, ← mul_one_sub,
     ← lt_div_iff₀ (sub_pos.2 <| inv_lt_one_of_one_lt₀ ha)]

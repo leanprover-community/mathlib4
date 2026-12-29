@@ -15,9 +15,9 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 In this file we define two typeclasses:
 
-- `IsIsometricSMul M X` says that `M` multiplicatively acts on a (pseudo extended) metric space
+* `IsIsometricSMul M X` says that `M` multiplicatively acts on a (pseudo extended) metric space
   `X` by isometries;
-- `IsIsometricVAdd` is an additive version of `IsIsometricSMul`.
+* `IsIsometricVAdd` is an additive version of `IsIsometricSMul`.
 
 We also prove basic facts about isometric actions and define bundled isometries
 `IsometryEquiv.constSMul`, `IsometryEquiv.mulLeft`, `IsometryEquiv.mulRight`,
@@ -31,7 +31,6 @@ these two notions are equivalent. A group with a right-invariant metric can be a
 -/
 
 @[expose] public section
-
 
 open Set
 
@@ -102,7 +101,7 @@ theorem edist_mul_right [Mul M] [PseudoEMetricSpace M] [IsIsometricSMul Mᵐᵒ�
 @[to_additive (attr := simp)]
 theorem edist_div_right [DivInvMonoid M] [PseudoEMetricSpace M] [IsIsometricSMul Mᵐᵒᵖ M]
     (a b c : M) : edist (a / c) (b / c) = edist a b := by
-  simp only [div_eq_mul_inv, edist_mul_right]
+  simp [div_eq_mul_inv]
 
 @[to_additive (attr := simp)]
 theorem edist_inv_inv [PseudoEMetricSpace G] [IsIsometricSMul G G] [IsIsometricSMul Gᵐᵒᵖ G]
@@ -289,12 +288,12 @@ alias nndist_mul_right := nnDist_mul_right
 
 @[to_additive (attr := simp)]
 theorem dist_div_right [DivInvMonoid M] [PseudoMetricSpace M] [IsIsometricSMul Mᵐᵒᵖ M]
-    (a b c : M) : dist (a / c) (b / c) = dist a b := by simp only [div_eq_mul_inv, dist_mul_right]
+    (a b c : M) : dist (a / c) (b / c) = dist a b := by simp [div_eq_mul_inv]
 
 @[to_additive (attr := simp)]
 theorem nnDist_div_right [DivInvMonoid M] [PseudoMetricSpace M] [IsIsometricSMul Mᵐᵒᵖ M]
     (a b c : M) : nnDist (a / c) (b / c) = nnDist a b := by
-  simp only [div_eq_mul_inv, nnDist_mul_right]
+  simp [div_eq_mul_inv]
 
 @[to_additive (attr := deprecated (since := "2026-11-07"))]
 alias nndist_div_right := nnDist_div_right

@@ -8,9 +8,6 @@ module
 public import Mathlib.Order.Filter.CountableInter
 public import Mathlib.Topology.Compactness.SigmaCompact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Lindelöf sets and Lindelöf spaces
 
@@ -38,7 +35,6 @@ We define the following properties for sets in a topological space:
 
 @[expose] public section
 open Set Filter Topology TopologicalSpace
-
 
 universe u v
 
@@ -256,7 +252,6 @@ theorem IsLindelof.elim_countable_subcover_image {b : Set ι} {c : ι → Set X}
   rw [biUnion_image]
   exact hd.2
 
-
 /-- A set `s` is Lindelöf if for every open cover of `s`, there exists a countable subcover. -/
 theorem isLindelof_of_countable_subcover
     (h : ∀ {ι : Type u} (U : ι → Set X), (∀ i, IsOpen (U i)) → (s ⊆ ⋃ i, U i) →
@@ -328,14 +323,12 @@ theorem Set.Countable.isLindelof_biUnion {s : Set ι} {f : ι → Set X} (hs : s
   choose! r hr using iSets
   use ⋃ i ∈ s, r i
   constructor
-  · refine (Countable.biUnion_iff hs).mpr ?h.left.a
-    exact fun s hs ↦ (hr s hs).1
-  · refine iUnion₂_subset ?h.right.h
+  · exact (Countable.biUnion_iff hs).mpr fun s hs ↦ (hr s hs).1
+  · refine iUnion₂_subset ?_
     intro i is
     simp only [mem_iUnion, exists_prop, iUnion_exists, biUnion_and']
     intro x hx
     exact mem_biUnion is ((hr i is).2 hx)
-
 
 theorem Set.Finite.isLindelof_biUnion {s : Set ι} {f : ι → Set X} (hs : s.Finite)
     (hf : ∀ i ∈ s, IsLindelof (f i)) : IsLindelof (⋃ i ∈ s, f i) :=
@@ -369,7 +362,7 @@ theorem Set.Finite.isLindelof (hs : s.Finite) : IsLindelof s :=
 theorem IsLindelof.countable_of_discrete [DiscreteTopology X] (hs : IsLindelof s) :
     s.Countable := by
   have : ∀ x : X, ({x} : Set X) ∈ 𝓝 x := by simp [nhds_discrete]
-  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, _, hssubt⟩
+  rcases hs.elim_nhds_subcover (fun x => {x}) fun x _ => this x with ⟨t, ht, -, hssubt⟩
   rw [biUnion_of_singleton] at hssubt
   exact ht.mono hssubt
 
@@ -484,6 +477,7 @@ alias IsLindeof.compl_mem_coclosedLindelof_of_isClosed :=
   IsLindelof.compl_mem_coclosedLindelof_of_isClosed
 
 /-- X is a Lindelöf space iff every open cover has a countable subcover. -/
+@[pibase topology P000018]
 class LindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a Lindelöf space, `Set.univ` is a Lindelöf set. -/
   isLindelof_univ : IsLindelof (univ : Set X)
@@ -569,7 +563,6 @@ theorem nonLindelofSpace_of_neBot (_ : NeBot (Filter.coLindelof X)) : NonLindelo
 theorem Filter.coLindelof_neBot_iff : NeBot (Filter.coLindelof X) ↔ NonLindelofSpace X :=
   ⟨nonLindelofSpace_of_neBot, fun _ => inferInstance⟩
 
-
 theorem not_LindelofSpace_iff : ¬LindelofSpace X ↔ NonLindelofSpace X :=
   ⟨fun h₁ => ⟨fun h₂ => h₁ ⟨h₂⟩⟩, fun ⟨h₁⟩ ⟨h₂⟩ => h₁ h₂⟩
 
@@ -609,7 +602,7 @@ theorem isLindelof_diagonal [LindelofSpace X] : IsLindelof (diagonal X) :=
 theorem Topology.IsInducing.isLindelof_iff {f : X → Y} (hf : IsInducing f) :
     IsLindelof s ↔ IsLindelof (f '' s) := by
   refine ⟨fun hs => hs.image hf.continuous, fun hs F F_ne_bot _ F_le => ?_⟩
-  obtain ⟨_, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
+  obtain ⟨-, ⟨x, x_in : x ∈ s, rfl⟩, hx : ClusterPt (f x) (map f F)⟩ :=
     hs ((map_mono F_le).trans_eq map_principal)
   exact ⟨x, x_in, hf.mapClusterPt_iff.1 hx⟩
 
@@ -702,6 +695,7 @@ def IsHereditarilyLindelof (s : Set X) :=
   ∀ t ⊆ s, IsLindelof t
 
 /-- Type class for Hereditarily Lindelöf spaces. -/
+@[pibase topology P000131]
 class HereditarilyLindelofSpace (X : Type*) [TopologicalSpace X] : Prop where
   /-- In a Hereditarily Lindelöf space, `Set.univ` is a Hereditarily Lindelöf set. -/
   isHereditarilyLindelof_univ : IsHereditarilyLindelof (univ : Set X)

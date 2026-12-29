@@ -5,7 +5,7 @@ Authors: Johan Commelin, Kenny Lau
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 /-!
@@ -31,11 +31,10 @@ Instances are defined:
 * Formal power series over a local ring form a local ring.
 * The morphism `MvPowerSeries.map σ f : MvPowerSeries σ A →* MvPowerSeries σ B`
   induced by a local morphism `f : A →+* B` (`IsLocalHom f`)
-  of commutative rings is a *local* morphism.
+  of commutative rings is a _local_ morphism.
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -90,7 +89,7 @@ theorem coeff_invOfUnit [DecidableEq σ] (n : σ →₀ ℕ) (φ : MvPowerSeries
         -↑u⁻¹ *
           ∑ x ∈ antidiagonal n,
             if x.2 < n then coeff x.1 φ * coeff x.2 (invOfUnit φ u) else 0 := by
-  convert! coeff_inv_aux n (↑u⁻¹) φ
+  exact coeff_inv_aux n (↑u⁻¹) φ
 
 @[simp]
 theorem constantCoeff_invOfUnit (φ : MvPowerSeries σ R) (u : Rˣ) :
@@ -130,7 +129,7 @@ theorem invOfUnit_mul (φ : MvPowerSeries σ R) (u : Rˣ) (h : constantCoeff φ 
   rw [← mul_cancel_right_mem_nonZeroDivisors (r := φ.invOfUnit u), mul_assoc, one_mul,
     mul_invOfUnit _ _ h, mul_one]
   apply mem_nonZeroDivisors_of_constantCoeff
-  simp only [constantCoeff_invOfUnit, IsUnit.mem_nonZeroDivisors (Units.isUnit u⁻¹)]
+  simp [IsUnit.mem_nonZeroDivisors (Units.isUnit u⁻¹)]
 
 theorem isUnit_iff_constantCoeff {φ : MvPowerSeries σ R} :
     IsUnit φ ↔ IsUnit (constantCoeff φ) := by
@@ -154,6 +153,12 @@ instance [IsLocalRing R] : IsLocalRing (MvPowerSeries σ R) :=
     all_goals
       refine .of_mul_eq_one _ (mul_invOfUnit _ u ?_)
       simpa using h.symm
+
+lemma maximalIdeal_eq_comap_constantCoeff [IsLocalRing R] :
+    IsLocalRing.maximalIdeal (MvPowerSeries σ R) =
+      (IsLocalRing.maximalIdeal R).comap constantCoeff := by
+  ext
+  simp [isUnit_iff_constantCoeff]
 
 -- TODO(jmc): once adic topology lands, show that this is complete
 end CommRing

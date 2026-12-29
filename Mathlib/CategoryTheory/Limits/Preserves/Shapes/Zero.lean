@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -16,6 +16,7 @@ We define the class `PreservesZeroMorphisms` and show basic properties.
 ## Main results
 
 We provide the following results:
+
 * Left adjoints and right adjoints preserve zero morphisms;
 * full functors preserve zero morphisms;
 * if both categories involved have a zero object, then a functor preserves zero morphisms if and
@@ -24,7 +25,6 @@ We provide the following results:
 -/
 
 @[expose] public section
-
 
 universe v u v₁ v₂ v₃ u₁ u₂ u₃
 

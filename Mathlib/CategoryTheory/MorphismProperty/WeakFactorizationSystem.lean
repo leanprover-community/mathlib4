@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.MorphismProperty.RetractArgument
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weak factorization systems
 
@@ -21,7 +18,7 @@ and any morphism in `C` can be factored a `i ≫ p` with `W₁ i` and `W₂ p`.
 
 ## References
 
-* https://ncatlab.org/nlab/show/weak+factorization+system
+* {url}`https://ncatlab.org/nlab/show/weak+factorization+system`
 -/
 
 public section

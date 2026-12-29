@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Monoidal structure on `C ⥤ D` when `D` is monoidal.
 
@@ -20,7 +17,6 @@ The initial intended application is tensor product of presheaves.
 -/
 
 @[expose] public section
-
 
 universe v₁ v₂ u₁ u₂
 
