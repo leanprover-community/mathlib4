@@ -54,16 +54,12 @@ namespace Ordinal
 theorem type_lt_ordinal : typeLT Ordinal = univ.{u, u + 1} :=
   (lift_id _).symm
 
-@[deprecated type_lt_ordinal (since := "2026-03-20")]
-theorem univ_id : univ.{u, u + 1} = typeLT Ordinal :=
-  lift_id _
-
 @[simp]
 theorem lift_univ : lift.{w} univ.{u, v} = univ.{u, max v w} :=
   lift_lift _
 
 theorem univ_umax : univ.{u, max (u + 1) v} = univ.{u, v} :=
-  congr_fun lift_umax _
+  congr($lift_umax _)
 
 /-- Principal segment version of the lift operation on ordinals, embedding `Ordinal.{u}` in
 `Ordinal.{v}` as a principal segment when `u < v`. -/
@@ -102,10 +98,6 @@ theorem liftPrincipalSeg_coe :
 theorem liftPrincipalSeg_top : (liftPrincipalSeg.{u, v}).top = univ.{u, v} :=
   rfl
 
-@[deprecated liftPrincipalSeg_top (since := "2026-03-20")]
-theorem liftPrincipalSeg_top' : liftPrincipalSeg.{u, u + 1}.top = typeLT Ordinal := by
-  simp
-
 @[simp]
 theorem card_univ : card univ.{u, v} = Cardinal.univ.{u, v} :=
   rfl
@@ -120,16 +112,12 @@ namespace Cardinal
 theorem mk_ordinal : #Ordinal = univ.{u, u + 1} :=
   (lift_id _).symm
 
-@[deprecated mk_ordinal (since := "2026-04-22")]
-theorem univ_id : univ.{u, u + 1} = #Ordinal :=
-  lift_id _
-
 @[simp]
 theorem lift_univ : lift.{w} univ.{u, v} = univ.{u, max v w} :=
   lift_lift _
 
 theorem univ_umax : univ.{u, max (u + 1) v} = univ.{u, v} :=
-  congr_fun lift_umax _
+  congr($lift_umax _)
 
 theorem lift_lt_univ (c : Cardinal) : lift.{u + 1, u} c < univ.{u, u + 1} := by
   simpa only [Ordinal.liftPrincipalSeg_coe, lift_ord, Cardinal.lift_succ, ord_le,
@@ -178,7 +166,7 @@ theorem lt_univ' {c} : c < univ.{u, v} ↔ ∃ c', c = lift.{max (u + 1) v, u} c
     let ⟨a, h', e⟩ := lt_lift_iff.1 h
     rw [mk_ordinal] at h'
     rcases lt_univ.{u}.1 h' with ⟨c', rfl⟩
-    exact ⟨c', by simp only [e.symm, lift_lift]⟩, fun ⟨_, e⟩ => e.symm ▸ lift_lt_univ' _⟩
+    exact ⟨c', by simp [e.symm]⟩, fun ⟨_, e⟩ => e.symm ▸ lift_lt_univ' _⟩
 
 theorem IsStrongLimit.univ : IsStrongLimit univ.{u, v} :=
   ⟨univ_ne_zero, fun c h ↦ let ⟨w, h⟩ := lt_univ'.1 h; lt_univ'.2 ⟨2 ^ w, by simp [h]⟩⟩

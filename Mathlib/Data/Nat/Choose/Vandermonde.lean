@@ -6,22 +6,18 @@ Authors: Johan Commelin
 module
 
 public import Mathlib.Algebra.Polynomial.Coeff
-public import Mathlib.Data.Nat.Choose.Basic
 
 /-!
-
 # Vandermonde's identity
 
 In this file we prove Vandermonde's identity (`Nat.add_choose_eq`):
 `(m + n).choose k = ∑ (i, j) ∈ antidiagonal k, m.choose i * n.choose j`
 
 We follow the algebraic proof from
-https://en.wikipedia.org/wiki/Vandermonde%27s_identity#Algebraic_proof .
-
+{url}`https://en.wikipedia.org/wiki/Vandermonde%27s_identity#Algebraic_proof` .
 -/
 
 public section
-
 
 open Polynomial Finset Finset.Nat
 

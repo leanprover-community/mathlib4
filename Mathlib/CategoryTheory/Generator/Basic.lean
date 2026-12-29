@@ -1,17 +1,15 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.EssentiallySmall
-public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
-public import Mathlib.CategoryTheory.Subobject.Lattice
-public import Mathlib.CategoryTheory.ObjectProperty.Small
-public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
-public import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
+public import Mathlib.CategoryTheory.Limits.EssentiallySmall
+public import Mathlib.CategoryTheory.Subobject.Lattice
+
+import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers
 
 /-!
 # Separating and detecting sets
@@ -31,6 +29,7 @@ There are, of course, also the dual notions of coseparating and codetecting sets
 ## Main results
 
 We
+
 * define predicates `IsSeparating`, `IsCoseparating`, `IsDetecting` and `IsCodetecting` on
   `ObjectProperty C`;
 * show that equivalences of categories preserve these notions;
@@ -55,11 +54,9 @@ We
 ## Examples
 
 See the files `CategoryTheory.Generator.Presheaf` and `CategoryTheory.Generator.Sheaf`.
-
 -/
 
 @[expose] public section
-
 
 universe w' w v₁ v₂ u₁ u₂
 
@@ -113,7 +110,6 @@ lemma IsSeparating.of_equivalence
     simp only [Adjunction.homEquiv_unit, Category.assoc, ← Functor.map_comp,
       H _ (P.strictMap_obj _ hZ) h']))
 
-set_option backward.defeqAttrib.useBackward true in
 lemma IsCoseparating.of_equivalence
     (h : IsCoseparating P) {D : Type*} [Category* D] (α : C ≌ D) :
     IsCoseparating (P.strictMap α.functor) := fun X Y f g H =>
@@ -399,7 +395,7 @@ theorem isSeparating_iff_epi
     IsSeparating P ↔ ∀ X : C, Epi (P.coproductFrom X) :=
   ⟨fun hP X ↦ hP.epi_coproductFrom X,
     fun hP ↦ IsSeparating.mk_of_exists_epi (fun X ↦ ⟨_, P.coproductFromFamily X,
-      fun i ↦ i.left.2, _, colimit.isColimit _, _, hP X⟩)⟩
+      fun i ↦ i.left.property, _, colimit.isColimit _, _, hP X⟩)⟩
 
 section
 
@@ -437,7 +433,7 @@ theorem isCoseparating_iff_mono
     IsCoseparating P ↔ ∀ X : C, Mono (P.productTo X) :=
   ⟨fun hP X ↦ hP.mono_productTo X,
     fun hP ↦ IsCoseparating.mk_of_exists_mono (fun X ↦ ⟨_, P.productToFamily X,
-      fun i ↦ i.right.2, _, limit.isLimit _, _, hP X⟩)⟩
+      fun i ↦ i.right.property, _, limit.isLimit _, _, hP X⟩)⟩
 
 end ObjectProperty
 
@@ -491,7 +487,7 @@ theorem eq_of_le_of_isDetecting {𝒢 : ObjectProperty C} (h𝒢 : 𝒢.IsDetect
   refine h𝒢 _ fun G hG f => ?_
   have : P.Factors (f ≫ Q.arrow) := h₂ _ hG ((factors_iff _ _).2 ⟨_, rfl⟩)
   refine ⟨factorThru _ _ this, ?_, fun g (hg : g ≫ _ = f) => ?_⟩
-  · simp only [← cancel_mono Q.arrow, Category.assoc, ofLE_arrow, factorThru_arrow]
+  · simp [← cancel_mono Q.arrow]
   · simp only [← cancel_mono (Subobject.ofLE _ _ h₁), ← cancel_mono Q.arrow, hg, Category.assoc,
       ofLE_arrow, factorThru_arrow]
 
@@ -516,7 +512,7 @@ theorem wellPowered_of_isDetecting [HasPullbacks C] {𝒢 : ObjectProperty C}
     [ObjectProperty.Small.{w} 𝒢] [LocallySmall.{w} C]
     (h𝒢 : 𝒢.IsDetecting) : WellPowered.{w} C where
   subobject_small X := small_of_injective
-    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.1 ⟶ X | P.Factors f.2 })
+    (f := fun P : Subobject X => { f : Σ G : Subtype 𝒢, G.val ⟶ X | P.Factors f.2 })
       fun P Q h => Subobject.eq_of_isDetecting h𝒢 _ _
         (by simpa [Set.ext_iff, Sigma.forall] using h)
 
@@ -529,7 +525,7 @@ variable (S : D) (T : C ⥤ D)
 theorem isCoseparating_inverseImage_proj {P : ObjectProperty C} (hP : P.IsCoseparating) :
     (P.inverseImage (proj S T)).IsCoseparating := by
   refine fun X Y f g hfg => ext _ _ (hP _ _ fun G hG h => ?_)
-  exact congr_arg CommaMorphism.right (hfg (mk (Y.hom ≫ T.map h)) hG (homMk h rfl))
+  congrm $(hfg (mk (Y.hom ≫ T.map h)) hG (homMk h rfl)).right
 
 end StructuredArrow
 
@@ -540,7 +536,7 @@ variable (S : C ⥤ D) (T : D)
 theorem isSeparating_inverseImage_proj {P : ObjectProperty C} (hP : P.IsSeparating) :
     (P.inverseImage (proj S T)).IsSeparating := by
   refine fun X Y f g hfg => ext _ _ (hP _ _ fun G hG h => ?_)
-  exact congr_arg CommaMorphism.left (hfg (mk (S.map h ≫ X.hom)) hG (homMk h rfl))
+  congrm $(hfg (mk (S.map h ≫ X.hom)) hG (homMk h rfl)).left
 
 end CostructuredArrow
 
@@ -733,12 +729,12 @@ theorem isSeparator_sigma {β : Type w} (f : β → C) [HasCoproduct f] :
 theorem isSeparator_coprod (G H : C) [HasBinaryCoproduct G H] :
     IsSeparator (G ⨿ H) ↔ ObjectProperty.IsSeparating (.pair G H) := by
   refine (isSeparator_iff_of_isColimit_cofan (coprodIsCoprod G H)).trans ?_
-  convert! Iff.rfl
+  convert Iff.rfl
   ext X
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isSeparator_coprod_of_isSeparator_left (G H : C) [HasBinaryCoproduct G H]
     (hG : IsSeparator G) : IsSeparator (G ⨿ H) :=
@@ -779,12 +775,12 @@ theorem isCoseparator_pi {β : Type w} (f : β → C) [HasProduct f] :
 theorem isCoseparator_prod (G H : C) [HasBinaryProduct G H] :
     IsCoseparator (G ⨯ H) ↔ ObjectProperty.IsCoseparating (.pair G H) := by
   refine (isCoseparator_iff_of_isLimit_fan (prodIsProd G H)).trans ?_
-  convert! Iff.rfl
+  convert Iff.rfl
   ext X
   simp only [ObjectProperty.pair_iff, ObjectProperty.ofObj_iff]
   constructor
   · rintro (rfl | rfl); exacts [⟨.left, rfl⟩, ⟨.right, rfl⟩]
-  · rintro ⟨⟨_ | _⟩, rfl⟩ <;> tauto
+  · rintro ⟨⟨- | -⟩, rfl⟩ <;> tauto
 
 theorem isCoseparator_prod_of_isCoseparator_left (G H : C) [HasBinaryProduct G H]
     (hG : IsCoseparator G) : IsCoseparator (G ⨯ H) :=

@@ -7,9 +7,9 @@ module
 
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.MeanInequalitiesPow
-public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
 /-!
@@ -23,6 +23,7 @@ the Minkowski inequality. The versions for finite sums are in `Analysis.MeanIneq
 Hölder's inequality for the Lebesgue integral of `ℝ≥0∞` and `ℝ≥0` functions: we prove
 `∫ (f * g) ∂μ ≤ (∫ f^p ∂μ) ^ (1/p) * (∫ g^q ∂μ) ^ (1/q)` for `p`, `q` conjugate real exponents
 and `α → (E)NNReal` functions in two cases,
+
 * `ENNReal.lintegral_mul_le_Lp_mul_Lq` : ℝ≥0∞ functions,
 * `NNReal.lintegral_mul_le_Lp_mul_Lq`  : ℝ≥0 functions.
 
@@ -38,7 +39,6 @@ we prove `(∫ (f + g)^p ∂μ) ^ (1/p) ≤ (∫ f^p ∂μ) ^ (1/p) + (∫ g^p �
 
 @[expose] public section
 
-
 section LIntegral
 
 /-!
@@ -47,6 +47,7 @@ section LIntegral
 We prove `∫ (f * g) ∂μ ≤ (∫ f^p ∂μ) ^ (1/p) * (∫ g^q ∂μ) ^ (1/q)` for `p`, `q`
 conjugate real exponents and `α → (E)NNReal` functions in several cases, the first two being useful
 only to prove the more general results:
+
 * `ENNReal.lintegral_mul_le_one_of_lintegral_rpow_eq_one`: `ℝ≥0∞` functions for which the
     integrals on the right are equal to `1`,
 * `ENNReal.lintegral_mul_le_Lp_mul_Lq_of_ne_zero_of_ne_top`: `ℝ≥0∞` functions for which the
@@ -55,11 +56,9 @@ only to prove the more general results:
 * `NNReal.lintegral_mul_le_Lp_mul_Lq`: `ℝ≥0` functions.
 -/
 
-
 noncomputable section
 
 open NNReal ENNReal MeasureTheory Finset
-
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -301,13 +300,13 @@ theorem lintegral_mul_prod_norm_pow_le {α ι : Type*} [MeasurableSpace α] {μ 
     ≤ ∏ j ∈ insertNone s, (∫⁻ t, Option.elim j (g t) (fun j ↦ f j t) ∂μ) ^ Option.elim j q p by
     simpa using this
   refine ENNReal.lintegral_prod_norm_pow_le _ ?_ ?_ ?_
-  · rintro (_ | i) hi
+  · rintro (- | i) hi
     · exact hg
     · refine hf i ?_
       simpa using hi
   · simp_rw [sum_insertNone, Option.elim]
     exact hpq
-  · rintro (_ | i) hi
+  · rintro (- | i) hi
     · exact hq
     · refine hp i ?_
       simpa using hi
@@ -326,16 +325,18 @@ theorem lintegral_rpow_add_lt_top_of_lintegral_rpow_lt_top {p : ℝ} {f g : α �
       · constructor <;> finiteness
       · fun_prop
 
-theorem lintegral_Lp_mul_le_Lq_mul_Lr {α} [MeasurableSpace α] {p q r : ℝ} (hp0_lt : 0 < p)
-    (hpq : p < q) (hpqr : 1 / p = 1 / q + 1 / r) (μ : Measure α) {f g : α → ℝ≥0∞}
+theorem lintegral_Lp_mul_le_Lq_mul_Lr {α} [MeasurableSpace α] {p q r : ℝ}
+    (hpqr : Real.HolderTriple q r p) (μ : Measure α) {f g : α → ℝ≥0∞}
     (hf : AEMeasurable f μ) (hg : AEMeasurable g μ) :
     (∫⁻ a, (f * g) a ^ p ∂μ) ^ (1 / p) ≤
       (∫⁻ a, f a ^ q ∂μ) ^ (1 / q) * (∫⁻ a, g a ^ r ∂μ) ^ (1 / r) := by
+  have hp0_lt : 0 < p := hpqr.pos'
+  have hpq : p < q := hpqr.lt
   have hp0_ne : p ≠ 0 := (ne_of_lt hp0_lt).symm
   have hp0 : 0 ≤ p := le_of_lt hp0_lt
   have hq0_lt : 0 < q := lt_of_le_of_lt hp0 hpq
   have hq0_ne : q ≠ 0 := (ne_of_lt hq0_lt).symm
-  have h_one_div_r : 1 / r = 1 / p - 1 / q := by rw [hpqr]; simp
+  have h_one_div_r : 1 / r = 1 / p - 1 / q := by simp [← hpqr.inv_add_inv_eq_inv]
   let p2 := q / p
   let q2 := p2.conjExponent
   have hp2q2 : p2.HolderConjugate q2 :=
@@ -427,7 +428,7 @@ private theorem lintegral_Lp_add_le_aux {p q : ℝ} (hpq : p.HolderConjugate q) 
   conv_lhs at h => rw [← one_mul (∫⁻ a : α, (f + g) a ^ p ∂μ)]
   rwa [← mul_assoc, ENNReal.mul_le_mul_iff_left h_add_zero h_add_top, mul_comm] at h
 
-/-- **Minkowski's inequality for functions** `α → ℝ≥0∞`: the `ℒp` seminorm of the sum of two
+/-- *Minkowski's inequality for functions* `α → ℝ≥0∞`: the `ℒp` seminorm of the sum of two
 functions is bounded by the sum of their `ℒp` seminorms. -/
 theorem lintegral_Lp_add_le {p : ℝ} {f g : α → ℝ≥0∞} (hf : AEMeasurable f μ) (hg : AEMeasurable g μ)
     (hp1 : 1 ≤ p) :

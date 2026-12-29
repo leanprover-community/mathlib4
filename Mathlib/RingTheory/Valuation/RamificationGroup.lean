@@ -5,7 +5,6 @@ Authors: Michail Karatarakis
 -/
 module
 
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 /-!
@@ -17,7 +16,6 @@ TODO: Define higher ramification groups in lower numbering
 -/
 
 @[expose] public section
-
 
 namespace ValuationSubring
 
