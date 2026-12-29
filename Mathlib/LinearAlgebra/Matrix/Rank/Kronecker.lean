@@ -54,13 +54,15 @@ end TensorProduct
 
 namespace Matrix
 
-variable {K m n p q : Type*} [Field K] [Finite m] [Fintype n] [Finite p] [Fintype q]
+variable {K m n p q : Type*} [Field K] [Finite m] [Finite n] [Finite p] [Finite q]
 
 /-- Over a field, the rank of the Kronecker product of two matrices is the product of their
 ranks. -/
 theorem rank_kronecker (A : Matrix m n K) (B : Matrix p q K) :
     (A ⊗ₖ B).rank = A.rank * B.rank := by
   classical
+  cases nonempty_fintype n
+  cases nonempty_fintype q
   rw [rank_eq_finrank_range_toLin (A ⊗ₖ B) ((Pi.basisFun K m).tensorProduct (Pi.basisFun K p))
       ((Pi.basisFun K n).tensorProduct (Pi.basisFun K q)),
     rank_eq_finrank_range_toLin A (Pi.basisFun K m) (Pi.basisFun K n),
