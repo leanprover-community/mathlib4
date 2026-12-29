@@ -157,8 +157,8 @@ public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W �
 /- TODO: Remove instance when the continuous functional calculus works for general `𝕜`, since
 this then becomes an instance for star algebra homomorphisms between C⋆-algebras over `𝕜`. -/
 public instance (priority := 100) {F : Type*} [EquivLike F (V →L[𝕜] V) (W →L[𝕜] W)]
-    [AlgEquivClass F 𝕜 _ _] [StarHomClass F _ _] : ContinuousLinearMapClass F 𝕜 _ _ where
-  map_continuous f := (IsometryClass.isometry f).continuous
+    [AlgEquivClass F 𝕜 _ _] [StarHomClass F _ _] : ContinuousLinearEquivClass F 𝕜 _ _ where
+  inv_continuous f := (IsometryClass.isometry (StarAlgEquiv.ofClass f).symm).continuous
 
 /- TODO: Remove instance when we have `StarOrderedRing (V →L[𝕜] V)` since
 this then becomes an instance from `StarRingEquivClass.instOrderIsoClass`. -/
