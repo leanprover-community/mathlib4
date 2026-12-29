@@ -431,7 +431,7 @@ def Exact.splitInjectiveEquiv
       rw [← sub_eq_zero, ← hz, ← h₁ z, hz, map_sub, e.1, sub_self, map_zero]
     · rintro ⟨x, y⟩
       obtain ⟨y, rfl⟩ := hg y
-      refine ⟨f x + y - f (l.val y), by ext <;> simp [h₁, h₂]⟩
+      exact ⟨f x + y - f (l.val y), by ext <;> simp [h₁, h₂]⟩
   · have h₁ : ∀ x, l.val (f x) = x := LinearMap.congr_fun l.property
     have h₂ : ∀ x, g (f x) = 0 := congr_fun h.comp_eq_zero
     constructor
@@ -462,7 +462,7 @@ theorem Exact.split_tfae' (h : Function.Exact f g) :
     exact ⟨this, ⟨_, ((h.splitInjectiveEquiv this).symm ⟨e, e₁, e₂⟩).property⟩⟩
   tfae_finish
 
-/-- Equivalent characterizations of split exact sequences. Also known as the **Splitting lemma**. -/
+/-- Equivalent characterizations of split exact sequences. Also known as the *Splitting lemma*. -/
 theorem Exact.split_tfae
     {R M N P} [Semiring R] [AddCommGroup M] [AddCommGroup N]
     [AddCommGroup P] [Module R M] [Module R N] [Module R P] {f : M →ₗ[R] N} {g : N →ₗ[R] P}

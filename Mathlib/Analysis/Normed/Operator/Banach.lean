@@ -536,7 +536,6 @@ theorem closed_complemented_range_of_isCompl_of_ker_eq_bot {F : Type*} [NormedAd
     [NormedSpace 𝕜 F] [CompleteSpace F] (f : E →L[𝕜] F) (G : Submodule 𝕜 F)
     (h : IsCompl f.range G) (hG : IsClosed (G : Set F)) (hker : f.ker = ⊥) :
     IsClosed (f.range : Set F) := by
-  have : CompleteSpace G := hG.completeSpace_coe
   let g := coprodSubtypeLEquivOfIsCompl f h hker
   rw [range_eq_map_coprodSubtypeLEquivOfIsCompl f h hker]
   apply g.toHomeomorph.isClosed_image.2
@@ -549,11 +548,10 @@ section ClosedGraphThm
 variable [CompleteSpace E]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F] (g : E →ₗ[𝕜] F)
 
-/-- The **closed graph theorem** : a linear map between two Banach spaces whose graph is closed
+/-- The *closed graph theorem* : a linear map between two Banach spaces whose graph is closed
 is continuous. -/
 protected theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph : Set <| E × F)) :
     Continuous g := by
-  let : CompleteSpace g.graph := completeSpace_coe_iff_isComplete.mpr hg.isComplete
   let φ₀ : E →ₗ[𝕜] E × F := LinearMap.id.prod g
   have : Function.LeftInverse Prod.fst φ₀ := fun x => rfl
   let φ : E ≃ₗ[𝕜] g.graph :=
@@ -562,7 +560,7 @@ protected theorem LinearMap.continuous_of_isClosed_graph (hg : IsClosed (g.graph
     φ.symm.toContinuousLinearEquivOfContinuous continuous_subtypeVal.fst
   exact (continuous_subtypeVal.comp ψ.symm.continuous).snd
 
-/-- A useful form of the **closed graph theorem** : let `f` be a linear map between two Banach
+/-- A useful form of the *closed graph theorem* : let `f` be a linear map between two Banach
 spaces. To show that `f` is continuous, it suffices to show that for any convergent sequence
 `uₙ ⟶ x`, if `f(uₙ) ⟶ y` then `y = f(x)`. -/
 theorem LinearMap.continuous_of_seq_closed_graph
@@ -581,7 +579,7 @@ variable {g}
 
 namespace ContinuousLinearMap
 
-/-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using the **closed graph theorem**. -/
+/-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using the *closed graph theorem*. -/
 def ofIsClosedGraph (hg : IsClosed (g.graph : Set <| E × F)) : E →L[𝕜] F where
   toLinearMap := g
   cont := g.continuous_of_isClosed_graph hg
@@ -597,7 +595,7 @@ theorem coe_ofIsClosedGraph (hg : IsClosed (g.graph : Set <| E × F)) :
   rfl
 
 /-- Upgrade a `LinearMap` to a `ContinuousLinearMap` using a variation on the
-**closed graph theorem**. -/
+*closed graph theorem*. -/
 def ofSeqClosedGraph
     (hg : ∀ (u : ℕ → E) (x y), Tendsto u atTop (𝓝 x) → Tendsto (g ∘ u) atTop (𝓝 y) → y = g x) :
     E →L[𝕜] F where

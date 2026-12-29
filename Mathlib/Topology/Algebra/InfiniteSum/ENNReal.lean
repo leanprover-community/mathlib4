@@ -175,10 +175,9 @@ protected theorem lt_top_of_tsum_ne_top {a : α → ℝ≥0∞} (tsum_ne_top : �
   contrapose! tsum_ne_top with h
   exact tsum_eq_top_of_eq_top ⟨j, top_unique h⟩
 
-@[simp]
+@[deprecated tsum_top +typeChanged (since := "2026-12-26")]
 protected theorem tsum_top [Nonempty α] : ∑' _ : α, ∞ = ∞ :=
-  let ⟨a⟩ := ‹Nonempty α›
-  tsum_eq_top_of_eq_top ⟨a, rfl⟩
+  tsum_top
 
 theorem tsum_const_eq_top_of_ne_zero {α : Type*} [Infinite α] {c : ℝ≥0∞} (hc : c ≠ 0) :
     ∑' _ : α, c = ∞ := by
@@ -313,7 +312,7 @@ protected theorem tsum_eq_add_tsum_ite {f : β → ℝ≥0∞} (b : β) :
 
 theorem tsum_add_one_eq_top {f : ℕ → ℝ≥0∞} (hf : ∑' n, f n = ∞) (hf0 : f 0 ≠ ∞) :
     ∑' n, f (n + 1) = ∞ := by
-  rw [tsum_eq_zero_add' CompleteLattice.summable, add_eq_top] at hf
+  rw [tsum_eq_zero_add CompleteLattice.summable, add_eq_top] at hf
   exact hf.resolve_left hf0
 
 /-- A sum of extended nonnegative reals which is finite can have only finitely many terms

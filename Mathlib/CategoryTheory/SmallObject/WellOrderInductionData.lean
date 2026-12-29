@@ -328,7 +328,6 @@ lemma surjective' (t : J) (ht : ¬ Order.IsSuccLimit t) :
   let d' : F'.WellOrderInductionData := d.restrictIci t ht
   intro u
   obtain ⟨s, hs⟩ := d'.surjective u
-  have : (Set.Ici t).subtypeVal_monotone.functor.op.Initial := Functor.initial_op_of_final _
   let e : F.sections ≃ F'.sections := Equiv.ofBijective _ <|
     (Set.Ici t).subtypeVal_monotone.functor.op.bijective_sectionsPrecomp F
   use ⟨e.symm s, by simp⟩
