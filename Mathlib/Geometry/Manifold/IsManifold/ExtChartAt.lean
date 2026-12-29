@@ -448,7 +448,7 @@ theorem isOpen_extChartAt_source (x : M) : IsOpen (extChartAt I x).source :=
   isOpen_extend_source _
 
 theorem mem_extChartAt_source (x : M) : x ∈ (extChartAt I x).source := by
-  simp only [extChartAt_source, mem_chart_source]
+  simp
 
 theorem mem_extChartAt_target (x : M) : extChartAt I x x ∈ (extChartAt I x).target :=
   (extChartAt I x).map_source <| mem_extChartAt_source _
@@ -550,7 +550,7 @@ theorem isOpen_extChartAt_target [I.Boundaryless] (x : M) : IsOpen (extChartAt I
 theorem extChartAt_target_mem_nhds [I.Boundaryless] (x : M) :
     (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) := by
   convert extChartAt_target_mem_nhdsWithin x
-  simp only [I.range_eq_univ, nhdsWithin_univ]
+  simp [I.range_eq_univ]
 
 /-- If we're boundaryless, `(extChartAt I x).target` is a neighborhood of any of its points -/
 theorem extChartAt_target_mem_nhds' [I.Boundaryless] {x : M} {y : E}
@@ -861,7 +861,7 @@ theorem extChartAt_self_apply {x y : H} : extChartAt I x y = I y :=
 /-- In the case of the manifold structure on a vector space, the extended charts are just the
 identity. -/
 theorem extChartAt_model_space_eq_id (x : E) : extChartAt 𝓘(𝕜, E) x = PartialEquiv.refl E := by
-  simp only [mfld_simps]
+  simp [mfld_simps]
 
 theorem ext_chart_model_space_apply {x y : E} : extChartAt 𝓘(𝕜, E) x y = y :=
   rfl

@@ -483,7 +483,7 @@ theorem toSubalgebra_map (f : L →ₐ[K] L') : (S.map f).toSubalgebra = S.toSub
   rfl
 
 @[simp]
-theorem toSubfield_map (f : L →ₐ[K] L') : (S.map f).toSubfield = S.toSubfield.map f.toRingHom :=
+theorem toSubfield_map (f : L →ₐ[K] L') : (S.map f).toSubfield = S.toSubfield.map f :=
   rfl
 
 /-- Mapping intermediate fields along the identity does not change them. -/
@@ -730,7 +730,7 @@ theorem lift_inj {F : IntermediateField K L} (E E' : IntermediateField K F) :
   (lift_injective F).eq_iff
 
 theorem lift_le {F : IntermediateField K L} (E : IntermediateField K F) : lift E ≤ F := by
-  rintro _ ⟨x, _, rfl⟩
+  rintro - ⟨x, -, rfl⟩
   exact x.property
 
 theorem mem_lift {F : IntermediateField K L} {E : IntermediateField K F} (x : F) :

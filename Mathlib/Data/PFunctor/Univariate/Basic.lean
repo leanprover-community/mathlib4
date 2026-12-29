@@ -229,7 +229,7 @@ theorem liftp_iff {α : Type u} (p : α → Prop) (x : P α) :
   constructor
   · rintro ⟨y, rfl⟩
     cases y with | mk a f
-    refine ⟨a, fun i => (f i).val, rfl, fun i => (f i).property⟩
+    exact ⟨a, fun i => (f i).val, rfl, fun i => (f i).property⟩
   · rintro ⟨a, f, rfl, pf⟩
     exact ⟨.mk a fun i => ⟨f i, pf i⟩, rfl⟩
 

@@ -29,12 +29,12 @@ This file contains the definitions and basic results around (stable) `I`-filtrat
   `F.Stable` iff `F.submodule.FG`.
 * `Ideal.Filtration.Stable.of_le`: In a finite module over a Noetherian ring,
   if `F' ≤ F`, then `F.Stable → F'.Stable`.
-* `Ideal.exists_pow_inf_eq_pow_smul`: **Artin-Rees lemma**.
+* `Ideal.exists_pow_inf_eq_pow_smul`: *Artin-Rees lemma*.
   given `N ≤ M`, there exists a `k` such that `IⁿM ⊓ N = Iⁿ⁻ᵏ(IᵏM ⊓ N)` for all `n ≥ k`.
 * `Ideal.iInf_pow_eq_bot_of_isLocalRing`:
-  **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian local rings.
+  *Krull's intersection theorem* (`⨅ i, I ^ i = ⊥`) for Noetherian local rings.
 * `Ideal.iInf_pow_eq_bot_of_isDomain`:
-  **Krull's intersection theorem** (`⨅ i, I ^ i = ⊥`) for Noetherian domains.
+  *Krull's intersection theorem* (`⨅ i, I ^ i = ⊥`) for Noetherian domains.
 -/
 
 @[expose] public section
@@ -270,7 +270,7 @@ theorem submodule_closure_single :
     AddSubmonoid.closure (⋃ i, single R i '' (F.N i : Set M)) = F.submodule.toAddSubmonoid := by
   apply le_antisymm
   · rw [AddSubmonoid.closure_le, Set.iUnion_subset_iff]
-    rintro i _ ⟨m, hm, rfl⟩ j
+    rintro i - ⟨m, hm, rfl⟩ j
     rw [coeff_single, Finsupp.single_apply]
     split_ifs with h
     · rwa [h]
@@ -301,7 +301,7 @@ theorem submodule_eq_span_le_iff_stable_ge (n₀ : ℕ) :
     rw [PolynomialModule.coeff_single, Finsupp.single_apply, ite_eq_left rfl] at hl
     rw [← hl, Finsupp.linearCombination_apply, PolynomialModule.coeff_finsuppSum, Finsupp.sum_apply]
     apply Submodule.sum_mem _ _
-    rintro ⟨_, _, ⟨n', rfl⟩, _, ⟨hn', rfl⟩, m, hm, rfl⟩ -
+    rintro ⟨-, -, ⟨n', rfl⟩, -, ⟨hn', rfl⟩, m, hm, rfl⟩ -
     dsimp only [Subtype.coe_mk]
     rw [Subalgebra.smul_def, smul_single_apply, ite_eq_left (show n' ≤ n + 1 by lia)]
     have e : n' ≤ n := by lia
@@ -321,7 +321,7 @@ theorem submodule_eq_span_le_iff_stable_ge (n₀ : ℕ) :
     · exact this _ hj'
     simp only [not_le, Nat.lt_succ_iff] at hj'
     rw [← hF _ hj']
-    rintro _ ⟨m, hm, rfl⟩
+    rintro - ⟨m, hm, rfl⟩
     refine Submodule.smul_induction_on hm (fun r hr m' hm' => ?_) (fun x y hx hy => ?_)
     · rw [add_comm, ← monomial_smul_single]
       exact F'.smul_mem
@@ -383,7 +383,7 @@ end Ideal.Filtration
 
 variable (I)
 
-/-- **Artin-Rees lemma** -/
+/-- *Artin-Rees lemma* -/
 theorem Ideal.exists_pow_inf_eq_pow_smul [IsNoetherianRing R] [Module.Finite R M]
     (N : Submodule R M) : ∃ k : ℕ, ∀ n ≥ k, I ^ n • ⊤ ⊓ N = I ^ (n - k) • (I ^ k • ⊤ ⊓ N) :=
   ((I.stableFiltration_stable ⊤).inter_right (I.trivialFiltration N)).exists_pow_smul_eq_of_ge
@@ -426,7 +426,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_isLocalRing [IsNoetherianRing R] [IsLocalR
   Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _
     ((le_maximalIdeal h).trans (ringJacobson_eq_maximalIdeal R).ge)
 
-/-- **Krull's intersection theorem** for Noetherian local rings. -/
+/-- *Krull's intersection theorem* for Noetherian local rings. -/
 theorem Ideal.iInf_pow_eq_bot_of_isLocalRing [IsNoetherianRing R] [IsLocalRing R] (h : I ≠ ⊤) :
     ⨅ i : ℕ, I ^ i = ⊥ := by
   convert! I.iInf_pow_smul_eq_bot_of_isLocalRing (M := R) h
@@ -443,7 +443,7 @@ theorem Ideal.isIdempotentElem_iff_eq_bot_or_top_of_isLocalRing {R} [CommRing R]
     refine Or.inl (eq_bot_iff.mpr ?_)
     rw [← Ideal.iInf_pow_eq_bot_of_isLocalRing I ‹_›]
     apply le_iInf
-    rintro (_ | n) <;> simp [H.pow_succ_eq]
+    rintro (- | n) <;> simp [H.pow_succ_eq]
   · rintro (rfl | rfl) <;> simp [IsIdempotentElem]
 
 open IsLocalRing in
@@ -458,7 +458,7 @@ theorem Ideal.iInf_pow_smul_eq_bot_of_isTorsionFree [IsDomain R]
   have := smul_left_injective _ hx' (hr.trans (one_smul _ x).symm)
   exact I.eq_top_iff_one.not.mp h (this ▸ r.prop)
 
-/-- **Krull's intersection theorem** for Noetherian domains. -/
+/-- *Krull's intersection theorem* for Noetherian domains. -/
 theorem Ideal.iInf_pow_eq_bot_of_isDomain [IsNoetherianRing R] [IsDomain R] (h : I ≠ ⊤) :
     ⨅ i : ℕ, I ^ i = ⊥ := by
   convert! I.iInf_pow_smul_eq_bot_of_isTorsionFree (M := R) h

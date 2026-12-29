@@ -49,7 +49,7 @@ public section
 open Set
 open scoped ContDiff
 
-/-- A function `f : ℝ → ℝ` is **absolutely monotone on a set `s`** if, heuristically, all
+/-- A function `f : ℝ → ℝ` is *absolutely monotone on a set `s`* if, heuristically, all
 iterated derivatives of `f` on `s` are nonnegative. For technical reasons related to unique
 differentiability, the precise definition is phrased as the existence of a Taylor series for
 `f` on `s` whose `n`th term, evaluated at the all-ones tuple, is nonnegative for every `n` and
@@ -66,7 +66,7 @@ variable {f g : ℝ → ℝ} {s : Set ℝ}
 
 /-- An absolutely monotone function on `s` is `C^∞` on `s`. -/
 theorem contDiffOn (hf : AbsolutelyMonotoneOn f s) : ContDiffOn ℝ ∞ f s := by
-  obtain ⟨_, hp, _⟩ := hf
+  obtain ⟨_, hp, -⟩ := hf
   exact hp.contDiffOn
 
 /-- A globally `C^∞` function whose iterated derivatives are nonnegative on `s` is absolutely
