@@ -93,7 +93,6 @@ theorem unit_pullbackId_hom (X : C) [ChosenPullbacksAlong (𝟙 X)] :
 theorem pullbackId_hom_counit (X : C) [ChosenPullbacksAlong (𝟙 X)] :
     Functor.whiskerRight (pullbackId X).hom (Over.map (𝟙 X)) ≫ (id X).mapPullbackAdj.counit =
       (mapPullbackAdj (𝟙 X)).counit := by
-  have := Adjunction.rightAdjointUniq_hom_counit (mapPullbackAdj (𝟙 X)) (id X).mapPullbackAdj
   rw [pullbackId, Adjunction.rightAdjointUniq_hom_counit]
 
 /-- Every isomorphism has a functorial choice of pullbacks. -/
@@ -230,7 +229,7 @@ theorem lift_fst : lift a b h ≫ fst f g = a := by
   let adj := mapPullbackAdj g
   let a' : (Over.map g).obj (Over.mk b) ⟶ Over.mk f := Over.homMk a h
   have : (Over.map g).map (adj.homEquiv (.mk b) (.mk f) (Over.homMk a)) ≫ fst' f g = a' := by
-    simp only [← Adjunction.homEquiv_counit, Equiv.symm_apply_apply, adj, a']
+    simp [← Adjunction.homEquiv_counit, adj, a']
   congrm $(this).left
 
 set_option backward.privateInPublic true in
@@ -273,13 +272,13 @@ variable {f g}
 theorem pullbackMap_fst {Y' Z' X' : C} {f' : Y' ⟶ X'} {g' : Z' ⟶ X'} [ChosenPullbacksAlong g']
     {γ₁ : Y' ⟶ Y} {γ₂ : Z' ⟶ Z} {γ₃ : X' ⟶ X} (comm₁ comm₂ := by cat_disch) :
     pullbackMap f g f' g' γ₁ γ₂ γ₃ comm₁ comm₂ ≫ fst f g = fst f' g' ≫ γ₁ := by
-  simp only [pullbackMap, lift_fst]
+  simp [pullbackMap]
 
 @[reassoc (attr := simp)]
 theorem pullbackMap_snd {Y' Z' X' : C} {f' : Y' ⟶ X'} {g' : Z' ⟶ X'} [ChosenPullbacksAlong g']
     {γ₁ : Y' ⟶ Y} {γ₂ : Z' ⟶ Z} {γ₃ : X' ⟶ X} (comm₁ comm₂ := by cat_disch) :
     pullbackMap f g f' g' γ₁ γ₂ γ₃ comm₁ comm₂ ≫ snd f g = snd f' g' ≫ γ₂ := by
-  simp only [pullbackMap, lift_snd]
+  simp [pullbackMap]
 
 @[simp]
 theorem pullbackMap_id : pullbackMap f g f g (𝟙 Y) (𝟙 Z) (𝟙 X) = 𝟙 _ := by

@@ -45,7 +45,7 @@ variable {ι V₁ V₂ P₁ P₂ : Type*}
 lemma triangle_congruent_iff_dist_eq {t₁ : Fin 3 → P₁} {t₂ : Fin 3 → P₂} :
     t₁ ≅ t₂ ↔ ∀ (i j : Fin 3), dist (t₁ i) (t₁ j) = dist (t₂ i) (t₂ j) := congruent_iff_dist_eq
 
-/-- **Side–Side–Side (SSS) congruence**
+/-- *Side–Side–Side (SSS) congruence*
 If all three corresponding sides of two triangles are equal, then the triangles are congruent.
 This holds even if the triangles are degenerate. -/
 theorem side_side_side (hd₁ : dist a b = dist a' b') (hd₂ : dist b c = dist b' c')
@@ -55,7 +55,7 @@ theorem side_side_side (hd₁ : dist a b = dist a' b') (hd₂ : dist b c = dist 
   intro i j
   fin_cases i <;> fin_cases j <;> simp_all [dist_comm]
 
-/-- **Side–Angle–Side (SAS) congruence**
+/-- *Side–Angle–Side (SAS) congruence*
 If two triangles have two sides and the included angle equal, then the triangles are congruent.
 This holds even if the triangles are degenerate. -/
 theorem side_angle_side (h : ∠ a b c = ∠ a' b' c') (hd₁ : dist a b = dist a' b')
@@ -65,7 +65,7 @@ theorem side_angle_side (h : ∠ a b c = ∠ a' b' c') (hd₁ : dist a b = dist 
     EuclideanGeometry.law_cos a b c, EuclideanGeometry.law_cos a' b' c']
   simp [h, hd₁, hd₂, dist_comm]
 
-/-- **Angle–Side–Angle (ASA) congruence**
+/-- *Angle–Side–Angle (ASA) congruence*
 If two triangles have two equal angles and the included side equal, then the triangles are
 congruent. We require that one of the triangles is non-degenerate, the non-collinearity of the
 other is then implied by the given equalities.
@@ -86,7 +86,7 @@ theorem angle_side_angle (h : ¬Collinear ℝ {a, b, c}) (ha₁ : ∠ a b c = �
       angle_comm, ha₂, angle_comm b' c' a', angle_comm b a c, ha₃, angle_comm b' a' c']
   exact side_angle_side ha₁ dist_ab_eq hd
 
-/-- **Angle–Angle–Side (AAS) congruence**
+/-- *Angle–Angle–Side (AAS) congruence*
 If two triangles have two equal angles and a non-included side equal, then the triangles are
 congruent. We require that one of the triangles is non-degenerate, the non-collinearity of the
 other is then implied by the given equalities. -/

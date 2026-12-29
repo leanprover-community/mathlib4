@@ -308,7 +308,6 @@ theorem ramificationIdx_tower' [q.IsPrime] [r.IsPrime] [r.LiesOver q]
     [IsScalarTower S (Localization.AtPrime q) (Localization.AtPrime r)]
     [Module.Flat (Localization.AtPrime q) (Localization.AtPrime r)] :
     r.ramificationIdx R = q.ramificationIdx R * r.ramificationIdx S := by
-  have : q.LiesOver (r.under R) := LiesOver.tower_bot r q (r.under R)
   let f := (Ideal.quotientEquivAlgOfEq (Localization.AtPrime r)
     (by rw [map_map, ← IsScalarTower.algebraMap_eq])).trans
       (Algebra.TensorProduct.quotIdealMapEquivTensorQuot (Localization.AtPrime r)
@@ -368,7 +367,6 @@ theorem ramificationIdx_smul {G : Type*} [Group G] [MulSemiringAction G S] [SMul
     let f₀ := MulSemiringAction.toAlgAut G R S g
     have hg : g • q = q.map f₀.toRingHom := q.pointwise_smul_def
     let Sq := Localization.AtPrime q
-    have : (map f₀.toRingHom q).IsPrime := map_isPrime_of_equiv f₀.toRingEquiv
     let Sq' := Localization.AtPrime (q.map f₀.toRingHom)
     let f : Sq ≃ₐ[R] Sq' :=
       Localization.localAlgEquiv q (q.map f₀.toRingHom) f₀
@@ -378,7 +376,6 @@ theorem ramificationIdx_smul {G : Type*} [Group G] [MulSemiringAction G S] [SMul
     let e : (Sq ⧸ p.map (algebraMap R Sq)) ≃ₐ[Sq] Sq' ⧸ p.map (algebraMap R Sq') :=
       Ideal.quotientEquivAlg _ _ (AlgEquiv.ofBijective (Algebra.ofId Sq Sq') f.bijective)
         (by rw [IsScalarTower.algebraMap_eq R Sq Sq', Ideal.map_map]; congr)
-    have : (map f₀.toRingHom q).LiesOver p := map_equiv_liesOver q p f₀
     rw [hg, ramificationIdx_eq p q, ramificationIdx_eq p (q.map f₀.toRingHom),
       e.toLinearEquiv.length_eq, Module.length_eq_of_surjective f.surjective]
 

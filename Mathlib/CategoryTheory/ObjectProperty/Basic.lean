@@ -101,7 +101,7 @@ lemma ofObj_iff (Y : C) : ofObj X Y ↔ ∃ i, X i = Y := by
 
 lemma ofObj_le_iff (P : ObjectProperty C) :
     ofObj X ≤ P ↔ ∀ i, P (X i) :=
-  ⟨fun h i ↦ h _ (by simp), fun h ↦ by rintro _ ⟨i⟩; exact h i⟩
+  ⟨fun h i ↦ h _ (by simp), fun h ↦ by rintro - ⟨i⟩; exact h i⟩
 
 instance [Nonempty ι] : (ofObj X).Nonempty :=
   nonempty_of_prop (ofObj_apply X (Classical.arbitrary ι))
@@ -134,7 +134,7 @@ def pair (X Y : C) : ObjectProperty C :=
 lemma pair_iff (X Y Z : C) :
     pair X Y Z ↔ X = Z ∨ Y = Z := by
   constructor
-  · rintro ⟨_ | _⟩ <;> tauto
+  · rintro ⟨- | -⟩ <;> tauto
   · rintro (rfl | rfl); exacts [⟨Sum.inl .unit⟩, ⟨Sum.inr .unit⟩]
 
 instance (X Y : C) : (pair X Y).Nonempty := inferInstanceAs (ofObj _).Nonempty
@@ -193,12 +193,12 @@ instance (P : ObjectProperty C) (F : C ⥤ D) [P.Nonempty] : (P.strictMap F).Non
 
 lemma strictMap_monotone {P Q : ObjectProperty C} (h : P ≤ Q) (F : C ⥤ D) :
     P.strictMap F ≤ Q.strictMap F := by
-  rintro _ ⟨X, hX⟩
+  rintro - ⟨X, hX⟩
   exact ⟨X, h _ hX⟩
 
 lemma strictMap_le_map (P : ObjectProperty C) (F : C ⥤ D) :
     P.strictMap F ≤ P.map F := by
-  rintro _ ⟨X, hX⟩
+  rintro - ⟨X, hX⟩
   exact ⟨X, hX, ⟨Iso.refl _⟩⟩
 
 @[simp]
@@ -216,7 +216,7 @@ lemma strictMap_singleton (X : C) (F : C ⥤ D) :
 lemma strictMap_le_iff (P : ObjectProperty C) (Q : ObjectProperty D) (F : C ⥤ D) :
     P.strictMap F ≤ Q ↔ P ≤ Q.inverseImage F := by
   refine ⟨fun h _ hX ↦ h _ (strictMap_obj _ _ hX), ?_⟩
-  rintro h _ ⟨X, hX⟩
+  rintro h - ⟨X, hX⟩
   exact h _ hX
 
 end
