@@ -34,7 +34,7 @@ We provide the following operations on `Trivialization`s.
 
 Previously, in mathlib, there was a structure `topological_vector_bundle.trivialization` which
 extended another structure `topological_fiber_bundle.trivialization` by a linearity hypothesis. As
-of PR https://github.com/leanprover-community/mathlib3/pull/17359, we have changed this to a single
+of PR {url}`https://github.com/leanprover-community/mathlib3/pull/17359`, we have changed this to a single
 structure `Bundle.Trivialization`, together with a mixin class `Bundle.Trivialization.IsLinear`.
 
 This permits all the _data_ of a vector bundle to be held at the level of fiber bundles, so that the
@@ -722,7 +722,7 @@ theorem continuousOn_symm (e : Trivialization F (π F E)) :
     ContinuousOn (fun z : B × F => TotalSpace.mk' F z.1 (e.symm z.1 z.2)) (e.baseSet ×ˢ univ) := by
   have : ∀ z ∈ e.baseSet ×ˢ (univ : Set F),
       TotalSpace.mk z.1 (e.symm z.1 z.2) = e.toOpenPartialHomeomorph.symm z := by
-    rintro x ⟨hx : x.1 ∈ e.baseSet, _⟩
+    rintro x ⟨hx : x.1 ∈ e.baseSet, -⟩
     rw [e.mk_symm hx]
   refine ContinuousOn.congr ?_ this
   rw [← e.target_eq]
@@ -852,7 +852,7 @@ noncomputable def domExtend {s : Set B} (hps : IsOpen (proj ⁻¹' s))
     ext1 ⟨x, (hx : proj x ∈ s)⟩
     simpa [Pretrivialization.domExtend] using! dite_eq_left hx
   continuousOn_invFun := continuous_subtypeVal.comp_continuousOn <| by
-    convert! e.continuousOn_invFun
+    exact e.continuousOn_invFun
 
 /-- Extend the base of a trivialization from a set to the whole space. -/
 @[simps! apply source target baseSet]
