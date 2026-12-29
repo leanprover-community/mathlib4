@@ -118,7 +118,7 @@ local notation "↑ₐ" => algebraMap ℂ A
 theorem IsSelfAdjoint.spectralRadius_eq_nnNorm {a : A} (ha : IsSelfAdjoint a) :
     spectralRadius ℂ a = ‖a‖₊ := by
   have hconst : Tendsto (fun _n : ℕ => (‖a‖₊ : ℝ≥0∞)) atTop _ := tendsto_const_nhds
-  refine tendsto_nhds_unique_of_forall ((pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a).comp
+  refine tendsto_nhds_unique_of_forall ((pow_eNorm_rPow_one_div_tendsto_nhds_spectralRadius a).comp
       (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)) hconst fun n ↦ ?_
   rw [Function.comp_apply, eNorm_eq_nnNorm, ha.nnNorm_pow_two_pow, ENNReal.coe_pow, ← rpow_natCast,
     ← rpow_mul]
@@ -146,9 +146,9 @@ theorem IsStarNormal.spectralRadius_eq_nnNorm (a : A) [IsStarNormal a] :
       Commute.mul_pow (star_comm_self' a), star_pow]
   have h₂ :=
     ((ENNReal.continuous_pow 2).tendsto (spectralRadius ℂ a)).comp
-      (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius a)
+      (pow_eNorm_rPow_one_div_tendsto_nhds_spectralRadius a)
   rw [← heq] at h₂
-  convert tendsto_nhds_unique h₂ (pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius (a⋆ * a))
+  convert tendsto_nhds_unique h₂ (pow_eNorm_rPow_one_div_tendsto_nhds_spectralRadius (a⋆ * a))
   rw [(IsSelfAdjoint.star_mul_self a).spectralRadius_eq_nnNorm, sq, nnNorm_star_mul_self, coe_mul]
 
 @[deprecated (since := "2026-10-31")]

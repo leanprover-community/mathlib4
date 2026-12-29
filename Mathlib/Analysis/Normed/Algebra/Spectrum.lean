@@ -189,21 +189,21 @@ theorem quasispectrum.isClosed (a : A) : IsClosed (σₙ 𝕜 a) := by
 
 -- TODO: state this and the next two with `PNat` powers once #40785 is merged.
 variable (𝕜) in
-theorem spectralRadius_le_mul_left_iterate_eNorm_rpow_one_div (a : A) (n : ℕ) :
+theorem spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div (a : A) (n : ℕ) :
     spectralRadius 𝕜 a ≤ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) := by
   rw [one_div, le_rpow_inv_iff (by positivity), ← Nat.cast_one, ← Nat.cast_add, rpow_natCast]
   grw [spectralRadius_pow_le_mul_left_iterate, spectralRadius_le_eNorm]
 
 variable (𝕜) in
-theorem spectralRadius_le_iInf_mul_left_iterate_eNorm_rpow_one_div (a : A) :
+theorem spectralRadius_le_iInf_mul_left_iterate_eNorm_rPow_one_div (a : A) :
     spectralRadius 𝕜 a ≤ ⨅ n : ℕ, ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) :=
-  le_iInf <| spectralRadius_le_mul_left_iterate_eNorm_rpow_one_div 𝕜 a
+  le_iInf <| spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a
 
 variable (𝕜) in
-theorem spectralRadius_le_liminf_mul_left_iterate_eNorm_rpow_one_div (a : A) :
+theorem spectralRadius_le_liminf_mul_left_iterate_eNorm_rPow_one_div (a : A) :
     spectralRadius 𝕜 a ≤ atTop.liminf fun n : ℕ ↦ ‖(a * ·)^[n] a‖ₑ ^ (1 / (n + 1) : ℝ) :=
   le_liminf_of_le (by isBoundedDefault) <|
-    .of_forall <| spectralRadius_le_mul_left_iterate_eNorm_rpow_one_div 𝕜 a
+    .of_forall <| spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a
 
 variable [ProperSpace 𝕜]
 
@@ -421,7 +421,7 @@ variable (𝕜)
 theorem spectralRadius_le_pow_eNorm_rPow_one_div (a : A) (n : ℕ) :
     spectralRadius 𝕜 a ≤ ‖a ^ (n + 1)‖ₑ ^ (1 / (n + 1) : ℝ) := by
   simpa only [mul_left_iterate_apply_self] using
-    spectralRadius_le_mul_left_iterate_eNorm_rpow_one_div 𝕜 a n
+    spectralRadius_le_mul_left_iterate_eNorm_rPow_one_div 𝕜 a n
 
 @[deprecated (since := "2026-10-31")]
 alias spectrum.spectralRadius_le_pow_nnnorm_pow_one_div := spectralRadius_le_pow_eNorm_rPow_one_div
