@@ -6,8 +6,8 @@ Authors: Michail Karatarakis
 
 module
 
-public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAlgSetup
 public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainAlgSetup
 
 /-!
 This PR is the third component in the formalization of the Gelfond-Schneider Theorem
