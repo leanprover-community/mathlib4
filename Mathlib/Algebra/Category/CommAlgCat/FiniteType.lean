@@ -10,9 +10,6 @@ public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.RingTheory.FinitePresentation
 public import Mathlib.RingTheory.RingHomProperties
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of finitely generated `R`-algebras
 
@@ -48,7 +45,7 @@ lemma Algebra.FiniteType.exists_fgAlgCatSkeleton (A : Type v) [CommRing A] [Alge
     [h : Algebra.FiniteType R A] :
     ∃ (P : FGAlgCatSkeleton R), Nonempty (A ≃ₐ[R] P.eval.obj) := by
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp h
-  exact ⟨⟨n, RingHom.ker f⟩, ⟨(Ideal.quotientKerAlgEquivOfSurjective hf).symm⟩⟩
+  exact ⟨⟨n, f.ker⟩, ⟨(Ideal.quotientKerAlgEquivOfSurjective hf).symm⟩⟩
 
 lemma RingHom.FiniteType.exists_smallRepr {S : Type v} [CommRing S] {f : R →+* S}
     (hf : f.FiniteType) :

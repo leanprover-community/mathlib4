@@ -33,11 +33,10 @@ Once ported to mathlib4, this file will be a great golfing ground for Heather's 
 
 ## References
 
-[Yaël Dillies, Bhavik Mehta, *Formalising Szemerédi’s Regularity Lemma in Lean*][srl_itp]
+{cite "srl_itp"}[Yaël Dillies, Bhavik Mehta, _Formalising Szemerédi’s Regularity Lemma in Lean_]
 -/
 
 @[expose] public section
-
 
 open Finpartition Finset Fintype Rel Nat
 open scoped SzemerediRegularity.Positivity
@@ -57,7 +56,6 @@ We define `chunk`, the partition of a part, and `star`, the sets of parts of `ch
 contained in the corresponding witness of non-uniformity.
 -/
 
-
 /-- The portion of `SzemerediRegularity.increment` which partitions `U`. -/
 noncomputable def chunk : Finpartition U :=
   if hUcard : #U = m * 4 ^ #P.parts + (card α / #P.parts - m * 4 ^ #P.parts) then
@@ -76,7 +74,6 @@ noncomputable def star (V : Finset α) : Finset (Finset α) :=
 
 We estimate the density between parts of `chunk`.
 -/
-
 
 theorem biUnion_star_subset_nonuniformWitness :
     (star hP G ε hU V).biUnion id ⊆ G.nonuniformWitness ε U V :=
@@ -113,8 +110,8 @@ private theorem card_nonuniformWitness_sdiff_biUnion_star (hV : V ∈ P.parts) (
     intro B hB
     unfold chunk
     split_ifs with h₁
-    · convert card_parts_equitabilise_subset_le _ (card_aux₁ h₁) hB
-    · convert card_parts_equitabilise_subset_le _ (card_aux₂ hP hU h₁) hB
+    · exact card_parts_equitabilise_subset_le _ (card_aux₁ h₁) hB
+    · exact card_parts_equitabilise_subset_le _ (card_aux₂ hP hU h₁) hB
   grw [sum_const, smul_eq_mul, card_filter_atomise_le_two_pow (s := U) hX,
     Finpartition.card_nonuniformWitnesses_le, filter_subset]
 
@@ -168,7 +165,6 @@ private theorem one_sub_eps_mul_card_nonuniformWitness_le_card_star (hV : V ∈ 
       exact mod_cast card_nonuniformWitness_sdiff_biUnion_star hV hUV hunif
 
 /-! ### `chunk` -/
-
 
 theorem card_chunk (hm : m ≠ 0) : #(chunk hP G ε hU).parts = 4 ^ #P.parts := by
   unfold chunk
@@ -414,7 +410,6 @@ private theorem eps_le_card_star_div [Nonempty α] (hPα : #P.parts * 16 ^ #P.pa
 Those inequalities are the end result of all this hard work.
 -/
 
-
 /-- Lower bound on the edge densities between non-uniform parts of `SzemerediRegularity.star`. -/
 private theorem edgeDensity_star_not_uniform [Nonempty α]
     (hPα : #P.parts * 16 ^ #P.parts ≤ card α) (hPε : ↑100 ≤ ↑4 ^ #P.parts * ε ^ 5)
@@ -510,6 +505,6 @@ theorem edgeDensity_chunk_uniform [Nonempty α] (hPα : #P.parts * 16 ^ #P.parts
     rw [card_product, cast_mul, card_chunk (m_pos hPα).ne', card_chunk (m_pos hPα).ne', ←
       cast_mul, ← mul_pow]; norm_cast
   simp_rw [key]
-  convert sum_div_card_sq_le_sum_sq_div_card (α := ℝ)
+  exact sum_div_card_sq_le_sum_sq_div_card (α := ℝ)
 
 end SzemerediRegularity

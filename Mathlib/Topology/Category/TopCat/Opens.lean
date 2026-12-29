@@ -13,9 +13,6 @@ public import Mathlib.Topology.Sets.Opens
 import Mathlib.CategoryTheory.Limits.Preorder
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The category of open sets in a topological space.
 
@@ -36,7 +33,6 @@ Beyond that, there's a collection of simp lemmas for working with these construc
 -/
 
 @[expose] public section
-
 
 open CategoryTheory TopologicalSpace Opposite Topology
 
@@ -74,7 +70,6 @@ lemma id_apply (f : U ⟶ U) (x : U) : f x = x := rfl
 We now construct as morphisms various inclusions of open sets.
 -/
 
-
 -- This is tedious, but necessary because we decided not to allow Prop as morphisms in a category...
 /-- The inclusion `U ⊓ V ⟶ U` as a morphism in the category of open sets.
 -/
@@ -88,8 +83,10 @@ noncomputable def infLERight (U V : Opens X) : U ⊓ V ⟶ V :=
 
 /-- The inclusion `U i ⟶ iSup U` as a morphism in the category of open sets.
 -/
-noncomputable def leSupr {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
+noncomputable def leISup {ι : Type*} (U : ι → Opens X) (i : ι) : U i ⟶ iSup U :=
   (le_iSup U i).hom
+
+@[deprecated (since := "2026-12-01")] alias leSupr := leISup
 
 /-- The inclusion `⊥ ⟶ U` as a morphism in the category of open sets.
 -/
@@ -111,9 +108,11 @@ theorem infLELeft_apply_mk (U V : Opens X) (x) (m) :
     (infLELeft U V) ⟨x, m⟩ = ⟨x, (@inf_le_left _ _ U V : _ ≤ _) m⟩ :=
   rfl
 
-theorem leSupr_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
-    (leSupr U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
+theorem leISup_apply_mk {ι : Type*} (U : ι → Opens X) (i : ι) (x) (m) :
+    (leISup U i) ⟨x, m⟩ = ⟨x, (le_iSup U i :) m⟩ :=
   rfl
+
+@[deprecated (since := "2026-12-01")] alias leSupr_apply_mk := leISup_apply_mk
 
 /-- The functor from open sets in `X` to `TopCat`,
 realising each open set as a topological space itself.
@@ -395,7 +394,7 @@ lemma map_functorObj {X Y : TopCat.{u}} {f : X ⟶ Y} (hf : IsInducing f)
     (U : Opens X) :
     (Opens.map f).obj (hf.functorObj U) = U := by
   apply le_antisymm
-  · rintro x ⟨_, ⟨s, rfl⟩, _, ⟨rfl : _ = U, rfl⟩, hx : f x ∈ s⟩; exact hx
+  · rintro x ⟨-, ⟨s, rfl⟩, -, ⟨rfl : _ = U, rfl⟩, hx : f x ∈ s⟩; exact hx
   · intro x hx
     obtain ⟨U, hU⟩ := U
     obtain ⟨t, ht, rfl⟩ := hf.isOpen_iff.mp hU

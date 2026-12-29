@@ -218,9 +218,11 @@ lemma root_sub_root_mem_of_pairingIn_pos (h : 0 < P.pairingIn ℤ i j) (h' : i �
     · rw [and_comm] at hij
       simp [(P.pairingIn_one_four_iff ℤ j i).mp hij, two_smul]
 
-/-- If two roots make an obtuse angle then their sum is a root (provided it is not zero).
+/--
+If two roots make an obtuse angle then their sum is a root (provided it is not zero).
 
-See `RootPairing.pairingIn_le_zero_of_root_add_mem` for a partial converse. -/
+See `RootPairing.pairingIn_le_zero_of_root_add_mem` for a partial converse.
+-/
 lemma root_add_root_mem_of_pairingIn_neg (h : P.pairingIn ℤ i j < 0) (h' : α i ≠ -α j) :
     α i + α j ∈ Φ := by
   let _i := P.indexNeg
@@ -344,7 +346,7 @@ lemma apply_eq_or (i j : ι) :
     B.form (α j) (α j) = 2 * B.form (α i) (α i) ∨
     B.form (α j) (α j) = 3 * B.form (α i) (α i) := by
   obtain ⟨j', h₁, h₂⟩ := P.exists_form_eq_form_and_form_ne_zero B i j
-  suffices P.pairingIn ℤ i j' ≠ 0 by simp only [← h₁, B.apply_eq_or_aux i j' this]
+  suffices P.pairingIn ℤ i j' ≠ 0 by simp [← h₁, B.apply_eq_or_aux i j' this]
   contrapose h₂
   replace h₂ : P.pairing i j' = 0 := by rw [← P.algebraMap_pairingIn ℤ, h₂, map_zero]
   exact (B.apply_root_root_zero_iff i j').mpr h₂

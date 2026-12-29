@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Tactic.Ring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Superfactorial
 
@@ -23,7 +20,6 @@ This file defines the [superfactorial](https://en.wikipedia.org/wiki/Superfactor
 -/
 
 @[expose] public section
-
 
 namespace Nat
 

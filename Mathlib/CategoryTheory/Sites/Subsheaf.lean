@@ -16,20 +16,19 @@ We define the subsheaf of a type-valued presheaf.
 
 ## Main results
 
-- `CategoryTheory.Subfunctor.sheafify` :
+* `CategoryTheory.Subfunctor.sheafify` :
   The sheafification of a subpresheaf as a subpresheaf. Note that this is a sheaf only when the
   whole sheaf is.
-- `CategoryTheory.Subfunctor.sheafify_isSheaf` :
+* `CategoryTheory.Subfunctor.sheafify_isSheaf` :
   The sheafification is a sheaf
-- `CategoryTheory.Subfunctor.sheafifyLift` :
+* `CategoryTheory.Subfunctor.sheafifyLift` :
   The descent of a map into a sheaf to the sheafification.
-- `CategoryTheory.GrothendieckTopology.imageSheaf` : The image sheaf of a morphism.
-- `CategoryTheory.GrothendieckTopology.imageFactorization` : The image sheaf as a
+* `CategoryTheory.GrothendieckTopology.imageSheaf` : The image sheaf of a morphism.
+* `CategoryTheory.GrothendieckTopology.imageFactorization` : The image sheaf as a
   `Limits.imageFactorization`.
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -102,7 +101,7 @@ theorem Subfunctor.sheafify_isSheaf (hF : Presieve.IsSheaf J F) :
     rw [← comp_apply, ← Functor.map_comp, ← comp_apply, Functor.map_comp]
     simpa using!
       congr($(hx (g₁ ≫ i₁ _ _ S₁) (g₂ ≫ i₁ _ _ S₂) (hi₂ _ _ S₁) (hi₂ _ _ S₂)
-        (by simp only [Category.assoc, h₂, e])).val)
+        (by simp [h₂, e])).val)
   obtain ⟨t, ht, ht'⟩ := hF _ (J.bind_covering hS fun V i hi => (x i hi).property) _ this
   refine ⟨⟨t, _⟩, H ⟨t, ?_⟩ ht⟩
   refine J.superset_covering ?_ (J.bind_covering hS fun V i hi => (x i hi).property)
@@ -208,7 +207,6 @@ def Sheaf.toImage {F F' : Sheaf J (Type w)} (f : F ⟶ F') : F ⟶ Sheaf.image f
 @[simps]
 def Sheaf.imageι {F F' : Sheaf J (Type w)} (f : F ⟶ F') : Sheaf.image f ⟶ F' :=
   ⟨Subfunctor.ι _⟩
-
 
 set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]

@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Ramification groups
 
@@ -19,7 +16,6 @@ TODO: Define higher ramification groups in lower numbering
 -/
 
 @[expose] public section
-
 
 namespace ValuationSubring
 

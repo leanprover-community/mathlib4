@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Grothendieck
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # (Co)limits on the (strict) Grothendieck Construction
 
@@ -38,7 +35,6 @@ variable {C : Type u₁} [Category.{v₁} C]
 variable {F : C ⥤ Cat}
 variable {H : Type u₂} [Category.{v₂} H]
 variable (G : Grothendieck F ⥤ H)
-
 
 noncomputable section
 

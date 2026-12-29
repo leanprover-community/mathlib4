@@ -28,7 +28,7 @@ Gaussian distributions over `EuclideanSpace ℝ ι`.
 
 ## TODO
 
-- Generalize `multivariateGaussian μ S` when `S` is a symmetric trace class operator over a
+* Generalize `multivariateGaussian μ S` when `S` is a symmetric trace class operator over a
   Hilbert space.
 
 ## Tags
@@ -37,7 +37,6 @@ multivariate Gaussian distribution
 -/
 
 @[expose] public section
-
 
 open MeasureTheory Matrix WithLp Module Complex
 open scoped RealInnerProductSpace MatrixOrder Matrix.Norms.L2Operator

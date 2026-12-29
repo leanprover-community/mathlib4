@@ -17,44 +17,39 @@ power sum, and monomial symmetric `MvPolynomial`s. We also prove some basic fact
 ## Main declarations
 
 * `MvPolynomial.IsSymmetric`
-
 * `MvPolynomial.symmetricSubalgebra`
-
 * `MvPolynomial.esymm`
-
 * `MvPolynomial.hsymm`
 
 * `MvPolynomial.psum`
-
 * `MvPolynomial.msymm`
 
 ## Notation
 
-+ `esymm σ R n` is the `n`th elementary symmetric polynomial in `MvPolynomial σ R`.
+* `esymm σ R n` is the `n`th elementary symmetric polynomial in `MvPolynomial σ R`.
 
-+ `hsymm σ R n` is the `n`th complete homogeneous symmetric polynomial in `MvPolynomial σ R`.
+* `hsymm σ R n` is the `n`th complete homogeneous symmetric polynomial in `MvPolynomial σ R`.
 
-+ `psum σ R n` is the degree-`n` power sum in `MvPolynomial σ R`, i.e. the sum of monomials
+* `psum σ R n` is the degree-`n` power sum in `MvPolynomial σ R`, i.e. the sum of monomials
   `(X i)^n` over `i ∈ σ`.
 
-+ `msymm σ R μ` is the monomial symmetric polynomial whose exponents set are the parts
+* `msymm σ R μ` is the monomial symmetric polynomial whose exponents set are the parts
   of `μ ⊢ n` in `MvPolynomial σ R`.
 
 As in other polynomial files, we typically use the notation:
 
-+ `σ τ : Type*` (indexing the variables)
+* `σ τ : Type*` (indexing the variables)
 
-+ `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
+* `R S : Type*` `[CommSemiring R]` `[CommSemiring S]` (the coefficients)
 
-+ `r : R` elements of the coefficient ring
+* `r : R` elements of the coefficient ring
 
-+ `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
+* `i : σ`, with corresponding monomial `X i`, often denoted `X_i` by mathematicians
 
-+ `φ ψ : MvPolynomial σ R`
+* `φ ψ : MvPolynomial σ R`
 -/
 
 @[expose] public section
-
 
 open Equiv (Perm)
 
@@ -90,14 +85,53 @@ lemma pow_smul_esymm {S : Type*} [Monoid S] [DistribMulAction S R] [IsScalarTowe
     rw [Function.comp_apply, (mem_powersetCard.1 hx).2]
   · simp_rw [smul_prod, esymm, powersetCard_map, map_map, Function.comp_def]
 
+theorem esymm_cons (a : R) (s : Multiset R) (k : ℕ) :
+    (a ::ₘ s).esymm (k + 1) = s.esymm (k + 1) + a * s.esymm k := by
+  simp [esymm, sum_map_mul_left]
+
+@[simp]
+theorem esymm_one (s : Multiset R) : s.esymm 1 = s.sum := by
+  simp [esymm, powersetCard_one]
+
+@[simp]
+theorem esymm_card (s : Multiset R) : s.esymm s.card = s.prod := by
+  simp [esymm]
+
 -- TODO: `Multiset.insert_eq_cons` being simp means that `esymm {x, y}` is not simp normal form
-@[simp] lemma esymm_pair_one (x y : R) :
+lemma esymm_pair_one (x y : R) :
     esymm (x ::ₘ {y}) 1 = x + y := by
   simp [esymm, powersetCard_one, add_comm]
 
 @[simp] lemma esymm_pair_two (x y : R) :
     esymm (x ::ₘ {y}) 2 = x * y := by
   simp [esymm, powersetCard_one]
+
+theorem two_mul_esymm_two_add_sum_map_sq (s : Multiset R) :
+    2 * s.esymm 2 + (s.map (· ^ 2)).sum = s.sum ^ 2 := by
+  induction s using Multiset.induction with
+  | zero => simp [esymm, powersetCard_zero_right]
+  | cons a t ih =>
+    rw [esymm_cons, esymm_one, map_cons, sum_cons, sum_cons, add_sq, ← ih]
+    grind
+
+theorem two_mul_esymm_two {R : Type*} [CommRing R] (s : Multiset R) :
+    2 * s.esymm 2 = s.sum ^ 2 - (s.map (· ^ 2)).sum :=
+  eq_sub_of_add_eq (two_mul_esymm_two_add_sum_map_sq s)
+
+private theorem esymm_map_inv_aux {R : Type*} [Field R] {s : Multiset R} (h0 : 0 ∉ s) {j k : ℕ}
+    (h : s.card = j + k) : (s.map (·⁻¹)).esymm k * s.prod = s.esymm j := by
+  induction s using Multiset.induction generalizing j k with
+  | zero => grind [map_zero, card_zero]
+  | cons a t _ =>
+    cases k
+    · grind [esymm_zero, esymm_card]
+    cases j
+    · grind [esymm_zero, card_map, esymm_card, prod_map_inv', prod_ne_zero]
+    · grind [map_cons, esymm_cons, prod_cons, card_cons]
+
+theorem esymm_map_inv {R : Type*} [Field R] {s : Multiset R} (h0 : 0 ∉ s) {k : ℕ}
+    (hk : k ≤ s.card) : (s.map (·⁻¹)).esymm (s.card - k) * s.prod = s.esymm k := by
+  grind [esymm_map_inv_aux]
 
 end Multiset
 

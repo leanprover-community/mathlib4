@@ -16,7 +16,6 @@ It also shows that rotation gives an equivalence on the category of triangles.
 
 @[expose] public section
 
-
 noncomputable section
 
 open CategoryTheory
@@ -90,7 +89,7 @@ def rotate : Triangle C ⥤ Triangle C where
     hom₃ := f.hom₁⟦1⟧'
     comm₃ := by
       dsimp
-      simp only [comp_neg, neg_comp, ← Functor.map_comp, f.comm₁] }
+      simp [← Functor.map_comp, f.comm₁] }
 
 /-- The inverse rotation of triangles gives an endofunctor on the category of triangles in `C`.
 -/

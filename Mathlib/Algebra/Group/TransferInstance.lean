@@ -18,7 +18,7 @@ then `α` has a group structure, and similarly for monoids, semigroups and so on
 ## Implementation notes
 
 When adding new definitions that transfer type-classes across an equivalence, please use
-`abbrev`. See note [reducible non-instances].
+`abbrev`. See {library_note}`reducible non-instances`.
 -/
 
 @[expose] public section

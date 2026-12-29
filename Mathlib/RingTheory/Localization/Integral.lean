@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.RingTheory.Localization.Algebra
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integral and algebraic elements of a fraction field
 
@@ -25,7 +22,6 @@ commutative ring, field of fractions
 -/
 
 @[expose] public section
-
 
 variable {R : Type*} [CommRing R] (M : Submonoid R) {S : Type*} [CommRing S]
 variable [Algebra R S]
@@ -44,7 +40,7 @@ set_option backward.isDefEq.respectTransparency.types false in
 attribute [local instance] Polynomial.algebra Polynomial.isLocalization in
 private theorem exists_integer_polynomial_multiple_and_support_subset (p : S[X]) :
     ∃ b ∈ M, ∃ (q : R[X]), q.map (algebraMap R S) = b • p ∧ q.support ⊆ p.support := by
-  obtain ⟨⟨_, b, hb, rfl⟩, h⟩ := exists_integer_multiple (Submonoid.map C M) p
+  obtain ⟨⟨-, b, hb, rfl⟩, h⟩ := exists_integer_multiple (Submonoid.map C M) p
   rw [Subtype.coe_mk, C_eq_algebraMap, algebraMap_smul] at h
   obtain ⟨q', h₁, h₂⟩ := exists_support_eq_of_mem_lifts h
   exact ⟨b, hb, q', h₁, h₂ ▸ support_smul b p⟩
@@ -324,7 +320,7 @@ lemma IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_mk'
     [IsLocalization.Away r Sₘ] {x : S} {a : Submonoid.powers r}
     (hx : IsIntegral R (IsLocalization.mk' Sₘ x a)) : ∃ n, IsIntegral R (r ^ n * x) := by
   refine IsLocalization.Away.exists_isIntegral_mul_of_isIntegral_algebraMap (Sₘ := Sₘ) hr ?_
-  obtain ⟨_, ⟨n, rfl⟩⟩ := a
+  obtain ⟨-, ⟨n, rfl⟩⟩ := a
   convert (hr.pow n).algebraMap.mul hx
   exact (mk'_spec'_mk ..).symm
 
@@ -338,7 +334,8 @@ lemma isIntegral_of_isIntegral_adjoin_of_mul_eq_one
   obtain ⟨q, hqm, hqt⟩ : φ.IsIntegralElem t := by
     obtain ⟨p, hpm, hpt⟩ := ht
     have : p.map (algebraMap _ S) ∈ lifts φ.toRingHom := (lifts_iff_coeff_lifts _).mpr
-      (by simp [← AlgHom.mem_range, φ, ← Algebra.adjoin_singleton_eq_range_aeval])
+      (by simp [← AlgHom.mem_range, -AlgHom.mem_range', φ,
+        ← Algebra.adjoin_singleton_eq_range_aeval])
     obtain ⟨q, hqp, hqd, hqm⟩ := lifts_and_degree_eq_and_monic this (hpm.map _)
     exact ⟨q, hqm, by rw [← eval_map, hqp, eval_map, hpt]⟩
   let N := q.support.sup (q.coeff · |>.natDegree)
@@ -462,12 +459,12 @@ protected lemma IsLocalization.integralClosure
     IsLocalization (Algebra.algebraMapSubmonoid (integralClosure R S) M)
       (integralClosure Rf Sf) := by
   refine ⟨⟨?_, ?_, ?_⟩⟩
-  · rintro ⟨_, f, hf, rfl⟩
+  · rintro ⟨-, f, hf, rfl⟩
     convert
       (IsLocalization.map_units (S := Rf) ⟨f, hf⟩).map (algebraMap Rf (integralClosure Rf Sf))
     simp [← IsScalarTower.algebraMap_apply]
   · rintro ⟨s, hs⟩
-    obtain ⟨⟨x, _, m₁, hm₁, rfl⟩, e⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid S M) s
+    obtain ⟨⟨x, -, m₁, hm₁, rfl⟩, e⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid S M) s
     simp only [← IsScalarTower.algebraMap_apply] at e
     obtain ⟨⟨m₂, hm₂⟩, hm₂s⟩ := IsIntegral.exists_multiple_integral_of_isLocalization M _ hs
     simp only [Submonoid.smul_def, Algebra.smul_def] at hm₂s
@@ -483,7 +480,7 @@ protected lemma IsLocalization.integralClosure
     have := congr(algebraMap _ Sf $e)
     have : algebraMap S Sf a = algebraMap S Sf b := by
       simpa only [← IsScalarTower.algebraMap_apply] using! this
-    obtain ⟨⟨_, m, hm, rfl⟩, h⟩ :=
+    obtain ⟨⟨-, m, hm, rfl⟩, h⟩ :=
       (IsLocalization.eq_iff_exists (Algebra.algebraMapSubmonoid S M) _).mp this
     refine ⟨⟨_, m, hm, rfl⟩, FaithfulSMul.algebraMap_injective (integralClosure R S) S ?_⟩
     simpa only [← IsScalarTower.algebraMap_apply]
@@ -513,7 +510,6 @@ theorem isAlgebraic_iff' [Field K] [IsDomain R] [Algebra R K] [Algebra S K]
   · intro h x
     let := MulActionWithZero.nontrivial S K
     let := FractionRing.liftAlgebra R K
-    have := FractionRing.isScalarTower_liftAlgebra R K
     rw [IsFractionRing.isAlgebraic_iff R (FractionRing R) K, isAlgebraic_iff_isIntegral]
     obtain ⟨a : S, b, ha, rfl⟩ := div_surjective S x
     obtain ⟨f, hf₁, hf₂⟩ := h b

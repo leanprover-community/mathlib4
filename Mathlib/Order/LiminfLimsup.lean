@@ -11,9 +11,6 @@ public import Mathlib.Order.Hom.CompleteLattice
 
 import Mathlib.Data.Set.Lattice.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # liminfs and limsups of functions and filters
 
@@ -281,8 +278,14 @@ theorem blimsup_false {f : Filter β} {u : β → α} : (blimsup u f fun _ => Fa
 /-- Same as `limsup_const` applied to `⊥` but without the `NeBot f` assumption -/
 @[to_dual (attr := simp)
 /-- Same as `liminf_const` applied to `⊤` but without the `NeBot f` assumption -/]
-theorem limsup_const_bot {f : Filter β} : limsup (fun _ : β => (⊥ : α)) f = (⊥ : α) := by
+theorem limsup_const_bot {f : Filter β} : limsup (fun _ : β ↦ (⊥ : α)) f = (⊥ : α) := by
   rw [limsup_eq, eq_bot_iff]
+  exact sInf_le (Eventually.of_forall fun _ => le_rfl)
+
+@[simp]
+theorem limsup_const_zero [Zero α] [IsBotZeroClass α] {f : Filter β} :
+    limsup (fun _ : β ↦ (0 : α)) f = (0 : α) := by
+  rw [limsup_eq, ← nonpos_iff_eq_zero]
   exact sInf_le (Eventually.of_forall fun _ => le_rfl)
 
 @[to_dual]
@@ -371,7 +374,7 @@ theorem limsup_eq_sInf_sSup {ι R : Type*} (F : Filter ι) [CompleteLattice R] (
     filter_upwards [I_mem_F] with i hi
     exact hI ▸ le_sSup (mem_image_of_mem _ hi)
   · refine le_sInf fun b hb => sInf_le_of_le (mem_image_of_mem _ hb) <| sSup_le ?_
-    rintro _ ⟨_, h, rfl⟩
+    rintro - ⟨_, h, rfl⟩
     exact h
 
 @[to_dual le_limsup_of_frequently_le']
@@ -730,7 +733,7 @@ lemma liminf_le_limsup_of_frequently_le {v : α → β} (h : ∃ᶠ x in f, u x 
     (h₁ : f.IsBoundedUnder (· ≥ ·) u := by isBoundedDefault)
     (h₂ : f.IsBoundedUnder (· ≤ ·) v := by isBoundedDefault) :
     liminf u f ≤ limsup v f := by
-  rcases f.eq_or_neBot with rfl | _
+  rcases f.eq_or_neBot with rfl | -
   · exact (frequently_bot h).rec
   have h₃ : f.IsCoboundedUnder (· ≥ ·) u := by
     obtain ⟨a, ha⟩ := h₂.eventually_le
@@ -916,7 +919,7 @@ theorem limsup_max [ConditionallyCompleteLinearOrder β] {f : Filter α} {u v : 
   · refine (limsup_le_iff cobddmax bddmax).2 (fun b hb ↦ ?_)
     have hu := eventually_lt_of_limsup_lt (lt_of_le_of_lt (le_max_left _ _) hb) h₃
     have hv := eventually_lt_of_limsup_lt (lt_of_le_of_lt (le_max_right _ _) hb) h₄
-    refine mem_of_superset (inter_mem hu hv) (fun _ ↦ by simp)
+    exact mem_of_superset (inter_mem hu hv) (fun _ ↦ by simp)
   · exact max_le (c := limsup (fun a ↦ max (u a) (v a)) f)
       (limsup_le_limsup (Eventually.of_forall (fun a : α ↦ le_max_left (u a) (v a))) h₁ bddmax)
       (limsup_le_limsup (Eventually.of_forall (fun a : α ↦ le_max_right (u a) (v a))) h₂ bddmax)
@@ -951,7 +954,7 @@ theorem limsup_finset_sup [ConditionallyCompleteLinearOrder β] [OrderBot β] {f
     (h₂ : ∀ i ∈ s, f.IsBoundedUnder (· ≤ ·) (F i) := by exact fun _ _ ↦ by isBoundedDefault) :
     limsup (fun a ↦ sup s (fun i ↦ F i a)) f = sup s (fun i ↦ limsup (F i) f) := by
   rcases eq_or_neBot f with (rfl | _)
-  · simp [limsup_eq, csInf_univ]
+  · simp [limsup_eq, sInf_univ]
   rcases Finset.eq_empty_or_nonempty s with (rfl | s_nemp)
   · simp only [sup_empty, limsup_const]
   rw [← Finset.sup'_eq_sup s_nemp fun i ↦ limsup (F i) f, ← limsup_finset_sup' s_nemp h₁ h₂]

@@ -16,8 +16,8 @@ import Mathlib.Algebra.Order.Group.Multiset
 
 ## Main definitions
 
-- `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
-- `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.gcd` - the greatest common denominator of a `Multiset` of elements of a `GCDMonoid`
+* `Multiset.lcm` - the least common multiple of a `Multiset` of elements of a `GCDMonoid`
 
 ## Implementation notes
 
@@ -35,7 +35,6 @@ namespace Multiset
 variable {α : Type*} [CommMonoidWithZero α] [NormalizedGCDMonoid α]
 
 /-! ### LCM -/
-
 
 section lcm
 
@@ -57,7 +56,7 @@ theorem lcm_singleton {a : α} : ({a} : Multiset α).lcm = normalize a :=
 
 @[simp]
 theorem lcm_add (s₁ s₂ : Multiset α) : (s₁ + s₂).lcm = GCDMonoid.lcm s₁.lcm s₂.lcm :=
-  Eq.trans (by simp [lcm]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [lcm]) (fold_add ..)
 
 theorem lcm_dvd {s : Multiset α} {a : α} : s.lcm ∣ a ↔ ∀ b ∈ s, b ∣ a :=
   Multiset.induction_on s (by simp)
@@ -76,8 +75,8 @@ theorem normalize_lcm (s : Multiset α) : normalize s.lcm = s.lcm :=
 @[simp]
 nonrec theorem lcm_eq_zero_iff [Nontrivial α] (s : Multiset α) : s.lcm = 0 ↔ 0 ∈ s := by
   induction s using Multiset.induction_on with
-  | empty => simp only [lcm_zero, one_ne_zero, notMem_zero]
-  | cons a s ihs => simp only [mem_cons, lcm_cons, lcm_eq_zero_iff, ihs, @eq_comm _ a]
+  | zero => simp
+  | cons a s ihs => simp [ihs, @eq_comm _ a]
 
 theorem lcm_ne_zero_iff [Nontrivial α] (s : Multiset α) : s.lcm ≠ 0 ↔ 0 ∉ s :=
   not_congr (lcm_eq_zero_iff s)
@@ -112,7 +111,6 @@ end lcm
 
 /-! ### GCD -/
 
-
 section gcd
 
 /-- Greatest common divisor of a multiset -/
@@ -133,7 +131,7 @@ theorem gcd_singleton {a : α} : ({a} : Multiset α).gcd = normalize a :=
 
 @[simp]
 theorem gcd_add (s₁ s₂ : Multiset α) : (s₁ + s₂).gcd = GCDMonoid.gcd s₁.gcd s₂.gcd :=
-  Eq.trans (by simp [gcd]) (fold_add _ _ _ _ _)
+  Eq.trans (by simp [gcd]) (fold_add ..)
 
 theorem dvd_gcd {s : Multiset α} {a : α} : a ∣ s.gcd ↔ ∀ b ∈ s, a ∣ b :=
   Multiset.induction_on s (by simp)
