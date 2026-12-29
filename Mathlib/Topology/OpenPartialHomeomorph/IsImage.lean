@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Mathlib.Topology.PartialHomeomorph.IsImage
 
 /-!
 # Partial homeomorphisms: Images of sets
@@ -246,6 +247,14 @@ theorem restr_toPartialEquiv (s : Set X) :
     (e.restr s).toPartialEquiv = e.toPartialEquiv.restr (interior s) :=
   rfl
 
+theorem toPartialHomeomorph_restr (s : Set X) :
+    (e.restr s).toPartialHomeomorph = e.toPartialHomeomorph.restr (interior s) :=
+  rfl
+
+theorem toPartialHomeomorph_restr' {s : Set X} (hs : IsOpen s) :
+    (e.restr s).toPartialHomeomorph = e.toPartialHomeomorph.restr s := by
+  rw [toPartialHomeomorph_restr, hs.interior_eq]
+
 theorem restr_source' (s : Set X) (hs : IsOpen s) : (e.restr s).source = e.source ∩ s := by
   grind
 
@@ -291,6 +300,10 @@ def ofSet (s : Set X) (hs : IsOpen s) : OpenPartialHomeomorph X X where
 theorem ofSet_toPartialEquiv : (ofSet s hs).toPartialEquiv = PartialEquiv.ofSet s :=
   rfl
 
+theorem toPartialHomeomorph_ofSet :
+    (ofSet s hs).toPartialHomeomorph = PartialHomeomorph.ofSet s :=
+  rfl
+
 @[simp, mfld_simps]
 theorem ofSet_symm : (ofSet s hs).symm = ofSet s hs :=
   rfl
@@ -319,6 +332,10 @@ instance eqOnSourceSetoid : Setoid (OpenPartialHomeomorph X Y) :=
     (fun x ↦ (toPartialHomeomorph x).toPartialEquiv) with r := EqOnSource }
 
 theorem eqOnSource_refl : e ≈ e := Setoid.refl _
+
+theorem EqOnSource.toPartialHomeomorph {e e' : OpenPartialHomeomorph X Y} (h : e ≈ e') :
+    e.toPartialHomeomorph ≈ e'.toPartialHomeomorph :=
+  h
 
 /-- If two open partial homeomorphisms are equivalent, so are their inverses. -/
 theorem EqOnSource.symm' {e e' : OpenPartialHomeomorph X Y} (h : e ≈ e') : e.symm ≈ e'.symm :=

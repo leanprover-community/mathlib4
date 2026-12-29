@@ -108,13 +108,13 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : M → F}
 -- TODO: add pre-composition version also
 theorem MDifferentiableWithinAt.differentiableWithinAt_comp_extChartAt_symm (hf : MDiffAt[s] f x) :
     letI φ := extChartAt I x
-    DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ range I) (φ x) := by
-  simpa [extChartAt_self_eq] using (mdifferentiableWithinAt_iff.1 hf).2
+    DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ φ.target) (φ x) := by
+  simpa [extChartAt_self_eq] using hf.2
 
 -- TODO: the `IsManifold I 1 M` assumption can probably be removed
 theorem DifferentiableWithinAt.mdifferentiableWithinAt_of_comp_extChartAt_symm [IsManifold I 1 M]
     (hf : letI φ := extChartAt I x
-      DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ range I) (φ x)) :
+      DifferentiableWithinAt 𝕜 (f ∘ φ.symm) (φ.symm ⁻¹' s ∩ φ.target) (φ x)) :
     MDiffAt[s] f x := by
   refine (mdifferentiableWithinAt_iff_source_of_mem_source (mem_chart_source H x)).2 ?_
   simpa [extChartAt_self_eq] using hf.mdifferentiableWithinAt
@@ -491,7 +491,7 @@ this is done, typically `mfderiv% (f • g) x` will only turn up paired with thi
 expression `(fromTangentSpace _) ∘L mfderiv% (f • g) x`), and the more convenient lemma
 `fromTangentSpace_mfderiv_smul` (see below) can be used instead.
 -/
-private lemma mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x) :
+private lemma mfderiv_smul [VectChartedSpace I M] (hf : MDiffAt f x) (hg : MDiffAt g x) :
     mfderiv% (f • g) x
     = f x • (fromTangentSpace _).symm.toContinuousLinearMap ∘L
       ((fromTangentSpace (g x)).toContinuousLinearMap ∘L mfderiv% g x)
@@ -514,7 +514,8 @@ This lemma phrases the formula using the equiv `NormedSpace.fromTangentSpace`, w
 canonical identification. (It would also be possible to phrase the formula without this equiv,
 instead using casting and definitional abuse.)
 -/
-private lemma fromTangentSpace_mfderiv_smul (hf : MDiffAt f x) (hg : MDiffAt g x) :
+private lemma fromTangentSpace_mfderiv_smul [VectChartedSpace I M]
+    (hf : MDiffAt f x) (hg : MDiffAt g x) :
     (fromTangentSpace ((f • g) x)).toContinuousLinearMap ∘L mfderiv% (f • g) x
     = f x • (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% g x
     + toSpanSingleton 𝕜 (g x) ∘L (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% f x := by
@@ -534,7 +535,8 @@ different tangent spaces (at `(f • g) x` and `g x`) appear in the equation.
 This is a defeq variant of the main lemma `fromTangentSpace_mfderiv_smul`, in which we work in the
 tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`.
 -/
-private lemma fromTangentSpace_mfderiv_smul' (hf : MDiffAt f x) (hg : MDiffAt g x) :
+private lemma fromTangentSpace_mfderiv_smul' [VectChartedSpace I M]
+    (hf : MDiffAt f x) (hg : MDiffAt g x) :
     (fromTangentSpace (f x • g x)).toContinuousLinearMap ∘L mfderiv% (f • g) x
     = f x • (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% g x
     + toSpanSingleton 𝕜 (g x) ∘L (fromTangentSpace _).toContinuousLinearMap ∘L mfderiv% f x :=
@@ -551,7 +553,8 @@ typecheck we need a phrasing involving the canonical identification `NormedSpace
 between the vector space `V` and the tangent space to this vector space at any point. This is
 because two different tangent spaces (at `(f • g) x` and `g x`) appear in the equation.
 -/
-private lemma fromTangentSpace_mfderiv_smul_apply (hf : MDiffAt f x) (hg : MDiffAt g x)
+private lemma fromTangentSpace_mfderiv_smul_apply [VectChartedSpace I M]
+    (hf : MDiffAt f x) (hg : MDiffAt g x)
     (v : TangentSpace% x) :
     fromTangentSpace _ (mfderiv% (f • g) x v)
     = f x • fromTangentSpace _ (mfderiv% g x v) + fromTangentSpace _ (mfderiv% f x v) • g x := by
@@ -571,7 +574,8 @@ because two different tangent spaces (at `(f • g) x` and `g x`) appear in the 
 This is a defeq variant of the main lemma `fromTangentSpace_mfderiv_smul_apply`, in which we work in
 the tangent space at `f x • g x` (the simp-normal form) rather than at `(f • g) x`.
 -/
-private lemma fromTangentSpace_mfderiv_smul_apply' (hf : MDiffAt f x) (hg : MDiffAt g x)
+private lemma fromTangentSpace_mfderiv_smul_apply' [VectChartedSpace I M]
+    (hf : MDiffAt f x) (hg : MDiffAt g x)
     (v : TangentSpace% x) :
     fromTangentSpace (f x • g x) (mfderiv% (f • g) x v)
     = f x • fromTangentSpace _ (mfderiv% g x v) + fromTangentSpace _ (mfderiv% f x v) • g x :=
@@ -686,7 +690,8 @@ lemma mvfderivWithin_add {g g' : M → F} {x : M}
   rfl
 
 @[simp, to_fun mvfderiv_fun_add]
-lemma mvfderiv_add {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g' x) :
+lemma mvfderiv_add [VectChartedSpace I M]
+    {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g' x) :
     d% (g + g') x = d% g x + d% g' x := by
   simp [mvfderiv, mfderiv_add hg hg']
   rfl
@@ -699,7 +704,8 @@ lemma mvfderivWithin_sub {g g' : M → F} {x : M}
   rfl
 
 @[simp, to_fun mvfderiv_fun_sub]
-lemma mvfderiv_sub {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g' x) :
+lemma mvfderiv_sub [VectChartedSpace I M]
+    {g g' : M → F} {x : M} (hg : MDiffAt g x) (hg' : MDiffAt g' x) :
     d% (g - g') x = d% g x - d% g' x := by
   simp [mvfderiv, mfderiv_sub hg hg']
   rfl
@@ -711,7 +717,7 @@ lemma mvfderivWithin_neg {g : M → F} {x : M} (hs : UniqueMDiffAt[s] x) :
   rfl
 
 @[simp, to_fun mvfderiv_fun_neg]
-lemma mvfderiv_neg {g : M → F} {x : M} :
+lemma mvfderiv_neg [VectChartedSpace I M] {g : M → F} {x : M} :
     d% (-g) x = -d% g x := by
   simp [mvfderiv, mfderiv_neg]
   rfl
@@ -727,7 +733,8 @@ lemma mvfderivWithin_smul {a : M → 𝕜} (ha : MDiffAt[s] a x) {g : M → F} (
   rfl
 
 @[simp, to_fun mvfderiv_fun_smul]
-lemma mvfderiv_smul {x : M} {a : M → 𝕜} (ha : MDiffAt a x) {g : M → F} (hg : MDiffAt g x) :
+lemma mvfderiv_smul [VectChartedSpace I M]
+    {x : M} {a : M → 𝕜} (ha : MDiffAt a x) {g : M → F} (hg : MDiffAt g x) :
     d% (a • g) x = a x • d% g x + (d% a x).smulRight (g x) := by
   ext v
   simp [mvfderiv, -Pi.smul_apply', fromTangentSpace_mfderiv_smul_apply ha hg]
@@ -741,7 +748,8 @@ lemma mvfderivWithin_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt[s] f x) (hg : 
   simp [mul_comm]
 
 @[simp, to_fun mvfderiv_fun_mul]
-lemma mvfderiv_mul {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g x) :
+lemma mvfderiv_mul [VectChartedSpace I M]
+    {f g : M → 𝕜} {x : M} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     d% (f * g) x = f x • d% g x + (g x) • (d% f x) := by
   ext v
   simp only [mvfderiv, ← smul_eq_mul, mfderiv_smul hf hg]
@@ -761,7 +769,7 @@ lemma mvfderivWithin_const_smul (c : 𝕜) {f : M → F} (hs : UniqueMDiffAt[s] 
       mvfderivWithin_zero_of_not_mdifferentiableWithinAt hf]
 
 @[simp, to_fun mvfderiv_fun_const_smul]
-lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
+lemma mvfderiv_const_smul [VectChartedSpace I M] (c : 𝕜) {f : M → F} :
     d% (c • f) x = c • d% f x := by
   rw [← mvfderivWithin_univ, ← mvfderivWithin_univ,
     mvfderivWithin_const_smul _ (uniqueMDiffWithinAt_univ _)]
@@ -770,11 +778,12 @@ lemma mvfderiv_const_smul (c : 𝕜) {f : M → F} :
 -- the right hand side should be of the form `fderiv ∘SL TangentSpaceCastModel`.
 protected theorem MDifferentiableWithinAt.mvfderivWithin {f : M → E'} (h : MDiffAt[s] f x) :
     d[s] f x = fderivWithin 𝕜 (writtenInExtChartAt I 𝓘(𝕜, E') x f)
-      ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) := by
   exact h.mfderivWithin
 
 protected theorem MDifferentiableAt.mvfderiv {f : M → E'} (h : MDiffAt f x) :
-    d% f x = fderivWithin 𝕜 (writtenInExtChartAt I 𝓘(𝕜, E') x f) (range I) (extChartAt I x x) := by
+    d% f x = fderivWithin 𝕜 (writtenInExtChartAt I 𝓘(𝕜, E') x f)
+      (extChartAt I x).target (extChartAt I x x) := by
   exact h.mfderiv
 
 section
@@ -849,20 +858,21 @@ theorem mvfderiv_comp_mfderivWithin_of_eq
     d[s] (g ∘ f) x = (d% g y).comp (mfderiv[s] f x) :=
   mfderiv_comp_mfderivWithin_of_eq hg hf hxs hy
 
-theorem mvfderiv_comp (x : M') (hg : MDiffAt g (f x)) (hf : MDiffAt f x) :
+theorem mvfderiv_comp [VectChartedSpace I' M'] (x : M') (hg : MDiffAt g (f x)) (hf : MDiffAt f x) :
     d% (g ∘ f) x = (d% g (f x)).comp (mfderiv% f x) :=
   mfderiv_comp x hg hf
 
-theorem mvfderiv_comp_of_eq {y : M} (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) :
+theorem mvfderiv_comp_of_eq [VectChartedSpace I' M']
+    {y : M} (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) :
     d% (g ∘ f) x = (d% g (f x)).comp (mfderiv% f x) :=
   mfderiv_comp_of_eq hg hf hy
 
-theorem mvfderiv_comp_apply
+theorem mvfderiv_comp_apply [VectChartedSpace I' M']
     (x : M') (hg : MDiffAt g (f x)) (hf : MDiffAt f x) (v : TangentSpace% x) :
     d% (g ∘ f) x v = (d% g (f x)) ((mfderiv% f x) v) :=
   mfderiv_comp_apply x hg hf v
 
-theorem mvfderiv_comp_apply_of_eq
+theorem mvfderiv_comp_apply_of_eq [VectChartedSpace I' M']
     (x : M') (hg : MDiffAt g y) (hf : MDiffAt f x) (hy : f x = y) (v : TangentSpace% x) :
     d% (g ∘ f) x v = (d% g y) ((mfderiv% f x) v) :=
   mfderiv_comp_apply_of_eq x hg hf hy v

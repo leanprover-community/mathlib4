@@ -412,6 +412,7 @@ set_option backward.isDefEq.respectTransparency false in
 /-- If `f` is a `C^n` local diffeomorphism at `x`, for `n ≠ 0`, the differential `df_x`
 is a linear equivalence. -/
 @[expose] def IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
+    [VectChartedSpace I M] [VectChartedSpace J N]
     (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
     TangentSpace I x ≃L[𝕜] TangentSpace J (f x) where
   toFun := mfderiv% f x
@@ -437,41 +438,45 @@ is a linear equivalence. -/
   map_smul' := by intros; simp
 
 @[simp, mfld_simps]
-lemma IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe
-    (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
+lemma IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe [VectChartedSpace I M]
+    [VectChartedSpace J N] (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
     hf.mfderivToContinuousLinearEquiv hn = mfderiv% f x := rfl
 
-lemma IsLocalDiffeomorphAt.isInvertible_mfderiv (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
+lemma IsLocalDiffeomorphAt.isInvertible_mfderiv [VectChartedSpace I M] [VectChartedSpace J N]
+    (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) :
     (mfderiv I J f x).IsInvertible :=
   ⟨hf.mfderivToContinuousLinearEquiv hn, by simp⟩
 
 /-- Each differential of a `C^n` diffeomorphism of Banach manifolds (`n ≠ 0`)
 is a linear equivalence. -/
-def Diffeomorph.mfderivToContinuousLinearEquiv
+def Diffeomorph.mfderivToContinuousLinearEquiv [VectChartedSpace I M] [VectChartedSpace J N]
     (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M) :
     TangentSpace I x ≃L[𝕜] TangentSpace J (Φ x) :=
   (Φ.isLocalDiffeomorph x).mfderivToContinuousLinearEquiv hn
 
-lemma Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
+lemma Diffeomorph.mfderivToContinuousLinearEquiv_coe [VectChartedSpace I M] [VectChartedSpace J N]
+    (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
     Φ.mfderivToContinuousLinearEquiv hn x = mfderiv% Φ x := by rfl
 
-lemma Diffeomorph.isInvertible_mfderiv (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
+lemma Diffeomorph.isInvertible_mfderiv [VectChartedSpace I M] [VectChartedSpace J N]
+    (Φ : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) :
     (mfderiv I J Φ x).IsInvertible :=
   (Φ.isLocalDiffeomorph x).isInvertible_mfderiv hn
 
 /-- If `f` is a `C^n` local diffeomorphism of Banach manifolds (`n ≠ 0`),
 each differential is a linear equivalence. -/
-def IsLocalDiffeomorph.mfderivToContinuousLinearEquiv
+def IsLocalDiffeomorph.mfderivToContinuousLinearEquiv [VectChartedSpace I M] [VectChartedSpace J N]
     (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x : M) :
     TangentSpace I x ≃L[𝕜] TangentSpace J (f x) :=
   (hf x).mfderivToContinuousLinearEquiv hn
 
-lemma IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe
-    (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x : M) :
+lemma IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe [VectChartedSpace I M]
+    [VectChartedSpace J N] (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x : M) :
     hf.mfderivToContinuousLinearEquiv hn x = mfderiv% f x :=
   (hf x).mfderivToContinuousLinearEquiv_coe hn
 
-lemma IsLocalDiffeomorph.isInvertible_mfderiv (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x) :
+lemma IsLocalDiffeomorph.isInvertible_mfderiv [VectChartedSpace I M] [VectChartedSpace J N]
+    (hf : IsLocalDiffeomorph I J n f) (hn : n ≠ 0) (x) :
     (mfderiv I J f x).IsInvertible :=
   (hf x).isInvertible_mfderiv hn
 
