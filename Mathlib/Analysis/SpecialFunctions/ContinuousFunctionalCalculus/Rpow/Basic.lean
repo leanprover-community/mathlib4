@@ -297,6 +297,12 @@ lemma sqrt_eq_real_sqrt (a : A) (ha : 0 ≤ a := by cfc_tac) :
       ← sqrt_eq_iff _ (hb := cfcₙ_nonneg (fun x _ ↦ Real.sqrt_nonneg x))] at this
   exact cfcₙ_congr fun x hx ↦ Real.mul_self_sqrt <| quasispectrum_nonneg_of_nonneg a ha x hx
 
+@[simp] lemma sqrt_star (a : A) : CFC.sqrt (star a) = CFC.sqrt a := by
+  by_cases ha : 0 ≤ a
+  · refine sqrt_unique ?_ (by simp)
+    rw [← (sqrt_nonneg a).star_eq, ← star_mul, sqrt_mul_sqrt_self ..]
+  rw [sqrt_of_not_nonneg ha, sqrt_of_not_nonneg (by simpa)]
+
 section prod
 
 variable {B : Type*} [PartialOrder B] [NonUnitalRing B] [TopologicalSpace B] [StarRing B]
