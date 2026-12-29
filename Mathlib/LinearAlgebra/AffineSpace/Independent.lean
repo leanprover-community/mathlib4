@@ -288,6 +288,15 @@ theorem LinearIndependent.affineIndependent
   exact linearIndependent_iff'.mp hv s w hwv i hi
 
 variable {k} in
+/-- The affine span of a linearly independent family of vectors does not contain `0`. -/
+theorem LinearIndependent.zero_notMem_affineSpan [Nontrivial k] {v : ι → V}
+    (hv : LinearIndependent k v) : 0 ∉ affineSpan k (Set.range v) := by
+  intro h
+  obtain ⟨s, w, hw, h⟩ := eq_affineCombination_of_mem_affineSpan h
+  rw [s.affineCombination_eq_linear_combination _ _ hw] at h
+  simp [Finset.sum_congr rfl (linearIndependent_iff'.mp hv s w h.symm)] at hw
+
+variable {k} in
 /-- A linearly independent family of vectors, restricted to `s`, is also affinely independent. -/
 theorem LinearIndepOn.affineIndepOn {v : ι → V} {s : Set ι} (hv : LinearIndepOn k v s) :
     AffineIndepOn k v s :=
@@ -896,17 +905,11 @@ variable [AffineSpace V P] {ι : Type*}
 affine span does not contain `0`. -/
 theorem linearIndependent_iff_affineIndependent_and_zero_notMem_affineSpan {v : ι → V} :
     LinearIndependent k v ↔ AffineIndependent k v ∧ 0 ∉ affineSpan k (Set.range v) := by
-  refine ⟨fun h ↦ ⟨h.affineIndependent, fun h0 ↦ ?_⟩, fun ⟨h, h0⟩ ↦ ?_⟩
-  · obtain ⟨s, w, hw, h0⟩ := eq_affineCombination_of_mem_affineSpan h0
-    rw [s.affineCombination_eq_linear_combination _ _ hw] at h0
-    simp [Finset.sum_congr rfl (linearIndependent_iff'.mp h s w h0.symm)] at hw
-  · refine linearIndependent_iff'.mpr fun s w hw ↦ ?_
-    by_cases hs : ∑ i ∈ s, w i = 0
-    · exact h.eq_zero_of_sum_eq_zero hs hw
-    · have hs1 : ∑ i ∈ s, ((∑ i ∈ s, w i)⁻¹ • w) i = 1 := by simp [← Finset.mul_sum, hs]
-      have hmem := affineCombination_mem_affineSpan hs1 v
-      rw [s.affineCombination_eq_linear_combination _ _ hs1] at hmem
-      exact absurd (by simpa [mul_smul, ← Finset.smul_sum, hw] using hmem) h0
+  refine ⟨fun h ↦ ⟨h.affineIndependent, h.zero_notMem_affineSpan⟩, fun ⟨h, h0⟩ ↦ ?_⟩
+  refine linearIndependent_iff_notMem_span.mpr fun i hi ↦ h.notMem_affineSpan_sdiff i .univ ?_
+  rw [← affineSpan_insert_inf_of_notMem
+    ((Set.image_subset_range v _).trans (subset_affineSpan k _)) h0, affineSpan_insert_zero]
+  exact ⟨hi, mem_affineSpan k (Set.mem_range_self i)⟩
 
 /-- An affinely independent set of points can be extended to such a
 set that spans the whole space. -/

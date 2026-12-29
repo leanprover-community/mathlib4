@@ -1101,23 +1101,29 @@ theorem exists_eq_smul_of_parallel {p₁ p₂ p₃ p₄ p₅ p₆ : P} (h₂ : p
       vsub_left_mem_direction_iff_mem (right_mem_affineSpan_pair _ _ _)] at h₂₁
     exact h₂ h₂₁
 
+/-- **Exchange property** of the affine span: if `q` lies in the affine span of `insert p s` but not
+in that of `s`, then `p` lies in the affine span of `insert q s`.
+
+This is the affine version of `mem_span_insert_exchange`. -/
+theorem mem_affineSpan_insert_exchange {s : Set P} {p q : P}
+    (hq : q ∈ affineSpan k (insert p s)) (hqs : q ∉ affineSpan k s) :
+    p ∈ affineSpan k (insert q s) := by
+  rcases s.eq_empty_or_nonempty with rfl | ⟨b, hb⟩
+  · simp_all
+  have hs := affineSpan_mono k (subset_insert q s)
+  have hq' : q ∈ affineSpan k (insert q s) := mem_affineSpan k (by simp)
+  rw [← affineSpan_insert_affineSpan, mem_affineSpan_insert_iff (mem_affineSpan k hb)] at hq
+  obtain ⟨r, y, hy, rfl⟩ := hq
+  have hr : r ≠ 0 := by rintro rfl; simp_all
+  simpa [hr] using smul_vsub_vadd_mem _ r⁻¹ hq' (hs hy) (hs (mem_affineSpan k hb))
+
 /-- If an affine subspace `A` contains `s` but not `p`, then intersecting the affine span of
 `insert p s` with `A` gives the affine span of `s`. -/
 theorem affineSpan_insert_inf_of_notMem {s : Set P} {A : AffineSubspace k P} {p : P}
     (hs : s ⊆ A) (hp : p ∉ A) : affineSpan k (insert p s) ⊓ A = affineSpan k s := by
-  have hsA : affineSpan k s ≤ A := affineSpan_le.mpr hs
-  refine le_antisymm ?_ (le_inf (affineSpan_mono k (subset_insert p s)) hsA)
-  rintro x ⟨hx, hxA⟩
-  rcases s.eq_empty_or_nonempty with rfl | ⟨b, hb⟩
-  · simp only [insert_empty_eq, SetLike.mem_coe, mem_affineSpan_singleton] at hx
-    exact absurd (hx ▸ hxA) hp
-  have hb' := mem_affineSpan k hb
-  rw [SetLike.mem_coe, ← affineSpan_insert_affineSpan, mem_affineSpan_insert_iff hb'] at hx
-  obtain ⟨r, y, hy, rfl⟩ := hx
-  by_cases hr : r = 0
-  · simpa [hr] using hy
-  · have hpb : r • (p -ᵥ b) ∈ A.direction := by simpa using vsub_mem_direction hxA (hsA hy)
-    rw [Submodule.smul_mem_iff _ hr, vsub_right_mem_direction_iff_mem (hsA hb')] at hpb
-    exact absurd hpb hp
+  refine le_antisymm (fun x ⟨hx, hxA⟩ ↦ ?_)
+    (le_inf (affineSpan_mono k (subset_insert p s)) (affineSpan_le.mpr hs))
+  by_contra h
+  exact hp (affineSpan_le.mpr (insert_subset hxA hs) (mem_affineSpan_insert_exchange hx h))
 
 end DivisionRing
