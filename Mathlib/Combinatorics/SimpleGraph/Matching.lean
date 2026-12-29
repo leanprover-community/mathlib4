@@ -250,11 +250,7 @@ theorem IsMatching.even_card [Fintype M.verts] (h : M.IsMatching) : Even M.verts
   simp [h, Finset.card_univ]
 
 theorem IsMatching.even_ncard (h : M.IsMatching) : Even M.verts.ncard := by
-  obtain hfin | hinf := M.verts.finite_or_infinite
-  · let := hfin.fintype
-    rw [Set.ncard_eq_toFinset_card']
-    exact h.even_card
-  simp [hinf.ncard]
+  simp [h.ncard_verts]
 
 theorem isPerfectMatching_iff : M.IsPerfectMatching ↔ ∀ v, ∃! w, M.Adj v w := by
   refine ⟨?_, fun hm => ⟨fun v _ => hm v, fun v => ?_⟩⟩
