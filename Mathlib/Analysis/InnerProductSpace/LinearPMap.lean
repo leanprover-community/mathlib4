@@ -388,18 +388,16 @@ we have that `⟪T x, y⟫ = ⟪x, T y⟫`. -/
 def IsSymmetric : Prop :=
   T.IsFormalAdjoint T
 
-variable (hT : Dense (T.domain : Set E))
-
 variable [CompleteSpace E]
 
-include hT in
 /-- A densely defined symmetric operator `T` satisfies `T ≤ T†`. -/
-theorem IsSymmetric.le_adjoint (h : T.IsSymmetric) : T ≤ T† :=
+theorem IsSymmetric.le_adjoint (hT : Dense (T.domain : Set E)) (h : T.IsSymmetric) :
+    T ≤ T† :=
   IsFormalAdjoint.le_adjoint hT h
 
-include hT in
 /-- A densely defined operator `T` is symmetric if and only if `T ≤ T†`. -/
-theorem isSymmetric_iff_le_adjoint : T.IsSymmetric ↔ T ≤ T† := by
+theorem isSymmetric_iff_le_adjoint (hT : Dense (T.domain : Set E)) :
+    T.IsSymmetric ↔ T ≤ T† := by
   refine ⟨IsSymmetric.le_adjoint hT, ?_⟩
   rintro ⟨hdom, hagree⟩ x y
   rw [hagree (x := x) (y := ⟨(x : E), hdom x.property⟩) rfl]
@@ -409,7 +407,7 @@ theorem isSymmetric_iff_le_adjoint : T.IsSymmetric ↔ T ≤ T† := by
 theorem _root_.IsSelfAdjoint.isSymmetric_linearPMap {A : E →ₗ.[𝕜] E} (hA : IsSelfAdjoint A) :
     A.IsSymmetric :=
   (isSymmetric_iff_le_adjoint (IsSelfAdjoint.dense_domain hA)).mpr
-      (le_of_eq (isSelfAdjoint_def.mp hA).symm)
+    (le_of_eq (isSelfAdjoint_def.mp hA).symm)
 
 end Symmetric
 
