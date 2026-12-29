@@ -236,8 +236,11 @@ instance instCompleteLattice : CompleteLattice (BooleanSubalgebra α) where
   __ := completeLatticeOfInf (BooleanSubalgebra α)
       fun _s ↦ IsGLB.of_image SetLike.coe_subset_coe isGLB_biInf
 
-instance [IsEmpty α] : Subsingleton (BooleanSubalgebra α) := SetLike.coe_injective.subsingleton
-instance [IsEmpty α] : Unique (BooleanSubalgebra α) := uniqueOfSubsingleton ⊤
+instance [Subsingleton α] : Subsingleton (BooleanSubalgebra α) where
+  allEq L M := SetLike.coe_injective <| Set.ext fun a ↦ by
+    simp [show a = ⊥ from Subsingleton.elim _ _, L.bot_mem, M.bot_mem]
+
+instance [Subsingleton α] : Unique (BooleanSubalgebra α) := uniqueOfSubsingleton ⊤
 
 /-- The preimage of a Boolean subalgebra along a bounded lattice homomorphism. -/
 def comap (f : BoundedLatticeHom α β) (L : BooleanSubalgebra β) : BooleanSubalgebra α where

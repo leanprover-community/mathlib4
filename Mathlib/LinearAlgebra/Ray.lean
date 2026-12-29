@@ -89,11 +89,6 @@ theorem of_subsingleton [Subsingleton M] (x y : M) : SameRay R x y := by
   rw [Subsingleton.elim x 0]
   exact zero_left _
 
-@[nontriviality]
-theorem of_subsingleton' [Subsingleton R] (x y : M) : SameRay R x y :=
-  haveI := Module.subsingleton R M
-  of_subsingleton x y
-
 /-- `SameRay` is reflexive. -/
 @[refl]
 theorem refl (x : M) : SameRay R x x :=
