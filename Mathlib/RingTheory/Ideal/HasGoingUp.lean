@@ -108,8 +108,8 @@ lemma iff_specializingMap_primeSpectrumComap :
     refine ⟨Q.asIdeal, (PrimeSpectrum.le_iff_specializes _ _).mpr hs, Q.isPrime, ⟨?_⟩⟩
     simpa [PrimeSpectrum.ext_iff] using heq.symm
 
-/-- Given an `R`-algebra `S` with the going up property, if the induced map `Spec B → Spec A`
-is surjective, then `ringKrullDim A ≤ ringKrullDim B`. -/
+/-- Given an `R`-algebra `S` with the going up property, if the induced map `Spec S → Spec R`
+is surjective, then `ringKrullDim R ≤ ringKrullDim S`. -/
 theorem ringKrullDim_le_of_comap_surjective [Algebra.HasGoingUp R S]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S))) :
     ringKrullDim R ≤ ringKrullDim S := by
