@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Preservation of pullback/pushout squares
 

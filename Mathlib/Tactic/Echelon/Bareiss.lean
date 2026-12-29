@@ -17,11 +17,11 @@ and the certificate construction `certifyDecomposition` in `Mathlib.Tactic.Echel
 
 ## Main definitions
 
-- `mkBareissDecomposition`: selects a model, runs the elimination algorithm
+* `mkBareissDecomposition`: selects a model, runs the elimination algorithm
   and builds the certificate.
-- `BareissResult`: the elaborated certificate together with the model and the raw decomposition
+* `BareissResult`: the elaborated certificate together with the model and the raw decomposition
   data.
-- `modelFor`: selects the computation model for a given ring.
+* `modelFor`: selects the computation model for a given ring.
 -/
 
 public meta section

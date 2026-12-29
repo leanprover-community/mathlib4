@@ -87,7 +87,7 @@ theorem swap (hs : IsAntichain r s) : IsAntichain (swap r) s :=
 
 theorem image (hs : IsAntichain r s) (f : α → β) (h : ∀ ⦃a b⦄, r' (f a) (f b) → r a b) :
     IsAntichain r' (f '' s) := by
-  rintro _ ⟨b, hb, rfl⟩ _ ⟨c, hc, rfl⟩ hbc hr
+  rintro - ⟨b, hb, rfl⟩ - ⟨c, hc, rfl⟩ hbc hr
   exact hs hb hc (ne_of_apply_ne _ hbc) (h hr)
 
 theorem preimage (hs : IsAntichain r s) {f : β → α} (hf : Injective f)
@@ -265,7 +265,7 @@ theorem IsAntichain.maximal_mem_iff (hs : IsAntichain (· ≤ ·) s) : Maximal (
   hs.to_dual.minimal_mem_iff
 
 /-- If `t` is an antichain shadowing and including the set of maximal elements of `s`,
-then `t` *is* the set of maximal elements of `s`. -/
+then `t` _is_ the set of maximal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Maximal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, b ≤ a ∧ Maximal (· ∈ s) b) :
     {x | Maximal (· ∈ s) x} = t := by
@@ -277,7 +277,7 @@ theorem IsAntichain.eq_setOfPred_maximal (ht : IsAntichain (· ≤ ·) t)
 alias IsAntichain.eq_setOf_maximal := IsAntichain.eq_setOfPred_maximal
 
 /-- If `t` is an antichain shadowed by and including the set of minimal elements of `s`,
-then `t` *is* the set of minimal elements of `s`. -/
+then `t` _is_ the set of minimal elements of `s`. -/
 theorem IsAntichain.eq_setOfPred_minimal (ht : IsAntichain (· ≤ ·) t)
     (h : ∀ x, Minimal (· ∈ s) x → x ∈ t) (hs : ∀ a ∈ t, ∃ b, a ≤ b ∧ Minimal (· ∈ s) b) :
     {x | Minimal (· ∈ s) x} = t :=
@@ -353,7 +353,7 @@ theorem swap [Std.Symm r] (hs : IsStrongAntichain r s) : IsStrongAntichain (swap
 
 theorem image (hs : IsStrongAntichain r s) {f : α → β} (hf : Surjective f)
     (h : ∀ a b, r' (f a) (f b) → r a b) : IsStrongAntichain r' (f '' s) := by
-  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab c
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hab c
   obtain ⟨c, rfl⟩ := hf c
   exact (hs ha hb (ne_of_apply_ne _ hab) _).imp (mt <| h _ _) (mt <| h _ _)
 

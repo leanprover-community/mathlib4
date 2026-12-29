@@ -11,9 +11,6 @@ public import Mathlib.Order.Prod.Lex.Basic
 meta import Mathlib.Order.Interval.Basic  -- shake: keep (for `#eval` testing)
 meta import Mathlib.Order.Lex  -- shake: keep (for `#eval` testing)
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The lexicographic order on intervals
 
@@ -39,11 +36,11 @@ instance : LT (Lex (NonemptyInterval α)) where
 
 theorem toLex_le_toLex {x y : NonemptyInterval α} :
     toLex x ≤ toLex y ↔ y.fst < x.fst ∨ x.fst = y.fst ∧ x.snd ≤ y.snd :=
-  Prod.lex_def
+  Prod.lex_iff
 
 theorem toLex_lt_toLex {x y : NonemptyInterval α} :
     toLex x < toLex y ↔ y.fst < x.fst ∨ x.fst = y.fst ∧ x.snd < y.snd :=
-  Prod.lex_def
+  Prod.lex_iff
 
 instance [DecidableEq α] [DecidableLT α] [DecidableLE α] : DecidableLE (Lex (NonemptyInterval α)) :=
   fun _ _ => decidable_of_iff' _ toLex_le_toLex

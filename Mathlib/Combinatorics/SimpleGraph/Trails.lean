@@ -54,7 +54,7 @@ theorem IsTrail.even_countP_edges_iff (ht : p.IsTrail) (x : V) :
   | nil => simp
   | cons huv p ih => grind [isTrail_cons, edges_cons, G.irrefl]
 
-/-- An *Eulerian trail* (also known as an "Eulerian path") is a walk
+/-- An _Eulerian trail_ (also known as an "Eulerian path") is a walk
 `p` that visits every edge exactly once.  The lemma `IsEulerian.isTrail` shows
 that these are trails.
 

@@ -15,7 +15,7 @@ import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 
 ## Main results
 
-- `RingHom.surjective_iff_epi_and_finite`: surjective <=> epi + finite
+* `RingHom.surjective_iff_epi_and_finite`: surjective <=> epi + finite
 -/
 
 public section

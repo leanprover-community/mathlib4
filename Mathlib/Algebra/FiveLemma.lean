@@ -16,9 +16,9 @@ and ease of application in the unbundled setting, we reprove them here.
 
 ## Main results
 
-- `LinearMap.surjective_of_surjective_of_surjective_of_injective`: a four lemma
-- `LinearMap.injective_of_surjective_of_injective_of_injective`: another four lemma
-- `LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`: the five lemma
+* `LinearMap.surjective_of_surjective_of_surjective_of_injective`: a four lemma
+* `LinearMap.injective_of_surjective_of_injective_of_injective`: another four lemma
+* `LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective`: the five lemma
 
 ## Explanation of the variables
 

@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2025 Markus Himmel. All rights reserved.
+Copyright (c) 2025 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -460,7 +460,7 @@ lemma zero_hom (G H : Grp C) : (0 : G ⟶ H).hom = 0 := rfl
 @[to_additive]
 noncomputable instance : HasZeroMorphisms (Grp C) where
 
-/-! ### `Grp C` is cartesian-monoidal -/
+/-! ## `Grp C` is cartesian-monoidal -/
 
 variable [BraidedCategory C] {G H H₁ H₂ : Grp C}
 

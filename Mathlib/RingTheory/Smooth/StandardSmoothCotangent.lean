@@ -15,11 +15,11 @@ public import Mathlib.RingTheory.Smooth.StandardSmooth
 Let `P` be a submersive presentation of `S` as an `R`-algebra and
 denote by `I` the kernel `R[X] → S`. We show
 
-- `SubmersivePresentation.free_cotangent`: `I ⧸ I ^ 2` is `S`-free on the classes of `P.relation i`.
-- `SubmersivePresentation.subsingleton_h1Cotangent`: `H¹(L_{S/R}) = 0`.
-- `SubmersivePresentation.free_kaehlerDifferential`: `Ω[S⁄R]` is `S`-free on the images of `dxᵢ`
+* `SubmersivePresentation.free_cotangent`: `I ⧸ I ^ 2` is `S`-free on the classes of `P.relation i`.
+* `SubmersivePresentation.subsingleton_h1Cotangent`: `H¹(L_{S/R}) = 0`.
+* `SubmersivePresentation.free_kaehlerDifferential`: `Ω[S⁄R]` is `S`-free on the images of `dxᵢ`
   where `i ∉ Set.range P.map`.
-- `SubmersivePresentation.rank_kaehlerDifferential`: If `S` is non-trivial, the rank of
+* `SubmersivePresentation.rank_kaehlerDifferential`: If `S` is non-trivial, the rank of
   `Ω[S⁄R]` is the dimension of `P`.
 
 We also provide the corresponding instances for standard smooth algebras as corollaries.
@@ -279,10 +279,12 @@ variable (S) in
 The basis of `(g * X - 1) / (g * X - 1)²` given by the image of `g * X - 1`.
 
 This is def-eq to `(SubmersivePresentation.localizationAway T g).basisCotangent`, but
+
 ```
 (SubmersivePresentation.localizationAway T g).toExtension =
   (Generators.localizationAway T g).toExtension
 ```
+
 is not reducibly def-eq. Hence using the general `SubmersivePresentation.basisCotangent` leads
 to `erw` hell.
 -/
