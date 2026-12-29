@@ -65,28 +65,9 @@ section ExtendedCharts
 
 namespace OpenPartialHomeomorph
 
-variable (I) in
-/-- Given a chart `f` on a manifold with corners, `f.extend I` is the extended chart to the model
-vector space. -/
-@[simp, mfld_simps]
-def extend : PartialEquiv M E :=
-  f.toPartialEquiv ≫ I.toPartialEquiv
-
-theorem extend_coe : ⇑(f.extend I) = I ∘ f :=
-  rfl
-
-theorem extend_coe_symm : ⇑(f.extend I).symm = f.symm ∘ I.symm :=
-  rfl
-
-theorem extend_source : (f.extend I).source = f.source := by
-  rw [extend, PartialEquiv.trans_source, I.source_eq, preimage_univ, inter_univ]
-
 theorem isOpen_extend_source : IsOpen (f.extend I).source := by
   rw [extend_source]
   exact f.open_source
-
-theorem extend_target : (f.extend I).target = I.symm ⁻¹' f.target ∩ range I := by
-  simp_rw [extend, PartialEquiv.trans_target, I.target_eq, I.toPartialEquiv_coe_symm, inter_comm]
 
 theorem extend_target' : (f.extend I).target = I '' f.target := by
   rw [extend, PartialEquiv.trans_target'', I.source_eq, univ_inter, I.toPartialEquiv_coe]
@@ -313,27 +294,11 @@ theorem extend_symm_preimage_inter_range_eventuallyEqSet {s : Set M} {x : M} (hs
 alias extend_symm_preimage_inter_range_eventuallyEq :=
   extend_symm_preimage_inter_range_eventuallyEqSet
 
-lemma extend_prod (f' : OpenPartialHomeomorph M' H') :
-    (f.prod f').extend (I.prod I') = (f.extend I).prod (f'.extend I') := by simp
-
 end OpenPartialHomeomorph
 
 namespace ModelWithCorners
 
-/-- The change of charts from `e` to `e'` in the model vector space `E`. -/
-abbrev extendCoordChange (e e' : OpenPartialHomeomorph M H) : PartialEquiv E E :=
-  (e.extend I).symm ≫ e'.extend I
-
 variable {e e' : OpenPartialHomeomorph M H}
-
-lemma extendCoordChange_symm : (I.extendCoordChange e e').symm = I.extendCoordChange e' e := by
-  rfl
-
-lemma extendCoordChange_source :
-    (I.extendCoordChange e e').source = I '' (e.symm ≫ₕ e').source := by
-  simp_rw [extendCoordChange, PartialEquiv.trans_source, I.image_eq, e'.extend_source,
-    PartialEquiv.symm_source, e.extend_target, inter_right_comm _ (range I)]
-  simp [Set.preimage_comp]
 
 lemma extendCoordChange_target :
     (I.extendCoordChange e e').target = I '' (e.symm ≫ₕ e').target := by
@@ -374,9 +339,8 @@ open IsManifold
 variable [ChartedSpace H M]
 
 lemma contDiffOn_extendCoordChange (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
-    ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source := by
-  rw [I.extendCoordChange_source, I.image_eq]
-  exact (StructureGroupoid.compatible_of_mem_maximalAtlas he he').1
+    ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source :=
+  (symm_trans_mem_contDiffGroupoid_iff.1 (compatible_of_mem_maximalAtlas he he')).1
 
 lemma contDiffWithinAt_extendCoordChange (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I n M) {x : E} (hx : x ∈ (I.extendCoordChange e e').source) :
@@ -426,13 +390,6 @@ end ModelWithCorners
 open OpenPartialHomeomorph
 
 variable [ChartedSpace H M] [ChartedSpace H' M']
-
-variable (I) in
-/-- The preferred extended chart on a manifold with corners around a point `x`, from a neighborhood
-of `x` to the model vector space. -/
-@[simp, mfld_simps]
-def extChartAt (x : M) : PartialEquiv M E :=
-  (chartAt H x).extend I
 
 theorem extChartAt_coe (x : M) : ⇑(extChartAt I x) = I ∘ chartAt H x :=
   rfl
@@ -605,6 +562,13 @@ theorem extChartAt_target_eventuallyEqSet {x : M} :
 @[deprecated (since := "2026-08-14")]
 alias extChartAt_target_eventuallyEq := extChartAt_target_eventuallyEqSet
 
+/-- The part of the target of an extended chart that corresponds to a set `s` coincides with the
+preimage of `s` within `range I` near the image of the base point. -/
+theorem extChartAt_symm_preimage_inter_target_eventuallyEqSet {x : M} :
+    ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target : Set E) =ᶠ[𝓝 (extChartAt I x x)]
+      ((extChartAt I x).symm ⁻¹' s ∩ range I : Set E) :=
+  .inter .rfl extChartAt_target_eventuallyEqSet
+
 theorem continuousAt_extChartAt_symm'' {x : M} {y : E} (h : y ∈ (extChartAt I x).target) :
     ContinuousAt (extChartAt I x).symm y :=
   continuousAt_extend_symm' _ h
@@ -721,13 +685,16 @@ theorem extChartAt_preimage_mem_nhds_of_mem_nhdsWithin {s : Set E} {x x' : M}
 in the source is a neighborhood of the preimage, within a set. -/
 theorem extChartAt_preimage_mem_nhdsWithin' {x x' : M} (h : x' ∈ (extChartAt I x).source)
     (ht : t ∈ 𝓝[s] x') :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x' := by
-  rwa [← map_extChartAt_symm_nhdsWithin' h, mem_map] at ht
+    (extChartAt I x).symm ⁻¹' t ∈
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x' := by
+  rw [← map_extChartAt_symm_nhdsWithin' h, mem_map] at ht
+  exact nhdsWithin_mono _ (inter_subset_inter_right _ (extChartAt_target_subset_range x)) ht
 
 /-- Technical lemma ensuring that the preimage under an extended chart of a neighborhood of the
 base point is a neighborhood of the preimage, within a set. -/
 theorem extChartAt_preimage_mem_nhdsWithin {x : M} (ht : t ∈ 𝓝[s] x) :
-    (extChartAt I x).symm ⁻¹' t ∈ 𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x :=
+    (extChartAt I x).symm ⁻¹' t ∈
+      𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x :=
   extChartAt_preimage_mem_nhdsWithin' (mem_extChartAt_source x) ht
 
 theorem extChartAt_preimage_mem_nhds' {x x' : M} (h : x' ∈ (extChartAt I x).source)
@@ -744,8 +711,8 @@ theorem extChartAt_preimage_mem_nhds {x : M} (ht : t ∈ 𝓝 x) :
 /-- Technical lemma to rewrite suitably the preimage of an intersection under an extended chart, to
 bring it into a convenient form to apply derivative lemmas. -/
 theorem extChartAt_preimage_inter_eq (x : M) :
-    (extChartAt I x).symm ⁻¹' (s ∩ t) ∩ range I =
-      (extChartAt I x).symm ⁻¹' s ∩ range I ∩ (extChartAt I x).symm ⁻¹' t := by
+    (extChartAt I x).symm ⁻¹' (s ∩ t) ∩ (extChartAt I x).target =
+      (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' t := by
   mfld_set_tac
 
 theorem ContinuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_range
@@ -867,11 +834,6 @@ theorem ext_chart_model_space_apply {x y : E} : extChartAt 𝓘(𝕜, E) x y = y
   rfl
 
 variable {𝕜}
-
-theorem extChartAt_prod (x : M × M') :
-    extChartAt (I.prod I') x = (extChartAt I x.1).prod (extChartAt I' x.2) := by
-  simp only [mfld_simps]
-  rw [PartialEquiv.prod_trans]
 
 theorem extChartAt_comp [ChartedSpace H H'] (x : M') :
     (letI := ChartedSpace.comp H H' M'; extChartAt I x) =

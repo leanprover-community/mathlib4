@@ -6,8 +6,8 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.RCLike.TangentCone
 public import Mathlib.Data.Bundle
+public import Mathlib.Geometry.Manifold.ChartTarget
 public import Mathlib.Geometry.Manifold.HasGroupoid
 
 /-!
@@ -17,10 +17,12 @@ A `C^n` manifold is a manifold modelled on a normed vector space, or a subset li
 half-space (to get manifolds with boundaries) for which the changes of coordinates are `C^n` maps.
 We define a model with corners as a map `I : H → E` embedding nicely the topological space `H` in
 the vector space `E` (or more precisely as a structure containing all the relevant properties).
-Given such a model with corners `I` on `(E, H)`, we define the groupoid of local
-homeomorphisms of `H` which are `C^n` when read in `E` (for any regularity `n : ℕ∞ω`).
-With this groupoid at hand and the general machinery of charted spaces, we thus get the notion
-of `C^n` manifold with respect to any model with corners `I` on `(E, H)`.
+Given such a model with corners `I` on `(E, H)`, each chart of a charted space `M` over `H` gives an
+extended chart with values in `E`, and we say that `M` is a `C^n` manifold if the transition maps
+between the preferred extended charts are `C^n` (for any regularity `n : ℕ∞ω`).
+This is equivalent to saying that the transition maps between the charts belong to the groupoid of
+local homeomorphisms of `H` which are `C^n` when read in `E`, so we can use the general machinery of
+charted spaces.
 
 Some texts assume manifolds to be Hausdorff and second countable. We (in mathlib) assume neither,
 but add these assumptions later as needed. (Quite a few results still do not require them.)
@@ -38,8 +40,11 @@ but add these assumptions later as needed. (Quite a few results still do not req
   which are of class `C^n` over the normed field `𝕜`, when read in `E`.
 * `IsManifold I n M` :
   a type class saying that the charted space `M`, modelled on the space `H`, has `C^n` changes of
-  coordinates with respect to the model with corners `I` on `(𝕜, E, H)`. This type class is just
-  a shortcut for `HasGroupoid M (contDiffGroupoid n I)`.
+  coordinates with respect to the model with corners `I` on `(𝕜, E, H)`. It is equivalent to
+  `HasGroupoid M (contDiffGroupoid n I)`, see `isManifold_iff_hasGroupoid`.
+* `extChartAt I x`:
+  the preferred chart at `x`, extended to a `PartialEquiv` with values in `E`. Most of the API is in
+  the file `Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean`.
 
 We define a few constructions of smooth manifolds:
 
@@ -300,22 +305,6 @@ theorem range_eq_univ_of_not_isRCLikeNormedField (h : ¬ IsRCLikeNormedField �
     range I = univ := by
   simpa [h] using I.convex_range'
 
-/-- If a set is `ℝ`-convex for some normed space structure, then it is `ℝ`-convex for the
-normed space structure coming from an `IsRCLikeNormedField 𝕜`. Useful when constructing model
-spaces to avoid diamond issues when populating the field `convex_range'`. -/
-lemma _root_.Convex.convex_isRCLikeNormedField [NormedSpace ℝ E] [h : IsRCLikeNormedField 𝕜]
-    {s : Set E} (hs : Convex ℝ s) :
-    letI := h.rclike
-    letI := NormedSpace.restrictScalars ℝ 𝕜 E
-    Convex ℝ s := by
-  let := h.rclike
-  let := NormedSpace.restrictScalars ℝ 𝕜 E
-  simp only [Convex, StarConvex] at hs ⊢
-  intro u hu v hv a b ha hb hab
-  convert hs hu hv ha hb hab using 2
-  · rw [← @algebraMap_smul (R := ℝ) (A := 𝕜), ← @algebraMap_smul (R := ℝ) (A := 𝕜)]
-  · rw [← @algebraMap_smul (R := ℝ) (A := 𝕜), ← @algebraMap_smul (R := ℝ) (A := 𝕜)]
-
 /-- Construct a model with corners over `ℝ` from a continuous partial equiv with convex range. -/
 def ofConvexRange
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
@@ -398,6 +387,25 @@ theorem isClosedEmbedding : IsClosedEmbedding I :=
 theorem isClosed_range : IsClosed (range I) :=
   I.isClosedEmbedding.isClosed_range
 
+/-- The range of a model with corners satisfies `IsModelRange`.
+See `isModelRange_iff_exists_range_eq` for the converse. -/
+theorem isModelRange_range : IsModelRange 𝕜 (range I) where
+  isClosed := I.isClosed_range
+  nonempty_interior := I.nonempty_interior
+  convex' := I.convex_range'
+
+/-- The image of an open set under a model with corners can be the target of a chart. -/
+theorem isChartTarget_image {s : Set H} (hs : IsOpen s) : IsChartTarget 𝕜 (I '' s) := by
+  rw [I.image_eq, inter_comm]
+  exact I.isModelRange_range.isChartTarget_inter (hs.preimage I.continuous_symm)
+
+/-- A relatively open subset of the range of a model with corners can be the target of a chart.
+This is a version of `ModelWithCorners.isChartTarget_image` in the form used for targets of extended
+charts. -/
+theorem isChartTarget_preimage_inter_range {s : Set H} (hs : IsOpen s) :
+    IsChartTarget 𝕜 (I.symm ⁻¹' s ∩ range I) :=
+  I.image_eq s ▸ I.isChartTarget_image hs
+
 theorem range_eq_closure_interior : range I = closure (interior (range I)) :=
   Subset.antisymm I.range_subset_closure_interior I.isClosed_range.closure_interior_subset
 
@@ -462,6 +470,29 @@ protected theorem t1Space (M : Type*) [TopologicalSpace M] [ChartedSpace H M] : 
   exact ChartedSpace.t1Space H M
 
 end ModelWithCorners
+
+/-- The predicate `IsModelRange` describes precisely the ranges of models with corners. -/
+theorem isModelRange_iff_exists_range_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {C : Set E} :
+    IsModelRange 𝕜 C ↔ ∃ I : ModelWithCorners 𝕜 E C, range I = C := by
+  refine ⟨fun hC ↦ ?_, fun ⟨I, hI⟩ ↦ hI ▸ I.isModelRange_range⟩
+  obtain ⟨r, hr, hrC, hr_eq⟩ := hC.exists_continuous_retraction
+  refine ⟨{
+    toFun := (↑)
+    invFun x := ⟨r x, hrC x⟩
+    source := univ
+    target := C
+    map_source' x _ := x.property
+    map_target' _ _ := mem_univ _
+    left_inv' x _ := Subtype.ext (hr_eq x x.property)
+    right_inv' x hx := hr_eq x hx
+    source_eq := rfl
+    convex_range' := ?_
+    nonempty_interior' := ?_
+    continuous_toFun := continuous_subtypeVal
+    continuous_invFun := hr.subtype_mk _ }, Subtype.range_coe⟩
+  · simpa using hC.convex'
+  · simpa using hC.nonempty_interior
 
 section
 
@@ -765,6 +796,97 @@ instance : ClosedUnderRestriction (contDiffGroupoid n I) :=
 
 end contDiffGroupoid
 
+section ExtendedCharts
+
+/-! ### Extended charts
+
+We define extended charts here, because we need them in the definition of `IsManifold`.
+Most of the API is in the file `Mathlib/Geometry/Manifold/IsManifold/ExtChartAt.lean`. -/
+
+variable {n : ℕ∞ω} {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M]
+
+namespace OpenPartialHomeomorph
+
+variable (f : OpenPartialHomeomorph M H)
+
+variable (I) in
+/-- Given a chart `f` on a manifold with corners, `f.extend I` is the extended chart to the model
+vector space. -/
+@[simp, mfld_simps]
+def extend : PartialEquiv M E :=
+  f.toPartialEquiv ≫ I.toPartialEquiv
+
+theorem extend_coe : ⇑(f.extend I) = I ∘ f :=
+  rfl
+
+theorem extend_coe_symm : ⇑(f.extend I).symm = f.symm ∘ I.symm :=
+  rfl
+
+theorem extend_source : (f.extend I).source = f.source := by
+  rw [extend, PartialEquiv.trans_source, I.source_eq, preimage_univ, inter_univ]
+
+theorem extend_target : (f.extend I).target = I.symm ⁻¹' f.target ∩ range I := by
+  simp_rw [extend, PartialEquiv.trans_target, I.target_eq, I.toPartialEquiv_coe_symm, inter_comm]
+
+/-- The target of an extended chart satisfies `IsChartTarget`. -/
+theorem isChartTarget_extend_target : IsChartTarget 𝕜 (f.extend I).target := by
+  rw [extend_target]
+  exact I.isChartTarget_preimage_inter_range f.open_target
+
+lemma extend_prod {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+    [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace M']
+    (f' : OpenPartialHomeomorph M' H') :
+    (f.prod f').extend (I.prod I') = (f.extend I).prod (f'.extend I') := by
+  simp only [mfld_simps]
+  rw [PartialEquiv.prod_trans]
+
+end OpenPartialHomeomorph
+
+namespace ModelWithCorners
+
+/-- The change of charts from `e` to `e'` in the model vector space `E`. -/
+abbrev extendCoordChange (e e' : OpenPartialHomeomorph M H) : PartialEquiv E E :=
+  (e.extend I).symm ≫ e'.extend I
+
+variable {e e' : OpenPartialHomeomorph M H}
+
+lemma extendCoordChange_symm : (I.extendCoordChange e e').symm = I.extendCoordChange e' e := by
+  rfl
+
+lemma extendCoordChange_source :
+    (I.extendCoordChange e e').source = I '' (e.symm ≫ₕ e').source := by
+  simp_rw [extendCoordChange, PartialEquiv.trans_source, I.image_eq, e'.extend_source,
+    PartialEquiv.symm_source, e.extend_target, inter_right_comm _ (range I)]
+  simp [Set.preimage_comp]
+
+end ModelWithCorners
+
+/-- A transition map belongs to `contDiffGroupoid n I` iff the corresponding change of extended
+charts is `C^n` in both directions. -/
+theorem symm_trans_mem_contDiffGroupoid_iff {e e' : OpenPartialHomeomorph M H} :
+    e.symm ≫ₕ e' ∈ contDiffGroupoid n I ↔
+      ContDiffOn 𝕜 n (I.extendCoordChange e e') (I.extendCoordChange e e').source ∧
+      ContDiffOn 𝕜 n (I.extendCoordChange e' e) (I.extendCoordChange e' e).source := by
+  rw [I.extendCoordChange_source, I.extendCoordChange_source, I.image_eq, I.image_eq]
+  rfl
+
+variable (I) in
+/-- The preferred extended chart on a manifold with corners around a point `x`, from a neighborhood
+of `x` to the model vector space. -/
+@[simp, mfld_simps]
+def extChartAt [ChartedSpace H M] (x : M) : PartialEquiv M E :=
+  (chartAt H x).extend I
+
+theorem extChartAt_prod {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+    [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace M'] [ChartedSpace H M]
+    [ChartedSpace H' M'] (x : M × M') :
+    extChartAt (I.prod I') x = (extChartAt I x.1).prod (extChartAt I' x.2) :=
+  OpenPartialHomeomorph.extend_prod _ _
+
+end ExtendedCharts
+
 section IsManifold
 
 /-! ### `C^n` manifolds (possibly with boundary or corners) -/
@@ -773,12 +895,41 @@ section IsManifold
 field `𝕜`. This definition includes the model with corners `I` (which might allow boundary, corners,
 or not, so this class covers both manifolds with boundary and manifolds without boundary), and
 a smoothness parameter `n : ℕ∞ω` (where `n = 0` means topological manifold, `n = ∞` means
-smooth manifold and `n = ω` means analytic manifold). -/
+smooth manifold and `n = ω` means analytic manifold).
+
+This is equivalent to `HasGroupoid M (contDiffGroupoid n I)`, see `isManifold_iff_hasGroupoid`. -/
 class IsManifold {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] : Prop
-    extends HasGroupoid M (contDiffGroupoid n I)
+    [TopologicalSpace M] [ChartedSpace H M] : Prop where
+  /-- The transition maps between the preferred extended charts are `C^n`.
+  See also `contDiffOn_ext_coord_change`. -/
+  contDiffOn_extChartAt_comp_symm (x y : M) :
+    ContDiffOn 𝕜 n (extChartAt I y ∘ (extChartAt I x).symm)
+      ((extChartAt I x).symm ≫ extChartAt I y).source
+  /-- The targets of the preferred extended charts can be targets of charts on a manifold
+  with boundary or corners, see `IsChartTarget`.
+  This is true for any model with corners, so there is no need to prove this field. -/
+  isChartTarget_extChartAt_target (x : M) : IsChartTarget 𝕜 (extChartAt I x).target :=
+    (chartAt H x).isChartTarget_extend_target
+
+/-- A charted space is a `C^n` manifold iff the changes of coordinates between its preferred charts
+belong to `contDiffGroupoid n I`. This is true for manifolds with boundary and corners too. -/
+theorem isManifold_iff_hasGroupoid {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] :
+    IsManifold I n M ↔ HasGroupoid M (contDiffGroupoid n I) where
+  mp h := ⟨fun x y ↦ symm_trans_mem_contDiffGroupoid_iff.2
+    ⟨h.contDiffOn_extChartAt_comp_symm x y, h.contDiffOn_extChartAt_comp_symm y x⟩⟩
+  mpr h :=
+    { contDiffOn_extChartAt_comp_symm x y :=
+        (symm_trans_mem_contDiffGroupoid_iff.1 (h.chartAt_symm_trans_chartAt_mem x y)).1 }
+
+instance IsManifold.toHasGroupoid {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [h : IsManifold I n M] : HasGroupoid M (contDiffGroupoid n I) :=
+  isManifold_iff_hasGroupoid.1 h
 
 /-- Building a `C^n` manifold from a `HasGroupoid` assumption. -/
 theorem IsManifold.mk' {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
@@ -786,24 +937,24 @@ theorem IsManifold.mk' {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     [gr : HasGroupoid M (contDiffGroupoid n I)] : IsManifold I n M :=
-  { gr with }
+  isManifold_iff_hasGroupoid.2 gr
 
 theorem isManifold_of_contDiffOn {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     (I : ModelWithCorners 𝕜 E H) (n : ℕ∞ω) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M]
-    (h : ∀ e e' : OpenPartialHomeomorph M H, e ∈ atlas H M → e' ∈ atlas H M →
-      ContDiffOn 𝕜 n (I ∘ e.symm ≫ₕ e' ∘ I.symm) (I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I)) :
+    (h : ∀ x y : M, ContDiffOn 𝕜 n (I ∘ (chartAt H x).symm ≫ₕ chartAt H y ∘ I.symm)
+      (I.symm ⁻¹' ((chartAt H x).symm ≫ₕ chartAt H y).source ∩ range I)) :
     IsManifold I n M where
-  compatible := by
-    have : HasGroupoid M (contDiffGroupoid n I) := hasGroupoid_of_pregroupoid _ (h _ _)
-    apply StructureGroupoid.compatible
+  contDiffOn_extChartAt_comp_symm x y := by
+    rw [extChartAt, extChartAt, I.extendCoordChange_source, I.image_eq]
+    exact h x y
 
 /-- For any model with corners, the model space is a `C^n` manifold -/
 instance instIsManifoldModelSpace {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} : IsManifold I n H :=
-  { hasGroupoid_model_space _ _ with }
+  .mk' I n H
 
 end IsManifold
 
@@ -817,11 +968,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {n : ℕ∞ω} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 protected theorem of_le {m n : ℕ∞ω} (hmn : m ≤ n)
-    [IsManifold I n M] : IsManifold I m M := by
-  have : HasGroupoid M (contDiffGroupoid m I) :=
-    hasGroupoid_of_le (G₁ := contDiffGroupoid n I) (by infer_instance)
-      (contDiffGroupoid_le hmn)
-  exact mk' I m M
+    [IsManifold I n M] : IsManifold I m M where
+  contDiffOn_extChartAt_comp_symm x y := (contDiffOn_extChartAt_comp_symm x y).of_le hmn
 
 /-- A typeclass registering that a smoothness exponent is smaller than `∞`. Used to deduce that
 some manifolds are `C^n` when they are `C^∞`. -/
@@ -852,7 +1000,7 @@ instance {a : ℕ∞ω} [IsManifold I ω M] :
 instance : IsManifold I 0 M := by
   suffices HasGroupoid M (contDiffGroupoid 0 I) from mk' I 0 M
   constructor
-  intro e e' he he'
+  intro x y
   rw [contDiffGroupoid_zero_eq]
   trivial
 
@@ -864,55 +1012,63 @@ instance [IsManifold I 3 M] : IsManifold I 2 M := IsManifold.of_le (n := 3) (by 
 
 variable (I n M) in
 /-- The maximal atlas of `M` for the `C^n` manifold with corners structure corresponding to the
-model with corners `I`. -/
-def maximalAtlas :=
-  (contDiffGroupoid n I).maximalAtlas M
+model with corners `I`: the set of all charts such that the transition maps
+to and from the preferred charts are `C^n` when read in the model vector space.
+See also `IsManifold.mem_maximalAtlas_iff`. -/
+def maximalAtlas : Set (OpenPartialHomeomorph M H) :=
+  { e | ∀ x : M,
+    ContDiffOn 𝕜 n (I.extendCoordChange e (chartAt H x))
+      (I.extendCoordChange e (chartAt H x)).source ∧
+    ContDiffOn 𝕜 n (I.extendCoordChange (chartAt H x) e)
+      (I.extendCoordChange (chartAt H x) e).source }
 
+/-- The maximal atlas of a `C^n` manifold is the maximal atlas for the groupoid
+`contDiffGroupoid n I`. -/
 lemma mem_maximalAtlas_iff {e : OpenPartialHomeomorph M H} :
-    e ∈ maximalAtlas I n M ↔ e ∈ (contDiffGroupoid n I).maximalAtlas M := by
-  rfl
+    e ∈ maximalAtlas I n M ↔ e ∈ (contDiffGroupoid n I).maximalAtlas M :=
+  forall_congr' fun x ↦ by
+    rw [symm_trans_mem_contDiffGroupoid_iff, symm_trans_mem_contDiffGroupoid_iff,
+      and_comm (a := ContDiffOn 𝕜 n (I.extendCoordChange (chartAt H x) e) _), and_self]
 
-theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
-  StructureGroupoid.subset_maximalAtlas _
+theorem refl_mem_maximalAtlas : OpenPartialHomeomorph.refl H ∈ maximalAtlas I n H :=
+  mem_maximalAtlas_iff.2 (contDiffGroupoid n I).id_mem_maximalAtlas
 
 theorem chart_mem_maximalAtlas [IsManifold I n M] (x : M) :
     chartAt H x ∈ maximalAtlas I n M :=
-  StructureGroupoid.chart_mem_maximalAtlas _ x
+  fun y ↦ ⟨contDiffOn_extChartAt_comp_symm x y, contDiffOn_extChartAt_comp_symm y x⟩
+
+@[deprecated IsManifold.chart_mem_maximalAtlas +typeChanged (since := "2026-12-23")]
+theorem subset_maximalAtlas [IsManifold I n M] : atlas H M ⊆ maximalAtlas I n M :=
+  range_subset_iff.2 chart_mem_maximalAtlas
 
 theorem compatible_of_mem_maximalAtlas {e e' : OpenPartialHomeomorph M H}
     (he : e ∈ maximalAtlas I n M) (he' : e' ∈ maximalAtlas I n M) :
     e.symm.trans e' ∈ contDiffGroupoid n I :=
-  StructureGroupoid.compatible_of_mem_maximalAtlas he he'
+  StructureGroupoid.compatible_of_mem_maximalAtlas
+    (mem_maximalAtlas_iff.1 he) (mem_maximalAtlas_iff.1 he')
 
 lemma maximalAtlas_subset_of_le {m n : ℕ∞ω} (h : m ≤ n) :
     maximalAtlas I n M ⊆ maximalAtlas I m M :=
-  StructureGroupoid.maximalAtlas_mono (contDiffGroupoid_le h)
+  fun _ he x ↦ ⟨(he x).1.of_le h, (he x).2.of_le h⟩
+
+/-- The restriction of a chart from the maximal atlas to an open set
+belongs to the maximal atlas. -/
+theorem restr_mem_maximalAtlas {e : OpenPartialHomeomorph M H} (he : e ∈ maximalAtlas I n M)
+    {s : Set M} (hs : IsOpen s) : e.restr s ∈ maximalAtlas I n M :=
+  mem_maximalAtlas_iff.2 <|
+    _root_.restr_mem_maximalAtlas (contDiffGroupoid n I) (mem_maximalAtlas_iff.1 he) hs
 
 variable (n) in
 /-- The empty set is a `C^n` manifold w.r.t. any charted space and model. -/
 instance empty [IsEmpty M] : IsManifold I n M := by
-  apply isManifold_of_contDiffOn
-  intro e e' _ _ x hx
-  set t := I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I
-  -- Since `M` is empty, the condition about compatibility of transition maps is vacuous.
-  have : (e.symm ≫ₕ e').source = ∅ := calc (e.symm ≫ₕ e').source
-    _ = (e.symm.source) ∩ e.symm ⁻¹' e'.source := by rw [← OpenPartialHomeomorph.trans_source]
-    _ = (e.symm.source) ∩ e.symm ⁻¹' ∅ := by rw [eq_empty_of_isEmpty (e'.source)]
-    _ = (e.symm.source) ∩ ∅ := by rw [preimage_empty]
-    _ = ∅ := inter_empty e.symm.source
-  have : t = ∅ := calc t
-    _ = I.symm ⁻¹' (e.symm ≫ₕ e').source ∩ range I := by
-      rw [← Subtype.preimage_val_eq_preimage_val_iff]
-    _ = ∅ ∩ range I := by rw [this, preimage_empty]
-    _ = ∅ := empty_inter (range I)
-  apply (this ▸ hx).elim
+  exact isManifold_of_contDiffOn I n M fun x ↦ isEmptyElim x
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 variable (n) in
 /-- A discrete space `M` is a smooth manifold over the trivial model on a trivial normed space. -/
 theorem of_discreteTopology [DiscreteTopology M] [Unique E] :
     IsManifold (modelWithCornersSelf 𝕜 E) n M := by
-  apply isManifold_of_contDiffOn _ _ _ (fun _ _ _ _ ↦ contDiff_of_subsingleton.contDiffOn)
+  apply isManifold_of_contDiffOn _ _ _ (fun _ _ ↦ contDiff_of_subsingleton.contDiffOn)
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
 example [Unique E] : IsManifold (𝓘(𝕜, E)) n (Fin 2) := of_discreteTopology _
@@ -925,12 +1081,10 @@ instance prod {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedA
     [IsManifold I n M] (M' : Type*) [TopologicalSpace M'] [ChartedSpace H' M']
     [IsManifold I' n M'] :
     IsManifold (I.prod I') n (M × M') where
-  compatible := by
-    rintro f g ⟨f1, hf1, f2, hf2, rfl⟩ ⟨g1, hg1, g2, hg2, rfl⟩
-    rw [OpenPartialHomeomorph.prod_symm, OpenPartialHomeomorph.prod_trans]
-    have h1 := (contDiffGroupoid n I).compatible hf1 hg1
-    have h2 := (contDiffGroupoid n I').compatible hf2 hg2
-    exact contDiffGroupoid_prod h1 h2
+  contDiffOn_extChartAt_comp_symm := by
+    rintro ⟨x1, x2⟩ ⟨y1, y2⟩
+    simp only [extChartAt_prod, PartialEquiv.prod_symm, PartialEquiv.prod_trans]
+    exact (contDiffOn_extChartAt_comp_symm x1 y1).prodMap (contDiffOn_extChartAt_comp_symm x2 y2)
 
 section
 
@@ -942,12 +1096,13 @@ lemma mem_maximalAtlas_prod [IsManifold I n M] [IsManifold I' n M']
     {e : OpenPartialHomeomorph M H} (he : e ∈ maximalAtlas I n M)
     {e' : OpenPartialHomeomorph M' H'} (he' : e' ∈ maximalAtlas I' n M') :
     e.prod e' ∈ maximalAtlas (I.prod I') n (M × M') := by
-  simp only [mem_maximalAtlas_iff]
-  rintro e'' ⟨f, hf, f', hf', rfl⟩
+  rw [mem_maximalAtlas_iff]
+  rintro ⟨x, x'⟩
+  simp only [prodChartedSpace_chartAt]
   rw [OpenPartialHomeomorph.prod_symm_trans_prod,
     OpenPartialHomeomorph.prod_symm_trans_prod]
   constructor <;>
-    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, subset_maximalAtlas]
+    apply contDiffGroupoid_prod <;> grind [compatible_of_mem_maximalAtlas, chart_mem_maximalAtlas]
 
 end
 
@@ -958,26 +1113,22 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
 /-- The disjoint union of two `C^n` manifolds modelled on `(E, H)`
 is a `C^n` manifold modelled on `(E, H)`. -/
-instance disjointUnion : IsManifold I n (M ⊕ M') where
-  compatible {e} e' he he' := by
+instance disjointUnion : IsManifold I n (M ⊕ M') :=
+  isManifold_iff_hasGroupoid.2 <| .mk fun x y ↦ by
     obtain (h | h) := isEmpty_or_nonempty H
     · exact ContDiffGroupoid.mem_of_source_eq_empty _ (eq_empty_of_isEmpty _)
-    obtain (⟨f, hf, hef⟩ | ⟨f, hf, hef⟩) := ChartedSpace.mem_atlas_sum he
-    · obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inl]
-        exact hM.compatible hf hf'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-    · -- Analogous argument to the first case: is there a way to deduplicate?
-      obtain (⟨f', hf', he'f'⟩ | ⟨f', hf', he'f'⟩) := ChartedSpace.mem_atlas_sum he'
-      · rw [hef, he'f']
-        apply ContDiffGroupoid.mem_of_source_eq_empty
-        ext x
-        exact ⟨fun ⟨hx₁, hx₂⟩ ↦ by simp_all, fun hx ↦ hx.elim⟩
-      · rw [hef, he'f', f.liftOpenEmbedding_symm_trans f' IsOpenEmbedding.inr]
-        exact hM'.compatible hf hf'
+    obtain (x | x) := x <;> obtain (y | y) := y <;>
+      simp only [ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inl]
+      exact hM.toHasGroupoid.chartAt_symm_trans_chartAt_mem x y
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · apply ContDiffGroupoid.mem_of_source_eq_empty
+      ext z
+      exact ⟨fun ⟨hz₁, hz₂⟩ ↦ by simp_all, fun hz ↦ hz.elim⟩
+    · rw [(chartAt H x).liftOpenEmbedding_symm_trans (chartAt H y) IsOpenEmbedding.inr]
+      exact hM'.toHasGroupoid.chartAt_symm_trans_chartAt_mem x y
 
 end DisjointUnion
 
@@ -1010,7 +1161,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   (s : Opens M)
 
 instance : IsManifold I n s :=
-  { s.instHasGroupoid (contDiffGroupoid n I) with }
+  isManifold_iff_hasGroupoid.2 <| s.instHasGroupoid (contDiffGroupoid n I)
 
 end TopologicalSpace.Opens
 
