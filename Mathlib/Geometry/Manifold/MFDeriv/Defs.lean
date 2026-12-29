@@ -129,8 +129,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 variable (I I') in
 /-- Property in the model space of a model with corners of being differentiable within a set at a
-point, when read in the model vector space. This property will be lifted to manifolds to define
-differentiable functions between manifolds. -/
+point, when read in the model vector space. A function between manifolds is differentiable iff it
+satisfies the lift of this property to manifolds, see
+`mdifferentiableWithinAt_iff_liftPropWithinAt`. -/
 def DifferentiableWithinAtProp (f : H → H') (s : Set H) (x : H) : Prop :=
   DifferentiableWithinAt 𝕜 (I' ∘ f ∘ I.symm) (I.symm ⁻¹' s ∩ Set.range I) (I x)
 
@@ -219,15 +220,30 @@ We require continuity in the definition, as otherwise points close to {lean}`x` 
 be sent by `f` outside of the chart domain around {lean}`f x`. Then the chart could do anything to
 the image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
 differentiable, while this would not mean anything relevant.
+
+The set in the model vector space is the part of the target of {lean}`extChartAt I x` that
+corresponds to {lean}`s`. One can use {lean}`range I` instead of the target, see
+`mdifferentiableWithinAt_iff'`.
 -/
-def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) :=
-  LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x
+def MDifferentiableWithinAt (f : M → M') (s : Set M) (x : M) : Prop :=
+  ContinuousWithinAt f s x ∧
+    DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f)
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x)
 
 theorem mdifferentiableWithinAt_iff' (f : M → M') (s : Set M) (x : M) :
     MDifferentiableWithinAt I I' f s x ↔ ContinuousWithinAt f s x ∧
     DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f)
-      ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x) := by
-  rw [MDifferentiableWithinAt, liftPropWithinAt_iff']; rfl
+      ((extChartAt I x).symm ⁻¹' s ∩ range I) ((extChartAt I x) x) :=
+  and_congr_right fun _ ↦ differentiableWithinAt_congr_nhds <|
+    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
+
+/-- A function is differentiable within a set at a point iff it satisfies the lift of
+`DifferentiableWithinAtProp`. This lemma makes it possible to use the theory of local invariant
+properties. -/
+theorem mdifferentiableWithinAt_iff_liftPropWithinAt {f : M → M'} {s : Set M} {x : M} :
+    MDifferentiableWithinAt I I' f s x ↔
+      LiftPropWithinAt (DifferentiableWithinAtProp I I') f s x := by
+  rw [mdifferentiableWithinAt_iff', liftPropWithinAt_iff']; rfl
 
 theorem MDifferentiableWithinAt.continuousWithinAt {f : M → M'} {s : Set M} {x : M}
     (hf : MDifferentiableWithinAt I I' f s x) :
@@ -251,15 +267,14 @@ We require continuity in the definition, as otherwise points close to {lean}`x` 
 image points, and in particular by coincidence {lean}`writtenInExtChartAt I I' x f` could be
 differentiable, while this would not mean anything relevant.
 -/
-def MDifferentiableAt (f : M → M') (x : M) :=
-  LiftPropAt (DifferentiableWithinAtProp I I') f x
+def MDifferentiableAt (f : M → M') (x : M) : Prop :=
+  MDifferentiableWithinAt I I' f univ x
 
 theorem mdifferentiableAt_iff (f : M → M') (x : M) :
     MDifferentiableAt I I' f x ↔ ContinuousAt f x ∧
     DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) := by
-  rw [MDifferentiableAt, liftPropAt_iff]
-  congrm _ ∧ ?_
-  simp [DifferentiableWithinAtProp, Function.comp_assoc]
+  rw [MDifferentiableAt, mdifferentiableWithinAt_iff', continuousWithinAt_univ, preimage_univ,
+    univ_inter]
 
 theorem MDifferentiableAt.continuousAt {f : M → M'} {x : M} (hf : MDifferentiableAt I I' f x) :
     ContinuousAt f x :=
