@@ -5,7 +5,6 @@ Authors: Aaron Anderson
 -/
 module
 
-public import Mathlib.Data.Fintype.Basic
 public import Mathlib.ModelTheory.Substructures
 
 /-!
@@ -13,21 +12,20 @@ public import Mathlib.ModelTheory.Substructures
 
 ## Main Definitions
 
-- A `FirstOrder.Language.ElementaryEmbedding` is an embedding that commutes with the
+* A `FirstOrder.Language.ElementaryEmbedding` is an embedding that commutes with the
   realizations of formulas.
-- The `FirstOrder.Language.elementaryDiagram` of a structure is the set of all sentences with
+* The `FirstOrder.Language.elementaryDiagram` of a structure is the set of all sentences with
   parameters that the structure satisfies.
-- `FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram` is the canonical
+* `FirstOrder.Language.ElementaryEmbedding.ofModelsElementaryDiagram` is the canonical
   elementary embedding of any structure into a model of its elementary diagram.
 
 ## Main Results
 
-- The Tarski-Vaught Test for embeddings: `FirstOrder.Language.Embedding.isElementary_of_exists`
+* The Tarski-Vaught Test for embeddings: `FirstOrder.Language.Embedding.isElementary_of_exists`
   gives a simple criterion for an embedding to be elementary.
 -/
 
 @[expose] public section
-
 
 open FirstOrder
 
@@ -63,9 +61,10 @@ namespace ElementaryEmbedding
 
 attribute [coe] toFun
 
+@[macro_inline]
 instance instFunLike : FunLike (M ↪ₑ[L] N) M N where
   coe f := f.toFun
-  coe_injective' f g h := by
+  coe_injective f g h := by
     cases f
     cases g
     simpa only [ElementaryEmbedding.mk.injEq]
@@ -97,7 +96,7 @@ theorem map_sentence (f : M ↪ₑ[L] N) (φ : L.Sentence) : M ⊨ φ ↔ N ⊨ 
   rw [Sentence.Realize, Sentence.Realize, ← f.map_formula, Unique.eq_default (f ∘ default)]
 
 theorem theory_model_iff (f : M ↪ₑ[L] N) (T : L.Theory) : M ⊨ T ↔ N ⊨ T := by
-  simp only [Theory.model_iff, f.map_sentence]
+  simp [f.map_sentence]
 
 theorem elementarilyEquivalent (f : M ↪ₑ[L] N) : M ≅[L] N :=
   elementarilyEquivalent_iff.2 f.map_sentence
@@ -203,7 +202,7 @@ def liftWithConstants (f : M ↪ₑ[L] N) (A : Set M) :
       ↑A ⊕ Fin n → f.toEmbedding.withConstants A) =
     f ∘ Sum.elim (fun a ↦ ↑(L.con a)) x :=
     (Sum.comp_elim _ _ _).symm
-  simpa only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv, h] using
+  simpa only [Formula.Realize, ← BoundedFormula.realize_constantsVarsEquiv, h] using!
     f.map_formula
       (BoundedFormula.constantsVarsEquiv φ)
       (Sum.elim (fun a ↦ ↑(L.con a)) x)
@@ -241,7 +240,7 @@ variable {L M}
 
 namespace Embedding
 
-/-- The **Tarski-Vaught test** for elementarity of an embedding. -/
+/-- The *Tarski-Vaught test* for elementarity of an embedding. -/
 theorem isElementary_of_exists (f : M ↪[L] N)
     (htv :
       ∀ (n : ℕ) (φ : L.BoundedFormula Empty (n + 1)) (x : Fin n → M) (a : N),

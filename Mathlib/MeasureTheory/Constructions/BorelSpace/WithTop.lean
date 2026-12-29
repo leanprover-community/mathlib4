@@ -22,11 +22,9 @@ We then prove that the natural inclusion `ι → WithTop ι` is measurable, and 
 * `Measurable.withTop_coe`: the function `fun x : ι ↦ (x : WithTop ι)` is measurable.
 * `Measurable.untopD`: for `d : ι`, the function `WithTop.untopD d : WithTop ι → ι` is measurable.
 * `Measurable.untopA`: the function `WithTop.untopA : WithTop ι → ι` is measurable.
-
 -/
 
 @[expose] public section
-
 
 namespace WithTop
 
@@ -36,7 +34,22 @@ instance : MeasurableSpace (WithTop ι) := borel _
 
 instance : BorelSpace (WithTop ι) := ⟨rfl⟩
 
-variable [MeasurableSpace ι] [BorelSpace ι]
+variable [MeasurableSpace ι]
+
+section OpensMeasurableSpace
+
+variable [OpensMeasurableSpace ι]
+
+lemma measurable_coe : Measurable (fun x : ι ↦ (x : WithTop ι)) := continuous_coe.measurable
+
+@[fun_prop]
+lemma _root_.Measurable.withTop_coe {α} {mα : MeasurableSpace α} {f : α → ι} (hf : Measurable f) :
+    Measurable (fun x ↦ (f x : WithTop ι)) :=
+  measurable_coe.comp hf
+
+end OpensMeasurableSpace
+
+variable [BorelSpace ι]
 
 /-- Measurable equivalence between the non-top elements of `WithTop ι` and `ι`. -/
 noncomputable
@@ -54,13 +67,6 @@ lemma measurable_untopD (d : ι) : Measurable (untopD d) :=
 
 lemma measurable_untopA [Nonempty ι] : Measurable (WithTop.untopA (α := ι)) :=
   measurable_untopD _
-
-lemma measurable_coe : Measurable (fun x : ι ↦ (x : WithTop ι)) := continuous_coe.measurable
-
-@[fun_prop]
-lemma _root_.Measurable.withTop_coe {α} {mα : MeasurableSpace α} {f : α → ι} (hf : Measurable f) :
-    Measurable (fun x ↦ (f x : WithTop ι)) :=
-  measurable_coe.comp hf
 
 @[fun_prop]
 lemma _root_.Measurable.untopD {α} {mα : MeasurableSpace α} (d : ι)

@@ -14,7 +14,6 @@ public import Mathlib.Algebra.Order.Monoid.Units
 
 public section
 
-
 variable {α : Type*}
 
 /-- The units of an ordered commutative monoid form an ordered commutative group. -/

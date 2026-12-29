@@ -25,8 +25,8 @@ and if this holds for all `Y : D`, we construct a functor
 A dual API for pointwise right Kan extension is also formalized.
 
 ## References
-* https://ncatlab.org/nlab/show/Kan+extension
 
+* {url}`https://ncatlab.org/nlab/show/Kan+extension`
 -/
 
 @[expose] public section
@@ -217,10 +217,9 @@ namespace LeftExtension
 variable {F L}
 variable (E : LeftExtension L F)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The cocone for `CostructuredArrow.proj L Y ⋙ F` attached to `E : LeftExtension L F`.
 The point of this cocone is `E.right.obj Y` -/
-@[simps]
+@[implicit_reducible, simps]
 def coconeAt (Y : D) : Cocone (CostructuredArrow.proj L Y ⋙ F) where
   pt := E.right.obj Y
   ι :=
@@ -233,7 +232,7 @@ def coconeAt (Y : D) : Cocone (CostructuredArrow.proj L Y ⋙ F) where
 
 variable (L F) in
 /-- The cocones for `CostructuredArrow.proj L Y ⋙ F`, as a functor from `LeftExtension L F`. -/
-@[simps]
+@[implicit_reducible, simps]
 def coconeAtFunctor (Y : D) :
     LeftExtension L F ⥤ Cocone (CostructuredArrow.proj L Y ⋙ F) where
   obj E := E.coconeAt Y
@@ -310,7 +309,7 @@ lemma ι_isoColimit_inv (g : CostructuredArrow L Y) :
 lemma ι_isoColimit_hom (g : CostructuredArrow L Y) :
     E.hom.app g.left ≫ E.right.map g.hom ≫ h.isoColimit.hom =
       colimit.ι (CostructuredArrow.proj L Y ⋙ F) g := by
-  simpa using h.comp_coconePointUniqueUpToIso_hom (colimit.isColimit _) g
+  simpa using! h.comp_coconePointUniqueUpToIso_hom (colimit.isColimit _) g
 
 end IsPointwiseLeftKanExtensionAt
 
@@ -350,7 +349,6 @@ lemma IsPointwiseLeftKanExtension.hasPointwiseLeftKanExtension :
     HasPointwiseLeftKanExtension L F :=
   fun Y => (h Y).hasPointwiseLeftKanExtensionAt
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The (unique) morphism from a pointwise left Kan extension. -/
 def IsPointwiseLeftKanExtension.homFrom (G : LeftExtension L F) : E ⟶ G :=
   StructuredArrow.homMk
@@ -400,7 +398,7 @@ variable (E E' : RightExtension L F)
 
 /-- The cone for `StructuredArrow.proj Y L ⋙ F` attached to `E : RightExtension L F`.
 The point of this cone is `E.left.obj Y` -/
-@[simps]
+@[implicit_reducible, simps]
 def coneAt (Y : D) : Cone (StructuredArrow.proj Y L ⋙ F) where
   pt := E.left.obj Y
   π :=
@@ -413,7 +411,7 @@ def coneAt (Y : D) : Cone (StructuredArrow.proj Y L ⋙ F) where
 
 variable (L F) in
 /-- The cones for `StructuredArrow.proj Y L ⋙ F`, as a functor from `RightExtension L F`. -/
-@[simps]
+@[implicit_reducible, simps]
 def coneAtFunctor (Y : D) :
     RightExtension L F ⥤ Cone (StructuredArrow.proj Y L ⋙ F) where
   obj E := E.coneAt Y
@@ -483,7 +481,7 @@ lemma isoLimit_hom_π (g : StructuredArrow Y L) :
 lemma isoLimit_inv_π (g : StructuredArrow Y L) :
     h.isoLimit.inv ≫ E.left.map g.hom ≫ E.hom.app g.right =
       limit.π (StructuredArrow.proj Y L ⋙ F) g := by
-  simpa using h.conePointUniqueUpToIso_inv_comp (limit.isLimit _) g
+  simpa using! h.conePointUniqueUpToIso_inv_comp (limit.isLimit _) g
 
 end IsPointwiseRightKanExtensionAt
 
@@ -523,7 +521,6 @@ lemma IsPointwiseRightKanExtension.hasPointwiseRightKanExtension :
     HasPointwiseRightKanExtension L F :=
   fun Y => (h Y).hasPointwiseRightKanExtensionAt
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The (unique) morphism to a pointwise right Kan extension. -/
 def IsPointwiseRightKanExtension.homTo (G : RightExtension L F) : G ⟶ E :=
   CostructuredArrow.homMk
@@ -543,7 +540,7 @@ lemma IsPointwiseRightKanExtension.hom_ext
   have eq₁ := congr_app (CostructuredArrow.w f₁) X.right
   have eq₂ := congr_app (CostructuredArrow.w f₂) X.right
   dsimp at eq₁ eq₂ ⊢
-  simp only [← NatTrans.naturality_assoc, eq₁, eq₂]
+  simp [← NatTrans.naturality_assoc, eq₁, eq₂]
 
 /-- A pointwise right Kan extension is universal, i.e. it is a right Kan extension. -/
 def IsPointwiseRightKanExtension.isUniversal : E.IsUniversal :=
@@ -569,7 +566,6 @@ section
 
 variable [HasPointwiseLeftKanExtension L F]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The constructed pointwise left Kan extension when `HasPointwiseLeftKanExtension L F` holds. -/
 @[simps]
 noncomputable def pointwiseLeftKanExtension : D ⥤ H where
@@ -601,14 +597,14 @@ noncomputable def pointwiseLeftKanExtensionUnit : F ⟶ L ⋙ pointwiseLeftKanEx
   app X := colimit.ι (CostructuredArrow.proj L (L.obj X) ⋙ F)
     (CostructuredArrow.mk (𝟙 (L.obj X)))
   naturality {X₁ X₂} f := by
-    simp only [comp_obj, pointwiseLeftKanExtension_obj, comp_map,
+    simp only [comp_map,
       pointwiseLeftKanExtension_map, colimit.ι_desc, CostructuredArrow.map_mk]
     rw [id_comp]
     let φ : CostructuredArrow.mk (L.map f) ⟶ CostructuredArrow.mk (𝟙 (L.obj X₂)) :=
       CostructuredArrow.homMk f
     exact colimit.w (CostructuredArrow.proj L (L.obj X₂) ⋙ F) φ
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
 /-- The functor `pointwiseLeftKanExtension L F` is a pointwise left Kan
 extension of `F` along `L`. -/
 noncomputable def pointwiseLeftKanExtensionIsPointwiseLeftKanExtension :
@@ -631,7 +627,6 @@ instance : (pointwiseLeftKanExtension L F).IsLeftKanExtension
 instance : HasLeftKanExtension L F :=
   HasLeftKanExtension.mk _ (pointwiseLeftKanExtensionUnit L F)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An auxiliary cocone used in the lemma `pointwiseLeftKanExtension_desc_app` -/
 @[simps]
 def costructuredArrowMapCocone (G : D ⥤ H) (α : F ⟶ L ⋙ G) (Y : D) :
@@ -641,6 +636,7 @@ def costructuredArrowMapCocone (G : D ⥤ H) (α : F ⟶ L ⋙ G) (Y : D) :
     app := fun f ↦ α.app f.left ≫ G.map f.hom
     naturality := by simp [← G.map_comp] }
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma pointwiseLeftKanExtension_desc_app (G : D ⥤ H) (α : F ⟶ L ⋙ G) (Y : D) :
@@ -652,7 +648,7 @@ lemma pointwiseLeftKanExtension_desc_app (G : D ⥤ H) (α : F ⟶ L ⋙ G) (Y :
       (pointwiseLeftKanExtensionUnit L F) G α = β := by
     apply hom_ext_of_isLeftKanExtension (α := pointwiseLeftKanExtensionUnit L F)
     aesop
-  exact NatTrans.congr_app h Y
+  congrm $(h).app Y
 
 variable {F L}
 
@@ -672,7 +668,6 @@ section
 
 variable [HasPointwiseRightKanExtension L F]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The constructed pointwise right Kan extension
 when `HasPointwiseRightKanExtension L F` holds. -/
 @[simps]
@@ -705,14 +700,14 @@ noncomputable def pointwiseRightKanExtensionCounit :
   app X := limit.π (StructuredArrow.proj (L.obj X) L ⋙ F)
     (StructuredArrow.mk (𝟙 (L.obj X)))
   naturality {X₁ X₂} f := by
-    simp only [comp_obj, pointwiseRightKanExtension_obj, comp_map,
+    simp only [comp_map,
       pointwiseRightKanExtension_map, limit.lift_π, StructuredArrow.map_mk]
     rw [comp_id]
     let φ : StructuredArrow.mk (𝟙 (L.obj X₁)) ⟶ StructuredArrow.mk (L.map f) :=
       StructuredArrow.homMk f
     exact (limit.w (StructuredArrow.proj (L.obj X₁) L ⋙ F) φ).symm
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
 /-- The functor `pointwiseRightKanExtension L F` is a pointwise right Kan
 extension of `F` along `L`. -/
 noncomputable def pointwiseRightKanExtensionIsPointwiseRightKanExtension :
@@ -735,7 +730,6 @@ instance : (pointwiseRightKanExtension L F).IsRightKanExtension
 instance : HasRightKanExtension L F :=
   HasRightKanExtension.mk _ (pointwiseRightKanExtensionCounit L F)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An auxiliary cocone used in the lemma `pointwiseRightKanExtension_lift_app` -/
 @[simps]
 def structuredArrowMapCone (G : D ⥤ H) (α : L ⋙ G ⟶ F) (Y : D) :
@@ -745,6 +739,7 @@ def structuredArrowMapCone (G : D ⥤ H) (α : L ⋙ G ⟶ F) (Y : D) :
     app := fun f ↦ G.map f.hom ≫ α.app f.right
     naturality := by simp [← α.naturality, ← G.map_comp_assoc] }
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma pointwiseRightKanExtension_lift_app (G : D ⥤ H) (α : L ⋙ G ⟶ F) (Y : D) :
@@ -757,7 +752,7 @@ lemma pointwiseRightKanExtension_lift_app (G : D ⥤ H) (α : L ⋙ G ⟶ F) (Y 
       (pointwiseRightKanExtensionCounit L F) G α = β := by
     apply hom_ext_of_isRightKanExtension (α := pointwiseRightKanExtensionCounit L F)
     aesop
-  exact NatTrans.congr_app h Y
+  congrm $(h).app Y
 
 variable {F L}
 

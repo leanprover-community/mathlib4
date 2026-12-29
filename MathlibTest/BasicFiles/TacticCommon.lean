@@ -2,6 +2,9 @@ module
 
 import Mathlib.Tactic.Common
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Checks that some utilities are available already when importing `Mathlib.Tactic.Common`. -/
 
 #guard_msgs (substring := true) in
@@ -20,7 +23,7 @@ theorem test_check_tactic : True := by
 #simp only [] => 0
 
 #guard_msgs (substring := true) in
-whatsnew in
+#whats_new in
 theorem test_whatsnew : True := trivial
 
 #guard_msgs (substring := true) in

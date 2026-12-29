@@ -7,21 +7,20 @@ module
 
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaEven
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaOdd
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 
 /-!
 # The Hurwitz zeta function
 
 This file gives the definition and properties of the following two functions:
 
-* The **Hurwitz zeta function**, which is the meromorphic continuation to all `s ∈ ℂ` of the
+* The *Hurwitz zeta function*, which is the meromorphic continuation to all `s ∈ ℂ` of the
   function defined for `1 < re s` by the series
 
   `∑' n, 1 / (n + a) ^ s`
 
   for a parameter `a ∈ ℝ`, with the sum taken over all `n` such that `n + a > 0`;
 
-* the related sum, which we call the "**exponential zeta function**" (does it have a standard name?)
+* the related sum, which we call the "*exponential zeta function*" (does it have a standard name?)
 
   `∑' n : ℕ, exp (2 * π * I * n * a) / n ^ s`.
 
@@ -38,7 +37,9 @@ This file gives the definition and properties of the following two functions:
 
 @[expose] public section
 
-open Set Real Complex Filter Topology
+open Set Real Complex Filter
+
+open scoped Topology
 
 namespace HurwitzZeta
 
@@ -96,7 +97,7 @@ determining what that value is). -/
 lemma tendsto_hurwitzZeta_sub_one_div_nhds_one (a : UnitAddCircle) :
     Tendsto (fun s ↦ hurwitzZeta a s - 1 / (s - 1) / Gammaℝ s) (𝓝 1) (𝓝 (hurwitzZeta a 1)) := by
   simp only [hurwitzZeta, add_sub_right_comm]
-  refine (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
+  exact (tendsto_hurwitzZetaEven_sub_one_div_nhds_one a).add
     (differentiable_hurwitzZetaOdd a 1).continuousAt.tendsto
 
 /-- The difference of two Hurwitz zeta functions is differentiable everywhere. -/
@@ -173,7 +174,7 @@ lemma expZeta_one_sub (a : UnitAddCircle) {s : ℂ} (hs : ∀ (n : ℕ), s ≠ 1
     expZeta a (1 - s) = (2 * π) ^ (-s) * Gamma s *
     (exp (π * I * s / 2) * hurwitzZeta a s + exp (-π * I * s / 2) * hurwitzZeta (-a) s) := by
   have hs' (n : ℕ) : s ≠ -↑n := by
-    convert! hs (n + 1) using 1
+    convert hs (n + 1) using 1
     push_cast
     ring
   rw [expZeta, cosZeta_one_sub a hs, sinZeta_one_sub a hs', hurwitzZeta, hurwitzZeta,

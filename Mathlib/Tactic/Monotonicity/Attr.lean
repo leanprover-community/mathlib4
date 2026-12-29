@@ -5,10 +5,10 @@ Authors: Heather Macbeth
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.LabelAttribute
+public import Mathlib.Init
 
-/-! # The @[mono] attribute -/
+/-! # The `@[mono]` attribute -/
 
 public meta section
 
