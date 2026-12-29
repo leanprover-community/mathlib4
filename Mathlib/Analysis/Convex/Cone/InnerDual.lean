@@ -17,6 +17,7 @@ consisting of all points `y` such that `0 ≤ ⟪x, y⟫` for all `x ∈ s`.
 ## Main statements
 
 We prove the following theorems:
+
 * `ProperCone.innerDual_innerDual`: The double inner dual of a proper convex cone is itself.
 * `ProperCone.hyperplane_separation'`:
   This variant of the
@@ -69,10 +70,10 @@ lemma innerDual_univ : innerDual (univ : Set E) = ⊥ :=
 @[gcongr] lemma innerDual_le_innerDual (h : t ⊆ s) : innerDual s ≤ innerDual t :=
   fun _y hy _x hx ↦ hy (h hx)
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The inner dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `fun y ↦ ⟪x, y⟫`. -/
 lemma innerDual_singleton (x : E) :
-    innerDual ({x} : Set E) = (positive ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
+    innerDual ({x} : Set E) = (nonneg ℝ ℝ).comap (innerSL ℝ x) := by ext; simp
 
 lemma innerDual_union (s t : Set E) : innerDual (s ∪ t) = innerDual s ⊓ innerDual t :=
   le_antisymm (le_inf (fun _ hx _ hy ↦ hx <| .inl hy) fun _ hx _ hy ↦ hx <| .inr hy)
@@ -91,27 +92,23 @@ lemma innerDual_sUnion (S : Set (Set E)) : innerDual (⋃₀ S) = sInf (innerDua
 
 /-! ### Farkas' lemma and double dual of a cone in a Hilbert space -/
 
-/-- Geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem hyperplane_separation' (C : ProperCone ℝ E) (hx₀ : x₀ ∉ C) :
     ∃ y, (∀ x ∈ C, 0 ≤ ⟪x, y⟫) ∧ ⟪x₀, y⟫ < 0 := by
   obtain ⟨f, hf, hf₀⟩ := C.hyperplane_separation_point hx₀
   refine ⟨(InnerProductSpace.toDual ℝ E).symm f, ?_⟩
   simpa [← real_inner_comm _ ((InnerProductSpace.toDual ℝ E).symm f), *]
 
-@[deprecated (since := "2026-03-23")] alias
-  _root_.ConvexCone.hyperplane_separation_of_nonempty_of_isClosed_of_notMem :=
-  hyperplane_separation'
-
 /-- The inner dual of inner dual of a proper cone is itself. -/
 @[simp] theorem innerDual_innerDual (C : ProperCone ℝ E) :
     innerDual (innerDual (C : Set E)) = C := by
-  simpa using C.dual_flip_dual (innerₗ E)
+  simpa using! C.dual_flip_dual (innerₗ E)
 
 open scoped InnerProductSpace
 
-/-- Relative geometric interpretation of **Farkas' lemma**. Also stronger version of the
-**Hahn-Banach separation theorem** for proper cones. -/
+/-- Relative geometric interpretation of *Farkas' lemma*. Also stronger version of the
+*Hahn-Banach separation theorem* for proper cones. -/
 theorem relative_hyperplane_separation {C : ProperCone ℝ E} {f : E →L[ℝ] F} {b : F} :
     b ∈ C.map f ↔ ∀ y : F, f.adjoint y ∈ innerDual C → 0 ≤ ⟪b, y⟫_ℝ where
   mp := by

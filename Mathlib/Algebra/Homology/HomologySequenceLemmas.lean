@@ -25,7 +25,6 @@ in terms of properties of the other two in the same or neighboring degrees.
 
 So far, we state only four lemmas for `φ.τ₃`. Eight more similar lemmas
 for `φ.τ₁` and `φ.τ₂` shall also be obtained (TODO).
-
 -/
 
 @[expose] public section
@@ -83,16 +82,15 @@ lemma composableArrows₅_exact (i j : ι) (hij : c.Rel i j) :
       (exact_of_δ₀ (hS₁.homology_exact₁ i j hij).exact_toComposableArrows
         (hS₁.homology_exact₂ j).exact_toComposableArrows))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The map between the exact sequences `S₁.X₁.homology i ⟶ S₁.X₂.homology i ⟶ S₁.X₃.homology i`
 and `S₂.X₁.homology i ⟶ S₂.X₂.homology i ⟶ S₂.X₃.homology i` that is induced by `φ : S₁ ⟶ S₂`. -/
 @[simp]
 noncomputable def mapComposableArrows₂ (i : ι) : composableArrows₂ S₁ i ⟶ composableArrows₂ S₂ i :=
   homMk₂ (homologyMap φ.τ₁ i) (homologyMap φ.τ₂ i) (homologyMap φ.τ₃ i) (by
     dsimp
-    simp only [← homologyMap_comp, φ.comm₁₂]) (by
+    simp [← homologyMap_comp, φ.comm₁₂]) (by
     dsimp [Precomp.map]
-    simp only [← homologyMap_comp, φ.comm₂₃])
+    simp [← homologyMap_comp, φ.comm₂₃])
 
 /-- The map `composableArrows₅ hS₁ i j hij ⟶ composableArrows₅ hS₂ i j hij` of exact
 sequences induced by a morphism `φ : S₁ ⟶ S₂` between short exact short complexes of

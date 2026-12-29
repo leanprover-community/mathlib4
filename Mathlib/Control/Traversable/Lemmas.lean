@@ -18,11 +18,10 @@ This file proves basic properties of traversable and applicative functors and de
 
 ## References
 
-Inspired by [The Essence of the Iterator Pattern][gibbons2009].
+Inspired by {cite "gibbons2009"}[The Essence of the Iterator Pattern].
 -/
 
 @[expose] public section
-
 
 universe u
 

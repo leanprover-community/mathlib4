@@ -9,6 +9,7 @@ public import Mathlib.CategoryTheory.Functor.Category
 
 /-!
 # Thin categories
+
 A thin category (also known as a sparse category) is a category with at most one morphism between
 each pair of objects.
 Examples include posets, but also some indexing categories (diagrams) for special shapes of
@@ -22,7 +23,6 @@ in each direction.
 
 @[expose] public section
 
-
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
@@ -35,8 +35,11 @@ variable [CategoryStruct.{v₁} C] [Quiver.IsThin C]
 
 /-- Construct a category instance from a `CategoryStruct`, using the fact that
     hom spaces are subsingletons to prove the axioms. -/
-@[implicit_reducible]
-def thin_category : Category C where
+@[instance_reducible]
+def thinCategory : Category C where
+
+@[deprecated (since := "2026-12-21")]
+alias thin_category := thinCategory
 
 end
 
@@ -51,10 +54,13 @@ instance functor_thin : Quiver.IsThin (D ⥤ C) := fun _ _ =>
   ⟨fun α β => NatTrans.ext (by subsingleton)⟩
 
 /-- To show `X ≅ Y` in a thin category, it suffices to just give any morphism in each direction. -/
-def iso_of_both_ways {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
+def isoOfBothWays {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
     X ≅ Y where
   hom := f
   inv := g
+
+@[deprecated (since := "2026-12-21")]
+alias iso_of_both_ways := isoOfBothWays
 
 instance subsingleton_iso {X Y : C} : Subsingleton (X ≅ Y) :=
   ⟨by

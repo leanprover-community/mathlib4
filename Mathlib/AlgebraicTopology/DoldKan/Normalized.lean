@@ -8,11 +8,10 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorN
 
 /-!
-
 # Comparison with the normalized Moore complex functor
 
 In this file, we show that when the category `A` is abelian,
-there is an isomorphism `N₁_iso_normalizedMooreComplex_comp_toKaroubi` between
+there is an isomorphism `N₁IsoNormalizedMooreComplexCompToKaroubi` between
 the functor `N₁ : SimplicialObject A ⥤ Karoubi (ChainComplex A ℕ)`
 defined in `FunctorN.lean` and the composition of
 `normalizedMooreComplex A` with the inclusion
@@ -24,14 +23,14 @@ the Dold-Kan equivalence
 with a functor (definitionally) equal to `normalizedMooreComplex A`.
 
 (See `Equivalence.lean` for the general strategy of proof of the Dold-Kan equivalence.)
-
 -/
 
 @[expose] public section
 
-
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Subobject CategoryTheory.Idempotents DoldKan
+  CategoryTheory.Subobject CategoryTheory.Idempotents
+
+open scoped DoldKan
 
 noncomputable section
 
@@ -52,7 +51,7 @@ theorem HigherFacesVanish.inclusionOfMooreComplexMap (n : ℕ) :
 
 theorem factors_normalizedMooreComplex_PInfty (n : ℕ) :
     Subobject.Factors (NormalizedMooreComplex.objX X n) (PInfty.f n) := by
-  rcases n with _ | n
+  rcases n with - | n
   · apply top_factors
   · rw [PInfty_f, NormalizedMooreComplex.objX, finset_inf_factors]
     intro i _
@@ -72,10 +71,13 @@ def PInftyToNormalizedMooreComplex (X : SimplicialObject A) : K[X] ⟶ N[X] :=
       ← alternatingFaceMapComplex_obj_d]
     exact PInfty.comm (n + 1) n
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem PInftyToNormalizedMooreComplex_comp_inclusionOfMooreComplexMap (X : SimplicialObject A) :
     PInftyToNormalizedMooreComplex X ≫ inclusionOfMooreComplexMap X = PInfty := by cat_disch
 
+set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 theorem PInftyToNormalizedMooreComplex_naturality {X Y : SimplicialObject A} (f : X ⟶ Y) :
@@ -83,7 +85,7 @@ theorem PInftyToNormalizedMooreComplex_naturality {X Y : SimplicialObject A} (f 
       PInftyToNormalizedMooreComplex X ≫ NormalizedMooreComplex.map f := by
   cat_disch
 
-set_option backward.isDefEq.respectTransparency false in
+set_option backward.defeqAttrib.useBackward true in
 @[reassoc (attr := simp)]
 theorem PInfty_comp_PInftyToNormalizedMooreComplex (X : SimplicialObject A) :
     PInfty ≫ PInftyToNormalizedMooreComplex X = PInftyToNormalizedMooreComplex X := by cat_disch
@@ -96,12 +98,13 @@ theorem inclusionOfMooreComplexMap_comp_PInfty (X : SimplicialObject A) :
     simp only [comp_id]
   · exact (HigherFacesVanish.inclusionOfMooreComplexMap n).comp_P_eq_self
 
+set_option backward.defeqAttrib.useBackward true in
 instance : Mono (inclusionOfMooreComplexMap X) :=
   ⟨fun _ _ hf => by
     ext n
     dsimp
     ext
-    exact HomologicalComplex.congr_hom hf n⟩
+    congrm $(hf).f n⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- `inclusionOfMooreComplexMap X` is a split mono. -/
@@ -120,7 +123,7 @@ set_option backward.isDefEq.respectTransparency false in
 the functor `N₁ : SimplicialObject A ⥤ Karoubi (ChainComplex A ℕ)` defined
 using `PInfty` identifies to the composition of the normalized Moore complex functor
 and the inclusion in the Karoubi envelope. -/
-def N₁_iso_normalizedMooreComplex_comp_toKaroubi : N₁ ≅ normalizedMooreComplex A ⋙ toKaroubi _ where
+def N₁IsoNormalizedMooreComplexCompToKaroubi : N₁ ≅ normalizedMooreComplex A ⋙ toKaroubi _ where
   hom :=
     { app := fun X => { f := PInftyToNormalizedMooreComplex X } }
   inv :=
@@ -137,6 +140,9 @@ def N₁_iso_normalizedMooreComplex_comp_toKaroubi : N₁ ≅ normalizedMooreCom
       inclusionOfMooreComplexMap_comp_PInfty]
     dsimp only [Functor.comp_obj, toKaroubi]
     rw [id_comp]
+
+@[deprecated (since := "2026-12-21")]
+alias N₁_iso_normalizedMooreComplex_comp_toKaroubi := N₁IsoNormalizedMooreComplexCompToKaroubi
 
 end DoldKan
 

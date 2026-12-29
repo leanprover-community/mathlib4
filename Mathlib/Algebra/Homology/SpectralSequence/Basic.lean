@@ -6,7 +6,6 @@ Authors: Joël Riou
 module
 
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Algebra.Homology.SpectralSequence.ComplexShape
 
 /-!
@@ -19,7 +18,6 @@ for the objects on each page (e.g. `κ := ℤ × ℤ` or `κ := ℕ × ℕ`).
 A spectral sequence is defined as the data of a sequence of homological complexes
 (the pages) and a sequence of isomorphisms between the homology of a page and the
 next page.
-
 -/
 
 @[expose] public section
@@ -87,7 +85,7 @@ variable (C c r₀)
 
 /-- The functor `SpectralSequence C c r₀ ⥤ HomologicalComplex C (c r)` which
 sends a spectral sequence to its `r`th page. -/
-@[simps]
+@[simps, implicit_reducible]
 def pageFunctor (r : ℤ) (hr : r₀ ≤ r := by lia) :
     SpectralSequence C c r₀ ⥤ HomologicalComplex C (c r) where
   obj E := E.page r

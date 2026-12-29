@@ -5,12 +5,11 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.Localization.LocalizationLocalization
-public import Mathlib.RingTheory.Localization.Submodule
 public import Mathlib.RingTheory.LocalProperties.Submodule
+public import Mathlib.RingTheory.Localization.Submodule
 public import Mathlib.RingTheory.RingHomProperties
+
+import Mathlib.RingTheory.Localization.LocalizationLocalization
 
 /-!
 # Local properties of commutative rings
@@ -41,7 +40,6 @@ In this file, we define local properties in general.
 
 * The triviality of an ideal or an element:
   `ideal_eq_bot_of_localization`, `eq_zero_of_localization`
-
 -/
 
 @[expose] public section
@@ -98,22 +96,26 @@ def RingHom.LocalizationAwayPreserves :=
     [IsLocalization.Away (f r) S'],
     P f → P (IsLocalization.Away.map R' S' f r : R' →+* S')
 
-/-- A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpan`
+/--
+A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpan`
 if `P` holds for `R →+* S` whenever there exists a finite set `{ r }` that spans `R` such that
 `P` holds for `Rᵣ →+* Sᵣ`.
 
 Note that this is equivalent to `RingHom.OfLocalizationSpan` via
-`RingHom.ofLocalizationSpan_iff_finite`, but this is easier to prove. -/
+`RingHom.ofLocalizationSpan_iff_finite`, but this is easier to prove.
+-/
 def RingHom.OfLocalizationFiniteSpan :=
   ∀ ⦃R S : Type u⦄ [CommRing R] [CommRing S] (f : R →+* S) (s : Finset R)
     (_ : Ideal.span (s : Set R) = ⊤) (_ : ∀ r : s, P (Localization.awayMap f r)), P f
 
-/-- A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpan`
+/--
+A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpan`
 if `P` holds for `R →+* S` whenever there exists a set `{ r }` that spans `R` such that
 `P` holds for `Rᵣ →+* Sᵣ`.
 
 Note that this is equivalent to `RingHom.OfLocalizationFiniteSpan` via
-`RingHom.ofLocalizationSpan_iff_finite`, but this has less restrictions when applying. -/
+`RingHom.ofLocalizationSpan_iff_finite`, but this has less restrictions when applying.
+-/
 def RingHom.OfLocalizationSpan :=
   ∀ ⦃R S : Type u⦄ [CommRing R] [CommRing S] (f : R →+* S) (s : Set R) (_ : Ideal.span s = ⊤)
     (_ : ∀ r : s, P (Localization.awayMap f r)), P f
@@ -151,23 +153,27 @@ def RingHom.StableUnderCompositionWithLocalizationAway : Prop :=
   StableUnderCompositionWithLocalizationAwaySource P ∧
     StableUnderCompositionWithLocalizationAwayTarget P
 
-/-- A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpanTarget`
+/--
+A property `P` of ring homs satisfies `RingHom.OfLocalizationFiniteSpanTarget`
 if `P` holds for `R →+* S` whenever there exists a finite set `{ r }` that spans `S` such that
 `P` holds for `R →+* Sᵣ`.
 
 Note that this is equivalent to `RingHom.OfLocalizationSpanTarget` via
-`RingHom.ofLocalizationSpanTarget_iff_finite`, but this is easier to prove. -/
+`RingHom.ofLocalizationSpanTarget_iff_finite`, but this is easier to prove.
+-/
 def RingHom.OfLocalizationFiniteSpanTarget : Prop :=
   ∀ ⦃R S : Type u⦄ [CommRing R] [CommRing S] (f : R →+* S) (s : Finset S)
     (_ : Ideal.span (s : Set S) = ⊤)
     (_ : ∀ r : s, P ((algebraMap S (Localization.Away (r : S))).comp f)), P f
 
-/-- A property `P` of ring homs satisfies `RingHom.OfLocalizationSpanTarget`
+/--
+A property `P` of ring homs satisfies `RingHom.OfLocalizationSpanTarget`
 if `P` holds for `R →+* S` whenever there exists a set `{ r }` that spans `S` such that
 `P` holds for `R →+* Sᵣ`.
 
 Note that this is equivalent to `RingHom.OfLocalizationFiniteSpanTarget` via
-`RingHom.ofLocalizationSpanTarget_iff_finite`, but this has less restrictions when applying. -/
+`RingHom.ofLocalizationSpanTarget_iff_finite`, but this has less restrictions when applying.
+-/
 def RingHom.OfLocalizationSpanTarget : Prop :=
   ∀ ⦃R S : Type u⦄ [CommRing R] [CommRing S] (f : R →+* S) (s : Set S) (_ : Ideal.span s = ⊤)
     (_ : ∀ r : s, P ((algebraMap S (Localization.Away (r : S))).comp f)), P f
@@ -225,7 +231,7 @@ lemma RingHom.OfLocalizationSpan.mk (hP : RingHom.RespectsIso P)
   let _ := fun r : R => (Localization.awayMap (algebraMap R S) r).toAlgebra
   refine H s hs (fun r hr ↦ ?_)
   have : algebraMap (Localization.Away r) (Localization.Away r ⊗[R] S) =
-      ((IsLocalization.Away.tensorRightEquiv S r (Localization.Away r)).symm : _ →+* _).comp
+      ((IsLocalization.Away.tensorRightEquiv S r (Localization.Away r)).symm).toRingHom.comp
         (algebraMap (Localization.Away r) (Localization.Away (algebraMap R S r))) := by
     apply IsLocalization.ringHom_ext (Submonoid.powers r)
     ext
@@ -258,10 +264,10 @@ lemma RingHom.HoldsForLocalization.isLocalizationMap
     {f : R →+* S} (hy : M ≤ Submonoid.comap f T) (hf : P f) :
     P (IsLocalization.map (S := R') S' f hy) := by
   have hle : Submonoid.map f M ≤ T := by simpa [Submonoid.map_le_iff_le_comap]
-  letI : Algebra (Localization (M.map f)) S' :=
+  let : Algebra (Localization (M.map f)) S' :=
     IsLocalization.localizationAlgebraOfSubmonoidLe _ _ (M.map f) T hle
   have : IsScalarTower S (Localization (Submonoid.map f M)) S' :=
-    IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ _
+    IsLocalization.localization_isScalarTower_of_submonoid_le ..
   have : IsLocalization (T.map (algebraMap S (Localization (M.map f)))) S' :=
     IsLocalization.isLocalization_of_submonoid_le _ _ (M.map f) T hle
   have heq : IsLocalization.map (S := R') S' f hy =
@@ -286,7 +292,7 @@ end HoldsForLocalization
 theorem RingHom.HoldsForLocalizationAway.of_bijective
     (H : RingHom.HoldsForLocalizationAway P) (hf : Function.Bijective f) :
     P f := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   have := IsLocalization.of_le_isUnit (S := .powers (1 : R)) (by simp)
   have := IsLocalization.isLocalization_of_algEquiv (.powers (1 : R))
     (AlgEquiv.ofBijective (Algebra.ofId R S) hf)
@@ -312,38 +318,37 @@ lemma RingHom.LocalizationAwayPreserves.respectsIso
     (hP : LocalizationAwayPreserves P) :
     RespectsIso P where
   left {R S T} _ _ _ f e hf := by
-    letI := e.toRingHom.toAlgebra
+    let := e.toRingHom.toAlgebra
     have : IsLocalization.Away (1 : R) R :=
       IsLocalization.away_of_isUnit_of_bijective _ isUnit_one (Equiv.refl _).bijective
     have : IsLocalization.Away (f 1) T :=
       IsLocalization.away_of_isUnit_of_bijective _ (by simp) e.bijective
-    convert! hP f 1 R T hf
+    convert hP f 1 R T hf
     trans (IsLocalization.Away.map R T f 1).comp (algebraMap R R)
     · rw [IsLocalization.Away.map, IsLocalization.map_comp]; rfl
     · rfl
   right {R S T} _ _ _ f e hf := by
-    letI := e.symm.toRingHom.toAlgebra
+    let := e.symm.toRingHom.toAlgebra
     have : IsLocalization.Away (1 : S) R :=
       IsLocalization.away_of_isUnit_of_bijective _ isUnit_one e.symm.bijective
     have : IsLocalization.Away (f 1) T :=
       IsLocalization.away_of_isUnit_of_bijective _ (by simp) (Equiv.refl _).bijective
-    convert! hP f 1 R T hf
-    have : RingHomInvPair (e : R →+* S) e.symm := RingHomInvPair.of_ringEquiv _
+    convert hP f 1 R T hf
     have : (IsLocalization.Away.map R T f 1).comp e.symm.toRingHom = f :=
       IsLocalization.map_comp ..
     conv_lhs => rw [← this, RingHom.comp_assoc]
-    simp only [RingEquiv.toRingHom_eq_coe, RingHomCompTriple.comp_eq]
+    simp [RingHomCompTriple.comp_eq]
 
 lemma RingHom.StableUnderCompositionWithLocalizationAway.respectsIso
     (hP : StableUnderCompositionWithLocalizationAway P) :
     RespectsIso P where
   left {R S T} _ _ _ f e hf := by
-    letI := e.toRingHom.toAlgebra
+    let := e.toRingHom.toAlgebra
     have : IsLocalization.Away (1 : S) T :=
       IsLocalization.away_of_isUnit_of_bijective _ isUnit_one e.bijective
     exact hP.right T (1 : S) f hf
   right {R S T} _ _ _ f e hf := by
-    letI := e.toRingHom.toAlgebra
+    let := e.toRingHom.toAlgebra
     have : IsLocalization.Away (1 : R) S :=
       IsLocalization.away_of_isUnit_of_bijective _ isUnit_one e.bijective
     exact hP.left S (1 : R) f hf
@@ -356,7 +361,6 @@ theorem RingHom.PropertyIsLocal.respectsIso (hP : RingHom.PropertyIsLocal @P) :
 theorem RingHom.LocalizationPreserves.away (H : RingHom.LocalizationPreserves @P) :
     RingHom.LocalizationAwayPreserves P := by
   intro R S _ _ f r R' S' _ _ _ _ _ _ hf
-  have : IsLocalization ((Submonoid.powers r).map f) S' := by rw [Submonoid.map_powers]; assumption
   exact H f (Submonoid.powers r) R' S' hf
 
 lemma RingHom.PropertyIsLocal.HoldsForLocalizationAway (hP : RingHom.PropertyIsLocal @P)
@@ -376,7 +380,7 @@ theorem RingHom.OfLocalizationSpanTarget.ofLocalizationSpan
   apply_fun Ideal.map f at hs
   rw [Ideal.map_span, Ideal.map_top] at hs
   apply hP _ _ hs
-  rintro ⟨_, r, hr, rfl⟩
+  rintro ⟨-, r, hr, rfl⟩
   rw [← IsLocalization.map_comp (M := Submonoid.powers r) (S := Localization.Away r)
     (T := Submonoid.powers (f r))]
   · apply hP' _ r
@@ -423,6 +427,7 @@ lemma RingHom.OfLocalizationSpan.ofIsLocalization'
   exact ⟨Rᵣ, Sᵣ, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, IsLocalization.Away.map Rᵣ Sᵣ f r, IsLocalization.map_comp _, hf⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization
     (hP : RingHom.OfLocalizationSpanTarget P) (hP' : RingHom.RespectsIso P)
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (s : Set S) (hs : Ideal.span s = ⊤)
@@ -431,9 +436,8 @@ lemma RingHom.OfLocalizationSpanTarget.ofIsLocalization
   apply hP _ s hs
   intro r
   obtain ⟨T, _, _, _, hT⟩ := hT r
-  convert! hP'.1 _ (Localization.algEquiv (R := S) (Submonoid.powers (r : S)) T).symm.toRingEquiv hT
-  rw [← RingHom.comp_assoc, RingEquiv.toRingHom_eq_coe,
-    AlgEquiv.toRingEquiv_toRingHom, Localization.coe_algEquiv_symm, IsLocalization.map_comp,
+  convert hP'.1 _ (Localization.algEquiv (R := S) (Submonoid.powers (r : S)) T).symm.toRingEquiv hT
+  rw [← RingHom.comp_assoc, Localization.toRingHom_symm_algEquiv, IsLocalization.map_comp,
     RingHom.comp_id]
 
 section
@@ -500,9 +504,9 @@ lemma RingHom.IsStableUnderBaseChange.isLocalization_map (M : Submonoid R) [IsLo
     P (IsLocalization.map Sᵣ f M.le_comap_map : Rᵣ →+* Sᵣ) := by
   algebraize [f, IsLocalization.map (S := Rᵣ) Sᵣ f M.le_comap_map,
     (IsLocalization.map (S := Rᵣ) Sᵣ f M.le_comap_map).comp (algebraMap R Rᵣ)]
-  haveI : IsScalarTower R S Sᵣ := IsScalarTower.of_algebraMap_eq'
+  have : IsScalarTower R S Sᵣ := IsScalarTower.of_algebraMap_eq'
     (IsLocalization.map_comp M.le_comap_map)
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid S M) Sᵣ :=
+  have : IsLocalization (Algebra.algebraMapSubmonoid S M) Sᵣ :=
     inferInstanceAs <| IsLocalization (M.map f) Sᵣ
   apply hP.of_isLocalization M hf
 
@@ -520,10 +524,6 @@ section Ideal
 
 variable {R : Type*} (S : Type*) [CommSemiring R] [CommSemiring S] [Algebra R S]
 variable (p : Submonoid R) [IsLocalization p S]
-
-theorem Ideal.localized'_eq_map (I : Ideal R) :
-    Submodule.localized' S p (Algebra.linearMap R S) I = I.map (algebraMap R S) := by
-  rw [map, span, Submodule.localized'_eq_span, Algebra.coe_linearMap]
 
 theorem Ideal.localized₀_eq_restrictScalars_map (I : Ideal R) :
     Submodule.localized₀ p (Algebra.linearMap R S) I = (I.map (algebraMap R S)).restrictScalars R :=

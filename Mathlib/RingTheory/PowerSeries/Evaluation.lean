@@ -7,7 +7,6 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 public import Mathlib.RingTheory.PowerSeries.PiTopology
-public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-! # Evaluation of power series
 
@@ -41,7 +40,6 @@ the following lemmas furnish the properties of evaluation:
 * `PowerSeries.eval₂_eq_tsum`: the evaluation is given by the sum of its monomials, evaluated.
 
 We refer to the documentation of `MvPowerSeries.eval₂` for more details.
-
 -/
 
 @[expose] public section
@@ -93,7 +91,7 @@ theorem HasEval.mul_right [IsLinearTopology S S]
   simp only [hasEval_iff] at hx ⊢
   exact hx.mul_right _
 
-/-- [Bourbaki, *Algebra*, chap. 4, §4, n°3, Prop. 4 (i) (a & b)][bourbaki1981]. -/
+/-- {cite "bourbaki1981"}[Bourbaki, _Algebra_, chap. 4, §4, n°3, Prop. 4 (i) (a & b)]. -/
 theorem HasEval.map (hφ : Continuous φ) {a : R} (ha : HasEval a) :
     HasEval (φ a) := by
   simp only [hasEval_iff] at ha ⊢
@@ -103,7 +101,6 @@ protected theorem HasEval.X :
     HasEval (X : R⟦X⟧) := by
   rw [hasEval_iff]
   exact MvPowerSeries.HasEval.X
-
 
 variable [IsTopologicalRing S] [IsLinearTopology S S]
 
@@ -125,10 +122,12 @@ variable (φ : R →+* S) (a : S)
 
 variable [UniformSpace R] [UniformSpace S]
 
-/-- Evaluation of a power series `f` at a point `a`.
+/--
+Evaluation of a power series `f` at a point `a`.
 
 It coincides with the evaluation of `f` as a polynomial if `f` is the coercion of a polynomial.
-Otherwise, it is only relevant if `φ` is continuous and `a` is topologically nilpotent. -/
+Otherwise, it is only relevant if `φ` is continuous and `a` is topologically nilpotent.
+-/
 noncomputable def eval₂ : PowerSeries R → S :=
   MvPowerSeries.eval₂ φ (fun _ ↦ a)
 
@@ -179,7 +178,7 @@ theorem hasSum_eval₂ (hφ : Continuous φ) (ha : HasEval a) (f : PowerSeries R
   have := MvPowerSeries.hasSum_eval₂ hφ (hasEval ha) f
   simp only [PowerSeries.eval₂]
   rw [← (Finsupp.single_injective ()).hasSum_iff] at this
-  · convert! this; simp; congr
+  · convert this; simp
   · intro d hd
     exact False.elim (hd ⟨d (), by ext; simp⟩)
 
@@ -200,7 +199,7 @@ theorem comp_eval₂ (hφ : Continuous φ) (ha : HasEval a)
     [CommRing T] [IsTopologicalRing T] [IsLinearTopology T T] [IsUniformAddGroup T]
     {ε : S →+* T} (hε : Continuous ε) :
     ε ∘ eval₂ φ a = eval₂ (ε.comp φ) (ε a) := by
-  refine eval₂_unique (by simp only [RingHom.coe_comp, hε.comp hφ]) (ha.map hε)
+  refine eval₂_unique (by simp [hε.comp hφ]) (ha.map hε)
     (hε.comp (continuous_eval₂ hφ ha)) (fun p ↦ ?_)
   simpa [Function.comp_apply, eval₂_coe] using p.hom_eval₂ φ ε a
 

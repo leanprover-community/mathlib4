@@ -15,11 +15,11 @@ public import Mathlib.Order.Filter.Ultrafilter.Defs
 
 ## Main Definitions
 
-- `FirstOrder.Language.Ultraproduct.Structure` is the ultraproduct structure on `Filter.Product`.
+* `FirstOrder.Language.Ultraproduct.Structure` is the ultraproduct structure on `Filter.Product`.
 
 ## Main Results
 
-- Łoś's Theorem: `FirstOrder.Language.Ultraproduct.sentence_realize`. An ultraproduct models a
+* Łoś's Theorem: `FirstOrder.Language.Ultraproduct.sentence_realize`. An ultraproduct models a
   sentence `φ` if and only if the set of structures in the product that model `φ` is in the
   ultrafilter.
 
@@ -53,19 +53,19 @@ instance setoidPrestructure : L.Prestructure ((u : Filter α).productSetoid M) :
         RelMap := fun {_} r x => ∀ᶠ a : α in u, RelMap r fun i => x i a }
     fun_equiv := fun {n} f x y xy => by
       refine mem_of_superset (iInter_mem.2 xy) fun a ha => ?_
-      simp only [Set.mem_iInter, Set.mem_setOf_eq] at ha
-      simp only [Set.mem_setOf_eq, ha]
+      simp only [Set.mem_iInter, Set.mem_ofPred_eq] at ha
+      simp only [Set.mem_ofPred_eq, ha]
     rel_equiv := fun {n} r x y xy => by
       rw [← iff_eq_eq]
       refine ⟨fun hx => ?_, fun hy => ?_⟩
       · refine mem_of_superset (inter_mem hx (iInter_mem.2 xy)) ?_
         rintro a ⟨ha1, ha2⟩
-        simp only [Set.mem_iInter, Set.mem_setOf_eq] at *
+        simp only [Set.mem_iInter, Set.mem_ofPred_eq] at *
         rw [← funext ha2]
         exact ha1
       · refine mem_of_superset (inter_mem hy (iInter_mem.2 xy)) ?_
         rintro a ⟨ha1, ha2⟩
-        simp only [Set.mem_iInter, Set.mem_setOf_eq] at *
+        simp only [Set.mem_iInter, Set.mem_ofPred_eq] at *
         rw [funext ha2]
         exact ha1 }
 
@@ -149,7 +149,7 @@ theorem realize_formula_cast {β : Type*} (φ : L.Formula β) (x : β → ∀ a,
   simp_rw [Formula.Realize, ← boundedFormula_realize_cast φ x, iff_eq_eq]
   exact congr rfl (Subsingleton.elim _ _)
 
-/-- **Łoś's Theorem**: A sentence is true in an ultraproduct if and only if the set of structures
+/-- *Łoś's Theorem*: A sentence is true in an ultraproduct if and only if the set of structures
 it is true in is in the ultrafilter. -/
 theorem sentence_realize (φ : L.Sentence) :
     (u : Filter α).Product M ⊨ φ ↔ ∀ᶠ a : α in u, M a ⊨ φ := by

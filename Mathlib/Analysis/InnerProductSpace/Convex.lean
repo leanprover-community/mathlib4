@@ -5,7 +5,7 @@ Authors: Zhouhang Zhou, Sébastien Gouëzel, Frédéric Dupuis
 -/
 module
 
-public import Mathlib.Analysis.Convex.Uniform
+public import Mathlib.Analysis.Convex.Uniform.Space
 public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
@@ -13,23 +13,21 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 ## Main results
 
-- `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
+* `InnerProductSpace.toUniformConvexSpace`: an inner product space is a uniformly convex space.
 
 ## Tags
 
 inner product space, Hilbert space, norm
-
 -/
 
 public section
 
-
 noncomputable section
 
-open RCLike Real Filter Topology ComplexConjugate Finsupp
+open Real
 open LinearMap (BilinForm)
 
-variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+variable {F : Type*}
   [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
 -- See note [lower instance priority]

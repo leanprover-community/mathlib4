@@ -22,6 +22,7 @@ We verify that the endomorphisms of that single object recovers the original mon
 One could go much further: the bicategory of monoidal categories
 (equipped with monoidal functors and monoidal natural transformations)
 is equivalent to the bicategory consisting of
+
 * single object bicategories,
 * pseudofunctors, and
 * (oplax) natural transformations `η` such that `η.app Unit.unit = 𝟙 _`.
@@ -65,7 +66,8 @@ namespace MonoidalSingleObj
 protected def star : MonoidalSingleObj C :=
   Unit.unit
 
-/-- The monoidal functor from the endomorphisms of the single object
+/--
+The monoidal functor from the endomorphisms of the single object
 when we promote a monoidal category to a single object bicategory,
 to the original monoidal category.
 
@@ -76,11 +78,13 @@ def endMonoidalStarFunctor : (EndMonoidal (MonoidalSingleObj.star C)) ⥤ C wher
   obj X := X
   map f := f
 
+set_option backward.defeqAttrib.useBackward true in
 instance : (endMonoidalStarFunctor C).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := Iso.refl _
       μIso := fun _ _ ↦ Iso.refl _ }
 
+set_option backward.defeqAttrib.useBackward true in
 /-- The equivalence between the endomorphisms of the single object
 when we promote a monoidal category to a single object bicategory,
 and the original monoidal category.

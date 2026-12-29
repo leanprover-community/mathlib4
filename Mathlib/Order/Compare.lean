@@ -5,14 +5,12 @@ Authors: Mario Carneiro
 -/
 module
 
-public import Mathlib.Data.Ordering.Basic
 public import Mathlib.Order.OrderDual
 
 /-!
 # Comparison
 
 This file provides basic results about orderings and comparison in linear orders.
-
 
 ## Definitions
 
@@ -23,7 +21,6 @@ This file provides basic results about orderings and comparison in linear orders
 -/
 
 @[expose] public section
-
 
 variable {α β : Type*}
 
@@ -148,7 +145,7 @@ theorem cmp_ofDual [LT α] [DecidableLT α] (x y : αᵒᵈ) : cmp (ofDual x) (o
   rfl
 
 /-- Generate a linear order structure from a preorder and `cmp` function. -/
-@[implicit_reducible]
+@[instance_reducible]
 def linearOrderOfCompares [Preorder α] (cmp : α → α → Ordering)
     (h : ∀ a b, (cmp a b).Compares a b) : LinearOrder α :=
   let H : DecidableLE α := fun a b => decidable_of_iff _ (h a b).ne_gt

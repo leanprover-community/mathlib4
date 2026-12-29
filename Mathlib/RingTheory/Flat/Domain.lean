@@ -5,8 +5,9 @@ Authors: Andrew Yang
 -/
 module
 
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.RingTheory.Flat.Localization
+
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Flat modules in domains
@@ -44,15 +45,12 @@ lemma TensorProduct.map_injective_of_flat_flat_of_isDomain
   have H₆ := Module.Flat.rTensor_preserves_injective_linearMap (M := P ⊗[R] Q)
     (Algebra.linearMap R K) (FaithfulSMul.algebraMap_injective R K)
   have H₇ := (TensorProduct.lid R (P ⊗[R] Q)).symm.injective
-  convert! H₅.comp <| H₃.comp <| H₁.comp <| H₂.comp <| H₄.comp <| H₆.comp <| H₇
+  convert H₅.comp <| H₃.comp <| H₁.comp <| H₂.comp <| H₄.comp <| H₆.comp H₇
   dsimp only [← LinearMap.coe_comp, ← LinearEquiv.coe_toLinearMap,
     ← @LinearMap.coe_restrictScalars R K]
   congr! 1
   ext p q
-  -- `simp` solves the goal but it times out
-  change (1 : K) ⊗ₜ[R] (f p ⊗ₜ[R] g q) = (AlgebraTensorModule.assoc R R K K M N)
-    (((1 : K) • (algebraMap R K) 1 ⊗ₜ[R] f p) ⊗ₜ[R] g q)
-  simp only [map_one, one_smul, AlgebraTensorModule.assoc_tmul]
+  simp
 
 variable {ι κ : Type*} {v : ι → M} {w : κ → N} {s : Set ι} {t : Set κ}
 
@@ -62,7 +60,7 @@ See `LinearIndependent.tmul_of_flat_left`. -/
 lemma LinearIndependent.tmul_of_isDomain (hv : LinearIndependent R v) (hw : LinearIndependent R w) :
     LinearIndependent R fun i : ι × κ ↦ v i.1 ⊗ₜ[R] w i.2 := by
   rw [LinearIndependent]
-  convert!
+  convert
     (TensorProduct.map_injective_of_flat_flat_of_isDomain _ _ hv hw).comp
       (finsuppTensorFinsupp' _ _ _).symm.injective
   rw [← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp]
