@@ -12,9 +12,9 @@ public import Mathlib.CategoryTheory.Sites.Point.Skyscraper
 /-!
 # The skyscraper sheaf of modules at a point of a topos
 
-Given a point `Φ` of a site `(C, J)` and a sheaf of rings `R`, and `M` a module over the fiber of
-`R` at `P`, we construct the sheaf of modules  structure on the skyscraper sheaf
-(`Φ.skyscraperSheaf M`) over `R`.
+Given a point `Φ` of a site `(C, J)`, a sheaf of rings `R`, and a module `M` over the fiber of
+`R` at `Φ`, we construct the sheaf of modules structure on the skyscraper sheaf
+`Φ.skyscraperSheaf (AddCommGrpCat.of M)` over `R`.
 -/
 
 @[expose] public section
