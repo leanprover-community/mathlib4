@@ -25,8 +25,6 @@ namespace CategoryTheory.GrothendieckTopology.Point
 
 universe w v u
 
-open Limits
-
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
 
 section Presheaf
