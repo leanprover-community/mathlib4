@@ -7,14 +7,15 @@ module
 
 public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Algebra.Ring.CharZero
 public import Mathlib.Data.Finset.NatAntidiagonal
 public import Mathlib.Data.Nat.Cast.Order.Ring
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.Order.Interval.Finset.Nat
-public import Mathlib.Order.SuccPred.Nat
+
+import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+import Mathlib.Order.SuccPred.Nat
 
 /-!
 # Divisor Finsets
@@ -23,7 +24,9 @@ This file defines sets of divisors of a natural number. This is particularly use
 for defining Dirichlet convolution.
 
 ## Main Definitions
+
 Let `n : ℕ`. All of the following definitions are in the `Nat` namespace:
+
 * `divisors n` is the `Finset` of natural numbers that divide `n`.
 * `properDivisors n` is the `Finset` of natural numbers that divide `n`, other than `n`.
 * `divisorsAntidiagonal n` is the `Finset` of pairs `(x,y)` such that `x * y = n`.
@@ -36,8 +39,8 @@ Therefore we adopt the convention that `Nat.divisors 0`, `Nat.properDivisors 0`,
 `Nat.divisorsAntidiagonal 0` and `Int.divisorsAntidiag 0` are all `∅`.
 
 ## Tags
-divisors, perfect numbers
 
+divisors, perfect numbers
 -/
 
 @[expose] public section
@@ -57,17 +60,20 @@ By convention, we set `properDivisors 0 = ∅`. -/
 @[oeis A027751 "starting from the 2nd element"]
 def properDivisors : Finset ℕ := {d ∈ Ico 1 n | d ∣ n}
 
-/-- Pairs of divisors of a natural number as a finset.
+/--
+Pairs of divisors of a natural number as a finset.
 
 `n.divisorsAntidiagonal` is the finset of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`.
 By convention, we set `Nat.divisorsAntidiagonal 0 = ∅`.
 
-O(n). -/
+O(n).
+-/
 def divisorsAntidiagonal : Finset (ℕ × ℕ) :=
   (Icc 1 n).filterMap (fun x ↦ let y := n / x; if x * y = n then some (x, y) else none)
     fun x₁ x₂ (x, y) hx₁ hx₂ ↦ by aesop
 
-/-- Pairs of divisors of a natural number, as a list.
+/--
+Pairs of divisors of a natural number, as a list.
 
 `n.divisorsAntidiagonalList` is the list of pairs `(a, b) : ℕ × ℕ` such that `a * b = n`, ordered
 by increasing `a`. By convention, we set `Nat.divisorsAntidiagonalList 0 = []`.
@@ -158,7 +164,7 @@ lemma pairwise_divisorsAntidiagonalList_snd {n : ℕ} :
   refine (List.sortedLT_range' _ _ Nat.one_ne_zero).pairwise.filterMap _ ?_
   simp only [Option.ite_none_right_eq_some, Option.some.injEq, gt_iff_lt,
     and_imp, Prod.forall, Prod.mk.injEq]
-  rintro a b hab _ _ ha rfl rfl _ _ hb rfl rfl
+  rintro a b hab - - ha rfl rfl - - hb rfl rfl
   rwa [Nat.div_lt_div_left hn ⟨_, hb.symm⟩ ⟨_, ha.symm⟩]
 
 lemma sortedLT_map_fst_divisorsAntidiagonalList {n : ℕ} :
@@ -170,7 +176,6 @@ lemma sortedGT_map_snd_divisorsAntidiagonalList {n : ℕ} :
   (List.pairwise_map.mpr pairwise_divisorsAntidiagonalList_snd).sortedGT
 
 lemma nodup_divisorsAntidiagonalList {n : ℕ} : n.divisorsAntidiagonalList.Nodup :=
-  have : @Std.Irrefl (ℕ × ℕ) (·.fst < ·.fst) := ⟨by simp⟩
   pairwise_divisorsAntidiagonalList_fst.nodup
 
 /-- The `Finset` and `List` versions agree by definition. -/
@@ -190,7 +195,6 @@ lemma swap_mem_divisorsAntidiagonalList {a : ℕ × ℕ} :
 
 lemma reverse_divisorsAntidiagonalList (n : ℕ) :
     n.divisorsAntidiagonalList.reverse = n.divisorsAntidiagonalList.map .swap := by
-  have : Std.Asymm (α := ℕ × ℕ) (·.snd < ·.snd) := ⟨fun _ _ ↦ lt_asymm⟩
   refine List.Perm.eq_of_pairwise' pairwise_divisorsAntidiagonalList_snd.reverse
     (pairwise_divisorsAntidiagonalList_fst.map _ fun _ _ ↦ id) ?_
   simp [List.reverse_perm', List.perm_ext_iff_of_nodup nodup_divisorsAntidiagonalList
@@ -603,14 +607,16 @@ local notation "negNatCast" =>
 def divisors (z : ℤ) : Finset ℤ :=
   letI s := z.natAbs.divisors
   (s.map natCast).disjUnion (s.map negNatCast) <| by
-    simp +contextual [s, disjoint_left, Eq.comm, forall_comm (β := _ = _)]
+    simp +contextual [s, disjoint_left]
 
-/-- Pairs of divisors of an integer as a finset.
+/--
+Pairs of divisors of an integer as a finset.
 
 `z.divisorsAntidiag` is the finset of pairs `(a, b) : ℤ × ℤ` such that `a * b = z`.
 By convention, we set `Int.divisorsAntidiag 0 = ∅`.
 
-O(|z|). Computed from `Nat.divisorsAntidiagonal`. -/
+O(|z|). Computed from `Nat.divisorsAntidiagonal`.
+-/
 def divisorsAntidiag : (z : ℤ) → Finset (ℤ × ℤ)
   | (n : ℕ) =>
     let s : Finset (ℕ × ℕ) := n.divisorsAntidiagonal
@@ -619,7 +625,7 @@ def divisorsAntidiag : (z : ℤ) → Finset (ℤ × ℤ)
   | negSucc n =>
     let s : Finset (ℕ × ℕ) := (n + 1).divisorsAntidiagonal
     (s.map <| .prodMap natCast negNatCast).disjUnion (s.map <| .prodMap negNatCast natCast) <| by
-      simp +contextual [s, disjoint_left, eq_comm, forall_comm (α := _ * _ = _)]
+      simp [s, disjoint_left]
 
 theorem mem_divisors_iff_natAbs_mem_divisors_natAbs :
     x ∈ z.divisors ↔ x.natAbs ∈ z.natAbs.divisors := calc
@@ -666,7 +672,7 @@ lemma mem_divisors_self (hz : z ≠ 0) : z ∈ divisors z :=
 
 @[simp]
 lemma mem_divisorsAntidiag : xy ∈ divisorsAntidiag z ↔ xy.fst * xy.snd = z ∧ z ≠ 0 := by
-  rcases z, xy with ⟨_ | _, ⟨_ | _, _ | _⟩⟩
+  rcases z, xy with ⟨- | -, ⟨- | -, - | -⟩⟩
   -- splitting this case saves about 1770 heartbeats i.e. 12.5% faster
   case ofNat.negSucc.negSucc =>
     simp [divisorsAntidiag]

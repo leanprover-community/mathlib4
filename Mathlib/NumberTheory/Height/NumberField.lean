@@ -22,7 +22,7 @@ and set up some API.
 
 ## Main results
 
-* Heights on number fields satisfy the **Northcott property**: If `K` is a number field,
+* Heights on number fields satisfy the *Northcott property*: If `K` is a number field,
   then the set of elements of `K` of bounded (multiplicative or logarithmic) height is finite;
   see `NumberField.finite_setOfPred_mulHeight₁_le` and `NumberField.finite_setOfPred_logHeight₁_le`.
   We also provide instances for `Northcott (mulHeight₁ (K := K))` (which automatically leads
@@ -175,11 +175,12 @@ private lemma absNorm_mul_finprod_finitePlace_eq_one_aux [Nonempty ι] (hx : ∀
   have hx' : ⨆ i, span {x i} ≠ ⊥ :=
     iSup_eq_bot.not.mpr <| not_forall.mpr ⟨Classical.ofNonempty, H _⟩
   rw [span_range_eq_iSup, ← finprod_finitePlace_pow_multiplicity hx',
-    map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity hx' (·), Nat.cast_finprod',
+    map_finprod _ <| hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) (·),
+    Nat.cast_finprod',
     ← finprod_mul_distrib ?hf <| .iSup (FinitePlace.hasFiniteMulSupport <| mod_cast hx ·)]
   case hf =>
     simp only [map_pow, Nat.cast_pow]
-    exact hasFiniteMulSupport_fun_pow_multiplicity hx' fun v ↦ (v.absNorm : ℝ)
+    exact hasFiniteMulSupport_fun_pow_multiplicity (⨆ i, span {x i}) fun v ↦ (v.absNorm : ℝ)
   refine finprod_eq_one_of_forall_eq_one fun v ↦ ?_
   have hn := absNorm_eq_zero_iff.not.mpr v.maximalIdeal.ne_bot
   have h {m : ℕ} : (0 : ℝ) < ↑(absNorm v.maximalIdeal.asIdeal ^ m) := by positivity
@@ -212,7 +213,7 @@ end NumberField
 /-!
 ### The Northcott property for heights on number fields
 
-We show that a number field `K` has the **Northcott property** with respect to the multiplicative
+We show that a number field `K` has the *Northcott property* with respect to the multiplicative
 and with respect to the logarithmic height, i.e., for any `B : ℝ` the set of elements `x : K`
 such that `mulHeight₁ x ≤ B` (resp., `logHeight₁ x ≤ B`) is finite.
 See `NumberField.finite_setOfPred_mulHeight₁_le` and `NumberField.finite_setOfPred_logHeight₁_le`.
@@ -398,14 +399,14 @@ private lemma finite_setOfPred_isIntegral_nat_mul_and_mulHeight₁_le {n : ℕ} 
   · simp only [Set.mem_ofPred_eq] at ha ⊢
     rw [mul_div_cancel₀ (a : K) hn', mulHeight₁_div_eq_mulHeight]
     exact ⟨a.isIntegral_coe, ha⟩
-  · rwa [div_left_inj' hn', RingOfIntegers.eq_iff] at h
+  · rwa [div_left_inj₀ hn', RingOfIntegers.eq_iff] at h
   · simp only [Set.mem_ofPred_eq, Set.mem_image]
     obtain ⟨a, ha⟩ : ∃ a : 𝓞 K, n * x = a := ⟨⟨_, hx₁⟩, rfl⟩
     refine ⟨a, ?_, (EuclideanDomain.eq_div_of_mul_eq_right hn' ha).symm⟩
     rwa [← ha, ← mulHeight₁_div_eq_mulHeight, mul_div_cancel_left₀ x hn']
 
 variable (K) in
-/-- A number field `K` satisfies the **Northcott property**:
+/-- A number field `K` satisfies the *Northcott property*:
 The set of elements of bounded multiplicative height is finite. -/
 theorem finite_setOfPred_mulHeight₁_le (B : ℝ) : {x : K | mulHeight₁ x ≤ B}.Finite := by
   have H : {x : K | mulHeight₁ x ≤ B} =
@@ -426,7 +427,7 @@ instance : Northcott (mulHeight₁ (K := K)) where
   finite_le := finite_setOfPred_mulHeight₁_le K
 
 variable (K) in
-/-- A number field `K` satisfies the **Northcott property**:
+/-- A number field `K` satisfies the *Northcott property*:
 The set of elements of bounded logarithmic height is finite. -/
 theorem finite_setOfPred_logHeight₁_le (B : ℝ) :
     {x : K | logHeight₁ x ≤ B}.Finite :=
@@ -449,15 +450,14 @@ open Lean.Meta Qq
 
 /-- Extension for the `positivity` tactic: `Height.totalWeight` is positive for number fields. -/
 @[positivity Height.totalWeight _]
-meta def evalHeightTotalWeight : PositivityExt where eval {u α} _ pα? e :=
-  match pα? with | none => pure .none | some _ => do
+meta def evalHeightTotalWeight : PositivityExt where eval {u α} _ _ e := do
   match u, α, e with
   | 0, ~q(ℕ), ~q(@Height.totalWeight $K $KF $KA) =>
     -- Check whether there is a `NumberField` instance for `$K` around.
     match ← trySynthInstanceQ q(NumberField $K) with
     | .some _inst =>
       assertInstancesCommute
-      return .positive q(NumberField.totalWeight_pos $K)
+      return .nonzero q((NumberField.totalWeight_pos $K).ne')
     | _ => throwError "field in Height.totalWeight not known to be a number field"
   | _, _, _ => throwError "not Height.totalWeight"
 

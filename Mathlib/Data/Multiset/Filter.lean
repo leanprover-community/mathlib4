@@ -6,8 +6,9 @@ Authors: Mario Carneiro, Rudy Peterson
 module
 
 public import Mathlib.Data.Multiset.MapFold
-public import Mathlib.Data.Set.Function
 public import Mathlib.Order.Hom.Basic
+
+import Mathlib.Data.Set.Function
 
 /-!
 # Filtering multisets by a predicate
@@ -33,7 +34,6 @@ namespace Multiset
 
 /-! ### `Multiset.filter` -/
 
-
 section
 
 variable (p : α → Prop) [DecidablePred p]
@@ -49,10 +49,16 @@ def filter (s : Multiset α) : Multiset α :=
 theorem filter_zero : filter p 0 = 0 :=
   rfl
 
-@[congr]
 theorem filter_congr {p q : α → Prop} [DecidablePred p] [DecidablePred q] {s : Multiset α} :
     (∀ x ∈ s, p x ↔ q x) → filter p s = filter q s :=
-  Quot.inductionOn s fun _l h => congr(ofList $(List.filter_congr <| by simpa using h))
+  Quot.inductionOn s fun _l h ↦
+    congr(ofList $(List.filter_congr <| by simpa using h))
+
+@[congr]
+theorem filter_congr' {p q : α → Prop} [DecidablePred p] [DecidablePred q]
+    {s t : Multiset α} (hs : s = t) :
+    (∀ x ∈ s, p x ↔ q x) → filter p s = filter q t :=
+  hs ▸ filter_congr
 
 @[simp]
 theorem filter_add (s t : Multiset α) : filter p (s + t) = filter p s + filter p t :=
@@ -173,7 +179,6 @@ lemma card_filter_le_iff (s : Multiset α) (P : α → Prop) [DecidablePred P] (
 
 /-! ### Simultaneously filter and map elements of a multiset -/
 
-
 /-- `filterMap f s` is a combination filter/map operation on `s`.
   The function `f : α → Option β` is applied to each element of `s`;
   if `f a` is `some b` then `b` is added to the result, otherwise
@@ -261,7 +266,7 @@ theorem filterMap_le_filterMap (f : α → Option β) {s t : Multiset α} (h : s
 theorem map_filter_eq_filterMap (f : α → β) (p : α → Prop) [DecidablePred p] (s : Multiset α) :
     map f (filter p s) = filterMap (fun a => if p a then .some (f a) else .none) s := by
   induction s using Multiset.induction with
-  | empty => simp
+  | zero => simp
   | cons a s ih =>
     simp only [filter_cons, map_add, ih, filterMap_cons, Option.map_ite]; clear ih; congr
     split_ifs <;> simp
@@ -281,9 +286,11 @@ theorem countP_eq_countP_filter_add (s) (p q : α → Prop) [DecidablePred p] [D
 
 theorem countP_map (f : α → β) (s : Multiset α) (p : β → Prop) [DecidablePred p] :
     countP p (map f s) = card (s.filter fun a => p (f a)) := by
-  refine Multiset.induction_on s ?_ fun a t IH => ?_
-  · rw [map_zero, countP_zero, filter_zero, card_zero]
-  · rw [map_cons, countP_cons, IH, filter_cons, card_add, apply_ite card, card_zero, card_singleton,
+  induction s using Multiset.induction_on with
+  | zero =>
+    rw [map_zero, countP_zero, filter_zero, card_zero]
+  | cons a t IH =>
+    rw [map_cons, countP_cons, IH, filter_cons, card_add, apply_ite card, card_zero, card_singleton,
       Nat.add_comm]
 
 lemma filter_attach (s : Multiset α) (p : α → Prop) [DecidablePred p] :
@@ -295,7 +302,6 @@ end
 
 /-! ### Multiplicity of an element -/
 
-
 section
 
 variable [DecidableEq α] {s : Multiset α}
@@ -304,7 +310,7 @@ variable [DecidableEq α] {s : Multiset α}
 theorem count_filter_of_pos {p} [DecidablePred p] {a} {s : Multiset α} (h : p a) :
     count a (filter p s) = count a s :=
   Quot.inductionOn s fun _l => by
-    simp only [quot_mk_to_coe'', filter_coe, coe_count]
+    simp only [quot_mk_to_coe', filter_coe, coe_count]
     apply count_filter
     simpa using h
 
@@ -361,7 +367,7 @@ variable [DecidableEq α] {s t : Multiset α} {a : α}
 @[simp]
 lemma filter_sub (p : α → Prop) [DecidablePred p] (s t : Multiset α) :
     filter p (s - t) = filter p s - filter p t := by
-  revert s; refine Multiset.induction_on t (by simp) fun a t IH s => ?_
+  induction t using Multiset.induction_on generalizing s with | zero => simp | cons a t IH
   rw [sub_cons, IH]
   by_cases h : p a
   · rw [filter_cons_of_pos _ h, sub_cons]

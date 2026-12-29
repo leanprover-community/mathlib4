@@ -13,7 +13,6 @@ public import Mathlib.Algebra.CharP.Algebra
 
 public section
 
-
 universe u v
 
 section CharP

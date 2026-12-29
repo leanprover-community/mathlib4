@@ -6,11 +6,14 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Basic.Complex.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.Tactic.Echelon.Zsqrtd
 import Mathlib.Tactic.NormNum.NatFib
 import Mathlib.Tactic.NormNum.NatSqrt
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 /-! # Tests for the `eval_rank` tactic -/
 
@@ -191,7 +194,6 @@ example : Matrix.rank (R := Zsqrtd 5)
   eval_rank
 
 end Binet
-
 
 /-! ## Mixed element types -/
 

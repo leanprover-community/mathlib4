@@ -31,10 +31,12 @@ Then it proves this new statement by induction on the size of `α`.
 ## Main declarations
 
 The two versions of the four functions theorem are
+
 * `Finset.four_functions_theorem` for finite powerset algebras.
 * `four_functions_theorem` for any finite distributive lattices.
 
 We deduce a number of corollaries:
+
 * `Finset.le_card_infs_mul_card_sups`: Daykin inequality. `|s| |t| ≤ |s ⊼ t| |s ⊻ t|`
 * `holley`: Holley inequality.
 * `fkg`: Fortuin-Kasteleyn-Ginibre inequality.
@@ -43,7 +45,7 @@ We deduce a number of corollaries:
 ## TODO
 
 Prove that lattices in which `Finset.le_card_infs_mul_card_sups` holds are distributive. See
-Daykin, *A lattice is distributive iff |A| |B| <= |A ∨ B| |A ∧ B|*
+Daykin, _A lattice is distributive iff |A| |B| <= |A ∨ B| |A ∧ B|_
 
 Prove the Fishburn-Shepp inequality.
 
@@ -52,7 +54,7 @@ earlier file and give it a proper API.
 
 ## References
 
-[*Applications of the FKG Inequality and Its Relatives*, Graham][Graham1983]
+{cite "Graham1983"}[_Applications of the FKG Inequality and Its Relatives_, Graham]
 -/
 
 public section
@@ -220,7 +222,7 @@ lemma collapse_modular [ExistsAddOfLE β]
       · exact le_collapse_of_insert_mem ‹_› h₄
           (insert_union_distrib _ _ _).symm <| union_mem_sups ‹_› ‹_›
     · rw [mul_zero, add_zero]
-      refine (h ‹_› ‹_›).trans <| mul_le_mul (le_collapse_of_mem ‹_› h₃
+      exact (h ‹_› ‹_›).trans <| mul_le_mul (le_collapse_of_mem ‹_› h₃
         (insert_inter_of_notMem ‹_›) <| inter_mem_infs ‹_› ‹_›) (le_collapse_of_insert_mem ‹_› h₄
         (insert_union _ _ _) <| union_mem_sups ‹_› ‹_›) (h₄ _) <| collapse_nonneg h₃ _
     · rw [mul_zero, zero_add]
@@ -260,7 +262,7 @@ lemma sum_collapse (h𝒜 : 𝒜 ⊆ (insert a u).powerset) (hu : a ∉ u) :
 
 variable [ExistsAddOfLE β]
 
-/-- The **Four Functions Theorem** on a powerset algebra. See `four_functions_theorem` for the
+/-- The *Four Functions Theorem* on a powerset algebra. See `four_functions_theorem` for the
 finite distributive lattice generalisation. -/
 protected lemma Finset.four_functions_theorem (u : Finset α)
     (h₁ : 0 ≤ f₁) (h₂ : 0 ≤ f₂) (h₃ : 0 ≤ f₃) (h₄ : 0 ≤ f₄)
@@ -299,13 +301,13 @@ variable [DistribLattice α] [CommSemiring β] [LinearOrder β] [IsStrictOrdered
   [ExistsAddOfLE β] (f f₁ f₂ f₃ f₄ g μ : α → β)
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Four Functions Theorem**, aka **Ahlswede-Daykin Inequality**. -/
+/-- The *Four Functions Theorem*, aka *Ahlswede-Daykin Inequality*. -/
 lemma four_functions_theorem [DecidableEq α] (h₁ : 0 ≤ f₁) (h₂ : 0 ≤ f₂) (h₃ : 0 ≤ f₃) (h₄ : 0 ≤ f₄)
     (h : ∀ a b, f₁ a * f₂ b ≤ f₃ (a ⊓ b) * f₄ (a ⊔ b)) (s t : Finset α) :
     (∑ a ∈ s, f₁ a) * ∑ a ∈ t, f₂ a ≤ (∑ a ∈ s ⊼ t, f₃ a) * ∑ a ∈ s ⊻ t, f₄ a := by
   classical
-  set L : Sublattice α := ⟨latticeClosure (s ∪ t), isSublattice_latticeClosure.1,
-    isSublattice_latticeClosure.2⟩
+  set L : Sublattice α := ⟨latticeClosure (s ∪ t), isSublattice_latticeClosure.supClosed,
+    isSublattice_latticeClosure.infClosed⟩
   have : Finite L := (s.finite_toSet.union t.finite_toSet).latticeClosure.to_subtype
   set s' : Finset L := s.preimage (↑) Subtype.coe_injective.injOn
   set t' : Finset L := t.preimage (↑) Subtype.coe_injective.injOn
@@ -326,7 +328,7 @@ lemma four_functions_theorem [DecidableEq α] (h₁ : 0 ≤ f₁) (h₂ : 0 ≤ 
   rintro s t
   obtain ⟨a, rfl⟩ | hs := em (∃ a, g a = s)
   · obtain ⟨b, rfl⟩ | ht := em (∃ b, g b = t)
-    · simp_rw [← sup_eq_union, ← inf_eq_inter, ← map_sup, ← map_inf, hg.extend_apply]
+    · simp_rw [← map_sup, ← map_inf, hg.extend_apply]
       exact h _ _
     · simpa [extend_apply' _ _ _ ht] using! mul_nonneg
         (extend_nonneg (fun a : L ↦ h₃ a) le_rfl _) (extend_nonneg (fun a : L ↦ h₄ a) le_rfl _)
@@ -342,13 +344,13 @@ lemma Finset.le_card_infs_mul_card_sups [DecidableEq α] (s t : Finset α) :
 
 variable [Fintype α]
 
-/-- Special case of the **Four Functions Theorem** when `s = t = univ`. -/
+/-- Special case of the *Four Functions Theorem* when `s = t = univ`. -/
 lemma four_functions_theorem_univ (h₁ : 0 ≤ f₁) (h₂ : 0 ≤ f₂) (h₃ : 0 ≤ f₃) (h₄ : 0 ≤ f₄)
     (h : ∀ a b, f₁ a * f₂ b ≤ f₃ (a ⊓ b) * f₄ (a ⊔ b)) :
     (∑ a, f₁ a) * ∑ a, f₂ a ≤ (∑ a, f₃ a) * ∑ a, f₄ a := by
   classical simpa using four_functions_theorem f₁ f₂ f₃ f₄ h₁ h₂ h₃ h₄ h univ univ
 
-/-- The **Holley Inequality**. -/
+/-- The *Holley Inequality*. -/
 lemma holley (hμ₀ : 0 ≤ μ) (hf : 0 ≤ f) (hg : 0 ≤ g) (hμ : Monotone μ)
     (hfg : ∑ a, f a = ∑ a, g a) (h : ∀ a b, f a * g b ≤ f (a ⊓ b) * g (a ⊔ b)) :
     ∑ a, μ a * f a ≤ ∑ a, μ a * g a := by
@@ -366,7 +368,7 @@ lemma holley (hμ₀ : 0 ≤ μ) (hf : 0 ≤ f) (hg : 0 ≤ g) (hμ : Monotone �
     rw [sup_comm, inf_comm]
     exact mul_le_mul (hμ le_sup_left) (h _ _) (mul_nonneg (hf.le _) <| hg.le _) <| hμ₀ _
 
-/-- The **Fortuin-Kasteleyn-Ginibre Inequality**. -/
+/-- The *Fortuin-Kasteleyn-Ginibre Inequality*. -/
 lemma fkg (hμ₀ : 0 ≤ μ) (hf₀ : 0 ≤ f) (hg₀ : 0 ≤ g) (hf : Monotone f) (hg : Monotone g)
     (hμ : ∀ a b, μ a * μ b ≤ μ (a ⊓ b) * μ (a ⊔ b)) :
     (∑ a, μ a * f a) * ∑ a, μ a * g a ≤ (∑ a, μ a) * ∑ a, μ a * (f a * g a) := by
@@ -383,7 +385,7 @@ open Booleanisation
 
 variable [DecidableEq α] [GeneralizedBooleanAlgebra α]
 
-/-- A slight generalisation of the **Marica-Schönheim Inequality**. -/
+/-- A slight generalisation of the *Marica-Schönheim Inequality*. -/
 lemma Finset.le_card_diffs_mul_card_diffs (s t : Finset α) :
     #s * #t ≤ #(s \\ t) * #(t \\ s) := by
   have : ∀ s t : Finset α, (s \\ t).map ⟨_, liftLatticeHom_injective⟩ =
@@ -395,7 +397,7 @@ lemma Finset.le_card_diffs_mul_card_diffs (s t : Finset α) :
     (s.map ⟨_, liftLatticeHom_injective⟩).le_card_infs_mul_card_sups
       (t.map ⟨_, liftLatticeHom_injective⟩)ᶜˢ
 
-/-- The **Marica-Schönheim Inequality**. -/
+/-- The *Marica-Schönheim Inequality*. -/
 lemma Finset.card_le_card_diffs (s : Finset α) : #s ≤ #(s \\ s) :=
   le_of_pow_le_pow_left₀ two_ne_zero zero_le <| by
     simpa [← sq] using s.le_card_diffs_mul_card_diffs s

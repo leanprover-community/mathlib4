@@ -22,42 +22,48 @@ invertible `R`-modules (in the sense that `M` is invertible if there exists anot
 
 ## Main definition
 
-- `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
+* `Module.Invertible R M` says that the canonical map `Mᵛ ⊗[R] M → R` is an isomorphism.
   To show that `M` is invertible, it suffices to provide an arbitrary `R`-module `N`
   and an isomorphism `N ⊗[R] M ≃ₗ[R] R`, see `Module.Invertible.right`.
 
-- `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
+* `ClassGroup.equivPic`: the class group of a domain is isomorphic to the Picard group.
 
 ## Main results
 
-- An invertible module is finite and projective (provided as instances).
+* An invertible module is finite and projective (provided as instances).
 
-- `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
+* `Module.Invertible.free_iff_linearEquiv`: an invertible module is free iff it is isomorphic to
   the ring, i.e. its class is trivial in the Picard group.
 
-- `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
+* `Submodule.ker_unitsToPic`, `Submodule.range_unitsToPic`: exactness of the sequence
   `1 → Rˣ → Aˣ → (Submodule R A)ˣ → Pic R → Pic A` at the last two spots.
-  See Theorem 2.4 in [RobertsSingh1993] or Exercise I.3.7(iv) and Proposition I.3.5 in [Weibel2013].
+  See Theorem 2.4 in {cite "RobertsSingh1993"}[Roberts–Singh 1993] or Exercise I.3.7(iv) and
+  Proposition I.3.5 in {cite "Weibel2013"}[Weibel 2013].
 
 ## References
 
-- https://qchu.wordpress.com/2014/10/19/the-picard-groups/
-- https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring
-- https://mathoverflow.net/questions/375725/picard-group-vs-class-group
-- [Weibel2013], https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf
-- [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {url}`https://qchu.wordpress.com/2014/10/19/the-picard-groups/`
+* {url}`https://mathoverflow.net/questions/13768/what-is-the-right-definition-of-the-picard-group-of-a-commutative-ring`
+* {url}`https://mathoverflow.net/questions/375725/picard-group-vs-class-group`
+* {cite "Weibel2013"}[C. A. Weibel, _The K-book_],
+  {url}`https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.I.pdf`
+* [Stacks: Picard groups of rings](https://stacks.math.columbia.edu/tag/0AFW)
+* {cite "RobertsSingh1993"}[L. G. Roberts, B. Singh,
+  _Subintegrality, invertible modules and the Picard group_]
+* {cite "BorgerJun2024"}[J. Borger, J. Jun, _Facets of module theory over semirings_]
 
 ## TODO
 
 Show:
-- Invertible modules over a commutative ring have the same cardinality as the ring.
 
-- Establish other characterizations of invertible modules, e.g. they are modules that
+* Invertible modules over a commutative ring have the same cardinality as the ring.
+
+* Establish other characterizations of invertible modules, e.g. they are modules that
   become free of rank one when localized at every prime ideal.
   See [Stacks: Finite projective modules](https://stacks.math.columbia.edu/tag/00NX).
-- Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
+* Connect to invertible sheaves on `Spec R`. More generally, connect projective `R`-modules of
   constant finite rank to locally free sheaves on `Spec R`.
-- Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
+* Exhibit isomorphism with sheaf cohomology `H¹(Spec R, 𝓞ˣ)`.
 -/
 
 @[expose] public section
@@ -175,10 +181,10 @@ private theorem finite_projective : Module.Finite R M ∧ Projective R M := by
   let N := Dual R M
   let e : M ⊗[R] N ≃ₗ[R] R := TensorProduct.comm .. ≪≫ₗ linearEquiv R M
   have ⟨S, hS⟩ := TensorProduct.exists_finset (e.symm 1)
-  let f : (S →₀ N) →ₗ[R] R := Finsupp.lsum R fun i ↦ e.toLinearMap ∘ₗ TensorProduct.mk R M N i.1.1
+  let f : (S →₀ N) →ₗ[R] R := Finsupp.lsum R fun i ↦ e.toLinearMap ∘ₗ TensorProduct.mk R M N i.val.1
   have : Function.Surjective f := by
     rw [← LinearMap.range_eq_top, Ideal.eq_top_iff_one]
-    use Finsupp.equivFunOnFinite.symm fun i ↦ i.1.2
+    use Finsupp.equivFunOnFinite.symm fun i ↦ i.val.2
     simp_rw [f, Finsupp.coe_lsum]
     rw [Finsupp.sum_fintype _ _ fun _ ↦ map_zero _]
     rwa [e.symm_apply_eq, map_sum, ← Finset.sum_coe_sort, eq_comm] at hS
@@ -368,7 +374,7 @@ instance (L) [AddCommMonoid L] [Module R L] [Module A L] [IsScalarTower R A L]
   .congr (AlgebraTensorModule.cancelBaseChange R A A L M)
 
 /-- An invertible module over a commutative semiring is Zariski-locally free of rank 1.
-Theorem 10.7 in [BorgerJun2024].
+Theorem 10.7 in {cite "BorgerJun2024"}[Borger–Jun 2024].
 
 More precisely, there is a finite set of elements of `R` that generate the unit ideal,
 and localizing `M` at any one of them yields a free module.
@@ -386,7 +392,7 @@ theorem exists_finset_free_localization :
   · simpa [Ideal.eq_top_iff_one, (LinearEquiv.symm_apply_eq _).mp hS, linearEquiv]
       using Ideal.sum_mem _ fun i hi ↦ Ideal.subset_span (Finset.mem_image_of_mem _ hi)
   -- Part 2: After localizing at any f(m), the module becomes free
-  obtain ⟨⟨f, m⟩, _, rfl⟩ := Finset.mem_image.mp hr
+  obtain ⟨⟨f, m⟩, -, rfl⟩ := Finset.mem_image.mp hr
   -- Extend f to a R_{f(m)}-linear functional f' on the localized module
   let f' : Dual (Localization.Away (f m)) (LocalizedModule.Away (f m) M) :=
     .extendScalarsOfIsLocalization (.powers (f m)) _ <| IsLocalizedModule.map
@@ -661,18 +667,18 @@ variable [Semiring A] [Algebra R A] [FaithfulSMul R A]
 open LinearMap in
 set_option backward.privateInPublic true in
 private theorem projective_units_and_mul'_comp_lTensor_bijective (I : (Submodule R A)ˣ) :
-    Projective R I ∧ Function.Bijective (mul' R A ∘ₗ I.1.subtype.lTensor A) := by
+    Projective R I ∧ Function.Bijective (mul' R A ∘ₗ I.val.subtype.lTensor A) := by
   obtain ⟨T, T', hT, hT', one_mem⟩ := mem_span_mul_finite_of_mem_mul (I.inv_mul ▸ one_le.mp le_rfl)
   classical
   rw [← Set.image2_mul, ← Finset.coe_image₂, mem_span_finset] at one_mem
   set S := T.image₂ (· * ·) T'
   obtain ⟨r, hr⟩ := one_mem
-  choose a ha b hb eq using fun i : S ↦ Finset.mem_image₂.mp i.2
+  choose a ha b hb eq using fun i : S ↦ Finset.mem_image₂.mp i.property
   let f : I →ₗ[R] S → R := .pi fun i ↦ (LinearEquiv.ofInjective
       (Algebra.linearMap R A) (FaithfulSMul.algebraMap_injective R A)).symm.comp <|
     restrict (mulRight R (r i • a i)) fun x hx ↦ by
-      rw [← one_eq_range, ← I.mul_inv]; exact mul_mem_mul hx (I⁻¹.1.smul_mem _ <| hT <| ha i)
-  have hf (x : I.1) (i : S) : algebraMap R A (f x i) = x * r i • a i := by
+      rw [← one_eq_range, ← I.mul_inv]; exact mul_mem_mul hx (I⁻¹.val.smul_mem _ <| hT <| ha i)
+  have hf (x : I.val) (i : S) : algebraMap R A (f x i) = x * r i • a i := by
     dsimp [f, ← Algebra.linearMap_apply]
     exact LinearEquiv.ofInjective_symm_apply ..
   let g : (S → R) →ₗ[R] I := .lsum _ _ ℕ fun i ↦ .toSpanSingleton _ _ ⟨b i, hT' <| hb i⟩
@@ -680,7 +686,7 @@ private theorem projective_units_and_mul'_comp_lTensor_bijective (I : (Submodule
     simp only [g, lsum_apply, comp_apply, LinearMap.sum_apply, toSpanSingleton_apply, proj_apply]
     simp_rw [coe_sum, coe_smul, Algebra.smul_def, hf, mul_assoc, ← Finset.mul_sum,
       Algebra.smul_mul_assoc, eq, (Finset.sum_coe_sort ..).trans hr.2, mul_one, id_apply]
-  set m := mul' R A ∘ₗ I.1.subtype.lTensor A
+  set m := mul' R A ∘ₗ I.val.subtype.lTensor A
   have eq : (piScalarRight R R A S).toLinearMap ∘ₗ f.lTensor A =
       (.pi fun i : S ↦ mulRight R (r i • a i)) ∘ₗ m := by
     ext; simp [(Algebra.smul_def ..).trans (Algebra.commutes ..), hf, m, mul_assoc]
@@ -688,7 +694,7 @@ private theorem projective_units_and_mul'_comp_lTensor_bijective (I : (Submodule
     (f.lTensor A) (g.lTensor A) <| by rw [← lTensor_comp, hgf, lTensor_id]
   rw [← LinearEquiv.coe_toLinearMap, ← coe_comp, eq, coe_comp] at this
   refine ⟨.of_split f g hgf, .of_comp this, range_eq_top.mp ?_⟩
-  rw [show m = mulMap ⊤ I ∘ₗ (topEquiv.symm.rTensor I.1).toLinearMap by ext; rfl, range_comp,
+  rw [show m = mulMap ⊤ I ∘ₗ (topEquiv.symm.rTensor I.val).toLinearMap by ext; rfl, range_comp,
     LinearEquiv.range, map_top, mulMap_range, top_mul_eq_top_of_mul_eq_one I.inv_mul]
 
 open LinearMap in
@@ -708,7 +714,7 @@ noncomputable def tensorEquivMul : I ⊗[R] J ≃ₗ[R] I * J := by
   refine .ofBijective _ ⟨.of_comp (f := Submodule.subtype _) ?_, mulMap'_surjective _ _⟩
   convert
     (projective_units_and_mul'_comp_lTensor_bijective J).2.1.comp
-      (Flat.rTensor_preserves_injective_linearMap _ I.1.subtype_injective)
+      (Flat.rTensor_preserves_injective_linearMap _ I.val.subtype_injective)
   simp_rw [← LinearMap.coe_comp]
   congr 1; ext; rfl
 
@@ -724,7 +730,7 @@ open CommRing Pic
 
 variable (R A) in
 /-- The group homomorphism from the invertible submodules in a faithful algebra over `R` to
-the Picard group of `R`. See Lemma 2.2 in [RobertsSingh1993]. -/
+the Picard group of `R`. See Lemma 2.2 in {cite "RobertsSingh1993"}[Roberts–Singh 1993]. -/
 @[simps] noncomputable def unitsToPic : (Submodule R A)ˣ →* Pic R where
   toFun I := Pic.mk R I
   map_one' := mk_eq_one_iff.mpr
@@ -745,10 +751,10 @@ theorem ker_unitsToPic :
     have h := eq_span_singleton_of_surjective e.surjective
     have h' := eq_span_singleton_of_surjective e'.surjective
     refine ⟨(isUnit_iff_exists_and_exists.mpr ⟨?_, ?_⟩).unit, Units.ext h.symm⟩
-    · have : span R {(e 1).1 * e' 1} = 1 := by simpa [span_mul_span] using congr($h * $h').symm
+    · have : span R {(e 1).val * e' 1} = 1 := by simpa [span_mul_span] using congr($h * $h').symm
       have ⟨r, hr⟩ := span_singleton_eq_one_iff.mp this
       exact ⟨e' 1 * algebraMap R A r.inv, by simp [← mul_assoc, hr, ← map_mul]⟩
-    · have : span R {(e' 1).1 * e 1} = 1 := by simpa [span_mul_span] using congr($h' * $h).symm
+    · have : span R {(e' 1).val * e 1} = 1 := by simpa [span_mul_span] using congr($h' * $h).symm
       have ⟨r, hr⟩ := span_singleton_eq_one_iff.mp this
       exact ⟨algebraMap R A r.inv * e' 1, by simp [mul_assoc, hr, ← map_mul]⟩
   · obtain ⟨x, rfl⟩ := h
@@ -838,7 +844,7 @@ theorem Submodule.range_unitsToPic : (unitsToPic R A).range = relPic R A := by
   · obtain ⟨I, rfl⟩ := h
     exact mk_eq_one_iff.mpr ⟨AlgebraTensorModule.congr (.refl ..) (unitsToPicEquiv I) ≪≫ₗ
       .ofBijective ((Algebra.TensorProduct.lmul'' R).toLinearMap ∘ₗ AlgebraTensorModule.lTensor A A
-        I.1.subtype) (projective_units_and_mul'_comp_lTensor_bijective I).2⟩
+        I.val.subtype) (projective_units_and_mul'_comp_lTensor_bijective I).2⟩
   have e := (mk_eq_one_iff.mp h).some
   have f := (mk_eq_one_iff.mp (inv_mem h)).some
   refine ⟨(isUnit_of_mul_isUnit_left (x := submoduleAlgebra e) (y := submoduleAlgebra f) ?_).unit,
@@ -908,7 +914,7 @@ example [IsDomain R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 
 /-- Every invertible module over a Noetherian ring is isomorphic to an ideal.
-See https://mathoverflow.net/a/499611. -/
+See {url}`https://mathoverflow.net/a/499611`. -/
 example [IsNoetherianRing R] : ∃ I : Ideal R, Nonempty (M ≃ₗ[R] I) :=
   Module.Invertible.exists_linearEquiv_ideal R M
 
@@ -927,6 +933,6 @@ theorem Ideal.eq_top_of_mk_tensor_eq_one [IsFractionRing R R] (I J : Ideal R)
     convert! Subtype.val_injective.comp e.injective using 2
     rw [← smul_eq_mul, ← Submodule.coe_smul, ← map_smul, smul_eq_mul, mul_one, Function.comp_apply]
   constructor <;> refine eq_top_of_isUnit_mem _ ?_ this
-  exacts [mul_le_left (e 1).2, mul_le_right (e 1).2]
+  exacts [mul_le_left (e 1).property, mul_le_right (e 1).property]
 
 end Ideal

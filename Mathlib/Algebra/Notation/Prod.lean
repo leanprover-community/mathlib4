@@ -15,7 +15,6 @@ This file provides only the notation for (componentwise) `0`, `1`, `+`, `*`, `�
 (pairwise) product types. See `Mathlib/Algebra/Group/Prod.lean` for the `Monoid` and `Group`
 instances. There is also an instance of the `Star` notation typeclass, but no default notation is
 included.
-
 -/
 
 public section
@@ -168,6 +167,5 @@ theorem snd_star (x : R × S) : (star x).2 = star x.2 := rfl
 theorem star_def (x : R × S) : star x = (star x.1, star x.2) := rfl
 
 end Star
-
 
 end Prod

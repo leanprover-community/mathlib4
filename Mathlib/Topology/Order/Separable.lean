@@ -20,13 +20,12 @@ In this file we prove some results about a separable linearly ordered topologica
 * `countable_ofPred_isolated_subtype`: in a separable linearly ordered topological space, the
   points of a subset that are isolated in the subspace topology form a countable set.
 * `countable_ofPred_isolated_within`: the same statement for the points `x ∈ s` with
-  `𝓝[s \ {x}] x = ⊥`, as a set in `α`.
+  `𝓝[s \ {x}] x = ⊥`, as a set in `X`.
 * `Set.separableSpace`: a separable linearly ordered topological space is hereditarily separable.
 
 ## TODO
 
 Define the class of GO-spaces and generalize the hereditary separability result.
-
 -/
 
 public section
@@ -34,13 +33,13 @@ public section
 open Filter Set TopologicalSpace
 open scoped Topology
 
-variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+variable {X : Type*} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
 
 section OrdConnected
 
 /-- Every point `x` of an open set `U` has an open order connected neighbourhood contained in `U`.
 -/
-theorem exists_isOpen_ordConnected_mem_subset {U : Set α} (hU : IsOpen U) {x : α} (hx : x ∈ U) :
+theorem exists_isOpen_ordConnected_mem_subset {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
     ∃ V, IsOpen V ∧ V.OrdConnected ∧ x ∈ V ∧ V ⊆ U := by
   refine ⟨interior (ordConnectedComponent U x), isOpen_interior, ⟨fun y hy z hz w hw ↦ ?_⟩,
     mem_interior_iff_mem_nhds.2 (ordConnectedComponent_mem_nhds.2 (hU.mem_nhds hx)),
@@ -55,44 +54,44 @@ theorem exists_isOpen_ordConnected_mem_subset {U : Set α} (hU : IsOpen U) {x : 
 /-- The open order connected sets form a topological basis of a linearly ordered topological
 space. -/
 theorem isTopologicalBasis_isOpen_ordConnected :
-    IsTopologicalBasis {V : Set α | IsOpen V ∧ V.OrdConnected} :=
+    IsTopologicalBasis {V : Set X | IsOpen V ∧ V.OrdConnected} :=
   isTopologicalBasis_of_isOpen_of_nhds (fun _ hu ↦ hu.1) fun _ _ ha hu ↦
     let ⟨V, hVo, hVc, haV, hVu⟩ := exists_isOpen_ordConnected_mem_subset hu ha
     ⟨V, ⟨hVo, hVc⟩, haV, hVu⟩
 
 /-- The open order connected sets containing a point form a basis of its neighbourhood filter. -/
-theorem nhds_basis_isOpen_ordConnected (x : α) :
-    (𝓝 x).HasBasis (fun V : Set α ↦ (IsOpen V ∧ V.OrdConnected) ∧ x ∈ V) id :=
+theorem nhds_basis_isOpen_ordConnected (x : X) :
+    (𝓝 x).HasBasis (fun V : Set X ↦ (IsOpen V ∧ V.OrdConnected) ∧ x ∈ V) id :=
   isTopologicalBasis_isOpen_ordConnected.nhds_hasBasis
 
 end OrdConnected
 
 section Separable
 
-private lemma countable_isolated_inter_Ioi_aux [SeparableSpace α] {s : Set α} {W : s → Set α}
+private lemma countable_isolated_inter_Ioi_aux [SeparableSpace X] {s : Set X} {W : s → Set X}
     (hWo : ∀ x, IsOpen {x} → IsOpen (W x)) (hWc : ∀ x, IsOpen {x} → (W x).OrdConnected)
-    (hWx : ∀ x, IsOpen {x} → {x.1} = W x ∩ s) :
+    (hWx : ∀ x, IsOpen {x} → {x.val} = W x ∩ s) :
     {x : s | IsOpen {x} ∧ (W x ∩ Ioi x).Nonempty}.Countable := by
   refine PairwiseDisjoint.countable_of_isOpen ?_ ?_ fun _ hx ↦ hx.2
   · rintro x ⟨hx, -⟩ y ⟨hy, -⟩ hxy
     refine disjoint_left.2 fun z hzx hzy ↦ ?_
     rcases lt_or_gt_of_ne (Subtype.coe_injective.ne hxy) with h | h
     · exact h.ne' ((hWx x hx).ge
-        ⟨(hWc x hx).out ((hWx x hx).le rfl).1 hzx.1 ⟨h.le, hzy.2.le⟩, y.2⟩)
+        ⟨(hWc x hx).out ((hWx x hx).le rfl).1 hzx.1 ⟨h.le, hzy.2.le⟩, y.property⟩)
     · exact h.ne' ((hWx y hy).ge
-        ⟨(hWc y hy).out ((hWx y hy).le rfl).1 hzy.1 ⟨h.le, hzx.2.le⟩, x.2⟩)
+        ⟨(hWc y hy).out ((hWx y hy).le rfl).1 hzy.1 ⟨h.le, hzx.2.le⟩, x.property⟩)
   · exact fun x hx ↦ (hWo x hx.1).inter isOpen_Ioi
 
 /-- In a separable linearly ordered topological space, the points of a subset `s` that are
 isolated in the subspace `s` form a countable set. -/
-theorem countable_ofPred_isolated_subtype [SeparableSpace α] (s : Set α) :
+theorem countable_ofPred_isolated_subtype [SeparableSpace X] (s : Set X) :
     {x : s | IsOpen {x}}.Countable := by
-  obtain ⟨D, hDc, hDd⟩ := exists_countable_dense α
+  obtain ⟨D, hDc, hDd⟩ := exists_countable_dense X
   -- Each such point `x` has an open order connected neighbourhood `W x` meeting `s` only in `x`.
-  have key (x : s) (hx : IsOpen {x}) : ∃ W, IsOpen W ∧ W.OrdConnected ∧ {x.1} = W ∩ s := by
+  have key (x : s) (hx : IsOpen {x}) : ∃ W, IsOpen W ∧ W.OrdConnected ∧ {x.val} = W ∩ s := by
     obtain ⟨U, hU, hUx⟩ := Topology.IsInducing.subtypeVal.isOpen_iff.1 hx
     obtain ⟨W, hWo, hWc, hxW, hWU⟩ := exists_isOpen_ordConnected_mem_subset hU (hUx.ge rfl)
-    refine ⟨W, hWo, hWc, Subset.antisymm (fun _ h ↦ h ▸ ⟨hxW, x.2⟩) fun y hy ↦ ?_⟩
+    refine ⟨W, hWo, hWc, Subset.antisymm (fun _ h ↦ h ▸ ⟨hxW, x.property⟩) fun y hy ↦ ?_⟩
     exact congrArg Subtype.val <|
       hUx.le (show (⟨y, hy.2⟩ : s) ∈ Subtype.val ⁻¹' U from hWU hy.1)
   choose! W hWo hWc hWx using key
@@ -100,21 +99,21 @@ theorem countable_ofPred_isolated_subtype [SeparableSpace α] (s : Set α) :
   have hcr : {x : s | IsOpen {x} ∧ (W x ∩ Ioi x).Nonempty}.Countable :=
     countable_isolated_inter_Ioi_aux hWo hWc hWx
   have hcl : {x : s | IsOpen {x} ∧ (W x ∩ Iio x).Nonempty}.Countable :=
-    countable_isolated_inter_Ioi_aux (α := αᵒᵈ) hWo (fun x hx ↦ (hWc x hx).dual) hWx
-  -- An isolated point with nothing of `W x` on either side is isolated in `α`, hence lies in `D`.
+    countable_isolated_inter_Ioi_aux (X := Xᵒᵈ) hWo (fun x hx ↦ (hWc x hx).dual) hWx
+  -- An isolated point with nothing of `W x` on either side is isolated in `X`, hence lies in `D`.
   refine ((hcr.union hcl).union (hDc.preimage Subtype.val_injective)).mono fun x hx ↦ ?_
   rcases (W x ∩ Ioi x).eq_empty_or_nonempty with h₁ | h₁
   · rcases (W x ∩ Iio x).eq_empty_or_nonempty with h₂ | h₂
-    · have hsing : W x = {x.1} := calc
-        _ = W x ∩ Iio x ∪ W x ∩ {x.1} ∪ W x ∩ Ioi x := by grind
-        _ = {x.1} := by grind
+    · have hsing : W x = {x.val} := calc
+        _ = W x ∩ Iio x ∪ W x ∩ {x.val} ∪ W x ∩ Ioi x := by grind
+        _ = {x.val} := by grind
       exact .inr (hDd.mem_of_isOpen_singleton (hsing ▸ hWo x hx))
     · exact .inl (.inr ⟨hx, h₂⟩)
   · exact .inl (.inl ⟨hx, h₁⟩)
 
 /-- In a separable linearly ordered topological space, the points of a subset `s` that are
 isolated within `s` form a countable set. -/
-theorem countable_ofPred_isolated_within [SeparableSpace α] {s : Set α} :
+theorem countable_ofPred_isolated_within [SeparableSpace X] {s : Set X} :
     {x ∈ s | 𝓝[s \ {x}] x = ⊥}.Countable := by
   refine ((countable_ofPred_isolated_subtype s).image Subtype.val).mono ?_
   rintro x ⟨hxs, hx⟩
@@ -124,10 +123,10 @@ theorem countable_ofPred_isolated_within [SeparableSpace α] {s : Set α} :
 
 /-- A separable linearly ordered topological space is hereditarily separable: every subset,
 equipped with the subspace topology, is a separable space. -/
-instance Set.separableSpace [SeparableSpace α] (s : Set α) : SeparableSpace s := by
-  obtain ⟨D, hc, hd⟩ := exists_countable_dense α
+instance Set.separableSpace [SeparableSpace X] (s : Set X) : SeparableSpace s := by
+  obtain ⟨D, hc, hd⟩ := exists_countable_dense X
   -- A point of `s` strictly between `p` and `q`, whenever there is one.
-  have hchoice (p q) : ∃ z : α, (s ∩ Ioo p q).Nonempty → z ∈ s ∩ Ioo p q := by
+  have hchoice (p q) : ∃ z : X, (s ∩ Ioo p q).Nonempty → z ∈ s ∩ Ioo p q := by
     by_cases h : (s ∩ Ioo p q).Nonempty
     · exact ⟨h.choose, fun _ ↦ h.choose_spec⟩
     · exact ⟨p, fun h' ↦ absurd h' h⟩
@@ -146,10 +145,10 @@ instance Set.separableSpace [SeparableSpace α] (s : Set α) : SeparableSpace s 
     rw [isOpen_singleton_iff_punctured_nhds] at hxiso
     have : NeBot (𝓝[≠] x) := ⟨hxiso⟩
     have hWinf : (Subtype.val ⁻¹' W).Infinite :=
-      infinite_of_mem_nhds x ((hWo.preimage continuous_subtype_val).mem_nhds hWx)
+      infinite_of_mem_nhds x ((hWo.preimage continuous_subtypeVal).mem_nhds hWx)
     by_contra! h
     exact hWinf (finite_of_forall_not_lt_lt fun a ha b hb c hc hab hbc ↦
-      (h b b.2 ⟨a, ha, hab⟩).subset ⟨hc, hbc⟩)
+      (h b b.property ⟨a, ha, hab⟩).subset ⟨hc, hbc⟩)
   obtain ⟨p, hpD, hpW⟩ := hd.exists_mem_open (hWo.inter isOpen_Iio) hlo
   obtain ⟨q, hqD, hqW⟩ := hd.exists_mem_open (hWo.inter isOpen_Ioi) hhi
   obtain ⟨hasq, hapq⟩ := ha p q ⟨b, hbs, hpW.2, hqW.2⟩

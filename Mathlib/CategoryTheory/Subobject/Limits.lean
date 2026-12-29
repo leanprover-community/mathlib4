@@ -15,7 +15,6 @@ represented by the equalizer, kernel and image of (a pair of) morphism(s) and pr
 for `P.factors f`, where `P` is one of these special subobjects.
 
 TODO: an iff characterisation of `(imageSubobject f).Factors h`
-
 -/
 
 @[expose] public section
@@ -100,9 +99,8 @@ theorem equalizerSubobject_factors_iff {W : C} (h : W ⟶ X) :
 lemma pullback_equalizer {W : C} (h : W ⟶ X) [HasPullbacks C] :
   (Subobject.pullback h).obj (equalizerSubobject f g) =
     equalizerSubobject (h ≫ f) (h ≫ g) := by
-  refine skeletal _ ⟨iso_of_both_ways (homOfFactors ?_) (homOfFactors ?_)⟩
+  refine skeletal _ ⟨isoOfBothWays (homOfFactors ?_) (homOfFactors ?_)⟩
   · apply equalizerSubobject_factors
-    have := (Subobject.isPullback h (equalizerSubobject f g)).w
     rw [← reassoc_of% (Subobject.isPullback h (equalizerSubobject f g)).w,
       ← reassoc_of% (Subobject.isPullback h (equalizerSubobject f g)).w,
       equalizerSubobject_arrow_comp]
@@ -200,12 +198,12 @@ theorem kernelSubobjectMap_comp {X'' Y'' : C} {f'' : X'' ⟶ Y''} [HasKernel f''
 
 @[reassoc]
 theorem kernel_map_comp_kernelSubobjectIso_inv (sq : Arrow.mk f ⟶ Arrow.mk f') :
-    kernel.map f f' sq.1 sq.2 sq.3.symm ≫ (kernelSubobjectIso _).inv =
+    kernel.map f f' sq.left sq.right sq.w.symm ≫ (kernelSubobjectIso _).inv =
       (kernelSubobjectIso _).inv ≫ kernelSubobjectMap sq := by cat_disch
 
 @[reassoc]
 theorem kernelSubobjectIso_comp_kernel_map (sq : Arrow.mk f ⟶ Arrow.mk f') :
-    (kernelSubobjectIso _).hom ≫ kernel.map f f' sq.1 sq.2 sq.3.symm =
+    (kernelSubobjectIso _).hom ≫ kernel.map f f' sq.left sq.right sq.w.symm =
       kernelSubobjectMap sq ≫ (kernelSubobjectIso _).hom := by
   simp [← Iso.comp_inv_eq, kernel_map_comp_kernelSubobjectIso_inv]
 

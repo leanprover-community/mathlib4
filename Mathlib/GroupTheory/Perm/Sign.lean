@@ -5,6 +5,7 @@ Authors: Chris Hughes
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.Data.Finset.Fin
@@ -14,7 +15,6 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Sum
 public import Mathlib.Data.Int.Order.Units
-public import Mathlib.GroupTheory.Perm.Support
 public import Mathlib.Logic.Equiv.Fintype
 public import Mathlib.Tactic.NormNum.Ineq
 
@@ -27,7 +27,6 @@ The main definition of this file is `Equiv.Perm.sign`,
 associating a `ℤˣ` sign with a permutation.
 
 Other lemmas have been moved to `Mathlib/GroupTheory/Perm/Finite.lean`
-
 -/
 
 @[expose] public section
@@ -40,7 +39,8 @@ variable {α : Type u} [DecidableEq α] {β : Type v}
 
 namespace Equiv.Perm
 
-/-- `modSwap i j` contains permutations up to swapping `i` and `j`.
+/--
+`modSwap i j` contains permutations up to swapping `i` and `j`.
 
 We use this to partition permutations in `Matrix.det_zero_of_row_eq`, such that each partition
 sums up to `0`.
@@ -78,10 +78,10 @@ def swapFactorsAux :
         swapFactorsAux l (swap x (f x) * f) fun {y} hy =>
           have : f y ≠ y ∧ y ≠ x := ne_and_ne_of_swap_mul_apply_ne_self hy
           List.mem_of_ne_of_mem this.2 (h this.1)
-      ⟨swap x (f x)::m.1, by
-        rw [List.prod_cons, m.2.1, ← mul_assoc, mul_def (swap x (f x)), swap_swap, ← one_def,
+      ⟨swap x (f x)::m.val, by
+        rw [List.prod_cons, m.property.1, ← mul_assoc, mul_def (swap x (f x)), swap_swap, ← one_def,
           one_mul],
-        fun {_} hg => ((List.mem_cons).1 hg).elim (fun h => ⟨x, f x, hfx, h⟩) (m.2.2 _)⟩
+        fun {_} hg => ((List.mem_cons).1 hg).elim (fun h => ⟨x, f x, hfx, h⟩) (m.property.2 _)⟩
 
 /-- `swapFactors` represents a permutation as a product of a list of transpositions.
 The representation is nonunique and depends on the linear order structure.
@@ -94,8 +94,8 @@ def swapFactors [Fintype α] [LinearOrder α] (f : Perm α) :
   a list of transpositions. -/
 def truncSwapFactors [Fintype α] (f : Perm α) :
     Trunc { l : List (Perm α) // l.prod = f ∧ ∀ g ∈ l, IsSwap g } :=
-  Quotient.recOnSubsingleton (@univ α _).1 (fun l h => Trunc.mk (swapFactorsAux l f (h _)))
-    (show ∀ x, f x ≠ x → x ∈ (@univ α _).1 from fun _ _ => mem_univ _)
+  Quotient.recOnSubsingleton (@univ α _).val (fun l h => Trunc.mk (swapFactorsAux l f (h _)))
+    (show ∀ x, f x ≠ x → x ∈ (@univ α _).val from fun _ _ => mem_univ _)
 
 /-- An induction principle for permutations. If `P` holds for the identity permutation, and
 is preserved under composition with a non-trivial swap, then `P` holds for all permutations. -/
@@ -106,7 +106,7 @@ theorem swap_induction_on [Finite α] {motive : Perm α → Prop} (f : Perm α)
   obtain ⟨l, hl⟩ := (truncSwapFactors f).out
   induction l generalizing f with
   | nil =>
-    simp only [one, hl.left.symm, List.prod_nil]
+    simp [one, hl.left.symm]
   | cons g l ih =>
     rcases hl.2 g (by simp) with ⟨x, y, hxy⟩
     rw [← hl.1, List.prod_cons, hxy.2]
@@ -127,7 +127,7 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     Submonoid.closure (Set.range fun i : Fin n ↦ swap i.castSucc i.succ) = ⊤ := by
   apply top_unique
   rw [← mclosure_isSwap, Submonoid.closure_le]
-  rintro _ ⟨i, j, ne, rfl⟩
+  rintro - ⟨i, j, ne, rfl⟩
   wlog lt : i < j generalizing i j
   · rw [swap_comm]; exact this _ _ ne.symm (ne.lt_or_gt.resolve_left lt)
   induction j using Fin.induction with
@@ -140,10 +140,12 @@ theorem mclosure_swap_castSucc_succ (n : ℕ) :
     rw [swap_comm, ← swap_mul_swap_mul_swap (y := Fin.castSucc j) lts.ne lt.ne]
     exact mul_mem (mul_mem mem <| ih lts.ne lts) mem
 
-/-- Like `swap_induction_on`, but with the composition on the right of `f`.
+/--
+Like `swap_induction_on`, but with the composition on the right of `f`.
 
 An induction principle for permutations. If `motive` holds for the identity permutation, and
-is preserved under composition with a non-trivial swap, then `motive` holds for all permutations. -/
+is preserved under composition with a non-trivial swap, then `motive` holds for all permutations.
+-/
 @[elab_as_elim]
 theorem swap_induction_on' [Finite α] {motive : Perm α → Prop} (f : Perm α) (one : motive 1)
     (mul_swap : ∀ f x y, x ≠ y → motive f → motive (f * swap x y)) : motive f :=
@@ -165,7 +167,8 @@ theorem isConj_swap {w x y z : α} (hwx : w ≠ x) (hyz : y ≠ z) : IsConj (swa
 
 /-- set of all pairs (⟨a, b⟩ : Σ a : fin n, fin n) such that b < a -/
 def finPairsLT (n : ℕ) : Finset (Σ _ : Fin n, Fin n) :=
-  (univ : Finset (Fin n)).sigma fun a => (range a).attachFin fun _ hm => (mem_range.1 hm).trans a.2
+  (univ : Finset (Fin n)).sigma fun a =>
+    (range a).attachFin fun _ hm => (mem_range.1 hm).trans a.isLt
 
 theorem mem_finPairsLT {n : ℕ} {a : Σ _ : Fin n, Fin n} : a ∈ finPairsLT n ↔ a.2 < a.1 := by
   simp only [finPairsLT, Fin.lt_def, true_and, mem_attachFin, mem_range, mem_univ,
@@ -257,7 +260,7 @@ private theorem signAux_swap_zero_one' (n : ℕ) : signAux (swap (0 : Fin (n + 2
       rw [swap_apply_of_ne_of_ne (ne_of_gt H) ha₂, h01, ite_eq_right this.not_ge]
     · have le : 1 ≤ a₂ := Nat.succ_le_of_lt H'
       have lt : 1 < a₁ := le.trans_lt ha₁
-      have h01 : Equiv.swap (0 : Fin (n + 2)) 1 1 = 0 := by simp only [swap_apply_right]
+      have h01 : Equiv.swap (0 : Fin (n + 2)) 1 1 = 0 := by simp
       rcases le.eq_or_lt with (rfl | lt')
       · rw [swap_apply_of_ne_of_ne H.ne' lt.ne', h01, ite_eq_right H.not_ge]
       · rw [swap_apply_of_ne_of_ne (ne_of_gt H) (ne_of_gt lt),
@@ -266,7 +269,7 @@ private theorem signAux_swap_zero_one' (n : ℕ) : signAux (swap (0 : Fin (n + 2
 private theorem signAux_swap_zero_one {n : ℕ} (hn : 2 ≤ n) :
     signAux (swap (⟨0, lt_of_lt_of_le (by decide) hn⟩ : Fin n) ⟨1, lt_of_lt_of_le (by decide) hn⟩) =
       -1 := by
-  rcases n with (_ | _ | n)
+  rcases n with (- | - | n)
   · simp at hn
   · simp at hn
   · exact signAux_swap_zero_one' n
@@ -314,7 +317,7 @@ theorem signAux_eq_signAux2 {n : ℕ} :
         split_ifs <;> rfl
       have hefx : e x ≠ e (f x) := mt e.injective.eq_iff.1 hfx
       rw [ite_eq_right hfx, ← signAux_eq_signAux2 _ _ e hy, this, signAux_mul, signAux_swap hefx]
-      simp only [neg_neg, one_mul, neg_mul]
+      simp
 
 /-- When the multiset `s : Multiset α` contains all nonfixed points of the permutation `f : Perm α`,
   `signAux2 f _` recursively calculates the sign of `f`. -/
@@ -454,16 +457,16 @@ theorem eq_sign_of_surjective_hom {s : Perm α →* ℤˣ} (hs : Surjective s) :
 theorem sign_subtypePerm (f : Perm α) {p : α → Prop} [DecidablePred p] (h₁ : ∀ x, p (f x) ↔ p x)
     (h₂ : ∀ x, f x ≠ x → p x) : sign (subtypePerm f h₁) = sign f := by
   let l := (truncSwapFactors (subtypePerm f h₁)).out
-  have hl' : ∀ g' ∈ l.1.map ofSubtype, IsSwap g' := fun g' hg' =>
+  have hl' : ∀ g' ∈ l.val.map ofSubtype, IsSwap g' := fun g' hg' =>
     let ⟨g, hg⟩ := List.mem_map.1 hg'
-    hg.2 ▸ (l.2.2 _ hg.1).of_subtype_isSwap
-  have hl'₂ : (l.1.map ofSubtype).prod = f := by
-    rw [l.1.prod_hom ofSubtype, l.2.1, ofSubtype_subtypePerm _ h₂]
+    hg.2 ▸ (l.property.2 _ hg.1).of_subtype_isSwap
+  have hl'₂ : (l.val.map ofSubtype).prod = f := by
+    rw [l.val.prod_hom ofSubtype, l.property.1, ofSubtype_subtypePerm _ h₂]
   conv =>
-    congr
-    rw [← l.2.1]
+    enter [1]
+    rw [← l.property.1]
   simp_rw [← hl'₂]
-  rw [sign_prod_list_swap l.2.2, sign_prod_list_swap hl', List.length_map]
+  rw [sign_prod_list_swap l.property.2, sign_prod_list_swap hl', List.length_map]
 
 theorem sign_eq_sign_of_equiv [DecidableEq β] [Fintype β] (f : Perm α) (g : Perm β) (e : α ≃ β)
     (h : ∀ x, e (f x) = g (e x)) : sign f = sign g := by
@@ -480,10 +483,10 @@ theorem sign_bij [DecidableEq β] [Fintype β] {f : Perm α} {g : Perm β} (i : 
       sign_eq_sign_of_equiv _ _
         (Equiv.ofBijective
           (fun x : { x // f x ≠ x } =>
-            (⟨i x.1 x.2, by
-                have : f (f x) ≠ f x := mt (fun h => f.injective h) x.2
-                rw [← h _ x.2 this]
-                exact mt (hi _ _ this x.2) x.2⟩ :
+            (⟨i x.val x.property, by
+                have : f (f x) ≠ f x := mt (fun h => f.injective h) x.property
+                rw [← h _ x.property this]
+                exact mt (hi _ _ this x.property) x.property⟩ :
               { y // g y ≠ y }))
           ⟨fun ⟨_, _⟩ ⟨_, _⟩ h => Subtype.ext (hi _ _ _ _ (Subtype.mk.inj h)), fun ⟨y, hy⟩ =>
             let ⟨x, hfx, hx⟩ := hg y hy
@@ -501,7 +504,7 @@ theorem prod_prodExtendRight {α : Type*} [DecidableEq α] (σ : α → Perm β)
   -- but we have to keep track of whether we already passed `a` in the list.
   suffices a ∈ l ∧ (l.map fun a => prodExtendRight a (σ a)).prod (a, b) = (a, σ a b) ∨
       a ∉ l ∧ (l.map fun a => prodExtendRight a (σ a)).prod (a, b) = (a, b) by
-    obtain ⟨_, prod_eq⟩ := Or.resolve_right this (not_and.mpr fun h _ => h (mem_l a))
+    obtain ⟨-, prod_eq⟩ := Or.resolve_right this (not_and.mpr fun h _ => h (mem_l a))
     rw [prod_eq, prodCongrRight_apply]
   clear mem_l
   induction l with
@@ -584,7 +587,7 @@ theorem sign_subtypeCongr {p : α → Prop} [DecidablePred p] (ep : Perm { a // 
 @[simp]
 theorem sign_extendDomain (e : Perm α) {p : β → Prop} [DecidablePred p] (f : α ≃ Subtype p) :
     Equiv.Perm.sign (e.extendDomain f) = Equiv.Perm.sign e := by
-  simp only [Equiv.Perm.extendDomain, sign_subtypeCongr, sign_permCongr, sign_refl, mul_one]
+  simp [Equiv.Perm.extendDomain]
 
 @[simp]
 theorem sign_ofSubtype {p : α → Prop} [DecidablePred p] [Fintype (Subtype p)]

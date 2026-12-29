@@ -10,6 +10,9 @@ public import Mathlib.Tactic.Field
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests for the `field_simp` and `field` tactics
 -/
@@ -26,7 +29,7 @@ elab "test_field_simp" : tactic => do
 
 set_option linter.unusedVariables false
 
-/-! ## Documenting "field_simp normal form" -/
+/-! ## Documenting "`field_simp` normal form" -/
 section
 
 variable {P : ℚ → Prop} {x y z : ℚ}
@@ -709,7 +712,6 @@ example (x : ℚ) (h₀ : x ≠ 0) :
   fail_if_success field_simp (maxSteps := 0)
   field_simp (config := {})
   ring
-
 -/
 
 /-! ### check that `field_simp` closes goals when the equality reduces to an identity -/
@@ -947,7 +949,6 @@ example : a /ₚ (u₁ / u₂) = a * u₂ /ₚ u₁ := by field_simp
 example : a /ₚ u₁ /ₚ u₂ = a /ₚ (u₂ * u₁) := by field_simp
 
 end CommRing
-
 -/
 
 /-! ## Algebraic structures weaker than `Field` -/

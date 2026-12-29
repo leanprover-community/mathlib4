@@ -7,15 +7,15 @@ module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Forget
 public import Mathlib.CategoryTheory.Limits.Types.Filtered
-public import Mathlib.CategoryTheory.Limits.Types.Images
 public import Mathlib.CategoryTheory.Limits.Yoneda
+
+import Mathlib.CategoryTheory.Limits.Types.Images
 
 /-!
 # Facts about (co)limits of functors into concrete categories
 -/
 
 public section
-
 
 universe s t w v u r
 

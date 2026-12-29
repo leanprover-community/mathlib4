@@ -13,7 +13,7 @@ public import Mathlib.Order.Category.PartOrd
 
 This defines `FinPartOrd`, the category of finite partial orders.
 
-Note: `FinPartOrd` is *not* a subcategory of `BddOrd` because finite orders are not necessarily
+Note: `FinPartOrd` is _not_ a subcategory of `BddOrd` because finite orders are not necessarily
 bounded.
 
 ## TODO
@@ -23,11 +23,9 @@ bounded.
 
 @[expose] public section
 
-
 universe u v
 
 open CategoryTheory
-
 
 /-- The category of finite partial orders with monotone functions. -/
 structure FinPartOrd extends PartOrd where
@@ -104,8 +102,8 @@ lemma ofHom_hom_hom {X Y : FinPartOrd} (f : X ⟶ Y) :
 /-- Constructs an isomorphism of finite partial orders from an order isomorphism between them. -/
 @[simps]
 def Iso.mk {α β : FinPartOrd.{u}} (e : α ≃o β) : α ≅ β where
-  hom := ofHom e
-  inv := ofHom e.symm
+  hom := ofHom e.toOrderHom
+  inv := ofHom e.symm.toOrderHom
 
 /-- `OrderDual` as a functor. -/
 @[simps map]

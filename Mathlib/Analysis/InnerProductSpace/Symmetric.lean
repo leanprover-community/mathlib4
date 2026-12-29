@@ -13,7 +13,7 @@ import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 /-!
 # Symmetric linear maps in an inner product space
 
-This file defines and proves basic theorems about symmetric **not necessarily bounded** operators
+This file defines and proves basic theorems about symmetric *not necessarily bounded* operators
 on an inner product space, i.e linear maps `T : E → E` such that `∀ x y, ⟪T x, y⟫ = ⟪x, T y⟫`.
 
 In comparison to `IsSelfAdjoint`, this definition works for non-continuous linear maps, and
@@ -36,7 +36,6 @@ self-adjoint, symmetric
 
 @[expose] public section
 
-
 open RCLike
 
 open scoped ComplexConjugate
@@ -51,7 +50,6 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 namespace LinearMap
 
 /-! ### Symmetric operators -/
-
 
 /-- A (not necessarily bounded) operator on an inner product space is symmetric, if for all
 `x`, `y`, we have `⟪T x, y⟫ = ⟪x, T y⟫`. -/
@@ -103,7 +101,7 @@ theorem IsSymmetric.sub {T S : E →ₗ[𝕜] E} (hT : T.IsSymmetric) (hS : S.Is
 theorem IsSymmetric.smul {c : 𝕜} (hc : conj c = c) {T : E →ₗ[𝕜] E} (hT : T.IsSymmetric) :
     c • T |>.IsSymmetric := by
   intro x y
-  simp only [LinearMap.smul_apply, inner_smul_left, hc, hT x y, inner_smul_right]
+  simp [inner_smul_left, hc, hT x y, inner_smul_right]
 
 theorem IsSymmetric.natCast (n : ℕ) : IsSymmetric (n : E →ₗ[𝕜] E) := fun x y => by
   simp [← Nat.cast_smul_eq_nsmul 𝕜, inner_smul_left, inner_smul_right]
@@ -250,7 +248,7 @@ local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
 namespace LinearMap
 
-/-- The **Hellinger--Toeplitz theorem**: if a symmetric operator is defined on a complete space,
+/-- The *Hellinger--Toeplitz theorem*: if a symmetric operator is defined on a complete space,
   then it is automatically continuous. -/
 theorem IsSymmetric.continuous [CompleteSpace E] {T : E →ₗ[𝕜] E} (hT : IsSymmetric T) :
     Continuous T := by
@@ -301,25 +299,14 @@ theorem _root_.Submodule.isSymmetric_projection_iff
     rw [isOrtho_iff_inner_eq] at h
     simp [inner_add_right, inner_add_left, h, inner_eq_zero_symm]
 
-@[deprecated (since := "2026-05-05")] alias _root_.Submodule.IsCompl.projection_isSymmetric_iff :=
-  _root_.Submodule.isSymmetric_projection_iff
-
 open Submodule in
 theorem _root_.Submodule.isSymmetricProjection_projection_iff
     {U V : Submodule 𝕜 E} (hUV : IsCompl U V) :
     (U.projection V hUV).IsSymmetricProjection ↔ U ⟂ V := by
   simp [isSymmetricProjection_iff, isSymmetric_projection_iff, isIdempotentElem_projection]
 
-@[deprecated (since := "2026-05-05")] alias
-  _root_.Submodule.IsCompl.projection_isSymmetricProjection_iff :=
-  _root_.Submodule.isSymmetricProjection_projection_iff
-
 alias ⟨_, _root_.Submodule.isSymmetricProjection_projection_of_isOrtho⟩ :=
   _root_.Submodule.isSymmetricProjection_projection_iff
-
-@[deprecated (since := "2026-05-05")] alias
-  _root_.Submodule.IsCompl.projection_isSymmetricProjection_of_isOrtho :=
-  _root_.Submodule.isSymmetricProjection_projection_of_isOrtho
 
 open Submodule LinearMap in
 /-- An idempotent operator is symmetric if and only if its range is

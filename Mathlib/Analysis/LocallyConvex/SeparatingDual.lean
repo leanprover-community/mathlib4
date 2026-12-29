@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Algebra.Central.Basic
 public import Mathlib.Analysis.LocallyConvex.Separation
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
@@ -59,6 +58,24 @@ instance {E 𝕜 : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
     have : IsScalarTower ℝ 𝕜 E := .restrictScalars ℝ 𝕜 E
     have : LocallyConvexSpace ℝ E := NormedSpace.toLocallyConvexSpace' 𝕜
     RCLike.geometric_hahn_banach_point_point hx |>.imp fun f hf hf' ↦ by simp [hf'] at hf⟩
+
+/-- A projective module with the module topology has separating dual: its algebraic dual separates
+points, and every linear form is continuous for the module topology. -/
+instance SeparatingDual.of_isModuleTopology {R E : Type*} [Ring R] [TopologicalSpace R]
+    [IsTopologicalSemiring R] [AddCommGroup E] [TopologicalSpace E] [Module R E]
+    [IsModuleTopology R E] [Module.Projective R E] : SeparatingDual R E where
+  exists_ne_zero' _ hx :=
+    have ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero R hx
+    ⟨{ __ := f, cont := IsModuleTopology.continuous_of_linearMap f }, hf⟩
+
+/-- In a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
+field every linear form is continuous, so continuous linear forms separate points. -/
+instance SeparatingDual.of_finiteDimensional {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
+    [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+    [Module 𝕜 E] [ContinuousSMul 𝕜 E] [T2Space E] [FiniteDimensional 𝕜 E] :
+    SeparatingDual 𝕜 E :=
+  have := isModuleTopologyOfFiniteDimensional (𝕜 := 𝕜) (E := E)
+  .of_isModuleTopology
 
 namespace SeparatingDual
 

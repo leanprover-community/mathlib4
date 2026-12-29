@@ -24,7 +24,6 @@ If `f` is not a.e. measurable, then we define `map f μ` to be zero.
 
 * `map_apply`: for `s` a measurable set, `μ.map f s = μ (f ⁻¹' s)`
 * `map_map`: `(μ.map f).map g = μ.map (g ∘ f)`
-
 -/
 
 @[expose] public section
@@ -48,12 +47,8 @@ def liftLinear [MeasurableSpace β] (f : OuterMeasure α →ₗ[ℝ≥0∞] Oute
     (hf : ∀ μ : Measure α, ‹_› ≤ (f μ.toOuterMeasure).caratheodory) :
     Measure α →ₗ[ℝ≥0∞] Measure β where
   toFun μ := (f μ.toOuterMeasure).toMeasure (hf μ)
-  map_add' μ₁ μ₂ := ext fun s hs => by
-    simp only [map_add, coe_add, Pi.add_apply, toMeasure_apply, add_toOuterMeasure,
-      FunLike.coe_add, hs]
-  map_smul' c μ := ext fun s hs => by
-    simp only [map_smulₛₗ, Pi.smul_apply, toMeasure_apply, smul_toOuterMeasure (R := ℝ≥0∞),
-      FunLike.coe_smul, smul_apply, hs]
+  map_add' μ₁ μ₂ := ext fun s hs => by simp [hs]
+  map_smul' c μ := ext fun s hs => by simp [hs]
 
 lemma liftLinear_apply₀ {f : OuterMeasure α →ₗ[ℝ≥0∞] OuterMeasure β} (hf) {s : Set β}
     (hs : NullMeasurableSet s (liftLinear f hf μ)) : liftLinear f hf μ s = f μ.toOuterMeasure s :=
@@ -187,8 +182,7 @@ theorem map_toOuterMeasure (hf : AEMeasurable f μ) :
   rw [mapₗ_apply_of_measurable hf, map_eq_zero_iff hf.aemeasurable]
 
 /-- If `map f μ = μ`, then the measure of the preimage of any null measurable set `s`
-is equal to the measure of `s`.
-Note that this lemma does not assume (a.e.) measurability of `f`. -/
+is equal to the measure of `s`. -/
 lemma measure_preimage_of_map_eq_self {f : α → α} (hf : map f μ = μ) (hfm : AEMeasurable f μ)
     {s : Set α} (hs : NullMeasurableSet s μ) : μ (f ⁻¹' s) = μ s := by
   rw [← map_apply₀ hfm, hf]
