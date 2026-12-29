@@ -11,9 +11,6 @@ public import Mathlib.Topology.Algebra.ContinuousAffineMap.Topology
 
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Norm on the continuous affine maps between normed vector spaces.
 

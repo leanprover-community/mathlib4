@@ -11,9 +11,6 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Derivative of the Gamma function
 
@@ -45,7 +42,7 @@ section GammaHasDeriv
 
 /-- Rewrite the Gamma integral as an example of a Mellin transform. -/
 theorem GammaIntegral_eq_mellin : GammaIntegral = mellin fun x => ↑(Real.exp (-x)) :=
-  funext fun s => by simp only [mellin, GammaIntegral, smul_eq_mul, mul_comm]
+  funext fun s => by simp [mellin, GammaIntegral, mul_comm]
 
 /-- The derivative of the `Γ` integral, at any `s ∈ ℂ` with `1 < re s`, is given by the Mellin
 transform of `log t * exp (-t)`. -/
@@ -99,7 +96,7 @@ theorem continuousAt_Gamma_one : ContinuousAt Gamma 1 :=
 
 /-- At `s = 0`, the Gamma function has a simple pole with residue 1. -/
 theorem tendsto_self_mul_Gamma_nhds_zero : Tendsto (fun z : ℂ => z * Gamma z) (𝓝[≠] 0) (𝓝 1) := by
-  rw [show 𝓝 (1 : ℂ) = 𝓝 (Gamma (0 + 1)) by simp only [zero_add, Complex.Gamma_one]]
+  rw [show 𝓝 (1 : ℂ) = 𝓝 (Gamma (0 + 1)) by simp]
   refine tendsto_nhdsWithin_congr Gamma_add_one (continuousAt_iff_punctured_nhds.mp ?_)
   exact ContinuousAt.comp' (by simp [continuousAt_Gamma_one]) (continuous_add_const 1).continuousAt
 
@@ -112,16 +109,13 @@ theorem not_differentiableAt_Gamma_zero : ¬ DifferentiableAt ℂ Gamma 0 :=
 
 theorem not_continuousAt_Gamma_neg_nat (n : ℕ) : ¬ ContinuousAt Gamma (-n) := by
   induction n
-  case zero =>
-    rw [Nat.cast_zero, neg_zero]
-    exact not_continuousAt_Gamma_zero
+  case zero => simpa using not_continuousAt_Gamma_zero
   case succ n ih =>
     contrapose ih
-    rw [Nat.cast_add, Nat.cast_one] at ih
     suffices ContinuousAt (fun s ↦ Gamma (s - 1 + 1)) (-n) by simpa using this
     suffices ContinuousAt (fun s ↦ Gamma (s + 1)) (-n - 1) from
-      this.comp' (f := fun s ↦ s - 1) (continuous_sub_right 1).continuousAt
-    rw [← neg_add']
+      this.comp' (f := (· - 1)) (by fun_prop)
+    simp only [Nat.cast_add, Nat.cast_one, ← neg_add'] at ih ⊢
     have h0 : -(n + 1) ≠ (0 : ℂ) := neg_ne_zero.mpr n.cast_add_one_ne_zero
     exact ((continuousAt_id.mul ih).continuousWithinAt.congr Gamma_add_one
       (Gamma_add_one (-(n + 1)) h0)).continuousAt (compl_singleton_mem_nhds h0)
@@ -222,5 +216,39 @@ theorem differentiableAt_Gamma {s : ℝ} (hs : ∀ m : ℕ, s ≠ -m) : Differen
 
 theorem differentiableOn_Gamma_Ioi : DifferentiableOn ℝ Gamma (Ioi 0) :=
   fun _ h ↦ (differentiableAt_Gamma <| by bound [mem_Ioi.mp h]).differentiableWithinAt
+
+@[fun_prop]
+theorem continuousAt_Gamma {s : ℝ} (hs : ∀ m : ℕ, s ≠ -m) : ContinuousAt Gamma s :=
+  (differentiableAt_Gamma hs).continuousAt
+
+theorem not_continuousAt_Gamma_zero : ¬ ContinuousAt Gamma 0 := by
+  -- show discontinuity at 0 by showing that
+  -- `x * Gamma x = Gamma (x+1)` converges to 1 at the origin
+  suffices Tendsto (fun x ↦ x * Gamma x) (𝓝[≠] 0) (𝓝 1) from
+    this.not_tendsto (by simp) ∘ continuousAt_iff_punctured_nhds.mp ∘ continuousAt_id.mul
+  convert! tendsto_nhdsWithin_congr (fun _ ↦ Gamma_add_one) (continuousAt_iff_punctured_nhds.mp ?_)
+  · simp
+  simpa [Function.comp_def] using ContinuousAt.comp (f := (· + 1))
+    (by simpa using (continuousAt_Gamma (fun m _ ↦ by linarith [m.cast_nonneg (α := ℝ)])))
+    (by fun_prop)
+
+theorem not_differentiableAt_Gamma_zero : ¬ DifferentiableAt ℝ Gamma 0 :=
+  mt DifferentiableAt.continuousAt not_continuousAt_Gamma_zero
+
+theorem not_continuousAt_Gamma_neg_nat (n : ℕ) : ¬ ContinuousAt Gamma (-n) := by
+  induction n with
+  | zero => simpa using not_continuousAt_Gamma_zero
+  | succ n ih =>
+    contrapose ih
+    suffices ContinuousAt (fun s ↦ Gamma (s - 1 + 1)) (-n) by simpa using this
+    suffices ContinuousAt (fun s ↦ Gamma (s + 1)) (-n - 1) from
+      this.comp' (f := (· - 1)) (by fun_prop)
+    simp only [Nat.cast_add, Nat.cast_one, ← neg_add'] at ih ⊢
+    have h0 : -((n : ℝ) + 1) ≠ 0 := neg_ne_zero.mpr (by positivity)
+    exact ((continuousAt_id.mul ih).continuousWithinAt.congr (fun _ ↦ Gamma_add_one)
+      (Gamma_add_one h0)).continuousAt (compl_singleton_mem_nhds h0)
+
+theorem not_differentiableAt_Gamma_neg_nat (n : ℕ) : ¬ DifferentiableAt ℝ Gamma (-n) :=
+  mt DifferentiableAt.continuousAt (not_continuousAt_Gamma_neg_nat n)
 
 end Real

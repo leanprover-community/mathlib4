@@ -12,6 +12,7 @@ public import Mathlib.Control.Traversable.Lemmas
 # Bitraversable instances
 
 This file provides `Bitraversable` instances for concrete bifunctors:
+
 * `Prod`
 * `Sum`
 * `Functor.Const`
@@ -21,7 +22,7 @@ This file provides `Bitraversable` instances for concrete bifunctors:
 
 ## References
 
-* Hackage: <https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html>
+* Hackage: {url}`https://hackage.haskell.org/package/base-4.12.0.0/docs/Data-Bitraversable.html`
 
 ## Tags
 

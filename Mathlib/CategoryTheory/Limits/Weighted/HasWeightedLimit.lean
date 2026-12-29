@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.Elements
 public import Mathlib.CategoryTheory.Limits.HasLimits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Weighted limits
 
@@ -21,7 +18,7 @@ the `W`-weighted limit of `J` is the limit of the functor
 
 ## References
 
-* https://ncatlab.org/nlab/show/weighted+limit
+* {url}`https://ncatlab.org/nlab/show/weighted+limit`
 -/
 
 @[expose] public section

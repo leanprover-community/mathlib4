@@ -37,8 +37,8 @@ most references rely on `Semiring (MinTropical R)` for building up the whole the
 
 ## References followed
 
-* https://arxiv.org/pdf/math/0408099.pdf
-* https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf
+* {url}`https://arxiv.org/pdf/math/0408099.pdf`
+* {url}`https://www.mathenjeans.fr/sites/default/files/sujets/tropical_geometry_-_casagrande.pdf`
 -/
 
 @[expose] public section
@@ -568,8 +568,8 @@ theorem add_pow [LinearOrder R] [AddMonoid R] [AddLeftMono R] [AddRightMono R]
     (x y : MinTropical R) (n : ℕ) :
     (x + y) ^ n = x ^ n + y ^ n := by
   rcases le_total x y with h | h
-  · rw [add_eq_left h, add_eq_left (pow_le_pow_left' h _)]
-  · rw [add_eq_right h, add_eq_right (pow_le_pow_left' h _)]
+  · rw [add_eq_left h, add_eq_left (by gcongr)]
+  · rw [add_eq_right h, add_eq_right (by gcongr)]
 
 end Distrib
 

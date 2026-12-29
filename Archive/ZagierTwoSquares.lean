@@ -133,7 +133,7 @@ end Zagier
 
 open Zagier.Triple
 
-/-- **Fermat's theorem on sums of two squares** (Wiedijk #20).
+/-- *Fermat's theorem on sums of two squares* (Wiedijk #20).
 Every prime congruent to 1 mod 4 is the sum of two squares, proved using Zagier's involutions. -/
 theorem Nat.Prime.sq_add_sq' {p : ℕ} [h : Fact p.Prime] (hp : p % 4 = 1) :
     ∃ a b, a ^ 2 + b ^ 2 = p := by

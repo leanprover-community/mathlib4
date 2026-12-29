@@ -2,10 +2,13 @@ module
 
 public import Mathlib.Tactic.PPWithUniv
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 universe u
 
 /-!
-### Tests for `pp.mdata`
+# Tests for `pp.mdata`
 
 Setting `pp.mdata` to `true` used to break delaboration of
 constants tagged with `@[pp_with_univ]`, so we test for it.

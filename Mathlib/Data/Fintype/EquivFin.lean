@@ -30,6 +30,7 @@ See `Infinite.of_injective` and `Infinite.of_surjective`.
 ## Instances
 
 We provide `Infinite` instances for
+
 * specific types: `ℕ`, `ℤ`, `String`
 * type constructors: `Multiset α`, `List α`
 -/
@@ -48,7 +49,8 @@ open Finset
 
 namespace Fintype
 
-/-- There is (computably) an equivalence between `α` and `Fin (card α)`.
+/--
+There is (computably) an equivalence between `α` and `Fin (card α)`.
 
 Since it is not unique and depends on which permutation
 of the universe list is used, the equivalence is wrapped in `Trunc` to
@@ -70,7 +72,8 @@ def truncEquivFin (α) [DecidableEq α] [Fintype α] : Trunc (α ≃ Fin (card �
       (fun l (h : ∀ x : α, x ∈ l) (nd : l.Nodup) => Trunc.mk (nd.getEquivOfForallMemList _ h).symm)
       mem_univ_val univ.nodup
 
-/-- There is (noncomputably) an equivalence between `α` and `Fin (card α)`.
+/--
+There is (noncomputably) an equivalence between `α` and `Fin (card α)`.
 
 See `Fintype.truncEquivFin` for the computable version,
 and `Fintype.truncEquivFinOfCardEq` and `Fintype.equivFinOfCardEq`
@@ -80,7 +83,8 @@ noncomputable def equivFin (α) [Fintype α] : α ≃ Fin (card α) :=
   letI := Classical.decEq α
   (truncEquivFin α).out
 
-/-- There is (computably) a bijection between `Fin (card α)` and `α`.
+/--
+There is (computably) a bijection between `Fin (card α)` and `α`.
 
 Since it is not unique and depends on which permutation
 of the universe list is used, the bijection is wrapped in `Trunc` to
@@ -91,7 +95,7 @@ given `[DecidableEq α]`.
 -/
 def truncFinBijection (α) [Fintype α] : Trunc { f : Fin (card α) → α // Bijective f } := by
   unfold card Finset.card
-  refine
+  exact
     Quot.recOnSubsingleton
       (motive := fun s : Multiset α =>
         (∀ x : α, x ∈ s) → s.Nodup → Trunc {f : Fin (Multiset.card s) → α // Bijective f})
@@ -107,7 +111,8 @@ section
 
 variable [Fintype α] [Fintype β]
 
-/-- If the cardinality of `α` is `n`, there is computably a bijection between `α` and `Fin n`.
+/--
+If the cardinality of `α` is `n`, there is computably a bijection between `α` and `Fin n`.
 
 See `Fintype.equivFinOfCardEq` for the noncomputable definition,
 and `Fintype.truncEquivFin` and `Fintype.equivFin` for the bijection `α ≃ Fin (card α)`.
@@ -115,7 +120,8 @@ and `Fintype.truncEquivFin` and `Fintype.equivFin` for the bijection `α ≃ Fin
 def truncEquivFinOfCardEq [DecidableEq α] {n : ℕ} (h : Fintype.card α = n) : Trunc (α ≃ Fin n) :=
   (truncEquivFin α).map fun e => e.trans (finCongr h)
 
-/-- If the cardinality of `α` is `n`, there is noncomputably a bijection between `α` and `Fin n`.
+/--
+If the cardinality of `α` is `n`, there is noncomputably a bijection between `α` and `Fin n`.
 
 See `Fintype.truncEquivFinOfCardEq` for the computable definition,
 and `Fintype.truncEquivFin` and `Fintype.equivFin` for the bijection `α ≃ Fin (card α)`.
@@ -124,7 +130,8 @@ noncomputable def equivFinOfCardEq {n : ℕ} (h : Fintype.card α = n) : α ≃ 
   letI := Classical.decEq α
   (truncEquivFinOfCardEq h).out
 
-/-- Two `Fintype`s with the same cardinality are (computably) in bijection.
+/--
+Two `Fintype`s with the same cardinality are (computably) in bijection.
 
 See `Fintype.equivOfCardEq` for the noncomputable version,
 and `Fintype.truncEquivFinOfCardEq` and `Fintype.equivFinOfCardEq` for
@@ -133,7 +140,8 @@ the specialization to `Fin`.
 def truncEquivOfCardEq [DecidableEq α] [DecidableEq β] (h : card α = card β) : Trunc (α ≃ β) :=
   (truncEquivFinOfCardEq h).bind fun e => (truncEquivFin β).map fun e' => e.trans e'.symm
 
-/-- Two `Fintype`s with the same cardinality are (noncomputably) in bijection.
+/--
+Two `Fintype`s with the same cardinality are (noncomputably) in bijection.
 
 See `Fintype.truncEquivOfCardEq` for the computable version,
 and `Fintype.truncEquivFinOfCardEq` and `Fintype.equivFinOfCardEq` for
@@ -415,7 +423,8 @@ noncomputable def fintypeOfNotInfinite {α : Type*} (h : ¬Infinite α) : Fintyp
 section
 
 open scoped Classical in
-/-- Any type is (classically) either a `Fintype`, or `Infinite`.
+/--
+Any type is (classically) either a `Fintype`, or `Infinite`.
 
 One can obtain the relevant typeclasses via `cases fintypeOrInfinite α`.
 -/
@@ -565,6 +574,65 @@ theorem exists_superset_card_eq [Infinite α] (s : Finset α) (n : ℕ) (hn : #s
     obtain ⟨x, hx⟩ := exists_notMem_finset t
     refine ⟨Finset.cons x t hx, hs.trans (Finset.subset_cons _), ?_⟩
     simp [ht]
+
+/-- An infinite type is **Dedekind-infinite**: it admits an injective self-map that is not
+surjective.
+
+On a finite type every injective self-map is instead surjective, by
+`Finite.injective_iff_surjective`. -/
+theorem exists_injective_not_surjective (α : Type*) [Infinite α] :
+    ∃ f : α → α, Injective f ∧ ¬ Surjective f := by
+  classical
+  -- write α as equivalent to ℕ plus other stuff, the equivalence doesn't matter so we use `have`
+  have e : ℕ ↪ α := natEmbedding α
+  have g : α ≃ ℕ ⊕ ↥(Set.range e)ᶜ :=
+    (Equiv.Set.sumCompl (Set.range e)).symm.trans
+      ((Equiv.ofInjective e e.injective).symm.sumCongr (Equiv.refl _))
+  -- now our map will be +1 on the ℕ portion, leaving the rest unchanged
+  refine ⟨g.symm ∘ Sum.map Nat.succ id ∘ g,
+    g.symm.injective.comp ((Nat.succ_injective.sumMap injective_id).comp g.injective),
+    fun hsurj ↦ ?_⟩
+  -- and (the copy of) 0 is never hit, so the map is not surjective
+  obtain ⟨x, hx⟩ := hsurj (g.symm (Sum.inl 0))
+  rcases hgx : g x <;>
+  grind [g.symm.injective]
+
+/-- A type is infinite if and only if it admits an injective self-map that is not surjective. -/
+theorem exists_injective_not_surjective_iff (α : Type*) :
+    Infinite α ↔ ∃ f : α → α, Injective f ∧ ¬ Surjective f := by
+  refine ⟨fun h ↦ ?_, fun ⟨f, hf, hf'⟩ ↦ ?_⟩
+  · exact exists_injective_not_surjective α
+  · rw [← not_finite_iff_infinite]
+    intro h
+    exact hf' (Finite.injective_iff_surjective.mp hf)
+
+/-- An infinite type admits a surjective self-map that is not injective.
+
+On a finite type every surjective self-map is instead injective, by
+`Finite.injective_iff_surjective`. -/
+theorem exists_surjective_not_injective (α : Type*) [Infinite α] :
+    ∃ f : α → α, Surjective f ∧ ¬ Injective f := by
+  obtain ⟨f, hf, hf'⟩ := exists_injective_not_surjective α
+  refine ⟨invFun f, invFun_surjective hf, fun hg ↦ hf' fun y ↦ ?_⟩
+  exact ⟨invFun f y, hg (leftInverse_invFun hf (invFun f y))⟩
+
+/-- A type is infinite if and only if it admits a surjective self-map that is not injective. -/
+theorem exists_surjective_not_injective_iff (α : Type*) :
+    Infinite α ↔ ∃ f : α → α, Surjective f ∧ ¬ Injective f := by
+  refine ⟨fun h ↦ ?_, fun ⟨f, hf, hf'⟩ ↦ ?_⟩
+  · exact exists_surjective_not_injective α
+  · rw [← not_finite_iff_infinite]
+    intro h
+    exact hf' (Finite.injective_iff_surjective.mpr hf)
+
+/-- An infinite type is equivalent to a proper subset of itself.
+
+The reverse implication is `Infinite.of_injective_to_set`: an injection into a proper subset
+forces the type to be infinite. -/
+theorem exists_equiv_set_ne_univ (α : Type*) [Infinite α] :
+    ∃ s : Set α, s ≠ Set.univ ∧ Nonempty (α ≃ s) := by
+  obtain ⟨f, hf, hf'⟩ := exists_injective_not_surjective α
+  exact ⟨Set.range f, mt Set.range_eq_univ.1 hf', ⟨Equiv.ofInjective f hf⟩⟩
 
 end Infinite
 

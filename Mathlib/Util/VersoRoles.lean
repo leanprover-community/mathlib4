@@ -11,8 +11,6 @@ public meta import Mathlib.Tactic.Linter.Style -- To silence `defsWithUnderscore
 
 import Mathlib.Tactic.Linter.Header -- Since this file is imported by `Mathlib.Init`.
 
-set_option doc.verso true
-
 /-!
 # Verso docstring roles
 
@@ -81,7 +79,7 @@ end Mathlib.VersoRoles
 A link to a URL.
 
 The code literal contains the target, which is also used as the link text, as
-in {lit}`` {url}`https://leanprover.org` ``.
+in {lit}`` {url}`https://example.com` ``.
 -/
 @[doc_role]
 def url (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do
@@ -130,7 +128,7 @@ emitted when the key is not found in {lit}`docs/references.bib`.
 
 TODO: this performs an O(n) lookup of bibliographic entries for every reference appearing in each
 docstring. For potential optimization, see:
-https://github.com/leanprover-community/mathlib4/pull/44135/changes#r4258754031
+{url}`https://github.com/leanprover-community/mathlib4/pull/44135/changes#r4258754031`
 -/
 @[doc_role]
 def cite (key : StrLit) (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inline ElabInline) := do
@@ -144,6 +142,23 @@ def cite (key : StrLit) (xs : TSyntaxArray `Lean.Doc.Parser.inline) : DocM (Inli
   return .other
     (.custom (.mk (Mathlib.VersoRoles.Citation.mk k)))
     rendered
+
+/--
+Exports a {name}`Mathlib.VersoRoles.Citation` to Markdown as the reference-style link
+{lit}`[text][key]`.
+
+Doc-gen renders Verso docstrings through their Markdown export, and turns a reference-style link
+whose key is in {lit}`docs/references.bib` into a link to that bibliography entry. Without this
+renderer, the export would keep only the text and drop the key, so the link would be lost.
+-/
+@[doc_inline_md]
+def Mathlib.VersoRoles.citationMarkdown : InlineMdRendererOf Mathlib.VersoRoles.Citation :=
+  fun go citation content ↦ do
+    return joinInlines (#[#["["]] ++ (← content.mapM go) ++ #[#["][" ++ citation.key ++ "]"]])
+
+-- `@[doc_inline_md]` generates this wrapper without a docstring.
+attribute [inherit_doc Mathlib.VersoRoles.citationMarkdown]
+  Mathlib.VersoRoles.citationMarkdown.mdRenderer
 
 /--
 A verbatim code listing in the language named by the positional argument, as
