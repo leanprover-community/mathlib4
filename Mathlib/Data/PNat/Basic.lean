@@ -25,6 +25,10 @@ that `Data.PNat.Defs` can have very few imports.
 
 @[expose] public section
 
+example : instAddPNat = Pos.add := by with_reducible_and_instances rfl
+example : instMulPNat = Pos.mul := by with_reducible_and_instances rfl
+example : instOnePNat = Pos.one := by with_reducible_and_instances rfl
+
 namespace PNat
 
 instance instCancelCommMonoid : CancelCommMonoid ℕ+ where

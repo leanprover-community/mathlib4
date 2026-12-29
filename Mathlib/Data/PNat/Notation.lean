@@ -50,11 +50,6 @@ theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
 instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
   ⟨a.ne_zero⟩
 
-/-- We now define a long list of structures on `ℕ+` induced by
-similar structures on `ℕ`. Most of these behave in a completely
-obvious way, but there are a few things to be said about
-subtraction, division and powers.
--/
 @[norm_cast, basify_simp ←]
 theorem val_inj {m n : ℕ+} : (m : ℕ) = n ↔ m = n :=
   Pos.val_inj
