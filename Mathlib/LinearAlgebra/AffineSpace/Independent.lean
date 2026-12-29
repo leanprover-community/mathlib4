@@ -828,14 +828,6 @@ lemma AffineIndependent.eq_of_sum_eq_sum_subtype {s : Finset V}
   refine fun i hi => sub_eq_zero.1 (hp.eq_zero_of_sum_eq_zero_subtype (w := w₁ - w₂) ?_ ?_ _ hi) <;>
     simpa [sub_mul, sub_smul, sub_eq_zero]
 
-/-- An affinely independent family on which a linear functional equals `1` is linearly
-independent. -/
-theorem AffineIndependent.linearIndependent_of_apply_eq_one {v : ι → V}
-    (hv : AffineIndependent k v) (f : V →ₗ[k] k) (hf : ∀ i, f (v i) = 1) :
-    LinearIndependent k v :=
-  linearIndependent_iff'.2 fun s w hw ↦
-    hv.eq_zero_of_sum_eq_zero (by simpa [hf] using congr(f $hw)) hw
-
 /-- Given an affinely independent family of points, a weighted subtraction lies in the
 `vectorSpan` of two points given as affine combinations if and only if it is a weighted
 subtraction with weights a multiple of the difference between the weights of the two points. -/
@@ -899,6 +891,22 @@ section DivisionRing
 
 variable {k : Type*} {V : Type*} {P : Type*} [DivisionRing k] [AddCommGroup V] [Module k V]
 variable [AffineSpace V P] {ι : Type*}
+
+/-- A family of vectors is linearly independent if and only if it is affinely independent and its
+affine span does not contain `0`. -/
+theorem linearIndependent_iff_affineIndependent_and_zero_notMem_affineSpan {v : ι → V} :
+    LinearIndependent k v ↔ AffineIndependent k v ∧ 0 ∉ affineSpan k (Set.range v) := by
+  refine ⟨fun h ↦ ⟨h.affineIndependent, fun h0 ↦ ?_⟩, fun ⟨h, h0⟩ ↦ ?_⟩
+  · obtain ⟨s, w, hw, h0⟩ := eq_affineCombination_of_mem_affineSpan h0
+    rw [s.affineCombination_eq_linear_combination _ _ hw] at h0
+    simp [Finset.sum_congr rfl (linearIndependent_iff'.mp h s w h0.symm)] at hw
+  · refine linearIndependent_iff'.mpr fun s w hw ↦ ?_
+    by_cases hs : ∑ i ∈ s, w i = 0
+    · exact h.eq_zero_of_sum_eq_zero hs hw
+    · have hs1 : ∑ i ∈ s, ((∑ i ∈ s, w i)⁻¹ • w) i = 1 := by simp [← Finset.mul_sum, hs]
+      have hmem := affineCombination_mem_affineSpan hs1 v
+      rw [s.affineCombination_eq_linear_combination _ _ hs1] at hmem
+      exact absurd (by simpa [mul_smul, ← Finset.smul_sum, hw] using hmem) h0
 
 /-- An affinely independent set of points can be extended to such a
 set that spans the whole space. -/

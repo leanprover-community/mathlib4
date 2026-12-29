@@ -1101,34 +1101,23 @@ theorem exists_eq_smul_of_parallel {p₁ p₂ p₃ p₄ p₅ p₆ : P} (h₂ : p
       vsub_left_mem_direction_iff_mem (right_mem_affineSpan_pair _ _ _)] at h₂₁
     exact h₂ h₂₁
 
-end DivisionRing
-
-section
-
-variable {k V : Type*} [Ring k] [AddCommGroup V] [Module k V] {s : Set V}
-
-/-- If a linear functional `f` equals `1` on a nonempty set `s`, then the affine span of `s`
-consists of the elements of the linear span of `s` at which `f` equals `1`. -/
-theorem mem_affineSpan_iff_mem_span_and_apply_eq_one_of_nonempty (f : V →ₗ[k] k)
-    (hf : ∀ x ∈ s, f x = 1) (hs : s.Nonempty) {x : V} :
-    x ∈ affineSpan k s ↔ x ∈ Submodule.span k s ∧ f x = 1 := by
-  obtain ⟨b, hb⟩ := hs
-  have hf' : ∀ y ∈ affineSpan k s, f y = 1 :=
-    (affineSpan_le (Q := .comap f.toAffineMap {1})).2 hf
-  refine ⟨fun hx ↦ ⟨affineSpan_subset_span hx, hf' x hx⟩, fun ⟨hx, hx1⟩ ↦ ?_⟩
-  rw [← Submodule.mem_toAffineSubspace, ← affineSpan_insert_zero, ← affineSpan_insert_affineSpan,
-    AffineSubspace.mem_affineSpan_insert_iff (mem_affineSpan k hb)] at hx
+/-- If an affine subspace `A` contains `s` but not `p`, then intersecting the affine span of
+`insert p s` with `A` gives the affine span of `s`. -/
+theorem affineSpan_insert_inf_of_notMem {s : Set P} {A : AffineSubspace k P} {p : P}
+    (hs : s ⊆ A) (hp : p ∉ A) : affineSpan k (insert p s) ⊓ A = affineSpan k s := by
+  have hsA : affineSpan k s ≤ A := affineSpan_le.mpr hs
+  refine le_antisymm ?_ (le_inf (affineSpan_mono k (subset_insert p s)) hsA)
+  rintro x ⟨hx, hxA⟩
+  rcases s.eq_empty_or_nonempty with rfl | ⟨b, hb⟩
+  · simp only [insert_empty_eq, SetLike.mem_coe, mem_affineSpan_singleton] at hx
+    exact absurd (hx ▸ hxA) hp
+  have hb' := mem_affineSpan k hb
+  rw [SetLike.mem_coe, ← affineSpan_insert_affineSpan, mem_affineSpan_insert_iff hb'] at hx
   obtain ⟨r, y, hy, rfl⟩ := hx
-  obtain rfl : r = 0 := by simpa [hf b hb, hf' y hy] using hx1
-  simpa using hy
+  by_cases hr : r = 0
+  · simpa [hr] using hy
+  · have hpb : r • (p -ᵥ b) ∈ A.direction := by simpa using vsub_mem_direction hxA (hsA hy)
+    rw [Submodule.smul_mem_iff _ hr, vsub_right_mem_direction_iff_mem (hsA hb')] at hpb
+    exact absurd hpb hp
 
-/-- Over a nontrivial ring, if a linear functional `f` equals `1` on a set `s`, then the affine
-span of `s` consists of the elements of its linear span at which `f` equals `1`. -/
-theorem mem_affineSpan_iff_mem_span_and_apply_eq_one [Nontrivial k] (f : V →ₗ[k] k)
-    (hf : ∀ x ∈ s, f x = 1) {x : V} :
-    x ∈ affineSpan k s ↔ x ∈ Submodule.span k s ∧ f x = 1 := by
-  rcases s.eq_empty_or_nonempty with rfl | hs
-  · simp +contextual [AffineSubspace.notMem_bot]
-  · exact mem_affineSpan_iff_mem_span_and_apply_eq_one_of_nonempty f hf hs
-
-end
+end DivisionRing
