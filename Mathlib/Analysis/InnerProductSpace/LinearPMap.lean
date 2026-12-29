@@ -406,8 +406,7 @@ theorem isSymmetric_iff_le_adjoint (hT : Dense (T.domain : Set E)) :
 /-- A self-adjoint operator is symmetric. -/
 theorem _root_.IsSelfAdjoint.isSymmetric_linearPMap {A : E →ₗ.[𝕜] E} (hA : IsSelfAdjoint A) :
     A.IsSymmetric :=
-  (isSymmetric_iff_le_adjoint (IsSelfAdjoint.dense_domain hA)).mpr
-    (le_of_eq (isSelfAdjoint_def.mp hA).symm)
+  isSymmetric_iff_le_adjoint hA.dense_domain |>.mpr hA.star_eq.ge
 
 end Symmetric
 
