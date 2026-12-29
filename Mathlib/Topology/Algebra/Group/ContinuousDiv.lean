@@ -16,6 +16,7 @@ Continuity, homeomorphism, and neighborhood results for division and subtraction
 @[expose] public section
 
 open Set Filter Topology
+open scoped Pointwise
 
 variable {G α : Type*}
 
@@ -53,6 +54,17 @@ lemma continuous_div_left' (a : G) : Continuous (a / ·) := by fun_prop
 
 @[to_additive (attr := continuity) continuous_sub_right]
 lemma continuous_div_right' (a : G) : Continuous (· / a) := by fun_prop
+
+@[to_additive]
+lemma IsCompact.div {s t : Set G} (hs : IsCompact s) (ht : IsCompact t) : IsCompact (s / t) := by
+  rw [← image_div_prod]
+  exact (hs.prod ht).image continuous_div'
+
+@[to_additive]
+lemma IsSigmaCompact.div {s t : Set G} (hs : IsSigmaCompact s) (ht : IsSigmaCompact t) :
+    IsSigmaCompact (s / t) := by
+  rw [← image_div_prod]
+  exact (hs.prod ht).image continuous_div'
 
 end ContinuousDiv
 
