@@ -537,3 +537,25 @@ lemma isOpen_compl_range_intCast : IsOpen (Set.range ((↑) : ℤ → ℝ))ᶜ :
   Real.isClosed_range_intCast.isOpen_compl
 
 end Real
+
+
+/-- Consider a family `F : ι → X → E`, where `X` is a topological space
+and `E` is a normed multiplicative commutative group.
+
+If `F i` tends uniformly to `f : X → E` on a compact set `s` and `f` is never `1` on `s`,
+then eventually `‖F i x / f x‖ < ‖f x‖` for all `x ∈ s`. -/
+@[to_additive /-- Consider a family `F : ι → X → E`, where `X` is a topological space
+and `E` is a normed additive commutative group.
+
+If `F i` tends uniformly to `f : X → E` on a compact set `s` and `f` never vanishes on `s`,
+then eventually `‖F i x - f x‖ < ‖f x‖` for all `x ∈ s`. -/]
+protected theorem TendstoUniformlyOn.eventually_norm_div_lt {ι X E : Type*} [TopologicalSpace X]
+    [NormedCommGroup E] {l : Filter ι} {s : Set X} {F : ι → X → E} {f : X → E}
+    (hF : TendstoUniformlyOn F f l s) (hFc : ∃ᶠ i in l, ContinuousOn (F i) s)
+    (hs : IsCompact s) (hf : ∀ x ∈ s, f x ≠ 1) :
+    ∀ᶠ i in l, ∀ x ∈ s, ‖F i x / f x‖ < ‖f x‖ := by
+  obtain ⟨a, ha₀, ha⟩ : ∃ a, 0 < a ∧ ∀ b ∈ s, a ≤ ‖f b‖ :=
+    hs.exists_forall_le (hF.continuousOn hFc).norm' <| by simpa
+  refine Metric.tendstoUniformlyOn_iff.mp hF a ha₀ |>.mono fun i hi z hz ↦ ?_
+  rw [← dist_eq_norm_div']
+  exact (hi z hz).trans_le (ha z hz)

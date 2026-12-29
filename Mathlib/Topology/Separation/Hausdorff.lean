@@ -184,6 +184,10 @@ theorem tendsto_nhds_unique' [T2Space X] {f : Y → X} {l : Filter Y} {a b : X} 
     (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : a = b :=
   tendsto_nhds_unique ha hb
 
+theorem Filter.Tendsto.tendsto_iff_eq [T2Space X] {f : Y → X} {l : Filter Y} [NeBot l] {a b : X}
+    (ha : Tendsto f l (𝓝 a)) : Tendsto f l (𝓝 b) ↔ a = b :=
+  ⟨tendsto_nhds_unique ha, fun h ↦ h ▸ ha⟩
+
 theorem tendsto_nhds_unique_of_eventuallyEq [T2Space X] {f g : Y → X} {l : Filter Y} {a b : X}
     [NeBot l] (ha : Tendsto f l (𝓝 a)) (hb : Tendsto g l (𝓝 b)) (hfg : f =ᶠ[l] g) : a = b :=
   tendsto_nhds_unique (ha.congr' hfg) hb

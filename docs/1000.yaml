@@ -1098,9 +1098,13 @@ Q925854:
 
 Q927051:
   title: Riemann mapping theorem
-  authors: Vincent Beffara
+  decls:
+    - Complex.exists_bijOn_unitBall_map_eq_zero
+    - Complex.exists_diffeomorph_unitDisc_map_eq_zero
+  authors: Vincent Beffara (RMT4), Yury Kudryashov (Mathlib)
   url: https://github.com/vbeffara/RMT4
   date: 2024
+  comment: "`url` points to an earlier formalisation outside of Mathlib, `date` refers to it as well."
 
 Q928813:
   title: Menger's theorem
@@ -1517,6 +1521,9 @@ Q1191709:
 
 Q1191862:
   title: Rouché's theorem
+  decl: Complex.finsum_mem_closedBall_analyticOrderNatAt_eq_of_norm_sub_lt
+  authors: Yury Kudryashov
+  date: 2026
 
 Q1194053:
   title: Metrization theorems
