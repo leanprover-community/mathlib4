@@ -32,8 +32,8 @@ We verify that when `V = Type v`, all these notions reduce to the usual ones.
 
 ## References
 
-* [Kim Morrison, David Penneys, *Monoidal Categories Enriched in Braided Monoidal
-  Categories*][morrison-penney-enriched]
+* {cite "morrison-penney-enriched"}[K. Morrison, D. Penneys,
+  _Monoidal Categories Enriched in Braided Monoidal Categories_]
 -/
 
 @[expose] public section
@@ -394,7 +394,7 @@ is a collection of morphisms
 ```
 
 satisfying an appropriate analogue of the naturality square.
-(c.f. https://ncatlab.org/nlab/show/enriched+natural+transformation)
+(c.f. {url}`https://ncatlab.org/nlab/show/enriched+natural+transformation`)
 
 This is the same thing as a natural transformation `F.forget ⟶ G.forget`.
 

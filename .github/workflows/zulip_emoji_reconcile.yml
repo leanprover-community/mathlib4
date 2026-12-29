@@ -61,6 +61,20 @@ jobs:
             .github/zulip-emoji-config.json
           sparse-checkout-cone-mode: false
 
+      - name: Checkout local actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 1
+          sparse-checkout: .github/actions
+          path: workflow-actions
+          persist-credentials: false # no later step needs git credentials
+
+      # The reconcile action is used from this checkout, so it follows the ref that
+      # update_dependencies.yml bumps.
+      - name: Get mathlib-ci
+        uses: ./workflow-actions/.github/actions/get-mathlib-ci
+
       - name: Determine PR number(s)
         id: target
         env:
@@ -101,7 +115,7 @@ jobs:
         # Skip a workflow_run whose head commit no longer maps to a PR; schedule
         # and PR-less dispatches sweep instead.
         if: steps.target.outputs.pr != '' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: leanprover-community/mathlib-ci/.github/actions/zulip-emoji-reconcile@d6393a535c054122e507b6c5e1b2f4c31c604121
+        uses: ./ci-tools/.github/actions/zulip-emoji-reconcile
         with:
           config: .github/zulip-emoji-config.json
           pr: ${{ steps.target.outputs.pr }}

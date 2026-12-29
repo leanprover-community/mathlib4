@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Long exact sequence for sheaf cohomology
 

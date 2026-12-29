@@ -20,8 +20,8 @@ primes using `lucas_lehmer_sufficiency`.
 
 ## TODO
 
-- Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
-- Find some bigger primes!
+* Speed up the calculations using `n ≡ (n % 2^p) + (n / 2^p) [MOD 2^p - 1]`.
+* Find some bigger primes!
 
 ## History
 
@@ -217,7 +217,7 @@ theorem residue_eq_zero_iff_sMod_eq_zero (p : ℕ) (w : 1 < p) :
     rw [h]
     simp
 
-/-- **Lucas-Lehmer Test**: a Mersenne number `2^p-1` is prime if and only if
+/-- *Lucas-Lehmer Test*: a Mersenne number `2^p-1` is prime if and only if
 the Lucas-Lehmer residue `s p (p-2) % (2^p - 1)` is zero.
 -/
 def LucasLehmerTest (p : ℕ) : Prop :=
@@ -434,7 +434,7 @@ lemma two_mul_ω_pow [Fact q.Prime] (odd : Odd q) (leg3 : legendreSym q 3 = -1) 
     exact Odd.add_one odd
   rw [this, one_add_α_pow_q_succ odd leg3]
 
-/-- If 3 is not a square and 2 is square then $\omega^{(q+1)/2}=-1$. -/
+/-- If 3 is not a square and 2 is square then $`\omega^{(q+1)/2}=-1`. -/
 lemma pow_ω [Fact q.Prime] (odd : Odd q)
     (leg3 : legendreSym q 3 = -1)
     (leg2 : legendreSym q 2 = 1) :
@@ -581,7 +581,7 @@ export LucasLehmer (LucasLehmerTest lucasLehmerResidue)
 
 open LucasLehmer
 
-/-- **Lucas–Lehmer primality test**: sufficiency direction. -/
+/-- *Lucas–Lehmer primality test*: sufficiency direction. -/
 @[wikidata Q1138992]
 theorem lucas_lehmer_sufficiency (p : ℕ) (w : 1 < p) : LucasLehmerTest p → (mersenne p).Prime := by
   set p' := p - 2 with hp'

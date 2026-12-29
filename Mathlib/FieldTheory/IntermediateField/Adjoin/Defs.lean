@@ -158,7 +158,7 @@ theorem sup_toSubfield (S T : IntermediateField F E) :
   simp_rw [sup_def, adjoin_toSubfield, coe_toSubfield]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   exact Set.mem_union_left _ (algebraMap_mem S x)
 
 @[simp, norm_cast]
@@ -189,7 +189,7 @@ theorem sSup_toSubfield (S : Set (IntermediateField F E)) (hS : S.Nonempty) :
   rw [h, sSup_image, ← Subfield.closure_sUnion, sSup_def, adjoin_toSubfield]
   congr 1
   rw [Set.union_eq_right]
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨y, hy⟩ := hS
   simp only [Set.mem_sUnion, Set.mem_image, exists_exists_and_eq_and, SetLike.mem_coe]
   exact ⟨y, hy, algebraMap_mem y x⟩
@@ -229,7 +229,7 @@ theorem botEquiv_symm (x : F) : (botEquiv F E).symm x = algebraMap F _ x :=
   rfl
 
 noncomputable instance algebraOverBot : Algebra (⊥ : IntermediateField F E) F :=
-  (IntermediateField.botEquiv F E).toAlgHom.toRingHom.toAlgebra
+  (IntermediateField.botEquiv F E).toAlgHom.toAlgebra
 
 theorem coe_algebraMap_over_bot :
     (algebraMap (⊥ : IntermediateField F E) F : (⊥ : IntermediateField F E) → F) =
@@ -427,7 +427,7 @@ theorem adjoin_adjoin_left (T : Set E) :
   rw [SetLike.ext'_iff]
   change (adjoin (adjoin F S) T : Set E) = _
   apply subset_antisymm <;> rw [adjoin_subset_adjoin_iff] <;> constructor
-  · rintro _ ⟨⟨x, hx⟩, rfl⟩; exact adjoin.mono _ _ _ Set.subset_union_left hx
+  · rintro - ⟨⟨x, hx⟩, rfl⟩; exact adjoin.mono _ _ _ Set.subset_union_left hx
   · exact subset_adjoin_of_subset_right _ _ Set.subset_union_right
   · exact Set.range_subset_iff.mpr fun f ↦ Subfield.subset_closure (.inl ⟨f, rfl⟩)
   · exact Set.union_subset
@@ -601,7 +601,7 @@ section AdjoinSimple
 variable (α : E)
 
 theorem mem_adjoin_simple_self : α ∈ F⟮α⟯ :=
-  subset_adjoin F {α} (Set.mem_singleton α)
+  subset_adjoin F {α} (Set.mem_singleton_self α)
 
 /-- generator of `F⟮α⟯` -/
 def AdjoinSimple.gen : F⟮α⟯ :=
@@ -639,7 +639,8 @@ variable {A B C : Type*} [Field A] [Field B] [Field C] [Algebra A B] [Algebra B 
 
 /-- Ring homomorphism between `A⟮b⟯` and `A⟮↑b⟯`. -/
 def RingHom.adjoinAlgebraMap : A⟮b⟯ →+* A⟮((algebraMap B C) b)⟯ :=
-  RingHom.codRestrict (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
+  RingHom.codRestrict
+    (((Algebra.ofId B C).restrictScalars A).comp (IntermediateField.val A⟮b⟯)) _
     (fun x ↦ by
       rw [show (algebraMap B C) b = (Algebra.ofId B C).restrictScalars A b by rfl,
         ← Set.image_singleton, ← IntermediateField.adjoin_map A {b}]

@@ -192,11 +192,10 @@ instance instMul : Mul (⨁ i, A i) where
   mul := fun a b => mulHom A a b
 
 instance : NonUnitalNonAssocSemiring (⨁ i, A i) where
-  zero_mul := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero, AddMonoidHom.zero_apply]
-  mul_zero := fun _ => by simp only [Mul.mul, HMul.hMul, map_zero]
-  left_distrib := fun _ _ _ => by simp only [Mul.mul, HMul.hMul, map_add]
-  right_distrib := fun _ _ _ => by
-    simp only [Mul.mul, HMul.hMul, map_add, AddMonoidHom.add_apply]
+  zero_mul := fun _ => by simp [Mul.mul, HMul.hMul]
+  mul_zero := fun _ => by simp [Mul.mul, HMul.hMul]
+  left_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
+  right_distrib := fun _ _ _ => by simp [Mul.mul, HMul.hMul]
 
 variable {A}
 
@@ -513,7 +512,7 @@ variable {A}
 /-- If two ring homomorphisms from `⨁ i, A i` are equal on each `of A i y`,
 then they are equal.
 
-See note [partially-applied ext lemmas]. -/
+See {library_note}`partially-applied ext lemmas`. -/
 @[ext]
 theorem ringHom_ext' ⦃F G : (⨁ i, A i) →+* R⦄
     (h : ∀ i, (↑F : _ →+ R).comp (of A i) = (↑G : _ →+ R).comp (of A i)) : F = G :=

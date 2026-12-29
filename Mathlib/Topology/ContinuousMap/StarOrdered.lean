@@ -50,12 +50,12 @@ class ContinuousSqrt (R : Type*) [LE R] [NonUnitalSemiring R] [TopologicalSpace 
 
 namespace ContinuousMap
 
-variable {α : Type*} [TopologicalSpace α]
+variable {X : Type*} [TopologicalSpace X]
 
 set_option backward.isDefEq.respectTransparency false in
 instance {R : Type*} [PartialOrder R] [NonUnitalSemiring R] [StarRing R]
     [StarOrderedRing R] [TopologicalSpace R] [ContinuousStar R] [IsTopologicalSemiring R]
-    [ContinuousSqrt R] : StarOrderedRing C(α, R) := by
+    [ContinuousSqrt R] : StarOrderedRing C(X, R) := by
   refine StarOrderedRing.of_le_iff ?_
   intro f g
   constructor

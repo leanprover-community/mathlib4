@@ -17,8 +17,8 @@ This file contains a recurrence formula for the characteristic polynomial of an 
 matrix, in a noncomputable and a computable form, and a proof that the recurrence computes
 `Matrix.charpoly`.
 
-The recurrence comes from equation 5.1 of [Rehman-Ipsen][rehmanipsen2011]. For an `n × n` upper
-Hessenberg matrix `H` it successively computes the characteristic polynomials
+The recurrence comes from equation 5.1 of {cite "rehmanipsen2011"}[Rehman–Ipsen 2011]. For an
+`n × n` upper Hessenberg matrix `H` it successively computes the characteristic polynomials
 `pᵢ(X) = det (X * I - Hᵢ)` of the leading principal submatrices `Hᵢ` of order `i`:
 
 ```
@@ -96,18 +96,18 @@ The leading principal submatrices `Hᵢ` are also upper Hessenberg, so the same 
 
 In the formalization:
 
-- `Matrix.leadingBlock` defines the leading principal submatrix.
-- `IsUpperHessenberg.charmatrix` and `charmatrix_leadingBlock` show that `CH` is upper Hessenberg
+* `Matrix.leadingBlock` defines the leading principal submatrix.
+* `IsUpperHessenberg.charmatrix` and `charmatrix_leadingBlock` show that `CH` is upper Hessenberg
   with `Mₖ` the characteristic matrix of `Hₖ`.
-- `det_lastColMinor` is the formula for `det Hᵢ`.
-- `det_eq_sum_of_isUpperHessenberg` is the expansion of `det CH` along its last column.
-- `charpoly_isUpperHessenberg` specializes the determinant expansion to `CH`.
-- `hessP_eq_charpoly` is the proof of the recurrence formula.
+* `det_lastColMinor` is the formula for `det Hᵢ`.
+* `det_eq_sum_of_isUpperHessenberg` is the expansion of `det CH` along its last column.
+* `charpoly_isUpperHessenberg` specializes the determinant expansion to `CH`.
+* `hessP_eq_charpoly` is the proof of the recurrence formula.
 
 ## References
 
-* [Rizwana Rehman, Ilse C. F. Ipsen,
-  *La Budde's method for computing characteristic polynomials*][rehmanipsen2011]
+* {cite "rehmanipsen2011"}[R. Rehman, I. C. F. Ipsen,
+  _La Budde's method for computing characteristic polynomials_]
 -/
 
 public section

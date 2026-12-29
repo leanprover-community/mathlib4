@@ -55,8 +55,8 @@ open GenContFract (of)
 variable {K : Type*} [Field K] [LinearOrder K] {v : K} {n : ℕ}
 
 /-- Given two continuants `pconts` and `conts` and a value `fr`, this function returns
-- `conts.a / conts.b` if `fr = 0`
-- `exactConts.a / exactConts.b` where `exactConts = nextConts 1 fr⁻¹ pconts conts`
+* `conts.a / conts.b` if `fr = 0`
+* `exactConts.a / exactConts.b` where `exactConts = nextConts 1 fr⁻¹ pconts conts`
   otherwise.
 
 This function can be used to compute the exact value approximated by a continued fraction
@@ -94,8 +94,8 @@ fraction. Here is an example to illustrate the idea:
 
 Let `(v : ℚ) := 3.4`. We have
 
-- `GenContFract.IntFractPair.stream v 0 = some ⟨3, 0.4⟩`, and
-- `GenContFract.IntFractPair.stream v 1 = some ⟨2, 0.5⟩`.
+* `GenContFract.IntFractPair.stream v 0 = some ⟨3, 0.4⟩`, and
+* `GenContFract.IntFractPair.stream v 1 = some ⟨2, 0.5⟩`.
 
 Now `(GenContFract.of v).convs' 1 = 3 + 1/2`, and our fractional term at position `2` is `0.5`.
 We hence have `v = 3 + 1/(2 + 0.5) = 3 + 1/2.5 = 3.4`.

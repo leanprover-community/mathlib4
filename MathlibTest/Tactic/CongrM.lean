@@ -3,6 +3,9 @@ import Mathlib.Algebra.Ring.Nat
 import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.CongrM
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 private axiom test_sorry : ∀ {α}, α
 namespace Tests.Congrm
 

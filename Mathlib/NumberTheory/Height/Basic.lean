@@ -25,7 +25,7 @@ The general set-up for heights is the following. Let `K` be a field.
 * We have a `Multiset` of archimedean absolute values on `K` (with values in `ℝ`).
 * We also have a `Set` of non-archimedean (i.e., `|x+y| ≤ max |x| |y|`) absolute values.
 * For a given `x ≠ 0` in `K`, `|x|ᵥ = 1` for all but finitely many (non-archimedean) `v`.
-* We have the *product formula* `∏ v : arch, |x|ᵥ * ∏ v : nonarch, |x|ᵥ = 1`
+* We have the _product formula_ `∏ v : arch, |x|ᵥ * ∏ v : nonarch, |x|ᵥ = 1`
   for all `x ≠ 0` in `K`, where the first product is over the multiset of archimedean
   absolute values.
 
@@ -33,7 +33,7 @@ We realize this implementation via the class `Height.AdmissibleAbsValues K`.
 
 ## Main definitions
 
-We define *multiplicative heights* and *logarithmic heights* (which are just defined to
+We define _multiplicative heights_ and _logarithmic heights_ (which are just defined to
 be the (real) logarithm of the corresponding multiplicative height). This leads to some
 duplication (in the definitions and statements; the proofs are reduced to those for the
 multiplicative height), which is justified, as both versions are frequently used.
@@ -333,7 +333,6 @@ lemma mulHeight_smul_eq_mulHeight (x : ι → K) {c : K} (hc : c ≠ 0) :
     mulHeight (c • x) = mulHeight x := by
   rcases eq_or_ne x 0 with rfl | hx
   · rw [smul_zero]
-  have : Nonempty ι := (ne_iff.mp hx).nonempty
   have hcx : c • x ≠ 0 := by simp [hc, hx]
   simp only [mulHeight_eq hx, mulHeight_eq hcx, Pi.smul_apply, smul_eq_mul, map_mul,
     ← mul_iSup_of_nonneg <| AbsoluteValue.nonneg .., Multiset.prod_map_mul]
@@ -432,7 +431,6 @@ lemma mulHeight_eq_one_of_subsingleton {ι : Type*} [Subsingleton ι] (x : ι �
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
-  have : Nonempty ι := .intro i
   rw [← mulHeight_smul_eq_mulHeight x (inv_ne_zero hi)]
   convert mulHeight_one
   ext1 j

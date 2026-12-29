@@ -1,20 +1,17 @@
 /-
 Copyright (c) 2016 Jeremy Avigad. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Artie Khovanov
+Authors: Jeremy Avigad, Leonardo de Moura, Mario Carneiro, Ari Iustus
 -/
 module
 
 public import Mathlib.Algebra.Order.Group.Cone
 public import Mathlib.Algebra.Ring.Subsemiring.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Construct ordered rings from rings with a specified positive cone.
 
-We demonstrate the equivalence between order structures on a ring `R` and *positive cones*:
+We demonstrate the equivalence between order structures on a ring `R` and _positive cones_:
 subsemirings `S` of `R` such that `S ∩ -S = 0`.
 -/
 

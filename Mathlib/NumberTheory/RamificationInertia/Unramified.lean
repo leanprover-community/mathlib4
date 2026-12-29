@@ -17,7 +17,7 @@ We connect `Ideal.ramificationIdx` to the commutative algebra notion predicate o
 
 ## Main result
 
-- `Algebra.isUnramifiedAt_iff_of_isDedekindDomain`:
+* `Algebra.isUnramifiedAt_iff_of_isDedekindDomain`:
   Let `R` be a domain of characteristic 0, finite rank over `ℤ`, `S ⊇ R` be a Dedekind domain
   that is a finite `R`-algebra. Let `p` be a prime of `S`, then `p` is unramified iff `e(p) = 1`.
 -/
@@ -45,7 +45,6 @@ lemma IsUnramifiedAt.of_liesOver_of_ne_bot
     [IsDedekindDomain S] (hP₁ : P.primeCompl ≤ nonZeroDivisors T) (hP₂ : p ≠ ⊥ → P ≠ ⊥) :
     IsUnramifiedAt R p := by
   let p₀ : Ideal R := p.under R
-  have : P.LiesOver p₀ := .trans P p p₀
   let := Localization.AtPrime.algebraOfLiesOver p₀ p
   let := Localization.AtPrime.algebraOfLiesOver p P
   let := Localization.AtPrime.algebraOfLiesOver p₀ P

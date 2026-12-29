@@ -14,11 +14,11 @@ public import Mathlib.RingTheory.Ideal.Norm.RelNorm
 
 ## Main results
 
-- `NumberField.absNorm_differentIdeal`:
+* `NumberField.absNorm_differentIdeal`:
   The norm of `differentIdeal ℤ 𝒪` is the absolute discriminant.
-- `NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow`:
+* `NumberField.natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow`:
   Formula for the absolute discriminant of `L` in terms of that of `K` in an extension `L/K`.
-- `NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow`:
+* `NumberField.natAbs_discr_eq_natAbs_discr_pow_mul_natAbs_discr_pow`:
   Assume that `K₁` and `K₂` are two linear disjoint number fields with coprime different ideals.
   Then, the absolute value of the discriminant of their compositum is equal to
   `|discr K₁| ^ [K₂ : ℚ] * |discr K₂| ^ [K₁ : ℚ]`.

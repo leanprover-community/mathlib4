@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Algebra.Lie.Free
 public import Mathlib.Algebra.Lie.Quotient
-public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Standard
 
 /-!
 # Serre construction of Lie algebras from Cartan matrices
@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 This file provides the Serre construction of Lie algebras from Cartan matrices.
 Given a Cartan matrix `A`, we construct a Lie algebra as a quotient of the free Lie algebra
 on generators `{H_i, E_i, F_i}` by the Serre relations:
-$$
+$$`
 \begin{align}
   [H_i, H_j] &= 0\\
   [E_i, F_i] &= H_i\\
@@ -25,7 +25,7 @@ $$
   ad(E_i)^{1 - A_{ij}}(E_j) &= 0 \quad\text{if $i \ne j$}\\
   ad(F_i)^{1 - A_{ij}}(F_j) &= 0 \quad\text{if $i \ne j$}\\
 \end{align}
-$$
+`
 
 ## Main definitions
 
@@ -47,9 +47,10 @@ However the difference is illusory since the construction stays inside the Lie s
 
 ## References
 
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*][bourbaki1968]
-* [N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 7--9*][bourbaki1975b] chapter VIII, §4.3
-* [J.P. Serre, *Complex Semisimple Lie Algebras*][serre1965] chapter VI, appendix
+* {cite "bourbaki1968"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_]
+* {cite "bourbaki1975b"}[N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 7--9_],
+  chapter VIII, §4.3
+* {cite "serre1965"}[J.-P. Serre, _Complex Semisimple Lie Algebras_], chapter VI, appendix
 
 ## Tags
 

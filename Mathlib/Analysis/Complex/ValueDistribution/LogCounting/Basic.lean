@@ -18,23 +18,28 @@ The logarithmic counting function of a meromorphic function `f` is a logarithmic
 measure of the number of times the function `f` takes a given value `a` within the disk `∣z∣ ≤ r`,
 taking multiplicities into account.
 
-See Section VI.1 of [Lang, *Introduction to Complex Hyperbolic Spaces*][MR886677] or Section 1.1 of
-[Noguchi-Winkelmann, *Nevanlinna Theory in Several Complex Variables and Diophantine
-Approximation*][MR3156076] for a detailed discussion.
+See Section VI.1 of {cite "lang1987"}[Lang 1987] or Section 1.1 of
+{cite "noguchiwinkelmann2014"}[Noguchi–Winkelmann 2014] for a detailed discussion.
 
 ## Implementation notes
 
-- This file defines the logarithmic counting function first for functions with locally finite
+* This file defines the logarithmic counting function first for functions with locally finite
   support on `𝕜` and then specializes to the setting where the function with locally finite support
   is the pole or zero-divisor of a meromorphic function.
 
-- Even though value distribution theory is best developed for meromorphic functions on the complex
+* Even though value distribution theory is best developed for meromorphic functions on the complex
   plane (and therefore placed in the complex analysis section of Mathlib), we introduce the
   logarithmic counting function for arbitrary normed fields.
 
+## References
+
+* {cite "lang1987"}[S. Lang, _Introduction to Complex Hyperbolic Spaces_]
+* {cite "noguchiwinkelmann2014"}[J. Noguchi, J. Winkelmann, _Nevanlinna Theory in Several
+  Complex Variables and Diophantine Approximation_]
+
 ## TODO
 
-- Discuss the logarithmic counting function for rational functions, add a forward reference to the
+* Discuss the logarithmic counting function for rational functions, add a forward reference to the
   upcoming converse, formulated in terms of the Nevanlinna height.
 -/
 
@@ -244,7 +249,7 @@ theorem logCounting_eventuallyLE {E : Type*} [NormedAddCommGroup E] [ProperSpace
   filter_upwards [eventually_ge_atTop 1] using fun _ hr ↦ logCounting_le h hr
 
 /--
-**Counting estimate**: for a nonnegative function `D` on `ℂ` with locally finite support and for
+*Counting estimate*: for a nonnegative function `D` on `ℂ` with locally finite support and for
 radii `1 ≤ ρ < r`, the total mass of `D` on the closed ball of radius `ρ`, weighted by
 `log (r / ρ)`, is bounded by the logarithmic counting function of `D` at radius `r`.
 -/

@@ -13,7 +13,7 @@ import Mathlib.Combinatorics.Pigeonhole
 /-!
 # Conservative systems
 
-In this file we define `f : α → α` to be a *conservative* system w.r.t. a measure `μ` if `f` is
+In this file we define `f : α → α` to be a _conservative_ system w.r.t. a measure `μ` if `f` is
 non-singular (`MeasureTheory.QuasiMeasurePreserving`) and for every measurable set `s` of
 positive measure at least one point `x ∈ s` returns back to `s` after some number of iterations of
 `f`. There are several properties that look like they are stronger than this one but actually follow
@@ -50,7 +50,7 @@ variable {α : Type*} [MeasurableSpace α] {f : α → α} {s : Set α} {μ : Me
 open Measure
 
 /-- We say that a non-singular (`MeasureTheory.QuasiMeasurePreserving`) self-map is
-*conservative* if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
+_conservative_ if for any measurable set `s` of positive measure there exists `x ∈ s` such that `x`
 returns back to `s` under some iteration of `f`. -/
 structure Conservative (f : α → α) (μ : Measure α) : Prop extends QuasiMeasurePreserving f μ μ where
   /-- If `f` is a conservative self-map and `s` is a measurable set of nonzero measure,
@@ -148,7 +148,7 @@ theorem measure_mem_forall_ge_image_notMem_eq_zero (hf : Conservative f μ)
     exact hs.inter <| .biInter (to_countable <| .Ici n) fun m _ ↦
       (hs.preimage <| hf.toQuasiMeasurePreserving.iterate m).compl
   rcases (hf.exists_gt_measure_inter_ne_zero this H) n with ⟨m, hmn, hm⟩
-  rcases nonempty_of_measure_ne_zero hm with ⟨x, ⟨_, hxn⟩, hxm, -⟩
+  rcases nonempty_of_measure_ne_zero hm with ⟨x, ⟨-, hxn⟩, hxm, -⟩
   exact hxn m hmn.lt.le hxm
 
 /-- Poincaré recurrence theorem: given a conservative map `f` and a measurable set `s`,

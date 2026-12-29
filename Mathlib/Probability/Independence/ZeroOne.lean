@@ -35,8 +35,8 @@ variable {α Ω ι : Type*} {_mα : MeasurableSpace α} {s : ι → MeasurableSp
 theorem Kernel.measure_eq_zero_or_one_or_top_of_indepSet_self {t : Set Ω}
     (h_indep : Kernel.IndepSet t t κ μα) :
     ∀ᵐ a ∂μα, κ a t = 0 ∨ κ a t = 1 ∨ κ a t = ∞ := by
-  specialize h_indep t t (measurableSet_generateFrom (Set.mem_singleton t))
-    (measurableSet_generateFrom (Set.mem_singleton t))
+  specialize h_indep t t (measurableSet_generateFrom (Set.mem_singleton_self t))
+    (measurableSet_generateFrom (Set.mem_singleton_self t))
   filter_upwards [h_indep] with a ha
   by_cases h0 : κ a t = 0
   · exact Or.inl h0
@@ -285,7 +285,7 @@ theorem Kernel.measure_zero_or_one_of_measurableSet_limsup_atTop (h_le : ∀ n, 
     ((indep_limsup_atTop_self h_le h_indep).indepSet_of_measurableSet ht_tail ht_tail)
   filter_upwards [h_indep.ae_isProbabilityMeasure] with a ha using by infer_instance
 
-/-- **Kolmogorov's 0-1 law** : any event in the tail σ-algebra of an independent sequence of
+/-- *Kolmogorov's 0-1 law* : any event in the tail σ-algebra of an independent sequence of
 sub-σ-algebras has probability 0 or 1.
 The tail σ-algebra `limsup s atTop` is the same as `⋂ n, ⋃ i ≥ n, s i`. -/
 theorem measure_zero_or_one_of_measurableSet_limsup_atTop
@@ -333,7 +333,7 @@ theorem condIndep_limsup_atBot_self [StandardBorelSpace Ω]
     CondIndep m (limsup s atBot) (limsup s atBot) hm μ :=
   Kernel.indep_limsup_atBot_self h_le h_indep
 
-/-- **Kolmogorov's 0-1 law**, kernel version: any event in the tail σ-algebra of an independent
+/-- *Kolmogorov's 0-1 law*, kernel version: any event in the tail σ-algebra of an independent
 sequence of sub-σ-algebras has probability 0 or 1 almost surely. -/
 theorem Kernel.measure_zero_or_one_of_measurableSet_limsup_atBot (h_le : ∀ n, s n ≤ m0)
     (h_indep : iIndep s κ μα) {t : Set Ω} (ht_tail : MeasurableSet[limsup s atBot] t) :
@@ -342,7 +342,7 @@ theorem Kernel.measure_zero_or_one_of_measurableSet_limsup_atBot (h_le : ∀ n, 
     ((indep_limsup_atBot_self h_le h_indep).indepSet_of_measurableSet ht_tail ht_tail)
   filter_upwards [h_indep.ae_isProbabilityMeasure] with a ha using by infer_instance
 
-/-- **Kolmogorov's 0-1 law** : any event in the tail σ-algebra of an independent sequence of
+/-- *Kolmogorov's 0-1 law* : any event in the tail σ-algebra of an independent sequence of
 sub-σ-algebras has probability 0 or 1. -/
 theorem measure_zero_or_one_of_measurableSet_limsup_atBot
     (h_le : ∀ n, s n ≤ m0) (h_indep : iIndep s μ) {t : Set Ω}
@@ -351,7 +351,7 @@ theorem measure_zero_or_one_of_measurableSet_limsup_atBot
   simpa only [ae_dirac_eq, Filter.eventually_pure]
     using! Kernel.measure_zero_or_one_of_measurableSet_limsup_atBot h_le h_indep ht_tail
 
-/-- **Kolmogorov's 0-1 law**, conditional version: any event in the tail σ-algebra of a
+/-- *Kolmogorov's 0-1 law*, conditional version: any event in the tail σ-algebra of a
 conditionally independent sequence of sub-σ-algebras has conditional probability 0 or 1. -/
 theorem condExp_zero_or_one_of_measurableSet_limsup_atBot [StandardBorelSpace Ω]
     (hm : m ≤ m0) [IsFiniteMeasure μ] (h_le : ∀ n, s n ≤ m0)

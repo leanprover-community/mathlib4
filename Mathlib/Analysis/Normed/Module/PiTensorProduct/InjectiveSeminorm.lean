@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm
 
 import Mathlib.LinearAlgebra.Isomorphisms
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Injective seminorm on the tensor of a finite family of normed spaces.
 
@@ -20,7 +17,7 @@ The purpose of this file is to develop the theory of the injective tensor norm.
 A first formalization turned out not to capture the common mathematical definition and is
 now deprecated. See
 
-https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/injectiveSeminorm/with/568798633
+{url}`https://leanprover.zulipchat.com/#narrow/channel/287929-mathlib4/topic/injectiveSeminorm/with/568798633`
 
 ## Main definitions
 

@@ -33,21 +33,21 @@ open Lean Expr Meta Elab Tactic
 /--
 Peels matching quantifiers off of a given term and the goal and introduces the relevant variables.
 
-- `peel e` peels all quantifiers (at reducible transparency),
+* `peel e` peels all quantifiers (at reducible transparency),
   using `this` for the name of the peeled hypothesis.
-- `peel e with h` is `peel e` but names the peeled hypothesis `h`.
+* `peel e with h` is `peel e` but names the peeled hypothesis `h`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
-- `peel n e` peels `n` quantifiers (at default transparency).
-- `peel n e with x y z ... h` peels `n` quantifiers, names the peeled hypothesis `h`,
+* `peel n e` peels `n` quantifiers (at default transparency).
+* `peel n e with x y z ... h` peels `n` quantifiers, names the peeled hypothesis `h`,
   and uses `x`, `y`, `z`, and so on to name the introduced variables; these names may be `_`.
   If `h` is `_` then uses `this` for the name of the peeled hypothesis.
   The length of the list of variables does not need to equal `n`.
-- `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
+* `peel e with x₁ ... xₙ h` is `peel n e with x₁ ... xₙ h`.
 
 There are also variants that apply to an iff in the goal:
 
-- `peel n` peels `n` quantifiers in an iff.
-- `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
+* `peel n` peels `n` quantifiers in an iff.
+* `peel with x₁ ... xₙ` peels `n` quantifiers in an iff and names them.
 
 Given `p q : ℕ → Prop`, `h : ∀ x, p x`, and a goal `⊢ : ∀ x, q x`, the tactic `peel h with x h'`
 will introduce `x : ℕ`, `h' : p x` into the context and the new goal will be `⊢ q x`. This works
@@ -74,7 +74,7 @@ h_peel : 1 / (n + 1 : ℝ) < ε
 ```
 and the goal can be closed with `exact h_peel.le`.
 Note that in this example, `h` and the goal are logically equivalent statements, but `peel`
-*cannot* be immediately applied to show that the goal implies `h`.
+_cannot_ be immediately applied to show that the goal implies `h`.
 
 In addition, `peel` supports goals of the form `(∀ x, p x) ↔ ∀ x, q x`, or likewise for any
 other quantifier. In this case, there is no hypothesis or term to supply, but otherwise the syntax
