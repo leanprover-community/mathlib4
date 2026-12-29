@@ -217,6 +217,6 @@ lemma BirationalMap.isOver_toPartialIso {S : Scheme.{u}} (sX : X ⟶ S) (sY : Y 
     [IsReduced X] [S.IsSeparated] (f : X.BirationalMap Y) [f.IsOver sX sY] :
     f.toPartialIso.IsOver sX sY := by
   rw [← PartialIso.isOver_toPartialMap_iff, ← PartialMap.isOver_toRationalMap_iff_of_isSeparated]
-  apply BirationalMap.isOver_toRationalMap_toPartialIso
+  infer_instance
 
 end AlgebraicGeometry.Scheme
