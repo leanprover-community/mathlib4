@@ -72,7 +72,7 @@ theorem continuous_mulExpNegMulSq : Continuous (fun x => mulExpNegMulSq ε x) :=
   Continuous.mul continuous_id (by fun_prop)
 
 @[continuity, fun_prop]
-theorem _root_.Continuous.mulExpNegMulSq {α : Type*} [TopologicalSpace α] {f : α → ℝ}
+theorem _root_.Continuous.mulExpNegMulSq {X : Type*} [TopologicalSpace X] {f : X → ℝ}
     (hf : Continuous f) : Continuous (fun x => mulExpNegMulSq ε (f x)) :=
   continuous_mulExpNegMulSq.comp hf
 
@@ -150,7 +150,7 @@ theorem dist_mulExpNegMulSq_le_dist (hε : 0 < ε) {x y : ℝ} :
 theorem tendsto_mulExpNegMulSq {x : ℝ} :
     Tendsto (fun ε => mulExpNegMulSq ε x) (𝓝 0) (𝓝 x) := by
   have : x = (fun ε : ℝ => mulExpNegMulSq ε x) 0 := by
-    simp only [mulExpNegMulSq, zero_mul, neg_zero, exp_zero, mul_one]
+    simp [mulExpNegMulSq]
   nth_rw 2 [this]
   apply Continuous.tendsto (Continuous.mul continuous_const (by fun_prop))
 

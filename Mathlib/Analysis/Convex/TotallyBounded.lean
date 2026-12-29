@@ -18,7 +18,7 @@ import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
 ## References
 
-* [Bourbaki, *Topological Vector Spaces*][bourbaki1987]
+* {cite "bourbaki1987"}[Bourbaki, _Topological Vector Spaces_]
 
 ## Tags
 

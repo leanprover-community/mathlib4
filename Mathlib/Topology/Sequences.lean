@@ -34,9 +34,9 @@ We build theory about these definitions here, so we remind the definitions.
 
 ### Type classes
 
-* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a *Fréchet-Urysohn
-  space*, i.e., the sequential closure of any set is equal to its closure.
-* `SequentialSpace X`: a typeclass saying that a topological space is a *sequential space*, i.e.,
+* `FrechetUrysohnSpace X`: a typeclass saying that a topological space is a _Fréchet-Urysohn
+  space_, i.e., the sequential closure of any set is equal to its closure.
+* `SequentialSpace X`: a typeclass saying that a topological space is a _sequential space_, i.e.,
   any sequentially closed set in this space is closed. This condition is weaker than being a
   Fréchet-Urysohn space.
 * `SeqCompactSpace X`: a typeclass saying that a topological space is sequentially compact, i.e.,
@@ -412,12 +412,12 @@ protected theorem IsSeqCompact.isCompact (hs : IsSeqCompact s) : IsCompact s :=
   haveI := pseudoMetrizableSpaceUniformity_countably_generated X
   isCompact_iff_totallyBounded_isComplete.2 ⟨hs.totallyBounded, hs.isComplete⟩
 
-/-- A version of **Bolzano-Weierstrass**: in a (pseudo)metrizable space, a set is compact if and
+/-- A version of *Bolzano-Weierstrass*: in a (pseudo)metrizable space, a set is compact if and
 only if it is sequentially compact. -/
 theorem isCompact_iff_isSeqCompact : IsCompact s ↔ IsSeqCompact s :=
   ⟨fun H => H.isSeqCompact, fun H => H.isCompact⟩
 
 theorem compactSpace_iff_seqCompactSpace : CompactSpace X ↔ SeqCompactSpace X := by
-  simp only [← isCompact_univ_iff, seqCompactSpace_iff, isCompact_iff_isSeqCompact]
+  simp [← isCompact_univ_iff, seqCompactSpace_iff, isCompact_iff_isSeqCompact]
 
 end MetrizableSpaceSeqCompact

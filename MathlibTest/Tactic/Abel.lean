@@ -1,6 +1,9 @@
 module
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.unusedVariables false
 
 variable {α : Type _} {a b : α}

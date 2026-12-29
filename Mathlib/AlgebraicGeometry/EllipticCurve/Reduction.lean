@@ -36,7 +36,7 @@ fraction fields of discrete valuation rings.
 
 ## References
 
-* [J Silverman, *The Arithmetic of Elliptic Curves*][silverman2009]
+* {cite "silverman2009"}[J Silverman, _The Arithmetic of Elliptic Curves_]
 
 ## Tags
 
@@ -255,7 +255,7 @@ open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 open scoped Classical in
 /-- The valuation of the discriminant of a Weierstrass curve `W`,
 which is at most 1 if `W` is integral. Zero otherwise. -/
-noncomputable def valuation_Δ_aux (W : WeierstrassCurve K) :
+noncomputable def valuationΔAux (W : WeierstrassCurve K) :
     { v : ℤᵐ⁰ // v ≤ 1 } :=
   if h : IsIntegral R W then
     ⟨valuation K (maximalIdeal R) W.Δ, by
@@ -264,9 +264,15 @@ noncomputable def valuation_Δ_aux (W : WeierstrassCurve K) :
       exact valuation_le_one (maximalIdeal R) r⟩
   else ⟨⊥, bot_le⟩
 
-lemma valuation_Δ_aux_eq_of_isIntegral (W : WeierstrassCurve K) [hW : IsIntegral R W] :
-    valuation_Δ_aux R W = valuation K (maximalIdeal R) W.Δ := by
-  simp [valuation_Δ_aux, hW]
+@[deprecated (since := "2026-12-21")]
+alias valuation_Δ_aux := valuationΔAux
+
+lemma valuationΔAux_eq_of_isIntegral (W : WeierstrassCurve K) [hW : IsIntegral R W] :
+    valuationΔAux R W = valuation K (maximalIdeal R) W.Δ := by
+  simp [valuationΔAux, hW]
+
+@[deprecated (since := "2026-12-21")]
+alias valuation_Δ_aux_eq_of_isIntegral := valuationΔAux_eq_of_isIntegral
 
 /-- A Weierstrass equation over the fraction field `K` is minimal if the (multiplicative) valuation
 of its discriminant is maximal among all isomorphic integral Weierstrass equations.
@@ -276,7 +282,7 @@ class IsMinimal (W : WeierstrassCurve K) : Prop where
   val_Δ_maximal :
     MaximalFor
       (fun (C : VariableChange K) ↦ IsIntegral R (C • W))
-      (fun (C : VariableChange K) ↦ valuation_Δ_aux R (C • W))
+      (fun (C : VariableChange K) ↦ valuationΔAux R (C • W))
       (1 : VariableChange K)
 
 omit [IsFractionRing R K] in
@@ -287,12 +293,12 @@ theorem exists_isMinimal (W : WeierstrassCurve K) :
     ∃ C : VariableChange K, IsMinimal R (C • W) := by
   obtain ⟨C, hC⟩ := exists_maximalFor_of_wellFoundedGT
     (fun (C : VariableChange K) ↦ IsIntegral R (C • W))
-    (fun (C : VariableChange K) ↦ valuation_Δ_aux R (C • W))
+    (fun (C : VariableChange K) ↦ valuationΔAux R (C • W))
     (exists_isIntegral R W)
-  refine ⟨C, ⟨⟨by simp only [one_smul, hC.1], ?_⟩⟩⟩
+  refine ⟨C, ⟨⟨by simp [hC.1], ?_⟩⟩⟩
   intro j hj; rw [← smul_assoc] at hj
   let h := hC.2 hj
-  simp_all only [one_smul]
+  simp only [one_smul]
   rw [← smul_assoc]
   exact h
 

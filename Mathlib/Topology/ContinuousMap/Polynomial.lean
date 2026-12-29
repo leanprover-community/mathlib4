@@ -66,11 +66,11 @@ end
 
 section
 
-variable {α : Type*} [TopologicalSpace α] [CommSemiring R] [TopologicalSpace R]
+variable {Y : Type*} [TopologicalSpace Y] [CommSemiring R] [TopologicalSpace R]
   [IsTopologicalSemiring R]
 
 @[simp]
-theorem aeval_continuousMap_apply (g : R[X]) (f : C(α, R)) (x : α) :
+theorem aeval_continuousMap_apply (g : R[X]) (f : C(Y, R)) (x : Y) :
     ((Polynomial.aeval f) g) x = g.eval (f x) := by
   refine Polynomial.induction_on' g ?_ ?_
   · intro p q hp hq
@@ -216,7 +216,7 @@ theorem polynomialFunctions.eq_adjoin_X (s : Set R) :
   · rw [map_add]
     exact add_mem hf hg
   · rw [pow_succ, ← mul_assoc, map_mul]
-    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton _)
+    exact mul_mem hn (Algebra.subset_adjoin <| Set.mem_singleton_self _)
 
 theorem polynomialFunctions.le_equalizer {A : Type*} [Semiring A] [Algebra R A] (s : Set R)
     (φ ψ : C(s, R) →ₐ[R] A)

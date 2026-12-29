@@ -121,7 +121,7 @@ def galGroupBasis (K L : Type*) [Field K] [Field L] [Algebra K L] :
     rw [IntermediateField.mem_fixingSubgroup_iff]
     intro x hx
     change σ (g (σ⁻¹ x)) = x
-    have h_in_F : σ⁻¹ x ∈ F := ⟨x, hx, by dsimp⟩
+    have h_in_F : σ⁻¹ x ∈ F := ⟨x, hx, by simp⟩
     have h_g_fix : g (σ⁻¹ x) = σ⁻¹ x := by
       rw [Subgroup.mem_carrier, IntermediateField.mem_fixingSubgroup_iff F g] at hg
       exact hg (σ⁻¹ x) h_in_F
@@ -214,7 +214,7 @@ theorem krullTopology_t2 {K L : Type*} [Field K] [Field L] [Algebra K L]
       specialize h_in_H x
       have hxE : x ∈ E := by
         apply IntermediateField.subset_adjoin
-        apply Set.mem_singleton
+        apply Set.mem_singleton_self
       exact hφx (h_in_H hxE) }
 
 end KrullT2

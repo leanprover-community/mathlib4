@@ -221,6 +221,18 @@ theorem map_zero [Nonempty ι] : f 0 = 0 := by
   obtain ⟨i⟩ := ‹Nonempty ι›
   exact map_coord_zero f i rfl
 
+instance [Subsingleton N] : Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) :=
+  DFunLike.subsingleton_cod
+
+theorem subsingleton_of_dom (i : ι) (hi : Subsingleton (M i)) :
+    Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) where
+  allEq f g := by
+    ext m
+    simp [map_coord_zero _ i (Subsingleton.elim _ _)]
+
+instance [∀ i, Subsingleton (M i)] [Nonempty ι] : Subsingleton ((Π i, M i) →ₘₛₗ[σ] N) :=
+  ‹Nonempty ι›.elim fun i ↦ subsingleton_of_dom i inferInstance
+
 instance : Add ((Π i, M i) →ₘₛₗ[σ] N) :=
   ⟨fun f f' =>
     ⟨fun x => f x + f' x, fun m i x y => by simp [add_left_comm, add_assoc], fun m i c x => by
@@ -558,7 +570,7 @@ theorem map_sum_finset_aux [DecidableEq ι] [Fintype ι] {n : ℕ} (h : (∑ i, 
   -- for `i ≠ i₀`, apply the inductive assumption to `B` and `C`, and add up the corresponding
   -- parts to get the sum for `A`.
   obtain ⟨i₀, hi₀⟩ : ∃ i, 1 < #(A i) := Ai_singleton
-  obtain ⟨j₁, j₂, _, hj₂, _⟩ : ∃ j₁ j₂, j₁ ∈ A i₀ ∧ j₂ ∈ A i₀ ∧ j₁ ≠ j₂ :=
+  obtain ⟨j₁, j₂, -, hj₂, -⟩ : ∃ j₁ j₂, j₁ ∈ A i₀ ∧ j₂ ∈ A i₀ ∧ j₁ ≠ j₂ :=
     Finset.one_lt_card_iff.1 hi₀
   let B := Function.update A i₀ (A i₀ \ {j₂})
   let C := Function.update A i₀ {j₂}

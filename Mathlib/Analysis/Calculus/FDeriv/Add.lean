@@ -45,7 +45,7 @@ variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 variable {R : Type*} [Monoid R] [DistribMulAction R F] [SMulCommClass 𝕜 R F]
   [ContinuousConstSMul R F]
 
-/-! ### Derivative of a function multiplied by a constant -/
+/-! ## Derivative of a function multiplied by a constant -/
 
 @[to_fun]
 theorem HasFDerivAtFilter.const_smul (h : HasFDerivAtFilter f f' L) (c : R) :
@@ -180,7 +180,7 @@ lemma fderivWithin_neg' {s : Set 𝕜} {f : 𝕜 → F} {x : 𝕜} :
 
 section Add
 
-/-! ### Derivative of the sum of two functions -/
+/-! ## Derivative of the sum of two functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -386,7 +386,7 @@ end AddConst
 
 section Sum
 
-/-! ### Derivative of a finite sum of functions -/
+/-! ## Derivative of a finite sum of functions -/
 
 variable [ContinuousAdd F] [ContinuousSMul 𝕜 F]
 
@@ -436,20 +436,13 @@ theorem Differentiable.sum (h : ∀ i ∈ u, Differentiable 𝕜 (A i)) :
 
 variable [ContinuousAdd E] [ContinuousSMul 𝕜 E] [T2Space F]
 
-theorem fderivWithin_fun_sum (hxs : UniqueDiffWithinAt 𝕜 s x)
-    (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
-    fderivWithin 𝕜 (fun y => ∑ i ∈ u, A i y) s x = ∑ i ∈ u, fderivWithin 𝕜 (A i) s x :=
-  (HasFDerivWithinAt.fun_sum fun i hi => (h i hi).hasFDerivWithinAt).fderivWithin hxs
-
+@[to_fun fderivWithin_fun_sum]
 theorem fderivWithin_sum (hxs : UniqueDiffWithinAt 𝕜 s x)
     (h : ∀ i ∈ u, DifferentiableWithinAt 𝕜 (A i) s x) :
     fderivWithin 𝕜 (∑ i ∈ u, A i) s x = ∑ i ∈ u, fderivWithin 𝕜 (A i) s x :=
   (HasFDerivWithinAt.sum fun i hi => (h i hi).hasFDerivWithinAt).fderivWithin hxs
 
-theorem fderiv_fun_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
-    fderiv 𝕜 (fun y => ∑ i ∈ u, A i y) x = ∑ i ∈ u, fderiv 𝕜 (A i) x :=
-  (HasFDerivAt.fun_sum fun i hi => (h i hi).hasFDerivAt).fderiv
-
+@[to_fun fderiv_fun_sum]
 theorem fderiv_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :
     fderiv 𝕜 (∑ i ∈ u, A i) x = ∑ i ∈ u, fderiv 𝕜 (A i) x :=
   (HasFDerivAt.sum fun i hi => (h i hi).hasFDerivAt).fderiv
@@ -458,7 +451,7 @@ end Sum
 
 section Neg
 
-/-! ### Derivative of the negative of a function -/
+/-! ## Derivative of the negative of a function -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -537,7 +530,7 @@ end Neg
 
 section Sub
 
-/-! ### Derivative of the difference of two functions -/
+/-! ## Derivative of the difference of two functions -/
 
 variable [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
@@ -785,7 +778,7 @@ end SubConst
 
 section CompAdd
 
-/-! ### Derivative of the composition with a translation -/
+/-! ## Derivative of the composition with a translation -/
 
 open scoped Pointwise Topology
 

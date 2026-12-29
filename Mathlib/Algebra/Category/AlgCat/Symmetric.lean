@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.AlgCat.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The monoidal structure on `AlgCat` is symmetric.
 
@@ -34,7 +31,7 @@ instance : BraidedCategory (AlgCat.{u} R) :=
   .ofFaithful (forget₂ (AlgCat R) (ModuleCat R))
     fun X Y ↦ (Algebra.TensorProduct.comm R X Y).toAlgebraIso
 
-instance : (forget₂ (AlgCat R) (ModuleCat R)).Braided where
+instance : (forget₂ (AlgCat R) (ModuleCat.{u} R)).Braided where
 
 instance instSymmetricCategory : SymmetricCategory (AlgCat.{u} R) :=
   .ofFaithful (forget₂ (AlgCat R) (ModuleCat R))

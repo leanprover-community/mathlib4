@@ -31,7 +31,7 @@ namespace Module
 /--
 Suppose `a` is an element of an `R`-algebra `A` and `M` is an `A`-module.
 Loosely speaking, `Module.AEval R M a` is the `R[X]`-module with elements `m : M`,
-where the action of a polynomial $f$ is given by $f • m = f(a) • m$.
+where the action of a polynomial `f` is given by `f • m = f(a) • m`.
 
 More precisely, `Module.AEval R M a` has elements `Module.AEval.of R M a m` for `m : M`,
 and the action of `f` is `f • (of R M a m) = of R M a ((aeval a f) • m)`.
@@ -54,7 +54,7 @@ instance instFiniteOrig [Module.Finite R M] : Module.Finite R <| AEval R M a :=
   inferInstanceAs <| Module.Finite R M
 
 noncomputable instance instModulePolynomial : Module R[X] <| AEval R M a :=
-  compHom M ((aeval a : R[X] →ₐ[R] A) : R[X] →+* A)
+  compHom M (aeval a : R[X] →ₐ[R] A).toRingHom
 
 variable (R M)
 /--
@@ -161,20 +161,26 @@ variable {R M}
 variable (p : Submodule R M) (hp : p ∈ (Algebra.lsmul R R M a).invtSubmodule)
 
 /-- The natural `R`-linear equivalence between the two ways to represent an invariant submodule. -/
-def equiv_mapSubmodule :
+def equivMapSubmodule :
     p ≃ₗ[R] mapSubmodule R M a ⟨p, hp⟩ where
   toFun x := ⟨of R M a x, by simp⟩
   invFun x := ⟨((of R M _).symm (x : AEval R M a)), by obtain ⟨x, hx⟩ := x; simpa using hx⟩
   map_add' x y := rfl
   map_smul' t x := rfl
 
+@[deprecated (since := "2026-12-21")]
+alias equiv_mapSubmodule := equivMapSubmodule
+
 set_option backward.isDefEq.respectTransparency false in
 /-- The natural `R[X]`-linear equivalence between the two ways to represent an invariant submodule.
 -/
-noncomputable def restrict_equiv_mapSubmodule :
+noncomputable def restrictEquivMapSubmodule :
     (AEval R p <| (Algebra.lsmul R R M a).restrict hp) ≃ₗ[R[X]] mapSubmodule R M a ⟨p, hp⟩ :=
-  LinearEquiv.ofAEval ((Algebra.lsmul R R M a).restrict hp) (equiv_mapSubmodule a p hp)
-    (fun x ↦ by simp [equiv_mapSubmodule, X_smul_of])
+  LinearEquiv.ofAEval ((Algebra.lsmul R R M a).restrict hp) (equivMapSubmodule a p hp)
+    (fun x ↦ by simp [equivMapSubmodule, X_smul_of])
+
+@[deprecated (since := "2026-12-21")]
+alias restrict_equiv_mapSubmodule := restrictEquivMapSubmodule
 
 end Submodule
 
@@ -183,8 +189,8 @@ end AEval
 variable (φ : M →ₗ[R] M)
 /--
 Given and `R`-module `M` and a linear map `φ : M →ₗ[R] M`, `Module.AEval' φ` is loosely speaking
-the `R[X]`-module with elements `m : M`, where the action of a polynomial $f$ is given by
-$f • m = f(a) • m$.
+the `R[X]`-module with elements `m : M`, where the action of a polynomial `f` is given by
+`f • m = f(a) • m`.
 
 More precisely, `Module.AEval' φ` has elements `Module.AEval'.of φ m` for `m : M`,
 and the action of `f` is `f • (of φ m) = of φ ((aeval φ f) • m)`.

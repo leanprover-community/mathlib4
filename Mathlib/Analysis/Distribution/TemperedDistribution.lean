@@ -606,7 +606,7 @@ Informally, this is usually represented as `𝓕 δ = 1`.
 -/
 theorem fourier_delta_zero : 𝓕 (delta (0 : E)) = volume.toTemperedDistribution := by
   ext f
-  simp [SchwartzMap.fourier_coe, Real.fourier_eq]
+  simp [← SchwartzMap.fourier_coe, Real.fourier_eq]
 
 end DiracDelta
 

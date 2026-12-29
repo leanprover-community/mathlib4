@@ -32,7 +32,7 @@ Given a group `G` and a ring `R`:
 
 ## References
 
-* [N. Bourbaki, *General Topology*][bourbaki1966]
+* {cite "bourbaki1966"}[N. Bourbaki, _General Topology_]
 -/
 
 @[expose] public section
@@ -131,7 +131,7 @@ def N (B : GroupFilterBasis G) : G → Filter G :=
 
 @[to_additive (attr := simp)]
 theorem N_one (B : GroupFilterBasis G) : B.N 1 = B.toFilterBasis.filter := by
-  simp only [N, one_mul, map_id']
+  simp [N]
 
 @[to_additive]
 protected theorem hasBasis (B : GroupFilterBasis G) (x : G) :
@@ -152,7 +152,7 @@ theorem nhds_eq (B : GroupFilterBasis G) {x₀ : G} : @nhds G B.topology x₀ = 
   · intro a U U_in
     rcases GroupFilterBasis.mul U_in with ⟨V, V_in, hVU⟩
     filter_upwards [image_mem_map (B.mem_filter_of_mem V_in)]
-    rintro _ ⟨x, hx, rfl⟩
+    rintro - ⟨x, hx, rfl⟩
     calc
       (a * x) • V ∈ (a * x) • B.filter := smul_set_mem_smul_filter <| B.mem_filter_of_mem V_in
       _ = a • x • V := smul_smul .. |>.symm
@@ -327,7 +327,7 @@ instance [DiscreteTopology R] : Inhabited (ModuleFilterBasis R M) :=
         rintro U (rfl : U ∈ {{(0 : M)}})
         use univ, univ_mem, {0}, rfl
         rintro a ⟨x, -, m, rfl, rfl⟩
-        simp only [smul_zero, mem_singleton_iff]
+        simp
       smul_left' := by
         rintro x₀ U (h : U ∈ {{(0 : M)}})
         rw [mem_singleton_iff] at h

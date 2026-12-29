@@ -42,7 +42,7 @@ theorem smul_sum [Zero β] [AddCommMonoid M] [DistribSMul R M] {v : α →₀ β
   Finset.smul_sum
 
 @[simp]
-theorem sum_smul_index_semilinearMap' [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M]
+theorem sum_smul_index_semilinearMap [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M]
     [AddCommMonoid M₂] [Module R₂ M₂] {σ : R →+* R₂} {v : α →₀ M} {c : R} {h : α → M →ₛₗ[σ] M₂} :
     ((c • v).sum fun a => h a) = σ c • v.sum fun a => h a := by
   rw [Finsupp.sum_smul_index', Finsupp.smul_sum]
@@ -50,10 +50,16 @@ theorem sum_smul_index_semilinearMap' [Semiring R] [Semiring R₂] [AddCommMonoi
   · intro i
     exact (h i).map_zero
 
-theorem sum_smul_index_linearMap' [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
+@[deprecated (since := "2026-11-23")]
+alias sum_smul_index_semilinearMap' := Finsupp.sum_smul_index_semilinearMap
+
+theorem sum_smul_index_linearMap [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
     [Module R M₂] {v : α →₀ M} {c : R} {h : α → M →ₗ[R] M₂} :
     ((c • v).sum fun a => h a) = c • v.sum fun a => h a :=
-  sum_smul_index_semilinearMap'
+  sum_smul_index_semilinearMap
+
+@[deprecated (since := "2026-11-23")]
+alias sum_smul_index_linearMap' := Finsupp.sum_smul_index_linearMap
 
 end SMul
 
@@ -78,7 +84,7 @@ instance _root_.LinearMap.CompatibleSMul.finsupp_dom [SMulZeroClass R M] [Distri
 
 instance _root_.LinearMap.CompatibleSMul.finsupp_cod [SMul R M] [SMulZeroClass R N]
     [LinearMap.CompatibleSMul M N R S] : LinearMap.CompatibleSMul M (ι →₀ N) R S where
-  map_smul f r m := by ext i; apply ((lapply i).comp f).map_smul_of_tower
+  map_smul f r m := by ext i; apply ((FunLike.evalLinearMap S (ι →₀ N) i).comp f).map_smul_of_tower
 
 end CompatibleSMul
 
@@ -91,7 +97,8 @@ set_option backward.isDefEq.respectTransparency false in
 /-- Lift a family of linear maps `M →ₗ[R] N` indexed by `x : α` to a linear map from `α →₀ M` to
 `N` using `Finsupp.sum`. This is an upgraded version of `Finsupp.liftAddHom`.
 
-See note [bundled maps over different rings] for why separate `R` and `S` semirings are used.
+See {library_note}`bundled maps over different rings`
+for why separate `R` and `S` semirings are used.
 -/
 def lsum : (α → M →ₛₗ[σ] N) ≃ₗ[S] (α →₀ M) →ₛₗ[σ] N where
   toFun F :=

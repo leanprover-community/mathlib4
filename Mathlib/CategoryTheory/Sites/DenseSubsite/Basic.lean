@@ -40,9 +40,9 @@ that factors through images of the functor for each object in `D`.
 
 ## References
 
-* [Elephant]: *Sketches of an Elephant*, P. T. Johnstone: C2.2.
-* https://ncatlab.org/nlab/show/dense+sub-site
-* https://ncatlab.org/nlab/show/comparison+lemma
+* {cite "johnstone2002"}[P. T. Johnstone, _Sketches of an Elephant_], C2.2.
+* {url}`https://ncatlab.org/nlab/show/dense+sub-site`
+* {url}`https://ncatlab.org/nlab/show/comparison+lemma`
 -/
 
 @[expose] public section
@@ -86,7 +86,7 @@ theorem Presieve.in_coverByImage (G : C ⥤ D) {X : D} {Y : C} (f : G.obj Y ⟶ 
 /-- A functor `G : (C, J) ⥤ (D, K)` is cover dense if for each object in `D`,
   there exists a covering sieve in `D` that factors through images of `G`.
 
-This definition can be found in https://ncatlab.org/nlab/show/dense+sub-site Definition 2.2.
+This definition can be found in {url}`https://ncatlab.org/nlab/show/dense+sub-site` Definition 2.2.
 -/
 class Functor.IsCoverDense (G : C ⥤ D) (K : GrothendieckTopology D) : Prop where
   is_cover : ∀ U : D, Sieve.coverByImage G U ∈ K U
@@ -122,7 +122,7 @@ theorem ext [G.IsCoverDense K] (ℱ : Sheaf K Type*) (X : D) {s t : ℱ.obj.obj 
     (h : ∀ ⦃Y : C⦄ (f : G.obj Y ⟶ X), ℱ.obj.map f.op s = ℱ.obj.map f.op t) : s = t := by
   apply ((isSheaf_iff_isSheaf_of_type _ _).1 ℱ.property
     (Sieve.coverByImage G X) (G.is_cover_of_isCoverDense K X)).isSeparatedFor.ext
-  rintro Y _ ⟨Z, f₁, f₂, ⟨rfl⟩⟩
+  rintro Y - ⟨Z, f₁, f₂, ⟨rfl⟩⟩
   simp [h f₂]
 
 variable {G}
@@ -131,10 +131,10 @@ theorem functorPullback_pushforward_covering [G.IsCoverDense K] [G.IsLocallyFull
     (T : K (G.obj X)) : (T.val.functorPullback G).functorPushforward G ∈ K (G.obj X) := by
   refine K.transitive T.property _ fun Y iYX hiYX ↦ ?_
   apply K.transitive (G.is_cover_of_isCoverDense _ _) _
-  rintro W _ ⟨Z, iWZ, iZY, rfl⟩
+  rintro W - ⟨Z, iWZ, iZY, rfl⟩
   rw [Sieve.pullback_comp]; apply K.pullback_stable; clear W iWZ
   apply K.superset_covering ?_ (G.functorPushforward_imageSieve_mem _ (iZY ≫ iYX))
-  rintro W _ ⟨V, iVZ, iWV, ⟨iVX, e⟩, rfl⟩
+  rintro W - ⟨V, iVZ, iWV, ⟨iVX, e⟩, rfl⟩
   exact ⟨_, iVX, iWV, by simpa [e] using T.val.downward_closed hiYX (G.map iVZ ≫ iZY), by simp [e]⟩
 
 /-- (Implementation). Given a hom between the pullbacks of two sheaves, we can whisker it with

@@ -77,7 +77,7 @@ theorem posLog_nonneg : 0 ≤ log⁺ x := by simp [posLog]
 /-- The function `log⁺` is even. -/
 @[simp] theorem posLog_abs (x : ℝ) : log⁺ |x| = log⁺ x := by simp [posLog]
 
-/-- The function `log⁺` is zero in the interval [-1,1]. -/
+/-- The function `log⁺` is zero in the interval `[-1,1]`. -/
 theorem posLog_eq_zero_iff (x : ℝ) : log⁺ x = 0 ↔ |x| ≤ 1 := by
   rw [← posLog_abs, ← log_nonpos_iff (abs_nonneg x)]
   simp [posLog]
@@ -88,12 +88,12 @@ theorem posLog_eq_log (hx : 1 ≤ |x|) : log⁺ x = log x := by
   rw [← log_abs]
   apply log_nonneg hx
 
-/-- The function `log⁺` is monotone on the interval [-1,∞). -/
+/-- The function `log⁺` is monotone on the interval `[-1,∞)`. -/
 theorem monotoneOn_posLog : MonotoneOn log⁺ (Set.Ici (-1)) := by
   intro x hx y _ hxy
   grind [posLog_eq_zero_iff, posLog_nonneg, posLog_eq_log, log_le_log]
 
-/-- The function `log⁺` is antitone on the interval (-∞,1]. -/
+/-- The function `log⁺` is antitone on the interval `(-∞,1]`. -/
 theorem antitoneOn_posLog : AntitoneOn log⁺ (Set.Iic 1) := by
   intro x hx y hy hxy
   rw [← posLog_neg x, ← posLog_neg y]
@@ -124,7 +124,7 @@ lemma posLog_le_posLog (hx : -1 ≤ x) (hxy : x ≤ y) : log⁺ x ≤ log⁺ y :
   by_cases hx : |x| ≤ 1
   · simp_all [pow_le_one₀, (posLog_eq_zero_iff _).2]
   rw [not_le] at hx
-  have : 1 ≤ |x ^ n| := by simp_all [one_le_pow₀, hx.le]
+  have : 1 ≤ |x ^ n| := by simp [one_le_pow₀, hx.le]
   simp [posLog_eq_log this, posLog_eq_log hx.le]
 
 /-- The function `log⁺` commutes with real powers with nonnegative base and exponent. -/

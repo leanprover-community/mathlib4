@@ -12,7 +12,7 @@ public import Mathlib.Data.Nat.Basic
 /-!
 # Cast of integers (additional theorems)
 
-This file proves additional properties about the *canonical* homomorphism from
+This file proves additional properties about the _canonical_ homomorphism from
 the integers into an additive group with a one (`Int.cast`).
 
 There is also `Mathlib.Data.Int.Cast.Lemmas`,
@@ -124,5 +124,13 @@ section zsmul
 variable {R : Type*}
 
 @[simp] lemma zsmul_one [AddGroupWithOne R] (n : ℤ) : n • (1 : R) = n := by cases n <;> simp
+
+lemma Int.cast_mul_eq_zsmul [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = n • (m : R) := by
+  rw [← zsmul_one, ← zsmul_one, mul_zsmul]
+
+lemma Int.cast_mul_eq_zsmul' [AddGroupWithOne R] (n m : ℤ) :
+    (↑(n * m : ℤ) : R) = m • (n : R) :=
+  Int.mul_comm m n ▸ Int.cast_mul_eq_zsmul m n
 
 end zsmul

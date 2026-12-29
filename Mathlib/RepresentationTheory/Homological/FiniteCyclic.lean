@@ -78,12 +78,12 @@ lemma coinvariantsKer_leftRegular_eq_ker :
   refine le_antisymm (Submodule.span_le.2 ?_) fun x hx => ?_
   · rintro x ⟨⟨g, y⟩, rfl⟩
     simpa [linearCombination, sub_eq_zero, sum_fintype]
-      using Finset.sum_bijective _ (Group.mulLeft_bijective g⁻¹) (by simp) (by lia)
+      using Finset.sum_bijective _ (Group.mulLeft_bijective g⁻¹) (by simp) (by lia -filterFacts)
   · have : x = x.coeff.sum (fun g r => .single g r - .single 1 r) := by
       ext g
       by_cases hg : g = 1
-      · simp_all [linearCombination, sum_apply', MonoidAlgebra.coeff_finsuppSum]
-      · simp_all [sum_apply', MonoidAlgebra.coeff_finsuppSum]
+      · simp_all [linearCombination, MonoidAlgebra.coeff_finsuppSum]
+      · simp_all [MonoidAlgebra.coeff_finsuppSum]
     rw [this]
     exact Submodule.finsuppSum_mem _ _ _ _ fun g _ =>
       Coinvariants.mem_ker_of_eq g (.single 1 (x.coeff g)) _ (by simp)

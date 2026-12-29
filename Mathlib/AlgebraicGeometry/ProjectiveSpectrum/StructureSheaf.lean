@@ -27,7 +27,7 @@ In `Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Topology.lean`, we have given a
 
 We define the structure sheaf as the subsheaf of all dependent function
 `f : Π x : U, HomogeneousLocalization 𝒜 x` such that `f` is locally expressible as ratio of two
-elements of the *same grading*, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b ∈ 𝒜 i), ∀ z ∈ V, f z = a / b`.
+elements of the _same grading_, i.e. `∀ y ∈ U, ∃ (V ⊆ U) (i : ℕ) (a b ∈ 𝒜 i), ∀ z ∈ V, f z = a / b`.
 
 * `AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf.isLocallyFraction`: the predicate that
   a dependent function is locally expressible as a ratio of two elements of the same grading.
@@ -45,7 +45,7 @@ Then we establish that `Proj 𝒜` is a `LocallyRingedSpace`:
 
 ## References
 
-* [Robin Hartshorne, *Algebraic Geometry*][har77]
+* {cite "har77"}[Robin Hartshorne, _Algebraic Geometry_]
 -/
 
 @[expose] public section
@@ -70,7 +70,7 @@ namespace ProjectiveSpectrum.StructureSheaf
 
 variable {𝒜} in
 /-- The predicate saying that a dependent function on an open `U` is realised as a fixed fraction
-`r / s` of *same grading* in each of the stalks (which are localizations at various prime ideals).
+`r / s` of _same grading_ in each of the stalks (which are localizations at various prime ideals).
 -/
 def IsFraction {U : Opens (ProjectiveSpectrum.top 𝒜)} (f : ∀ x : U, at x.val) : Prop :=
   ∃ (i : ℕ) (r s : 𝒜 i) (s_nin : ∀ x : U, s.val ∉ x.val.asHomogeneousIdeal),
@@ -127,7 +127,7 @@ theorem neg_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) (a : ∀ x : 
   rcases ha x with ⟨V, m, i, j, ⟨r, r_mem⟩, ⟨s, s_mem⟩, nin, hy⟩
   refine ⟨V, m, i, j, ⟨-r, neg_mem r_mem⟩, ⟨s, s_mem⟩, nin, fun y => ?_⟩
   simp only [ext_iff_val, val_mk] at hy
-  simp only [Pi.neg_apply, ext_iff_val, val_neg, hy, val_mk, neg_mk]
+  simp [ext_iff_val, hy, neg_mk]
 
 theorem mul_mem' (U : (Opens (ProjectiveSpectrum.top 𝒜))ᵒᵖ) (a b : ∀ x : U.unop, at x.val)
     (ha : (isLocallyFraction 𝒜).pred a) (hb : (isLocallyFraction 𝒜).pred b) :
@@ -248,7 +248,7 @@ def openToLocalization (U : Opens (ProjectiveSpectrum.top 𝒜)) (x : Projective
     map_add' _ _ := rfl }
 
 /-- The ring homomorphism from the stalk of the structure sheaf of `Proj` at a point corresponding
-to a homogeneous prime ideal `x` to the *homogeneous localization* at `x`,
+to a homogeneous prime ideal `x` to the _homogeneous localization_ at `x`,
 formed by gluing the `openToLocalization` maps. -/
 def stalkToFiberRingHom (x : ProjectiveSpectrum.top 𝒜) :
     (Proj.structureSheaf 𝒜).presheaf.stalk x ⟶ ↧(at x) :=
