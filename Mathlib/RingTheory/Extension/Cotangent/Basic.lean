@@ -651,9 +651,9 @@ lemma ker_cotangentComplex_self_eq_comap (inj : Function.Injective (algebraMap S
     (Generators.CotangentSpace.map_homOfComm_injective (Generators.self R S) (Generators.self R T)
       (algebraMap S T) rfl inj inj)
 
-lemma Extension.ker_eq_comap_rename_of_injective (f : S →ₐ[R] S') (inj : Function.Injective f) :
-    (Generators.self R S).toExtension.ker = (Generators.self R S').toExtension.ker.comap
-    (MvPolynomial.rename f).toRingHom := by
+lemma Generators.ker_toExtension_eq_comap_rename_of_injective (f : S →ₐ[R] S')
+    (inj : Function.Injective f) : (Generators.self R S).toExtension.ker =
+    (Generators.self R S').toExtension.ker.comap (MvPolynomial.rename f).toRingHom := by
   have algmap_eq' : (aeval (R := R) (_root_.id : S' → S')).comp
     (MvPolynomial.rename f) = f.comp (aeval (R := R) (_root_.id : S → S)) := by
     ext
@@ -676,8 +676,8 @@ lemma subsingleton_h1Cotangent_of_forall_finset
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
-    simpa [Extension.ker_eq_comap_rename_of_injective S.val Subtype.val_injective] using!
-      Ideal.mem_comap.mpr (hz ▸ y.property)
+    simpa [Generators.ker_toExtension_eq_comap_rename_of_injective S.val Subtype.val_injective]
+      using! Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R S).toExtension.Cotangent := Extension.Cotangent.mk ⟨z, zmem⟩
   have mapeq : Extension.Cotangent.map ((Algebra.Generators.self R S).defaultHom
     (Algebra.Generators.self R T)).toExtensionHom z' = x := by
