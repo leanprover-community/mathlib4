@@ -1607,6 +1607,7 @@ public import Mathlib.AlgebraicTopology.ModelCategory.FibrantObjectHomotopy
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.CategoryWithWeakEquivalences
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Discrete
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.Projective
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.QuillenAdjunction
 public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.WidePushoutShape
 public import Mathlib.AlgebraicTopology.ModelCategory.FundamentalLemma
 public import Mathlib.AlgebraicTopology.ModelCategory.Homotopy

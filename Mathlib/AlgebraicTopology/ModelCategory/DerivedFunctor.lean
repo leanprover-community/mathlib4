@@ -43,6 +43,9 @@ lemma derives : (CofibrantObject.localizerMorphism C₁).Derives (F ⋙ L₂) :=
 instance : (F ⋙ L₂).HasPointwiseLeftDerivedFunctor (weakEquivalences C₁) :=
   (CofibrantObject.localizerMorphism.derives F L₂).hasPointwiseLeftDerivedFunctor
 
+lemma test : (F ⋙ L₂).HasLeftDerivedFunctor (weakEquivalences C₁) :=
+  inferInstance
+
 end CofibrantObject.localizerMorphism
 
 namespace FibrantObject.localizerMorphism

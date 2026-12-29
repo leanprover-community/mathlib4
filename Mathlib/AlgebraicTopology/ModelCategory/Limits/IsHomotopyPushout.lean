@@ -5,6 +5,7 @@ Authors: Joël Riou
 -/
 module
 
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.WidePushoutShape
 public import Mathlib.AlgebraicTopology.ModelCategory.Instances
 public import Mathlib.AlgebraicTopology.ModelCategory.Limits.IsHomotopyColimit
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan
@@ -21,9 +22,12 @@ open CategoryTheory Limits
 
 namespace HomotopicalAlgebra
 
-variable {C : Type*} [Category* C] [CategoryWithWeakEquivalences C]
-  [HasHomotopyColimitsOfShape WalkingSpan C]
+variable {C : Type*} [Category* C]
   {X₁ X₂ X₃ X₄ Y₁ Y₂ Y₃ Y₄ : C}
+
+section
+
+variable [CategoryWithWeakEquivalences C] [HasHomotopyColimitsOfShape WalkingSpan C]
 
 structure IsHomotopyPushout (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) : Prop
     extends CommSq t l r b where
@@ -119,5 +123,13 @@ lemma of_iso' [(weakEquivalences C).RespectsIso]
       commr, reassoc_of% commt, sq'.w]⟩ e₁.hom e₂.hom e₃.hom e₄.hom
 
 end IsHomotopyPushout
+
+end
+
+section ModelCategory
+
+example [ModelCategory C] : HasHomotopyColimitsOfShape WalkingSpan C := inferInstance
+
+end ModelCategory
 
 end HomotopicalAlgebra

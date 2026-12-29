@@ -5,10 +5,8 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.CategoryWithWeakEquivalences
-public import Mathlib.AlgebraicTopology.ModelCategory.HomotopyCategory
-public import Mathlib.CategoryTheory.Functor.Derived.LeftDerived
-public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.AlgebraicTopology.ModelCategory.DerivedFunctor
+public import Mathlib.AlgebraicTopology.ModelCategory.FunctorCategory.QuillenAdjunction
 
 /-!
 # Homotopy colimits
@@ -22,7 +20,10 @@ open CategoryTheory MorphismProperty Limits
 namespace HomotopicalAlgebra
 
 variable {J C D E : Type*} [Category* J] [Category* C] [Category* D] [Category* E]
-  [CategoryWithWeakEquivalences C]
+
+section
+
+variable [CategoryWithWeakEquivalences C]
 
 variable (J C) in
 class HasHomotopyColimitsOfShape where
@@ -34,6 +35,16 @@ class HasHomotopyColimitsOfShape where
 namespace HasHomotopyColimitsOfShape
 
 attribute [instance] hasColimitsOfShape hasLeftDerivedFunctor
+
+open Localization Functor in
+lemma mk' [HasColimitsOfShape J C] (L : C ⥤ D) [L.IsHomotopyCategory]
+    (_ : (colim ⋙ L).HasLeftDerivedFunctor (weakEquivalences (J ⥤ C)) := by infer_instance) :
+    HasHomotopyColimitsOfShape J C where
+  hasLeftDerivedFunctor := by
+    rw [← Functor.hasLeftDerivedFunctor_iff_of_iso
+      (associator _ _ _ ≪≫ isoWhiskerLeft _
+        (compUniqFunctor L (weakEquivalences C).Q (weakEquivalences C)))]
+    infer_instance
 
 variable [HasHomotopyColimitsOfShape J C]
 
@@ -205,5 +216,12 @@ lemma iff_of_weakEquivalences
   cat_disch
 
 end IsHomotopyColimit
+
+end
+
+attribute [local instance] FunctorCategory.projectiveModelStructure.modelCategory in
+instance [ModelCategory C] [HasColimitsOfShape J C]
+    [FunctorCategory.HasProjectiveModelStructure J C] :
+    HasHomotopyColimitsOfShape J C where
 
 end HomotopicalAlgebra
