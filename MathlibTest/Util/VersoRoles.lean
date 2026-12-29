@@ -15,20 +15,20 @@ library_note «migration role test» /-- A note used to test the `library_note` 
 -- The `{url}` role renders a link without emitting diagnostics.
 #guard_msgs in
 set_option doc.verso true in
-/-- See {url}`https://leanprover.org`. -/
+/-- See {url}`https://example.com`. -/
 def urlTest : Nat := 0
 
 -- More complicated syntax involving brackets and spaces is allowed.
 #guard_msgs in
 set_option doc.verso true in
-/-- See {url}[ `https://leanprover.org` ]. -/
+/-- See {url}[ `https://example.com` ]. -/
 def urlBracketsTest : Nat := 0
 
 -- Also newlines are allowed.
 #guard_msgs in
 set_option doc.verso true in
 /-- See {url}[
-`https://leanprover.org`
+`https://example.com`
    ]. -/
 def urlNewlineTest : Nat := 0
 
