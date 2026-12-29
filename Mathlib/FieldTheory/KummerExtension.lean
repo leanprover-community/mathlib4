@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.RingTheory.Norm.Basic
+import Mathlib.RingTheory.QuadraticAlgebra
 
 /-!
 # Kummer Extensions
@@ -171,35 +172,21 @@ theorem irreducible_X_pow_two_pow_sub_C
           neg_one_sq, one_pow, one_mul, root_X_pow_sub_C_pow, map_neg, neg_div,
           ← map_div₀, div_self (by simpa using (ha 0).symm), map_one]
       rw [not_isSquare_iff_forall_sq_ne]
+      -- todo: state a version of `Polynomial.irreducible_comp` with `IsAdjoinRoot`
+      rw [((algEquivOfEq K (X ^ 2 - C a) (X ^ 2 - C 0 * X - C a) (by simp)).trans
+        (QuadraticAlgebra.isAdjoinRootMonic a 0).adjoinRootAlgEquiv).forall_congr_left]
       intro c hc
-      let bas : Module.Basis (Fin 2) K (AdjoinRoot (X ^ 2 - C a)) :=
-        (AdjoinRoot.powerBasis (X_pow_sub_C_ne_zero Nat.two_pos a)).basis.reindex
-          (finCongr (by simp))
-      have bas0 : bas 0 = 1 := by simp [bas]
-      have bas1 : bas 1 = root _ := by simp [bas]
-      have basrs (x) : bas.repr.symm x = of _ (x 0) + of _ (x 1) * root _ := by
-        rw [← bas1, ← mul_one (of _ (x 0)), ← bas0,
-          ← AdjoinRoot.algebraMap_eq, ← Algebra.smul_def, ← Algebra.smul_def,
-          ← Fin.sum_univ_two (fun i => x i • bas i),
-          ← Finsupp.linearCombination_apply_of_mem_supported K (by simp), bas.repr_symm_apply]
-      have basrs' (u v) := basrs (Finsupp.equivFunOnFinite.symm ![u, v])
-      simp only [Finsupp.equivFunOnFinite_symm_apply_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at basrs'
-      rw [← bas1, ← bas.repr.symm_apply_apply c, basrs, add_sq, mul_pow, root_X_pow_sub_C_pow,
-        ← map_pow, ← map_pow (of _), ← map_mul, add_right_comm, ← map_add,
-        ← mul_assoc, ← map_ofNat (of (X ^ 2 - C a)) (nat_lit 2), ← map_mul, ← map_mul,
-        ← basrs', bas.repr.symm_apply_eq, bas.repr_self] at hc
-      have hu0 := congr($hc 0)
-      have hu1 := congr($hc 1 ^ 2)
-      simp only [Finsupp.equivFunOnFinite_symm_apply_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-        Finsupp.single_eq_same, Finsupp.single_eq_of_ne Fin.zero_ne_one'] at hu0 hu1
-      rw [← eq_neg_iff_add_eq_zero] at hu0
-      rw [mul_pow, mul_pow, hu0] at hu1
-      apply h4 (2 * bas.repr c 1 ^ 3 * a)
+      rw [AlgEquiv.toEquiv_eq_coe, AlgEquiv.symm_toEquiv_eq_symm, EquivLike.coe_coe,
+        ← map_pow, AlgEquiv.symm_apply_eq, AlgEquiv.trans_apply, algEquivOfEq_root,
+        IsAdjoinRoot.adjoinRootAlgEquiv_apply_root, QuadraticAlgebra.root_isAdjoinRootMonic] at hc
+      have hu0 := congrArg QuadraticAlgebra.re hc
+      have hu1 := congrArg QuadraticAlgebra.im hc
+      simp only [pow_two, QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul,
+        QuadraticAlgebra.re_omega, QuadraticAlgebra.im_omega] at hu0 hu1
+      apply h4 c.re
       calc
         _ = _ := by ring
-        _ = _ := congr($hu1 ^ 3 * a)
+        _ = _ := congr(a * $hu1 ^ 2 - 4 * c.re ^ 2 * $hu0)
         _ = _ := by ring
 
 theorem irreducible_X_pow_sub_C
