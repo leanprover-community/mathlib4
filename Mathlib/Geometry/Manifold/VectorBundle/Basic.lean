@@ -72,12 +72,9 @@ variable [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)] [∀ x, Topolo
 /-- A fiber bundle `E` over a base `B` with model fiber `F` is naturally a charted space modelled on
 `B × F`. -/
 instance FiberBundle.chartedSpace' : ChartedSpace (B × F) (TotalSpace F E) where
-  atlas :=
-    (fun e : Trivialization F (π F E) => e.toOpenPartialHomeomorph) '' trivializationAtlas F E
   chartAt x := (trivializationAt F E x.proj).toOpenPartialHomeomorph
   mem_chart_source x :=
     (trivializationAt F E x.proj).mem_source.mpr (mem_baseSet_trivializationAt F E x.proj)
-  chart_mem_atlas _ := mem_image_of_mem _ (trivialization_mem_atlas F E _)
 
 theorem FiberBundle.chartedSpace'_chartAt (x : TotalSpace F E) :
     chartAt (B × F) x = (trivializationAt F E x.proj).toOpenPartialHomeomorph :=
@@ -458,10 +455,13 @@ between two trivializations `e`, `e'` for `E`, considered as charts to `B × F`,
 fiberwise linear. -/
 instance ContMDiffFiberwiseLinear.hasGroupoid :
     HasGroupoid (TotalSpace F E) (contMDiffFiberwiseLinear B F IB n) where
-  compatible := by
-    rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-    have : MemTrivializationAtlas e := ⟨he⟩
-    have : MemTrivializationAtlas e' := ⟨he'⟩
+  chartAt_symm_trans_chartAt_mem := by
+    intro x x'
+    rw [FiberBundle.chartedSpace'_chartAt, FiberBundle.chartedSpace'_chartAt]
+    set e := trivializationAt F E x.proj with he
+    set e' := trivializationAt F E x'.proj with he'
+    have : MemTrivializationAtlas e := by rw [he]; infer_instance
+    have : MemTrivializationAtlas e' := by rw [he']; infer_instance
     rw [mem_contMDiffFiberwiseLinear_iff]
     refine ⟨_, _, e.open_baseSet.inter e'.open_baseSet, contMDiffOn_coordChangeL e e',
       contMDiffOn_symm_coordChangeL e e', ?_⟩

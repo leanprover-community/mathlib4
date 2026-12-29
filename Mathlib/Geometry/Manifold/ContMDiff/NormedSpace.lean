@@ -46,8 +46,7 @@ section Module
 
 theorem contMDiffWithinAt_iff_contDiffWithinAt {f : E → E'} {s : Set E} {x : E} :
     CMDiffAt[s] n f x ↔ ContDiffWithinAt 𝕜 n f s x := by
-  simp +contextual only [ContMDiffWithinAt, liftPropWithinAt_iff',
-    ContDiffWithinAtProp, iff_def, mfld_simps]
+  simp +contextual only [ContMDiffWithinAt, iff_def, mfld_simps]
   exact ContDiffWithinAt.continuousWithinAt
 
 alias ⟨ContMDiffWithinAt.contDiffWithinAt, ContDiffWithinAt.contMDiffWithinAt⟩ :=

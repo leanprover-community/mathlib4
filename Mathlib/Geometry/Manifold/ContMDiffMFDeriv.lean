@@ -432,7 +432,7 @@ theorem tangentMap_tangentBundle_pure [Is : IsManifold I 1 M]
     ite_eq_left, chartAt, FiberBundle.chartedSpace_chartAt, TangentBundle.trivializationAt_apply,
     Function.comp_def, map_zero, mfld_simps]
   rw [← fderivWithin_inter N] at B
-  rw [← fderivWithin_inter N, ← B]
+  rw [← B]
   congr 1
   refine fderivWithin_congr (fun y hy ↦ ?_) ?_
   · simp only [mfld_simps] at hy

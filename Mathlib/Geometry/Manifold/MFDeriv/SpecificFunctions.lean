@@ -122,7 +122,7 @@ section id
 
 theorem hasMFDerivAt_id (x : M) :
     HasMFDerivAt% (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) := by
-  refine ⟨continuousAt_id, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨continuousAt_id, ?_⟩
   have : ∀ᶠ y in 𝓝[range I] (extChartAt I x) x, (extChartAt I x ∘ (extChartAt I x).symm) y = y := by
     apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin x)
     mfld_set_tac
@@ -208,7 +208,7 @@ section Prod
 theorem MDifferentiableWithinAt.prodMk {f : M → M'} {g : M → M''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDiffAt[s] (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` within `s` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg` within `s`. -/
@@ -231,7 +231,7 @@ lemma mfderiv_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDi
 
 theorem MDifferentiableAt.prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDiffAt (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg`. -/
@@ -244,12 +244,12 @@ theorem HasMFDerivAt.prodMk {f : M → M'} {g : M → M''}
 theorem MDifferentiableWithinAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDifferentiableWithinAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) s x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDifferentiableAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableOn.prodMk {f : M → M'} {g : M → M''} (hf : MDiff[s] f) (hg : MDiff[s] g) :
     MDiff[s] (fun x ↦ (f x, g x)) := fun x hx ↦ (hf x hx).prodMk (hg x hx)
@@ -269,7 +269,7 @@ fun x ↦ (hf x).prodMk_space (hg x)
 theorem hasMFDerivAt_fst (x : M × M') :
     HasMFDerivAt% (@Prod.fst M M') x
       (ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
-  refine ⟨continuous_fst.continuousAt, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨continuous_fst.continuousAt, ?_⟩
   have :
     ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
       (extChartAt I x.1 ∘ Prod.fst ∘ (extChartAt (I.prod I') x).symm) y = y.1 := by
@@ -329,7 +329,7 @@ theorem tangentMapWithin_prodFst {s : Set (M × M')} {p : TangentBundle (I.prod 
 theorem hasMFDerivAt_snd (x : M × M') :
     HasMFDerivAt% (@Prod.snd M M') x
       (ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
-  refine ⟨continuous_snd.continuousAt, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨continuous_snd.continuousAt, ?_⟩
   have :
     ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
       (extChartAt I' x.2 ∘ Prod.snd ∘ (extChartAt (I.prod I') x).symm) y = y.2 := by
@@ -485,7 +485,8 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
     {dg : TangentSpace% p.2 →L[𝕜] TangentSpace% (g p.2)}
     (hg : HasMFDerivAt[Prod.snd '' s] g p.2 dg) :
     HasMFDerivAt[s] (Prod.map f g) p (df.prodMap dg) := by
-  refine ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
+  rw [hasMFDerivWithinAt_iff] at hf hg
+  refine hasMFDerivWithinAt_iff.2 ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
   have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ range ↑(I.prod I')) ⊆
       ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ range I) ×ˢ
         ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ range I') := by
@@ -736,7 +737,7 @@ lemma writtenInExtChartAt_sumSwap_eventuallyEq_id :
 
 theorem hasMFDerivAt_sumSwap :
     HasMFDerivAt% (@Sum.swap M M') p (ContinuousLinearMap.id 𝕜 (TangentSpace% p)) := by
-  refine ⟨by fun_prop, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨by fun_prop, ?_⟩
   apply (hasFDerivWithinAt_id _ (range I)).congr_of_eventuallyEq
   · exact writtenInExtChartAt_sumSwap_eventuallyEq_id
   · simp only [mfld_simps]
@@ -780,7 +781,7 @@ lemma writtenInExtChartAt_sumInr_eventuallyEq_id :
 
 theorem hasMFDerivWithinAt_inl :
     HasMFDerivAt[s] (@Sum.inl M M') q (ContinuousLinearMap.id 𝕜 (TangentSpace% q)) := by
-  refine ⟨by fun_prop, ?_⟩
+  refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q (@Sum.inl M M'))
       =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ Set.range I] (extChartAt I q q)] id :=
     writtenInExtChartAt_sumInl_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
@@ -794,7 +795,7 @@ theorem hasMFDerivAt_inl :
 
 theorem hasMFDerivWithinAt_inr {t : Set M'} :
     HasMFDerivAt[t] (@Sum.inr M M') q' (ContinuousLinearMap.id 𝕜 (TangentSpace% q')) := by
-  refine ⟨by fun_prop, ?_⟩
+  refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q' (@Sum.inr M M'))
       =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ Set.range I] (extChartAt I q' q')] id :=
     writtenInExtChartAt_sumInr_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
