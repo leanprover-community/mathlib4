@@ -42,10 +42,6 @@ theorem of_valuation_smul_le
 instance of_isIntegerSMul [IsIntegerSMul O R] : IsLinearTopology O R :=
   .of_valuation_smul_le valuation_smul_le
 
-instance : IsLinearTopology (valuation R).integer (valuation R).integer :=
-  Topology.IsInducing.subtypeVal.isLinearTopology
-    (⟨(valuation R).integer.subtype, fun _ _ ↦ rfl⟩ : (valuation R).integer →ₗ[_] R)
-
 end SMul
 
 end IsLinearTopology
