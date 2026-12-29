@@ -144,7 +144,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `(u
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlasses used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 This definition has a fixed parameter `F`, which is a choice of complement of `E''` in `E`:
 being an submersion at `x` includes a choice of linear isomorphism between `E'' × F` and `E`.
@@ -165,7 +165,7 @@ around `x` and `f x`, respectively such that in these charts, `f` looks like `(u
 Additionally, we demand that `f` map `φ.source` into `ψ.source`.
 
 NB. We don't know the particular atlasses used for `M` and `N`, so asking for `φ` and `ψ` to be
-in the `atlas` would be too optimistic: lying in the `maximalAtlas` is sufficient.
+in the atlas would be too optimistic: lying in the `maximalAtlas` is sufficient.
 
 Implicit in this definition is an abstract choice `F` of a complement of `E''` in `E`: being
 a submersion at `x` includes a choice of linear isomorphism between `E` and `E'' × F`, which is
@@ -619,8 +619,7 @@ protected lemma id [IsManifold I n M] : IsSubmersionOfComplement PUnit I I n (@i
     (chartAt H x) (chartAt H x) (mem_chart_source H x) (mem_chart_source H x)
     (chart_mem_maximalAtlas x) (chart_mem_maximalAtlas x)
   intro y hy
-  have : I ((chartAt H x) ((chartAt H x).symm (I.symm y))) = y := by
-    rw [(chartAt H x).right_inv (by simp_all), I.right_inv (by simp_all)]
+  have : extChartAt I x ((extChartAt I x).symm y) = y := (extChartAt I x).right_inv hy
   simpa
 
 /-- A `C^n` submersion is `C^n` -/
