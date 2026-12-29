@@ -76,11 +76,11 @@ protected theorem eventually_nhds (g : EtaleSpace F) {U : Opens X} (h : g.base �
 protected noncomputable def map (η : F ⟶ G) (s : EtaleSpace F) : EtaleSpace G where
   base := s.base
   germ := (stalkFunctor C s.base).map η s.germ
+
 @[simp]
 theorem map_mk (η : F ⟶ G) (x : X) (g : ToType (F.stalk x)) :
     EtaleSpace.map η ⟨x, g⟩ = ⟨x, (stalkFunctor C x).map η g⟩ :=
   rfl
-
 
 @[simp]
 theorem map_id : EtaleSpace.map (𝟙 F) = id := by
