@@ -227,7 +227,7 @@ theorem map_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] N') : (map g).comp (ma
   lift_comp_map f (ι R N' ∘ₗ g)
 
 @[simp]
-theorem ι_range_map_map (f : M →ₗ[R] N) :
+theorem map_range_ι_map (f : M →ₗ[R] N) :
     (ι R M).range.map (map f).toLinearMap = f.range.map (ι R N) := by
   simp only [← LinearMap.range_comp, map_comp_ι]
 
