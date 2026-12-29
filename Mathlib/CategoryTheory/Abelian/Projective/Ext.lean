@@ -323,47 +323,23 @@ lemma extMk_comp_extClass
   symm
   rw [← sub_eq_zero, ← CohomologyClass.mk_sub, CohomologyClass.mk_eq_zero_iff,
     mem_coboundaries_iff _ n (by lia)]
-  refine ⟨((Cochain.toSingleEquiv (neg_add_cancel _)).symm
-    ((R.cochainComplexXIso (-n) n (by lia)).hom ≫ f₂)).comp (mappingCocone.inl _) (by lia), ?_⟩
-  dsimp
-  simp only [Cocycle.toSingleMk_coe]
-  ext p q hpq
-  by_cases! hq : q = 0 ∨ q = 1
-  · obtain rfl | rfl := hq
-    · simp [mappingCocone.ext_to_iff _ _ _ (zero_add (-1)),
-        δ_v n m (by lia) _ p 0 hpq (-1) (p + 1) (by lia) (by lia),
-        Cochain.toSingleEquiv_symm_apply,
-        Cochain.toSingleMk_v_eq_zero _ _ _ _ _ (show p ≠ -n by lia),
-        Cochain.comp_v (n₁ := n) (n₂ := 1) (n₁₂ := m) _ _ (by lia) p (-1) 0 (by lia) (by lia),
-        Cocycle.equivHomShift_apply, R.cochainComplex_d p (p + 1) m n,
-        Cochain.rightUnshift_v _ _ (zero_add 0) _ _ (zero_add 0) _ (zero_add 0),
-        ShiftedHom.mk₀, shiftFunctorZero'_eq_shiftFunctorZero, shiftFunctorZero_inv_app_f,
-        dsimp% mappingCocone.liftShortComplex_f_fst_f
-          (S.map (HomologicalComplex.single C (ComplexShape.up ℤ) 0)) 0,
-        dsimp% mappingCocone.liftShortComplex_f_snd_v
-          (S.map (HomologicalComplex.single C (ComplexShape.up ℤ) 0)) 0 (-1) (by lia),
-        Cochain.toSingleMk_v' _ (neg_add_cancel (n : ℤ)) (p + 1) 0 (by lia) (by lia),
-        Cochain.toSingleMk_v' _ (neg_add_cancel (m : ℤ)) p 0 (by lia) (by lia),
-        HomologicalComplex.single_map_f_self, HomologicalComplex.singleObjXSelf,
-        reassoc_of% hf₁]
-    · simp [mappingCocone.ext_to_iff _ _ _ (add_neg_cancel 1),
-        δ_v n m (by lia) _ p 1 hpq 0 (p + 1) (by lia) (by lia),
-        Cochain.toSingleEquiv_symm_apply,
-        Cochain.toSingleMk_v_eq_zero _ _ _ _ _ (show p ≠ -m by lia),
-        Cochain.comp_v (n₁ := n) (n₂ := 1) (n₁₂ := m) _ _ (by lia) p 0 1 (by lia) (by lia),
-        Cocycle.equivHomShift_apply,
-        Cochain.toSingleMk_v_eq_zero _ _ _ _ _ (show p + 1 ≠ -n by lia),
-        Cochain.rightUnshift_v _ _ (zero_add 1) 0 1 (by lia) _ (zero_add 0),
-        mappingCocone.inl_v_d_assoc _ _ _ (zero_add 1),
-        dsimp% mappingCocone.triangleδ_f_fst_f _ 0,
-        dsimp% mappingCocone.triangleδ_f_snd_v _ 0, ← hf₂,
-        HomologicalComplex.single_map_f_self,
-        Cochain.toSingleMk_v' _ (neg_add_cancel (n : ℤ)) p 0 (by lia) (by lia),
-        HomologicalComplex.singleObjXSelf]
-  · apply IsZero.eq_of_tgt
-    rw [mappingCocone.isZero_X_iff _ q (q - 1) (by lia)]
-    constructor
-    all_goals exact HomologicalComplex.isZero_single_obj_X _ _ _ _ (by lia)
+  have h₁ : (m : ℤ).negOnePow • Cochain.toSingleMk (R.cochainComplex.d (-m) (-n) ≫
+      (R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _) =
+        (Cochain.toSingleMk ((R.cochainComplexXIso (-m) m).hom ≫ f₁) (neg_add_cancel _)).comp
+          (.ofHom ((singleFunctor C 0).map S.f)) (add_zero _) := by
+    rw [← Cochain.toSingleMk_postcomp, Category.assoc, hf₁]
+    apply (Cochain.toSingleEquiv (neg_add_cancel _)).injective
+    simp [Units.smul_def, R.cochainComplex_d (-m) (-n) m n]
+  have h₂ : Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₃) (neg_add_cancel _) =
+      (Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _)).comp
+        (.ofHom ((singleFunctor C 0).map S.g)) (add_zero _) := by
+    rw [← Cochain.toSingleMk_postcomp, Category.assoc, hf₂]
+  refine ⟨(Cochain.toSingleMk ((R.cochainComplexXIso (-n) n).hom ≫ f₂) (neg_add_cancel _)).comp
+    (mappingCocone.inl _) (add_zero _), ?_⟩
+  rw [δ_comp_zero_cochain _ _ _ (by lia), mappingCocone.δ_inl,
+    Cochain.δ_toSingleMk _ _ _ (-m) (by lia), h₁]
+  simp [h₂, neg_add_eq_sub]
+
 section
 
 variable {R₀ : Type*} [Ring R₀] [Linear R₀ C]
