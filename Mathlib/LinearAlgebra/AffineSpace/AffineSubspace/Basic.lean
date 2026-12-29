@@ -1102,9 +1102,7 @@ theorem exists_eq_smul_of_parallel {p₁ p₂ p₃ p₄ p₅ p₆ : P} (h₂ : p
     exact h₂ h₂₁
 
 /-- **Exchange property** of the affine span: if `q` lies in the affine span of `insert p s` but not
-in that of `s`, then `p` lies in the affine span of `insert q s`.
-
-This is the affine version of `mem_span_insert_exchange`. -/
+in that of `s`, then `p` lies in the affine span of `insert q s`. -/
 theorem mem_affineSpan_insert_exchange {s : Set P} {p q : P}
     (hq : q ∈ affineSpan k (insert p s)) (hqs : q ∉ affineSpan k s) :
     p ∈ affineSpan k (insert q s) := by
