@@ -174,7 +174,7 @@ lemma closure_range_union_range_eq_top_of_isPushout
     Subring.closure (Set.range a ∪ Set.range b) = ⊤ := by
   algebraize [f.hom, g.hom]
   let e := ((isPushout_tensorProduct R A B).isoIsPushout A B H).commRingCatIsoToRingEquiv
-  rw [← Subring.comap_map_eq_self_of_injective e.symm.injective (.closure _), RingHom.map_closure,
+  rw [← Subring.comap_map_eq_self_of_injective e.symm.injective (.closure _), Subring.map_closure,
     ← top_le_iff, ← Subring.map_le_iff_le_comap, Set.image_union]
   simp only [← Set.range_comp, ← RingHom.coe_comp]
   rw [← hom_comp, ← hom_comp, IsPushout.inl_isoIsPushout_inv, IsPushout.inr_isoIsPushout_inv,
