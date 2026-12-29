@@ -414,10 +414,9 @@ theorem circleIntegral_congr_codiscreteWithin {c : ℂ} {R : ℝ} {f₁ f₂ : �
     (hf : f₁ =ᶠ[codiscreteWithin (sphere c |R|)] f₂) (hR : R ≠ 0) :
     (∮ z in C(c, R), f₁ z) = (∮ z in C(c, R), f₂ z) := by
   apply intervalIntegral.integral_congr_ae_restrict
-  apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
-  simp only [deriv_circleMap, smul_eq_mul, mul_eq_mul_left_iff, mul_eq_zero,
-    circleMap_eq_center_iff, hR, Complex.I_ne_zero, or_self, or_false]
-  exact codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
+  grw [ae_restrict_le_codiscreteWithin measurableSet_uIoc, codiscreteWithin_le_codiscrete]
+  filter_upwards [tendsto_circleMap_codiscrete_codiscreteWithin hR |>.eventually hf]
+  simp +contextual
 
 theorem integral_sub_inv_smul_sub_smul (f : ℂ → E) (c w : ℂ) (R : ℝ) :
     (∮ z in C(c, R), (z - w)⁻¹ • (z - w) • f z) = ∮ z in C(c, R), f z := by
