@@ -588,6 +588,14 @@ lemma equivHomShift_symm_shiftedHomComp
     Cochain.rightUnshift_v _ _ (zero_add b) _ _ _ (n + a) (add_zero (n + a))]
 
 @[simp]
+lemma equivHomShift_mk₀ (f : K ⟶ L) :
+    equivHomShift (ShiftedHom.mk₀ (0 : ℤ) rfl f) = ofHom f := by
+  ext p
+  simp [equivHomShift_apply, ShiftedHom.mk₀, shiftFunctorZero'_eq_shiftFunctorZero,
+    Cochain.rightUnshift_v _ _ (zero_add 0) p p (add_zero p) p (add_zero p),
+    shiftFunctorZero_inv_app_f]
+
+@[simp]
 lemma equivHomShift_smul (r : R) (z : K ⟶ L⟦n⟧) :
     equivHomShift (r • z) = r • equivHomShift z := by
   ext : 1

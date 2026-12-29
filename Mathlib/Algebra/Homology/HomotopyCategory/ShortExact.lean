@@ -201,6 +201,14 @@ lemma liftShortComplex_f_snd_v (i j : ℤ) (h : i + -1 = j) :
     (liftShortComplex S).f i ≫ (snd S.g).v i j h = 0 := by
   simp [liftShortComplex]
 
+open HomComplex in
+@[simp]
+lemma ofHom_liftShortComplex :
+    Cochain.ofHom (liftShortComplex S) =
+      (Cochain.ofHom S.f).comp (inl S.g) (zero_add 0) := by
+  ext p
+  simp [ext_to_iff S.g p (p - 1) (by lia)]
+
 end mappingCocone
 
 open HomComplex in

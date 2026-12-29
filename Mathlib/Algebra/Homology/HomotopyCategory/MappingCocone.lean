@@ -183,6 +183,12 @@ lemma id_X (p q : ℤ) (hpq : p + -1 = q) :
     Cochain.rightShift_v _ _ _ _ _ _ _ _ (add_zero (p + -1)),
     Int.negOnePow_even 2 ⟨1, rfl⟩] using! mappingCone.id_X φ (p + -1) p (by lia)
 
+@[simp]
+lemma δ_inl :
+    δ 0 1 (inl φ) = -(Cochain.ofHom φ).comp (inr φ).val (zero_add 1) := by
+  ext p q hpq
+  simp [inl_v_d φ p q hpq]
+
 section
 
 variable {M : CochainComplex C ℤ} {n m : ℤ}
@@ -408,6 +414,13 @@ lemma triangleδ_f_fst_f (n : ℤ) :
 lemma triangleδ_shiftMappingCoconeIso_hom :
     triangleδ φ ≫ (shiftMappingCoconeIso φ).hom = mappingCone.inr φ := by
   simp [triangleδ]
+
+@[simp]
+lemma equivHomShift_triangleδ :
+    Cocycle.equivHomShift (triangleδ φ) = inr φ := by
+  ext p q rfl
+  simp [ext_to_iff φ (p + 1) p (by lia), Cocycle.equivHomShift_apply,
+    Cochain.rightUnshift_v _ _ (zero_add 1) p (p + 1) rfl p (add_zero p)]
 
 set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]

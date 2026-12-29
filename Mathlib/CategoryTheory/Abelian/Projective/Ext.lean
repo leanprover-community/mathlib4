@@ -284,7 +284,8 @@ complex of morphisms `HomComplex R.cochainComplex ((singleFunctor C 0).obj S.X�
 there is a sign `(-1) ^ m` in the differential `d n m`.
 The computation given by this lemma is consistent with the snake lemma applied to
 the short exact sequence of cochain complexes of morphisms from `R.cochainComplex`
-to the single complexes `S.X₁`, `S.X₂` and `S.X₃`, see [conrad2000], p. 13. -/
+to the single complexes `S.X₁`, `S.X₂` and `S.X₃`, see
+{cite "conrad2000"}[Brian Conrad's book _Grothendieck duality and base change_, p. 13]). -/
 lemma extMk_comp_extClass
     {S : ShortComplex C} (hS : S.ShortExact) (f₃ : R.complex.X n ⟶ S.X₃)
     (m : ℕ) (hm : n + 1 = m)
