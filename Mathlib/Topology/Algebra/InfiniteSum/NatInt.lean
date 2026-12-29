@@ -560,7 +560,7 @@ theorem tprod_pnat_eq_tprod_succ {f : ℕ → M} : ∏' n : ℕ+, f n = ∏' n, 
 @[to_additive]
 theorem tprod_pnat_eq_tprod_of_eq_one {f : ℕ → M} (hf : f 0 = 1) :
     ∏' n : ℕ+, f n = ∏' n : ℕ, f n :=
-  PNat.coe_injective.tprod_eq fun n hn ↦ by
+  Pos.val_injective.tprod_eq fun n hn ↦ by
     rcases Nat.eq_zero_or_pos n with rfl | h
     · exact absurd hf hn
     · exact ⟨⟨n, h⟩, rfl⟩

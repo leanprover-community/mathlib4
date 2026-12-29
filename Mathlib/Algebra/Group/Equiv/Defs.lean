@@ -273,7 +273,7 @@ end refl
 section symm
 
 /-- An alias for `h.symm.map_mul`. Introduced to fix the issue in
-https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/!4.234183.20.60simps.60.20maximum.20recursion.20depth
+{url}`https://leanprover.zulipchat.com/#narrow/stream/287929-mathlib4/topic/!4.234183.20.60simps.60.20maximum.20recursion.20depth`
 -/
 @[to_additive]
 lemma symm_map_mul {M N : Type*} [Mul M] [Mul N] (h : M ≃* N) (x y : N) :
