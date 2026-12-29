@@ -16,15 +16,15 @@ inside its field of fractions.
 
 ## Main definitions
 
-- `toPrincipalIdeal` sends an invertible `x : K` to an invertible fractional ideal
-- `ClassGroup` is the quotient of invertible fractional ideals modulo `toPrincipalIdeal.range`
-- `ClassGroup.mk0` sends a nonzero integral ideal in a Dedekind domain to its class
+* `toPrincipalIdeal` sends an invertible `x : K` to an invertible fractional ideal
+* `ClassGroup` is the quotient of invertible fractional ideals modulo `toPrincipalIdeal.range`
+* `ClassGroup.mk0` sends a nonzero integral ideal in a Dedekind domain to its class
 
 ## Main results
 
-- `ClassGroup.mk0_eq_mk0_iff` shows the equivalence with the "classical" definition,
+* `ClassGroup.mk0_eq_mk0_iff` shows the equivalence with the "classical" definition,
   where `I ~ J` iff `x I = y J` for `x y ≠ (0 : R)`
-- `ClassGroup.mk0_eq_quotientMk` identifies `ClassGroup.mk0` with the canonical quotient
+* `ClassGroup.mk0_eq_quotientMk` identifies `ClassGroup.mk0` with the canonical quotient
   projection on `(FractionalIdeal R⁰ (FractionRing R))ˣ`
 
 ## Implementation notes
@@ -34,7 +34,6 @@ identical no matter the choice of field of fractions for `R`.
 -/
 
 @[expose] public noncomputable section
-
 
 variable {R K : Type*} [CommRing R] [Field K] [Algebra R K] [IsFractionRing R K]
 
@@ -126,7 +125,7 @@ theorem ClassGroup.mk_eq_mk {I J : (FractionalIdeal R⁰ <| FractionRing R)ˣ} :
     ClassGroup.mk (FractionRing R) I = ClassGroup.mk (FractionRing R) J ↔
       ∃ x : (FractionRing R)ˣ, I * toPrincipalIdeal R (FractionRing R) x = J := by
   rw [mk_def, mk_def, QuotientGroup.mk'_eq_mk']
-  simp [RingEquiv.toMonoidHom_refl, MonoidHom.mem_range, -toPrincipalIdeal_eq_iff]
+  simp [RingEquiv.toMonoidHom_refl, -toPrincipalIdeal_eq_iff]
 
 theorem ClassGroup.mk_eq_mk_of_coe_ideal {I J : (FractionalIdeal R⁰ <| FractionRing R)ˣ}
     {I' J' : Ideal R} (hI : (I : FractionalIdeal R⁰ <| FractionRing R) = I')
@@ -216,7 +215,7 @@ theorem ClassGroup.equiv_mk (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRi
   simp only [ClassGroup, QuotientGroup.congr_mk']
   congr
   rw [← Units.val_inj, Units.coe_mapEquiv, Units.coe_mapEquiv, Units.coe_map]
-  exact FractionalIdeal.canonicalEquiv_canonicalEquiv _ _ _ _ _
+  exact FractionalIdeal.canonicalEquiv_canonicalEquiv ..
 
 @[simp]
 theorem ClassGroup.mk_canonicalEquiv (K' : Type*) [Field K'] [Algebra R K'] [IsFractionRing R K']
@@ -463,6 +462,9 @@ theorem card_classGroup_eq_one_iff [IsDedekindDomain R] [Fintype (ClassGroup R)]
   · rw [hI]; exact bot_isPrincipal
   · exact (ClassGroup.mk0_eq_one_iff (mem_nonZeroDivisors_iff_ne_zero.mpr hI)).mp (eq_one _)
 
+instance [Finite (ClassGroup R)] : Fact (IsMulTorsion (ClassGroup R)) :=
+  ⟨isMulTorsion_of_finite⟩
+
 /-- If the class group is a torsion group, then every ideal has a nonzero power that is
 principal. -/
 theorem ClassGroup.exists_pow_isPrincipal [IsDedekindDomain R] (hR : IsMulTorsion (ClassGroup R))
@@ -497,16 +499,16 @@ theorem FractionalIdeal.map_ringEquivOfRingEquiv_toPrincipalIdeal {S L : Type*} 
   · use Units.map (IsFractionRing.ringEquivOfRingEquiv f (K := K)
       (L := L)).toRingHom v
     rw [← hu]
-    simp only [RingEquiv.toRingHom_eq_coe, Units.coe_map, MonoidHom.coe_ofClass, RingHom.coe_coe,
-      Units.coe_mapEquiv, ← huv, RingEquiv.coe_toMulEquiv]
+    simp only [Units.coe_map, MonoidHom.coe_ofClass, RingEquiv.coe_toRingHom, Units.coe_mapEquiv,
+      ← huv, RingEquiv.coe_toMulEquiv]
     rw [FractionalIdeal.ringEquivOfRingEquiv_spanSingleton]
   · use Units.mapEquiv (FractionalIdeal.ringEquivOfRingEquiv _ _ f).symm.toMulEquiv I
     refine ⟨?_, by simp [← Units.val_inj]⟩
     use Units.map (IsFractionRing.ringEquivOfRingEquiv f (K := K)
       (L := L)).symm.toRingHom u
-    simp only [IsFractionRing.ringEquivOfRingEquiv_symm, RingEquiv.toRingHom_eq_coe,
-      Units.coe_map, MonoidHom.coe_ofClass, RingHom.coe_coe, RingEquiv.toMulEquiv_eq_coe,
-      RingEquiv.coe_toMulEquiv_symm, Units.coe_mapEquiv]
+    simp only [IsFractionRing.ringEquivOfRingEquiv_symm, Units.coe_map, MonoidHom.coe_ofClass,
+      RingEquiv.coe_toRingHom, RingEquiv.toMulEquiv_eq_coe, RingEquiv.coe_toMulEquiv_symm,
+      Units.coe_mapEquiv]
     rw [← FractionalIdeal.ringEquivOfRingEquiv_spanSingleton,
       ← FractionalIdeal.ringEquivOfRingEquiv_symm_eq, hu]
     rfl

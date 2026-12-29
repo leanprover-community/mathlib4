@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2024 Markus Himmel. All rights reserved.
+Copyright (c) 2024 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
@@ -33,7 +33,7 @@ final can be restated. We show:
 
 ## References
 
-* [M. Kashiwara, P. Schapira, *Categories and Sheaves*][Kashiwara2006], Section 3.2
+* {cite "Kashiwara2006"}[M. Kashiwara, P. Schapira, _Categories and Sheaves_], Section 3.2
 -/
 
 public section
@@ -253,7 +253,7 @@ lemma ObjectProperty.isFiltered
   toIsFilteredOrEmpty := P.isFilteredOrEmpty hP
   nonempty := by
     rw [ObjectProperty.final_ι_iff_of_isFilteredOrEmpty] at hP
-    obtain ⟨X, hX, _⟩ := hP (Classical.arbitrary _)
+    obtain ⟨X, hX, -⟩ := hP (Classical.arbitrary _)
     exact ⟨⟨X, hX⟩⟩
 
 attribute [local instance] IsCofiltered.nonempty in
@@ -264,7 +264,7 @@ lemma ObjectProperty.isCofiltered
   toIsCofilteredOrEmpty := P.isCofilteredOrEmpty hP
   nonempty := by
     rw [ObjectProperty.initial_ι_iff_of_isCofilteredOrEmpty] at hP
-    obtain ⟨X, hX, _⟩ := hP (Classical.arbitrary _)
+    obtain ⟨X, hX, -⟩ := hP (Classical.arbitrary _)
     exact ⟨⟨X, hX⟩⟩
 
 /-- Any under category on a filtered or empty category is filtered.
@@ -485,7 +485,6 @@ section Pi
 
 variable {α : Type u₁} {I : α → Type u₂} [∀ s, Category.{v₂} (I s)]
 
-set_option backward.defeqAttrib.useBackward true in
 open IsFiltered in
 instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := by
   classical
@@ -499,7 +498,6 @@ instance final_eval [∀ s, IsFiltered (I s)] (s : α) : (Pi.eval I s).Final := 
     rw [Function.update_self]
     simpa using coeq_condition _ _
 
-set_option backward.defeqAttrib.useBackward true in
 open IsCofiltered in
 instance initial_eval [∀ s, IsCofiltered (I s)] (s : α) : (Pi.eval I s).Initial := by
   classical
@@ -542,7 +540,7 @@ lemma Monotone.final_functor_iff {J₁ J₂ : Type*} [Preorder J₁] [Preorder J
     hf.functor.Final ↔ ∀ (j₂ : J₂), ∃ (j₁ : J₁), j₂ ≤ f j₁ := by
   rw [Functor.final_iff_of_isFiltered]
   constructor
-  · rintro ⟨h, _⟩ j₂
+  · rintro ⟨h, -⟩ j₂
     obtain ⟨j₁, ⟨φ⟩⟩ := h j₂
     exact ⟨j₁, leOfHom φ⟩
   · intro h
@@ -558,7 +556,7 @@ lemma Monotone.initial_functor_iff {J₁ J₂ : Type*} [Preorder J₁] [Preorder
     hf.functor.Initial ↔ ( ∀ j₁,∃ j₂, f j₂ ≤ j₁) := by
   rw [Functor.initial_iff_of_isCofiltered]
   constructor
-  · rintro ⟨h, _⟩ j₂
+  · rintro ⟨h, -⟩ j₂
     obtain ⟨j₁, ⟨φ⟩⟩ := h j₂
     exact ⟨j₁,leOfHom φ⟩
   · intro h

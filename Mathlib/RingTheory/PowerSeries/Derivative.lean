@@ -20,18 +20,18 @@ See also `MvPowerSeries.pderiv` for the multivariate setting.
 
 ## Main definitions
 
-- `PowerSeries.derivative`: the formal derivative, as a derivation.
+* `PowerSeries.derivative`: the formal derivative, as a derivation.
 
 ## Main results
 
-- `PowerSeries.coeff_derivative`: coefficient formula
+* `PowerSeries.coeff_derivative`: coefficient formula
   `coeff n (d⁄dX R f) = coeff (n + 1) f * (n + 1)`.
-- `PowerSeries.derivative_coe`: compatibility with `Polynomial.derivative`.
-- `PowerSeries.trunc_derivative`: truncation commutes with differentiation.
-- `PowerSeries.derivative.ext`: a power series is determined by its constant term and derivative.
-- `PowerSeries.derivative_pow`: power rule.
-- `PowerSeries.derivative_inv`, `PowerSeries.derivative_inv'`: derivative of an inverse.
-- `PowerSeries.derivative_subst`: chain rule for power series substitution.
+* `PowerSeries.derivative_coe`: compatibility with `Polynomial.derivative`.
+* `PowerSeries.trunc_derivative`: truncation commutes with differentiation.
+* `PowerSeries.derivative.ext`: a power series is determined by its constant term and derivative.
+* `PowerSeries.derivative_pow`: power rule.
+* `PowerSeries.derivative_inv`, `PowerSeries.derivative_inv'`: derivative of an inverse.
+* `PowerSeries.derivative_subst`: chain rule for power series substitution.
 -/
 
 @[expose] public section
@@ -134,7 +134,7 @@ theorem iterate_derivative_sum {ι : Type*} (k : ℕ) (s : Finset ι) (f : ι �
     d⁄dX^[k] (∑ b ∈ s, f b) = ∑ b ∈ s, d⁄dX^[k] (f b) := by
   induction k with
   | zero => simp
-  | succ k ih => simp only [Function.iterate_succ_apply', ih, map_sum]
+  | succ k ih => simp [Function.iterate_succ_apply', ih]
 
 @[simp]
 theorem iterate_derivative_smul {S : Type*} [SMul S R⟦X⟧]

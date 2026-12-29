@@ -4,6 +4,9 @@ public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Logic.Equiv.List
 public import Mathlib.Tactic.DeriveCountable
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # Tests of the `Countable` deriving handler
 -/
@@ -79,7 +82,6 @@ end
 
 example : Countable T1 := inferInstance
 example : Countable T2 := inferInstance
-
 
 /-!
 Not supported: nested inductive types

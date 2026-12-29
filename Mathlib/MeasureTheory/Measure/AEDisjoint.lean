@@ -7,9 +7,6 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Almost everywhere disjoint sets
 
@@ -19,7 +16,6 @@ measure theory.
 -/
 
 @[expose] public section
-
 
 open Set Function
 

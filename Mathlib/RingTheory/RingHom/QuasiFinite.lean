@@ -8,9 +8,6 @@ module
 public import Mathlib.RingTheory.QuasiFinite.Basic
 public import Mathlib.RingTheory.RingHom.OpenImmersion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The meta properties of quasi-finite ring homomorphisms. -/
 
 @[expose] public section
@@ -104,8 +101,8 @@ lemma QuasiFinite.ofLocalizationSpanTarget : OfLocalizationSpanTarget QuasiFinit
             ← IsScalarTower.algebraMap_apply R _ (Localization.AtPrime J)] }
       (fun _ _ ↦ .all _ _)
   have hψ : ψ.comp (φ ⟨r, hrs⟩) = IsScalarTower.toAlgHom _ _ _ := by ext; simp [φ, ψ]
-  refine congr($hψ a).symm.trans
-    (show ψ (f a ⟨r, hrs⟩) = 0 by simp only [ha, Pi.zero_apply, map_zero])
+  exact congr($hψ a).symm.trans
+    (show ψ (f a ⟨r, hrs⟩) = 0 by simp [ha])
 
 lemma QuasiFinite.propertyIsLocal : PropertyIsLocal QuasiFinite where
   localizationAwayPreserves := isStableUnderBaseChange.localizationPreserves.away

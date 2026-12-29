@@ -26,7 +26,6 @@ Refactor `LiftStruct` from `Arrow.lean` and lifting properties using `CommSq.lea
 
 @[expose] public section
 
-
 namespace CategoryTheory
 
 variable {C : Type*} [Category* C]
@@ -42,6 +41,7 @@ set_option linter.translate.warnInvalid false in
   Y ---i---> Z
 
 ```
+
 is a commuting square.
 -/
 @[to_dual self (reorder := W Z, X Y, f i, g h)]
@@ -69,13 +69,13 @@ theorem of_arrow {f g : Arrow C} (h : f ⟶ g) : CommSq f.hom h.left h.right g.h
 /-- The commutative square in the opposite category associated to a commutative square. -/
 @[to_dual self]
 theorem op (p : CommSq f g h i) : CommSq i.op h.op g.op f.op :=
-  ⟨by simp only [← op_comp, p.w]⟩
+  ⟨by simp [← op_comp, p.w]⟩
 
 /-- The commutative square associated to a commutative square in the opposite category. -/
 @[to_dual self]
 theorem unop {W X Y Z : Cᵒᵖ} {f : W ⟶ X} {g : W ⟶ Y} {h : X ⟶ Z} {i : Y ⟶ Z} (p : CommSq f g h i) :
     CommSq i.unop h.unop g.unop f.unop :=
-  ⟨by simp only [← unop_comp, p.w]⟩
+  ⟨by simp [← unop_comp, p.w]⟩
 
 @[to_dual none]
 theorem vert_inv {g : W ≅ Y} {h : X ≅ Z} (p : CommSq f g.hom h.hom i) :
@@ -126,7 +126,6 @@ lemma vert_comp {W X Y Y' Z Z' : C} {f : W ⟶ X} {g : W ⟶ Y} {g' : Y ⟶ Y'} 
     CommSq f (g ≫ g') (h ≫ h') i' :=
   flip (horiz_comp (flip hsq₁) (flip hsq₂))
 
-
 section
 
 variable {W X Y : C}
@@ -159,7 +158,6 @@ alias CommSq.map := Functor.map_commSq
 
 namespace CommSq
 
-
 variable {A B X Y : C} {f : A ⟶ X} {i : A ⟶ B} {p : X ⟶ Y} {g : B ⟶ Y}
 
 set_option linter.translate.warnInvalid false in
@@ -174,7 +172,8 @@ set_option linter.translate.warnInvalid false in
 ```
 
 The datum of a lift in a commutative square, i.e. an up-right-diagonal
-morphism which makes both triangles commute. -/
+morphism which makes both triangles commute.
+-/
 @[ext, to_dual self]
 structure LiftStruct (sq : CommSq f i p g) where
   /-- The lift. -/
@@ -233,7 +232,7 @@ instance subsingleton_liftStruct_of_epi (sq : CommSq f i p g) [Epi i] :
   ⟨fun l₁ l₂ => by
     ext
     rw [← cancel_epi i]
-    simp only [LiftStruct.fac_left]⟩
+    simp [LiftStruct.fac_left]⟩
 
 variable (sq : CommSq f i p g)
 

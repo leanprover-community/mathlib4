@@ -10,9 +10,6 @@ public import Mathlib.GroupTheory.FreeGroup.Reduce
 
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Center and centralizers of free groups
 
@@ -54,7 +51,7 @@ theorem mem_zpowers_of_iff [DecidableEq α] {a : α} {x : FreeGroup α} :
   | cons p L ih =>
     rw [← List.singleton_append, ← mul_mk]
     refine mul_mem ?_ (ih (by grind))
-    obtain ⟨b, _ | _⟩ := p
+    obtain ⟨b, - | -⟩ := p
     all_goals
       simp at h
       simp [h.1, mk_eq_of, mk_eq_inv_of]

@@ -36,7 +36,6 @@ are also topological spaces.
 
 open scoped Topology
 
-
 /--
 `ContinuousAlgEquiv R A B`, with notation `A ≃A[R] B`, is the type of bijections
 between the topological `R`-algebras `A` and `B` which are both homeomorphisms
@@ -106,7 +105,7 @@ theorem coe_apply (e : A ≃A[R] B) (a : A) : (e : A →A[R] B) a = e a := rfl
 theorem coe_coe (e : A ≃A[R] B) : ⇑(e : A →A[R] B) = e := rfl
 
 theorem toAlgEquiv_injective : Function.Injective (toAlgEquiv : (A ≃A[R] B) → A ≃ₐ[R] B) := by
-  rintro ⟨e, _, _⟩ ⟨e', _, _⟩ rfl
+  rintro ⟨e, -, -⟩ ⟨e', -, -⟩ rfl
   rfl
 
 @[ext]
@@ -181,11 +180,11 @@ theorem continuousWithinAt (e : A ≃A[R] B) {S : Set A} {a : A} :
     ContinuousWithinAt e S a :=
   e.continuous.continuousWithinAt
 
-theorem comp_continuous_iff {α : Type*} [TopologicalSpace α] (e : A ≃A[R] B) {f : α → A} :
+theorem comp_continuous_iff {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {f : X → A} :
     Continuous (e ∘ f) ↔ Continuous f :=
   e.toHomeomorph.comp_continuous_iff
 
-theorem comp_continuous_iff' {β : Type*} [TopologicalSpace β] (e : A ≃A[R] B) {g : B → β} :
+theorem comp_continuous_iff' {X : Type*} [TopologicalSpace X] (e : A ≃A[R] B) {g : B → X} :
     Continuous (g ∘ e) ↔ Continuous g :=
   e.toHomeomorph.comp_continuous_iff'
 
@@ -347,10 +346,12 @@ theorem _root_.AlgEquiv.isUniformEmbedding {E₁ E₂ : Type*} [UniformSpace E�
 
 theorem surjective (e : A ≃A[R] B) : Function.Surjective e := e.toAlgEquiv.surjective
 
-/-- `Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
+/--
+`Equiv.cast (congrArg _ h)` as a continuous algebra equiv.
 
 Note that unlike `Equiv.cast`, this takes an equality of indices rather than an equality of types,
-to avoid having to deal with an equality of the algebraic structure itself. -/
+to avoid having to deal with an equality of the algebraic structure itself.
+-/
 def cast {ι : Type*} {A : ι → Type*} [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)]
     [(i : ι) → TopologicalSpace (A i)] {i j : ι} (h : i = j) :
     A i ≃A[R] A j where

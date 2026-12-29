@@ -21,7 +21,6 @@ commute with base change, as expressed by `IsBaseChange`.
 In particular, localization of modules commutes with binary and finite products.
 
 * `IsBaseChange.directSum`: base change for direct sums
-
 * Homomorphism modules
 -/
 
