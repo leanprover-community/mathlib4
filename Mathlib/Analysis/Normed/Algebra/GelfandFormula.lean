@@ -24,7 +24,7 @@ complex Banach algebra has nonempty spectrum.
 ## Main results
 
 * `spectralRadius_le_gelfandRadius`: the spectral radius is at most the Gelfand radius, over any
-  normed field.
+  normed field. Over `ℂ` this is an equality, see `spectralRadius_eq_gelfandRadius`.
 * `hasDerivAt_resolvent_const_left`: the resolvent function is differentiable on the
   resolvent set.
 * `pow_eNorm_pow_one_div_tendsto_nhds_spectralRadius`: Gelfand's formula for the
@@ -53,11 +53,19 @@ section
 variable [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A] [HasSummableGeomSeries A]
 
 variable (𝕜) in
-/-- The spectral radius is at most the Gelfand radius. -/
+/-- The spectral radius is at most the Gelfand radius. When `𝕜 := ℂ`, this holds with equality,
+see `spectralRadius_eq_gelfandRadius`. -/
 theorem spectralRadius_le_gelfandRadius (a : A) :
     spectralRadius 𝕜 a ≤ ENNReal.ofReal (gelfandRadius a) := by
   refine (spectralRadius_le_liminf_pow_eNorm_rPow_one_div 𝕜 a).trans_eq (Tendsto.liminf_eq ?_)
   simpa [← ofReal_rpow_of_nonneg] using tendsto_ofReal (tendsto_gelfandRadius a)
+
+variable (𝕜) in
+/-- The spectral radius as a real number is at most the Gelfand radius. When `𝕜 := ℂ`, this holds
+with equality, see `toReal_spectralRadius_eq_gelfandRadius`. -/
+theorem toReal_spectralRadius_le_gelfandRadius (a : A) :
+    (spectralRadius 𝕜 a).toReal ≤ gelfandRadius a :=
+  toReal_le_of_le_ofReal (gelfandRadius_nonneg a) (spectralRadius_le_gelfandRadius 𝕜 a)
 
 theorem mem_resolventSet_of_gelfandRadius_lt {k : 𝕜} {a : A} (h : gelfandRadius a < ‖k‖) :
     k ∈ resolventSet 𝕜 a := by
@@ -208,6 +216,12 @@ theorem spectralRadius_eq_gelfandRadius (a : A) :
     spectralRadius ℂ a = ENNReal.ofReal (gelfandRadius a) :=
   tendsto_nhds_unique (by simpa using pow_norm_pow_one_div_tendsto_nhds_spectralRadius a)
     (tendsto_ofReal (tendsto_gelfandRadius a))
+
+/-- **Gelfand's formula**: Given an element `a : A` of a complex Banach algebra, the
+`spectralRadius` of `a` as a real number is the limit of the sequence `‖a ^ n‖ ^ (1 / n)`. -/
+theorem toReal_spectralRadius_eq_gelfandRadius (a : A) :
+    (spectralRadius ℂ a).toReal = gelfandRadius a := by
+  rw [spectralRadius_eq_gelfandRadius, toReal_ofReal (gelfandRadius_nonneg a)]
 
 @[deprecated (since := "2026-12-17")]
 protected alias spectrum.spectralRadius_eq_gelfandRadius := spectralRadius_eq_gelfandRadius
