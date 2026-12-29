@@ -29,8 +29,8 @@ finite-dimensional topological vector space over a locally compact nontrivially 
   topological vector space over a locally compact nontrivially normed field `K`.
 
 With `SeparatingDual.of_finiteDimensional`, `ℙ K V` is therefore compact Hausdorff for every
-finite-dimensional Hausdorff topological vector space `V` over a complete locally compact field,
-such as `ℝ`, `ℂ` or `ℚ_[p]`.
+finite-dimensional Hausdorff topological vector space `V` over a complete locally compact
+nontrivially normed field, such as `ℝ`, `ℂ` or `ℚ_[p]`.
 
 ## Implementation notes
 
