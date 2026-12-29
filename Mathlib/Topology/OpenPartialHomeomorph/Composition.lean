@@ -6,6 +6,7 @@ Authors: Sébastien Gouëzel
 module
 
 public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.PartialHomeomorph.Composition
 
 /-!
 # Partial homeomorphisms: composition
@@ -58,6 +59,10 @@ theorem trans_toPartialEquiv :
     (e.trans e').toPartialEquiv = e.toPartialEquiv.trans e'.toPartialEquiv :=
   rfl
 
+theorem toPartialHomeomorph_trans :
+    (e.trans e').toPartialHomeomorph = e.toPartialHomeomorph.trans e'.toPartialHomeomorph :=
+  rfl
+
 @[simp, mfld_simps]
 theorem coe_trans : (e.trans e' : X → Z) = e' ∘ e :=
   rfl
@@ -99,17 +104,15 @@ theorem inv_image_trans_target : e'.symm '' (e.trans e').target = e'.source ∩ 
 
 theorem trans_assoc (e'' : OpenPartialHomeomorph Z Z') :
     (e.trans e').trans e'' = e.trans (e'.trans e'') :=
-  toPartialEquiv_injective <| e.toPartialHomeomorph.trans_assoc _ _
+  toPartialHomeomorph_injective <| e.toPartialHomeomorph.trans_assoc _ _
 
 @[simp, mfld_simps]
 theorem trans_refl : e.trans (OpenPartialHomeomorph.refl Y) = e :=
-  toPartialHomeomorph_injective
-    (PartialHomeomorph.toPartialEquiv_injective e.toPartialHomeomorph.trans_refl)
+  toPartialHomeomorph_injective e.toPartialHomeomorph.trans_refl
 
 @[simp, mfld_simps]
 theorem refl_trans : (OpenPartialHomeomorph.refl X).trans e = e :=
-  toPartialHomeomorph_injective
-    (PartialHomeomorph.toPartialEquiv_injective e.toPartialHomeomorph.refl_trans)
+  toPartialHomeomorph_injective e.toPartialHomeomorph.refl_trans
 
 theorem trans_ofSet {s : Set Y} (hs : IsOpen s) : e.trans (ofSet s hs) = e.restr (e ⁻¹' s) :=
   OpenPartialHomeomorph.ext _ _ (fun _ => rfl) (fun _ => rfl) <| by
@@ -216,6 +219,12 @@ def transOpenPartialHomeomorph (e : X ≃ₜ Y) (f' : OpenPartialHomeomorph Y Z)
 theorem transOpenPartialHomeomorph_eq_trans (e : X ≃ₜ Y) (f' : OpenPartialHomeomorph Y Z) :
     e.transOpenPartialHomeomorph f' = e.toOpenPartialHomeomorph.trans f' :=
   OpenPartialHomeomorph.toPartialEquiv_injective <| Equiv.transPartialEquiv_eq_trans _ _
+
+theorem toPartialHomeomorph_transOpenPartialHomeomorph (e : X ≃ₜ Y)
+    (f' : OpenPartialHomeomorph Y Z) :
+    (e.transOpenPartialHomeomorph f').toPartialHomeomorph =
+      e.transPartialHomeomorph f'.toPartialHomeomorph :=
+  rfl
 
 @[simp, mfld_simps]
 theorem transOpenPartialHomeomorph_trans (e : X ≃ₜ Y) (f : OpenPartialHomeomorph Y Z)

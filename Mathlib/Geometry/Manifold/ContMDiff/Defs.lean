@@ -34,15 +34,16 @@ See `Basic.lean` for further basic properties of `Cⁿ` functions between manifo
 
 ## Implementation notes
 
-Many properties follow for free from the corresponding properties of functions in vector spaces,
-as being `Cⁿ` is a local property invariant under the `Cⁿ` groupoid. We take advantage of the
-general machinery developed in `LocalInvariantProperties.lean` to get these properties
-automatically. For instance, the fact that being `Cⁿ` does not depend on the chart one considers
-is given by `liftPropWithinAt_indep_chart`.
+We define `ContMDiffWithinAt` using the extended charts `extChartAt I x` and
+`extChartAt I' (f x)`: the function written in these charts has to be `Cⁿ` within the part of
+`(extChartAt I x).target` that corresponds to `s`. The target doesn't have to be open, so the
+definition makes sense for manifolds with boundary and corners. The target agrees with `range I`
+near `extChartAt I x x`, see `extChartAt_target_eventuallyEqSet`.
 
-For this to work, the definition of `ContMDiffWithinAt` and friends has to
-follow definitionally the setup of local invariant properties. Still, we recast the definition
-in terms of extended charts in `contMDiffOn_iff` and `contMDiff_iff`.
+Being `Cⁿ` does not depend on the charts one considers. We prove it directly from the definitions,
+see `contMDiffWithinAt_iff_of_mem_maximalAtlas`. We also show that being `Cⁿ` is a local property
+invariant under the `Cⁿ` groupoid. The relation to the general theory of these properties, see
+`LocalInvariantProperties.lean`, is given by `contMDiffWithinAt_iff_liftPropWithinAt`.
 -/
 
 @[expose] public section
@@ -72,8 +73,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable (I I') in
 /-- Property in the model space of a model with corners of being `C^n` within a set at a point,
-when read in the model vector space. This property will be lifted to manifolds to define `C^n`
-functions between manifolds.
+when read in the model vector space. A function between manifolds is `C^n` iff it satisfies the lift
+of this property to manifolds, see `contMDiffWithinAt_iff_liftPropWithinAt`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
 number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
 -/
@@ -111,15 +112,12 @@ theorem contDiffWithinAt_localInvariantProp_of_le (n m : ℕ∞ω) (hmn : m ≤ 
     apply ContinuousAt.preimage_mem_nhds I.continuous_symm.continuousAt this
   right_invariance' {s x f e} he hx h := by
     rw [ContDiffWithinAtProp] at h ⊢
-    have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, mfld_simps]
+    have : I x = (I ∘ e.symm ∘ I.symm) (I (e x)) := by simp only [hx, e.left_inv, mfld_simps]
     rw [this] at h
-    have : I (e x) ∈ I.symm ⁻¹' e.target ∩ range I := by simp only [hx, mfld_simps]
+    have : I (e x) ∈ I.symm ⁻¹' e.target ∩ range I := by simp only [hx, e.map_source, mfld_simps]
     have := (mem_groupoid_of_pregroupoid.2 he).2.contDiffWithinAt this
-    convert (h.comp_inter _ (this.of_le hmn)).mono_of_mem_nhdsWithin _ using 1
+    convert (h.comp_inter _ (this.of_le hmn)).mono _ using 1
     · ext y; simp only [mfld_simps]
-    refine mem_nhdsWithin.mpr
-      ⟨I.symm ⁻¹' e.target, e.open_target.preimage I.continuous_symm, by
-        simp_rw [mem_preimage, I.left_inv, e.mapsTo hx], ?_⟩
     mfld_set_tac
   congr_of_forall {s x f g} h hx hf := by
     apply hf.congr
@@ -163,12 +161,36 @@ variable (I I') in
 is `n` times continuously differentiable at `x : M` within the set `s`.
 
 `f` is `n` times continuously differentiable within `s` at `x` if it is continuous and it is `n`
-times continuously differentiable in this set around `x`, when read in the preferred chart at `x`.
+times continuously differentiable in this set around `x`, when read in the preferred extended charts
+at `x` and `f x`. The set in the model vector space is the part of the target of `extChartAt I x`
+that corresponds to `s`.
 The parameter `n` belongs to `ℕ∞ω` (accessible in the `ContDiff` scope), i.e. it can be a natural
 number, `∞`, or `ω`, where `C^ω` corresponds to analytic functions.
 -/
-def ContMDiffWithinAt (n : ℕ∞ω) (f : M → M') (s : Set M) (x : M) :=
-  LiftPropWithinAt (ContDiffWithinAtProp I I' n) f s x
+def ContMDiffWithinAt (n : ℕ∞ω) (f : M → M') (s : Set M) (x : M) : Prop :=
+  ContinuousWithinAt f s x ∧
+    ContDiffWithinAt 𝕜 n (writtenInExtChartAt I I' x f)
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x)
+
+/-- One can reformulate being `C^n` within a set at a point as continuity within this set at this
+point, and being `C^n` in the corresponding extended chart. -/
+theorem contMDiffWithinAt_iff :
+    ContMDiffWithinAt I I' n f s x ↔
+      ContinuousWithinAt f s x ∧
+        ContDiffWithinAt 𝕜 n (extChartAt I' (f x) ∘ f ∘ (extChartAt I x).symm)
+          ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) :=
+  Iff.rfl
+
+/-- A function is `C^n` within a set at a point iff it satisfies the lift of `ContDiffWithinAtProp`.
+This lemma makes it possible to use the theory of local invariant properties. -/
+theorem contMDiffWithinAt_iff_liftPropWithinAt :
+    ContMDiffWithinAt I I' n f s x ↔ LiftPropWithinAt (ContDiffWithinAtProp I I' n) f s x := by
+  rw [liftPropWithinAt_iff']
+  have : (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target =
+      I.symm ⁻¹' ((chartAt H x).target ∩ (chartAt H x).symm ⁻¹' s) ∩ range I := by
+    mfld_set_tac
+  rw [ContMDiffWithinAt, this]
+  rfl
 
 variable (I I') in
 /--
@@ -186,9 +208,10 @@ def ContMDiffAt (n : ℕ∞ω) (f : M → M') (x : M) :=
 theorem contMDiffAt_iff {n : ℕ∞ω} {f : M → M'} {x : M} :
     ContMDiffAt I I' n f x ↔
       ContinuousAt f x ∧
-        ContDiffWithinAt 𝕜 n (extChartAt I' (f x) ∘ f ∘ (extChartAt I x).symm) (range I)
+        ContDiffWithinAt 𝕜 n (extChartAt I' (f x) ∘ f ∘ (extChartAt I x).symm)
+          (extChartAt I x).target
           (extChartAt I x x) :=
-  liftPropAt_iff.trans <| by rw [ContDiffWithinAtProp, preimage_univ, univ_inter]; rfl
+  contMDiffWithinAt_iff.trans <| by rw [continuousWithinAt_univ, preimage_univ, univ_inter]
 
 variable (I I') in
 /-- `ContMDiffOn I I' n f s` indicates that the function `f : M → M'` between manifolds
@@ -216,9 +239,8 @@ def ContMDiff (n : ℕ∞ω) (f : M → M') :=
 /-! ### Deducing smoothness from higher smoothness -/
 
 theorem ContMDiffWithinAt.of_le (hf : ContMDiffWithinAt I I' n f s x) (le : m ≤ n) :
-    ContMDiffWithinAt I I' m f s x := by
-  simp only [ContMDiffWithinAt] at hf ⊢
-  exact ⟨hf.continuousWithinAt, hf.prop.of_le (mod_cast le)⟩
+    ContMDiffWithinAt I I' m f s x :=
+  ⟨hf.1, hf.2.of_le (mod_cast le)⟩
 
 theorem ContMDiffAt.of_le (hf : ContMDiffAt I I' n f x) (le : m ≤ n) : ContMDiffAt I I' m f x :=
   ContMDiffWithinAt.of_le hf le
@@ -243,15 +265,6 @@ theorem contMDiffOn_empty : ContMDiffOn I I' n f ∅ := fun _x hx ↦ hx.elim
 theorem contMDiffOn_univ : ContMDiffOn I I' n f univ ↔ ContMDiff I I' n f := by
   simp only [ContMDiffOn, ContMDiff, contMDiffWithinAt_univ, forall_prop_of_true, mem_univ]
 
-/-- One can reformulate being `C^n` within a set at a point as continuity within this set at this
-point, and being `C^n` in the corresponding extended chart. -/
-theorem contMDiffWithinAt_iff :
-    ContMDiffWithinAt I I' n f s x ↔
-      ContinuousWithinAt f s x ∧
-        ContDiffWithinAt 𝕜 n (extChartAt I' (f x) ∘ f ∘ (extChartAt I x).symm)
-          ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  simp_rw [ContMDiffWithinAt, liftPropWithinAt_iff']; rfl
-
 /-- One can reformulate being `Cⁿ` within a set at a point as continuity within this set at this
 point, and being `Cⁿ` in the corresponding extended chart. This form states regularity of `f`
 written in such a way that the set is restricted to lie within the domain/codomain of the
@@ -267,24 +280,17 @@ theorem contMDiffWithinAt_iff' :
           ((extChartAt I x).target ∩
             (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source))
           (extChartAt I x x) := by
-  simp only [ContMDiffWithinAt, liftPropWithinAt_iff']
+  rw [contMDiffWithinAt_iff]
   exact and_congr_right fun hc => contDiffWithinAt_congr_set
-    hc.extChartAt_symm_preimage_inter_range_eventuallyEqSet
+    hc.extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
 /-- One can reformulate being `Cⁿ` within a set at a point as continuity within this set at this
 point, and being `Cⁿ` in the corresponding extended chart in the target. -/
 theorem contMDiffWithinAt_iff_target :
     ContMDiffWithinAt I I' n f s x ↔
       ContinuousWithinAt f s x ∧ ContMDiffWithinAt I 𝓘(𝕜, E') n (extChartAt I' (f x) ∘ f) s x := by
-  simp_rw [ContMDiffWithinAt, liftPropWithinAt_iff', ← and_assoc]
-  have cont :
-    ContinuousWithinAt f s x ∧ ContinuousWithinAt (extChartAt I' (f x) ∘ f) s x ↔
-        ContinuousWithinAt f s x :=
-      and_iff_left_of_imp (continuousAt_extChartAt _).comp_continuousWithinAt
-  simp_rw [cont, ContDiffWithinAtProp, extChartAt, OpenPartialHomeomorph.extend,
-    PartialEquiv.coe_trans, ModelWithCorners.toPartialEquiv_coe,
-    OpenPartialHomeomorph.coe_toPartialEquiv, modelWithCornersSelf_coe, chartAt_self_eq,
-    OpenPartialHomeomorph.refl_apply, id_comp]
+  rw [contMDiffWithinAt_iff, contMDiffWithinAt_iff (I' := 𝓘(𝕜, E')), ← and_assoc,
+    and_iff_left_of_imp (continuousAt_extChartAt _).comp_continuousWithinAt]
   rfl
 
 theorem contMDiffAt_iff_target {x : M} :
@@ -295,84 +301,107 @@ theorem contMDiffAt_iff_target {x : M} :
 theorem continuousWithinAt_iff_source :
     ContinuousWithinAt f s x ↔
       ContinuousWithinAt (f ∘ (extChartAt I x).symm)
-        ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-  · apply h.comp_of_eq
-    · exact (continuousAt_extChartAt_symm x).continuousWithinAt
-    · exact (mapsTo_preimage _ _).mono_left inter_subset_left
-    · exact extChartAt_to_inv x
-  · rw [← continuousWithinAt_inter (extChartAt_source_mem_nhds (I := I) x)]
-    have : ContinuousWithinAt ((f ∘ ↑(extChartAt I x).symm) ∘ ↑(extChartAt I x))
-        (s ∩ (extChartAt I x).source) x := by
-      apply h.comp (continuousAt_extChartAt x).continuousWithinAt
-      intro y hy
-      have : (chartAt H x).symm ((chartAt H x) y) = y :=
-        OpenPartialHomeomorph.left_inv _ (by simpa using hy.2)
-      simpa [this] using hy.1
-    apply this.congr
-    · intro y hy
-      have : (chartAt H x).symm ((chartAt H x) y) = y :=
-        OpenPartialHomeomorph.left_inv _ (by simpa using hy.2)
-      simp [this]
-    · simp
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) :=
+  (chartAt H x).continuousWithinAt_iff_comp_extend_symm (mem_chart_source H x)
 
 /-- One can reformulate being `Cⁿ` within a set at a point as being `Cⁿ` in the source space when
 composing with the extended chart. -/
 theorem contMDiffWithinAt_iff_source :
     ContMDiffWithinAt I I' n f s x ↔
       ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm)
-        ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  simp_rw [ContMDiffWithinAt, liftPropWithinAt_iff', ← continuousWithinAt_iff_source]
-  simp only [ContDiffWithinAtProp, mfld_simps, preimage_comp, comp_assoc]
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) := by
+  refine and_congr continuousWithinAt_iff_source ?_
+  simp only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_symm,
+    PartialEquiv.refl_coe, PartialEquiv.refl_target, preimage_id, inter_univ, comp_id, comp_apply,
+    extChartAt_to_inv, id]
 
 /-- One can reformulate being `Cⁿ` at a point as being `Cⁿ` in the source space when
 composing with the extended chart. -/
 theorem contMDiffAt_iff_source :
     ContMDiffAt I I' n f x ↔
-      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm) (range I) (extChartAt I x x) := by
+      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm) (extChartAt I x).target
+        (extChartAt I x x) := by
   rw [← contMDiffWithinAt_univ, contMDiffWithinAt_iff_source]
   simp
 
 section IsManifold
 
+/-- An alternative version of `contMDiffWithinAt_iff_of_mem_maximalAtlas` which takes a
+chart `e'` in the target in the maximal atlas, but uses the preferred chart on the domain. -/
+theorem contMDiffWithinAt_iff_of_mem_maximalAtlas'
+    (he' : e' ∈ maximalAtlas I' n M') (hy : f x ∈ e'.source) :
+    ContMDiffWithinAt I I' n f s x ↔
+      ContinuousWithinAt f s x ∧
+        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (extChartAt I x).symm)
+          ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) := by
+  refine contMDiffWithinAt_iff.trans <| and_congr_right fun hc ↦ ?_
+  have hfx : (f ∘ (extChartAt I x).symm) (extChartAt I x x) = f x :=
+    congrArg f (extChartAt_to_inv x)
+  have hmem {u : Set M'} (hu : IsOpen u) (hxu : f x ∈ u) :
+      f ∘ (extChartAt I x).symm ⁻¹' u ∈
+        𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x x) :=
+    extChartAt_preimage_mem_nhdsWithin (hc (hu.mem_nhds hxu))
+  have hy' := mem_chart_source H' (f x)
+  constructor <;> intro h
+  · refine h.extend_comp_of_extendCoordChange ?_ (hmem (chartAt H' (f x)).open_source hy') ?_
+    · rw [hfx]
+      exact I'.contDiffWithinAt_chartAt_extendCoordChange he' hy' hy
+    · rwa [hfx]
+  · refine h.extend_comp_of_extendCoordChange ?_ (hmem e'.open_source hy) ?_
+    · rw [hfx]
+      exact I'.contDiffWithinAt_extendCoordChange_chartAt he' hy hy'
+    · rwa [hfx]
+
+theorem contMDiffWithinAt_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas I n M)
+    (he' : e' ∈ maximalAtlas I' n M') (hx : x ∈ e.source) (hy : f x ∈ e'.source) :
+    ContMDiffWithinAt I I' n f s x ↔
+      ContinuousWithinAt f s x ∧
+        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (e.extend I).symm)
+          ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x) := by
+  have hx' := mem_chart_source H x
+  exact (contMDiffWithinAt_iff_of_mem_maximalAtlas' he' hy).trans <| and_congr_right fun _ ↦
+    ⟨fun h ↦ h.comp_extend_symm_of_extendCoordChange (g := e'.extend I' ∘ f)
+      (I.contDiffWithinAt_extendCoordChange_chartAt he hx hx') hx' hx,
+    fun h ↦ h.comp_extend_symm_of_extendCoordChange (g := e'.extend I' ∘ f)
+      (I.contDiffWithinAt_chartAt_extendCoordChange he hx' hx) hx hx'⟩
+
 theorem contMDiffWithinAt_iff_source_of_mem_maximalAtlas
     (he : e ∈ maximalAtlas I n M) (hx : x ∈ e.source) :
     ContMDiffWithinAt I I' n f s x ↔
-      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (e.extend I).symm) ((e.extend I).symm ⁻¹' s ∩ range I)
+      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (e.extend I).symm)
+        ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target)
         (e.extend I x) := by
-  have h2x := hx; rw [← e.extend_source (I := I)] at h2x
-  simp_rw [ContMDiffWithinAt,
-    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_source he hx,
-    StructureGroupoid.liftPropWithinAt_self_source,
-    e.extend_symm_continuousWithinAt_comp_right_iff, contDiffWithinAtProp_self_source,
-    ContDiffWithinAtProp, Function.comp, e.left_inv hx, (e.extend I).left_inv h2x]
-  rfl
+  have hx' := mem_chart_source H x
+  refine and_congr (e.continuousWithinAt_iff_comp_extend_symm hx) ?_
+  simp only [writtenInExtChartAt, extChartAt_model_space_eq_id, PartialEquiv.refl_symm,
+    PartialEquiv.refl_coe, PartialEquiv.refl_target, preimage_id, inter_univ, comp_id, comp_apply,
+    e.extend_left_inv hx, id]
+  exact ⟨fun h ↦ h.comp_extend_symm_of_extendCoordChange (g := extChartAt I' (f x) ∘ f)
+      (I.contDiffWithinAt_extendCoordChange_chartAt he hx hx') hx' hx,
+    fun h ↦ h.comp_extend_symm_of_extendCoordChange (g := extChartAt I' (f x) ∘ f)
+      (I.contDiffWithinAt_chartAt_extendCoordChange he hx' hx) hx hx'⟩
 
 theorem contMDiffWithinAt_iff_source_of_mem_source
     [IsManifold I n M] (hx' : x' ∈ (chartAt H x).source) :
     ContMDiffWithinAt I I' n f s x' ↔
       ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm)
-        ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x') :=
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x') :=
   contMDiffWithinAt_iff_source_of_mem_maximalAtlas (chart_mem_maximalAtlas x) hx'
 
 theorem contMDiffAt_iff_source_of_mem_source
     [IsManifold I n M] (hx' : x' ∈ (chartAt H x).source) :
     ContMDiffAt I I' n f x' ↔
-      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm) (range I) (extChartAt I x x') := by
+      ContMDiffWithinAt 𝓘(𝕜, E) I' n (f ∘ (extChartAt I x).symm) (extChartAt I x).target
+        (extChartAt I x x') := by
   simp_rw [ContMDiffAt, contMDiffWithinAt_iff_source_of_mem_source hx', preimage_univ, univ_inter]
 
 theorem contMDiffWithinAt_iff_target_of_mem_maximalAtlas
     (he' : e' ∈ maximalAtlas I' n M') (hx : f x ∈ e'.source) :
     ContMDiffWithinAt I I' n f s x ↔
       ContinuousWithinAt f s x ∧ ContMDiffWithinAt I 𝓘(𝕜, E') n ((e'.extend I') ∘ f) s x := by
-  simp_rw [ContMDiffWithinAt,
-    (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart_target he' hx]
-  apply and_congr_right (fun h ↦ ?_)
-  have A : ContinuousWithinAt ((e'.extend I') ∘ f) s x :=
-    (e'.continuousAt_extend hx).comp_continuousWithinAt h
-  have A' : ContinuousWithinAt (e' ∘ f) s x := (e'.continuousAt hx).comp_continuousWithinAt h
-  simp_rw [StructureGroupoid.liftPropWithinAt_self_target, A, A']
-  simp [ContDiffWithinAtProp, comp_assoc]
+  rw [contMDiffWithinAt_iff_of_mem_maximalAtlas' he' hx, contMDiffWithinAt_iff (I' := 𝓘(𝕜, E')),
+    ← and_assoc, and_iff_left_of_imp (e'.continuousAt_extend hx).comp_continuousWithinAt]
+  rfl
 
 theorem contMDiffWithinAt_iff_target_of_mem_source [IsManifold I' n M']
     (hy : f x ∈ (chartAt H' y).source) :
@@ -387,31 +416,6 @@ theorem contMDiffAt_iff_target_of_mem_source [IsManifold I' n M']
   rw [ContMDiffAt, contMDiffWithinAt_iff_target_of_mem_source hy, continuousWithinAt_univ,
     ContMDiffAt]
 
-theorem contMDiffWithinAt_iff_of_mem_maximalAtlas (he : e ∈ maximalAtlas I n M)
-    (he' : e' ∈ maximalAtlas I' n M') (hx : x ∈ e.source) (hy : f x ∈ e'.source) :
-    ContMDiffWithinAt I I' n f s x ↔
-      ContinuousWithinAt f s x ∧
-        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (e.extend I).symm)
-          ((e.extend I).symm ⁻¹' s ∩ range I) (e.extend I x) :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_indep_chart he hx he' hy
-
-/-- An alternative version of `contMDiffWithinAt_iff_of_mem_maximalAtlas` which takes a
-chart `e'` in the target in the maximal atlas, but uses the preferred chart on the domain. -/
-theorem contMDiffWithinAt_iff_of_mem_maximalAtlas'
-    (he' : e' ∈ maximalAtlas I' n M') (hy : f x ∈ e'.source) :
-    ContMDiffWithinAt I I' n f s x ↔
-      ContinuousWithinAt f s x ∧
-        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (extChartAt I x).symm)
-          ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  rw [contMDiffWithinAt_iff_source,
-    contMDiffWithinAt_iff_target_of_mem_maximalAtlas he' (by simpa)]
-  apply and_congr continuousWithinAt_iff_source.symm
-  -- TODO: this is `contMDiffWithinAt_iff_contDiffWithinAt` copied,
-  -- which is not put here for import reasons
-  simp +contextual only [ContMDiffWithinAt, liftPropWithinAt_iff',
-    ContDiffWithinAtProp, iff_def, mfld_simps]
-  exact ContDiffWithinAt.continuousWithinAt
-
 /-- An alternative formulation of `contMDiffWithinAt_iff_of_mem_maximalAtlas`
 if the set `s` lies in `e.source`. -/
 theorem contMDiffWithinAt_iff_image
@@ -423,13 +427,14 @@ theorem contMDiffWithinAt_iff_image
           (e.extend I x) := by
   rw [contMDiffWithinAt_iff_of_mem_maximalAtlas he he' hx hy, and_congr_right_iff]
   refine fun _ => contDiffWithinAt_congr_set ?_
-  simp_rw [e.extend_symm_preimage_inter_range_eventuallyEqSet hs hx]
+  rw [(e.extend I).image_eq_target_inter_inv_preimage (by rwa [e.extend_source]), inter_comm]
 
 theorem contMDiffAt_iff_of_mem_maximalAtlas {x : M} (he : e ∈ maximalAtlas I n M)
     (he' : e' ∈ maximalAtlas I' n M') (hx : x ∈ e.source) (hy : f x ∈ e'.source) :
     ContMDiffAt I I' n f x ↔
       ContinuousAt f x ∧
-        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (e.extend I).symm) (range I) (e.extend I x) := by
+        ContDiffWithinAt 𝕜 n (e'.extend I' ∘ f ∘ (e.extend I).symm) (e.extend I).target
+          (e.extend I x) := by
   rw [← contMDiffWithinAt_univ,
     contMDiffWithinAt_iff_of_mem_maximalAtlas he he' hx hy,
     continuousWithinAt_univ, preimage_univ, univ_inter]
@@ -441,7 +446,7 @@ theorem contMDiffWithinAt_iff_of_mem_source [IsManifold I n M] [IsManifold I' n 
     ContMDiffWithinAt I I' n f s x' ↔
       ContinuousWithinAt f s x' ∧
         ContDiffWithinAt 𝕜 n (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
-          ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x') :=
+          ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x') :=
   contMDiffWithinAt_iff_of_mem_maximalAtlas (chart_mem_maximalAtlas x)
     (chart_mem_maximalAtlas y) hx hy
 
@@ -458,16 +463,18 @@ theorem contMDiffWithinAt_iff_of_mem_source' [IsManifold I n M] [IsManifold I' n
   rw [and_congr_right_iff]
   set e := extChartAt I x; set e' := extChartAt I' (f x)
   refine fun hc => contDiffWithinAt_congr_set ?_
-  rw [← nhdsWithin_eq_iff_eventuallyEqSet, ← e.image_source_inter_eq',
-    ← map_extChartAt_nhdsWithin_eq_image' hx,
-    ← map_extChartAt_nhdsWithin' hx, inter_comm, nhdsWithin_inter_of_mem]
+  rw [← nhdsWithin_eq_iff_eventuallyEqSet, inter_comm (e.symm ⁻¹' s),
+    ← e.image_source_inter_eq' s, ← e.image_source_inter_eq',
+    ← map_extChartAt_nhdsWithin_eq_image' hx, ← map_extChartAt_nhdsWithin_eq_image' hx,
+    nhdsWithin_inter_of_mem']
   exact hc (extChartAt_source_mem_nhds' hy)
 
 theorem contMDiffAt_iff_of_mem_source [IsManifold I n M] [IsManifold I' n M']
     (hx : x' ∈ (chartAt H x).source) (hy : f x' ∈ (chartAt H' y).source) :
     ContMDiffAt I I' n f x' ↔
       ContinuousAt f x' ∧
-        ContDiffWithinAt 𝕜 n (extChartAt I' y ∘ f ∘ (extChartAt I x).symm) (range I)
+        ContDiffWithinAt 𝕜 n (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
+          (extChartAt I x).target
           (extChartAt I x x') :=
   (contMDiffWithinAt_iff_of_mem_source hx hy).trans <| by
     rw [continuousWithinAt_univ, preimage_univ, univ_inter]
@@ -525,7 +532,7 @@ theorem contMDiffOn_iff [IsManifold I n M] [IsManifold I' n M'] :
               (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' y).source)) := by
   constructor
   · intro h
-    refine ⟨fun x hx => (h x hx).continuousWithinAt, fun x y z hz => ?_⟩
+    refine ⟨fun x hx => (h x hx).1, fun x y z hz => ?_⟩
     simp only [mfld_simps] at hz
     let w := (extChartAt I x).symm z
     have : w ∈ s := by simp only [w, hz, mfld_simps]
@@ -536,14 +543,12 @@ theorem contMDiffOn_iff [IsManifold I n M] [IsManifold I' n M'] :
     · simp only [w, hz, mfld_simps]
     · mfld_set_tac
   · rintro ⟨hcont, hdiff⟩ x hx
-    refine (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_iff.mpr ?_
-    refine ⟨hcont x hx, ?_⟩
-    dsimp [ContDiffWithinAtProp]
-    convert! hdiff x (f x) (extChartAt I x x) (by simp only [hx, mfld_simps]) using 1
-    mfld_set_tac
+    exact contMDiffWithinAt_iff'.2
+      ⟨hcont x hx, hdiff x (f x) (extChartAt I x x) (by simp only [hx, mfld_simps])⟩
 
 /-- zero-smoothness on a set is equivalent to continuity on this set. -/
-theorem contMDiffOn_zero_iff : ContMDiffOn I I' 0 f s ↔ ContinuousOn f s := by
+theorem contMDiffOn_zero_iff [VectChartedSpace I M] [VectChartedSpace I' M'] :
+    ContMDiffOn I I' 0 f s ↔ ContinuousOn f s := by
   rw [contMDiffOn_iff]
   refine ⟨fun h ↦ h.1, fun h ↦ ⟨h, ?_⟩⟩
   intro x y
@@ -569,9 +574,7 @@ theorem contMDiffOn_iff_target [IsManifold I n M] [IsManifold I' n M'] :
   intro h
   constructor
   · refine fun h' y => ⟨?_, fun x _ => h' x y⟩
-    have h'' : ContinuousOn _ univ := (ModelWithCorners.continuous I').continuousOn
-    convert! (h''.comp_inter (chartAt H' y).continuousOn_toFun).comp_inter h
-    simp
+    exact (continuousOn_extChartAt (I := I') y).comp_inter h
   · exact fun h' x y => (h' y).2 x 0
 
 /-- One can reformulate being `C^n` as continuity and being `C^n` in any extended chart. -/
@@ -594,7 +597,7 @@ theorem contMDiff_iff_target [IsManifold I n M] [IsManifold I' n M'] :
   simp [continuousOn_univ]
 
 /-- zero-smoothness is equivalent to continuity. -/
-theorem contMDiff_zero_iff :
+theorem contMDiff_zero_iff [VectChartedSpace I M] [VectChartedSpace I' M'] :
     ContMDiff I I' 0 f ↔ Continuous f := by
   rw [← contMDiffOn_univ, ← continuousOn_univ, contMDiffOn_zero_iff]
 
@@ -617,9 +620,9 @@ theorem ContMDiff.of_succ (h : ContMDiff I I' (n + 1) f) : ContMDiff I I' n f :=
 
 /-! ### `C^n` functions are continuous -/
 
-nonrec theorem ContMDiffWithinAt.continuousWithinAt (hf : ContMDiffWithinAt I I' n f s x) :
+theorem ContMDiffWithinAt.continuousWithinAt (hf : ContMDiffWithinAt I I' n f s x) :
     ContinuousWithinAt f s x :=
-  hf.continuousWithinAt
+  hf.1
 
 theorem ContMDiffAt.continuousAt (hf : ContMDiffAt I I' n f x) : ContinuousAt f x :=
   (continuousWithinAt_univ _ _).1 <| ContMDiffWithinAt.continuousWithinAt hf
@@ -634,8 +637,8 @@ theorem ContMDiff.continuous (hf : ContMDiff I I' n f) : Continuous f :=
 
 theorem contMDiffWithinAt_infty :
     ContMDiffWithinAt I I' ∞ f s x ↔ ∀ n : ℕ, ContMDiffWithinAt I I' n f s x :=
-  ⟨fun h n => ⟨h.continuousWithinAt, contDiffWithinAt_infty.1 h.prop n⟩, fun H =>
-    ⟨(H 0).continuousWithinAt, contDiffWithinAt_infty.2 fun n => (H n).prop⟩⟩
+  ⟨fun h n => ⟨h.continuousWithinAt, contDiffWithinAt_infty.1 h.2 n⟩, fun H =>
+    ⟨(H 0).continuousWithinAt, contDiffWithinAt_infty.2 fun n => (H n).2⟩⟩
 
 theorem contMDiffAt_infty : ContMDiffAt I I' ∞ f x ↔ ∀ n : ℕ, ContMDiffAt I I' n f x :=
   contMDiffWithinAt_infty
@@ -683,8 +686,9 @@ theorem contMDiffAt_iff_le_ne_infty :
 theorem ContMDiffWithinAt.mono_of_mem_nhdsWithin
     (hf : ContMDiffWithinAt I I' n f s x) (hts : s ∈ 𝓝[t] x) :
     ContMDiffWithinAt I I' n f t x :=
-  StructureGroupoid.LocalInvariantProp.liftPropWithinAt_mono_of_mem_nhdsWithin
-    (contDiffWithinAtProp_mono_of_mem_nhdsWithin n) hf hts
+  ⟨hf.1.mono_of_mem_nhdsWithin hts, hf.2.mono_of_mem_nhdsWithin <| inter_mem
+    (extChartAt_preimage_mem_nhdsWithin hts)
+    (mem_of_superset self_mem_nhdsWithin inter_subset_right)⟩
 
 theorem ContMDiffWithinAt.mono (hf : ContMDiffWithinAt I I' n f s x) (hts : t ⊆ s) :
     ContMDiffWithinAt I I' n f t x :=
@@ -692,7 +696,9 @@ theorem ContMDiffWithinAt.mono (hf : ContMDiffWithinAt I I' n f s x) (hts : t �
 
 theorem contMDiffWithinAt_congr_set (h : s =ᶠ[𝓝 x] t) :
     ContMDiffWithinAt I I' n f s x ↔ ContMDiffWithinAt I I' n f t x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_set h
+  have : 𝓝[s] x = 𝓝[t] x := nhdsWithin_eq_iff_eventuallyEqSet.2 h
+  ⟨fun H ↦ H.mono_of_mem_nhdsWithin (this ▸ self_mem_nhdsWithin),
+    fun H ↦ H.mono_of_mem_nhdsWithin (this ▸ self_mem_nhdsWithin)⟩
 
 theorem ContMDiffWithinAt.congr_set (h : ContMDiffWithinAt I I' n f s x) (hst : s =ᶠ[𝓝 x] t) :
     ContMDiffWithinAt I I' n f t x :=
@@ -701,9 +707,17 @@ theorem ContMDiffWithinAt.congr_set (h : ContMDiffWithinAt I I' n f s x) (hst : 
 theorem contMDiffWithinAt_insert_self :
     ContMDiffWithinAt I I' n f (insert x s) x ↔ ContMDiffWithinAt I I' n f s x := by
   simp only [contMDiffWithinAt_iff, continuousWithinAt_insert_self]
-  refine Iff.rfl.and <| (contDiffWithinAt_congr_set ?_).trans contDiffWithinAt_insert_self
-  simp only [← map_extChartAt_nhdsWithin, nhdsWithin_insert, Filter.map_sup, Filter.map_pure,
-    ← nhdsWithin_eq_iff_eventuallyEqSet]
+  have : ((extChartAt I x).symm ⁻¹' (insert x s) ∩ (extChartAt I x).target : Set E) =
+      insert (extChartAt I x x) ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) := by
+    ext z
+    simp only [mem_inter_iff, mem_preimage, mem_insert_iff]
+    constructor
+    · rintro ⟨hz | hz, hzt⟩
+      · exact .inl (((extChartAt I x).eq_symm_apply (mem_extChartAt_source x) hzt).1 hz.symm).symm
+      · exact .inr ⟨hz, hzt⟩
+    · rintro (rfl | ⟨hz, hzt⟩)
+      exacts [⟨.inl (extChartAt_to_inv x), mem_extChartAt_target x⟩, ⟨.inr hz, hzt⟩]
+  rw [this, contDiffWithinAt_insert_self]
 
 alias ⟨ContMDiffWithinAt.of_insert, _⟩ := contMDiffWithinAt_insert_self
 
@@ -732,16 +746,16 @@ protected theorem ContMDiff.contMDiffOn (hf : ContMDiff I I' n f) : ContMDiffOn 
 
 theorem contMDiffWithinAt_inter' (ht : t ∈ 𝓝[s] x) :
     ContMDiffWithinAt I I' n f (s ∩ t) x ↔ ContMDiffWithinAt I I' n f s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_inter' ht
+  contMDiffWithinAt_congr_set (mem_nhdsWithin_iff_eventuallyEqSet.1 ht).symm
 
 theorem contMDiffWithinAt_inter (ht : t ∈ 𝓝 x) :
     ContMDiffWithinAt I I' n f (s ∩ t) x ↔ ContMDiffWithinAt I I' n f s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_inter ht
+  contMDiffWithinAt_inter' (mem_nhdsWithin_of_mem_nhds ht)
 
 protected theorem ContMDiffWithinAt.contMDiffAt
     (h : ContMDiffWithinAt I I' n f s x) (ht : s ∈ 𝓝 x) :
     ContMDiffAt I I' n f x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropAt_of_liftPropWithinAt h ht
+  h.mono_of_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds ht)
 
 protected theorem ContMDiffOn.contMDiffAt (h : ContMDiffOn I I' n f s) (hx : s ∈ 𝓝 x) :
     ContMDiffAt I I' n f x :=
@@ -754,8 +768,7 @@ theorem contMDiffOn_iff_source_of_mem_maximalAtlas
   simp_rw [ContMDiffOn, Set.forall_mem_image]
   refine forall₂_congr fun x hx => ?_
   rw [contMDiffWithinAt_iff_source_of_mem_maximalAtlas he (hs hx)]
-  apply contMDiffWithinAt_congr_set
-  simp_rw [e.extend_symm_preimage_inter_range_eventuallyEqSet hs (hs hx)]
+  rw [(e.extend I).image_eq_target_inter_inv_preimage (by rwa [e.extend_source]), inter_comm]
 
 /-- A function is `C^n` within a set at a point, for `n : ℕ` or `n = ω`,
 if and only if it is `C^n` on a neighborhood of this point. -/
@@ -780,7 +793,7 @@ theorem contMDiffWithinAt_iff_contMDiffOn_nhds
   -- Then `(extChartAt I x).symm '' v` is the neighborhood we are looking for.
   refine ⟨(extChartAt I x).symm '' v, ?_, ?_⟩
   · rw [← map_extChartAt_symm_nhdsWithin (I := I),
-      h.continuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_range (I := I) (I' := I')]
+      h.continuousWithinAt.nhdsWithin_extChartAt_symm_preimage_inter_target (I := I) (I' := I')]
     exact image_mem_map hmem
   · have hv₁ : (extChartAt I x).symm '' v ⊆ (extChartAt I x).source :=
       image_subset_iff.2 fun y hy ↦ (extChartAt I x).map_target (hsub hy).1
@@ -854,9 +867,15 @@ theorem contMDiffWithinAt_iff_contMDiffWithinAt_nhdsWithin
 
 /-! ### Congruence lemmas -/
 
+theorem ContMDiffWithinAt.congr_of_eventuallyEq (h : ContMDiffWithinAt I I' n f s x)
+    (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) : ContMDiffWithinAt I I' n f₁ s x := by
+  refine ⟨h.1.congr_of_eventuallyEq h₁ hx, h.2.congr_of_eventuallyEq ?_ (by simp [hx])⟩
+  filter_upwards [extChartAt_preimage_mem_nhdsWithin h₁] with y (hy : f₁ _ = f _)
+  simp only [writtenInExtChartAt, comp_apply, hx, hy]
+
 theorem ContMDiffWithinAt.congr (h : ContMDiffWithinAt I I' n f s x) (h₁ : ∀ y ∈ s, f₁ y = f y)
     (hx : f₁ x = f x) : ContMDiffWithinAt I I' n f₁ s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr h h₁ hx
+  h.congr_of_eventuallyEq (eventually_nhdsWithin_of_forall h₁) hx
 
 /-- Version of `ContMDiffWithinAt.congr` where `x` need not be contained in `s`,
 but `f` and `f₁` are equal on a set containing both. -/
@@ -867,44 +886,40 @@ theorem ContMDiffWithinAt.congr' (h : ContMDiffWithinAt I I' n f s x) (h₁ : �
 
 theorem contMDiffWithinAt_congr (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : f₁ x = f x) :
     ContMDiffWithinAt I I' n f₁ s x ↔ ContMDiffWithinAt I I' n f s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_iff h₁ hx
+  ⟨fun h ↦ h.congr (fun y hy ↦ (h₁ y hy).symm) hx.symm, fun h ↦ h.congr h₁ hx⟩
 
 theorem ContMDiffWithinAt.congr_of_mem
     (h : ContMDiffWithinAt I I' n f s x) (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : x ∈ s) :
     ContMDiffWithinAt I I' n f₁ s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_of_mem h h₁ hx
+  h.congr h₁ (h₁ x hx)
 
 theorem contMDiffWithinAt_congr_of_mem (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : x ∈ s) :
     ContMDiffWithinAt I I' n f₁ s x ↔ ContMDiffWithinAt I I' n f s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_iff_of_mem h₁ hx
-
-theorem ContMDiffWithinAt.congr_of_eventuallyEq (h : ContMDiffWithinAt I I' n f s x)
-    (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) : ContMDiffWithinAt I I' n f₁ s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_of_eventuallyEq h h₁ hx
+  contMDiffWithinAt_congr h₁ (h₁ x hx)
 
 theorem ContMDiffWithinAt.congr_of_eventuallyEq_of_mem (h : ContMDiffWithinAt I I' n f s x)
     (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : x ∈ s) : ContMDiffWithinAt I I' n f₁ s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_of_eventuallyEq_of_mem h h₁ hx
+  h.congr_of_eventuallyEq h₁ (h₁.self_of_nhdsWithin hx)
 
 theorem Filter.EventuallyEq.contMDiffWithinAt_iff (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) :
     ContMDiffWithinAt I I' n f₁ s x ↔ ContMDiffWithinAt I I' n f s x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropWithinAt_congr_iff_of_eventuallyEq h₁ hx
+  ⟨fun h ↦ h.congr_of_eventuallyEq h₁.symm hx.symm, fun h ↦ h.congr_of_eventuallyEq h₁ hx⟩
 
 theorem ContMDiffAt.congr_of_eventuallyEq (h : ContMDiffAt I I' n f x) (h₁ : f₁ =ᶠ[𝓝 x] f) :
     ContMDiffAt I I' n f₁ x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropAt_congr_of_eventuallyEq h h₁
+  ContMDiffWithinAt.congr_of_eventuallyEq h (by rwa [nhdsWithin_univ]) h₁.self_of_nhds
 
 theorem Filter.EventuallyEq.contMDiffAt_iff (h₁ : f₁ =ᶠ[𝓝 x] f) :
     ContMDiffAt I I' n f₁ x ↔ ContMDiffAt I I' n f x :=
-  (contDiffWithinAt_localInvariantProp n).liftPropAt_congr_iff_of_eventuallyEq h₁
+  ⟨fun h ↦ h.congr_of_eventuallyEq h₁.symm, fun h ↦ h.congr_of_eventuallyEq h₁⟩
 
 theorem ContMDiffOn.congr (h : ContMDiffOn I I' n f s) (h₁ : ∀ y ∈ s, f₁ y = f y) :
     ContMDiffOn I I' n f₁ s :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_congr h h₁
+  fun x hx ↦ (h x hx).congr h₁ (h₁ x hx)
 
 theorem contMDiffOn_congr (h₁ : ∀ y ∈ s, f₁ y = f y) :
     ContMDiffOn I I' n f₁ s ↔ ContMDiffOn I I' n f s :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_congr_iff h₁
+  forall₂_congr fun _ hx ↦ contMDiffWithinAt_congr_of_mem h₁ hx
 
 theorem ContMDiffOn.congr_mono (hf : ContMDiffOn I I' n f s) (h₁ : ∀ y ∈ s₁, f₁ y = f y)
     (hs : s₁ ⊆ s) : ContMDiffOn I I' n f₁ s₁ :=
@@ -924,9 +939,12 @@ theorem contMDiff_congr (h₁ : ∀ y, f₁ y = f y) :
 
 /-- Being `C^n` is a local property. -/
 theorem contMDiffOn_of_locally_contMDiffOn
-    (h : ∀ x ∈ s, ∃ u, IsOpen u ∧ x ∈ u ∧ ContMDiffOn I I' n f (s ∩ u)) : ContMDiffOn I I' n f s :=
-  (contDiffWithinAt_localInvariantProp n).liftPropOn_of_locally_liftPropOn h
+    (h : ∀ x ∈ s, ∃ u, IsOpen u ∧ x ∈ u ∧ ContMDiffOn I I' n f (s ∩ u)) :
+    ContMDiffOn I I' n f s := fun x hx ↦
+  let ⟨_u, hu, hxu, H⟩ := h x hx
+  (contMDiffWithinAt_inter (hu.mem_nhds hxu)).1 (H x ⟨hx, hxu⟩)
 
 theorem contMDiff_of_locally_contMDiffOn (h : ∀ x, ∃ u, IsOpen u ∧ x ∈ u ∧ ContMDiffOn I I' n f u) :
-    ContMDiff I I' n f :=
-  (contDiffWithinAt_localInvariantProp n).liftProp_of_locally_liftPropOn h
+    ContMDiff I I' n f := fun x ↦
+  let ⟨_u, hu, hxu, H⟩ := h x
+  H.contMDiffAt (hu.mem_nhds hxu)

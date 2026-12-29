@@ -95,7 +95,7 @@ instance {a : ℕ∞ω} [ContMDiffMul I ω G] : ContMDiffMul I a G :=
   ContMDiffMul.of_le le_top
 
 @[to_additive]
-instance [ContinuousMul G] : ContMDiffMul I 0 G := by
+instance [VectChartedSpace I G] [ContinuousMul G] : ContMDiffMul I 0 G := by
   constructor
   rw [contMDiff_zero_iff]
   exact continuous_mul

@@ -105,7 +105,7 @@ instance {a : ℕ∞ω} [LieGroup I ω G] : LieGroup I a G :=
   LieGroup.of_le le_top
 
 @[to_additive]
-instance [IsTopologicalGroup G] : LieGroup I 0 G := by
+instance [VectChartedSpace I G] [IsTopologicalGroup G] : LieGroup I 0 G := by
   constructor
   rw [contMDiff_zero_iff]
   exact continuous_inv
@@ -238,7 +238,7 @@ instance {a : ℕ∞ω} [ContMDiffInv₀ I ∞ G] [h : ENat.LEInfty a] : ContMDi
 instance {a : ℕ∞ω} [ContMDiffInv₀ I ω G] : ContMDiffInv₀ I a G :=
   ContMDiffInv₀.of_le le_top
 
-instance [ContinuousInv₀ G] : ContMDiffInv₀ I 0 G := by
+instance [VectChartedSpace I G] [ContinuousInv₀ G] : ContMDiffInv₀ I 0 G := by
   have : T1Space G := I.t1Space G
   constructor
   have A : CMDiff[{0}ᶜ] 0 (fun (x : G) ↦ x⁻¹) := by

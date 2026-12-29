@@ -4908,6 +4908,7 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.Bordism
 public import Mathlib.Geometry.Manifold.BumpFunction
 public import Mathlib.Geometry.Manifold.Category.MfldCat.OfModel
+public import Mathlib.Geometry.Manifold.ChartTarget
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.Geometry.Manifold.Complex
 public import Mathlib.Geometry.Manifold.ConformalGroupoid
@@ -8646,7 +8647,10 @@ public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.Order.WithTop
 public import Mathlib.Topology.Partial
 public import Mathlib.Topology.PartialHomeomorph.Basic
+public import Mathlib.Topology.PartialHomeomorph.Composition
+public import Mathlib.Topology.PartialHomeomorph.Constructions
 public import Mathlib.Topology.PartialHomeomorph.Defs
+public import Mathlib.Topology.PartialHomeomorph.IsImage
 public import Mathlib.Topology.PartitionOfUnity
 public import Mathlib.Topology.Path
 public import Mathlib.Topology.Perfect

@@ -122,12 +122,8 @@ section id
 
 theorem hasMFDerivAt_id (x : M) :
     HasMFDerivAt% (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) := by
-  refine ⟨continuousAt_id, ?_⟩
-  have : ∀ᶠ y in 𝓝[range I] (extChartAt I x) x, (extChartAt I x ∘ (extChartAt I x).symm) y = y := by
-    apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin x)
-    mfld_set_tac
-  apply HasFDerivWithinAt.congr_of_eventuallyEq (hasFDerivWithinAt_id _ _) this
-  simp only [mfld_simps]
+  refine hasMFDerivAt_iff.2 ⟨continuousAt_id, ?_⟩
+  exact (hasFDerivWithinAt_id _ _).congr' (extChartAt I x).rightInvOn (mem_extChartAt_target x)
 
 theorem hasMFDerivWithinAt_id (s : Set M) (x : M) :
     HasMFDerivAt[s] (@id M) x (ContinuousLinearMap.id 𝕜 (TangentSpace% x)) :=
@@ -145,16 +141,17 @@ theorem mdifferentiableOn_id : MDiff[s] (@id M) :=
   mdifferentiable_id.mdifferentiableOn
 
 @[simp, mfld_simps]
-theorem mfderiv_id : mfderiv% (@id M) x = ContinuousLinearMap.id 𝕜 (TangentSpace% x) :=
+theorem mfderiv_id [VectChartedSpace I M] :
+    mfderiv% (@id M) x = ContinuousLinearMap.id 𝕜 (TangentSpace% x) :=
   (hasMFDerivAt_id x).mfderiv
 
 theorem mfderivWithin_id (hxs : UniqueMDiffAt[s] x) :
-    mfderiv[s] (@id M) x = ContinuousLinearMap.id 𝕜 (TangentSpace% x) := by
-  rw [MDifferentiable.mfderivWithin mdifferentiableAt_id hxs]
-  exact mfderiv_id
+    mfderiv[s] (@id M) x = ContinuousLinearMap.id 𝕜 (TangentSpace% x) :=
+  (hasMFDerivWithinAt_id s x).mfderivWithin hxs
 
 @[simp, mfld_simps]
-theorem tangentMap_id : tangentMap% (@id M) = id := by ext1 ⟨x, v⟩; simp [tangentMap]
+theorem tangentMap_id [VectChartedSpace I M] : tangentMap% (@id M) = id := by
+  ext1 ⟨x, v⟩; simp [tangentMap]
 
 theorem tangentMapWithin_id {p : TangentBundle I M} (hs : UniqueMDiffAt[s] p.proj) :
     tangentMap[s] (id : M → M) p = p := by
@@ -192,8 +189,9 @@ theorem mdifferentiableOn_const : MDiff[s] (fun _ : M ↦ c) :=
 
 @[simp, mfld_simps]
 theorem mfderiv_const :
-    mfderiv% (fun _ : M ↦ c) x = (0 : TangentSpace% x →L[𝕜] TangentSpace% c) :=
-  (hasMFDerivAt_const c x).mfderiv
+    mfderiv% (fun _ : M ↦ c) x = (0 : TangentSpace% x →L[𝕜] TangentSpace% c) := by
+  rw [← mfderivWithin_univ]
+  exact (hasMFDerivWithinAt_const _ _ _).mfderivWithin_eq_zero
 
 theorem mfderivWithin_const :
     mfderiv[s] (fun _ : M ↦ c) x = (0 : TangentSpace% x →L[𝕜] TangentSpace% c) :=
@@ -208,7 +206,7 @@ section Prod
 theorem MDifferentiableWithinAt.prodMk {f : M → M'} {g : M → M''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDiffAt[s] (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` within `s` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg` within `s`. -/
@@ -223,7 +221,8 @@ lemma mfderivWithin_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt[s] f x) 
     mfderiv[s] (fun x ↦ (f x, g x)) x = (mfderiv[s] f x).prod (mfderiv[s] g x) :=
   (hf.hasMFDerivWithinAt.prodMk hg.hasMFDerivWithinAt).mfderivWithin hs
 
-lemma mfderiv_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
+lemma mfderiv_prodMk [VectChartedSpace I M]
+    {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     mfderiv% (fun x ↦ (f x, g x)) x = (mfderiv% f x).prod (mfderiv% g x) := by
   simp_rw [← mfderivWithin_univ]
   exact mfderivWithin_prodMk hf.mdifferentiableWithinAt hg.mdifferentiableWithinAt
@@ -231,7 +230,7 @@ lemma mfderiv_prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDi
 
 theorem MDifferentiableAt.prodMk {f : M → M'} {g : M → M''} (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDiffAt (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 /-- If `f` and `g` have derivatives `df` and `dg` at `x`, respectively,
 then `x ↦ (f x, g x)` has derivative `df.prod dg`. -/
@@ -244,12 +243,12 @@ theorem HasMFDerivAt.prodMk {f : M → M'} {g : M → M''}
 theorem MDifferentiableWithinAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt[s] f x) (hg : MDiffAt[s] g x) :
     MDifferentiableWithinAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) s x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableAt.prodMk_space {f : M → E'} {g : M → E''}
     (hf : MDiffAt f x) (hg : MDiffAt g x) :
     MDifferentiableAt I 𝓘(𝕜, E' × E'') (fun x ↦ (f x, g x)) x :=
-  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.prop.prodMk hg.prop⟩
+  ⟨hf.continuousWithinAt.prodMk hg.continuousWithinAt, hf.2.prodMk hg.2⟩
 
 theorem MDifferentiableOn.prodMk {f : M → M'} {g : M → M''} (hf : MDiff[s] f) (hg : MDiff[s] g) :
     MDiff[s] (fun x ↦ (f x, g x)) := fun x hx ↦ (hf x hx).prodMk (hg x hx)
@@ -269,15 +268,15 @@ fun x ↦ (hf x).prodMk_space (hg x)
 theorem hasMFDerivAt_fst (x : M × M') :
     HasMFDerivAt% (@Prod.fst M M') x
       (ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
-  refine ⟨continuous_fst.continuousAt, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨continuous_fst.continuousAt, ?_⟩
   have :
-    ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
+    ∀ᶠ y in 𝓝[(extChartAt (I.prod I') x).target] extChartAt (I.prod I') x x,
       (extChartAt I x.1 ∘ Prod.fst ∘ (extChartAt (I.prod I') x).symm) y = y.1 := by
     /- porting note: was
     apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin (I.prod I') x)
     mfld_set_tac
     -/
-    filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+    filter_upwards [self_mem_nhdsWithin] with y hy
     rw [extChartAt_prod] at hy
     exact (extChartAt I x.1).right_inv hy.1
   apply HasFDerivWithinAt.congr_of_eventuallyEq hasFDerivWithinAt_fst this
@@ -302,7 +301,7 @@ theorem mdifferentiableOn_fst {s : Set (M × M')} : MDiff[s] (@Prod.fst M M') :=
   mdifferentiable_fst.mdifferentiableOn
 
 @[simp, mfld_simps]
-theorem mfderiv_fst {x : M × M'} :
+theorem mfderiv_fst [VectChartedSpace I M] [VectChartedSpace I' M'] {x : M × M'} :
     mfderiv% (@Prod.fst M M') x =
       ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
   (hasMFDerivAt_fst x).mfderiv
@@ -310,11 +309,12 @@ theorem mfderiv_fst {x : M × M'} :
 theorem mfderivWithin_fst {s : Set (M × M')} {x : M × M'}
     (hxs : UniqueMDiffAt[s] x) :
     mfderiv[s] (@Prod.fst M M') x =
-      ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) := by
-  rw [MDifferentiable.mfderivWithin mdifferentiableAt_fst hxs]; exact mfderiv_fst
+      ContinuousLinearMap.fst 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
+  (hasMFDerivWithinAt_fst s x).mfderivWithin hxs
 
 @[simp, mfld_simps]
-theorem tangentMap_prodFst {p : TangentBundle (I.prod I') (M × M')} :
+theorem tangentMap_prodFst [VectChartedSpace I M] [VectChartedSpace I' M']
+    {p : TangentBundle (I.prod I') (M × M')} :
     tangentMap% (@Prod.fst M M') p = ⟨p.proj.1, p.snd.1⟩ := by
   simp [tangentMap]; rfl
 
@@ -329,15 +329,15 @@ theorem tangentMapWithin_prodFst {s : Set (M × M')} {p : TangentBundle (I.prod 
 theorem hasMFDerivAt_snd (x : M × M') :
     HasMFDerivAt% (@Prod.snd M M') x
       (ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2)) := by
-  refine ⟨continuous_snd.continuousAt, ?_⟩
+  refine hasMFDerivAt_iff.2 ⟨continuous_snd.continuousAt, ?_⟩
   have :
-    ∀ᶠ y in 𝓝[range (I.prod I')] extChartAt (I.prod I') x x,
+    ∀ᶠ y in 𝓝[(extChartAt (I.prod I') x).target] extChartAt (I.prod I') x x,
       (extChartAt I' x.2 ∘ Prod.snd ∘ (extChartAt (I.prod I') x).symm) y = y.2 := by
     /- porting note: was
     apply Filter.mem_of_superset (extChartAt_target_mem_nhdsWithin (I.prod I') x)
     mfld_set_tac
     -/
-    filter_upwards [extChartAt_target_mem_nhdsWithin x] with y hy
+    filter_upwards [self_mem_nhdsWithin] with y hy
     rw [extChartAt_prod] at hy
     exact (extChartAt I' x.2).right_inv hy.2
   apply HasFDerivWithinAt.congr_of_eventuallyEq hasFDerivWithinAt_snd this
@@ -361,7 +361,7 @@ theorem mdifferentiableOn_snd {s : Set (M × M')} : MDiff[s] (@Prod.snd M M') :=
   mdifferentiable_snd.mdifferentiableOn
 
 @[simp, mfld_simps]
-theorem mfderiv_snd {x : M × M'} :
+theorem mfderiv_snd [VectChartedSpace I M] [VectChartedSpace I' M'] {x : M × M'} :
     mfderiv% (@Prod.snd M M') x =
       ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
   (hasMFDerivAt_snd x).mfderiv
@@ -369,8 +369,8 @@ theorem mfderiv_snd {x : M × M'} :
 theorem mfderivWithin_snd {s : Set (M × M')} {x : M × M'}
     (hxs : UniqueMDiffAt[s] x) :
     mfderiv[s] (@Prod.snd M M') x =
-      ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) := by
-  rw [MDifferentiable.mfderivWithin mdifferentiableAt_snd hxs]; exact mfderiv_snd
+      ContinuousLinearMap.snd 𝕜 (TangentSpace% x.1) (TangentSpace% x.2) :=
+  (hasMFDerivWithinAt_snd s x).mfderivWithin hxs
 
 theorem MDifferentiableWithinAt.fst {f : N → M × M'} {s : Set N} {x : N}
     (hf : MDiffAt[s] f x) : MDiffAt[s] (fun x ↦ (f x).1) x :=
@@ -485,21 +485,22 @@ lemma HasMFDerivWithinAt.prodMap {s : Set <| M × M'} {p : M × M'} {f : M → N
     {dg : TangentSpace% p.2 →L[𝕜] TangentSpace% (g p.2)}
     (hg : HasMFDerivAt[Prod.snd '' s] g p.2 dg) :
     HasMFDerivAt[s] (Prod.map f g) p (df.prodMap dg) := by
-  refine ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
-  have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ range ↑(I.prod I')) ⊆
-      ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ range I) ×ˢ
-        ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ range I') := by
-    simp only [mfld_simps]
-    rw [range_prodMap, I.toPartialEquiv.prod_symm, (chartAt H p.1).toPartialEquiv.prod_symm]
-    intro p₀ ⟨hp₀, ⟨hp₁₁, hp₁₂⟩⟩
-    exact ⟨⟨by simp_all; grind, by assumption⟩, ⟨by simp_all; grind, by assumption⟩⟩
+  rw [hasMFDerivWithinAt_iff] at hf hg
+  refine hasMFDerivWithinAt_iff.2 ⟨hf.1.prodMap hg.1 |>.mono (by grind), ?_⟩
+  have better : ((extChartAt (I.prod I') p).symm ⁻¹' s ∩ (extChartAt (I.prod I') p).target) ⊆
+      ((extChartAt I p.1).symm ⁻¹' (Prod.fst '' s) ∩ (extChartAt I p.1).target) ×ˢ
+        ((extChartAt I' p.2).symm ⁻¹' (Prod.snd '' s) ∩ (extChartAt I' p.2).target) := by
+    rw [extChartAt_prod]
+    rintro y ⟨hs, h₁, h₂⟩
+    exact ⟨⟨⟨_, hs, rfl⟩, h₁⟩, ⟨⟨_, hs, rfl⟩, h₂⟩⟩
   rw [writtenInExtChartAt_prod]
   apply HasFDerivWithinAt.mono ?_ better
   apply HasFDerivWithinAt.prodMap
   exacts [hf.2.mono (fst_image_prod_subset ..), hg.2.mono (snd_image_prod_subset ..)]
 
 set_option backward.isDefEq.respectTransparency false in
-lemma HasMFDerivAt.prodMap {p : M × M'} {f : M → N} {g : M' → N'}
+lemma HasMFDerivAt.prodMap [VectChartedSpace I M] [VectChartedSpace I' M']
+    {p : M × M'} {f : M → N} {g : M' → N'}
     {df : TangentSpace% p.1 →L[𝕜] TangentSpace% (f p.1)} (hf : HasMFDerivAt% f p.1 df)
     {dg : TangentSpace% p.2 →L[𝕜] TangentSpace% (g p.2)} (hg : HasMFDerivAt% g p.2 dg) :
     HasMFDerivAt% (Prod.map f g) p
@@ -523,7 +524,8 @@ lemma mfderivWithin_prodMap {p : M × M'} {t : Set M'} {f : M → N} {g : M' →
     hg.hasMFDerivWithinAt.mono (by grind)
   exact (hf'.prodMap hg').mfderivWithin (hs.prod ht)
 
-lemma mfderiv_prodMap {p : M × M'} {f : M → N} {g : M' → N'}
+lemma mfderiv_prodMap [VectChartedSpace I M] [VectChartedSpace I' M']
+    {p : M × M'} {f : M → N} {g : M' → N'}
     (hf : MDiffAt f p.1) (hg : MDiffAt g p.2) :
     mfderiv% (Prod.map f g) p = (mfderiv% f p.1).prodMap (mfderiv% g p.2) := by
   simp_rw [← mfderivWithin_univ, ← univ_prod_univ]
@@ -533,7 +535,8 @@ lemma mfderiv_prodMap {p : M × M'} {f : M → N} {g : M' → N'}
 end prodMap
 
 @[simp, mfld_simps]
-theorem tangentMap_prodSnd {p : TangentBundle (I.prod I') (M × M')} :
+theorem tangentMap_prodSnd [VectChartedSpace I M] [VectChartedSpace I' M']
+    {p : TangentBundle (I.prod I') (M × M')} :
     tangentMap% (@Prod.snd M M') p = ⟨p.proj.2, p.snd.2⟩ := by
   simp [tangentMap]; rfl
 
@@ -547,25 +550,25 @@ theorem tangentMapWithin_prodSnd {s : Set (M × M')} {p : TangentBundle (I.prod 
 -- Kept as an alias for discoverability.
 alias MDifferentiableAt.mfderiv_prod := mfderiv_prodMk
 
-theorem mfderiv_prod_left {x₀ : M} {y₀ : M'} :
+theorem mfderiv_prod_left [VectChartedSpace I M] {x₀ : M} {y₀ : M'} :
     mfderiv% (fun (x : M) ↦ (x, y₀)) x₀ =
       ContinuousLinearMap.inl 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
   refine (mdifferentiableAt_id.mfderiv_prod mdifferentiableAt_const).trans ?_
   rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inl]
 
 -- TODO: better error when the type of x is left open
-theorem tangentMap_prod_left {p : TangentBundle I M} {y₀ : M'} :
+theorem tangentMap_prod_left [VectChartedSpace I M] {p : TangentBundle I M} {y₀ : M'} :
     tangentMap% (fun (x : M) ↦ (x, y₀)) p = ⟨(p.proj, y₀), (p.snd, 0)⟩ := by
   simp only [tangentMap, mfderiv_prod_left]
   rfl
 
-theorem mfderiv_prod_right {x₀ : M} {y₀ : M'} :
+theorem mfderiv_prod_right [VectChartedSpace I' M'] {x₀ : M} {y₀ : M'} :
     mfderiv% (fun (y : M') ↦ (x₀, y)) y₀ =
       ContinuousLinearMap.inr 𝕜 (TangentSpace% x₀) (TangentSpace% y₀) := by
   refine (mdifferentiableAt_const.mfderiv_prod mdifferentiableAt_id).trans ?_
   rw [mfderiv_id, mfderiv_const, ContinuousLinearMap.inr]
 
-theorem tangentMap_prod_right {p : TangentBundle I' M'} {x₀ : M} :
+theorem tangentMap_prod_right [VectChartedSpace I' M'] {p : TangentBundle I' M'} {x₀ : M} :
     tangentMap% (fun (y : M') ↦ (x₀, y)) p = ⟨(x₀, p.proj), (0, p.snd)⟩ := by
   simp only [tangentMap, mfderiv_prod_right]
   rfl
@@ -573,7 +576,8 @@ theorem tangentMap_prod_right {p : TangentBundle I' M'} {x₀ : M} :
 /-- The total derivative of a function in two variables is the sum of the partial derivatives.
   Note that to state this (without casts) we need to be able to see through the definition of
   `TangentSpace`. -/
-theorem mfderiv_prod_eq_add {f : M × M' → M''} {p : M × M'}
+theorem mfderiv_prod_eq_add [VectChartedSpace I M] [VectChartedSpace I' M']
+    {f : M × M' → M''} {p : M × M'}
     (hf : MDiffAt f p) :
     mfderiv% f p =
         mfderiv% (fun z : M × M' ↦ f (z.1, p.2)) p +
@@ -591,7 +595,8 @@ theorem mfderiv_prod_eq_add {f : M × M' → M''} {p : M × M'}
 /-- The total derivative of a function in two variables is the sum of the partial derivatives.
   Note that to state this (without casts) we need to be able to see through the definition of
   `TangentSpace`. Version in terms of the one-variable derivatives. -/
-theorem mfderiv_prod_eq_add_comp {f : M × M' → M''} {p : M × M'} (hf : MDiffAt f p) :
+theorem mfderiv_prod_eq_add_comp [VectChartedSpace I M] [VectChartedSpace I' M']
+    {f : M × M' → M''} {p : M × M'} (hf : MDiffAt f p) :
     mfderiv% f p =
         (mfderiv% (fun z : M ↦ f (z, p.2)) p.1) ∘L (id (ContinuousLinearMap.fst 𝕜 E E') :
           (TangentSpace% p) →L[𝕜] (TangentSpace% p.1)) +
@@ -615,7 +620,8 @@ theorem mfderiv_prod_eq_add_comp {f : M × M' → M''} {p : M × M'} (hf : MDiff
 /-- The total derivative of a function in two variables is the sum of the partial derivatives.
   Note that to state this (without casts) we need to be able to see through the definition of
   `TangentSpace`. Version in terms of the one-variable derivatives. -/
-theorem mfderiv_prod_eq_add_apply {f : M × M' → M''} {p : M × M'} {v : TangentSpace% p}
+theorem mfderiv_prod_eq_add_apply [VectChartedSpace I M] [VectChartedSpace I' M']
+    {f : M × M' → M''} {p : M × M'} {v : TangentSpace% p}
     (hf : MDiffAt f p) :
     mfderiv% f p v =
       mfderiv% (fun z : M ↦ f (z, p.2)) p.1 v.1 + mfderiv% (fun z : M' ↦ f (p.1, z)) p.2 v.2 := by
@@ -705,39 +711,22 @@ variable {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] {p : M ⊕ M'}
 
 /-- In extended charts at `p`, `Sum.swap` looks like the identity near `p`. -/
 lemma writtenInExtChartAt_sumSwap_eventuallyEq_id :
-    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[range I] (I <| chartAt H p p)] id := by
+    writtenInExtChartAt I I p Sum.swap =ᶠ[𝓝[(extChartAt I p).target] (extChartAt I p p)] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
   cases p with
-    | inl x =>
-      let t := I.symm ⁻¹' (chartAt H x).target ∩ range I
-      have : EqOn (writtenInExtChartAt I I (Sum.inl x) (@Sum.swap M M')) id t := by
-        intro y hy
-        simp only [writtenInExtChartAt, extChartAt, Sum.swap_inl,
-          ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
-        dsimp
-        rw [Sum.inr_injective.extend_apply, (chartAt H x).right_inv (by grind)]
-        exact I.right_inv (by grind)
-      apply Filter.eventually_of_mem ?_ this
-      rw [Filter.inter_mem_iff]
-      refine ⟨I.continuousWithinAt_symm.preimage_mem_nhdsWithin ?_, self_mem_nhdsWithin⟩
-      exact (chartAt H x).open_target.mem_nhds (by simp)
-    | inr x =>
-      let t := I.symm ⁻¹' (chartAt H x).target ∩ range I
-      have : EqOn (writtenInExtChartAt I I (Sum.inr x) (@Sum.swap M M')) id t := by
-        intro y hy
-        simp only [writtenInExtChartAt, extChartAt, Sum.swap_inr,
-          ChartedSpace.sum_chartAt_inl, ChartedSpace.sum_chartAt_inr]
-        dsimp
-        rw [Sum.inl_injective.extend_apply, (chartAt H x).right_inv (by grind)]
-        exact I.right_inv (by grind)
-      apply Filter.eventually_of_mem ?_ this
-      rw [Filter.inter_mem_iff]
-      refine ⟨I.continuousWithinAt_symm.preimage_mem_nhdsWithin ?_, self_mem_nhdsWithin⟩
-      exact (chartAt H x).open_target.mem_nhds (by simp)
+  | inl x =>
+    rw [extChartAt_inl_target] at hy
+    simp only [writtenInExtChartAt, extChartAt_inl_symm, Function.comp_apply, Sum.swap_inl,
+      extChartAt_inr_apply, (extChartAt I x).right_inv hy, id]
+  | inr x =>
+    rw [extChartAt_inr_target] at hy
+    simp only [writtenInExtChartAt, extChartAt_inr_symm, Function.comp_apply, Sum.swap_inr,
+      extChartAt_inl_apply, (extChartAt I x).right_inv hy, id]
 
 theorem hasMFDerivAt_sumSwap :
     HasMFDerivAt% (@Sum.swap M M') p (ContinuousLinearMap.id 𝕜 (TangentSpace% p)) := by
-  refine ⟨by fun_prop, ?_⟩
-  apply (hasFDerivWithinAt_id _ (range I)).congr_of_eventuallyEq
+  refine hasMFDerivAt_iff.2 ⟨by fun_prop, ?_⟩
+  apply (hasFDerivWithinAt_id _ _).congr_of_eventuallyEq
   · exact writtenInExtChartAt_sumSwap_eventuallyEq_id
   · simp only [mfld_simps]
     cases p <;> simp
@@ -748,41 +737,31 @@ theorem mfderivWithin_sumSwap {s : Set (M ⊕ M')} (hs : UniqueMDiffAt[s] p) :
   hasMFDerivAt_sumSwap.hasMFDerivWithinAt.mfderivWithin hs
 
 @[simp]
-theorem mfderiv_sumSwap :
+theorem mfderiv_sumSwap [VectChartedSpace I M] [VectChartedSpace I M'] :
     mfderiv% (@Sum.swap M M') p = ContinuousLinearMap.id 𝕜 (TangentSpace% p) := by
   simpa [mfderivWithin_univ] using (mfderivWithin_sumSwap (uniqueMDiffWithinAt_univ I))
 
 variable {f : M → N} {q : M} {q' : M'}
 
 lemma writtenInExtChartAt_sumInl_eventuallyEq_id :
-    (writtenInExtChartAt I I q (@Sum.inl M M')) =ᶠ[𝓝[Set.range I] (extChartAt I q q)] id := by
-  have hmem : I.symm ⁻¹'
-      (chartAt H q).target ∩ Set.range I ∈ 𝓝[Set.range I] (extChartAt I q q) := by
-    rw [← I.image_eq (chartAt H q).target]
-    exact (chartAt H q).extend_image_target_mem_nhds (mem_chart_source H q)
-  filter_upwards [hmem] with y hy
-  rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
-  simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inl,
-    Sum.inl_injective.extend_apply <| chartAt H q,
-    (chartAt H q).right_inv (by simpa [Set.mem_preimage, I.left_inv] using hyT)]
+    (writtenInExtChartAt I I q (@Sum.inl M M'))
+      =ᶠ[𝓝[(extChartAt I q).target] (extChartAt I q q)] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_inl_apply,
+    (extChartAt I q).right_inv hy, id]
 
 lemma writtenInExtChartAt_sumInr_eventuallyEq_id :
-    (writtenInExtChartAt I I q' (@Sum.inr M M')) =ᶠ[𝓝[Set.range I] (extChartAt I q' q')] id := by
-  have hmem : I.symm ⁻¹'
-      (chartAt H q').target ∩ Set.range I ∈ 𝓝[Set.range I] (extChartAt I q' q') := by
-    rw [← I.image_eq (chartAt H q').target]
-    exact (chartAt H q').extend_image_target_mem_nhds (mem_chart_source H q')
-  filter_upwards [hmem] with y hy
-  rcases hy with ⟨hyT, ⟨z, rfl⟩⟩
-  simp [writtenInExtChartAt, extChartAt, ChartedSpace.sum_chartAt_inr,
-    Sum.inr_injective.extend_apply <| chartAt H q',
-    (chartAt H q').right_inv (by simpa [Set.mem_preimage, I.left_inv] using hyT)]
+    (writtenInExtChartAt I I q' (@Sum.inr M M'))
+      =ᶠ[𝓝[(extChartAt I q').target] (extChartAt I q' q')] id := by
+  filter_upwards [self_mem_nhdsWithin] with y hy
+  simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_inr_apply,
+    (extChartAt I q').right_inv hy, id]
 
 theorem hasMFDerivWithinAt_inl :
     HasMFDerivAt[s] (@Sum.inl M M') q (ContinuousLinearMap.id 𝕜 (TangentSpace% q)) := by
-  refine ⟨by fun_prop, ?_⟩
+  refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q (@Sum.inl M M'))
-      =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ Set.range I] (extChartAt I q q)] id :=
+      =ᶠ[𝓝[(extChartAt I q).symm ⁻¹' s ∩ (extChartAt I q).target] (extChartAt I q q)] id :=
     writtenInExtChartAt_sumInl_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q q) _).congr_of_eventuallyEq this
     (by simp [writtenInExtChartAt, extChartAt])
@@ -794,9 +773,9 @@ theorem hasMFDerivAt_inl :
 
 theorem hasMFDerivWithinAt_inr {t : Set M'} :
     HasMFDerivAt[t] (@Sum.inr M M') q' (ContinuousLinearMap.id 𝕜 (TangentSpace% q')) := by
-  refine ⟨by fun_prop, ?_⟩
+  refine hasMFDerivWithinAt_iff.2 ⟨by fun_prop, ?_⟩
   have : (writtenInExtChartAt I I q' (@Sum.inr M M'))
-      =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ Set.range I] (extChartAt I q' q')] id :=
+      =ᶠ[𝓝[(extChartAt I q').symm ⁻¹' t ∩ (extChartAt I q').target] (extChartAt I q' q')] id :=
     writtenInExtChartAt_sumInr_eventuallyEq_id.filter_mono (nhdsWithin_mono _ (fun _y hy ↦ hy.2))
   exact (hasFDerivWithinAt_id (extChartAt I q' q') _).congr_of_eventuallyEq this
     (by simp [writtenInExtChartAt, extChartAt])
@@ -810,7 +789,7 @@ theorem mfderivWithin_sumInl (hU : UniqueMDiffAt[s] q) :
     mfderiv[s] (@Sum.inl M M') q = ContinuousLinearMap.id 𝕜 (TangentSpace% p) :=
   hasMFDerivWithinAt_inl.mfderivWithin hU
 
-theorem mfderiv_sumInl :
+theorem mfderiv_sumInl [VectChartedSpace I M] :
     mfderiv% (@Sum.inl M M') q = ContinuousLinearMap.id 𝕜 (TangentSpace% p) := by
   simpa [mfderivWithin_univ] using (mfderivWithin_sumInl (uniqueMDiffWithinAt_univ I))
 
@@ -818,7 +797,7 @@ theorem mfderivWithin_sumInr {t : Set M'} (hU : UniqueMDiffAt[t] q') :
     mfderiv[t] (@Sum.inr M M') q' = ContinuousLinearMap.id 𝕜 (TangentSpace% q') :=
   hasMFDerivWithinAt_inr.mfderivWithin hU
 
-theorem mfderiv_sumInr :
+theorem mfderiv_sumInr [VectChartedSpace I M'] :
     mfderiv% (@Sum.inr M M') q' = ContinuousLinearMap.id 𝕜 (TangentSpace% q') := by
   simpa [mfderivWithin_univ] using (mfderivWithin_sumInr (uniqueMDiffWithinAt_univ I))
 
@@ -862,7 +841,7 @@ theorem MDifferentiable.add (hf : MDiff f) (hg : MDiff g) : MDiff (f + g) :=
 -- TODO: this lemma (and others below) uses the identification of tangent spaces silently
 -- Deprecate all these lemmas in favour of a version using `mvfderiv(Within)`
 -- Porting note: forcing types using `by exact`
-theorem mfderiv_add (hf : MDiffAt f z) (hg : MDiffAt g z) :
+theorem mfderiv_add [VectChartedSpace I M] (hf : MDiffAt f z) (hg : MDiffAt g z) :
     (mfderiv% (f + g) z : TangentSpace% z →L[𝕜] E') =
       (by exact mfderiv% f z) + (by exact mfderiv% g z) :=
   (hf.hasMFDerivAt.add hg.hasMFDerivAt).mfderiv
@@ -925,7 +904,8 @@ theorem MDifferentiableOn.const_smul (a : 𝕜) (hf : MDiff[s] f) : MDiff[s] (a 
 theorem MDifferentiable.const_smul (s : 𝕜) (hf : MDiff f) : MDiff (s • f) :=
   fun x ↦ (hf x).const_smul s
 
-theorem const_smul_mfderiv (hf : MDiffAt f z) (s : 𝕜) : mfderiv% (s • f) z = s • mfderiv% f z :=
+theorem const_smul_mfderiv [VectChartedSpace I M]
+    (hf : MDiffAt f z) (s : 𝕜) : mfderiv% (s • f) z = s • mfderiv% f z :=
   (hf.hasMFDerivAt.const_smul s).mfderiv
 
 theorem HasMFDerivWithinAt.neg {s : Set M} (hf : HasMFDerivAt[s] f z f') :
@@ -964,7 +944,7 @@ theorem mfderivWithin_neg (hs : UniqueMDiffAt[s] x) :
   · exact hf.hasMFDerivWithinAt.neg.mfderivWithin hs
   · rw [ite_eq_right hf]; rw [← mdifferentiableWithinAt_neg] at hf; rw [ite_eq_right hf, neg_zero]
 
-theorem mfderiv_neg : mfderiv% (-f) x = -mfderiv% f x := by
+theorem mfderiv_neg [VectChartedSpace I M] : mfderiv% (-f) x = -mfderiv% f x := by
   rw [← mfderivWithin_univ, mfderivWithin_neg (uniqueMDiffWithinAt_univ I), mfderivWithin_univ]
 
 theorem HasMFDerivWithinAt.sub (hf : HasMFDerivAt[s] f z f') (hg : HasMFDerivAt[s] g z g') :
@@ -995,7 +975,7 @@ theorem mfderivWithin_sub (hf : MDiffAt[s] f z) (hg : MDiffAt[s] g z)
       (by exact mfderiv[s] f z) - (by exact mfderiv[s] g z) :=
   (hf.hasMFDerivWithinAt.sub hg.hasMFDerivWithinAt).mfderivWithin hs
 
-theorem mfderiv_sub (hf : MDiffAt f z) (hg : MDiffAt g z) :
+theorem mfderiv_sub [VectChartedSpace I M] (hf : MDiffAt f z) (hg : MDiffAt g z) :
     (mfderiv% (f - g) z : TangentSpace% z →L[𝕜] E') =
       (by exact mfderiv% f z) - (by exact mfderiv% g z) :=
   (hf.hasMFDerivAt.sub hg.hasMFDerivAt).mfderiv

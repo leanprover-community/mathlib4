@@ -213,7 +213,8 @@ lemma mpullback_eq_pullback {f : E → E'} {V : E' → E'} :
     mpullback 𝓘(𝕜, E) 𝓘(𝕜, E') f V = pullback 𝕜 f V := by
   simp [← mpullbackWithin_univ, ← pullbackWithin_univ, mpullbackWithin_eq_pullbackWithin]
 
-@[simp] lemma mpullback_id {V : Π (x : M), TangentSpace I x} : mpullback I I id V = V := by
+@[simp] lemma mpullback_id [VectChartedSpace I M]
+    {V : Π (x : M), TangentSpace I x} : mpullback I I id V = V := by
   ext x
   simp [mpullback]
 
@@ -613,19 +614,21 @@ lemma contMDiffWithinAt_mpullbackWithin_extChartAt_symm
     {V : Π (x : M), TangentSpace I x} (hV : CMDiffAt[s] m (T% V) x)
     (hs : UniqueMDiff[s]) (hx : x ∈ s) (hmn : m + 1 ≤ n) :
     CMDiffAt[(extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s] m
-      (T% (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I))) (extChartAt I x x) :=
+      (T% (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target))
+      (extChartAt I x x) :=
   ContMDiffWithinAt.mpullbackWithin_vectorField_of_eq' hV
-    (contMDiffWithinAt_extChartAt_symm_range_self (n := n) x)
+    (contMDiffWithinAt_extChartAt_symm_target_self (n := n) x)
     (isInvertible_mfderivWithin_extChartAt_symm (mem_extChartAt_target x))
     (by simp [hx]) (UniqueMDiffOn.uniqueMDiffOn_target_inter hs x) hmn
     ((mapsTo_preimage _ _).mono_left inter_subset_right).preimage_mem_nhdsWithin
-    (Subset.trans inter_subset_left (extChartAt_target_subset_range x)) (extChartAt_to_inv x)
+    inter_subset_left (extChartAt_to_inv x)
 
 lemma eventually_contMDiffWithinAt_mpullbackWithin_extChartAt_symm
     {V : Π (x : M), TangentSpace I x} (hV : CMDiffAt[s] m (T% V) x)
     (hs : UniqueMDiff[s]) (hx : x ∈ s) (hmn : m + 1 ≤ n) (hm : m ≠ ∞) :
     ∀ᶠ y in 𝓝[s] x, CMDiffAt[(extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s] m
-    (T% (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I))) (extChartAt I x y) := by
+    (T% (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target))
+      (extChartAt I x y) := by
   have T := nhdsWithin_mono _ (subset_insert _ _)
     ((contMDiffWithinAt_iff_contMDiffWithinAt_nhdsWithin hm).1
       (contMDiffWithinAt_mpullbackWithin_extChartAt_symm hV hs hx hmn))
@@ -640,7 +643,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [CompleteSpace E] in
 lemma eventuallyEq_mpullback_mpullbackWithin_extChartAt (V : Π (x : M), TangentSpace I x) :
     V =ᶠ[𝓝[s] x] mpullback I 𝓘(𝕜, E) (extChartAt I x)
-      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (range I)) := by
+      (mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x).symm V (extChartAt I x).target) := by
   apply nhdsWithin_le_nhds
   filter_upwards [extChartAt_source_mem_nhds (I := I) x] with y hy
   have A : (extChartAt I x).symm (extChartAt I x y) = y := (extChartAt I x).left_inv hy
