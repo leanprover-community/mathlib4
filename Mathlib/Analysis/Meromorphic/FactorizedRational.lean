@@ -97,6 +97,10 @@ theorem analyticAt {d : 𝕜 → ℤ} {x : 𝕜} (h : 0 ≤ d x) :
   · apply AnalyticAt.fun_zpow (by fun_prop)
     rwa [sub_ne_zero]
 
+/--
+A factorized rational function vanishes at `x` if and only if `d` has finite support and the
+exponent `d x` is nonzero.
+-/
 theorem eq_zero_iff {d : 𝕜 → ℤ} {x : 𝕜} :
     factorizedRational d x = 0 ↔ d.HasFiniteSupport ∧ d x ≠ 0 := by
   by_cases h : d.HasFiniteSupport
@@ -113,7 +117,6 @@ theorem ne_zero {d : 𝕜 → ℤ} {x : 𝕜} (h : d x = 0) :
     factorizedRational d x ≠ 0 := by
   simp [eq_zero_iff, h]
 
-set_option backward.isDefEq.respectTransparency false in
 open scoped Classical in
 /--
 Helper Lemma for Computations: Extract one factor out of a factorized rational function.
@@ -121,6 +124,7 @@ Helper Lemma for Computations: Extract one factor out of a factorized rational f
 lemma extractFactor {d : 𝕜 → ℤ} (u₀ : 𝕜) (hd : d.HasFiniteSupport) :
     factorizedRational d = ((· - u₀) ^ d u₀) * factorizedRational (update d u₀ 0) := by
   unfold factorizedRational
+  unfold HasFiniteSupport at hd
   by_cases h₁d : d u₀ = 0
   · simp [← eq_update_self_iff.2 h₁d, h₁d]
   · have : (fun u ↦ (fun x ↦ x - u) ^ d u).mulSupport ⊆ hd.toFinset := by
@@ -212,6 +216,14 @@ theorem divisor_eq {U : Set 𝕜} {D : locallyFinsuppWithin U ℤ} (hD : D.suppo
 @[deprecated (since := "2026-12-25")]
 protected alias divisor := divisor_eq
 
+/--
+Formula for the logarithmic derivative of a factorized rational function at a point `x`
+outside the support of `d`.
+It is equal to the sum of `d y / (x - y)` over all `y` in the support of `d`.
+
+This version takes `s : Finset 𝕜` and uses the sum over `s` in the RHS.
+See `logDeriv_eq_finsum` for a version using `finsum`.
+-/
 theorem logDeriv_eq_sum {d : 𝕜 → ℤ} {s : Finset 𝕜} {x : 𝕜} (hx : d x = 0) (hs : d.support ⊆ s) :
     logDeriv (factorizedRational d) x = ∑ y ∈ s, d y / (x - y) := by
   rw [factorizedRational, finprod_eq_prod_of_mulSupport_subset (s := s),
@@ -226,6 +238,14 @@ theorem logDeriv_eq_sum {d : 𝕜 → ℤ} {s : Finset 𝕜} {x : 𝕜} (hx : d 
     · simp [hne, sub_eq_zero]
   · simp_all [mulSupport]
 
+/--
+Formula for the logarithmic derivative of a factorized rational function at a point `x`
+outside the support of `d`.
+It is equal to the sum of `d y / (x - y)` over all `y` in the support of `d`.
+
+This is a `finsum` version. See also `FactorizedRational.logDeriv_eq_sum`
+for a version with a sum over a `Finset` in the RHS.
+-/
 theorem logDeriv_eq_finsum [CharZero 𝕜] {d : 𝕜 → ℤ} {x : 𝕜} (hx : d x = 0) :
     logDeriv (factorizedRational d) x = ∑ᶠ y, d y / (x - y) := by
   by_cases hd : d.support.Finite
