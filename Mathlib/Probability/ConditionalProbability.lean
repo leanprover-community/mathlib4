@@ -246,7 +246,7 @@ theorem cond_add_cond_compl_eq (hms : MeasurableSet s) (μ : Measure Ω) [IsFini
     Set.inter_comm _ t]
   exact measure_inter_add_sdiff t hms
 
-/-- **Bayes' Theorem** -/
+/-- *Bayes' Theorem* -/
 theorem cond_eq_inv_mul_cond_mul (hms : MeasurableSet s) (hmt : MeasurableSet t) (μ : Measure Ω)
     [IsFiniteMeasure μ] : μ[t | s] = (μ s)⁻¹ * μ[s | t] * μ t := by
   rw [mul_assoc, cond_mul_eq_inter hmt s, Set.inter_comm, cond_apply hms]
@@ -270,7 +270,7 @@ lemma comap_cond {i : Ω' → Ω} (hi : MeasurableEmbedding i) (hi' : ∀ᵐ ω 
 
 variable [Fintype α] [MeasurableSpace α] [DiscreteMeasurableSpace α]
 
-/-- The **law of total probability** for a random variable taking finitely many values: a measure
+/-- The *law of total probability* for a random variable taking finitely many values: a measure
 `μ` can be expressed as a linear combination of its conditional measures `μ[|X ← x]` on fibers of a
 random variable `X` valued in a fintype. -/
 lemma sum_meas_smul_cond_fiber {X : Ω → α} (hX : Measurable X) (μ : Measure Ω) [IsFiniteMeasure μ] :

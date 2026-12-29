@@ -39,8 +39,8 @@ one edge, and the edges of the subgraph represent the paired vertices.
 
 ## TODO
 
-* Define an `other` function and prove useful results about it (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863)
-* Provide a bicoloring for matchings (https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120)
+* Define an `other` function and prove useful results about it ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/266205863`)
+* Provide a bicoloring for matchings ({url}`https://leanprover.zulipchat.com/#narrow/stream/252551-graph-theory/topic/matchings/near/265495120`)
 * Tutte's Theorem
 -/
 
@@ -215,11 +215,11 @@ lemma IsMatching.exists_of_disjoint_sets_of_equiv {s t : Set V} (h : Disjoint s 
 
 protected lemma IsMatching.map {G' : SimpleGraph W} {M : Subgraph G} (f : G →g G')
     (hf : Injective f) (hM : M.IsMatching) : (M.map f).IsMatching := by
-  rintro _ ⟨v, hv, rfl⟩
+  rintro - ⟨v, hv, rfl⟩
   obtain ⟨v', hv'⟩ := hM hv
   use f v'
   refine ⟨⟨v, v', hv'.1, rfl, rfl⟩, ?_⟩
-  rintro _ ⟨w, w', hw, hw', rfl⟩
+  rintro - ⟨w, w', hw, hw', rfl⟩
   cases hf hw'.symm
   rw [hv'.2 w' hw]
 
@@ -321,7 +321,7 @@ section Finite
 lemma even_card_of_isPerfectMatching [Fintype V] [DecidableEq V] [DecidableRel G.Adj]
     (c : ConnectedComponent G) (hM : M.IsPerfectMatching) :
     Even (Fintype.card c.supp) := by
-  #adaptation_note /-- https://github.com/leanprover/lean4/pull/5020
+  #adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/5020`
   some instances that use the chain of coercions
   `[SetLike X], X → Set α → Sort _` are
   blocked by the discrimination tree. This can be fixed by redeclaring the instance for `X`
