@@ -491,7 +491,6 @@ lemma mem_ltSubmoduleOfSMulLe_iff {γ : Γ₀ˣ} {x : R} :
     x ∈ ltSubmoduleOfSMulLe v h γ ↔ v x < γ :=
   Iff.rfl
 
-/-- The integers of `v` act on `R` without increasing the valuation. -/
 lemma valuation_integer_smul_le (o : v.integer) (x : R) : v (o • x) ≤ v x := by
   simpa [Subring.smul_def] using mul_le_of_le_one_of_le o.prop le_rfl
 
