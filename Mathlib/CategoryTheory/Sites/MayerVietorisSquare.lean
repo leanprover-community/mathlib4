@@ -48,7 +48,7 @@ that it is indeed satisfied by sheaves.
 
 ## References
 
-* https://stacks.math.columbia.edu/tag/08GL
+* {url}`https://stacks.math.columbia.edu/tag/08GL`
 -/
 
 @[expose] public section
