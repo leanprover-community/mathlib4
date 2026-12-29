@@ -14,6 +14,7 @@ public import Mathlib.Tactic.Coe
 public import Mathlib.Tactic.Lift
 
 import Mathlib.Tactic.Basify.Attr
+import Mathlib.Tactic.OfNat
 
 /-!
 # The positive natural numbers
@@ -23,12 +24,6 @@ Most algebraic facts are deferred to `Data.PNat.Basic`, as they need more import
 -/
 
 @[expose] public section
-
-instance : One ℕ+ :=
-  ⟨⟨1, Nat.zero_lt_one⟩⟩
-
-instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
-  ⟨⟨n, Nat.pos_of_ne_zero <| NeZero.ne n⟩⟩
 
 namespace PNat
 
@@ -112,19 +107,8 @@ theorem val_lt_val (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
 
 @[deprecated (since := "2026-12-27")] alias coe_lt_coe := val_lt_val
 
-@[simp]
-theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.val_pos
-
 @[deprecated (since := "2026-12-26")] alias eq := Pos.ext
 @[deprecated (since := "2026-12-26")] alias coe_injective := Pos.val_injective
-
-@[simp]
-theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  n.val_pos.ne'
-
-instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
-  ⟨a.ne_zero⟩
 
 @[basify_simp]
 theorem val_toPNat' {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
@@ -138,32 +122,59 @@ theorem toPNat'_val (n : ℕ+) : (n : ℕ).toPNat' = n :=
 
 @[deprecated (since := "2026-12-27")] alias coe_toPNat' := toPNat'_val
 
-instance : Inhabited ℕ+ :=
-  ⟨1⟩
-
--- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
-theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
-  rfl
-
-@[norm_cast, basify_op]
-theorem val_one : ((1 : ℕ+) : ℕ) = 1 :=
-  rfl
-
-@[deprecated (since := "2026-12-27")] alias one_coe := val_one
-
-@[simp, norm_cast]
-theorem val_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
-  Pos.val_injective.eq_iff' val_one
-
-@[deprecated (since := "2026-12-27")] alias coe_eq_one_iff := val_eq_one_iff
-
-instance : WellFoundedRelation ℕ+ :=
-  measure (fun (a : ℕ+) => (a : ℕ))
-
 /-- Strong induction on `ℕ+`. -/
 def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) : (∀ k, (∀ m, m < k → p m) → p k) → p n
   | IH => IH _ fun a _ => strongInductionOn a IH
 termination_by n.val
+
+/-- Strong induction on `ℕ+`, with `n = 1` treated separately. -/
+def caseStrongInductionOn {p : ℕ+ → Sort*} (a : ℕ+) (hz : p 1)
+    (hi : ∀ n, (∀ m, m ≤ n → p m) → p (n + 1)) : p a := by
+  apply strongInductionOn a
+  rintro ⟨k, kprop⟩ hk
+  rcases k with - | k
+  · exact (lt_irrefl 0 kprop).elim
+  rcases k with - | k
+  · exact hz
+  exact hi ⟨k.succ, Nat.succ_pos _⟩ fun m hm => hk _ (Nat.lt_succ_iff.2 hm)
+
+@[simp, norm_cast, basify_op]
+lemma val_ofNat (n : ℕ) [NeZero n] :
+    ((ofNat(n) : ℕ+) : ℕ) = OfNat.ofNat n :=
+  rfl
+
+@[simp]
+lemma mk_ofNat (n : ℕ) (h : 0 < n) :
+    @Eq ℕ+ (⟨ofNat(n), h⟩ : ℕ+) (haveI : NeZero n := ⟨h.ne'⟩; OfNat.ofNat n) :=
+  rfl
+
+@[simp]
+theorem ofNat_le_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) ≤ ofNat(n) ↔ OfNat.ofNat m ≤ OfNat.ofNat n :=
+  .rfl
+
+@[simp]
+theorem ofNat_lt_ofNat {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) < ofNat(n) ↔ OfNat.ofNat m < OfNat.ofNat n :=
+  .rfl
+
+@[simp]
+theorem ofNat_inj {m n : ℕ} [NeZero m] [NeZero n] :
+    (ofNat(m) : ℕ+) = ofNat(n) ↔ OfNat.ofNat m = OfNat.ofNat n :=
+  val_inj.symm
+
+/-- If `n : ℕ+` is different from `1`, then it is the successor of some `k : ℕ+`. -/
+theorem exists_eq_succ_of_ne_one : ∀ {n : ℕ+} (_ : n ≠ 1), ∃ k : ℕ+, n = k + 1
+  | ⟨1, _⟩, h₁ => False.elim <| h₁ rfl
+  | ⟨n + 2, _⟩, _ => ⟨⟨n + 1, by simp⟩, rfl⟩
+
+theorem add_one (a : ℕ+) : a + 1 = succPNat a := rfl
+
+theorem lt_succ_self (a : ℕ+) : a < succPNat a := Nat.lt_add_one a
+
+theorem lt_add_one_iff : ∀ {a b : ℕ+}, a < b + 1 ↔ a ≤ b := Nat.lt_add_one_iff
+
+theorem add_one_le_iff : ∀ {a b : ℕ+}, a + 1 ≤ b ↔ a < b := Nat.add_one_le_iff
 
 /-- We define `m % k` and `m / k` in the same way as for `ℕ`
   except that when `m = n * k` we take `m % k = k` and
