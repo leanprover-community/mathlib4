@@ -354,6 +354,12 @@ instance [(weakEquivalences C).ContainsIdentities] (X : C) :
   rw [weakEquivalence_iff]
   apply id_mem
 
+instance [(weakEquivalences C).ContainsIdentities] [(weakEquivalences C).RespectsIso]
+    {X Y : C} (f : X ⟶ Y) [IsIso f] :
+    WeakEquivalence f := by
+  rw [weakEquivalence_iff]
+  apply MorphismProperty.of_isIso
+
 section MapFactorizationData
 
 variable {X Y : C} (f : X ⟶ Y)

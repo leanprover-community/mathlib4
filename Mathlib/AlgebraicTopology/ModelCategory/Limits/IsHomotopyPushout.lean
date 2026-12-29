@@ -1,0 +1,123 @@
+/-
+Copyright (c) 2026 Joël Riou. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joël Riou
+-/
+module
+
+public import Mathlib.AlgebraicTopology.ModelCategory.Instances
+public import Mathlib.AlgebraicTopology.ModelCategory.Limits.IsHomotopyColimit
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
+
+/-!
+# Homotopy colimits
+
+-/
+
+public section
+
+open CategoryTheory Limits
+
+namespace HomotopicalAlgebra
+
+variable {C : Type*} [Category* C] [CategoryWithWeakEquivalences C]
+  [HasHomotopyColimitsOfShape WalkingSpan C]
+  {X₁ X₂ X₃ X₄ Y₁ Y₂ Y₃ Y₄ : C}
+
+structure IsHomotopyPushout (t : X₁ ⟶ X₂) (l : X₁ ⟶ X₃) (r : X₂ ⟶ X₄) (b : X₃ ⟶ X₄) : Prop
+    extends CommSq t l r b where
+  isHomotopyColimit : IsHomotopyColimit toCommSq.cocone
+
+lemma _root_.CategoryTheory.CommSq.isHomotopyPushout_iff
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : CommSq t l r b) :
+    IsHomotopyPushout t l r b ↔ IsHomotopyColimit sq.cocone :=
+  ⟨fun h ↦ h.isHomotopyColimit, fun h ↦ { toCommSq := sq, isHomotopyColimit := h }⟩
+
+namespace IsHomotopyPushout
+lemma iff_of_weakEquivalences
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : CommSq t l r b)
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄} (sq' : CommSq t' l' r' b')
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance)
+    (_ : WeakEquivalence f₄ := by infer_instance) :
+    IsHomotopyPushout t l r b ↔ IsHomotopyPushout t' l' r' b' := by
+  rw [sq.isHomotopyPushout_iff, sq'.isHomotopyPushout_iff]
+  refine IsHomotopyColimit.iff_of_weakEquivalences
+    (spanHomMk f₁ f₂ f₃) f₄ ?_ ?_
+  · ext (_ | _ | _)
+    · simp [← reassoc_of% commt, commr]
+    · simp [commr]
+    · simp [commb]
+  · rw [FunctorCategory.weakEquivalence_iff]
+    rintro (_ | _ | _) <;> simpa
+
+lemma of_weakEquivalences
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : IsHomotopyPushout t l r b)
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄} (sq' : CommSq t' l' r' b')
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance)
+    (_ : WeakEquivalence f₄ := by infer_instance) :
+    IsHomotopyPushout t' l' r' b' := by
+  rwa [← iff_of_weakEquivalences sq.toCommSq sq' f₁ f₂ f₃ f₄]
+
+lemma of_weakEquivalences'
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄}
+    (sq' : IsHomotopyPushout t' l' r' b')
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : CommSq t l r b)
+    (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) (f₄ : X₄ ⟶ Y₄)
+    (commt : t ≫ f₂ = f₁ ≫ t' := by cat_disch)
+    (comml : l ≫ f₃ = f₁ ≫ l' := by cat_disch)
+    (commr : r ≫ f₄ = f₂ ≫ r' := by cat_disch)
+    (commb : b ≫ f₄ = f₃ ≫ b' := by cat_disch)
+    (_ : WeakEquivalence f₁ := by infer_instance)
+    (_ : WeakEquivalence f₂ := by infer_instance)
+    (_ : WeakEquivalence f₃ := by infer_instance)
+    (_ : WeakEquivalence f₄ := by infer_instance) :
+    IsHomotopyPushout t l r b := by
+  rwa [iff_of_weakEquivalences sq sq'.toCommSq f₁ f₂ f₃ f₄]
+
+lemma of_iso [(weakEquivalences C).RespectsIso]
+    [(weakEquivalences C).ContainsIdentities]
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄} (sq : IsHomotopyPushout t l r b)
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄}
+    (e₁ : X₁ ≅ Y₁) (e₂ : X₂ ≅ Y₂) (e₃ : X₃ ≅ Y₃) (e₄ : X₄ ≅ Y₄)
+    (commt : t ≫ e₂.hom = e₁.hom ≫ t' := by cat_disch)
+    (comml : l ≫ e₃.hom = e₁.hom ≫ l' := by cat_disch)
+    (commr : r ≫ e₄.hom = e₂.hom ≫ r' := by cat_disch)
+    (commb : b ≫ e₄.hom = e₃.hom ≫ b' := by cat_disch) :
+    IsHomotopyPushout t' l' r' b' :=
+  of_weakEquivalences sq ⟨by
+    rw [← cancel_epi e₁.hom, ← reassoc_of% commt, ← commr,
+      ← reassoc_of% comml, ← commb, sq.w_assoc]⟩ e₁.hom e₂.hom e₃.hom e₄.hom
+
+lemma of_iso' [(weakEquivalences C).RespectsIso]
+    [(weakEquivalences C).ContainsIdentities]
+    {t' : Y₁ ⟶ Y₂} {l' : Y₁ ⟶ Y₃} {r' : Y₂ ⟶ Y₄} {b' : Y₃ ⟶ Y₄}
+    (sq' : IsHomotopyPushout t' l' r' b')
+    {t : X₁ ⟶ X₂} {l : X₁ ⟶ X₃} {r : X₂ ⟶ X₄} {b : X₃ ⟶ X₄}
+    (e₁ : X₁ ≅ Y₁) (e₂ : X₂ ≅ Y₂) (e₃ : X₃ ≅ Y₃) (e₄ : X₄ ≅ Y₄)
+    (commt : t ≫ e₂.hom = e₁.hom ≫ t' := by cat_disch)
+    (comml : l ≫ e₃.hom = e₁.hom ≫ l' := by cat_disch)
+    (commr : r ≫ e₄.hom = e₂.hom ≫ r' := by cat_disch)
+    (commb : b ≫ e₄.hom = e₃.hom ≫ b' := by cat_disch) :
+    IsHomotopyPushout t l r b :=
+  of_weakEquivalences' sq' ⟨by
+    simp only [Category.assoc, ← cancel_mono e₄.hom, commb, reassoc_of% comml,
+      commr, reassoc_of% commt, sq'.w]⟩ e₁.hom e₂.hom e₃.hom e₄.hom
+
+end IsHomotopyPushout
+
+end HomotopicalAlgebra

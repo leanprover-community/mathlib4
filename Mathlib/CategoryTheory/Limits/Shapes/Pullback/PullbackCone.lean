@@ -396,11 +396,19 @@ def cocone (s : CommSq f g h i) : PushoutCocone f g :=
   PushoutCocone.mk _ _ s.w
 
 @[simp]
+theorem cone_pt (s : CommSq f g h i) : s.cone.pt = W :=
+  rfl
+
+@[simp]
 theorem cone_fst (s : CommSq f g h i) : s.cone.fst = f :=
   rfl
 
 @[simp]
 theorem cone_snd (s : CommSq f g h i) : s.cone.snd = g :=
+  rfl
+
+@[simp]
+theorem cocone_pt (s : CommSq f g h i) : s.cocone.pt = Z :=
   rfl
 
 @[simp]
