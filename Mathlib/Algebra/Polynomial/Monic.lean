@@ -97,10 +97,10 @@ theorem Monic.pow (hp : Monic p) : ∀ n : ℕ, Monic (p ^ n)
     exact (Monic.pow hp n).mul hp
 
 theorem Monic.add_of_left (hp : Monic p) (hpq : degree q < degree p) : Monic (p + q) := by
-  rwa [Monic, add_comm, leadingCoeff_add_of_degree_lt hpq]
+  rwa [Monic, add_comm, leadingCoeff_add_eq_right_of_degree_lt hpq]
 
 theorem Monic.add_of_right (hq : Monic q) (hpq : degree p < degree q) : Monic (p + q) := by
-  rwa [Monic, leadingCoeff_add_of_degree_lt hpq]
+  rwa [Monic, leadingCoeff_add_eq_right_of_degree_lt hpq]
 
 theorem Monic.of_mul_monic_left (hp : p.Monic) (hpq : (p * q).Monic) : q.Monic := by
   contrapose hpq

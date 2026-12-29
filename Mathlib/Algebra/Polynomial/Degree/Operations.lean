@@ -631,12 +631,12 @@ theorem natDegree_sub_C {a : R} : natDegree (p - C a) = natDegree p := by
 theorem leadingCoeff_sub_of_degree_lt (h : Polynomial.degree q < Polynomial.degree p) :
     (p - q).leadingCoeff = p.leadingCoeff := by
   rw [← q.degree_neg] at h
-  rw [sub_eq_add_neg, leadingCoeff_add_of_degree_lt' h]
+  rw [sub_eq_add_neg, leadingCoeff_add_eq_left_of_degree_lt h]
 
 theorem leadingCoeff_sub_of_degree_lt' (h : Polynomial.degree p < Polynomial.degree q) :
     (p - q).leadingCoeff = -q.leadingCoeff := by
   rw [← q.degree_neg] at h
-  rw [sub_eq_add_neg, leadingCoeff_add_of_degree_lt h, leadingCoeff_neg]
+  rw [sub_eq_add_neg, leadingCoeff_add_eq_right_of_degree_lt h, leadingCoeff_neg]
 
 theorem leadingCoeff_sub_of_degree_eq (h : degree p = degree q)
     (hlc : leadingCoeff p ≠ leadingCoeff q) :

@@ -82,7 +82,7 @@ theorem natDegree_linear (ha : a ≠ 0) : natDegree (C a * X + C b) = 1 := by
 
 @[simp]
 theorem leadingCoeff_linear (ha : a ≠ 0) : leadingCoeff (C a * X + C b) = a := by
-  rw [add_comm, leadingCoeff_add_of_degree_lt (degree_C_lt_degree_C_mul_X ha),
+  rw [add_comm, leadingCoeff_add_eq_right_of_degree_lt (degree_C_lt_degree_C_mul_X ha),
     leadingCoeff_C_mul_X]
 
 theorem degree_quadratic_le : degree (C a * X ^ 2 + C b * X + C c) ≤ 2 := by
@@ -111,8 +111,8 @@ theorem natDegree_quadratic (ha : a ≠ 0) : natDegree (C a * X ^ 2 + C b * X + 
 
 @[simp]
 theorem leadingCoeff_quadratic (ha : a ≠ 0) : leadingCoeff (C a * X ^ 2 + C b * X + C c) = a := by
-  rw [add_assoc, add_comm, leadingCoeff_add_of_degree_lt <| degree_linear_lt_degree_C_mul_X_sq ha,
-    leadingCoeff_C_mul_X_pow]
+  rw [add_assoc, add_comm, leadingCoeff_add_eq_right_of_degree_lt <|
+    degree_linear_lt_degree_C_mul_X_sq ha, leadingCoeff_C_mul_X_pow]
 
 theorem degree_cubic_le : degree (C a * X ^ 3 + C b * X ^ 2 + C c * X + C d) ≤ 3 := by
   simpa only [add_assoc] using!
@@ -143,7 +143,7 @@ theorem natDegree_cubic (ha : a ≠ 0) : natDegree (C a * X ^ 3 + C b * X ^ 2 + 
 theorem leadingCoeff_cubic (ha : a ≠ 0) :
     leadingCoeff (C a * X ^ 3 + C b * X ^ 2 + C c * X + C d) = a := by
   rw [add_assoc, add_assoc, ← add_assoc (C b * X ^ 2), add_comm,
-    leadingCoeff_add_of_degree_lt <| degree_quadratic_lt_degree_C_mul_X_cb ha,
+    leadingCoeff_add_eq_right_of_degree_lt <| degree_quadratic_lt_degree_C_mul_X_cb ha,
     leadingCoeff_C_mul_X_pow]
 
 end Semiring
