@@ -35,7 +35,7 @@ the first argument of `(X, Y) ↦ ModuleCat.of R (unop X ⟶ Y)`
 (which is the second argument of `linearYoneda`).
 -/
 @[deprecated "Use `Abelian.Ext`" (since := "2026-10-25")]
-def Ext (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat R :=
+def Ext (n : ℕ) : Cᵒᵖ ⥤ C ⥤ ModuleCat.{v_1} R :=
   Functor.flip
     { obj := fun Y => (((linearYoneda R C).obj Y).rightOp.leftDerived n).leftOp
       map := fun f => ((((linearYoneda R C).map f).rightOp).leftDerived n).leftOp }
