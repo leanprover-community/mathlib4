@@ -123,7 +123,7 @@ Note: This linter can be disabled with `set_option linter.style.inSection false`
 -/
 #guard_msgs in
 set_option autoImplicit false in
-set_option pp.universes false in
+set_option autoImplicit false in
 section
 end
 
