@@ -427,7 +427,7 @@ theorem diam_empty : diam (∅ : Set α) = 0 :=
 theorem diam_singleton : diam ({x} : Set α) = 0 :=
   diam_subsingleton subsingleton_singleton
 
-@[to_additive (attr := simp), grind =]
+@[to_additive (attr := simp, grind =)]
 theorem diam_one [One α] : diam (1 : Set α) = 0 :=
   diam_singleton
 
