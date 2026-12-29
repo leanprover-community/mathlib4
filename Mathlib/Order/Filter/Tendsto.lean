@@ -272,7 +272,7 @@ theorem tendsto_inf_principal_and_inf_principal_compl_iff {f : α → β} (s : S
 /-- In order to prove that a function converges along a filter,
 it suffices to show that it converges both along the filter restricted to a set `s`
 and along the filter restricted to its complement. -/
-theorem Tendsto.of_inf_principal_and_inf_principal_compl {f : α → β} (s : Set α)
+theorem Tendsto.of_inf_principal_of_inf_principal_compl {f : α → β} (s : Set α)
     {la : Filter α} {lb : Filter β} (hs : Tendsto f (la ⊓ 𝓟 s) lb)
     (hsc : Tendsto f (la ⊓ 𝓟 sᶜ) lb) :
     Tendsto f la lb :=
