@@ -40,16 +40,14 @@ theorem Monotone.le_of_path (hf : Monotone f) {a b : V} (p : Path a b) : f a ≤
   | nil => rfl
   | cons _ e ih => exact le_trans ih (hf e)
 
-theorem StrictMono.lt_of_path (hf : StrictMono f) {a b : V} (p : Path a b) (hp : 0 < p.length) :
-    f a < f b := by
-  cases p with
-  | nil => cases hp
-  | cons q e => exact lt_of_le_of_lt (hf.monotone.le_of_path q) (hf e)
+theorem StrictMono.lt_of_path (hf : StrictMono f) {a b : V} :
+    ∀ {p : Path a b}, 0 < p.length → f a < f b
+  | .cons q e, _ => lt_of_le_of_lt (hf.monotone.le_of_path q) (hf e)
 
 theorem StrictMono.path_eq_nil (hf : StrictMono f) {a : V} (p : Path a a) : p = .nil := by
   cases p with
   | nil => rfl
-  | cons q e => exact absurd (hf.lt_of_path (q.cons e) (Nat.succ_pos _)) (lt_irrefl _)
+  | cons q e => exact absurd (hf.lt_of_path (p := q.cons e) (Nat.succ_pos _)) (lt_irrefl _)
 
 theorem Monotone.le_of_reachable (hf : Monotone f) {a b : V} (hab : Reachable a b) : f a ≤ f b :=
   hab.elim hf.le_of_path
