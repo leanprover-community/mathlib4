@@ -73,7 +73,7 @@ lemma size_positive : Fin n → 0 < n := Fin.pos
 lemma size_positive' [Nonempty (Fin n)] : 0 < n :=
   ‹Nonempty (Fin n)›.elim Fin.pos
 
-@[deprecated (since := "2026-12-25")] alias prop := isLt
+@[deprecated (since := "2026-12-25")] protected alias prop := isLt
 
 lemma lt_last_iff_ne_last {a : Fin (n + 1)} : a < last n ↔ a ≠ last n := by
   simp [Fin.lt_iff_le_and_ne, le_last]
