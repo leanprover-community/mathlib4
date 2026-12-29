@@ -112,14 +112,20 @@ end
 
 class PreservesWeakEquivalencesBetweenCofibrant [HasInitial C] (F : C ⥤ D) : Prop where
   weakEquivalence_map {X Y : C} (f : X ⟶ Y) [IsCofibrant X] [IsCofibrant Y] [WeakEquivalence f] :
-    WeakEquivalence (F.map f) := by infer_instance
+    WeakEquivalence (F.map f) := by intros; infer_instance
 
 class PreservesWeakEquivalencesBetweenFibrant [HasTerminal C] (F : C ⥤ D) : Prop where
   weakEquivalence_map (F) {X Y : C} (f : X ⟶ Y) [IsFibrant X] [IsFibrant Y] [WeakEquivalence f] :
-    WeakEquivalence (F.map f) := by infer_instance
+    WeakEquivalence (F.map f) := by intros; infer_instance
 
 attribute [instance] PreservesWeakEquivalencesBetweenCofibrant.weakEquivalence_map
   PreservesWeakEquivalencesBetweenFibrant.weakEquivalence_map
+
+instance [HasInitial C] (F : C ⥤ D) [F.PreservesWeakEquivalences] :
+    F.PreservesWeakEquivalencesBetweenCofibrant where
+
+instance [HasTerminal C] (F : C ⥤ D) [F.PreservesWeakEquivalences] :
+    F.PreservesWeakEquivalencesBetweenFibrant where
 
 end
 
