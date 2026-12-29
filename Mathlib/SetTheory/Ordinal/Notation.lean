@@ -84,15 +84,12 @@ theorem repr_zero : repr 0 = 0 := rfl
 
 attribute [local simp] repr.eq_2
 
-set_option backward.privateInPublic true in
 /-- Print `ω^s*n`, omitting `s` if `e = 0` or `e = 1`, and omitting `n` if `n = 1` -/
 @[deprecated "deprecated without replacement" (since := "2026-12-19")]
-private def toStringAux (e : ONote) (n : ℕ) (s : String) : String :=
+def toStringAux (e : ONote) (n : ℕ) (s : String) : String :=
   if e = 0 then toString n
   else (if e = 1 then "ω" else "ω^(" ++ s ++ ")") ++ if n = 1 then "" else "*" ++ toString n
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- Print an ordinal notation -/
 @[deprecated "deprecated without replacement" (since := "2026-12-19")]
 def toString : ONote → String
