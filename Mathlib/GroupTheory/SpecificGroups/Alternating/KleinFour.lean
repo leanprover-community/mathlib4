@@ -9,9 +9,6 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 public import Mathlib.GroupTheory.Sylow
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # The Klein Four subgroup of an alternating group on 4 letters
 
 Let `α` be a finite type such that `Nat.card α = 4`.
@@ -224,7 +221,7 @@ theorem kleinFour_eq_commutator (hα4 : Nat.card α = 4) :
       suffices (⊤ : Subgroup (alternatingGroup α)) =
         Subgroup.map fc.toMonoidHom (⊤ : Subgroup (alternatingGroup α)) by
         rw [this, ← Subgroup.map_commutator]
-        refine Subgroup.mem_map_of_mem _ hk
+        exact Subgroup.mem_map_of_mem _ hk
       simp
   have hk2 := comm_le hk
   rw [← SetLike.mem_coe, coe_kleinFour_of_card_eq_four hα4,

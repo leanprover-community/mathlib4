@@ -8,10 +8,6 @@ module
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 
-set_option doc.verso true
-set_option doc.verso.module false
-set_option doc.verso.suggestions false
-
 /-! # Weak topologies on modules
 
 Given a bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`, the weak topology on `E` is the coarsest topology
@@ -34,7 +30,7 @@ bilinear form. To consider the weak topology on `E'` induced by `B'`, in practic
 type synonym `E` with an instance `TopologicalSpace E := .induced (B' · ·) Pi.topologicalSpace`.
 It would then be tempting to create theorems such as:
 
-```lean
+```code lean
 example (y : F) : Continuous (fun x : E ↦ B' x y) := sorry
 ```
 
@@ -48,9 +44,9 @@ confidence that the statements are type correct.
 
 ## Main definitions
 
-+ `LinearMap.IsWeak`: a typeclass expressing that the topology on `E` is the weak topology induced
+* `LinearMap.IsWeak`: a typeclass expressing that the topology on `E` is the weak topology induced
   by the bilinear form `B : E →ₗ[𝕜] F →ₗ[𝕜] 𝕜`.
-+ `LinearMap.IsWeak.eval`: the evaluation map `F →ₗ[𝕜] StrongDual 𝕜 E` sending `y : F` to the
+* `LinearMap.IsWeak.eval`: the evaluation map `F →ₗ[𝕜] StrongDual 𝕜 E` sending `y : F` to the
   continuous linear functional `(B · y)`.
 
 ## Main results
@@ -96,14 +92,14 @@ theorem coeFn_continuous : Continuous (B · ·) :=
 lemma continuous_eval (y : F) : Continuous (B · y) :=
   continuous_pi_iff.mp (coeFn_continuous B) _
 
-/-- A map `f : α → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
+/-- A map `f : X → E` is continuous if all the maps `fun a ↦ B (f a) y` are continuous
 for each `y : F`. -/
-lemma continuous_of_continuous_eval {α : Type*} [TopologicalSpace α]
-    {f : α → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
+lemma continuous_of_continuous_eval {X : Type*} [TopologicalSpace X]
+    {f : X → E} (hf : ∀ y, Continuous (fun x ↦ B (f x) y)) :
     Continuous f :=
   hB.eq_induced ▸ continuous_induced_rng.mpr (continuous_pi_iff.mpr hf)
 
-lemma continuous_iff {α : Type*} [TopologicalSpace α] {f : α → E} :
+lemma continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E} :
     Continuous f ↔ ∀ y, Continuous (fun x ↦ B (f x) y) :=
   ⟨fun _ ↦ by fun_prop, hB.continuous_of_continuous_eval⟩
 

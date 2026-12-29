@@ -361,8 +361,8 @@ variable {a b : ℝ} {ha : 0 ≤ a} {hb : 0 ≤ b}
 @[gcongr, simp] theorem mk_lt_mk : NNReal.mk a ha < NNReal.mk b hb ↔ a < b := Iff.rfl
 
 @[simp] theorem mk_eq_zero : NNReal.mk a ha = 0 ↔ a = 0 := coe_inj.symm
-/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful`. -/
-/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful`. -/
+/-! No `NNReal.mk_nonpos`, `nonpos_iff_eq_zero` is more useful. -/
+/-! No `NNReal.mk_neg`, `not_lt_zero` is more useful. -/
 
 @[simp] theorem zero_eq_mk : 0 = NNReal.mk a ha ↔ 0 = a := coe_inj.symm
 /-! No `NNReal.mk_nonneg`, that's just a special case of `zero_le`. -/
@@ -541,7 +541,8 @@ theorem lt_iff_exists_rat_btwn (a b : ℝ≥0) :
         simp [Real.coe_toNNReal _ this, NNReal.coe_lt_coe.symm, haq, hqb]⟩)
     fun ⟨_, _, haq, hqb⟩ => lt_trans haq hqb
 
-theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
+@[deprecated _root_.bot_eq_zero +typeChanged (since := "2026-11-20")]
+protected theorem bot_eq_zero : (⊥ : ℝ≥0) = 0 := rfl
 
 theorem mul_sup (a b c : ℝ≥0) : a * (b ⊔ c) = a * b ⊔ a * c :=
   mul_max_of_nonneg _ _ zero_le
@@ -670,7 +671,7 @@ lemma one_le_toNNReal {r : ℝ} : 1 ≤ r.toNNReal ↔ 1 ≤ r := by
   simpa using toNNReal_le_toNNReal_iff_of_pos one_pos
 
 @[simp]
-lemma toNNReal_lt_one {r : ℝ} : r.toNNReal < 1 ↔ r < 1 := by simp only [← not_le, one_le_toNNReal]
+lemma toNNReal_lt_one {r : ℝ} : r.toNNReal < 1 ↔ r < 1 := by simp [← not_le]
 
 @[simp]
 lemma natCast_le_toNNReal' {n : ℕ} {r : ℝ} : ↑n ≤ r.toNNReal ↔ n ≤ r ∨ n = 0 := by
@@ -719,7 +720,7 @@ theorem le_toNNReal_iff_coe_le {r : ℝ≥0} {p : ℝ} (hp : 0 ≤ p) : r ≤ Re
 
 theorem le_toNNReal_iff_coe_le' {r : ℝ≥0} {p : ℝ} (hr : 0 < r) : r ≤ Real.toNNReal p ↔ ↑r ≤ p :=
   (le_or_gt 0 p).elim le_toNNReal_iff_coe_le fun hp => by
-    simp only [(hp.trans_le r.coe_nonneg).not_ge, toNNReal_eq_zero.2 hp.le, hr.not_ge]
+    simp [(hp.trans_le r.coe_nonneg).not_ge, toNNReal_eq_zero.2 hp.le, hr.not_ge]
 
 theorem toNNReal_lt_iff_lt_coe {r : ℝ} {p : ℝ≥0} (ha : 0 ≤ r) : Real.toNNReal r < p ↔ r < ↑p := by
   rw [← NNReal.coe_lt_coe, Real.coe_toNNReal r ha]
@@ -780,7 +781,7 @@ end Pow
 section Sub
 
 /-!
-### Lemmas about subtraction
+## Lemmas about subtraction
 
 In this section we provide a few lemmas about subtraction that do not fit well into any other
 typeclass. For lemmas about subtraction and addition see lemmas about `OrderedSub` in the file

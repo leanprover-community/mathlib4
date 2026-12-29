@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 /-!
 # Integral over a circle in `ℂ`
 
-In this file we define `∮ z in C(c, R), f z` to be the integral $\oint_{|z-c|=|R|} f(z)\,dz$ and
+In this file we define `∮ z in C(c, R), f z` to be the integral $`\oint_{|z-c|=|R|} f(z)\,dz` and
 prove some properties of this integral. We give definition and prove most lemmas for a function
 `f : ℂ → E`, where `E` is a complex Banach space. For this reason,
 some lemmas use, e.g., `(z - c)⁻¹ • f z` instead of `f z / (z - c)`.
@@ -26,11 +26,11 @@ some lemmas use, e.g., `(z - c)⁻¹ • f z` instead of `f z / (z - c)`.
 
 * `CircleIntegrable f c R`: a function `f : ℂ → E` is integrable on the circle with center `c` and
   radius `R` if `f ∘ circleMap c R` is integrable on `[0, 2π]`;
-* `circleIntegral f c R`: the integral $\oint_{|z-c|=|R|} f(z)\,dz$, defined as
-  $\int_{0}^{2π}(c + Re^{θ i})' f(c+Re^{θ i})\,dθ$;
+* `circleIntegral f c R`: the integral $`\oint_{|z-c|=|R|} f(z)\,dz`, defined as
+  $`\int_{0}^{2π}(c + Re^{θ i})' f(c+Re^{θ i})\,dθ`;
 
 * `cauchyPowerSeries f c R`: the power series that is equal to
-  $\sum_{n=0}^{\infty} \oint_{|z-c|=R} \left(\frac{w-c}{z - c}\right)^n \frac{1}{z-c}f(z)\,dz$ at
+  $`\sum_{n=0}^{\infty} \oint_{|z-c|=R} \left(\frac{w-c}{z - c}\right)^n \frac{1}{z-c}f(z)\,dz` at
   `w - c`. The coefficients of this power series depend only on `f ∘ circleMap c R`, and the power
   series converges to `f w` if `f` is differentiable on the closed ball `Metric.closedBall c R`
   and `w` belongs to the corresponding open ball.
@@ -56,12 +56,12 @@ some lemmas use, e.g., `(z - c)⁻¹ • f z` instead of `f z / (z - c)`.
 
   The case `n = -1`, `|w -c| > R` is not covered by these lemmas. While it is possible to construct
   an explicit primitive, it is easier to apply Cauchy theorem, so we postpone the proof till we have
-  this theorem (see https://github.com/leanprover-community/mathlib4/pull/10000).
+  this theorem (see {url}`https://github.com/leanprover-community/mathlib4/pull/10000`).
 
 ## Notation
 
-* `∮ z in C(c, R), f z`: notation for the integral $\oint_{|z-c|=|R|} f(z)\,dz$, defined as
-  $\int_{0}^{2π}(c + Re^{θ i})' f(c+Re^{θ i})\,dθ$.
+* `∮ z in C(c, R), f z`: notation for the integral $`\oint_{|z-c|=|R|} f(z)\,dz`, defined as
+  $`\int_{0}^{2π}(c + Re^{θ i})' f(c+Re^{θ i})\,dθ`.
 
 ## Tags
 
@@ -74,100 +74,9 @@ variable {E : Type*} [NormedAddCommGroup E]
 
 noncomputable section
 
-open scoped Real NNReal Interval Pointwise Topology
+open scoped Real NNReal Interval Topology
 
-open Complex MeasureTheory TopologicalSpace Metric Function Set Filter Asymptotics
-
-/-!
-### Facts about `circleMap`
--/
-
-/-- The range of `circleMap c R` is the circle with center `c` and radius `|R|`. -/
-@[simp]
-theorem range_circleMap (c : ℂ) (R : ℝ) : range (circleMap c R) = sphere c |R| :=
-  calc
-    range (circleMap c R) = c +ᵥ R • range fun θ : ℝ => exp (θ * I) := by
-      simp +unfoldPartialApp only [← image_vadd, ← image_smul, ← range_comp,
-        vadd_eq_add, circleMap, comp_def, real_smul]
-    _ = sphere c |R| := by
-      rw [range_exp_mul_I, smul_sphere R 0 zero_le_one]
-      simp
-
-/-- The image of `(0, 2π]` under `circleMap c R` is the circle with center `c` and radius `|R|`. -/
-@[simp]
-theorem image_circleMap_Ioc (c : ℂ) (R : ℝ) : circleMap c R '' Ioc 0 (2 * π) = sphere c |R| := by
-  rw [← range_circleMap, ← (periodic_circleMap c R).image_Ioc Real.two_pi_pos 0, zero_add]
-
-theorem hasDerivAt_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) :
-    HasDerivAt (circleMap c R) (circleMap 0 R θ * I) θ := by
-  simpa only [mul_assoc, one_mul, ofRealCLM_apply, circleMap, ofReal_one, zero_add]
-    using! (((ofRealCLM.hasDerivAt (x := θ)).mul_const I).cexp.const_mul (R : ℂ)).const_add c
-
-@[fun_prop]
-theorem differentiable_circleMap (c : ℂ) (R : ℝ) : Differentiable ℝ (circleMap c R) := fun θ =>
-  (hasDerivAt_circleMap c R θ).differentiableAt
-
-/-- The circleMap is real analytic. -/
-@[fun_prop]
-theorem analyticOnNhd_circleMap (c : ℂ) (R : ℝ) {u : Set ℝ} :
-    AnalyticOnNhd ℝ (circleMap c R) u := by
-  intro z hz
-  apply analyticAt_const.add
-  apply analyticAt_const.mul
-  rw [← Function.comp_def]
-  apply analyticAt_cexp.restrictScalars.comp ((ofRealCLM.analyticAt z).mul (by fun_prop))
-
-/-- The circleMap is continuously differentiable. -/
-@[fun_prop]
-theorem contDiff_circleMap (c : ℂ) (R : ℝ) {n : WithTop ℕ∞} :
-    ContDiff ℝ n (circleMap c R) :=
-  (analyticOnNhd_circleMap c R).contDiff
-
-@[continuity, fun_prop]
-theorem continuous_circleMap (c : ℂ) (R : ℝ) : Continuous (circleMap c R) :=
-  (differentiable_circleMap c R).continuous
-
-@[fun_prop]
-theorem measurable_circleMap (c : ℂ) (R : ℝ) : Measurable (circleMap c R) :=
-  (continuous_circleMap c R).measurable
-
-@[simp]
-theorem deriv_circleMap (c : ℂ) (R : ℝ) (θ : ℝ) : deriv (circleMap c R) θ = circleMap 0 R θ * I :=
-  (hasDerivAt_circleMap _ _ _).deriv
-
-theorem deriv_circleMap_eq_zero_iff {c : ℂ} {R : ℝ} {θ : ℝ} :
-    deriv (circleMap c R) θ = 0 ↔ R = 0 := by simp [I_ne_zero]
-
-theorem deriv_circleMap_ne_zero {c : ℂ} {R : ℝ} {θ : ℝ} (hR : R ≠ 0) :
-    deriv (circleMap c R) θ ≠ 0 :=
-  mt deriv_circleMap_eq_zero_iff.1 hR
-
-theorem lipschitzWith_circleMap (c : ℂ) (R : ℝ) : LipschitzWith (Real.nnabs R) (circleMap c R) :=
-  lipschitzWith_of_nnNorm_deriv_le (differentiable_circleMap _ _) fun θ =>
-    NNReal.coe_le_coe.1 <| by simp
-
-theorem continuous_circleMap_inv {R : ℝ} {z w : ℂ} (hw : w ∈ ball z R) :
-    Continuous fun θ => (circleMap z R θ - w)⁻¹ := by
-  have : ∀ θ, circleMap z R θ - w ≠ 0 := by
-    simp_rw [sub_ne_zero]
-    exact fun θ => circleMap_ne_mem_ball hw θ
-  -- Porting note: was `continuity`
-  exact Continuous.inv₀ (by fun_prop) this
-
-theorem circleMap_preimage_codiscrete {c : ℂ} {R : ℝ} (hR : R ≠ 0) :
-    map (circleMap c R) (codiscrete ℝ) ≤ codiscreteWithin (sphere c |R|) := by
-  intro s hs
-  apply (analyticOnNhd_circleMap c R).preimage_mem_codiscreteWithin
-  · intro x hx
-    by_contra hCon
-    obtain ⟨a, ha⟩ := eventuallyConst_iff_exists_eventuallyEq.1 hCon
-    have := ha.deriv.eq_of_nhds
-    simp [hR] at this
-  · rwa [Set.image_univ, range_circleMap]
-
-theorem circleMap_neg_radius {r x : ℝ} {c : ℂ} :
-    circleMap c (-r) x = circleMap c r (x + π) := by
-  simp [circleMap, add_mul, Complex.exp_add]
+open Complex MeasureTheory Metric Function Set Filter Asymptotics
 
 /-!
 ### Integrability of a function on a circle
@@ -341,6 +250,17 @@ theorem circleIntegrable_congr {c : ℂ} {R : ℝ} {f₁ f₂ : ℂ → E}
   intervalIntegrable_congr fun x _ ↦ hf (circleMap_mem_sphere' c R x)
 
 /--
+Circle integrability can be checked after shifting the angle: a function `f` is circle integrable if
+and only if `θ ↦ f (circleMap c R (θ + η))` is interval integrable over one period, for any angle
+`η`. See `Real.circleAverage_eq_integral_add` for the analogous statement about circle averages.
+-/
+theorem circleIntegrable_iff_intervalIntegrable_add {f : ℂ → E} {c : ℂ} {R : ℝ} (η : ℝ) :
+    CircleIntegrable f c R ↔
+      IntervalIntegrable (fun θ ↦ f (circleMap c R (θ + η))) volume 0 (2 * π) := by
+  rw [IntervalIntegrable.comp_add_right_iff (f := fun θ ↦ f (circleMap c R θ)), zero_add, add_comm]
+  simpa using! ((periodic_circleMap c R).comp f).intervalIntegrable_iff (t₁ := 0) (t₂ := η)
+
+/--
 Circle integrability is invariant when taking negative radius.
 -/
 @[simp] theorem circleIntegrable_neg_radius {c : ℂ} {R : ℝ} {f : ℂ → E} :
@@ -360,7 +280,8 @@ theorem CircleIntegrable.congr_codiscreteWithin {c : ℂ} {R : ℝ} {f₁ f₂ :
   apply (intervalIntegrable_congr_codiscreteWithin _).1 hf₁
   rw [eventuallyEq_iff_exists_mem]
   exact ⟨(circleMap c R)⁻¹' {z | f₁ z = f₂ z},
-    codiscreteWithin_mono (by simp only [Set.subset_univ]) (circleMap_preimage_codiscrete hR hf),
+    codiscreteWithin_mono (by simp only [Set.subset_univ])
+      (tendsto_circleMap_codiscrete_codiscreteWithin hR hf),
     by tauto⟩
 
 /-- Circle integrability is invariant when functions change along discrete sets. -/
@@ -403,7 +324,7 @@ theorem circleIntegrable_sub_zpow_iff {c w : ℂ} {R : ℝ} {n : ℤ} :
     simp only [circleIntegrable_iff R, deriv_circleMap]
     rw [← image_circleMap_Ioc] at hw; rcases hw with ⟨θ, hθ, rfl⟩
     replace hθ : θ ∈ [[0, 2 * π]] := Icc_subset_uIcc (Ioc_subset_Icc_self hθ)
-    refine not_intervalIntegrable_of_sub_inv_isBigO_punctured ?_ Real.two_pi_pos.ne hθ
+    refine not_intervalIntegrable_of_sub_inv_isBigO_nhdsNE ?_ Real.two_pi_pos.ne hθ
     set f : ℝ → ℂ := fun θ' => circleMap c R θ' - circleMap c R θ
     have : ∀ᶠ θ' in 𝓝[≠] θ, f θ' ∈ ball (0 : ℂ) 1 \ {0} := by
       suffices ∀ᶠ z in 𝓝[≠] circleMap c R θ, z - circleMap c R θ ∈ ball (0 : ℂ) 1 \ {0} from
@@ -444,11 +365,11 @@ theorem CircleIntegrable.sub_zpow_smul {f : ℂ → E} {c w : ℂ} {R : ℝ} (n 
   hf.fun_continuousOn_smul <| (continuousOn_id.sub continuousOn_const).zpow₀ n
     fun _ hz ↦ Or.inl (sub_ne_zero.2 (ne_of_mem_of_not_mem hz hw))
 
-/-- Definition for $\oint_{|z-c|=R} f(z)\,dz$ -/
+/-- Definition for $`\oint_{|z-c|=R} f(z)\,dz` -/
 def circleIntegral (f : ℂ → E) (c : ℂ) (R : ℝ) : E :=
   ∫ θ : ℝ in 0..2 * π, deriv (circleMap c R) θ • f (circleMap c R θ)
 
-/-- `∮ z in C(c, R), f z` is the circle integral $\oint_{|z-c|=R} f(z)\,dz$. -/
+/-- `∮ z in C(c, R), f z` is the circle integral $`\oint_{|z-c|=R} f(z)\,dz`. -/
 notation3 "∮ "(...)" in ""C("c", "R")"", "r:60:(scoped f => circleIntegral f c R) => r
 
 theorem circleIntegral_def_Icc (f : ℂ → E) (c : ℂ) (R : ℝ) :
@@ -496,7 +417,7 @@ theorem circleIntegral_congr_codiscreteWithin {c : ℂ} {R : ℝ} {f₁ f₂ : �
   apply ae_restrict_le_codiscreteWithin measurableSet_uIoc
   simp only [deriv_circleMap, smul_eq_mul, mul_eq_mul_left_iff, mul_eq_zero,
     circleMap_eq_center_iff, hR, Complex.I_ne_zero, or_self, or_false]
-  exact codiscreteWithin_mono (by tauto) (circleMap_preimage_codiscrete hR hf)
+  exact codiscreteWithin_mono (by tauto) (tendsto_circleMap_codiscrete_codiscreteWithin hR hf)
 
 theorem integral_sub_inv_smul_sub_smul (f : ℂ → E) (c w : ℂ) (R : ℝ) :
     (∮ z in C(c, R), (z - w)⁻¹ • (z - w) • f z) = ∮ z in C(c, R), f z := by
@@ -559,7 +480,7 @@ theorem norm_integral_lt_of_norm_le_const_of_lt {f : ℂ → E} {c : ℂ} {R C :
     (hc : ContinuousOn f (sphere c R)) (hf : ∀ z ∈ sphere c R, ‖f z‖ ≤ C)
     (hlt : ∃ z ∈ sphere c R, ‖f z‖ < C) : ‖∮ z in C(c, R), f z‖ < 2 * π * R * C := by
   rw [← _root_.abs_of_pos hR, ← image_circleMap_Ioc] at hlt
-  rcases hlt with ⟨_, ⟨θ₀, hmem, rfl⟩, hlt⟩
+  rcases hlt with ⟨-, ⟨θ₀, hmem, rfl⟩, hlt⟩
   calc
     ‖∮ z in C(c, R), f z‖ ≤ ∫ θ in 0..2 * π, ‖deriv (circleMap c R) θ • f (circleMap c R θ)‖ :=
       intervalIntegral.norm_integral_le_integral_norm Real.two_pi_pos.le
@@ -597,22 +518,37 @@ theorem integral_sub_center_inv (c : ℂ) {R : ℝ} (hR : R ≠ 0) :
 
 /-- If `f' : ℂ → E` is a derivative of a complex differentiable function on the circle
 `Metric.sphere c |R|`, then `∮ z in C(c, R), f' z = 0`. -/
-theorem integral_eq_zero_of_hasDerivWithinAt' [CompleteSpace E] {f f' : ℂ → E} {c : ℂ} {R : ℝ}
+theorem integral_eq_zero_of_hasDerivWithinAt' {f f' : ℂ → E} {c : ℂ} {R : ℝ}
     (h : ∀ z ∈ sphere c |R|, HasDerivWithinAt f (f' z) (sphere c |R|) z) :
     (∮ z in C(c, R), f' z) = 0 := by
-  by_cases hi : CircleIntegrable f' c R
-  · rw [← sub_eq_zero.2 ((periodic_circleMap c R).comp f).eq]
-    refine intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => ?_) hi.out
-    exact (h _ (circleMap_mem_sphere' _ _ _)).scomp_hasDerivAt θ
-      (differentiable_circleMap _ _ _).hasDerivAt (circleMap_mem_sphere' _ _)
-  · exact integral_undef hi
+  by_cases hE : CompleteSpace E
+  · by_cases hi : CircleIntegrable f' c R
+    · rw [← sub_eq_zero.2 ((periodic_circleMap c R).comp f).eq]
+      refine intervalIntegral.integral_eq_sub_of_hasDerivAt (fun θ _ => ?_) hi.out
+      exact (h _ (circleMap_mem_sphere' _ _ _)).scomp_hasDerivAt θ
+        (differentiable_circleMap _ _ _).hasDerivAt (circleMap_mem_sphere' _ _)
+    · exact integral_undef hi
+  · simp [circleIntegral, intervalIntegral, integral_of_not_completeSpace hE]
 
 /-- If `f' : ℂ → E` is a derivative of a complex differentiable function on the circle
 `Metric.sphere c R`, then `∮ z in C(c, R), f' z = 0`. -/
-theorem integral_eq_zero_of_hasDerivWithinAt [CompleteSpace E]
-    {f f' : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
+theorem integral_eq_zero_of_hasDerivWithinAt {f f' : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (h : ∀ z ∈ sphere c R, HasDerivWithinAt f (f' z) (sphere c R) z) : (∮ z in C(c, R), f' z) = 0 :=
   integral_eq_zero_of_hasDerivWithinAt' <| (abs_of_nonneg hR).symm ▸ h
+
+/-- If a function is complex differentiable at every point of the circle,
+then the circle integral of its derivative is zero. -/
+theorem integral_deriv_of_differentiableAt' {f : ℂ → E} {c : ℂ} {R : ℝ}
+    (h : ∀ z ∈ sphere c |R|, DifferentiableAt ℂ f z) :
+    ∮ z in C(c, R), deriv f z = 0 :=
+  integral_eq_zero_of_hasDerivWithinAt' fun z hz ↦ (h z hz).hasDerivAt.hasDerivWithinAt
+
+/-- If a function is complex differentiable at every point of the circle,
+then the circle integral of its derivative is zero. -/
+theorem integral_deriv_of_differentiableAt {f : ℂ → E} {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
+    (h : ∀ z ∈ sphere c R, DifferentiableAt ℂ f z) :
+    ∮ z in C(c, R), deriv f z = 0 :=
+  integral_eq_zero_of_hasDerivWithinAt hR fun z hz ↦ (h z hz).hasDerivAt.hasDerivWithinAt
 
 /-- If `n < 0` and `|w - c| = |R|`, then `(z - w) ^ n` is not circle integrable on the circle with
 center `c` and radius `|R|`, so the integral `∮ z in C(c, R), (z - w) ^ n` is equal to zero. -/
@@ -646,8 +582,8 @@ theorem integral_sub_zpow_of_ne {n : ℤ} (hn : n ≠ -1) (c w : ℂ) (R : ℝ) 
 end circleIntegral
 
 /-- The power series that is equal to
-$\frac{1}{2πi}\sum_{n=0}^{\infty}
-  \oint_{|z-c|=R} \left(\frac{w-c}{z - c}\right)^n \frac{1}{z-c}f(z)\,dz$ at
+$`\frac{1}{2πi}\sum_{n=0}^{\infty}
+  \oint_{|z-c|=R} \left(\frac{w-c}{z - c}\right)^n \frac{1}{z-c}f(z)\,dz` at
 `w - c`. The coefficients of this power series depend only on `f ∘ circleMap c R`, and the power
 series converges to `f w` if `f` is differentiable on the closed ball `Metric.closedBall c R` and
 `w` belongs to the corresponding open ball. For any circle integrable function `f`, this power
@@ -711,7 +647,7 @@ theorem hasSum_two_pi_I_cauchyPowerSeries_integral {f : ℂ → E} {c : ℂ} {R 
   refine intervalIntegral.hasSum_integral_of_dominated_convergence
       (fun n θ => ‖f (circleMap c R θ)‖ * (‖w‖ / R) ^ n) (fun n => ?_) (fun n => ?_) ?_ ?_ ?_
   · simp only [deriv_circleMap]
-    apply_rules [AEStronglyMeasurable.smul, hf.def'.1] <;> apply Measurable.aestronglyMeasurable
+    apply_rules [AEStronglyMeasurable.smul, hf.def.1] <;> apply Measurable.aestronglyMeasurable
     · fun_prop
     · fun_prop
     · fun_prop
@@ -757,7 +693,7 @@ theorem hasFPowerSeriesOn_cauchy_integral {f : ℂ → E} {c : ℂ} {R : ℝ≥0
 
 namespace circleIntegral
 
-/-- Integral $\oint_{|z-c|=R} \frac{dz}{z-w} = 2πi$ whenever $|w-c| < R$. -/
+/-- Integral $`\oint_{|z-c|=R} \frac{dz}{z-w} = 2πi` whenever `|w-c| < R`. -/
 theorem integral_sub_inv_of_mem_ball {c w : ℂ} {R : ℝ} (hw : w ∈ ball c R) :
     (∮ z in C(c, R), (z - w)⁻¹) = 2 * π * I := by
   have hR : 0 < R := dist_nonneg.trans_lt hw

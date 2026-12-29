@@ -9,9 +9,6 @@ public import Mathlib.Analysis.Normed.Unbundled.AlgebraNorm
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Equivalent power-multiplicative norms
 

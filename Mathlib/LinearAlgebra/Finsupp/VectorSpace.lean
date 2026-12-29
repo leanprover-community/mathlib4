@@ -12,9 +12,6 @@ public import Mathlib.LinearAlgebra.Finsupp.Span
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.LinearAlgebra.Projection
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Linear structures on function with finite support `ι →₀ M`
 
@@ -171,7 +168,7 @@ lemma lcomapDomain_eq_linearProjOfIsCompl {α β : Type*}
       simp only [coe_basisSingleOne, lcomapDomain_apply, comapDomain_apply, single_apply,
         zero_apply, ite_eq_right_iff]
       intro hij
-      exact (Set.disjoint_range_iff.mp h.disjoint j i hij.symm).elim
+      exact (Set.disjoint_range_iff.mp h.disjoint j i hij).elim
     · exact Submodule.subset_span ⟨i, rfl⟩
 
 end Ring

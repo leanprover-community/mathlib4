@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.Analysis.Normed.Group.BallSphere
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Algebraic structures on unit balls and spheres
 
@@ -101,6 +98,10 @@ def Subsemigroup.unitClosedBall (𝕜 : Type*) [NonUnitalSeminormedRing 𝕜] : 
     rw [mem_closedBall_zero_iff] at *
     exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) hx).trans hy)
 
+@[simp] lemma Subsemigroup.mem_unitClosedBall [NonUnitalSeminormedRing 𝕜] {x : 𝕜} :
+    x ∈ Subsemigroup.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
+  simp [Subsemigroup.unitClosedBall]
+
 instance Metric.unitClosedBall.instSemigroup [NonUnitalSeminormedRing 𝕜] :
     Semigroup (closedBall (0 : 𝕜) 1) :=
   inferInstanceAs <| Semigroup (Subsemigroup.unitClosedBall 𝕜)
@@ -138,13 +139,11 @@ instance Metric.unitClosedBall.instSemigroupWithZero [NonUnitalSeminormedRing �
   mul_zero _ := Subtype.ext <| mul_zero _
 
 /-- Closed unit ball in a seminormed ring as a bundled `Submonoid`. -/
-def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 :=
-  { Subsemigroup.unitClosedBall 𝕜 with
-    carrier := closedBall 0 1
-    one_mem' := mem_closedBall_zero_iff.2 norm_one.le }
+def Submonoid.unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] : Submonoid 𝕜 where
+  __ := Subsemigroup.unitClosedBall 𝕜
+  one_mem' := by simp
 
-set_option backward.isDefEq.respectTransparency.types false in
-@[simp] lemma Submonoid.mem_unitClosedBall (𝕜 : Type*) [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
+@[simp] lemma Submonoid.mem_unitClosedBall [SeminormedRing 𝕜] [NormOneClass 𝕜] {x : 𝕜} :
     x ∈ Submonoid.unitClosedBall 𝕜 ↔ ‖x‖ ≤ 1 := by
   simp [Submonoid.unitClosedBall]
 
@@ -258,6 +257,14 @@ theorem unitSphereToUnits_injective [NormedDivisionRing 𝕜] :
     Function.Injective (unitSphereToUnits 𝕜) := fun x y h =>
   Subtype.ext <| by convert! congr($(h).val)
 
+@[continuity, fun_prop]
+theorem continuous_unitSphereToUnits [NormedDivisionRing 𝕜] : Continuous (unitSphereToUnits 𝕜) :=
+  Units.isEmbedding_val₀.continuous_iff.mpr continuous_subtypeVal
+
+theorem isClosedEmbedding_unitSphereToUnits [NormedDivisionRing 𝕜] :
+    Topology.IsClosedEmbedding (unitSphereToUnits 𝕜) :=
+  .of_comp Units.isEmbedding_val₀ isClosed_sphere.isClosedEmbedding_subtypeVal
+
 instance Metric.unitSphere.instGroup [NormedDivisionRing 𝕜] : Group (sphere (0 : 𝕜) 1) :=
   fast_instance% unitSphereToUnits_injective.group (unitSphereToUnits 𝕜) (Units.ext rfl)
     (fun _x _y => Units.ext rfl)
@@ -278,3 +285,29 @@ instance Metric.sphere.instIsTopologicalGroup [NormedDivisionRing 𝕜] :
   continuous_inv := (continuous_subtypeVal.inv₀ ne_zero_of_mem_unit_sphere).subtype_mk _
 
 instance Metric.sphere.instCommGroup [NormedField 𝕜] : CommGroup (sphere (0 : 𝕜) 1) where
+
+@[simp high]
+theorem mem_range_unitSphereToUnits [NormedDivisionRing 𝕜] {z : 𝕜ˣ} :
+    z ∈ (unitSphereToUnits 𝕜).range ↔ ‖(z : 𝕜)‖ = 1 := by
+  refine ⟨?_, fun h ↦ ⟨⟨z, mem_sphere_zero_iff_norm.mpr h⟩, Units.ext rfl⟩⟩
+  rintro ⟨x, rfl⟩
+  exact mem_sphere_zero_iff_norm.mp x.property
+
+theorem Subgroup.norm_eq_one_of_isCompact_of_mem [NormedDivisionRing 𝕜] {H : Subgroup 𝕜ˣ}
+    (hH : IsCompact (H : Set 𝕜ˣ)) {z : 𝕜ˣ} (hz : z ∈ H) : ‖(z : 𝕜)‖ = 1 := by
+  obtain ⟨C, hC⟩ := hH.exists_bound_of_continuousOn Units.continuous_val.continuousOn
+  have h_le {w : 𝕜ˣ} (hw : w ∈ H) : ‖(w : 𝕜)‖ ≤ 1 := by
+    by_contra! h
+    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C h
+    exact (hC _ (pow_mem hw n)).not_gt (by simp [hn])
+  refine (h_le hz).antisymm ?_
+  simpa [norm_inv, inv_le_one₀ (Units.norm_pos z)] using h_le (inv_mem hz)
+
+theorem le_range_unitSphereToUnits_of_isCompact [NormedDivisionRing 𝕜] {H : Subgroup 𝕜ˣ}
+    (hH : IsCompact (H : Set 𝕜ˣ)) : H ≤ (unitSphereToUnits 𝕜).range :=
+  fun _ hz ↦ mem_range_unitSphereToUnits.mpr (H.norm_eq_one_of_isCompact_of_mem hH hz)
+
+variable (𝕜) in
+theorem isGreatest_range_unitSphereToUnits [NormedDivisionRing 𝕜] [ProperSpace 𝕜] :
+    IsGreatest {H : Subgroup 𝕜ˣ | IsCompact (H : Set 𝕜ˣ)} (unitSphereToUnits 𝕜).range :=
+  ⟨isCompact_range continuous_unitSphereToUnits, fun _ ↦ le_range_unitSphereToUnits_of_isCompact⟩

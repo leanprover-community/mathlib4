@@ -17,9 +17,6 @@ public import Mathlib.Order.Lattice.Nat
 
 import Mathlib.Order.ConditionallyCompleteLattice.Group
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic results on nonnegative real numbers
 
@@ -95,6 +92,7 @@ lemma toReal_finsuppProd (f : ι →₀ M) (g : ι → M → ℝ≥0) :
 
 @[simp, norm_cast]
 lemma coe_expect (s : Finset ι) (f : ι → ℝ≥0) : 𝔼 i ∈ s, f i = 𝔼 i ∈ s, (f i : ℝ) :=
+  have := LinearMapClass.nnRat_of_ringHomClass (F := ℝ≥0 →+* ℝ)
   map_expect toRealHom ..
 
 theorem _root_.Real.toNNReal_sum_of_nonneg (hf : ∀ i ∈ s, 0 ≤ f i) :
@@ -125,7 +123,7 @@ theorem finset_sup_mul {α} (s : Finset α) (f : α → ℝ≥0) (r : ℝ≥0) :
   Finset.apply_sup_eq_sup_comp (· * r) (fun x y => NNReal.sup_mul x y r) (zero_mul r)
 
 theorem finset_sup_div {α} {f : α → ℝ≥0} {s : Finset α} (r : ℝ≥0) :
-    s.sup f / r = s.sup fun a => f a / r := by simp only [div_eq_inv_mul, mul_finset_sup]
+    s.sup f / r = s.sup fun a => f a / r := by simp [div_eq_inv_mul, mul_finset_sup]
 
 section Set
 
@@ -184,7 +182,7 @@ theorem iSup_mul (f : ι → ℝ≥0) (a : ℝ≥0) : (⨆ i, f i) * a = ⨆ i, 
   simp_rw [mul_comm]
 
 theorem iSup_div (f : ι → ℝ≥0) (a : ℝ≥0) : (⨆ i, f i) / a = ⨆ i, f i / a := by
-  simp only [div_eq_mul_inv, iSup_mul]
+  simp [div_eq_mul_inv, iSup_mul]
 
 theorem mul_iSup_le {a : ℝ≥0} {g : ℝ≥0} {h : ι → ℝ≥0} (H : ∀ j, g * h j ≤ a) : g * iSup h ≤ a := by
   rw [mul_iSup]

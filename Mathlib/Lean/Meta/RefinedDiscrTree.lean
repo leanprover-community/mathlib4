@@ -8,9 +8,6 @@ module
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Initialize
 public import Mathlib.Lean.Meta.RefinedDiscrTree.Lookup
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Refined discrimination trees
 
@@ -57,7 +54,7 @@ and includes many more features.
   so that it also comes up if you look up `Continuous Real.exp`.
 
 * How to deal with number literals is waiting for this issue to be resolved:
-  https://github.com/leanprover/lean4/issues/2867
+  {url}`https://github.com/leanprover/lean4/issues/2867`
 
 * The key `Key.opaque` only matches with a `Key.star` key.
   Depending on the configuration, β-reduction and ζ-reduction may be disabled, so the resulting

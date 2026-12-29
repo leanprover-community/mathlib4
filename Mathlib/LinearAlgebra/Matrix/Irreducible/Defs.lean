@@ -10,9 +10,6 @@ public import Mathlib.Data.Matrix.Mul
 
 import Mathlib.Combinatorics.Quiver.Path.Vertices
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Irreducibility and primitivity of nonnegative matrices
 
@@ -219,7 +216,6 @@ theorem IsIrreducible.transpose (hA : IsIrreducible A) : IsIrreducible Aᵀ := b
     simp at hp_pos
   | @cons b _ q e =>
     let qT := transposePath (A := A) (q.cons e)
-    let : Quiver n := toQuiver Aᵀ
     use qT
     simp [qT, transposePath, Quiver.Path.length_comp, Quiver.Path.length_toPath]
 

@@ -11,9 +11,6 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 
 import Mathlib.CategoryTheory.Limits.Shapes.Terminal
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Adjunctions in `CommRingCat`
 
@@ -40,7 +37,7 @@ polynomials with variables `x : X`.
 -/
 def free : Type u ⥤ CommRingCat.{u} where
   obj α := of (MvPolynomial α ℤ)
-  map {X Y} f := ofHom (↑(rename f : _ →ₐ[ℤ] _) : MvPolynomial X ℤ →+* MvPolynomial Y ℤ)
+  map {X Y} f := ofHom (rename f).toRingHom
 
 @[simp]
 theorem free_obj_coe {α : Type u} : (free.obj α : Type u) = MvPolynomial α ℤ :=

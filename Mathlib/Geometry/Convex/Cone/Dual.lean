@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Geometry.Convex.Cone.Pointed
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The algebraic dual of a cone
 
@@ -52,7 +49,7 @@ points `y` such that for all points `x ∈ s` we have `0 ≤ p x y`. -/
 def dual (s : Set M) : PointedCone R N where
   carrier := {y | ∀ ⦃x⦄, x ∈ s → 0 ≤ p x y}
   zero_mem' := by simp
-  add_mem' {u v} hu hv x hx := by rw [map_add]; exact add_nonneg (hu hx) (hv hx)
+  add_mem' {u v} hu hv x hx := by rw [map_add]; positivity [hu hx, hv hx]
   smul_mem' c y hy x hx := by
     rw [← Nonneg.coe_smul, map_smul]; exact mul_nonneg c.val_nonneg (hy hx)
 
@@ -69,9 +66,9 @@ alias dual_le_dual := dual_anti
 
 lemma dual_antitone : Antitone (dual p) := fun _ _ h => dual_anti h
 
-/-- The inner dual cone of a singleton is given by the preimage of the positive cone under the
+/-- The dual cone of a singleton is given by the preimage of the nonnegative cone under the
 linear map `p x`. -/
-lemma dual_singleton (x : M) : dual p {x} = (positive R R).comap (p x) := by ext; simp
+lemma dual_singleton (x : M) : dual p {x} = (nonneg R R).comap (p x) := by ext; simp
 
 lemma dual_union (s t : Set M) : dual p (s ∪ t) = dual p s ⊓ dual p t := by aesop
 

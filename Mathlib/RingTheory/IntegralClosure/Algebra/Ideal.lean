@@ -7,9 +7,6 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Integrality over ideals
 
@@ -23,7 +20,7 @@ set_option doc.verso.suggestions false
 ## Implementation notes
 
 We actually prove something stronger, namely that the `Xⁿ⁻ⁱ`-th coefficient lives in `Iⁿ`.
-This is the definition that `x` is integral over `I` in https://stacks.math.columbia.edu/tag/00H2.
+This is the definition that `x` is integral over `I` in {url}`https://stacks.math.columbia.edu/tag/00H2`.
 -/
 
 public section
@@ -38,7 +35,7 @@ lemma coeff_mem_pow_of_mem_adjoin_C_mul_X {R : Type*} [CommRing R]
   induction hP using Algebra.adjoin_induction generalizing i with
   | mem x hx =>
     obtain ⟨r, hrI, rfl⟩ := hx
-    simp +contextual [coeff_X, apply_ite, hrI, @eq_comm _ 1]
+    simp +contextual [coeff_X, apply_ite, hrI]
   | algebraMap r => simp +contextual [coeff_C, apply_ite]
   | add x y hx hy _ _ => aesop
   | mul x y _ _ hx hy =>

@@ -12,11 +12,6 @@ public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.Order.Nat
 
-import Mathlib.Algebra.Group.Commute.Basic
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Casts for Rational Numbers
 
@@ -54,7 +49,6 @@ lemma commute_cast (a : α) (q : ℚ≥0) : Commute a q := (cast_commute ..).sym
 
 lemma cast_comm (q : ℚ≥0) (a : α) : q * a = a * q := cast_commute _ _
 
-set_option backward.isDefEq.respectTransparency false in
 @[norm_cast] lemma cast_divNat_of_ne_zero (a : ℕ) {b : ℕ} (hb : (b : α) ≠ 0) :
     divNat a b = (a / b : α) := by
   rcases e : divNat a b with ⟨⟨n, d, h, c⟩, hn⟩
@@ -280,7 +274,7 @@ theorem ext_rat_on_pnat (same_on_neg_one : f (-1) = g (-1))
       show
         (.ofClass f : ℚ →*₀ M₀).comp (Int.castRingHom ℚ) =
           (.ofClass g : ℚ →*₀ M₀).comp (Int.castRingHom ℚ)
-        from ext_int' (by simpa) (by simpa)
+        from ext_int (by simpa) (by simpa)
 
 end Rat
 end MonoidWithZeroHomClass
@@ -291,7 +285,8 @@ theorem RingHom.ext_rat {R : Type*} [Semiring R] [FunLike F ℚ R] [RingHomClass
     f = g :=
   MonoidWithZeroHomClass.ext_rat' <|
     RingHom.congr_fun <|
-      ((f : ℚ →+* R).comp (Int.castRingHom ℚ)).ext_int ((g : ℚ →+* R).comp (Int.castRingHom ℚ))
+      ((RingHom.ofClass f).comp (Int.castRingHom ℚ)).ext_int
+      ((RingHom.ofClass g).comp (Int.castRingHom ℚ))
 
 instance NNRat.subsingleton_ringHom {R : Type*} [Semiring R] : Subsingleton (ℚ≥0 →+* R) where
   allEq f g := MonoidWithZeroHomClass.ext_nnrat' <| by simp

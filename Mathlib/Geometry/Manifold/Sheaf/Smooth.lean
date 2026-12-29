@@ -11,14 +11,12 @@ public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Sheaves.Functors
 
-import Mathlib.Algebra.Category.Ring.Colimits
-
 /-! # The sheaf of smooth functions on a manifold
 
 The sheaf of `𝕜`-smooth functions from a manifold `M` to a manifold `N` can be defined as a sheaf of
 types using the construction `StructureGroupoid.LocalInvariantProp.sheaf` from the file
 `Mathlib/Geometry/Manifold/Sheaf/Basic.lean`.  In this file we write that down (a one-liner), then
-do the work of upgrading this to a sheaf of [groups]/[abelian groups]/[rings]/[commutative rings]
+do the work of upgrading this to a sheaf of groups / abelian groups / rings / commutative rings
 when `N` carries more algebraic structure.  For example, if `N` is `𝕜` then the sheaf of smooth
 functions from `M` to `𝕜` is a sheaf of commutative rings, the _structure sheaf_ of `M`.
 
@@ -28,8 +26,8 @@ functions from `M` to `𝕜` is a sheaf of commutative rings, the _structure she
 * `smoothSheaf.eval`: Canonical map onto `N` from the stalk of `smoothSheaf IM I M N` at `x`,
   given by evaluating sections at `x`
 * `smoothSheafGroup`, `smoothSheafCommGroup`, `smoothSheafRing`, `smoothSheafCommRing`: The
-  sheaf of smooth functions into a [Lie group]/[abelian Lie group]/[smooth ring]/[smooth commutative
-  ring], as a sheaf of [groups]/[abelian groups]/[rings]/[commutative rings]
+  sheaf of smooth functions into a Lie group / abelian Lie group / smooth ring / smooth commutative
+  ring, as a sheaf of groups / abelian groups / rings / commutative rings
 * `smoothSheafCommRing.forgetStalk`: Identify the stalk at a point of the sheaf-of-commutative-rings
   of functions from `M` to `R` (for `R` a smooth ring) with the stalk at that point of the
   corresponding sheaf of types.
@@ -58,11 +56,11 @@ only consider the structure sheaf of complex manifolds in `Type`, which is unsat
 obstacle here is in the underlying category theory constructions, which are not sufficiently
 universe polymorphic.  A direct attempt to generalize the universes worked in Lean 3 but was
 reverted because it was hard to port to Lean 4, see
-https://github.com/leanprover-community/mathlib/pull/19230
+{url}`https://github.com/leanprover-community/mathlib/pull/19230`
 The current (Oct 2023) proposal to permit these generalizations is to use the new `UnivLE`
 typeclass, and some (but not all) of the underlying category theory constructions have now been
-generalized by this method: see https://github.com/leanprover-community/mathlib4/pull/5724,
-https://github.com/leanprover-community/mathlib4/pull/5726.
+generalized by this method: see {url}`https://github.com/leanprover-community/mathlib4/pull/5724`,
+{url}`https://github.com/leanprover-community/mathlib4/pull/5726`.
 -/
 
 @[expose] public section

@@ -13,9 +13,6 @@ public import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Ring.CharZero
 import Mathlib.Algebra.Ring.Torsion
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # The complex numbers
 
@@ -456,7 +453,7 @@ is recommended to use the ring endomorphism version `starRingEnd`, available und
 notation `conj` in the scope `ComplexConjugate`. -/
 instance : StarRing ℂ where
   star z := ⟨z.re, -z.im⟩
-  star_involutive x := by simp only [eta, neg_neg]
+  star_involutive x := by simp
   star_mul a b := by ext <;> simp [add_comm] <;> ring
   star_add a b := by ext <;> simp [add_comm]
 
@@ -786,11 +783,11 @@ instance instCharZero : CharZero ℂ :=
 
 /-- A complex number `z` plus its conjugate `conj z` is `2` times its real part. -/
 theorem re_eq_add_conj (z : ℂ) : (z.re : ℂ) = (z + conj z) / 2 := by
-  simp only [add_conj, ofReal_mul, ofReal_ofNat, mul_div_cancel_left₀ (z.re : ℂ) two_ne_zero]
+  simp [add_conj, mul_div_cancel_left₀ (z.re : ℂ) two_ne_zero]
 
 /-- A complex number `z` minus its conjugate `conj z` is `2i` times its imaginary part. -/
 theorem im_eq_sub_conj (z : ℂ) : (z.im : ℂ) = (z - conj z) / (2 * I) := by
-  simp only [sub_conj, ofReal_mul, ofReal_ofNat, mul_right_comm,
+  simp [sub_conj, mul_right_comm,
     mul_div_cancel_left₀ _ (mul_ne_zero two_ne_zero I_ne_zero : 2 * I ≠ 0)]
 
 /--
@@ -852,7 +849,7 @@ lemma horizontalSegment_eq (a₁ a₂ b : ℝ) :
     simp [← hx₁', mem_preimage, mem_prod, hx₁]
   · intro hx
     obtain ⟨x₁, hx₁, hx₁', hx₁''⟩ := hx
-    refine ⟨x.re, x₁, by simp⟩
+    exact ⟨x.re, x₁, by simp⟩
 
 /-- A vertical segment `[b₁, b₂]` translated by `a` is the complex line segment. -/
 lemma verticalSegment_eq (a b₁ b₂ : ℝ) :
@@ -867,7 +864,7 @@ lemma verticalSegment_eq (a b₁ b₂ : ℝ) :
     simp only [equivRealProd_apply, singleton_prod, mem_image, Prod.mk.injEq,
       exists_eq_right_right, mem_preimage] at hx
     obtain ⟨x₁, hx₁, hx₁', hx₁''⟩ := hx
-    refine ⟨x.im, x₁, by simp⟩
+    exact ⟨x.im, x₁, by simp⟩
 
 end Segments
 

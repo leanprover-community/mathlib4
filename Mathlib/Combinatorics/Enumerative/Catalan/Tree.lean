@@ -9,9 +9,6 @@ public import Mathlib.Combinatorics.Enumerative.Catalan.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Counting binary trees with Catalan numbers
 
@@ -44,7 +41,7 @@ def treesOfNumNodesEq : ℕ → Finset (BinaryTree Unit)
     · simp_wf; have := fst_le ijh.property; lia
     · simp_wf; have := snd_le ijh.property; lia
 
-/-- **Alias** of `BinaryTree.treesOfNumNodesEq`. -/
+/-- *Alias* of `BinaryTree.treesOfNumNodesEq`. -/
 @[deprecated BinaryTree.treesOfNumNodesEq (since := "2026-06-07")]
 abbrev _root_.Tree.treesOfNumNodesEq : ℕ → Finset (Tree Unit) :=
   BinaryTree.treesOfNumNodesEq

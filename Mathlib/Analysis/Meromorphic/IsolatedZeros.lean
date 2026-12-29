@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Order
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Principles of Isolated Zeros and Identity Principles for Meromorphic Functions
 
@@ -135,7 +132,7 @@ theorem eventually_nhdsSet_eventuallyEq_codiscreteWithin (hf : MeromorphicOn f U
   use {x | f =ᶠ[𝓝[≠] x] g}
   simp only [Set.mem_ofPred_eq, imp_self, implies_true, and_true]
   constructor
-  · apply isOpen_setOfPred_eventually_nhdsWithin
+  · apply isOpen_setOfPred_eventually_nhdsNE
   · intro x hx
     rw [Set.mem_ofPred]
     exact eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin (hf x hx) (hg x hx) hx (hU x hx) h

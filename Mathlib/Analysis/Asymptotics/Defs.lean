@@ -44,7 +44,7 @@ it suffices to assume that `f` is zero wherever `g` is. (This generalization is 
 the Fréchet derivative.)
 
 Sometimes Landau notation may be embedded in more complex expressions, such as
-$f(n) = n ^ {1 + O(g(n))}$. This can be expressed using the existential pattern, for example:
+$`f(n) = n ^ {1 + O(g(n))}`. This can be expressed using the existential pattern, for example:
 
   `∃ (e : ℕ → ℝ) (he : e =O[l] g), f =ᶠ[l] fun n ↦ n ^ (1 + e n)`.
 -/
@@ -116,7 +116,7 @@ theorem isBigO_iff' :
     exact le_max_left _ _
   case mpr =>
     rw [isBigO_iff]
-    obtain ⟨c, ⟨_, hc⟩⟩ := h
+    obtain ⟨c, ⟨-, hc⟩⟩ := h
     exact ⟨c, hc⟩
 
 /-- Definition of `IsBigO` in terms of filters, with the constant in the lower bound. -/

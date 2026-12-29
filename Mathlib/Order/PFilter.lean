@@ -24,7 +24,7 @@ Note the relation between `Order/Filter` and `Order/PFilter`: for any type `α`,
 
 ## References
 
-- <https://en.wikipedia.org/wiki/Filter_(mathematics)>
+* {url}`https://en.wikipedia.org/wiki/Filter_(mathematics)`
 
 ## Tags
 
@@ -38,9 +38,9 @@ open OrderDual
 namespace Order
 
 /-- A filter on a preorder `P` is a subset of `P` that is
-  * nonempty
-  * downward directed
-  * upward closed. -/
+* nonempty
+* downward directed
+* upward closed. -/
 structure PFilter (P : Type*) [Preorder P] where
   dual : Ideal Pᵒᵈ
 

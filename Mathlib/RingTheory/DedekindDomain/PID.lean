@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Criteria under which a Dedekind domain is a PID
 
@@ -88,7 +85,7 @@ theorem FractionalIdeal.isPrincipal_of_unit_of_comap_mul_span_singleton_eq_top {
 /--
 An invertible fractional ideal of a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857
+{url}`https://math.stackexchange.com/a/95857`
 -/
 theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommRing A]
     [Algebra R A] {S : Submonoid R} [IsLocalization S A] (hS : S ≤ R⁰)
@@ -97,7 +94,6 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
   have hinv' := hinv
   rw [coeToSubmodule_ext_iff, coeToSubmodule_mul] at hinv
   let s := hf.toFinset
-  have := Classical.decEq (Ideal R)
   have coprime : ∀ M ∈ s, ∀ M' ∈ s.erase M, M ⊔ M' = ⊤ := by
     simp_rw [s, Finset.mem_erase, hf.mem_toFinset]
     rintro M hM M' ⟨hne, hM'⟩
@@ -151,7 +147,7 @@ theorem FractionalIdeal.isPrincipal.of_finite_maximals_of_inv {A : Type*} [CommR
 /--
 An invertible ideal in a commutative ring with finitely many maximal ideals is principal.
 
-https://math.stackexchange.com/a/95857
+{url}`https://math.stackexchange.com/a/95857`
 -/
 theorem Ideal.IsPrincipal.of_finite_maximals_of_isUnit (hf : {I : Ideal R | I.IsMaximal}.Finite)
     {I : Ideal R} (hI : IsUnit (I : FractionalIdeal R⁰ (FractionRing R))) : I.IsPrincipal :=
@@ -231,8 +227,7 @@ theorem IsLocalization.OverPrime.mem_normalizedFactors_of_isPrime [IsDomain S]
 then the localization `Sₚ` of `S` at `p` is a PID. -/
 theorem IsDedekindDomain.isPrincipalIdealRing_localization_over_prime [IsDomain S] :
     IsPrincipalIdealRing Sₚ := by
-  let := Classical.decEq (Ideal Sₚ)
-  let := Classical.decPred fun P : Ideal Sₚ => P.IsPrime
+  classical
   refine
     IsPrincipalIdealRing.of_finite_primes
       (Set.Finite.ofFinset

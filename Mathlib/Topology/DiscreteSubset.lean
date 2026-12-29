@@ -9,9 +9,6 @@ public import Mathlib.Tactic.TautoSet
 public import Mathlib.Topology.LocallyClosed
 public import Mathlib.Topology.Separation.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Discrete subsets of topological spaces
 
@@ -127,14 +124,14 @@ lemma IsDiscrete.univ [DiscreteTopology X] : IsDiscrete (Set.univ : Set X) := by
 lemma IsDiscrete.image_of_isOpenMap (hs : IsDiscrete s) (hf : IsOpenMap f)
     (hf' : Function.Injective f) : IsDiscrete (f '' s) := by
   refine .of_nhdsWithin ?_
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   rw [← map_pure, ← hs.nhdsWithin x hx, nhdsWithin, nhdsWithin, map_inf hf', map_principal]
   grw [hf.nhds_le x]
 
 lemma IsDiscrete.image_of_isOpenMap_of_isOpen (hs : IsDiscrete s) (hf : IsOpenMap f)
     (hs' : IsOpen s) : IsDiscrete (f '' s) := by
   refine .of_nhdsWithin ?_
-  rintro _ ⟨x, hx, rfl⟩
+  rintro - ⟨x, hx, rfl⟩
   rw [(hf _ hs').nhdsWithin_eq ⟨x, hx, rfl⟩, ← map_pure, ← hs.nhdsWithin x hx, hs'.nhdsWithin_eq hx]
   exact hf.nhds_le x
 
@@ -176,7 +173,7 @@ lemma IsDiscrete.isLocallyClosed [T1Space X] (hs : IsDiscrete s) :
     IsLocallyClosed s := by
   rw [isLocallyClosed_iff_isLocallyClosedAt]
   intro x hx
-  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton x) |>.congr ?_
+  refine isClosed_singleton.isLocallyClosed.isLocallyClosedAt (mem_singleton_self x) |>.congr ?_
   simp [← nhdsWithin_eq_iff_eventuallyEqSet, hs.nhdsWithin x hx]
 
 section cofinite_cocompact
@@ -498,6 +495,18 @@ lemma mem_codiscrete_subtype_iff_mem_codiscreteWithin {S : Set X} {U : Set S} :
 @[simp]
 theorem codiscreteWithin_eq_bot_iff {S : Set X} : codiscreteWithin S = ⊥ ↔ IsDiscrete S := by
   simp [isDiscrete_iff_nhdsNE, codiscreteWithin, ← nhdsWithin_inter', Set.sdiff_eq, inter_comm]
+
+/-- The filter `codiscreteWithin S` is nontrivial iff `S` is not discrete. -/
+theorem codiscreteWithin_neBot_iff {S : Set X} : (codiscreteWithin S).NeBot ↔ ¬ IsDiscrete S := by
+  rw [neBot_iff, not_iff_not, codiscreteWithin_eq_bot_iff]
+
+/--
+The filter `codiscreteWithin S` is nontrivial if some point of `S` is an accumulation point of `S`.
+-/
+theorem AccPt.codiscreteWithin_neBot {S : Set X} {x : X} (hx : x ∈ S) (h : AccPt x (𝓟 S)) :
+    (codiscreteWithin S).NeBot := by
+  have := accPt_principal_iff_nhdsWithin.1 h
+  exact neBot_of_le (nhdsWithin_le_codiscreteWithin hx)
 
 section T1Space
 

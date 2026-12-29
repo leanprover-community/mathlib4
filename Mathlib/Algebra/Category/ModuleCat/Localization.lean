@@ -10,9 +10,6 @@ public import Mathlib.RingTheory.Localization.Module
 
 import Mathlib.Algebra.Module.LocalizedModule.Exact
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Localized Module in ModuleCat
 
@@ -102,7 +99,7 @@ instance [Small.{v} R] (S : Submonoid R) :
   have := ((Functor.exact_tfae _).out 2 4).mp (ModuleCat.localizedModuleFunctor_map_exact S)
   exact this.2
 
-lemma isIso_of_isLocalizedModule_comp {S : Submonoid R} {M₁ M₂ M₃ : ModuleCat R} {f₁ : M₁ ⟶ M₂}
+lemma isIso_of_isLocalizedModule_comp {S : Submonoid R} {M₁ M₂ M₃ : ModuleCat.{v} R} {f₁ : M₁ ⟶ M₂}
     {f₂ : M₂ ⟶ M₃} (h₁ : IsLocalizedModule S f₁.hom) (h₂ : IsLocalizedModule S (f₁ ≫ f₂).hom) :
     IsIso f₂ := by
   have : Function.Bijective f₂.hom := by

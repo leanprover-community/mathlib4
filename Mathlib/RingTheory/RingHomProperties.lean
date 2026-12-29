@@ -8,9 +8,6 @@ module
 public import Mathlib.Algebra.Category.Ring.Constructions
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of ring homomorphisms
 
@@ -57,8 +54,6 @@ theorem RespectsIso.cancel_right_isIso (hP : RespectsIso @P) {R S T : CommRingCa
     simp [← CommRingCat.hom_comp],
    hP.1 f.hom (asIso g).commRingCatIsoToRingEquiv⟩
 
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 theorem RespectsIso.isLocalization_away_iff (hP : RingHom.RespectsIso @P) {R S : Type u}
     (R' S' : Type u) [CommRing R] [CommRing S] [CommRing R'] [CommRing S'] [Algebra R R']
     [Algebra S S'] (f : R →+* S) (r : R) [IsLocalization.Away r R'] [IsLocalization.Away (f r) S'] :
@@ -75,17 +70,17 @@ theorem RespectsIso.isLocalization_away_iff (hP : RingHom.RespectsIso @P) {R S :
   -- work out anymore. The issue seemed to be that it couldn't handle a term in which Ring
   -- homomorphisms were repeatedly casted to the bundled category and back. Here we resolve the
   -- problem by converting the goal to a more straightforward form.
-  let e := (e₂ : Localization.Away (f r) →+* S').comp
+  let e := e₂.toRingHom.comp
       (((IsLocalization.map (Localization.Away (f r)) f
             (by rintro x ⟨n, rfl⟩; use n; simp : Submonoid.powers r ≤ Submonoid.comap f
                 (Submonoid.powers (f r)))) : Localization.Away r →+* Localization.Away (f r)).comp
-                (e₁ : R' →+* Localization.Away r))
+                e₁.toRingHom)
   suffices e = IsLocalization.Away.map R' S' f r by
-    convert! this
+    exact this
   apply IsLocalization.ringHom_ext (Submonoid.powers r) _
   ext1 x
   dsimp [e, e₁, e₂, IsLocalization.Away.map]
-  simp only [IsLocalization.map_eq, id_apply, RingHomCompTriple.comp_apply]
+  simp
 
 lemma RespectsIso.and (hP : RespectsIso P) (hQ : RespectsIso Q) :
     RespectsIso (fun f ↦ P f ∧ Q f) := by
@@ -247,7 +242,7 @@ lemma CodescendsAlong.mk (h₁ : RespectsIso P)
     CodescendsAlong P Q := by
   introv R h hQ H
   let e := h.symm.equiv
-  have : (e.symm : _ →+* _).comp (algebraMap R' S') = algebraMap R' (R' ⊗[R] S) := by
+  have : e.symm.toRingHom.comp (algebraMap R' S') = algebraMap R' (R' ⊗[R] S) := by
     ext r
     simp [e]
   apply h₂ hQ

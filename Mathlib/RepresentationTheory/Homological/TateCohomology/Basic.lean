@@ -9,11 +9,6 @@ public import Mathlib.Algebra.Homology.Embedding.Connect
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Tate Cohomology
 
@@ -45,7 +40,7 @@ cochain complex using the norm map.
 Tate cohomology, homological algebra
 
 This file comes from a collaborative work in 2025 ClassFieldTheory workshop, see
-https://github.com/kbuzzard/ClassFieldTheory/ for more information.
+{url}`https://github.com/kbuzzard/ClassFieldTheory/` for more information.
 -/
 
 @[expose] public noncomputable section
@@ -61,10 +56,16 @@ open CategoryTheory groupCohomology groupHomology
 def Rep.tateNorm : (inhomogeneousChains M).X 0 ⟶ (inhomogeneousCochains M).X 0 :=
   (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom ≫ (cochainsIso₀ M).inv
 
+/-- The Tate norm composed with `cochainsIso₀` is `chainsIso₀` composed with the norm map. -/
+@[reassoc (attr := simp), elementwise (attr := simp)]
+lemma Rep.tateNorm_comp_cochainsIso₀_hom :
+    M.tateNorm ≫ (cochainsIso₀ M).hom = (chainsIso₀ M).hom ≫ M.norm.asHom.toModuleCatHom := by
+  simp [tateNorm]
+
 lemma Rep.tateNorm_eq :
     M.tateNorm = ModuleCat.ofHom (Finsupp.lsum R fun _ ↦ LinearMap.pi fun _ ↦ M.ρ.norm) := by
   ext
-  simp_all [tateNorm, chainsIso₀, cochainsIso₀, Unique.eq_default]
+  simp [tateNorm, chainsIso₀, cochainsIso₀, Unique.eq_default]
 
 @[reassoc (attr := simp), elementwise]
 lemma Rep.norm_comp_d_eq_zero : M.norm.asHom.toModuleCatHom ≫ d₀₁ M = 0 := by
@@ -92,7 +93,7 @@ def tateComplexConnectData :
   d₀_comp := Rep.tateNorm_comp_d _
 
 /-- The Tate complex defined by connecting inhomogeneous chains and cochains with the Tate norm. -/
-abbrev tateComplex : CochainComplex (ModuleCat R) ℤ :=
+abbrev tateComplex : CochainComplex (ModuleCat.{u} R) ℤ :=
   CochainComplex.ConnectData.cochainComplex (tateComplexConnectData M)
 
 lemma tateComplex_d_neg_one : (tateComplex M).d (-1) 0 = M.tateNorm := rfl
@@ -125,8 +126,8 @@ lemma tateComplex.map_add (f g : X ⟶ Y) : tateComplex.map (f + g) =
 
 variable (R G) in
 /-- The functor taking a representation of `G` to its Tate complex. -/
-@[simps]
-def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
+@[implicit_reducible, simps]
+def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat.{u} R) ℤ where
   obj M := tateComplex M
   map := tateComplex.map
   map_comp f g := by
@@ -134,39 +135,39 @@ def tateComplexFunctor : Rep R G ⥤ CochainComplex (ModuleCat R) ℤ where
     rfl
 
 /-- The functor taking a representation of `G` to its `n`-th Tate cohomology group. -/
-def tateCohomologyFunctor (n : ℤ) : Rep R G ⥤ ModuleCat R :=
+@[implicit_reducible]
+def tateCohomologyFunctor (n : ℤ) : Rep R G ⥤ ModuleCat.{u} R :=
   tateComplexFunctor R G ⋙ HomologicalComplex.homologyFunctor _ _ n
 
 /-- The shortcut path of taking Tate cohomology which aligns with
 `groupCohomology` and `groupHomology`. -/
-abbrev tateCohomology (n : ℤ) : ModuleCat R := (tateCohomologyFunctor n).obj M
+abbrev tateCohomology (n : ℤ) : ModuleCat.{u} R := (tateCohomologyFunctor n).obj M
 
 namespace TateCohomology
 
 section Exact
 
-set_option backward.isDefEq.respectTransparency false in
 instance : (tateComplexFunctor R G).PreservesZeroMorphisms where
   map_zero X Y := by simp
 
 /-- The natural isomorphism between the `n`-th index of the Tate complex and inhomogeneous
   `n`-cochains for `0 ≤ n`. -/
 def tateComplex.evalNonneg (n : ℕ) :
-    tateComplexFunctor R G ⋙ HomologicalComplex.eval (ModuleCat R) (ComplexShape.up ℤ) n ≅
-    cochainsFunctor R G ⋙ HomologicalComplex.eval (ModuleCat R) (ComplexShape.up ℕ) n :=
+    tateComplexFunctor R G ⋙ HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℤ) n ≅
+    cochainsFunctor R G ⋙ HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.up ℕ) n :=
   .refl _
 
 /-- The natural isomorphism between the `n`-th index of the Tate complex and inhomogeneous
   `n`-chains for `n < 0`. -/
-def tateComplex.evalNeg (n : ℕ) : tateComplexFunctor R G ⋙ HomologicalComplex.eval (ModuleCat R)
+def tateComplex.evalNeg (n : ℕ) : tateComplexFunctor R G ⋙ HomologicalComplex.eval (ModuleCat.{u} R)
     (ComplexShape.up ℤ) (.negSucc n) ≅ chainsFunctor R G ⋙
-    HomologicalComplex.eval (ModuleCat R) (ComplexShape.down ℕ) n :=
+    HomologicalComplex.eval (ModuleCat.{u} R) (ComplexShape.down ℕ) n :=
   .refl _
 
 lemma map_tateComplexFunctor_shortExact {S : ShortComplex (Rep R G)} (hS : S.ShortExact) :
     (S.map (tateComplexFunctor R G)).ShortExact := by
   simp only [HomologicalComplex.shortExact_iff_degreewise_shortExact , ← ShortComplex.map_comp]
-  rintro (_ | _)
+  rintro (- | -)
   · exact ShortComplex.shortExact_of_iso (ShortComplex.mapNatIso _ (tateComplex.evalNonneg _).symm)
       <| map_cochainsFunctor_eval_shortExact hS _
   · exact ShortComplex.shortExact_of_iso (ShortComplex.mapNatIso _ (tateComplex.evalNeg _).symm)
@@ -221,7 +222,6 @@ lemma δ_naturality {X1 X2 : ShortComplex (Rep R G)}
     ((tateComplexFunctor R G).mapShortComplex.map F)
     (map_tateComplexFunctor_shortExact hX1) (map_tateComplexFunctor_shortExact hX2) i (i + 1) rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `n`-th Tate cohomology and `n`-th group cohomology for `n : ℕ`
 non-zero. -/
 def isoGroupCohomology (n : ℕ) [NeZero n] :
@@ -229,7 +229,6 @@ def isoGroupCohomology (n : ℕ) [NeZero n] :
   NatIso.ofComponents (fun M ↦ (tateComplexConnectData M).homologyIsoPos _ _ rfl) fun {X Y} f ↦ by
     simp [tateCohomologyFunctor, CochainComplex.ConnectData.homologyMap_map_of_eq_succ (n := n)]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism between the `-n-1`-th Tate cohomology and `n`-th group homology for `n : ℕ`
 non-zero. -/
 def isoGroupHomology (m : ℤ) (n : ℕ) (hmn : m = -(n + 1)) [NeZero n] :

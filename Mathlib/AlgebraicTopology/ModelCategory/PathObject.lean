@@ -7,9 +7,6 @@ module
 
 public import Mathlib.AlgebraicTopology.ModelCategory.Cylinder
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Path objects
 
@@ -37,7 +34,7 @@ in the lemma `PathObject.exists_very_good`.
 ## References
 
 * {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra]
-* https://ncatlab.org/nlab/show/path+space+object
+* {url}`https://ncatlab.org/nlab/show/path+space+object`
 -/
 
 @[expose] public section

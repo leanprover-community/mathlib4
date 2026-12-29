@@ -9,9 +9,6 @@ public import Mathlib.Algebra.Star.Pi
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.RingTheory.Coalgebra.Convolution
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-! # Intrinsic star operation on linear maps
 
 This file defines the star operation on linear maps: `(star f) x = star (f (star x))`.

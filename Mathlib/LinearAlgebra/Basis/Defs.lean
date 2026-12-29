@@ -7,9 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bases
 
@@ -131,7 +128,7 @@ theorem repr_self : b.repr (b i) = Finsupp.single i 1 :=
   LinearEquiv.apply_symm_apply _ _
 
 theorem repr_self_apply (j) [Decidable (i = j)] : b.repr (b i) j = if i = j then 1 else 0 := by
-  rw [repr_self, Finsupp.single_apply]
+  classical simp [repr_self, Finsupp.single_apply, eq_comm]
 
 @[simp]
 theorem repr_symm_apply (v) : b.repr.symm v = Finsupp.linearCombination R b v :=
@@ -381,7 +378,7 @@ See also `Basis.algebraMapCoeffs` for the case where `f` is equal to `algebraMap
 -/
 @[simps +simpRhs]
 def mapCoeffs (h : ∀ (c) (x : M), f c • x = c • x) : Basis ι R' M := by
-  letI : Module R' R := Module.compHom R (↑f.symm : R' →+* R)
+  letI : Module R' R := Module.compHom R f.symm.toRingHom
   haveI : IsScalarTower R' R M :=
     { smul_assoc := fun x y z => by
         change (f.symm x * y) • z = x • (y • z)

@@ -8,6 +8,9 @@ module
 public import Cache.Requests
 public import Cache.Marker
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-!
 # The curl upload tool
 

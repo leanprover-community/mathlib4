@@ -9,9 +9,6 @@ public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Probability.Process.Stopping
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Martingales
 
@@ -130,7 +127,7 @@ theorem smul (c : ℝ) (hf : Martingale f ℱ μ) : Martingale (c • f) ℱ μ 
   stronglyAdapted := hf.stronglyAdapted.smul c
   condExp_ae_eq hij := by
     refine (condExp_smul ..).trans ((hf.condExp_ae_eq hij).mono fun x hx => ?_)
-    simp only [Pi.smul_apply, hx]
+    simp [hx]
 
 theorem supermartingale [Preorder E] (hf : Martingale f ℱ μ) : Supermartingale f ℱ μ where
   stronglyAdapted := hf.stronglyAdapted

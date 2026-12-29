@@ -7,9 +7,6 @@ module
 
 public import Mathlib.CategoryTheory.NatIso
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Bicategories
 
@@ -62,7 +59,7 @@ There is an identity 1-morphism `𝟙 a : a ⟶ a`, with specified left and righ
 isomorphisms `λ_ f : 𝟙 a ≫ f ≅ f` and `ρ_ f : f ≫ 𝟙 a ≅ f`.
 These associators and unitors satisfy the pentagon and triangle equations.
 
-See https://ncatlab.org/nlab/show/bicategory.
+See {url}`https://ncatlab.org/nlab/show/bicategory`.
 -/
 class Bicategory (B : Type u) extends CategoryStruct.{v} B where
   /-- The category structure on the collection of 1-morphisms -/
@@ -240,7 +237,7 @@ instance whiskerLeft_isIso (f : a ⟶ b) {g h : b ⟶ c} (η : g ⟶ h) [IsIso �
 theorem inv_whiskerLeft (f : a ⟶ b) {g h : b ⟶ c} (η : g ⟶ h) [IsIso η] :
     inv (f ◁ η) = f ◁ inv η := by
   apply IsIso.inv_eq_of_hom_inv_id
-  simp only [← whiskerLeft_comp, whiskerLeft_id, IsIso.hom_inv_id]
+  simp [← whiskerLeft_comp]
 
 /-- The right whiskering of a 2-isomorphism is a 2-isomorphism. -/
 @[simps!]
@@ -255,7 +252,7 @@ instance whiskerRight_isIso {f g : a ⟶ b} (η : f ⟶ g) (h : b ⟶ c) [IsIso 
 theorem inv_whiskerRight {f g : a ⟶ b} (η : f ⟶ g) (h : b ⟶ c) [IsIso η] :
     inv (η ▷ h) = inv η ▷ h := by
   apply IsIso.inv_eq_of_hom_inv_id
-  simp only [← comp_whiskerRight, id_whiskerRight, IsIso.hom_inv_id]
+  simp [← comp_whiskerRight]
 
 @[inherit_doc whiskerLeftIso]
 scoped infixr:82 " ◁ᵢ " => whiskerLeftIso
