@@ -187,6 +187,13 @@ theorem range_extendOfNorm_le [RingHomSurjective σ₁₂] (h_dense : DenseRange
   rw [← topologicalClosure_range_extendOfNorm h_dense h_norm]
   exact Submodule.le_topologicalClosure _
 
+theorem range_extendOfNorm_of_isClosed [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
+    (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) (h_closed : IsClosed (f.range : Set F)) :
+    (f.extendOfNorm e).range = f.range :=
+  le_antisymm
+    (h_closed.submodule_topologicalClosure_eq ▸ range_extendOfNorm_le h_dense h_norm)
+    (range_le_range_extendOfNorm h_dense h_norm)
+
 theorem range_extendOfNorm [RingHomSurjective σ₁₂] (h_dense : DenseRange e)
     (h_norm : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖e x‖) :
     (f.extendOfNorm e).range = Prod.snd '' closure (Set.range fun x ↦ (e x, f x)) := by
