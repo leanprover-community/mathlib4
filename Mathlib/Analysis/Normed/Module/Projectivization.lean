@@ -9,8 +9,6 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Projectivization
 
-import Mathlib.LinearAlgebra.Dual.Lemmas
-
 /-!
 # Projective space is Hausdorff and compact
 
@@ -21,10 +19,6 @@ finite-dimensional topological vector space over a locally compact nontrivially 
 
 ## Main results
 
-* `SeparatingDual.of_finiteDimensional`: continuous linear forms separate the points of a
-  finite-dimensional Hausdorff topological vector space over a complete nontrivially normed field.
-  With it, `ℙ K V` is compact Hausdorff for every such `V` over a complete locally compact field,
-  such as `ℝ`, `ℂ` or `ℚ_[p]`.
 * `Projectivization.mk'_eq_mk'_iff_forall_mul_eq`: if continuous linear forms separate points,
   two nonzero vectors span the same line iff `f v * g w = f w * g v` for all continuous linear
   forms `f` and `g`.
@@ -34,6 +28,10 @@ finite-dimensional topological vector space over a locally compact nontrivially 
 * `Projectivization.instCompactSpace`: `ℙ K V` is compact when `V` is a finite-dimensional
   topological vector space over a locally compact nontrivially normed field `K`.
 
+With `SeparatingDual.of_finiteDimensional`, `ℙ K V` is therefore compact Hausdorff for every
+finite-dimensional Hausdorff topological vector space `V` over a complete locally compact field,
+such as `ℝ`, `ℂ` or `ℚ_[p]`.
+
 ## Implementation notes
 
 The Hausdorff half is adapted from the Tau Ceti project's
@@ -41,23 +39,12 @@ The Hausdorff half is adapted from the Tau Ceti project's
 `Mathlib.Topology.Algebra.Projectivization`:
 https://github.com/TauCetiProject/TauCeti/blob/06c598245d42977f79bf09aafd3154dd215c23cd/TauCeti/Topology/Algebra/Projectivization.lean
 Its `mk'_eq_mk'_iff_forall_strongDual` is the minors criterion (proved differently here) and its
-`instT2Space` has the same statement and argument. The compactness results and
-`SeparatingDual.of_finiteDimensional` are new.
+`instT2Space` has the same statement and argument. The compactness results are new.
 -/
 
 public section
 
 open scoped LinearAlgebra.Projectivization
-
-/-- In a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
-field every linear form is continuous, so continuous linear forms separate points. -/
-instance SeparatingDual.of_finiteDimensional {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
-    [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
-    [Module 𝕜 E] [ContinuousSMul 𝕜 E] [T2Space E] [FiniteDimensional 𝕜 E] :
-    SeparatingDual 𝕜 E :=
-  ⟨fun _ hx ↦ by
-    obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero 𝕜 hx
-    exact ⟨⟨f, f.continuous_of_finiteDimensional⟩, hf⟩⟩
 
 namespace Projectivization
 
@@ -77,7 +64,7 @@ theorem mk'_eq_mk'_iff_forall_mul_eq [SeparatingDual K V] (v w : {v : V // v ≠
     simp only [← ha, map_smul, smul_eq_mul]
     ring
   · intro h
-    obtain ⟨f, hf⟩ := SeparatingDual.exists_ne_zero (R := K) w.2
+    obtain ⟨f, hf⟩ := SeparatingDual.exists_ne_zero (R := K) w.property
     refine ⟨f v / f w, ?_⟩
     apply (SeparatingDual.eq_iff_forall_dual_eq (R := K)).2
     intro g
@@ -114,8 +101,8 @@ theorem compactSpace_of_properSpace [ProperSpace V] : CompactSpace (ℙ K V) := 
     rw [norm_zero] at hv
     exact (one_div_pos.mpr (one_pos.trans hc)).not_ge hv
   have := isCompact_iff_compactSpace.mp hS
-  refine Function.Surjective.compactSpace (f := fun v : S ↦ mk K (v : V) (h0 v v.2))
-    (continuous_mk continuous_subtype_val fun v ↦ h0 v v.2) ?_
+  refine Function.Surjective.compactSpace (f := fun v : S ↦ mk K (v : V) (h0 v v.property))
+    (continuous_mk continuous_subtypeVal fun v ↦ h0 v v.property) ?_
   intro p
   induction p using Projectivization.ind with
   | h v hv =>
@@ -143,7 +130,7 @@ instance instCompactSpace [FiniteDimensional K V] : CompactSpace (ℙ K V) := by
   induction p using Projectivization.ind with
   | h v hv =>
     refine ⟨mk K (e.symm v) fun h ↦ hv (e.symm.map_eq_zero_iff.mp h), ?_⟩
-    simp only [map_mk, LinearEquiv.coe_coe, e.apply_symm_apply]
+    simp only [map_mk, LinearEquiv.coe_toLinearMap, e.apply_symm_apply]
 
 end FiniteDimensional
 
