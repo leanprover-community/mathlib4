@@ -961,15 +961,21 @@ variable [StarRing R]
 variable [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A]
 variable [IsScalarTower R B B] [SMulCommClass R B B] [StarModule R B]
 
-lemma _root_.NonUnitalStarAlgHom.map_adjoin (f : A →⋆ₙₐ[R] B) (s : Set A) :
+lemma _root_.NonUnitalStarAlgebra.map_adjoin (f : A →⋆ₙₐ[R] B) (s : Set A) :
     map f (adjoin R s) = adjoin R (f '' s) :=
   Set.image_preimage.l_comm_of_u_comm (gc_map_comap f) NonUnitalStarAlgebra.gi.gc
     NonUnitalStarAlgebra.gi.gc fun _t => rfl
 
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalStarAlgHom.map_adjoin := NonUnitalStarAlgebra.map_adjoin
+
 @[simp]
-lemma _root_.NonUnitalStarAlgHom.map_adjoin_singleton (f : A →⋆ₙₐ[R] B) (x : A) :
+lemma _root_.NonUnitalStarAlgebra.map_adjoin_singleton (f : A →⋆ₙₐ[R] B) (x : A) :
     map f (adjoin R {x}) = adjoin R {f x} := by
-  simp [NonUnitalStarAlgHom.map_adjoin]
+  simp [map_adjoin]
+
+@[deprecated (since := "2026-12-27")]
+alias _root_.NonUnitalStarAlgHom.map_adjoin_singleton := NonUnitalStarAlgebra.map_adjoin_singleton
 
 instance subsingleton_of_subsingleton [Subsingleton A] :
     Subsingleton (NonUnitalStarSubalgebra R A) :=
