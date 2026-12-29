@@ -14,7 +14,6 @@ public import Mathlib.Topology.UniformSpace.Equicontinuity
 
 public section
 
-
 open Function
 
 open scoped UniformConvergence

@@ -25,12 +25,10 @@ reference point.
 
 ## References
 
-* https://en.wikipedia.org/wiki/Trilinear_coordinates
-
+* {url}`https://en.wikipedia.org/wiki/Trilinear_coordinates`
 -/
 
 @[expose] public section
-
 
 open EuclideanGeometry NormedSpace
 open scoped RealInnerProductSpace

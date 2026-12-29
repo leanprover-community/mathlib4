@@ -13,18 +13,17 @@ import Mathlib.Data.Multiset.Fintype
 import Mathlib.RingTheory.AdjoinRoot
 
 /-!
-
 # Results about coefficients of polynomials being integral
 
 ## Main results
-- `Polynomial.isIntegral_coeff_of_dvd`: If a monic polynomial `p` divides another monic polynomial
-  with integral coefficients, then the coefficients of `p` are themselves integral.
-- `Polynomial.isIntegral_iff_isIntegral_coeff`:
-  `p : S[X]` is integral over `R[X]` iff the coefficients of `p` are integral over `R`.
-- `MvPolynomial.isIntegral_iff_isIntegral_coeff`: `p : MvPolynomial σ S` is integral over
-  `MvPolynomial σ R` iff the coefficients of `p` are integral over `R`.
-- We also provide the instance `[IsIntegrallyClosed R] : IsIntegrallyClosed R[X]`.
 
+* `Polynomial.isIntegral_coeff_of_dvd`: If a monic polynomial `p` divides another monic polynomial
+  with integral coefficients, then the coefficients of `p` are themselves integral.
+* `Polynomial.isIntegral_iff_isIntegral_coeff`:
+  `p : S[X]` is integral over `R[X]` iff the coefficients of `p` are integral over `R`.
+* `MvPolynomial.isIntegral_iff_isIntegral_coeff`: `p : MvPolynomial σ S` is integral over
+  `MvPolynomial σ R` iff the coefficients of `p` are integral over `R`.
+* We also provide the instance `[IsIntegrallyClosed R] : IsIntegrallyClosed R[X]`.
 -/
 
 public section
@@ -64,7 +63,7 @@ open scoped TensorProduct in
 lemma isIntegral_coeff_of_dvd (p : R[X]) (q : S[X]) (hp : p.Monic) (hq : q.Monic)
     (H : q ∣ p.map (algebraMap R S)) (i : ℕ) : IsIntegral R (q.coeff i) := by
   nontriviality S
-  obtain ⟨T, _, _, _, _, _, hqT⟩ := hq.exists_splits_map
+  obtain ⟨T, _, _, -, _, _, hqT⟩ := hq.exists_splits_map
   algebraize [(algebraMap S T).comp (algebraMap R S)]
   refine (isIntegral_algHom_iff (IsScalarTower.toAlgHom R S T)
     (FaithfulSMul.algebraMap_injective S _)).mp ?_
@@ -99,7 +98,7 @@ lemma IsAlmostIntegral.coeff [IsDomain R] [FaithfulSMul R S]
     simp only [← leadingCoeff_map_of_injective (FaithfulSMul.algebraMap_injective R S), hr] at h ⊢
     rw [← leadingCoeff_pow' h'] at h ⊢
     rw [leadingCoeff_mul' h]
-  induction hn : p.natDegree using Nat.strong_induction_on generalizing p with | h n IH =>
+  induction hn : p.natDegree using Nat.strong_induction_on generalizing p with | ind n IH
   by_cases hp' : p.natDegree = 0
   · obtain ⟨p, rfl⟩ := natDegree_eq_zero.mp hp'
     simp only [coeff_C]
@@ -207,7 +206,7 @@ theorem MvPolynomial.isIntegral_iff_isIntegral_coeff.{w} {σ : Type w} {f : MvPo
       exact this (f := g) (RingHom.IsIntegralElem.of_map
         (g := (rename ((↑) : f.vars → σ)).toRingHom) (rename_injective _ Subtype.val_injective)
         (.of_comp (f := (killCompl (f := ((↑) : f.vars → σ)) Subtype.val_injective).toRingHom) <| by
-        simp only [AlgHom.toRingHom_eq_coe, algebraMap_def, RingHom.coe_coe, hg]
+        simp only [algebraMap_def, AlgHom.coe_toRingHom, hg]
         convert
           H.map
             ((rename Subtype.val).comp

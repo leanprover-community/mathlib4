@@ -46,7 +46,6 @@ and `L`.
   `μ` and `ν` on a complete second-countable inner product space coincide, then `μ = ν`.
 * `Measure.ext_of_charFunDual`: If the characteristic functions `charFunDual` of two finite measures
   `μ` and `ν` on a Banach space coincide, then `μ = ν`.
-
 -/
 
 @[expose] public section
@@ -172,7 +171,7 @@ lemma charFun_eq_fourierIntegral' (t : E) :
 
 lemma norm_charFun_le (t : E) : ‖charFun μ t‖ ≤ μ.real Set.univ := by
   rw [charFun_eq_fourierIntegral]
-  exact (VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _).trans_eq (by simp)
+  exact (VectorFourier.norm_fourierIntegral_le_integral_norm ..).trans_eq (by simp)
 
 lemma norm_charFun_le_one [IsProbabilityMeasure μ] (t : E) : ‖charFun μ t‖ ≤ 1 :=
   (norm_charFun_le _).trans_eq (by simp)
@@ -198,8 +197,8 @@ lemma intervalIntegrable_charFun {μ : Measure ℝ} [IsFiniteMeasure μ] {a b : 
   IntervalIntegrable.mono_fun' (g := fun _ ↦ μ.real Set.univ) (by simp)
     stronglyMeasurable_charFun.aestronglyMeasurable (ae_of_all _ norm_charFun_le)
 
-lemma charFun_map_eq_charFun_map_inner_one {α : Type*} {mα : MeasurableSpace α} [BorelSpace E]
-  {μ : Measure α} {Y : α → E} (hY : AEMeasurable Y μ) (t : E) :
+lemma charFun_map_eq_charFun_map_inner_one {α : Type*} {mα : MeasurableSpace α}
+  [OpensMeasurableSpace E] {μ : Measure α} {Y : α → E} (hY : AEMeasurable Y μ) (t : E) :
   charFun (μ.map Y) t = charFun (μ.map (⟪Y ·, t⟫)) (1 : ℝ) := by
   rw [charFun_apply, charFun_apply_real, integral_map, integral_map]
   · simp
@@ -230,7 +229,7 @@ variable {E : Type*} [MeasurableSpace E] {μ ν : Measure E} {t : E}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 @[simp]
-lemma charFun_dirac [OpensMeasurableSpace E] {x : E} (t : E) :
+lemma charFun_dirac [MeasurableSingletonClass E] {x : E} (t : E) :
     charFun (Measure.dirac x) t = cexp (⟪x, t⟫ * I) := by
   rw [charFun_apply, integral_dirac]
 
@@ -385,7 +384,7 @@ lemma charFunDual_map [OpensMeasurableSpace E] [BorelSpace F] (L : E →L[ℝ] F
     Measure.map_map (by fun_prop) (by fun_prop), ContinuousLinearMap.coe_comp]
 
 @[simp]
-lemma charFunDual_dirac [OpensMeasurableSpace E] {x : E} (L : StrongDual ℝ E) :
+lemma charFunDual_dirac [MeasurableSingletonClass E] {x : E} (L : StrongDual ℝ E) :
     charFunDual (Measure.dirac x) L = cexp (L x * I) := by
   rw [charFunDual_apply, integral_dirac]
 

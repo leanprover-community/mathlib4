@@ -1,12 +1,17 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Order.Interval.Finset.Nat
+
+set_option doc.verso true
+set_option doc.verso.suggestions false
 
 section
 variable {ι M : Type*} [CommMonoid M] [AddCommMonoid M] [Fintype ι] {s : Finset ι} {p : ι → Prop}
   [DecidablePred p] {f : ι → M}
 
-/-! ### Big operators over a finset -/
+/-! # Big operators over a finset -/
 
 /-- info: ∑ i ∈ s, f i : M -/
 #guard_msgs in
@@ -24,7 +29,7 @@ variable {ι M : Type*} [CommMonoid M] [AddCommMonoid M] [Fintype ι] {s : Finse
 #guard_msgs in
 #check Finset.prod {j ∈ s | p j} fun i ↦ f i
 
-/-! ### Big operators over a finset with `funBinderTypes` on -/
+/-! # Big operators over a finset with `funBinderTypes` on -/
 
 set_option pp.funBinderTypes true
 
@@ -44,7 +49,7 @@ set_option pp.funBinderTypes true
 #guard_msgs in
 #check Finset.prod {j | p j} fun i ↦ f i
 
-/-! ### Big operators over a finset with `funBinderTypes` off -/
+/-! # Big operators over a finset with `funBinderTypes` off -/
 
 set_option pp.funBinderTypes false
 
@@ -64,7 +69,7 @@ set_option pp.funBinderTypes false
 #guard_msgs in
 #check Finset.prod {j | p j} fun i ↦ f i
 
-/-! ### Big operators over a finset with `pp.analyze` on -/
+/-! # Big operators over a finset with `pp.analyze` on -/
 
 /-- info: ∑ i, i.toNat : ℕ -/
 #guard_msgs in
@@ -124,7 +129,7 @@ set_option pp.analyze true in
 set_option pp.analyze true in
 #check Finset.prod {j | p j} fun i ↦ f i
 
-/-! ### Big operators over ordered sets -/
+/-! # Big operators over ordered sets -/
 
 variable {g : ℕ → M} {q q' : ℕ → Prop} [DecidablePred q] [DecidablePred q'] {n : ℕ} {i₀ : ι}
 

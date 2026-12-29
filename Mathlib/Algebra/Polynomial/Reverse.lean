@@ -20,10 +20,9 @@ coefficients of `f` and `g` do not multiply to zero.
 
 @[expose] public section
 
-
 namespace Polynomial
 
-open Finsupp Finset
+open AddMonoidAlgebra Finsupp Finset
 
 open scoped Polynomial
 
@@ -79,26 +78,29 @@ theorem revAt_add {N O n o : ℕ} (hn : n ≤ N) (ho : o ≤ O) :
 
 theorem revAt_zero (N : ℕ) : revAt N 0 = N := by simp
 
-/-- `reflect N f` is the polynomial such that `(reflect N f).coeff i = f.coeff (revAt N i)`.
+/--
+`reflect N f` is the polynomial such that `(reflect N f).coeff i = f.coeff (revAt N i)`.
 In other words, the terms with exponent `[0, ..., N]` now have exponent `[N, ..., 0]`.
 
 In practice, `reflect` is only used when `N` is at least as large as the degree of `f`.
 
-Eventually, it will be used with `N` exactly equal to the degree of `f`. -/
+Eventually, it will be used with `N` exactly equal to the degree of `f`.
+-/
 noncomputable def reflect (N : ℕ) : R[X] → R[X]
-  | ⟨f⟩ => ⟨.ofCoeff <| f.coeff.embDomain (revAt N)⟩
+  | ⟨f⟩ => .ofCoeff <| f.embDomain (revAt N)
 
 theorem reflect_support (N : ℕ) (f : R[X]) :
-    (reflect N f).support = Finset.image (revAt N) f.support := by cases f; ext1; simp [reflect]
+    (reflect N f).support = Finset.image (revAt N) f.support := by
+  cases f; ext1; simp [reflect, support]
 
 @[simp, grind =]
 theorem coeff_reflect (N : ℕ) (f : R[X]) (i : ℕ) : coeff (reflect N f) i = f.coeff (revAt N i) := by
   rcases f with ⟨f⟩
-  simp only [reflect, coeff]
+  simp only [reflect]
   calc
-    f.coeff.embDomain (revAt N) i
-      = f.coeff.embDomain (revAt N) (revAt N (revAt N i)) := by rw [revAt_invol]
-    _ = f.coeff (revAt N i) := Finsupp.embDomain_apply_self _ _ _
+    f.embDomain (revAt N) i
+      = f.embDomain (revAt N) (revAt N (revAt N i)) := by rw [revAt_invol]
+    _ = f (revAt N i) := Finsupp.embDomain_apply_self _ _ _
 
 @[simp] lemma reflect_reflect {N : ℕ} {p : R[X]} : (p.reflect N).reflect N = p := by ext; simp
 
@@ -142,9 +144,11 @@ lemma reflect_map {S : Type*} [Semiring S] (f : R →+* S) (p : R[X]) (n : ℕ) 
 lemma reflect_one (n : ℕ) : (1 : R[X]).reflect n = Polynomial.X ^ n := by
   rw [← C.map_one, reflect_C, map_one, one_mul]
 
-theorem reflect_mul_induction (cf cg : ℕ) (N O : ℕ) (f g : R[X]) (Cf : #f.support ≤ cf.succ)
-    (Cg : #g.support ≤ cg.succ) (Nf : f.natDegree ≤ N) (Og : g.natDegree ≤ O) :
+theorem reflect_mul_induction (N O : ℕ) (f g : R[X]) (Nf : f.natDegree ≤ N)
+    (Og : g.natDegree ≤ O) :
     reflect (N + O) (f * g) = reflect N f * reflect O g := by
+  obtain ⟨cf, Cf⟩ : ∃ cf : ℕ, #f.support ≤ cf.succ := ⟨_, (#f.support).le_succ⟩
+  obtain ⟨cg, Cg⟩ : ∃ cg : ℕ, #g.support ≤ cg.succ := ⟨_, (#g.support).le_succ⟩
   induction cf generalizing f with
   | zero =>
     induction cg generalizing g with
@@ -156,26 +160,24 @@ theorem reflect_mul_induction (cf cg : ℕ) (N O : ℕ) (f g : R[X]) (Cf : #f.su
     | succ cg hcg =>
       by_cases g0 : g = 0
       · rw [g0, reflect_zero, mul_zero, mul_zero, reflect_zero]
-      rw [← eraseLead_add_C_mul_X_pow g, mul_add, reflect_add, reflect_add, mul_add, hcg, hcg] <;>
-        try assumption
-      · exact le_add_left card_support_C_mul_X_pow_le_one
+      rw [← eraseLead_add_C_mul_X_pow g, mul_add, reflect_add, reflect_add, mul_add, hcg, hcg]
       · exact le_trans (natDegree_C_mul_X_pow_le g.leadingCoeff g.natDegree) Og
-      · exact Nat.lt_succ_iff.mp (lt_of_lt_of_le (eraseLead_support_card_lt g0) Cg)
+      · exact le_add_left card_support_C_mul_X_pow_le_one
       · exact le_trans eraseLead_natDegree_le_aux Og
+      · exact Nat.lt_succ_iff.mp (lt_of_lt_of_le (eraseLead_support_card_lt g0) Cg)
   | succ cf hcf =>
     by_cases f0 : f = 0
     · rw [f0, reflect_zero, zero_mul, zero_mul, reflect_zero]
-    rw [← eraseLead_add_C_mul_X_pow f, add_mul, reflect_add, reflect_add, add_mul, hcf, hcf] <;>
-      try assumption
-    · exact le_add_left card_support_C_mul_X_pow_le_one
+    rw [← eraseLead_add_C_mul_X_pow f, add_mul, reflect_add, reflect_add, add_mul, hcf, hcf]
     · exact le_trans (natDegree_C_mul_X_pow_le f.leadingCoeff f.natDegree) Nf
-    · exact Nat.lt_succ_iff.mp (lt_of_lt_of_le (eraseLead_support_card_lt f0) Cf)
+    · exact le_add_left card_support_C_mul_X_pow_le_one
     · exact le_trans eraseLead_natDegree_le_aux Nf
+    · exact Nat.lt_succ_iff.mp (lt_of_lt_of_le (eraseLead_support_card_lt f0) Cf)
 
 @[simp]
 theorem reflect_mul (f g : R[X]) {F G : ℕ} (Ff : f.natDegree ≤ F) (Gg : g.natDegree ≤ G) :
     reflect (F + G) (f * g) = reflect F f * reflect G g :=
-  reflect_mul_induction _ _ F G f g f.support.card.le_succ g.support.card.le_succ Ff Gg
+  reflect_mul_induction F G f g Ff Gg
 
 set_option backward.isDefEq.respectTransparency false in
 lemma natDegree_reflect_le {N : ℕ} {p : R[X]} :
@@ -185,7 +187,7 @@ lemma natDegree_reflect_le {N : ℕ} {p : R[X]} :
 
 section Eval₂
 
-variable {S : Type*} [CommSemiring S]
+variable {S : Type*} [Semiring S]
 
 theorem eval₂_reflect_mul_pow (i : R →+* S) (x : S) [Invertible x] (N : ℕ) (f : R[X])
     (hf : f.natDegree ≤ N) : eval₂ i (⅟x) (reflect N f) * x ^ N = eval₂ i x f := by
@@ -194,9 +196,9 @@ theorem eval₂_reflect_mul_pow (i : R →+* S) (x : S) [Invertible x] (N : ℕ)
       ?_ f hf
   · simp
   · intro n r _ hnN
-    simp only [revAt_le hnN, reflect_C_mul_X_pow, eval₂_X_pow, eval₂_C, eval₂_mul]
+    simp_rw [reflect_C_mul, reflect_monomial, C_mul_X_pow_eq_monomial, eval₂_monomial, revAt_le hnN]
     conv in x ^ N => rw [← Nat.sub_add_cancel hnN]
-    rw [pow_add, ← mul_assoc, mul_assoc (i r), ← mul_pow, invOf_mul_self, one_pow, mul_one]
+    rw [pow_add, ← mul_assoc, ← invOf_pow, mul_assoc (i r), invOf_mul_self, mul_one]
   · intros
     simp [*, add_mul]
 
@@ -207,8 +209,7 @@ theorem eval₂_reflect_eq_zero_iff (i : R →+* S) (x : S) [Invertible x] (N : 
   · intro h
     rw [h, zero_mul]
   · intro h
-    rw [← mul_one (eval₂ i (⅟x) _), ← one_pow N, ← mul_invOf_self x, mul_pow, ← mul_assoc, h,
-      zero_mul]
+    rw [← mul_one (eval₂ i (⅟x) _), ← mul_invOf_self (x ^ N), invOf_pow, ← mul_assoc, h, zero_mul]
 
 end Eval₂
 
@@ -247,7 +248,7 @@ theorem natDegree_eq_reverse_natDegree_add_natTrailingDegree (f : R[X]) :
   · refine tsub_le_iff_right.mp ?_
     apply le_natDegree_of_ne_zero
     rw [reverse, coeff_reflect, ← revAt_le f.natTrailingDegree_le_natDegree, revAt_invol]
-    exact trailingCoeff_nonzero_iff_nonzero.mpr hf
+    exact trailingCoeff_ne_zero.mpr hf
   · rw [← le_tsub_iff_left f.reverse_natDegree_le]
     apply natTrailingDegree_le_of_ne_zero
     have key := mt leadingCoeff_eq_zero.mp (mt reverse_eq_zero.mp hf)
@@ -326,18 +327,28 @@ theorem coeff_one_reverse (f : R[X]) : coeff (reverse f) 1 = nextCoeff f := by
 
 section Eval₂
 
-variable {S : Type*} [CommSemiring S]
+variable {S : Type*} [Semiring S]
 
-theorem eval₂_reverse_mul_pow (i : R →+* S) (x : S) [Invertible x] (f : R[X]) :
-    eval₂ i (⅟x) (reverse f) * x ^ f.natDegree = eval₂ i x f :=
+theorem eval₂_reverse_invOf_mul_pow (i : R →+* S) (x : S) [Invertible x] (f : R[X]) :
+    f.reverse.eval₂ i (⅟x) * x ^ f.natDegree = eval₂ i x f :=
   eval₂_reflect_mul_pow i _ _ f le_rfl
+
+@[deprecated (since := "2026-12-28")] alias eval₂_reverse_mul_pow := eval₂_reverse_invOf_mul_pow
 
 @[simp]
 theorem eval₂_reverse_eq_zero_iff (i : R →+* S) (x : S) [Invertible x] (f : R[X]) :
-    eval₂ i (⅟x) (reverse f) = 0 ↔ eval₂ i x f = 0 :=
+    f.reverse.eval₂ i (⅟x) = 0 ↔ eval₂ i x f = 0 :=
   eval₂_reflect_eq_zero_iff i x _ _ le_rfl
 
 end Eval₂
+
+@[simp]
+theorem eval_reverse_zero (f : R[X]) : f.reverse.eval 0 = f.leadingCoeff := by
+  simp [← coeff_zero_eq_eval_zero]
+
+theorem eval_reverse_invOf_mul_pow (x : R) [Invertible x] (f : R[X]) :
+    f.reverse.eval (⅟x) * x ^ f.natDegree = f.eval x := by
+  simpa using f.eval₂_reverse_invOf_mul_pow (.id _) x
 
 end Semiring
 
@@ -358,5 +369,10 @@ theorem reverse_neg (f : R[X]) : reverse (-f) = -reverse f := by
   rw [reverse, reverse, reflect_neg, natDegree_neg]
 
 end Ring
+
+theorem eval_reverse_inv_mul_pow {F : Type*} [DivisionSemiring F] {x : F} (hx : x ≠ 0) (f : F[X]) :
+    f.reverse.eval x⁻¹ * x ^ f.natDegree = f.eval x := by
+  let := invertibleOfNonzero hx
+  simpa using f.eval_reverse_invOf_mul_pow x
 
 end Polynomial
