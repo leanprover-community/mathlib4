@@ -181,7 +181,7 @@ lemma mk_of_continuousAt (hf : ContinuousAt f x)
   obtain ⟨s, hs, hsopen, hxs⟩ := mem_nhds_iff.mp <|
     hf.preimage_mem_nhds (codChart.open_source.mem_nhds hfx)
   exact ⟨domChart.restr s, codChart, by grind, hfx,
-    restr_mem_maximalAtlas (contDiffGroupoid n I) hdomChart hsopen, hcodChart, by grind,
+    IsManifold.restr_mem_maximalAtlas hdomChart hsopen, hcodChart, by grind,
     hP.mono_source hsopen hfP⟩
 
 /-- If `P` is monotone w.r.t. restricting `domChart` and closed under congruence,
@@ -195,7 +195,7 @@ lemma congr_of_eventuallyEq (hP : IsLocalSourceTargetProperty P)
   refine ⟨hf.domChart.restr s, hf.codChart, ?_, ?_, ?_, hf.codChart_mem_maximalAtlas, ?_, ?_⟩
   · simpa using ⟨mem_domChart_source hf, by rwa [interior_eq_iff_isOpen.mpr hs]⟩
   · exact hfg (mem_of_mem_nhds hxs') ▸ mem_codChart_source hf
-  · exact restr_mem_maximalAtlas _ hf.domChart_mem_maximalAtlas hs
+  · exact IsManifold.restr_mem_maximalAtlas hf.domChart_mem_maximalAtlas hs
   · trans s' ∩ f ⁻¹' hf.codChart.source
     · apply subset_inter
       · exact Subset.trans (by simp [interior_eq_iff_isOpen.mpr hs]) hss'

@@ -50,25 +50,27 @@ variable
 theorem uniqueMDiffWithinAt_univ : UniqueMDiffAt[(univ : Set M)] x := by
   unfold UniqueMDiffWithinAt
   simp only [preimage_univ, univ_inter]
-  exact I.uniqueDiffOn _ (mem_range_self _)
+  exact uniqueDiffWithinAt_extChartAt_target x
 
 variable {I}
 
 theorem uniqueMDiffWithinAt_iff_inter_range {s : Set M} {x : M} :
     UniqueMDiffAt[s] x ↔
       UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ range I)
-        ((extChartAt I x) x) := Iff.rfl
+        ((extChartAt I x) x) :=
+  uniqueDiffWithinAt_congr <|
+    nhdsWithin_eq_iff_eventuallyEqSet.2 extChartAt_symm_preimage_inter_target_eventuallyEqSet
 
 theorem uniqueMDiffWithinAt_iff {s : Set M} {x : M} :
     UniqueMDiffAt[s] x ↔
       UniqueDiffWithinAt 𝕜 ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
-        ((extChartAt I x) x) := by
-  apply uniqueDiffWithinAt_congr
-  rw [nhdsWithin_inter, nhdsWithin_inter, nhdsWithin_extChartAt_target_eq]
+        ((extChartAt I x) x) :=
+  Iff.rfl
 
 nonrec theorem UniqueMDiffWithinAt.mono_nhds {s t : Set M} {x : M} (hs : UniqueMDiffAt[s] x)
-    (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x :=
-  hs.mono_nhds <| by simpa only [← map_extChartAt_nhdsWithin] using Filter.map_mono ht
+    (ht : 𝓝[s] x ≤ 𝓝[t] x) : UniqueMDiffAt[t] x := by
+  rw [uniqueMDiffWithinAt_iff_inter_range] at hs ⊢
+  exact hs.mono_nhds <| by simpa only [← map_extChartAt_nhdsWithin] using Filter.map_mono ht
 
 theorem UniqueMDiffWithinAt.mono_of_mem_nhdsWithin {s t : Set M} {x : M}
     (hs : UniqueMDiffAt[s] x) (ht : t ∈ 𝓝[s] x) : UniqueMDiffAt[t] x :=
@@ -101,7 +103,7 @@ theorem uniqueMDiffOn_univ : UniqueMDiff[(univ : Set M)] :=
 nonrec theorem UniqueMDiffWithinAt.prod {x : M} {y : M'} {s : Set M} {t : Set M'}
     (hs : UniqueMDiffAt[s] x) (ht : UniqueMDiffAt[t] y) : UniqueMDiffAt[s ×ˢ t] (x, y) := by
   refine (hs.prod ht).mono ?_
-  rw [ModelWithCorners.range_prod, ← prod_inter_prod]
+  rw [extChartAt_prod, PartialEquiv.prod_target, ← prod_inter_prod]
   rfl
 
 theorem UniqueMDiffOn.prod {s : Set M} {t : Set M'} (hs : UniqueMDiff[s])
@@ -109,19 +111,17 @@ theorem UniqueMDiffOn.prod {s : Set M} {t : Set M'} (hs : UniqueMDiff[s])
   (hs x.1 h.1).prod (ht x.2 h.2)
 
 theorem MDifferentiableWithinAt.mono (hst : s ⊆ t) (h : MDiffAt[t] f x) : MDiffAt[s] f x :=
-  ⟨ContinuousWithinAt.mono h.continuousWithinAt hst, DifferentiableWithinAt.mono
-    h.differentiableWithinAt_writtenInExtChartAt
-    (inter_subset_inter_left _ (preimage_mono hst))⟩
+  ⟨h.1.mono hst, h.2.mono (inter_subset_inter_left _ (preimage_mono hst))⟩
 
-theorem mdifferentiableWithinAt_univ : MDiffAt[univ] f x ↔ MDiffAt f x := by
-  simp_rw [MDifferentiableWithinAt, MDifferentiableAt, ChartedSpace.LiftPropAt]
+theorem mdifferentiableWithinAt_univ : MDiffAt[univ] f x ↔ MDiffAt f x :=
+  .rfl
 
 theorem mdifferentiableWithinAt_inter (ht : t ∈ 𝓝 x) : MDiffAt[s ∩ t] f x ↔ MDiffAt[s] f x := by
-  rw [MDifferentiableWithinAt, MDifferentiableWithinAt,
+  simp only [mdifferentiableWithinAt_iff_liftPropWithinAt,
     differentiableWithinAt_localInvariantProp.liftPropWithinAt_inter ht]
 
 theorem mdifferentiableWithinAt_inter' (ht : t ∈ 𝓝[s] x) : MDiffAt[s ∩ t] f x ↔ MDiffAt[s] f x := by
-  rw [MDifferentiableWithinAt, MDifferentiableWithinAt,
+  simp only [mdifferentiableWithinAt_iff_liftPropWithinAt,
     differentiableWithinAt_localInvariantProp.liftPropWithinAt_inter' ht]
 
 theorem MDifferentiableAt.mdifferentiableWithinAt (h : MDiffAt f x) : MDiffAt[s] f x :=
@@ -166,10 +166,7 @@ theorem mdifferentiableWithinAt_iff_target_inter {f : M → M'} {s : Set M} {x :
       ContinuousWithinAt f s x ∧
         DifferentiableWithinAt 𝕜 (writtenInExtChartAt I I' x f)
           ((extChartAt I x).target ∩ (extChartAt I x).symm ⁻¹' s) ((extChartAt I x) x) := by
-  rw [mdifferentiableWithinAt_iff']
-  refine and_congr Iff.rfl (exists_congr fun f' => ?_)
-  rw [inter_comm]
-  simp only [HasFDerivWithinAt, nhdsWithin_inter, nhdsWithin_extChartAt_target_eq]
+  rw [mdifferentiableWithinAt_iff', inter_comm]
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in the corresponding extended chart. -/
@@ -177,8 +174,8 @@ theorem mdifferentiableWithinAt_iff :
     MDiffAt[s] f x ↔
       ContinuousWithinAt f s x ∧
         DifferentiableWithinAt 𝕜 (extChartAt I' (f x) ∘ f ∘ (extChartAt I x).symm)
-          ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x) := by
-  simp_rw [MDifferentiableWithinAt, ChartedSpace.liftPropWithinAt_iff']; rfl
+          ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x) :=
+  mdifferentiableWithinAt_iff' ..
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in the corresponding extended chart. This form states smoothness of `f`
@@ -195,15 +192,17 @@ theorem mdifferentiableWithinAt_iff_target_inter' :
           ((extChartAt I x).target ∩
             (extChartAt I x).symm ⁻¹' (s ∩ f ⁻¹' (extChartAt I' (f x)).source))
           (extChartAt I x x) := by
-  simp only [MDifferentiableWithinAt, liftPropWithinAt_iff']
-  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds
-    hc.nhdsWithin_extChartAt_symm_preimage_inter_range
+  rw [mdifferentiableWithinAt_iff]
+  exact and_congr_right fun hc => differentiableWithinAt_congr_nhds <|
+    (nhdsWithin_eq_iff_eventuallyEqSet.2
+      extChartAt_symm_preimage_inter_target_eventuallyEqSet).trans
+      hc.nhdsWithin_extChartAt_symm_preimage_inter_range
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in the corresponding extended chart in the target. -/
 theorem mdifferentiableWithinAt_iff_target :
     MDiffAt[s] f x ↔ ContinuousWithinAt f s x ∧ MDiffAt[s] (extChartAt I' (f x) ∘ f) x := by
-  simp_rw [MDifferentiableWithinAt, liftPropWithinAt_iff', ← and_assoc]
+  simp_rw [mdifferentiableWithinAt_iff_liftPropWithinAt, liftPropWithinAt_iff', ← and_assoc]
   have cont :
     ContinuousWithinAt f s x ∧ ContinuousWithinAt (extChartAt I' (f x) ∘ f) s x ↔
         ContinuousWithinAt f s x :=
@@ -228,10 +227,22 @@ open IsManifold
 theorem mdifferentiableWithinAt_iff_source_of_mem_maximalAtlas (he : e ∈ maximalAtlas I 1 M)
     (hx : x ∈ e.source) :
     MDiffAt[s] f x ↔
-      MDiffAt[(e.extend I).symm ⁻¹' s ∩ range I] (f ∘ (e.extend I).symm) (e.extend I x) := by
+      MDiffAt[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] (f ∘ (e.extend I).symm)
+        (e.extend I x) := by
+  have hset : ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target : Set E) =ᶠ[𝓝 (e.extend I x)]
+      ((e.extend I).symm ⁻¹' s ∩ range I : Set E) :=
+    .inter .rfl (e.extend_target_eventuallyEqSet hx)
+  have key : MDiffAt[(e.extend I).symm ⁻¹' s ∩ range I] (f ∘ (e.extend I).symm) (e.extend I x) ↔
+      MDiffAt[(e.extend I).symm ⁻¹' s ∩ (e.extend I).target] (f ∘ (e.extend I).symm)
+        (e.extend I x) := by
+    refine and_congr (continuousWithinAt_congr_set hset.symm) (differentiableWithinAt_congr_set ?_)
+    simpa only [extChartAt_model_space_eq_id, PartialEquiv.refl_symm, PartialEquiv.refl_coe,
+      PartialEquiv.refl_target, preimage_id, inter_univ, id] using hset.symm
+  rw [← key]
   have h2x := hx; rw [← e.extend_source (I := I)] at h2x
-  simp_rw [MDifferentiableWithinAt,
-    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_source he hx,
+  simp_rw [mdifferentiableWithinAt_iff_liftPropWithinAt,
+    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_source
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx,
     StructureGroupoid.liftPropWithinAt_self_source,
     e.extend_symm_continuousWithinAt_comp_right_iff, differentiableWithinAtProp_self_source,
     DifferentiableWithinAtProp, Function.comp, e.left_inv hx, (e.extend I).left_inv h2x]
@@ -240,22 +251,23 @@ theorem mdifferentiableWithinAt_iff_source_of_mem_maximalAtlas (he : e ∈ maxim
 theorem mdifferentiableWithinAt_iff_source_of_mem_source
     [IsManifold I 1 M] {x' : M} (hx' : x' ∈ (chartAt H x).source) :
     MDiffAt[s] f x' ↔
-      MDiffAt[(extChartAt I x).symm ⁻¹' s ∩ range I] (f ∘ (extChartAt I x).symm)
+      MDiffAt[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (f ∘ (extChartAt I x).symm)
         (extChartAt I x x') :=
   mdifferentiableWithinAt_iff_source_of_mem_maximalAtlas (chart_mem_maximalAtlas x) hx'
 
 theorem mdifferentiableAt_iff_source_of_mem_source
     [IsManifold I 1 M] {x' : M} (hx' : x' ∈ (chartAt H x).source) :
-    MDiffAt f x' ↔ MDiffAt[range I] (f ∘ (extChartAt I x).symm) (extChartAt I x x') := by
+    MDiffAt f x' ↔ MDiffAt[(extChartAt I x).target] (f ∘ (extChartAt I x).symm)
+      (extChartAt I x x') := by
   simp_rw [← mdifferentiableWithinAt_univ, mdifferentiableWithinAt_iff_source_of_mem_source hx',
     preimage_univ, univ_inter]
 
 theorem mdifferentiableWithinAt_iff_target_of_mem_source
     [IsManifold I' 1 M'] {x : M} {y : M'} (hy : f x ∈ (chartAt H' y).source) :
     MDiffAt[s] f x ↔ ContinuousWithinAt f s x ∧ MDiffAt[s] (extChartAt I' y ∘ f) x := by
-  simp_rw [MDifferentiableWithinAt]
+  simp_rw [mdifferentiableWithinAt_iff_liftPropWithinAt]
   rw [differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart_target
-      (chart_mem_maximalAtlas y) hy, and_congr_right]
+      (IsManifold.mem_maximalAtlas_iff.1 (chart_mem_maximalAtlas y)) hy, and_congr_right]
   intro hf
   simp_rw [StructureGroupoid.liftPropWithinAt_self_target]
   simp_rw [((chartAt H' y).continuousAt hy).comp_continuousWithinAt hf]
@@ -274,8 +286,12 @@ theorem mdifferentiableWithinAt_iff_of_mem_maximalAtlas {x : M} (he : e ∈ maxi
     MDiffAt[s] f x ↔
       ContinuousWithinAt f s x ∧
         DifferentiableWithinAt 𝕜 (e'.extend I' ∘ f ∘ (e.extend I).symm)
-          ((e.extend I).symm ⁻¹' s ∩ range I) (e.extend I x) :=
-  differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart he hx he' hy
+          ((e.extend I).symm ⁻¹' s ∩ (e.extend I).target) (e.extend I x) :=
+  (mdifferentiableWithinAt_iff_liftPropWithinAt.trans <|
+    differentiableWithinAt_localInvariantProp.liftPropWithinAt_indep_chart
+      (IsManifold.mem_maximalAtlas_iff.1 he) hx (IsManifold.mem_maximalAtlas_iff.1 he') hy).trans <|
+      and_congr_right fun _ ↦
+        (differentiableWithinAt_congr_set <| .inter .rfl (e.extend_target_eventuallyEqSet hx)).symm
 
 /-- An alternative formulation of `mdifferentiableWithinAt_iff_of_mem_maximalAtlas`
 if the set if `s` lies in `e.source`. -/
@@ -288,8 +304,7 @@ theorem mdifferentiableWithinAt_iff_image {x : M} (he : e ∈ maximalAtlas I 1 M
           (e.extend I x) := by
   rw [mdifferentiableWithinAt_iff_of_mem_maximalAtlas he he' hx hy, and_congr_right_iff]
   refine fun _ => differentiableWithinAt_congr_nhds ?_
-  simp_rw [nhdsWithin_eq_iff_eventuallyEqSet,
-    e.extend_symm_preimage_inter_range_eventuallyEqSet hs hx]
+  rw [(e.extend I).image_eq_target_inter_inv_preimage (by rwa [e.extend_source]), inter_comm]
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
 point, and smoothness in any chart containing that point. -/
@@ -298,13 +313,13 @@ theorem mdifferentiableWithinAt_iff_of_mem_source [IsManifold I 1 M] [IsManifold
     MDiffAt[s] f x' ↔
       ContinuousWithinAt f s x' ∧
         DifferentiableWithinAt 𝕜 (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
-          ((extChartAt I x).symm ⁻¹' s ∩ range I) (extChartAt I x x') :=
+          ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target) (extChartAt I x x') :=
   mdifferentiableWithinAt_iff_of_mem_maximalAtlas (chart_mem_maximalAtlas x)
     (chart_mem_maximalAtlas y) hx hy
 
 /-- One can reformulate smoothness within a set at a point as continuity within this set at this
-point, and smoothness in any chart containing that point. Version requiring differentiability
-in the target instead of `range I`. -/
+point, and smoothness in any chart containing that point. Version requiring differentiability only
+on the preimage of the source of the extended chart at `y`. -/
 theorem mdifferentiableWithinAt_iff_of_mem_source' [IsManifold I 1 M] [IsManifold I' 1 M']
     {x' : M} {y : M'} (hx : x' ∈ (chartAt H x).source) (hy : f x' ∈ (chartAt H' y).source) :
     MDiffAt[s] f x' ↔
@@ -318,15 +333,17 @@ theorem mdifferentiableWithinAt_iff_of_mem_source' [IsManifold I 1 M] [IsManifol
   rw [and_congr_right_iff]
   set e := extChartAt I x; set e' := extChartAt I' (f x)
   refine fun hc => differentiableWithinAt_congr_nhds ?_
-  rw [← e.image_source_inter_eq', ← map_extChartAt_nhdsWithin_eq_image' hx,
-    ← map_extChartAt_nhdsWithin' hx, inter_comm, nhdsWithin_inter_of_mem]
+  rw [inter_comm (e.symm ⁻¹' s), ← e.image_source_inter_eq' s, ← e.image_source_inter_eq',
+    ← map_extChartAt_nhdsWithin_eq_image' hx, ← map_extChartAt_nhdsWithin_eq_image' hx,
+    nhdsWithin_inter_of_mem']
   exact hc (extChartAt_source_mem_nhds' hy)
 
 theorem mdifferentiableAt_iff_of_mem_source [IsManifold I 1 M] [IsManifold I' 1 M']
     {x' : M} {y : M'} (hx : x' ∈ (chartAt H x).source) (hy : f x' ∈ (chartAt H' y).source) :
     MDiffAt f x' ↔
       ContinuousAt f x' ∧
-        DifferentiableWithinAt 𝕜 (extChartAt I' y ∘ f ∘ (extChartAt I x).symm) (range I)
+        DifferentiableWithinAt 𝕜 (extChartAt I' y ∘ f ∘ (extChartAt I x).symm)
+          (extChartAt I x).target
           (extChartAt I x x') :=
   (mdifferentiableWithinAt_iff_of_mem_source hx hy).trans <| by
     rw [continuousWithinAt_univ, preimage_univ, univ_inter]
@@ -398,11 +415,8 @@ theorem mdifferentiableOn_iff :
     · simp only [w, hz, mfld_simps]
     · mfld_set_tac
   · rintro ⟨hcont, hdiff⟩ x hx
-    refine differentiableWithinAt_localInvariantProp.liftPropWithinAt_iff.mpr ?_
-    refine ⟨hcont x hx, ?_⟩
-    dsimp [DifferentiableWithinAtProp]
-    convert! hdiff x (f x) (extChartAt I x x) (by simp only [hx, mfld_simps]) using 1
-    mfld_set_tac
+    exact mdifferentiableWithinAt_iff_target_inter'.2
+      ⟨hcont x hx, hdiff x (f x) (extChartAt I x x) (by simp only [hx, mfld_simps])⟩
 
 /-- One can reformulate smoothness on a set as continuity on this set, and smoothness in any
 extended chart in the target. -/
@@ -447,14 +461,8 @@ end IsManifold
 variable {n : WithTop ℕ∞}
 
 theorem ContMDiffWithinAt.mdifferentiableWithinAt (hf : CMDiffAt[s] n f x) (hn : n ≠ 0) :
-    MDiffAt[s] f x := by
-  suffices h : MDiffAt[s ∩ f ⁻¹' (extChartAt I' (f x)).source] f x by
-    rwa [mdifferentiableWithinAt_inter'] at h
-    apply hf.continuousWithinAt.preimage_mem_nhdsWithin
-    exact extChartAt_source_mem_nhds (f x)
-  rw [mdifferentiableWithinAt_iff]
-  exact ⟨hf.continuousWithinAt.mono inter_subset_left,
-    (hf.prop.differentiableWithinAt hn).mono (by mfld_set_tac)⟩
+    MDiffAt[s] f x :=
+  ⟨hf.1, hf.2.differentiableWithinAt hn⟩
 
 theorem ContMDiffAt.mdifferentiableAt (hf : CMDiffAt n f x) (hn : n ≠ 0) : MDiffAt f x :=
   mdifferentiableWithinAt_univ.1 <| ContMDiffWithinAt.mdifferentiableWithinAt hf hn
@@ -483,7 +491,7 @@ theorem MDifferentiable.continuous (h : MDiff f) : Continuous f :=
 
 theorem writtenInExtChartAt_comp (h : ContinuousWithinAt f s x) :
     writtenInExtChartAt I I'' x (g ∘ f)
-      =ᶠ[𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x x)]
+      =ᶠ[𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x x)]
         (writtenInExtChartAt I' I'' (f x) g ∘ writtenInExtChartAt I I' x f) := by
   apply
     @Filter.mem_of_superset _ _ (f ∘ (extChartAt I x).symm ⁻¹' (extChartAt I' (f x)).source) _
@@ -571,7 +579,7 @@ theorem HasMFDerivWithinAt.mdifferentiableWithinAt (h : HasMFDerivAt[s] f x f') 
 
 theorem HasMFDerivAt.mdifferentiableAt (h : HasMFDerivAt% f x f') : MDiffAt f x := by
   rw [mdifferentiableAt_iff]
-  exact ⟨h.1, ⟨f', h.2⟩⟩
+  exact ⟨h.1, ⟨f', (hasMFDerivAt_iff.1 h).2⟩⟩
 
 @[simp, mfld_simps]
 theorem hasMFDerivWithinAt_univ : HasMFDerivAt[univ] f x f' ↔ HasMFDerivAt% f x f' := by
@@ -584,14 +592,14 @@ theorem hasMFDerivAt_unique (h₀ : HasMFDerivAt% f x f₀') (h₁ : HasMFDerivA
 
 theorem hasMFDerivWithinAt_inter' (h : t ∈ 𝓝[s] x) :
     HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' := by
-  rw [HasMFDerivWithinAt, HasMFDerivWithinAt, extChartAt_preimage_inter_eq,
+  rw [hasMFDerivWithinAt_iff, hasMFDerivWithinAt_iff, extChartAt_preimage_inter_eq,
     hasFDerivWithinAt_inter', continuousWithinAt_inter' h]
   exact extChartAt_preimage_mem_nhdsWithin h
 
 theorem hasMFDerivWithinAt_inter (h : t ∈ 𝓝 x) :
     HasMFDerivAt[s ∩ t] f x f' ↔ HasMFDerivAt[s] f x f' := by
-  rw [HasMFDerivWithinAt, HasMFDerivWithinAt, extChartAt_preimage_inter_eq, hasFDerivWithinAt_inter,
-    continuousWithinAt_inter h]
+  rw [hasMFDerivWithinAt_iff, hasMFDerivWithinAt_iff, extChartAt_preimage_inter_eq,
+    hasFDerivWithinAt_inter, continuousWithinAt_inter h]
   exact extChartAt_preimage_mem_nhds h
 
 theorem HasMFDerivWithinAt.union (hs : HasMFDerivAt[s] f x f') (ht : HasMFDerivAt[t] f x f') :
@@ -612,8 +620,8 @@ theorem HasMFDerivWithinAt.hasMFDerivAt (h : HasMFDerivAt[s] f x f') (hs : s ∈
 theorem MDifferentiableWithinAt.hasMFDerivWithinAt (h : MDiffAt[s] f x) :
     HasMFDerivAt[s] f x (mfderiv[s] f x) := by
   refine ⟨h.continuousWithinAt, ?_⟩
-  simp only [mfderivWithin, h, mfld_simps]
-  exact DifferentiableWithinAt.hasFDerivWithinAt h.prop
+  simp only [mfderivWithin, h, ↓reduceIte]
+  exact h.2.hasFDerivWithinAt
 
 theorem mdifferentiableWithinAt_iff_exists_hasMFDerivWithinAt :
     MDiffAt[s] f x ↔ ∃ f', HasMFDerivWithinAt I I' f s x f' := by
@@ -636,7 +644,8 @@ theorem mdifferentiableWithinAt_congr_nhds {t : Set M} (hst : 𝓝[s] x = 𝓝[t
 protected theorem MDifferentiableWithinAt.mfderivWithin (h : MDiffAt[s] f x) :
     mfderiv[s] f x =
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
-      (fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
+      (fderivWithin 𝕜 (writtenInExtChartAt I I' x f)
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
         ((extChartAt I x) x)) ∘L (tangentSpaceCastModel I x) := by
   simp only [mfderivWithin, h, ite_eq_left]
 
@@ -645,19 +654,20 @@ space and the model space. Use instead `MDifferentiableWithinAt.mfderivWithin`, 
 good reasons not to do so. -/
 protected theorem MDifferentiableWithinAt.mfderivWithin_abuse (h : MDiffAt[s] f x) :
     mfderiv[s] f x =
-      fderivWithin 𝕜 (writtenInExtChartAt I I' x f) ((extChartAt I x).symm ⁻¹' s ∩ range I)
+      fderivWithin 𝕜 (writtenInExtChartAt I I' x f)
+        ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
         ((extChartAt I x) x) :=
   h.mfderivWithin
 
 theorem MDifferentiableAt.hasMFDerivAt (h : MDiffAt f x) : HasMFDerivAt% f x (mfderiv% f x) := by
   refine ⟨h.continuousAt, ?_⟩
-  simp only [mfderiv, h, mfld_simps]
-  exact DifferentiableWithinAt.hasFDerivWithinAt h.differentiableWithinAt_writtenInExtChartAt
+  simp only [mfderiv, h, ↓reduceIte]
+  exact (h.2.mono fun _ hy ↦ ⟨trivial, hy⟩).hasFDerivWithinAt
 
 protected theorem MDifferentiableAt.mfderiv (h : MDiffAt f x) :
     mfderiv% f x =
       ((tangentSpaceCastModel I' (f x)).symm) ∘L
-      fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) ∘L
+      fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x).target ((extChartAt I x) x) ∘L
       (tangentSpaceCastModel I x) := by
   simp only [mfderiv, h, ite_eq_left]
 
@@ -666,7 +676,8 @@ and the model space. Use instead `MDifferentiableAt.mfderiv`, unless you have go
 to do so. -/
 protected theorem MDifferentiableAt.mfderiv_abuse (h : MDiffAt f x) :
     mfderiv% f x =
-      fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (range I) ((extChartAt I x) x) :=
+      fderivWithin 𝕜 (writtenInExtChartAt I I' x f) (extChartAt I x).target
+        ((extChartAt I x) x) :=
   h.mfderiv
 
 protected theorem HasMFDerivAt.mfderiv (h : HasMFDerivAt% f x f') : mfderiv% f x = f' :=
@@ -694,8 +705,8 @@ theorem mfderivWithin_subset (st : s ⊆ t) (hs : UniqueMDiffAt[s] x) (h : MDiff
   ((MDifferentiableWithinAt.hasMFDerivWithinAt h).mono st).mfderivWithin hs
 
 theorem mfderivWithin_inter (ht : t ∈ 𝓝 x) : mfderiv[s ∩ t] f x = mfderiv[s] f x := by
-  rw [mfderivWithin, mfderivWithin, extChartAt_preimage_inter_eq, mdifferentiableWithinAt_inter ht,
-    fderivWithin_inter (extChartAt_preimage_mem_nhds ht)]
+  rw [mfderivWithin, mfderivWithin, preimage_inter, inter_right_comm,
+    mdifferentiableWithinAt_inter ht, fderivWithin_inter (extChartAt_preimage_mem_nhds ht)]
 
 theorem mfderivWithin_of_mem_nhds (h : s ∈ 𝓝 x) : mfderiv[s] f x = mfderiv% f x := by
   rw [← mfderivWithin_univ, ← univ_inter s, mfderivWithin_inter h]
@@ -708,20 +719,15 @@ theorem hasMFDerivWithinAt_insert {y : M} :
   have : T1Space M := I.t1Space M
   refine ⟨fun h => h.mono <| subset_insert y s, fun hf ↦ ?_⟩
   rcases eq_or_ne x y with rfl | h
-  · rw [HasMFDerivWithinAt] at hf ⊢
-    refine ⟨hf.1.insert, ?_⟩
-    have : (extChartAt I x).target ∈
-        𝓝[(extChartAt I x).symm ⁻¹' insert x s ∩ range I] (extChartAt I x) x :=
-      nhdsWithin_mono _ inter_subset_right (extChartAt_target_mem_nhdsWithin x)
-    rw [← hasFDerivWithinAt_inter' this]
-    apply hf.2.insert.mono
-    rintro z ⟨⟨hz, h2z⟩, h'z⟩
-    simp only [mem_inter_iff, mem_preimage, mem_insert_iff, mem_range] at hz h2z ⊢
-    rcases hz with xz | h'z
+  · rw [hasMFDerivWithinAt_iff] at hf ⊢
+    refine ⟨hf.1.insert, hf.2.insert.mono ?_⟩
+    rintro z ⟨hz, h'z⟩
+    simp only [mem_inter_iff, mem_preimage, mem_insert_iff] at hz ⊢
+    rcases hz with xz | h2z
     · left
       have : x ∈ (extChartAt I x).source := mem_extChartAt_source x
       exact (((extChartAt I x).eq_symm_apply this h'z).1 xz.symm).symm
-    · exact Or.inr ⟨h'z, h2z⟩
+    · exact Or.inr ⟨h2z, h'z⟩
   · apply hf.mono_of_mem_nhdsWithin ?_
     simp_rw [nhdsWithin_insert_of_ne h, self_mem_nhdsWithin]
 
@@ -806,14 +812,15 @@ end mdifferentiableOn_union
 lemma injective_fderivWithin_writtenInExtChartAt {f : M → M'} {s : Set M} {p : M}
     (hf : Injective (mfderiv[s] f p)) :
     Injective (fderivWithin 𝕜 (writtenInExtChartAt I I' p f)
-      ((extChartAt I p).symm ⁻¹' s ∩ range I) (extChartAt I p p)) := by
-  rw [mfderivWithin, ite_eq_left (mdifferentiableWithinAt_of_mfderivWithin_injective hf)] at hf
+      ((extChartAt I p).symm ⁻¹' s ∩ (extChartAt I p).target) (extChartAt I p p)) := by
+  rw [(mdifferentiableWithinAt_of_mfderivWithin_injective hf).mfderivWithin] at hf
   exact hf
 
 lemma isInvertible_fderivWithin_writtenInExtChartAt {f : M → M'} {p : M}
     (hf : (mfderiv% f p).IsInvertible) :
-    (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (range I) (extChartAt I p p)).IsInvertible := by
-  rw [mfderiv, ite_eq_left (mdifferentiableAt_of_mfderiv_injective hf.injective)] at hf
+    (fderivWithin 𝕜 (writtenInExtChartAt I I' p f) (extChartAt I p).target
+      (extChartAt I p p)).IsInvertible := by
+  rw [(mdifferentiableAt_of_mfderiv_injective hf.injective).mfderiv] at hf
   exact hf
 
 /-! ## Deriving continuity from differentiability on manifolds -/
@@ -857,27 +864,22 @@ lemma tangentMap_snd {X : TangentSpace% x} : (tangentMap% f X).snd = (mfderiv% f
 /-- If two sets coincide locally around `x`, except maybe at a point `y`, then their
 preimage under `extChartAt x` coincide locally, except maybe at `extChartAt I x x`. -/
 theorem preimage_extChartAt_eventuallyEqSet_compl_singleton (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
-    (extChartAt I x).symm ⁻¹' s ∩ range I =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
-    ((extChartAt I x).symm ⁻¹' t ∩ range I : Set E) := by
+    (extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target
+      =ᶠ[𝓝[{extChartAt I x x}ᶜ] (extChartAt I x x)]
+    ((extChartAt I x).symm ⁻¹' t ∩ (extChartAt I x).target : Set E) := by
   have : T1Space M := I.t1Space M
   obtain ⟨u, u_mem, hu⟩ : ∃ u ∈ 𝓝 x, u ∩ {x}ᶜ ⊆ {y | y ∈ s ↔ y ∈ t} :=
     mem_nhdsWithin_iff_exists_mem_nhds_inter.1 (nhdsWithin_compl_singleton_le x y h)
   rw [← extChartAt_to_inv (I := I) x] at u_mem
-  have B : (extChartAt I x).target ∪ (range I)ᶜ ∈ 𝓝 (extChartAt I x x) := by
-    rw [← nhdsWithin_univ, ← union_compl_self (range I), nhdsWithin_union]
-    apply Filter.union_mem_sup (extChartAt_target_mem_nhdsWithin x) self_mem_nhdsWithin
   apply mem_nhdsWithin_iff_exists_mem_nhds_inter.2
-    ⟨_, Filter.inter_mem ((continuousAt_extChartAt_symm x).preimage_mem_nhds u_mem) B, ?_⟩
+    ⟨_, (continuousAt_extChartAt_symm x).preimage_mem_nhds u_mem, ?_⟩
   rintro z ⟨hz, h'z⟩
-  simp only [mem_ofPred_eq]
-  by_cases hIz : z ∈ range I
-  · simp only [mem_inter_iff, mem_preimage, mem_union, mem_compl_iff, hIz, not_true_eq_false,
-      or_false, and_true] at hz ⊢
-    apply hu ⟨hz.1, ?_⟩
-    push _ ∈ _ at h'z ⊢
-    rw [eq_comm, (extChartAt I x).eq_symm_apply (by simp) hz.2]
-    exact Ne.symm h'z
-  · simp [hIz]
+  simp only [mem_ofPred_eq, mem_inter_iff, and_congr_left_iff]
+  intro hzt
+  apply hu ⟨hz, ?_⟩
+  push _ ∈ _ at h'z ⊢
+  rw [eq_comm, (extChartAt I x).eq_symm_apply (by simp) hzt]
+  exact Ne.symm h'z
 
 @[deprecated (since := "2026-08-14")]
 alias preimage_extChartAt_eventuallyEq_compl_singleton :=
@@ -916,8 +918,8 @@ are the same. -/
 theorem mfderivWithin_congr_set' (y : M) (h : s =ᶠ[𝓝[{y}ᶜ] x] t) :
     mfderiv[s] f x = mfderiv[t] f x := by
   by_cases hx : MDiffAt[s] f x
-  · simp only [mfderivWithin, hx, (mdifferentiableWithinAt_congr_set' y h).1 hx, ↓reduceIte]
-    apply fderivWithin_congr_set' (extChartAt I x x)
+  · simp only [mfderivWithin, hx, (mdifferentiableWithinAt_congr_set' y h).1 hx, ite_eq_left]
+    rw [fderivWithin_congr_set' (extChartAt I x x)]
     exact preimage_extChartAt_eventuallyEqSet_compl_singleton y h
   · simp [mfderivWithin, hx, ← mdifferentiableWithinAt_congr_set' y h]
 
@@ -950,11 +952,12 @@ theorem HasMFDerivWithinAt.congr_of_eventuallyEq
     HasMFDerivAt[s] f₁ x
       ((tangentSpaceCast I' (f x) (f₁ x) : TangentSpace I' (f x) →L[𝕜] TangentSpace I' (f₁ x))
         ∘L f') := by
+  rw [hasMFDerivWithinAt_iff] at h ⊢
   refine ⟨ContinuousWithinAt.congr_of_eventuallyEq h.1 h₁ hx, ?_⟩
   apply HasFDerivWithinAt.congr_of_eventuallyEq h.2
   · have :
       (extChartAt I x).symm ⁻¹' {y | f₁ y = f y} ∈
-        𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x :=
+        𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x :=
       extChartAt_preimage_mem_nhdsWithin h₁
     apply Filter.mem_of_superset this fun y => _
     simp +contextual only [hx, mfld_simps]
@@ -979,25 +982,25 @@ theorem HasMFDerivAt.congr_of_eventuallyEq_abuse (h : HasMFDerivAt% f x f') (h�
     HasMFDerivAt% f₁ x f' :=
   HasMFDerivAt.congr_of_eventuallyEq h h₁
 
-theorem mdifferentiableWithinAt_congr (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : f₁ x = f x) :
-    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
-  differentiableWithinAt_localInvariantProp.liftPropWithinAt_congr_iff h₁ hx
-
-theorem MDifferentiableWithinAt.congr_of_mem (h : MDiffAt[s] f x) (h₁ : ∀ y ∈ s, f₁ y = f y)
-    (hx : x ∈ s) : MDiffAt[s] f₁ x :=
-  differentiableWithinAt_localInvariantProp.liftPropWithinAt_congr_of_mem h h₁ hx
-
-theorem mdifferentiableWithinAt_congr_of_mem (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : x ∈ s) :
-    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
-  differentiableWithinAt_localInvariantProp.liftPropWithinAt_congr_iff_of_mem h₁ hx
-
-theorem Filter.EventuallyEq.mdifferentiablefWithinAt_iff (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) :
-    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
-  differentiableWithinAt_localInvariantProp.liftPropWithinAt_congr_iff_of_eventuallyEq h₁ hx
-
 theorem MDifferentiableWithinAt.congr_of_eventuallyEq (h : MDiffAt[s] f x) (h₁ : f₁ =ᶠ[𝓝[s] x] f)
     (hx : f₁ x = f x) : MDiffAt[s] f₁ x :=
   (h.hasMFDerivWithinAt.congr_of_eventuallyEq h₁ hx).mdifferentiableWithinAt
+
+theorem Filter.EventuallyEq.mdifferentiablefWithinAt_iff (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : f₁ x = f x) :
+    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
+  ⟨fun h ↦ h.congr_of_eventuallyEq h₁.symm hx.symm, fun h ↦ h.congr_of_eventuallyEq h₁ hx⟩
+
+theorem mdifferentiableWithinAt_congr (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : f₁ x = f x) :
+    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
+  Filter.EventuallyEq.mdifferentiablefWithinAt_iff (eventually_nhdsWithin_of_forall h₁) hx
+
+theorem MDifferentiableWithinAt.congr_of_mem (h : MDiffAt[s] f x) (h₁ : ∀ y ∈ s, f₁ y = f y)
+    (hx : x ∈ s) : MDiffAt[s] f₁ x :=
+  (mdifferentiableWithinAt_congr h₁ (h₁ x hx)).2 h
+
+theorem mdifferentiableWithinAt_congr_of_mem (h₁ : ∀ y ∈ s, f₁ y = f y) (hx : x ∈ s) :
+    MDiffAt[s] f₁ x ↔ MDiffAt[s] f x :=
+  mdifferentiableWithinAt_congr h₁ (h₁ x hx)
 
 theorem MDifferentiableWithinAt.congr_of_eventuallyEq_of_mem
     (h : MDiffAt[s] f x) (h₁ : f₁ =ᶠ[𝓝[s] x] f) (hx : x ∈ s) : MDiffAt[s] f₁ x :=
@@ -1029,13 +1032,13 @@ theorem MDifferentiableWithinAt.congr'
 
 theorem Filter.EventuallyEq.mdifferentiableAt_iff (h₁ : f₁ =ᶠ[𝓝 x] f) :
     MDiffAt f₁ x ↔ MDiffAt f x :=
-  differentiableWithinAt_localInvariantProp.liftPropAt_congr_iff_of_eventuallyEq h₁
+  Filter.EventuallyEq.mdifferentiablefWithinAt_iff (by rwa [nhdsWithin_univ]) h₁.self_of_nhds
 
 theorem MDifferentiableOn.congr (h : MDiff[s] f) (h₁ : ∀ y ∈ s, f₁ y = f y) : MDiff[s] f₁ :=
-  differentiableWithinAt_localInvariantProp.liftPropOn_congr h h₁
+  fun x hx ↦ (h x hx).congr_of_mem h₁ hx
 
 theorem mdifferentiableOn_congr (h₁ : ∀ y ∈ s, f₁ y = f y) : MDiff[s] f₁ ↔ MDiff[s] f :=
-  differentiableWithinAt_localInvariantProp.liftPropOn_congr_iff h₁
+  forall₂_congr fun _ hx ↦ mdifferentiableWithinAt_congr_of_mem h₁ hx
 
 theorem MDifferentiableOn.congr_mono (h : MDiff[s] f) (h' : ∀ x ∈ t, f₁ x = f x) (h₁ : t ⊆ s) :
     MDiff[t] f₁ := fun x hx =>
@@ -1131,17 +1134,18 @@ variable (x)
 theorem HasMFDerivWithinAt.comp (hg : HasMFDerivAt[u] g (f x) g')
     (hf : HasMFDerivAt[s] f x f') (hst : s ⊆ f ⁻¹' u) :
     HasMFDerivAt[s] (g ∘ f) x (g'.comp f') := by
+  rw [hasMFDerivWithinAt_iff] at *
   refine ⟨ContinuousWithinAt.comp hg.1 hf.1 hst, ?_⟩
   have A :
     HasFDerivWithinAt (writtenInExtChartAt I' I'' (f x) g ∘ writtenInExtChartAt I I' x f)
-      (ContinuousLinearMap.comp g' f' : E →L[𝕜] E'') ((extChartAt I x).symm ⁻¹' s ∩ range I)
+      (ContinuousLinearMap.comp g' f' : E →L[𝕜] E'')
+      ((extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target)
       ((extChartAt I x) x) := by
     have :
       (extChartAt I x).symm ⁻¹' f ⁻¹' (extChartAt I' (f x)).source ∈
-        𝓝[(extChartAt I x).symm ⁻¹' s ∩ range I] (extChartAt I x) x :=
+        𝓝[(extChartAt I x).symm ⁻¹' s ∩ (extChartAt I x).target] (extChartAt I x) x :=
       extChartAt_preimage_mem_nhdsWithin
         (hf.1.preimage_mem_nhdsWithin (extChartAt_source_mem_nhds _))
-    unfold HasMFDerivWithinAt at *
     rw [← hasFDerivWithinAt_inter' this, ← extChartAt_preimage_inter_eq] at hf ⊢
     rw [← writtenInExtChartAt_apply_extChartAt (I := I) (mem_extChartAt_source x)] at hg
     apply HasFDerivWithinAt.comp ((extChartAt I x) x) hg.2 hf.2 _
@@ -1165,11 +1169,8 @@ theorem HasMFDerivAt.comp_hasMFDerivWithinAt (hg : HasMFDerivAt% g (f x) g')
 
 theorem MDifferentiableWithinAt.comp (hg : MDiffAt[u] g (f x)) (hf : MDiffAt[s] f x)
     (h : s ⊆ f ⁻¹' u) : MDifferentiableWithinAt I I'' (g ∘ f) s x := by
-  rcases hf.prop with ⟨f', hf'⟩
-  have F : HasMFDerivAt[s] f x f' := ⟨hf.continuousWithinAt, hf'⟩
-  rcases hg.prop with ⟨g', hg'⟩
-  have G : HasMFDerivAt[u] g (f x) g' := ⟨hg.continuousWithinAt, hg'⟩
-  exact (HasMFDerivWithinAt.comp x G F h).mdifferentiableWithinAt
+  exact (HasMFDerivWithinAt.comp x hg.hasMFDerivWithinAt hf.hasMFDerivWithinAt
+    h).mdifferentiableWithinAt
 
 theorem MDifferentiableWithinAt.comp_of_eq
     {y : M'} (hg : MDiffAt[u] g y) (hf : MDiffAt[s] f x) (h : s ⊆ f ⁻¹' u) (hy : f x = y) :
