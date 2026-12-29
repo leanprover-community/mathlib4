@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear
 public import Mathlib.Topology.VectorBundle.Constructions
 
+import Mathlib.Geometry.Manifold.Notation
+
 /-! # `C^n` vector bundles
 
 This file defines `C^n` vector bundles over a manifold.
@@ -54,7 +56,7 @@ fields, etc.
 
 @[expose] public section
 
-assert_not_exists mfderiv
+assert_not_exists mfderiv_comp
 
 open Bundle Filter Set OpenPartialHomeomorph
 open Function (id_def)
@@ -160,9 +162,9 @@ namespace Bundle
 /-- Characterization of `C^n` functions into a vector bundle.
 Version at a point within a set. -/
 theorem contMDiffWithinAt_totalSpace_iff {f : M → TotalSpace F E} {s : Set M} {x₀ : M} :
-    ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n f s x₀ ↔
-      ContMDiffWithinAt IM IB n (fun x => (f x).proj) s x₀ ∧
-      ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) s x₀ := by
+    CMDiffAt[s] n f x₀ ↔
+      CMDiffAt[s] n (fun x => (f x).proj) x₀ ∧
+      CMDiffAt[s] n (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) x₀ := by
   simp +singlePass only [contMDiffWithinAt_iff_target]
   rw [and_and_and_comm, ← FiberBundle.continuousWithinAt_totalSpace, and_congr_right_iff]
   intro hf
@@ -184,17 +186,16 @@ alias contMDiffWithinAt_totalSpace := contMDiffWithinAt_totalSpace_iff
 
 /-- Characterization of `C^n` functions into a vector bundle. Version at a point. -/
 theorem contMDiffAt_totalSpace_iff {f : M → TotalSpace F E} {x₀ : M} :
-    ContMDiffAt IM (IB.prod 𝓘(𝕜, F)) n f x₀ ↔
-      ContMDiffAt IM IB n (fun x ↦ (f x).proj) x₀ ∧
-        ContMDiffAt IM 𝓘(𝕜, F) n (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) x₀ := by
+    CMDiffAt n f x₀ ↔
+      CMDiffAt n (fun x ↦ (f x).proj) x₀ ∧
+        CMDiffAt n (fun x ↦ (trivializationAt F E (f x₀).proj (f x)).2) x₀ := by
   simp_rw [← contMDiffWithinAt_univ]; exact contMDiffWithinAt_totalSpace_iff
 
 @[deprecated (since := "2026-11-02")] alias contMDiffAt_totalSpace := contMDiffAt_totalSpace_iff
 
 /-- Characterization of `C^n` sections within a set at a point of a vector bundle. -/
 theorem contMDiffWithinAt_section_iff {s : ∀ x, E x} {a : Set B} {x₀ : B} :
-    ContMDiffWithinAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) a x₀ ↔
-      ContMDiffWithinAt IB 𝓘(𝕜, F) n (fun x ↦ (trivializationAt F E x₀ ⟨x, s x⟩).2) a x₀ := by
+    CMDiffAt[a] n (T% s) x₀ ↔ CMDiffAt[a] n (fun x ↦ (trivializationAt F E x₀ ⟨x, s x⟩).2) x₀ := by
   simp_rw [contMDiffWithinAt_totalSpace_iff, and_iff_right_iff_imp]
   intro; exact contMDiffWithinAt_id
 
@@ -203,28 +204,26 @@ alias contMDiffWithinAt_section := contMDiffWithinAt_section_iff
 
 /-- Characterization of `C^n` sections of a vector bundle. -/
 theorem contMDiffAt_section_iff {s : ∀ x, E x} (x₀ : B) :
-    ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) x₀ ↔
-      ContMDiffAt IB 𝓘(𝕜, F) n (fun x ↦ (trivializationAt F E x₀ ⟨x, s x⟩).2) x₀ := by
+    CMDiffAt n (T% s) x₀ ↔ CMDiffAt n (fun x ↦ (trivializationAt F E x₀ ⟨x, s x⟩).2) x₀ := by
   simp_rw [contMDiffAt_totalSpace_iff, and_iff_right_iff_imp]; intro; exact contMDiffAt_id
 
 @[deprecated (since := "2026-11-02")] alias contMDiffAt_section := contMDiffAt_section_iff
 
 variable (E)
 
-theorem contMDiff_proj : ContMDiff (IB.prod 𝓘(𝕜, F)) IB n (π F E) := fun x ↦ by
-  have : ContMDiffAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n id x := contMDiffAt_id
+theorem contMDiff_proj : CMDiff n (π F E) := fun x ↦ by
+  have : CMDiffAt n (id : TotalSpace F E → TotalSpace F E) x := contMDiffAt_id
   rw [contMDiffAt_totalSpace_iff] at this
   exact this.1
 
-theorem contMDiffOn_proj {s : Set (TotalSpace F E)} :
-    ContMDiffOn (IB.prod 𝓘(𝕜, F)) IB n (π F E) s :=
+theorem contMDiffOn_proj {s : Set (TotalSpace F E)} : CMDiff[s] n (π F E) :=
   (contMDiff_proj E).contMDiffOn
 
-theorem contMDiffAt_proj {p : TotalSpace F E} : ContMDiffAt (IB.prod 𝓘(𝕜, F)) IB n (π F E) p :=
+theorem contMDiffAt_proj {p : TotalSpace F E} : CMDiffAt n (π F E) p :=
   (contMDiff_proj E).contMDiffAt
 
 theorem contMDiffWithinAt_proj {s : Set (TotalSpace F E)} {p : TotalSpace F E} :
-    ContMDiffWithinAt (IB.prod 𝓘(𝕜, F)) IB n (π F E) s p :=
+    CMDiffAt[s] n (π F E) p :=
   (contMDiffAt_proj E).contMDiffWithinAt
 
 section
@@ -232,7 +231,7 @@ section
 variable (𝕜) [∀ x, AddCommMonoid (E x)]
 variable [∀ x, Module 𝕜 (E x)] [VectorBundle 𝕜 F E]
 
-theorem contMDiff_zeroSection : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (zeroSection F E) := by
+theorem contMDiff_zeroSection : CMDiff n (zeroSection F E) := by
   intro x
   unfold zeroSection
   rw [contMDiffAt_section_iff]
@@ -241,15 +240,13 @@ theorem contMDiff_zeroSection : ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (zeroSect
     (mem_baseSet_trivializationAt F E x)] with y hy
     using congr($((trivializationAt F E x).zeroSection 𝕜 hy).snd)
 
-theorem contMDiffOn_zeroSection {t : Set B} :
-    ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (zeroSection F E) t :=
+theorem contMDiffOn_zeroSection {t : Set B} : CMDiff[t] n (zeroSection F E) :=
   (contMDiff_zeroSection _ _).contMDiffOn
 
-theorem contMDiffAt_zeroSection {x : B} : ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (zeroSection F E) x :=
+theorem contMDiffAt_zeroSection {x : B} : CMDiffAt n (zeroSection F E) x :=
   (contMDiff_zeroSection _ _).contMDiffAt
 
-theorem contMDiffWithinAt_zeroSection {t : Set B} {x : B} :
-    ContMDiffWithinAt IB (IB.prod 𝓘(𝕜, F)) n (zeroSection F E) t x :=
+theorem contMDiffWithinAt_zeroSection {t : Set B} {x : B} : CMDiffAt[t] n (zeroSection F E) x :=
   (contMDiff_zeroSection _ _ x).contMDiffWithinAt
 
 end
@@ -257,8 +254,7 @@ end
 variable {s : ∀ x, E x} {u : Set B} {x : B}
 
 @[nontriviality]
-lemma contMDiffWithinAt_section_of_subsingleton [Subsingleton F] :
-    ContMDiffWithinAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) u x := by
+lemma contMDiffWithinAt_section_of_subsingleton [Subsingleton F] : CMDiffAt[u] n (T% s) x := by
   rw [contMDiffWithinAt_section_iff]
   apply contMDiffWithinAt_const |>.congr
   · intro y _
@@ -266,19 +262,16 @@ lemma contMDiffWithinAt_section_of_subsingleton [Subsingleton F] :
   rfl
 
 @[nontriviality]
-lemma contMDiffAt_section_of_subsingleton [Subsingleton F] :
-    ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) x := by
+lemma contMDiffAt_section_of_subsingleton [Subsingleton F] : CMDiffAt n (T% s) x := by
   rw [← contMDiffWithinAt_univ]
   apply contMDiffWithinAt_section_of_subsingleton
 
 @[nontriviality]
-lemma contMDiffOn_section_of_subsingleton [Subsingleton F] :
-    ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) u :=
+lemma contMDiffOn_section_of_subsingleton [Subsingleton F] : CMDiff[u] n (T% s) :=
   fun _x _hx ↦ contMDiffWithinAt_section_of_subsingleton ..
 
 @[nontriviality]
-lemma contMDiff_section_of_subsingleton [Subsingleton F] :
-    ContMDiff IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) :=
+lemma contMDiff_section_of_subsingleton [Subsingleton F] : CMDiff n (T% s) :=
   fun _x ↦ contMDiffAt_section_of_subsingleton ..
 
 end Bundle
@@ -307,8 +300,7 @@ then `ContMDiffVectorBundle n F E IB` registers that the bundle is `C^n`, in the
 class ContMDiffVectorBundle : Prop where
   protected contMDiffOn_coordChangeL :
     ∀ (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e'],
-      ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F))
-        (e.baseSet ∩ e'.baseSet)
+      CMDiff[e.baseSet ∩ e'.baseSet] n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F))
 
 variable {F E} in
 protected theorem ContMDiffVectorBundle.of_le {m n : ℕ∞ω} (hmn : m ≤ n)
@@ -339,13 +331,12 @@ variable {F E}
 variable (e e' : Trivialization F (π F E)) [MemTrivializationAtlas e] [MemTrivializationAtlas e']
 
 theorem contMDiffOn_coordChangeL :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F))
-      (e.baseSet ∩ e'.baseSet) :=
+    CMDiff[e.baseSet ∩ e'.baseSet] n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F)) :=
   ContMDiffVectorBundle.contMDiffOn_coordChangeL e e'
 
 theorem contMDiffOn_symm_coordChangeL :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (fun b : B => ((e.coordChangeL 𝕜 e' b).symm : F →L[𝕜] F))
-      (e.baseSet ∩ e'.baseSet) := by
+    CMDiff[e.baseSet ∩ e'.baseSet] n
+      (fun b : B => ((e.coordChangeL 𝕜 e' b).symm : F →L[𝕜] F)) := by
   rw [inter_comm]
   refine (ContMDiffVectorBundle.contMDiffOn_coordChangeL e' e).congr fun b hb ↦ ?_
   rw [e.symm_coordChangeL e' hb]
@@ -353,36 +344,32 @@ theorem contMDiffOn_symm_coordChangeL :
 variable {e e'}
 
 theorem contMDiffAt_coordChangeL {x : B} (h : x ∈ e.baseSet) (h' : x ∈ e'.baseSet) :
-    ContMDiffAt IB 𝓘(𝕜, F →L[𝕜] F) n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F)) x :=
+    CMDiffAt n (fun b : B => (e.coordChangeL 𝕜 e' b : F →L[𝕜] F)) x :=
   (contMDiffOn_coordChangeL e e').contMDiffAt <|
     (e.open_baseSet.inter e'.open_baseSet).mem_nhds ⟨h, h'⟩
 
 variable {s : Set M} {f : M → B} {g : M → F} {x : M}
 
-protected theorem ContMDiffWithinAt.coordChangeL
-    (hf : ContMDiffWithinAt IM IB n f s x) (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    ContMDiffWithinAt IM 𝓘(𝕜, F →L[𝕜] F) n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) s x :=
+protected theorem ContMDiffWithinAt.coordChangeL (hf : CMDiffAt[s] n f x) (he : f x ∈ e.baseSet)
+    (he' : f x ∈ e'.baseSet) : CMDiffAt[s] n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) x :=
   (contMDiffAt_coordChangeL he he').comp_contMDiffWithinAt _ hf
 
-protected nonrec theorem ContMDiffAt.coordChangeL
-    (hf : ContMDiffAt IM IB n f x) (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    ContMDiffAt IM 𝓘(𝕜, F →L[𝕜] F) n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) x :=
+protected nonrec theorem ContMDiffAt.coordChangeL (hf : CMDiffAt n f x) (he : f x ∈ e.baseSet)
+    (he' : f x ∈ e'.baseSet) : CMDiffAt n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) x :=
   hf.coordChangeL he he'
 
-protected theorem ContMDiffOn.coordChangeL
-    (hf : ContMDiffOn IM IB n f s) (he : MapsTo f s e.baseSet) (he' : MapsTo f s e'.baseSet) :
-    ContMDiffOn IM 𝓘(𝕜, F →L[𝕜] F) n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) s :=
+protected theorem ContMDiffOn.coordChangeL (hf : CMDiff[s] n f) (he : MapsTo f s e.baseSet)
+    (he' : MapsTo f s e'.baseSet) : CMDiff[s] n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) :=
   fun x hx ↦ (hf x hx).coordChangeL (he hx) (he' hx)
 
 protected theorem ContMDiff.coordChangeL
-    (hf : ContMDiff IM IB n f) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
-    ContMDiff IM 𝓘(𝕜, F →L[𝕜] F) n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) := fun x ↦
+    (hf : CMDiff n f) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
+    CMDiff n (fun y ↦ (e.coordChangeL 𝕜 e' (f y) : F →L[𝕜] F)) := fun x ↦
   (hf x).coordChangeL (he x) (he' x)
 
-protected theorem ContMDiffWithinAt.coordChange
-    (hf : ContMDiffWithinAt IM IB n f s x) (hg : ContMDiffWithinAt IM 𝓘(𝕜, F) n g s x)
+protected theorem ContMDiffWithinAt.coordChange (hf : CMDiffAt[s] n f x) (hg : CMDiffAt[s] n g x)
     (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
-    ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun y ↦ e.coordChange e' (f y) (g y)) s x := by
+    CMDiffAt[s] n (fun y ↦ e.coordChange e' (f y) (g y)) x := by
   refine ((hf.coordChangeL he he').clm_apply hg).congr_of_eventuallyEq ?_ ?_
   · have : e.baseSet ∩ e'.baseSet ∈ 𝓝 (f x) :=
      (e.open_baseSet.inter e'.open_baseSet).mem_nhds ⟨he, he'⟩
@@ -390,28 +377,27 @@ protected theorem ContMDiffWithinAt.coordChange
     exact (Trivialization.coordChangeL_apply' e e' hy (g y)).symm
   · exact (Trivialization.coordChangeL_apply' e e' ⟨he, he'⟩ (g x)).symm
 
-protected nonrec theorem ContMDiffAt.coordChange
-    (hf : ContMDiffAt IM IB n f x) (hg : ContMDiffAt IM 𝓘(𝕜, F) n g x) (he : f x ∈ e.baseSet)
-    (he' : f x ∈ e'.baseSet) :
-    ContMDiffAt IM 𝓘(𝕜, F) n (fun y ↦ e.coordChange e' (f y) (g y)) x :=
+protected nonrec theorem ContMDiffAt.coordChange (hf : CMDiffAt n f x) (hg : CMDiffAt n g x)
+    (he : f x ∈ e.baseSet) (he' : f x ∈ e'.baseSet) :
+    CMDiffAt n (fun y ↦ e.coordChange e' (f y) (g y)) x :=
   hf.coordChange hg he he'
 
-protected theorem ContMDiffOn.coordChange (hf : ContMDiffOn IM IB n f s)
-    (hg : ContMDiffOn IM 𝓘(𝕜, F) n g s) (he : MapsTo f s e.baseSet) (he' : MapsTo f s e'.baseSet) :
-    ContMDiffOn IM 𝓘(𝕜, F) n (fun y ↦ e.coordChange e' (f y) (g y)) s := fun x hx ↦
+protected theorem ContMDiffOn.coordChange (hf : CMDiff[s] n f)
+    (hg : CMDiff[s] n g) (he : MapsTo f s e.baseSet) (he' : MapsTo f s e'.baseSet) :
+    CMDiff[s] n (fun y ↦ e.coordChange e' (f y) (g y)) := fun x hx ↦
   (hf x hx).coordChange (hg x hx) (he hx) (he' hx)
 
-protected theorem ContMDiff.coordChange (hf : ContMDiff IM IB n f)
-    (hg : ContMDiff IM 𝓘(𝕜, F) n g) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
-    ContMDiff IM 𝓘(𝕜, F) n (fun y ↦ e.coordChange e' (f y) (g y)) := fun x ↦
+protected theorem ContMDiff.coordChange (hf : CMDiff n f)
+    (hg : CMDiff n g) (he : ∀ x, f x ∈ e.baseSet) (he' : ∀ x, f x ∈ e'.baseSet) :
+    CMDiff n (fun y ↦ e.coordChange e' (f y) (g y)) := fun x ↦
   (hf x).coordChange (hg x) (he x) (he' x)
 
 variable (e e')
 
 variable (IB) in
 theorem Bundle.Trivialization.contMDiffOn_symm_trans :
-    ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
-      (e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph) (e.target ∩ e'.target) := by
+    CMDiff[e.target ∩ e'.target] n
+      (e.toOpenPartialHomeomorph.symm ≫ₕ e'.toOpenPartialHomeomorph) := by
   have Hmaps : MapsTo Prod.fst (e.target ∩ e'.target) (e.baseSet ∩ e'.baseSet) := fun x hx ↦
     ⟨e.mem_target.1 hx.1, e'.mem_target.1 hx.2⟩
   rw [mapsTo_inter] at Hmaps
@@ -427,27 +413,21 @@ theorem Bundle.Trivialization.contMDiffOn_symm_trans :
 variable {e e'}
 
 theorem ContMDiffWithinAt.change_section_trivialization {f : M → TotalSpace F E}
-    (hp : ContMDiffWithinAt IM IB n (π F E ∘ f) s x)
-    (hf : ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun y ↦ (e (f y)).2) s x)
-    (he : f x ∈ e.source) (he' : f x ∈ e'.source) :
-    ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun y ↦ (e' (f y)).2) s x := by
+    (hp : CMDiffAt[s] n (π F E ∘ f) x) (hf : CMDiffAt[s] n (fun y ↦ (e (f y)).2) x)
+    (he : f x ∈ e.source) (he' : f x ∈ e'.source) : CMDiffAt[s] n (fun y ↦ (e' (f y)).2) x := by
   rw [Trivialization.mem_source] at he he'
   refine (hp.coordChange hf he he').congr_of_eventuallyEq ?_ (by simp [he])
   filter_upwards [hp.continuousWithinAt (e.open_baseSet.mem_nhds he)] with y hy
   simp_all
 
 theorem Bundle.Trivialization.contMDiffWithinAt_snd_comp_iff₂ {f : M → TotalSpace F E}
-    (hp : ContMDiffWithinAt IM IB n (π F E ∘ f) s x)
-    (he : f x ∈ e.source) (he' : f x ∈ e'.source) :
-    ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun y ↦ (e (f y)).2) s x ↔
-      ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun y ↦ (e' (f y)).2) s x :=
+    (hp : CMDiffAt[s] n (π F E ∘ f) x) (he : f x ∈ e.source) (he' : f x ∈ e'.source) :
+    CMDiffAt[s] n (fun y ↦ (e (f y)).2) x ↔ CMDiffAt[s] n (fun y ↦ (e' (f y)).2) x :=
   ⟨(hp.change_section_trivialization · he he'), (hp.change_section_trivialization · he' he)⟩
 
 theorem Bundle.Trivialization.contMDiffAt_snd_comp_iff₂ {f : M → TotalSpace F E}
-    (hp : ContMDiffAt IM IB n (π F E ∘ f) x)
-    (he : f x ∈ e.source) (he' : f x ∈ e'.source) :
-    ContMDiffAt IM 𝓘(𝕜, F) n (fun y ↦ (e (f y)).2) x ↔
-      ContMDiffAt IM 𝓘(𝕜, F) n (fun y ↦ (e' (f y)).2) x := by
+    (hp : CMDiffAt n (π F E ∘ f) x) (he : f x ∈ e.source) (he' : f x ∈ e'.source) :
+    CMDiffAt n (fun y ↦ (e (f y)).2) x ↔ CMDiffAt n (fun y ↦ (e' (f y)).2) x := by
   simpa [← contMDiffWithinAt_univ] using e.contMDiffWithinAt_snd_comp_iff₂ hp he he'
 
 end ContMDiffCoordChange
@@ -496,55 +476,44 @@ variable {e : Trivialization F (π F E)} [MemTrivializationAtlas e]
 
 namespace Bundle.Trivialization
 
-theorem contMDiffWithinAt_iff {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
-    (he : f x₀ ∈ e.source) :
-    ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F)) n f s x₀ ↔
-      ContMDiffWithinAt IM IB n (fun x => (f x).proj) s x₀ ∧
-      ContMDiffWithinAt IM 𝓘(𝕜, F) n (fun x ↦ (e (f x)).2) s x₀ :=
+theorem contMDiffWithinAt_iff {f : M → TotalSpace F E} {s : Set M} {x₀ : M} (he : f x₀ ∈ e.source) :
+    CMDiffAt[s] n f x₀ ↔
+      CMDiffAt[s] n (fun x => (f x).proj) x₀ ∧ CMDiffAt[s] n (fun x ↦ (e (f x)).2) x₀ :=
   contMDiffWithinAt_totalSpace_iff.trans <| and_congr_right fun h ↦
     Trivialization.contMDiffWithinAt_snd_comp_iff₂ h FiberBundle.mem_trivializationAt_proj_source he
 
 theorem contMDiffAt_iff {f : M → TotalSpace F E} {x₀ : M} (he : f x₀ ∈ e.source) :
-    ContMDiffAt IM (IB.prod 𝓘(𝕜, F)) n f x₀ ↔
-      ContMDiffAt IM IB n (fun x => (f x).proj) x₀ ∧
-      ContMDiffAt IM 𝓘(𝕜, F) n (fun x ↦ (e (f x)).2) x₀ :=
+    CMDiffAt n f x₀ ↔ CMDiffAt n (fun x => (f x).proj) x₀ ∧ CMDiffAt n (fun x ↦ (e (f x)).2) x₀ :=
   e.contMDiffWithinAt_iff he
 
-theorem contMDiffOn_iff {f : M → TotalSpace F E} {s : Set M}
-    (he : MapsTo f s e.source) :
-    ContMDiffOn IM (IB.prod 𝓘(𝕜, F)) n f s ↔
-      ContMDiffOn IM IB n (fun x => (f x).proj) s ∧
-      ContMDiffOn IM 𝓘(𝕜, F) n (fun x ↦ (e (f x)).2) s := by
+theorem contMDiffOn_iff {f : M → TotalSpace F E} {s : Set M} (he : MapsTo f s e.source) :
+    CMDiff[s] n f ↔ CMDiff[s] n (fun x => (f x).proj) ∧ CMDiff[s] n (fun x ↦ (e (f x)).2) := by
   simp only [ContMDiffOn, ← forall_and]
   exact forall₂_congr fun x hx ↦ e.contMDiffWithinAt_iff (he hx)
 
 theorem contMDiff_iff {f : M → TotalSpace F E} (he : ∀ x, f x ∈ e.source) :
-    ContMDiff IM (IB.prod 𝓘(𝕜, F)) n f ↔
-      ContMDiff IM IB n (fun x => (f x).proj) ∧
-      ContMDiff IM 𝓘(𝕜, F) n (fun x ↦ (e (f x)).2) :=
+    CMDiff n f ↔ CMDiff n (fun x => (f x).proj) ∧ CMDiff n (fun x ↦ (e (f x)).2) :=
   (forall_congr' fun x ↦ e.contMDiffAt_iff (he x)).trans forall_and
 
 theorem contMDiffOn (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
-    ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e e.source := by
-  have : ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n id e.source := contMDiffOn_id
+    CMDiff[e.source] n e := by
+  have : CMDiff[e.source] n (id : TotalSpace F E → TotalSpace F E) := contMDiffOn_id
   rw [e.contMDiffOn_iff (mapsTo_id _)] at this
   exact (this.1.prodMk this.2).congr fun x hx ↦ (e.mk_proj_snd hx).symm
 
-theorem contMDiffAt (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
-    {x} (hx : x ∈ e.source) :
-    ContMDiffAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e x :=
+theorem contMDiffAt (e : Trivialization F (π F E)) [MemTrivializationAtlas e] {x}
+    (hx : x ∈ e.source) : CMDiffAt n e x :=
   e.contMDiffOn.contMDiffAt (e.open_source.mem_nhds hx)
 
 theorem contMDiffOn_symm (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
-    ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e.toOpenPartialHomeomorph.symm e.target := by
+    CMDiff[e.target] n e.toOpenPartialHomeomorph.symm := by
   rw [e.contMDiffOn_iff e.toOpenPartialHomeomorph.mapsTo_symm]
   refine ⟨contMDiffOn_fst.congr fun x hx ↦ e.proj_symm_apply hx,
     contMDiffOn_snd.congr fun x hx ↦ ?_⟩
   rw [e.apply_symm_apply hx]
 
-theorem contMDiffAt_symm (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
-    {x} (hx : x ∈ e.target) :
-    ContMDiffAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n e.toOpenPartialHomeomorph.symm x :=
+theorem contMDiffAt_symm (e : Trivialization F (π F E)) [MemTrivializationAtlas e] {x}
+    (hx : x ∈ e.target) : CMDiffAt n e.toOpenPartialHomeomorph.symm x :=
   e.contMDiffOn_symm.contMDiffAt (e.open_target.mem_nhds hx)
 
 /-- Smoothness of a `C^n` section at `x₀` within a set `a` can be determined
@@ -552,10 +521,9 @@ using any trivialisation whose `baseSet` contains `x₀`. -/
 theorem contMDiffWithinAt_section_iff {s : ∀ x, E x} (a : Set B) {x₀ : B}
     {e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B)}
     [MemTrivializationAtlas e] (hx₀ : x₀ ∈ e.baseSet) :
-    ContMDiffWithinAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) a x₀ ↔
-      ContMDiffWithinAt IB 𝓘(𝕜, F) n (fun x ↦ (e ⟨x, s x⟩).2) a x₀ := by
+    CMDiffAt[a] n (T% s) x₀ ↔ CMDiffAt[a] n (fun x ↦ (e ⟨x, s x⟩).2) x₀ := by
   rw [e.contMDiffWithinAt_iff]
-  · change ContMDiffWithinAt IB IB n id a x₀ ∧ _ ↔ _
+  · change CMDiffAt[a] n (id : B → B) x₀ ∧ _ ↔ _
     simp [contMDiffWithinAt_id]
   · rwa [mem_source]
 
@@ -567,8 +535,7 @@ using any trivialisation whose `baseSet` contains `x₀`. -/
 theorem contMDiffAt_section_iff {s : ∀ x, E x} {x₀ : B}
     (e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     [MemTrivializationAtlas e] (hx₀ : x₀ ∈ e.baseSet) :
-    ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) x₀ ↔
-      ContMDiffAt IB 𝓘(𝕜, F) n (fun x ↦ (e ⟨x, s x⟩).2) x₀ := by
+    CMDiffAt n (T% s) x₀ ↔ CMDiffAt n (fun x ↦ (e ⟨x, s x⟩).2) x₀ := by
   simp_rw [← contMDiffWithinAt_univ]
   exact e.contMDiffWithinAt_section_iff univ hx₀
 
@@ -579,8 +546,7 @@ using any trivialisation whose `baseSet` contains `s`. -/
 theorem contMDiffOn_section_iff {s : ∀ x, E x} {a : Set B}
     (e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     [MemTrivializationAtlas e] (ha : IsOpen a) (ha' : a ⊆ e.baseSet) :
-    ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) a ↔
-      ContMDiffOn IB 𝓘(𝕜, F) n (fun x ↦ (e ⟨x, s x⟩).2) a := by
+    CMDiff[a] n (T% s) ↔ CMDiff[a] n (fun x ↦ (e ⟨x, s x⟩).2) := by
   refine ⟨fun h x hx ↦ ?_, fun h x hx ↦ ?_⟩ <;>
   have := (h x hx).contMDiffAt <| ha.mem_nhds hx
   · exact ((e.contMDiffAt_section_iff (ha' hx)).mp this).contMDiffWithinAt
@@ -591,8 +557,7 @@ can be determined using `e`. -/
 theorem contMDiffOn_section_baseSet_iff {s : ∀ x, E x}
     (e : Trivialization F (Bundle.TotalSpace.proj : Bundle.TotalSpace F E → B))
     [MemTrivializationAtlas e] :
-    ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) e.baseSet ↔
-      ContMDiffOn IB 𝓘(𝕜, F) n (fun x ↦ (e ⟨x, s x⟩).2) e.baseSet :=
+    CMDiff[e.baseSet] n (T% s) ↔ CMDiff[e.baseSet] n (fun x ↦ (e ⟨x, s x⟩).2) :=
   e.contMDiffOn_section_iff e.open_baseSet subset_rfl
 
 end Bundle.Trivialization
@@ -609,10 +574,10 @@ variable {ι : Type*} (Z : VectorBundleCore 𝕜 B F ι)
 /-- Mixin for a `VectorBundleCore` stating that transition functions are `C^n`. -/
 class IsContMDiff (IB : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) : Prop where
   contMDiffOn_coordChange :
-    ∀ i j, ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j)
+    ∀ i j, CMDiff[Z.baseSet i ∩ Z.baseSet j] n (Z.coordChange i j)
 
 theorem contMDiffOn_coordChange (IB : ModelWithCorners 𝕜 EB HB) [h : Z.IsContMDiff IB n] (i j : ι) :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (Z.coordChange i j) (Z.baseSet i ∩ Z.baseSet j) :=
+    CMDiff[Z.baseSet i ∩ Z.baseSet j] n (Z.coordChange i j) :=
   h.contMDiffOn_coordChange i j
 
 variable [Z.IsContMDiff IB n]
@@ -685,7 +650,7 @@ class IsContMDiff (a : VectorPrebundle 𝕜 F E) (n : ℕ∞ω) : Prop where
   exists_contMDiffCoordChange :
     ∀ e ∈ a.pretrivializationAtlas, ∀ e' ∈ a.pretrivializationAtlas,
       ∃ f : B → F →L[𝕜] F,
-        ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n f (e.baseSet ∩ e'.baseSet) ∧
+        CMDiff[e.baseSet ∩ e'.baseSet] n f ∧
           ∀ (b : B) (_ : b ∈ e.baseSet ∩ e'.baseSet) (v : F),
             f b v = (e' ⟨b, e.symm b v⟩).2
 
@@ -701,8 +666,7 @@ variable (IB n) in
 
 theorem contMDiffOn_contMDiffCoordChange (he : e ∈ a.pretrivializationAtlas)
     (he' : e' ∈ a.pretrivializationAtlas) :
-    ContMDiffOn IB 𝓘(𝕜, F →L[𝕜] F) n (a.contMDiffCoordChange n IB he he')
-      (e.baseSet ∩ e'.baseSet) :=
+    CMDiff[e.baseSet ∩ e'.baseSet] n (a.contMDiffCoordChange n IB he he') :=
   (Classical.choose_spec (ha.exists_contMDiffCoordChange e he e' he')).1
 
 theorem contMDiffCoordChange_apply (he : e ∈ a.pretrivializationAtlas)
