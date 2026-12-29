@@ -368,7 +368,7 @@ lemma δ_comp_whiskerLeft_δ (X Y Z : C) :
 
 variable {F} in
 /-- A functor that is isomorphic to an oplax monoidal functor is oplax monoidal. -/
-@[reducible, simps]
+@[instance_reducible, simps]
 def ofIso {G : C ⥤ D} (e : F ≅ G) : G.OplaxMonoidal where
   η := e.inv.app _ ≫ η F
   δ X Y := e.inv.app _ ≫ δ F X Y ≫ (e.hom.app _ ⊗ₘ e.hom.app _)
