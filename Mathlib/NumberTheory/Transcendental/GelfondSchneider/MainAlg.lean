@@ -32,9 +32,9 @@ the height bounds on `A` and on the solution vector `η` that Siegel's lemma ret
 
 ## References
 
-* [Hua, L.-K., *Introduction to number theory*][hua1982house], pp. 488-493.
-* A. O. Gelfond, *Sur le septième Problème de Hilbert*, 1934.
-* T. Schneider, *Transzendenzuntersuchungen periodischer Funktionen*, 1935.
+* {cite "hua1982house"}[Hua, L.-K., _Introduction to number theory_], pp. 488-493.
+* A. O. Gelfond, _Sur le septième Problème de Hilbert_, 1934.
+* T. Schneider, _Transzendenzuntersuchungen periodischer Funktionen_, 1935.
 -/
 
 @[expose] public section
@@ -300,6 +300,7 @@ lemma map_A : algebraMap (𝓞 K) K (A α' β' γ' q u t) =
     cCoeffs α' β' γ' q • systemCoeffs α' β' γ' q u t :=
   (rfl)
 
+omit [NumberField K] in
 include hirr σ habc in
 lemma a_add_b_smul_β'_ne_zero : ((a q t : K) + b q t • β') ≠ 0 := fun H ↦
   hirr (-(a q t : ℤ)) (b q t) <| by
@@ -479,7 +480,7 @@ include α β σ α' β' γ' hirr htriv habc hq0 h2mq in
 entries have controlled house. -/
 theorem exists_eta :
     ∃ ξ : Fin (q * q) → 𝓞 K, ξ ≠ 0 ∧ (A α' β' γ' q).mulVec ξ = 0 ∧
-      ∀ l, house (ξ l).1 ≤ house.c₁ K * ((house.c₁ K * ↑(q * q) *
+      ∀ l, house (ξ l).val ≤ house.siegelConst K * ((house.siegelConst K * ↑(q * q) *
         (c₃ α' β' γ' ^ (n K q : ℝ) * (n K q : ℝ) ^ (((n K q : ℝ) - 1) / 2))) ^
         ((↑(m K * n K q) : ℝ) / (↑(q * q) - ↑(m K * n K q)))) :=
   house.exists_ne_zero_int_vec_house_le K (A α' β' γ' q)
@@ -494,21 +495,21 @@ def η : Fin (q * q) → 𝓞 K :=
   (exists_eta α β σ α' β' γ' hirr htriv habc q hq0 h2mq).choose
 
 /-- The Siegel factor `c₁(K)² · 2m` is at least `1`. -/
-lemma one_le_houseC₁_sq_mul : (1 : ℝ) ≤ house.c₁ K * house.c₁ K * 2 * m K := by
-  have h1 := house.one_le_c₁ K
+lemma one_le_houseC₁_sq_mul : (1 : ℝ) ≤ house.siegelConst K * house.siegelConst K * 2 * m K := by
+  have h1 := house.one_le_siegelConst K
   have hm : (1 : ℝ) ≤ (m K : ℝ) := mod_cast one_le_m K
   nlinarith
 
 /-- A real-valued bounding constant used to bound the norm (house) of the
 solution vector `η`. -/
-def c₄ : ℝ := house.c₁ K * house.c₁ K * 2 * m K * c₃ α' β' γ'
+def c₄ : ℝ := house.siegelConst K * house.siegelConst K * 2 * m K * c₃ α' β' γ'
 
 include hq0 h2mq in
 /-- The bound on the entries of `η` supplied by Siegel's lemma. -/
 lemma η_spec (t : Fin (q * q)) :
     house (algebraMap (𝓞 K) K
         (η (K := K) α β σ α' β' γ' hirr htriv habc q hq0 h2mq t)) ≤
-      house.c₁ K * (house.c₁ K * ↑(q * q) *
+      house.siegelConst K * (house.siegelConst K * ↑(q * q) *
         (c₃ α' β' γ' ^ (n K q : ℝ) * (n K q : ℝ) ^ (((n K q : ℝ) - 1) / 2))) ^
         ((↑(m K * n K q) : ℝ) / (↑(q * q) - ↑(m K * n K q))) :=
   (exists_eta α β σ α' β' γ' hirr htriv habc q hq0 h2mq).choose_spec.2.2 t
@@ -526,11 +527,11 @@ lemma house_eta_le_c₄_pow :
       (n K q : ℝ) ^ (((n K q : ℝ) + 1) / 2) := by
     rw [show ((n K q : ℝ) + 1) / 2 = 1 + ((n K q : ℝ) - 1) / 2 from by ring,
       rpow_one_add' (by positivity) (ne_of_gt (by linarith))]
-  calc _ ≤ house.c₁ K * (house.c₁ K * ↑(q * q) *
+  calc _ ≤ house.siegelConst K * (house.siegelConst K * ↑(q * q) *
             (c₃ α' β' γ' ^ (n K q : ℝ) *
             (n K q : ℝ) ^ (((n K q : ℝ) - 1) / 2))) ^
             ((↑(m K * n K q) : ℝ) / (↑(q * q) - ↑(m K * n K q))) := ?_
-      _ = house.c₁ K * house.c₁ K * 2 * m K *
+      _ = house.siegelConst K * house.siegelConst K * 2 * m K *
             c₃ α' β' γ' ^ (n K q : ℝ) * ((n K q : ℝ) *
             (n K q : ℝ) ^ (((n K q : ℝ) - 1) / 2)) := ?_
       _ ≤ c₄ α' β' γ' ^ (n K q : ℝ) *
