@@ -6,17 +6,16 @@ Authors: Joseph Myers
 module
 
 public import Mathlib.Geometry.Euclidean.Angle.Oriented.Projection
-public import Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle
+
+import Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle
 
 /-!
 # Angle bisectors.
 
 This file proves lemmas relating to bisecting angles.
-
 -/
 
 public section
-
 
 namespace EuclideanGeometry
 
@@ -62,8 +61,6 @@ private lemma dist_orthogonalProjection_eq_iff_angle_eq_aux {p p' : P}
     haveI : Nonempty s₂ := ⟨p', hp'₂⟩
     dist p (orthogonalProjection s₁ p) = dist p (orthogonalProjection s₂ p) ↔
       ∠ p p' (orthogonalProjection s₁ p) = ∠ p p' (orthogonalProjection s₂ p) := by
-  have : Nonempty s₁ := ⟨p', hp'₁⟩
-  have : Nonempty s₂ := ⟨p', hp'₂⟩
   rcases h' with h' | h'
   · exact dist_orthogonalProjection_eq_iff_angle_eq_aux₁ hp'₁ hp'₂ h'
   · nth_rw 1 [eq_comm]
@@ -90,20 +87,20 @@ lemma dist_orthogonalProjection_eq_iff_angle_eq {p p' : P} {s₁ s₂ : AffineSu
     angle_comm,
     angle_eq_arcsin_of_angle_eq_pi_div_two (angle_self_orthogonalProjection p hp'₂)
       (.inl (Ne.symm (orthogonalProjection_eq_self_iff.symm.not.1 h'.2)))]
-  · refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
-    · rw [h]
-    · have hp : p ≠ p' := by
-        rintro rfl
-        exact h'.1 hp'₁
-      have hpd : 0 < dist p p' := dist_pos.2 hp
-      rw [Real.arcsin_inj (le_trans (by simp : (-1 : ℝ) ≤ 0) (by positivity))
-        ((div_le_one hpd).2 ?_)
-        (le_trans (by simp : (-1 : ℝ) ≤ 0) (by positivity)) ((div_le_one hpd).2 ?_)] at h
-      · rwa [div_left_inj' hpd.ne'] at h
-      · rw [dist_orthogonalProjection_eq_infDist]
-        exact Metric.infDist_le_dist_of_mem (SetLike.mem_coe.1 hp'₁)
-      · rw [dist_orthogonalProjection_eq_infDist]
-        exact Metric.infDist_le_dist_of_mem (SetLike.mem_coe.1 hp'₂)
+  refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · rw [h]
+  · have hp : p ≠ p' := by
+      rintro rfl
+      exact h'.1 hp'₁
+    have hpd : 0 < dist p p' := dist_pos.2 hp
+    rw [Real.arcsin_inj (le_trans (by simp : (-1 : ℝ) ≤ 0) (by positivity))
+      ((div_le_one hpd).2 ?_)
+      (le_trans (by simp : (-1 : ℝ) ≤ 0) (by positivity)) ((div_le_one hpd).2 ?_)] at h
+    · rwa [div_left_inj₀ hpd.ne'] at h
+    · rw [dist_orthogonalProjection_eq_infDist]
+      exact Metric.infDist_le_dist_of_mem (SetLike.mem_coe.1 hp'₁)
+    · rw [dist_orthogonalProjection_eq_infDist]
+      exact Metric.infDist_le_dist_of_mem (SetLike.mem_coe.1 hp'₂)
 
 section Oriented
 

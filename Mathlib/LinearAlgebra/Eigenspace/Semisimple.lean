@@ -24,7 +24,6 @@ endomorphisms.
   the eigenspaces of a semisimple endomorphism span the whole space.
 * `Module.End.IsSemisimple.eq_zero_iff_forall_eigenvalue`: a semisimple endomorphism over
   an algebraically closed field is zero iff all eigenvalues are zero.
-
 -/
 
 public section
@@ -35,7 +34,6 @@ namespace Module.End
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] {f g : End R M}
 
-set_option backward.isDefEq.respectTransparency.types false in
 lemma apply_eq_of_mem_of_comm_of_isFinitelySemisimple_of_isNil
     {μ : R} {k : ℕ∞} {m : M} (hm : m ∈ f.genEigenspace μ k)
     (hfg : Commute f g) (hss : g.IsFinitelySemisimple) (hnil : IsNilpotent (f - g)) :

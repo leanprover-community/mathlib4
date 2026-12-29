@@ -18,7 +18,6 @@ Any simplex `x : X _⦋n⦌` can be written in a unique way as `X.map f.op y`
 for an epimorphism `f : ⦋n⦌ ⟶ ⦋m⦌` and a non-degenerate `m`-simplex `y`
 (see lemmas `exists_nonDegenerate`, `unique_nonDegenerate_dim`,
 `unique_nonDegenerate_simplex` and `unique_nonDegenerate_map`).
-
 -/
 
 @[expose] public section
@@ -47,12 +46,14 @@ def nonDegenerate (n : ℕ) : Set (X _⦋n⦌) := (X.degenerate n)ᶜ
 lemma degenerate_zero : X.degenerate 0 = ∅ := by
   ext x
   simp only [Set.mem_empty_iff_false, iff_false]
-  rintro ⟨m, hm, _⟩
+  rintro ⟨m, hm, -⟩
   simp at hm
 
 @[simp]
-lemma nondegenerate_zero : X.nonDegenerate 0 = Set.univ := by
+lemma nonDegenerate_zero : X.nonDegenerate 0 = Set.univ := by
   simp [nonDegenerate]
+
+@[deprecated (since := "2026-10-13")] alias nondegenerate_zero := nonDegenerate_zero
 
 variable {n : ℕ}
 
@@ -78,7 +79,6 @@ lemma mem_degenerate_iff (x : X _⦋n⦌) :
   · rintro ⟨m, hm, f, hf, hx⟩
     exact ⟨m, hm, f, hx⟩
 
-set_option backward.defeqAttrib.useBackward true in
 lemma opObjEquiv_mem_degenerate_iff (x : X.op _⦋n⦌) :
     opObjEquiv x ∈ X.degenerate n ↔ x ∈ X.op.degenerate n := by
   simp only [mem_degenerate_iff]
@@ -263,7 +263,6 @@ namespace Subcomplex
 
 variable {X} (A : X.Subcomplex)
 
-set_option backward.defeqAttrib.useBackward true in
 lemma mem_degenerate_iff {n : ℕ} (x : A.obj (op ⦋n⦌)) :
     dsimp% x ∈ degenerate A n ↔ x.val ∈ X.degenerate n := by
   rw [SSet.mem_degenerate_iff, SSet.mem_degenerate_iff]
@@ -277,20 +276,18 @@ lemma mem_degenerate_iff {n : ℕ} (x : A.obj (op ⦋n⦌)) :
     simpa [Set.mem_preimage, ← op_comp, ← comp_apply, ← Functor.map_comp] using
       A.map (section_ f).op hx
 
-set_option backward.defeqAttrib.useBackward true in
 lemma mem_nonDegenerate_iff {n : ℕ} (x : A.obj (op ⦋n⦌)) :
     dsimp% x ∈ nonDegenerate A n ↔ x.val ∈ X.nonDegenerate n := by
   rw [mem_nonDegenerate_iff_notMem_degenerate,
     mem_nonDegenerate_iff_notMem_degenerate, mem_degenerate_iff]
 
-set_option backward.defeqAttrib.useBackward true in
 lemma le_iff_contains_nonDegenerate (B : X.Subcomplex) :
     A ≤ B ↔ ∀ (n : ℕ) (x : X.nonDegenerate n), x.val ∈ A.obj _ → x.val ∈ B.obj _ := by
   constructor
   · aesop
   · rintro h ⟨n⟩ x hx
     induction n using SimplexCategory.rec with | _ n =>
-    obtain ⟨m, f, _, ⟨a, ha⟩, ha'⟩ := exists_nonDegenerate A ⟨x, hx⟩
+    obtain ⟨m, f, -, ⟨a, ha⟩, ha'⟩ := exists_nonDegenerate A ⟨x, hx⟩
     simp only [Subfunctor.toFunctor_obj, Subtype.ext_iff,
       Subfunctor.toFunctor_map] at ha'
     subst ha'
@@ -306,11 +303,11 @@ lemma degenerate_eq_top_iff (n : ℕ) :
   constructor
   · intro h
     ext x
-    simp only [Set.inf_eq_inter, Set.mem_inter_iff, and_iff_right_iff_imp]
+    simp only [Set.mem_inter_iff, and_iff_right_iff_imp]
     intro hx
     simp [← A.mem_degenerate_iff ⟨x, hx⟩, h, Set.top_eq_univ, Set.mem_univ]
   · intro h
-    simp only [Set.inf_eq_inter, Set.inter_eq_right] at h
+    simp only [Set.inter_eq_right] at h
     ext x
     simpa [A.mem_degenerate_iff] using h x.prop
 

@@ -33,7 +33,7 @@ interior of a disk as circle averages of a weighted function.
 -/
 
 /--
-The **Generalized Mean Value Property** of complex differentiable functions: If `f : ℂ → E` is
+The *Generalized Mean Value Property* of complex differentiable functions: If `f : ℂ → E` is
 continuous on a closed disc of radius `R` and center `c`, and is complex differentiable at all but
 countably many points of its interior, then for every point `w` in the disk, the circle average
 `circleAverage (fun z ↦ ((z - c) * (z - w)⁻¹) • f z) c R` equals `f w`.
@@ -61,7 +61,7 @@ theorem circleAverage_sub_sub_inv_smul_of_differentiable_on_off_countable (hs : 
     simp [field]
 
 /--
-The **Generalized Mean Value Property** of complex differentiable functions: If `f : ℂ → E` is
+The *Generalized Mean Value Property* of complex differentiable functions: If `f : ℂ → E` is
 complex differentiable at all points of a closed disc of radius `R` and center `c`, then for every
 point `w` in the disk, the circle average `circleAverage (fun z ↦ ((z - c) * (z - w)⁻¹) • f z) c R`
 equals `f w`.
@@ -72,10 +72,10 @@ theorem DiffContOnCl.circleAverage_smul_div (hf : DiffContOnCl ℂ f (ball c |R|
   by_cases hR : |R| ≤ 0
   · simp_all [ball_eq_empty.2 hR]
   apply circleAverage_sub_sub_inv_smul_of_differentiable_on_off_countable countable_empty _ _ hw
-  · simpa [← closure_ball _ (ne_of_not_ge hR).symm] using hf.2
+  · simpa [← closure_ball _ (ne_of_not_ge hR).symm] using hf.continuousOn
   · intro z hz
     rw [sdiff_empty] at hz
-    apply (hf.1 z hz).differentiableAt (isOpen_ball.mem_nhds hz)
+    apply (hf.differentiableOn z hz).differentiableAt (isOpen_ball.mem_nhds hz)
 
 /-!
 ## Classic Mean Value Properties
@@ -86,7 +86,7 @@ properties discussed in the previous section.
 -/
 
 /--
-The **Mean Value Property** of complex differentiable functions: If `f : ℂ → E` is continuous on a
+The *Mean Value Property* of complex differentiable functions: If `f : ℂ → E` is continuous on a
 closed disc of radius `R` and center `c`, and is complex differentiable at all but countably many
 points of its interior, then the circle average `circleAverage f c R` equals `f c`.
 -/
@@ -101,7 +101,7 @@ theorem circleAverage_of_differentiable_on_off_countable (hs : s.Countable)
     simp_all
 
 /--
-The **Mean Value Property** of complex differentiable functions: If `f : ℂ → E` is complex
+The *Mean Value Property* of complex differentiable functions: If `f : ℂ → E` is complex
 differentiable at all points of a closed disc of radius `R` and center `c`, then the circle average
 `circleAverage f c R` equals `f c`.
 -/

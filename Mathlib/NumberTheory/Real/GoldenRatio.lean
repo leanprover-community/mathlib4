@@ -24,7 +24,6 @@ Binet's formula.
 
 @[expose] public section
 
-
 noncomputable section
 
 open Polynomial
@@ -32,6 +31,7 @@ open Polynomial
 namespace Real
 
 /-- The golden ratio `φ := (1 + √5)/2`. -/
+@[oeis A001622 "decimal expansion"]
 abbrev goldenRatio : ℝ := (1 + √5) / 2
 
 /-- The conjugate of the golden ratio `ψ := (1 - √5)/2`. -/
@@ -113,7 +113,6 @@ theorem neg_one_lt_goldenConj : -1 < ψ := by
 ## Irrationality
 -/
 
-
 /-- The golden ratio is irrational. -/
 theorem goldenRatio_irrational : Irrational φ := by
   have := Nat.Prime.irrational_sqrt (show Nat.Prime 5 by norm_num)
@@ -192,15 +191,15 @@ theorem coe_fib_eq' :
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenRatio_isSol_fibRec
     · exact Submodule.smul_mem fibRec.solSpace (√5)⁻¹ geom_goldenConj_isSol_fibRec
 
-/-- **Binet's formula** as a dependent equality. -/
+/-- *Binet's formula* as a dependent equality. -/
 theorem coe_fib_eq : ∀ n, (Nat.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   rw [← funext_iff, Real.coe_fib_eq']
 
-/-- **Binet's formula** for integer values. -/
+/-- *Binet's formula* for integer values. -/
 theorem coe_intFib_eq (n : ℤ) : (Int.fib n : ℝ) = (φ ^ n - ψ ^ n) / √5 := by
   obtain ⟨n, (rfl | rfl)⟩ := n.eq_nat_or_neg
   · exact coe_fib_eq n
-  · simp only [Int.fib_neg, Int.even_coe_nat, Int.fib_natCast, Int.cast_ite, Int.cast_neg,
+  · simp only [Int.fib_neg, Int.even_natCast, Int.fib_natCast, Int.cast_ite, Int.cast_neg,
       Int.cast_natCast, zpow_neg, zpow_natCast, ← inv_pow, inv_goldenRatio, inv_goldenConj,
       ← neg_one_mul ψ, ← neg_one_mul φ, mul_pow, neg_one_pow_eq_ite]
     grind [coe_fib_eq]

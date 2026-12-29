@@ -5,6 +5,7 @@ Authors: Kim Morrison
 -/
 module
 
+public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 
 /-!
@@ -13,13 +14,9 @@ public import Mathlib.CategoryTheory.Preadditive.Yoneda.Basic
 The Yoneda embedding for `R`-linear categories `C`,
 sends an object `X : C` to the `ModuleCat R`-valued presheaf on `C`,
 with value on `Y : Cᵒᵖ` given by `ModuleCat.of R (unop Y ⟶ X)`.
-
-TODO: `linearYoneda R C` is `R`-linear.
-TODO: In fact, `linearYoneda` itself is additive and `R`-linear.
 -/
 
 @[expose] public section
-
 
 universe w v u
 
@@ -27,14 +24,16 @@ open Opposite CategoryTheory.Functor
 
 namespace CategoryTheory
 
+section Ring
+
 variable (R : Type w) [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
 variable (C)
 
 /-- The Yoneda embedding for `R`-linear categories `C`
 sending an object `X : C` to the `ModuleCat R`-valued presheaf on `C`,
 with value on `Y : Cᵒᵖ` given by `ModuleCat.of R (unop Y ⟶ X)`. -/
-@[simps]
-def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat R where
+@[simps, implicit_reducible]
+def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat.{v} R where
   obj X :=
     { obj := fun Y => ↧(unop Y ⟶ X)
       map := fun f => ModuleCat.ofHom (Linear.leftComp R _ f.unop) }
@@ -45,8 +44,8 @@ def linearYoneda : C ⥤ Cᵒᵖ ⥤ ModuleCat R where
 /-- The Yoneda embedding for `R`-linear categories `C`,
 sending an object `Y : Cᵒᵖ` to the `ModuleCat R`-valued copresheaf on `C`,
 with value on `X : C` given by `ModuleCat.of R (unop Y ⟶ X)`. -/
-@[simps]
-def linearCoyoneda : Cᵒᵖ ⥤ C ⥤ ModuleCat R where
+@[simps, implicit_reducible]
+def linearCoyoneda : Cᵒᵖ ⥤ C ⥤ ModuleCat.{v} R where
   obj Y :=
     { obj := fun X => ↧(unop Y ⟶ X)
       map := fun f => ModuleCat.ofHom (Linear.rightComp R _ f) }
@@ -98,5 +97,17 @@ instance faithful_linearYoneda : (linearYoneda R C).Faithful :=
 
 instance faithful_linearCoyoneda : (linearCoyoneda R C).Faithful :=
   Functor.Faithful.of_comp_eq (whiskering_linearCoyoneda R C)
+
+end Ring
+
+section CommRing
+
+variable (R : Type w) [CommRing R] {C : Type u} [Category.{v} C] [Preadditive C] [Linear R C]
+
+instance (X : C) : ((linearYoneda R C).obj X).Linear R where
+
+instance (Y : Cᵒᵖ) : ((linearCoyoneda R C).obj Y).Linear R where
+
+end CommRing
 
 end CategoryTheory

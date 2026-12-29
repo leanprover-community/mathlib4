@@ -175,8 +175,9 @@ instance [Group G] [Group H] [TopologicalSpace G] [MulDistribMulAction H G]
     DiscreteTopology ↑(h • 𝒢) := by
   simp only [← SetLike.coe_sort_coe, ← isDiscrete_iff_discreteTopology] at *
   refine IsDiscrete.image_of_isOpenMap ‹_› ?_ fun x y ↦ by simp
-  apply IsOpenMap.of_inverse (f' := fun x ↦ h⁻¹ • x) (continuous_const_smul _) <;>
-  · intro x
+  apply IsOpenMap.of_inverse (f' := fun x ↦ h⁻¹ • x) (continuous_const_smul _)
+  all_goals
+    intro x
     simp
 
 variable [TopologicalSpace G] [Inv G] [Mul G]
@@ -402,7 +403,7 @@ theorem exists_disjoint_smul_of_isCompact [NoncompactSpace G] {K L : Set G} (hK 
   refine disjoint_left.2 fun a ha h'a => hg ?_
   rcases h'a with ⟨b, bL, rfl⟩
   refine ⟨g * b, ha, b⁻¹, by simpa only [Set.mem_inv, inv_inv] using bL, ?_⟩
-  simp only [mul_inv_cancel_right]
+  simp
 
 end
 

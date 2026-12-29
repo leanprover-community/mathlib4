@@ -92,7 +92,6 @@ end
 
 /-! ### The product measure -/
 
-
 namespace MeasureTheory
 
 namespace Measure
@@ -102,7 +101,7 @@ variable [SFinite ν]
 theorem integrable_measure_prodMk_left {s : Set (α × β)} (hs : MeasurableSet s)
     (h2s : (μ.prod ν) s ≠ ∞) : Integrable (fun x => ν.real (Prod.mk x ⁻¹' s)) μ := by
   refine ⟨(measurable_measure_prodMk_left hs).ennreal_toReal.aemeasurable.aestronglyMeasurable, ?_⟩
-  simp_rw [hasFiniteIntegral_iff_enorm, measureReal_def, enorm_eq_ofReal toReal_nonneg]
+  simp_rw [hasFiniteIntegral_iff_eNorm, measureReal_def, eNorm_eq_ofReal toReal_nonneg]
   convert h2s.lt_top using 1
   rw [prod_apply hs]
   apply lintegral_congr_ae
@@ -120,17 +119,19 @@ section
 
 variable {X : Type*} [TopologicalSpace X]
 
-protected theorem MeasureTheory.AEStronglyMeasurable.prod_swap [SFinite μ] [SFinite ν]
+protected theorem MeasureTheory.AEStronglyMeasurable.prod_swap [SFinite μ]
     {f : β × α → X} (hf : AEStronglyMeasurable f (ν.prod μ)) :
     AEStronglyMeasurable (fun z : α × β => f z.swap) (μ.prod ν) := by
-  rw [← prod_swap] at hf
-  exact hf.comp_measurable measurable_swap
+  by_cases hν : SFinite ν
+  · rw [← prod_swap] at hf
+    exact hf.comp_measurable measurable_swap
+  · simp [Measure.prod_eq_zero_of_not_sfinite, hν]
 
-theorem MeasureTheory.AEStronglyMeasurable.comp_fst [SFinite ν] {γ} [TopologicalSpace γ] {f : α → γ}
+theorem MeasureTheory.AEStronglyMeasurable.comp_fst {γ} [TopologicalSpace γ] {f : α → γ}
     (hf : AEStronglyMeasurable f μ) : AEStronglyMeasurable (fun z : α × β => f z.1) (μ.prod ν) :=
   hf.comp_quasiMeasurePreserving quasiMeasurePreserving_fst
 
-theorem MeasureTheory.AEStronglyMeasurable.comp_snd [SFinite ν] {γ} [TopologicalSpace γ] {f : β → γ}
+theorem MeasureTheory.AEStronglyMeasurable.comp_snd {γ} [TopologicalSpace γ] {f : β → γ}
     (hf : AEStronglyMeasurable f ν) : AEStronglyMeasurable (fun z : α × β => f z.2) (μ.prod ν) :=
   hf.comp_quasiMeasurePreserving quasiMeasurePreserving_snd
 
@@ -194,11 +195,11 @@ theorem hasFiniteIntegral_prod_iff ⦃f : α × β → E⦄ (h1f : StronglyMeasu
     HasFiniteIntegral f (μ.prod ν) ↔
       (∀ᵐ x ∂μ, HasFiniteIntegral (fun y => f (x, y)) ν) ∧
         HasFiniteIntegral (fun x => ∫ y, ‖f (x, y)‖ ∂ν) μ := by
-  simp only [hasFiniteIntegral_iff_enorm, lintegral_prod _ h1f.enorm.aemeasurable]
+  simp only [hasFiniteIntegral_iff_eNorm, lintegral_prod _ h1f.eNorm.aemeasurable]
   have (x : _) : ∀ᵐ y ∂ν, 0 ≤ ‖f (x, y)‖ := by filter_upwards with y using norm_nonneg _
   simp_rw [integral_eq_lintegral_of_nonneg_ae (this _)
       (h1f.norm.comp_measurable measurable_prodMk_left).aestronglyMeasurable,
-    enorm_eq_ofReal toReal_nonneg, ofReal_norm]
+    eNorm_eq_ofReal toReal_nonneg, ofReal_norm]
   -- this fact is probably too specialized to be its own lemma
   have : ∀ {p q r : Prop} (_ : r → p), (r ↔ p ∧ q) ↔ p → (r ↔ q) := fun {p q r} h1 => by
     rw [← and_congr_right_iff, and_iff_right_of_imp h1]
@@ -206,7 +207,7 @@ theorem hasFiniteIntegral_prod_iff ⦃f : α × β → E⦄ (h1f : StronglyMeasu
   · intro h2f; rw [lintegral_congr_ae]
     filter_upwards [h2f] with x hx
     rw [ofReal_toReal]; rw [← lt_top_iff_ne_top]; exact hx
-  · intro h2f; refine ae_lt_top ?_ h2f.ne; exact h1f.enorm.lintegral_prod_right'
+  · intro h2f; refine ae_lt_top ?_ h2f.ne; exact h1f.eNorm.lintegral_prod_right'
 
 theorem hasFiniteIntegral_prod_iff' ⦃f : α × β → E⦄ (h1f : AEStronglyMeasurable f (μ.prod ν)) :
     HasFiniteIntegral f (μ.prod ν) ↔
@@ -256,6 +257,7 @@ theorem Integrable.integral_norm_prod_right [SFinite μ] ⦃f : α × β → E�
     (hf : Integrable f (μ.prod ν)) : Integrable (fun y => ∫ x, ‖f (x, y)‖ ∂μ) ν :=
   hf.swap.integral_norm_prod_left
 
+omit [SFinite ν] in
 theorem Integrable.op_fst_snd {F G : Type*} [NormedAddCommGroup F] [NormedAddCommGroup G]
     {op : E → F → G} (hop : Continuous op.uncurry) (hop_norm : ∃ C, ∀ x y, ‖op x y‖ ≤ C * ‖x‖ * ‖y‖)
     {f : α → E} {g : β → F} (hf : Integrable f μ) (hg : Integrable g ν) :
@@ -265,15 +267,15 @@ theorem Integrable.op_fst_snd {F G : Type*} [NormedAddCommGroup F] [NormedAddCom
   calc
     ∫⁻ z, ‖op (f z.1) (g z.2)‖ₑ ∂μ.prod ν ≤ ∫⁻ z, .ofReal C * ‖f z.1‖ₑ * ‖g z.2‖ₑ ∂μ.prod ν := by
       gcongr with z
-      simp only [enorm_eq_nnnorm, ENNReal.ofReal, ← ENNReal.coe_mul, ENNReal.coe_le_coe,
-        ← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnnorm]
+      simp only [eNorm_eq_nnNorm, ENNReal.ofReal, ← ENNReal.coe_mul, ENNReal.coe_le_coe,
+        ← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm]
       refine (hC _ _).trans ?_
       gcongr
       apply le_coe_toNNReal
     _ ≤ ∫⁻ x, ∫⁻ y, .ofReal C * ‖f x‖ₑ * ‖g y‖ₑ ∂ν ∂μ := lintegral_prod_le _
     _ ≤ .ofReal C * (∫⁻ x, ‖f x‖ₑ ∂μ) * ∫⁻ y, ‖g y‖ₑ ∂ν := by
       simp [lintegral_const_mul', lintegral_mul_const', hg.2.ne, mul_assoc]
-    _ < ∞ := by apply_rules [ENNReal.mul_lt_top, hf.2, hg.2, ENNReal.ofReal_lt_top]
+    _ < ∞ := by finiteness [hf.2, hg.2]
 
 lemma Integrable.comp_fst {f : α → E} (hf : Integrable f μ) (ν : Measure β) [IsFiniteMeasure ν] :
     Integrable (fun x ↦ f x.1) (μ.prod ν) := by
@@ -285,12 +287,14 @@ lemma Integrable.comp_snd {f : β → E} (hf : Integrable f ν) (μ : Measure α
   rw [← memLp_one_iff_integrable] at hf ⊢
   exact hf.comp_snd μ
 
+omit [SFinite ν] in
 @[fun_prop]
 theorem Integrable.smul_prod {R : Type*} [NormedRing R] [Module R E] [IsBoundedSMul R E]
     {f : α → R} {g : β → E} (hf : Integrable f μ) (hg : Integrable g ν) :
     Integrable (fun z : α × β => f z.1 • g z.2) (μ.prod ν) :=
   hf.op_fst_snd continuous_smul ⟨1, by simpa using norm_smul_le⟩ hg
 
+omit [SFinite ν] in
 @[fun_prop]
 theorem Integrable.mul_prod {L : Type*} [NormedRing L] {f : α → L} {g : β → L} (hf : Integrable f μ)
     (hg : Integrable g ν) : Integrable (fun z : α × β => f z.1 * g z.2) (μ.prod ν) :=
@@ -306,7 +310,7 @@ theorem Integrable.of_comp_snd {f : β → E} (hf : Integrable (f ·.2) (μ.prod
     Integrable f ν := by
   rcases hf with ⟨hf_meas, hf_fin⟩
   use hf_meas.of_comp_snd hμ
-  have := hf_meas.enorm
+  have := hf_meas.eNorm
   aesop (add simp [HasFiniteIntegral, lintegral_prod, ENNReal.mul_lt_top_iff])
 
 theorem Integrable.of_comp_fst [SFinite μ] {f : α → E} (hf : Integrable (f ·.1) (μ.prod ν))
@@ -353,7 +357,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
 /-! Some rules about the sum/difference of double integrals. They follow from `integral_add`, but
   we separate them out as separate lemmas, because they involve quite some steps. -/
-
 
 /-- Integrals commute with addition inside another integral. `F` can be any function. -/
 theorem integral_fn_integral_add ⦃f g : α × β → E⦄ (F : E → E') (hf : Integrable f (μ.prod ν))
@@ -422,22 +425,22 @@ theorem continuous_integral_integral :
   simp_rw [← lintegral_fn_integral_sub _ (L1.integrable_coeFn _) (L1.integrable_coeFn g)]
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds _ (fun i => zero_le) _
   · exact fun i => ∫⁻ x, ∫⁻ y, ‖i (x, y) - g (x, y)‖ₑ ∂ν ∂μ
-  swap; · exact fun i => lintegral_mono fun x => enorm_integral_le_lintegral_enorm _
+  swap; · exact fun i => lintegral_mono fun x => eNorm_integral_le_lintegral_eNorm _
   have (i : α × β →₁[μ.prod ν] E) : Measurable fun z => ‖i z - g z‖ₑ :=
-    ((Lp.stronglyMeasurable i).sub (Lp.stronglyMeasurable g)).enorm
+    ((Lp.stronglyMeasurable i).sub (Lp.stronglyMeasurable g)).eNorm
   simp_rw [← lintegral_prod _ (this _).aemeasurable, ← L1.ofReal_norm_sub_eq_lintegral,
     ← ofReal_zero]
   refine (continuous_ofReal.tendsto 0).comp ?_
   rw [← tendsto_iff_norm_sub_tendsto_zero]; exact tendsto_id
 
-/-- **Fubini's Theorem**: For integrable functions on `α × β`,
+/-- *Fubini's Theorem*: For integrable functions on `α × β`,
   the Bochner integral of `f` is equal to the iterated Bochner integral.
   `integrable_prod_iff` can be useful to show that the function in question in integrable.
   `MeasureTheory.Integrable.integral_prod_right` is useful to show that the inner integral
   of the right-hand side is integrable. -/
 theorem integral_prod (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     ∫ z, f z ∂μ.prod ν = ∫ x, ∫ y, f (x, y) ∂ν ∂μ := by
-  by_cases hE : CompleteSpace E; swap; · simp only [integral, dite_eq_right hE]
+  by_cases hE : CompleteSpace E; swap; · simp [integral_of_not_completeSpace hE]
   revert f
   apply Integrable.induction
   · intro c s hs h2s
@@ -455,19 +458,19 @@ theorem integral_prod (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     · apply integral_congr_ae
       filter_upwards [ae_ae_of_ae_prod hfg] with x hfgx using integral_congr_ae (ae_eq_symm hfgx)
 
-/-- Symmetric version of **Fubini's Theorem**: For integrable functions on `α × β`,
+/-- Symmetric version of *Fubini's Theorem*: For integrable functions on `α × β`,
   the Bochner integral of `f` is equal to the iterated Bochner integral.
   This version has the integrals on the right-hand side in the other order. -/
 theorem integral_prod_symm (f : α × β → E) (hf : Integrable f (μ.prod ν)) :
     ∫ z, f z ∂μ.prod ν = ∫ y, ∫ x, f (x, y) ∂μ ∂ν := by
   rw [← integral_prod_swap f]; exact integral_prod _ hf.swap
 
-/-- Reversed version of **Fubini's Theorem**. -/
+/-- Reversed version of *Fubini's Theorem*. -/
 theorem integral_integral {f : α → β → E} (hf : Integrable (uncurry f) (μ.prod ν)) :
     ∫ x, ∫ y, f x y ∂ν ∂μ = ∫ z, f z.1 z.2 ∂μ.prod ν :=
   (integral_prod _ hf).symm
 
-/-- Reversed version of **Fubini's Theorem** (symmetric version). -/
+/-- Reversed version of *Fubini's Theorem* (symmetric version). -/
 theorem integral_integral_symm {f : α → β → E} (hf : Integrable (uncurry f) (μ.prod ν)) :
     ∫ x, ∫ y, f x y ∂ν ∂μ = ∫ z, f z.2 z.1 ∂ν.prod μ :=
   (integral_prod_symm _ hf.swap).symm
@@ -498,7 +501,7 @@ lemma intervalIntegral_intervalIntegral_swap {F : ℝ → ℝ → E} {a b c d : 
   · simp_rw [intervalIntegral.intervalIntegral_eq_integral_uIoc]
   · rwa [← integrable_swap_iff, Measure.prod_restrict, ← Measure.volume_eq_prod, ← IntegrableOn]
 
-/-- **Fubini's Theorem** for set integrals. -/
+/-- *Fubini's Theorem* for set integrals. -/
 theorem setIntegral_prod (f : α × β → E) {s : Set α} {t : Set β}
     (hf : IntegrableOn f (s ×ˢ t) (μ.prod ν)) :
     ∫ z in s ×ˢ t, f z ∂μ.prod ν = ∫ x in s, ∫ y in t, f (x, y) ∂ν ∂μ := by
@@ -521,7 +524,7 @@ theorem integral_prod_bilin {E F G 𝕜 : Type*} [RCLike 𝕜]
 
 theorem integral_prod_smul {𝕜 : Type*} [RCLike 𝕜] [NormedSpace 𝕜 E] (f : α → 𝕜) (g : β → E) :
     ∫ z, f z.1 • g z.2 ∂μ.prod ν = (∫ x, f x ∂μ) • ∫ y, g y ∂ν := by
-  by_cases hE : CompleteSpace E; swap; · simp [integral, hE]
+  by_cases hE : CompleteSpace E; swap; · simp [integral_of_not_completeSpace hE]
   by_cases h : Integrable (fun z : α × β => f z.1 • g z.2) (μ.prod ν)
   · rw [integral_prod _ h]
     simp_rw [integral_smul, integral_smul_const]
@@ -552,26 +555,28 @@ section ContinuousLinearMap
 variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {mE : MeasurableSpace E}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {mF : MeasurableSpace F}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {μ : Measure E} [IsProbabilityMeasure μ] {ν : Measure F} [IsProbabilityMeasure ν]
-  {L : E × F →L[ℝ] G}
+  {μ : Measure E} {ν : Measure F} {L : E × F →L[ℝ] G}
 
-lemma integrable_continuousLinearMap_prod'
+lemma integrable_continuousLinearMap_prod' [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     Integrable L (μ.prod ν) := by
   change Integrable (fun v ↦ L v) (μ.prod ν)
   simp_rw [← L.comp_inl_add_comp_inr]
   exact (hLμ.comp_fst ν).add (hLν.comp_snd μ)
 
-lemma integrable_continuousLinearMap_prod (hμ : Integrable id μ) (hν : Integrable id ν) :
-    Integrable L (μ.prod ν) :=
+lemma integrable_continuousLinearMap_prod [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (hμ : Integrable id μ) (hν : Integrable id ν) : Integrable L (μ.prod ν) :=
   integrable_continuousLinearMap_prod' (ContinuousLinearMap.integrable_comp _ hμ)
     (ContinuousLinearMap.integrable_comp _ hν)
 
-variable [CompleteSpace G]
+variable [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
 lemma integral_continuousLinearMap_prod'
     (hLμ : Integrable (L.comp (.inl ℝ E F)) μ) (hLν : Integrable (L.comp (.inr ℝ E F)) ν) :
     ∫ p, L p ∂(μ.prod ν) = ∫ x, L.comp (.inl ℝ E F) x ∂μ + ∫ y, L.comp (.inr ℝ E F) y ∂ν := by
+  by_cases hG : CompleteSpace G
+  swap
+  · simp [integral_of_not_completeSpace hG]
   simp_rw [← L.comp_inl_add_comp_inr]
   replace hLμ := ((memLp_one_iff_integrable.mpr hLμ).comp_fst ν).integrable le_rfl
   replace hLν := ((memLp_one_iff_integrable.mpr hLν).comp_snd μ).integrable le_rfl
@@ -591,7 +596,7 @@ variable {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [MeasurableSpace X] [MeasurableSpace Y]
     [OpensMeasurableSpace X] [OpensMeasurableSpace Y]
 
-/-- A version of *Fubini theorem* for continuous functions with compact support: one may swap
+/-- A version of _Fubini theorem_ for continuous functions with compact support: one may swap
 the order of integration with respect to locally finite measures. One does not assume that the
 measures are σ-finite, contrary to the usual Fubini theorem. -/
 lemma integral_integral_swap_of_hasCompactSupport

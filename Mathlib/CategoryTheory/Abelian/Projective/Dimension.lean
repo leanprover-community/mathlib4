@@ -25,7 +25,6 @@ if all `Ext X Y i` vanish when `n ≤ i`. This defines a type class
 
 We also define the projective dimension in `WithBot ℕ∞` as `projectiveDimension`,
 `projectiveDimension X = ⊥` iff `X` is zero and behaves as expected on non-negative values.
-
 -/
 
 @[expose] public section
@@ -67,7 +66,7 @@ variable {X n} in
 lemma mk (hX : ∀ (i : ℕ) (_ : n ≤ i) ⦃Y : C⦄, ∀ (e : Ext X Y i), e = 0) :
     HasProjectiveDimensionLT X n where
   subsingleton' i hi Y := by
-    have : Subsingleton (Ext X Y i) := ⟨fun e₁ e₂ ↦ by simp only [hX i hi]⟩
+    have : Subsingleton (Ext X Y i) := ⟨fun e₁ e₂ ↦ by simp [hX i hi]⟩
     let := HasExt.standard C
     exact Ext.chgUniv.{max u v, w}.symm.subsingleton
 
@@ -205,7 +204,7 @@ lemma hasProjectiveDimensionLT_X₃ (h₁ : HasProjectiveDimensionLT S.X₁ n)
     HasProjectiveDimensionLT S.X₃ (n + 1) := by
   let := HasExt.standard C
   rw [hasProjectiveDimensionLT_iff]
-  rintro (_ | i) hi Y x₃
+  rintro (- | i) hi Y x₃
   · simp at hi
   · obtain ⟨x₁, rfl⟩ := Ext.contravariant_sequence_exact₃ hS _ x₃
       (Ext.eq_zero_of_hasProjectiveDimensionLT _ (n + 1) hi) (add_comm _ _)
@@ -288,7 +287,7 @@ lemma projectiveDimension_lt_iff {X : C} {n : ℕ} :
   · have : projectiveDimension X ∈ _ := csInf_mem ⟨⊤, by simp⟩
     simp only [Set.mem_ofPred_eq] at this
     exact this _ h
-  · obtain _ | n := n
+  · obtain - | n := n
     · exact ⟨⊥, fun _ _ ↦ hasProjectiveDimensionLT_of_ge _ 0 _ (by simp), by decide⟩
     · exact ⟨n, fun i hi ↦ hasProjectiveDimensionLT_of_ge _ (n + 1) _ (by simpa using hi),
         by simp [ENat.WithBot.lt_add_one_iff]⟩

@@ -5,6 +5,7 @@ Authors: Kim Morrison, Johan Commelin
 -/
 module
 
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
@@ -16,10 +17,9 @@ and deduce that `Module.Free` is stable under base change.
 
 ## Main declarations
 
-- `Algebra.TensorProduct.basis`: given a basis of a module `M` over a commutative semiring `R`,
+* `Algebra.TensorProduct.basis`: given a basis of a module `M` over a commutative semiring `R`,
   and an `R`-algebra `A`, this provides a basis for `A ⊗[R] M` over `A`.
-- `Algebra.TensorProduct.instFree`: if `M` is free, then so is `A ⊗[R] M`.
-
+* `Algebra.TensorProduct.instFree`: if `M` is free, then so is `A ⊗[R] M`.
 -/
 
 @[expose] public section
@@ -94,7 +94,7 @@ lemma _root_.Module.Basis.baseChange_linearMap (b : Basis ι R M) (b' : Basis ι
   intro k
   conv_lhs => simp only [basis_apply, baseChange_tmul]
   simp_rw [Basis.linearMap_apply_apply, basis_apply]
-  split <;> simp only [TensorProduct.tmul_zero]
+  split <;> simp
 
 variable [DecidableEq ι]
 

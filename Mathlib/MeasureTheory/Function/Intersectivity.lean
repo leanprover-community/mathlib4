@@ -18,8 +18,8 @@ This is in some sense a finitary version of the second Borel-Cantelli lemma.
 
 ## References
 
-[Bergelson, *Sets of recurrence of `ℤᵐ`-actions and properties of sets of differences in
-`ℤᵐ`*][bergelson1985]
+* {cite "bergelson1985"}[V. Bergelson, _Sets of recurrence of `ℤᵐ`-actions and properties of sets
+  of differences in `ℤᵐ`_]
 
 ## TODO
 
@@ -30,6 +30,8 @@ Use the ergodic theorem to deduce the refinement of the Poincaré recurrence the
 Bergelson.
 -/
 
+open scoped Finset
+
 public section
 
 open Filter Function MeasureTheory Set
@@ -37,7 +39,7 @@ open scoped ENNReal
 
 variable {ι α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {r : ℝ≥0∞}
 
-/-- **Bergelson Intersectivity Lemma**: In a finite measure space, a sequence of events that have
+/-- *Bergelson Intersectivity Lemma*: In a finite measure space, a sequence of events that have
 measure at least `r` has an infinite subset whose finite intersections all have positive volume.
 
 TODO: The infinity of `t` should be strengthened to `t` having positive natural density. -/
@@ -103,7 +105,7 @@ lemma bergelson' {s : ℕ → Set α} (hs : ∀ n, MeasurableSet (s n)) (hr₀ :
     -- TODO: Separate it out to a lemma once we have a natural density API.
     · refine ENNReal.div_ne_zero.2 ⟨hr₀, by finiteness⟩ <| eq_bot_mono hx <|
         Tendsto.limsup_eq <| tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-        (h := fun n ↦ (n.succ : ℝ≥0∞)⁻¹ * hxs.toFinset.card) ?_ bot_le fun n ↦ mul_le_mul_right ?_ _
+        (h := fun n ↦ (n.succ : ℝ≥0∞)⁻¹ * #hxs.toFinset) ?_ bot_le fun n ↦ mul_le_mul_right ?_ _
       · simpa using ENNReal.Tendsto.mul_const (ENNReal.tendsto_inv_nat_nhds_zero.comp <|
           tendsto_add_atTop_nat 1) (.inr <| ENNReal.natCast_ne_top _)
       · classical
@@ -120,7 +122,7 @@ lemma bergelson' {s : ℕ → Set α} (hs : ∀ n, MeasurableSet (s n)) (hr₀ :
     rw [laverage_eq] at hn
     exact (ENNReal.div_le_div_right (hrf _) _).trans hn
 
-/-- **Bergelson Intersectivity Lemma**: In a finite measure space, a sequence of events that have
+/-- *Bergelson Intersectivity Lemma*: In a finite measure space, a sequence of events that have
 measure at least `r` has an infinite subset whose finite intersections all have positive volume. -/
 lemma bergelson [Infinite ι] {s : ι → Set α} (hs : ∀ i, MeasurableSet (s i)) (hr₀ : r ≠ 0)
     (hr : ∀ i, r ≤ μ (s i)) :

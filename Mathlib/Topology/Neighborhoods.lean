@@ -270,10 +270,13 @@ theorem isOpen_iff_eventually : IsOpen s ↔ ∀ x, x ∈ s → ∀ᶠ y in 𝓝
 theorem isOpen_singleton_iff_nhds_eq_pure (x : X) : IsOpen ({x} : Set X) ↔ 𝓝 x = pure x := by
   simp [← (pure_le_nhds _).ge_iff_eq', isOpen_iff_mem_nhds]
 
-theorem isOpen_singleton_iff_punctured_nhds (x : X) : IsOpen ({x} : Set X) ↔ 𝓝[≠] x = ⊥ := by
+theorem isOpen_singleton_iff_nhdsNE (x : X) : IsOpen ({x} : Set X) ↔ 𝓝[≠] x = ⊥ := by
   rw [isOpen_singleton_iff_nhds_eq_pure, nhdsWithin, ← mem_iff_inf_principal_compl,
       le_antisymm_iff]
   simp [pure_le_nhds x]
+
+@[deprecated (since := "2026-12-19")]
+alias isOpen_singleton_iff_punctured_nhds := isOpen_singleton_iff_nhdsNE
 
 theorem mem_closure_iff_frequently : x ∈ closure s ↔ ∃ᶠ x in 𝓝 x, x ∈ s := by
   rw [Filter.Frequently, Filter.Eventually, ← mem_interior_iff_mem_nhds,
@@ -334,7 +337,8 @@ theorem Dense.inter_of_isOpen_right (hs : Dense s) (ht : Dense t) (hto : IsOpen 
 theorem Dense.inter_nhds_nonempty (hs : Dense s) (ht : t ∈ 𝓝 x) :
     (s ∩ t).Nonempty :=
   let ⟨U, hsub, ho, hx⟩ := mem_nhds_iff.1 ht
-  (hs.inter_open_nonempty U ho ⟨x, hx⟩).mono fun _y hy => ⟨hy.2, hsub hy.1⟩
+  let ⟨y, hyU, hys⟩ := hs.inter_open_nonempty U ho ⟨x, hx⟩
+  ⟨y, hys, hsub hyU⟩
 
 theorem closure_sdiff : closure s \ closure t ⊆ closure (s \ t) :=
   calc
