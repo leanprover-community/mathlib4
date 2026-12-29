@@ -24,7 +24,7 @@ using primitivity.
 
 ## References
 
-* [E. Seneta, *Non-negative Matrices and Markov Chains*][seneta2006]
+* {cite "seneta2006"}[E. Seneta, _Non-negative Matrices and Markov Chains_]
 
 ## Tags
 
@@ -37,6 +37,7 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [Nonempty n] [DecidableEq n]
 variable {A : Matrix n n ℝ} {r : ℝ}
 
+omit [Nonempty n] in
 /--
 A non-zero, non-negative eigenvector `z` of a primitive matrix `A` corresponding to a
 positive eigenvalue `r` cannot have any zero entries. This is a crucial lemma for
@@ -50,7 +51,7 @@ lemma eigenvector_no_zero_entries_of_primitive (hA_prim : IsPrimitive A) (_ : 0 
   have h_gen : ∀ m, (A ^ m) *ᵥ z = (r ^ m) • z := by
     intro m; induction m with
     | zero => simp
-    | succ m ih => rw [pow_mulVec_succ, ih, mulVec_smul, h_eig, smul_smul, pow_succ', pow_mul_comm']
+    | succ m ih => rw [pow_succ', ← mulVec_mulVec, ih, mulVec_smul, h_eig, smul_smul, pow_succ]
   simpa [h_gen, hi₀_zero] using positive_mul_vec_of_nonneg_vec hA_k_pos hz_nonneg hz_ne_zero i₀
 
 
@@ -65,7 +66,7 @@ theorem uniqueness_of_positive_eigenvector (hA_prim : IsPrimitive A) (hr_pos : 0
     (hv_pos : ∀ i, 0 < v i) (hw_pos : ∀ i, 0 < w i) :
     ∃ c : ℝ, 0 < c ∧ v = c • w := by
   let c := Finset.univ.inf' Finset.univ_nonempty (fun i ↦ v i / w i)
-  refine ⟨c, Finset.inf'_pos _ (fun i _ ↦ div_pos (hv_pos i) (hw_pos i)), ?_⟩
+  refine ⟨c, (Finset.lt_inf'_iff _).2 fun i _ ↦ div_pos (hv_pos i) (hw_pos i), ?_⟩
   have hz_nonneg : ∀ i, 0 ≤ (v - c • w) i := fun i ↦ sub_nonneg.2 <|
     (le_div_iff₀ (hw_pos i)).1 (Finset.inf'_le _ (Finset.mem_univ i))
   have hz_eig : A *ᵥ (v - c • w) = r • (v - c • w) := by
@@ -75,6 +76,7 @@ theorem uniqueness_of_positive_eigenvector (hA_prim : IsPrimitive A) (hr_pos : 0
   · obtain ⟨i₀, _, hi₀⟩ := Finset.exists_mem_eq_inf' _ (fun i ↦ v i / w i)
     have hz_zero : (v - c • w) i₀ = 0 := by
       simp [sub_eq_zero, ← div_eq_iff (hw_pos i₀).ne', ← hi₀]; rfl
-    exact (eigenvector_no_zero_entries_of_primitive hA_prim hr_pos hz_eig hz_nonneg h_z i₀ hz_zero).elim
+    exact (eigenvector_no_zero_entries_of_primitive hA_prim hr_pos hz_eig hz_nonneg h_z i₀
+      hz_zero).elim
 
 end Matrix
