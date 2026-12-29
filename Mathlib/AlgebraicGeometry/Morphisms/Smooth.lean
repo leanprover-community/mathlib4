@@ -354,7 +354,7 @@ lemma Scheme.Hom.genericPoint_mem_smoothLocus_of_perfectField
   have : PerfectField ((Spec (.of K)).presheaf.stalk (f (genericPoint X))) :=
     Algebra.IsAlgebraic.perfectField (K := K)
       (L := (Spec.structureSheaf K).presheaf.stalk (f (genericPoint X)))
-  exact Algebra.FormallySmooth.of_perfectField
+  exact Algebra.FormallySmooth.of_isTranscendentalSeparable
 
 set_option backward.isDefEq.respectTransparency.types false in
 lemma Scheme.Hom.dense_smoothLocus_of_perfectField
