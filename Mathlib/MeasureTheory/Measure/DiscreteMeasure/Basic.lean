@@ -12,8 +12,10 @@ public import Mathlib.MeasureTheory.Measure.DiscreteMeasure.Defs
 
 ## Main statements
 
-* `discrete_iUnion_le₀`, `discrete_iUnion₀`, `Measure.IsDiscrete.measure_iUnion₀`:
-  (sub-)additivity for arbitrary (disjoint) unions of null measurable sets.
+* `discrete_iUnion_le₀`, `Measure.IsDiscrete.measure_iUnion_le₀`: subadditivity for arbitrary
+  null measurable unions.
+* `discrete_iUnion₀`, `Measure.IsDiscrete.measure_iUnion₀`: additivity for arbitrary disjoint
+  unions of null measurable sets, provided the union is null measurable.
 * `discrete_id_apply`: the measure of a set under `discrete w id`.
 * `Measure.IsDiscrete.ext_iff`: a discrete measure with null measurable points is determined by
   the masses of its points.
@@ -59,8 +61,8 @@ lemma tsum_indicator_le_discrete_apply (p : ι → ℝ≥0∞) (x : ι → α) (
   gcongr with i
   exact subset_toMeasurable _ s
 
-/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions of
-null-measurable sets. -/
+/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions, provided
+the union is null measurable. -/
 lemma discrete_iUnion_le₀ {p : ι → ℝ≥0∞} {x : ι → α} {s : ι' → Set α}
     (hU : NullMeasurableSet (⋃ j, s j) (discrete p x)) :
     discrete p x (⋃ j, s j) ≤ ∑' j, discrete p x (s j) := by
@@ -179,6 +181,13 @@ end Id
 end Measure
 
 open Measure
+
+/-- Subadditivity of a discrete measure holds for arbitrary, not only countable, unions, provided
+the union is null measurable. -/
+lemma Measure.IsDiscrete.measure_iUnion_le₀ {μ : Measure α} [μ.IsDiscrete] {s : ι → Set α}
+    (hU : NullMeasurableSet (⋃ i, s i) μ) : μ (⋃ i, s i) ≤ ∑' i, μ (s i) := by
+  obtain ⟨p, rfl⟩ := μ.exists_eq_discrete
+  exact discrete_iUnion_le₀ hU
 
 /-- Additivity of a discrete measure holds for arbitrary, not only countable, disjoint unions of
 null measurable sets. -/
