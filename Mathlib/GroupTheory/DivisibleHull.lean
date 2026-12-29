@@ -393,12 +393,11 @@ def archimedeanClassOrderIso : ArchimedeanClass M ≃o ArchimedeanClass (Divisib
 
 @[simp]
 theorem archimedeanClassOrderIso_apply (a : ArchimedeanClass M) :
-    archimedeanClassOrderIso M a = ArchimedeanClass.orderHom (coeOrderAddMonoidHom M) a := (rfl)
+    archimedeanClassOrderIso M a = ArchimedeanClass.orderHom (coeOrderAddMonoidHom M) a := rfl
 
 @[simp]
 theorem archimedeanClassOrderIso_symm_apply (m : M) (s : ℕ+) :
-    (archimedeanClassOrderIso M).symm (ArchimedeanClass.mk (mk m s)) = ArchimedeanClass.mk m :=
-  (rfl)
+    (archimedeanClassOrderIso M).symm (ArchimedeanClass.mk (mk m s)) = ArchimedeanClass.mk m := rfl
 
 end OrderedGroup
 
