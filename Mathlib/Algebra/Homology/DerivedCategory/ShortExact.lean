@@ -98,7 +98,6 @@ lemma _root_.CochainComplex.mappingCocone.quasiIso_liftShortComplex :
 include hS in
 lemma isIso_mappingConeTriangleToMappingCoconeTriangle :
     IsIso (mappingConeTriangleToMappingCoconeTriangle S) := by
-  have := hS
   have := mappingCone.quasiIso_descShortComplex hS
   have := mappingCocone.quasiIso_liftShortComplex hS
   apply Triangle.isIso_of_isIsos
