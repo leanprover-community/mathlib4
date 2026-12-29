@@ -82,6 +82,12 @@ instance [IsManifold I (minSmoothness 𝕜 2) M] :
     IsManifold I (minSmoothness 𝕜 1) M :=
   IsManifold.of_le (n := minSmoothness 𝕜 2) (minSmoothness_monotone (by norm_cast))
 
+/-- Over `ℝ` or `ℂ`, a `C^n` manifold is a `C^{minSmoothness 𝕜 n}` manifold. This is not an
+instance, as it would loop with the instances above, but it can be used as a local instance. -/
+theorem IsManifold.minSmoothness_of_isRCLikeNormedField [IsRCLikeNormedField 𝕜] {n : ℕ∞ω}
+    [IsManifold I n M] : IsManifold I (minSmoothness 𝕜 n) M := by
+  simpa
+
 namespace VectorField
 
 section Pullback
