@@ -70,7 +70,7 @@ theorem range_polarₗᵢ (T : E →L[ℂ] F) :
 theorem polarₗᵢ_comp_adjoint (T : E →L[ℂ] F) :
     T.polarₗᵢ.toContinuousLinearMap ∘L T.polarₗᵢ.toContinuousLinearMap.adjoint =
       T.range.topologicalClosure.starProjection := by
-  simp_rw [LinearIsometry.self_comp_adjoint, range_polarₗᵢ]
+  simp_rw [LinearIsometry.toContinuousLinearMap_comp_adjoint, range_polarₗᵢ]
 
 /-- The polar `U : E →L[ℂ] F` of a continuous linear map `T : E →L[ℂ] F`: the partial isometry
 such that `T = U ∘ T.abs`. It is `T.polarₗᵢ` on `T.abs.range.topologicalClosure` (which equals
