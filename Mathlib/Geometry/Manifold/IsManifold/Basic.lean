@@ -1040,12 +1040,16 @@ deriving
   ContinuousSMul 𝕜,
   -- the following instance derives from the previous one, but through an instance with priority 100
   -- which takes a long time to be found. We register a shortcut instance instead
-  ContinuousConstSMul 𝕜, IsNormableSpace 𝕜
+  ContinuousConstSMul 𝕜
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x : M}
+
+-- Not derived above: the derived instance is stated with the `Module 𝕜 E` instance instead of the
+-- one on `TangentSpace I x`, so instance search can never use it.
+instance : IsNormableSpace 𝕜 (TangentSpace I x) := inferInstanceAs (IsNormableSpace 𝕜 E)
 
 /-- Definitional identification between the tangent space of a manifold at a point and the
 model space. _Do not use_, unless when setting up foundational properties of the tangent space:
