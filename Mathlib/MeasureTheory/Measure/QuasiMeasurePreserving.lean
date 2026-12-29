@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 # Quasi-Measure-Preserving Functions
 
 A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`.
+`μa` and `μb` if it is a.e. measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`.
 That last condition can also be written `μa.map f ≪ μb` (the map of `μa` by `f` is
 absolutely continuous with respect to `μb`).
 
@@ -35,7 +35,7 @@ variable {mα : MeasurableSpace α} {mβ : MeasurableSpace β} {mγ : Measurable
   {μ ν : Measure α} {s : Set α}
 
 /-- A map `f : α → β` is said to be _quasi-measure-preserving_ (a.k.a. non-singular) w.r.t. measures
-`μa` and `μb` if it is measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. -/
+`μa` and `μb` if it is a.e. measurable and `μb s = 0` implies `μa (f ⁻¹' s) = 0`. -/
 @[fun_prop]
 structure QuasiMeasurePreserving {m0 : MeasurableSpace α} (f : α → β)
   (μa : Measure α := by volume_tac)
