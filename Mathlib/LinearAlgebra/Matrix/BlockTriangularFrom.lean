@@ -81,9 +81,9 @@ theorem blockTriangularFrom_reindex_iff {b : n → α} {e : m ≃ n} :
     (reindex e e M).BlockTriangularFrom b k ↔ M.BlockTriangularFrom (b ∘ e) k := by
   refine ⟨fun h => ?_, fun h => ?_⟩
   · convert h.submatrix
-    simp only [reindex_apply, submatrix_submatrix, submatrix_id_id, Equiv.symm_comp_self]
+    simp
   · convert! h.submatrix
-    simp only [comp_assoc b e e.symm, Equiv.self_comp_symm, comp_id]
+    simp [comp_assoc b e e.symm]
 
 protected theorem BlockTriangularFrom.transpose :
     M.BlockTriangularFrom b k → Mᵀ.BlockTriangularFrom (toDual ∘ b) k :=
@@ -110,7 +110,7 @@ instance decidableBlockTriangularFrom [DecidableEq R] [Fintype m] :
 
 @[simp]
 theorem blockTriangularFrom_zero_iff : M.BlockTriangularFrom b 0 ↔ M.BlockTriangular b := by
-  simp only [BlockTriangularFrom, signedDist_lt_zero_iff, BlockTriangular]
+  simp [BlockTriangularFrom, signedDist_lt_zero_iff, BlockTriangular]
 
 @[simp]
 theorem blockTriangularFrom_one_iff : M.BlockTriangularFrom b 1 ↔ M.StrictBlockTriangular b := by
@@ -164,17 +164,17 @@ protected theorem BlockTriangularFrom.neg [NegZeroClass R]
 @[simp]
 theorem blockTriangularFrom_neg_iff [SubtractionMonoid R] :
     (-M).BlockTriangularFrom b k ↔ M.BlockTriangularFrom b k := by
-  simp only [BlockTriangularFrom, Matrix.neg_apply, neg_eq_zero]
+  simp [BlockTriangularFrom]
 
 protected theorem BlockTriangularFrom.add [AddZeroClass R]
     (hM : M.BlockTriangularFrom b k) (hN : N.BlockTriangularFrom b k) :
     (M + N).BlockTriangularFrom b k :=
-  fun _ _ h => by simp only [Matrix.add_apply, hM h, hN h, zero_add]
+  fun _ _ h => by simp [hM h, hN h]
 
 protected theorem BlockTriangularFrom.sub [SubNegZeroMonoid R]
     (hM : M.BlockTriangularFrom b k) (hN : N.BlockTriangularFrom b k) :
     (M - N).BlockTriangularFrom b k :=
-  fun _ _ h => by simp only [Matrix.sub_apply, hM h, hN h, sub_zero]
+  fun _ _ h => by simp [hM h, hN h]
 
 lemma BlockTriangularFrom.add_iff_right [AddGroup R] (hM : M.BlockTriangularFrom b k) :
     (M + N).BlockTriangularFrom b k ↔ N.BlockTriangularFrom b k :=
@@ -228,9 +228,9 @@ protected theorem BlockTriangularFrom.mul [NonUnitalNonAssocSemiring R]
   intro a _
   have hd := signedDist_add_signedDist (b i) (b a) (b j)
   by_cases h : signedDist (b i) (b a) < k
-  · simp only [hM h, zero_mul]
+  · simp [hM h]
   · have h' : signedDist (b a) (b j) < l := by omega
-    simp only [hN h', mul_zero]
+    simp [hN h']
 
 theorem BlockTriangularFrom.mul_blockTriangular [NonUnitalNonAssocSemiring R]
     (hM : M.BlockTriangularFrom b k) (hN : N.BlockTriangular b) :
@@ -262,12 +262,12 @@ protected theorem BlockTriangularFrom.pow [DecidableEq m] [Semiring R]
 protected theorem BlockTriangularFrom.isNilpotent [DecidableEq m] [Semiring R]
     (hM : M.BlockTriangularFrom b k) (hk : 1 ≤ k) : IsNilpotent M := by
   cases isEmpty_or_nonempty m
-  · simp only [isNilpotent_of_subsingleton]
-  · obtain ⟨i, _, hi⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
-    obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
+  · simp
+  · obtain ⟨i, -, hi⟩ := Finset.exists_min_image Finset.univ b Finset.univ_nonempty
+    obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ b Finset.univ_nonempty
     let p := (Finset.Icc (b i) (b j)).card
     refine ⟨p, (hM.pow p).eq_zero_of_range_subset (lo := b i) (hi := b j) ?_ ?_⟩
-    · rintro _ ⟨a, rfl⟩
+    · rintro - ⟨a, rfl⟩
       exact ⟨hi a (Finset.mem_univ _), hj a (Finset.mem_univ _)⟩
     · exact le_mul_of_one_le_right (Int.natCast_nonneg p) hk
 

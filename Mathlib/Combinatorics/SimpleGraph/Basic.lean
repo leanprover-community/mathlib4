@@ -93,6 +93,7 @@ structure SimpleGraph (V : Type u) where
 initialize_simps_projections SimpleGraph (Adj → adj)
 
 attribute [grind ext] SimpleGraph.ext
+attribute [instance] SimpleGraph.symm SimpleGraph.loopless
 
 /-- Constructor for simple graphs using a symmetric irreflexive Boolean function. -/
 @[simps]
@@ -800,7 +801,7 @@ theorem incidenceSet_inter_incidenceSet_subset (h : a ≠ b) :
 theorem incidenceSet_inter_incidenceSet_of_adj (h : G.Adj a b) :
     G.incidenceSet a ∩ G.incidenceSet b = {s(a, b)} := by
   refine (G.incidenceSet_inter_incidenceSet_subset h.ne).antisymm ?_
-  rintro _ (rfl : _ = s(a, b))
+  rintro - (rfl : _ = s(a, b))
   exact ⟨G.mk'_mem_incidenceSet_left_iff.2 h, G.mk'_mem_incidenceSet_right_iff.2 h⟩
 
 theorem adj_of_mem_incidenceSet (h : a ≠ b) (ha : e ∈ G.incidenceSet a)
@@ -1027,6 +1028,9 @@ theorem isCompleteBetween_comm : G.IsCompleteBetween s t ↔ G.IsCompleteBetween
   mpr h _ h₁ _ h₂ := (h h₂ h₁).symm
 
 alias ⟨IsCompleteBetween.symm, _⟩ := isCompleteBetween_comm
+
+instance : Std.Symm G.IsCompleteBetween where
+  symm _ _ := .symm G
 
 theorem IsCompleteBetween.completeBipartiteGraph (V W : Type*) :
     (completeBipartiteGraph V W).IsCompleteBetween (.range .inl) (.range .inr) := by
