@@ -732,7 +732,7 @@ theorem condExp_traj {a b : ℕ} (hab : a ≤ b) {x₀ : Π i : Iic a, X i}
     ?_ ?_ |>.symm <;> rw [piLE_eq_comap_frestrictLe]
   · rintro - ⟨t, mt, rfl⟩ -
     simp_rw [Function.comp_apply]
-    rw [← setIntegral_map mt i_f'.1, ← map_apply, traj_map_frestrictLe,
+    rw [← setIntegral_map mt.nullMeasurableSet i_f'.1, ← map_apply, traj_map_frestrictLe,
       setIntegral_traj_partialTraj hab i_f mt]
     all_goals fun_prop
   · exact (i_f'.1.comp_ae_measurable' (measurable_frestrictLe b).aemeasurable)

@@ -65,7 +65,7 @@ lemma toReal_rnDeriv_map [IsFiniteMeasure μ] (hμν : μ ≪ ν)
   · rintro _ ⟨t, ht, rfl⟩ _
     calc ∫ x in g ⁻¹' t, ((μ.map g).rnDeriv (ν.map g) (g x)).toReal ∂ν
     _ = ∫ y in t, ((μ.map g).rnDeriv (ν.map g) y).toReal ∂(ν.map g) := by
-      rw [setIntegral_map ht _ hg.aemeasurable]
+      rw [setIntegral_map ht.nullMeasurableSet _ hg.aemeasurable]
       exact Measurable.aestronglyMeasurable (by fun_prop)
     _ = ∫ x in g ⁻¹' t, (μ.rnDeriv ν x).toReal ∂ν := by
       rw [Measure.setIntegral_toReal_rnDeriv (hμν.map hg),

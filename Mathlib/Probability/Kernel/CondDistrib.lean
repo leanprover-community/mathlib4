@@ -344,7 +344,8 @@ theorem condExp_prod_ae_eq_integral_condDistrib' [NormedSpace ℝ F] [CompleteSp
       exact (hf_int.1.integral_condDistrib_map hX.aemeasurable hY).restrict
     rw [← Measure.restrict_map hX ht, ← Measure.fst_map_prodMk₀ hX.aemeasurable hY, condDistrib,
       Measure.setIntegral_condKernel_univ_right ht hf_int.integrableOn,
-      setIntegral_map (ht.prod MeasurableSet.univ) hf_int.1 (hX.aemeasurable.prodMk hY),
+      setIntegral_map (ht.prod MeasurableSet.univ).nullMeasurableSet hf_int.1
+        (hX.aemeasurable.prodMk hY),
       mk_preimage_prod, preimage_univ, inter_univ]
   · exact aestronglyMeasurable_integral_condDistrib hX.aemeasurable hY hf_int.1
 
