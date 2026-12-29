@@ -24,7 +24,7 @@ relation on `X ⟶ Y`.
 
 ## References
 
-* [Daniel G. Quillen, Homotopical algebra, section I.1][Quillen1967]
+* {cite "Quillen1967"}[Daniel G. Quillen, Homotopical algebra, section I.1]
 -/
 
 @[expose] public section

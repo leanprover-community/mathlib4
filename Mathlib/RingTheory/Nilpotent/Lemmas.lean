@@ -9,9 +9,6 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Radical.Basic
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Nilpotent elements
 
@@ -28,9 +25,9 @@ open Function Module Set
 
 variable {R S : Type*} {x y : R}
 
-theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S F} [CommSemiring R] [Semiring S]
-    [FunLike F R S] [RingHomClass F R S] {f : F} (hf : Function.Surjective f) :
-    (RingHom.ker f).IsRadical ↔ IsReduced S := by
+theorem RingHom.ker_isRadical_iff_reduced_of_surjective {S} [CommSemiring R] [Semiring S]
+    {f : R →+* S} (hf : Function.Surjective f) :
+    f.ker.IsRadical ↔ IsReduced S := by
   simp_rw [isReduced_iff, hf.forall, IsNilpotent, ← map_pow, ← RingHom.mem_ker]
   rfl
 
@@ -133,7 +130,6 @@ section
 
 variable {M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
     {hp : MapsTo f p p} {hq : MapsTo f q q} (h : p ≤ q) (hf : IsNilpotent (f.restrict hq)) :
     IsNilpotent (f.restrict hp) := by
@@ -146,7 +142,6 @@ lemma isNilpotent_restrict_of_le {f : End R M} {p q : Submodule R M}
   ext
   congrm $(hn).val
 
-set_option backward.isDefEq.respectTransparency false in
 lemma isNilpotent.restrict
     {f : M →ₗ[R] M} {p : Submodule R M} (hf : MapsTo f p p) (hnil : IsNilpotent f) :
     IsNilpotent (f.restrict hf) := by

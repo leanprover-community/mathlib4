@@ -15,68 +15,68 @@ This file contains basic definitions and results about purely inseparable extens
 
 ## Main definitions
 
-- `IsPurelyInseparable`: typeclass for purely inseparable field extensions: an algebraic extension
+* `IsPurelyInseparable`: typeclass for purely inseparable field extensions: an algebraic extension
   `E / F` is purely inseparable if and only if the minimal polynomial of every element of `E ∖ F`
   is not separable.
 
 ## Main results
 
-- `IsPurelyInseparable.surjective_algebraMap_of_isSeparable`,
+* `IsPurelyInseparable.surjective_algebraMap_of_isSeparable`,
   `IsPurelyInseparable.bijective_algebraMap_of_isSeparable`,
   `IntermediateField.eq_bot_of_isPurelyInseparable_of_isSeparable`:
   if `E / F` is both purely inseparable and separable, then `algebraMap F E` is surjective
   (hence bijective). In particular, if an intermediate field of `E / F` is both purely inseparable
   and separable, then it is equal to `F`.
 
-- `isPurelyInseparable_iff_pow_mem`: a field extension `E / F` of exponential characteristic `q` is
+* `isPurelyInseparable_iff_pow_mem`: a field extension `E / F` of exponential characteristic `q` is
   purely inseparable if and only if for every element `x` of `E`, there exists a natural number `n`
   such that `x ^ (q ^ n)` is contained in `F`.
 
-- `IsPurelyInseparable.trans`: if `E / F` and `K / E` are both purely inseparable extensions, then
+* `IsPurelyInseparable.trans`: if `E / F` and `K / E` are both purely inseparable extensions, then
   `K / F` is also purely inseparable.
 
-- `isPurelyInseparable_iff_natSepDegree_eq_one`: `E / F` is purely inseparable if and only if for
+* `isPurelyInseparable_iff_natSepDegree_eq_one`: `E / F` is purely inseparable if and only if for
   every element `x` of `E`, its minimal polynomial has separable degree one.
 
-- `isPurelyInseparable_iff_minpoly_eq_X_pow_sub_C`: a field extension `E / F` of exponential
+* `isPurelyInseparable_iff_minpoly_eq_X_pow_sub_C`: a field extension `E / F` of exponential
   characteristic `q` is purely inseparable if and only if for every element `x` of `E`, the minimal
   polynomial of `x` over `F` is of form `X ^ (q ^ n) - y` for some natural number `n` and some
   element `y` of `F`.
 
-- `isPurelyInseparable_iff_minpoly_eq_X_sub_C_pow`: a field extension `E / F` of exponential
+* `isPurelyInseparable_iff_minpoly_eq_X_sub_C_pow`: a field extension `E / F` of exponential
   characteristic `q` is purely inseparable if and only if for every element `x` of `E`, the minimal
   polynomial of `x` over `F` is of form `(X - x) ^ (q ^ n)` for some natural number `n`.
 
-- `isPurelyInseparable_iff_finSepDegree_eq_one`: an extension is purely inseparable
+* `isPurelyInseparable_iff_finSepDegree_eq_one`: an extension is purely inseparable
   if and only if it has finite separable degree (`Field.finSepDegree`) one.
 
-- `IsPurelyInseparable.normal`: a purely inseparable extension is normal.
+* `IsPurelyInseparable.normal`: a purely inseparable extension is normal.
 
-- `separableClosure.isPurelyInseparable`: if `E / F` is algebraic, then `E` is purely inseparable
+* `separableClosure.isPurelyInseparable`: if `E / F` is algebraic, then `E` is purely inseparable
   over the separable closure of `F` in `E`.
 
-- `separableClosure_le_iff`: if `E / F` is algebraic, then an intermediate field of `E / F` contains
+* `separableClosure_le_iff`: if `E / F` is algebraic, then an intermediate field of `E / F` contains
   the separable closure of `F` in `E` if and only if `E` is purely inseparable over it.
 
-- `eq_separableClosure_iff`: if `E / F` is algebraic, then an intermediate field of `E / F` is equal
+* `eq_separableClosure_iff`: if `E / F` is algebraic, then an intermediate field of `E / F` is equal
   to the separable closure of `F` in `E` if and only if it is separable over `F`, and `E`
   is purely inseparable over it.
 
-- `IsPurelyInseparable.injective_comp_algebraMap`: if `E / F` is purely inseparable, then for any
+* `IsPurelyInseparable.injective_comp_algebraMap`: if `E / F` is purely inseparable, then for any
   reduced ring `L`, the map `(E →+* L) → (F →+* L)` induced by `algebraMap F E` is injective.
   In particular, a purely inseparable field extension is an epimorphism in the category of fields.
 
-- `IsPurelyInseparable.of_injective_comp_algebraMap`: if `L` is an algebraically closed field
+* `IsPurelyInseparable.of_injective_comp_algebraMap`: if `L` is an algebraically closed field
   containing `E`, such that the map `(E →+* L) → (F →+* L)` induced by `algebraMap F E` is
   injective, then `E / F` is purely inseparable. As a corollary, epimorphisms in the category of
   fields must be purely inseparable extensions.
 
-- `Field.finSepDegree_eq`: if `E / F` is algebraic, then the `Field.finSepDegree F E` is equal to
+* `Field.finSepDegree_eq`: if `E / F` is algebraic, then the `Field.finSepDegree F E` is equal to
   `Field.sepDegree F E` as a natural number. This means that the cardinality of `Field.Emb F E`
   and the degree of `(separableClosure F E) / F` are both finite or infinite, and when they are
   finite, they coincide.
 
-- `Field.finSepDegree_mul_finInsepDegree`: the finite separable degree multiply by the finite
+* `Field.finSepDegree_mul_finInsepDegree`: the finite separable degree multiply by the finite
   inseparable degree is equal to the (finite) field extension degree.
 
 ## Tags
@@ -215,7 +215,7 @@ theorem isPurelyInseparable_iff_pow_mem :
       simpa only [expand_aeval, minpoly.aeval] using congr(aeval x $h2)⟩
   have hdeg := (minpoly.natSepDegree_eq_one_iff_pow_mem q).2 (h x)
   have halg : IsIntegral F x := by_contra fun h' ↦ by
-    simp only [minpoly.eq_zero h', natSepDegree_zero, zero_ne_one] at hdeg
+    simp [minpoly.eq_zero h'] at hdeg
   refine ⟨halg, fun hsep ↦ ?_⟩
   rwa [hsep.natSepDegree_eq_natDegree, minpoly.natDegree_eq_one_iff] at hdeg
 
@@ -475,7 +475,7 @@ instance IsPurelyInseparable.normal [IsPurelyInseparable F E] : Normal F E where
 
 /-- If `E / F` is algebraic, then `E` is purely inseparable over the
 separable closure of `F` in `E`. -/
-@[stacks 030K "$E/E_{sep}$ is purely inseparable."]
+@[stacks 030K "$`E/E_{sep}` is purely inseparable."]
 instance separableClosure.isPurelyInseparable [Algebra.IsAlgebraic F E] :
     IsPurelyInseparable (separableClosure F E) E := isPurelyInseparable_iff.2 fun x ↦ by
   set L := separableClosure F E
@@ -540,7 +540,8 @@ theorem IsPurelyInseparable.of_injective_comp_algebraMap (L : Type w) [Field L] 
   let := (Classical.arbitrary (E →+* L)).toAlgebra
   let j : AlgebraicClosure E →ₐ[E] L := IsAlgClosed.lift
   exact ⟨⟨fun f g ↦ DFunLike.ext' <| j.injective.comp_left (congr_arg (⇑) <|
-    @h (j.toRingHom.comp f) (j.toRingHom.comp g) (by ext; simp))⟩, inferInstance⟩
+    @h (j.toRingHom.comp f) (j.toRingHom.comp g) (by ext; simp))⟩,
+    inferInstance⟩
 
 end Field
 
@@ -564,7 +565,6 @@ variable {F E} in
 then `E` is also separably closed. -/
 theorem Algebra.IsAlgebraic.isSepClosed [Algebra.IsAlgebraic F E]
     [IsSepClosed F] : IsSepClosed E :=
-  have : Algebra.IsAlgebraic F (AlgebraicClosure E) := .trans F E _
   (isSepClosed_iff_isPurelyInseparable_algebraicClosure E _).mpr
     (IsPurelyInseparable.tower_top F E <| AlgebraicClosure E)
 
@@ -607,12 +607,10 @@ lemma adjoin_eq_of_isAlgebraic_of_isSeparable [Algebra.IsAlgebraic F E]
   top_unique fun x _ ↦ by
     set S := separableClosure F K
     set L := adjoin E (S : Set K)
-    have := Algebra.isSeparable_tower_top_of_isSeparable E L K
     let i : S →+* L := Subsemiring.inclusion fun x hx ↦ subset_adjoin E (S : Set K) hx
     let _ : Algebra S L := i.toAlgebra
     have : IsScalarTower S L K := IsScalarTower.of_algebraMap_eq (congrFun rfl)
     have := Algebra.IsAlgebraic.trans F E K
-    have : IsPurelyInseparable S K := separableClosure.isPurelyInseparable F K
     have := IsPurelyInseparable.tower_top S L K
     obtain ⟨y, rfl⟩ := IsPurelyInseparable.surjective_algebraMap_of_isSeparable L K x
     exact y.property
@@ -627,7 +625,7 @@ theorem adjoin_eq_of_isAlgebraic [Algebra.IsAlgebraic F E] :
   rw [lift_top, lift_adjoin] at h
   have : IsScalarTower F S K := IsScalarTower.of_algebraMap_eq (congrFun rfl)
   rw [← h, ← map_eq_of_separableClosure_eq_bot F (separableClosure_eq_bot E K)]
-  simp only [S, coe_map, IsScalarTower.coe_toAlgHom', IntermediateField.algebraMap_apply]
+  simp [S]
 
 end separableClosure
 

@@ -20,21 +20,20 @@ Special thanks goes to Amelia Livingston and Yury Kudryashov for their help and 
 
 Notation used here:
 
-- `G N` are `Group`s
+* `G N` are `Group`s
 
-- `H` is a `Subgroup` of `G`
+* `H` is a `Subgroup` of `G`
 
-- `x` is an element of type `G` or type `A`
+* `x` is an element of type `G` or type `A`
 
-- `f g : N →* G` are group homomorphisms
+* `f g : N →* G` are group homomorphisms
 
-- `s k` are sets of elements of type `G`
+* `s k` are sets of elements of type `G`
 
 Definitions in the file:
 
 * `Subgroup.comap H f` : the preimage of a subgroup `H` along the group homomorphism `f` is also a
   subgroup
-
 * `Subgroup.map f H` : the image of a subgroup `H` along the group homomorphism `f` is also a
   subgroup
 
@@ -151,7 +150,7 @@ theorem map_map (g : N →* P) (f : G →* N) : (K.map f).map g = K.map (g.comp 
 @[to_additive (attr := simp)]
 theorem map_one_eq_bot : K.map (1 : G →* N) = ⊥ :=
   eq_bot_iff.mpr <| by
-    rintro x ⟨y, _, rfl⟩
+    rintro x ⟨y, -, rfl⟩
     simp
 
 @[to_additive]

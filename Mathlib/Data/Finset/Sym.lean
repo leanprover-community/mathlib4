@@ -10,9 +10,6 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Fintype.Vector
 public import Mathlib.Data.Multiset.Sym
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Symmetric powers of a finset
 
@@ -120,13 +117,12 @@ theorem sym2_eq_empty : s.sym2 = ∅ ↔ s = ∅ := by
 theorem sym2_nonempty : s.sym2.Nonempty ↔ s.Nonempty := by
   contrapose!; exact sym2_eq_empty
 
-@[aesop safe apply (rule_sets := [finsetNonempty])]
 protected alias ⟨_, Nonempty.sym2⟩ := sym2_nonempty
 
 @[simp]
 theorem sym2_singleton (a : α) : ({a} : Finset α).sym2 = {Sym2.diag a} := rfl
 
-/-- Finset **stars and bars** for the case `n = 2`. -/
+/-- Finset *stars and bars* for the case `n = 2`. -/
 theorem card_sym2 (s : Finset α) : s.sym2.card = Nat.choose (s.card + 1) 2 := by
   rw [card_def, sym2_val, Multiset.card_sym2, ← card_def]
 
@@ -213,7 +209,7 @@ lemma sym_map [DecidableEq β] {n : ℕ} (g : α ↪ β) (s : Finset α) :
     obtain ⟨a, ha, rfl⟩ := hd
     exact ⟨a, hb a ha, rfl⟩
 
-#adaptation_note /-- https://github.com/leanprover/lean4/pull/8419: the simpNF complained -/
+#adaptation_note /-- {url}`https://github.com/leanprover/lean4/pull/8419`: the simpNF complained -/
 -- @[simp]
 theorem sym_empty (n : ℕ) : (∅ : Finset α).sym (n + 1) = ∅ := rfl
 
@@ -238,7 +234,7 @@ theorem sym_eq_empty : s.sym n = ∅ ↔ n ≠ 0 ∧ s = ∅ := by
   cases n
   · simp
   · refine ⟨fun h ↦ ⟨Nat.succ_ne_zero _, eq_empty_of_sym_eq_empty h⟩, ?_⟩
-    rintro ⟨_, rfl⟩
+    rintro ⟨-, rfl⟩
     exact sym_empty _
 
 @[simp]

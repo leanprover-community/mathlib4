@@ -15,7 +15,7 @@ This file defines `Frm`, the category of frames.
 
 ## References
 
-* [nLab, *Frm*](https://ncatlab.org/nlab/show/Frm)
+* [nLab, _Frm_](https://ncatlab.org/nlab/show/Frm)
 -/
 
 @[expose] public section
@@ -146,7 +146,7 @@ instance : Inhabited Frm :=
 
 instance hasForgetToLat : HasForget₂ Frm Lat where
   forget₂.obj X := ↧X
-  forget₂.map f := Lat.ofHom f.hom
+  forget₂.map f := Lat.ofHom f.hom.toLatticeHom
 
 /-- Constructs an isomorphism of frames from an order isomorphism between them. -/
 @[simps]

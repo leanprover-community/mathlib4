@@ -8,9 +8,6 @@ module
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Image
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # `Finset`s are a Boolean algebra
 
@@ -49,7 +46,7 @@ theorem Nonempty.eq_univ [Subsingleton α] : s.Nonempty → s = univ := by
 theorem univ_nonempty_iff : (univ : Finset α).Nonempty ↔ Nonempty α := by
   rw [← coe_nonempty, coe_univ, Set.nonempty_iff_univ_nonempty]
 
-@[simp, aesop unsafe apply (rule_sets := [finsetNonempty])]
+@[simp]
 theorem univ_nonempty [Nonempty α] : (univ : Finset α).Nonempty :=
   univ_nonempty_iff.2 ‹_›
 
@@ -180,12 +177,12 @@ theorem compl_inter (s t : Finset α) : (s ∩ t)ᶜ = sᶜ ∪ tᶜ :=
 @[simp]
 theorem compl_erase : (s.erase a)ᶜ = insert a sᶜ := by
   ext
-  simp only [or_iff_not_imp_left, mem_insert, not_and, mem_compl, mem_erase]
+  simp [or_iff_not_imp_left]
 
 @[simp]
 theorem compl_insert : (insert a s)ᶜ = sᶜ.erase a := by
   ext
-  simp only [not_or, mem_insert, mem_compl, mem_erase]
+  simp
 
 theorem insert_compl_insert (ha : a ∉ s) : insert a (insert a s)ᶜ = sᶜ := by
   simp_rw [compl_insert, insert_erase (mem_compl.2 ha)]

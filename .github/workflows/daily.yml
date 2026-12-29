@@ -11,8 +11,9 @@ env:
   GH_REPO: ${{ github.repository }}
   # CI uploads the oleans of a `bump/*` commit to the `forks` container, under the commit.
   # `lake exe cache get` reads `master`, then `forks` at the checked-out commit.
-  # lean-action sets `MATHLIB_CACHE_GET_URL` to the `master` URL when the variable is unset,
-  # and that URL overrides `MATHLIB_CACHE_FROM`. An empty value makes lean-action unset it.
+  # Older bump commits run a cache tool that ignores `MATHLIB_CACHE_FROM` when
+  # `MATHLIB_CACHE_GET_URL` is set. An empty value tells lean-action to unset the
+  # variable so those commits can still read from `forks`.
   MATHLIB_CACHE_GET_URL: ''
   MATHLIB_CACHE_FROM: master,forks
 
@@ -99,7 +100,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -189,7 +190,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -277,7 +278,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false
@@ -365,7 +366,7 @@ jobs:
           ref: ${{ env.TESTED_SHA }}
 
       - name: Configure Lean
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: false
           use-github-cache: false

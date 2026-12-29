@@ -8,11 +8,6 @@ module
 public import Mathlib.Order.Antichain
 public import Mathlib.Order.Interval.Set.OrderEmbedding
 
-import Mathlib.Order.SetNotation
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Order-connected sets
 
@@ -205,6 +200,12 @@ theorem ordConnected_singleton {α : Type*} [PartialOrder α] {a : α} :
 theorem ordConnected_empty : OrdConnected (∅ : Set α) :=
   ⟨fun _ => False.elim⟩
 
+theorem Subsingleton.ordConnected {α : Type*} [PartialOrder α] {s : Set α} (h : s.Subsingleton) :
+    s.OrdConnected := by
+  rcases h.eq_empty_or_singleton with rfl | ⟨_, rfl⟩
+  · exact ordConnected_empty
+  · exact ordConnected_singleton
+
 @[instance]
 theorem ordConnected_univ : OrdConnected (univ : Set α) :=
   ⟨fun _ _ _ _ => subset_univ _⟩
@@ -330,21 +331,21 @@ theorem ordConnected_iff_uIcc_subset_right (hx : x ∈ s) :
 @[simp]
 theorem image_subtypeVal_uIcc [OrdConnected s] (a b : s) :
     Subtype.val '' [[a, b]] = [[a.val, b.val]] := by
-  simp [uIcc, (Subtype.mono_coe (· ∈ s)).map_inf, (Subtype.mono_coe (· ∈ s)).map_sup]
+  simp [uIcc, (Subtype.val_monotone (· ∈ s)).map_inf, (Subtype.val_monotone (· ∈ s)).map_sup]
 
 @[deprecated (since := "2026-11-10")] alias image_subtype_val_uIcc := image_subtypeVal_uIcc
 
 @[simp]
 theorem image_subtypeVal_uIoc [OrdConnected s] (a b : s) :
     Subtype.val '' uIoc a b = uIoc a.val b.val := by
-  simp [uIoc, (Subtype.mono_coe (· ∈ s)).map_inf, (Subtype.mono_coe (· ∈ s)).map_sup]
+  simp [uIoc, (Subtype.val_monotone (· ∈ s)).map_inf, (Subtype.val_monotone (· ∈ s)).map_sup]
 
 @[deprecated (since := "2026-11-10")] alias image_subtype_val_uIoc := image_subtypeVal_uIoc
 
 @[simp]
 theorem image_subtypeVal_uIoo [OrdConnected s] (a b : s) :
     Subtype.val '' uIoo a b = uIoo a.val b.val := by
-  simp [uIoo, (Subtype.mono_coe (· ∈ s)).map_inf, (Subtype.mono_coe (· ∈ s)).map_sup]
+  simp [uIoo, (Subtype.val_monotone (· ∈ s)).map_inf, (Subtype.val_monotone (· ∈ s)).map_sup]
 
 @[deprecated (since := "2026-11-10")] alias image_subtype_val_uIoo := image_subtypeVal_uIoo
 

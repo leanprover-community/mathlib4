@@ -231,7 +231,8 @@ theorem approx_le_succ (c : CU P) (n : ℕ) (x : X) : c.approx n x ≤ c.approx 
 theorem approx_mono (c : CU P) (x : X) : Monotone fun n => c.approx n x :=
   monotone_nat_of_le_succ fun n => c.approx_le_succ n x
 
-/-- A continuous function `f : X → ℝ` such that
+/--
+A continuous function `f : X → ℝ` such that
 
 * `0 ≤ f x ≤ 1` for all `x`;
 * `f` equals zero on `c.C` and equals one outside of `c.U`;
@@ -310,7 +311,8 @@ end CU
 
 end Urysohns
 
-/-- Urysohn's lemma: if `s` and `t` are two disjoint closed sets in a normal topological space `X`,
+/--
+Urysohn's lemma: if `s` and `t` are two disjoint closed sets in a normal topological space `X`,
 then there exists a continuous function `f : X → ℝ` such that
 
 * `f` equals zero on `s`;
@@ -337,7 +339,8 @@ theorem exists_continuous_zero_one_of_isClosed [NormalSpace X]
   exact ⟨⟨c.lim, c.continuous_lim⟩, c.lim_of_mem_C, fun x hx => c.lim_of_notMem_U _ fun h => h hx,
     c.lim_mem_Icc⟩
 
-/-- Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
+/--
+Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
 space `X`, with `s` compact and `t` closed, then there exists a continuous
 function `f : X → ℝ` such that
 
@@ -363,12 +366,13 @@ theorem exists_continuous_zero_one_of_isCompact [RegularSpace X] [LocallyCompact
       rcases exists_compact_closed_between c_comp u_open cu with ⟨k, k_comp, k_closed, ck, ku⟩
       have A : closure (interior k) ⊆ k :=
         (IsClosed.closure_subset_iff k_closed).2 interior_subset
-      refine ⟨interior k, isOpen_interior, ck, A.trans ku, c_comp,
+      exact ⟨interior k, isOpen_interior, ck, A.trans ku, c_comp,
         k_comp.of_isClosed_subset isClosed_closure A⟩ }
   exact ⟨⟨c.lim, c.continuous_lim⟩, fun x hx ↦ c.lim_of_mem_C _ (sk.trans interior_subset hx),
     fun x hx => c.lim_of_notMem_U _ fun h => h hx, c.lim_mem_Icc⟩
 
-/-- Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
+/--
+Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
 space `X`, with `s` compact and `t` closed, then there exists a continuous
 function `f : X → ℝ` such that
 
@@ -384,15 +388,16 @@ theorem exists_continuous_zero_one_of_isCompact' [RegularSpace X] [LocallyCompac
   use 1 - g
   refine ⟨?_, ?_, ?_⟩
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.zero_apply]
+    simp only [sub_apply, one_apply, Pi.zero_apply]
     exact sub_eq_zero_of_eq (hgt.symm hx)
   · intro x hx
-    simp only [ContinuousMap.sub_apply, ContinuousMap.one_apply, Pi.one_apply, sub_eq_self]
+    simp only [sub_apply, one_apply, Pi.one_apply, sub_eq_self]
     exact hgs hx
   · intro x
     simpa [and_comm] using hicc x
 
-/-- Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
+/--
+Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
 space `X`, with `s` compact and `t` closed, then there exists a continuous compactly supported
 function `f : X → ℝ` such that
 
@@ -419,7 +424,8 @@ theorem exists_continuous_one_zero_of_isCompact [RegularSpace X] [LocallyCompact
   · have : 0 ≤ f x ∧ f x ≤ 1 := by simpa using h'f x
     simp [this]
 
-/-- Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
+/--
+Urysohn's lemma: if `s` and `t` are two disjoint sets in a regular locally compact topological
 space `X`, with `s` compact and `t` closed, then there exists a continuous compactly supported
 function `f : X → ℝ` such that
 
@@ -522,7 +528,7 @@ lemma exists_tsupport_one_of_isOpen_isClosed [R1Space X] {s t : Set X}
     apply Urysohns.CU.lim_of_notMem_U
     exact notMem_compl_iff.mpr hx
 
-/-- A variation of **Urysohn's lemma**. In a Hausdorff locally compact space, for a compact set `K`
+/-- A variation of *Urysohn's lemma*. In a Hausdorff locally compact space, for a compact set `K`
 contained in an open set `V`, there exists a compactly supported continuous function `f` such that
 `0 ≤ f ≤ 1`, `f = 1` on K and the support of `f` is contained in `V`. -/
 lemma exists_continuousMap_one_of_isCompact_subset_isOpen [R1Space X] [LocallyCompactSpace X]

@@ -7,6 +7,9 @@ public import Mathlib.Tactic.Linter.Multigoal
 public import Mathlib.Tactic.SuccessIfFailWithMsg
 public import Mathlib.Util.SleepHeartbeats
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 set_option linter.style.multiGoal true
 
 -- A deactivated linter does nothing.

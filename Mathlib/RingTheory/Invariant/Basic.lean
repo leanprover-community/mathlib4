@@ -6,12 +6,10 @@ Authors: Thomas Browning
 module
 
 public import Mathlib.FieldTheory.Fixed
+public import Mathlib.GroupTheory.GroupAction.OfQuotient
 public import Mathlib.RingTheory.Invariant.Defs
 
 import Mathlib.RingTheory.Ideal.GoingUp
-
-set_option doc.verso true
-set_option doc.verso.suggestions false
 
 /-!
 # Invariant Extensions of Rings
@@ -61,24 +59,36 @@ section Quotient
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 variable {G : Type*} [Group G] [MulSemiringAction G B] [SMulCommClass G A B]
 
-set_option backward.isDefEq.respectTransparency.types false in
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subring B H) where
-  smul := Quotient.lift (fun g x ↦ ⟨g • x, fun h ↦ by
-    simpa [mul_smul] using! congr(g • $(x.property ⟨_, ‹H.Normal›.conj_mem' _ h.property g⟩))⟩) (by
-    rintro _ a ⟨⟨⟨b⟩, hb⟩, rfl⟩
-    ext c
-    simpa [mul_smul] using! congr(a • $(c.property ⟨b, hb⟩)))
-  one_smul b := Subtype.ext (one_smul G b.val)
-  mul_smul := Quotient.ind₂ fun _ _ _ ↦ Subtype.ext (mul_smul _ _ _)
-  smul_zero := Quotient.ind fun _ ↦ Subtype.ext (smul_zero _)
-  smul_add := Quotient.ind fun _ _ _ ↦ Subtype.ext (smul_add _ _ _)
-  smul_one := Quotient.ind fun _ ↦ Subtype.ext (smul_one _)
-  smul_mul := Quotient.ind fun _ _ _ ↦ Subtype.ext (MulSemiringAction.smul_mul _ _ _)
+  __ := (inferInstance : DistribMulAction (G ⧸ H) (FixedPoints.addSubmonoid H B))
+  __ := (inferInstance : MulDistribMulAction (G ⧸ H) (FixedPoints.submonoid H B))
+
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subring B H) where
+  __ := (inferInstance : MulAction G (MulAction.fixedPoints H B))
+  smul_zero g := Subtype.ext (smul_zero g)
+  smul_add g x y := Subtype.ext (smul_add g x.val y.val)
+  smul_one g := Subtype.ext (smul_one g)
+  smul_mul g x y := Subtype.ext (smul_mul' g x.val y.val)
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subring B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (MulAction.fixedPoints H B))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subring B H) B where
+  smul_distrib_smul g x y := smul_mul' g ↑x y
 
 instance (H : Subgroup G) [H.Normal] :
     MulSemiringAction (G ⧸ H) (FixedPoints.subalgebra A B H) :=
   inferInstanceAs (MulSemiringAction (G ⧸ H) (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : MulSemiringAction G (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (MulSemiringAction G (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : IsScalarTower G (G ⧸ H) (FixedPoints.subalgebra A B H) :=
+  inferInstanceAs (IsScalarTower G (G ⧸ H) (FixedPoints.subring B H))
+
+instance (H : Subgroup G) [H.Normal] : SMulDistribClass G (FixedPoints.subalgebra A B H) B :=
+  inferInstanceAs (SMulDistribClass G (FixedPoints.subring B H) B)
 
 instance (H : Subgroup G) [H.Normal] :
     SMulCommClass (G ⧸ H) A (FixedPoints.subalgebra A B H) where
@@ -149,6 +159,9 @@ theorem isIntegral [Finite G] : Algebra.IsIntegral A B := by
   obtain ⟨p, hp1, -, hp2⟩ := Polynomial.lifts_and_natDegree_eq_and_monic
     (charpoly_mem_lifts A B G b) (monic_charpoly G b)
   exact ⟨p, hp2, by rw [← eval_map, hp1, eval_charpoly]⟩
+
+instance [Finite G] [SMulCommClass G A B] : Algebra.IsIntegral (FixedPoints.subalgebra A B G) B :=
+  isIntegral (FixedPoints.subalgebra A B G) B G
 
 /-- `G` acts transitively on the prime ideals of `B` above a given prime ideal of `A`. -/
 theorem exists_smul_of_under_eq [Finite G] [SMulCommClass G A B]
@@ -227,7 +240,7 @@ private theorem fixed_of_fixed1_aux1 :
   have hr : r.map (algebraMap B (B ⧸ Q)) = q := by
     ext n
     rw [Polynomial.coeff_map, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp only [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       Finset.mem_range_succ_iff]
     split_ifs with hn
     · rw [← Polynomial.coeff_map, hq, Polynomial.coeff_X_pow_mul]
@@ -344,7 +357,7 @@ theorem IsFractionRing.ker_stabilizerHom :
 private theorem fixed_of_fixed2 (f : Gal(L/K)) (x : L)
     (hx : ∀ g : MulAction.stabilizer G Q, IsFractionRing.stabilizerHom G P Q K L g x = x) :
     f x = x := by
-  obtain ⟨_⟩ := nonempty_fintype G
+  obtain ⟨-⟩ := nonempty_fintype G
   have : P.IsPrime := Ideal.over_def Q P ▸ Ideal.IsPrime.under A Q
   have : Algebra.IsIntegral A B := Algebra.IsInvariant.isIntegral A B G
   obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (B ⧸ Q) x
@@ -436,7 +449,7 @@ lemma Ideal.Quotient.exists_algHom_fixedPoint_quotient_under
     let e := (AlgEquiv.ofInjective f hf)
     exact ⟨(e.symm.toAlgHom.comp (Subalgebra.inclusion this)).comp (σ.comp f).rangeRestrict,
       fun x ↦ congr($(e.apply_symm_apply ⟨_, _⟩).val)⟩
-  rintro _ ⟨x, rfl⟩
+  rintro - ⟨x, rfl⟩
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
   cases nonempty_fintype G
   algebraize [(algebraMap (A ⧸ P) k).comp (algebraMap A (A ⧸ P)),
