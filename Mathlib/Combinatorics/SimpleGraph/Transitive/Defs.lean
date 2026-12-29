@@ -41,32 +41,32 @@ by an automorphism. -/
 def IsSymmetric (G : SimpleGraph V) : Prop :=
   ∀ d₁ d₂, ∃ f : G ≃g G, f.toHom.mapDart d₁ = d₂
 
-protected lemma IsVertexTransitive.congr (vt : G.IsVertexTransitive) (e : G ≃g H) :
+protected lemma IsVertexTransitive.of_iso (vt : G.IsVertexTransitive) (e : G ≃g H) :
     H.IsVertexTransitive := fun v w ↦ by
   obtain ⟨g, hg⟩ := vt (e.symm v) (e.symm w)
   exact ⟨(e.symm.trans g).trans e, by simp_all⟩
 
-protected lemma IsEdgeTransitive.congr (et : G.IsEdgeTransitive) (e : G ≃g H) :
+protected lemma IsEdgeTransitive.of_iso (et : G.IsEdgeTransitive) (e : G ≃g H) :
     H.IsEdgeTransitive := fun e₁ e₂ me₁ me₂ ↦ by
   rw [← e.symm.map_mem_edgeSet_iff] at me₁ me₂
   obtain ⟨g, hg⟩ := et me₁ me₂
   apply_fun Sym2.map e at hg
   exact ⟨(e.symm.trans g).trans e, by simp_all [Sym2.map_map]⟩
 
-protected lemma IsSymmetric.congr (sym : G.IsSymmetric) (e : G ≃g H) :
+protected lemma IsSymmetric.of_iso (sym : G.IsSymmetric) (e : G ≃g H) :
     H.IsSymmetric := fun d₁ d₂ ↦ by
   obtain ⟨g, hg⟩ :=
     sym ⟨(_, _), e.symm.map_adj_iff.mpr d₁.adj⟩ ⟨(_, _), e.symm.map_adj_iff.mpr d₂.adj⟩
   exact ⟨(e.symm.trans g).trans e, by ext <;> simp_all⟩
 
 lemma isVertexTransitive_congr (e : G ≃g H) : G.IsVertexTransitive ↔ H.IsVertexTransitive :=
-  ⟨(.congr · e), (.congr · e.symm)⟩
+  ⟨(.of_iso · e), (.of_iso · e.symm)⟩
 
 lemma isEdgeTransitive_congr (e : G ≃g H) : G.IsEdgeTransitive ↔ H.IsEdgeTransitive :=
-  ⟨(.congr · e), (.congr · e.symm)⟩
+  ⟨(.of_iso · e), (.of_iso · e.symm)⟩
 
 lemma isSymmetric_congr (e : G ≃g H) : G.IsSymmetric ↔ H.IsSymmetric :=
-  ⟨(.congr · e), (.congr · e.symm)⟩
+  ⟨(.of_iso · e), (.of_iso · e.symm)⟩
 
 lemma IsVertexTransitive.isRegularOfDegree [G.LocallyFinite] (vt : G.IsVertexTransitive) (v : V) :
     G.IsRegularOfDegree (G.degree v) := fun w ↦ by
