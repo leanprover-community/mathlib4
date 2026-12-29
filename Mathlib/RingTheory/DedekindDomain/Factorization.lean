@@ -379,17 +379,8 @@ theorem finprod_heightOneSpectrum_factorization {I : FractionalIdeal R⁰ K} (hI
       ((Associates.mk v.asIdeal).count (Associates.mk J).factors -
         (Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {a})).factors : ℤ) = I := by
   simp_rw [count_associates_factors_eq_multiplicity]
-  have hJ_ne_zero : J ≠ 0 := ideal_factor_ne_zero hI haJ
-  have hJ := finprod_heightOneSpectrum_zpow_multiplicity K hJ_ne_zero
-  have ha_ne_zero : Ideal.span {a} ≠ 0 := constant_factor_ne_zero hI haJ
-  have ha := finprod_heightOneSpectrum_zpow_multiplicity K ha_ne_zero
-  rw [haJ, ← div_spanSingleton, div_eq_mul_inv, ← coeIdeal_span_singleton, ← hJ, ← ha,
-    ← finprod_inv_distrib]
-  simp_rw [← zpow_neg]
-  rw [← finprod_mul_distrib (by fun_prop) (by fun_prop)]
-  apply finprod_congr
-  intro v
-  rw [← zpow_add₀ ((@coeIdeal_ne_zero R _ K _ _ _ _).mpr v.ne_bot), sub_eq_add_neg]
+  exact finprod_heightOneSpectrum_zpow_multiplicity_sub hI
+    (by rwa [coeIdeal_span_singleton, spanSingleton_inv])
 
 /-- For a nonzero `n ∈ R` and `d ∈ R⁰`, the fractional ideal `(n / d)` is equal to the product
 `∏_v v ^ (multiplicity v (n) - multiplicity v (d))`. -/
@@ -400,7 +391,7 @@ theorem finprod_heightOneSpectrum_zpow_mk' {n : R} (hn : n ≠ 0) (d : R⁰) :
   refine finprod_heightOneSpectrum_zpow_multiplicity_sub
     (by simp [IsFractionRing.mk'_eq_div, hn]) ?_
   rw [coeIdeal_span_singleton, coeIdeal_span_singleton, spanSingleton_inv, ← map_mul,
-    IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
+    IsFractionRing.mk'_eq_div, div_eq_inv_mul]
 
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
 `∏_v v^(val_v(r) - val_v(s))`. -/
@@ -410,17 +401,8 @@ theorem finprod_heightOneSpectrum_factorization_principal_fraction {n : R} (hn :
       ((Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {n} : Ideal R)).factors -
         (Associates.mk v.asIdeal).count (Associates.mk ((Ideal.span {(↑d : R)}) :
         Ideal R)).factors : ℤ) = spanSingleton R⁰ (mk' K n d) := by
-  have hd_ne_zero : (algebraMap R K) (d : R) ≠ 0 :=
-    map_ne_zero_of_mem_nonZeroDivisors _ (IsFractionRing.injective R K) d.property
-  have h0 : spanSingleton R⁰ (mk' K n d) ≠ 0 := by
-    rw [spanSingleton_ne_zero_iff, IsFractionRing.mk'_eq_div, ne_eq, div_eq_zero_iff, not_or]
-    exact ⟨(map_ne_zero_iff (algebraMap R K) (IsFractionRing.injective R K)).mpr hn, hd_ne_zero⟩
-  have hI : spanSingleton R⁰ (mk' K n d) =
-      spanSingleton R⁰ ((algebraMap R K) d)⁻¹ * ↑(Ideal.span {n} : Ideal R) := by
-    rw [coeIdeal_span_singleton, ← map_mul]
-    apply congr_arg
-    rw [IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
-  exact finprod_heightOneSpectrum_factorization h0 hI
+  simp_rw [Ideal.count_associates_factors_eq_multiplicity]
+  exact finprod_heightOneSpectrum_zpow_mk' hn d
 
 open Classical in
 /-- For a nonzero `k = r/s ∈ K`, the fractional ideal `(k)` is equal to the product
