@@ -184,16 +184,14 @@ algebra structure. -/
   haveI : IsCentralScalar R M := ⟨fun r m ↦ rfl⟩
   exact TrivSqZeroExt.sndHom R M ∘ₗ toTrivSqZeroExt.toLinearMap
 
-theorem ι_leftInverse : Function.LeftInverse ιInv (ι R M) := fun x ↦ by
-  simp [ιInv]
+theorem ι_leftInverse : Function.LeftInverse ιInv (ι R M) := fun x ↦ by simp [ιInv]
 
 @[simp]
 theorem ιInv_ι (x : M) : ιInv (ι R M x) = x := ι_leftInverse x
 
 variable (R) in
 @[simp]
-theorem ι_inj (x y : M) : ι R M x = ι R M y ↔ x = y :=
-  ι_leftInverse.injective.eq_iff
+theorem ι_inj (x y : M) : ι R M x = ι R M y ↔ x = y := ι_leftInverse.injective.eq_iff
 
 @[simp]
 theorem ι_eq_zero_iff (x : M) : ι R M x = 0 ↔ x = 0 := by rw [← ι_inj R x 0, map_zero]
@@ -211,12 +209,10 @@ theorem map_comp_ι (f : M →ₗ[R] N) : (map f).toLinearMap ∘ₗ ι R M = ι
   lift_comp_ι _
 
 @[simp]
-theorem map_ι (f : M →ₗ[R] N) (m : M) : map f (ι R M m) = ι R N (f m) :=
-  lift_ι_apply _ _
+theorem map_ι (f : M →ₗ[R] N) (m : M) : map f (ι R M m) = ι R N (f m) := lift_ι_apply _ _
 
 @[simp]
-theorem map_id : map LinearMap.id = AlgHom.id R (SymmetricAlgebra R M) := by
-  simp [map]
+theorem map_id : map LinearMap.id = AlgHom.id R (SymmetricAlgebra R M) := by simp [map]
 
 @[simp]
 theorem lift_comp_map (f : M →ₗ[R] N) (g : N →ₗ[R] A) : (lift g).comp (map f) = lift (g ∘ₗ f) := by
