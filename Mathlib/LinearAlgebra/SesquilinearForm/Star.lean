@@ -75,3 +75,9 @@ lemma LinearMap.isPosSemidef_iff_posSemidef_toMatrix :
     exact h _
   · rw [apply_eq_star_dotProduct_toMatrix₂_mulVec b]
     exact h _
+
+lemma LinearMap.posDef_toMatrix₂_iff :
+    (toMatrix₂ b b B).PosDef ↔ B.IsSymm ∧ ∀ x, x ≠ 0 → 0 < B x x := by
+  simp [Matrix.posDef_iff_dotProduct_mulVec, ← isSymm_iff_isHermitian_toMatrix,
+    star_dotProduct_toMatrix₂_mulVec, b.equivFun.surjective.forall,
+    -Basis.equivFun_symm_apply, -Basis.equivFun_apply]

@@ -93,13 +93,10 @@ theorem det_sub_smul_eq_zero_of_simultaneous_diagonalization {A B P : Matrix n n
     (hPA : Pᴴ * A * P = 1) (hPB : Pᴴ * B * P = diagonal d) (i : n) :
     (B - d i • A).det = 0 := by
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
-  have key : Pᴴ * (B - d i • A) * P = diagonal (fun j ↦ d j - d i) := by
-    rw [mul_sub, sub_mul, hPB, Matrix.mul_smul, Matrix.smul_mul, hPA, smul_one_eq_diagonal,
-      ← diagonal_sub]
   have hdet : (Pᴴ * (B - d i • A) * P).det = 0 := by
-    rw [key, det_diagonal]
-    exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp)
-  simpa [det_mul, det_conjTranspose, hP.ne_zero, hP.star.ne_zero] using hdet
+    simpa [mul_sub, sub_mul, hPB, hPA, smul_one_eq_diagonal] using
+      Finset.prod_eq_zero (Finset.mem_univ i) (sub_self _)
+  simpa [hP.ne_zero] using hdet
 
 end Matrix
 
@@ -117,18 +114,12 @@ theorem exists_basis_simultaneous_diagonalization {A B : E →ₗ⋆[𝕜] E →
     (b : Basis n 𝕜 E) (hA : A.IsSymm) (hA_pos : ∀ x, x ≠ 0 → 0 < A x x) (hB : B.IsSymm) :
     ∃ (c : Basis n 𝕜 E) (d : n → ℝ), toMatrix₂ c c A = 1 ∧
       toMatrix₂ c c B = diagonal (RCLike.ofReal ∘ d) := by
-  have hA' : (toMatrix₂ b b A).PosDef := by
-    refine posDef_iff_dotProduct_mulVec.mpr
-      ⟨(A.isSymm_iff_isHermitian_toMatrix b).mp hA, fun x hx ↦ ?_⟩
-    rw [star_dotProduct_toMatrix₂_mulVec]
-    exact hA_pos _ ((LinearEquiv.map_ne_zero_iff _).mpr hx)
+  have hA' : (toMatrix₂ b b A).PosDef := (posDef_toMatrix₂_iff b).mpr ⟨hA, hA_pos⟩
   obtain ⟨P, d, hPA, hPB⟩ :=
     hA'.exists_simultaneous_diagonalization ((B.isSymm_iff_isHermitian_toMatrix b).mp hB)
   have hP : IsUnit P.det := P.isUnit_iff_isUnit_det.mp (.of_mul_eq_one_right _ hPA)
   refine ⟨b.map (P.toLinearEquiv b hP), d, ?_, ?_⟩
-  · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
-      b.toMatrix_map_toLinearEquiv, hPA]
-  · rw [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
-      b.toMatrix_map_toLinearEquiv, hPB]
+  all_goals rwa [← conjTranspose_basisToMatrix_mul_toMatrix₂_mul_basisToMatrix b,
+    b.toMatrix_map_toLinearEquiv]
 
 end LinearMap
