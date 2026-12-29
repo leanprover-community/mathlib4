@@ -5,12 +5,15 @@ Authors: Mario Carneiro, Neil Strickland
 -/
 module
 
+public import Mathlib.Algebra.Order.Nonneg.Order
 public import Mathlib.Data.Int.Order.Basic
 public import Mathlib.Data.Nat.Basic
 public import Mathlib.Data.PNat.Notation
 public import Mathlib.Order.Basic
 public import Mathlib.Tactic.Coe
 public import Mathlib.Tactic.Lift
+
+import Mathlib.Tactic.Basify.Attr
 
 /-!
 # The positive natural numbers
@@ -21,8 +24,6 @@ Most algebraic facts are deferred to `Data.PNat.Basic`, as they need more import
 
 @[expose] public section
 
-deriving instance LinearOrder for PNat
-
 instance : One ℕ+ :=
   ⟨⟨1, Nat.zero_lt_one⟩⟩
 
@@ -31,10 +32,7 @@ instance (n : ℕ) [NeZero n] : OfNat ℕ+ n :=
 
 namespace PNat
 
--- Note: similar to Subtype.coe_mk
-@[simp]
-theorem mk_coe (n h) : (PNat.val (⟨n, h⟩ : ℕ+) : ℕ) = n :=
-  rfl
+@[deprecated (since := "2026-12-26")] alias mk_coe := Pos.val_mk
 
 /-- Predecessor of a `ℕ+`, as a `ℕ`. -/
 def natPred (i : ℕ+) : ℕ :=
@@ -58,8 +56,10 @@ def succPNat (n : ℕ) : ℕ+ :=
   ⟨succ n, succ_pos n⟩
 
 @[simp]
-theorem succPNat_coe (n : ℕ) : (succPNat n : ℕ) = succ n :=
+theorem val_succPNat (n : ℕ) : (succPNat n : ℕ) = succ n :=
   rfl
+
+@[deprecated (since := "2026-12-27")] alias succPNat_coe := val_succPNat
 
 @[simp]
 theorem natPred_succPNat (n : ℕ) : n.succPNat.natPred = n :=
@@ -67,7 +67,7 @@ theorem natPred_succPNat (n : ℕ) : n.succPNat.natPred = n :=
 
 @[simp]
 theorem _root_.PNat.succPNat_natPred (n : ℕ+) : n.natPred.succPNat = n :=
-  Subtype.ext <| succ_pred_eq_of_pos n.2
+  Pos.ext <| succ_pred_eq_of_pos n.val_pos
 
 /-- Convert a natural number to a `PNat`. `n+1` is mapped to itself,
   and `0` becomes `1`. -/
@@ -78,11 +78,13 @@ def toPNat' (n : ℕ) : ℕ+ :=
 theorem toPNat'_zero : Nat.toPNat' 0 = 1 := rfl
 
 @[simp]
-theorem toPNat'_coe : ∀ n : ℕ, (toPNat' n : ℕ) = ite (0 < n) n 1
+theorem val_toPNat' : ∀ n : ℕ, (toPNat' n : ℕ) = ite (0 < n) n 1
   | 0 => rfl
   | m + 1 => by
     rw [ite_eq_left (succ_pos m)]
     rfl
+
+@[deprecated (since := "2026-12-27")] alias toPNat'_coe := val_toPNat'
 
 end Nat
 
@@ -90,70 +92,70 @@ namespace PNat
 
 open Nat
 
+@[deprecated (since := "2026-12-26")] alias mk_le_mk := Pos.mk_le_mk
+@[deprecated (since := "2026-12-26")] alias mk_lt_mk := Pos.mk_lt_mk
+
 /-- We now define a long list of structures on ℕ+ induced by
 similar structures on ℕ. Most of these behave in a completely
 obvious way, but there are a few things to be said about
 subtraction, division and powers.
 -/
-theorem mk_le_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) : (⟨n, hn⟩ : ℕ+) ≤ ⟨k, hk⟩ ↔ n ≤ k := by simp
-
-theorem mk_lt_mk (n k : ℕ) (hn : 0 < n) (hk : 0 < k) : (⟨n, hn⟩ : ℕ+) < ⟨k, hk⟩ ↔ n < k := by simp
-
-@[simp, norm_cast]
-theorem coe_le_coe (n k : ℕ+) : (n : ℕ) ≤ k ↔ n ≤ k :=
+@[norm_cast, basify_simp ←]
+theorem val_le_val (n k : ℕ+) : (n : ℕ) ≤ k ↔ n ≤ k :=
   Iff.rfl
 
-@[simp, norm_cast]
-theorem coe_lt_coe (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
+@[deprecated (since := "2026-12-27")] alias coe_le_coe := val_le_val
+
+@[norm_cast, basify_simp ←]
+theorem val_lt_val (n k : ℕ+) : (n : ℕ) < k ↔ n < k :=
   Iff.rfl
+
+@[deprecated (since := "2026-12-27")] alias coe_lt_coe := val_lt_val
 
 @[simp]
 theorem pos (n : ℕ+) : 0 < (n : ℕ) :=
-  n.2
+  n.val_pos
 
-theorem eq {m n : ℕ+} : (m : ℕ) = n → m = n :=
-  Subtype.ext
-
-theorem coe_injective : Function.Injective PNat.val :=
-  Subtype.coe_injective
+@[deprecated (since := "2026-12-26")] alias eq := Pos.ext
+@[deprecated (since := "2026-12-26")] alias coe_injective := Pos.val_injective
 
 @[simp]
 theorem ne_zero (n : ℕ+) : (n : ℕ) ≠ 0 :=
-  n.2.ne'
+  n.val_pos.ne'
 
 instance _root_.NeZero.pnat {a : ℕ+} : NeZero (a : ℕ) :=
   ⟨a.ne_zero⟩
 
-theorem toPNat'_coe {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
+@[basify_simp]
+theorem val_toPNat' {n : ℕ} : 0 < n → (n.toPNat' : ℕ) = n :=
   succ_pred_eq_of_pos
 
+@[deprecated (since := "2026-12-27")] alias toPNat'_coe := val_toPNat'
+
 @[simp]
-theorem coe_toPNat' (n : ℕ+) : (n : ℕ).toPNat' = n :=
-  eq (toPNat'_coe n.pos)
+theorem toPNat'_val (n : ℕ+) : (n : ℕ).toPNat' = n :=
+  Pos.ext (val_toPNat' n.pos)
 
-@[deprecated "use `one_le`" (since := "2026-05-07")]
-protected theorem one_le (n : ℕ+) : (1 : ℕ+) ≤ n :=
-  n.2
-
-@[deprecated "use `not_lt_one`" (since := "2026-05-07")]
-protected theorem not_lt_one (n : ℕ+) : ¬n < 1 :=
-  not_lt_of_ge n.2
+@[deprecated (since := "2026-12-27")] alias coe_toPNat' := toPNat'_val
 
 instance : Inhabited ℕ+ :=
   ⟨1⟩
 
 -- Some lemmas that rewrite `PNat.mk n h`, for `n` an explicit numeral, into explicit numerals.
-@[simp]
 theorem mk_one {h} : (⟨1, h⟩ : ℕ+) = (1 : ℕ+) :=
   rfl
 
-@[norm_cast]
-theorem one_coe : ((1 : ℕ+) : ℕ) = 1 :=
+@[norm_cast, basify_op]
+theorem val_one : ((1 : ℕ+) : ℕ) = 1 :=
   rfl
 
+@[deprecated (since := "2026-12-27")] alias one_coe := val_one
+
 @[simp, norm_cast]
-theorem coe_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
-  Subtype.coe_injective.eq_iff' one_coe
+theorem val_eq_one_iff {m : ℕ+} : (m : ℕ) = 1 ↔ m = 1 :=
+  Pos.val_injective.eq_iff' val_one
+
+@[deprecated (since := "2026-12-27")] alias coe_eq_one_iff := val_eq_one_iff
 
 instance : WellFoundedRelation ℕ+ :=
   measure (fun (a : ℕ+) => (a : ℕ))
@@ -161,7 +163,7 @@ instance : WellFoundedRelation ℕ+ :=
 /-- Strong induction on `ℕ+`. -/
 def strongInductionOn {p : ℕ+ → Sort*} (n : ℕ+) : (∀ k, (∀ m, m < k → p m) → p k) → p n
   | IH => IH _ fun a _ => strongInductionOn a IH
-termination_by n.1
+termination_by n.val
 
 /-- We define `m % k` and `m / k` in the same way as for `ℕ`
   except that when `m = n * k` we take `m % k = k` and
@@ -198,7 +200,7 @@ def mod (m k : ℕ+) : ℕ+ :=
 def div (m k : ℕ+) : ℕ :=
   (modDiv m k).2
 
-theorem mod_coe (m k : ℕ+) :
+theorem val_mod (m k : ℕ+) :
     (mod m k : ℕ) = ite ((m : ℕ) % (k : ℕ) = 0) (k : ℕ) ((m : ℕ) % (k : ℕ)) := by
   dsimp [mod, modDiv]
   cases (m : ℕ) % (k : ℕ) with
@@ -208,6 +210,8 @@ theorem mod_coe (m k : ℕ+) :
   | succ n =>
     rw [ite_eq_right n.succ_ne_zero]
     rfl
+
+@[deprecated (since := "2026-12-27")] alias mod_coe := val_mod
 
 theorem div_coe (m k : ℕ+) :
     (div m k : ℕ) = ite ((m : ℕ) % (k : ℕ) = 0) ((m : ℕ) / (k : ℕ)).pred ((m : ℕ) / (k : ℕ)) := by
@@ -228,13 +232,21 @@ end PNat
 
 section CanLift
 
-instance Nat.canLiftPNat : CanLift ℕ ℕ+ (↑) (fun n => 0 < n) :=
-  ⟨fun n hn => ⟨Nat.toPNat' n, PNat.toPNat'_coe hn⟩⟩
+@[deprecated Pos.canLift +typeChanged (since := "2026-12-26")]
+theorem Nat.canLiftPNat : CanLift ℕ ℕ+ Pos.val (fun n => 0 < n) :=
+  ⟨fun n hn => ⟨Nat.toPNat' n, PNat.val_toPNat' hn⟩⟩
 
 instance Int.canLiftPNat : CanLift ℤ ℕ+ (↑) ((0 < ·)) :=
   ⟨fun n hn =>
     ⟨Nat.toPNat' (Int.natAbs n), by
-      rw [Nat.toPNat'_coe, ite_eq_left (Int.natAbs_pos.2 hn.ne'),
+      rw [Nat.val_toPNat', ite_eq_left (Int.natAbs_pos.2 hn.ne'),
         Int.natAbs_of_nonneg hn.le]⟩⟩
 
 end CanLift
+
+/-- A `Pos.mk`-free eliminator for `ℕ+`, exposing the underlying natural and its positivity.
+See `NNReal.recToNNReal` for why `basify` needs this shape. -/
+@[elab_as_elim, basify_elim]
+def PNat.recToPNat {C : ℕ+ → Sort*} (mk : ∀ (n : ℕ) (_pos : 0 < n), C n.toPNat') (t : ℕ+) :
+    C t :=
+  PNat.toPNat'_val t ▸ mk t t.pos

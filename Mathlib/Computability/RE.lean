@@ -90,8 +90,8 @@ theorem merge' {f g : α →. σ} (hf : Partrec f) (hg : Partrec g) :
     (H _).2.2 (by simpa only [encodek₂, bind_some, coe_some] using! h)
   exists hk
   simp only [mem_map_iff, mem_coe, mem_bind_iff, Option.mem_def] at H
-  obtain ⟨a', _, y, _, e⟩ | ⟨a', _, y, _, e⟩ := (H _).1 _ ⟨hk, rfl⟩ <;>
-    simp only [e.symm, encodek, coe_some, some_dom]
+  obtain ⟨a', -, y, -, e⟩ | ⟨a', -, y, -, e⟩ := (H _).1 _ ⟨hk, rfl⟩ <;>
+    simp [e.symm]
 
 theorem merge {f g : α →. σ} (hf : Partrec f) (hg : Partrec g)
     (H : ∀ (a), ∀ x ∈ f a, ∀ y ∈ g a, x = y) :
@@ -121,7 +121,7 @@ nonrec theorem sumCasesOn {f : α → β ⊕ γ} {g : α → β →. σ} {h : α
     (cond (sumCasesOn hf (const true).to₂ (const false).to₂)
           (sumCasesOn_left hf (option_some_iff.2 hg).to₂ (const Option.none).to₂)
           (sumCasesOn_right hf (const Option.none).to₂ (option_some_iff.2 hh).to₂)).of_eq
-      fun a => by cases f a <;> simp only [Bool.cond_true, Bool.cond_false]
+      fun a => by cases f a <;> simp
 
 end Partrec
 
@@ -135,7 +135,7 @@ variable {α} [Primcodable α]
 
 protected lemma ComputablePred.decide {p : α → Prop} [DecidablePred p] (hp : ComputablePred p) :
     Computable (fun a => decide (p a)) := by
-  convert! hp.choose_spec
+  convert hp.choose_spec
 
 lemma Computable.computablePred {p : α → Prop} [DecidablePred p]
     (hp : Computable (fun a => decide (p a))) : ComputablePred p :=

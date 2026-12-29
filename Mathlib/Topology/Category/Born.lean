@@ -6,8 +6,8 @@ Authors: Yaël Dillies
 module
 
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
-public import Mathlib.Topology.Bornology.Hom
 public import Mathlib.CategoryTheory.ConcreteCategory.Notation
+public import Mathlib.Topology.Bornology.Hom
 
 /-!
 # The category of bornologies
@@ -16,7 +16,6 @@ This defines `Born`, the category of bornologies.
 -/
 
 public section
-
 
 universe u
 

@@ -45,7 +45,7 @@ the set of `g` such that `U` intersects `g • V` is compact.
 
 See `ProperSMul.isCompact_setOfPred_inter_nonempty` for a one-way implication with fewer conditions.
 
-**Note**: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
+*Note*: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
 make the proof work; but this follows from various more familiar conditions, such as
 `FirstCountableTopology X`. Importing `Mathlib.Topology.Sequences` makes this implication available.
 -/
@@ -55,7 +55,7 @@ the set of `g` such that `U` intersects `g +ᵥ V` is compact.
 
 See `ProperVAdd.isCompact_setOfPred_inter_nonempty` for a one-way implication with fewer conditions.
 
-**Note**: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
+*Note*: We assume `CompactlyCoherentSpace (X × X)` as this is the minimal assumption needed to
 make the proof work; but this follows from various more familiar conditions, such as
 `FirstCountableTopology X`. Importing `Mathlib.Topology.Sequences` makes this implication available.
 -/]
@@ -88,7 +88,10 @@ alias AddAction.properVAdd_iff_isCompact_setOf_inter_nonempty :=
 coherent, and if the action is continuous in the second variable, then the action is properly
 discontinuous if and only if it is proper. This is in particular true if `X` is first-countable or
 weakly locally compact. -/
-@[to_additive]
+@[to_additive /-- If a discrete additive group acts on a T2 space `X` such that `X × X` is compactly
+generated, and if the action is continuous in the second variable, then the action is properly
+discontinuous if and only if it is proper. This is in particular true if `X` is first-countable or
+weakly locally compact. -/]
 theorem properlyDiscontinuousSMul_iff_properSMul [DiscreteTopology G] [ContinuousConstSMul G X] :
     ProperlyDiscontinuousSMul G X ↔ ProperSMul G X := by
   have : ContinuousSMul G X := ⟨continuous_prod_of_discrete_left.mpr continuous_const_smul⟩

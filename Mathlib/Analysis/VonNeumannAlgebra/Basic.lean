@@ -26,7 +26,6 @@ that the concrete definition is equivalent to a \*-closed subalgebra which is we
 
 @[expose] public section
 
-
 universe u v
 
 /-- Sakai's definition of a von Neumann algebra as a C⋆ algebra with a Banach space predual.
@@ -83,7 +82,7 @@ instance instSetLike : SetLike (VonNeumannAlgebra H) (H →L[ℂ] H) where
   coe S := S.carrier
   coe_injective S T h := by obtain ⟨⟨⟨⟨⟨⟨_, _⟩, _⟩, _⟩, _⟩, _⟩, _⟩ := S; cases T; congr
 
-instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H) (H →L[ℂ] H)
+instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H)
 
 noncomputable instance instStarMemClass : StarMemClass (VonNeumannAlgebra H) (H →L[ℂ] H) where
   star_mem {s} := s.star_mem'

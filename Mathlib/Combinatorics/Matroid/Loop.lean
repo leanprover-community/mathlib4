@@ -6,13 +6,13 @@ Authors: Peter Nelson
 module
 
 public import Mathlib.Combinatorics.Matroid.Circuit
-public import Mathlib.Tactic.TFAE
 
 /-!
 # Matroid loops and coloops
 
 ## Loops
 A 'loop' of a matroid `M` is an element `e` satisfying one of the following equivalent conditions:
+
 * `e ∈ M.closure ∅`;
 * `{e}` is dependent in `M`;
 * `{e}` is a circuit of `M`;
@@ -28,12 +28,14 @@ as well as predicates `Matroid.IsLoop M : α → Prop` and `Matroid.IsNonloop M 
 and provides API for interacting with them.
 
 ## Coloops
+
 The dual notion of a loop is a 'coloop'. Geometrically, these can be thought of elements that are
 skew to the remainder of the matroid. Coloops in graphic matroids are 'bridge' edges of the graph,
 and coloops in linearly representable matroids are vectors not spanned by the other vectors
 in the matroid.
 Coloops also have many equivalent definitions in abstract matroid language;
 a coloop is an element of `M.E` if any of the following equivalent conditions holds :
+
 * `e` is a loop of `M✶`;
 * `{e}` is a cocircuit of `M`;
 * `e` is in no circuit of `M`;
@@ -42,7 +44,9 @@ a coloop is an element of `M.E` if any of the following equivalent conditions ho
 * `M.E \ {e}` is nonspanning.
 
 ## Main Declarations
+
 For `M` : Matroid `α`:
+
 * `M.loops` is the set `M.closure ∅`.
 * `M.IsLoop e` means that `e : α` is a loop of `M`, defined as the statement `e ∈ M.loops`.
 * `M.isLoop_tfae` gives a number of properties that are equivalent to `IsLoop`.
@@ -370,7 +374,7 @@ lemma IsNonloop.isNonloop_of_mem_closure (he : M.IsNonloop e) (hef : e ∈ M.clo
     M.IsNonloop f := by
   rw [isNonloop_iff, and_comm]
   by_contra! h; apply he.not_isLoop
-  rw [isLoop_iff] at *; convert! hef using 1
+  rw [isLoop_iff] at *; convert hef using 1
   obtain (hf | hf) := em (f ∈ M.E)
   · rw [← closure_loops, ← insert_eq_of_mem (h hf), closure_insert_congr_right M.closure_loops,
       insert_empty_eq]

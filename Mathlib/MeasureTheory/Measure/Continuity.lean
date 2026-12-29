@@ -53,7 +53,7 @@ theorem _root_.Directed.measure_iUnion [Countable ι] (hd : Directed (· ⊆ ·)
   calc
     μ (⋃ n, t n) = μ (⋃ n, Td n) := by rw [iUnion_disjointed, measure_iUnion_toMeasurable]
     _ ≤ ∑' n, μ (Td n) := measure_iUnion_le _
-    _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Td n) := ENNReal.tsum_eq_iSup_sum
+    _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Td n) := tsum_eq_iSup_sum
     _ ≤ ⨆ n, μ (t n) := iSup_le fun I => by
       rcases hd.finset_le I with ⟨N, hN⟩
       calc
@@ -96,7 +96,7 @@ theorem measure_biUnion_eq_iSup {t : Set ι} (ht : t.Countable)
   have := ht.to_subtype
   rw [biUnion_eq_iUnion, hd.directed_val.measure_iUnion, ← iSup_subtype'']
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a directed downwards countable family of measurable sets
 is the infimum of the measures. -/
 theorem _root_.Directed.measure_iInter [Countable ι]
@@ -116,7 +116,7 @@ theorem _root_.Directed.measure_iInter [Countable ι]
     gcongr
   · exact hd.mono_comp _ fun _ _ => sdiff_subset_sdiff_right
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of a monotone family of measurable sets
 indexed by a type with countably generated `atBot` filter
 is equal to the infimum of the measures. -/
@@ -151,7 +151,6 @@ theorem measure_iInter_of_ae_monotone [Preorder ι] [IsCodirectedOrder ι]
   let t : ι → Set α := fun i ↦ s i ∩ {ω | Monotone (ω ∈ s ·)}
   have hst (i : ι) : s i =ᵐ[μ] t i := by
     filter_upwards [hs] with ω hω
-    suffices ω ∈ s i ↔ ω ∈ t i from propext this
     simpa [t] using fun _ ↦ hω
   have hMono : Monotone t := fun i j hij ω hω ↦ ⟨hω.2 hij hω.1, hω.2⟩
   rw [iInf_congr <| fun i ↦ measure_congr <| hst i,
@@ -160,7 +159,7 @@ theorem measure_iInter_of_ae_monotone [Preorder ι] [IsCodirectedOrder ι]
   nth_rw 1 [← iInter_inter, ← inter_univ (⋂ i, s i)]
   exact ae_eq_set_inter (by rfl) (ae_eq_univ.2 hs).symm
 
-/-- **Continuity from above**:
+/-- *Continuity from above*:
 the measure of the intersection of an antitone family of measurable sets
 indexed by a type with countably generated `atTop` filter
 is equal to the infimum of the measures. -/
@@ -241,8 +240,9 @@ theorem tendsto_measure_iInter_le [Countable ι] [Preorder ι] (hm : ∀ i, Null
   refine .of_neBot_imp fun hne ↦ ?_
   cases atTop_neBot_iff.mp hne
   rw [measure_iInter_eq_iInf_measure_iInter_le hm hf]
-  exact tendsto_atTop_iInf
-    fun i j hij ↦ measure_mono <| biInter_subset_biInter_left fun k hki ↦ le_trans hki hij
+  exact tendsto_atTop_iInf fun i j hij ↦ measure_mono <|
+    biInter_subset_biInter_left (s := {k | k ≤ j}) (s' := {k | k ≤ i})
+      fun k hki ↦ le_trans hki hij
 
 /-- Some version of continuity of a measure in the empty set using the intersection along a set of
 sets. -/
@@ -250,8 +250,9 @@ theorem exists_measure_iInter_lt [SemilatticeSup ι] [Countable ι]
     (hm : ∀ i, NullMeasurableSet (s i) μ) {ε : ℝ≥0∞} (hε : 0 < ε) (hfin : ∃ i, μ (s i) ≠ ∞)
     (hfem : ⋂ n, s n = ∅) : ∃ m, μ (⋂ n ≤ m, s n) < ε := by
   let F m := μ (⋂ n ≤ m, s n)
-  have hFAnti : Antitone F :=
-      fun i j hij => measure_mono (biInter_subset_biInter_left fun k hki => le_trans hki hij)
+  have hFAnti : Antitone F := fun i j hij => measure_mono <|
+    biInter_subset_biInter_left (s := {k | k ≤ j}) (s' := {k | k ≤ i})
+      fun k hki => le_trans hki hij
   suffices Filter.Tendsto F Filter.atTop (𝓝 0) by
     let _ := hfin.nonempty
     rw [ENNReal.tendsto_atTop_zero_iff_lt_of_antitone hFAnti] at this
@@ -274,7 +275,7 @@ theorem tendsto_measure_biInter_gt [LinearOrder ι] [TopologicalSpace ι]
     simp_rw [← map_coe_Ioi_atBot a ha, tendsto_map'_iff, ← mem_Ioi, biInter_eq_iInter]
     apply tendsto_measure_iInter_atBot
     · rwa [Subtype.forall]
-    · exact fun i j h ↦ hm i j i.2 h
+    · exact fun i j h ↦ hm i j i.property h
     · simpa only [Subtype.exists, exists_prop]
   · rw [Order.not_isPredPrelimit_iff] at ha
     rcases ha with ⟨b, hab⟩

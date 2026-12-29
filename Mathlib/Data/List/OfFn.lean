@@ -17,8 +17,8 @@ of length `n`.
 
 The main statements pertain to lists generated using `List.ofFn`
 
-- `List.get?_ofFn`, which tells us the nth element of such a list
-- `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
+* `List.get?_ofFn`, which tells us the nth element of such a list
+* `List.equivSigmaTuple`, which is an `Equiv` between lists and the functions that generate them
   via `List.ofFn`.
 -/
 
@@ -38,9 +38,11 @@ theorem get_ofFn {n} (f : Fin n → α) (i) : get (ofFn f) i = f (Fin.cast (by s
   simp; congr
 
 /-- Useful if `rw [← map_ofFn]` complains that `g ∘ f` is not the same as `fun i => g (f i)`. -/
-theorem ofFn_comp' {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
+theorem ofFn_comp {β : Type*} {n : ℕ} (f : Fin n → α) (g : α → β) :
     ofFn (fun i => g (f i)) = map g (ofFn f) :=
   map_ofFn.symm
+
+@[deprecated (since := "2026-11-23")] alias ofFn_comp' := List.ofFn_comp
 
 @[congr]
 theorem ofFn_congr {m n : ℕ} (h : m = n) (f : Fin m → α) :
@@ -94,7 +96,7 @@ theorem ofFn_get : ∀ l : List α, (ofFn (get l)) = l
 
 @[simp]
 theorem ofFn_getElem_eq_map {β : Type*} (l : List α) (f : α → β) :
-    ofFn (fun i : Fin l.length => f <| l[(i : Nat)]) = l.map f := by
+    ofFn (fun i : Fin l.length => f l[(i : Nat)]) = l.map f := by
   rw [← Function.comp_def, ← map_ofFn, ofFn_getElem]
 
 -- Note there is a now another `mem_ofFn` defined in Lean, with an existential on the RHS,
@@ -154,12 +156,14 @@ def equivSigmaTuple : List α ≃ Σ n, Fin n → α where
   right_inv := fun ⟨_, f⟩ =>
     Fin.sigma_eq_of_eq_comp_cast length_ofFn <| funext fun i => get_ofFn f i
 
-/-- A recursor for lists that expands a list into a function mapping to its elements.
+/--
+A recursor for lists that expands a list into a function mapping to its elements.
 
-This can be used with `induction l using List.ofFnRec`. -/
+This can be used with `induction l using List.ofFnRec`.
+-/
 @[elab_as_elim]
 def ofFnRec {C : List α → Sort*} (h : ∀ (n) (f : Fin n → α), C (List.ofFn f)) (l : List α) : C l :=
-  cast (congr_arg C l.ofFn_get) <|
+  cast congr(C $l.ofFn_get) <|
     h l.length l.get
 
 @[simp]
@@ -178,7 +182,7 @@ theorem forall_iff_forall_tuple {P : List α → Prop} :
 /-- `Fin.sigma_eq_iff_eq_comp_cast` may be useful to work with the RHS of this expression. -/
 theorem ofFn_inj' {m n : ℕ} {f : Fin m → α} {g : Fin n → α} :
     ofFn f = ofFn g ↔ (⟨m, f⟩ : Σ n, Fin n → α) = ⟨n, g⟩ :=
-  Iff.symm <| equivSigmaTuple.symm.injective.eq_iff.symm
+  Iff.symm equivSigmaTuple.symm.injective.eq_iff.symm
 
 /-- Note we can only state this when the two functions are indexed by defeq `n`. -/
 theorem ofFn_injective {n : ℕ} : Function.Injective (ofFn : (Fin n → α) → List α) := fun f g h =>

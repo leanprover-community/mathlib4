@@ -13,23 +13,22 @@ public import Mathlib.FieldTheory.Finite.Basic
 The main result in this file is `sum_four_squares`,
 a proof that every natural number is the sum of four square numbers.
 
-## Implementation Notes
+## Implementation notes
 
 The proof used is close to Lagrange's original proof.
 -/
 
 public section
 
-
 open Finset Polynomial FiniteField Equiv
 
-/-- **Euler's four-square identity**. -/
+/-- *Euler's four-square identity*. -/
 theorem euler_four_squares {R : Type*} [CommRing R] (a b c d x y z w : R) :
     (a * x - b * y - c * z - d * w) ^ 2 + (a * y + b * x + c * w - d * z) ^ 2 +
       (a * z - b * w + c * x + d * y) ^ 2 + (a * w + b * z - c * y + d * x) ^ 2 =
       (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2) * (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2) := by ring
 
-/-- **Euler's four-square identity**, a version for natural numbers. -/
+/-- *Euler's four-square identity*, a version for natural numbers. -/
 theorem Nat.euler_four_squares (a b c d x y z w : ℕ) :
     ((a : ℤ) * x - b * y - c * z - d * w).natAbs ^ 2 +
       ((a : ℤ) * y + b * x + c * w - d * z).natAbs ^ 2 +
@@ -60,7 +59,7 @@ theorem lt_of_sum_four_squares_eq_mul {a b c d k m : ℕ}
 
 theorem exists_sq_add_sq_add_one_eq_mul (p : ℕ) [hp : Fact p.Prime] :
     ∃ (a b k : ℕ), 0 < k ∧ k < p ∧ a ^ 2 + b ^ 2 + 1 = k * p := by
-  rcases hp.1.eq_two_or_odd' with (rfl | hodd)
+  rcases hp.out.eq_two_or_odd' with (rfl | hodd)
   · use 1, 0, 1; simp
   rcases Nat.sq_add_sq_zmodEq p (-1) with ⟨a, b, ha, hb, hab⟩
   rcases Int.modEq_iff_dvd.1 hab.symm with ⟨k, hk⟩
@@ -75,8 +74,8 @@ theorem exists_sq_add_sq_add_one_eq_mul (p : ℕ) [hp : Fact p.Prime] :
   refine lt_of_sum_four_squares_eq_mul hk ?_ ?_ ?_ ?_
   · exact (mul_le_mul' le_rfl ha).trans_lt (Nat.mul_div_lt_iff_not_dvd.2 hodd.not_two_dvd_nat)
   · exact (mul_le_mul' le_rfl hb).trans_lt (Nat.mul_div_lt_iff_not_dvd.2 hodd.not_two_dvd_nat)
-  · exact lt_of_le_of_ne hp.1.two_le (hodd.ne_two_of_dvd_nat (dvd_refl _)).symm
-  · exact hp.1.pos
+  · exact lt_of_le_of_ne hp.out.two_le (hodd.ne_two_of_dvd_nat (dvd_refl _)).symm
+  · exact hp.out.pos
 
 end Int
 
@@ -109,7 +108,7 @@ private theorem sum_four_squares_of_two_mul_sum_four_squares {m a b c d : ℤ}
   have : (∑ x, f (σ x) ^ 2) = ∑ x, f x ^ 2 := Equiv.sum_comp σ (f · ^ 2)
   simpa only [← hx, ← hy, Fin.sum_univ_four, add_assoc] using! this
 
-/-- Lagrange's **four squares theorem** for a prime number. Use `Nat.sum_four_squares` instead. -/
+/-- Lagrange's *four squares theorem* for a prime number. Use `Nat.sum_four_squares` instead. -/
 protected theorem Prime.sum_four_squares {p : ℕ} (hp : p.Prime) :
     ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = p := by
   classical
@@ -183,7 +182,7 @@ protected theorem Prime.sum_four_squares {p : ℕ} (hp : p.Prime) :
     replace hr : (f b) ^ 2 + (f a) ^ 2 + (f d) ^ 2 + (-f c) ^ 2 = ↑(m * r) := by
       rw [← natAbs_iff, natAbs_neg, ← hr]
       ac_rfl
-    have := congr_arg₂ (· * Nat.cast ·) hr habcd
+    have := congr($hr * $habcd)
     simp only [← _root_.euler_four_squares, Nat.cast_add, Nat.cast_pow] at this
     refine ⟨_, _, _, _, ?_, ?_, ?_, ?_, this⟩
     · simp [← ZMod.intCast_zmod_eq_zero_iff_dvd, hf_mod, mul_comm]
@@ -195,7 +194,7 @@ protected theorem Prime.sum_four_squares {p : ℕ} (hp : p.Prime) :
     · simp [← ZMod.intCast_zmod_eq_zero_iff_dvd, hf_mod, mul_comm]
     · simp [← ZMod.intCast_zmod_eq_zero_iff_dvd, hf_mod, mul_comm]
 
-/-- **Four squares theorem** -/
+/-- *Four squares theorem* -/
 theorem sum_four_squares (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n := by
   -- The proof is by induction on prime factorization. The case of prime `n` was proved above,
   -- the inductive step follows from `Nat.euler_four_squares`.
@@ -206,6 +205,6 @@ theorem sum_four_squares (n : ℕ) : ∃ a b c d : ℕ, a ^ 2 + b ^ 2 + c ^ 2 + 
   | mul m n hm hn =>
     rcases hm with ⟨a, b, c, d, rfl⟩
     rcases hn with ⟨w, x, y, z, rfl⟩
-    exact ⟨_, _, _, _, euler_four_squares _ _ _ _ _ _ _ _⟩
+    exact ⟨_, _, _, _, euler_four_squares ..⟩
 
 end Nat
