@@ -90,7 +90,6 @@ def dualBaseRingEquiv : Dual R R ≃ₗ[R] R where
   invFun := LinearMap.mulRight R
   left_inv := by intro; ext; simp
   right_inv := by intro; simp
-}
 
 variable {R}
 
@@ -101,8 +100,7 @@ theorem dualBaseRingEquiv_apply (f : Dual R R) : (dualBaseRingEquiv R) f = f 1 :
 theorem dualBaseRingEquiv_symm_apply (x : R) :
     (dualBaseRingEquiv R).symm x = LinearMap.mulRight R x := rfl
 
-variable {M} {M' : Type*}
-variable [AddCommMonoid M'] [Module R M']
+variable {M} {M' : Type*} [AddCommMonoid M'] [Module R M']
 
 /-- The transposition of linear maps, as a linear map from `M →ₗ[R] M'` to
 `Dual R M' →ₗ[R] Dual R M`. -/
