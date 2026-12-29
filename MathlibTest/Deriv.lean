@@ -1,6 +1,9 @@
 module
 import Mathlib
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 /-! Test that `simp` can prove some lemmas about derivatives. -/
 
 open Real

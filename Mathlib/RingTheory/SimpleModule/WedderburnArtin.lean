@@ -18,19 +18,15 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 
 * `IsSimpleRing.tfae`: a simple ring is semisimple iff it is Artinian,
   iff it has a minimal left ideal.
-
 * `isSimpleRing_isArtinianRing_iff`: a ring is simple Artinian iff it is semisimple, isotypic,
   and nontrivial.
-
 * `IsSimpleRing.exists_algEquiv_matrix_end_mulOpposite`: a simple Artinian algebra is
   isomorphic to a (finite-dimensional) matrix algebra over a division algebra. The division
   algebra is the opposite of the endomorphism algebra of a simple (i.e., minimal) left ideal.
-
 * `IsSemisimpleRing.exists_algEquiv_pi_matrix_end_mulOpposite`: a semisimple algebra is
   isomorphic to a finite direct product of matrix algebras over division algebras. The division
   algebras are the opposites of the endomorphism algebras of the simple (i.e., minimal)
   left ideals.
-
 * `IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite`,
   `IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing_finite`:
   if the simple Artinian / semisimple algebra is finite as a module over a base ring, then the
@@ -38,7 +34,6 @@ import Mathlib.RingTheory.SimpleRing.Matrix
   If the base ring is an algebraically closed field, the only finite-dimensional division algebra
   over it is itself, and we obtain `IsSimpleRing.exists_algEquiv_matrix_of_isAlgClosed` and
   `IsSemisimpleRing.exists_algEquiv_pi_matrix_of_isAlgClosed` (in a later file).
-
 -/
 
 public section
@@ -82,7 +77,14 @@ instance (priority := low) : IsSemisimpleRing R :=
 theorem isIsotypic (M) [AddCommGroup M] [Module R M] : IsIsotypic R M :=
   (isSimpleRing_isArtinianRing_iff.mp ⟨‹_›, ‹_›⟩).2.1.of_self M
 
-/-- The **Wedderburn–Artin Theorem**: an Artinian simple ring is isomorphic to a matrix
+theorem nonempty_linearEquiv_of_isSimpleModule (M N) [AddCommGroup M] [Module R M] [AddCommGroup N]
+    [Module R N] [IsSimpleModule R M] [IsSimpleModule R N] :
+    Nonempty (M ≃ₗ[R] N) := by
+  have := Submodule.topEquiv.isSimpleModule_iff.mpr (show IsSimpleModule R M by assumption)
+  obtain ⟨e⟩ := (isIsotypic R R).isIsotypicOfType M N ⊤
+  exact ⟨Submodule.topEquiv.symm.trans e⟩
+
+/-- The *Wedderburn–Artin Theorem*: an Artinian simple ring is isomorphic to a matrix
 ring over the opposite of the endomorphism ring of its simple module. -/
 theorem exists_ringEquiv_matrix_end_mulOpposite :
     ∃ (n : ℕ) (_ : NeZero n) (I : Ideal R) (_ : IsSimpleModule R I),
@@ -91,7 +93,7 @@ theorem exists_ringEquiv_matrix_end_mulOpposite :
   refine ⟨n, hn, S, hS, ⟨.trans (.opOp R) <| .trans (.op ?_) (.symm .mopMatrix)⟩⟩
   exact .trans (.moduleEndSelf R) <| .trans e.conjRingEquiv (endVecRingEquivMatrixEnd ..)
 
-/-- The **Wedderburn–Artin Theorem**: an Artinian simple ring is isomorphic to a matrix
+/-- The *Wedderburn–Artin Theorem*: an Artinian simple ring is isomorphic to a matrix
 ring over a division ring. -/
 theorem exists_ringEquiv_matrix_divisionRing :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D),
@@ -99,7 +101,7 @@ theorem exists_ringEquiv_matrix_divisionRing :
   have ⟨n, hn, I, _, ⟨e⟩⟩ := exists_ringEquiv_matrix_end_mulOpposite R
   classical exact ⟨n, hn, _, _, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: an Artinian simple algebra is isomorphic
+/-- The *Wedderburn–Artin Theorem*, algebra form: an Artinian simple algebra is isomorphic
 to a matrix algebra over the opposite of the endomorphism algebra of its simple module. -/
 theorem exists_algEquiv_matrix_end_mulOpposite :
     ∃ (n : ℕ) (_ : NeZero n) (I : Ideal R) (_ : IsSimpleModule R I),
@@ -108,7 +110,7 @@ theorem exists_algEquiv_matrix_end_mulOpposite :
   refine ⟨n, hn, S, hS, ⟨.trans (.opOp R₀ R) <| .trans (.op ?_) (.symm .mopMatrix)⟩⟩
   exact .trans (.moduleEndSelf R₀) <| .trans (e.conjAlgEquiv R₀) (endVecAlgEquivMatrixEnd ..)
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: an Artinian simple algebra is isomorphic
+/-- The *Wedderburn–Artin Theorem*, algebra form: an Artinian simple algebra is isomorphic
 to a matrix algebra over a division algebra. -/
 theorem exists_algEquiv_matrix_divisionRing :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D) (_ : Algebra R₀ D),
@@ -116,7 +118,7 @@ theorem exists_algEquiv_matrix_divisionRing :
   have ⟨n, hn, I, _, ⟨e⟩⟩ := exists_algEquiv_matrix_end_mulOpposite R₀ R
   classical exact ⟨n, hn, _, _, _, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form, finite case: a finite Artinian simple algebra is
+/-- The *Wedderburn–Artin Theorem*, algebra form, finite case: a finite Artinian simple algebra is
 isomorphic to a matrix algebra over a finite division algebra. -/
 theorem exists_algEquiv_matrix_divisionRing_finite [Module.Finite R₀ R] :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type u) (_ : DivisionRing D) (_ : Algebra R₀ D)
@@ -141,7 +143,7 @@ theorem exists_end_algEquiv_pi_matrix_end :
       (∀ i, IsSimpleModule R (S i)) ∧ (∀ i, NeZero (d i)) ∧
       Nonempty (End R M ≃ₐ[R₀] Π i, Matrix (Fin (d i)) (Fin (d i)) (End R (S i))) := by
   choose d pos S _ simple e using fun c : isotypicComponents R M ↦
-    (IsIsotypic.isotypicComponents c.2).submodule_linearEquiv_fun
+    (IsIsotypic.isotypicComponents c.property).submodule_linearEquiv_fun
   exact ⟨_, _, _, fun _ ↦ simple _, fun _ ↦ pos _, ⟨.trans (endAlgEquiv R₀ R M) <| .trans
     (.piCongrRight fun c ↦ ((e c).some.conjAlgEquiv R₀).trans (endVecAlgEquivMatrixEnd ..))
     (.piCongrLeft' R₀ _ (Finite.equivFin _))⟩⟩
@@ -176,7 +178,7 @@ namespace IsSemisimpleRing
 
 variable (R) [IsSemisimpleRing R]
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: a semisimple algebra is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*, algebra form: a semisimple algebra is isomorphic to a
 product of matrix algebras over the opposite of the endomorphism algebras of its simple modules. -/
 theorem exists_algEquiv_pi_matrix_end_mulOpposite :
     ∃ (n : ℕ) (S : Fin n → Ideal R) (d : Fin n → ℕ),
@@ -186,7 +188,7 @@ theorem exists_algEquiv_pi_matrix_end_mulOpposite :
   ⟨n, S, d, hS, hd, ⟨.trans (.opOp R₀ R) <| .trans (.op <| .trans (.moduleEndSelf R₀) e) <|
     .trans (.piMulOpposite _ _) (.piCongrRight fun _ ↦ .symm .mopMatrix)⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**, algebra form: a semisimple algebra is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*, algebra form: a semisimple algebra is isomorphic to a
 product of matrix algebras over division algebras. -/
 theorem exists_algEquiv_pi_matrix_divisionRing :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i))
@@ -196,7 +198,7 @@ theorem exists_algEquiv_pi_matrix_divisionRing :
   classical exact ⟨n, _, d, inferInstance, inferInstance, hd, ⟨e⟩⟩
 
 set_option backward.isDefEq.respectTransparency false in
-/-- The **Wedderburn–Artin Theorem**, algebra form, finite case: a finite semisimple algebra is
+/-- The *Wedderburn–Artin Theorem*, algebra form, finite case: a finite semisimple algebra is
 isomorphic to a product of matrix algebras over finite division algebras. -/
 theorem exists_algEquiv_pi_matrix_divisionRing_finite [Module.Finite R₀ R] :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i))
@@ -209,7 +211,7 @@ theorem exists_algEquiv_pi_matrix_divisionRing_finite [Module.Finite R₀ R] :
     .proj (φ := fun i ↦ Matrix (Fin (d i)) (Fin (d i)) _) i
   exact .of_surjective l fun x ↦ ⟨fun j _ _ ↦ Function.update (fun _ ↦ 0) i x j, by simp [l]⟩
 
-/-- The **Wedderburn–Artin Theorem**: a semisimple ring is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*: a semisimple ring is isomorphic to a
 product of matrix rings over the opposite of the endomorphism rings of its simple modules. -/
 theorem exists_ringEquiv_pi_matrix_end_mulOpposite :
     ∃ (n : ℕ) (D : Fin n → Ideal R) (d : Fin n → ℕ),
@@ -218,7 +220,7 @@ theorem exists_ringEquiv_pi_matrix_end_mulOpposite :
   have ⟨n, S, d, hS, hd, ⟨e⟩⟩ := exists_algEquiv_pi_matrix_end_mulOpposite ℕ R
   ⟨n, S, d, hS, hd, ⟨e⟩⟩
 
-/-- The **Wedderburn–Artin Theorem**: a semisimple ring is isomorphic to a
+/-- The *Wedderburn–Artin Theorem*: a semisimple ring is isomorphic to a
 product of matrix rings over division rings. -/
 theorem exists_ringEquiv_pi_matrix_divisionRing :
     ∃ (n : ℕ) (D : Fin n → Type u) (d : Fin n → ℕ) (_ : ∀ i, DivisionRing (D i)),

@@ -8,8 +8,9 @@ module
 public import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
 
 /-!
+# Radicals of homogeneous ideals
 
-This file contains a proof that the radical of any homogeneous ideal is a homogeneous ideal
+This file contains a proof that the radical of any homogeneous ideal is a homogeneous ideal.
 
 ## Main statements
 
@@ -23,7 +24,7 @@ This file contains a proof that the radical of any homogeneous ideal is a homoge
 * `HomogeneousIdeal.radical`: for any `I : HomogeneousIdeal 𝒜`, `I.radical` is the
   radical of `I` as a `HomogeneousIdeal 𝒜`.
 
-## Implementation details
+## Implementation notes
 
 Throughout this file, the indexing type `ι` of grading is assumed to be a
 linearly ordered cancellative monoid. This might be stronger than necessary but cancelling
@@ -36,7 +37,6 @@ homogeneous, radical
 -/
 
 @[expose] public section
-
 
 open GradedRing DirectSum SetLike Finset
 

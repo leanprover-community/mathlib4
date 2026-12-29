@@ -360,7 +360,7 @@ theorem head_terminates_of_head_tail_terminates (s : WSeq α) [T : Terminates (h
   (head_terminates_iff _).2 <| by
     rcases (head_terminates_iff _).1 T with ⟨⟨a, h⟩⟩
     simp? [tail] at h says simp only [tail, destruct_flatten, bind_map_left] at h
-    rcases exists_of_mem_bind h with ⟨s', h1, _⟩
+    rcases exists_of_mem_bind h with ⟨s', h1, -⟩
     exact terminates_of_mem h1
 
 theorem destruct_some_of_destruct_tail_some {s : WSeq α} {a} (h : some a ∈ destruct (tail s)) :
@@ -657,7 +657,7 @@ theorem tail_ofSeq (s : Seq α) : tail (ofSeq s) = ofSeq s.tail := by
   simp only [tail, destruct_ofSeq, map_pure', flatten_pure]
   induction s using Seq.recOn <;> simp only [ofSeq, Seq.tail_nil, Seq.head_nil,
     Option.map_none, Seq.tail_cons, Seq.head_cons, Option.map_some]
-  · rfl
+  rfl
 
 @[simp]
 theorem dropn_ofSeq (s : Seq α) : ∀ n, drop (ofSeq s) n = ofSeq (s.drop n)

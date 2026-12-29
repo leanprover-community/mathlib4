@@ -119,11 +119,11 @@ variable [IsProbabilityMeasure μ] {p : α → Prop} {f : β → α}
 
 lemma isProbabilityMeasure_iff_real {μ : Measure α} :
     IsProbabilityMeasure μ ↔ μ.real univ = 1 := by
-  refine ⟨fun h ↦ probReal_univ, fun h ↦ ⟨(ENNReal.toReal_eq_one_iff (μ univ)).mp h⟩⟩
+  exact ⟨fun h ↦ probReal_univ, fun h ↦ ⟨(ENNReal.toReal_eq_one_iff (μ univ)).mp h⟩⟩
 
 instance {f : α → β} : IsProbabilityMeasure (map f μ) where
   measure_univ := by
-    rw [Measure.map]
+    rw [Measure.map_def]
     split_ifs with hf hμ
     · simp [mapₗ_mk_apply_of_aemeasurable, hf]
     · have := measure_univ (μ := μ)
@@ -203,7 +203,7 @@ section IsZeroOrProbabilityMeasure
 instance isZeroOrProbabilityMeasureSMul :
     IsZeroOrProbabilityMeasure ((μ univ)⁻¹ • μ) := by
   rcases eq_zero_or_neZero μ with rfl | h
-  · rw [Measure.coe_zero, Pi.zero_apply, inv_zero, smul_zero]; infer_instance
+  · rw [FunLike.coe_zero, Pi.zero_apply, inv_zero, smul_zero]; infer_instance
   rcases eq_top_or_lt_top (μ univ) with h | h
   · rw [h, inv_top, zero_smul]; infer_instance
   have : IsFiniteMeasure μ := ⟨h⟩

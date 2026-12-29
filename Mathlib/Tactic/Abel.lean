@@ -15,14 +15,13 @@ public import Mathlib.Util.AtomM.Recurse
 
 Evaluate expressions in the language of additive, commutative monoids and groups.
 
-## Future work
+## TODO
 
 * In mathlib 3, `abel` accepted additional optional arguments:
   ```
   syntax "abel" (&" raw" <|> &" term")? (location)? : tactic
   ```
   It is undecided whether these features should be restored eventually.
-
 -/
 
 public section
@@ -49,8 +48,22 @@ open Lean Elab Meta Tactic Qq
 initialize registerTraceClass `abel
 initialize registerTraceClass `abel.detail
 
+/-- Set this to `false` to disable warnings about the planned deprecation of the transparency
+controls for `abel`. -/
+register_option warn.abelTransparency : Bool := {
+  defValue := true
+  descr := "warn when transparency controls for 'abel' are used"
+}
+
+private def warnTransparency : TacticM Unit := do
+  if warn.abelTransparency.get (← getOptions) then
+    logWarning "The `!` variants of `abel` and the `red` configuration option for `abel_nf` will \
+be deprecated soon. If you have a genuine use case for either feature, please write in the Zulip \
+discussion: https://leanprover.zulipchat.com/#narrow/with/629213120.\n\
+To disable this warning, use `set_option warn.abelTransparency false`."
+
 /--
-`abel` solves equations in the language of *additive*, commutative monoids and groups.
+`abel` solves equations in the language of _additive_, commutative monoids and groups.
 
 `abel` and its variants work as both tactics and conv tactics.
 
@@ -61,10 +74,17 @@ initialize registerTraceClass `abel.detail
   * `abel_nf (config := cfg)` allows for additional configuration:
     * `red`: the reducibility setting (overridden by `!`).
     * `zetaDelta`: if true, local `let` variables can be unfolded (overridden by `!`).
-    * `recursive`: if true, `abel_nf` also recurses into atoms.
+    * `contextual`: if true, implication hypotheses are added to the local context of the
+      discharger.
 * `abel!`, `abel1!`, `abel_nf!` use a more aggressive reducibility setting to identify atoms.
 
+The `!` variants and the `red` configuration option will be deprecated soon. If you have a genuine
+use case for either feature, please write in the
+[Zulip discussion](https://leanprover.zulipchat.com/#narrow/with/629213120). The warning can be
+disabled with `set_option warn.abelTransparency false`.
+
 Examples:
+
 ```
 example [AddCommMonoid α] (a b : α) : a + (b + a) = a + a + b := by abel
 example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by abel
@@ -72,7 +92,8 @@ example [AddCommGroup α] (a : α) : (3 : ℤ) • a = a + (2 : ℤ) • a := by
 -/
 syntax (name := abel) "abel" "!"? : tactic
 
-/-- The `Context` for a call to `abel`.
+/--
+The `Context` for a call to `abel`.
 
 Stores a few options for this call, and caches some common subexpressions
 such as typeclass instances and `0 : α`.
@@ -111,7 +132,8 @@ implicit parameters in the context, and the given list of arguments. -/
 def Context.app (c : Context) (n : Name) (inst : Expr) : Array Expr → Expr :=
   mkAppN (((@Expr.const n [c.univ]).app c.α).app inst)
 
-/-- Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
+/--
+Apply the function `n : ∀ {α} [inst α], _` to the implicit parameters in the
 context, and the given list of arguments.
 
 Compared to `context.app`, this takes the name of the typeclass, rather than an
@@ -120,7 +142,8 @@ inferred typeclass instance.
 def Context.mkApp (c : Context) (n inst : Name) (l : Array Expr) : MetaM Expr := do
   return c.app n (← synthInstance ((Expr.const inst [c.univ]).app c.α)) l
 
-/-- Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
+/--
+Add the letter "g" to the end of the name, e.g. turning `term` into `termg`.
 
 This is used to choose between declarations taking `AddCommMonoid` and those
 taking `AddCommGroup` instances.
@@ -129,7 +152,8 @@ def addG : Name → Name
   | .str p s => .str p (s ++ "g")
   | n => n
 
-/-- Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
+/--
+Apply the function `n : ∀ {α} [AddComm{Monoid,Group} α]` to the given list of arguments.
 
 Will use the `AddComm{Monoid,Group}` instance that has been cached in the context.
 -/
@@ -361,6 +385,7 @@ def evalSMul' (eval : Expr → M (NormalExpr × Expr))
 partial def eval (e : Expr) : M (NormalExpr × Expr) := do
   trace[abel.detail] "running eval on {e}"
   trace[abel.detail] "getAppFnArgs: {e.getAppFnArgs}"
+  let e := e.consumeMData
   match e.getAppFnArgs with
   | (``HAdd.hAdd, #[_, _, _, _, e₁, e₂]) => do
     let (e₁', p₁) ← eval e₁
@@ -428,6 +453,7 @@ def isAtom (e : Expr) : Bool :=
 
 @[tactic_alt abel]
 elab (name := abel1) "abel1" tk:"!"? : tactic => withMainContext do
+  if tk.isSome then warnTransparency
   let tm := if tk.isSome then .default else .reducible
   let some (_, e₁, e₂) := (← whnfR <| ← getMainTarget).eq?
     | throwError "`abel1` requires an equality goal"
@@ -491,6 +517,7 @@ Evaluate an expression into its `abel` normal form.
 
 This is a variant of `Mathlib.Tactic.Abel.eval`, the main driver of the `abel` tactic.
 It differs in
+
 * outputting a `Simp.Result`, rather than a `NormalExpr × Expr`;
 * throwing an error if the expression `e` is an atom for the `abel` tactic.
 -/
@@ -502,9 +529,16 @@ def evalExpr (e : Expr) : AtomM Simp.Result := do
 
 open Parser.Tactic
 
+private def configSetsRed (cfg : Syntax) : Bool :=
+  (getConfigItems cfg).any fun item ↦
+    match item with
+    | `(configItem| ($option:ident := $_)) => option.getId.eraseMacroScopes == `red
+    | _ => false
+
 @[tactic_alt abel]
-elab (name := abelNF) "abel_nf" tk:"!"? cfg:optConfig loc:(location)? : tactic => do
-  let mut cfg ← elabAbelNFConfig cfg
+elab (name := abelNF) "abel_nf" tk:"!"? cfgStx:optConfig loc:(location)? : tactic => do
+  let mut cfg ← elabAbelNFConfig cfgStx
+  if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
   if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
   let loc := (loc.map expandLocation).getD (.targets #[] true)
   let s ← IO.mkRef {}
@@ -521,8 +555,9 @@ syntax (name := abelNFConv) "abel_nf" "!"? optConfig : conv
 /-- Elaborator for the `abel_nf` tactic. -/
 @[tactic abelNFConv]
 def elabAbelNFConv : Tactic := fun stx ↦ match stx with
-  | `(conv| abel_nf $[!%$tk]? $cfg:optConfig) => withMainContext do
-    let mut cfg ← elabAbelNFConfig cfg
+  | `(conv| abel_nf $[!%$tk]? $cfgStx:optConfig) => withMainContext do
+    let mut cfg ← elabAbelNFConfig cfgStx
+    if tk.isSome || configSetsRed cfgStx || cfg.red != .reducible then warnTransparency
     if tk.isSome then cfg := { cfg with red := .default, zetaDelta := true }
     let s ← IO.mkRef {}
     Conv.applySimpResult
