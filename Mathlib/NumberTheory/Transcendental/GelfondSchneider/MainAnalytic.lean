@@ -6,8 +6,8 @@ Authors: Michail Karatarakis
 
 module
 
-public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainOrder
 public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainOrder
 
 /-!
 # Gelfond-Schneider Theorem: the first non-vanishing derivative
