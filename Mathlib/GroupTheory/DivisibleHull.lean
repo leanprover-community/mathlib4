@@ -358,52 +358,38 @@ theorem archimedeanClassMk_mk_eq (m : M) (s s' : ℕ+) :
   simp_rw [zsmul_mk, mk_eq_mk_iff_smul_eq_smul, natCast_zsmul, smul_smul, mul_comm s'.val]
 
 variable (M) in
-/-- Forward direction of `archimedeanClassOrderIso`. -/
-private noncomputable
-def archimedeanClassOrderHom : ArchimedeanClass M →o ArchimedeanClass (DivisibleHull M) :=
-  ArchimedeanClass.orderHom (coeOrderAddMonoidHom M)
-
-/-- See `archimedeanClassOrderIso_symm_apply` for public API. -/
-private theorem aux_archimedeanClassMk_mk (m : M) (s : ℕ+) :
-    ArchimedeanClass.mk (mk m s) = archimedeanClassOrderHom M (ArchimedeanClass.mk m) := by
-  rw [archimedeanClassOrderHom, ArchimedeanClass.orderHom_mk, coeOrderAddMonoidHom_apply]
-  apply archimedeanClassMk_mk_eq
-
-/-- Use `Equiv.injective archimedeanClassOrderIso` for public API. -/
-private theorem aux_archimedeanClassOrderHom_injective :
-    Function.Injective (archimedeanClassOrderHom M) :=
-  ArchimedeanClass.orderHom_injective coe_injective
-
-variable (M) in
-/-- Backward direction of `archimedeanClassOrderIso`. -/
-private noncomputable
-def archimedeanClassOrderHomInv : ArchimedeanClass (DivisibleHull M) →o ArchimedeanClass M :=
-  ArchimedeanClass.liftOrderHom (fun x ↦ x.liftOn (fun m s ↦ ArchimedeanClass.mk m)
-    (fun _ _ _ _ h ↦ by
-      apply aux_archimedeanClassOrderHom_injective
-      apply_fun ArchimedeanClass.mk at h
-      simpa [aux_archimedeanClassMk_mk] using h))
-    (fun a b h ↦ by
-      induction a with | mk _ _
-      induction b with | mk _ _
-      simp_rw [aux_archimedeanClassMk_mk] at h
-      simpa using ((archimedeanClassOrderHom M).monotone.strictMono_of_injective
-        aux_archimedeanClassOrderHom_injective).le_iff_le.mp h)
-
-variable (M) in
 /-- The Archimedean classes of `DivisibleHull M` are the same as those of `M`. -/
-@[no_expose] noncomputable
-def archimedeanClassOrderIso : ArchimedeanClass M ≃o ArchimedeanClass (DivisibleHull M) := by
-  apply OrderIso.ofHomInv (archimedeanClassOrderHom M) (archimedeanClassOrderHomInv M)
+noncomputable
+def archimedeanClassOrderIso : ArchimedeanClass M ≃o ArchimedeanClass (DivisibleHull M) :=
+  have hmk (m : M) (s : ℕ+) : ArchimedeanClass.mk (mk m s) =
+      ArchimedeanClass.orderHom (coeOrderAddMonoidHom M) (ArchimedeanClass.mk m) := by
+    rw [ArchimedeanClass.orderHom_mk, coeOrderAddMonoidHom_apply]
+    apply archimedeanClassMk_mk_eq
+  OrderIso.ofHomInv (ArchimedeanClass.orderHom (coeOrderAddMonoidHom M))
+    (ArchimedeanClass.liftOrderHom
+      (fun x ↦ x.liftOn (fun m s ↦ ArchimedeanClass.mk m) (fun a b _ _ h ↦ by
+        suffices ArchimedeanClass.orderHom (coeOrderAddMonoidHom M) (ArchimedeanClass.mk a) =
+          ArchimedeanClass.orderHom (coeOrderAddMonoidHom M) (ArchimedeanClass.mk b) from
+          ArchimedeanClass.orderHom_injective coe_injective this
+        apply_fun ArchimedeanClass.mk at h
+        simp_rw [hmk] at h
+        exact h))
+      (fun a b h ↦ by
+        induction a with | mk _ _
+        induction b with | mk _ _
+        simp_rw [hmk] at h
+        simpa using
+          ((ArchimedeanClass.orderHom (coeOrderAddMonoidHom M)).monotone.strictMono_of_injective
+          (ArchimedeanClass.orderHom_injective coe_injective)).le_iff_le.mp h)) ?_ ?_
+  where finally
   · ext a
     induction a with | mk a
     induction a with | mk m s
-    suffices ArchimedeanClass.mk (mk m 1) = ArchimedeanClass.mk (mk m s) by
-      simpa [archimedeanClassOrderHom, archimedeanClassOrderHomInv]
-    simp_rw [aux_archimedeanClassMk_mk]
+    suffices ArchimedeanClass.mk (mk m 1) = ArchimedeanClass.mk (mk m s) by simpa
+    simp_rw [hmk]
   · ext a
     induction a with | mk _
-    simp [archimedeanClassOrderHom, archimedeanClassOrderHomInv]
+    simp
 
 @[simp]
 theorem archimedeanClassOrderIso_apply (a : ArchimedeanClass M) :
