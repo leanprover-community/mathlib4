@@ -242,7 +242,7 @@ lemma degree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
   by_cases h : f = 0 ∧ g = 0
   · simp [h]
   apply degree_add_eq_of_leadingCoeff_add_ne_zero
-  simpa [add_eq_zero_iff_of_nonneg hf hg] using h
+  simpa [add_eq_zero_iff_of_nonneg_left hf hg] using h
 
 lemma natDegree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
     {f g : R[X]} (hf : 0 ≤ f.leadingCoeff) (hg : 0 ≤ g.leadingCoeff) :
@@ -250,7 +250,7 @@ lemma natDegree_add_of_leadingCoeff_nonneg [PartialOrder R] [AddLeftMono R]
   by_cases h : f = 0 ∧ g = 0
   · simp [h]
   apply natDegree_add_eq_of_leadingCoeff_add_ne_zero
-  simpa [add_eq_zero_iff_of_nonneg hf hg] using h
+  simpa [add_eq_zero_iff_of_nonneg_left hf hg] using h
 
 lemma natDegree_eq_of_natDegree_add_lt_left (p q : R[X])
     (H : natDegree (p + q) < natDegree p) : natDegree p = natDegree q := by
