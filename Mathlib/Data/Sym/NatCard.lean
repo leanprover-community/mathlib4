@@ -72,7 +72,7 @@ lemma ncard_diagSet : (diagSet : Set (Sym2 α)).ncard = Nat.card α :=
 lemma ncard_diagSet_compl : (diagSetᶜ : Set (Sym2 α)).ncard = (Nat.card α).choose 2 :=
   natCard_subtype_not_diag _
 
-/-- Type **stars and bars** for the case `n = 2`. -/
+/-- Type *stars and bars* for the case `n = 2`. -/
 protected theorem natCard : Nat.card (Sym2 α) = Nat.choose (Nat.card α + 1) 2 := by
   cases finite_or_infinite α
   · obtain ⟨_⟩ := nonempty_fintype α; let := Classical.decEq α

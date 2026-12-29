@@ -386,7 +386,7 @@ theorem coeff_map (p : MvPolynomial σ R) : ∀ m : σ →₀ ℕ, (map f p).coe
   · intro r m
     simp_rw [map_C, coeff_C, apply_ite f, f.map_zero]
   · intro p q hp hq m
-    simp only [hp, hq, (map f).map_add, coeff_add, add_apply, f.map_add]
+    simp [hp, hq, (map f).map_add, f.map_add]
   · intro p i hp m
     simp only [(map f).map_mul, map_X, hp, coeff_mul_X', f.map_zero, apply_ite f]
 
@@ -494,12 +494,12 @@ lemma coeffs_map (f : R →+* S₁) (p : MvPolynomial σ R) [DecidableEq S₁] :
   | C a => aesop (add simp coeffs_C)
   | mul_X p n ih => simpa
   | monomial_add a s p ha hs hp ih =>
-    rw [coeffs_add (disjoint_support_monomial ha hs), map_add, coeffs_add]
+    rw [coeffs_add (disjoint_support_monomial ha), map_add, coeffs_add]
     · rw [Finset.image_union, Finset.union_subset_iff]
       exact ⟨ih.trans (by simp), hp.trans (by simp)⟩
     · exact Finset.disjoint_of_subset_left (support_map_subset _ _) <|
         Finset.disjoint_of_subset_right (support_map_subset _ _) <|
-          disjoint_support_monomial ha hs
+          disjoint_support_monomial ha
 
 @[simp]
 lemma coe_coeffs_map (f : R →+* S₁) (p : MvPolynomial σ R) :
@@ -526,7 +526,7 @@ lemma mem_range_map_iff_coeffs_subset {f : R →+* S₁} {x : MvPolynomial σ S�
       obtain ⟨q, rfl⟩ := ih hx
       exact ⟨q * X n, by simp⟩
     | monomial_add a s p ha hs hp ih =>
-      rw [coeffs_add (disjoint_support_monomial ha hs)] at hx
+      rw [coeffs_add (disjoint_support_monomial ha)] at hx
       simp only [Finset.coe_union, Set.union_subset_iff] at hx
       obtain ⟨q, hq⟩ := ih hx.1
       obtain ⟨u, hu⟩ := hp hx.2
@@ -538,7 +538,7 @@ def mapAlgHom [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ �
 
 @[simp]
 lemma mapAlgHom_apply [CommSemiring S₂] [Algebra R S₁] [Algebra R S₂] (f : S₁ →ₐ[R] S₂)
-    (x : MvPolynomial σ S₁) : mapAlgHom f x = map f.toRingHom x := rfl
+    (x : MvPolynomial σ S₁) : mapAlgHom f x = map f x := rfl
 
 @[simp]
 theorem mapAlgHom_id [Algebra R S₁] :
@@ -789,7 +789,7 @@ variable [Algebra S R] [Algebra S A]
 /-- Version of `aeval` for defining algebra homs out of `MvPolynomial σ R` over a smaller base ring
   than `R`. -/
 def aevalTower (f : R →ₐ[S] A) (X : σ → A) : MvPolynomial σ R →ₐ[S] A :=
-  { eval₂Hom f.toRingHom X with
+  { eval₂Hom f X with
     commutes' := fun r => by
       simp [IsScalarTower.algebraMap_eq S R (MvPolynomial σ R), algebraMap_eq] }
 
@@ -809,14 +809,14 @@ theorem aevalTower_ofNat (n : Nat) [n.AtLeastTwo] :
   _root_.map_ofNat _ _
 
 @[simp]
-theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g.toRingHom :=
+theorem aevalTower_comp_C : (aevalTower g y).toRingHom.comp C = g :=
   RingHom.ext <| aevalTower_C _ _
 
 theorem aevalTower_algebraMap (x : R) : aevalTower g y (algebraMap R (MvPolynomial σ R) x) = g x :=
   eval₂_C _ _ _
 
 theorem aevalTower_comp_algebraMap :
-    (aevalTower g y).toRingHom.comp (algebraMap R (MvPolynomial σ R)) = g.toRingHom :=
+    (aevalTower g y).toRingHom.comp (algebraMap R (MvPolynomial σ R)) = g :=
   aevalTower_comp_C _ _
 
 theorem aevalTower_toAlgHom (x : R) :

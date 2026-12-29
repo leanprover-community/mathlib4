@@ -168,9 +168,9 @@ theorem mul_smul' (g h : GL (Fin 2) ℝ) (z : ℍ) :
     rw [moebius_im]
     exact div_ne_zero (mul_ne_zero h.det_ne_zero hu) (normSq_denom_ne_zero _ hu)
   rw [div_eq_div_iff (denom_ne_zero_of_im _ hu) (denom_ne_zero_of_im _ hu'),
-    denom, mul_div, div_add' _ _ _ (denom_ne_zero_of_im _ hu), mul_div]
+    denom, mul_div, div_add _ _ _ (denom_ne_zero_of_im _ hu), mul_div]
   conv_rhs => rw [num]
-  rw [mul_div, div_add' _ _ _ (denom_ne_zero_of_im _ hu), div_mul_eq_mul_div]
+  rw [mul_div, div_add _ _ _ (denom_ne_zero_of_im _ hu), div_mul_eq_mul_div]
   congr 1
   simp only [num, denom, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_succ,
     Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, Fin.succ_zero_eq_one,
@@ -311,7 +311,7 @@ theorem modular_T_smul (z : ℍ) : ModularGroup.T • z = (1 : ℝ) +ᵥ z := by
   simpa only [zpow_one, Int.cast_one] using modular_T_zpow_smul z 1
 
 theorem exists_SL2_smul_eq_of_apply_zero_one_eq_zero (g : SL(2, ℝ)) (hc : g 1 0 = 0) :
-    ∃ (u : { x : ℝ // 0 < x }) (v : ℝ), (g • · : ℍ → ℍ) = (v +ᵥ ·) ∘ (u • ·) := by
+    ∃ (u : Pos ℝ) (v : ℝ), (g • · : ℍ → ℍ) = (v +ᵥ ·) ∘ (u • ·) := by
   obtain ⟨a, b, ha, rfl⟩ := g.fin_two_exists_eq_mk_of_apply_zero_one_eq_zero hc
   refine ⟨⟨_, mul_self_pos.mpr ha⟩, b * a, ?_⟩
   ext
@@ -319,7 +319,7 @@ theorem exists_SL2_smul_eq_of_apply_zero_one_eq_zero (g : SL(2, ℝ)) (hc : g 1 
   grind
 
 theorem exists_SL2_smul_eq_of_apply_zero_one_ne_zero (g : SL(2, ℝ)) (hc : g 1 0 ≠ 0) :
-    ∃ (u : { x : ℝ // 0 < x }) (v w : ℝ),
+    ∃ (u : Pos ℝ) (v w : ℝ),
       (g • · : ℍ → ℍ) =
         (w +ᵥ ·) ∘ (ModularGroup.S • · : ℍ → ℍ) ∘ (v +ᵥ · : ℍ → ℍ) ∘ (u • · : ℍ → ℍ) := by
   have h_denom (z : ℍ) := denom_ne_zero g z
@@ -355,7 +355,7 @@ lemma toSL2R_apply (z : ℍ) : z.toSL2R =
   suffices z.re / √z.im + √z.im * Complex.I = z * (↑√z.im)⁻¹ by
     rw [coe_specialLinearGroup_apply, div_eq_iff (mod_cast denom_ne_zero z.toSL2R .I)]
     simpa [add_comm]
-  rw [div_add' (hc := this), mul_right_comm, ← Complex.ofReal_mul, ← Real.sqrt_mul z.im_pos.le,
+  rw [div_add (hc := this), mul_right_comm, ← Complex.ofReal_mul, ← Real.sqrt_mul z.im_pos.le,
     Real.sqrt_mul_self z.im_pos.le, re_add_im, div_eq_mul_inv]
 
 /-- `SL(2, ℝ)` acts transitively on the upper half-plane. -/

@@ -116,7 +116,7 @@ theorem of_map {f : α → β} (h : WellFounded (Relation.Map r f f)) : WellFoun
 theorem _root_.Function.Injective.wellFounded_map_iff {f : α → β} (hf : f.Injective) :
     WellFounded (Relation.Map r f f) ↔ WellFounded r := by
   refine ⟨of_map, fun h ↦ ⟨fun c ↦ ⟨c, ?_⟩⟩⟩
-  rintro _ ⟨a, b, hab, rfl, rfl⟩
+  rintro - ⟨a, b, hab, rfl, rfl⟩
   exact hf.acc_map_iff.mpr (h.apply a)
 
 /-- If `r` is a well-founded relation, then any nonempty set has a minimal element
@@ -220,7 +220,7 @@ theorem min_image {r : β → β → Prop} [Std.Trichotomous r] (wf : WellFounde
     {s : Set α} (hne : s.Nonempty) :
     wf.min (f '' s) (hne.image f) = f (wf.onFun (f := f) |>.min s hne) := by
   apply min_eq_of_forall_not_lt wf <| Set.mem_image_of_mem f <| min_mem wf.onFun s hne
-  rintro _ ⟨a, has, rfl⟩
+  rintro - ⟨a, has, rfl⟩
   exact wf.onFun.not_lt_min s has
 
 theorem not_rel_apply_succ [h : WellFounded r] (f : ℕ → α) : ∃ n, ¬ r (f (n + 1)) (f n) := by
@@ -322,7 +322,8 @@ theorem StrictMono.isCofinal_range_of_wellFoundedLT {f : β → β} [WellFounded
 @[deprecated (since := "2026-11-22")] alias isCofinal_range_of_strictMono :=
   StrictMono.isCofinal_range_of_wellFoundedLT
 
-@[to_dual]
+@[to_dual (attr :=
+deprecated StrictMono.isCofinal_range_of_wellFoundedLT +typeChanged (since := "2026-12-21"))]
 theorem StrictMono.not_bddAbove_range_of_wellFoundedLT {f : β → β} [WellFoundedLT β] [NoMaxOrder β]
     (hf : StrictMono f) : ¬ BddAbove (Set.range f) := by
   rintro ⟨a, ha⟩
