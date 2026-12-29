@@ -1,11 +1,10 @@
 /-
-Copyright (c) 2022 Markus Himmel. All rights reserved.
+Copyright (c) 2022 Julia Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Julia Himmel
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape
 public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 
 /-!
@@ -14,11 +13,9 @@ public import Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape
 If a property of objects `P` is closed under taking limits,
 then limits in `FullSubcategory P` can be constructed from limits in `C`.
 More precisely, the inclusion creates such limits.
-
 -/
 
 @[expose] public section
-
 
 noncomputable section
 

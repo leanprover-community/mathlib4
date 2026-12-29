@@ -8,7 +8,6 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Basic
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Mathlib.FieldTheory.Tower
-public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 public import Mathlib.RingTheory.Algebraic.Integral
 
 /-!
@@ -52,11 +51,9 @@ variable (F E : IntermediateField K L)
 instance finiteDimensional_left [FiniteDimensional K L] : FiniteDimensional K F := .left K F L
 instance finiteDimensional_right [FiniteDimensional K L] : FiniteDimensional F L := .right K F L
 
-@[simp]
 theorem rank_eq_rank_subalgebra : Module.rank K F.toSubalgebra = Module.rank K F :=
   rfl
 
-@[simp]
 theorem finrank_eq_finrank_subalgebra : finrank K F.toSubalgebra = finrank K F :=
   rfl
 
@@ -122,12 +119,12 @@ lemma finrank_lt_of_gt [FiniteDimensional F L] (H : F < E) :
   · exact .symm (mt (eq_of_le_of_finrank_eq' H.le) H.ne)
 
 theorem finrank_dvd_of_le_left (h : F ≤ E) : finrank E L ∣ finrank F L := by
-  let _ := (inclusion h).toRingHom.toAlgebra
+  let _ := (inclusion h).toAlgebra
   have : IsScalarTower F E L := IsScalarTower.of_algebraMap_eq fun x ↦ rfl
   exact Module.finrank_dvd_finrank_left F E L
 
 theorem finrank_dvd_of_le_right (h : F ≤ E) : finrank K F ∣ finrank K E := by
-  let _ := (inclusion h).toRingHom.toAlgebra
+  let _ := (inclusion h).toAlgebra
   exact Module.finrank_dvd_finrank_right K F E
 
 theorem finrank_le_of_le_left [FiniteDimensional F L] (h : F ≤ E) : finrank E L ≤ finrank F L :=

@@ -5,9 +5,9 @@ Authors: Elazar Gershuni
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.InformationTheory.Coding.PrefixFree
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 import Mathlib.InformationTheory.Coding.KraftMcMillan
 import Mathlib.Topology.Algebra.InfiniteSum.Real
@@ -30,7 +30,7 @@ codewords follows by bounding every finite partial sum.
 
 ## References
 
-* Cover and Thomas, *Elements of Information Theory*, Chapter 5.
+* {cite "coverthomas2006"}[T. M. Cover, J. A. Thomas, _Elements of information theory_], Chapter 5.
 -/
 
 public section
@@ -39,13 +39,13 @@ namespace InformationTheory
 
 variable {α : Type*} [Fintype α] [Nonempty α]
 
-/-- **Kraft's inequality.** The Kraft sum of a finite prefix-free code is at most one. -/
+/-- *Kraft's inequality.* The Kraft sum of a finite prefix-free code is at most one. -/
 theorem IsPrefixFree.finsetSum_one_div_card_pow_length_le_one
     {S : Finset (List α)} (hS : IsPrefixFree (S : Set (List α))) :
     ∑ w ∈ S, (1 / (Fintype.card α : ℝ)) ^ w.length ≤ 1 := by
   by_cases hε : [] ∈ S
-  · have hS' : S = {[]} := by
-      exact_mod_cast hS.eq_singleton_empty_of_empty_mem hε
+  · have hS' : S = {[]} :=
+      mod_cast hS.eq_singleton_empty_of_empty_mem hε
     simp [hS']
   · exact (hS.isUniquelyDecodable hε).finsetSum_one_div_card_pow_length_le_one
 
@@ -66,7 +66,7 @@ theorem IsPrefixFree.summable_one_div_card_pow_length
     Summable (fun w : S ↦ (1 / (Fintype.card α : ℝ)) ^ (w : List α).length) :=
   summable_of_sum_le (fun _ ↦ by positivity) hS.finsetSum_one_div_card_pow_length_of_subtype
 
-/-- **Kraft's inequality for arbitrary codes.** The Kraft sum of an arbitrary prefix-free code is
+/-- *Kraft's inequality for arbitrary codes.* The Kraft sum of an arbitrary prefix-free code is
 at most one. -/
 theorem IsPrefixFree.tsum_one_div_card_pow_length_le_one
     {S : Set (List α)} (hS : IsPrefixFree S) :

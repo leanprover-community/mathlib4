@@ -9,7 +9,10 @@ module
 public import Mathlib.NumberTheory.Transcendental.GelfondSchneider.MainOrder
 public import Mathlib.Analysis.Analytic.Order
 
-/-! The goal of this file is to establish the critical lower bound for the proof of the
+/-!
+# Gelfond-Schneider Theorem: the first non-vanishing derivative
+
+The goal of this file is to establish the critical lower bound for the proof of the
 Gelfond-Schneider Theorem. Having constructed an auxiliary exponential polynomial
 `R(x)` that vanishes to high order at specific points, we now isolate the first non-vanishing
 derivative of `R(x)` and use its algebraic properties to bound it away from zero.
@@ -23,7 +26,7 @@ This file is entirely dedicated to constructing the lower bound.
 @[expose] public section
 
 open BigOperators Module.Free Fintype NumberField Embeddings FiniteDimensional
-   Matrix Set Polynomial Finset IntermediateField Complex AnalyticAt
+   Set Polynomial Finset IntermediateField Complex AnalyticAt
 
 noncomputable section
 
@@ -178,7 +181,7 @@ lemma systemCoeffs_map_eq_exp_mul_r :
       Complex.log α ^ (-r α β σ α' β' γ' hirr htriv habc q hq0 h2mq : ℤ)) = 1 := by
       simp only [zpow_neg, zpow_natCast]
       refine Complex.mul_inv_cancel ?_
-      by_contra! H
+      intro H
       have : Complex.log α ≠ 0 :=
          mt (fun h ↦ by simpa [exp_log htriv.1, exp_zero] using congrArg exp h) htriv.2
       apply this
@@ -317,7 +320,7 @@ lemma cρ_ne_zero : cρ α β σ α' β' γ' hirr htriv habc q hq0 h2mq ≠ 0 :=
   all_goals apply pow_ne_zero _ (c₁_ne_zero α' β' γ')
 
 /-!
-This number lies in $K,$ and ${c_1}^{r+2mq}\rho$ is an integer in $K$
+This number lies in `K`, and `c₁ ^ (r + 2mq) * ρ` is an integer in `K`.
 -/
 
 include α β σ α' β' γ' hirr htriv habc in

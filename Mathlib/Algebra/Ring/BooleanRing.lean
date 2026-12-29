@@ -9,8 +9,9 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Ring.Equiv
 public import Mathlib.Algebra.Ring.PUnit
 public import Mathlib.Order.Hom.BoundedLattice
-public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Ring
+
+import Mathlib.Tactic.Abel
 
 /-!
 # Boolean rings
@@ -29,6 +30,7 @@ algebras.
 ## Implementation notes
 
 We provide two ways of turning a Boolean algebra/ring into a Boolean ring/algebra:
+
 * Instances on the same type accessible in locales `BooleanAlgebraOfBooleanRing` and
   `BooleanRingOfBooleanAlgebra`.
 * Type-synonyms `AsBoolAlg` and `AsBoolRing`.
@@ -57,12 +59,14 @@ namespace BooleanRing
 
 variable [BooleanRing α] (a b : α)
 
+-- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
 lemma mul_self : a * a = a := IsIdempotentElem.eq (isIdempotentElem a)
 
 instance : Std.IdempotentOp (α := α) (· * ·) :=
   ⟨BooleanRing.mul_self⟩
 
+-- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
 theorem add_self : a + a = 0 := by
   have : a + a = a + a + (a + a) :=
@@ -72,6 +76,7 @@ theorem add_self : a + a = 0 := by
       _ = a + a + (a + a) := by rw [mul_self]
   rwa [right_eq_add] at this
 
+-- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
 theorem neg_eq : -a = a :=
   calc
@@ -90,10 +95,11 @@ theorem mul_add_mul : a * b + b * a = 0 := by
     calc
       a + b = (a + b) * (a + b) := by rw [mul_self]
       _ = a * a + a * b + (b * a + b * b) := by rw [add_mul, mul_add, mul_add]
-      _ = a + a * b + (b * a + b) := by simp only [mul_self]
+      _ = a + a * b + (b * a + b) := by simp [mul_self]
       _ = a + b + (a * b + b * a) := by abel
   rwa [left_eq_add] at this
 
+-- For the use of `scoped` rather than `simp`, see library note [Simp lemmas with weak keys]
 @[scoped simp]
 theorem sub_eq_add : a - b = a + b := by rw [sub_eq_add_neg, add_right_inj, neg_eq]
 
@@ -111,7 +117,6 @@ instance : BooleanRing PUnit :=
   ⟨fun _ => Subsingleton.elim _ _⟩
 
 /-! ### Turning a Boolean ring into a Boolean algebra -/
-
 
 section RingToAlgebra
 
@@ -204,7 +209,7 @@ theorem le_sup_inf_aux (a b c : α) : (a + b + a * b) * (a + c + a * c) = a + b 
     (a + b + a * b) * (a + c + a * c) =
         a * a + b * c + a * (b * c) + (a * b + a * a * b) + (a * c + a * a * c) +
           (a * b * c + a * a * b * c) := by ring
-    _ = a + b * c + a * (b * c) := by simp only [mul_self, add_self, add_zero]
+    _ = a + b * c + a * (b * c) := by simp [mul_self, add_self]
 
 theorem le_sup_inf (a b c : α) : (a ⊔ b) ⊓ (a ⊔ c) ⊔ (a ⊔ b ⊓ c) = a ⊔ b ⊓ c := by
   dsimp only [(· ⊔ ·), (· ⊓ ·)]
@@ -216,6 +221,7 @@ protected theorem inf_def (a b : α) : a ⊓ b = a * b := rfl
 /-- The Boolean algebra structure on a Boolean ring.
 
 The data is defined so that:
+
 * `a ⊔ b` unfolds to `a + b + a * b`
 * `a ⊓ b` unfolds to `a * b`
 * `a ≤ b` unfolds to `a + b + a * b = b`
@@ -273,7 +279,7 @@ theorem ofBoolAlg_sdiff (a b : AsBoolAlg α) : ofBoolAlg (a \ b) = ofBoolAlg a *
 private theorem of_boolalg_symmDiff_aux (a b : α) : (a + b + a * b) * (1 + a * b) = a + b :=
   calc (a + b + a * b) * (1 + a * b)
     _ = a + b + (a * b + a * b * (a * b)) + (a * (b * b) + a * a * b) := by ring
-    _ = a + b := by simp only [mul_self, add_self, add_zero]
+    _ = a + b := by simp [mul_self, add_self]
 
 @[simp]
 theorem ofBoolAlg_symmDiff (a b : AsBoolAlg α) : ofBoolAlg (a ∆ b) = ofBoolAlg a + ofBoolAlg b := by
@@ -330,7 +336,6 @@ end RingToAlgebra
 
 /-! ### Turning a Boolean algebra into a Boolean ring -/
 
-
 section AlgebraToRing
 
 /-- Type synonym to view a Boolean ring as a Boolean algebra. -/
@@ -377,7 +382,8 @@ instance [Inhabited α] : Inhabited (AsBoolRing α) :=
   ⟨default (α := α)⟩
 
 -- See note [reducible non-instances]
-/-- Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
+/--
+Every generalized Boolean algebra has the structure of a nonunital commutative ring with the
 following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
@@ -411,7 +417,8 @@ instance [GeneralizedBooleanAlgebra α] : NonUnitalCommRing (AsBoolRing α) :=
 variable [BooleanAlgebra α] [BooleanAlgebra β] [BooleanAlgebra γ]
 
 -- See note [reducible non-instances]
-/-- Every Boolean algebra has the structure of a Boolean ring with the following data:
+/--
+Every Boolean algebra has the structure of a Boolean ring with the following data:
 
 * `a + b` unfolds to `a ∆ b` (symmetric difference)
 * `a * b` unfolds to `a ⊓ b`
@@ -513,7 +520,6 @@ theorem BoundedLatticeHom.asBoolRing_comp (g : BoundedLatticeHom β γ) (f : Bou
 end AlgebraToRing
 
 /-! ### Equivalence between Boolean rings and Boolean algebras -/
-
 
 /-- Order isomorphism between `α` considered as a Boolean ring considered as a Boolean algebra and
 `α`. -/

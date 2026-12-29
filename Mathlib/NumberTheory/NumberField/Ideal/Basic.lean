@@ -6,7 +6,6 @@ Authors: Xavier Roblot
 module
 
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-public import Mathlib.NumberTheory.NumberField.Units.Basic
 
 /-!
 # Basic results on integral ideals of a number field
@@ -17,18 +16,14 @@ We study results about integral ideals of a number field `K`.
 
 * `Ideal.rootsOfUnityMapQuot` : For `I` an integral ideal of `K`, the group morphism from the
   group of roots of unity of `K` of order `n` to `(𝓞 K ⧸ I)ˣ`.
-
 * `Ideal.rootsOfUnityMapQuot_injective`: If the ideal `I` is nontrivial and its norm is coprime
   with `n`, then the map `Ideal.rootsOfUnityMapQuot` is injective.
-
 * `NumberField.torsionOrder_dvd_absNorm_sub_one`: If the norm of the (nonzero) prime ideal `P` is
   coprime with the order of the torsion of `K`, then the norm of `P` is congruent to `1` modulo
   `torsionOrder K`.
-
 * `NumberField.torsionOrder_dvd_absNorm_sub_one'`: If the prime ideal `P` is unramified over `ℤ`
   and the norm of the prime of `ℤ` lying under `P` is different from `2`, then the norm of `P` is
   congruent to `1` modulo `torsionOrder K`.
-
 -/
 
 @[expose] public section
@@ -180,7 +175,7 @@ theorem NumberField.torsionOrder_dvd_absNorm_sub_one {P : Ideal (𝓞 K)} (hP₀
   let _ := Ideal.Quotient.field P
   have hP₃ : absNorm P ≠ 1 := absNorm_eq_one_iff.not.mpr <| IsPrime.ne_top hP₁
   have h := Subgroup.card_dvd_of_injective _ (torsionMapQuot_injective hP₃ hP₂)
-  rwa [Nat.card_units] at h
+  rwa [Nat.card_units, ← absNorm_eq_natCard] at h
 
 /--
 If the prime ideal `P` is unramified over `ℤ` and the norm of the prime of `ℤ` lying under `P` is
@@ -204,9 +199,6 @@ theorem NumberField.torsionOrder_dvd_absNorm_sub_one' {P : Ideal (𝓞 K)} [hP :
   have : P.IsMaximal := Ring.DimensionLEOne.maximalOfPrime hP₀ hP
   let _ := Ideal.Quotient.field P
   have h := Subgroup.card_dvd_of_injective _ (torsionMapQuot_injective' hP₁ hP₂)
-  rwa [Nat.card_units] at h
+  rwa [Nat.card_units, ← absNorm_eq_natCard] at h
 
 end torsionMapQuot
-
-instance [NumberField K] [I.IsMaximal] : Finite (𝓞 K ⧸ I) :=
-  I.finiteQuotientOfFreeOfNeBot (I.bot_lt_of_maximal (RingOfIntegers.not_isField K)).ne'

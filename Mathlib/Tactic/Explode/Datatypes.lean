@@ -5,8 +5,8 @@ Authors: Mario Carneiro, Evgenia Karunus, Kyle Miller
 -/
 module
 
-public import Mathlib.Init
 public meta import Lean.Util.Trace
+public import Mathlib.Init
 
 /-!
 # Explode command: datatypes
@@ -26,13 +26,13 @@ initialize registerTraceClass `explode
 inductive Status where
   /-- `├` Start intro (top-level) -/
   | sintro : Status
-  /-- `Entry.depth` * `│` + `┌` Normal intro -/
+  /-- `Entry.depth` × `│` + `┌` Normal intro -/
   | intro  : Status
-  /-- `Entry.depth` * `│` + `├` Continuation intro -/
+  /-- `Entry.depth` × `│` + `├` Continuation intro -/
   | cintro : Status
-  /-- `Entry.depth` * `│` -/
+  /-- `Entry.depth` × `│` -/
   | lam    : Status
-  /-- `Entry.depth` * `│` -/
+  /-- `Entry.depth` × `│` -/
   | reg    : Status
   deriving Inhabited
 
