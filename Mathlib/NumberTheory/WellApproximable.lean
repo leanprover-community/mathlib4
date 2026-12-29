@@ -278,8 +278,9 @@ theorem addWellApproximable_ae_empty_or_univ (δ : ℕ → ℝ) :
   wlog hδ : Tendsto δ atTop (𝓝 0) generalizing δ
   · by_cases hδ' : Tendsto (fun n ↦ max (δ n) 0) atTop (𝓝 0)
     · convert this _ hδ' using 1
-      unfold addWellApproximable
-      congr 1 with n
+      ext x
+      rw [mem_add_wellApproximable_iff, mem_add_wellApproximable_iff]
+      congr! 3 with n
       rcases le_total (δ n) 0 with h | h
       · simp [approxAddOrderOf, h, thickening_of_nonpos]
       · simp only [max_eq_left h]
