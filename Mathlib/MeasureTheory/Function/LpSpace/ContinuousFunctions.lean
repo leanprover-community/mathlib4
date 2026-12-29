@@ -5,6 +5,7 @@ Authors: Rémy Degenne, Sébastien Gouëzel
 -/
 module
 
+public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 
@@ -46,6 +47,22 @@ namespace BoundedContinuousFunction
 theorem memLp_top (f : X →ᵇ E) : MemLp f ⊤ μ := by
   rw [memLp_exponent_top (by fun_prop)]
   exact eLpNormEssSup_lt_top_of_ae_bound <| univ_mem' (id norm_coe_le_norm f)
+
+variable {𝕜 F G : Type*} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup F] [NormedAddCommGroup G] [NormedSpace 𝕜 E]
+  [NormedSpace 𝕜 F] [NormedSpace 𝕜 G]
+
+/-- Multiplication with a bounded function is a continuous linear map on `Lp` functions. -/
+noncomputable
+def holderL [Fact (1 ≤ p)] (B : E →L[𝕜] F →L[𝕜] G) (g : X →ᵇ E) : Lp F p μ →L[𝕜] Lp G p μ :=
+    B.holderL μ ⊤ p p (g.memLp_top.toLp)
+
+theorem holderL_ae [Fact (1 ≤ p)] (B : E →L[𝕜] F →L[𝕜] G) (g : X →ᵇ E) (f : Lp F p μ) :
+    g.holderL B f =ᵐ[μ] fun x ↦ B (g x) (f x) := by
+  have : ∞.HolderTriple p p := by infer_instance
+  filter_upwards [B.coeFn_holder (hpqr := this) g.memLp_top.toLp f,
+    g.memLp_top.coeFn_toLp] with x hfg hg
+  simp [holderL, hfg, hg]
 
 variable [IsFiniteMeasure μ]
 
