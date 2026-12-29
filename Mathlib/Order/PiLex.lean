@@ -150,7 +150,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- `Colex (∀ i, α i)` is a linear order if the original order has well-founded `>`. -/
 noncomputable instance Colex.linearOrder [LinearOrder ι] [WellFoundedGT ι]
     [∀ a, LinearOrder (β a)] : LinearOrder (Colex (∀ i, β i)) :=
-  Lex.linearOrder (ι := ιᵒᵈ)
+  @linearOrderOfSTO _ (· < ·)
+    { trichotomous := (trichotomous_lex _ _).trichotomous } (Classical.decRel _)
 
 theorem lex_le_iff_of_unique [Unique ι] [LinearOrder ι] [∀ i, PartialOrder (β i)]
     {x y : Lex (∀ i, β i)} : x ≤ y ↔ x default ≤ y default := by

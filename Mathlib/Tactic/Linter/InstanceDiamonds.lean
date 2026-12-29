@@ -84,6 +84,7 @@ def findDiamonds (declName : Name) : MetaM (Option MessageData) := do
   let env ← getEnv
   unless isInstanceCore env declName do return none
   if wasOriginallyTheorem env declName then return none
+  if Linter.isDeprecated env declName then return none
   let cinfo ← getConstVal declName
   withoutModifyingEnv do withExporting do withReducible do
   let s ← (instanceExtension.getState (← getEnv)).erase declName
