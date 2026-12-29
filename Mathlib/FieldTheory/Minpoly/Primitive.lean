@@ -5,7 +5,8 @@ Authors: Fabrizio Barroero
 -/
 module
 
-public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.RingTheory.Polynomial.GaussLemma
 
 /-!
 # Primitive minimal polynomials
@@ -21,8 +22,8 @@ positive leading coefficient.
   over `R` that vanish at `x`.
 * `minpoly.map_primitive`: over `F`, the primitive minimal polynomial is the monic minimal
   polynomial multiplied by the leading coefficient of the former.
-* `minpoly.primitive_eq_minpoly`: if `R` is integrally closed and `x` is integral over `R`, the
-  primitive minimal polynomial agrees with `minpoly R x`.
+* `minpoly.primitive_eq_minpoly`: if `x` is integral over `R`, the primitive minimal polynomial
+  agrees with `minpoly R x`.
 -/
 
 @[expose] public section
@@ -34,8 +35,6 @@ namespace minpoly
 
 variable (R F : Type*) [CommRing R] [NormalizedGCDMonoid R]
   [Field F] [Algebra R F] [IsFractionRing R F]
-
-section Ring
 
 variable {K : Type*} [Ring K] [Algebra F K] {x : K}
 
@@ -87,11 +86,9 @@ theorem map_primitive :
   by_cases hx : IsIntegral F x
   · obtain ⟨c, hc⟩ : ∃ c : F, minpoly F x = C c * (primitive R F x).map (algebraMap R F) :=
       primitiveNormalization_dvd' R⁰ (minpoly F x)
-    have hl := congrArg leadingCoeff hc
-    rw [(minpoly.monic hx).leadingCoeff, leadingCoeff_mul, leadingCoeff_C,
-      leadingCoeff_map_of_injective (IsFractionRing.injective R F)] at hl
-    ext n
-    grind
+    rw [← leadingCoeff_map_of_injective (IsFractionRing.injective R F), hc, ← mul_assoc,
+      ← map_mul, mul_comm _ c, ← leadingCoeff_C c, ← leadingCoeff_mul,
+      ← congrArg leadingCoeff hc, (minpoly.monic hx).leadingCoeff, map_one, one_mul]
   · simp [primitive_eq_zero R F hx, minpoly.eq_zero hx]
 
 /-- The primitive minimal polynomial of an algebraic element of a domain is irreducible. -/
@@ -122,16 +119,16 @@ theorem primitive_dvd_iff {p : R[X]} : primitive R F x ∣ p ↔ Polynomial.aeva
         Polynomial.map_eq_zero_iff (IsFractionRing.injective R F)] at hd
       simp [hd]
 
-end Ring
-
-/-- For an element integral over an integrally closed domain, the primitive minimal polynomial
-agrees with the monic minimal polynomial over that domain. -/
-theorem primitive_eq_minpoly [IsDomain R] [IsIntegrallyClosed R] {K : Type*} [CommRing K]
-    [IsDomain K] [Algebra F K] [Algebra R K] [IsScalarTower R F K] {x : K}
-    (hx : IsIntegral R x) : primitive R F x = minpoly R x := by
-  unfold primitive
-  rw [minpoly.isIntegrallyClosed_eq_field_fractions' F hx,
-    primitiveNormalization_algebraMap R⁰ (minpoly.ne_zero hx),
-    (minpoly.monic hx).isPrimitive.primPart_eq, (minpoly.monic hx).normalize_eq_self]
+/-- For an element integral over `R`, the primitive minimal polynomial agrees with the monic
+minimal polynomial over `R`. -/
+theorem primitive_eq_minpoly (hx : IsIntegral R x) : primitive R F x = minpoly R x := by
+  let : IsDomain R := (IsFractionRing.injective R F).isDomain (algebraMap R F)
+  have hd := (primitive_dvd_iff R F).mpr (minpoly.aeval R x)
+  have hm : (primitive R F x).Monic := by
+    rw [Monic, ← normalize_primitive R F, leadingCoeff_normalize, normalize_eq_one]
+    exact (minpoly.monic hx).isUnit_leadingCoeff_of_dvd hd
+  refine minpoly.unique' R x hm (aeval_primitive R F) fun q hq ↦ ?_
+  exact or_iff_not_imp_left.mpr fun hq0 h ↦
+    hq.not_ge (degree_le_of_dvd ((primitive_dvd_iff R F).mpr h) hq0)
 
 end minpoly
