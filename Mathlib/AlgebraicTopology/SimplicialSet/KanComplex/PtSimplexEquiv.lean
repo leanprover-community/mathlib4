@@ -14,7 +14,7 @@ import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex.FundamentalGroupoid
 # Equivalence relations between pointed simplices
 
 Let `X` be a Kan complex, `n : ℕ` and `x : X _⦋0⦌`. Let `p` and `q`
-be two terms in `X.PtSimplex n x`, i.e.  `p` and `q` correspond to
+be two terms in `X.PtSimplex n x`, i.e. `p` and `q` correspond to
 morphisms `Δ[n] ⟶ X` which are constant with value `x` on the boundary.
 There are different ways to describe the homotopy relation between `p`
 and `q`:
