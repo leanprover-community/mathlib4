@@ -526,8 +526,7 @@ theorem AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → �
       = ∑ᶠ u, divisor f (closedBall c |R|) u * Real.log (R * ‖c - u‖⁻¹) + Real.log ‖f c‖ := by
   rcases eq_or_ne R 0 with rfl | hR
   · simp
-  rw [h₁f.meromorphicOn.circleAverage_log_norm hR, h₁f.divisor_apply (by simp),
-    (h₁f c (by simp)).analyticOrderAt_eq_zero.mpr h₂f,
+  rw [h₁f.meromorphicOn.circleAverage_log_norm hR, (h₁f c (by simp)).divisor_eq_zero h₂f,
     (h₁f c (by simp)).meromorphicTrailingCoeffAt_of_ne_zero h₂f]
   simp
 
@@ -568,16 +567,16 @@ theorem AnalyticOnNhd.sum_divisor_le {c : ℂ} {r R M : ℝ} {f : ℂ → ℂ} (
       by_cases h1 : u ∈ closedBall c |R|
       · by_cases h2 : u ∈ closedBall c |r|
         · --In the smaller ball: the divisors agree and we bound the log factor
-          simp only [(h₁f.mono (closedBall_subset_closedBall r_lt_R.le)), h2,
-            AnalyticOnNhd.divisor_apply, h₁f, h1]
           by_cases! h3 : u = c --Need to use the divisor is 0 at c rather than comparing the logs
-          · rw [h3, (h₁f c (by simp)).analyticOrderAt_eq_zero.mpr h₂f]
-            simp
-          simp +singlePass only [← log_abs]
-          gcongr 2
-          · simp
-          · have : ‖c - u‖ ≠ 0 := by simpa [sub_eq_zero] using h3.symm
-            simpa [field, abs_div, r_pos.trans r_lt_R, dist_eq_norm'] using h2
+          · rw [h₁f _ _ |>.divisor_eq_zero, h₁f _ _ |>.divisor_eq_zero] <;> simp_all
+          simp only [(h₁f.mono (closedBall_subset_closedBall r_lt_R.le)), *,
+            AnalyticOnNhd.divisor_apply]
+          rw [← log_abs, ← log_abs (_ * _), abs_div, ← div_eq_mul_inv, abs_div]
+          gcongr 3
+          · rw [← abs_div]
+            positivity
+          · simp [sub_eq_zero, h3.symm]
+          · simpa [dist_eq_norm'] using h2
         · --In the larger ball but not the smaller so LHS is 0 and RHS nonnegative
           simp only [h2, not_false_eq_true, Function.locallyFinsuppWithin.apply_eq_zero_of_notMem,
             Int.cast_zero, zero_mul]

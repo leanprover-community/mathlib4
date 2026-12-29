@@ -1184,6 +1184,14 @@ theorem finprod_eq_zero {M₀ : Type*} [CommMonoidWithZero M₀] (f : α → M�
   refine Finset.prod_eq_zero (hf.mem_toFinset.2 ?_) hx
   simp [hx]
 
+theorem finprod_eq_zero_iff {M₀ : Type*} [CommMonoidWithZero M₀] [NoZeroDivisors M₀] [Nontrivial M₀]
+    {f : α → M₀} (hf : HasFiniteMulSupport f) :
+    ∏ᶠ x, f x = 0 ↔ ∃ x, f x = 0 := by
+  rw [finprod_eq_prod f hf, Finset.prod_eq_zero_iff]
+  refine exists_congr fun x ↦ ?_
+  unfold HasFiniteMulSupport at hf
+  simp +contextual
+
 @[to_additive]
 theorem finprod_prod_comm (s : Finset β) (f : α → β → M)
     (h : ∀ b ∈ s, HasFiniteMulSupport fun a ↦ f a b) :
