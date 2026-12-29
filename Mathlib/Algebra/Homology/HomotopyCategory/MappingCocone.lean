@@ -418,15 +418,13 @@ lemma equivHomShift_triangleδ :
   simp [ext_to_iff φ (p + 1) p (by lia), Cocycle.equivHomShift_apply,
     Cochain.rightUnshift_v _ _ (zero_add 1) p (p + 1) rfl p (add_zero p)]
 
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)]
 lemma shiftMappingCoconeIso_hom_mappingConeTriangle_mor₃ :
     dsimp% (shiftMappingCoconeIso φ).hom ≫ (mappingCone.triangle φ).mor₃ = -(fst φ)⟦1⟧' := by
-  dsimp [triangleδ, shiftMappingCoconeIso]
   ext n
-  simp [fst, mappingCone.triangle, Cochain.leftShift_v _ _ _ _ _ _ _ _ rfl,
-    Cochain.rightShift_v _ _ _ _ _ _ _ _ rfl,
-    shiftFunctorCompIsoId, shiftFunctorAdd'_inv_app_f', shiftFunctorZero_hom_app_f]
+  simp [mappingCocone, shiftMappingCoconeIso, fst, mappingCone.triangle,
+    Cochain.leftShift_v _ _ _ _ _ _ _ _ rfl, Cochain.rightShift_v _ _ _ _ _ _ _ _ rfl,
+    CochainComplex.shiftFunctorCompIsoId_hom_app_f]
 
 /-- Given a morphism `φ : K ⟶ L` of cochain complexes, this is the triangle
 `mappingCocone φ ⟶ K ⟶ L ⟶ ...`. -/
