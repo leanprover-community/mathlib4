@@ -7,9 +7,6 @@ module
 
 public import Mathlib.Probability.Kernel.Defs
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Basic kernels
 

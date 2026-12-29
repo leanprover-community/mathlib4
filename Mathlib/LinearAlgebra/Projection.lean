@@ -14,6 +14,7 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 # Projection to a subspace
 
 In this file we define
+
 * `Submodule.projectionOnto (p q : Submodule R E) (h : IsCompl p q)`:
   the projection of a module `E` to a submodule `p` along its complement `q`;
   it is the unique linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
@@ -117,6 +118,7 @@ theorem prodComm_trans_prodEquivOfIsCompl (h : IsCompl p q) :
 linear map `f : E → p` such that `f x = x` for `x ∈ p` and `f x = 0` for `x ∈ q`.
 
 For the projection from `E` to `E`, see `Submodule.projection`. See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace.
@@ -131,6 +133,7 @@ which maps into the subtype.
 This version is important as it satisfies `IsIdempotentElem`.
 
 See also:
+
 * `Submodule.projectionOntoL` and `Submodule.projectionL` for the continuous versions.
 * `Submodule.orthogonalProjection` and `Submodule.orthogonalProjectionOnto` for the projections
   along the orthogonal subspace. -/
@@ -336,10 +339,12 @@ open Submodule
 
 section
 
-/-- Projection to the image of an injection along a complement.
+/--
+Projection to the image of an injection along a complement.
 
 This has an advantage over `Submodule.projectionOnto` in that it allows the user better
-definitional control over the type. -/
+definitional control over the type.
+-/
 def linearProjOfIsCompl {F : Type*} [AddCommGroup F] [Module R F]
     (i : F →ₗ[R] E) (hi : Function.Injective i)
     (h : IsCompl (LinearMap.range i) q) : E →ₗ[R] F :=
@@ -385,7 +390,7 @@ theorem ofIsCompl_apply_right (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →
 theorem ofIsCompl_eq (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} {χ : E →ₗ[R] F}
     (hφ : ∀ u, φ u = χ u) (hψ : ∀ u, ψ u = χ u) : ofIsCompl h φ ψ = χ := by
   ext x
-  obtain ⟨_, _, rfl, _⟩ := existsUnique_add_of_isCompl h x
+  obtain ⟨-, -, rfl, -⟩ := existsUnique_add_of_isCompl h x
   simp [ofIsCompl, hφ, hψ]
 
 theorem ofIsCompl_eq' (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} {χ : E →ₗ[R] F}
@@ -395,7 +400,7 @@ theorem ofIsCompl_eq' (h : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F
 theorem ofIsCompl_eq_add (hpq : IsCompl p q) {φ : p →ₗ[R] F} {ψ : q →ₗ[R] F} :
     ofIsCompl hpq φ ψ = (φ ∘ₗ p.projectionOnto q hpq) + (ψ ∘ₗ q.projectionOnto p hpq.symm) := by
   ext x
-  obtain ⟨a, b, rfl, _⟩ := existsUnique_add_of_isCompl hpq x
+  obtain ⟨a, b, rfl, -⟩ := existsUnique_add_of_isCompl hpq x
   simp
 
 @[simp]
@@ -687,7 +692,7 @@ lemma IsIdempotentElem.ext_iff {p q : E →ₗ[R] E}
     p = q ↔ range p = range q ∧ ker p = ker q := by
   refine ⟨fun h => ⟨congrArg range h, congrArg ker h⟩, fun ⟨hr, hk⟩ => ?_⟩
   ext x
-  obtain ⟨⟨v, hv⟩, ⟨w, hw⟩, rfl, _⟩ :=
+  obtain ⟨⟨v, hv⟩, ⟨w, hw⟩, rfl, -⟩ :=
     (ker p).existsUnique_add_of_isCompl hp.isCompl.symm x
   simp [mem_ker.mp, hv, (hk ▸ hv), (mem_range_iff hp).mp, hw, (mem_range_iff hq).mp, (hr ▸ hw)]
 

@@ -7,11 +7,6 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 
-import Mathlib.Data.Int.Cast.Basic
-import Mathlib.Data.Int.Cast.Pi
-import Mathlib.Data.Nat.Cast.Basic
-import Mathlib.Logic.Embedding.Basic
-
 /-!
 # Diagonal matrices
 
@@ -43,6 +38,7 @@ variable [DecidableEq n]
 if `i ≠ j`.
 
 This is available in bundled forms as:
+
 * `Matrix.diagonalAddMonoidHom`
 * `Matrix.diagonalLinearMap`
 * `Matrix.diagonalRingHom`
@@ -254,7 +250,7 @@ protected theorem map_one [Zero β] [One β] (f : α → β) (h₀ : f 0 = 0) (h
   split_ifs <;> simp [h₀, h₁]
 
 theorem one_eq_pi_single {i j} : (1 : Matrix n n α) i j = Pi.single (M := fun _ => α) i 1 j := by
-  simp only [Matrix.one_apply, Pi.single_apply, eq_comm]
+  simp [Matrix.one_apply, Pi.single_apply, eq_comm]
 
 end One
 
@@ -289,6 +285,7 @@ section Diag
 /-- The diagonal of a square matrix.
 
 This is available in bundled forms as:
+
 * `Matrix.diagAddMonoidHom`
 * `Matrix.diagLinearMap`
 -/

@@ -2,6 +2,9 @@ module
 
 public import Mathlib.CategoryTheory.FiberedCategory.HomLift
 
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
 universe u₁ v₁ u₂ v₂
 
 open CategoryTheory Category
