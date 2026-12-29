@@ -53,9 +53,10 @@ section Basic
 
 variable {X : Type*} [MetricSpace X] [MeasurableSpace X]
 
-/-- The exponentiated double logarithmic energy `exp (∬ log (dist x y) d(p × p))` of a probability
-measure `p` on `K`. If `p × p` charges the diagonal or `log (dist x y)` is not integrable, the
-value is defined to be `0` (on bounded sets `K`, this corresponds to logarithmic energy `-∞`). -/
+/-- The exponentiated double logarithmic energy `exp (∫ z, log (dist z.1 z.2) d(p × p))` of a
+probability measure `p` on `K`. If `p × p` charges the diagonal or `log (dist x y)` is not
+integrable, the value is defined to be `0` (on bounded sets `K`, this corresponds to logarithmic
+energy `-∞`). -/
 def logEnergyExp {K : Set X} (p : ProbabilityMeasure K) : ℝ :=
   open Classical in
   let μ := (p : Measure K).prod (p : Measure K)
@@ -82,7 +83,7 @@ theorem logarithmicCapacity_nonneg (K : Set X) : 0 ≤ logarithmicCapacity K :=
 @[simp]
 theorem logarithmicCapacity_empty : logarithmicCapacity (∅ : Set X) = 0 := by
   have : IsEmpty (ProbabilityMeasure (∅ : Set X)) :=
-    ⟨fun p ↦ p.nonempty.elim fun x ↦ x.2⟩
+    ⟨fun p ↦ p.nonempty.elim fun x ↦ x.property⟩
   rw [logarithmicCapacity, Set.range_eq_empty, Real.sSup_empty]
 
 @[simp]
@@ -109,7 +110,7 @@ theorem logarithmicCapacity_le_diam {K : Set X} (hK : Bornology.IsBounded K) :
     obtain ⟨z, hz⟩ := (measure_eq_zero_iff_ae_notMem.mp h.1).exists
     have hdiam : 0 < Metric.diam K :=
       (dist_pos.mpr fun e ↦ hz (Subtype.ext e)).trans_le
-        (Metric.dist_le_diam_of_mem hK z.1.2 z.2.2)
+        (Metric.dist_le_diam_of_mem hK z.1.property z.2.property)
     have hle : (∫ z, Real.log (dist z.1 z.2) ∂μ) ≤ Real.log (Metric.diam K) := by
       have hconst : (∫ _ : K × K, Real.log (Metric.diam K) ∂μ) = Real.log (Metric.diam K) := by
         rw [integral_const, probReal_univ, one_smul]
@@ -117,7 +118,7 @@ theorem logarithmicCapacity_le_diam {K : Set X} (hK : Bornology.IsBounded K) :
       refine integral_mono_ae h.2 (integrable_const _) ?_
       filter_upwards [measure_eq_zero_iff_ae_notMem.mp h.1] with w hw
       exact Real.log_le_log (dist_pos.mpr fun e ↦ hw e)
-        (Metric.dist_le_diam_of_mem hK w.1.2 w.2.2)
+        (Metric.dist_le_diam_of_mem hK w.1.property w.2.property)
     exact (Real.exp_le_exp.mpr hle).trans_eq (Real.exp_log hdiam)
   · exact Metric.diam_nonneg
 
@@ -280,7 +281,8 @@ theorem isGreatest_range_logEnergyExp {K : Set X} (hK : IsCompact K) (hne : K.No
 
 theorem logEnergyExp_le_logarithmicCapacity {K : Set X} (hK : IsCompact K)
     (p : ProbabilityMeasure K) : logEnergyExp p ≤ logarithmicCapacity K :=
-  (isGreatest_range_logEnergyExp hK (p.nonempty.elim fun x ↦ ⟨x.1, x.2⟩)).2 (mem_range_self p)
+  (isGreatest_range_logEnergyExp hK (p.nonempty.elim fun x ↦ ⟨x.val, x.property⟩)).2
+    (mem_range_self p)
 
 /-- **Expansion comparison for logarithmic capacity**: if `f : X → Y` is continuous on compact `K`,
 maps `K` into compact `L`, and expands distances by at least `c > 0`, then
@@ -294,7 +296,7 @@ theorem logarithmicCapacity_expansion {Y : Type*} [MetricSpace Y] [MeasurableSpa
   · simp [logarithmicCapacity_nonneg]
   have := isCompact_iff_compactSpace.mp hK
   have := isCompact_iff_compactSpace.mp hL
-  let g : K → L := fun x ↦ ⟨f x, hs x.2⟩
+  let g : K → L := fun x ↦ ⟨f x, hs x.property⟩
   have hg : Continuous g := hf.domRestrict.subtype_mk _
   obtain ⟨p, hp⟩ := (isGreatest_range_logEnergyExp hK hne).1
   let q : ProbabilityMeasure L := p.map g
@@ -334,7 +336,7 @@ theorem logarithmicCapacity_expansion {Y : Type*} [MetricSpace Y] [MeasurableSpa
   rw [← Real.log_mul hc.ne' ht.ne']
   refine Real.log_le_log (mul_pos hc ht) ?_
   rw [mul_max_of_nonneg _ _ hc.le]
-  exact max_le_max (hd _ z.1.2 _ z.2.2) hu
+  exact max_le_max (hd _ z.1.property _ z.2.property) hu
 
 theorem logarithmicCapacity_mono {K L : Set X} (hK : IsCompact K) (hL : IsCompact L)
     (hKL : K ⊆ L) : logarithmicCapacity K ≤ logarithmicCapacity L := by
