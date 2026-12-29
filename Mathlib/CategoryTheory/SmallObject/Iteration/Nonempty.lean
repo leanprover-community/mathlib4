@@ -8,9 +8,6 @@ module
 public import Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc
 public import Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Existence of the iteration of a successor structure
 
@@ -73,7 +70,6 @@ noncomputable def mkOfSucc {j : J} (hj : ¬IsMax j) (iter : Φ.Iteration j) :
     rfl
 
 namespace mkOfLimit
-
 
 variable {j : J} (hj : Order.IsSuccLimit j) (iter : ∀ (i : J), i < j → Φ.Iteration i)
 

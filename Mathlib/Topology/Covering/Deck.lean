@@ -11,7 +11,7 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 /-!
 # Deck transformations
 
-For a map `p : E → X`, the **deck transformation group** `deck p` is the subgroup of
+For a map `p : E → X`, the *deck transformation group* `deck p` is the subgroup of
 `E ≃ₜ E` consisting of self-homeomorphisms `h` with `p ∘ h = p`. No topology on `X` or
 continuity of `p` is assumed.
 

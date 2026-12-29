@@ -21,7 +21,7 @@ Geometrically, if `f : X ⟶ S` is a morphism of schemes (or more generally
 a morphism of commutative ringed spaces), we would like to apply
 these definitions in the case where `F` is the pullback functor from
 open subsets of `S` to open subsets of `X` and `φ` is the
-morphism $O_S ⟶ f_* O_X$.
+morphism $`O_S ⟶ f_* O_X`.
 
 In order to prove that there exists a universal derivation, the target
 of which shall be called the presheaf of relative differentials of `φ`,

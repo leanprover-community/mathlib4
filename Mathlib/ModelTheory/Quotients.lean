@@ -15,14 +15,13 @@ This file defines prestructures and quotients of first-order structures.
 
 ## Main Definitions
 
-- If `s` is a setoid (equivalence relation) on `M`, a `FirstOrder.Language.Prestructure s` is the
+* If `s` is a setoid (equivalence relation) on `M`, a `FirstOrder.Language.Prestructure s` is the
   data for a first-order structure on `M` that will still be a structure when modded out by `s`.
-- The structure `FirstOrder.Language.quotientStructure s` is the resulting structure on
+* The structure `FirstOrder.Language.quotientStructure s` is the resulting structure on
   `Quotient s`.
 -/
 
 public section
-
 
 namespace FirstOrder
 
@@ -71,7 +70,7 @@ theorem Term.realize_quotient_mk' {β : Type*} (t : L.Term β) (x : β → M) :
     (t.realize fun i => (⟦x i⟧ : Quotient s)) = ⟦@Term.realize _ _ ps.toStructure _ x t⟧ := by
   induction t with
   | var => rfl
-  | func _ _ ih => simp only [ih, funMap_quotient_mk', Term.realize]
+  | func _ _ ih => simp [ih, funMap_quotient_mk', Term.realize]
 
 end Language
 

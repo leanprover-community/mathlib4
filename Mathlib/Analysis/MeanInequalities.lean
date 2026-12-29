@@ -25,33 +25,32 @@ integrals of some of these inequalities are available in
 ### AM-GM inequality:
 
 The inequality says that the geometric mean of a tuple of non-negative numbers is less than or equal
-to their arithmetic mean. We prove the weighted version of this inequality: if $w$ and $z$
-are two non-negative vectors and $\sum_{i\in s} w_i=1$, then
-$$
+to their arithmetic mean. We prove the weighted version of this inequality: if `w` and `z`
+are two non-negative vectors and $`\sum_{i\in s} w_i=1`, then
+$$`
 \prod_{i\in s} z_i^{w_i} ≤ \sum_{i\in s} w_iz_i.
-$$
-The classical version is a special case of this inequality for $w_i=\frac{1}{n}$.
+`
+The classical version is a special case of this inequality for $`w_i=\frac{1}{n}`.
 
 We prove a few versions of this inequality. Each of the following lemmas comes in three versions:
 a version for real-valued non-negative functions is in the `Real` namespace, a version for
 `NNReal`-valued functions is in the `NNReal` namespace, and a version for `ENNReal`-valued functions
 is in the `ENNReal` namespace.
 
-- `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
-- `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
-- `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
-- `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
-
+* `geom_mean_le_arith_mean_weighted` : weighted version for functions on `Finset`s;
+* `geom_mean_le_arith_mean2_weighted` : weighted version for two numbers;
+* `geom_mean_le_arith_mean3_weighted` : weighted version for three numbers;
+* `geom_mean_le_arith_mean4_weighted` : weighted version for four numbers.
 
 ### HM-GM inequality:
 
 The inequality says that the harmonic mean of a tuple of positive numbers is less than or equal
-to their geometric mean. We prove the weighted version of this inequality: if $w$ and $z$
-are two positive vectors and $\sum_{i\in s} w_i=1$, then
-$$
+to their geometric mean. We prove the weighted version of this inequality: if `w` and `z`
+are two positive vectors and $`\sum_{i\in s} w_i=1`, then
+$$`
 1/(\sum_{i\in s} w_i/z_i) ≤ \prod_{i\in s} z_i^{w_i}
-$$
-The classical version is proven as a special case of this inequality for $w_i=\frac{1}{n}$.
+`
+The classical version is proven as a special case of this inequality for $`w_i=\frac{1}{n}`.
 
 The inequalities are proven only for real-valued positive functions on `Finset`s, and namespaced in
 `Real`. The weighted version follows as a corollary of the weighted AM-GM inequality.
@@ -59,10 +58,10 @@ The inequalities are proven only for real-valued positive functions on `Finset`s
 ### Young's inequality
 
 Young's inequality says that for non-negative numbers `a`, `b`, `p`, `q` such that
-$\frac{1}{p}+\frac{1}{q}=1$ we have
-$$
+$`\frac{1}{p}+\frac{1}{q}=1` we have
+$$`
 ab ≤ \frac{a^p}{p} + \frac{b^q}{q}.
-$$
+`
 
 This inequality is a special case of the AM-GM inequality. It is then used to prove Hölder's
 inequality (see below).
@@ -70,47 +69,46 @@ inequality (see below).
 ### Hölder's inequality
 
 The inequality says that for two conjugate exponents `p` and `q` (i.e., for two positive numbers
-such that $\frac{1}{p}+\frac{1}{q}=1$) and any two non-negative vectors their inner product is
-less than or equal to the product of the $L_p$ norm of the first vector and the $L_q$ norm of the
+such that $`\frac{1}{p}+\frac{1}{q}=1`) and any two non-negative vectors their inner product is
+less than or equal to the product of the $`L_p` norm of the first vector and the $`L_q` norm of the
 second vector:
-$$
+$$`
 \sum_{i\in s} a_ib_i ≤ \sqrt[p]{\sum_{i\in s} a_i^p}\sqrt[q]{\sum_{i\in s} b_i^q}.
-$$
+`
 
 We give versions of this result in `ℝ`, `ℝ≥0` and `ℝ≥0∞`.
 
 There are at least two short proofs of this inequality. In our proof we prenormalize both vectors,
-then apply Young's inequality to each $a_ib_i$. Another possible proof would be to deduce this
+then apply Young's inequality to each $`a_ib_i`. Another possible proof would be to deduce this
 inequality from the generalized mean inequality for well-chosen vectors and weights.
 
 As a consequence, we prove Lyapunov's inequality (`NNReal.lyapunov_inequality`): the weighted
-moments $t \mapsto \sum_{i\in s} w_i f_i^t$ are log-convex on $[0, \infty)$.
+moments $`t \mapsto \sum_{i\in s} w_i f_i^t` are log-convex on $`[0, \infty)`.
 
 ### Minkowski's inequality
 
 The inequality says that for `p ≥ 1` the function
-$$
+$$`
 \|a\|_p=\sqrt[p]{\sum_{i\in s} a_i^p}
-$$
-satisfies the triangle inequality $\|a+b\|_p\le \|a\|_p+\|b\|_p$.
+`
+satisfies the triangle inequality $`\|a+b\|_p\le \|a\|_p+\|b\|_p`.
 
 We give versions of this result in `Real`, `ℝ≥0` and `ℝ≥0∞`.
 
-We deduce this inequality from Hölder's inequality. Namely, Hölder inequality implies that $\|a\|_p$
-is the maximum of the inner product $\sum_{i\in s}a_ib_i$ over `b` such that $\|b\|_q\le 1$. Now
-Minkowski's inequality follows from the fact that the maximum value of the sum of two functions is
-less than or equal to the sum of the maximum values of the summands.
+We deduce this inequality from Hölder's inequality. Namely, Hölder inequality implies that
+$`\|a\|_p` is the maximum of the inner product $`\sum_{i\in s}a_ib_i` over `b` such that
+$`\|b\|_q\le 1`. Now Minkowski's inequality follows from the fact that the maximum value of the sum
+of two functions is less than or equal to the sum of the maximum values of the summands.
 
 ## TODO
 
-- each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
+* each inequality `A ≤ B` should come with a theorem `A = B ↔ _`; one of the ways to prove them
   is to define `StrictConvexOn` functions.
-- generalized mean inequality with any `p ≤ q`, including negative numbers;
-- prove that the power mean tends to the geometric mean as the exponent tends to zero.
+* generalized mean inequality with any `p ≤ q`, including negative numbers;
+* prove that the power mean tends to the geometric mean as the exponent tends to zero.
 -/
 
 public section
-
 
 universe u v
 
@@ -123,10 +121,9 @@ section GeomMeanLEArithMean
 
 /-! ### AM-GM inequality -/
 
-
 namespace Real
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean, weighted
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean, weighted
 version for real-valued nonnegative functions. -/
 theorem geom_mean_le_arith_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
     (hw' : ∑ i ∈ s, w i = 1) (hz : ∀ i ∈ s, 0 ≤ z i) :
@@ -150,7 +147,7 @@ theorem geom_mean_le_arith_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0
       · simp [A i hi hz.symm]
       · rw [exp_log hz]
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean. -/
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean. -/
 theorem geom_mean_le_arith_mean {ι : Type*} (s : Finset ι) (w : ι → ℝ) (z : ι → ℝ)
     (hw : ∀ i ∈ s, 0 ≤ w i) (hw' : 0 < ∑ i ∈ s, w i) (hz : ∀ i ∈ s, 0 ≤ z i) :
     (∏ i ∈ s, z i ^ w i) ^ (∑ i ∈ s, w i)⁻¹ ≤ (∑ i ∈ s, w i * z i) / (∑ i ∈ s, w i) := by
@@ -196,8 +193,8 @@ theorem geom_mean_eq_arith_mean_weighted_of_constant (w z : ι → ℝ) (x : ℝ
     ∏ i ∈ s, z i ^ w i = ∑ i ∈ s, w i * z i := by
   rw [geom_mean_weighted_of_constant, arith_mean_weighted_of_constant] <;> assumption
 
-/-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
-*positive* weighted version of the AM-GM inequality for real-valued nonnegative functions.
+/-- *AM-GM inequality - equality condition*: This theorem provides the equality condition for the
+_positive_ weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` are equal to their center of mass `∑ i ∈ s, w i * z i`;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos` for a version that compares the elements to each
@@ -227,21 +224,21 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_pos' (w z : ι → ℝ) (hw : �
     · apply Eq.congr <;>
       [apply prod_congr rfl; apply sum_congr rfl] <;>
       intro i hi <;>
-      simp only [exp_mul, exp_log (hz' i hi)]
+      simp [exp_mul, exp_log (hz' i hi)]
     · constructor <;> intro h j hj
       · rw [← arith_mean_weighted_of_constant s w _ (log (z j)) hw' fun i _ => congrFun rfl]
         apply sum_congr rfl
         intro x hx
-        simp only [mul_comm, h j hj, h x hx]
+        simp [mul_comm, h j hj, h x hx]
       · rw [← arith_mean_weighted_of_constant s w _ (z j) hw' fun i _ => congrFun rfl]
         apply sum_congr rfl
         intro x hx
-        simp only [log_injOn_pos (hz' j hj) (hz' x hx), h j hj, h x hx]
+        simp [log_injOn_pos (hz' j hj) (hz' x hx), h j hj, h x hx]
 
 @[deprecated (since := "2026-06-07")]
 alias geom_mean_eq_arith_mean_weighted_iff' := geom_mean_eq_arith_mean_weighted_iff_of_pos'
 
-/-- **AM-GM inequality - equality condition**: This theorem provides the equality condition for the
+/-- *AM-GM inequality - equality condition*: This theorem provides the equality condition for the
 weighted version of the AM-GM inequality for real-valued nonnegative functions.
 
 The condition is that all elements of `z` with a nonzero weight are equal to their center of mass
@@ -260,7 +257,7 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
 @[deprecated (since := "2026-06-07")]
 alias geom_mean_eq_arith_mean_weighted_iff := geom_mean_eq_arith_mean_weighted_iff_of_nonneg'
 
-/-- **AM-GM inequality - equality condition**.
+/-- *AM-GM inequality - equality condition*.
 The condition is that all elements of `z` are equal to each other;
 see `geom_mean_eq_arith_mean_weighted_iff_of_pos'` for a version that compares the elements to their
 center of mass `∑ i ∈ s, w i * z i` instead. -/
@@ -272,7 +269,7 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_pos (w z : ι → ℝ) (hw : ∀
   suffices ∏ i ∈ s, z k ^ w i = ∑ i ∈ s, w i * z k by convert this using 3 <;> grind
   rw [← rpow_sum_of_nonneg (hz k hk) (hw · · |>.le), ← sum_mul, hw', rpow_one, one_mul]
 
-/-- **AM-GM inequality - equality condition**.
+/-- *AM-GM inequality - equality condition*.
 The condition is that all elements of `z` with a nonzero weight are equal to each other;
 see `geom_mean_eq_arith_mean_weighted_iff_of_nonneg'` for a version that compares the elements to
 their center of mass `∑ i ∈ s, w i * z i` instead. -/
@@ -286,7 +283,7 @@ theorem geom_mean_eq_arith_mean_weighted_iff_of_nonneg (w z : ι → ℝ) (hw : 
       (sum_filter_ne_zero _ |>.trans hw') (hz _ <| mem_of_mem_filter · ·)
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
-/-- **AM-GM inequality - strict inequality condition**.
+/-- *AM-GM inequality - strict inequality condition*.
 The condition is that not all elements of `z` are equal to their center of mass
 `∑ i ∈ s, w i * z i`; see `geom_mean_lt_arith_mean_weighted_iff_of_pos` for a version that compares
 the elements to each other instead. -/
@@ -297,7 +294,7 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_pos' (w z : ι → ℝ) (hw : �
   rw [← geom_mean_eq_arith_mean_weighted_iff_of_pos' s w z hw hw' hz]
   exact geom_mean_le_arith_mean_weighted s w z (hw · · |>.le) hw' hz |>.ge_iff_eq
 
-/-- **AM-GM inequality - strict inequality condition**.
+/-- *AM-GM inequality - strict inequality condition*.
 The condition is that not all elements of `z` with a nonzero weight are equal to their center of
 mass `∑ i ∈ s, w i * z i`; see `geom_mean_lt_arith_mean_weighted_iff_of_nonneg` for a version that
 compares the elements to each other instead. -/
@@ -311,8 +308,8 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_nonneg' (w z : ι → ℝ) (hw :
       (sum_filter_ne_zero _ |>.trans hw') (hz _ <| mem_of_mem_filter · ·)
   grind [prod_filter_of_ne, sum_filter_of_ne, rpow_zero]
 
-/-- **AM-GM inequality - strict inequality condition**: This theorem provides the strict inequality
-condition for the *positive* weighted version of the AM-GM inequality for real-valued nonnegative
+/-- *AM-GM inequality - strict inequality condition*: This theorem provides the strict inequality
+condition for the _positive_ weighted version of the AM-GM inequality for real-valued nonnegative
 functions.
 
 The condition is that not all elements of `z` are equal to each other;
@@ -334,9 +331,9 @@ theorem geom_mean_lt_arith_mean_weighted_iff_of_pos (w z : ι → ℝ) (hw : ∀
     by_contra! h
     apply le_antisymm this at h
     apply (geom_mean_eq_arith_mean_weighted_iff_of_pos' s w z hw hw' hz).mp at h
-    simp only [h j hjs, h k hks, ne_eq, not_true_eq_false] at hzjk
+    simp [h j hjs, h k hks] at hzjk
 
-/-- **AM-GM inequality - strict inequality condition**.
+/-- *AM-GM inequality - strict inequality condition*.
 The condition is that not all elements of `z` with a nonzero weight are equal to each other;
 see `geom_mean_lt_arith_mean_weighted_iff_of_nonneg'` for a version that compares the elements to
 their center of mass `∑ i ∈ s, w i * z i` instead. -/
@@ -354,7 +351,7 @@ end Real
 
 namespace NNReal
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean, weighted
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean, weighted
 version for `NNReal`-valued functions. -/
 theorem geom_mean_le_arith_mean_weighted (w z : ι → ℝ≥0) (hw' : ∑ i ∈ s, w i = 1) :
     (∏ i ∈ s, z i ^ (w i : ℝ)) ≤ ∑ i ∈ s, w i * z i :=
@@ -362,7 +359,7 @@ theorem geom_mean_le_arith_mean_weighted (w z : ι → ℝ≥0) (hw' : ∑ i ∈
     Real.geom_mean_le_arith_mean_weighted _ _ _ (fun i _ => (w i).coe_nonneg)
       (by assumption_mod_cast) fun i _ => (z i).coe_nonneg
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean, weighted
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean, weighted
 version for two `NNReal` numbers. -/
 theorem geom_mean_le_arith_mean2_weighted (w₁ w₂ p₁ p₂ : ℝ≥0) :
     w₁ + w₂ = 1 → p₁ ^ (w₁ : ℝ) * p₂ ^ (w₂ : ℝ) ≤ w₁ * p₁ + w₂ * p₂ := by
@@ -441,7 +438,7 @@ end Real
 
 namespace ENNReal
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean, weighted
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean, weighted
 version for `NNReal`-valued weights and `ENNReal`-valued elements. -/
 theorem geom_mean_le_arith_mean_weighted (w : ι → ℝ≥0) (z : ι → ℝ≥0∞) (hw : ∑ i ∈ s, w i = 1) :
     ∏ i ∈ s, z i ^ (w i : ℝ) ≤ ∑ i ∈ s, w i * z i := by
@@ -459,7 +456,7 @@ theorem geom_mean_le_arith_mean_weighted (w : ι → ℝ≥0) (z : ι → ℝ≥
     congr! with i hi
     simp [h i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2]
 
-/-- **AM-GM inequality**: The geometric mean is less than or equal to the arithmetic mean, weighted
+/-- *AM-GM inequality*: The geometric mean is less than or equal to the arithmetic mean, weighted
 version for two `ENNReal` numbers. -/
 theorem geom_mean_le_arith_mean2_weighted (w₁ w₂ : ℝ≥0) (p₁ p₂ : ℝ≥0∞) :
     w₁ + w₂ = 1 → p₁ ^ (w₁ : ℝ) * p₂ ^ (w₂ : ℝ) ≤ w₁ * p₁ + w₂ * p₂ := by
@@ -488,7 +485,7 @@ section HarmMeanLEGeomMean
 
 namespace Real
 
-/-- **HM-GM inequality**: The harmonic mean is less than or equal to the geometric mean, weighted
+/-- *HM-GM inequality*: The harmonic mean is less than or equal to the geometric mean, weighted
 version for real-valued nonnegative functions. -/
 theorem harm_mean_le_geom_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i)
     (hw' : ∑ i ∈ s, w i = 1) (hz : ∀ i ∈ s, 0 < z i) :
@@ -510,8 +507,7 @@ theorem harm_mean_le_geom_mean_weighted (w z : ι → ℝ) (hw : ∀ i ∈ s, 0 
   · exact fun i hi ↦ by positivity [hz i hi]
   · rw [Real.inv_rpow]; apply fun i hi ↦ le_of_lt (hz i hi); assumption
 
-
-/-- **HM-GM inequality**: The harmonic mean is less than or equal to the geometric mean. -/
+/-- *HM-GM inequality*: The harmonic mean is less than or equal to the geometric mean. -/
 theorem harm_mean_le_geom_mean {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (z : ι → ℝ) (hw : ∀ i ∈ s, 0 < w i) (hw' : 0 < ∑ i ∈ s, w i) (hz : ∀ i ∈ s, 0 < z i) :
     (∑ i ∈ s, w i) / (∑ i ∈ s, w i / z i) ≤ (∏ i ∈ s, z i ^ w i) ^ (∑ i ∈ s, w i)⁻¹ := by
@@ -531,22 +527,20 @@ end Real
 
 end HarmMeanLEGeomMean
 
-
 section Young
 
 /-! ### Young's inequality -/
 
-
 namespace Real
 
-/-- **Young's inequality**, a version for nonnegative real numbers. -/
+/-- *Young's inequality*, a version for nonnegative real numbers. -/
 theorem young_inequality_of_nonneg {a b p q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hpq : p.HolderConjugate q) : a * b ≤ a ^ p / p + b ^ q / q := by
   simpa [← rpow_mul, ha, hb, hpq.ne_zero, hpq.symm.ne_zero, div_eq_inv_mul] using
     geom_mean_le_arith_mean2_weighted hpq.inv_nonneg hpq.symm.inv_nonneg
       (rpow_nonneg ha p) (rpow_nonneg hb q) hpq.inv_add_inv_eq_one
 
-/-- **Young's inequality**, a version for arbitrary real numbers. -/
+/-- *Young's inequality*, a version for arbitrary real numbers. -/
 theorem young_inequality (a b : ℝ) {p q : ℝ} (hpq : p.HolderConjugate q) :
     a * b ≤ |a| ^ p / p + |b| ^ q / q :=
   calc
@@ -555,7 +549,7 @@ theorem young_inequality (a b : ℝ) {p q : ℝ} (hpq : p.HolderConjugate q) :
     _ ≤ |a| ^ p / p + |b| ^ q / q :=
       Real.young_inequality_of_nonneg (abs_nonneg a) (abs_nonneg b) hpq
 
-/-- **Young's inequality** equality condition for nonnegative real numbers. -/
+/-- *Young's inequality* equality condition for nonnegative real numbers. -/
 theorem young_inequality_eq_iff_of_nonneg {a b p q : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hpq : p.HolderConjugate q) : a * b = a ^ p / p + b ^ q / q ↔ a ^ p = b ^ q := by
   simpa [← rpow_mul, ha, hb, hpq.ne_zero, hpq.symm.ne_zero, div_eq_inv_mul] using
@@ -566,23 +560,23 @@ end Real
 
 namespace NNReal
 
-/-- **Young's inequality**, `ℝ≥0` version. We use `{p q : ℝ≥0}` in order to avoid constructing
+/-- *Young's inequality*, `ℝ≥0` version. We use `{p q : ℝ≥0}` in order to avoid constructing
 witnesses of `0 ≤ p` and `0 ≤ q` for the denominators. -/
 theorem young_inequality (a b : ℝ≥0) {p q : ℝ≥0} (hpq : p.HolderConjugate q) :
     a * b ≤ a ^ (p : ℝ) / p + b ^ (q : ℝ) / q :=
   Real.young_inequality_of_nonneg a.coe_nonneg b.coe_nonneg hpq.coe
 
-/-- **Young's inequality**, `ℝ≥0` version with real conjugate exponents. -/
+/-- *Young's inequality*, `ℝ≥0` version with real conjugate exponents. -/
 theorem young_inequality_real (a b : ℝ≥0) {p q : ℝ} (hpq : p.HolderConjugate q) :
     a * b ≤ a ^ p / p.toNNReal + b ^ q / q.toNNReal := by
   simpa [hpq.nonneg, hpq.symm.nonneg] using young_inequality a b hpq.toNNReal
 
-/-- **Young's inequality** equality condition, `ℝ≥0` version. -/
+/-- *Young's inequality* equality condition, `ℝ≥0` version. -/
 theorem young_inequality_eq_iff (a b : ℝ≥0) {p q : ℝ≥0} (hpq : p.HolderConjugate q) :
     a * b = a ^ (p : ℝ) / p + b ^ (q : ℝ) / q ↔ a ^ (p : ℝ) = b ^ (q : ℝ) :=
   mod_cast Real.young_inequality_eq_iff_of_nonneg a.coe_nonneg b.coe_nonneg hpq.coe
 
-/-- **Young's inequality** equality condition, `ℝ≥0` version with real conjugate exponents. -/
+/-- *Young's inequality* equality condition, `ℝ≥0` version with real conjugate exponents. -/
 theorem young_inequality_real_eq_iff (a b : ℝ≥0) {p q : ℝ} (hpq : p.HolderConjugate q) :
     a * b = a ^ p / p.toNNReal + b ^ q / q.toNNReal ↔ a ^ p = b ^ q := by
   simpa [hpq.nonneg, hpq.symm.nonneg] using young_inequality_eq_iff a b hpq.toNNReal
@@ -591,7 +585,7 @@ end NNReal
 
 namespace ENNReal
 
-/-- **Young's inequality**, `ℝ≥0∞` version with real conjugate exponents. -/
+/-- *Young's inequality*, `ℝ≥0∞` version with real conjugate exponents. -/
 theorem young_inequality (a b : ℝ≥0∞) {p q : ℝ} (hpq : p.HolderConjugate q) :
     a * b ≤ a ^ p / ENNReal.ofReal p + b ^ q / ENNReal.ofReal q := by
   by_cases! h : a = ⊤ ∨ b = ⊤
@@ -605,7 +599,7 @@ theorem young_inequality (a b : ℝ≥0∞) {p q : ℝ} (hpq : p.HolderConjugate
     @coe_div (Real.toNNReal q) _ (by simp [hpq.symm.pos]), ← coe_add, coe_le_coe]
   exact NNReal.young_inequality_real a.toNNReal b.toNNReal hpq
 
-/-- **Young's inequality** equality condition, `ℝ≥0∞` version with real conjugate exponents. -/
+/-- *Young's inequality* equality condition, `ℝ≥0∞` version with real conjugate exponents. -/
 theorem young_inequality_eq_iff (a b : ℝ≥0∞) {p q : ℝ} (hpq : p.HolderConjugate q) :
     a * b = a ^ p / .ofReal p + b ^ q / .ofReal q ↔
       (a = ⊤ ∧ b ≠ 0) ∨ (a ≠ 0 ∧ b = ⊤) ∨ a ^ p = b ^ q := by
@@ -625,7 +619,6 @@ end Young
 section HoelderMinkowski
 
 /-! ### Hölder's and Minkowski's inequalities -/
-
 
 namespace NNReal
 
@@ -652,7 +645,7 @@ private theorem inner_le_Lp_mul_Lp_of_norm_eq_zero (f g : ι → ℝ≥0) {p q :
   rw [sum_eq_zero_iff] at hf
   exact (rpow_eq_zero_iff.mp (hf i his)).left
 
-/-- **Hölder inequality**: The scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: The scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. Version for sums over finite sets,
 with `ℝ≥0`-valued functions. -/
 theorem inner_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q : ℝ} (hpq : p.HolderConjugate q) :
@@ -679,7 +672,7 @@ theorem inner_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q : ℝ} (hpq : p.HolderCon
   · simp_rw [g', div_rpow, ← sum_div, ← rpow_mul, one_div, inv_mul_cancel₀ hpq.symm.ne_zero,
       rpow_one, div_self hg.ne']
 
-/-- **Hölder inequality**: The (`r`-power of the) `L^r` norm of the product of two functions is
+/-- *Hölder inequality*: The (`r`-power of the) `L^r` norm of the product of two functions is
 bounded by the product of (the `r`-powers of) their `L^p` and `L^q` norms when `p`, `q`, and `r`
 form a `Real.HolderTriple`. -/
 theorem Lr_rpow_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q r : ℝ} (hpqr : p.HolderTriple q r) :
@@ -687,7 +680,7 @@ theorem Lr_rpow_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q r : ℝ} (hpqr : p.Hold
   simpa [mul_rpow, ← NNReal.rpow_mul, ← mul_div_assoc, hpqr.pos'.ne', fieldEq] using
     inner_le_Lp_mul_Lq s (fun i ↦ f i ^ r) (fun i ↦ g i ^ r) hpqr.holderConjugate_div_div
 
-/-- **Hölder inequality**: The `L^r` norm of the product of two functions is bounded by the
+/-- *Hölder inequality*: The `L^r` norm of the product of two functions is bounded by the
 product of their `L^p` and `L^q` norms when `p`, `q`, and `r` form a `Real.HolderTriple`. -/
 theorem Lr_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q r : ℝ} (hpqr : p.HolderTriple q r) :
     (∑ i ∈ s, (f i * g i) ^ r) ^ (1 / r) ≤
@@ -699,7 +692,7 @@ theorem Lr_le_Lp_mul_Lq (f g : ι → ℝ≥0) {p q r : ℝ} (hpqr : p.HolderTri
   simp only [← rpow_mul, mul_rpow]
   field_simp
 
-/-- **Weighted Hölder inequality**. -/
+/-- *Weighted Hölder inequality*. -/
 lemma inner_le_weight_mul_Lp (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι → ℝ≥0) :
     ∑ i ∈ s, w i * f i ≤ (∑ i ∈ s, w i) ^ (1 - p⁻¹) * (∑ i ∈ s, w i * f i ^ p) ^ p⁻¹ := by
   obtain rfl | hp := hp.eq_or_lt
@@ -717,7 +710,7 @@ lemma inner_le_weight_mul_Lp (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι 
     have hp₁ : 1 - p⁻¹ ≠ 0 := by simp [sub_eq_zero, hp.ne']
     simp [mul_rpow, div_inv_eq_mul, one_mul, one_div, hp₀, hp₁]
 
-/-- **Lyapunov's inequality**, in its log-convexity form: the weighted moments
+/-- *Lyapunov's inequality*, in its log-convexity form: the weighted moments
 `t ↦ ∑ i ∈ s, w i * f i ^ t` are log-convex on `[0, ∞)`. Version for sums over finite sets, with
 `ℝ≥0`-valued functions. -/
 theorem lyapunov_inequality (w f : ι → ℝ≥0) {p q θ : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hθ₀ : 0 ≤ θ)
@@ -736,7 +729,7 @@ theorem lyapunov_inequality (w f : ι → ℝ≥0) {p q θ : ℝ} (hp : 0 ≤ p)
       ← rpow_add_of_nonneg _ (by positivity) (by positivity), mul_comm p, mul_comm q]
   all_goals simp [← rpow_mul, hθ₀.ne', hθ₁'.ne']
 
-/-- **Hölder inequality**: The (`r`-power of the) `L^r` norm of the product of two functions is
+/-- *Hölder inequality*: The (`r`-power of the) `L^r` norm of the product of two functions is
 bounded by the product of (the `r`-powers of) their `L^p` and `L^q` norms when `p`, `q`, and `r`
 form a `Real.HolderTriple`. A version for `NNReal`-valued functions. For an alternative version,
 convenient if the infinite sums are already expressed as powers, see `inner_le_Lp_mul_Lq_hasSum`. -/
@@ -760,7 +753,7 @@ theorem summable_and_Lr_rpow_le_Lp_mul_Lq_tsum {f g : ι → ℝ≥0} {p q r : �
   have H₂ : Summable _ := (hasSum_of_isLUB _ (isLUB_ciSup bdd)).summable
   exact ⟨H₂, H₂.tsum_le_of_sum_le H₁⟩
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. A version for `NNReal`-valued
 functions. For an alternative version, convenient if the infinite sums are already expressed as
 `p`-th powers, see `inner_le_Lp_mul_Lq_hasSum`. -/
@@ -800,7 +793,7 @@ theorem inner_le_Lp_mul_Lq_tsum {f g : ι → ℝ≥0} {p q : ℝ} (hpq : p.Hold
     ∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q) :=
   (summable_and_inner_le_Lp_mul_Lq_tsum hpq hf hg).2
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. A version for `NNReal`-valued
 functions. For an alternative version, convenient if the infinite sums are not already expressed as
 `p`-th powers, see `inner_le_Lp_mul_Lq_tsum`. -/
@@ -850,12 +843,12 @@ theorem isGreatest_Lp (f : ι → ℝ≥0) {p q : ℝ} (hpq : p.HolderConjugate 
         rpow_sub' A, add_sub_cancel_right, le_refl, true_and, ← mul_div_assoc, B]
       rw [div_eq_iff, ← rpow_add hf.ne', one_div, one_div, hpq.inv_add_inv_eq_one, rpow_one]
       simpa [hpq.symm.ne_zero] using hf.ne'
-  · rintro _ ⟨g, hg, rfl⟩
+  · rintro - ⟨g, hg, rfl⟩
     apply le_trans (inner_le_Lp_mul_Lq s f g hpq)
     simpa only [mul_one] using
       mul_le_mul_right (NNReal.rpow_le_one hg (le_of_lt hpq.symm.one_div_pos)) _
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the sum of two vectors is less than or equal
+/-- *Minkowski inequality*: the `L_p` seminorm of the sum of two vectors is less than or equal
 to the sum of the `L_p`-seminorms of the summands. A version for `NNReal`-valued functions. -/
 theorem Lp_add_le (f g : ι → ℝ≥0) {p : ℝ} (hp : 1 ≤ p) :
     (∑ i ∈ s, (f i + g i) ^ p) ^ (1 / p) ≤
@@ -870,7 +863,7 @@ theorem Lp_add_le (f g : ι → ℝ≥0) {p : ℝ} (hp : 1 ≤ p) :
   rw [← H]
   exact add_le_add ((isGreatest_Lp s f hpq).2 ⟨φ, hφ, rfl⟩) ((isGreatest_Lp s g hpq).2 ⟨φ, hφ, rfl⟩)
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the infinite sum of two vectors is less than or
+/-- *Minkowski inequality*: the `L_p` seminorm of the infinite sum of two vectors is less than or
 equal to the infinite sum of the `L_p`-seminorms of the summands, if these infinite sums both
 exist. A version for `NNReal`-valued functions. For an alternative version, convenient if the
 infinite sums are already expressed as `p`-th powers, see `Lp_add_le_hasSum_of_nonneg`. -/
@@ -907,7 +900,7 @@ theorem Lp_add_le_tsum' {f g : ι → ℝ≥0} {p : ℝ} (hp : 1 ≤ p) (hf : Su
     (∑' i, (f i + g i) ^ p) ^ (1 / p) ≤ (∑' i, f i ^ p) ^ (1 / p) + (∑' i, g i ^ p) ^ (1 / p) :=
   (Lp_add_le_tsum hp hf hg).2
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the infinite sum of two vectors is less than or
+/-- *Minkowski inequality*: the `L_p` seminorm of the infinite sum of two vectors is less than or
 equal to the infinite sum of the `L_p`-seminorms of the summands, if these infinite sums both
 exist. A version for `NNReal`-valued functions. For an alternative version, convenient if the
 infinite sums are not already expressed as `p`-th powers, see `Lp_add_le_tsum_of_nonneg`. -/
@@ -928,7 +921,7 @@ namespace Real
 
 variable (f g : ι → ℝ) {p q r : ℝ}
 
-/-- **Hölder inequality**: the sum of (the `r`-powers of) the product of two functions is bounded by
+/-- *Hölder inequality*: the sum of (the `r`-powers of) the product of two functions is bounded by
 the product of their `L^p` and `L^q` norms when `p`, `q` and `r` form a `Real.HolderTriple`.
 Version for sums over finite sets, with real-valued functions. -/
 theorem Lr_rpow_le_Lp_mul_Lq (hpqr : HolderTriple p q r) :
@@ -936,13 +929,13 @@ theorem Lr_rpow_le_Lp_mul_Lq (hpqr : HolderTriple p q r) :
   simpa using! NNReal.coe_le_coe.2 <| NNReal.Lr_rpow_le_Lp_mul_Lq s (fun i ↦ ⟨_, abs_nonneg (f i)⟩)
     (fun i ↦ ⟨_, abs_nonneg (g i)⟩) hpqr
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. Version for sums over finite sets,
 with real-valued functions. -/
 theorem inner_le_Lp_mul_Lq (hpq : HolderConjugate p q) :
     ∑ i ∈ s, f i * g i ≤ (∑ i ∈ s, |f i| ^ p) ^ (1 / p) * (∑ i ∈ s, |g i| ^ q) ^ (1 / q) := by
   refine le_trans (sum_le_sum fun i _ ↦ ?_) (by simpa using Lr_rpow_le_Lp_mul_Lq s f g hpq)
-  simp only [← abs_mul, le_abs_self]
+  simp [← abs_mul, le_abs_self]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- For `1 ≤ p`, the `p`-th power of the sum of `f i` is bounded above by a constant times the
@@ -956,7 +949,7 @@ theorem rpow_sum_le_const_mul_sum_rpow (hp : 1 ≤ p) :
   exact this
 
 -- for some reason `exact mod_cast` can't replace this argument
-/-- **Minkowski inequality**: the `L_p` seminorm of the sum of two vectors is less than or equal
+/-- *Minkowski inequality*: the `L_p` seminorm of the sum of two vectors is less than or equal
 to the sum of the `L_p`-seminorms of the summands. A version for `Real`-valued functions. -/
 theorem Lp_add_le (hp : 1 ≤ p) :
     (∑ i ∈ s, |f i + g i| ^ p) ^ (1 / p) ≤
@@ -970,16 +963,16 @@ theorem Lp_add_le (hp : 1 ≤ p) :
 
 variable {f g}
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. Version for sums over finite sets,
 with real-valued nonnegative functions. -/
 theorem inner_le_Lp_mul_Lq_of_nonneg (hpq : HolderConjugate p q) (hf : ∀ i ∈ s, 0 ≤ f i)
     (hg : ∀ i ∈ s, 0 ≤ g i) :
     ∑ i ∈ s, f i * g i ≤ (∑ i ∈ s, f i ^ p) ^ (1 / p) * (∑ i ∈ s, g i ^ q) ^ (1 / q) := by
   convert inner_le_Lp_mul_Lq s f g hpq using 3 <;> apply sum_congr rfl <;> intro i hi <;>
-    simp only [abs_of_nonneg, hf i hi, hg i hi]
+    simp [abs_of_nonneg, hf i hi, hg i hi]
 
-/-- **Hölder inequality**: the sum of (the `r`-power of) the product of two functions is bounded
+/-- *Hölder inequality*: the sum of (the `r`-power of) the product of two functions is bounded
 by (the `r`-power of) the product of their `L^p` and `L^q` norms, when `p`, `q`, `r` form a
 `Real.HolderTriple`. -/
 theorem Lr_rpow_le_Lp_mul_Lq_of_nonneg {ι : Type*} (s : Finset ι) {f g : ι → ℝ} {p q r : ℝ}
@@ -990,7 +983,7 @@ theorem Lr_rpow_le_Lp_mul_Lq_of_nonneg {ι : Type*} (s : Finset ι) {f g : ι �
   all_goals
     exact Eq.symm (abs_of_nonneg (by grind))
 
-/-- **Weighted Hölder inequality**. -/
+/-- *Weighted Hölder inequality*. -/
 lemma inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι → ℝ)
     (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ f i) :
     ∑ i ∈ s, w i * f i ≤ (∑ i ∈ s, w i) ^ (1 - p⁻¹) * (∑ i ∈ s, w i * f i ^ p) ^ p⁻¹ := by
@@ -1000,7 +993,7 @@ lemma inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) 
   norm_cast at *
   exact NNReal.inner_le_weight_mul_Lp _ hp _ _
 
-/-- **Lyapunov's inequality**, in its log-convexity form: the weighted moments
+/-- *Lyapunov's inequality*, in its log-convexity form: the weighted moments
 `t ↦ ∑ i ∈ s, w i * f i ^ t` are log-convex on `[0, ∞)`. Version for sums over finite sets, with
 nonnegative real-valued functions. See `NNReal.lyapunov_inequality` for the `ℝ≥0`-valued
 version. -/
@@ -1011,7 +1004,7 @@ theorem lyapunov_inequality_of_nonneg {w : ι → ℝ} {θ : ℝ} (hw : ∀ i �
   simpa +contextual [hw, hf, ← NNReal.coe_le_coe] using
     NNReal.lyapunov_inequality s (fun i ↦ (w i).toNNReal) (fun i ↦ (f i).toNNReal) hp hq hθ₀ hθ₁
 
-/-- **Weighted Hölder inequality** in terms of `Finset.expect`. -/
+/-- *Weighted Hölder inequality* in terms of `Finset.expect`. -/
 lemma compact_inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) {w f : ι → ℝ}
     (hw : ∀ i, 0 ≤ w i) (hf : ∀ i, 0 ≤ f i) :
     𝔼 i ∈ s, w i * f i ≤ (𝔼 i ∈ s, w i) ^ (1 - p⁻¹) * (𝔼 i ∈ s, w i * f i ^ p) ^ p⁻¹ := by
@@ -1023,7 +1016,7 @@ lemma compact_inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1
   · exact sum_nonneg fun i _ ↦ by have := hw i; have := hf i; positivity
   · exact sum_nonneg fun i _ ↦ by have := hw i; positivity
 
-/-- **Hölder inequality**: the sum of (the `r`-powers of) two functions is bounded by the product
+/-- *Hölder inequality*: the sum of (the `r`-powers of) two functions is bounded by the product
 of (the `r`-powers of) their `L^p` and `L^q` norms when `p`, `q` and `r` form a `Real.HolderTriple`.
 A version for `ℝ`-valued functions. -/
 theorem summable_and_Lr_rpow_le_Lp_mul_Lq_tsum_of_nonneg (hpqr : p.HolderTriple q r)
@@ -1038,7 +1031,7 @@ theorem summable_and_Lr_rpow_le_Lp_mul_Lq_tsum_of_nonneg (hpqr : p.HolderTriple 
   norm_cast at *
   exact NNReal.summable_and_Lr_rpow_le_Lp_mul_Lq_tsum hpqr hf_sum hg_sum
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. A version for `ℝ`-valued functions.
 For an alternative version, convenient if the infinite sums are already expressed as `p`-th powers,
 see `inner_le_Lp_mul_Lq_hasSum_of_nonneg`. -/
@@ -1083,7 +1076,7 @@ theorem inner_le_Lp_mul_Lq_tsum_of_nonneg (hpq : p.HolderConjugate q) (hf : ∀ 
     ∑' i, f i * g i ≤ (∑' i, f i ^ p) ^ (1 / p) * (∑' i, g i ^ q) ^ (1 / q) :=
   (summable_and_inner_le_Lp_mul_Lq_tsum_of_nonneg hpq hf hg hf_sum hg_sum).2
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. A version for `NNReal`-valued
 functions. For an alternative version, convenient if the infinite sums are not already expressed as
 `p`-th powers, see `inner_le_Lp_mul_Lq_tsum_of_nonneg`. -/
@@ -1099,7 +1092,7 @@ theorem inner_le_Lp_mul_Lq_hasSum_of_nonneg (hpq : p.HolderConjugate q) {A B : �
   beta_reduce at *
   norm_cast at hf_sum hg_sum
   obtain ⟨C, hC, H⟩ := NNReal.inner_le_Lp_mul_Lq_hasSum hpq hf_sum hg_sum
-  refine ⟨C, C.prop, hC, ?_⟩
+  refine ⟨C, C.val_nonneg, hC, ?_⟩
   norm_cast
 
 /-- For `1 ≤ p`, the `p`-th power of the sum of `f i` is bounded above by a constant times the
@@ -1108,9 +1101,9 @@ functions. -/
 theorem rpow_sum_le_const_mul_sum_rpow_of_nonneg (hp : 1 ≤ p) (hf : ∀ i ∈ s, 0 ≤ f i) :
     (∑ i ∈ s, f i) ^ p ≤ (#s : ℝ) ^ (p - 1) * ∑ i ∈ s, f i ^ p := by
   convert rpow_sum_le_const_mul_sum_rpow s f hp using 2 <;> apply sum_congr rfl <;> intro i hi <;>
-    simp only [abs_of_nonneg, hf i hi]
+    simp [abs_of_nonneg, hf i hi]
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the sum of two vectors is less than or equal
+/-- *Minkowski inequality*: the `L_p` seminorm of the sum of two vectors is less than or equal
 to the sum of the `L_p`-seminorms of the summands. A version for `ℝ`-valued nonnegative
 functions. -/
 theorem Lp_add_le_of_nonneg (hp : 1 ≤ p) (hf : ∀ i ∈ s, 0 ≤ f i) (hg : ∀ i ∈ s, 0 ≤ g i) :
@@ -1118,9 +1111,9 @@ theorem Lp_add_le_of_nonneg (hp : 1 ≤ p) (hf : ∀ i ∈ s, 0 ≤ f i) (hg : �
       (∑ i ∈ s, f i ^ p) ^ (1 / p) + (∑ i ∈ s, g i ^ p) ^ (1 / p) := by
   convert Lp_add_le s f g hp using 2 <;> [skip; congr 1; congr 1] <;> apply sum_congr rfl <;>
       intro i hi <;>
-    simp only [abs_of_nonneg, hf i hi, hg i hi, add_nonneg]
+    simp [abs_of_nonneg, hf i hi, hg i hi, add_nonneg]
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the infinite sum of two vectors is less than or
+/-- *Minkowski inequality*: the `L_p` seminorm of the infinite sum of two vectors is less than or
 equal to the infinite sum of the `L_p`-seminorms of the summands, if these infinite sums both
 exist. A version for `ℝ`-valued functions. For an alternative version, convenient if the infinite
 sums are already expressed as `p`-th powers, see `Lp_add_le_hasSum_of_nonneg`. -/
@@ -1146,7 +1139,7 @@ theorem Lp_add_le_tsum_of_nonneg' (hp : 1 ≤ p) (hf : ∀ i, 0 ≤ f i) (hg : �
     (∑' i, (f i + g i) ^ p) ^ (1 / p) ≤ (∑' i, f i ^ p) ^ (1 / p) + (∑' i, g i ^ p) ^ (1 / p) :=
   (Lp_add_le_tsum_of_nonneg hp hf hg hf_sum hg_sum).2
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the infinite sum of two vectors is less than or
+/-- *Minkowski inequality*: the `L_p` seminorm of the infinite sum of two vectors is less than or
 equal to the infinite sum of the `L_p`-seminorms of the summands, if these infinite sums both
 exist. A version for `ℝ`-valued functions. For an alternative version, convenient if the infinite
 sums are not already expressed as `p`-th powers, see `Lp_add_le_tsum_of_nonneg`. -/
@@ -1174,7 +1167,7 @@ namespace ENNReal
 
 variable (f g : ι → ℝ≥0∞) {p q : ℝ}
 
-/-- **Hölder inequality**: the scalar product of two functions is bounded by the product of their
+/-- *Hölder inequality*: the scalar product of two functions is bounded by the product of their
 `L^p` and `L^q` norms when `p` and `q` are conjugate exponents. Version for sums over finite sets,
 with `ℝ≥0∞`-valued functions. -/
 theorem inner_le_Lp_mul_Lq (hpq : p.HolderConjugate q) :
@@ -1200,7 +1193,7 @@ theorem inner_le_Lp_mul_Lq (hpq : p.HolderConjugate q) :
     refine Finset.sum_congr rfl fun i hi ↦ ?_
     simp [H'.1 i hi, H'.2 i hi, -WithZero.coe_mul]
 
-/-- **Weighted Hölder inequality**. -/
+/-- *Weighted Hölder inequality*. -/
 lemma inner_le_weight_mul_Lp_of_nonneg (s : Finset ι) {p : ℝ} (hp : 1 ≤ p) (w f : ι → ℝ≥0∞) :
     ∑ i ∈ s, w i * f i ≤ (∑ i ∈ s, w i) ^ (1 - p⁻¹) * (∑ i ∈ s, w i * f i ^ p) ^ p⁻¹ := by
   obtain rfl | hp := hp.eq_or_lt
@@ -1248,7 +1241,7 @@ theorem rpow_sum_le_const_mul_sum_rpow (hp : 1 ≤ p) :
     one_mul, one_rpow, rpow_one, Pi.one_apply, sum_const, Nat.smul_one_eq_cast] using
     ENNReal.rpow_le_rpow (inner_le_Lp_mul_Lq s 1 f hpq.symm) hpq.nonneg
 
-/-- **Minkowski inequality**: the `L_p` seminorm of the sum of two vectors is less than or equal
+/-- *Minkowski inequality*: the `L_p` seminorm of the sum of two vectors is less than or equal
 to the sum of the `L_p`-seminorms of the summands. A version for `ℝ≥0∞`-valued nonnegative
 functions. -/
 theorem Lp_add_le (hp : 1 ≤ p) :

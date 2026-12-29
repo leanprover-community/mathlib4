@@ -8,9 +8,6 @@ module
 public import Mathlib.Analysis.Normed.Group.Pointwise
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Properties of pointwise scalar multiplication of sets in normed spaces.
 
@@ -156,9 +153,8 @@ theorem exists_dist_le_le (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h : dist x z ≤ ε
   obtain rfl | hε' := hε.eq_or_lt
   · exact ⟨z, by rwa [zero_add] at h, (dist_self _).le⟩
   have hεδ := add_pos_of_pos_of_nonneg hε' hδ
-  refine (exists_dist_eq x z (div_nonneg hε <| add_nonneg hε hδ)
-    (div_nonneg hδ <| add_nonneg hε hδ) <| by
-      rw [← add_div, div_self hεδ.ne']).imp
+  refine (exists_dist_eq x z (a := ε / (ε + δ)) (b := δ / (ε + δ)) (by positivity) (by positivity)
+      (by rw [← add_div, div_self hεδ.ne'])).imp
     fun y hy => ?_
   rw [hy.1, hy.2, div_mul_comm, div_mul_comm ε]
   rw [← div_le_one hεδ] at h
@@ -167,9 +163,8 @@ theorem exists_dist_le_le (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (h : dist x z ≤ ε
 -- This is also true for `ℚ`-normed spaces
 theorem exists_dist_le_lt (hδ : 0 ≤ δ) (hε : 0 < ε) (h : dist x z < ε + δ) :
     ∃ y, dist x y ≤ δ ∧ dist y z < ε := by
-  refine (exists_dist_eq x z (div_nonneg hε.le <| add_nonneg hε.le hδ)
-    (div_nonneg hδ <| add_nonneg hε.le hδ) <| by
-      rw [← add_div, div_self (add_pos_of_pos_of_nonneg hε hδ).ne']).imp
+  refine (exists_dist_eq x z (a := ε / (ε + δ)) (b := δ / (ε + δ)) (by positivity) (by positivity)
+      (by rw [← add_div, div_self (add_pos_of_pos_of_nonneg hε hδ).ne'])).imp
     fun y hy => ?_
   rw [hy.1, hy.2, div_mul_comm, div_mul_comm ε]
   rw [← div_lt_one (add_pos_of_pos_of_nonneg hε hδ)] at h
@@ -185,9 +180,8 @@ theorem exists_dist_lt_le (hδ : 0 < δ) (hε : 0 ≤ ε) (h : dist x z < ε + �
 -- This is also true for `ℚ`-normed spaces
 theorem exists_dist_lt_lt (hδ : 0 < δ) (hε : 0 < ε) (h : dist x z < ε + δ) :
     ∃ y, dist x y < δ ∧ dist y z < ε := by
-  refine (exists_dist_eq x z (div_nonneg hε.le <| add_nonneg hε.le hδ.le)
-    (div_nonneg hδ.le <| add_nonneg hε.le hδ.le) <| by
-      rw [← add_div, div_self (add_pos hε hδ).ne']).imp
+  refine (exists_dist_eq x z (a := ε / (ε + δ)) (b := δ / (ε + δ)) (by positivity) (by positivity)
+      (by rw [← add_div, div_self (add_pos hε hδ).ne'])).imp
     fun y hy => ?_
   rw [hy.1, hy.2, div_mul_comm, div_mul_comm ε]
   rw [← div_lt_one (add_pos hε hδ)] at h
@@ -309,13 +303,13 @@ theorem thickening_closedBall (hε : 0 < ε) (hδ : 0 ≤ δ) (x : E) :
 theorem cthickening_ball (hε : 0 ≤ ε) (hδ : 0 < δ) (x : E) :
     cthickening ε (ball x δ) = closedBall x (ε + δ) := by
   rw [← thickening_singleton, cthickening_thickening hε hδ,
-      cthickening_singleton _ (add_nonneg hε hδ.le)]
+    cthickening_singleton _ (by positivity)]
 
 @[simp]
 theorem cthickening_closedBall (hε : 0 ≤ ε) (hδ : 0 ≤ δ) (x : E) :
     cthickening ε (closedBall x δ) = closedBall x (ε + δ) := by
   rw [← cthickening_singleton _ hδ, cthickening_cthickening hε hδ,
-      cthickening_singleton _ (add_nonneg hε hδ)]
+    cthickening_singleton _ (by positivity)]
 
 theorem ball_add_ball (hε : 0 < ε) (hδ : 0 < δ) (a b : E) :
     ball a ε + ball b δ = ball (a + b) (ε + δ) := by

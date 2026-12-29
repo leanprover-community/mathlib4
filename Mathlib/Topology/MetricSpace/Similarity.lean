@@ -142,7 +142,8 @@ lemma comp_right_iff [FunLike F P₂ P₃] [DilationClass F P₂ P₃] (f : F) :
 
 end Dilation
 
-/-! Similarity is preserved under isometries.
+/-!
+Similarity is preserved under isometries.
 
 While these are trivial consequences of the dilation results, they avoid ending up with a
 `toDilation` in the expression, and so are easier to apply to plain functions.

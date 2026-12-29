@@ -32,8 +32,8 @@ This will be useful to define embedded submanifolds.
   `IsSmoothEmbeddingAt`. (Besides, it would be equivalent to being an immersion at `x`.)
 * Note that being a smooth embedding is a stronger condition than being a smooth map
   which is a topological embedding. Even being a homeomorphism and a smooth map is not sufficient.
-  See e.g. https://math.stackexchange.com/a/2583667 and
-  https://math.stackexchange.com/a/3769328 for counterexamples.
+  See e.g. {url}`https://math.stackexchange.com/a/2583667` and
+  {url}`https://math.stackexchange.com/a/3769328` for counterexamples.
 
 ## TODO
 

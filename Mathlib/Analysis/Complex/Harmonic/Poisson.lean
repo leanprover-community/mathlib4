@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl
 /-!
 # Poisson Integral Formula
 
-This file establishes several versions of the **Poisson Integral Formula** for harmonic functions on
+This file establishes several versions of the *Poisson Integral Formula* for harmonic functions on
 arbitrary disks in the complex plane, formulated with the real part of the Herglotz–Riesz kernel of
 integration and with the Poisson kernel, respectively.
 
@@ -36,7 +36,7 @@ private lemma continuousOn_herglotz_riesz :
   fun_prop
 
 /--
-**Poisson integral formula** for harmonic functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for harmonic functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration.
 -/
 theorem HarmonicOnNhd.circleAverage_re_herglotzRieszKernel_smul
@@ -68,7 +68,7 @@ theorem HarmonicOnNhd.circleAverage_re_herglotzRieszKernel_smul
     grind [mem_sphere, mem_ball, (pos_of_mem_ball hw)]
 
 /--
-**Poisson integral formula** for harmonic functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for harmonic functions on arbitrary disks in the complex plane,
 formulated with the real part of the Herglotz–Riesz kernel of integration.
 -/
 theorem HarmonicContOnCl.circleAverage_re_herglotzRieszKernel_smul
@@ -86,7 +86,7 @@ theorem HarmonicContOnCl.circleAverage_re_herglotzRieszKernel_smul
     rw [hf.harmonicOnNhd.circleAverage_re_herglotzRieszKernel_smul (by grind [mem_ball_iff_norm])]
 
 /--
-**Poisson integral formula** for harmonic functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for harmonic functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration.
 -/
 theorem HarmonicOnNhd.circleAverage_poissonKernel_smul
@@ -97,7 +97,7 @@ theorem HarmonicOnNhd.circleAverage_poissonKernel_smul
     (fun _ _ ↦ by simp_rw [← poissonKernel_eq_re_herglotzRieszKernel])
 
 /--
-**Poisson integral formula** for harmonic functions on arbitrary disks in the complex plane,
+*Poisson integral formula* for harmonic functions on arbitrary disks in the complex plane,
 formulated with the Poisson kernel of integration.
 -/
 theorem HarmonicContOnCl.circleAverage_poissonKernel_smul

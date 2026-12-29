@@ -22,7 +22,6 @@ there.
 
 public section
 
-
 namespace MultilinearMap
 
 variable {ι R M₂ : Type*} {M₁ : ι → Type*}
@@ -35,7 +34,6 @@ private theorem free_and_finite_fin (n : ℕ) (N : Fin n → Type*) [∀ i, AddC
     Module.Free R ((Π i, N i) →ₘₗ[R] M₂) ∧ Module.Finite R ((Π i, N i) →ₘₗ[R] M₂) := by
   induction n with
   | zero =>
-    have : IsEmpty (Fin Nat.zero) := inferInstanceAs (IsEmpty (Fin 0))
     exact
       ⟨Module.Free.of_equiv (constLinearEquivOfIsEmpty R _ N M₂),
         Module.Finite.equiv (constLinearEquivOfIsEmpty R _ N M₂)⟩

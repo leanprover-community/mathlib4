@@ -10,13 +10,10 @@ public import Mathlib.Topology.Algebra.Order.Polynomial
 
 import Mathlib.Algebra.Polynomial.Roots
 
-set_option doc.verso true
-set_option doc.verso.suggestions false
-
 /-!
 # Asymptotics of polynomial and rational functions
 
-This file proves basic facts about the asymptotics of of polynomial and rational functions.
+This file proves basic facts about the asymptotics of polynomial and rational functions.
 The main result is `Polynomial.isEquivalent_atTop_lead`, which states that for
 any polynomial `P` of degree `n` with leading coefficient `a`, the corresponding
 polynomial function is equivalent to `a * x^n` as `x` goes to +∞.
@@ -92,7 +89,7 @@ theorem isLittleO_atBot_of_degree_lt (h : P.degree < Q.degree) : P.eval =o[atBot
 
 theorem isBigO_atTop_of_degree_le (h : P.degree ≤ Q.degree) : P.eval =O[atTop] Q.eval := by
   by_cases hp : P = 0
-  · simpa [hp] using isBigO_zero Q.eval atTop
+  · simp [hp]
   · have hq : Q ≠ 0 := ne_zero_of_degree_ge_degree h hp
     have hPQ : ∀ᶠ x in atTop, Q.eval x = 0 → P.eval x = 0 :=
       mem_of_superset (eventually_atTop_not_isRoot hq) fun x h h' ↦ absurd h' h

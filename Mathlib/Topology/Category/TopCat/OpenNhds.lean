@@ -28,7 +28,6 @@ Besides `OpenNhds`, the main constructions here are:
 
 @[expose] public section
 
-
 open CategoryTheory TopologicalSpace Opposite Topology
 
 universe u
@@ -94,7 +93,7 @@ def infLERight {x : X} (U V : OpenNhds x) : U ⊓ V ⟶ V :=
 /-- The inclusion functor from open neighbourhoods of `x`
 to open sets in the ambient topological space. -/
 def inclusion (x : X) : OpenNhds x ⥤ Opens X :=
-  (Subtype.mono_coe _).functor
+  (Subtype.val_monotone _).functor
 
 @[simp]
 theorem inclusion_obj (x : X) (U) (p) : (inclusion x).obj ⟨U, p⟩ = U :=
@@ -139,6 +138,14 @@ theorem inclusionMapIso_hom (x : X) : (inclusionMapIso f x).hom = 𝟙 _ :=
 @[simp]
 theorem inclusionMapIso_inv (x : X) : (inclusionMapIso f x).inv = 𝟙 _ :=
   rfl
+
+instance [IndiscreteTopology X] (x : X) : Unique (OpenNhds x) where
+  default := ⊤
+  uniq
+    | ⟨U, hU⟩ => by
+      obtain (rfl | rfl) := TopologicalSpace.Opens.eq_bot_or_top U <;>
+      simp at hU ⊢
+      rfl
 
 end OpenNhds
 

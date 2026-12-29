@@ -4,6 +4,28 @@ import Mathlib.Tactic.Cases
 import Mathlib.Data.Nat.Notation
 
 set_option autoImplicit true
+
+/--
+warning: syntax 'Mathlib.Tactic.cases'' has been deprecated: use `obtain`, `rcases` or `cases` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+-/
+#guard_msgs in
+example (h : True) : True := by
+  cases' h
+  trivial
+
+/--
+warning: syntax 'Mathlib.Tactic.induction'' has been deprecated: use `induction` instead
+
+Note: This linter can be disabled with `set_option linter.deprecated.syntax false`
+-/
+#guard_msgs in
+example (n : Nat) : True := by
+  induction' n <;> trivial
+
+set_option linter.deprecated.syntax false
+
 example (x : α × β × γ) : True := by
   cases' x with a b; cases' b with b c
   guard_hyp a : α
