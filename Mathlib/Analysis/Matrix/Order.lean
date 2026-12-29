@@ -364,10 +364,10 @@ lemma transpose_abs (A : Matrix n n 𝕜) : (CFC.abs A)ᵀ = CFC.abs (A.map star
   simp [CFC.abs, transpose_sqrt, -RCLike.star_def, ← conjTranspose_transpose,
     star_eq_conjTranspose, transpose_conjTranspose]
 
-lemma map_star_sqrt (A : Matrix n n 𝕜) : (CFC.sqrt A).map star = CFC.sqrt Aᵀ := by
+lemma map_sqrt_star (A : Matrix n n 𝕜) : (CFC.sqrt A).map star = CFC.sqrt Aᵀ := by
   rw [← transpose_conjTranspose, transpose_sqrt, (CFC.sqrt_nonneg _).isSelfAdjoint.isHermitian.eq]
 
-lemma map_star_abs (A : Matrix n n 𝕜) : (CFC.abs A).map star = CFC.abs (A.map star) := by
+lemma map_abs_star (A : Matrix n n 𝕜) : (CFC.abs A).map star = CFC.abs (A.map star) := by
   rw [← transpose_conjTranspose, transpose_abs, (CFC.sqrt_nonneg _).isSelfAdjoint.isHermitian.eq]
 
 end sqrt_abs_lemmas
