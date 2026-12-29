@@ -549,259 +549,6 @@ lemma VectorBundle.completeSpace [CompleteSpace F]
   let e := VectorBundle.continuousLinearEquivAt R F E b
   rwa [completeSpace_congr (e := e.toEquiv) e.isUniformEmbedding]
 
-/-! ### Constructing vector bundles -/
-
-variable (B F)
-
-/-- Analogous construction of `FiberBundleCore` for vector bundles. This
-construction gives a way to construct vector bundles from a structure registering how
-trivialization changes act on fibers. -/
-structure VectorBundleCore (ι : Type*) where
-  baseSet : ι → Set B
-  isOpen_baseSet : ∀ i, IsOpen (baseSet i)
-  indexAt : B → ι
-  mem_baseSet_at : ∀ x, x ∈ baseSet (indexAt x)
-  coordChange : ι → ι → B → F →L[R] F
-  coordChange_self : ∀ i, ∀ x ∈ baseSet i, ∀ v, coordChange i i x v = v
-  continuousOn_coordChange : ∀ i j, ContinuousOn (coordChange i j) (baseSet i ∩ baseSet j)
-  coordChange_comp : ∀ i j k, ∀ x ∈ baseSet i ∩ baseSet j ∩ baseSet k, ∀ v,
-    (coordChange j k x) (coordChange i j x v) = coordChange i k x v
-
-/-- The trivial vector bundle core, in which all the changes of coordinates are the
-identity. -/
-def trivialVectorBundleCore (ι : Type*) [Inhabited ι] : VectorBundleCore R B F ι where
-  baseSet _ := univ
-  isOpen_baseSet _ := isOpen_univ
-  indexAt := default
-  mem_baseSet_at x := mem_univ x
-  coordChange _ _ _ := ContinuousLinearMap.id R F
-  coordChange_self _ _ _ _ := rfl
-  coordChange_comp _ _ _ _ _ _ := rfl
-  continuousOn_coordChange _ _ := continuousOn_const
-
-instance (ι : Type*) [Inhabited ι] : Inhabited (VectorBundleCore R B F ι) :=
-  ⟨trivialVectorBundleCore R B F ι⟩
-
-namespace VectorBundleCore
-
-variable {R B F} {ι : Type*}
-variable (Z : VectorBundleCore R B F ι)
-
-/-- Natural identification to a `FiberBundleCore`. -/
-@[simps (attr := mfld_simps) -fullyApplied]
-def toFiberBundleCore : FiberBundleCore ι B F :=
-  { Z with
-    coordChange := fun i j b => Z.coordChange i j b
-    continuousOn_coordChange := fun i j =>
-      isBoundedBilinearMap_apply.continuous.comp_continuousOn
-        ((Z.continuousOn_coordChange i j).prodMap continuousOn_id) }
-
--- TODO: restore coercion?
--- instance toFiberBundleCoreCoe : Coe (VectorBundleCore R B F ι) (FiberBundleCore ι B F) :=
---   ⟨toFiberBundleCore⟩
-
-theorem coordChange_linear_comp (i j k : ι) :
-    ∀ x ∈ Z.baseSet i ∩ Z.baseSet j ∩ Z.baseSet k,
-      (Z.coordChange j k x).comp (Z.coordChange i j x) = Z.coordChange i k x :=
-  fun x hx => by
-  ext v
-  exact Z.coordChange_comp i j k x hx v
-
-/-- The index set of a vector bundle core, as a convenience function for dot notation -/
-@[nolint unusedArguments]
-def Index := ι
-
-/-- The base space of a vector bundle core, as a convenience function for dot notation -/
-@[nolint unusedArguments, reducible]
-def Base := B
-
-/-- The fiber of a vector bundle core, as a convenience function for dot notation and
-typeclass inference -/
-@[nolint unusedArguments]
-def Fiber : B → Type _ :=
-  Z.toFiberBundleCore.Fiber
-
-instance topologicalSpaceFiber (x : B) : TopologicalSpace (Z.Fiber x) :=
-  letI : TopologicalSpace (Z.toFiberBundleCore.Fiber x) :=
-    Z.toFiberBundleCore.topologicalSpaceFiber x
-  inferInstanceAs <| TopologicalSpace (Z.toFiberBundleCore.Fiber x)
-
-instance addCommGroupFiber (x : B) : AddCommGroup (Z.Fiber x) :=
-  inferInstanceAs <| AddCommGroup F
-
-instance moduleFiber (x : B) : Module R (Z.Fiber x) :=
-  inferInstanceAs <| Module R F
-
-/-- The projection from the total space of a fiber bundle core, on its base. -/
-@[reducible, simp, mfld_simps]
-protected def proj : TotalSpace F Z.Fiber → B :=
-  TotalSpace.proj
-
-/-- The total space of the vector bundle, as a convenience function for dot notation.
-It is by definition equal to `Bundle.TotalSpace F Z.Fiber`. -/
-@[nolint unusedArguments, reducible]
-protected def TotalSpace :=
-  Bundle.TotalSpace F Z.Fiber
-
-/-- Local homeomorphism version of the trivialization change. -/
-def trivChange (i j : ι) : OpenPartialHomeomorph (B × F) (B × F) :=
-  Z.toFiberBundleCore.trivChange i j
-
-@[simp, mfld_simps]
-theorem mem_trivChange_source (i j : ι) (p : B × F) :
-    p ∈ (Z.trivChange i j).source ↔ p.1 ∈ Z.baseSet i ∩ Z.baseSet j :=
-  Z.toFiberBundleCore.mem_trivChange_source i j p
-
-/-- Topological structure on the total space of a vector bundle created from core, designed so
-that all the local trivialization are continuous. -/
-instance toTopologicalSpace : TopologicalSpace Z.TotalSpace :=
-  fast_instance% Z.toFiberBundleCore.toTopologicalSpace
-
-variable (b : B) (a : F)
-
-@[simp, mfld_simps]
-theorem coe_coordChange (i j : ι) : Z.toFiberBundleCore.coordChange i j b = Z.coordChange i j b :=
-  rfl
-
-/-- One of the standard local trivializations of a vector bundle constructed from core, taken by
-considering this in particular as a fiber bundle constructed from core. -/
-def localTriv (i : ι) : Trivialization F (π F Z.Fiber) :=
-  Z.toFiberBundleCore.localTriv i
-
-@[simp, mfld_simps]
-theorem localTriv_apply {i : ι} (p : Z.TotalSpace) :
-    (Z.localTriv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
-  rfl
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The standard local trivializations of a vector bundle constructed from core are linear. -/
-instance localTriv.isLinear (i : ι) : (Z.localTriv i).IsLinear R where
-  linear x _ :=
-    { map_add := fun _ _ => by simp [mfld_simps]
-      map_smul := fun _ _ => by simp [mfld_simps] }
-
-variable (i j : ι)
-
-@[simp, mfld_simps]
-theorem mem_localTriv_source (p : Z.TotalSpace) :
-    p ∈ (Z.localTriv i).source ↔ p.proj ∈ Z.baseSet i :=
-  Iff.rfl
-
-@[simp, mfld_simps]
-theorem baseSet_at : Z.baseSet i = (Z.localTriv i).baseSet :=
-  rfl
-
-@[simp, mfld_simps]
-theorem mem_localTriv_target (p : B × F) :
-    p ∈ (Z.localTriv i).target ↔ p.1 ∈ (Z.localTriv i).baseSet :=
-  Z.toFiberBundleCore.mem_localTriv_target i p
-
-@[simp, mfld_simps]
-theorem localTriv_symm_fst (p : B × F) :
-    (Z.localTriv i).toOpenPartialHomeomorph.symm p =
-      ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩ :=
-  rfl
-
-@[simp, mfld_simps]
-theorem localTriv_symm_apply {b : B} (hb : b ∈ (Z.localTriv i).baseSet) (v : F) :
-    (Z.localTriv i).symm b v = Z.coordChange i (Z.indexAt b) b v := by
-  apply (Z.localTriv i).symm_apply hb v
-
-@[simp, mfld_simps]
-theorem localTriv_coordChange_eq {b : B}
-    (hb : b ∈ (Z.localTriv i).baseSet ∧ b ∈ (Z.localTriv j).baseSet) (v : F) :
-    (Z.localTriv i).coordChangeL R (Z.localTriv j) b v = Z.coordChange i j b v := by
-  rw [Trivialization.coordChangeL_apply', localTriv_symm_fst, localTriv_apply, coordChange_comp]
-  exacts [⟨⟨hb.1, Z.mem_baseSet_at b⟩, hb.2⟩, hb]
-
-/-- Preferred local trivialization of a vector bundle constructed from core, at a given point, as
-a bundle trivialization -/
-def localTrivAt (b : B) : Trivialization F (π F Z.Fiber) :=
-  Z.localTriv (Z.indexAt b)
-
-@[simp, mfld_simps]
-theorem localTrivAt_def : Z.localTriv (Z.indexAt b) = Z.localTrivAt b :=
-  rfl
-
-@[simp, mfld_simps]
-theorem mem_source_at : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
-  rw [localTrivAt, mem_localTriv_source]
-  exact Z.mem_baseSet_at b
-
-@[simp, mfld_simps]
-theorem localTrivAt_apply (p : Z.TotalSpace) : Z.localTrivAt p.proj p = ⟨p.proj, p.snd⟩ :=
-  Z.toFiberBundleCore.localTrivAt_apply p
-
-@[simp, mfld_simps]
-theorem localTrivAt_apply_mk (b : B) (a : F) : Z.localTrivAt b ⟨b, a⟩ = ⟨b, a⟩ :=
-  Z.localTrivAt_apply _
-
-@[simp, mfld_simps]
-theorem mem_localTrivAt_baseSet : b ∈ (Z.localTrivAt b).baseSet :=
-  Z.toFiberBundleCore.mem_localTrivAt_baseSet b
-
-instance fiberBundle : FiberBundle F Z.Fiber :=
-  fast_instance% Z.toFiberBundleCore.fiberBundle
-
-protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
-
-instance vectorBundle : VectorBundle R F Z.Fiber where
-  trivialization_linear' := by
-    rintro _ ⟨i, rfl⟩
-    apply localTriv.isLinear
-  continuousOn_coordChange' := by
-    rintro _ _ ⟨i, rfl⟩ ⟨i', rfl⟩
-    refine (Z.continuousOn_coordChange i i').congr fun b hb => ?_
-    ext v
-    exact Z.localTriv_coordChange_eq i i' hb v
-
-/-- The projection on the base of a vector bundle created from core is continuous -/
-@[continuity]
-theorem continuous_proj : Continuous Z.proj :=
-  Z.toFiberBundleCore.continuous_proj
-
-/-- The projection on the base of a vector bundle created from core is an open map -/
-theorem isOpenMap_proj : IsOpenMap Z.proj :=
-  Z.toFiberBundleCore.isOpenMap_proj
-
-variable {i j}
-
-@[simp, mfld_simps]
-theorem localTriv_continuousLinearMapAt {b : B} (hb : b ∈ (Z.localTriv i).baseSet) :
-    (Z.localTriv i).continuousLinearMapAt R b = Z.coordChange (Z.indexAt b) i b := by
-  ext1 v
-  simp_all
-  rfl
-
-@[simp, mfld_simps]
-theorem trivializationAt_continuousLinearMapAt {b₀ b : B}
-    (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet) :
-    (trivializationAt F Z.Fiber b₀).continuousLinearMapAt R b =
-      Z.coordChange (Z.indexAt b) (Z.indexAt b₀) b :=
-  Z.localTriv_continuousLinearMapAt hb
-
-@[simp, mfld_simps]
-theorem localTriv_symmL {b : B} (hb : b ∈ (Z.localTriv i).baseSet) :
-    (Z.localTriv i).symmL R b = Z.coordChange i (Z.indexAt b) b := by
-  ext1 v
-  rw [(Z.localTriv i).symmL_apply hb, (Z.localTriv i).symm_apply]
-  exacts [rfl, hb]
-
-@[simp, mfld_simps]
-theorem trivializationAt_symmL {b₀ b : B} (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet) :
-    (trivializationAt F Z.Fiber b₀).symmL R b = Z.coordChange (Z.indexAt b₀) (Z.indexAt b) b :=
-  Z.localTriv_symmL hb
-
-@[simp, mfld_simps]
-theorem trivializationAt_coordChange_eq {b₀ b₁ b : B}
-    (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet ∩ (trivializationAt F Z.Fiber b₁).baseSet)
-    (v : F) :
-    (trivializationAt F Z.Fiber b₀).coordChangeL R (trivializationAt F Z.Fiber b₁) b v =
-      Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁) b v :=
-  Z.localTriv_coordChange_eq _ _ hb v
-
-end VectorBundleCore
-
 end
 
 /-! ### Vector prebundle -/
@@ -948,6 +695,323 @@ theorem toVectorBundle : @VectorBundle R _ F E _ _ _ _ _ _ a.totalSpaceTopology 
       exacts [rfl, hb] }
 
 end VectorPrebundle
+
+section
+
+/-! ### Constructing vector bundles -/
+
+variable (B)
+
+/-- Analogous construction of `FiberBundleCore` for vector bundles. This
+construction gives a way to construct vector bundles from a structure registering how
+trivialization changes act on fibers. -/
+structure VectorBundleCore (ι : Type*) where
+  baseSet : ι → Set B
+  isOpen_baseSet : ∀ i, IsOpen (baseSet i)
+  indexAt : B → ι
+  mem_baseSet_at : ∀ x, x ∈ baseSet (indexAt x)
+  coordChange : ι → ι → B → F →L[R] F
+  coordChange_self : ∀ i, ∀ x ∈ baseSet i, ∀ v, coordChange i i x v = v
+  continuousOn_coordChange : ∀ i j, ContinuousOn (coordChange i j) (baseSet i ∩ baseSet j)
+  coordChange_comp : ∀ i j k, ∀ x ∈ baseSet i ∩ baseSet j ∩ baseSet k, ∀ v,
+    (coordChange j k x) (coordChange i j x v) = coordChange i k x v
+
+/-- The trivial vector bundle core, in which all the changes of coordinates are the
+identity. -/
+def trivialVectorBundleCore (ι : Type*) [Inhabited ι] : VectorBundleCore R B F ι where
+  baseSet _ := univ
+  isOpen_baseSet _ := isOpen_univ
+  indexAt := default
+  mem_baseSet_at x := mem_univ x
+  coordChange _ _ _ := ContinuousLinearMap.id R F
+  coordChange_self _ _ _ _ := rfl
+  coordChange_comp _ _ _ _ _ _ := rfl
+  continuousOn_coordChange _ _ := continuousOn_const
+
+instance (ι : Type*) [Inhabited ι] : Inhabited (VectorBundleCore R B F ι) :=
+  ⟨trivialVectorBundleCore R B F ι⟩
+
+namespace VectorBundleCore
+
+variable {R B F} {ι : Type*}
+variable (Z : VectorBundleCore R B F ι)
+
+/-- Natural identification to a `FiberBundleCore`. -/
+@[simps (attr := mfld_simps) -fullyApplied]
+def toFiberBundleCore : FiberBundleCore ι B F :=
+  { Z with
+    coordChange := fun i j b => Z.coordChange i j b
+    continuousOn_coordChange := fun i j =>
+      isBoundedBilinearMap_apply.continuous.comp_continuousOn
+        ((Z.continuousOn_coordChange i j).prodMap continuousOn_id) }
+
+-- TODO: restore coercion?
+-- instance toFiberBundleCoreCoe : Coe (VectorBundleCore R B F ι) (FiberBundleCore ι B F) :=
+--   ⟨toFiberBundleCore⟩
+
+theorem coordChange_linear_comp (i j k : ι) :
+    ∀ x ∈ Z.baseSet i ∩ Z.baseSet j ∩ Z.baseSet k,
+      (Z.coordChange j k x).comp (Z.coordChange i j x) = Z.coordChange i k x :=
+  fun x hx => by
+  ext v
+  exact Z.coordChange_comp i j k x hx v
+
+/-- The index set of a vector bundle core, as a convenience function for dot notation -/
+@[nolint unusedArguments]
+def Index := ι
+
+/-- The base space of a vector bundle core, as a convenience function for dot notation -/
+@[nolint unusedArguments, reducible]
+def Base := B
+
+/-- The fiber of a vector bundle core, as a convenience function for dot notation and
+typeclass inference -/
+@[nolint unusedArguments]
+def Fiber : B → Type _ :=
+  Z.toFiberBundleCore.Fiber
+
+instance topologicalSpaceFiber (x : B) : TopologicalSpace (Z.Fiber x) :=
+  letI : TopologicalSpace (Z.toFiberBundleCore.Fiber x) :=
+    Z.toFiberBundleCore.topologicalSpaceFiber x
+  inferInstanceAs <| TopologicalSpace (Z.toFiberBundleCore.Fiber x)
+
+instance addCommGroupFiber (x : B) : AddCommGroup (Z.Fiber x) :=
+  inferInstanceAs <| AddCommGroup F
+
+instance moduleFiber (x : B) : Module R (Z.Fiber x) :=
+  inferInstanceAs <| Module R F
+
+/-- The local trivializations of a vector bundle core, as pretrivializations. -/
+def localPretriv (i : ι) : Pretrivialization F (π F Z.Fiber) :=
+  Z.toFiberBundleCore.localPretriv i
+
+@[simp, mfld_simps]
+theorem localPretriv_baseSet (i : ι) : (Z.localPretriv i).baseSet = Z.baseSet i := rfl
+
+theorem localPretriv_apply (i : ι) (p : TotalSpace F Z.Fiber) :
+    Z.localPretriv i p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
+  rfl
+
+theorem localPretriv_symm_apply (i : ι) {b : B} (hb : b ∈ Z.baseSet i) (v : F) :
+    (Z.localPretriv i).symm b v = Z.coordChange i (Z.indexAt b) b v := by
+  rw [Pretrivialization.symm_apply _ hb]
+  rfl
+
+/-- The coordinate change between `Z.localPretriv i` and `Z.localPretriv j` is
+`Z.coordChange i j`. -/
+theorem localPretriv_coordChange (i j : ι) {b : B} (hb : b ∈ Z.baseSet i ∩ Z.baseSet j)
+    (v : F) : (Z.localPretriv j ⟨b, (Z.localPretriv i).symm b v⟩).2 = Z.coordChange i j b v := by
+  rw [Z.localPretriv_symm_apply i hb.1, localPretriv_apply, Z.coordChange_comp]
+  exact ⟨⟨hb.1, Z.mem_baseSet_at b⟩, hb.2⟩
+
+instance localPretriv.isLinear (i : ι) : (Z.localPretriv i).IsLinear R where
+  linear b _ := (Z.coordChange (Z.indexAt b) i b : F →ₗ[R] F).isLinear
+
+/-- The vector prebundle defined by a vector bundle core. Its pretrivializations are
+`Z.localPretriv i`, `i : ι`. -/
+def toVectorPrebundle : VectorPrebundle R F Z.Fiber where
+  pretrivializationAtlas := range Z.localPretriv
+  pretrivialization_linear' := by
+    rintro - ⟨i, rfl⟩
+    infer_instance
+  pretrivializationAt b := Z.localPretriv (Z.indexAt b)
+  mem_base_pretrivializationAt := Z.mem_baseSet_at
+  pretrivialization_mem_atlas _ := mem_range_self _
+  exists_coordChange := by
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
+    exact ⟨Z.coordChange i j, Z.continuousOn_coordChange i j,
+      fun b hb v ↦ (Z.localPretriv_coordChange i j hb v).symm⟩
+  totalSpaceMk_isInducing := Z.toFiberBundleCore.toFiberPrebundle.totalSpaceMk_isInducing
+
+@[simp]
+theorem toVectorPrebundle_pretrivializationAtlas :
+    Z.toVectorPrebundle.pretrivializationAtlas = range Z.localPretriv :=
+  rfl
+
+@[simp]
+theorem toVectorPrebundle_pretrivializationAt (b : B) :
+    Z.toVectorPrebundle.pretrivializationAt b = Z.localPretriv (Z.indexAt b) :=
+  rfl
+
+theorem toVectorPrebundle_toFiberPrebundle :
+    Z.toVectorPrebundle.toFiberPrebundle = Z.toFiberBundleCore.toFiberPrebundle :=
+  rfl
+
+/-- The projection from the total space of a fiber bundle core, on its base. -/
+@[reducible, simp, mfld_simps]
+protected def proj : TotalSpace F Z.Fiber → B :=
+  TotalSpace.proj
+
+/-- The total space of the vector bundle, as a convenience function for dot notation.
+It is by definition equal to `Bundle.TotalSpace F Z.Fiber`. -/
+@[nolint unusedArguments, reducible]
+protected def TotalSpace :=
+  Bundle.TotalSpace F Z.Fiber
+
+/-- Local homeomorphism version of the trivialization change. -/
+def trivChange (i j : ι) : OpenPartialHomeomorph (B × F) (B × F) :=
+  Z.toFiberBundleCore.trivChange i j
+
+@[simp, mfld_simps]
+theorem mem_trivChange_source (i j : ι) (p : B × F) :
+    p ∈ (Z.trivChange i j).source ↔ p.1 ∈ Z.baseSet i ∩ Z.baseSet j :=
+  Z.toFiberBundleCore.mem_trivChange_source i j p
+
+/-- Topological structure on the total space of a vector bundle created from core, designed so
+that all the local trivialization are continuous. -/
+instance toTopologicalSpace : TopologicalSpace Z.TotalSpace :=
+  Z.toFiberBundleCore.toTopologicalSpace
+
+variable (b : B) (a : F)
+
+@[simp, mfld_simps]
+theorem coe_coordChange (i j : ι) : Z.toFiberBundleCore.coordChange i j b = Z.coordChange i j b :=
+  rfl
+
+/-- One of the standard local trivializations of a vector bundle constructed from core, taken by
+considering this in particular as a fiber bundle constructed from core. -/
+def localTriv (i : ι) : Trivialization F (π F Z.Fiber) :=
+  Z.toFiberBundleCore.localTriv i
+
+@[simp, mfld_simps]
+theorem localTriv_apply {i : ι} (p : Z.TotalSpace) :
+    (Z.localTriv i) p = ⟨p.proj, Z.coordChange (Z.indexAt p.proj) i p.proj p.snd⟩ :=
+  rfl
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The standard local trivializations of a vector bundle constructed from core are linear. -/
+instance localTriv.isLinear (i : ι) : (Z.localTriv i).IsLinear R where
+  linear x _ :=
+    { map_add := fun _ _ => by simp [mfld_simps]
+      map_smul := fun _ _ => by simp [mfld_simps] }
+
+variable (i j : ι)
+
+@[simp, mfld_simps]
+theorem mem_localTriv_source (p : Z.TotalSpace) :
+    p ∈ (Z.localTriv i).source ↔ p.proj ∈ Z.baseSet i :=
+  Iff.rfl
+
+@[simp, mfld_simps]
+theorem baseSet_at : Z.baseSet i = (Z.localTriv i).baseSet :=
+  rfl
+
+@[simp, mfld_simps]
+theorem mem_localTriv_target (p : B × F) :
+    p ∈ (Z.localTriv i).target ↔ p.1 ∈ (Z.localTriv i).baseSet :=
+  Z.toFiberBundleCore.mem_localTriv_target i p
+
+@[simp, mfld_simps]
+theorem localTriv_symm_fst (p : B × F) :
+    (Z.localTriv i).toOpenPartialHomeomorph.symm p =
+      ⟨p.1, Z.coordChange i (Z.indexAt p.1) p.1 p.2⟩ :=
+  rfl
+
+@[simp, mfld_simps]
+theorem localTriv_symm_apply {b : B} (hb : b ∈ (Z.localTriv i).baseSet) (v : F) :
+    (Z.localTriv i).symm b v = Z.coordChange i (Z.indexAt b) b v := by
+  apply (Z.localTriv i).symm_apply hb v
+
+@[simp, mfld_simps]
+theorem localTriv_coordChange_eq {b : B}
+    (hb : b ∈ (Z.localTriv i).baseSet ∧ b ∈ (Z.localTriv j).baseSet) (v : F) :
+    (Z.localTriv i).coordChangeL R (Z.localTriv j) b v = Z.coordChange i j b v := by
+  rw [Trivialization.coordChangeL_apply', localTriv_symm_fst, localTriv_apply, coordChange_comp]
+  exacts [⟨⟨hb.1, Z.mem_baseSet_at b⟩, hb.2⟩, hb]
+
+/-- Preferred local trivialization of a vector bundle constructed from core, at a given point, as
+a bundle trivialization -/
+def localTrivAt (b : B) : Trivialization F (π F Z.Fiber) :=
+  Z.localTriv (Z.indexAt b)
+
+@[simp, mfld_simps]
+theorem localTrivAt_def : Z.localTriv (Z.indexAt b) = Z.localTrivAt b :=
+  rfl
+
+@[simp, mfld_simps]
+theorem mem_source_at : (⟨b, a⟩ : Z.TotalSpace) ∈ (Z.localTrivAt b).source := by
+  rw [localTrivAt, mem_localTriv_source]
+  exact Z.mem_baseSet_at b
+
+@[simp, mfld_simps]
+theorem localTrivAt_apply (p : Z.TotalSpace) : Z.localTrivAt p.proj p = ⟨p.proj, p.snd⟩ :=
+  Z.toFiberBundleCore.localTrivAt_apply p
+
+@[simp, mfld_simps]
+theorem localTrivAt_apply_mk (b : B) (a : F) : Z.localTrivAt b ⟨b, a⟩ = ⟨b, a⟩ :=
+  Z.localTrivAt_apply _
+
+@[simp, mfld_simps]
+theorem mem_localTrivAt_baseSet : b ∈ (Z.localTrivAt b).baseSet :=
+  Z.toFiberBundleCore.mem_localTrivAt_baseSet b
+
+instance fiberBundle : FiberBundle F Z.Fiber :=
+  fast_instance% Z.toFiberBundleCore.fiberBundle
+
+protected lemma trivializationAt : trivializationAt F Z.Fiber b = Z.localTrivAt b := rfl
+
+instance vectorBundle : VectorBundle R F Z.Fiber :=
+  Z.toVectorPrebundle.toVectorBundle
+
+theorem mem_trivializationAtlas_iff (e : Trivialization F (π F Z.Fiber)) :
+    e ∈ trivializationAtlas F Z.Fiber ↔ ∃ i, Z.localTriv i = e :=
+  Z.toFiberBundleCore.mem_trivializationAtlas_iff e
+
+theorem localTriv_mem_trivializationAtlas (i : ι) :
+    Z.localTriv i ∈ trivializationAtlas F Z.Fiber :=
+  Z.toFiberBundleCore.localTriv_mem_trivializationAtlas i
+
+instance memTrivializationAtlas_localTriv (i : ι) : MemTrivializationAtlas (Z.localTriv i) :=
+  ⟨Z.localTriv_mem_trivializationAtlas i⟩
+
+/-- The projection on the base of a vector bundle created from core is continuous -/
+@[continuity]
+theorem continuous_proj : Continuous Z.proj :=
+  Z.toFiberBundleCore.continuous_proj
+
+/-- The projection on the base of a vector bundle created from core is an open map -/
+theorem isOpenMap_proj : IsOpenMap Z.proj :=
+  Z.toFiberBundleCore.isOpenMap_proj
+
+variable {i j}
+
+@[simp, mfld_simps]
+theorem localTriv_continuousLinearMapAt {b : B} (hb : b ∈ (Z.localTriv i).baseSet) :
+    (Z.localTriv i).continuousLinearMapAt R b = Z.coordChange (Z.indexAt b) i b := by
+  ext1 v
+  simp_all
+  rfl
+
+@[simp, mfld_simps]
+theorem trivializationAt_continuousLinearMapAt {b₀ b : B}
+    (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet) :
+    (trivializationAt F Z.Fiber b₀).continuousLinearMapAt R b =
+      Z.coordChange (Z.indexAt b) (Z.indexAt b₀) b :=
+  Z.localTriv_continuousLinearMapAt hb
+
+@[simp, mfld_simps]
+theorem localTriv_symmL {b : B} (hb : b ∈ (Z.localTriv i).baseSet) :
+    (Z.localTriv i).symmL R b = Z.coordChange i (Z.indexAt b) b := by
+  ext1 v
+  rw [(Z.localTriv i).symmL_apply hb, (Z.localTriv i).symm_apply]
+  exacts [rfl, hb]
+
+@[simp, mfld_simps]
+theorem trivializationAt_symmL {b₀ b : B} (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet) :
+    (trivializationAt F Z.Fiber b₀).symmL R b = Z.coordChange (Z.indexAt b₀) (Z.indexAt b) b :=
+  Z.localTriv_symmL hb
+
+@[simp, mfld_simps]
+theorem trivializationAt_coordChange_eq {b₀ b₁ b : B}
+    (hb : b ∈ (trivializationAt F Z.Fiber b₀).baseSet ∩ (trivializationAt F Z.Fiber b₁).baseSet)
+    (v : F) :
+    (trivializationAt F Z.Fiber b₀).coordChangeL R (trivializationAt F Z.Fiber b₁) b v =
+      Z.coordChange (Z.indexAt b₀) (Z.indexAt b₁) b v :=
+  Z.localTriv_coordChange_eq _ _ hb v
+
+end VectorBundleCore
+
+end
 
 namespace ContinuousLinearMap
 
