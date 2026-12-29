@@ -41,7 +41,7 @@ theorem polynomialFunctions_closure_eq_top' : (polynomialFunctions I).topologica
   ext
   simp [bernstein]
 
-/-- The **Weierstrass Approximation Theorem**:
+/-- The *Weierstrass Approximation Theorem*:
 polynomials functions on `[a, b] ⊆ ℝ` are dense in `C([a,b],ℝ)`
 
 (While we could deduce this as an application of the Stone-Weierstrass theorem,

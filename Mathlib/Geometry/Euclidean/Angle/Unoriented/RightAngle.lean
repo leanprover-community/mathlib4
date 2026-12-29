@@ -45,9 +45,12 @@ theorem norm_add_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
   exact inner_eq_zero_iff_angle_eq_pi_div_two x y
 
 /-- Pythagorean theorem, vector angle form. -/
-theorem norm_add_sq_eq_norm_sq_add_norm_sq' (x y : V) (h : angle x y = π / 2) :
+theorem norm_add_sq_eq_norm_sq_add_norm_sq (x y : V) (h : angle x y = π / 2) :
     ‖x + y‖ * ‖x + y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
   (norm_add_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two x y).2 h
+
+@[deprecated (since := "2026-11-23")]
+alias norm_add_sq_eq_norm_sq_add_norm_sq' := InnerProductGeometry.norm_add_sq_eq_norm_sq_add_norm_sq
 
 /-- Pythagorean theorem, subtracting vectors, if-and-only-if vector angle form. -/
 theorem norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
@@ -56,9 +59,12 @@ theorem norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two (x y : V) :
   exact inner_eq_zero_iff_angle_eq_pi_div_two x y
 
 /-- Pythagorean theorem, subtracting vectors, vector angle form. -/
-theorem norm_sub_sq_eq_norm_sq_add_norm_sq' (x y : V) (h : angle x y = π / 2) :
+theorem norm_sub_sq_eq_norm_sq_add_norm_sq (x y : V) (h : angle x y = π / 2) :
     ‖x - y‖ * ‖x - y‖ = ‖x‖ * ‖x‖ + ‖y‖ * ‖y‖ :=
   (norm_sub_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two x y).2 h
+
+@[deprecated (since := "2026-11-23")]
+alias norm_sub_sq_eq_norm_sq_add_norm_sq' := InnerProductGeometry.norm_sub_sq_eq_norm_sq_add_norm_sq
 
 /-- An angle in a right-angled triangle expressed using `arccos`. -/
 theorem angle_add_eq_arccos_of_inner_eq_zero {x y : V} (h : ⟪x, y⟫ = 0) :
@@ -322,7 +328,7 @@ open InnerProductGeometry
 variable {V : Type*} {P : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MetricSpace P]
   [NormedAddTorsor V P]
 
-/-- **Pythagorean theorem**, if-and-only-if angle-at-point form. -/
+/-- *Pythagorean theorem*, if-and-only-if angle-at-point form. -/
 theorem dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two (p₁ p₂ p₃ : P) :
     dist p₁ p₃ * dist p₁ p₃ = dist p₁ p₂ * dist p₁ p₂ + dist p₃ p₂ * dist p₃ p₂ ↔
       ∠ p₁ p₂ p₃ = π / 2 := by
@@ -476,7 +482,7 @@ theorem dist_div_tan_angle_of_angle_eq_pi_div_two {p₁ p₂ p₃ : P} (h : ∠ 
   rw [angle, dist_eq_norm_vsub V p₁ p₂, dist_eq_norm_vsub' V p₃ p₂, ← vsub_add_vsub_cancel p₁ p₂ p₃,
     add_comm, norm_div_tan_angle_add_of_inner_eq_zero h h0]
 
-/-- **Geometric mean theorem** (or right triangle altitude theorem), if-and-only-if form: if
+/-- *Geometric mean theorem* (or right triangle altitude theorem), if-and-only-if form: if
 `p₄` lies strictly between `p₁` and `p₃` and `∠ p₁ p₄ p₂` is a right angle (so that `p₄` is the
 foot of the altitude from `p₂` in the triangle `p₁ p₂ p₃`), then the square of `dist p₂ p₄`
 equals the product of `dist p₁ p₄` and `dist p₃ p₄` if and only if the angle at `p₂` is a right
@@ -497,7 +503,7 @@ theorem dist_sq_eq_dist_mul_dist_iff_angle_eq_pi_div_two {p₁ p₂ p₃ p₄ : 
     ring
   rw [hexp, norm_smul, Real.norm_eq_abs, abs_of_neg hr, sub_eq_zero, eq_comm]
 
-/-- **Geometric mean theorem** (or right triangle altitude theorem): in a right-angled triangle
+/-- *Geometric mean theorem* (or right triangle altitude theorem): in a right-angled triangle
 `p₁ p₂ p₃` with the right angle at `p₂`, the square of the altitude `dist p₂ p₄` to the
 hypotenuse is the product of the two segments `dist p₁ p₄` and `dist p₃ p₄` into which its foot
 `p₄` divides the hypotenuse. -/

@@ -231,7 +231,7 @@ def Hom.ofAlgHom [Algebra R S'] [IsScalarTower R R' S'] [IsScalarTower R S S']
     (H : (IsScalarTower.toAlgHom R P'.Ring S').comp f =
       (IsScalarTower.toAlgHom R S S').comp (IsScalarTower.toAlgHom R P.Ring S)) :
     P.Hom P' where
-  toRingHom := f.toRingHom
+  toRingHom := f
   toRingHom_algebraMap := f.commutes'
   algebraMap_toRingHom x := congr($H x)
 

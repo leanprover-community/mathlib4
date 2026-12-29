@@ -201,8 +201,8 @@ lemma ofSimplex_codimOneSimplex (j : Fin p) :
       Subcomplex.mem_ofSimplex_obj_iff]
     refine ⟨⟨SimplexCategory.δ j.succ.castSucc, ?_⟩, ⟨SimplexCategory.δ j.succ.castSucc, ?_⟩⟩
     · simp [SimplicialObject.δ, ← δ_succ_nonDegenerateEquiv]
-    · rw [Fin.succ_castSucc, ← δ_castSucc_nonDegenerateEquiv]
-      rfl
+    · rw [Fin.succ_castSucc, ← δ_castSucc_nonDegenerateEquiv,
+        SimplicialObject.δ_def]
   · rintro ⟨⟨k⟩⟩ s hs
     obtain ⟨f, rfl⟩ := prodStdSimplex.objEquiv.symm.surjective s
     simp only [prodStdSimplex.mem_ofSimplex_obj_iff, intersectionNondeg,
@@ -387,7 +387,7 @@ lemma hom_ext {X : SSet.{u}} {f g : Δ[p] ⊗ Δ[1] ⟶ X}
   simp only [← filtration_last.{u} p, filtration, Subfunctor.iSup_obj,
     Set.mem_iUnion, Subtype.exists, exists_prop,
     Subcomplex.mem_ofSimplex_obj_iff] at hx
-  obtain ⟨i, _, ⟨s, rfl⟩⟩ := hx
+  obtain ⟨i, -, ⟨s, rfl⟩⟩ := hx
   exact congr(($(h i).app _).hom _)
 
 /-- In order to construct a morphism `Δ[p] ⊗ Δ[1] ⟶ X`, it suffices to provide
@@ -417,13 +417,11 @@ lemma δ_ι_last :
   apply prodStdSimplex.objEquiv.injective
   rw [stdSimplex.yonedaEquiv_δ_comp]
   ext i : 2
-  dsimp
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
   · simp [stdSimplex.objEquiv_symm_σ_apply.{u}]
-  · rw [Fin.succAbove_last, prodStdSimplex.objEquiv_apply_snd]
-    dsimp
-    rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
+  · dsimp
+    rw [Fin.succAbove_last, stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
 
 @[reassoc]
 lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
@@ -435,17 +433,12 @@ lemma ι_δ_whiskerRight_of_le (i : Fin (p + 2)) (j : Fin (p + 1))
   ext k : 2
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
+  · simp [← stdSimplex.δ_comp_σ_of_le hij, stdSimplex.objEquiv_symm_σ_apply.{u},
+      yonedaEquiv_comp, stdSimplex.σ_app_apply, yonedaEquiv_δ_apply]
   · dsimp
-    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
-      ← stdSimplex.δ_comp_σ_of_le hij]
-    rfl
-  · dsimp
-    simp only [Category.assoc, whiskerRight_snd, ι_snd, Equiv.apply_symm_apply]
-    by_cases! hjk : j.castSucc < k
-    · rw [stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind [Fin.succAbove])]
-    · rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind [Fin.succAbove])]
+    grind [whiskerRight_snd, ι_snd, Equiv.apply_symm_apply,
+      stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
+      stdSimplex.objMk₁_of_castSucc_lt]
 
 @[reassoc]
 lemma δ_ι_of_lt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : i < j.castSucc := by grind) :
@@ -465,25 +458,19 @@ lemma ι_δ_whiskerRight_of_gt (i : Fin (p + 2)) (j : Fin (p + 1))
   ext k : 2
   rw [prodStdSimplex.objEquiv_δ_apply]
   ext : 1
+  · simp [← stdSimplex.δ_comp_σ_of_gt hij, stdSimplex.objEquiv_symm_σ_apply.{u},
+      yonedaEquiv_comp, stdSimplex.σ_app_apply, yonedaEquiv_δ_apply]
   · dsimp
-    simp only [Category.assoc, whiskerRight_fst, ι_fst_assoc,
-      ← stdSimplex.δ_comp_σ_of_gt hij]
-    rfl
-  · dsimp
-    simp only [Category.assoc, whiskerRight_snd, ι_snd, Equiv.apply_symm_apply]
-    by_cases! hjk : j.castSucc < k
-    · rw [stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind [Fin.succAbove])]
-    · rw [stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind [Fin.succAbove])]
+    grind [whiskerRight_snd, ι_snd, Equiv.apply_symm_apply,
+      stdSimplex.objMk₁_of_le_castSucc, Fin.succAbove,
+      stdSimplex.objMk₁_of_castSucc_lt]
 
+attribute [local grind =>] Fin.castSucc_castPred in
 @[reassoc]
 lemma δ_ι_of_gt (i : Fin (p + 3)) (j : Fin (p + 2)) (hij : j.succ < i := by grind) :
     stdSimplex.{u}.δ i ≫ ι j = ι (j.castPred (by grind)) ≫
       stdSimplex.δ (i.pred (by grind)) ▷ Δ[1] := by
-  rw [ι_δ_whiskerRight_of_gt _ _
-    (by rwa [← Fin.succ_lt_succ_iff, Fin.castSucc_castPred, Fin.succ_pred])]
-  simp
+  simp (discharger := grind) [ι_δ_whiskerRight_of_gt]
 
 lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
     (Δ[p] ⊗ Δ[1]).δ i.castSucc.succ (nonDegenerateEquiv i.succ) =
@@ -499,13 +486,8 @@ lemma δ_succ_castSucc_nonDegenerateEquiv_succ (i : Fin p) :
       ((SimplexCategory.δ_comp_σ_self (i := i.succ)).trans
         (SimplexCategory.δ_comp_σ_succ (i := i.castSucc)).symm) j
   · dsimp
-    by_cases! hk : j < i.succ
-    · rw [Fin.succAbove_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind),
-        stdSimplex.objMk₁_of_castSucc_lt _ _ (by grind)]
-    · rw [Fin.succAbove_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind),
-        stdSimplex.objMk₁_of_le_castSucc _ _ (by grind)]
+    grind [Fin.succAbove_of_castSucc_lt, stdSimplex.objMk₁_of_castSucc_lt,
+      Fin.succAbove_of_le_castSucc, stdSimplex.objMk₁_of_le_castSucc]
 
 @[reassoc]
 lemma δ_succ_castSucc_ι_succ (i : Fin p) :

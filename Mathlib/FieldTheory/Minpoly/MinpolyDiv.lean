@@ -71,7 +71,7 @@ lemma eval₂_minpolyDiv_of_eval₂_eq_zero {T} [CommRing T]
 
 lemma eval₂_minpolyDiv_self {T} [CommRing T] [Algebra R T] [IsDomain T] [DecidableEq T] (x : S)
     (σ₁ σ₂ : S →ₐ[R] T) :
-    eval₂ σ₁.toRingHom (σ₂ x) (minpolyDiv R x) =
+    eval₂ σ₁ (σ₂ x) (minpolyDiv R x) =
       if σ₁ x = σ₂ x then σ₁ (aeval x (derivative <| minpoly R x)) else 0 := by
   apply eval₂_minpolyDiv_of_eval₂_eq_zero
   rw [AlgHom.comp_algebraMap, ← σ₂.comp_algebraMap, ← eval₂_map, ← AlgHom.coe_toRingHom, eval₂_hom,
@@ -151,7 +151,7 @@ lemma coeff_minpolyDiv_sub_pow_mem_span {i} (hi : i ≤ natDegree (minpolyDiv R 
           (Submodule.mem_span_singleton_self x))
       rw [Submodule.span_mul_span, Set.mul_singleton, Set.image_image]
       apply Submodule.span_mono
-      rintro _ ⟨j, hj, rfl⟩
+      rintro - ⟨j, hj, rfl⟩
       rw [Set.mem_Iio] at hj
       exact ⟨j + 1, Nat.add_lt_of_lt_sub hj, pow_succ x j⟩
 
@@ -161,7 +161,7 @@ lemma span_coeff_minpolyDiv :
   nontriviality S
   apply le_antisymm
   · rw [Submodule.span_le]
-    rintro _ ⟨i, rfl⟩
+    rintro - ⟨i, rfl⟩
     apply coeff_minpolyDiv_mem_adjoin
   · rw [← Submodule.span_range_natDegree_eq_adjoin (minpoly.monic hx) (minpoly.aeval _ _),
       Submodule.span_le]
@@ -196,7 +196,7 @@ lemma sum_smul_minpolyDiv_eq_X_pow (E) [Field E] [Algebra K E] [IsAlgClosed E]
     [FiniteDimensional K L] [Algebra.IsSeparable K L]
     {x : L} (hxL : K[x] = ⊤) {r : ℕ} (hr : r < finrank K L) :
     ∑ σ : L →ₐ[K] E, ((x ^ r / aeval x (derivative <| minpoly K x)) •
-      minpolyDiv K x).map σ.toRingHom = (X ^ r : E[X]) := by
+      minpolyDiv K x).map σ = (X ^ r : E[X]) := by
   classical
   rw [← sub_eq_zero]
   have : Function.Injective (fun σ : L →ₐ[K] E ↦ σ x) := fun _ _ h =>
@@ -207,7 +207,7 @@ lemma sum_smul_minpolyDiv_eq_X_pow (E) [Field E] [Algebra K E] [IsAlgClosed E]
       eval_finsetSum, eval_smul, eval_map, eval₂_minpolyDiv_self, this.eq_iff, smul_eq_mul, mul_ite,
       mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, eval_pow, eval_X]
     rw [sub_eq_zero, div_mul_cancel₀]
-    rw [ne_eq, map_eq_zero_iff σ σ.toRingHom.injective]
+    rw [ne_eq, map_eq_zero_iff σ σ.injective]
     exact (IsSeparable.isSeparable _ _).aeval_derivative_ne_zero (minpoly.aeval _ _)
   · refine (Polynomial.natDegree_sub_le _ _).trans_lt
       (max_lt ((Polynomial.natDegree_sum_le _ _).trans_lt ?_) ?_)
