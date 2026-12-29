@@ -5,10 +5,12 @@ Authors: Snir Broshi
 -/
 module
 
+public import Mathlib.GroupTheory.Exponent
 public import Mathlib.NumberTheory.ArithmeticFunction.Defs
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
 
 import Mathlib.Algebra.GCDMonoid.FinsetLemmas
+import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-!
 # The Carmichael function

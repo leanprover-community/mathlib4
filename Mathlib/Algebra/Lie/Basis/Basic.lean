@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Lie.Sl2
 public import Mathlib.Algebra.Lie.Weights.Cartan
 
+import Mathlib.Algebra.Group.Pi.Units
+
 /-!
 # Bases of semisimple Lie algebras
 

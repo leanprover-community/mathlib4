@@ -5,10 +5,11 @@ Authors: Johannes Hölzl, Patrick Massot, Casper Putz, Anne Baanen
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.LinearAlgebra.Matrix.Nonsingular
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.RingTheory.Localization.Integer
 
 /-!
@@ -72,6 +73,8 @@ An invertible matrix yields a linear equivalence from the free module to itself.
 
 See `Matrix.toLinearEquiv` for the same map on arbitrary modules.
 -/
+-- `nospecialize`: otherwise the compiler needs a public import of `GeneralLinearGroup.Defs`.
+@[no_expose, nospecialize]
 def toLinearEquiv' (P : Matrix n n R) (_ : Invertible P) : (n → R) ≃ₗ[R] n → R :=
   GeneralLinearGroup.generalLinearEquiv _ _ <|
     Matrix.GeneralLinearGroup.toLin <| unitOfInvertible P
@@ -79,12 +82,16 @@ def toLinearEquiv' (P : Matrix n n R) (_ : Invertible P) : (n → R) ≃ₗ[R] n
 @[simp]
 theorem toLinearEquiv'_apply (P : Matrix n n R) (h : Invertible P) :
     (P.toLinearEquiv' h : Module.End R (n → R)) = P.mulVecLin :=
-  rfl
+  (rfl)
+
+theorem toLinearEquiv'_apply_apply (P : Matrix n n R) (h : Invertible P) (v : n → R) :
+    P.toLinearEquiv' h v = P *ᵥ v :=
+  (rfl)
 
 @[simp]
 theorem toLinearEquiv'_symm_apply (P : Matrix n n R) (h : Invertible P) :
     (↑(P.toLinearEquiv' h).symm : Module.End R (n → R)) = (⅟P).mulVecLin :=
-  rfl
+  (rfl)
 
 end ToLinearEquiv'
 

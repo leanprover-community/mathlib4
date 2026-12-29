@@ -7,6 +7,8 @@ module
 
 public import Mathlib.FieldTheory.PolynomialGaloisGroup
 
+import Mathlib.RingTheory.RootsOfUnity.Basic
+
 /-!
 # The Abel-Ruffini Theorem
 

@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Symmetrizable
 
+import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
 /-!
 # Z-matrices
 

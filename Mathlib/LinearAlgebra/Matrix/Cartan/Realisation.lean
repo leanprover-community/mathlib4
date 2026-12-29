@@ -637,7 +637,7 @@ def toRealisation (hAI : Invertible <| A.map (Int.cast : ℤ → R)) :
   isPerfPair := LinearEquiv.instIsPerfPair _
   sRoot i := Pi.single i 1
   sCoroot i := Pi.single i 1
-  pairingMatrix := by simp [toLinearEquiv']
+  pairingMatrix := by simp [toLinearEquiv'_apply_apply]
 
 variable (k : Type*) [Field k] [CharZero k]
 
