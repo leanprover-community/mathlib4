@@ -107,17 +107,19 @@ lemma isIso_mappingConeTriangleToMappingCoconeTriangle :
 in an abelian category, this is the isomorphism of triangles in the derived category
 from the image of the triangle involving the cone of `S.f` to the image of the
 triangle involving the cocone of `S.g`. -/
-@[simps! hom_hom₁ hom_hom₂ hom_hom₃ inv_hom₂]
+@[simps! hom]
 noncomputable def mappingConeTriangleIsoMappingCoconeTriangle :
     Q.mapTriangle.obj (mappingCone.triangle S.f) ≅
     Q.mapTriangle.obj (mappingCocone.triangle S.g) :=
-  have := mappingCone.quasiIso_descShortComplex hS
-  have := mappingCocone.quasiIso_liftShortComplex hS
-  Triangle.isoMk _ _ (asIso (Q.map (mappingCocone.liftShortComplex S))) (Iso.refl _)
-    (asIso (Q.map (mappingCone.descShortComplex S)))
-    (mappingConeTriangleToMappingCoconeTriangle S).comm₁
-    (mappingConeTriangleToMappingCoconeTriangle S).comm₂
-    (mappingConeTriangleToMappingCoconeTriangle S).comm₃
+  have := isIso_mappingConeTriangleToMappingCoconeTriangle hS
+  asIso (mappingConeTriangleToMappingCoconeTriangle S)
+
+@[simp]
+lemma mappingConeTriangleIsoMappingCoconeTriangle_inv_hom₂ :
+    (mappingConeTriangleIsoMappingCoconeTriangle hS).inv.hom₂ = 𝟙 _ := by
+  rw [← cancel_epi (mappingConeTriangleIsoMappingCoconeTriangle hS).hom.hom₂,
+    ← Pretriangulated.comp_hom₂, Iso.hom_inv_id]
+  simp
 
 end
 
