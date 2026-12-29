@@ -64,6 +64,8 @@ structure Subgraph {V : Type u} (G : SimpleGraph V) where
 
 initialize_simps_projections SimpleGraph.Subgraph (Adj → adj)
 
+attribute [instance] Subgraph.symm
+
 variable {ι : Sort*} {V : Type u} {W : Type v}
 
 /-- The one-vertex subgraph. -/
@@ -91,7 +93,7 @@ namespace Subgraph
 
 variable {G : SimpleGraph V} {G' G₁ G₂ : G.Subgraph} {a b : V}
 
-protected theorem loopless (G' : Subgraph G) : Std.Irrefl G'.Adj where
+protected instance loopless (G' : Subgraph G) : Std.Irrefl G'.Adj where
   irrefl _ hadj := G.irrefl <| G'.adj_sub hadj
 
 theorem adj_comm (G' : Subgraph G) (v w : V) : G'.Adj v w ↔ G'.Adj w v :=
@@ -631,7 +633,7 @@ theorem _root_.Disjoint.edgeSet {H₁ H₂ : Subgraph G} (h : Disjoint H₁ H₂
 lemma disjoint_verts_iff_disjoint {H H' : Subgraph G} :
     Disjoint H.verts H'.verts ↔ Disjoint H H' := by
   constructor
-  · rintro hdisj M' ⟨hsub₀, _⟩ ⟨hsub₁, _⟩
+  · rintro hdisj M' ⟨hsub₀, -⟩ ⟨hsub₁, -⟩
     rw [le_bot_iff]
     ext
     · grind [verts_bot]
@@ -670,7 +672,7 @@ lemma map_comp {U : Type*} {G'' : SimpleGraph U} (H : G.Subgraph) (f : G →g G'
     simp only [map_verts, Set.mem_image, forall_exists_index, and_imp]
     rintro v hv rfl
     exact ⟨_, hH.1 hv, rfl⟩
-  · rintro _ _ ⟨u, v, ha, rfl, rfl⟩
+  · rintro - - ⟨u, v, ha, rfl, rfl⟩
     exact ⟨_, _, hH.2 ha, rfl, rfl⟩
 
 lemma map_monotone : Monotone (Subgraph.map f) := fun _ _ ↦ map_mono
@@ -686,7 +688,7 @@ theorem map_sup (f : G →g G') (H₁ H₂ : G.Subgraph) : (H₁ ⊔ H₂).map f
 
 protected lemma IsInduced.map {H : G.Subgraph} (hH : H.IsInduced) (e : G ↪g G') :
     (H.map e.toHom).IsInduced := by
-  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hAdj
+  rintro - ⟨a, ha, rfl⟩ - ⟨b, hb, rfl⟩ hAdj
   exact ⟨a, b, hH ha hb (e.map_adj_iff.mp hAdj), rfl, rfl⟩
 
 @[simp] protected lemma isInduced_map_iso (e : G ≃g G') {H : G.Subgraph} :
@@ -1222,7 +1224,7 @@ theorem _root_.SimpleGraph.induce_eq_coe_induce_top (s : Set V) :
 
 lemma _root_.SimpleGraph.spanningCoe_induce_top (s : Set V) :
     ((⊤ : G.Subgraph).induce s).spanningCoe = (G.induce s).spanningCoe := by
-  #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+  #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
   (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this goal.
   It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in the new
   canonicalizer; a minimization would help. The original proof was:

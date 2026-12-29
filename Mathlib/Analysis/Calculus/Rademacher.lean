@@ -49,8 +49,7 @@ open Filter MeasureTheory Measure Module Metric Set Asymptotics
 
 open scoped NNReal ENNReal Topology
 
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {C D : ℝ≥0} {f g : E → ℝ} {s : Set E}
   {μ : Measure E}
 
@@ -63,12 +62,17 @@ This follows from the one-dimensional result that a Lipschitz function on `ℝ` 
 variation, and is therefore ae differentiable, together with a Fubini argument.
 -/
 
-theorem memLp_lineDeriv (hf : LipschitzWith C f) (v : E) :
+theorem memLp_lineDeriv [OpensMeasurableSpace E] (hf : LipschitzWith C f) (v : E) :
     MemLp (fun x ↦ lineDeriv ℝ f x v) ∞ μ :=
   memLp_top_of_bound (aestronglyMeasurable_lineDeriv hf.continuous μ)
     (C * ‖v‖) (.of_forall fun _x ↦ norm_lineDeriv_le_of_lipschitz ℝ hf)
 
-variable [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
+theorem locallyIntegrable_lineDeriv [OpensMeasurableSpace E] [FiniteDimensional ℝ E]
+    [IsAddHaarMeasure μ] (hf : LipschitzWith C f) (v : E) :
+    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
+  (hf.memLp_lineDeriv v).locallyIntegrable le_top
+
+variable [BorelSpace E] [FiniteDimensional ℝ E] [IsAddHaarMeasure μ]
 
 theorem ae_lineDifferentiableAt
     (hf : LipschitzWith C f) (v : E) :
@@ -86,10 +90,6 @@ theorem ae_lineDifferentiableAt
   simp only [LineDifferentiableAt]
   convert! h's.comp 0 this with _ t
   simp only [add_assoc, Function.comp_apply, add_smul]
-
-theorem locallyIntegrable_lineDeriv (hf : LipschitzWith C f) (v : E) :
-    LocallyIntegrable (fun x ↦ lineDeriv ℝ f x v) μ :=
-  (hf.memLp_lineDeriv v).locallyIntegrable le_top
 
 /-!
 ### Step 2: the ae line derivative is linear
@@ -208,10 +208,10 @@ theorem ae_lineDeriv_sum_eq
   the derivative to `g` by integration by parts, and use the linearity of the derivative of `g` to
   conclude that the initial integrals coincide. -/
   apply ae_eq_of_integral_contDiff_smul_eq (hf.locallyIntegrable_lineDeriv _)
-    (locallyIntegrable_finsetSum _ (fun i hi ↦ (hf.locallyIntegrable_lineDeriv (v i)).smul (a i)))
+    (by have := hf.locallyIntegrable_lineDeriv (μ := μ); fun_prop)
     (fun g g_smooth g_comp ↦ ?_)
   simp_rw [Finset.smul_sum]
-  have A : ∀ i ∈ s, Integrable (fun x ↦ g x • (a i • fun x ↦ lineDeriv ℝ f x (v i)) x) μ :=
+  have A : ∀ i ∈ s, Integrable (fun x ↦ g x • a i • lineDeriv ℝ f x (v i)) μ :=
     fun i hi ↦ (g_smooth.continuous.integrable_of_hasCompactSupport g_comp).smul_of_top_left
       ((hf.memLp_lineDeriv (v i)).const_smul (a i))
   rw [integral_finsetSum _ A]
@@ -328,7 +328,7 @@ theorem ae_differentiableAt_of_real (hf : LipschitzWith C f) :
 
 end LipschitzWith
 
-variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
+variable [BorelSpace E] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsAddHaarMeasure μ]
 
 namespace LipschitzOnWith
 

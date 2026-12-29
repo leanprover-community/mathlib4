@@ -368,7 +368,6 @@ theorem NonUnitalAlgHom.apply_mem_quasispectrum {F : Type*} [FunLike F A R]
   rintro ⟨b, hb, -⟩
   replace hb := congr(φ $hb)
   have h1 : φ (r⁻¹ • a) = 1 := by simp [Units.smul_def, hr]
-  have := congr(φ ($(neg_add_cancel (r⁻¹ • a))))
   replace h1 : φ (-(r⁻¹ • a)) + 1 = 0 := by simp [← h1, ← map_add]
   grind =>
     have huv : (φ (-(r⁻¹ • a)) + 1) * φ b = 0
