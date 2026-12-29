@@ -68,9 +68,10 @@ theorem setLIntegral_map {f : β → ℝ≥0∞} {g : α → β} {s : Set β}
   rw [restrict_map hg hs, lintegral_map hf hg]
 
 theorem setLIntegral_map' {f : β → ℝ≥0∞} {g : α → β} {s : Set β}
-    (hs : MeasurableSet s) (hf : AEMeasurable f (map g μ)) (hg : AEMeasurable g μ) :
+    (hs : NullMeasurableSet s (map g μ)) (hf : AEMeasurable f (map g μ))
+    (hg : AEMeasurable g μ) :
     ∫⁻ y in s, f y ∂map g μ = ∫⁻ x in g ⁻¹' s, f (g x) ∂μ := by
-  rw [restrict_map₀ hg hs.nullMeasurableSet, lintegral_map' _ hg.restrict]
+  rw [restrict_map₀ hg hs, lintegral_map' _ hg.restrict]
   exact hf.mono_measure <| map_mono_of_aemeasurable restrict_le_self hg
 
 theorem lintegral_indicator_const_comp {f : α → β} {s : Set β}
