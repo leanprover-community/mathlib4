@@ -5,8 +5,8 @@ Authors: Chris Hughes, Abhimanyu Pallavi Sudhir, Jean Lo, Calle Sönne, Benjamin
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 
 /-!
 # derivatives of the inverse trigonometric functions
@@ -15,8 +15,6 @@ Derivatives of `arcsin` and `arccos`.
 -/
 
 public section
-
-noncomputable section
 
 open scoped Topology Filter Real ContDiff
 open Set
@@ -152,7 +150,7 @@ theorem differentiableAt_arccos {x : ℝ} : DifferentiableAt ℝ arccos x ↔ x 
 
 @[simp]
 theorem deriv_arccos : deriv arccos = fun x => -(1 / √(1 - x ^ 2)) :=
-  funext fun x => (deriv_const_sub _).trans <| by simp only [deriv_arcsin]
+  funext fun x => (deriv_const_sub _).trans <| by simp
 
 theorem differentiableOn_arccos : DifferentiableOn ℝ arccos {-1, 1}ᶜ :=
   differentiableOn_arcsin.const_sub _
@@ -163,7 +161,7 @@ theorem contDiffOn_arccos {n : ℕ∞ω} : ContDiffOn ℝ n arccos {-1, 1}ᶜ :=
 theorem contDiffAt_arccos_iff {x : ℝ} {n : ℕ∞ω} :
     ContDiffAt ℝ n arccos x ↔ n = 0 ∨ x ≠ -1 ∧ x ≠ 1 := by
   refine Iff.trans ⟨fun h => ?_, fun h => ?_⟩ contDiffAt_arcsin_iff <;>
-    simpa [arccos] using (contDiffAt_const (c := π / 2)).sub h
+    simpa [arccos] using! (contDiffAt_const (c := π / 2)).sub h
 
 end Arccos
 

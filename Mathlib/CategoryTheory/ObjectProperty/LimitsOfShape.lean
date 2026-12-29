@@ -5,7 +5,6 @@ Authors: Joël Riou
 -/
 module
 
-public import Mathlib.CategoryTheory.ObjectProperty.Small
 public import Mathlib.CategoryTheory.Limits.Presentation
 
 import Mathlib.CategoryTheory.Adjunction.Limits
@@ -28,15 +27,6 @@ is essentially small.
 
 By requiring `P.limitsOfShape J ≤ P`, we introduce a typeclass
 `P.IsClosedUnderLimitsOfShape J`.
-
-
-## TODO
-
-* formalize the closure of `P` under finite limits (which require
-  iterating over `ℕ`), and more generally the closure under limits
-  indexed by a category whose type of arrows has a cardinality
-  that is bounded by a certain regular cardinal (@joelriou)
-
 -/
 
 @[expose] public section
@@ -51,7 +41,7 @@ variable {C D : Type*} [Category* C] [Category* D] (P : ObjectProperty C)
   (J : Type u') [Category.{v'} J]
   {J' : Type u''} [Category.{v''} J']
 
-/-- The property of objects that are *equal* to `limit F` for some
+/-- The property of objects that are _equal_ to `limit F` for some
 functor `F : J ⥤ C` where all `F.obj j` satisfy `P`. -/
 inductive strictLimitsOfShape : ObjectProperty C
   | limit (F : J ⥤ C) [HasLimit F] (hF : ∀ j, P (F.obj j)) :
@@ -60,14 +50,14 @@ inductive strictLimitsOfShape : ObjectProperty C
 variable {P} in
 lemma strictLimitsOfShape_monotone {Q : ObjectProperty C} (h : P ≤ Q) :
     P.strictLimitsOfShape J ≤ Q.strictLimitsOfShape J := by
-  rintro _ ⟨F, hF⟩
+  rintro - ⟨F, hF⟩
   exact ⟨F, fun j ↦ h _ (hF j)⟩
 
 @[simp]
 lemma strictLimitsOfShape_bot [Nonempty J] :
     strictLimitsOfShape (⊥ : ObjectProperty C) J = ⊥ := by
   rw [eq_bot_iff]
-  rintro _ ⟨_, h⟩
+  rintro - ⟨_, h⟩
   exact h (Classical.arbitrary J)
 
 /-- A structure expressing that `X : C` is the limit of a functor
@@ -177,8 +167,8 @@ instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [Locall
     ObjectProperty.Small.{w} (P.strictLimitsOfShape J) := by
   refine small_of_surjective
     (f := fun (F : { F : J ⥤ P.FullSubcategory // HasLimit (F ⋙ P.ι) }) ↦
-      (⟨_, letI := F.2; ⟨F.1 ⋙ P.ι, fun j ↦ (F.1.obj j).2⟩⟩)) ?_
-  rintro ⟨_, ⟨F, hF⟩⟩
+      (⟨_, letI := F.property; ⟨F.val ⋙ P.ι, fun j ↦ (F.val.obj j).property⟩⟩)) ?_
+  rintro ⟨-, ⟨F, hF⟩⟩
   exact ⟨⟨P.lift F hF, by assumption⟩, rfl⟩
 
 instance [ObjectProperty.Small.{w} P] [LocallySmall.{w} C] [Small.{w} J] [LocallySmall.{w} J] :
@@ -208,6 +198,13 @@ instance : IsClosedUnderLimitsOfShape (⊤ : ObjectProperty C) J where
   limitsOfShape_le _ _ := by trivial
 
 export IsClosedUnderLimitsOfShape (limitsOfShape_le)
+
+instance {ι : Type*} (P : ι → ObjectProperty C) [∀ i, (P i).IsClosedUnderLimitsOfShape J] :
+    (⨅ i, P i).IsClosedUnderLimitsOfShape J where
+  limitsOfShape_le := by
+    simp only [le_iInf_iff]
+    intro i
+    exact (limitsOfShape_monotone _ (iInf_le _ _)).trans (limitsOfShape_le (P i) J)
 
 section
 
@@ -247,7 +244,7 @@ variable {J} in
 lemma isClosedUnderLimitsOfShape_iff_of_equivalence (e : J ≌ J') :
     P.IsClosedUnderLimitsOfShape J ↔
       P.IsClosedUnderLimitsOfShape J' := by
-  simp only [isClosedUnderLimitsOfShape_iff, P.limitsOfShape_congr e]
+  simp [isClosedUnderLimitsOfShape_iff, P.limitsOfShape_congr e]
 
 variable {P J} in
 lemma IsClosedUnderLimitsOfShape.of_equivalence (e : J ≌ J')
@@ -264,8 +261,9 @@ lemma isClosedUnderLimitsOfShape_inverseImage_iff (P : ObjectProperty D)
     [P.IsClosedUnderIsomorphisms] (e : C ≌ D) :
     (P.inverseImage e.functor).IsClosedUnderLimitsOfShape J ↔ P.IsClosedUnderLimitsOfShape J := by
   refine ⟨fun H ↦ ?_, fun _ ↦ inferInstance⟩
-  convert (inferInstance :
-    ((P.inverseImage e.functor).inverseImage e.inverse).IsClosedUnderLimitsOfShape J)
+  convert
+    (inferInstance :
+      ((P.inverseImage e.functor).inverseImage e.inverse).IsClosedUnderLimitsOfShape J)
   ext X
   simpa using P.prop_iff_of_iso (e.counitIso.app X).symm
 

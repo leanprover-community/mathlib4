@@ -8,7 +8,6 @@ module
 public import Mathlib.Data.List.Perm.Lattice
 public import Mathlib.Data.Multiset.Filter
 public import Mathlib.Order.MinMax
-public import Mathlib.Logic.Pairwise
 
 /-!
 # Distributive lattice structure on multisets
@@ -29,7 +28,7 @@ assert_not_exists Monoid
 
 universe v
 
-open List Subtype Nat Function
+open List Nat Function
 
 variable {α : Type*} {β : Type v} {γ : Type*}
 
@@ -38,7 +37,7 @@ namespace Multiset
 section sub
 variable [DecidableEq α] {s t u : Multiset α} {a : α}
 
-/-! ### Union -/
+/-! ## Union -/
 
 /-- `s ∪ t` is the multiset such that the multiplicity of each `a` in it is the maximum of the
 multiplicity of `a` in `s` and `t`. This is the supremum of multisets. -/
@@ -69,19 +68,19 @@ lemma mem_union : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t :=
 lemma map_union [DecidableEq β] {f : α → β} (finj : Function.Injective f) {s t : Multiset α} :
     map f (s ∪ t) = map f s ∪ map f t :=
   Quotient.inductionOn₂ s t fun l₁ l₂ =>
-    congr_arg ofList (by rw [List.map_append, List.map_diff finj])
+    congr(ofList $(by rw [List.map_append, List.map_diff finj]))
 
 @[simp] lemma zero_union : 0 ∪ s = s := by simp [union_def, Multiset.zero_sub]
 @[simp] lemma union_zero : s ∪ 0 = s := by simp [union_def]
 
 @[simp]
 lemma count_union (a : α) (s t : Multiset α) : count a (s ∪ t) = max (count a s) (count a t) := by
-  simp [(· ∪ ·), union, Nat.sub_add_eq_max]
+  simp [union_def, Nat.sub_add_eq_max]
 
 @[simp] lemma filter_union (p : α → Prop) [DecidablePred p] (s t : Multiset α) :
-    filter p (s ∪ t) = filter p s ∪ filter p t := by simp [(· ∪ ·), union]
+    filter p (s ∪ t) = filter p s ∪ filter p t := by simp [union_def]
 
-/-! ### Intersection -/
+/-! ## Intersection -/
 
 /-- `s ∩ t` is the multiset such that the multiplicity of each `a` in it is the minimum of the
 multiplicity of `a` in `s` and `t`. This is the infimum of multisets. -/
@@ -92,38 +91,39 @@ def inter (s t : Multiset α) : Multiset α :=
 instance : Inter (Multiset α) := ⟨inter⟩
 
 @[simp] lemma inter_zero (s : Multiset α) : s ∩ 0 = 0 :=
-  Quot.inductionOn s fun l => congr_arg ofList l.bagInter_nil
+  Quot.inductionOn s fun l => congr(ofList $l.bagInter_nil)
 
 @[simp] lemma zero_inter (s : Multiset α) : 0 ∩ s = 0 :=
-  Quot.inductionOn s fun l => congr_arg ofList l.nil_bagInter
+  Quot.inductionOn s fun l => congr(ofList $l.nil_bagInter)
 
 @[simp]
 lemma cons_inter_of_pos (s : Multiset α) : a ∈ t → (a ::ₘ s) ∩ t = a ::ₘ s ∩ t.erase a :=
-  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr_arg ofList <| cons_bagInter_of_mem _ h
+  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr(ofList $(cons_bagInter_of_mem _ h))
 
 @[simp]
 lemma cons_inter_of_neg (s : Multiset α) : a ∉ t → (a ::ₘ s) ∩ t = s ∩ t :=
-  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr_arg ofList <| cons_bagInter_of_not_mem _ h
+  Quotient.inductionOn₂ s t fun _l₁ _l₂ h => congr(ofList $(cons_bagInter_of_notMem _ h))
 
 lemma inter_le_left : s ∩ t ≤ s :=
   Quotient.inductionOn₂ s t fun _l₁ _l₂ => bagInter_sublist_left.subperm
 
 lemma inter_le_right : s ∩ t ≤ t := by
   induction s using Multiset.induction_on generalizing t with
-  | empty => exact (zero_inter t).symm ▸ zero_le _
+  | zero => exact (zero_inter t).symm ▸ zero_le _
   | cons a s IH =>
     by_cases h : a ∈ t
     · simpa [h] using cons_le_cons a (IH (t := t.erase a))
     · simp [h, IH]
 
 lemma le_inter (h₁ : s ≤ t) (h₂ : s ≤ u) : s ≤ t ∩ u := by
-  revert s u; refine @(Multiset.induction_on t ?_ fun a t IH => ?_) <;> intro s u h₁ h₂
-  · simpa only [zero_inter] using h₁
-  by_cases h : a ∈ u
-  · rw [cons_inter_of_pos _ h, ← erase_le_iff_le_cons]
-    exact IH (erase_le_iff_le_cons.2 h₁) (erase_le_erase _ h₂)
-  · rw [cons_inter_of_neg _ h]
-    exact IH ((le_cons_of_notMem <| mt (mem_of_le h₂) h).1 h₁) h₂
+  induction t using Multiset.induction_on generalizing s u with
+  | zero => simpa using h₁
+  | cons a t IH =>
+    by_cases h : a ∈ u
+    · rw [cons_inter_of_pos _ h, ← erase_le_iff_le_cons]
+      exact IH (erase_le_iff_le_cons.2 h₁) (erase_le_erase _ h₂)
+    · rw [cons_inter_of_neg _ h]
+      exact IH ((le_cons_of_notMem <| mt (mem_of_le h₂) h).1 h₁) h₂
 
 @[simp]
 lemma mem_inter : a ∈ s ∩ t ↔ a ∈ s ∧ a ∈ t :=
@@ -156,7 +156,7 @@ lemma eq_union_right (h : s ≤ t) : s ∪ t = t := by rw [union_comm, eq_union_
 lemma union_le_add (s t : Multiset α) : s ∪ t ≤ s + t := union_le (le_add_right ..) (le_add_left ..)
 
 lemma union_add_distrib (s t u : Multiset α) : s ∪ t + u = s + u ∪ (t + u) := by
-  simpa [(· ∪ ·), union, eq_comm, Multiset.add_assoc, Multiset.add_left_inj] using
+  simpa [union_def, eq_comm, Multiset.add_assoc, Multiset.add_left_inj] using
     show s + u - (t + u) = s - t by
       rw [t.add_comm, Multiset.sub_add_eq_sub_sub, Multiset.add_sub_cancel_right]
 
@@ -194,7 +194,7 @@ lemma union_add_inter (s t : Multiset α) : s ∪ t + s ∩ t = s + t := by
 
 lemma sub_add_inter (s t : Multiset α) : s - t + s ∩ t = s := by
   rw [inter_comm]
-  revert s; refine Multiset.induction_on t (by simp) fun a t IH s => ?_
+  induction t using Multiset.induction_on generalizing s with | zero => simp | cons a t IH
   by_cases h : a ∈ s
   · rw [cons_inter_of_pos _ h, sub_cons, add_cons, IH, cons_erase h]
   · rw [cons_inter_of_neg _ h, sub_cons, erase_of_notMem h, IH]
@@ -227,8 +227,8 @@ theorem replicate_inter (n : ℕ) (x : α) (s : Multiset α) :
   ext y
   rw [count_inter, count_replicate, count_replicate]
   by_cases h : x = y
-  · simp only [h, if_true]
-  · simp only [h, if_false, Nat.zero_min]
+  · simp only [h, ite_true]
+  · simp only [h, ite_false, Nat.zero_min]
 
 @[simp]
 theorem inter_replicate (s : Multiset α) (n : ℕ) (x : α) :
@@ -246,7 +246,7 @@ theorem inter_add_sub_of_add_eq_add [DecidableEq α] {M N P Q : Multiset α} (h 
     simp_all only [Multiset.count_add]
   omega
 
-/-! ### Disjoint multisets -/
+/-! ## Disjoint multisets -/
 
 theorem disjoint_left {s t : Multiset α} : Disjoint s t ↔ ∀ {a}, a ∈ s → a ∉ t := by
   refine ⟨fun h a hs ht ↦ ?_, fun h u hs ht ↦ ?_⟩

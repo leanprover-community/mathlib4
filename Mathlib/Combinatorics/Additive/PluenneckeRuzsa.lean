@@ -5,13 +5,12 @@ Authors: Yaël Dillies, George Shakan
 -/
 module
 
-public import Mathlib.Algebra.Order.Field.Rat
-public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
 public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
-public import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+
+import Mathlib.Combinatorics.Enumerative.DoubleCounting
 
 /-!
 # The Plünnecke-Ruzsa inequality
@@ -28,8 +27,8 @@ inequality.
 
 ## References
 
-* [Giorgis Petridis, *The Plünnecke-Ruzsa inequality: an overview*][petridis2014]
-* [Terence Tao, Van Vu, *Additive Combinatorics*][tao-vu]
+* {cite "petridis2014"}[Giorgis Petridis, _The Plünnecke-Ruzsa inequality: an overview_]
+* {cite "tao-vu"}[Terence Tao, Van Vu, _Additive Combinatorics_]
 
 ## See also
 
@@ -49,8 +48,8 @@ variable [Group G] {A B C : Finset G}
 
 /-! ### Noncommutative Ruzsa triangle inequality -/
 
-/-- **Ruzsa's triangle inequality**. Division version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Subtraction version. -/]
+/-- *Ruzsa's triangle inequality*. Division version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Subtraction version. -/]
 theorem ruzsa_triangle_inequality_div_div_div (A B C : Finset G) :
     #(A / C) * #B ≤ #(A / B) * #(C / B) := by
   rw [← card_product (A / B), ← mul_one #((A / B) ×ˢ (C / B))]
@@ -64,54 +63,52 @@ theorem ruzsa_triangle_inequality_div_div_div (A B C : Finset G) :
     · exact div_right_injective (Prod.ext_iff.1 h).1
   · exact ((mem_bipartiteBelow _).1 hv).2
 
-/-- **Ruzsa's triangle inequality**. Mulinv-mulinv-mulinv version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Addneg-addneg-addneg version. -/]
+/-- *Ruzsa's triangle inequality*. Mulinv-mulinv-mulinv version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Addneg-addneg-addneg version. -/]
 theorem ruzsa_triangle_inequality_mulInv_mulInv_mulInv (A B C : Finset G) :
     #(A * C⁻¹) * #B ≤ #(A * B⁻¹) * #(C * B⁻¹) := by
   simpa [div_eq_mul_inv] using ruzsa_triangle_inequality_div_div_div A B C
 
-/-- **Ruzsa's triangle inequality**. Invmul-invmul-invmul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Negadd-negadd-negadd version. -/]
+/-- *Ruzsa's triangle inequality*. Invmul-invmul-invmul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Negadd-negadd-negadd version. -/]
 theorem ruzsa_triangle_inequality_invMul_invMul_invMul (A B C : Finset G) :
     #B * #(A⁻¹ * C) ≤ #(B⁻¹ * A) * #(B⁻¹ * C) := by
   simpa [mul_comm, div_eq_mul_inv, ← map_op_mul, ← map_op_inv] using
     ruzsa_triangle_inequality_div_div_div (G := Gᵐᵒᵖ) (C.map opEquiv.toEmbedding)
       (B.map opEquiv.toEmbedding) (A.map opEquiv.toEmbedding)
 
-
-/-- **Ruzsa's triangle inequality**. Div-mul-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Sub-add-add version. -/]
+/-- *Ruzsa's triangle inequality*. Div-mul-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Sub-add-add version. -/]
 theorem ruzsa_triangle_inequality_div_mul_mul (A B C : Finset G) :
     #(A / C) * #B ≤ #(A * B) * #(C * B) := by
   simpa using ruzsa_triangle_inequality_div_div_div A B⁻¹ C
 
-/-- **Ruzsa's triangle inequality**. Mulinv-mul-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Addneg-add-add version. -/]
+/-- *Ruzsa's triangle inequality*. Mulinv-mul-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Addneg-add-add version. -/]
 theorem ruzsa_triangle_inequality_mulInv_mul_mul (A B C : Finset G) :
     #(A * C⁻¹) * #B ≤ #(A * B) * #(C * B) := by
   simpa using ruzsa_triangle_inequality_mulInv_mulInv_mulInv A B⁻¹ C
 
-/-- **Ruzsa's triangle inequality**. Invmul-mul-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Negadd-add-add version. -/]
+/-- *Ruzsa's triangle inequality*. Invmul-mul-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Negadd-add-add version. -/]
 theorem ruzsa_triangle_inequality_invMul_mul_mul (A B C : Finset G) :
     #B * #(A⁻¹ * C) ≤ #(B * A) * #(B * C) := by
   simpa using ruzsa_triangle_inequality_invMul_invMul_invMul A B⁻¹ C
 
-
-/-- **Ruzsa's triangle inequality**. Mul-div-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Add-sub-add version. -/]
+/-- *Ruzsa's triangle inequality*. Mul-div-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Add-sub-add version. -/]
 theorem ruzsa_triangle_inequality_mul_div_mul (A B C : Finset G) :
     #B * #(A * C) ≤ #(B / A) * #(B * C) := by
   simpa [div_eq_mul_inv] using ruzsa_triangle_inequality_invMul_mul_mul A⁻¹ B C
 
-/-- **Ruzsa's triangle inequality**. Mul-mulinv-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Add-addneg-add version. -/]
+/-- *Ruzsa's triangle inequality*. Mul-mulinv-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Add-addneg-add version. -/]
 theorem ruzsa_triangle_inequality_mul_mulInv_mul (A B C : Finset G) :
     #B * #(A * C) ≤ #(B * A⁻¹) * #(B * C) := by
   simpa [div_eq_mul_inv] using ruzsa_triangle_inequality_mul_div_mul A B C
 
-/-- **Ruzsa's triangle inequality**. Mul-mul-invmul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Add-add-negadd version. -/]
+/-- *Ruzsa's triangle inequality*. Mul-mul-invmul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Add-add-negadd version. -/]
 theorem ruzsa_triangle_inequality_mul_mul_invMul (A B C : Finset G) :
     #(A * C) * #B ≤ #(A * B) * #(C⁻¹ * B) := by
   simpa using ruzsa_triangle_inequality_mulInv_mul_mul A B C⁻¹
@@ -173,8 +170,8 @@ private theorem mul_aux (hA : A.Nonempty) (hAB : A ⊆ B)
     (div_le_div_iff₀ hA₀ hA₀').1
       (h _ <| mem_erase_of_ne_of_mem hA'.ne_empty <| mem_powerset.2 <| hAA'.trans hAB)
 
-/-- **Ruzsa's triangle inequality**. Multiplication version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Addition version. -/]
+/-- *Ruzsa's triangle inequality*. Multiplication version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Addition version. -/]
 theorem ruzsa_triangle_inequality_mul_mul_mul (A B C : Finset G) :
     #(A * C) * #B ≤ #(A * B) * #(B * C) := by
   obtain rfl | hB := B.eq_empty_or_nonempty
@@ -182,7 +179,7 @@ theorem ruzsa_triangle_inequality_mul_mul_mul (A B C : Finset G) :
   have hB' : B ∈ B.powerset.erase ∅ := mem_erase_of_ne_of_mem hB.ne_empty (mem_powerset_self _)
   obtain ⟨U, hU, hUA⟩ :=
     exists_min_image (B.powerset.erase ∅) (fun U ↦ #(U * A) / #U : _ → ℚ≥0) ⟨B, hB'⟩
-  rw [mem_erase, mem_powerset, ← nonempty_iff_ne_empty] at hU
+  rw [mem_erase, mem_powerset, ne_empty_iff_nonempty] at hU
   refine cast_le.1 (?_ : (_ : ℚ≥0) ≤ _)
   push_cast
   rw [← le_div_iff₀ (cast_pos.2 hB.card_pos), mul_div_right_comm, mul_comm _ B]
@@ -191,22 +188,22 @@ theorem ruzsa_triangle_inequality_mul_mul_mul (A B C : Finset G) :
     ← mul_assoc, mul_comm _ C]
   exact mod_cast pluennecke_petridis_inequality_mul C (mul_aux hU.1 hU.2 hUA)
 
-/-- **Ruzsa's triangle inequality**. Mul-div-div version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Add-sub-sub version. -/]
+/-- *Ruzsa's triangle inequality*. Mul-div-div version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Add-sub-sub version. -/]
 theorem ruzsa_triangle_inequality_mul_div_div (A B C : Finset G) :
     #(A * C) * #B ≤ #(A / B) * #(B / C) := by
   rw [div_eq_mul_inv, ← card_inv B, ← card_inv (B / C), inv_div', div_inv_eq_mul]
   exact ruzsa_triangle_inequality_mul_mul_mul _ _ _
 
-/-- **Ruzsa's triangle inequality**. Div-mul-div version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Sub-add-sub version. -/]
+/-- *Ruzsa's triangle inequality*. Div-mul-div version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Sub-add-sub version. -/]
 theorem ruzsa_triangle_inequality_div_mul_div (A B C : Finset G) :
     #(A / C) * #B ≤ #(A * B) * #(B / C) := by
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact ruzsa_triangle_inequality_mul_mul_mul _ _ _
 
-/-- **Ruzsa's triangle inequality**. Div-div-mul version. -/
-@[to_additive /-- **Ruzsa's triangle inequality**. Sub-sub-add version. -/]
+/-- *Ruzsa's triangle inequality*. Div-div-mul version. -/
+@[to_additive /-- *Ruzsa's triangle inequality*. Sub-sub-add version. -/]
 theorem card_div_mul_le_card_div_mul_card_mul (A B C : Finset G) :
     #(A / C) * #B ≤ #(A / B) * #(B * C) := by
   rw [← div_inv_eq_mul, div_eq_mul_inv]
@@ -229,16 +226,16 @@ private lemma card_mul_pow_le (hAB : ∀ A' ⊆ A, #(A * B) * #A' ≤ #(A' * B) 
       _ ≤ #(A * B) * ((#(A * B) / #A) ^ n * #A) := by rw [mul_comm _ A]; gcongr
       _ = (#(A * B) / #A) ^ (n + 1) * #A * #A := by simp [field, pow_add]
 
-/-- The **Plünnecke-Ruzsa inequality**. Multiplication version. Note that this is genuinely harder
+/-- The *Plünnecke-Ruzsa inequality*. Multiplication version. Note that this is genuinely harder
 than the division version because we cannot use a double counting argument. -/
-@[to_additive /-- The **Plünnecke-Ruzsa inequality**. Addition version. Note that this is genuinely
+@[to_additive /-- The *Plünnecke-Ruzsa inequality*. Addition version. Note that this is genuinely
 harder than the subtraction version because we cannot use a double counting argument. -/]
 theorem pluennecke_ruzsa_inequality_pow_div_pow_mul (hA : A.Nonempty) (B : Finset G) (m n : ℕ) :
     #(B ^ m / B ^ n) ≤ (#(A * B) / #A : ℚ≥0) ^ (m + n) * #A := by
   have hA' : A ∈ A.powerset.erase ∅ := mem_erase_of_ne_of_mem hA.ne_empty (mem_powerset_self _)
   obtain ⟨C, hC, hCmin⟩ :=
     exists_min_image (A.powerset.erase ∅) (fun C ↦ #(C * B) / #C : _ → ℚ≥0) ⟨A, hA'⟩
-  rw [mem_erase, mem_powerset, ← nonempty_iff_ne_empty] at hC
+  rw [mem_erase, mem_powerset, ne_empty_iff_nonempty] at hC
   obtain ⟨hC, hCA⟩ := hC
   refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℚ≥0) < #C)
   calc
@@ -250,24 +247,24 @@ theorem pluennecke_ruzsa_inequality_pow_div_pow_mul (hA : A.Nonempty) (B : Finse
     _ = (#(C * B) / #C) ^ (m + n) * #C * #C := by ring
     _ ≤ (#(A * B) / #A) ^ (m + n) * #A * #C := by gcongr (?_ ^ _) * #?_ * _; exact hCmin _ hA'
 
-/-- The **Plünnecke-Ruzsa inequality**. Division version. -/
-@[to_additive /-- The **Plünnecke-Ruzsa inequality**. Subtraction version. -/]
+/-- The *Plünnecke-Ruzsa inequality*. Division version. -/
+@[to_additive /-- The *Plünnecke-Ruzsa inequality*. Subtraction version. -/]
 theorem pluennecke_ruzsa_inequality_pow_div_pow_div (hA : A.Nonempty) (B : Finset G) (m n : ℕ) :
     #(B ^ m / B ^ n) ≤ (#(A / B) / #A : ℚ≥0) ^ (m + n) * #A := by
   rw [← card_inv, inv_div', ← inv_pow, ← inv_pow, div_eq_mul_inv A]
   exact pluennecke_ruzsa_inequality_pow_div_pow_mul hA _ _ _
 
-/-- Special case of the **Plünnecke-Ruzsa inequality**. Multiplication version. -/
-@[to_additive /-- Special case of the **Plünnecke-Ruzsa inequality**. Addition version. -/]
+/-- Special case of the *Plünnecke-Ruzsa inequality*. Multiplication version. -/
+@[to_additive /-- Special case of the *Plünnecke-Ruzsa inequality*. Addition version. -/]
 theorem pluennecke_ruzsa_inequality_pow_mul (hA : A.Nonempty) (B : Finset G) (n : ℕ) :
     #(B ^ n) ≤ (#(A * B) / #A : ℚ≥0) ^ n * #A := by
-  simpa only [_root_.pow_zero, div_one] using pluennecke_ruzsa_inequality_pow_div_pow_mul hA _ _ 0
+  simpa only [_root_.pow_zero, div_one] using! pluennecke_ruzsa_inequality_pow_div_pow_mul hA _ _ 0
 
-/-- Special case of the **Plünnecke-Ruzsa inequality**. Division version. -/
-@[to_additive /-- Special case of the **Plünnecke-Ruzsa inequality**. Subtraction version. -/]
+/-- Special case of the *Plünnecke-Ruzsa inequality*. Division version. -/
+@[to_additive /-- Special case of the *Plünnecke-Ruzsa inequality*. Subtraction version. -/]
 theorem pluennecke_ruzsa_inequality_pow_div (hA : A.Nonempty) (B : Finset G) (n : ℕ) :
     #(B ^ n) ≤ (#(A / B) / #A : ℚ≥0) ^ n * #A := by
-  simpa only [_root_.pow_zero, div_one] using pluennecke_ruzsa_inequality_pow_div_pow_div hA _ _ 0
+  simpa only [_root_.pow_zero, div_one] using! pluennecke_ruzsa_inequality_pow_div_pow_div hA _ _ 0
 
 end CommGroup
 end Finset

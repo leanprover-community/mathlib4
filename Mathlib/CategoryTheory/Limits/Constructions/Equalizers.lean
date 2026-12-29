@@ -5,10 +5,9 @@ Authors: Bhavik Mehta, Andrew Yang
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.Equalizers
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
+
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 
 /-!
 # Constructing equalizers from pullbacks and binary products.
@@ -19,7 +18,6 @@ TODO: generalize universe
 -/
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -47,21 +45,22 @@ abbrev pullbackFst (F : WalkingParallelPair ⥤ C) :
     constructEqualizer F ⟶ F.obj WalkingParallelPair.zero :=
   pullback.fst _ _
 
-set_option backward.isDefEq.respectTransparency false in
 theorem pullbackFst_eq_pullback_snd (F : WalkingParallelPair ⥤ C) :
     pullbackFst F = pullback.snd _ _ := by
-  convert (eq_whisker pullback.condition Limits.prod.fst :
+  convert
+    (eq_whisker pullback.condition Limits.prod.fst :
       (_ : constructEqualizer F ⟶ F.obj WalkingParallelPair.zero) = _) <;> simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Define the equalizing cone -/
 abbrev equalizerCone (F : WalkingParallelPair ⥤ C) : Cone F :=
   Cone.ofFork
     (Fork.ofι (pullbackFst F)
       (by
         conv_rhs => rw [pullbackFst_eq_pullback_snd]
-        convert (eq_whisker pullback.condition Limits.prod.snd :
-          (_ : constructEqualizer F ⟶ F.obj WalkingParallelPair.one) = _) using 1 <;> simp))
+        convert
+          (eq_whisker pullback.condition Limits.prod.snd :
+            (_ : constructEqualizer F ⟶ F.obj WalkingParallelPair.one) = _) using
+          1 <;> simp))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Show the equalizing cone is a limit -/
@@ -97,13 +96,13 @@ lemma preservesEqualizers_of_preservesPullbacks_and_binaryProducts
     [PreservesLimitsOfShape (Discrete WalkingPair) G] [PreservesLimitsOfShape WalkingCospan G] :
     PreservesLimitsOfShape WalkingParallelPair G :=
   ⟨fun {K} =>
-    preservesLimit_of_preserves_limit_cone (equalizerConeIsLimit K) <|
+    preservesLimit_of_preserves_limit_cone (equalizerConeIsLimit K)
       { lift := fun c => by
           refine pullback.lift ?_ ?_ ?_ ≫ (PreservesPullback.iso _ _ _ ).inv
           · exact c.π.app WalkingParallelPair.zero
           · exact c.π.app WalkingParallelPair.zero
           apply (mapIsLimitOfPreservesOfIsLimit G _ _ (prodIsProd _ _)).hom_ext
-          rintro (_ | _)
+          rintro (- | -)
           · simp only [Category.assoc, ← G.map_comp, prod.lift_fst, BinaryFan.π_app_left,
               BinaryFan.mk_fst]
           · simp only [BinaryFan.π_app_right, BinaryFan.mk_snd, Category.assoc, ← G.map_comp,
@@ -112,7 +111,7 @@ lemma preservesEqualizers_of_preservesPullbacks_and_binaryProducts
               (c.π.naturality WalkingParallelPairHom.left).symm.trans
                 (c.π.naturality WalkingParallelPairHom.right)
         fac := fun c j => by
-          rcases j with (_ | _) <;>
+          rcases j with (- | -) <;>
             simp only [Category.comp_id, PreservesPullback.iso_inv_fst, Cone.ofFork_π, G.map_comp,
               PreservesPullback.iso_inv_fst_assoc, Functor.mapCone_π_app, eqToHom_refl,
               Category.assoc, Fork.ofι_π_app, pullback.lift_fst, pullback.lift_fst_assoc]
@@ -141,20 +140,21 @@ abbrev pushoutInl (F : WalkingParallelPair ⥤ C) :
     F.obj WalkingParallelPair.one ⟶ constructCoequalizer F :=
   pushout.inl _ _
 
-set_option backward.isDefEq.respectTransparency false in
 theorem pushoutInl_eq_pushout_inr (F : WalkingParallelPair ⥤ C) :
     pushoutInl F = pushout.inr _ _ := by
-  convert (whisker_eq Limits.coprod.inl pushout.condition :
-    (_ : F.obj _ ⟶ constructCoequalizer _) = _) <;> simp
+  convert
+      (whisker_eq Limits.coprod.inl pushout.condition : (_ : F.obj _ ⟶ constructCoequalizer _) = _)
+    <;> simp
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Define the equalizing cocone -/
 abbrev coequalizerCocone (F : WalkingParallelPair ⥤ C) : Cocone F :=
   Cocone.ofCofork
     (Cofork.ofπ (pushoutInl F) (by
         conv_rhs => rw [pushoutInl_eq_pushout_inr]
-        convert (whisker_eq Limits.coprod.inr pushout.condition :
-          (_ : F.obj _ ⟶ constructCoequalizer _) = _) using 1 <;> simp))
+        convert
+          (whisker_eq Limits.coprod.inr pushout.condition :
+            (_ : F.obj _ ⟶ constructCoequalizer _) = _) using
+          1 <;> simp))
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Show the equalizing cocone is a colimit -/
@@ -193,13 +193,13 @@ lemma preservesCoequalizers_of_preservesPushouts_and_binaryCoproducts [HasBinary
     [HasPushouts C] [PreservesColimitsOfShape (Discrete WalkingPair) G]
     [PreservesColimitsOfShape WalkingSpan G] : PreservesColimitsOfShape WalkingParallelPair G :=
   ⟨fun {K} =>
-    preservesColimit_of_preserves_colimit_cocone (coequalizerCoconeIsColimit K) <|
+    preservesColimit_of_preserves_colimit_cocone (coequalizerCoconeIsColimit K)
       { desc := fun c => by
           refine (PreservesPushout.iso _ _ _).inv ≫ pushout.desc ?_ ?_ ?_
           · exact c.ι.app WalkingParallelPair.one
           · exact c.ι.app WalkingParallelPair.one
           apply (mapIsColimitOfPreservesOfIsColimit G _ _ (coprodIsCoprod _ _)).hom_ext
-          rintro (_ | _)
+          rintro (- | -)
           · simp only [BinaryCofan.ι_app_left, BinaryCofan.mk_inl, ←
               G.map_comp_assoc, coprod.inl_desc]
           · simp only [BinaryCofan.ι_app_right, BinaryCofan.mk_inr, ←
@@ -208,7 +208,7 @@ lemma preservesCoequalizers_of_preservesPushouts_and_binaryCoproducts [HasBinary
               (c.ι.naturality WalkingParallelPairHom.left).trans
                 (c.ι.naturality WalkingParallelPairHom.right).symm
         fac := fun c j => by
-          rcases j with (_ | _) <;>
+          rcases j with (- | -) <;>
             simp only [Functor.mapCocone_ι_app, Cocone.ofCofork_ι, Category.id_comp,
               eqToHom_refl, Category.assoc, Functor.map_comp, Cofork.ofπ_ι_app, pushout.inl_desc,
               PreservesPushout.inl_iso_inv_assoc]

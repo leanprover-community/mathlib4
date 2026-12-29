@@ -5,8 +5,8 @@ Authors: Leopold Mayer
 -/
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
 
 /-!
 # Biproducts in functor categories
@@ -27,7 +27,7 @@ variable {D : Type*} [Category* D]
 variable (F G : D ⥤ C)
 
 /-- The binary bicone associated to the biproduct of functors `F` and `G` -/
-@[simps]
+@[simps, implicit_reducible]
 def pointwiseBinaryBicone : BinaryBicone F G where
   pt :=
     { obj P := F.obj P ⊞ G.obj P

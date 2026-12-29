@@ -5,9 +5,9 @@ Authors: Yaël Dillies
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Algebra.Module.BigOperators
+
+import Mathlib.Algebra.Module.BigOperators
 
 /-!
 # Inclusion-exclusion principle
@@ -28,6 +28,7 @@ the sets.
 ## Main declarations
 
 Per the above explanation, this file contains the following variants of inclusion-exclusion:
+
 * `Finset.inclusion_exclusion_sum_biUnion`: Sum of a function over a finite union of sets
 * `Finset.inclusion_exclusion_card_biUnion`: Cardinality of a finite union of sets
 * `Finset.inclusion_exclusion_sum_inf_compl`: Sum of a function over a finite intersection of
@@ -61,7 +62,7 @@ lemma prod_indicator_biUnion_sub_indicator (hs : s.Nonempty) (S : ι → Set α)
     have ha : a ∉ S i := by aesop
     exact prod_eq_zero hi <| by simp [*, -coe_biUnion]
 
-/-- **Inclusion-exclusion principle**, indicator version over a finite union of sets. -/
+/-- *Inclusion-exclusion principle*, indicator version over a finite union of sets. -/
 lemma indicator_biUnion_eq_sum_powerset (s : Finset ι) (S : ι → Set α) (f : α → G) (a : α) :
     Set.indicator (⋃ i ∈ s, S i) f a = ∑ t ∈ s.powerset with t.Nonempty,
       (-1) ^ (#t + 1) • Set.indicator (⋂ i ∈ t, S i) f a := by
@@ -83,7 +84,7 @@ lemma indicator_biUnion_eq_sum_powerset (s : Finset ι) (S : ι → Set α) (f :
   rw [← sub_eq_zero]
   calc
     Set.indicator (⋃ i ∈ s, S i) f a - ∑ t ∈ s.powerset with t.Nonempty,
-      (-1) ^ (#t + 1) • Set.indicator (⋂ i ∈ t.1, S i) f a
+      (-1) ^ (#t + 1) • Set.indicator (⋂ i ∈ t.val, S i) f a
     _ = ∑ t ∈ s.powerset with t.Nonempty, (-1) ^ #t • Set.indicator (⋂ i ∈ t, S i) f a +
         ∑ t ∈ s.powerset with ¬ t.Nonempty, (-1) ^ #t • Set.indicator (⋂ i ∈ t, S i) f a := by
       simp [sub_eq_neg_add, ← sum_neg_distrib, filter_eq', pow_succ, ha]
@@ -105,23 +106,24 @@ variable [DecidableEq α]
 
 lemma prod_indicator_biUnion_finset_sub_indicator (hs : s.Nonempty) (S : ι → Finset α) (a : α) :
     ∏ i ∈ s, (Set.indicator (s.biUnion S) 1 a - Set.indicator (S i) 1 a) = (0 : ℤ) := by
-  convert prod_indicator_biUnion_sub_indicator hs (fun i ↦ S i) a
+  convert! prod_indicator_biUnion_sub_indicator hs (fun i ↦ S i) a
   simp
 
-/-- **Inclusion-exclusion principle** for the sum of a function over a union.
+set_option backward.isDefEq.respectTransparency false in
+/-- *Inclusion-exclusion principle* for the sum of a function over a union.
 
 The sum of a function `f` over the union of the `S i` over `i ∈ s` is the alternating sum of the
 sums of `f` over the intersections of the `S i`. -/
 theorem inclusion_exclusion_sum_biUnion (s : Finset ι) (S : ι → Finset α) (f : α → G) :
     ∑ a ∈ s.biUnion S, f a = ∑ t : s.powerset.filter (·.Nonempty),
-      (-1) ^ (#t.1 + 1) • ∑ a ∈ t.1.inf' (mem_filter.1 t.2).2 S, f a := by
+      (-1) ^ (#t.val + 1) • ∑ a ∈ t.val.inf' (mem_filter.1 t.property).2 S, f a := by
   classical
   rw [← sub_eq_zero]
   calc
     ∑ a ∈ s.biUnion S, f a - ∑ t : s.powerset.filter (·.Nonempty),
-      (-1) ^ (#t.1 + 1) • ∑ a ∈ t.1.inf' (mem_filter.1 t.2).2 S, f a
+      (-1) ^ (#t.val + 1) • ∑ a ∈ t.val.inf' (mem_filter.1 t.property).2 S, f a
       = ∑ t : s.powerset.filter (·.Nonempty),
-          (-1) ^ #t.1 • ∑ a ∈ t.1.inf' (mem_filter.1 t.2).2 S, f a +
+          (-1) ^ #t.val • ∑ a ∈ t.val.inf' (mem_filter.1 t.property).2 S, f a +
           ∑ t ∈ s.powerset.filter (¬ ·.Nonempty), (-1) ^ #t • ∑ a ∈ s.biUnion S, f a := by
       simp [sub_eq_neg_add, ← sum_neg_distrib, filter_eq', pow_succ]
     _ = ∑ t ∈ s.powerset, (-1) ^ #t •
@@ -146,18 +148,18 @@ theorem inclusion_exclusion_sum_biUnion (s : Finset ι) (S : ι → Finset α) (
       obtain rfl | hs := s.eq_empty_or_nonempty <;>
         simp [-coe_biUnion, prod_indicator_biUnion_finset_sub_indicator, *]
 
-/-- **Inclusion-exclusion principle** for the cardinality of a union.
+/-- *Inclusion-exclusion principle* for the cardinality of a union.
 
 The cardinality of the union of the `S i` over `i ∈ s` is the alternating sum of the cardinalities
 of the intersections of the `S i`. -/
 theorem inclusion_exclusion_card_biUnion (s : Finset ι) (S : ι → Finset α) :
     #(s.biUnion S) = ∑ t : s.powerset.filter (·.Nonempty),
-      (-1 : ℤ) ^ (#t.1 + 1) * #(t.1.inf' (mem_filter.1 t.2).2 S) := by
+      (-1 : ℤ) ^ (#t.val + 1) * #(t.val.inf' (mem_filter.1 t.property).2 S) := by
   simpa using inclusion_exclusion_sum_biUnion (G := ℤ) s S (f := 1)
 
 variable [Fintype α]
 
-/-- **Inclusion-exclusion principle** for the sum of a function over an intersection of complements.
+/-- *Inclusion-exclusion principle* for the sum of a function over an intersection of complements.
 
 The sum of a function `f` over the intersection of the complements of the `S i` over `i ∈ s` is the
 alternating sum of the sums of `f` over the intersections of the `S i`. -/
@@ -174,7 +176,7 @@ theorem inclusion_exclusion_sum_inf_compl (s : Finset ι) (S : ι → Finset α)
         sub_eq_add_neg, pow_succ]
     _ = ∑ t ∈ s.powerset, (-1) ^ #t • ∑ a ∈ t.inf S, f a := sum_filter_not_add_sum_filter ..
 
-/-- **Inclusion-exclusion principle** for the cardinality of an intersection of complements.
+/-- *Inclusion-exclusion principle* for the cardinality of an intersection of complements.
 
 The cardinality of the intersection of the complements of the `S i` over `i ∈ s` is the
 alternating sum of the cardinalities of the intersections of the `S i`. -/

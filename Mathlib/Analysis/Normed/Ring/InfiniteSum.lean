@@ -5,9 +5,10 @@ Authors: Anatole Dedecker
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.InfiniteSum
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Analysis.Normed.Ring.Lemmas
+
+import Mathlib.Analysis.Normed.Group.InfiniteSum
+import Mathlib.Topology.Algebra.InfiniteSum.Real
 
 /-! # Multiplying two infinite sums in a normed ring
 
@@ -22,14 +23,13 @@ We first establish results about arbitrary index types, `ι` and `ι'`, and then
 
 public section
 
-
 variable {R : Type*} {ι : Type*} {ι' : Type*} [NormedRing R]
 
 open scoped Topology
 
 open Finset Filter
 
-/-! ### Arbitrary index types -/
+/-! ## Arbitrary index types -/
 
 theorem Summable.mul_of_nonneg {f : ι → ℝ} {g : ι' → ℝ} (hf : Summable f) (hg : Summable g)
     (hf' : 0 ≤ f) (hg' : 0 ≤ g) : Summable fun x : ι × ι' => f x.1 * g x.2 :=
@@ -58,12 +58,14 @@ theorem summable_mul_of_summable_norm' {f : ι → R} {g : ι' → R}
   rw [← prod_atTop_atTop_eq]
   have := Tendsto.prodMap h'f.hasSum h'g.hasSum
   rw [← nhds_prod_eq] at this
-  convert ((continuous_mul (M := R)).continuousAt
-      (x := (∑' (i : ι), f i, ∑' (j : ι'), g j))).tendsto.comp this with p
+  convert!
+    ((continuous_mul (M := R)).continuousAt (x := (∑' (i : ι), f i, ∑' (j : ι'), g j))).tendsto.comp
+      this with
+    p
   simp [sum_product, ← mul_sum, ← sum_mul]
 
 /-- Product of two infinite sums indexed by arbitrary types.
-See also `tsum_mul_tsum` if `f` and `g` are *not* absolutely summable, and
+See also `tsum_mul_tsum` if `f` and `g` are _not_ absolutely summable, and
 `tsum_mul_tsum_of_summable_norm'` when the space is not complete. -/
 theorem tsum_mul_tsum_of_summable_norm [CompleteSpace R] {f : ι → R} {g : ι' → R}
     (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) :
@@ -76,7 +78,7 @@ theorem tsum_mul_tsum_of_summable_norm' {f : ι → R} {g : ι' → R}
     ((∑' x, f x) * ∑' y, g y) = ∑' z : ι × ι', f z.1 * g z.2 :=
   h'f.tsum_mul_tsum h'g (summable_mul_of_summable_norm' hf h'f hg h'g)
 
-/-! ### `ℕ`-indexed families (Cauchy product)
+/-! ## `ℕ`-indexed families (Cauchy product)
 
 We prove two versions of the Cauchy product formula. The first one is
 `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm`, where the `n`-th term is a sum over
@@ -84,7 +86,8 @@ We prove two versions of the Cauchy product formula. The first one is
 In order to avoid `Nat` subtraction, we also provide
 `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm`,
 where the `n`-th term is a sum over all pairs `(k, l)` such that `k+l=n`, which corresponds to the
-`Finset` `Finset.antidiagonal n`. -/
+`Finset` `Finset.antidiagonal n`.
+-/
 
 section Nat
 
@@ -111,7 +114,7 @@ theorem summable_sum_mul_antidiagonal_of_summable_norm' {f g : ℕ → R}
 /-- The Cauchy product formula for the product of two infinite sums indexed by `ℕ`,
 expressed by summing on `Finset.antidiagonal`.
 See also `tsum_mul_tsum_eq_tsum_sum_antidiagonal` if `f` and `g` are
-*not* absolutely summable, and `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm'`
+_not_ absolutely summable, and `tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm'`
 when the space is not complete. -/
 theorem tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm [CompleteSpace R] {f g : ℕ → R}
     (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) :
@@ -174,4 +177,4 @@ lemma summable_of_absolute_convergence_real {f : ℕ → ℝ} :
   | ⟨r, hr⟩ => by
     refine .of_norm ⟨r, (hasSum_iff_tendsto_nat_of_nonneg ?_ _).2 ?_⟩
     · exact fun i ↦ norm_nonneg _
-    · simpa only using hr
+    · simpa only using! hr

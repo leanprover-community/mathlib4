@@ -9,7 +9,6 @@ public import Mathlib.Topology.Category.LightProfinite.AsLimit
 public import Mathlib.Topology.Category.Profinite.Extend
 
 /-!
-
 # Extending cones in `LightProfinite`
 
 Let `(Sₙ)_{n : ℕᵒᵖ}` be a sequential inverse system of finite sets and let `S` be
@@ -88,8 +87,6 @@ theorem functorOp_final (hc : IsLimit c) [∀ i, Epi (c.π.app i)] : Final (func
   have := functor_initial c hc
   have : ((StructuredArrow.toCostructuredArrow toLightProfinite c.pt)).IsEquivalence :=
     (inferInstance : (structuredArrowOpEquivalence _ _).functor.IsEquivalence)
-  have : (functor c).rightOp.Final :=
-    inferInstanceAs ((opOpEquivalence ℕ).inverse ⋙ (functor c).op).Final
   exact Functor.final_comp (functor c).rightOp _
 
 section Limit
@@ -142,8 +139,7 @@ def cocone (S : LightProfinite) :
     app := fun i ↦ G.map i.hom
     naturality := fun _ _ f ↦ (by
       have := f.w
-      simp only [op_obj, const_obj_obj, op_map, CostructuredArrow.right_eq_id, const_obj_map,
-        Category.comp_id] at this
+      simp only [op_obj, op_map] at this
       simp only [comp_obj, CostructuredArrow.proj_obj, op_obj, const_obj_obj, Functor.comp_map,
         CostructuredArrow.proj_map, op_map, ← map_comp, this, const_obj_map, Category.comp_id]) }
 

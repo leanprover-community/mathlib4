@@ -1,9 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.Notation
+module
 
-/-! ## Tests for the differential geometry elaborators for spheres in metric spaces
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.Notation
 
-**Note.**
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+/-! # Tests for the differential geometry elaborators for spheres in metric spaces
+
+*Note.*
 This file also acts as a test for the delaborators corresponding to the custom elaborators,
 so the resulting test output often does not show the inferred model with corners.
 As that output is also tested elsewhere, this is fine.
@@ -32,7 +37,7 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] {J : Model
 
 variable {g : Circle → N} {h : E'' → Circle} {k : Circle → ℝ} {y : Circle}
 
-/-- info: ContMDiff (𝓡 1) J 2 g : Prop -/
+/-- info: CMDiff 2 g : Prop -/
 #guard_msgs in
 #check CMDiff 2 g
 
@@ -124,22 +129,22 @@ end
 variable {f : (Metric.sphere (0 : E'') 1) → ℝ} {g : M → (Metric.sphere (0 : E'') 1)}
 
 variable [Fact (Module.finrank ℝ E'' = n + 1)] in
-/-- info: ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) 2 f : Prop -/
+/-- info: CMDiff 2 f : Prop -/
 #guard_msgs in
 #check ContMDiff (𝓡 n) 𝓘(ℝ) 2 f
 
 variable [Fact (Module.finrank ℝ E'' = n + 1)] in
-/-- info: ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) 2 f : Prop -/
+/-- info: CMDiff 2 f : Prop -/
 #guard_msgs in
 #check CMDiff 2 f
 
 variable [Fact (Module.finrank ℝ E'' = 2 * n + 1)] in
-/-- info: ContMDiff I (𝓡 2 * n) 2 g : Prop -/
+/-- info: CMDiff 2 g : Prop -/
 #guard_msgs in
 #check ContMDiff I (𝓡 (2 * n)) 2 g
 
 variable [Fact (Module.finrank ℝ E'' = 2 * n + 1)] in
-/-- info: ContMDiff I (𝓡 2 * n) 2 g : Prop -/
+/-- info: CMDiff 2 g : Prop -/
 #guard_msgs in
 #check CMDiff 2 g
 
@@ -147,11 +152,11 @@ variable [Fact (Module.finrank ℝ E'' = 2 * n + 1)] in
 section
 variable [Fact (Module.finrank ℝ E'' = n + 2 * n + 3)]
 
-/-- info: ContMDiff (𝓡 n + 2 * n + 2) 𝓘(ℝ, ℝ) ω f : Prop -/
+/-- info: CMDiff ω f : Prop -/
 #guard_msgs in
 #check CMDiff ω f
 
-/-- info: ContMDiff I (𝓡 n + 2 * n + 2) ∞ g : Prop -/
+/-- info: CMDiff ∞ g : Prop -/
 #guard_msgs in
 #check CMDiff ∞ g
 end
@@ -161,12 +166,12 @@ section
 -- Note: 3 and 2 + 1 are treated the same \o/
 -- (since our implementation uses qq matching, which does unification).
 variable [Fact (Module.finrank ℝ E'' = 3)] in
-/-- info: ContMDiff I (𝓡 2) ∞ g : Prop -/
+/-- info: CMDiff ∞ g : Prop -/
 #guard_msgs in
 #check CMDiff ∞ g
 
 variable [Fact (Module.finrank ℝ E'' = 2 + 1)] in
-/-- info: ContMDiff I (𝓡 2) ∞ g : Prop -/
+/-- info: CMDiff ∞ g : Prop -/
 #guard_msgs in
 #check CMDiff ∞ g
 
@@ -204,6 +209,9 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `↑(Metric.sphere
 [Elab.DiffGeo.MDiff] 💥️ ContinuousLinearMap
   [Elab.DiffGeo.MDiff] Failed with error:
       `↑(Metric.sphere 0 1)` is not a space of continuous linear maps
+[Elab.DiffGeo.MDiff] 💥️ ContinuousAlternatingMap
+  [Elab.DiffGeo.MDiff] Failed with error:
+      `↑(Metric.sphere 0 1)` is not a space of continuous alternating maps
 [Elab.DiffGeo.MDiff] 💥️ RealInterval
   [Elab.DiffGeo.MDiff] Failed with error:
       `Metric.sphere 0 1` is not a closed real interval
@@ -230,10 +238,10 @@ trace: [Elab.DiffGeo.MDiff] Finding a model with corners for: `↑(Metric.sphere
       Found no fact `finrank ℝ E'' = n + 1` in the local context
 [Elab.DiffGeo.MDiff] 💥️ NormedField
   [Elab.DiffGeo.MDiff] Failed with error:
-      failed to synthesize instance of type class
+      failed to synthesize
         NontriviallyNormedField ↑(Metric.sphere 0 1)
       ⏎
-      Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+      Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
 [Elab.DiffGeo.MDiff] 💥️ InnerProductSpace
   [Elab.DiffGeo.MDiff] Failed with error:
       Couldn't find an `InnerProductSpace` structure on `↑(Metric.sphere 0 1)` among local instances.

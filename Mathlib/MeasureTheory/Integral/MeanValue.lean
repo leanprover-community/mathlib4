@@ -28,10 +28,10 @@ public section
 
 open MeasureTheory
 
-variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
-  {s : Set α} {f g : α → ℝ} {μ : Measure α}
+variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
+  {s : Set X} {f g : X → ℝ} {μ : Measure X}
 
-/-- **First mean value theorem for set integrals (a.e. nonnegativity).**
+/-- *First mean value theorem for set integrals (a.e. nonnegativity).*
 Let `s` be a connected measurable set. If `f` is continuous on `s`, `g` is integrable on `s`,
 `f * g` is integrable on `s`, and `g` is nonnegative a.e. on `s` w.r.t. `μ.restrict s`, then
 `∃ c ∈ s, (∫ x in s, f x * g x ∂μ) = f c * (∫ x in s, g x ∂μ)`. -/
@@ -78,10 +78,10 @@ theorem exists_eq_const_mul_setIntegral_of_ae_nonneg
             apply hg1.mono
             intro x hx
             simp [hx]
-          simpa using integral_congr_ae heq_ae
+          simpa using! integral_congr_ae heq_ae
         rw [← heq, heq_zero]
       _ = _ := by simp [hν0, hg1]
-  · have hν0' : (ν s).toReal ≠ 0 := by simpa using hν0
+  · have hν0' : (ν s).toReal ≠ 0 := by simpa using! hν0
     have hνfin : ν s ≠ ⊤ := by intro this; apply hν0'; simp [this]
     have hν0'' : ν s ≠ 0 := by intro this; apply hν0'; simp [this]
     have hint : IntegrableOn f s ν := by
@@ -96,7 +96,7 @@ theorem exists_eq_const_mul_setIntegral_of_ae_nonneg
       have hνrs : ν.restrict s = (μ.restrict s).withDensity ρ := by
         ext t ht
         simp [ht, ν, hs_meas]
-      simpa [IntegrableOn, hνrs] using h_Int
+      simpa [IntegrableOn, hνrs] using! h_Int
     obtain ⟨c, hc, h_ave⟩ := exists_eq_setAverage hs_conn hf hint hνfin hν0''
     refine ⟨c, hc, ?_⟩
     calc
@@ -109,7 +109,7 @@ theorem exists_eq_const_mul_setIntegral_of_ae_nonneg
         field_simp
       _ = _ := by simp [hg1]
 
-/-- **First mean value theorem for set integrals (pointwise nonnegativity).**
+/-- *First mean value theorem for set integrals (pointwise nonnegativity).*
 Let `s` be a connected measurable set. If `f` is continuous on `s`, `g` is integrable on `s`,
 `f * g` is integrable on `s`, and `g` is nonnegative on `s`, then
 `∃ c ∈ s, (∫ x in s, f x * g x ∂μ) = f c * (∫ x in s, g x ∂μ)` -/

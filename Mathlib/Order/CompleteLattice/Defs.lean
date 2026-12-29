@@ -6,7 +6,6 @@ Authors: Johannes Hölzl
 module
 
 public import Mathlib.Order.Bounds.Basic
-public import Mathlib.Order.SetNotation
 
 /-!
 # Definition of complete lattices
@@ -25,6 +24,7 @@ This file contains the definition of complete lattices with suprema/infima of ar
 ## Naming conventions
 
 In lemma names,
+
 * `sSup` is called `sSup`
 * `sInf` is called `sInf`
 * `⨆ i, s i` is called `iSup`
@@ -44,15 +44,20 @@ In lemma names,
 
 @[expose] public section
 
-open Function OrderDual Set
+open OrderDual Set
 
-variable {α β γ : Type*} {ι ι' : Sort*} {κ : ι → Sort*} {κ' : ι' → Sort*}
+variable {α β : Type*} {ι : Sort*}
 
 @[to_dual]
 instance OrderDual.supSet (α) [h : InfSet α] : SupSet αᵒᵈ :=
   ⟨fun s ↦ h.sInf s⟩
 
-/-- Note that we rarely use `CompleteSemilatticeSup`
+@[to_dual]
+instance OrderDual.orderSupSet (α) [Preorder α] [OrderInfSet α] : OrderSupSet αᵒᵈ where
+  isLUB_sSup_of_isLUB _ _ := IsGLB.isGLB_sInf (α := α)
+
+/--
+Note that we rarely use `CompleteSemilatticeSup`
 (in fact, any such object is always a `CompleteLattice`, so it's usually best to start there).
 
 Nevertheless it is sometimes a useful intermediate step in constructions.
@@ -61,7 +66,8 @@ class CompleteSemilatticeSup (α : Type*) extends PartialOrder α, SupSet α whe
   /-- Every set has a least upper bound. -/
   isLUB_sSup : ∀ s : Set α, IsLUB s (sSup s)
 
-/-- Note that we rarely use `CompleteSemilatticeInf`
+/--
+Note that we rarely use `CompleteSemilatticeInf`
 (in fact, any such object is always a `CompleteLattice`, so it's usually best to start there).
 
 Nevertheless it is sometimes a useful intermediate step in constructions.
@@ -79,6 +85,11 @@ variable [CompleteSemilatticeSup α] {s t : Set α} {a b l : α} {f : ι → α}
 theorem isLUB_sSup (s : Set α) : IsLUB s (sSup s) :=
   CompleteSemilatticeSup.isLUB_sSup _
 
+@[to_dual]
+instance (priority := 100) CompleteSemilatticeSup.toOrderSupSet :
+    OrderSupSet α where
+  isLUB_sSup_of_isLUB _ _ _ := isLUB_sSup _
+
 @[to_dual sInf_le]
 theorem le_sSup (h : a ∈ s) : a ≤ sSup s :=
   (isLUB_sSup s).1 h
@@ -90,9 +101,6 @@ theorem sSup_le (h : ∀ b ∈ s, b ≤ a) : sSup s ≤ a :=
 @[to_dual]
 lemma isLUB_iff_sSup_eq : IsLUB s a ↔ sSup s = a :=
   ⟨(isLUB_sSup s).unique, by rintro rfl; exact isLUB_sSup _⟩
-
-@[to_dual]
-alias ⟨IsLUB.sSup_eq, _⟩ := isLUB_iff_sSup_eq
 
 @[to_dual]
 theorem sSup_mem_upperBounds : sSup s ∈ upperBounds s :=
@@ -137,7 +145,8 @@ instance {α : Type*} [CompleteSemilatticeInf α] : CompleteSemilatticeSup αᵒ
 class CompleteLattice (α : Type*) extends Lattice α, CompleteSemilatticeSup α,
     CompleteSemilatticeInf α, BoundedOrder α
 
-attribute [to_dual existing] CompleteLattice.toCompleteSemilatticeInf
+attribute [to_dual existing] CompleteLattice.toCompleteSemilatticeInf CompleteLattice.toInfSet
+  CompleteLattice.isGLB_sInf
 attribute [to_dual self (reorder := toSupSet toInfSet, isLUB_sSup isGLB_sInf)] CompleteLattice.mk
 
 -- Shortcut instance to ensure that the path
@@ -162,38 +171,7 @@ instance : CompleteLattice my_T where
   __ := completeLatticeOfInf my_T _
 ```
 -/
-@[implicit_reducible]
-def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
-    (isGLB_sInf : ∀ s : Set α, IsGLB s (sInf s)) : CompleteLattice α where
-  __ := H1; __ := H2
-  bot := sInf univ
-  bot_le _ := (isGLB_sInf univ).1 trivial
-  top := sInf ∅
-  le_top a := (isGLB_sInf ∅).2 <| by simp
-  sup a b := sInf { x : α | a ≤ x ∧ b ≤ x }
-  inf a b := sInf {a, b}
-  le_inf a b c hab hac := by
-    apply (isGLB_sInf _).2
-    simp [*]
-  inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert _ _
-  sup_le a b c hac hbc := (isGLB_sInf _).1 <| by simp [*]
-  le_sup_left _ _ := (isGLB_sInf _).2 fun _ => And.left
-  le_sup_right _ _ := (isGLB_sInf _).2 fun _ => And.right
-  sSup s := sInf (upperBounds s)
-  isGLB_sInf := isGLB_sInf
-  isLUB_sSup s := isGLB_upperBounds.mp (isGLB_sInf _)
-
-/-- Any `CompleteSemilatticeInf` is in fact a `CompleteLattice`.
-
-Note that this construction has bad definitional properties:
-see the doc-string on `completeLatticeOfInf`.
--/
-@[implicit_reducible]
-def completeLatticeOfCompleteSemilatticeInf (α : Type*) [CompleteSemilatticeInf α] :
-    CompleteLattice α :=
-  completeLatticeOfInf α fun s => isGLB_sInf s
-
+@[to_dual (attr := instance_reducible)
 /-- Create a `CompleteLattice` from a `PartialOrder` and `SupSet`
 that returns the least upper bound of a set. Usually this constructor provides
 poor definitional equalities.  If other fields are known explicitly, they should be
@@ -208,36 +186,41 @@ instance : CompleteLattice my_T where
   -- don't care to fix sup, sInf, bot, top
   __ := completeLatticeOfSup my_T _
 ```
--/
-@[implicit_reducible]
-def completeLatticeOfSup (α : Type*) [H1 : PartialOrder α] [H2 : SupSet α]
-    (isLUB_sSup : ∀ s : Set α, IsLUB s (sSup s)) : CompleteLattice α where
+-/]
+def completeLatticeOfInf (α : Type*) [H1 : PartialOrder α] [H2 : InfSet α]
+    (isGLB_sInf : ∀ s : Set α, IsGLB s (sInf s)) : CompleteLattice α where
   __ := H1; __ := H2
-  top := sSup univ
-  le_top _ := (isLUB_sSup univ).1 trivial
-  bot := sSup ∅
-  bot_le x := (isLUB_sSup ∅).2 <| by simp
-  sup a b := sSup {a, b}
-  sup_le a b c hac hbc := (isLUB_sSup _).2 (by simp [*])
-  le_sup_left _ _ := (isLUB_sSup _).1 <| mem_insert _ _
-  le_sup_right _ _ := (isLUB_sSup _).1 <| mem_insert_of_mem _ <| mem_singleton _
-  inf a b := sSup { x | x ≤ a ∧ x ≤ b }
-  le_inf a b c hab hac := (isLUB_sSup _).1 <| by simp [*]
-  inf_le_left _ _ := (isLUB_sSup _).2 fun _ => And.left
-  inf_le_right _ _ := (isLUB_sSup _).2 fun _ => And.right
-  sInf s := sSup (lowerBounds s)
-  isLUB_sSup := isLUB_sSup
-  isGLB_sInf s := isLUB_lowerBounds.mp (isLUB_sSup _)
+  bot := sInf univ
+  bot_le _ := (isGLB_sInf univ).1 trivial
+  top := sInf ∅
+  le_top a := (isGLB_sInf ∅).2 <| by simp
+  sup a b := sInf { x : α | a ≤ x ∧ b ≤ x }
+  inf a b := sInf {a, b}
+  le_inf a b c hab hac := by
+    apply (isGLB_sInf _).2
+    simp [*]
+  inf_le_right _ _ := (isGLB_sInf _).1 <| mem_insert_of_mem _ <| mem_singleton_self _
+  inf_le_left _ _ := (isGLB_sInf _).1 <| mem_insert_self _ _
+  sup_le a b c hac hbc := (isGLB_sInf _).1 <| by simp [*]
+  le_sup_left _ _ := (isGLB_sInf _).2 fun _ => And.left
+  le_sup_right _ _ := (isGLB_sInf _).2 fun _ => And.right
+  sSup s := sInf (upperBounds s)
+  isGLB_sInf := isGLB_sInf
+  isLUB_sSup s := isGLB_upperBounds.mp (isGLB_sInf _)
 
+/-- Any `CompleteSemilatticeInf` is in fact a `CompleteLattice`.
+
+Note that this construction has bad definitional properties:
+see the doc-string on `completeLatticeOfInf`.
+-/
+@[to_dual (attr := instance_reducible)
 /-- Any `CompleteSemilatticeSup` is in fact a `CompleteLattice`.
 
 Note that this construction has bad definitional properties:
-see the doc-string on `completeLatticeOfSup`.
--/
-@[implicit_reducible]
-def completeLatticeOfCompleteSemilatticeSup (α : Type*) [CompleteSemilatticeSup α] :
+see the doc-string on `completeLatticeOfSup`. -/]
+def completeLatticeOfCompleteSemilatticeInf (α : Type*) [CompleteSemilatticeInf α] :
     CompleteLattice α :=
-  completeLatticeOfSup α fun s => isLUB_sSup s
+  completeLatticeOfInf α fun s => isGLB_sInf s
 
 /-- A complete linear order is a linear order whose lattice structure is complete. -/
 -- Note that we do not use `extends LinearOrder α`,
@@ -255,6 +238,23 @@ class CompleteLinearOrder (α : Type*) extends CompleteLattice α, BiheytingAlge
   /-- Comparison via `compare` is equal to the canonical comparison given decidable `<` and `=`. -/
   compare_eq_compareOfLessAndEq : ∀ a b, compare a b = compareOfLessAndEq a b := by
     compareOfLessAndEq_rfl
+
+to_dual_for CompleteLinearOrder.mk := {
+  toCompleteLattice
+  toHImp := toSDiff
+  toSDiff := toHImp
+  toCompl := toHNot
+  toHNot := toCompl
+  le_himp_iff a b c := by rw [sdiff_le_iff, inf_comm]
+  himp_bot := top_sdiff
+  sdiff_le_iff a b c := by rw [le_himp_iff, sup_comm]
+  top_sdiff := himp_bot
+  le_total a b := le_total b a
+  toDecidableLE
+  toDecidableEq
+  toDecidableLT
+  compare_eq_compareOfLessAndEq
+}
 
 instance CompleteLinearOrder.toLinearOrder [i : CompleteLinearOrder α] : LinearOrder α where
   __ := i

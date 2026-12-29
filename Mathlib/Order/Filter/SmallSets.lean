@@ -5,8 +5,8 @@ Authors: Patrick Massot, Floris van Doorn, Yury Kudryashov
 -/
 module
 
-public import Mathlib.Order.Filter.Lift
 public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Filter.Lift
 
 /-!
 # The filter of small sets
@@ -104,7 +104,7 @@ theorem frequently_smallSets_mem (l : Filter α) : ∃ᶠ s in l.smallSets, s �
 theorem frequently_smallSets' {α : Type*} {l : Filter α} {p : Set α → Prop}
     (hp : ∀ ⦃s t : Set α⦄, s ⊆ t → p s → p t) :
     (∃ᶠ s in l.smallSets, p s) ↔ ∀ t ∈ l, p t := by
-  convert not_iff_not.mpr <| l.eventually_smallSets' (p := (¬ p ·)) (by tauto)
+  convert! not_iff_not.mpr <| l.eventually_smallSets' (p := (¬p ·)) (by tauto)
   simp
 
 theorem HasBasis.frequently_smallSets {α : Type*} {ι : Sort*} {p : ι → Prop} {l : Filter α}
@@ -172,7 +172,7 @@ theorem Tendsto.smallSets_mono {s t : α → Set β} (ht : Tendsto t la lb.small
   rw [tendsto_smallSets_iff] at ht ⊢
   exact fun u hu => (ht u hu).mp (hst.mono fun _ hst ht => hst.trans ht)
 
-/-- Generalized **squeeze theorem** (also known as **sandwich theorem**). If `s : α → Set β` is a
+/-- Generalized *squeeze theorem* (also known as *sandwich theorem*). If `s : α → Set β` is a
 family of sets that tends to `Filter.smallSets lb` along `la` and `f : α → β` is a function such
 that `f x ∈ s x` eventually along `la`, then `f` tends to `lb` along `la`.
 

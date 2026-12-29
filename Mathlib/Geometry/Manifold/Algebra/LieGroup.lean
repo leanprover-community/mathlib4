@@ -6,7 +6,6 @@ Authors: Nicolò Cavalleri
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.Monoid
-import Mathlib.Geometry.Manifold.Notation
 
 /-!
 # Lie groups
@@ -26,8 +25,8 @@ that Lie groups here are not necessarily finite dimensional.
 * `ContMDiffInv₀`: typeclass for `C^n` manifolds with `0` and `Inv` such that inversion is `C^n`
   map at each non-zero point. This includes complete normed fields and (multiplicative) Lie groups.
 
-
 ## Main results
+
 * `ContMDiff.inv`, `ContMDiff.div` and variants: point-wise inversion and division of maps `M → G`
   is `C^n`.
 * `ContMDiff.inv₀` and variants: if `ContMDiffInv₀ I n N`, point-wise inversion of `C^n`
@@ -128,9 +127,9 @@ theorem contMDiff_inv : CMDiff n fun x : G ↦ x⁻¹ :=
 
 include I n in
 /-- A Lie group is a topological group. This is not an instance for technical reasons,
-see note [Design choices about smooth algebraic structures]. -/
+see {library_note}`Design choices about smooth algebraic structures`. -/
 @[to_additive /-- An additive Lie group is an additive topological group. This is not an instance
-for technical reasons, see note [Design choices about smooth algebraic structures]. -/]
+for technical reasons, see {library_note}`Design choices about smooth algebraic structures`. -/]
 theorem topologicalGroup_of_lieGroup : IsTopologicalGroup G :=
   { continuousMul_of_contMDiffMul I n with continuous_inv := (contMDiff_inv I n).continuous }
 
@@ -261,7 +260,7 @@ theorem contMDiffAt_inv₀ {x : G} (hx : x ≠ 0) : ContMDiffAt I I n (fun y ↦
 include I n in
 /-- In a manifold with `C^n` inverse away from `0`, the inverse is continuous away from `0`.
 This is not an instance for technical reasons, see
-note [Design choices about smooth algebraic structures]. -/
+{library_note}`Design choices about smooth algebraic structures`. -/
 theorem continuousInv₀_of_contMDiffInv₀ : ContinuousInv₀ G :=
   { continuousAt_inv₀ := fun _ hx ↦ (contMDiffAt_inv₀ (I := I) (n := n) hx).continuousAt }
 
@@ -296,7 +295,7 @@ functions `f : M → N` is `C^n` whenever the denominator is non-zero.
 section Div
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
-{H : Type*} [TopologicalSpace H] {E : Type*}
+  {H : Type*} [TopologicalSpace H] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {G : Type*}
   [TopologicalSpace G] [ChartedSpace H G] [GroupWithZero G] [ContMDiffInv₀ I n G]
   [ContMDiffMul I n G]
@@ -306,17 +305,17 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ∞ω}
 
 theorem ContMDiffWithinAt.div₀
     (hf : CMDiffAt[s] n f a) (hg : CMDiffAt[s] n g a) (h₀ : g a ≠ 0) : CMDiffAt[s] n (f / g) a := by
-  simpa [div_eq_mul_inv] using hf.mul (hg.inv₀ h₀)
+  simpa [div_eq_mul_inv] using! hf.mul (hg.inv₀ h₀)
 
 theorem ContMDiffOn.div₀ (hf : CMDiff[s] n f) (hg : CMDiff[s] n g)
     (h₀ : ∀ x ∈ s, g x ≠ 0) : CMDiff[s] n (f / g) := by
-  simpa [div_eq_mul_inv] using hf.mul (hg.inv₀ h₀)
+  simpa [div_eq_mul_inv] using! hf.mul (hg.inv₀ h₀)
 
 theorem ContMDiffAt.div₀ (hf : CMDiffAt n f a) (hg : CMDiffAt n g a)
     (h₀ : g a ≠ 0) : CMDiffAt n (f / g) a := by
-  simpa [div_eq_mul_inv] using hf.mul (hg.inv₀ h₀)
+  simpa [div_eq_mul_inv] using! hf.mul (hg.inv₀ h₀)
 
 theorem ContMDiff.div₀ (hf : CMDiff n f) (hg : CMDiff n g) (h₀ : ∀ x, g x ≠ 0) :
-    CMDiff n (f / g) := by simpa only [div_eq_mul_inv] using hf.mul (hg.inv₀ h₀)
+    CMDiff n (f / g) := by simpa only [div_eq_mul_inv] using! hf.mul (hg.inv₀ h₀)
 
 end Div

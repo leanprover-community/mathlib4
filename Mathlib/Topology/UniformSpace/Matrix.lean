@@ -5,9 +5,8 @@ Authors: Eric Wieser, Heather Macbeth
 -/
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.Topology.UniformSpace.Pi
 public import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
+public import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Uniform space structure on matrices
@@ -15,8 +14,7 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Constructions
 
 public section
 
-
-open Uniformity Topology
+open scoped Uniformity
 
 variable (m n 𝕜 : Type*) [UniformSpace 𝕜]
 
@@ -35,15 +33,12 @@ theorem uniformity :
   simp_rw [Pi.uniformity, Filter.comap_iInf, Filter.comap_comap]
   rfl
 
-theorem uniformContinuous {β : Type*} [UniformSpace β] {f : β → Matrix m n 𝕜} :
+theorem uniformContinuous {X : Type*} [UniformSpace X] {f : X → Matrix m n 𝕜} :
     UniformContinuous f ↔ ∀ i j, UniformContinuous fun x => f x i j := by
   simp only [UniformContinuous, Matrix.uniformity, Filter.tendsto_iInf, Filter.tendsto_comap_iff]
   apply Iff.intro <;> intro a <;> apply a
 
 instance [CompleteSpace 𝕜] : CompleteSpace (Matrix m n 𝕜) :=
   inferInstanceAs <| CompleteSpace (m → n → 𝕜)
-
-instance [T0Space 𝕜] : T0Space (Matrix m n 𝕜) :=
-  inferInstanceAs (T0Space (m → n → 𝕜))
 
 end Matrix
