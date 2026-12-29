@@ -34,7 +34,7 @@ noncomputable def mappingCocone [HasHomotopyCofiber φ] :
     CochainComplex C ℤ := (mappingCone φ)⟦(-1 : ℤ)⟧
 
 /-- If `φ` is a morphism of cochain complexes, the mapping cocone of `φ`
-shifted by `1` identifies to the mapping cocone of `φ`. -/
+shifted by `1` identifies to the mapping cone of `φ`. -/
 @[no_expose]
 noncomputable def shiftMappingCoconeIso [HasHomotopyCofiber φ] :
     (mappingCocone φ)⟦(1 : ℤ)⟧ ≅ mappingCone φ :=
