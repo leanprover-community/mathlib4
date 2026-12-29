@@ -397,7 +397,7 @@ theorem evariance_def' [IsProbabilityMeasure μ] {X : Ω → ℝ} (hX : AEStrong
     refine ⟨not_lt_top_iff.1 fun hX2 ↦ hℒ ?_, ENNReal.ofReal_ne_top⟩
     exact (memLp_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hX).2 (by simpa)
 
-/-- **Chebyshev's inequality** for `ℝ≥0∞`-valued variance. -/
+/-- *Chebyshev's inequality* for `ℝ≥0∞`-valued variance. -/
 theorem meas_ge_le_evariance_div_sq {X : Ω → ℝ} (hX : AEStronglyMeasurable X μ) {c : ℝ≥0}
     (hc : c ≠ 0) : μ {ω | ↑c ≤ |X ω - μ[X]|} ≤ evariance X μ / c ^ 2 := by
   have A : (c : ℝ≥0∞) ≠ 0 := by rwa [Ne, ENNReal.coe_eq_zero]
@@ -414,7 +414,7 @@ theorem meas_ge_le_evariance_div_sq {X : Ω → ℝ} (hX : AEStronglyMeasurable 
   simp_rw [← ENNReal.rpow_mul, inv_mul_cancel₀ (two_ne_zero : (2 : ℝ) ≠ 0), ENNReal.rpow_two,
     ENNReal.rpow_one, evariance]
 
-/-- **Chebyshev's inequality**: one can control the deviation probability of a real random variable
+/-- *Chebyshev's inequality*: one can control the deviation probability of a real random variable
 from its expectation in terms of the variance. -/
 theorem meas_ge_le_variance_div_sq [IsFiniteMeasure μ] {X : Ω → ℝ} (hX : MemLp X 2 μ) {c : ℝ}
     (hc : 0 < c) : μ {ω | c ≤ |X ω - μ[X]|} ≤ ENNReal.ofReal (variance X μ / c ^ 2) := by
@@ -478,7 +478,7 @@ lemma variance_sum_pi [Fintype ι] {Ω : ι → Type*} {mΩ : ∀ i, MeasurableS
   · exact fun i _ j _ hij ↦
       (iIndepFun_pi fun i ↦ (h i).aestronglyMeasurable.aemeasurable).indepFun hij
 
-/-- **The Bhatia-Davis inequality on variance**
+/-- *The Bhatia-Davis inequality on variance*
 
 The variance of a random variable `X` satisfying `a ≤ X ≤ b` almost everywhere is at most
 `(b - 𝔼 X) * (𝔼 X - a)`. -/
@@ -511,7 +511,7 @@ lemma variance_le_sub_mul_sub [IsProbabilityMeasure μ] {a b : ℝ} {X : Ω → 
       linarith
     _ = (b - μ[X]) * (μ[X] - a) := by ring
 
-/-- **Popoviciu's inequality on variances**
+/-- *Popoviciu's inequality on variances*
 
 The variance of a random variable `X` satisfying `a ≤ X ≤ b` almost everywhere is at most
 `((b - a) / 2) ^ 2`. -/

@@ -19,7 +19,7 @@ all positive integers `n`.
 
 ## Solution
 
-We follow solution from https://web.evanchen.cc/exams/IMO-2025-notes.pdf.
+We follow solution from {url}`https://web.evanchen.cc/exams/IMO-2025-notes.pdf`.
 
 We first plug in `a = b = n` to get the basic constraint `∀ n, f n ∣ n ^ n`. Next, one shows that
 unless `f` is the identity, every odd prime must satisfy `f p = 1`. From here, any odd prime divisor
@@ -55,7 +55,7 @@ lemma apply_dvd_pow (hf : IsBonza f) {n : ℕ} (hn : 0 < n) : f n ∣ n ^ n := b
 lemma apply_prime_eq_one_or_dvd_self_sub_apply (hf : IsBonza f) {p : ℕ} (hp : p.Prime) :
     f p = 1 ∨ (∀ b > (0 : ℕ), (p : ℤ) ∣ (b : ℤ) - ((f b) : ℤ)) := by
   have : f p ∣ p ^ p := hf.apply_dvd_pow hp.pos
-  obtain ⟨k, _, eq⟩ : ∃ k, k ≤ p ∧ f p = p ^ k := (Nat.dvd_prime_pow hp).mp this
+  obtain ⟨k, -, eq⟩ : ∃ k, k ≤ p ∧ f p = p ^ k := (Nat.dvd_prime_pow hp).mp this
   by_cases ch : k = 0
   · left
     rwa [ch, pow_zero] at eq

@@ -256,7 +256,7 @@ lemma prod_fiberwise_eq_prod_filter (s : Finset ι) (t : Finset κ) (g : ι → 
   rw [← prod_disjiUnion, disjiUnion_filter_eq]
   #adaptation_note /-- 2025-09-12 (kmill) copied from private lemma pairwiseDisjoint_fibers -/
   intro x' hx y' hy hne
-  simp_rw [disjoint_left, mem_filter]; rintro i ⟨_, rfl⟩ ⟨_, rfl⟩; exact hne rfl
+  simp_rw [disjoint_left, mem_filter]; rintro i ⟨-, rfl⟩ ⟨-, rfl⟩; exact hne rfl
 
 @[to_additive]
 lemma prod_fiberwise_eq_prod_filter' (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : κ → M) :
@@ -272,7 +272,7 @@ lemma prod_fiberwise_of_maps_to {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f 
   rw [← prod_disjiUnion, disjiUnion_filter_eq_of_maps_to h]
   #adaptation_note /-- 2025-09-12 (kmill) copied from private lemma pairwiseDisjoint_fibers -/
   intro x' hx y' hy hne
-  simp_rw [disjoint_left, mem_filter]; rintro i ⟨_, rfl⟩ ⟨_, rfl⟩; exact hne rfl
+  simp_rw [disjoint_left, mem_filter]; rintro i ⟨-, rfl⟩ ⟨-, rfl⟩; exact hne rfl
 
 @[to_additive]
 lemma prod_fiberwise_of_maps_to' {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : κ → M) :
@@ -360,7 +360,6 @@ theorem prod_eq_single_of_mem {s : Finset ι} {f : ι → M} (a : ι) (h : a ∈
 @[to_additive]
 theorem prod_eq_single {s : Finset ι} {f : ι → M} (a : ι) (h₀ : ∀ b ∈ s, b ≠ a → f b = 1)
     (h₁ : a ∉ s → f a = 1) : ∏ x ∈ s, f x = f a :=
-  haveI := Classical.decEq ι
   by_cases (prod_eq_single_of_mem a · h₀) fun this =>
     (prod_congr rfl fun b hb => h₀ b hb <| by rintro rfl; exact this hb).trans <|
       prod_const_one.trans (h₁ this).symm

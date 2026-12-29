@@ -155,7 +155,7 @@ theorem union_isExtendible [alg : Algebra.IsAlgebraic F E]
   choose θ ge hθ eq using hω
   have : IsLEChain (Set.range θ) := by
     simp_rw [← restrictScalars_adjoin_eq_sup, restrictScalars_adjoin] at eq
-    rintro _ ⟨π₁, rfl⟩ _ ⟨π₂, rfl⟩ -
+    rintro - ⟨π₁, rfl⟩ - ⟨π₂, rfl⟩ -
     wlog h : π₁ ≤ π₂ generalizing π₁ π₂
     · exact (this _ _ <| (hc.total π₁.property π₂.property).resolve_left h).symm
     refine .inl (le_iff.mpr ⟨?_, algHom_ext_of_eq_adjoin _ (eq _) ?_⟩)
@@ -238,7 +238,6 @@ private theorem exists_algHom_adjoin_of_splits'' {L : IntermediateField F E}
   refine ⟨φ.emb.comp (inclusion <| (le_extendScalars_iff hfφ.1 <| adjoin L S).mp <|
     adjoin_le_iff.mpr fun s h ↦ ?_), AlgHom.ext hfφ.2⟩
   let := (inclusion hfφ.1).toAlgebra
-  let : SMul L φ.carrier := Algebra.toSMul
   have : IsScalarTower L φ.carrier E := ⟨fun x y ↦ smul_assoc x (y : E)⟩
   have := φ.exists_lift_of_splits' (hK s h).1.tower_top ((hK s h).1.minpoly_splits_tower_top' ?_)
   · obtain ⟨y, h1, h2⟩ := this

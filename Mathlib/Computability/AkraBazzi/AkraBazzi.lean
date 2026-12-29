@@ -225,7 +225,7 @@ lemma isBigO_apply_r_sub_b (q : ℝ → ℝ) (hq_diff : DifferentiableOn ℝ q (
   have hb' (i) : b' ≤ b i := calc b (min_bi b) / 2
     _ ≤ b i / 2 := by gcongr; aesop
     _ ≤ b i := le_of_lt <| div_two_lt_of_pos (R.b_pos i)
-  obtain ⟨c₁, _, c₂, _, hq_poly⟩ := hq_poly b' hb
+  obtain ⟨c₁, -, c₂, -, hq_poly⟩ := hq_poly b' hb
   rw [isBigO_iff]
   refine ⟨c₂, ?_⟩
   have h_tendsto : Tendsto (fun x => b' * x) atTop atTop :=
@@ -639,7 +639,7 @@ lemma smoothingFn_mul_asympBound_isBigO_T :
     _ = (1 + ε n) * asympBound g a b n + (C - c₁ * (1 + ε n)) * g n := by ring
     _ ≥ (1 + ε n) * asympBound g a b n + 0 := by
       gcongr
-      #adaptation_note /-- Before https://github.com/leanprover/lean4/pull/13166
+      #adaptation_note /-- Before {url}`https://github.com/leanprover/lean4/pull/13166`
       (replacing grind's canonicalizer with a type-directed normalizer), `grind` closed this
       goal. It is not yet clear whether this is due to defeq abuse in Mathlib or a problem in
       the new canonicalizer; a minimization would help. The original proof was:
